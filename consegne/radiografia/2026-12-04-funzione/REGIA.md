@@ -57,3 +57,4 @@ Le ha date il 4/12/2026 alle 12:05, all'AD nella sessione `session_015BmpnW4QoDw
 - 4/12 12:40: S05 finita, referto verde, 7,07 $. Quattro minori, uno riservato (dettagli nella chat di `session_015BmpnVqXA2bjYtipPC7TE7`).
 - 4/12 12:44: **onda 1 chiusa.** Figlie 47,88 $ misurati all'archiviazione (39,77 nei referti) su 59,38 di preventivo; `doppioni` verde, 15 difetti tenuti. Soglia dell'onda 2 passata. La regista prima è a 268 mila token: passaggio in `PASSAGGIO-1.md`, la regista nuova apre l'onda 2.
 - 4/12 12:46: le sei figlie dell'onda 1 archiviate; sorveglianza dell'onda 1 spenta.
+- 4/12 12:47: regista A seconda al lavoro (`session_015BmpnUsK2kbCA1fgiF8YMc`), dal `PASSAGGIO-1.md`. Quota «allowed», niente extra. Storia del sito riscaricata; schede rifatte col nuovo id (cambia solo la riga `regista`); `segnaposti` e `copertura-prima` verdi.
