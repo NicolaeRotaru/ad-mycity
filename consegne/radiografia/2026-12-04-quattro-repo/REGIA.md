@@ -58,3 +58,4 @@ manca, ci si ferma e lo si dice all'AD con i numeri.
 
 ## Stato
 - 4/12 12:55: preparato dall'AD. Lotti: `python3 -I <Q>/lotti.py <ad> <mycity> <N8N> <SDG>`, nessun file fuori. Prossimo passo: l'AD apre la regista A e la regista B.
+- 4/12 12:13: regista B aperta (session_015BmpnW3DcqnzLUCVrMvQ9q). `SHA_B` = 49afe81 (schede col suo id). Onda B1 aperta: Q01, N01, G01, M01, M02, ultracode spento, ids in `sessioni.json`. Quota: consentita, niente extra. Prossimo passo: sorveglianza muta, primo push atteso entro le 12:25.
