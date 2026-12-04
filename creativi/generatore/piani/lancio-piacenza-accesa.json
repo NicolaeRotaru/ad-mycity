@@ -1,0 +1,75 @@
+{
+  "id": "lancio-accesa",
+  "nota": "Le immagini realistiche del reel del lancio di «Piacenza resta accesa» (lun 7/12/2026, sponsorizzato ai titolari). Nicola, 4/12 18:40: «pensavo che fosse animato… video realistico»; firma su vast.ai: clip video vere, tetto 3 $. Testi, voce e chiusura restano quelli del video già montato (consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/): qui si fanno solo le clip, che il montatore mette sotto le scritte. Nessun negozio riconoscibile, nessuna insegna leggibile, nessun volto: Pane Quotidiano non ha ancora detto sì. Le luci che si spengono si fanno al montaggio sulla clip «portico», non le genera il modello.",
+  "obiettivo": "far scrivere ENTRO ai titolari di attività di Piacenza",
+  "chiusura": "Scrivi ENTRO in privato",
+  "varianti": 3,
+  "scene": [
+    {
+      "id": "portico",
+      "tipo": "genera",
+      "secondi": 2.5,
+      "eroe": true,
+      "immagine_prompt": "a brick arcade with round arches in an old northern Italian town at dusk in December, warm Christmas string lights hanging between the arches, light fog, wet cobblestones reflecting the lights, shop windows glowing softly, the street empty and quiet",
+      "prompt": "the Christmas string lights twinkle gently in the light fog, reflections shimmer on the wet cobblestones",
+      "camera": "avanti-lento"
+    },
+    {
+      "id": "gennaio",
+      "tipo": "genera",
+      "secondi": 2.5,
+      "immagine_prompt": "the same kind of brick arcade on a grey January afternoon, bare arches, cold flat light, an almost empty street, one distant passer-by seen from behind",
+      "prompt": "a distant passer-by walks slowly away under the arcade, a few dry leaves move on the ground",
+      "camera": "ferma"
+    },
+    {
+      "id": "serranda",
+      "tipo": "genera",
+      "secondi": 2.5,
+      "immagine_prompt": "close-up of two hands lifting the metal roller shutter of a small shop at dawn in winter, warm light spilling out from inside, seen from behind at waist height",
+      "prompt": "the hands lift the metal roller shutter, warm light from inside the shop grows on the pavement",
+      "camera": "ferma"
+    },
+    {
+      "id": "bottega",
+      "tipo": "genera",
+      "secondi": 2.5,
+      "immagine_prompt": "inside a small family shop in the evening, warm lights on, wooden shelves with jars and bread, a wooden counter, seen from the doorway, the shop empty and quiet",
+      "prompt": "the warm lights of the shop glow, the camera slowly moves towards the counter",
+      "camera": "avanti-lento"
+    },
+    {
+      "id": "telefono",
+      "tipo": "genera",
+      "secondi": 2.5,
+      "immagine_prompt": "close-up of hands holding a smartphone on a sofa at night in a cozy home, warm lamp light, the screen glowing with a blurred colorful shopping page",
+      "prompt": "a thumb scrolls slowly on the glowing phone screen, warm lamp light",
+      "camera": "ferma"
+    },
+    {
+      "id": "sacchetto",
+      "tipo": "genera",
+      "secondi": 2.5,
+      "immagine_prompt": "close-up of a hand handing a brown paper shopping bag to another hand at the door of a home in the evening, warm light from the hallway",
+      "prompt": "one hand passes the paper bag to the other hand, the paper rustles slightly",
+      "camera": "ferma"
+    },
+    {
+      "id": "banco",
+      "tipo": "genera",
+      "secondi": 2.5,
+      "immagine_prompt": "hands of a shopkeeper wrapping a product in brown paper on a wooden shop counter, warm light, shallow depth of field",
+      "prompt": "the hands fold the brown paper around the product and close it",
+      "camera": "ferma"
+    },
+    {
+      "id": "vetrina",
+      "tipo": "genera",
+      "secondi": 2.5,
+      "immagine_prompt": "a single small shop window glowing warm in the evening at the end of a foggy brick arcade, blue hour, the rest of the street dark and empty",
+      "prompt": "the fog drifts slowly past the glowing shop window",
+      "camera": "avanti-lento"
+    }
+  ],
+  "musica": "audio/caldo.mp3"
+}
