@@ -26,8 +26,8 @@
       "id": "serranda",
       "tipo": "genera",
       "secondi": 2.5,
-      "immagine_prompt": "close-up of two hands lifting the metal roller shutter of a small shop at dawn in winter, warm light spilling out from inside, seen from behind at waist height",
-      "prompt": "the hands lift the metal roller shutter, warm light from inside the shop grows on the pavement",
+      "immagine_prompt": "close-up of two hands lifting the rolling steel door of a small shop at dawn in winter, warm light spilling out from inside, seen from behind at waist height",
+      "prompt": "the hands lift the rolling steel door of the shop, warm light from inside grows on the pavement",
       "camera": "ferma"
     },
     {
@@ -59,7 +59,7 @@
       "tipo": "genera",
       "secondi": 2.5,
       "immagine_prompt": "hands of a shopkeeper wrapping a product in brown paper on a wooden shop counter, warm light, shallow depth of field",
-      "prompt": "the hands fold the brown paper around the product and close it",
+      "prompt": "the hands fold the brown paper neatly around the product",
       "camera": "ferma"
     },
     {
