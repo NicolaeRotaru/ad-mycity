@@ -1,20 +1,257 @@
 {
   "sessione": "S03",
   "base_sito": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
-  "aggiornato": "2026-12-04 12:20",
-  "finita": false,
-  "lotti": [],
+  "aggiornato": "2026-12-04 12:32",
+  "finita": true,
+  "lotti": [
+    {
+      "id": "L01",
+      "esito": "fatto",
+      "perche": null
+    }
+  ],
   "copertura": {
-    "file_letti_interi": [],
-    "file_letti_in_parte": [],
-    "file_eseguiti": [],
-    "non_guardato": []
+    "file_letti_interi": [
+      "migrations/999zl_il_debito_del_negozio_dopo_il_bonifico.sql",
+      "tests/unit/ondata2-debito-del-negozio-dopo-il-bonifico-del-lunedi.test.ts"
+    ],
+    "file_letti_in_parte": [
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "1690-1900"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2266-2320"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2431-2580"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2700-2790"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "righe": "2805-3560"
+      },
+      {
+        "file": "lib/stripe/webhook/ordini.ts",
+        "righe": "340-480"
+      },
+      {
+        "file": "lib/stripe/webhook/posta-non-partita.ts",
+        "righe": "1-214"
+      },
+      {
+        "file": "lib/stripe/webhook/comune.ts",
+        "righe": "184-184"
+      },
+      {
+        "file": "lib/stripe/webhook/comune.ts",
+        "righe": "260-274"
+      },
+      {
+        "file": "lib/email/client.ts",
+        "righe": "1-14"
+      },
+      {
+        "file": "lib/email/client.ts",
+        "righe": "60-135"
+      },
+      {
+        "file": "lib/email/client.ts",
+        "righe": "240-320"
+      },
+      {
+        "file": "app/api/cron/send-emails/route.ts",
+        "righe": "265-268"
+      },
+      {
+        "file": "app/api/cron/send-emails/route.ts",
+        "righe": "508-511"
+      }
+    ],
+    "file_eseguiti": [
+      {
+        "file": "tests/unit/ondata2-debito-del-negozio-dopo-il-bonifico-del-lunedi.test.ts",
+        "comando": "npx vitest run tests/unit/ondata2-debito-del-negozio-dopo-il-bonifico-del-lunedi.test.ts",
+        "esito": "3 verdi"
+      },
+      {
+        "file": "lib/stripe/webhook/posta-non-partita.ts",
+        "comando": "cd marketplace && cp /tmp/claude-0/s/031687669838/scratchpad/prove/zz-s03-l01-posta.test.ts tests/unit/ && npx vitest run tests/unit/zz-s03-l01-posta.test.ts",
+        "esito": "3 rossi su 3, come atteso col difetto (prova temporanea, rilanciata dal capo squadra: stesso esito)"
+      },
+      {
+        "file": "lib/stripe/payout.ts",
+        "comando": "cd marketplace && cp /tmp/claude-0/s/031687669838/scratchpad/prove/zz-s03-l01-debito.test.ts tests/unit/ && npx vitest run tests/unit/zz-s03-l01-debito.test.ts",
+        "esito": "1 rosso su 1, come atteso col difetto (prova temporanea, rilanciata dal capo squadra: stesso esito)"
+      }
+    ],
+    "non_guardato": [
+      {
+        "cosa": "Stripe vero e i webhook reali",
+        "perche": "Stripe è chiuso a chiave per le sessioni (LEGGIMI §1): si è guardato solo il codice, con Stripe e Supabase finti nei test"
+      },
+      {
+        "cosa": "lib/stripe/payout.ts fuori dalle righe elencate (circa 3.600 righe, 200 KB)",
+        "perche": "profilo «funzione»: si è letto il codice cambiato fra 81ae0ca e aa6954b e ciò che chiama, non il file intero"
+      },
+      {
+        "cosa": "il caso dell'ordine non ancora versato al negozio (bonifico trattenuto) nella ripresa del rimborso di S03-004",
+        "perche": "probabilmente la stessa uscita anticipata salta anche la quota del negozio, ma è codice vecchio fuori dal diff e non è stato provato"
+      },
+      {
+        "cosa": "il gestore intero del webhook dei rimborsi per S03-001",
+        "perche": "la prova rifà i due passi di lib/stripe/webhook/rimborsi.ts:445-446 (stessa composizione), non fa girare il gestore completo"
+      },
+      {
+        "cosa": "l'interruttore che accende la carta, i buoni regalo, le sponsorizzate e l'abbonamento dei negozi",
+        "perche": "nessuno di questi è nel lotto L01 né nel codice cambiato dei tre file"
+      }
+    ]
   },
-  "difetti": [],
+  "difetti": [
+    {
+      "id": "S03-001",
+      "trovato_da": "L01",
+      "dimensione": "pagamenti-stripe",
+      "titolo": "Con la posta spenta, l'email del rimborso partita dal webhook è in coda, ma la campanella dice «non può andare in coda, avvisa tu»",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/posta-non-partita.ts:107-135 · lib/stripe/webhook/rimborsi.ts:445-446",
+      "descrizione": "avvisaSeLaPostaESpenta parte ora con inCoda = false e su un ordine scrive la frase nuova «non è partita e non può andare in coda. Avvisa tu chi doveva riceverla» (riga 119), con la chiave posta-spenta-a-mano:<ordine>:<cosa> (riga 129). inCoda lo segna solo chi passa da segnaLaCodaSeLaPostaESpenta (ordini.ts e la cassa in contanti). Il webhook dei rimborsi (rimborsi.ts:445-446) manda l'email con rimandaA: firstOrder.user_id senza passare di lì: sendEmail mette davvero il messaggio in email_queue (lib/email/client.ts:279-283), ma la campanella afferma il contrario, e comincia con «L'ordine … è nato» anche per un rimborso. Parente delle voci aperte «l'avviso agli amministratori dice «avvisa tu il destinatario» anche quando l'email è già in coda» (righe 48-56, il rifiuto di Resend) e «la campanella della posta spenta dice ancora «avvisa tu il negozio»»: qui è la frase nuova del diff, sul ramo della posta spenta, falsa per ogni chiamante che non segna la coda.",
+      "impatto": "Venerdì sera la posta è spenta e un rimborso di 11,50 € ad Anna passa dal cruscotto Stripe. Nicola legge «non può andare in coda, avvisa tu» e le scrive a mano; lunedì la posta torna e la coda le manda anche l'email: Anna riceve due avvisi dello stesso rimborso.",
+      "fix": "Il ramo «a mano» deve valere solo quando chi chiama dice esplicitamente che l'email non è in coda; meglio ancora, sendEmail restituisce inCoda vero o falso dopo la scrittura reale in coda e posta-non-partita legge quel valore. Subito: rimborsi.ts:446 passa da segnaLaCodaSeLaPostaESpenta(…, firstOrder.user_id).",
+      "causa_radice": "L'informazione «è in coda» la ricostruisce chi chiama invece di dirla chi scrive in coda; il valore di partenza false trasforma ogni chiamante non aggiornato in un'affermazione falsa.",
+      "prova": "cd marketplace && cp /tmp/claude-0/s/031687669838/scratchpad/prove/zz-s03-l01-posta.test.ts tests/unit/ && npx vitest run tests/unit/zz-s03-l01-posta.test.ts -t \"email di rimborso dal webhook\"",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: email_queue ha 1 riga, ma il testo è «L'ordine #a1b2c3d4 è nato, ma la posta del sito è spenta (RESEND_API_KEY non configurata): l'email «email di rimborso al cliente» non è partita e non può andare in coda. Avvisa tu chi doveva riceverla…»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S03-002",
+      "trovato_da": "L01",
+      "dimensione": "pagamenti-stripe",
+      "titolo": "Se l'account del negozio non esiste più, il «Nuovo ordine» va in coda e la campanella dice «è in coda», ma il giro della posta lo butta senza dirlo",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/posta-non-partita.ts:163-188 · lib/stripe/webhook/ordini.ts:460-462 · app/api/cron/send-emails/route.ts:265-268 · app/api/cron/send-emails/route.ts:508-511",
+      "descrizione": "indirizzoNonLetto tratta ogni errore di getUserById come una lettura caduta: mette il messaggio in coda (riga 171) e avvisa «È in coda: il sito la rimanda da solo, entro 3 giorni». Se però l'errore è «account inesistente» (404 o user_not_found), il giro send-emails annulla la riga con personaInesistente («account non piu esistente») senza spedire e senza avvisare nessuno.",
+      "impatto": "Raro: un negozio cancella l'account mentre un cliente paga 23 € con la carta. L'ordine nasce, Nicola legge «è in coda, parte da sola» e non avvisa il negozio; la riga viene annullata al primo giro e l'email non arriva mai.",
+      "fix": "In indirizzoNonLetto riconoscere 404 e user_not_found con la stessa regola di personaInesistente, esportata in un posto solo: in quel caso niente coda e il testo dice «account inesistente, avvisa tu».",
+      "causa_radice": "Due regole diverse su cosa vuol dire «indirizzo non letto», una in posta-non-partita e una nel giro send-emails.",
+      "prova": "cd marketplace && cp /tmp/claude-0/s/031687669838/scratchpad/prove/zz-s03-l01-posta.test.ts tests/unit/ && npx vitest run tests/unit/zz-s03-l01-posta.test.ts -t \"account del negozio inesistente\"",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: «L'email «Nuovo ordine» dell'ordine #a1b2c3d4 non è partita: la lettura dell'indirizzo non è riuscita («User not found»). È in coda: il sito la rimanda da solo, entro 3 giorni.»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S03-003",
+      "trovato_da": "L01",
+      "dimensione": "pagamenti-stripe",
+      "titolo": "La campanella della posta spenta dice «è in coda» anche quando la scrittura in coda è fallita: ora c'è la prova che diventa rossa",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/posta-non-partita.ts:90-94 · lib/email/client.ts:293-316 · lib/stripe/webhook/ordini.ts:464-467",
+      "descrizione": "segnaLaCodaSeLaPostaESpenta mette inCoda: true guardando solo skipped e rimandaA; rimettiInCoda (lib/email/client.ts:293-316) ingoia l'errore della scrittura in email_queue e restituisce void, quindi l'esito vero della coda non arriva mai alla campanella.",
+      "impatto": "Con la posta spenta e un intoppo del database, il «Nuovo ordine» di Pane Quotidiano non entra in coda, ma Nicola legge «È in coda: parte da sola appena la posta torna» e non avvisa il negozio.",
+      "fix": "rimettiInCoda restituisce vero o falso e sendEmail lo riporta nell'esito (come fa già mettiInCoda); posta-non-partita legge quel valore.",
+      "causa_radice": "Come in S03-001: «in coda» viene dedotto, non misurato.",
+      "prova": "cd marketplace && cp /tmp/claude-0/s/031687669838/scratchpad/prove/zz-s03-l01-posta.test.ts tests/unit/ && npx vitest run tests/unit/zz-s03-l01-posta.test.ts -t \"coda caduta\"",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: coda vuota (0 righe) e testo «… È in coda: parte da sola appena la posta torna, entro 3 giorni…»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": "api-backend|l'avviso della posta spenta dice «è in coda» anche quando la scrittura in email_queue è fallita",
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S03-004",
+      "trovato_da": "L01",
+      "dimensione": "pagamenti-stripe",
+      "titolo": "Un rimborso dopo il bonifico del lunedì, ripreso dopo un tentativo interrotto, non scrive mai il debito del negozio né l'avviso «Riprendi»",
+      "severita": "minore",
+      "file": "lib/stripe/payout.ts:3352-3357 · lib/stripe/payout.ts:2944-2955 · lib/stripe/payout.ts:2277-2286 · lib/stripe/payout.ts:2828-2851",
+      "descrizione": "Il debito nuovo (riga 3355) si scrive dopo i segni che la ripresa usa per dire «finito»: l'avviso del bonifico al cliente e il segno wallet:<chiave>. Su un bonifico ripreso, cosaMancaAlBonifico guarda solo avviso e credito e risponde «niente», e la riga 2945 esce prima di quota, debito e avviso «Riprendi». Nel caso del solo credito il segno wallet: è scritto insieme alla quota e prima del debito, e l'uscita anticipata 2828-2851 fa lo stesso. Il commento di registraIlDebitoDelNegozio («un tentativo ripreso non lo scrive due volte») presuppone una ripresa che a quel punto non arriva.",
+      "impatto": "Martedì, reso di 11,50 € su un ordine in contanti di Pane Quotidiano già segnato «Bonifico fatto». La funzione si chiude dopo la quota (9 € scritti sull'ordine) e prima del debito; il negozio riprova il reso con la stessa chiave: esito «ok», nessuna riga fra i debiti, nessun «Riprendi 9,00 €» a Nicola. I 9 € restano solo in «Da recuperare dal negozio», per chi apre la pagina.",
+      "fix": "Quando su una ripresa manca è «niente» (e sul segno wallet:), fare comunque i passi di dopo, che sono già idempotenti: il debito ha la chiave unica (order_id, chiave), l'avviso ha unaVoltaPer quota-da-riprendere:<chiave>. La quota si ricalcola senza riscriverla.",
+      "causa_radice": "Un passo nuovo aggiunto dopo il punto in cui la ripresa considera il rimborso finito.",
+      "prova": "cd marketplace && cp /tmp/claude-0/s/031687669838/scratchpad/prove/zz-s03-l01-debito.test.ts tests/unit/ && npx vitest run tests/unit/zz-s03-l01-debito.test.ts",
+      "prova_tipo": "comando",
+      "prova_eseguita": true,
+      "esito_prova": "rosso: dopo la ripresa (nessun errore, quota sull'ordine 900 centesimi) la tabella dei debiti è vuota: «expected [] to have a length of 1 but got +0»",
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    },
+    {
+      "id": "S03-005",
+      "trovato_da": "L01",
+      "dimensione": "pagamenti-stripe",
+      "titolo": "L'avviso del debito dice «toglila tu dal prossimo bonifico», ma il tasto «Bonifico fatto» non sa registrare una cifra ridotta e il debito non si chiude mai",
+      "severita": "minore",
+      "file": "lib/stripe/payout.ts:2556 · lib/stripe/payout.ts:2443-2447 · app/admin/payouts/page.tsx:355-361 · migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql:263-266 · migrations/999zl_il_debito_del_negozio_dopo_il_bonifico.sql:35",
+      "descrizione": "Il testo nuovo (payout.ts:2556) dice «Il prossimo bonifico non la toglie da solo: toglila tu, o chiedila al negozio». Ma «Bonifico fatto» manda p_importo_cents: totale (la cifra calcolata) e segna_bonifico_manuale rifiuta qualunque altra cifra con BONIFICO_CAMBIATO: una trattenuta fatta a mano non si può registrare. Nessun codice scrive saldato_il, quindi il debito resta aperto per sempre e contanti_da_recuperare continua a mostrarlo. Il commento cita segna_bonifico_fatto, che non esiste.",
+      "impatto": "Lunedì Nicola versa a Pane Quotidiano 41 € invece di 50 €, togliendo i 9 € come dice l'avviso, e preme «Bonifico fatto»: il registro dice 50 € versati, il debito da 9 € e «Da recuperare 9,00 €» restano aperti, e il lunedì dopo gli stessi 9 € si possono riprendere una seconda volta.",
+      "fix": "Finché manca un modo di chiudere il debito, togliere «toglila tu» dall'avviso e lasciare «chiedila al negozio»; oppure dare a segna_bonifico_manuale la trattenuta dei debiti aperti, che scrive saldato_il.",
+      "causa_radice": "Il debito si scrive ma non ha un ciclo di chiusura, e il testo suggerisce una trattenuta che il sistema non sa registrare.",
+      "prova": "grep -rn saldato_il lib app migrations (compare solo in lib/database.types.ts e nella migrazione 999zl); app/admin/payouts/page.tsx:355-361 passa p_importo_cents: totale",
+      "prova_tipo": "lettura-codice",
+      "prova_eseguita": false,
+      "esito_prova": null,
+      "perche_umano": null,
+      "verificato": false,
+      "verificato_da": null,
+      "gia_noto": null,
+      "perimetro_altrui": null,
+      "riservato": false
+    }
+  ],
   "scartati": [],
   "regressioni": [],
   "ricontrolli": [],
   "prove_per_la_palestra": [],
   "domande_per_nicola": [],
-  "conto": { "agenti": 0, "permesso_regista": null, "usd": null, "usd_perche": null, "token_sessione": {}, "token_subagenti": {}, "nota": "" }
+  "conto": {
+    "agenti": 1,
+    "permesso_regista": null,
+    "usd": 4.96,
+    "usd_perche": null,
+    "token_sessione": {
+      "turni": 25,
+      "input": 50,
+      "scritti_cache": 130148,
+      "letti_cache": 4054520,
+      "uscita": 22599,
+      "entrata_totale": 4184718
+    },
+    "token_subagenti": {
+      "agenti": 1,
+      "turni": 56,
+      "input": 112,
+      "scritti_cache": 178740,
+      "letti_cache": 7260822,
+      "uscita": 61951,
+      "entrata_totale": 7439674
+    },
+    "nota": "usd = usage.cost_usd di get_session (4,96 $, letto prima degli ultimi passi di chiusura). Il cercatore del lotto L01 ha consegnato il suo esito, poi il motore l'ha fermato per un controllo di sicurezza del modello (probabile falso allarme su un lavoro di sola lettura). Le sue quattro prove a comando le ha rilanciate il capo squadra: rosse come scritto. Nessun verificatore: nessun grave, bloccante o riservato."
+  }
 }
