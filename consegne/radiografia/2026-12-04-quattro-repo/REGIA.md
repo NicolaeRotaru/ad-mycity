@@ -1,14 +1,26 @@
 ---
 tipo: quaderno di bordo della regia
 data: 2026-12-04 12:55
-radiografia: consegne/radiografia/2026-12-04-quattro-repo (parte B) e consegne/radiografia/2026-12-04-funzione (parte A)
+radiografia: consegne/radiografia/2026-12-04-quattro-repo
+parte_a: consegne/radiografia/2026-12-04-funzione
 ---
 # Regia della radiografia delle quattro repo (4/12)
 
-**In parole semplici.** Si guardano tutte e quattro le repo: il codice nuovo del sito, com'è scritto il codice di mycity, N8N, SDG e la macchina.
-**Cosa cambia per te.** Due registe lavorano insieme: una per il sito, una per il resto. Ti scrivono solo alle fermate.
-**Cosa devi fare.** Niente fino alla fine, salvo un tetto passato, un pilota bocciato o un clic che solo tu puoi dare.
-**Cosa non ho verificato.** Le regole nuove (LEGGIMI, valida.mjs, sorveglia.sh) non hanno ancora girato su sessioni vere.
+## In parole semplici
+Questo è il quaderno della regista che guarda tutto tranne il sito. Si guardano quattro cose: com'è scritto il codice di mycity, N8N, SDG e la macchina. Un esempio: la prima onda apre cinque sessioni insieme. Una di queste guarda il codice dei pagamenti di mycity.
+
+## Cosa cambia per te
+Due registe lavorano insieme: una per il sito, una per il resto. Ti scrivono solo alle fermate.
+
+## Cosa devi fare
+Niente fino alla fine. Ti scrivono solo se si passa un tetto, se la prova della prima onda va male, o se serve un tuo clic.
+
+## Cosa non ho verificato
+Le regole nuove di questa cartella non hanno ancora guidato sessioni vere.
+
+---
+
+## Dettagli tecnici
 
 ## Le scelte di Nicola (4/12/2026 12:05, all'AD in session_015BmpnW4QoDwhmAxcHqAVrd)
 - «Fai partire la radiografia più grande, completa e profonda che riesci a fare»; poi (12:20): anche la qualità del codice di mycity, «da vero senior, più leggero e più facile da leggere, sicuro, performante», **solo analisi, niente modifiche**.

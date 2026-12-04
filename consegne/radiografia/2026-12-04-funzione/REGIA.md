@@ -5,10 +5,21 @@ radiografia: consegne/radiografia/2026-12-04-funzione
 ---
 # Regia del sito, parte A della radiografia delle quattro repo (4/12)
 
-**In parole semplici.** Si guarda il codice del sito cambiato dopo la ricerca del 2-3/12, più le voci aperte che quel codice tocca.
-**Cosa cambia per te.** Dodici sessioni in due onde; la regista ti scrive solo alle fermate.
-**Cosa devi fare.** Niente fino alla fine, salvo un tetto passato o un clic che solo tu puoi dare.
-**Cosa non ho verificato.** Il sito vero: le sessioni guardano la copia al commit aa6954b.
+## In parole semplici
+Questo è il quaderno della regista del sito. Si guarda il codice del sito cambiato dopo la ricerca del 2-3 dicembre: 10 modifiche, 116 file. Si ricontrollano anche 32 difetti già aperti che quelle modifiche toccano. Un esempio: il 3/12 è entrata la modifica che manda le foto dei resi nel deposito privato. Nessuna ricerca l'ha ancora guardata: qui la guarda la sessione della sicurezza.
+
+## Cosa cambia per te
+Dodici sessioni lavorano in due onde. La regista ti scrive solo alle fermate.
+
+## Cosa devi fare
+Niente fino alla fine. Ti scrive solo se si passa il tetto o se serve un tuo clic.
+
+## Cosa non ho verificato
+Il sito vero: le sessioni guardano una copia del codice, non il sito acceso.
+
+---
+
+## Dettagli tecnici
 
 ## Le scelte di Nicola (4/12/2026 12:05, all'AD in session_015BmpnW4QoDwhmAxcHqAVrd)
 - Tutto il piano delle quattro repo, tetto 1.150 $ in tutto; **a questa parte 200 $, regia e controllore finale compresi**.
