@@ -1,0 +1,210 @@
+{
+  "collaudatore": "K03",
+  "riparatori": [
+    "R02",
+    "R08",
+    "R12"
+  ],
+  "aggiornato": "2026-12-04 23:58",
+  "finita": false,
+  "voci": [
+    {
+      "id": "R02-001",
+      "chiave": "privacy-legale|il sito non dice chi c'è dietro: niente nome, sede, partita iva né pec, il titolare risulta solo «mycity»",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 1,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base 26910d1e523418c7bd6d30c1a81641af8a93b240^ --file lib/legal/titolare.ts,components/Footer.tsx --prove tests/unit/riparazione-r02-titolare-appena-ci-sono-i-dati.test.tsx --json"
+      }
+    },
+    {
+      "id": "R02-003",
+      "chiave": "microcopy|la pagina guadagni dice due giorni diversi per il bonifico dei contanti: «quando la cassa del fattorino viene controllata» e, subito sotto, «ogni lunedì»",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base 1e21765416311977a36e3a14a526fc414d70ca4a^ --file app/seller/earnings/page.tsx --prove tests/unit/riparazione-r02-guadagni-un-giorno-per-i-contanti.test.ts --json"
+      }
+    },
+    {
+      "id": "R02-005",
+      "chiave": "privacy-legale|il negozio che chiede di cancellare l'account mentre ha ancora un ordine o un bonifico aperto resta in attesa senza ricevere mai una spiegazione",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base 578a6fb1abe5f34adda79ca55a8f84051392c7d3^ --file app/api/cron/process-deletions/route.ts,lib/cron-cancellazioni.ts --prove tests/unit/riparazione-r02-negozio-in-attesa-sa-perche.test.ts --json"
+      }
+    },
+    {
+      "id": "R02-006",
+      "chiave": "privacy-legale|chi ha scritto una domanda sotto un prodotto se la vede togliere dopo una segnalazione senza ricevere né il motivo né come contestare",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base 0734664437573526c529b1de26f636273ba17ea9^ --file app/api/segnalazioni/esito/comunica.ts,app/api/segnalazioni/route.ts,app/admin/segnalazioni/page.tsx --prove tests/unit/riparazione-r02-domanda-tolta-avvisa-autore.test.ts,tests/unit/riparazione-r02-domanda-tolta-canale-autore.test.ts --json"
+      }
+    },
+    {
+      "id": "R02-008",
+      "chiave": "privacy-legale|la pulizia notturna cancella le foto della consegna e dei contanti dopo 90 giorni anche se c'è un reclamo ancora aperto, mentre l'informativa promette di tenerle fino alla chiusura della contestazione",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base 992ee975ba7bffaae6c98a8311c8ceec0c6ffe3e^ --file lib/privacy/potature-ritenzione.ts --prove tests/unit/riparazione-r02-foto-con-reclamo-aperto.test.ts --json"
+      }
+    },
+    {
+      "id": "R02-013",
+      "chiave": "privacy-legale|una recensione segnalata come falsa non si può accogliere né togliere",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno"
+    },
+    {
+      "id": "R08-001",
+      "chiave": "frontend-ux|la pagina di richiesta reso accetta il ripensamento anche su ordini di pane",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base a31fcf99b1454cfd456f0c827208fe715e00ac51^ --file app/orders/[id]/return/page.tsx --prove tests/unit/riparazione-r08-reso-pane-pagina.test.tsx,tests/unit/riparazione-r08-reso-pane-rotta.test.ts --json"
+      }
+    },
+    {
+      "id": "R08-002",
+      "chiave": "stati-ui|nel giorno in cui il negozio ha scritto «chiuso», la copertina della vetrina e le schede dei negozi dicono comunque «aperto ora»",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base fecb543396ceba886cdd7b7047b94c79039e2d44^ --file components/store-sections/HeroSection.tsx,components/StorePreviewCard.tsx,components/StoreListRow.tsx,app/stores/page.tsx --prove tests/unit/riparazione-r08-aperto-nei-giorni-chiusi.test.tsx --json"
+      }
+    },
+    {
+      "id": "R08-003",
+      "chiave": "architettura|da controllare sui dati: un negozio che oggi ha salvato 7 giorni vuoti diventa chiuso sempre appena esce la modifica",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base fe5d6046aae0cc4230c8fb26510b839dee15b2e7^ --file components/seller/StoreHoursEditor.tsx --prove tests/unit/riparazione-r08-settimana-tutta-chiusa.test.tsx --json"
+      }
+    },
+    {
+      "id": "R08-010",
+      "chiave": "frontend-ux|nei menu che devono scorrere la riga «cambia account» scende quando si apre la finestra",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base 1faf1a035b7f5a01722ed454ed470e8366950473^ --file components/account/CambiaAccount.tsx --prove tests/unit/riparazione-r08-cambia-account-scorrimento.test.tsx --json"
+      }
+    },
+    {
+      "id": "R08-011",
+      "chiave": "frontend-ux|col pagamento dell'abbonamento fallito il negozio in verifica riceve un link all'aiuto che per lui è chiuso",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base c6fcd792147464e6516e17fc8f5a5b51aeed9e2b^ --file components/seller/PianoNelProfilo.tsx --prove tests/unit/riparazione-r08-piano-in-verifica.test.tsx --json"
+      }
+    },
+    {
+      "id": "R08-012",
+      "chiave": "frontend-ux|mancano «finito per oggi» e «chiuso fino al…», promessi ai negozi della prima ondata",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base 9b8282e6c635e87e44fd00553de2f9bba9028a78^ --file components/seller/StoreHoursEditor.tsx --prove tests/unit/riparazione-r08-finito-per-oggi-e-chiuso-fino-al.test.tsx --json"
+      }
+    },
+    {
+      "id": "R08-013",
+      "chiave": "frontend-ux|la scheda della chat spegne applica su un alimento vecchio se la proposta nomina una sottocategoria che il server ignora",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base 87e81a89b58dd3ea91eb8eea0c5b21d0b4e87bea^ --file lib/products/prontoPerLaVendita.ts --prove tests/unit/riparazione-r08-sottocategoria-senza-categoria.test.ts --json"
+      }
+    },
+    {
+      "id": "R08-015",
+      "chiave": "frontend-ux|altri percorsi di facebook non elencati possono essere salvati come nome del profilo",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base 0efac8d859da2a2b9da3319662cf9d383269fd68^ --file lib/store-customization.ts --prove tests/unit/riparazione-r08-facebook-altri-percorsi.test.ts --json"
+      }
+    },
+    {
+      "id": "R12-002",
+      "chiave": "qa-flussi|se cade il filtro sul cliente stripe, una fattura d'abbonamento non pagata segna «in ritardo» e avvisa tutti i profili: nessuna prova lo vede",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R12m --base HEAD^ --file lib/stripe/webhook/abbonamenti.ts --prove tests/unit/riparazione-r12-fattura-non-pagata-solo-quel-cliente.test.ts --json  (HEAD=correzione rimessa sopra al commit locale «mutante» staccato da 298119b04c609bc0964b39102aff44ffd86bc8af; diff HEAD vs 298119b04c609bc0964b39102aff44ffd86bc8af: 0 righe)"
+      }
+    },
+    {
+      "id": "R12-004",
+      "chiave": "qa-flussi|su un pagamento arrivato a carrello scaduto o con fascia persa, il «non rimborsare se l’ordine è già nato» non ha prove in 2 posti",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R12m --base HEAD^ --file lib/stripe/webhook/pagamento-senza-ordine.ts,lib/stripe/webhook/fascia-al-pagamento.ts --prove tests/unit/riparazione-r12-ordine-gia-nato-non-si-rimborsa.test.ts --json  (HEAD=correzione rimessa sopra al commit locale «mutante» staccato da 07740c02d83f4d6680ca59fbd3759c7cdb1b450a; diff HEAD vs 07740c02d83f4d6680ca59fbd3759c7cdb1b450a: 0 righe)"
+      }
+    },
+    {
+      "id": "R12-005",
+      "chiave": "api-backend|il «nuovo ordine» rimesso in coda parte anche se l'ordine e' stato annullato nel frattempo",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R12 --base a93f66df718855250e313063626767ba795425e5^ --file app/api/cron/send-emails/route.ts --prove tests/unit/riparazione-r12-posta-rimandata-ordine-annullato.test.ts --json"
+      }
+    },
+    {
+      "id": "R12-009",
+      "chiave": "qa-flussi|nel reclamo non si può allegare la foto del prodotto rotto, mentre nel reso sì",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 2,
+        "comando": "nessuna prova rimessa possibile: la voce non ha un commit (il riparatore ha lasciato solo l'SQL nel referto)"
+      }
+    },
+    {
+      "id": "R12-011",
+      "chiave": "qa-flussi|due ordini dello stesso carrello possono finire a due fattorini diversi, e il secondo fa un viaggio intero per 1 euro",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno"
+    },
+    {
+      "id": "R12-013",
+      "chiave": "qa-flussi|il gps usato mentre «cerca» lavora non è coperto dalle prove: togliere il suo conteggio lascia verdi i test",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R12m --base HEAD^ --file components/StoreLocationPicker.tsx --prove tests/unit/riparazione-r12-gps-mentre-cerca.test.tsx --json  (HEAD=correzione rimessa sopra al commit locale «mutante» staccato da 15b57baf3c8a911840d13be65c010aa8d75798d9; diff HEAD vs 15b57baf3c8a911840d13be65c010aa8d75798d9: 0 righe)"
+      }
+    },
+    {
+      "id": "R12-016",
+      "chiave": "qa-flussi|il nome scritto alla registrazione si perde e il profilo resta senza nome",
+      "verdetto": "non_regge",
+      "giudizio": "nessuno"
+    }
+  ]
+}
