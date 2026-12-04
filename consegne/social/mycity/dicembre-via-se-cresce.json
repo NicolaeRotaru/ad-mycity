@@ -48,7 +48,7 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "DIPENDE DALLE VETRINE: disegna la via coi nomi di vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta di Pane Quotidiano (card #294); rimonta-tutto.sh lo mette da parte finché non lo è",
+   "DIPENDE DALLE VETRINE: cambia con vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta del negozio della prima vetrina (card #294); rimonta-tutto.sh lo mette da parte finché non lo è",
    "ESCE SOLO SE dal mercoledì prima si è accesa una vetrina nuova: si rigenera con N vero e prende il posto del pezzo del feed del giorno (mc-2026-12-16-feed, che resta archiviato). Se le vetrine sono le stesse, non esce: la stessa vetrina ogni settimana dice «non entra nessuno»",
    "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è un'attività di Piacenza entrata su MyCity. La prossima può essere la tua.»; con una sola: «La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.»",
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri",
@@ -107,7 +107,7 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "DIPENDE DALLE VETRINE: disegna la via coi nomi di vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta di Pane Quotidiano (card #294); rimonta-tutto.sh lo mette da parte finché non lo è",
+   "DIPENDE DALLE VETRINE: cambia con vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta del negozio della prima vetrina (card #294); rimonta-tutto.sh lo mette da parte finché non lo è",
    "ESCE SOLO SE dal mercoledì prima si è accesa una vetrina nuova: si rigenera con N vero e prende il posto del pezzo del feed del giorno (mc-2026-12-23-virale, che resta archiviato). Se le vetrine sono le stesse, non esce: la stessa vetrina ogni settimana dice «non entra nessuno»",
    "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è un'attività di Piacenza entrata su MyCity. La prossima può essere la tua.»; con una sola: «La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.»",
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri",
@@ -166,7 +166,7 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "DIPENDE DALLE VETRINE: disegna la via coi nomi di vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta di Pane Quotidiano (card #294); rimonta-tutto.sh lo mette da parte finché non lo è",
+   "DIPENDE DALLE VETRINE: cambia con vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta del negozio della prima vetrina (card #294); rimonta-tutto.sh lo mette da parte finché non lo è",
    "ESCE SOLO SE dal mercoledì prima si è accesa una vetrina nuova: si rigenera con N vero e prende il posto del pezzo del feed del giorno (mc-2026-12-30-feed, che resta archiviato). Se le vetrine sono le stesse, non esce: la stessa vetrina ogni settimana dice «non entra nessuno»",
    "testo della slide se le vetrine accese sono più di una: «Ogni vetrina accesa è un'attività di Piacenza entrata su MyCity. La prossima può essere la tua.»; con una sola: «La prima vetrina accesa è Pane Quotidiano. La prossima può essere la tua.»",
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri",

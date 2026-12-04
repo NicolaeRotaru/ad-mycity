@@ -41,8 +41,10 @@ VETRINE = json.load(open(os.environ.get('VETRINE') or os.path.join(QUI, 'vetrine
 N = VETRINE['accese']
 NOMI = VETRINE['nomi']
 assert N >= 0 and len(NOMI) >= min(N, 6), 'vetrine.json: servono i nomi delle vetrine accese (il disegno ne mostra 6)'
-DIPENDE = ('DIPENDE DALLE VETRINE: disegna la via coi nomi di vetrine.json. Si monta solo con «confermato»: true, '
-           'cioè dopo la risposta di Pane Quotidiano (card #294); rimonta-tutto.sh lo mette da parte finché non lo è')
+DIPENDE = ('DIPENDE DALLE VETRINE: cambia con vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta '
+           'del negozio della prima vetrina (card #294); rimonta-tutto.sh lo mette da parte finché non lo è')
+# i pezzi del calendario che cambiano con le vetrine, scritti anche a mano: non si affida tutto al campo via (terzo ricontrollo, T1)
+DIPENDE_ID = {'mc-2026-12-10-storia-4'}
 CONTA = ('via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di '
          'pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull\'ultima tenda); via.nomi = i loro nomi, solo col '
          'consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri')
@@ -267,7 +269,7 @@ for gg, (testo, adesivo, adesivo_testo, opzioni, via, fatti) in STORIE.items():
     if via is not None:
         st['via'] = dict(via)
     if gg == '10':
-        dc.append('se il primo negozio non dice sì: N = 0 nel generatore, e il testo diventa «Chi entra per primo accende la prima vetrina della via di MyCity»')
+        dc.append('se il primo negozio non dice sì: accese 0 in vetrine.json, e il testo diventa «Chi entra per primo accende la prima vetrina della via di MyCity»')
     V.append({
         'id': f'mc-{giorno}-storia-4', 'marchio': 'mycity', 'giorno': giorno, 'ora': '20:30', 'formato': 'storia',
         'canali': ['instagram', 'facebook'], 'campagna': CAMPAGNA, 'sostituisce': f'mc-{giorno}-storia-3',
@@ -307,9 +309,11 @@ for v in V + VIA_SE_CRESCE:
 
 
 for v in V + VIA_SE_CRESCE:  # i pezzi che cambiano con le vetrine si montano solo a vetrine confermate (secondo ricontrollo, S1)
-    if any((x.get('via') or {}).get('nomi') is not None for x in v.get('scene', []) + v.get('slide', []) + ([v['storia']] if v.get('storia') else [])):
+    if v['id'] in DIPENDE_ID or any((x.get('via') or {}).get('nomi') is not None for x in v.get('scene', []) + v.get('slide', []) + ([v['storia']] if v.get('storia') else [])):
         if DIPENDE not in v['da_confermare']:
             v['da_confermare'].insert(0, DIPENDE)
+
+assert DIPENDE_ID <= {v['id'] for v in V}, 'un pezzo di DIPENDE_ID non esiste più'
 
 
 def pubblico(v):  # solo i testi che il pubblico vede: le note per chi pubblica (da_confermare) restano fuori

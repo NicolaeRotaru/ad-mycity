@@ -16,14 +16,36 @@ cd "$QUI/../../../../creativi/studio-social"
 P="${PARALLELI:-3}"
 MC=../../consegne/social/mycity
 CONF=$(python3 -c "import json,sys; print('1' if json.load(open(sys.argv[1])).get('confermato') is True else '0')" "$QUI/vetrine.json")
-# i pezzi che cambiano con le vetrine: una riga «calendario id giorno» per ognuno (hanno un campo via con i nomi)
-DIP=$(python3 - "$MC/calendario-campagna-dicembre-2026.json" "$MC/calendario-gennaio-2027.json" <<'PY'
-import json, sys
-for cal in sys.argv[1:]:
+# i pezzi che cambiano con le vetrine: una riga «calendario id giorno» per ognuno. Li segna il generatore con la nota
+# «DIPENDE DALLE VETRINE» in testa a da_confermare (terzo ricontrollo, T1: il campo via da solo non basta).
+# Con --solo-via si aggiungono i pezzi già messi da parte in output/in-attesa-vetrine/, se stanno in un calendario.
+# A vetrine confermate, prima di montare: ogni via coi nomi deve dire le vetrine di vetrine.json (T2), se no si ferma.
+DIP=$(python3 - "$QUI/vetrine.json" "$CONF" "${1:-}" "$MC/calendario-campagna-dicembre-2026.json" "$MC/calendario-gennaio-2027.json" \
+      "$MC/dicembre-via-se-cresce.json" "$MC/gennaio-riserve.json" <<'PY'
+import json, os, sys
+vet, conf, modo, cals, ris = json.load(open(sys.argv[1])), sys.argv[2] == '1', sys.argv[3], sys.argv[4:6], sys.argv[6:]
+attesi = (vet['accese'], vet['nomi'][:vet['accese']])
+dove, righe, male = {}, [], []
+for cal in cals + ris:
     for v in json.load(open(cal)):
+        if cal in cals:
+            dove[v['id']] = (cal, v['giorno'])
         el = v.get('scene', []) + v.get('slide', []) + ([v['storia']] if v.get('storia') else [])
-        if any((x.get('via') or {}).get('nomi') is not None for x in el):
-            print(cal, v['id'], v['giorno'])
+        for x in el:
+            via = x.get('via') or {}
+            if 'nomi' in via and (via.get('accese'), via['nomi']) != attesi:
+                male.append(v['id'])
+        if cal in cals and any(str(d).startswith('DIPENDE DALLE VETRINE') for d in v.get('da_confermare') or []):
+            righe.append(v['id'])
+if conf and male:
+    sys.exit('i calendari non dicono le vetrine di vetrine.json (' + ', '.join(sorted(set(male))) + '): rilancia i due generatori')
+if modo == '--solo-via' and os.path.isdir('output/in-attesa-vetrine/mycity'):
+    for g in sorted(os.listdir('output/in-attesa-vetrine/mycity')):
+        for i in sorted(os.listdir('output/in-attesa-vetrine/mycity/' + g)):
+            if i in dove and i not in righe:
+                righe.append(i)
+for i in righe:
+    print(dove[i][0], i, dove[i][1])
 PY
 )
 if [ "${1:-}" = "--solo-via" ]; then
@@ -31,6 +53,12 @@ if [ "${1:-}" = "--solo-via" ]; then
   while read -r cal id giorno; do
     [ -n "$id" ] && node rendi.mjs --calendario "$cal" --id "$id"
   done <<< "$DIP"
+  MANCA=""
+  while read -r cal id giorno; do
+    if [ -n "$id" ] && [ ! -d "output/mycity/$giorno/$id" ]; then MANCA="$MANCA $id"; fi
+  done <<< "$DIP"
+  if [ -n "$MANCA" ]; then echo "ERRORE: non montati:$MANCA"; exit 1; fi
+  echo "pezzi della via rimontati: $(grep -c . <<< "$DIP")"
 else
   node rendi.mjs --calendario $MC/calendario-campagna-dicembre-2026.json --da 2026-12-07 --a 2027-01-01 --paralleli "$P"
   for m in mycity sdg; do

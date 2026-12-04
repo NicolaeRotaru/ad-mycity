@@ -436,10 +436,10 @@
   "primo_commento": null,
   "etichetta_ai": false,
   "da_confermare": [
-   "DIPENDE DALLE VETRINE: disegna la via coi nomi di vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta di Pane Quotidiano (card #294); rimonta-tutto.sh lo mette da parte finché non lo è",
+   "DIPENDE DALLE VETRINE: cambia con vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta del negozio della prima vetrina (card #294); rimonta-tutto.sh lo mette da parte finché non lo è",
    "il sì scritto del titolare di Pane Quotidiano: la sua vetrina accesa per prima nella via di MyCity, col nome sulla tenda (card #294)",
    "prende il posto di mc-2026-12-10-storia-3 del calendario base (20:30), che resta archiviata: il ritmo resta 3 storie al giorno",
-   "se il primo negozio non dice sì: N = 0 nel generatore, e il testo diventa «Chi entra per primo accende la prima vetrina della via di MyCity»",
+   "se il primo negozio non dice sì: accese 0 in vetrine.json, e il testo diventa «Chi entra per primo accende la prima vetrina della via di MyCity»",
    "via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull'ultima tenda); via.nomi = i loro nomi, solo col consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri"
   ],
   "stato": "da_approvare"

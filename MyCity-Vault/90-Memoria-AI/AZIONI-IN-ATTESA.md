@@ -92,13 +92,14 @@ Dettagli: le foto sono nei campi `foto_ai` dei calendari, le clip in `video_ai`.
 
 ---
 
-### 🔴 #294 — Chiedi a Pane Quotidiano il sì per la prima vetrina accesa · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 01:27 · @content-social
+### 🔴 #294 — Chiedi a Pane Quotidiano il sì per la prima vetrina accesa · ⏳ accodata 2026-12-03 23:20, riscritta 2026-12-04 01:43 · @content-social
 
 **In parole semplici.** Nella campagna c'è una via disegnata: ogni vetrina accesa è un negozio entrato su MyCity. Giovedì 10 dicembre esce il benvenuto a Pane Quotidiano (card #287). La stessa sera la sua vetrina può diventare la prima accesa, col nome sulla tenda. Serve il suo sì, e conviene chiederlo nello stesso messaggio della #287.
 
 **Cosa cambia per te.** Per un negoziante vedere un collega già dentro conta più di qualunque frase. La prima vetrina accesa è la prova che MyCity c'è davvero.
 
 **Cosa devi fare tu.** Mandargli il messaggio già scritto entro mercoledì 9 dicembre. Lo trovi nel documento della campagna, sezione «I messaggi pronti». Poi dimmi cosa ha risposto.
+Se non risponde entro mercoledì 9 alle 20:00, propongo che il silenzio valga come no: la storia del 10 dicembre esce senza il suo nome, e se poi dice sì la rimonto. Se preferisci un'altra regola, dimmelo.
 
 **Cosa non ho verificato.** Che Pane Quotidiano voglia anche ripubblicare la storia: il messaggio glielo chiede, ma è facoltativo.
 

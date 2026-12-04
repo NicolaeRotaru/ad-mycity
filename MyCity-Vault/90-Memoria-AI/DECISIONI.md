@@ -2401,3 +2401,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** il secondo ricontrollo (2026-12-04 01:24) ha trovato che il piano B cambiava i testi ma non i video già montati, e che il numero delle vetrine stava in due programmi.
 - **Scelta:** il numero e i nomi delle vetrine stanno in un file solo, vetrine.json, letto da tutti e due i generatori. Finché Pane Quotidiano non risponde, i 7 pezzi che disegnano la via col suo nome si montano ma restano da parte, fuori dal pacchetto. Dopo la risposta si rimontano solo quelli, e le voci dei reel cambiati si rifanno intere con lo stesso strumento del resto.
 - **Perché:** il 10 dicembre una storia col nome di un negozio che ha detto no sarebbe un torto a un negozio vero. Provato con un montatore finto: i 7 pezzi vanno da parte, e senza conferma il rimontaggio rifiuta di partire.
+
+## 2026-12-04 01:44 — Campagna per i negozianti: il rimontaggio dei pezzi della via si ferma se qualcosa non torna 🟡
+- **Cosa:** il terzo ricontrollo (2026-12-04 01:40) ha trovato che, con 0 vetrine, il rimontaggio saltava in silenzio il reel del 28 gennaio. Più quattro minori.
+- **Correzioni:** i pezzi che cambiano con le vetrine sono segnati anche a mano nei generatori; il rimontaggio li sceglie da quel segno, si ferma se i calendari non dicono le vetrine del file, e si ferma se un pezzo non si monta. Provato con un montatore finto in cinque casi.
+- **Proposta per Nicola (card #294):** se Pane Quotidiano non risponde entro mercoledì 9 dicembre alle 20:00, il silenzio vale come no, e la storia del 10 dicembre esce senza il suo nome. Decide lui.

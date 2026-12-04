@@ -1,46 +1,129 @@
 ---
 tipo: collaudo
-data: 2026-12-04 01:24
+data: 2026-12-04 01:40
 da: 2026-12-07
 a: 2027-01-31
 marchi: [mycity]
 esito: da correggere
-note: Secondo ricontrollo del 4/12 alle 01:24. Chiusi tutti gli 11 difetti delle 01:10, e il freno sul nome dei negozi funziona. Aperti 2. Un grave sul cambio delle vetrine accese: il numero è copiato in due file e 7 pezzi col nome non hanno un passo per rimontarli. Un minore di forma, un pronome senza il suo nome.
+note: Terzo ricontrollo del 4/12 alle 01:40. Chiuso il minore del pronome. Delle vetrine reggono la casa unica del numero e i pezzi col nome tenuti da parte. Aperti 5. Un grave: nel ramo del no si perde il reel di fine gennaio. Gli altri quattro sono minori, e ci sono due osservazioni.
 ---
 
 # Collaudo della campagna «Piacenza resta accesa», versione per i titolari
 
-> **In due righe.** Le undici correzioni tengono, e il nome della prima vetrina viene sempre dalla lista dei negozi che hanno detto sì.
-> Resta un grave nel piano B: se Pane Quotidiano dice no, nessuna istruzione dice di rifare i pezzi già montati col suo nome.
+> **In due righe.** Le vetrine accese ora stanno in un file solo, e i sette pezzi col nome restano da parte finché Pane Quotidiano non risponde.
+> Resta un grave: se dice no, la procedura scritta rimonta sei pezzi su sette e perde il reel del 28 gennaio, senza avvisare.
 
 ## In parole semplici
-Ho ricontrollato le correzioni agli 11 difetti del ricontrollo di prima. Non mi sono fidato dell'elenco: ho rifatto girare i due programmi che scrivono i calendari, in quattro casi.
-Il primo caso è oggi. Nel secondo Pane Quotidiano dice no, nel terzo dice no ed entra un'altra bottega. Nel quarto le vetrine accese sono due.
+Ho ricontrollato le due correzioni chieste al secondo ricontrollo. Non mi sono fidato dell'elenco: ho rifatto girare i due programmi che scrivono i calendari, in quattro casi.
+I casi sono quattro: oggi, il no di Pane Quotidiano, un'altra bottega al suo posto, due vetrine accese.
 I file di oggi tornano identici a quelli salvati, e il controllo automatico è verde in tutti e quattro i casi.
-Il nome di un negozio che non ha detto sì ora ferma i programmi: l'ho messo apposta in un testo, e si sono fermati tutti e due.
-Gli 11 difetti sono chiusi. Resta però **1 grave**, che al ricontrollo di prima mi era sfuggito, e c'è **1 minore** nuovo.
+Poi ho provato il programma che rimonta i video, in una copia della cartella, con un finto montatore che crea solo le cartelle.
+Fa quello che promette: mette da parte i sette pezzi, non cancella niente, e non rimonta la via finché le vetrine non sono confermate.
 
-Il grave è nel piano B, cioè in cosa si fa se Pane Quotidiano dice no.
-Esempio: prima del 7 dicembre si montano tutti i video, anche quelli di gennaio, con la vetrina di Pane Quotidiano accesa e il suo nome sulla tenda. Mercoledì 9 dicembre Pane Quotidiano dice no.
-La card scrive «cambio un numero nel programma». Ma il numero sta in due programmi, uno per dicembre e uno per gennaio, e nessuna istruzione dice di rimontare i sette pezzi già fatti. Giovedì 10 uscirebbe la storia col suo nome.
+Il minore di forma è chiuso: i pezzi dicono «accetti l'ordine».
+Il grave è chiuso solo a metà. Il numero delle vetrine ha una casa sola, ma il passo per rimontare i pezzi ha un buco.
+Esempio: mercoledì 9 dicembre Pane Quotidiano dice no. Si segue la procedura scritta: vetrine a zero, programmi rilanciati, voci rifatte, poi il rimontaggio dei pezzi della via.
+Il rimontaggio rifà sei pezzi e salta il reel del 28 gennaio, perché a zero vetrine quel reel non porta più nessun nome. Il programma finisce senza errori.
+Così giovedì 28 gennaio, ultimo giorno della campagna, il reel manca. L'unica copia montata è quella messa da parte, col nome del negozio che ha detto no.
 
 ## Cosa cambia per te
-Le frasi sono giuste in tutti e quattro i casi. Il rischio sta in un passaggio fatto a mano, il giorno in cui arriva la risposta di Pane Quotidiano.
-Si chiude con poco: il numero delle vetrine in un posto solo, letto da tutti e due i programmi, e l'elenco scritto dei sette pezzi da rimontare. In alternativa, quei sette pezzi si montano solo dopo la risposta.
+Oggi non cambia niente: finché Pane Quotidiano non risponde, i sette pezzi restano fuori dal pacchetto, ed è giusto così.
+Il rischio arriva il giorno del no, uno dei due esiti possibili. Si chiude con poco: il rimontaggio deve rifare sempre tutti e sette i pezzi, anche quelli che hanno perso il nome.
+I quattro minori stanno nel piano B: manca un controllo, manca una regola, e due istruzioni sono vecchie o incomplete. Nessuno cambia un testo pubblico di oggi.
 
 ## Cosa devi fare
-- Far chiudere il grave entro martedì 8 dicembre, prima della risposta di Pane Quotidiano.
-- Correggere il minore, un pronome che non si capisce a chi va: è spiegato più sotto.
+- Far chiudere il grave prima di mercoledì 9 dicembre, il giorno in cui è chiesta la risposta di Pane Quotidiano.
+- Decidere cosa vale se Pane Quotidiano non risponde entro il 9. Nessun documento lo dice, e la sera del 10 dicembre mancherebbe una storia. Io consiglio: il silenzio vale come no.
 - La prova dell'avviso su un iPhone vero resta tua: è già scritta nella card della campagna.
 
 ## Cosa non ho verificato
-- **Il sito pubblicato.** Ho letto la copia del codice ferma al 3 dicembre alle 22:22.
-- **Le voci rifatte del 15 e del 19 gennaio.** I testi e le durate tornano coi file, ma non le ho ascoltate.
-- **Il nome sulla tenda.** L'ho letto nei campi del calendario. I video non sono ancora montati, quindi non l'ho visto in un'immagine.
-- **Gli ordini consegnati finora, cioè 0.** È un dato del database, e non l'ho interrogato.
+- **Il montaggio vero.** Il finto montatore crea solo le cartelle. Non ho montato i video, quindi non ho visto il nome sulla tenda in un'immagine.
+- **Le voci.** In questo giro non sono cambiate. Testi e durate tornano coi file, ma non le ho ascoltate, e non ho provato il metodo nuovo dell'altra sessione.
+- **I fatti contro il codice del sito.** In questo giro nessun fatto è cambiato, e non li ho riletti: valgono le prove dei giri prima.
 - **Il controllo della coerenza dei fatti.** Non l'ho rifatto girare, perché scrive un file di stato.
 
-## Secondo ricontrollo
+## Terzo ricontrollo
+**Cosa è chiuso.**
+- Il numero e i nomi delle vetrine stanno in un file solo, letto da tutti e due i programmi. Nei programmi non resta nessuna copia.
+- I sette pezzi col nome portano in testa la nota «dipende dalle vetrine». Senza conferma, il rimontaggio li sposta da parte e salta i post della via.
+- Il rimontaggio dei soli pezzi della via si rifiuta di partire senza conferma.
+- Un montaggio vecchio messo da parte prende data e ora nel nome: non si perde niente.
+- Il documento della campagna e la card dicono di rifare intere le voci dei reel cambiati, con lo stesso strumento del resto.
+- «Accetti l'ordine» è scritto nella storia del 27 dicembre, il 9 gennaio, il 24 gennaio e nel punto 3 del 15 gennaio.
+
+**Il grave: a zero vetrine il rimontaggio perde il reel del 28 gennaio.**
+- Il rimontaggio sceglie i pezzi da rifare guardando i calendari nuovi: prende quelli che hanno ancora un nome sulla via.
+- A zero vetrine il reel del 28 gennaio cambia due frasi della voce, le durate e i testi. Però la sua via non porta più nomi, e il rimontaggio lo salta.
+- L'ho provato nella copia: sei pezzi rimontati su sette, nessun errore, nessun avviso. Quel giorno in uscita ci sono solo le tre storie.
+- Il reel resta solo fra i pezzi messi da parte, con la frase «Nella via di MyCity la prima vetrina è accesa: Pane Quotidiano».
+
+**I quattro minori.**
+- Il rimontaggio non controlla che i calendari siano stati rifatti dopo il cambio delle vetrine. Se quel passo si salta, monta il nome di Pane Quotidiano anche a zero vetrine: sette pezzi e sei post.
+- Il documento della campagna, al «mercoledì della via», rimonta solo i post della via. Con due vetrine cambiano anche i pezzi del 6 e del 28 gennaio, che resterebbero vecchi. Il file delle vetrine invece dà la procedura giusta.
+- Due pezzi, la storia del 10 dicembre e il reel del 7 gennaio, hanno note che dicono ancora «cambia il numero nel generatore». Quella del 7 gennaio dice di rifare la voce col vecchio strumento, che ora il documento vieta.
+- Se Pane Quotidiano non risponde, nessun documento dice cosa fare. La storia del 10 dicembre alle 20:30 resta da parte, e quella che sostituiva è archiviata: quella sera le storie sarebbero due invece di tre.
+
+**Due osservazioni, non difetti.**
+- Nella voce del 15 gennaio resta «lo accetti dal sito». L'ordine è nominato tre frasi prima, e la scritta sullo schermo dice «Arriva l'ordine». Si capisce, anche se il nome più vicino è «il cliente».
+- La nota «dipende dalle vetrine» nomina sempre Pane Quotidiano, anche quando il primo negozio è un altro. È interna, ma può confondere chi pubblica.
+
+---
+
+## Dettagli tecnici
+
+### 000. Terzo ricontrollo del 2026-12-04 01:40
+
+Commit ricontrollato: `a184b4ca2` («Campagna per i negozianti: il piano B copre anche i video»), confrontato con `f14a54d6c`. In mezzo c'è `e8d8024ee`, che aggiunge a CAMPAGNA.md il metodo nuovo delle voci.
+
+#### 000.1 Come ho ricontrollato
+- **Generatori rifatti girare** su copie con l'uscita in una cartella a parte e `VETRINE=<file di prova>`. Col `vetrine.json` del deposito ridanno i 4 file identici (`cmp`). Nessun letterale `N =` o `NOMI =`: ora c'è `N = VETRINE['accese']`, `NOMI = VETRINE['nomi']` (`pezzi-dicembre-mycity.py:40-42`, `pezzi-gennaio-titolari.py:41-43`).
+- **Quattro scenari:** n1 (il deposito), n0 (`accese 0`, `nomi []`), bp (`['Bottega Prova']`), n2 (Pane Quotidiano e Bottega Prova). Fra n1 e gli altri tre cambiano sempre gli stessi pezzi: `mc-2026-12-10-storia-4` e i 6 di gennaio (`06-feed`, `06-storia-3`, `07-feed`, `07-storia-3`, `28-storia-2`, `28-feed`). Nessun altro pezzo cambia, nessun id compare o sparisce.
+- **La selezione di `rimonta-tutto.sh`** (righe 19-25, `(x.get('via') or {}).get('nomi') is not None`), rifatta sulle stesse uscite: n1, bp e n2 danno i 7 pezzi. n0 ne dà 6: manca `mc-2027-01-28-feed`, perché la sua prima scena (`scene[0]`) diventa `via: {'accese': 0}`, senza `nomi`. Il reel del 7/12 e la storia 4 del 9/12 non sono nella lista e non cambiano negli scenari: giusto.
+- **La nota DIPENDE** sta sugli stessi pezzi della selezione, in ogni scenario, più i 3 post della via di dicembre e le 3 riserve quando escono.
+- **Pane Quotidiano nei testi pubblici** (campi pubblici estratti uno per uno): 0 volte in n0 e in bp. Nelle note interne: 7 in n0 e 14 in bp, tutte nella nota DIPENDE e nella nota del 7/1.
+- **Controllo automatico**, uscita letta direttamente: 0 sui 4 file del deposito. Dicembre e via con `--aggiunta`, gennaio con `--da 2027-01-02 --a 2027-01-31` (anche con `--campagna mycity-2027-01`), riserve con `--riserve`. Uscita 0 anche su tutte le uscite di n0, bp e n2. Con `--da 2027-01-01` gennaio è rosso («2027-01-01: giorno senza contenuti»), ma il comando di CAMPAGNA.md:199 parte dal 2: non è un difetto.
+- **`rimonta-tutto.sh` provato** in una copia dell'albero, con un `rendi.mjs` finto che crea `<out>/<marchio>/<giorno>/<id>/` coi filtri veri (`--id`, `--da`, `--a`). Il calendario SDG è sostituito da `[]` e non è collaudato. Sei casi:
+
+| Caso | Situazione | Risultato |
+|---|---|---|
+| A | `confermato: false`, montaggio intero | uscita 0; 7 cartelle in `output/in-attesa-vetrine/mycity/`; 141 pezzi in `output/mycity`; 0 riserve |
+| B | `--solo-via` con `confermato: false` | «vetrine.json non è confermato…», uscita 1 |
+| C | montaggio intero ripetuto | il montaggio vecchio diventa `mc-2026-12-10-storia-4-20261204-012946`, con l'ora di Piacenza (riga 46) |
+| D | `confermato: true`, `--solo-via` | 7 pezzi rimontati, più 3 post della via e 3 riserve in `output/riserve` |
+| E | ramo del no secondo la procedura scritta: calendari n0, `accese 0`, `confermato: true`, `--solo-via` | 6 pezzi; `output/mycity/2027-01-28/` contiene solo le storie 1, 2 e 3; uscita 0. È T1 |
+| F | `accese 0`, `confermato: true`, generatori **non** rilanciati, `--solo-via` | 7 pezzi e 6 post montati con `nomi: ['Pane Quotidiano']`, uscita 0, nessun avviso. È T2 |
+
+- **Testi pubblici:** il dump ha 753 righe come al secondo ricontrollo, e cambiano 5 righe, tutte di S2. Restano tre «lo accetti», tutte al 15/1: voce della scena 4, TikTok, storia 3.
+- **Storie:** nessuna oltre 15 parole, nemmeno separando gli apostrofi. Nessuna è uguale a un'altra. La storia 4 del 27/12 ora ha 13 parole, 14 con l'apostrofo.
+- **Voci:** nessun file sotto `creativi/` è cambiato fra i due commit. Nei 10 reel con voce `durate.json` torna coi testi delle scene, e gli audio ci sono tutti. Negli scenari le voci cambiano solo dove i documenti lo dicono: n0 il 7/1 (una frase) e il 28/1 (due frasi); n2 il 28/1 intero; bp nessuna.
+- **`rendi.mjs` non si ferma** se la voce non torna col testo: scrive solo l'impronta (righe 159-171), che `controlla-premium.mjs` confronta dopo.
+- **Documenti:** letto il diff di CAMPAGNA.md e della card #294. `si-capisce` è verde su CAMPAGNA.md. Nessun programma legge `in-attesa-vetrine` (grep: solo `rimonta-tutto.sh` e CAMPAGNA.md).
+
+#### 000.2 Lo stato dei 2 difetti del secondo ricontrollo
+| Difetto | Stato | Prova |
+|---|---|---|
+| S1 vetrine copiate e pezzi senza passo per rimontarli | chiuso a metà | Casa unica: `vetrine.json`, letto da tutti e due i generatori, uscite identiche. Pezzi da parte: casi A-D. Il passo per rimontare c'è, ma nel ramo del no perde il 28/1 (T1). Lo strumento delle voci è giusto in CAMPAGNA.md e nella card, ma la nota del 7/1 dice ancora il contrario (T4). |
+| S2 «lo accetti» | chiuso | «accetti l'ordine» nella storia 4 del 27/12, nella didascalia del 9/1, nella scena 4 e nella didascalia del 24/1, e al punto 3 della didascalia del 15/1. Il 24/1 non ha voce. |
+
+#### 000.3 Difetti (5: 1 grave, 4 minori)
+| N | Voce | Gravità | Prova | Correzione proposta |
+|---|---|---|---|---|
+| T1 | `mc-2027-01-28-feed`; `rimonta-tutto.sh` righe 19-30 (selezione e ramo `--solo-via`); la procedura in `vetrine.json` («come_si_usa»), in CAMPAGNA.md:206 e nella card #294 | grave | Caso E. A `N = 0` la prima scena del 28/1 (`scene[0]`) diventa `via: {'accese': 0}`, senza `nomi`: il pezzo esce dalla selezione e perde la nota DIPENDE. Però cambia: voce della scena 1 da «Nella via di MyCity la prima vetrina è accesa.» a «La via di MyCity aspetta la prima vetrina.»; scena 2 da «La seconda può essere la tua.» a «Può essere la tua.»; durate 3,5→3, 6→5,5, 4,5→4; scena 5 da «Accendi la seconda vetrina.» a «Accendi la prima vetrina.»; didascalia e TikTok. Seguendo la procedura scritta, `--solo-via` rimonta 6 pezzi ed esce con 0. In `output/mycity/2027-01-28/` il reel non c'è. L'unica copia è `output/in-attesa-vetrine/mycity/2027-01-28/mc-2027-01-28-feed`, montata col testo che nomina Pane Quotidiano. | ① Nel generatore di gennaio, il 28/1 scrive `nomi: []` anche a `N = 0`, come già fa la storia del 10/12 (`{'accese': 0, 'nomi': [], 'natale': true}`): la chiave resta e la nota DIPENDE pure. ② In più, `--solo-via` prende anche gli id già messi da parte in `output/in-attesa-vetrine/mycity/*/*`, e alla fine esce con errore se uno di loro non ha la sua cartella in `output/mycity`. Riprova: il caso E deve rimontare 7 pezzi e mettere il 28/1 in `output/mycity`. |
+| T2 | `rimonta-tutto.sh`, ramo `--solo-via` (righe 18-30) | minore | Caso F. Il ramo legge solo `confermato` e non confronta i calendari con `vetrine.json`. Con `accese 0` e i calendari non rilanciati, monta 7 pezzi e 6 post con `nomi: ['Pane Quotidiano']`, uscita 0. Il freno sul nome dei generatori non scatta, perché i generatori non girano. | Prima di montare, ogni `via.nomi` dei calendari deve stare dentro `nomi[:accese]` di `vetrine.json`, altrimenti uscita ≠0 con «rilancia i generatori». Oppure il ramo rilancia da sé i due generatori. Riprova: il caso F deve fermarsi. |
+| T3 | CAMPAGNA.md:218 «Il mercoledì della via»; i 6 pezzi di gennaio della selezione; PIANO-PUBBLICITA.md:75 | minore | CAMPAGNA.md:218 dice: aggiorna `vetrine.json`, rilancia i generatori, «rimonta i post della via con `node rendi.mjs … --id <id>`». In n2 cambiano anche i 6 pezzi di gennaio: il 28/1 passa da 5 a 6 scene, con la voce tutta nuova («Il sette dicembre questa via era buia.»…). Seguendo la riga 218, quei pezzi restano col montaggio a una vetrina, e il 28/1 direbbe «La seconda può essere la tua» con due vetrine accese. PIANO-PUBBLICITA.md:75 sponsorizza il 28/1 solo con `N` ≥ 2: proprio il caso in cui resta vecchio. `vetrine.json` («come_si_usa») dà invece la procedura completa. | CAMPAGNA.md:218 rimanda alla stessa procedura di `vetrine.json`: rifai intere le voci cambiate, poi `bash rimonta-tutto.sh --solo-via`, che monta anche i post della via. Via il `node rendi.mjs --id` a mano. |
+| T4 | `mc-2026-12-10-storia-4` e `mc-2027-01-07-feed`, campo `da_confermare` (da `pezzi-dicembre-mycity.py:270` e `pezzi-gennaio-titolari.py:302`); PIANO-PUBBLICITA.md:75 | minore | La storia del 10/12: «se il primo negozio non dice sì: N = 0 nel generatore…». Il 7/1: «se Pane Quotidiano non dice sì: N = 0 nel generatore… si rifà la voce (genera-voce-kokoro.py la rifà da sola, perché il testo cambia)». PIANO-PUBBLICITA.md:75: «solo con `N` ≥ 2 nel generatore». CAMPAGNA.md:204 dice che N e NOMI «non si scrivono più nel codice», e CAMPAGNA.md:206 «Non usare `genera-voce-kokoro.py` da solo se il reel è stato fatto con Qwen3». La nota dice il contrario sul pezzo sponsorizzato. | Il 10/12: «se il primo negozio non dice sì: `accese` 0 in `vetrine.json`…». Il 7/1: «si rifà intera la voce, con lo stesso strumento del resto del reel». PIANO-PUBBLICITA.md:75: «con `accese` ≥ 2 in `vetrine.json`». |
+| T5 | `mc-2026-12-10-storia-4` (20:30, `sostituisce: mc-2026-12-10-storia-3`); CAMPAGNA.md:35 e :167; card #294; `vetrine.json` | minore | Nessuna regola per il silenzio: grep di «non risponde» e «silenzio» in CAMPAGNA.md, `vetrine.json` e card #294, nessun risultato. Con `confermato: false` al 10/12 la storia 4 resta in `in-attesa-vetrine` (caso A). La sua nota dice che la storia 3 del base «resta archiviata»: alle 20:30 del 10/12 non esce nessuna storia, contro «il ritmo resta 3 storie al giorno». | Una riga in CAMPAGNA.md, nella card #294 e in `vetrine.json`: «se entro mercoledì 9 alle [ora] non risponde, vale come no: `accese` 0, `confermato` true, procedura del no». La scelta della regola è di Nicola. |
+
+#### 000.4 Osservazioni, non difetti
+- `mc-2027-01-15-feed`, voce della scena 4: «Tre: lo accetti dal sito, e prepari quello che ha chiesto.» L'ordine è nella scena 1 («Un ordine su MyCity, passo per passo.»), e la scritta della scena 2 dice «1. Arriva l'ordine.». Il «lo» non può essere l'email, che è femminile, ma il nome maschile più vicino è «il cliente» (scena 2). Cambiarlo vuol dire rifare la voce. Il TikTok e la storia 3 del 15/1 sono chiari.
+- La nota DIPENDE nomina sempre «la risposta di Pane Quotidiano (card #294)», anche con un altro negozio in `nomi` (13 volte in bp). Non è pubblica.
+- Dopo `--solo-via` la copia vecchia resta in `in-attesa-vetrine`: archiviata, non cancellata, come vuole la regola. Chi pubblica deve prendere solo da `output/mycity`.
+
+### 00. Secondo ricontrollo del 2026-12-04 01:24
+
+Commit ricontrollato: `f14a54d6c` («Campagna per i negozianti: corretti gli errori del ricontrollo»), confrontato con `f0219f65b`.
+
+#### 00.0 In parole semplici, com'era alle 01:24
 **Cosa è chiuso.**
 - Il nome della prima vetrina viene sempre dalla lista, anche nella nota sul consenso. Con un'altra bottega al posto di Pane Quotidiano, il suo nome non compare più in nessun testo pubblico.
 - Il post della via del 23 dicembre prende il posto del pezzo vero di quel giorno.
@@ -64,14 +147,6 @@ Si chiude con poco: il numero delle vetrine in un posto solo, letto da tutti e d
 **Due osservazioni, non difetti.**
 - La storia del 22 gennaio dice «Il cliente paga in contanti alla consegna». È vero al lancio. Se prima del 22 si accende la carta, va cambiata.
 - Nel caso dell'altra bottega, le note interne per chi pubblica nominano ancora Pane Quotidiano. Non si vedono, ma confondono chi pubblica.
-
----
-
-## Dettagli tecnici
-
-### 00. Secondo ricontrollo del 2026-12-04 01:24
-
-Commit ricontrollato: `f14a54d6c` («Campagna per i negozianti: corretti gli errori del ricontrollo»), confrontato con `f0219f65b`.
 
 #### 00.1 Come ho ricontrollato
 - **Generatori rifatti girare** su copie con l'uscita in una cartella a parte. Con `N = 1` e Pane Quotidiano ridanno i 4 file del deposito identici (`cmp`).

@@ -72,7 +72,7 @@ Ogni mercoledì mattina il conto entra nella riga dei numeri della campagna: eur
 
 ## Dettagli tecnici
 - Registro dei fatti: `social.ritmo` (budget). Card: #296 in `MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md`.
-- Pezzi da sponsorizzare: `mc-2026-12-07-campagna`, `mc-2026-12-08-campagna`, `mc-2027-01-07-feed`, più quelli scelti dai numeri. `mc-2027-01-28-feed` solo con `N` ≥ 2 nel generatore (collaudo del 2026-12-04, G5).
+- Pezzi da sponsorizzare: `mc-2026-12-07-campagna`, `mc-2026-12-08-campagna`, `mc-2027-01-07-feed`, più quelli scelti dai numeri. `mc-2027-01-28-feed` solo con `accese` ≥ 2 in `vetrine.json` (collaudo del 2026-12-04, G5).
 - Link: `utm_source=instagram|facebook`, `utm_medium=paid_social`, `utm_campaign=mycity-accesa-2026-12` a dicembre e `mycity-2027-01` a gennaio.
 - La versione per i cittadini di questo piano è in `archivio-versione-cittadini/PIANO-PUBBLICITA.md`.
 - Fonti web lette prima del 2026-12-04 00:10: https://www.pmi.it/impresa/pubblicita-e-marketing/466560/facebook-e-instagram-ads-come-impostare-e-suddividere-il-budget.html · https://www.shopify.com/it/blog/inserzioni-facebook · https://meteoraweb.com/docs/meta-ads-prima-campagna

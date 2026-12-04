@@ -42,8 +42,11 @@ VETRINE = json.load(open(os.environ.get('VETRINE') or os.path.join(QUI, 'vetrine
 N = VETRINE['accese']
 NOMI = VETRINE['nomi']
 assert N >= 0 and len(NOMI) >= min(N, 6), 'vetrine.json: servono i nomi delle vetrine accese (il disegno ne mostra 6)'
-DIPENDE = ('DIPENDE DALLE VETRINE: disegna la via coi nomi di vetrine.json. Si monta solo con «confermato»: true, '
-           'cioè dopo la risposta di Pane Quotidiano (card #294); rimonta-tutto.sh lo mette da parte finché non lo è')
+DIPENDE = ('DIPENDE DALLE VETRINE: cambia con vetrine.json. Si monta solo con «confermato»: true, cioè dopo la risposta '
+           'del negozio della prima vetrina (card #294); rimonta-tutto.sh lo mette da parte finché non lo è')
+# i pezzi del calendario che cambiano con le vetrine, scritti anche a mano: non si affida tutto al campo via (terzo ricontrollo, T1)
+DIPENDE_ID = {'mc-2027-01-06-feed', 'mc-2027-01-06-storia-3', 'mc-2027-01-07-feed', 'mc-2027-01-07-storia-3',
+              'mc-2027-01-28-feed', 'mc-2027-01-28-storia-2'}
 CONTA = ('via.accese = il numero vero di attività entrate su MyCity che hanno detto sì a comparire nella via, alla data di '
          'pubblicazione (il disegno ne mostra 6, dalla settima scrive «+N» sull\'ultima tenda); via.nomi = i loro nomi, solo col '
          'consenso scritto. I valori vengono da vetrine.json. Si rimonta il mercoledì mattina coi numeri veri')
@@ -299,7 +302,7 @@ reel('07', '13:00', 'Stanotte hanno spento le luci di Natale: la tua vetrina pu�
     f'{COSTI} La pagina e le consegne le facciamo noi, fino a 5 km: la consegna la paga il cliente, da 3 €. I clienti restano tuoi.\n\n{INVITO}',
     'Stanotte hanno spento le luci di Natale a Piacenza. La tua vetrina può restare accesa su MyCity. Entrare non costa niente. Scrivi ENTRO. #piacenza #negozipiacenza',
     [LUCI, F_GRATIS, F_DIECI, F_PAGINA, F_CONSEGNA, F_CLIENTI, CONSENSO_PQ, CONTA,
-     'se Pane Quotidiano non dice sì: N = 0 nel generatore, la scena 3 mostra la via con 0 vetrine accese e la voce dice «… Ogni vetrina accesa sarà un\'attività entrata»: si rifà la voce (genera-voce-kokoro.py la rifà da sola, perché il testo cambia)',
+     'se Pane Quotidiano non dice sì: accese 0 in vetrine.json, la scena 3 mostra la via con 0 vetrine accese e la voce dice «… Ogni vetrina accesa sarà un\'attività entrata»: si rifà la voce intera del reel, con lo stesso strumento usato per il resto (mai solo le frasi cambiate)',
      'pubblicità: è il pezzo da sponsorizzare ai titolari di Piacenza (piano dei 100 €)'],
     'caldo', 78, perche='È il rilancio che il titolare aspettava dal 7 dicembre: le luci sono spente davvero, e in 26 secondi trova costo, lavoro e clienti. Lo manda al collega di via.',
     commento='Hai un negozio a Piacenza? Scrivici ENTRO in privato.',
@@ -432,7 +435,7 @@ reel('15', '20:30', 'Un ordine su MyCity, passo per passo', 'Un ordine, passo pe
     sc('Un ordine, passo per passo.', 'Un ordine su MyCity, passo per passo.', 2.5, f('banco'), 'gancio'),
     sc('1. Arriva l\'ordine.', 'Uno: il cliente può ordinare dal telefono, anche a negozio chiuso.', 3.5, f('telefono'), 'numero'),
     sc('2. Ti arriva una email.', 'Due: ti arriva una email, e la vedi anche sul telefono.', 4, f('sera'), 'numero'),
-    sc('3. Accetti e prepari.', 'Tre: lo accetti dal sito, e prepari quello che ha chiesto.', 3.5, f('sacchetto'), 'numero'),
+    sc('3. Accetti e prepari.', 'Tre: accetti l\'ordine dal sito, e prepari quello che ha chiesto.', 3.5, f('sacchetto'), 'numero'),
     sc('4. Consegniamo.', 'Quattro: consegniamo noi, nella fascia che il cliente ha scelto.', 4, f('bici'), 'numero', sotto='Fino a 5 km. La paga il cliente, da 3 €.'),
     sc('Scrivi ENTRO in privato.', 'Scrivi ENTRO in privato. Passiamo noi in negozio.', 3, f('porta'), 'cta'),
 ], f,
@@ -615,7 +618,7 @@ elif N == 1:
         perche='Dice la verità sulla via, una vetrina sola, e la trasforma in un invito: la seconda vetrina è un posto libero, e il titolare può prenderlo prima del collega.')
 else:
     reel('28', '20:30', 'La via di MyCity aspetta la prima vetrina', 'La via aspetta la prima vetrina.', [
-        sc('La via aspetta la prima vetrina.', 'La via di MyCity aspetta la prima vetrina.', 3, None, 'gancio', via={'accese': 0}),
+        sc('La via aspetta la prima vetrina.', 'La via di MyCity aspetta la prima vetrina.', 3, None, 'gancio', via=dict(VIA)),
         sc('Può essere la tua.', 'Può essere la tua.', 2.5, f('porta')),
         sc('Entrare non costa niente.', 'Entrare non costa niente. Paghi il dieci per cento solo su quello che vendi con MyCity.', 5, f('vetrina'), 'numero', sotto='Paghi il 10% solo su quello che vendi con MyCity.'),
         sc('Pagina e consegne: noi.', 'La pagina e le consegne le facciamo noi. I clienti restano tuoi.', 4, f('bici'), sotto='I clienti restano tuoi.'),
@@ -850,9 +853,11 @@ for v in V + RIS:
 
 
 for v in V + RIS:  # i pezzi che cambiano con le vetrine si montano solo a vetrine confermate (secondo ricontrollo, S1)
-    if any((x.get('via') or {}).get('nomi') is not None for x in v.get('scene', []) + v.get('slide', []) + ([v['storia']] if v.get('storia') else [])):
+    if v['id'] in DIPENDE_ID or any((x.get('via') or {}).get('nomi') is not None for x in v.get('scene', []) + v.get('slide', []) + ([v['storia']] if v.get('storia') else [])):
         if DIPENDE not in v['da_confermare']:
             v['da_confermare'].insert(0, DIPENDE)
+
+assert DIPENDE_ID <= {v['id'] for v in V}, 'un pezzo di DIPENDE_ID non esiste più'
 
 
 def pubblico(v):  # solo i testi che il pubblico vede: le note per chi pubblica (da_confermare) restano fuori
