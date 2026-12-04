@@ -1,7 +1,7 @@
 {
   "sessione": "M01",
   "base": "49afe8102b28085d86efe8652da90a31f42e0dfe",
-  "aggiornato": "2026-12-04 12:51",
+  "aggiornato": "2026-12-04 12:52",
   "finita": false,
   "lotti": [
     {
@@ -1446,14 +1446,15 @@
     {
       "id": "AR-877",
       "gravita": "grave",
-      "esito": "non_piu_vero",
+      "esito": "cambiato",
       "prova": "node --test cervello/test/il-cancello-all-ingresso-del-registro.test.mjs",
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "esito_prova": "11 verdi, 0 rossi",
-      "verificato": false,
-      "verificato_da": null,
-      "nota": "Rosso col difetto, provato: tolti i controlli del parser in vagliaMutante, 2 rossi; con main che salta vagliaMutante alla riga 277, 1 rosso (⑨). Copia rimessa a posto dopo ogni prova."
+      "verificato": true,
+      "verificato_da": "V4 (qa nuovo): smentita — con il cancello valido solo nella prova a vuoto, o con la scrittura spostata prima del controllo, il test resta 11 verdi e la voce ostile entra in mutanti.json",
+      "nota": "Chiusura smentita dal verificatore. Il test guarda solo vagliaMutante e il resoconto in una prova a vuoto, non la scrittura nel registro: con «if (!vaglio.ok && !scriviDavvero)» a cervello/ricuci-corsie.mjs:278, o con la scrittura spostata prima del controllo, resta verde e con --scrivi la voce rifiutata entra davvero in mutanti.json. Grave come difesa in profondità: oggi a valle ci sono comeSiEsegue e dentroLeRadici (AR-920).",
+      "falla": false
     },
     {
       "id": "AR-1005",
@@ -1671,8 +1672,8 @@
       "prova_tipo": "comando",
       "prova_eseguita": true,
       "esito_prova": "4 verdi su 4",
-      "verificato": false,
-      "verificato_da": null,
+      "verificato": true,
+      "verificato_da": "V4 (qa nuovo): confermata — con return al posto di process.exit nel ramo cieco 2 rossi, con CIECO→OK in posto-o-contenuto.mjs 1 rosso; il test lancia il cancello vero e guarda l’uscita nei due versi",
       "nota": "Rosso col difetto, provato: rimesso l'exit 0 quando manca la Sala (cervello/chiusura-loop.mjs:517), il caso 1 diventa rosso (3 verdi, 1 rosso). Il test lancia il cancello vero (--gate) su un albero copiato senza SALA-OPERATIVA.md e pretende l'uscita 2."
     },
     {
@@ -2067,7 +2068,7 @@
   ],
   "domande_per_nicola": [],
   "conto": {
-    "agenti": 14,
+    "agenti": 15,
     "permesso_regista": "Regista B, 4/12 12:44: fino a 15 subagenti (i rilanci dei lotti fermi sul permesso, un verificatore per L03, uno o due per le chiusure di L02/L06/L07 raggruppate per argomento) e fino a 55 $ (presi dal risparmio di Q01); a 55 $ ci si ferma e le chiusure non verificate vanno al controllore finale con verificato false. Speso alle 12:40: 32,48 $.",
     "usd": null,
     "usd_perche": null,
