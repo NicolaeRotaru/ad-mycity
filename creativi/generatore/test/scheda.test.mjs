@@ -26,6 +26,7 @@ const senzaCv2 = haCv2 ? false : 'manca OpenCV (cv2): il giudice gira solo dove 
 const ffmpegVero = execFileSync('sh', ['-c', 'command -v ffmpeg'], { encoding: 'utf8' }).trim();
 const guardiani = [];
 after(() => {
+  for (const srv of vastAperti) srv.close();
   for (const pid of guardiani) { try { process.kill(pid, 'SIGKILL'); } catch { /* già finito */ } }
   rmSync(BASE, { recursive: true, force: true });
 });
@@ -96,15 +97,23 @@ function lancia(cmd, args, opz = {}) {
 }
 const aspetta = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
-/** Un vastai finto: scrive su un file come è stato chiamato. */
-function vastaiFinto(nome, { esce = 0 } = {}) {
-  const dir = join(BASE, nome);
-  mkdirSync(dir, { recursive: true });
-  const registro = join(dir, 'chiamate.txt');
-  writeFileSync(join(dir, 'vastai'), `#!/bin/sh\necho "$@" >> '${registro}'\nexit ${esce}\n`);
-  chmodSync(join(dir, 'vastai'), 0o755);
-  return { dir, registro, chiamate: () => (existsSync(registro) ? readFileSync(registro, 'utf8').trim().split('\n') : []) };
+/** Un vast.ai finto in ascolto (http): registra ogni richiesta («METODO percorso Authorization») e risponde come gli si dice.
+ *  Il guardiano lo chiama con il SUO client vero (urllib), come farebbe con vast.ai: non c'è più un programma finto che risponde sempre «uscita 0»
+ *  (quarto collaudo, R1: il vastai finto «echo; exit 0» nascondeva che il programma vero, senza -y, scrive «Aborted.» e non distrugge niente). */
+const vastAperti = [];
+async function vastFinto({ risposta = () => [200, { success: true }] } = {}) {
+  const richieste = [];
+  const srv = http.createServer((q, r) => {
+    richieste.push(`${q.method} ${q.url} ${q.headers.authorization}`);
+    const [codice, corpo] = risposta(richieste.length);
+    r.writeHead(codice, { 'Content-Type': 'application/json' });
+    r.end(typeof corpo === 'string' ? corpo : JSON.stringify(corpo));
+  });
+  await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
+  vastAperti.push(srv);
+  return { api: `http://127.0.0.1:${srv.address().port}/api/v0`, chiamate: () => richieste.slice() };
 }
+const DELETE_123 = 'DELETE /api/v0/instances/123/ Bearer chiave-finta';
 
 /** Un ffmpeg finto nel PATH di esegui.py: lento o rotto solo quando deve ingrandire, normale altrimenti. */
 function ffmpegFinto(nome, comportamento) {
@@ -833,7 +842,7 @@ describe('S2 · il guardiano spegne la scheda a minuti finiti, anche se esegui.p
     const pagato = ((5 - L.preventivo.costoTraffico) / 0.45) * 3600;
     const acceso = Math.floor(Date.now() / 1000) - Math.floor(pagato - secondiAllaFine);
     const env = { ...process.env, LAVORO: cartella, PREZZO_ORA: '0.45', SOLO_GUARDIANO: '1', ACCESO_ALLE: String(acceso), MARGINE_S: '0', RIPROVA_S: '0.3', ...ambienteExtra };
-    if (vastai) { env.PATH = `${vastai.dir}${delimiter}${process.env.PATH}`; env.CONTAINER_ID = '123'; env.CONTAINER_API_KEY = 'chiave-finta'; }
+    if (vastai) { env.VAST_API = vastai.api; env.CONTAINER_ID = '123'; env.CONTAINER_API_KEY = 'chiave-finta'; }
     const r = await lancia('bash', [join(cartella, 'scheda', 'avvia.sh')], { cwd: cartella, env });
     if (existsSync(join(cartella, 'guardiano.json'))) guardiani.push(JSON.parse(readFileSync(join(cartella, 'guardiano.json'), 'utf8')).pid);
     return { r, cartella };
@@ -852,8 +861,8 @@ describe('S2 · il guardiano spegne la scheda a minuti finiti, anche se esegui.p
     assert.equal(r.status, 2, r.stdout + r.stderr);
   });
 
-  test('con la chiave dell\'istanza il guardiano si accende, non spegne prima del tempo e distrugge allo scadere con vastai destroy instance', async () => {
-    const vastai = vastaiFinto('s2-vastai');
+  test('con la chiave dell\'istanza il guardiano si accende, non spegne prima del tempo e distrugge allo scadere con la DELETE diretta su vast.ai', async () => {
+    const vastai = await vastFinto();
     const { r, cartella } = await accendi('s2-spegne', { secondiAllaFine: 4, vastai });
     assert.equal(r.status, 0, r.stdout + r.stderr);
     const g = JSON.parse(readFileSync(join(cartella, 'guardiano.json'), 'utf8'));
@@ -861,11 +870,11 @@ describe('S2 · il guardiano spegne la scheda a minuti finiti, anche se esegui.p
     await aspetta(1500);
     assert.deepEqual(vastai.chiamate(), [], 'ha spento prima del tempo');
     for (let i = 0; i < 80 && vastai.chiamate().length === 0; i++) await aspetta(100);
-    assert.deepEqual(vastai.chiamate(), ['destroy instance 123 --api-key chiave-finta'] /* L2: destroy, non stop */);
+    assert.deepEqual(vastai.chiamate(), [DELETE_123] /* R1: DELETE diretta con la chiave dell'istanza, la stessa del ponte */);
   });
 
   test('se esegui.py viene ucciso (kill -9) il guardiano spegne lo stesso', { skip: senzaCv2 }, async () => {
-    const vastai = vastaiFinto('s2-vastai-kill');
+    const vastai = await vastFinto();
     const { r, cartella } = await accendi('s2-kill', { secondiAllaFine: 7, vastai });
     assert.equal(r.status, 0, r.stdout + r.stderr);
     await conFinto(['--lento', '30'], async (url, comfy, stato) => {
@@ -875,22 +884,47 @@ describe('S2 · il guardiano spegne la scheda a minuti finiti, anche se esegui.p
       f.kill('SIGKILL');
       assert.deepEqual(vastai.chiamate(), []);
       for (let i = 0; i < 120 && vastai.chiamate().length === 0; i++) await aspetta(100);
-      assert.deepEqual(vastai.chiamate(), ['destroy instance 123 --api-key chiave-finta'] /* L2: destroy, non stop */);
+      assert.deepEqual(vastai.chiamate(), [DELETE_123]);
     });
   });
 
-  test('se vastai non riesce a spegnere riprova, e dopo tre volte usa l\'ultima difesa', async () => {
-    const vastai = vastaiFinto('s2-vastai-rotto', { esce: 1 });
-    const { cartella, L } = lavoroPiccolo('s2-difesa', { tetto: 5 });
-    const difesa = join(BASE, 's2-difesa-fatta');
+  /** Un guardiano già scaduto, con le chiavi dell'istanza, contro il vast.ai finto: ritorna il processo e il file dell'ultima difesa. */
+  function guardianoScaduto(nome, vast, extra = []) {
+    const { cartella, L } = lavoroPiccolo(nome, { tetto: 5 });
+    const difesa = join(BASE, nome + '-difesa-fatta');
     const pagato = ((5 - L.preventivo.costoTraffico) / 0.45) * 3600;
     const f = spawn('python3', [ESEGUI(cartella), '--guardiano', '--lavoro', join(cartella, 'lavoro.json'), '--prezzo-ora', '0.45', '--margine-s', '0', '--riprova-s', '0.2',
-      '--acceso-alle', String(Date.now() / 1000 - pagato + 1), '--ultima-difesa', `touch ${difesa}`],
-    { env: { ...process.env, PATH: `${vastai.dir}${delimiter}${process.env.PATH}`, CONTAINER_ID: '9', CONTAINER_API_KEY: 'k' }, stdio: 'ignore' });
+      '--acceso-alle', String(Date.now() / 1000 - pagato + 1), '--ultima-difesa', `touch ${difesa}`, ...extra],
+    { env: { ...process.env, VAST_API: vast.api, CONTAINER_ID: '123', CONTAINER_API_KEY: 'chiave-finta' }, stdio: 'ignore' });
     guardiani.push(f.pid);
+    return { f, difesa, fine: new Promise((ok) => f.on('close', (c) => ok(c))) };
+  }
+
+  test('R1 · una risposta 200 con success falso NON conta come distrutta: riprova, e dopo tre volte usa l\'ultima difesa', async () => {
+    const vast = await vastFinto({ risposta: () => [200, { success: false, msg: 'no' }] });
+    const { f, difesa } = guardianoScaduto('s2-difesa', vast);
     for (let i = 0; i < 100 && !existsSync(difesa); i++) await aspetta(100);
     assert.ok(existsSync(difesa), 'l\'ultima difesa non è scattata');
-    assert.ok(vastai.chiamate().length >= 3, `vastai chiamato ${vastai.chiamate().length} volte`);
+    assert.ok(vast.chiamate().length >= 3, `vast.ai chiamato ${vast.chiamate().length} volte`);
+    assert.equal(f.exitCode, null, 'il guardiano non deve uscire finché la scheda non è distrutta');
+    f.kill('SIGKILL');
+  });
+
+  test('R1 · rifiuti (500) e poi success vero: il guardiano riprova, distrugge, esce 0 e NON usa l\'ultima difesa', async () => {
+    const vast = await vastFinto({ risposta: (n) => (n <= 2 ? [500, { error: 'boom' }] : [200, { success: true }]) });
+    const { difesa, fine } = guardianoScaduto('s2-riprova', vast);
+    assert.equal(await fine, 0);
+    assert.equal(vast.chiamate().length, 3);
+    assert.equal(existsSync(difesa), false);
+  });
+
+  test('R1 · 404 (la scheda non c\'è più) conta come distrutta; un 200 che non è JSON no', async () => {
+    const vast = await vastFinto({ risposta: () => [404, { error: 'no such instance' }] });
+    assert.equal(await guardianoScaduto('s2-404', vast).fine, 0);
+    const html = await vastFinto({ risposta: () => [200, '<html>ok</html>'] });
+    const { f, difesa } = guardianoScaduto('s2-html', html);
+    for (let i = 0; i < 100 && !existsSync(difesa); i++) await aspetta(100);
+    assert.ok(existsSync(difesa), 'un 200 senza JSON non è una distruzione: deve riprovare fino all\'ultima difesa');
     f.kill('SIGKILL');
   });
 

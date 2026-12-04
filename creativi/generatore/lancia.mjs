@@ -65,10 +65,15 @@ function pidVivo(pid) {
 }
 const BLOCCO = ENV.LANCIA_BLOCCO || join(DIR, '.lancia.blocco'); // uno solo per tutto il generatore: un solo noleggio alla volta
 const testoDi = (m) => m.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ');
+let byteLog = 0;
+const MAX_BYTE_LOG = 50e6; // un programma che gira in tondo (prova dei mutanti, R8) non deve riempire il disco: oltre 50 MB il file smette di crescere
 const log = (...m) => {
   const riga = `[${ora()}] ${testoDi(m)}`;
-  try { console.log(riga); } catch { /* uscita chiusa */ }
-  if (FILE_LOG) { try { appendFileSync(FILE_LOG, riga + '\n'); } catch { /* disco */ } }
+  try { console.log(riga); } catch { /* uscita chiusa: il registro resta sul file */ }
+  if (FILE_LOG && byteLog < MAX_BYTE_LOG) {
+    byteLog += riga.length + 1;
+    try { appendFileSync(FILE_LOG, riga + '\n' + (byteLog >= MAX_BYTE_LOG ? '(registro troppo lungo: da qui non si scrive più su file)\n' : '')); } catch { /* disco pieno: il registro resta a video */ }
+  }
 };
 for (const f of [process.stdout, process.stderr]) f.on('error', () => { /* EPIPE: si va avanti */ });
 process.on('SIGPIPE', () => { /* ignorato */ });
@@ -204,13 +209,16 @@ function preparaPacco() {
   return { tgz, elenco };
 }
 const lettura = (p) => readFileSync(join(DIR, 'scheda', p));
+// UN SOLO margine del guardiano, scritto qui e citato altrove (quarto collaudo, R6): secondi dopo i minuti che il tetto paga. 0 = al tetto
+// ESATTO, sull'orologio del noleggio (NOLEGGIATA_ALLE) e col traffico VERO: lo stesso conto di questo programma, che si ferma 0,2 $ prima (R2).
+const MARGINE_GUARDIANO_S = 0;
 // Il guardiano sulla scheda scatta al tetto ESATTO (margine 0), mai oltre i dollari firmati; lancia.mjs si ferma 0,2 $ prima (da 9,6 minuti
 // a prezzo 1,25 $/h a più di 15 a 0,77 $/h) e ha il tempo di scaricare e distruggere. Se muore, il guardiano chiude a 3 $, non a 3,13 (L5).
-function avviaSh(prezzo, trafficoVero) {
+function avviaSh(prezzo, trafficoVero, noleggiataAlle) {
   // il prezzo è quello VERO dell'istanza noleggiata, mai una stima; controllato qui prima di scriverlo
   const errore = controllaPrezzoOra(prezzo);
   if (errore) throw new Error(errore);
-  return Buffer.from(`#!/bin/bash\nexport PREZZO_ORA=${prezzo}\nexport TRAFFICO_VERO=${Number(trafficoVero).toFixed(4)}\nexport MARGINE_S=0\nexport LAVORO_ID=${String(L.id).replace(/[^\w.-]/g, '_')}\n${lettura('lancio.sh').toString('utf8')}`);
+  return Buffer.from(`#!/bin/bash\nexport PREZZO_ORA=${prezzo}\nexport TRAFFICO_VERO=${Number(trafficoVero).toFixed(4)}\nexport MARGINE_S=${MARGINE_GUARDIANO_S}\nexport NOLEGGIATA_ALLE=${Math.floor(noleggiataAlle / 1000)}\nexport LAVORO_ID=${String(L.id).replace(/[^\w.-]/g, '_')}\n${lettura('lancio.sh').toString('utf8')}`);
 }
 const onstartDi = (S) => {
   const pontePy = gzipSync(lettura('ponte.py')).toString('base64');
@@ -311,7 +319,7 @@ function distruggi(motivo) {
   distruzione ??= (async () => {
     log(`Distruggo la macchina ${id} (${motivo})…`);
     if (!(await distruggiId(id))) {
-      log(`❌ NON RIESCO A DISTRUGGERE LA MACCHINA ${id} (provato per ~12 minuti). TOGLILA A MANO: vastai destroy instance ${id}, oppure console.vast.ai. L'id resta scritto in ${BLOCCO}; il prossimo lancio la distrugge per primo. Sulla scheda ci sono anche il ponte (distrugge dopo 20 minuti di silenzio) e il guardiano (dopo il tetto + 10 minuti).`);
+      log(`❌ NON RIESCO A DISTRUGGERE LA MACCHINA ${id} (provato per ~12 minuti). TOGLILA A MANO: vastai destroy instance ${id}, oppure console.vast.ai. L'id resta scritto in ${BLOCCO}; il prossimo lancio la distrugge per primo. Sulla scheda ci sono anche il ponte (distrugge dopo 20 minuti di silenzio) e il guardiano (al tetto, più MARGINE_GUARDIANO_S).`);
       process.exitCode = 4;
       bl.nonDistrutta = true;
     }
@@ -415,12 +423,20 @@ async function prendi(p, byte, scadenzaMs = Infinity) {
   gbSu += buf.length / 1e9;
   presi.set(p, byte ?? buf.length);
 }
-async function scarica(stato, { tutto = false, scadenzaMs = Infinity } = {}) {
+const fallitiNelGiro = new Map(); // percorso → quante volte di fila non è arrivato durante il giro
+// Nel giro lo scarico ha una scadenza (di serie un minuto per tutto il giro, un tentativo per file), controlla i soldi fra un file e l'altro
+// con `ferma`, e un file che non arriva due giri di fila aspetta lo scarico finale (quarto collaudo, R3: ogni file appeso costava ~8 minuti alla cieca).
+async function scarica(stato, { tutto = false, scadenzaMs = Infinity, ferma = null, nelGiro = false } = {}) {
   const adesso = Date.now() / 1000;
   const lista = (stato?.elenco || []).filter((f) => !f.p.includes('/archivio/') && (tutto || adesso - f.m > 20));
   for (const f of lista) {
     if (Date.now() > scadenzaMs) { log('tempo per lo scarico finito: mi fermo qui'); return; }
-    try { await prendi(f.p, f.b, scadenzaMs); } catch (e) { log(`non riesco a scaricare ${f.p}: ${e.message}`); }
+    if (ferma && ferma()) { log('scarico fermato: la spesa è arrivata al limite, i file che mancano li riprende lo scarico finale'); return; }
+    if (nelGiro && (fallitiNelGiro.get(f.p) || 0) >= 2) continue;
+    try { await prendi(f.p, f.b, scadenzaMs); fallitiNelGiro.delete(f.p); } catch (e) {
+      if (nelGiro) fallitiNelGiro.set(f.p, (fallitiNelGiro.get(f.p) || 0) + 1);
+      log(`non riesco a scaricare ${f.p}: ${e.message}`);
+    }
   }
   if (tutto) for (const p of ['lavoro/esito.json', 'esegui.log', 'avvia.log', 'registro.txt', 'comfy.log', 'guardiano.log', 'sonda.log']) {
     if (Date.now() > scadenzaMs) return;
@@ -490,7 +506,7 @@ try {
   if (errMinuti) throw new Error(`al prezzo vero: ${errMinuti}`);
   const margine = Math.min(0.2, TETTO * 0.25);
 
-  await ponte('carica/avvia.sh', avviaSh(prezzoVero, trafficoVero).toString('base64'));
+  await ponte('carica/avvia.sh', avviaSh(prezzoVero, trafficoVero, t0).toString('base64'));
   await ponte('carica/sonda.py', lettura('sonda.py').toString('base64'));
   await ponte('carica/pacco.tgz', tgz.toString('base64'));
   if (!(await ponte('esegui')).ok) throw new Error('la scheda non ha avviato il lavoro');
@@ -529,6 +545,11 @@ try {
     }
     const s = r.stato || {};
     ultimoStato = s;
+    // R4: una scheda che dice «a mano» non ha nessun difensore proprio (mancano le chiavi dell'istanza): da qui in avanti dipenderebbe solo da questo programma
+    if (/^a-mano/.test(String(s.spegnimento || ''))) throw Object.assign(new Error(`LA SCHEDA DICE «${s.spegnimento}»: sulla scheda NON c'è un difensore che la distrugga. Non vado avanti: scarico quello che c'è e distruggo`), { scarica: true });
+    // sensore gratuito: se il guardiano doveva aver distrutto da più di 2 minuti e la scheda risponde ancora, il guardiano NON funziona
+    const scadeG = s.guardiano?.scade_alle;
+    if (scadeG && Date.now() / 1000 > scadeG + 120) throw Object.assign(new Error(`IL GUARDIANO SULLA SCHEDA DOVEVA GIÀ AVER DISTRUTTO (scaduto da ${Math.round((Date.now() / 1000 - scadeG) / 60)} min) MA LA SCHEDA RISPONDE ANCORA: il guardiano non funziona. Distruggo io`), { scarica: true });
     if (s.quando !== ultimoQuando) { ultimoQuando = s.quando; ultimaNotizia = Date.now(); }
     const nuova = JSON.stringify([s.esito?.stato, s.esito?.scene, (s.elenco || []).length, s.fine?.uscita]);
     if (nuova !== firma) {
@@ -538,7 +559,7 @@ try {
       ultimoRegistro = Date.now();
       log(`ancora qui (speso ~${dollari(sp)}, disco libero ${s.disco_libero_gb ?? '?'} GB); ultime righe:\n${(r.registro || '').trim().split('\n').slice(-3).join('\n')}`);
     }
-    await scarica(s); // a mano a mano: se la macchina cade, il fatto resta
+    await scarica(s, { scadenzaMs: Date.now() + TO(60000), ferma: () => speso() > TETTO - margine, nelGiro: true }); // a mano a mano: se la macchina cade, il fatto resta
     if (s.fine) { uscitaLavoro = s.fine.uscita; break; }
   }
   log(`Il lavoro è finito sulla scheda (uscita ${uscitaLavoro}${ultimoStato?.spegnimento ? `; spegnimento: ${ultimoStato.spegnimento}` : ''}). Scarico tutto.`);

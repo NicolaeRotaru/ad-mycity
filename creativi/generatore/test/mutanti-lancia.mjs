@@ -6,12 +6,13 @@ import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:f
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 
 const GEN = join(dirname(fileURLToPath(import.meta.url)), '..');
 const filtro = process.argv.slice(2);
 
 // [nome, file, da, a, nota]. «da» deve esserci una volta sola nel file, altrimenti il mutante non si applica (e lo dice).
+const SCHEDA = 'scheda'; // il mutante vive nelle prove di scheda.test.mjs (S2), non in lancia.test.mjs
 const M = [
   // L1: il programma muore
   ['L1 senza gestore SIGHUP', 'lancia.mjs', "process.on('SIGHUP', () => interrompi('SIGHUP (terminale chiuso)', 129));", ''],
@@ -24,9 +25,20 @@ const M = [
   ['L1 pid riusato creduto vivo', 'lancia.mjs', "return /lancia/.test(readFileSync(`/proc/${pid}/cmdline`, 'latin1'));", 'return true;'],
   ['L1 pacco con script vecchi accettato', 'lancia.mjs', 'if (sha(qui) !== sha(li)) fermo(', 'if (false) fermo('],
   // L2: la scheda si difende
-  ['L2 guardiano: stop invece di destroy', 'scheda/esegui.py', "['vastai', 'destroy', 'instance', cid, '--api-key', chiave]", "['vastai', 'stop', 'instance', cid, '--api-key', chiave]"],
-  ['L2 guardiano: traffico vero ignorato', 'scheda/esegui.py', 'traffico = max(float(traffico), float(vero))', 'traffico = float(traffico)'],
-  ['L2 guardiano: traffico vero al posto del più alto', 'scheda/esegui.py', 'traffico = max(float(traffico), float(vero))', 'traffico = float(vero)'],
+  ['R2 guardiano: usa il traffico del preventivo se più alto (scatta prima del programma)', 'scheda/esegui.py', 'traffico = float(vero)  # R2', 'traffico = max(float(traffico), float(vero))  # R2'],
+  ['R2 guardiano: traffico vero ignorato', 'scheda/esegui.py', 'traffico = float(vero)  # R2', 'pass  # R2'],
+  ['R2 guardiano: conta dall\'avvio del contenitore e non dal noleggio', 'scheda/avvia.sh', '  ACCESO_ALLE="$NOLEGGIATA_ALLE"', '  true'],
+  ['R2 lancia.mjs non scrive l\'ora del noleggio', 'lancia.mjs', '\\nexport NOLEGGIATA_ALLE=${Math.floor(noleggiataAlle / 1000)}', ''],
+  ['R1 guardiano: basta un JSON qualunque, success non letto', 'scheda/esegui.py', "if isinstance(j, dict) and j.get('success') is True:", 'if True:', SCHEDA],
+  ['R1 guardiano: il 404 non conta come distrutta', 'scheda/esegui.py', "        if e.code == 404:\n            return True, 'già sparita (404)'\n", '', SCHEDA],
+  ['R1 guardiano: GET invece di DELETE', 'scheda/esegui.py', "urllib.request.Request(url, method='DELETE'", "urllib.request.Request(url, method='GET'", SCHEDA],
+  ['R1 guardiano: senza la chiave dell\'istanza', 'scheda/esegui.py', "'Bearer ' + chiave, 'Accept'", "'Bearer ', 'Accept'", SCHEDA],
+  ['R1 guardiano: un 200 non-JSON conta come distrutta', 'scheda/esegui.py', "        return False, f'risposta senza JSON: {corpo[:120]!r}'", "        return True, 'ok'", SCHEDA],
+  ['R3 scarico del giro senza scadenza', 'lancia.mjs', '{ scadenzaMs: Date.now() + TO(60000), ferma: () => speso() > TETTO - margine, nelGiro: true }', '{ ferma: () => speso() > TETTO - margine, nelGiro: true }'],
+  ['R3 scarico del giro senza controllo della spesa', 'lancia.mjs', '{ scadenzaMs: Date.now() + TO(60000), ferma: () => speso() > TETTO - margine, nelGiro: true }', '{ scadenzaMs: Date.now() + TO(60000), nelGiro: true }'],
+  ['R4 scheda «a mano» accettata', 'lancia.mjs', "if (/^a-mano/.test(String(s.spegnimento || '')))", 'if (false)'],
+  ['R4 nessun sensore «guardiano scaduto e scheda viva»', 'lancia.mjs', 'if (scadeG && Date.now() / 1000 > scadeG + 120)', 'if (false)'],
+  ['R5 ponte: crede a qualunque 200', 'scheda/ponte.py', 'if json.loads(corpo).get("success") is True:', 'if True:'],
   ['L2 lancia.mjs non passa il traffico vero', 'lancia.mjs', '\\nexport TRAFFICO_VERO=${Number(trafficoVero).toFixed(4)}', ''],
   ['L2 ponte.py non distrugge (GET invece di DELETE)', 'scheda/ponte.py', 'method="DELETE"', 'method="GET"'],
   ['L2 ponte.py distrugge un\'altra istanza', 'scheda/ponte.py', '"/instances/" + e["CONTAINER_ID"] + "/"', '"/instances/0/"'],
@@ -48,7 +60,7 @@ const M = [
   ['conto in corsa col prezzo dell\'offerta', 'lancia.mjs', 'const speso = () => (secondiScorsi() / 3600) * prezzoVero', 'const speso = () => (secondiScorsi() / 3600) * sc.pieno'],
   ['credito vero non controllato in corsa', 'lancia.mjs', 'if (vero !== null && vero < CREDITO_MIN + 0.15)', 'if (false)'],
   ['ore massime non controllate', 'lancia.mjs', 'if (secondiScorsi() / 3600 > MAX_ORE)', 'if (false)'],
-  ['L5 guardiano con margine di 600 s (oltre il tetto)', 'lancia.mjs', 'export MARGINE_S=0', 'export MARGINE_S=600'],
+  ['L5/R6 guardiano con margine di 600 s (oltre il tetto)', 'lancia.mjs', 'const MARGINE_GUARDIANO_S = 0;', 'const MARGINE_GUARDIANO_S = 600;'],
   ['L5 guardiano scaduto: la scheda sana va fra le scartate', 'lancia.mjs', 'const scadutoGuardiano = ultimoStato?.guardiano?.scade_alle && ultimoStato.guardiano.scade_alle < Date.now() / 1000;', 'const scadutoGuardiano = false;'],
   ['L5 esito.json non torna a casa a mano a mano', 'scheda/sonda.py', "r.append({'p': 'lavoro/esito.json', 'b': s.st_size, 'm': s.st_mtime})", 'pass'],
   // L6-L9
@@ -75,11 +87,22 @@ const M = [
 
 const copia = mkdtempSync(join(tmpdir(), 'mutanti-'));
 const risultati = [];
+// R8: ogni giro di prove gira in un GRUPPO di processi che si uccide per intero alla fine: un lancia.mjs mutato che gira in tondo non resta orfano
+function corri(file, argomenti = []) {
+  return new Promise((ok) => {
+    const f = spawn('node', ['--test', ...argomenti, file], { detached: true, stdio: ['ignore', 'pipe', 'pipe'] });
+    let out = '';
+    f.stdout.on('data', (d) => { out += d; }); f.stderr.on('data', () => {});
+    const fine = (status) => { clearTimeout(t); try { process.kill(-f.pid, 'SIGKILL'); } catch { /* il gruppo non c'è più */ } ok({ status, out }); };
+    const t = setTimeout(() => fine(124), 300000);
+    f.on('close', (c) => fine(c));
+  });
+}
 try {
-  for (const [nome, file, da, a] of M) {
+  for (const [nome, file, da, a, dove] of M) {
     if (filtro.length && !filtro.some((f) => nome.includes(f))) continue;
     rmSync(join(copia, 'g'), { recursive: true, force: true });
-    cpSync(GEN, join(copia, 'g'), { recursive: true, filter: (s) => !/__pycache__|\/lavori(\/|$)|\/collaudi(\/|$)/.test(s) });
+    cpSync(GEN, join(copia, 'g'), { recursive: true, filter: (s) => !/__pycache__|\/lavori(\/|$)|\/collaudi(\/|$)|\.lancia\.blocco|\.log$/.test(s) });
     const dasa = Array.isArray(da) ? da : [da], asa = Array.isArray(a) ? a : [a];
     const f = join(copia, 'g', file);
     let t = readFileSync(f, 'utf8');
@@ -87,10 +110,10 @@ try {
     dasa.forEach((x, i) => { const n = t.split(x).length - 1; if (n !== 1) { ok = false; console.log(`   (il pezzo ${i + 1} compare ${n} volte, non 1)`); } else t = t.replace(x, () => asa[i]); });
     if (!ok) { risultati.push([nome, 'NON APPLICATO']); console.log(`?? ${nome}: NON APPLICATO`); continue; }
     writeFileSync(f, t);
-    const r = spawnSync('node', ['--test', join(copia, 'g', 'test', 'lancia.test.mjs')], { encoding: 'utf8', timeout: 300000 });
+    const r = dove === SCHEDA ? await corri(join(copia, 'g', 'test', 'scheda.test.mjs'), ['--test-name-pattern=S2']) : await corri(join(copia, 'g', 'test', 'lancia.test.mjs'));
     const stato = r.status === 0 ? 'SOPRAVVISSUTO' : 'ucciso';
     risultati.push([nome, stato]);
-    console.log(`${r.status === 0 ? '!!' : 'ok'} ${nome}: ${stato}${r.status === 0 ? '' : ` (${(r.stdout.match(/^# fail (\d+)/m) || [])[1] || '?'} prove rosse)`}`);
+    console.log(`${r.status === 0 ? '!!' : 'ok'} ${nome}: ${stato}${r.status === 0 ? '' : ` (${(r.out.match(/^# fail (\d+)/m) || [])[1] || '?'} prove rosse)`}`);
   }
 } finally { rmSync(copia, { recursive: true, force: true }); }
 const vivi = risultati.filter((x) => x[1] !== 'ucciso');
