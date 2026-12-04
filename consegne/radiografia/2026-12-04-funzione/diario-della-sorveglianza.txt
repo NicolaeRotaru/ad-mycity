@@ -82,3 +82,9 @@
 2026-12-04 13:03 · onda 2 · S09 · guardia ✅ · referto ✅ 5 difetti · finita
 2026-12-04 13:03 · onda 2 · S10 · guardia ✅ · referto ⚪ 20 difetti
 2026-12-04 13:03 · onda 2 · S12 · guardia ✅ · referto ✅ 13 difetti · finita
+2026-12-04 13:04 · onda 2 · S06 · guardia ✅ · referto ✅ 4 difetti · finita
+2026-12-04 13:04 · onda 2 · S07 · guardia ✅ · referto ✅ 18 difetti · finita
+2026-12-04 13:04 · onda 2 · S08 · guardia ✅ · referto ✅ 10 difetti · finita
+2026-12-04 13:04 · onda 2 · S09 · guardia ✅ · referto ✅ 5 difetti · finita
+2026-12-04 13:04 · onda 2 · S10 · guardia ✅ · referto ⚪ 20 difetti
+2026-12-04 13:04 · onda 2 · S12 · guardia ✅ · referto ✅ 13 difetti · finita
