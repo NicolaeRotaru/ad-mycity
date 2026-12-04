@@ -156,7 +156,11 @@ class Finto:
                 if veloce and self.errore_ogni and seme % self.errore_ogni == self.errore_resto:
                     raise RuntimeError('CUDA out of memory (finto)')
                 difetto = veloce and seme % self.difetto_ogni == 0
-                filtro = f"scale={w * 2}:{h * 2},zoompan=z='1+0.0008*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={w}x{h}:fps={fps}"
+                positivo = g[wan['inputs']['positive'][0]]['inputs'].get('text', '')
+                if 'static' in positivo:   # camera ferma o dall'alto: niente zoom, solo la luce che sale piano (sennò il giudice N5 la boccia come muro che si sposta)
+                    filtro = f"scale={w}:{h},zoompan=z=1:d={n}:s={w}x{h}:fps={fps},eq=brightness='0.05*t/3':eval=frame"
+                else:
+                    filtro = f"scale={w * 2}:{h * 2},zoompan=z='1+0.0008*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={w}x{h}:fps={fps}"
                 sotto, nome = self.nome(salva['inputs']['filename_prefix'], 'mp4')
                 ingressi = ['-i', os.path.join(self.comfy, 'input', partenza)]
                 if difetto and (seme // self.difetto_ogni) % 2 == 1:

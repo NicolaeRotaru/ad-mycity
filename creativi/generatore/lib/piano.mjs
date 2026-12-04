@@ -20,10 +20,36 @@ export const NEGATIVO_PERSONE = 'people, person, face, faces, portrait, crowd';
 
 const TIPI = new Set(['genera', 'vero']);
 // Le espressioni restano euristiche: fermano i casi comuni, non tutti (collaudo del 4/12, G12).
-const RE_OBIETTIVO = /\b\d{2,3}\s?-?\s?mm\b|\bf\s?\/?\s?\d+(?:[.,]\d)?\b|\bISO\s?\d{2,5}\b|\bobiettivo\b|\blens\b/i; // «35mm f/2» finisce scritto nell'immagine
-const RE_NEGAZIONE = /\b(no|not|without|never|nobody|none|nothing|no-one|zero|absent|devoid|free of|senza|niente|nessun[oa]?|non)\b|n't\b|\bsenz'/i; // «no faces» chiama proprio i volti
-const RE_PAROLE_RICHIAMO = /\b(faces?|text|letter\w*|logos?|writing|watermark|signs?|signage|subtitles?|captions?|words?|typograph\w*|brand\w*|labels?|menu)\b/i;
-const RE_DUE_AZIONI = /\b(then|after that|afterwards|and next|followed by|later on|poi|dopo|e infine|and finally)\b/i; // «next to» è un posto, non un dopo
+// Collaudo del 4/12/2026, N8: prima le espressioni fermavano «non-stick», «zero waste», «brandy», «10 mm di spessore»,
+// «the loaf faces the window», «pane senza glutine» e lasciavano passare «neither… nor», «chalkboard», «price tag»,
+// «Kodak Portra 400», «and puts», «;». Adesso ogni parola ha il suo contesto; i casi veri sono in test/giudice.test.mjs.
+const RE_OBIETTIVO = new RegExp([
+  String.raw`\b(?:1[4-9]|[2-9]\d|\d{3})\s?-?\s?mm\b(?!\s+(?:thick|wide|long|tall|high|deep|di\s+spessore|spess\w*))`, // «35mm»; «10 mm di spessore» è una misura
+  String.raw`\b\d{2,3}\s?-?\s?millimet(?:er|re)s?\b`,
+  String.raw`\bf\s?\/\s?\d+(?:[.,]\d)?\b|\bf\s?\d+[.,]\d\b|\bf\s?(?:2|4|8|11|16)\b`,  // «f/2», «f2.8», «f8»; «F1» (la formula uno) no
+  String.raw`\bISO\s?\d{2,5}\b|\bobiettivo\b|\blens\b|\b1\/\d{2,4}\s?s\b|\bshutter\b|\bbokeh\b`,
+  String.raw`\b(?:kodak|portra|fujifilm|canon|nikon|sony|leica|hasselblad|gopro|arri|red\s+epic)\b|\bEOS\s?R\d`, // marche e pellicole: finiscono scritte nell'immagine
+].join('|'), 'i');
+const RE_NEGAZIONE = new RegExp([
+  String.raw`\b(?:no|not|without|never|nobody|none|nothing|no-one|absent|devoid|free of|niente|nessun[oa]?|neither|nor|except|excluding|exclude|avoid|avoiding|faceless|nameless|peopleless)\b`,
+  String.raw`\bnon\b(?!-)`,                                  // «non-stick» è un aggettivo
+  String.raw`\bzero\s+(?:people|persons?|humans?|hands?|faces?|persone|mani|volti)\b`, // «zero waste» è un negozio
+  String.raw`\bsenza\b(?!\s+(?:glutine|lattosio|zucchero|zuccheri|sale|uova|conservanti|grassi|lievito|olio))`, // «pane senza glutine» è un prodotto
+  String.raw`n't\b|\bsenz'`,
+].join('|'), 'i'); // «no faces» chiama proprio i volti
+const RE_PAROLE_RICHIAMO = new RegExp([
+  String.raw`\bfaces?\b(?!\s+(?:the|a|an|toward|towards|away|left|right|up|down|forward|outward|inward|north|south|east|west|each)\b)`, // «a face» sì, «the loaf faces the window» no
+  String.raw`\b(?:text|letter\w*|logos?|writing|watermark|signs?|signage|subtitles?|captions?|words?|typograph\w*|labels?|menu)\b|\bbrand(?:s|ed|ing)?\b`, // «brandy» è un liquore
+  String.raw`\b(?:chalkboards?|blackboards?|whiteboards?|billboards?|placards?|posters?|banners?|price\s?tags?|tags?)\b|\bneon\s+(?:sign|shop|name|lett\w*|writing)`,
+  String.raw`\bcartell\w*|\bscritt\w*|\binsegn\w*|\betichett\w*`,
+].join('|'), 'i');
+// «next to» è un posto, non un dopo. Due azioni: poi / dopo / prima… infine / «and» + un verbo d'azione / il punto e virgola
+const RE_DUE_AZIONI = new RegExp([
+  String.raw`\b(?:then|after that|afterwards?|and next|followed by|later on|poi|dopo|e infine|and finally|finally|lastly|eventually|before|prima di)\b`,
+  String.raw`\bfirst\b.*\b(?:then|next|finally|lastly|and)\b`,
+  String.raw`\band\s+(?:then\s+)?(?:puts?|picks?|places?|puts|sets?|turns?|opens?|closes?|walks?|takes?|cuts?|lifts?|pours?|adds?|wraps?|hands?|steps?|stands?|sits?|moves?|throws?|drops?)\b`,
+  ';',
+].join('|'), 'i');
 const RE_NUMERO_OGGETTI = /\b([7-9]|[1-9]\d+)\s+[a-z]/i;                                       // gli oggetti uguali in tanti si moltiplicano
 
 // I file ammessi: quelli che il generatore sa leggere. Una foto .heic dell'iPhone va prima convertita in .jpg.
@@ -85,6 +111,9 @@ export function controllaPiano(p) {
       return;
     }
     if (s.tipo !== 'genera') return;
+    // Collaudo del 4/12/2026, S12/N9: la clip generata dura quanto il preventivo (da 3,4 s in su) e parte sempre dal suo
+    // inizio; con «da» il reel chiedeva un pezzo che la clip non ha, e lo si scopriva dopo il giro pagato.
+    if (s.da !== undefined) errori.push(`${dove}: «da» vale solo per le riprese vere. Una clip generata parte sempre dal suo inizio: per un altro pezzo cambia il prompt o spezza la scena`);
     if (s.suono === 'ripresa') errori.push(`${dove}: una clip generata non ha un suono suo; il suono «ripresa» vale solo per le riprese vere`);
     if (!s.immagine && !s.immagine_prompt) errori.push(`${dove}: serve una foto (meglio vera) o la descrizione dell'immagine chiave`);
     for (const campo of ['immagine', 'immagine_fine']) {
@@ -105,7 +134,7 @@ export function controllaPiano(p) {
       if (RE_PAROLE_RICHIAMO.test(testo)) errori.push(`${dove}.${campo}: «${testo.match(RE_PAROLE_RICHIAMO)[0]}» nel positivo la fa comparire. Toglila`);
       if (RE_NUMERO_OGGETTI.test(testo)) avvisi.push(`${dove}.${campo}: tanti oggetti uguali si moltiplicano. Meno oggetti, o un mucchio fuori fuoco`);
     }
-    if (typeof s.prompt === 'string' && RE_DUE_AZIONI.test(s.prompt)) errori.push(`${dove}.prompt: una scena, un'azione. «poi», «then» vuol dire due scene`);
+    if (typeof s.prompt === 'string' && RE_DUE_AZIONI.test(s.prompt)) errori.push(`${dove}.prompt: una scena, un'azione. «poi», «then», «and» + un'altra azione, «;» vogliono dire due scene`);
   });
 
   const durate = p.scene.map((s) => (s && numero(s.secondi) ? s.secondi : 0));
