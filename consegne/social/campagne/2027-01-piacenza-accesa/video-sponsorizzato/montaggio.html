@@ -27,18 +27,21 @@ html,body{background:#000;overflow:hidden}
   // Testo grande: parole che entrano una dopo l'altra. Sempre dentro la zona sicura (y 270-1248).
   // opz: top, h (altezza del blocco), col, acc, ev (indici delle parole in evidenza), sotto, scuro (ombra)
   function testo(frase, tl, o = {}) {
+    const V = !!window.VERO;
+    if (V) o = { ...o, col: K.crema, acc: K.amb, colSotto: (!o.colSotto || o.colSotto === K.crema) ? K.crema : K.amb };
     const parole = frase.split(' ');
     const n = frase.length;
-    const size = o.size || (n <= 12 ? 150 : n <= 22 ? 124 : n <= 32 ? 106 : 94);
+    const size0 = o.size || (n <= 12 ? 150 : n <= 22 ? 124 : n <= 32 ? 106 : 94);
+    const size = V ? Math.round(size0 * 0.9) : size0;
     const col = o.col || K.crema, acc = o.acc || K.amb;
     const ev = o.ev || [];
     const w = parole.map((p, k) => {
       const x = o.fisso ? 1 : (tl - 0.04 - k * 0.07) / 0.28, e = back(x);
       return `<span class="p" style="margin:0 .12em;opacity:${cl(x * 2.4).toFixed(2)};transform:translateY(${((1 - e) * 50).toFixed(1)}px);color:${ev.includes(k) ? acc : col}">${esc(p)}</span>`;
     }).join('');
-    const sombra = o.scuro === false ? '' : 'text-shadow:0 4px 22px rgba(0,0,0,.35);';
+    const sombra = V ? 'text-shadow:0 2px 6px rgba(0,0,0,.7),0 6px 30px rgba(0,0,0,.6);' : (o.scuro === false ? '' : 'text-shadow:0 4px 22px rgba(0,0,0,.35);');
     const so = o.sotto ? `<div style="margin-top:26px;font:700 ${o.sottoSize || 44}px Inter;color:${o.colSotto || acc};white-space:pre-line;opacity:${o.fisso ? 1 : ease((tl - 0.4) / 0.35).toFixed(2)};letter-spacing:-.01em">${esc(o.sotto)}</div>` : '';
-    return `<div class="abs" style="left:70px;right:70px;top:${o.top}px;height:${o.h}px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font:800 ${size}px Fraunces;letter-spacing:-.02em;line-height:1.04;${sombra}">${w}</div>${so}</div>`;
+    return `<div class="abs" style="left:${V ? 120 : 70}px;right:${V ? 120 : 70}px;top:${o.top}px;height:${o.h}px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font:800 ${size}px Fraunces;letter-spacing:-.02em;line-height:1.04;${sombra}">${w}</div>${so}</div>`;
   }
   const fondo = (c, extra = '') => `<div class="abs" style="inset:0;background:${c}">${extra}</div>`;
   const righe = (col, op = .08) => `<div class="abs" style="inset:0;background:repeating-linear-gradient(180deg, ${col} 0 6px, transparent 6px 30px);opacity:${op}"></div>`;
@@ -142,6 +145,40 @@ html,body{background:#000;overflow:hidden}
     infatti: COL(K.blu2, (tl) => disco('#3b3734', 500, 1000, 800, .5, tl), (tl) => testo('Non serve: la pagina la prepariamo noi.', tl, { top: 420, h: 700, size: 112, ev: [0, 1], acc: K.amb })),
   };
 
+
+  // ——— VERSIONE VERA: solo lo strato delle scritte (sfondo trasparente), sopra le clip vere ———
+  // Zone delle tre luci del portico (x, y, raggio in px su 1080×1920): DA TARARE sulla clip vera `portico`.
+  const LUCI_ZONE = [[250, 560, 230], [540, 500, 250], [830, 580, 230]];
+  const banda = (top, h, a = 0.58) => `<div class="abs" style="left:0;right:0;top:${top - 150}px;height:${h + 300}px;background:linear-gradient(180deg,rgba(14,8,10,0),rgba(14,8,10,${a}) 28%,rgba(14,8,10,${a}) 72%,rgba(14,8,10,0))"></div>`;
+  const scrim = (a) => `<div class="abs" style="inset:0;background:rgba(14,8,10,${a})"></div>`;
+  const domandaV = '<div class="abs" style="left:100px;right:100px;top:300px;text-align:center;font:800 56px Fraunces;color:#F4BC53;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.7),0 6px 30px rgba(0,0,0,.6)">Hai un negozio a Piacenza?</div>';
+  const numeroV = (txt, tl, size) => `<div class="abs" style="left:0;right:0;top:300px;height:560px;display:flex;align-items:center;justify-content:center;font:900 ${size}px Fraunces;letter-spacing:-.05em;color:#F4BC53;text-shadow:0 4px 40px rgba(0,0,0,.6);transform:scale(${(0.6 + 0.4 * back(tl / 0.35)).toFixed(3)})">${txt}</div>`;
+  const T = (f, tl, o) => testo(f, tl, o);
+  const SHV = {
+    via1: (tl) => banda(280, 420) + domandaV + T('Il 6 gennaio', 0, { top: 400, h: 220, size: 110, ev: [1], fisso: true }),
+    via2: (tl) => {
+      const ombre = LUCI_ZONE.map(([x, y, r], i) => `<div class="abs" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(circle,rgba(8,5,6,.95) 0%,rgba(8,5,6,.92) 45%,rgba(8,5,6,0) 100%);opacity:${ease((tl - [0.6, 0.85, 1.1][i]) / 0.06).toFixed(3)}"></div>`).join('');
+      return scrim(0.6 * ease((tl - 0.5) / 0.95)) + ombre + banda(280, 420) + domandaV + T('queste luci si spengono.', tl, { top: 400, h: 300, size: 104, ev: [2] });
+    },
+    calendario: (tl) => banda(900, 330) + T('E arriva gennaio.', tl, { top: 900, h: 330, ev: [2] }),
+    strada: (tl) => banda(900, 330) + T('La gente esce meno.', tl, { top: 900, h: 330, ev: [3] }),
+    serranda1: (tl) => banda(900, 330) + T('La serranda', tl, { top: 900, h: 330 }),
+    negozio: (tl) => banda(900, 330) + T('la alzi lo stesso.', tl, { top: 900, h: 330, ev: [3] }),
+    via3: (tl) => banda(292, 480, 0.62) + T('Questa è la via di MyCity.', tl, { top: 292, h: 480, size: 96, ev: [4], sotto: 'un posto solo, online,\nper i negozi di Piacenza', sottoSize: 52 }),
+    via4: (tl) => banda(292, 250) + T('Qui si ordina', tl, { top: 292, h: 250, size: 118, ev: [2] }),
+    luna: (tl) => banda(900, 330) + T('anche a negozio chiuso.', tl, { top: 900, h: 330, ev: [3] }),
+    zero: (tl) => scrim(0.42) + numeroV('0 €', tl, 410) + banda(900, 330) + T('Entrare non costa niente.', tl, { top: 900, h: 330, ev: [2, 3] }),
+    dieci: (tl) => scrim(0.42) + numeroV('10%', tl, 440) + banda(900, 330),
+    sacchetto: (tl) => banda(900, 340) + T('solo su quello che vendi con MyCity.', tl, { top: 900, h: 340, size: 86, ev: [5] }),
+    pagina: (tl) => banda(900, 340) + T('La pagina la prepariamo noi.', tl, { top: 900, h: 340, size: 100, ev: [4] }),
+    pacco: (tl) => banda(900, 340) + T('Le consegne le facciamo noi.', tl, { top: 900, h: 340, size: 100, ev: [4] }),
+    clienti: (tl) => scrim(0.38) + lista(tl) + banda(880, 340) + T('I clienti restano tuoi.', tl, { top: 880, h: 340, size: 104, ev: [2], sotto: 'Vedi chi ti compra.', sottoSize: 64 }),
+    via5: (tl) => banda(292, 400) + T('La tua vetrina può restare accesa.', tl, { top: 292, h: 400, size: 96, ev: [4, 5] }),
+    chat: (tl) => scrim(0.45) + marchio(tl) + chat(tl) + banda(930, 300) + T('Scrivi ENTRO in privato.', tl, { top: 930, h: 300, size: 110, ev: [1] }),
+  };
+  // dieci: la frase «solo su quello che vendi» non è nella 11ª; il numero sta da solo (come oggi)
+  window.setVero = (on) => { window.VERO = !!on; const c = on ? 'transparent' : '#000'; document.documentElement.style.background = c; document.body.style.background = c; };
+
   // ——— Il montaggio: quante inquadrature, quanto durano, dove entra ogni voce ———
   // voce: [id file, inquadratura di aggancio, ritardo in secondi]
   const D = { negozio: 1.1, via1: 1.1, via2: 1.5, calendario: 1.3, strada: 1.2, serranda1: 1.1, serranda2: 1.1, via3: 1.7, via4: 1.5, luna: 1.5, zero: 1.8, dieci: 1.4, sacchetto: 1.3, pagina: 1.8, pacco: 1.8, clienti: 1.8, via5: 2.1, chat: 1.3 };
@@ -167,7 +204,7 @@ html,body{background:#000;overflow:hidden}
     const { shots, durata } = CUR;
     let k = shots.findIndex((s) => t >= s.t0 && t < s.t0 + s.d); if (k < 0) k = shots.length - 1;
     const s = shots[k];
-    let html = SH[s.id](Math.max(0, t - s.t0));
+    let html = (window.VERO ? SHV : SH)[s.id](Math.max(0, t - s.t0));
     document.getElementById('stage').innerHTML = html;
   };
   window.provaFoto = (t) => window.render(t);
