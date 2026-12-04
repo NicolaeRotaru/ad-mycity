@@ -1,6 +1,6 @@
 ---
 tipo: piano di lavoro sulla qualità del codice
-data: 2026-12-04 16:55
+data: 2026-12-04 16:24
 repo: mycity (sola lettura, niente è stato cambiato)
 fonte: consegne/radiografia/2026-12-04-quattro-repo, referti Q01, Q02, Q02b, Q03, Q03b e Q04
 autore: regista B quarta (session_015BmpnWWr2aG9MyNokif9mE)

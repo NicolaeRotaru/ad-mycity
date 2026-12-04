@@ -1,6 +1,6 @@
 ---
 tipo: resoconto della radiografia
-data: 2026-12-04 16:45
+data: 2026-12-04 16:22
 parte_b: consegne/radiografia/2026-12-04-quattro-repo
 parte_a: consegne/radiografia/2026-12-04-funzione
 autore: regista B quarta (session_015BmpnWWr2aG9MyNokif9mE)

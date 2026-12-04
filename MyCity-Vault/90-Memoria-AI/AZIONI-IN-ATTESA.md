@@ -33,7 +33,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- radiografia-quattro-repo-4-12 -->
 
-### 🔴 #298 — Dai il sì per scrivere i difetti nuovi nei due registri · ⏳ accodata 2026-12-04 17:05 · @ad
+### 🔴 #298 — Dai il sì per scrivere i difetti nuovi nei due registri · ⏳ accodata 2026-12-04 16:25 · @ad
 
 **In parole semplici.** La radiografia delle quattro repo ha trovato 506 difetti. Sono 244 nella macchina, 179 nel codice del sito, 59 in N8N e 24 nel sito di SDG. Niente è ancora scritto nei registri: c'è solo il prospetto di cosa entrerebbe.
 
@@ -50,7 +50,7 @@ Dettagli: `consegne/radiografia/2026-12-04-quattro-repo/registri-a-vuoto.json`, 
 
 ---
 
-### 🟡 #297 — Dimmi quali flussi di n8n sono accesi e chi vede il foglio Clienti · ⏳ accodata 2026-12-04 17:05 · @ad
+### 🟡 #297 — Dimmi quali flussi di n8n sono accesi e chi vede il foglio Clienti · ⏳ accodata 2026-12-04 16:25 · @ad
 
 **In parole semplici.** Dal codice non si vede quali flussi di n8n girano davvero. Da questo dipende quanto pesano alcuni difetti: per esempio l'avviso degli errori che sparisce quando si ricarica un flusso.
 
@@ -67,7 +67,7 @@ Dettagli: domande di N01 nel referto `consegne/radiografia/2026-12-04-quattro-re
 
 ---
 
-### 🔴 #296 — Firma i lavori del sito che toccano il database o archiviano pezzi · ⏳ accodata 2026-12-04 17:05 · @ad
+### 🔴 #296 — Firma i lavori del sito che toccano il database o archiviano pezzi · ⏳ accodata 2026-12-04 16:25 · @ad
 
 **In parole semplici.** Le sessioni che hanno letto il codice del sito «da vero senior» hanno proposto 422 semplificazioni. Quasi tutte si possono fare senza di te. Dieci cose invece toccano il database vero o archiviano pezzi del sito, e quelle le firmi tu.
 
@@ -94,7 +94,7 @@ Dettagli: domande da Q01 (1-3), Q04 (4-8), Q03b (9), Q02b (10) in `consegne/radi
 
 ---
 
-### 🟡 #295 — Decidi otto cose della macchina che può firmare solo tu · ⏳ accodata 2026-12-04 17:05 · @ad
+### 🟡 #295 — Decidi otto cose della macchina che può firmare solo tu · ⏳ accodata 2026-12-04 16:25 · @ad
 
 **In parole semplici.** Tre sessioni diverse hanno trovato lo stesso buco: lo strumento con cui una sessione scrive ai suoi aiutanti non ha nessuna guardia. Il file che lo aggancia lo puoi cambiare solo tu.
 
@@ -119,7 +119,7 @@ Dettagli: M02, M03, N01 (1); M05 (2); M01 (3-6: AR-175, AR-982, AR-518, AR-825, 
 
 ---
 
-### 🟡 #294 — Rispondi alle domande sulle regole vecchie di soldi e calendario · ⏳ accodata 2026-12-04 17:05 · @ad
+### 🟡 #294 — Rispondi alle domande sulle regole vecchie di soldi e calendario · ⏳ accodata 2026-12-04 16:25 · @ad
 
 **In parole semplici.** In più posti la macchina e il sito dicono ancora regole che hai cambiato. Per esempio, il registro dice ancora che il sito è pronto entro domenica 15 novembre.
 
@@ -146,7 +146,7 @@ Dettagli: M03 (1), M05 (2-6), Q03 (7-9, Q03-051 e Q03-075), G01 (10).
 
 ---
 
-### 🔴 #293 — Decidi chi fattura gli abbonamenti di SDG e cosa scrive il suo sito · ⏳ accodata 2026-12-04 17:05 · @ad
+### 🔴 #293 — Decidi chi fattura gli abbonamenti di SDG e cosa scrive il suo sito · ⏳ accodata 2026-12-04 16:25 · @ad
 
 **In parole semplici.** Il sito di SDG non può andare online davvero così. Non dice chi è l'azienda, non ha un'email e non ha l'informativa privacy. Sono tre dei sette bloccanti trovati oggi.
 

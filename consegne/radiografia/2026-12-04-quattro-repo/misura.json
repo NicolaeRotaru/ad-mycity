@@ -1,7 +1,7 @@
 {
  "radiografia": "consegne/radiografia/2026-12-04-quattro-repo",
  "parte": "B",
- "aggiornato": "2026-12-04 16:25 (provvisorio)",
+ "aggiornato": "2026-12-04 16:20 (provvisorio)",
  "fonte": "cost_usd di get_session dopo il push finale di ogni sessione (letto fra le 14:53 e le 16:25); comprende i subagenti",
  "sessioni": {
   "G01": {
