@@ -26,6 +26,7 @@ def leggi_argomenti():
     a.add_argument('--max-minuti', type=float, default=90)
     a.add_argument('--salta-scarico', action='store_true')
     a.add_argument('--attesa-max', type=float, default=1800, help='secondi massimi per un singolo grafo')
+    a.add_argument('--pausa', type=float, default=2.0, help='secondi fra una domanda e l\'altra a ComfyUI')
     return a.parse_args()
 
 
@@ -75,7 +76,7 @@ def chiedi(url, dati=None):
         raise RuntimeError(f'{url}: {e.code} {e.read().decode(errors="replace")[:800]}')
 
 
-def esegui_grafo(base, grafo, attesa_max):
+def esegui_grafo(base, grafo, attesa_max, pausa=2.0):
     """Manda un grafo a ComfyUI e aspetta la fine. Ritorna l'elenco dei file prodotti (nome, sottocartella)."""
     r = chiedi(f'{base}/prompt', {'prompt': grafo, 'client_id': str(uuid.uuid4())})
     if r.get('node_errors'):
@@ -94,7 +95,7 @@ def esegui_grafo(base, grafo, attesa_max):
                         for x in lista if isinstance(x, dict) and 'filename' in x]
         if time.time() - t0 > attesa_max:
             raise RuntimeError(f'il grafo {pid} non finisce dopo {attesa_max:.0f} s')
-        time.sleep(2)
+        time.sleep(pausa)
 
 
 def file_uscita(comfy, prodotti, estensioni):
@@ -140,7 +141,7 @@ def main():
         if os.path.exists(os.path.join(ingresso, im['come'])) and im['scena'] in esito.d['immagini']:
             continue
         t0 = time.time()
-        prodotti = esegui_grafo(a.url, im['grafo'], a.attesa_max)
+        prodotti = esegui_grafo(a.url, im['grafo'], a.attesa_max, a.pausa)
         shutil.copy(file_uscita(a.comfy, prodotti, ('.png', '.jpg', '.webp')), os.path.join(ingresso, im['come']))
         os.makedirs(os.path.join(uscite, im['scena']), exist_ok=True)
         shutil.copy(os.path.join(ingresso, im['come']), os.path.join(uscite, im['scena'], 'chiave.png'))
@@ -157,7 +158,7 @@ def main():
             print('tempo massimo raggiunto: mi fermo e consegno quello che c\'è', flush=True)
             break
         t0 = time.time()
-        prodotti = esegui_grafo(a.url, c['grafo'], a.attesa_max)
+        prodotti = esegui_grafo(a.url, c['grafo'], a.attesa_max, a.pausa)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         shutil.copy(file_uscita(a.comfy, prodotti, ('.mp4', '.webm', '.mov')), dest)
         esito.d['clip'][chiave] = {'seme': c['seme'], 'secondi': round(time.time() - t0, 1)}
@@ -186,7 +187,7 @@ def main():
         dest = os.path.join(uscite, c['scena'], f"v{c['variante']}_piena.mp4")
         if not os.path.exists(dest):
             t0 = time.time()
-            prodotti = esegui_grafo(a.url, c['grafo'], a.attesa_max)
+            prodotti = esegui_grafo(a.url, c['grafo'], a.attesa_max, a.pausa)
             shutil.copy(file_uscita(a.comfy, prodotti, ('.mp4', '.webm', '.mov')), dest)
             esito.tempo('clip_piene', time.time() - t0)
         info = conf_g['scene'][c['scena']]

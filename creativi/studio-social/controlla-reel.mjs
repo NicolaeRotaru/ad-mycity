@@ -65,7 +65,8 @@ export const TAGLIO = {
   passaggioMax: 1.0,    // s: un «passaggio» più lungo è movimento continuo della camera, non un taglio
   morbido: 0.4,         // s: le dissolvenze si vedono confrontando il fotogramma 0,4 s prima con quello 0,4 s dopo…
   morbidoSoglia: 0.5,   //    …se sono diversi abbastanza (una scritta che cambia sulla stessa clip arriva a 0,37)…
-  morbidoRapporto: 3,   //    …e molto più diversi di quanto la camera si muova appena prima e appena dopo
+  morbidoRapporto: 3,   //    …e molto più diversi di quanto la camera si muova appena prima e appena dopo…
+  morbidoLontano: 2,    //    …e di quanto si muova più in là (0,8-1,2 s): una dissolvenza finisce, un movimento continua
   micro: 0.3,           // s: un'inquadratura più corta non conta (copertina di un fotogramma, nero di passaggio)
   area: 0.1,            // parte dell'immagine che deve cambiare (pixel che cambiano di più di 24 su 255): una scritta
                         // grande che compare su un fondo pieno cambia 0,01-0,04 dell'immagine e non è un taglio. I tagli
@@ -218,7 +219,9 @@ export function trovaTagli(fs, t = TAGLIO) {
     for (let i = K + S; i < N - K - S; i++) {
       const g = D(i - K, i + K);
       const mossa = Math.max(0.02, D(i - K - S, i - K), D(i + K, i + K + S));
-      if (g > t.morbidoSoglia && g > t.morbidoRapporto * mossa) {
+      // il movimento lontano, su 0,4 s, portato a 0,8 s (×2): con la camera che scorre regolare vale quanto g
+      const lontano = 2 * Math.max(D(i - 3 * K, i - 2 * K) ?? 0, D(i + 2 * K, i + 3 * K) ?? 0);
+      if (g > t.morbidoSoglia && g > t.morbidoRapporto * mossa && g > t.morbidoLontano * lontano) {
         if (!corsa) corsa = { inizio: i, fine: i, picco: i, g };
         corsa.fine = i;
         if (g > corsa.g) { corsa.g = g; corsa.picco = i; }

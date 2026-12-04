@@ -281,6 +281,16 @@ describe('il rilevatore dei tagli, su foto vere', { concurrency: 4 }, () => {
     assert.ok(Math.abs(r.ref.misure.primaInquadratura - 4.33) < 0.1, `prima ${r.ref.misure.primaInquadratura}`);
   });
 
+  test('la camera che scorre piano e regolare su un fondo a basso contrasto non fa dissolvenze finte', () => {
+    // il caso della prova finta del generatore (4/12): tre tagli inventati dentro due riprese che scorrevano soltanto.
+    // È il movimento delle clip generate («avanti-lento», «panoramica»): contarlo come taglio farebbe passare a torto il ritmo.
+    const f = p('scorre.mp4');
+    // generato a 540×960 e rimpicciolito: a 180×320 il fondo scorre diverso e il difetto non si vede (senza la correzione, qui, un taglio finto a 2,4 s)
+    ff(['-f', 'lavfi', '-i', 'gradients=s=540x960:seed=51:speed=0.02:d=6:r=30', '-vf', 'noise=alls=20:allf=t,scale=180:320', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', f]);
+    const s = sonda(f);
+    assert.deepEqual(trovaTagli(decodifica(f, s.indiceVideo).fotogrammi), []);
+  });
+
   test('una scritta grande che compare su un fondo pieno non è un taglio', () => {
     const font = '/usr/share/fonts/opentype/inter/Inter-Bold.otf';
     const testo = (t, y, s) => `drawtext=fontfile=${font}:text='${s}':enable='gte(t,${t})':x=80:y=${y}:fontsize=150:fontcolor=white`;

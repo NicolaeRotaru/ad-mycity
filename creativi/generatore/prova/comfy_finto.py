@@ -92,7 +92,7 @@ class Finto:
                 _, ks = trova(g, 'KSampler')
                 w, h, seme = lat['inputs']['width'], lat['inputs']['height'], ks['inputs']['seed']
                 sotto, nome = self.nome(salva['inputs']['filename_prefix'], 'png')
-                ffmpeg('-f', 'lavfi', '-i', f'gradients=s={w}x{h}:seed={seme % 100000}:speed=0', '-frames:v', '1',
+                ffmpeg('-f', 'lavfi', '-i', f'gradients=s={w}x{h}:seed={seme % 100000}:speed=0.00001', '-frames:v', '1',
                        '-vf', 'noise=alls=30:allf=0,drawbox=x=iw*0.1:y=ih*0.55:w=iw*0.8:h=ih*0.2:color=0x7a4a22:t=fill,noise=alls=12:allf=0',
                        os.path.join(self.comfy, 'output', sotto, nome))
             else:

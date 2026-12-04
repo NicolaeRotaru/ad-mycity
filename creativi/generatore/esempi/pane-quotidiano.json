@@ -1,0 +1,54 @@
+{
+  "id": "pq-pane-e-verdura",
+  "nota": "Esempio di piano. Solo fatti del registro: Pane Quotidiano, via Calzolai, vende pane, verdura fresca, alimentari e cura della persona; su MyCity si sceglie la fascia di consegna. Le due riprese vere sono quelle chieste a Nicola nella card delle riprese (mani al lavoro, pane davanti alla vetrina): finché non ci sono, la prova finta usa delle controfigure. La musica va scelta con la licenza scritta.",
+  "obiettivo": "far ordinare il pane su MyCity scegliendo la fascia di consegna",
+  "chiusura": "Scegli la fascia: te lo portiamo noi",
+  "varianti": 3,
+  "musica": "audio/musica.mp3",
+  "scene": [
+    {
+      "id": "pane",
+      "tipo": "genera",
+      "secondi": 2.0,
+      "eroe": true,
+      "immagine_prompt": "a freshly baked rustic loaf of bread on a worn wooden bakery counter, warm morning light from a window, crumbs on the wood",
+      "prompt": "steam rising slowly from the freshly baked loaf of bread, warm morning light",
+      "camera": "avanti-lento",
+      "scritta": "Il pane di stamattina"
+    },
+    {
+      "id": "mani",
+      "tipo": "vero",
+      "secondi": 3.0,
+      "video": "riprese/mani-al-lavoro.mp4",
+      "da": 1.0,
+      "suono": "ripresa",
+      "scritta": "Pane Quotidiano, via Calzolai"
+    },
+    {
+      "id": "verdura",
+      "tipo": "genera",
+      "secondi": 2.5,
+      "immagine_prompt": "fresh vegetables in wooden crates by a small shop window in an old Italian street, soft morning light",
+      "prompt": "a gentle breeze moves the leaves of the fresh vegetables, soft morning light",
+      "camera": "panoramica-destra",
+      "scritta": "Pane e verdura fresca"
+    },
+    {
+      "id": "vetrina",
+      "tipo": "vero",
+      "secondi": 2.5,
+      "video": "riprese/vetrina.mp4",
+      "suono": "ripresa"
+    },
+    {
+      "id": "tagliere",
+      "tipo": "genera",
+      "secondi": 2.0,
+      "immagine_prompt": "top-down view of a wooden cutting board with slices of rustic bread and a bread knife resting beside them",
+      "prompt": "soft light slowly warms the slices of bread on the cutting board",
+      "camera": "dall-alto",
+      "scritta": "Scegli la fascia: te lo portiamo noi"
+    }
+  ]
+}

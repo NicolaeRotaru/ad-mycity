@@ -46,12 +46,12 @@ export function sorgenti(piano, cartellaPiano, uscite) {
   return piano.scene.map((s) => {
     const file = s.tipo === 'vero' ? resolve(cartellaPiano, s.video) : join(uscite, s.id, 'vincitrice.mp4');
     if (!existsSync(file)) throw new Error(`scena ${s.id}: manca ${file}${s.tipo === 'genera' ? ' (la scheda non ha consegnato la vincitrice)' : ''}`);
-    return { scena: s, file, da: s.tipo === 'vero' ? Number(s.da || 0) : Number(s.da ?? 0) };
+    return { scena: s, file, da: Number(s.da ?? 0) };
   });
 }
 
 /** Il grafo ffmpeg del video: scene tagliate, formato unico, colore, grana, scritte nella zona sicura, poi in fila. */
-export function filtroVideo(pezzi, fileScritte) {
+export function filtroVideo(pezzi, fileScritte, fileFiligrana = null) {
   const { w, h, fps } = FORMATO;
   const yMin = Math.round(h * ZONA_SICURA.alto), yMax = Math.round(h * (1 - ZONA_SICURA.basso));
   const catene = pezzi.map((p, i) => {
@@ -64,14 +64,16 @@ export function filtroVideo(pezzi, fileScritte) {
     }
     return `${c}[v${i}]`;
   });
-  return `${catene.join(';')};${pezzi.map((_, i) => `[v${i}]`).join('')}concat=n=${pezzi.length}:v=1:a=0[v]`;
+  // la filigrana marca i reel che non vanno pubblicati (la prova finta): in alto a sinistra, sopra tutto
+  const filigrana = fileFiligrana ? `,drawtext=fontfile=${FONT}:textfile=${fileFiligrana}:fontsize=54:fontcolor=red:borderw=4:bordercolor=white:x=40:y=${yMin + 20}` : '';
+  return `${catene.join(';')};${pezzi.map((_, i) => `[v${i}]`).join('')}concat=n=${pezzi.length}:v=1:a=0${filigrana}[v]`;
 }
 
 /**
  * Monta il reel.
  * @returns {{ uscita: string, secondi: number, loudnorm: object }}
  */
-export function monta(piano, { cartellaPiano, uscite, uscita }) {
+export function monta(piano, { cartellaPiano, uscite, uscita, filigrana = null }) {
   const pezzi = sorgenti(piano, cartellaPiano, uscite);
   const totale = pezzi.reduce((a, p) => a + p.scena.secondi, 0);
   const tmp = mkdtempSync(join(tmpdir(), 'monta-'));
@@ -83,8 +85,10 @@ export function monta(piano, { cartellaPiano, uscite, uscita }) {
       writeFileSync(f, aCapo(p.scena.scritta));
       return f;
     });
+    let fileFiligrana = null;
+    if (filigrana) { fileFiligrana = join(tmp, 'filigrana.txt'); writeFileSync(fileFiligrana, filigrana); }
     const video = join(tmp, 'video.mp4');
-    ff([...pezzi.flatMap((p) => ['-i', p.file]), '-filter_complex', filtroVideo(pezzi, scritte), '-map', '[v]',
+    ff([...pezzi.flatMap((p) => ['-i', p.file]), '-filter_complex', filtroVideo(pezzi, scritte, fileFiligrana), '-map', '[v]',
       '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(FORMATO.fps), video], 'video');
 
     // 2) l'audio: suoni sulle scene, voce 0,3 s dopo l'inizio, musica sotto
@@ -92,9 +96,11 @@ export function monta(piano, { cartellaPiano, uscite, uscita }) {
     let inizio = 0;
     for (const p of pezzi) {
       if (p.scena.suono) {
-        const k = ingressi.push(resolve(cartellaPiano, p.scena.suono)) - 1;
+        // «ripresa»: il suono vero della ripresa stessa, dallo stesso punto del video (il suono migliore che c'è)
+        const dalVideo = p.scena.suono === 'ripresa';
+        const k = ingressi.push(dalVideo ? p.file : resolve(cartellaPiano, p.scena.suono)) - 1;
         const ms = Math.round(inizio * 1000);
-        rami.push(`[${k}:a]atrim=duration=${p.scena.secondi},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,adelay=${ms}|${ms}[s${k}]`);
+        rami.push(`[${k}:a]atrim=start=${dalVideo ? p.da : 0}:duration=${p.scena.secondi},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,adelay=${ms}|${ms}[s${k}]`);
       }
       inizio += p.scena.secondi;
     }
@@ -112,8 +118,9 @@ export function monta(piano, { cartellaPiano, uscite, uscita }) {
     const etichette = rami.map((r) => r.slice(r.lastIndexOf('[')));
     const misto = join(tmp, 'misto.wav');
     ff([...ingressi.flatMap((f) => ['-i', f]), '-filter_complex',
-      `${rami.join(';')};${etichette.join('')}amix=inputs=${etichette.length}:normalize=0:duration=longest,apad=whole_dur=${totale},atrim=duration=${totale}[a]`,
-      '-map', '[a]', '-c:a', 'pcm_s24le', '-ar', '48000', misto], 'audio');
+      `${rami.join(';')};${etichette.join('')}amix=inputs=${etichette.length}:normalize=0:duration=longest,asetpts=N/SR/TB,apad=whole_dur=${totale}[a]`,
+      // la lunghezza la fissa -t: un atrim dopo amix e apad, su ffmpeg 6.1, tagliava il misto a 2 s (prova finta del 4/12)
+      '-map', '[a]', '-t', String(totale), '-c:a', 'pcm_s24le', '-ar', '48000', misto], 'audio');
 
     // 3) il volume in due passate: prima si misura, poi si corregge in modo lineare (niente pompaggio)
     const misura = ff(['-i', misto, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], 'misura del volume');
