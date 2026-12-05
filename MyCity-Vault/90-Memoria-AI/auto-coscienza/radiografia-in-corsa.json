@@ -1,26 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-05 12:23",
+  "aggiornato": "2026-12-05 23:11",
   "scansioni": [
-    {
-      "quando": "2026-09-08 08:33",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-950"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/censimento-guardiani.mjs": "e616b8e5381f",
-        "cervello/chiudi-sito.mjs": "7a980de9ad55",
-        "cervello/entrate-senza-cancello.mjs": "2264a1a31b3f",
-        "cervello/serratura-ramo.mjs": "0c0404f5febb"
-      }
-    },
     {
       "quando": "2026-09-08 10:11",
       "casa": "macchina",
@@ -7866,6 +7847,25 @@
       "nota": "",
       "file": {
         "components/seller/SellerShell.tsx": "a9f1e812320a"
+      }
+    },
+    {
+      "quando": "2026-12-05 23:11",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/seller/analytics/page.tsx": "3723d1ed5b47",
+        "app/seller/servizi/[servizio]/page.tsx": "532225a0cbbd",
+        "components/seller/SchedeDellAnalisi.tsx": "8e756261a4f4",
+        "components/seller/SellerShell.tsx": "dfd9f46660d3",
+        "components/seller/guscio-del-pannello.ts": "96714731d143",
+        "components/seller/servizi-nel-menu.ts": "feb39504f59d"
       }
     }
   ]
