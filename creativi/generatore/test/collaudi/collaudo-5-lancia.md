@@ -1,5 +1,5 @@
 ---
-data: 2026-12-05 01:20
+data: 2026-12-05 01:14
 oggetto: ricollaudo delle riparazioni R1-R8 del quarto collaudo (lancia.mjs, scheda/esegui.py, scheda/avvia.sh, scheda/ponte.py, scheda/lancio.sh, test/mutanti-lancia.mjs, .gitignore)
 collaudatore: qa (chi ha costruito non collauda)
 codice collaudato: commit 0da75f21e sul ramo claude/compassionate-noether-60njcb (lancia.mjs sha256 84cfde12ea8b…, esegui.py 28cf3c4868f7…, ponte.py 144f186adb9a…)

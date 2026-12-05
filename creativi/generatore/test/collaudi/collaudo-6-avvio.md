@@ -1,5 +1,5 @@
 ---
-data: 2026-12-05 03:00
+data: 2026-12-05 02:53
 oggetto: controllo corto della riparazione dell'avvio di ComfyUI sulla scheda (scheda/avvia.sh, scheda/lancio.sh, N1 in esegui.py e ponte.py)
 collaudatore: qa (chi ha costruito non collauda)
 codice collaudato: commit 6f671a769 sul ramo claude/video-clip-vere-179643105311725
