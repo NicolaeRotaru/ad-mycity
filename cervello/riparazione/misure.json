@@ -359,12 +359,12 @@
   },
   "casi_misurati_5_12": {
     "_cosa_e": "Quello che la campagna del 4/12 dice sul tasso di chiusura secondo cosa le campagne di prima avevano scritto su una voce (misura.mjs del 5/12, fatti.json). Serve al preventivo per gruppo: regola 2 del 5/12 nella skill riparazione.",
-    "mai_tentata": "104 voci, 26 chiuse: circa 0,25. È il tasso da usare per i chiusi attesi.",
+    "mai_tentata": "102 voci, 25 chiuse: circa 0,25. È il tasso da usare per i chiusi attesi.",
     "gia_scritta_nicola_o_non_codice": "72 voci, 1 chiusa. Dal 5/12 il perimetro le toglie (AR-1428) e le porta a Nicola.",
-    "due_tentativi_falliti": "4 voci, 0 chiuse. Tolte dal perimetro dal 5/12.",
-    "un_tentativo_fallito": "3 voci, 0 chiuse. Restano dentro: il campione è troppo piccolo per toglierle.",
-    "spesa_su_voci_gia_tentate": "circa 290 $ su almeno 710 (76 voci a circa 3,9 $ per voce data) per una chiusura.",
-    "perche_si_fermano_le_mai_tentate": "su 78 rimaste aperte: prova comune di più sessioni 18 · migrazione vietata 15 · file di un'altra sessione 8 · altro 7 · segreto 1 (gli altri esiti sono già riparate, a metà o non fatte).",
+    "due_tentativi_falliti": "3 voci, 0 chiuse. Tolte dal perimetro dal 5/12. «file di un altro» non conta come fallito, e lo stesso tentativo ricopiato conta una volta (collaudo del 5/12).",
+    "un_tentativo_fallito": "6 voci, 1 chiusa. Restano dentro: il campione è troppo piccolo per toglierle.",
+    "spesa_su_voci_gia_tentate": "circa 290 $ su almeno 710 (75 voci a circa 3,9 $ per voce data) per una chiusura.",
+    "perche_si_fermano_le_mai_tentate": "su 77 rimaste aperte: prova comune di più sessioni 18 · migrazione vietata 15 · file di un'altra sessione 7 · altro 7 · segreto 1 (gli altri esiti sono già riparate, a metà o non fatte).",
     "collaudo": "gravi 26: reggono 10, a metà 10, rompono altro 6. Minori 20: reggono 17, a metà 1, rompono altro 2. Il collaudo sui minori resta.",
     "sessione_unica_contro_separate": "28/11 una sessione sola: 5,89 $ a chiusa (circa 8 $ con il 27/11). 4/12 sessioni separate: 20,2 e 25,35 $. Proposta di prova fino a 150 voci, cancello 12/15 $."
   }

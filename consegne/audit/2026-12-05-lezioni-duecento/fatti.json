@@ -19,33 +19,34 @@
       }
     },
     "D · mai tentata (o solo riparata senza unione)": {
-      "voci": 104,
-      "chiuse": 26,
+      "voci": 102,
+      "chiuse": 25,
       "esiti": {
         "gia_riparato_prima": 3,
-        "serve_file_altrui": 27,
-        "riparato": 45,
+        "serve_file_altrui": 26,
+        "riparato": 44,
         "parziale": 22,
         "non_fatto": 5,
         "scelta_di_nicola": 2
       }
     },
     "C · un tentativo fallito": {
-      "voci": 3,
-      "chiuse": 0,
+      "voci": 6,
+      "chiuse": 1,
       "esiti": {
         "parziale": 1,
-        "serve_file_altrui": 1,
+        "serve_file_altrui": 2,
+        "gia_riparato_prima": 1,
+        "riparato": 1,
         "scelta_di_nicola": 1
       }
     },
     "B · due tentativi falliti o più": {
-      "voci": 4,
+      "voci": 3,
       "chiuse": 0,
       "esiti": {
         "scelta_di_nicola": 1,
-        "parziale": 2,
-        "gia_riparato_prima": 1
+        "parziale": 2
       }
     }
   },
@@ -64,7 +65,7 @@
   "mai_tentate_rimaste_aperte_perche": {
     "prova comune di più sessioni": 18,
     "serve una migrazione (vietata nelle onde)": 15,
-    "file di un'altra sessione": 8,
+    "file di un'altra sessione": 7,
     "altro": 7,
     "serve un segreto o un'impostazione": 1
   },

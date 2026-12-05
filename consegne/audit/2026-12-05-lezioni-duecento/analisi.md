@@ -14,7 +14,7 @@ Ho messo nella catena il filtro che le toglie e il pezzo che non perde i difetti
 Questo documento guarda tutte le sessioni aperte per riparare «200 difetti» del sito, e dice dove sono andati i soldi.
 Le campagne sono tre: 27/11, 28/11 e 4/12. Il 28/11 ha chiuso un difetto ogni 6-8 $ circa, il 4/12 uno ogni 25 $ circa.
 La differenza non viene da chi ripara: viene da **quali difetti** gli diamo.
-Il 4/12, 76 voci su 183 (il 42%) erano già fallite in una campagna di prima: se n'è chiusa una sola.
+Il 4/12, 75 voci su 183 (il 41%) erano già fallite in una campagna di prima: se n'è chiusa una sola.
 Per esempio: una voce sulle migrazioni del rilascio era stata tentata dieci volte, e aspetta sempre un tuo gesto su GitHub.
 Ho aggiunto alla catena il filtro che toglie queste voci prima di dividerle, e un secondo pezzo che non perde più i difetti visti dai collaudatori.
 
@@ -27,7 +27,7 @@ Se firmi anche le tre scelte del capitolo 6, la stima scende verso 9-10 $ a dife
 ## Cosa devi fare
 - Guardare la richiesta di unione della macchina con i due pezzi nuovi, e unirla se ti va bene.
 - Scegliere sulle tre proposte del capitolo 6: le prove comuni, i nomi delle migrazioni, la prova della sessione unica.
-- Quando vuoi, rispondere alla lista delle voci che aspettano te: oggi sono 77 voci già tentate, più 63 con una domanda.
+- Quando vuoi, rispondere alla lista delle voci che aspettano te: oggi sono 75 voci già tentate, più 63 con una domanda.
 
 ## Cosa non ho verificato
 - Il costo delle regie quarta e quinta del 4/12: il loro contatore non si leggeva. Il totale di circa 710 $ è quindi un minimo.
@@ -60,11 +60,11 @@ Ho diviso le 183 voci del 4/12 secondo quello che le campagne di prima avevano g
 | Gruppo | Voci | Chiuse | Cosa è successo |
 |---|---|---|---|
 | A · una campagna di prima l'aveva già scritta «scelta di Nicola» o «non è codice» | 72 | 1 | 28 sono tornate «scelta di Nicola», 9 «non è codice», 17 a metà, 13 col file di un altro |
-| B · due tentativi falliti o più | 4 | 0 | |
-| C · un tentativo fallito | 3 | 0 | |
-| D · mai tentata | 104 | 26 | una su quattro si chiude |
+| B · due tentativi falliti o più | 3 | 0 | |
+| C · un tentativo fallito | 6 | 1 | restano dentro: un tentativo solo non basta a toglierle |
+| D · mai tentata | 102 | 25 | una su quattro si chiude |
 
-In pratica, i gruppi A e B sono 76 voci con una chiusura. A circa 3,9 $ per voce data, sono circa 290 $ spesi per un difetto.
+In pratica, i gruppi A e B sono 75 voci con una chiusura. A circa 3,9 $ per voce data, sono circa 290 $ spesi per un difetto.
 Una voce del gruppo A era stata tentata dieci volte. Ogni volta un riparatore leggeva il codice, scopriva che serviva una tua scelta, e lo riscriveva.
 
 **Perché è successo.** La regola «dopo due giri falliti la voce va a Nicola» esiste dal 15/11, ma era solo scritta.
@@ -72,13 +72,13 @@ Il programma che sceglie le voci guardava un campo solo, «domanda per Nicola».
 Così la voce sembrava di nuovo lavorabile alla campagna dopo.
 
 ### 2.2 Le voci mai tentate: una su quattro si chiude, e il perché delle altre
-Delle 104 voci mai tentate se ne sono chiuse 26. Delle altre, 49 si sono fermate per un motivo che si ripete:
+Delle 102 voci mai tentate se ne sono chiuse 25. Delle altre, 48 si sono fermate per un motivo che si ripete:
 
 | Perché si sono fermate | Voci |
 |---|---|
 | la correzione giusta fa cadere una **prova comune**, cioè una prova che usa file di più sessioni e che non è di nessuno | 18 |
 | serviva una **migrazione** del database, vietata nelle onde 1 e 2 | 15 |
-| serviva un file di un'altra sessione | 8 |
+| serviva un file di un'altra sessione | 7 |
 | altro (da leggere voce per voce) | 7 |
 | serviva un segreto o un'impostazione | 1 |
 
@@ -126,16 +126,27 @@ Il vantaggio pesa più del prezzo, ma è una misura sola, con voci in parte già
 
 **Anello 1 · il vaglio dei già tentati.** Prima di dividere le voci, il programma legge cosa hanno scritto le campagne di prima.
 Una voce già scritta «scelta di Nicola», «serve Nicola», «non è codice» o «fuori dal codice» resta fuori. Resta fuori anche con due tentativi falliti.
-«Fallito» vuol dire: a metà, ferma sul file di un altro, oppure riparata e poi fatta cadere dal collaudo o dal controllore.
-Non contano i giri in cui nessuno ci ha provato davvero, come «non fatto» o «senza referto».
+«Fallito» vuol dire: a metà, oppure riparata e poi fatta cadere dal collaudo o dal controllore.
+Non contano i giri in cui nessuno ci ha provato davvero, come «non fatto» o «senza referto». Non conta nemmeno «ferma sul file di un altro»: dipende da come si dividono i file, e la correzione spesso è già scritta.
+Lo stesso tentativo copiato due volte nel registro conta una volta sola.
 Le voci tolte vanno nella lista per te, ognuna col suo perché. Rientrano in due modi: quando rispondi, o quando una condizione cambia, per esempio se firmi le prove comuni.
-Sul registro di oggi il vaglio toglie 77 voci da 538 lavorabili, fra cui i 3 bloccanti, che aspettano gesti tuoi su GitHub e Vercel.
+Sul registro di oggi il vaglio toglie 75 voci da 538 lavorabili, fra cui i 3 bloccanti, che aspettano gesti tuoi su GitHub e Vercel.
 
 **Anello 2 · i difetti visti dai collaudatori entrano nel registro.** Il collaudo ha adesso un campo per i difetti nuovi, con le stesse regole del riparatore.
 Il programma che chiude la campagna li scrive nel registro. Se un collaudatore li scrive sotto un altro nome, il controllo diventa rosso invece di perderli.
 
-Tutti e due hanno le prove (9 casi, presi da quello che è successo il 4/12) e 5 mutazioni che le fanno diventare rosse se qualcuno toglie il pezzo.
-Le 83 prove di prima del programma restano verdi. Un collaudatore indipendente li ha provati a rompere: il referto è nella stessa cartella.
+Tutti e due hanno le prove (13 casi, presi da quello che è successo il 4/12) e 11 mutazioni che le fanno diventare rosse se qualcuno toglie il pezzo.
+Le 83 prove di prima del programma restano verdi.
+
+**Il collaudo dei due anelli.** Un collaudatore che non li aveva costruiti li ha provati a rompere, e ha trovato due difetti gravi.
+Il primo: rilanciare la chiusura della campagna un altro giorno ricopiava ogni esito con la data nuova, e il vaglio contava la copia come secondo tentativo.
+Con la copia, le voci tolte salivano da 77 a 130, e le gravi da riparare scendevano da 56 a 19. Era proprio il passo previsto per recuperare i 18 difetti persi del 4/12.
+Il secondo: il controllo dei nomi dei campi era una lista di parole. Lasciava passare «scoperte» e faceva rosso «campionati»; adesso guarda la forma dell'elenco, sotto qualunque nome.
+Sui 74 collaudi veri delle campagne passate il controllo nuovo ne colpisce 4: i tre del 4/12 e uno del 12/11 con 24 difetti rimasti dentro le voci.
+Ho corretto anche quattro minori. «Ferma sul file di un altro» non conta più come fallimento, e le note scritte a parole si leggono.
+Un difetto scritto come frase non fa più cadere il controllo. Il nome del collaudatore davanti al verdetto non lo nasconde più.
+Due minori restano aperti, in due schede: la risposta di Nicola non resta sulla voce, e due collaudatori che vedono lo stesso difetto con parole diverse fanno due voci.
+Il referto intero è `collaudo-anelli.md`, nella stessa cartella.
 
 ## 6. Le tre scelte che toccano a te
 
@@ -174,11 +185,11 @@ Una cosa che **non** propongo: togliere il collaudo sui minori. Ha fermato 2 rip
 
 ## 8. Il conto: quanto costerebbe la prossima campagna
 Sono stime dalle misure del 4/12, non prove.
-- **Con il solo vaglio:** le stesse 104 voci mai tentate, circa 400 $, circa 26 chiusi. Circa 16 $ a chiusa invece di circa 25 $.
+- **Con il solo vaglio:** le stesse 102 voci mai tentate, circa 400 $, circa 25 chiusi. Circa 16 $ a chiusa invece di circa 25 $.
 - **Con le scelte 1 e 2:** si sbloccano circa 33 voci ferme. Se ne regge circa la metà, sono circa 16 chiusi in più. Circa 42 chiusi per circa 420 $, circa 10 $ l'uno.
 - **Con la scelta 3:** se la sessione unica ripete il 28/11, il costo può scendere verso 6-8 $. È la misura da fare.
 
-Per arrivare davvero a 200 chiusi servono anche le tue risposte. Oggi aspettano te 77 voci già tentate e 63 domande: sono 140 voci che nessun riparatore può chiudere da solo.
+Per arrivare davvero a 200 chiusi servono anche le tue risposte. Oggi aspettano te 75 voci già tentate e 63 domande: sono 138 voci che nessun riparatore può chiudere da solo.
 
 ---
 
@@ -189,7 +200,7 @@ Per arrivare davvero a 200 chiusi servono anche le tue risposte. Oggi aspettano 
 - Il 26/11 e il 28/11 nel registro: `riparazione_26_11` 186 voci (125 riparate, 32 già a posto, 4 riaperte), `riparazione_27_11` 155 (103 riparate, 30 già a posto, 4 riaperte; è il campo scritto dalla sessione del 28/11).
 - Anello 1: AR-1428, `classifica` in `cervello/riparazione-sessioni.mjs` (`tentativiDi`, `perchéGiaTentata`, `TETTO_TENTATIVI` = 2, `fuori.gia_tentate`, `perche_gia_tentate` in `perimetro.json`, opzione `--anche-ritentate`; `--risposte` rimette dentro le chiavi risposte).
 - Anello 2: AR-1429, `regoleCollaudo` e `applica` nello stesso file, campo `nuovi_difetti_visti` in `cervello/riparazione/LEGGIMI-collaudo.md`. Rilanciare `applica` sulla cartella del 4/12 ora si ferma su K04, K05, K06 finché il campo non è rinominato e messo in forma: è voluto.
-- Prove: `node --test cervello/test/riparazione-vaglio.test.mjs` (9), `node --test cervello/test/riparazione-sessioni.test.mjs` (83), `node cervello/non-vacuita.mjs --difetti AR-1428,AR-1429` (5 mutazioni). `cervello/test/collaudi-guardati-insieme.test.mjs` è rossa anche senza questa modifica: cerca un commit (13fe89c0) che la copia locale non ha.
-- Perimetro di oggi su main del sito (`--profilo tutto`): 753 aperti, 461 lavorabili (56 gravi, 405 minori); fuori 131 riservate, 63 domande, 77 già tentate, 21 senza percorso. Con `--anche-ritentate`: 538.
+- Prove: `node --test cervello/test/riparazione-vaglio.test.mjs` (13), `node --test cervello/test/riparazione-sessioni.test.mjs` (83), `node cervello/non-vacuita.mjs --difetti AR-1428,AR-1429` (11 mutazioni). Collaudo: D1 e D3 gravi, corretti; D2, D4, D6, D7 minori, corretti; D5 e D8 minori, nelle schede nuove; D9 coperto dalle mutazioni nuove. `cervello/test/collaudi-guardati-insieme.test.mjs` è rossa anche senza questa modifica: cerca un commit (13fe89c0) che la copia locale non ha.
+- Perimetro di oggi su main del sito (`--profilo tutto`): 753 aperti, 463 lavorabili (56 gravi, 407 minori); fuori 131 riservate, 63 domande, 75 già tentate, 21 senza percorso. Con `--anche-ritentate`: 538.
 - Scelta 2: `NAME_RE` in `tests/unit/migrations-integrity.test.ts:22` e `scripts/check-migration-drift.mjs:51` del sito; nel programma `eMigrazione`, `numeroMigrazione`, `massimaMigrazione` e le fasce di `dividi` (AR-1194, aperto). Oggi `eMigrazione` non riconosce i nomi con lettere: una 999zr nuova passa la guardia come file nuovo qualsiasi.
 - Da recuperare: i 18 nati dei collaudi del 4/12 (K04 3, K05 9, K06 6) in `consegne/riparazioni/2026-12-04-duecento/collaudi/`, da riscrivere nella forma `nuovi_difetti_visti` e scrivere nel registro dopo l'unione di questa richiesta.

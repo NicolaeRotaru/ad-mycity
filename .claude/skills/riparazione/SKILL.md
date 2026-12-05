@@ -51,17 +51,18 @@ lo decide `dividi`, onda per onda; chi si scontra passa all'onda dopo, che parte
 > Il conto, da `consegne/audit/2026-12-05-lezioni-duecento/` (`analisi.md`, `fatti.json`): il 4/12 almeno
 > 710 $ per 27 chiusi, circa 25 $ l'uno; il 28/11, una sessione sola con corsie, 801 $ per 136, circa 6 $
 > (circa 8 $ contando i 300 $ del 27/11, che le aveva preparato 121 note).
-> La causa principale non era il riparatore: 76 voci su 183 erano già fallite prima, e se n'è chiusa una.
+> La causa principale non era il riparatore: 75 voci su 183 erano già fallite prima, e se n'è chiusa una.
 
 1. **Una voce già tentata non torna ai riparatori alle stesse condizioni.** Resta fuori se una campagna di
    prima l'ha scritta «scelta di Nicola», «serve Nicola», «non è codice» o «fuori dal codice», oppure se ha
-   due tentativi falliti (a metà, file di un altro, o riparata e fatta cadere dal collaudo o dal controllore).
-   Non contano «non fatto», «senza referto» e i rimandi. La regia mette `perche_gia_tentate` di
+   due tentativi falliti (a metà, o riparata e fatta cadere dal collaudo o dal controllore; lo stesso tentativo
+   ricopiato da un secondo `applica` conta una volta). Non contano «non fatto», «senza referto», i rimandi e «file
+   di un altro», che viene da come si dividono i file ed è lavoro già pagato (regola 7 del 15/11). La regia mette `perche_gia_tentate` di
    `perimetro.json` nella lista per Nicola, prima del via. Rientra con `--risposte` (Nicola ha risposto) o
    con `--anche-ritentate`, solo se una condizione è cambiata e si dice quale. *Lo fa il programma:
    `perimetro` (AR-1428). È la regola 8 del 15/11 diventata codice.*
 2. **Il preventivo parte dal tasso per gruppo, non da una media.** Una voce mai tentata si chiude circa una
-   volta su quattro (26 su 104 il 4/12); una già tentata quasi mai (1 su 76). Chiusi attesi = voci mai
+   volta su quattro (25 su 102 il 4/12); una già tentata quasi mai (1 su 75). Chiusi attesi = voci mai
    tentate × 0,25; se il costo per chiusa così calcolato supera 12 $, decide Nicola (regola 1 del 21/11).
    *Solo testo: lo fa la regia in F0, da `casi_misurati_5_12` di `misure.json`.*
 3. **Il collaudatore scrive i difetti nuovi che vede in `nuovi_difetti_visti`,** con titolo, dimensione,
@@ -72,7 +73,7 @@ lo decide `dividi`, onda per onda; chi si scontra passa all'onda dopo, che parte
    rompevano altro, e 16 gravi su 26 fra «a metà» e «rompe altro». Il risparmio sta nelle voci date, non nel
    collaudo. *Solo testo (regola 9 del 15/11).*
 5. **Le voci ferme per una ragione fissa si contano prima e si portano a Nicola come una scelta sola.** Il
-   4/12, fra le 104 mai tentate, 18 si sono fermate su una prova comune e 15 su una migrazione vietata. Le
+   4/12, fra le 102 mai tentate, 18 si sono fermate su una prova comune e 15 su una migrazione vietata. Le
    due proposte stanno nel capitolo 6 di `analisi.md`: una firma fissa per adattare le prove comuni, e i
    nomi delle migrazioni oltre 999zz (AR-1194). *Le due proposte aspettano Nicola. Intanto è solo testo: la
    regia, in F0, rilancia `perimetro` con un `--file-chiavi` senza queste voci e le mette nella lista per Nicola.*

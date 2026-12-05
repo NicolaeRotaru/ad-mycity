@@ -1,43 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-05 23:10",
+  "aggiornato": "2026-12-05 23:32",
   "scansioni": [
-    {
-      "quando": "2026-09-08 10:11",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-952"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/censimento-guardiani.mjs": "e616b8e5381f",
-        "cervello/chiudi-sito.mjs": "9cc81b4f5998",
-        "cervello/entrate-senza-cancello.mjs": "2264a1a31b3f",
-        "cervello/serratura-ramo.mjs": "0c0404f5febb"
-      }
-    },
-    {
-      "quando": "2026-09-08 11:30",
-      "casa": "marketplace",
-      "dimensione": "accessibilita",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "La Dichiarazione promette che i dialoghi di CONFERMA trattengono il fuoco e lo riportano indietro: il dialogo di conferma non fa nessuna delle due cose",
-        "La data della Dichiarazione e' ferma al 20 agosto, ma la Dichiarazione stessa e' stata riscritta due volte dopo"
-      ],
-      "nota": "perimetro del lotto gravi del sito; i reperti gia riparati dentro il lotto non sono contati qui",
-      "file": {
-        "app/accessibility/page.tsx": "88bf73cd4bb8"
-      }
-    },
     {
       "quando": "2026-09-08 11:30",
       "casa": "marketplace",
@@ -7861,6 +7825,37 @@
       "nota": "",
       "file": {
         ".claude/skills/riparazione/SKILL.md": "943d7c143b35"
+      }
+    },
+    {
+      "quando": "2026-12-05 23:31",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 2,
+      "schede": [
+        "AR-1430",
+        "AR-1431"
+      ],
+      "nota": "",
+      "file": {
+        "cervello/riparazione-sessioni.mjs": "5665ae1c9f76"
+      }
+    },
+    {
+      "quando": "2026-12-05 23:32",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/riparazione/SKILL.md": "325df2bbcb6a"
       }
     }
   ]
