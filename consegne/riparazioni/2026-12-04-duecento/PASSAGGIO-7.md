@@ -1,14 +1,14 @@
 ---
 data: 2026-12-05 10:45
 tipo: passaggio di mano della regia
-da: regia settima (session_015BmpnUwjgN7NJfBjTedQdE), oltre i 250 mila token di storia secondo la stima (l'ultima lettura, 214 mila, era vecchia)
+da: regia settima, session_015BmpnUwjgN7NJfBjTedQdE. Secondo la stima è oltre i 250 mila token di storia. L'ultima lettura diceva 214 mila, ma era vecchia.
 ---
 
 # Passaggio della regia settima
 
 ## In parole semplici
 Questo foglio serve a chi chiude l'onda 2 dei difetti del sito, dopo l'unione di Nicola.
-L'onda 2 è controllata e il controllo non boccia niente: dopo l'unione si chiudono 8 difetti su 51.
+L'onda 2 è controllata e il controllo non boccia niente: dopo l'unione si chiudono 8 difetti su 51. Per esempio si chiude un grave: i conti del fattorino quando un cliente contesta la carta.
 Il costo misurato è 202,77 $ su un tetto di 450 $: 25,35 $ per difetto chiuso, sopra la soglia di 12 $.
 La fermata è già all'AD (10:45): niente da riscrivere.
 
