@@ -23,7 +23,7 @@ const lancia = (...args) => spawnSync(process.execPath, [PROGRAMMA, ...args], { 
 const v = (titolo, extra = {}) => ({ dimensione: "qa-flussi", titolo, stato: "aperto", severita: "grave", file: "lib/a.ts:1", ...extra });
 
 // ── 1. il vaglio dei già tentati ─────────────────────────────────────────────────────────────────────
-test("vaglio: una voce già scritta «scelta di Nicola» o «non è codice» da una campagna di prima non si ridà", () => {
+test("vaglio (AR-1428): una voce già scritta «scelta di Nicola» o «non è codice» da una campagna di prima non si ridà", () => {
   const elenco = [
     v("mai tentata"),
     v("scelta di Nicola il 26/11", { riparazione_26_11: { esito: "scelta_di_nicola", sessione: "R04", collaudo: null, perche: "chi paga lo sconto?" } }),
@@ -37,7 +37,7 @@ test("vaglio: una voce già scritta «scelta di Nicola» o «non è codice» da 
   assert.match(r.perche_gia_tentate["qa-flussi|scelta di nicola il 26/11"] ?? Object.values(r.perche_gia_tentate)[0], /riparazione_26_11: «scelta_di_nicola»/);
 });
 
-test("vaglio: due tentativi falliti la mettono fuori, uno solo no (regola 8 del 15/11, adesso un programma)", () => {
+test("vaglio (AR-1428): due tentativi falliti la mettono fuori, uno solo no (regola 8 del 15/11, adesso un programma)", () => {
   assert.equal(TETTO_TENTATIVI, 2);
   const uno = v("un parziale", { riparazione_26_11: { esito: "parziale", sessione: "R03" } });
   const due = v("due giri", { riparazione_26_11: { esito: "parziale", perche: "manca il ramo dei rimborsi" }, riparazione_05_12: { esito: "parziale", perche: "la prova comune cade" } });
@@ -49,7 +49,7 @@ test("vaglio: due tentativi falliti la mettono fuori, uno solo no (regola 8 del 
   assert.match(perchéGiaTentata(due), /2 tentativi falliti \(riparazione_26_11 parziale, riparazione_05_12 parziale\)/);
 });
 
-test("vaglio: lo stesso tentativo ricopiato da un secondo «applica --scrivi» conta una volta sola (collaudo del 5/12, D1)", () => {
+test("vaglio (AR-1428): lo stesso tentativo ricopiato da un secondo «applica --scrivi» conta una volta sola (collaudo del 5/12, D1)", () => {
   // Il caso vero: rilanciare applica sul 4/12 per recuperare i nati scrive riparazione_06_12 uguale a riparazione_05_12.
   const esito = { esito: "parziale", sessione: "R14", collaudo: "parziale", perche: "il giro dei carrelli scaduti salta il filtro" };
   const copia = v("un solo tentativo, scritto due volte", { riparazione_05_12: { ...esito }, riparazione_06_12: { ...esito } });
@@ -60,7 +60,7 @@ test("vaglio: lo stesso tentativo ricopiato da un secondo «applica --scrivi» c
   assert.notEqual(perchéGiaTentata(diversi), null);
 });
 
-test("vaglio: un esito di Nicola conta anche se non è il primo campo, e le note scritte a parole dicono il fallimento", () => {
+test("vaglio (AR-1428): un esito di Nicola conta anche se non è il primo campo, e le note scritte a parole dicono il fallimento", () => {
   const dopo = v("Nicola al secondo giro", { riparazione_26_11: { esito: "parziale" }, riparazione_05_12: { esito: "scelta_di_nicola" } });
   assert.match(perchéGiaTentata(dopo), /riparazione_05_12: «scelta_di_nicola»/);
   const aParole = v("bocciata a parole", { riparazione_02_12: "Ondata 2/12: correzione bocciata al collaudo. La 195 toglie il trigger della 126", riparazione_05_12: { esito: "parziale" } });
@@ -73,7 +73,7 @@ test("vaglio: un esito di Nicola conta anche se non è il primo campo, e le note
   assert.equal(tentativiDi(v("x", { riparazione_1_1: { esito: "gia_riparato_prima", collaudo: "non_regge" } }))[0].fallito, true);
 });
 
-test("vaglio: un «riparato» smentito dal collaudo o dal controllore conta come tentativo fallito", () => {
+test("vaglio (AR-1428): un «riparato» smentito dal collaudo o dal controllore conta come tentativo fallito", () => {
   const smentita = v("riparata e caduta", {
     riparazione_17_11: { esito: "riparato", collaudo: "rompe_altro" },
     riparazione_22_11: { esito: "riparato", collaudo: "rossa_al_controllo" },
@@ -85,7 +85,7 @@ test("vaglio: un «riparato» smentito dal collaudo o dal controllore conta come
   assert.equal(tentativiDi(v("x", { riparazione_1_1: { esito: "riparato", collaudo: "parziale" } }))[0].fallito, true);
 });
 
-test("vaglio: un riparato che regge ma non è mai stato unito, «non fatto», «senza referto» e le rimandate non contano", () => {
+test("vaglio (AR-1428): un riparato che regge ma non è mai stato unito, «non fatto», «senza referto» e le rimandate non contano", () => {
   // Il 27/11 K02 ha detto «regge» su rami mai uniti: il lavoro c'è, la voce non ha colpa.
   const nonUnita = v("regge ma non unita", { riparazione_27_11: { esito: "riparato", collaudo: "K02 · collaudo pieno" }, riparazione_28_11: { esito: "riparato", collaudo: "regge" } });
   const sessioneFinita = v("nessuno ci ha provato", {
@@ -97,7 +97,7 @@ test("vaglio: un riparato che regge ma non è mai stato unito, «non fatto», «
   assert.equal(r.fuori.gia_tentate.length, 0);
 });
 
-test("vaglio: la risposta di Nicola (--risposte) e una condizione cambiata (--anche-ritentate) la rimettono dentro", () => {
+test("vaglio (AR-1428): la risposta di Nicola (--risposte) e una condizione cambiata (--anche-ritentate) la rimettono dentro", () => {
   const nic = v("aspetta Nicola", { riparazione_26_11: { esito: "scelta_di_nicola" } });
   const fallita = v("due parziali", { riparazione_26_11: { esito: "parziale", sessione: "R03" }, riparazione_27_11: { esito: "parziale", sessione: "R09" } });
   const conRisposta = classifica("sito", [nic, fallita], { risposte: new Set(["qa-flussi|aspetta nicola"]) });
@@ -106,7 +106,7 @@ test("vaglio: la risposta di Nicola (--risposte) e una condizione cambiata (--an
   assert.equal(tutte.lavorabili.length, 2);
 });
 
-test("vaglio: vale anche sulla macchina, e una riservata resta riservata anche se già tentata", () => {
+test("vaglio (AR-1428): vale anche sulla macchina, e una riservata resta riservata anche se già tentata", () => {
   const m = classifica("macchina", [{ id: "AR-9", stato: "aperto", gravita: "grave", dimensione: "d", dove: "CLAUDE.md:1", riparazione_29_11: { esito: "non_codice" } }], { fileDelDeposito: new Set(["CLAUDE.md"]) });
   assert.deepEqual(m.fuori.gia_tentate, ["AR-9"]);
   const s = classifica("sito", [v("Falla di sicurezza da chiudere (pagamenti): i dettagli restano fuori", { riparazione_26_11: { esito: "scelta_di_nicola" } })], {});
@@ -114,7 +114,7 @@ test("vaglio: vale anche sulla macchina, e una riservata resta riservata anche s
   assert.equal(s.fuori.gia_tentate.length, 0);
 });
 
-test("vaglio: perimetro lo scrive in perimetro.json col perché, e lo stampa con la strada per farle rientrare", () => {
+test("vaglio (AR-1428): perimetro lo scrive in perimetro.json col perché, e lo stampa con la strada per farle rientrare", () => {
   const c = mkdtempSync(join(tmpdir(), "riparazione-vaglio-"));
   try {
     const registro = join(c, "registro.json");
@@ -144,7 +144,7 @@ const collaudo = (extra = {}) => JSON.stringify({
 });
 const ctxK = { nome: "K01", riparatori: { R01: { voci: [{ id: "R01-001", chiave: "pagamenti|il payout salta", gravita: "grave" }], referto: { voci: [] }, inPiano: true } } };
 
-test("collaudo: «difetti_nuovi_visti» (il campo del 4/12 che nessuno leggeva) è rosso, «nuovi_difetti_visti» si controlla", () => {
+test("collaudo (AR-1429): «difetti_nuovi_visti» (il campo del 4/12 che nessuno leggeva) è rosso, «nuovi_difetti_visti» si controlla", () => {
   const vecchio = regoleCollaudo(collaudo({ difetti_nuovi_visti: [{ file: "lib/x.ts:4", gravita_proposta: "grave", testo: "il fattorino perde la sua fetta" }] }), ctxK);
   assert.ok(vecchio.rossi.some((r) => /«difetti_nuovi_visti»: i difetti nuovi visti collaudando vanno in «nuovi_difetti_visti»/.test(r)), vecchio.rossi.join("\n"));
   const fuoriForma = regoleCollaudo(collaudo({ nuovi_difetti_visti: [{ testo: "senza titolo né gravità" }] }), ctxK);
@@ -153,28 +153,30 @@ test("collaudo: «difetti_nuovi_visti» (il campo del 4/12 che nessuno leggeva) 
   assert.ok(nonElenco.rossi.includes("«nuovi_difetti_visti» deve essere un elenco"));
 });
 
-test("collaudo: un elenco di difetti sotto qualunque nome è rosso, un elenco di nomi no (collaudo del 5/12, D3 e D4)", () => {
+test("collaudo (AR-1429): un elenco di difetti sotto qualunque nome è rosso, un elenco di nomi no (collaudo del 5/12, D3 e D4)", () => {
   const visto = { file: "lib/x.ts:4", testo: "il fattorino perde la sua fetta" };
-  assert.equal(regoleNomiCollaudo({ voci: [], scoperte: [visto] }).length, 1);
-  assert.equal(regoleNomiCollaudo({ voci: [], problemi_nuovi_visti: [{ titolo: "x" }] }).length, 1);
-  assert.equal(regoleNomiCollaudo({ voci: [], bug_trovati: [] }).length, 1);
+  assert.equal(regoleNomiCollaudo({ voci: [], scoperte: [visto] }).rossi.length, 1);
+  assert.equal(regoleNomiCollaudo({ voci: [], problemi_nuovi_visti: [{ titolo: "x" }] }).rossi.length, 1);
+  assert.equal(regoleNomiCollaudo({ voci: [], bug_trovati: [] }).rossi.length, 1);
   // non sono difetti: elenchi di chiavi, numeri o comandi
-  assert.deepEqual(regoleNomiCollaudo({ voci: [], campionati: ["R01-001"], esaminati: 12, nuove_prove: ["npx vitest run a"], nuova_testa: "abc", prove_ritoccate: [{ file: "tests/a.ts" }] }), []);
-  // dentro una voce (il K05 del 12/11)
-  assert.equal(regoleNomiCollaudo({ voci: [{ id: "R20-001", verdetto: "regge", difetti: [{ file: "a.tsx", cosa: "fuori dal titolo" }] }] }).length, 1);
+  assert.deepEqual(regoleNomiCollaudo({ voci: [], campionati: ["R01-001"], esaminati: 12, nuove_prove: ["npx vitest run a"], nuova_testa: "abc", prove_ritoccate: [{ file: "tests/a.ts" }] }), { rossi: [], attese: [] });
+  // dentro una voce (il K05 del 12/11): un'attesa, non un rosso, per non fermare applica sulle campagne vecchie
+  const dentro = regoleNomiCollaudo({ voci: [{ id: "R20-001", verdetto: "regge", difetti: [{ file: "a.tsx", cosa: "fuori dal titolo" }] }] });
+  assert.equal(dentro.rossi.length, 0);
+  assert.equal(dentro.attese.length, 1);
   // un elemento scritto come frase non fa cadere il controllo
   assert.doesNotThrow(() => regoleNuoviDifetti(["una frase"]));
   assert.match(regoleNuoviDifetti(["una frase"])[0], /va scritto come oggetto/);
   assert.ok(regoleCollaudo(collaudo({ nuovi_difetti_visti: ["una frase"] }), ctxK).rossi.some((r) => /va scritto come oggetto/.test(r)));
 });
 
-test("applica: ogni nato porta la sessione che l'ha visto, collaudatori compresi", () => {
+test("applica (AR-1429): ogni nato porta la sessione che l'ha visto, collaudatori compresi", () => {
   const nato = { titolo: "t", dimensione: "pagamenti", severita: "grave", file: "a.ts:1" };
   const n = natiDellaCampagna({ R01: { sessione: "R01", nuovi_difetti_visti: [nato] } }, [{ controllore: "C01", nuovi_difetti_visti: [nato] }], [{ collaudatore: "K04", nuovi_difetti_visti: [nato] }, { collaudatore: "K05" }]);
   assert.deepEqual(n.map((x) => x.sessione), ["R01", "C01", "K04"]);
 });
 
-test("applica: i difetti che il collaudatore vede nascono nel registro, come quelli di riparatori e controllori", () => {
+test("applica (AR-1429): i difetti che il collaudatore vede nascono nel registro, come quelli di riparatori e controllori", () => {
   const c = mkdtempSync(join(tmpdir(), "riparazione-vaglio-applica-"));
   try {
     const voci = [{ id: "R01-001", chiave: "pagamenti|il payout salta", gravita: "grave", file: ["lib/a.ts"] }];

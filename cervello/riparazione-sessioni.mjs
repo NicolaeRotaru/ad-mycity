@@ -1536,9 +1536,11 @@ const sembraDifetto = (x) => !!x && typeof x === "object" && !Array.isArray(x) &
  * La prima versione era una lista di parole e sbagliava nei due versi (collaudo del 5/12, D3): lasciava passare
  * «scoperte» o «problemi_nuovi_visti», e faceva rosso «campionati». Adesso guarda la FORMA: un elenco di oggetti
  * con file, titolo, testo o descrizione, sotto qualunque nome. Il nome conta solo se dice «difetti» o «bug».
+ * Torna { rossi, attese }: dentro una voce è un'attesa, non un rosso, perché il K05 del 12/11 li teneva lì e un rosso
+ * fermerebbe `applica` su quella campagna, che le prove di AR-1180 e AR-1184 rilanciano (CI del 5/12).
  */
 export function regoleNomiCollaudo(c) {
-  const rossi = [];
+  const rossi = [], attese = [];
   const dove = "vanno in «nuovi_difetti_visti» (titolo, dimensione, severita, file), se no non entrano nel registro";
   for (const [k, val] of Object.entries(c ?? {})) {
     if (CAMPI_ELENCO_COLLAUDO.has(k)) continue;
@@ -1548,10 +1550,10 @@ export function regoleNomiCollaudo(c) {
   // Anche dentro una voce: il K05 del 12/11 aveva 24 elenchi «voci[].difetti» rimasti fuori dal registro.
   for (const v of Array.isArray(c?.voci) ? c.voci : []) {
     for (const [k, val] of Object.entries(v && typeof v === "object" ? v : {})) {
-      if (NOME_DA_DIFETTO.test(k) && Array.isArray(val) && val.length) rossi.push(`la voce «${v.id ?? "?"}» ha «${k}»: i difetti nuovi visti collaudando ${dove}`);
+      if (NOME_DA_DIFETTO.test(k) && Array.isArray(val) && val.length) attese.push(`la voce «${v.id ?? "?"}» ha «${k}»: i difetti nuovi visti collaudando ${dove}`);
     }
   }
-  return rossi;
+  return { rossi, attese };
 }
 
 export function regoleCollaudo(testo, ctx) {
@@ -1567,7 +1569,7 @@ export function regoleCollaudo(testo, ctx) {
   // I difetti visti collaudando nascono nel registro come quelli di riparatori e controllori (applica li legge da qui).
   // Il 4/12 K04, K05 e K06 li hanno scritti in «difetti_nuovi_visti», che nessuno leggeva: 18 difetti, 4 gravi, mai
   // entrati nel registro. Un altro nome non si accetta in silenzio: il difetto sparirebbe.
-  rossi.push(...regoleNomiCollaudo(c));
+  { const nomi = regoleNomiCollaudo(c); rossi.push(...nomi.rossi); attese.push(...nomi.attese); }
   if (c.nuovi_difetti_visti !== undefined && !Array.isArray(c.nuovi_difetti_visti)) rossi.push("«nuovi_difetti_visti» deve essere un elenco");
   else rossi.push(...regoleNuoviDifetti(c.nuovi_difetti_visti));
   const perId = new Map();
