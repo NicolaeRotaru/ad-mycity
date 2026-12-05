@@ -22,6 +22,7 @@ import {
   parolineDellaFrase,
   COPERTURA,
   PAROLINE_INGLESI,
+  PAROLINE_ITALIANE,
   PAROLINE_INGLESI_ROSSO,
   INGLESI_PER_ITALIANA,
 } from "../si-capisce.mjs";
@@ -151,6 +152,104 @@ prova("il codice, gli indirizzi, le citazioni e i dettagli tecnici restano fuori
     "The fix is in the branch and it will be merged after the review is done.",
   ].join("\n");
   assert.deepEqual(inglese(t), []);
+});
+
+// ── Ogni esclusione con la sua prova (collaudo del 5/12: tre non ne avevano una) ─────────────────────
+
+prova("un indirizzo da solo resta fuori, anche senza trattini e con un dominio che la regola non conosce", () => {
+  // La frase deve avere almeno 4 parole fuori dall'indirizzo, altrimenti è scartata prima di contare.
+  assert.deepEqual(inglese("Vedi la pagina https://example.fr/the/page/is/for/you/and/the/team per i dettagli."), []);
+});
+
+prova("una citazione fra virgolette dritte resta fuori", () => {
+  assert.deepEqual(inglese('Lui ha scritto "the tests are green and the branch is ready for the merge" stamattina.'), []);
+});
+
+prova("una citazione fra caporali resta fuori", () => {
+  assert.deepEqual(inglese("Lui ha scritto «the tests are green and the branch is ready for the merge» stamattina."), []);
+});
+
+prova("una citazione fra virgolette curve resta fuori", () => {
+  assert.deepEqual(inglese("Lui ha scritto “the tests are green and the branch is ready for the merge” stamattina."), []);
+});
+
+prova("le parole col trattino sono un termine solo: «end-to-end», «out-of-the-box», «state-of-the-art»", () => {
+  assert.deepEqual(inglese("Approccio end-to-end, out-of-the-box, state-of-the-art."), []);
+});
+
+prova("«**Dettagli tecnici**» in grassetto, da solo sulla riga, chiude la parte di Nicola come il titolo", () => {
+  // 20 volte su 26 nella chat del 4-5/12 i dettagli tecnici cominciavano così.
+  const sopra = ["**Fatto.** Il video del fornaio è pronto e te l'ho mandato su Telegram alle 21:40.", ""];
+  const inglesi = "- Rapporto del collaudatore: all checks pass and the old judge is not used anymore.";
+  assert.deepEqual(inglese([...sopra, "**Dettagli tecnici**", inglesi].join("\n")), []);
+  assert.deepEqual(inglese([...sopra, "**Dettagli tecnici:**", inglesi].join("\n")), []);
+  // In mezzo a una riga è prosa: sotto si misura ancora.
+  assert.equal(inglese([...sopra, "**Dettagli tecnici.** The fix is in the branch and it will be merged after the review."].join("\n")).length, 1);
+});
+
+prova("sopra il grassetto, dollari, secondi e orari sono fatti: niente «sostanza nascosta»", () => {
+  // Il messaggio delle 21:15 del 4/12, accorciato. Col grassetto che vale come riga, la regola della
+  // sostanza nascosta ha cominciato a guardare la chat, e non vedeva i dollari né i secondi.
+  const t = [
+    "**Fatto.** Ho misurato quanto è costato finora il video dei negozi.",
+    "Il credito su vast.ai è 22,65 $, lo stesso delle 18:37. Il video dura 29 secondi.",
+    "",
+    "**Dettagli tecnici**",
+    "- saldo letto dalla pagina del conto",
+    "- nessuna scheda accesa",
+    "- voci: credito finito",
+    "- montaggio salvato",
+  ].join("\n");
+  assert.deepEqual(misura(t).problemi.filter((p) => p.tipo === "sostanza-nascosta"), []);
+});
+
+prova("in un registro a voci il grassetto vale fino al titolo dopo, non fino in fondo al file", () => {
+  // Il caso di RITMO.md: una voce per sera, ognuna coi suoi «**Dettagli tecnici**». Tagliare al primo
+  // toglieva dal controllo tutte le voci dopo la prima.
+  const t = [
+    "## Report della sera · 2026-07-13 21:10",
+    "La giornata è andata bene.",
+    "**Dettagli tecnici**",
+    "- The worker was restarted and the chat is back.",
+    "## Report della sera · 2026-07-14 21:10",
+    "Il forno era chiuso.",
+    "The order was not delivered and the shop is closed.",
+    "**Dettagli tecnici**",
+    "- The fix is in the branch and it will be merged after the review.",
+  ].join("\n");
+  assert.deepEqual(frasiInInglese(t).map((e) => e.riga), [7]);
+});
+
+// ── Il rapporto con l'italiano e il numero di riga ───────────────────────────────────────────────
+
+prova("una frase con 7 paroline inglesi e 3 italiane è inglese: il rapporto è 2, non di più", () => {
+  const f = "Ho visto nel log che the tests are green and the branch is ready for the merge.";
+  assert.deepEqual(parolineDellaFrase(f), { inglesi: 7, italiane: 3 });
+  assert.equal(inglese(f).length, 1, "con un rapporto di 3 o 5 questa frase passerebbe");
+});
+
+prova("«e», «per», «come», «su», «tra», «o» contano fra le paroline italiane", () => {
+  for (const p of ["e", "per", "come", "su", "tra", "o"]) assert.ok(PAROLINE_ITALIANE.has(p), p);
+});
+
+prova("il numero di riga porta alla frase giusta, anche quando due frasi cominciano allo stesso modo", () => {
+  const t = [
+    "Titolo",
+    "",
+    "Riga tre italiana.",
+    "",
+    "Altro.",
+    "The tests are green and the branch is ready for the review.",
+    "",
+    "Ancora.",
+    "The tests are green and the branch is ready for the merge.",
+  ].join("\n");
+  assert.deepEqual(
+    frasiInInglese(t).map((e) => e.riga),
+    [6, 9],
+  );
+  const conRecinto = ["Prima.", "```", "codice", "```", "The tests are green and the branch is ready."].join("\n");
+  assert.deepEqual(frasiInInglese(conRecinto).map((e) => e.riga), [5], "un recinto di codice non sposta la riga");
 });
 
 // ── La regola si vede e dichiara cosa non vede ───────────────────────────────────────────────────

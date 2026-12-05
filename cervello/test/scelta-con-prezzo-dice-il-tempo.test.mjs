@@ -73,12 +73,16 @@ prova("la scelta vera del 4/12 è rossa: «tetto 3 $» e nessun tempo", () => {
 
 prova("anche scritta come elenco puntato, la riconosce dal «(Consigliata)»", () => {
   assert.ok(rossi(aPunti()).length >= 1);
+  // Ogni punto è un'opzione a sé: la durata della terza non salva le prime due.
+  const terzaConDurata = OPZIONI.map((o, i) => (i === 2 ? { ...o, description: "Giri tu col telefono: ci vogliono 2 ore." } : o));
+  assert.deepEqual(rossi(aPunti(terzaConDurata)).map((p) => p.trovato), ["3 $", "1 $"]);
 });
 
 prova("«le settimane 3 e 4» è un'etichetta, non un tempo; «ENTRO» maiuscolo è il nome del sito", () => {
   assert.equal(diceIlTempo("Come i reel delle settimane 3 e 4: foto realistiche con uno zoom lento."), false);
   assert.equal(diceIlTempo("Il video resta lo stesso: testi, voce e chiusura con ENTRO. Cambiano le immagini."), false);
   assert.equal(diceIlTempo("La chiusura con ENTRO il logo arancione resta uguale."), false);
+  assert.equal(diceIlTempo("Su ENTRO oggi ci sono 3 negozi nuovi."), false, "ENTRO maiuscolo davanti a «oggi» è il sito");
   assert.equal(diceIlTempo("Il video è pronto entro le 21:00."), true);
   assert.equal(diceIlTempo("Il lancio vero dura 2,5-3,5 ore."), true);
 });
@@ -95,6 +99,136 @@ prova("si guarda ogni opzione: un tempo che parla d'altro, tre righe più giù, 
   ].join("\n");
   const r = rossi(t);
   assert.deepEqual(r.map((p) => p.trovato).sort(), ["20 $", "25 $"], JSON.stringify(r));
+  // E la durata di un'altra opzione non vale per queste due.
+  const conDurata = t.replace("- c: nessuna delle due.", "- c: nessuna delle due: resta tutto com'è per 2 giorni.");
+  assert.deepEqual(rossi(conDurata).map((p) => p.trovato).sort(), ["20 $", "25 $"]);
+});
+
+// ── Le forme vere delle scelte (collaudo del 5/12) ────────────────────────────────────────────────
+
+/** Una scelta a due opzioni, con una domanda sopra. */
+const dueOpzioni = (a, b, domanda = "Per il video dei negozi posso spendere su vast.ai?") => [domanda, "", a, b].join("\n");
+
+prova("la scelta scritta «- **A — …**» si riconosce: 31 volte nel vault, una era una scelta vera a Nicola", () => {
+  // La forma di consegne/audit/2026-10-28-ondata2-preparazione.md, col costo in agenti aggiunto dal collaudo.
+  const t = [
+    "Una risposta sola: **quale ondata prima.**",
+    "",
+    "- **A — prima l'ondata 1, poi la 2.** È il mio consiglio. L'ondata 1 ripara la porta del negozio. Costa circa 30 $ di agenti.",
+    "- **B — prima la 2.** Ripara il pannello ordini e i rimborsi dei resi. Costa circa 25 $ di agenti.",
+    "",
+    "Scrivimi «ondata 1» oppure «ondata 2».",
+  ].join("\n");
+  assert.deepEqual(rossi(t).map((p) => p.trovato), ["30 $", "25 $"]);
+});
+
+prova("anche «**A)**», «A) **…**», «**A.**» e «**A** —» sono opzioni", () => {
+  for (const [a, b] of [
+    ["**A)** Clip vere, tetto 3 $.", "**B)** Foto, tetto 1 $."],
+    ["A) **Clip vere**, tetto 3 $.", "B) **Foto**, tetto 1 $."],
+    ["**A.** Clip vere, tetto 3 $.", "**B.** Foto, tetto 1 $."],
+    ["**A** — Clip vere, tetto 3 $.", "**B** — Foto, tetto 1 $."],
+  ]) {
+    assert.equal(rossi(dueOpzioni(a, b)).length, 2, a);
+  }
+});
+
+prova("«Opzione 1» e «Opzione 2» sono una scelta anche loro", () => {
+  assert.equal(rossi(dueOpzioni("Opzione 1: Clip vere, tetto 3 $.", "Opzione 2: Foto, tetto 1 $.")).length, 2);
+});
+
+prova("i dollari sono sempre una spesa, anche senza «tetto» o «costa»: «3 USD» e «2k €» col budget sono prezzi", () => {
+  assert.equal(rossi(dueOpzioni("A) Clip vere: 3 $.", "B) Foto: 1 $.")).length, 2);
+  assert.equal(rossi(dueOpzioni("A) Clip vere: 3 USD.", "B) Foto: 1 USD.")).length, 2);
+  assert.equal(rossi(dueOpzioni("A) Campagna sui social, budget 2k €.", "B) Niente campagna.")).length, 1);
+});
+
+prova("una spesa che si ripete ogni mese non è un lavoro da aspettare", () => {
+  assert.deepEqual(rossi(dueOpzioni("A) Piano pro, 22 $ al mese.", "B) Piano base, 5 $/mese.")), []);
+});
+
+prova("«consegna» nel senso del lavoro non è un listino: la spesa resta da firmare col tempo", () => {
+  assert.equal(rossi(dueOpzioni("A) Consegna il kit completo, costa 40 €.", "B) Solo il volantino, costa 10 €.")).length, 2);
+  assert.deepEqual(rossi(dueOpzioni("A) Consegna veloce a 3 €, costa poco al cliente.", "B) Consegna gratis sopra i 30 €.")), []);
+});
+
+prova("«entro il tetto di 3 $» ed «entro 1 $» sono tetti, non scadenze", () => {
+  const t = [
+    "Per il video dei negozi posso spendere su vast.ai?",
+    "",
+    "A) Clip video vere, restando entro il tetto di 3 $ (Consigliata).",
+    "B) Foto realistiche che si muovono piano, entro 1 $.",
+    "C) Niente spesa: giri tu le riprese.",
+  ].join("\n");
+  assert.deepEqual(rossi(t).map((p) => p.trovato), ["3 $", "1 $"]);
+  assert.equal(diceIlTempo("entro il tetto di 3 $"), false);
+  assert.equal(diceIlTempo("entro fine settimana"), true);
+});
+
+prova("un orario che parla d'altro, sopra la scelta, non la salva; un orario d'attesa sì", () => {
+  const scelta = ["", "A) Clip video vere, tetto 3 $ (Consigliata).", "B) Foto che si muovono piano, tetto 1 $."];
+  const sopra = "**Tocca a te.** Ti ho scritto alle 07:39 che la terza prova si era fermata. Scegli come andare avanti:";
+  assert.equal(rossi([sopra, ...scelta].join("\n")).length, 2);
+  assert.deepEqual(rossi(["Qualunque scegli, è pronta alle 18:00.", ...scelta].join("\n")), []);
+});
+
+prova("un istante lontano dalla parola d'attesa, o una data dentro un intervallo, non salva la scelta", () => {
+  // La riga vera di AZIONI-IN-ATTESA, subito sotto la scelta da «circa 20 $»: «Oggi» e «attesa» sono a
+  // 76 caratteri, e «dal 24/5 al 17/8» è un intervallo di foto già caricate.
+  const t = [
+    "Rispondi con una lettera.",
+    "",
+    "- a: le faccio tutte e due. Circa 25 $ in tutto, col collaudo.",
+    "- b: solo la guardia. Circa 20 $, col lavoro su R27 e il controllore.",
+    "",
+    "La modifica 501 al database non si applica: va corretta prima. Oggi segna come chiusa la giornata del fattorino anche con ordini ancora in attesa. Le foto già caricate dal 24/5 al 17/8 arrivano con la richiesta di unione del sito.",
+  ].join("\n");
+  assert.equal(rossi(t).length, 2);
+  assert.equal(diceIlTempo("Con la (a) entrano nel sito in questo pezzo, invece di aspettare dopo giovedì."), true);
+});
+
+prova("la durata del video non è il tempo del lavoro: «Video da 30 secondi» non salva il prezzo", () => {
+  const t = dueOpzioni("A) Video da 30 secondi con clip vere, tetto 3 $ (Consigliata).", "B) Video da 15 secondi con foto, tetto 1 $.");
+  assert.equal(rossi(t).length, 2);
+});
+
+prova("i giorni, «oggi» con un'attesa e «un paio d'ore» sono tempi; «oggi» da solo no", () => {
+  assert.equal(diceIlTempo("Pronta entro venerdì sera."), true);
+  assert.equal(diceIlTempo("Entro lunedì."), true);
+  assert.equal(diceIlTempo("È pronta oggi pomeriggio."), true);
+  assert.equal(diceIlTempo("Ci vuole un paio d'ore."), true);
+  assert.equal(diceIlTempo("Parto subito."), true);
+  assert.equal(diceIlTempo("Il conto di oggi è 3 $."), false);
+});
+
+// ── La finestra attorno alla scelta: sei righe sopra, tre sotto, mai oltre un titolo ─────────────────
+
+const SCELTA_NUDA = ["A) Clip video vere, tetto 3 $.", "B) Foto che si muovono piano, tetto 1 $."];
+
+prova("un tempo sette righe sopra la scelta parla d'altro: la scelta resta rossa", () => {
+  const t = [
+    "Il giro di ieri sul generatore è durato 3 ore.",
+    "Il negozio faro resta Pane Quotidiano.",
+    "La voce fuori campo è pronta.",
+    "I testi sono quelli della settimana scorsa.",
+    "La chiusura resta col logo.",
+    "Le immagini cambiano.",
+    "Posso spendere su vast.ai?",
+    ...SCELTA_NUDA,
+  ].join("\n");
+  assert.equal(rossi(t).length, 2);
+});
+
+prova("un tempo alla quarta riga sotto la scelta parla d'altro: la scelta resta rossa", () => {
+  const t = ["Posso spendere su vast.ai?", "", ...SCELTA_NUDA, "", "Prima riga di resoconto.", "Seconda riga di resoconto.", "Terza riga di resoconto.", "Il giro di ieri è durato 3 ore."].join("\n");
+  assert.equal(rossi(t).length, 2);
+});
+
+prova("un tempo oltre un titolo, sopra o sotto, appartiene a un'altra sezione", () => {
+  const sopra = ["Il giro di ieri è durato 3 ore.", "", "## Il video", "Posso spendere su vast.ai?", "", ...SCELTA_NUDA].join("\n");
+  assert.equal(rossi(sopra).length, 2, "sopra");
+  const sotto = ["Posso spendere su vast.ai?", "", ...SCELTA_NUDA, "", "## Il resto", "Il giro di ieri è durato 3 ore."].join("\n");
+  assert.equal(rossi(sotto).length, 2, "sotto");
 });
 
 // ── Il verde ──────────────────────────────────────────────────────────────────────────────────────
@@ -124,6 +258,25 @@ prova("un prezzo di listino non è una spesa da firmare: lì il tempo del lavoro
     "**Strada 2: la tua idea subito, detta come uno sconto.** Consegna 3 €, da 10 € di spesa scende a 2 €.",
   ].join("\n");
   assert.deepEqual(rossi(t), []);
+});
+
+prova("«**Quando vuoi.**» e «**Se va bene:**» sono paragrafi nuovi, non pezzi dell'ultima opzione", () => {
+  // In 16 scelte vere su 51 il paragrafo dopo l'elenco finiva dentro l'ultima opzione, col suo prezzo.
+  const t = [
+    "Quale strada per le foto?",
+    "",
+    "A) Le scatto io col telefono, gratis.",
+    "B) Uso i disegni che abbiamo, gratis.",
+    "",
+    "**Quando vuoi.** Il credito su vast.ai è di 22,65 $, non lo tocco.",
+    "",
+    "**Se va bene:** costa 3 $ il collaudo del mese prossimo.",
+  ].join("\n");
+  assert.deepEqual(rossi(t), []);
+});
+
+prova("«(consigliata dal tecnico)» in un resoconto non è un'opzione", () => {
+  assert.deepEqual(rossi("Ieri ho preso la strada (consigliata dal tecnico), con un tetto di 3 $ di spesa."), []);
 });
 
 prova("un elenco numerato di passi con un prezzo non è una scelta", () => {
