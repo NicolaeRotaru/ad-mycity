@@ -2603,3 +2603,20 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Scheda a noleggio:** alle 23:52 l'AD ha letto su vast.ai, in sola lettura, la macchina della prova da 0,20 $. Si è chiusa da sola alle 00:10 e è costata 0,094 $. Il lancio vero è partito alle 01:15, sulla macchina 64158915, con un tetto di 2,90 $. Il programma si ferma verso le 05:22, il guardiano alle 05:41, e la sveglia della sessione controlla alle 05:31.
 - **Errore dell'AD, corretto:** alle 23:50 l'AD aveva detto «nessuna macchina accesa». Aveva letto l'elenco vecchio di vast.ai, che torna vuoto anche quando una macchina c'è. Quello giusto è /api/v1/instances/.
 - **Per Nicola:** il codice dell'esportazione dice che non è ancora deciso se le note di un negozio su un cliente vadano date anche a quel cliente, quando chiede i suoi dati. È una scelta legale.
+
+## 2026-12-05 01:55 — Notte: unita la prima onda della riparazione dei difetti del sito (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, alla sessione «Review PR e migration», ha scritto «continua» alle 21:40. Vale la sua frase del mattino sulle unioni.
+- **Cosa:** unita la mycity#421 alle 01:37: la prima onda della riparazione del 4/12, con 19 difetti chiusi. Dodici sessioni hanno riparato, quattro hanno collaudato, e un controllore ha ricontrollato il lavoro unito. Le nove riparazioni che rompevano altro erano già state tolte.
+- **Prima di unire:** CI verde (20 su 23, i tre saltati sono quelli che saltano sempre), nessun conflitto con main, nessuna migrazione. La regia della riparazione non era raggiungibile da questa sessione: l'AD ha seguito il corpo della richiesta, «unirla, quando vuoi».
+- **Dopo:** il rilascio su Vercel è finito bene alle 01:40. Nei 15 minuti dopo, il sito non ha registrato errori.
+- **Resta aperto:** la ad-mycity#1216 della campagna è una bozza. Le chiusure del registro dei difetti le scrive la regia lì, non qui.
+- **Scheda a noleggio:** il primo tentativo del lancio vero, la macchina 64158915, è stato fermato alle 01:28 e distrutto dal programma, per 0,12 $. Il secondo tentativo è la 64160831, accesa alle 01:36, con un tetto di 2,75 $. La sveglia della sessione controlla alle 05:37.
+
+## 2026-12-05 02:05 — Notte: tolti dal codice del sito i dodici referti della riparazione, e il secondo lancio dei video fermato dal programma
+- **Cosa:** l'AD ha unito la mycity#423 alle 01:55. Toglie dal codice del sito i dodici referti della riparazione, `.riparazione/referto-R01..R12.json`. Erano entrati nel sito con la mycity#421, ma sono carte di lavoro della regia, non codice.
+- **Perché non è una cancellazione:** i referti restano in due posti. Il primo è la storia del sito, al commit a0291ac. Il secondo è il ramo della regia, con copie identiche in `consegne/riparazioni/2026-12-04-duecento/referti/` della bozza ad-mycity#1216.
+- **Il rischio che resta:** nel vault le copie entrano solo quando la #1216 viene unita. Se quel ramo si chiudesse senza unione, resterebbe solo la storia del sito.
+- **Dopo:** il rilascio su Vercel è finito bene. Nei 25 minuti dopo, il sito non ha registrato errori.
+- **Il generatore di video:** il secondo lancio, la macchina 64160831, l'ha distrutto il programma alle 01:41. ComfyUI non ha risposto entro 120 secondi, e il freno ha spento la scheda come doveva. Il tentativo è costato 0,05 $.
+- **La spesa della notte:** la sessione video ha speso in tutto 0,289 $ su 3 $, quindi ne restano 2,71 $. Alle 02:04 su vast.ai non c'è nessuna macchina accesa.
+- **Cosa succede adesso:** il tecnico ripara tre cose sul ramo `claude/video-clip-vere-179643105311725`. I registri della scheda devono tornare sempre a casa, il programma non deve aspettare un ComfyUI morto, e la versione di torch resta quella dell'immagine. Poi un altro collauda, e solo dopo si rilancia.
