@@ -155,7 +155,11 @@ fi
 
 mkdir -p "$COMFY/input" "$COMFY/output"
 cd "$COMFY"
-nohup python3 main.py --listen 127.0.0.1 --port "$PORTA" --disable-auto-launch > "$LAVORO/comfy.log" 2>&1 &
+# --disable-smart-memory: ComfyUI svuota la scheda video da ogni modello prima di caricare il successivo.
+# Con torch 2.7 usa la gestione della memoria «vecchia» (DynamicVRAM vuole torch 2.8) e lasciava caricati pezzi del modello
+# precedente: 5/12, quarto lancio (32 GB) OutOfMemory alla prima immagine con il lettore del testo ancora caricato; quinto
+# lancio (48 GB) immagini fatte, poi OutOfMemory nella clip con 8-12 GB della prima metà di Wan ancora caricati.
+nohup python3 main.py --listen 127.0.0.1 --port "$PORTA" --disable-auto-launch ${COMFY_OPZIONI---disable-smart-memory} > "$LAVORO/comfy.log" 2>&1 &
 COMFY_PID=$!
 # Un ComfyUI MORTO non si aspetta: appena il processo non c'è più si stampa la coda del suo registro (finisce in avvia.log, che torna a casa)
 # e si esce. Uno VIVO ma lento (carica nodi e modelli) si aspetta fino a COMFY_ATTESA_S secondi (di serie 600), con una riga ogni 30.
