@@ -32754,9 +32754,8 @@
       "causa_radice": "La guida è stata scritta mentre i pezzi stavano su due rami; l'avviso è finito in fondo e non vicino al comando.",
       "fix_proposto": "Avviso accanto al comando e rimando al giudice di creativi/generatore/giudice/, che fa lo stesso controllo finché il programma non arriva su main.",
       "verifica": {
-        "tipo": "grep",
-        "comando": "grep -n 'il programma arriva col ramo delle settimane 3-4' .claude/skills/video-virali/SKILL.md",
-        "nota": "minore: il grep è ammesso"
+        "tipo": "umano",
+        "nota": "difetto di testo in una guida (.claude/skills/video-virali/SKILL.md), minore: nessun guardiano legge i comandi scritti nelle guide sotto .claude. Verificato a occhio il 5/12 01:25: l'avviso sul ramo delle settimane 3-4 sta accanto al comando, con il rimando al giudice di creativi/generatore/giudice/."
       },
       "chiuso_come": "corretto nella stessa passata, commit sul ramo claude/compassionate-noether-60njcb della richiesta ad-mycity#1205",
       "chiuso_il": "2026-12-04 23:47"
