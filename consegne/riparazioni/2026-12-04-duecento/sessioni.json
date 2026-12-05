@@ -1,5 +1,5 @@
 {
-  "regista": "session_015BmpnYiwMtTLaxsYiDeord",
+  "regista": "session_015BmpnXYdDSnzDtcPU87w53",
   "ad": "session_015BmpnWREw2a8k2ZGDnLCY7",
   "sha_regista": "73e78ea50c81ba10df27f3d09bba68b228c3104e",
   "istruzioni": {
@@ -91,6 +91,69 @@
       "onda": 1,
       "aperta": "2026-12-04 22:29",
       "limite_usd": 25
+    },
+    "R13": {
+      "id": "session_015BmpnVA17YpmhAxwiqXLCq",
+      "ramo": "claude/epic-cori-yoitk2-duecento-m13",
+      "onda": 2,
+      "aperta": "2026-12-05 08:25",
+      "limite_usd": 25
+    },
+    "R14": {
+      "id": "session_015BmpnVErLByNKRzXpHMWUC",
+      "ramo": "claude/epic-cori-yoitk2-duecento-m14",
+      "onda": 2,
+      "aperta": "2026-12-05 08:25",
+      "limite_usd": 25
+    },
+    "R15": {
+      "id": "session_015BmpnVioauc8Tfgdj3HvDZ",
+      "ramo": "claude/epic-cori-yoitk2-duecento-m15",
+      "onda": 2,
+      "aperta": "2026-12-05 08:25",
+      "limite_usd": 25
+    },
+    "R16": {
+      "id": "session_015BmpnYqBtdeFb33LAnbusY",
+      "ramo": "claude/epic-cori-yoitk2-duecento-m16",
+      "onda": 2,
+      "aperta": "2026-12-05 08:25",
+      "limite_usd": 20
+    },
+    "R17": {
+      "id": "session_015BmpnW8Yq6rvxHkhkgNSne",
+      "ramo": "claude/epic-cori-yoitk2-duecento-m17",
+      "onda": 2,
+      "aperta": "2026-12-05 08:25",
+      "limite_usd": 20
+    },
+    "R18": {
+      "id": "session_015BmpnYwCJdxqUgDaLiCaJi",
+      "ramo": "claude/epic-cori-yoitk2-duecento-m18",
+      "onda": 2,
+      "aperta": "2026-12-05 08:25",
+      "limite_usd": 20
+    },
+    "R19": {
+      "id": "session_015BmpnZZwtCHRAj3Scprg4r",
+      "ramo": "claude/epic-cori-yoitk2-duecento-m19",
+      "onda": 2,
+      "aperta": "2026-12-05 08:25",
+      "limite_usd": 20
+    },
+    "R20": {
+      "id": "session_015BmpnZ8Lmv2qisQmLapz89",
+      "ramo": "claude/epic-cori-yoitk2-duecento-m20",
+      "onda": 2,
+      "aperta": "2026-12-05 08:25",
+      "limite_usd": 20
+    },
+    "R21": {
+      "id": "session_015BmpnZUTFFoNNcwEApyTYi",
+      "ramo": "claude/epic-cori-yoitk2-duecento-m21",
+      "onda": 2,
+      "aperta": "2026-12-05 08:25",
+      "limite_usd": 20
     }
   },
   "collaudatori": {
@@ -171,5 +234,9 @@
     "sha_onda_1": "e4b318e1014bfbdcdeb67d0328778a958b96e152",
     "main_unito": "e3b4e392a08287fc82dc8c7c03bb0d6cfd34cf4d",
     "main_unito_da": "AD, 2026-12-05 00:48, senza conflitti"
-  }
+  },
+  "regista_terza": "session_015BmpnYiwMtTLaxsYiDeord",
+  "sha_regista_onda_2": "da82da54c0da97ce0b57bb10855f5f3916109d00",
+  "base_onda_2": "ffc6eae5eeae95232e30f5e23c1cb98a84bb696a",
+  "tetto_onda_2_usd": 450
 }
