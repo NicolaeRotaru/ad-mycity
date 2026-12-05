@@ -4,8 +4,8 @@
     "R15",
     "R21"
   ],
-  "aggiornato": "2026-12-05 10:40",
-  "finita": false,
+  "aggiornato": "2026-12-05 09:37",
+  "finita": true,
   "voci": [
     {
       "id": "R15-002",
@@ -226,5 +226,5 @@
       "testo": "rider_payout_tentativo fisso a 1 alla contestazione vinta lascia verde la prova, che parte sempre da 0. Con un tentativo già a 1 bonificoGiaFatto (payout.ts:1037) ritroverebbe il vecchio bonifico e il fattorino non verrebbe ripagato."
     }
   ],
-  "nota": "Collaudo di R15 e R21 (onda 2). Regole della regia sopra il LEGGIMI: effort xhigh senza ultracode, niente Workflow, al massimo 4 subagenti in tutto: ne ho usati 3 (due qa, uno per lente, sui due gravi di R15; un qa sui quattro minori). Per il tetto, un revisore per lente ha guardato tutti e due i gravi invece di «un grave da solo». Nessuno strumento del database vero, della messa online o di Stripe: scritto nel mandato di ogni subagente. Prove della macchina: tutte le voci con un commit, a ogni commit dichiarato, uscita 0. Le voci parziali non si chiudono e non sono state giudicate, come chiesto. R21-004 (serve_file_altrui) non è nel collaudo: il suo commit 95c87844 non è sul ramo di R21. La spesa letta con get_session sul mio id alle 10:40: usage.cost_usd 11,43 $ su 25 (freno del 70% a 17,5 $). Il referto resta aperto (finita false) finché la regia non dice «chiudi»: deve ancora arrivare R14."
+  "nota": "Collaudo di R15 e R21 (onda 2). Regole della regia sopra il LEGGIMI: effort xhigh senza ultracode, niente Workflow, al massimo 4 subagenti in tutto: ne ho usati 3 (due qa, uno per lente, sui due gravi di R15; un qa sui quattro minori). Per il tetto, un revisore per lente ha guardato tutti e due i gravi invece di «un grave da solo». Nessuno strumento del database vero, della messa online o di Stripe: scritto nel mandato di ogni subagente. Prove della macchina: tutte le voci con un commit, a ogni commit dichiarato, uscita 0. Le voci parziali non si chiudono e non sono state giudicate, come chiesto. R21-004 (serve_file_altrui) non è nel collaudo: il suo commit 95c87844 non è sul ramo di R21. La spesa letta con get_session sul mio id alla chiusura (2026-12-05 09:36, ora di Piacenza): usage.cost_usd 12,95 $ su 25 (freno del 70% a 17,5 $). Chiuso su «chiudi» della regia quinta: R14 non arriva (nessuna voce riparata da collaudare senza la firma sul suo ramo)."
 }
