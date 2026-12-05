@@ -2565,3 +2565,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa prova:** la chiave che vast.ai mette sulla scheda basta a distruggerla. Si chiude il caso «senza limite di spesa» del collaudo 4. Restano aperti i difetti R1–R8: il guardiano usa ancora vastai senza conferma, e lo scarico man mano non guarda i soldi.
 - **Cosa resta dei 3 $ firmati:** circa 2,90 $. Il lancio vero partirà con `--tetto 2.9`, dopo la riparazione e il nuovo collaudo.
 - **Nota tecnica emersa:** l'elenco `/api/v0/instances/` di vast.ai torna vuoto anche con la macchina accesa; quello giusto è `/api/v1/instances/`. lancia.mjs usa già v1. La sessione che unisce le PR leggeva v0 e credeva che non ci fosse niente di acceso.
+
+## 2026-12-05 01:16 — Video con le clip vere: il lancio vero è partito, tetto 2,90 $ (🔴 dentro la firma di Nicola)
+- **Perché adesso:** il ricollaudo (collaudo 5) dice che gli otto difetti R1–R8 sono chiusi, senza regressioni, e dà il via al lancio con `--tetto 2.9 --max-prezzo 0.7`. Era la condizione del «via» di Nicola.
+- **Cosa:** macchina 64158915, RTX 5090 in Florida, 0,656 $/h, traffico quasi gratis, noleggiata alle 01:15:48. Preventivo 1,38 $; credito prima 22,559 $. Tetto 2,90 $: i 3 $ firmati meno i 0,094 $ della prova.
+- **Le difese:** il programma si ferma a 2,70 $ (verso le 05:22). Il guardiano sulla scheda la distrugge a 2,90 $ (05:41). Il ponte la distrugge dopo 20 minuti di silenzio. La sveglia dell'AD alle 05:31 controlla l'elenco v1 e distrugge a mano.
+- **Rimandato, non bloccante:** N1 (sulla scheda un 404 vale «già sparita») e N4 (testi vecchi in genera.mjs) si riparano dopo il lancio. N3 (lettura della scheda senza owner=me) è smentito dai dati della prova: 20 letture su 20 riuscite.
