@@ -1,8 +1,12 @@
 ---
 tipo: stato
-aggiornato: 2026-12-05 01:45
+aggiornato: 2026-12-05 10:45
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🔧 **2026-12-05 10:45 — Riparazione del sito del 4/12: l'onda 2 è pronta, chiude 8 difetti quando Nicola unisce.**
+>
+> Nove sessioni hanno riparato 51 voci, due le hanno collaudate e un controllore finale non ha tolto niente. Unendo la proposta del sito si chiudono 8 voci, una grave: i conti del fattorino nelle contestazioni carta. La spesa misurata è 202,77 $ su 450 $, cioè 25,35 $ per difetto chiuso. Un altro giro lo decide Nicola. Restano 9 voci, 5 gravi, che aspettano la sua firma sulle prove comuni.
 
 > 🔧 **2026-12-05 01:45 — Riparazione del sito del 4/12: l'onda 1 è online, 19 difetti chiusi nel registro.**
 >

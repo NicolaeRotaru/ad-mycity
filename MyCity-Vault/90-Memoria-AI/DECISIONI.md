@@ -2639,3 +2639,13 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché lo stesso, sopra 12 $ a chiusa:** la soglia dice che decide Nicola, e Nicola ha deciso conoscendo i 20 $ a chiusa dell'onda 1.
 - **Cosa cambia rispetto all'onda 1:** lotti da circa 6 voci, perché quelli da 16 si fermavano a 6; l'unione sul sito la fa l'AD; la ricetta d'unione toglie `.riparazione/`.
 - **Chi la guida:** la regia quarta, `session_015BmpnXYdDSnzDtcPU87w53`, aperta dall'AD alle 07:57. La terza resta ferma: ha passato il tetto di contesto.
+
+## 2026-12-05 10:45 — Riparazione del sito del 4/12: l'onda 2 è unita sul ramo e controllata (🟡, poi l'unione di Nicola)
+- **Esito:** dopo l'unione della proposta mycity#424 si chiudono 8 voci su 51 lavorate, una grave: R15-004, i conti del fattorino nelle contestazioni carta. Il controllore finale C02 ha guardato i 107 file: 0 riparazioni da togliere, 7 difetti nuovi minori.
+- **Costo:** 202,77 $ misurati su 450 $, cioè 25,35 $ a chiusa. Mancano le regie quarta e quinta, che non mostrano il contatore. Il prossimo giro lo decide Nicola, perché la soglia è 12 $.
+- **Perché si chiude poco:** delle 43 rimaste aperte, 15 chiedono un file di un'altra sessione, 13 sono a metà e 6 aspettano una scelta di Nicola. 9 voci, 5 gravi, aspettano la firma «prove_comuni»: sono riparate su rami a parte, non buttate.
+- **Due scelte della regia, accettate dall'AD:** R13-001 (grave) e R13-002 escono con un revert, perché rompono altro. R15-002 (grave) resta dentro: senza, la cancellazione dell'account cancella l'indirizzo di un ordine da consegnare. Il suo effetto collaterale è un falso allarme minore.
+- **Una riga a parte per Nicola:** R16-004 cambia una riga della prova delle notifiche «segna tutte» dell'onda 1. La voce nominava quella prova: è un errore del piano, non una deroga. K06 ha verificato che la prova non si indebolisce (commit 6b65843 di ad-mycity).
+- **Strada diversa:** la spinta forzata su `claude/epic-cori-yoitk2` del sito è stata negata. L'unione sta sul ramo nuovo `claude/epic-cori-yoitk2-onda2-179646219716936`, albero `dc88cefd`, verify verde due volte (regia sesta e AD).
+- **CI:** le prove unitarie della #424 hanno superato il tetto di 15 minuti su una macchina più lenta di un quarto. Rilanciate una volta. Su main durano circa 11 minuti e mezzo: alzare il tetto è una scelta di Nicola.
+- **Buco trovato:** `riparazione-sessioni.mjs` non legge i difetti nuovi scritti dai collaudatori (`difetti_nuovi_visti`). Ne restano fuori 18, 3 gravi. Ripararlo tocca la macchina: serve la firma di Nicola.
