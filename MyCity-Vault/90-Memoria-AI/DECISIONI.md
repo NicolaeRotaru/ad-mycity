@@ -2682,3 +2682,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Il conto:** credito 21,1717 $ alle 10:38. Questo tentativo è costato circa 0,51 $, di cui 0,32 $ di traffico. Il totale è 1,4811 $ dei 4 $, ne restano 2,52. Nessuna macchina accesa, la sveglia è spenta.
 - **Cosa non faccio:** nessun settimo tentativo senza Nicola. Il preventivo è circa 2,0 $ e sta nei 2,52 che restano, con un tetto di circa 2,45.
 
+
+## 2026-12-05 12:19 — Video con le clip vere: settimo tentativo col sì di Nicola (🔴 dentro la firma da 4 $)
+- **Il via:** Nicola alle 12:18: «Si».
+- **Soldi:** credito 21,1640 $ alle 12:19. Spesi 1,4888 $, quindi sui 4 $ ne restano 2,5112. Tetto di questo tentativo 2,43 $: il programma si ferma a 2,23 $, il guardiano sulla scheda a 2,43 $. Preventivo circa 1,94-2,06 $ su una scheda da 48 GB. È stretto: se il lavoro è più lento, il programma si ferma con quello che ha già fatto.
+- **Cosa c'è di nuovo:** RIFE usa rife49.pth.
+- **Controlli:** se fallisce per una causa nuova, mi fermo e lo dico a Nicola. I registri del sesto tentativo stanno in `creativi/generatore/lavori/archivio/`.
