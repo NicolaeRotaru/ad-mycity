@@ -2621,3 +2621,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché:** prima le tre pagine si aprivano solo dai link dentro la pagina delle 12 voci. Chi vuole scrivere l'incasso del giorno la sera ci arriva con un tocco.
 - **Colore:** giallo. Codice del sito in un ramo, mycity#425, nessuna migrazione. L'unione è di Nicola.
 - **Prova:** due prove nuove montano il guscio vero del pannello; col menu di prima sono rosse tutte e due. Le 33 prove del guscio sono verdi, 212 su 212.
+
+## 2026-12-05 12:40 — Le 12 voci: unito il menu a sinistra (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola ha chiesto di unire le richieste pronte. Con «continua» vale anche per quelle nuove. La richiesta del menu è sua, delle 12:20 dal telefono.
+- **Cosa:** l'AD ha unito la mycity#425 alle 12:35, e subito dopo la memoria, la ad-mycity#1222. Nel menu del negozio, sotto «Le 12 voci», ora ci sono «I tuoi numeri», «Vendite al banco» e «Persone del negozio».
+- **Prima di unire:** l'AD ha letto le sei righe e la prova nuova. I tre indirizzi del menu vengono dalle costanti già in main, e le tre pagine esistono. La CI del sito era verde, 20 controlli su 23: i tre saltati sono quelli che saltano sempre. Quella della memoria era verde, 14 su 14. Nessuna migrazione.
+- **Dopo:** la pubblicazione su Vercel è finita bene. Nei 15 minuti dopo, il sito non ha registrato errori.
+- **Da sapere:** finché manca la migrazione 999zq, le tre righe del menu portano a pagine che dicono «non ancora attiva». La migrazione parte solo con il «ok migrazioni» di Nicola.
