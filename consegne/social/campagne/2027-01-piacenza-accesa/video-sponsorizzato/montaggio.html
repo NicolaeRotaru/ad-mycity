@@ -1,0 +1,218 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Lancio A - palco</title>
+<style>
+@font-face{font-family:Fraunces;font-weight:800;src:url(font/fraunces-latin-800-normal.woff2)}
+@font-face{font-family:Fraunces;font-weight:900;src:url(font/fraunces-latin-900-normal.woff2)}
+@font-face{font-family:Fraunces;font-weight:800;font-style:italic;src:url(font/fraunces-latin-800-italic.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(font/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(font/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(font/inter-latin-800-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.abs{position:absolute}
+.p{display:inline-block;white-space:pre}
+</style>
+<script src="../../../../../creativi/studio-social/illustrazioni-mycity.js"></script>
+</head><body><div id="stage"></div>
+<script>
+(function () {
+  const MC = window.ILLUSTRAZIONI_MYCITY;
+  const ease = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+  const back = (x) => { x = Math.max(0, Math.min(1, x)); const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  // colori del marchio (gli stessi del motore)
+  const K = { terra: '#C0492C', terraS: '#A03B25', ink: '#2C2A28', senape: '#E8A33D', amb: '#F4BC53', crema: '#FBF7F0', carta: '#F3EADB', blu: '#2C2A28', blu2: '#2C2A28', muto: '#7a6f66' };
+
+  // Testo grande: parole che entrano una dopo l'altra. Sempre dentro la zona sicura (y 270-1248).
+  // opz: top, h (altezza del blocco), col, acc, ev (indici delle parole in evidenza), sotto, scuro (ombra)
+  function testo(frase, tl, o = {}) {
+    const V = !!window.VERO;
+    if (V) o = { ...o, col: K.crema, acc: K.amb, colSotto: (!o.colSotto || o.colSotto === K.crema) ? K.crema : K.amb };
+    const parole = frase.split(' ');
+    const n = frase.length;
+    const size0 = o.size || (n <= 12 ? 150 : n <= 22 ? 124 : n <= 32 ? 106 : 94);
+    const size = V ? Math.round(size0 * 0.9) : size0;
+    const col = o.col || K.crema, acc = o.acc || K.amb;
+    const ev = o.ev || [];
+    const w = parole.map((p, k) => {
+      const x = o.fisso ? 1 : (tl - 0.04 - k * 0.07) / 0.28, e = back(x);
+      return `<span class="p" style="margin:0 .12em;opacity:${cl(x * 2.4).toFixed(2)};transform:translateY(${((1 - e) * 50).toFixed(1)}px);color:${ev.includes(k) ? acc : col}">${esc(p)}</span>`;
+    }).join('');
+    const sombra = V ? 'text-shadow:0 2px 6px rgba(0,0,0,.7),0 6px 30px rgba(0,0,0,.6);' : (o.scuro === false ? '' : 'text-shadow:0 4px 22px rgba(0,0,0,.35);');
+    const so = o.sotto ? `<div style="margin-top:26px;font:700 ${o.sottoSize || 44}px Inter;color:${o.colSotto || acc};white-space:pre-line;opacity:${o.fisso ? 1 : ease((tl - 0.4) / 0.35).toFixed(2)};letter-spacing:-.01em">${esc(o.sotto)}</div>` : '';
+    return `<div class="abs" style="left:${V ? 120 : 70}px;right:${V ? 120 : 70}px;top:${o.top}px;height:${o.h}px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font:800 ${size}px Fraunces;letter-spacing:-.02em;line-height:1.04;${sombra}">${w}</div>${so}</div>`;
+  }
+  const fondo = (c, extra = '') => `<div class="abs" style="inset:0;background:${c}">${extra}</div>`;
+  const righe = (col, op = .08) => `<div class="abs" style="inset:0;background:repeating-linear-gradient(180deg, ${col} 0 6px, transparent 6px 30px);opacity:${op}"></div>`;
+  const disco = (c, x, y, d, op, tl, v = 14) => `<div class="abs" style="left:${x - tl * v}px;top:${y - tl * v * .6}px;width:${d}px;height:${d}px;border-radius:50%;background:${c};opacity:${op}"></div>`;
+  // L'icona entra con un piccolo colpo e poi respira piano
+  const icona = (svg, tl, top = 300, h = 560) => `<div class="abs" style="left:0;right:0;top:${top}px;height:${h}px;display:flex;align-items:center;justify-content:center;transform:scale(${(0.8 + 0.2 * back(tl / 0.3) + tl * 0.02).toFixed(3)});opacity:${cl(tl / 0.1).toFixed(2)}">${svg}</div>`;
+
+  // ——— La via (il disegno del motore). Il testo sta sopra le vetrine, nella fascia alta ———
+  function via(tl, cfg, o = {}) {
+    const html = MC.SCENE.viaAccesa(tl + (o.dt || 0), '', cfg);
+    const z = o.zoom || 1, k = z + (o.respiro || 0.02) * tl;
+    const ox = o.ox || '50%', oy = o.oy || '45%';
+    return `<div class="abs" style="inset:0;transform:scale(${k.toFixed(4)});transform-origin:${ox} ${oy}">${html}</div>${o.scuro ? `<div class="abs" style="inset:0;background:rgba(14,8,10,${o.scuro})"></div>` : ''}`;
+  }
+  const placca = (tl, top = 292, h = 330) => `<div class="abs" style="left:56px;right:56px;top:${top}px;height:${h}px;border-radius:44px;background:rgba(20,12,10,.58);transform:translateY(${((1 - ease(tl / 0.25)) * -30).toFixed(1)}px);opacity:${cl(tl / 0.12).toFixed(2)}"></div>`;
+
+  // ——— Le icone (SVG, 700 px di larghezza al massimo) ———
+  const S = (inner, w = 700, h = 560) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${inner}</svg>`;
+  const icCalendario = (tl) => {
+    const f = ease((tl - 0.15) / 0.5); // il foglio si gira: da dicembre a gennaio
+    let celle = '';
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) celle += `<rect x="${92 + c * 74}" y="${196 + r * 62}" width="56" height="44" rx="8" fill="${K.carta}"/>`;
+    return S(`<rect x="60" y="60" width="580" height="470" rx="36" fill="#fff"/><rect x="60" y="60" width="580" height="110" rx="36" fill="${K.terra}"/><rect x="60" y="130" width="580" height="40" fill="${K.terra}"/>
+      <rect x="170" y="30" width="26" height="70" rx="13" fill="${K.ink}"/><rect x="504" y="30" width="26" height="70" rx="13" fill="${K.ink}"/>${celle}
+      <circle cx="${92 + 3 * 74 + 28}" cy="${196 + 62 + 22}" r="38" fill="none" stroke="${K.terra}" stroke-width="8" opacity="${f.toFixed(2)}"/>
+      <g transform="translate(350 170) scale(1 ${(1 - f).toFixed(3)}) translate(-350 -170)"><rect x="60" y="170" width="580" height="360" rx="0" fill="#fff" opacity="${(1 - f).toFixed(2)}"/></g>`);
+  };
+  const omino = (x, y, c, s = 1, p = 0) => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-118" r="22" fill="${c}"/><path d="M-26 -88 h52 l8 90 h-18 l-6 -48 l-6 48 h-30 l6 -48 z" fill="${c}"/><path d="M-12 0 l${p} 56 M12 0 l${-p} 56" stroke="${c}" stroke-width="14" stroke-linecap="round"/></g>`;
+  const icStrada = (tl) => S(`<path d="M290 40 L410 40 L690 540 L10 540 Z" fill="#3b3734"/><path d="M350 60 L350 540" stroke="#7a6f66" stroke-width="6" stroke-dasharray="26 22"/>
+      <g opacity=".95"><rect x="40" y="150" width="14" height="330" fill="#7a6f66"/><circle cx="47" cy="140" r="30" fill="${K.amb}" opacity=".9"/><rect x="646" y="150" width="14" height="330" fill="#7a6f66"/><circle cx="653" cy="140" r="30" fill="${K.amb}" opacity=".9"/></g>
+      ${omino(260 + tl * 24, 400, '#FBF7F0', .7, Math.sin(tl * 9) * 14)}${omino(520 - tl * 20, 470, '#FBF7F0', .9, Math.sin(tl * 9 + 2) * 16)}`);
+  const vetrinaBase = (cx, cy, luce, buio = '#17110f') => `<rect x="${cx - 270}" y="${cy - 230}" width="540" height="460" rx="14" fill="${buio}"/><rect x="${cx - 240}" y="${cy - 190}" width="480" height="420" fill="${luce}"/>`;
+  const icSerranda = (tl, su) => { // su: 0 chiusa, 1 alzata
+    const k = ease((tl - 0.12) / 0.65) * su;
+    let lam = '';
+    const H = 400, alt = H * (1 - k);
+    for (let i = 0; i < 10; i++) { const y = 150 + i * 40; if (y - 150 < alt) lam += `<rect x="90" y="${y}" width="520" height="36" rx="5" fill="${i % 2 ? '#8b8f93' : '#7D8386'}"/>`; }
+    return S(`<rect x="50" y="90" width="600" height="440" rx="20" fill="#1c1715"/><rect x="90" y="150" width="520" height="400" fill="${k > 0 ? '#FFD98A' : '#2a2321'}" opacity="${k > 0 ? (0.4 + 0.6 * k).toFixed(2) : 1}"/>${k > 0.2 ? `<rect x="140" y="${400}" width="130" height="140" rx="8" fill="${K.terra}" opacity=".8"/><rect x="310" y="440" width="110" height="100" rx="8" fill="${K.senape}" opacity=".9"/><rect x="450" y="380" width="110" height="160" rx="8" fill="#5A7C42" opacity=".85"/>` : ''}${lam}<rect x="50" y="90" width="600" height="56" rx="20" fill="${K.terra}"/><rect x="90" y="520" width="520" height="14" fill="#1c1715"/>`);
+  };
+  const icLuna = (tl) => S(`<circle cx="190" cy="190" r="130" fill="#F4E6B8"/><circle cx="240" cy="160" r="120" fill="${K.blu}"/>
+      <circle cx="450" cy="250" r="150" fill="#fff"/><circle cx="450" cy="250" r="150" fill="none" stroke="${K.amb}" stroke-width="14"/>
+      ${[...Array(12)].map((_, i) => `<line x1="${450 + Math.sin(i * Math.PI / 6) * 124}" y1="${250 - Math.cos(i * Math.PI / 6) * 124}" x2="${450 + Math.sin(i * Math.PI / 6) * 138}" y2="${250 - Math.cos(i * Math.PI / 6) * 138}" stroke="${K.ink}" stroke-width="6"/>`).join('')}
+      <line x1="450" y1="250" x2="${450 + Math.sin(Math.PI / 3 * 5 + tl * 0.2) * 70}" y2="${250 - Math.cos(Math.PI / 3 * 5 + tl * 0.2) * 70}" stroke="${K.ink}" stroke-width="14" stroke-linecap="round"/>
+      <line x1="450" y1="250" x2="450" y2="140" stroke="${K.ink}" stroke-width="9" stroke-linecap="round"/><circle cx="450" cy="250" r="12" fill="${K.terra}"/>
+      <rect x="90" y="400" width="520" height="130" rx="20" fill="#17110f"/><rect x="110" y="420" width="480" height="90" rx="8" fill="#FFD98A" opacity="${(0.75 + 0.2 * Math.sin(tl * 3)).toFixed(2)}"/><rect x="90" y="400" width="520" height="30" rx="10" fill="${K.terra}"/>`);
+  const icSacchetto = (tl) => { const k = ease((tl - 0.2) / 0.8); return S(`<rect x="30" y="170" width="360" height="360" rx="16" fill="#17110f"/><rect x="56" y="196" width="308" height="334" fill="#FFD98A"/><rect x="30" y="170" width="360" height="40" rx="12" fill="${K.terra}"/>
+      <g transform="translate(${120 + k * 300} ${330 - k * 30}) rotate(${-8 * k})"><path d="M-30 0 h200 l-12 190 h-176 z" fill="#E0B98B"/><path d="M20 0 c0 -70 100 -70 100 0" fill="none" stroke="#B88F5E" stroke-width="12"/><rect x="20" y="60" width="100" height="70" rx="8" fill="${K.terra}" opacity=".85"/></g>
+      ${[0, 1, 2].map((i) => `<line x1="${380 + i * 6}" y1="${390 + i * 28}" x2="${380 - 70 - i * 6}" y2="${390 + i * 28}" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity="${(k * (0.7 - i * 0.2)).toFixed(2)}"/>`).join('')}`); };
+  const icPagina = (tl) => {
+    const a = (s) => ease((tl - s) / 0.35);
+    return S(`<rect x="170" y="10" width="360" height="540" rx="42" fill="#141210"/><rect x="186" y="26" width="328" height="508" rx="30" fill="#fff"/>
+      <rect x="186" y="26" width="328" height="70" rx="30" fill="${K.terra}" opacity="${a(.05)}"/><rect x="186" y="66" width="328" height="30" fill="${K.terra}" opacity="${a(.05)}"/>
+      <rect x="206" y="112" width="288" height="130" rx="14" fill="#FFD98A" opacity="${a(.3)}" transform="translate(0 ${(1 - a(.3)) * 20})"/><rect x="226" y="150" width="90" height="70" rx="6" fill="${K.terra}" opacity="${a(.3)}"/><rect x="330" y="170" width="130" height="50" rx="6" fill="${K.senape}" opacity="${a(.3)}"/>
+      ${[0, 1, 2].map((i) => `<rect x="${206 + i * 98}" y="${262 + (1 - a(.55 + i * .12)) * 24}" width="90" height="110" rx="10" fill="${[K.carta, '#E8D6B8', K.carta][i]}" opacity="${a(.55 + i * .12)}"/><rect x="${216 + i * 98}" y="${272 + (1 - a(.55 + i * .12)) * 24}" width="70" height="56" rx="6" fill="${[K.senape, '#5A7C42', K.terra][i]}" opacity="${a(.55 + i * .12)}"/>`).join('')}
+      <rect x="206" y="396" width="190" height="16" rx="8" fill="${K.ink}" opacity="${a(.95) * .8}"/><rect x="206" y="426" width="130" height="14" rx="7" fill="${K.muto}" opacity="${a(1.05) * .8}"/>
+      <rect x="206" y="470" width="288" height="42" rx="21" fill="${K.terra}" opacity="${a(1.15)}"/>`);
+  };
+  const icPacco = (tl) => { const k = ease((tl - 0.15) / 0.9); return S(`<rect x="20" y="190" width="330" height="340" rx="16" fill="#17110f"/><rect x="44" y="214" width="282" height="316" fill="#FFD98A"/><rect x="20" y="190" width="330" height="38" rx="12" fill="${K.terra}"/>
+      <g transform="translate(${190 + k * 320} ${330 - k * 70}) rotate(${-6 * k})"><rect x="-70" y="-10" width="190" height="150" rx="10" fill="#D9B07C"/><rect x="-70" y="-10" width="190" height="34" fill="#c49860"/><rect x="18" y="-10" width="14" height="150" fill="#f1e2c6"/></g>
+      ${[0, 1, 2].map((i) => `<line x1="${360 + i * 4}" y1="${320 + i * 34}" x2="${280 - i * 10}" y2="${320 + i * 34}" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity="${(k * (0.75 - i * 0.2)).toFixed(2)}"/>`).join('')}`); };
+  const sacchettoPic = (c) => `<svg width="64" height="72" viewBox="0 0 64 72"><path d="M6 24 h52 l-4 46 h-44 z" fill="${c}"/><path d="M20 24 c0 -24 24 -24 24 0" fill="none" stroke="${c}" stroke-width="6"/></svg>`;
+  const lista = (tl) => ['Marta B.', 'Luca R.', 'Anna T.'].map((nome, i) => { const e = ease((tl - 0.1 - i * 0.2) / 0.35); return `<div class="abs" style="left:90px;right:90px;top:${300 + i * 190}px;height:160px;border-radius:30px;background:#fff;box-shadow:0 14px 40px rgba(44,42,40,.14);display:flex;align-items:center;padding:0 40px;gap:28px;opacity:${e.toFixed(2)};transform:translateX(${((1 - e) * -90).toFixed(0)}px)"><div style="width:84px;height:84px;border-radius:50%;background:${[K.terra, K.senape, '#5A7C42'][i]};color:#fff;font:800 44px Inter;display:flex;align-items:center;justify-content:center">${nome[0]}</div><div style="flex:1"><div style="font:800 54px Fraunces;color:${K.ink};line-height:1.05">${nome}</div><div style="font:600 52px Inter;color:${K.muto};margin-top:2px;line-height:1.1">ultimo ordine</div></div>${sacchettoPic(K.terra)}</div>`; }).join('');
+  const chat = (tl) => { const e = back((tl - 0.1) / 0.4); return `<div class="abs" style="left:130px;right:130px;top:430px;height:380px;transform:scale(${e.toFixed(3)});transform-origin:90% 100%"><svg width="820" height="380" viewBox="0 0 820 380" style="filter:drop-shadow(0 24px 40px rgba(0,0,0,.28))"><path d="M70 0 H750 A70 70 0 0 1 820 70 V220 A70 70 0 0 1 750 290 H745 L800 372 L650 290 H70 A70 70 0 0 1 0 220 V70 A70 70 0 0 1 70 0 Z" fill="#fff"/></svg><div class="abs" style="left:0;top:0;width:820px;height:290px;display:flex;align-items:center;justify-content:center;font:800 140px Inter;letter-spacing:.04em;color:${K.terra}">ENTRO</div></div><div class="abs" style="right:140px;top:830px;font:600 52px Inter;color:rgba(255,255,255,.9);opacity:${ease((tl - 0.6) / 0.3).toFixed(2)}">inviato</div>`; };
+  const marchio = (tl) => `<div class="abs" style="left:0;right:0;top:300px;text-align:center;font:800 66px Fraunces;color:#fff;opacity:${ease((tl - 0.1) / 0.3).toFixed(2)}"><span style="color:#F4BC53">My</span>City</div>`;
+  const velo = '<div class="abs" style="left:0;right:0;top:260px;height:620px;background:linear-gradient(180deg,rgba(14,8,10,.74),rgba(14,8,10,.55) 55%,rgba(14,8,10,0))"></div>';
+  const domanda = '<div class="abs" style="left:30px;right:30px;top:300px;text-align:center;font:800 66px Fraunces;color:#F4BC53;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.65)">Hai un negozio a Piacenza?</div>';
+  const icNegozio = (tl) => { const L = ease((tl - 0.1) / 0.7), hang = 30 + 400 * (1 - L);
+    let sc = ''; for (let i = 0; i < 3; i++) { sc += `<rect x="130" y="${600 + i * 120}" width="820" height="12" fill="#A03B25" opacity="${L.toFixed(2)}"/>`; for (let q = 0; q < 7; q++) sc += `<rect x="${160 + q * 112}" y="${528 + i * 120 - (q % 3) * 6}" width="${54 + (q * 7) % 26}" height="${72 + (q * 5 + i * 3) % 14}" rx="9" fill="${['#C0492C', '#E8A33D', '#5A7C42', '#FBF7F0'][(q + i) % 4]}" opacity="${(L * 0.9).toFixed(2)}"/>`; }
+    let slat = ''; for (let y = 0; y < hang; y += 36) slat += `<rect x="130" y="${440 + y}" width="820" height="32" rx="4" fill="${(y / 36) % 2 ? '#8b8f93' : '#7D8386'}"/>`;
+    return `<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0"><defs><radialGradient id="gl"><stop offset="0" stop-color="#FFD98A" stop-opacity=".9"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient></defs>
+      <rect width="1080" height="1920" fill="#2C2A28"/><rect x="40" y="290" width="1000" height="670" fill="#3b3734"/>
+      <rect x="40" y="290" width="1000" height="92" fill="#C0492C"/>${[...Array(10)].map((_, i) => `<path d="M${40 + i * 100} 382 q50 50 100 0 z" fill="${i % 2 ? '#E8A33D' : '#C0492C'}"/>`).join('')}
+      <rect x="100" y="420" width="880" height="500" fill="#17110f"/><rect x="130" y="440" width="820" height="440" fill="#FFD98A" opacity="${(0.12 + 0.88 * L).toFixed(2)}"/>${sc}
+      <rect x="130" y="820" width="820" height="60" fill="#C0492C" opacity="${L.toFixed(2)}"/>${slat}<rect x="100" y="408" width="880" height="34" rx="6" fill="#7D8386"/>
+      <rect y="960" width="1080" height="960" fill="#1f1a18"/><ellipse cx="540" cy="1010" rx="560" ry="150" fill="url(#gl)" opacity="${(0.55 * L).toFixed(2)}"/>
+      ${[0, 1, 2, 3].map((i) => `<line x1="0" x2="1080" y1="${1010 + i * 70}" y2="${1010 + i * 70}" stroke="#3b3734" stroke-width="4"/>`).join('')}</svg>`; };
+
+  // ——— Le inquadrature (nome → funzione del tempo locale tl) ———
+  const COL = (bg, ...pezzi) => (tl) => fondo(bg) + pezzi.map((p) => (typeof p === 'function' ? p(tl) : p)).join('');
+  const SH = {
+    via1: (tl) => via(tl, { natale: true, accese: 3, da: 3 }, { zoom: 1.0, respiro: 0.02 }) + velo + domanda + testo('Il 6 gennaio', 0, { top: 400, h: 220, size: 110, ev: [1], fisso: true }),
+    via2: (tl) => { const L = luci(); const n = tl < L[0] ? 3 : tl < L[1] ? 2 : tl < L[2] ? 1 : 0; return via(tl, { spegni: true, accese: n, da: n }, { dt: -0.35, zoom: 1.35, oy: '22%', respiro: 0.04 }) + `<div class="abs" style="inset:0;background:rgba(14,8,10,${(0.85 * ease((tl - L[0] + 0.1) / 0.95)).toFixed(3)})"></div>` + velo + domanda + testo('queste luci si spengono.', tl, { top: 400, h: 300, size: 104, ev: [2] }); },
+    negozio: (tl) => icNegozio(tl) + testo('la alzi lo stesso.', tl, { top: 900, h: 330, ev: [3] }),
+    calendario: COL(K.carta, righe(K.terra, .06), (tl) => disco(K.terra, 480, 1100, 700, .12, tl), (tl) => icona(icCalendario(tl), tl, 300, 560), (tl) => testo('E arriva gennaio.', tl, { top: 900, h: 330, col: K.ink, acc: K.terra, ev: [2], scuro: false })),
+    strada: COL(K.blu, (tl) => disco('#3b3734', -200, 140, 700, .5, tl), (tl) => icona(icStrada(tl), tl), (tl) => testo('La gente esce meno.', tl, { top: 900, h: 330, acc: K.senape, ev: [3] })),
+    serranda1: COL('#2C2A28', righe('#fff', .04), (tl) => icona(icSerranda(tl, 0), tl), (tl) => testo('La serranda', tl, { top: 900, h: 330 })),
+    serranda2: COL('#E8A33D', (tl) => disco('#F4BC53', 380, 90, 800, .55, tl, 30), (tl) => icona(icSerranda(tl, 1), tl, 300, 560), (tl) => testo('la alzi lo stesso.', tl, { top: 900, h: 330, col: K.ink, acc: K.terraS, ev: [2], scuro: false })),
+    via3: (tl) => via(tl, { accese: 0 }, { zoom: 1.0, respiro: 0.03 }) + placca(tl, 292, 480) + testo('Questa è la via di MyCity.', tl, { top: 292, h: 480, size: 96, ev: [4], sotto: 'un posto solo, online,\nper i negozi di Piacenza', sottoSize: 52, colSotto: K.crema }),
+    via4: (tl) => via(tl, { accese: 1, da: 0, ritmo: 0.3 }, { zoom: 1.08, respiro: 0.07, oy: '52%' }) + placca(tl, 292, 250) + testo('Qui si ordina', tl, { top: 292, h: 250, size: 118, ev: [2] }),
+    luna: COL(K.blu, (tl) => disco('#3b3734', 520, -120, 760, .55, tl), (tl) => icona(icLuna(tl), tl), (tl) => testo('anche a negozio chiuso.', tl, { top: 900, h: 330, acc: K.senape, ev: [3] })),
+    zero: COL(K.senape, righe(K.ink, .05), (tl) => disco(K.amb, -120, 900, 800, .6, tl), (tl) => `<div class="abs" style="left:0;right:0;top:300px;height:560px;display:flex;align-items:center;justify-content:center;font:900 410px Fraunces;letter-spacing:-.05em;color:${K.ink};transform:scale(${(0.6 + 0.4 * back(tl / 0.35)).toFixed(3)})">0 €</div>`, (tl) => testo('Entrare non costa niente.', tl, { top: 900, h: 330, col: K.ink, acc: K.terraS, ev: [1], scuro: false })),
+    dieci: COL(K.crema, righe(K.terra, .06), (tl) => disco(K.terra, 380, 1100, 800, .13, tl), (tl) => `<div class="abs" style="left:0;right:0;top:300px;height:880px;display:flex;align-items:center;justify-content:center;font:900 460px Fraunces;letter-spacing:-.05em;color:${K.terra};transform:scale(${(0.6 + 0.4 * back(tl / 0.35)).toFixed(3)})">10%</div>`),
+    sacchetto: COL('#2C2A28', righe('#fff', .04), (tl) => icona(icSacchetto(tl), tl), (tl) => testo('solo su quello che vendi con MyCity.', tl, { top: 900, h: 340, size: 86, ev: [5] })),
+    pagina: COL(K.terra, righe(K.crema, .08), (tl) => disco(K.terraS, -140, 200, 760, .5, tl), (tl) => icona(icPagina(tl), tl, 280, 580), (tl) => testo('La pagina la prepariamo noi.', tl, { top: 900, h: 340, size: 100, acc: K.amb, ev: [4] })),
+    pacco: COL(K.blu2, (tl) => disco('#3b3734', 430, 1000, 760, .5, tl), (tl) => icona(icPacco(tl), tl), (tl) => testo('Le consegne le facciamo noi.', tl, { top: 900, h: 340, size: 100, acc: K.senape, ev: [4] })),
+    clienti: COL(K.carta, righe(K.terra, .05), lista, (tl) => testo('I clienti restano tuoi.', tl, { top: 880, h: 340, size: 104, col: K.ink, acc: K.terra, ev: [2], sotto: 'Vedi chi ti compra.', sottoSize: 64, colSotto: K.terraS, scuro: false })),
+    via5: (tl) => via(tl, { natale: true, accese: 1, da: 0, ritmo: 0.4 }, { zoom: 1.04, respiro: 0.04 }) + placca(tl, 292, 400) + testo('La tua vetrina può restare accesa.', tl, { top: 292, h: 400, size: 96, ev: [4, 5] }),
+    chat: (tl) => fondo(K.terra) + righe(K.crema, .08) + disco(K.terraS, -140, 1000, 800, .5, tl) + marchio(tl) + chat(tl) + testo('Scrivi ENTRO in privato.', tl, { top: 930, h: 300, size: 110, ev: [1] }),
+    // apertura 3
+    nonho: COL(K.carta, righe(K.terra, .05), (tl) => disco(K.terra, -200, 150, 700, .13, tl), (tl) => `<div class="abs" style="left:60px;top:300px;font:900 420px Fraunces;color:${K.terra};opacity:.2;line-height:1">“</div>`, (tl) => testo('Non ho tempo per i social.', tl, { top: 560, h: 560, size: 124, col: K.ink, acc: K.terra, ev: [3, 4, 5], scuro: false })),
+    infatti: COL(K.blu2, (tl) => disco('#3b3734', 500, 1000, 800, .5, tl), (tl) => testo('Non serve: la pagina la prepariamo noi.', tl, { top: 420, h: 700, size: 112, ev: [0, 1], acc: K.amb })),
+  };
+
+
+  // ——— VERSIONE VERA: solo lo strato delle scritte (sfondo trasparente), sopra le clip vere ———
+  // Zone delle tre luci del portico (x, y, raggio in px su 1080×1920): DA TARARE sulla clip vera `portico`.
+  const LUCI_ZONE = [[250, 560, 230], [540, 500, 250], [830, 580, 230]];
+  const banda = (top, h, a = 0.58) => `<div class="abs" style="left:0;right:0;top:${top - 150}px;height:${h + 300}px;background:linear-gradient(180deg,rgba(14,8,10,0),rgba(14,8,10,${a}) 28%,rgba(14,8,10,${a}) 72%,rgba(14,8,10,0))"></div>`;
+  const scrim = (a) => `<div class="abs" style="inset:0;background:rgba(14,8,10,${a})"></div>`;
+  const domandaV = '<div class="abs" style="left:100px;right:100px;top:300px;text-align:center;font:800 56px Fraunces;color:#F4BC53;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.7),0 6px 30px rgba(0,0,0,.6)">Hai un negozio a Piacenza?</div>';
+  const numeroV = (txt, tl, size) => `<div class="abs" style="left:0;right:0;top:300px;height:560px;display:flex;align-items:center;justify-content:center;font:900 ${size}px Fraunces;letter-spacing:-.05em;color:#F4BC53;text-shadow:0 4px 40px rgba(0,0,0,.6);transform:scale(${(0.6 + 0.4 * back(tl / 0.35)).toFixed(3)})">${txt}</div>`;
+  const T = (f, tl, o) => testo(f, tl, o);
+  const SHV = {
+    via1: (tl) => banda(280, 420) + domandaV + T('Il 6 gennaio', 0, { top: 400, h: 220, size: 110, ev: [1], fisso: true }),
+    via2: (tl) => {
+      const ombre = LUCI_ZONE.map(([x, y, r], i) => `<div class="abs" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(circle,rgba(8,5,6,.95) 0%,rgba(8,5,6,.92) 45%,rgba(8,5,6,0) 100%);opacity:${ease((tl - luci()[i]) / 0.06).toFixed(3)}"></div>`).join('');
+      return scrim(0.6 * ease((tl - luci()[0] + 0.1) / 0.95)) + ombre + banda(280, 420) + domandaV + T('queste luci si spengono.', tl, { top: 400, h: 300, size: 104, ev: [2] });
+    },
+    calendario: (tl) => banda(900, 330) + T('E arriva gennaio.', tl, { top: 900, h: 330, ev: [2] }),
+    strada: (tl) => banda(900, 330) + T('La gente esce meno.', tl, { top: 900, h: 330, ev: [3] }),
+    serranda1: (tl) => banda(900, 330) + T('La serranda', tl, { top: 900, h: 330 }),
+    negozio: (tl) => banda(900, 330) + T('la alzi lo stesso.', tl, { top: 900, h: 330, ev: [3] }),
+    via3: (tl) => banda(292, 480, 0.62) + T('Questa è la via di MyCity.', tl, { top: 292, h: 480, size: 96, ev: [4], sotto: 'un posto solo, online,\nper i negozi di Piacenza', sottoSize: 52 }),
+    via4: (tl) => banda(292, 250) + T('Qui si ordina', tl, { top: 292, h: 250, size: 118, ev: [2] }),
+    luna: (tl) => banda(900, 330) + T('anche a negozio chiuso.', tl, { top: 900, h: 330, ev: [3] }),
+    zero: (tl) => scrim(0.42) + numeroV('0 €', tl, 410) + banda(900, 330) + T('Entrare non costa niente.', tl, { top: 900, h: 330, ev: [2, 3] }),
+    dieci: (tl) => scrim(0.42) + numeroV('10%', tl, 440) + banda(900, 330),
+    sacchetto: (tl) => banda(900, 340) + T('solo su quello che vendi con MyCity.', tl, { top: 900, h: 340, size: 86, ev: [5] }),
+    pagina: (tl) => banda(900, 340) + T('La pagina la prepariamo noi.', tl, { top: 900, h: 340, size: 100, ev: [4] }),
+    pacco: (tl) => banda(900, 340) + T('Le consegne le facciamo noi.', tl, { top: 900, h: 340, size: 100, ev: [4] }),
+    clienti: (tl) => scrim(0.38) + lista(tl) + banda(880, 340) + T('I clienti restano tuoi.', tl, { top: 880, h: 340, size: 104, ev: [2], sotto: 'Vedi chi ti compra.', sottoSize: 64 }),
+    via5: (tl) => banda(292, 400) + T('La tua vetrina può restare accesa.', tl, { top: 292, h: 400, size: 96, ev: [4, 5] }),
+    chat: (tl) => scrim(0.45) + marchio(tl) + chat(tl) + banda(930, 300) + T('Scrivi ENTRO in privato.', tl, { top: 930, h: 300, size: 110, ev: [1] }),
+  };
+  // dieci: la frase «solo su quello che vendi» non è nella 11ª; il numero sta da solo (come oggi)
+  window.setVero = (on) => { window.VERO = !!on; const c = on ? 'transparent' : '#000'; document.documentElement.style.background = c; document.body.style.background = c; };
+
+  // ——— Il montaggio: quante inquadrature, quanto durano, dove entra ogni voce ———
+  // voce: [id file, inquadratura di aggancio, ritardo in secondi]
+  const D = { negozio: 1.1, via1: 1.1, via2: 1.5, calendario: 1.3, strada: 1.2, serranda1: 1.1, serranda2: 1.1, via3: 1.7, via4: 1.5, luna: 1.5, zero: 1.8, dieci: 1.4, sacchetto: 1.3, pagina: 1.8, pacco: 1.8, clienti: 1.8, via5: 2.1, chat: 1.3 };
+  const A1 = ['via1', 'via2', 'calendario', 'strada', 'serranda1', 'negozio', 'via3', 'via4', 'luna', 'zero', 'dieci', 'sacchetto', 'pagina', 'pacco', 'clienti', 'via5', 'chat'];
+  const VOCI_A = { calendario: ['f1', 0], serranda1: ['f2', 0.1], via3: ['f3', 0.1], zero: ['f4', 0.1], pagina: ['f5', 0.1], clienti: ['f6', 0.1], via5: ['f7', 0.1] };
+  const VERSIONI = {
+    apertura1: { seq: A1, durate: D, voci: { via1: ['f0', 0], ...VOCI_A } },
+    // voce parlata in una tirata sola (4/12): una voce sola dall'inizio; le durate le calcola monta.mjs dalle frasi
+    // («E a gennaio la gente esce meno» non c'è più nella voce, quindi calendario e strada escono)
+    parlato: { seq: ['via1', 'via2', 'serranda1', 'negozio', 'via3', 'via4', 'luna', 'zero', 'dieci', 'sacchetto', 'pagina', 'pacco', 'clienti', 'via5', 'chat'], durate: D, voci: { via1: ['intera', 0] } },
+    apertura3: {
+      // come A dalla serranda in poi; la pagina (inq. 13) si toglie, la voce 5 si taglia dopo «noi.»
+      seq: ['nonho', 'infatti', 'serranda1', 'serranda2', 'via3', 'via4', 'luna', 'zero', 'dieci', 'sacchetto', 'pacco', 'clienti', 'via5', 'chat'],
+      durate: { ...D, nonho: 2.0, infatti: 3.0 },
+      voci: { nonho: ['n0', 0], infatti: ['n1', 0.1], serranda1: ['f2', 0.1], via3: ['f3', 0.1], zero: ['f4', 0.1], pacco: ['f5b', 0.1], clienti: ['f6', 0.1], via5: ['f7', 0.1] },
+    },
+  };
+  let CUR = null;
+  // quando si spengono le tre vetrine, in secondi dall'inizio dell'inquadratura via2 (la voce parlata le sposta su «si spengono»)
+  const luci = () => (CUR && CUR.luci) || [0.6, 0.85, 1.1];
+  // allunga: { id inquadratura: secondi } — quando una voce più lenta non sta nel suo spazio, monta.mjs allunga le sue inquadrature
+  window.versione = function (nome, allunga, luciVia2) {
+    const v = VERSIONI[nome]; let t = 0;
+    const shots = v.seq.map((id) => { const s = { id, t0: t, d: (allunga && allunga[id]) || v.durate[id] }; t += s.d; return s; });
+    CUR = { shots, durata: t, luci: luciVia2 || null };
+    return { shots, durata: t, clac: shots.filter((x) => x.id === 'via2').flatMap((x) => luci().map((r) => x.t0 + r)), voci: Object.entries(v.voci).map(([id, [f, r]]) => ({ file: f, t: shots.find((s) => s.id === id).t0 + r })) };
+  };
+  window.render = function (t) {
+    const { shots, durata } = CUR;
+    let k = shots.findIndex((s) => t >= s.t0 && t < s.t0 + s.d); if (k < 0) k = shots.length - 1;
+    const s = shots[k];
+    let html = (window.VERO ? SHV : SH)[s.id](Math.max(0, t - s.t0));
+    document.getElementById('stage').innerHTML = html;
+  };
+  window.provaFoto = (t) => window.render(t);
+})();
+</script></body></html>

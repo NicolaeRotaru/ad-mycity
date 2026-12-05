@@ -44,6 +44,9 @@ aggiornato: 2026-09-01 06:55
 | 🧠 prompt-engineer | % compiti sull'AI più economica (a pari qualità) + €/compito | router AI efficiente | — |
 | 🎨 ai-designer | visual brandizzati pronti/sett (approvati al 1° giro) | locandina + post faro | — |
 | 🎬 ai-video | reel pubblicati + retention 3s ≥50% | 1 reel | — |
+| 🎯 regista-virale | Messaggi e ordini al negozio vero entro 14 giorni da un reel; in mezzo, quota che resta dopo 3 s e invii in privato | 1 test di tre ganci chiuso con il numero vero | — · pubblicazione 🔴 |
+| ✂️ montatore-video | Reel consegnati verdi per il controllo della forma e passati al cancello tecnico al primo giro | tutti i reel a 1080×1920 col picco sotto −1 dBTP | — |
+| ⚙️ tecnico-video-ai | Costo per clip tenuta dal montatore, e scarto fra preventivo e consuntivo | consuntivo sempre dentro il tetto firmato | — · spesa vast.ai 🔴 |
 | ✍️ ai-copywriter | testi validati/sett a basso costo AI | descrizioni faro | — |
 | 💻 frontend-dev | PR verdi + UI senza regressioni | — | — · deploy 🔴 |
 | 🧱 backend-dev | branch con test verdi, 0 regressioni | — | — · deploy 🔴 |

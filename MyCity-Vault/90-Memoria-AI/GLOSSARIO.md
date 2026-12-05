@@ -84,7 +84,7 @@ Sono la cosa che garantisce che quello che si legge nel Pannello sia vero. Vivon
 | **apprendimento** | Che imparare non sia accumulare | `chiusura-loop` · `gate-veri` · `tasso-lezioni` |
 | **cantiere** | Che un difetto non nasca già chiuso | `prove-oneste` · `cantiere-prove` · `auto-fix` |
 | **sicurezza** | Che niente esca senza controllo | `scan-segreti` · `porte-check` · `firma-check` — «nessuno script si scrive da solo la firma di Nicola» |
-| **squadra** | Che i 128 senior siano veri | `agent-registry-check` · `keyword-owner-check` · `stampo-check` |
+| **squadra** | Che i 131 senior siano veri | `agent-registry-check` · `keyword-owner-check` · `stampo-check` |
 | **soldi-macchina** | Che la spesa AI non scappi | `freno-costi` · `costo-ai` · `sentinella-budget` |
 | **tempo** | Che niente scada o dorma | `scadenzario-check` · `pausa-check` · `guardiano-tempo` |
 | **test** | Che le prove girino davvero | `test-cervello` · `test-pannello` · `verifica-avversariale` |
@@ -310,7 +310,7 @@ servizio ai negozianti avrebbe confuso due cose diverse per sempre.
 
 | Parola | Significato |
 |---|---|
-| **CENTRO** | La macchina che dirige l'azienda. Strategia, soldi, i 128 senior, la memoria, la tua Cabina. È questo repo, alleggerito. Non tocca il sito e non parla coi clienti. |
+| **CENTRO** | La macchina che dirige l'azienda. Strategia, soldi, i 131 senior, la memoria, la tua Cabina. È questo repo, alleggerito. Non tocca il sito e non parla coi clienti. |
 | **PIAZZA** | La macchina che manda avanti il marketplace. Catalogo, prezzi, ordini, bug, salute. È l'unica che ha le chiavi in scrittura sul sito. Ce n'è una per città. |
 | **BOTTEGA** | La macchina venduta a canone ai negozianti. Risponde ai loro clienti, tiene il loro catalogo, scrive i loro post. È una sola per tutti i negozi. |
 | **Multi-negozio** | Il modo in cui una macchina serve tanti clienti senza duplicarsi. Quello che è uguale per tutti è codice. Quello che è diverso è un dato col nome del negozio. Il cliente numero 41 fa nascere una riga, non una macchina. |
@@ -388,7 +388,7 @@ servizio ai negozianti avrebbe confuso due cose diverse per sempre.
                                           ↓ soglia superata
                           il Worker sveglia l'AD e le accoda il lavoro
                                           ↓
-                        l'AD lavora, delegando ai 128 senior
+                        l'AD lavora, delegando ai 131 senior
                                           ↓
         🚦 CANCELLO: il lavoro prova a demolirsi da solo (3 livelli)
                                           ↓
@@ -546,7 +546,7 @@ le 5 che avevi chiesto tu.
 | **vault** | la cassaforte della memoria, cioè la cartella `MyCity-Vault` | tutto quello che la macchina ricorda vive lì |
 
 > 📌 **Le parole di mestiere dei senior arrivano quando serve.** Restano fuori da qui, per adesso, i
-> vocabolari specifici dei 128 senior: `DSCR` e `factoring` del credito, `OSS` e `IOSS` dell'IVA,
+> vocabolari specifici dei 131 senior: `DSCR` e `factoring` del credito, `OSS` e `IOSS` dell'IVA,
 > `DVR` della sicurezza sul lavoro, `ROAS` e `CPA` della pubblicità, `KYC` dell'antiriciclaggio.
 > Sono centinaia, e impararle tutte adesso non serve a niente. La regola concordata con Nicola il
 > 3/8: **quando metti al lavoro un senior, quel senior ti spiega le sue parole, e finiscono qui.**
@@ -588,7 +588,7 @@ ordinandole per quante volte le incontri leggendo.
 |---|---|---|
 | 1 | **Il vocabolario** (Parti 1-9) | Cosa vogliono dire le parole. |
 | 2 | **Il giro** (Parte 10) | Cosa fa la macchina quando nessuno le chiede niente. |
-| 3 | **La squadra** — 128 senior, deleghe, owner unico, catene di reparti | Chi fa cosa, e perché non c'è un solo cervello che fa tutto. |
+| 3 | **La squadra** — 131 senior, deleghe, owner unico, catene di reparti | Chi fa cosa, e perché non c'è un solo cervello che fa tutto. |
 | 4 | **Il volano** — auto-analisi, auto-radiografia, apprendimento | Come diventa più brava invece di ripetere gli stessi errori. |
 | 5 | **Il cantiere** — difetti, malattie, prove, mutazioni | Come si ripara da sola, e perché conta la malattia e non il conteggio. |
 | 6 | **Le mani e i sensi** | Qual è oggi il confine vero tra proposta ed esecuzione. |

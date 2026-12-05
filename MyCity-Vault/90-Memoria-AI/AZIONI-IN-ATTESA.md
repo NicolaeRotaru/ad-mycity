@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-04 22:20** — Automatico: **99 aperte · 164 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-04 23:10** — Automatico: **103 aperte · 168 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -537,6 +537,8 @@ Dettagli: file in `creativi/studio-social/output/<marchio>/<giorno>/<id>/` (non 
 
 Cosa cambia: il primo negozio di MyCity diventa il volto dei social, e il suo pubblico scopre MyCity.
 Se va bene: segno il sì con data e ora; se dice no o non risponde entro il 9 dicembre, cambio i tre pezzi con pezzi senza nome.
+
+**Aggiunta 2026-12-04 12:30 (@regista-virale).** Chiedi anche tre riprese verticali col telefono: mani al lavoro, pane in vetrina, una frase del titolare col suo consenso scritto.
 
 ---
 
@@ -2286,7 +2288,24 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-<!-- SUPERVISIONE-NEGOZI:FINE -->
+## Scegli cosa fare del controllo dei tagli nei reel, poi mettilo nel pacchetto (aggiunta 2026-12-04 18:30, accorpata 23:10)
+- **Reparto:** @ai-video, con @qa.
+- **Colore:** 🟡. Cambia uno strumento della macchina, senza soldi.
+- **Il perché:** il programma che misura i reel regge su durata, formato, audio e volume, ma sui tagli è al terzo collaudo rosso. La scelta passa a te.
+- **Contenuto:** «restringi» (consigliata): gancio e ritmo diventano un avviso da guardare a occhio. «semplifica»: si misurano solo su foto e clip a tutto schermo. «continua»: un quarto giro di riparazione. Referto: creativi/studio-social/test/collaudi/collaudo-3-controlla-reel.md. Dopo la scelta il controllo entra nel pacchetto dei reel (card delle 12:30, archiviata).
+- **Cosa cambia:** ogni reel esce col controllo della forma.
+- **Se va bene:** rispondi «restringi», «semplifica» o «continua».
+
+---
+
+## Guarda il video per far entrare i negozi (aggiunta 2026-12-04 18:12, aggiornata 21:10)
+- **Reparto:** @ai-video.
+- **Colore:** 🔴. Esce in pubblico, con 21 € di pubblicità.
+- **Contenuto:** il reel del lancio di lunedì 7 dicembre alle 20:30, per i titolari: lancio-A-parlato.mp4, 29 secondi, verde, con la voce più umana che abbiamo (tua scelta delle 20:57). Cartella: consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/ (inserzione in SCALETTA.md, voci in MONTAGGIO.md). La versione con immagini vere è in lavorazione.
+- **Cosa cambia:** dal 7 dicembre i titolari vedono il video, e chi è interessato ti scrive ENTRO in privato.
+- **Se va bene:** rispondi «ok parlato», oppure dimmi la frase che suona ancora finta.
+
+---
 
 ## Scegli se rimettere al lavoro gli esperti una volta alla settimana, con una sessione nel cloud (aggiunta 2026-12-04 13:15)
 - **Reparto:** l'AD, con @builder-automazioni.
@@ -2410,5 +2429,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 164.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 168.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.
