@@ -1,5 +1,5 @@
 {
-  "regista": "session_015BmpnZ3NchHzbZ8Sjpyq6S",
+  "regista": "session_015BmpnVSY3ZeVJRehrptHED",
   "ad": "session_015BmpnWREw2a8k2ZGDnLCY7",
   "sha_regista": "73e78ea50c81ba10df27f3d09bba68b228c3104e",
   "istruzioni": {
@@ -161,6 +161,18 @@
     }
   },
   "collaudatori": {
+    "K06": {
+      "id": "session_015BmpnYbUdzGRouWpu2xwnR",
+      "ramo": "claude/epic-cori-yoitk2-duecento-k06",
+      "partenza": "c66667ce8538faf12e207cc4035d5d2fa43108fc",
+      "onda": 2,
+      "aperta": "2026-12-05 09:41",
+      "limite_usd": 25,
+      "riparatori": [
+        "R13",
+        "R18"
+      ]
+    },
     "K05": {
       "id": "session_015BmpnWzg6C3hTZ6LUJ8tYE",
       "ramo": "claude/epic-cori-yoitk2-duecento-k05",
@@ -255,5 +267,6 @@
   "sha_regista_onda_2": "da82da54c0da97ce0b57bb10855f5f3916109d00",
   "base_onda_2": "ffc6eae5eeae95232e30f5e23c1cb98a84bb696a",
   "tetto_onda_2_usd": 450,
-  "regista_quarta": "session_015BmpnXYdDSnzDtcPU87w53"
+  "regista_quarta": "session_015BmpnXYdDSnzDtcPU87w53",
+  "regista_quinta": "session_015BmpnZ3NchHzbZ8Sjpyq6S"
 }
