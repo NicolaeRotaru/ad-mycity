@@ -2,8 +2,8 @@
 // Uso (da questa cartella): node monta.mjs apertura1|apertura3 [--voce A|C] [--prova] [--out file.mp4]
 //        node monta.mjs vero --parlato --clip <cartella uscite> [--voce-dir <cartella>]: la voce parlata in una tirata sola sopra le clip vere;
 //        il video segue la voce, ogni inquadratura parte sulla sua frase (battute.json, fatto da prove-voce/parlato.py).
-//        Dal 5/12/2026 17:15 è il copione di 12 frasi firmato da Nicola (FRASI-NUOVE.md), voce in voci/mc-2026-12-07-campagna-frasi2.
-//        Il montaggio sul copione di prima (11 frasi, voci/mc-2026-12-07-campagna-parlato) è nel commit ee5e5b5ed.
+//        Dal 5/12/2026 sera è il copione della seconda riunione (FRASI-E-VOCE-2.md, 14 frasi), voce in voci/mc-2026-12-07-campagna-frasi3.
+//        Il montaggio sulle 12 frasi delle 17:15 è nel commit 658bbeced; quello sulle 11 frasi di prima nel commit ee5e5b5ed.
 //        La versione disegnata (node monta.mjs parlato) ha ancora le scritte di prima: con la voce nuova si rifiuta.
 //        --voce A|C: la voce umana scelta da Nicola il 4/12 (senza: la voce Kokoro di prima); le inquadrature si allungano quanto serve alla voce
 //        node monta.mjs vero --clip <cartella uscite> [--prova] [--out file.mp4]   (scritte trasparenti sopra le clip vere)
@@ -55,18 +55,21 @@ const SOTTO = {
   // «a negozio chiuso», al massimo 0,8 s e a velocità quasi piena (30 su 32 fotogrammi, nessuno ripetuto né fuso): solo 1,97-2,72 s della clip.
   // Prima le lamelle ondeggiano, dal fotogramma 88 si incrociano in controluce; il rallentamento a 0,45 coi fotogrammi fusi dava immagini doppie (sesto collaudo tecnico).
   luna:       { scena: 'serranda-scende', ss: 1.97, v: 0.9375 },
-  pagina:     { scena: 'vetrina',   ss: 0.2, v: 0.9, z: 1.1 }, // «Pagina e consegne le facciamo noi»: la vetrina diventa la pagina che si compone
-  zero:       { scena: 'gennaio',   ss: 0.3, v: 0.85, z: 1.1, caldo: true, spingi: 0.04 },  // «Entrare non costa niente»: il portico di gennaio
-  nonvendi:   { scena: 'gennaio',   ss: 1.8, v: 0.85, z: 1.35, py: 0.7, caldo: true, spingi: 0.04 }, // «Se non vendi, non paghi»: lo stesso portico vuoto, più stretto sull'uomo che cammina da solo
-  dieci:      { scena: 'banco',     ss: 0.0, v: 0.8, z: 1.1, py: 1 },  // «10% su ogni ordine MyCity»
-  sacchetto:  { scena: 'banco',     ss: 1.1, v: 0.9, z: 1.5, py: 1 }, // «anche dei clienti di sempre»: continua l'azione di «dieci», molto più stretto; py 1 tiene fuori il volto
+  // seconda riunione (5/12 sera): il portico vuoto di gennaio va sul mese vuoto, una volta sola (giudice: prima compariva due volte)
+  mesevuoto:  { scena: 'gennaio',   ss: 0.3, v: 0.85, z: 1.1, spingi: 0.04 }, // «Arriva il mese vuoto»: freddo, senza il colore caldo
+  pagina:     { scena: 'vetrina',   ss: 0.2, v: 0.9, z: 1.1 }, // «Mandi le foto: la pagina la scriviamo noi»: la vetrina diventa la pagina che si compone
+  consegne:   { scena: 'banco',     ss: 0.0, v: 0.8, z: 1.1, py: 1 },  // «Le consegne le porta Nicola, in bici»: le mani che incartano l'ordine
+  zero:       { scena: 'bottega',   ss: 0.6, v: 0.9, z: 1.3, py: 0.75, spingi: 0.04 },  // «Entrare è gratis»: dentro la bottega, sul banco del pane
+  nonvendi:   { scena: 'bottega',   ss: 1.7, v: 0.9, z: 1.55, py: 0.8, spingi: 0.04 }, // «Se non vendi, non paghi»: la stessa bottega, più vicina
+  dieci:      { scena: 'banco',     ss: 1.2, v: 0.8, z: 1.5, py: 1 }, // «Se vendi su MyCity, il dieci per cento»: il pacco da vicino; py 1 tiene fuori il volto
   // pacco (la consegna sulla porta di una casa americana) è uscito col copione nuovo: «Pagina e consegne» sono una frase sola, sulla pagina.
-  clienti:    { scena: 'telefono',  ss: 0.7, v: 0.8, z: 1.15, px: 0.5, py: 0.5, sfoca: [330, 720, 520, 740] }, // lo schermo coi vestiti si sfoca, sopra c'è la lista
+  // «Anche dei clienti di sempre» + «E restano tuoi: vedi chi ti compra» in un'inquadratura sola: la scritta cambia su «E restano tuoi»
+  clienti:    { scena: 'telefono',  ss: 0.1, v: 0.72, z: 1.15, px: 0.5, py: 0.5, sfoca: [330, 720, 520, 740] }, // lo schermo coi vestiti si sfoca, sopra c'è la lista
   via5:       { scena: 'portico',   ss: 1.2, v: 0.8, luci: 'vetrina' }, // la stessa via dell'inizio, buia, con una vetrina sola accesa
   chat:       { scena: 'telefono',  ss: 0.3, v: 0.75 }, // coperta per intero dal cartello arancio della versione approvata
 };
 // Tempi delle luci che non dipendono dalla voce, in secondi dall'inizio dell'inquadratura: il gancio di via1, la riaccensione di via3 su «MyCity».
-const GANCIO = 1.0, RIACCENDI = [0.25, 0.42, 0.59];
+let GANCIO = 1.0; const RIACCENDI = [0.25, 0.42, 0.59]; // GANCIO si sposta con la voce parlata: la vetrina si spegne nella pausa di «Il sei gennaio...»
 
 // Le luci del portico vero (5/12/2026, quarto giro 16:10). Prima si cercava ogni lampadina con una maschera: restavano dischi scuri
 // più grandi della lampadina, macchie ai capi del filo, il festone e i riflessi sul pavimento accesi (terzo collaudo tecnico).
@@ -104,7 +107,7 @@ const TMP = join(QUI, '_tmp-' + nome + (SEGNAPOSTO ? '-sp' : '') + (PARLATO && V
 const FPS = 30;
 const VO = join(STUDIO, 'voci/mc-2026-12-07-campagna' + (VOCE ? '-voce' + VOCE : ''));
 const FILE = { f0: `${VO}/0.mp3`, f1: `${VO}/1.mp3`, f2: `${VO}/2.mp3`, f3: `${VO}/3.mp3`, f4: `${VO}/4.mp3`, f5: `${VO}/5.mp3`, f6: `${VO}/6.mp3`, f7: `${VO}/7.mp3`,
-  intera: join(vdi > 0 ? resolve(process.argv[vdi + 1]) : join(STUDIO, 'voci/mc-2026-12-07-campagna-frasi2'), 'intera.mp3'),
+  intera: join(vdi > 0 ? resolve(process.argv[vdi + 1]) : join(STUDIO, 'voci/mc-2026-12-07-campagna-frasi3'), 'intera.mp3'),
   n0: join(QUI, 'voci-apertura3/0.mp3'), n1: join(QUI, 'voci-apertura3/1.mp3'), f5b: join(QUI, 'voci-apertura3/5-solo-consegne.mp3') };
 const ff = (...a) => execFileSync('ffmpeg', ['-y', '-nostdin', '-loglevel', 'error', ...a], { maxBuffer: 1 << 28 });
 const misura = (f, filtro) => { try { execFileSync('ffmpeg', ['-nostdin', '-i', f, '-af', filtro, '-f', 'null', '-'], { stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { throw e; } };
@@ -119,26 +122,32 @@ let piano = await page.evaluate((n) => window.versione(n), VERSIONE);
 let LUCI2 = null;
 if (PARLATO) {
   // Il video segue la voce: ogni inquadratura comincia 0,1 s prima della sua frase (il taglio un attimo prima della parola si legge meglio).
-  // via2 parte prima di «queste» perché il primo taglio deve cadere entro 2,5 s; le tre vetrine si spengono su «si spengono».
+  // via2 parte 0,25 s prima di «queste»: la voce comincia dalle luci, quindi il primo taglio cade comunque entro 2,5 s; le tre vetrine si spengono su «si spengono».
   const B = JSON.parse(readFileSync(join(dirname(FILE.intera), 'battute.json'), 'utf8')).battute;
   const quando = (chi) => { for (const b of B) { if (b.punti && chi in b.punti) return b.punti[chi]; if (b.testo.startsWith(chi)) return b.t; } throw new Error('Nella voce parlata manca: ' + chi); };
-  // il copione firmato il 5/12 alle 17:15: 12 frasi. via3 parte un poco prima perché «Con MyCity» dura poco e le tre luci si riaccendono entro 0,6 s.
-  const AGGANCI = [['via1', null], ['via2', 'queste', -0.45], ['serranda1', 'Ma tu', 0], ['negozio', 'la alzi'], ['via3', 'con MyCity', -0.2], ['via4', 'ti ordinano'], ['luna', 'anche'],
-    ['pagina', 'Pagina e consegne'], ['zero', 'Entrare'], ['nonvendi', 'Se non vendi'], ['dieci', 'Se vendi'], ['sacchetto', 'Anche dei clienti'], ['clienti', 'E restano tuoi'], ['via5', 'La tua vetrina'], ['chat', 'Scrivici']];
+  // il copione della seconda riunione (5/12 sera): 14 frasi. via3 parte un poco prima perché «Con MyCity» dura poco e le tre luci si riaccendono entro 0,6 s.
+  const AGGANCI = [['via1', null], ['via2', 'queste', -0.25], ['mesevuoto', 'Arriva'], ['serranda1', 'Ma tu', 0], ['negozio', 'la alzi'], ['via3', 'Con MyCity', -0.2], ['via4', 'ti ordinano'], ['luna', 'anche'],
+    ['pagina', 'Mandi le foto'], ['consegne', 'Le consegne'], ['zero', 'Entrare'], ['nonvendi', 'Se non vendi'], ['dieci', 'Se vendi'], ['clienti', 'Anche dei clienti'], ['via5', 'La tua vetrina'], ['chat', 'Scrivici']];
   // ogni taglio cade su un fotogramma intero: se no lo sfondo cambia un fotogramma prima o dopo le scritte (collaudo tecnico, 11 tagli su 13)
   const fr = (x) => Math.round(x * FPS) / FPS;
   const t0 = AGGANCI.map(([, chi, anticipo]) => fr(chi ? quando(chi) + (anticipo ?? -0.1) : 0));
   // la serranda che scende ha solo 0,8 s puliti: se «anche» viene prima, luna parte più tardi e finisce comunque sul taglio della pagina
   const iL = AGGANCI.findIndex(([id]) => id === 'luna'), LUNA_MAX = 0.8;
   t0[iL] = Math.max(t0[iL], fr(t0[iL + 1] - LUNA_MAX));
-  const fine = fr(B[B.length - 1].fine + 0.2); // il video taglia subito dopo «in privato» e ricomincia (giudice creativo: niente secondo fermo)
+  // dal copione della seconda riunione la voce parte da «Il sei gennaio...»: via1 dura fino a poco prima di «queste»,
+  // e la vetrina vicina si spegne 0,3 s prima del taglio (al massimo a 1 s, come prima), nella pausa dei puntini
+  GANCIO = +Math.max(0.4, Math.min(1.0, t0[1] - 0.3)).toFixed(3);
+  const fine = fr(B[B.length - 1].fine + 0.2); // il video taglia subito dopo «Ti risponde Nicola» e ricomincia (giudice creativo: niente secondo fermo)
   const durate = Object.fromEntries(AGGANCI.map(([id], i) => [id, +((i + 1 < t0.length ? t0[i + 1] : fine) - t0[i]).toFixed(4)]));
   const via2 = t0[1], spegni = quando('si spengono');
   // i tre «clac» un po' prima, così la via resta buia più a lungo prima del taglio su «Però» (giudice creativo)
   const luciVia2 = [-0.07, 0.08, 0.23].map((r) => +(spegni + r - via2).toFixed(3)); LUCI2 = luciVia2;
   if (Object.values(durate).some((d) => d < 0.6)) throw new Error('Un\'inquadratura verrebbe più corta di 0,6 s: ' + JSON.stringify(durate));
-  // «Ti risponde Nicola» compare sotto il cartello quando la voce lo dice, non prima
-  const tempi = { nicola: +(quando('ti risponde') - 0.1 - t0[t0.length - 1]).toFixed(3) };
+  // «Ti risponde Nicola» compare sotto il cartello quando la voce lo dice, non prima; la scritta dei clienti cambia su «E restano tuoi»
+  // il «10%» compare quando la voce dice «il dieci»; «Vedi chi ti compra» quando lo dice
+  const iC = AGGANCI.findIndex(([id]) => id === 'clienti'), iD = AGGANCI.findIndex(([id]) => id === 'dieci');
+  const tempi = { nicola: +(quando('Ti risponde') - 0.1 - t0[t0.length - 1]).toFixed(3), restano: +(quando('E restano') - 0.1 - t0[iC]).toFixed(3),
+    vedi: +(quando('vedi chi') - 0.1 - t0[iC]).toFixed(3), dieci: +(quando('il dieci') - 0.05 - t0[iD]).toFixed(3) };
   piano = await page.evaluate(([n, a, l, k]) => window.versione(n, a, l, k), [VERSIONE, durate, luciVia2, tempi]);
   console.log('voce parlata: inquadrature', durate, 'luci via2', luciVia2);
 }
@@ -175,7 +184,9 @@ if (VERO) {
     if (durClip[c.scena] && serve > durClip[c.scena] - 0.05) console.warn(`  attenzione: ${sh.id} chiede ${serve.toFixed(2)} s di «${c.scena}», che ne ha ${durClip[c.scena].toFixed(2)}: fermo immagine alla fine`); }
 }
 if (PROVA) {
-  for (const s of piano.shots) { await page.evaluate((t) => window.render(t), s.t0 + Math.min(s.d - 0.05, 0.9)); await page.screenshot({ path: join(TMP, `p-${String(piano.shots.indexOf(s) + 1).padStart(2, '0')}.png`), omitBackground: VERO }); }
+  for (const s of piano.shots) { await page.evaluate((t) => window.render(t), s.t0 + Math.min(s.d - 0.05, 0.9)); await page.screenshot({ path: join(TMP, `p-${String(piano.shots.indexOf(s) + 1).padStart(2, '0')}.png`), omitBackground: VERO });
+    // e una seconda foto alla fine: le scritte che cambiano a metà (il 10%, «restano tuoi», «Ti risponde Nicola») si vedono solo lì
+    await page.evaluate((t) => window.render(t), s.t0 + s.d - 0.1); await page.screenshot({ path: join(TMP, `p-${String(piano.shots.indexOf(s) + 1).padStart(2, '0')}-fine.png`), omitBackground: VERO }); }
   await browser.close(); process.exit(0);
 }
 

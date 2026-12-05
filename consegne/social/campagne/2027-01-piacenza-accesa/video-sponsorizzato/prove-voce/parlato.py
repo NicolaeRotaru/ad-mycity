@@ -3,7 +3,8 @@
 #   1. trova da solo dove comincia e finisce ogni frase del copione, lungo le pause vere (5/12/2026 17:30: prima i secondi erano
 #      misurati a mano per una sola registrazione); può togliere frasi intere lungo le pause, mai dentro le parole, mai accelerando;
 #   2. accorcia le pause troppo lunghe tenendo l'inizio e la fine di ognuna, così i respiri restano;
-#   3. scalda un poco il timbro (bassi medi su, punta metallica giù) e mette la voce in una stanza piccola (riverbero leggero).
+#   3. dà squillo alla voce (presenza a 3 kHz, niente tagli agli acuti) e la mette in una stanza piccola e vicina (riverbero leggero).
+#      5/12/2026 sera: prima scaldava il timbro tagliando gli acuti, e Nicola la sentiva «anestetizzata» (riunione-frasi-2/voce.md: −1,6 dB di presenza).
 # Scrive intera.mp3 e battute.json (dove comincia ogni frase nel nuovo tempo: il montaggio aggancia lì le inquadrature).
 # Uso: python3 -I parlato.py <registrazione.mp3> <cartella di uscita> <copione.json>
 # copione.json: {"frasi": [...], "via": [frasi da togliere], "pausa": {frase: secondi dopo}, "pausa_base": 0.30,
@@ -138,7 +139,7 @@ nf = int(0.08 * SR)
 y[-nf:] *= np.cos(np.linspace(0, np.pi / 2, nf)) ** 2
 y = np.concatenate([y, np.zeros(int(0.7 * SR))])
 
-# stanza piccola: risposta all'impulso sintetica (rumore che decade, RT60 ~0,32 s, scura), 8 ms di ritardo, bagnato −19 dB
+# stanza piccola: risposta all'impulso sintetica (rumore che decade, RT60 ~0,32 s, scura), 8 ms di ritardo, bagnato −24 dB (era −19: più vicina)
 rng = np.random.default_rng(7)
 n_ir = int(0.45 * SR)
 tt = np.arange(n_ir) / SR
@@ -149,15 +150,15 @@ ir /= np.sqrt((ir ** 2).sum())
 L = len(y) + len(ir) - 1
 nfft = 1 << (L - 1).bit_length()
 wet = np.fft.irfft(np.fft.rfft(y, nfft) * np.fft.rfft(ir, nfft), nfft)[:len(y)]
-wet *= np.sqrt((y ** 2).mean() / max((wet ** 2).mean(), 1e-12)) * 10 ** (-19 / 20)
+wet *= np.sqrt((y ** 2).mean() / max((wet ** 2).mean(), 1e-12)) * 10 ** (-24 / 20)
 z = y + wet
 z /= max(1.0, np.abs(z).max() / 0.95)
 
 tmp = out.rstrip('/') + '/_grezza.wav'
 subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'f64le', '-ar', str(SR), '-ac', '1', '-i', '-', tmp], input=z.astype(np.float64).tobytes(), check=True)
-# timbro: bassi medi +1,5 dB (calore), 3,5 kHz −1 dB e sopra 8 kHz −2 dB (meno punta metallica). Niente compressore: la dinamica resta quella parlata.
+# timbro: bassi medi +1 dB, presenza +2 dB a 3 kHz (squillo), acuti lasciati come sono. Niente compressore: provato, schiaccia gli accenti (da 7,4 a 4,8 dB).
 subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', tmp, '-af',
-                'highpass=f=70,equalizer=f=210:t=q:w=0.9:g=1.5,equalizer=f=3500:t=q:w=1.4:g=-1,highshelf=f=8000:g=-2',
+                'highpass=f=70,equalizer=f=210:t=q:w=0.9:g=1,equalizer=f=3000:t=q:w=1.2:g=2',
                 '-ar', '44100', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '192k', out.rstrip('/') + '/intera.mp3'], check=True)
 subprocess.run(['rm', '-f', tmp])
 durata = len(z) / SR
