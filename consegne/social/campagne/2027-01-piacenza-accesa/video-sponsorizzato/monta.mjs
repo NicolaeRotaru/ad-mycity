@@ -39,7 +39,7 @@ const USCITA = resolve(oi > 0 ? process.argv[oi + 1] : join(QUI, (VERO ? (SEGNAP
 const SCENE = ['portico', 'gennaio', 'serranda', 'bottega', 'telefono', 'sacchetto', 'banco', 'vetrina'];
 const SOTTO = {
   via1:       { scena: 'portico',   ss: 0.0, v: 1.0 },
-  via2:       { scena: 'portico',   ss: 0.9, v: 0.9, z: 1.25, px: 0.5, py: 0.3 }, // taglio con avvicinamento: le luci si spengono qui (maschere in montaggio.html)
+  via2:       { scena: 'portico',   ss: 0.9, v: 0.9, z: 1.25, px: 0.5, py: 0.3, spegni: true }, // taglio con avvicinamento: le luci VERE della clip si spengono qui, sui tre «clac» (vedi spegniLuci)
   calendario: { scena: 'gennaio',   ss: 0.0, v: 1.0 },
   strada:     { scena: 'gennaio',   ss: 1.0, v: 0.9, z: 1.3, px: 0.7, py: 0.5 },
   serranda1:  { scena: 'serranda',  ss: 0.0, v: 1.0 },
@@ -55,6 +55,20 @@ const SOTTO = {
   clienti:    { scena: 'telefono',  ss: 0.7, v: 0.8, z: 1.15, px: 0.5, py: 0.5 },
   via5:       { scena: 'vetrina',   ss: 0.2, v: 0.8 },
   chat:       { scena: 'telefono',  ss: 1.3, v: 1.0, z: 1.3, px: 0.5, py: 0.7 },
+};
+
+// Le luci della clip vera si spengono in tre gruppi, uno per «clac» (5/12/2026: le tre ombre rotonde disegnate per il segnaposto
+// cadevano sul soffitto dietro la scritta, e la camera della clip vera avanza, quindi una maschera ferma scivolerebbe via).
+// Si spegne fotogramma per fotogramma ciò che è luminoso e caldo: il cielo nebbioso è azzurro (Cb ~145) e resta, le lampadine,
+// la lanterna e la vetrina hanno Cb < 130. La maschera è sfumata così si spegne anche l'alone, e le lampadine restano vetro grigio.
+// Zone in pixel sull'inquadratura 1080×1920 già ritagliata: 1 = fili e lanterna in alto, 2 = la colonna con la ghirlanda,
+// 3 = la vetrina a destra. I lampioni lontani nella nebbia restano accesi: spenti diventavano macchie scure. Tarate su portico/v1 del 5/12.
+const spegniLuci = (k, L) => {
+  const on = (S) => { const g2 = `between(X*${S},640,899)*gte(Y*${S},600)`, g3 = `gte(X*${S},900)*gte(Y*${S},760)`;
+    return `(clip((T-${L[0]})/0.06,0,1)*lt(Y*${S},960)*(1-${g2})*(1-${g3})+clip((T-${L[1]})/0.06,0,1)*${g2}+clip((T-${L[2]})/0.06,0,1)*${g3})`; };
+  const ml = `255*clip((134-cb(X/2,Y/2))/10,0,1)*clip((lum(X,Y)-150)/40,0,1)*${on(1)}`, mc = `255*clip((134-cb(X,Y))/10,0,1)*clip((lum(2*X,2*Y)-150)/40,0,1)*${on(2)}`;
+  return `,split=3[la${k}][lb${k}][lc${k}];[lb${k}]lutyuv=y='val*0.42+14':u='128+(val-128)*0.45':v='128+(val-128)*0.45'[ld${k}];`
+    + `[lc${k}]geq=lum='${ml}':cb='${mc}':cr='${mc}',gblur=sigma=5,lutyuv=y='min(255,val*4)':u='min(255,val*4)':v='min(255,val*4)'[lm${k}];[la${k}][ld${k}][lm${k}]maskedmerge`;
 };
 
 const TMP = join(QUI, '_tmp-' + nome + (SEGNAPOSTO ? '-sp' : '') + (PARLATO && VERO ? '-parlato' : '')); mkdirSync(TMP, { recursive: true });
@@ -171,11 +185,12 @@ if (!VERO) {
     const z = c.z || 1, px = c.px ?? 0.5, py = c.py ?? 0.5, v = c.v || 1;
     // la scena si ripete (split) perché lo stesso ingresso serve a più inquadrature
     fl.push(`[${IDX[c.scena]}:v]trim=start=${c.ss},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=4,setpts=PTS/${v},fps=${FPS},trim=duration=${sh.d.toFixed(3)},setpts=PTS-STARTPTS,`
-      + `scale=${Math.ceil(1080 * z / 2) * 2}:${Math.ceil(1920 * z / 2) * 2}:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*${px}:(ih-1920)*${py},${c.flip ? 'hflip,' : ''}setsar=1,format=yuv420p[s${k}]`);
+      + `scale=${Math.ceil(1080 * z / 2) * 2}:${Math.ceil(1920 * z / 2) * 2}:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*${px}:(ih-1920)*${py},${c.flip ? 'hflip,' : ''}setsar=1,format=yuv420p${c.spegni && piano.clac?.length === 3 ? spegniLuci(k, piano.clac.map((t) => +(t - sh.t0).toFixed(3))) : ''}[s${k}]`);
   });
   // ogni ingresso è usato più volte: lo si moltiplica con split
   const usi = SCENE.map((sc) => piano.shots.filter((x) => SOTTO[x.id].scena === sc).length);
-  const pre = SCENE.map((sc, i) => `[${i}:v]split=${usi[i]}${Array.from({ length: usi[i] }, (_, j) => `[i${i}_${j}]`).join('')}`);
+  // una scena che questa versione non usa (la parlata salta «gennaio») resta fuori dal grafo: split=0 ffmpeg lo rifiuta (uscita 222)
+  const pre = SCENE.map((sc, i) => `[${i}:v]split=${usi[i]}${Array.from({ length: usi[i] }, (_, j) => `[i${i}_${j}]`).join('')}`).filter((_, i) => usi[i] > 0);
   const cont = SCENE.map(() => 0);
   const fl2 = fl.map((riga, k) => { const sc = SOTTO[piano.shots[k].id].scena; const i = IDX[sc]; return riga.replace(`[${i}:v]`, `[i${i}_${cont[i]++}]`); });
   const grafo = [...pre, ...fl2, `${piano.shots.map((_, k) => `[s${k}]`).join('')}concat=n=${piano.shots.length}:v=1:a=0[bg]`, `[bg][${SCENE.length}:v]overlay=0:0:format=auto:shortest=1,format=yuv420p[o]`].join(';');

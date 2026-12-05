@@ -147,8 +147,7 @@ html,body{background:#000;overflow:hidden}
 
 
   // ——— VERSIONE VERA: solo lo strato delle scritte (sfondo trasparente), sopra le clip vere ———
-  // Zone delle tre luci del portico (x, y, raggio in px su 1080×1920): DA TARARE sulla clip vera `portico`.
-  const LUCI_ZONE = [[250, 560, 230], [540, 500, 250], [830, 580, 230]];
+  // Niente più ombre rotonde sulle luci (5/12/2026): cadevano sul soffitto dietro la scritta. Le luci si spengono dentro la clip, in monta.mjs (spegniLuci).
   const banda = (top, h, a = 0.58) => `<div class="abs" style="left:0;right:0;top:${top - 150}px;height:${h + 300}px;background:linear-gradient(180deg,rgba(14,8,10,0),rgba(14,8,10,${a}) 28%,rgba(14,8,10,${a}) 72%,rgba(14,8,10,0))"></div>`;
   const scrim = (a) => `<div class="abs" style="inset:0;background:rgba(14,8,10,${a})"></div>`;
   const domandaV = '<div class="abs" style="left:100px;right:100px;top:300px;text-align:center;font:800 56px Fraunces;color:#F4BC53;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.7),0 6px 30px rgba(0,0,0,.6)">Hai un negozio a Piacenza?</div>';
@@ -157,8 +156,7 @@ html,body{background:#000;overflow:hidden}
   const SHV = {
     via1: (tl) => banda(280, 420) + domandaV + T('Il 6 gennaio', 0, { top: 400, h: 220, size: 110, ev: [1], fisso: true }),
     via2: (tl) => {
-      const ombre = LUCI_ZONE.map(([x, y, r], i) => `<div class="abs" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(circle,rgba(8,5,6,.95) 0%,rgba(8,5,6,.92) 45%,rgba(8,5,6,0) 100%);opacity:${ease((tl - luci()[i]) / 0.06).toFixed(3)}"></div>`).join('');
-      return scrim(0.6 * ease((tl - luci()[0] + 0.1) / 0.95)) + ombre + banda(280, 420) + domandaV + T('queste luci si spengono.', tl, { top: 400, h: 300, size: 104, ev: [2] });
+      return scrim(0.6 * ease((tl - luci()[0] + 0.1) / 0.95)) + banda(280, 420) + domandaV + T('queste luci si spengono.', tl, { top: 400, h: 300, size: 104, ev: [2] });
     },
     calendario: (tl) => banda(900, 330) + T('E arriva gennaio.', tl, { top: 900, h: 330, ev: [2] }),
     strada: (tl) => banda(900, 330) + T('La gente esce meno.', tl, { top: 900, h: 330, ev: [3] }),
