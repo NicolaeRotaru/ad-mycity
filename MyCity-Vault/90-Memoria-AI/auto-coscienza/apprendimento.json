@@ -1,6 +1,6 @@
 {
  "data": "2026-07-03 06:28",
- "aggiornato": "2026-12-05 22:38",
+ "aggiornato": "2026-12-06 00:19",
  "lezioni": [
   {
    "id": "L-2026-0814-002",
@@ -12439,7 +12439,7 @@
    "id": "L-2026-1205-03",
    "data": "2026-12-05 22:10",
    "nato": "2026-12-05",
-   "ultima_conferma": "2026-12-05 22:10",
+   "ultima_conferma": "2026-12-06 00:19",
    "stato": "attiva",
    "confidenza": 0.8,
    "evidenze": 5,
@@ -12452,7 +12452,8 @@
    ],
    "caso_studio_nicola": true,
    "testo": "**Una voce che vende ha un arco: umana è il pavimento.** Il 5/12 alle 07:41 Nicola ha firmato la voce letta d'un fiato («tienila così»). Alle 19:18: «sembra che è anestetizzata… alternare la velocità, il tono… più energica». Misurata la presa: le 10 frasi lunghe fra 5 e 6,75 sillabe al secondo, tono su e giù 12 volte su 15 senza crescere, una sola parola che spicca in 34 s, tono che cala di 1,4 semitoni nella seconda metà, rifinitura che toglieva 1,6 dB di presenza. Avevo corretto il difetto di prima su un asse solo (naturale e caldo), senza un obiettivo misurato per l'energia.",
-   "regola": "Prima di mandare una voce a Nicola si guarda l'arco: velocità che cambia fra le frasi, un solo punto più alto, niente calo nel finale, presenza non tolta dalla rifinitura. Regia scritta nel testo per ElevenLabs v3, prese a confronto con stability 0 e 0,5. Standard: video-virali §9. Freno non costruito (debito): un referto di prosodia in parlato.py, rosso se la rifinitura abbassa la banda 2-4 kHz di oltre 0,5 dB; le altre soglie vanno tarate sulle tre prove di voce."
+   "regola": "Prima di mandare una voce a Nicola si guarda l'arco: velocità che cambia fra le frasi, un solo punto più alto, niente calo nel finale, presenza non tolta dalla rifinitura. Regia scritta nel testo per ElevenLabs v3, prese a confronto con stability 0 e 0,5. Standard: video-virali §9. Freno non costruito (debito): un referto di prosodia in parlato.py, rosso se la rifinitura abbassa la banda 2-4 kHz di oltre 0,5 dB; le altre soglie vanno tarate sulle tre prove di voce. Il freno: `parlato.py` misura lo squillo (2-4 kHz) e gli acuti (4-10 kHz) dopo la rifinitura, e se calano esce 1 senza scrivere intera.mp3.",
+   "gate": "cervello/test/voce-presenza.test.mjs"
   },
   {
    "id": "L-2026-1205-04",
@@ -12551,7 +12552,7 @@
    "id": "L-2026-1205-09",
    "data": "2026-12-05 22:10",
    "nato": "2026-12-05",
-   "ultima_conferma": "2026-12-05 22:10",
+   "ultima_conferma": "2026-12-06 00:19",
    "stato": "attiva",
    "confidenza": 0.85,
    "evidenze": 3,
@@ -12564,7 +12565,8 @@
    ],
    "caso_studio_nicola": false,
    "testo": "**Il copione si misura in sillabe prima di firmarlo.** Due volte oltre i 30 secondi dello standard: il 4/12 la presa intera durava 34,1 s (tolte tre frasi per arrivare a 29,1), il 5/12 il copione di 83 parole stimava 32,6 s, e anche il piano B 31,3 s. La riunione aveva scritto una sua soglia («se supera i 32»), diversa da quella dello standard.",
-   "regola": "Stima = sillabe ÷ 5,42 + pause + 0,9 s, sotto i 30 s: circa 75 parole per un reel da 30 s. Se sfora, piano B gratuito col campo «via» del copione. Standard: video-virali §9. Freno non costruito (debito): la stima bloccante in prova-voce.sh, prima di spendere."
+   "regola": "Stima = sillabe ÷ 5,42 + pause + 0,9 s, sotto i 30 s: circa 75 parole per un reel da 30 s. Se sfora, piano B gratuito col campo «via» del copione. Standard: video-virali §9. Freno non costruito (debito): la stima bloccante in prova-voce.sh, prima di spendere. Dal 6/12 la stima la fa `node cervello/durata-copione.mjs <copione.json>` (conta anche le pause dentro le frasi e 0,4 s per scena), e i tre programmi che pagano la voce la lanciano da soli prima della chiamata: un copione rosso non si paga.",
+   "gate": "cervello/test/durata-copione.test.mjs"
   },
   {
    "id": "L-2026-1205-10",

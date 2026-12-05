@@ -1,7 +1,7 @@
 {
  "_cosa_e": "🧨 LE MUTAZIONI — i modi in cui ogni fix del cantiere si può rompere apposta, con il test che DEVE diventare rosso. Le esegue cervello/non-vacuita.mjs. Nascono dal passo ④.2 della skill `cantiere`: un test verde dimostra che il codice gira, non che la prova serva a qualcosa. Se rompendo il fix il test resta verde, quella prova non dimostra niente — ed è già successo quattro volte in due giorni.",
  "_come_si_aggiunge": "Una voce per FIX (non per file): { lotto, difetto, nome, file, cerca (il pezzo esatto che rende vero il fix), sostituisci (come sarebbe senza), test }. `cerca` deve essere il cuore del fix: se peschi una riga qualsiasi, misuri la compilazione, non la difesa.",
- "aggiornato": "2026-11-15 07:56",
+ "aggiornato": "2026-12-06 00:18",
  "mutanti": [
   {
    "lotto": 30,
@@ -12834,6 +12834,186 @@
    "sostituisci": "  if (false) return { dichiarata, oltre:",
    "test": "cervello/test/ora-non-futura.test.mjs",
    "perche_conta": "Il 5/12/2026 ho scritto cinque volte nel frontmatter un'ora più avanti di quella vera, e dopo la correzione una sesta («19:50» alle 19:36); il primo passaggio del guardiano ne ha trovate altre tre scritte dagli agenti del collaudo. Senza questa riga Nicola torna a vedere nel Pannello dati con un'ora inventata."
+  },
+  {
+   "lezione": "L-2026-1205-09",
+   "difetto": "durata-copione-dopo-la-spesa",
+   "nome": "voce.mjs torna a pagare la voce anche con un copione che sfora 29,5 s",
+   "file": "consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/voce.mjs",
+   "cerca": "if (freno.codice !== 0) {",
+   "sostituisci": "if (false) {",
+   "test": "cervello/test/voce-porte-che-pagano.test.mjs",
+   "perche_conta": "La presa F del 4/12 (34,1 s) è passata da voce.mjs diretto ed è stata tagliata a voce già pagata: voce.mjs è la porta che paga ElevenLabs, il freno deve stare lì."
+  },
+  {
+   "lezione": "L-2026-1205-09",
+   "difetto": "durata-copione-dopo-la-spesa",
+   "nome": "genera-voce.mjs torna a pagare le voci dei reel senza guardare quanto durano",
+   "file": "creativi/studio-social/genera-voce.mjs",
+   "cerca": "if (fermo) {",
+   "sostituisci": "if (false) {",
+   "test": "cervello/test/voce-porte-che-pagano.test.mjs",
+   "perche_conta": "genera-voce.mjs paga una frase per scena: un reel lungo si scopre al montaggio, dopo la spesa."
+  },
+  {
+   "lezione": "L-2026-1205-09",
+   "difetto": "durata-copione-dopo-la-spesa",
+   "nome": "prova-voce.sh lascia passare verso il credito un copione che la stima non ha potuto misurare (uscita 2)",
+   "file": "consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/prova-voce.sh",
+   "cerca": "if [ \"$esito\" -ne 0 ]; then",
+   "sostituisci": "if [ \"$esito\" -eq 1 ]; then",
+   "test": "cervello/test/prova-voce-freno.test.mjs",
+   "perche_conta": "Un copione con le cifre, o un testo che non viene dal copione misurato, esce 2: se il 2 passa si paga una voce che nessuno ha misurato (collaudo V2)."
+  },
+  {
+   "lezione": "L-2026-1205-09",
+   "difetto": "durata-copione-dopo-la-spesa",
+   "nome": "la stima della durata dimentica le pause dentro le frasi e torna a dare verde a un copione lungo",
+   "file": "cervello/durata-copione.mjs",
+   "cerca": "stima: parlato + dentro + pause + scene + coda };",
+   "sostituisci": "stima: parlato + pause + scene + coda };",
+   "test": "cervello/test/durata-copione.test.mjs",
+   "perche_conta": "Unendo le frasi con punti e virgole la stima scendeva sotto il montato vero (F unite: 28,75 s contro 29,23 s montati davvero): il freno si aggirava riscrivendo la punteggiatura (collaudo V1)."
+  },
+  {
+   "lezione": "L-2026-1205-09",
+   "difetto": "durata-copione-dopo-la-spesa",
+   "nome": "una deroga senza «fino_a» torna a valere per qualunque durata",
+   "file": "cervello/durata-copione.mjs",
+   "cerca": "if (!(typeof fino === \"number\" && Number.isFinite(fino) && fino > 0)) return no(",
+   "sostituisci": "if (false) return no(",
+   "test": "cervello/test/durata-copione.test.mjs",
+   "perche_conta": "Una frase di Nicola per 31 s non deve far passare un copione da 40 s: la deroga vale fino ai secondi che ha concesso (collaudo V5)."
+  },
+  {
+   "lezione": "L-2026-1205-09",
+   "difetto": "durata-copione-dopo-la-spesa",
+   "nome": "il tetto dei 29,5 s torna ad avere 0,9 s di tolleranza nascosta",
+   "file": "cervello/durata-copione.mjs",
+   "cerca": "const sopra = c.stima - tetto;",
+   "sostituisci": "const sopra = c.stima - tetto - 0.9;",
+   "test": "cervello/test/durata-copione.test.mjs",
+   "perche_conta": "Fra 29,5 e 30,5 s non c'era nessun copione di prova: un tetto spostato di un secondo passava verde (collaudo V10)."
+  },
+  {
+   "lezione": "L-2026-1205-03",
+   "difetto": "rifinitura-toglie-presenza",
+   "nome": "parlato.py torna alla rifinitura che toglieva presenza alla voce («anestetizzata»)",
+   "file": "consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/parlato.py",
+   "cerca": "CATENA_RIFINITURA = 'highpass=f=70,equalizer=f=210:t=q:w=0.9:g=1,equalizer=f=3000:t=q:w=1.2:g=2'",
+   "sostituisci": "CATENA_RIFINITURA = 'highpass=f=70,equalizer=f=210:t=q:w=0.9:g=1.5,equalizer=f=3500:t=q:w=1.4:g=-1,highshelf=f=8000:g=-2'",
+   "test": "cervello/test/voce-presenza.test.mjs",
+   "perche_conta": "Il 5/12 alle 19:18 Nicola ha sentito la voce «anestetizzata» prima che un numero lo dicesse: la catena di allora toglieva 1,6 dB fra 2 e 4 kHz."
+  },
+  {
+   "lezione": "L-2026-1205-03",
+   "difetto": "rifinitura-toglie-presenza",
+   "nome": "il freno sulla presenza smette di guardare gli acuti fra 4 e 10 kHz",
+   "file": "consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/parlato.py",
+   "cerca": "    v = [p['verdetto'], a['verdetto']]",
+   "sostituisci": "    v = [p['verdetto']]",
+   "test": "cervello/test/voce-presenza.test.mjs",
+   "perche_conta": "Un taglio sopra 5 kHz toglie 6 dB di squillo e lascia la banda 2-4 kHz quasi intatta: guardando solo quella, una voce spenta passava verde (collaudo V9)."
+  },
+  {
+   "lezione": "L-2026-1205-03",
+   "difetto": "rifinitura-toglie-presenza",
+   "nome": "parlato.py torna a dire «presenza persa» (1) quando invece non ha potuto lavorare",
+   "file": "consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/parlato.py",
+   "cerca": "è un lavoro non fatto.', file=sys.stderr)\n        return 2",
+   "sostituisci": "è un lavoro non fatto.', file=sys.stderr)\n        return 1",
+   "test": "cervello/test/voce-presenza.test.mjs",
+   "perche_conta": "Senza numpy, senza ffmpeg o con una presa che non c'è, un 1 manda a cambiare la catena: il guasto vero (lo strumento che manca) resta nascosto (collaudo V8)."
+  },
+  {
+   "lezione": "L-2026-1205-09",
+   "difetto": "durata-copione-dopo-la-spesa",
+   "nome": "genera-voce.mjs salta il freno per un reel con qualche scena già fatta e paga le scene mancanti",
+   "file": "creativi/studio-social/genera-voce.mjs",
+   "cerca": ".some((sc, k) => sc.voce && !existsSync(",
+   "sostituisci": ".every((sc, k) => sc.voce && !existsSync(",
+   "test": "cervello/test/voce-porte-che-pagano.test.mjs",
+   "perche_conta": "Un reel rifatto a metà (una scena già pagata, le altre da fare) è il caso normale dopo un errore di rete o un limite del credito: se il freno guarda solo i reel tutti da fare, le scene mancanti si pagano senza misurare il reel (collaudo W5)."
+  },
+  {
+   "lezione": "L-2026-1205-03",
+   "difetto": "rifinitura-toglie-presenza",
+   "nome": "parlato.py torna a montare la voce con pause negative nel copione",
+   "file": "consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/parlato.py",
+   "cerca": "    if storte:",
+   "sostituisci": "    if False:",
+   "test": "cervello/test/voce-presenza.test.mjs",
+   "perche_conta": "Una pausa negativa taglia le parole fra una frase e l'altra. Il cancello si controlla prima di numpy e ffmpeg, così lo guarda anche la CI senza attrezzi (collaudo W6)."
+  },
+  {
+   "lezione": "L-2026-1205-09",
+   "difetto": "durata-copione-dopo-la-spesa",
+   "nome": "una parola scritta in maiuscolo per batterla torna a essere compitata come una sigla",
+   "file": "cervello/durata-copione.mjs",
+   "cerca": "const sigla = !HA_VOCALE.test(p) || SIGLE_CON_VOCALI.has(p);",
+   "sostituisci": "const sigla = !HA_VOCALE.test(p) || /^\\p{Lu}{2,4}$/u.test(p);",
+   "test": "cervello/test/durata-copione.test.mjs",
+   "perche_conta": "Lo standard chiede tre parole in maiuscolo dove battere: «PERÒ» compitato portava il copione F approvato da 29,47 a 30,03 s, rosso. Un freno che grida al lupo spinge verso la deroga (collaudo W1)."
+  },
+  {
+   "lezione": "L-2026-1205-09",
+   "difetto": "durata-copione-dopo-la-spesa",
+   "nome": "la stima dei reel fatti scena per scena torna sotto la voce vera",
+   "file": "cervello/durata-copione.mjs",
+   "cerca": "return { frasi, pausa_base: 0.3, costo_scena: COSTO_SCENA, ",
+   "sostituisci": "return { frasi, pausa_base: 0.3, ",
+   "test": "cervello/test/durata-copione.test.mjs",
+   "perche_conta": "Ogni pezzo pagato da solo porta attacco e silenzio: senza i 0,4 s per scena mc-2026-12-06-virale stimava 24,95 s contro 27,67 veri, e un reel stimato 29 s ne avrebbe avuti più di 30 (collaudo W2)."
+  },
+  {
+   "lezione": "L-2026-1205-09",
+   "difetto": "durata-copione-dopo-la-spesa",
+   "nome": "il controllo del testo torna ad accettare il copione detto due volte",
+   "file": "cervello/durata-copione.mjs",
+   "cerca": "if (restano.get(f) === 0) return { ok: false",
+   "sostituisci": "if (false) return { ok: false",
+   "test": "cervello/test/durata-copione.test.mjs",
+   "perche_conta": "Il referto stampava la durata di una volta sola e voce.mjs pagava il testo doppio: il costo raddoppia e il numero mostrato è falso (collaudo W3)."
+  },
+  {
+   "lezione": "L-2026-1205-09",
+   "difetto": "durata-copione-dopo-la-spesa",
+   "nome": "voce.mjs torna ad accettare la velocità infilata accanto a voiceSettings con un altro nome",
+   "file": "consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/voce.mjs",
+   "cerca": "Object.keys(o.elevenlabs).some((k) => k !== 'voiceSettings')",
+   "sostituisci": "false",
+   "test": "cervello/test/voce-porte-che-pagano.test.mjs",
+   "perche_conta": "Con {\"voiceSettings\":{},\"voice_settings\":{\"speed\":0.7}} la velocità passa di fianco al controllo: 29,47 s di stima diventerebbero circa 42 di voce pagata (collaudo X5)."
+  },
+  {
+   "lezione": "L-2026-1205-09",
+   "difetto": "durata-copione-dopo-la-spesa",
+   "nome": "una deroga senza i secondi scritti in cifre torna a valere fino a 40 s",
+   "file": "cervello/durata-copione.mjs",
+   "cerca": "if (!scritti.length) return no(",
+   "sostituisci": "if (false) return no(",
+   "test": "cervello/test/durata-copione.test.mjs",
+   "perche_conta": "«Ok, vai.» con fino_a 40 faceva passare un copione da 37,36 s: i secondi li decideva chi scrive il copione, non Nicola (collaudo X2)."
+  },
+  {
+   "lezione": "L-2026-1205-09",
+   "difetto": "durata-copione-dopo-la-spesa",
+   "nome": "voce.mjs torna ad accettare un modello che non è ElevenLabs",
+   "file": "consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/voce.mjs",
+   "cerca": "!/^elevenlabs\\/[\\w.-]+$/.test(model) ?",
+   "sostituisci": "false ?",
+   "test": "cervello/test/voce-porte-che-pagano.test.mjs",
+   "perche_conta": "La velocità della stima è misurata solo su ElevenLabs: openai/gpt-4o-mini-tts con «Parla lentissimo» usciva 0 e pagava (collaudo X4)."
+  },
+  {
+   "lezione": "L-2026-1205-09",
+   "difetto": "durata-copione-dopo-la-spesa",
+   "nome": "il testo pagato torna a poter portare pause e velocità nella regia fra parentesi quadre",
+   "file": "cervello/durata-copione.mjs",
+   "cerca": "if (regia.length) return { ok: false",
+   "sostituisci": "if (false) return { ok: false",
+   "test": "cervello/test/durata-copione.test.mjs",
+   "perche_conta": "La regia si toglie prima della stima: «[long pause] [slowly]» fra tutte le frasi allungava la voce pagata senza che il freno lo vedesse (collaudo X4)."
   }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",
