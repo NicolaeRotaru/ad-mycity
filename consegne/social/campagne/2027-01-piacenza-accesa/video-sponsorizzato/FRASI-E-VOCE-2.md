@@ -1,5 +1,6 @@
 ---
 data: 2026-12-05 19:50
+aggiornato: 2026-12-06 00:56
 tipo: copione-reel
 marchio: mycity
 campagna: piacenza-resta-accesa
@@ -12,7 +13,7 @@ colore: verde copione e montaggio. Rosso la voce nuova e la messa in onda
 Parlo del video da sponsorizzare ai titolari di Piacenza, che esce lunedì 7 dicembre. Serve a far scrivere ENTRO a chi ha un'attività.
 
 > **In due righe.** Il copione nuovo dà al titolare tre motivi in più per scrivere: il mese vuoto, le consegne in bici e «scrivere non ti impegna».
-> La voce si riaccende con una regia scritta nel testo. La prova costa meno di 0,30 $ e parte quando ricarichi il credito.
+> La voce si riaccende con una regia scritta nel testo. La prova costa meno di 0,30 $, ma oggi non parte: il copione è troppo lungo per i 30 secondi (6/12 notte).
 
 ## In parole semplici
 Mi hai chiesto due cose: una voce che coinvolga e frasi che facciano venire voglia di scriverci.
@@ -31,16 +32,17 @@ Sulla voce un direttore ha misurato la registrazione di oggi, sillaba per sillab
 - **Leggi il copione qui sotto.** Rispondi «sì», oppure correggi la riga che non ti torna.
 - **Le tre conferme (risposte di Nicola, 5/12 sera):**
    - le consegne in bici «la facciamo»: la frase è «Le consegne le facciamo noi, in bici»;
-   - a ENTRO non risponde Nicola: la frase è «Ti rispondiamo noi». Resta da decidere chi risponde, e il primo messaggio non propone abbonamenti;
-   - «Scrivere non ti impegna»: vera, ma regge solo se chi entra gratis si vede e vende anche senza abbonamento. Il registro dei fatti oggi dice due cose diverse: domanda aperta a Nicola.
-- **Ricarica 5 $ sul credito delle voci e scrivimi «ricaricato».** Parte la prova di tre voci, al massimo 0,30 $. Tu ascolti i file al telefono e rispondi con una lettera.
+   - a ENTRO non risponde Nicola: la frase è «Ti rispondiamo noi». Risponde una risposta automatica di Instagram, col primo messaggio preparato da me; i seguiti li prepara la macchina e tu li approvi. Il testo è in `RISPOSTA-ENTRO.md`;
+   - «Scrivere non ti impegna»: regge. Hai scelto che un negozio senza abbonamento si vede, vende e paga solo il 10% sul venduto.
+- **Prima della prova, il copione va accorciato.** Il freno nuovo sulla durata lo stima a 33,56 secondi, 4 di troppo. Servono circa 13 parole in meno, oppure una tua deroga scritta. Finché resta così, la prova non parte e non si spende niente.
+- **Poi ricarica 5 $ sul credito delle voci e scrivimi «ricaricato».** Parte la prova di tre voci, al massimo 0,30 $. Tu ascolti i file al telefono e rispondi con una lettera.
 
 ## Cosa non ho verificato
 - **La voce nuova non esiste ancora:** il credito è finito, nessuno l'ha sentita.
 - **Le indicazioni di regia in italiano non sono provate.** Le fonti parlano solo dell'inglese: si capisce solo ascoltando.
 - **I tre titolari sono immaginari.** Il giudizio è un ragionamento, non una prova sul campo.
-- **La durata è stimata, e può sforare.** Il nostro standard vuole al massimo 30 secondi. Alla velocità della voce di oggi il video ne durerebbe circa 32,6. Se la voce nuova è più svelta ci sta.
-- **Se sfora c'è un piano B, gratis e già provato:** «Entrare è gratis» non si dice e resta scritto, sotto il «0 €». Si arriva a circa 31,3 secondi. Se resta sopra i 30, ti porto due strade prima di pubblicare.
+- **La durata sfora.** Il nostro standard vuole al massimo 30 secondi. Il primo conto diceva circa 32,6. Il freno nuovo conta anche le pause dentro le frasi e dice 33,56: rosso.
+- **Il piano B non basta più.** Con «Entrare è gratis» solo scritto, sotto il «0 €», il freno stima 32,30 secondi: ancora rosso. Il copione va accorciato davvero.
 - **Il volume non è controllato.** Con la voce finta il picco esce troppo alto (+1,1 invece di −1). Col video di oggi, voce vera, il controllo passava: va rimisurato.
 
 ---
@@ -105,7 +107,7 @@ Il direttore della voce ha misurato la registrazione di oggi:
 ## Dettagli tecnici
 - Lavori della riunione: `riunione-frasi-2/` (BRIEF, psicologo, obiezioni, vendite, pubblicita, regista, SINTESI, giudizio, voce).
 - Testo per la voce con la regia: `prove-voce/testo-frasi3.txt` (522 caratteri). Copione per la divisione in frasi: `prove-voce/copione-frasi3.json` (14 frasi, pause frase per frase, punti «queste», «si spengono», «la alzi», «ti ordinano», «anche», «il dieci», «vedi chi»).
-- Prova delle voci: `bash prove-voce/prova-voce.sh <cartella> [v4]`. Si ferma da sola se il credito è sotto 0,30 $; produce P1-A-creativa (stability 0), P2-A-naturale (0,5), P3-B-naturale (0,5), più le versioni «-rifinita».
+- Prova delle voci: `bash prove-voce/prova-voce.sh <cartella> <copione.json> [v4]` (dal 6/12 il copione è obbligatorio). Prima misura la durata con `cervello/durata-copione.mjs` e si ferma se supera 29,5 s (oggi `copione-frasi3.json` 33,56 s, rosso); poi si ferma se il credito è sotto 0,30 $; produce P1-A-creativa (stability 0), P2-A-naturale (0,5), P3-B-naturale (0,5), più le versioni «-rifinita».
 - Dopo la scelta: voce intera da `testo-frasi3.txt`, poi `python3 -I prove-voce/parlato.py <voce.mp3> creativi/studio-social/voci/mc-2026-12-07-campagna-frasi3 prove-voce/copione-frasi3.json`, poi `node monta.mjs vero --parlato --clip clip-vere-2026-12-05 --out <file>`.
 - Durata: pause frase per frase accorciate a 3,55 s in tutto. Piano B: mettere «Entrare è gratis.» in `via` del copione e rilanciare `parlato.py`; `monta.mjs` se ne accorge da solo (SOLO_SCRITTO), toglie l'inquadratura nonvendi e il «0 €» prende «Se non vendi, non paghi.». Provati entrambi con voce finta (32,6 s con 16 inquadrature, 31,3 s con 15).
 - Montaggio: 16 inquadrature (`monta.mjs` AGGANCI e SOTTO; `montaggio.html` SHV e VERSIONI.parlato). Il 10% compare su «il dieci»; la scritta dei clienti cambia su «E restano»; «Ti rispondiamo noi» su «Ti rispond»; la vetrina del gancio si spegne nella pausa di «Il sei gennaio...».
