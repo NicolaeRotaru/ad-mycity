@@ -56,3 +56,13 @@ Nicola ha ascoltato `lancio-A-parlato.mp4` e ha scritto: «La voce umana nuova �
 - **Cosa manca per riusarla:** `parlato.py` oggi conosce i secondi delle frasi di questa sola registrazione, misurati a mano. Per un testo nuovo deve trovare da solo le pause. È lavoro del tecnico, verde, senza spesa.
 - **Cosa serve da Nicola:** il credito delle voci è finito il 4/12. Per una voce nuova serve la ricarica che Nicola ha detto di fare più avanti.
 
+
+## I due freni sulla voce (2026-12-05 22:41)
+
+Nicola ha firmato «Fai partire i 6 freni». Due toccano la voce dei reel e stanno qui.
+
+**La durata si misura prima di spendere.** `prova-voce.sh` ora vuole il copione: `bash prova-voce.sh <cartella> <copione.json> [v4]`. Prima di guardare il credito stima quanto durerà il reel: sillabe ÷ 5,42 al secondo, più le pause, più 0,9 s di coda. Sopra 29,5 s si ferma e non genera niente. Esempio: il copione 3 di stasera fa 31,76 s, rosso; col piano B («Entrare è gratis.» in `via`) 30,50 s, ancora rosso. La sola via d'uscita è un campo `deroga_durata` nel copione, con la frase di Nicola, la data e l'ora. Il comando da solo: `node cervello/durata-copione.mjs <copione.json>`.
+
+**La rifinitura non deve togliere presenza.** `parlato.py` scrive in `battute.json` un referto `prosodia`. Se la rifinitura abbassa la banda 2-4 kHz di oltre 0,5 dB esce 1, e i file si chiamano `intera-presenza-persa.mp3` e `battute-presenza-persa.json`, così il montaggio non li prende. Sulla voce F la rifinitura di oggi dà +1,07 dB, quella vecchia −1,54 dB. Velocità e tono nel referto sono solo avvisi, da tarare sulle tre prove di voce.
+
+Le prove: `node --test cervello/test/durata-copione.test.mjs cervello/test/voce-presenza.test.mjs`.
