@@ -96,3 +96,7 @@ _debug_*
 # committa come file o come riferimento a un repo estraneo, lo stesso incidente già descritto qui
 # sopra per i worktree degli agenti.
 marketplace
+
+# Copie temporanee che Python crea da solo quando lancia un programma: non si salvano mai.
+__pycache__/
+*.pyc
