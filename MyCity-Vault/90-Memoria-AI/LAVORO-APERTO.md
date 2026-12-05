@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-05 13:30
+aggiornato: 2026-12-05 22:55
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,10 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**Prodotti con l'IA e pagamento con la carta: due chiavi e una scelta (aperto 2026-12-05 22:55).** Nicola, 22:35: «I prodotti bisogna inserirli con l'IA», poi «bisogna attivare il pagamento con la carta». L'IA: la richiesta di unione del sito è pronta, con l'interruttore acceso e il grave della categoria chiuso; manca `ANTHROPIC_API_KEY` su Vercel e la conferma che cambia la decisione del 24/11 «mai un'API di IA». La carta: l'interruttore è pronto ma fermo, perché con la carta accesa le frasi di «Guadagni» e delle domande frequenti dicono «Stripe un'ora dopo» anche per i contanti; serve la scelta di Nicola (contanti al lunedì come oggi, consigliata, oppure tutto da Stripe), poi le quattro chiavi Stripe su Vercel e un pagamento vero di prova. Le carte stanno in [[AZIONI-IN-ATTESA]]; la modifica della carta va rifatta (due file, l'interruttore e la prova `al-lancio-carta-…`) più le frasi dei contanti.
+
+**Cosa offriamo davvero ai negozi: l'analisi è fatta, sei promesse senza nessuno che le mantiene (aperto 2026-12-05 22:55).** In `consegne/strategia/2026-12-05-cosa-offriamo-ai-negozi-oggi.md`. Le sei: cura della scheda Google, resoconto mensile, assistenza WhatsApp a tempo, referente e visita del Premium, «in evidenza» in categoria e in home, analisi dei concorrenti con le fonti a pagamento spente. Aspetta da Nicola: chi le mantiene o se si tolgono, e la firma delle quantità per fascia.
 
 **Le dodici voci europee dentro MyCity: le fondamenta e quattro pagine sono nel sito, manca il tuo «ok migrazioni» (aperto 2026-12-04 21:40, aggiornato 2026-12-05 12:40).** Nicola, alle 21:20: «possiamo inserire dentro MyCity tutte e 12». Il contatore su 12 è già nel sito con la mycity#420. Alle 22:20 Nicola ha chiesto «le fondamenta in verità», e alle 23:40 anche le pagine nel pannello del negozio. Adesso è tutto nella mycity#422. Le pagine nuove sono quattro: «Le 12 voci», «I tuoi numeri», «Vendite al banco» e «Persone del negozio». Quella delle persone è solo un elenco: nessuno riceve un'email. Alle 12:20 del 5/12 Nicola ha chiesto le tre pagine nuove anche nel menu a sinistra: è la mycity#425, unita il 5/12 alle 12:35, senza migrazioni. Le tre righe del menu portano a pagine che, fino alla migrazione, dicono «non ancora attiva». Quattro giri di collaudo hanno fermato sei modi di regalare punti, per esempio «150» scritto per 150.000 euro. **Tocca a te:** scrivere «ok migrazioni» per la 999zq. La #422 è unita dal 5/12 alle 00:42, e senza la migrazione le quattro pagine dicono «non ancora attiva». I vecchi rami `claude/mycity-insert-12-elements-iftinu` non vanno uniti. Tre scelte restano tue. La prima: se le note dei negozi su un cliente escono anche al cliente che chiede i suoi dati. La seconda: accendere la scheda dalla foto, che oggi è spenta. La terza: clienti e analisi oggi contano se la pagina c'è, non se si usa. Non verificato: un browser vero, il database vero, la definizione di Eurostat (sito bloccato da qui). Piano: `consegne/strategia/2026-12-04-dodici-voci-europee.md`.
 
