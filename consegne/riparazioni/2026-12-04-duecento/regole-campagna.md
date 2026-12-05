@@ -1,15 +1,19 @@
 ## In parole semplici
-Questo foglio dice ai riparatori dell'onda 2 le regole che valgono sopra il loro manuale.
-Per esempio: chi ha gravi può spendere al massimo 25 $, e a 17,5 $ chiude e consegna.
+Questo foglio dà ai riparatori dell'onda 2, da R13 a R21, le regole che valgono sopra il loro manuale.
+La più importante è il limite di spesa: 25 $ a testa per chi ha difetti gravi, 20 $ per chi ha solo minori.
+Arrivato al 70% del suo limite, per esempio 17,5 $ su 25, il riparatore chiude il lotto in corso e consegna.
+Le altre regole servono a non creare danni né lavoro nuovo.
+Niente migrazioni del database, mai gli strumenti del sito vero, al massimo 6 subagenti a testa (8 con i gravi).
 
 ## Cosa cambia per te
-Niente: lo leggono i riparatori R13-R21.
+Niente di nuovo da fare: lo leggono i riparatori.
+Per Nicola vuol dire che i nove riparatori insieme non possono superare 195 $ (3 a 25 $ e 6 a 20 $) sui 450 $ di tetto dell'onda.
 
 ## Cosa devi fare
 Niente.
 
 ## Cosa non ho verificato
-Che ogni riparatore lo rispetti: lo controllano la regia e i collaudatori.
+Che ogni riparatore rispetti queste regole: lo controllano la regia e i collaudatori, dal ramo e dal referto.
 
 ## Dettagli tecnici
 

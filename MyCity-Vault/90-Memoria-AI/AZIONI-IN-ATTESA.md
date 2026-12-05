@@ -2288,6 +2288,16 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
+## Rispondi alle domande che fanno entrare altri difetti del sito nella riparazione (aggiunta 2026-12-05 08:40)
+- **Reparto:** @tech, con la regia della riparazione del sito.
+- **Colore:** 🟡. Sono scelte sul sito, senza soldi: ogni risposta fa entrare una voce in un'onda di riparazione.
+- **Il perché:** nell'onda 1 della riparazione del 4/12, 32 voci non le poteva chiudere un riparatore da solo. 26 aspettano una tua scelta e 6 non sono codice. Per esempio, per il bloccante «ogni unione su main va online senza aspettare la CI» bisogna spegnere il rilascio automatico, e la scelta è tua.
+- **Contenuto:** le domande, raggruppate e accorciate, sono in consegne/riparazioni/2026-12-04-duecento/per-nicola.md. Te le porta l'AD quando vuoi: l'onda 2 non le aspetta. Le risposte vanno in un file per `perimetro --risposte`.
+- **Cosa cambia:** le voci a cui rispondi entrano nella prossima onda di riparazione invece di restare aperte, e il numero dei difetti del sito scende ancora.
+- **Se va bene:** rispondi alle domande in chat con l'AD, anche solo a quelle che ti interessano.
+
+---
+
 ## Scegli cosa fare del controllo dei tagli nei reel, poi mettilo nel pacchetto (aggiunta 2026-12-04 18:30, accorpata 23:10)
 - **Reparto:** @ai-video, con @qa.
 - **Colore:** 🟡. Cambia uno strumento della macchina, senza soldi.
