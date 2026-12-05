@@ -25,7 +25,8 @@
 // controllo prima del commit è una modifica alla macchina: aspetta la firma di Nicola (collaudo del 5/12, D4).
 // LIMITI DICHIARATI: legge solo il campo `data` del frontmatter (non `aggiornato:` né le ore nel testo); ignora un
 // fuso scritto nella data (`T19:00Z`); nella notte del cambio d'ora d'autunno un file scritto nella prima 02:30
-// può risultare un'ora avanti finché qualcuno non lo tocca.
+// può risultare un'ora avanti finché qualcuno non lo tocca. Un frontmatter senza la riga di chiusura `---` non si
+// legge; un'ora impossibile (`24:00`, mese 13) conta fra quelle con l'ora ma non dà rosso.
 //
 // Uso:
 //   node cervello/ora-non-futura.mjs                  -> i file .md seguiti da git e quelli nuovi
@@ -40,6 +41,7 @@ import { fileURLToPath } from "node:url";
 import { msDaTimbro, timbroOra } from "./ora-piacenza.mjs";
 
 export const TOLLERANZA_MIN = 3;
+const NON_C_E = "non c'è nella copia di lavoro";
 const DATA = /^data\s*:\s*["']?(\d{4}-\d{2}-\d{2})[ T](\d{1,2}):(\d{2})/im;
 const LETTI = 20000; // caratteri letti dalla testa del file: un frontmatter lungo non deve nascondere la data
 
@@ -89,7 +91,7 @@ export function controlla(percorsi = [], { radice = process.cwd(), adessoMs = Da
   let letti = 0, conOra = 0;
   for (const f of fileMd(percorsi, radice)) {
     // un file seguito da git ma tolto dalla copia di lavoro non è un errore; uno che non si legge sì, e si dice (D1)
-    if (!existsSync(f)) { saltati.push({ file: f, perche: "non c'è nella copia di lavoro" }); continue; }
+    if (!existsSync(f)) { saltati.push({ file: f, perche: NON_C_E }); continue; }
     let testo;
     try { testo = readFileSync(f, "utf8").slice(0, LETTI); } catch (e) { saltati.push({ file: f, perche: e.code || e.message }); continue; }
     letti++;
@@ -109,6 +111,11 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const adesso = timbroOra();
   const conto = `${esito.conOra} con l'ora su ${esito.letti} file .md letti`;
   for (const s of esito.saltati) console.log(`   ⚪ saltato ${s.file.replace(radice + "/", "")}: ${s.perche}`);
+  // un file che c'è ma non si legge può nascondere proprio un'ora sbagliata: non è un verde (secondo collaudo del 5/12)
+  if (esito.saltati.some((s) => s.perche !== NON_C_E)) {
+    console.log(`⚪ ora-non-futura: alcuni file ci sono ma non si leggono (${conto}): non posso dire che è tutto a posto.`);
+    process.exit(2);
+  }
   if (!esito.conOra) {
     console.log(`⚪ ora-non-futura: nessun file con un'ora da controllare (${conto}): non ho misurato niente, non è un verde.`);
     process.exit(2);

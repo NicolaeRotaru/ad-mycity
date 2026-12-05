@@ -105,6 +105,17 @@ test("zero file con un'ora da controllare non è un verde: esce 2", () => {
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+test("una data dopo 3100 caratteri di frontmatter viene ancora letta", () => {
+  // Secondo collaudo del 5/12: con la lettura ridotta a 3000 caratteri questa data sparirebbe.
+  const lungo = "---\nnota: " + "x".repeat(3100) + "\ndata: 2099-01-01 10:00\n---\n";
+  assert.equal(dataDichiarata(lungo), "2099-01-01 10:00");
+  const dir = mkdtempSync(join(tmpdir(), "ora-futura-lungo-"));
+  try {
+    writeFileSync(join(dir, "lungo.md"), lungo);
+    assert.equal(controlla([dir], { adessoMs: Date.now() }).sbagliati.length, 1, "letto dal file, non solo dal testo");
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test("legge anche BOM, «Data :» maiuscolo con lo spazio e l'ora a una cifra", () => {
   assert.equal(dataDichiarata("\uFEFF" + doc("2026-12-05 19:36")), "2026-12-05 19:36");
   assert.equal(dataDichiarata("---\nData : 2026-12-05 9:50\n---\n"), "2026-12-05 09:50");
