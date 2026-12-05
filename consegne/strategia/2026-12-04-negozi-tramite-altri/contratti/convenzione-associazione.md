@@ -20,8 +20,8 @@ L'associazione non riceve soldi e noi non riceviamo i nomi dei soci. Nessuno dei
 ## Cosa cambia per te
 
 - L'associazione scrive ai soci con i suoi canali: la sua newsletter, il suo sito, i suoi incontri. Il socio interessato si iscrive da solo, con un codice dell'associazione.
-- Un esempio con numeri veri. Un bar socio prende il Base a gennaio e non paga niente. Un bar qualunque pagherebbe 50 €, cioè il primo mese a metà prezzo. Da febbraio paga 100 € al mese.
-- Quindi ogni socio che prende il Base ci costa 50 € in più di un negozio normale. Sul Premium il mese gratis costa 150 € in più. Nel primo anno quel bar socio porta a MyCity 1.100 €.
+- Un esempio con numeri veri, sul listino del 05/12/2026. La versione gratis è per tutti, e il primo mese dell'abbonamento da 100 € è gratis per tutti. Un bar socio che prende l'abbonamento a gennaio non paga niente, come un bar qualunque; da febbraio paga 100 € al mese.
+- Quindi il mese gratis non è più un vantaggio dei soci: ce l'hanno tutti. Nel primo anno un bar abbonato porta a MyCity 1.100 € (11 mesi a 100 €).
 - Ogni tre mesi mandiamo all'associazione un resoconto con numeri totali. Dice quanti soci sono entrati e quanto hanno venduto, mai i dati di un singolo negozio.
 - Se i soci entrati sono meno di 5, il resoconto dà solo il numero, senza le vendite. Altrimenti si potrebbe risalire alle vendite di un negozio preciso.
 - L'associazione non prende soldi e così resta neutrale davanti ai soci. Ho lasciato una clausola di riserva fra parentesi quadre, se un giorno vorrai darle una quota.
@@ -30,8 +30,7 @@ L'associazione non riceve soldi e noi non riceviamo i nomi dei soci. Nessuno dei
 
 ## Cosa devi fare
 
-- Conferma il primo mese gratis per i soci. È una scelta di prezzo, quindi spetta a te.
-- Decidi se il mese gratis si somma ad altre promozioni. La mia proposta è no: prende solo il posto del primo mese a metà prezzo.
+- Il primo mese gratis adesso vale per tutti (listino del 05/12/2026). Decidi se ai soci serve un vantaggio diverso, o se basta il codice dell'associazione. È una scelta di prezzo, quindi spetta a te. La mia proposta: nessuno sconto in più, basta il codice.
 - Dimmi se vuoi una quota per l'associazione. La mia raccomandazione è nessuna quota, almeno per il primo anno.
 - Fai rileggere la bozza a un avvocato abilitato prima di mandarla all'associazione.
 

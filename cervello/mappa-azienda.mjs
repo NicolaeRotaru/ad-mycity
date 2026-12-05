@@ -321,7 +321,7 @@ function pagina({ n8n, negozi, codice, peso }) {
   L.push('| --- | --- | --- |');
   L.push('| **MyCity** | il marketplace dei negozi di Piacenza: catalogo, ordini, consegna | registro-fatti, `strategia.cliente-core` |');
   L.push("| **SDG Agenzia** | l'agenzia di Nicola: web, marketing, foto e video. Vende gli abbonamenti Base, Business e Premium | registro-fatti, `sdg.abbonamenti` |");
-  L.push("| **scattiDG** | azienda partner: solo foto e video | registro-fatti, `agenzia.nome` |");
+  L.push("| **SDG** (fino al 05/12/2026 «scattiDG») | partner: realizza i servizi, foto e video compresi | registro-fatti, `agenzia.nome` |");
   L.push("| **L'organizzazione dell'AD** | l'AD, i 131 senior, la memoria e n8n come mani: fa girare MyCity e SDG. Il nome nuovo è da scegliere | DECISIONI 24/11 21:23 |");
   L.push('', "Com'è fatta dentro la macchina dell'AD (le sue 9 parti): `MAPPA-MACCHINA.md`.", '');
 
@@ -370,7 +370,7 @@ function pagina({ n8n, negozi, codice, peso }) {
   L.push("| Chi | Cosa fa | Cosa gli prepara l'AD |");
   L.push('| --- | --- | --- |');
   L.push('| Nicola | il titolare: dà la rotta e firma soldi, rilasci e messaggi a persone vere. Al lancio consegna lui, in bici, fino a 10 km | le decisioni pronte da firmare, nel Pannello |');
-  L.push('| Fotografo e videomaker | scattiDG, partner per foto e video | elenco degli scatti, appuntamento col negozio, materiale da montare |');
+  L.push('| Fotografo e videomaker | SDG, il partner che va sul posto per foto e video | elenco degli scatti, appuntamento col negozio, materiale da montare |');
   L.push('| Fattorino | al lancio è Nicola (registro-fatti, `consegna.promessa`) | il giro delle consegne |');
   L.push('| Commercialista | conferma IVA, bilancio e adempimenti | i documenti del mese in ordine. Il nome non è in memoria |');
   L.push('');
@@ -378,7 +378,7 @@ function pagina({ n8n, negozi, codice, peso }) {
   L.push('## I soldi', '');
   L.push("- Al lancio i clienti pagano solo in contanti, alla consegna. Fonte: `pagamenti.al-lancio`.");
   L.push("- Stripe non è collegato ai sensori dell'AD.");
-  L.push("- L'agenzia vende tre abbonamenti al mese: Base a 100 euro, Business a 200 euro e Premium a 300 euro, per tutte le attività locali che hanno bisogno di digitalizzarsi. Fonte: `sdg.abbonamenti`.");
+  L.push("- I servizi hanno due livelli: la versione gratis, con un limite al mese, e un abbonamento solo da 100 euro al mese, tutto illimitato, col primo mese gratis. Valgono per tutte le attività locali che hanno bisogno di digitalizzarsi. Fonte: `pricing.abbonamento`, `sdg.abbonamenti`.");
   L.push("- Il marketplace prende il 10% sugli ordini che porta lui. Fonte: `pricing.commissione`.");
   L.push("- Per l'IA non si paga nessuna API: quel lavoro lo fa l'AD col piano Max. Fonte: `ad.uso-e-crediti`.", '');
 

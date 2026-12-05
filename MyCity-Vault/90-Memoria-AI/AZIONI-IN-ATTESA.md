@@ -31,6 +31,24 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #327 — Abbassa a 100 euro il canone di Caffè di Piacenza dal mese prossimo · ⏳ accodata 2026-12-05 23:30 · @contabilita
+
+**In parole semplici.** Stasera hai deciso il listino nuovo: un abbonamento solo, da 100 euro al mese. Caffè di Piacenza oggi paga il Business a 200 euro al mese, in contanti, dal 27 novembre. Hai detto che passa a 100 euro dal prossimo mese. Nel database il suo canone dice ancora 200 euro.
+Esempio: il mese di novembre-dicembre, già incassato a 200 euro, resta com'è. Il canone successivo, quello che parte il 27 dicembre, è di 100 euro.
+
+**Cosa cambia per te.** Il titolare paga la metà e riceve tutto senza limiti. Glielo dici tu di persona, come per ogni cosa che riguarda i soldi.
+
+**Cosa devi fare tu.** Dire «ok 327». Poi dirlo al titolare del Caffè di Piacenza alla prossima visita.
+
+**Cosa non ho verificato.** Se in Admin c'è già un comando che cambia il canone senza toccare il database a mano. Non ho guardato quando cade davvero il prossimo pagamento in contanti: nel database il rinnovo è vuoto.
+
+Cosa cambia: Caffè di Piacenza passa da 200 a 100 euro al mese dal canone che parte il 27 dicembre.
+Se va bene: il canone in Admin dice 100 euro e il prossimo incasso in contanti è di 100 euro.
+
+Dettagli: tabella `abbonamenti_servizi`, riga di Caffè di Piacenza (fascia `business`, `canone_centesimi` 20000, origine contanti, creata il 2026-11-27). Il valore nuovo è 10000. Va fatto con la stessa migrazione o lo stesso comando dell'admin che porta il sito al listino del 05/12 (brief `consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md`). Mai una scrittura a mano sul database dalla macchina. Fatto `pricing.abbonamento`.
+
+---
+
 ### 🟡 #326 — Decidi se rendere riservata una voce del registro del sito che si è rivelata una falla · ⏳ accodata 2026-12-04 22:05 · @ad
 
 **In parole semplici.** Il controllo finale della ricerca sul codice nuovo del sito ha trovato una voce del registro del sito scritta in chiaro da tempo. Adesso si sa che è una falla. Le falle si scrivono solo in forma riservata, senza dettagli: questa no, perché quando è nata non lo si sapeva.
@@ -197,7 +215,7 @@ Esempio: la torrefazione porta un bar che prende il Base. Il bar paga 50 € il 
 Cosa cambia: ogni portatore sa cosa riceve prima di cominciare. MyCity paga un'azienda solo dopo aver incassato due mesi dal negozio che ha portato.
 Se va bene: scrivo il registro dei fatti, le bozze del contratto di segnalazione e della convenzione con le associazioni per l'avvocato, e le righe dell'offerta nei messaggi della carta #316.
 
-Dettagli: sezioni 7 e 8 di `consegne/strategia/2026-12-04-negozi-tramite-altri/STRATEGIA.md`. Il parere è in `D-verifica-legale.md`, leve da 3a a 3d. Le norme sono gli art. 1742 e 1751 del codice civile, Enasarco, il codice dei commercialisti dal 1/4/2024 e la ritenuta dell'art. 25-bis del DPR 600/73. Oggi il primo mese è a metà prezzo per tutti (`sdg.abbonamenti`).
+Dettagli: sezioni 7 e 8 di `consegne/strategia/2026-12-04-negozi-tramite-altri/STRATEGIA.md`. Il parere è in `D-verifica-legale.md`, leve da 3a a 3d. Le norme sono gli art. 1742 e 1751 del codice civile, Enasarco, il codice dei commercialisti dal 1/4/2024 e la ritenuta dell'art. 25-bis del DPR 600/73. Dal 05/12/2026 il primo mese dell'abbonamento è gratis per tutti (`pricing.abbonamento`).
 
 ---
 
@@ -507,7 +525,7 @@ Dettagli: il documento è `consegne/social/campagne/2027-01-piacenza-accesa/CAMP
 
 ### 🔴 #288 — Guarda la prima settimana dei social e dimmi cosa può uscire · ⏳ accodata 2026-12-02 20:10 · @content-social
 
-**Aggiornamento 2026-12-03 00:25:** tre pezzi di SDG del 5 dicembre erano montati coi prezzi vecchi (300, 600 e 900 euro). Sono il carosello «Quanto costa…» e due storie, il quiz e «Il primo mese a metà». Il calendario adesso dice i prezzi nuovi: 100, 200 e 300 euro, e il primo mese 50, 100 e 150. I file già montati invece vanno rifatti prima di uscire. I due pezzi del 15 dicembre non sono ancora montati: nasceranno già coi prezzi nuovi.
+**Aggiornamento 2026-12-03 00:25:** tre pezzi di SDG del 5 dicembre erano montati coi prezzi vecchi (300, 600 e 900 euro). Sono il carosello «Quanto costa…» e due storie, il quiz e la storia sullo sconto del primo mese. Il 3/12 il calendario era passato a 100, 200 e 300 euro. **Dal 05/12/2026 il listino è cambiato ancora:** versione gratis con un limite al mese e un abbonamento solo da 100 euro, primo mese gratis (`pricing.abbonamento`). I testi del calendario si riscrivono, e i file già montati coi prezzi vanno rifatti prima di uscire. I due pezzi del 15 dicembre non sono ancora montati: nasceranno già coi prezzi nuovi.
 
 **In parole semplici.** La prima settimana dei social di MyCity e di SDG è montata: dal 3 al 9 dicembre, un contenuto nel feed e tre storie al giorno per ogni marchio. Sono 56 pezzi: 14 nel feed e 42 storie. Ogni pezzo ha il suo file con la didascalia per Instagram e Facebook, il testo per TikTok e gli hashtag.
 Esempio: giovedì 3 dicembre alle 18:30 MyCity apre col reel «Una città resta accesa a turno».
@@ -733,7 +751,7 @@ Se va bene: produco i primi sette contenuti coi colori del sito SDG e li metto n
 
 **Stato:** ⏳ in attesa di Nicola
 
-**In parole semplici.** Il sito SDG rifatto per il Premium è pronto: parla alle attività locali di Piacenza, ha i tre abbonamenti a 100, 200 e 300 euro (prezzi del 2/12, nella SDG#3), e non c'è niente di inventato. Ma email e WhatsApp sono vuoti, quindi il modulo dei contatti resta spento.
+**In parole semplici.** Il sito SDG rifatto per il Premium è pronto: parla alle attività locali di Piacenza, ha ancora i tre abbonamenti del 2/12 (nella SDG#3): col listino del 05/12/2026, versione gratis e un abbonamento solo da 100 euro, la pagina dei prezzi va rifatta prima di unire. Non c'è niente di inventato. Ma email e WhatsApp sono vuoti, quindi il modulo dei contatti resta spento.
 
 **Cosa cambia per te.** Con i contatti veri, chi apre il sito può chiedere la diagnosi gratuita e scriverti su WhatsApp.
 

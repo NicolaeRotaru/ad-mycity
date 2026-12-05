@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-05 12:25
+aggiornato: 2026-12-05 23:30
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-05 23:00 | AD (`session_01R8112MMmowu1HtovTXJCYT`) | **Listino nuovo dei servizi.** «Tutti i servizi che offriamo sono gratuiti, però con un limite di utilizzo»: una storia al giorno, 15 contenuti al mese, **30 foto e 10 video al mese** («SDG va a fare 30 foto e 10 video», con l'AI accanto), il sito fatto bene, analisi di mercato e di business. **«L'abbonamento sarà solo uno e sarà di 100 euro al mese»**, tutto illimitato; **«1 mese è gratis»**. Caffè di Piacenza passa a **100 euro dal prossimo mese**. **scattiDG ora si chiama SDG.** Registro dei fatti aggiornato (`pricing.abbonamento`, `sdg.abbonamenti`, `agenzia.nome` e altri 19). Il sito e i flussi aspettano il via: brief `consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md` |
 | 2026-12-05 13:25 | AD (`session_015BmpnWREw2a8k2ZGDnLCY7`) | **«Apri le pr e fai il merge»**: le due proposte di memoria della riparazione del sito del 4/12. Unita la ad-mycity#1216 alle 13:28, col registro e il quaderno della regia. La ad-mycity#1215 si unisce appena la CI è verde |
 | 2026-12-05 12:45 | AD (`session_015BmpnWREw2a8k2ZGDnLCY7`) | **«Fai il merge dei difetti che hai già risolto»**: unita mycity#424, l'onda 2 dei difetti del sito del 4/12. 8 voci chiuse nel registro |
 | 2026-12-05 12:20 | AD (`session_01R8112NhZCpJ5DMoVT9B2g5`) | **«Aggiungi le voci anche dentro il menu a sinistra»**, mandato dal telefono col menu aperto. Alla domanda ha scelto **le tre pagine nuove**: «I tuoi numeri», «Vendite al banco» e «Persone del negozio» stanno nel menu subito sotto «Le 12 voci». Non le dodici voci una per una. È la mycity#425, ramo `claude/menu-dodici-voci-1796453552`, da unire; non ci sono migrazioni. |
