@@ -17,10 +17,10 @@ Sei la regia settima. Riparti da questo foglio e dalle ultime righe del diario d
 Non devi scrivere a nessuna figlia: sono tutte ferme, e K05 e K06 sono archiviati.
 
 ## Cosa devi fare
-Segui «I passi» in fondo. La prima cosa: leggere l'esito del verify sull'albero unito, che la regia sesta scrive nel diario appena finisce.
+Segui «I passi» in fondo. Il verify sull'albero unito è già verde: la prima cosa è controllare che l'albero unito dall'AD sul sito sia dc88cefd, poi aprire C02.
 
 ## Cosa non ho verificato
-- Il verify sull'albero unito: alle 10:06 era ancora in corso. Se nel diario non c'è l'esito, va rilanciato.
+- Il verify sull'albero unito è **verde** (aggiunto alle 10:16, riga del diario): 2885 file di prova passati, 0 errori di lint. Le prove SQL non le ho lanciate, perché l'onda non ha migrazioni.
 - Il controllore C02: non è partito, perché il ramo unito non è ancora sul sito.
 - La spesa delle regie quarta e quinta: get_session non la mostra.
 
@@ -56,7 +56,7 @@ Punte dei rami: m13 bff600d1 · m14 5823eab6 · m15 a6c6a5e3 · m16 c86e87ec · 
 Riparatori 153,01 $: R13 17,45 · R14 23,67 · R15 21,81 · R16 26,74 · R17 11,41 · R18 15,83 · R19 9,66 · R20 13,35 · R21 13,09. Collaudatori 27,22 $: K05 14,08 · K06 13,14. Regia sesta 6,57 $. **Totale 186,80 $**, regie quarta e quinta escluse. Con 8 chiuse fa **23,35 $ a chiusa**.
 
 ### I passi
-1. **Il verify:** l'esito è nel diario. Se manca, rilancialo sull'albero dc88cef (`npm ci`, poi `npm run verify`, nella copia del sito). Se una voce fa diventare rosso il verify, esce col suo revert e l'albero atteso cambia: dillo all'AD.
+1. **Il verify:** fatto, verde sull'albero dc88cef (10:16). Non serve rilanciarlo, se l'albero unito dall'AD esce uguale.
 2. **La ricetta all'AD**, che unisce e spinge sul sito. Controlla che l'albero esca uguale.
 3. **C02** (sessione nuova su ad-mycity, limite 20 $, xhigh senza ultracode, ramo `claude/epic-cori-yoitk2-duecento-c02`), sul ramo unito, base ffc6eae5. Poi il referto in controlli/C02.json, `applica` a vuoto, la `nota_regia` su R16-004 rimessa.
 4. **La fermata all'AD**: chiusi, parziali, nati, spesa, $ a chiusa (sopra i 12 $ decide Nicola), più la riga a parte su R16-004. Poi la riga in `cervello/riparazione/misure.json`.
