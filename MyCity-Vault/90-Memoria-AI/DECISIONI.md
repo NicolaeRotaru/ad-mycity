@@ -2738,3 +2738,19 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Giudizi del quarto giro (16:10):** creativo 4,1 su 5, «può andare a Nicola» dopo il ritocco dei tempi della scheda (fatto). Tecnico: tutto ok tranne le lamelle in controluce, corrette nel quinto giro e in ricontrollo.
 - **Lezione:** su una clip vera non si spegne una luce per volta con una maschera, perché la maschera lascia il segno. Si abbassa la luce di tutta la zona con una curva che schiaccia i punti forti.
 - **Resta da Nicola:** clip nuova della consegna (circa 0,70 $), parole della riga di onestà, licenza voce e musica, ed eventualmente «Con MyCity.».
+
+## 2026-12-05 17:02 — Frasi del video del lancio: riunione di quattro esperti e copione nuovo da firmare (🟢 il copione, 🔴 il nome di Nicola in pubblicità)
+- **Perché:** Nicola, 16:40, ha chiesto di lavorare sulle frasi del reel ragionando come esperti di marketing e vendita, per migliorarne al massimo l'impatto.
+- **Cosa ho fatto:**
+  - un foglio comune con i fatti veri del registro;
+  - quattro esperti in parallelo: psicologo del negoziante, obiezioni, regista, pubblicità;
+  - una sintesi in due copioni;
+  - il giudizio del direttore creativo: oggi 2 su 5, copione A 4 su 5, copione B 3 su 5.
+- **Il difetto più grave trovato:** «paghi il dieci per cento solo su quello che vendi con noi» fa capire «solo sui clienti nuovi». Invece il 10% vale su tutti gli ordini MyCity, anche dei clienti già del negozio. Il titolare lo scopre in chat e si sente ingannato.
+- **Copione nuovo:** 12 frasi, 79 parole. Tra i cambi: «Se non vendi, non paghi», poi «Se vendi, il dieci per cento su ogni ordine MyCity. Anche dei clienti di sempre», e la chiusura «Scrivici in privato la parola ENTRO: ti risponde Nicola».
+- **Dov'è:** `consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/FRASI-NUOVE.md`.
+- **Tocca a Nicola:**
+  - sì al copione;
+  - «ti risponde Nicola» solo se risponde lui di persona a ogni ENTRO;
+  - dire «anche dei clienti di sempre».
+- **Lezione del direttore creativo:** una frase vera nel reel diventa falsa se la chat dopo non la mantiene. Il primo messaggio di risposta non deve proporre abbonamenti.
