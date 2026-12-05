@@ -1,0 +1,8 @@
+{
+ "origine": "frasi2.mp3 (ElevenLabs v3, voce A, copione firmato da Nicola il 5/12/2026 verso le 17:15, letto in una tirata sola)",
+ "frasi": ["Hai un negozio a Piacenza?", "Allora lo sai...", "il sei gennaio queste luci si spengono.", "E a gennaio la gente esce meno.", "Ma tu la serranda la alzi lo stesso.", "Ecco:", "con MyCity ti ordinano anche a negozio chiuso.", "Pagina e consegne le facciamo noi.", "Entrare non costa niente.", "Se non vendi, non paghi.", "Se vendi, il dieci per cento su ogni ordine MyCity.", "Anche dei clienti di sempre.", "E restano tuoi: vedi chi ti compra.", "La tua vetrina resta accesa.", "Scrivici in privato la parola ENTRO: ti risponde Nicola."],
+ "via": ["Allora lo sai...", "E a gennaio la gente esce meno.", "Ecco:"],
+ "pausa": {"Hai un negozio a Piacenza?": 0.36, "Se non vendi, non paghi.": 0.24, "Anche dei clienti di sempre.": 0.22},
+ "pausa_base": 0.28,
+ "punti": {"queste": "il sei gennaio queste luci si spengono.", "si spengono": "il sei gennaio queste luci si spengono.", "la alzi": "Ma tu la serranda la alzi lo stesso.", "ti ordinano": "con MyCity ti ordinano anche a negozio chiuso.", "anche": "con MyCity ti ordinano anche a negozio chiuso.", "ti risponde": "Scrivici in privato la parola ENTRO: ti risponde Nicola."}
+}

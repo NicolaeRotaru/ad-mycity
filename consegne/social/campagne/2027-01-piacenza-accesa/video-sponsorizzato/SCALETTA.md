@@ -51,19 +51,21 @@ Secondo il regista è il formato più forte per un negoziante. Il motivo: chi ve
 
 **Cosa dici, con parole tue:**
 - «Hai un negozio a Piacenza? Il 6 gennaio le luci si spengono, e la gente esce meno.»
-- «Su MyCity entri gratis. Paghi il dieci per cento solo su quello che vendi con noi.»
+- «Su MyCity entri gratis. Se non vendi, non paghi. Se vendi, il dieci per cento su ogni ordine MyCity, anche dei clienti di sempre.»
 - «La pagina te la prepariamo noi. Le consegne, al lancio, le faccio io. I clienti restano tuoi.»
 - «Se ti interessa, scrivimi ENTRO in privato.»
 
 Se non vuoi dire «le faccio io», diventa «le facciamo noi». Mettere la tua faccia in una pubblicità è una tua firma: la versione B parte solo se dici sì.
 
 ## Il testo dell'inserzione
-**Testo principale:**
-> Hai un negozio a Piacenza? Il 6 gennaio le luci di Natale si spengono e la gente esce meno.
-> Su MyCity entrare non costa niente: paghi il 10% solo su quello che vendi con noi. La tua pagina su MyCity e le consegne le facciamo noi, e i clienti restano tuoi.
-> Scrivi ENTRO in privato e ti racconto come funziona.
+Allineato al copione nuovo il 2026-12-05 17:40 (Nicola ha firmato le frasi nuove verso le 17:15, vedi `FRASI-NUOVE.md`). Il testo di prima diceva «paghi il 10% solo su quello che vendi con noi»: si capiva «solo sui clienti nuovi», ed è falso.
 
-**Titolo:** La tua vetrina può restare accesa.
+**Testo principale:**
+> Hai un negozio a Piacenza? Il 6 gennaio le luci di Natale si spengono, ma la tua serranda si alza lo stesso.
+> Su MyCity entrare non costa niente: se non vendi, non paghi. Se vendi, il 10% su ogni ordine MyCity, anche dei clienti di sempre. Pagina e consegne le facciamo noi, e i clienti restano tuoi.
+> Scrivi la parola ENTRO: ti risponde Nicola.
+
+**Titolo:** La tua vetrina resta accesa.
 
 **Sotto il titolo:** Piacenza, per chi ha un negozio.
 
