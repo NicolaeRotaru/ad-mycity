@@ -42,3 +42,8 @@ Segui i cinque passi scritti in fondo, sotto «I passi». Il primo è clonare il
 - Piani: tutti e 9 approvati alle 08:30 (le correzioni nel diario di REGIA.md). Ogni riparatore consegna con le ultime righe di guardia-ramo e valida-referto, la punta e la testa.
 
 ## Esito delle prove su main (lo scrive l'AD)
+Dall'AD, alle 08:30 circa, sulla sua copia di main del sito @ ffc6eae5eeae95232e30f5e23c1cb98a84bb696a: **tutte verdi**.
+- `npm run verify`: uscita 0. Tipi verdi; lint 0 errori e 57 avvisi; vitest 2864 file passati e 1 saltato (17597 test passati, 2 saltati).
+- `tests/sql/harness/apply.sh` come postgres: 299 migrazioni applicate, 0 fallite.
+- `tests/sql/harness/run.sh` come postgres: uscita 0, «tutti i controlli verdi».
+- Il rosso noto dell'onda 1 (`onda3-r10-salva-prodotto-colonne-nuove`, che cade solo come root) non è stato riprovato come root.
