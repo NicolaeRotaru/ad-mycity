@@ -20,10 +20,18 @@
 //
 // 🟢 Sola lettura.
 //
+// QUANDO SI LANCIA. Oggi a mano, prima di salvare il lavoro: `node cervello/ora-non-futura.mjs`. Serve nella copia
+// dove il file è stato scritto, prima di un pull o di un checkout (che spostano l'ultima modifica). Collegarlo al
+// controllo prima del commit è una modifica alla macchina: aspetta la firma di Nicola (collaudo del 5/12, D4).
+// LIMITI DICHIARATI: legge solo il campo `data` del frontmatter (non `aggiornato:` né le ore nel testo); ignora un
+// fuso scritto nella data (`T19:00Z`); nella notte del cambio d'ora d'autunno un file scritto nella prima 02:30
+// può risultare un'ora avanti finché qualcuno non lo tocca.
+//
 // Uso:
 //   node cervello/ora-non-futura.mjs                  -> i file .md seguiti da git e quelli nuovi
 //   node cervello/ora-non-futura.mjs <file|cartella>…  -> solo quelli
 // Exit: 0 = nessuna ora nel futuro · 1 = almeno un file dichiara un'ora futura · 2 = non ho potuto misurare
+//       (anche: nessun file con un'ora da controllare, perché zero file letti non è un verde)
 
 import { readFileSync, statSync, readdirSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -32,16 +40,17 @@ import { fileURLToPath } from "node:url";
 import { msDaTimbro, timbroOra } from "./ora-piacenza.mjs";
 
 export const TOLLERANZA_MIN = 3;
-const DATA = /^data:\s*["']?(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})/m;
+const DATA = /^data\s*:\s*["']?(\d{4}-\d{2}-\d{2})[ T](\d{1,2}):(\d{2})/im;
+const LETTI = 20000; // caratteri letti dalla testa del file: un frontmatter lungo non deve nascondere la data
 
 /** Il timbro «AAAA-MM-GG HH:MM» dichiarato nel frontmatter, o null se il file non ne dichiara uno con l'ora. */
 export function dataDichiarata(testo) {
-  const s = String(testo ?? "");
+  const s = String(testo ?? "").replace(/^\uFEFF/, "");
   if (!s.startsWith("---")) return null;
   const fine = s.indexOf("\n---", 3);
   const fronte = fine < 0 ? "" : s.slice(0, fine);
   const m = DATA.exec(fronte);
-  return m ? `${m[1]} ${m[2]}` : null;
+  return m ? `${m[1]} ${m[2].padStart(2, "0")}:${m[3]}` : null;
 }
 
 /**
@@ -61,8 +70,9 @@ export function oraNelFuturo({ testo, mtimeMs, adessoMs }) {
 
 function fileMd(percorsi, radice) {
   if (!percorsi.length) {
-    const out = execFileSync("git", ["-C", radice, "ls-files", "-co", "--exclude-standard", "*.md"], { encoding: "utf8", maxBuffer: 1 << 26 });
-    return out.split("\n").filter(Boolean).map((f) => join(radice, f));
+    // -z: senza, git mette fra virgolette i nomi con lettere accentate e il file verrebbe saltato in silenzio (D1)
+    const out = execFileSync("git", ["-C", radice, "ls-files", "-z", "-co", "--exclude-standard", "--", "*.md"], { encoding: "utf8", maxBuffer: 1 << 26 });
+    return out.split("\0").filter(Boolean).map((f) => join(radice, f));
   }
   const tutti = [];
   const giu = (p) => {
@@ -75,17 +85,20 @@ function fileMd(percorsi, radice) {
 }
 
 export function controlla(percorsi = [], { radice = process.cwd(), adessoMs = Date.now() } = {}) {
-  const sbagliati = [];
-  let misurati = 0;
+  const sbagliati = [], saltati = [];
+  let letti = 0, conOra = 0;
   for (const f of fileMd(percorsi, radice)) {
-    if (!existsSync(f)) continue;
+    // un file seguito da git ma tolto dalla copia di lavoro non è un errore; uno che non si legge sì, e si dice (D1)
+    if (!existsSync(f)) { saltati.push({ file: f, perche: "non c'è nella copia di lavoro" }); continue; }
     let testo;
-    try { testo = readFileSync(f, "utf8").slice(0, 3000); } catch { continue; }
-    misurati++;
+    try { testo = readFileSync(f, "utf8").slice(0, LETTI); } catch (e) { saltati.push({ file: f, perche: e.code || e.message }); continue; }
+    letti++;
+    if (!dataDichiarata(testo)) continue;
+    conOra++;
     const r = oraNelFuturo({ testo, mtimeMs: statSync(f).mtimeMs, adessoMs });
     if (r) sbagliati.push({ file: f, ...r });
   }
-  return { misurati, sbagliati };
+  return { letti, conOra, misurati: conOra, sbagliati, saltati };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -94,11 +107,17 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   try { esito = controlla(process.argv.slice(2), { radice }); }
   catch (e) { console.error(`⚪ non ho potuto misurare: ${e.message}`); process.exit(2); }
   const adesso = timbroOra();
+  const conto = `${esito.conOra} con l'ora su ${esito.letti} file .md letti`;
+  for (const s of esito.saltati) console.log(`   ⚪ saltato ${s.file.replace(radice + "/", "")}: ${s.perche}`);
+  if (!esito.conOra) {
+    console.log(`⚪ ora-non-futura: nessun file con un'ora da controllare (${conto}): non ho misurato niente, non è un verde.`);
+    process.exit(2);
+  }
   if (!esito.sbagliati.length) {
-    console.log(`✅ ora-non-futura: ${esito.misurati} file .md letti, nessuno dichiara un'ora più avanti di quella vera (adesso ${adesso}).`);
+    console.log(`✅ ora-non-futura: ${conto}, nessuno dichiara un'ora più avanti di quella vera (adesso ${adesso}).`);
     process.exit(0);
   }
-  console.log(`❌ ora-non-futura: ${esito.sbagliati.length} file dichiarano un'ora più avanti di quella vera (adesso ${adesso}).`);
+  console.log(`❌ ora-non-futura: ${esito.sbagliati.length} file dichiarano un'ora più avanti di quella vera (${conto}, adesso ${adesso}).`);
   for (const s of esito.sbagliati) console.log(`   ${s.file.replace(radice + "/", "")}: data ${s.dichiarata}, ${s.minuti} minuti oltre ${s.oltre}`);
   console.log("   L'ora si legge, non si stima: TZ=Europe/Rome date '+%Y-%m-%d %H:%M'.");
   process.exit(1);
