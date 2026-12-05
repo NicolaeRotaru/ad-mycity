@@ -6,7 +6,7 @@
   "data": "2026-11-26 14:00",
   "foto": null,
   "stato_mycity": "Su MyCity dal 25/11: nascosta, non approvata, registrata come «bar»",
-  "consigliato": "business",
+  "consigliato": "gratis",
   "in_30_secondi": [
     "È il caffè storico di Piazza Cavalli, sotto i portici di Palazzo Mercanti: ha aperto il 4 luglio 2026 al posto dell'ex «Barino».",
     "Sabato 21 novembre ha aperto anche ristorante e gastronomia: circa 50 coperti, pranzo e cena, prodotti del territorio, menu che cambia ogni tre mesi.",
@@ -15,8 +15,8 @@
     "Da dicembre a febbraio ha in calendario 8 eventi culturali: musica, mostre, storia della città."
   ],
   "gancio": "Avete aperto il ristorante cinque giorni fa, e Libertà, Il Piacenza, PiacenzaSera e Piacenza Diario ne hanno parlato. Però chi vi cerca dal telefono trova gli articoli, non La Ragazzetta: niente sito, niente profilo, niente modo di prenotare. Gli 8 eventi dell'inverno meritano un posto dove vederli.",
-  "perche_consigliato": "Il Business dà un sito di più pagine, e qui servono tutte: caffè, ristorante, gastronomia, eventi. Dà anche una sessione di foto ogni tre mesi, lo stesso ritmo del loro menu. Se il gruppo vuole un video per ognuno degli 8 eventi e le storie ogni giorno, si propone il Premium per l'inverno: senza vincolo, a marzo si torna al Business.",
-  "perche_consigliato_cliente": "Per voi consigliamo il Business: un sito di più pagine per caffè, ristorante, gastronomia ed eventi, e una sessione di foto a ogni cambio di menu. Per coprire con un video tutti gli 8 eventi dell'inverno c'è il Premium, senza vincolo di durata.",
+  "perche_consigliato": "Consiglio di partire dalla versione gratis (listino del 05/12/2026). Comprende il sito web fatto bene, e qui ne serve uno di più pagine: caffè, ristorante, gastronomia, eventi (proposta dell'AD nel registro, agenzia.sito-solo-dove-vale-di-piu: la versione gratis fa quello che prima faceva la fascia di mezzo; da confermare con Nicola). SDG viene a fare 30 foto e 10 video al mese: le foto nuove a ogni cambio di menu ci stanno, e anche un video per ognuno degli 8 eventi, che sono circa tre al mese. L'abbonamento, 100 euro al mese col primo mese gratis e senza vincolo, si propone se il gruppo vuole tutto illimitato, per esempio le storie di ogni serata oltre alla storia al giorno.",
+  "perche_consigliato_cliente": "Per voi consigliamo di partire dalla versione gratis: un sito per caffè, ristorante, gastronomia ed eventi, e le foto nuove a ogni cambio di menu. Se volete tutto senza limiti, per esempio le storie di ogni serata degli 8 eventi dell'inverno, c'è l'abbonamento: il primo mese è gratis, senza vincolo di durata.",
   "campi": [
     {
       "voce": "Nome",
@@ -159,7 +159,7 @@
   "sito": {
     "livello": "nessuno",
     "numeri": [],
-    "giudizio": "Nessun sito trovato con due ricerche. Per la tabella firmata da Nicola, senza sito la bozza parte già dal Base; il Business dà il sito di più pagine che qui serve.",
+    "giudizio": "Nessun sito trovato con due ricerche. Per la tabella firmata da Nicola, senza sito la bozza parte subito: la versione gratis comprende il sito web fatto bene, e qui ne serve uno di più pagine.",
     "fonte": null
   },
   "social": [
@@ -206,15 +206,15 @@
     },
     {
       "servizio": "Social e scheda Google",
-      "perche": "La scheda del ristorante sistemata subito, nelle prime settimane che decidono le recensioni. 12 contenuti al mese con 2 video, e le risposte alle recensioni."
+      "perche": "La scheda del ristorante sistemata subito, nelle prime settimane che decidono le recensioni. 15 contenuti al mese e una storia al giorno, e le risposte alle recensioni."
     },
     {
-      "servizio": "Foto e video con scattiDG",
-      "perche": "Piatti, sala, portici e piazza. Una sessione nuova ogni tre mesi: lo stesso ritmo del loro menu."
+      "servizio": "Foto e video con SDG",
+      "perche": "Piatti, sala, portici e piazza: SDG viene a fare 30 foto e 10 video al mese, così il menu nuovo di ogni stagione arriva in rete con foto nuove."
     },
     {
-      "servizio": "Analisi ogni mese",
-      "perche": "Prenotazioni, recensioni ed eventi: cosa ha funzionato, cosa cambiare il mese dopo."
+      "servizio": "Analisi di mercato e di business",
+      "perche": "Prenotazioni, recensioni ed eventi: cosa ha funzionato e cosa cambiare."
     },
     {
       "servizio": "Vetrina su MyCity",
@@ -237,11 +237,11 @@
     },
     {
       "obiezione": "Siamo appena aperti, ne parliamo più avanti.",
-      "risposta": "Le prime settimane decidono la scheda Google e le prime recensioni: conviene partire adesso. Il primo mese costa la metà."
+      "risposta": "Le prime settimane decidono la scheda Google e le prime recensioni: conviene partire adesso. E si parte gratis: la versione gratis non costa niente, per sempre."
     },
     {
       "obiezione": "Il menu cambia ogni tre mesi, le foto invecchiano.",
-      "risposta": "Per questo nel Business c'è una sessione di foto ogni tre mesi: il menu nuovo arriva in rete con foto nuove."
+      "risposta": "Per questo SDG viene a fare 30 foto e 10 video ogni mese: il menu nuovo arriva in rete con foto nuove."
     }
   ],
   "attenzione": [
@@ -326,12 +326,12 @@
       {
         "tema": "Social",
         "oggi": "Nessun profilo trovato",
-        "con_noi": "12 contenuti al mese con 2 video brevi; ogni evento annunciato e raccontato; voi approvate l'anteprima su WhatsApp"
+        "con_noi": "15 contenuti al mese e una storia al giorno; ogni evento annunciato e raccontato; voi approvate l'anteprima su WhatsApp"
       },
       {
         "tema": "Foto e video",
         "oggi": "Solo le foto dei giornali",
-        "con_noi": "Una sessione con scattiDG all'avvio e una a ogni cambio di menu, più un video al mese"
+        "con_noi": "30 foto e 10 video al mese, che SDG viene a fare sul posto: a ogni cambio di menu, foto nuove"
       },
       {
         "tema": "Vendite",
@@ -349,7 +349,7 @@
     ],
     "piano": {
       "mese": "dicembre 2026",
-      "nota": "12 contenuti, 3 a settimana, con 2 video brevi. Le date degli eventi e i piatti li confermiamo con voi prima di pubblicare: dove non li sappiamo ancora, il contenuto aspetta.",
+      "nota": "15 contenuti, circa 4 a settimana, più una storia al giorno. Le date degli eventi e i piatti li confermiamo con voi prima di pubblicare: dove non li sappiamo ancora, il contenuto aspetta.",
       "righe": [
         {
           "data": "mar 1/12",
@@ -362,6 +362,12 @@
           "formato": "Carosello",
           "tema": "Perché ci chiamiamo così",
           "testo": "La storia del dipinto perduto di Klimt, «Backfisch», in cinque schede. Chiude con l'invito a venire a vedere il locale."
+        },
+        {
+          "data": "ven 4/12",
+          "formato": "Post",
+          "tema": "Il pranzo sotto i portici",
+          "testo": "Un piatto del pranzo e gli orari del ristorante, confermati con voi."
         },
         {
           "data": "sab 5/12",
@@ -388,6 +394,12 @@
           "testo": "Il primo degli 8 appuntamenti culturali: data, ora e come partecipare, confermati con voi."
         },
         {
+          "data": "lun 14/12",
+          "formato": "Reel",
+          "tema": "Il primo evento, com'è andato",
+          "testo": "Un video breve dalla serata, con il permesso di chi c'era. Se la data dell'evento cambia, il contenuto si sposta."
+        },
+        {
           "data": "mar 15/12",
           "formato": "Reel",
           "tema": "In cucina",
@@ -398,6 +410,12 @@
           "formato": "Post",
           "tema": "La gastronomia per le feste",
           "testo": "Cosa si può portare a casa per Natale, se la gastronomia lo prepara."
+        },
+        {
+          "data": "ven 18/12",
+          "formato": "Carosello",
+          "tema": "La piazza di Natale vista da noi",
+          "testo": "Piazza Cavalli illuminata, vista dai portici del locale, in cinque foto."
         },
         {
           "data": "sab 19/12",
@@ -428,7 +446,7 @@
     "primi_30_giorni": [
       {
         "quando": "Settimana 1",
-        "cosa": "Un incontro con chi decide per il locale: orari, menu, date degli eventi, accessi alla scheda Google. Sessione di foto con scattiDG su piatti, sala e piazza."
+        "cosa": "Un incontro con chi decide per il locale: orari, menu, date degli eventi, accessi alla scheda Google. Foto e video con SDG su piatti, sala e piazza."
       },
       {
         "quando": "Settimana 2",
@@ -444,9 +462,8 @@
       }
     ],
     "su_misura": {
-      "base": "Un sito di una pagina col caffè, il ristorante e gli orari; 8 contenuti al mese sui piatti e sulla piazza; la scheda Google creata all’avvio.",
-      "business": "Un sito di più pagine per caffè, ristorante, gastronomia ed eventi; 12 contenuti al mese con 2 video; una sessione di foto ogni tre mesi, a ogni cambio di menù.",
-      "premium": "Foto e video ogni mese, con 4 video al mese per raccontare gli eventi dell’inverno; il sito aggiornato da noi con gli appuntamenti; un referente tutto vostro."
+      "gratis": "Il sito web fatto bene per caffè, ristorante, gastronomia ed eventi, in italiano e in inglese; 15 contenuti al mese e una storia al giorno; 30 foto e 10 video al mese, che SDG viene a fare sotto i portici.",
+      "abbonamento": "Tutto illimitato: le storie di ogni serata degli 8 eventi dell’inverno, i video dei piatti a ogni cambio di menu e il sito aggiornato con gli appuntamenti tutte le volte che serve."
     }
   },
   "sito_bozza": {
@@ -507,6 +524,6 @@
       "telefono": null,
       "altro": "Telefono e WhatsApp per prenotare: si aggiungono appena il locale li conferma."
     },
-    "foto_segnaposto": "Qui la foto della sala sotto i portici, scattata da scattiDG"
+    "foto_segnaposto": "Qui la foto della sala sotto i portici, scattata da SDG"
   }
 }
