@@ -111,18 +111,28 @@ Il prezzo vero all'ora è obbligatorio (finito, fra 0,05 e 10 $): senza, o con u
 # 1. il lavoro fresco (copia nuova degli script della scheda; lavori/ non sta nel deposito):
 cd creativi/generatore
 node genera.mjs prepara piani/lancio-piacenza-accesa.json --tetto 3 --cartella lavori/lancio-accesa
-# 2. il preventivo, che non noleggia e non spende (leggere offerte e credito va bene):
+# 2. il preventivo, che non noleggia e non spende (leggere offerte e credito va bene); dice anche se i freni di spesa lo lascerebbero partire:
 NODE_USE_ENV_PROXY=1 node lancia.mjs lavori/lancio-accesa --tetto 3 --credito-minimo 19 --max-prezzo 1
-# 3. il lancio vero, staccato (solo dopo la firma). setsid + nohup + uscita su file + stdin chiuso:
+# 3. la firma di Nicola nel registro delle spese: il tetto totale, con la sua frase. Dopo un tentativo fallito ne serve una nuova:
+node lancia.mjs --firma 4 --nota "Nicola 5/12 12:18: «Si»"          # --nuova-sessione per un lavoro nuovo: le spese ripartono da zero
+# 4. la prova corta (🔴, pochi minuti di scheda): una foto e una clip con ComfyUI vero. Se riesce, scrive prova-corta-ok.json:
+node genera.mjs prepara piani/lancio-piacenza-accesa.json --tetto 1 --cartella lavori/lancio-accesa-corta --prova-corta portico
+NODE_USE_ENV_PROXY=1 setsid nohup node lancia.mjs lavori/lancio-accesa-corta --tetto 1 --credito-minimo 19 --min-vram 48 --via > prova-corta.log 2>&1 < /dev/null &
+# 5. il lancio vero, staccato (solo dopo la firma e la prova corta). setsid + nohup + uscita su file + stdin chiuso:
 NODE_USE_ENV_PROXY=1 setsid nohup node lancia.mjs lavori/lancio-accesa --tetto 3 --credito-minimo 19 --max-prezzo 1 --via > lancio-accesa.log 2>&1 < /dev/null &
-# 4. guardarlo da fuori (non tocca niente): a che punto è, quanto ha speso, che macchina c'è
+# 6. guardarlo da fuori (non tocca niente): a che punto è, quanto ha speso, che macchina c'è
 node lancia.mjs --stato
 tail -f lancio-accesa.log     # il registro è anche in lavori/lancio-accesa/lancia.log
+# 7. quanto è stato speso, DAL CREDITO (lancia.mjs lo stampa da solo a fine noleggio; questo comando legge solo il registro):
+node lancia.mjs --spese
 ```
 
 `NODE_USE_ENV_PROXY=1` serve solo nei contenitori cloud. Alla fine guarda che il pannello di vast.ai mostri **zero macchine** e che l'uscita del programma sia 0 (4 vuol dire «una macchina è rimasta accesa»: l'id e il comando per distruggerla a mano stanno nel log e nel file `.lancia.blocco`).
 
 **Cosa lo tiene sicuro.**
+- **I freni di spesa** (firmati da Nicola il 5/12 sera, `lib/freni.mjs`; prova `cervello/test/freni-vast.test.mjs`, che gira nella CI). Il 5/12 sei lanci lunghi da 24 clip si sono fermati ognuno su un guasto che il ComfyUI finto non vedeva, e le voci di spesa scritte a mano (2,72 $) non tornavano col credito (2,80 $).
+  - **Prima del lancio lungo, la prova corta.** Un lavoro con più di 2 clip o 2 immagini parte solo se `prova-corta-ok.json` dice che una prova corta (`genera.mjs prepara … --prova-corta <scena>`: una foto e una clip) è riuscita con la stessa immagine docker, gli stessi commit, gli stessi script della scheda, ogni file di modello e ogni tipo di nodo già aperti, clip non più lunghe e una scheda con almeno il 95% della memoria. Il file lo scrive solo `lancia.mjs`, a prova riuscita sulla scheda vera, e vale solo con la sua riga «riuscita» nel registro. Altrimenti esce 5 e stampa cosa manca e il comando della prova corta.
+  - **Il registro delle spese** (`registro-spese.jsonl`, append-only). Ogni noleggio scrive una riga prima di chiedere la macchina e una alla chiusura: ora di Piacenza, scheda, motivo, credito prima e dopo, costo dal credito (la stima resta accanto). La spesa della sessione si conta dalla catena delle letture del credito, non sommando le voci: vast.ai addebita a scatti, anche dopo la lettura di chiusura. Prima di ogni lancio, spesa della sessione + `--tetto` deve stare nella firma (`--firma`); senza firma, dopo un tentativo fallito o dopo un programma ucciso prima della chiusura serve una firma nuova. I noleggi del 4-5/12 ci sono come righe «ricostruite» dai log e dalle decisioni: 2,61 $ di voci, 2,80 $ dal credito.
 - **Terminale chiuso (SIGHUP), uscita chiusa (EPIPE), Ctrl-C, SIGTERM, eccezione imprevista:** distrugge la macchina prima di uscire (codici 129, 143, 130, 3). Il registro va anche su `lancia.log`.
 - **SIGKILL o contenitore morto:** subito dopo il noleggio `.lancia.blocco` contiene l'id della macchina e il comando per distruggerla; il lancio dopo la distrugge per prima (e, se il programma è morto mentre noleggiava, cerca la macchina con la nostra etichetta). Sulla scheda, `ponte.py` la distrugge da solo dopo 20 minuti senza chiamate.
 - **Il prezzo è col disco intero:** `dph_base + storage_cost × disco / 720`, non il `dph_total` di vast.ai (che conta 8 GB); in corsa vale il più alto fra questo e quello dell'istanza.

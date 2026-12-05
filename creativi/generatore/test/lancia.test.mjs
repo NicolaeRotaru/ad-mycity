@@ -9,6 +9,7 @@ import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { configurazione, improntaDi, timbroOra } from '../lib/freni.mjs';
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 const LANCIA = join(QUI, '..', 'lancia.mjs');
@@ -92,10 +93,26 @@ function copiaLavoro(nome, ritocca) {
   return d;
 }
 const VIVI = new Set(); // R8: nessun lancia.mjs di prova resta vivo quando le prove finiscono (uno ha scritto 17,6 GB di registro)
+// I freni di spesa (lib/freni.mjs) vogliono una firma nel registro e, per il lancio lungo, una prova corta riuscita. Queste prove guardano
+// altro: ogni lancio trova una firma nuova da 20 $ e una prova corta valida per il lavoro, nel registro e nella prova DELLA SUA CARTELLA
+// (mai quelli veri del generatore). I freni stessi li provano cervello/test/freni-vast.test.mjs, che girano nella CI.
+function preparaFreni(cartella) {
+  const registro = join(cartella, 'registro-spese.jsonl'), fileProva = join(cartella, 'prova-corta-ok.json');
+  const L = JSON.parse(readFileSync(join(cartella, 'lavoro.json'), 'utf8'));
+  const conf = configurazione(L, { dir: join(QUI, '..') }), impronta = improntaDi(conf);
+  const quando = timbroOra();
+  if (!existsSync(fileProva)) {
+    writeFileSync(fileProva, JSON.stringify({ versione: 1, quando, lancio: 'prova-finta', impronta, configurazione: conf, scheda: { gpu: 'finta', gpu_ram_mb: 24000 } }));
+    writeFileSync(registro, JSON.stringify({ tipo: 'noleggio', fase: 'chiuso', quando, lancio: 'prova-finta', esito: 'riuscito', prova_corta_ok: true, impronta }) + '\n', { flag: 'a' });
+  }
+  writeFileSync(registro, JSON.stringify({ tipo: 'firma', quando, tetto_totale: 20, da: quando, nota: 'firma finta delle prove' }) + '\n', { flag: 'a' });
+  return { LANCIA_REGISTRO_SPESE: registro, LANCIA_PROVA_CORTA: fileProva };
+}
 function lancia(cartella, args = [], env = {}, opzioni = {}) {
+  const freni = existsSync(join(cartella, 'lavoro.json')) ? preparaFreni(cartella) : {};
   const figlio = spawn('node', [LANCIA, cartella, ...args], { ...opzioni,
     env: { ...process.env, NODE_USE_ENV_PROXY: '', HTTP_PROXY: '', HTTPS_PROXY: '', http_proxy: '', https_proxy: '', NO_PROXY: '127.0.0.1',
-      VAST_API: `http://127.0.0.1:${porta}/api/v0`, PONTE_URL: `http://127.0.0.1:${porta}/ponte`, LANCIA_PAUSA_MS: '1', LANCIA_TIMEOUT_MS: '1500', LANCIA_BLOCCO: join(cartella, '.lancia.blocco'), LANCIA_SCARTATE: join(cartella, 'scartate.json'), ...env },
+      VAST_API: `http://127.0.0.1:${porta}/api/v0`, PONTE_URL: `http://127.0.0.1:${porta}/ponte`, LANCIA_PAUSA_MS: '1', LANCIA_TIMEOUT_MS: '1500', LANCIA_BLOCCO: join(cartella, '.lancia.blocco'), LANCIA_SCARTATE: join(cartella, 'scartate.json'), ...freni, ...env },
   });
   let uscita = '';
   figlio.stdout.on('data', (d) => { uscita += d; }); figlio.stderr.on('data', (d) => { uscita += d; });
@@ -746,12 +763,12 @@ describe('L1 · il pacco e la chiusura', () => {
   });
   test('il comando scritto nella LEGGIMI (setsid nohup, uscita su file, stdin chiuso) lancia davvero e porta il giro in fondo; COME-SI-LANCIA.txt rimanda a lancia.mjs', async () => {
     const leggimi = readFileSync(join(QUI, '..', 'LEGGIMI.md'), 'utf8');
-    const riga = leggimi.split('\n').find((r) => /^NODE_USE_ENV_PROXY=1 setsid nohup node lancia\.mjs .* --via > \S+ 2>&1 < \/dev\/null &$/.test(r));
+    const riga = leggimi.split('\n').find((r) => /^NODE_USE_ENV_PROXY=1 setsid nohup node lancia\.mjs lavori\/lancio-accesa .* --via > \S+ 2>&1 < \/dev\/null &$/.test(r));
     assert.ok(riga, 'la LEGGIMI deve dire il comando esatto per lanciare staccato');
     const dir = copiaLavoro('v4');
     const logFile = join(BASE, 'v4.log');
     const comando = riga.replace('NODE_USE_ENV_PROXY=1 ', '').replace('node lancia.mjs', `node ${LANCIA}`).replace('lavori/lancio-accesa', dir).replace(/> \S+ 2>&1/, `> ${logFile} 2>&1`);
-    const sh = spawn('bash', ['-c', comando], { cwd: join(QUI, '..'), env: { ...process.env, NODE_USE_ENV_PROXY: '', HTTP_PROXY: '', HTTPS_PROXY: '', http_proxy: '', https_proxy: '', NO_PROXY: '127.0.0.1', VAST_API: `http://127.0.0.1:${porta}/api/v0`, PONTE_URL: `http://127.0.0.1:${porta}/ponte`, LANCIA_PAUSA_MS: '1', LANCIA_BLOCCO: join(dir, '.lancia.blocco'), LANCIA_SCARTATE: join(dir, 'scartate.json') } });
+    const sh = spawn('bash', ['-c', comando], { cwd: join(QUI, '..'), env: { ...process.env, NODE_USE_ENV_PROXY: '', HTTP_PROXY: '', HTTPS_PROXY: '', http_proxy: '', https_proxy: '', NO_PROXY: '127.0.0.1', VAST_API: `http://127.0.0.1:${porta}/api/v0`, PONTE_URL: `http://127.0.0.1:${porta}/ponte`, LANCIA_PAUSA_MS: '1', LANCIA_BLOCCO: join(dir, '.lancia.blocco'), LANCIA_SCARTATE: join(dir, 'scartate.json'), ...preparaFreni(dir) } });
     await new Promise((ok) => sh.on('close', ok));
     for (let k = 0; k < 1500 && !(existsSync(logFile) && /Nessuna macchina rimasta accesa/.test(readFileSync(logFile, 'utf8'))); k++) await attendi(10);
     assert.match(readFileSync(logFile, 'utf8'), /Nessuna macchina rimasta accesa/);

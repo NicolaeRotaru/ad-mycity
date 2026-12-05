@@ -8,6 +8,7 @@
 // Comandi:
 //   node genera.mjs controlla   <piano.json>
 //   node genera.mjs prepara     <piano.json> --tetto <dollari> [--cartella <dir>]   prepara il lavoro per la scheda (🔴 accenderla)
+//                               [--prova-corta <scena>]   la prova corta: una scena, una foto e una clip (lancia.mjs la vuole prima del lancio lungo)
 //   node genera.mjs monta       <piano.json> --uscite <dir> --uscita <reel.mp4> [--esito esito.json] [--accetta-da-rifare scena,scena]
 //                                                                                   montaggio + controllo della forma
 //   node genera.mjs prova-finta <piano.json> [--cartella <dir>]                     tutta la catena senza scheda e senza spendere
@@ -103,6 +104,7 @@ export function scriviLavoro(lavoro, cartella, cartellaPiano) {
     'Per il lancio vero NON si fa a mano: lo fa lancia.mjs (noleggia, carica, segue, scarica, DISTRUGGE la scheda), staccato dal terminale:',
     `  cd creativi/generatore && NODE_USE_ENV_PROXY=1 setsid nohup node lancia.mjs lavori/${lavoro.id} --tetto ${lavoro.tetto ?? '<dollari>'} --credito-minimo <dollari> --via > lancio-${lavoro.id}.log 2>&1 < /dev/null &`,
     '  (🔴 spesa vera: serve la firma di Nicola. Senza --via fa solo il preventivo. Guardalo con: node lancia.mjs --stato. Dettagli in LEGGIMI.md.)',
+    '  Prima del lancio lungo (più di 2 clip): la prova corta riuscita sulla stessa configurazione (genera.mjs prepara … --prova-corta <scena>, poi lancia.mjs) e la firma nel registro (node lancia.mjs --firma <dollari> --nota "…"). La spesa: node lancia.mjs --spese',
     'esegui.py si ferma da solo quando finiscono i minuti che il tetto concede (tolti preparazione e chiusura).',
     'Uscita 0: tutte le scene buone. Uscita 1: qualche scena da rifare o mancante (lo dice). Uscita 2: niente tetto o tetto superato.',
     'Poi si riportano a casa uscite/ ed esito.json e si monta con: node genera.mjs monta <piano> --uscite uscite --uscita reel.mp4',
@@ -245,13 +247,24 @@ async function principale(argv) {
       const errPrezzo = controllaPrezzoOra(prezzoOra);
       if (errPrezzo) { console.log(`❌ ${errPrezzo}`); return 1; }
     }
-    const lavoro = preparaLavoro(piano, { tetto: Number.isFinite(tetto) && tetto > 0 ? tetto : null, scheda: prezzoOra === undefined ? undefined : { prezzoOra } });
+    // --prova-corta <scena> (freno 3a di lancia.mjs, 5/12): lo stesso piano ridotto a UNA scena, una variante, niente passaggio pieno.
+    // Fa una foto e una clip sulla scheda vera, con gli stessi modelli, nodi e script del lancio lungo: se riesce, lancia.mjs scrive
+    // prova-corta-ok.json e il lancio lungo può partire. La scena deve generare la foto (senza «immagine»), sennò i modelli delle foto
+    // non si aprono; meglio la più lunga del piano, perché clip più lunghe vogliono più memoria.
+    let daPreparare = piano;
+    if (o['prova-corta'] !== undefined) {
+      const s = piano.scene.find((x) => x.id === o['prova-corta']);
+      if (!s || s.tipo !== 'genera') throw new Uso(`--prova-corta vuole l'id di una scena generata del piano (${piano.scene.filter((x) => x.tipo === 'genera').map((x) => x.id).join(', ')})`);
+      if (s.immagine) throw new Uso(`--prova-corta ${s.id}: questa scena parte da una foto data, così la prova non apre i modelli delle foto. Scegli una scena senza «immagine».`);
+      daPreparare = { ...piano, id: `${piano.id}-corta`, varianti: 1, scene: [{ ...s, eroe: false }] };
+    }
+    const lavoro = preparaLavoro(daPreparare, { tetto: Number.isFinite(tetto) && tetto > 0 ? tetto : null, scheda: prezzoOra === undefined ? undefined : { prezzoOra } });
     console.log(`💶 preventivo${prezzoOra === undefined ? ' (a 0,45 $/ora, il prezzo di serie: se la scheda costa altro passa --prezzo-ora)' : ` a ${prezzoOra} $/ora`}: ${preventivoLeggibile(lavoro.preventivo)}`);
     const errTetto = controllaTetto(lavoro.preventivo, tetto);
     if (errTetto) { console.log(`❌ ${errTetto}`); return 1; }
     const errMinuti = controllaMinuti(lavoro.preventivo, tetto, lavoro.scheda.prezzoOra);
     if (errMinuti) { console.log(`❌ ${errMinuti}`); return 1; }
-    const cartella = resolve(o.cartella || join(QUI, 'lavori', piano.id));
+    const cartella = resolve(o.cartella || join(QUI, 'lavori', lavoro.id));
     scriviLavoro(lavoro, cartella, cartellaPiano);
     console.log(`📦 lavoro pronto in ${cartella}: ${lavoro.clip.length} clip, ${lavoro.immagini.length} immagini, ${lavoro.clip_piene.length} passaggi pieni possibili.`);
     console.log('🔴 accendere la scheda spende soldi veri: serve la firma di Nicola sul tetto.');

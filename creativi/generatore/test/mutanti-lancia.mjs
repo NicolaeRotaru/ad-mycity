@@ -2,7 +2,7 @@
 // Un mutante «ucciso» = almeno una prova è diventata rossa (bene). Un mutante «sopravvissuto» = tutte verdi: la prova non vede quella rottura.
 //   node creativi/generatore/test/mutanti-lancia.mjs [parte-del-nome ...]     (da 20 a 30 minuti per l'elenco intero; non spende niente)
 // Non gira con `node --test "…/*.test.mjs"` (il nome non finisce in .test.mjs). Il deposito non si tocca: si lavora in una cartella temporanea.
-import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -97,6 +97,11 @@ const M = [
 ];
 
 const copia = mkdtempSync(join(tmpdir(), 'mutanti-'));
+// la copia tiene la struttura del deposito: lib/freni.mjs importa ../../../cervello/ora-piacenza.mjs, e una copia piatta non partirebbe
+// (ogni mutante sembrerebbe «ucciso» da un import rotto: scorciatoie, voce 5)
+const G = join(copia, 'creativi', 'generatore');
+mkdirSync(join(copia, 'cervello'), { recursive: true });
+cpSync(join(GEN, '..', '..', 'cervello', 'ora-piacenza.mjs'), join(copia, 'cervello', 'ora-piacenza.mjs'));
 const risultati = [];
 // R8: ogni giro di prove gira in un GRUPPO di processi che si uccide per intero alla fine: un lancia.mjs mutato che gira in tondo non resta orfano
 function corri(file, argomenti = []) {
@@ -112,16 +117,16 @@ function corri(file, argomenti = []) {
 try {
   for (const [nome, file, da, a, dove, lento] of M) {
     if (filtro.length && !filtro.some((f) => nome.includes(f))) continue;
-    rmSync(join(copia, 'g'), { recursive: true, force: true });
-    cpSync(GEN, join(copia, 'g'), { recursive: true, filter: (s) => !/__pycache__|\/lavori(\/|$)|\/collaudi(\/|$)|\.lancia\.blocco|\.log$/.test(s) });
+    rmSync(G, { recursive: true, force: true });
+    cpSync(GEN, G, { recursive: true, filter: (s) => !/__pycache__|\/lavori(\/|$)|\/collaudi(\/|$)|\.lancia\.blocco|\.log$|\/registro-spese\.jsonl$|\/prova-corta-ok\.json$|\/archivio-prove-corte(\/|$)/.test(s) });
     const dasa = Array.isArray(da) ? da : [da], asa = Array.isArray(a) ? a : [a];
-    const f = join(copia, 'g', file);
+    const f = join(G, file);
     let t = readFileSync(f, 'utf8');
     let ok = true;
     dasa.forEach((x, i) => { const n = t.split(x).length - 1; if (n !== 1) { ok = false; console.log(`   (il pezzo ${i + 1} compare ${n} volte, non 1)`); } else t = t.replace(x, () => asa[i]); });
     if (!ok) { risultati.push([nome, 'NON APPLICATO']); console.log(`?? ${nome}: NON APPLICATO`); continue; }
     writeFileSync(f, t);
-    const r = dove === AVVIA ? await corri(join(copia, 'g', 'test', 'avvia.test.mjs'), lento ? ['--test-name-pattern=lento'] : ['--test-name-pattern=^(?!.*lento)']) : dove === SCHEDA ? await corri(join(copia, 'g', 'test', 'scheda.test.mjs'), ['--test-name-pattern=S2']) : await corri(join(copia, 'g', 'test', 'lancia.test.mjs'));
+    const r = dove === AVVIA ? await corri(join(G, 'test', 'avvia.test.mjs'), lento ? ['--test-name-pattern=lento'] : ['--test-name-pattern=^(?!.*lento)']) : dove === SCHEDA ? await corri(join(G, 'test', 'scheda.test.mjs'), ['--test-name-pattern=S2']) : await corri(join(G, 'test', 'lancia.test.mjs'));
     const stato = r.status === 0 ? 'SOPRAVVISSUTO' : 'ucciso';
     risultati.push([nome, stato]);
     console.log(`${r.status === 0 ? '!!' : 'ok'} ${nome}: ${stato}${r.status === 0 ? '' : ` (${(r.out.match(/^# fail (\d+)/m) || [])[1] || '?'} prove rosse)`}`);
