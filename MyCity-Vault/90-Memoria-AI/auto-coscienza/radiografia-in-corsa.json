@@ -3,55 +3,6 @@
   "aggiornato": "2026-12-05 00:26",
   "scansioni": [
     {
-      "quando": "2026-09-07 17:01",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/mappa-copertura.mjs": "d2bbc22cc1da",
-        "cervello/supervisione-negozi.mjs": "5ad2f0477611"
-      }
-    },
-    {
-      "quando": "2026-09-07 23:06",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-948"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/censimento-guardiani.mjs": "e616b8e5381f",
-        "cervello/entrate-senza-cancello.mjs": "2264a1a31b3f",
-        "cervello/serratura-ramo.mjs": "6bff44b88135"
-      }
-    },
-    {
-      "quando": "2026-09-07 23:06",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-949"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/giro.sh": "3c9195db832e"
-      }
-    },
-    {
       "quando": "2026-09-07 23:53",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
@@ -7860,6 +7811,65 @@
         "components/seller/segno-della-voce.ts": "30636a5ecbab",
         "components/seller/usa-dodici-voci.ts": "c6c63e3ea0d8",
         "components/seller/vendite-al-banco-client.ts": "302a83819a8f"
+      }
+    },
+    {
+      "quando": "2026-12-04 23:46",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/ai-video.md": "bf94e3ad2a53",
+        ".claude/agents/montatore-video.md": "5e8afd959c30",
+        ".claude/agents/regista-virale.md": "90eb62408601",
+        ".claude/agents/tecnico-video-ai.md": "afd5eb493fe5"
+      }
+    },
+    {
+      "quando": "2026-12-04 23:46",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/censimento-guardiani.mjs": "e6267794d785",
+        "cervello/censimento-macchina.mjs": "55901dfa8f0a",
+        "cervello/chiusura-loop.mjs": "b82fb272471a",
+        "cervello/mappa-azienda.mjs": "5621c1d8b3a8",
+        "cervello/porta-senior.mjs": "0d83891405da",
+        "cervello/prompt-senior.mjs": "e35393a90a6e",
+        "cervello/quadro.mjs": "fec40232a3c0",
+        "cervello/salute.mjs": "7ff4be02b5f2",
+        "cervello/utilizzo-senior.mjs": "0dd8e5a21e03"
+      }
+    },
+    {
+      "quando": "2026-12-04 23:47",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1427"
+      ],
+      "nota": "",
+      "file": {
+        ".claude/skills/salute/SKILL.md": "b15f4bbf5c94",
+        ".claude/skills/senior/SKILL.md": "af09f1dd0bdf",
+        ".claude/skills/video-virali/SKILL.md": "3214f7ba6ece",
+        ".claude/workflows/auto-radiografia.js": "5dfd1d4b5c8a",
+        ".claude/workflows/radiografia-totale.js": "e02023aafe33"
       }
     }
   ]

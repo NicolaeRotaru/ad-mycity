@@ -1,8 +1,15 @@
 ---
 tipo: archivio-azioni
-aggiornato: 2026-12-04 22:20
+aggiornato: 2026-12-04 23:10
 fonte: cervello/housekeeping-azioni.mjs
 ---
+
+# 🗄️ Archivio — le card già chiuse
+
+> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
+> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
+> Ultima pulizia: 2026-12-04 23:10 · 168 card totali.
+> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
 
 # 🗄️ Archivio — le card già chiuse
 
@@ -4601,3 +4608,22 @@ Cosa cambia: i difetti trovati oggi diventano lavoro da riparare, con un numero 
 Se va bene: l'AD scrive i registri con le regole del cantiere, poi lancia il controllo d'integrità e il riassunto del registro del sito una volta sola.
 
 Dettagli: `consegne/radiografia/2026-12-04-quattro-repo/registri-a-vuoto.json`, resoconto `consegne/audit/2026-12-04-radiografia-quattro-repo.md` §7. Le voci nuove partono da AR-1198. La bloccante riservata di M04 è una riapertura.
+### ❌ Firma la prima prova del generatore su vast.ai, fino a 2,50 $ · aggiunta 2026-12-04 12:50, superata 2026-12-04 18:45
+**Stato:** 🗄️ SUPERATA 2026-12-04 18:45. Alle 18:35 hai firmato le clip vere per il video dei negozi, fino a 3 $. Quella è la prima prova del generatore sulla scheda vera, con un video che serve davvero. Questa non va più firmata: la tengo solo per memoria.
+- **Reparto:** @tecnico-video-ai.
+- **Colore:** 🔴. Spesa: restano 2,68 $ su 10.
+- **Contenuto:** creativi/generatore, piano esempi/pane-quotidiano.json: Wan 2.2, 3 varianti a scena, giudice, rifinitura. Stima: 0,89 $ in 64 minuti. Il programma smette di generare quando arriva al tetto. La scheda però oggi non si spegne da sola. L'ha trovato il secondo collaudo, alle 15:40 del 4/12, e la correzione è in corso. Non firmare prima che sia chiusa.
+- **Cosa cambia:** vediamo se il generatore regge sulla scheda vera e quanto costa davvero un reel.
+- **Se va bene:** «ok prova grande».
+
+---
+
+<!-- SUPERVISIONE-NEGOZI:FINE -->
+
+### ❌ Metti il controllo della forma nel pacchetto dei reel · aggiunta 2026-12-04 12:30, superata 2026-12-04 23:10
+**Stato:** 🗄️ SUPERATA 2026-12-04 23:10: accorpata nella card «Scegli cosa fare del controllo dei tagli nei reel, poi mettilo nel pacchetto», perché il pacchetto aspetta prima quella scelta.
+- **Reparto:** @montatore-video, con @builder-automazioni.
+- **Colore:** 🟡. È una modifica alla macchina: vale con la tua firma.
+- **Contenuto:** il 4/12 il controllo nuovo ha bocciato 5 reel su 5 per gancio e ritmo (prima scena fino a 4,3 s). Il motore tiene la prima scena entro 2,5 s, il picco sotto −1, e non parte se creativi/studio-social/controlla-reel.mjs è rosso.
+- **Cosa cambia:** ogni reel esce già con la forma giusta; i 4 reel di MyCity si rimontano.
+- **Se va bene:** «ok controllo forma».

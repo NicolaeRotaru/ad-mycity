@@ -60,6 +60,18 @@ AAAA-MM-GG HH:MM · [mestiere] · COSA: <pezzo giudicato> · VERDETTO: ✅sì / 
 frase vera detta da lui, non con noi che lo descriviamo · #volti #storia-bottega
 -->
 
+2026-12-02 21:42 · [video] · COSA: reel della settimana Premium montati da foto animate · VERDETTO: ⚠️ · PERCHÉ: «Tu stai facendo dei video usando le foto. Non riesci a pubblicare anche dei video? Dei video proprio, dei video creati da AI, non solo foto» · PRINCIPIO: un reel ha movimento vero; la foto animata è un ripiego, non un video · #video #movimento
+
+2026-12-02 22:22 · [content] · COSA: la settimana di contenuti Premium di MyCity e SDG · VERDETTO: ✅ · PERCHÉ: «È veramente molto bello ciò che hai appena fatto, veramente» · PRINCIPIO: foto realistiche, reel con voce e collaudo indipendente sono il pavimento, non il massimo · #premium
+
+2026-12-03 23:30 · [video] · COSA: voce Kokoro dei reel delle settimane 3-4, letta frase per frase (ora stimata dalla riga DECISIONI del 4/12 00:55) · VERDETTO: ❌ · PERCHÉ: «adesso è molto robotica non è "umana"» · PRINCIPIO: la voce si legge di fila come un racconto; la migliore è quella vera del titolare · #video #voce
+
+2026-12-04 00:10 · [video] · COSA: i 4 reel di MyCity rifatti «più umani» · VERDETTO: ⚠️ · PERCHÉ: «Ok hai creato dei video pazzeschi, però revisionati ancora… Non vanno ancora bene i video. Guarda i video virali generati da ai» · PRINCIPIO: il metro è il video virale migliore, non il nostro standard interno; «revisionali» vuol dire confrontali coi migliori · #video #riferimenti
+
+2026-12-04 00:10 · [content] · COSA: campagna «Piacenza resta accesa» rivolta ai cittadini · VERDETTO: ❌ · PERCHÉ: le campagne parlano solo ai titolari (parole riportate nel quaderno di content-social, non testuali) · PRINCIPIO: prima di scrivere si decide chi convincere e a fare cosa · #pubblico
+
+2026-12-04 10:45 · [video] · COSA: suoni e clip dei reel delle settimane 3-4 · VERDETTO: ❌ · PERCHÉ: «le cose che non vanno bene sono gli effettti sonori e che nel video alcune non hanno senso (… tipo il muro che si sposta o cose che appaiono dal nulla etc...)» · PRINCIPIO: suoni registrati veri; ogni clip coerente con la fisica e controllata prima che la veda Nicola · #video #suoni #assurdita
+
 ---
 *Quando questo file ha ~20 verdetti reali, l'AD lo RIASSUME in alto (aggiorna i Principi) e pota le righe
 vecchie ridondanti — resta piccolo e affilato, come i quaderni `memoria-squadra/`.*

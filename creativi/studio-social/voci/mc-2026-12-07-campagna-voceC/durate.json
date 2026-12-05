@@ -1,0 +1,24 @@
+{
+ "modello": "elevenlabs/eleven-v3 via AI Gateway di Vercel · voce JBFqnCBsd6RMkjVDRZzb (voce C scelta da Nicola il 2026-12-04 19:30)",
+ "come": "copione intero in una sola registrazione, poi tagliato frase per frase sulle pause (taglia.py); ogni pezzo trascritto e controllato",
+ "durate": [
+  2.508,
+  2.978,
+  1.75,
+  4.571,
+  4.702,
+  3.396,
+  1.855,
+  3.5
+ ],
+ "testi": [
+  "Il sei gennaio queste luci si spengono.",
+  "E arriva gennaio. La gente esce meno.",
+  "Ma la serranda la alzi lo stesso.",
+  "La via di MyCity: qui i clienti possono ordinare anche a negozio chiuso.",
+  "Entrare non costa niente. Paghi il dieci per cento su quello che vendi con noi.",
+  "La pagina la prepariamo noi. Le consegne le facciamo noi.",
+  "E i clienti restano tuoi.",
+  "La tua vetrina può restare accesa. Scrivici ENTRO."
+ ]
+}
