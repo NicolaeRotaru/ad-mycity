@@ -1,0 +1,32 @@
+{
+  "cosa": "La prova d'oro del rilevatore dei tagli: i reel veri e i tagli contati a occhio. Se il programma se ne discosta di più di 0,2 s, o ne trova di più o di meno, la prova diventa rossa.",
+  "perche": "Il collaudo del 4/12/2026 (qa) ha mostrato che spostare le soglie tarate non faceva diventare rossa nessuna prova: la taratura poteva rompersi in silenzio. Con questi file no.",
+  "tolleranza_secondi": 0.2,
+  "file": {
+    "2026-12-19-virale.mp4": {
+      "tagli": [4.30, 7.40, 10.93, 15.20, 18.53, 23.13, 26.40],
+      "fonte": "foglio delle scene del costruttore del reel, ricontrollato dal qa il 4/12"
+    },
+    "2026-12-22-feed.mp4": {
+      "tagli": [2.57, 5.57, 8.67, 11.54, 14.70, 17.54],
+      "fonte": "inquadrature contate dal qa il 4/12, compreso lo scorrimento a 8,6 s che il vecchio programma perdeva; lo scorrimento della pagina a 16,2 s NON è un taglio"
+    },
+    "2026-12-23-virale.mp4": {
+      "tagli": [4.33, 7.43, 9.83, 13.33, 16.87, 20.97, 24.03],
+      "fonte": "foglio a mezzo secondo guardato il 4/12 pomeriggio: ogni taglio cade nel mezzo secondo giusto; a 25,8 s entra una persona nella stessa inquadratura, NON è un taglio"
+    },
+    "2026-12-25-virale.mp4": {
+      "tagli": [3.60, 6.47, 10.20, 14.03, 17.20, 21.50, 23.87],
+      "fonte": "foglio a mezzo secondo guardato il 4/12 pomeriggio; a 4,7 e 15,2 s cambia solo la scritta, NON sono tagli"
+    },
+    "2026-12-29-virale.mp4": {
+      "tagli": [4.27, 7.47, 10.57, 15.10, 18.63, 21.87, 24.57],
+      "fonte": "fotogrammi attorno a ogni taglio guardati dal qa il 4/12: 7 su 7 veri; gli ultimi due sono fra clip quasi uguali della stessa via"
+    },
+    "../../../pane-quotidiano/2026-11-26-prova/reel-pane-quotidiano-15s.mp4": {
+      "tagli": [2.90, 6.40, 10.17, 12.43],
+      "fonte": "foglio a un quarto di secondo guardato il 4/12 pomeriggio; a 0,4 e 0,9 s compare la scritta del titolo sul fondo rosso, NON sono tagli. A 13,5 s il riquadro del logo sale dal basso sopra la stessa scheda rossa «Passiamo noi.»: NON è un taglio (secondo collaudo, foglio fotogramma per fotogramma riguardato dal costruttore il 4/12 sera; prima era contato «al limite», e così l'oro proteggeva il difetto invece di scoprirlo)"
+    }
+  },
+  "nota": "I cinque reel di dicembre sono copie piccole (180×320, senza audio) delle copie compresse viste nel collaudo: al rilevatore bastano, perché lavora su fotogrammi di 32×56. Non servono per risoluzione, volume o durata."
+}

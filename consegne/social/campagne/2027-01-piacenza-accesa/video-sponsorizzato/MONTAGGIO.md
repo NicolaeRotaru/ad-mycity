@@ -1,0 +1,77 @@
+# Montaggio del video sponsorizzato, versione A
+
+**In parole semplici.** Il video è uno solo e dura 25 secondi. Apre con «Hai un negozio a Piacenza?» e chiude con «Scrivi ENTRO in privato». Non è costato niente e non è pubblicato.
+
+**Cosa cambia per te.** È il reel del lancio di lunedì 7 dicembre, quello che va in pubblicità ai titolari. Esempio: al secondo 2 le tre vetrine della via si spengono una dopo l'altra, e al secondo 24 arriva il messaggio «ENTRO». La versione che apriva con «non ho tempo per i social» è in archivio. Faceva sembrare gratis i social, che invece sono a pagamento.
+
+**Cosa devi fare.** Guardalo e scegli la voce nella card «Guarda il video per far entrare i negozi e scegli la voce».
+
+**Cosa non ho verificato.** Nessuno ha ascoltato l'audio. Abbiamo misurato solo il volume e il rapporto fra voce e musica. I «clac» delle luci e i fruscii sono suoni sintetici. Il video non è stato guardato su un telefono.
+
+## Versione con la voce parlata (2026-12-04 21:10)
+
+Nicola ha detto che la voce era ancora robotica, e che le voci nuove le ricarica più avanti. Allora il video segue la voce più umana che abbiamo: una donna che legge il testo parlato tutto d'un fiato. Il file è `lancio-A-parlato.mp4`, dura 29,3 secondi ed è verde al controllo dei reel.
+
+- Ogni scena parte un decimo di secondo prima della sua frase. Le luci della via si spengono su «si spengono».
+- Le scene «E arriva gennaio» e «La gente esce meno» sono uscite, perché la voce non dice più quella frase.
+- La musica sta 10 dB sotto la voce, non 7, e i fruscii 15 sotto. Così si sentono i respiri e le pause.
+- Il comando è `node monta.mjs parlato`. Sopra le clip vere sarà `node monta.mjs vero --parlato --clip <cartella>`.
+
+## Cosa è cambiato dopo i due giudici
+
+1. La prima scena mostra subito «Il 6 gennaio» intera. Sopra c'è la domanda «Hai un negozio a Piacenza?».
+2. Quando la voce dice «spengono», le luci della via si spengono una dopo l'altra. Ognuna fa un piccolo «clac».
+3. La sesta scena adesso è diversa dalla quinta. Mostra il negozio da fuori, con la serranda su e l'interno che si accende.
+4. La settima scena aggiunge «un posto solo, online, per i negozi di Piacenza».
+5. La lista dei clienti ha un sacchetto e «ultimo ordine» al posto dei cuori. I cuori facevano pensare alle recensioni.
+6. La chiusura è un messaggio di chat con «ENTRO» e la scritta «inviato».
+7. I due blu sono spariti, perché non sono nei colori di MyCity.
+8. Alla fine niente dissolvenza: il video taglia netto e ricomincia.
+9. Le scritte piccole sono più grandi, almeno 52 pixel su 1920 di altezza.
+
+## Dettagli tecnici
+
+- File: `lancio-A-apertura1.mp4`, 1080×1920, 25,3 s, 2,9 MB, 17 inquadrature. Archivio: `archivio/lancio-A-apertura3.mp4`. L'apertura 2, col 30%, non è montata.
+- Misure in pixel: «Il 6 gennaio» 110, «Hai un negozio a Piacenza?» 66, «Vedi chi ti compra.» 64, nomi della lista 54, «MyCity» 66 con «My» in #F4BC53. Testo dell'inquadratura 6 a top 900. Fondi #2C2A28, testo panna, accento #E8A33D.
+- Tempi: «queste luci si spengono.» entra a 1,1 s. Le luci si spengono a 1,7, 1,95 e 2,2 s. Il taglio sulla scheda «Scrivi ENTRO» è a 24,0 s.
+- Audio: voci già registrate (0-7), musica `musica-vera/caldo.mp3` 7 dB sotto la voce, fruscio su ogni taglio, volume a due passaggi.
+- Uscita di controlla-reel, verde e senza avvisi: tagli a 1,1 / 1,9 / 2,6 / 3,93 / 5,13 / 6,23 / 7,33 / 9,0 / 10,5 / 12,0 / 13,8 / 15,23 / 16,5 / 18,3 / 20,1 / 21,93 / 24,03 s; prima inquadratura 1,1 s; mediana 1,38 s; più lunga 2,1 s; -14 LUFS; picco -1,4 dBTP; muto e nero iniziali 0 s; somiglianza fra ultimo e primo fotogramma 0,52.
+- Testo dell'inserzione in `SCALETTA.md`: «La tua pagina su MyCity e le consegne le facciamo noi».
+- `apertura3` in `monta.mjs` resta per riferimento, senza le correzioni. Il motore non è toccato.
+
+Per rifarlo, da questa cartella:
+
+```
+export PLAYWRIGHT_PATH=/opt/node22/lib/node_modules/playwright
+node monta.mjs apertura1           # circa 2 minuti
+node monta.mjs apertura1 --prova   # un fotogramma per inquadratura in _tmp-apertura1/
+cd /home/user/ad-mycity && node creativi/studio-social/controlla-reel.mjs consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/lancio-A-apertura1.mp4
+```
+
+## Versione con le clip vere (pronta, in attesa delle clip)
+
+**In parole semplici.** Nicola voleva immagini vere che si muovono, non disegni. Il montaggio per questo è pronto. Le scritte, la voce, la musica e i tempi sono quelli di oggi. Sotto le scritte vanno le 8 clip del generatore. Le clip vere non sono ancora arrivate: ho provato tutto con 8 clip finte, fatte con colori che si muovono.
+
+**Cosa cambia per te.** Quando le clip arrivano dalla scheda, basta un comando e esce `lancio-A-vero.mp4`. Esempio: al secondo 2 il portico è una clip vera e le tre luci si spengono una dopo l'altra, con i «clac». Le liste dei clienti e il messaggio «ENTRO» restano disegnati, ma sopra la clip del telefono. Dietro ogni scritta c'è una fascia scura morbida, così si legge anche su una clip chiara. Tutte le scritte stanno dentro la zona sicura.
+
+**Cosa devi fare.** Niente adesso. Quando le clip sono pronte, il comando sotto le monta. Poi guarda il video: le tre luci vanno tarate sulla clip vera.
+
+**Cosa non ho verificato.** Non ho visto il montaggio con clip vere. Le tre zone che si spengono sono posizioni a caso: sulla clip vera del portico vanno spostate. Non so se i tagli sulle clip vere cadono su un gesto. Il file di prova non è stato guardato su un telefono, e l'audio non l'ha ascoltato nessuno.
+
+### Dettagli tecnici
+
+- Comando (da questa cartella; le clip stanno in `<cartella uscite>/<scena>/vincitrice.mp4`):
+
+```
+export PLAYWRIGHT_PATH=/opt/node22/lib/node_modules/playwright
+node monta.mjs vero --clip /home/user/ad-mycity/creativi/generatore/uscite    # esce lancio-A-vero.mp4, circa 1,5 minuti
+node monta.mjs vero --clip <cartella> --prova                                  # un fotogramma delle scritte per inquadratura
+node monta.mjs vero --clip _segnaposto                                         # prova con le clip finte: esce lancio-A-vero-segnaposto.mp4
+cd /home/user/ad-mycity && node creativi/studio-social/controlla-reel.mjs consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/lancio-A-vero.mp4
+```
+- Come funziona: `montaggio.html` con `setVero(true)` disegna solo le scritte, le fasce scure e gli elementi d'interfaccia su sfondo trasparente (PNG con alfa, scritte ridotte del 10% e dentro x 120-960). `monta.mjs` taglia le clip e ffmpeg compone lo strato sopra. Se manca una clip, il comando si ferma e dice quale. Audio e tempi sono gli stessi di `apertura1`.
+- Quale clip sta sotto cosa: tabella `SOTTO` in `monta.mjs` (scena, secondo di partenza `ss`, velocità `v` fino a 0,8, ingrandimento `z`, punto di ritaglio `px`/`py`, `flip`). Per cambiare un abbinamento basta una riga.
+- Le luci: tre cerchi scuri a morbido in `LUCI_ZONE` (`montaggio.html`) più un velo che sale piano. Si accendono a 1,7 / 1,95 / 2,2 s con i «clac» di oggi. La clip `portico` nel secondo taglio è ingrandita 1,25×: tarare le zone dopo il primo montaggio vero.
+- Voci e musica: `apertura1` e le versioni in archivio restano com'erano.
+- Uscita di controlla-reel sul segnaposto: verde. 1080×1920, 25,3 s, prima inquadratura 1,1 s, mediana 1,5 s, -14 LUFS. Il primo giro era rosso (2,6 s): le due inquadrature iniziali erano la stessa clip senza taglio visibile; ora la seconda è ingrandita.
+- Foglio dei fotogrammi: `foglio-vero-segnaposto.png`.

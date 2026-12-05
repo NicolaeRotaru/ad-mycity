@@ -146,7 +146,7 @@ Quando metti un senior al lavoro, pretendi il **risultato fatto**, non un'analis
   - **✍️ Scrivi il TITOLO come lo diresti a voce** (regola completa: `cervello/scrittura-umana.md` — vale
     anche per **la chat con Nicola, i titoli e i corpi delle PR, i messaggi di commit**: AR-478 — e vale
     su **qualunque argomento**, non solo la macchina: soldi, vendite, contratti, contenuti, e per ognuno
-    dei 128 senior quando delego, perché il testo esce comunque dagli occhi di Nicola — AR-480). Ogni messaggio a
+    dei 131 senior quando delego, perché il testo esce comunque dagli occhi di Nicola — AR-480). Ogni messaggio a
     Nicola apre con **Il punto adesso** (Fatto · In corso · Tocca a te · Quando vuoi, scritti in parole e **senza icone**: Regola 3-ter, 12/11 e 26/11),
     che vale per i primi tre blocchi; poi *Cosa non ho verificato*. Ogni altro testo
     lungo apre con i **quattro blocchi** — *In parole semplici* · *Cosa cambia per te* · *Cosa devi fare* ·
@@ -183,7 +183,7 @@ Quando metti un senior al lavoro, pretendi il **risultato fatto**, non un'analis
   all'AD, e una regola nuova arriva a tutte le sessioni vive.
 - **🔁 Chiudi il loop (AR-009):** dopo OGNI lavoro 🟡/🔴 lascia una riga ESITO nel quaderno del reparto —
   `node cervello/chiusura-loop.mjs registra <reparto> "<contesto>" "<scorecard>" "<atteso>" "<reale>" "#tag"`.
-  È la forcing-function che rende vivo l'apprendimento dei 128 senior (`atteso→reale` = la calibrazione). La sonda
+  È la forcing-function che rende vivo l'apprendimento dei 131 senior (`atteso→reale` = la calibrazione). La sonda
   `chiusura-loop.mjs --sonda` (nel giro) flagga i quaderni fermi: non lasciarli decorativi.
 
 ---

@@ -103,7 +103,7 @@ avrebbe confuso due cose diverse per sempre.
 ### ① CENTRO
 È questo repo, alleggerito. Tiene solo quello che non si delega.
 
-Strategia e priorità. I soldi dell'azienda. I 128 senior e il loro governo. La memoria dei fatti. La
+Strategia e priorità. I soldi dell'azienda. I 131 senior e il loro governo. La memoria dei fatti. La
 tua Cabina.
 
 Smette di aprire il codice del sito. Smette di leggere le tabelle riga per riga. È il guadagno vero.

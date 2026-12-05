@@ -1,0 +1,161 @@
+# Il generatore di video di MyCity
+
+> **In breve.** Trasforma una scaletta in un reel finito, scegliendo da solo la clip migliore fra tre tentativi.
+> Senza scheda è tutto provato; sulla scheda vera manca la prima prova, che costa al massimo 2,50 dollari e aspetta la tua firma.
+
+## In parole semplici
+
+È il programma che trasforma una scaletta in un reel finito, cioè il video verticale breve di Instagram.
+Ogni clip è un pezzetto di video di 2-3 secondi.
+Non abbiamo costruito un'intelligenza artificiale nuova: nessuno la costruisce in un pomeriggio.
+Abbiamo fatto quello che fanno i generatori migliori, come Higgsfield: prendere i modelli aperti più forti e farli lavorare in fila, con un controllo a ogni passo.
+
+Un esempio vero: il piano di prova su Pane Quotidiano dura 12 secondi.
+Ha cinque scene: il pane appena sfornato, le mani al lavoro, la verdura, la vetrina e il tagliere.
+Le mani e la vetrina sono riprese vere del negozio; le altre tre scene le genera la scheda.
+Con una scheda vera costerebbe circa 94 centesimi e 66 minuti di noleggio (con il giudizio delle clip contato e i GB decimali). È una stima: i tempi veri si misurano alla prima prova.
+
+## Cosa cambia per te
+
+Prima un reel con le clip generate si faceva a mano, un pezzo alla volta.
+Si sceglieva la clip a occhio e i difetti si vedevano solo alla fine. Adesso la scelta fra le varianti la fa il giudice.
+Il reel non esce se la forma è sbagliata, e una scena bocciata dal giudice non entra nel reel.
+La scheda non lavora senza un tetto di spesa scritto e senza il prezzo vero all'ora; il programma si ferma da solo quando i minuti pagati dal tetto finiscono, e un guardiano a parte spegne la scheda a quel punto, anche se il programma cade (mai provato su vast.ai: vedi sotto).
+
+Le riprese vere restano al centro: le persone vere del negozio fanno il protagonista, l'intelligenza artificiale fa il contorno.
+
+## Cosa devi fare
+
+Niente, finché non vuoi la prima prova vera.
+Per farla servono due cose da te:
+
+- le due riprese del negozio chieste nella card delle riprese: le mani al lavoro e il pane davanti alla vetrina.
+  Vanno girate col telefono in verticale.
+- la firma sul tetto di spesa della prova su vast.ai (2,50 dollari): accendere la scheda costa soldi veri.
+
+## Cosa non ho verificato
+
+- **La parte sulla scheda vera non è mai stata provata.** Ho provato tutta la catena con un finto programma di generazione, che sbaglia apposta una clip su tre. Il giudice scarta quelle sbagliate e il reel esce verde.
+  Ma se i modelli veri si scaricano, se i nodi di ComfyUI hanno gli stessi nomi e quanto tempo ci mettono, lo dice solo la prima prova firmata.
+- **I costi sono stime**, non misure.
+- **Il giudice non vede tutto**: non vede le scritte inventate, il numero sbagliato di oggetti, la fisica sbagliata ma fluida. La clip vincente va sempre guardata a schermo intero prima del montaggio.
+- **Il giudice è stato rifatto dopo il secondo collaudo (4/12), ma è tarato su clip costruite apposta e su 15 pezzi di Wan in bassa risoluzione, non su clip vere di Wan a piena qualità.** Sul mio banco di 77 clip (41 buone, 36 difettose) boccia 2 buone su 41 e lascia passare 0 difettose su 36; il vecchio ne bocciava 20 e ne lasciava passare 14. Le due buone bocciate sono clip con particelle che cadono (sale, neve). Ma le soglie le ho scelte guardando proprio quelle clip: sono numeri ottimisti, il vero esame è la prima prova firmata. Una comparsa piccola o a basso contrasto la boccia dal 2,4% dell'immagine (prima dal 4,6% solo se bianca); con persone nella scena la soglia della comparsa lenta è tripla, perché una persona che entra è roba nuova per davvero.
+- **«Quasi immobile» è un compromesso.** Una clip senza nessun cambiamento è ferma; una spinta lenta, una luce che scalda o del vapore non lo sono. Ma una clip DAVVERO ferma con molta grana o molta compressione (rumore da 12 in su, compressione da 45 in su) sembra a questo giudice un vapore leggerissimo e passa: sulle 5 clip ferme-con-tanta-grana che ho provato, 5 passano. Abbassare la soglia le prenderebbe, ma riprenderebbe anche il vapore e la luce. La soglia sta in `FERMO_CAMBIO` (`giudice/giudice.py`).
+- **Il giudice a 32 fotogrammi al secondo l'ho provato con un raddoppio finto** (la media fra due fotogrammi vicini), non col RIFE vero.
+- **Queste prove non girano da sole** a ogni modifica: si lanciano a mano (il comando è sotto).
+- **Lo spegnimento da dentro la scheda è provato in parte.** Prova pagata del 5/12: la macchina 64149531 è sparita da sola 21 minuti dopo il noleggio, col programma ucciso con `kill -9`. L'ha distrutta il ponte (`ponte.py`: 20 minuti di silenzio, poi `DELETE https://console.vast.ai/api/v0/instances/$CONTAINER_ID/` con `Authorization: Bearer $CONTAINER_API_KEY`), quindi la chiave che vast.ai mette sulla scheda distrugge davvero. Il guardiano (`esegui.py --guardiano`) fa la STESSA chiamata, ma lui non è mai stato provato su vast.ai vera: l'ho provato col suo client vero (urllib) contro un vast.ai finto che registra la richiesta. Resta scoperto un solo caso: il programma muore E ponte e guardiano muoiono insieme (stessa chiave, stesso contenitore). L'ultima difesa `kill -TERM 1` (dopo tre distruzioni fallite) è una speranza, non una prova.
+- **Il programma che lancia la scheda** è `lancia.mjs` (sezione «Il lancio vero» sotto). Passa dal ponte n8n «AD · Ponte vast.ai», che non ho potuto provare qui: nelle prove c'è un ponte finto. Lo script `avvia.sh` e gli altri della scheda che finiscono sulla scheda sono quelli scritti da `prepara` nella cartella del lavoro: `lancia.mjs` si rifiuta di partire se sono più vecchi di quelli del generatore.
+- **Il preventivo conta il giudizio a 10 secondi per clip**, una stima: la prima prova pagata la misura (`esito.json`, `secondi.giudizio`).
+- **I byte esatti dei modelli** non li ho potuti chiedere ai server: il catalogo ha i pesi in GiB. Lo scarico controlla che il file sia lungo quanto dichiara il server, non quanto il catalogo.
+
+## Come lavora, in sette passi
+
+1. **La scaletta.** Si scrive un piano: cinque scene, cosa si vede, quanto dura ciascuna, quale scritta compare.
+   Il programma lo controlla prima di spendere un centesimo.
+   Ferma per esempio una prima scena di 3 secondi: è troppo lenta per tenere chi scorre.
+   Ferma anche una frase come «senza persone»: al modello fa comparire proprio le persone.
+2. **Tre tentativi per scena.** Per ogni scena generata la scheda fa tre clip diverse, veloci ed economiche.
+3. **Il giudice.** Un programma guarda le tre clip e dà un voto. Toglie punti se qualcosa compare dal nulla, di colpo o piano, se il muro si sposta a camera ferma, se un braccio entra dal bordo e resta, se la luce sfarfalla, se spunta un volto dove non deve esserci, se la clip è ferma del tutto.
+   Sono i difetti che Nicola ha visto il 4 dicembre. Guarda solo i secondi che vanno davvero nel reel: la coda che si butta non conta, e se la clip è più corta di quanto il reel ne usa il voto è 0. Le misure sono in tempo (un passo ogni 1/16 di secondo), non in fotogrammi: la stessa clip vale lo stesso a 16 e a 32 fotogrammi al secondo.
+4. **Il passaggio pieno.** Sulla scena più importante (la scena «eroe») si rifà la clip vincente con il modello lento, quello che rende di più.
+5. **L'ingrandimento.** Le clip vincenti delle scene promosse si portano alla risoluzione piena. Una scena bocciata non spende altri minuti di scheda.
+6. **Il montaggio.** Le clip generate e le riprese vere del negozio vanno in fila, con le scritte dove Instagram non le copre, il suono vero e il volume giusto.
+   Una scena bocciata dal giudice non entra, a meno che qualcuno la guardi a schermo intero e la accetti per nome.
+7. **Il controllo della forma.** Il reel finito passa dal controllo che usiamo per tutti i reel. Se è rosso, il reel non è finito.
+
+---
+
+## Dettagli tecnici
+
+Comandi (dalla cartella `creativi/generatore`):
+
+```bash
+node genera.mjs controlla esempi/pane-quotidiano.json
+```
+
+```bash
+node genera.mjs prova-finta esempi/pane-quotidiano.json
+```
+
+```bash
+node genera.mjs prepara esempi/pane-quotidiano.json --tetto 2.5
+```
+
+```bash
+node genera.mjs monta esempi/pane-quotidiano.json --uscite lavori/pq-pane-e-verdura/uscite --uscita reel.mp4
+```
+
+`monta` legge `esito.json` accanto alle uscite (o `--esito`) e `lavoro.json` accanto all'esito. Una scena da rifare entra solo con `--accetta-da-rifare <scena>`, dopo averla guardata.
+Una scena buona che la scheda non ha ingrandito non entra a 720×1280 in silenzio: serve `--accetta-non-ingrandite <scena>`, e il montaggio lo scrive fra gli avvisi.
+L'esito deve essere di QUESTO lavoro: la scheda scrive in `esito.json`, per ogni scena, l'`impronta` (la stessa di `lavoro.json`, in `giudizio.scene[id].impronta`) e la finestra `giudicato: {inizio, secondi}`. Se l'impronta manca o è diversa, o se il reel usa dei secondi che il giudice non ha guardato (per esempio dopo aver allungato una scena), `monta` esce 1 e dice di rifare il giro per quella scena. `prepara` in una cartella che ha già l'esito di un lavoro diverso sposta esito, uscite e lavoro vecchio in `archivio-<data>/`: non si cancella niente.
+Una scena generata non ha `da`: la clip parte sempre dal suo inizio (il piano lo ferma).
+
+Uscite: 0 tutto bene, 1 il piano o il reel non passano, 2 uso sbagliato o un pezzo che non parte.
+
+Sulla scheda (si accende con `avvia.sh`, che prima di installare qualsiasi cosa accende il guardiano dello spegnimento):
+
+```bash
+PREZZO_ORA=0.45 bash scheda/avvia.sh
+python3 scheda/esegui.py --lavoro lavoro.json --comfy /workspace/ComfyUI --prezzo-ora 0.45
+```
+
+Il prezzo vero all'ora è obbligatorio (finito, fra 0,05 e 10 $): senza, o con un prezzo sbagliato, uscita 2. In `prepara` lo stesso prezzo si passa con `--prezzo-ora`, così preventivo e minuti si contano al prezzo della scheda che si noleggia.
+
+**Lo spegnimento.** Il programma `esegui.py` NON spegne la scheda e quando finisce la scheda resta accesa e costa: chi la lancia (di norma `lancia.mjs`) riporta a casa `uscite/` ed `esito.json` e la DISTRUGGE. Il tetto però non dipende da lui: `avvia.sh` lancia un processo a parte (`esegui.py --guardiano`, scrive `guardiano.json` e `guardiano.log`) che, quando i minuti pagati dal tetto sono finiti, fa la DELETE diretta su vast.ai con la chiave dell'istanza (NON usa il programma `vastai`: senza `-y` chiede «[y/N]», scrive «Aborted.» ed esce 0, e il guardiano si crederebbe riuscito: quarto collaudo, R1). Conta riuscita solo con risposta 200 e `success` vero, oppure 404; altrimenti riprova ogni 20 secondi e, dopo tre tentativi falliti, prova l'ultima difesa (`kill -TERM 1`, mai verificata). **Un solo margine:** `MARGINE_GUARDIANO_S` in `lancia.mjs` (0 = al tetto esatto); lo scrive in `avvia.sh` insieme a `TRAFFICO_VERO` (traffico VERO della scheda scelta: lo stesso conto di `lancia.mjs` e di `esegui.py`, così il guardiano scatta DOPO il programma) e a `NOLEGGIATA_ALLE` (il guardiano conta dal noleggio, non dall'avvio del contenitore). Se `CONTAINER_ID` o `CONTAINER_API_KEY` mancano, `avvia.sh` non parte (uscita 3) e stampa il comando per distruggere a mano: dal tuo computer `vastai destroy instance <ID dell'istanza> -y`, oppure il pulsante nel pannello di vast.ai. Solo chi lo scrive esplicitamente (`SPEGNIMENTO_A_MANO=si`) parte senza guardiano, impegnandosi a distruggere lui (`lancia.mjs` però non va avanti su una scheda così). `esegui.py` non lavora se il guardiano non è vivo. `node genera.mjs prepara` stampa lo stesso avviso.
+
+### Il lancio vero: `lancia.mjs` (🔴 spende soldi veri: serve la firma di Nicola e un tetto in dollari)
+
+`lancia.mjs` noleggia la scheda su vast.ai, ci carica il lavoro, lo segue, riporta a casa le clip e **distrugge** la scheda. Il lancio vero dura 2,5-3,5 ore: **va lanciato staccato dal terminale**, così chiudere la finestra, la chat o la connessione non lo uccide:
+
+```bash
+# 1. il lavoro fresco (copia nuova degli script della scheda; lavori/ non sta nel deposito):
+cd creativi/generatore
+node genera.mjs prepara piani/lancio-piacenza-accesa.json --tetto 3 --cartella lavori/lancio-accesa
+# 2. il preventivo, che non noleggia e non spende (leggere offerte e credito va bene):
+NODE_USE_ENV_PROXY=1 node lancia.mjs lavori/lancio-accesa --tetto 3 --credito-minimo 19 --max-prezzo 1
+# 3. il lancio vero, staccato (solo dopo la firma). setsid + nohup + uscita su file + stdin chiuso:
+NODE_USE_ENV_PROXY=1 setsid nohup node lancia.mjs lavori/lancio-accesa --tetto 3 --credito-minimo 19 --max-prezzo 1 --via > lancio-accesa.log 2>&1 < /dev/null &
+# 4. guardarlo da fuori (non tocca niente): a che punto è, quanto ha speso, che macchina c'è
+node lancia.mjs --stato
+tail -f lancio-accesa.log     # il registro è anche in lavori/lancio-accesa/lancia.log
+```
+
+`NODE_USE_ENV_PROXY=1` serve solo nei contenitori cloud. Alla fine guarda che il pannello di vast.ai mostri **zero macchine** e che l'uscita del programma sia 0 (4 vuol dire «una macchina è rimasta accesa»: l'id e il comando per distruggerla a mano stanno nel log e nel file `.lancia.blocco`).
+
+**Cosa lo tiene sicuro.**
+- **Terminale chiuso (SIGHUP), uscita chiusa (EPIPE), Ctrl-C, SIGTERM, eccezione imprevista:** distrugge la macchina prima di uscire (codici 129, 143, 130, 3). Il registro va anche su `lancia.log`.
+- **SIGKILL o contenitore morto:** subito dopo il noleggio `.lancia.blocco` contiene l'id della macchina e il comando per distruggerla; il lancio dopo la distrugge per prima (e, se il programma è morto mentre noleggiava, cerca la macchina con la nostra etichetta). Sulla scheda, `ponte.py` la distrugge da solo dopo 20 minuti senza chiamate.
+- **Il prezzo è col disco intero:** `dph_base + storage_cost × disco / 720`, non il `dph_total` di vast.ai (che conta 8 GB); in corsa vale il più alto fra questo e quello dell'istanza.
+- **La distruzione non si arrende:** riprova per circa 12 minuti con attese crescenti; se resta una macchina l'uscita è 4, anche dopo un Ctrl-C.
+- **Il guardiano sulla scheda** chiude al tetto esatto, contando dal noleggio e col traffico vero, dopo che `lancia.mjs` si è già fermato 0,2 $ prima (da 9,6 a oltre 18 minuti prima): mai oltre i dollari firmati. Se il guardiano doveva aver distrutto da più di 2 minuti e la scheda risponde ancora, `lancia.mjs` lo scrive in maiuscolo e distrugge lui; una scheda che dice «spegnimento a mano» (nessun difensore sulla scheda) non si usa: scarica e distrugge.
+- **Lo scarico nel giro ha una scadenza** (un minuto per giro, un tentativo per file, un file che non arriva due giri di fila aspetta lo scarico finale) e si ferma se la spesa arriva al limite. Una scheda che il guardiano ha distrutto non finisce fra le `schede-scartate.json`; una che non si accende sì.
+- **Ogni chiamata ha un tempo massimo,** lo scarico di emergenza dura al più 3 minuti, un 429 si riprova, e senza notizie nuove dalla scheda per 30 minuti si distrugge.
+- **Lo scarico non scrive fuori dalla cartella del lavoro:** nomi con `..`, percorsi assoluti, nomi strani e collegamenti (symlink) si rifiutano.
+
+Le prove (`test/lancia.test.mjs`) girano contro un vast.ai e un ponte finti e non spendono. `test/mutanti-lancia.mjs` rompe il programma apposta, un pezzo alla volta, e dice quali rotture le prove non vedono.
+
+
+`esegui.py` rifiuta un lavoro senza tetto, con un tetto oltre i 20 $, col preventivo sopra il tetto, o che al prezzo vero non ci sta nei minuti pagati (con un margine del 10%: uscita 2, e dice a che tetto ci starebbe). I minuti li ricava dal tetto e dal prezzo, tolti traffico e i 15 minuti di preparazione e chiusura, e si ferma quando finiscono: anche a metà di un grafo, di uno scarico, di un giudizio, di un ingrandimento. `--solo-controlli` stampa i conti in JSON ed esce.
+
+Uscite: 0 tutte le scene buone e ingrandite; 1 qualche scena da rifare, mancante o non finita, o tempo finito; 2 uso sbagliato, tetto o prezzo; 3 caduto, interrotto (Ctrl-C, SIGTERM) o ComfyUI bloccata. `esito.json` dice sempre la verità: `stato` (`concluso`, `tempo_finito`, `comfy_bloccata`, `interrotta`, `caduta`), `completo`, `incompleto`, `uscita`, `errore`; ogni giro riparte da zero su questi campi. Se un grafo non finisce nel suo tempo (circa tre volte la stima) o tre errori uguali si ripetono di fila, la scheda si ferma (`comfy_bloccata`) invece di provare tutti i grafi.
+
+**Ripartire.** Si può rilanciare: rifà solo quello che manca, ma solo se è lo stesso lavoro. Ogni scena ha un'impronta (`lavoro.json`, `giudizio.scene.<id>.impronta`: sha256, 16 caratteri, di grafi, semi, foto di partenza, secondi, `da`, camera) e ogni grafo la sua. Se l'impronta cambia, le clip vecchie vanno in `uscite/<scena>/archivio/<data>/` (mai cancellate) e si rifanno. `esito.json` porta per ogni scena `impronta` e `giudicato: {inizio, secondi}`, la finestra che il giudice ha guardato davvero: il montaggio rifiuta una scena promossa se l'impronta manca o non coincide. L'immagine chiave su una scheda nuova si ricopia da `uscite/<scena>/chiave.png`; si scaricano solo i modelli dei pezzi che mancano.
+
+**Lo scarico dei modelli** sta dentro l'orologio, riprende da dove era (`.part`, `Range`), controlla la lunghezza sul `.part` PRIMA di metterlo al suo posto e non accetta un file più corto di quello che dichiara il server. I pesi del catalogo sono in GiB (`gib`), i GB decimali del preventivo ne derivano.
+
+| Pezzo | File | Cosa fa |
+|---|---|---|
+| Regia | `lib/piano.mjs` | controllo del piano: gancio ≤ 2,5 s, 9-30 s, clip generate ≤ 4 s, numeri e sì/no col tipo giusto, niente negazioni né obiettivi fotografici nei prompt, una scena un'azione, camera dal menu, consenso per le persone vere e generate, percorsi relativi, scritte che stanno nel reel, almeno un suono |
+| Scritte | `lib/scritte.mjs` | come vanno a capo (18 caratteri, 3 righe, parole fino a 22) e quali caratteri il font ha davvero (legge la tabella `cmap` del font: le emoji si rifiutano prima di disegnarle): la usano il controllo del piano e il montaggio |
+| Grafi | `lib/comfy.mjs` | grafi ComfyUI per Wan 2.2 da immagine a clip (veloce a 4 passi, pieno a 20) e per l'immagine chiave; `controllaGrafo` |
+| Modelli | `lib/modelli.mjs` | cosa scaricare, licenze, peso |
+| Lavoro | `lib/lavoro.mjs` | dal piano a `lavoro.json`: semi fissi (sha256 di piano/scena/variante), varianti, passaggi pieni solo sulle scene eroe |
+| Conto | `lib/conto.mjs` | preventivo (scala coi fotogrammi della clip, conta il giudizio) e tetto (numero finito, al massimo 20 $, solo cifre con punto o virgola): senza tetto non si prepara niente; `minutiConcessi`, `controllaMinuti` e `controllaPrezzoOra` sono i conti che rifà la scheda |
+| Scheda | `scheda/avvia.sh`, `scheda/esegui.py` | sulla scheda: `avvia.sh` accende il guardiano dello spegnimento e prepara ComfyUI; `esegui.py` controlla tetto, prezzo e minuti, scarica, genera (una variante che fallisce non ferma le altre), giudica, passaggio pieno, ingrandisce le scene buone (SeedVR2, altrimenti ffmpeg), si ferma quando il tempo pagato finisce e scrive `esito.json` (anche dopo una caduta); si può rilanciare |
+| Giudice | `giudice/giudice.py` | voto 0-100 con flusso ottico (OpenCV), solo sui secondi che vanno nel reel e con un passo di 1/16 di secondo: comparsa di colpo e piano (contro il fotogramma di 1 e 1,5 s prima, allineato a catena; ciò che si scopre accanto a qualcosa che si muove non conta), ingressi dai bordi (non con persone), sfondo mosso (8 riquadri, conta il terzo), volti, fermo (non cambia niente: né macchie né luce), sfarfallio (luce che sale e scende), sfocato |
+| Montaggio | `lib/montaggio.mjs` | prima i cancelli (scene promosse dal giudice, riprese lunghe abbastanza e col suono, file audio presenti), poi 1080×1920 a 30 fps, colore e grana uguali per tutti, scritte nella zona sicura (14% alto, 30% basso) disegnate come sono scritte (anche «%»), suono della ripresa (`"suono": "ripresa"`), musica sotto la voce, −14 LUFS in due passate; poi `controlla-reel.mjs`, verde solo con un referto vero |
+| Prova | `prova/comfy_finto.py` | ComfyUI finto: controlla i grafi come quello vero (ingressi, tipi dei collegamenti, valori ammessi) e sbaglia apposta le clip veloci col seme divisibile per 3, a turno di colpo o in dissolvenza; per le prove della scheda `--difetto-ogni`, `--errore-ogni`, `--lento` |
+
+Prove: `node --test "creativi/generatore/test/*.test.mjs"` (su Node 22 serve il glob fra virgolette: la cartella da sola non basta). Dentro ci sono la prova finta da cima a fondo (qualche minuto), `test/scheda.test.mjs` (la scheda e i soldi: guardiano, prezzo, minuti, scarico, ripartenza; circa sei minuti, con un `vastai` finto e il ComfyUI finto), `test/giudice.test.mjs` (clip costruite a 32 fotogrammi al secondo: il giudice, il cancello dell'esito, le scritte e i prompt) e `test/lancia.test.mjs` (il lancio su vast.ai con vast.ai e ponte finti). Nessuna spende. Le prove segnate G1-G19, S1-S13 e N1-N13 vengono dai collaudi indipendenti del 4/12: ognuna diventa rossa se il difetto torna.
+
+La cartella `lavori/` (i lavori preparati) non va nel deposito.
