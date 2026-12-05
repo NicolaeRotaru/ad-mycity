@@ -2693,3 +2693,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Fatto dall'AD:** 22 fatti riscritti nel registro, con la caccia sulle frasi vecchie; memoria, strategia, generatore delle proposte, controllo del kit di visita e testi social di gennaio riscritti nella stessa proposta di unione.
 - **Proposte dell'AD da confermare:** la versione gratis basta per uscire dalla demo; nella versione gratis sito e analisi sono quelli che dava il Business, nell'abbonamento quelli del Premium; lo standard Premium dei social vale per l'abbonamento, e la versione gratis ha la stessa cura in quantità minore.
 - **Colore:** rosso, perché tocca i prezzi, ed è firmato da Nicola. Il cambio del canone di Caffè di Piacenza nel database è la card #327. Il sito e i flussi aspettano il suo via.
+
+## 2026-12-06 00:28 — Listino nuovo: terza passata sulle proposte, «ok 327» e via al sito (🔴 firmato da Nicola)
+- **Cosa:** Nicola ha scritto «fai la terza passata, ok 327, via al sito».
+- **Terza passata:** il collaudo aveva bocciato la seconda (tre difetti gravi: il controllo delle proposte saltava le frasi con un concorrente o un incasso; la riga sul pagamento con l'importo fisso; la coda delle azioni oltre i 200.000 caratteri). La regola delle due ondate chiedeva la sua firma per la terza: firmata.
+- **«ok 327»:** Caffè di Piacenza passa da 200 a 100 euro dal canone che parte il 27/12. Il database cambia solo con la migrazione del sito, col suo «ok migrazioni».
+- **Via al sito:** parte la sessione che porta il listino nuovo sul sito MyCity, sul sito di SDG e nei flussi n8n, col brief `consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md`. Prima il giro di mappa, le scelte da confermare e il preventivo; niente codice prima.
+- **Colore:** rosso, perché tocca prezzi e soldi veri. Firmato da Nicola.

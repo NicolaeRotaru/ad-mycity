@@ -33,6 +33,8 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ### 🔴 #327 — Abbassa a 100 euro il canone di Caffè di Piacenza dal mese prossimo · ⏳ accodata 2026-12-05 23:30 · @contabilita
 
+**Approvata da Nicola il 2026-12-06 00:28 («ok 327»).** Il canone non si cambia a mano: lo cambia la migrazione della sessione del sito, che porta il sito al listino nuovo e parte col «ok migrazioni» di Nicola. Deve girare prima del 27/12, quando parte il canone da 100 euro. La card si archivia quando il canone in Admin dice 100 euro.
+
 **In parole semplici.** Stasera hai deciso il listino nuovo: un abbonamento solo, da 100 euro al mese. Caffè di Piacenza oggi paga il Business a 200 euro al mese, in contanti, dal 27 novembre. Hai detto che passa a 100 euro dal prossimo mese. Nel database il suo canone dice ancora 200 euro.
 Esempio: il mese di novembre-dicembre, già incassato a 200 euro, resta com'è. Il canone successivo, quello che parte il 27 dicembre, è di 100 euro.
 
