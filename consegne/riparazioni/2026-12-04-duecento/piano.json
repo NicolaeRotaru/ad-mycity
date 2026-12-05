@@ -2450,6 +2450,7 @@
             "app/api/cron/operational-alerts/route.ts",
             "app/api/health/route.ts",
             "docs/runbook.md",
+            "lib/indirizzo-immagine-ammesso.ts",
             "lib/indirizzo-immagine-ammesso.ts:34",
             "lib/logger.ts",
             "lib/rate-limit.ts",
