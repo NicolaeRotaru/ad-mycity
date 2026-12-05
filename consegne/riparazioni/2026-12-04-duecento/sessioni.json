@@ -117,7 +117,7 @@
     "R16": {
       "id": "session_015BmpnYqBtdeFb33LAnbusY",
       "ramo": "claude/epic-cori-yoitk2-duecento-m16",
-      "ramo_prove_comuni": "claude/epic-cori-yoitk2-duecento-m16-prove-comuni",
+      "prove_comuni": "nessun ramo a parte: lo SHA a 5 voci resta nella storia di m16, scritto da R16 nel messaggio finale",
       "onda": 2,
       "aperta": "2026-12-05 08:25",
       "limite_usd": 20
@@ -125,7 +125,7 @@
     "R17": {
       "id": "session_015BmpnW8Yq6rvxHkhkgNSne",
       "ramo": "claude/epic-cori-yoitk2-duecento-m17",
-      "ramo_prove_comuni": "claude/epic-cori-yoitk2-duecento-m17-prove-comuni",
+      "punta_prove_comuni": "cf40f80f922133029c4c34dbd3731cf7b979517",
       "onda": 2,
       "aperta": "2026-12-05 08:25",
       "limite_usd": 20

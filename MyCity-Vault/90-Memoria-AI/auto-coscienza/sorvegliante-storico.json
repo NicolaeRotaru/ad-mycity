@@ -2,15 +2,6 @@
   "_cosa_e": "La memoria lunga del sorvegliante: una riga per sessione archiviata, con le voci che sono rimaste aperte. Il battito vive fuori da git e muore con la copia; questo no.",
   "sessioni": [
     {
-      "quando": "2026-11-07T08:40:29.908Z",
-      "scatti": 186,
-      "voci": 2,
-      "per_classe": {
-        "prova-accecata": 2
-      },
-      "mai_risolte": []
-    },
-    {
       "quando": "2026-11-07T08:55:58.102Z",
       "scatti": 210,
       "voci": 2,
@@ -1433,7 +1424,14 @@
       "voci": 0,
       "per_classe": {},
       "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-05T08:33:59.260Z",
+      "scatti": 103,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
     }
   ],
-  "aggiornato": "2026-12-05T07:05:29.179Z"
+  "aggiornato": "2026-12-05T08:33:59.405Z"
 }

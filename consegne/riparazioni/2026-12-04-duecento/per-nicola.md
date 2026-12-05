@@ -100,8 +100,15 @@ Non li ho riletti sul codice di main del sito @ ffc6eae5eeae.
   Il codice c'è già. La copia di ogni giorno ha bisogno della chiave di servizio come segreto del deposito su GitHub, e quel segreto oggi manca. Metterlo è di Nicola.
 
 ### Nuove dall'onda 2 (aggiunte 2026-12-05 09:10)
-- **Firma «prove_comuni» per l'onda 2** (chiesta dall'AD il 2026-12-05 08:45): per chiudere R14-001…005 (gravi), R16-001…003 e R17-003 serve cambiare una riga in prove che controllano anche file di altri riparatori. Senza firma queste voci tornano serve_file_altrui; i commit restano sui rami `…-m14-prove-comuni`, `…-m16-prove-comuni`, `…-m17-prove-comuni`, pronti a rientrare.
+- **Firma «prove_comuni» per l'onda 2** (chiesta dall'AD il 2026-12-05 08:45): per chiudere R14-001…005 (gravi), R16-001…003 e R17-003 serve cambiare una riga in prove che controllano anche file di altri riparatori. Per R14 la firma deve coprire anche la regola «prova_esistente_altrui» (una prova: ogni-servizio-ha-la-sua-voce-nel-menu). Senza firma queste voci tornano serve_file_altrui. I commit sono pronti a rientrare: R14 sul ramo `…-m14-prove-comuni` @ fc674242, R17 nella storia di m17 @ cf40f803, R16 nella storia di m16.
 - **R19-002** (minore): il modulo di contatto e la porta usano due indirizzi diversi per SUPPORT_EMAIL. La correzione è pronta (commit 767707d sul ramo m19, tolto con un revert): aspetta la risposta sul dominio vero di SUPPORT_EMAIL su Vercel. Se «il modulo come la porta»: `git cherry-pick 767707d` più allineare route.ts:116.
 - **R19-003** (minore): aprire /rider/onboarding al fattorino non ancora approvato ribalta la decisione 1 del 26/10 (decisione-portiere.ts:287-292). Per il sì: due righe, scritte nel referto di R19. Per il no: togliere 'rider' da RUOLI_DELL_ISCRIZIONE in app/api/auth/signup/route.ts:10.
 - **R15-003** (grave, soldi): nel ritiro pagato in contanti, con la commissione non ancora regolata, il debito del negozio comprende anche la commissione della parte rimborsata. Viene dalla regola della migrazione 999zl: va confermato.
-- **Migrazioni 999zr** di R15-001, R15-003, R15-005 e R17-004: l'SQL esatto è nei referti. Quando applicarle lo decide Nicola, con «ok migrazioni».
+- **Migrazioni 999zr** di R13-005, R14-006, R15-001, R15-003, R15-005, R17-004, R18-002 e R21-002: l'SQL esatto è nei referti. Quando applicarle lo decide Nicola, con «ok migrazioni».
+- **R14-006** (minore, soldi): quando lo sconto di MyCity supera quello che si addebita, chi versa la differenza? La domanda è nel referto di R14.
+- **R18-008** (minore): il peso netto va reso obbligatorio sui prodotti confezionati? Il prezzo al chilo c'è già.
+- **R20-003** (minore): nei giorni festivi, Sant'Antonino compreso, i negozi chiudono da soli? Oppure il negozio può restare aperto, o ognuno usa le sue chiusure negli orari?
+- **R20-004** (minore): che soglia vale per i negozi che hanno scritto da 1 a 3 giorni d'orario, tutti vuoti? La regola di oggi la fissa una prova esistente.
+- **R21-002** (minore): in «Venduto da» manca l'email del negozio, e nessuna fonte pubblica la dà. Si mostra la PEC, o un campo nuovo «email per i clienti»? L'SQL del campo nuovo è nel referto di R21.
+- **R21-001** (minore): i dati del link di pagamento valgono un'ora, poi si cancellano. Un'ora va bene?
+- **R21-004** (minore): per chiuderla va acceso il CAPTCHA in Supabase, una scelta già scritta in app/sign-up/azioni.ts:21-23. R21 ha tre note riservate su questa voce: stanno solo in chat, e vanno lette prima di applicare la sua diff.
