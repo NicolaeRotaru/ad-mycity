@@ -339,6 +339,8 @@ un elenco che da qui non si vede: il loro stato non è verificato.
 
 | Ruolo | Id |
 |---|---|
+| AD, sessione «Servizi gratuiti e abbonamento» (05/12): listino nuovo, terza passata sulle proposte (ad-mycity#1230) | `session_01R8112MMmowu1HtovTXJCYT` |
+| Regista del listino nuovo sul sito, «Listino sito primo» (06/12 00:40, etichetta `listino-05-12`): giro di mappa, scelte e preventivo; niente codice prima del via. Nata senza ultracode: il prompt `/effort ultracode` ora viene rifiutato da create_session | `session_01R8112KUU5ZpHhYeUujS5BK` |
 | AD, sessione «Difetti rimasti e risolvibili» (29/11): domande di Nicola e unioni | `session_015BmpnWFwbHRBXuK9B7HRYz` |
 | Regia della riparazione degli 89 difetti della macchina (29/11, ramo `claude/great-dijkstra-2yfhmx-riparazione`, tetto 300 $) | `session_015BmpnXbfHGRgmfetKM2erg` |
 | «Sito, piano e analisi automatici all'accettazione», PR su mycity | `session_01R8112Kun6Wo8nBHSChBjwv` |
@@ -362,6 +364,7 @@ un elenco che da qui non si vede: il loro stato non è verificato.
 ## La quota
 | Quando | Chi l'ha vista | Stato |
 |---|---|---|
+| 06/12 00:40 | AD (`…MMmowu1HtovTXJCYT`, «Servizi gratuiti e abbonamento») | avviso sul limite settimanale fino al 09/12 alle 02:00, niente uso extra, nessun blocco. La sessione è a 38,78 $. Per questo la sessione del sito parte con un tetto di 20 $ per il solo giro di mappa. Detto a Nicola nel messaggio dopo |
 | 03/12 17:15 | Regia della radiografia (`…VdkyKx7Mnm8H5x47H`) | limite settimanale `allowed`, niente uso extra, nessun blocco. Nicola in app: sotto il 40%. Prima del via all'onda 3 |
 | 03/12 02:00 | AD (sessione «chiudi i gravi del sito», `…m6CRB`) | avviso sul limite settimanale fino al 09/12 alle 02:00, niente uso extra, nessun blocco. La sessione è a 48,68 $. Detto a Nicola nel messaggio dopo l'ondata 2 |
 | 26/11 23:50 | Goku (`…V6RomU`) | avviso sul limite settimanale fino al 03/12 alle 10, niente uso extra, nessun blocco; uguale nella settima regia, in R21 secondo e in KS02. Detto a Nicola alle 23:50 |
