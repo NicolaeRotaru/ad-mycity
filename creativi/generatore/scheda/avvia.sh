@@ -145,7 +145,7 @@ if python3 -c "import triton" 2> /dev/null; then
   if ! TRITON_ERR="$(python3 -c "from triton.runtime import driver; driver.active.get_benchmarker()" 2>&1)"; then
     # gcc scrive il suo errore («cannot find -lcuda», «Python.h: No such file») PRIMA del traceback di triton, lungo una
     # trentina di righe: la coda da sola non dice il perché. Si riportano le righe d'errore, poi le ultime 3.
-    grosso "❌ triton non riesce a compilare il suo pezzetto per la GPU: ComfyUI morirebbe subito." "compilatore che triton userebbe: ${CC:-$(command -v gcc || command -v clang || echo 'NESSUNO (gcc non è installato: guarda la riga di apt in avvia.log)')}. Righe d'errore, poi la fine:"
+    grosso "❌ triton non riesce a compilare il suo pezzetto per la GPU: ComfyUI morirebbe subito." "compilatore che triton userebbe: ${CC:-$(command -v gcc || command -v clang || echo 'NESSUNO (gcc non è installato: guarda la riga di apt in registro.txt)')}. Righe d'errore, poi la fine:"
     { printf '%s\n' "$TRITON_ERR" | grep -E -i 'error|fatal|cannot find|no such file|undefined reference' | grep -v -E '^\s*(File |raise |\^)' | tail -n 20 || true; } >&2
     printf '%s\n' "$TRITON_ERR" | tail -n 3 >&2
     exit 8

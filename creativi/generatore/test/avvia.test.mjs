@@ -38,7 +38,7 @@ http.server.HTTPServer(("127.0.0.1", port), H).serve_forever()
 
 let porta = 18950;
 /** Una scheda finta: cartelle, programmi finti nel PATH, torch finto. Ritorna l'ambiente per lanciare avvia.sh. */
-function schedaFinta(nome, { main, cambiaTorch = false, tritonRotto = false }) {
+function schedaFinta(nome, { main, cambiaTorch = false, tritonRotto = false, senzaLdconfig = false }) {
   const W = join(BASE, nome);
   const BIN = join(W, 'bin'), LIB = join(W, 'lib'), LAVORO = join(W, 'lavoro');
   mkdirSync(BIN, { recursive: true }); mkdirSync(join(LIB, 'torch'), { recursive: true });
@@ -94,6 +94,7 @@ active = _Attivo()
   stub('git', `case "$1" in clone) d="$4"; mkdir -p "$d/.git" "$d/custom_nodes"; cp "${join(W, 'main-finto.py')}" "$d/main.py"; echo "requests" > "$d/requirements.txt";; esac\nexit 0`);
   stub('pip', `echo "$@" >> "${join(W, 'pip-chiamate.txt')}"\n${cambiaTorch ? `echo "2.9.0+cu130" > "${join(LIB, 'torch', 'versione.txt')}"` : 'true'}\necho "output di pip finto" \nexit 0`);
   stub('apt-get', 'exit 0');
+  if (senzaLdconfig) stub('ldconfig', 'exit 127'); // come se ldconfig non ci fosse
   if (tritonRotto === 'libcuda') stub('ldconfig', `printf '\\tlibcuda.so.1 (libc6,x86-64) => %s\\n' "${join(W, 'cuda', 'libcuda.so.1')}"`);
   writeFileSync(join(LAVORO, 'guardiano.json'), JSON.stringify({ pid: 1 })); // il guardiano non serve a queste prove: avvia.sh lo salta
   const env = { PATH: `${BIN}:${process.env.PATH}`, HOME: W, PYTHONPATH: LIB, LAVORO, COMFY: join(W, 'ComfyUI'), PORTA: String(porta++), PREZZO_ORA: '0.47',
@@ -181,6 +182,13 @@ describe('avvia.sh · ComfyUI morto, lento, e torch che non deve cambiare', () =
     assert.match(r.out, /collegamento creato accanto/);
     assert.match(r.out, /triton compila: ok/);
     assert.ok(existsSync(join(s.W, 'cuda', 'libcuda.so')), 'libcuda.so doveva esserci accanto a libcuda.so.1');
+  });
+
+  test('senza ldconfig lo script NON esce muto: il controllo di triton gira lo stesso e dice la causa (uscita 8, non 127)', async () => {
+    const s = schedaFinta('triton-senza-ldconfig', { main: mainLento(1), tritonRotto: 'compilatore', senzaLdconfig: true });
+    const r = await avvia(s);
+    assert.equal(r.codice, 8, r.out + r.err);
+    assert.match(r.err, /Failed to find C compiler/);
   });
 });
 
