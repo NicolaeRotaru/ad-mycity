@@ -2586,6 +2586,12 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Dodici voci, il seguito:** la sessione aprirà due richieste nuove, con la migrazione 999zq. I vecchi rami `claude/mycity-insert-12-elements-iftinu` non vanno uniti: hanno ancora una migrazione col numero 999zp, che è già di un'altra.
 - **Migrazioni:** nessuna nuova stanotte. L'ultima in produzione resta la 999zp, delle 22:02.
 
+## 2026-12-05 00:55 — Riparazione dei difetti del sito del 4/12: onda 1 chiusa, il resto aspetta Nicola
+- **Esito:** su 132 voci se ne chiudono 23, cioè 19 riparate adesso e 4 già a posto. Spesa 465,66 $, quindi 20,2 $ per voce chiusa contro un preventivo di 9-12 $. Il controllore C01 non toglie nessuna chiusura. Ha trovato 12 difetti nuovi minori e 0 gravi.
+- **🟡 fatto dall'AD:** il ramo del sito dell'onda (mycity#421) ha ricevuto main @ e3b4e39, cioè la #419 e la #422, senza conflitti. Il titolo e il corpo della PR ora dicono che è pronta per l'unione di Nicola. Resta in bozza finché le prove sul nuovo commit non sono verdi.
+- **Fermi:** il giro di correzione e l'onda 2. Sopra 12 $ a chiusa decide Nicola: A (ci si ferma), B (giro mirato, circa 150 $, consigliato) o C (onda 2 più le voci mai toccate, circa 350-450 $).
+- **Nomi delle migrazioni:** main ha preso `999zp` e `999zq`. Un'onda delle migrazioni di questa campagna parte da `999zr`.
+- **Promemoria:** quello della regia per sorvegliare C01 è disattivato, non cancellato.
 ## 2026-12-05 00:45 — Le dodici voci: fondamenta e quattro pagine nel pannello del negozio, pronte da unire (🟡, l'unione e la migrazione restano a Nicola)
 - **Chi e quando:** l'AD (`session_01R8112NhZCpJ5DMoVT9B2g5`), su due richieste di Nicola: «le fondamenta in verità» (22:20) e «crea anche tutte le pagine dentro la pagina del venditore» (23:40). Per le pagine ha scelto la pagina «Le 12 voci» più tre pagine nuove, e per le persone «solo l'elenco per ora».
 - **Cosa ho fatto:** la migrazione 999zq (note sui clienti, numeri dichiarati, persone, vendite al banco, strumenti usati, vendite online dell'anno) e le quattro pagine. Tutto nella richiesta mycity#422, ramo `claude/fondamenta-undici-voci-179642128417413`.
@@ -2604,6 +2610,12 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Errore dell'AD, corretto:** alle 23:50 l'AD aveva detto «nessuna macchina accesa». Aveva letto l'elenco vecchio di vast.ai, che torna vuoto anche quando una macchina c'è. Quello giusto è /api/v1/instances/.
 - **Per Nicola:** il codice dell'esportazione dice che non è ancora deciso se le note di un negozio su un cliente vadano date anche a quel cliente, quando chiede i suoi dati. È una scelta legale.
 
+## 2026-12-05 01:45 — Riparazione del sito del 4/12: l'onda 1 è unita e chiusa nel registro
+- **🔴 firmato da Nicola:** ha unito mycity#421 alle 01:37. Il sito si è pubblicato con le 19 riparazioni.
+- **Registro:** la regia terza ha scritto 19 chiusure con `chiudi-sito` e 82 difetti nati. Il perimetro scende da 177 voci aperte a 154. Tre prove scelte a caso passano sul sito unito.
+- **🟡 fatto dall'AD:** i 12 referti dei riparatori sono entrati nel sito con l'unione, perché la ricetta d'unione non toglieva la cartella `.riparazione/`. Ho aperto mycity#423, che li toglie. Le copie identiche restano in ad-mycity. La firma è di Nicola.
+- **Lezione:** la ricetta d'unione deve finire togliendo `.riparazione/`, come dice il passo 7 della skill. Questa volta l'unione l'ha fatta l'AD a mano e il passo è saltato.
+- **Fermi:** il giro di correzione e l'onda 2 aspettano la scelta A, B o C. La regia terza ha passato il tetto di contesto: alla scelta l'AD apre la quarta.
 ## 2026-12-05 01:55 — Notte: unita la prima onda della riparazione dei difetti del sito (🔴 firmato da Nicola)
 - **Chi e quando:** Nicola, alla sessione «Review PR e migration», ha scritto «continua» alle 21:40. Vale la sua frase del mattino sulle unioni.
 - **Cosa:** unita la mycity#421 alle 01:37: la prima onda della riparazione del 4/12, con 19 difetti chiusi. Dodici sessioni hanno riparato, quattro hanno collaudato, e un controllore ha ricontrollato il lavoro unito. Le nove riparazioni che rompevano altro erano già state tolte.
@@ -2621,6 +2633,29 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **La spesa della notte:** la sessione video ha speso in tutto 0,289 $ su 3 $, quindi ne restano 2,71 $. Alle 02:04 su vast.ai non c'è nessuna macchina accesa.
 - **Cosa succede adesso:** il tecnico ripara tre cose sul ramo `claude/video-clip-vere-179643105311725`. I registri della scheda devono tornare sempre a casa, il programma non deve aspettare un ComfyUI morto, e la versione di torch resta quella dell'immagine. Poi un altro collauda, e solo dopo si rilancia.
 
+## 2026-12-05 07:58 — Riparazione del sito del 4/12: Nicola sceglie C, parte l'onda 2 (🔴 firmato da Nicola)
+- **Scelta:** alle 07:56 Nicola ha scritto «C». L'onda 2 prende le 45 voci rimaste e le 62 dell'onda 1 che nessuno ha toccato, circa 107. Il giro di correzione non parte.
+- **Tetto:** 450 $ per tutta l'onda, la cifra massima che Nicola ha visto scegliendo. Con le misure dell'onda 1 non basta per tutte le 107: si fanno prima i bloccanti e i gravi.
+- **Perché lo stesso, sopra 12 $ a chiusa:** la soglia dice che decide Nicola, e Nicola ha deciso conoscendo i 20 $ a chiusa dell'onda 1.
+- **Cosa cambia rispetto all'onda 1:** lotti da circa 6 voci, perché quelli da 16 si fermavano a 6; l'unione sul sito la fa l'AD; la ricetta d'unione toglie `.riparazione/`.
+- **Chi la guida:** la regia quarta, `session_015BmpnXYdDSnzDtcPU87w53`, aperta dall'AD alle 07:57. La terza resta ferma: ha passato il tetto di contesto.
+
+## 2026-12-05 10:45 — Riparazione del sito del 4/12: l'onda 2 è unita sul ramo e controllata (🟡, poi l'unione di Nicola)
+- **Esito:** dopo l'unione della proposta mycity#424 si chiudono 8 voci su 51 lavorate, una grave: R15-004, i conti del fattorino nelle contestazioni carta. Il controllore finale C02 ha guardato i 107 file: 0 riparazioni da togliere, 7 difetti nuovi minori.
+- **Costo:** 202,77 $ misurati su 450 $, cioè 25,35 $ a chiusa. Mancano le regie quarta e quinta, che non mostrano il contatore. Il prossimo giro lo decide Nicola, perché la soglia è 12 $.
+- **Perché si chiude poco:** delle 43 rimaste aperte, 15 chiedono un file di un'altra sessione, 13 sono a metà e 6 aspettano una scelta di Nicola. 9 voci, 5 gravi, aspettano la firma «prove_comuni»: sono riparate su rami a parte, non buttate.
+- **Due scelte della regia, accettate dall'AD:** R13-001 (grave) e R13-002 escono con un revert, perché rompono altro. R15-002 (grave) resta dentro: senza, la cancellazione dell'account cancella l'indirizzo di un ordine da consegnare. Il suo effetto collaterale è un falso allarme minore.
+- **Una riga a parte per Nicola:** R16-004 cambia una riga della prova delle notifiche «segna tutte» dell'onda 1. La voce nominava quella prova: è un errore del piano, non una deroga. K06 ha verificato che la prova non si indebolisce (commit 6b65843 di ad-mycity).
+- **Strada diversa:** la spinta forzata su `claude/epic-cori-yoitk2` del sito è stata negata. L'unione sta sul ramo nuovo `claude/epic-cori-yoitk2-onda2-179646219716936`, albero `dc88cefd`, verify verde due volte (regia sesta e AD).
+- **CI:** le prove unitarie della #424 hanno superato il tetto di 15 minuti su una macchina più lenta di un quarto. Rilanciate una volta. Su main durano circa 11 minuti e mezzo: alzare il tetto è una scelta di Nicola.
+- **Buco trovato:** `riparazione-sessioni.mjs` non legge i difetti nuovi scritti dai collaudatori (`difetti_nuovi_visti`). Ne restano fuori 18, 3 gravi. Ripararlo tocca la macchina: serve la firma di Nicola.
+
+## 2026-12-05 12:50 — Riparazione del sito del 4/12: unita l'onda 2 (🔴 firmato da Nicola)
+- **La richiesta:** alle 12:45 Nicola ha scritto «Fai il merge dei difetti che hai già risolto». L'AD ha unito mycity#424 con uno squash, commit `a1276b1d`.
+- **Prima di unire:** su main era entrata la mycity#425, nel menu del pannello del negozio. Nessun file in comune con l'onda 2. Le due prove del menu e i tipi sono verdi sull'unione delle due.
+- **Il registro:** 8 chiusure scritte con PR #424. Lo strumento di chiusura aveva riscritto anche le 19 dell'onda 1 col riferimento nuovo: rimesse com'erano, con PR #421. Entrano i 34 difetti nati dai riparatori e, a mano, 13 dei 18 trovati dai collaudi, 2 gravi. Restano fuori 5: due nascono da riparazioni tolte, tre sono già coperti da una voce aperta.
+- **Prova dopo l'unione:** R15-004, R18-005 e R21-003 rilanciate su main del sito, uscita 0.
+- **I conti della campagna:** 27 chiuse più 4 già riparate su 177; 146 restano aperte. Difetti nuovi: 116 nel registro dai riparatori e dai controllori, più 13 dai collaudi, cioè 129; 6 sono gravi.
 ## 2026-12-05 12:25 — Le 12 voci: le tre pagine nuove anche nel menu a sinistra del pannello
 - **Cosa:** Nicola, alle 12:20, dal telefono: «aggiungi le voci anche dentro il menu a sinistra». Alla domanda ha scelto le tre pagine nuove, non le dodici voci una per una. Nel gruppo «Negozio» del menu, sotto «Le 12 voci», ora ci sono «I tuoi numeri», «Vendite al banco» e «Persone del negozio».
 - **Perché:** prima le tre pagine si aprivano solo dai link dentro la pagina delle 12 voci. Chi vuole scrivere l'incasso del giorno la sera ci arriva con un tocco.
@@ -2642,3 +2677,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Un buco che resta, minore:** la riparazione del carrello preso dal pagamento è chiusa solo in parte. Il giro dei carrelli scaduti salta i carrelli già presi quando li legge. Però, quando li scade, non ricontrolla. Se il pagamento arriva in quei pochi secondi, la merce torna a scaffale e l'ordine nasce lo stesso. Prima di questa onda la finestra era più larga: per questo l'unione non si è fermata.
 - **Dove sta il buco:** in `app/api/cron/expire-checkouts/route.ts`, verso la riga 247, l'aggiornamento a EXPIRED non ha `.is('processed_at', null)`. In `lib/stripe/webhook/quadratura.ts` quel filtro c'è.
 - **Resta aperto:** la regia della riparazione non è raggiungibile da questa sessione. Chiude le otto voci nel registro sulla ad-mycity#1216, e lì va scritto anche questo buco.
+
+## 2026-12-05 13:30 — Riparazione del sito del 4/12: unite le due proposte di memoria (🟡 firmato da Nicola)
+- **La richiesta:** alle 13:25 Nicola ha scritto «Apri le pr e fai il merge». Si tratta delle due proposte di memoria della campagna, tutte e due ancora in bozza.
+- **Cosa:** l'AD ha unito la ad-mycity#1216 alle 13:28 con uno squash, commit `8dd4c82`. Contiene il registro con le 8 chiusure dell'onda 2, i difetti nati e il quaderno della regia. La CI era verde, 12 controlli su 12. Poi ha portato main dentro la ad-mycity#1215 e ha risolto 5 conflitti. Per i tre file della campagna ha tenuto la versione della regia, che contiene già quella della preparazione. Nella bacheca e nel lavoro aperto ha tenuto le righe di tutte e due le parti.
+- **Il buco segnalato alle 12:50 da un'altra sessione:** è già nel registro. È la voce grave aperta «Se il pagamento con carta arriva negli ultimi secondi della riserva…», con l'esito parziale di R14, che nomina proprio il filtro mancante nel giro dei carrelli scaduti. È una delle 9 voci che aspettano la firma «prove_comuni». Non si aggiunge una voce doppia.
+- **Nota:** nel diario ci sono due righe sulla stessa unione delle 12:45, questa dell'AD e quella delle 12:50 di un'altra sessione. Il diario non si riscrive: restano tutte e due.
