@@ -12665,7 +12665,7 @@
    "id": "L-2026-1205-15",
    "data": "2026-12-05 22:10",
    "nato": "2026-12-05",
-   "ultima_conferma": "2026-12-05 22:10",
+   "ultima_conferma": "2026-12-05 22:16",
    "stato": "attiva",
    "confidenza": 0.6,
    "evidenze": 3,
@@ -12677,7 +12677,7 @@
     "costi"
    ],
    "caso_studio_nicola": false,
-   "testo": "**Il credito delle voci è finito due volte, e la strada gratuita va cercata prima.** Il credito dell'AI Gateway di Vercel (ElevenLabs passa da lì) è sceso a −0,0112 $ con 5 $ usati: la prova delle voci nuove è ferma. Dal contenitore la voce Gemini risponde sull'endpoint compatibile OpenAI di generativelanguage.googleapis.com, dove il proxy mette la chiave: cinque modelli TTS elencati, fra cui gemini-2.5-flash-preview-tts. La pagina dei prezzi di vercel.com è bloccata dal proxy; il gratuito giornaliero di Gemini non l'ho verificato. Le voci di serie di ElevenLabs si ritirano il 31/12/2026: la sostituta indicata è Talia.",
+   "testo": "**Il credito delle voci è finito due volte, e la strada gratuita va cercata prima.** Il credito dell'AI Gateway di Vercel (ElevenLabs passa da lì) è sceso a −0,0112 $ con 5 $ usati: la prova delle voci nuove è ferma. Dal contenitore la voce Gemini risponde sull'endpoint compatibile OpenAI di generativelanguage.googleapis.com, dove il proxy mette la chiave: cinque modelli TTS elencati, fra cui gemini-2.5-flash-preview-tts. La pagina dei prezzi di vercel.com è bloccata dal proxy; la pagina ufficiale dei prezzi di Gemini (letta il 2026-12-05 22:16) dà gemini-2.5-flash-preview-tts gratis nel livello gratuito, entro limiti giornalieri, con i testi che Google può usare per migliorare i suoi prodotti; a pagamento costa 10 $ per milione di token audio, circa 1 centesimo per 30 secondi. Se la nostra chiave sta nel livello gratuito si vede solo alla prima chiamata, e un forum segnala quote più strette del previsto. Le voci di serie di ElevenLabs si ritirano il 31/12/2026: la sostituta indicata è Talia.",
    "regola": "Quando un credito finisce, prima si cerca la strada gratuita e intanto si prepara il lavoro che non costa. Una voce nuova si prova solo col sì di Nicola. Prima di dire «gratis» si misura il costo di una chiamata vera."
   }
  ],
