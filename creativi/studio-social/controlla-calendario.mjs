@@ -5,6 +5,7 @@
 // Uso: node controlla-calendario.mjs <calendario.json> [--da AAAA-MM-GG --a AAAA-MM-GG] [--campagna mycity-2027-01] [--riserve | --aggiunta]
 // Esce 0 se è tutto a posto, 1 se c'è anche un solo errore. Gli avvisi non fanno uscire 1.
 import { readFileSync } from 'node:fs';
+import { importiFuoriListino, FASCIA_VECCHIA_CON_ARTICOLO, PRIMO_MESE_A_META } from '../../cervello/listino-registro.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const file = process.argv[2];
@@ -24,6 +25,12 @@ const AI_SDG = /\bAI\b|\bA\.I\.|intelligenza artificiale|\bIA\b/;
 const NOMI_SDG = /tropico|ora del gusto|pane quotidiano|ragazzetta|dolce dispensa|frolla couture/i;
 // 05/12/2026: listino nuovo (pricing.abbonamento): versione gratis e un abbonamento solo da 100 €. I canoni vecchi (50, 150, 200, 300) non passano più.
 const PREZZI_OK = new Set(['1', '3', '4', '5', '6', '10', '100']) // servizi: consegna 3 € +1 € a negozio, soglia 10 €, abbonamento;
+// Collaudo del 05/12/2026: il prezzo col simbolo davanti («€ 300», «€300») e quello scritto alla buona («100 € al
+// giorno», «il primo mese 50») passavano. La regola comune sta in cervello/listino-registro.mjs (la stessa della
+// proposta e del foglio della visita); qui il canone è 100 come in PREZZI_OK. Le frasi della consegna hanno i loro
+// prezzi (3 €, 1 € a negozio, soglia 10 €), che PREZZI_OK già ammette: non si leggono come canoni.
+const IMPORTO = /(?<![\d.,])(?:€\s?(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s?(?:€|euro\b))/gi;
+const CONSEGNA = /consegn|ritir|soglia|spesa minima|negozio in più|negozi in più/i;
 const ORE_STORIE = { 1: '08:00', 2: '13:00', 3: '20:30' };
 
 const ids = new Set();
@@ -93,7 +100,17 @@ for (const v of voci) {
   for (const s of schermo) if (s && SCHERMO_VIETATO.test(String(s))) err(id, `segnaposto a schermo: «${s}»`);
   if ((v.hashtag || []).length > 5) err(id, `${v.hashtag.length} hashtag (max 5)`);
   if (CARTA.test(tuttoTesto)) err(id, 'promette il pagamento con carta (la carta è spenta)');
-  for (const m of tuttoTesto.matchAll(/(\d+(?:[.,]\d+)?)\s?(?:€|euro)/gi)) if (!PREZZI_OK.has(m[1].replace(',', '.').replace(/\.0+$/, ''))) err(id, `prezzo non del listino dei servizi: «${m[0]}» (niente prezzi di prodotti)`);
+  for (const m of tuttoTesto.matchAll(IMPORTO)) if (!PREZZI_OK.has((m[1] ?? m[2]).replace(',', '.').replace(/\.0+$/, ''))) err(id, `prezzo non del listino dei servizi: «${m[0]}» (niente prezzi di prodotti)`);
+  // Frase per frase, e ogni testo a schermo da solo: le opzioni di un quiz («Primo mese?» · «Gratis» · «La metà»)
+  // sono pezzi diversi, e non fanno una frase sul primo mese a metà.
+  for (const frase of tuttoTesto.split(/(?<=[.!?])\s+|\n/)) {
+    if (PRIMO_MESE_A_META.test(frase)) err(id, `primo mese a metà: «${frase.match(PRIMO_MESE_A_META)[0]}» (dal 05/12/2026 il primo mese dell’abbonamento è gratis, pricing.abbonamento)`);
+    if (CONSEGNA.test(frase)) continue;
+    for (const x of importiFuoriListino(frase, 100)) err(id, `prezzo non del listino dei servizi: «${x.importo}» (${x.perche})`);
+  }
+  const fascia = tuttoTesto.match(FASCIA_VECCHIA_CON_ARTICOLO);
+  if (fascia) err(id, `fascia di prima: «${fascia[0]}» (dal 05/12/2026 ci sono la versione gratis e l’abbonamento, le tre fasce non si vendono più)`);
+  if (/scattiDG/i.test(tuttoTesto)) err(id, 'scattiDG: dal 05/12/2026 l’agenzia si chiama SDG (agenzia.nome)');
   if (v.marchio === 'sdg') {
     if (AI_SDG.test(tuttoTesto)) err(id, 'SDG non parla di «AI»');
     if (NOMI_SDG.test(tuttoTesto)) err(id, 'SDG non nomina clienti o negozi veri');

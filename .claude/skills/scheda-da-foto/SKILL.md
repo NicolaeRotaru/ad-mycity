@@ -9,9 +9,10 @@ description: >-
   migliorato, potenziale, offerta, domande, obiezioni) e la PROPOSTA per l'azienda (punti forti e deboli,
   bozza del sito, piano editoriale del mese, cosa cambia fra la versione gratis e l'abbonamento, prezzi, come si paga).
   ② Il PREVENTIVO, solo quando Nicola scrive che il TITOLARE ha detto sì («ha detto sì», «vuole aderire»,
-  «ha accettato»): la sessione iscrive l'attività col flusso 20 di n8n e nasce il link col preventivo, che il
-  titolare accetta; paga in contanti. «Preventivo per [nome]» da solo non basta: fa il primo momento e chiede
-  se il titolare ha già detto sì. Non manda mai niente al cliente.
+  «ha accettato»). Dal 05/12/2026 è FERMO per i servizi: il sito ha ancora le tre fasce di prima, quindi al sì
+  ai servizi la sessione lo scrive a Nicola e non fa nascere né manda nessun link. Per «Solo MyCity» (la
+  vetrina senza servizi) resta com'è: iscrizione col flusso 20 di n8n e link. «Preventivo per [nome]» da solo
+  non basta: fa il primo momento e chiede se il titolare ha già detto sì. Non manda mai niente al cliente.
 ---
 
 # La scheda del cliente dalla foto
@@ -27,7 +28,8 @@ description: >-
 > tramite link, e lui basterà accettare». «Nella proposta si vedono i prezzi», «bisogna spiegare la
 > personalizzazione del prodotto in base all'abbonamento», «paga con i contanti per il momento».
 > Per esempio: lunedì il venditore fotografa un bar, pochi minuti dopo ha scheda e proposta; giovedì il
-> titolare dice sì, Nicola lo scrive in chat, e la sessione fa nascere il link del preventivo.
+> titolare dice sì, Nicola lo scrive in chat, e la sessione fa nascere il link del preventivo. Dal 05/12/2026
+> il link è fermo per i servizi, finché il sito non ha il listino nuovo: vedi il secondo momento.
 
 > **Il listino del 05/12/2026 (Nicola, verso le 23:00).** Le tre fasce di prima (Base, Business, Premium,
 > primo mese a metà) non si vendono più. I livelli sono due (`pricing.abbonamento`, `sdg.abbonamenti`): la
@@ -41,8 +43,8 @@ description: >-
 | `scheda.html` | il venditore, **interna** | in 30 secondi · il gancio per aprire · ha / non ha / da migliorare · i dati con stato e fonte · reputazione · sito e social di oggi · potenziale · offerta e perché · domande · obiezioni · attenzione · fonti |
 | `proposta.html` (+ `bozza-sito.html`) | l'azienda | punti forti · dove perde clienti · oggi/con noi · bozza del sito nel telefono · piano editoriale del mese · **cosa cambia fra gratis e abbonamento** · i due livelli coi prezzi · **come si paga** · i primi 30 giorni |
 
-Nella proposta **non** c'è nessun pulsante per accettare o pagare: si accetta solo dal link del preventivo,
-che nasce nel secondo momento. Le cartelle fatte prima del pomeriggio del 26/11 avevano `preventivo.html`:
+Nella proposta **non** c'è nessun pulsante per accettare o pagare, e nessuna promessa di un link: dice al
+titolare che, se gli va, lo dice a chi gli ha portato la proposta, e lo iscriviamo noi. Le cartelle fatte prima del pomeriggio del 26/11 avevano `preventivo.html`:
 era la stessa pagina, oggi si chiama `proposta.html`.
 
 Le pagine le scrive **sempre** il programma `cervello/scheda-cliente.mjs`: la sessione scrive solo `dati.json`.
@@ -102,10 +104,25 @@ Così due sessioni diverse consegnano la stessa forma, e i controlli non dipendo
 8. **Lascia la traccia:** una riga in `LAVORO-APERTO.md` (sezione dell'agenzia), commit sul ramo della sessione
    e PR (regola `flusso.pr-sempre`).
 9. **Rispondi a Nicola** col formato «Il punto adesso»: i due link, il livello consigliato, le 3 domande più
-   importanti da fare al titolare, e «Cosa non ho verificato». Ricordagli che il preventivo nasce quando lui
-   ti scrive che il titolare ha detto sì.
+   importanti da fare al titolare, e «Cosa non ho verificato». Ricordagli che, se il titolare dice sì ai
+   servizi, per ora l'iscrizione la fa lui a mano: il link del preventivo dei servizi è fermo (secondo momento).
 
 ## Secondo momento: il preventivo, solo dopo il sì
+
+> ⛔ **FERMO PER I SERVIZI dal 05/12/2026.** Il preventivo del sito (`app/preventivo/[codice]`,
+> `lib/agenzia/preventivo.ts`, repo del sito) mostra ancora le tre fasce di prima e il primo mese a metà, senza
+> la versione gratis. Finché il sito non ha il listino del 05/12 (brief per il reparto tech:
+> `consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md`), quando Nicola scrive che il titolare ha
+> detto sì **ai servizi** (la versione gratis o l'abbonamento):
+> - **scrivilo a Nicola** in una riga: chi, quale livello, e che l'iscrizione ai servizi per ora la fa lui a
+>   mano, in contanti, di persona (`sdg.pagamento`);
+> - **non** far nascere il link col flusso 20 per i servizi, **non** mandare nessun link e **non** scrivere al
+>   titolare di premere «Accetto il preventivo»: accetterebbe un listino che non esiste più;
+> - lascia la traccia del passo 5 qui sotto, con `"livello"` e `"iscrizione": "a mano, link fermo"`.
+>
+> Per **«Solo MyCity»** (la vetrina su MyCity senza servizi, gratis col 10% sui prodotti venduti tramite
+> MyCity) il secondo momento resta com'è: i passi da 1 a 4 qui sotto, e il titolare sceglie «Solo MyCity» sulla
+> pagina del link.
 
 Parte **solo** quando Nicola scrive che il titolare ha detto sì. Mai prima, nemmeno «per avere il link pronto»:
 iscrivere l'attività scrive sul database vero (🟡), e il sì di Nicola è la firma. Fino al 26/11 Nicola chiamava
@@ -122,19 +139,18 @@ fai il primo momento e chiedi in una riga: «Il titolare ha già detto sì? Se s
    con quei dati, avvialo **una volta** e archivialo subito (DECISIONI, 25/11 16:17). Il sito crea il negozio
    nascosto, senza accesso, e il **link col preventivo**; Nicola riceve l'avviso su Telegram. Se l'attività
    c'è già, MyCity risponde «era già in MyCity» e non fa doppioni.
-4. **Il link lo manda Nicola**, da Admin → Preventivi col link. Il sito, letto il 05/12/2026
-   (`lib/agenzia/preventivo.ts`), ha ancora le tre fasce di prima: finché il reparto tech non lo porta ai due
-   livelli, non mandare il link con `?fascia=`, e chiedi a Nicola quale link usare per chi sceglie
-   l'abbonamento. Il titolare lo apre,
-   lascia la sua email e preme «Accetto il preventivo». **Paga in contanti, di persona** (`sdg.pagamento`): sul
-   sito il pagamento online è spento (`lib/agenzia/pagamento-servizi.ts`, repo del sito).
+4. **Il link lo manda Nicola**, da Admin → Preventivi col link, solo per «Solo MyCity» finché il listino del
+   sito è quello di prima (vedi il riquadro sopra). Il titolare lo apre, lascia la sua email e sceglie «Solo
+   MyCity». Per i servizi, quando il sito avrà il listino del 05/12, **si paga in contanti, di persona**
+   (`sdg.pagamento`): sul sito il pagamento online è spento (`lib/agenzia/pagamento-servizi.ts`, repo del sito).
 5. **Lascia la traccia:** in `dati.json` aggiungi `"adesione": {"data": "AAAA-MM-GG HH:MM", "livello": "gratis|abbonamento"}`,
    una riga in `DECISIONI.md` (🟡, iscrizione chiesta da Nicola) e in `LAVORO-APERTO.md`.
 
 ## I paletti
 
 - 🟢 foto, ricerca, `dati.json`, pagine, pubblicazione privata. 🟡 iscrivere l'attività su MyCity (flusso 20):
-  solo dopo che Nicola scrive che il titolare ha detto sì. 🔴 mandare qualunque cosa al cliente o al titolare:
+  solo dopo che Nicola scrive che il titolare ha detto sì, e dal 05/12/2026 solo per «Solo MyCity» (per i
+  servizi il link è fermo finché il sito non ha il listino nuovo). 🔴 mandare qualunque cosa al cliente o al titolare:
   mai da qui.
 - Mai scritture nel database. Mai dati personali del titolare o dei clienti (nomi, telefoni privati, email):
   solo i recapiti pubblici dell'attività.

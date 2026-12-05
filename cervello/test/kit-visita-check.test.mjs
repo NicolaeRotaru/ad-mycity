@@ -30,11 +30,14 @@ const REGISTRO_VERO = JSON.parse(readFileSync(join(RADICE, "MyCity-Vault/90-Memo
 
 // Un registro finto con la stessa forma di quello vero (05/12/2026), così le prove non dipendono dal listino di oggi.
 // Dentro ci sono apposta i pezzi che non vanno letti come listino: le tre fasce di prima tra parentesi e il
-// passaggio a 100 euro di chi era già abbonato.
+// passaggio a 100 euro di chi era già abbonato. Il canone si legge da DUE fatti, sdg.abbonamenti e
+// pricing.abbonamento (collaudo del 05/12/2026): se non dicono la stessa cosa, il controllo è cieco.
+const ABBONAMENTI = "I servizi di MyCity realizzati da SDG hanno due livelli dal 05/12/2026 (Nicola): la versione GRATIS, per sempre, con un limite al mese (una storia al giorno, 15 contenuti al mese, 30 foto e 10 video al mese fatti da SDG sul posto) e l'ABBONAMENTO unico da 100 euro al mese, tutto illimitato, col primo mese gratis. Condizioni: nessun vincolo di durata, disdetta con 30 giorni di preavviso.";
 const FINTO = {
   fatti: [
     { id: "pricing.commissione", valore: "10% sul venduto tramite la piattaforma, su TUTTI gli ordini." },
-    { id: "pricing.abbonamento", valore: "Dal 05/12/2026 il listino di MyCity ha due livelli (Nicola, 05/12/2026 verso le 23:00). ① GRATIS, per sempre, con un limite al mese: una storia al giorno; 15 contenuti al mese; 30 foto e 10 video al mese. ② L'ABBONAMENTO, uno solo: 100 euro al mese, tutto illimitato. Il primo mese dell'abbonamento è gratis. Le tre fasce di prima (Base, Business, Premium) non si vendono più. Gli abbonamenti già attivi passano a 100 euro dal mese dopo." },
+    { id: "pricing.abbonamento", valore: "Dal 05/12/2026 il listino di MyCity ha due livelli (Nicola, 05/12/2026 verso le 23:00). ① GRATIS, per sempre, con un limite al mese: una storia al giorno (circa 30 al mese); 15 contenuti al mese (circa 4 a settimana); 30 foto e 10 video al mese. ② L'ABBONAMENTO, uno solo: 100 euro al mese, tutto illimitato. Il primo mese dell'abbonamento è gratis. Le tre fasce di prima (Base, Business, Premium) non si vendono più. Gli abbonamenti già attivi passano a 100 euro dal mese dopo. Nessun vincolo, disdetta con 30 giorni di preavviso." },
+    { id: "sdg.abbonamenti", valore: ABBONAMENTI },
     { id: "negozi.prima-ondata", valore: "Fuori dalla prima ondata: caparra, prenotazioni. Contributi: oggi nessun bando è aperto." },
     { id: "pricing.mycity_gratuita", valore: "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente." },
     { id: "consegna.promessa", valore: "Consegna: 3 euro di base per tutto il carrello. Si aggiunge 1 euro per ogni negozio in più nel carrello." },
@@ -67,6 +70,35 @@ test("il listino a tre fasce non si legge più: il controllo diventa cieco invec
   assert.equal(v.primoMeseGratis, false);
   // Senza il canone dell'abbonamento la regola del canone non giudica niente: è la riga di comando a uscire 2.
   assert.deepEqual(difettiKitVisita("Il Base costa 300 euro al mese.", v).map((d) => d.regola), []);
+});
+
+test("il canone si legge da sdg.abbonamenti E da pricing.abbonamento: se non coincidono, o uno non lo dice, il controllo è cieco (collaudo del 05/12)", () => {
+  const con = (valore) => ({ fatti: FINTO.fatti.map((f) => (f.id === "sdg.abbonamenti" ? { ...f, valore } : f)) });
+  const diverso = con(ABBONAMENTI.replace("unico da 100 euro al mese", "unico da 120 euro al mese"));
+  const d = fattiDalRegistro(diverso);
+  assert.equal(d.livelli.abbonamento, undefined, "con due canoni diversi non si sceglie: nessun canone");
+  assert.ok(d.problemi.some((p) => /non coincidono/.test(p)), d.problemi.join(" | "));
+  const muto = fattiDalRegistro(con(ABBONAMENTI.replace("unico da 100 euro al mese", "unico, tutto illimitato")));
+  assert.equal(muto.livelli.abbonamento, undefined);
+  assert.ok(muto.problemi.some((p) => /sdg\.abbonamenti non dice/.test(p)), muto.problemi.join(" | "));
+  const primo = fattiDalRegistro(con(ABBONAMENTI.replace("col primo mese gratis", "col primo mese a metà prezzo")));
+  assert.ok(primo.problemi.some((p) => /primo mese gratis/.test(p)), primo.problemi.join(" | "));
+  assert.deepEqual(F.problemi, [], "il registro finto, uguale in tutti e due i fatti, non ha problemi");
+  // Da riga di comando: cieco, exit 2, e lo dice.
+  const dir = mkdtempSync(join(tmpdir(), "kit-visita-diverso-"));
+  const registro = join(dir, "registro-fatti.json");
+  const pulito = join(dir, "2026-12-06-kit-visita-pulito.md");
+  writeFileSync(registro, JSON.stringify(diverso));
+  writeFileSync(pulito, "# Kit visita\n\n## Il conto\nStare su MyCity è gratis; MyCity prende il 10% sul venduto.\n");
+  const r = spawnSync(process.execPath, [join(RADICE, "cervello/kit-visita-check.mjs"), pulito], { encoding: "utf8", env: { ...process.env, KIT_VISITA_REGISTRO: registro } });
+  assert.equal(r.status, 2, r.stdout + r.stderr);
+  assert.match(r.stderr, /cieco/);
+  assert.match(r.stderr, /non coincidono/);
+  // Lo stesso canone ma il primo mese diverso fra i due fatti: cieco anche così, mai un verde.
+  writeFileSync(registro, JSON.stringify(con(ABBONAMENTI.replace("col primo mese gratis", "col primo mese a metà prezzo"))));
+  const rp = spawnSync(process.execPath, [join(RADICE, "cervello/kit-visita-check.mjs"), pulito], { encoding: "utf8", env: { ...process.env, KIT_VISITA_REGISTRO: registro } });
+  assert.equal(rp.status, 2, rp.stdout + rp.stderr);
+  assert.match(rp.stderr, /primo mese gratis/);
 });
 
 test("il registro VERO si legge: se cambia forma, il controllo diventa cieco e questa prova lo dice", () => {
@@ -205,6 +237,21 @@ test("il listino del 05/12: le tre fasce, il primo mese a metà e un canone dive
   contiene("L'abbonamento costa 200 euro al mese.", "canone");
 });
 
+test("il listino del 05/12: i prezzi scritti alla buona diventano rossi (collaudo del 05/12)", () => {
+  for (const t of [
+    "Business 200 €",
+    "Con Business 200 € avete anche i video.",
+    "L'abbonamento costa 120 euro.",
+    "Il primo mese costa 50 euro.",
+    "Primo mese 50 €",
+    "100 € al giorno",
+    "| Al mese | 0 € | 120 € |",
+    "| Primo mese | 0 € | 50 € |",
+    "L'abbonamento costa 100 euro e il primo mese 50.",
+    "€ 300 al mese",
+  ]) contiene(t, "canone");
+});
+
 test("il listino del 05/12: le frasi giuste restano verdi", () => {
   const giuste = [
     "L'abbonamento costa 100 euro al mese, e il primo mese è gratis.",
@@ -212,6 +259,9 @@ test("il listino del 05/12: le frasi giuste restano verdi", () => {
     "Le tre fasce di prima (Base, Business, Premium) non si vendono più.",
     "Il primo mese dell'abbonamento è gratis, poi 100 € al mese.",
     "La scheda Google Business la sistemiamo noi, anche con la versione gratis.",
+    "La scheda Google My Business la sistemiamo noi, anche con la versione gratis.",
+    "| Primo mese | 0 € | gratis |",
+    "| Al mese | 0 € | 100 € |",
   ];
   for (const g of giuste) assert.deepEqual(regole(g), [], g);
 });

@@ -32,7 +32,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import os from 'node:os';
-import { controlla, canoniDalRegistro, pagamentoDalRegistro, datiIscrizione, haPrezzo, paginaScheda, paginaProposta, paginaSito, FASCE, CONDIZIONI } from '../scheda-cliente.mjs';
+import { controlla, canoniDalRegistro, pagamentoDalRegistro, datiIscrizione, haPrezzo, paginaScheda, paginaProposta, paginaSito, FASCE, CONDIZIONI, controllaIlProgramma } from '../scheda-cliente.mjs';
 
 const RADICE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const leggi = (p) => JSON.parse(fs.readFileSync(path.join(RADICE, p), 'utf8'));
@@ -42,16 +42,24 @@ const PAGAMENTO = pagamentoDalRegistro(REGISTRO);
 const CLIENTI = ['consegne/clienti/2026-11-26-ora-del-gusto/dati.json', 'consegne/clienti/2026-11-26-la-ragazzetta/dati.json', 'consegne/clienti/2026-11-26-la-dolce-dispensa/dati.json'];
 const copia = (o) => JSON.parse(JSON.stringify(o));
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-/** Il registro con la voce sdg.abbonamenti cambiata da `cambia`. */
-const conAbbonamenti = (cambia) => {
-  const r = copia(REGISTRO);
-  const voce = r.fatti.find((f) => f.id === 'sdg.abbonamenti');
+/** Il registro con il fatto `id` cambiato da `cambia` (il registro vero non si tocca). */
+const conFatto = (id, cambia, r = copia(REGISTRO)) => {
+  const voce = r.fatti.find((f) => f.id === id);
+  assert.ok(voce, `nel registro manca ${id}`);
+  const prima = voce.valore;
   voce.valore = cambia(voce.valore);
+  assert.notEqual(voce.valore, prima, `la modifica di prova a ${id} non ha cambiato niente: il registro ha cambiato parole`);
   return r;
 };
+const conAbbonamenti = (cambia) => conFatto('sdg.abbonamenti', cambia);
+/** Gli errori della scheda di Ora del Gusto col registro `r`. */
+const conRegistro = (r) => controlla(leggi(CLIENTI[0]), canoniDalRegistro(r), PAGAMENTO);
 
 test('il registro VERO si legge col listino del 05/12, e i dati veri dei tre locali passano tutti i controlli', () => {
-  assert.deepEqual(CANONI, { gratis: 0, abbonamento: 10000, primoMeseGratis: true }, 'sdg.abbonamenti non dà più la versione gratis, l’abbonamento da 100 euro e il primo mese gratis');
+  assert.deepEqual(CANONI, {
+    gratis: 0, abbonamento: 10000, primoMeseGratis: true, commissione: 10, preavviso: 30,
+    limite: { storieGiorno: 1, storieMese: 30, contenuti: 15, settimana: 4, foto: 30, video: 10 }, problemi: [],
+  }, 'il registro non dà più il listino del 05/12: la versione gratis col suo limite, l’abbonamento da 100 euro col primo mese gratis, il 10%, i 30 giorni di preavviso');
   for (const f of CLIENTI) assert.deepEqual(controlla(leggi(f), CANONI, PAGAMENTO), [], f);
 });
 
@@ -78,18 +86,49 @@ test('② un prezzo nella bozza del sito la ferma, un orario no', () => {
 });
 
 test('③ un canone o un primo mese cambiati nel registro e non nel programma fermano la proposta; il registro a tre fasce la rende cieca', () => {
-  const r = conAbbonamenti((v) => v.replace('unico da 100 euro al mese', 'unico da 120 euro al mese'));
-  const errori = controlla(leggi(CLIENTI[0]), canoniDalRegistro(r), PAGAMENTO);
+  // Il canone nuovo scritto in tutti e due i fatti: il programma stampa ancora 100, si ferma.
+  const r = conFatto('pricing.abbonamento', (v) => v.replace('uno solo: 100 euro al mese', 'uno solo: 120 euro al mese'), conAbbonamenti((v) => v.replace('unico da 100 euro al mese', 'unico da 120 euro al mese')));
+  const errori = conRegistro(r);
   assert.ok(errori.some((e) => e.startsWith('canone Abbonamento: il registro dice 120 €')), errori.join(' | '));
   assert.ok(controlla(leggi(CLIENTI[0]), null, PAGAMENTO).some((e) => e.startsWith('registro dei fatti')));
   // Il primo mese: se il registro non lo dice più gratis, la proposta che lo promette si ferma.
   const m = conAbbonamenti((v) => v.replace('col primo mese gratis', 'col primo mese a metà prezzo'));
-  assert.equal(canoniDalRegistro(m)?.primoMeseGratis, false);
-  assert.ok(controlla(leggi(CLIENTI[0]), canoniDalRegistro(m), PAGAMENTO).some((e) => e.startsWith('primo mese: il registro non dice più')));
+  assert.notEqual(canoniDalRegistro(m)?.primoMeseGratis, true);
+  assert.ok(conRegistro(m).some((e) => e.startsWith('registro dei fatti') && e.includes('primo mese gratis')), conRegistro(m).join(' | '));
   // Il listino di prima, copiato dal registro del 02/12: tre fasce e primo mese a metà. Non si legge: cieco.
   const vecchio = conAbbonamenti(() => 'Tre abbonamenti per le attività: Base 100 euro, Business 200 euro, Premium 300 euro al mese, primo mese a metà prezzo, realizzati da SDG Agenzia.');
   assert.equal(canoniDalRegistro(vecchio), null, 'il registro a tre fasce deve dare null: la scheda si ferma invece di stampare il listino vecchio');
   assert.ok(controlla(leggi(CLIENTI[0]), canoniDalRegistro(vecchio), PAGAMENTO).some((e) => e.startsWith('registro dei fatti')));
+});
+
+test('③ il registro deve dire ogni numero che la pagina stampa: se uno manca, o i due fatti non coincidono, la proposta si ferma (collaudo del 05/12)', () => {
+  assert.deepEqual(conRegistro(REGISTRO), [], 'col registro vero non c’è niente da dire');
+  // Le tre rotture chieste dal collaudo.
+  const unaVolta = (v) => v.replace('30 foto e 10 video al mese', '30 foto e 10 video una volta sola, all’iscrizione');
+  for (const id of ['pricing.abbonamento', 'sdg.abbonamenti']) {
+    const e = conRegistro(conFatto(id, unaVolta));
+    assert.ok(e.some((x) => x.startsWith('registro dei fatti') && x.includes('foto')), `${id}: ${e.join(' | ')}`);
+  }
+  const dodici = conRegistro(conFatto('pricing.commissione', (v) => v.replace('10% sul venduto', '12% sul venduto')));
+  assert.ok(dodici.some((x) => x.includes('il registro dice 12') && x.includes('10%')), dodici.join(' | '));
+  const centoventi = conRegistro(conFatto('pricing.abbonamento', (v) => v.replace('uno solo: 100 euro al mese', 'uno solo: 120 euro al mese')));
+  assert.ok(centoventi.some((x) => x.startsWith('registro dei fatti') && x.includes('non coincidono')), centoventi.join(' | '));
+  // Gli altri numeri della pagina: contenuti, preavviso, una storia al giorno.
+  const venti = conRegistro(conFatto('pricing.abbonamento', (v) => v.replaceAll('15 contenuti al mese', '20 contenuti al mese'), conAbbonamenti((v) => v.replaceAll('15 contenuti al mese', '20 contenuti al mese'))));
+  assert.ok(venti.some((x) => x.includes('20') && x.includes('15')), venti.join(' | '));
+  const sessanta = conRegistro(conFatto('pricing.abbonamento', (v) => v.replace('30 giorni di preavviso', '60 giorni di preavviso'), conAbbonamenti((v) => v.replace('30 giorni di preavviso', '60 giorni di preavviso'))));
+  assert.ok(sessanta.some((x) => x.includes('60') && x.includes('30')), sessanta.join(' | '));
+  const storie = conRegistro(conAbbonamenti((v) => v.replace('una storia al giorno', 'due storie al giorno')));
+  assert.ok(storie.some((x) => x.startsWith('registro dei fatti') && x.includes('storia al giorno')), storie.join(' | '));
+  // Un numero che il programma stampa e il registro non dice (una sessione ogni 3 mesi) ferma la proposta.
+  const servizi = FASCE.gratis.servizi;
+  try {
+    FASCE.gratis.servizi = [...servizi, ['Foto', 'Una sessione di foto ogni 3 mesi.']];
+    const e = conRegistro(REGISTRO);
+    assert.ok(e.some((x) => x.startsWith('programma') && x.includes('«3»')), e.join(' | '));
+  } finally {
+    FASCE.gratis.servizi = servizi;
+  }
 });
 
 test('③bis un canone vecchio scritto nel testo libero ferma la proposta (collaudo del 27/11), anche quelli del listino a tre fasce', () => {
@@ -106,6 +145,40 @@ test('③bis un canone vecchio scritto nel testo libero ferma la proposta (colla
   assert.deepEqual(controlla(d, CANONI, PAGAMENTO).filter((e) => e.includes('obiezioni')), [], 'il canone di oggi e il primo mese gratis passano');
   d.obiezioni = [{ obiezione: 'Un\'agenzia mi chiede 1.500 € al mese.', risposta: 'Con noi si parte gratis.' }];
   assert.ok(!controlla(d, CANONI, PAGAMENTO).some((e) => e.startsWith('prezzo vecchio')), 'il prezzo di un concorrente da 1.500 € non si legge come 500 €');
+  // Collaudo del 05/12: i prezzi scritti nella forma di tutti i giorni, senza «al mese».
+  const naturali = ['Business 200 €', 'Con Business 200 € avete anche i video', 'L’abbonamento costa 120 euro', 'Il primo mese costa 50 euro', 'Primo mese 50 €', '100 € al giorno', '| Al mese | 0 € | 120 € |', '| Primo mese | 0 € | 50 € |', 'L’abbonamento costa 100 euro e il primo mese 50', '€ 300 al mese'];
+  for (const t of naturali) {
+    const p = copia(leggi(CLIENTI[0]));
+    p.proposta.cosa_facciamo[0].con_noi = t;
+    assert.ok(controlla(p, CANONI, PAGAMENTO).some((e) => e.startsWith('prezzo vecchio o sbagliato')), `«${t}» doveva fermare la proposta`);
+  }
+  for (const t of ['L’abbonamento costa 100 € al mese, tutto illimitato.', 'Il primo mese dell’abbonamento è gratis, poi 100 € al mese.', '| Primo mese | 0 € | gratis |']) {
+    const p = copia(leggi(CLIENTI[0]));
+    p.proposta.cosa_facciamo[0].con_noi = t;
+    assert.ok(!controlla(p, CANONI, PAGAMENTO).some((e) => e.startsWith('prezzo')), `«${t}» è giusto`);
+  }
+});
+
+test('③quinquies promesse e numeri si controllano in tutti i testi per il cliente, non solo su_misura (collaudo del 05/12)', () => {
+  const rompi = (cambia) => { const d = copia(leggi(CLIENTI[2])); cambia(d); return controlla(d, CANONI, PAGAMENTO); };
+  assert.equal(leggi(CLIENTI[2]).consigliato, 'gratis');
+  const a = rompi((d) => { d.perche_consigliato_cliente = 'Per voi la versione gratis: foto e video illimitati.'; });
+  assert.ok(a.some((e) => e.includes('«illimitati»') && e.includes('perche_consigliato_cliente')), a.join(' | '));
+  const b = rompi((d) => { d.proposta.cosa_facciamo[3].con_noi = '60 foto e 20 video al mese, fatti da SDG'; });
+  assert.ok(b.some((e) => e.includes('«60 foto»') && e.includes('cosa_facciamo')), b.join(' | '));
+  assert.ok(b.some((e) => e.includes('«20 video»')), b.join(' | '));
+  const c = rompi((d) => { d.proposta.primi_30_giorni[0].cosa = 'Vi presentiamo il vostro referente.'; });
+  assert.ok(c.some((e) => e.includes('«referente»') && e.includes('primi_30_giorni')), c.join(' | '));
+  // Referente e incontri il registro non li promette in nessun livello: neanche con l'abbonamento.
+  for (const frase of ['Tutto illimitato, e un referente tutto vostro.', 'Tutto illimitato, e un incontro al mese per leggere i numeri.']) {
+    const e = rompi((d) => { d.proposta.su_misura.abbonamento = frase; });
+    assert.ok(e.some((x) => x.includes('proposta.su_misura.abbonamento') && /«(referente|incontro)»/.test(x)), `${frase}: ${e.join(' | ')}`);
+  }
+  const s = rompi((d) => { d.proposta.su_misura.gratis = 'Il sito web fatto bene, e l’analisi di mercato ogni settimana, con 4 contenuti a settimana.'; });
+  assert.ok(s.some((x) => x.includes('ogni settimana') && x.includes('versione gratis')), s.join(' | '));
+  // La visita di SDG per le foto e i video è vera: non si ferma. E una frase sull'abbonamento dice «illimitato».
+  assert.deepEqual(rompi((d) => { d.proposta.su_misura.gratis = 'SDG viene a trovarvi ogni mese in laboratorio per 30 foto e 10 video, e 4 contenuti a settimana.'; }), []);
+  assert.deepEqual(rompi((d) => { d.perche_consigliato_cliente = 'Per voi la versione gratis, con una storia al giorno. Se vi serve di più, l’abbonamento è tutto illimitato.'; }), []);
 });
 
 test('③ter nel testo libero il «primo mese a metà» e i nomi delle tre fasce fermano la proposta', () => {
@@ -211,7 +284,9 @@ test('⑦ la proposta: prezzi, cosa cambia fra gratis e abbonamento, come si pag
   assert.doesNotMatch(html, /Una pagina col vostro nome|Una sessione all’avvio|8 contenuti al mese|referente tutto vostro|SDG Agenzia/);
   assert.match(html, /<b>100 €<\/b> al mese/);
   assert.ok(html.includes(PAGAMENTO.replace(/&/g, '&amp;')), 'come si paga, preso dal registro');
-  assert.match(html, /vi mandiamo il preventivo con un link/);
+  // Il link del preventivo dei servizi è fermo finché il sito non ha il listino del 05/12: la proposta non lo promette.
+  assert.doesNotMatch(html, /preventivo con un link|basta accettarlo|Accetto il preventivo/);
+  assert.match(html, /ditelo a chi vi ha portato questa proposta: vi iscriviamo noi/);
   // Rotture apposta: manca una frase, due frasi uguali, il registro senza sdg.pagamento.
   const a = copia(d); delete a.proposta.su_misura.abbonamento;
   assert.ok(controlla(a, CANONI, PAGAMENTO).some((e) => e.includes('con l’abbonamento (proposta.su_misura.abbonamento)')));
@@ -262,17 +337,18 @@ test('⑨ dal collaudo del 26/11: promesse sbagliate, iscrizione pulita, dati ve
   ok.proposta.su_misura.gratis = 'Il sito web fatto bene; 15 contenuti al mese, 4 contenuti a settimana, 1 storia al giorno, 30 storie al mese, 30 foto e 10 video.';
   ok.proposta.su_misura.abbonamento = 'Tutto illimitato: 40 contenuti al mese se servono, e un video per ognuno degli 8 eventi.';
   assert.deepEqual(controlla(ok, CANONI, PAGAMENTO), []);
-  // gli id di prima nel blocco su_misura si leggono: business (o base) → versione gratis, premium → abbonamento
-  const ids = copia(d); ids.proposta.su_misura = { business: d.proposta.su_misura.gratis, premium: d.proposta.su_misura.abbonamento };
-  assert.deepEqual(controlla(ids, CANONI, PAGAMENTO), [], 'un dati.json con gli id di prima e frasi giuste passa');
-  const html = paginaProposta(ids, PAGAMENTO);
-  assert.ok(html.includes(esc(d.proposta.su_misura.gratis)) && html.includes(esc(d.proposta.su_misura.abbonamento)), 'e la proposta mostra le sue frasi');
-  const soloBase = copia(d); soloBase.proposta.su_misura = { base: d.proposta.su_misura.gratis, premium: d.proposta.su_misura.abbonamento };
-  assert.deepEqual(controlla(soloBase, CANONI, PAGAMENTO), []);
-  // le frasi vere di prima, coi numeri delle tre fasce, non passano più: l'errore dice dove correggere
+  // gli id di prima nel blocco su_misura FERMANO la scheda: il testo scritto per le tre fasce non va mai in pagina
+  // (collaudo del 05/12). Il «consigliato» di prima invece si legge ancora.
   const vecchie = copia(d); vecchie.proposta.su_misura = { base: 'Un sito unico di una pagina; 8 contenuti al mese su Facebook e Instagram.', business: 'Un sito di più pagine; 3 contenuti a settimana, con 2 video del banco.', premium: 'Il banco fotografato e filmato ogni mese, e un incontro al mese.' };
   const ev = controlla(vecchie, CANONI, PAGAMENTO);
-  assert.ok(ev.some((e) => e.includes('proposta.su_misura.business, che oggi vale come la versione gratis')), ev.join(' | '));
+  assert.ok(ev.some((e) => e.includes('da riscrivere sul listino del 05/12') && e.includes('base, business, premium')), ev.join(' | '));
+  const ids = copia(d); ids.proposta.su_misura = { business: d.proposta.su_misura.gratis, premium: d.proposta.su_misura.abbonamento };
+  assert.ok(controlla(ids, CANONI, PAGAMENTO).some((e) => e.includes('da riscrivere sul listino del 05/12')), 'anche con frasi giuste, le chiavi di prima si riscrivono');
+  const mista = copia(d); mista.proposta.su_misura.premium = 'Il banco fotografato e filmato ogni mese, e un incontro al mese.';
+  assert.ok(controlla(mista, CANONI, PAGAMENTO).some((e) => e.includes('da riscrivere sul listino del 05/12')), 'una chiave vecchia accanto alle nuove ferma lo stesso');
+  assert.doesNotMatch(paginaProposta(vecchie, PAGAMENTO), /8 contenuti al mese|incontro al mese|3 contenuti a settimana/, 'il testo vecchio non va mai in pagina');
+  const cons = copia(d); cons.consigliato = 'business';
+  assert.deepEqual(controlla(cons, CANONI, PAGAMENTO), [], 'il «consigliato» di prima resta leggibile');
   // iscrizione: mai un sito di elenco o di un vicino, mai un recapito, mai un indirizzo incerto
   const t = copia(d); t.campi.push({ voce: 'Sito 1', valore: 'tripadvisor.it/Restaurant-ora', stato: 'confermato', fonte: 'https://www.tripadvisor.it/Restaurant-ora' });
   t.campi.find((c) => c.voce === 'Sito 1' && c.stato === 'da_confermare').stato = 'confermato';
@@ -307,6 +383,16 @@ test('⑩ i testi dei due livelli usano solo le quantità di Nicola (05/12/2026)
   assert.match(CONDIZIONI, /Il primo mese dell’abbonamento è gratis/);
   assert.doesNotMatch(CONDIZIONI, /metà/);
   assert.match(CONDIZIONI, /30 giorni di preavviso/);
+  // Il programma controlla se stesso prima di scrivere: la versione gratis non dice «illimitato» da nessuna parte
+  // (né in «Per chi», né in «Il resto»), e le condizioni non promettono la carta (spenta: sdg.pagamento).
+  const listino = canoniDalRegistro(REGISTRO);
+  assert.deepEqual(controllaIlProgramma(listino), []);
+  const gratis = (cambia) => { const f = copia(FASCE); cambia(f.gratis); return controllaIlProgramma(listino, { fasce: f }); };
+  assert.ok(gratis((g) => { g.perChi = 'Per partire senza pagare niente: tutto illimitato.'; }).some((e) => e.includes('illimitato')));
+  assert.ok(gratis((g) => { g.servizi = g.servizi.map(([k, v]) => (k === 'Il resto' ? [k, 'Tutto illimitato.'] : [k, v])); }).some((e) => e.includes('Illimitato') || e.includes('illimitato')));
+  assert.ok(controllaIlProgramma(listino, { condizioni: `${CONDIZIONI} Si paga con carta.` }).some((e) => e.includes('carta')));
+  for (const f of Object.values(FASCE.gratis.inPratica).concat(FASCE.gratis.perChi, FASCE.gratis.servizi.flat())) assert.doesNotMatch(f, /illimitat|senza limit/i, f);
+  assert.doesNotMatch(CONDIZIONI, /carta|bancomat/i);
   // Sul lato SDG si dice «la vostra attività», mai «il vostro negozio» (sdg.lessico, 27/11).
   const html = paginaProposta(leggi(CLIENTI[2]), PAGAMENTO);
   assert.doesNotMatch(html.replace(/<iframe[\s\S]*?<\/iframe>/, ''), /\b(tuo|vostro) negozio\b/i);

@@ -3,6 +3,12 @@
 // (fatto `pricing.abbonamento`). Fino a stasera `creativi/studio-social/controlla-calendario.mjs` lasciava passare
 // 50, 150, 200 e 300 €: un post con «Business 200 €» sarebbe uscito verde. Questa prova diventa rossa se quei
 // prezzi tornano nella lista dei prezzi ammessi.
+//
+// Collaudo del 05/12/2026: passavano ancora il simbolo davanti («€ 300 al mese», «€300»), il prezzo al giorno
+// («100 € al giorno»: 100 è un numero ammesso, ma al mese), il primo mese a metà in parole («a metà prezzo», «al
+// 50%»), le tre fasce col loro articolo («il Business») e il nome di prima dell'agenzia («scattiDG»). Le prove
+// verdi guardano anche che il controllo esca 0: una prova verde che non guarda l'uscita passa anche se il
+// calendario è rosso per un altro motivo.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -25,17 +31,56 @@ function controllaConDidascalia(testo) {
   const file = join(cartella, "calendario.json");
   writeFileSync(file, JSON.stringify(pezzi));
   const r = spawnSync(process.execPath, [CONTROLLO, file], { encoding: "utf8" });
-  return `${r.stdout}\n${r.stderr}`;
+  return { uscita: `${r.stdout}\n${r.stderr}`, stato: r.status };
 }
+
+test("il calendario di base è verde: senza questo le prove rosse non dicono niente", () => {
+  const r = spawnSync(process.execPath, [CONTROLLO, CALENDARIO_VERDE], { encoding: "utf8" });
+  assert.equal(r.status, 0, `consegne/social/sdg/calendario-gennaio-2027.json non passa più il controllo:\n${r.stdout}${r.stderr}`);
+});
 
 test("un canone del listino vecchio nella didascalia ferma il calendario", () => {
   for (const vecchio of ["Business 200 €", "Premium 300 €", "primo mese 50 €", "primo mese 150 €"]) {
-    const uscita = controllaConDidascalia(vecchio);
+    const { uscita, stato } = controllaConDidascalia(vecchio);
     assert.match(uscita, new RegExp(ERRORE), `«${vecchio}» doveva essere bocciato`);
+    assert.equal(stato, 1, `«${vecchio}»: il controllo doveva uscire 1`);
   }
 });
 
-test("il canone dell'abbonamento di oggi, 100 € al mese, passa", () => {
-  const uscita = controllaConDidascalia("L'abbonamento costa 100 € al mese, tutto illimitato.");
-  assert.doesNotMatch(uscita, new RegExp(ERRORE));
+test("i prezzi scritti alla buona fermano il calendario (collaudo del 05/12)", () => {
+  // «Le torte da €30.»: il prezzo di un prodotto col simbolo davanti, che prima non si vedeva.
+  for (const vecchio of ["€ 300 al mese", "Con l'abbonamento, €300.", "Le torte da €30.", "100 € al giorno", "L'abbonamento costa 100 euro e il primo mese 50."]) {
+    const { uscita, stato } = controllaConDidascalia(vecchio);
+    assert.match(uscita, new RegExp(ERRORE), `«${vecchio}» doveva essere bocciato`);
+    assert.equal(stato, 1, `«${vecchio}»: il controllo doveva uscire 1`);
+  }
+});
+
+test("il primo mese a metà, le tre fasce con l'articolo e «scattiDG» fermano il calendario (collaudo del 05/12)", () => {
+  const casi = [
+    ["Il primo mese a metà prezzo.", /primo mese a metà/],
+    ["Primo mese al 50%.", /primo mese a metà/],
+    ["Scegli il Business per avere i video.", /fascia di prima/],
+    ["Con il Premium hai tutto.", /fascia di prima/],
+    ["Parti dal Base.", /fascia di prima/],
+    ["Le foto le fa scattiDG.", /scattiDG/],
+  ];
+  for (const [testo, errore] of casi) {
+    const { uscita, stato } = controllaConDidascalia(testo);
+    assert.match(uscita, errore, `«${testo}» doveva essere bocciato`);
+    assert.equal(stato, 1, `«${testo}»: il controllo doveva uscire 1`);
+  }
+});
+
+test("il canone dell'abbonamento di oggi, 100 € al mese, passa, ed esce 0", () => {
+  for (const giusto of [
+    "L'abbonamento costa 100 € al mese, tutto illimitato.",
+    "Il primo mese dell'abbonamento è gratis, poi 100 € al mese.",
+    "Sistemiamo la scheda Google Business della tua attività.",
+    "Le foto le fa SDG, sul posto.",
+  ]) {
+    const { uscita, stato } = controllaConDidascalia(giusto);
+    assert.doesNotMatch(uscita, new RegExp(ERRORE), giusto);
+    assert.equal(stato, 0, `«${giusto}» è giusto, il controllo doveva uscire 0:\n${uscita}`);
+  }
 });

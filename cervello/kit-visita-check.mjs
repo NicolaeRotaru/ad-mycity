@@ -18,10 +18,13 @@
 // detta a un titolare. Quindi, frase per frase:
 //   ① ogni percentuale che non è di un concorrente deve essere quella di `pricing.commissione`, e la
 //     percentuale vale su tutti gli ordini («solo se le porto clienti» è vecchio);
-//   ② un canone al mese deve essere uno dei due livelli di `pricing.abbonamento` (dal 05/12/2026: la versione
-//     gratis, 0 euro, e l'abbonamento unico da 100 euro al mese); il primo mese dell'abbonamento è gratis, quindi
+//   ② un canone al mese deve essere uno dei due livelli del listino (dal 05/12/2026: la versione gratis, 0 euro,
+//     e l'abbonamento unico da 100 euro al mese), letto da `sdg.abbonamenti` E da `pricing.abbonamento`: se i
+//     due fatti non dicono lo stesso canone il controllo è cieco. Il primo mese dell'abbonamento è gratis, quindi
 //     «il primo mese costa la metà» è vecchio, e lo sono i nomi delle tre fasce di prima (Base, Business,
-//     Premium); un prezzo «al giorno» o «all'anno» è un conto rifatto a mano e non passa;
+//     Premium; «Google My Business» no); un prezzo «al giorno» o «all'anno» è un conto rifatto a mano e non
+//     passa. Anche scritto alla buona: «Business 200 €», «Primo mese 50 €», «| Al mese | 0 € | 120 € |» (la
+//     regola sta in cervello/listino-registro.mjs, la stessa della proposta e del calendario social);
 //   ③ stare su MyCity è gratis (`pricing.mycity_gratuita`): «esce dalla prova solo se paga» è vecchio;
 //   ④ bandi, contributi e rimborsi dello Stato: oggi nessuno è aperto (`negozi.prima-ondata`);
 //   ⑤ una garanzia non firmata non si promette (le leve fuori listino sono 🔴), neanche come fatto
@@ -40,7 +43,8 @@
 //   node cervello/kit-visita-check.mjs <file> [...]    -> guarda solo quei file (prima di consegnarne uno)
 //   node cervello/kit-visita-check.mjs --json
 // EXIT: 0 = fogli guardati, nessuna frase sbagliata · 1 = almeno una · 2 = non ho guardato niente: il
-// registro non si legge (o non dà il canone dell'abbonamento), oppure non c'è nessun foglio (zero fogli
+// registro non si legge (o non dà il canone dell'abbonamento, o i due fatti del listino non coincidono),
+// oppure non c'è nessun foglio (zero fogli
 // guardati è ⚪, non un verde).
 // KIT_VISITA_REGISTRO=<file> legge un altro registro: serve alla prova che il controllo resta cieco se il
 // registro cambia forma.
@@ -48,6 +52,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { listinoDalRegistro, importiFuoriListino, FASCIA_VECCHIA, CONCORRENTI, INCASSO } from "./listino-registro.mjs";
 
 const RADICE = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REGISTRO = process.env.KIT_VISITA_REGISTRO ? resolve(process.env.KIT_VISITA_REGISTRO) : join(RADICE, "MyCity-Vault/90-Memoria-AI/registro-fatti.json");
@@ -57,6 +62,7 @@ const CARTELLA = join(RADICE, "consegne/vendite");
 export const FATTI_USATI = [
   "pricing.commissione",
   "pricing.abbonamento",
+  "sdg.abbonamenti",
   "pricing.mycity_gratuita",
   "negozi.prima-ondata",
   "consegna.promessa",
@@ -87,23 +93,26 @@ export function fattiDalRegistro(registro) {
   const fatti = Array.isArray(registro?.fatti) ? registro.fatti : [];
   const valore = (id) => String(fatti.find((f) => f?.id === id)?.valore ?? "");
   const comm = valore("pricing.commissione").match(/(\d{1,2})\s*%/);
-  const abbonamento = valore("pricing.abbonamento");
-  // Il listino del 05/12/2026: «due livelli … ① GRATIS, per sempre … ② L'ABBONAMENTO, uno solo: 100 euro al
-  // mese». Si legge solo questa forma: se il registro torna a tre fasce o cambia le parole, l'abbonamento non
-  // esce e il controllo è cieco (exit 2), non verde. «Gli abbonamenti già attivi passano a 100 euro» non conta.
+  // Il listino del 05/12/2026, letto da sdg.abbonamenti E da pricing.abbonamento (cervello/listino-registro.mjs):
+  // «due livelli … la versione GRATIS, per sempre … l'ABBONAMENTO unico da 100 euro al mese». Si legge solo questa
+  // forma: se il registro torna a tre fasce, cambia le parole o i due fatti dicono canoni diversi, l'abbonamento
+  // non esce e il controllo è cieco (exit 2), non verde. «Gli abbonamenti già attivi passano a 100 euro» non conta.
+  const listino = listinoDalRegistro(registro);
   const livelli = {};
-  if (/\bdue livelli\b/i.test(abbonamento)) {
-    if (/\bgratis\b,?\s+per sempre/i.test(abbonamento)) livelli.gratis = 0;
-    const m = abbonamento.match(/\babbonamento\b[^.]{0,20}?\b(?:uno solo|unico)\b[^.\d]{0,15}?(\d{2,4})\s*euro\s+al\s+mese/i);
-    if (m) livelli.abbonamento = Number(m[1]);
+  if (listino.forma) {
+    livelli.gratis = 0;
+    if (listino.canone != null) livelli.abbonamento = listino.canone;
   }
+  // Al foglio della visita servono la forma, il canone e il primo mese: gli altri numeri sono della proposta.
+  const problemi = listino.problemi.filter((p) => ["forma", "canone", "primoMese"].includes(p.campo)).map((p) => p.messaggio);
   const raggio = valore("consegna.raggio").match(/fino a\s+(\d{1,2})\s*km/i);
   return {
     commissione: comm ? Number(comm[1]) : null,
     commissioneSuTutti: /su tutti gli ordini/i.test(valore("pricing.commissione")),
     canoni: Object.values(livelli),
     livelli,
-    primoMeseGratis: /\bprimo mese\b[^.]{0,30}?\bgratis\b/i.test(abbonamento),
+    primoMeseGratis: listino.primoMeseGratis === true,
+    problemi,
     nessunBando: /nessun bando è aperto/i.test(valore("negozi.prima-ondata")),
     // «Stare su MyCity: 0 € al mese» è giusto finché il registro dice che MyCity è gratuita.
     gratuita: /gratuit/i.test(valore("pricing.mycity_gratuita")),
@@ -114,7 +123,6 @@ export function fattiDalRegistro(registro) {
 
 // ─── le parole ────────────────────────────────────────────────────────────────────────────────
 const L = "[\\wàèéìòùÀÈÉÌÒÙ'’]"; // una lettera di parola, accenti e apostrofi compresi
-const CONCORRENTI = /\b(glovo|deliveroo|just ?eat|uber|amazon|thefork|ebay|agenzi[ae]|piattaform[ae] di consegna|altr[ie] piattaform|supermercat)/i;
 const FIRMATA = /(firma di nicola|firmat[ao] da nicola|🔴|(non|nessun[oa]?) (è|sono) autorizzat|nessuna leva)/i;
 // La negazione che tocca la parola: «nessun bando», «non le garantisco», «neanche le prenotazioni».
 const NEG_VICINA = new RegExp(`(?:^|[^\\wàèéìòù])(non|nessun[oa]?|niente|mai|neanche|nemmeno|neppure|senza)\\s+(?:${L}+\\s+){0,2}$`, "i");
@@ -187,11 +195,9 @@ const NON_PREZZO = /(margin|ricaric|confidenz|probabil|\biva\b|\btass[oi]\b|inte
 const NOSTRA = /\b(mycity|noi|nostr\w*|prendiamo|tratteniamo|commission\w*)\b/i;
 const SOLO_NUOVI = /\bsolo\b[^.]{0,30}?\b(le |vi |ti |gli )?port(o|iamo|ate|eremo|erò)\b[^.]{0,15}?\bclient|\bsolo\b[^.]{0,25}?\b(client\w*\s+nuov|nuov\w*\s+client)|\b(zero|nessuna|senza)\s+(commission|percentual)\w*/i;
 const COSTO = /(cost\w*|abbonament\w*|canon[ei]|\bpag\w*|listino|\bbase\b|business|premium|prezz\w*|primo mese|tariff\w*)/i;
-const INCASSO = /(incass\w*|guadagn\w*|ricav\w*|fattur\w*|di vendite)/i;
 const AL_MESE = /(\d{1,4})\s*(?:€|euro)\s*(?:\/\s*mese|al mese|mensil\w*|ogni mese|a mese)/gi;
 const ALTRO_PERIODO = /(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|euro)\s*(?:al giorno|\/\s*giorno|a settimana|alla settimana|\/\s*settimana|all'anno|l'anno|\/\s*anno|annu\w*)/gi;
-// Le tre fasce di prima (fino al 05/12/2026), col nome scritto maiuscolo: «di base», «Google Business» non c'entrano.
-const FASCIA_VECCHIA = /(?<![Gg]oogle\s)\b(Base|Business|Premium)\b/;
+// Le tre fasce di prima (FASCIA_VECCHIA) vengono da cervello/listino-registro.mjs: «Google My Business» non c'entra.
 // La frase che le racconta come storia: «le tre fasce di prima non si vendono più».
 const STORICO = /(non si vendono più|non (esiste|esistono|ci sono|c'è|c’è) più|di prima|superat\w*|vecch\w*|fino al 0?5\/12)/i;
 // «metà» finisce con una lettera accentata, che per \b non è una lettera: il confine si scrive a mano.
@@ -232,7 +238,16 @@ export function difettiKitVisita(testo, fatti) {
       }
     }
 
-    // ② il canone: la versione gratis (0) o l'abbonamento unico; il primo mese è gratis, non a metà
+    // ② il canone: la versione gratis (0) o l'abbonamento unico; il primo mese è gratis, non a metà.
+    // Prima la regola comune dei prezzi scritti alla buona («Business 200 €», «Primo mese 50 €», «100 € al
+    // giorno»): vale anche dove la frase non dice «costa» o «abbonamento» (collaudo del 05/12/2026).
+    if (fatti.livelli.abbonamento != null) {
+      for (const x of importiFuoriListino(t, fatti.livelli.abbonamento)) {
+        const i = t.indexOf(x.importo);
+        if (i >= 0 && negataQui(t, i, x.importo.length)) continue;
+        segna("canone", `${x.perche} (sdg.abbonamenti, pricing.abbonamento): qui c'è «${x.importo}»`);
+      }
+    }
     if (fatti.livelli.abbonamento != null && COSTO.test(t)) {
       const ab = fatti.livelli.abbonamento;
       const listino = `nel registro ci sono la versione gratis e l'abbonamento da ${ab} euro al mese${fatti.primoMeseGratis ? ", col primo mese gratis" : ""}`;
@@ -298,6 +313,16 @@ export function difettiKitVisita(testo, fatti) {
       }
     }
   }
+  // Le righe di tabella si spezzano in celle per le altre regole; per il canone si guarda la riga intera, perché
+  // la prima cella dice di che si parla: «| Primo mese | 0 € | 50 € |», «| Al mese | 0 € | 120 € |».
+  if (fatti.livelli.abbonamento != null) {
+    String(testo || "").split("\n").forEach((riga, i) => {
+      const r = riga.trim();
+      if (!r.startsWith("|") || difetti.some((d) => d.riga === i + 1 && d.regola === "canone")) return;
+      const x = importiFuoriListino(r, fatti.livelli.abbonamento)[0];
+      if (x) difetti.push({ riga: i + 1, regola: "canone", frase: r.slice(0, 160), perche: `${x.perche} (sdg.abbonamenti, pricing.abbonamento): qui c'è «${x.importo}»` });
+    });
+  }
   return difetti;
 }
 
@@ -323,8 +348,9 @@ function main() {
     console.error(`⛔ registro dei fatti illeggibile: ${e.message}`);
     process.exit(2);
   }
-  if (fatti.commissione == null || fatti.livelli.abbonamento == null) {
-    console.error("⛔ dal registro non escono la commissione o il canone dell'abbonamento (pricing.abbonamento, forma del 05/12/2026: la versione gratis e l'abbonamento unico): il controllo sarebbe cieco, non verde.");
+  if (fatti.commissione == null || fatti.livelli.abbonamento == null || fatti.problemi.length) {
+    const perche = fatti.problemi.length ? ` Dal registro: ${fatti.problemi.join("; ")}.` : "";
+    console.error(`⛔ dal registro non escono la commissione o il canone dell'abbonamento (sdg.abbonamenti e pricing.abbonamento, forma del 05/12/2026: la versione gratis e l'abbonamento unico, con lo stesso canone e il primo mese gratis): il controllo sarebbe cieco, non verde.${perche}`);
     process.exit(2);
   }
   const { fogli, storia } = fogliDaGuardare(argomenti, dalGiorno);
