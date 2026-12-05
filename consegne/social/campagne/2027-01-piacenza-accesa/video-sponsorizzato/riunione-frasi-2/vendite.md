@@ -1,4 +1,4 @@
-# Vendite: il reel detto come al banco (2026-12-05 19:40)
+# Vendite: il reel detto come al banco (2026-12-05 19:22)
 
 In parole semplici: ho letto il copione di oggi come lo direi a un fornaio di 55 anni con la fila alla porta. La base regge. Mancano tre cose: dire cosa fa MyCity con parole da bottega, dire chi porta la merce, e rendere la chiusura facilissima.
 

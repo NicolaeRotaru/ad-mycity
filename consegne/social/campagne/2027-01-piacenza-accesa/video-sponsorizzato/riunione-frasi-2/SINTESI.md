@@ -1,4 +1,4 @@
-# Sintesi della seconda riunione sulle frasi (2026-12-05 20:05)
+# Sintesi della seconda riunione sulle frasi (2026-12-05 19:24)
 
 Cinque esperti hanno letto lo stesso foglio (BRIEF.md): psicologo del titolare, obiezioni, venditore, pubblicità, regista. Il direttore della voce lavora a parte (voce.md).
 

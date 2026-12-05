@@ -1,4 +1,4 @@
-# Lo psicologo del titolare: seconda riunione (2026-12-05 19:50)
+# Lo psicologo del titolare: seconda riunione (2026-12-05 19:22)
 
 In parole semplici: il copione di oggi è onesto ma freddo. Dice tutto ciò che è vero e non fa sentire niente. Il mio copione cambia l'ordine: prima la luce che si spegne (perdita), poi la fatica tolta (facilità), poi il prezzo, poi una persona con un nome. Ogni promessa sta nel registro.
 
