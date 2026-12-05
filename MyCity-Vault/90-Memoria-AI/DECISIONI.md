@@ -2642,3 +2642,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Un buco che resta, minore:** la riparazione del carrello preso dal pagamento è chiusa solo in parte. Il giro dei carrelli scaduti salta i carrelli già presi quando li legge. Però, quando li scade, non ricontrolla. Se il pagamento arriva in quei pochi secondi, la merce torna a scaffale e l'ordine nasce lo stesso. Prima di questa onda la finestra era più larga: per questo l'unione non si è fermata.
 - **Dove sta il buco:** in `app/api/cron/expire-checkouts/route.ts`, verso la riga 247, l'aggiornamento a EXPIRED non ha `.is('processed_at', null)`. In `lib/stripe/webhook/quadratura.ts` quel filtro c'è.
 - **Resta aperto:** la regia della riparazione non è raggiungibile da questa sessione. Chiude le otto voci nel registro sulla ad-mycity#1216, e lì va scritto anche questo buco.
+
+## 2026-12-05 13:32 — Domanda al Comune sul bando: Nicola dice di mandarla dalla casella di MyCity (🔴 carta #315)
+
+- **Cosa:** Nicola, 13:29, con la foto della carta: «Voglio inviare questo messaggio con l'email di mycity». Vale come «ok 315».
+- **Perché non è partita da qui:** la macchina non ha mani per la posta. Su n8n non c'è nessuna credenziale di posta (né Gmail, né SMTP, né Resend). Su Vercel `RESEND_API_KEY` e `RESEND_FROM` sono segrete e non si leggono, e comunque sono la posta automatica del sito. Sul DNS del dominio gestito da Vercel non risulta nessun record di posta: non è provato che esista una casella che riceva la risposta del Comune.
+- **Il destinatario non è verificato:** la carta indica paola.chiappini@comune.piacenza.it «dopo averla controllata sulla pagina del bando». Da questa sessione il sito del Comune non si apre (il proxy lo blocca), e nemmeno le pagine delle associazioni.
+- **Cosa è stato fatto:** il testo della carta è chiuso. La riga fra parentesi quadre della firma è tolta e c'è il sito al suo posto. Nicola ha il link che apre la sua app di posta con destinatario, oggetto e testo già scritti. Sceglie lui come mittente la casella di MyCity e manda.
+- **Resta aperto:** se si vuole che l'AD mandi davvero «dall'email di MyCity», serve una mano di posta. Per esempio la casella di MyCity collegata a n8n con la sua credenziale. È un lavoro per builder-automazioni, 🟡 con la firma di Nicola.
