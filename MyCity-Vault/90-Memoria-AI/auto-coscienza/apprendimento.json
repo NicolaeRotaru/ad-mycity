@@ -1,6 +1,6 @@
 {
  "data": "2026-07-03 06:28",
- "aggiornato": "2026-12-06 00:19",
+ "aggiornato": "2026-12-06 00:29",
  "lezioni": [
   {
    "id": "L-2026-0814-002",
@@ -12534,7 +12534,7 @@
    "id": "L-2026-1205-08",
    "data": "2026-12-05 22:10",
    "nato": "2026-12-05",
-   "ultima_conferma": "2026-12-05 22:10",
+   "ultima_conferma": "2026-12-06 00:29",
    "stato": "attiva",
    "confidenza": 0.9,
    "evidenze": 3,
@@ -12546,7 +12546,8 @@
    ],
    "caso_studio_nicola": true,
    "testo": "**Con Nicola sempre in italiano, anche dopo un testo in inglese.** Il 4/12 verso le 00:10 due messaggi a Nicola sono usciti in inglese; il 5/12 alle 07:40 ha dovuto scrivere «Parla in italiano». In tutti e due i casi venivo da riassunti o rapporti scritti in inglese, che trascinano la lingua.",
-   "regola": "Ogni messaggio a Nicola in italiano, qualunque sia la lingua di ciò che ho appena letto. Freno non costruito (debito): una regola sull'inglese in si-capisce.mjs."
+   "regola": "Ogni messaggio a Nicola in italiano, qualunque sia la lingua di ciò che ho appena letto. Freno non costruito (debito): una regola sull'inglese in si-capisce.mjs. Il freno (dal 6/12): `node cervello/si-capisce.mjs` dà rosso a una frase in inglese sopra i «Dettagli tecnici». Sui messaggi corti in chat il controllo di fine risposta non la guarda ancora: serve la firma di Nicola.",
+   "gate": "cervello/test/con-nicola-in-italiano.test.mjs"
   },
   {
    "id": "L-2026-1205-09",

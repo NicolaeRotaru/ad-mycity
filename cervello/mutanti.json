@@ -1,7 +1,7 @@
 {
  "_cosa_e": "🧨 LE MUTAZIONI — i modi in cui ogni fix del cantiere si può rompere apposta, con il test che DEVE diventare rosso. Le esegue cervello/non-vacuita.mjs. Nascono dal passo ④.2 della skill `cantiere`: un test verde dimostra che il codice gira, non che la prova serva a qualcosa. Se rompendo il fix il test resta verde, quella prova non dimostra niente — ed è già successo quattro volte in due giorni.",
  "_come_si_aggiunge": "Una voce per FIX (non per file): { lotto, difetto, nome, file, cerca (il pezzo esatto che rende vero il fix), sostituisci (come sarebbe senza), test }. `cerca` deve essere il cuore del fix: se peschi una riga qualsiasi, misuri la compilazione, non la difesa.",
- "aggiornato": "2026-12-06 00:18",
+ "aggiornato": "2026-12-06 00:29",
  "mutanti": [
   {
    "lotto": 30,
@@ -13014,6 +13014,276 @@
    "sostituisci": "if (false) return { ok: false",
    "test": "cervello/test/durata-copione.test.mjs",
    "perche_conta": "La regia si toglie prima della stima: «[long pause] [slowly]» fra tutte le frasi allungava la voce pagata senza che il freno lo vedesse (collaudo X4)."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "la regola dell'inglese non spinge più l'accusa: i messaggi in inglese tornano verdi",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "  for (const e of frasiInInglese(testo)) {",
+   "sostituisci": "  for (const e of []) {",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "È il freno intero: senza questa riga il messaggio delle 07:39 a cui Nicola ha risposto «Parla in italiano» torna verde."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "la soglia sale a 99 paroline: nessuna frase vera la raggiunge",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "export const PAROLINE_INGLESI_ROSSO = 3;",
+   "sostituisci": "export const PAROLINE_INGLESI_ROSSO = 99;",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Alzare la soglia in silenzio spegne il freno senza toglierlo."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "sparisce il confronto con le paroline italiane: «un nice to have di igiene» diventa inglese",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "if (inglesi < PAROLINE_INGLESI_ROSSO || inglesi <= INGLESI_PER_ITALIANA * italiane) continue;",
+   "sostituisci": "if (inglesi < PAROLINE_INGLESI_ROSSO) continue;",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Senza il confronto il freno accusa l'italiano con dentro un'espressione inglese, e un freno che accusa a torto viene spento."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "la tolleranza verso l'italiano sale a 3 volte, scritta nel codice invece che nella costante",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "if (inglesi < PAROLINE_INGLESI_ROSSO || inglesi <= INGLESI_PER_ITALIANA * italiane) continue;",
+   "sostituisci": "if (inglesi < PAROLINE_INGLESI_ROSSO || inglesi <= 3 * italiane) continue;",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "La prova della costante non lo vede: una frase con 7 paroline inglesi e 3 italiane tornerebbe verde (collaudo del 5/12)."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "la tolleranza verso l'italiano sale a 5 volte, scritta nel codice",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "if (inglesi < PAROLINE_INGLESI_ROSSO || inglesi <= INGLESI_PER_ITALIANA * italiane) continue;",
+   "sostituisci": "if (inglesi < PAROLINE_INGLESI_ROSSO || inglesi <= 5 * italiane) continue;",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Come sopra, più larga: passerebbero quasi tutte le frasi miste di un rapporto d'agente."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "la maiuscola a metà frase torna a contare: i titoli dei libri e l'SQL diventano frasi inglesi",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "    if (maiuscola && !ioInglese && !(i === 0 && f.startsWith(p))) return; // nome proprio, o SQL, a metà frase",
+   "sostituisci": "",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Era il falso allarme più frequente sul vault: «Your Boss Is an Algorithm» e «IS NULL OR»."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "i domini non si tolgono più: il .it diventa «it»",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "/@\\w/.test(p) || DOMINIO_O_FILE.test(p) ||",
+   "sostituisci": "/@\\w/.test(p) ||",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Ogni elenco di fonti (comune.piacenza.it, …) diventerebbe una frase inglese."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "i nomi di colonna non si tolgono più: created_at diventa «created at»",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "DOMINIO_O_FILE.test(p) || /\\w_\\w/.test(p) ||",
+   "sostituisci": "DOMINIO_O_FILE.test(p) ||",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "I resoconti sul database accuserebbero a torto."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "le parole col trattino tornano parole separate: «out-of-the-box» conta tre paroline",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": " || /[A-Za-zÀ-ÿ]-[A-Za-zÀ-ÿ]/.test(p);",
+   "sostituisci": ";",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Prima del collaudo l'eccezione c'era ma non scattava mai, perché frasi() toglie i trattini prima: questa prova lo blocca."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "gli indirizzi non si tolgono più",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "/https?:\\/\\//i.test(p) || /@\\w/.test(p)",
+   "sostituisci": "/@\\w/.test(p)",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Un indirizzo con parole inglesi nel percorso diventerebbe una frase inglese; prima del collaudo questa esclusione non aveva una prova sua."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "le citazioni fra caporali tornano a contare: citare diventa usare",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "      .replace(/«[^«»]{0,600}»/g, via)",
+   "sostituisci": "",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Citare una guida in inglese non è scrivere in inglese."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "le citazioni fra virgolette curve tornano a contare",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "      .replace(/“[^“”]{0,600}”/g, via)",
+   "sostituisci": "",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Esclusione senza prova propria prima del collaudo."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "le citazioni fra virgolette dritte tornano a contare",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "      .replace(/\"[^\"\\n]{0,200}\"/g, via)",
+   "sostituisci": "",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Esclusione senza prova propria prima del collaudo."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "il codice fra apici torna a contare",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "      .replace(/`[^`\\n]*`/g, via)",
+   "sostituisci": "",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Un comando citato in una frase italiana non è inglese."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "il comando non stampa più l'etichetta dell'inglese: il rosso esce senza dire perché",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "    inglese: \"🇬🇧 frasi in inglese: con Nicola sempre in italiano\",",
+   "sostituisci": "",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Un rosso senza motivo non si ripara."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "torna l'espressione dei domini sul testo intero: 100 KB senza spazi costano 20 secondi",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "      .replace(/\\S+/g, (p) => (nonEProsa(p) ? via : p))",
+   "sostituisci": "      .replace(/\\b[\\w-]+(\\.[\\w-]+)*\\.(it|com)\\b/gi, via).replace(/\\S+/g, (p) => (nonEProsa(p) ? via : p))",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Il controllo gira a ogni messaggio dello Stop: 20 secondi a messaggio lo rendono inservibile."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "«**Dettagli tecnici**» in grassetto non chiude più la parte di Nicola",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "const GRASSETTO_TECNICO = /^\\s*(?:\\*\\*|__)\\s*dettagl\\w*\\s+tecnic\\w*[\\s.:]*(?:\\*\\*|__)[\\s.:]*$/i;",
+   "sostituisci": "const GRASSETTO_TECNICO = /(?!)/;",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "In chat i dettagli tecnici cominciano così 20 volte su 26: un rapporto d'agente in inglese sotto diventava rosso."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "«**Dettagli tecnici.**» a metà riga chiude la parte di Nicola: la prosa che segue sparisce dal controllo",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "[\\s.:]*(?:\\*\\*|__)[\\s.:]*$/i;",
+   "sostituisci": "/i;",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Il grassetto vale solo da solo sulla riga, altrimenti basta scriverlo in testa a un paragrafo per nascondere qualunque cosa."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "il numero di riga torna a cercare ogni frase dall'inizio del testo",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "let dove = pezzo ? tutto.indexOf(pezzo, cursore) : -1;",
+   "sostituisci": "let dove = pezzo ? tutto.indexOf(pezzo) : -1;",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Due frasi che cominciano allo stesso modo finivano sulla stessa riga: Nicola veniva mandato alla frase sbagliata."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "i recinti di codice tornano a far scivolare il numero di riga",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "  const righe = senzaCodiceAlloStessoPosto(parteDiNicola(testo));",
+   "sostituisci": "  const righe = senzaCodice(parteDiNicola(testo));",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Nell'archivio delle azioni la riga stampata era sbagliata di 18."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "«e» e «o» escono dalle paroline italiane",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "dai che è e o non con",
+   "sostituisci": "dai che è non con",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Sono il contrappeso più comune di una frase italiana con un inciso inglese."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "il grassetto dei dettagli tecnici torna a valere fino in fondo al file",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "    if (daGrassetto !== -1 && UN_TITOLO.test(r)) daGrassetto = -1;\n",
+   "sostituisci": "",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "In RITMO.md toglieva dal controllo 1.120 righe su 1.394: tutte le voci dopo la prima."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "dollari e secondi non sono più fatti per la sostanza nascosta",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "    /\\d[ \\t]{0,3}(?:\\$|€|%)|\\d[ \\t]{0,3}(?:dollar[oi]|centesim[oi]|second[oi])\\b/i.test(corpo) ||\n",
+   "sostituisci": "",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Col grassetto che vale come riga, 9 messaggi di chat con «22,65 $» o «29 secondi» sopra la riga venivano accusati di nascondere la sostanza."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "il grassetto torna con due `\\s*` di fila: 100.000 spazi costano 30 secondi",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "tecnic\\w*[\\s.:]*(?:\\*\\*|__)[\\s.:]*$/i;",
+   "sostituisci": "tecnic\\w*\\s*[.:]?\\s*(?:\\*\\*|__)\\s*[.:]?\\s*$/i;",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Il controllo gira a ogni messaggio dello Stop."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "il numero di riga torna a contare gli a capo da zero: 600 KB di inglese costano 12 secondi",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "      for (let k = contatoFino; k < dove; k++) if (tutto.charCodeAt(k) === 10) righeContate++;",
+   "sostituisci": "      righeContate = 1;\n      for (let k = 0; k < dove; k++) if (tutto.charCodeAt(k) === 10) righeContate++;",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Un rapporto d'agente lungo bloccherebbe lo Stop per secondi."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "«per» e «come» tornano paroline italiane",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "\"perché però tra fra quando",
+   "sostituisci": "\"perché però per come tra fra quando",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "Sono anche inglesi: «billed per hour, per scene and per attempt» passava."
+  },
+  {
+   "lezione": "L-2026-1205-08",
+   "difetto": "inglese-nei-messaggi-a-nicola",
+   "nome": "l'orario da solo torna un fatto per la sostanza nascosta",
+   "file": "cervello/si-capisce.mjs",
+   "cerca": "|centesim[oi]|second[oi])\\b/i.test(corpo) ||",
+   "sostituisci": "|centesim[oi]|second[oi])\\b|\\b\\d{1,2}:\\d{2}\\b/i.test(corpo) ||",
+   "test": "cervello/test/con-nicola-in-italiano.test.mjs",
+   "perche_conta": "«Fatto alle 21:30: ho sistemato tutto» spegneva la regola."
   }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",
