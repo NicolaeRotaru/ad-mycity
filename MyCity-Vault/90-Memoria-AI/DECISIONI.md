@@ -2654,3 +2654,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Soldi:** credito 22,1578 $ alle 07:59. Spesi 0,495 $, ne restano 2,505. Tetto di questo tentativo 2,45 $: il programma si ferma a 2,25 $, il guardiano sulla scheda a 2,45 $. Preventivo della prova a vuoto delle 07:54: 1,96 $ su una RTX 6000 Ada da 49 GB in circa 148 minuti.
 - **Controlli:** «Accesa in» entro 10 minuti. Se 30 minuti dopo «Lavoro lanciato» non c'è nessuna immagine pronta, stop. Se fallisce per una causa nuova, mi fermo e lo dico a Nicola.
 - **Archiviato:** i registri del quarto tentativo stanno in `creativi/generatore/lavori/archivio/`.
+
+## 2026-12-05 08:20 — Video con le clip vere: il quinto tentativo fa le 8 immagini, poi finisce la memoria nelle clip. Mi fermo (🔴 dentro la firma di Nicola)
+- **Cosa è andato bene:** sulla RTX 6000 Ada da 49 GB (macchina 64200785, Germania) ComfyUI ha fatto le 8 immagini chiave, la prima in 40 s e le altre in circa 5 s l'una. Sono realistiche. Salvate in `consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/immagini-vere-2026-12-05/`, con un provino. Difetto visto: l'insegna della bottega ha lettere senza senso.
+- **Cosa si è rotto:** la prima clip. Wan 2.2 carica due modelli da 13,6 GB uno dopo l'altro, e al secondo ComfyUI ha lasciato caricati 8-12 GB del primo. Poi OutOfMemory dentro l'attenzione, tre volte uguale. Il programma si è fermato (uscita 3), ha scaricato e ha distrutto la scheda alle 08:14:39.
+- **Il conto:** credito 21,7232 $ alle 08:15. Questo tentativo è costato circa 0,43 $, di cui 0,30 $ di traffico per scaricare i modelli. Il totale è 0,93 $ dei 3 $, ne restano 2,07. Nessuna macchina accesa, la sveglia è spenta.
+- **Correzione preparata, non provata su una scheda:** ComfyUI parte con `--disable-smart-memory`, che svuota la scheda da ogni modello prima del successivo. Prova nuova in `test/avvia.test.mjs`, che diventa rossa se l'opzione manca. Collaudo indipendente in corso.
+- **Cosa non faccio:** nessun sesto tentativo senza Nicola. Il preventivo sulla scheda da 48 GB (1,96 $) non sta con margine nei 2,07 $ che restano.
+
