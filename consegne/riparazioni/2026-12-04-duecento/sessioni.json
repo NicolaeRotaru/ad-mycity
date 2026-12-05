@@ -1,5 +1,5 @@
 {
-  "regista": "session_015BmpnVSY3ZeVJRehrptHED",
+  "regista": "session_015BmpnUwjgN7NJfBjTedQdE",
   "ad": "session_015BmpnWREw2a8k2ZGDnLCY7",
   "sha_regista": "73e78ea50c81ba10df27f3d09bba68b228c3104e",
   "istruzioni": {
@@ -248,6 +248,15 @@
       "aperta": "2026-12-05 00:27",
       "limite_usd": 20,
       "integrazione": "claude/epic-cori-yoitk2@e4b318e1014bfbdcdeb67d0328778a958b96e152"
+    },
+    "C02": {
+      "id": "session_015BmpnVEXV712oYMK3XDP1x",
+      "ramo": "claude/epic-cori-yoitk2-duecento-c02",
+      "partenza": "55160448ba058689daefba86064dc02e19a88ca8",
+      "onda": 2,
+      "aperta": "2026-12-05 10:19",
+      "limite_usd": 20,
+      "integrazione": "claude/epic-cori-yoitk2-onda2-179646219716936@edbb82c096d7a0d662aa18a013309d764a108544"
     }
   },
   "regista_prima": "session_015BmpnV8SN3vTPeUEWg55Dx",
@@ -269,5 +278,16 @@
   "base_onda_2": "ffc6eae5eeae95232e30f5e23c1cb98a84bb696a",
   "tetto_onda_2_usd": 450,
   "regista_quarta": "session_015BmpnXYdDSnzDtcPU87w53",
-  "regista_quinta": "session_015BmpnZ3NchHzbZ8Sjpyq6S"
+  "regista_quinta": "session_015BmpnZ3NchHzbZ8Sjpyq6S",
+  "regista_sesta": "session_015BmpnVSY3ZeVJRehrptHED",
+  "integrazione_onda_2": {
+    "deposito": "NicolaeRotaru/mycity",
+    "ramo": "claude/epic-cori-yoitk2-onda2-179646219716936",
+    "onda": 2,
+    "sha": "edbb82c096d7a0d662aa18a013309d764a108544",
+    "albero": "dc88cefd41b28b16f01c15e2c71eefdfdaa73585",
+    "base": "ffc6eae5eeae95232e30f5e23c1cb98a84bb696a",
+    "unita_da": "AD (session_015BmpnWREw2a8k2ZGDnLCY7) con la ricetta di PASSAGGIO-6; dal suo messaggio delle 10:20. Il nome non è claude/epic-cori-yoitk2 perché la spinta forzata è stata negata",
+    "proposta": "NicolaeRotaru/mycity#424, in bozza finché C02 non è letto"
+  }
 }
