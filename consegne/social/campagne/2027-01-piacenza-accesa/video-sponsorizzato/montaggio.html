@@ -107,12 +107,12 @@ html,body{background:#000;overflow:hidden}
   const chat = (tl) => { const e = back((tl - 0.1) / 0.4); return `<div class="abs" style="left:130px;right:130px;top:430px;height:380px;transform:scale(${e.toFixed(3)});transform-origin:90% 100%"><svg width="820" height="380" viewBox="0 0 820 380" style="filter:drop-shadow(0 24px 40px rgba(0,0,0,.28))"><path d="M70 0 H750 A70 70 0 0 1 820 70 V220 A70 70 0 0 1 750 290 H745 L800 372 L650 290 H70 A70 70 0 0 1 0 220 V70 A70 70 0 0 1 70 0 Z" fill="#fff"/></svg><div class="abs" style="left:0;top:0;width:820px;height:290px;display:flex;align-items:center;justify-content:center;font:800 140px Inter;letter-spacing:.04em;color:${K.terra}">ENTRO</div></div><div class="abs" style="right:140px;top:830px;font:600 52px Inter;color:rgba(255,255,255,.9);opacity:${ease((tl - 0.6) / 0.3).toFixed(2)}">inviato</div>`; };
   // La pagina di un negozio su MyCity, disegnata (5/12/2026): sul telefono della clip vera c'era un negozio di vestiti, che MyCity non vende.
   // Foto del pane prese dalla bottega vera della clip; niente prezzi, nessun nome di negozio. costruisci = le righe entrano una alla volta.
-  const PANE = [['pagnotte', 'Pane di casa'], ['panini', 'Panini al latte'], ['scaffale', 'Filoni']];
+  const PANE = [['pagnotte', 'Pane di casa'], ['panini', 'Pane al latte'], ['scaffale', 'Panini']];
   PANE.forEach(([f]) => { const im = new Image(); im.src = 'pagina-foto/' + f + '.jpg'; });
   const schermo = (tl, costruisci) => {
     const e0 = ease((tl - 0.05) / 0.35);
     const righe = PANE.map(([f, nome], i) => { const e = ease((tl - (costruisci ? 0.3 + i * 0.3 : 0.2 + i * 0.12)) / 0.3);
-      return `<div style="display:flex;align-items:center;gap:26px;height:136px;padding:0 32px;border-top:2px solid #EFE6D8;opacity:${e.toFixed(2)};transform:translateY(${((1 - e) * 30).toFixed(0)}px)"><img src="pagina-foto/${f}.jpg" style="width:108px;height:108px;border-radius:20px;object-fit:cover"><div style="flex:1;font:800 52px Fraunces;color:${K.ink};line-height:1.05">${nome}</div><div style="background:${K.senape};color:#fff;font:800 44px Inter;padding:14px 24px;border-radius:40px">Ordina</div></div>`; }).join('');
+      return `<div style="display:flex;align-items:center;gap:26px;height:136px;padding:0 32px;border-top:2px solid #EFE6D8;opacity:${e.toFixed(2)};transform:translateY(${((1 - e) * 30).toFixed(0)}px)"><img src="pagina-foto/${f}.jpg" style="width:108px;height:108px;border-radius:20px;object-fit:cover"><div style="flex:1;font:800 50px Fraunces;color:${K.ink};line-height:1.05;white-space:nowrap">${nome}</div><div style="background:${K.terra};color:#fff;font:800 44px Inter;padding:14px 24px;border-radius:40px">Ordina</div></div>`; }).join('');
     return `<div class="abs" style="left:150px;right:150px;top:560px;height:620px;border-radius:56px;background:${K.crema};box-shadow:0 30px 70px rgba(0,0,0,.45);border:14px solid #1d1b1a;overflow:hidden;opacity:${e0.toFixed(2)};transform:translateY(${((1 - e0) * 80).toFixed(0)}px)"><div style="height:118px;display:flex;align-items:center;justify-content:center;font:800 62px Fraunces;color:${K.ink}"><span style="color:${K.terra}">My</span>City</div><div style="font:700 48px Inter;color:${K.ink};padding:0 32px 18px">Il tuo negozio</div>${righe}</div>`;
   };
   // Onestà (ONESTA-RULES, regola 4): le scene e la voce sembrano vere, quindi si dichiara. Parole senza «AI», che la campagna non usa coi titolari: da confermare con Nicola.
@@ -175,15 +175,16 @@ html,body{background:#000;overflow:hidden}
     serranda1: (tl) => banda(900, 330) + T('La serranda', tl, { top: 900, h: 330 }),
     negozio: (tl) => banda(900, 330) + T('la alzi lo stesso.', tl, { top: 900, h: 330, ev: [3] }),
     via3: (tl) => scrim(0.5 * (1 - ease((tl - 0.25) / 0.5))) + banda(292, 300, 0.62) + T('Questa è la via di MyCity.', tl, { top: 292, h: 300, size: 96, ev: [5] }),
-    via4: (tl) => scrim(0.3) + schermo(tl) + banda(292, 250) + T('Qui si ordina', tl, { top: 292, h: 250, size: 118, ev: [2] }),
+    via4: (tl) => scrim(0.3) + banda(292, 250) + schermo(tl) + T('Qui si ordina', tl, { top: 292, h: 250, size: 118, ev: [2] }),
     luna: (tl) => banda(900, 330) + T('anche a negozio chiuso.', tl, { top: 900, h: 330, ev: [3] }),
     zero: (tl) => scrim(0.42) + numeroV('0 €', tl, 410) + banda(900, 330) + T('Entrare non costa niente.', tl, { top: 900, h: 330, ev: [2, 3] }),
     dieci: (tl) => scrim(0.42) + numeroV('10%', tl, 440) + banda(900, 330),
     sacchetto: (tl) => banda(900, 340) + T('solo su quello che vendi con MyCity.', tl, { top: 900, h: 340, size: 86, ev: [6] }),
-    pagina: (tl) => scrim(0.3) + schermo(tl, true) + banda(292, 260) + T('La pagina la prepariamo noi.', tl, { top: 292, h: 260, size: 96, ev: [4] }),
+    pagina: (tl) => scrim(0.3) + banda(292, 260) + schermo(tl, true) + T('La pagina la prepariamo noi.', tl, { top: 292, h: 260, size: 96, ev: [4] }),
     pacco: (tl) => banda(900, 340) + T('Le consegne le facciamo noi.', tl, { top: 900, h: 340, size: 100, ev: [4] }),
     clienti: (tl) => scrim(0.38) + lista(tl) + banda(880, 340) + T('I clienti restano tuoi.', tl, { top: 880, h: 340, size: 104, ev: [2], sotto: 'Vedi chi ti compra.', sottoSize: 64 }),
-    via5: (tl) => banda(292, 400) + T('La tua vetrina può restare accesa.', tl, { top: 292, h: 400, size: 96, ev: [4, 5] }),
+    // la via buia tutta, tranne la vetrina: un velo con un buco morbido sulla vetrina a destra (giudice creativo, secondo giro)
+    via5: (tl) => '<div class="abs" style="inset:0;background:radial-gradient(ellipse 270px 420px at 985px 1160px,rgba(14,8,10,0) 0%,rgba(14,8,10,0) 55%,rgba(14,8,10,.64) 100%)"></div>' + banda(292, 400) + T('La tua vetrina può restare accesa.', tl, { top: 292, h: 400, size: 96, ev: [4, 5] }),
     chat: (tl) => `<div class="abs" style="inset:0;transform:scale(${(1 + 0.012 * tl).toFixed(4)})">${SH.chat(tl)}</div>`, // con un avvicinamento lento, che non resti un fermo immagine; il cartello arancio della versione approvata: sul telefono vero c'erano vestiti, e il marchio torna a colori
   };
   // dieci: la frase «solo su quello che vendi» non è nella 11ª; il numero sta da solo (come oggi)

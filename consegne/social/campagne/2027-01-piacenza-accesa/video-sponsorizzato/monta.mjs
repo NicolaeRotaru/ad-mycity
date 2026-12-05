@@ -36,22 +36,23 @@ const USCITA = resolve(oi > 0 ? process.argv[oi + 1] : join(QUI, (VERO ? (SEGNAP
 
 // ——— Quale clip sta sotto ogni inquadratura (versione vera) ———
 // scena = id della clip; ss = da dove parte (s); v = velocità (1 normale, 0,8 più lenta); z = ingrandimento; px/py = dove ritagliare (0 sinistra/alto … 1 destra/basso); flip = specchio
-const SCENE = ['portico', 'gennaio', 'serranda', 'bottega', 'telefono', 'sacchetto', 'banco', 'vetrina'];
+const SCENE = ['portico', 'gennaio', 'serranda', 'bottega', 'telefono', 'sacchetto', 'banco', 'vetrina', 'serranda-sale', 'serranda-scende'];
+// serranda-sale e serranda-scende sono la v2 e la v3 della stessa scena (5/12): nella v2 la serranda sale e resta su, nella v3 scende pulita.
 const SOTTO = {
   // 5/12/2026, dopo i due giudici: ogni scena vera riletta contro la sua frase. luci = come si comportano le luci del portico (vedi luciPortico).
   via1:       { scena: 'portico',   ss: 0.0, v: 1.0, luci: 'gancio' }, // la vetrina vicina tremola e si spegne a 1 s: il gancio prima dei 3 s
   via2:       { scena: 'portico',   ss: 0.9, v: 0.9, z: 1.25, px: 0.5, py: 0.3, luci: 'spegni' }, // le luci vere si spengono sui tre «clac»
   calendario: { scena: 'gennaio',   ss: 0.0, v: 1.0 },
   strada:     { scena: 'gennaio',   ss: 1.0, v: 0.9, z: 1.3, px: 0.7, py: 0.5 },
-  serranda1:  { scena: 'serranda',  ss: 0.0, v: 0.6 },  // la serranda della clip sale solo fino a ~1,4 s, poi riscende: si usa solo la salita
-  negozio:    { scena: 'serranda',  ss: 0.75, v: 0.5, z: 1.15, px: 0.4, py: 0.1 },
+  serranda1:  { scena: 'serranda-sale', ss: 0.0, v: 0.9 }, // la v1 saliva e poi riscendeva: la v2 sale e resta aperta
+  negozio:    { scena: 'serranda-sale', ss: 1.2, v: 0.9, z: 1.15, px: 0.6, py: 0.4 },
   via3:       { scena: 'portico',   ss: 0.4, v: 0.85, z: 1.3, px: 0.3, py: 0.4, luci: 'riaccendi' }, // parte buia, su «MyCity» si riaccende
   via4:       { scena: 'bottega',   ss: 0.0, v: 0.9, z: 1.06, py: 1 }, // sopra, la pagina disegnata col pane (sul telefono vero c'erano vestiti); py 1 toglie l'insegna storta
-  luna:       { scena: 'serranda',  ss: 2.0, v: 0.75 }, // la serranda che scende = «a negozio chiuso» (dopo la mano doppia a ~1,87 s)
+  luna:       { scena: 'serranda-scende', ss: 0.6, v: 1.0 }, // la serranda che scende = «a negozio chiuso» (la v3 scende senza deformarsi)
   zero:       { scena: 'banco',     ss: 0.0, v: 0.8, z: 1.1, py: 1 },  // py 1 toglie il mezzo volto in alto
   dieci:      { scena: 'bottega',   ss: 1.0, v: 0.9, z: 1.25, px: 0.5, py: 0.6 },
-  sacchetto:  { scena: 'banco',     ss: 1.5, v: 0.9 }, // ripiego: la casa della clip «sacchetto» è americana. In attesa della clip nuova della consegna
-  pagina:     { scena: 'banco',     ss: 0.9, v: 0.9, z: 1.25, px: 0.3, py: 0.5, flip: true }, // sopra, la pagina disegnata che si compone
+  sacchetto:  { scena: 'banco',     ss: 1.5, v: 0.9, z: 1.1, py: 1 }, // ripiego: la casa della clip «sacchetto» è americana. In attesa della clip nuova della consegna
+  pagina:     { scena: 'bottega',   ss: 0.4, v: 0.9, z: 1.3, px: 1, py: 0.6 }, // gli scaffali del pane della bottega; sopra, la pagina disegnata che si compone (il banco c'era già due volte)
   pacco:      { scena: 'sacchetto', ss: 1.0, v: 0.9, z: 1.2, px: 0.6, py: 0.5 }, // DA RIFARE: casa americana, serve la clip nuova (firma di Nicola)
   clienti:    { scena: 'telefono',  ss: 0.7, v: 0.8, z: 1.15, px: 0.5, py: 0.5, sfoca: [330, 720, 520, 740] }, // lo schermo coi vestiti si sfoca, sopra c'è la lista
   via5:       { scena: 'portico',   ss: 1.2, v: 0.8, luci: 'vetrina' }, // la stessa via dell'inizio, buia, con una vetrina sola accesa
@@ -73,7 +74,7 @@ const luciPortico = (k, c, modo, L) => {
   const xb = `((X+${((ws - 1080) * px).toFixed(1)})*${(1080 / ws).toFixed(5)})`, yb = `((Y+${((hs - 1920) * py).toFixed(1)})*${(1920 / hs).toFixed(5)})`;
   const bordo = `(845+45*clip((${c.ss}+T*${c.v || 1}-0.1)/2.5,0,1))`;
   const g1a = `lt(${yb},650)`, g1b = `gte(${yb},650)*lt(${yb},900)*lt(${xb},740)`;
-  const g2 = `(gte(${xb},740)*lt(${xb},${bordo})*gte(${yb},650)*lt(${yb},1430)+gte(${xb},${bordo})*gte(${yb},650)*lt(${yb},900))`;
+  const g2 = `(gte(${xb},740)*lt(${xb},${bordo})*gte(${yb},650)*lt(${yb},1430)+gte(${xb},${bordo})*gte(${yb},650)*lt(${yb},900)+gte(${xb},660)*lt(${xb},740)*gte(${yb},900)*lt(${yb},1430))`; // l'ultima parte: la ghirlanda della colonna a sinistra
   const g3 = `gte(${xb},${bordo})*gte(${yb},900)*lt(${yb},1430)`;
   const giu = (t) => `clip((T-${t}+0.033)/0.06,0,1)`; // 0 accesa → 1 spenta, un fotogramma prima del «clac»
   const on = {
@@ -83,14 +84,15 @@ const luciPortico = (k, c, modo, L) => {
     vetrina: ['1', '1', '1', '0'],
   }[modo];
   const gate = `${g3}*${on[3]}*A+(${g1a}*${on[0]}+${g1b}*${on[1]}+${g2}*${on[2]})*B`;
-  return `,split=3[la${k}][lb${k}][lc${k}];[lb${k}]lutyuv=y='val*0.25+6':u='128+(val-128)*0.7':v='128+(val-128)*0.7'[ld${k}];`
-    + `[lc${k}]split[lc1${k}][lc2${k}];[lc1${k}]geq=lum='255*clip((141-cb(X/2,Y/2))/10,0,1)*clip((lum(X,Y)-135)/40,0,1)':cb=128:cr=128,extractplanes=y,split[lw1${k}][lw2${k}];`
-    + `[lc2${k}]extractplanes=y,split[ly1${k}][ly2${k}];[ly2${k}]gblur=sigma=20[lyb${k}];[ly1${k}][lyb${k}]blend=all_expr='clip((A-B-8)*10,0,255)'[lk${k}];`
-    + `[lw1${k}][lk${k}]blend=all_expr='A*B/255'[lp${k}];[lw2${k}][lp${k}]blend=all_expr='${gate}',dilation,dilation,gblur=sigma=4,lut=c0='min(255,val*2.5)'[lm${k}];`
+  return `,split=3[la${k}][lb${k}][lc${k}];[lb${k}]lutyuv=y='val*0.25+6':u='128+(val-128)*0.4':v='128+(val-128)*0.4'[ld${k}];`
+    + `[lc${k}]split[lc1${k}][lc2${k}];[lc1${k}]geq=lum='255*clip((141-cb(X/2,Y/2))/10,0,1)*clip((lum(X,Y)-150)/40,0,1)':cb=128:cr=128,extractplanes=y,split[lw1${k}][lw2${k}];`
+    + `[lc2${k}]extractplanes=y,split[ly1${k}][ly2${k}];[ly2${k}]gblur=sigma=20[lyb${k}];[ly1${k}][lyb${k}]blend=all_expr='clip((A-B-12)*8,0,255)'[lk${k}];`
+    + `[lw1${k}][lk${k}]blend=all_expr='A*B/255'[lp${k}];[lw2${k}][lp${k}]blend=all_expr='${gate}',dilation,dilation,dilation,gblur=sigma=6,lut=c0='min(255,val*3)'[lm${k}];`
     + `[ld${k}][lm${k}]alphamerge[lda${k}];[la${k}][lda${k}]overlay=format=yuv420,format=yuv420p`;
 };
 // Una zona sfocata [x, y, larghezza, altezza] sull'inquadratura già ritagliata (lo schermo del telefono coi vestiti).
-const sfoca = (k, [x, y, w, h]) => `,split[ba${k}][bb${k}];[bb${k}]crop=${w}:${h}:${x}:${y},boxblur=28:2[bc${k}];[ba${k}][bc${k}]overlay=${x}:${y}`;
+// Bordi sfumati di 80 px: un rettangolo netto sembrava una censura (secondo collaudo tecnico).
+const sfoca = (k, [x, y, w, h]) => `,split=3[ba${k}][bb${k}][bm${k}];[bb${k}]boxblur=28:2[bc${k}];[bm${k}]format=gray,geq=lum='255*clip(min(min(X-${x},${x + w}-X),min(Y-${y},${y + h}-Y))/80,0,1)'[bk${k}];[bc${k}][bk${k}]alphamerge[bca${k}];[ba${k}][bca${k}]overlay=format=yuv420,format=yuv420p`;
 
 const TMP = join(QUI, '_tmp-' + nome + (SEGNAPOSTO ? '-sp' : '') + (PARLATO && VERO ? '-parlato' : '')); mkdirSync(TMP, { recursive: true });
 const FPS = 30;
