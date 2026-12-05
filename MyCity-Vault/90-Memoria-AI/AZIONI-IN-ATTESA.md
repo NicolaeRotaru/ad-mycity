@@ -31,6 +31,23 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #327 — Compra un tablet Samsung usato per vedere gli ordini sul banco del negozio · ⏳ accodata 2026-12-05 23:50 · @operations
+
+**In parole semplici.** Hai chiesto uno schermo sotto i 50 euro che mostri gli ordini in negozio. La scelta è il Galaxy Tab A da 8 pollici del 2019, usato. Ha Google Play e Android 11, quindi riceve gli avvisi del sito.
+
+**Cosa cambia per te.** Il negoziante vede l'ordine accanto alla cassa senza usare il suo telefono. Usato costa circa 48-64 euro più spedizione: sotto i 50 ci si sta comprandolo in zona o trattando.
+
+**Cosa devi fare tu.** Scrivere «ok 327» e dire per quale negozio. Poi scegli l'annuncio su Subito.it a Piacenza o su eBay, controllando le sei cose della scheda prima di pagare.
+
+**Cosa non ho verificato.** I prezzi di oggi: eBay e Subito non si aprono da questa sessione. Che suoni davvero col nostro sito: si prova il primo giorno con un ordine di prova.
+
+Cosa cambia: il negozio ha uno schermo fisso per gli ordini, per meno di 50 euro.
+Se va bene: lo prepariamo con la pagina degli ordini aperta e le notifiche accese, e facciamo un ordine di prova.
+
+Dettagli: scheda completa in `consegne/operations/2026-12-05-schermo-ordini-sotto-50-euro.md`. Modello SM-T290 o SM-T295. Scartati il Fire 7 (niente Google Play) e i tablet nuovi (da circa 90 euro).
+
+---
+
 ### 🟡 #326 — Decidi se rendere riservata una voce del registro del sito che si è rivelata una falla · ⏳ accodata 2026-12-04 22:05 · @ad
 
 **In parole semplici.** Il controllo finale della ricerca sul codice nuovo del sito ha trovato una voce del registro del sito scritta in chiaro da tempo. Adesso si sa che è una falla. Le falle si scrivono solo in forma riservata, senza dettagli: questa no, perché quando è nata non lo si sapeva.
