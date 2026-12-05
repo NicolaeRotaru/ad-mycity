@@ -39,6 +39,6 @@ Segui i cinque passi scritti in fondo, sotto «I passi». Il primo è clonare il
 - Fuori da C: le 32 voci che aspettano Nicola, in `per-nicola.md` (le porta l'AD). R01-009 aspetta un segreto su GitHub. Il giro di correzione delle 47 non fa parte di C.
 - Limiti: R13, R14 e R15 a 25 $; R16-R21 a 20 $; al 70% chiudono e consegnano. Tetto dell'onda 450 $. A 340 $ misurati non si aprono altre sessioni, e sopra i 12 $ a chiusa lo si scrive nella fermata.
 - Promemoria trig_01ToQg6kVB9Khmm7XQyLmgdJ (controllo a 10 minuti, 08:38): è unico e si spegne da solo dopo lo scatto.
-- Piani: vedi l'ultima riga del diario in REGIA.md.
+- Piani: tutti e 9 approvati alle 08:30 (le correzioni nel diario di REGIA.md). Ogni riparatore consegna con le ultime righe di guardia-ramo e valida-referto, la punta e la testa.
 
 ## Esito delle prove su main (lo scrive l'AD)
