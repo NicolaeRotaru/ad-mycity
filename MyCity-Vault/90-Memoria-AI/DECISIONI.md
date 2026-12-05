@@ -2649,3 +2649,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Strada diversa:** la spinta forzata su `claude/epic-cori-yoitk2` del sito è stata negata. L'unione sta sul ramo nuovo `claude/epic-cori-yoitk2-onda2-179646219716936`, albero `dc88cefd`, verify verde due volte (regia sesta e AD).
 - **CI:** le prove unitarie della #424 hanno superato il tetto di 15 minuti su una macchina più lenta di un quarto. Rilanciate una volta. Su main durano circa 11 minuti e mezzo: alzare il tetto è una scelta di Nicola.
 - **Buco trovato:** `riparazione-sessioni.mjs` non legge i difetti nuovi scritti dai collaudatori (`difetti_nuovi_visti`). Ne restano fuori 18, 3 gravi. Ripararlo tocca la macchina: serve la firma di Nicola.
+
+## 2026-12-05 12:50 — Riparazione del sito del 4/12: unita l'onda 2 (🔴 firmato da Nicola)
+- **La richiesta:** alle 12:45 Nicola ha scritto «Fai il merge dei difetti che hai già risolto». L'AD ha unito mycity#424 con uno squash, commit `a1276b1d`.
+- **Prima di unire:** su main era entrata la mycity#425, nel menu del pannello del negozio. Nessun file in comune con l'onda 2. Le due prove del menu e i tipi sono verdi sull'unione delle due.
+- **Il registro:** 8 chiusure scritte con PR #424. Lo strumento di chiusura aveva riscritto anche le 19 dell'onda 1 col riferimento nuovo: rimesse com'erano, con PR #421. Entrano i 34 difetti nati dai riparatori e, a mano, 13 dei 18 trovati dai collaudi, 2 gravi. Restano fuori 5: due nascono da riparazioni tolte, tre sono già coperti da una voce aperta.
+- **Prova dopo l'unione:** R15-004, R18-005 e R21-003 rilanciate su main del sito, uscita 0.
+- **I conti della campagna:** 27 chiuse più 4 già riparate su 177; 146 restano aperte. Difetti nuovi: 116 nel registro dai riparatori e dai controllori, più 13 dai collaudi, cioè 129; 6 sono gravi.
