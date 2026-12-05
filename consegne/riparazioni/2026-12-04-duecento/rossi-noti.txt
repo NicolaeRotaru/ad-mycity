@@ -36,3 +36,9 @@ finita K04
 ramo R17 claude/epic-cori-yoitk2-duecento-m17
 finita R17
 ramo R13 claude/epic-cori-yoitk2-duecento-m13
+ramo R15 claude/epic-cori-yoitk2-duecento-m15
+finita R15
+ramo R19 claude/epic-cori-yoitk2-duecento-m19
+finita R19
+ramo R21 claude/epic-cori-yoitk2-duecento-m21
+finita R21

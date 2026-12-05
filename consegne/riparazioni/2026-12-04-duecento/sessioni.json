@@ -102,6 +102,7 @@
     "R14": {
       "id": "session_015BmpnVErLByNKRzXpHMWUC",
       "ramo": "claude/epic-cori-yoitk2-duecento-m14",
+      "ramo_prove_comuni": "claude/epic-cori-yoitk2-duecento-m14-prove-comuni",
       "onda": 2,
       "aperta": "2026-12-05 08:25",
       "limite_usd": 25
@@ -116,6 +117,7 @@
     "R16": {
       "id": "session_015BmpnYqBtdeFb33LAnbusY",
       "ramo": "claude/epic-cori-yoitk2-duecento-m16",
+      "ramo_prove_comuni": "claude/epic-cori-yoitk2-duecento-m16-prove-comuni",
       "onda": 2,
       "aperta": "2026-12-05 08:25",
       "limite_usd": 20
@@ -123,6 +125,7 @@
     "R17": {
       "id": "session_015BmpnW8Yq6rvxHkhkgNSne",
       "ramo": "claude/epic-cori-yoitk2-duecento-m17",
+      "ramo_prove_comuni": "claude/epic-cori-yoitk2-duecento-m17-prove-comuni",
       "onda": 2,
       "aperta": "2026-12-05 08:25",
       "limite_usd": 20
@@ -158,6 +161,18 @@
     }
   },
   "collaudatori": {
+    "K05": {
+      "id": "session_015BmpnWzg6C3hTZ6LUJ8tYE",
+      "ramo": "claude/epic-cori-yoitk2-duecento-k05",
+      "partenza": "5303876a6017cfae9177a2f8110cbdd07a75256c",
+      "onda": 2,
+      "aperta": "2026-12-05 09:07",
+      "limite_usd": 25,
+      "riparatori": [
+        "R15",
+        "R21"
+      ]
+    },
     "K01": {
       "id": "session_015BmpnXToVoDwEDp2Ujm9RW",
       "ramo": "claude/epic-cori-yoitk2-duecento-k01",

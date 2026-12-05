@@ -98,3 +98,10 @@ Non li ho riletti sul codice di main del sito @ ffc6eae5eeae.
 ### Tolta dall'onda C perché aspetta un segreto su GitHub (1)
 - **R01-009** (minore): le foto nuove dei resi escono dalla copia delle foto che gira sempre.
   Il codice c'è già. La copia di ogni giorno ha bisogno della chiave di servizio come segreto del deposito su GitHub, e quel segreto oggi manca. Metterlo è di Nicola.
+
+### Nuove dall'onda 2 (aggiunte 2026-12-05 09:10)
+- **Firma «prove_comuni» per l'onda 2** (chiesta dall'AD il 2026-12-05 08:45): per chiudere R14-001…005 (gravi), R16-001…003 e R17-003 serve cambiare una riga in prove che controllano anche file di altri riparatori. Senza firma queste voci tornano serve_file_altrui; i commit restano sui rami `…-m14-prove-comuni`, `…-m16-prove-comuni`, `…-m17-prove-comuni`, pronti a rientrare.
+- **R19-002** (minore): il modulo di contatto e la porta usano due indirizzi diversi per SUPPORT_EMAIL. La correzione è pronta (commit 767707d sul ramo m19, tolto con un revert): aspetta la risposta sul dominio vero di SUPPORT_EMAIL su Vercel. Se «il modulo come la porta»: `git cherry-pick 767707d` più allineare route.ts:116.
+- **R19-003** (minore): aprire /rider/onboarding al fattorino non ancora approvato ribalta la decisione 1 del 26/10 (decisione-portiere.ts:287-292). Per il sì: due righe, scritte nel referto di R19. Per il no: togliere 'rider' da RUOLI_DELL_ISCRIZIONE in app/api/auth/signup/route.ts:10.
+- **R15-003** (grave, soldi): nel ritiro pagato in contanti, con la commissione non ancora regolata, il debito del negozio comprende anche la commissione della parte rimborsata. Viene dalla regola della migrazione 999zl: va confermato.
+- **Migrazioni 999zr** di R15-001, R15-003, R15-005 e R17-004: l'SQL esatto è nei referti. Quando applicarle lo decide Nicola, con «ok migrazioni».
