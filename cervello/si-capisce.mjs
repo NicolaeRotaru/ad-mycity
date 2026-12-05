@@ -154,7 +154,9 @@ const MARCATORE_TECNICO = /^#{1,4}\s.*dettagl\w*\s+tecnic/i;
  * (collaudo del 5/12). Vale solo da sola sulla riga: «**Dettagli tecnici.** Il comando è…» resta prosa,
  * altrimenti basterebbe scriverla in testa a un paragrafo per nascondere qualunque cosa.
  */
-const GRASSETTO_TECNICO = /^\s*(?:\*\*|__)\s*dettagl\w*\s+tecnic\w*\s*[.:]?\s*(?:\*\*|__)\s*[.:]?\s*$/i;
+// UNA classe sola fra le parole e la chiusura, non `\s*[.:]?\s*`: due `\s*` di fila si dividono una fila di
+// spazi in tutti i modi possibili, e 100.000 spazi costavano 30 secondi (secondo collaudo, 6/12).
+const GRASSETTO_TECNICO = /^\s*(?:\*\*|__)\s*dettagl\w*\s+tecnic\w*[\s.:]*(?:\*\*|__)[\s.:]*$/i;
 const UN_TITOLO = /^\s*#{1,6}\s/;
 
 /** Una riga che è solo il titolo di un blocco: è impalcatura, non contenuto. */
@@ -357,14 +359,15 @@ export const PAROLINE_INGLESI = new Set(
 );
 /**
  * Le paroline italiane: sono il contrappeso, quelle che una frase italiana con un inciso inglese ha sempre.
- * «e», «per», «come», «su», «tra» e «o» sono entrate col collaudo del 5/12: erano il contrappeso più
- * comune, e senza di loro «Approccio end-to-end e state-of-the-art per il catalogo» contava una sola italiana.
+ * «e», «su», «tra» e «o» sono entrate col collaudo del 5/12: erano il contrappeso più comune. «per» e «come»
+ * no, anche se sono comunissime: sono anche parole inglesi, e «The card is billed per hour, per scene and per
+ * attempt» contava tre italiane e passava (secondo collaudo, 6/12).
  */
 export const PAROLINE_ITALIANE = new Set(
   (
     "il lo la gli le di del dello della dei degli delle da dal dalla dai che è e o non con una uno un sono ho ha " +
     "hanno questo questa questi queste ma più anche nel nella nei al alla ai sul sulla su si ci mi ti ne se " +
-    "perché però per come tra fra quando dove cosa già io tu noi voi lui lei loro era essere ogni tutto tutti " +
+    "perché però tra fra quando dove cosa già io tu noi voi lui lei loro era essere ogni tutto tutti " +
     "poi ora adesso oggi ieri"
   ).split(/\s+/),
 );
@@ -454,7 +457,11 @@ export function frasiInInglese(testo) {
   // IL NUMERO DI RIGA va avanti con le frasi. Prima si cercava ogni frase dall'inizio del testo, e due frasi
   // che cominciano allo stesso modo finivano tutte e due sulla prima riga (collaudo del 5/12: righe 6 e 9,
   // stampate 4 e 4).
+  // Gli a capo si contano da dove si era arrivati, non da zero: su 600 KB di inglese il conto da zero
+  // costava 12,7 secondi (secondo collaudo, 6/12).
   let cursore = 0;
+  let contatoFino = 0;
+  let righeContate = 1;
   for (const f of frasi(prosaDaContare(righe))) {
     const { inglesi, italiane } = parolineDellaFrase(f);
     if (inglesi < PAROLINE_INGLESI_ROSSO || inglesi <= INGLESI_PER_ITALIANA * italiane) continue;
@@ -464,7 +471,13 @@ export function frasiInInglese(testo) {
     let riga = 1;
     if (dove !== -1) {
       cursore = dove + pezzo.length;
-      for (let k = 0; k < dove; k++) if (tutto.charCodeAt(k) === 10) riga++;
+      if (dove < contatoFino) {
+        contatoFino = 0;
+        righeContate = 1;
+      }
+      for (let k = contatoFino; k < dove; k++) if (tutto.charCodeAt(k) === 10) righeContate++;
+      contatoFino = dove;
+      riga = righeContate;
     }
     fuori.push({ riga, frase: f.slice(0, 60).trim() + (f.length > 60 ? "…" : ""), inglesi, italiane });
   }
@@ -513,14 +526,14 @@ export function frasiInInglese(testo) {
  *     «fine», «oggi», «domani» o un giorno della settimana. Il numero DAVANTI non è un dettaglio: nel caso
  *     vero c'era «i reel delle settimane 3 e 4», che è un'etichetta. E «entro il tetto di 3 $» non è una
  *     scadenza: nel lavoro sui soldi è il modo normale di dire un tetto.
- *   · Gli ISTANTI contano solo con una parola d'attesa sulla stessa riga («pronto», «dura», «ci vuole»,
- *     «finisco», «aspetti»…): un orario, una data come 7/12, «oggi», «subito», un giorno della settimana, e
+ *   · Gli ISTANTI contano solo con una parola d'attesa accanto, entro 40 caratteri («pronto», «finisco»,
+ *     «ci vuole», «aspetti»…): un orario, una data come 7/12, «oggi», «subito», un giorno della settimana, e
  *     i secondi. I secondi stanno qui perché nelle scelte di questi giorni sono la lunghezza del video
  *     («Video da 30 secondi»), non il tempo del lavoro; dopo «da» e «di» non contano mai.
  * «ENTRO» maiuscolo è il nome del sito, e c'era anche lui nel caso vero.
  *
  * PER OPZIONE, NON PER TESTO. Ogni opzione col suo prezzo deve dire il tempo, da sola o con le righe subito
- * sopra (6, senza scavalcare un titolo) o sotto (3). Sul testo intero il controllo era vuoto: in
+ * sopra (6, senza scavalcare un titolo) o sotto (3, fermandosi alle etichette della casa). Sul testo intero il controllo era vuoto: in
  * AZIONI-IN-ATTESA una scelta da «circa 20 $» passava perché due righe più giù c'era «per qualche secondo»,
  * detto di un bonifico.
  */
@@ -570,8 +583,14 @@ const ISTANTE = new RegExp(
     `|(?<!\\bd[ai]\\s{1,3})(?<![\\d.,])${NUMERO_DI_TEMPO}\\s{0,3}second[oi]\\b)`,
   "gi",
 );
+/**
+ * Le parole d'attesa: solo quelle che parlano del lavoro che finisce. «serve», «parte», «tempo», «lancio»,
+ * «arriva», «richiede», «dura» erano nell'elenco e sono parole di tutti i giorni: con «Oggi serve il tuo sì»
+ * davanti, la scelta vera del 4/12 tornava verde, e «8 scene che durano 5 secondi l'una» salvava i 3 $
+ * (secondo collaudo, 6/12). La durata vera, «dura 3 ore», la prende comunque la famiglia delle durate.
+ */
 const ATTESA =
-  /\b(pront[oaie]|finisc\w*|finit[oaie]|finire|termin\w*|dur[aio]|durano|durata|ci vuole|ci vogliono|ci metto|ci mette|impieg\w*|richied\w*|serv[eo]|servono|tempo|tempi|attes[ae]|aspett\w*|parto|parte|lancio|arriv\w*|consegno)\b/i;
+  /\b(pront[oaie]|finisc\w*|finit[oaie]|finire|termin\w*|ci vuole|ci vogliono|ci metto|ci mette|impieg\w*|attes[ae]|aspett\w*|parto|consegno)\b/i;
 /** Dice quanto si aspetta? Si guarda riga per riga: un istante vale solo accanto a una parola d'attesa. */
 /**
  * Un istante vale solo con una parola d'attesa ACCANTO, entro 40 caratteri. La stessa riga non bastava:
@@ -599,6 +618,8 @@ const PRIMA_OPZIONE = { A: "B", 1: "2" };
 /** Quante righe sopra e sotto la scelta valgono come «la domanda». Le blocca la prova: allargarle è il tempo che parla d'altro. */
 export const RIGHE_SOPRA_LA_SCELTA = 6;
 export const RIGHE_SOTTO_LA_SCELTA = 3;
+/** Un paragrafo che apre con un'etichetta in grassetto, o con un campo della card: è un altro discorso. */
+const ETICHETTA_DELLA_CASA = /^\s*(?:(?:\*\*|__)[^*_\n]{1,60}(?:\*\*|__)|(?:cosa cambia|se va bene|quando vuoi|cosa non ho verificato)\b)/i;
 
 function segnoDiOpzione(riga) {
   const m = OPZIONE_A_LETTERA.exec(riga) || OPZIONE_COL_NOME.exec(riga);
@@ -651,7 +672,13 @@ export function scelteNelTesto(testo) {
       const sopra = [];
       for (let k = i - 1; k >= 0 && sopra.length < RIGHE_SOPRA_LA_SCELTA && !titolo(r[k]); k--) sopra.unshift(r[k]);
       const sotto = [];
-      for (let k = j; k < r.length && sotto.length < RIGHE_SOTTO_LA_SCELTA && !titolo(r[k]); k++) if (r[k].trim()) sotto.push(r[k]);
+      // SOTTO, LA FINESTRA SI FERMA ALLE ETICHETTE DELLA CASA. Sotto una scelta i formati della casa mettono
+      // sempre «**Quando vuoi.**», «**Cosa non ho verificato.**», «Cosa cambia:», «Se va bene:», e lì la regola
+      // vuole proprio una scadenza o il passo dopo. Un «domani» o un «entro venerdì» scritto lì parla d'altro
+      // e salvava tutte le opzioni: la scelta vera nel formato «Il punto adesso» non accusava più 3 $ e 1 $,
+      // e nell'archivio delle azioni spariva una scelta vera da «circa 6 $» (secondo collaudo, 6/12).
+      for (let k = j; k < r.length && sotto.length < RIGHE_SOTTO_LA_SCELTA && !titolo(r[k]) && !ETICHETTA_DELLA_CASA.test(r[k]); k++)
+        if (r[k].trim()) sotto.push(r[k]);
       zone.push({ riga: i + 1, opzioni, attorno: [...sopra, ...sotto].join("\n") });
     }
     i = Math.max(j, i + 1);
@@ -1223,14 +1250,16 @@ export function misura(testo, { noteAGlossario = null, testoGlossario = null, pr
   // referto della visita, che sopra la riga dice «112 ore», «2026-07-30 11:19» e «sentinella-dati.json»
   // — cioè tutto ciò che serve a capire — e veniva chiamato «forma pulita, contenuto svuotato».
   // Riscrivere quel referto per infilarci una parola dell'elenco sarebbe stato scrivere per il metro.
-  // I DOLLARI, I SECONDI E GLI ORARI sono fatti quanto gli euro (collaudo dei freni, 5/12). Prima che il
-  // grassetto «**Dettagli tecnici**» valesse come riga, in chat questa regola non partiva mai; dopo, ha
-  // accusato 9 messaggi che sopra dicevano «22,65 $», «29 secondi», «alle 01:15». E «€» e «%» non
-  // scattavano mai: il `\b` in fondo vuole una lettera dopo il simbolo.
+  // I DOLLARI E I SECONDI sono fatti quanto gli euro (collaudo dei freni, 5/12). Prima che il grassetto
+  // «**Dettagli tecnici**» valesse come riga, in chat questa regola non partiva mai; dopo, ha accusato 9
+  // messaggi che sopra dicevano «22,65 $» o «29 secondi». E «€» e «%» non scattavano mai: il `\b` in fondo
+  // vuole una lettera dopo il simbolo. L'ORARIO DA SOLO NO: con la regola dell'orario quasi ogni messaggio
+  // ne ha uno, e «Fatto alle 21:30: ho sistemato tutto» spegneva la regola (secondo collaudo, 6/12).
+  // L'orario conta solo con la data, come «2026-07-30 11:19», che la riga sopra prende già.
   const fattiSopra =
     /\d{4}-\d{2}-\d{2}/.test(corpo) ||
     /\d+\s*(ore|giorni?|minuti?|settimane?|mesi|volte|%|€|euro)\b/i.test(corpo) ||
-    /\d[ \t]{0,3}(?:\$|€|%)|\d[ \t]{0,3}(?:dollar[oi]|centesim[oi]|second[oi])\b|\b\d{1,2}:\d{2}\b/i.test(corpo) ||
+    /\d[ \t]{0,3}(?:\$|€|%)|\d[ \t]{0,3}(?:dollar[oi]|centesim[oi]|second[oi])\b/i.test(corpo) ||
     /\bsu\s+\d/.test(corpo) ||
     /[\w-]+\.(mjs|json|md|sh|ts|tsx|yml)\b/.test(corpo);
   if (sottoLaRiga > 3 && paroleTecnicheSopra === 0 && !fattiSopra) {

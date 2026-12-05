@@ -201,6 +201,68 @@ prova("i giorni, «oggi» con un'attesa e «un paio d'ore» sono tempi; «oggi»
   assert.equal(diceIlTempo("Il conto di oggi è 3 $."), false);
 });
 
+// ── I formati della casa (secondo collaudo, 6/12) ────────────────────────────────────────────────────
+
+/** La scelta vera del 4/12 nel formato «Il punto adesso», con le etichette della casa sotto. */
+const nelPuntoAdesso = (sotto) =>
+  [
+    "**Il punto adesso**",
+    "",
+    "**Fatto.** Il video con le foto che si muovono è pronto e te l'ho mandato.",
+    "",
+    "**Tocca a te.** Per le clip vere posso spendere su vast.ai? Scegli una strada:",
+    aLettere().split("\n").slice(2).join("\n"),
+    "",
+    ...sotto,
+  ].join("\n");
+
+prova("nel formato «Il punto adesso» un «domani» scritto in «Quando vuoi» non salva la scelta", () => {
+  const t = nelPuntoAdesso([
+    "**Quando vuoi.** Se non hai tempo stasera, ne parliamo domani.",
+    "",
+    "**Cosa non ho verificato.** La terza prova di ieri si è fermata dopo tre minuti.",
+  ]);
+  assert.deepEqual(rossi(t).map((p) => p.trovato), ["3 $", "1 $"]);
+});
+
+prova("in una card un «entro venerdì» scritto in «Se va bene» non salva la scelta", () => {
+  const t = [
+    "### Scegli come fare le clip vere del video dei negozi",
+    "",
+    "**Cosa devi fare tu.** Rispondi con una lettera.",
+    "- a: clip video vere, tetto 3 $. Il generatore fa circa 8 scene che si muovono davvero.",
+    "- b: foto realistiche che si muovono piano, tetto 1 $.",
+    "- c: niente spesa, giri tu le riprese col telefono.",
+    "",
+    "**Cosa cambia:** il reel dei negozi esce sabato con le immagini che si muovono, invece delle foto ferme.",
+    "**Se va bene:** il passo dopo è il reel del fornaio, entro venerdì prossimo.",
+  ].join("\n");
+  assert.deepEqual(rossi(t).map((p) => p.trovato), ["3 $", "1 $"]);
+});
+
+prova("le parole di tutti i giorni non sono attese: «Oggi serve il tuo sì» e «scene che durano 5 secondi»", () => {
+  assert.deepEqual(rossi(aLettere(OPZIONI, "**Tocca a te.** Oggi serve il tuo sì. " + DOMANDA)).map((p) => p.trovato), ["3 $", "1 $"]);
+  const durano = OPZIONI.map((o, i) => (i === 0 ? { ...o, description: o.description.replace("che si muovono davvero", "che durano 5 secondi l'una") } : o));
+  assert.deepEqual(rossi(aLettere(durano)).map((p) => p.trovato), ["3 $", "1 $"]);
+  for (const f of ["tetto 3 $: oggi serve solo il tuo sì", "il credito è arrivato il 4/12", "(sabato serve la scheda grande)", "la parte di oggi è la voce", "richiede la tua voce registrata oggi"]) {
+    assert.equal(diceIlTempo(f), false, f);
+  }
+  for (const f of ["Le clip sono pronte oggi.", "Le finisco sabato.", "Parto subito."]) assert.equal(diceIlTempo(f), true, f);
+});
+
+prova("«Video da 30 secondi, pronto per Instagram»: la durata del video resta fuori anche accanto a «pronto»", () => {
+  assert.equal(rossi(dueOpzioni("A) Video da 30 secondi, pronto per Instagram, tetto 3 $.", "B) Foto, tetto 1 $.")).length, 2);
+});
+
+prova("un orario e una parola d'attesa su due righe diverse non fanno un tempo", () => {
+  const t = ["Ti ho scritto alle 07:39.", "Aspetto la tua risposta:", "", ...["A) Clip video vere, tetto 3 $.", "B) Foto che si muovono piano, tetto 1 $."]].join("\n");
+  assert.equal(rossi(t).length, 2);
+});
+
+prova("una «A)» da sola, senza la «B», non è una scelta", () => {
+  assert.deepEqual(rossi("Il piano è questo.\n\nA) Clip vere, tetto 3 $.\n\nPoi vediamo."), []);
+});
+
 // ── La finestra attorno alla scelta: sei righe sopra, tre sotto, mai oltre un titolo ─────────────────
 
 const SCELTA_NUDA = ["A) Clip video vere, tetto 3 $.", "B) Foto che si muovono piano, tetto 1 $."];

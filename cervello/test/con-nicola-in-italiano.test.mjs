@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url";
 import {
   misura,
   frasiInInglese,
+  parteDiNicola,
   parolineDellaFrase,
   COPERTURA,
   PAROLINE_INGLESI,
@@ -187,7 +188,7 @@ prova("«**Dettagli tecnici**» in grassetto, da solo sulla riga, chiude la part
   assert.equal(inglese([...sopra, "**Dettagli tecnici.** The fix is in the branch and it will be merged after the review."].join("\n")).length, 1);
 });
 
-prova("sopra il grassetto, dollari, secondi e orari sono fatti: niente «sostanza nascosta»", () => {
+prova("sopra il grassetto, dollari e secondi sono fatti: niente «sostanza nascosta»; un orario da solo no", () => {
   // Il messaggio delle 21:15 del 4/12, accorciato. Col grassetto che vale come riga, la regola della
   // sostanza nascosta ha cominciato a guardare la chat, e non vedeva i dollari né i secondi.
   const t = [
@@ -201,6 +202,9 @@ prova("sopra il grassetto, dollari, secondi e orari sono fatti: niente «sostanz
     "- montaggio salvato",
   ].join("\n");
   assert.deepEqual(misura(t).problemi.filter((p) => p.tipo === "sostanza-nascosta"), []);
+  // L'orario da solo invece no: quasi ogni messaggio ne ha uno (secondo collaudo, 6/12).
+  const soloOrario = ["Fatto alle 21:30: ho sistemato tutto.", "", "**Dettagli tecnici**", "- uno", "- due", "- tre", "- quattro"].join("\n");
+  assert.equal(misura(soloOrario).problemi.filter((p) => p.tipo === "sostanza-nascosta").length, 1);
 });
 
 prova("in un registro a voci il grassetto vale fino al titolo dopo, non fino in fondo al file", () => {
@@ -228,8 +232,11 @@ prova("una frase con 7 paroline inglesi e 3 italiane è inglese: il rapporto è 
   assert.equal(inglese(f).length, 1, "con un rapporto di 3 o 5 questa frase passerebbe");
 });
 
-prova("«e», «per», «come», «su», «tra», «o» contano fra le paroline italiane", () => {
-  for (const p of ["e", "per", "come", "su", "tra", "o"]) assert.ok(PAROLINE_ITALIANE.has(p), p);
+prova("«e», «su», «tra», «o» contano fra le paroline italiane; «per» e «come» no, perché sono anche inglesi", () => {
+  for (const p of ["e", "su", "tra", "o"]) assert.ok(PAROLINE_ITALIANE.has(p), p);
+  // Le due frasi inglesi che passavano al secondo collaudo, quando «per» contava come italiana.
+  assert.equal(inglese("The card is billed per hour, per scene and per attempt.").length, 1);
+  assert.equal(inglese("Use the cheaper card, the one that is billed per hour.").length, 1);
 });
 
 prova("il numero di riga porta alla frase giusta, anche quando due frasi cominciano allo stesso modo", () => {
@@ -276,6 +283,17 @@ prova("il caso peggiore resta veloce: 100 KB senza spazi non bloccano il control
   for (const t of ["a.".repeat(50000) + "!", "x_".repeat(50000), "a@".repeat(50000), "[".repeat(100000)]) frasiInInglese(t);
   const ms = Date.now() - inizio;
   assert.ok(ms < 3000, `quattro testi da 100 KB in ${ms} ms: un'espressione torna indietro un carattere alla volta`);
+});
+
+prova("il grassetto seguito da 100.000 spazi e 600 KB di inglese restano veloci", () => {
+  // Secondo collaudo, 6/12: il grassetto con due `\s*` di fila costava 30 secondi, il numero di riga
+  // contato da zero a ogni frase 12,7 secondi. Dopo stanno sotto i 250 millesimi.
+  let inizio = Date.now();
+  parteDiNicola("**Dettagli tecnici" + " ".repeat(100000) + "x");
+  assert.ok(Date.now() - inizio < 3000, `grassetto più spazi in ${Date.now() - inizio} ms`);
+  inizio = Date.now();
+  frasiInInglese("The card is still loading the programs and the job is not ready yet. ".repeat(9000));
+  assert.ok(Date.now() - inizio < 3000, `600 KB di inglese in ${Date.now() - inizio} ms: il numero di riga riparte da zero`);
 });
 
 prova("il comando stampa la regola ed esce 1 sul messaggio delle 07:39", () => {
