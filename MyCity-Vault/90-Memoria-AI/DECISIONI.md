@@ -2726,3 +2726,15 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
   - l'ultima scena ha la via buia attorno alla sola vetrina accesa.
 - **Risultato:** `lancio-A-clip-vere.mp4`, 28,6 s, verde al controllo della forma, nessun fotogramma fermo. È sul ramo `claude/video-clip-vere-179643105311725` (2af6baed1). I due giudici lo stanno riguardando.
 - **Resta da Nicola:** clip nuova della consegna (circa 0,70 $), parole della riga di onestà, licenza voce e musica, ed eventualmente «Con MyCity.» al posto di «Questa è la via di MyCity.».
+
+## 2026-12-05 16:30 — Video del lancio con le clip vere: quarto e quinto giro, sempre senza spendere (🟢)
+- **Giudizi del terzo giro (15:50):** creativo 3,6 su 5, con il banco ancora due volte, la stessa scheda del pane due volte e la serranda che sembrava tornare indietro. Tecnico «non passa»: attorno alle lampadine spente restavano dischi scuri, il festone e i riflessi sul pavimento restavano accesi, dal montante spuntava una mano fantasma.
+- **Cosa ho cambiato:**
+  - le luci della via ora si spengono abbassando tutta la zona, come quando si stacca la corrente, e non più lampadina per lampadina;
+  - «Entrare non costa niente» sta sul portico emiliano innevato, scaldato di colore;
+  - «10%» e «solo su quello che vendi» sono una frase sola, quindi il banco compare in due inquadrature di fila;
+  - «La pagina la prepariamo noi» ha una scheda nuova che si compone (foto, nome, tre spunte, «Pagina pronta»);
+  - la serranda che scende parte più avanti nella clip, senza fotogrammi doppi, con un bagliore dove il sole fondeva le lamelle.
+- **Giudizi del quarto giro (16:10):** creativo 4,1 su 5, «può andare a Nicola» dopo il ritocco dei tempi della scheda (fatto). Tecnico: tutto ok tranne le lamelle in controluce, corrette nel quinto giro e in ricontrollo.
+- **Lezione:** su una clip vera non si spegne una luce per volta con una maschera, perché la maschera lascia il segno. Si abbassa la luce di tutta la zona con una curva che schiaccia i punti forti.
+- **Resta da Nicola:** clip nuova della consegna (circa 0,70 $), parole della riga di onestà, licenza voce e musica, ed eventualmente «Con MyCity.».
