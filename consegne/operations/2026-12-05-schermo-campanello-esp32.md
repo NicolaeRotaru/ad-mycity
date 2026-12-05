@@ -59,6 +59,8 @@ Tre scelte, poi parto. Sono nella carta 328.
 
 ## Dettagli tecnici
 
+- **La scheda scelta (2026-12-06 00:20).** Nicola ha trovato su Amazon la Freenove ESP32 Display CYD 2,8" TN, con schermo ST7789 e presa USB-C, a 17,95 €. È il modello FNK0103. Freenove dice che l'altoparlante non è incluso: consiglia 8 Ω e 1 W, con presa PH1.25. Il piedino dell'altoparlante va letto nella tabella di Freenove: può non essere il 26 della scheda generica.
+
 - Scheda: ESP32-2432S028R, schermo 2,8" 240×320 con tocco resistivo, uscita per altoparlante e LED a colori. Due revisioni di schermo, ILI9341 e ST7789: il programma le deve gestire entrambe.
 - Porta del sito: una rotta `GET` nuova sotto `app/api/`, letta con la chiave del server e filtrata per negozio. La chiave della schedina può essere una firma del codice del negozio (HMAC), così il database non cambia. Serve un segreto nuovo nelle variabili di Vercel, che metti tu.
 - Programma: Arduino con WiFiManager per il Wi-Fi e una richiesta HTTPS ogni 20 secondi. Si carica con ESP Web Tools da una pagina in Chrome.

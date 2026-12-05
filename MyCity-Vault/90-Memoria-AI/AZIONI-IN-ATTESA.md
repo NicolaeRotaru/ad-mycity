@@ -44,7 +44,9 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 Cosa cambia: il negozio ha un campanello degli ordini da 10-20 euro, che avvisa entro 20 secondi.
 Se va bene: costruisco la porta sul sito in un ramo e il programma della schedina, poi il collaudo con un ordine di prova.
 
-Dettagli: proposta in `consegne/operations/2026-12-05-schermo-campanello-esp32.md`. Scheda ESP32-2432S028R. Se scegli questa, la carta 327 del tablet decade.
+Aggiornamento 2026-12-06 00:20: Nicola ha trovato su Amazon la Freenove ESP32 Display CYD da 2,8 pollici con schermo ST7789, a 17,95 € con consegna il 7/12. È quella giusta. L'altoparlante non è nella confezione: serve uno da 8 ohm e 1 W, con presa PH1.25. Restano aperte le scelte su nomi e tasto «Conferma».
+
+Dettagli: proposta in `consegne/operations/2026-12-05-schermo-campanello-esp32.md`. Scheda Freenove FNK0103, della stessa famiglia della ESP32-2432S028R: il programma si scrive sui suoi piedini. Se scegli questa, la carta 327 del tablet decade.
 
 ---
 
