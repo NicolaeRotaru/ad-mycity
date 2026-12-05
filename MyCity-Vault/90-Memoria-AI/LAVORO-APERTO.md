@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-05 22:55
+aggiornato: 2026-12-05 23:40
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -30,7 +30,7 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 
 ## 1 · Cose che toccano a te
 
-**Prodotti con l'IA e pagamento con la carta: due chiavi e una scelta (aperto 2026-12-05 22:55).** Nicola, 22:35: «I prodotti bisogna inserirli con l'IA», poi «bisogna attivare il pagamento con la carta». L'IA: la richiesta di unione del sito è pronta, con l'interruttore acceso e il grave della categoria chiuso; manca `ANTHROPIC_API_KEY` su Vercel e la conferma che cambia la decisione del 24/11 «mai un'API di IA». La carta: l'interruttore è pronto ma fermo, perché con la carta accesa le frasi di «Guadagni» e delle domande frequenti dicono «Stripe un'ora dopo» anche per i contanti; serve la scelta di Nicola (contanti al lunedì come oggi, consigliata, oppure tutto da Stripe), poi le quattro chiavi Stripe su Vercel e un pagamento vero di prova. Le carte stanno in [[AZIONI-IN-ATTESA]]; la modifica della carta va rifatta (due file, l'interruttore e la prova `al-lancio-carta-…`) più le frasi dei contanti.
+**Prodotti con l'IA e pagamento con la carta: due chiavi e una scelta (aperto 2026-12-05 22:55).** Nicola, 22:35: «I prodotti bisogna inserirli con l'IA», poi «bisogna attivare il pagamento con la carta». L'IA: richiesta di unione del sito numero 427, aperta il 2026-12-05 23:40, con l'interruttore acceso, il grave della categoria chiuso e lo sfondo bianco spento a parte (collaudo: regge al secondo giro, cinque minori nel registro); manca `ANTHROPIC_API_KEY` su Vercel e la conferma che cambia la decisione del 24/11 «mai un'API di IA». La carta: l'interruttore è pronto ma fermo, perché con la carta accesa le frasi di «Guadagni» e delle domande frequenti dicono «Stripe un'ora dopo» anche per i contanti; serve la scelta di Nicola (contanti al lunedì come oggi, consigliata, oppure tutto da Stripe), poi le quattro chiavi Stripe su Vercel e un pagamento vero di prova. Le carte stanno in [[AZIONI-IN-ATTESA]]; la modifica della carta va rifatta (due file, l'interruttore e la prova `al-lancio-carta-…`) più le frasi dei contanti.
 
 **Cosa offriamo davvero ai negozi: l'analisi è fatta, sei promesse senza nessuno che le mantiene (aperto 2026-12-05 22:55).** In `consegne/strategia/2026-12-05-cosa-offriamo-ai-negozi-oggi.md`. Le sei: cura della scheda Google, resoconto mensile, assistenza WhatsApp a tempo, referente e visita del Premium, «in evidenza» in categoria e in home, analisi dei concorrenti con le fonti a pagamento spente. Aspetta da Nicola: chi le mantiene o se si tolgono, e la firma delle quantità per fascia.
 

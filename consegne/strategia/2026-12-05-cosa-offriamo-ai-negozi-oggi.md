@@ -34,7 +34,7 @@ Il negozio che firma un Business oggi riceve davvero il sito, l'analisi all'avvi
 
 Tre scelte, in ordine di soldi.
 
-La prima: mettere le chiavi su Vercel per l'IA e per la carta. Va fatto prima di unire le due modifiche del sito di stasera.
+La prima: mettere su Vercel la chiave dell'IA, poi unire la modifica del sito di stasera. Per la carta serve prima una tua scelta sui contanti, poi le chiavi.
 
 La seconda: decidere chi mantiene le sei promesse scoperte, oppure toglierle dal listino.
 
@@ -85,9 +85,9 @@ Il listino per singolo servizio (sito a 500 euro, social a 300 al mese) non vale
 
 **Acceso solo se c'è la migrazione 999zq:** note sui clienti, i tuoi numeri, vendite al banco, persone del negozio.
 
-**Cosa cambia con le due modifiche di stasera**, appena le unisci con le chiavi su Vercel:
+**Cosa cambia con l'IA e con la carta**, appena ci sono le chiavi su Vercel:
 
-- **L'IA per inserire i prodotti.** Il fornaio fa una foto alla focaccia e la scheda si compila da sola. Tornano anche la dettatura a voce, il codice a barre, lo sfondo bianco e «AI sul catalogo». La spesa ha un tetto di 20 euro al giorno.
+- **L'IA per inserire i prodotti.** Il fornaio fa una foto alla focaccia e la scheda si compila da sola. Tornano anche la dettatura a voce, il codice a barre e «AI sul catalogo». Lo sfondo bianco resta spento: usa un altro servizio a pagamento, che non c'è. La spesa ha un tetto di 20 euro al giorno.
 - **La carta.** Il cliente può pagare subito con la carta. Per ogni negozio la carta si accende solo dopo che ha finito la verifica del suo conto Stripe. Fino ad allora quel negozio resta solo in contanti.
 
 ## 3. Chi produce ogni cosa
