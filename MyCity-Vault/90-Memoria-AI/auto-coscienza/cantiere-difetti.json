@@ -32759,21 +32759,65 @@
       },
       "chiuso_come": "corretto nella stessa passata, commit sul ramo claude/compassionate-noether-60njcb della richiesta ad-mycity#1205",
       "chiuso_il": "2026-12-04 23:47"
+    },
+    {
+      "id": "AR-1428",
+      "nato_come": "scoperta",
+      "titolo": "Il perimetro della riparazione ridà ai riparatori le voci che una campagna di prima ha già scritto «scelta di Nicola», «non è codice» o fallito due volte",
+      "gravita": "grave",
+      "stato": "aperto",
+      "nato": "2026-12-05 22:30",
+      "origine": "analisi delle campagne dei 200 difetti (27/11, 28/11 e 4/12), sessione dell'AD del 5/12 sera",
+      "nato_da": "consegne/audit/2026-12-05-lezioni-duecento/analisi.md",
+      "dove": "cervello/riparazione-sessioni.mjs, classifica (perimetro): leggeva solo riservate, domanda_per_nicola e percorsi, mai gli esiti riparazione_GG_MM che applica --scrivi lascia sulla voce",
+      "descrizione": "Il 4/12 il perimetro ha dato ai riparatori 183 voci. 72 erano già state scritte «scelta di Nicola», «serve Nicola», «non è codice» o «fuori dal codice» da una campagna di prima, e 4 avevano due tentativi falliti. Di queste 76 se ne è chiusa una. Delle 104 mai tentate se ne sono chiuse 26 (misura: consegne/audit/2026-12-05-lezioni-duecento/misura.mjs). Una voce era stata tentata dieci volte.",
+      "impatto": "Circa metà della spesa di una campagna va su voci che un riparatore non può chiudere: il 4/12 circa 290 $ su circa 710 per una chiusura. Il costo per chiusa sale da circa 15 $ a circa 25 $, e le stesse domande tornano a Nicola campagna dopo campagna.",
+      "causa_radice": "La regola 8 del 15/11 («dopo due giri falliti la voce va a Nicola») era solo testo: nessun programma la teneva. applica --scrivi scrive l'esito sulla voce, ma non riempie domanda_per_nicola, che è il solo campo che il perimetro guardava.",
+      "fix_proposto": "Il vaglio dei già tentati in classifica: fuori.gia_tentate con il perché in perimetro.json; rientrano con --risposte (Nicola ha risposto) o --anche-ritentate (una condizione è cambiata).",
+      "dimensione": "processi",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node --test cervello/test/riparazione-vaglio.test.mjs",
+        "nota": "Prove 1-7 del vaglio, rosse col programma di prima; tre mutazioni AR-1428 in cervello/mutanti.json."
+      },
+      "impatto_crescita": "indiretto: abbassa il costo di ogni difetto del sito chiuso, quindi libera limite settimanale per il lavoro che porta incassi."
+    },
+    {
+      "id": "AR-1429",
+      "nato_come": "scoperta",
+      "titolo": "I difetti nuovi che i collaudatori vedono non entrano nel registro: applica li legge solo da riparatori e controllori",
+      "gravita": "grave",
+      "stato": "aperto",
+      "nato": "2026-12-05 22:30",
+      "origine": "regia settima della campagna del 4/12 (REGIA.md, 2026-12-05 10:40, «buco del programma»), misurato nell'analisi del 5/12",
+      "nato_da": "consegne/riparazioni/2026-12-04-duecento/REGIA.md",
+      "dove": "cervello/riparazione-sessioni.mjs, applica (l'elenco dei nati) e regoleCollaudo; cervello/riparazione/LEGGIMI-collaudo.md (il formato del collaudo non aveva il campo)",
+      "descrizione": "Il 4/12 K04, K05 e K06 hanno scritto i difetti visti collaudando in «difetti_nuovi_visti», un campo che il LEGGIMI del collaudo non prevedeva e che applica non legge: 18 difetti, 4 gravi (fra cui il fattorino che perde la sua fetta in una contestazione parziale vinta), mai entrati nel registro.",
+      "impatto": "Un difetto grave visto e scritto sparisce: nessuna radiografia lo cerca più perché qualcuno l'ha già visto, e nessuna riparazione lo prende perché non è nel registro.",
+      "causa_radice": "Il formato del collaudo non aveva un posto per i difetti nuovi, e applica raccoglieva i nati solo da referti e controlli. Un campo con un altro nome passava verde senza dire niente.",
+      "fix_proposto": "nuovi_difetti_visti nel formato del collaudo, controllato con le stesse regole del riparatore; applica lo legge; ogni altro campo di difetti nel collaudo è rosso.",
+      "dimensione": "processi",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node --test cervello/test/riparazione-vaglio.test.mjs",
+        "nota": "Prove 8-9, rosse col programma di prima; due mutazioni AR-1429 in cervello/mutanti.json. I 18 difetti del 4/12 vanno ancora scritti nel registro del sito: è un passo a parte."
+      },
+      "impatto_crescita": "indiretto: un difetto grave dei soldi del fattorino resta visibile e riparabile."
     }
   ],
   "meta": {
     "letto": true,
-    "totale": 1416,
-    "aperti": 572,
+    "totale": 1419,
+    "aperti": 574,
     "in_corso": 1,
     "da_riverificare": 17,
-    "chiusi": 826,
+    "chiusi": 827,
     "altri": 0,
-    "da_fare": 590,
+    "da_fare": 592,
     "senza_data_nascita": 17,
     "per_stato": {
-      "chiuso": 826,
-      "aperto": 572,
+      "chiuso": 827,
+      "aperto": 574,
       "da-riverificare": 17,
       "in-corso": 1
     },

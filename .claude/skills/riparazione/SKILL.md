@@ -44,6 +44,44 @@ E una regola nuova, che le campagne passate non avevano: **nella stessa onda un 
 Le zone fisse non reggono: sul sito il 37% delle voci aperte cita file di zone diverse. Quindi il padrone
 lo decide `dividi`, onda per onda; chi si scontra passa all'onda dopo, che parte dal lavoro già unito.
 
+## Le regole del 5/12 — le lezioni dei «200 difetti» (valgono SOPRA le sezioni più vecchie che le contraddicono)
+
+> Nicola, 5/12: *«analizza a fondo tutte le sessioni aperte per riparare 200 difetti… risolverne tantissimi
+> consumando il minor numero di token, col collaudo e il controllore; se manca un anello, aggiungilo»*.
+> Il conto, da `consegne/audit/2026-12-05-lezioni-duecento/` (`analisi.md`, `fatti.json`): il 4/12 almeno
+> 710 $ per 27 chiusi, circa 25 $ l'uno; il 28/11, una sessione sola con corsie, 801 $ per 136, circa 6 $
+> (circa 8 $ contando i 300 $ del 27/11, che le aveva preparato 121 note).
+> La causa principale non era il riparatore: 76 voci su 183 erano già fallite prima, e se n'è chiusa una.
+
+1. **Una voce già tentata non torna ai riparatori alle stesse condizioni.** Resta fuori se una campagna di
+   prima l'ha scritta «scelta di Nicola», «serve Nicola», «non è codice» o «fuori dal codice», oppure se ha
+   due tentativi falliti (a metà, file di un altro, o riparata e fatta cadere dal collaudo o dal controllore).
+   Non contano «non fatto», «senza referto» e i rimandi. La regia mette `perche_gia_tentate` di
+   `perimetro.json` nella lista per Nicola, prima del via. Rientra con `--risposte` (Nicola ha risposto) o
+   con `--anche-ritentate`, solo se una condizione è cambiata e si dice quale. *Lo fa il programma:
+   `perimetro` (AR-1428). È la regola 8 del 15/11 diventata codice.*
+2. **Il preventivo parte dal tasso per gruppo, non da una media.** Una voce mai tentata si chiude circa una
+   volta su quattro (26 su 104 il 4/12); una già tentata quasi mai (1 su 76). Chiusi attesi = voci mai
+   tentate × 0,25; se il costo per chiusa così calcolato supera 12 $, decide Nicola (regola 1 del 21/11).
+   *Solo testo: lo fa la regia in F0, da `casi_misurati_5_12` di `misure.json`.*
+3. **Il collaudatore scrive i difetti nuovi che vede in `nuovi_difetti_visti`,** con titolo, dimensione,
+   gravità e file, come il riparatore. `applica` li scrive nel registro come nati. Il 4/12 K04, K05 e K06 ne
+   hanno visti 18 (4 gravi) sotto un altro nome, e sono spariti. *Lo fa il programma: `valida-collaudo` è
+   rosso su un altro nome, `applica` si ferma (AR-1429).*
+4. **Il collaudo resta su tutti i minori nei lotti fino a 40.** Il 4/12 ha fermato 2 minori su 20 che
+   rompevano altro, e 16 gravi su 26 fra «a metà» e «rompe altro». Il risparmio sta nelle voci date, non nel
+   collaudo. *Solo testo (regola 9 del 15/11).*
+5. **Le voci ferme per una ragione fissa si contano prima e si portano a Nicola come una scelta sola.** Il
+   4/12, fra le 104 mai tentate, 18 si sono fermate su una prova comune e 15 su una migrazione vietata. Le
+   due proposte stanno nel capitolo 6 di `analisi.md`: una firma fissa per adattare le prove comuni, e i
+   nomi delle migrazioni oltre 999zz (AR-1194). *Le due proposte aspettano Nicola. Intanto è solo testo: la
+   regia, in F0, rilancia `perimetro` con un `--file-chiavi` senza queste voci e le mette nella lista per Nicola.*
+6. **Prima di dieci sessioni separate, valuta una sessione sola con corsie.** Il 28/11 ha chiuso a circa
+   un quarto del costo per chiusa del 4/12, senza permessi fra sessioni e senza regie da passare di mano.
+   Dentro restano un padrone per file, collaudatori nuovi per ogni giro, e un controllore in una sessione
+   separata dopo l'unione. *Proposta, in attesa di Nicola: prova fino a 150 voci, cancello scritto prima
+   (sotto 12 $ a chiusa diventa la regola, sopra 15 $ si torna alle sessioni separate).*
+
 ## Le regole del 21/11 — le lezioni delle onde 6-9 (valgono SOPRA le sezioni più vecchie che le contraddicono)
 
 > Nicola, 21/11: *«sì, scrivi le lezioni nelle misure e nella guida»*. Il conto, da `misure.json`: con
