@@ -56,20 +56,45 @@ class version:
     cuda = "12.8"
 `);
   writeFileSync(join(W, 'main-finto.py'), main);
-  if (tritonRotto) { // il triton dell'immagine runtime senza gcc: lo stesso errore del terzo lancio vero (5/12)
+  // triton finti. 'compilatore': l'errore del terzo lancio vero (5/12, immagine runtime senza gcc).
+  // 'ld': gcc c'è ma il collegamento fallisce, e il perché sta SOPRA una trentina di righe di traceback (come nel build.py vero).
+  // 'libcuda': compila solo se accanto alla libcuda.so.1 trovata da ldconfig (o in TRITON_LIBCUDA_PATH) c'è libcuda.so.
+  const DRIVER = {
+    compilatore: `def _prova():
+    raise RuntimeError("Failed to find C compiler. Please specify via CC environment variable.")`,
+    ld: `def _prova():
+    import sys
+    print("/usr/bin/ld: cannot find -lcuda: No such file or directory", file=sys.stderr)
+    print("collect2: error: ld returned 1 exit status", file=sys.stderr)
+    for k in range(30):
+        print(f'  File "/opt/conda/lib/python3.11/site-packages/triton/finto_{k}.py", line {k}, in passo_{k}', file=sys.stderr)
+    raise RuntimeError("Command '['/usr/bin/gcc', 'driver.c', '-lcuda']' returned non-zero exit status 1.")`,
+    libcuda: `def _prova():
+    import os
+    d = os.environ.get("TRITON_LIBCUDA_PATH") or ${JSON.stringify(join(W, 'cuda'))}
+    if not os.path.exists(os.path.join(d, "libcuda.so")):
+        raise RuntimeError("/usr/bin/ld: cannot find -lcuda")`,
+  };
+  if (tritonRotto) {
     mkdirSync(join(LIB, 'triton', 'runtime'), { recursive: true });
     writeFileSync(join(LIB, 'triton', '__init__.py'), '');
     writeFileSync(join(LIB, 'triton', 'runtime', '__init__.py'), '');
-    writeFileSync(join(LIB, 'triton', 'runtime', 'driver.py'), `class _Attivo:
+    writeFileSync(join(LIB, 'triton', 'runtime', 'driver.py'), `${DRIVER[tritonRotto]}
+class _Attivo:
     def get_benchmarker(self):
-        raise RuntimeError("Failed to find C compiler. Please specify via CC environment variable.")
+        _prova()
 active = _Attivo()
 `);
+  }
+  if (tritonRotto === 'libcuda') { // il contenitore ha solo libcuda.so.1, e ldconfig la indica
+    mkdirSync(join(W, 'cuda'), { recursive: true });
+    writeFileSync(join(W, 'cuda', 'libcuda.so.1'), 'finta');
   }
   const stub = (n, corpo) => { writeFileSync(join(BIN, n), `#!/bin/sh\n${corpo}\n`); chmodSync(join(BIN, n), 0o755); };
   stub('git', `case "$1" in clone) d="$4"; mkdir -p "$d/.git" "$d/custom_nodes"; cp "${join(W, 'main-finto.py')}" "$d/main.py"; echo "requests" > "$d/requirements.txt";; esac\nexit 0`);
   stub('pip', `echo "$@" >> "${join(W, 'pip-chiamate.txt')}"\n${cambiaTorch ? `echo "2.9.0+cu130" > "${join(LIB, 'torch', 'versione.txt')}"` : 'true'}\necho "output di pip finto" \nexit 0`);
   stub('apt-get', 'exit 0');
+  if (tritonRotto === 'libcuda') stub('ldconfig', `printf '\\tlibcuda.so.1 (libc6,x86-64) => %s\\n' "${join(W, 'cuda', 'libcuda.so.1')}"`);
   writeFileSync(join(LAVORO, 'guardiano.json'), JSON.stringify({ pid: 1 })); // il guardiano non serve a queste prove: avvia.sh lo salta
   const env = { PATH: `${BIN}:${process.env.PATH}`, HOME: W, PYTHONPATH: LIB, LAVORO, COMFY: join(W, 'ComfyUI'), PORTA: String(porta++), PREZZO_ORA: '0.47',
     SPEGNIMENTO_A_MANO: 'si', GUARDIANO_GIA_ACCESO: '1' }; // l'attesa di ComfyUI resta quella di serie (600 s): è proprio lei che si prova
@@ -131,13 +156,31 @@ describe('avvia.sh · ComfyUI morto, lento, e torch che non deve cambiare', () =
   });
 
   test('un triton che non sa compilare (manca gcc, terzo lancio vero del 5/12) ferma l\'avvio in pochi secondi con l\'errore vero, e ComfyUI non parte', async () => {
-    const s = schedaFinta('triton', { main: mainLento(1), tritonRotto: true });
+    const s = schedaFinta('triton', { main: mainLento(1), tritonRotto: 'compilatore' });
     const r = await avvia(s);
     assert.equal(r.codice, 8, r.out + r.err);
     assert.ok(r.ms < 20000, `ci ha messo ${r.ms} ms`);
     assert.match(r.err, /triton non riesce a compilare/);
     assert.match(r.err, /Failed to find C compiler/, 'l\'errore vero deve finire in avvia.log');
     assert.equal(existsSync(join(s.LAVORO, 'comfy.log')), false, 'ComfyUI non doveva partire');
+  });
+
+  test('se gcc c\'è ma il collegamento fallisce, in avvia.log arriva il PERCHÉ (scritto sopra trenta righe di traceback), non solo la coda', async () => {
+    const s = schedaFinta('triton-ld', { main: mainLento(1), tritonRotto: 'ld' });
+    const r = await avvia(s);
+    assert.equal(r.codice, 8, r.out + r.err);
+    assert.match(r.err, /cannot find -lcuda/, 'la riga di gcc con la causa deve arrivare');
+    assert.match(r.err, /returned non-zero exit status 1/, 'e anche la fine dell\'errore');
+    assert.ok(r.err.split('\n').length < 60, 'il registro resta corto');
+  });
+
+  test('se il contenitore ha solo libcuda.so.1, avvia.sh crea libcuda.so accanto e triton compila', async () => {
+    const s = schedaFinta('triton-libcuda', { main: mainLento(1), tritonRotto: 'libcuda' });
+    const r = await avvia(s);
+    assert.equal(r.codice, 0, r.out + r.err);
+    assert.match(r.out, /collegamento creato accanto/);
+    assert.match(r.out, /triton compila: ok/);
+    assert.ok(existsSync(join(s.W, 'cuda', 'libcuda.so')), 'libcuda.so doveva esserci accanto a libcuda.so.1');
   });
 });
 

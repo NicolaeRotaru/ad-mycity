@@ -131,15 +131,23 @@ python3 -c "import sys, torch; ok = torch.cuda.is_available(); print('ambiente: 
 # lancio.sh installa gcc con apt; qui si prova lo stesso passo che fa ComfyUI, in pochi secondi, PRIMA di avviarlo.
 if python3 -c "import triton" 2> /dev/null; then
   # triton collega con -lcuda: al compilatore serve libcuda.so (senza numero). Se il contenitore ha solo libcuda.so.1,
-  # se ne fa un collegamento in una cartella nostra e lo si dice a triton (vale anche per ComfyUI, che eredita la variabile).
-  LIBCUDA1="$(ldconfig -p 2> /dev/null | awk '/libcuda\.so\.1 /{print $NF; exit}')"
+  # si crea il collegamento ACCANTO a libcuda.so.1 (sulla scheda siamo root): così vale per ComfyUI e per esegui.py.
+  # Se quella cartella non si può scrivere, il collegamento va in una cartella nostra e lo si dice a triton con TRITON_LIBCUDA_PATH.
+  LIBCUDA1="$({ ldconfig -p 2> /dev/null || true; } | awk '/libcuda\.so\.1 /{print $NF; exit}')"
   if [ -z "${TRITON_LIBCUDA_PATH:-}" ] && [ -n "$LIBCUDA1" ] && [ ! -e "$(dirname "$LIBCUDA1")/libcuda.so" ]; then
-    mkdir -p "$LAVORO/libcuda" && ln -sf "$LIBCUDA1" "$LAVORO/libcuda/libcuda.so" && export TRITON_LIBCUDA_PATH="$LAVORO/libcuda"
-    echo "libcuda.so mancava accanto a $LIBCUDA1: collegamento in $LAVORO/libcuda"
+    if ln -s "$LIBCUDA1" "$(dirname "$LIBCUDA1")/libcuda.so" 2> /dev/null; then
+      echo "libcuda.so mancava: collegamento creato accanto a $LIBCUDA1"
+    elif mkdir -p "$LAVORO/libcuda" && ln -sf "$LIBCUDA1" "$LAVORO/libcuda/libcuda.so"; then
+      export TRITON_LIBCUDA_PATH="$LAVORO/libcuda"
+      echo "libcuda.so mancava e la cartella di $LIBCUDA1 non si scrive: collegamento in $LAVORO/libcuda"
+    fi
   fi
   if ! TRITON_ERR="$(python3 -c "from triton.runtime import driver; driver.active.get_benchmarker()" 2>&1)"; then
-    grosso "❌ triton non riesce a compilare il suo pezzetto per la GPU: ComfyUI morirebbe subito." "compilatore: $(command -v gcc || command -v cc || echo 'NESSUNO (apt non l ha installato)'). Ultime righe dell'errore:"
-    printf '%s\n' "$TRITON_ERR" | tail -n 8 >&2
+    # gcc scrive il suo errore («cannot find -lcuda», «Python.h: No such file») PRIMA del traceback di triton, lungo una
+    # trentina di righe: la coda da sola non dice il perché. Si riportano le righe d'errore, poi le ultime 3.
+    grosso "❌ triton non riesce a compilare il suo pezzetto per la GPU: ComfyUI morirebbe subito." "compilatore che triton userebbe: ${CC:-$(command -v gcc || command -v clang || echo 'NESSUNO (gcc non è installato: guarda la riga di apt in avvia.log)')}. Righe d'errore, poi la fine:"
+    { printf '%s\n' "$TRITON_ERR" | grep -E -i 'error|fatal|cannot find|no such file|undefined reference' | grep -v -E '^\s*(File |raise |\^)' | tail -n 20 || true; } >&2
+    printf '%s\n' "$TRITON_ERR" | tail -n 3 >&2
     exit 8
   fi
   echo "triton compila: ok"
