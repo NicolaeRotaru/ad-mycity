@@ -2693,3 +2693,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Collaboratori:** scelti, non ancora partiti. Partono dopo l'unione della scheda, con due collaudi perché toccano i permessi. Preventivo dato: circa 5 agenti e 1-1,5 milioni di token.
 - **Restano a Nicola:** unire la #426; le due scelte delle 12 voci ancora aperte (le note del negozio al cliente che chiede i suoi dati; clienti e analisi contati sulla presenza della pagina e non sull'uso).
 
+## 2026-12-06 00:10 — Le 12 voci: unita la voce «Analisi» unica (🔴 firmato da Nicola)
+- **La richiesta:** Nicola ha scritto «quindi raggruppale in una sola voce». Alla domanda su cosa intendesse ha scelto «Unisci la #426», entro le 23:28 del 5/12.
+- **Cosa:** l'AD ha unito la mycity#426 alle 23:39, con uno squash, commit `c7737203`. Nel menu del negozio c'è una voce «Analisi» sola, con le due schede in cima alla pagina.
+- **Prima di unire:** tutti i controlli verdi, nessun conflitto con main. Le prove unitarie avevano superato il tetto dei 15 minuti: rilanciate una volta, verdi in 10 minuti.
+- **Dopo:** anche su main le prove unitarie hanno superato i 15 minuti, rilanciate una volta e verdi. Vercel ha pubblicato la produzione da solo alle 23:41, con esito positivo. Il lavoro «Rilascio dopo CI verde» segna rosso come sempre, perché è spento apposta. Dalle 23:41 alle 00:08 il sito non ha registrato errori. La home risponde, e la pagina dell'analisi rimanda all'accesso a chi non è entrato.
+- **Da sapere:** oggi è la terza volta che le prove unitarie superano il tetto dei 15 minuti (#424, #426, main). Alzare il tetto è una scelta di Nicola.
+
