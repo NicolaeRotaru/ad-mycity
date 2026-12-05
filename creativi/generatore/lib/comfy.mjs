@@ -69,7 +69,7 @@ export function grafoClip(o) {
   g[16] = { class_type: 'VAEDecode', inputs: { samples: ['15', 0], vae: ['4', 0] } };
   let fotogrammi = ['16', 0], fps = 16;
   if (molt > 1) {
-    g[17] = { class_type: 'RIFE VFI', inputs: { ckpt_name: 'rife426.pth', frames: fotogrammi, clear_cache_after_n_frames: 10, multiplier: molt, fast_mode: true, ensemble: false, scale_factor: 1, dtype: 'float32', torch_compile: false, batch_size: 1 } };
+    g[17] = { class_type: 'RIFE VFI', inputs: { ckpt_name: 'rife49.pth', frames: fotogrammi, clear_cache_after_n_frames: 10, multiplier: molt, fast_mode: true, ensemble: false, scale_factor: 1, dtype: 'float32', torch_compile: false, batch_size: 1 } };
     fotogrammi = ['17', 0]; fps = 16 * molt;
   }
   g[18] = { class_type: 'CreateVideo', inputs: { images: fotogrammi, fps } };

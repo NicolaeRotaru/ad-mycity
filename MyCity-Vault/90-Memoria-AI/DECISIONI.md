@@ -2674,3 +2674,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa c'è di nuovo:** ComfyUI svuota la scheda fra un modello e l'altro e usa il gestore di memoria di torch (collaudato alle 08:40).
 - **Controlli:** «Accesa in» entro 10 minuti; le 8 immagini entro 30 minuti da «Lavoro lanciato». Se fallisce per una causa nuova, mi fermo e lo dico a Nicola.
 
+## 2026-12-05 10:50 — Video con le clip vere: il sesto tentativo supera la memoria, si ferma sull'ammorbidimento del movimento. Mi fermo (🔴 dentro la firma da 4 $)
+- **Cosa è andato bene:** la correzione della memoria regge. Sulla RTX 6000 Ada (macchina 64217669) le 8 immagini sono rifatte in circa 20 s l'una. Le due metà di Wan hanno girato tutte e due, 43 s ciascuna, e la clip è stata generata e decodificata.
+- **Cosa si è rotto:** il passo dopo, RIFE, che ammorbidisce il movimento raddoppiando i fotogrammi. Il grafo chiedeva `rife426.pth`. Il file della release ha anche «teacher», «caltime» e un quinto blocco, e il nodo al commit 26545cc non lo carica (`Unexpected key(s) in state_dict`). È successo tre volte uguale, quindi stop (uscita 3). La scheda è distrutta alle 10:38:23.
+- **Perché non l'avevamo visto:** il ComfyUI finto delle prove accettava 18 nomi di file RIFE, quello vero ne ha 5, e il file vero non lo apriva nessuno.
+- **Correzione fatta e verificata senza scheda:** il grafo usa `rife49.pth`, che è il file di serie del nodo. Aperto qui senza torch: ha esattamente i blocchi 0-3 e l'encode dell'architettura 4.7. Il ComfyUI finto ora accetta solo i file che il nodo vero carica. 178 prove su 178 verdi; rimettendo rife426 diventano rosse in cinque gruppi.
+- **Il conto:** credito 21,1717 $ alle 10:38. Questo tentativo è costato circa 0,51 $, di cui 0,32 $ di traffico. Il totale è 1,4811 $ dei 4 $, ne restano 2,52. Nessuna macchina accesa, la sveglia è spenta.
+- **Cosa non faccio:** nessun settimo tentativo senza Nicola. Il preventivo è circa 2,0 $ e sta nei 2,52 che restano, con un tetto di circa 2,45.
+

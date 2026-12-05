@@ -29,7 +29,7 @@ export const MODELLI = {
 
 // Scaricati da soli dai loro programmi, sulla scheda: il peso è una stima e lo dice.
 export const MODELLI_AUTOMATICI = {
-  rife: { file: 'rife426.pth', da: 'release GitHub di ComfyUI-Frame-Interpolation (MIT)', gb: 0.02, stima: true },
+  rife: { file: 'rife49.pth', da: 'release GitHub di ComfyUI-Frame-Interpolation (MIT)', gb: 0.02, stima: true },
   seedvr2: { file: 'seedvr2_ema_3b_fp8_e4m3fn.safetensors + ema_vae_fp16.safetensors', da: 'il programma di SeedVR2 (Apache 2.0)', gb: 4, stima: true },
 };
 
