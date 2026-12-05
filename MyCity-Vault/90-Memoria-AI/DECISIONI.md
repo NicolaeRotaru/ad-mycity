@@ -2667,3 +2667,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Collaudo indipendente:** l'opzione `--disable-smart-memory` esiste a quel commit di ComfyUI. Svuota del tutto il modello precedente, anche dentro lo stesso grafo. Da sola non basta: il gestore cudaMallocAsync ha dato l'errore con 12,7 GB usati su 48 prenotati. Ho aggiunto `--disable-cuda-malloc` ed `expandable_segments:True`. Sulla scheda da 48 GB «regge», sulla 32 GB non è dimostrato. 9 prove su 9 verdi, e quella nuova diventa rossa se le opzioni mancano.
 - **Il conto del sesto tentativo:** la scheda da 48 GB costa circa 1,96 $, più 0,06-0,10 $ perché i modelli si ricaricano a ogni pezzo, cioè circa 2,06 $. Dei 3 $ restano 2,07: non ci sta con un margine.
 - **Proposta a Nicola:** alzare la firma di 1 $, da 3 a 4 $ in tutto, e rifare sulla scheda da 48 GB con tetto circa 3 $. Senza il suo sì non parte niente.
+
+## 2026-12-05 10:17 — Video con le clip vere: Nicola alza la firma a 4 $, sesto tentativo (🔴 firmato)
+- **Il via:** Nicola alle 10:16: «Alzo di 1 dollaro». La firma per le clip vere passa da 3 a 4 $ in tutto, prova e tentativi compresi.
+- **Soldi:** credito 21,6836 $ alle 10:17, con altri 4 centesimi arrivati tardi. Spesi 0,9692 $, quindi sui 4 $ ne restano 3,0308. Tetto di questo tentativo 2,95 $: il programma si ferma a 2,75 $, il guardiano sulla scheda a 2,95 $. Preventivo circa 2,06 $ su una scheda da 48 GB.
+- **Cosa c'è di nuovo:** ComfyUI svuota la scheda fra un modello e l'altro e usa il gestore di memoria di torch (collaudato alle 08:40).
+- **Controlli:** «Accesa in» entro 10 minuti; le 8 immagini entro 30 minuti da «Lavoro lanciato». Se fallisce per una causa nuova, mi fermo e lo dico a Nicola.
+
