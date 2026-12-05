@@ -129,10 +129,11 @@
     },
     "R18": {
       "id": "session_015BmpnYwCJdxqUgDaLiCaJi",
-      "ramo": "claude/epic-cori-yoitk2-duecento-m18",
+      "ramo": "claude/epic-cori-yoitk2-duecento-m18-lineare",
       "onda": 2,
       "aperta": "2026-12-05 08:25",
-      "limite_usd": 20
+      "limite_usd": 20,
+      "ramo_con_unione": "claude/epic-cori-yoitk2-duecento-m18"
     },
     "R19": {
       "id": "session_015BmpnZZwtCHRAj3Scprg4r",
