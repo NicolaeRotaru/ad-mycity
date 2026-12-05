@@ -1,0 +1,166 @@
+{
+  "collaudatore": "K05",
+  "riparatori": [
+    "R15",
+    "R21"
+  ],
+  "aggiornato": "2026-12-05 10:00",
+  "finita": false,
+  "voci": [
+    {
+      "id": "R15-002",
+      "chiave": "qa-flussi|se il cliente ha chiesto di cancellare l'account e ha ancora un ordine da consegnare, la cancellazione toglie indirizzo e telefono anche da quell'ordine, e il fattorino non sa più dove andare",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R15-002 checkout --quiet --detach ecf35f3b9c2a4cb6c0457913e838d7f7e9e3e0de && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R15-002 --base ecf35f3b9c2a4cb6c0457913e838d7f7e9e3e0de^ --file lib/account/cancellazione.ts,app/api/admin/users/[id]/delete/route.ts,app/api/cron/process-deletions/route.ts --prove tests/unit/riparazione-r15-cancellazione-ordine-aperto.test.ts --json"
+      },
+      "nota": "In attesa della seconda lente (nata_rotta): nota provvisoria."
+    },
+    {
+      "id": "R15-004",
+      "chiave": "qa-flussi|nelle contestazioni carta i conti del fattorino non hanno prove: si toglie il controllo contro il doppio storno e 578 file restano verdi",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R15-004 checkout --quiet --detach d8eee2cf47f6231f24bffe36dc7e85ec2eff4742 && (commit locale mai spinto «mutante»: dispute.ts:246 `const fattorinoGiaStornato = false && …`, payout.ts:1463 idempotencyKey sostituita da `{}`; sopra, commit locale «correzione rimessa» coi due file come in d8eee2cf) && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R15-004 --base HEAD^ --file lib/stripe/webhook/dispute.ts,lib/stripe/payout.ts --prove tests/unit/riparazione-r15-contestazione-fattorino.test.ts --json → uscita 0 (rossa per ognuno dei due file). Secondo giro, stesso schema con il mutante dispute.ts:436 (contatore del fattorino che non scende alla vittoria): timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R15-004 --base HEAD^ --file lib/stripe/webhook/dispute.ts --prove tests/unit/riparazione-r15-contestazione-fattorino.test.ts --json → uscita 0. Poi worktree rimesso a d8eee2cf."
+      },
+      "nota": "In attesa della seconda lente (nata_rotta): nota provvisoria."
+    },
+    {
+      "id": "R15-006",
+      "chiave": "api-backend|se la coda della posta non accetta la riga, nessun amministratore lo sa",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R15-006 checkout --quiet --detach 301fe7688b3722d1f904169e7a00de578c8767a9 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R15-006 --base 301fe7688b3722d1f904169e7a00de578c8767a9^ --file lib/email/client.ts --prove tests/unit/riparazione-r15-posta-coda-rifiutata.test.ts --json"
+      },
+      "nota": "Revisore qa (minori, due lenti). chiude_tutta: nel catch di rimettiInCoda parte notifyAdmins (client.ts:392-397), con unaVoltaPer coda-della-posta:<chiave> quando c'è la chiave; non rilancia. nata_rotta: nessun ciclo né tempesta, notifyAdmins (lib/stripe/webhook/comune.ts:127-178) scrive solo in profiles e notifications e non chiama sendEmail; import dinamico sicuro (comune.ts importa solo node:crypto, supabase server e logger; posta-non-partita importa comune solo come tipo; le uniche rotte edge sono tre opengraph-image che non importano client.ts). Visto e accettato: con la coda che rifiuta arrivano due campanelle per la stessa perdita («Email persa: la coda…» e «Email non partita… Avvisa tu»), ripetizione e non errore; senza chiave d'idempotenza un avviso per ogni email persa. 407 file di prova che importano client.ts o posta-non-partita.ts: 2384 verdi sulla testa 1b2d31e8."
+    },
+    {
+      "id": "R15-007",
+      "chiave": "api-backend|l'avviso agli amministratori dice «avvisa tu il destinatario» anche quando l'email è già in coda",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R15-007 checkout --quiet --detach 91a0746db1b8eb96acb56f193671bc4c0b78f0d6 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R15-007 --base 91a0746db1b8eb96acb56f193671bc4c0b78f0d6^ --file lib/email/client.ts --prove tests/unit/riparazione-r15-posta-in-coda.test.ts --json"
+      },
+      "nota": "Revisore qa (minori, due lenti). chiude_tutta: su ok:false non skipped, inCoda:true esce solo se rimettiInCoda ha risposto true (client.ts:272-274); posta-non-partita.ts:60 legge e.inCoda === true: «È in coda» solo se la riga è entrata. nata_rotta: nessuna rottura. Con R15-005 (parziale, sulla testa) giaInCoda risponde true senza insert (client.ts:315-318): vero finché la riga è da spedire; giaInCoda non filtra su sent_at (client.ts:352-362), quindi per un messaggio già spedito dice «in coda»: imprecisione di parole senza doppio avviso, minore. Lettura di giaInCoda caduta → si scrive la riga (dichiarato). La rimessa è col solo client.ts come il riparatore: posta-non-partita.ts in questo commit porta solo un commento."
+    },
+    {
+      "id": "R15-008",
+      "chiave": "api-backend|l'avviso della posta spenta dice «è in coda» anche quando la scrittura in email_queue è fallita",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R15-008 checkout --quiet --detach 3b17bbc0d3b6e1bc51616c74d082e44949cf92a0 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R15-008 --base 3b17bbc0d3b6e1bc51616c74d082e44949cf92a0^ --file lib/email/client.ts,lib/stripe/webhook/posta-non-partita.ts --prove tests/unit/riparazione-r15-posta-spenta-coda.test.ts --json"
+      },
+      "nota": "Revisore qa (minori) e controllo mio sul codice. chiude_tutta: sì. Quando la riga si prova a scrivere, l'esito skipped porta inCoda true o false (client.ts:114-115, 138-139) e segnaLaCodaSeLaPostaESpenta non lo sovrascrive (posta-non-partita.ts:96): una scrittura fallita in email_queue non diventa più «È in coda». Il revisore l'aveva dato parziale per il caso inCoda undefined: rimandaQuandoLaPostaTorna non prova nemmeno a scrivere (email non transazionale, o fuori da VERCEL_ENV=production, client.ts:295-296) e segna mette lo stesso inCoda:true. Non lo conto contro la voce: la voce parla della scrittura fallita, qui la scrittura non è tentata; in produzione ci si arriva solo con tipo non transazionale e rimandaA, e oggi nessun chiamante lo fa (orders/cod/route.ts:2157,2187 e webhook/ordini.ts:426,465 sono transazionali). Lo scrivo fra i difetti nuovi visti. Fuori voce come dichiarato dal riparatore: la campanella separata di app/api/orders/cod/route.ts."
+    },
+    {
+      "id": "R21-003",
+      "chiave": "qa-flussi|l'avviso «prezzo cambiato» di carrello e cassa perde molti cambi veri di un centesimo",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R21-003 checkout --quiet --detach 4d7d902f8112e7020b2d9f810c14d878629e5767 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R21-003 --base 4d7d902f8112e7020b2d9f810c14d878629e5767^ --file app/checkout/page.tsx --prove tests/unit/riparazione-r21-prezzo-cassa.test.tsx --json"
+      },
+      "nota": "Revisore qa (minori) e controllo mio sul codice. chiude_tutta: sì per la voce com'è scritta («di carrello e cassa»): il carrello usava già prezzoCambiato sulla base (ffc6eae5, app/cart/page.tsx:457), la cassa ora pure (app/checkout/page.tsx, con import da lib/ordini/prezzo-cambiato). La prova monta la cassa vera in jsdom; 103 file di prova che citano cassa o carrello: 804 verdi sulla testa a050fec4. prezzoCambiato: 1,12→1,13 vero, 1,035→1,03 falso, 0,1+0,2→0,3 falso, null e stringhe falso. Il revisore l'aveva dato parziale per lib/riordino.ts:276 (Math.abs(adesso - a.prezzoStorico) >= 0.01, toast «un prezzo è cambiato dall'ultima volta» del riordino): è lo stesso errore in un terzo posto che la voce non nomina, quindi lo scrivo fra i difetti nuovi visti e non lo conto contro la voce."
+    },
+    {
+      "id": "R15-003",
+      "chiave": "qa-flussi|un ritiro pagato in contanti al banco e poi rimborsato lascia i soldi al negozio: nicola paga il cliente e nessuno riprende al negozio né la merce né la commissione",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R15-003 checkout --quiet --detach 174e8b9761f66b00c2ddc808bfd1cb5206523b38 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R15-003 --base 174e8b9761f66b00c2ddc808bfd1cb5206523b38^ --file lib/stripe/payout.ts --prove tests/unit/riparazione-r15-ritiro-contanti-rimborsato.test.ts --json"
+      },
+      "nota": "Voce parziale per dichiarazione del riparatore: non si chiude. Solo la prova della macchina sul commit 174e8b97 (uscita 0, la parte riparata morde); nessun giudizio, come chiesto dalla regia."
+    },
+    {
+      "id": "R15-005",
+      "chiave": "api-backend|con la posta spenta l'avviso in coda perde la chiave di idempotenza: due invii dello stesso avviso diventano due email",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R15-005 checkout --quiet --detach 1b2d31e82886ac8c96c9dad6f30b6ff3d5cbeea4 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R15-005 --base 1b2d31e82886ac8c96c9dad6f30b6ff3d5cbeea4^ --file lib/email/client.ts --prove tests/unit/riparazione-r15-posta-chiave-in-coda.test.ts --json"
+      },
+      "nota": "Voce parziale per dichiarazione del riparatore (manca l'indice unico o il consumatore in serve_file_altrui): non si chiude. Prova della macchina sul commit 1b2d31e8: uscita 0. Il revisore dei minori l'ha guardata solo per vedere se smonta R15-006/007/008: non le smonta."
+    },
+    {
+      "id": "R21-001",
+      "chiave": "privacy-legale|il link «ho già un account» lascia nome, indirizzo e telefono nel browser senza scadenza",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R21-001 checkout --quiet --detach a050fec40f962f78c3b8481b6e1458259d68ad69 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R21-001 --base a050fec40f962f78c3b8481b6e1458259d68ad69^ --file app/checkout/page.tsx --prove tests/unit/riparazione-r21-dati-del-link-un-ora.test.ts --json"
+      },
+      "nota": "Voce parziale per dichiarazione del riparatore: non si chiude. Prova della macchina sul commit a050fec4: uscita 0; nessun giudizio, come chiesto dalla regia."
+    },
+    {
+      "id": "R15-001",
+      "chiave": "qa-flussi|chi chiede di cancellare l'account resta col profilo svuotato e l'account ancora vivo",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 2,
+        "comando": "nessuno: la voce non ha commit (il riparatore propone l'SQL nel referto), quindi non c'è una correzione da togliere"
+      },
+      "nota": "Voce parziale senza commit (SQL proposto nel referto, migrazioni vietate in questa onda): resta aperta. Non giudicata, come chiesto dalla regia."
+    },
+    {
+      "id": "R21-002",
+      "chiave": "privacy-legale|nel riquadro «venduto da» il cliente non trova l'email del negozio",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 2,
+        "comando": "nessuno: la voce non ha commit (il riparatore propone l'SQL nel referto), quindi non c'è una correzione da togliere"
+      },
+      "nota": "Voce parziale senza commit (serve una migrazione o una scelta di Nicola): resta aperta. Non giudicata, come chiesto dalla regia."
+    }
+  ],
+  "campione": {
+    "R15": {
+      "accettato": true
+    },
+    "R21": {
+      "accettato": true
+    }
+  },
+  "difetti_nuovi_visti": [],
+  "nota": "In attesa della seconda lente (nata_rotta): nota provvisoria."
+}
