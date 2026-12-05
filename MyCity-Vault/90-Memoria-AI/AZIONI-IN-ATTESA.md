@@ -2288,6 +2288,15 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
+## Approva la risposta automatica per chi scrive ENTRO su Instagram, poi attivala (aggiunta 2026-12-05 22:38)
+- **Reparto:** @content-social.
+- **Colore:** 🔴. Scrive a titolari veri, da lunedì 7 dicembre alle 20:30.
+- **Contenuto:** il primo messaggio automatico alle parole chiave ENTRO ed ENTRA, e il secondo messaggio col link «Solo MyCity», che prepara l'AD e mandi tu. Testo e perché in consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/RISPOSTA-ENTRO.md.
+- **Cosa cambia:** ogni titolare che scrive ENTRO dopo il video riceve subito una risposta gratis e senza abbonamenti, con le stesse promesse del video, e ti manda nome, via e cosa vende.
+- **Se va bene:** rispondi «ok risposta ENTRO» e attivala in Meta Business Suite prima di lunedì sera. Poi prova con un messaggio da un altro profilo.
+
+---
+
 ## Scegli cosa fare del controllo dei tagli nei reel, poi mettilo nel pacchetto (aggiunta 2026-12-04 18:30, accorpata 23:10)
 - **Reparto:** @ai-video, con @qa.
 - **Colore:** 🟡. Cambia uno strumento della macchina, senza soldi.

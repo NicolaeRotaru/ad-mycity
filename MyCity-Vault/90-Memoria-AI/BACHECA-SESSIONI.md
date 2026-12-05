@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-05 22:38 | AD (`session_01R8112LKdYA3fgS5s2zAswb`) | video del lancio: a ENTRO risponde una risposta automatica di Instagram (testo in `RISPOSTA-ENTRO.md`, da approvare); un negozio senza abbonamento si vede e vende col 10% («Solo MyCity», già nel registro e nel codice: il contrasto delle 22:22 era un mio errore di lettura) |
 | 2026-12-05 22:22 | AD (`session_01R8112LKdYA3fgS5s2zAswb`) | video del lancio: consegne in bici «le facciamo noi»; a ENTRO non risponde Nicola, quindi «Ti rispondiamo noi». Aperti: chi risponde a ENTRO, e se un negozio senza abbonamento si vede (contrasto fra `pricing.mycity_gratuita` e `negozi.modalita-demo`) |
 | 2026-12-05 17:30 | AD (`session_01R8112LKdYA3fgS5s2zAswb`) | **«si»** alle frasi nuove del video del lancio (`FRASI-NUOVE.md`): il copione di 12 frasi, «ti risponde Nicola» (quindi risponde lui di persona a ogni messaggio ENTRO), e «anche dei clienti di sempre» detto nel video. Il nuovo testo dell'inserzione segue le stesse frasi. |
 | 2026-12-05 10:17 | AD (`session_01R8112LKdYA3fgS5s2zAswb`) | **«Alzo di 1 dollaro».** La firma per il video dei negozi con le clip vere su vast.ai passa da 3 a 4 $ in tutto, per il sesto tentativo su una scheda da 48 GB. |

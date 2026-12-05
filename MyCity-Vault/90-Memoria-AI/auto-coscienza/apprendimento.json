@@ -1,6 +1,6 @@
 {
  "data": "2026-07-03 06:28",
- "aggiornato": "2026-12-05 22:10",
+ "aggiornato": "2026-12-05 22:38",
  "lezioni": [
   {
    "id": "L-2026-0814-002",
@@ -12679,6 +12679,25 @@
    "caso_studio_nicola": false,
    "testo": "**Il credito delle voci è finito due volte, e la strada gratuita va cercata prima.** Il credito dell'AI Gateway di Vercel (ElevenLabs passa da lì) è sceso a −0,0112 $ con 5 $ usati: la prova delle voci nuove è ferma. Dal contenitore la voce Gemini risponde sull'endpoint compatibile OpenAI di generativelanguage.googleapis.com, dove il proxy mette la chiave: cinque modelli TTS elencati, fra cui gemini-2.5-flash-preview-tts. La pagina dei prezzi di vercel.com è bloccata dal proxy; la pagina ufficiale dei prezzi di Gemini (letta il 2026-12-05 22:16) dà gemini-2.5-flash-preview-tts gratis nel livello gratuito, entro limiti giornalieri, con i testi che Google può usare per migliorare i suoi prodotti; a pagamento costa 10 $ per milione di token audio, circa 1 centesimo per 30 secondi. Se la nostra chiave sta nel livello gratuito si vede solo alla prima chiamata, e un forum segnala quote più strette del previsto. Le voci di serie di ElevenLabs si ritirano il 31/12/2026: la sostituta indicata è Talia.",
    "regola": "Quando un credito finisce, prima si cerca la strada gratuita e intanto si prepara il lavoro che non costa. Una voce nuova si prova solo col sì di Nicola. Prima di dire «gratis» si misura il costo di una chiamata vera."
+  },
+  {
+   "id": "L-2026-1205-16",
+   "data": "2026-12-05 22:38",
+   "nato": "2026-12-05",
+   "ultima_conferma": "2026-12-05 22:38",
+   "stato": "attiva",
+   "confidenza": 0.85,
+   "evidenze": 1,
+   "fonte": "errore mio, sessione del reel «Piacenza resta accesa», 5/12/2026",
+   "reparto": "AD",
+   "tag": [
+    "registro-fatti",
+    "lettura",
+    "falso-allarme"
+   ],
+   "caso_studio_nicola": false,
+   "testo": "**Un contrasto nel registro si dichiara solo dopo aver letto i due fatti per intero.** Il 5/12 alle 22:22 ho detto a Nicola che `pricing.mycity_gratuita` e `negozi.modalita-demo` si contraddicevano, e gli ho fatto una domanda. Avevo stampato solo i primi 600 caratteri del secondo fatto: l'eccezione «Solo MyCity», scritta in fondo il 4/12, risolveva già il contrasto, e il codice del sito la applica. Nicola ha risposto nel senso giusto, ma la domanda era inutile.",
+   "regola": "Prima di segnalare un contrasto o un fatto mancante: leggere il valore intero dei fatti coinvolti (niente .slice) e cercare nel codice del sito se la regola c'è. Una domanda a Nicola costa la sua attenzione."
   }
  ],
  "principi": [
@@ -14354,7 +14373,7 @@
   "**Tempi e soldi senza doverli chiedere (4-5/12/2026, 2026-12-05 22:10):** prima di un lavoro lungo vuole sapere quanto dura, e a ogni tappa un messaggio; dopo ogni spesa il costo e il totale della sessione. Sei domande «è pronto?» in 22 ore e due «quanto hai speso?» sono il segno che non l'avevo fatto."
  ],
  "meta": {
-  "lezioni_attive": 508,
+  "lezioni_attive": 509,
   "promosse_a_principio": 92,
   "decadute": 0,
   "tasso_applicazione": 0.11,
@@ -14364,9 +14383,9 @@
   "usi_marcati_il": "2026-07-17 07:00",
   "usi_marcati_nota": "5 lezioni marcate manualmente con usi verificabili (giro-17-07 diagnosi volano)",
   "cristallizzazione_ultima": "2026-11-16 01:34",
-  "lezioni_totali": 544,
+  "lezioni_totali": 545,
   "lezioni_per_stato": {
-   "attiva": 400,
+   "attiva": 401,
    "principio": 92,
    "in-prova": 5,
    "decaduta": 0,
