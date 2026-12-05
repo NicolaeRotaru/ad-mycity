@@ -2605,3 +2605,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Secondo tentativo:** macchina 64160831, RTX 5090 in Florida (host 153002), 0,656 $/h, noleggiata alle 01:34:34. Accesa in 139 s, lavoro lanciato alle 01:36:56. Tetto 2,75 $: dei 3 $ firmati ne restano 2,78 dopo la prova (0,094) e il primo tentativo (0,12); il resto è margine per gli addebiti in ritardo.
 - **La sveglia** è spostata alle 05:37: il programma si ferma verso le 05:27 a 2,55 $, il guardiano verso le 05:45 a 2,75 $.
 - **Una sicurezza che ha funzionato:** al primo rilancio con `--tetto 2.75` il programma si è rifiutato di partire, perché il lavoro era preparato con 2,90 $. Prima si è dovuto ripreparare il lavoro.
+
+## 2026-12-05 01:45 — Video con le clip vere: il secondo tentativo si ferma perché ComfyUI non parte, si ripara prima di spendere ancora (🟡)
+- **Cosa è successo:** sulla macchina 64160831 il guardiano si è acceso bene, apt e pip sono andati. Poi ComfyUI non ha risposto in 120 s, lo script di avvio è uscito con 1 e il programma ha distrutto la scheda alle 01:41. Spesi 0,05 $.
+- **Perché non so la causa:** quando l'avvio fallisce, lancio.sh esce prima di copiare il registro di ComfyUI. È arrivato a casa solo l'inizio. L'avvio del ComfyUI vero non era mai stato provato su una scheda: tutte le prove usavano quello finto.
+- **Sospetto principale:** pip, installando i pacchetti di ComfyUI e dei nodi, può aver cambiato la versione di torch dell'immagine con una che la scheda non regge.
+- **Cosa faccio:** il tecnico ripara. I registri devono tornare a casa sempre, un ComfyUI morto non va aspettato, torch va bloccato sulla versione dell'immagine, più N1 e N4. Poi un collaudo fatto da un altro, poi un nuovo lancio dentro quello che resta dei 3 $.
