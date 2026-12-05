@@ -2611,3 +2611,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché non so la causa:** quando l'avvio fallisce, lancio.sh esce prima di copiare il registro di ComfyUI. È arrivato a casa solo l'inizio. L'avvio del ComfyUI vero non era mai stato provato su una scheda: tutte le prove usavano quello finto.
 - **Sospetto principale:** pip, installando i pacchetti di ComfyUI e dei nodi, può aver cambiato la versione di torch dell'immagine con una che la scheda non regge.
 - **Cosa faccio:** il tecnico ripara. I registri devono tornare a casa sempre, un ComfyUI morto non va aspettato, torch va bloccato sulla versione dell'immagine, più N1 e N4. Poi un collaudo fatto da un altro, poi un nuovo lancio dentro quello che resta dei 3 $.
+
+## 2026-12-05 02:55 — Video con le clip vere: terzo tentativo, dopo la riparazione dell'avvio di ComfyUI (🔴 dentro la firma di Nicola)
+- **Prima di rilanciare:** il tecnico ha riparato l'avvio sulla scheda. Ora i registri tornano a casa sempre, un ComfyUI morto non si aspetta, torch è bloccato sulla versione dell'immagine con un file di vincoli, e c'è una riga sull'ambiente. Corretti anche N1 e N4. Il collaudo 6, fatto da un altro, dà sei casi su sei distrutti dentro il tetto, e il via.
+- **Cosa:** macchina 64168715, la stessa RTX 5090 in Florida (host 153002), 0,656 $/h, noleggiata alle 02:54:42. Tetto 2,60 $: fino a questo punto spesi 0,321 $ (addebiti in ritardo compresi), quindi restano 2,679 $, e tengo un margine.
+- **Controlli:** «Accesa in» entro 10 minuti; se 30 minuti dopo «Lavoro lanciato» lo stato è ancora «(prepara)», stop. La sveglia è alle 06:42: il programma si ferma verso le 06:33 a 2,40 $, il guardiano verso le 06:52 a 2,60 $.
+- **Se fallisce ancora:** mi fermo e lo dico a Nicola con la causa che arriva dai registri, senza un quarto tentativo.
