@@ -56,8 +56,8 @@ const SOTTO = {
   // Prima le lamelle ondeggiano, dal fotogramma 88 si incrociano in controluce; il rallentamento a 0,45 coi fotogrammi fusi dava immagini doppie (sesto collaudo tecnico).
   luna:       { scena: 'serranda-scende', ss: 1.97, v: 0.9375 },
   pagina:     { scena: 'vetrina',   ss: 0.2, v: 0.9, z: 1.1 }, // «Pagina e consegne le facciamo noi»: la vetrina diventa la pagina che si compone
-  zero:       { scena: 'gennaio',   ss: 0.3, v: 0.85, z: 1.1, caldo: true },  // «Entrare non costa niente»: il portico di gennaio
-  nonvendi:   { scena: 'gennaio',   ss: 1.8, v: 0.85, z: 1.35, py: 0.7, caldo: true }, // «Se non vendi, non paghi»: lo stesso portico vuoto, più stretto sull'uomo che cammina da solo
+  zero:       { scena: 'gennaio',   ss: 0.3, v: 0.85, z: 1.1, caldo: true, spingi: 0.04 },  // «Entrare non costa niente»: il portico di gennaio
+  nonvendi:   { scena: 'gennaio',   ss: 1.8, v: 0.85, z: 1.35, py: 0.7, caldo: true, spingi: 0.04 }, // «Se non vendi, non paghi»: lo stesso portico vuoto, più stretto sull'uomo che cammina da solo
   dieci:      { scena: 'banco',     ss: 0.0, v: 0.8, z: 1.1, py: 1 },  // «10% su ogni ordine MyCity»
   sacchetto:  { scena: 'banco',     ss: 1.1, v: 0.9, z: 1.5, py: 1 }, // «anche dei clienti di sempre»: continua l'azione di «dieci», molto più stretto; py 1 tiene fuori il volto
   // pacco (la consegna sulla porta di una casa americana) è uscito col copione nuovo: «Pagina e consegne» sono una frase sola, sulla pagina.
@@ -97,6 +97,9 @@ const luciPortico = (k, c, modo, L) => {
 // Bordi sfumati di 80 px: un rettangolo netto sembrava una censura (secondo collaudo tecnico).
 const sfoca = (k, [x, y, w, h]) => `,split=3[ba${k}][bb${k}][bm${k}];[bb${k}]boxblur=28:2[bc${k}];[bm${k}]format=gray,geq=lum='255*clip(min(min(X-${x},${x + w}-X),min(Y-${y},${y + h}-Y))/80,0,1)'[bk${k}];[bc${k}][bk${k}]alphamerge[bca${k}];[ba${k}][bca${k}]overlay=format=yuv420,format=yuv420p`;
 
+// Un avvicinamento lento (spingi = quanto cresce l'ingrandimento ogni secondo) sulle clip quasi ferme: il portico di gennaio
+// per 3 s di fila sembrava un fermo immagine (freezedetect, prova del 5/12 17:50). Si lavora a doppia risoluzione così il passo non trema.
+const spingi = (k) => `scale=2160:3840:flags=lanczos,zoompan=z='1+${k}*on/30':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,`;
 const TMP = join(QUI, '_tmp-' + nome + (SEGNAPOSTO ? '-sp' : '') + (PARLATO && VERO ? '-parlato' : '')); mkdirSync(TMP, { recursive: true });
 const FPS = 30;
 const VO = join(STUDIO, 'voci/mc-2026-12-07-campagna' + (VOCE ? '-voce' + VOCE : ''));
@@ -231,7 +234,7 @@ if (!VERO) {
     const z = c.z || 1, px = c.px ?? 0.5, py = c.py ?? 0.5, v = c.v || 1;
     // la scena si ripete (split) perché lo stesso ingresso serve a più inquadrature
     fl.push(`[${IDX[c.scena]}:v]trim=start=${c.ss},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=4,setpts=PTS/${v},${v < 0.75 ? 'framerate=fps=' : 'fps='}${FPS},trim=end_frame=${Math.round(sh.d * FPS)},setpts=PTS-STARTPTS,`
-      + `scale=${Math.ceil(1080 * z / 2) * 2}:${Math.ceil(1920 * z / 2) * 2}:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*${px}:(ih-1920)*${py},${c.flip ? 'hflip,' : ''}setsar=1,format=yuv420p${c.caldo ? ',colorbalance=rs=0.10:gs=0.02:bs=-0.12:rm=0.08:bm=-0.10,eq=saturation=1.15' : ''}${c.luci ? luciPortico(k, c, c.luci, LUCI2 || piano.clac.slice(0, 3).map((t) => +(t - sh.t0).toFixed(3))) : ''}${c.sfoca ? sfoca(k, c.sfoca) : ''}[s${k}]`);
+      + `scale=${Math.ceil(1080 * z / 2) * 2}:${Math.ceil(1920 * z / 2) * 2}:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*${px}:(ih-1920)*${py},${c.spingi ? spingi(c.spingi) : ''}${c.flip ? 'hflip,' : ''}setsar=1,format=yuv420p${c.caldo ? ',colorbalance=rs=0.10:gs=0.02:bs=-0.12:rm=0.08:bm=-0.10,eq=saturation=1.15' : ''}${c.luci ? luciPortico(k, c, c.luci, LUCI2 || piano.clac.slice(0, 3).map((t) => +(t - sh.t0).toFixed(3))) : ''}${c.sfoca ? sfoca(k, c.sfoca) : ''}[s${k}]`);
   });
   // ogni ingresso è usato più volte: lo si moltiplica con split
   const usi = SCENE.map((sc) => piano.shots.filter((x) => SOTTO[x.id].scena === sc).length);
