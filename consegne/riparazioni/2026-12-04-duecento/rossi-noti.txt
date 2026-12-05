@@ -52,3 +52,4 @@ ramo R20 claude/epic-cori-yoitk2-duecento-m20
 finita R20
 ramo K05 claude/epic-cori-yoitk2-duecento-k05
 finita K05
+finita R16
