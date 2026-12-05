@@ -1,0 +1,27 @@
+{
+  "corsia": 8,
+  "territorio": "R08",
+  "difetti": [
+    {
+      "chiave": "frontend-ux|nei menu che devono scorrere la riga «cambia account» scende quando si apre la finestra",
+      "esito": "riparato",
+      "verifica_comando": "npx vitest run tests/unit/riparazione-r08-cambia-account-scorrimento.test.tsx",
+      "non_vacuita": "cd /home/user/mycity && timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base 1faf1a035b7f5a01722ed454ed470e8366950473^ --file components/account/CambiaAccount.tsx --prove tests/unit/riparazione-r08-cambia-account-scorrimento.test.tsx --json → uscita 0 (riparatore); timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base 1faf1a035b7f5a01722ed454ed470e8366950473^ --file components/account/CambiaAccount.tsx --prove tests/unit/riparazione-r08-cambia-account-scorrimento.test.tsx --json → uscita 0 (K03)",
+      "nota_fix": "All'apertura la riga si misura (getBoundingClientRect) prima e, in un useLayoutEffect, dopo; il primo antenato con overflow-y auto/scroll che scorre davvero sposta scrollTop della differenza, prima che si disegni. La prova misura a mano un menu che scorre (la riga scende di 111 px): dopo l'apertura il menu è sceso di 111 e la riga resta a 300; un menu che non scorre non si tocca."
+    },
+    {
+      "chiave": "frontend-ux|col pagamento dell'abbonamento fallito il negozio in verifica riceve un link all'aiuto che per lui è chiuso",
+      "esito": "riparato",
+      "verifica_comando": "npx vitest run tests/unit/riparazione-r08-piano-in-verifica.test.tsx",
+      "non_vacuita": "cd /home/user/mycity && timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base c6fcd792147464e6516e17fc8f5a5b51aeed9e2b^ --file components/seller/PianoNelProfilo.tsx --prove tests/unit/riparazione-r08-piano-in-verifica.test.tsx --json → uscita 0 (riparatore); timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base c6fcd792147464e6516e17fc8f5a5b51aeed9e2b^ --file components/seller/PianoNelProfilo.tsx --prove tests/unit/riparazione-r08-piano-in-verifica.test.tsx --json → uscita 0 (K03)",
+      "nota_fix": "PianoNelProfilo chiede a decidiAccessoArea se /seller/help si apre a quel profilo: approvato (o admin) resta l'Aiuto, in verifica il link e la frase portano ai contatti pubblici /contact. Il portiere non è stato toccato: nessun permesso allargato."
+    },
+    {
+      "chiave": "frontend-ux|la scheda della chat spegne applica su un alimento vecchio se la proposta nomina una sottocategoria che il server ignora",
+      "esito": "riparato",
+      "verifica_comando": "npx vitest run tests/unit/riparazione-r08-sottocategoria-senza-categoria.test.ts",
+      "non_vacuita": "cd /home/user/mycity && timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base 87e81a89b58dd3ea91eb8eea0c5b21d0b4e87bea^ --file lib/products/prontoPerLaVendita.ts --prove tests/unit/riparazione-r08-sottocategoria-senza-categoria.test.ts --json → uscita 0 (riparatore); timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R08 --base 87e81a89b58dd3ea91eb8eea0c5b21d0b4e87bea^ --file lib/products/prontoPerLaVendita.ts --prove tests/unit/riparazione-r08-sottocategoria-senza-categoria.test.ts --json → uscita 0 (K03)",
+      "nota_fix": "In avvisoSullaPubblicazione cambiaCategoria vale solo se la proposta ha anche category_slug, come in resolveAiPatch (aiPatch.ts:1278, non toccato). La prova confronta scheda e server sulla stessa focaccia {peso} in vendita: senza categoria nessuno dei due ferma, con la categoria tutti e due chiedono Allergeni e Ingredienti."
+    }
+  ]
+}

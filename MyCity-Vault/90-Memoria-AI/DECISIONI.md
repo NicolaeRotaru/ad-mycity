@@ -2656,3 +2656,30 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Il registro:** 8 chiusure scritte con PR #424. Lo strumento di chiusura aveva riscritto anche le 19 dell'onda 1 col riferimento nuovo: rimesse com'erano, con PR #421. Entrano i 34 difetti nati dai riparatori e, a mano, 13 dei 18 trovati dai collaudi, 2 gravi. Restano fuori 5: due nascono da riparazioni tolte, tre sono già coperti da una voce aperta.
 - **Prova dopo l'unione:** R15-004, R18-005 e R21-003 rilanciate su main del sito, uscita 0.
 - **I conti della campagna:** 27 chiuse più 4 già riparate su 177; 146 restano aperte. Difetti nuovi: 116 nel registro dai riparatori e dai controllori, più 13 dai collaudi, cioè 129; 6 sono gravi.
+## 2026-12-05 12:25 — Le 12 voci: le tre pagine nuove anche nel menu a sinistra del pannello
+- **Cosa:** Nicola, alle 12:20, dal telefono: «aggiungi le voci anche dentro il menu a sinistra». Alla domanda ha scelto le tre pagine nuove, non le dodici voci una per una. Nel gruppo «Negozio» del menu, sotto «Le 12 voci», ora ci sono «I tuoi numeri», «Vendite al banco» e «Persone del negozio».
+- **Perché:** prima le tre pagine si aprivano solo dai link dentro la pagina delle 12 voci. Chi vuole scrivere l'incasso del giorno la sera ci arriva con un tocco.
+- **Colore:** giallo. Codice del sito in un ramo, mycity#425, nessuna migrazione. L'unione è di Nicola.
+- **Prova:** due prove nuove montano il guscio vero del pannello; col menu di prima sono rosse tutte e due. Le 33 prove del guscio sono verdi, 212 su 212.
+
+## 2026-12-05 12:40 — Le 12 voci: unito il menu a sinistra (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola ha chiesto di unire le richieste pronte. Con «continua» vale anche per quelle nuove. La richiesta del menu è sua, delle 12:20 dal telefono.
+- **Cosa:** l'AD ha unito la mycity#425 alle 12:35, e subito dopo la memoria, la ad-mycity#1222. Nel menu del negozio, sotto «Le 12 voci», ora ci sono «I tuoi numeri», «Vendite al banco» e «Persone del negozio».
+- **Prima di unire:** l'AD ha letto le sei righe e la prova nuova. I tre indirizzi del menu vengono dalle costanti già in main, e le tre pagine esistono. La CI del sito era verde, 20 controlli su 23: i tre saltati sono quelli che saltano sempre. Quella della memoria era verde, 14 su 14. Nessuna migrazione.
+- **Dopo:** la pubblicazione su Vercel è finita bene. Nei 15 minuti dopo, il sito non ha registrato errori.
+- **Da sapere:** finché manca la migrazione 999zq, le tre righe del menu portano a pagine che dicono «non ancora attiva». La migrazione parte solo con il «ok migrazioni» di Nicola.
+
+## 2026-12-05 12:50 — Unita la seconda onda di riparazioni, 🔴 firmato da Nicola
+- **Chi e quando:** vale il mandato di Nicola sulle unioni. Il corpo della richiesta chiedeva a Nicola di unirla quando vuole.
+- **Cosa:** l'AD ha unito la mycity#424 alle 12:45. Chiude 8 difetti del sito, uno grave. Per esempio: quando un cliente contesta un pagamento con la carta, i conti del fattorino tornano giusti.
+- **Prima di unire:** CI verde, 20 controlli su 23, con i soliti tre saltati. Nessuna migrazione e nessun file in comune con il menu della #425, unita poco prima. L'AD ha letto le parti sui soldi: il pagamento con carta che diventa ordine, il giro dei carrelli scaduti, il rimborso di un ritiro pagato al banco e la divisione dello sconto.
+- **Dopo:** la pubblicazione su Vercel è finita bene. Nei 15 minuti dopo, il sito non ha registrato errori.
+- **Un buco che resta, minore:** la riparazione del carrello preso dal pagamento è chiusa solo in parte. Il giro dei carrelli scaduti salta i carrelli già presi quando li legge. Però, quando li scade, non ricontrolla. Se il pagamento arriva in quei pochi secondi, la merce torna a scaffale e l'ordine nasce lo stesso. Prima di questa onda la finestra era più larga: per questo l'unione non si è fermata.
+- **Dove sta il buco:** in `app/api/cron/expire-checkouts/route.ts`, verso la riga 247, l'aggiornamento a EXPIRED non ha `.is('processed_at', null)`. In `lib/stripe/webhook/quadratura.ts` quel filtro c'è.
+- **Resta aperto:** la regia della riparazione non è raggiungibile da questa sessione. Chiude le otto voci nel registro sulla ad-mycity#1216, e lì va scritto anche questo buco.
+
+## 2026-12-05 13:30 — Riparazione del sito del 4/12: unite le due proposte di memoria (🟡 firmato da Nicola)
+- **La richiesta:** alle 13:25 Nicola ha scritto «Apri le pr e fai il merge». Si tratta delle due proposte di memoria della campagna, tutte e due ancora in bozza.
+- **Cosa:** l'AD ha unito la ad-mycity#1216 alle 13:28 con uno squash, commit `8dd4c82`. Contiene il registro con le 8 chiusure dell'onda 2, i difetti nati e il quaderno della regia. La CI era verde, 12 controlli su 12. Poi ha portato main dentro la ad-mycity#1215 e ha risolto 5 conflitti. Per i tre file della campagna ha tenuto la versione della regia, che contiene già quella della preparazione. Nella bacheca e nel lavoro aperto ha tenuto le righe di tutte e due le parti.
+- **Il buco segnalato alle 12:50 da un'altra sessione:** è già nel registro. È la voce grave aperta «Se il pagamento con carta arriva negli ultimi secondi della riserva…», con l'esito parziale di R14, che nomina proprio il filtro mancante nel giro dei carrelli scaduti. È una delle 9 voci che aspettano la firma «prove_comuni». Non si aggiunge una voce doppia.
+- **Nota:** nel diario ci sono due righe sulla stessa unione delle 12:45, questa dell'AD e quella delle 12:50 di un'altra sessione. Il diario non si riscrive: restano tutte e due.

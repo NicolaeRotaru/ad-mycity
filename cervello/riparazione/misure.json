@@ -264,8 +264,8 @@
       "usd_collaudo_e_controllo": 4.83,
       "usd_regia": 6.9,
       "usd_per_voce_lavorata": 1.9,
-      "usd_per_voce_che_regge": 3.0,
-      "usd_per_voce_chiusa": 3.0,
+      "usd_per_voce_che_regge": 3,
+      "usd_per_voce_chiusa": 3,
       "nati": 4,
       "nota": "Riparatori (get_session): R11 6,06 (limite 4,5, sforato prima che la regia lo fermasse) · R12 3,07. Collaudo K06 3,23 · controllo C03 1,6. Regia undicesima circa 6,9 (6,22 misurati alle 20:45, a 294 mila token: la regia costa per il contesto, non per il lavoro). Non contata qui la quota della regia decima che ha scritto i primi messaggi di R11 e R12 (51 e 37 mila caratteri). Esiti: reggono R11-001, -003, -004, -005 e R12-003, -004, -005; R11-006 non regge (nessun mutante del sorgente diventa rosso); R11-002 e R12-002 a metà; R12-001 rompe altro (push persa per sempre se la seconda scrittura fallisce) e revertita. Le chiusure si scrivono dopo l'unione di mycity#315. Controllore finale CF della campagna 2,15 $, pagato dal tetto della prossima ondata. Campagna onda dei 700 (passi 1-3) circa 398,7 $ su 400."
     },
@@ -279,6 +279,28 @@
       "usd_per_voce_chiusa": 10.3,
       "nati": 43,
       "nota": "Stima, non tutta misurata: ~815 $ fino alla sesta regia (riparatori, collaudi K01-K10, U01-U02, C01-C02, regie 1-6) + riservate 101,03 (S01 25,15 · S01 secondo 28,94 · KS01 29,82 · S02 11,82 · KS02 5,30) + AD della campagna ~45 + settima regia (get_session): K09 7,60 · R21 secondo 5,06 · K07 ricollaudo 3,53 · U03 0,47 · C03 5,79 · K08 ~10 (non letto) · regia settima 6,77. Voci lavorate = somma delle decisioni delle tre onde (116+70+155, con ripassaggi: le voci distinte sono meno). Si chiudono dopo l unione di mycity#342: 27+31+39, più 15 già riparate. Revert all unione: onda 1 17, onda 2 4, onda 3 8 (R20-002, R19-004, R26-012 ×6). Lezioni: la PR finale va unita con main prima di aprirla (3 PR entrate nel frattempo: 1 import e 1 prova da ricucire); un ramo con unione interna non passa prova-unione: copia lineare in un ramo nuovo invece del push forzato; la regia ha passato i 250 mila token (295 mila) chiudendo la PR invece di passare la mano."
+    },
+    {
+      "fase": "in corso: campagna del 4/12 «200 difetti», onda 1 (12 riparatori senza ultracode, 4 collaudatori, un controllore, tre regie)",
+      "voci_lavorate": 132,
+      "voci_che_reggono": 23,
+      "voci_chiuse": 23,
+      "usd": 465.66,
+      "usd_per_voce_lavorata": 3.53,
+      "usd_per_voce_chiusa": 20.2,
+      "nati": 82,
+      "nota": "Misurato con get_session (usage.cost_usd) alla chiusura dell'onda 1, 2026-12-05 00:45, all'archiviazione di ogni figlia: riparatori 337,62 (R01 22,28 · R02 40,69 · R03 25,77 · R04 25,75 · R05 40,68 · R06 13,05 · R07 41,53 · R08 36,24 · R09 26,57 · R10 17,04 · R11 26,00 · R12 22,02), collaudatori 81,88 (K01 17,69 · K02 30,00 · K03 11,06 · K04 23,13), controllore C01 12,27 (limite 20), regie 33,89 (prima 21,38 · seconda 10,01 · terza circa 2,5). Non contata l'AD, che ha fatto l'unione e la spinta sul sito. applica a vuoto dopo C01: 19 si chiudono + 4 già riparate su 132; 9 tolte col revert (rompono altro), 33 parziali, 5 non reggono; C01: 7 voci rosse, tutte già fra le aperte (nessuna chiusura tolta), 12 difetti nuovi minori, 0 gravi. Otto riparatori oltre il limite di 25 $ (R02, R05, R07, R08 fra 36 e 42 $; R03, R04, R09, R11 fra 25,7 e 26,6). Manca il giro di correzione."
+    },
+    {
+      "fase": "campagna del 4/12 «200 difetti», onda 2, scelta C di Nicola (9 riparatori senza ultracode, 2 collaudatori, un controllore, regie quarta-settima; niente giro di correzione)",
+      "voci_lavorate": 51,
+      "voci_che_reggono": 8,
+      "voci_chiuse": 8,
+      "usd": 202.77,
+      "usd_per_voce_lavorata": 3.98,
+      "usd_per_voce_chiusa": 25.35,
+      "nati": 34,
+      "nota": "Misurato con get_session (usage.cost_usd) il 2026-12-05 10:40, a figlie ferme: riparatori 153,63 (R13 17,45 · R14 23,67 · R15 21,81 · R16 27,36 · R17 11,41 · R18 15,83 · R19 9,66 · R20 13,35 · R21 13,09), collaudatori 27,23 (K05 14,08 · K06 13,14), controllore C02 9,50 (limite 20), regie 12,42 (sesta 9,68 · settima 2,74 al momento della lettura). Escluse le regie quarta e quinta (get_session non mostra la spesa) e l'AD, che ha unito e spinto sul sito. Tetto 450 $, soglia 340 $: mai toccata. applica a vuoto con --git dopo C02, verde: 8 si chiudono (R15-004 grave, R15-006, R15-007, R15-008, R16-004, R18-005, R18-006, R21-003), 43 restano aperte (15 serve_file_altrui, 13 parziali, 6 scelte di Nicola, 3 non codice, 1 non fatto, 1 gia_riparato_prima senza collaudo, 4 riparate che non reggono al collaudo: R13-001 grave e R13-002 tolte col revert, R15-002 grave rompe_altro ma tenuta dentro, R18-003 parziale); 12 gravi su 13 restano aperti. C02: 0 voci rosse, 7 difetti nuovi minori, 107 file su 107. Nati: 34 minori da referti e controllore; in più 15 visti dai collaudatori (K05 9, K06 6, 4 gravi) che applica non conta, perché legge solo nuovi_difetti_visti di referti e controlli. Un solo riparatore oltre il limite: R16, 27,36 $ su 20 (R13-R15 avevano 25 $, R16-R21 20 $). Le chiusure entrano nel registro solo dopo l'unione di Nicola (mycity#424): se non unisce, questa riga va rimessa «in corso»."
     }
   ],
   "casi_base_per_il_preventivo": {

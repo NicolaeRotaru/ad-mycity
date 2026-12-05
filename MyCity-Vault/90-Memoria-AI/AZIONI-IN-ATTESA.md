@@ -2288,6 +2288,13 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
+## Rispondi alle domande sui difetti del sito (2026-12-05 08:40)
+- **Contenuto:** 32 voci in consegne/riparazioni/2026-12-04-duecento/per-nicola.md.
+- **Cosa cambia:** le voci entrano in riparazione.
+- **Se va bene:** rispondi all'AD.
+
+---
+
 ## Scegli cosa fare del controllo dei tagli nei reel, poi mettilo nel pacchetto (aggiunta 2026-12-04 18:30, accorpata 23:10)
 - **Reparto:** @ai-video, con @qa.
 - **Colore:** 🟡. Cambia uno strumento della macchina, senza soldi.
@@ -2425,9 +2432,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-| 179 | 2026-08-28 12:13 | @tech | Merge PR #853 ad-mycity → main | 🔴 | https://github.com/NicolaeRotaru/ad-mycity/pull/853 | github | ✅ fatto: unita da Nicola il 2026-08-28 10:56 (letto su GitHub il 2026-10-10) | Il codice in anteprima va online su Vercel (Pannello) dopo il merge. | Dopo Approva: merge automatico + deploy; VPS si allinea al prossimo watch-main. |
-
----
-
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 168.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 169.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.
