@@ -509,6 +509,27 @@ except esegui.ErroreScena as e:
       assert.equal(e.completo, false);
     });
   });
+
+  // freno 3a di lancia.mjs (collaudo del 5/12, S3): la prova corta deve far girare l'ingrandimento anche se la sua scena è da rifare,
+  // perché lancia.mjs scrive prova-corta-ok.json solo se l'ingrandimento è stato fatto. Fuori dalla prova corta resta la regola G1.
+  test('nella prova corta («prova_corta» in lavoro.json) la vincitrice si ingrandisce anche sotto soglia; fuori dalla prova no', { skip: senzaCv2 }, async () => {
+    const { cartella: corta } = lavoroPiccolo('s3-prova-corta', { varianti: 1 });
+    const { cartella: normale } = lavoroPiccolo('s3-non-prova', { varianti: 1 });
+    scriviLavoroJson(corta, (L) => { L.giudizio.soglia = 101; L.prova_corta = true; });
+    scriviLavoroJson(normale, (L) => { L.giudizio.soglia = 101; });
+    await conFinto(['--difetto-ogni', '1000003'], async (url, comfy) => {
+      const r1 = eseguiVero(corta, url, comfy);
+      assert.equal(r1.status, 1, r1.stdout + r1.stderr);
+      const e1 = esitoDi(corta);
+      assert.equal(e1.scene.pane.stato, 'da_rifare');
+      assert.ok(e1.scene.pane.ingrandita, `la prova corta deve ingrandire anche sotto soglia: ${JSON.stringify(e1.scene.pane)}`);
+      const r2 = eseguiVero(normale, url, comfy);
+      assert.equal(r2.status, 1, r2.stdout + r2.stderr);
+      const e2 = esitoDi(normale);
+      assert.equal(e2.scene.pane.stato, 'da_rifare');
+      assert.equal(e2.scene.pane.ingrandita, undefined, 'fuori dalla prova corta una scena da rifare non si ingrandisce (G1)');
+    });
+  });
 });
 
 // ======================================================================================================================

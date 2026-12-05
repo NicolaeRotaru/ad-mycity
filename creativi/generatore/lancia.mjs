@@ -21,13 +21,17 @@
 //  · la macchina si distrugge SEMPRE: a fine lavoro, con errore, con Ctrl-C/SIGTERM, a tetto o tempo finito; poi si controlla
 //    con l'API che non ne resti nessuna e si stampa il credito prima e dopo.
 //  · i freni di spesa (lib/freni.mjs, nati dal 5/12: sei tentativi lunghi falliti su sei guasti nuovi, e conti che non tornavano):
-//    - 3a: un lancio lungo (più di 2 clip o 2 immagini) parte solo dopo una prova corta riuscita sulla STESSA configurazione
-//      (prova-corta-ok.json, scritto da questo programma quando una prova corta va a buon fine sulla scheda vera);
+//    - 3a: un lancio lungo (più di 2 clip o 2 immagini) parte solo dopo una prova corta riuscita, da meno di 48 ore, sulla STESSA
+//      configurazione e su una scheda dello stesso tipo (prova-corta-ok.json, scritto da questo programma quando una prova corta fa
+//      sulla scheda vera tutti i suoi pezzi: foto, clip, passaggio pieno, ingrandimento con SeedVR2);
 //    - 3b: ogni noleggio scrive due righe in registro-spese.jsonl (append-only: ora di Piacenza, scheda, motivo, credito prima e
-//      dopo, costo dal credito); prima di ogni lancio la spesa della sessione DAL CREDITO + --tetto deve stare nella firma, e dopo
-//      un tentativo fallito o interrotto serve una firma nuova. Rifiuto = uscita 5, prima di noleggiare.
-//   node lancia.mjs --firma 4 --nota "Nicola 5/12 12:18: «Si»" [--nuova-sessione]   scrive la firma nel registro (il tetto totale)
-//   node lancia.mjs --spese                                                         spesa della sessione e del giorno, dal credito
+//      dopo, costo dal credito); prima di ogni lancio serve la firma di Nicola per QUESTO lavoro e non scaduta, che vale per un
+//      tentativo (una prova corta e poi un lancio lungo); la spesa della sessione DAL CREDITO + --tetto + 0,05 $ di addebiti tardivi
+//      deve stare nella firma; dopo un tentativo fallito o interrotto, o una ricarica, serve una firma nuova. Rifiuto = uscita 5,
+//      prima di noleggiare.
+//   node lancia.mjs --firma <dollari> --lavoro <id del piano, o la cartella del lavoro> --scade "AAAA-MM-GG HH:MM" --nota "<la frase di Nicola>" [--nuova-sessione]
+//                                         scrive la firma nel registro (il tetto totale della sessione; scade al più fra 7 giorni)
+//   node lancia.mjs --spese               spesa della sessione e del giorno, dal credito (uscita 2 = non misurata)
 //   --motivo "<perché noleggio>" con --via: va nella riga del registro (di serie: prova corta / lancio lungo del lavoro).
 // Uscite: 0 lavoro riuscito · 1 non parte (credito, scheda) o scene da rifare · 2 uso sbagliato · 3 fermato · 4 una macchina resta
 // accesa · 5 fermato da un freno di spesa (niente noleggiato) · 129/130/143 segnali.
@@ -41,7 +45,7 @@ import { execFileSync } from 'node:child_process';
 import { randomBytes, createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { controllaMinuti, controllaPrezzoOra, TETTO_MASSIMO, leggiTetto } from './lib/conto.mjs';
-import { NOLEGGIO, configurazione, improntaDi, eCorto, quantiPezzi, valutaGiro, leggiRegistro, aggiungiRiga, rigaFirma, contaSpese, righeConto, leggiProva, scriviProva, freniDiSpesa, timbroOra } from './lib/freni.mjs';
+import { NOLEGGIO, configurazione, improntaDi, eCorto, quantiPezzi, valutaGiro, leggiRegistro, aggiungiRiga, rigaFirma, contaSpese, righeConto, leggiProva, scriviProva, freniDiSpesa, timbroOra, lavoroDi, controllaScadenza, stimaProvaCorta, RUMORE_CREDITO, QUOTA_MEMORIA } from './lib/freni.mjs';
 
 const DIR = dirname(fileURLToPath(import.meta.url));
 const ENV = process.env;
@@ -123,7 +127,8 @@ if (ha('stato')) {
   process.exit(0);
 }
 // --spese (3b): quanto è stato speso nella sessione della firma in vigore e oggi, DAL CREDITO (non sommando le voci). Solo il file:
-// niente rete. Uscita 0 = conto fatto · 2 = registro assente, illeggibile o senza letture (⚪: non misurato non vuol dire zero).
+// niente rete. Uscita 0 = conto fatto · 2 = registro assente, illeggibile, senza letture o con una ricarica nella sessione
+// (⚪: non misurato non vuol dire zero).
 if (ha('spese')) {
   const reg = leggiRegistro(FILE_REGISTRO);
   if (!reg.esiste) { console.log(`⚪ Il registro delle spese non c'è (${FILE_REGISTRO}): nessuna spesa misurata.`); process.exit(2); }
@@ -131,19 +136,26 @@ if (ha('spese')) {
   console.log(`Spese su vast.ai · registro ${FILE_REGISTRO} (${reg.righe.length} righe)`);
   for (const r of righeConto(conto, { file: FILE_REGISTRO, dettaglio: true })) console.log(r);
   if (reg.illeggibili.length) console.log(`⚠️ ${reg.illeggibili.length} righe del registro non si leggono (righe ${reg.illeggibili.join(', ')}): il conto qui sopra può essere basso.`);
-  process.exit(conto.firma && conto.sessione.n && !reg.illeggibili.length ? 0 : 2);
+  process.exit(conto.firma && conto.sessione.n && !reg.illeggibili.length && !conto.ricarica ? 0 : 2);
 }
-// --firma (3b): scrive nel registro il tetto totale firmato da Nicola. Serve prima del primo noleggio e dopo ogni tentativo fallito.
+// --firma (3b): scrive nel registro il tetto totale firmato da Nicola, per UN lavoro e fino a un'ora (S1 del collaudo del 5/12: una
+// firma senza lavoro né scadenza era un portafoglio aperto). Vale per un tentativo: la prova corta e il lancio lungo che la seguono.
 // Di serie continua la sessione di prima (le spese già fatte restano contate); --nuova-sessione la fa ripartire da zero.
 if (ha('firma')) {
   const tetto = leggiTetto(arg('firma'));
   const nota = arg('nota', '');
   if (!Number.isFinite(tetto) || tetto <= 0 || tetto > TETTO_MASSIMO) fermo(`--firma vuole i dollari firmati da Nicola (oltre 0 e fino a ${TETTO_MASSIMO}): «${arg('firma')}» non va`);
   if (!nota || nota.startsWith('--') || nota.trim().length < 8) fermo('--firma vuole --nota "<la frase di Nicola, con data e ora>": la firma senza la sua frase non vale');
+  let lavoro = arg('lavoro', '');
+  if (lavoro && !lavoro.startsWith('--') && existsSync(join(resolve(lavoro), 'lavoro.json'))) lavoro = lavoroDi(JSON.parse(readFileSync(join(resolve(lavoro), 'lavoro.json'), 'utf8')));
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(lavoro)) fermo(`--firma vuole --lavoro <id del piano> (o la cartella del lavoro): la firma vale per UN lavoro. «${lavoro}» non va`);
+  lavoro = lavoro.replace(/-corta$/, ''); // la prova corta è lo stesso lavoro del lancio lungo
+  const errScade = controllaScadenza(arg('scade', ''));
+  if (errScade) fermo(errScade);
   const reg = leggiRegistro(FILE_REGISTRO);
   if (reg.illeggibili.length) fermo(`il registro ${FILE_REGISTRO} ha righe che non si leggono (${reg.illeggibili.join(', ')}): sistemalo prima di firmare`);
-  aggiungiRiga(FILE_REGISTRO, rigaFirma(tetto, nota.trim(), { nuovaSessione: ha('nuova-sessione'), righe: reg.righe }));
-  console.log(`Firma scritta in ${FILE_REGISTRO}: ${tetto} $ in tutto.`);
+  aggiungiRiga(FILE_REGISTRO, rigaFirma(tetto, nota.trim(), { lavoro, scade: arg('scade'), nuovaSessione: ha('nuova-sessione'), righe: reg.righe }));
+  console.log(`Firma scritta in ${FILE_REGISTRO}: ${tetto} $ in tutto, per il lavoro «${lavoro}», fino al ${arg('scade')} (ora di Piacenza). Vale per un tentativo: una prova corta e poi il lancio lungo.`);
   for (const r of righeConto(contaSpese(leggiRegistro(FILE_REGISTRO).righe), { file: FILE_REGISTRO })) console.log(r);
   process.exit(0);
 }
@@ -294,6 +306,10 @@ const prima = await credito();
 log(`Credito vast.ai prima: ${dollari(prima)} (tetto di questo lavoro: ${TETTO} $${Number.isFinite(CREDITO_MIN) ? `, credito minimo ${CREDITO_MIN} $` : ', credito minimo NON dato: con --via è obbligatorio'})`);
 log(`Lavoro «${L.id}»: tetto scritto ${L.tetto} $, preventivo del lavoro ${PREV.totale} $ in ~${PREV.minuti} min (a ${L.scheda?.prezzoOra} $/h, traffico ${L.scheda?.prezzoGb} $/GB: scheda tipo RTX 5090).`);
 log(`Cerco: ${MIN_VRAM}+ GB di memoria video, ${MIN_DISCO}+ GB di disco, ${MIN_RAM}+ GB di RAM, affidabilità ≥ 0,98, ≤ ${MAX_PREZZO} $/h, modelli da scaricare ~${GB_MODELLI.toFixed(0)} GB.`);
+// 3a: il lancio lungo va su una scheda dello STESSO tipo di quella della prova corta (S11 del collaudo del 5/12: il quarto guasto
+// dipendeva dal tipo di scheda, non solo dalla memoria). Le altre si scartano qui; i freni lo ricontrollano sulla scheda scelta.
+const { prova: PROVA, errore: erroreProva } = leggiProva(FILE_PROVA);
+const GPU_PROVA = LUNGO && typeof PROVA?.scheda?.gpu === 'string' ? PROVA.scheda.gpu : null;
 let lista = await offerte();
 const adatte = [];
 const saltate = [];
@@ -301,14 +317,15 @@ for (const o of lista) {
   const s = stima(o);
   const ora_ = controllaPrezzoOra(o.pieno);
   const minuti = controllaMinuti({ minutiEsegui: s.minutiEsegui, costoTraffico: s.traffico }, TETTO, o.pieno);
-  if (ora_) saltate.push(`${o.id}: ${ora_}`);
+  if (GPU_PROVA && o.gpu_name !== GPU_PROVA) saltate.push(`${o.id}: è una ${o.gpu_name}, la prova corta è girata su una ${GPU_PROVA}`);
+  else if (ora_) saltate.push(`${o.id}: ${ora_}`);
   else if (s.totale > TETTO) saltate.push(`${o.id}: costerebbe ${dollari(s.totale)}, oltre il tetto`);
   else if (minuti) saltate.push(`${o.id}: ${minuti}`);
   else adatte.push({ o, s });
 }
 adatte.sort((a, b) => a.s.totale - b.s.totale);
 log(`Schede trovate: ${lista.length}; adatte dentro il tetto: ${adatte.length}${saltate.length ? ` (scartate ${saltate.length}, per esempio: ${saltate[0]})` : ''}.`);
-if (!adatte.length) { console.error('❌ Nessuna scheda adatta sotto il prezzo massimo e dentro il tetto.'); process.exit(1); }
+if (!adatte.length) { console.error(`❌ Nessuna scheda adatta sotto il prezzo massimo e dentro il tetto${GPU_PROVA ? ` dello stesso tipo della prova corta (${GPU_PROVA}): aspetta che se ne liberi una, oppure rifai la prova corta sul tipo che c'è` : ''}.`); process.exit(1); }
 let sc = adatte[0].o;
 const st = adatte[0].s;
 log(`SCHEDA SCELTA: ${sc.gpu_name} (${(sc.gpu_ram / 1000).toFixed(0)} GB), offerta ${sc.id}, macchina ${sc.machine_id}, ${sc.geolocation}, affidabilità ${Number(sc.reliability2).toFixed(3)}.`);
@@ -326,22 +343,24 @@ if (Number.isFinite(CREDITO_MIN) && creditoDopoStima < CREDITO_MIN) {
   process.exit(1);
 }
 // ---------- 3 bis. i freni di spesa (3a la prova corta, 3b il registro e il tetto totale): con --via un rifiuto esce 5, prima del noleggio ----------
-// Il comando della prova corta, da stampare quando manca: il piano da cui è nato il lavoro e la scena che fa la foto con la clip più lunga.
+// Il comando della prova corta, da stampare quando manca: il piano da cui è nato il lavoro (lavoro.json lo dice) e la scena con la clip
+// più lunga, meglio se genera la foto. Senza segnaposti: o il comando vero, o la frase che dice cosa manca (collaudo del 5/12, S5).
 function comandoProvaCorta() {
-  let piano = `piani/<il piano del lavoro «${L.id}»>.json`;
-  try { for (const f of readdirSync(join(DIR, 'piani'))) if (f.endsWith('.json') && JSON.parse(readFileSync(join(DIR, 'piani', f), 'utf8')).id === L.id) piano = `piani/${f}`; } catch { /* resta il segnaposto */ }
+  let piano = typeof L.piano === 'string' && existsSync(resolve(DIR, L.piano)) ? L.piano : null;
+  if (!piano) try { for (const f of readdirSync(join(DIR, 'piani'))) if (f.endsWith('.json') && JSON.parse(readFileSync(join(DIR, 'piani', f), 'utf8')).id === lavoroDi(L)) piano = `piani/${f}`; } catch { /* resta null */ }
+  if (!piano) return `     Non so da che piano è nato il lavoro «${L.id}» (lavoro.json non lo dice e in piani/ non c'è un piano con quell'id): ripreparalo con genera.mjs prepara dal suo piano, poi la prova corta con --prova-corta.`;
   const conFoto = new Set((L.immagini || []).map((i) => i.scena));
-  const scene = Object.entries(L.giudizio?.scene || {}).filter(([id]) => conFoto.has(id)).sort((a, b) => (b[1].secondi || 0) - (a[1].secondi || 0));
-  const scena = scene[0]?.[0] || '<una scena che genera la foto>';
-  const dirCorta = `lavori/${L.id}-corta`;
+  const scene = Object.entries(L.giudizio?.scene || {}).sort((a, b) => (conFoto.has(b[0]) - conFoto.has(a[0])) || ((b[1].secondi || 0) - (a[1].secondi || 0)));
+  if (!scene.length) return `     Il lavoro «${L.id}» non ha scene da generare: non c'è una prova corta da fare.`;
+  const dirCorta = `lavori/${lavoroDi(L)}-corta`;
+  const minimo = Number.isFinite(CREDITO_MIN) ? CREDITO_MIN : Math.max(0, Math.floor(prima - 2));
   return [
-    `     node genera.mjs prepara ${piano} --tetto 1 --cartella ${dirCorta} --prova-corta ${scena}`,
-    `     NODE_USE_ENV_PROXY=1 setsid nohup node lancia.mjs ${dirCorta} --tetto 1 --credito-minimo ${Number.isFinite(CREDITO_MIN) ? CREDITO_MIN : '<dollari>'} --min-vram ${MIN_VRAM} --via > prova-corta.log 2>&1 < /dev/null &`,
-    '     (una foto e una clip, con ComfyUI vero e ogni file di modello aperto una volta: pochi minuti di scheda. 🔴 anche questa con la firma)',
+    `     node genera.mjs prepara ${piano} --tetto 1 --cartella ${dirCorta} --prova-corta ${scene[0][0]}`,
+    `     NODE_USE_ENV_PROXY=1 setsid nohup node lancia.mjs ${dirCorta} --tetto 1 --credito-minimo ${minimo} --min-vram ${MIN_VRAM} --via > prova-corta.log 2>&1 < /dev/null &`,
+    `     (una scena con ogni passo del lancio lungo: foto, clip, passaggio pieno, giudizio, SeedVR2. Coi tempi del 5/12 costa da 0,6 a 0,75 $; il numero esatto lo stampa genera.mjs. 🔴 anche questa con la firma)`,
   ].join('\n');
 }
-const { prova: PROVA, errore: erroreProva } = leggiProva(FILE_PROVA);
-const freni = freniDiSpesa({ registro: leggiRegistro(FILE_REGISTRO), creditoAdesso: prima, tetto: TETTO, L, attuale: CONFIG, prova: PROVA, erroreProva, minVramGb: MIN_VRAM });
+const freni = freniDiSpesa({ registro: leggiRegistro(FILE_REGISTRO), creditoAdesso: prima, tetto: TETTO, L, attuale: CONFIG, prova: PROVA, erroreProva, minVramGb: MIN_VRAM, schedaScelta: sc });
 if (freni.motivi.length) {
   const testo = `Non parte, fermato dai freni di spesa:\n${freni.motivi.map((m, i) => `  ${i + 1}. ${m}`).join('\n')}${freni.rifaiProva ? `\n   La prova corta, sulla stessa configurazione:\n${comandoProvaCorta()}` : ''}`;
   if (VIA) {
@@ -349,7 +368,7 @@ if (freni.motivi.length) {
     fermo(testo, 5);
   }
   log(`Con --via NON partirebbe. ${testo}`);
-} else log(`Freni di spesa: via libera (${freni.lungo ? `lancio lungo, prova corta del ${PROVA?.quando} sulla stessa configurazione` : 'prova corta'}; speso nella sessione ${dollari(freni.conto.sessione.speso)} dal credito + questo lancio fino a ${TETTO} $ ≤ firma di ${freni.conto.firma?.tetto_totale} $).`);
+} else log(`Freni di spesa: via libera (${freni.lungo ? `lancio lungo, prova corta del ${PROVA?.quando} sulla stessa configurazione e su una ${PROVA?.scheda?.gpu}` : 'prova corta'}; firma del ${freni.conto.firma?.quando} per «${freni.conto.firma?.lavoro}», fino al ${freni.conto.firma?.scade}; speso nella sessione ${dollari(freni.conto.sessione.speso)} dal credito + questo lancio fino a ${TETTO} $ + 0,05 $ di addebiti tardivi ≤ firma di ${freni.conto.firma?.tetto_totale} $).`);
 if (!VIA) { log('Solo preventivo: niente noleggiato, niente speso. Per noleggiare aggiungi --via (🔴 spesa vera: serve la firma di Nicola).'); process.exit(0); }
 
 // ---------- 4. il noleggio vero ----------
@@ -367,7 +386,7 @@ if (gia.length) { rmSync(BLOCCO, { force: true }); fermo(`vast.ai mostra già ${
 // (e conta come fallito: il prossimo lancio chiede una firma nuova). Senza registro non si noleggia.
 const LANCIO = `${timbroOra().replace(/\D/g, '')}-${process.pid}`;
 try {
-  aggiungiRiga(FILE_REGISTRO, { tipo: 'noleggio', fase: 'aperto', lancio: LANCIO, lavoro: L.id, cartella, motivo: MOTIVO, corto: !LUNGO, pezzi: quantiPezzi(L), tetto: TETTO, preventivo: Math.round(st.totale * 100) / 100, credito_prima: prima, impronta: IMPRONTA });
+  aggiungiRiga(FILE_REGISTRO, { tipo: 'noleggio', fase: 'aperto', lancio: LANCIO, lavoro: L.id, cartella, motivo: MOTIVO, corto: !LUNGO, pezzi: quantiPezzi(L), tetto: TETTO, preventivo: Math.round(st.totale * 100) / 100, credito_prima: prima, impronta: IMPRONTA, firma: freni.conto.firma?.quando ?? null });
 } catch (e) { rmSync(BLOCCO, { force: true }); fermo(`non riesco a scrivere il registro delle spese ${FILE_REGISTRO} (${e.message}): senza la riga non noleggio`, 5); }
 let esitoGiro = null, causaFine = null; // come è finito il giro sulla scheda (valutaGiro) e, se è caduto, perché: vanno nella riga «chiuso»
 
@@ -424,13 +443,18 @@ async function chiusuraVera() {
   const dopo = await credito().catch(() => NaN);
   log(`Credito dopo: ${Number.isFinite(dopo) ? dollari(dopo) : '?'} (prima ${dollari(prima)}, spesi ${Number.isFinite(dopo) ? dollari(prima - dopo) : '?'}; vast.ai addebita a scatti, ricontrolla fra qualche minuto). Tempo totale ${Math.round((Date.now() - bl.t) / 60000)} min.`);
   // 3b: la riga «chiuso». Il costo è dal CREDITO (prima − dopo), non dalla stima del programma: la stima resta accanto, per confronto.
+  // Se il credito è SALITO durante il noleggio (una ricarica) il costo non si misura: null, mai un numero negativo che abbassa la
+  // spesa della sessione (S2 del collaudo del 5/12); il conto lo vede come ricarica e ferma i lanci fino a una firma nuova.
+  const salito = Number.isFinite(dopo) && dopo - prima >= RUMORE_CREDITO;
+  const costo = Number.isFinite(dopo) && !salito ? Math.max(0, Math.round((prima - dopo) * 1e4) / 1e4) : null;
+  if (salito) log(`⚠️ Il credito è SALITO durante il noleggio (${dollari(prima)} → ${dollari(dopo)}): una ricarica? Il costo di questo noleggio non si misura dal credito. Ricontrolla su console.vast.ai; i prossimi lanci vogliono una firma nuova con --nuova-sessione.`);
   const esito = esitoGiro?.riuscito ? 'riuscito' : id ? 'fallito' : 'senza_noleggio';
   const provaOk = esito === 'riuscito' && !LUNGO && esitoGiro?.provaCorta === true;
   try {
     aggiungiRiga(FILE_REGISTRO, {
       tipo: 'noleggio', fase: 'chiuso', lancio: LANCIO, inizio: timbroOra(new Date(bl.t)), lavoro: L.id, motivo: MOTIVO, corto: !LUNGO,
       scheda: id ? { gpu: sc.gpu_name, gpu_ram_mb: sc.gpu_ram ?? null, macchina: sc.machine_id ?? null, offerta: sc.id ?? null, istanza: id, prezzo_ora: Math.round(prezzoVero * 1e4) / 1e4 } : null,
-      tetto: TETTO, credito_prima: prima, credito_dopo: Number.isFinite(dopo) ? dopo : null, costo: Number.isFinite(dopo) ? Math.round((prima - dopo) * 1e4) / 1e4 : null,
+      tetto: TETTO, credito_prima: prima, credito_dopo: Number.isFinite(dopo) ? dopo : null, costo, ...(salito ? { credito_salito: true } : {}),
       stima: id ? Math.round(speso() * 1e4) / 1e4 : 0, esito, causa: esito === 'riuscito' ? null : (causaFine || esitoGiro?.causa || 'nessuna macchina noleggiata'),
       uscita: process.exitCode ?? null, impronta: IMPRONTA, prova_corta_ok: provaOk,
     });
@@ -440,7 +464,7 @@ async function chiusuraVera() {
     try {
       scriviProva(FILE_PROVA, { versione: 1, quando: timbroOra(), lancio: LANCIO, lavoro: L.id, cartella, impronta: IMPRONTA, configurazione: CONFIG,
         scheda: { gpu: sc.gpu_name, gpu_ram_mb: sc.gpu_ram ?? null, macchina: sc.machine_id ?? null, istanza: id }, esito: { uscita: uscitaLavoro, immagini_fatte: esitoGiro.immagini, clip_fatte: esitoGiro.clip } });
-      log(`PROVA CORTA RIUSCITA: scritta ${FILE_PROVA}. Il lancio lungo con questa stessa configurazione può partire (con la firma), su una scheda da almeno ${Math.ceil((0.95 * (sc.gpu_ram || 0)) / 1000)} GB.`);
+      log(`PROVA CORTA RIUSCITA: scritta ${FILE_PROVA}. Per 48 ore il lancio lungo con questa stessa configurazione può partire (con la firma), su una ${sc.gpu_name} con --min-vram ${Math.ceil((QUOTA_MEMORIA * (sc.gpu_ram || 0)) / 1000)} o più.`);
     } catch (e) { log(`❌ prova corta riuscita ma ${FILE_PROVA} non scritto (${e.message}): il lancio lungo resterà fermo.`); }
   } else if (!LUNGO) log(`Prova corta NON riuscita${esitoGiro?.perche ? `: ${esitoGiro.perche}` : ''}. Nessuna prova scritta: il lancio lungo resta fermo.`);
   // 3b: il conto da dire a Nicola dopo ogni spesa, senza che lo chieda

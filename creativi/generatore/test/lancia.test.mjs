@@ -9,7 +9,7 @@ import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { configurazione, improntaDi, timbroOra } from '../lib/freni.mjs';
+import { configurazione, improntaDi, timbroOra, lavoroDi } from '../lib/freni.mjs';
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 const LANCIA = join(QUI, '..', 'lancia.mjs');
@@ -102,10 +102,12 @@ function preparaFreni(cartella) {
   const conf = configurazione(L, { dir: join(QUI, '..') }), impronta = improntaDi(conf);
   const quando = timbroOra();
   if (!existsSync(fileProva)) {
-    writeFileSync(fileProva, JSON.stringify({ versione: 1, quando, lancio: 'prova-finta', impronta, configurazione: conf, scheda: { gpu: 'finta', gpu_ram_mb: 24000 } }));
-    writeFileSync(registro, JSON.stringify({ tipo: 'noleggio', fase: 'chiuso', quando, lancio: 'prova-finta', esito: 'riuscito', prova_corta_ok: true, impronta }) + '\n', { flag: 'a' });
+    writeFileSync(fileProva, JSON.stringify({ versione: 1, quando, lancio: 'prova-finta', impronta, configurazione: conf, scheda: { gpu: 'RTX 5090', gpu_ram_mb: 24000 } }));
+    writeFileSync(registro, JSON.stringify({ tipo: 'noleggio', fase: 'chiuso', quando, lancio: 'prova-finta', esito: 'riuscito', prova_corta_ok: true, impronta, corto: true, credito_prima: 50, credito_dopo: 50, costo: 0 }) + '\n', { flag: 'a' });
   }
-  writeFileSync(registro, JSON.stringify({ tipo: 'firma', quando, tetto_totale: 20, da: quando, nota: 'firma finta delle prove' }) + '\n', { flag: 'a' });
+  const scade = timbroOra(new Date(Date.now() + 86400000));
+  // una sessione nuova a ogni lancio: le prove qui cambiano il credito finto da un caso all'altro, e una salita sarebbe una ricarica
+  writeFileSync(registro, JSON.stringify({ tipo: 'firma', quando, tetto_totale: 20, lavoro: lavoroDi(L), scade, da: quando, nota: 'firma finta delle prove', nuova_sessione: true }) + '\n', { flag: 'a' });
   return { LANCIA_REGISTRO_SPESE: registro, LANCIA_PROVA_CORTA: fileProva };
 }
 function lancia(cartella, args = [], env = {}, opzioni = {}) {

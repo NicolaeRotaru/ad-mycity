@@ -736,10 +736,13 @@ def lavora(a, L, esito, scadenza, cartella, uscite):
         if 'voto' in s:
             s['stato'] = 'buona' if s['voto'] >= soglia else 'da_rifare'
 
-    # si ingrandiscono solo le scene buone: una scena da rifare non costa altri 5 minuti di scheda (G1)
+    # si ingrandiscono solo le scene buone: una scena da rifare non costa altri 5 minuti di scheda (G1). Nella prova corta
+    # (lavoro.json con «prova_corta», da genera.mjs prepara --prova-corta) si ingrandisce anche sotto soglia: la prova serve a
+    # vedere SeedVR2 girare sulla scheda vera prima del lancio lungo, e lancia.mjs non la accetta senza (collaudo del 5/12, S3)
+    prova_corta = L.get('prova_corta') is True
     for scena, s in esito.d['scene'].items():
         finale = os.path.join(uscite, scena, 'vincitrice.mp4')
-        if s.get('stato') != 'buona' or (s.get('ingrandita') and s.get('ingrandita_da') == s['vincitrice'] and os.path.exists(finale)):
+        if not s.get('vincitrice') or (s.get('stato') != 'buona' and not prova_corta) or (s.get('ingrandita') and s.get('ingrandita_da') == s['vincitrice'] and os.path.exists(finale)):
             continue
         if resta() <= 0:
             raise TempoFinito('il tempo concesso dal tetto è finito prima dell\'ingrandimento')

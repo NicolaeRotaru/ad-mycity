@@ -3,25 +3,30 @@
 // PERCHÉ ESISTE. Il generatore di video era provato solo su un ComfyUI finto (73 + 44 prove verdi). Il 5/12 sulla scheda vera i
 // primi sei tentativi del lancio lungo da 24 clip si sono fermati ognuno su un guasto nuovo: la porta dell'host, il registro perso,
 // il compilatore C, la memoria della RTX 5090, il ModelPatcher, il file rife426.pth. Circa 1,48 $ prima del settimo tentativo, quello
-// riuscito (1,32 $): 2,80 $ su un tetto di 4. Ogni guasto si sarebbe visto con una prova corta da una foto e una clip (L-2026-1205-10).
-// E i conti non tornavano: le voci scritte a mano facevano 2,72 $, il credito 2,80 $, perché vast.ai addebita a scatti e le voci
-// erano lette dieci secondi dopo la distruzione (L-2026-1205-07).
+// riuscito (1,32 $): 2,80 $ su un tetto di 4. Ogni guasto si sarebbe visto con una prova corta (L-2026-1205-10). E i conti: dal
+// credito 2,80 $, dalle voci lette subito dopo ogni noleggio 2,61 $; i 0,19 $ di differenza sono addebiti arrivati dopo la
+// lettura di chiusura, fra un noleggio e l'altro, più un centesimo di arrotondamenti (L-2026-1205-07).
+// Il collaudo indipendente del 5/12 ha bocciato la prima versione: firma senza lavoro né scadenza (S1), ricarica che abbassava la
+// spesa (S2), prova corta senza passaggio pieno né SeedVR2 (S3), 19 mutanti su 22 vivi (S4), foto vere bloccate (S5). Qui c'è un caso
+// per ognuno, e per ogni mutante del collaudatore.
 //
-// COSA CONTROLLA, rigiocando lancia.mjs vero contro un vast.ai e un ponte n8n finti:
-//  3a · il lancio lungo senza prova corta riuscita non noleggia (uscita 5, zero PUT) e stampa il comando della prova corta; la prova
-//       corta riuscita scrive prova-corta-ok.json e sblocca il lancio lungo; una prova fallita, o finita senza clip, non lo scrive;
-//       uno script della scheda, un file di modello (rife426.pth), un commit o una scheda con meno memoria rimandano alla prova
-//       corta; una prova scritta a mano, senza la sua riga nel registro, non vale.
-//  3b · ogni noleggio scrive le righe «aperto» e «chiuso» con l'ora di Piacenza, la scheda, il motivo, il credito prima e dopo e il
-//       costo DAL CREDITO; la spesa della sessione è la catena del credito, non la somma delle voci, e col tetto di questo lancio
-//       deve stare nella firma; senza firma, dopo un tentativo fallito o dopo un programma ucciso non si riparte; il registro vero
-//       ricostruito dai log del 5/12 dà 2,80 $ dal credito e 2,61 $ di voci.
+// COSA CONTROLLA, rigiocando lancia.mjs vero contro un vast.ai e un ponte n8n finti, più le funzioni di lib/freni.mjs una per una:
+//  3a · il lancio lungo senza prova corta non noleggia (uscita 5, zero PUT) e stampa il comando della prova corta, senza segnaposti;
+//       la prova corta fa foto, clip, passaggio pieno e SeedVR2, e solo se li fa tutti scrive prova-corta-ok.json; la prova vale 48 ore,
+//       per la stessa configurazione (noleggio, commit, script, risoluzione, fotogrammi, ingrandimento, modelli, nodi, impostazioni dei
+//       nodi) e per una scheda dello stesso tipo con almeno il 95% della sua memoria; una prova scritta a mano non vale; un piano di
+//       sole foto vere ha la sua prova corta; «corto» vuol dire al più 2 clip E al più 2 immagini.
+//  3b · ogni noleggio scrive «aperto» e «chiuso» (ora di Piacenza, scheda, motivo, credito prima e dopo, costo DAL CREDITO); la firma
+//       vale per un lavoro, fino a un'ora, per un tentativo (una prova corta e un lancio lungo); la spesa è la catena del credito e
+//       con tetto e 0,05 $ di margine sta nella firma; una ricarica rende la spesa non misurabile e ferma tutto fino a una firma nuova;
+//       dopo un fallito o un programma ucciso, anche il primo dopo la firma, serve una firma nuova; soldi scritti come testo o righe
+//       senza tipo fermano il lancio; il registro vero ricostruito dai log del 5/12 dà 2,80 $ dal credito e 2,61 $ di voci.
 //
 // Come gira: copia il generatore (con cervello/ora-piacenza.mjs, che importa) in una cartella temporanea e lancia da lì. I file veri
 // del generatore (registro-spese.jsonl, prova-corta-ok.json) non si toccano mai, nemmeno sotto mutazione: il programma ricava i suoi
 // percorsi da dove sta, e sta nella copia (scorciatoie, voce 35). Nessuna rete vera, nessuna spesa, nessuna chiave.
 // Uso: node --test cervello/test/freni-vast.test.mjs   · uscita 0 = tutte verdi, 1 = almeno una rossa.
-import { test, describe, before, after, beforeEach } from 'node:test';
+import { test, describe, before, after, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { mkdtempSync, mkdirSync, cpSync, rmSync, readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
@@ -29,12 +34,16 @@ import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import * as F from '../../creativi/generatore/lib/freni.mjs';
+import { timbroOra, msDaTimbro } from '../ora-piacenza.mjs';
 
 const AD = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const GEN = join(AD, 'creativi', 'generatore');
 const PIANO = 'piani/lancio-piacenza-accesa.json';
 const RADICI = [];
 const VIVI = new Set();
+const fra = (ore) => timbroOra(new Date(Date.now() + ore * 3600e3));
+const DOMANI = fra(24);
 
 // ---- il generatore in una copia: stessa struttura (creativi/generatore + cervello/ora-piacenza.mjs), senza lavori, prove, registri ----
 function copiaGeneratore() {
@@ -47,19 +56,25 @@ function copiaGeneratore() {
   cpSync(join(AD, 'cervello', 'ora-piacenza.mjs'), join(radice, 'cervello', 'ora-piacenza.mjs'));
   return gen;
 }
-function prepara(gen, nome, extra = []) {
-  const r = spawnSync(process.execPath, [join(gen, 'genera.mjs'), 'prepara', join(gen, PIANO), '--cartella', join(gen, 'lavori', nome), ...extra], { encoding: 'utf8' });
+function prepara(gen, nome, extra = [], piano = PIANO) {
+  const r = spawnSync(process.execPath, [join(gen, 'genera.mjs'), 'prepara', join(gen, piano), '--cartella', join(gen, 'lavori', nome), ...extra], { encoding: 'utf8' });
   assert.equal(r.status, 0, `prepara ${nome} non è riuscito:\n${r.stdout}${r.stderr}`);
   return join(gen, 'lavori', nome);
 }
 const preparaCorto = (gen, nome = 'corto') => prepara(gen, nome, ['--tetto', '1', '--prova-corta', 'portico']);
 const preparaLungo = (gen, nome = 'lungo') => prepara(gen, nome, ['--tetto', '3']);
+const leggiL = (cartella) => JSON.parse(readFileSync(join(cartella, 'lavoro.json'), 'utf8'));
 const registro = (gen) => (existsSync(join(gen, 'registro-spese.jsonl')) ? readFileSync(join(gen, 'registro-spese.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map((r) => JSON.parse(r)) : []);
+const scriviRegistro = (gen, righe) => writeFileSync(join(gen, 'registro-spese.jsonl'), righe.map((x) => JSON.stringify(x)).join('\n') + '\n');
 
 // ---- vast.ai e il ponte n8n finti, in un server solo ----
-const ESITO_BUONO = { stato: 'concluso', finito: true, uscita: 0, immagini: { portico: { secondi: 41.2 } }, clip: { 'portico/v1': { secondi: 182.5 } } };
+// L'esito di una prova corta riuscita: la foto, la clip, il passaggio pieno e l'ingrandimento con SeedVR2 della scena portico.
+const ESITO_BUONO = { stato: 'concluso', finito: true, uscita: 0, immagini: { portico: { secondi: 41.2 } }, clip: { 'portico/v1': { secondi: 182.5 } },
+  scene: { portico: { stato: 'buona', voto: 80, vincitrice: 'v1_piena.mp4', piena: { file: 'v1_piena.mp4', voto: 80 }, ingrandita: 'seedvr2', ingrandita_da: 'v1_piena.mp4' } } };
+const conScena = (patch) => ({ ...ESITO_BUONO, scene: { portico: { ...ESITO_BUONO.scene.portico, ...patch } } });
 let server, porta, S;
-const nuovo = (o = {}) => ({ credito: 50, costo: 0.37, gpuRam: 32607, istanze: [], chiamate: [], polls: 0, uscita: 0, statoEsito: 'concluso', esitoJson: ESITO_BUONO, fineMai: false, ...o });
+const offerta = (o = {}) => ({ id: 1, machine_id: 7, gpu_name: S.gpuName, gpu_ram: S.gpuRam, dph_total: 0.4, inet_down_cost: 0.002, geolocation: 'Czechia, CZ', reliability2: 0.99, ...o });
+const nuovo = (o = {}) => ({ credito: 50, costo: 0.37, ricaricaAlPut: 0, gpuRam: 32607, gpuName: 'RTX 5090', offerte: null, istanze: [], chiamate: [], polls: 0, uscita: 0, statoEsito: 'concluso', esitoJson: ESITO_BUONO, fineMai: false, ...o });
 const leggiCorpo = (req) => new Promise((ok) => { const c = []; req.on('data', (d) => c.push(d)); req.on('end', () => ok(Buffer.concat(c).toString())); });
 const json = (res, x, codice = 200) => { res.writeHead(codice, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(x)); };
 before(async () => {
@@ -68,10 +83,11 @@ before(async () => {
     const corpo = await leggiCorpo(req);
     S.chiamate.push(`${req.method} ${p}`);
     if (p === '/api/v0/users/current/') return json(res, { credit: S.credito });
-    if (p === '/api/v0/bundles/') return json(res, { offers: [{ id: 1, machine_id: 7, gpu_name: 'RTX 5090', gpu_ram: S.gpuRam, dph_total: 0.4, inet_down_cost: 0.002, geolocation: 'Czechia, CZ', reliability2: 0.99 }] });
+    if (p === '/api/v0/bundles/') return json(res, { offers: S.offerte || [offerta()] });
     if (p === '/api/v1/instances/') return json(res, { instances: S.istanze });
     if (req.method === 'PUT' && p.startsWith('/api/v0/asks/')) {
       S.istanze.push({ id: 999, label: JSON.parse(corpo).label, dph_total: 0.4, inet_down_cost: 0.002, actual_status: 'running', public_ipaddr: '127.0.0.1', ports: { '8080/tcp': [{ HostPort: String(porta) }] } });
+      S.credito = Math.round((S.credito + S.ricaricaAlPut) * 1e4) / 1e4; // una ricarica di Nicola mentre la scheda lavora
       return json(res, { success: true, new_contract: 999 });
     }
     if (/^\/api\/v0\/instances\/\d+\/$/.test(p) && req.method === 'GET') return json(res, { instances: S.istanze.find((i) => i.id === Number(p.split('/')[4])) || {} });
@@ -108,7 +124,7 @@ beforeEach(() => { S = nuovo(); });
 function lancia(gen, args, { aspetta = null } = {}) {
   const env = { ...process.env, NODE_USE_ENV_PROXY: '', HTTP_PROXY: '', HTTPS_PROXY: '', http_proxy: '', https_proxy: '', NO_PROXY: '127.0.0.1',
     VAST_API: `http://127.0.0.1:${porta}/api/v0`, PONTE_URL: `http://127.0.0.1:${porta}/ponte`, LANCIA_PAUSA_MS: '1', LANCIA_TIMEOUT_MS: '1500' };
-  for (const k of ['LANCIA_REGISTRO_SPESE', 'LANCIA_PROVA_CORTA', 'LANCIA_BLOCCO', 'LANCIA_SCARTATE', 'LANCIA_TEMPO_X', 'NODE_TEST_CONTEXT']) delete env[k];
+  for (const k of ['VAST_API_KEY', 'LANCIA_REGISTRO_SPESE', 'LANCIA_PROVA_CORTA', 'LANCIA_BLOCCO', 'LANCIA_SCARTATE', 'LANCIA_TEMPO_X', 'NODE_TEST_CONTEXT']) delete env[k];
   const f = spawn(process.execPath, [join(gen, 'lancia.mjs'), ...args], { cwd: gen, env });
   VIVI.add(f);
   let uscita = '';
@@ -121,64 +137,104 @@ const noleggi = () => S.chiamate.filter((c) => c.startsWith('PUT /api/v0/asks/')
 /** Un lancio nuovo sullo stesso vast.ai finto: il credito resta quello lasciato dal lancio di prima (una salita sarebbe una ricarica). */
 const riparti = (o = {}) => { S = nuovo({ credito: S.credito, ...o }); };
 const ESITO_BLOCCATO = { stato: 'comfy_bloccata', uscita: 3, errore: 'tre errori uguali di fila', immagini: { portico: { secondi: 40 } }, clip: {} };
-const firma = (gen, dollari = '20', nota = 'firma della prova, 5/12 21:00') => lancia(gen, ['--firma', dollari, '--nota', nota]);
+/** La firma di Nicola: per un lavoro, con la sua scadenza e la sua frase. */
+const firma = (gen, { dollari = '20', lavoro = 'lancio-accesa', scade = DOMANI, nota = 'firma della prova, 5/12 21:00', extra = [] } = {}) =>
+  lancia(gen, ['--firma', dollari, '--lavoro', lavoro, '--scade', scade, '--nota', nota, ...extra]);
 const VIA = (cartella, tetto = '3', extra = []) => [cartella, '--tetto', tetto, '--credito-minimo', '19', ...extra, '--via'];
+/** Quanti motivi elenca il rifiuto: un caso che prova UN freno deve trovare quel freno da solo, non dietro un altro. */
+const motivi = (u) => [...u.matchAll(/^ {2}(\d+)\. /gm)].length;
+const firmaRiga = (o = {}) => ({ tipo: 'firma', quando: '2026-12-05 09:00', tetto_totale: 2, lavoro: 'lancio-accesa', scade: DOMANI, da: '2026-12-05 09:00', nota: 'Nicola alle 09:00: «2 dollari»', ...o });
 
 describe('3a · prima del lancio lungo, una prova corta riuscita sulla stessa configurazione', () => {
-  let gen, lungo, corto;
+  let gen, lungo, corto, credito = 50;
   before(() => { gen = copiaGeneratore(); lungo = preparaLungo(gen); corto = preparaCorto(gen); });
+  // un registro solo per tutto il gruppo: il credito riparte da dove l'ha lasciato il caso di prima (una salita sarebbe una ricarica)
+  beforeEach(() => { S = nuovo({ credito }); });
+  afterEach(() => { credito = S.credito; });
 
-  test('senza prova corta il lancio lungo non noleggia: uscita 5, zero PUT, dice cosa manca e il comando della prova corta', async () => {
+  test('senza prova corta il lancio lungo non noleggia: uscita 5, zero PUT, e il comando della prova corta è vero, senza segnaposti', async () => {
     assert.equal((await firma(gen)).codice, 0);
-    const pre = await lancia(gen, [lungo, '--tetto', '3', '--credito-minimo', '19']);
+    const pre = await lancia(gen, [lungo, '--tetto', '3']);
     assert.equal(pre.codice, 0, pre.uscita);
     assert.match(pre.uscita, /Con --via NON partirebbe/);
     const r = await lancia(gen, VIA(lungo));
     assert.equal(r.codice, 5, r.uscita);
     assert.equal(noleggi(), 0, 'niente noleggio senza prova corta');
+    assert.equal(motivi(r.uscita), 1, r.uscita);
     assert.match(r.uscita, /lancio lungo \(27 clip, 8 immagini\)/);
     assert.match(r.uscita, /manca la prova corta/);
-    assert.match(r.uscita, /node genera\.mjs prepara piani\/lancio-piacenza-accesa\.json --tetto 1 --cartella lavori\/lancio-accesa-corta --prova-corta portico/);
-    assert.match(r.uscita, /node lancia\.mjs lavori\/lancio-accesa-corta .*--via/);
+    const comandi = r.uscita.split('\n').filter((x) => /node (genera|lancia)\.mjs /.test(x) && !/--firma/.test(x));
+    assert.equal(comandi.length, 2, r.uscita);
+    assert.match(comandi[0], /node genera\.mjs prepara piani\/lancio-piacenza-accesa\.json --tetto 1 --cartella lavori\/lancio-accesa-corta --prova-corta portico$/);
+    assert.match(comandi[1], /node lancia\.mjs lavori\/lancio-accesa-corta --tetto 1 --credito-minimo 19 --min-vram 29 --via/);
+    for (const c of comandi) assert.doesNotMatch(c, /<[^\s]/, `segnaposto nel comando: ${c}`);
+    const senzaMinimo = await lancia(gen, [lungo, '--tetto', '3']);
+    assert.match(senzaMinimo.uscita, /--credito-minimo 48 --min-vram/, 'senza --credito-minimo il comando ne propone uno vero: il credito meno 2 $');
   });
 
-  test('la prova corta (una foto, una clip) è corta, riesce sulla scheda finta, scrive prova-corta-ok.json, e il lancio lungo parte', async () => {
-    const Lc = JSON.parse(readFileSync(join(corto, 'lavoro.json'), 'utf8'));
-    assert.deepEqual([Lc.clip.length, Lc.clip_piene.length, Lc.immagini.length], [1, 0, 1], 'la prova corta fa una foto e una clip');
+  test('la prova corta fa foto, clip, passaggio pieno e SeedVR2; riuscita scrive la prova; la firma copre la prova e UN lancio lungo, poi è consumata', async () => {
+    const Lc = leggiL(corto);
+    assert.deepEqual([Lc.clip.length, Lc.clip_piene.length, Lc.immagini.length], [1, 1, 1], 'la prova corta fa una foto, una clip e un passaggio pieno');
+    assert.equal(Lc.prova_corta, true, 'esegui.py la riconosce e ingrandisce anche sotto soglia');
+    assert.equal(F.lavoroDi(Lc), 'lancio-accesa', 'la prova corta è lo stesso lavoro del lancio lungo');
     const r = await lancia(gen, VIA(corto, '1'));
     assert.equal(r.codice, 0, r.uscita);
     assert.equal(noleggi(), 1);
     assert.ok(existsSync(join(gen, 'prova-corta-ok.json')), `la prova corta riuscita deve scrivere il file:\n${r.uscita}`);
     const prova = JSON.parse(readFileSync(join(gen, 'prova-corta-ok.json'), 'utf8'));
-    assert.equal(prova.scheda.gpu_ram_mb, 32607);
-    assert.ok(prova.configurazione.modelli.includes('rife49.pth') && prova.configurazione.programmi.comfyui);
+    assert.deepEqual([prova.scheda.gpu, prova.scheda.gpu_ram_mb], ['RTX 5090', 32607]);
+    assert.ok(prova.configurazione.modelli.includes('rife49.pth') && prova.configurazione.modelli.includes('seedvr2_ema_3b_fp8_e4m3fn.safetensors') && prova.configurazione.programmi.comfyui);
+    assert.equal(prova.configurazione.ingrandimento.gruppo, 33);
+    assert.ok(prova.configurazione.impostazioni.some((x) => /^KSamplerAdvanced\{.*cfg=4.*steps=20/.test(x)), 'le impostazioni del passaggio pieno sono nella configurazione');
     const chiuso = registro(gen).filter((x) => x.fase === 'chiuso').at(-1);
     assert.equal(chiuso.prova_corta_ok, true);
     assert.match(r.uscita, /PROVA CORTA RIUSCITA/);
     riparti();
+    const altraCorta = await lancia(gen, VIA(corto, '1'));
+    assert.equal(altraCorta.codice, 5, altraCorta.uscita);
+    assert.match(altraCorta.uscita, /vale per UNA prova corta/);
+    riparti();
     const l = await lancia(gen, VIA(lungo, '3', ['--min-vram', '31']));
     assert.equal(l.codice, 0, l.uscita);
     assert.equal(noleggi(), 1, 'con la prova corta valida il lancio lungo noleggia');
+    riparti();
+    const ancora = await lancia(gen, VIA(lungo, '3', ['--min-vram', '31']));
+    assert.equal(ancora.codice, 5, ancora.uscita);
+    assert.equal(noleggi(), 0);
+    assert.match(ancora.uscita, /già stata usata dal lancio lungo/, 'dopo il lancio lungo, riuscito o no, serve una firma nuova');
   });
 
   test('memoria: un --min-vram che può dare una scheda più piccola di quella della prova non parte', async () => {
+    assert.equal((await firma(gen)).codice, 0);
     const r = await lancia(gen, VIA(lungo)); // di serie 29 GB; la prova era su 32,6 GB
     assert.equal(r.codice, 5, r.uscita);
     assert.equal(noleggi(), 0);
+    assert.equal(motivi(r.uscita), 1, r.uscita);
     assert.match(r.uscita, /usa almeno --min-vram 31/);
     assert.doesNotMatch(r.uscita, /genera\.mjs prepara/, 'per la memoria basta --min-vram: la prova corta non va rifatta');
+  });
+
+  test('tipo di scheda: con la prova su una RTX 5090, un\'offerta RTX 4090 della stessa memoria non si noleggia', async () => {
+    assert.equal((await firma(gen)).codice, 0);
+    S.offerte = [offerta({ gpu_name: 'RTX 4090' })];
+    const r = await lancia(gen, VIA(lungo, '3', ['--min-vram', '31']));
+    assert.equal(r.codice, 1, r.uscita);
+    assert.equal(noleggi(), 0);
+    assert.match(r.uscita, /dello stesso tipo della prova corta \(RTX 5090\)/);
   });
 
   test('il lavoro cambiato dopo la prova (rife426.pth come al sesto tentativo, un commit nuovo di ComfyUI) rimanda alla prova corta', async () => {
     const rife = join(gen, 'lavori', 'lungo-rife426');
     cpSync(lungo, rife, { recursive: true });
     writeFileSync(join(rife, 'lavoro.json'), readFileSync(join(lungo, 'lavoro.json'), 'utf8').replaceAll('rife49.pth', 'rife426.pth'));
+    assert.equal((await firma(gen)).codice, 0);
     const r1 = await lancia(gen, VIA(rife, '3', ['--min-vram', '31']));
     assert.equal(r1.codice, 5, r1.uscita);
+    assert.equal(motivi(r1.uscita), 1, r1.uscita);
     assert.match(r1.uscita, /file di modello mai aperti dalla prova corta: rife426\.pth/);
     const commit = join(gen, 'lavori', 'lungo-commit');
     cpSync(lungo, commit, { recursive: true });
-    const L = JSON.parse(readFileSync(join(lungo, 'lavoro.json'), 'utf8'));
+    const L = leggiL(lungo);
     L.programmi.comfyui.commit = '0000000000000000000000000000000000000000';
     writeFileSync(join(commit, 'lavoro.json'), JSON.stringify(L));
     const r2 = await lancia(gen, VIA(commit, '3', ['--min-vram', '31']));
@@ -191,6 +247,7 @@ describe('3a · prima del lancio lungo, una prova corta riuscita sulla stessa co
     const fLancio = join(gen, 'scheda', 'lancio.sh'), fAvvia = join(gen, 'scheda', 'avvia.sh');
     const lancioPrima = readFileSync(fLancio, 'utf8'), avviaPrima = readFileSync(fAvvia, 'utf8');
     try {
+      assert.equal((await firma(gen)).codice, 0);
       writeFileSync(fLancio, `${lancioPrima}\n# un ritocco dopo la prova corta\n`);
       const r1 = await lancia(gen, VIA(lungo, '3', ['--min-vram', '31']));
       assert.equal(r1.codice, 5, r1.uscita);
@@ -205,6 +262,55 @@ describe('3a · prima del lancio lungo, una prova corta riuscita sulla stessa co
     } finally { writeFileSync(fLancio, lancioPrima); writeFileSync(fAvvia, avviaPrima); }
   });
 
+  test('i casi del collaudatore (scenarioH): risoluzione, clip da 81 fotogrammi, un nodo nuovo, l\'immagine docker «devel» danno uscita 5 e zero noleggi', async () => {
+    const casi = [
+      ['risoluzione', (L) => { L.risoluzione_generazione = [1080, 1920]; }, /risoluzione cambiata/],
+      ['fotogrammi', (L) => { for (const x of [...L.clip, ...L.clip_piene]) x.grafo['13'].inputs.length = 81; }, /clip più lunghe di quella della prova \(81 fotogrammi contro 57\)/],
+      ['nodo', (L) => { L.clip[0].grafo['13'].class_type = 'WanFirstLastFrameToVideo'; }, /tipi di nodo ComfyUI mai fatti girare dalla prova corta: WanFirstLastFrameToVideo/],
+    ];
+    for (const [nome, cambia, atteso] of casi) {
+      const d = join(gen, 'lavori', `h-${nome}`);
+      cpSync(lungo, d, { recursive: true });
+      const L = leggiL(d); cambia(L); writeFileSync(join(d, 'lavoro.json'), JSON.stringify(L));
+      riparti();
+      assert.equal((await firma(gen)).codice, 0);
+      const r = await lancia(gen, VIA(d, '3', ['--min-vram', '31']));
+      assert.equal(r.codice, 5, `${nome}: ${r.uscita}`);
+      assert.equal(noleggi(), 0, nome);
+      assert.match(r.uscita, atteso, nome);
+    }
+    const fr = join(gen, 'lib', 'freni.mjs');
+    const prima = readFileSync(fr, 'utf8');
+    try {
+      writeFileSync(fr, prima.replace("immagine: 'pytorch/pytorch:2.7.1-cuda12.8-cudnn9-runtime'", "immagine: 'pytorch/pytorch:2.7.1-cuda12.8-cudnn9-devel'"));
+      riparti();
+      assert.equal((await firma(gen)).codice, 0);
+      const r = await lancia(gen, VIA(lungo, '3', ['--min-vram', '31']));
+      assert.equal(r.codice, 5, r.uscita);
+      assert.equal(noleggi(), 0);
+      assert.match(r.uscita, /immagine del noleggio cambiato \(prova corta: pytorch\/pytorch:2\.7\.1-cuda12\.8-cudnn9-runtime, adesso: pytorch\/pytorch:2\.7\.1-cuda12\.8-cudnn9-devel\)/);
+    } finally { writeFileSync(fr, prima); }
+  });
+
+  test('i casi del collaudatore (scenario C): SeedVR2 7B col gruppo 97, passaggio pieno a cfg 6 e 40 passi, RIFE a batch 8 rimandano alla prova', async () => {
+    const d = join(gen, 'lavori', 'c-ritocchi');
+    cpSync(lungo, d, { recursive: true });
+    const L = leggiL(d);
+    L.ingrandimento = { ...L.ingrandimento, modello: 'seedvr2_ema_7b_fp16.safetensors', gruppo: 97 };
+    for (const cp of L.clip_piene) for (const k of ['14', '15']) Object.assign(cp.grafo[k].inputs, { cfg: 6, steps: 40 });
+    for (const cv of [...L.clip, ...L.clip_piene]) cv.grafo['17'].inputs.batch_size = 8;
+    writeFileSync(join(d, 'lavoro.json'), JSON.stringify(L));
+    assert.equal((await firma(gen)).codice, 0);
+    const r = await lancia(gen, VIA(d, '3', ['--min-vram', '31']));
+    assert.equal(r.codice, 5, r.uscita);
+    assert.equal(noleggi(), 0);
+    assert.match(r.uscita, /ingrandimento cambiato/);
+    assert.match(r.uscita, /file di modello mai aperti dalla prova corta: seedvr2_ema_7b_fp16\.safetensors/);
+    assert.match(r.uscita, /impostazioni di nodo mai fatte girare dalla prova corta/);
+    assert.match(r.uscita, /cfg=6/);
+    assert.match(r.uscita, /batch_size=8/);
+  });
+
   test('una prova scritta a mano, senza la sua riga «riuscita» nel registro, non vale', async () => {
     const altro = copiaGeneratore();
     const lungo2 = preparaLungo(altro);
@@ -216,25 +322,140 @@ describe('3a · prima del lancio lungo, una prova corta riuscita sulla stessa co
     assert.equal(noleggi(), 0);
   });
 
-  test('una prova corta fallita (ComfyUI bloccato) non scrive la prova; una finita con la clip in errore nemmeno', async () => {
-    const g1 = copiaGeneratore(), c1 = preparaCorto(g1);
-    assert.equal((await firma(g1)).codice, 0);
-    S.uscita = 3; S.statoEsito = 'comfy_bloccata'; S.esitoJson = ESITO_BLOCCATO;
-    const r1 = await lancia(g1, VIA(c1, '1'));
-    assert.equal(r1.codice, 3, r1.uscita);
-    assert.equal(existsSync(join(g1, 'prova-corta-ok.json')), false, 'una prova fallita non scrive la prova');
-    assert.match(r1.uscita, /Prova corta NON riuscita/);
-    const g2 = copiaGeneratore(), c2 = preparaCorto(g2);
-    assert.equal((await firma(g2)).codice, 0);
-    S = nuovo({ uscita: 1, esitoJson: { stato: 'concluso', uscita: 1, immagini: { portico: { secondi: 40 } }, clip: { 'portico/v1': { errore: 'il grafo è fallito' } } } });
-    const r2 = await lancia(g2, VIA(c2, '1'));
-    assert.equal(r2.codice, 1, r2.uscita);
-    assert.equal(existsSync(join(g2, 'prova-corta-ok.json')), false, 'senza una clip fatta la prova corta non vale');
-    assert.match(r2.uscita, /nessuna clip fatta senza errori/);
+  test('una prova corta fallita (ComfyUI bloccato), con la clip in errore o con l\'ingrandimento ripiegato su ffmpeg non scrive la prova', async () => {
+    const casi = [
+      [{ uscita: 3, statoEsito: 'comfy_bloccata', esitoJson: ESITO_BLOCCATO }, 3, /Prova corta NON riuscita: il lavoro sulla scheda non è finito bene/],
+      [{ uscita: 1, esitoJson: { ...ESITO_BUONO, uscita: 1, clip: { 'portico/v1': { errore: 'il grafo è fallito' } } } }, 1, /la scheda non ha fatto la clip portico\/v1/],
+      [{ uscita: 0, esitoJson: conScena({ ingrandita: 'ffmpeg' }) }, 0, /l'ingrandimento di portico con SeedVR2 \(fatto con ffmpeg\)/],
+    ];
+    for (const [stato, codice, atteso] of casi) {
+      const g = copiaGeneratore(), c = preparaCorto(g);
+      assert.equal((await firma(g)).codice, 0);
+      S = nuovo(stato);
+      const r = await lancia(g, VIA(c, '1'));
+      assert.equal(r.codice, codice, r.uscita);
+      assert.equal(existsSync(join(g, 'prova-corta-ok.json')), false, `la prova non va scritta: ${r.uscita}`);
+      assert.match(r.uscita, atteso);
+    }
+  });
+
+  test('un piano di sole foto vere (il caso dei negozi): la prova corta si prepara, e il comando stampato è vero', async () => {
+    const g = copiaGeneratore();
+    const p = JSON.parse(readFileSync(join(g, PIANO), 'utf8'));
+    p.id = 'negozio-foto-vere';
+    const PNG1 = Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63f8ffff3f0005fe02fea7d6a5e90000000049454e44ae426082', 'hex');
+    for (const s of p.scene) if (s.tipo === 'genera') { s.immagine = `foto-${s.id}.png`; writeFileSync(join(g, 'piani', s.immagine), PNG1); }
+    writeFileSync(join(g, 'piani', 'negozio-foto-vere.json'), JSON.stringify(p));
+    const l = prepara(g, 'foto-vere', ['--tetto', '3'], 'piani/negozio-foto-vere.json');
+    assert.equal((await firma(g, { lavoro: 'negozio-foto-vere' })).codice, 0);
+    const r = await lancia(g, VIA(l, '3'));
+    assert.equal(r.codice, 5, r.uscita);
+    const comando = r.uscita.split('\n').find((x) => /node genera\.mjs prepara/.test(x)) || '';
+    assert.match(comando, /node genera\.mjs prepara piani\/negozio-foto-vere\.json --tetto 1 --cartella lavori\/negozio-foto-vere-corta --prova-corta [a-z]+$/);
+    const scena = comando.split(' ').at(-1);
+    const c = prepara(g, 'foto-vere-corta', ['--tetto', '1', '--prova-corta', scena], 'piani/negozio-foto-vere.json');
+    const Lc = leggiL(c);
+    assert.deepEqual([Lc.immagini.length, Lc.clip.length, Lc.clip_piene.length], [0, 1, 1], 'nessuna foto da generare, una clip e il passaggio pieno');
+    S.esitoJson = { stato: 'concluso', uscita: 0, immagini: {}, clip: { [`${scena}/v1`]: { secondi: 170 } }, scene: { [scena]: { stato: 'buona', voto: 70, piena: { file: 'v1_piena.mp4', voto: 70 }, ingrandita: 'seedvr2' } } };
+    const rc = await lancia(g, VIA(c, '1'));
+    assert.equal(rc.codice, 0, rc.uscita);
+    assert.ok(existsSync(join(g, 'prova-corta-ok.json')), `una prova corta da foto vera vale:\n${rc.uscita}`);
   });
 });
 
-describe('3b · il registro delle spese, il conto dal credito e il tetto firmato', () => {
+describe('3a · le regole una per una (lib/freni.mjs)', () => {
+  let gen, Lungo, Corto, confLungo, confCorto, prova, riga;
+  before(() => {
+    gen = copiaGeneratore();
+    Lungo = leggiL(preparaLungo(gen)); Corto = leggiL(preparaCorto(gen));
+    confLungo = F.configurazione(Lungo, { dir: gen }); confCorto = F.configurazione(Corto, { dir: gen });
+    prova = { quando: timbroOra(), lancio: 'p1', impronta: F.improntaDi(confCorto), configurazione: confCorto, scheda: { gpu: 'RTX 5090', gpu_ram_mb: 32607 } };
+    riga = { tipo: 'noleggio', fase: 'chiuso', lancio: 'p1', quando: timbroOra(), esito: 'riuscito', prova_corta_ok: true, impronta: prova.impronta, credito_prima: 50, credito_dopo: 49.4, costo: 0.6, corto: true };
+  });
+  const finto = (n, o = {}) => ({ clip: Array(n.clip || 0).fill({}), clip_piene: Array(n.piene || 0).fill({}), immagini: Array(n.immagini || 0).fill({}), ...o });
+
+  test('«corto» vuol dire al più 2 clip (veloci + piene) E al più 2 immagini: 24 clip e 0 foto, 1 clip e 8 foto, 3 clip, 3 foto sono lunghi', () => {
+    assert.equal(F.eCorto(finto({ clip: 1, piene: 1, immagini: 2 })), true);
+    assert.equal(F.eCorto(finto({ clip: 24 })), false, '24 clip e 0 foto');
+    assert.equal(F.eCorto(finto({ clip: 1, immagini: 8 })), false, '1 clip e 8 foto');
+    assert.equal(F.eCorto(finto({ clip: 3 })), false, '3 clip');
+    assert.equal(F.eCorto(finto({ clip: 1, immagini: 3 })), false, '3 foto');
+    assert.equal(F.eCorto(finto({ clip: 2, piene: 1 })), false, 'le clip piene contano fra le clip');
+    assert.equal(F.eCorto(Corto), true);
+    assert.equal(F.eCorto(Lungo), false);
+  });
+
+  test('la configurazione del lancio lungo è dentro quella della prova corta; ogni campo cambiato si vede, uno per uno', () => {
+    assert.deepEqual(F.differenzeDallaProva(confLungo, prova), [], 'il lancio lungo dello stesso piano ha la stessa configurazione della sua prova');
+    const con = (patch) => F.differenzeDallaProva({ ...confLungo, ...patch }, prova).join('\n');
+    assert.match(con({ immagine: 'pytorch/pytorch:2.7.1-cuda12.8-cudnn9-devel' }), /immagine del noleggio cambiato/);
+    assert.match(con({ porta: 8188 }), /porta del noleggio cambiato/);
+    assert.match(con({ runtype: 'jupyter' }), /runtype del noleggio cambiato/);
+    assert.match(con({ risoluzione: [1080, 1920] }), /risoluzione cambiata/);
+    assert.match(con({ fotogrammi_max: 81 }), /clip più lunghe/);
+    assert.equal(con({ fotogrammi_max: 33 }), '', 'clip più corte della prova vanno bene');
+    assert.match(con({ ingrandimento: { ...confLungo.ingrandimento, gruppo: 97 } }), /ingrandimento cambiato/);
+    assert.match(con({ modelli: [...confLungo.modelli, 'rife426.pth'] }), /file di modello mai aperti dalla prova corta: rife426\.pth/);
+    assert.match(con({ nodi: [...confLungo.nodi, 'WanFirstLastFrameToVideo'] }), /tipi di nodo ComfyUI mai fatti girare/);
+    assert.match(con({ impostazioni: [...confLungo.impostazioni, 'RIFE VFI{batch_size=8}'] }), /impostazioni di nodo mai fatte girare dalla prova corta \(1\): RIFE VFI\{batch_size=8\}/);
+    assert.match(con({ programmi: { ...confLungo.programmi, comfyui: 'abc' } }), /commit di comfyui cambiato/);
+    assert.match(con({ script: { ...confLungo.script, 'scheda/sonda.py': 'x' } }), /scheda\/sonda\.py è cambiato/);
+    // la configurazione stessa: il modello di SeedVR2 è fra i modelli, e cfg e passi del passaggio pieno fra le impostazioni
+    const L7b = { ...Lungo, ingrandimento: { ...Lungo.ingrandimento, modello: 'seedvr2_ema_7b_fp16.safetensors' } };
+    assert.ok(F.configurazione(L7b, { dir: gen }).modelli.includes('seedvr2_ema_7b_fp16.safetensors'));
+    const Lcfg = JSON.parse(JSON.stringify(Lungo)); Lcfg.clip_piene[0].grafo['14'].inputs.cfg = 6;
+    assert.ok(F.configurazione(Lcfg, { dir: gen }).impostazioni.some((x) => /cfg=6/.test(x)));
+    const Lsemi = JSON.parse(JSON.stringify(Lungo)); Lsemi.clip[0].grafo['14'].inputs.noise_seed = 1; Lsemi.clip[0].grafo['2'].inputs.text = 'altro';
+    assert.deepEqual(F.configurazione(Lsemi, { dir: gen }).impostazioni, confLungo.impostazioni, 'semi e testi non sono impostazioni');
+  });
+
+  test('la scheda: senza memoria o senza tipo la prova va rifatta; un altro tipo no; --min-vram almeno il 95% della prova', () => {
+    assert.match(F.memoriaDallaProva({ scheda: { gpu: 'RTX 5090' } }, 31), /non dice quanta memoria/);
+    assert.match(F.memoriaDallaProva({ scheda: { gpu_ram_mb: 32607 } }, 31), /non dice su che tipo di scheda/);
+    assert.match(F.memoriaDallaProva(prova, 31, { gpu_name: 'RTX 4090' }), /è girata su una RTX 5090, il lancio lungo andrebbe su una RTX 4090/);
+    assert.match(F.memoriaDallaProva(prova, 30, { gpu_name: 'RTX 5090' }), /usa almeno --min-vram 31/, '30 GB su 32,6 è sotto il 95%');
+    assert.equal(F.memoriaDallaProva(prova, 31, { gpu_name: 'RTX 5090' }), null);
+    assert.match(F.memoriaDallaProva({ scheda: { gpu: 'RTX PRO 6000', gpu_ram_mb: 97887 } }, 47, { gpu_name: 'RTX PRO 6000' }), /usa almeno --min-vram 93/, 'prova su 96 GB: il lungo chiede almeno 93');
+  });
+
+  test('valutaGiro: vale solo un giro finito bene che ha fatto ogni foto, clip, passaggio pieno e ingrandimento con SeedVR2', () => {
+    const v = (esito, uscitaLavoro = 0, L = Corto) => F.valutaGiro({ uscitaLavoro, esito, L });
+    assert.equal(v(ESITO_BUONO).provaCorta, true);
+    assert.equal(v(ESITO_BUONO, 1).provaCorta, true, 'uscita 1 (scena da rifare) è un giro finito');
+    assert.equal(v(ESITO_BUONO, 2).riuscito, false, 'uscita 2 non è un giro riuscito');
+    assert.equal(v({ ...ESITO_BUONO, stato: 'tempo_finito' }).riuscito, false, 'senza «concluso» il giro non è riuscito');
+    assert.match(v({ ...ESITO_BUONO, clip: { 'portico/v1': { secondi: 0 } } }).perche, /la clip portico\/v1/, 'una clip da 0 secondi non è fatta');
+    assert.match(v({ ...ESITO_BUONO, immagini: {} }).perche, /la foto di portico/, 'il lavoro ha una foto: va fatta');
+    assert.match(v(conScena({ piena: { errore: 'memoria finita' } })).perche, /il passaggio pieno di portico \(memoria finita\)/);
+    assert.match(v(conScena({ piena: undefined })).perche, /il passaggio pieno di portico/);
+    assert.match(v(conScena({ ingrandita: undefined })).perche, /SeedVR2 \(non fatto\)/);
+    assert.match(v(conScena({ ingrandita: undefined, ingrandita_errore: 'ffmpeg non riesce' })).perche, /ffmpeg non riesce/);
+    assert.equal(v(ESITO_BUONO, 0, Lungo).provaCorta, false, 'un lancio lungo non è una prova corta');
+    const daFoto = { ...Corto, immagini: [] };
+    assert.equal(v({ ...ESITO_BUONO, immagini: {} }, 0, daFoto).provaCorta, true, 'una scena da foto vera non ha foto da fare (S5)');
+  });
+
+  const reg = (righe) => ({ righe, illeggibili: [] });
+  const base = (o = {}) => ({ registro: reg([firmaRiga({ tetto_totale: 20 }), riga]), creditoAdesso: 49.4, tetto: 3, L: Lungo, attuale: confLungo, prova, minVramGb: 31, schedaScelta: { gpu_name: 'RTX 5090' }, ...o });
+
+  test('la prova vale con la sua riga «riuscita» e «prova_corta_ok», e con la configurazione che torna con la sua impronta', () => {
+    assert.deepEqual(F.freniDiSpesa(base()).motivi, []);
+    for (const [cosa, r] of [['prova_corta_ok falso', { ...riga, prova_corta_ok: false }], ['esito fallito', { ...riga, esito: 'fallito' }], ['altra impronta', { ...riga, impronta: 'x' }]]) {
+      assert.match(F.freniDiSpesa(base({ registro: reg([firmaRiga({ tetto_totale: 20 }), r]) })).motivi.join('\n'), /non ha la sua riga «riuscita»/, cosa);
+    }
+    const gonfiata = { ...prova, configurazione: { ...confCorto, modelli: [...confCorto.modelli, 'rife426.pth'] } }; // ritoccata a mano, impronta vecchia
+    assert.match(F.freniDiSpesa(base({ prova: gonfiata, attuale: { ...confLungo, modelli: [...confLungo.modelli, 'rife426.pth'] } })).motivi.join('\n'), /non ha la sua riga «riuscita»/);
+  });
+
+  test('la prova vale 48 ore', () => {
+    const t = msDaTimbro(prova.quando);
+    const registro3 = reg([firmaRiga({ tetto_totale: 20, scade: fra(72) }), riga]); // una firma che dura più della prova
+    assert.deepEqual(F.freniDiSpesa(base({ registro: registro3, adessoMs: t + 47 * 3600e3 })).motivi, []);
+    assert.match(F.freniDiSpesa(base({ registro: registro3, adessoMs: t + 49 * 3600e3 })).motivi.join('\n'), /vale 48 ore/);
+  });
+});
+
+describe('3b · la firma, il registro delle spese, il conto dal credito', () => {
   test('senza firma nel registro non si noleggia: uscita 5, zero PUT, nessuna riga «aperto»', async () => {
     const gen = copiaGeneratore(), corto = preparaCorto(gen);
     const r = await lancia(gen, VIA(corto, '1'));
@@ -244,9 +465,35 @@ describe('3b · il registro delle spese, il conto dal credito e il tetto firmato
     assert.equal(registro(gen).filter((x) => x.tipo === 'noleggio').length, 0);
   });
 
+  test('la firma vale per UN lavoro e fino a un\'ora: un altro lavoro, una firma scaduta o senza scadenza non partono', async () => {
+    const gen = copiaGeneratore();
+    const p = JSON.parse(readFileSync(join(gen, PIANO), 'utf8'));
+    p.id = 'sdg-reel-natale';
+    writeFileSync(join(gen, 'piani', 'sdg-reel-natale.json'), JSON.stringify(p));
+    const altro = prepara(gen, 'sdg-corta', ['--tetto', '1', '--prova-corta', 'vetrina'], 'piani/sdg-reel-natale.json');
+    assert.equal((await firma(gen)).codice, 0);
+    const r1 = await lancia(gen, VIA(altro, '1'));
+    assert.equal(r1.codice, 5, r1.uscita);
+    assert.equal(motivi(r1.uscita), 1, r1.uscita);
+    assert.match(r1.uscita, /vale per il lavoro «lancio-accesa», questo è «sdg-reel-natale»/);
+    appendFileSync(join(gen, 'registro-spese.jsonl'), JSON.stringify(firmaRiga({ lavoro: 'sdg-reel-natale', scade: fra(-0.1), quando: fra(-1) })) + '\n');
+    const r2 = await lancia(gen, VIA(altro, '1'));
+    assert.equal(r2.codice, 5, r2.uscita);
+    assert.match(r2.uscita, /è scaduta alle/);
+    appendFileSync(join(gen, 'registro-spese.jsonl'), JSON.stringify(firmaRiga({ lavoro: 'sdg-reel-natale', scade: undefined })) + '\n');
+    const r3 = await lancia(gen, VIA(altro, '1'));
+    assert.equal(r3.codice, 5, r3.uscita);
+    assert.match(r3.uscita, /non dice fino a quando vale/);
+    assert.equal(noleggi(), 0);
+    assert.equal((await firma(gen, { lavoro: 'lavori/sdg-corta' })).codice, 0, '--lavoro accetta anche la cartella');
+    assert.equal(registro(gen).at(-1).lavoro, 'sdg-reel-natale', 'la cartella della prova corta vale per il suo lavoro');
+    assert.equal((await lancia(gen, VIA(altro, '1'))).codice, 0);
+  });
+
   test('un noleggio scrive «aperto» e «chiuso»: ora di Piacenza, scheda, motivo, credito prima e dopo, costo DAL CREDITO; e dice il conto da solo', async () => {
     const gen = copiaGeneratore(), corto = preparaCorto(gen);
     assert.equal((await firma(gen)).codice, 0);
+    const laFirma = registro(gen).at(-1);
     const fmt = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
     const t0 = Date.now();
     const r = await lancia(gen, VIA(corto, '1', ['--motivo', 'prova del registro delle spese']));
@@ -258,6 +505,7 @@ describe('3b · il registro delle spese, il conto dal credito e il tetto firmato
     assert.equal(a.lancio, c.lancio);
     assert.equal(a.credito_prima, 50);
     assert.equal(a.motivo, 'prova del registro delle spese');
+    assert.equal(a.firma, laFirma.quando, 'la riga «aperto» dice quale firma l\'ha permesso');
     assert.ok(minuti.has(c.quando), `ora di Piacenza attesa (una fra ${[...minuti].join(', ')}), scritto ${c.quando}`);
     assert.notEqual(c.quando, new Date().toISOString().slice(0, 16).replace('T', ' '), 'non l\'ora UTC');
     assert.equal(c.scheda.gpu, 'RTX 5090');
@@ -271,55 +519,87 @@ describe('3b · il registro delle spese, il conto dal credito e il tetto firmato
     assert.match(r.uscita, /SPESA DELLA SESSIONE, DAL CREDITO: 0\.37 \$/, 'il conto si dice dopo ogni spesa, senza che lo si chieda');
   });
 
-  test('la spesa della sessione è la catena del credito, non la somma delle voci: nel freno del tetto e in --spese', async () => {
+  test('la spesa è la catena del credito, non la somma delle voci; spesa + tetto + 0,05 $ = firma passa, un centesimo in più no', async () => {
     const gen = copiaGeneratore(), corto = preparaCorto(gen);
-    // un noleggio di prima: la voce dice 0,25 $ (letta subito), ma vast.ai ha addebitato altri 5 centesimi dopo: il credito è a 50,00
-    writeFileSync(join(gen, 'registro-spese.jsonl'), [
-      { tipo: 'firma', quando: '2026-12-05 09:00', tetto_totale: 2, da: '2026-12-05 09:00', nota: 'Nicola alle 09:00: «2 dollari»' },
-      { tipo: 'noleggio', fase: 'chiuso', lancio: 'vecchio', inizio: '2026-12-05 09:10', quando: '2026-12-05 09:40', credito_prima: 50.3, credito_dopo: 50.05, costo: 0.25, esito: 'riuscito' },
-    ].map((x) => JSON.stringify(x)).join('\n') + '\n');
-    const r1 = await lancia(gen, VIA(corto, '1.75'));
-    assert.equal(r1.codice, 5, r1.uscita); // 0,30 dal credito + 1,75 = 2,05 > 2 (con la somma delle voci sarebbe 2,00 e passerebbe)
+    // un noleggio di prima: la voce dice 0,25 $ (letta subito), ma vast.ai ha addebitato altri 5 centesimi dopo: il credito è a 50,00.
+    // La firma B continua la sessione aperta dalla firma A, quindi quel noleggio conta.
+    scriviRegistro(gen, [
+      firmaRiga({ lavoro: 'altro', nuova_sessione: true }),
+      { tipo: 'noleggio', fase: 'chiuso', lancio: 'vecchio', inizio: '2026-12-05 09:10', quando: '2026-12-05 09:40', credito_prima: 50.3, credito_dopo: 50.05, costo: 0.25, esito: 'riuscito', corto: true },
+      firmaRiga({ quando: '2026-12-05 10:00', nota: 'Nicola alle 10:00: «stessi 2 dollari, per il lancio dei negozi»' }),
+    ]);
+    const r1 = await lancia(gen, VIA(corto, '1.66'));
+    assert.equal(r1.codice, 5, r1.uscita); // 0,30 dal credito + 1,66 + 0,05 = 2,01 > 2 (con la somma delle voci sarebbe 1,96 e passerebbe)
     assert.equal(noleggi(), 0);
+    assert.equal(motivi(r1.uscita), 1, r1.uscita);
     assert.match(r1.uscita, /speso finora 0\.30 \$ \(dal credito/);
-    assert.match(r1.uscita, /--tetto 1\.7 al massimo/);
-    const r2 = await lancia(gen, VIA(corto, '1.7'));
+    assert.match(r1.uscita, /--tetto 1\.65 al massimo/);
+    const r2 = await lancia(gen, VIA(corto, '1.65')); // 0,30 + 1,65 + 0,05 = 2,00: esattamente la firma
     assert.equal(r2.codice, 0, r2.uscita);
     assert.equal(noleggi(), 1);
     const s = await lancia(gen, ['--spese']);
     assert.equal(s.codice, 0, s.uscita);
-    // catena: 50,30 → 50,05 → 50,00 (prima del noleggio nuovo) → 49,63 = 0,67 $; voci: 0,25 + 0,37 = 0,62 $
+    // catena: 50,30 → 50,05 → 50,00 (prima del noleggio nuovo) → 49,63 = 0,67 $; voci: 0,25 + 0,37 = 0,62 $; restano 2 − 0,67 − 0,05
     assert.match(s.uscita, /SPESA DELLA SESSIONE, DAL CREDITO: 0\.67 \$/);
     assert.match(s.uscita, /Somma delle voci [^\n]*: 0\.62 \$/);
-    assert.match(s.uscita, /Restano 1\.33 \$ della firma da 2\.00 \$/);
+    assert.match(s.uscita, /Restano 1\.28 \$ della firma da 2\.00 \$ \(tolti 0\.05 \$/);
     // una firma che continua la sessione tiene contato lo speso; --nuova-sessione la fa ripartire da zero
-    assert.equal((await firma(gen, '2', 'Nicola alle 21:20: «stessa cifra»')).codice, 0);
+    assert.equal((await firma(gen, { dollari: '2', nota: 'Nicola alle 21:20: «stessa cifra»' })).codice, 0);
     assert.match((await lancia(gen, ['--spese'])).uscita, /DAL CREDITO: 0\.67 \$/);
-    assert.equal((await lancia(gen, ['--firma', '2', '--nota', 'Nicola alle 21:30: «nuovo lavoro, 2 dollari»', '--nuova-sessione'])).codice, 0);
+    assert.equal((await firma(gen, { dollari: '2', nota: 'Nicola alle 21:30: «nuovo lavoro, 2 dollari»', extra: ['--nuova-sessione'] })).codice, 0);
     const nuova = await lancia(gen, ['--spese']);
     assert.equal(nuova.codice, 2, nuova.uscita);
     assert.match(nuova.uscita, /⚪ Nessuna lettura del credito dopo la firma/);
   });
 
-  test('dopo un tentativo fallito, o un programma ucciso prima della chiusura, non si riparte da soli: serve una firma nuova', async () => {
+  test('una ricarica durante il noleggio: costo non misurato (mai negativo), --spese ⚪, lanci fermi fino a una firma con --nuova-sessione', async () => {
+    const gen = copiaGeneratore(), corto = preparaCorto(gen), lungo = preparaLungo(gen);
+    assert.equal((await firma(gen, { dollari: '3.5' })).codice, 0);
+    S = nuovo({ costo: 1.0, ricaricaAlPut: 10 }); // il noleggio costa 1 $ veri, ma Nicola ricarica 10 $ mentre la scheda lavora
+    const r1 = await lancia(gen, VIA(corto, '1'));
+    assert.equal(r1.codice, 0, r1.uscita);
+    const ch = registro(gen).filter((x) => x.fase === 'chiuso').at(-1);
+    assert.deepEqual([ch.credito_prima, ch.credito_dopo, ch.costo, ch.credito_salito], [50, 59, null, true]);
+    assert.match(r1.uscita, /Il credito è SALITO durante il noleggio/);
+    riparti({ costo: 1.0 });
+    // senza il freno: speso 0 (la salita non conta) + 3 + 0,05 ≤ 3,5 e partirebbe; il vero è 1 + 3 = 4 $ oltre la firma
+    const r2 = await lancia(gen, VIA(lungo, '3', ['--min-vram', '31']));
+    assert.equal(r2.codice, 5, r2.uscita);
+    assert.equal(noleggi(), 0);
+    assert.equal(motivi(r2.uscita), 1, r2.uscita);
+    assert.match(r2.uscita, /il credito è salito nella sessione \(\+9\.00 \$/);
+    const s = await lancia(gen, ['--spese']);
+    assert.equal(s.codice, 2, s.uscita);
+    assert.match(s.uscita, /NON MISURABILE DAL CREDITO/);
+    assert.doesNotMatch(s.uscita, /Restano/);
+    assert.equal((await firma(gen, { dollari: '3.5', nota: 'Nicola alle 22:00: «riparti da qui, 3,5 $»', extra: ['--nuova-sessione'] })).codice, 0);
+    const r3 = await lancia(gen, VIA(lungo, '3', ['--min-vram', '31']));
+    assert.equal(r3.codice, 0, r3.uscita);
+    assert.equal(noleggi(), 1);
+  });
+
+  test('dopo un tentativo fallito, o un programma ucciso prima della chiusura (anche il primo dopo la firma), serve una firma nuova', async () => {
     const gen = copiaGeneratore(), corto = preparaCorto(gen);
     assert.equal((await firma(gen)).codice, 0);
     S.uscita = 3; S.statoEsito = 'comfy_bloccata'; S.esitoJson = ESITO_BLOCCATO;
     assert.equal((await lancia(gen, VIA(corto, '1'))).codice, 3);
+    assert.equal(registro(gen).filter((x) => x.fase === 'chiuso').at(-1).esito, 'fallito', 'un noleggio caduto si scrive «fallito»');
     riparti();
     const r1 = await lancia(gen, VIA(corto, '1'));
     assert.equal(r1.codice, 5, r1.uscita);
     assert.equal(noleggi(), 0, 'dopo un fallimento il programma non riparte da solo');
     assert.match(r1.uscita, /è fallito: uscita 3, stato comfy_bloccata/);
     assert.match(r1.uscita, /serve una firma nuova di Nicola/);
-    assert.equal((await firma(gen, '20', 'Nicola alle 21:10: «riprova»')).codice, 0);
+    assert.equal((await firma(gen, { nota: 'Nicola alle 21:10: «riprova»' })).codice, 0);
     assert.equal((await lancia(gen, VIA(corto, '1'))).codice, 0, 'con la firma nuova riparte');
-    // un programma ucciso (SIGKILL) a lavoro avviato lascia la riga «aperto» senza «chiuso»
+    // una firma nuova, e il PRIMO noleggio dopo di lei ucciso (SIGKILL) a lavoro avviato: resta la riga «aperto» senza «chiuso»
+    assert.equal((await firma(gen, { nota: 'Nicola alle 21:40: «ancora una»' })).codice, 0);
     riparti({ fineMai: true });
     const l = lancia(gen, VIA(corto, '1'), { aspetta: true });
     for (let k = 0; k < 500 && !/Lavoro lanciato/.test(l.ora()); k++) await new Promise((ok) => setTimeout(ok, 10));
     assert.match(l.ora(), /Lavoro lanciato/);
     l.f.kill('SIGKILL'); await l.finito;
+    assert.equal(registro(gen).at(-1).fase, 'aperto', 'il noleggio ucciso è il primo dopo la firma');
     riparti(); // la macchina 999 è rimasta accesa: il lancio dopo la distrugge per prima, POI il freno lo ferma
     const r2 = await lancia(gen, VIA(corto, '1'));
     assert.equal(r2.codice, 5, r2.uscita);
@@ -328,23 +608,71 @@ describe('3b · il registro delle spese, il conto dal credito e il tetto firmato
     assert.ok(S.chiamate.includes('DELETE /api/v0/instances/999/'), 'la pulizia delle macchine orfane viene prima del freno');
   });
 
-  test('firma e spese: importo strano o nota vuota non si scrivono; registro assente è ⚪ e non verde; una riga illeggibile ferma il lancio', async () => {
-    const gen = copiaGeneratore(), corto = preparaCorto(gen);
-    assert.equal((await firma(gen, '1e3')).codice, 2);
-    assert.equal((await lancia(gen, ['--firma', '3'])).codice, 2, 'la firma senza la frase di Nicola non vale');
+  test('firma e spese: importo, nota, lavoro o scadenza sbagliati non si scrivono; registro assente è ⚪; righe illeggibili fermano il lancio', async () => {
+    const gen = copiaGeneratore();
+    assert.equal((await firma(gen, { dollari: '1e3' })).codice, 2);
+    assert.equal((await lancia(gen, ['--firma', '3', '--lavoro', 'lancio-accesa', '--scade', DOMANI])).codice, 2, 'la firma senza la frase di Nicola non vale');
+    assert.equal((await lancia(gen, ['--firma', '3', '--scade', DOMANI, '--nota', 'Nicola alle 9: «sì»'])).codice, 2, 'la firma senza lavoro non vale');
+    assert.equal((await lancia(gen, ['--firma', '3', '--lavoro', 'lancio-accesa', '--nota', 'Nicola alle 9: «sì»'])).codice, 2, 'la firma senza scadenza non vale');
+    for (const scade of [fra(-1), fra(24 * 8), '2026-12-06', 'domani']) assert.equal((await firma(gen, { scade })).codice, 2, `--scade ${scade}`);
     assert.equal(existsSync(join(gen, 'registro-spese.jsonl')), false);
     const s = await lancia(gen, ['--spese']);
     assert.equal(s.codice, 2, s.uscita);
     assert.match(s.uscita, /⚪/);
-    assert.equal((await firma(gen)).codice, 0);
-    appendFileSync(join(gen, 'registro-spese.jsonl'), '{"tipo":"noleggio", rotta\n');
-    const r = await lancia(gen, VIA(corto, '1'));
-    assert.equal(r.codice, 5, r.uscita);
-    assert.match(r.uscita, /righe che non si leggono/);
-    assert.equal(noleggi(), 0);
+    for (const rotta of ['{"tipo":"noleggio", rotta', '{"quando":"2026-12-05 09:30","fase":"chiuso","credito_prima":50.3}', '{"tipo":"noleggio","fase":"chiuso","lancio":"x","quando":"2026-12-05 09:30","credito_prima":"50,30","credito_dopo":"49,10","costo":"1,20","esito":"riuscito"}']) {
+      const g = copiaGeneratore(), c = preparaCorto(g);
+      assert.equal((await firma(g)).codice, 0);
+      appendFileSync(join(g, 'registro-spese.jsonl'), `${rotta}\n`);
+      const r = await lancia(g, VIA(c, '1'));
+      assert.equal(r.codice, 5, `${rotta}\n${r.uscita}`);
+      assert.match(r.uscita, /righe che non si leggono/);
+      assert.equal(noleggi(), 0);
+      assert.equal((await lancia(g, ['--spese'])).codice, 2, 'il conto con una riga illeggibile non è misurato');
+    }
   });
 
-  test('il registro vero: le righe ricostruite dai log del 5/12 danno 2,80 $ dal credito e 2,61 $ di voci (e non si riscrivono)', async () => {
+  test('leggiRegistro: soldi scritti come testo, righe senza tipo o di tipo sconosciuto sono illeggibili, mai saltate in silenzio', () => {
+    const d = mkdtempSync(join(tmpdir(), 'freni-reg-')); RADICI.push(d);
+    const f = join(d, 'r.jsonl');
+    writeFileSync(f, [firmaRiga(), { tipo: 'lettura', quando: 'x', credito: '19,85' }, { quando: 'x', credito: 19 }, { tipo: 'spesa', quando: 'x' }, { tipo: 'firma', quando: 'x' },
+      { tipo: 'noleggio', fase: 'chiuso', credito_prima: 50.3, credito_dopo: '49,10', costo: '1,20' }, { tipo: 'noleggio', fase: 'chiuso', credito_prima: 20, credito_dopo: null, costo: null }].map((x) => JSON.stringify(x)).join('\n') + '\n');
+    const r = F.leggiRegistro(f);
+    assert.deepEqual(r.illeggibili, [2, 3, 4, 5, 6], 'anche «49,10» nel credito dopo, con il credito prima giusto, è una riga illeggibile');
+    assert.equal(r.righe.length, 2, 'una firma e un noleggio con il credito dopo non letto sono righe buone');
+  });
+
+  test('l\'uso della firma, una regola per volta: una prova corta e un lancio lungo, poi basta; il primo noleggio dopo la firma conta', () => {
+    const c = (righe, corto = false) => F.controllaFirma(F.contaSpese(righe), { lavoro: 'lancio-accesa', corto }).join('\n');
+    const f = firmaRiga();
+    const ap = (lancio, corto) => ({ tipo: 'noleggio', fase: 'aperto', lancio, quando: '2026-12-05 10:00', lavoro: 'lancio-accesa', corto, credito_prima: 50 });
+    const ch = (lancio, corto, esito = 'riuscito') => ({ tipo: 'noleggio', fase: 'chiuso', lancio, quando: '2026-12-05 10:30', lavoro: 'lancio-accesa', corto, credito_prima: 50, credito_dopo: 49.5, costo: 0.5, esito });
+    assert.equal(c([f]), '');
+    assert.equal(c([f, ap('a', true), ch('a', true)]), '', 'dopo la prova corta riuscita il lancio lungo può partire');
+    assert.match(c([f, ap('a', true), ch('a', true)], true), /vale per UNA prova corta/);
+    assert.match(c([f, ap('b', false), ch('b', false)]), /già stata usata dal lancio lungo/);
+    assert.match(c([f, ap('b', false)]), /già stata usata dal lancio lungo/, 'anche mentre il lancio lungo gira');
+    assert.match(c([f, ap('a', true)]), /non ha la riga di chiusura/, 'il primo noleggio dopo la firma, ucciso, conta');
+    assert.match(c([f, ap('a', true), ch('a', true, 'fallito')]), /è fallito/);
+    assert.equal(c([f, ap('a', true), ch('a', true, 'fallito'), firmaRiga({ quando: '2026-12-05 11:00' })]), '', 'una firma nuova dopo il fallito');
+    const noCorto = { tipo: 'noleggio', fase: 'chiuso', lancio: 'z', quando: '2026-12-05 10:30', credito_prima: 50, credito_dopo: 49, costo: 1, esito: 'riuscito' };
+    assert.match(c([f, noCorto]), /già stata usata dal lancio lungo/, 'un noleggio che non dice «corto» conta come lungo');
+  });
+
+  test('il conto: la catena del credito, una ricarica la rende non misurabile, il margine per gli addebiti tardivi', () => {
+    const f = firmaRiga({ tetto_totale: 4 });
+    const n = (prima, dopo) => ({ tipo: 'noleggio', fase: 'chiuso', lancio: `l${prima}`, quando: '2026-12-05 10:30', credito_prima: prima, credito_dopo: dopo, costo: dopo === null ? null : prima - dopo, esito: 'riuscito', corto: true });
+    const k = F.contaSpese([f, n(22.6528, 22.559), n(22.559, 22.44)], { creditoAdesso: 22.40 });
+    assert.ok(Math.abs(k.sessione.speso - 0.2528) < 1e-9, `catena ${k.sessione.speso}`);
+    assert.ok(Math.abs(k.resta - (4 - 0.2528 - 0.05)) < 1e-9);
+    const ric = F.contaSpese([f, n(50, 59)], { creditoAdesso: 59 });
+    assert.equal(ric.ricarica, true);
+    assert.equal(ric.sessione.speso, 0, 'una salita non è una spesa negativa');
+    const fr = F.freniDiSpesa({ registro: { righe: [f, n(50, 59)], illeggibili: [] }, creditoAdesso: 59, tetto: 1, L: { clip: [{}], immagini: [] }, minVramGb: 31 });
+    assert.match(fr.motivi.join('\n'), /il credito è salito nella sessione/);
+    assert.equal(F.MARGINE_TARDIVO, 0.05);
+  });
+
+  test('il registro vero: le righe ricostruite dai log del 5/12 danno 2,80 $ dal credito e 2,61 $ di voci, e la loro firma non vale per lanciare', async () => {
     const vero = readFileSync(join(GEN, 'registro-spese.jsonl'), 'utf8').trim().split('\n').map((x) => JSON.parse(x)).filter((x) => x.ricostruita);
     const nol = vero.filter((x) => x.tipo === 'noleggio');
     assert.equal(nol.length, 8, 'la prova da 0,20 $ e i sette tentativi');
@@ -355,11 +683,17 @@ describe('3b · il registro delle spese, il conto dal credito e il tetto firmato
     assert.ok(Math.abs(giu - 2.8049) < 0.0005, `dal credito ${giu}`);
     assert.ok(Math.abs(nol.reduce((t, x) => t + x.costo, 0) - 2.614) < 0.0005);
     assert.deepEqual(nol.map((x) => x.esito), ['riuscito', 'fallito', 'fallito', 'fallito', 'fallito', 'fallito', 'fallito', 'riuscito']);
-    const gen = copiaGeneratore();
-    writeFileSync(join(gen, 'registro-spese.jsonl'), vero.map((x) => JSON.stringify(x)).join('\n') + '\n'); // solo la storia: le righe nuove di domani non cambiano questa prova
+    const gen = copiaGeneratore(), corto = preparaCorto(gen);
+    scriviRegistro(gen, vero); // solo la storia: le righe nuove di domani non cambiano questa prova
     const s = await lancia(gen, ['--spese']);
     assert.equal(s.codice, 0, s.uscita);
     assert.match(s.uscita, /SPESA DELLA SESSIONE, DAL CREDITO: 2\.80 \$/);
     assert.match(s.uscita, /Somma delle voci [^\n]*: 2\.61 \$/);
+    assert.match(s.uscita, /Restano 1\.14 \$ della firma da 4\.00 \$/, '4 − 2,8049 − 0,05 di margine');
+    S = nuovo({ credito: 19.8479 });
+    const r = await lancia(gen, [corto, '--tetto', '1', '--credito-minimo', '18', '--via']);
+    assert.equal(r.codice, 5, r.uscita);
+    assert.equal(noleggi(), 0);
+    assert.match(r.uscita, /non dice per quale lavoro vale/, 'la firma da 4 $ del 5/12 non è un portafoglio aperto per un lavoro nuovo');
   });
 });

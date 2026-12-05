@@ -4,28 +4,34 @@
 // PERCHÉ ESISTE. Il 5/12/2026 il generatore era provato solo su un ComfyUI finto (73 + 44 prove verdi). Sulla scheda vera i primi
 // sei tentativi del lancio lungo si sono fermati ognuno su un guasto nuovo, che il finto non poteva vedere: la porta dell'host, il
 // registro perso, il compilatore C, la memoria della RTX 5090, il ModelPatcher di torch 2.7, il file rife426.pth. Ogni tentativo era
-// un lancio da 24 clip: circa 1,48 $ prima del settimo, quello riuscito (1,32 $). Una prova corta, una foto e una clip, li avrebbe
-// visti tutti e sei per pochi centesimi l'uno (lezione L-2026-1205-10).
-// Poi i conti non tornavano: la somma delle voci scritte a mano faceva 2,72 $, il credito diceva 2,80 $. Le voci erano lette dieci
-// secondi dopo la distruzione, e vast.ai addebita a scatti: gli ultimi centesimi arrivano dopo, fra un noleggio e l'altro
-// (lezione L-2026-1205-07). Ricontato sul registro ricostruito: 2,61 $ di voci lette subito, 2,80 $ dal credito.
+// un lancio da 24 clip: circa 1,48 $ prima del settimo, quello riuscito (1,32 $). Una prova corta avrebbe visto tutti e sei i
+// guasti, ognuno al costo della sua parte di scheda (lezione L-2026-1205-10).
+// Poi i conti: la spesa vera, dal credito, è 2,80 $ (22,6528 → 19,8479); la somma delle voci lette subito dopo ogni noleggio fa
+// 2,61 $. I 0,19 $ di differenza sono 0,18 $ addebitati da vast.ai fra un noleggio e l'altro, dopo la lettura di chiusura, più
+// un centesimo di arrotondamenti delle voci (lezione L-2026-1205-07). Per questo la spesa si conta dalla catena del credito.
 //
 // COSA CONTROLLA.
-//  3a · Un lancio lungo (più di 2 clip o più di 2 immagini) parte solo se `prova-corta-ok.json` dice che una prova corta è riuscita
-//       sulla STESSA configurazione: stessa immagine docker, porta e modo del noleggio; stessi commit di ComfyUI e dei nodi; stessi
-//       script della scheda; ogni file di modello e ogni tipo di nodo del lancio lungo già aperti dalla prova; clip non più lunghe
-//       e scheda con almeno il 95% della memoria video di quella della prova. E la prova deve avere la sua riga nel registro.
+//  3a · Un lancio lungo (più di 2 clip o più di 2 immagini) parte solo se `prova-corta-ok.json` dice che una prova corta è riuscita,
+//       da meno di 48 ore, sulla STESSA configurazione: immagine docker, porta e modo del noleggio; commit di ComfyUI e dei nodi;
+//       script della scheda; risoluzione; ingrandimento (SeedVR2: modello e gruppo); ogni file di modello, ogni tipo di nodo e ogni
+//       impostazione di nodo (passi, cfg, batch…) del lancio lungo già fatti girare dalla prova; clip non più lunghe; e una scheda
+//       dello stesso tipo con almeno il 95% della sua memoria video. La prova vale solo se ha fatto TUTTI i suoi pezzi: foto, clip,
+//       passaggio pieno e ingrandimento con SeedVR2 (non il ripiego su ffmpeg). E deve avere la sua riga nel registro.
 //  3b · Ogni noleggio scrive due righe nel registro append-only `registro-spese.jsonl` (aperto, chiuso): ora di Piacenza, scheda,
 //       motivo, credito letto prima e dopo, costo dal credito. La spesa della sessione si conta dalla CATENA delle letture del credito
-//       (ogni discesa fra una lettura e la successiva), mai sommando le voci. Prima di ogni lancio: spesa della sessione + tetto di
-//       questo lancio ≤ tetto firmato. Dopo un tentativo fallito o interrotto serve una firma nuova (`--firma`).
+//       (ogni discesa fra una lettura e la successiva), mai sommando le voci. Prima di ogni lancio:
+//       - c'è una firma di Nicola, per QUESTO lavoro (`lavoro`, dove «<id>-corta» è lo stesso lavoro), non scaduta (`scade`);
+//       - la firma vale per UN tentativo: una prova corta e poi un lancio lungo. Dopo il lancio lungo, riuscito o no, è consumata;
+//       - dopo un tentativo fallito o interrotto serve una firma nuova;
+//       - spesa della sessione + tetto di questo lancio + 0,05 $ di addebiti tardivi ≤ tetto firmato;
+//       - se il credito è salito nella sessione (una ricarica) la spesa non si misura più: serve una firma con --nuova-sessione.
 //
 // Le funzioni sono pure, salvo quelle che dicono nel nome che leggono o scrivono un file (leggi…, aggiungiRiga, scriviProva, configurazione
 // che legge gli script). Niente rete, niente chiavi.
 import { readFileSync, existsSync, appendFileSync, writeFileSync, renameSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname, basename } from 'node:path';
-import { timbroOra, giornoPiacenza } from '../../../cervello/ora-piacenza.mjs';
+import { timbroOra, giornoPiacenza, msDaTimbro, oreDaTimbro } from '../../../cervello/ora-piacenza.mjs';
 
 /** Come si noleggia la scheda: se cambia, la prova corta va rifatta. lancia.mjs li prende da qui. */
 export const NOLEGGIO = Object.freeze({
@@ -37,15 +43,26 @@ export const MAX_CLIP_CORTO = 2;
 export const MAX_IMMAGINI_CORTO = 2;
 /** Il lancio lungo deve chiedere almeno questa quota della memoria video della scheda della prova (una 6000 Ada da 49 GB → --min-vram 47). */
 export const QUOTA_MEMORIA = 0.95;
+/** La prova corta vale 48 ore: su avvia.sh è bloccato solo torch, gli altri pacchetti pip e apt si risolvono il giorno del noleggio. */
+export const ORE_PROVA = 48;
+/** vast.ai addebita a scatti: fra un noleggio e l'altro del 5/12 sono arrivati da 0,012 a 0,05 $ dopo la lettura di chiusura. */
+export const MARGINE_TARDIVO = 0.05;
+/** Una firma scade al più 7 giorni dopo essere scritta: una firma «per sempre» è un portafoglio aperto. */
+export const GIORNI_FIRMA_MAX = 7;
 /** Gli script che finiscono sulla scheda: lancio.sh, ponte.py e sonda.py li carica lancia.mjs; avvia.sh, esegui.py e giudice.py stanno nel pacco. */
 export const SCRIPT_SCHEDA = ['scheda/avvia.sh', 'scheda/lancio.sh', 'scheda/esegui.py', 'scheda/ponte.py', 'scheda/sonda.py', 'giudice/giudice.py'];
 /** Il credito nei registri ha due decimali: una salita sotto il centesimo è un arrotondamento, non una ricarica. */
-const RUMORE_CREDITO = 0.01;
+export const RUMORE_CREDITO = 0.01;
 const RE_MODELLO = /\.(safetensors|pth|pt|ckpt|bin|gguf|onnx)$/i;
+/** Gli input di un nodo che cambiano da scena a scena (testo, semi, nomi dei file) e non dicono niente di come gira la scheda.
+ * `length` (i fotogrammi) ha la sua regola: più corte della prova vanno bene, più lunghe no. */
+const INPUT_DI_CONTENUTO = new Set(['text', 'seed', 'noise_seed', 'filename_prefix', 'image', 'length']);
+const TIMBRO = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/;
 
 export const sha = (x) => createHash('sha256').update(x).digest('hex');
 const finito = (x) => typeof x === 'number' && Number.isFinite(x);
 const dl = (x) => `${Number(x).toFixed(2)} $`;
+const centesimiGiu = (x) => Math.max(0, Math.floor(x * 100 + 1e-6) / 100);
 
 /** Quante clip (veloci + piene) e quante immagini fa un lavoro. */
 export function quantiPezzi(L) {
@@ -56,22 +73,32 @@ export function eCorto(L) {
   const p = quantiPezzi(L);
   return p.clip <= MAX_CLIP_CORTO && p.immagini <= MAX_IMMAGINI_CORTO;
 }
+/** Il lavoro a cui vale una firma: la prova corta «<id>-corta» è lo stesso lavoro del suo lancio lungo «<id>». */
+export const lavoroDi = (L) => String(L?.prova_corta_di || L?.id || '').replace(/-corta$/, '');
+
+/** L'impostazione di un nodo: il tipo e i suoi input tecnici (passi, cfg, batch, modelli…), senza collegamenti e senza contenuto. */
+function impostazione(n) {
+  const v = Object.entries(n.inputs || {}).filter(([k, x]) => !INPUT_DI_CONTENUTO.has(k) && !Array.isArray(x) && (x === null || typeof x !== 'object'))
+    .sort(([a], [b]) => a.localeCompare(b)).map(([k, x]) => `${k}=${JSON.stringify(x)}`);
+  return `${n.class_type}{${v.join(',')}}`;
+}
 
 /**
  * Tutto quello che cambia fra un tentativo e l'altro e che solo la scheda vera può dire se funziona.
  * I sei guasti del 5/12 cadono qui dentro: porta e immagine (noleggio), compilatore C e ModelPatcher (avvia.sh, lancio.sh),
- * memoria (fotogrammi e risoluzione, più la scheda: vedi differenzeDallaProva), rife426.pth (file di modello nei grafi).
+ * memoria (fotogrammi, risoluzione, impostazioni dei nodi, più la scheda: vedi memoriaDallaProva), rife426.pth (file di modello).
  * @param {object} L  lavoro.json
  * @param {{dir:string, noleggio?:object}} o  dir = la cartella del generatore, da cui si leggono gli script che vanno sulla scheda
  */
 export function configurazione(L, { dir, noleggio = NOLEGGIO }) {
-  const nodi = new Set();
+  const nodi = new Set(), impostazioni = new Set();
   const modelli = new Set((L?.modelli?.fissi || []).map((m) => m.file));
+  if (L?.ingrandimento?.modello) modelli.add(L.ingrandimento.modello);
   let fotogrammi = 0;
   for (const g of [...(L?.immagini || []), ...(L?.clip || []), ...(L?.clip_piene || [])]) {
     for (const n of Object.values(g?.grafo || {})) {
       if (!n || typeof n !== 'object') continue;
-      if (n.class_type) nodi.add(n.class_type);
+      if (n.class_type) { nodi.add(n.class_type); impostazioni.add(impostazione(n)); }
       for (const v of Object.values(n.inputs || {})) if (typeof v === 'string' && RE_MODELLO.test(v)) modelli.add(v);
       if (n.class_type === 'WanImageToVideo' || n.class_type === 'WanFirstLastFrameToVideo') fotogrammi = Math.max(fotogrammi, Number(n.inputs?.length) || 0);
     }
@@ -81,12 +108,13 @@ export function configurazione(L, { dir, noleggio = NOLEGGIO }) {
   const programmi = Object.fromEntries(Object.entries(L?.programmi || {}).map(([k, v]) => [k, v?.commit ?? null]).sort(([a], [b]) => a.localeCompare(b)));
   return {
     immagine: noleggio.immagine, porta: noleggio.porta, runtype: noleggio.runtype, programmi, script,
-    risoluzione: L?.risoluzione_generazione ?? null, fotogrammi_max: fotogrammi, modelli: [...modelli].sort(), nodi: [...nodi].sort(),
+    risoluzione: L?.risoluzione_generazione ?? null, fotogrammi_max: fotogrammi, ingrandimento: L?.ingrandimento ?? null,
+    modelli: [...modelli].sort(), nodi: [...nodi].sort(), impostazioni: [...impostazioni].sort(),
   };
 }
 export const improntaDi = (conf) => sha(JSON.stringify(conf)).slice(0, 16);
 
-/** Cosa separa la configurazione di adesso da quella della prova corta. Elenco vuoto = la prova vale (la memoria la guarda memoriaDallaProva). */
+/** Cosa separa la configurazione di adesso da quella della prova corta. Elenco vuoto = la prova vale (la scheda la guarda memoriaDallaProva). */
 export function differenzeDallaProva(attuale, prova) {
   const c = prova?.configurazione || {};
   const d = [];
@@ -101,41 +129,89 @@ export function differenzeDallaProva(attuale, prova) {
   }
   if (JSON.stringify(attuale.risoluzione) !== JSON.stringify(c.risoluzione)) d.push(`risoluzione cambiata (prova corta: ${JSON.stringify(c.risoluzione)}, adesso: ${JSON.stringify(attuale.risoluzione)})`);
   if (!(attuale.fotogrammi_max <= (Number(c.fotogrammi_max) || 0))) d.push(`clip più lunghe di quella della prova (${attuale.fotogrammi_max} fotogrammi contro ${c.fotogrammi_max ?? 0}): servono più memoria e più tempo`);
+  if (JSON.stringify(attuale.ingrandimento ?? null) !== JSON.stringify(c.ingrandimento ?? null)) d.push(`ingrandimento cambiato (prova corta: ${JSON.stringify(c.ingrandimento ?? null)}, adesso: ${JSON.stringify(attuale.ingrandimento ?? null)})`);
   const maiAperti = (attuale.modelli || []).filter((m) => !(c.modelli || []).includes(m));
   if (maiAperti.length) d.push(`file di modello mai aperti dalla prova corta: ${maiAperti.join(', ')}`);
   const nodiNuovi = (attuale.nodi || []).filter((m) => !(c.nodi || []).includes(m));
   if (nodiNuovi.length) d.push(`tipi di nodo ComfyUI mai fatti girare dalla prova corta: ${nodiNuovi.join(', ')}`);
+  const impNuove = (attuale.impostazioni || []).filter((m) => !(c.impostazioni || []).includes(m));
+  if (impNuove.length) d.push(`impostazioni di nodo mai fatte girare dalla prova corta (${impNuove.length}): ${impNuove.slice(0, 3).map((x) => x.slice(0, 140)).join(' · ')}`);
   return d;
 }
 /**
- * La memoria: il lancio lungo noleggia una scheda qualsiasi da almeno --min-vram GB, e la prova vale solo per schede grandi quasi
- * come la sua (il quarto tentativo è caduto su una RTX 5090 da 32 GB dove la 6000 Ada da 49 GB reggeva). null = va bene.
+ * La scheda: il lancio lungo deve girare su una scheda dello STESSO tipo della prova (il quarto guasto del 5/12 dipendeva dal tipo:
+ * una RTX 5090 da 32 GB dove la 6000 Ada da 49 GB reggeva) e chiedere almeno il 95% della sua memoria video. null = va bene.
+ * @param {object} prova  prova-corta-ok.json
+ * @param {number} minVramGb  il --min-vram del lancio lungo
+ * @param {{gpu_name?:string}} [schedaScelta]  l'offerta scelta per il lancio lungo
  */
-export function memoriaDallaProva(prova, minVramGb) {
+export function memoriaDallaProva(prova, minVramGb, schedaScelta = null) {
   const memProva = Number(prova?.scheda?.gpu_ram_mb);
   if (!(memProva > 0)) return 'la prova corta non dice quanta memoria video aveva la scheda: va rifatta';
+  if (!prova?.scheda?.gpu) return 'la prova corta non dice su che tipo di scheda è girata: va rifatta';
+  if (schedaScelta && schedaScelta.gpu_name !== prova.scheda.gpu) return `la prova corta è girata su una ${prova.scheda.gpu}, il lancio lungo andrebbe su una ${schedaScelta.gpu_name ?? 'scheda senza nome'}: un altro tipo di scheda può cadere dove la prova reggeva. Aspetta una ${prova.scheda.gpu} libera, oppure rifai la prova corta su quel tipo`;
   if (!(minVramGb * 1000 >= QUOTA_MEMORIA * memProva)) return `--min-vram ${minVramGb} può dare una scheda con meno memoria di quella della prova corta (${(memProva / 1000).toFixed(1)} GB): usa almeno --min-vram ${Math.ceil((QUOTA_MEMORIA * memProva) / 1000)}, oppure rifai la prova corta con --min-vram ${minVramGb}`;
   return null;
 }
 
-/** Il giro sulla scheda è riuscito? E, se il lavoro è corto, vale come prova corta (una foto e una clip fatte davvero)? */
+/**
+ * Il giro sulla scheda è riuscito? E, se il lavoro è corto, vale come prova corta? Vale solo se ha fatto TUTTI i suoi pezzi:
+ * ogni foto, ogni clip, ogni passaggio pieno e l'ingrandimento di ogni scena con SeedVR2. Un pezzo saltato è un passo del lancio
+ * lungo che la scheda vera non ha mai fatto (collaudo del 5/12, S3). Una scena da foto vera non ha foto da fare: va bene (S5).
+ */
 export function valutaGiro({ uscitaLavoro, esito, L }) {
   const e = esito || {};
   const riuscito = (uscitaLavoro === 0 || uscitaLavoro === 1) && e.stato === 'concluso';
-  const fatti = (m) => Object.values(m || {}).filter((x) => x && typeof x === 'object' && !x.errore && Number(x.secondi) > 0).length;
-  const immagini = fatti(e.immagini), clip = fatti(e.clip);
+  const fatto = (x) => !!x && typeof x === 'object' && !x.errore && Number(x.secondi) > 0;
+  const mancano = [];
+  for (const im of L?.immagini || []) if (!fatto(e.immagini?.[im.scena])) mancano.push(`la foto di ${im.scena}`);
+  for (const c of L?.clip || []) if (!fatto(e.clip?.[`${c.scena}/v${c.variante}`])) mancano.push(`la clip ${c.scena}/v${c.variante}`);
+  for (const scena of new Set((L?.clip_piene || []).map((c) => c.scena))) {
+    const p = e.scene?.[scena]?.piena;
+    if (!(p && typeof p === 'object' && !p.errore && p.file)) mancano.push(`il passaggio pieno di ${scena}${p?.errore ? ` (${String(p.errore).slice(0, 80)})` : ''}`);
+  }
+  for (const scena of Object.keys(L?.giudizio?.scene || {})) {
+    const s = e.scene?.[scena] || {};
+    if (s.ingrandita !== 'seedvr2') mancano.push(`l'ingrandimento di ${scena} con SeedVR2 (${s.ingrandita ? `fatto con ${s.ingrandita}` : s.ingrandita_errore ? String(s.ingrandita_errore).slice(0, 80) : 'non fatto'})`);
+  }
+  const immagini = Object.values(e.immagini || {}).filter(fatto).length, clip = Object.values(e.clip || {}).filter(fatto).length;
   let provaCorta = false, perche = null;
   if (!eCorto(L)) perche = 'non è un lavoro corto';
   else if (!riuscito) perche = `il lavoro sulla scheda non è finito bene (uscita ${uscitaLavoro ?? 'nessuna'}, stato ${e.stato ?? 'sconosciuto'})`;
-  else if (!(L?.immagini?.length >= 1)) perche = 'il lavoro non genera nessuna foto: i modelli delle foto non si aprono (scegli una scena senza «immagine»)';
   else if (!(L?.clip?.length >= 1)) perche = 'il lavoro non genera nessuna clip';
-  else if (immagini < 1) perche = 'esito.json non ha nessuna foto fatta senza errori';
-  else if (clip < 1) perche = 'esito.json non ha nessuna clip fatta senza errori';
+  else if (mancano.length) perche = `la scheda non ha fatto ${mancano.join('; ')}`;
   else provaCorta = true;
   return { riuscito, provaCorta, perche, immagini, clip, causa: riuscito ? null : `uscita ${uscitaLavoro ?? 'nessuna'}, stato ${e.stato ?? 'sconosciuto'}${e.errore ? `: ${String(e.errore).slice(0, 160)}` : ''}` };
 }
 
+/**
+ * Quanto costa la prova corta, coi tempi misurati il 5/12 nel settimo tentativo (RTX 6000 Ada a 0,6439 $/h, lavori/lancio-accesa:
+ * esito.json e lancia.log): accesa in 169 s, ComfyUI e pacchetti ~120 s, scarico 414,1 s per 69,8 GB, prima foto 86,9 s (coi
+ * modelli da caricare), clip veloce 181,1 s e clip piena 1089 s (00:18:09) a 57 fotogrammi, giudizio ~3,9 s a clip (97,8 s su 25),
+ * SeedVR2 204,8 s, chiusura ~20 s. Il traffico del 5/12 è costato da 0,0026 a 0,0041 $/GB.
+ */
+export const TEMPI_5_12 = Object.freeze({ accensione: 169, preparazione: 120, scaricoPerGb: 414.1 / 69.803, foto: 86.9, clip: 181.1, piena: 1089, giudizio: 3.9, ingrandimento: 204.8, chiusura: 20, fotogrammi: 57, prezzoOra: 0.6439, gbMin: 0.0026, gbMax: 0.0041 });
+export function stimaProvaCorta(L) {
+  const t = TEMPI_5_12;
+  let fotogrammi = 0;
+  for (const g of [...(L?.clip || []), ...(L?.clip_piene || [])]) for (const n of Object.values(g?.grafo || {})) if (/^Wan.*ToVideo$/.test(n?.class_type || '')) fotogrammi = Math.max(fotogrammi, Number(n.inputs?.length) || 0);
+  const scala = Math.max(1, fotogrammi || t.fotogrammi) / t.fotogrammi;
+  const gb = L?.modelli?.gb ?? 0;
+  const nScene = Object.keys(L?.giudizio?.scene || {}).length;
+  const secondi = t.accensione + t.preparazione + gb * t.scaricoPerGb + (L?.immagini?.length || 0) * t.foto
+    + ((L?.clip?.length || 0) * t.clip + (L?.clip_piene?.length || 0) * t.piena + nScene * t.ingrandimento) * scala
+    + quantiPezzi(L).clip * t.giudizio + t.chiusura;
+  const scheda = (secondi / 3600) * t.prezzoOra;
+  const traffico = [(gb + 4) * t.gbMin, (gb + 4) * t.gbMax];
+  const totale = [scheda + traffico[0], scheda + traffico[1]];
+  return { minuti: Math.round(secondi / 60), scheda, traffico, totale,
+    testo: `circa ${Math.round(secondi / 60)} minuti di scheda: ${dl(scheda)} a ${t.prezzoOra} $/h + traffico da ${dl(traffico[0])} a ${dl(traffico[1])} (~${Math.round(gb + 4)} GB) = da ${dl(totale[0])} a ${dl(totale[1])}, coi tempi misurati il 5/12` };
+}
+
 // ---------- il registro delle spese ----------
+/** I campi di soldi di una riga: un numero, o null/assente se non letto. «50,30» scritto a mano è una riga illeggibile, non uno zero. */
+const SOLDI = { firma: ['tetto_totale'], noleggio: ['credito_prima', 'credito_dopo', 'costo', 'stima', 'tetto', 'preventivo'], lettura: ['credito'] };
+const OBBLIGATORI = { firma: ['tetto_totale'], noleggio: ['credito_prima'], lettura: ['credito'] };
 /** Legge il registro. Una riga che non si legge non si salta in silenzio: si conta, e chi decide si ferma. */
 export function leggiRegistro(file) {
   if (!existsSync(file)) return { righe: [], illeggibili: [], esiste: false };
@@ -145,6 +221,9 @@ export function leggiRegistro(file) {
     try {
       const r = JSON.parse(t);
       if (!r || typeof r !== 'object' || typeof r.tipo !== 'string') throw new Error('senza tipo');
+      if (!SOLDI[r.tipo]) throw new Error(`tipo sconosciuto ${r.tipo}`);
+      for (const k of SOLDI[r.tipo]) if (r[k] !== undefined && r[k] !== null && !finito(r[k])) throw new Error(`${k} non è un numero`);
+      for (const k of OBBLIGATORI[r.tipo]) if (!finito(r[k])) throw new Error(`manca ${k}`);
       righe.push(r);
     } catch { illeggibili.push(i + 1); }
   });
@@ -155,12 +234,21 @@ export function aggiungiRiga(file, riga) {
   mkdirSync(dirname(file), { recursive: true });
   appendFileSync(file, JSON.stringify({ quando: timbroOra(), ...riga }) + '\n');
 }
-export function rigaFirma(tettoTotale, nota, { nuovaSessione = false, righe = [], adesso = new Date() } = {}) {
+/** La scadenza di una firma: un timbro di Piacenza «AAAA-MM-GG HH:MM», nel futuro, entro GIORNI_FIRMA_MAX. null = va bene. */
+export function controllaScadenza(scade, adessoMs = Date.now()) {
+  if (!TIMBRO.test(String(scade ?? ''))) return `--scade vuole data e ora di Piacenza, «AAAA-MM-GG HH:MM»: «${scade ?? ''}» non va`;
+  const ms = msDaTimbro(scade);
+  if (!Number.isFinite(ms)) return `--scade «${scade}» non è una data vera`;
+  if (ms <= adessoMs) return `--scade ${scade} è già passata (adesso a Piacenza: ${timbroOra(new Date(adessoMs))})`;
+  if (ms > adessoMs + GIORNI_FIRMA_MAX * 86400000) return `--scade ${scade} è oltre ${GIORNI_FIRMA_MAX} giorni: una firma vale per un tentativo, non per sempre`;
+  return null;
+}
+export function rigaFirma(tettoTotale, nota, { lavoro, scade, nuovaSessione = false, righe = [], adesso = new Date() } = {}) {
   const quando = timbroOra(adesso);
   const prima = righe.filter((r) => r.tipo === 'firma').at(-1);
   // senza --nuova-sessione la firma CONTINUA la sessione di prima: le spese già fatte restano contate (è il lato prudente)
   const nuova = nuovaSessione || !prima;
-  return { tipo: 'firma', quando, tetto_totale: tettoTotale, da: nuova ? quando : (prima.da || prima.quando), nota, ...(nuova ? { nuova_sessione: true } : {}) };
+  return { tipo: 'firma', quando, tetto_totale: tettoTotale, lavoro, scade, da: nuova ? quando : (prima.da || prima.quando), nota, ...(nuova ? { nuova_sessione: true } : {}) };
 }
 
 /** Le letture del credito, nell'ordine in cui sono avvenute (l'ordine del file: è append-only). */
@@ -211,9 +299,15 @@ export function contaSpese(righe, { creditoAdesso = null, oggi = giornoPiacenza(
   const giorno = catena(letture(delPeriodo((r) => String(r.quando).startsWith(oggi))));
   // i tentativi dopo l'ultima firma, nell'ordine del file: un fallito, o un aperto senza chiusura (programma ucciso), chiede una firma nuova
   const dopoFirma = iFirma >= 0 ? righe.slice(iFirma + 1) : righe;
-  const chiusi = new Set(dopoFirma.filter((r) => r.tipo === 'noleggio' && r.fase !== 'aperto').map((r) => r.lancio));
-  const falliti = dopoFirma.filter((r) => r.tipo === 'noleggio' && ((r.fase !== 'aperto' && r.esito === 'fallito') || (r.fase === 'aperto' && !chiusi.has(r.lancio))));
-  return { firma, da, sessione, sommaVoci, noleggiSess, giorno, oggi, falliti, resta: firma ? firma.tetto_totale - sessione.speso : null };
+  const nol = dopoFirma.filter((r) => r.tipo === 'noleggio');
+  const chiusi = new Set(nol.filter((r) => r.fase !== 'aperto').map((r) => r.lancio));
+  const falliti = nol.filter((r) => (r.fase !== 'aperto' && r.esito === 'fallito') || (r.fase === 'aperto' && !chiusi.has(r.lancio)));
+  // l'uso della firma: un tentativo è una prova corta e un lancio lungo. Un noleggio che non dice «corto» conta come lungo.
+  const tentativi = new Map();
+  for (const r of nol) { const t = tentativi.get(r.lancio) || { lancio: r.lancio, quando: r.quando, lavoro: r.lavoro, corto: true }; if (r.corto !== true) t.corto = false; tentativi.set(r.lancio, t); }
+  const lunghi = [...tentativi.values()].filter((t) => !t.corto), corte = [...tentativi.values()].filter((t) => t.corto);
+  const resta = firma ? firma.tetto_totale - sessione.speso - MARGINE_TARDIVO : null;
+  return { firma, da, sessione, sommaVoci, noleggiSess, giorno, oggi, falliti, lunghi, corte, resta, ricarica: sessione.ricariche.length > 0 };
 }
 
 /** Le righe da dire a Nicola dopo ogni spesa (e con --spese). Il numero vero è quello dal credito. */
@@ -221,18 +315,21 @@ export function righeConto(conto, { file, dettaglio = false } = {}) {
   const r = [];
   if (!conto.firma) { r.push(`⚪ Nessuna firma nel registro delle spese${file ? ` (${file})` : ''}: non so a che tetto riferire la spesa.`); return r; }
   const f = conto.firma;
-  r.push(`Firma in vigore: ${dl(f.tetto_totale)} in tutto (${f.quando}${f.nota ? `, «${String(f.nota).slice(0, 120)}»` : ''}); le spese si contano dal ${conto.da}.`);
+  r.push(`Firma in vigore: ${dl(f.tetto_totale)} in tutto, per il lavoro «${f.lavoro ?? 'NON SCRITTO'}», scade ${f.scade ?? 'MAI SCRITTO (non vale per lanciare)'} (${f.quando}${f.nota ? `, «${String(f.nota).slice(0, 120)}»` : ''}); le spese si contano dal ${conto.da}.`);
   if (dettaglio) for (const n of conto.noleggiSess) {
     r.push(`  · ${n.inizio ? `${n.inizio} → ` : ''}${n.quando} · ${n.scheda?.gpu || 'nessuna scheda'}${n.scheda?.istanza ? ` (istanza ${n.scheda.istanza})` : ''} · ${n.motivo || '?'} · ${finito(n.costo) ? dl(n.costo) : 'costo non letto'} · ${n.esito}${n.causa ? ` (${String(n.causa).slice(0, 90)})` : ''}${n.ricostruita ? ' · ricostruita' : ''}`);
   }
   const s = conto.sessione;
   if (!s.n) { r.push('⚪ Nessuna lettura del credito dopo la firma: spesa della sessione non misurata (non vuol dire zero).'); return r; }
   r.push(`Somma delle voci (credito letto subito dopo ogni noleggio): ${dl(conto.sommaVoci)} su ${conto.noleggiSess.length} noleggi.`);
+  if (conto.ricarica) {
+    r.push(`⚪ SPESA DELLA SESSIONE NON MISURABILE DAL CREDITO: il credito è salito ${s.ricariche.length} volta/e (${s.ricariche.map((x) => `+${dl(x.piu)} alle ${x.quando}`).join(', ')}), una ricarica? Le discese fanno ${dl(s.speso)}, ma una ricarica durante un noleggio ne nasconde il costo. Ricontrolla su console.vast.ai; per spendere ancora serve una firma con --nuova-sessione, e il conto ripartirà dal credito letto al lancio dopo.`);
+    return r;
+  }
   r.push(`SPESA DELLA SESSIONE, DAL CREDITO: ${dl(s.speso)} (da ${s.da.toFixed(4)} a ${s.a.toFixed(4)} $, ${s.n} letture). È il numero da dire a Nicola.`);
   const scarto = s.speso - conto.sommaVoci;
-  if (scarto >= 0.005) r.push(`La differenza (${dl(scarto)}) è addebitata da vast.ai dopo le letture di chiusura, fra un noleggio e l'altro: vale il credito.`);
-  if (s.ricariche.length) r.push(`⚠️ Il credito è salito ${s.ricariche.length} volta/e (ricarica?): ${s.ricariche.map((x) => `+${dl(x.piu)} alle ${x.quando}`).join(', ')}. Quei tratti non entrano nella spesa: ricontrolla su console.vast.ai.`);
-  r.push(`Restano ${dl(conto.resta)} della firma da ${dl(f.tetto_totale)}.`);
+  if (scarto >= 0.005) r.push(`La differenza (${dl(scarto)}) sono gli addebiti che vast.ai fa dopo la lettura di chiusura, fra un noleggio e l'altro, più gli arrotondamenti delle voci: vale il credito.`);
+  r.push(`Restano ${dl(centesimiGiu(conto.resta))} della firma da ${dl(f.tetto_totale)} (tolti ${dl(MARGINE_TARDIVO)} per gli addebiti che vast.ai fa dopo la chiusura).`);
   r.push(`Oggi (${conto.oggi}): ${conto.giorno.n ? `${dl(conto.giorno.speso)} dal credito` : 'nessuna lettura'}.`);
   return r;
 }
@@ -254,25 +351,49 @@ export function scriviProva(file, prova) {
   renameSync(tmp, file);
 }
 
+/** La firma vale per questo lancio? Elenco vuoto = sì. Una firma vale per un lavoro, fino a un'ora, per un tentativo (S1 del 5/12). */
+export function controllaFirma(conto, { lavoro, corto, adessoMs = Date.now() }) {
+  const f = conto.firma, m = [];
+  const nuova = `serve una firma nuova di Nicola: «node lancia.mjs --firma <dollari> --lavoro ${lavoro} --scade "AAAA-MM-GG HH:MM" --nota "<la sua frase, con data e ora>"»`;
+  if (!f.lavoro) m.push(`la firma del ${f.quando} non dice per quale lavoro vale: non vale. ${nuova}.`);
+  else if (f.lavoro !== lavoro) m.push(`la firma del ${f.quando} vale per il lavoro «${f.lavoro}», questo è «${lavoro}»: ${nuova}.`);
+  const scadeMs = msDaTimbro(f.scade);
+  if (!Number.isFinite(scadeMs)) m.push(`la firma del ${f.quando} non dice fino a quando vale (manca «scade»): non vale. ${nuova}.`);
+  else if (adessoMs > scadeMs) m.push(`la firma del ${f.quando} è scaduta alle ${f.scade}: ${nuova}.`);
+  const lungo = conto.lunghi[0];
+  if (lungo) m.push(`la firma del ${f.quando} è già stata usata dal lancio lungo del ${lungo.quando} (${lungo.lavoro || '?'}): vale per un tentativo solo, ${nuova}.`);
+  else if (corto && conto.corte.length) m.push(`la firma del ${f.quando} vale per UNA prova corta, già fatta il ${conto.corte[0].quando}: la prossima con questa firma è il lancio lungo. Per un'altra prova corta ${nuova}.`);
+  const fallito = conto.falliti.at(-1);
+  if (fallito) m.push(`l'ultimo tentativo dopo la firma del ${f.quando} ${fallito.fase === 'aperto' ? `(${fallito.quando}, ${fallito.lavoro || '?'}) non ha la riga di chiusura: il programma è morto prima di chiudere, e conta come fallito` : `(${fallito.quando}, ${fallito.lavoro || '?'}) è fallito: ${String(fallito.causa || 'causa non scritta').slice(0, 160)}`}. Dopo un tentativo fallito non si riparte da soli: ${nuova}.`);
+  return m;
+}
+
 /**
  * Tutti i freni prima di un lancio con --via. Elenco vuoto = può partire.
- * @returns {{motivi:string[], conto:object, lungo:boolean}}
+ * @param {object} o
+ * @param {{righe:object[], illeggibili:number[]}} o.registro  da leggiRegistro
+ * @param {number} o.creditoAdesso  il credito letto adesso su vast.ai
+ * @param {number} o.tetto  il --tetto di questo lancio
+ * @param {object} o.L  lavoro.json   @param {object} o.attuale  configurazione(L)   @param {object|null} o.prova  prova-corta-ok.json
+ * @param {number} o.minVramGb  @param {object} [o.schedaScelta]  l'offerta scelta   @param {number} [o.adessoMs]
+ * @returns {{motivi:string[], conto:object, lungo:boolean, rifaiProva:boolean}}
  */
-export function freniDiSpesa({ registro, creditoAdesso, tetto, L, attuale, prova, erroreProva, minVramGb, oggi }) {
+export function freniDiSpesa({ registro, creditoAdesso, tetto, L, attuale, prova, erroreProva, minVramGb, schedaScelta = null, oggi, adessoMs = Date.now() }) {
   const motivi = [];
-  if (registro.illeggibili.length) motivi.push(`il registro delle spese ha ${registro.illeggibili.length} righe che non si leggono (righe ${registro.illeggibili.slice(0, 5).join(', ')}): non so quanto è stato speso. Sistemalo a mano, archiviando la copia, prima di spendere.`);
+  if (registro.illeggibili.length) motivi.push(`il registro delle spese ha ${registro.illeggibili.length} righe che non si leggono (righe ${registro.illeggibili.slice(0, 5).join(', ')}; per esempio soldi scritti «50,30» invece di 50.3): non so quanto è stato speso. Sistemalo a mano, archiviando la copia, prima di spendere.`);
   const conto = contaSpese(registro.righe, { creditoAdesso, oggi });
-  if (!conto.firma) motivi.push('nel registro delle spese non c\'è nessuna firma: prima di noleggiare serve il tetto totale firmato da Nicola, scritto con «node lancia.mjs --firma <dollari> --nota "<la sua frase, con data e ora>"».');
+  const lungo = !eCorto(L);
+  const lavoro = lavoroDi(L);
+  if (!conto.firma) motivi.push(`nel registro delle spese non c'è nessuna firma: prima di noleggiare serve il tetto totale firmato da Nicola, per questo lavoro e con una scadenza: «node lancia.mjs --firma <dollari> --lavoro ${lavoro} --scade "AAAA-MM-GG HH:MM" --nota "<la sua frase, con data e ora>"».`);
   else {
-    const f = conto.falliti.at(-1);
-    if (f) motivi.push(`l'ultimo tentativo dopo la firma del ${conto.firma.quando} ${f.fase === 'aperto' ? `(${f.quando}, ${f.lavoro || '?'}) non ha la riga di chiusura: il programma è morto prima di chiudere, e conta come fallito` : `(${f.quando}, ${f.lavoro || '?'}) è fallito: ${String(f.causa || 'causa non scritta').slice(0, 160)}`}. Dopo un tentativo fallito non si riparte da soli: serve una firma nuova di Nicola («node lancia.mjs --firma <dollari> --nota "…"»).`);
+    motivi.push(...controllaFirma(conto, { lavoro, corto: !lungo, adessoMs }));
     const speso = conto.sessione.speso;
-    if (!(speso + tetto <= conto.firma.tetto_totale + 1e-9)) {
-      const resta = Math.max(0, Math.floor((conto.firma.tetto_totale - speso) * 100) / 100);
-      motivi.push(`speso finora ${dl(speso)} (dal credito, dal ${conto.da}) + questo lancio fino a ${dl(tetto)} = ${dl(speso + tetto)}: oltre la firma di ${dl(conto.firma.tetto_totale)}. Puoi lanciare con --tetto ${resta} al massimo, oppure chiedere a Nicola una firma più alta.`);
+    if (conto.ricarica) motivi.push(`il credito è salito nella sessione (${conto.sessione.ricariche.map((x) => `+${dl(x.piu)} alle ${x.quando}`).join(', ')}): una ricarica nasconde quanto è stato speso, e il conto dal credito non regge più. Serve una firma nuova di Nicola con --nuova-sessione: il conto ripartirà dal credito letto al prossimo lancio.`);
+    else if (!(speso + tetto + MARGINE_TARDIVO <= conto.firma.tetto_totale + 1e-9)) {
+      const resta = centesimiGiu(conto.firma.tetto_totale - speso - MARGINE_TARDIVO);
+      motivi.push(`speso finora ${dl(speso)} (dal credito, dal ${conto.da}) + questo lancio fino a ${dl(tetto)} + ${dl(MARGINE_TARDIVO)} di addebiti tardivi = ${dl(speso + tetto + MARGINE_TARDIVO)}: oltre la firma di ${dl(conto.firma.tetto_totale)}. Puoi lanciare con --tetto ${resta} al massimo, oppure chiedere a Nicola una firma più alta.`);
     }
   }
-  const lungo = !eCorto(L);
   let rifaiProva = false; // se c'è da fare (o rifare) la prova corta, chi stampa il rifiuto aggiunge il suo comando
   if (lungo) {
     const p = quantiPezzi(L);
@@ -281,11 +402,13 @@ export function freniDiSpesa({ registro, creditoAdesso, tetto, L, attuale, prova
     else {
       const giusta = improntaDi(prova.configurazione || {}) === prova.impronta;
       const riga = registro.righe.find((r) => r.tipo === 'noleggio' && r.fase !== 'aperto' && r.lancio === prova.lancio && r.esito === 'riuscito' && r.prova_corta_ok === true && r.impronta === prova.impronta);
+      const ore = oreDaTimbro(prova.quando, adessoMs);
       if (!giusta || !riga) { rifaiProva = true; motivi.push(`${intro} la prova corta in mano non ha la sua riga «riuscita» nel registro delle spese (lancio ${prova.lancio ?? '?'}): non la considero.`); }
+      else if (ore === null || ore > ORE_PROVA) { rifaiProva = true; motivi.push(`${intro} la prova corta è del ${prova.quando}${ore === null ? '' : `, ${Math.round(ore)} ore fa`}: vale ${ORE_PROVA} ore, perché i pacchetti pip e apt della scheda si risolvono il giorno del noleggio. Va rifatta.`); }
       else {
         const d = differenzeDallaProva(attuale, prova);
         if (d.length) { rifaiProva = true; motivi.push(`${intro} dalla prova corta del ${prova.quando} è cambiato qualcosa, quindi va rifatta:\n     - ${d.join('\n     - ')}`); }
-        const m = memoriaDallaProva(prova, minVramGb);
+        const m = memoriaDallaProva(prova, minVramGb, schedaScelta);
         if (m) motivi.push(`${intro} ${m}.`);
       }
     }

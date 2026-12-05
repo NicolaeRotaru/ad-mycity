@@ -8,13 +8,13 @@
 // Comandi:
 //   node genera.mjs controlla   <piano.json>
 //   node genera.mjs prepara     <piano.json> --tetto <dollari> [--cartella <dir>]   prepara il lavoro per la scheda (🔴 accenderla)
-//                               [--prova-corta <scena>]   la prova corta: una scena, una foto e una clip (lancia.mjs la vuole prima del lancio lungo)
+//                               [--prova-corta <scena>]   la prova corta: una scena con ogni passo del lancio lungo (lancia.mjs la vuole prima)
 //   node genera.mjs monta       <piano.json> --uscite <dir> --uscita <reel.mp4> [--esito esito.json] [--accetta-da-rifare scena,scena]
 //                                                                                   montaggio + controllo della forma
 //   node genera.mjs prova-finta <piano.json> [--cartella <dir>]                     tutta la catena senza scheda e senza spendere
 // Uscita: 0 tutto bene, 1 il piano o il reel non passano, 2 uso sbagliato o un pezzo che non parte.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, mkdtempSync, renameSync } from 'node:fs';
-import { join, resolve, dirname } from 'node:path';
+import { join, resolve, dirname, relative, isAbsolute } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawn, spawnSync, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +23,7 @@ import { preparaLavoro } from './lib/lavoro.mjs';
 import { controllaTetto, leggiTetto, controllaPrezzoOra, controllaMinuti } from './lib/conto.mjs';
 import { controllaGrafo } from './lib/comfy.mjs';
 import { monta, controllaReel, controllaFile, NonSiMonta } from './lib/montaggio.mjs';
+import { stimaProvaCorta } from './lib/freni.mjs';
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 
@@ -104,7 +105,7 @@ export function scriviLavoro(lavoro, cartella, cartellaPiano) {
     'Per il lancio vero NON si fa a mano: lo fa lancia.mjs (noleggia, carica, segue, scarica, DISTRUGGE la scheda), staccato dal terminale:',
     `  cd creativi/generatore && NODE_USE_ENV_PROXY=1 setsid nohup node lancia.mjs lavori/${lavoro.id} --tetto ${lavoro.tetto ?? '<dollari>'} --credito-minimo <dollari> --via > lancio-${lavoro.id}.log 2>&1 < /dev/null &`,
     '  (🔴 spesa vera: serve la firma di Nicola. Senza --via fa solo il preventivo. Guardalo con: node lancia.mjs --stato. Dettagli in LEGGIMI.md.)',
-    '  Prima del lancio lungo (più di 2 clip): la prova corta riuscita sulla stessa configurazione (genera.mjs prepara … --prova-corta <scena>, poi lancia.mjs) e la firma nel registro (node lancia.mjs --firma <dollari> --nota "…"). La spesa: node lancia.mjs --spese',
+    `  Prima del lancio lungo (più di 2 clip): la firma di Nicola nel registro, per questo lavoro e con una scadenza (node lancia.mjs --firma <dollari> --lavoro ${lavoro.prova_corta_di || lavoro.id} --scade "AAAA-MM-GG HH:MM" --nota "…"), poi la prova corta riuscita sulla stessa configurazione (genera.mjs prepara … --prova-corta <scena>, poi lancia.mjs). La spesa: node lancia.mjs --spese`,
     'esegui.py si ferma da solo quando finiscono i minuti che il tetto concede (tolti preparazione e chiusura).',
     'Uscita 0: tutte le scene buone. Uscita 1: qualche scena da rifare o mancante (lo dice). Uscita 2: niente tetto o tetto superato.',
     'Poi si riportano a casa uscite/ ed esito.json e si monta con: node genera.mjs monta <piano> --uscite uscite --uscita reel.mp4',
@@ -247,18 +248,25 @@ async function principale(argv) {
       const errPrezzo = controllaPrezzoOra(prezzoOra);
       if (errPrezzo) { console.log(`❌ ${errPrezzo}`); return 1; }
     }
-    // --prova-corta <scena> (freno 3a di lancia.mjs, 5/12): lo stesso piano ridotto a UNA scena, una variante, niente passaggio pieno.
-    // Fa una foto e una clip sulla scheda vera, con gli stessi modelli, nodi e script del lancio lungo: se riesce, lancia.mjs scrive
-    // prova-corta-ok.json e il lancio lungo può partire. La scena deve generare la foto (senza «immagine»), sennò i modelli delle foto
-    // non si aprono; meglio la più lunga del piano, perché clip più lunghe vogliono più memoria.
-    let daPreparare = piano;
+    // --prova-corta <scena> (freno 3a di lancia.mjs, 5/12): lo stesso piano ridotto a UNA scena e una variante, con OGNI passo del
+    // lancio lungo: la foto (se la scena la genera), la clip veloce, il passaggio pieno se il piano ha una scena eroe (la scena scelta
+    // diventa eroe: 1 clip + 1 piena = 2 pezzi, resta corta), il giudizio e l'ingrandimento con SeedVR2, che esegui.py fa anche sotto
+    // soglia perché lavoro.json dice «prova_corta» (collaudo del 5/12, S3). Una scena che parte da una foto vera va bene: se il lancio
+    // lungo genera foto, i loro modelli mancano dalla prova e lancia.mjs la fa rifare (S5). Meglio la scena più lunga del piano: clip
+    // più lunghe vogliono più memoria.
+    let daPreparare = piano, corta = null;
     if (o['prova-corta'] !== undefined) {
       const s = piano.scene.find((x) => x.id === o['prova-corta']);
       if (!s || s.tipo !== 'genera') throw new Uso(`--prova-corta vuole l'id di una scena generata del piano (${piano.scene.filter((x) => x.tipo === 'genera').map((x) => x.id).join(', ')})`);
-      if (s.immagine) throw new Uso(`--prova-corta ${s.id}: questa scena parte da una foto data, così la prova non apre i modelli delle foto. Scegli una scena senza «immagine».`);
-      daPreparare = { ...piano, id: `${piano.id}-corta`, varianti: 1, scene: [{ ...s, eroe: false }] };
+      const eroe = piano.scene.some((x) => x.tipo === 'genera' && x.eroe === true);
+      daPreparare = { ...piano, id: `${piano.id}-corta`, varianti: 1, scene: [{ ...s, eroe }] };
+      corta = { prova_corta: true, prova_corta_di: piano.id, prova_corta_scena: s.id };
     }
     const lavoro = preparaLavoro(daPreparare, { tetto: Number.isFinite(tetto) && tetto > 0 ? tetto : null, scheda: prezzoOra === undefined ? undefined : { prezzoOra } });
+    // da che piano è nato: lancia.mjs lo usa per stampare il comando della prova corta senza segnaposti
+    const daQui = relative(QUI, resolve(file));
+    lavoro.piano = daQui && !daQui.startsWith('..') && !isAbsolute(daQui) ? daQui : resolve(file);
+    if (corta) { Object.assign(lavoro, corta); console.log(`⏱️  la prova corta (${lavoro.immagini.length} foto, ${lavoro.clip.length} clip, ${lavoro.clip_piene.length} piena, SeedVR2): ${stimaProvaCorta(lavoro).testo}.`); }
     console.log(`💶 preventivo${prezzoOra === undefined ? ' (a 0,45 $/ora, il prezzo di serie: se la scheda costa altro passa --prezzo-ora)' : ` a ${prezzoOra} $/ora`}: ${preventivoLeggibile(lavoro.preventivo)}`);
     const errTetto = controllaTetto(lavoro.preventivo, tetto);
     if (errTetto) { console.log(`❌ ${errTetto}`); return 1; }
