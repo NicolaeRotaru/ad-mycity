@@ -18,7 +18,7 @@ Sei la regia quarta. Riparti da REGIA.md (il diario arriva fino alle 01:40 del 5
 Tutte le figlie dell'onda 1 sono archiviate: riparatori, collaudatori e controllore. Non ce n'è nessuna viva.
 
 ## Cosa devi fare
-- Aspetta il messaggio dell'AD con la scelta di Nicola fra A, B e C.
+- Aspetta il messaggio dell'AD: porta la scelta di Nicola fra A, B e C, una delle tre strade.
 - Prima del giro di correzione o dell'onda 2, rilancia le prove sul main del sito. Main è andato avanti dopo l'onda e nessuno le ha rifatte sull'insieme.
 - Per l'onda 2: `dividi --cartella <C> --base <main del sito>`, con `--file-chiavi` per le voci `serve_file_altrui` e `non_fatto` da rifare.
 
