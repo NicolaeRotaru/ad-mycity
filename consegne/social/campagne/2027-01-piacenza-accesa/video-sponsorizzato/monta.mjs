@@ -48,7 +48,7 @@ const SOTTO = {
   negozio:    { scena: 'serranda-sale', ss: 1.2, v: 0.9, z: 1.2, px: 0, py: 0.4 }, // px 0 lascia fuori campo la mano fantasma che spunta dal montante destro verso la fine
   via3:       { scena: 'portico',   ss: 0.4, v: 0.85, z: 1.3, px: 0.3, py: 0.4, luci: 'riaccendi' }, // parte buia, su «MyCity» si riaccende
   via4:       { scena: 'bottega',   ss: 0.0, v: 0.9, z: 1.06, py: 1 }, // sopra, la pagina disegnata col pane (sul telefono vero c'erano vestiti); py 1 toglie l'insegna storta
-  luna:       { scena: 'serranda-scende', ss: 1.9, v: 0.9375, bagliore: true }, // «a negozio chiuso»: posa diversa dalla salita. v 0,9375 = 30/32, ogni fotogramma della clip a 32 al secondo una volta sola (a 0,85 uno su 11 si ripeteva e andava a scatti)
+  luna:       { scena: 'serranda-scende', ss: 1.98, v: 0.45 }, // «a negozio chiuso», rallentata e con i fotogrammi fusi. Solo 1,98-2,76 s della clip: prima le lamelle ondeggiano, dopo (fotogrammi 89-98) si incrociano in controluce, e nessun filtro le ripara (quarto e quinto collaudo tecnico)
   zero:       { scena: 'gennaio',   ss: 0.5, v: 0.8, z: 1.1, caldo: true },  // «Entrare non costa niente»: il portico emiliano con chi entra (il banco era due volte)
   dieci:      { scena: 'banco',     ss: 0.0, v: 0.8, z: 1.1, py: 1 },  // «10%» e «solo su quello che vendi» sono una frase sola: il banco in due inquadrature di fila
   sacchetto:  { scena: 'banco',     ss: 1.1, v: 0.9, z: 1.5, py: 1 }, // continua l'azione di «dieci», molto più stretto (a 1,3 sembrava un salto); py 1 tiene fuori il volto
@@ -86,10 +86,6 @@ const luciPortico = (k, c, modo, L) => {
     + `[lc${k}]format=gray,geq=lum='${gate}',gblur=sigma=40[lm${k}];`
     + `[ld${k}][lm${k}]alphamerge[lda${k}];[la${k}][lda${k}]overlay=format=yuv420,format=yuv420p`;
 };
-// Bagliore sul controluce (5/12/2026, quarto collaudo tecnico): nella clip della serranda che scende le lamelle in pieno sole si fondono
-// e si incrociano per 2-3 fotogrammi. Dove la luce supera 150 su 255 l'immagine si ammorbidisce e si media con i fotogrammi vicini:
-// il difetto diventa abbaglio, come in una ripresa vera contro il sole. Il resto dell'inquadratura resta nitido.
-const bagliore = (k) => `,split=3[ga${k}][gb${k}][gm${k}];[gb${k}]gblur=sigma=3,tmix=frames=3:weights='1 2 1'[gc${k}];[gm${k}]format=gray,lut=c0='clip((val-150)*4,0,255)',gblur=sigma=12[gk${k}];[gc${k}][gk${k}]alphamerge[gca${k}];[ga${k}][gca${k}]overlay=format=yuv420,format=yuv420p`;
 // Una zona sfocata [x, y, larghezza, altezza] sull'inquadratura già ritagliata (lo schermo del telefono coi vestiti).
 // Bordi sfumati di 80 px: un rettangolo netto sembrava una censura (secondo collaudo tecnico).
 const sfoca = (k, [x, y, w, h]) => `,split=3[ba${k}][bb${k}][bm${k}];[bb${k}]boxblur=28:2[bc${k}];[bm${k}]format=gray,geq=lum='255*clip(min(min(X-${x},${x + w}-X),min(Y-${y},${y + h}-Y))/80,0,1)'[bk${k}];[bc${k}][bk${k}]alphamerge[bca${k}];[ba${k}][bca${k}]overlay=format=yuv420,format=yuv420p`;
@@ -222,7 +218,7 @@ if (!VERO) {
     const z = c.z || 1, px = c.px ?? 0.5, py = c.py ?? 0.5, v = c.v || 1;
     // la scena si ripete (split) perché lo stesso ingresso serve a più inquadrature
     fl.push(`[${IDX[c.scena]}:v]trim=start=${c.ss},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=4,setpts=PTS/${v},${v < 0.75 ? 'framerate=fps=' : 'fps='}${FPS},trim=end_frame=${Math.round(sh.d * FPS)},setpts=PTS-STARTPTS,`
-      + `scale=${Math.ceil(1080 * z / 2) * 2}:${Math.ceil(1920 * z / 2) * 2}:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*${px}:(ih-1920)*${py},${c.flip ? 'hflip,' : ''}setsar=1,format=yuv420p${c.bagliore ? bagliore(k) : ''}${c.caldo ? ',colorbalance=rs=0.10:gs=0.02:bs=-0.12:rm=0.08:bm=-0.10,eq=saturation=1.15' : ''}${c.luci ? luciPortico(k, c, c.luci, LUCI2 || piano.clac.slice(0, 3).map((t) => +(t - sh.t0).toFixed(3))) : ''}${c.sfoca ? sfoca(k, c.sfoca) : ''}[s${k}]`);
+      + `scale=${Math.ceil(1080 * z / 2) * 2}:${Math.ceil(1920 * z / 2) * 2}:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*${px}:(ih-1920)*${py},${c.flip ? 'hflip,' : ''}setsar=1,format=yuv420p${c.caldo ? ',colorbalance=rs=0.10:gs=0.02:bs=-0.12:rm=0.08:bm=-0.10,eq=saturation=1.15' : ''}${c.luci ? luciPortico(k, c, c.luci, LUCI2 || piano.clac.slice(0, 3).map((t) => +(t - sh.t0).toFixed(3))) : ''}${c.sfoca ? sfoca(k, c.sfoca) : ''}[s${k}]`);
   });
   // ogni ingresso è usato più volte: lo si moltiplica con split
   const usi = SCENE.map((sc) => piano.shots.filter((x) => SOTTO[x.id].scena === sc).length);
