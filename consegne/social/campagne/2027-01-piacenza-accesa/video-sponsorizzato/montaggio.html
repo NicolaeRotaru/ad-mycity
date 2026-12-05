@@ -116,14 +116,14 @@ html,body{background:#000;overflow:hidden}
     return `<div class="abs" style="left:150px;right:150px;top:560px;height:620px;border-radius:56px;background:${K.crema};box-shadow:0 30px 70px rgba(0,0,0,.45);border:14px solid #1d1b1a;overflow:hidden;opacity:${e0.toFixed(2)};transform:translateY(${((1 - e0) * 80).toFixed(0)}px)"><div style="height:118px;display:flex;align-items:center;justify-content:center;font:800 62px Fraunces;color:${K.ink}"><span style="color:${K.terra}">My</span>City</div><div style="font:700 48px Inter;color:${K.ink};padding:0 32px 18px">Il tuo negozio</div>${righe}</div>`;
   };
   // «La pagina la prepariamo noi» (5/12/2026 15:55, giudice creativo): non la lista ordini di «Qui si ordina», ma la pagina che si compone da sola:
-  // foto che entrano, il nome che si scrive, le tre spunte, «Pagina pronta». Nessuna promessa di tempi o numeri: solo cosa prepariamo.
+  // foto che entrano, il nome che si scrive, le tre spunte, «Pagina pronta» piena a 1,05 s, così resta in vista 0,8 s prima del taglio (quarto giudizio creativo). Nessuna promessa di tempi o numeri: solo cosa prepariamo.
   const paginaFatta = (tl) => {
-    const e0 = ease((tl - 0.05) / 0.3), nome = 'Il tuo negozio', n = Math.max(0, Math.min(nome.length, Math.floor((tl - 0.62) / 0.025)));
-    const foto = ['pagnotte', 'panini', 'cornetti'].map((f, i) => { const e = ease((tl - 0.28 - i * 0.12) / 0.25);
+    const e0 = ease((tl - 0.05) / 0.3), nome = 'Il tuo negozio', n = Math.max(0, Math.min(nome.length, Math.floor((tl - 0.35) / 0.018)));
+    const foto = ['pagnotte', 'panini', 'cornetti'].map((f, i) => { const e = ease((tl - 0.15 - i * 0.08) / 0.2);
       return `<img src="pagina-foto/${f}.jpg" style="width:228px;height:170px;border-radius:22px;object-fit:cover;opacity:${e.toFixed(2)};transform:scale(${(0.85 + 0.15 * e).toFixed(3)})">`; }).join('');
-    const spunte = ['Foto', 'Orari', 'Prodotti'].map((s, i) => { const e = ease((tl - 1.0 - i * 0.13) / 0.2);
+    const spunte = ['Foto', 'Orari', 'Prodotti'].map((s, i) => { const e = ease((tl - 0.62 - i * 0.1) / 0.15);
       return `<div style="display:flex;align-items:center;gap:12px;font:800 42px Inter;color:${K.ink};opacity:${(0.35 + 0.65 * e).toFixed(2)}"><span style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:26px;background:${e > 0.5 ? K.terra : '#E6DCCB'};color:#fff;font:900 34px Inter;transform:scale(${(0.7 + 0.3 * e).toFixed(2)})">✓</span>${s}</div>`; }).join('');
-    const ep = ease((tl - 1.45) / 0.22);
+    const ep = ease((tl - 0.85) / 0.2);
     return `<div class="abs" style="left:150px;right:150px;top:560px;height:620px;border-radius:56px;background:${K.crema};box-shadow:0 30px 70px rgba(0,0,0,.45);border:14px solid #1d1b1a;overflow:hidden;opacity:${e0.toFixed(2)};transform:translateY(${((1 - e0) * 80).toFixed(0)}px)">`
       + `<div style="height:104px;display:flex;align-items:center;justify-content:center;font:800 58px Fraunces;color:${K.ink}"><span style="color:${K.terra}">My</span>City</div>`
       + `<div style="display:flex;gap:14px;justify-content:center">${foto}</div>`

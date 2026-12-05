@@ -49,9 +49,9 @@ const SOTTO = {
   via3:       { scena: 'portico',   ss: 0.4, v: 0.85, z: 1.3, px: 0.3, py: 0.4, luci: 'riaccendi' }, // parte buia, su «MyCity» si riaccende
   via4:       { scena: 'bottega',   ss: 0.0, v: 0.9, z: 1.06, py: 1 }, // sopra, la pagina disegnata col pane (sul telefono vero c'erano vestiti); py 1 toglie l'insegna storta
   luna:       { scena: 'serranda-scende', ss: 2.0, v: 0.85 }, // la serranda che scende = «a negozio chiuso»; da 2,0 s: posa diversa dalla salita e lamelle dritte (prima, a 1,6-2,0 s, ondeggiavano)
-  zero:       { scena: 'gennaio',   ss: 0.5, v: 0.8, z: 1.1 },  // «Entrare non costa niente»: il portico emiliano con chi entra (il banco era due volte)
+  zero:       { scena: 'gennaio',   ss: 0.5, v: 0.8, z: 1.1, caldo: true },  // «Entrare non costa niente»: il portico emiliano con chi entra (il banco era due volte)
   dieci:      { scena: 'banco',     ss: 0.0, v: 0.8, z: 1.1, py: 1 },  // «10%» e «solo su quello che vendi» sono una frase sola: il banco in due inquadrature di fila
-  sacchetto:  { scena: 'banco',     ss: 1.1, v: 0.9, z: 1.3, py: 1 }, // continua l'azione di «dieci», più stretto; py 1 e z 1.3 tengono fuori il volto
+  sacchetto:  { scena: 'banco',     ss: 1.1, v: 0.9, z: 1.5, py: 1 }, // continua l'azione di «dieci», molto più stretto (a 1,3 sembrava un salto); py 1 tiene fuori il volto
   pagina:     { scena: 'vetrina',   ss: 0.2, v: 0.9, z: 1.1 }, // la vetrina diventa la pagina che si compone (la bottega resta solo su «Qui si ordina»)
   pacco:      { scena: 'sacchetto', ss: 1.0, v: 0.9, z: 1.2, px: 0.6, py: 0.5 }, // DA RIFARE: casa americana, serve la clip nuova (firma di Nicola)
   clienti:    { scena: 'telefono',  ss: 0.7, v: 0.8, z: 1.15, px: 0.5, py: 0.5, sfoca: [330, 720, 520, 740] }, // lo schermo coi vestiti si sfoca, sopra c'è la lista
@@ -218,7 +218,7 @@ if (!VERO) {
     const z = c.z || 1, px = c.px ?? 0.5, py = c.py ?? 0.5, v = c.v || 1;
     // la scena si ripete (split) perché lo stesso ingresso serve a più inquadrature
     fl.push(`[${IDX[c.scena]}:v]trim=start=${c.ss},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=4,setpts=PTS/${v},${v < 0.75 ? 'framerate=fps=' : 'fps='}${FPS},trim=end_frame=${Math.round(sh.d * FPS)},setpts=PTS-STARTPTS,`
-      + `scale=${Math.ceil(1080 * z / 2) * 2}:${Math.ceil(1920 * z / 2) * 2}:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*${px}:(ih-1920)*${py},${c.flip ? 'hflip,' : ''}setsar=1,format=yuv420p${c.luci ? luciPortico(k, c, c.luci, LUCI2 || piano.clac.slice(0, 3).map((t) => +(t - sh.t0).toFixed(3))) : ''}${c.sfoca ? sfoca(k, c.sfoca) : ''}[s${k}]`);
+      + `scale=${Math.ceil(1080 * z / 2) * 2}:${Math.ceil(1920 * z / 2) * 2}:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*${px}:(ih-1920)*${py},${c.flip ? 'hflip,' : ''}setsar=1,format=yuv420p${c.caldo ? ',colorbalance=rs=0.10:gs=0.02:bs=-0.12:rm=0.08:bm=-0.10,eq=saturation=1.15' : ''}${c.luci ? luciPortico(k, c, c.luci, LUCI2 || piano.clac.slice(0, 3).map((t) => +(t - sh.t0).toFixed(3))) : ''}${c.sfoca ? sfoca(k, c.sfoca) : ''}[s${k}]`);
   });
   // ogni ingresso è usato più volte: lo si moltiplica con split
   const usi = SCENE.map((sc) => piano.shots.filter((x) => SOTTO[x.id].scena === sc).length);
