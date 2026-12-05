@@ -18,7 +18,7 @@ Le porta a Nicola l'AD, quando vuole lui: la regia non si ferma per queste.
 
 ## Cosa devi fare
 Chi la legge: l'AD, che porta queste domande a Nicola quando lui vuole (messaggio dell'AD alla regia del 5/12 alle 08:00).
-La card «Rispondi alle domande che fanno entrare altri difetti del sito nella riparazione» è in AZIONI-IN-ATTESA.md dal 2026-12-05 08:40.
+La card «Rispondi alle domande sui difetti del sito» è in AZIONI-IN-ATTESA.md dal 2026-12-05 08:40.
 Niente adesso. Quando Nicola risponde, la risposta va in un file per `perimetro --risposte`.
 
 ## Cosa non ho verificato

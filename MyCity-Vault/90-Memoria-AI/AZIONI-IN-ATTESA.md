@@ -2288,13 +2288,10 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-## Rispondi alle domande che fanno entrare altri difetti del sito nella riparazione (aggiunta 2026-12-05 08:40)
-- **Reparto:** @tech, con la regia della riparazione del sito.
-- **Colore:** 🟡. Sono scelte sul sito, senza soldi: ogni risposta fa entrare una voce in un'onda di riparazione.
-- **Il perché:** nell'onda 1 della riparazione del 4/12, 32 voci non le poteva chiudere un riparatore da solo. 26 aspettano una tua scelta e 6 non sono codice. Per esempio, per il bloccante «ogni unione su main va online senza aspettare la CI» bisogna spegnere il rilascio automatico, e la scelta è tua.
-- **Contenuto:** le domande, raggruppate e accorciate, sono in consegne/riparazioni/2026-12-04-duecento/per-nicola.md. Te le porta l'AD quando vuoi: l'onda 2 non le aspetta. Le risposte vanno in un file per `perimetro --risposte`.
-- **Cosa cambia:** le voci a cui rispondi entrano nella prossima onda di riparazione invece di restare aperte, e il numero dei difetti del sito scende ancora.
-- **Se va bene:** rispondi alle domande in chat con l'AD, anche solo a quelle che ti interessano.
+## Rispondi alle domande sui difetti del sito (2026-12-05 08:40)
+- **Contenuto:** 32 voci in consegne/riparazioni/2026-12-04-duecento/per-nicola.md.
+- **Cosa cambia:** le voci entrano in riparazione.
+- **Se va bene:** rispondi all'AD.
 
 ---
 
@@ -2435,9 +2432,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-| 179 | 2026-08-28 12:13 | @tech | Merge PR #853 ad-mycity → main | 🔴 | https://github.com/NicolaeRotaru/ad-mycity/pull/853 | github | ✅ fatto: unita da Nicola il 2026-08-28 10:56 (letto su GitHub il 2026-10-10) | Il codice in anteprima va online su Vercel (Pannello) dopo il merge. | Dopo Approva: merge automatico + deploy; VPS si allinea al prossimo watch-main. |
-
----
-
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 168.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 169.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.
