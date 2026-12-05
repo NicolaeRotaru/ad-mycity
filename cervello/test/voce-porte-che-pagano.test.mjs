@@ -7,7 +7,8 @@
 //   · voce.mjs senza --copione non parte (2); con un copione rosso esce 1; con un testo che non viene dal copione esce 2;
 //     in tutti e tre i casi fetch non viene chiamato. Con un copione verde lo chiama una volta e scrive la voce.
 //   · voce.mjs con il copione detto due volte esce 2 (collaudo W3); con OPZIONI fuori dall'elenco chiuso, o speed diverso
-//     da 1, esce 2 senza chiamare (W4); con stability 0,5 chiama, e il corpo porta quella e basta.
+//     da 1, esce 2 senza chiamare (W4, X5); con stability 0,5 chiama, e il corpo porta quella e basta. Con un modello che
+//     non è ElevenLabs, un'istruzione libera o una regia di pause e velocità esce 2 senza chiamare (X4).
 //   · genera-voce.mjs con un reel rosso esce 1 prima di caricare chi paga, e con le cifre esce 2. Con i pacchetti `ai` e
 //     `@ai-sdk/gateway` finti (W5) arriva davvero al punto in cui si paga: un reel verde fa dire una frase per scena, un reel
 //     rosso con una scena già fatta e le altre da fare si ferma lo stesso. Gira da una COPIA in una cartella temporanea:
@@ -26,14 +27,14 @@ const RADICE = resolve(QUI, "..", "..");
 const VOCE = join(RADICE, "consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/voce.mjs");
 const GENERA = join(RADICE, "creativi/studio-social/genera-voce.mjs");
 
-function voce(args, copione, { opzioni } = {}) {
+function voce(args, copione, { opzioni, modello = "elevenlabs/eleven-v3" } = {}) {
   const dir = cartella("voce-porta-");
   const finti = attrezziFinti(dir);
   const out = join(dir, "voce.mp3");
   const conCopione = copione === undefined ? [] : ["--copione", scrivi(dir, "copione.json", copione)];
   const env = { ...finti.env };
   if (opzioni !== undefined) env.OPZIONI = opzioni; else delete env.OPZIONI;
-  const r = spawnSync(process.execPath, ["--import", finti.importa, VOCE, ...conCopione, "elevenlabs/eleven-v3", "EXAVITQu4vr4xnSDxMaL", out, ...args], { encoding: "utf8", env, cwd: dir });
+  const r = spawnSync(process.execPath, ["--import", finti.importa, VOCE, ...conCopione, modello, "EXAVITQu4vr4xnSDxMaL", out, ...args], { encoding: "utf8", env, cwd: dir });
   const esito = { r, out: existsSync(out), fetch: righe(finti.segni.fetch), corpi: righe(finti.segni.corpi).map((c) => JSON.parse(c)) };
   rmSync(dir, { recursive: true, force: true });
   return esito;
@@ -78,9 +79,27 @@ test("voce.mjs col copione detto due volte: esce 2 senza chiamare (collaudo W3)"
   }
 });
 
-test("voce.mjs con OPZIONI: solo le impostazioni dell'elenco, speed solo 1 (collaudo W4)", () => {
+test("voce.mjs: solo modelli ElevenLabs, nessuna istruzione libera, nella regia solo i toni (collaudo X4)", () => {
+  const altro = voce([TESTO_F], COPIONE_F, { modello: "openai/gpt-4o-mini-tts" });
+  assert.equal(altro.r.status, 2, altro.r.stdout + altro.r.stderr);
+  assert.match(altro.r.stderr, /non è ElevenLabs/);
+  const istruita = voce([TESTO_F, "Parla lentissimo, con lunghe pause fra le frasi"], COPIONE_F);
+  assert.equal(istruita.r.status, 2, istruita.r.stdout + istruita.r.stderr);
+  assert.match(istruita.r.stderr, /istruzioni/);
+  const lenta = voce([COPIONE_F.frasi.filter((f) => !COPIONE_F.via.includes(f)).join(" [long pause] [slowly] ")], COPIONE_F);
+  assert.equal(lenta.r.status, 2, lenta.r.stdout + lenta.r.stderr);
+  assert.match(lenta.r.stdout, /regia/);
+  for (const e of [altro, istruita, lenta]) assert.deepEqual(e.fetch, [], "nessuna chiamata");
+  const tono = voce([`[serious] ${TESTO_F}`], COPIONE_F, { modello: "elevenlabs/eleven-v4" });
+  assert.equal(tono.r.status, 0, tono.r.stdout + tono.r.stderr);
+  assert.equal(tono.fetch.length, 1, "un tono ammesso e un modello ElevenLabs passano");
+});
+
+test("voce.mjs con OPZIONI: solo le impostazioni dell'elenco, speed solo 1 (collaudo W4, X5)", () => {
   for (const o of ['{"elevenlabs":{"voiceSettings":{"speed":0.7}}}', '{"elevenlabs":{"voiceSettings":{"stability":0.5,"rate":2}}}',
-    '{"elevenlabs":{"voiceSettings":{"stability":3}}}', '{"elevenlabs":{"voiceSettings":{}},"openai":{"speed":0.5}}', "{non è json"]) {
+    '{"elevenlabs":{"voiceSettings":{"stability":3}}}', '{"elevenlabs":{"voiceSettings":{}},"openai":{"speed":0.5}}', "{non è json",
+    // X5: la velocità infilata accanto a voiceSettings, con un altro nome
+    '{"elevenlabs":{"voiceSettings":{},"voice_settings":{"speed":0.7}}}']) {
     const e = voce([TESTO_F], COPIONE_F, { opzioni: o });
     assert.equal(e.r.status, 2, `${o}: ${e.r.stdout}${e.r.stderr}`);
     assert.deepEqual(e.fetch, [], `${o}: nessuna chiamata`);

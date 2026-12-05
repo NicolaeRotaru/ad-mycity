@@ -10,6 +10,8 @@
 // intero, e che quello che non sa misurare esca 2. Dal secondo collaudo (5/12 notte): una parola in maiuscolo non si compita
 // (W1), sui cinque reel ElevenLabs già fatti la stima non sta sotto la voce vera (W2), il testo non ripete il copione (W3),
 // la deroga ha un tetto di 40 s e il numero di Nicola (W7), l'apostrofo curvo vale quello dritto (W8), « - » vale «—» (W9).
+// Dal terzo collaudo: la deroga vuole i secondi in cifre (X2), virgolette e lineette non fermano (X3), nella regia
+// solo i toni (X4), le sigle PMI, IGP, CNA, ATM e CIE (X6).
 // Le risposte attese non vengono dalla funzione sotto esame: le sillabe sono quelle contate da sillabe() di parlato.py
 // (un'altra implementazione, in Python), i secondi del montato li ha dati parlato.py sulla presa F vera.
 // Le mutazioni che lo dimostrano stanno nel referto del 5/12 per cervello/mutanti.json.
@@ -17,10 +19,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { rmSync } from "node:fs";
+import { rmSync, readFileSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { contaSillabe, pauseDentro, stimaDurata, testoDalCopione, valutaDeroga, codice, copioneDelReel } from "../durata-copione.mjs";
+import { contaSillabe, pauseDentro, stimaDurata, testoDalCopione, valutaDeroga, codice, copioneDelReel, regiaStorta } from "../durata-copione.mjs";
 import { msDaTimbro } from "../ora-piacenza.mjs";
 import { FRASI3, COPIONE_F, F_UNITE, SILLABE_F_PYTHON, MONTATO_F, MONTATO_F_UNITE, REEL_ELEVENLABS, voceVera, cartella, scrivi } from "./copioni-voce.mjs";
 
@@ -38,7 +40,9 @@ test("le sillabe sono quelle di parlato.py (la velocità 5,42 è misurata con qu
 });
 
 test("le sigle e i domini si contano come si dicono (collaudo V6)", () => {
-  const attesi = { "MyCity": 3, "My City": 3, "MY CITY": 3, "mycity.it": 6, "QR": 3, "SMS": 6, "PDF": 4, "URL": 5, "USB": 4, "AI": 2, "ok": 2, "c'è": 1, "c’è": 1, "ENTRO": 2, "TUOI": 1 };
+  const attesi = { "MyCity": 3, "My City": 3, "MY CITY": 3, "mycity.it": 6, "QR": 3, "SMS": 6, "PDF": 4, "URL": 5, "USB": 4, "AI": 2, "ok": 2, "c'è": 1, "c’è": 1, "ENTRO": 2, "TUOI": 1,
+    // X6: le sigle con le vocali che si dicono lettera per lettera; «POV» e «USA» restano parole
+    "PMI": 4, "IGP": 3, "CNA": 4, "ATM": 4, "CIE": 3, "POV": 1, "USA": 2 };
   for (const [t, n] of Object.entries(attesi)) assert.equal(contaSillabe(t), n, `«${t}»: a voce sono ${n} sillabe`);
   assert.equal(contaSillabe("Scrivici su WhatsApp, o inquadra il QR."), contaSillabe("Scrivici su WhatsApp, o inquadra il") + 3);
 });
@@ -126,7 +130,12 @@ test("la deroga vale solo con frase, data vera e passata, e «fino_a»; e solo f
   assert.equal(conDeroga({ ...FIRMATA, frase: "Va bene fino a 41 secondi, è il lancio.", fino_a: 41 }).verdetto, "rosso", "oltre 40 s nessuna deroga copre");
   assert.equal(conDeroga({ ...FIRMATA, fino_a: 35 }).verdetto, "rosso", "la frase dice 34: «fino_a» 35 non è quello che ha firmato");
   assert.equal(conDeroga({ ...FIRMATA, frase: "Va bene fino a 33,6 secondi.", fino_a: 33.6 }).verdetto, "deroga", "la virgola dei decimali si legge");
-  assert.equal(conDeroga({ ...FIRMATA, frase: "Va bene così, è il reel di lancio.", fino_a: 34 }).verdetto, "deroga", "senza numeri nella frase vale il tetto dei 40");
+  // X2: senza cifre nella frase i secondi li sceglierebbe chi scrive il copione, fino a 40
+  for (const frase of ["Va bene così, è il reel di lancio.", "Ok, vai.", "Va bene fino a trentaquattro secondi."]) {
+    const d = valutaDeroga({ ...FIRMATA, frase, fino_a: 34 }, 33.56, { adessoMs: ADESSO });
+    assert.equal(d.valida, false, `«${frase}»: senza cifre la deroga non vale`);
+    assert.match(d.perche, /in cifre/);
+  }
 });
 
 test("il comando: rosso esce 1 con stima, tetto e cosa fare; la deroga si stampa sempre", () => {
@@ -199,6 +208,25 @@ test("il testo pagato non può ripetere le frasi del copione (collaudo W3), e l'
   const dritto = { frasi: ["C'è tempo fino al sei.", "Dov'è la vetrina?"] };
   assert.equal(testoDalCopione("C’è tempo fino al sei. Dov’è la vetrina?", dritto).ok, true, "chi copia da un documento ha l'apostrofo curvo");
   assert.equal(testoDalCopione("Il sei gennaio… queste luci si spengono.", FRASI3).ok, true, "«…» vale «...»");
+  // X3: virgolette, lineette e puntini attaccati non cambiano le parole né le pause
+  const segni = { frasi: ["Dicono «basta» — e invece no.", "Ecco... ci siamo."] };
+  for (const testo of ['Dicono "basta" — e invece no.', "Dicono “basta” – e invece no.", "Dicono «basta» - e invece no.", "Dicono basta—e invece no.", "Ecco...ci siamo.", "Ecco … ci siamo."]) {
+    assert.equal(testoDalCopione(testo, segni).ok, true, `«${testo}» è lo stesso testo del copione`);
+  }
+  assert.equal(testoDalCopione("Il wi fi è gratis.", { frasi: ["Il wi-fi è gratis."] }).ok, false, "il trattino dentro una parola resta");
+});
+
+test("nella regia fra parentesi quadre passano solo i toni del copione 3: pause e velocità escono 2 (collaudo X4)", () => {
+  const PROVE = resolve(QUI, "..", "..", "consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce");
+  for (const f of ["testo-frasi3.txt", "testo-prova.txt"]) assert.deepEqual(regiaStorta(readFileSync(join(PROVE, f), "utf8")), [], `${f}: i suoi toni devono essere ammessi`);
+  const tutto = COPIONE_F.frasi.join(" ");
+  assert.equal(testoDalCopione(`[serious] ${tutto}`, COPIONE_F).ok, true);
+  for (const tag of ["[long pause]", "[slowly]", "[pause]", "[Slowly]", "[sighs]"]) {
+    const t = testoDalCopione(COPIONE_F.frasi.join(` ${tag} `), COPIONE_F);
+    assert.equal(t.ok, false, `${tag} fra le frasi allunga la voce senza che la stima lo veda`);
+    assert.match(t.perche, /regia/);
+    assert.equal(codice(stimaDurata({ frasi: [`${tag} Ciao a tutti.`] })), 2, `${tag} dentro il copione: non lo so misurare`);
+  }
 });
 
 test("il reel del calendario: una frase per scena con la voce, 0,3 s fra le scene e 0,4 s per scena", () => {

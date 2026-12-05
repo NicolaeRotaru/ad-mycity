@@ -1,5 +1,5 @@
 // Genera una voce con l'AI Gateway di Vercel (ElevenLabs, Microsoft, Fish…). È SPESA VERA: è la porta che paga.
-// uso: node voce.mjs --copione <copione.json> <modello> <voce|-> <file.mp3> <testo> [istruzioni]
+// uso: node voce.mjs --copione <copione.json> <elevenlabs/modello> <voce|-> <file.mp3> <testo>
 //
 // Freno sulla durata (5/12/2026 sera, lezione L-2026-1205-09, collaudo V4). La presa F del 4/12 da 34,1 s è
 // stata fatta proprio da qui, senza nessun controllo, e poi tagliata a voce già pagata. Adesso, prima della
@@ -9,6 +9,8 @@
 // OPZIONI (variabile d'ambiente, JSON) accetta solo `{"elevenlabs":{"voiceSettings":{...}}}` con stability,
 // similarityBoost e style fra 0 e 1, useSpeakerBoost vero/falso, e speed solo uguale a 1: la stima è tarata a
 // velocità 1, e «speed: 0.7» farebbe di 29,47 s circa 42 (collaudo W4). Ogni altra chiave esce 2, prima di pagare.
+// Solo modelli «elevenlabs/…» e nessuna istruzione libera (collaudo X4): «Parla lentissimo» a un altro modello allunga
+// la voce senza che la stima lo veda. La regia fra parentesi quadre la controlla il freno: solo i toni ammessi.
 // Exit: 0 voce scritta · 1 copione rosso o chiamata fallita · 2 non ho potuto misurare (manca il copione, testo che non torna…)
 import { writeFileSync } from 'node:fs';
 import { controllaPrimaDiPagare } from '../../../../../../cervello/durata-copione.mjs';
@@ -19,7 +21,7 @@ const copione = ic >= 0 ? argv[ic + 1] : undefined;
 const resto = ic >= 0 ? argv.filter((_, i) => i !== ic && i !== ic + 1) : argv;
 const [model, voice, out, text, instructions] = resto;
 if (!copione || !model || !out || !text) {
-  console.error('Uso: node voce.mjs --copione <copione.json> <modello> <voce|-> <file.mp3> <testo> [istruzioni]');
+  console.error('Uso: node voce.mjs --copione <copione.json> <elevenlabs/modello> <voce|-> <file.mp3> <testo>');
   console.error('Senza il copione non parto: prima di pagare devo sapere quanto durerà il reel.');
   process.exit(2);
 }
@@ -42,7 +44,9 @@ function opzioniStorte(testo) {
   }
   return null;
 }
-const storte = opzioniStorte(process.env.OPZIONI);
+const storte = !/^elevenlabs\/[\w.-]+$/.test(model) ? `il modello «${model}» non è ElevenLabs: la velocità della stima è misurata solo lì`
+  : instructions !== undefined ? 'niente istruzioni libere al modello: un «parla piano» allunga la voce che ho misurato'
+  : opzioniStorte(process.env.OPZIONI);
 if (storte) {
   console.error(`Non chiamo la voce: ${storte}. Non ho misurato una voce così.`);
   process.exit(2);
@@ -56,7 +60,6 @@ if (freno.codice !== 0) {
 
 const body = { text, outputFormat: 'mp3', language: 'it' };
 if (voice && voice !== '-') body.voice = voice;
-if (instructions) body.instructions = instructions;
 if (process.env.OPZIONI) body.providerOptions = JSON.parse(process.env.OPZIONI);
 const r = await fetch('https://ai-gateway.vercel.sh/v4/ai/speech-model', {
   method: 'POST',

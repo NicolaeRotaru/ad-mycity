@@ -27,7 +27,7 @@
 // grammatica («gennaio» fa 2, non 3; niente sinalefe fra le parole): la velocità è tarata su quel
 // conto, quindi le due cose vanno insieme. In più di parlato.py (collaudo del 5/12 sera, V6):
 //   · le sigle si leggono lettera per lettera: le parole senza vocali («QR» = cu-erre, «SMS» = esse-
-//     emme-esse, «PDF») e le poche sigle con vocali di SIGLE_CON_VOCALI («AI», «URL», «USB»…). Tutto
+//     emme-esse, «PDF») e le poche sigle con vocali di SIGLE_CON_VOCALI («AI», «URL», «PMI», «IGP»…). Tutto
 //     il resto si legge come parola, maiuscolo o no: lo standard chiede tre parole in maiuscolo dove
 //     battere («PERÒ», «PUÒ», «MESE»), e non vanno compitate (collaudo W1). «IVA» si dice «iva»;
 //   · un dominio si legge col «punto»: «mycity.it» = mai-si-ti-pun-to-it, 6;
@@ -42,9 +42,21 @@
 //     costo per scena fino a 0,39 s per scena: mc-2026-12-06-virale 27,67 contro 24,95 (8 scene),
 //     sdg-2026-12-10-virale 25,60 contro 22,86 (7), sdg-2026-12-14-virale 29,29 contro 27,55 (8). Con
 //     0,4 s tutti e cinque stanno sotto la stima; il più stretto è sdg-2026-12-10 (25,66 contro 25,60).
-//     ⚠️ Il prezzo: sdg-2026-12-14, voce vera 29,29 s, oggi uscirebbe rosso (30,75). La voce di quel reel
-//     è già fatta, quindi il freno non lo riguarda; ma un reel così, da rifare, andrebbe accorciato.
-//     I reel fatti con Kokoro (altro motore, non passano da qui) restano sopra la stima già senza.
+//     ⚠️ Il prezzo, contato dal terzo collaudo su 10 voci ElevenLabs già fatte (le 5 della taratura e 5
+//     fuori campione; in tre di queste il collaudo ha scritto le cifre in lettere). Nessuna voce vera
+//     supera la stima, ma 5 su 10 escono rosse e tutte e 10 stanno sotto 29,5 s:
+//       taratura      mc-2026-12-03 21,76 → 26,87 verde · mc-2026-12-06 27,67 → 28,15 verde ·
+//                     sdg-2026-12-06 22,23 → 25,07 verde · sdg-2026-12-10 25,60 → 25,66 verde ·
+//                     sdg-2026-12-14 29,29 → 30,75 ROSSO
+//       fuori campione sdg-2026-12-04 27,39 → 30,67 ROSSO · mc-2026-12-10 28,56 → 30,46 ROSSO ·
+//                     mc-2026-12-12 26,30 → 27,90 verde · campagna del 7/12 voce A 29,01 → 31,90 ROSSO ·
+//                     campagna del 7/12 voce C 27,36 → 31,90 ROSSO (stesso testo della A: 4 testi rossi su 9)
+//     Il silenzio che porta ogni pezzo varia molto da un reel all'altro: una costante tarata sul caso
+//     peggiore è giusta per quello e troppo severa per gli altri. Sbaglia dal lato sicuro (non fa pagare
+//     niente che non doveva); la scelta fra tenerla e abbassarla è di Nicola (collaudo X1). Il montaggio
+//     arrotonda ogni scena al mezzo secondo in su, quindi qualcuno di quei rossi può essere giusto per il
+//     reel montato: non è misurato. I reel fatti con Kokoro (altro motore, non passano da qui) restano
+//     sopra la stima già senza costo per scena.
 //   · Velocità 5,42 sillabe al secondo: la voce standard, `creativi/studio-social/voci/
 //     mc-2026-12-07-campagna-parlato/battute.json` (13 frasi, 136 sillabe in 25,09 s di parlato).
 //     ⚠️ È anche l'unica voce con i tempi frase per frase: sul totale delle sillabe la prova è
@@ -69,8 +81,9 @@
 //   "deroga_durata": { "frase": "<la frase di Nicola, parola per parola>", "data": "AAAA-MM-GG HH:MM",
 //                      "fino_a": 31.5 }
 // Vale solo se ha tutte e tre le cose: la frase (almeno due parole), una data vera con l'ora e non nel
-// futuro (ora di Piacenza), e `fino_a`, i secondi che Nicola ha concesso: al massimo 40 s, e se la frase
-// scrive dei numeri, uno di quelli (collaudo W7: «fino a 34 secondi» con `fino_a: 1e9`). Sopra `fino_a` la deroga non
+// futuro (ora di Piacenza), e `fino_a`, i secondi che Nicola ha concesso: al massimo 40 s, e uguale a uno
+// dei numeri che la frase scrive IN CIFRE (collaudo W7 e X2: «fino a 34 secondi» con `fino_a: 1e9`, «Ok, vai.»
+// con `fino_a: 40`). Una frase senza cifre non basta: i secondi li scrive Nicola. Sopra `fino_a` la deroga non
 // copre più: un copione allungato dopo la firma torna rosso. Il comando la stampa SEMPRE, anche
 // quando la stima è sotto il tetto. Nessuno la scrive al posto di Nicola.
 //
@@ -107,7 +120,17 @@ const NON_CONTABILI = /[0-9%€$£&@+=#*/\\]/;
 const LETTERE = { a: 1, b: 1, c: 1, d: 1, e: 1, f: 2, g: 1, h: 2, i: 1, j: 3, k: 2, l: 2, m: 2, n: 2, o: 1, p: 1, q: 1, r: 2, s: 2, t: 1, u: 1, v: 1, w: 3, x: 1, y: 3, z: 2 };
 // le sole sigle CON vocali che si dicono lettera per lettera (scritte in maiuscolo). Quelle senza vocali
 // («QR», «SMS», «PDF») si riconoscono da sole; tutte le altre parole in maiuscolo si leggono come parole.
-export const SIGLE_CON_VOCALI = new Set("AI IA UE ID URL USB ASL CEO".split(" "));
+export const SIGLE_CON_VOCALI = new Set("AI IA UE ID URL USB ASL CEO PMI IGP CNA ATM CIE".split(" "));
+// («POV» resta parola: letta così va d'accordo con la voce vera. «USA» pure: in maiuscolo può essere il verbo.)
+
+// La regia ammessa fra parentesi quadre: solo i toni, presi dai tag del copione 3 (prove-voce/testo-frasi3.txt,
+// 5/12/2026). Pause e velocità («[long pause]», «[slowly]») allungano la voce senza che la stima lo veda: escono 2
+// (collaudo X4). Un tono nuovo si aggiunge qui, dopo averlo sentito.
+export const TONI_AMMESSI = new Set(["serious", "excited", "warmly", "cheerfully", "confident"]);
+/** I tag di regia che non sono un tono ammesso, così come sono scritti. */
+export function regiaStorta(testo) {
+  return (String(testo ?? "").match(/\[[^\]]*\]/g) || []).filter((t) => !TONI_AMMESSI.has(t.slice(1, -1).trim().toLowerCase()));
+}
 
 /** Toglie la regia fra parentesi quadre («[serious]»): non si dice. */
 export function senzaRegia(testo) {
@@ -147,7 +170,7 @@ export function pauseDentro(testo) {
 
 /**
  * Una deroga vale solo con: la frase di Nicola (almeno due parole), una data vera con l'ora e non nel
- * futuro, e `fino_a` (i secondi concessi, al massimo 40, e uno dei numeri della frase se ne scrive);
+ * futuro, e `fino_a` (i secondi concessi, al massimo 40, e uno dei numeri che la frase scrive in cifre);
  * e solo se la stima sta entro `fino_a`.
  */
 export function valutaDeroga(deroga, stima, { adessoMs = Date.now() } = {}) {
@@ -163,7 +186,8 @@ export function valutaDeroga(deroga, stima, { adessoMs = Date.now() } = {}) {
   if (!(typeof fino === "number" && Number.isFinite(fino) && fino > 0)) return no("manca «fino_a», i secondi che Nicola ha concesso: senza, la deroga varrebbe per qualunque durata");
   if (fino > FINO_A_MASSIMO) return no(`«fino_a» = ${virgola(fino)} s: oltre ${FINO_A_MASSIMO} s non è più un reel, nessuna deroga lo copre`);
   const scritti = (frase.match(/\d+(?:[.,]\d+)?/g) || []).map((n) => Number(n.replace(",", ".")));
-  if (scritti.length && !scritti.some((n) => Math.abs(n - fino) < 0.005)) return no(`«fino_a» = ${virgola(fino)} s, ma la frase di Nicola dice ${scritti.map((n) => virgola(n)).join(" o ")}: vale il numero che ha scritto lui`);
+  if (!scritti.length) return no("la frase di Nicola non scrive i secondi in cifre: senza, «fino_a» lo deciderebbe chi scrive il copione");
+  if (!scritti.some((n) => Math.abs(n - fino) < 0.005)) return no(`«fino_a» = ${virgola(fino)} s, ma la frase di Nicola dice ${scritti.map((n) => virgola(n)).join(" o ")}: vale il numero che ha scritto lui`);
   if (stima > fino) return no(`la stima ${virgola(stima)} s supera i ${virgola(fino)} s concessi`);
   return { valida: true, perche: "", frase, data, fino_a: fino };
 }
@@ -191,6 +215,8 @@ export function stimaDurata(copione, { velocita = VELOCITA, coda = CODA, tetto =
   const base = copione.pausa_base ?? PAUSA_BASE;
   const dette = frasi.filter((f) => typeof f === "string" && !via.has(f));
   if (!dette.length) return nonMisurato("nessuna frase da dire: zero frasi misurate non è un verde");
+  const regia = frasi.filter((f) => typeof f === "string").flatMap(regiaStorta);
+  if (regia.length) return nonMisurato(`regia che non è un tono: ${[...new Set(regia)].join(" ")}. Pause e velocità allungano la voce e io non le misuro; ammessi solo ${[...TONI_AMMESSI].map((t) => `[${t}]`).join(" ")}`);
   const strane = dette.filter((f) => NON_CONTABILI.test(senzaRegia(f)));
   if (strane.length) return nonMisurato(`cifre o simboli che non so contare in sillabe: ${strane.map((f) => `«${f}»`).join(", ")}. Scrivili in lettere, come si dicono`);
 
@@ -243,8 +269,15 @@ export function stimaDurata(copione, { velocita = VELOCITA, coda = CODA, tetto =
   }
 }
 
-// l'apostrofo curvo e quello dritto sono lo stesso segno, e «…» vale «...» (chi copia da un documento li cambia: W8)
-const normale = (t) => senzaRegia(t).toLowerCase().replace(/[’‘ʼ`´]/g, "'").replace(/…/g, "...").replace(/\s+/g, " ").trim();
+// Chi copia il testo da un documento cambia i segni senza cambiare le parole né le pause (W8, X3): l'apostrofo
+// curvo vale quello dritto; le virgolette di ogni tipo non si dicono e si tolgono; ogni lineetta fra due parole
+// («—», «–», « - ») vale « — »; «…» vale «...», con o senza spazio dopo. Il trattino dentro una parola resta.
+const normale = (t) => senzaRegia(t).toLowerCase()
+  .replace(/[’‘ʼ`´]/g, "'")
+  .replace(/["«»“”„‟‹›]/g, "")
+  .replace(/\s*[–—‒―]\s*|\s+-\s+/g, " — ")
+  .replace(/…/g, "...").replace(/\s*\.{3,}\s*/g, "... ")
+  .replace(/\s+/g, " ").trim();
 
 /**
  * Il testo che si sta per pagare è fatto di frasi di questo copione, una dopo l'altra?
@@ -259,6 +292,8 @@ export function testoDalCopione(testo, copione) {
   const frasi = [...restano.keys()].sort((a, b) => b.length - a.length);
   const t = normale(testo);
   if (!t) return { ok: false, perche: "il testo è vuoto" };
+  const regia = regiaStorta(testo);
+  if (regia.length) return { ok: false, perche: `nel testo c'è regia che non è un tono (${[...new Set(regia)].join(" ")}): pause e velocità allungano la voce misurata` };
   let p = 0;
   while (p < t.length) {
     if (t[p] === " ") { p++; continue; }
