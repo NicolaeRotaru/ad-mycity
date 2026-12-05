@@ -58,7 +58,7 @@ const SOTTO = {
   // seconda riunione (5/12 sera): il portico vuoto di gennaio va sul mese vuoto, una volta sola (giudice: prima compariva due volte)
   mesevuoto:  { scena: 'gennaio',   ss: 0.3, v: 0.85, z: 1.1, spingi: 0.04 }, // «Arriva il mese vuoto»: freddo, senza il colore caldo
   pagina:     { scena: 'vetrina',   ss: 0.2, v: 0.9, z: 1.1 }, // «Mandi le foto: la pagina la scriviamo noi»: la vetrina diventa la pagina che si compone
-  consegne:   { scena: 'banco',     ss: 0.0, v: 0.8, z: 1.1, py: 1 },  // «Le consegne le porta Nicola, in bici»: le mani che incartano l'ordine
+  consegne:   { scena: 'banco',     ss: 0.0, v: 0.8, z: 1.1, py: 1 },  // «Le consegne le facciamo noi, in bici»: le mani che incartano l'ordine
   zero:       { scena: 'bottega',   ss: 0.6, v: 0.9, z: 1.3, py: 0.75, spingi: 0.04 },  // «Entrare è gratis»: dentro la bottega, sul banco del pane
   nonvendi:   { scena: 'bottega',   ss: 1.7, v: 0.9, z: 1.55, py: 0.8, spingi: 0.04 }, // «Se non vendi, non paghi»: la stessa bottega, più vicina
   dieci:      { scena: 'banco',     ss: 1.2, v: 0.8, z: 1.5, py: 1 }, // «Se vendi su MyCity, il dieci per cento»: il pacco da vicino; py 1 tiene fuori il volto
@@ -141,17 +141,17 @@ if (PARLATO) {
   // dal copione della seconda riunione la voce parte da «Il sei gennaio...»: via1 dura fino a poco prima di «queste»,
   // e la vetrina vicina si spegne 0,3 s prima del taglio (al massimo a 1 s, come prima), nella pausa dei puntini
   GANCIO = +Math.max(0.4, Math.min(1.0, t0[1] - 0.3)).toFixed(3);
-  const fine = fr(B[B.length - 1].fine + 0.2); // il video taglia subito dopo «Ti risponde Nicola» e ricomincia (giudice creativo: niente secondo fermo)
+  const fine = fr(B[B.length - 1].fine + 0.2); // il video taglia subito dopo «Ti rispondiamo noi» e ricomincia (giudice creativo: niente secondo fermo)
   const durate = Object.fromEntries(AGGANCI.map(([id], i) => [id, +((i + 1 < t0.length ? t0[i + 1] : fine) - t0[i]).toFixed(4)]));
   const via2 = t0[1], spegni = quando('si spengono');
   // i tre «clac» un po' prima, così la via resta buia più a lungo prima del taglio su «Però» (giudice creativo)
   const luciVia2 = [-0.07, 0.08, 0.23].map((r) => +(spegni + r - via2).toFixed(3)); LUCI2 = luciVia2;
   if (SOLO_SCRITTO) durate.nonvendi = 0; // 0 = l'inquadratura non c'è (window.versione la salta)
   if (Object.values(durate).some((d) => d > 0 && d < 0.6)) throw new Error('Un\'inquadratura verrebbe più corta di 0,6 s: ' + JSON.stringify(durate));
-  // «Ti risponde Nicola» compare sotto il cartello quando la voce lo dice, non prima; la scritta dei clienti cambia su «E restano tuoi»
+  // «Ti rispondiamo noi» compare sotto il cartello quando la voce lo dice, non prima; la scritta dei clienti cambia su «E restano tuoi»
   // il «10%» compare quando la voce dice «il dieci»; «Vedi chi ti compra» quando lo dice
   const iC = AGGANCI.findIndex(([id]) => id === 'clienti'), iD = AGGANCI.findIndex(([id]) => id === 'dieci');
-  const tempi = { nicola: +(quando('Ti risponde') - 0.1 - t0[t0.length - 1]).toFixed(3), restano: +(quando('E restano') - 0.1 - t0[iC]).toFixed(3),
+  const tempi = { nicola: +(quando('Ti rispond') - 0.1 - t0[t0.length - 1]).toFixed(3), restano: +(quando('E restano') - 0.1 - t0[iC]).toFixed(3),
     vedi: +(quando('vedi chi') - 0.1 - t0[iC]).toFixed(3), dieci: +(quando('il dieci') - 0.05 - t0[iD]).toFixed(3), zeroSolo: SOLO_SCRITTO };
   piano = await page.evaluate(([n, a, l, k]) => window.versione(n, a, l, k), [VERSIONE, durate, luciVia2, tempi]);
   console.log('voce parlata: inquadrature', durate, 'luci via2', luciVia2);
@@ -190,7 +190,7 @@ if (VERO) {
 }
 if (PROVA) {
   for (const s of piano.shots) { await page.evaluate((t) => window.render(t), s.t0 + Math.min(s.d - 0.05, 0.9)); await page.screenshot({ path: join(TMP, `p-${String(piano.shots.indexOf(s) + 1).padStart(2, '0')}.png`), omitBackground: VERO });
-    // e una seconda foto alla fine: le scritte che cambiano a metà (il 10%, «restano tuoi», «Ti risponde Nicola») si vedono solo lì
+    // e una seconda foto alla fine: le scritte che cambiano a metà (il 10%, «restano tuoi», «Ti rispondiamo noi») si vedono solo lì
     await page.evaluate((t) => window.render(t), s.t0 + s.d - 0.1); await page.screenshot({ path: join(TMP, `p-${String(piano.shots.indexOf(s) + 1).padStart(2, '0')}-fine.png`), omitBackground: VERO }); }
   await browser.close(); process.exit(0);
 }

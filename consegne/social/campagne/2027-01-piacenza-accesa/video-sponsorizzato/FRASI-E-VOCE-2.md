@@ -11,7 +11,7 @@ colore: verde copione e montaggio. Rosso la voce nuova e la messa in onda
 
 Parlo del video da sponsorizzare ai titolari di Piacenza, che esce lunedì 7 dicembre. Serve a far scrivere ENTRO a chi ha un'attività.
 
-> **In due righe.** Il copione nuovo dà al titolare tre motivi in più per scrivere: il mese vuoto, Nicola in bici e «scrivere non ti impegna».
+> **In due righe.** Il copione nuovo dà al titolare tre motivi in più per scrivere: il mese vuoto, le consegne in bici e «scrivere non ti impegna».
 > La voce si riaccende con una regia scritta nel testo. La prova costa meno di 0,30 $ e parte quando ricarichi il credito.
 
 ## In parole semplici
@@ -22,17 +22,17 @@ Sulla voce un direttore ha misurato la registrazione di oggi, sillaba per sillab
 
 ## Cosa cambia per te
 - **Il titolare si riconosce subito.** Il gennaio senza clienti lo conosce. Basta nominarlo.
-- **La promessa ha un volto: il tuo.** Sei tu che porti gli ordini in bici. Glovo e Amazon non possono dirlo.
+- **La promessa è vicina: in bici.** Le consegne le facciamo noi, in bici. Glovo e Amazon non possono dirlo.
 - **Scrivere non fa paura.** Sotto la chiamata compare una riga piccola che lo dice, per più di 2 secondi.
 - **Il prezzo resta onesto.** Il dieci per cento vale anche sui clienti che aveva già, e il video lo dice chiaro. Nessuno potrà dire dopo che non l'aveva capito.
 - Un esempio: la parrucchiera chiusa il lunedì. Col copione di oggi «se lo salva e se ne dimentica». Col nuovo pensa «se intanto mi comprano lo shampoo, una parola la scrivo».
 
 ## Cosa devi fare
 - **Leggi il copione qui sotto.** Rispondi «sì», oppure correggi la riga che non ti torna.
-- **Tre conferme, perché il video le promette:**
-   - nelle settimane della campagna le consegne le porti tu? Se no, la frase diventa «Le consegne le facciamo noi, in bici»;
-   - a ogni ENTRO rispondi tu, e nel primo messaggio non proponi abbonamenti?
-   - «Scrivere non ti impegna» ti va bene?
+- **Le tre conferme (risposte di Nicola, 5/12 sera):**
+   - le consegne in bici «la facciamo»: la frase è «Le consegne le facciamo noi, in bici»;
+   - a ENTRO non risponde Nicola: la frase è «Ti rispondiamo noi». Resta da decidere chi risponde, e il primo messaggio non propone abbonamenti;
+   - «Scrivere non ti impegna»: vera, ma regge solo se chi entra gratis si vede e vende anche senza abbonamento. Il registro dei fatti oggi dice due cose diverse: domanda aperta a Nicola.
 - **Ricarica 5 $ sul credito delle voci e scrivimi «ricaricato».** Parte la prova di tre voci, al massimo 0,30 $. Tu ascolti i file al telefono e rispondi con una lettera.
 
 ## Cosa non ho verificato
@@ -54,7 +54,7 @@ Sulla voce un direttore ha misurato la registrazione di oggi, sillaba per sillab
 | Ma tu la serranda la alzi lo stesso! | La serranda · la alzi lo stesso. | la serranda che sale | il punto più alto, l'unico esclamativo |
 | Con MyCity ti ordinano ANCHE a negozio chiuso. | Con MyCity · Qui si ordina · anche a negozio chiuso. | le luci che si riaccendono, il telefono, la serranda che scende | vivace |
 | Mandi le foto: la pagina la scriviamo noi. | Mandi le foto. · La pagina la scriviamo noi. | la vetrina che diventa la pagina: Foto, Orari, Prodotti | svelta |
-| Le consegne le porta Nicola, in bici. | Le consegne le porta Nicola. · In bici. | le mani che incartano l'ordine | col sorriso |
+| Le consegne le facciamo noi, in bici. | Le consegne le facciamo noi. · In bici. | le mani che incartano l'ordine | col sorriso |
 | Entrare è gratis. | 0 € per entrare | dentro la bottega | piana, sicura |
 | Se non vendi, non paghi. | Se non vendi, non paghi. | la bottega, più vicina | due colpi sicuri |
 | Se vendi su MyCity, il dieci per cento. | Vendi su MyCity? · 10% quando lo dice | il pacco da vicino | la più lenta, onesta |
@@ -62,7 +62,7 @@ Sulla voce un direttore ha misurato la registrazione di oggi, sillaba per sillab
 | E restano TUOI: vedi chi ti compra. | I clienti restano tuoi. · Vedi chi ti compra. | la lista dei clienti | rassicura, poi risale |
 | La tua vetrina resta accesa. | La tua vetrina resta accesa. | la via buia, una vetrina accesa | piena |
 | Scrivici una parola sola: ENTRO. | Scrivici ENTRO | il cartello arancio col fumetto ENTRO | vicina |
-| Ti risponde Nicola. | Ti risponde Nicola. · piccolo: Scrivere non ti impegna. | lo stesso cartello | col sorriso, niente risata |
+| Ti rispondiamo noi. | Ti rispondiamo noi. · piccolo: Scrivere non ti impegna. | lo stesso cartello | col sorriso, niente risata |
 
 Le parole dette sono 83. Le maiuscole (ANCHE, TUOI, ENTRO) dicono alla voce dove battere.
 
@@ -71,7 +71,7 @@ Le parole dette sono 83. Le maiuscole (ANCHE, TUOI, ENTRO) dicono alla voce dove
 - **«Attività», non «negozio».** Bar, saloni e laboratori non si chiamano «negozio» e scorrevano oltre. I tre giudici erano d'accordo.
 - **Il mese vuoto dura poco.** Detto lento diventa cupo e il pollice scorre. Detto asciutto: lo sa già, glielo diciamo e ripartiamo.
 - **«Le foto», non «una foto».** Una foto basta per un prodotto, non per la pagina intera. Chi ne manda una e poi se ne vede chiedere trenta si sente preso in giro.
-- **Nicola in bici resta.** È l'unica frase che nessun concorrente può copiare. E alla fine «Ti risponde Nicola» ha già un volto.
+- **Le consegne in bici restano.** Nessun concorrente può dirlo. Il nome di Nicola invece esce: le consegne «le facciamo noi» e a ENTRO non risponde lui (5/12 sera), quindi la chiusura è «Ti rispondiamo noi».
 - **Il gratis vicino a ENTRO.** Spiega la parola d'ordine («entro, tanto è gratis») e arriva dieci secondi prima, quindi non la confonde.
 - **Il 10% riscritto.** «MyCity» passa nella condizione, dove la voce sale. La cifra va in fondo, dove si sente meglio. «Anche dei clienti di sempre» resta: è il patto firmato, detto prima che lo scopra da solo.
 - **«Una parola sola»** toglie fatica e dubbio a chi deve scrivere.
@@ -108,6 +108,6 @@ Il direttore della voce ha misurato la registrazione di oggi:
 - Prova delle voci: `bash prove-voce/prova-voce.sh <cartella> [v4]`. Si ferma da sola se il credito è sotto 0,30 $; produce P1-A-creativa (stability 0), P2-A-naturale (0,5), P3-B-naturale (0,5), più le versioni «-rifinita».
 - Dopo la scelta: voce intera da `testo-frasi3.txt`, poi `python3 -I prove-voce/parlato.py <voce.mp3> creativi/studio-social/voci/mc-2026-12-07-campagna-frasi3 prove-voce/copione-frasi3.json`, poi `node monta.mjs vero --parlato --clip clip-vere-2026-12-05 --out <file>`.
 - Durata: pause frase per frase accorciate a 3,55 s in tutto. Piano B: mettere «Entrare è gratis.» in `via` del copione e rilanciare `parlato.py`; `monta.mjs` se ne accorge da solo (SOLO_SCRITTO), toglie l'inquadratura nonvendi e il «0 €» prende «Se non vendi, non paghi.». Provati entrambi con voce finta (32,6 s con 16 inquadrature, 31,3 s con 15).
-- Montaggio: 16 inquadrature (`monta.mjs` AGGANCI e SOTTO; `montaggio.html` SHV e VERSIONI.parlato). Il 10% compare su «il dieci»; la scritta dei clienti cambia su «E restano»; «Ti risponde Nicola» su «Ti risponde»; la vetrina del gancio si spegne nella pausa di «Il sei gennaio...».
+- Montaggio: 16 inquadrature (`monta.mjs` AGGANCI e SOTTO; `montaggio.html` SHV e VERSIONI.parlato). Il 10% compare su «il dieci»; la scritta dei clienti cambia su «E restano»; «Ti rispondiamo noi» su «Ti rispond»; la vetrina del gancio si spegne nella pausa di «Il sei gennaio...».
 - Fatti usati: `pricing.commissione` (10% su tutti gli ordini MyCity), `pricing.mycity_gratuita`, `consegna.promessa` (Nicola in bici), `prodotto.paletti` (pagina e clienti).
 - Il copione delle 12 frasi delle 17:15 resta in `FRASI-NUOVE.md` e nel montaggio del commit 658bbeced.

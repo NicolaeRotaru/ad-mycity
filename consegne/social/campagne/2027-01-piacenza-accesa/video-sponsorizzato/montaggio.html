@@ -167,9 +167,9 @@ html,body{background:#000;overflow:hidden}
     pacco: COL(K.blu2, (tl) => disco('#3b3734', 430, 1000, 760, .5, tl), (tl) => icona(icPacco(tl), tl), (tl) => testo('Le consegne le facciamo noi.', tl, { top: 900, h: 340, size: 100, acc: K.senape, ev: [4] })),
     clienti: COL(K.carta, righe(K.terra, .05), lista, (tl) => testo('I clienti restano tuoi.', tl, { top: 880, h: 340, size: 104, col: K.ink, acc: K.terra, ev: [2], sotto: 'Vedi chi ti compra.', sottoSize: 64, colSotto: K.terraS, scuro: false })),
     via5: (tl) => via(tl, { natale: true, accese: 1, da: 0, ritmo: 0.4 }, { zoom: 1.04, respiro: 0.04 }) + placca(tl, 292, 400) + testo('La tua vetrina può restare accesa.', tl, { top: 292, h: 400, size: 96, ev: [4, 5] }),
-    // seconda riunione (5/12 sera): «Scrivici una parola sola: ENTRO. Ti risponde Nicola». La riga sotto compare quando la voce dice «Ti risponde»;
+    // seconda riunione (5/12 sera): «Scrivici una parola sola: ENTRO. Ti rispondiamo noi». La riga sotto compare quando la voce dice «Ti risponde»;
     // la riga piccola «Scrivere non ti impegna» risponde alla paura di scrivere e resta in vista più di 2 secondi (giudice).
-    chat: (tl) => fondo(K.terra) + righe(K.crema, .08) + disco(K.terraS, -140, 1000, 800, .5, tl) + marchio(tl) + chat(tl) + testo('Scrivici ENTRO', tl, { top: 880, h: 260, size: 104, ev: [1], sotto: 'Ti risponde Nicola.', sottoSize: 60, colSotto: K.crema, sottoDa: (CUR && CUR.tempi && CUR.tempi.nicola) ?? 0.4 })
+    chat: (tl) => fondo(K.terra) + righe(K.crema, .08) + disco(K.terraS, -140, 1000, 800, .5, tl) + marchio(tl) + chat(tl) + testo('Scrivici ENTRO', tl, { top: 880, h: 260, size: 104, ev: [1], sotto: 'Ti rispondiamo noi.', sottoSize: 60, colSotto: K.crema, sottoDa: (CUR && CUR.tempi && CUR.tempi.nicola) ?? 0.4 })
       + `<div class="abs" style="left:0;right:0;top:1146px;text-align:center;font:600 40px Inter;color:rgba(251,247,240,.92);opacity:${ease((tl - 0.5) / 0.35).toFixed(2)}">Scrivere non ti impegna.</div>`,
     nonvendi: COL('#2C2A28', righe('#fff', .04), (tl) => testo('Se non vendi, non paghi.', tl, { top: 600, h: 500, size: 120, ev: [3, 4] })),
     // apertura 3
@@ -206,7 +206,7 @@ html,body{background:#000;overflow:hidden}
     dieci: (tl) => { const d = (CUR && CUR.tempi && CUR.tempi.dieci) ?? 0.7; return scrim(0.42) + banda(292, 230) + T('Vendi su MyCity?', tl, { top: 292, h: 230, size: 92, ev: [2] }) + (tl >= d ? numeroV('10%', tl - d, 440, 600) : ''); },
     sacchetto: (tl) => banda(900, 340) + T('anche dei clienti di sempre', tl, { top: 900, h: 340, size: 100, ev: [3, 4] }),
     pagina: (tl) => scrim(0.3) + banda(292, 260) + paginaFatta(tl) + T('Mandi le foto.', tl, { top: 292, h: 260, size: 104, ev: [2], sotto: 'La pagina la scriviamo noi.', sottoSize: 60, sottoDa: 0.5 }),
-    consegne: (tl) => banda(900, 340) + T('Le consegne le porta Nicola.', tl, { top: 900, h: 340, size: 100, ev: [4], sotto: 'In bici.', sottoSize: 64, sottoDa: 1.0 }),
+    consegne: (tl) => banda(900, 340) + T('Le consegne le facciamo noi.', tl, { top: 900, h: 340, size: 100, ev: [4], sotto: 'In bici.', sottoSize: 64, sottoDa: 1.0 }),
     pacco: (tl) => banda(900, 340) + T('Le consegne le facciamo noi.', tl, { top: 900, h: 340, size: 100, ev: [4] }),
     // due frasi in un'inquadratura: prima «anche dei clienti di sempre» sullo schermo sfocato, poi su «E restano tuoi» la lista dei clienti
     clienti: (tl) => {

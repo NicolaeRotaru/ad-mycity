@@ -2760,3 +2760,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Conseguenza:** Nicola risponde di persona a ogni messaggio ENTRO. Il primo messaggio di risposta non propone abbonamenti.
 - **Blocco trovato subito dopo:** il credito dell'AI Gateway di Vercel, da cui passa la voce di ElevenLabs, è a -0,011 $ (usati 5,00 $ su 5). Senza ricarica non si registra la voce nuova. Accodata la richiesta a Nicola.
 - **Intanto, senza spesa:** testo parlato nuovo, `parlato.py` che trova da solo le pause, montaggio preparato sulle 12 frasi, serranda corta sul pezzo pulito.
+
+## 2026-12-05 22:22 — Nicola risponde alle tre conferme del video del lancio (🔴 firmato per le prime due, la terza aperta)
+- **Cosa ha scritto:** «La consegna in bici la facciamo, non rispondo io al ENTRA, scrivere "non ti impegna" dimmelo se va bene».
+- **Cosa cambia nel copione:** «Le consegne le porta Nicola, in bici» diventa «Le consegne le facciamo noi, in bici»; «Ti risponde Nicola» diventa «Ti rispondiamo noi». Erano le due varianti già scritte per il caso del no (`FRASI-NUOVE.md`, 17:15).
+- **Aperto:** chi risponde a chi scrive ENTRO dal 7/12 alle 20:30, e con quale primo messaggio (senza abbonamenti). «Scrivere non ti impegna» è vera, ma regge solo se un negozio entrato gratis si vede e vende senza abbonamento: `pricing.mycity_gratuita` dice «entrare e stare su MyCity non costa niente», `negozi.modalita-demo` dice che senza abbonamento la vetrina non è visibile. Contrasto nel registro: chiesto a Nicola, non risolto da me.

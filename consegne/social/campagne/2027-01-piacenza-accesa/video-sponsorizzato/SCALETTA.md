@@ -63,7 +63,7 @@ Allineato al copione nuovo il 2026-12-05 17:40 (Nicola ha firmato le frasi nuove
 **Testo principale:**
 > Hai un negozio a Piacenza? Il 6 gennaio le luci di Natale si spengono, ma la tua serranda si alza lo stesso.
 > Su MyCity entrare non costa niente: se non vendi, non paghi. Se vendi, il 10% su ogni ordine MyCity, anche dei clienti di sempre. Pagina e consegne le facciamo noi, e i clienti restano tuoi.
-> Scrivi la parola ENTRO: ti risponde Nicola.
+> Scrivi la parola ENTRO: ti rispondiamo noi.
 
 **Titolo:** La tua vetrina resta accesa.
 
@@ -76,9 +76,9 @@ Se Nicola firma le frasi di `FRASI-E-VOCE-2.md`, il testo diventa questo. Fino a
 
 **Testo principale:**
 > Hai un'attività a Piacenza? Il 6 gennaio le luci di Natale si spengono e arriva il mese vuoto. Ma la tua serranda si alza lo stesso.
-> Con MyCity ti ordinano anche a negozio chiuso. Mandi le foto: la pagina la scriviamo noi. Le consegne le porta Nicola, in bici.
+> Con MyCity ti ordinano anche a negozio chiuso. Mandi le foto: la pagina la scriviamo noi. Le consegne le facciamo noi, in bici.
 > Entrare è gratis: se non vendi, non paghi. Se vendi su MyCity, il 10%, anche dei clienti di sempre. E i clienti restano tuoi.
-> Scrivi la parola ENTRO: ti risponde Nicola. Scrivere non ti impegna.
+> Scrivi la parola ENTRO: ti rispondiamo noi. Scrivere non ti impegna.
 
 **Titolo:** La tua vetrina resta accesa.
 
