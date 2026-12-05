@@ -1,0 +1,456 @@
+[
+ {
+  "id": "mc-2026-12-07-v3-reel-muto",
+  "marchio": "mycity",
+  "giorno": "2026-12-07",
+  "ora": "20:30",
+  "formato": "reel",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Per chi ha un'attività",
+  "obiettivo": "messaggi ENTRO",
+  "versione": "versione 3 senza voce",
+  "titolo": "Il reel della versione 3 senza voce: si capisce tutto con l'audio spento",
+  "gancio": "Il 6 gennaio queste luci si spengono.",
+  "link": null,
+  "cta": "Scrivici ENTRO in privato",
+  "stato": "da_approvare",
+  "formato_virale": "Il reel del lancio letto con l'audio spento: ogni frase del copione diventa la scritta grande della sua scena",
+  "perche_virale": "La maggior parte dei reel si guarda senza audio. Qui ogni frase sta sullo schermo da 2,4 a 3,4 secondi, abbastanza per leggerla, e la storia regge anche senza voce: luci che si spengono, serranda, ordini a negozio chiuso, chi fa il lavoro, quanto costa, ENTRO.",
+  "loop": "Finisce sulla vetrina accesa nella via buia e ricomincia dalle luci che si spengono.",
+  "commento": "Hai un'attività a Piacenza? Scrivici ENTRO in privato.",
+  "scene": [
+   {
+    "durata": 2.3,
+    "voce": null,
+    "testo": "Il 6 gennaio queste luci si spengono.",
+    "sotto": "Hai un'attività a Piacenza?",
+    "foto": "mcv3-portico",
+    "stile": "gancio"
+   },
+   {
+    "durata": 2.4,
+    "voce": null,
+    "testo": "Arriva il mese vuoto.",
+    "sotto": null,
+    "foto": "mcv3-gennaio",
+    "stile": "frase"
+   },
+   {
+    "durata": 2.8,
+    "voce": null,
+    "testo": "Ma tu la serranda la alzi lo stesso.",
+    "sotto": null,
+    "foto": "mcv3-serranda",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.0,
+    "voce": null,
+    "testo": "Con MyCity ti ordinano anche a negozio chiuso.",
+    "sotto": null,
+    "foto": "mcv3-telefono",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.0,
+    "voce": null,
+    "testo": "Mandi le foto: la pagina la scriviamo noi.",
+    "sotto": null,
+    "foto": "mcv3-bottega",
+    "stile": "frase"
+   },
+   {
+    "durata": 2.8,
+    "voce": null,
+    "testo": "Le consegne le facciamo noi, in bici.",
+    "sotto": null,
+    "foto": "mcv3-banco",
+    "stile": "frase"
+   },
+   {
+    "durata": 3.0,
+    "voce": null,
+    "testo": "Entrare è gratis. Se non vendi, non paghi.",
+    "sotto": null,
+    "foto": null,
+    "stile": "frase"
+   },
+   {
+    "durata": 3.2,
+    "voce": null,
+    "testo": "Se vendi su MyCity, il 10%.",
+    "sotto": "Anche dei clienti di sempre. E restano tuoi.",
+    "foto": null,
+    "stile": "numero"
+   },
+   {
+    "durata": 3.8,
+    "voce": null,
+    "testo": "La tua vetrina resta accesa. Scrivici ENTRO.",
+    "sotto": "Ti rispondiamo noi.",
+    "foto": "mcv3-vetrina",
+    "stile": "frase"
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "mcv3-portico",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/portico), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: il portico di sera con le luci di Natale accese. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   },
+   {
+    "id": "mcv3-gennaio",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/gennaio), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: il portico innevato e vuoto di gennaio. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   },
+   {
+    "id": "mcv3-serranda",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/serranda-sale), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: la serranda che sale, presa solo nei primi 2,3 s e rallentata (dopo spunta una mano dal montante). Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   },
+   {
+    "id": "mcv3-telefono",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/telefono), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: il telefono sul divano, schermo sfocato: nella clip vera mostra un negozio di vestiti. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   },
+   {
+    "id": "mcv3-bottega",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/bottega), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: dentro la bottega del pane, tagliata in alto per togliere l'insegna storta. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   },
+   {
+    "id": "mcv3-banco",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/banco), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: le mani che incartano l'ordine, tagliate in alto per togliere il mento del commesso. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   },
+   {
+    "id": "mcv3-vetrina",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/vetrina), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: la via buia di sera con una sola vetrina accesa. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   }
+  ],
+  "video_ai": [
+   {
+    "id": "mcv3-portico",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/portico), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: il portico di sera con le luci di Natale accese. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   },
+   {
+    "id": "mcv3-gennaio",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/gennaio), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: il portico innevato e vuoto di gennaio. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   },
+   {
+    "id": "mcv3-serranda",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/serranda-sale), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: la serranda che sale, presa solo nei primi 2,3 s e rallentata (dopo spunta una mano dal montante). Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   },
+   {
+    "id": "mcv3-telefono",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/telefono), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: il telefono sul divano, schermo sfocato: nella clip vera mostra un negozio di vestiti. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   },
+   {
+    "id": "mcv3-bottega",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/bottega), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: dentro la bottega del pane, tagliata in alto per togliere l'insegna storta. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   },
+   {
+    "id": "mcv3-banco",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/banco), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: le mani che incartano l'ordine, tagliate in alto per togliere il mento del commesso. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   },
+   {
+    "id": "mcv3-vetrina",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/vetrina), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: la via buia di sera con una sola vetrina accesa. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   }
+  ],
+  "musica": null,
+  "didascalia": "Hai un'attività a Piacenza? Il 6 gennaio le luci di Natale si spengono e arriva il mese vuoto. Ma la tua serranda si alza lo stesso.\nCon MyCity ti ordinano anche a negozio chiuso. Mandi le foto: la pagina la scriviamo noi. Le consegne le facciamo noi, in bici.\nEntrare è gratis: se non vendi, non paghi. Se vendi su MyCity, il 10%, anche dei clienti di sempre. E i clienti restano tuoi.\nScrivici una parola sola: ENTRO. Ti rispondiamo noi.",
+  "testo_tiktok": "Hai un'attività a Piacenza? Il 6 gennaio le luci si spengono. La tua vetrina no. Scrivici ENTRO.",
+  "hashtag": [
+   "#piacenza",
+   "#negozipiacenza",
+   "#commerciantipiacenza",
+   "#PiacenzaRestaAccesa"
+  ],
+  "primo_commento": "Scrivici ENTRO in privato: ti rispondiamo noi.",
+  "etichetta_ai": true,
+  "da_confermare": [
+   "si pubblica reel-senza-musica.mp4: è il video muto chiesto. reel.mp4 ha la musica del motore, se serve",
+   "il copione della versione 3 (FRASI-E-VOCE-2.md) è da firmare: Nicola ha risposto alle tre conferme il 5/12 alle 22:22 («le consegne le facciamo noi, in bici», «Ti rispondiamo noi») e alle 22:38 (risposta automatica a ENTRO, negozio senza abbonamento che vende): questo pezzo esce solo con il sì al copione",
+   "le clip sono generate con l'AI e sembrano vere: resta la scritta «Video/Foto creata con l'AI» del motore e si accende «Info AI» sul social (regola d'onestà 4). Nel reel con la voce la scritta era «Scene e voce ricostruite», ancora da confermare",
+   "chi scrive ENTRO riceve la risposta automatica di Instagram già scelta da Nicola (RISPOSTA-ENTRO.md) ed entra col link «Solo MyCity»: senza quel flusso attivo il pezzo non esce",
+   "giorno e ora sono una proposta (stessa sera del reel del lancio): si spostano col calendario della campagna"
+  ]
+ },
+ {
+  "id": "mc-2026-12-07-v3-carosello",
+  "marchio": "mycity",
+  "giorno": "2026-12-07",
+  "ora": "20:30",
+  "formato": "carosello",
+  "canali": [
+   "instagram",
+   "facebook",
+   "tiktok"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Per chi ha un'attività",
+  "obiettivo": "messaggi ENTRO",
+  "versione": "versione 3 senza voce",
+  "titolo": "La versione 3 in otto immagini: dalle luci che si spengono a ENTRO",
+  "gancio": "Il 6 gennaio queste luci si spengono.",
+  "link": null,
+  "cta": "Scrivici ENTRO in privato",
+  "stato": "da_approvare",
+  "numeri": false,
+  "slide": [
+   {
+    "titolo": "Il 6 gennaio queste luci si spengono.",
+    "testo": "Hai un'attività a Piacenza?",
+    "foto": "mcv3-portico"
+   },
+   {
+    "titolo": "Arriva il mese vuoto.",
+    "testo": "Ma tu la serranda la alzi lo stesso.",
+    "foto": "mcv3-gennaio"
+   },
+   {
+    "titolo": "Con MyCity ti ordinano anche a negozio chiuso.",
+    "testo": "I tuoi clienti ordinano online, quando vogliono.",
+    "foto": "mcv3-telefono"
+   },
+   {
+    "titolo": "Mandi le foto: la pagina la scriviamo noi.",
+    "testo": "Prima che esca, la guardi e dici sì.",
+    "foto": "mcv3-bottega"
+   },
+   {
+    "titolo": "Le consegne le facciamo noi, in bici.",
+    "testo": "Tu prepari l'ordine, lo portiamo noi.",
+    "foto": "mcv3-banco"
+   },
+   {
+    "titolo": "Entrare è gratis. Se non vendi, non paghi.",
+    "testo": "Se vendi su MyCity, il 10%. Anche dei clienti di sempre. E i clienti restano tuoi: vedi chi ti compra.",
+    "foto": null
+   },
+   {
+    "titolo": "La tua vetrina resta accesa.",
+    "testo": "Anche a gennaio.",
+    "foto": "mcv3-vetrina"
+   },
+   {
+    "titolo": "Scrivici una parola sola: ENTRO.",
+    "testo": "Ti rispondiamo noi.",
+    "foto": null
+   }
+  ],
+  "foto_ai": [
+   {
+    "id": "mcv3-portico",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/portico), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: il portico di sera con le luci di Natale accese. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   },
+   {
+    "id": "mcv3-gennaio",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/gennaio), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: il portico innevato e vuoto di gennaio. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   },
+   {
+    "id": "mcv3-telefono",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/telefono), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: il telefono sul divano, schermo sfocato: nella clip vera mostra un negozio di vestiti. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   },
+   {
+    "id": "mcv3-bottega",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/bottega), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: dentro la bottega del pane, tagliata in alto per togliere l'insegna storta. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   },
+   {
+    "id": "mcv3-banco",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/banco), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: le mani che incartano l'ordine, tagliate in alto per togliere il mento del commesso. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   },
+   {
+    "id": "mcv3-vetrina",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/vetrina), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: la via buia di sera con una sola vetrina accesa. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   }
+  ],
+  "musica": null,
+  "didascalia": "Hai un'attività a Piacenza? Il 6 gennaio le luci di Natale si spengono e arriva il mese vuoto. Ma la tua serranda si alza lo stesso.\nCon MyCity ti ordinano anche a negozio chiuso. Mandi le foto: la pagina la scriviamo noi. Le consegne le facciamo noi, in bici.\nEntrare è gratis: se non vendi, non paghi. Se vendi su MyCity, il 10%, anche dei clienti di sempre. E i clienti restano tuoi.\nScrivici una parola sola: ENTRO. Ti rispondiamo noi.",
+  "testo_tiktok": "Hai un'attività a Piacenza? Scorri: chi fa il lavoro, quanto costa, di chi sono i clienti.",
+  "hashtag": [
+   "#piacenza",
+   "#negozipiacenza",
+   "#commerciantipiacenza",
+   "#PiacenzaRestaAccesa"
+  ],
+  "primo_commento": "Scrivici ENTRO in privato: ti rispondiamo noi.",
+  "etichetta_ai": true,
+  "da_confermare": [
+   "il copione della versione 3 (FRASI-E-VOCE-2.md) è da firmare: Nicola ha risposto alle tre conferme il 5/12 alle 22:22 («le consegne le facciamo noi, in bici», «Ti rispondiamo noi») e alle 22:38 (risposta automatica a ENTRO, negozio senza abbonamento che vende): questo pezzo esce solo con il sì al copione",
+   "le clip sono generate con l'AI e sembrano vere: resta la scritta «Video/Foto creata con l'AI» del motore e si accende «Info AI» sul social (regola d'onestà 4). Nel reel con la voce la scritta era «Scene e voce ricostruite», ancora da confermare",
+   "chi scrive ENTRO riceve la risposta automatica di Instagram già scelta da Nicola (RISPOSTA-ENTRO.md) ed entra col link «Solo MyCity»: senza quel flusso attivo il pezzo non esce",
+   "giorno e ora sono una proposta (stessa sera del reel del lancio): si spostano col calendario della campagna"
+  ]
+ },
+ {
+  "id": "mc-2026-12-07-v3-post-prezzo",
+  "marchio": "mycity",
+  "giorno": "2026-12-07",
+  "ora": "20:30",
+  "formato": "post",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Per chi ha un'attività",
+  "obiettivo": "messaggi ENTRO",
+  "versione": "versione 3 senza voce",
+  "titolo": "Il prezzo in una immagine: se non vendi, non paghi",
+  "gancio": "Se non vendi, non paghi.",
+  "link": null,
+  "cta": "Scrivici ENTRO in privato",
+  "stato": "da_approvare",
+  "slide": [
+   {
+    "titolo": "Se non vendi, non paghi.",
+    "testo": "Entrare su MyCity è gratis. Se vendi, il 10% su ogni ordine MyCity, anche dei clienti di sempre. E i clienti restano tuoi.",
+    "foto": null
+   }
+  ],
+  "foto_ai": [],
+  "musica": null,
+  "didascalia": "Hai un'attività a Piacenza? Su MyCity entrare è gratis: se non vendi, non paghi. Se vendi su MyCity, il 10%, anche dei clienti di sempre. Mandi le foto e la pagina la scriviamo noi. Le consegne le facciamo noi, in bici. E i clienti restano tuoi: vedi chi ti compra.\nScrivici una parola sola: ENTRO. Ti rispondiamo noi.",
+  "testo_tiktok": null,
+  "hashtag": [
+   "#piacenza",
+   "#negozipiacenza",
+   "#commerciantipiacenza",
+   "#PiacenzaRestaAccesa"
+  ],
+  "primo_commento": "Scrivici ENTRO in privato: ti rispondiamo noi.",
+  "etichetta_ai": false,
+  "da_confermare": [
+   "il copione della versione 3 (FRASI-E-VOCE-2.md) è da firmare: Nicola ha risposto alle tre conferme il 5/12 alle 22:22 («le consegne le facciamo noi, in bici», «Ti rispondiamo noi») e alle 22:38 (risposta automatica a ENTRO, negozio senza abbonamento che vende): questo pezzo esce solo con il sì al copione",
+   "chi scrive ENTRO riceve la risposta automatica di Instagram già scelta da Nicola (RISPOSTA-ENTRO.md) ed entra col link «Solo MyCity»: senza quel flusso attivo il pezzo non esce",
+   "giorno e ora sono una proposta (stessa sera del reel del lancio): si spostano col calendario della campagna"
+  ]
+ },
+ {
+  "id": "mc-2026-12-07-v3-storia-1",
+  "marchio": "mycity",
+  "giorno": "2026-12-07",
+  "ora": "20:30",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Per chi ha un'attività",
+  "obiettivo": "messaggi ENTRO",
+  "versione": "versione 3 senza voce",
+  "titolo": "Storia muta: la tua vetrina resta accesa",
+  "gancio": "Il 6 gennaio le luci si spengono.",
+  "link": null,
+  "cta": "Scrivici ENTRO in privato",
+  "stato": "da_approvare",
+  "storia": {
+   "testo": "Il 6 gennaio le luci si spengono. La tua vetrina resta accesa. Scrivici ENTRO.",
+   "adesivo": "nessuno",
+   "adesivo_testo": null,
+   "opzioni": null,
+   "foto": "mcv3-vetrina-6s"
+  },
+  "foto_ai": [
+   {
+    "id": "mcv3-vetrina-6s",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/vetrina), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: la via buia con una sola vetrina accesa, rallentata a 6 s per la storia. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   }
+  ],
+  "video_ai": [
+   {
+    "id": "mcv3-vetrina-6s",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/vetrina), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: la via buia con una sola vetrina accesa, rallentata a 6 s per la storia. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   }
+  ],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "primo_commento": null,
+  "etichetta_ai": true,
+  "da_confermare": [
+   "il copione della versione 3 (FRASI-E-VOCE-2.md) è da firmare: Nicola ha risposto alle tre conferme il 5/12 alle 22:22 («le consegne le facciamo noi, in bici», «Ti rispondiamo noi») e alle 22:38 (risposta automatica a ENTRO, negozio senza abbonamento che vende): questo pezzo esce solo con il sì al copione",
+   "le clip sono generate con l'AI e sembrano vere: resta la scritta «Video/Foto creata con l'AI» del motore e si accende «Info AI» sul social (regola d'onestà 4). Nel reel con la voce la scritta era «Scene e voce ricostruite», ancora da confermare",
+   "chi scrive ENTRO riceve la risposta automatica di Instagram già scelta da Nicola (RISPOSTA-ENTRO.md) ed entra col link «Solo MyCity»: senza quel flusso attivo il pezzo non esce",
+   "giorno e ora sono una proposta (stessa sera del reel del lancio): si spostano col calendario della campagna"
+  ]
+ },
+ {
+  "id": "mc-2026-12-07-v3-storia-2",
+  "marchio": "mycity",
+  "giorno": "2026-12-07",
+  "ora": "20:30",
+  "formato": "storia",
+  "canali": [
+   "instagram",
+   "facebook"
+  ],
+  "campagna": "piacenza-resta-accesa",
+  "pilastro": "Per chi ha un'attività",
+  "obiettivo": "messaggi ENTRO",
+  "versione": "versione 3 senza voce",
+  "titolo": "Storia muta: ti ordinano anche a negozio chiuso",
+  "gancio": "Ti ordinano anche a negozio chiuso.",
+  "link": null,
+  "cta": "Scrivici ENTRO in privato",
+  "stato": "da_approvare",
+  "storia": {
+   "testo": "Con MyCity ti ordinano anche a negozio chiuso. Le consegne le facciamo noi, in bici.",
+   "adesivo": "nessuno",
+   "adesivo_testo": null,
+   "opzioni": null,
+   "foto": "mcv3-telefono-6s"
+  },
+  "foto_ai": [
+   {
+    "id": "mcv3-telefono-6s",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/telefono), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: il telefono sul divano, schermo sfocato, rallentata a 6 s per la storia. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   }
+  ],
+  "video_ai": [
+   {
+    "id": "mcv3-telefono-6s",
+    "formato": "9:16",
+    "prompt": "Clip vera generata su vast.ai il 5/12/2026 (Wan 2.2, clip-vere-2026-12-05/telefono), già pagata dentro la firma dei 4 $; preparata da prepara_v3.py: il telefono sul divano, schermo sfocato, rallentata a 6 s per la storia. Guardata fotogramma per fotogramma: no text, no logos, no readable signs, no identifiable faces"
+   }
+  ],
+  "musica": null,
+  "didascalia": null,
+  "testo_tiktok": null,
+  "hashtag": [],
+  "primo_commento": null,
+  "etichetta_ai": true,
+  "da_confermare": [
+   "il copione della versione 3 (FRASI-E-VOCE-2.md) è da firmare: Nicola ha risposto alle tre conferme il 5/12 alle 22:22 («le consegne le facciamo noi, in bici», «Ti rispondiamo noi») e alle 22:38 (risposta automatica a ENTRO, negozio senza abbonamento che vende): questo pezzo esce solo con il sì al copione",
+   "le clip sono generate con l'AI e sembrano vere: resta la scritta «Video/Foto creata con l'AI» del motore e si accende «Info AI» sul social (regola d'onestà 4). Nel reel con la voce la scritta era «Scene e voce ricostruite», ancora da confermare",
+   "chi scrive ENTRO riceve la risposta automatica di Instagram già scelta da Nicola (RISPOSTA-ENTRO.md) ed entra col link «Solo MyCity»: senza quel flusso attivo il pezzo non esce",
+   "giorno e ora sono una proposta (stessa sera del reel del lancio): si spostano col calendario della campagna"
+  ]
+ }
+]
