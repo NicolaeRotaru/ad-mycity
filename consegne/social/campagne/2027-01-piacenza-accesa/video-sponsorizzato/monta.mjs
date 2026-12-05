@@ -45,10 +45,10 @@ const SOTTO = {
   calendario: { scena: 'gennaio',   ss: 0.0, v: 1.0 },
   strada:     { scena: 'gennaio',   ss: 1.0, v: 0.9, z: 1.3, px: 0.7, py: 0.5 },
   serranda1:  { scena: 'serranda-sale', ss: 0.0, v: 0.9 }, // la v1 saliva e poi riscendeva: la v2 sale e resta aperta
-  negozio:    { scena: 'serranda-sale', ss: 1.2, v: 0.9, z: 1.15, px: 0.6, py: 0.4 },
+  negozio:    { scena: 'serranda-sale', ss: 1.2, v: 0.9, z: 1.2, px: 0, py: 0.4 }, // px 0 lascia fuori campo la mano fantasma che spunta dal montante destro verso la fine
   via3:       { scena: 'portico',   ss: 0.4, v: 0.85, z: 1.3, px: 0.3, py: 0.4, luci: 'riaccendi' }, // parte buia, su «MyCity» si riaccende
   via4:       { scena: 'bottega',   ss: 0.0, v: 0.9, z: 1.06, py: 1 }, // sopra, la pagina disegnata col pane (sul telefono vero c'erano vestiti); py 1 toglie l'insegna storta
-  luna:       { scena: 'serranda-scende', ss: 1.4, v: 1.0 }, // la serranda che scende = «a negozio chiuso»; da 1,4 s non ripete la posa della salita (giudice creativo, 5/12 15:55)
+  luna:       { scena: 'serranda-scende', ss: 2.0, v: 0.85 }, // la serranda che scende = «a negozio chiuso»; da 2,0 s: posa diversa dalla salita e lamelle dritte (prima, a 1,6-2,0 s, ondeggiavano)
   zero:       { scena: 'gennaio',   ss: 0.5, v: 0.8, z: 1.1 },  // «Entrare non costa niente»: il portico emiliano con chi entra (il banco era due volte)
   dieci:      { scena: 'banco',     ss: 0.0, v: 0.8, z: 1.1, py: 1 },  // «10%» e «solo su quello che vendi» sono una frase sola: il banco in due inquadrature di fila
   sacchetto:  { scena: 'banco',     ss: 1.1, v: 0.9, z: 1.3, py: 1 }, // continua l'azione di «dieci», più stretto; py 1 e z 1.3 tengono fuori il volto
@@ -61,21 +61,19 @@ const SOTTO = {
 // Tempi delle luci che non dipendono dalla voce, in secondi dall'inizio dell'inquadratura: il gancio di via1, la riaccensione di via3 su «MyCity».
 const GANCIO = 1.0, RIACCENDI = [0.25, 0.42, 0.59];
 
-// Le luci del portico vero (5/12/2026). Le tre ombre rotonde del segnaposto cadevano sul soffitto, e la camera della clip avanza:
-// una maschera ferma scivolerebbe via. Si scurisce, fotogramma per fotogramma, ciò che è luminoso e caldo (Cb < 141: il cielo nebbioso è
-// azzurro, Cb ~145, e resta; le lucine bianche delle ghirlande hanno Cb 130-140). Due maschere: per la vetrina basta «luminoso e caldo»; per lampadine, lanterna e ghirlande serve anche «più
-// chiaro dei vicini», così la pietra illuminata del capitello resta com'è (primo collaudo tecnico). La maschera si allarga (dilation) PRIMA
-// di sfumarla, se no sulle lucine da 3-5 px si fermava al 20%. Il pavimento bagnato resta fuori: scurito diventava macchie grigie.
-// Zone in pixel sulla clip portata a 1080×1920 senza ingrandimento: 1a = fili e lanterna in alto, 1b = il filo che attraversa la via,
-// 2 = la colonna con la ghirlanda, 3 = la vetrina. Il confine colonna/vetrina si sposta con la camera che avanza (845 → 890 px).
-// I lampioni lontani nella nebbia restano accesi. Tarate su portico/v1 del 5/12.
+// Le luci del portico vero (5/12/2026, quarto giro 16:10). Prima si cercava ogni lampadina con una maschera: restavano dischi scuri
+// più grandi della lampadina, macchie ai capi del filo, il festone e i riflessi sul pavimento accesi (terzo collaudo tecnico).
+// Ora si fa come quando si stacca la corrente: tutta la zona si abbassa con una curva che schiaccia le luci forti (sopra 70 su 255
+// la luminosità sale appena) e toglie metà del colore caldo. Le lampadine restano come vetro spento, i riflessi sul bagnato spariscono.
+// Zone in pixel sulla clip portata a 1080×1920 senza ingrandimento, sfumate di 40 px tra loro:
+// 1 = fili, lanterna e soffitto in alto; 2 = la via a sinistra col festone e i lampioni; 3 = la colonna con le ghirlande e il resto;
+// V = la vetrina col suo riflesso sul pavimento. Il bordo della vetrina si sposta con la camera che avanza (845 → 890 px).
 const luciPortico = (k, c, modo, L) => {
   const z = c.z || 1, px = c.px ?? 0.5, py = c.py ?? 0.5, ws = Math.ceil(1080 * z / 2) * 2, hs = Math.ceil(1920 * z / 2) * 2;
   const xb = `((X+${((ws - 1080) * px).toFixed(1)})*${(1080 / ws).toFixed(5)})`, yb = `((Y+${((hs - 1920) * py).toFixed(1)})*${(1920 / hs).toFixed(5)})`;
   const bordo = `(845+45*clip((${c.ss}+T*${c.v || 1}-0.1)/2.5,0,1))`;
-  const g1a = `lt(${yb},650)`, g1b = `gte(${yb},650)*lt(${yb},900)*lt(${xb},740)`;
-  const g2 = `(gte(${xb},740)*lt(${xb},${bordo})*gte(${yb},650)*lt(${yb},1430)+gte(${xb},${bordo})*gte(${yb},650)*lt(${yb},900)+gte(${xb},660)*lt(${xb},740)*gte(${yb},900)*lt(${yb},1430))`; // l'ultima parte: la ghirlanda della colonna a sinistra
-  const g3 = `gte(${xb},${bordo})*gte(${yb},900)*lt(${yb},1430)`;
+  const V = `gte(${xb},${bordo})*gte(${yb},900)`;
+  const z1 = `lt(${yb},650)`, z2 = `gte(${yb},650)*lt(${xb},660)`, z3 = `gte(${yb},650)*gte(${xb},660)*(1-${V})`;
   const giu = (t) => `clip((T-${t}+0.033)/0.06,0,1)`; // 0 accesa → 1 spenta, un fotogramma prima del «clac»
   const on = {
     gancio: ['0', '0', '0', `gte(T,${GANCIO})*(1-between(T,${GANCIO + 0.05},${GANCIO + 0.12}))`],
@@ -83,11 +81,9 @@ const luciPortico = (k, c, modo, L) => {
     riaccendi: [`(1-${giu(RIACCENDI[2])})`, `(1-${giu(RIACCENDI[2])})`, `(1-${giu(RIACCENDI[1])})`, `(1-${giu(RIACCENDI[0])})`],
     vetrina: ['1', '1', '1', '0'],
   }[modo];
-  const gate = `${g3}*${on[3]}*A+(${g1a}*${on[0]}+${g1b}*${on[1]}+${g2}*${on[2]})*B`;
-  return `,split=3[la${k}][lb${k}][lc${k}];[lb${k}]lutyuv=y='val*0.25+6':u='128+(val-128)*0.4':v='128+(val-128)*0.4'[ld${k}];`
-    + `[lc${k}]split[lc1${k}][lc2${k}];[lc1${k}]geq=lum='255*clip((141-cb(X/2,Y/2))/10,0,1)*clip((lum(X,Y)-150)/40,0,1)':cb=128:cr=128,extractplanes=y,split[lw1${k}][lw2${k}];`
-    + `[lc2${k}]extractplanes=y,split[ly1${k}][ly2${k}];[ly2${k}]gblur=sigma=20[lyb${k}];[ly1${k}][lyb${k}]blend=all_expr='clip((A-B-12)*8,0,255)'[lk${k}];`
-    + `[lw1${k}][lk${k}]blend=all_expr='A*B/255'[lp${k}];[lw2${k}][lp${k}]blend=all_expr='${gate}',dilation,dilation,dilation,gblur=sigma=6,lut=c0='min(255,val*3)'[lm${k}];`
+  const gate = `255*clip(${z1}*${on[0]}+${z2}*${on[1]}+${z3}*${on[2]}+${V}*${on[3]},0,1)`;
+  return `,split=3[la${k}][lb${k}][lc${k}];[lb${k}]lutyuv=y='if(lt(val,70),val*0.55,38.5+(val-70)*0.06)':u='128+(val-128)*0.45':v='128+(val-128)*0.45'[ld${k}];`
+    + `[lc${k}]format=gray,geq=lum='${gate}',gblur=sigma=40[lm${k}];`
     + `[ld${k}][lm${k}]alphamerge[lda${k}];[la${k}][lda${k}]overlay=format=yuv420,format=yuv420p`;
 };
 // Una zona sfocata [x, y, larghezza, altezza] sull'inquadratura già ritagliata (lo schermo del telefono coi vestiti).
