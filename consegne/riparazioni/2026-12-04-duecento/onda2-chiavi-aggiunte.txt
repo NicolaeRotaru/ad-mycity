@@ -1,0 +1,31 @@
+# onda 2 (scelta C): le 30 voci dell'onda 1 senza collaudo che si possono riparare (26 serve_file_altrui + 4 non_fatto)
+deploy-sre|la notifica sul telefono per un nuovo ordine arriva fino a 5 minuti dopo, non in pochi secondi
+deploy-sre|le foto nuove dei resi escono dalla copia delle foto che gira sempre
+qa-flussi|le prove unitarie montano i componenti con react 18.3.1, ma il sito gira con il react 19.2 di next
+microcopy|su sette pagine, termini compresi, diciamo ai negozi «nessun canone finché non incassi», come se un canone arrivasse dopo il primo incasso, ma dal 2 dicembre stare su mycity è gratis
+pagamenti-stripe|accendendo le sponsorizzate si accende anche l'abbonamento della vetrina da 50 euro al mese, che il negozio paga in più sopra al base già pagato in contanti
+qa-flussi|chi chiede di cancellare l'account resta col profilo svuotato e l'account ancora vivo
+api-backend|un messaggio segnalato non si può accogliere né togliere dal pannello
+api-backend|il riassunto delle recensioni prende le ultime n righe prima di togliere le nascoste: ne usa meno del previsto
+api-backend|la pagella del negozio conta le recensioni nascoste: legge col client di servizio senza filtro
+architettura|un voto detto senza la parola «google» passa il controllo comune delle frasi
+architettura|il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona
+architettura|il campo «canali e tono» scritto dall'ad non è confrontato col listino
+architettura|il conto della cassa riceve ancora le coordinate di negozio e consegna, che non entrano più in nessun conto
+architettura|audit_logs, il registro delle azioni amministrative, diventa il lucchetto delle email, scritto fuori da lib/audit.ts e dal catalogo
+api-backend|l'avviso agli amministratori dice «avvisa tu il destinatario» anche quando l'email è già in coda
+qa-flussi|la prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma in (...)
+tipografia|la scala delle dimensioni del testo viene scavalcata circa trecentotrenta volte
+microcopy|il profilo dice al negozio in modalità demo che i suoi prodotti sono visibili, mentre la dashboard gli dice di no
+frontend-ux|lo scheletro del negozio impedisce il 404 vero sulle pagine dei negozi anche senza lo scheletro della radice
+frontend-ux|l'attesa di 377 ms dopo l'apertura vale anche per i clic dati con la tastiera
+frontend-ux|le prove non si accorgono se l'attesa dopo l'apertura della finestra scende a 100 ms
+coerenza-brand|la scala tipografica è aggirata 330 volte con misure a mano
+microcopy|la bozza del sito mostra un indirizzo «.it» col nome del negozio e promette di comprarlo, ma il sito consegnato sta su un indirizzo di mycity o di vercel
+microcopy|prima del sì il sito promette «niente va online senza il tuo sì», ma il sito va online da solo appena è pronto
+coerenza-brand|la primitiva card è usata in 10 file, mentre 141 card sono ridisegnate a mano con quattro raggi diversi
+microcopy|la campanella «ordine pronto» e quella del ritiro dicono ancora «rider»; la pagina dell'ordine, la cassa e altre pagine del cliente pure
+immagini-media|next.config.js ammette ancora le immagini di placehold.co, che il sito non usa più
+sicurezza-auth|la registrazione non passa ancora dal server: niente freno sulle iscrizioni e niente verifica anti-robot
+qa-flussi|se il pagamento con carta arriva negli ultimi secondi della riserva, il giro dei carrelli scaduti rimette il pezzo in vendita mentre l'ordine pagato sta nascendo, e l'ultimo pezzo si vende due volte
+qa-flussi|l'avviso «prezzo cambiato» di carrello e cassa perde molti cambi veri di un centesimo

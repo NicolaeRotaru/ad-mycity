@@ -1,0 +1,34 @@
+{
+  "corsia": 7,
+  "territorio": "R07",
+  "difetti": [
+    {
+      "chiave": "flussi-conversione|nel link del preventivo il titolare conferma l'abbonamento senza leggere come si disdice né che resta il 10% sul venduto",
+      "esito": "riparato",
+      "verifica_comando": "npx vitest run tests/unit/riparazione-r07-abbonamento-conferma-dal-link.test.ts",
+      "non_vacuita": "timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base 8e17e0e556896ac8f2a42958346d8c1a64b9e125^ --file app/preventivo/[codice]/ConfermaAbbonamento.tsx --prove tests/unit/riparazione-r07-abbonamento-conferma-dal-link.test.ts --json → uscita 0 (riparatore); timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-001 --base 8e17e0e556896ac8f2a42958346d8c1a64b9e125^ --file 'app/preventivo/[codice]/ConfermaAbbonamento.tsx' --prove 'tests/unit/riparazione-r07-abbonamento-conferma-dal-link.test.ts' --json → uscita 0 (K02)",
+      "nota_fix": "Quando si sceglie un abbonamento, prima della spunta e del pulsante «Confermo il …» compare il riquadro «Le condizioni del <fascia>» con condizioniAbbonamento(): «Nessun vincolo… disdici quando vuoi, con 30 giorni di preavviso» (dal listino; il primo mese a metà solo se vale) e la commissione. La spunta ora dice «Accetto le condizioni del <fascia> qui sopra, le condizioni del sito (/terms)…». Con «Solo MyCity» non cambia niente. La prova monta il componente vero e controlla l'ordine nella pagina."
+    },
+    {
+      "chiave": "flussi-conversione|la pagina di un abbonamento di sdg promette consegna, pagamento alla consegna, costo di consegna e reso in 14 giorni, come per una pagnotta",
+      "esito": "riparato",
+      "verifica_comando": "npx vitest run tests/unit/riparazione-r07-prodotto-abbonamento-sdg.test.ts",
+      "non_vacuita": "timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base cd7e273df4a0cb93f3c0437ce5c45f5505387afa^ --file app/product/[id]/page.tsx --prove tests/unit/riparazione-r07-prodotto-abbonamento-sdg.test.ts --json → uscita 0 (riparatore); timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-002 --base cd7e273df4a0cb93f3c0437ce5c45f5505387afa^ --file 'app/product/[id]/page.tsx' --prove 'tests/unit/riparazione-r07-prodotto-abbonamento-sdg.test.ts' --json → uscita 0 (K02)",
+      "nota_fix": "Per un abbonamento SDG il riquadro verde ora ha un suo ramo: «È un abbonamento ai servizi, non merce: niente consegna e niente reso» + FRASE_CONDIZIONI (disdetta 30 giorni) + FRASE_CONTANTI finché PAGAMENTO_ONLINE_SERVIZI è spento. Tolta anche la riga «Compri sicuro: paghi solo quando arriva» sotto il prezzo. La prova rende la scheda vera con l'id di SDG e, come controllo, un prodotto di un negozio."
+    },
+    {
+      "chiave": "microcopy|sulla pagina di un abbonamento di sdg il riquadro «venduto da» dice che il contratto è col negozio e che mycity gestisce pagamento e consegna",
+      "esito": "riparato",
+      "verifica_comando": "npx vitest run tests/unit/riparazione-r07-prodotto-venduto-da-sdg.test.ts",
+      "non_vacuita": "timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base 85f9d195b3fa22b8828a45c67e7ebf714fa2988a^ --file components/products/VendutoDa.tsx --prove tests/unit/riparazione-r07-prodotto-venduto-da-sdg.test.ts --json → uscita 0 (riparatore); timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-010 --base 85f9d195b3fa22b8828a45c67e7ebf714fa2988a^ --file 'components/products/VendutoDa.tsx' --prove 'tests/unit/riparazione-r07-prodotto-venduto-da-sdg.test.ts' --json → uscita 0 (K02)",
+      "nota_fix": "Con l'id di SDG «Venduto da» dice MyCity, che il contratto è tra l'attività e MyCity, FRASE_PARTNER (lo realizza SDG Agenzia), che non c'è consegna e FRASE_CONTANTI finché il pagamento online è spento; ora va d'accordo con «Venduto da MyCity · lo realizza SDG Agenzia» del riquadro prezzo. Nessun SQL: la migrazione 707 non è toccata. Prova: rende il riquadro vero con l'id di SDG e un negozio di controllo."
+    },
+    {
+      "chiave": "stati-ui|il negoziante legge «sito salvato!» ma il sito del suo negozio torna quello di partenza: spariscono pagine, menu e tema",
+      "esito": "riparato",
+      "verifica_comando": "npx vitest run tests/unit/riparazione-r07-vetrina-sito-salvato.test.tsx",
+      "non_vacuita": "timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base 57be1a7e37f1f0019e4e4cb373330002d0d868b7^ --file lib/store-site.ts,app/api/seller/site/route.ts,components/seller/site/SiteEditor.tsx --prove tests/unit/riparazione-r07-vetrina-sito-salvato.test.tsx --json → uscita 0 (riparatore); timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R07-015 --base 57be1a7e37f1f0019e4e4cb373330002d0d868b7^ --file 'lib/store-site.ts,app/api/seller/site/route.ts,components/seller/site/SiteEditor.tsx' --prove 'tests/unit/riparazione-r07-vetrina-sito-salvato.test.tsx' --json → uscita 0 (K02)",
+      "nota_fix": "La rotta PUT ricontrolla con storeSiteSchema il sito dopo sanitizeSite e risponde 400 nominando pagina e blocco (doveEilProblema). L'editor fa lo stesso controllo sul sito pulito prima di mandarlo, quindi non compare più «Sito salvato!». normalizeSite ora legge parte per parte (nuova leggiSito): scarta solo il blocco, il link o la pagina non validi, tiene pagine, menu e tema e scrive un logger.warn. Il caso vero è nella prova: 3.836 caratteri con U+00A0 e a-capo diventano 4.036 dopo la pulizia."
+    }
+  ]
+}

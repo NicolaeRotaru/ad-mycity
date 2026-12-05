@@ -1,0 +1,27 @@
+{
+  "corsia": 12,
+  "territorio": "R12",
+  "difetti": [
+    {
+      "chiave": "qa-flussi|se cade il filtro sul cliente stripe, una fattura d'abbonamento non pagata segna «in ritardo» e avvisa tutti i profili: nessuna prova lo vede",
+      "esito": "riparato",
+      "verifica_comando": "npx vitest run tests/unit/riparazione-r12-fattura-non-pagata-solo-quel-cliente.test.ts --reporter=dot",
+      "non_vacuita": "timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base HEAD^ --file lib/stripe/webhook/abbonamenti.ts --prove tests/unit/riparazione-r12-fattura-non-pagata-solo-quel-cliente.test.ts --json — su un worktree di prova staccato dalla testa d4336262525299c1d5bc722ecbe7910a8fd58a73, con due commit locali mai spinti: «mutante» (tolto .eq('stripe_customer_id', customerId) in abbonamenti.ts:273) e sopra «correzione rimessa» (i file tornati come sulla testa). La macchina ha tolto la correzione rimettendo il file del mutante: prova rossa sul comportamento, poi di nuovo verde. Prima, a mano: mutante: tolto .eq('stripe_customer_id', customerId) da lib/stripe/webhook/abbonamenti.ts:273 → rosso (5/5 casi falliti); git checkout -- ripristinato → verde (5/5) → uscita 0 (riparatore); timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R12m --base HEAD^ --file lib/stripe/webhook/abbonamenti.ts --prove tests/unit/riparazione-r12-fattura-non-pagata-solo-quel-cliente.test.ts --json  (HEAD=correzione rimessa sopra al commit locale «mutante» staccato da 298119b04c609bc0964b39102aff44ffd86bc8af; diff HEAD vs 298119b04c609bc0964b39102aff44ffd86bc8af: 0 righe) → uscita 0 (K03)",
+      "nota_fix": "Il filtro c'è sulla base (abbonamenti.ts:273): mancava la prova. Prova nuova che fa girare il vero handleInvoicePaymentFailed su un finto database con più profili: la fattura di A segna «in ritardo» e avvisa solo A (e viceversa per B); un cliente Stripe sconosciuto non cambia nessuno."
+    },
+    {
+      "chiave": "qa-flussi|su un pagamento arrivato a carrello scaduto o con fascia persa, il «non rimborsare se l’ordine è già nato» non ha prove in 2 posti",
+      "esito": "riparato",
+      "verifica_comando": "npx vitest run tests/unit/riparazione-r12-ordine-gia-nato-non-si-rimborsa.test.ts --reporter=dot",
+      "non_vacuita": "timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base HEAD^ --file lib/stripe/webhook/pagamento-senza-ordine.ts,lib/stripe/webhook/fascia-al-pagamento.ts --prove tests/unit/riparazione-r12-ordine-gia-nato-non-si-rimborsa.test.ts --json — su un worktree di prova staccato dalla testa d4336262525299c1d5bc722ecbe7910a8fd58a73, con due commit locali mai spinti: «mutante» (il controllo «ordini già nati» diventa if (false) in pagamento-senza-ordine.ts:97 e fascia-al-pagamento.ts:67) e sopra «correzione rimessa» (i file tornati come sulla testa). La macchina ha tolto la correzione rimettendo il file del mutante: prova rossa sul comportamento, poi di nuovo verde. Prima, a mano: mutante 1: pagamento-senza-ordine.ts:97 controllo «ordini già nati» → if (false) → rosso solo il caso carrello scaduto; ripristinato. mutante 2: fascia-al-pagamento.ts:67 → if (false) → rosso solo il caso fascia; ripristinato → verde 4/4 → uscita 0 (riparatore); timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R12m --base HEAD^ --file lib/stripe/webhook/pagamento-senza-ordine.ts,lib/stripe/webhook/fascia-al-pagamento.ts --prove tests/unit/riparazione-r12-ordine-gia-nato-non-si-rimborsa.test.ts --json  (HEAD=correzione rimessa sopra al commit locale «mutante» staccato da 07740c02d83f4d6680ca59fbd3759c7cdb1b450a; diff HEAD vs 07740c02d83f4d6680ca59fbd3759c7cdb1b450a: 0 righe) → uscita 0 (K03)",
+      "nota_fix": "I controlli ci sono sulla base (pagamento-senza-ordine.ts:97, fascia-al-pagamento.ts:67): mancavano le prove. Prova nuova con un caso per file sulle funzioni vere: ordine della stessa sessione già nato → nessun rimborso né campanella; controprova con l'ordine di un'altra sessione → il rimborso parte."
+    },
+    {
+      "chiave": "qa-flussi|il gps usato mentre «cerca» lavora non è coperto dalle prove: togliere il suo conteggio lascia verdi i test",
+      "esito": "riparato",
+      "verifica_comando": "npx vitest run tests/unit/riparazione-r12-gps-mentre-cerca.test.tsx tests/unit/la-ricerca-arrivata-tardi-non-conferma-la-posizione-vecchia.test.tsx --reporter=dot",
+      "non_vacuita": "mutante: tolto `mossaRef.current += 1` nel GPS (components/StoreLocationPicker.tsx:272) → rosso; ripristinato con git checkout → verde → uscita 0 (riparatore); timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R12m --base HEAD^ --file components/StoreLocationPicker.tsx --prove tests/unit/riparazione-r12-gps-mentre-cerca.test.tsx --json  (HEAD=correzione rimessa sopra al commit locale «mutante» staccato da 15b57baf3c8a911840d13be65c010aa8d75798d9; diff HEAD vs 15b57baf3c8a911840d13be65c010aa8d75798d9: 0 righe) → uscita 0 (K03)",
+      "nota_fix": "Prova nuova: Cerca parte, si preme «Usa la mia posizione attuale» (GPS finto), poi arriva la risposta di Cerca; l'ultima posizione mandata deve restare quella del GPS. Codice di produzione e prova esistente non toccati."
+    }
+  ]
+}

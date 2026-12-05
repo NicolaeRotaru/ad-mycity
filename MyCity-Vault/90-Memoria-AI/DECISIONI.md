@@ -2503,6 +2503,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché adesso:** dopo l'alleggerimento della coda fatto su main, c'era posto per le carte sotto i 200.000 caratteri.
 - **Cosa resta a Nicola:** le otto carte. La #304 ha una scadenza possibile: domenica 7 dicembre alle 12:50, se va avvisato il Garante.
 
+## 2026-12-04 22:30 — Riparazione dei difetti del sito: 177 voci, tetto 3.000 $ (🔴 spesa firmata da Nicola)
+- **Chi e quando:** Nicola all'AD (`session_015BmpnWREw2a8k2ZGDnLCY7`), 21:40: «ripara 200 difetti esatti», poi «nel minor tempo possibile e nel modo giusto». Alle domande dell'AD, verso le 22:20: solo il sito, tetto 3.000 $, limite settimanale sotto il 50%.
+- **Cosa:** campagna in sessioni (skill `riparazione`) sulle 177 voci del sito che si lavorano senza risposte di Nicola: 3 bloccanti, 54 gravi, 120 minori. Onda 1 con 12 riparatori e 132 voci, onda 2 con 45. Regia in una sessione sua, figlie senza ultracode.
+- **Perché così:** il perimetro lavorabile è 177, non 200. Alle ultime misure regge una voce lavorata su tre: i chiusi attesi sono 55-75, a circa 650 $ (fra 400 e 850). L'AD l'ha detto a Nicola. Per avvicinarsi a 200 servono altri gruppi: macchina 89, riservate 116, i nuovi della radiografia del 4/12.
+- **Colore:** 🔴 per la spesa (firmata), 🟡 per il codice del sito (le unioni le firma Nicola). Quaderno: `consegne/riparazioni/2026-12-04-duecento/REGIA.md`.
 ## 2026-12-04 21:45 — Le dodici voci europee: si parte dal contatore nel pannello del negozio (🟡, scelta di Nicola)
 - **Chi e quando:** Nicola, nella chat dell'AD, alle 21:20: «Noi possiamo inserire dentro mycity tutte e 12». Alle 21:45 ha scelto il primo pezzo fra quattro proposte.
 - **Cosa ho fatto:** ho confrontato le dodici voci col codice del sito. Cinque ci sono già, due sono a metà, una è pronta ma spenta, una manca, una è del negozio. Ho scritto il piano e costruito il contatore nel ramo del sito, con le prove.

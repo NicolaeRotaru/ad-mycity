@@ -1,0 +1,13 @@
+{
+  "corsia": 16,
+  "territorio": "R16",
+  "difetti": [
+    {
+      "chiave": "qa-flussi|le prove unitarie montano i componenti con react 18.3.1, ma il sito gira con il react 19.2 di next",
+      "esito": "riparato",
+      "verifica_comando": "npx vitest run --reporter=dot tests/unit/riparazione-r16-react-di-next.test.ts",
+      "non_vacuita": "timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base 8e8ea29e71c9d2094f2042290fe228375a24ad01^ --file vitest.config.ts --prove tests/unit/riparazione-r16-react-di-next.test.ts --json → uscita 0 (riparatore); git -C ../wt-K06 checkout --quiet --detach 8e8ea29e71c9d2094f2042290fe228375a24ad01 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-K06 --base 8e8ea29e71c9d2094f2042290fe228375a24ad01^ --file vitest.config.ts --prove tests/unit/riparazione-r16-react-di-next.test.ts --json → uscita 0 (K06)",
+      "nota_fix": "Senza toccare package.json né il lock, vitest.config.ts manda react e react-dom, con i sottopercorsi (jsx-runtime, jsx-dev-runtime, react-dom/client, react-dom/server), sul React di Next (next/dist/compiled, 19.2.0-canary-0bdb9206-20250818) per due strade. La prima è l'alias di vite, per il codice del sito e delle prove. La seconda è un gancio di Node (module.registerHooks) scritto in vitest.config.ts come data: URL e caricato in ogni processo delle prove con test.execArgv --import, per le librerie che Node carica da solo (lucide-react, next/link, sonner…). Il gancio è inline perché la correzione stia in un file solo, che la prova rimessa può togliere tutto insieme. Nella prova comune delle notifiche, caso C, ho aggiunto `await passa(1);` dopo avviso('INITIAL_SESSION','u1'), nello stesso commit. Prova nuova: React.version e ReactDOM.version uguali a quella di next/dist/compiled/react, anche via require, e un'icona di lucide-react dentro un elemento si disegna con un React solo. Sulla base è rossa (2 casi: «expected '18.3.1' to be '19.2.0-canary-0bdb9206-20250818'»), con la correzione 4/4. Dopo il commit corretto: la prova nuova e la prova comune 8/8; tutte le 630 prove tests/unit/*.test.tsx in due pezzi con timeout 590 danno 630 file verdi e 2954 casi verdi, 0 rossi (log suite-b-tsx-00.log e suite-b-tsx-01.log). tsc --noEmit -p . e eslint su vitest.config.ts e sulla prova nuova: 0 errori."
+    }
+  ]
+}

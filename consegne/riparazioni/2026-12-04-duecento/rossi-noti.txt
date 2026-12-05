@@ -1,0 +1,57 @@
+ramo R07 claude/epic-cori-yoitk2-duecento-m07
+ramo R09 claude/epic-cori-yoitk2-duecento-m09
+ramo R08 claude/epic-cori-yoitk2-duecento-m08
+ramo R02 claude/epic-cori-yoitk2-duecento-m02
+ramo R04 claude/epic-cori-yoitk2-duecento-m04
+ramo R12 claude/epic-cori-yoitk2-duecento-m12
+ramo R05 claude/epic-cori-yoitk2-duecento-m05
+ramo R11 claude/epic-cori-yoitk2-duecento-m11
+guardia R09 claude/epic-cori-yoitk2-duecento-m09 ctx.skip (correzione chiesta 23:38)
+referto R01 claude/epic-cori-yoitk2-duecento-m01 testa vecchia (correzione chiesta 23:38)
+ramo R01 claude/epic-cori-yoitk2-duecento-m01
+finita R01
+finita R02
+ramo R03 claude/epic-cori-yoitk2-duecento-m03
+finita R03
+finita R04
+ferma R05 55b32a0
+ramo R06 claude/epic-cori-yoitk2-duecento-m06
+finita R06
+finita R07
+finita R08
+finita R09
+ramo R10 claude/epic-cori-yoitk2-duecento-m10
+finita R10
+finita R11
+finita R12
+ramo K03 claude/epic-cori-yoitk2-duecento-k03
+ramo K01 claude/epic-cori-yoitk2-duecento-k01
+ramo K02 claude/epic-cori-yoitk2-duecento-k02
+ramo K04 claude/epic-cori-yoitk2-duecento-k04
+finita R05
+finita K03
+finita K01
+finita K02
+finita K04
+ramo R17 claude/epic-cori-yoitk2-duecento-m17
+finita R17
+ramo R13 claude/epic-cori-yoitk2-duecento-m13
+ramo R15 claude/epic-cori-yoitk2-duecento-m15
+finita R15
+ramo R19 claude/epic-cori-yoitk2-duecento-m19
+finita R19
+ramo R21 claude/epic-cori-yoitk2-duecento-m21
+finita R21
+finita R13
+ramo R14 claude/epic-cori-yoitk2-duecento-m14
+finita R14
+ramo R16 claude/epic-cori-yoitk2-duecento-m16
+ramo R18 claude/epic-cori-yoitk2-duecento-m18-lineare
+finita R18
+ramo R20 claude/epic-cori-yoitk2-duecento-m20
+finita R20
+ramo K05 claude/epic-cori-yoitk2-duecento-k05
+finita K05
+finita R16
+ramo K06 claude/epic-cori-yoitk2-duecento-k06
+finita K06

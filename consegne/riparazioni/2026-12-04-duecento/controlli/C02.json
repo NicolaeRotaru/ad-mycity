@@ -1,0 +1,86 @@
+{
+  "controllore": "C02",
+  "onda": 2,
+  "finita": true,
+  "aggiornato": "2026-12-05 10:31",
+  "testa": "edbb82c096d7a0d662aa18a013309d764a108544",
+  "albero": "dc88cefd41b28b16f01c15e2c71eefdfdaa73585",
+  "base": "ffc6eae5eeae95232e30f5e23c1cb98a84bb696a",
+  "verify": {
+    "comando": "npm run verify",
+    "esito": "verde",
+    "nota": "regia sesta, 10:16, stesso albero: non rifatto per la regola 5 della regia. git rev-parse edbb82c0^{tree} = dc88cefd41b28b16f01c15e2c71eefdfdaa73585, uguale a quello dichiarato. Esito della regia sesta: npm ci uscita 0, npm run verify uscita 0, tipi ok, lint 0 errori e 57 avvisi come sulla base, 2885 file di prova passati e 1 saltato. Prove SQL non servono: git diff --name-only ffc6eae5..edbb82c0 -- migrations supabase tests/sql è vuoto."
+  },
+  "voci_rosse": [],
+  "nuovi_difetti_visti": [
+    {
+      "titolo": "Se il primo tentativo del pagamento muore dopo aver preso il carrello e la carta torna indietro, il secondo tentativo non riesce a chiudere il carrello e la merce resta fuori vendita",
+      "dimensione": "qa-flussi",
+      "severita": "minore",
+      "file": "lib/stripe/webhook/quadratura.ts:95",
+      "descrizione": "R14-008 aggiunge .is('processed_at', null) alla chiusura per quadratura. Così cartaGiaTornata (lib/stripe/webhook/pagamento-senza-ordine.ts:299), che ha già deciso «niente ordine», non chiude più un carrello preso da un tentativo morto: la merce non torna a scaffale, il codice sconto non torna, il carrello resta PENDING e dopo 10 minuti l'allarme dice «chiudere a mano» con una frase che non è questo caso. Sulla base la chiusura riusciva. Letto sul codice, non provato.",
+      "nato_da": "R14-008 (unione 3115e826)"
+    },
+    {
+      "titolo": "Gli allarmi del fattorino fermo in consegna e della merce pronta senza fattorino tengono i posti ai casi più vecchi",
+      "dimensione": "qa-flussi",
+      "severita": "minore",
+      "file": "app/api/cron/operational-alerts/route.ts:211-216 · app/api/cron/operational-alerts/route.ts:366-375",
+      "descrizione": "È lo stesso difetto che R17-004 ripara sugli ASSIGNED, rimasto negli altri due punti dello stesso file: la lettura OUT_FOR_DELIVERY (.limit(10)) e quella READY senza fattorino (.limit(20)) non hanno un .order prima del tetto. Con dieci consegne ferme da giorni, un fattorino fermo da 50 minuti non fa suonare l'allarme.",
+      "nato_da": "preesistente"
+    },
+    {
+      "titolo": "Quando la coda della posta rifiuta l'email, gli amministratori ricevono due avvisi per la stessa email persa, e uno in più a ogni ripetizione di Stripe",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "lib/email/client.ts:342 · lib/email/client.ts:382-391 · lib/stripe/webhook/posta-non-partita.ts:50-63",
+      "descrizione": "Sulle strade del webhook (rimborsi.ts:445-446, ordini.ts:472-474), se Resend rifiuta o la posta è spenta e in più la scrittura in email_queue cade, al vecchio «Email non partita… avvisa tu il destinatario» si somma il nuovo «Email persa: la coda della posta non l'ha presa». Il nuovo non ha unaVoltaPer: a ogni ripetizione del webhook se ne aggiunge un altro per ogni amministratore. La prova di R15-006 chiama solo sendEmail e non lo vede.",
+      "nato_da": "R15-006 (commit 301fe768), sommato a R15-007 e R15-008"
+    },
+    {
+      "titolo": "Il piano dell'AD toglie in silenzio frasi lecite come «rispondiamo ai commenti su Instagram ogni giorno» da «canali e tono»",
+      "dimensione": "architettura",
+      "severita": "minore",
+      "file": "lib/agenzia/piano-completo-ad.ts:198-199 · lib/agenzia/piano-completo-ad.ts:264-268 · lib/agenzia/piano-completo-ad.ts:352",
+      "descrizione": "Il confronto col listino conta «volta/volte» come post e una frequenza vicino a un canale come una promessa di post. Provato dal subagente con canaliNelListino vero: «Rispondiamo ai commenti su Instagram ogni giorno. Tono caldo.» nel Premium diventa «Tono caldo.», e «Rispondiamo ai messaggi una volta al giorno.» nel Business sparisce. Con la frase se ne va anche quello che si promette al titolare sul servizio.",
+      "nato_da": "R13-003 (commit ea9a360f)"
+    },
+    {
+      "titolo": "Un amministratore con la propria recensione nascosta legge ancora «resta pubblicata la recensione di prima»",
+      "dimensione": "frontend-ux",
+      "severita": "minore",
+      "file": "app/product/[id]/page.tsx:328-334",
+      "descrizione": "La rilettura dopo il 23505 passa dalla regola di lettura, che all'amministratore mostra anche le nascoste: per lui la frase nuova non scatta e resta quella falsa di prima. Caso raro, staff che recensisce; non rompe altro.",
+      "nato_da": "R18-002 (commit a7662a58)"
+    },
+    {
+      "titolo": "La sostituzione automatica delle misure del testo ha cambiato tre commenti, che ora dicono una cosa senza senso o il contrario",
+      "dimensione": "tipografia",
+      "severita": "minore",
+      "file": "app/globals.css:573 · components/ui/Badge.tsx:16 · components/ProductCard.tsx:251-253",
+      "descrizione": "In globals.css il commento del freno dice «se domani qualcuno scrive `text-sm`, il pavimento non lo coprirebbe», ma text-sm è proprio coperto (riga ~583): prima diceva `text-[13px]`. In Badge.tsx si legge «`text-2xs`, che è `text-2xs` scritto a mano» (prima `text-[10px]`). In ProductCard.tsx «Era `text-xs`, fuori dalla scala… si sale al 12 (`text-xs`)»: la storia dei 11 px è cancellata. Visti da me sul file.",
+      "nato_da": "R16-005 (commit 64d68a8c)"
+    },
+    {
+      "titolo": "La prova della scala del testo non vede le misure con la virgola, e sei restano a mano nei file appena ripuliti",
+      "dimensione": "tipografia",
+      "severita": "minore",
+      "file": "tests/unit/riparazione-r16-scala-testo.test.ts:51 · app/rider/page.tsx:611 · app/rider/page.tsx:630 · app/rider/page.tsx:641 · app/rider/page.tsx:702 · components/ui/AuthShell.tsx:235 · components/ui/AuthShell.tsx:247",
+      "descrizione": "La prova cerca solo text-\\[\\d+px\\]: text-[12.5px] (4 volte nella pagina del fattorino) e text-[13.5px] (2 volte nelle schede «Diventa venditore» e «Consegnare con noi» dell'accesso) le sfuggono. Non sono nelle eccezioni né fissate da altre prove. Fa parte del resto aperto della parziale, ma la prova la dichiara chiusa su quei file.",
+      "nato_da": "preesistente, lasciato da R16-005 (commit 64d68a8c)"
+    }
+  ],
+  "file_toccati": 107,
+  "file_guardati": 107,
+  "note": [
+    "Gruppi: soldi e cassa 15 file (marketplace-payments), account posta e piano dell'AD 15 file più i due del ritiro di R13 (backend-dev), scheda prodotto cambio account e React 9 file (frontend-dev), scala del testo 68 file (ux-designer). Sedici prove nuove le hanno guardate i subagenti, o io, per struttura e asserzioni: nessun .skip, .only o .todo. Le prove non le ha lanciate nessuno, per la regola 5.",
+    "Il ritiro di R13-001 e R13-002 è pulito: lib/agenzia/rapporto.ts e lib/agenzia/analisi-dell-ordine-ad.ts sono uguali alla base, le due prove tolte non sono citate altrove, e piano-completo-ad.ts usa da rapporto.ts solo fraseMostrabile, che c'è già sulla base.",
+    "Le voci dichiarate intere sull'albero unito reggono: R15-004, R15-006, R15-007, R15-008, R16-004, R18-005, R18-006, R21-003. Il pezzo fatto delle parziali regge: R13-003, R13-005, R14-006, R14-008, R15-003, R15-005, R17-004, R18-002, R21-001. R14-006 oggi non cambia nessun importo: né ordini.ts:210 né app/api/orders/cod/route.ts:1742 passano ancora scontoMyCityCents. Già note e non ricontate: R15-002 (rompe_altro per K05, resta dentro), R18-003 (parziale, resta dentro).",
+    "R16-005 a schermo, senza rifarla: cinque pagine a 390 px di larghezza, prima (base ffc6eae5) e dopo (testa), sul server di sviluppo locale con chiavi finte che non toccano nessun database: /sign-in, /privacy, /, /regali, /promozioni. Nessuno scorrimento orizzontale e nessuna scritta tagliata in più. Su /sign-in il sottotitolo cresce di un passo e la riga «Ho letto e accetto i Termini e l'Informativa privacy» va su due righe, pagina più lunga di 34 px; niente di rotto. Su home, /regali e /promozioni le differenze sono di 1 px e non cambiano l'impaginazione. Le pagine dove la sostituzione pesa di più (amministrazione, fattorino, negozio) chiedono l'accesso e il database: non le ho viste.",
+    "Il conto di R16-005: il subagente conta 170 misure tolte e 12 rimaste sulle 182 dei 67 file, non 175. In tutto app/ e components/ ne restano 35 in 23 file, quasi tutte in file fuori dal commit. La mappa è quasi tutta di +1 px (11→xs 70 volte, 13→sm 66, 15→base 12), con qualche −2 px sui titoli grandi (32→3xl 6 volte, 26→2xl 5).",
+    "Scartato dopo un controllo: la frase «recensione nascosta» che resterebbe a un altro account dopo il cambio. CambiaAccount ricarica la pagina (components/account/CambiaAccount.tsx:177 e :194, window.location.assign), quindi lo stato si azzera.",
+    "Segnalato dal subagente della posta, letto sul codice e non provato: con R15-008, lib/stripe/webhook/rimborsi.ts:446 riceve inCoda direttamente da sendEmail, e questo probabilmente chiude anche la voce del registro «posta spenta, il rimborso è in coda ma la campanella dice avvisa tu». E il resto aperto di R15-005: il giro send-emails spedisce ancora con la chiave email-queue/${row.id} (app/api/cron/send-emails/route.ts:611), non con quella salvata nella riga.",
+    "Nessuno strumento di Supabase, Vercel o Stripe, né da me né dai subagenti: scritto nel mandato di ognuno. Nessun database toccato. Il costo in dollari non lo leggo: get_session non riporta usage.cost_usd. Riporta invece la quota dei sette giorni in stato allowed_warning, senza uso extra."
+  ],
+  "conto": { "subagenti": 4, "token_stimati": 530000, "token_subagenti": 381469 }
+}

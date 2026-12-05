@@ -1,0 +1,20 @@
+{
+  "corsia": 18,
+  "territorio": "R18",
+  "difetti": [
+    {
+      "chiave": "frontend-ux|l'attesa di 377 ms dopo l'apertura vale anche per i clic dati con la tastiera",
+      "esito": "riparato",
+      "verifica_comando": "npx vitest run tests/unit/riparazione-r18-cambia-account-tastiera.test.tsx tests/unit/piu-account-e-cambio-senza-uscire.test.tsx --reporter=dot",
+      "non_vacuita": "timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base dc370c3^ --file components/account/CambiaAccount.tsx --prove tests/unit/riparazione-r18-cambia-account-tastiera.test.tsx --json → uscita 0 (riparatore); git -C ../wt-K06 checkout --quiet --detach dc370c3b && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-K06 --base dc370c3b^ --file components/account/CambiaAccount.tsx --prove tests/unit/riparazione-r18-cambia-account-tastiera.test.tsx --json → uscita 0 (K06)",
+      "nota_fix": "Sulla base appenaAperta() ignorava ogni clic entro 377 ms. Ora passa() e aggiungi() ricevono l'evento e l'attesa vale solo se detail > 0 (dito e mouse): un clic da tastiera (detail 0) vale subito. Prova nuova: tastiera subito dopo l'apertura vale, dito (detail 1) ancora ignorato. La prova esistente del doppio tocco ora tocca col dito (diff ff9cd06 della scheda, applicata pulita)."
+    },
+    {
+      "chiave": "frontend-ux|le prove non si accorgono se l'attesa dopo l'apertura della finestra scende a 100 ms",
+      "esito": "riparato",
+      "verifica_comando": "npx vitest run tests/unit/piu-account-e-cambio-senza-uscire.test.tsx --reporter=dot",
+      "non_vacuita": "rimessa a mano (voce di sola prova: prova-rimessa.mjs non ha un caso per una correzione che è la prova stessa). Mutante: sed -i 's/ATTESA_DOPO_APERTURA_MS = 377;/ATTESA_DOPO_APERTURA_MS = 100;/' components/account/CambiaAccount.tsx. Prova di prima (git checkout dc370c3 -- tests/unit/piu-account-e-cambio-senza-uscire.test.tsx) col mutante: uscita 0, 42 passate (cieca). Prova nuova (7610aca) col mutante: uscita 1, 1 rossa su 43. Prova nuova col codice vero (git checkout HEAD -- components/account/CambiaAccount.tsx): uscita 0, 43 passate. → uscita 0 (riparatore); git -C ../wt-K06 checkout --quiet --detach 7610aca1 && (commit locale mai spinto «mutante»: components/account/CambiaAccount.tsx ATTESA_DOPO_APERTURA_MS = 100; sopra, commit locale «correzione rimessa» che riporta 377) && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-K06 --base HEAD^ --file components/account/CambiaAccount.tsx --prove tests/unit/piu-account-e-cambio-senza-uscire.test.tsx --json → uscita 0. Controprova: la prova di prima (dc370c3b) con l'attesa a 100 ms resta verde, 42 su 42. → uscita 0 (K06)",
+      "nota_fix": "Applicata la diff della scheda (0f56c99, pulita dopo ff9cd06): nel caso del doppio tocco un secondo tocco a 327 ms (377 − 50, scritto come numero) deve essere ignorato. Orologio finto (2026-12-04)."
+    }
+  ]
+}

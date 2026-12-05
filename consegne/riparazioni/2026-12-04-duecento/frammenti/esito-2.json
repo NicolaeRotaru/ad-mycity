@@ -1,0 +1,20 @@
+{
+  "corsia": 2,
+  "territorio": "R02",
+  "difetti": [
+    {
+      "chiave": "microcopy|la pagina guadagni dice due giorni diversi per il bonifico dei contanti: «quando la cassa del fattorino viene controllata» e, subito sotto, «ogni lunedì»",
+      "esito": "riparato",
+      "verifica_comando": "npx vitest run --reporter=dot tests/unit/riparazione-r02-guadagni-un-giorno-per-i-contanti.test.ts",
+      "non_vacuita": "timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base 1e21765416311977a36e3a14a526fc414d70ca4a^ --file app/seller/earnings/page.tsx --prove tests/unit/riparazione-r02-guadagni-un-giorno-per-i-contanti.test.ts --json → uscita 0 (riparatore); timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base 1e21765416311977a36e3a14a526fc414d70ca4a^ --file app/seller/earnings/page.tsx --prove tests/unit/riparazione-r02-guadagni-un-giorno-per-i-contanti.test.ts --json → uscita 0 (K03)",
+      "nota_fix": "Con la carta spenta il riquadro «Contanti alla consegna» ora dice: bonifico del lunedì, per le consegne fino alla domenica prima, se la cassa del fattorino è già stata controllata; le altre passano al lunedì dopo. Con la carta accesa dice solo la condizione, senza un giorno. La prova disegna la pagina vera con dati finti e orologio finto."
+    },
+    {
+      "chiave": "privacy-legale|il negozio che chiede di cancellare l'account mentre ha ancora un ordine o un bonifico aperto resta in attesa senza ricevere mai una spiegazione",
+      "esito": "riparato",
+      "verifica_comando": "npx vitest run --reporter=dot tests/unit/riparazione-r02-negozio-in-attesa-sa-perche.test.ts",
+      "non_vacuita": "timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base 578a6fb1abe5f34adda79ca55a8f84051392c7d3^ --file app/api/cron/process-deletions/route.ts,lib/cron-cancellazioni.ts --prove tests/unit/riparazione-r02-negozio-in-attesa-sa-perche.test.ts --json → uscita 0 (riparatore); timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R02 --base 578a6fb1abe5f34adda79ca55a8f84051392c7d3^ --file app/api/cron/process-deletions/route.ts,lib/cron-cancellazioni.ts --prove tests/unit/riparazione-r02-negozio-in-attesa-sa-perche.test.ts --json → uscita 0 (K03)",
+      "nota_fix": "Il negozio che process_expired_deletions lascia fuori diventa un tentativo rinviato col motivo nuovo 'ordini_aperti_del_negozio' (in MOTIVI_DI_RINVIO): verdettoDelGiro gli manda una volta sola, nel pannello e per email, la spiegazione (quali ordini o bonifici, letti con la stessa condizione della 572, e che la cancellazione parte da sola appena sono chiusi). Passato il mese gli arriva il «termine scaduto» e si sveglia un amministratore; la GET dell'account mostra lo stesso motivo."
+    }
+  ]
+}

@@ -4627,3 +4627,11 @@ Dettagli: `consegne/radiografia/2026-12-04-quattro-repo/registri-a-vuoto.json`, 
 - **Contenuto:** il 4/12 il controllo nuovo ha bocciato 5 reel su 5 per gancio e ritmo (prima scena fino a 4,3 s). Il motore tiene la prima scena entro 2,5 s, il picco sotto −1, e non parte se creativi/studio-social/controlla-reel.mjs è rosso.
 - **Cosa cambia:** ogni reel esce già con la forma giusta; i 4 reel di MyCity si rimontano.
 - **Se va bene:** «ok controllo forma».
+
+---
+
+## 🧹 Spostata dalla coda il 2026-12-05 08:55 — una carta già fatta il 28/8
+
+Era rimasta nella coda come riga di tabella, che lo strumento che archivia non riconosce. È chiusa: la PR #853 l'ha unita Nicola il 2026-08-28 alle 10:56. La sposta la regia quinta della riparazione del sito, per tenere la coda sotto il tetto di lettura dopo la card delle domande sui difetti del sito.
+
+| 179 | 2026-08-28 12:13 | @tech | Merge PR #853 ad-mycity → main | 🔴 | https://github.com/NicolaeRotaru/ad-mycity/pull/853 | github | ✅ fatto: unita da Nicola il 2026-08-28 10:56 (letto su GitHub il 2026-10-10) | Il codice in anteprima va online su Vercel (Pannello) dopo il merge. | Dopo Approva: merge automatico + deploy; VPS si allinea al prossimo watch-main. |
