@@ -2598,3 +2598,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Scheda a noleggio:** alle 23:52 l'AD ha letto su vast.ai, in sola lettura, la macchina della prova da 0,20 $. Si è chiusa da sola alle 00:10 e è costata 0,094 $. Il lancio vero è partito alle 01:15, sulla macchina 64158915, con un tetto di 2,90 $. Il programma si ferma verso le 05:22, il guardiano alle 05:41, e la sveglia della sessione controlla alle 05:31.
 - **Errore dell'AD, corretto:** alle 23:50 l'AD aveva detto «nessuna macchina accesa». Aveva letto l'elenco vecchio di vast.ai, che torna vuoto anche quando una macchina c'è. Quello giusto è /api/v1/instances/.
 - **Per Nicola:** il codice dell'esportazione dice che non è ancora deciso se le note di un negozio su un cliente vadano date anche a quel cliente, quando chiede i suoi dati. È una scelta legale.
+
+## 2026-12-05 01:55 — Notte: unita la prima onda della riparazione dei difetti del sito (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, alla sessione «Review PR e migration», ha scritto «continua» alle 21:40. Vale la sua frase del mattino sulle unioni.
+- **Cosa:** unita la mycity#421 alle 01:37: la prima onda della riparazione del 4/12, con 19 difetti chiusi. Dodici sessioni hanno riparato, quattro hanno collaudato, e un controllore ha ricontrollato il lavoro unito. Le nove riparazioni che rompevano altro erano già state tolte.
+- **Prima di unire:** CI verde (20 su 23, i tre saltati sono quelli che saltano sempre), nessun conflitto con main, nessuna migrazione. La regia della riparazione non era raggiungibile da questa sessione: l'AD ha seguito il corpo della richiesta, «unirla, quando vuoi».
+- **Dopo:** il rilascio su Vercel è finito bene alle 01:40. Nei 15 minuti dopo, il sito non ha registrato errori.
+- **Resta aperto:** la ad-mycity#1216 della campagna è una bozza. Le chiusure del registro dei difetti le scrive la regia lì, non qui.
+- **Scheda a noleggio:** il primo tentativo del lancio vero, la macchina 64158915, è stato fermato alle 01:28 e distrutto dal programma, per 0,12 $. Il secondo tentativo è la 64160831, accesa alle 01:36, con un tetto di 2,75 $. La sveglia della sessione controlla alle 05:37.
