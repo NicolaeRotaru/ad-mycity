@@ -108,12 +108,28 @@ html,body{background:#000;overflow:hidden}
   // La pagina di un negozio su MyCity, disegnata (5/12/2026): sul telefono della clip vera c'era un negozio di vestiti, che MyCity non vende.
   // Foto del pane prese dalla bottega vera della clip; niente prezzi, nessun nome di negozio. costruisci = le righe entrano una alla volta.
   const PANE = [['pagnotte', 'Pane di casa'], ['panini', 'Pane al latte'], ['scaffale', 'Panini']];
-  PANE.forEach(([f]) => { const im = new Image(); im.src = 'pagina-foto/' + f + '.jpg'; });
+  [...PANE.map(([f]) => f), 'cornetti'].forEach((f) => { const im = new Image(); im.src = 'pagina-foto/' + f + '.jpg'; });
   const schermo = (tl, costruisci) => {
     const e0 = ease((tl - 0.05) / 0.35);
     const righe = PANE.map(([f, nome], i) => { const e = ease((tl - (costruisci ? 0.3 + i * 0.3 : 0.2 + i * 0.12)) / 0.3);
       return `<div style="display:flex;align-items:center;gap:26px;height:136px;padding:0 32px;border-top:2px solid #EFE6D8;opacity:${e.toFixed(2)};transform:translateY(${((1 - e) * 30).toFixed(0)}px)"><img src="pagina-foto/${f}.jpg" style="width:108px;height:108px;border-radius:20px;object-fit:cover"><div style="flex:1;font:800 50px Fraunces;color:${K.ink};line-height:1.05;white-space:nowrap">${nome}</div><div style="background:${K.terra};color:#fff;font:800 44px Inter;padding:14px 24px;border-radius:40px">Ordina</div></div>`; }).join('');
     return `<div class="abs" style="left:150px;right:150px;top:560px;height:620px;border-radius:56px;background:${K.crema};box-shadow:0 30px 70px rgba(0,0,0,.45);border:14px solid #1d1b1a;overflow:hidden;opacity:${e0.toFixed(2)};transform:translateY(${((1 - e0) * 80).toFixed(0)}px)"><div style="height:118px;display:flex;align-items:center;justify-content:center;font:800 62px Fraunces;color:${K.ink}"><span style="color:${K.terra}">My</span>City</div><div style="font:700 48px Inter;color:${K.ink};padding:0 32px 18px">Il tuo negozio</div>${righe}</div>`;
+  };
+  // «La pagina la prepariamo noi» (5/12/2026 15:55, giudice creativo): non la lista ordini di «Qui si ordina», ma la pagina che si compone da sola:
+  // foto che entrano, il nome che si scrive, le tre spunte, «Pagina pronta». Nessuna promessa di tempi o numeri: solo cosa prepariamo.
+  const paginaFatta = (tl) => {
+    const e0 = ease((tl - 0.05) / 0.3), nome = 'Il tuo negozio', n = Math.max(0, Math.min(nome.length, Math.floor((tl - 0.62) / 0.025)));
+    const foto = ['pagnotte', 'panini', 'cornetti'].map((f, i) => { const e = ease((tl - 0.28 - i * 0.12) / 0.25);
+      return `<img src="pagina-foto/${f}.jpg" style="width:228px;height:170px;border-radius:22px;object-fit:cover;opacity:${e.toFixed(2)};transform:scale(${(0.85 + 0.15 * e).toFixed(3)})">`; }).join('');
+    const spunte = ['Foto', 'Orari', 'Prodotti'].map((s, i) => { const e = ease((tl - 1.0 - i * 0.13) / 0.2);
+      return `<div style="display:flex;align-items:center;gap:12px;font:800 42px Inter;color:${K.ink};opacity:${(0.35 + 0.65 * e).toFixed(2)}"><span style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:26px;background:${e > 0.5 ? K.terra : '#E6DCCB'};color:#fff;font:900 34px Inter;transform:scale(${(0.7 + 0.3 * e).toFixed(2)})">✓</span>${s}</div>`; }).join('');
+    const ep = ease((tl - 1.45) / 0.22);
+    return `<div class="abs" style="left:150px;right:150px;top:560px;height:620px;border-radius:56px;background:${K.crema};box-shadow:0 30px 70px rgba(0,0,0,.45);border:14px solid #1d1b1a;overflow:hidden;opacity:${e0.toFixed(2)};transform:translateY(${((1 - e0) * 80).toFixed(0)}px)">`
+      + `<div style="height:104px;display:flex;align-items:center;justify-content:center;font:800 58px Fraunces;color:${K.ink}"><span style="color:${K.terra}">My</span>City</div>`
+      + `<div style="display:flex;gap:14px;justify-content:center">${foto}</div>`
+      + `<div style="height:96px;display:flex;align-items:center;padding:0 34px;font:800 56px Fraunces;color:${K.ink};white-space:nowrap">${nome.slice(0, n)}<span style="display:inline-block;width:5px;height:54px;margin-left:4px;background:${K.terra};opacity:${n < nome.length && (tl * 4 % 1) < 0.6 ? 1 : 0}"></span></div>`
+      + `<div style="display:flex;justify-content:space-around;padding:0 18px">${spunte}</div>`
+      + `<div style="margin:26px auto 0;width:max-content;background:${K.terra};color:#fff;font:800 44px Inter;padding:14px 36px;border-radius:40px;opacity:${ep.toFixed(2)};transform:scale(${(0.8 + 0.2 * ep).toFixed(3)})">Pagina pronta</div></div>`;
   };
   // Onestà (ONESTA-RULES, regola 4): le scene e la voce sembrano vere, quindi si dichiara. Parole senza «AI», che la campagna non usa coi titolari: da confermare con Nicola.
   const etichetta = '<div class="abs" style="left:0;right:0;top:1212px;text-align:center;font:600 34px Inter;color:rgba(251,247,240,.82);text-shadow:0 2px 8px rgba(0,0,0,.8)">Scene e voce ricostruite</div>';
@@ -180,7 +196,7 @@ html,body{background:#000;overflow:hidden}
     zero: (tl) => scrim(0.42) + numeroV('0 €', tl, 410) + banda(900, 330) + T('Entrare non costa niente.', tl, { top: 900, h: 330, ev: [2, 3] }),
     dieci: (tl) => scrim(0.42) + numeroV('10%', tl, 440) + banda(900, 330),
     sacchetto: (tl) => banda(900, 340) + T('solo su quello che vendi con MyCity.', tl, { top: 900, h: 340, size: 86, ev: [6] }),
-    pagina: (tl) => scrim(0.3) + banda(292, 260) + schermo(tl, true) + T('La pagina la prepariamo noi.', tl, { top: 292, h: 260, size: 96, ev: [4] }),
+    pagina: (tl) => scrim(0.3) + banda(292, 260) + paginaFatta(tl) + T('La pagina la prepariamo noi.', tl, { top: 292, h: 260, size: 96, ev: [4] }),
     pacco: (tl) => banda(900, 340) + T('Le consegne le facciamo noi.', tl, { top: 900, h: 340, size: 100, ev: [4] }),
     clienti: (tl) => scrim(0.38) + lista(tl) + banda(880, 340) + T('I clienti restano tuoi.', tl, { top: 880, h: 340, size: 104, ev: [2], sotto: 'Vedi chi ti compra.', sottoSize: 64 }),
     // la via buia tutta, tranne la vetrina: un velo con un buco morbido sulla vetrina a destra (giudice creativo, secondo giro)

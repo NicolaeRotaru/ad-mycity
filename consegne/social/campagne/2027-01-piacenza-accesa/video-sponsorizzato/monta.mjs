@@ -48,11 +48,11 @@ const SOTTO = {
   negozio:    { scena: 'serranda-sale', ss: 1.2, v: 0.9, z: 1.15, px: 0.6, py: 0.4 },
   via3:       { scena: 'portico',   ss: 0.4, v: 0.85, z: 1.3, px: 0.3, py: 0.4, luci: 'riaccendi' }, // parte buia, su «MyCity» si riaccende
   via4:       { scena: 'bottega',   ss: 0.0, v: 0.9, z: 1.06, py: 1 }, // sopra, la pagina disegnata col pane (sul telefono vero c'erano vestiti); py 1 toglie l'insegna storta
-  luna:       { scena: 'serranda-scende', ss: 0.6, v: 1.0 }, // la serranda che scende = «a negozio chiuso» (la v3 scende senza deformarsi)
-  zero:       { scena: 'banco',     ss: 0.0, v: 0.8, z: 1.1, py: 1 },  // py 1 toglie il mezzo volto in alto
-  dieci:      { scena: 'bottega',   ss: 1.0, v: 0.9, z: 1.25, px: 0.5, py: 0.6 },
-  sacchetto:  { scena: 'banco',     ss: 1.5, v: 0.9, z: 1.1, py: 1 }, // ripiego: la casa della clip «sacchetto» è americana. In attesa della clip nuova della consegna
-  pagina:     { scena: 'bottega',   ss: 0.4, v: 0.9, z: 1.3, px: 1, py: 0.6 }, // gli scaffali del pane della bottega; sopra, la pagina disegnata che si compone (il banco c'era già due volte)
+  luna:       { scena: 'serranda-scende', ss: 1.4, v: 1.0 }, // la serranda che scende = «a negozio chiuso»; da 1,4 s non ripete la posa della salita (giudice creativo, 5/12 15:55)
+  zero:       { scena: 'gennaio',   ss: 0.5, v: 0.8, z: 1.1 },  // «Entrare non costa niente»: il portico emiliano con chi entra (il banco era due volte)
+  dieci:      { scena: 'banco',     ss: 0.0, v: 0.8, z: 1.1, py: 1 },  // «10%» e «solo su quello che vendi» sono una frase sola: il banco in due inquadrature di fila
+  sacchetto:  { scena: 'banco',     ss: 1.1, v: 0.9, z: 1.3, py: 1 }, // continua l'azione di «dieci», più stretto; py 1 e z 1.3 tengono fuori il volto
+  pagina:     { scena: 'vetrina',   ss: 0.2, v: 0.9, z: 1.1 }, // la vetrina diventa la pagina che si compone (la bottega resta solo su «Qui si ordina»)
   pacco:      { scena: 'sacchetto', ss: 1.0, v: 0.9, z: 1.2, px: 0.6, py: 0.5 }, // DA RIFARE: casa americana, serve la clip nuova (firma di Nicola)
   clienti:    { scena: 'telefono',  ss: 0.7, v: 0.8, z: 1.15, px: 0.5, py: 0.5, sfoca: [330, 720, 520, 740] }, // lo schermo coi vestiti si sfoca, sopra c'è la lista
   via5:       { scena: 'portico',   ss: 1.2, v: 0.8, luci: 'vetrina' }, // la stessa via dell'inizio, buia, con una vetrina sola accesa
