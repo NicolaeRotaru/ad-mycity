@@ -1,0 +1,257 @@
+{
+  "collaudatore": "K06",
+  "riparatori": [
+    "R13",
+    "R18",
+    "R16"
+  ],
+  "aggiornato": "2026-12-05 09:58",
+  "finita": true,
+  "voci": [
+    {
+      "id": "R13-001",
+      "chiave": "architettura|un voto detto senza la parola «google» passa il controllo comune delle frasi",
+      "verdetto": "rompe_altro",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-K06 checkout --quiet --detach dd040a0daa50fc72d39827364ba0c80841131256 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-K06 --base d6311ff7676bee901a0b6597b46e0fb433c1e3f4^ --file lib/agenzia/rapporto.ts --prove tests/unit/riparazione-r13-voto-senza-google.test.ts --json"
+      },
+      "nota": "Due revisori qa diversi, uno per lente (R13 l'aveva consegnata senza secondo revisore). Il verdetto è il peggiore delle due lenti. LA CORREZIONE NON VA UNITA COM'È: scarta frasi lecite e fa cadere analisi, sito e piano interi. chiude_tutta → PARZIALE. Le quattro frasi esatte della voce si fermano, le stesse quattro forme no. (1) SEGNALE_DI_VOTO (lib/agenzia/rapporto.ts:118) non ha il flag u: \\b dopo «è» e «dà» non scatta, quindi i rami «media è» e «ci/gli dà» non funzionano mai. Passano «La media è di 4 stelle per la colazione.» e «Chi passa ci dà 5 stelle per la colazione.» (verificato anche da me, con fraseMostrabile(t,1,10000)). (2) «N stelle» dentro una frase senza parola di voto passa sempre (righe 201-206): «Il bar ha 4 stelle.» (verificato da me), «I nostri ospiti ci regalano 5 stelle.», «Ospiti entusiasti: 5 Stelle». Non sono alberghi, nomi né decorazioni. (3) Una fila di 4 simboli passa: «★★★★ per la colazione». (4) I conteggi coi sinonimi passano: «Oltre 230 commenti positivi sulla colazione.», «230 feedback positivi in un anno.», «Le opinioni sono 230, quasi tutte positive.». (5) Una frazione a inizio frase è letta sempre come data: «5/5 per la cucina, dicono le recensioni». I punti di uscita della voce passano tutti dal controllo riparato: analisi-dell-ordine-ad.ts:224, sito-dell-ordine-ad.ts:283, piano-completo-ad.ts:325-333, rapporto.ts:464-624. La prova del riparatore morde sui casi che contiene (6 mutanti uccisi su 6), ma nessun caso tocca «media è» o «ci/gli dà». nata_rotta → ROMPE_ALTRO, grave. Confronto fra d6311ff7^ e dd040a0d con fraseMostrabile(t,1,10000), come la chiamano sito, piano e analisi: 47 frasi su 102 provate passavano prima e ora si scartano. Le ho rifatte io su 5 frasi, tutte passavano prima e ora si scartano: «8 su 10 a Piacenza cercano il locale sul telefono.» (SU_DIECI con DOPO_UN_PUNTEGGIO che accetta «a», «per», «dai», la virgola: righe 158 e 162); «I concorrenti vicini sono due alberghi a 3 stelle con molte recensioni.» (una parola di voto ovunque nella frase basta, riga 203); «Hotel 3★ nel cuore di Piacenza.» (riga 193); «6 stelline di frolla nel sacchetto regalo.» (le stelline si scartano sempre, prima del controllo di Natale, riga 200: tocca proprio un forno a dicembre); «Un albergo a 3 stelle nel cuore di Piacenza. Leggi cosa dicono i nostri ospiti nelle recensioni.» (nel sito una sezione si controlla come una stringa sola). A valle, provato dal revisore con le funzioni vere e col modulo di prima per controllo: cade l'analisi intera (analisi-dell-ordine-ad.ts:224-225 → pezzi-dell-ordine.ts:152-155, stato errore), cade la bozza del sito intera (sito-dell-ordine-ad.ts:283-284), cade il piano dell'AD (piano-completo-ad.ts:329-331 → ordine-sdg.ts:345-348). Il motivo salvato dice «un prezzo, un contatto… o un voto di Google», e inganna chi lo legge. Nessuna prova esistente copre queste frasi: 29 file e 594 prove vicine verdi. Tecnica a posto: tempo lineare sulla parte nuova (34 stringhe ostili da 10.000 caratteri, al massimo +29 ms), nessun lookbehind (s02-controllo-07 verde), tsc 0."
+    },
+    {
+      "id": "R13-002",
+      "chiave": "architettura|il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona",
+      "verdetto": "rompe_altro",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-K06 checkout --quiet --detach b1503422e27e568557dcd4fe77c6d4a3d6b94dd4 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-K06 --base b1503422e27e568557dcd4fe77c6d4a3d6b94dd4^ --file lib/agenzia/analisi-dell-ordine-ad.ts --prove tests/unit/riparazione-r13-nome-locale-parola-intera.test.ts --json"
+      },
+      "nota": "Revisore qa (minori, due lenti). chiude_tutta → REGGE. Il nome si toglie solo come parola intera, senza lookbehind (s02-controllo-07 verde). Le 39 frasi con un nome di persona provate ora si fermano, compreso «Da Mario Bianchi gestisce il locale» col locale «Da Mario». Quelle che passano ancora passano anche senza il nome del locale: è il limite di haUnNomeDiPersona, non di questa voce. nata_rotta → ROMPE_ALTRO, minore. Il controllo «attaccato» (analisi-dell-ordine-ad.ts:215-222) tiene il nome quando la parola accanto è maiuscola. Ma NOME_E_COGNOME (lib/agenzia/nomi-di-persona.ts:35) prende un nome dell'elenco seguito da QUALSIASI parola maiuscola, città o categoria comprese. Così frasi lecite che prima passavano ora fanno cadere tutta l'analisi. Esempi provati dal revisore col file del padre accanto, prima ok=true e ora ok=false: col locale «Da Mario», «Da Mario Pizzeria è aperto anche la domenica.» e «Il locale Da Mario Piacenza apre presto.»; col locale «Gino», «Gino Pizzeria apre alle sette.»; col locale «Lucia», «Lucia Parrucchiera ha clienti fedeli.». Ho controllato io la regola alla riga 35. È il prezzo del caso «Da Mario Bianchi», ma è una regressione. 5 file e 119 casi vicini verdi. Le copie senza confini in sito-dell-ordine-ad.ts:269 e piano-completo-ad.ts:206 sono voci separate del registro: non contate qui."
+    },
+    {
+      "id": "R18-003",
+      "chiave": "frontend-ux|un amministratore collegato vede le recensioni nascoste nella pagina del prodotto, e anche nella media",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-K06 checkout --quiet --detach 7ac98157 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-K06 --base 7ac98157^ --file app/product/[id]/page.tsx --prove tests/unit/riparazione-r18-recensioni-nascoste-nella-scheda.test.tsx --json"
+      },
+      "nota": "Revisore qa (minori, due lenti) e controllo mio sul codice. LA CORREZIONE VA TENUTA. chiude_tutta → PARZIALE. Le recensioni del prodotto (riepilogo, media, istogramma, elenco) ora filtrano nascosta_il, e il ripiego scatta solo sul 42703. Ma nella stessa pagina del prodotto la scheda del venditore legge ancora store_reviews dal browser senza filtro: SellerCard montata in app/product/[id]/page.tsx:1239, lettura in components/products/SellerCard.tsx:82. Anche lì la regola della 999zo lascia passare is_admin() (migrations/999zo, riga 36-38: USING (nascosta_il IS NULL OR public.is_admin())). Quindi un amministratore vede la media e il numero del negozio contati con le recensioni nascoste, nella pagina del prodotto: è il titolo della voce. Letto sul codice, non provato a schermo. Se la regia legge la voce solo sulla tabella reviews, va a «regge»: la parte riparata non ha difetti. nata_rotta → REGGE. Mutanti rossi: riepilogo senza filtro, elenco senza filtro, ripiego che rilegge col filtro. Con un'altra colonna mancante l'errore arriva comunque, quindi il ripiego non maschera altri errori. Resta il buco già dichiarato dal riparatore: «if (error)» al posto di colonnaNonTrovata (page.tsx:97) lascia la prova verde. Resta anche la richiesta in più che cade con 400 finché la 999zo non è applicata. Le altre letture della pagina (layout, JSON-LD, anteprima social, precarico) non leggono reviews. 62 file e 520 casi vicini verdi, tsc 0 sulla testa di R18."
+    },
+    {
+      "id": "R18-005",
+      "chiave": "frontend-ux|l'attesa di 377 ms dopo l'apertura vale anche per i clic dati con la tastiera",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-K06 checkout --quiet --detach dc370c3b && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-K06 --base dc370c3b^ --file components/account/CambiaAccount.tsx --prove tests/unit/riparazione-r18-cambia-account-tastiera.test.tsx --json"
+      },
+      "nota": "Revisore qa (minori, due lenti). chiude_tutta → REGGE. L'attesa si applica solo in passa() e aggiungi(), e lì vale solo con detail > 0. Non ci sono altri punti dove un clic entro l'attesa si ignora, e nessuno chiama le due funzioni senza evento. Mutanti rossi: senza detail>0, detail>1, detail>=0, passa senza attesa, aggiungi senza attesa. nata_rotta → REGGE. Il doppio tocco col dito resta ignorato. I cinque punti che montano CambiaAccount non intercettano la tastiera. 6 file su CambiaAccount (59 casi) e 44 file dei componenti che lo montano (280 casi) verdi. Non misurato: che un tocco su Android o iOS arrivi sempre con detail ≥ 1 anche con TalkBack o VoiceOver."
+    },
+    {
+      "id": "R18-006",
+      "chiave": "frontend-ux|le prove non si accorgono se l'attesa dopo l'apertura della finestra scende a 100 ms",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-K06 checkout --quiet --detach 7610aca1 && (commit locale mai spinto «mutante»: components/account/CambiaAccount.tsx ATTESA_DOPO_APERTURA_MS = 100; sopra, commit locale «correzione rimessa» che riporta 377) && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-K06 --base HEAD^ --file components/account/CambiaAccount.tsx --prove tests/unit/piu-account-e-cambio-senza-uscire.test.tsx --json → uscita 0. Controprova: la prova di prima (dc370c3b) con l'attesa a 100 ms resta verde, 42 su 42."
+      },
+      "nota": "La correzione è la prova stessa: la macchina l'ha provata alla maniera di K05, col mutante dell'attesa a 100 ms. Revisore qa (minori, due lenti). chiude_tutta → REGGE. Con l'attesa a 100, 300, 326 e 327 ms la prova nuova diventa rossa. A 328 e 1000 ms resta verde, com'è giusto. Il tocco a 327 ms è davvero col dito (detail 1): con R18-005 conta. nata_rotta → REGGE. La prova è stabile, 5 giri su 5. Il 327 scritto a mano è giusto: con la costante la prova sarebbe cieca. Il limite: la prova sorveglia solo un'attesa che scende sotto 377 ms. Se un giorno l'attesa salisse a 600 ms e poi scendesse a 400, non se ne accorgerebbe."
+    },
+    {
+      "id": "R16-004",
+      "chiave": "qa-flussi|le prove unitarie montano i componenti con react 18.3.1, ma il sito gira con il react 19.2 di next",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-K06 checkout --quiet --detach 8e8ea29e71c9d2094f2042290fe228375a24ad01 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-K06 --base 8e8ea29e71c9d2094f2042290fe228375a24ad01^ --file vitest.config.ts --prove tests/unit/riparazione-r16-react-di-next.test.ts --json"
+      },
+      "nota": "Giudicata da me, il collaudatore, e non da un subagente: il tetto della regia era di 3 subagenti, già usati su R13 e R18. Non ho mai toccato il codice di R16. LE DUE RISPOSTE CHIESTE DALLA REGIA, sulla riga `await passa(1)` aggiunta al caso C di tests/unit/riparazione-r01-notifiche-segna-tutte.test.tsx. (1) La riga NON indebolisce la guardia del fix dell'onda 1 su «segna tutte». Ho fatto cinque mutanti del fix di R01-001 in app/notifications/page.tsx: chiavi di tutti gli utenti, solo l'elenco di adesso, conto non azzerato, letture in volo non fermate, segnaposto non tenuto. Più tutti insieme. Li ho provati in due copie: il commit 8e8ea29e (React di Next, con la riga) e la base ffc6eae5 (React 18, senza la riga). Ogni mutante fa cadere esattamente gli stessi casi nelle due copie: chiavi di tutti → C; solo l'elenco di adesso → C; conto non azzerato → A, A, B, C; letture in volo → B; segnaposto → il secondo A. Senza mutanti le due copie sono verdi, 4 su 4. La riga sta prima di ogni azione della prova: fa scorrere 1 ms all'apertura, prima della controprova del chip. (2) Sì: togliendo il fix di R01 la prova diventa ancora rossa. Con tutti i mutanti insieme, sul commit 8e8ea29e cadono tutti e quattro i casi (A, A, B, C), con uscita 1. Controprova di R16 confermata: sul commit 8e8ea29e senza la riga, il caso C cade alla controprova («u1 ha 60 non lette sul chip: expected null to be '60'»). Col React 19 il numero arriva dopo un timer di 1 ms. Comandi e uscite nello script /tmp/claude-0/s/588604541554/scratchpad/r16.sh, con python3 mutanti_r01.py <copia> <mutante> e npx vitest run --reporter=json tests/unit/riparazione-r01-notifiche-segna-tutte.test.tsx. chiude_tutta → REGGE. Le prove di unità ora montano react e react-dom di next/dist/compiled per tutte e due le strade, l'alias di vite e il gancio di Node. La prova nuova lo controlla anche via require, e con un'icona di lucide-react. vitest.integration.config.ts gira solo su file .ts in ambiente node e non monta componenti. Il sito non ha una cartella pages/: tutto gira col router app, cioè col React di Next. nata_rotta → REGGE. La CI usa Node 24 (.github/workflows/ci.yml, engines 24.x), che ha module.registerHooks. Nessun file importa react-dom/test-utils, assente nel React di Next. I revert di R16-001/002/003 dopo il commit non toccano vitest.config.ts né la prova di R01. Il verify di R16 sulla testa 50b36089 è verde. Fuori voce, come dichiarato dal riparatore: @types/react e @types/react-dom ancora alla 18."
+    },
+    {
+      "id": "R13-003",
+      "chiave": "architettura|il campo «canali e tono» scritto dall'ad non è confrontato col listino",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-K06 checkout --quiet --detach ea9a360ffafdaaac416269a029e049bf10a1f574 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-K06 --base ea9a360ffafdaaac416269a029e049bf10a1f574^ --file lib/agenzia/piano-completo-ad.ts --prove tests/unit/riparazione-r13-canali-listino.test.ts --json"
+      },
+      "nota": "Voce parziale per dichiarazione del riparatore: non si chiude. Solo la prova della macchina sul commit ea9a360f, uscita 0. Nessun giudizio, come chiesto dalla regia. Attenzione: il controllo del piano passa anche da fraseMostrabile, quindi R13-001 com'è oggi lo farebbe cadere sulle frasi scritte nella nota di R13-001."
+    },
+    {
+      "id": "R13-005",
+      "chiave": "architettura|audit_logs, il registro delle azioni amministrative, diventa il lucchetto delle email, scritto fuori da lib/audit.ts e dal catalogo",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-K06 checkout --quiet --detach e1c69afce77724913201676da4539a5c92e9b0ec && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-K06 --base e1c69afce77724913201676da4539a5c92e9b0ec^ --file lib/audit-azioni.ts --prove tests/unit/riparazione-r13-azioni-email-nel-catalogo.test.ts --json"
+      },
+      "nota": "Voce parziale per dichiarazione del riparatore: non si chiude. Solo la prova della macchina sul commit e1c69afc, uscita 0. Nessun giudizio, come chiesto dalla regia."
+    },
+    {
+      "id": "R13-004",
+      "chiave": "architettura|un negozio entrato con «solo mycity» che poi prende un abbonamento resta segnato «gratis»: alla disdetta la vetrina resta visibile",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 2,
+        "comando": "nessuno: scelta di Nicola, la voce non ha commit"
+      },
+      "nota": "Scelta di Nicola: non si giudica, resta aperta, come chiesto dalla regia."
+    },
+    {
+      "id": "R18-001",
+      "chiave": "frontend-ux|le pagine di prodotti, negozi e categorie che non esistono rispondono «tutto ok» invece di «non trovato»",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 2,
+        "comando": "nessuno: la voce non ha commit sul ramo, quindi non c'è una correzione da togliere"
+      },
+      "nota": "Voce parziale senza commit: resta aperta. Non giudicata, come chiesto dalla regia."
+    },
+    {
+      "id": "R18-002",
+      "chiave": "frontend-ux|chi ha la recensione nascosta rivede il modulo per recensire e poi riceve «hai già recensito»",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-K06 checkout --quiet --detach a7662a586e7b96eac142ca2ca1e66b5c41813f40 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-K06 --base a7662a586e7b96eac142ca2ca1e66b5c41813f40^ --file app/product/[id]/page.tsx --prove tests/unit/riparazione-r18-recensione-nascosta-dell-autore.test.tsx --json"
+      },
+      "nota": "Voce parziale per dichiarazione del riparatore: non si chiude. Solo la prova della macchina sul commit a7662a58, uscita 0. Nessun giudizio, come chiesto dalla regia. Il riparatore stesso scrive un difetto del commit: una recensione visibile può essere detta «nascosta dallo staff» se il prodotto esce dalla vetrina."
+    },
+    {
+      "id": "R18-004",
+      "chiave": "frontend-ux|lo scheletro del negozio impedisce il 404 vero sulle pagine dei negozi anche senza lo scheletro della radice",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 2,
+        "comando": "nessuno: serve_file_altrui, la voce non ha commit sul ramo"
+      },
+      "nota": "serve_file_altrui: non si giudica, resta aperta, come chiesto dalla regia."
+    },
+    {
+      "id": "R18-007",
+      "chiave": "performance|le pagine che vendono si disegnano solo nel browser, e il preload della prima foto non serve a niente",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 2,
+        "comando": "nessuno: non_fatto, la voce non ha commit"
+      },
+      "nota": "non_fatto: non si giudica, resta aperta, come chiesto dalla regia."
+    },
+    {
+      "id": "R18-008",
+      "chiave": "privacy-legale|sugli alimenti confezionati il peso netto è facoltativo e il prezzo al chilo non compare mai",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 2,
+        "comando": "nessuno: scelta di Nicola, la voce non ha commit"
+      },
+      "nota": "Scelta di Nicola: non si giudica, resta aperta, come chiesto dalla regia."
+    },
+    {
+      "id": "R16-005",
+      "chiave": "tipografia|la scala delle dimensioni del testo viene scavalcata circa trecentotrenta volte",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-K06 checkout --quiet --detach 64d68a8c6aaa9021987479deacca85e5b4c007ae && PROVA_RIMESSA_TOTALE_MS=520000 timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-K06 --base 64d68a8c6aaa9021987479deacca85e5b4c007ae^ --file <i 67 file non di prova di file_toccati nel referto di R16, separati da virgola> --prove tests/unit/riparazione-r16-scala-testo.test.ts --json"
+      },
+      "nota": "Voce parziale per dichiarazione del riparatore: non si chiude. Solo la prova della macchina sul commit 64d68a8c, uscita 0: la prova è rossa togliendo ognuno dei 67 file. Nessun giudizio, come chiesto dalla regia. Nessuna rottura vista: non ho guardato le pagine a schermo."
+    }
+  ],
+  "campione": {
+    "R13": {
+      "accettato": false
+    },
+    "R18": {
+      "accettato": false
+    },
+    "R16": {
+      "accettato": true
+    }
+  },
+  "difetti_nuovi_visti": [
+    {
+      "file": "lib/agenzia/rapporto.ts:158 · :162 · :193 · :200 · :203 · :213 · lib/agenzia/sito-dell-ordine-ad.ts:283 · lib/agenzia/analisi-dell-ordine-ad.ts:224 · lib/agenzia/piano-completo-ad.ts:329",
+      "gravita_proposta": "grave",
+      "nato_come": "regressione",
+      "nato_da": "R13-001 (commit d6311ff7 e dd040a0d)",
+      "testo": "Il controllo nuovo dei voti scarta frasi lecite, e una frase scartata fa cadere l'analisi, la bozza del sito o il piano dell'AD interi. Su 102 frasi provate, 47 passavano prima e ora si scartano. Le statistiche «8 su 10 a Piacenza cercano il locale sul telefono.» e «4 su 10 ristoranti non rispondono alle recensioni.». Gli alberghi a 3 stelle con una parola di voto nella frase o nella sezione del sito. «Hotel 3★». «6 stelline di frolla nel sacchetto regalo.», che tocca un forno a dicembre. Le date senza preposizione con una parola di voto («Mercatino 4/5 — chiediamo un feedback ai clienti.»). I conti che non sono voti («Tre opinioni diverse sul nuovo parcheggio.»). Il motivo salvato dice «un voto di Google» e inganna chi lo legge."
+    },
+    {
+      "file": "lib/agenzia/rapporto.ts:118 · :136 · :142 · :189-192 · :201-206 · :212",
+      "gravita_proposta": "grave",
+      "nato_come": "scoperta",
+      "nato_da": "la parte della voce di R13-001 che resta aperta, vista dalla lente chiude_tutta",
+      "testo": "I voti detti senza Google passano ancora in forme che la voce nomina. SEGNALE_DI_VOTO non ha il flag u, e \\b dopo «è» o «dà» non scatta: «La media è di 4 stelle per la colazione.» e «Chi passa ci dà 5 stelle.» passano. «N stelle» in una frase senza parola di voto passa sempre: «Il bar ha 4 stelle.», «I nostri ospiti ci regalano 5 stelle.». Passa una fila di 4 simboli («★★★★ per la colazione»). Passano i conteggi con commenti, pareri o feedback («Oltre 230 commenti positivi sulla colazione.»). Passa una frazione a inizio frase («5/5 per la cucina, dicono le recensioni»)."
+    },
+    {
+      "file": "lib/agenzia/bozza-sito-ad.ts:35-36 · app/api/agenzia/bozza-sito/route.ts",
+      "gravita_proposta": "minore",
+      "nato_come": "scoperta",
+      "nato_da": "nessuno: identico sulla base, visto dalla lente chiude_tutta di R13-001",
+      "testo": "La catena della bozza del sito del 24/11 controlla i testi solo con senzaPrezzo: nessun filtro sui voti, né quello vecchio né quello nuovo di fraseMostrabile. Se quella bozza arriva al titolare, un voto letto su Google può arrivarci. Letto sul codice, non provato."
+    },
+    {
+      "file": "lib/agenzia/analisi-dell-ordine-ad.ts:215-222 · lib/agenzia/nomi-di-persona.ts:35",
+      "gravita_proposta": "minore",
+      "nato_come": "regressione",
+      "nato_da": "R13-002 (commit b1503422)",
+      "testo": "Quando il nome del locale finisce con un nome dell'elenco ed è seguito da una parola maiuscola qualsiasi, il nome non si toglie più. Poi NOME_E_COGNOME lo legge come nome e cognome, e l'analisi cade intera. Col locale «Da Mario», «Da Mario Pizzeria è aperto anche la domenica.» passava e ora no; lo stesso per «Gino Pizzeria apre alle sette.» col locale «Gino»."
+    },
+    {
+      "file": "components/products/SellerCard.tsx:82 · app/product/[id]/page.tsx:1239 · migrations/999zo (righe 36-38)",
+      "gravita_proposta": "minore",
+      "nato_come": "scoperta",
+      "nato_da": "la parte della voce di R18-003 che resta aperta",
+      "testo": "Nella pagina del prodotto la scheda del venditore legge store_reviews dal browser senza filtro su nascosta_il, e la regola della 999zo lascia passare is_admin(). Un amministratore collegato vede la media e il numero del negozio contati con le recensioni nascoste."
+    },
+    {
+      "file": "app/product/[id]/page.tsx:97 · tests/unit/riparazione-r18-recensioni-nascoste-nella-scheda.test.tsx",
+      "gravita_proposta": "minore",
+      "nato_come": "regressione",
+      "nato_da": "R18-003: la prova nuova, buco già dichiarato dal riparatore",
+      "testo": "Il mutante «if (error)» al posto di colonnaNonTrovata lascia la prova verde. Con quel mutante un errore passeggero farebbe rileggere le recensioni senza filtro, ma solo per l'amministratore."
+    }
+  ],
+  "nota": "Collaudo di R13 e R18 (onda 2), con R16 aggiunto dalla regia per messaggio. Regole della regia sopra il LEGGIMI: effort xhigh senza ultracode, niente Workflow, al massimo 3 subagenti. Ne ho usati 3, tutti qa: due su R13-001 (una lente ciascuno) e uno sulle quattro voci minori R13-002, R18-003, R18-005 e R18-006. R16-004 l'ho giudicata io, perché il tetto era pieno. Nessuno strumento del database vero, della messa online o di Stripe, né da me né dai subagenti: scritto nel mandato di ognuno. Prove della macchina: tutte le voci con un commit, al commit dichiarato, uscita 0. Le voci parziali, serve_file_altrui, non_fatto e scelte di Nicola sono scritte «parziale» senza giudizio, come chiesto. R16-001, R16-002 e R16-003 non sono nel collaudo: la regia le ha dette annullate sul ramo, non entrano. Il campione: R13 ha 1 minore e non regge, R18 ne ha 3 e ne reggono 2, R16 ne ha 1 e regge. Il conto della regola lo fa il programma. La spesa: get_session sul mio id non mostra usage.cost_usd mentre il primo turno è aperto, come mi ha confermato la regia. Il freno l'ho tenuto: 3 subagenti e nessun giro oltre il giudizio."
+}
