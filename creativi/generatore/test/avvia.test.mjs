@@ -27,7 +27,8 @@ print("RuntimeError: CUDA error: no kernel image is available for execution on t
 sys.exit(1)
 `;
 const mainLento = (secondi) => `import http.server, sys, time
-open("argv.txt", "w").write(" ".join(sys.argv))
+import os
+open("argv.txt", "w").write(" ".join(sys.argv) + " ALLOC=" + os.environ.get("PYTORCH_CUDA_ALLOC_CONF", ""))
 time.sleep(${secondi})
 class H(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
@@ -156,6 +157,9 @@ describe('avvia.sh · ComfyUI morto, lento, e torch che non deve cambiare', () =
     assert.match(r.out, /ambiente: python 3\.\d+\.\d+ · torch 2\.7\.1\+cu128 · CUDA di torch 12\.8 · GPU RTX FINTA 5090/);
     assert.match(readFileSync(join(s.LAVORO, 'pip.log'), 'utf8'), /output di pip finto/, 'l\'output di pip va in pip.log');
     assert.match(readFileSync(join(s.W, 'ComfyUI', 'argv.txt'), 'utf8'), /--disable-smart-memory/, 'ComfyUI deve svuotare la scheda fra un modello e l\'altro (OutOfMemory del 5/12)');
+    const argv = readFileSync(join(s.W, 'ComfyUI', 'argv.txt'), 'utf8');
+    assert.match(argv, /--disable-cuda-malloc/, 'serve il gestore di memoria di torch, non cudaMallocAsync (quinto lancio: errore con 12,7 GB usati su 48)');
+    assert.match(argv, /ALLOC=expandable_segments:True/, 'il gestore di torch deve poter ridare la memoria (segmenti espandibili)');
   });
 
   test('un triton che non sa compilare (manca gcc, terzo lancio vero del 5/12) ferma l\'avvio in pochi secondi con l\'errore vero, e ComfyUI non parte', async () => {

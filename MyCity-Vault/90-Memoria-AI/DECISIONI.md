@@ -2662,3 +2662,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Correzione preparata, non provata su una scheda:** ComfyUI parte con `--disable-smart-memory`, che svuota la scheda da ogni modello prima del successivo. Prova nuova in `test/avvia.test.mjs`, che diventa rossa se l'opzione manca. Collaudo indipendente in corso.
 - **Cosa non faccio:** nessun sesto tentativo senza Nicola. Il preventivo sulla scheda da 48 GB (1,96 $) non sta con margine nei 2,07 $ che restano.
 
+
+## 2026-12-05 08:40 — Correzione della memoria collaudata: per il sesto tentativo serve un tetto più alto (proposta a Nicola)
+- **Collaudo indipendente:** l'opzione `--disable-smart-memory` esiste a quel commit di ComfyUI. Svuota del tutto il modello precedente, anche dentro lo stesso grafo. Da sola non basta: il gestore cudaMallocAsync ha dato l'errore con 12,7 GB usati su 48 prenotati. Ho aggiunto `--disable-cuda-malloc` ed `expandable_segments:True`. Sulla scheda da 48 GB «regge», sulla 32 GB non è dimostrato. 9 prove su 9 verdi, e quella nuova diventa rossa se le opzioni mancano.
+- **Il conto del sesto tentativo:** la scheda da 48 GB costa circa 1,96 $, più 0,06-0,10 $ perché i modelli si ricaricano a ogni pezzo, cioè circa 2,06 $. Dei 3 $ restano 2,07: non ci sta con un margine.
+- **Proposta a Nicola:** alzare la firma di 1 $, da 3 a 4 $ in tutto, e rifare sulla scheda da 48 GB con tetto circa 3 $. Senza il suo sì non parte niente.
