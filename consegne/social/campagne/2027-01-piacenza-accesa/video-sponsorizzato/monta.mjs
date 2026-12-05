@@ -38,38 +38,59 @@ const USCITA = resolve(oi > 0 ? process.argv[oi + 1] : join(QUI, (VERO ? (SEGNAP
 // scena = id della clip; ss = da dove parte (s); v = velocità (1 normale, 0,8 più lenta); z = ingrandimento; px/py = dove ritagliare (0 sinistra/alto … 1 destra/basso); flip = specchio
 const SCENE = ['portico', 'gennaio', 'serranda', 'bottega', 'telefono', 'sacchetto', 'banco', 'vetrina'];
 const SOTTO = {
-  via1:       { scena: 'portico',   ss: 0.0, v: 1.0 },
-  via2:       { scena: 'portico',   ss: 0.9, v: 0.9, z: 1.25, px: 0.5, py: 0.3, spegni: true }, // taglio con avvicinamento: le luci VERE della clip si spengono qui, sui tre «clac» (vedi spegniLuci)
+  // 5/12/2026, dopo i due giudici: ogni scena vera riletta contro la sua frase. luci = come si comportano le luci del portico (vedi luciPortico).
+  via1:       { scena: 'portico',   ss: 0.0, v: 1.0, luci: 'gancio' }, // la vetrina vicina tremola e si spegne a 1 s: il gancio prima dei 3 s
+  via2:       { scena: 'portico',   ss: 0.9, v: 0.9, z: 1.25, px: 0.5, py: 0.3, luci: 'spegni' }, // le luci vere si spengono sui tre «clac»
   calendario: { scena: 'gennaio',   ss: 0.0, v: 1.0 },
   strada:     { scena: 'gennaio',   ss: 1.0, v: 0.9, z: 1.3, px: 0.7, py: 0.5 },
-  serranda1:  { scena: 'serranda',  ss: 0.0, v: 1.0 },
-  negozio:    { scena: 'serranda',  ss: 1.3, v: 1.0 },
-  via3:       { scena: 'portico',   ss: 0.4, v: 0.85, z: 1.3, px: 0.3, py: 0.4 },
-  via4:       { scena: 'telefono',  ss: 0.0, v: 1.0 },
-  luna:       { scena: 'bottega',   ss: 0.0, v: 1.0 },
-  zero:       { scena: 'banco',     ss: 0.0, v: 0.8 },
+  serranda1:  { scena: 'serranda',  ss: 0.0, v: 0.6 },  // la serranda della clip sale solo fino a ~1,4 s, poi riscende: si usa solo la salita
+  negozio:    { scena: 'serranda',  ss: 0.75, v: 0.5, z: 1.15, px: 0.4, py: 0.1 },
+  via3:       { scena: 'portico',   ss: 0.4, v: 0.85, z: 1.3, px: 0.3, py: 0.4, luci: 'riaccendi' }, // parte buia, su «MyCity» si riaccende
+  via4:       { scena: 'bottega',   ss: 0.0, v: 0.9, z: 1.06, py: 1 }, // sopra, la pagina disegnata col pane (sul telefono vero c'erano vestiti); py 1 toglie l'insegna storta
+  luna:       { scena: 'serranda',  ss: 2.0, v: 0.75 }, // la serranda che scende = «a negozio chiuso» (dopo la mano doppia a ~1,87 s)
+  zero:       { scena: 'banco',     ss: 0.0, v: 0.8, z: 1.1, py: 1 },  // py 1 toglie il mezzo volto in alto
   dieci:      { scena: 'bottega',   ss: 1.0, v: 0.9, z: 1.25, px: 0.5, py: 0.6 },
-  sacchetto:  { scena: 'sacchetto', ss: 0.0, v: 1.0 },
-  pagina:     { scena: 'banco',     ss: 0.9, v: 0.9, z: 1.25, px: 0.3, py: 0.5, flip: true },
-  pacco:      { scena: 'sacchetto', ss: 1.0, v: 0.9, z: 1.2, px: 0.6, py: 0.5 },
-  clienti:    { scena: 'telefono',  ss: 0.7, v: 0.8, z: 1.15, px: 0.5, py: 0.5 },
-  via5:       { scena: 'vetrina',   ss: 0.2, v: 0.8 },
-  chat:       { scena: 'telefono',  ss: 1.3, v: 1.0, z: 1.3, px: 0.5, py: 0.7 },
+  sacchetto:  { scena: 'banco',     ss: 1.5, v: 0.9 }, // ripiego: la casa della clip «sacchetto» è americana. In attesa della clip nuova della consegna
+  pagina:     { scena: 'banco',     ss: 0.9, v: 0.9, z: 1.25, px: 0.3, py: 0.5, flip: true }, // sopra, la pagina disegnata che si compone
+  pacco:      { scena: 'sacchetto', ss: 1.0, v: 0.9, z: 1.2, px: 0.6, py: 0.5 }, // DA RIFARE: casa americana, serve la clip nuova (firma di Nicola)
+  clienti:    { scena: 'telefono',  ss: 0.7, v: 0.8, z: 1.15, px: 0.5, py: 0.5, sfoca: [330, 720, 520, 740] }, // lo schermo coi vestiti si sfoca, sopra c'è la lista
+  via5:       { scena: 'portico',   ss: 1.2, v: 0.8, luci: 'vetrina' }, // la stessa via dell'inizio, buia, con una vetrina sola accesa
+  chat:       { scena: 'telefono',  ss: 0.3, v: 0.75 }, // coperta per intero dal cartello arancio della versione approvata
 };
+// Tempi delle luci che non dipendono dalla voce, in secondi dall'inizio dell'inquadratura: il gancio di via1, la riaccensione di via3 su «MyCity».
+const GANCIO = 1.0, RIACCENDI = [0.25, 0.42, 0.59];
 
-// Le luci della clip vera si spengono in tre gruppi, uno per «clac» (5/12/2026: le tre ombre rotonde disegnate per il segnaposto
-// cadevano sul soffitto dietro la scritta, e la camera della clip vera avanza, quindi una maschera ferma scivolerebbe via).
-// Si spegne fotogramma per fotogramma ciò che è luminoso e caldo: il cielo nebbioso è azzurro (Cb ~145) e resta, le lampadine,
-// la lanterna e la vetrina hanno Cb < 130. La maschera è sfumata così si spegne anche l'alone, e le lampadine restano vetro grigio.
-// Zone in pixel sull'inquadratura 1080×1920 già ritagliata: 1 = fili e lanterna in alto, 2 = la colonna con la ghirlanda,
-// 3 = la vetrina a destra. I lampioni lontani nella nebbia restano accesi: spenti diventavano macchie scure. Tarate su portico/v1 del 5/12.
-const spegniLuci = (k, L) => {
-  const on = (S) => { const g2 = `between(X*${S},640,899)*gte(Y*${S},600)`, g3 = `gte(X*${S},900)*gte(Y*${S},760)`;
-    return `(clip((T-${L[0]})/0.06,0,1)*lt(Y*${S},960)*(1-${g2})*(1-${g3})+clip((T-${L[1]})/0.06,0,1)*${g2}+clip((T-${L[2]})/0.06,0,1)*${g3})`; };
-  const ml = `255*clip((134-cb(X/2,Y/2))/10,0,1)*clip((lum(X,Y)-150)/40,0,1)*${on(1)}`, mc = `255*clip((134-cb(X,Y))/10,0,1)*clip((lum(2*X,2*Y)-150)/40,0,1)*${on(2)}`;
-  return `,split=3[la${k}][lb${k}][lc${k}];[lb${k}]lutyuv=y='val*0.42+14':u='128+(val-128)*0.45':v='128+(val-128)*0.45'[ld${k}];`
-    + `[lc${k}]geq=lum='${ml}':cb='${mc}':cr='${mc}',gblur=sigma=5,lutyuv=y='min(255,val*4)':u='min(255,val*4)':v='min(255,val*4)'[lm${k}];[la${k}][ld${k}][lm${k}]maskedmerge`;
+// Le luci del portico vero (5/12/2026). Le tre ombre rotonde del segnaposto cadevano sul soffitto, e la camera della clip avanza:
+// una maschera ferma scivolerebbe via. Si scurisce, fotogramma per fotogramma, ciò che è luminoso e caldo (Cb < 141: il cielo nebbioso è
+// azzurro, Cb ~145, e resta; le lucine bianche delle ghirlande hanno Cb 130-140). Due maschere: per la vetrina basta «luminoso e caldo»; per lampadine, lanterna e ghirlande serve anche «più
+// chiaro dei vicini», così la pietra illuminata del capitello resta com'è (primo collaudo tecnico). La maschera si allarga (dilation) PRIMA
+// di sfumarla, se no sulle lucine da 3-5 px si fermava al 20%. Il pavimento bagnato resta fuori: scurito diventava macchie grigie.
+// Zone in pixel sulla clip portata a 1080×1920 senza ingrandimento: 1a = fili e lanterna in alto, 1b = il filo che attraversa la via,
+// 2 = la colonna con la ghirlanda, 3 = la vetrina. Il confine colonna/vetrina si sposta con la camera che avanza (845 → 890 px).
+// I lampioni lontani nella nebbia restano accesi. Tarate su portico/v1 del 5/12.
+const luciPortico = (k, c, modo, L) => {
+  const z = c.z || 1, px = c.px ?? 0.5, py = c.py ?? 0.5, ws = Math.ceil(1080 * z / 2) * 2, hs = Math.ceil(1920 * z / 2) * 2;
+  const xb = `((X+${((ws - 1080) * px).toFixed(1)})*${(1080 / ws).toFixed(5)})`, yb = `((Y+${((hs - 1920) * py).toFixed(1)})*${(1920 / hs).toFixed(5)})`;
+  const bordo = `(845+45*clip((${c.ss}+T*${c.v || 1}-0.1)/2.5,0,1))`;
+  const g1a = `lt(${yb},650)`, g1b = `gte(${yb},650)*lt(${yb},900)*lt(${xb},740)`;
+  const g2 = `(gte(${xb},740)*lt(${xb},${bordo})*gte(${yb},650)*lt(${yb},1430)+gte(${xb},${bordo})*gte(${yb},650)*lt(${yb},900))`;
+  const g3 = `gte(${xb},${bordo})*gte(${yb},900)*lt(${yb},1430)`;
+  const giu = (t) => `clip((T-${t}+0.033)/0.06,0,1)`; // 0 accesa → 1 spenta, un fotogramma prima del «clac»
+  const on = {
+    gancio: ['0', '0', '0', `gte(T,${GANCIO})*(1-between(T,${GANCIO + 0.05},${GANCIO + 0.12}))`],
+    spegni: [giu(L[0]), giu(L[1]), giu(L[2]), '1'],
+    riaccendi: [`(1-${giu(RIACCENDI[2])})`, `(1-${giu(RIACCENDI[2])})`, `(1-${giu(RIACCENDI[1])})`, `(1-${giu(RIACCENDI[0])})`],
+    vetrina: ['1', '1', '1', '0'],
+  }[modo];
+  const gate = `${g3}*${on[3]}*A+(${g1a}*${on[0]}+${g1b}*${on[1]}+${g2}*${on[2]})*B`;
+  return `,split=3[la${k}][lb${k}][lc${k}];[lb${k}]lutyuv=y='val*0.25+6':u='128+(val-128)*0.7':v='128+(val-128)*0.7'[ld${k}];`
+    + `[lc${k}]split[lc1${k}][lc2${k}];[lc1${k}]geq=lum='255*clip((141-cb(X/2,Y/2))/10,0,1)*clip((lum(X,Y)-135)/40,0,1)':cb=128:cr=128,extractplanes=y,split[lw1${k}][lw2${k}];`
+    + `[lc2${k}]extractplanes=y,split[ly1${k}][ly2${k}];[ly2${k}]gblur=sigma=20[lyb${k}];[ly1${k}][lyb${k}]blend=all_expr='clip((A-B-8)*10,0,255)'[lk${k}];`
+    + `[lw1${k}][lk${k}]blend=all_expr='A*B/255'[lp${k}];[lw2${k}][lp${k}]blend=all_expr='${gate}',dilation,dilation,gblur=sigma=4,lut=c0='min(255,val*2.5)'[lm${k}];`
+    + `[ld${k}][lm${k}]alphamerge[lda${k}];[la${k}][lda${k}]overlay=format=yuv420,format=yuv420p`;
 };
+// Una zona sfocata [x, y, larghezza, altezza] sull'inquadratura già ritagliata (lo schermo del telefono coi vestiti).
+const sfoca = (k, [x, y, w, h]) => `,split[ba${k}][bb${k}];[bb${k}]crop=${w}:${h}:${x}:${y},boxblur=28:2[bc${k}];[ba${k}][bc${k}]overlay=${x}:${y}`;
 
 const TMP = join(QUI, '_tmp-' + nome + (SEGNAPOSTO ? '-sp' : '') + (PARLATO && VERO ? '-parlato' : '')); mkdirSync(TMP, { recursive: true });
 const FPS = 30;
@@ -87,18 +108,22 @@ await page.goto(pathToFileURL(join(QUI, 'montaggio.html')).href);
 await page.evaluate(async () => { await Promise.all(['800 50px Fraunces', '900 50px Fraunces', '800 50px Inter', '700 50px Inter'].map((x) => document.fonts.load(x))); await document.fonts.ready; });
 if (VERO) await page.evaluate(() => window.setVero(true));
 let piano = await page.evaluate((n) => window.versione(n), VERSIONE);
+let LUCI2 = null;
 if (PARLATO) {
   // Il video segue la voce: ogni inquadratura comincia 0,1 s prima della sua frase (il taglio un attimo prima della parola si legge meglio).
   // via2 parte prima di «queste» perché il primo taglio deve cadere entro 2,5 s; le tre vetrine si spengono su «si spengono».
   const B = JSON.parse(readFileSync(join(dirname(FILE.intera), 'battute.json'), 'utf8')).battute;
   const quando = (chi) => { for (const b of B) { if (b.punti && chi in b.punti) return b.punti[chi]; if (b.testo.startsWith(chi)) return b.t; } throw new Error('Nella voce parlata manca: ' + chi); };
-  const AGGANCI = [['via1', null], ['via2', 'queste', -0.45], ['serranda1', 'Però'], ['negozio', 'la alzi'], ['via3', 'con MyCity'], ['via4', 'ordinarti'], ['luna', 'anche'],
+  const AGGANCI = [['via1', null], ['via2', 'queste', -0.45], ['serranda1', 'Però', 0], ['negozio', 'la alzi'], ['via3', 'con MyCity'], ['via4', 'ordinarti'], ['luna', 'anche'],
     ['zero', 'Entrare'], ['dieci', 'Paghi'], ['sacchetto', 'solo'], ['pagina', 'La pagina'], ['pacco', 'e le consegne'], ['clienti', 'E i clienti'], ['via5', 'La tua vetrina'], ['chat', 'Scrivici']];
-  const t0 = AGGANCI.map(([, chi, anticipo]) => (chi ? quando(chi) + (anticipo ?? -0.1) : 0));
-  const fine = B[B.length - 1].fine + 0.9; // la voce finisce, il marchio resta ancora un respiro
-  const durate = Object.fromEntries(AGGANCI.map(([id], i) => [id, +((i + 1 < t0.length ? t0[i + 1] : fine) - t0[i]).toFixed(3)]));
+  // ogni taglio cade su un fotogramma intero: se no lo sfondo cambia un fotogramma prima o dopo le scritte (collaudo tecnico, 11 tagli su 13)
+  const fr = (x) => Math.round(x * FPS) / FPS;
+  const t0 = AGGANCI.map(([, chi, anticipo]) => fr(chi ? quando(chi) + (anticipo ?? -0.1) : 0));
+  const fine = fr(B[B.length - 1].fine + 0.2); // il video taglia subito dopo «in privato» e ricomincia (giudice creativo: niente secondo fermo)
+  const durate = Object.fromEntries(AGGANCI.map(([id], i) => [id, +((i + 1 < t0.length ? t0[i + 1] : fine) - t0[i]).toFixed(4)]));
   const via2 = t0[1], spegni = quando('si spengono');
-  const luciVia2 = [0.07, 0.25, 0.43].map((r) => +(spegni + r - via2).toFixed(3));
+  // i tre «clac» un po' prima, così la via resta buia più a lungo prima del taglio su «Però» (giudice creativo)
+  const luciVia2 = [-0.07, 0.08, 0.23].map((r) => +(spegni + r - via2).toFixed(3)); LUCI2 = luciVia2;
   if (Object.values(durate).some((d) => d < 0.6)) throw new Error('Un\'inquadratura verrebbe più corta di 0,6 s: ' + JSON.stringify(durate));
   piano = await page.evaluate(([n, a, l]) => window.versione(n, a, l), [VERSIONE, durate, luciVia2]);
   console.log('voce parlata: inquadrature', durate, 'luci via2', luciVia2);
@@ -125,16 +150,26 @@ const clipDi = (sc) => join(CLIP, sc, 'vincitrice.mp4');
 if (VERO) {
   const mancano = SCENE.filter((sc) => !existsSync(clipDi(sc)));
   if (mancano.length) { console.error('Clip mancanti in ' + CLIP + ': ' + mancano.join(', ')); await browser.close(); process.exit(1); }
+  const durClip = {};
   for (const sc of SCENE) {
     const r = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height:format=duration', '-of', 'csv=p=0', clipDi(sc)]).toString().trim().split(/\s+/).join(' ');
     console.log(`clip ${sc}: ${r}`);
-    const dur = Number(r.split(/[ ,]/).pop());
-    if (dur && dur < 2.4) console.warn(`  attenzione: ${sc} dura meno di 2,4 s, l'ultimo fotogramma verrà tenuto fermo`);
+    durClip[sc] = Number(r.split(/[ ,]/).pop());
   }
+  // ogni inquadratura legge da ss a ss + durata × velocità: oltre la fine della clip resta l'ultimo fotogramma fermo
+  for (const sh of piano.shots) { const c = SOTTO[sh.id]; const serve = c.ss + sh.d * (c.v || 1);
+    if (durClip[c.scena] && serve > durClip[c.scena] - 0.05) console.warn(`  attenzione: ${sh.id} chiede ${serve.toFixed(2)} s di «${c.scena}», che ne ha ${durClip[c.scena].toFixed(2)}: fermo immagine alla fine`); }
 }
 if (PROVA) {
   for (const s of piano.shots) { await page.evaluate((t) => window.render(t), s.t0 + Math.min(s.d - 0.05, 0.9)); await page.screenshot({ path: join(TMP, `p-${String(piano.shots.indexOf(s) + 1).padStart(2, '0')}.png`), omitBackground: VERO }); }
   await browser.close(); process.exit(0);
+}
+
+// i «clac» che non sono di via2: la vetrina del gancio (via1) e le tre luci che si riaccendono su «MyCity» (via3)
+if (VERO) {
+  const sh = (id) => piano.shots.find((x) => x.id === id);
+  if (sh('via1') && SOTTO.via1.luci === 'gancio') piano.clac.push(+(sh('via1').t0 + GANCIO + 0.12).toFixed(3));
+  if (sh('via3') && SOTTO.via3.luci === 'riaccendi') piano.clac.push(...RIACCENDI.map((r) => +(sh('via3').t0 + r).toFixed(3)));
 }
 
 // ——— Audio: voci agganciate alle inquadrature, musica vera sotto (voce 7 dB sopra), un fruscio su ogni taglio ———
@@ -184,8 +219,8 @@ if (!VERO) {
     const c = SOTTO[sh.id]; if (!c) throw new Error('Manca la clip per ' + sh.id);
     const z = c.z || 1, px = c.px ?? 0.5, py = c.py ?? 0.5, v = c.v || 1;
     // la scena si ripete (split) perché lo stesso ingresso serve a più inquadrature
-    fl.push(`[${IDX[c.scena]}:v]trim=start=${c.ss},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=4,setpts=PTS/${v},fps=${FPS},trim=duration=${sh.d.toFixed(3)},setpts=PTS-STARTPTS,`
-      + `scale=${Math.ceil(1080 * z / 2) * 2}:${Math.ceil(1920 * z / 2) * 2}:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*${px}:(ih-1920)*${py},${c.flip ? 'hflip,' : ''}setsar=1,format=yuv420p${c.spegni && piano.clac?.length === 3 ? spegniLuci(k, piano.clac.map((t) => +(t - sh.t0).toFixed(3))) : ''}[s${k}]`);
+    fl.push(`[${IDX[c.scena]}:v]trim=start=${c.ss},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=4,setpts=PTS/${v},${v < 0.75 ? 'framerate=fps=' : 'fps='}${FPS},trim=end_frame=${Math.round(sh.d * FPS)},setpts=PTS-STARTPTS,`
+      + `scale=${Math.ceil(1080 * z / 2) * 2}:${Math.ceil(1920 * z / 2) * 2}:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*${px}:(ih-1920)*${py},${c.flip ? 'hflip,' : ''}setsar=1,format=yuv420p${c.luci ? luciPortico(k, c, c.luci, LUCI2 || piano.clac.slice(0, 3).map((t) => +(t - sh.t0).toFixed(3))) : ''}${c.sfoca ? sfoca(k, c.sfoca) : ''}[s${k}]`);
   });
   // ogni ingresso è usato più volte: lo si moltiplica con split
   const usi = SCENE.map((sc) => piano.shots.filter((x) => SOTTO[x.id].scena === sc).length);
@@ -193,16 +228,21 @@ if (!VERO) {
   const pre = SCENE.map((sc, i) => `[${i}:v]split=${usi[i]}${Array.from({ length: usi[i] }, (_, j) => `[i${i}_${j}]`).join('')}`).filter((_, i) => usi[i] > 0);
   const cont = SCENE.map(() => 0);
   const fl2 = fl.map((riga, k) => { const sc = SOTTO[piano.shots[k].id].scena; const i = IDX[sc]; return riga.replace(`[${i}:v]`, `[i${i}_${cont[i]++}]`); });
-  const grafo = [...pre, ...fl2, `${piano.shots.map((_, k) => `[s${k}]`).join('')}concat=n=${piano.shots.length}:v=1:a=0[bg]`, `[bg][${SCENE.length}:v]overlay=0:0:format=auto:shortest=1,format=yuv420p[o]`].join(';');
+  // Due passaggi (5/12/2026): prima le clip in un file di lavoro, poi le scritte sopra. In un passaggio solo, con le maschere delle luci
+  // il grafo va a 3-4 fotogrammi al secondo, i PNG delle scritte arrivano più in fretta, ffmpeg li tiene tutti in memoria e muore (EPIPE, nessun messaggio).
+  const grafo = [...pre, ...fl2, `${piano.shots.map((_, k) => `[s${k}]`).join('')}concat=n=${piano.shots.length}:v=1:a=0,settb=1/${FPS},setpts=N/${FPS}/TB,format=yuv420p[bg]`].join(';');
   writeFileSync(join(TMP, 'grafo.txt'), grafo);
-  a = ['-y', '-loglevel', 'error', ...ing, '-f', 'image2pipe', '-c:v', 'png', '-framerate', String(FPS), '-i', '-', '-i', wav, '-filter_complex_script', join(TMP, 'grafo.txt'), '-map', '[o]', '-map', `${SCENE.length + 1}:a`,
+  const sfondo = join(TMP, 'sfondo.mp4');
+  console.log('clip: primo passaggio (qualche minuto)…');
+  ff(...ing, '-filter_complex_script', join(TMP, 'grafo.txt'), '-map', '[bg]', '-t', D.toFixed(3), '-c:v', 'libx264', '-crf', '12', '-preset', 'veryfast', sfondo);
+  a = ['-y', '-loglevel', 'error', '-i', sfondo, '-f', 'image2pipe', '-c:v', 'png', '-framerate', String(FPS), '-i', '-', '-i', wav, '-filter_complex', '[0:v][1:v]overlay=0:0:format=auto:shortest=1,format=yuv420p[o]', '-map', '[o]', '-map', '2:a',
     '-c:a', 'aac', '-b:a', '128k', '-t', D.toFixed(3), '-r', String(FPS), '-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-crf', '21', '-maxrate', '4500k', '-bufsize', '9000k', '-preset', 'medium', '-movflags', '+faststart', USCITA];
 }
 const enc = spawn('ffmpeg', a, { stdio: ['pipe', 'inherit', 'inherit'] });
 const fatto = new Promise((r, j) => enc.on('close', (c) => (c === 0 ? r() : j(new Error('ffmpeg ' + c)))));
 const n = Math.round(D * FPS);
 for (let i = 0; i < n; i++) {
-  await page.evaluate((t) => window.render(t), i / FPS);
+  await page.evaluate((t) => window.render(t), i / FPS + 0.002); // 2 ms dentro il fotogramma: le durate arrotondate non fanno slittare un cambio di scritta
   const buf = VERO ? await page.screenshot({ type: 'png', omitBackground: true }) : await page.screenshot({ type: 'jpeg', quality: 92 });
   if (!enc.stdin.write(buf)) await new Promise((r) => enc.stdin.once('drain', r));
 }

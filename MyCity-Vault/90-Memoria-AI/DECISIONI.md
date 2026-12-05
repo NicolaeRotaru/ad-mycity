@@ -2696,3 +2696,20 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Due riparazioni al montaggio:** la versione parlata non usa la scena «gennaio» e ffmpeg rifiutava di dividerla per zero inquadrature (uscita 222): ora le scene non usate restano fuori. E le tre ombre rotonde di «queste luci si spengono» cadevano sul soffitto dietro la scritta, perché erano disegnate per il segnaposto. Ora si spengono le luci vere della clip, in tre gruppi sui tre «clac»: prima i fili e la lanterna, poi la colonna con la ghirlanda, poi la vetrina.
 - **Il risultato:** `lancio-A-clip-vere.mp4`, 29,3 s, 1080×1920, 11 MB. Il controllo della forma è verde: prima inquadratura 2,43 s, mediana 2,02 s, -14 LUFS. L'ho mandato a Nicola alle 14:22. I due giudici indipendenti, creativo e tecnico, sono al lavoro.
 - **Cosa non faccio:** non si pubblica e non si spende altro senza Nicola.
+
+## 2026-12-05 15:26 — Video con le clip vere: bocciato dai due giudici, corretto col montaggio senza spesa (🟡)
+- **Il verdetto:** il direttore creativo ha dato «non passa», 2,7 su 5 con 16 difetti. Anche il collaudo tecnico ha dato «non passa», con 6 difetti da correggere. Le clip vere portano significati loro: la serranda della clip sale e poi riscende, la consegna è davanti a una casa americana, sul telefono c'è un negozio di vestiti, su «a negozio chiuso» si vede un negozio aperto. La serranda l'ho verificata io fotogramma per fotogramma.
+- **Corretto, senza spendere:**
+  - la serranda usa solo la salita, e su «negozio chiuso» si vede quella che scende;
+  - il gancio: la vetrina tremola e si spegne a 1 s;
+  - le luci vere si spengono con una maschera migliore, che lascia stare pavimento e capitello;
+  - la via di MyCity si riaccende su «MyCity»;
+  - la fine torna al portico buio, con una sola vetrina accesa;
+  - la pagina MyCity è disegnata col pane vero, e la chiusura è il cartello arancio;
+  - lo schermo coi vestiti sotto la lista è sfocato;
+  - i tagli sono a fotogrammi interi, quindi niente più scritte vecchie;
+  - le parole evidenziate sono giuste;
+  - aggiunta la riga «Scene e voce ricostruite» per l'onestà (regola 4), senza la parola «AI»;
+  - il montaggio ora gira in due passaggi: in uno solo, ffmpeg finiva la memoria.
+- **Il risultato:** `lancio-A-clip-vere.mp4`, 28,6 s, verde, senza fermi immagine. Mandato a Nicola alle 15:25. I due giudici lo stanno ricontrollando.
+- **Tocca a Nicola:** il sì alla clip nuova della consegna, circa 0,70 $ dentro l'1,20 rimasto; le parole della riga di onestà; la licenza di voce e musica per la pubblicità a pagamento.
