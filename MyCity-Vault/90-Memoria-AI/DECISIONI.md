@@ -2616,3 +2616,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **🟡 fatto dall'AD:** i 12 referti dei riparatori sono entrati nel sito con l'unione, perché la ricetta d'unione non toglieva la cartella `.riparazione/`. Ho aperto mycity#423, che li toglie. Le copie identiche restano in ad-mycity. La firma è di Nicola.
 - **Lezione:** la ricetta d'unione deve finire togliendo `.riparazione/`, come dice il passo 7 della skill. Questa volta l'unione l'ha fatta l'AD a mano e il passo è saltato.
 - **Fermi:** il giro di correzione e l'onda 2 aspettano la scelta A, B o C. La regia terza ha passato il tetto di contesto: alla scelta l'AD apre la quarta.
+## 2026-12-05 01:55 — Notte: unita la prima onda della riparazione dei difetti del sito (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, alla sessione «Review PR e migration», ha scritto «continua» alle 21:40. Vale la sua frase del mattino sulle unioni.
+- **Cosa:** unita la mycity#421 alle 01:37: la prima onda della riparazione del 4/12, con 19 difetti chiusi. Dodici sessioni hanno riparato, quattro hanno collaudato, e un controllore ha ricontrollato il lavoro unito. Le nove riparazioni che rompevano altro erano già state tolte.
+- **Prima di unire:** CI verde (20 su 23, i tre saltati sono quelli che saltano sempre), nessun conflitto con main, nessuna migrazione. La regia della riparazione non era raggiungibile da questa sessione: l'AD ha seguito il corpo della richiesta, «unirla, quando vuoi».
+- **Dopo:** il rilascio su Vercel è finito bene alle 01:40. Nei 15 minuti dopo, il sito non ha registrato errori.
+- **Resta aperto:** la ad-mycity#1216 della campagna è una bozza. Le chiusure del registro dei difetti le scrive la regia lì, non qui.
+- **Scheda a noleggio:** il primo tentativo del lancio vero, la macchina 64158915, è stato fermato alle 01:28 e distrutto dal programma, per 0,12 $. Il secondo tentativo è la 64160831, accesa alle 01:36, con un tetto di 2,75 $. La sveglia della sessione controlla alle 05:37.
