@@ -1,1 +1,14 @@
-{"155696":{"gpu":"RTX A6000","luogo":"Florida, US","motivo":"exited da sola durante la preparazione (intended_status stopped), 3/12 19:06","quando":"03/12/2026, 19:06:42"}}
+{
+ "155696": {
+  "gpu": "RTX A6000",
+  "luogo": "Florida, US",
+  "motivo": "exited da sola durante la preparazione (intended_status stopped), 3/12 19:06",
+  "quando": "03/12/2026, 19:06:42"
+ },
+ "151069": {
+  "gpu": "RTX 5090",
+  "luogo": "Israel, IL",
+  "motivo": "accesa ma il ponte sulla porta 8080 non risponde da n8n in 13 minuti (5/12 01:15-01:29): probabile porta chiusa sull'host",
+  "quando": "05/12/2026, 01:33:00"
+ }
+}
