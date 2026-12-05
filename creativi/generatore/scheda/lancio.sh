@@ -25,6 +25,10 @@ else
   echo "a-mano: CONTAINER_ID/CONTAINER_API_KEY assenti; la macchina la distrugge lancia.mjs da fuori" > $OUT/spegnimento.txt
 fi
 echo "spegnimento: $(cat $OUT/spegnimento.txt)"
+# I registri tornano a casa SEMPRE, comunque finisca questo script (avvia.sh che cade, esegui.py che cade, un errore): il 5/12 ComfyUI non è
+# partito e comfy.log non è mai arrivato, perché lo script usciva prima della copia. Il trap non cambia il codice d'uscita.
+portaACasa() { cp "$LAV/comfy.log" "$LAV/guardiano.log" "$LAV/pip.log" "$OUT/" 2>/dev/null || true; }
+trap 'S=$?; portaACasa; exit $S' EXIT
 tar xzf /work/pacco.tgz -C "$LAV" || { echo '{"uscita":4,"motivo":"pacco non estratto"}' > $OUT/fine.json; exit 4; }
 (cd /work && nohup python3 sonda.py > $OUT/sonda.log 2>&1 &)
 cd "$LAV"
@@ -33,6 +37,7 @@ cd "$LAV"
 SOLO_GUARDIANO=1 bash scheda/avvia.sh > $OUT/avvia.log 2>&1
 A=$?
 if [ $A -ne 0 ]; then
+  portaACasa
   echo "il guardiano non si è acceso (avvia.sh uscito con $A)"
   echo "{\"uscita\":$A,\"motivo\":\"il guardiano non si è acceso\"}" > $OUT/fine.json
   exit $A
@@ -41,6 +46,7 @@ fi
 GUARDIANO_GIA_ACCESO=1 bash scheda/avvia.sh >> $OUT/avvia.log 2>&1
 A=$?
 if [ $A -ne 0 ]; then
+  portaACasa
   echo "avvia.sh uscito con $A"
   echo "{\"uscita\":$A,\"motivo\":\"avvia.sh non è arrivato in fondo\"}" > $OUT/fine.json
   exit $A
@@ -48,5 +54,5 @@ fi
 python3 scheda/esegui.py --lavoro lavoro.json --comfy /workspace/ComfyUI --prezzo-ora "$PREZZO_ORA" > $OUT/esegui.log 2>&1
 U=$?
 echo "esegui.py uscito con $U"
+portaACasa
 echo "{\"uscita\":$U,\"motivo\":\"esegui.py finito\"}" > $OUT/fine.json
-cp "$LAV/comfy.log" "$LAV/guardiano.log" "$OUT/" 2>/dev/null || true

@@ -201,7 +201,7 @@ def distruggi_istanza():
     """DISTRUGGE questa istanza con la stessa chiamata del ponte (scheda/ponte.py): DELETE su vast.ai con la chiave dell'istanza,
     senza il programma `vastai` (quarto collaudo, R1: `vastai destroy instance` senza -y chiede «[y/N]», legge l'ingresso vuoto,
     scrive «Aborted.» ed esce 0, e il guardiano si crederebbe riuscito). Distruggere e non fermare: una scheda ferma paga il disco.
-    Riuscita SOLO con la risposta 200 e `success` vero nel JSON, oppure 404 (già sparita). Ritorna (riuscita, descrizione): mai la chiave."""
+    Riuscita SOLO con la risposta 200 e `success` vero nel JSON. Ritorna (riuscita, descrizione): mai la chiave."""
     cid, chiave = os.environ.get('CONTAINER_ID'), os.environ.get('CONTAINER_API_KEY')
     if not cid or not chiave:
         return False, 'mancano CONTAINER_ID o CONTAINER_API_KEY'
@@ -211,8 +211,7 @@ def distruggi_istanza():
         with urllib.request.urlopen(richiesta, timeout=30) as r:
             corpo = r.read(4000).decode('utf-8', 'replace')
     except urllib.error.HTTPError as e:
-        if e.code == 404:
-            return True, 'già sparita (404)'
+        # il 404 NON vuol dire «già sparita»: questo guardiano gira DENTRO il contenitore, quindi l'istanza esiste; un 404 è un errore da riprovare (quinto collaudo, N1)
         return False, f'vast.ai ha risposto {e.code}'
     except (OSError, ValueError) as e:
         return False, f'chiamata non riuscita ({type(e).__name__}: {e})'

@@ -260,9 +260,9 @@ async function principale(argv) {
       '################################################################',
       '⚠️  LA SCHEDA SI SPEGNE DA SOLA SOLO SE LA ACCENDI CON avvia.sh.',
       '   Sulla scheda:  PREZZO_ORA=<prezzo vero all\'ora> bash scheda/avvia.sh',
-      '   avvia.sh accende un guardiano che DISTRUGGE la scheda quando i minuti del tetto sono finiti (vastai destroy instance: una scheda solo ferma paga ancora il disco).',
+      '   avvia.sh accende un guardiano che DISTRUGGE la scheda quando i minuti del tetto sono finiti (con una DELETE su vast.ai, come il ponte: una scheda solo ferma paga ancora il disco).',
       '   Se mancano CONTAINER_ID o CONTAINER_API_KEY non parte (uscita 3): in quel caso la scheda la spegni TU,',
-      '   dal tuo computer:  vastai destroy instance <ID dell\'istanza>   — o dal pannello di vast.ai, con il pulsante di distruzione.',
+      '   dal tuo computer:  vastai destroy instance <ID dell\'istanza> -y   — o dal pannello di vast.ai, con il pulsante di distruzione.',
       '   Quando esegui.py finisce la scheda resta accesa e COSTA: riporta a casa uscite/ ed esito.json e distruggila subito.',
       '################################################################',
     ].join('\n'));

@@ -444,7 +444,7 @@ describe('L2/L5 · la scheda si difende da sola, e il guardiano scatta dopo di n
 
   test('R5 · ponte.py: un 200 con success falso NON è una distruzione (riprova); il filo di guardia sopravvive a una traccia che non si scrive', async () => {
     const chiamate = [], pingFalliti = [];
-    const vastFinto = http.createServer((q, r) => { chiamate.push(`${q.method} ${q.url}`); const n = chiamate.length; r.writeHead(200); r.end(JSON.stringify({ success: n >= 3 })); });
+    const vastFinto = http.createServer((q, r) => { chiamate.push(`${q.method} ${q.url}`); const n = chiamate.length; if (n === 1) { r.writeHead(404); return r.end('{}'); } r.writeHead(200); r.end(JSON.stringify({ success: n >= 4 })); });
     await new Promise((ok) => vastFinto.listen(0, '127.0.0.1', ok));
     const W = join(BASE, 'ponte-r5');
     mkdirSync(join(W, 'out'), { recursive: true });
@@ -453,12 +453,12 @@ describe('L2/L5 · la scheda si difende da sola, e il guardiano scatta dopo di n
     try {
       // appena parte la prima distruzione, il programma «torna a chiamare» ogni 0,1 s: azzera il conto del silenzio, quindi i tentativi 2 e 3 possono venire
       // solo dal ripetersi DENTRO la distruzione (success falso = non riuscita), non da un nuovo silenzio
-      for (let k = 0; k < 150 && chiamate.length < 3; k++) {
+      for (let k = 0; k < 150 && chiamate.length < 4; k++) {
         if (chiamate.length) await fetch('http://127.0.0.1:18934/x/stato', { method: 'POST', body: '{}' }).catch((e) => { pingFalliti.push(e.message); });
         await attendi(100);
       }
       assert.deepEqual(pingFalliti, [], 'i richiami al ponte devono arrivare');
-      assert.ok(chiamate.length >= 3, `con success falso doveva riprovare: ${chiamate.length} chiamate`);
+      assert.ok(chiamate.length >= 4, `con 404 e success falso doveva riprovare: ${chiamate.length} chiamate`);
       const prima = chiamate.length;
       for (let k = 0; k < 150 && chiamate.length === prima; k++) await attendi(100); // dopo un altro silenzio il filo di guardia è ancora vivo e distrugge di nuovo
       assert.ok(chiamate.length > prima, 'il filo di guardia è morto per la traccia che non si scrive');

@@ -438,7 +438,7 @@ async function scarica(stato, { tutto = false, scadenzaMs = Infinity, ferma = nu
       log(`non riesco a scaricare ${f.p}: ${e.message}`);
     }
   }
-  if (tutto) for (const p of ['lavoro/esito.json', 'esegui.log', 'avvia.log', 'registro.txt', 'comfy.log', 'guardiano.log', 'sonda.log']) {
+  if (tutto) for (const p of ['lavoro/esito.json', 'esegui.log', 'avvia.log', 'registro.txt', 'comfy.log', 'guardiano.log', 'pip.log', 'sonda.log']) {
     if (Date.now() > scadenzaMs) return;
     try { await prendi(p, undefined, scadenzaMs); } catch (e) { if (/rifiut/.test(e.message)) log(`non scarico ${p}: ${e.message}`); /* gli altri: non tutti i file ci sono sempre */ }
   }

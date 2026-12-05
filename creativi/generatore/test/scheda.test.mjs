@@ -918,9 +918,13 @@ describe('S2 · il guardiano spegne la scheda a minuti finiti, anche se esegui.p
     assert.equal(existsSync(difesa), false);
   });
 
-  test('R1 · 404 (la scheda non c\'è più) conta come distrutta; un 200 che non è JSON no', async () => {
+  test('R1/N1 · un 404 NON conta come distrutta (il guardiano gira DENTRO il contenitore: l\'istanza c\'è, è un errore da riprovare); un 200 che non è JSON neanche', async () => {
     const vast = await vastFinto({ risposta: () => [404, { error: 'no such instance' }] });
-    assert.equal(await guardianoScaduto('s2-404', vast).fine, 0);
+    const g404 = guardianoScaduto('s2-404', vast);
+    for (let i = 0; i < 100 && !existsSync(g404.difesa); i++) await aspetta(100);
+    assert.ok(existsSync(g404.difesa), 'un 404 non è una distruzione: deve riprovare fino all\'ultima difesa');
+    assert.equal(g404.f.exitCode, null);
+    g404.f.kill('SIGKILL');
     const html = await vastFinto({ risposta: () => [200, '<html>ok</html>'] });
     const { f, difesa } = guardianoScaduto('s2-html', html);
     for (let i = 0; i < 100 && !existsSync(difesa); i++) await aspetta(100);
