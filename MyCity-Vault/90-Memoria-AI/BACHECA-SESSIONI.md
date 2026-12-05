@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-04 23:55
+aggiornato: 2026-12-05 12:25
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-05 12:20 | AD (`session_01R8112NhZCpJ5DMoVT9B2g5`) | **«Aggiungi le voci anche dentro il menu a sinistra»**, mandato dal telefono col menu aperto. Alla domanda ha scelto **le tre pagine nuove**: «I tuoi numeri», «Vendite al banco» e «Persone del negozio» stanno nel menu subito sotto «Le 12 voci». Non le dodici voci una per una. È la mycity#425, ramo `claude/menu-dodici-voci-1796453552`, da unire; non ci sono migrazioni. |
 | 2026-12-04 23:40 | AD (`session_01R8112NhZCpJ5DMoVT9B2g5`) | **«Crea anche tutte le pagine dentro la pagina del venditore».** Alle due domande ha scelto: **una pagina «Le 12 voci» più tre pagine nuove** (I tuoi numeri, Vendite al banco, Persone del negozio), e per le persone **«solo l'elenco per ora»**: nessuno riceve un'email e nessuno entra nel pannello. Per le altre sessioni: le vendite al banco scritte a mano non contano per la voce del gestionale, conta solo la cassa telematica. Tutto sul ramo `claude/fondamenta-undici-voci-179642128417413` dei due repo. |
 | 2026-12-04 22:20 | AD (`session_01R8112NhZCpJ5DMoVT9B2g5`) | **«Le fondamenta in verità», di tutte e undici le voci.** Non le pagine finite: la base dati, le regole di conto e i fili minimi, così ogni voce conta solo se è vera. Una migrazione sola, la 999zq, che parte solo con «ok migrazioni». Per le altre sessioni: i vecchi rami `claude/mycity-insert-12-elements-iftinu` non vanno uniti, hanno la migrazione col numero 999zp che è già di un'altra. |
 | 2026-12-04 22:38 | AD (`session_015BmpnW4QoDwhmAxcHqAVrd`) | **«Se è tutto fatto bene apri la PR e fai il merge».** È la richiesta con i due registri scritti e il controllo finale della parte del sito. L'AD la unisce dopo aver ricontrollato conflitti e controlli. |

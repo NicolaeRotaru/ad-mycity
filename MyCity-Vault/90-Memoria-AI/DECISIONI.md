@@ -2615,3 +2615,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Il generatore di video:** il secondo lancio, la macchina 64160831, l'ha distrutto il programma alle 01:41. ComfyUI non ha risposto entro 120 secondi, e il freno ha spento la scheda come doveva. Il tentativo è costato 0,05 $.
 - **La spesa della notte:** la sessione video ha speso in tutto 0,289 $ su 3 $, quindi ne restano 2,71 $. Alle 02:04 su vast.ai non c'è nessuna macchina accesa.
 - **Cosa succede adesso:** il tecnico ripara tre cose sul ramo `claude/video-clip-vere-179643105311725`. I registri della scheda devono tornare sempre a casa, il programma non deve aspettare un ComfyUI morto, e la versione di torch resta quella dell'immagine. Poi un altro collauda, e solo dopo si rilancia.
+
+## 2026-12-05 12:25 — Le 12 voci: le tre pagine nuove anche nel menu a sinistra del pannello
+- **Cosa:** Nicola, alle 12:20, dal telefono: «aggiungi le voci anche dentro il menu a sinistra». Alla domanda ha scelto le tre pagine nuove, non le dodici voci una per una. Nel gruppo «Negozio» del menu, sotto «Le 12 voci», ora ci sono «I tuoi numeri», «Vendite al banco» e «Persone del negozio».
+- **Perché:** prima le tre pagine si aprivano solo dai link dentro la pagina delle 12 voci. Chi vuole scrivere l'incasso del giorno la sera ci arriva con un tocco.
+- **Colore:** giallo. Codice del sito in un ramo, mycity#425, nessuna migrazione. L'unione è di Nicola.
+- **Prova:** due prove nuove montano il guscio vero del pannello; col menu di prima sono rosse tutte e due. Le 33 prove del guscio sono verdi, 212 su 212.
