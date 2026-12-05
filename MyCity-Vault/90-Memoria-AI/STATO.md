@@ -1,8 +1,12 @@
 ---
 tipo: stato
-aggiornato: 2026-12-04 21:40
+aggiornato: 2026-12-05 01:45
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🔧 **2026-12-05 01:45 — Riparazione del sito del 4/12: l'onda 1 è online, 19 difetti chiusi nel registro.**
+>
+> Nicola ha unito la proposta del sito alle 01:37. Nel registro le voci del perimetro passano da 177 aperte a 154 aperte: 19 chiuse adesso e 4 che erano già riparate. Tre prove scelte a caso passano sul sito unito. L'onda è costata 465,66 $, cioè 20,2 $ per difetto chiuso, contro un preventivo di 9-12 $. Il giro di correzione e l'onda 2 aspettano che Nicola scelga una delle tre strade proposte. Intanto una piccola proposta toglie dal sito 12 file di lavoro entrati per errore: è la mycity#423.
 
 > 🩻 **2026-12-04 21:40 — La ricerca sul codice nuovo del sito è chiusa: 96 difetti, 3 gravi.**
 >

@@ -2609,3 +2609,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Scheda a noleggio:** alle 23:52 l'AD ha letto su vast.ai, in sola lettura, la macchina della prova da 0,20 $. Si è chiusa da sola alle 00:10 e è costata 0,094 $. Il lancio vero è partito alle 01:15, sulla macchina 64158915, con un tetto di 2,90 $. Il programma si ferma verso le 05:22, il guardiano alle 05:41, e la sveglia della sessione controlla alle 05:31.
 - **Errore dell'AD, corretto:** alle 23:50 l'AD aveva detto «nessuna macchina accesa». Aveva letto l'elenco vecchio di vast.ai, che torna vuoto anche quando una macchina c'è. Quello giusto è /api/v1/instances/.
 - **Per Nicola:** il codice dell'esportazione dice che non è ancora deciso se le note di un negozio su un cliente vadano date anche a quel cliente, quando chiede i suoi dati. È una scelta legale.
+
+## 2026-12-05 01:45 — Riparazione del sito del 4/12: l'onda 1 è unita e chiusa nel registro
+- **🔴 firmato da Nicola:** ha unito mycity#421 alle 01:37. Il sito si è pubblicato con le 19 riparazioni.
+- **Registro:** la regia terza ha scritto 19 chiusure con `chiudi-sito` e 82 difetti nati. Il perimetro scende da 177 voci aperte a 154. Tre prove scelte a caso passano sul sito unito.
+- **🟡 fatto dall'AD:** i 12 referti dei riparatori sono entrati nel sito con l'unione, perché la ricetta d'unione non toglieva la cartella `.riparazione/`. Ho aperto mycity#423, che li toglie. Le copie identiche restano in ad-mycity. La firma è di Nicola.
+- **Lezione:** la ricetta d'unione deve finire togliendo `.riparazione/`, come dice il passo 7 della skill. Questa volta l'unione l'ha fatta l'AD a mano e il passo è saltato.
+- **Fermi:** il giro di correzione e l'onda 2 aspettano la scelta A, B o C. La regia terza ha passato il tetto di contesto: alla scelta l'AD apre la quarta.
