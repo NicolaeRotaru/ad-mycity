@@ -40,6 +40,7 @@ sessione che le porta sui due livelli nuovi. Tiene solo lo stato di adesso.
   e `fatti-profili-concorrenti.js`; il flusso 20 (iscrizione) va riletto.
 - **SDG**: `src/content/abbonamenti.ts`, `src/app/abbonamenti/page.tsx`, `src/app/servizi/page.tsx`, `src/content/faq.ts`,
   `passi.ts`, `servizi.ts`, `come-lavoriamo/page.tsx` (la SDG#3 aveva messo i tre prezzi del 2/12).
+- **ad-mycity, ancora a tre fasce:** `cervello/modelli/piano-editoriale-fasce.json` e `cervello/piano-editoriale.mjs` (il piano editoriale per fascia, non leggono il registro).
 - **ad-mycity**: già fatto nella stessa proposta del registro: `cervello/scheda-cliente.mjs`, `cervello/kit-visita-check.mjs`,
   le tre proposte del 26/11, i testi social di gennaio. Restano da ridisegnare le grafiche già montate coi prezzi.
 
