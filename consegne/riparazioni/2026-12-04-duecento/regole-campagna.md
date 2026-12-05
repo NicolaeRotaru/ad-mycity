@@ -2,7 +2,7 @@
 
 - **Niente ultracode, anche con i gravi.** Lavori con `effort` xhigh: non aspettare `is_ultracode_active`.
 - **Il tempo conta.** Manda il piano entro 10 minuti dall'apertura. Lancia i lotti tutti insieme, in primo piano.
-- **La base** è main del sito @ `BASE_SHA`. Dentro ci sono l'onda 1 (mycity#421) e mycity#423, che ha tolto `.riparazione/`. Comanda il codice della base, non la scheda.
+- **La base** è main del sito @ `ffc6eae5eeae95232e30f5e23c1cb98a84bb696a`. Dentro ci sono l'onda 1 (mycity#421) e mycity#423, che ha tolto `.riparazione/`. Comanda il codice della base, non la scheda.
 - **Se una voce è già riparata sulla base**, la segni `gia_riparato_prima` con la prova: un comando che gira verde sulla base, con l'uscita.
 - **L'ordine:** prima i gravi, poi le voci che portano «Dal giro prima» con la modifica già scritta, poi gli altri minori.
 - **Il limite di spesa** è scritto nell'ultima riga del messaggio: 25 $ se hai gravi, 20 $ se hai solo minori. Leggi `usage.cost_usd` con `get_session` (senza id) prima di ogni lotto. **Al 70% del limite chiudi il lotto in corso e consegni**: verify, referto, push, messaggio alla regia. Non apri altro, nemmeno i revisori interni.

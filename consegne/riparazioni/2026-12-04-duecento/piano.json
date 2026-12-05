@@ -1884,7 +1884,7 @@
     },
     {
       "onda": 2,
-      "base": "BASE_SHA",
+      "base": "ffc6eae5eeae95232e30f5e23c1cb98a84bb696a",
       "creata": "2026-12-05 08:19",
       "per_sessione": 8,
       "candidate": [
