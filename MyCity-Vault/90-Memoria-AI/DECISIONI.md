@@ -2713,3 +2713,16 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
   - il montaggio ora gira in due passaggi: in uno solo, ffmpeg finiva la memoria.
 - **Il risultato:** `lancio-A-clip-vere.mp4`, 28,6 s, verde, senza fermi immagine. Mandato a Nicola alle 15:25. I due giudici lo stanno ricontrollando.
 - **Tocca a Nicola:** il sì alla clip nuova della consegna, circa 0,70 $ dentro l'1,20 rimasto; le parole della riga di onestà; la licenza di voce e musica per la pubblicità a pagamento.
+
+## 2026-12-05 15:50 — Video del lancio con le clip vere: terzo giro di ritocchi, senza spendere (🟢)
+- **Perché:** al secondo giro il giudice creativo ha dato 3,3 su 5 con quattro difetti, e il giudice tecnico «non passa».
+- **Corretto:**
+  - la serranda che sale e quella che scende vengono da due clip diverse, ciascuna nel suo verso;
+  - la luna deformata non c'è più;
+  - il banco non si ripete: la pagina del negozio ora sta sugli scaffali della bottega, con i nomi del pane e il bottone «Ordina» pieno;
+  - il sacchetto è inquadrato senza volto;
+  - le luci della via si spengono anche sulla ghirlanda di sinistra, senza anelli né chiazze arancioni;
+  - la sfocatura del telefono ha il bordo morbido;
+  - l'ultima scena ha la via buia attorno alla sola vetrina accesa.
+- **Risultato:** `lancio-A-clip-vere.mp4`, 28,6 s, verde al controllo della forma, nessun fotogramma fermo. È sul ramo `claude/video-clip-vere-179643105311725` (2af6baed1). I due giudici lo stanno riguardando.
+- **Resta da Nicola:** clip nuova della consegna (circa 0,70 $), parole della riga di onestà, licenza voce e musica, ed eventualmente «Con MyCity.» al posto di «Questa è la via di MyCity.».
