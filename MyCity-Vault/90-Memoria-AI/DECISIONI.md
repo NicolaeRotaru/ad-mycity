@@ -2632,3 +2632,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa non è:** non è il via al quarto tentativo delle clip vere, che resta fermo finché Nicola non lo dice.
 - **Aperto:** `parlato.py` va reso generale, perché oggi conosce solo le frasi di questa registrazione. Per le voci nuove serve la ricarica del credito. Va controllata la licenza per la pubblicità.
 
+
+## 2026-12-05 07:46 — Video con le clip vere: quarto tentativo col sì di Nicola (🔴 dentro la sua firma)
+- **Il via:** Nicola alle 07:43: «Fai il quarto tentativo».
+- **Soldi:** credito 22,6528 $ alla partenza e 22,2554 $ alle 07:43, con 2 centesimi di addebito arrivato tardi. Spesi 0,3974 $, ne restano 2,6026 dei 3 $. Tetto di questo tentativo 2,50 $, sotto i 2,55 detti a Nicola: il programma si ferma a 2,30 $, il guardiano sulla scheda a 2,50 $.
+- **Cosa c'è di nuovo:** la scheda installa gcc e prova triton prima di ComfyUI. Se manca qualcosa esce in pochi secondi (uscita 8) con la causa vera. Collaudato due volte da un altro.
+- **Controlli:** «Accesa in» entro 10 minuti. Se 30 minuti dopo «Lavoro lanciato» lo stato è ancora «(prepara)», stop. Se esce con 8 o con un'altra causa nuova, mi fermo e lo dico a Nicola con la causa, senza un quinto tentativo.
+- **Archiviato:** i registri del terzo tentativo stanno in `creativi/generatore/lavori/archivio/`.
