@@ -52,6 +52,7 @@ Tre scelte, poi parto. Sono nella carta 328.
 |---|---|
 | Nessun ordine nuovo | Scrive «Nessun ordine nuovo» e non suona |
 | Arriva un ordine «Adesso» alle 10:12 | Entro 20 secondi suona e mostra ora, articoli, totale e «conferma entro le 10:22» |
+| Nessuno tocca lo schermo dopo il suono | Suona di nuovo ogni 30 secondi, finché qualcuno tocca lo schermo |
 | Il negozio conferma dal telefono | Al giro dopo l'ordine sparisce dallo schermo |
 | Cade il Wi-Fi o il sito non risponde | Diventa rossa e scrive da quanti minuti è senza collegamento, così nessuno pensa «niente ordini» |
 | La chiave è sbagliata | Scrive «Chiave non valida» e non riceve nessun dato |
