@@ -2624,3 +2624,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Il conto vero:** credito 22,6528 $ alla partenza, 22,2783 $ adesso. Spesi 0,3745 $ dei 3 $ firmati, per una prova da 21 minuti e tre tentativi. Nessuna macchina accesa: la lista v1 è vuota alle 02:59. La sveglia delle 06:42 è spenta, non cancellata.
 - **Correzione preparata, non provata su una scheda vera:** lancio.sh installa anche gcc. avvia.sh, prima di ComfyUI, fa lo stesso passo di triton e, se fallisce, esce in pochi secondi (uscita 8) con l'errore vero in avvia.log. Se manca libcuda.so, crea il collegamento. C'è una prova nuova con un triton finto. Un collaudo indipendente è in corso.
 - **Cosa non faccio:** nessun quarto tentativo senza la parola di Nicola. Il prossimo lancio costerebbe circa 0,05 $ se si ferma subito, e fino al tetto se gira tutto. Restano 2,62 $ della firma.
+
+## 2026-12-05 07:41 — La voce del video dei negozi diventa lo standard (decisione di Nicola)
+- **Cosa ha detto Nicola:** «La voce umana nuova è bellissima. Continua, cioè tienila così. Adesso si vede che è umana, non si sente più la parte robotica.»
+- **Cosa diventa standard:** ElevenLabs v3 con la voce A, il testo scritto come si parla e letto tutto d'un fiato, poi `parlato.py`: tagli solo lungo le pause, pause di circa 0,3 s coi respiri, timbro un poco più caldo e una stanza leggera. Davanti ha solo la voce vera del titolare, col consenso. Qwen3 scende al terzo posto.
+- **Dove è scritto:** skill `video-virali` § 9, ricetta `contenuti-premium`, `prove-voce/LEGGIMI.md`, bacheca delle sessioni.
+- **Cosa non è:** non è il via al quarto tentativo delle clip vere, che resta fermo finché Nicola non lo dice.
+- **Aperto:** `parlato.py` va reso generale, perché oggi conosce solo le frasi di questa registrazione. Per le voci nuove serve la ricarica del credito. Va controllata la licenza per la pubblicità.
+

@@ -74,7 +74,7 @@ Il controllo da solo, quando vuoi: `node controlla-premium.mjs --calendario ../.
 |---|---|---|
 | foto verticale normale | `bfl/flux-2-klein-9b` | ~0,017 $ |
 | prima foto dei reel e copertine dei caroselli | `bfl/flux-2-pro` | ~0,045 $ |
-| voce italiana | `elevenlabs/eleven-v3` | pochi centesimi a reel; limite 5 frasi al minuto |
+| voce italiana | `elevenlabs/eleven-v3`, voce A letta tutto d'un fiato e poi `parlato.py`: lo standard firmato da Nicola il 5/12 07:41 (skill `video-virali`, § 9) | pochi centesimi a reel; limite 5 frasi al minuto |
 | musica 75 s | `elevenlabs/music-v2.5` con `musicLengthMs` | ~0,19 $ |
 | **settimana dei due marchi, solo foto** (65 foto) | | **~1,60 $** |
 | **due settimane complete** (191 foto + 3 brani + 8 voci) | | **~4,86 $** |

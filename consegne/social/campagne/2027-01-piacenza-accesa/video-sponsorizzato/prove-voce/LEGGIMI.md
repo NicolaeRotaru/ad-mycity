@@ -48,3 +48,11 @@ Non accelera niente e non taglia dentro le parole. Dentro ogni pausa la voce mon
 
 Il risultato va in `creativi/studio-social/voci/mc-2026-12-07-campagna-parlato/`, con `intera.mp3` e `battute.json`, cioè dove comincia ogni frase. Il comando è `python3 -I parlato.py F-donna-parlato.mp3 <cartella>`. Il montaggio si fa con `node monta.mjs parlato`.
 
+## Lo standard (2026-12-05 07:41)
+
+Nicola ha ascoltato `lancio-A-parlato.mp4` e ha scritto: «La voce umana nuova è bellissima. Continua, cioè tienila così. Adesso si vede che è umana, non si sente più la parte robotica.» Da qui in avanti questa è la voce dei video con voce sintetica. Davanti ha solo la voce vera del titolare, col consenso.
+
+- **Cosa resta uguale:** voce A di ElevenLabs v3, testo scritto come si parla, letto tutto d'un fiato e lavorato con `parlato.py` come sopra.
+- **Cosa manca per riusarla:** `parlato.py` oggi conosce i secondi delle frasi di questa sola registrazione, misurati a mano. Per un testo nuovo deve trovare da solo le pause. È lavoro del tecnico, verde, senza spesa.
+- **Cosa serve da Nicola:** il credito delle voci è finito il 4/12. Per una voce nuova serve la ricarica che Nicola ha detto di fare più avanti.
+

@@ -140,7 +140,14 @@ Higgsfield non ha un modello segreto. In gran parte rivende i modelli grandi deg
 - `reel-senza-musica.mp4` accanto al reel, per mettere un audio di tendenza dall'app. Mai brani famosi nel file.
 
 ### 9. La voce
-Dal più forte al più debole: voce vera del titolare (col consenso) → Qwen3-TTS «disegnata» a parole, **letta di fila** in tre prese, la più fedele scelta con Whisper, tagliata nei silenzi (`vast-genera.mjs --voce-motore qwen3`) → mai Kokoro frase per frase.
+**Lo standard, firmato da Nicola il 5/12/2026 alle 07:41:** «La voce umana nuova è bellissima. Continua, cioè tienila così. Adesso si vede che è umana, non si sente più la parte robotica.» La ricetta ha quattro passi:
+1. Il testo si scrive come si parla, con «Allora», «Però», «Ecco», e virgole dove si respira (esempio: `prove-voce/testo-parlato.txt` della campagna «Piacenza resta accesa»).
+2. Lo legge **tutto d'un fiato, in una presa sola**, ElevenLabs v3 con la voce femminile A (`EXAVITQu4vr4xnSDxMaL`). Mai una frase alla volta.
+3. Poi `parlato.py` toglie le frasi in più **solo lungo le pause**, accorcia le pause a circa 0,3 s e tiene i respiri. Scalda poco il timbro e aggiunge una stanza leggera. Non accelera niente e non taglia dentro le parole.
+4. Il montaggio aggancia le inquadrature all'inizio delle frasi (`battute.json`).
+
+La ricetta intera e i comandi: `consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/LEGGIMI.md`. Prima della pubblicità va controllata la licenza per l'uso commerciale.
+Dal più forte al più debole: voce vera del titolare (col consenso) → **questo standard** → Qwen3-TTS «disegnata» a parole, **letta di fila** in tre prese, la più fedele scelta con Whisper, tagliata nei silenzi (`vast-genera.mjs --voce-motore qwen3`) → mai Kokoro frase per frase.
 Nicola, 3/12 sera: «adesso è molto robotica non è "umana"». Kokoro letta frase per frase prendeva 3-4 su 10. Qwen3 da sola sale a 8,5, ma **dentro il video resta a 4 su 10**: la voce non è l'unico difetto, pesano anche il ritmo e le immagini. A fedeltà quasi uguale vince la presa più corta. La voce «col tono del reel» parla troppo lenta: 42 s contro 28,6 sul 19.
 Si giudica con il modello più forte e scambiando l'ordine delle due voci. Mai nomi di luoghi non piacentini: «il Liston» è veneto.
 
