@@ -1,0 +1,151 @@
+# 🎬 LE PROVE DEI VIDEO, ESEGUITE QUANDO CAMBIA CREATIVI/ — uno dei sei freni firmati da Nicola il 5/12/2026.
+#
+# PERCHÉ ESISTE. Il 4/12 `creativi/studio-social/controlla-reel.mjs` è passato alla versione 3. Misurava
+# la durata dell'audio in 11,98 secondi invece di 12, e la prova finta del generatore
+# (`creativi/generatore/test/generatore.test.mjs`) è diventata rossa. In automatico non se n'è accorto
+# nessuno: nessun file di questa cartella citava `creativi/`, e la suite del cervello lancia solo
+# `cervello/test/*.test.mjs`. Il programma era condiviso; la prova di chi lo usava non la guardava
+# nessuno (catalogo delle scorciatoie, voce 44).
+#
+# COSA FA. Installa quello che le prove dei video usano davvero, poi lancia ogni `*.test.mjs` sotto
+# `creativi/`, una prova alla volta. Gli strumenti sono quattro: ffmpeg e ffprobe, il font Inter con cui il
+# montaggio disegna le scritte, e python3 con numpy e OpenCV per il giudice delle clip.
+# L'elenco delle prove non è scritto qui: lo trova la glob. Una cartella di prove nata domani gira
+# senza toccare questo file.
+#
+# UNA PROVA SALTATA QUI È ROSSA. Metà delle prove del generatore si salta da sola se manca OpenCV («il
+# giudice gira solo dove c'è»). Su una postazione va bene. Qui vorrebbe dire che uno strumento non si
+# è installato, e il verde coprirebbe meno di quanto dice: cieco non è verde (AR-322). Attenzione al
+# conto di node: un `describe` saltato NON entra in «# skipped» (misurato il 5/12 su Node 22.23), perciò
+# il passo conta le righe TAP con la direttiva `# SKIP` o `# TODO`, non il riepilogo.
+#
+# PERCHÉ UN FILE SUO, e non una fetta in più del cancello o di `test-cervello.yml`. Tre ragioni.
+#   ① Quelle fette contano le prove di `cervello/test/` (cervello/fette-ci.mjs): una prova di un'altra
+#      cartella lì dentro non ha una casa nel conto, e dovrebbe averla in tre posti.
+#   ② Ffmpeg e OpenCV servono a queste prove sole: installarli sulle dodici fette del cancello costerebbe
+#      un minuto a dodici runner, per prove che ne occupano uno.
+#   ③ Toccare i due workflow vecchi rischia i loro vincoli scritti: AR-697 vuole due passi adiacenti,
+#      e cinque mutazioni cercano righe precise. Un file nuovo non ne sposta nessuno.
+#
+# IL FRENO CHE LO TIENE ONESTO: `cervello/test/prove-dei-video-nella-ci.test.mjs`. Esegue il passo
+# «Prove di creativi, una alla volta» qui sotto, senza leggerlo come testo, e diventa rosso in quattro
+# casi. Primo: una prova di creativi/ resta fuori. Secondo: una prova rossa, saltata o «da fare» non fa
+# rosso il passo. Terzo: zero prove trovate escono verdi. Quarto: il workflow smette di partire quando
+# cambia creativi/. Se rinomini il passo, rinominalo anche lì.
+#
+# COSA NON FA. Non spende: le prove del generatore parlano con un vast.ai, un ponte e un ComfyUI finti,
+# accesi in locale sul runner (lo dice anche creativi/generatore/LEGGIMI.md). Non lancia
+# `creativi/generatore/test/mutanti-lancia.mjs`: non è una prova, rompe il programma apposta per
+# vedere quali rotture le prove non vedono. Non lancia `creativi/stampa-2026-12/prova-qr.mjs`: controlla
+# i PDF finiti di una stampa, che nel repo non ci sono.
+
+name: Prove di creativi
+
+on:
+  # Sulle richieste verso main: lì il rosso arriva PRIMA del merge. Il 4/12 sarebbe stato visto qui.
+  pull_request:
+    branches: [main]
+    paths:
+      - "creativi/**"
+      - ".github/workflows/test-creativi.yml"
+  # E sul push diretto su main, la strada che usa il VPS e che nessun altro controlla (AR-377).
+  push:
+    branches: [main]
+    paths:
+      - "creativi/**"
+      - ".github/workflows/test-creativi.yml"
+  workflow_dispatch: {}
+
+concurrency:
+  group: test-creativi-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  prove:
+    name: prove dei video e del generatore
+    # 🔩 Fissata a Ubuntu 24.04 come gli altri workflow (13/11), e qui c'è una ragione in più: ffmpeg
+    # arriva da apt, e su 24.04 è la 6.1.1, la stessa della postazione dove queste prove sono nate.
+    # Un ffmpeg diverso misura diverso: è proprio il genere di differenza (11,98 contro 12) che le prove
+    # devono scoprire nel codice, non nell'immagine del runner.
+    runs-on: ubuntu-24.04
+    # Il conto, misurato il 5/12 in due corse su una macchina a 4 processori: le sette prove in fila fanno
+    # 1103 e 1273 secondi, cioè fra 18 e 21 minuti. La più lunga è controlla-reel, fra 296 e 391 secondi.
+    # Un runner a 2 processori codifica i video più piano, e può arrivare a circa il doppio: 42 minuti.
+    # 60 è poco meno di una volta e mezza quel conto. Non di più: una prova appesa la ferma già il suo
+    # tetto da 20 minuti, qui sotto.
+    timeout-minutes: 60
+    steps:
+      # Agganciate al commit, non all'etichetta (AR-637): un tag si sposta, un commit no.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      # Le versioni di numpy e OpenCV sono quelle della postazione dove le prove sono state scritte e fatte
+      # passare il 5/12. Solo ruote già compilate (`--only-binary`): niente compilazioni a sorpresa sul runner.
+      # Un ambiente python suo, perché il python di sistema di Ubuntu 24.04 rifiuta `pip install` (PEP 668).
+      # Il PATH lo mette per primo: le prove chiamano `python3` per nome.
+      - name: Gli strumenti delle prove dei video
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-inter python3-venv
+          python3 -m venv "$RUNNER_TEMP/python"
+          "$RUNNER_TEMP/python/bin/pip" install --only-binary=:all: numpy==2.5.3 opencv-python-headless==4.14.0.94
+          echo "$RUNNER_TEMP/python/bin" >> "$GITHUB_PATH"
+
+      # Una riga per strumento, così chi legge una corsa rossa sa con cosa è girata. E se uno strumento manca,
+      # si ferma qui con il suo nome, invece che dentro una prova con un errore che non lo nomina.
+      - name: Gli strumenti ci sono davvero
+        run: |
+          node --version
+          ffmpeg -hide_banner -version | head -n 1
+          ffprobe -hide_banner -version | head -n 1
+          test -f /usr/share/fonts/opentype/inter/Inter-Bold.otf
+          python3 -c "import sys, numpy, cv2; print('python', sys.version.split()[0], '· numpy', numpy.__version__, '· OpenCV', cv2.__version__)"
+
+      # Una alla volta, e non per comodità: le prove del generatore accendono servizi finti su porte fisse
+      # (lancia.test.mjs usa la 18931 e le vicine). Due prove insieme si rubano la porta, e il rosso
+      # sembrerebbe del codice.
+      # Ogni prova ha il suo tetto (20 minuti), così una prova appesa si chiama per nome.
+      # Il tetto del lavoro intero è sopra, e scatta solo se si pianta tutto.
+      - name: Prove di creativi, una alla volta
+        run: |
+          shopt -s globstar nullglob
+          prove=()
+          for p in creativi/**/*.test.mjs; do
+            case "$p" in */node_modules/*) continue ;; esac
+            prove+=("$p")
+          done
+          if [ "${#prove[@]}" -eq 0 ]; then
+            echo "::error::nessuna prova trovata sotto creativi/: zero esaminate non è un verde"
+            exit 2
+          fi
+          echo "Prove trovate: ${#prove[@]}"
+          rosse=()
+          for p in "${prove[@]}"; do
+            uscita="$(mktemp)"
+            esito=0
+            inizio=$SECONDS
+            echo "::group::$p"
+            timeout --kill-after=30 1200 node --test --test-reporter=tap "$p" 2>&1 | tee "$uscita" || esito=$?
+            echo "::endgroup::"
+            saltate="$(grep -cE '^[[:space:]]*(not )?ok [0-9]+ - .*# (SKIP|TODO)' "$uscita" || true)"
+            echo "$p → uscita $esito, saltate o da fare $saltate, in $((SECONDS - inizio)) s"
+            if [ "$esito" -ne 0 ]; then
+              rosse+=("$p (uscita $esito)")
+            elif ! grep -qE '^# pass [0-9]+' "$uscita"; then
+              rosse+=("$p (nessun riepilogo: node --test non l'ha eseguita)")
+            elif [ "$saltate" -gt 0 ]; then
+              rosse+=("$p ($saltate prove saltate o da fare: qui manca uno strumento, o una prova è stata spenta)")
+            fi
+            rm -f "$uscita"
+          done
+          if [ "${#rosse[@]}" -gt 0 ]; then
+            for r in "${rosse[@]}"; do echo "::error::prova rossa: $r"; done
+            exit 1
+          fi
+          echo "Tutte verdi: ${#prove[@]} prove di creativi/, nessuna saltata."
