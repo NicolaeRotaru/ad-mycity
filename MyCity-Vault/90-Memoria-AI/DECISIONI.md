@@ -2628,3 +2628,12 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Prima di unire:** l'AD ha letto le sei righe e la prova nuova. I tre indirizzi del menu vengono dalle costanti già in main, e le tre pagine esistono. La CI del sito era verde, 20 controlli su 23: i tre saltati sono quelli che saltano sempre. Quella della memoria era verde, 14 su 14. Nessuna migrazione.
 - **Dopo:** la pubblicazione su Vercel è finita bene. Nei 15 minuti dopo, il sito non ha registrato errori.
 - **Da sapere:** finché manca la migrazione 999zq, le tre righe del menu portano a pagine che dicono «non ancora attiva». La migrazione parte solo con il «ok migrazioni» di Nicola.
+
+## 2026-12-05 12:50 — Unita la seconda onda di riparazioni, 🔴 firmato da Nicola
+- **Chi e quando:** vale il mandato di Nicola sulle unioni. Il corpo della richiesta chiedeva a Nicola di unirla quando vuole.
+- **Cosa:** l'AD ha unito la mycity#424 alle 12:45. Chiude 8 difetti del sito, uno grave. Per esempio: quando un cliente contesta un pagamento con la carta, i conti del fattorino tornano giusti.
+- **Prima di unire:** CI verde, 20 controlli su 23, con i soliti tre saltati. Nessuna migrazione e nessun file in comune con il menu della #425, unita poco prima. L'AD ha letto le parti sui soldi: il pagamento con carta che diventa ordine, il giro dei carrelli scaduti, il rimborso di un ritiro pagato al banco e la divisione dello sconto.
+- **Dopo:** la pubblicazione su Vercel è finita bene. Nei 15 minuti dopo, il sito non ha registrato errori.
+- **Un buco che resta, minore:** la riparazione del carrello preso dal pagamento è chiusa solo in parte. Il giro dei carrelli scaduti salta i carrelli già presi quando li legge. Però, quando li scade, non ricontrolla. Se il pagamento arriva in quei pochi secondi, la merce torna a scaffale e l'ordine nasce lo stesso. Prima di questa onda la finestra era più larga: per questo l'unione non si è fermata.
+- **Dove sta il buco:** in `app/api/cron/expire-checkouts/route.ts`, verso la riga 247, l'aggiornamento a EXPIRED non ha `.is('processed_at', null)`. In `lib/stripe/webhook/quadratura.ts` quel filtro c'è.
+- **Resta aperto:** la regia della riparazione non è raggiungibile da questa sessione. Chiude le otto voci nel registro sulla ad-mycity#1216, e lì va scritto anche questo buco.
