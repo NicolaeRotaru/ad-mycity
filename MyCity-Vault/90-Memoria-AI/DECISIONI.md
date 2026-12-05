@@ -2632,3 +2632,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Il generatore di video:** il secondo lancio, la macchina 64160831, l'ha distrutto il programma alle 01:41. ComfyUI non ha risposto entro 120 secondi, e il freno ha spento la scheda come doveva. Il tentativo è costato 0,05 $.
 - **La spesa della notte:** la sessione video ha speso in tutto 0,289 $ su 3 $, quindi ne restano 2,71 $. Alle 02:04 su vast.ai non c'è nessuna macchina accesa.
 - **Cosa succede adesso:** il tecnico ripara tre cose sul ramo `claude/video-clip-vere-179643105311725`. I registri della scheda devono tornare sempre a casa, il programma non deve aspettare un ComfyUI morto, e la versione di torch resta quella dell'immagine. Poi un altro collauda, e solo dopo si rilancia.
+
+## 2026-12-05 07:58 — Riparazione del sito del 4/12: Nicola sceglie C, parte l'onda 2 (🔴 firmato da Nicola)
+- **Scelta:** alle 07:56 Nicola ha scritto «C». L'onda 2 prende le 45 voci rimaste e le 62 dell'onda 1 che nessuno ha toccato, circa 107. Il giro di correzione non parte.
+- **Tetto:** 450 $ per tutta l'onda, la cifra massima che Nicola ha visto scegliendo. Con le misure dell'onda 1 non basta per tutte le 107: si fanno prima i bloccanti e i gravi.
+- **Perché lo stesso, sopra 12 $ a chiusa:** la soglia dice che decide Nicola, e Nicola ha deciso conoscendo i 20 $ a chiusa dell'onda 1.
+- **Cosa cambia rispetto all'onda 1:** lotti da circa 6 voci, perché quelli da 16 si fermavano a 6; l'unione sul sito la fa l'AD; la ricetta d'unione toglie `.riparazione/`.
+- **Chi la guida:** la regia quarta, `session_015BmpnXYdDSnzDtcPU87w53`, aperta dall'AD alle 07:57. La terza resta ferma: ha passato il tetto di contesto.
