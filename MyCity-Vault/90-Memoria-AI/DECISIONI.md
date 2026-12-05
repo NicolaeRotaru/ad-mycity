@@ -2639,3 +2639,12 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa c'è di nuovo:** la scheda installa gcc e prova triton prima di ComfyUI. Se manca qualcosa esce in pochi secondi (uscita 8) con la causa vera. Collaudato due volte da un altro.
 - **Controlli:** «Accesa in» entro 10 minuti. Se 30 minuti dopo «Lavoro lanciato» lo stato è ancora «(prepara)», stop. Se esce con 8 o con un'altra causa nuova, mi fermo e lo dico a Nicola con la causa, senza un quinto tentativo.
 - **Archiviato:** i registri del terzo tentativo stanno in `creativi/generatore/lavori/archivio/`.
+
+## 2026-12-05 07:56 — Video con le clip vere: il quarto tentativo arriva più lontano, poi finisce la memoria della scheda. Mi fermo (🔴 dentro la firma di Nicola)
+- **Cosa è andato bene:** la scheda 64199161 si è accesa in 139 s. Il compilatore ha funzionato («triton compila: ok»), ComfyUI è pronto in 6 s e i 78 GB di modelli sono scesi in circa 4 minuti e mezzo. È la prima volta che si arriva a generare.
+- **Cosa si è rotto:** alla prima immagine chiave è finita la memoria della scheda video (`torch.OutOfMemoryError: Allocation on device`). Il modello delle foto (Qwen-Image, 20,4 GB), il suo lettore del testo (7,9 GB caricati) e l'acceleratore (LoRA Lightning) non stanno insieme in 32 GB con questo ComfyUI e torch 2.7, che usa la gestione della memoria «vecchia» (avviso: DynamicVRAM vuole torch 2.8). Tre errori uguali, quindi il programma si è fermato da solo (uscita 3). Ha scaricato i registri e distrutto la scheda alle 07:53:51.
+- **Il conto:** credito 22,1652 $ alle 07:54. Questo tentativo è costato circa 0,09 $, il totale è 0,4876 $ dei 3 $ e ne restano 2,51. Nessuna macchina accesa, la sveglia è spenta.
+- **Perché non l'avevamo previsto:** `lancia.mjs` sceglie la memoria video sul modello più grosso × 1,4 (29 GB), senza contare il lettore del testo che resta caricato accanto.
+- **Due strade per Nicola.** A: una scheda da 48 GB, con `--min-vram 48` e nessun cambio al codice. La prova a vuoto delle 07:54 sceglie una RTX 6000 Ada in Germania a 0,671 $/h, preventivo 1,96 $ in circa 148 minuti: sta nei 2,51 $, ma è stretto. B: la stessa RTX 5090 (circa 1,38 $), ma il lettore del testo va spostato fuori dalla scheda video. Serve un cambio da collaudare, ed è meno sicuro.
+- **Cosa non faccio:** nessun quinto tentativo senza la parola di Nicola.
+
