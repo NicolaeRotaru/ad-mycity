@@ -2288,6 +2288,16 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
+## Scegli come ripartire con i difetti del sito: tre proposte per spendere meno a difetto chiuso (aggiunta 2026-12-05 23:45)
+- **Reparto:** l'AD, con @qa.
+- **Colore:** 🟡. Cambiano le regole della riparazione, non soldi o clienti.
+- **Il perché:** il 4/12 un difetto chiuso è costato circa 25 $, il 28/11 circa 6 $. Fra le voci mai tentate, 18 si sono fermate su una prova comune e 15 su una migrazione vietata.
+- **Contenuto:** il capitolo 6 di consegne/audit/2026-12-05-lezioni-duecento/analisi.md. Prima scelta: una firma fissa per adattare le prove comuni, con due condizioni controllate dal collaudo. Seconda: i nomi delle migrazioni oltre 999zz, con due lettere dopo 999z. Terza: la prossima campagna fino a 150 voci in una sessione sola, con il cancello a 12 e 15 $ per difetto chiuso. Consiglio sì a tutte e tre. Prima va unita la ad-mycity#1228.
+- **Cosa cambia:** con le prime due si sbloccano circa 33 voci ferme del 4/12. La stima passa da circa 16 $ a circa 10 $ per difetto chiuso, con la terza può scendere verso 6-8 $.
+- **Se va bene:** rispondi «sì prove comuni», «sì migrazioni», «sì sessione unica», o le tre insieme.
+
+---
+
 ## Rispondi alle domande sui difetti del sito (2026-12-05 08:40)
 - **Contenuto:** 32 voci in consegne/riparazioni/2026-12-04-duecento/per-nicola.md.
 - **Cosa cambia:** le voci entrano in riparazione.

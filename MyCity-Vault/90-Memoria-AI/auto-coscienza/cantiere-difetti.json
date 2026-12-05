@@ -32806,7 +32806,7 @@
     },
     {
       "id": "AR-1430",
-      "nato_come": "collaudo",
+      "nato_come": "scoperta",
       "titolo": "La risposta di Nicola a una voce già tentata non resta sulla voce: vale per una campagna sola, e il perimetro la rimette fuori alla campagna dopo",
       "gravita": "minore",
       "stato": "aperto",
@@ -32827,7 +32827,7 @@
     },
     {
       "id": "AR-1431",
-      "nato_come": "collaudo",
+      "nato_come": "scoperta",
       "titolo": "Due sessioni che vedono lo stesso difetto con parole diverse fanno due voci nel registro, e un'area sconosciuta diventa qa-flussi in silenzio",
       "gravita": "minore",
       "stato": "aperto",
