@@ -1,0 +1,13 @@
+{
+  "corsia": 9,
+  "territorio": "R09",
+  "difetti": [
+    {
+      "chiave": "qa-flussi|il pulsante tondo «tu» dell'amministratore copre la parte destra di «vai alla cassa» e «aggiungi al carrello»",
+      "esito": "riparato",
+      "verifica_comando": "npx vitest run --reporter=dot tests/unit/riparazione-r09-pulsante-tu-sopra-la-cassa.test.ts",
+      "non_vacuita": "timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base 954643ffb9ec5152131ee1836645e4ebc0812b6b^ --file components/MobileTabBar.tsx --prove tests/unit/riparazione-r09-pulsante-tu-sopra-la-cassa.test.ts --json → uscita 0 (riparatore); git -C ../wt-R09-006 checkout --detach 954643ffb9ec5152131ee1836645e4ebc0812b6b && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R09-006 --base 954643ffb9ec5152131ee1836645e4ebc0812b6b^ --file components/MobileTabBar.tsx --prove tests/unit/riparazione-r09-pulsante-tu-sopra-la-cassa.test.ts --json → uscita 0 (K04)",
+      "nota_fix": "Il cerchio «Tu» non usa più bottom-24/bottom-44 fissi: il suo bottom si calcola con fondoDiChiGalleggia(tutteLeCorsie(), 1.5rem), quindi sale sopra la barra d acquisto, la barra gestuale e il banner dei cookie. Per il venditore si aggiunge il posto della cuffietta dell assistenza. Senza barre i due cerchi restano dov erano (96 e 176 px). La prova monta la barra vera da amministratore e da venditore su /cart e rifà il conto in pixel su 24 combinazioni."
+    }
+  ]
+}
