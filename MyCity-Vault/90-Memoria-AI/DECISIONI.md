@@ -2648,3 +2648,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Due strade per Nicola.** A: una scheda da 48 GB, con `--min-vram 48` e nessun cambio al codice. La prova a vuoto delle 07:54 sceglie una RTX 6000 Ada in Germania a 0,671 $/h, preventivo 1,96 $ in circa 148 minuti: sta nei 2,51 $, ma è stretto. B: la stessa RTX 5090 (circa 1,38 $), ma il lettore del testo va spostato fuori dalla scheda video. Serve un cambio da collaudare, ed è meno sicuro.
 - **Cosa non faccio:** nessun quinto tentativo senza la parola di Nicola.
 
+
+## 2026-12-05 08:00 — Video con le clip vere: quinto tentativo, strada A (🔴 dentro la firma di Nicola)
+- **Il via:** Nicola alle 07:59 ha scritto «A». Vuol dire una scheda da 48 GB di memoria video (`--min-vram 48`), senza cambiare il codice. Non ha alzato il tetto, quindi si resta dentro i 3 $.
+- **Soldi:** credito 22,1578 $ alle 07:59. Spesi 0,495 $, ne restano 2,505. Tetto di questo tentativo 2,45 $: il programma si ferma a 2,25 $, il guardiano sulla scheda a 2,45 $. Preventivo della prova a vuoto delle 07:54: 1,96 $ su una RTX 6000 Ada da 49 GB in circa 148 minuti.
+- **Controlli:** «Accesa in» entro 10 minuti. Se 30 minuti dopo «Lavoro lanciato» non c'è nessuna immagine pronta, stop. Se fallisce per una causa nuova, mi fermo e lo dico a Nicola.
+- **Archiviato:** i registri del quarto tentativo stanno in `creativi/generatore/lavori/archivio/`.
