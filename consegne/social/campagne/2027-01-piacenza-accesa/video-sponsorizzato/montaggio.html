@@ -198,7 +198,9 @@ html,body{background:#000;overflow:hidden}
     via4: (tl) => scrim(0.3) + banda(292, 250) + schermo(tl) + T('Qui si ordina', tl, { top: 292, h: 250, size: 118, ev: [2] }),
     mesevuoto: (tl) => banda(900, 330) + T('Arriva il mese vuoto.', tl, { top: 900, h: 330, ev: [3] }),
     luna: (tl) => banda(900, 330) + T('anche a negozio chiuso.', tl, { top: 900, h: 330, ev: [3] }),
-    zero: (tl) => scrim(0.42) + numeroV('0 €', tl, 410) + banda(900, 330) + T('per entrare', tl, { top: 900, h: 330, size: 120 }),
+    // piano B (voce oltre i 30 s): «Entrare è gratis» non si dice, il «0 €» resta e sotto va «Se non vendi, non paghi»
+    zero: (tl) => scrim(0.42) + numeroV('0 €', tl, 410) + banda(900, 330) + ((CUR && CUR.tempi && CUR.tempi.zeroSolo)
+      ? T('Se non vendi, non paghi.', tl, { top: 900, h: 330, size: 110, ev: [3, 4] }) : T('per entrare', tl, { top: 900, h: 330, size: 120 })),
     nonvendi: (tl) => scrim(0.25) + banda(900, 330) + T('Se non vendi, non paghi.', tl, { top: 900, h: 330, size: 110, ev: [3, 4] }),
     // «Se vendi su MyCity, il dieci per cento»: la domanda in alto subito, il 10% quando la voce dice «il dieci»
     dieci: (tl) => { const d = (CUR && CUR.tempi && CUR.tempi.dieci) ?? 0.7; return scrim(0.42) + banda(292, 230) + T('Vendi su MyCity?', tl, { top: 292, h: 230, size: 92, ev: [2] }) + (tl >= d ? numeroV('10%', tl - d, 440, 600) : ''); },
@@ -243,7 +245,7 @@ html,body{background:#000;overflow:hidden}
   // tempi: { nicola: secondi dall'inizio del cartello finale in cui la voce dice «ti risponde» }
   window.versione = function (nome, allunga, luciVia2, tempi) {
     const v = VERSIONI[nome]; let t = 0;
-    const shots = v.seq.map((id) => { const s = { id, t0: t, d: (allunga && allunga[id]) || v.durate[id] }; t += s.d; return s; });
+    const shots = v.seq.filter((id) => !(allunga && allunga[id] === 0)).map((id) => { const s = { id, t0: t, d: (allunga && allunga[id]) || v.durate[id] }; t += s.d; return s; });
     CUR = { shots, durata: t, luci: luciVia2 || null, tempi: tempi || null };
     return { shots, durata: t, clac: shots.filter((x) => x.id === 'via2').flatMap((x) => luci().map((r) => x.t0 + r)), voci: Object.entries(v.voci).map(([id, [f, r]]) => ({ file: f, t: shots.find((s) => s.id === id).t0 + r })) };
   };

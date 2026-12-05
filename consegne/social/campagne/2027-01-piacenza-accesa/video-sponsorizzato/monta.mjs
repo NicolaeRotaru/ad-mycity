@@ -128,6 +128,10 @@ if (PARLATO) {
   // il copione della seconda riunione (5/12 sera): 14 frasi. via3 parte un poco prima perché «Con MyCity» dura poco e le tre luci si riaccendono entro 0,6 s.
   const AGGANCI = [['via1', null], ['via2', 'queste', -0.25], ['mesevuoto', 'Arriva'], ['serranda1', 'Ma tu', 0], ['negozio', 'la alzi'], ['via3', 'Con MyCity', -0.2], ['via4', 'ti ordinano'], ['luna', 'anche'],
     ['pagina', 'Mandi le foto'], ['consegne', 'Le consegne'], ['zero', 'Entrare'], ['nonvendi', 'Se non vendi'], ['dieci', 'Se vendi'], ['clienti', 'Anche dei clienti'], ['via5', 'La tua vetrina'], ['chat', 'Scrivici']];
+  // Piano B se la voce vera supera i 30 s (lo standard): «Entrare è gratis.» si toglie dalla voce (copione: "via", con parlato.py, gratis)
+  // e resta scritto. Il «0 €» prende il posto di «Se non vendi», con la sua frase sotto; l'inquadratura nonvendi esce.
+  const SOLO_SCRITTO = !B.some((b) => b.testo.startsWith('Entrare'));
+  if (SOLO_SCRITTO) { AGGANCI.splice(AGGANCI.findIndex(([id]) => id === 'zero'), 1); AGGANCI.find(([id]) => id === 'nonvendi')[0] = 'zero'; }
   // ogni taglio cade su un fotogramma intero: se no lo sfondo cambia un fotogramma prima o dopo le scritte (collaudo tecnico, 11 tagli su 13)
   const fr = (x) => Math.round(x * FPS) / FPS;
   const t0 = AGGANCI.map(([, chi, anticipo]) => fr(chi ? quando(chi) + (anticipo ?? -0.1) : 0));
@@ -142,12 +146,13 @@ if (PARLATO) {
   const via2 = t0[1], spegni = quando('si spengono');
   // i tre «clac» un po' prima, così la via resta buia più a lungo prima del taglio su «Però» (giudice creativo)
   const luciVia2 = [-0.07, 0.08, 0.23].map((r) => +(spegni + r - via2).toFixed(3)); LUCI2 = luciVia2;
-  if (Object.values(durate).some((d) => d < 0.6)) throw new Error('Un\'inquadratura verrebbe più corta di 0,6 s: ' + JSON.stringify(durate));
+  if (SOLO_SCRITTO) durate.nonvendi = 0; // 0 = l'inquadratura non c'è (window.versione la salta)
+  if (Object.values(durate).some((d) => d > 0 && d < 0.6)) throw new Error('Un\'inquadratura verrebbe più corta di 0,6 s: ' + JSON.stringify(durate));
   // «Ti risponde Nicola» compare sotto il cartello quando la voce lo dice, non prima; la scritta dei clienti cambia su «E restano tuoi»
   // il «10%» compare quando la voce dice «il dieci»; «Vedi chi ti compra» quando lo dice
   const iC = AGGANCI.findIndex(([id]) => id === 'clienti'), iD = AGGANCI.findIndex(([id]) => id === 'dieci');
   const tempi = { nicola: +(quando('Ti risponde') - 0.1 - t0[t0.length - 1]).toFixed(3), restano: +(quando('E restano') - 0.1 - t0[iC]).toFixed(3),
-    vedi: +(quando('vedi chi') - 0.1 - t0[iC]).toFixed(3), dieci: +(quando('il dieci') - 0.05 - t0[iD]).toFixed(3) };
+    vedi: +(quando('vedi chi') - 0.1 - t0[iC]).toFixed(3), dieci: +(quando('il dieci') - 0.05 - t0[iD]).toFixed(3), zeroSolo: SOLO_SCRITTO };
   piano = await page.evaluate(([n, a, l, k]) => window.versione(n, a, l, k), [VERSIONE, durate, luciVia2, tempi]);
   console.log('voce parlata: inquadrature', durate, 'luci via2', luciVia2);
 }

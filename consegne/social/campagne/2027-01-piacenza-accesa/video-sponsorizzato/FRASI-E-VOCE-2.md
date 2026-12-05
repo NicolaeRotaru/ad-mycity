@@ -39,7 +39,9 @@ Sulla voce un direttore ha misurato la registrazione di oggi, sillaba per sillab
 - **La voce nuova non esiste ancora:** il credito è finito, nessuno l'ha sentita.
 - **Le indicazioni di regia in italiano non sono provate.** Le fonti parlano solo dell'inglese: si capisce solo ascoltando.
 - **I tre titolari sono immaginari.** Il giudizio è un ragionamento, non una prova sul campo.
-- **La durata è stimata.** Con una voce finta il video dura circa 33 secondi; il giudice ne voleva 31. Se la voce vera supera i 32, «Entrare è gratis» resta solo scritto.
+- **La durata è stimata, e può sforare.** Il nostro standard vuole al massimo 30 secondi. Alla velocità della voce di oggi il video ne durerebbe circa 32,6. Se la voce nuova è più svelta ci sta.
+- **Se sfora c'è un piano B, gratis e già provato:** «Entrare è gratis» non si dice e resta scritto, sotto il «0 €». Si arriva a circa 31,3 secondi. Se resta sopra i 30, ti porto due strade prima di pubblicare.
+- **Il volume non è controllato.** Con la voce finta il picco esce troppo alto (+1,1 invece di −1). Col video di oggi, voce vera, il controllo passava: va rimisurato.
 
 ---
 
@@ -105,6 +107,7 @@ Il direttore della voce ha misurato la registrazione di oggi:
 - Testo per la voce con la regia: `prove-voce/testo-frasi3.txt` (522 caratteri). Copione per la divisione in frasi: `prove-voce/copione-frasi3.json` (14 frasi, pause frase per frase, punti «queste», «si spengono», «la alzi», «ti ordinano», «anche», «il dieci», «vedi chi»).
 - Prova delle voci: `bash prove-voce/prova-voce.sh <cartella> [v4]`. Si ferma da sola se il credito è sotto 0,30 $; produce P1-A-creativa (stability 0), P2-A-naturale (0,5), P3-B-naturale (0,5), più le versioni «-rifinita».
 - Dopo la scelta: voce intera da `testo-frasi3.txt`, poi `python3 -I prove-voce/parlato.py <voce.mp3> creativi/studio-social/voci/mc-2026-12-07-campagna-frasi3 prove-voce/copione-frasi3.json`, poi `node monta.mjs vero --parlato --clip clip-vere-2026-12-05 --out <file>`.
+- Durata: pause frase per frase accorciate a 3,55 s in tutto. Piano B: mettere «Entrare è gratis.» in `via` del copione e rilanciare `parlato.py`; `monta.mjs` se ne accorge da solo (SOLO_SCRITTO), toglie l'inquadratura nonvendi e il «0 €» prende «Se non vendi, non paghi.». Provati entrambi con voce finta (32,6 s con 16 inquadrature, 31,3 s con 15).
 - Montaggio: 16 inquadrature (`monta.mjs` AGGANCI e SOTTO; `montaggio.html` SHV e VERSIONI.parlato). Il 10% compare su «il dieci»; la scritta dei clienti cambia su «E restano»; «Ti risponde Nicola» su «Ti risponde»; la vetrina del gancio si spegne nella pausa di «Il sei gennaio...».
 - Fatti usati: `pricing.commissione` (10% su tutti gli ordini MyCity), `pricing.mycity_gratuita`, `consegna.promessa` (Nicola in bici), `prodotto.paletti` (pagina e clienti).
 - Il copione delle 12 frasi delle 17:15 resta in `FRASI-NUOVE.md` e nel montaggio del commit 658bbeced.
