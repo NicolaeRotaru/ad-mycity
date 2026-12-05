@@ -1,5 +1,5 @@
 {
-  "regista": "session_015BmpnXYdDSnzDtcPU87w53",
+  "regista": "session_015BmpnZ3NchHzbZ8Sjpyq6S",
   "ad": "session_015BmpnWREw2a8k2ZGDnLCY7",
   "sha_regista": "73e78ea50c81ba10df27f3d09bba68b228c3104e",
   "istruzioni": {
@@ -238,5 +238,6 @@
   "regista_terza": "session_015BmpnYiwMtTLaxsYiDeord",
   "sha_regista_onda_2": "da82da54c0da97ce0b57bb10855f5f3916109d00",
   "base_onda_2": "ffc6eae5eeae95232e30f5e23c1cb98a84bb696a",
-  "tetto_onda_2_usd": 450
+  "tetto_onda_2_usd": 450,
+  "regista_quarta": "session_015BmpnXYdDSnzDtcPU87w53"
 }
