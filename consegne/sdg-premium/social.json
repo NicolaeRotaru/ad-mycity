@@ -1,5 +1,5 @@
 {
-  "titolo": "Piano editoriale Premium di SDG — dicembre 2026",
+  "titolo": "Piano editoriale di SDG — dicembre 2026",
   "fascia": "premium",
   "mese": "2026-12",
   "aggiornato_il": "2026-11-27T16:30:00+01:00",
@@ -67,7 +67,7 @@
     {
       "nome": "Abbonamenti e auguri",
       "percentuale": 15,
-      "descrizione": "I tre abbonamenti (con parsimonia), il primo mese a metà, l'invito all'evento, gli auguri."
+      "descrizione": "Il livello gratis e l'abbonamento (con parsimonia), il primo mese gratis, l'invito all'evento, gli auguri."
     }
   ],
   "quantita": [
@@ -393,8 +393,8 @@
       "canale": "Scheda Google",
       "formato": "Post Google",
       "pilastro": "Presenza su Google",
-      "titolo": "Offerta: primo mese a metà",
-      "testo": "Il primo mese di abbonamento costa la metà. Base 100 €, Business 200 €, Premium 300 € al mese, disdetta con 30 giorni di preavviso. Il primo mese: 50, 100 o 150 €.",
+      "titolo": "Offerta: gratis per sempre, o tutto illimitato",
+      "testo": "Gratis per sempre, con un limite al mese. Oppure l'abbonamento: 100 € al mese, tutto illimitato, il primo mese è gratis. Disdetta con 30 giorni di preavviso.",
       "strato": "business",
       "stato": "da_approvare"
     },
@@ -503,8 +503,8 @@
       "canale": "Instagram + Facebook",
       "formato": "Post foto",
       "pilastro": "Abbonamenti e auguri",
-      "titolo": "Post foto: tre abbonamenti, nessun vincolo",
-      "testo": "Base 100 €, Business 200 €, Premium 300 € al mese. Nessun vincolo, disdetta con 30 giorni di preavviso. Il primo mese costa la metà: 50, 100 o 150 €.\nTi diciamo quale ti serve davvero. Scrivici su WhatsApp.\n#piacenza #negozipiacenza",
+      "titolo": "Post foto: gratis, o tutto illimitato a 100 €",
+      "testo": "Gratis per sempre, con un limite al mese. Oppure tutto illimitato: 100 € al mese, primo mese gratis. Nessun vincolo, disdetta con 30 giorni di preavviso.\nTi diciamo quale ti serve davvero. Scrivici su WhatsApp.\n#piacenza #negozipiacenza",
       "strato": "business",
       "stato": "da_approvare"
     },
@@ -580,8 +580,8 @@
       "canale": "Instagram + Facebook",
       "formato": "Storia",
       "pilastro": "Abbonamenti e auguri",
-      "titolo": "I tre abbonamenti",
-      "testo": "Base, Business, Premium. Nessun vincolo, disdetta con 30 giorni. Il primo mese costa la metà.",
+      "titolo": "Gratis per sempre, o tutto illimitato",
+      "testo": "Gratis per sempre, con un limite al mese. Oppure tutto illimitato a 100 € al mese. Il primo mese è gratis. Nessun vincolo, disdetta con 30 giorni.",
       "strato": "premium",
       "stato": "da_approvare"
     },
@@ -669,7 +669,7 @@
       "formato": "Reel",
       "pilastro": "Diagnosi in un minuto",
       "titolo": "Reel (girato): il tuo 2027 comincia con una diagnosi",
-      "testo": "Gennaio è il mese giusto per mettere in ordine l'attività. Scrivi il nome della tua attività e in un minuto vedi cosa ti manca. Gratis, link in bio.\nIl primo mese di abbonamento costa la metà.\n#piacenza #negozipiacenza",
+      "testo": "Gennaio è il mese giusto per mettere in ordine l'attività. Scrivi il nome della tua attività e in un minuto vedi cosa ti manca. Gratis, link in bio.\nIl primo mese di abbonamento è gratis.\n#piacenza #negozipiacenza",
       "strato": "premium",
       "stato": "da_approvare"
     },
@@ -680,7 +680,7 @@
       "formato": "WhatsApp",
       "pilastro": "Abbonamenti e auguri",
       "titolo": "Messaggio WhatsApp: dopo le feste, la diagnosi",
-      "testo": "Buongiorno, SDG Agenzia. Dopo le feste: vuoi la diagnosi gratuita della tua attività? In un minuto vedi cosa manca su Google, recensioni e sito. Rispondi SÌ e ti scriviamo il link. Il primo mese di abbonamento costa la metà. Per non ricevere più messaggi rispondi STOP. (solo a chi ha detto sì alla lista)",
+      "testo": "Buongiorno, SDG Agenzia. Dopo le feste: vuoi la diagnosi gratuita della tua attività? In un minuto vedi cosa manca su Google, recensioni e sito. Rispondi SÌ e ti scriviamo il link. Il primo mese di abbonamento è gratis. Per non ricevere più messaggi rispondi STOP. (solo a chi ha detto sì alla lista)",
       "strato": "premium",
       "stato": "da_approvare"
     },
@@ -712,8 +712,8 @@
       "canale": "Scheda Google",
       "formato": "Post Google",
       "pilastro": "Presenza su Google",
-      "titolo": "Primo mese a metà prezzo",
-      "testo": "Il primo mese costa la metà. Nessun vincolo, disdetta con 30 giorni di preavviso. Scrivici su WhatsApp.",
+      "titolo": "Primo mese gratis",
+      "testo": "Il primo mese di abbonamento è gratis: tutto illimitato, 100 € al mese dal secondo. Nessun vincolo, disdetta con 30 giorni di preavviso. Scrivici su WhatsApp.",
       "strato": "premium",
       "stato": "da_approvare"
     },
@@ -732,7 +732,7 @@
   "extra_premium": [
     {
       "voce": "Pubblicità su Meta",
-      "cosa": "2 campagne gestite: una per la diagnosi gratuita (dal 1 al 13 dicembre) e una per l'evento o il primo mese a metà (dal 14 al 28). Pubblico: titolari di attività a Piacenza. Parte solo col via di Nicola.",
+      "cosa": "2 campagne gestite: una per la diagnosi gratuita (dal 1 al 13 dicembre) e una per l'evento o il primo mese gratis (dal 14 al 28). Pubblico: titolari di attività a Piacenza. Parte solo col via di Nicola.",
       "costo_fuori_canone": "Budget da decidere (🔴 serve il via di Nicola); proposta di partenza: circa 150 € in totale"
     },
     {
@@ -762,7 +762,7 @@
     },
     {
       "voce": "Foto nuove sulla scheda Google",
-      "cosa": "15 foto caricate nel mese, accanto ai post. Non sono righe del calendario. Servono foto vere (scattiDG o Nicola).",
+      "cosa": "15 foto caricate nel mese, accanto ai post. Non sono righe del calendario. Servono foto vere (SDG o Nicola).",
       "costo_fuori_canone": null
     }
   ],
@@ -800,7 +800,7 @@
     "Nessun risultato non provato, nessun «i migliori di Piacenza».",
     "WhatsApp solo a chi ha detto sì alla lista; ogni messaggio ha il modo di dire STOP.",
     "Nelle didascalie: «link in bio» o «scrivici su WhatsApp» finché l'indirizzo della diagnosi non è confermato.",
-    "Foto e video veri: servono scattiDG o Nicola; niente foto d'archivio al posto delle persone.",
+    "Foto e video veri: servono SDG o Nicola; niente foto d'archivio al posto delle persone.",
     "La pubblicità parte solo col via di Nicola. Non si cancella niente: si archivia.",
     "I pezzi che citano l'evento del 14/12 si usano solo se l'evento è confermato; altrimenti si sostituiscono."
   ]

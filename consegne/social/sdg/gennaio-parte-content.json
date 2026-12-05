@@ -4574,36 +4574,36 @@
     ],
     "pilastro": "Abbonamenti e auguri",
     "obiettivo": "messaggi",
-    "titolo": "Da febbraio ci pensiamo noi: i tre abbonamenti, primo mese a metà",
+    "titolo": "Da febbraio ci pensiamo noi: gratis per sempre, o tutto illimitato a 100 €",
     "gancio": "Da febbraio ci pensiamo noi",
     "slide": [
       {
         "titolo": "Da febbraio ci pensiamo noi",
-        "testo": "Tre formule, nessun vincolo, il primo mese costa la metà.",
+        "testo": "Gratis per sempre, oppure tutto illimitato. Il primo mese è gratis.",
         "foto": "sdg-2027-01-30-feed-f1"
       },
       {
-        "titolo": "Base · 100 € al mese",
-        "testo": "Foto e video, social, scheda Google e sito, nella misura più leggera. Per partire.",
+        "titolo": "Gratis · per sempre",
+        "testo": "Con un limite al mese: una storia al giorno, 15 contenuti, 30 foto e 10 video. Per partire.",
         "foto": null
       },
       {
-        "titolo": "Business · 200 € al mese",
-        "testo": "Le stesse cose, in misura maggiore. Per chi vuole farsi vedere di più.",
+        "titolo": "Dentro anche sito e analisi",
+        "testo": "Il sito fatto bene, l'analisi di mercato e di business, tutti gli altri servizi.",
         "foto": "sdg-2027-01-30-feed-f2"
       },
       {
-        "titolo": "Premium · 300 € al mese",
-        "testo": "Le stesse cose, nella misura più ampia. Per chi vuole il massimo.",
+        "titolo": "Abbonamento · 100 € al mese",
+        "testo": "Tutto illimitato e sempre a disposizione. Per chi vuole il massimo.",
         "foto": null
       },
       {
-        "titolo": "Il primo mese: 50 · 100 · 150 €",
-        "testo": "Poi il prezzo pieno. Nessun vincolo, disdetta con 30 giorni. Per ora si paga in contanti, di persona.",
+        "titolo": "Il primo mese è gratis",
+        "testo": "Poi 100 € al mese. Nessun vincolo, disdetta con 30 giorni. Per ora si paga in contanti, di persona.",
         "foto": "sdg-2027-01-30-feed-f3"
       },
       {
-        "titolo": "Non sai quale ti serve?",
+        "titolo": "Non sai da dove partire?",
         "testo": "Scrivici DIAGNOSI in messaggio privato: ti consigliamo noi dopo aver guardato la tua attività.",
         "foto": null
       }
@@ -4625,8 +4625,8 @@
         "prompt": "a shop owner seen from behind raising the shutter early in the morning, winter light, 4:5 vertical composition, photorealistic editorial photograph, 35mm lens, soft natural light, shallow depth of field, no text, no logos, no readable signs, no recognizable real landmark, no identifiable faces"
       }
     ],
-    "didascalia": "Il piano di gennaio finisce, ma l'online di un'attività si cura tutto l'anno. Da febbraio ci pensiamo noi, se vuoi.\n\nTre abbonamenti: Base 100 €, Business 200 €, Premium 300 € al mese. Il primo mese costa la metà (50, 100 o 150 €). Nessun vincolo, disdetta con 30 giorni. Per ora si paga in contanti, di persona.\n\nNon sai quale ti serve? Scrivici DIAGNOSI in messaggio privato, a Piacenza partiamo da lì.",
-    "testo_tiktok": "Base 100, Business 200, Premium 300 € al mese. Primo mese a metà, nessun vincolo. Piacenza, scrivi DIAGNOSI in DM.",
+    "didascalia": "Il piano di gennaio finisce, ma l'online di un'attività si cura tutto l'anno. Da febbraio ci pensiamo noi, se vuoi.\n\nGratis, per sempre, con un limite al mese: una storia al giorno, 15 contenuti, 30 foto e 10 video. Oppure l'abbonamento: 100 € al mese, tutto illimitato. Il primo mese è gratis. Nessun vincolo, disdetta con 30 giorni. Per ora si paga in contanti, di persona.\n\nNon sai da dove partire? Scrivici DIAGNOSI in messaggio privato, a Piacenza partiamo da lì.",
+    "testo_tiktok": "Gratis per sempre, o tutto illimitato a 100 € al mese. Primo mese gratis, nessun vincolo. Piacenza, scrivi DIAGNOSI in DM.",
     "hashtag": [
       "#piacenza",
       "#attivitàpiacenza",
@@ -4639,7 +4639,7 @@
     "etichetta_ai": true,
     "numeri": false,
     "da_confermare": [
-      "contenuto di ogni abbonamento da confermare con Nicola"
+      "prezzo e limiti riletti sul registro dei fatti (pricing.abbonamento) prima dell'uscita"
     ],
     "stato": "da_approvare"
   },
@@ -4688,15 +4688,15 @@
     "pilastro": "Errori che ti costano clienti",
     "obiettivo": "commenti",
     "titolo": "Storia 2 · Da febbraio ci pensiamo noi",
-    "gancio": "Quiz: quanto costa il primo mese del Business?",
+    "gancio": "Quiz: quante foto al mese fa SDG nel gratis?",
     "storia": {
-      "testo": "Quiz: quanto costa il primo mese del Business?",
+      "testo": "Quiz: quante foto al mese fa SDG nel gratis?",
       "adesivo": "quiz",
-      "adesivo_testo": "Primo mese Business",
+      "adesivo_testo": "Foto gratis al mese",
       "opzioni": [
-        "50 €",
-        "100 €",
-        "150 €"
+        "15",
+        "30",
+        "100"
       ],
       "foto": null
     },
@@ -4724,9 +4724,9 @@
     "pilastro": "Diagnosi in un minuto",
     "obiettivo": "messaggi",
     "titolo": "Storia 3 · Da febbraio ci pensiamo noi",
-    "gancio": "Da febbraio ci pensiamo noi. Primo mese a",
+    "gancio": "Da febbraio ci pensiamo noi. Primo mese",
     "storia": {
-      "testo": "Da febbraio ci pensiamo noi. Primo mese a metà, nessun vincolo. Scrivi DIAGNOSI.",
+      "testo": "Da febbraio ci pensiamo noi. Primo mese gratis, nessun vincolo. Scrivi DIAGNOSI.",
       "adesivo": "nessuno",
       "adesivo_testo": null,
       "opzioni": null,

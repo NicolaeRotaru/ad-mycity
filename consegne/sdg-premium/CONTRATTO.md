@@ -1,10 +1,10 @@
 ---
 tipo: contratto-dati
 data: 2026-11-27 16:10
-fonte: richiesta di Nicola del 27/11/2026 verso le 16:00. SDG usa la sua tecnologia sui propri social, col Premium. Nella sua pagina venditore, dentro Servizi, ci sono il sito, il piano editoriale e l'analisi.
+fonte: richiesta di Nicola del 27/11/2026 verso le 16:00. SDG usa la sua tecnologia sui propri social, con l'abbonamento illimitato. Nella sua pagina venditore, dentro Servizi, ci sono il sito, il piano editoriale e l'analisi.
 ---
 
-# SDG cliente Premium di se stessa — il formato dei tre lavori consegnati
+# SDG cliente di se stessa (abbonamento illimitato) — il formato dei tre lavori consegnati
 
 ## In parole semplici
 Questo foglio dice com'è fatto ogni file dei tre lavori di SDG. Serve perché tre senior diversi li scrivono, e la pagina di MyCity li legge tutti allo stesso modo.
@@ -20,7 +20,7 @@ Niente: è un foglio per chi scrive i file e per chi scrive il codice.
 Se domani serve un campo nuovo, va aggiunto qui e nello schema del sito, insieme.
 
 SDG Agenzia è un negozio di sistema su MyCity (id `11111111-1111-1111-1111-5d9000000001`).
-Diventa il primo cliente **Premium** di se stessa. Tre lavori, tre file JSON, una forma sola:
+Diventa il primo cliente di se stessa, con l'**abbonamento illimitato** (100 € al mese, primo mese gratis, dal 5/12/2026; le vecchie fasce Base/Business/Premium non si vendono più). Tre lavori, tre file JSON, una forma sola. Nota: i nomi dei campi (`fascia`, `strato`, `abbonamento_adatto`, `extra_premium`, `cosa_ha_di_premium`) restano quelli di prima perché li legge il sito; il listino non c'entra più (oggi: gratis o abbonamento 100 €), si cambieranno insieme al codice del sito:
 
 | Lavoro | File JSON (lo scrive chi lo produce) | Versione da leggere per Nicola |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ Il sito MyCity li mostra nelle pagine `/seller/servizi/<servizio>` quando chi en
   ],
   "swot": { "forze": ["…"], "debolezze": ["…"], "opportunita": ["…"], "minacce": ["…"] },
   "clienti_tipo": [ { "nome": "Bar e pasticcerie del centro", "bisogno": "…", "abbonamento_adatto": "base|business|premium", "perche": "…" } ],
-  "prezzi": [ { "voce": "Base 100 € · Business 200 € · Premium 300 € al mese", "confronto": "…" } ],
+  "prezzi": [ { "voce": "Gratis per sempre (con limite al mese) · Abbonamento 100 € al mese, primo mese gratis", "confronto": "…" } ],
   "presenza_online_sdg": [ { "canale": "Instagram", "stato": "c'è | non c'è | da verificare", "indirizzo": "https://… o null", "nota": "…" } ],
   "raccomandazioni": [ { "priorita": 1, "cosa": "…", "perche": "…", "quando": "entro il 15/12", "costo": "0 € | ≈ 150 € | …" } ],
   "fonti": ["https://…"]
@@ -65,7 +65,7 @@ Il sito MyCity li mostra nelle pagine `/seller/servizi/<servizio>` quando chi en
 
 ```json
 {
-  "titolo": "Piano editoriale Premium di SDG — dicembre 2026",
+  "titolo": "Piano editoriale di SDG — dicembre 2026",
   "fascia": "premium",
   "mese": "2026-12",
   "aggiornato_il": "2026-11-27T16:00:00+01:00",
@@ -88,7 +88,7 @@ Il sito MyCity li mostra nelle pagine `/seller/servizi/<servizio>` quando chi en
 
 ```json
 {
-  "titolo": "Il sito di SDG Agenzia — versione Premium",
+  "titolo": "Il sito di SDG Agenzia",
   "aggiornato_il": "2026-11-27T16:00:00+01:00",
   "stato": "da_pubblicare | online",
   "indirizzo": "https://… o null finché non è online",

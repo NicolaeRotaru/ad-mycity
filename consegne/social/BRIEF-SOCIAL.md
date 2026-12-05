@@ -38,7 +38,7 @@ Gli altri numeri NON si inventano.
 **MyCity** — sito `https://www.mycity-marketplace.com`
 - Cosa fa: digitalizza le attività locali di Piacenza e promuove i loro prodotti e servizi attraverso il marketplace.
 - Per i negozi è **gratis** entrare e stare su MyCity. Si paga il 10% solo su quello che si vende tramite la piattaforma.
-  I servizi (sito, social, Google, foto e video) sono a parte, negli abbonamenti realizzati da SDG.
+  I servizi (sito, social, Google, foto e video, analisi) sono servizi di MyCity realizzati da SDG, a due livelli: gratis per sempre con un limite al mese, oppure l'abbonamento.
 - Consegna: nei testi si scrive sempre **«da 3 €»**, mai «3 €» da solo. La regola vive nel fatto `consegna.promessa` di
   `MyCity-Vault/90-Memoria-AI/registro-fatti.json` e si rilegge da lì. La base è 3 € per tutto il carrello.
   Si aggiunge 1 € per ogni negozio in più. Si aggiunge 1 € per ogni negozio dove la spesa sta sotto i 10 €.
@@ -54,7 +54,8 @@ Gli altri numeri NON si inventano.
 
 **SDG Agenzia**: il sito non è ancora online, quindi l'invito finale è un messaggio in DM, non un link.
 - Si occupa di tutto l'online delle attività locali di Piacenza: foto e video, sito, social, scheda Google, analisi.
-- Tre abbonamenti al mese: Base 100 €, Business 200 €, Premium 300 €. **Primo mese a metà prezzo** (50 / 100 / 150 €).
+- Due livelli (dal 5/12/2026, fatti `pricing.abbonamento` e `sdg.abbonamenti`). **Gratis, per sempre, con un limite al mese**: una storia al giorno, 15 contenuti al mese, 30 foto e 10 video al mese che SDG viene a fare sul posto, il sito web fatto bene, l'analisi di mercato e di business, tutti gli altri servizi.
+  **Abbonamento unico: 100 € al mese, tutto illimitato e sempre a disposizione. Il primo mese è gratis.** Le vecchie tre fasce coi loro prezzi e lo sconto del primo mese non esistono più: non si citano mai.
   Nessun vincolo, disdetta con 30 giorni. Per ora si paga in contanti, di persona.
 - La porta d'ingresso è la **diagnosi gratuita**: mostra a un titolare cosa gli manca online.
 - Al titolare si dice «**la tua attività**», mai «il tuo negozio». Non si parla di tecnologia né di «AI»: si parla di clienti, incassi e tempo.

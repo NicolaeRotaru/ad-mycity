@@ -22,7 +22,8 @@ const SCHERMO_VIETATO = /\[DA VALIDARE\]|\{\{|\}\}|TODO|XXX/;
 const CARTA = /carta di credito|con la carta|paghi con carta|pagamento con carta|bancomat/i;
 const AI_SDG = /\bAI\b|\bA\.I\.|intelligenza artificiale|\bIA\b/;
 const NOMI_SDG = /tropico|ora del gusto|pane quotidiano|ragazzetta|dolce dispensa|frolla couture/i;
-const PREZZI_OK = new Set(['1', '3', '4', '5', '6', '10', '50', '100', '150', '200', '300']) // servizi: consegna 3 € +1 € a negozio, soglia 10 €, abbonamenti;
+// 05/12/2026: listino nuovo (pricing.abbonamento): versione gratis e un abbonamento solo da 100 €. I canoni vecchi (50, 150, 200, 300) non passano più.
+const PREZZI_OK = new Set(['1', '3', '4', '5', '6', '10', '100']) // servizi: consegna 3 € +1 € a negozio, soglia 10 €, abbonamento;
 const ORE_STORIE = { 1: '08:00', 2: '13:00', 3: '20:30' };
 
 const ids = new Set();
