@@ -1,0 +1,202 @@
+#!/usr/bin/env node
+// L-2026-1205-08 — con Nicola sempre in italiano. Freno firmato da Nicola il 5/12/2026 sera («Fai partire i 6 freni»).
+//
+// IL CASO VERO. Nella notte fra il 4 e il 5/12, durante il lancio delle clip video, i messaggi a Nicola
+// sono usciti in inglese. Il 5/12 alle 07:39 gli è arrivato «Il punto adesso» scritto tutto in inglese
+// (è il primo testo qui sotto, copiato dalla trascrizione). Alle 07:40 ha risposto «Parla in italiano».
+// La causa: venivo da rapporti di agenti scritti in inglese, e la lingua si trascina.
+//
+// Il freno è la regola `inglese` di `si-capisce.mjs`. Questa prova diventa rossa se la regola sparisce,
+// se smette di contare le paroline inglesi, o se comincia ad accusare l'italiano con dentro le parole
+// tecniche che Nicola sta imparando: un freno che accusa a torto viene spento entro il giorno.
+
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  misura,
+  frasiInInglese,
+  parolineDellaFrase,
+  COPERTURA,
+  PAROLINE_INGLESI,
+  PAROLINE_INGLESI_ROSSO,
+  INGLESI_PER_ITALIANA,
+} from "../si-capisce.mjs";
+
+const QUI = dirname(fileURLToPath(import.meta.url));
+const REPO = join(QUI, "..", "..");
+
+const casi = [];
+const prova = (nome, fn) => {
+  try {
+    fn();
+    casi.push({ nome, ok: true });
+  } catch (e) {
+    casi.push({ nome, ok: false, err: e.message });
+  }
+};
+const inglese = (t) => misura(t).problemi.filter((p) => p.tipo === "inglese");
+
+// ── I testi veri della sessione delle clip, copiati dalla trascrizione ───────────────────────────
+
+/** 5/12 07:39 — il messaggio a cui Nicola ha risposto «Parla in italiano». */
+const PUNTO_IN_INGLESE = `**Il punto adesso**
+
+**Fatto.** I made half of it. The video for the shops with the most human voice has been finished since yesterday at 20:09, and I've just sent it to you again. It's made from still images that move, the way it was before.
+
+**In corso.** Nothing. The version with the real clips (the video pieces generated on the rented card) doesn't exist yet. Last night the third attempt stopped after three minutes. The rented card was missing the compiler, the program that turns the code into instructions for the machine. I've prepared the fix, and an independent checker confirmed it holds.
+
+**Tocca a te.** Tell me whether I should make the fourth attempt with the real clips. As I promised, I won't start again without your yes. If it stops right away, it costs about 5 cents. If it makes all the clips, it costs at most 2.55 $. So far I've spent 0.37 $ of your 3 $.
+
+**Quando vuoi.** If the video you just received is enough, you can use it now and we'll do the real clips later.
+
+**Cosa non ho verificato**
+
+The fix hasn't been tried on a real card yet. I don't know how long the real-clip video takes until the card runs to the end.`;
+
+/** 4/12 23:47 — il primo messaggio della notte uscito in inglese. */
+const PRIMO_DELLA_NOTTE = "The CI red is closed and pushed. Now I'm reading the collaudo's exact recipe for the 0.20 $ test.";
+
+/** 5/12 15:27 — sette ore dopo la richiesta: una riga inglese in cima, il resto in italiano. */
+const MISTO = `Nicola, I've sent you the corrected video: 28.6 seconds. Only the delivery scene is left to redo, and for that I need your yes.
+
+**Il punto adesso**
+
+**Fatto.** I due giudici avevano bocciato il primo video. Ho corretto tutto quello che si sistemava col montaggio, senza spendere.`;
+
+/** 4/12 12:35 — un messaggio italiano vero della stessa sessione, con commit, ramo, test e PR dentro. */
+const ITALIANO_TECNICO = `Il lavoro è salvato in un commit sul ramo, ma non ancora spinto su GitHub. Mancano tre risposte che stanno arrivando da sole: tutti i test della macchina, il collaudo indipendente del programma che misura i reel e la ricerca sui generatori video migliori, come Higgsfield. Quando arrivano le metto dentro, apro la PR e ti scrivo il riepilogo.`;
+
+// ── Il rosso: l'inglese vero ──────────────────────────────────────────────────────────────────────
+
+prova("il «Il punto adesso» delle 07:39, quello del «Parla in italiano», è rosso", () => {
+  const r = inglese(PUNTO_IN_INGLESE);
+  assert.ok(r.length >= 5, `attese almeno 5 frasi inglesi, trovate ${r.length}`);
+});
+
+prova("il primo messaggio inglese della notte è rosso, anche se è di due righe", () => {
+  assert.ok(inglese(PRIMO_DELLA_NOTTE).length >= 1, "una riga in inglese è già un messaggio in inglese");
+});
+
+prova("una sola riga inglese in cima a un messaggio italiano è rossa, ed è indicata quella", () => {
+  const r = inglese(MISTO);
+  assert.ok(r.length >= 1, "la prima riga è inglese");
+  assert.ok(r.every((p) => p.riga === 1), `le accuse devono stare sulla riga 1, non sull'italiano: ${JSON.stringify(r.map((p) => p.riga))}`);
+  assert.ok(r.some((p) => /I've sent you/.test(p.frase)), "il verdetto deve dire quale frase riscrivere");
+});
+
+prova("«I» a metà frase è inglese; «I» a inizio frase è l'articolo italiano", () => {
+  assert.equal(parolineDellaFrase("Ieri sera tardi I went home").inglesi, 1, "la «I» a metà frase è «io»");
+  assert.equal(parolineDellaFrase("I negozi aprono alle nove e chiudono tardi").inglesi, 0, "«I negozi» è italiano");
+});
+
+// ── Il verde: l'italiano con le parole tecniche, e quello che non è prosa ────────────────────────
+
+prova("un messaggio italiano vero con commit, ramo, test, reel e PR passa: Nicola quelle parole le sta imparando", () => {
+  assert.deepEqual(inglese(ITALIANO_TECNICO), []);
+});
+
+prova("le parole del glossario dentro una frase italiana non sono inglese", () => {
+  const t = "Il deploy è partito dopo il merge del branch, il webhook ha risposto e il rollback non è servito: la pipeline è verde.";
+  assert.deepEqual(inglese(t), []);
+});
+
+prova("un'espressione inglese dentro una frase italiana passa: «un nice to have di igiene»", () => {
+  // Trovata nel corpus vero (Storico di AZIONI-IN-ATTESA): due paroline inglesi, quattro italiane.
+  const t = "Il PAT read only dedicato resta un nice to have di igiene (least privilege), non un'urgenza.";
+  assert.deepEqual(inglese(t), []);
+});
+
+// Ogni esclusione si prova DA SOLA, con frasi quasi senza paroline italiane: altrimenti la protezione la
+// fa il rapporto con l'italiano, e togliere l'esclusione resterebbe verde (scorciatoie-note.md, n. 39).
+
+prova("i nomi propri con la maiuscola a metà frase non sono frasi inglesi", () => {
+  // Dalla Biblioteca del vault: il titolo di un libro, citato senza virgolette.
+  const t = "Letto in biblioteca: Your Boss Is an Algorithm, Aloisi e De Stefano, Hart 2022.";
+  assert.deepEqual(inglese(t), []);
+});
+
+prova("i domini non sono inglese: il «.it» di piacenzasera.it non è «it»", () => {
+  assert.deepEqual(inglese("Fonti: comune.piacenza.it, piacenzasera.it, ilpiacenza.it, liberta.it."), []);
+});
+
+prova("i nomi di colonna non sono inglese: created_at non è «created at»", () => {
+  assert.deepEqual(inglese("Colonne vuote: created_at, delivered_at, is_approved, paid_at."), []);
+});
+
+prova("le parole dell'SQL in maiuscolo non sono inglese", () => {
+  assert.deepEqual(inglese("Filtro: WHERE max_uses IS NULL OR uses_count IS NOT NULL AND role = 1."), []);
+});
+
+prova("il codice fra apici non è inglese", () => {
+  assert.deepEqual(inglese("Comando: `if this is the one then it will run`."), []);
+});
+
+prova("il codice, gli indirizzi, le citazioni e i dettagli tecnici restano fuori", () => {
+  const t = [
+    "Ho letto la guida e la regola regge.",
+    "",
+    "```",
+    "The deploy is ready and the tests are green, we can merge it now.",
+    "```",
+    "",
+    "Il comando è `if this is the one then it will run` e lo lancio io.",
+    "La pagina https://example.com/the-way-it-is-and-will-be dice il resto.",
+    "La guida scrive «The more high level you get the fewer tests you should have», e ha ragione.",
+    "",
+    "## Dettagli tecnici",
+    "The fix is in the branch and it will be merged after the review is done.",
+  ].join("\n");
+  assert.deepEqual(inglese(t), []);
+});
+
+// ── La regola si vede e dichiara cosa non vede ───────────────────────────────────────────────────
+
+prova("la regola dichiara cosa guarda e cosa NON può vedere", () => {
+  assert.ok(COPERTURA.inglese?.unita && COPERTURA.inglese?.cieco, "manca la dichiarazione di copertura");
+});
+
+prova("le soglie sono quelle tarate il 5/12: abbassarle accusa l'italiano, alzarle lascia passare l'inglese", () => {
+  // Tarate sulla chat vera (402 messaggi) e sui 1.390 testi del vault. Cambiarle è legittimo, ma
+  // deve essere un gesto visibile: questa prova diventa rossa e chi la aggiorna lo scrive nel commit.
+  assert.equal(PAROLINE_INGLESI_ROSSO, 3);
+  assert.equal(INGLESI_PER_ITALIANA, 2);
+  for (const p of ["the", "and", "is", "of", "to", "with", "that", "you", "i'm", "i've"]) {
+    assert.ok(PAROLINE_INGLESI.has(p), `«${p}» tolta dalle paroline: l'elenco si svuota in silenzio`);
+  }
+});
+
+prova("il caso peggiore resta veloce: 100 KB senza spazi non bloccano il controllo", () => {
+  // La prima stesura cercava i domini con un'espressione sul testo intero: 100 KB di «a.a.a.» costavano
+  // 20,5 secondi (misurato il 5/12). Dopo la cura stanno sotto i 120 millesimi. Il limite è largo
+  // apposta, perché la CI può essere più lenta: serve a vedere il ritorno dell'errore, non a cronometrare.
+  const inizio = Date.now();
+  for (const t of ["a.".repeat(50000) + "!", "x_".repeat(50000), "a@".repeat(50000), "[".repeat(100000)]) frasiInInglese(t);
+  const ms = Date.now() - inizio;
+  assert.ok(ms < 3000, `quattro testi da 100 KB in ${ms} ms: un'espressione torna indietro un carattere alla volta`);
+});
+
+prova("il comando stampa la regola ed esce 1 sul messaggio delle 07:39", () => {
+  const dir = mkdtempSync(join(tmpdir(), "in-italiano-"));
+  try {
+    const f = join(dir, "messaggio.md");
+    writeFileSync(f, PUNTO_IN_INGLESE);
+    const r = spawnSync(process.execPath, [join(REPO, "cervello/si-capisce.mjs"), f], {
+      encoding: "utf8",
+      env: { ...process.env, RADICE_REPO: REPO },
+    });
+    assert.equal(r.status, 1, `atteso 1 (va riscritto), uscito ${r.status}\n${r.stdout}`);
+    assert.match(r.stdout, /frasi in inglese/, "il rosso deve dire che è inglese, non un motivo qualsiasi");
+    assert.match(r.stdout, /I made half of it|The video for the shops/, "deve indicare la frase");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+const rotte = casi.filter((c) => !c.ok);
+for (const c of casi) console.log(`${c.ok ? "✅" : "❌"} ${c.nome}${c.ok ? "" : `\n     ${c.err}`}`);
+console.log(`\n${casi.length - rotte.length}/${casi.length} prove passate`);
+process.exit(rotte.length ? 1 : 0);

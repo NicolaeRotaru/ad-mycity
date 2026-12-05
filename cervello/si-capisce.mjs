@@ -295,6 +295,261 @@ export function ariaFritta(testo) {
 
 
 /**
+ * L'INGLESE NEL TESTO PER NICOLA — lezione L-2026-1205-08, freno firmato da Nicola il 5/12/2026 sera
+ * («Fai partire i 6 freni»).
+ *
+ * IL CASO VERO. Nella notte fra il 4 e il 5/12 il lancio delle clip video è andato avanti per ore, e i
+ * messaggi a Nicola sono usciti in inglese: «The CI red is closed and pushed», «I found a card at 0.277 $/h
+ * with free traffic». Il 5/12 alle 07:40 ha dovuto scrivere «Parla in italiano», e non è bastato: dopo
+ * la sua richiesta sono usciti altri 35 messaggi in inglese, l'ultimo alle 15:40. Misurato su quella
+ * trascrizione: 98 messaggi su 402 con almeno una frase inglese. La causa era sempre la stessa: venivo da
+ * rapporti di agenti scritti in inglese, e la lingua si trascina.
+ *
+ * COME LA TROVA, senza un elenco di frasi. Le parole tecniche inglesi dentro una frase italiana («il
+ * deploy», «il commit», «il reel») vanno bene: Nicola le sta imparando. Una frase inglese la tradiscono le
+ * PAROLINE DI SERVIZIO (the, and, is, of, to, with), che nessun termine tecnico si porta dietro. Si contano
+ * quelle e si confrontano con le paroline italiane della stessa frase: «un nice to have di igiene» ne ha
+ * due inglesi e quattro italiane, ed è una frase italiana.
+ *
+ * COSA RESTA FUORI, ognuno col falso allarme che l'ha insegnato sul corpus vero:
+ *   · il codice, i blocchi e quello fra apici;
+ *   · indirizzi, domini e nomi di file: il «.it» di piacenzasera.it veniva letto «it»;
+ *   · i nomi di colonna: `created_at` diventava «created at»;
+ *   · le citazioni fra virgolette, perché citare non è usare;
+ *   · la maiuscola a metà frase, che fa un nome proprio («Just Eat for Business», «Your Boss Is an
+ *     Algorithm») o una parola dell'SQL («IS NULL OR»). Una regola a parte per le parole tutte
+ *     maiuscole c'era, ed era un doppione: la sua mutazione restava verde, perché a metà frase le
+ *     toglie già questa;
+ *   · le parole col trattino, che sono un termine solo («end-to-end»);
+ *   · tutto quello sotto «Dettagli tecnici».
+ * I termini del glossario sono nomi inglesi singoli (deploy, commit, merge): nessuno è una parolina, quindi
+ * non contano per costruzione.
+ */
+export const PAROLINE_INGLESI = new Set(
+  (
+    "the and is are was were be been being of to with that this these those you your we our they their it its " +
+    "for have has had will would should could can not but or from what which who there here when where why how " +
+    "into about after before than then just also only still because while if an at by on my he she his her " +
+    "did does don't doesn't didn't isn't aren't wasn't won't can't i'm i've i'll i'd it's that's there's let's " +
+    "we're they're you're"
+  ).split(/\s+/),
+);
+/** Le paroline italiane: sono il contrappeso, quelle che una frase italiana con un inciso inglese ha sempre. */
+export const PAROLINE_ITALIANE = new Set(
+  (
+    "il lo la gli le di del dello della dei degli delle da dal dalla dai che è non con una uno un sono ho ha hanno " +
+    "questo questa questi queste ma più anche nel nella nei al alla ai sul sulla si ci mi ti ne se perché però " +
+    "quando dove cosa già io tu noi voi lui lei loro era essere ogni tutto tutti poi ora adesso oggi ieri"
+  ).split(/\s+/),
+);
+/**
+ * Da quante paroline inglesi in una frase scatta il rosso. Tarato il 5/12 su due corpus veri.
+ * Chat della sessione delle clip (402 messaggi): con 3 prende 96 dei 98 messaggi inglesi e accusa 0
+ * italiani. Con 2 li prende tutti e 98, ma sui 1.390 testi del vault accusa 6 frasi italiane in più:
+ * titoli di articoli e codice scritto come prosa. Con 4 ne perde 8.
+ * I due persi con 3 sono messaggi da una riga sola: «Now I'm writing the fix.».
+ */
+export const PAROLINE_INGLESI_ROSSO = 3;
+/** E le inglesi devono essere più di tante volte le italiane: «out of the box» dentro una frase italiana passa. */
+export const INGLESI_PER_ITALIANA = 2;
+
+/** Un dominio o un nome di file dentro una parola: piacenzasera.it, si-capisce.mjs, Next.js. */
+const DOMINIO_O_FILE = /\w\.(?:it|com|eu|net|org|io|ai|dev|app|js|mjs|json|md|ts|tsx|sh|yml|yaml|py)\b/i;
+/** Una parola che non è prosa: un indirizzo, un'email o una menzione, un dominio, un nome di colonna. */
+const nonEProsa = (p) => /https?:\/\//i.test(p) || /@\w/.test(p) || DOMINIO_O_FILE.test(p) || /\w_\w/.test(p);
+
+/** Le parti del testo che non sono prosa di chi scrive: si tolgono prima di contare. PURA. */
+function prosaDaContare(righe) {
+  const via = " … "; // un segnaposto, non uno spazio: una parola dopo un dominio tolto non diventa «inizio frase»
+  return (
+    righe
+      .join("\n")
+      .replace(/`[^`\n]*`/g, via)
+      .replace(/\[([^\]\n]{0,300})\]\([^)\n]{0,500}\)/g, "$1")
+      // PAROLA PER PAROLA, non con un'espressione sul testo intero. La prima stesura cercava i domini
+      // con `[\w-]+(\.[\w-]+)*\.it` su tutto il testo: su una fila lunga senza spazi tornava indietro
+      // un carattere alla volta, e 100 KB di «a.a.a.» costavano 20 secondi invece di 10 millesimi.
+      .replace(/\S+/g, (p) => (nonEProsa(p) ? via : p))
+      .replace(/«[^«»]{0,600}»/g, via)
+      .replace(/“[^“”]{0,600}”/g, via)
+      .replace(/"[^"\n]{0,200}"/g, via)
+  );
+}
+
+/** Quante paroline inglesi e quante italiane ci sono in una frase. PURA. */
+export function parolineDellaFrase(frase) {
+  const f = String(frase).replace(/’/g, "'").trimStart();
+  const parole = f.match(/[A-Za-zÀ-ÿ']+(?:-[A-Za-zÀ-ÿ']+)*/g) || [];
+  let inglesi = 0;
+  let italiane = 0;
+  parole.forEach((p, i) => {
+    const l = p.toLowerCase();
+    if (PAROLINE_ITALIANE.has(l)) italiane++;
+    // «I» da solo: a inizio frase è l'articolo italiano («I negozi aprono»), a metà frase è «io» inglese.
+    if (p === "I") {
+      if (i > 0) inglesi++;
+      return;
+    }
+    if (!PAROLINE_INGLESI.has(l)) return;
+    const maiuscola = p[0] !== p[0].toLowerCase();
+    const ioInglese = /^i'(m|ve|ll|d)$/.test(l);
+    if (maiuscola && !ioInglese && !(i === 0 && f.startsWith(p))) return; // nome proprio, o SQL, a metà frase
+    inglesi++;
+  });
+  return { inglesi, italiane };
+}
+
+/** Le frasi inglesi nella parte che Nicola legge. PURA: si prova su una stringa. */
+export function frasiInInglese(testo) {
+  const righe = senzaCodice(parteDiNicola(testo));
+  const norm = (s) => s.replace(/[#*>|`_-]/g, " ").replace(/\s+/g, " ").trim();
+  const righeNorm = righe.map(norm);
+  const fuori = [];
+  for (const f of frasi(prosaDaContare(righe))) {
+    const { inglesi, italiane } = parolineDellaFrase(f);
+    if (inglesi < PAROLINE_INGLESI_ROSSO || inglesi <= INGLESI_PER_ITALIANA * italiane) continue;
+    const pezzo = norm(f).split(" … ")[0].slice(0, 20);
+    const riga = righeNorm.findIndex((r) => pezzo && r.includes(pezzo)) + 1 || 1;
+    fuori.push({ riga, frase: f.slice(0, 60).trim() + (f.length > 60 ? "…" : ""), inglesi, italiane });
+  }
+  return fuori;
+}
+
+
+/**
+ * LA SCELTA CON UN PREZZO DICE ANCHE IL TEMPO — lezione L-2026-1205-06, freno firmato da Nicola il 5/12/2026
+ * sera («Fai partire i 6 freni»).
+ *
+ * IL CASO VERO. Il 4/12 alle 18:37 la domanda a scelta su vast.ai aveva come prima opzione «Clip video vere,
+ * tetto 3 $ (Consigliata)». Nicola l'ha firmata. Nessuna riga diceva quanto durava il lavoro: il lancio
+ * vero era stimato in 2,5-3,5 ore, ed è diventato un giorno. Alle 21:30 ha scritto «Perche ci impieghi così
+ * tanto solo per un video? Pensavo che ci impiegavi 15 minuti al massimo». Poi ha chiesto sei volte se era
+ * pronto, in 22 ore. Il prezzo gli diceva quanto rischiava di spendere; nessuno gli aveva detto quanto
+ * avrebbe aspettato.
+ *
+ * COSA È UNA SCELTA, misurato sui testi veri del repo. Contano:
+ *   · le opzioni a lettere, in sequenza: la prima è A, e c'è una B;
+ *   · «Opzione», «Strada», «Scelta», «Piano», «Via» seguite da una lettera o da un numero;
+ *   · una riga con «(Consigliata)».
+ * Restano fuori, perché sul corpus davano solo falsi rossi:
+ *   · le liste numerate: quasi sempre passi o cose da fare;
+ *   · «oppure»: 13 frasi su 14 con un prezzo erano prezzi di listino o alternative di riparazione;
+ *   · le scelte scritte come titoli di sezione: ogni sezione ha sotto-titoli e il taglio sbaglia.
+ *
+ * COSA È UN PREZZO: un numero con €, $, euro, dollari o centesimi, sulla stessa riga. Deve essere il COSTO
+ * DEL LAVORO. I dollari lo sono sempre: MyCity vende in euro, e qui i dollari sono solo schede noleggiate e
+ * servizi AI. Gli euro lo sono con una parola di spesa nella stessa opzione (tetto, costa, preventivo,
+ * budget, circa…) e senza parole di listino (consegna, sconto, margine, incassi, ogni ordine). Il motivo
+ * sono due falsi rossi misurati. «Strada 1: 3 € con la fascia oraria» è il prezzo della consegna per il
+ * cliente. «Costo: 3 € su ogni ordine sopra i 30 €» è un margine. In tutti e due il tempo del lavoro non
+ * è la domanda.
+ *
+ * COSA È UN TEMPO: minuti, ore, secondi, giorni, settimane o mesi con un numero davanti, oppure «un'ora»,
+ * «stasera», «domani», un orario come 21:30, «entro» seguito da una data. Il numero DAVANTI non è un
+ * dettaglio. Nel caso vero c'era «i reel delle settimane 3 e 4», che è un'etichetta e non una durata.
+ * «ENTRO» maiuscolo è il nome del sito, e c'era anche lui.
+ *
+ * PER OPZIONE, NON PER TESTO. Ogni opzione col suo prezzo deve dire il tempo, da sola o con la domanda
+ * subito sopra o sotto. Sul testo intero il controllo era vuoto: in AZIONI-IN-ATTESA una scelta da «circa
+ * 20 $» passava perché due righe più giù c'era «per qualche secondo», detto di un bonifico.
+ */
+// I TETTI ALLE RIPETIZIONI ({0,20}, {0,3}) non sono stile. Senza, una fila lunga di cifre dentro
+// un'opzione («1,1,1,…» o un numero di 100.000 cifre) costava da 2 a 26 secondi, perché ogni
+// posizione rileggeva tutta la fila. Un prezzo o una durata veri stanno in 20 caratteri.
+export const PREZZO = /(\d[\d.,]{0,20}[ \t]{0,3}(?:€|\$|euro\b|dollar[oi]\b|centesim[oi]\b|cent\b)|€[ \t]{0,3}\d|\$\d)/i;
+/** Le parole che dicono che quel prezzo è una spesa da firmare. */
+export const SEGNI_DI_SPESA = /(\btett[oi]\b|\bcost[aio]\w*|\bspes[ae]\b|\bspend\w*|\bpreventiv\w*|\bbudget\b|\bcredito\b|\bin tutto\b|\bnoleggi\w*|\bcirca\b|\bstim[ae]\b)/i;
+/** Le parole che dicono che quel prezzo è un listino o un margine: lì il tempo del lavoro non è la domanda. */
+export const SEGNI_DI_LISTINO = /(\bconsegn\w*|\bscont\w*|\bbuon[oi]\b|\babbonament\w*|\bcommission\w*|\blistino\b|\bmargin\w*|\bincass\w*|\bcarrell\w*|\b(ogni|a|per|su ogni) ordine\b)/i;
+/** Il prezzo di quell'opzione è il costo di un lavoro da aspettare? */
+export const eUnaSpesa = (t) => /\$|\bdollar/i.test(t) || (SEGNI_DI_SPESA.test(t) && !SEGNI_DI_LISTINO.test(t));
+const NUMERO_DI_TEMPO =
+  "(?:\\d[\\d.,]{0,20}(?:\\s{0,3}[-–]\\s{0,3}\\d[\\d.,]{0,20})?|un[oa]?|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|quindici|venti|trenta|quaranta|qualche|poch[ie]|alcun[ie]|molt[ie]|mezz[ao])";
+export const TEMPO = new RegExp(
+  `(?:${NUMERO_DI_TEMPO}\\s{0,3}(?:minut[oi]|min\\b|or[ae]\\b|second[oi]\\b|giorn[oi]\\b|settiman[ae]\\b|mes[ei]\\b|h\\b)` +
+    "|mezz'?ora|un'ora|\\bin giornata\\b|\\bstasera\\b|\\bstanotte\\b|\\bstamattina\\b|\\bdomattina\\b|\\bdomani\\b|\\bdopodomani\\b|\\b\\d{1,2}:\\d{2}\\b)",
+  "i",
+);
+/** «entro» va scritto minuscolo, o a inizio frase: ENTRO maiuscolo è il nome del sito, non una scadenza. */
+const ENTRO = new RegExp(
+  `(?:\\bentro|(?:^|[.!?]\\s+)Entro)\\s+(?:le|il|la|l'|i|stasera|stanotte|domani|oggi|fine|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica|${NUMERO_DI_TEMPO})\\b`,
+);
+export const diceIlTempo = (t) => TEMPO.test(t) || ENTRO.test(t);
+
+const OPZIONE_A_LETTERA = /^\s*(?:[-*>]\s*)*(?:\*\*|__)?\s*(?:\(([A-Ea-e])\)|([A-Ea-e])[).:](?=\s))/;
+const OPZIONE_COL_NOME = /^\s*(?:[-*>]\s*)*(?:\*\*|__)?\s*(?:opzione|strada|scelta|piano|via)\s+([A-E1-9])\b/i;
+const CONSIGLIATA = /\(\s*consigliat[ao]\b[^)]{0,40}\)/i;
+const PRIMA_OPZIONE = { A: "B", 1: "2" };
+
+function segnoDiOpzione(riga) {
+  const m = OPZIONE_A_LETTERA.exec(riga) || OPZIONE_COL_NOME.exec(riga);
+  return m ? (m[1] || m[2]).toUpperCase() : null;
+}
+
+/** Le scelte del testo: le opzioni, con le righe che le seguono, e le righe sopra e sotto. PURA. */
+export function scelteNelTesto(testo) {
+  const r = senzaCodice(parteDiNicola(testo)).map((x) =>
+    x.replace(/`[^`]*`/g, " ").replace(/«[^«»]{0,200}»/g, " ").replace(/“[^“”]{0,200}”/g, " "),
+  );
+  const titolo = (x) => /^\s*#{1,6}\s/.test(x);
+  const zone = [];
+  let i = 0;
+  while (i < r.length) {
+    const s = segnoDiOpzione(r[i]);
+    if (!CONSIGLIATA.test(r[i]) && !(s && PRIMA_OPZIONE[s])) {
+      i++;
+      continue;
+    }
+    const opzioni = [];
+    let j = i;
+    let vuote = 0;
+    for (; j < r.length; j++) {
+      const x = r[j];
+      if (segnoDiOpzione(x) || CONSIGLIATA.test(x)) {
+        opzioni.push({ riga: j + 1, segno: segnoDiOpzione(x), testo: x });
+        vuote = 0;
+        continue;
+      }
+      if (titolo(x)) break;
+      if (!x.trim()) {
+        if (++vuote >= 2) break;
+        continue;
+      }
+      if (vuote >= 1 && !/^(\s{2,}|\s*[-*])/.test(x)) break; // un paragrafo nuovo, non rientrato: la scelta è finita
+      vuote = 0;
+      opzioni[opzioni.length - 1].testo += "\n" + x;
+    }
+    const segni = opzioni.map((o) => o.segno);
+    const inSequenza = PRIMA_OPZIONE[segni[0]] && segni.includes(PRIMA_OPZIONE[segni[0]]);
+    if (inSequenza || opzioni.some((o) => CONSIGLIATA.test(o.testo))) {
+      const sopra = [];
+      for (let k = i - 1; k >= 0 && sopra.length < 6 && !titolo(r[k]); k--) sopra.unshift(r[k]);
+      const sotto = [];
+      for (let k = j; k < r.length && sotto.length < 3 && !titolo(r[k]); k++) if (r[k].trim()) sotto.push(r[k]);
+      zone.push({ riga: i + 1, opzioni, attorno: [...sopra, ...sotto].join("\n") });
+    }
+    i = Math.max(j, i + 1);
+  }
+  return zone;
+}
+
+/** Le opzioni che costano e non dicono quanto si aspetta. PURA: si prova su una stringa. */
+export function scelteSenzaTempo(testo) {
+  const fuori = [];
+  for (const z of scelteNelTesto(testo)) {
+    if (diceIlTempo(z.attorno)) continue; // la domanda dice il tempo per tutte le opzioni
+    for (const o of z.opzioni) {
+      const prezzo = PREZZO.exec(o.testo);
+      if (!prezzo || !eUnaSpesa(o.testo) || diceIlTempo(o.testo)) continue;
+      const etichetta = o.testo.split("\n")[0].replace(/[*_>#-]/g, " ").replace(/\s+/g, " ").trim();
+      fuori.push({ riga: o.riga, prezzo: prezzo[0].trim(), opzione: etichetta.slice(0, 60) + (etichetta.length > 60 ? "…" : "") });
+    }
+  }
+  return fuori;
+}
+
+
+/**
  * PAROLE NUOVE — il rilevamento automatico del gergo che non ho ancora spiegato (AR-486).
  *
  * Nicola, 3/8: «da adesso in poi quando un senior, la macchina o tu usate una nuova parola tecnica
@@ -687,6 +942,14 @@ export const COPERTURA = {
     unita: "il testo intero",
     cieco: "un testo corto di righe ma denso di idee, dove i blocchi servirebbero lo stesso",
   },
+  inglese: {
+    unita: "la frase",
+    cieco: "una frase inglese corta, con meno di tre paroline («Now I'm writing the fix.»), e l'inglese dentro le virgolette o sotto «Dettagli tecnici»",
+  },
+  "prezzo-senza-tempo": {
+    unita: "l'opzione di una scelta, con le righe attorno",
+    cieco: "le scelte con «oppure», a numeri o come titoli di sezione; un costo in euro senza parole di spesa, o con una parola di listino accanto; un tempo che c'è ma parla d'altro; la domanda a scelta coi pulsanti, che non è un testo",
+  },
 };
 
 /**
@@ -888,6 +1151,30 @@ export function misura(testo, { noteAGlossario = null, testoGlossario = null, pr
   // esattamente il tipo di riga che costringe Nicola a rileggere per capire che non c'era niente.
   for (const a of ariaFritta(testo)) {
     problemi.push({ riga: a.riga, tipo: "aria-fritta", trovato: a.trovato, dico: a.dico });
+  }
+
+  // ③-quinquies L'inglese (L-2026-1205-08). Blocca, perché Nicola l'ha dovuto chiedere a voce, e dopo la
+  // sua richiesta i messaggi sono rimasti in inglese per ore: un promemoria non è bastato.
+  for (const e of frasiInInglese(testo)) {
+    problemi.push({
+      riga: e.riga,
+      tipo: "inglese",
+      trovato: `${e.inglesi} paroline inglesi, ${e.italiane} italiane`,
+      frase: e.frase,
+      dico: "con Nicola sempre in italiano, anche se stavi leggendo un rapporto in inglese: riscrivila",
+    });
+  }
+
+  // ③-sexies La scelta con un prezzo e senza un tempo (L-2026-1205-06). Blocca: un tetto di 3 $ firmato
+  // senza sapere che il lavoro durava ore è costato a Nicola sei «è pronto?» in 22 ore.
+  for (const s of scelteSenzaTempo(testo)) {
+    problemi.push({
+      riga: s.riga,
+      tipo: "prezzo-senza-tempo",
+      trovato: s.prezzo,
+      frase: s.opzione,
+      dico: "dice quanto costa e non quanto dura: scrivi il tempo accanto al prezzo («circa 3 ore», «pronto entro le 21:00»)",
+    });
   }
 
   // ④ Le tre risposte, l'esempio e il passo indietro: solo sui testi lunghi, dove servono davvero.
@@ -1337,6 +1624,8 @@ function main() {
     "gia-detto-qui": "🔂 cose ripetute due volte dentro questo stesso testo",
     "blocchi-su-testo-corto": "🏗️  quattro titoli sopra una risposta corta",
     "aria-fritta": "💨 parole che sembrano spiegare e non dicono niente",
+    inglese: "🇬🇧 frasi in inglese: con Nicola sempre in italiano",
+    "prezzo-senza-tempo": "⏱️  una scelta che dice il prezzo e non il tempo",
     "sostanza-nascosta": "🫙 forma pulita, contenuto svuotato",
     "frase-lunga": "🧵 frasi troppo lunghe",
     "parola-mia": "🗣️  parole mie, fuori dal glossario",

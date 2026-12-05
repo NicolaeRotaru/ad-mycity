@@ -109,6 +109,14 @@
   "radiografia-marketplace-digest.mjs": {
    "motivo": "decisione",
    "perche": "Riscrive il registro dei difetti del sito nella memoria dell AD: si lancia a mano di proposito, dopo una radiografia del sito (consegne/audit/PROMPT-radiografia-12-sessioni.md, passo 7.5 punto 6) o dopo un lavoro sul registro. Un processo che lo lanciasse da solo riscriverebbe la memoria vera senza nessuno a guardare l esito. Dal 6/11/2026 (AR-1158) esce 1 quando una correzione fatta solo nel referto grezzo, dopo l ultima lettura, resta fuori dalla casa: quell uscita e per chi lo lancia, che deve fermarsi e scegliere se la correzione va anche nel registro. Il comportamento, uscita compresa, lo prova cervello/test/il-digest-tiene-il-lavoro-della-casa.test.mjs su copie in una cartella temporanea, mai sul registro vero."
+  },
+  "ora-non-futura.mjs": {
+   "motivo": "decisione",
+   "perche": "Nato il 2026-12-05 dalle ore scritte nel futuro nei frontmatter (lezione L-2026-1205-01). Si lancia a mano prima di salvare il lavoro, nella copia dove i file sono stati scritti: confronta l'ora dichiarata con l'ultima modifica del file, e in un clone nuovo (CI, giro dopo un pull) l'ultima modifica è l'ora del clone, quindi lì il verdetto sarebbe verde per costruzione. Collegarlo al controllo prima del commit è il settimo freno proposto il 5/12: è una modifica alla macchina e Nicola non l'ha ancora firmato."
+  },
+  "durata-copione.mjs": {
+   "motivo": "decisione",
+   "perche": "Nato il 2026-12-05 (lezione L-2026-1205-09): stima la durata di un copione prima di pagare la voce. Il freno vive dentro il programma che spende: consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/prova-voce.sh lo lancia prima di chiedere il credito e si ferma se è rosso, e cervello/test/durata-copione.test.mjs prova con un curl finto che con un copione rosso la voce non parte. Un processo automatico sul repo non ha un copione da giudicare: un copione in lavorazione rosso è uno stato normale, non un difetto, e farebbe rossa la CI per costruzione."
   }
  },
  "verdetti_morti_dichiarati": {},
