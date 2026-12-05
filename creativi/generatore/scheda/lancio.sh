@@ -42,7 +42,7 @@ if [ $A -ne 0 ]; then
   echo "{\"uscita\":$A,\"motivo\":\"il guardiano non si è acceso\"}" > $OUT/fine.json
   exit $A
 fi
-(apt-get update -qq && apt-get install -y -qq git ffmpeg curl > /dev/null) || echo "apt non riuscito: servono git, ffmpeg e curl"
+(apt-get update -qq && apt-get install -y -qq git ffmpeg curl gcc libc6-dev > /dev/null) || echo "apt non riuscito: servono git, ffmpeg, curl e gcc (gcc: triton compila al primo uso)"
 GUARDIANO_GIA_ACCESO=1 bash scheda/avvia.sh >> $OUT/avvia.log 2>&1
 A=$?
 if [ $A -ne 0 ]; then

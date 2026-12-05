@@ -126,6 +126,25 @@ fi
 # una riga sola su cosa vede la scheda: python, torch, CUDA, nome della GPU (se manca la GPU, ComfyUI non potrebbe lavorare)
 python3 -c "import sys, torch; ok = torch.cuda.is_available(); print('ambiente: python', sys.version.split()[0], '· torch', torch.__version__, '· CUDA di torch', torch.version.cuda, '· GPU', torch.cuda.get_device_name(0) if ok else 'NESSUNA (torch non vede la scheda)'); sys.exit(0 if ok else 7)" || { grosso "❌ torch non vede nessuna GPU: ComfyUI non può lavorare."; exit 7; }
 
+# triton (lo usa comfy_kitchen, dentro ComfyUI) al primo uso compila un pezzetto in C per la GPU: serve un compilatore.
+# L'immagine «runtime» non ce l'ha. 5/12/2026, terzo lancio: ComfyUI morto in 3 s con «Failed to find C compiler».
+# lancio.sh installa gcc con apt; qui si prova lo stesso passo che fa ComfyUI, in pochi secondi, PRIMA di avviarlo.
+if python3 -c "import triton" 2> /dev/null; then
+  # triton collega con -lcuda: al compilatore serve libcuda.so (senza numero). Se il contenitore ha solo libcuda.so.1,
+  # se ne fa un collegamento in una cartella nostra e lo si dice a triton (vale anche per ComfyUI, che eredita la variabile).
+  LIBCUDA1="$(ldconfig -p 2> /dev/null | awk '/libcuda\.so\.1 /{print $NF; exit}')"
+  if [ -z "${TRITON_LIBCUDA_PATH:-}" ] && [ -n "$LIBCUDA1" ] && [ ! -e "$(dirname "$LIBCUDA1")/libcuda.so" ]; then
+    mkdir -p "$LAVORO/libcuda" && ln -sf "$LIBCUDA1" "$LAVORO/libcuda/libcuda.so" && export TRITON_LIBCUDA_PATH="$LAVORO/libcuda"
+    echo "libcuda.so mancava accanto a $LIBCUDA1: collegamento in $LAVORO/libcuda"
+  fi
+  if ! TRITON_ERR="$(python3 -c "from triton.runtime import driver; driver.active.get_benchmarker()" 2>&1)"; then
+    grosso "❌ triton non riesce a compilare il suo pezzetto per la GPU: ComfyUI morirebbe subito." "compilatore: $(command -v gcc || command -v cc || echo 'NESSUNO (apt non l ha installato)'). Ultime righe dell'errore:"
+    printf '%s\n' "$TRITON_ERR" | tail -n 8 >&2
+    exit 8
+  fi
+  echo "triton compila: ok"
+fi
+
 mkdir -p "$COMFY/input" "$COMFY/output"
 cd "$COMFY"
 nohup python3 main.py --listen 127.0.0.1 --port "$PORTA" --disable-auto-launch > "$LAVORO/comfy.log" 2>&1 &

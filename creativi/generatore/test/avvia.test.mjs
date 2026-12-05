@@ -38,7 +38,7 @@ http.server.HTTPServer(("127.0.0.1", port), H).serve_forever()
 
 let porta = 18950;
 /** Una scheda finta: cartelle, programmi finti nel PATH, torch finto. Ritorna l'ambiente per lanciare avvia.sh. */
-function schedaFinta(nome, { main, cambiaTorch = false }) {
+function schedaFinta(nome, { main, cambiaTorch = false, tritonRotto = false }) {
   const W = join(BASE, nome);
   const BIN = join(W, 'bin'), LIB = join(W, 'lib'), LAVORO = join(W, 'lavoro');
   mkdirSync(BIN, { recursive: true }); mkdirSync(join(LIB, 'torch'), { recursive: true });
@@ -56,6 +56,16 @@ class version:
     cuda = "12.8"
 `);
   writeFileSync(join(W, 'main-finto.py'), main);
+  if (tritonRotto) { // il triton dell'immagine runtime senza gcc: lo stesso errore del terzo lancio vero (5/12)
+    mkdirSync(join(LIB, 'triton', 'runtime'), { recursive: true });
+    writeFileSync(join(LIB, 'triton', '__init__.py'), '');
+    writeFileSync(join(LIB, 'triton', 'runtime', '__init__.py'), '');
+    writeFileSync(join(LIB, 'triton', 'runtime', 'driver.py'), `class _Attivo:
+    def get_benchmarker(self):
+        raise RuntimeError("Failed to find C compiler. Please specify via CC environment variable.")
+active = _Attivo()
+`);
+  }
   const stub = (n, corpo) => { writeFileSync(join(BIN, n), `#!/bin/sh\n${corpo}\n`); chmodSync(join(BIN, n), 0o755); };
   stub('git', `case "$1" in clone) d="$4"; mkdir -p "$d/.git" "$d/custom_nodes"; cp "${join(W, 'main-finto.py')}" "$d/main.py"; echo "requests" > "$d/requirements.txt";; esac\nexit 0`);
   stub('pip', `echo "$@" >> "${join(W, 'pip-chiamate.txt')}"\n${cambiaTorch ? `echo "2.9.0+cu130" > "${join(LIB, 'torch', 'versione.txt')}"` : 'true'}\necho "output di pip finto" \nexit 0`);
@@ -118,6 +128,16 @@ describe('avvia.sh · ComfyUI morto, lento, e torch che non deve cambiare', () =
     assert.match(r.out, /torch nell'immagine: 2\.7\.1\+cu128/);
     assert.match(r.out, /ambiente: python 3\.\d+\.\d+ · torch 2\.7\.1\+cu128 · CUDA di torch 12\.8 · GPU RTX FINTA 5090/);
     assert.match(readFileSync(join(s.LAVORO, 'pip.log'), 'utf8'), /output di pip finto/, 'l\'output di pip va in pip.log');
+  });
+
+  test('un triton che non sa compilare (manca gcc, terzo lancio vero del 5/12) ferma l\'avvio in pochi secondi con l\'errore vero, e ComfyUI non parte', async () => {
+    const s = schedaFinta('triton', { main: mainLento(1), tritonRotto: true });
+    const r = await avvia(s);
+    assert.equal(r.codice, 8, r.out + r.err);
+    assert.ok(r.ms < 20000, `ci ha messo ${r.ms} ms`);
+    assert.match(r.err, /triton non riesce a compilare/);
+    assert.match(r.err, /Failed to find C compiler/, 'l\'errore vero deve finire in avvia.log');
+    assert.equal(existsSync(join(s.LAVORO, 'comfy.log')), false, 'ComfyUI non doveva partire');
   });
 });
 
