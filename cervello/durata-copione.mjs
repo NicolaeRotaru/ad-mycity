@@ -10,18 +10,26 @@
 //
 // COSA CONTROLLA. La durata del reel che `parlato.py` monterà da quel copione:
 //   sillabe delle frasi dette (tolte quelle in `via`) ÷ 5,42 sillabe al secondo
-//   + le pause fra le frasi dette (`pausa[frase]`, se manca `pausa_base`, se manca 0,30 come parlato.py)
+//   + le pause DENTRO le frasi: 0,4 s per un punto, un «?» o un «!» a metà frase; 0,3 s per «...», «…»,
+//     «:», «;», «—»; 0,2 s per una virgola (i segni in fondo alla frase non contano: lì vale la pausa sotto)
+//   + le pause FRA le frasi dette (`pausa[frase]`, se manca `pausa_base`, se manca 0,30 come parlato.py)
 //   + 0,9 s di coda (parlato.py chiude con 0,12 s di dissolvenza e 0,7 s d'aria).
-// Se la stima supera il tetto di 29,5 s è rosso: chi la chiama (prova-voce.sh) non genera niente.
+// Se la stima supera il tetto di 29,5 s è rosso. La chiamano le due porte che pagano: prove-voce/voce.mjs
+// (senza `--copione` non parte) e prova-voce.sh; anche creativi/studio-social/genera-voce.mjs, reel per reel.
 // Con `--testo` controlla anche che il testo che si sta per pagare sia fatto di frasi di QUEL
 // copione: altrimenti si misurerebbe un copione e se ne pagherebbe un altro.
 //
-// LE SILLABE. Gruppi di vocali, «MyCity» contato come «maisiti»: la stessa regola di `sillabe()` in
-// parlato.py, e la stessa con cui è stata misurata la velocità. Non è la sillabazione della
-// grammatica («gennaio» fa 2, non 3; niente sinalefe fra le parole): conta una sillaba per ogni
-// gruppo di vocali, e la velocità è tarata su quel conto, quindi le due cose vanno insieme.
-// In più delle vocali di parlato.py conto anche á í ú â ê î ô û (rare): una vocale in più alza la
-// stima, mai la abbassa.
+// LE SILLABE. Gruppi di vocali, «MyCity» e «My City» contati come «maisiti»: la regola di `sillabe()`
+// in parlato.py, e la stessa con cui è stata misurata la velocità. Non è la sillabazione della
+// grammatica («gennaio» fa 2, non 3; niente sinalefe fra le parole): la velocità è tarata su quel
+// conto, quindi le due cose vanno insieme. In più di parlato.py (collaudo del 5/12 sera, V6):
+//   · le sigle si leggono lettera per lettera: una parola senza vocali («QR» = cu-erre, «SMS» = esse-
+//     emme-esse) o tutta maiuscola di 2-4 lettere («ATM», «USA»), salvo le parole vere scritte in
+//     maiuscolo per l'accento (PAROLE_IN_MAIUSCOLO: «TU», «TUOI», «ORA»…; «ENTRO» ha 5 lettere);
+//   · un dominio si legge col «punto»: «mycity.it» = mai-si-ti-pun-to-it, 6;
+//   · «ok» = o-kei, 2; l'apostrofo unisce («c'è» = 1);
+//   · conto anche á í ú â ê î ô û (rare): una vocale in più alza la stima, mai la abbassa.
+// Cifre e simboli («10», «%», «€», «@»…) non li indovino: esco 2 e chiedo di scriverli come si dicono.
 //
 // LA TARATURA (misurata il 5/12/2026 sera, sulle voci vere del repo).
 //   · Velocità 5,42 sillabe al secondo: la voce standard, `creativi/studio-social/voci/
@@ -29,19 +37,27 @@
 //     ⚠️ È anche l'unica voce con i tempi frase per frase: sul totale delle sillabe la prova è
 //     circolare. Per frase l'errore medio è 0,21 s (da −0,38 a +0,37 s, da −29% a +20%): le frasi
 //     corte rallentano, quelle medie corrono. Sul reel intero (copione F) la stima dà 29,47 s e il
-//     montato vero 29,14 s: +0,33 s.
-//   · Controprova indipendente, stessa voce A ma presa del 4/12 a pezzi (`mc-2026-12-07-campagna-
-//     voceA/durate.json`): 129 sillabe in 26,91 s, la stima sta SOTTO di 1,2-1,6 s (circa −5%). Una
-//     lettura più lenta della voce standard può sforare anche con la stima verde: il margine del
-//     tetto (29,5 contro 30) copre circa l'1,7%.
+//     montato vero 29,14 s: +0,33 s. Quelle 13 frasi non hanno punteggiatura dentro.
+//   · Le pause dentro la frase: misurate sulla stessa presa F (F-donna-parlato.mp3), dove il copione
+//     F taglia proprio su quei segni. Dopo un punto 0,32-0,55 s (media 0,42 su 7), dopo «?» 0,42,
+//     dopo «...» 0,22 e 0,42, dopo «:» 0,33, dopo «,» 0,28 e 0,12. parlato.py accorcia solo le pause
+//     FRA le frasi: quelle dentro restano come sono. Controprova (collaudo, copione F-unite.json:
+//     le stesse parole con tre coppie unite da «,» e «...»): montato vero 29,23 s, stima 29,45 s.
+//     Prima di questa regola la stima diceva 28,75 s, sotto il vero.
+//   · Controprova indipendente della velocità, stessa voce A ma presa del 4/12 a pezzi
+//     (`mc-2026-12-07-campagna-voceA/durate.json`): 129 sillabe in 26,91 s, la stima sta SOTTO di
+//     1,2-1,6 s (circa −5%). Una lettura più lenta della voce standard può sforare anche con la stima
+//     verde: il margine del tetto (29,5 contro 30) copre circa l'1,7%.
 //   · 5,42 è anche il valore più prudente che non dà un falso rosso sul solo reel vero: con 5,41 il
 //     copione F, approvato da Nicola e montato a 29,14 s, uscirebbe rosso. Il tetto 29,5 non è una
 //     misura: è la scelta della lezione, mezzo secondo sotto lo standard.
 //
 // LA SOLA VIA D'USCITA. Un campo `deroga_durata` nel copione:
 //   "deroga_durata": { "frase": "<la frase di Nicola, parola per parola>", "data": "AAAA-MM-GG HH:MM",
-//                      "fino_a": 31.5 }   ← facoltativo: se c'è, la deroga vale solo fino a quei secondi
-// Senza frase o senza data e ora la deroga non vale. Se c'è, il comando la stampa SEMPRE, anche
+//                      "fino_a": 31.5 }
+// Vale solo se ha tutte e tre le cose: la frase (almeno due parole), una data vera con l'ora e non nel
+// futuro (ora di Piacenza), e `fino_a`, i secondi che Nicola ha concesso. Sopra `fino_a` la deroga non
+// copre più: un copione allungato dopo la firma torna rosso. Il comando la stampa SEMPRE, anche
 // quando la stima è sotto il tetto. Nessuno la scrive al posto di Nicola.
 //
 // 🟢 Sola lettura: legge il copione, non scrive niente e non chiama nessun servizio.
@@ -53,51 +69,92 @@
 //   node cervello/durata-copione.mjs <copione.json> --tetto 29.5     -> un altro tetto (solo per provare)
 // Exit: 0 = verde (stima sotto il tetto, o deroga firmata) · 1 = rosso · 2 = non ho potuto misurare
 //       (copione che non c'è o non si legge, nessuna frase detta, cifre o simboli che non so contare,
-//       testo che non viene dal copione: se la durata è già rossa resta 1, e lo dico insieme).
-//       Zero frasi misurate non è un verde.
+//       pause che non sono secondi ≥ 0, testo che non viene dal copione: se la durata è già rossa
+//       resta 1, e lo dico insieme). Zero frasi misurate non è un verde.
 
 import { readFileSync } from "node:fs";
 import { basename, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { msDaTimbro, timbroOra } from "./ora-piacenza.mjs";
 
 export const VELOCITA = 5.42; // sillabe al secondo, voce standard (vedi LA TARATURA)
 export const CODA = 0.9; // secondi dopo l'ultima parola
 export const TETTO = 29.5; // secondi: mezzo secondo sotto lo standard dei 30
 export const PAUSA_BASE = 0.3; // la stessa di parlato.py quando il copione non la dice
+// pause dentro una frase, in secondi (vedi LA TARATURA)
+export const PAUSA_DENTRO = { fine: 0.4, sospesa: 0.3, virgola: 0.2 };
 
 const VOCALI = /[aeiouàèéìòóùáíúâêîôû]+/g;
+const HA_VOCALE = /[aeiouàèéìòóùáíúâêîôû]/i;
 const NON_CONTABILI = /[0-9%€$£&@+=#*/\\]/;
+// sillabe di ogni lettera detta da sola: a, bi, ci, di, e, effe, gi, acca, i, i lunga, cappa, elle, emme…
+const LETTERE = { a: 1, b: 1, c: 1, d: 1, e: 1, f: 2, g: 1, h: 2, i: 1, j: 3, k: 2, l: 2, m: 2, n: 2, o: 1, p: 1, q: 1, r: 2, s: 2, t: 1, u: 1, v: 1, w: 3, x: 1, y: 3, z: 2 };
+// parole vere che un copione scrive in maiuscolo per l'accento: si leggono come parole, non come sigle
+export const PAROLE_IN_MAIUSCOLO = new Set("TU TUO TUA TUE TUOI NOI VOI LUI LEI LORO ORA OGGI MAI PIÙ SÌ SI NO NON SOLO QUI QUA LÀ LÌ CHI COSA DOVE COME OGNI ZERO UNO UNA DUE TRE ECCO BENE VAI DAI FAI VIA HAI SEI MA PER CON DI DA IN SU IL LA LO LE GLI UN ANNO".split(" "));
 
 /** Toglie la regia fra parentesi quadre («[serious]»): non si dice. */
 export function senzaRegia(testo) {
   return String(testo ?? "").replace(/\[[^\]]*\]/g, " ");
 }
 
-/** Sillabe di una frase: gruppi di vocali, come `sillabe()` di parlato.py (almeno 1). */
-export function contaSillabe(testo) {
-  const t = senzaRegia(testo).toLowerCase().replace(/mycity/g, "maisiti");
-  return Math.max(1, (t.match(VOCALI) || []).length);
+/** Il testo come si dice: MyCity e My City → maisiti, i domini col «punto», l'apostrofo che unisce. */
+function comeSiDice(testo) {
+  return senzaRegia(testo)
+    .replace(/my\s*city/gi, "maisiti")
+    .replace(/\b([\p{L}]+(?:\.[\p{L}]{2,})+)\b/gu, (d) => d.split(".").join(" punto "))
+    .replace(/['’]/g, "");
 }
 
-/** Una deroga vale solo con la frase di Nicola e con data e ora; se dice `fino_a`, solo fin lì. */
-export function valutaDeroga(deroga, stima) {
+function sillabeParola(p) {
+  if (/^ok$/i.test(p)) return 2; // o-kei
+  const sigla = (/^\p{Lu}{2,4}$/u.test(p) && !PAROLE_IN_MAIUSCOLO.has(p)) || !HA_VOCALE.test(p);
+  if (sigla) return [...p.toLowerCase()].reduce((s, c) => s + (LETTERE[c] || 1), 0);
+  return (p.toLowerCase().match(VOCALI) || []).length;
+}
+
+/** Sillabe di una frase: gruppi di vocali come `sillabe()` di parlato.py, più sigle e domini (almeno 1). */
+export function contaSillabe(testo) {
+  const parole = comeSiDice(testo).match(/\p{L}+/gu) || [];
+  return Math.max(1, parole.reduce((s, p) => s + sillabeParola(p), 0));
+}
+
+/** Le pause dentro una frase: i segni a metà frase, non quelli in fondo. */
+export function pauseDentro(testo) {
+  const dentro = senzaRegia(testo).trim().replace(/[\s.,;:!?…—–"'»”)]+$/u, "");
+  let s = 0;
+  for (const m of dentro.match(/\.{2,}|…|[:;—–]|[.!?](?=\s)|,/g) || []) {
+    s += m === "," ? PAUSA_DENTRO.virgola : /^[.!?]$/.test(m) ? PAUSA_DENTRO.fine : PAUSA_DENTRO.sospesa;
+  }
+  return s;
+}
+
+/**
+ * Una deroga vale solo con: la frase di Nicola (almeno due parole), una data vera con l'ora e non nel
+ * futuro, e `fino_a` (i secondi concessi); e solo se la stima sta entro `fino_a`.
+ */
+export function valutaDeroga(deroga, stima, { adessoMs = Date.now() } = {}) {
   if (deroga === undefined || deroga === null) return null;
   const frase = typeof deroga?.frase === "string" ? deroga.frase.trim() : "";
   const data = typeof deroga?.data === "string" ? deroga.data.trim() : "";
   const fino = deroga?.fino_a;
-  if (!frase) return { valida: false, perche: "manca la frase di Nicola", frase, data };
-  if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(data)) return { valida: false, perche: "manca la data con l'ora (AAAA-MM-GG HH:MM)", frase, data };
-  if (fino !== undefined && !(typeof fino === "number" && Number.isFinite(fino))) return { valida: false, perche: "«fino_a» non è un numero di secondi", frase, data };
-  if (typeof fino === "number" && stima > fino) return { valida: false, perche: `la stima ${virgola(stima)} s supera i ${virgola(fino)} s concessi`, frase, data, fino_a: fino };
-  return { valida: true, perche: "", frase, data, ...(typeof fino === "number" ? { fino_a: fino } : {}) };
+  const no = (perche) => ({ valida: false, perche, frase, data, ...(fino !== undefined ? { fino_a: fino } : {}) });
+  if (frase.split(/\s+/).filter(Boolean).length < 2 || frase.length < 6) return no("manca la frase di Nicola, parola per parola (almeno due parole)");
+  const ms = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(data) ? msDaTimbro(data) : NaN;
+  if (!Number.isFinite(ms) || timbroOra(new Date(ms)) !== data) return no("manca una data vera con l'ora (AAAA-MM-GG HH:MM, ora di Piacenza)");
+  if (ms > adessoMs + 60_000) return no(`la data ${data} è nel futuro`);
+  if (!(typeof fino === "number" && Number.isFinite(fino) && fino > 0)) return no("manca «fino_a», i secondi che Nicola ha concesso: senza, la deroga varrebbe per qualunque durata");
+  if (stima > fino) return no(`la stima ${virgola(stima)} s supera i ${virgola(fino)} s concessi`);
+  return { valida: true, perche: "", frase, data, fino_a: fino };
 }
+
+const secondi = (v) => typeof v === "number" && Number.isFinite(v) && v >= 0;
 
 /**
  * La stima pura: nessun file, nessun servizio. Riceve il copione già letto.
- * Ritorna { misurabile, perche?, frasi_dette, sillabe, parlato_s, pause_s, coda_s, stima_s, tetto_s,
- *           sopra_s, verdetto: "verde"|"rosso"|"deroga"|"non-misurato", deroga, avvisi, togliendo }.
+ * Ritorna { misurabile, perche?, frasi_dette, sillabe, parlato_s, pause_dentro_s, pause_s, coda_s, stima_s,
+ *           tetto_s, sopra_s, verdetto: "verde"|"rosso"|"deroga"|"non-misurato", deroga, avvisi, togliendo }.
  */
-export function stimaDurata(copione, { velocita = VELOCITA, coda = CODA, tetto = TETTO } = {}) {
+export function stimaDurata(copione, { velocita = VELOCITA, coda = CODA, tetto = TETTO, adessoMs = Date.now() } = {}) {
   const avvisi = [];
   const frasi = Array.isArray(copione?.frasi) ? copione.frasi : null;
   if (!frasi) return nonMisurato("il copione non ha l'elenco «frasi»");
@@ -105,7 +162,10 @@ export function stimaDurata(copione, { velocita = VELOCITA, coda = CODA, tetto =
   for (const v of via) if (!frasi.includes(v)) avvisi.push(`in «via» c'è una frase che non è nel copione: «${v}» (non toglie niente)`);
   const pausa = copione.pausa && typeof copione.pausa === "object" ? copione.pausa : {};
   for (const k of Object.keys(pausa)) if (!frasi.includes(k)) avvisi.push(`in «pausa» c'è una frase che non è nel copione: «${k}» (parlato.py la ignora)`);
-  const base = typeof copione.pausa_base === "number" ? copione.pausa_base : PAUSA_BASE;
+  const storte = Object.entries(pausa).filter(([, v]) => !secondi(v));
+  if (storte.length) return nonMisurato(`pause che non sono secondi da zero in su: ${storte.map(([k, v]) => `«${k}» = ${JSON.stringify(v)}`).join(", ")}`);
+  if (copione.pausa_base !== undefined && !secondi(copione.pausa_base)) return nonMisurato(`«pausa_base» = ${JSON.stringify(copione.pausa_base)} non è un numero di secondi da zero in su`);
+  const base = copione.pausa_base ?? PAUSA_BASE;
   const dette = frasi.filter((f) => typeof f === "string" && !via.has(f));
   if (!dette.length) return nonMisurato("nessuna frase da dire: zero frasi misurate non è un verde");
   const strane = dette.filter((f) => NON_CONTABILI.test(senzaRegia(f)));
@@ -113,13 +173,14 @@ export function stimaDurata(copione, { velocita = VELOCITA, coda = CODA, tetto =
 
   const conto = (elenco) => {
     const sillabe = elenco.reduce((s, f) => s + contaSillabe(f), 0);
-    const pause = elenco.slice(0, -1).reduce((s, f) => s + (typeof pausa[f] === "number" ? pausa[f] : base), 0);
+    const dentro = elenco.reduce((s, f) => s + pauseDentro(f), 0);
+    const pause = elenco.slice(0, -1).reduce((s, f) => s + (f in pausa ? pausa[f] : base), 0);
     const parlato = sillabe / velocita;
-    return { sillabe, parlato, pause, stima: parlato + pause + coda };
+    return { sillabe, parlato, dentro, pause, stima: parlato + dentro + pause + coda };
   };
   const c = conto(dette);
   const sopra = c.stima - tetto;
-  const deroga = valutaDeroga(copione.deroga_durata, c.stima);
+  const deroga = valutaDeroga(copione.deroga_durata, c.stima, { adessoMs });
   if (deroga && !deroga.valida) avvisi.push(`c'è un «deroga_durata» che non vale: ${deroga.perche}`);
   const verdetto = sopra <= 0 ? "verde" : deroga?.valida ? "deroga" : "rosso";
 
@@ -139,6 +200,7 @@ export function stimaDurata(copione, { velocita = VELOCITA, coda = CODA, tetto =
     sillabe: c.sillabe,
     velocita,
     parlato_s: arrot(c.parlato),
+    pause_dentro_s: arrot(c.dentro),
     pause_s: arrot(c.pause),
     coda_s: coda,
     stima_s: arrot(c.stima),
@@ -152,7 +214,7 @@ export function stimaDurata(copione, { velocita = VELOCITA, coda = CODA, tetto =
   };
 
   function nonMisurato(perche) {
-    return { misurabile: false, perche, verdetto: "non-misurato", avvisi, deroga: valutaDeroga(copione?.deroga_durata, 0) };
+    return { misurabile: false, perche, verdetto: "non-misurato", avvisi, deroga: valutaDeroga(copione?.deroga_durata, 0, { adessoMs }) };
   }
 }
 
@@ -163,7 +225,7 @@ const normale = (t) => senzaRegia(t).toLowerCase().replace(/\s+/g, " ").trim();
  * (In qualunque ordine e anche solo alcune: una prova di voce può dirne un pezzo.)
  */
 export function testoDalCopione(testo, copione) {
-  const frasi = (Array.isArray(copione?.frasi) ? copione.frasi : []).map(normale).filter(Boolean).sort((a, b) => b.length - a.length);
+  const frasi = (Array.isArray(copione?.frasi) ? copione.frasi : []).filter((f) => typeof f === "string").map(normale).filter(Boolean).sort((a, b) => b.length - a.length);
   const t = normale(testo);
   if (!t) return { ok: false, perche: "il testo è vuoto" };
   let p = 0;
@@ -174,6 +236,17 @@ export function testoDalCopione(testo, copione) {
     p += f.length;
   }
   return { ok: true, perche: "" };
+}
+
+/**
+ * Il copione di un reel del calendario (creativi/studio-social/genera-voce.mjs): una frase per scena
+ * con la voce, e 0,3 s fra le scene, il minimo che `allinea_durate()` lascia dopo ogni voce.
+ * Per i pezzi fatti scena per scena la stima è un PAVIMENTO: ogni pezzo porta con sé da 0,1 a 1 s di
+ * silenzio (misurati su 10 reel ElevenLabs in creativi/studio-social/voci/), che qui non conto.
+ */
+export function copioneDelReel(reel) {
+  const frasi = (Array.isArray(reel?.scene) ? reel.scene : []).map((s) => s?.voce).filter((v) => typeof v === "string" && v.trim());
+  return { frasi, pausa_base: 0.3, ...(reel?.deroga_durata !== undefined ? { deroga_durata: reel.deroga_durata } : {}) };
 }
 
 function arrot(n) {
@@ -188,7 +261,7 @@ export function referto(r, nome = "il copione") {
   const righe = [];
   if (r.deroga) {
     righe.push(r.deroga.valida
-      ? `📝 DEROGA FIRMATA (${r.deroga.data}): «${r.deroga.frase}»${r.deroga.fino_a !== undefined ? ` — vale fino a ${virgola(r.deroga.fino_a)} s` : ""}`
+      ? `📝 DEROGA FIRMATA (${r.deroga.data}): «${r.deroga.frase}» — vale fino a ${virgola(r.deroga.fino_a)} s`
       : `📝 C'è una deroga che NON vale (${r.deroga.perche}): «${r.deroga.frase || "senza frase"}»${r.deroga.data ? ` (${r.deroga.data})` : ""}`);
   }
   if (!r.misurabile) {
@@ -203,14 +276,14 @@ export function referto(r, nome = "il copione") {
         ? `🟠 Durata stimata di ${nome}: ${virgola(r.stima_s)} s · tetto ${virgola(r.tetto_s, 1)} s → sopra di ${virgola(r.sopra_s)} s, passa SOLO per la deroga qui sopra`
         : `🔴 Durata stimata di ${nome}: ${virgola(r.stima_s)} s · tetto ${virgola(r.tetto_s, 1)} s → ROSSO, ${virgola(r.sopra_s)} s di troppo`;
     righe.push(testa);
-    righe.push(`   ${r.frasi_dette} frasi dette (${r.frasi_tolte} in «via»), ${r.parole} parole, ${r.sillabe} sillabe ÷ ${virgola(r.velocita)} al secondo = ${virgola(r.parlato_s)} s di voce · pause ${virgola(r.pause_s)} s · coda ${virgola(r.coda_s, 1)} s`);
+    righe.push(`   ${r.frasi_dette} frasi dette (${r.frasi_tolte} in «via»), ${r.parole} parole, ${r.sillabe} sillabe ÷ ${virgola(r.velocita)} al secondo = ${virgola(r.parlato_s)} s di voce · pause dentro le frasi ${virgola(r.pause_dentro_s)} s · pause fra le frasi ${virgola(r.pause_s)} s · coda ${virgola(r.coda_s, 1)} s`);
     if (durata === "rosso") {
       righe.push(`   Cosa fare: togli almeno ${r.sillabe_da_togliere} sillabe (circa ${Math.ceil(r.sillabe_da_togliere / 1.8)} parole), oppure metti una frase in «via».`);
       if (r.togliendo.length) {
         righe.push("   Da sola in «via» basta una di queste:");
         for (const x of r.togliendo.slice(0, 3)) righe.push(`     · «${x.frase}» → ${virgola(x.stima_s)} s`);
       } else righe.push("   Nessuna frase da sola basta: servono più tagli.");
-      righe.push("   Non genero niente. L'unica via d'uscita è un campo «deroga_durata» nel copione, con la frase di Nicola, la data e l'ora.");
+      righe.push("   Non genero niente. L'unica via d'uscita è un campo «deroga_durata» nel copione, con la frase di Nicola, la data e l'ora, e «fino_a».");
     }
   }
   if (r.testo && !r.testo.ok) {
@@ -228,31 +301,24 @@ export function codice(r) {
   return r.verdetto === "verde" || r.verdetto === "deroga" ? 0 : 2;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const arg = process.argv.slice(2);
-  const valore = (nome) => { const i = arg.indexOf(nome); return i >= 0 ? arg[i + 1] : undefined; };
-  const json = arg.includes("--json");
-  const testo = valore("--testo");
-  const tettoArg = valore("--tetto");
-  const percorso = arg.find((a, i) => !a.startsWith("--") && !["--testo", "--tetto"].includes(arg[i - 1]));
-  const esci = (r, nome) => {
-    if (json) console.log(JSON.stringify(r, null, 1));
-    else console.log(referto(r, nome));
-    process.exit(codice(r));
-  };
-  if (!percorso) {
-    console.error("Uso: node cervello/durata-copione.mjs <copione.json> [--json] [--testo \"<testo>\"] [--tetto 29.5]");
-    process.exit(2);
-  }
+/**
+ * Il controllo completo che fa chi sta per pagare: legge il copione, stima, confronta il testo.
+ * Ritorna { codice: 0|1|2, referto, r }. Lo usano il comando qui sotto, voce.mjs e genera-voce.mjs.
+ */
+export function controllaPrimaDiPagare(percorso, { testo, tetto = TETTO, adessoMs = Date.now() } = {}) {
+  const nome = basename(String(percorso ?? "copione"));
   let copione;
   try {
     copione = JSON.parse(readFileSync(percorso, "utf8"));
   } catch (e) {
-    esci({ misurabile: false, perche: `non riesco a leggere ${percorso} (${e.code || e.message})`, verdetto: "non-misurato", avvisi: [], deroga: null }, basename(String(percorso)));
+    const r = { misurabile: false, perche: `non riesco a leggere ${percorso} (${e.code || e.message})`, verdetto: "non-misurato", avvisi: [], deroga: null };
+    return { codice: 2, referto: referto(r, nome), r };
   }
-  const tetto = tettoArg === undefined ? TETTO : Number(tettoArg);
-  if (!Number.isFinite(tetto) || tetto <= 0) esci({ misurabile: false, perche: `il tetto «${tettoArg}» non è un numero di secondi`, verdetto: "non-misurato", avvisi: [], deroga: null }, basename(percorso));
-  const r = stimaDurata(copione, { tetto });
+  if (!Number.isFinite(tetto) || tetto <= 0) {
+    const r = { misurabile: false, perche: `il tetto «${tetto}» non è un numero di secondi`, verdetto: "non-misurato", avvisi: [], deroga: null };
+    return { codice: 2, referto: referto(r, nome), r };
+  }
+  const r = stimaDurata(copione, { tetto, adessoMs });
   if (testo !== undefined) {
     // Il testo che si paga deve venire dal copione misurato. Se il copione è già rosso resta rosso
     // (e lo dico insieme); se è verde, un testo che non viene da lì vuol dire «non ho misurato».
@@ -260,5 +326,21 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     r.testo = t;
     if (!t.ok && r.verdetto !== "rosso") r.verdetto = "non-misurato";
   }
-  esci(r, basename(percorso));
+  return { codice: codice(r), referto: referto(r, nome), r };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const arg = process.argv.slice(2);
+  const valore = (nome) => { const i = arg.indexOf(nome); return i >= 0 ? arg[i + 1] : undefined; };
+  const json = arg.includes("--json");
+  const testo = valore("--testo");
+  const tettoArg = valore("--tetto");
+  const percorso = arg.find((a, i) => !a.startsWith("--") && !["--testo", "--tetto"].includes(arg[i - 1]));
+  if (!percorso) {
+    console.error("Uso: node cervello/durata-copione.mjs <copione.json> [--json] [--testo \"<testo>\"] [--tetto 29.5]");
+    process.exit(2);
+  }
+  const esito = controllaPrimaDiPagare(percorso, { testo, tetto: tettoArg === undefined ? TETTO : Number(tettoArg) });
+  console.log(json ? JSON.stringify(esito.r, null, 1) : esito.referto);
+  process.exit(esito.codice);
 }

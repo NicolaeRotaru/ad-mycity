@@ -18,6 +18,10 @@
 #       lezione, non una taratura. Misurate il 5/12 sera sulla voce F (F-donna-parlato.mp3 + copione-F.json): la rifinitura di oggi
 #       +1,07 dB, quella vecchia −1,54 dB (il direttore della voce, su 2-5 kHz: −1,6). Sulle prese finte della prova: rumore rosa
 #       +1,11 / −0,74, voce finta +0,82 / −1,69. Il margine più stretto è il rosa con la catena vecchia: 0,24 dB oltre la soglia.
+#       Gli acuti (collaudo del 5/12 sera, V9): la stessa misura sulla banda 4-10 kHz, ROSSA se la rifinitura la abbassa di oltre
+#       1 dB. «Scaldare» tagliando gli acuti è la mossa più naturale, e la catena del 5/12 tagliava −2 dB sopra 8 kHz. Soglia tarata
+#       sulla voce F col modello della catena (che coincide con ffmpeg): rifinitura di oggi −0,21 dB (margine 0,79), catena vecchia
+#       −1,81, un highshelf −2 dB a 8 kHz −1,01, un lowpass a 5 kHz −6,21. Una voce sola: la soglia va riguardata alla prima presa nuova.
 #   (b) velocità: il rapporto fra la frase lunga (almeno 9 sillabe) più veloce e la più lenta, in sillabe al secondo;
 #   (c) tono: quanto scende il tono mediano della seconda metà rispetto alla prima, in semitoni (tono.py).
 #   (b) e (c) sono SOLO AVVISI: la presa di oggi aveva le frasi lunghe fra 5 e 6,75 sillabe al secondo e un calo di 1,4 semitoni,
@@ -26,14 +30,16 @@
 # numpy, niente ffmpeg) e lo prova cervello/test/voce-presenza.test.mjs. La catena di ffmpeg sta in CATENA_RIFINITURA, una volta sola.
 #
 # Uso: python3 -I parlato.py <registrazione.mp3> <cartella di uscita> <copione.json>
+#      python3 -I parlato.py --catena      → stampa CATENA_RIFINITURA (prova-voce.sh la prende da qui: una fonte sola)
 # copione.json: {"frasi": [...], "via": [frasi da togliere], "pausa": {frase: secondi dopo}, "pausa_base": 0.30,
 #                "punti": {"parole dentro una frase": "frase"}, "origine": "testo per battute.json"}
 # Exit: 0 = voce pronta e presenza tenuta (intera.mp3 + battute.json)
 #       1 = ROSSO, la rifinitura toglie presenza: i file escono come intera-presenza-persa.mp3 e battute-presenza-persa.json,
 #           così il montaggio non li prende al posto di quelli buoni (e un intera.mp3 buono già nella cartella resta com'era)
-#       2 = non ho potuto: la registrazione non ha le pause fra le frasi del copione, o la presenza non si misura
-#           (file con -non-misurata nel nome). Non misurato non è verde.
-import importlib.util, json, math, os, re, subprocess, sys
+#       2 = non ho potuto: manca numpy o ffmpeg, la presa o la cartella non ci sono, il copione non si legge o ha pause che non
+#           sono secondi ≥ 0, la registrazione non ha le pause fra le frasi del copione, ffmpeg si ferma, o la presenza non si
+#           misura (file con -non-misurata nel nome). Non misurato non è verde, e non è nemmeno «presenza persa».
+import importlib.util, json, math, os, re, shutil, subprocess, sys
 
 SR = 44100
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -42,6 +48,8 @@ CATENA_RIFINITURA = 'highpass=f=70,equalizer=f=210:t=q:w=0.9:g=1,equalizer=f=300
 BANDA_PRESENZA = (2000.0, 4000.0)
 BANDA_VOCE = (70.0, 14000.0)
 SOGLIA_PRESENZA_DB = -0.5  # rosso se la rifinitura abbassa la banda della presenza di oltre 0,5 dB
+BANDA_ACUTI = (4000.0, 10000.0)
+SOGLIA_ACUTI_DB = -1.0     # rosso se la rifinitura abbassa gli acuti di oltre 1 dB (tarata sulla voce F, vedi sopra)
 FRASE_LUNGA = 9            # sillabe: con 9 la presa F del 4/12 ha le 10 frasi lunghe contate dal direttore della voce
 STANZA_DB = -24            # bagnato della stanza (era −19: più vicina)
 
@@ -62,16 +70,35 @@ def quota_banda_db(potenze, freq, banda=BANDA_PRESENZA, voce=BANDA_VOCE):
     return 10 * math.log10(b / t)
 
 
-def presenza(potenze_grezza, potenze_rifinita, freq, soglia=SOGLIA_PRESENZA_DB):
-    """(a) La rifinitura toglie presenza? Confronta la quota 2-4 kHz della voce rifinita con quella della presa grezza."""
-    g = quota_banda_db(potenze_grezza, freq)
-    r = quota_banda_db(potenze_rifinita, freq)
-    base = {'banda_hz': list(BANDA_PRESENZA), 'rispetto_a_hz': list(BANDA_VOCE), 'soglia_db': soglia}
+def confronto_banda(potenze_grezza, potenze_rifinita, freq, banda, soglia):
+    """Quota di una banda nella voce rifinita contro la presa grezza, in dB: rosso se scende più della soglia."""
+    g = quota_banda_db(potenze_grezza, freq, banda)
+    r = quota_banda_db(potenze_rifinita, freq, banda)
+    base = {'banda_hz': list(banda), 'rispetto_a_hz': list(BANDA_VOCE), 'soglia_db': soglia}
     if g is None or r is None:
         return {**base, 'verdetto': 'non misurata', 'perche': 'nessuna energia nella banda o nella voce'}
     delta = r - g
     return {**base, 'grezza_db': round(g, 2), 'rifinita_db': round(r, 2), 'delta_db': round(delta, 2),
             'verdetto': 'rosso' if delta < soglia else 'verde'}
+
+
+def presenza(potenze_grezza, potenze_rifinita, freq, soglia=SOGLIA_PRESENZA_DB, soglia_acuti=SOGLIA_ACUTI_DB):
+    """(a) La rifinitura toglie presenza? Banda 2-4 kHz (i campi in cima) e acuti 4-10 kHz («acuti»).
+    «verdetto» è il verdetto di tutti e due: rosso se uno dei due è rosso, «non misurata» se uno dei due non si misura."""
+    p = confronto_banda(potenze_grezza, potenze_rifinita, freq, BANDA_PRESENZA, soglia)
+    a = confronto_banda(potenze_grezza, potenze_rifinita, freq, BANDA_ACUTI, soglia_acuti)
+    v = [p['verdetto'], a['verdetto']]
+    tutto = 'non misurata' if 'non misurata' in v else 'rosso' if 'rosso' in v else 'verde'
+    return {**p, 'verdetto_banda': p['verdetto'], 'acuti': a, 'verdetto': tutto}
+
+
+def pause_storte(cop):
+    """Le pause del copione devono essere secondi da zero in su: una pausa negativa taglia le parole (collaudo V7)."""
+    ok = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v >= 0
+    storte = [f'«{k}» = {v!r}' for k, v in (cop.get('pausa') or {}).items() if not ok(v)]
+    if 'pausa_base' in cop and not ok(cop['pausa_base']):
+        storte.append(f"pausa_base = {cop['pausa_base']!r}")
+    return storte
 
 
 def rapporto_velocita(battute, minimo=FRASE_LUNGA):
@@ -201,11 +228,46 @@ def _v(x, cifre=2):
 
 
 def main(argv):
-    import numpy as np
+    """Controlla che si possa lavorare, poi lavora. Ogni impedimento esce 2: l'1 vuol dire solo «presenza persa»."""
+    if len(argv) == 2 and argv[1] == '--catena':
+        print(CATENA_RIFINITURA)
+        return 0
     if len(argv) != 4:
         print('Uso: python3 -I parlato.py <registrazione.mp3> <cartella di uscita> <copione.json>', file=sys.stderr)
         return 2
-    src, out, cop = argv[1], argv[2].rstrip('/'), json.load(open(argv[3]))
+    def non_posso(perche):
+        print(f'Non ho potuto preparare la voce: {perche}. Non è un rosso della presenza: è un lavoro non fatto.', file=sys.stderr)
+        return 2
+    try:
+        import numpy  # noqa: F401
+    except ImportError:
+        return non_posso('manca numpy (pip install numpy)')
+    if not shutil.which('ffmpeg'):
+        return non_posso('manca ffmpeg')
+    src, out = argv[1], argv[2].rstrip('/')
+    if not os.path.isfile(src):
+        return non_posso(f'la registrazione {src} non c\'è')
+    if not os.path.isdir(out):
+        return non_posso(f'la cartella di uscita {out} non c\'è: creala prima')
+    try:
+        cop = json.load(open(argv[3]))
+    except (OSError, ValueError) as e:
+        return non_posso(f'il copione {argv[3]} non si legge ({e})')
+    if not isinstance(cop, dict) or not isinstance(cop.get('frasi'), list) or not cop['frasi']:
+        return non_posso('il copione non ha l\'elenco «frasi»')
+    storte = pause_storte(cop)
+    if storte:
+        return non_posso('pause che non sono secondi da zero in su: ' + ', '.join(storte))
+    try:
+        return _prepara(src, out, cop)
+    except subprocess.CalledProcessError as e:
+        return non_posso(f'ffmpeg si è fermato ({e})')
+    except Exception as e:  # un guasto non è «presenza persa»: lo dico com'è, con l'uscita 2
+        return non_posso(f'{type(e).__name__}: {e}')
+
+
+def _prepara(src, out, cop):
+    import numpy as np
     x = decodifica(src)
     FINE = len(x) / SR
 
@@ -379,17 +441,24 @@ def main(argv):
         print(f"velocità (avviso): frasi lunghe da {_v(vel['piu_lenta']['sillabe_al_secondo'])} a {_v(vel['piu_veloce']['sillabe_al_secondo'])} sillabe al secondo, rapporto {_v(vel['rapporto'])}")
     if ton.get('calo_st') is not None:
         print(f"tono (avviso): la seconda metà scende di {_v(ton['calo_st'])} semitoni rispetto alla prima ({_v(ton['prima_hz'], 1)} → {_v(ton['seconda_hz'], 1)} Hz)")
+    piu = lambda d: ('+' if d >= 0 else '') + _v(d)
+    ac = pres.get('acuti', {})
     if pres['verdetto'] == 'verde':
-        print(f"presenza 2-4 kHz: {_v(pres['grezza_db'])} → {_v(pres['rifinita_db'])} dB ({'+' if pres['delta_db'] >= 0 else ''}{_v(pres['delta_db'])} dB): la rifinitura non toglie squillo")
+        print(f"presenza 2-4 kHz: {_v(pres['grezza_db'])} → {_v(pres['rifinita_db'])} dB ({piu(pres['delta_db'])} dB); acuti 4-10 kHz "
+              f"{piu(ac['delta_db'])} dB: la rifinitura non toglie squillo")
         return 0
     if pres['verdetto'] == 'rosso':
-        print(f"ROSSO: la rifinitura toglie {_v(-pres['delta_db'])} dB di presenza fra 2 e 4 kHz ({_v(pres['grezza_db'])} → {_v(pres['rifinita_db'])} dB, "
-              f"il limite è {_v(-SOGLIA_PRESENZA_DB, 1)} dB). È la voce «anestetizzata» del 5/12. Ho scritto intera-presenza-persa.mp3 e "
+        perso = []
+        if pres['verdetto_banda'] == 'rosso':
+            perso.append(f"{_v(-pres['delta_db'])} dB di presenza fra 2 e 4 kHz ({_v(pres['grezza_db'])} → {_v(pres['rifinita_db'])} dB, il limite è {_v(-SOGLIA_PRESENZA_DB, 1)} dB)")
+        if ac.get('verdetto') == 'rosso':
+            perso.append(f"{_v(-ac['delta_db'])} dB di acuti fra 4 e 10 kHz ({_v(ac['grezza_db'])} → {_v(ac['rifinita_db'])} dB, il limite è {_v(-SOGLIA_ACUTI_DB, 1)} dB)")
+        print(f"ROSSO: la rifinitura toglie {' e '.join(perso)}. È la voce «anestetizzata» del 5/12. Ho scritto intera-presenza-persa.mp3 e "
               f"battute-presenza-persa.json, non intera.mp3: cambia CATENA_RIFINITURA, non il limite.", file=sys.stderr)
         return 1
-    print(f"Non ho potuto misurare la presenza ({pres.get('perche', '')}): file scritti con -non-misurata nel nome. Non misurato non è verde.", file=sys.stderr)
+    perche = pres.get('perche') or ac.get('perche') or ''
+    print(f"Non ho potuto misurare la presenza ({perche}): file scritti con -non-misurata nel nome. Non misurato non è verde.", file=sys.stderr)
     return 2
-
 
 if __name__ == '__main__':
     sys.exit(main(sys.argv))

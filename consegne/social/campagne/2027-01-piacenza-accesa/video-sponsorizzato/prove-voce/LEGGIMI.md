@@ -32,7 +32,7 @@ Le frasi sono: «Il sei gennaio queste luci si spengono. E arriva gennaio. La ge
 - A, B e C: ElevenLabs v3 (voci premade `EXAVITQu4vr4xnSDxMaL`, `XrExE9yKIg1WjnnlVkGX`, `JBFqnCBsd6RMkjVDRZzb`), passando dall'AI Gateway di Vercel. D: `microsoft/mai-voice-2.1`. E: `fish-audio/s3-pro-free`. Oggi: Kokoro-82M `if_sara`.
 - Costo: zero, rientrano nella quota gratuita dell'AI Gateway. Gemini TTS chiede credito a pagamento e non è stato usato.
 - «Quanto sale e scende»: deviazione standard dell'altezza della voce, in semitoni, misurata da `tono.py`. «Parole capite»: trascrizione con `fish-audio/transcribe-2-pro`, tutte le parole giuste per A, B, C, D e per la voce di oggi.
-- Per rifarle: `NODE_USE_ENV_PROXY=1 node voce.mjs elevenlabs/eleven-v3 <voce> <file.mp3> "<testo>"`.
+- Per rifarle: `NODE_USE_ENV_PROXY=1 node voce.mjs --copione <copione.json> elevenlabs/eleven-v3 <voce> <file.mp3> "<testo>"`. Dal 5/12 sera senza copione non parte, e con un copione oltre 29,5 s non paga.
 
 ## La voce scelta (2026-12-04 21:10)
 
@@ -61,8 +61,8 @@ Nicola ha ascoltato `lancio-A-parlato.mp4` e ha scritto: «La voce umana nuova �
 
 Nicola ha firmato «Fai partire i 6 freni». Due toccano la voce dei reel e stanno qui.
 
-**La durata si misura prima di spendere.** `prova-voce.sh` ora vuole il copione: `bash prova-voce.sh <cartella> <copione.json> [v4]`. Prima di guardare il credito stima quanto durerà il reel: sillabe ÷ 5,42 al secondo, più le pause, più 0,9 s di coda. Sopra 29,5 s si ferma e non genera niente. Esempio: il copione 3 di stasera fa 31,76 s, rosso; col piano B («Entrare è gratis.» in `via`) 30,50 s, ancora rosso. La sola via d'uscita è un campo `deroga_durata` nel copione, con la frase di Nicola, la data e l'ora. Il comando da solo: `node cervello/durata-copione.mjs <copione.json>`.
+**La durata si misura prima di spendere.** Il freno sta nella porta che paga, `voce.mjs`, che ora vuole `--copione`; `prova-voce.sh` (`bash prova-voce.sh <cartella> <copione.json> [v4]`, testo in `testo-prova.txt`) lo controlla anche prima del credito. La stima: sillabe ÷ 5,42 al secondo, più le pause dentro le frasi (0,4 s per un punto a metà, 0,3 per «...» o «:», 0,2 per una virgola), più quelle fra le frasi, più 0,9 s di coda. Sopra 29,5 s si ferma e non genera niente. Esempio: il copione 3 di stasera fa 33,56 s, rosso; col piano B («Entrare è gratis.» in `via`) 32,30 s, ancora rosso. La sola via d'uscita è un campo `deroga_durata` nel copione, con la frase di Nicola, la data e l'ora, e `fino_a`, i secondi concessi. Il comando da solo: `node cervello/durata-copione.mjs <copione.json>`.
 
-**La rifinitura non deve togliere presenza.** `parlato.py` scrive in `battute.json` un referto `prosodia`. Se la rifinitura abbassa la banda 2-4 kHz di oltre 0,5 dB esce 1, e i file si chiamano `intera-presenza-persa.mp3` e `battute-presenza-persa.json`, così il montaggio non li prende. Sulla voce F la rifinitura di oggi dà +1,07 dB, quella vecchia −1,54 dB. Velocità e tono nel referto sono solo avvisi, da tarare sulle tre prove di voce.
+**La rifinitura non deve togliere presenza.** `parlato.py` scrive in `battute.json` un referto `prosodia`. Se la rifinitura abbassa la banda 2-4 kHz di oltre 0,5 dB, o gli acuti 4-10 kHz di oltre 1 dB, esce 1, e i file si chiamano `intera-presenza-persa.mp3` e `battute-presenza-persa.json`, così il montaggio non li prende. Sulla voce F la rifinitura di oggi dà +1,07 dB di presenza e −0,24 dB di acuti, quella vecchia −1,54 dB di presenza. Se non può lavorare (manca numpy o ffmpeg, manca la presa) esce 2, non 1. Velocità e tono nel referto sono solo avvisi, da tarare sulle tre prove di voce.
 
-Le prove: `node --test cervello/test/durata-copione.test.mjs cervello/test/voce-presenza.test.mjs`.
+Le prove: `node --test cervello/test/durata-copione.test.mjs cervello/test/voce-presenza.test.mjs cervello/test/voce-presenza-vera.test.mjs` (la terza ha bisogno di ffmpeg e numpy: senza, si dichiara non eseguita).
