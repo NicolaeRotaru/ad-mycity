@@ -11,4 +11,8 @@
 - **Niente id di altre voci nei messaggi di commit** (`guardia-ramo` li ferma, e serve una firma di Nicola).
 - **Mai** gli strumenti del database vero, della messa online o di Stripe, né tu né i tuoi subagenti: mettilo nel mandato di ogni subagente.
 - **Al massimo 6 subagenti** se hai solo minori, 8 se hai gravi. Workflow vietato.
-- **I controlli li lanci tu e mi mandi l'uscita.** Questa regia non legge il sito. Prima di «finito» lancia dal clone di ad-mycity `guardia-ramo` e `valida-referto` sul tuo ramo, poi incolla nel messaggio finale le due ultime righe di ciascuno, con la punta (`git rev-parse HEAD`) e la testa del referto. Se un comando ti è negato, scrivilo e vai avanti.
+- **I controlli li lanci tu e mi mandi l'uscita.** Questa regia non legge il sito.
+  - Prima di «finito» lanci due controlli dal clone di ad-mycity, sul tuo ramo: `guardia-ramo` e `valida-referto`.
+  - Nel messaggio finale incolli le ultime due righe di ciascuno.
+  - Nello stesso messaggio scrivi la punta del ramo (`git rev-parse HEAD`) e la testa scritta nel referto.
+  - Se un comando ti è negato, lo scrivi e vai avanti.

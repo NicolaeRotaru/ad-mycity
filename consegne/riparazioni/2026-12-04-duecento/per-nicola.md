@@ -17,6 +17,8 @@ Ogni risposta fa entrare una voce in un'onda successiva.
 Le porta a Nicola l'AD, quando vuole lui: la regia non si ferma per queste.
 
 ## Cosa devi fare
+Chi la legge: l'AD, che porta queste domande a Nicola quando lui vuole (messaggio dell'AD alla regia del 5/12 alle 08:00).
+Per questo non c'è una riga in AZIONI-IN-ATTESA.md: la coda è dell'AD.
 Niente adesso. Quando Nicola risponde, la risposta va in un file per `perimetro --risposte`.
 
 ## Cosa non ho verificato
@@ -92,3 +94,7 @@ Non li ho riletti sul codice di main del sito @ ffc6eae5eeae.
   Sulla base public/manifest.json non ha più `orientation` e ha già `"id": "/"` (riga 5) e `display_override` (riga 8): quella parte è già riparata. Mancano solo le `screenshots`, che vogliono due schermate VERE dell'app (PNG, una `form_factor: narrow` e una `wide`, con `sizes`): in public/ non ce ne sono e non si inventano. Nicola le fornisce (o approva quelle fatte sul sito vero), poi si aggiungono a public/ e al…
 - **R08-014** (minore): il cliente legge «il tuo rider» e il negozio legge «cliente» al posto dei nomi, perché le due strade nuove per i nomi non esistono nel database vero
   Nicola: nel database vero (non l'ho guardato, divieto) controllare con `select to_regclass('public.nomi_pubblici') as vista, to_regprocedure('public.nomi_dei_clienti_del_negozio(uuid[])') as funzione;`. Se la vista manca: applicare migrations/164_i_nomi_pubblici_dopo_la_161.sql (va dopo la 161); se la 709 è già applicata la vista c'è già e la 164 NON va rilanciata (la sua DROP VIEW toglierebbe il filtro…
+
+### Tolta dall'onda C perché aspetta un segreto su GitHub (1)
+- **R01-009** (minore): le foto nuove dei resi escono dalla copia delle foto che gira sempre.
+  Il codice c'è già. La copia di ogni giorno ha bisogno della chiave di servizio come segreto del deposito su GitHub, e quel segreto oggi manca. Metterlo è di Nicola.
