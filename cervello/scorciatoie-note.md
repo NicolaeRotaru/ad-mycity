@@ -267,8 +267,15 @@ del sito (`cervello/prediagnosi.mjs`), dove un testo pubblicato per sbaglio non 
     diventata rossa. Nessun file in `.github/workflows/` cita `creativi/`: le prove di quella cartella non
     girano nella CI. *Cura: quando cambi un programma usato da altri, lanci anche le prove di chi lo usa
     (cerca il suo nome con `grep -rl`). Portare le prove di `creativi/` nella CI è un debito dichiarato: è una
-    modifica alla macchina, vale con la firma di Nicola.*
+    modifica alla macchina, vale con la firma di Nicola.* *(6/12: debito pagato dopo la firma «fai partire i 6
+    freni»: `.github/workflows/test-creativi.yml`, con la prova `cervello/test/prove-dei-video-nella-ci.test.mjs`.)*
 45. **La skill nuova che la macchina non vede.** Una skill nuova sotto `.claude/skills/` non entra nel repo
     senza la riga `!.claude/skills/<nome>` nel `.gitignore`. Il test `mappa-in-bacheca` resta rosso finché la
     skill non ha la sua spiegazione in `cervello/censimento-macchina.mjs`. *Cura: le due righe vanno nello
     stesso commit che crea la skill.*
+46. **Il verde della pipe.** *(Aggiunta del 6/12, dal collaudo del freno delle clip nella CI.)* Su GitHub un passo
+    senza `shell:` scritta gira con `bash -e {0}`, senza pipefail. Così `node --test … | tee log` prende il codice
+    di uscita di `tee`, cioè 0: una prova rossa esce verde. La prima consegna lo provava con una shell scelta da
+    lei, quindi la prova era verde e il workflow era rotto. *Cura: nel workflow la shell si scrive
+    (`shell: bash` dà `bash --noprofile --norc -e -o pipefail {0}`); la prova ricava la shell dal YAML come fa
+    GitHub, non la sceglie lei.*

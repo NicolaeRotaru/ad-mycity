@@ -1,6 +1,6 @@
 ---
 data: 2026-12-05 19:50
-aggiornato: 2026-12-06 00:56
+aggiornato: 2026-12-06 00:54
 tipo: copione-reel
 marchio: mycity
 campagna: piacenza-resta-accesa
