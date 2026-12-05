@@ -2754,3 +2754,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
   - «ti risponde Nicola» solo se risponde lui di persona a ogni ENTRO;
   - dire «anche dei clienti di sempre».
 - **Lezione del direttore creativo:** una frase vera nel reel diventa falsa se la chat dopo non la mantiene. Il primo messaggio di risposta non deve proporre abbonamenti.
+
+## 2026-12-05 17:30 — Nicola firma le frasi nuove del video del lancio (🔴 firmato)
+- **Cosa:** «si» al copione di 12 frasi in `FRASI-NUOVE.md`, a «ti risponde Nicola» e ad «anche dei clienti di sempre».
+- **Conseguenza:** Nicola risponde di persona a ogni messaggio ENTRO. Il primo messaggio di risposta non propone abbonamenti.
+- **Blocco trovato subito dopo:** il credito dell'AI Gateway di Vercel, da cui passa la voce di ElevenLabs, è a -0,011 $ (usati 5,00 $ su 5). Senza ricarica non si registra la voce nuova. Accodata la richiesta a Nicola.
+- **Intanto, senza spesa:** testo parlato nuovo, `parlato.py` che trova da solo le pause, montaggio preparato sulle 12 frasi, serranda corta sul pezzo pulito.
