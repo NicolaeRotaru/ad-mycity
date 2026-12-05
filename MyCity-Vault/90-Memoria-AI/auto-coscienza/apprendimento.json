@@ -1,6 +1,6 @@
 {
  "data": "2026-07-03 06:28",
- "aggiornato": "2026-12-04 21:50",
+ "aggiornato": "2026-12-05 22:10",
  "lezioni": [
   {
    "id": "L-2026-0814-002",
@@ -12395,6 +12395,290 @@
    "gate": "cervello/test/ondata-sito.test.mjs",
    "promosso_il": "2026-11-16 01:34",
    "cristallizzato_in": "memoria-persistente"
+  },
+  {
+   "id": "L-2026-1205-01",
+   "data": "2026-12-05 22:10",
+   "nato": "2026-12-05",
+   "ultima_conferma": "2026-12-05 22:10",
+   "stato": "attiva",
+   "confidenza": 0.9,
+   "evidenze": 7,
+   "fonte": "errore ripetuto, sessione del reel «Piacenza resta accesa», 4-5/12/2026",
+   "reparto": "AD",
+   "tag": [
+    "orario",
+    "memoria",
+    "freno"
+   ],
+   "caso_studio_nicola": false,
+   "testo": "**L'ora si legge, non si stima.** Il 5/12 ho scritto nei frontmatter almeno sei ore più avanti di quella vera: SINTESI «20:05» alle 19:24, psicologo «19:50» alle 19:22, vendite «19:40» alle 19:22, SCALETTA «17:45» alle 17:40, e dopo averle corrette voce.md «19:50» alle 19:36. Il freno, costruito lo stesso giorno, ne ha trovate altre tre nei collaudi del generatore (19:20, 01:20, 03:00 scritte prima). La regola dell'orario era scritta in CLAUDE.md, e una frase non mi aveva fermato.",
+   "regola": "Prima di scrivere un'ora: `TZ=Europe/Rome date '+%Y-%m-%d %H:%M'`. Prima di salvare: `node cervello/ora-non-futura.mjs` (rosso se il frontmatter dichiara un'ora oltre 3 minuti dopo il minimo fra adesso e l'ultima modifica del file).",
+   "gate": "cervello/test/ora-non-futura.test.mjs"
+  },
+  {
+   "id": "L-2026-1205-02",
+   "data": "2026-12-05 22:10",
+   "nato": "2026-12-05",
+   "ultima_conferma": "2026-12-05 22:10",
+   "stato": "attiva",
+   "confidenza": 0.85,
+   "evidenze": 2,
+   "fonte": "correzione di Nicola, sessione del reel «Piacenza resta accesa», 4-5/12/2026",
+   "reparto": "ai-video",
+   "tag": [
+    "correzione",
+    "video",
+    "materiale"
+   ],
+   "caso_studio_nicola": true,
+   "testo": "**«Video» per Nicola vuol dire immagini vere o realistiche che si muovono.** Il 4/12 gli ho consegnato un reel in grafica disegnata, costo zero, verde a tutti i controlli. Risposta delle 18:36: «Bellissimo il video, però pensavo che fosse animato, così gli altri reel, video realistico, non so come spiegartelo». Subito dopo ha scelto «Clip video vere, tetto 3 $». Il montaggio gli era piaciuto: il difetto era il materiale, deciso da me senza chiedere.",
+   "regola": "Se Nicola non dice altro, un video è fatto di riprese vere o realistiche. Se la strada gratuita è la grafica, lo si chiede PRIMA con una scelta chiusa (materiale, costo, tempo) e un fotogramma da guardare. Standard: skill video-virali, §1 domanda 5. Freno non costruito (debito): un campo «materiale» nella scheda del video."
+  },
+  {
+   "id": "L-2026-1205-03",
+   "data": "2026-12-05 22:10",
+   "nato": "2026-12-05",
+   "ultima_conferma": "2026-12-05 22:10",
+   "stato": "attiva",
+   "confidenza": 0.8,
+   "evidenze": 5,
+   "fonte": "correzione di Nicola, sessione del reel «Piacenza resta accesa», 4-5/12/2026",
+   "reparto": "ai-video",
+   "tag": [
+    "correzione",
+    "voce",
+    "video"
+   ],
+   "caso_studio_nicola": true,
+   "testo": "**Una voce che vende ha un arco: umana è il pavimento.** Il 5/12 alle 07:41 Nicola ha firmato la voce letta d'un fiato («tienila così»). Alle 19:18: «sembra che è anestetizzata… alternare la velocità, il tono… più energica». Misurata la presa: le 10 frasi lunghe fra 5 e 6,75 sillabe al secondo, tono su e giù 12 volte su 15 senza crescere, una sola parola che spicca in 34 s, tono che cala di 1,4 semitoni nella seconda metà, rifinitura che toglieva 1,6 dB di presenza. Avevo corretto il difetto di prima su un asse solo (naturale e caldo), senza un obiettivo misurato per l'energia.",
+   "regola": "Prima di mandare una voce a Nicola si guarda l'arco: velocità che cambia fra le frasi, un solo punto più alto, niente calo nel finale, presenza non tolta dalla rifinitura. Regia scritta nel testo per ElevenLabs v3, prese a confronto con stability 0 e 0,5. Standard: video-virali §9. Freno non costruito (debito): un referto di prosodia in parlato.py, rosso se la rifinitura abbassa la banda 2-4 kHz di oltre 0,5 dB; le altre soglie vanno tarate sulle tre prove di voce."
+  },
+  {
+   "id": "L-2026-1205-04",
+   "data": "2026-12-05 22:10",
+   "nato": "2026-12-05",
+   "ultima_conferma": "2026-12-05 22:10",
+   "stato": "attiva",
+   "confidenza": 0.8,
+   "evidenze": 2,
+   "fonte": "correzione di Nicola (chiesta due volte), sessione del reel «Piacenza resta accesa», 4-5/12/2026",
+   "reparto": "content-social",
+   "tag": [
+    "correzione",
+    "frasi",
+    "titolari"
+   ],
+   "caso_studio_nicola": true,
+   "testo": "**Le frasi devono far scrivere, non solo essere senza equivoci.** Il 5/12 alle 16:48 Nicola ha chiesto frasi migliori: la prima riunione ha tolto gli equivoci («solo sui clienti nuovi», «entro quando») e il copione è stato firmato alle 17:29. Alle 19:18 l'ha richiesto più preciso: «frasi che la persona abbia davvero voglia di iscriversi… va subito a iscriversi». La seconda riunione ha provato i copioni su tre titolari immaginari: 3 su 5 il copione in uso, 4,5 il nuovo. La causa: chiarezza e verità trattate come obiettivo invece che come base.",
+   "regola": "Il brief di una riunione sulle frasi copia la richiesta di Nicola alla lettera e fissa un'azione (chi guarda scrive subito). Ogni frase dà un motivo in cassa, porta una prova o toglie una fatica. Il copione si prova su almeno tre titolari diversi con «a quale scriveresti?». Le undici regole: video-virali §1, «Le frasi che fanno scrivere il titolare». Non è un freno automatico: il desiderio non lo misura un comando."
+  },
+  {
+   "id": "L-2026-1205-05",
+   "data": "2026-12-05 22:10",
+   "nato": "2026-12-05",
+   "ultima_conferma": "2026-12-05 22:10",
+   "stato": "attiva",
+   "confidenza": 0.85,
+   "evidenze": 3,
+   "fonte": "correzione di Nicola, sessione del reel «Piacenza resta accesa», 4-5/12/2026",
+   "reparto": "ai-video",
+   "tag": [
+    "correzione",
+    "voce"
+   ],
+   "caso_studio_nicola": true,
+   "testo": "**La voce si legge in una presa sola, mai frase per frase.** Il 3/12 e il 4/12, tre volte: «molto robotica», «una voce morta, robotica… non esprime emozioni», «È robotica la voce, non è possibile renderla più umana e fluida?». Le voci erano generate una frase alla volta. Letta tutta d'un fiato con ElevenLabs v3 e tagliata solo lungo le pause, il 5/12 alle 07:41: «La voce umana nuova è bellissima». La procedura Premium (`genera-voce.mjs`) fa ancora una frase alla volta.",
+   "regola": "Testo scritto come si parla, una presa sola, poi parlato.py taglia solo nelle pause e non accelera. Standard: video-virali §9. contenuti-premium ora rimanda lì; aggiornare genera-voce.mjs è una modifica alla macchina, da firmare."
+  },
+  {
+   "id": "L-2026-1205-06",
+   "data": "2026-12-05 22:10",
+   "nato": "2026-12-05",
+   "ultima_conferma": "2026-12-05 22:10",
+   "stato": "attiva",
+   "confidenza": 0.85,
+   "evidenze": 7,
+   "fonte": "correzione di Nicola, sessione del reel «Piacenza resta accesa», 4-5/12/2026",
+   "reparto": "AD",
+   "tag": [
+    "correzione",
+    "tempi",
+    "comunicazione"
+   ],
+   "caso_studio_nicola": true,
+   "testo": "**Il tempo va accanto al prezzo, e a ogni tappa un messaggio.** Fra il 4 e il 5/12 Nicola ha chiesto sei volte se il video era pronto o cosa stavo facendo, e il 4/12 alle 21:30 ha scritto «Perche ci impieghi così tanto solo per un video? Pensavo che ci impiegavi 15 minuti al massimo». La scelta che aveva firmato diceva «tetto 3 $», non che il lancio vero dura 2,5-3,5 ore.",
+   "regola": "Ogni scelta con un prezzo dice anche il tempo. Prima di un lavoro lungo si dice la durata in ore; a ogni tappa si manda un messaggio breve; un'anteprima si fa vedere presto. Freno non costruito (debito): una regola in si-capisce.mjs per le scelte con un prezzo e senza un tempo."
+  },
+  {
+   "id": "L-2026-1205-07",
+   "data": "2026-12-05 22:10",
+   "nato": "2026-12-05",
+   "ultima_conferma": "2026-12-05 22:10",
+   "stato": "attiva",
+   "confidenza": 0.85,
+   "evidenze": 3,
+   "fonte": "domanda ripetuta di Nicola, sessione del reel «Piacenza resta accesa», 4-5/12/2026",
+   "reparto": "AD",
+   "tag": [
+    "spese",
+    "comunicazione",
+    "vast"
+   ],
+   "caso_studio_nicola": true,
+   "testo": "**Dopo ogni spesa, il totale letto dal credito, senza aspettare la domanda.** Il 4/12 Nicola ha chiesto «dimmi quanto hai consumato per fare il video», il 5/12 «quanto hai speso su vast in totale dall'inizio della sessione e in cosa». I conti non tornavano: la somma delle voci faceva 2,72 $, il credito diceva 2,80 $ spesi su 4; il settimo tentativo valeva 1,30 $ in un posto e 1,32 $ in un altro.",
+   "regola": "Dopo ogni noleggio: costo del pezzo e totale della sessione, letto dal credito (fa fede il credito, non la somma delle voci). Freno non costruito (debito): un registro delle spese scritto da lancia.mjs, con il tetto totale."
+  },
+  {
+   "id": "L-2026-1205-08",
+   "data": "2026-12-05 22:10",
+   "nato": "2026-12-05",
+   "ultima_conferma": "2026-12-05 22:10",
+   "stato": "attiva",
+   "confidenza": 0.9,
+   "evidenze": 3,
+   "fonte": "correzione di Nicola (ripetuta), sessione del reel «Piacenza resta accesa», 4-5/12/2026",
+   "reparto": "AD",
+   "tag": [
+    "correzione",
+    "lingua"
+   ],
+   "caso_studio_nicola": true,
+   "testo": "**Con Nicola sempre in italiano, anche dopo un testo in inglese.** Il 4/12 verso le 00:10 due messaggi a Nicola sono usciti in inglese; il 5/12 alle 07:40 ha dovuto scrivere «Parla in italiano». In tutti e due i casi venivo da riassunti o rapporti scritti in inglese, che trascinano la lingua.",
+   "regola": "Ogni messaggio a Nicola in italiano, qualunque sia la lingua di ciò che ho appena letto. Freno non costruito (debito): una regola sull'inglese in si-capisce.mjs."
+  },
+  {
+   "id": "L-2026-1205-09",
+   "data": "2026-12-05 22:10",
+   "nato": "2026-12-05",
+   "ultima_conferma": "2026-12-05 22:10",
+   "stato": "attiva",
+   "confidenza": 0.85,
+   "evidenze": 3,
+   "fonte": "errore ripetuto, sessione del reel «Piacenza resta accesa», 4-5/12/2026",
+   "reparto": "content-social",
+   "tag": [
+    "copione",
+    "durata",
+    "voce"
+   ],
+   "caso_studio_nicola": false,
+   "testo": "**Il copione si misura in sillabe prima di firmarlo.** Due volte oltre i 30 secondi dello standard: il 4/12 la presa intera durava 34,1 s (tolte tre frasi per arrivare a 29,1), il 5/12 il copione di 83 parole stimava 32,6 s, e anche il piano B 31,3 s. La riunione aveva scritto una sua soglia («se supera i 32»), diversa da quella dello standard.",
+   "regola": "Stima = sillabe ÷ 5,42 + pause + 0,9 s, sotto i 30 s: circa 75 parole per un reel da 30 s. Se sfora, piano B gratuito col campo «via» del copione. Standard: video-virali §9. Freno non costruito (debito): la stima bloccante in prova-voce.sh, prima di spendere."
+  },
+  {
+   "id": "L-2026-1205-10",
+   "data": "2026-12-05 22:10",
+   "nato": "2026-12-05",
+   "ultima_conferma": "2026-12-05 22:10",
+   "stato": "attiva",
+   "confidenza": 0.9,
+   "evidenze": 7,
+   "fonte": "errore ripetuto, sessione del reel «Piacenza resta accesa», 4-5/12/2026",
+   "reparto": "tecnico-video-ai",
+   "tag": [
+    "vast",
+    "spese",
+    "prova"
+   ],
+   "caso_studio_nicola": false,
+   "testo": "**Una prova pagata corta, presto, invece di ore di prove sul finto.** Il generatore è stato provato solo su un ComfyUI finto (73 più 44 prove). Il 5/12 i primi sei tentativi sulla scheda vera si sono fermati ognuno su un guasto nuovo: la porta, il registro, il compilatore C, la memoria della 5090, il ModelPatcher, il file rife426.pth. Circa 1,48 $ prima del settimo, riuscito (1,32 $); 2,80 $ spesi su 4.",
+   "regola": "Prima di un lancio lungo, un noleggio di pochi centesimi che avvia ComfyUI, apre ogni file di modello, fa una foto e una clip. Dopo un tentativo fallito ci si ferma: una firma per tentativo, dentro il tetto totale. Standard: video-virali §14. Freno non costruito (debito): lancia.mjs che rifiuta --via senza una prova corta riuscita sullo stesso ComfyUI."
+  },
+  {
+   "id": "L-2026-1205-11",
+   "data": "2026-12-05 22:10",
+   "nato": "2026-12-05",
+   "ultima_conferma": "2026-12-05 22:10",
+   "stato": "attiva",
+   "confidenza": 0.85,
+   "evidenze": 13,
+   "fonte": "collaudo indipendente, sessione del reel «Piacenza resta accesa», 4-5/12/2026",
+   "reparto": "montatore-video",
+   "tag": [
+    "misura",
+    "video",
+    "collaudo"
+   ],
+   "caso_studio_nicola": false,
+   "testo": "**Un misuratore di video guarda quello che si vede, non l'etichetta del file.** Il primo collaudo di controlla-reel ha trovato 13 difetti in 4 classi; la prima era fidarsi dei dati del contenitore (file troncato verde, video più corto della musica verde, rotazione ignorata). Il punteggio di scena di ffmpeg non conta i tagli: una dissolvenza valeva 0,039 contro la soglia di 0,12, i lampi contavano come tagli. E il 4/12 avevo bocciato per risoluzione reel che erano a 1080x1920 misurando le copie leggere a 720x1280.",
+   "regola": "Si misurano fotogrammi decodificati, durata vera, rotazione; i tagli li conta controlla-reel.mjs, tarato su reel veri; si misura il file vero, mai la copia ricompressa. Dettagli: scorciatoie-note voci 41-43, video-virali §13."
+  },
+  {
+   "id": "L-2026-1205-12",
+   "data": "2026-12-05 22:10",
+   "nato": "2026-12-05",
+   "ultima_conferma": "2026-12-05 22:10",
+   "stato": "attiva",
+   "confidenza": 0.8,
+   "evidenze": 4,
+   "fonte": "errore ripetuto, sessione del reel «Piacenza resta accesa», 4-5/12/2026",
+   "reparto": "montatore-video",
+   "tag": [
+    "montaggio",
+    "volume",
+    "prova"
+   ],
+   "caso_studio_nicola": false,
+   "testo": "**Con la voce finta si provano i tempi, non il volume, e i fermi immagine li trova l'occhio.** Il 5/12 il montaggio con un tono al posto della voce dava un picco di +1,1 dBTP: falso, col video vero il controllo passava. Le clip più corte delle loro inquadrature (fermo immagine alla fine) non le vedeva nessun controllo: le ho trovate guardando. La riga di onestà coperta da un altro livello è tornata più volte.",
+   "regola": "Il volume si rimisura con la voce vera. In prova si fotografa anche la fine di ogni inquadratura (p-NN-fine.png). La riga di onestà si disegna per ultima e si controlla in pixel."
+  },
+  {
+   "id": "L-2026-1205-13",
+   "data": "2026-12-05 22:10",
+   "nato": "2026-12-05",
+   "ultima_conferma": "2026-12-05 22:10",
+   "stato": "attiva",
+   "confidenza": 0.85,
+   "evidenze": 4,
+   "fonte": "analisi della sessione del reel «Piacenza resta accesa», 4-5/12/2026",
+   "reparto": "AD",
+   "tag": [
+    "onestà",
+    "freni",
+    "misura"
+   ],
+   "caso_studio_nicola": false,
+   "testo": "**Una regola solo scritta viene violata anche da chi l'ha scritta, e ciò che non è misurato non si dice come un fatto.** In questa sessione ho violato due volte regole scritte da me lo stesso giorno: l'ora nei frontmatter e la durata massima del reel. Le frasi su soldi, licenze e promesse che reggevano erano quelle con la misura accanto o con «non provato».",
+   "regola": "Ogni lezione che si può fermare con un comando nasce col suo freno vero (file, mutazione, prova rossa: gate-veri.mjs). Quelle che non si possono fermare si scrivono come debito dichiarato. Ogni frase su soldi, sicurezza, licenze o promesse cita la misura, oppure dice «non provato»."
+  },
+  {
+   "id": "L-2026-1205-14",
+   "data": "2026-12-05 22:10",
+   "nato": "2026-12-05",
+   "ultima_conferma": "2026-12-05 22:10",
+   "stato": "attiva",
+   "confidenza": 0.8,
+   "evidenze": 5,
+   "fonte": "analisi della sessione del reel «Piacenza resta accesa», 4-5/12/2026",
+   "reparto": "AD",
+   "tag": [
+    "processo",
+    "git",
+    "strumenti"
+   ],
+   "caso_studio_nicola": false,
+   "testo": "**Gli strumenti di casa hanno trappole già pagate.** Il ripristino dopo i guardiani cancella anche le modifiche non salvate. Un pezzo non si tocca mentre lo collaudano. chiusura-loop vuole il voto a lettere (V C A K I M E) e niente data nel contesto; il 5/12 una sua seconda chiamata identica, fatta perché la prima sembrava fallita, ha scritto un doppione. I conflitti di un merge si elencano con `git diff --name-only --diff-filter=U`; la coda AZIONI si misura in caratteri JavaScript.",
+   "regola": "Salvare il lavoro prima di lanciare guardiani o collaudi; leggere tutta l'uscita di un comando prima di rilanciarlo; dopo uno script che scrive in più file, controllare che ogni riga ci sia una volta sola."
+  },
+  {
+   "id": "L-2026-1205-15",
+   "data": "2026-12-05 22:10",
+   "nato": "2026-12-05",
+   "ultima_conferma": "2026-12-05 22:10",
+   "stato": "attiva",
+   "confidenza": 0.6,
+   "evidenze": 3,
+   "fonte": "sessione del reel «Piacenza resta accesa», 4-5/12/2026 (in parte non verificato)",
+   "reparto": "tecnico-video-ai",
+   "tag": [
+    "voce",
+    "gateway",
+    "costi"
+   ],
+   "caso_studio_nicola": false,
+   "testo": "**Il credito delle voci è finito due volte, e la strada gratuita va cercata prima.** Il credito dell'AI Gateway di Vercel (ElevenLabs passa da lì) è sceso a −0,0112 $ con 5 $ usati: la prova delle voci nuove è ferma. Dal contenitore la voce Gemini risponde sull'endpoint compatibile OpenAI di generativelanguage.googleapis.com, dove il proxy mette la chiave: cinque modelli TTS elencati, fra cui gemini-2.5-flash-preview-tts. La pagina dei prezzi di vercel.com è bloccata dal proxy; il gratuito giornaliero di Gemini non l'ho verificato. Le voci di serie di ElevenLabs si ritirano il 31/12/2026: la sostituta indicata è Talia.",
+   "regola": "Quando un credito finisce, prima si cerca la strada gratuita e intanto si prepara il lavoro che non costa. Una voce nuova si prova solo col sì di Nicola. Prima di dire «gratis» si misura il costo di una chiamata vera."
   }
  ],
  "principi": [
@@ -14065,10 +14349,12 @@
   "**Verifica n8n sul worker (chat 19/7 ~21:56):** chiede «Riesci a vedere che n8n è dentro il worker?» — vuole che l'AD **controlli runtime** (servizio/porta 5678 risponde), non solo deduca dallo screenshot; risposta con stato reale + cosa manca (webhook env segnaposto) + passi numerati fino a «webhook collegato».",
   "**n8n webhook collegato (chat 20/7 ~02:34):** «webhook collegato» dopo restart = checkpoint verificabile — AD conferma solo con test runtime sul worker (`n8n health ok`); env duplicati: worker usa **ultima** riga, sensori manuali spesso **prima** → chiedi una sola riga per chiarezza; prossimo Meta OAuth in n8n; post restano 🔴 + interruttore sicurezza off.",
   "**Scenario ottimistico mese per mese (chat 11/7):** Nicola vuole sapere qual è il risultato MASSIMO possibile — «se azzecchiamo tutto al 100%, quali sono i numeri da adesso a un anno, mese per mese?». Non chiede il come: vuole prima i numeri del best-case, concreti e verificabili. Preferenza operativa: quando chiede outlook/proiezioni, fornire SEMPRE una tabella mese-per-mese (negozi / ordini / GMV / ricavi / margine) + le assunzioni dichiarate (scontrino medio, commissione %) + i 2-3 fattori critici che fanno saltare la curva. Scenario di riferimento Piacenza 12 mesi (lug 2026–giu 2027, ipotesi 100% successo): GMV ~1,3M€, ricavi MyCity ~387k€, margine ~169k€, 58 negozi, 15k clienti; scontrino 32€, commissione 20%+fee 2,90€, costo rider 4,50€. Gate critico dichiarato: settembre 2026 con 7+ negozi e 700+ ordini — se manca, la curva esponenziale non parte. Questa tabella è il 'nord' condiviso con Nicola: richiamala quando proponi priorità o sequenze.",
-  "**Fiducia = funzione della densità di errori visibili nella stessa giornata, non della loro gravità singola (chat 23/7 ~23:40):** «perché mi sembra che non sei intelligente, hai fatto tanti errori, non ti ricordi tante cose» — arriva dopo una sera con 7 PR in fila e 2 incidenti minori ripetuti (file sporchi in `git-pr.mjs`, pattern-match sbagliato su una richiesta), nessuno grave da solo ma ravvicinati. Si aspetta: (1) quando il ritmo di lavoro è alto, l'AD rallenta le verifiche di routine invece di correre a chiudere il prossimo fix; (2) sui limiti strutturali (memoria che non attraversa le chat, permessi che bloccano un comando) la spiegazione arriva PRIMA che diventi un problema di fiducia, non solo quando richiesta esplicitamente; (3) un segnale generico/emotivo («non sei intelligente») va preso sul serio e scomposto in causa concreta con onestà, non minimizzato come «solo dettagli tecnici». Vedi L-2026-0723-456."
+  "**Fiducia = funzione della densità di errori visibili nella stessa giornata, non della loro gravità singola (chat 23/7 ~23:40):** «perché mi sembra che non sei intelligente, hai fatto tanti errori, non ti ricordi tante cose» — arriva dopo una sera con 7 PR in fila e 2 incidenti minori ripetuti (file sporchi in `git-pr.mjs`, pattern-match sbagliato su una richiesta), nessuno grave da solo ma ravvicinati. Si aspetta: (1) quando il ritmo di lavoro è alto, l'AD rallenta le verifiche di routine invece di correre a chiudere il prossimo fix; (2) sui limiti strutturali (memoria che non attraversa le chat, permessi che bloccano un comando) la spiegazione arriva PRIMA che diventi un problema di fiducia, non solo quando richiesta esplicitamente; (3) un segnale generico/emotivo («non sei intelligente») va preso sul serio e scomposto in causa concreta con onestà, non minimizzato come «solo dettagli tecnici». Vedi L-2026-0723-456.",
+  "**Come vuole i video e le domande (sessione del 4-5/12/2026, 2026-12-05 22:10):** «video» vuol dire riprese vere o realistiche, non grafica; la voce umana ed energica, con un arco; gli piace il montaggio in cui parola e immagine arrivano insieme, i dettagli e zero errori («veramente molto bello… non ci sono errori»), ma vuole vedere presto. Risponde con una parola: domande a lettere, poche, la consigliata per prima, ognuna con prezzo e tempo.",
+  "**Tempi e soldi senza doverli chiedere (4-5/12/2026, 2026-12-05 22:10):** prima di un lavoro lungo vuole sapere quanto dura, e a ogni tappa un messaggio; dopo ogni spesa il costo e il totale della sessione. Sei domande «è pronto?» in 22 ore e due «quanto hai speso?» sono il segno che non l'avevo fatto."
  ],
  "meta": {
-  "lezioni_attive": 493,
+  "lezioni_attive": 508,
   "promosse_a_principio": 92,
   "decadute": 0,
   "tasso_applicazione": 0.11,
@@ -14078,9 +14364,9 @@
   "usi_marcati_il": "2026-07-17 07:00",
   "usi_marcati_nota": "5 lezioni marcate manualmente con usi verificabili (giro-17-07 diagnosi volano)",
   "cristallizzazione_ultima": "2026-11-16 01:34",
-  "lezioni_totali": 529,
+  "lezioni_totali": 544,
   "lezioni_per_stato": {
-   "attiva": 385,
+   "attiva": 400,
    "principio": 92,
    "in-prova": 5,
    "decaduta": 0,

@@ -37,7 +37,7 @@ Dei tempi, il 2/12 ne sono stati misurati solo due. Il montaggio: 56 pezzi su 56
 Per ogni marchio e ogni settimana:
 - **ogni giorno** un pezzo del feed (reel, carosello o post) e **almeno 2 storie** (il calendario ne ha 3);
 - **almeno metà dei pezzi con foto realistica o video** (foto vere del cliente se ci sono, altrimenti AI con la scritta «Foto creata con l'AI»);
-- **2 reel eroe** con voce narrante per ogni settimana del calendario: gancio sotto 1,5 s, sottotitoli parola per parola, musica vera, finale che torna all'inizio. La voce dev'essere allineata alle scene (una durata per ogni scena parlata, lo stesso testo) e il reel montato con quella voce: `rendi.mjs` lascia accanto al reel `voce-usata.json`, e se la voce si rifà il reel si rimonta;
+- **2 reel eroe** con voce narrante per ogni settimana del calendario: gancio sotto 1,5 s, sottotitoli parola per parola, musica vera, finale che torna all'inizio. La voce dev'essere allineata alle scene (una durata per ogni scena parlata, lo stesso testo) e il reel montato con quella voce: `rendi.mjs` lascia accanto al reel `voce-usata.json`, e se la voce si rifà il reel si rimonta. ⚠️ Dal 5/12 lo standard della voce sta in `video-virali` §9: una presa sola d'un fiato, poi `parlato.py` trova le frasi da solo. `genera-voce.mjs` (passo 5 della tabella) fa ancora una frase alla volta, cioè la voce che Nicola il 3/12 ha chiamato «molto robotica»: per i reel eroe si segue `video-virali` finché il programma non si aggiorna;
 - **reel fra 9 e 30 s**, con copertina, audio a **−14 LUFS**;
 - **etichetta AI** chiesta in `testi.md` quando il pezzo usa foto, video o voce AI;
 - **zero segnaposti** (`[DA VALIDARE]`, `{{`) nei testi a schermo;

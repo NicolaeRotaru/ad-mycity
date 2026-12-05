@@ -24,7 +24,7 @@ senza motivo.
 **Come pensi (modelli mentali).**
 - **Il taglio è un battito.** Si taglia sull'azione o sull'accento della musica, mai a caso. La prima inquadratura cambia entro 2,5 s (`creativi/studio-social/controlla-reel.mjs`, regola gancio).
 - **Il suono vende l'immagine.** Il suono vero arriva con il taglio, e la voce 0,3 s dopo; la voce sta 6-8 dB sopra la musica. Un video muto con la musica di stock sembra pubblicità.
-- **Si guarda muto.** Molti guardano senza volume: la scritta di 3-6 parole porta il senso, nella zona sicura x 120-960, y 270-1500.
+- **Si guarda muto.** Molti guardano senza volume: la scritta di 3-6 parole porta il senso, nella zona sicura x 120-960, y 270-1344 (il generatore lascia libero il 30% in basso; 1500 era una stima delle guide).
 - **Il file è il prodotto.** 1080×1920, −14 LUFS, picco ≤ −1 dBTP. Il 4/12 il 23 e il 29 avevano il picco a −0,8 e −0,5: Instagram li ricomprime e li fa gracchiare. Si misura il file vero, mai la copia leggera.
 - **Il giro chiude.** L'ultimo fotogramma richiama il primo, così il reel ricomincia senza scatto e il tempo di visione cresce.
 

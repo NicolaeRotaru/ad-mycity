@@ -249,3 +249,26 @@ del sito (`cervello/prediagnosi.mjs`), dove un testo pubblicato per sbaglio non 
     programma andava in crash leggendo il file, non perché sapeva dire «non ho guardato niente». Rimettendo
     «esce 0 senza fogli», la prova restava verde. *Cura: la prova ricrea il caso vero (una cartella vuota
     vera, in una copia) e si aspetta il codice preciso, non «qualunque cosa tranne 0».*
+41. **Il misuratore che legge l'etichetta del file.** *(Aggiunta del 5/12, dal collaudo dei reel del 4/12.)*
+    Il primo controllo dei reel si fidava dei dati del contenitore. Un file troncato usciva verde, un video
+    più corto della musica usciva verde, la rotazione era ignorata. Un solo fotogramma di copertura ingannava
+    tre regole insieme: nero, muto, taglio. *Cura: si misura quello che si vede e si sente (fotogrammi
+    decodificati, durata del video vero, rotazione, pixel non quadrati, errori di decodifica), e l'apertura su
+    una finestra, il primo secondo, non su un istante.*
+42. **La prova col rumore senza seme.** Rossi a caso sul volume, perché `anoisesrc` ha un seme casuale. Poi
+    una prova «scorre» con `noise=alls=20:allf=t`, ancora senza seme. Due giri persi dietro a rossi che non
+    erano difetti. *Cura: le sorgenti delle prove si fissano: una sinusoide con l'ampiezza tarata, o un rumore
+    col seme (`all_seed=51`).*
+43. **La prova rimpicciolita che non vede più il difetto.** Il falso taglio sul movimento lento della camera
+    non compariva sulla prova a 180×320; si è visto solo rifacendola a 540×960. *Cura: prima di rimpicciolire
+    una prova si controlla che a quella misura il difetto si veda ancora.*
+44. **Il programma condiviso che cambia, e chi lo usa diventa rosso dove la CI non guarda.** Il 4/12
+    controlla-reel v3 misurava una durata audio di 11,98 s invece di 12, e la prova finta del generatore è
+    diventata rossa. Nessun file in `.github/workflows/` cita `creativi/`: le prove di quella cartella non
+    girano nella CI. *Cura: quando cambi un programma usato da altri, lanci anche le prove di chi lo usa
+    (cerca il suo nome con `grep -rl`). Portare le prove di `creativi/` nella CI è un debito dichiarato: è una
+    modifica alla macchina, vale con la firma di Nicola.*
+45. **La skill nuova che la macchina non vede.** Una skill nuova sotto `.claude/skills/` non entra nel repo
+    senza la riga `!.claude/skills/<nome>` nel `.gitignore`. Il test `mappa-in-bacheca` resta rosso finché la
+    skill non ha la sua spiegazione in `cervello/censimento-macchina.mjs`. *Cura: le due righe vanno nello
+    stesso commit che crea la skill.*
