@@ -4,8 +4,9 @@
 // La voce è fatta con l'AI: nel testo del post e con l'etichetta della piattaforma va detto.
 // Freno sulla durata (5/12/2026 sera, lezione L-2026-1205-09, collaudo V4): è una porta che paga, quindi prima di chiamare
 // ElevenLabs stima ogni reel che ha voci da fare (cervello/durata-copione.mjs, una frase per scena e 0,3 s fra le scene).
-// Se un reel sfora 29,5 s non paga niente, per nessun reel, ed esce 1 (2 se non ha potuto misurare). Per i pezzi fatti
-// scena per scena la stima è un pavimento: ogni pezzo porta da 0,1 a 1 s di silenzio in più (misurati su 10 reel).
+// Se un reel sfora 29,5 s non paga niente, per nessun reel, ed esce 1 (2 se non ha potuto misurare). Ogni pezzo fatto
+// scena per scena porta attacco e silenzio: la stima conta 0,4 s per scena, tarati sui cinque reel ElevenLabs già fatti
+// (collaudo W2). Un reel con qualche scena già fatta e altre da fare passa dal freno lo stesso (collaudo W5).
 // La sola via d'uscita è un «deroga_durata» firmato da Nicola dentro il reel del calendario.
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';

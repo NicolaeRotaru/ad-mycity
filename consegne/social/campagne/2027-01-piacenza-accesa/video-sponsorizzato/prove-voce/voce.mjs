@@ -6,6 +6,9 @@
 // chiamata a pagamento: senza `--copione` non parte (exit 2); con un copione che sfora 29,5 s esce 1; con un
 // testo che non viene da quel copione esce 2 (cervello/durata-copione.mjs). prova-voce.sh lo eredita da solo.
 // La sola via d'uscita è un «deroga_durata» firmato da Nicola dentro il copione.
+// OPZIONI (variabile d'ambiente, JSON) accetta solo `{"elevenlabs":{"voiceSettings":{...}}}` con stability,
+// similarityBoost e style fra 0 e 1, useSpeakerBoost vero/falso, e speed solo uguale a 1: la stima è tarata a
+// velocità 1, e «speed: 0.7» farebbe di 29,47 s circa 42 (collaudo W4). Ogni altra chiave esce 2, prima di pagare.
 // Exit: 0 voce scritta · 1 copione rosso o chiamata fallita · 2 non ho potuto misurare (manca il copione, testo che non torna…)
 import { writeFileSync } from 'node:fs';
 import { controllaPrimaDiPagare } from '../../../../../../cervello/durata-copione.mjs';
@@ -18,6 +21,30 @@ const [model, voice, out, text, instructions] = resto;
 if (!copione || !model || !out || !text) {
   console.error('Uso: node voce.mjs --copione <copione.json> <modello> <voce|-> <file.mp3> <testo> [istruzioni]');
   console.error('Senza il copione non parto: prima di pagare devo sapere quanto durerà il reel.');
+  process.exit(2);
+}
+// Le opzioni si controllano PRIMA del freno: una velocità diversa da 1 cambia la durata che il freno misura.
+const CHIAVI_VOCE = { stability: 'numero', similarityBoost: 'numero', style: 'numero', useSpeakerBoost: 'sì/no', speed: 'uno' };
+function opzioniStorte(testo) {
+  if (testo === undefined || testo === '') return null;
+  let o;
+  try { o = JSON.parse(testo); } catch (e) { return `OPZIONI non è JSON (${e.message})`; }
+  const oggetto = (x) => x && typeof x === 'object' && !Array.isArray(x);
+  if (!oggetto(o) || Object.keys(o).some((k) => k !== 'elevenlabs')) return 'OPZIONI accetta solo la chiave «elevenlabs»';
+  if (!oggetto(o.elevenlabs) || Object.keys(o.elevenlabs).some((k) => k !== 'voiceSettings')) return 'in «elevenlabs» accetto solo «voiceSettings»';
+  if (!oggetto(o.elevenlabs.voiceSettings)) return '«voiceSettings» deve essere un oggetto';
+  for (const [k, v] of Object.entries(o.elevenlabs.voiceSettings)) {
+    const tipo = CHIAVI_VOCE[k];
+    if (!tipo) return `«${k}» non è fra le impostazioni che accetto (${Object.keys(CHIAVI_VOCE).join(', ')})`;
+    if (tipo === 'numero' && !(typeof v === 'number' && v >= 0 && v <= 1)) return `«${k}» = ${JSON.stringify(v)}: deve essere un numero fra 0 e 1`;
+    if (tipo === 'sì/no' && typeof v !== 'boolean') return `«${k}» = ${JSON.stringify(v)}: deve essere true o false`;
+    if (tipo === 'uno' && v !== 1) return `«speed» = ${JSON.stringify(v)}: la stima della durata vale solo a velocità 1`;
+  }
+  return null;
+}
+const storte = opzioniStorte(process.env.OPZIONI);
+if (storte) {
+  console.error(`Non chiamo la voce: ${storte}. Non ho misurato una voce così.`);
   process.exit(2);
 }
 const freno = controllaPrimaDiPagare(copione, { testo: text });

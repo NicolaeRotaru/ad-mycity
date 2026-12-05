@@ -8,7 +8,7 @@
 //   · un copione rosso, uno verde senza le frasi della prova, uno con le cifre: si fermano PRIMA di curl;
 //   · un copione verde arriva al credito; col credito finto a 9,99 $ chiama la voce tre volte (fetch finto, nessuna rete) e
 //     rifinisce con la catena di parlato.py, la stessa, più il volume;
-//   · un testo con l'apostrofo non rompe niente.
+//   · un testo con l'apostrofo, dritto o curvo, non rompe niente (V12, W8).
 // Se mancano bash o python3 la prova esce «1..0 # SKIP» (⚪, non verde). Nessuna voce vera, nessuna spesa.
 // Uso: node --test cervello/test/prova-voce-freno.test.mjs
 import { test } from "node:test";
@@ -100,13 +100,15 @@ test("col credito finto a 9,99 $: tre voci (fetch finto) e la rifinitura con la 
   } };
 }));
 
-test("un apostrofo nel testo della prova non rompe niente (V12)", conPulizia(() => {
-  const dir0 = cartella("prova-voce-testo-");
-  const file = scrivi(dir0, "testo.txt", "[warmly] C'è tempo fino al sei. L'ordine arriva in bici.");
-  const s = spesa({ frasi: ["C'è tempo fino al sei.", "L'ordine arriva in bici."] }, { env: { TESTO_PROVA: file } });
-  rmSync(dir0, { recursive: true, force: true });
-  return { dir: s.dir, verifica() {
-    assert.equal(s.curl, true, `${s.r.stdout}${s.r.stderr}`);
-    assert.match(s.r.stdout, /Credito dell'AI Gateway/);
-  } };
-}));
+for (const [nome, testo] of [["dritto (V12)", "[warmly] C'è tempo fino al sei. L'ordine arriva in bici."], ["curvo, copiato da un documento (W8)", "[warmly] C’è tempo fino al sei. L’ordine arriva in bici."]]) {
+  test(`un apostrofo ${nome} nel testo della prova non rompe niente e non ferma un copione buono`, conPulizia(() => {
+    const dir0 = cartella("prova-voce-testo-");
+    const file = scrivi(dir0, "testo.txt", testo);
+    const s = spesa({ frasi: ["C'è tempo fino al sei.", "L'ordine arriva in bici."] }, { env: { TESTO_PROVA: file } });
+    rmSync(dir0, { recursive: true, force: true });
+    return { dir: s.dir, verifica() {
+      assert.equal(s.curl, true, `${s.r.stdout}${s.r.stderr}`);
+      assert.match(s.r.stdout, /Credito dell'AI Gateway/);
+    } };
+  }));
+}

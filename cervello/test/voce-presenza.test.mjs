@@ -8,7 +8,7 @@
 //     con la catena di oggi più un taglio degli acuti (lowpass a 5 kHz) → rosso per gli acuti (collaudo V9);
 //   · i bordi delle soglie, i filtri che il modello non sa leggere, le pause storte del copione (V7);
 //   · parlato.py vero esce 2, non 1, quando non può lavorare: senza numpy, senza ffmpeg, senza presa o cartella, con le pause
-//     negative (V8). L'1 vuol dire solo «presenza persa».
+//     negative (V8). L'1 vuol dire solo «presenza persa». La pausa negativa si ferma per la pausa, anche senza numpy (W6).
 // Il resto, che ha bisogno di ffmpeg e numpy (il modello contro ffmpeg vero, parlato.py su una presa finta), sta in
 // voce-presenza-vera.test.mjs, che senza quegli attrezzi si dichiara non eseguito per intero (collaudo V3).
 // Nessun rumore senza seme: gli spettri sono formule. Uso: node --test cervello/test/voce-presenza.test.mjs
@@ -150,6 +150,12 @@ test("① parlato.py esce 2 quando non può lavorare, mai 1 (V8)", () => {
       assert.match(r.stderr, /Non ho potuto preparare la voce/, `${nome}: deve dire che il lavoro non è fatto, non che la presenza è persa`);
     }
     assert.match(casi["senza numpy"].stderr, /numpy/);
+    // la pausa negativa deve fermarsi PER la pausa, non per la presa finta o per gli attrezzi che mancano: parlato.py
+    // controlla i dati prima di numpy e ffmpeg, così questo caso guarda il cancello delle pause anche nella CI (W6)
+    assert.match(casi["pausa negativa"].stderr, /pause che non sono secondi da zero in su: «Ciao a tutti\.» = -1/);
+    const negPovera = gira(PYTHON, ["-I", "-S", PARLATO, presa, dir, neg]);
+    assert.equal(negPovera.status, 2);
+    assert.match(negPovera.stderr, /pause che non sono secondi/, "senza numpy il cancello delle pause c'è lo stesso");
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

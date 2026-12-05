@@ -238,12 +238,8 @@ def main(argv):
     def non_posso(perche):
         print(f'Non ho potuto preparare la voce: {perche}. Non è un rosso della presenza: è un lavoro non fatto.', file=sys.stderr)
         return 2
-    try:
-        import numpy  # noqa: F401
-    except ImportError:
-        return non_posso('manca numpy (pip install numpy)')
-    if not shutil.which('ffmpeg'):
-        return non_posso('manca ffmpeg')
+    # Prima i dati (presa, cartella, copione, pause): si controllano senza attrezzi, quindi lo prova anche la CI
+    # senza numpy né ffmpeg (collaudo W6). Poi gli attrezzi.
     src, out = argv[1], argv[2].rstrip('/')
     if not os.path.isfile(src):
         return non_posso(f'la registrazione {src} non c\'è')
@@ -258,6 +254,12 @@ def main(argv):
     storte = pause_storte(cop)
     if storte:
         return non_posso('pause che non sono secondi da zero in su: ' + ', '.join(storte))
+    try:
+        import numpy  # noqa: F401
+    except ImportError:
+        return non_posso('manca numpy (pip install numpy)')
+    if not shutil.which('ffmpeg'):
+        return non_posso('manca ffmpeg')
     try:
         return _prepara(src, out, cop)
     except subprocess.CalledProcessError as e:

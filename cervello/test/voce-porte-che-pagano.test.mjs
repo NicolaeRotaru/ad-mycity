@@ -6,13 +6,17 @@
 // COSA CONTROLLA. Lanciando i programmi veri con un fetch finto (caricato con --import, segna ogni chiamata; nessuna rete):
 //   · voce.mjs senza --copione non parte (2); con un copione rosso esce 1; con un testo che non viene dal copione esce 2;
 //     in tutti e tre i casi fetch non viene chiamato. Con un copione verde lo chiama una volta e scrive la voce.
-//   · genera-voce.mjs con un reel rosso esce 1 prima di caricare chi paga, e con le cifre esce 2. Gira da una COPIA in una
-//     cartella temporanea: scrive voci/<id> accanto a sé, e sotto mutazione non deve scrivere nel repo vero.
+//   · voce.mjs con il copione detto due volte esce 2 (collaudo W3); con OPZIONI fuori dall'elenco chiuso, o speed diverso
+//     da 1, esce 2 senza chiamare (W4); con stability 0,5 chiama, e il corpo porta quella e basta.
+//   · genera-voce.mjs con un reel rosso esce 1 prima di caricare chi paga, e con le cifre esce 2. Con i pacchetti `ai` e
+//     `@ai-sdk/gateway` finti (W5) arriva davvero al punto in cui si paga: un reel verde fa dire una frase per scena, un reel
+//     rosso con una scena già fatta e le altre da fare si ferma lo stesso. Gira da una COPIA in una cartella temporanea:
+//     scrive voci/<id> accanto a sé, e sotto mutazione non deve scrivere nel repo vero.
 // Basta node: gira anche in CI. Uso: node --test cervello/test/voce-porte-che-pagano.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, copyFileSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, copyFileSync, readFileSync, readdirSync, writeFileSync, rmSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FRASI3, COPIONE_F, cartella, scrivi, attrezziFinti, righe } from "./copioni-voce.mjs";
@@ -22,13 +26,15 @@ const RADICE = resolve(QUI, "..", "..");
 const VOCE = join(RADICE, "consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/voce.mjs");
 const GENERA = join(RADICE, "creativi/studio-social/genera-voce.mjs");
 
-function voce(args, copione) {
+function voce(args, copione, { opzioni } = {}) {
   const dir = cartella("voce-porta-");
   const finti = attrezziFinti(dir);
   const out = join(dir, "voce.mp3");
   const conCopione = copione === undefined ? [] : ["--copione", scrivi(dir, "copione.json", copione)];
-  const r = spawnSync(process.execPath, ["--import", finti.importa, VOCE, ...conCopione, "elevenlabs/eleven-v3", "EXAVITQu4vr4xnSDxMaL", out, ...args], { encoding: "utf8", env: finti.env, cwd: dir });
-  const esito = { r, out: existsSync(out), fetch: righe(finti.segni.fetch) };
+  const env = { ...finti.env };
+  if (opzioni !== undefined) env.OPZIONI = opzioni; else delete env.OPZIONI;
+  const r = spawnSync(process.execPath, ["--import", finti.importa, VOCE, ...conCopione, "elevenlabs/eleven-v3", "EXAVITQu4vr4xnSDxMaL", out, ...args], { encoding: "utf8", env, cwd: dir });
+  const esito = { r, out: existsSync(out), fetch: righe(finti.segni.fetch), corpi: righe(finti.segni.corpi).map((c) => JSON.parse(c)) };
   rmSync(dir, { recursive: true, force: true });
   return esito;
 }
@@ -63,27 +69,77 @@ test("voce.mjs con un copione verde e il suo testo: chiama la voce una volta (fi
   assert.equal(e.out, true);
 });
 
-function genera(reel) {
+test("voce.mjs col copione detto due volte: esce 2 senza chiamare (collaudo W3)", () => {
+  const tutto = COPIONE_F.frasi.join(" ");
+  for (const testo of [`${tutto} ${tutto}`, Array(12).fill("Hai un negozio a Piacenza?").join(" ")]) {
+    const e = voce([testo], COPIONE_F);
+    assert.equal(e.r.status, 2, e.r.stdout + e.r.stderr);
+    assert.deepEqual(e.fetch, [], "misurerei una volta e pagherei due");
+  }
+});
+
+test("voce.mjs con OPZIONI: solo le impostazioni dell'elenco, speed solo 1 (collaudo W4)", () => {
+  for (const o of ['{"elevenlabs":{"voiceSettings":{"speed":0.7}}}', '{"elevenlabs":{"voiceSettings":{"stability":0.5,"rate":2}}}',
+    '{"elevenlabs":{"voiceSettings":{"stability":3}}}', '{"elevenlabs":{"voiceSettings":{}},"openai":{"speed":0.5}}', "{non è json"]) {
+    const e = voce([TESTO_F], COPIONE_F, { opzioni: o });
+    assert.equal(e.r.status, 2, `${o}: ${e.r.stdout}${e.r.stderr}`);
+    assert.deepEqual(e.fetch, [], `${o}: nessuna chiamata`);
+  }
+  const buona = voce([TESTO_F], COPIONE_F, { opzioni: '{"elevenlabs":{"voiceSettings":{"stability":0.5,"speed":1}}}' });
+  assert.equal(buona.r.status, 0, buona.r.stdout + buona.r.stderr);
+  assert.deepEqual(buona.corpi[0].providerOptions, { elevenlabs: { voiceSettings: { stability: 0.5, speed: 1 } } });
+});
+
+/** genera-voce.mjs da una copia, con `ai` finto. `fatte`: le scene che hanno già il loro mp3 (un reel generato a metà). */
+function genera(reel, { fatte = [] } = {}) {
   const dir = cartella("genera-voce-porta-");
   const finti = attrezziFinti(dir);
-  mkdirSync(join(dir, "creativi", "studio-social"), { recursive: true });
+  const studio = join(dir, "creativi", "studio-social");
+  mkdirSync(studio, { recursive: true });
   mkdirSync(join(dir, "cervello"), { recursive: true });
-  copyFileSync(GENERA, join(dir, "creativi", "studio-social", "genera-voce.mjs"));
+  copyFileSync(GENERA, join(studio, "genera-voce.mjs"));
   for (const f of ["durata-copione.mjs", "ora-piacenza.mjs"]) copyFileSync(join(RADICE, "cervello", f), join(dir, "cervello", f));
+  const voci = join(studio, "voci", "reel-di-prova");
+  if (fatte.length) mkdirSync(voci, { recursive: true });
+  for (const k of fatte) writeFileSync(join(voci, `${k}.mp3`), "già fatta");
   const cal = scrivi(dir, "calendario.json", [{ id: "reel-di-prova", formato: "reel", giorno: "2027-01-02", ...reel }]);
-  const r = spawnSync(process.execPath, ["--import", finti.importa, join(dir, "creativi", "studio-social", "genera-voce.mjs"), "--calendario", cal], { encoding: "utf8", env: finti.env, cwd: dir });
-  const esito = { r, fetch: righe(finti.segni.fetch), voci: existsSync(join(dir, "creativi", "studio-social", "voci")) };
+  const r = spawnSync(process.execPath, ["--import", finti.importa, "--import", finti.senzaAttesa, join(studio, "genera-voce.mjs"), "--calendario", cal], { encoding: "utf8", env: finti.env, cwd: dir });
+  const esito = {
+    r, fetch: righe(finti.segni.fetch), dette: righe(finti.segni.voce), voci: existsSync(join(studio, "voci")),
+    file: existsSync(voci) ? readdirSync(voci).sort() : [],
+  };
   rmSync(dir, { recursive: true, force: true });
   return esito;
 }
+const scene = (frasi) => ({ scene: frasi.map((voce) => ({ voce })) });
+const VERDE = ["Hai un negozio a Piacenza?", "Il sei gennaio queste luci si spengono.", "Scrivici ENTRO, in privato."];
 
-test("genera-voce.mjs con un reel da 33,9 s: esce 1, non carica chi paga e non scrive niente", () => {
-  const e = genera({ scene: FRASI3.frasi.map((voce) => ({ voce })) });
+test("genera-voce.mjs con un reel rosso: esce 1, non carica chi paga e non scrive niente", () => {
+  const e = genera(scene(FRASI3.frasi));
   assert.equal(e.r.status, 1, e.r.stdout + e.r.stderr);
   assert.match(e.r.stdout, /ROSSO/);
   assert.match(e.r.stderr, /Non pago nessuna voce/);
   assert.deepEqual(e.fetch, []);
+  assert.deepEqual(e.dette, [], "nessuna frase chiesta a ElevenLabs");
   assert.equal(e.voci, false, "nessuna cartella voci/ creata");
+});
+
+test("genera-voce.mjs con un reel verde arriva a pagare (ai finto): una frase per scena, e durate.json (W5)", () => {
+  const e = genera(scene(VERDE));
+  assert.equal(e.r.status, 0, e.r.stdout + e.r.stderr);
+  assert.deepEqual(e.dette, VERDE, "il freno non deve fermare un reel verde, e ogni scena si paga una volta");
+  assert.deepEqual(e.file, ["0.mp3", "1.mp3", "2.mp3", "durate.json"]);
+});
+
+test("genera-voce.mjs con un reel rosso generato a metà: si ferma lo stesso, non paga le scene mancanti (W5)", () => {
+  const e = genera(scene(FRASI3.frasi), { fatte: [0] });
+  assert.equal(e.r.status, 1, e.r.stdout + e.r.stderr);
+  assert.match(e.r.stdout, /ROSSO/);
+  assert.deepEqual(e.dette, [], "una scena già fatta non apre la porta alle altre tredici");
+  assert.deepEqual(e.file, ["0.mp3"]);
+  const verde = genera(scene(VERDE), { fatte: [0] });
+  assert.equal(verde.r.status, 0, verde.r.stdout + verde.r.stderr);
+  assert.deepEqual(verde.dette, VERDE.slice(1), "la scena già fatta non si ripaga");
 });
 
 test("genera-voce.mjs con una voce che ha le cifre: esce 2, non paga", () => {
