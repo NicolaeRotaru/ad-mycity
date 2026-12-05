@@ -1,3 +1,18 @@
+## In parole semplici
+Questo foglio dice ai riparatori dell'onda 2 le regole che valgono sopra il loro manuale.
+Per esempio: chi ha gravi può spendere al massimo 25 $, e a 17,5 $ chiude e consegna.
+
+## Cosa cambia per te
+Niente: lo leggono i riparatori R13-R21.
+
+## Cosa devi fare
+Niente.
+
+## Cosa non ho verificato
+Che ogni riparatore lo rispetti: lo controllano la regia e i collaudatori.
+
+## Dettagli tecnici
+
 ## Le regole di questa campagna, onda 2 (valgono SOPRA il foglio qui sopra e la scheda, dove li contraddicono)
 
 - **Niente ultracode, anche con i gravi.** Lavori con `effort` xhigh: non aspettare `is_ultracode_active`.
