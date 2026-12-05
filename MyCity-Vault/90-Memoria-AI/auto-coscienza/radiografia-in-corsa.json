@@ -1,87 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-05 12:23",
+  "aggiornato": "2026-12-05 23:39",
   "scansioni": [
-    {
-      "quando": "2026-09-08 08:33",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-950"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/censimento-guardiani.mjs": "e616b8e5381f",
-        "cervello/chiudi-sito.mjs": "7a980de9ad55",
-        "cervello/entrate-senza-cancello.mjs": "2264a1a31b3f",
-        "cervello/serratura-ramo.mjs": "0c0404f5febb"
-      }
-    },
-    {
-      "quando": "2026-09-08 10:11",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-952"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/censimento-guardiani.mjs": "e616b8e5381f",
-        "cervello/chiudi-sito.mjs": "9cc81b4f5998",
-        "cervello/entrate-senza-cancello.mjs": "2264a1a31b3f",
-        "cervello/serratura-ramo.mjs": "0c0404f5febb"
-      }
-    },
-    {
-      "quando": "2026-09-08 11:30",
-      "casa": "marketplace",
-      "dimensione": "accessibilita",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "La Dichiarazione promette che i dialoghi di CONFERMA trattengono il fuoco e lo riportano indietro: il dialogo di conferma non fa nessuna delle due cose",
-        "La data della Dichiarazione e' ferma al 20 agosto, ma la Dichiarazione stessa e' stata riscritta due volte dopo"
-      ],
-      "nota": "perimetro del lotto gravi del sito; i reperti gia riparati dentro il lotto non sono contati qui",
-      "file": {
-        "app/accessibility/page.tsx": "88bf73cd4bb8"
-      }
-    },
-    {
-      "quando": "2026-09-08 11:30",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 6,
-      "schede": [
-        "La prova che rende idempotente l'ordine in contanti si scrive best-effort, e la risposta dice riuscito lo stesso",
-        "La lettura dei negozi non viene mai controllata: se torna corta, saltano il controllo 'negozio chiuso' e quello 'fuori zona', e la consegna va a tariffa fissa",
-        "Il salvataggio del prodotto restituisce 500 senza lasciare traccia dell'errore vero",
-        "La porta unica del catalogo non e' sul dato: le regole per riga lasciano ancora scrivere il browser, e la traccia si salta",
-        "La potatura del profilo riscrive ogni notte righe gia' pulite, mentre tutte le sue sorelle hanno il filtro",
-        "La nuova lettura della cassa contanti e' l'unica query del sorvegliante senza tetto"
-      ],
-      "nota": "perimetro del lotto gravi del sito; i reperti gia riparati dentro il lotto non sono contati qui",
-      "file": {
-        "app/api/cron/operational-alerts/route.ts": "db0a7aaf2d6f",
-        "app/api/cron/process-deletions/route.ts": "2590b4bc3f3b",
-        "app/api/health/route.ts": "8481a4d20f50",
-        "app/api/orders/cod/route.ts": "f8a10a726d4b",
-        "app/api/seller/products/[id]/route.ts": "10e64735afdb"
-      }
-    },
     {
       "quando": "2026-09-08 11:30",
       "casa": "marketplace",
@@ -7866,6 +7786,65 @@
       "nota": "",
       "file": {
         "components/seller/SellerShell.tsx": "a9f1e812320a"
+      }
+    },
+    {
+      "quando": "2026-12-05 23:10",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/riparazione/SKILL.md": "943d7c143b35"
+      }
+    },
+    {
+      "quando": "2026-12-05 23:31",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 2,
+      "schede": [
+        "AR-1430",
+        "AR-1431"
+      ],
+      "nota": "",
+      "file": {
+        "cervello/riparazione-sessioni.mjs": "5665ae1c9f76"
+      }
+    },
+    {
+      "quando": "2026-12-05 23:32",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/riparazione/SKILL.md": "325df2bbcb6a"
+      }
+    },
+    {
+      "quando": "2026-12-05 23:39",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/riparazione-sessioni.mjs": "c319bcd04905"
       }
     }
   ]
