@@ -2781,3 +2781,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché due voci:** Nicola ha chiesto una voce più veloce. Sulafat, la voce che gli era piaciuta, con la regia nuova va alla stessa velocità di prima: 5,45 sillabe al secondo contro 5,37. Achird è più veloce del 13% (6,07), ma è una voce maschile. Decide il suo orecchio.
 - **Cosa ne segue:** il piano gratuito di Google dà 10 voci al giorno, e oggi le ho usate tutte. Prese nuove (per esempio Sulafat con la regia «svelta») dalle 9 circa del 7/12, oppure prima se Nicola ricarica Vercel. Pubblicazione e spesa restano 🔴, con la sua firma.
 
+
+## 2026-12-06 22:49 — Video del lancio: Nicola sceglie la voce maschile, Achird (🟡)
+- **Cosa:** Nicola ha risposto «ok achird» alla card «Guarda il video per far entrare i negozi», sul file `lancio-A-clip-vere-5-achird.mp4`. Nello stesso messaggio ha chiesto se il video è completo o se mancano pezzi, e una nuova analisi profonda «come prima» per trovare cosa non va.
+- **Perché:** la voce maschile è più veloce del 13% (6,07 sillabe al secondo contro 5,37), ed era la sua richiesta. Il giudice preferiva Sulafat; decide l'orecchio di Nicola.
+- **Cosa ne segue:** la voce resta Achird. Il video passa a una terza analisi (giudice e regista indipendenti) e ai ritocchi che ne escono. La pubblicazione del 7/12 alle 20:30 e i 21 € restano 🔴: si confermano con Nicola sulla versione finale. Restano aperte la licenza della musica e della voce per la pubblicità.

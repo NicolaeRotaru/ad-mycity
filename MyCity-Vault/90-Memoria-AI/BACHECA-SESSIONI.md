@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-06 22:49 | AD (`session_01R8112Nc8HX6m9GZP8tFS3p`) | video del lancio: «ok achird», la voce maschile; poi «analizzalo come prima» per trovare cosa va ancora migliorato, e chiede se il video è completo. Pubblicazione e 21 € da confermare sulla versione finale |
 | 2026-12-06 21:30 | AD (`session_01R8112Nc8HX6m9GZP8tFS3p`) | video del lancio: via «in bici» dopo «le consegne le facciamo noi»; voce più veloce e più convincente, che dia emozioni forti; un gancio all'inizio e un modo per far guardare fino alla fine; poi «fai ancora un'analisi profonda». Ha sistemato le chiavi di rete di Google e Vercel (la voce Gemini funziona; Vercel senza credito) |
 | 2026-12-05 22:38 | AD (`session_01R8112LKdYA3fgS5s2zAswb`) | video del lancio: a ENTRO risponde una risposta automatica di Instagram (testo in `RISPOSTA-ENTRO.md`, da approvare); un negozio senza abbonamento si vede e vende col 10% («Solo MyCity», già nel registro e nel codice: il contrasto delle 22:22 era un mio errore di lettura) |
 | 2026-12-05 22:22 | AD (`session_01R8112LKdYA3fgS5s2zAswb`) | video del lancio: consegne in bici «le facciamo noi»; a ENTRO non risponde Nicola, quindi «Ti rispondiamo noi». Aperti: chi risponde a ENTRO, e se un negozio senza abbonamento si vede (contrasto fra `pricing.mycity_gratuita` e `negozi.modalita-demo`) |
