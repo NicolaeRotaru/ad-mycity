@@ -2290,6 +2290,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ## Rispondi alle domande sui difetti del sito (2026-12-05 08:40)
 - **Contenuto:** 32 voci in consegne/riparazioni/2026-12-04-duecento/per-nicola.md.
+- **Anche (5/12 23:50):** tre scelte per spendere meno, capitolo 6 di consegne/audit/2026-12-05-lezioni-duecento/analisi.md: «sì prove comuni», «sì migrazioni», «sì sessione unica».
 - **Cosa cambia:** le voci entrano in riparazione.
 - **Se va bene:** rispondi all'AD.
 

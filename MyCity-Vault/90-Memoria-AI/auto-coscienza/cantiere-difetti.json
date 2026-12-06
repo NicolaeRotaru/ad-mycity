@@ -1,6 +1,6 @@
 {
   "_cosa_e": "🚧 CANTIERE DEI DIFETTI — il backlog vivo dei difetti che la macchina trova su sé stessa, portato a ZERO nel tempo. La macchina ne chiude qualcuno a ogni giro (fix 🟡 da firmare), partendo da quelli a maggior impatto sulla crescita. Schema in cervello/auto-coscienza.md. Aggiornato dalla radiografia completa del 2026-07-02: chiuso AR-002, evoluti AR-001/AR-003, aggiunti i 3 bloccanti + i difetti gravi a impatto-crescita alto. I ~30 difetti medio/basso restanti stanno in auto-radiografia.json.",
-  "aggiornato": "2026-12-04 21:23",
+  "aggiornato": "2026-12-05 23:25",
   "_radiografia_23_07_22_20": "Auto-radiografia completa (14 senior in parallelo, sola lettura) su richiesta Nicola. Aggiunti AR-138..AR-151 (nuovi, aperti) + AR-152/AR-153 (chiusi nello stesso turno, solo memoria). Dettaglio: MyCity-Vault/90-Memoria-AI/RADIOGRAFIA-MACCHINA.md.",
   "_review_settimanale_03_07": "Review settimanale 3/7 15:00: cantiere riesaminato, invariato — 20 chiusi in codice · 2 in-corso umani (AR-004 revoca PAT, AR-006 materiale PQ) · 2 aperti (AR-024, AR-025). Radiografia completa NON ri-lanciata (ultima 07-02 12:09 <27h, architettura statica, gate AR-019/AR-025). Le 2 auto-riscritture della settimana chiudono AR-024 e AR-025.",
   "difetti": [
@@ -32759,27 +32759,113 @@
       },
       "chiuso_come": "corretto nella stessa passata, commit sul ramo claude/compassionate-noether-60njcb della richiesta ad-mycity#1205",
       "chiuso_il": "2026-12-04 23:47"
+    },
+    {
+      "id": "AR-1428",
+      "nato_come": "scoperta",
+      "titolo": "Il perimetro della riparazione ridà ai riparatori le voci che una campagna di prima ha già scritto «scelta di Nicola», «non è codice» o fallito due volte",
+      "gravita": "grave",
+      "stato": "aperto",
+      "nato": "2026-12-05 22:30",
+      "origine": "analisi delle campagne dei 200 difetti (27/11, 28/11 e 4/12), sessione dell'AD del 5/12 sera",
+      "nato_da": "consegne/audit/2026-12-05-lezioni-duecento/analisi.md",
+      "dove": "cervello/riparazione-sessioni.mjs, classifica (perimetro): leggeva solo riservate, domanda_per_nicola e percorsi, mai gli esiti riparazione_GG_MM che applica --scrivi lascia sulla voce",
+      "descrizione": "Il 4/12 il perimetro ha dato ai riparatori 183 voci. 72 erano già state scritte «scelta di Nicola», «serve Nicola», «non è codice» o «fuori dal codice» da una campagna di prima, e 3 avevano due tentativi falliti. Di queste 75 se ne è chiusa una. Delle 102 mai tentate se ne sono chiuse 25 (misura: consegne/audit/2026-12-05-lezioni-duecento/misura.mjs). Una voce era stata tentata dieci volte.",
+      "impatto": "Circa metà della spesa di una campagna va su voci che un riparatore non può chiudere: il 4/12 circa 290 $ su circa 710 per una chiusura. Il costo per chiusa sale da circa 15 $ a circa 25 $, e le stesse domande tornano a Nicola campagna dopo campagna.",
+      "causa_radice": "La regola 8 del 15/11 («dopo due giri falliti la voce va a Nicola») era solo testo: nessun programma la teneva. applica --scrivi scrive l'esito sulla voce, ma non riempie domanda_per_nicola, che è il solo campo che il perimetro guardava.",
+      "fix_proposto": "Il vaglio dei già tentati in classifica: fuori.gia_tentate con il perché in perimetro.json; rientrano con --risposte (Nicola ha risposto) o --anche-ritentate (una condizione è cambiata).",
+      "dimensione": "processi",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node --test cervello/test/riparazione-vaglio.test.mjs",
+        "nota": "Prove del vaglio, rosse col programma di prima; cinque mutazioni AR-1428 in cervello/mutanti.json. Dopo il collaudo del 5/12: lo stesso tentativo ricopiato da un secondo applica conta una volta (D1), «serve_file_altrui» non conta come fallito (D2), le note a parole e il nome del collaudatore davanti al verdetto si leggono (D6, D7)."
+      },
+      "impatto_crescita": "indiretto: abbassa il costo di ogni difetto del sito chiuso, quindi libera limite settimanale per il lavoro che porta incassi."
+    },
+    {
+      "id": "AR-1429",
+      "nato_come": "scoperta",
+      "titolo": "I difetti nuovi che i collaudatori vedono non entrano nel registro: applica li legge solo da riparatori e controllori",
+      "gravita": "grave",
+      "stato": "aperto",
+      "nato": "2026-12-05 22:30",
+      "origine": "regia settima della campagna del 4/12 (REGIA.md, 2026-12-05 10:40, «buco del programma»), misurato nell'analisi del 5/12",
+      "nato_da": "consegne/riparazioni/2026-12-04-duecento/REGIA.md",
+      "dove": "cervello/riparazione-sessioni.mjs, applica (l'elenco dei nati) e regoleCollaudo; cervello/riparazione/LEGGIMI-collaudo.md (il formato del collaudo non aveva il campo)",
+      "descrizione": "Il 4/12 K04, K05 e K06 hanno scritto i difetti visti collaudando in «difetti_nuovi_visti», un campo che il LEGGIMI del collaudo non prevedeva e che applica non legge: 18 difetti, 4 gravi (fra cui il fattorino che perde la sua fetta in una contestazione parziale vinta), mai entrati nel registro.",
+      "impatto": "Un difetto grave visto e scritto sparisce: nessuna radiografia lo cerca più perché qualcuno l'ha già visto, e nessuna riparazione lo prende perché non è nel registro.",
+      "causa_radice": "Il formato del collaudo non aveva un posto per i difetti nuovi, e applica raccoglieva i nati solo da referti e controlli. Un campo con un altro nome passava verde senza dire niente.",
+      "fix_proposto": "nuovi_difetti_visti nel formato del collaudo, controllato con le stesse regole del riparatore; applica lo legge; ogni altro campo di difetti nel collaudo è rosso.",
+      "dimensione": "processi",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node --test cervello/test/riparazione-vaglio.test.mjs",
+        "nota": "Prove sui collaudi e su applica, rosse col programma di prima; sei mutazioni AR-1429 in cervello/mutanti.json. Dopo il collaudo del 5/12 il controllo guarda la forma degli elenchi, non una lista di parole (D3), e non cade su un difetto scritto come frase (D4). I 18 difetti del 4/12 vanno ancora scritti nel registro del sito: è un passo a parte."
+      },
+      "impatto_crescita": "indiretto: un difetto grave dei soldi del fattorino resta visibile e riparabile."
+    },
+    {
+      "id": "AR-1430",
+      "nato_come": "scoperta",
+      "titolo": "La risposta di Nicola a una voce già tentata non resta sulla voce: vale per una campagna sola, e il perimetro la rimette fuori alla campagna dopo",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-05 23:25",
+      "origine": "collaudo indipendente dei due anelli del 5/12 (D5), consegne/audit/2026-12-05-lezioni-duecento/collaudo-anelli.md",
+      "nato_da": "consegne/audit/2026-12-05-lezioni-duecento/collaudo-anelli.md",
+      "dove": "cervello/riparazione-sessioni.mjs, perimetro (--risposte) e perchéGiaTentata",
+      "descrizione": "Il vaglio dei già tentati (AR-1428) rimette dentro una voce solo con --risposte, che legge il file di risposte di una campagna sola. La risposta non lascia traccia sulla voce, quindi alla campagna dopo la voce torna fuori. Una chiave scritta con le maiuscole del registro non aggancia niente, senza avviso. Il messaggio cita il primo campo di Nicola e non l'ultimo, non porta il testo della domanda, e mette insieme «Nicola decide», «Nicola fa» e «manca una condizione». --anche-ritentate è tutto o niente: rimette dentro anche i bloccanti che aspettano i segreti.",
+      "impatto": "Nicola risponde una volta e la voce resta ferma lo stesso alla campagna dopo; oppure la regia, per farla rientrare, rimette dentro tutte le 75.",
+      "causa_radice": "Le risposte di Nicola stanno nella cartella della campagna, non sulla voce del registro.",
+      "fix_proposto": "Un campo risposta_nicola_GG_MM sulla voce (o un file fisso letto sempre); chiavi di --risposte normalizzate, con avviso per quelle che non agganciano; il perché con l'ultimo campo di Nicola, il testo della domanda e il tipo di blocco.",
+      "dimensione": "processi",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Serve una prova: una voce con «scelta_di_nicola» e una risposta scritta in una campagna di prima rientra nel perimetro della campagna dopo, senza --anche-ritentate."
+      },
+      "impatto_crescita": "indiretto: meno voci ferme in attesa di una risposta già data."
+    },
+    {
+      "id": "AR-1431",
+      "nato_come": "scoperta",
+      "titolo": "Due sessioni che vedono lo stesso difetto con parole diverse fanno due voci nel registro, e un'area sconosciuta diventa qa-flussi in silenzio",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-05 23:25",
+      "origine": "collaudo indipendente dei due anelli del 5/12 (D8), consegne/audit/2026-12-05-lezioni-duecento/collaudo-anelli.md",
+      "nato_da": "consegne/audit/2026-12-05-lezioni-duecento/collaudo-anelli.md",
+      "dove": "cervello/riparazione-sessioni.mjs, scriviNatiSito",
+      "descrizione": "I nati della stessa campagna si uniscono solo se il titolo è identico, a meno di maiuscole e spazi. Con parole diverse, o un punto finale in più, diventano due voci. Casi veri del 4/12: K04 e R09 sullo scorrimento della chat, K06 e R13 sui voti senza la parola Google. Con i collaudatori dentro (AR-1429) i doppioni crescono. Un'area che non esiste diventa qa-flussi senza avviso.",
+      "impatto": "Il registro conta lo stesso difetto due volte, e una campagna ne ripara uno mentre l'altro resta aperto.",
+      "causa_radice": "Il confronto è sul titolo, non sul file e sulla riga.",
+      "fix_proposto": "Segnare doppione_probabile_di quando due nati della stessa corsa toccano lo stesso file, e avvisare quando l'area è sconosciuta.",
+      "dimensione": "processi",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Serve una prova: due nati con titoli diversi sullo stesso file, nella stessa campagna, escono segnati come doppione probabile."
+      },
+      "impatto_crescita": "indiretto: un registro che conta giusto."
     }
   ],
   "meta": {
     "letto": true,
-    "totale": 1416,
-    "aperti": 572,
+    "totale": 1421,
+    "aperti": 576,
     "in_corso": 1,
     "da_riverificare": 17,
-    "chiusi": 826,
+    "chiusi": 827,
     "altri": 0,
-    "da_fare": 590,
+    "da_fare": 594,
     "senza_data_nascita": 17,
     "per_stato": {
-      "chiuso": 826,
-      "aperto": 572,
+      "chiuso": 827,
+      "aperto": 576,
       "da-riverificare": 17,
       "in-corso": 1
     },
     "stati_ignoti": [],
-    "senza_owner": 443,
-    "senza_scadenza": 590,
+    "senza_owner": 445,
+    "senza_scadenza": 592,
     "scaduti": 0,
     "derivato_dalla_lista": true,
     "somma_torna": true
