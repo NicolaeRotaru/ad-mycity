@@ -1,8 +1,12 @@
 ---
 tipo: stato
-aggiornato: 2026-12-05 23:30
+aggiornato: 2026-12-06 13:10
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🎬 **2026-12-06 13:10 — Tropico: 5 contenuti di dicembre senza audio aspettano il tuo sì su Telegram.**
+>
+> Sono 2 storie mute, 1 reel muto e 2 caroselli, dal 6 al 16 dicembre. La storia del quiz esce oggi alle 19:00, ma solo se la approvi prima. Insieme sono pronti 5 contenuti muti per la campagna di gennaio di MyCity. Quelli aspettano il tuo sì al copione della versione 3.
 
 > 💶 **2026-12-05 23:30 — I servizi diventano gratis con un limite al mese, e resta un abbonamento solo: 100 euro al mese, tutto illimitato.**
 >
