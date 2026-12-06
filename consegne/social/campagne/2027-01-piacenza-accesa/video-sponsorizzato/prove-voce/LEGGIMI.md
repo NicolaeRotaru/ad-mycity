@@ -66,3 +66,14 @@ Nicola ha firmato «Fai partire i 6 freni». Due toccano la voce dei reel e stan
 **La rifinitura non deve togliere presenza.** `parlato.py` scrive in `battute.json` un referto `prosodia`. Se la rifinitura abbassa la banda 2-4 kHz di oltre 0,5 dB, o gli acuti 4-10 kHz di oltre 1 dB, esce 1, e i file si chiamano `intera-presenza-persa.mp3` e `battute-presenza-persa.json`, così il montaggio non li prende. Sulla voce F la rifinitura di oggi dà +1,07 dB di presenza e −0,24 dB di acuti, quella vecchia −1,54 dB di presenza. Se non può lavorare (manca numpy o ffmpeg, manca la presa) esce 2, non 1. Velocità e tono nel referto sono solo avvisi, da tarare sulle tre prove di voce.
 
 Le prove: `node --test cervello/test/durata-copione.test.mjs cervello/test/prova-voce-freno.test.mjs cervello/test/voce-porte-che-pagano.test.mjs cervello/test/voce-presenza.test.mjs cervello/test/voce-presenza-vera.test.mjs` (l'ultima ha bisogno di ffmpeg e numpy: senza, si dichiara non eseguita).
+
+## La voce con Gemini (2026-12-06 13:25)
+
+Nicola ha collegato la chiave di Google «per usare la voce», poi ha scritto «crea il video». La porta nuova che paga è `voce-gemini.mjs`, con lo stesso freno di `voce.mjs`: prima di chiamare misura il copione, e sopra 29,5 s non spende.
+
+- **Due strade per lo stesso modello.** `--via google` usa l'API di Google. `--via vercel` passa dall'AI Gateway di Vercel. Il costo da listino è 9 $ per milione di token d'audio, circa 25 token al secondo: meno di un centesimo per 30 secondi.
+- **Lo stile si sceglie da un elenco chiuso** (`spot`, `vivace`), mai un'istruzione libera: un «parla piano» allungherebbe il reel.
+- **Oggi nessuna delle due strade parte.** Google risponde 401, perché il segreto di rete mette la chiave in `Authorization: Bearer` e Google la vuole in `x-goog-api-key`. Vercel risponde 402: il credito dell'AI Gateway è a zero. Nessuna spesa fatta.
+- **Il fetch di Node non legge il proxy da solo:** si lancia con `NODE_USE_ENV_PROXY=1`, altrimenti esce «fetch failed». Il programma lo ricorda nel messaggio d'errore.
+
+Il comando: `NODE_USE_ENV_PROXY=1 node voce-gemini.mjs --copione copione-frasi4.json [--via vercel] Sulafat <presa.wav> testo-frasi4.txt [stile]`. Le prove stanno in `cervello/test/voce-porte-che-pagano.test.mjs`, insieme a quelle delle altre due porte.

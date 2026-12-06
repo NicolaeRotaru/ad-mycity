@@ -1,6 +1,6 @@
 ---
 data: 2026-12-05 19:50
-aggiornato: 2026-12-06 00:54
+aggiornato: 2026-12-06 13:25
 tipo: copione-reel
 marchio: mycity
 campagna: piacenza-resta-accesa
@@ -13,7 +13,7 @@ colore: verde copione e montaggio. Rosso la voce nuova e la messa in onda
 Parlo del video da sponsorizzare ai titolari di Piacenza, che esce lunedì 7 dicembre. Serve a far scrivere ENTRO a chi ha un'attività.
 
 > **In due righe.** Il copione nuovo dà al titolare tre motivi in più per scrivere: il mese vuoto, le consegne in bici e «scrivere non ti impegna».
-> La voce si riaccende con una regia scritta nel testo. La prova costa meno di 0,30 $, ma oggi non parte: il copione è troppo lungo per i 30 secondi (6/12 notte).
+> Il copione corto sta nei 30 secondi: tre frasi restano solo scritte. La voce sarà Gemini, che costa meno di un centesimo a prova, e parte appena la chiave funziona (6/12 13:25).
 
 ## In parole semplici
 Mi hai chiesto due cose: una voce che coinvolga e frasi che facciano venire voglia di scriverci.
@@ -34,18 +34,30 @@ Sulla voce un direttore ha misurato la registrazione di oggi, sillaba per sillab
    - le consegne in bici «la facciamo»: la frase è «Le consegne le facciamo noi, in bici»;
    - a ENTRO non risponde Nicola: la frase è «Ti rispondiamo noi». Risponde una risposta automatica di Instagram, col primo messaggio preparato da me; i seguiti li prepara la macchina e tu li approvi. Il testo è in `RISPOSTA-ENTRO.md`;
    - «Scrivere non ti impegna»: regge. Hai scelto che un negozio senza abbonamento si vede, vende e paga solo il 10% sul venduto.
-- **Prima della prova, il copione va accorciato.** Il freno nuovo sulla durata lo stima a 33,56 secondi, 4 di troppo. Servono circa 13 parole in meno, oppure una tua deroga scritta. Finché resta così, la prova non parte e non si spende niente.
-- **Poi ricarica 5 $ sul credito delle voci e scrivimi «ricaricato».** Parte la prova di tre voci, al massimo 0,30 $. Tu ascolti i file al telefono e rispondi con una lettera.
+- **Il copione corto è pronto (6/12, dopo il tuo «crea il video»).** Tre frasi non si dicono più e restano solo scritte: sono nella sezione «Il copione corto», qui sotto. Il freno lo stima 29,35 secondi, sotto il tetto di 29,5.
+- **Per la voce serve un tuo minuto nelle impostazioni.** La chiave di Google arriva nell'intestazione sbagliata e Google risponde «non autorizzato». In Ambiente «SDG», Segreti di rete, «Chiave Gemini (voce-gemini)»: il nome dell'intestazione va cambiato da `Authorization` a `x-goog-api-key`, senza «Bearer». La strada di riserva passa da Vercel, ma lì il credito è a zero.
 
 ## Cosa non ho verificato
 - **La voce nuova non esiste ancora:** il credito è finito, nessuno l'ha sentita.
 - **Le indicazioni di regia in italiano non sono provate.** Le fonti parlano solo dell'inglese: si capisce solo ascoltando.
 - **I tre titolari sono immaginari.** Il giudizio è un ragionamento, non una prova sul campo.
-- **La durata sfora.** Il nostro standard vuole al massimo 30 secondi. Il primo conto diceva circa 32,6. Il freno nuovo conta anche le pause dentro le frasi e dice 33,56: rosso.
-- **Il piano B non basta più.** Con «Entrare è gratis» solo scritto, sotto il «0 €», il freno stima 32,30 secondi: ancora rosso. Il copione va accorciato davvero.
+- **La durata vera si vede solo con la voce vera.** Il freno stima 29,35 secondi, ma la sua velocità è tarata su ElevenLabs, non su Gemini. Con una voce finta il video montato dura 27,4 secondi.
+- **La vetrina scritta è provata solo con la voce finta.** Lì dura 1,2 secondi e il cartello arriva prima di «ENTRO»; con la voce vera va riguardata.
 - **Il volume non è controllato.** Con la voce finta il picco esce troppo alto (+1,1 invece di −1). Col video di oggi, voce vera, il controllo passava: va rimisurato.
 
 ---
+
+## Il copione corto (2026-12-06 13:25)
+
+Il copione intero qui sotto resta quello della riunione. Per stare nei 30 secondi tre frasi non si dicono più: la voce le legge, e `parlato.py` le toglie lungo le pause.
+
+| Frase tolta dalla voce | Dove resta |
+|---|---|
+| Entrare è gratis. | il «0 €» si vede su «Se non vendi, non paghi», con la sua frase sotto |
+| La tua vetrina resta accesa. | scritta sulla via buia con una vetrina accesa, almeno 1,2 secondi, mentre la voce comincia «Scrivici una parola sola» |
+| Ti rispondiamo noi. | sotto il cartello di ENTRO, con «Scrivere non ti impegna» |
+
+Le altre pause restano quelle del copione. La pausa dopo «…vedi chi ti compra» la decide la registrazione: `parlato.py` non allunga un silenzio oltre quello registrato. Per questo la scritta della vetrina ha un tempo minimo suo nel montaggio.
 
 ## Il copione, frase per frase
 
@@ -108,6 +120,7 @@ Il direttore della voce ha misurato la registrazione di oggi:
 - Lavori della riunione: `riunione-frasi-2/` (BRIEF, psicologo, obiezioni, vendite, pubblicita, regista, SINTESI, giudizio, voce).
 - Testo per la voce con la regia: `prove-voce/testo-frasi3.txt` (522 caratteri). Copione per la divisione in frasi: `prove-voce/copione-frasi3.json` (14 frasi, pause frase per frase, punti «queste», «si spengono», «la alzi», «ti ordinano», «anche», «il dieci», «vedi chi»).
 - Prova delle voci: `bash prove-voce/prova-voce.sh <cartella> <copione.json> [v4]` (dal 6/12 il copione è obbligatorio). Prima misura la durata con `cervello/durata-copione.mjs` e si ferma se supera 29,5 s (oggi `copione-frasi3.json` 33,56 s, rosso); poi si ferma se il credito è sotto 0,30 $; produce P1-A-creativa (stability 0), P2-A-naturale (0,5), P3-B-naturale (0,5), più le versioni «-rifinita».
+- Copione corto: `prove-voce/copione-frasi4.json` (copia di frasi3 con tre frasi in `via`), testo per la voce `prove-voce/testo-frasi4.txt` (senza regia tra parentesi: con Gemini lo stile va a parte). Voce: `NODE_USE_ENV_PROXY=1 node prove-voce/voce-gemini.mjs --copione prove-voce/copione-frasi4.json [--via vercel] Sulafat <presa.wav> prove-voce/testo-frasi4.txt`, poi `parlato.py` e `monta.mjs vero --parlato --clip clip-vere-2026-12-05 --voce-dir <cartella>`. Prova con voce finta: 15 inquadrature, 27,40 s, via5 1,2 s, cartello 2,73 s.
 - Dopo la scelta: voce intera da `testo-frasi3.txt`, poi `python3 -I prove-voce/parlato.py <voce.mp3> creativi/studio-social/voci/mc-2026-12-07-campagna-frasi3 prove-voce/copione-frasi3.json`, poi `node monta.mjs vero --parlato --clip clip-vere-2026-12-05 --out <file>`.
 - Durata: pause frase per frase accorciate a 3,55 s in tutto. Piano B: mettere «Entrare è gratis.» in `via` del copione e rilanciare `parlato.py`; `monta.mjs` se ne accorge da solo (SOLO_SCRITTO), toglie l'inquadratura nonvendi e il «0 €» prende «Se non vendi, non paghi.». Provati entrambi con voce finta (32,6 s con 16 inquadrature, 31,3 s con 15).
 - Montaggio: 16 inquadrature (`monta.mjs` AGGANCI e SOTTO; `montaggio.html` SHV e VERSIONI.parlato). Il 10% compare su «il dieci»; la scritta dei clienti cambia su «E restano»; «Ti rispondiamo noi» su «Ti rispond»; la vetrina del gancio si spegne nella pausa di «Il sei gennaio...».

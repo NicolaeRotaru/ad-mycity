@@ -172,3 +172,47 @@ test("genera-voce.mjs dice il freno prima di importare chi paga", () => {
   const testo = readFileSync(GENERA, "utf8");
   assert.ok(!/^import .* from 'ai';$/m.test(testo), "un import statico di 'ai' verrebbe caricato prima del freno");
 });
+
+// voce-gemini.mjs (6/12/2026): la terza porta che paga la voce, Gemini da Google o dall'AI Gateway di Vercel. Stesso freno.
+const GEMINI = join(RADICE, "consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/voce-gemini.mjs");
+function gemini(testo, copione, { via = "vercel", stile } = {}) {
+  const dir = cartella("voce-gemini-");
+  const finti = attrezziFinti(dir);
+  const out = join(dir, "presa.wav");
+  const fileTesto = scrivi(dir, "testo.txt", testo);
+  const conCopione = copione === undefined ? [] : ["--copione", scrivi(dir, "copione.json", copione)];
+  const r = spawnSync(process.execPath, [GEMINI, ...conCopione, "--via", via, "Sulafat", out, fileTesto, ...(stile ? [stile] : [])], { encoding: "utf8", env: finti.env, cwd: dir });
+  const esito = { r, out: existsSync(out), fetch: righe(finti.segni.fetch), corpi: righe(finti.segni.corpi).map((c) => JSON.parse(c)) };
+  rmSync(dir, { recursive: true, force: true });
+  return esito;
+}
+
+test("voce-gemini.mjs senza --copione non parte e non chiama la voce", () => {
+  const e = gemini(TESTO_F);
+  assert.equal(e.r.status, 2, e.r.stdout + e.r.stderr);
+  assert.match(e.r.stderr, /Senza il copione non parto/);
+  assert.deepEqual(e.fetch, []);
+});
+
+test("voce-gemini.mjs col copione 3 del 5/12 (rosso): esce 1 prima della chiamata a pagamento", () => {
+  const e = gemini(TESTO3, FRASI3);
+  assert.equal(e.r.status, 1, e.r.stdout + e.r.stderr);
+  assert.match(e.r.stdout, /ROSSO/);
+  assert.deepEqual(e.fetch, [], "un copione rosso non deve arrivare a fetch");
+  assert.equal(e.out, false);
+});
+
+test("voce-gemini.mjs con uno stile fuori elenco: esce 2 senza chiamare (niente istruzioni libere)", () => {
+  const e = gemini(TESTO_F, COPIONE_F, { stile: "lento" });
+  assert.equal(e.r.status, 2, e.r.stdout + e.r.stderr);
+  assert.deepEqual(e.fetch, []);
+});
+
+test("voce-gemini.mjs con un copione verde e il suo testo: chiama una volta (finta) e scrive un WAV", () => {
+  const e = gemini(TESTO_F, COPIONE_F);
+  assert.equal(e.r.status, 0, e.r.stdout + e.r.stderr);
+  assert.equal(e.fetch.length, 1, "il freno non deve fermare un copione verde");
+  assert.match(e.fetch[0], /ai-gateway\.vercel\.sh/);
+  assert.equal(e.corpi[0].text, TESTO_F, "alla voce va il testo del copione, nient'altro");
+  assert.equal(e.out, true);
+});

@@ -124,7 +124,15 @@ if (PARLATO) {
   // Il video segue la voce: ogni inquadratura comincia 0,1 s prima della sua frase (il taglio un attimo prima della parola si legge meglio).
   // via2 parte 0,25 s prima di «queste»: la voce comincia dalle luci, quindi il primo taglio cade comunque entro 2,5 s; le tre vetrine si spengono su «si spengono».
   const B = JSON.parse(readFileSync(join(dirname(FILE.intera), 'battute.json'), 'utf8')).battute;
-  const quando = (chi) => { for (const b of B) { if (b.punti && chi in b.punti) return b.punti[chi]; if (b.testo.startsWith(chi)) return b.t; } throw new Error('Nella voce parlata manca: ' + chi); };
+  const parla = (chi) => B.some((b) => (b.punti && chi in b.punti) || b.testo.startsWith(chi));
+  // Copione corto del 6/12 (freno della durata, 33,56 s → 29,35 s): «La tua vetrina resta accesa.» e «Ti rispondiamo noi.» possono
+  // restare solo scritte (campo "via" del copione). Allora via5 parte alla fine di «…vedi chi ti compra.» e dura almeno 1,2 s (sotto),
+  // e «Ti rispondiamo noi» compare sotto il cartello poco dopo il suo inizio.
+  const VETRINA_SCRITTA = !parla('La tua vetrina'), RISPOSTA_SCRITTA = !parla('Ti rispond');
+  const fineDi = (chi) => { const b = B.find((x) => x.testo.startsWith(chi)); if (!b) throw new Error('Nella voce parlata manca: ' + chi); return b.fine; };
+  const quando = (chi) => {
+    if (chi === 'La tua vetrina' && VETRINA_SCRITTA) return fineDi('E restano') + 0.1;
+    for (const b of B) { if (b.punti && chi in b.punti) return b.punti[chi]; if (b.testo.startsWith(chi)) return b.t; } throw new Error('Nella voce parlata manca: ' + chi); };
   // il copione della seconda riunione (5/12 sera): 14 frasi. via3 parte un poco prima perché «Con MyCity» dura poco e le tre luci si riaccendono entro 0,6 s.
   const AGGANCI = [['via1', null], ['via2', 'queste', -0.25], ['mesevuoto', 'Arriva'], ['serranda1', 'Ma tu', 0], ['negozio', 'la alzi'], ['via3', 'Con MyCity', -0.2], ['via4', 'ti ordinano'], ['luna', 'anche'],
     ['pagina', 'Mandi le foto'], ['consegne', 'Le consegne'], ['zero', 'Entrare'], ['nonvendi', 'Se non vendi'], ['dieci', 'Se vendi'], ['clienti', 'Anche dei clienti'], ['via5', 'La tua vetrina'], ['chat', 'Scrivici']];
@@ -141,7 +149,17 @@ if (PARLATO) {
   // dal copione della seconda riunione la voce parte da «Il sei gennaio...»: via1 dura fino a poco prima di «queste»,
   // e la vetrina vicina si spegne 0,3 s prima del taglio (al massimo a 1 s, come prima), nella pausa dei puntini
   GANCIO = +Math.max(0.4, Math.min(1.0, t0[1] - 0.3)).toFixed(3);
-  const fine = fr(B[B.length - 1].fine + 0.2); // il video taglia subito dopo «Ti rispondiamo noi» e ricomincia (giudice creativo: niente secondo fermo)
+  // il video taglia subito dopo «Ti rispondiamo noi» e ricomincia (giudice creativo: niente secondo fermo). Se la frase è solo scritta
+  // la voce finisce su «ENTRO»: il cartello resta 0,8 s, così «Scrivere non ti impegna» (da 0,5 s) resta in vista più di 2 secondi.
+  // La pausa vera dopo «…ti compra» la decide la presa: parlato.py non allunga un silenzio oltre quello registrato. Nella prova finta
+  // del 6/12 via5 durava 0,67 s e della scritta si leggeva solo «La tua». Allora via5 dura almeno 1,2 s: il cartello arriva mentre la
+  // voce dice «Scrivici una parola sola», sempre prima di «ENTRO», e resta in vista almeno 2,5 s (la fine slitta se serve).
+  const iV = AGGANCI.findIndex(([id]) => id === 'via5'), VIA5_MIN = 1.2, CARTELLO_MIN = 2.5;
+  if (VETRINA_SCRITTA && t0[iV + 1] - t0[iV] < VIA5_MIN) {
+    t0[iV + 1] = fr(t0[iV] + VIA5_MIN);
+    if (t0[iV + 1] > fineDi('Scrivici') - 0.6) throw new Error('Il cartello arriverebbe dopo «ENTRO»: la scritta della vetrina non ci sta, accorcia il copione.');
+  }
+  const fine = Math.max(fr(B[B.length - 1].fine + (RISPOSTA_SCRITTA ? 0.8 : 0.2)), RISPOSTA_SCRITTA ? fr(t0[t0.length - 1] + CARTELLO_MIN) : 0);
   const durate = Object.fromEntries(AGGANCI.map(([id], i) => [id, +((i + 1 < t0.length ? t0[i + 1] : fine) - t0[i]).toFixed(4)]));
   const via2 = t0[1], spegni = quando('si spengono');
   // i tre «clac» un po' prima, così la via resta buia più a lungo prima del taglio su «Però» (giudice creativo)
@@ -151,7 +169,7 @@ if (PARLATO) {
   // «Ti rispondiamo noi» compare sotto il cartello quando la voce lo dice, non prima; la scritta dei clienti cambia su «E restano tuoi»
   // il «10%» compare quando la voce dice «il dieci»; «Vedi chi ti compra» quando lo dice
   const iC = AGGANCI.findIndex(([id]) => id === 'clienti'), iD = AGGANCI.findIndex(([id]) => id === 'dieci');
-  const tempi = { nicola: +(quando('Ti rispond') - 0.1 - t0[t0.length - 1]).toFixed(3), restano: +(quando('E restano') - 0.1 - t0[iC]).toFixed(3),
+  const tempi = { nicola: RISPOSTA_SCRITTA ? 0.6 : +(quando('Ti rispond') - 0.1 - t0[t0.length - 1]).toFixed(3), restano: +(quando('E restano') - 0.1 - t0[iC]).toFixed(3),
     vedi: +(quando('vedi chi') - 0.1 - t0[iC]).toFixed(3), dieci: +(quando('il dieci') - 0.05 - t0[iD]).toFixed(3), zeroSolo: SOLO_SCRITTO };
   piano = await page.evaluate(([n, a, l, k]) => window.versione(n, a, l, k), [VERSIONE, durate, luciVia2, tempi]);
   console.log('voce parlata: inquadrature', durate, 'luci via2', luciVia2);
