@@ -1,0 +1,55 @@
+{
+  "id": "tropico-spot",
+  "nota": "Spot pubblicitario a pagamento (Meta e TikTok) del Tropico Latino: durante le feste aperto anche il lunedì 7, 14, 21 e 28 dicembre. Nicola, 6/12/2026 23:50: «devi generare un video in movimento, un filmato, scenografia e l'obbiettivo è di metterlo come ads sui social»; scenografia scelta «Il lunedì diventa venerdì», tetto vast.ai «Fino a 5 $», poi arriveranno le sue riprese del locale. Qui solo le scene che non esistono: la via chiusa, gli amici di spalle, le luci di festa. I piatti restano foto vere del locale (clip già passate dal revisore stasera, lavoro tropico-lunedi): un piatto inventato in una pubblicità sarebbe ingannevole. Persone solo generate, di spalle e lontane; nel montaggio la scritta «Scene ricostruite con l'AI». Dal 7/12 00:20: niente brindisi né cocktail (il piano di dicembre dice che la pubblicità non punta sull'alcol): al posto del mojito la foto vera dei camarones.",
+  "obiettivo": "far prenotare un tavolo al Tropico Latino per un lunedì delle feste, al fisso 0523 335932",
+  "chiusura": "Prenota: 0523 335932",
+  "varianti": 3,
+  "scene": [
+    {
+      "id": "via",
+      "tipo": "genera",
+      "secondi": 2.45,
+      "eroe": true,
+      "immagine_prompt": "a narrow cobblestone street in the historic centre of a northern Italian town on a cold rainy evening in December, every shop front closed with lowered grey metal shutters, wet stones reflecting the yellow street lamps, cold blue-grey light, the street empty and quiet",
+      "prompt": "light rain falls softly, the yellow street lamps reflect and shimmer on the wet cobblestones",
+      "camera": "avanti-lento"
+    },
+    {
+      "id": "porta",
+      "tipo": "vero",
+      "secondi": 2.15,
+      "video": "porta-clip.mp4",
+      "persone": false,
+      "nota": "clip della prova corta di stasera, dalla foto vera dell'ingresso; passata dal revisore. La persona vera nel vano della porta resta sotto la scritta dal primo fotogramma"
+    },
+    {
+      "id": "amici",
+      "tipo": "genera",
+      "secondi": 2.7,
+      "eroe": true,
+      "persone": true,
+      "consenso": "nessuna persona vera: amici generati dall'AI, solo di spalle e da lontano, non riconoscibili; scenografia scelta da Nicola il 6/12/2026 alle 23:58 («Il lunedì diventa venerdì»), con la scritta «Scene ricostruite con l'AI» nel montaggio",
+      "immagine_prompt": "four friends seen from behind sitting together at a wooden table in a warm cosy Latin American restaurant at night, colourful papel picado paper garlands and warm string lights above them, shared plates of food on the table, festive December atmosphere, wide shot from behind at a distance, their backs and hair in soft focus",
+      "prompt": "the friends seen from behind sway gently to the music and lean toward each other, the warm string lights twinkle above them",
+      "negativo": "faces turned toward the camera, close-up of hands",
+      "camera": "ferma"
+    },
+    {
+      "id": "parrillada",
+      "tipo": "vero",
+      "secondi": 1.6,
+      "video": "parrillada-clip.mp4",
+      "persone": false,
+      "nota": "clip di stasera dalla foto vera del piatto; si muove solo il vapore; passata dal revisore"
+    },
+    {
+      "id": "luci",
+      "tipo": "genera",
+      "secondi": 2.2,
+      "immagine_prompt": "close-up of colourful papel picado paper garlands and warm string lights hanging under a dark wooden ceiling of a Latin American restaurant at night, soft blurred golden lights in the background",
+      "prompt": "the colourful paper garlands sway gently and the warm string lights twinkle",
+      "camera": "panoramica-destra"
+    }
+  ],
+  "musica": "musica.mp3"
+}

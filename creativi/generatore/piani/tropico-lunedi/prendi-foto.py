@@ -12,7 +12,9 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 SITO = 'https://www.eltropicolatino.it/assets/img/'
 FOTO = {'porta': ('ingresso-sera-verticale-1600.jpg', 300), 'margarita': ('margarita-1600.jpg', 237),
         'fajitas': ('fajitas-1600.jpg', 40), 'mojito': ('galleria-ceviche-mojito-1600.jpg', 0),
-        'parrillada': ('parrillada-1600.jpg', 260)}
+        'parrillada': ('parrillada-1600.jpg', 260),
+        # per lo spot pubblicitario (7/12): un piatto vero al posto del mojito, perché lo spot non punta sull'alcol
+        'camarones': ('camarones-1600.jpg', 433)}
 
 def scarica(nome):
     with urllib.request.urlopen(SITO + nome, timeout=60) as r:
