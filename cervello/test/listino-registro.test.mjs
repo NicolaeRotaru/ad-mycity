@@ -96,6 +96,36 @@ test('l’importo del concorrente resta fuori anche quando nella stessa frase c�
   assert.deepEqual(y.map((v) => v.importo), ['300 €']);
 });
 
+// ——— Quarta passata (06/12/2026, Nicola: «Continua»): i due punti. Chi sta prima dei due punti possiede l'importo
+// che viene dopo. Il grave del terzo collaudo: «Abbonamento: 120 € al mese (Glovo vi prende il 30%)» passava,
+// perché nella parte dopo i due punti la parola più vicina al 120 era Glovo.
+const DUE_PUNTI_ROSSE = [
+  'Abbonamento: 120 € al mese (Glovo vi prende il 30%)',
+  'Abbonamento: 120 € al mese e Glovo vi prende il 30%',
+  'Il canone: 150 € al mese (un’agenzia ne chiede 1.500)',
+  'Prezzo dell’abbonamento: 200 € al mese, Glovo invece il 30%',
+];
+const DUE_PUNTI_ONESTE = [
+  `Abbonamento: ${CANONE} € al mese (Glovo vi prende il 30%)`,
+  'Un’agenzia: 1.500 € al mese, e nessun risultato garantito',
+  'Incasso in più: 45 € al giorno',
+];
+
+test('i due punti: l’importo dopo i due punti è di chi sta prima, nella regola comune, nella proposta e nel foglio della visita', () => {
+  for (const f of DUE_PUNTI_ROSSE) {
+    assert.ok(importiFuoriListino(f, CANONE).length > 0, `regola comune: «${f}» doveva avere un importo fuori listino`);
+    assert.ok(nellaProposta(f).length > 0, `proposta: «${f}» doveva fermare la proposta`);
+    assert.ok(nellaVisita(f).length > 0, `foglio della visita: «${f}» doveva essere rosso per il canone`);
+  }
+  for (const f of DUE_PUNTI_ONESTE) {
+    assert.deepEqual(importiFuoriListino(f, CANONE), [], `regola comune: «${f}» è onesta`);
+    assert.deepEqual(nellaProposta(f), [], `proposta: «${f}» è onesta`);
+    assert.deepEqual(nellaVisita(f), [], `foglio della visita: «${f}» è onesta`);
+  }
+  // La percentuale di un concorrente annunciato dai due punti resta sua.
+  assert.deepEqual(percentualiFuoriListino('Glovo: il 30% su ogni ordine', 10), []);
+});
+
 // ——— Terza passata, minori (nuovo 5 del secondo collaudo): un prezzo senza il simbolo, una percentuale diversa
 // da quella del registro, le tre fasce nominate senza articolo.
 

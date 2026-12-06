@@ -158,13 +158,24 @@ function parteDi(t, da, a) {
   return [s, e];
 }
 
+// LA QUARTA PASSATA (06/12/2026, scelta di Nicola: «Continua»). I due punti sono un confine, ma chi sta PRIMA dei
+// due punti possiede quello che viene DOPO: «Abbonamento: 120 € al mese (Glovo vi prende il 30%)». Senza
+// l'etichetta, nella parte dopo i due punti la parola più vicina al 120 era Glovo, e il prezzo sbagliato passava.
+// Lo stesso vale al contrario: «Un'agenzia: 1.500 € al mese» è il prezzo dell'agenzia, «Incasso in più: 45 € al
+// giorno» è l'incasso del negozio. Si guarda solo la parte subito prima dei due punti, mai oltre.
+function conEtichetta(t, s, e) {
+  if (s === 0 || t[s - 1] !== ':') return [s, e];
+  const [prima] = parteDi(t, s - 1, s - 1);
+  return [prima, e];
+}
+
 /**
  * Di chi è il pezzo di testo [da, a) di una frase: 'noi', 'concorrente', 'incasso', o null se la sua parte di frase
  * non nomina nessuno. Vince la parola più vicina; a pari distanza vince «noi» (meglio un rosso in più che un prezzo
  * sbagliato che passa).
  */
 export function padroneDi(t, da, a) {
-  const [s, e] = parteDi(t, da, a);
+  const [s, e] = conEtichetta(t, ...parteDi(t, da, a));
   const pezzo = t.slice(s, e);
   const candidati = [];
   for (const m of pezzo.matchAll(NOSTRO)) candidati.push(['noi', s + m.index, s + m.index + m[0].length]);
