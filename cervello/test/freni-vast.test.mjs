@@ -8,17 +8,21 @@
 // lettura di chiusura, fra un noleggio e l'altro, più un centesimo di arrotondamenti (L-2026-1205-07).
 // Il collaudo indipendente del 5/12 ha bocciato la prima versione: firma senza lavoro né scadenza (S1), ricarica che abbassava la
 // spesa (S2), prova corta senza passaggio pieno né SeedVR2 (S3), 19 mutanti su 22 vivi (S4), foto vere bloccate (S5). Qui c'è un caso
-// per ognuno, e per ogni mutante del collaudatore.
+// per ognuno, e per ogni mutante del collaudatore. Il secondo collaudo (promossi con riserve) ha aggiunto D1, D3, D4, D5 e i due
+// mutanti vivi N4 e N17: hanno un caso ciascuno, segnato col suo nome.
 //
 // COSA CONTROLLA, rigiocando lancia.mjs vero contro un vast.ai e un ponte n8n finti, più le funzioni di lib/freni.mjs una per una:
 //  3a · il lancio lungo senza prova corta non noleggia (uscita 5, zero PUT) e stampa il comando della prova corta, senza segnaposti;
 //       la prova corta fa foto, clip, passaggio pieno e SeedVR2, e solo se li fa tutti scrive prova-corta-ok.json; la prova vale 48 ore,
 //       per la stessa configurazione (noleggio, commit, script, risoluzione, fotogrammi, ingrandimento, modelli, nodi, impostazioni dei
 //       nodi) e per una scheda dello stesso tipo con almeno il 95% della sua memoria; una prova scritta a mano non vale; un piano di
-//       sole foto vere ha la sua prova corta; «corto» vuol dire al più 2 clip E al più 2 immagini.
+//       sole foto vere ha la sua prova corta, e un piano misto (foto vera più lunga, foto generate altrove) ha un comando che la
+//       sblocca davvero; «corto» vuol dire al più 2 clip E al più 2 immagini.
 //  3b · ogni noleggio scrive «aperto» e «chiuso» (ora di Piacenza, scheda, motivo, credito prima e dopo, costo DAL CREDITO); la firma
 //       vale per un lavoro, fino a un'ora, per un tentativo (una prova corta e un lancio lungo); la spesa è la catena del credito e
-//       con tetto e 0,05 $ di margine sta nella firma; una ricarica rende la spesa non misurabile e ferma tutto fino a una firma nuova;
+//       con tetto e 0,05 $ di margine sta nella firma, prova corta compresa anche oltre una sessione nuova; una ricarica a macchine
+//       spente fa ripartire il conto, una con la macchina accesa (anche sotto 1 $) lo rende non misurabile e ferma tutto fino a una
+//       firma nuova; un lancio senza macchina non consuma la firma; la firma non vale per un nome che allunga il suo;
 //       dopo un fallito o un programma ucciso, anche il primo dopo la firma, serve una firma nuova; soldi scritti come testo o righe
 //       senza tipo fermano il lancio; il registro vero ricostruito dai log del 5/12 dà 2,80 $ dal credito e 2,61 $ di voci.
 //
@@ -72,6 +76,16 @@ const scriviRegistro = (gen, righe) => writeFileSync(join(gen, 'registro-spese.j
 const ESITO_BUONO = { stato: 'concluso', finito: true, uscita: 0, immagini: { portico: { secondi: 41.2 } }, clip: { 'portico/v1': { secondi: 182.5 } },
   scene: { portico: { stato: 'buona', voto: 80, vincitrice: 'v1_piena.mp4', piena: { file: 'v1_piena.mp4', voto: 80 }, ingrandita: 'seedvr2', ingrandita_da: 'v1_piena.mp4' } } };
 const conScena = (patch) => ({ ...ESITO_BUONO, scene: { portico: { ...ESITO_BUONO.scene.portico, ...patch } } });
+/** L'esito riuscito di un lavoro qualunque: ogni foto, ogni clip, il passaggio pieno e SeedVR2 su ogni scena giudicata. */
+function esitoDi(L) {
+  const e = { stato: 'concluso', finito: true, uscita: 0, immagini: {}, clip: {}, scene: {} };
+  for (const im of L.immagini || []) e.immagini[im.scena] = { secondi: 41.2 };
+  for (const c of L.clip || []) e.clip[`${c.scena}/v${c.variante}`] = { secondi: 182.5 };
+  for (const c of L.clip_piene || []) (e.scene[c.scena] ||= {}).piena = { file: `v${c.variante}_piena.mp4`, voto: 70 };
+  for (const sc of Object.keys(L.giudizio?.scene || {})) Object.assign(e.scene[sc] ||= {}, { stato: 'buona', voto: 70, vincitrice: 'v1.mp4', ingrandita: 'seedvr2' });
+  return e;
+}
+const PNG_1PX = Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63f8ffff3f0005fe02fea7d6a5e90000000049454e44ae426082', 'hex');
 let server, porta, S;
 const offerta = (o = {}) => ({ id: 1, machine_id: 7, gpu_name: S.gpuName, gpu_ram: S.gpuRam, dph_total: 0.4, inet_down_cost: 0.002, geolocation: 'Czechia, CZ', reliability2: 0.99, ...o });
 const nuovo = (o = {}) => ({ credito: 50, costo: 0.37, ricaricaAlPut: 0, gpuRam: 32607, gpuName: 'RTX 5090', offerte: null, istanze: [], chiamate: [], polls: 0, uscita: 0, statoEsito: 'concluso', esitoJson: ESITO_BUONO, fineMai: false, ...o });
@@ -361,6 +375,38 @@ describe('3a · prima del lancio lungo, una prova corta riuscita sulla stessa co
     assert.equal(rc.codice, 0, rc.uscita);
     assert.ok(existsSync(join(g, 'prova-corta-ok.json')), `una prova corta da foto vera vale:\n${rc.uscita}`);
   });
+
+  test('un piano misto, la foto vera del negozio più lunga e le altre foto generate: il comando stampato porta a una prova che sblocca il lancio lungo (D4)', async () => {
+    // il caso del secondo collaudo (n6c): «vetrina» parte dalla foto vera e dura 3,5 s (73 fotogrammi), le altre scene 57 fotogrammi
+    // e la foto generata. Prima il comando diceva «--prova-corta portico» (clip più corte: la prova non sbloccava mai) e una prova su
+    // «vetrina» non apriva i modelli delle foto.
+    const g = copiaGeneratore();
+    const p = JSON.parse(readFileSync(join(g, PIANO), 'utf8'));
+    p.id = 'negozio-misto';
+    const v = p.scene.find((s) => s.id === 'vetrina');
+    v.immagine = 'foto-vetrina.png'; v.secondi = 3.5; writeFileSync(join(g, 'piani', v.immagine), PNG_1PX);
+    writeFileSync(join(g, 'piani', 'negozio-misto.json'), JSON.stringify(p));
+    const l = prepara(g, 'misto', ['--tetto', '5'], 'piani/negozio-misto.json');
+    assert.equal((await firma(g, { lavoro: 'negozio-misto' })).codice, 0);
+    const r = await lancia(g, VIA(l, '5'));
+    assert.equal(r.codice, 5, r.uscita);
+    const comando = r.uscita.split('\n').find((x) => /node genera\.mjs prepara/.test(x)) || '';
+    assert.match(comando, /node genera\.mjs prepara piani\/negozio-misto\.json --tetto 1 --cartella lavori\/negozio-misto-corta --prova-corta vetrina$/, 'la scena con più fotogrammi, anche se parte da una foto vera');
+    const c = prepara(g, 'misto-corta', ['--tetto', '1', '--prova-corta', 'vetrina'], 'piani/negozio-misto.json');
+    const Lc = leggiL(c);
+    assert.deepEqual([Lc.immagini.length, Lc.clip.length, Lc.clip_piene.length], [1, 1, 1], 'la clip di vetrina con il passaggio pieno, più la foto generata di un\'altra scena');
+    assert.notEqual(Lc.immagini[0].scena, 'vetrina');
+    assert.deepEqual(Object.keys(Lc.giudizio.scene), ['vetrina'], 'la scena della foto non ha clip né giudizio');
+    assert.ok(F.eCorto(Lc), 'resta una prova corta');
+    S.esitoJson = esitoDi(Lc);
+    const rc = await lancia(g, VIA(c, '1'));
+    assert.equal(rc.codice, 0, rc.uscita);
+    assert.match(rc.uscita, /PROVA CORTA RIUSCITA/);
+    riparti({ esitoJson: esitoDi(leggiL(l)) });
+    const rl = await lancia(g, VIA(l, '5', ['--min-vram', '31']));
+    assert.equal(rl.codice, 0, rl.uscita);
+    assert.equal(noleggi(), 1, 'il lancio lungo parte: modelli, nodi e fotogrammi sono dentro la prova');
+  });
 });
 
 describe('3a · le regole una per una (lib/freni.mjs)', () => {
@@ -573,9 +619,16 @@ describe('3b · la firma, il registro delle spese, il conto dal credito', () => 
     assert.match(s.uscita, /NON MISURABILE DAL CREDITO/);
     assert.doesNotMatch(s.uscita, /Restano/);
     assert.equal((await firma(gen, { dollari: '3.5', nota: 'Nicola alle 22:00: «riparti da qui, 3,5 $»', extra: ['--nuova-sessione'] })).codice, 0);
+    // la sessione nuova non cancella la prova corta che sblocca il lancio: la firma copre tutto il tentativo (D1 del secondo collaudo).
+    // Il suo costo dal credito non c'è (è salito), quindi conta il suo tetto, 1 $: 0 + 1 + 3 + 0,05 = 4,05 > 3,5
     const r3 = await lancia(gen, VIA(lungo, '3', ['--min-vram', '31']));
-    assert.equal(r3.codice, 0, r3.uscita);
+    assert.equal(r3.codice, 5, r3.uscita);
+    assert.equal(noleggi(), 0);
+    assert.match(r3.uscita, /\+ 1\.00 \$ della prova corta del .*fatta prima di questa sessione .*= 4\.05 \$: oltre la firma di 3\.50 \$\. Puoi lanciare con --tetto 2\.45/);
+    const r4 = await lancia(gen, VIA(prepara(gen, 'lungo-245', ['--tetto', '2.45']), '2.45', ['--min-vram', '31']));
+    assert.equal(r4.codice, 0, r4.uscita);
     assert.equal(noleggi(), 1);
+    assert.match(r4.uscita, /Più la prova corta del .*1\.00 \$, il suo tetto/, 'il conto dopo la spesa la dice');
   });
 
   test('dopo un tentativo fallito, o un programma ucciso prima della chiusura (anche il primo dopo la firma), serve una firma nuova', async () => {
@@ -670,6 +723,128 @@ describe('3b · la firma, il registro delle spese, il conto dal credito', () => 
     const fr = F.freniDiSpesa({ registro: { righe: [f, n(50, 59)], illeggibili: [] }, creditoAdesso: 59, tetto: 1, L: { clip: [{}], immagini: [] }, minVramGb: 31 });
     assert.match(fr.motivi.join('\n'), /il credito è salito nella sessione/);
     assert.equal(F.MARGINE_TARDIVO, 0.05);
+  });
+
+  test('una ricarica a macchine spente fra la prova corta e il lancio lungo non ferma, e la prova corta resta nel conto della firma (D1)', async () => {
+    // il caso del secondo collaudo (n7): firma da 4 $, prova corta da 0,70 $, poi Nicola ricarica 10 $ con nessuna macchina accesa
+    const gen = copiaGeneratore(), corto = preparaCorto(gen), lungo = preparaLungo(gen);
+    assert.equal((await firma(gen, { dollari: '4' })).codice, 0);
+    S = nuovo({ credito: 30, costo: 0.7 });
+    assert.equal((await lancia(gen, VIA(corto, '1'))).codice, 0);
+    S.credito += 10;
+    riparti({ costo: 2.75 });
+    // 0,70 della prova + 0,05 per la ricarica + 3,30 + 0,05 = 4,10 > 4: la ricarica non ha cancellato la prova corta dal conto
+    const r1 = await lancia(gen, VIA(lungo, '3.3', ['--min-vram', '31']));
+    assert.equal(r1.codice, 5, r1.uscita);
+    assert.equal(noleggi(), 0);
+    assert.equal(motivi(r1.uscita), 1, r1.uscita);
+    assert.match(r1.uscita, /speso finora 0\.70 \$ .*\+ 0\.05 \$ per 1 ricarica\/e a macchine spente .*= 4\.10 \$: oltre la firma di 4\.00 \$\. Puoi lanciare con --tetto 3\.2 /);
+    assert.doesNotMatch(r1.uscita, /^\s+\d\. .*--nuova-sessione/m, 'una ricarica a macchine spente non chiede una sessione nuova');
+    const r2 = await lancia(gen, VIA(lungo, '3', ['--min-vram', '31']));
+    assert.equal(r2.codice, 0, r2.uscita);
+    assert.equal(noleggi(), 1);
+    assert.match(r2.uscita, /Freni di spesa: via libera .*impegnato sulla firma 0\.75 \$/);
+    assert.match(r2.uscita, /Il credito è salito a macchine spente \(\+10\.00 \$/);
+    assert.match(r2.uscita, /SPESA DELLA SESSIONE, DAL CREDITO: 3\.45 \$/);
+    assert.match(r2.uscita, /Restano 0\.45 \$ della firma da 4\.00 \$/, '4 − 0,70 − 2,75 − 0,05 per la ricarica − 0,05 di margine');
+    const s = await lancia(gen, ['--spese']);
+    assert.equal(s.codice, 0, s.uscita);
+  });
+
+  test('le salite del credito: a macchine spente il conto riparte, con una macchina accesa o senza saperlo ferma; anche sotto 1 $ (D1, N4)', () => {
+    const f = firmaRiga({ tetto_totale: 4 });
+    const ap = (lancio, prima) => ({ tipo: 'noleggio', fase: 'aperto', lancio, quando: '2026-12-05 10:00', lavoro: 'lancio-accesa', corto: true, credito_prima: prima });
+    const ch = (lancio, prima, dopo, o = {}) => ({ tipo: 'noleggio', fase: 'chiuso', lancio, quando: '2026-12-05 10:30', lavoro: 'lancio-accesa', corto: true, credito_prima: prima, credito_dopo: dopo, costo: Math.max(0, prima - dopo), esito: 'riuscito', uscita: 0, ...o });
+    const vicino = (x, y, cosa) => assert.ok(Math.abs(x - y) < 1e-9, `${cosa}: ${x} invece di ${y}`);
+    // fra un noleggio chiuso (macchina distrutta) e il prossimo: una ricarica che non nasconde niente
+    const k = F.contaSpese([f, ap('a', 12), ch('a', 12, 11.3), ap('b', 21.3), ch('b', 21.3, 18.55)]);
+    assert.deepEqual([k.ricarica, k.sessione.ripartenze.length], [false, 1]);
+    vicino(k.sessione.speso, 3.45, 'la catena'); vicino(k.impegnato, 3.5, 'più 0,05 per la ricarica'); vicino(k.resta, 0.45, 'resta');
+    const adesso = F.contaSpese([f, ap('a', 12), ch('a', 12, 11.3)], { creditoAdesso: 21.3 });
+    assert.deepEqual([adesso.ricarica, adesso.sessione.ripartenze.length], [false, 1], 'anche con la lettura di adesso');
+    // la stessa salita dopo un noleggio che ha lasciato una macchina accesa (uscita 4): ferma
+    assert.equal(F.contaSpese([f, ap('a', 12), ch('a', 12, 11.3, { uscita: 4 })], { creditoAdesso: 21.3 }).ricarica, true);
+    // dopo un noleggio aperto e mai chiuso (programma ucciso): la macchina può essere accesa, ferma
+    assert.equal(F.contaSpese([f, ap('a', 12), ch('a', 12, 11.3), ap('b', 11.3)], { creditoAdesso: 21.3 }).ricarica, true);
+    // senza sapere com'era prima (la prima lettura della sessione): ferma
+    assert.equal(F.contaSpese([f, { tipo: 'lettura', quando: '2026-12-05 09:30', credito: 12 }], { creditoAdesso: 21.3 }).ricarica, true);
+    // dentro un noleggio, anche ricostruito senza la riga «aperto»: ferma
+    assert.equal(F.contaSpese([f, ch('a', 12, 11.3), ch('b', 11.3, 11.8)]).ricarica, true);
+    // N4: una ricarica piccola, 0,50 $, durante il noleggio si vede e ferma; a macchine spente si vede e riparte
+    const piccola = F.contaSpese([f, ap('a', 12), ch('a', 12, 12.5)]);
+    assert.equal(piccola.ricarica, true);
+    vicino(piccola.sessione.ricariche[0].piu, 0.5, 'la salita');
+    assert.equal(F.contaSpese([f, ap('a', 12), ch('a', 12, 11.3)], { creditoAdesso: 11.8 }).sessione.ripartenze.length, 1);
+    // sotto il centesimo è rumore
+    const rumore = F.contaSpese([f, ap('a', 12), ch('a', 12, 11.3)], { creditoAdesso: 11.305 });
+    assert.deepEqual([rumore.sessione.ricariche.length, rumore.sessione.ripartenze.length], [0, 0]);
+  });
+
+  test('la firma copre tutto il tentativo: la prova corta fatta prima di una sessione nuova conta, una volta sola (D1)', () => {
+    const f1 = firmaRiga({ tetto_totale: 4, quando: '2026-12-05 09:00' });
+    const corta = { tipo: 'noleggio', fase: 'chiuso', lancio: 'pc', quando: '2026-12-05 10:30', lavoro: 'lancio-accesa-corta', corto: true, tetto: 1, credito_prima: 12, credito_dopo: 11.3, costo: 0.7, esito: 'riuscito', uscita: 0, prova_corta_ok: true };
+    const f2 = firmaRiga({ tetto_totale: 4, quando: '2026-12-05 11:00', da: '2026-12-05 11:00', nuova_sessione: true });
+    const lungo = { tipo: 'noleggio', fase: 'chiuso', lancio: 'L', quando: '2026-12-05 12:00', lavoro: 'lancio-accesa', corto: false, tetto: 3, credito_prima: 11.3, credito_dopo: 8.3, costo: 3, esito: 'riuscito', uscita: 0, prova_lancio: 'pc' };
+    const vicino = (x, y, cosa) => assert.ok(Math.abs(x - y) < 1e-9, `${cosa}: ${x} invece di ${y}`);
+    const k = F.contaSpese([f1, corta, f2], { provaLancio: 'pc' });
+    assert.deepEqual(k.provaFuori.map((p) => [p.lancio, p.costo, p.misurato]), [['pc', 0.7, true]]);
+    vicino(k.impegnato, 0.7, 'prima del lancio lungo'); vicino(k.resta, 3.25, 'resta');
+    const freni = (righe, tetto, o = {}) => F.freniDiSpesa({ registro: { righe, illeggibili: [] }, creditoAdesso: 11.3, tetto, L: { clip: [{}, {}, {}], immagini: [] }, prova: { lancio: 'pc' }, minVramGb: 31, ...o }).motivi.join('\n');
+    assert.match(freni([f1, corta, f2], 3.3), /0\.70 \$ della prova corta del 2026-12-05 10:30, fatta prima di questa sessione .*= 4\.05 \$: oltre la firma di 4\.00 \$/);
+    assert.doesNotMatch(freni([f1, corta, f2], 3.25), /oltre la firma/, '0,70 + 3,25 + 0,05 = 4 sta nella firma');
+    // dopo il lancio lungo la sua riga dice quale prova l'ha sbloccato: il conto la tiene anche senza provaLancio
+    const dopo = F.contaSpese([f1, corta, f2, lungo]);
+    vicino(dopo.impegnato, 3.7, 'dopo il lancio lungo'); vicino(dopo.resta, 0.25, 'resta');
+    // un lancio lungo che spende più del suo tetto porta il tentativo sopra la firma: il conto lo dice, non scrive «Restano 0.00»
+    const oltre = F.righeConto(F.contaSpese([f1, corta, f2, { ...lungo, credito_dopo: 7.85, costo: 3.45 }])).join('\n');
+    assert.match(oltre, /OLTRE LA FIRMA: impegnati 4\.15 \$ su una firma da 4\.00 \$, 0\.15 \$ in più/);
+    assert.doesNotMatch(oltre, /Restano/);
+    // nella stessa sessione la prova è già nella catena: non si conta due volte
+    const stessa = F.contaSpese([f1, corta, lungo], { provaLancio: 'pc' });
+    assert.equal(stessa.provaFuori.length, 0);
+    vicino(stessa.impegnato, 3.7, 'una volta sola');
+    // il costo dal credito manca (il credito era salito): vale il suo tetto; senza tetto non si sa, e non si parte
+    const salita = { ...corta, costo: null, credito_dopo: 12.5, credito_salito: true };
+    vicino(F.contaSpese([f1, salita, f2], { provaLancio: 'pc' }).impegnato, 1, 'il tetto della prova');
+    assert.match(freni([f1, { ...salita, tetto: undefined }, f2], 1), /non dice né il costo né il tetto/);
+  });
+
+  test('un lancio in cui vast.ai non dà nessuna macchina non consuma la firma (D3)', () => {
+    const c = (righe, corto = false) => F.controllaFirma(F.contaSpese(righe), { lavoro: 'lancio-accesa', corto }).join('\n');
+    const f = firmaRiga();
+    const ap = (lancio, corto) => ({ tipo: 'noleggio', fase: 'aperto', lancio, quando: '2026-12-05 10:00', lavoro: 'lancio-accesa', corto, credito_prima: 50 });
+    const vuoto = (lancio, corto) => ({ tipo: 'noleggio', fase: 'chiuso', lancio, quando: '2026-12-05 10:01', lavoro: 'lancio-accesa', corto, credito_prima: 50, credito_dopo: 50, costo: 0, stima: 0, esito: 'senza_noleggio', causa: 'nessuna macchina noleggiata' });
+    assert.equal(c([f, ap('v', true), vuoto('v', true)], true), '', 'la prova corta si può ritentare con la stessa firma');
+    assert.equal(c([f, ap('v', false), vuoto('v', false)]), '', 'il lancio lungo pure');
+    assert.match(c([f, ap('v', false), vuoto('v', false), ap('b', false)]), /già stata usata dal lancio lungo/, 'un lancio lungo con la macchina, sì');
+  });
+
+  test('la firma vale per il suo lavoro e basta: non per un nome che lo allunga, e il «-corta» si toglie una volta sola (N17, D5)', async () => {
+    const k = F.contaSpese([firmaRiga()]);
+    assert.match(F.controllaFirma(k, { lavoro: 'lancio-accesa-natale', corto: false }).join('\n'), /vale per il lavoro «lancio-accesa», questo è «lancio-accesa-natale»/);
+    assert.equal(F.controllaFirma(k, { lavoro: 'lancio-accesa', corto: false }).join('\n'), '');
+    assert.equal(F.lavoroDi({ id: 'lancio-accesa-corta', prova_corta: true, prova_corta_di: 'lancio-accesa' }), 'lancio-accesa');
+    assert.equal(F.lavoroDi({ id: 'lancio-accesa-corta-corta', prova_corta: true, prova_corta_di: 'lancio-accesa-corta' }), 'lancio-accesa-corta');
+    assert.equal(F.lavoroDi({ id: 'x-corta', prova_corta: true }), 'x');
+    assert.equal(F.lavoroDi({ id: 'altro-lavoro-corta' }), 'altro-lavoro-corta', 'un piano lungo che si chiama «-corta» resta com\'è');
+    // il caso del secondo collaudo (S1-corta): un altro piano, con id «lancio-accesa-corta», e la firma di «lancio-accesa»
+    const gen = copiaGeneratore();
+    const p = JSON.parse(readFileSync(join(gen, PIANO), 'utf8'));
+    p.id = 'lancio-accesa-corta';
+    writeFileSync(join(gen, 'piani', 'altro.json'), JSON.stringify(p));
+    const c = prepara(gen, 'altro-corta', ['--tetto', '1', '--prova-corta', 'portico'], 'piani/altro.json');
+    assert.equal((await firma(gen)).codice, 0);
+    const r = await lancia(gen, VIA(c, '1'));
+    assert.equal(r.codice, 5, r.uscita);
+    assert.equal(noleggi(), 0);
+    assert.match(r.uscita, /vale per il lavoro «lancio-accesa», questo è «lancio-accesa-corta»/);
+    // --firma scrive l'id come lo scrive chi firma; dalla cartella lo ricava lavoroDi
+    const fr = await firma(gen, { lavoro: 'lancio-accesa-corta', nota: 'Nicola alle 23:00: «quello natalizio»' });
+    assert.match(fr.uscita, /per il lavoro «lancio-accesa-corta»/);
+    assert.equal((await firma(gen, { lavoro: c, nota: 'Nicola alle 23:01: «quello natalizio, dalla cartella»' })).codice, 0);
+    assert.deepEqual(registro(gen).filter((x) => x.tipo === 'firma').map((x) => x.lavoro), ['lancio-accesa', 'lancio-accesa-corta', 'lancio-accesa-corta']);
+    const r2 = await lancia(gen, VIA(c, '1'));
+    assert.equal(r2.codice, 0, r2.uscita);
   });
 
   test('il registro vero: le righe ricostruite dai log del 5/12 danno 2,80 $ dal credito e 2,61 $ di voci, e la loro firma non vale per lanciare', async () => {

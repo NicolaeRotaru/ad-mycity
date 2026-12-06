@@ -36,13 +36,21 @@ export function improntaScena(s, { immagini, clip, clipPiene, ingressi }) {
  * @param {number} [o.larghezza=720] @param {number} [o.altezza=1280]  la generazione; la rifinitura porta a 1080×1920
  * @param {number} [o.tetto]  il tetto firmato in dollari
  * @param {object} [o.scheda] prezzi della scheda per il preventivo
+ * @param {string[]} [o.soloFoto] scene di cui fare SOLO la foto chiave, senza clip né giudizio: la prova corta la usa quando la sua
+ *   scena parte da una foto vera e il lancio lungo genera foto altrove, così la prova apre anche i modelli delle foto (collaudo del 5/12, D4)
  */
 export function preparaLavoro(piano, o = {}) {
   const W = o.larghezza ?? 720, H = o.altezza ?? 1280;
   const varianti = Math.max(1, Math.min(6, piano.varianti ?? 3));
   const immagini = [], clip = [], clipPiene = [], ingressi = [];
   let pesoVeloci = 0, pesoPiene = 0, pesoIngrandimenti = 0; // in clip da 81 fotogrammi, per il preventivo
-  const generate = piano.scene.filter((s) => s.tipo === 'genera');
+  const soloFoto = new Set(o.soloFoto || []);
+  const generate = piano.scene.filter((s) => s.tipo === 'genera' && !soloFoto.has(s.id));
+  for (const s of piano.scene.filter((x) => x.tipo === 'genera' && soloFoto.has(x.id) && !x.immagine)) {
+    const pr = promptScena(s, { negativoWan: NEGATIVO_WAN });
+    immagini.push({ scena: s.id, come: `${piano.id}_${s.id}_inizio.png`, prefisso: `gen/${piano.id}_${s.id}_chiave`, attesa_max: attesaMax(SECONDI_STIMATI.immagine) + 300,
+      grafo: grafoImmagine({ positivo: pr.immagine, negativo: pr.negativoImmagine, larghezza: W, altezza: H, seme: seme(piano.id, s.id, 'chiave'), prefisso: `gen/${piano.id}_${s.id}_chiave` }) });
+  }
 
   const perScena = {};
   for (const s of generate) {

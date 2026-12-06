@@ -251,18 +251,21 @@ async function principale(argv) {
     // --prova-corta <scena> (freno 3a di lancia.mjs, 5/12): lo stesso piano ridotto a UNA scena e una variante, con OGNI passo del
     // lancio lungo: la foto (se la scena la genera), la clip veloce, il passaggio pieno se il piano ha una scena eroe (la scena scelta
     // diventa eroe: 1 clip + 1 piena = 2 pezzi, resta corta), il giudizio e l'ingrandimento con SeedVR2, che esegui.py fa anche sotto
-    // soglia perché lavoro.json dice «prova_corta» (collaudo del 5/12, S3). Una scena che parte da una foto vera va bene: se il lancio
-    // lungo genera foto, i loro modelli mancano dalla prova e lancia.mjs la fa rifare (S5). Meglio la scena più lunga del piano: clip
-    // più lunghe vogliono più memoria.
-    let daPreparare = piano, corta = null;
+    // soglia perché lavoro.json dice «prova_corta» (collaudo del 5/12, S3). Meglio la scena più lunga del piano: clip più lunghe
+    // vogliono più memoria. Se la scena scelta parte da una foto vera e il piano genera foto altrove, la prova fa anche la foto chiave
+    // di una di quelle scene (solo la foto: 2 immagini al massimo, la prova resta corta), così apre i modelli delle foto e il lancio
+    // lungo non la fa rifare (collaudo del 5/12, D4: il piano misto, foto vera più lunga e foto generate, non partiva mai).
+    let daPreparare = piano, corta = null, soloFoto = [];
     if (o['prova-corta'] !== undefined) {
       const s = piano.scene.find((x) => x.id === o['prova-corta']);
       if (!s || s.tipo !== 'genera') throw new Uso(`--prova-corta vuole l'id di una scena generata del piano (${piano.scene.filter((x) => x.tipo === 'genera').map((x) => x.id).join(', ')})`);
       const eroe = piano.scene.some((x) => x.tipo === 'genera' && x.eroe === true);
-      daPreparare = { ...piano, id: `${piano.id}-corta`, varianti: 1, scene: [{ ...s, eroe }] };
-      corta = { prova_corta: true, prova_corta_di: piano.id, prova_corta_scena: s.id };
+      const fotoAltrove = s.immagine ? piano.scene.find((x) => x.tipo === 'genera' && x.id !== s.id && !x.immagine) : null;
+      daPreparare = { ...piano, id: `${piano.id}-corta`, varianti: 1, scene: [{ ...s, eroe }, ...(fotoAltrove ? [fotoAltrove] : [])] };
+      corta = { prova_corta: true, prova_corta_di: piano.id, prova_corta_scena: s.id, ...(fotoAltrove ? { prova_corta_foto_di: fotoAltrove.id } : {}) };
+      soloFoto = fotoAltrove ? [fotoAltrove.id] : [];
     }
-    const lavoro = preparaLavoro(daPreparare, { tetto: Number.isFinite(tetto) && tetto > 0 ? tetto : null, scheda: prezzoOra === undefined ? undefined : { prezzoOra } });
+    const lavoro = preparaLavoro(daPreparare, { tetto: Number.isFinite(tetto) && tetto > 0 ? tetto : null, scheda: prezzoOra === undefined ? undefined : { prezzoOra }, soloFoto });
     // da che piano è nato: lancia.mjs lo usa per stampare il comando della prova corta senza segnaposti
     const daQui = relative(QUI, resolve(file));
     lavoro.piano = daQui && !daQui.startsWith('..') && !isAbsolute(daQui) ? daQui : resolve(file);
