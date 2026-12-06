@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telefonate agli enti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: un foglio di lavoro per una mattina di telefonate, da leggere sul telefono
+   IDEA la scaletta della giornata appesa accanto al telefono, con la linea delle fermate
+   PICTURE la fila delle sette telefonate in ordine, con orario indicativo, numero e cosa chiedere
+   COLOUR panna, inchiostro, cotto per la testata e i numeri, senape per ciò che manca (marchio MyCity)
+   TYPE Fraunces per i titoli, Inter per il testo (marchio MyCity)
+   LAYOUT testata in cotto a tutta larghezza; sotto la fila delle fermate; poi indice e testo a una colonna */
+:root{color-scheme:light dark;--bg:light-dark(#FBF7F0,#1d1a18);--ink:light-dark(#2C2A28,#f1ebe2);--soft:light-dark(#6b625a,#b9afa4);--cotto:light-dark(#C0492C,#e0745a);--senape:#E8A33D;--panel:light-dark(#ffffff,#26221f);--rule:light-dark(#e6ddd0,#3a3430)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Helvetica,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:#C0492C;color:#fff}
+.top h1{font:600 clamp(32px,5vw,50px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;max-width:22ch}
+.top p{margin:0;max-width:62ch;font-size:17px}
+.top .quando{margin-top:14px;opacity:.92;font-size:15px}
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:0}
+.route li{position:relative;padding:22px 14px 16px 0;border-top:3px solid var(--cotto);display:flex;flex-direction:column;gap:3px}
+.route li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--cotto)}
+.route .ora{font-size:14px;color:var(--soft);white-space:nowrap}
+.route b{font:600 20px/1.15 Fraunces,Georgia,serif}
+.route .sotto{font-size:14px;color:var(--soft)}
+.route .cosa{font-size:15px;margin-top:4px}
+a.tel{color:var(--cotto);font-weight:600;white-space:nowrap;text-decoration:none;font-variant-numeric:tabular-nums}
+.route a.tel{font-size:18px}
+.manca{color:#9a6a12;font-weight:600}
+.nota{font-size:14px;color:var(--soft);margin:18px 0 0}
+.indice{position:sticky;top:0;z-index:2;background:var(--bg);border-block:1px solid var(--rule)}
+.indice .wrap{display:flex;gap:6px 18px;overflow-x:auto;padding:10px max(5vw,16px);white-space:nowrap}
+.indice a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:6px 0}
+.indice a:hover,.indice a:focus-visible{color:var(--cotto)}
+main{max-width:780px;margin:0 auto;padding:8px max(5vw,16px) 64px}
+main h2{font:600 clamp(24px,3vw,32px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:44px 0 12px;text-wrap:balance}
+main h3{font:600 20px/1.25 Fraunces,Georgia,serif;margin:30px 0 8px}
+main blockquote{margin:16px 0;padding:14px 18px;background:var(--panel);border:1px solid var(--rule);border-radius:10px;font-size:17px}
+main blockquote p{margin:.3em 0}
+main hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+main ul,main ol{padding-left:1.2em}
+main li{margin:.3em 0}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 6px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+td:first-child{font-weight:600}
+pre{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}
+code{overflow-wrap:anywhere;font-size:.92em}
+.copia{display:flex;justify-content:flex-end;margin-top:12px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--cotto);background:transparent;color:var(--cotto);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--cotto) 10%,transparent)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--senape);outline-offset:2px}
+details.tec{margin-top:40px;border-top:1px solid var(--rule);padding-top:12px;font-size:15px}
+details.tec summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}
+@media(max-width:600px){
+.route{grid-template-columns:1fr}
+.route li{border-top:0;border-left:3px solid var(--cotto);padding:4px 0 18px 20px}
+.route li::before{top:4px;left:-9px}
+table{font-size:14px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
+.stack td{display:block;border:0;padding:3px 0}
+.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft);font-weight:400}
+.stack td:empty{display:none}
+}
+</style></head><body>
+<header class="top band"><div class="wrap">
+<h1>Le telefonate di lunedì 7 dicembre</h1>
+<p>Al telefono si chiede una cosa sola: venti minuti di incontro col direttore. MyCity si racconta in un minuto, e per tutto il resto qui sotto c'è la risposta vera già scritta.</p>
+<p class="quando">Preparato dall'AD domenica 6 dicembre alle 22:20. Martedì è festa: se un ufficio non risponde, richiami mercoledì 9.</p>
+</div></header>
+<section class="band"><div class="wrap">
+<ol class="route"><li><span class="ora">9:00</span><b>Unione Commercianti</b><span class="sotto">Confcommercio</span><a class="tel" href="tel:0523461811">0523 461811</a><span class="cosa">Il direttore. È la più grande: si chiama per prima.</span></li><li><span class="ora">9:20</span><b>Confesercenti</b><a class="tel" href="tel:0523607211">0523 607211</a><span class="cosa">Il direttore. Ha chiesto a Roma «piattaforme digitali locali».</span></li><li><span class="ora">9:40</span><b>CNA</b><a class="tel" href="tel:0523572211">0523 572211</a><span class="cosa">La direttrice. Un canale di vendita per gli artigiani.</span></li><li><span class="ora">10:00</span><b>Confartigianato</b><span class="sotto">LAA e UPA</span><a class="tel" href="tel:0523603100">0523 603100</a><span class="cosa">Prima domanda: «Siete voi Confartigianato?»</span></li><li><span class="ora">10:20</span><b>Vita in Centro</b><span class="manca">da trovare</span><span class="cosa">Numero non trovato: lo chiedi al Comune.</span></li><li><span class="ora">10:40</span><b>Comune</b><span class="sotto">sportello attività</span><a class="tel" href="tel:0523492218">0523 492218</a><span class="cosa">Solo informazioni: il bando e l&#x27;Hub. Niente patrocinio.</span></li><li><span class="ora">11:00</span><b>Camera di Commercio</b><span class="sotto">Punto Impresa Digitale</span><a class="tel" href="tel:05233861">0523 3861</a><span class="cosa">Come misurano i negozi digitali, e i voucher 2027.</span></li></ol>
+<p class="nota">Gli orari sono solo un ordine. I numeri vengono da documenti vecchi o da elenchi di terzi: controllali sul sito dell'ente prima di chiamare.</p>
+</div></section>
+<nav class="indice" aria-label="Sezioni"><div class="wrap"><a href="#s3">Cosa devi fare</a><a href="#s5">MyCity in un minuto</a><a href="#s6">Tutto quello che fa MyCity</a><a href="#s7">Cosa vorranno sapere</a><a href="#s8">Ente per ente</a><a href="#s9">Le frasi della telefonata</a><a href="#s10">Il foglio da lasciare all&#x27;incontro</a><a href="#s11">Cosa non dire mai</a><a href="#s12">Prima di gennaio</a><a href="#s13">Dopo ogni telefonata</a></div></nav>
+<main>
+<blockquote><p><strong>In due righe.</strong> Al telefono si chiede una cosa sola: venti minuti di incontro col direttore. MyCity si racconta in un minuto. Per tutto il resto, qui sotto c'è la risposta vera già scritta.</p></blockquote>
+<h2 id="s1">In parole semplici</h2>
+<p>Domani chiami chi i negozianti ascoltano già: le associazioni di categoria, il Comune, la Camera di Commercio. Al telefono non vendi niente. Chiedi un incontro di venti minuti, e soprattutto ascolti.</p>
+<p>Il motivo è semplice. Ogni ente deve dimostrare a qualcuno che aiuta i negozi, e oggi non ha un numero per farlo. Il Comune conta le vetrine vuote del centro: 364 su circa 1.500 locali al piano terra. Le associazioni contano i negozi che chiudono. Nessuno conta i negozi che vendono. MyCity quel numero lo può dare.</p>
+<p>Un esempio di telefonata riuscita. Alle 9:10 chiami l'Unione Commercianti e chiedi del direttore. Dici chi sei in due frasi e chiedi venti minuti questa settimana. Ti fissano mercoledì 9 alle 11. Fine: tre minuti.</p>
+<h2 id="s2">Cosa cambia per te</h2>
+<ul>
+<li><strong>Il listino è cambiato sabato sera.</strong> I fogli del 4/12 offrivano il primo mese gratis «solo ai soci». Adesso le condizioni sono le stesse per tutti, e i servizi hanno anche una versione gratis per sempre. Qui sotto è tutto riscritto col listino nuovo.</li>
+<li><strong>Domani è il giorno del ponte.</strong> Martedì 8 è l'Immacolata. Lunedì molti uffici sono chiusi o col personale ridotto. Se non risponde nessuno, richiami mercoledì 9: non è un no.</li>
+<li><strong>Chiamare tutte le associazioni lo stesso giorno è la mossa giusta.</strong> Fra loro c'è gelosia. La stessa offerta, nello stesso giorno, la spegne.</li>
+</ul>
+<h2 id="s3">Cosa devi fare</h2>
+<p>Domani, in quest'ordine.
+- <strong>Prima delle 9, una scelta:</strong> cosa dire dei servizi gratis. La mia proposta è nella sezione 2: al telefono dici «gratis, con un limite al mese», senza le quantità.
+- <strong>Dalle 9, le quattro associazioni,</strong> una dopo l'altra (sezione 4).
+- <strong>Poi il Comune e la Camera di Commercio,</strong> per chiedere informazioni, non un appoggio.
+- <strong>Dopo ogni telefonata mi scrivi una riga.</strong> Per esempio: «Confesercenti: incontro mercoledì 9 alle 11 col direttore». Io preparo il foglio per quell'incontro.</p>
+<h2 id="s4">Cosa non ho verificato</h2>
+<ul>
+<li><strong>I numeri di telefono.</strong> Vengono da documenti vecchi o da elenchi di terzi, trovati col motore di ricerca. I siti ufficiali da qui non si aprono. Prima di chiamare controlli il numero sul sito dell'ente.</li>
+<li><strong>Chi è Confartigianato a Piacenza.</strong> Le fonti non sono d'accordo: può essere l'UPA Federimpresa o la Libera Associazione Artigiani. Conviene chiamarle tutte e due.</li>
+<li><strong>Il Registro delle opposizioni.</strong> La verifica legale del 4/12 chiede di controllarci i numeri prima di chiamare. Per farlo bisogna essere iscritti come operatore, e io non l'ho fatto. Per i centralini di enti e associazioni il rischio è basso, ma non è zero.</li>
+<li><strong>I numeri di MyCity.</strong> Sono quelli letti dal database il 4 e il 5 dicembre. Stasera non li ho riletti.</li>
+<li><strong>La forma dell'azienda.</strong> Un ente può chiederti partita IVA e sede legale. Nei miei file non ci sono: tienili a portata di mano.</li>
+<li><strong>Il resoconto ogni tre mesi per l'associazione.</strong> È una promessa già scritta nel foglio del 4/12. Non ho controllato che il sito sappia contare i soci entrati da ogni associazione.</li>
+</ul>
+<hr />
+<h2 id="s5">1. MyCity in un minuto, da dire a voce</h2>
+<blockquote><p>MyCity porta online le attività di Piacenza e le fa vendere sul marketplace della città.<br>
+Il cliente ordina dal telefono, anche a negozio chiuso. Poi passa a ritirare, oppure gli portiamo la spesa entro 5 chilometri.<br>
+Per il negozio entrare non costa niente. Paga il 10% solo su quello che vende tramite MyCity.<br>
+La pagina la prepariamo noi, il negozio la guarda e la conferma. I clienti restano suoi.<br>
+Se vuole, gli facciamo anche sito, social, foto e video. C'è una versione gratis con un limite al mese, oppure tutto senza limiti a 100 euro al mese.<br>
+Vi chiamo perché ai vostri soci serve proprio questo. Vorrei venti minuti per farvelo vedere, e per capire cosa serve a voi.</p></blockquote>
+<p>Detto in una riga sola: <strong>la vetrina online è gratis, si paga solo quando si vende, e i clienti restano del negozio.</strong></p>
+<h2 id="s6">2. Tutto quello che fa MyCity, in una pagina</h2>
+<p><strong>Cos'è.</strong> MyCity digitalizza le attività di Piacenza e promuove i loro prodotti e servizi sul marketplace della città. Sono due cose. Il negozio può prenderne una sola, o tutte e due.</p>
+<h3>La prima: la vetrina sul marketplace</h3>
+<ul>
+<li><strong>Entrare è gratis.</strong> Nessun canone e nessun costo di iscrizione.</li>
+<li><strong>Il 10% sul venduto tramite MyCity.</strong> Vale su tutti gli ordini che passano dal sito. Anche su quelli dei clienti abituali del negozio, e anche col ritiro in negozio. Copre la pagina, la cassa online, la consegna organizzata e il lavoro che c'è dietro. Se il negozio non vende, non paga niente.</li>
+<li><strong>Chi può entrare.</strong> Tutte le attività che vendono qualcosa: botteghe, bar, ristoranti, artigiani, servizi alla persona. Restano fuori catene e franchising.</li>
+<li><strong>Cosa fa il cliente.</strong> Sceglie una fascia oraria fra le 7:30 e le 21:00. Poi passa al banco, senza spese, oppure aspetta il fattorino.</li>
+<li><strong>La consegna.</strong> Entro 5 km dal negozio. La paga il cliente: da 3 euro per tutto il carrello, e 1 euro in più per ogni altro negozio.</li>
+<li><strong>Come si paga oggi.</strong> In contanti, alla consegna o al banco. Il pagamento con la carta è in attivazione: ogni negozio lo avrà dopo la verifica del suo conto.</li>
+<li><strong>Cosa riceve il negozio.</strong> Un bonifico ogni lunedì, già senza il 10%. L'elenco dei suoi clienti, da scaricare quando vuole. Un pannello per prodotti, prezzi, ordini, promozioni e recensioni.</li>
+<li><strong>La fatica del negozio.</strong> Poca. La pagina la prepariamo noi, e le schede dei prodotti le scriviamo noi partendo dalle foto. Prezzi e allergeni li conferma sempre il negoziante. Non c'è niente da installare: si usa dal telefono, come un sito.</li>
+</ul>
+<h3>La seconda: i servizi per portare l'attività online</h3>
+<p>Li realizza SDG, il partner di MyCity per foto, video e contenuti.</p>
+<ul>
+<li><strong>Gratis, per sempre, con un limite al mese:</strong> una storia al giorno, 15 contenuti al mese, 30 foto e 10 video al mese fatti sul posto, il sito web, l'analisi di mercato e di business.</li>
+<li><strong>L'abbonamento, uno solo:</strong> 100 euro al mese, tutto senza limiti. Il primo mese è gratis. Nessun vincolo: si disdice con 30 giorni di preavviso.</li>
+<li><strong>Come si paga oggi:</strong> in contanti, di persona. Il pagamento online arriva più avanti.</li>
+</ul>
+<h3>Chi c'è dietro</h3>
+<p>Nicola è il proprietario. MyCity è un'impresa piccola e senza dipendenti. Il lavoro ripetitivo lo fa un sistema, e sul posto vanno i partner: SDG per foto e video.</p>
+<p>Agli enti si dice così: «siamo piccoli e veloci, e quello che promettiamo lo misuriamo». Se chiedono come fate con così poche persone, la risposta vera è che il lavoro d'ufficio lo fa un sistema automatico. La promessa però si dice sempre in incassi, clienti e tempo.</p>
+<h3>I numeri veri di oggi</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Cosa</th>
+<th>Quanto</th>
+<th>Letto dal database</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Negozi che hanno venduto sul sito</td>
+<td>1, un forno, sul sito da giugno</td>
+<td>5/12 alle 22:45</td>
+</tr>
+<tr>
+<td>Attività approvate</td>
+<td>3 su 14 iscritte: il forno, SDG e un profilo di prova</td>
+<td>5/12 alle 22:45</td>
+</tr>
+<tr>
+<td>Ordini in tutto</td>
+<td>6</td>
+<td>4/12 alle 14:20</td>
+</tr>
+<tr>
+<td>Attività che pagano i servizi</td>
+<td>1, un caffè del centro</td>
+<td>5/12 alle 22:45</td>
+</tr>
+<tr>
+<td>Attività di Piacenza già mappate</td>
+<td>616, ognuna con la sua posizione</td>
+<td>1/12 alle 17:55</td>
+</tr>
+<tr>
+<td>Venditori che girano per noi</td>
+<td>4 attivi</td>
+<td>4/12</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Come dirlo, senza gonfiare niente:</strong> «Siamo partiti da poco. Oggi vende un forno, e altri negozi stanno entrando. Per questo vi chiamo adesso: preferiamo crescere insieme a voi che da soli.»</p>
+<p>Il nome del forno, Pane Quotidiano, non lo dici finché non ti dà il permesso. Vale per ogni negozio.</p>
+<h3>La mia proposta su cosa dire dei servizi gratis</h3>
+<p>Al telefono e al primo incontro di': «c'è una versione gratis per sempre, con un limite al mese». Le quantità, cioè 30 foto e 10 video al mese fatti sul posto, dille solo al singolo negozio.</p>
+<p>Il motivo è un conto. Un'associazione gira il messaggio a 200 soci, e ne entrano 100. Sono 3.000 foto e 1.000 video al mese da fare sul posto. Oggi SDG non ha quella capacità. In più, sei promesse dell'abbonamento non hanno ancora nessuno che le mantiene. Un'associazione che promette ai soci una cosa che poi non arriva non ci richiama più.</p>
+<p>Decidi tu. Se vuoi dire le quantità va bene, ma prima mi dici quanti negozi nuovi al mese SDG può seguire.</p>
+<h2 id="s7">3. Cosa vorranno sapere: le domande, con la risposta vera</h2>
+<p>Valgono per tutti gli enti. Le domande proprie di ogni ente sono nella sezione 4.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Ti chiederanno</th>
+<th>La risposta vera</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chi siete?</td>
+<td>MyCity, di Piacenza. Il proprietario è Nicola. Siamo un'impresa piccola: un sistema fa il lavoro d'ufficio, un partner fa foto e video.</td>
+</tr>
+<tr>
+<td>Quanto costa al negozio?</td>
+<td>Entrare niente: paga solo una percentuale quando vende. I servizi in più hanno due livelli, quelli della sezione 2.</td>
+</tr>
+<tr>
+<td>Il 10% non è una commissione come le altre?</td>
+<td>Sì, è una percentuale. Ma si paga solo quando si vende, e copre la pagina, la cassa online e la consegna organizzata. Niente costi fissi per entrare, niente se non vende.</td>
+</tr>
+<tr>
+<td>Quanti negozi avete? Quanti ordini?</td>
+<td>Siamo all'inizio. Un forno vende da giugno, gli ordini veri sono 6, e altri negozi stanno entrando. Per questo vi chiamiamo adesso.</td>
+</tr>
+<tr>
+<td>Di chi sono i clienti e i loro dati?</td>
+<td>Del negozio. Vede nome e contatti di chi ordina e li scarica quando vuole. MyCity non li usa per portarglieli via.</td>
+</tr>
+<tr>
+<td>Volete la lista dei nostri soci?</td>
+<td>No. Il messaggio ai soci lo mandate voi, dai vostri canali. Chi è interessato si iscrive da solo.</td>
+</tr>
+<tr>
+<td>Volete un'esclusiva?</td>
+<td>No. Potete far conoscere anche altri servizi. Diamo la stessa proposta a tutte le associazioni.</td>
+</tr>
+<tr>
+<td>Fate concorrenza alla nostra app o al nostro circuito?</td>
+<td>No. Noi facciamo vendere online e consegnare. Se serve, ci appoggiamo a quello che avete già.</td>
+</tr>
+<tr>
+<td>Il bando dell'Hub paga MyCity?</td>
+<td>Per entrare non serve: è gratis. Il bando paga investimenti, e un abbonamento mensile probabilmente non rientra. Lo abbiamo chiesto al Comune per iscritto. Non promettiamo niente sul bando.</td>
+</tr>
+<tr>
+<td>Cosa ci guadagna l'associazione?</td>
+<td>Un servizio gratuito da offrire ai soci, proprio sul tema dei negozi che chiudono. E un resoconto ogni tre mesi: quanti soci sono entrati e quanto hanno venduto, col loro permesso.</td>
+</tr>
+<tr>
+<td>Cosa deve fare il negozio?</td>
+<td>Si iscrive dal telefono in pochi minuti. Poi guarda, corregge e conferma quello che abbiamo preparato. Senza la sua conferma non si pubblica niente.</td>
+</tr>
+<tr>
+<td>E se non vende?</td>
+<td>Non paga niente. Può uscire quando vuole, e la sua pagina si spegne.</td>
+</tr>
+<tr>
+<td>Dove consegnate?</td>
+<td>Entro 5 km dal negozio, a Piacenza. Il cliente paga da 3 euro, e il ritiro al banco non costa niente.</td>
+</tr>
+<tr>
+<td>Chi consegna?</td>
+<td>Oggi le consegne le organizziamo noi, direttamente. Quando crescono, le affidiamo a un'azienda di consegne.</td>
+</tr>
+<tr>
+<td>Si paga con la carta?</td>
+<td>Non ancora: è in attivazione, negozio per negozio.</td>
+</tr>
+<tr>
+<td>Che negozi possono entrare?</td>
+<td>Chiunque venda qualcosa a Piacenza, tranne catene e franchising.</td>
+</tr>
+<tr>
+<td>Perché dovremmo fidarci?</td>
+<td>Perché non chiediamo soldi né a voi né ai soci per entrare. E perché vi diamo i numeri veri ogni tre mesi, anche quando sono piccoli.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s8">4. Ente per ente, nell'ordine delle telefonate</h2>
+<p>Per ogni ente: dove chiamare, cosa deve dimostrare, la frase in più rispetto al minuto della sezione 1, cosa chiedere e a cosa stare attento.</p>
+<p><strong>La richiesta è uguale per tutte le associazioni.</strong> Al telefono: venti minuti col direttore, questa settimana o la prossima. All'incontro: un messaggio ai soci col loro nome, la prima settimana di gennaio. Il presidente rappresenta, il direttore decide: chiedi del direttore.</p>
+<h3>1. Unione Commercianti, cioè Confcommercio Piacenza</h3>
+<ul>
+<li><strong>Dove:</strong> strada Bobbiese 2. Centralino <a class="tel" href="tel:0523461811">0523 461811</a>, da un documento del 2023: da verificare.</li>
+<li><strong>Chi:</strong> il direttore.</li>
+<li><strong>Cosa deve dimostrare:</strong> che la quota serve ai soci contro la chiusura dei negozi. Il 16 novembre ha portato al sindaco le «chiavi dei negozi chiusi». Il suo progetto nazionale chiede un osservatorio con dati veri sui negozi delle città.</li>
+<li><strong>Cosa ha già:</strong> un'app per i soci, dal 2023. E CompraPiacenza, il portale di vendita online del 2020 fatto con Confesercenti e CNA: oggi non risulta attivo.</li>
+<li><strong>La frase in più:</strong> «So che avete già la vostra app. Non vogliamo prenderne il posto: aggiungiamo la vendita online e la consegna, gratis per i soci.»</li>
+<li><strong>Le domande per ascoltare:</strong> cosa vi chiedono di più i soci in questo periodo? Che fine ha fatto CompraPiacenza, e cosa avete imparato?</li>
+<li><strong>Attenzione:</strong> è la più grande, ed è la prima da chiamare: chiamarla dopo le altre la farebbe sentire scavalcata. Bar e ristoranti (la FIPE) e gli ambulanti passano da qui: non si chiamano a parte.</li>
+<li><strong>Obiezione probabile:</strong> «Abbiamo già fatto CompraPiacenza.» Risposta: «Appunto, voi sapete meglio di tutti cosa serve e cosa non ha funzionato. Ci aiutate a non ripetere gli stessi errori?»</li>
+</ul>
+<h3>2. Confesercenti Piacenza</h3>
+<ul>
+<li><strong>Dove:</strong> via Maestri del Lavoro 7. Telefono <a class="tel" href="tel:0523607211">0523 607211</a>, da un elenco di terzi: da verificare.</li>
+<li><strong>Chi:</strong> il direttore. La presidente è nuova, eletta a giugno 2026.</li>
+<li><strong>Cosa deve dimostrare:</strong> progetti concreti per i negozi di vicinato. Ha raccolto più di 50.000 firme per una legge sul commercio di prossimità.</li>
+<li><strong>L'aggancio più forte di tutta la lista:</strong> nel febbraio 2025 ha chiesto al Parlamento incentivi per le «piattaforme digitali locali che integrino i negozi fisici». È la descrizione di MyCity.</li>
+<li><strong>La frase in più:</strong> «Avete chiesto a Roma piattaforme locali per i negozi di vicinato. A Piacenza ce n'è una, e vorrei mostrarvela.»</li>
+<li><strong>Le domande per ascoltare:</strong> cosa volete far vedere ai soci nel 2027? Cosa vi chiedono di più i negozi di vicinato?</li>
+<li><strong>Attenzione:</strong> non deve sembrare seconda a Confcommercio, quindi la chiami subito dopo. Della sua legge si parla solo bene. Gli ambulanti passano da qui.</li>
+</ul>
+<h3>3. CNA Piacenza</h3>
+<ul>
+<li><strong>Dove:</strong> via Coppalati 10. Telefono <a class="tel" href="tel:0523572211">0523 572211</a>, da un elenco di terzi: da verificare.</li>
+<li><strong>Chi:</strong> la direttrice.</li>
+<li><strong>Cosa deve dimostrare:</strong> che il suo digitale porta clienti agli artigiani, non solo pratiche. A livello nazionale costruisce una piattaforma sua di servizi per i soci, anche fra imprese. Il presidente nazionale della CNA è piacentino.</li>
+<li><strong>La frase in più:</strong> «Noi facciamo una cosa sola: vendere ai cittadini di Piacenza. Non tocchiamo i vostri servizi e non vendiamo fra imprese.»</li>
+<li><strong>Le domande per ascoltare:</strong> i vostri artigiani vendono già ai privati? Cosa vi chiedono sul digitale?</li>
+<li><strong>Attenzione:</strong> teme che qualcuno le copi la piattaforma. MyCity è un canale in più per i suoi artigiani, non un'alternativa.</li>
+</ul>
+<h3>4. Confartigianato: due numeri da provare</h3>
+<ul>
+<li><strong>La Libera Associazione Artigiani:</strong> via Modonesi 14. Telefono <a class="tel" href="tel:0523603100">0523 603100</a>, dai dati del Registro imprese trovati in rete: da verificare. Ha circa 700 associati e una direttrice nuova da ottobre.</li>
+<li><strong>L'UPA Federimpresa:</strong> strada della Raffalda 14. Il telefono non l'ho trovato. Alcune fonti la indicano come la sede locale di Confartigianato.</li>
+<li><strong>La prima domanda al centralino:</strong> «Siete voi Confartigianato a Piacenza?»</li>
+<li><strong>Cosa deve dimostrare:</strong> di contare. Non siede al tavolo dell'Hub urbano del Comune.</li>
+<li><strong>La frase in più:</strong> «Stiamo facendo la stessa proposta a tutte le associazioni, nella stessa settimana.» Per loro essere trattati alla pari è già un valore.</li>
+<li><strong>Attenzione:</strong> fra CNA e le associazioni artigiane c'è concorrenza. Nessun favoritismo, a nessuno.</li>
+</ul>
+<h3>5. Vita in Centro, i negozi del centro storico</h3>
+<ul>
+<li><strong>Dove:</strong> il numero non l'ho trovato. Chiedi il contatto all'ufficio commercio del Comune, oppure cerca la loro pagina Facebook. Non chiederlo a Confcommercio: Vita in Centro non vuole sembrare una sua appendice.</li>
+<li><strong>Chi:</strong> il presidente, eletto a marzo 2024 per tre anni.</li>
+<li><strong>Portata:</strong> oltre 200 soci, tutti nel centro storico. È il perimetro esatto del bando del Comune.</li>
+<li><strong>Cosa deve dimostrare:</strong> che riempie le vetrine vuote del centro. Ha già trasformato 15 vetrine sfitte in spazi espositivi. Il rinnovo del presidente dovrebbe cadere a marzo 2027.</li>
+<li><strong>La frase in più:</strong> «A gennaio le luci di Natale si spengono. La vetrina online di un negozio del centro può restare accesa.»</li>
+<li><strong>Attenzione:</strong> è volontaria e ha poche risorse. Chiedile poco: un messaggio ai soci.</li>
+</ul>
+<h3>6. Comune di Piacenza, ufficio commercio e Hub urbano</h3>
+<ul>
+<li><strong>Dove:</strong> Sportello unico per le attività produttive, via Beverora 57, telefono <a class="tel" href="tel:0523492218">0523 492218</a>. Il numero è da verificare: la fonte è in fondo. Per il bando dell'Hub c'è uno sportello tecnico il giovedì, sempre in via Beverora.</li>
+<li><strong>Chi decide:</strong> l'assessore al commercio, Simone Fornasari. La sindaca è Katia Tarasconi.</li>
+<li><strong>Cosa deve dimostrare:</strong> che il centro tiene. In primavera si vota. Deve anche spendere bene i fondi della Regione per l'Hub entro il 2027, e riempire il bando da 400.000 euro che chiude l'11 gennaio.</li>
+<li><strong>Cosa teme:</strong> un privato che si fa pubblicità con il nome del Comune.</li>
+<li><strong>Cosa chiedere domani, solo informazioni:</strong>
+  1. Se fra le spese del bando dell'Hub rientrano sito, social e scheda Google, pagati una volta o al mese. La mail con questa domanda è già pronta: se non è ancora partita, mandala domattina dalla casella di MyCity.
+  2. Come un servizio come MyCity può stare fra quelli offerti alle attività dell'Hub, tramite le associazioni.
+  3. Il contatto di Vita in Centro.</li>
+<li><strong>Cosa non chiedere:</strong> il patrocinio, perché il Comune lo dà solo a iniziative senza scopo di lucro. E nemmeno l'incontro con l'assessore da soli.</li>
+<li><strong>Perché così:</strong> prima le associazioni, poi il Comune insieme a loro, alla cabina di regia dell'Hub, entro fine febbraio. Con le elezioni di primavera, dopo diventa difficile fare cose col Comune. E chi scavalca le associazioni resta fuori dai loro tavoli.</li>
+<li><strong>Attenzione:</strong> mai «siamo il progetto del Comune». Con le elezioni vicine, gli stessi dati vanno a tutti: maggioranza e opposizione.</li>
+</ul>
+<h3>7. Camera di Commercio dell'Emilia, sede di Piacenza</h3>
+<ul>
+<li><strong>Dove:</strong> piazza Cavalli 35. Centralino <a class="tel" href="tel:05233861">0523 3861</a>. Email del Punto Impresa Digitale: pid@pc.camcom.it.</li>
+<li><strong>Chi:</strong> il Punto Impresa Digitale, l'ufficio che aiuta le imprese col digitale.</li>
+<li><strong>Cosa deve dimostrare:</strong> come spende il 20% in più di diritto annuale che fa pagare alle imprese dal 2026 al 2028. Una parte va al digitale delle imprese.</li>
+<li><strong>Cosa chiedere:</strong> come misurate le imprese che diventano digitali? Ci sono voucher per il digitale nel 2027? Fate incontri aperti a tutti sul vendere online?</li>
+<li><strong>Attenzione:</strong> non può consigliare un'azienda privata, quindi non chiederglielo. MyCity è il passo dopo la loro valutazione: loro misurano quanto un negozio è digitale, noi lo facciamo vendere.</li>
+</ul>
+<h3>Il resto della lista: quando e perché</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Chi</th>
+<th>Quando</th>
+<th>Perché</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La torrefazione col preventivo aperto</td>
+<td>Dopo che ha accettato il preventivo al banco</td>
+<td>Porta il caffè a decine di bar ogni settimana</td>
+</tr>
+<tr>
+<td>Piacenza Pay, il circuito dei buoni welfare</td>
+<td>Questa settimana, dopo le associazioni</td>
+<td>È complementare: fa pagare, non fa vendere online</td>
+</tr>
+<tr>
+<td>Coldiretti e Campagna Amica</td>
+<td>Gennaio</td>
+<td>Porta produttori, non negozi. Tiene molto al suo marchio</td>
+</tr>
+<tr>
+<td>Ordine dei Commercialisti</td>
+<td>Gennaio, solo per informare</td>
+<td>Il loro codice vieta compensi per ogni cliente presentato</td>
+</tr>
+<tr>
+<td>Università Cattolica</td>
+<td>Gennaio, con una lettera</td>
+<td>Può misurare l'effetto di MyCity sui negozi, da ente neutrale</td>
+</tr>
+<tr>
+<td>Banca di Piacenza</td>
+<td>2027, coi primi numeri</td>
+<td>Sui pagamenti dei negozi non entriamo</td>
+</tr>
+<tr>
+<td>Fondazione di Piacenza e Vigevano</td>
+<td>2027</td>
+<td>Non può pagare le imprese, solo progetti senza scopo di lucro</td>
+</tr>
+<tr>
+<td>Giornali e televisioni locali</td>
+<td>Solo dopo che un'associazione porta la notizia</td>
+<td>Pubblicano quello che arriva dalle associazioni o dal Comune</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s9">5. Le frasi della telefonata</h2>
+<p><strong>Al centralino:</strong></p>
+<blockquote><p>Buongiorno, sono Nicola di MyCity, il marketplace dei negozi di Piacenza. Vorrei parlare col direttore per chiedergli venti minuti: è una proposta gratuita per i vostri soci.</p></blockquote>
+<p><strong>Se ti passano il direttore:</strong> il minuto della sezione 1, poi una domanda per ascoltare, poi la richiesta. Prova a chiudere con un giorno e un'ora precisi.</p>
+<p><strong>Se ti dicono «mandateci una mail»:</strong> chiedi l'indirizzo e il nome, poi mandala in giornata. Il testo è qui sotto.</p>
+<p><strong>Se ti chiedono i prezzi al telefono:</strong> rispondi con la riga in grassetto della sezione 1, e prometti tutto per iscritto all'incontro.</p>
+<p><strong>Se ti dicono di no:</strong> «Grazie lo stesso. Posso richiamarvi a febbraio, quando avrò i primi numeri dei negozi del centro?»</p>
+<p><strong>La mail per le associazioni, solo se la chiedono:</strong></p>
+<p><strong>Oggetto:</strong> Una vetrina online gratuita per i vostri soci</p>
+<div class="copia"><button type="button" data-c="c1">Copia il testo</button></div><pre id="c1"><code class="language-text">Buongiorno [nome],
+
+come dicevo al telefono, sono Nicola di MyCity, il marketplace dei negozi di Piacenza.
+I clienti ordinano dal telefono anche a negozio chiuso. Poi ritirano in negozio,
+oppure gli portiamo la spesa entro 5 km.
+
+Per il negozio entrare su MyCity non costa niente.
+Paga il 10% solo su quello che vende tramite MyCity, e se non vende non paga.
+La pagina la prepariamo noi, il negozio la guarda e la conferma.
+I clienti restano del negozio.
+
+Chi vuole può avere anche sito, social, foto e video:
+c'è una versione gratis con un limite al mese,
+oppure tutto senza limiti a 100 euro al mese, col primo mese gratis.
+
+Non chiediamo esclusive, e non vogliamo la lista dei soci.
+Facciamo la stessa proposta a tutte le associazioni di Piacenza.
+
+Le chiedo venti minuti, quando le è comodo,
+per mostrarle come funziona e capire cosa serve ai vostri soci.
+
+Grazie, buona giornata.
+Nicola — MyCity
+[telefono e email di MyCity]
+</code></pre>
+<h2 id="s10">6. Il foglio da lasciare all'incontro, col listino nuovo</h2>
+<p>Sostituisce il testo del foglio del 4/12, che era scritto col listino vecchio.</p>
+<div class="copia"><button type="button" data-c="c2">Copia il testo</button></div><pre id="c2"><code class="language-text">MYCITY
+La vetrina online dei negozi di Piacenza
+
+COS'È MYCITY
+MyCity è il marketplace dei negozi di Piacenza.
+I clienti ordinano dal telefono, anche a negozio chiuso.
+Poi ritirano in negozio, oppure ricevono a casa entro 5 km.
+
+COSA CI GUADAGNANO I SOCI
+- La vetrina online è gratis. Entrare non costa niente.
+- Il 10% solo su quello che il negozio vende tramite MyCity. Se non vende, non paga.
+  Il 10% vale anche quando ordina un suo cliente abituale.
+- La pagina la prepara MyCity. Il socio la guarda e la conferma.
+- I clienti restano del negozio, e può scaricarne l'elenco quando vuole.
+- Niente da installare: si usa dal telefono, come un sito.
+- Se vuole, anche sito, social, foto e video: gratis con un limite al mese,
+  oppure tutto senza limiti a 100 euro al mese, col primo mese gratis.
+
+COSA CHIEDIAMO ALL'ASSOCIAZIONE
+Una cosa sola: un messaggio ai soci, col vostro nome, la prima settimana di gennaio.
+Lo scriviamo noi, voi lo guardate e lo cambiate come volete.
+- Nessuna esclusiva. Potete far conoscere anche altri servizi.
+- Non vogliamo la lista dei soci. Il messaggio lo mandate voi, dai vostri canali.
+- Il socio interessato si iscrive da solo.
+
+COSA RICEVE L'ASSOCIAZIONE
+Un servizio gratuito da offrire ai soci.
+Un resoconto ogni tre mesi: quanti soci sono entrati e quanto hanno venduto,
+col permesso dei soci.
+
+COME SI ISCRIVE UN SOCIO
+Dal telefono o dal computer, da questo link: [link del portatore]
+MyCity risponde entro 48 ore lavorative e prepara la pagina.
+Il negozio la guarda e la conferma. Se non conferma, non si pubblica niente.
+
+PER PARLARNE
+[telefono e email di MyCity]
+</code></pre>
+<h2 id="s11">7. Cosa non dire mai</h2>
+<ul>
+<li>«Te lo paga il Comune», oppure «c'è il bando». Il bando paga investimenti, e non sappiamo ancora se copre i servizi.</li>
+<li>«Arriveranno tanti clienti», e nessuna cifra di vendite promessa.</li>
+<li>«Ci date la lista dei soci?»</li>
+<li>Il nome di un negozio che non ci ha dato il permesso. Anche il forno, finché non dice sì.</li>
+<li>Una parola contro l'app di Confcommercio, CompraPiacenza o Piacenza Pay.</li>
+<li>«Siamo il progetto del Comune», o una richiesta di patrocinio.</li>
+<li>«Zero commissioni». Non è vero: la percentuale c'è, ed è scritta nella sezione 2.</li>
+<li>Il paragone con le percentuali delle app di consegna. È ancora una tua scelta aperta.</li>
+<li>Un'esclusiva, a chiunque.</li>
+<li>«Si paga già con la carta.» Oggi si paga in contanti.</li>
+</ul>
+<h2 id="s12">8. Prima di gennaio: tre cose che il messaggio ai soci richiede</h2>
+<p>Domani si chiede solo un incontro, quindi domani va bene così. Ma il messaggio ai soci di gennaio funziona solo se prima succedono tre cose.</p>
+<ol>
+<li><strong>Chi si iscrive da solo deve vedersi sul sito.</strong> Oggi un'attività che si iscrive dal link, senza un abbonamento ai servizi, resta nascosta. È la «modalità demo». Un socio che entra dal link dell'associazione e non si vede non vende, e lo racconta all'associazione. Serve la tua scelta: basta la versione gratis dei servizi per uscire dalla demo? La mia proposta è sì, con l'approvazione dell'admin.</li>
+<li><strong>Un link diverso per ogni associazione.</strong> Serve per sapere chi ha portato chi, e per i conti da dare all'associazione. Oggi non esiste: è la modifica al sito proposta il 4/12.</li>
+<li><strong>I primi negozi devono vendere a Natale.</strong> Un'associazione spinge con più convinzione se vede un collega che incassa.</li>
+</ol>
+<h2 id="s13">9. Dopo ogni telefonata</h2>
+<p>Mi scrivi una riga: chi, com'è andata, la data dell'incontro. Per esempio: «CNA: richiamare mercoledì, la direttrice è in ferie».</p>
+<p>Io faccio tre cose. Per ogni incontro fissato scrivo la scheda: chi è, cosa vuole, cosa chiedere, cosa non dire. Segno l'esito nel quaderno delle relazioni istituzionali. Rimetto in fila chi va richiamato, col giorno.</p>
+<hr />
+<details class="tec"><summary>Dettagli tecnici</summary>
+<ul>
+<li><strong>Le carte che questa giornata chiude o tocca:</strong> la #316 e la #311 (le telefonate alle associazioni e alla Camera): Nicola le fa lui il 7/12, e la frase del 6/12 vale come via. La #315 (la mail al Comune sul bando): via dato il 5/12 alle 13:29, mandata da Nicola dalla casella di MyCity. Non risulta se è partita. Restano aperte: #317 (cosa diamo a chi porta negozi), #318 (link del portatore), #319 (chi va agli incontri), #314 (neutralità per le elezioni), #294 (il sì di Pane Quotidiano a essere nominato).</li>
+<li><strong>Una scadenza che cade domani e non c'entra con le telefonate:</strong> la #304, la falla di privacy. Se va avvisato il Garante, il termine è lunedì 7/12 alle 12:50. La carta scrive «domenica 7», ma il giorno è domani.</li>
+<li><strong>Fatti del registro usati:</strong> <code>strategia.concetto</code>, <code>strategia.cliente-core</code>, <code>pricing.mycity_gratuita</code>, <code>pricing.commissione</code>, <code>pricing.abbonamento</code>, <code>sdg.abbonamenti</code>, <code>sdg.pagamento</code>, <code>consegna.promessa</code>, <code>consegna.raggio</code>, <code>consegna.fasce-orarie</code>, <code>ritiro.in-negozio</code>, <code>pagamenti.al-lancio</code>, <code>negozi.modalita-demo</code>, <code>negozi.prima-ondata</code>, <code>bando.hub-urbano-2026</code>, <code>strategia.negozi-tramite-altri</code>, <code>strategia.zero-dipendenti</code>, <code>agenzia.nome</code>.</li>
+<li><strong>Documenti di partenza:</strong> <code>consegne/strategia/2026-12-04-negozi-tramite-altri/</code> (STRATEGIA, KIT-PORTATORI, FOGLIO-ASSOCIAZIONI, A-moltiplicatori-piacenza, D-verifica-legale, F-soldi-pubblici-per-i-negozi, G-revisione-da-esperti), <code>consegne/strategia/2026-12-04-chi-comanda-i-negozi/PIANI-ALTI.md</code>, <code>consegne/strategia/2026-12-05-cosa-offriamo-ai-negozi-oggi.md</code>, <code>docs/ricerca/2026-12-04-chi-comanda-i-negozi/2-associazioni.md</code>.</li>
+<li><strong>Il foglio stampabile</strong> <code>consegne/strategia/2026-12-04-negozi-tramite-altri/foglio-associazioni.html</code> ha ancora il testo del 4/12. Il testo giusto è quello della sezione 6: se lo stampi, va aggiornato anche lì.</li>
+<li><strong>I numeri di MyCity.</strong> Attività, approvate e abbonamenti: database letto il 2026-12-05 alle 22:45. Ordini e agenti: il 2026-12-04 alle 14:20. Attività mappate: flusso n8n 16, esecuzione 7964 del 2026-12-01.</li>
+<li><strong>Da dove vengono i recapiti.</strong> Sono risultati del motore di ricerca del 2026-12-06. I siti ufficiali non li ho aperti.</li>
+</ul>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Ente</th>
+<th>Recapito</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unione Commercianti</td>
+<td>strada Bobbiese 2, <a class="tel" href="tel:0523461811">0523 461811</a></td>
+<td>evento del 2023: <a href="https://piacenza24.eu/wp-content/uploads/2023/12/TUTTE-LE-INFORMAZIONI-SU-PIENISSIMO.docx">https://piacenza24.eu/wp-content/uploads/2023/12/TUTTE-LE-INFORMAZIONI-SU-PIENISSIMO.docx</a>, bando del 2012: <a href="https://m.professionearchitetto.it/concorsi/archivio/file/2012/02/logoPiacenza-bando.pdf">https://m.professionearchitetto.it/concorsi/archivio/file/2012/02/logoPiacenza-bando.pdf</a></td>
+</tr>
+<tr>
+<td>Confesercenti</td>
+<td>via Maestri del Lavoro 7, <a class="tel" href="tel:0523607211">0523 607211</a></td>
+<td>elenco dei poli digitali: <a href="https://atlantei40.it/pdf-struttura?id=8302">https://atlantei40.it/pdf-struttura?id=8302</a>, Confservizi Piacenza: <a href="https://atoka.io/public/it/azienda/confservizi-piacenza-srl/c8c056a99547">https://atoka.io/public/it/azienda/confservizi-piacenza-srl/c8c056a99547</a></td>
+</tr>
+<tr>
+<td>CNA</td>
+<td>via Coppalati 10, <a class="tel" href="tel:0523572211">0523 572211</a></td>
+<td>CNA Servizi Piacenza: <a href="https://atoka.io/public/it/azienda/cna-servizi-piacenza-soc-coop-a-rl/a546735cc1c9">https://atoka.io/public/it/azienda/cna-servizi-piacenza-soc-coop-a-rl/a546735cc1c9</a> e un elenco di terzi</td>
+</tr>
+<tr>
+<td>Libera Associazione Artigiani</td>
+<td>via Modonesi 14, <a class="tel" href="tel:0523603100">0523 603100</a></td>
+<td>LAA Servizi: <a href="https://atoka.io/public/it/azienda/libera-associazione-artigiani-servizi-srl-enunciabile-anche-pi-u-brevemente-laa-servizi-srl/989ef9cdbf7c">https://atoka.io/public/it/azienda/libera-associazione-artigiani-servizi-srl-enunciabile-anche-pi-u-brevemente-laa-servizi-srl/989ef9cdbf7c</a></td>
+</tr>
+<tr>
+<td>UPA Federimpresa</td>
+<td>strada della Raffalda 14</td>
+<td>scheda: <a href="https://atoka.io/public/it/azienda/upa-federimpresa/cf7a804d8d63">https://atoka.io/public/it/azienda/upa-federimpresa/cf7a804d8d63</a></td>
+</tr>
+<tr>
+<td>Comune, sportello per le attività</td>
+<td>via Beverora 57, <a class="tel" href="tel:0523492218">0523 492218</a></td>
+<td>bando piazza Cittadella 2026: <a href="https://piacenza-api.cloud.municipiumapp.it/s3/5141/allegati/novit/notizie/2026/piazza-cittadella/bando-contributi-attivita-piazza-cittadella-2026.pdf">https://piacenza-api.cloud.municipiumapp.it/s3/5141/allegati/novit/notizie/2026/piazza-cittadella/bando-contributi-attivita-piazza-cittadella-2026.pdf</a>, avviso dell'Hub 2026: <a href="https://piacenza-api.cloud.municipiumapp.it/s3/5141/allegati/novit/notizie/2026/bando-urban-hub/avviso-urbanhub-2026.pdf">https://piacenza-api.cloud.municipiumapp.it/s3/5141/allegati/novit/notizie/2026/bando-urban-hub/avviso-urbanhub-2026.pdf</a></td>
+</tr>
+<tr>
+<td>Camera di Commercio</td>
+<td>piazza Cavalli 35, <a class="tel" href="tel:05233861">0523 3861</a>, pid@pc.camcom.it</td>
+<td>piano della Camera: <a href="https://trasparenza.pc.camcom.it/trasparenza/piano-della-performance/PIAO_2022-2024_ConAllegati.pdf">https://trasparenza.pc.camcom.it/trasparenza/piano-della-performance/PIAO_2022-2024_ConAllegati.pdf</a>, elenco dei PID: <a href="https://atlantei40.it/pdf-struttura?id=8607">https://atlantei40.it/pdf-struttura?id=8607</a></td>
+</tr>
+<tr>
+<td>Vita in Centro</td>
+<td>non trovato</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Il dubbio su Confartigianato nasce da qui. Allo stesso indirizzo della LAA un ente di formazione fa lo sconto ai «soci Confartigianato» (FORMart: <a href="https://www.formart.it/flex/FixedPages/Common/makePDF.php/L/IT/id/17651">https://www.formart.it/flex/FixedPages/Common/makePDF.php/L/IT/id/17651</a>). Altre fonti danno l'UPA Federimpresa come sede di Confartigianato.</p></details>
+</main>
+<script>
+{
+const fill=()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}};
+fill();
+document.addEventListener('click',async e=>{
+const b=e.target.closest('button[data-c]');if(!b)return;
+const t=document.getElementById(b.dataset.c)?.innerText||'';
+try{await navigator.clipboard.writeText(t);b.textContent='Copiato'}catch(_){b.textContent='Seleziona e copia a mano'}
+setTimeout(()=>{b.textContent='Copia il testo'},2500);
+});
+}
+</script>
+</body></html>
