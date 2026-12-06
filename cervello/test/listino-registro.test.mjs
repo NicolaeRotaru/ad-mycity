@@ -182,6 +182,23 @@ const ETICHETTE_SBAGLIATE_ROSSE = [
   'Agenzia per i social: 120 € al mese (la nostra, SDG).',
   'Abbonamento: 120 € al mese con un’agenzia vera dietro.',
   'Il nostro abbonamento: 120 € al mese su Glovo non lo trovi.',
+  // Il quarto giro: la parentesi spezzata da una virgola o dai due punti si legge intera, «Prezzo pieno:» entra
+  // nella gara, un'etichetta nostra può avere fino a otto parole.
+  'Abbonamento — 120 € al mese (Glovo: il 30%)',
+  'Costo mensile: 120 € (Glovo, invece, il 30%)',
+  '“Abbonamento”: 120 € al mese (Glovo, il 30%)',
+  'Prezzo al mese: 120 € (Glovo vi prende un terzo di ogni ordine)',
+  'Prezzo pieno: 120 € al mese e Glovo vi prende il 30%',
+  'Il nostro abbonamento per il tuo negozio: 120 € al mese e Glovo il 30%',
+];
+// Il quarto giro: la parentesi col conto toglieva anche l'incasso, e su una nostra percentuale vinceva il
+// concorrente lontano. [frase, la nostra percentuale sbagliata]
+const PERCENTUALI_COL_CONTO_ROSSE = [
+  ['Solo il 15% sugli ordini (15 € ogni 100 € incassati) e non il 30% che vi prende Glovo.', '15%'],
+  ['Paghi il 15% sui prodotti venduti (150 € su 1.000 € di vendite) invece del 30% di Glovo.', '15%'],
+  ['Il 15% sugli ordini (150 € su 1.000 € di vendite) contro il 30% (Glovo).', '15%'],
+  ['Commissione del 15% sugli ordini (300 € su 2.000 € di incasso) mentre Just Eat vuole il 30%.', '15%'],
+  ['Il 20% sui prodotti venduti (200 € su 1.000 € di fatturato) e non il 35% di Deliveroo.', '20%'],
 ];
 const PERCENTUALI_SBAGLIATE_ROSSE = [
   'Glovo addio: il 15% sugli ordini e basta.',
@@ -207,6 +224,12 @@ const TITOLI_ONESTI_VERDI = [
   // Una parentesi senza cifre è un cartellino: dice di chi è la cifra accanto.
   'Commissione: 30% (Glovo), 10% (MyCity).',
   'Sugli ordini si paga il 30% (Glovo) oppure il 10% (MyCity).',
+  'Abbonamento mensile: 5,99 € (Glovo Prime) contro 100 € (MyCity)',
+  'Commissione media delle app: 30% sugli ordini (Glovo 2025)',
+  // L'incasso fra parentesi resta padrone, e «Costo» senza il nostro nome non vince da solo.
+  'Con gli ordini online: + 450 € al mese (incasso stimato su 30 ordini)',
+  'Costo stimato del negozio: 450 € al mese di incasso in più',
+  'Il 10% sugli ordini (100 € su 1.000 € di vendite) invece del 30% di Glovo.',
 ];
 
 test('un’etichetta rende nostra una cifra e non la regala mai: complementi, maiuscole e verbi restano rossi', () => {
@@ -216,6 +239,20 @@ test('un’etichetta rende nostra una cifra e non la regala mai: complementi, ma
   for (const f of PERCENTUALI_SBAGLIATE_ROSSE) {
     assert.ok(percentualiFuoriListino(f, 10).map((v) => v.importo).includes('15%'), `«${f}»: il 15% è nostro`);
   }
+  for (const [f, nostra] of PERCENTUALI_COL_CONTO_ROSSE) {
+    assert.ok(percentualiFuoriListino(f, 10).map((v) => v.importo).includes(nostra), `«${f}»: il ${nostra} è nostro`);
+  }
+});
+
+test('una riga lunga con duemila parentesi aperte si giudica in fretta', () => {
+  // Qui ci vogliono circa 0,2 secondi. La prima versione della quarta passata ci metteva 13 secondi su 500 pezzi,
+  // quella di partenza 23 su 1.000. Senza la memoria delle parti servono 3 secondi, senza il tetto dei 60 caratteri 17.
+  const riga = 'Abbonamento al mese ' + '(Glovo 15% sugli ordini '.repeat(2000);
+  const inizio = Date.now();
+  percentualiFuoriListino(riga, 10);
+  importiFuoriListino(`${riga} 120 € al mese`, CANONE);
+  const ms = Date.now() - inizio;
+  assert.ok(ms < 2000, `ci ha messo ${ms} ms: il conto rifatto per ogni cifra è tornato`);
 });
 
 test('un titolo di confronto o d’argomento, e un cartellino fra parentesi, non rubano la cifra del concorrente', () => {

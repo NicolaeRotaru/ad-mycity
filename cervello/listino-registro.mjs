@@ -173,55 +173,107 @@ function parteDi(t, da, a) {
 //   «Il nostro canone», «Prezzo MyCity», «Noi». «SDG» la rende nostra dovunque stia;
 // · i titoli di confronto e d'argomento non sono etichette: «MyCity vs Glovo», «Noi a confronto», «I nostri numeri».
 //   Lì la frase si legge come se i due punti non ci fossero;
-// · un'etichetta nostra vince sulla prima cifra dopo i due punti, se prima della cifra nessuno rivendica niente;
-// · un concorrente o un incasso dentro una parentesi che ha una cifra sua non possiede le cifre fuori. In «Prezzo:
-//   120 € al mese (Glovo vi prende il 30%)» Glovo possiede il 30% e non il 120. Una parentesi senza cifre è un
-//   cartellino: in «30% (Glovo), 10% (MyCity)» il 30% resta di Glovo. Il nostro nome conta in ogni parentesi.
+// · un'etichetta nostra vince sulla prima cifra dopo i due punti, se prima della cifra nessuno rivendica niente.
+//   «Prezzo pieno:», «Costo:» senza il nostro nome entrano solo nella gara di vicinanza;
+// · un concorrente dentro una parentesi che non è un cartellino non possiede le cifre fuori. In «Prezzo: 120 € al
+//   mese (Glovo vi prende il 30%)» Glovo possiede il 30% e non il 120. Un cartellino è una parentesi senza cifre e
+//   di tre parole al massimo: in «30% (Glovo), 10% (MyCity)» il 30% resta di Glovo. La parentesi si legge intera,
+//   anche quando una virgola o i due punti la spezzano: «120 € (Glovo, invece, il 30%)».
+// IL QUARTO GIRO (06/12/2026) ha trovato l'unica eccezione alla direzione sola: la parentesi toglieva anche l'incasso.
+// In «Paghi il 15% sui prodotti venduti (150 € su 1.000 € di vendite) invece del 30% di Glovo» il 15% era
+// dell'incasso, e quindi si giudicava; tolto l'incasso vinceva Glovo, e la frase passava. Adesso la parentesi
+// toglie solo il concorrente. Così ogni cambio rispetto alla versione di partenza porta verso il rosso: un
+// concorrente in meno lascia la cifra a noi, all'incasso o a nessuno, e un'etichetta nostra la dà a noi.
 // Il prezzo della scelta, pagato apposta: le etichette oneste dei concorrenti restano rosse, come prima della quarta
 // passata. «Glovo: il 30% su ogni ordine» e «Un'agenzia: 1.500 € al mese» fermano la proposta, e chi scrive le
 // riformula («Glovo prende il 30% su ogni ordine»). Un rosso in più si vede e si corregge; un prezzo sbagliato che
 // passa arriva al cliente.
 const TESTA_ETICHETTA = new RegExp(String.raw`^(?:${NOSTRO.source}|prezz\w*|cost[oi]\b|tariff\w*|quot[ae]\b)`, 'i');
-const TITOLO_DI_CONFRONTO = /\b(?:confront\w*|paragon\w*|vs|versus|contro|numeri|conti)\b/i;
+const TITOLO_DI_CONFRONTO = /\b(?:confront\w*|paragon\w*|numeri)\b/i;
 const ARTICOLO = /^(?:(?:il|lo|la|i|gli|le|un|una|uno)\s+|(?:l|un|dell|dall|all)['’]\s*)/i;
 
-/** L'etichetta NOSTRA prima dei due punti che aprono la parte [s, …): `{ x, y }`, dove sta la parola nostra; o null. */
+/**
+ * L'etichetta NOSTRA prima dei due punti che aprono la parte [s, …), o null. Torna `{ x, y, forte }`: dove sta la
+ * parola che la fa nostra, e se vince da sola sulla cifra (nomina noi) o entra nella gara di vicinanza (solo
+ * «Prezzo», «Costo», «Tariffa», «Quota»: «Costo stimato del negozio: 450 € di incasso» resta dell'incasso).
+ */
 export function etichettaDi(t, s) {
   if (s === 0 || t[s - 1] !== ':') return null;
   const [da] = parteDi(t, s - 1, s - 1);
   const grezzo = t.slice(da, s - 1);
   const testo = grezzo.trim();
-  if (!testo || /[\d?!]/.test(testo) || testo.split(/\s+/).length > 5) return null;
+  if (!testo || /[\d?!]/.test(testo) || testo.split(/\s+/).length > 8) return null;
   if (TITOLO_DI_CONFRONTO.test(testo)) return null;
   const inizio = da + grezzo.indexOf(testo);
   const sdg = testo.match(/\bsdg\b/i);
-  if (sdg) return { x: inizio + sdg.index, y: inizio + sdg.index + sdg[0].length };
+  if (sdg) return { x: inizio + sdg.index, y: inizio + sdg.index + sdg[0].length, forte: true };
   if (CONCORRENTI.test(testo)) return null; // noi e un concorrente nello stesso titolo: nessuna etichetta
-  const nostro = [...testo.matchAll(globale(NOSTRO))][0];
-  if (!nostro) return null;
   const nudo = testo.replace(ARTICOLO, '').replace(/^nostr[aoie]\s+/i, '');
-  if (!TESTA_ETICHETTA.test(nudo) || /^nostr[aoie]\b/i.test(nudo)) return null;
-  return { x: inizio + nostro.index, y: inizio + nostro.index + nostro[0].length };
+  const testa = nudo.match(TESTA_ETICHETTA);
+  if (!testa || /^nostr[aoie]\b/i.test(nudo)) return null;
+  const nostro = [...testo.matchAll(globale(NOSTRO))][0];
+  if (nostro) return { x: inizio + nostro.index, y: inizio + nostro.index + nostro[0].length, forte: true };
+  const salto = testo.length - nudo.length;
+  return { x: inizio + salto, y: inizio + salto + testa[0].length, forte: false };
 }
 
-/** In quale parentesi sta la posizione `pos`, contando da `s`: l'indice della «(» aperta più interna, o -1. */
-function parentesiDi(t, s, pos) {
+// Quello che serve per giudicare una parte di frase si calcola una volta per testo e per parte. Rifarlo per ogni
+// cifra rendeva il controllo lentissimo su una riga lunga: 12.000 caratteri con 500 parentesi, 13 secondi.
+let memoTesto = null;
+let memoChiuse = null;
+const memoParti = new Map();
+
+/** Per ogni «(» del testo, dove si chiude: la «)» che la chiude, o la fine del testo. */
+function chiuseDi(t) {
+  if (memoChiuse) return memoChiuse;
+  const chiuse = new Map();
   const aperte = [];
-  for (let i = s; i < pos; i++) {
+  for (let i = 0; i < t.length; i++) {
     if (t[i] === '(') aperte.push(i);
-    else if (t[i] === ')') aperte.pop();
+    else if (t[i] === ')' && aperte.length) chiuse.set(aperte.pop(), i);
   }
-  return aperte.length ? aperte[aperte.length - 1] : -1;
+  for (const p of aperte) chiuse.set(p, t.length);
+  memoChiuse = chiuse;
+  return chiuse;
 }
 
-/** Dove si chiude la parentesi aperta in `p`, o la fine `e` della parte se non si chiude. */
-function chiusaDi(t, p, e) {
-  let livello = 0;
-  for (let i = p; i < e; i++) {
-    if (t[i] === '(') livello++;
-    else if (t[i] === ')' && --livello === 0) return i;
+/** I candidati padroni della parte [s, e) e, per ogni posizione, la «(» aperta più interna contando da s (o -1). */
+function parteCalcolata(t, s, e) {
+  if (t !== memoTesto) { memoTesto = t; memoChiuse = null; memoParti.clear(); }
+  const chiave = `${s}:${e}`;
+  const fatta = memoParti.get(chiave);
+  if (fatta) return fatta;
+  const pezzo = t.slice(s, e);
+  const candidati = [];
+  for (const m of pezzo.matchAll(NOSTRO)) candidati.push(['noi', s + m.index, s + m.index + m[0].length]);
+  for (const m of pezzo.matchAll(globale(CONCORRENTI))) {
+    // Bastano gli ultimi 80 caratteri: le parole del paragone sono corte, e guardarle tutte costava tempo.
+    const prima = t.slice(Math.max(s, s + m.index - 80), s + m.index);
+    if (PARAGONE.test(prima)) continue; // «rispetto a Glovo»: il prezzo accanto è il nostro
+    candidati.push([/sdg\s*$/i.test(prima) ? 'noi' : 'concorrente', s + m.index, s + m.index + m[0].length]);
   }
-  return e;
+  for (const m of pezzo.matchAll(globale(INCASSO))) candidati.push(['incasso', s + m.index, s + m.index + m[0].length]);
+  const dentro = new Int32Array(e - s + 1);
+  const pila = [];
+  for (let i = s; i <= e; i++) {
+    dentro[i - s] = pila.length ? pila[pila.length - 1] : -1;
+    if (t[i] === '(') pila.push(i);
+    else if (t[i] === ')') pila.pop();
+  }
+  const calcolata = { candidati, dentro };
+  memoParti.set(chiave, calcolata);
+  return calcolata;
+}
+
+/**
+ * Una parentesi è un cartellino se dice solo di chi è la cifra accanto: al massimo tre parole e nessuna cifra, a
+ * parte un anno («(Glovo 2025)» è la fonte, non un conto).
+ */
+function cartellino(t, p) {
+  const fine = chiuseDi(t).get(p);
+  if (fine - p > 60) return false; // tre parole non arrivano a 60 caratteri, e non si legge il resto del testo
+  const dentro = t.slice(p + 1, fine);
+  return !/\d/.test(dentro.replace(/\b(?:19|20)\d\d\b/g, '')) && dentro.trim().split(/\s+/).length <= 3;
 }
 
 /**
@@ -231,27 +283,26 @@ function chiusaDi(t, p, e) {
  */
 export function padroneDi(t, da, a) {
   const [s, e] = parteDi(t, da, a);
-  const pezzo = t.slice(s, e);
-  const qui = parentesiDi(t, s, da);
-  // Un concorrente o un incasso chiuso in una parentesi con una cifra sua non possiede le cifre fuori di lì.
+  const { candidati, dentro } = parteCalcolata(t, s, e);
+  const parentesi = (pos) => dentro[pos - s];
+  const qui = parentesi(da);
+  // Un concorrente chiuso in una parentesi che non è un cartellino non possiede le cifre fuori di lì. Solo il
+  // concorrente: togliere l'incasso farebbe vincere un concorrente lontano su una nostra percentuale.
   const conta = ([c, x]) => {
-    if (c === 'noi') return true;
-    const p = parentesiDi(t, s, x);
-    return p === -1 || p === qui || !/\d/.test(t.slice(p, chiusaDi(t, p, e)));
+    if (c !== 'concorrente') return true;
+    const p = parentesi(x);
+    return p === -1 || p === qui || cartellino(t, p);
   };
-  const candidati = [];
-  for (const m of pezzo.matchAll(NOSTRO)) candidati.push(['noi', s + m.index, s + m.index + m[0].length]);
-  for (const m of pezzo.matchAll(globale(CONCORRENTI))) {
-    const prima = t.slice(s, s + m.index);
-    if (PARAGONE.test(prima)) continue; // «rispetto a Glovo»: il prezzo accanto è il nostro
-    candidati.push([/sdg\s*$/i.test(prima) ? 'noi' : 'concorrente', s + m.index, s + m.index + m[0].length]);
-  }
-  for (const m of pezzo.matchAll(globale(INCASSO))) candidati.push(['incasso', s + m.index, s + m.index + m[0].length]);
   const vicini = candidati.filter(conta);
-  // L'etichetta sta fuori da ogni parentesi e presenta solo la prima cifra dopo i due punti.
-  const etichetta = qui === -1 && !/\d/.test(t.slice(s, da)) ? etichettaDi(t, s) : null;
+  // L'etichetta sta fuori da ogni parentesi e presenta solo la prima cifra dopo i due punti. Non vale se la cifra
+  // ha subito dopo il cartellino di un concorrente: «Abbonamento mensile: 5,99 € (Glovo Prime)».
+  let etichetta = qui === -1 && !/\d/.test(t.slice(s, da)) ? etichettaDi(t, s) : null;
   if (etichetta) {
-    if (!vicini.some(([, , y]) => y <= da)) return 'noi';
+    const dopo = t.slice(a, a + 120).match(/^\s*(?:al mese\s*)?\(/i);
+    if (dopo && CONCORRENTI.test(t.slice(a + dopo[0].length, chiuseDi(t).get(a + dopo[0].length - 1))) && cartellino(t, a + dopo[0].length - 1)) etichetta = null;
+  }
+  if (etichetta) {
+    if (etichetta.forte && !vicini.some(([, , y]) => y <= da)) return 'noi';
     vicini.push(['noi', etichetta.x, etichetta.y]);
   }
   let chi = null;
