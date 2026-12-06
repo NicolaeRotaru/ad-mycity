@@ -31,6 +31,40 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #331 — Quando approvi il primo fattorino, firma la mappa dei rischi e compra le sue protezioni · ⏳ accodata 2026-12-06 23:58 · @rspp
+
+**In parole semplici.** Oggi non c'è nessun fattorino approvato: 0 su 1 iscritto, e consegni tu in bici. Dal primo fattorino approvato la legge chiede la mappa scritta dei pericoli del suo lavoro, firmata da te.
+
+**Cosa cambia per te.** Il primo fattorino esce in strada protetto e formato. Esempio: a dicembre 3 fasce di consegna su 7 cadono col buio.
+
+**Cosa devi fare tu.** Niente fino a quel giorno. Prima di approvarlo scrivi «ok 331»: firmi la mappa e compri casco, giubbotto, luci e guanti.
+
+**Cosa non ho verificato.** Se MyCity è una società con soci che consegnano: allora la mappa serve già oggi.
+
+Cosa cambia: il primo fattorino approvato esce in strada protetto, e tu sei in regola dal primo giro.
+Se va bene: entro venerdì 11/12 il senior della sicurezza scrive il pacchetto del primo fattorino.
+
+Dettagli: `consegne/prova-di-vita/2026-12-06/rspp.md`.
+
+---
+
+### 🔴 #330 — Porta a un commercialista le quattro domande sui soldi che MyCity incassa già · ⏳ accodata 2026-12-06 23:58 · @commercialista
+
+**In parole semplici.** Caffè di Piacenza paga 200 euro al mese, e da gennaio 100. Ogni incasso vuole una fattura e un regime fiscale, cioè il modo in cui si calcolano le tasse. Nessun commercialista l'ha ancora confermato.
+
+**Cosa cambia per te.** Il pagamento di gennaio parte in regola. Esempio: 1.200 euro l'anno sono poco più dell'1% della soglia del regime semplice, 85.000 euro.
+
+**Cosa devi fare tu.** Il senior prepara la scheda entro mercoledì 9/12. Tu scrivi «ok 330» e la porti a un commercialista entro venerdì 11/12.
+
+**Cosa non ho verificato.** Se la partita IVA è aperta, e se MyCity è tua o di una società.
+
+Cosa cambia: gli incassi hanno un regime fiscale confermato e una fattura, prima di gennaio.
+Se va bene: le quattro risposte entrano nel registro dei fatti.
+
+Dettagli: le quattro domande in `consegne/prova-di-vita/2026-12-06/commercialista.md`.
+
+---
+
 ### 🔴 #329 — Compra un tablet Samsung usato per vedere gli ordini sul banco del negozio · ⏳ accodata 2026-12-05 23:50 · @operations
 
 **In parole semplici.** Hai chiesto uno schermo sotto i 50 euro che mostri gli ordini in negozio. La scelta è il Galaxy Tab A da 8 pollici del 2019, usato. Ha Google Play e Android 11, quindi riceve gli avvisi del sito.
@@ -482,7 +516,7 @@ Dettagli: G01-001, G01-002, G01-003, G01-004, N01-003, G01-025 nei referti G01 e
 
 ### 🔴 #296 — Approva i 100 € di pubblicità per i negozianti · ⏳ accodata 2026-12-04 00:10, riscritta 2026-12-04 01:02 · @ads-performance
 
-> **Nota dell'AD, 2026-12-06 22:12.** Nicola ha chiesto se le sponsorizzazioni posso farle io. Oggi no, e il motivo è nella chiave di Meta. Ho guardato in sola lettura la chiave «Meta - System User» che usa n8n. Le prove sono le esecuzioni 14452, 14453 e 14454 del flusso «AD · Calendario e Meta (a mano)». La chiave ha il permesso `ads_read`, cioè legge i risultati. Non ha `ads_management`, cioè non crea inserzioni. Non ha nessun account pubblicitario: la lista `me/adaccounts` è vuota. Vede solo le pagine di Tropico Latino, non quella di MyCity. Per farle partire io servono tre passi di Nicola. Primo: assegnare all'utente di sistema la pagina e l'Instagram di MyCity. Secondo: un account pubblicitario col suo metodo di pagamento e un limite di spesa di 100 €. Terzo: rigenerare la chiave col permesso `ads_management`. Dopo creo le inserzioni in pausa, e le accendo solo col suo «ok». Finché i tre passi non ci sono, vale il piano qui sotto: le fa partire Nicola da Gestione inserzioni.
+> **Nota dell'AD, 2026-12-06 22:12.** Nicola ha chiesto se le sponsorizzazioni posso farle io. Oggi no. La chiave Meta di n8n legge i risultati ma non crea inserzioni, non ha un account pubblicitario e non vede la pagina di MyCity. I tre passi che servono a Nicola sono nel lavoro aperto, alla voce della campagna. Finché mancano, le fa partire lui da Gestione inserzioni.
 
 **In parole semplici.** Hai deciso 100 € di pubblicità per «Piacenza resta accesa», tutti in sponsorizzazioni. La campagna parla solo ai titolari, quindi la pubblicità va solo a chi ha un'attività a Piacenza o entro 10 km.
 Esempio: il reel del lancio, lunedì 7 dicembre, va in pubblicità per sette giorni a 3 € al giorno, cioè 21 €. Chi lo guarda trova un pulsante per scriverci ENTRO in privato.
@@ -2093,8 +2127,6 @@ Al posto di `"Bash(bash cervello/*.sh:*)"` — 18 righe:
 
 ---
 
----
-
 ### 🟡 #15 — Definisci zona, orario e ordine minimo per la prima consegna · ⏳ accodata 2026-07-18 06:30
 
 - **▶️ Pausa finita:** rinvio negozi · classe **business** · riprende con `ripresa.lavoro-operativo`
@@ -2108,12 +2140,6 @@ Al posto di `"Bash(bash cervello/*.sh:*)"` — 18 righe:
 **Se va bene:** parametri impostati → attivi per il lancio.
 
 **Canale:** decisione Nicola → l'AD applica 🟢
-
----
-
----
-
----
 
 ---
 
@@ -2190,18 +2216,6 @@ _(302 = Claude 200 + Vercel 30 + Supabase 50 + VPS 20 + dominio ~2 — fonte uni
 
 - **Colore:** 🟡
 - **Reparto:** supervisione-negozi / onboarding-negozi
-
----
-
----
-
----
-
----
-
-## 🛡️ Supervisione negozi & prodotti — proposte di riempimento
-
-> *Nota AD 14/8 08:41: questo banner era ripetuto 6 volte identiche (13/8 20:21, 21:29, 22:21 · 14/8 01:51, 06:21, 08:22), residuo di più giri consecutivi che non hanno trovato nulla di nuovo da proporre. Stesso pattern già visto e corretto una volta l'11/8. Unificato di nuovo in uno solo, tenuta la versione più recente.*
 
 ---
 

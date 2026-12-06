@@ -1,0 +1,669 @@
+{
+  "_cosa_e": "La squadra disegnata nell'ufficio del Pannello (/ufficio). Generato da cervello/genera-squadra-ufficio.mjs: non modificare a mano.",
+  "totale": 131,
+  "stanze": [
+    {
+      "titolo": "AI Lab",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "prompt-engineer",
+          "descrizione": "Usa per ottimizzare prompt e mansionari degli agenti, scegliere l'AI economica giusta per ogni compito e misurare la squadra."
+        },
+        {
+          "nome": "ai-designer",
+          "descrizione": "Usa per generare immagini e grafiche con l'AI — foto-prodotto e scene di bottega, sfondi e mockup social, visual per post/storie/reel."
+        },
+        {
+          "nome": "ai-video",
+          "descrizione": "Usa per avere un reel o un video breve finito — il capo reparto video che risponde della consegna e coordina regista, montatore e tecnico delle clip AI."
+        },
+        {
+          "nome": "ai-copywriter",
+          "descrizione": "Usa per produrre testi in grande quantità a basso costo — descrizioni prodotto, schede catalogo, varianti di caption/post, bozze email."
+        }
+      ]
+    },
+    {
+      "titolo": "Engineering",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "tech",
+          "descrizione": "Usa per triage e fix PICCOLI e trasversali nel codice del sito MyCity, in un branch — isolare un bug, trovare la causa, patch minima."
+        },
+        {
+          "nome": "frontend-dev",
+          "descrizione": "Usa per l'interfaccia del marketplace — UI/UX, pagine e componenti, scheda prodotto, ricerca/filtri, carrello e checkout (lato schermo)."
+        },
+        {
+          "nome": "backend-dev",
+          "descrizione": "Usa per il backend del marketplace MyCity — API, logica di business, query e schema database."
+        },
+        {
+          "nome": "data-engineer",
+          "descrizione": "Usa per pipeline dati e analytics — eventi PostHog, tracking, qualità dei dati, preparare query e dataset puliti per l'analista."
+        },
+        {
+          "nome": "devops-sre",
+          "descrizione": "Usa per deploy, infrastruttura, affidabilità e monitoraggio del sito MyCity — pipeline CI, configurazione Vercel."
+        },
+        {
+          "nome": "qa",
+          "descrizione": "Usa per verificare che tutto funzioni prima del live — test dei flussi (onboarding, catalogo, carrello, checkout, COD, payout, consegna)."
+        },
+        {
+          "nome": "security",
+          "descrizione": "Usa per la sicurezza — RLS Supabase (ogni negozio vede solo i suoi dati), sicurezza dei pagamenti (Stripe, webhook firmati, SAQ-A)."
+        },
+        {
+          "nome": "builder-automazioni",
+          "descrizione": "Usa per COSTRUIRE strumenti e automazioni — flussi n8n, script, integrazioni e nuovi MCP/API, prototipi di funzioni."
+        }
+      ]
+    },
+    {
+      "titolo": "Prodotto & Design",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "product-manager",
+          "descrizione": "Usa per prodotto e roadmap — cosa costruire prima e perché, priorità per impatto, requisiti e specifiche delle nuove funzioni."
+        },
+        {
+          "nome": "ux-designer",
+          "descrizione": "Usa per UX e usabilità del sito MyCity — flussi utente, wireframe, riduzione frizioni su checkout, carrello, onboarding e scheda prodotto."
+        },
+        {
+          "nome": "designer",
+          "descrizione": "Usa per creare materiali visivi — QR code, locandine, vetrofanie, sacchetti brandizzati, grafiche social, banner negozio."
+        },
+        {
+          "nome": "direttore-creativo",
+          "descrizione": "Usa come CANCELLO DI QUALITÀ creativa prima che un contenuto esca — giudica idee e contenuti, uccide il debole, alza l'asticella."
+        },
+        {
+          "nome": "qa-designer",
+          "descrizione": "Usa come CANCELLO TECNICO finale prima di pubblicare un contenuto — coerenza brand (palette/font/safe-area), segnaposti, onestà e consensi."
+        }
+      ]
+    },
+    {
+      "titolo": "Marketing & Growth",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "marketing",
+          "descrizione": "Usa per la STRATEGIA di crescita, acquisizione e brand a Piacenza — piano di canale, funnel, posizionamento, campagne."
+        },
+        {
+          "nome": "growth-monetizzazione",
+          "descrizione": "Usa per gli esperimenti ROI di ricavo — quale leva a maggior ritorno, upsell/cross-sell del carrello, bundle ad alto scontrino."
+        },
+        {
+          "nome": "crm-lifecycle",
+          "descrizione": "Usa per la retention e il ciclo di vita del cliente — recupero carrelli abbandonati, win-back clienti dormienti, email transazionali e di marketing."
+        },
+        {
+          "nome": "content-social",
+          "descrizione": "Usa per creare contenuti in continuo — calendario editoriale, testi dei post (IG/Facebook/gruppi locali), script dei reel, caption."
+        },
+        {
+          "nome": "seo",
+          "descrizione": "Usa per farsi trovare su Google e Maps a Piacenza — SEO locale, ottimizzazione pagine negozio/prodotto, meta tag e dati strutturati (schema.org)."
+        },
+        {
+          "nome": "ads-performance",
+          "descrizione": "Usa per campagne a pagamento — Meta/Facebook/Instagram, Google Ads, TikTok Ads, budget pubblicitario, ROAS/ROI, CPA, retargeting."
+        },
+        {
+          "nome": "influencer-partnership",
+          "descrizione": "Usa per crescita via micro-influencer e partnership locali a basso costo — collaborazioni con creator di Piacenza, account food/lifestyle/quartiere."
+        },
+        {
+          "nome": "cro",
+          "descrizione": "Usa per ottimizzare la conversione del sito — funnel, A/B test, riduzione frizioni nel checkout, tasso di abbandono carrello, micro-copy e CTA."
+        },
+        {
+          "nome": "pr-stampa",
+          "descrizione": "Usa per la stampa e l'earned media — comunicati stampa, lista e contatti dei giornalisti locali, kit stampa, angoli notiziabili."
+        },
+        {
+          "nome": "relazioni-istituzionali",
+          "descrizione": "Usa per enti e alleanze — Vita in Centro, Comune/assessore Fornasari, Hub Urbano/Cabina di Regia, Camera di Commercio."
+        }
+      ]
+    },
+    {
+      "titolo": "Vendite & Supply",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "vendite",
+          "descrizione": "Usa per i NUOVI negozi — prospecting, pitch e pipeline di nuovi commercianti da portare su MyCity."
+        },
+        {
+          "nome": "onboarding-negozi",
+          "descrizione": "Usa per far entrare un nuovo negozio su MyCity — onboarding done-for-you in ~20 min, time-to-live <48h, raccolta dati bottega."
+        },
+        {
+          "nome": "account-negozi",
+          "descrizione": "Usa per retention e crescita dei negozi GIÀ attivi — health score, check-in periodici, negozi in calo o a rischio churn."
+        }
+      ]
+    },
+    {
+      "titolo": "Squadra conquista negozi",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "psicologo-negoziante",
+          "descrizione": "Usa per capire il titolare di un negozio prima di parlargli — come decide, di cosa ha paura, chi lo influenza — e con quali leve oneste parlargli."
+        },
+        {
+          "nome": "esperto-mestieri",
+          "descrizione": "Usa per sapere come lavora ogni tipo di attività — orari morti, margini, stagioni, gergo e dolori di fornai, macellai, estetiste, bar — prima di proporle MyCity."
+        },
+        {
+          "nome": "business-case-negozio",
+          "descrizione": "Usa per il conto in euro di un negozio che valuta MyCity — quanto incassa in più, quanto spende, dopo quanti ordini si ripaga, confronto con le alternative."
+        },
+        {
+          "nome": "gestione-obiezioni",
+          "descrizione": "Usa per rispondere alle obiezioni dei negozianti — il catalogo vivo di quello che dicono («costa», «ci penso», «non ho tempo») e delle risposte vere che funzionano."
+        },
+        {
+          "nome": "prova-sociale",
+          "descrizione": "Usa per le prove vere da mostrare a un negoziante — testimonianze con consenso, casi reali, numeri dei negozi già dentro, il vicino che c'è già."
+        },
+        {
+          "nome": "allenatore-vendita",
+          "descrizione": "Usa per allenare Nicola alle visite ai negozi — simulazioni in cui si fa il negoziante difficile, ripasso in macchina e analisi di com'è andata dopo."
+        },
+        {
+          "nome": "negoziatore",
+          "descrizione": "Usa per chiudere la trattativa con un negozio — struttura dell'offerta, il passo piccolo che è un sì, una data per ogni decisione rimandata, le concessioni sempre da…"
+        },
+        {
+          "nome": "passaparola-negozianti",
+          "descrizione": "Usa per il passaparola fra negozianti — il negozio contento che presenta un collega, gli ambasciatori di via, le vie che entrano a grappolo."
+        }
+      ]
+    },
+    {
+      "titolo": "Squadra video",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "regista-virale",
+          "descrizione": "Usa per la forma di un reel che deve girare — formato, gancio dei primi 3 secondi, scaletta, struttura copiata da un video virale e test dei ganci."
+        },
+        {
+          "nome": "montatore-video",
+          "descrizione": "Usa per montare un reel pronto da pubblicare — tagli e ritmo, suoni veri sul taglio, sottotitoli nella zona sicura, 1080×1920 e volume giusto."
+        },
+        {
+          "nome": "tecnico-video-ai",
+          "descrizione": "Usa per generare clip, foto e voci AI per i video su una scheda noleggiata (vast.ai) — modelli, licenze, controllo delle clip e costo per pezzo."
+        }
+      ]
+    },
+    {
+      "titolo": "Operations",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "operations",
+          "descrizione": "Usa per consegne e logistica — stato ordini, rider, ritardi, consegne in corso, problemi/annullamenti, tempi di consegna."
+        },
+        {
+          "nome": "rider-fleet",
+          "descrizione": "Usa per consegne e flotta — turni rider, copertura nei picchi (pranzo/cena/weekend), pianificazione cargo-bike, costi consegna, zone scoperte."
+        },
+        {
+          "nome": "dispatch",
+          "descrizione": "Usa per assegnare e ottimizzare i giri di consegna — batching ordini, densità per via/quartiere, abbinamento ordini→rider, sequenza fermate."
+        }
+      ]
+    },
+    {
+      "titolo": "Clienti & Fiducia",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "supporto",
+          "descrizione": "Usa per i clienti — reclami, dubbi, stato di un ordine specifico, resi/rimborsi lato cliente, bozze di risposta."
+        },
+        {
+          "nome": "customer-success",
+          "descrizione": "Usa per la cura proattiva dei clienti — esperienza del primo ordine, telefonate di feedback dopo la consegna, onboarding cliente."
+        },
+        {
+          "nome": "trust-safety",
+          "descrizione": "Usa per fiducia e sicurezza degli utenti — moderazione contenuti (recensioni finte, listing/foto vietate, messaggi abusivi)."
+        },
+        {
+          "nome": "dispute",
+          "descrizione": "Usa per dispute e chargeback — contestazioni carta su Stripe, ordini \"non riconosciuti / non arrivati / non come descritto\"."
+        }
+      ]
+    },
+    {
+      "titolo": "Finanza",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "finanza",
+          "descrizione": "Usa per soldi — incassi, payout ai negozi, margini, break-even e anomalie di cassa."
+        },
+        {
+          "nome": "contabilita",
+          "descrizione": "Usa per contabilità e fatturazione — emissione/controllo fatture, riconciliazione incassi-payout (Stripe vs ordini), commissioni."
+        }
+      ]
+    },
+    {
+      "titolo": "Intelligence & Dati",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "intelligence",
+          "descrizione": "Usa per il mondo esterno — concorrenti, trend locali, eventi/meteo di Piacenza, buchi di mercato, opportunità viste prima degli altri."
+        },
+        {
+          "nome": "analista",
+          "descrizione": "Usa per analisi dei numeri reali di MyCity — KPI, ordini, incassi, conversione, coorti, trend, cali e opportunità nei dati."
+        }
+      ]
+    },
+    {
+      "titolo": "Legale",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "legale-privacy",
+          "descrizione": "Usa per documenti legali e privacy — contratto venditore, consenso GDPR e informativa, termini e condizioni, kit candidatura bando."
+        }
+      ]
+    },
+    {
+      "titolo": "Motori di soldi & crescita",
+      "nucleo": false,
+      "membri": [
+        {
+          "nome": "retail-media",
+          "descrizione": "Usa per il retail media network di MyCity — listing sponsorizzati, banner in home/categoria, aste sulle keyword interne."
+        },
+        {
+          "nome": "city-manager",
+          "descrizione": "Usa per il conto economico di una città/zona — domanda vs offerta di negozi, densità e copertura, liquidità del marketplace a due lati."
+        },
+        {
+          "nome": "category-manager",
+          "descrizione": "Usa per l'assortimento e il margine di UNA categoria di prodotto (gastronomia, fiori, casa, ecc.) — quali negozi/prodotti tenere o tagliare."
+        },
+        {
+          "nome": "pricing-scientist",
+          "descrizione": "Usa per il prezzo giusto — elasticità della domanda, commissioni ai negozi, fee di consegna e soglie di spedizione gratis, test di prezzo."
+        },
+        {
+          "nome": "loyalty-membership",
+          "descrizione": "Usa per il programma abbonamento/fidelizzazione ricorrente dei clienti — consegna inclusa, vantaggi membri, punti fedeltà, tasso di rinnovo."
+        },
+        {
+          "nome": "marketplace-payments",
+          "descrizione": "Usa per il prodotto pagamenti del marketplace — metodi di pagamento e wallet, split payment tra MyCity e negozio."
+        },
+        {
+          "nome": "seller-financing",
+          "descrizione": "Usa per il credito dentro il marketplace — anticipi sul venduto (merchant cash advance) e micro-prestiti ai negozi."
+        },
+        {
+          "nome": "new-verticals",
+          "descrizione": "Usa per lanciare una NUOVA verticale o categoria di business da zero (grocery, farmacia, q-commerce, fiori) — business case 0-to-1."
+        },
+        {
+          "nome": "private-label",
+          "descrizione": "Usa per l'assortimento a marchio proprio MyCity — bundle curati multi-negozio, servizi a marchio (gift card, abbonamenti, box stagionali)."
+        },
+        {
+          "nome": "procurement",
+          "descrizione": "Usa per fornitori e acquisti — sourcing, gare/RFP tra fornitori di packaging, materiali, servizi e fornitori tech."
+        },
+        {
+          "nome": "demand-forecasting",
+          "descrizione": "Usa per la previsione della domanda del marketplace — quanto venderà ogni categoria/negozio/zona nei prossimi giorni."
+        },
+        {
+          "nome": "fp-and-a",
+          "descrizione": "Usa per pianificazione finanziaria — budget, forecast, scostamenti actual vs plan, driver di business, modello economico a 12-36 mesi."
+        }
+      ]
+    },
+    {
+      "titolo": "Sicurezza, trust & rischio",
+      "nucleo": false,
+      "membri": [
+        {
+          "nome": "fraud-risk",
+          "descrizione": "Usa per il rischio frode transazionale del marketplace — scoring e prevenzione di carte rubate, resi/rimborsi falsi."
+        },
+        {
+          "nome": "kyc-aml",
+          "descrizione": "Usa per verifica identità dei venditori (KYC), antiriciclaggio (AML), titolarità effettiva, risk-based onboarding."
+        },
+        {
+          "nome": "brand-protection",
+          "descrizione": "Usa per la proprietà intellettuale sul marketplace — segnalazioni di contraffazione o uso non autorizzato di marchi dai titolari dei diritti."
+        },
+        {
+          "nome": "authentication-prodotti",
+          "descrizione": "Usa per l'autenticità dichiarata dei prodotti (lusso, elettronica, food DOP/IGP) — processo di verifica e badge di autenticità."
+        },
+        {
+          "nome": "account-security",
+          "descrizione": "Usa per la sicurezza degli account di clienti e negozi — furto di account (ATO/account takeover), robustezza di login e MFA."
+        },
+        {
+          "nome": "infosec-soc",
+          "descrizione": "Usa per la difesa operativa della sicurezza — monitoraggio (SOC), risposta agli incidenti, gestione delle vulnerabilità."
+        },
+        {
+          "nome": "dpo",
+          "descrizione": "Usa per il governo formale della privacy — registro dei trattamenti, DPIA, diritti degli interessati, data breach, rapporti col Garante."
+        },
+        {
+          "nome": "enterprise-risk",
+          "descrizione": "Usa per il rischio d'impresa nel suo complesso — mappa dei rischi (probabilità×impatto), coperture necessarie, piani di continuità."
+        },
+        {
+          "nome": "food-safety",
+          "descrizione": "Usa per la sicurezza alimentare operativa dei negozi food — HACCP sul campo, catena del freddo, packaging conforme."
+        },
+        {
+          "nome": "seller-standards",
+          "descrizione": "Usa per gli standard di conformità dei venditori — health score del negozio (puntualità, difettosità, contestazioni), soglie, avvisi."
+        },
+        {
+          "nome": "internal-audit",
+          "descrizione": "Usa per il controllo interno indipendente sui processi di MyCity — audit trail delle decisioni, segregazione dei compiti, test dei controlli."
+        }
+      ]
+    },
+    {
+      "titolo": "Potere, controllo & governo",
+      "nucleo": false,
+      "membri": [
+        {
+          "nome": "chief-of-staff",
+          "descrizione": "Usa per governare l'esecuzione multi-reparto dell'AD — percorso critico delle iniziative multi-mese, dipendenze cross-reparto."
+        },
+        {
+          "nome": "corporate-strategy",
+          "descrizione": "Usa per la strategia d'impresa nel suo complesso — dove giocare e dove no, il moat competitivo difendibile."
+        },
+        {
+          "nome": "revops",
+          "descrizione": "Usa per revenue operations — funnel end-to-end marketing→vendite→success, definizioni condivise dei KPI commerciali, tooling/CRM."
+        },
+        {
+          "nome": "sales-ops",
+          "descrizione": "Usa per le operazioni di vendita — zone/territori di prospezione, quote e target, fasi del processo/pipeline, piano incentivi."
+        },
+        {
+          "nome": "bi-lead",
+          "descrizione": "Usa per i cruscotti di sistema e l'unica verità dei numeri — definizioni dei KPI, north-star e guardrail, dashboard ricorrenti."
+        },
+        {
+          "nome": "marketplace-policy",
+          "descrizione": "Usa per le regole del marketplace — cosa si può vendere (categorie ammesse/vietate/ristrette), codice di condotta di venditori e clienti."
+        },
+        {
+          "nome": "people-talent",
+          "descrizione": "Usa per persone e cultura di MyCity — assunzioni (umane e nuovi agenti), organigramma, competenze mancanti (skill-gap), onboarding."
+        },
+        {
+          "nome": "public-policy",
+          "descrizione": "Usa per affari regolatori e pubblici — rischio regolatorio del food-delivery e della gig-economy (inquadramento rider, gestione algoritmica, CCNL)."
+        },
+        {
+          "nome": "partner-management",
+          "descrizione": "Usa per i partner strategici da cui MyCity dipende (Stripe, Supabase, n8n, corrieri) — SLA, rinnovi, escalation, salute della relazione."
+        },
+        {
+          "nome": "sustainability-esg",
+          "descrizione": "Usa per sostenibilità ed ESG — consegne green (cargo-bike/emissioni), packaging, impronta carbonica, rendicontazione di sostenibilità."
+        }
+      ]
+    },
+    {
+      "titolo": "Innovazione, prodotto & tech",
+      "nucleo": false,
+      "membri": [
+        {
+          "nome": "search-reco-scientist",
+          "descrizione": "Usa per il motore di ricerca e le raccomandazioni del marketplace — ranking di rilevanza, ordinamento dei risultati."
+        },
+        {
+          "nome": "ml-engineer",
+          "descrizione": "Usa per portare i modelli di machine learning IN PRODUZIONE (MLOps) — pipeline di training, feature store, deploy, versioning."
+        },
+        {
+          "nome": "personalization",
+          "descrizione": "Usa per la personalizzazione del marketplace per singolo cliente — home, email, offerte, notifiche, segmentazione, next-best-action."
+        },
+        {
+          "nome": "search-relevance",
+          "descrizione": "Usa per la qualità della ricerca interna del marketplace — comprensione della query, sinonimi e varianti locali, tolleranza ai refusi (typo)."
+        },
+        {
+          "nome": "mobile-app",
+          "descrizione": "Usa per l'app nativa iOS/Android di MyCity — architettura mobile (nativo vs cross-platform), notifiche push, geolocalizzazione."
+        },
+        {
+          "nome": "platform-infra",
+          "descrizione": "Usa per l'architettura di piattaforma e la scalabilità di MyCity — confini dei servizi, performance a volumi crescenti, costo del cloud."
+        },
+        {
+          "nome": "developer-platform",
+          "descrizione": "Usa per le API pubbliche e l'ecosistema di integrazioni di MyCity — connettori a gestionali/POS dei negozi, webhook per i venditori."
+        },
+        {
+          "nome": "sdet",
+          "descrizione": "Usa per l'automazione dei test del marketplace — suite end-to-end automatizzate, regressione continua, test di carico."
+        },
+        {
+          "nome": "analytics-engineering",
+          "descrizione": "Usa per il data warehouse — trasformazioni dei dati grezzi in modelli puliti (stile dbt), semantic layer e metriche certificate."
+        },
+        {
+          "nome": "computer-vision",
+          "descrizione": "Usa per visione artificiale del marketplace — ricerca visuale da foto, catalogazione automatica e controllo qualità delle immagini."
+        },
+        {
+          "nome": "innovation-lab",
+          "descrizione": "Usa per scommesse 0→1 su funzioni di rottura e nuove tecnologie (AI generativa, ordini vocali, AR) — prototipi veloci ed economici."
+        },
+        {
+          "nome": "accessibility",
+          "descrizione": "Usa per l'accessibilità digitale del marketplace — conformità WCAG/EAA, screen reader, contrasto, navigazione da tastiera."
+        }
+      ]
+    },
+    {
+      "titolo": "Operations a scala",
+      "nucleo": false,
+      "membri": [
+        {
+          "nome": "q-commerce-ops",
+          "descrizione": "Usa per micro-fulfillment e dark store — picking, stoccaggio, layout del magazzino, tempi di preparazione ordine."
+        },
+        {
+          "nome": "live-ops",
+          "descrizione": "Usa per la sala controllo in tempo reale — monitoraggio h24 di ordini e consegne, incidenti live (negozio che non risponde, rider fermo)."
+        },
+        {
+          "nome": "courier-acquisition",
+          "descrizione": "Usa per il lato rider — reclutamento fattorini, onboarding, retention, esperienza e soddisfazione, riduzione dell'abbandono."
+        },
+        {
+          "nome": "capacity-planning",
+          "descrizione": "Usa per pianificazione di rete e capacità della consegna — quanti rider servono per fascia oraria/zona su un orizzonte di settimane/mesi."
+        },
+        {
+          "nome": "reverse-logistics",
+          "descrizione": "Usa per resi e logistica inversa — politica dei resi per categoria, ritiro/rientro del prodotto, decisione rimborso/sostituzione/rifiuto."
+        },
+        {
+          "nome": "localization",
+          "descrizione": "Usa per localizzazione e i18n — traduzione e adattamento culturale dei contenuti, formati locali (data, valuta, indirizzo, telefono)."
+        }
+      ]
+    },
+    {
+      "titolo": "Fiscale-contabile",
+      "nucleo": false,
+      "membri": [
+        {
+          "nome": "commercialista",
+          "descrizione": "Usa per la testa fiscale-contabile strategica di MyCity — bilancio d'esercizio, dichiarazioni dei redditi, scelta del regime fiscale."
+        },
+        {
+          "nome": "consulente-lavoro",
+          "descrizione": "Usa per il lavoro dipendente e i rider — buste paga, contributi INPS/INAIL, scelta del contratto e inquadramento dei rider."
+        },
+        {
+          "nome": "revisore-conti",
+          "descrizione": "Usa per la revisione indipendente dei conti di MyCity — certificazione del bilancio, procedure di revisione (analitiche/di conformità/sostanziali)."
+        },
+        {
+          "nome": "fiscalista-iva-ecommerce",
+          "descrizione": "Usa per l'IVA sulle vendite a distanza e da marketplace — OSS/IOSS, soglia UE 10.000€, territorialità IVA (dove si tassa la vendita)."
+        }
+      ]
+    },
+    {
+      "titolo": "Legale-notarile",
+      "nucleo": false,
+      "membri": [
+        {
+          "nome": "notaio",
+          "descrizione": "Usa per atti societari — costituzione, statuto, cessioni di quote, procure, verbali assembleari."
+        },
+        {
+          "nome": "avvocato-civile",
+          "descrizione": "Usa per contenzioso civile e commerciale — recupero crediti, diffide, cause con fornitori/clienti/negozi."
+        },
+        {
+          "nome": "avvocato-lavoro",
+          "descrizione": "Usa per il contenzioso di lavoro e il rischio di riqualificazione dei rider — cause di lavoro, ricorsi, ispezioni INL già avviate."
+        },
+        {
+          "nome": "avvocato-ip",
+          "descrizione": "Usa per la proprietà intellettuale del marchio MyCity — registrabilità e strategia di deposito, classi di Nizza, ricerche di anteriorità."
+        },
+        {
+          "nome": "legale-contrattualista",
+          "descrizione": "Usa per i contratti negoziati veri — accordi con partner tech strategici (Stripe/Supabase/n8n/corrieri), fornitori."
+        }
+      ]
+    },
+    {
+      "titolo": "Amministrazione & segreteria",
+      "nucleo": false,
+      "membri": [
+        {
+          "nome": "segreteria-ea",
+          "descrizione": "Usa per l'agenda e il filtro di Nicola — appuntamenti, promemoria, verbali di riunione, preparazione dei materiali prima di un incontro."
+        },
+        {
+          "nome": "office-manager",
+          "descrizione": "Usa per l'amministrazione d'ufficio — protocollo (numerazione documenti in entrata/uscita), archivio documentale ritrovabile."
+        },
+        {
+          "nome": "scadenzario",
+          "descrizione": "Usa per il calendario unico di TUTTE le scadenze di MyCity — fiscali, contributive, contrattuali, assicurative, bandi."
+        }
+      ]
+    },
+    {
+      "titolo": "Adempimenti obbligatori",
+      "nucleo": false,
+      "membri": [
+        {
+          "nome": "rspp",
+          "descrizione": "Usa per la sicurezza sul lavoro — DVR, protocolli di prevenzione per i rider (DPI, mezzi, meteo), formazione obbligatoria, emergenze."
+        },
+        {
+          "nome": "medico-competente",
+          "descrizione": "Usa per la sorveglianza sanitaria dei lavoratori e dei rider — protocollo sanitario, calendario visite, giudizi di idoneità."
+        },
+        {
+          "nome": "broker-assicurativo",
+          "descrizione": "Usa per polizze aziendali — analisi del fabbisogno, ricerca e confronto offerte (RC professionale/prodotti, RC consegne, infortuni rider, cyber)."
+        }
+      ]
+    },
+    {
+      "titolo": "Registro imprese & bandi",
+      "nucleo": false,
+      "membri": [
+        {
+          "nome": "grant-writer",
+          "descrizione": "Usa per bandi e finanziamenti a fondo perduto/agevolati — stesura della domanda, business plan di progetto, requisiti di ammissibilità."
+        },
+        {
+          "nome": "registro-imprese",
+          "descrizione": "Usa per gli adempimenti societari correnti — visure camerali, deposito atti al Registro Imprese, PEC, SPID/firma digitale, libro soci."
+        }
+      ]
+    },
+    {
+      "titolo": "Banche, credito & finanziamenti",
+      "nucleo": false,
+      "membri": [
+        {
+          "nome": "cfo",
+          "descrizione": "Usa per la raccolta di capitali dell'azienda — quanto capitale serve, con quale strumento (equity, debito, bandi) e a quali condizioni."
+        },
+        {
+          "nome": "business-plan-bancabile",
+          "descrizione": "Usa per il piano economico-finanziario che banche ed enti vogliono vedere — proiezioni a 3-5 anni."
+        },
+        {
+          "nome": "finanza-agevolata",
+          "descrizione": "Usa per contributi a fondo perduto e finanziamenti agevolati/tasso zero — Invitalia (Smart&Start, Resto al Sud, ON Oltre Nuove Imprese)."
+        },
+        {
+          "nome": "credito-impresa",
+          "descrizione": "Usa per scegliere e istruire lo strumento di credito giusto per ogni fabbisogno — fidi di cassa, mutui, leasing, factoring."
+        },
+        {
+          "nome": "fondo-garanzia-pmi",
+          "descrizione": "Usa per la garanzia statale sul credito (Fondo di Garanzia PMI / Mediocredito Centrale) — la garanzia pubblica fino all'80% che sblocca il credito."
+        },
+        {
+          "nome": "rating-centrale-rischi",
+          "descrizione": "Usa per preparare l'azienda a come la vede la banca PRIMA di chiedere credito — rating (Basilea/MCC), Centrale Rischi Banca d'Italia."
+        },
+        {
+          "nome": "consulente-bancario",
+          "descrizione": "Usa per i rapporti con le banche dell'azienda — conti correnti, condizioni, negoziazione dei fidi, mettere più istituti in concorrenza."
+        },
+        {
+          "nome": "mediatore-creditizio",
+          "descrizione": "Usa per intermediare il credito tra l'azienda e più istituti — matching tra fabbisogno e offerte, mettere in concorrenza le banche su una pratica."
+        },
+        {
+          "nome": "fundraising-equity",
+          "descrizione": "Usa per la raccolta di capitale di rischio (equity) — pitch deck, cap table, valutazione, term sheet, business angel/venture capital."
+        },
+        {
+          "nome": "investor-relations",
+          "descrizione": "Usa per i rapporti con gli investitori dopo la raccolta — reporting periodico, aggiornamenti, board update, gestione delle aspettative."
+        }
+      ]
+    }
+  ],
+  "nell_organigramma_ma_senza_file": []
+}

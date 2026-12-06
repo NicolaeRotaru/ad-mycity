@@ -2780,6 +2780,21 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Aggiunta delle 14:17, dopo il quinto collaudo:** il tester dice che la regola regge. Ha provato 268.651 frasi fatte a caso e nessuna cifra rossa prima è diventata verde. Ha trovato un caso solo, teorico: più di 70 spazi di fila fra «rispetto a» e «Glovo». L'ho chiuso: gli spazi di fila ora contano come uno. Sul milione di frasi del vault non cambia niente.
 - **Un difetto chiuso prima in questa richiesta** (il controllo della scheda della visita, lento su tanti «<» senza chiusura) non aveva un mutante. Ora ce l'ha, e il suo test diventa rosso se si rompe la riparazione.
 
+## 2026-12-06 23:29 — Nasce l'ufficio della squadra, una pagina del Pannello dove si vedono i senior lavorare 🟡
+- **Cosa:** la pagina /ufficio del Pannello. È la pianta di un ufficio vista dall'alto, con 23 stanze, 131 senior e l'AD. Ognuno sta alla sua scrivania e si muove solo quando i dati dicono che ha fatto qualcosa. Chi aspetta una firma va in fila alla porta di Nicola; chi consegna porta il foglio all'archivio.
+- **Perché:** Nicola, 6/12: «vorrei creare un sito dentro il quale si vedono i dipendenti al lavoro dentro la simulazione di un ufficio». Poi: «rendilo anche molto figo, e molto utile», «lavora anche sulla grafica, che sia bello, semplice per vedere e capire».
+- **Scelte fatte senza risposta alle domande, da rivedere con Nicola:** gli impiegati sono i 131 senior; la pagina è privata, dentro il Pannello; il disegno è nostro, a quadretti, senza grafica presa da giochi; nessun movimento finto, solo quello che dicono i dati.
+- **Il cartellino:** nasce `cervello/timbra.mjs`. Un senior timbra quando inizia e quando finisce, e l'ufficio lo vede. È un file a parte perché la SALA-OPERATIVA è a 182.000 caratteri su 200.000.
+- **La prova di vita:** 5 senior che non avevano mai lavorato (category-manager, live-ops, commercialista, rspp, grant-writer) hanno fatto un primo lavoro vero e hanno timbrato. Consegne in `consegne/prova-di-vita/2026-12-06/`. Costo misurato: in media 45 mila token per un senior su sonnet e 63 mila su opus, da 20 secondi a 2 minuti l'uno.
+- **Cosa ha mostrato la pagina, coi dati veri:** in 7 giorni 0 lavori finiti, 16 fermi in coda e 30 annullati (lettura del Supabase di memoria). Il registro lo scrive quasi solo l'AD: 469 righe su 535. 60 senior su 131 non hanno mai lavorato.
+- **Perché 🟡:** è una pagina nuova del Pannello su un ramo, con l'anteprima di Vercel. La produzione resta di Nicola: unione della richiesta e rilascio.
+
+## 2026-12-07 00:22 — 🟡 Le prove automatiche installano tsx per le prove-trappola del Pannello
+- **Cosa:** il lavoro delle mutazioni in `.github/workflows/cancello-lotto.yml` installa anche `tsx@4.23.15`, a versione fissa.
+- **Perché:** la richiesta dell'ufficio ha toccato `pannello/src/lib/store.ts`. Quel file porta sei mutazioni di AR-801 con prove `.mts`, che si lanciano solo con tsx. In rete tsx non c'era: le sei uscivano non misurate, e tre fette delle prove automatiche erano rosse.
+- **Misura:** qui, con tsx installato, 24 mutazioni su 24 diventano rosse col codice rotto.
+- **Firma:** è una modifica della macchina, dentro la richiesta #1240: entra quando Nicola la unisce.
+
 ## 2026-12-06 22:30 — Le telefonate agli enti di lunedì 7/12: Nicola chiama, l'AD prepara (🔴 azione di Nicola, preparazione 🟢)
 - **Chi e quando:** Nicola, in chat all'AD (`session_015BmpnZAaDRcTJPjLq8HsKW`), verso le 22:00: «domani chiamiamo confcommercio, confesercenti, confartigiani, comune di piacenza e tutti quelli che sono sulla lista che posso portare negozi a mycity. riassumi tutto quello che fa mycity e prepara quello che vogliono sapere questi enti e organizzazioni».
 - **Cosa vale come via:** le telefonate alle associazioni e alla Camera delle carte #316 e #311, fatte da Nicola in persona. La mail al Comune sul bando (#315) aveva già il via dal 5/12 alle 13:29. Restano aperte #317, #318, #319, #314.
