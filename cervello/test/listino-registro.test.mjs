@@ -158,6 +158,57 @@ test('i due punti dopo una frase non danno un padrone: il nostro prezzo sbagliat
   assert.deepEqual(percentualiFuoriListino('Confronto: Glovo: 30% sugli ordini, MyCity: 10%.', 10), []);
 });
 
+// ——— Quarta passata, secondo e terzo giro del collaudo (06/12/2026). Un'etichetta è un NOME breve: un verbo
+// («Incassa di più»), un aggettivo («Agenzie care», «Glovo addio») o «SDG» non danno la cifra agli altri. Al
+// contrario, un titolo con noi e un concorrente insieme non la dà a noi, e nemmeno un titolo d'argomento
+// («I nostri numeri») o un'etichetta nostra quando il concorrente è attaccato alla cifra («… con Glovo Prime»).
+const ETICHETTE_SBAGLIATE_ROSSE = [
+  'Incassa di più: 120 € al mese e i clienti restano tuoi.',
+  'Guadagna tempo: 120 € al mese, al resto pensiamo noi.',
+  'Agenzie care: 150 € al mese da noi, tutto compreso.',
+  'Agenzia SDG: 120 € al mese.',
+  'Prezzo: 120 € al mese (Glovo vi prende il 30%)',
+  'Abbonamento: 120 € al mese per un supermercato',
+  'Il nostro confronto: 120 € al mese con noi, 1.500 € con un’agenzia',
+];
+const PERCENTUALI_SBAGLIATE_ROSSE = [
+  'Glovo addio: il 15% sugli ordini e basta.',
+  'Glovo: il 30% sugli ordini e il 15% sui prodotti venduti tramite MyCity',
+];
+const TITOLI_ONESTI_VERDI = [
+  'MyCity vs Glovo: il 30% sugli ordini con Glovo, il 10% con noi.',
+  'MyCity contro Glovo: 30% sugli ordini a Glovo, 10% a MyCity.',
+  'I nostri numeri: il 30% sugli ordini lo prende Glovo, noi il 10%.',
+  'Il nostro confronto: 1.500 € al mese per un’agenzia, 100 € con noi.',
+  'Abbonamento: 5,99 € al mese con Glovo Prime, gratis la nostra versione base.',
+];
+
+test('l’etichetta è un nome breve: verbi, aggettivi e «SDG» non danno la nostra cifra agli altri', () => {
+  for (const f of ETICHETTE_SBAGLIATE_ROSSE) {
+    assert.ok(importiFuoriListino(f, CANONE).length > 0, `«${f}»: il prezzo è nostro e sbagliato, doveva essere rosso`);
+  }
+  for (const f of PERCENTUALI_SBAGLIATE_ROSSE) {
+    assert.deepEqual(percentualiFuoriListino(f, 10).map((v) => v.importo), ['15%'], `«${f}»: il 15% è nostro`);
+  }
+});
+
+test('un titolo con noi e un concorrente, o d’argomento, non ruba la cifra del concorrente', () => {
+  for (const f of TITOLI_ONESTI_VERDI) {
+    const canone = 100; // il canone di queste frasi: «100 € con noi»
+    assert.deepEqual(importiFuoriListino(f, canone), [], `«${f}»: gli importi sono del concorrente o giusti`);
+    assert.deepEqual(percentualiFuoriListino(f, 10), [], `«${f}»: il 30% è del concorrente`);
+  }
+});
+
+test('la parentesi chiude in un senso solo: chi sta dentro non possiede le cifre fuori, chi sta fuori sì', () => {
+  // Dentro → fuori: Glovo fra parentesi non si prende il nostro canone sbagliato.
+  assert.deepEqual(importiFuoriListino('Abbonamento: 120 € al mese (Glovo vi prende il 30%)', CANONE).map((v) => v.importo), ['120 €']);
+  // Fuori → dentro: frasi vere del repo (consegne/sdg-premium/analisi.md, l'archivio delle ricerche).
+  assert.deepEqual(importiFuoriListino(`L'abbonamento a ${CANONE} € costa circa un ventesimo di un'agenzia completa (oltre 2.000 € al mese secondo Cronoshare).`, CANONE), []);
+  assert.deepEqual(percentualiFuoriListino('Glovo trattiene il 25-35% per ordine (media 30%) ai negozi.', 10), []);
+  assert.deepEqual(percentualiFuoriListino('La nostra commissione è il 10% (Glovo trattiene in media il 30%).', 10), []);
+});
+
 // ——— Terza passata, minori (nuovo 5 del secondo collaudo): un prezzo senza il simbolo, una percentuale diversa
 // da quella del registro, le tre fasce nominate senza articolo.
 

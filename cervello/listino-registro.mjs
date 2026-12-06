@@ -169,39 +169,82 @@ function parteDi(t, da, a) {
 //   la correzione aveva aperto un buco della stessa famiglia di quello che chiudeva;
 // · l'etichetta entrava nella gara di vicinanza invece di vincerla: «Abbonamento mensile: 120 € (Glovo vi prende il
 //   30%)» restava verde, perché «mensile» allontanava abbastanza «Abbonamento» da far vincere Glovo.
-// Quindi: è un'etichetta solo un nome breve (al massimo cinque parole, senza cifre) che COMINCIA con chi possiede o
-// con la parola del prezzo — «Glovo:», «Un'agenzia:», «Il canone mensile:», «Prezzo dell'abbonamento:», «Incasso in
-// più:». «Dimentica Glovo:», «Altro che agenzia:», «Più incassi in negozio:» non lo sono: i due punti lì spiegano e
-// basta. E un'etichetta VINCE sulla cifra se fra i due punti e la cifra nessun'altra parola rivendica qualcosa: in
-// «Abbonamento: 100 € al mese (Glovo vi prende il 30%)» il 100 è nostro, il 30% resta di Glovo.
-const TESTA_ETICHETTA = new RegExp(String.raw`^(?:${NOSTRO.source}|${CONCORRENTI.source}|${INCASSO.source}|prezz\w*|cost[oi]\b|tariff\w*|quot[ae]\b)`, 'i');
+// IL SECONDO GIRO DEL COLLAUDO (06/12/2026) ha trovato lo stesso buco più stretto: «Incassa di più: 120 € al mese»,
+// «Glovo addio: il 15%», «Agenzie care: 150 € al mese da noi» davano ancora la cifra agli altri. E al contrario
+// «MyCity vs Glovo: il 30% con Glovo» la dava a noi. La regola, nella direzione sicura:
+// · un'etichetta è un NOME breve (al massimo cinque parole, senza cifre, senza «?» o «!»). Comincia con chi
+//   possiede o con la parola del prezzo. Dopo il nome vengono solo nomi propri o complementi: «Glovo Prime in
+//   Italia», «Un'agenzia di marketing», «Incasso in più». Non vale «Glovo addio», «Agenzie care», «Guadagno
+//   stimato»; non vale l'incasso detto col verbo, «Incassa di più», «Guadagna tempo». «SDG» la rende nostra
+//   dovunque sia, e un titolo con noi e un concorrente insieme («MyCity vs Glovo») non è un'etichetta;
+// · un'etichetta NOSTRA vince sulla cifra, se fra i due punti e la cifra nessuno rivendica niente. Nel dubbio
+//   fa diventare rosso, e va bene così. Perde solo con un concorrente ATTACCATO alla cifra («5,99 € al mese con
+//   Glovo Prime», «1.500 € di un'agenzia»): lì la frase dice di chi è il prezzo, parola per parola. «Per» non
+//   attacca: in «120 € al mese per un supermercato» il supermercato è il cliente;
+// · «I nostri numeri», «Il nostro confronto» sono titoli d'argomento, non etichette di prezzo: dopo «nostro» deve
+//   venire la parola del prezzo o del servizio («Il nostro abbonamento», «I nostri prezzi»);
+// · un'etichetta di un CONCORRENTE o di un INCASSO vince solo se dopo i due punti nessuno rivendica niente, né
+//   prima né dopo la cifra. Altrimenti entra nella gara di vicinanza come gli altri;
+// · l'etichetta presenta solo la PRIMA cifra dopo i due punti; le cifre che vengono dopo un'altra cifra no;
+// · quello che sta fra parentesi conta solo per le cifre fra parentesi. In «Prezzo: 120 € al mese (Glovo vi prende
+//   il 30%)» Glovo possiede il 30% e non il 120. Il contrario no: in «un'agenzia completa (oltre 2.000 € al mese)»
+//   e «Glovo trattiene il 25-35% (media 30%)» chi sta fuori possiede ancora la cifra fra parentesi. La prima
+//   versione chiudeva le parentesi nei due sensi, e una decina di frasi oneste del repo diventavano rosse.
+const TESTA_ETICHETTA = new RegExp(String.raw`^(?:${NOSTRO.source}|${CONCORRENTI.source}|prezz\w*|cost[oi]\b|tariff\w*|quot[ae]\b)`, 'i');
+const INCASSO_NOME = /^(?:incass[oi]|guadagn[oi]|ricav[oi]|fatturat[oi])\b/i;
+// Dopo il nome del concorrente o dell'incasso: niente, un nome proprio o un complemento.
+const CODA_DI_NOME = /^(?:\s+(?:[A-ZÀ-Ý][\w'’]*|(?:di|del|dello|della|dei|degli|delle|d['’]\S*|in|a|al|alla|per|nel|nella|su|sul|sulla)\b.*))*\s*$/u;
 const ARTICOLO = /^(?:(?:il|lo|la|i|gli|le|un|una|uno)\s+|(?:l|un|dell|dall|all)['’]\s*)/i;
 
-/** L'etichetta prima dei due punti che aprono la parte [s, …): `{ da, chi }`, oppure null se non c'è. */
+/** L'etichetta prima dei due punti che aprono la parte [s, …): `{ chi, x, y }` (dove sta la parola che possiede), o null. */
 export function etichettaDi(t, s) {
   if (s === 0 || t[s - 1] !== ':') return null;
   const [da] = parteDi(t, s - 1, s - 1);
-  const testo = t.slice(da, s - 1).trim();
-  if (!testo || /\d/.test(testo) || testo.split(/\s+/).length > 5) return null;
-  if (!TESTA_ETICHETTA.test(testo.replace(ARTICOLO, ''))) return null;
-  // Il padrone è la prima parola dell'etichetta che possiede: «Prezzo dell'abbonamento» → noi, «Glovo Prime» → Glovo.
-  const trovati = [];
-  for (const m of testo.matchAll(globale(NOSTRO))) trovati.push([m.index, 'noi']);
-  for (const m of testo.matchAll(globale(CONCORRENTI))) trovati.push([m.index, /sdg\s*$/i.test(testo.slice(0, m.index)) ? 'noi' : 'concorrente']);
-  for (const m of testo.matchAll(globale(INCASSO))) trovati.push([m.index, 'incasso']);
-  if (!trovati.length) return null; // «Prezzo:» da solo non dice di chi è
-  trovati.sort((x, y) => x[0] - y[0]);
-  return { da, chi: trovati[0][1] };
+  const grezzo = t.slice(da, s - 1);
+  const testo = grezzo.trim();
+  if (!testo || /[\d?!]/.test(testo) || testo.split(/\s+/).length > 5) return null;
+  const inizio = da + grezzo.indexOf(testo);
+  const nudo = testo.replace(ARTICOLO, '');
+  const salto = testo.length - nudo.length;
+  const sdg = testo.match(/\bsdg\b/i);
+  if (sdg) return { chi: 'noi', x: inizio + sdg.index, y: inizio + sdg.index + sdg[0].length };
+  const nostro = testo.match(globale(NOSTRO)) ? [...testo.matchAll(globale(NOSTRO))][0] : null;
+  const altro = testo.match(CONCORRENTI);
+  if (nostro && altro) return null; // «MyCity vs Glovo», «MyCity contro Glovo»: un titolo di confronto, non un padrone
+  const dopoIlNostro = nudo.replace(/^nostr[aoie]\s+/i, '');
+  if (nostro && TESTA_ETICHETTA.test(dopoIlNostro) && !/^nostr[aoie]\b/i.test(dopoIlNostro)) return { chi: 'noi', x: inizio + nostro.index, y: inizio + nostro.index + nostro[0].length };
+  const testa = nudo.match(globale(CONCORRENTI)) && nudo.search(globale(CONCORRENTI)) === 0 ? nudo.match(CONCORRENTI) : nudo.match(INCASSO_NOME);
+  if (!testa || testa.index !== 0) return null;
+  const coda = nudo.slice(testa[0].length).replace(/^\w*/, ''); // il resto della parola: «agenzi|a», «incass|o»
+  if (!CODA_DI_NOME.test(coda)) return null; // «Glovo addio», «Agenzie care», «Guadagno stimato»
+  const chi = INCASSO_NOME.test(nudo) ? 'incasso' : 'concorrente';
+  return { chi, x: inizio + salto, y: inizio + salto + testa[0].length };
+}
+
+/** In quale parentesi sta la posizione `pos`, contando da `s`: l'indice della «(» aperta più interna, o -1. */
+function parentesiDi(t, s, pos) {
+  const aperte = [];
+  for (let i = s; i < pos; i++) {
+    if (t[i] === '(') aperte.push(i);
+    else if (t[i] === ')') aperte.pop();
+  }
+  return aperte.length ? aperte[aperte.length - 1] : -1;
 }
 
 /**
  * Di chi è il pezzo di testo [da, a) di una frase: 'noi', 'concorrente', 'incasso', o null se la sua parte di frase
- * non nomina nessuno. Prima l'etichetta, se c'è e nessuno sta fra lei e la cifra (`etichettaDi`); poi vince la
- * parola più vicina, e a pari distanza vince «noi» (meglio un rosso in più che un prezzo sbagliato che passa).
+ * non nomina nessuno. Una parola fra parentesi conta solo per le cifre della sua parentesi. Prima l'etichetta, con le regole
+ * qui sopra (`etichettaDi`); poi vince la parola più vicina, e a pari distanza vince «noi» (meglio un rosso in più
+ * che un prezzo sbagliato che passa).
  */
+// La cifra, l'eventuale «al mese», e subito «con/da/di/su» + il concorrente: «5,99 € al mese con Glovo Prime».
+const ATTACCATO_DOPO = /^\s*(?:(?:al|alla|a|ogni|per)\s+(?:mese|settimana|giorno|anno|ordine)\s+)?(?:con|da|di|del|della|dei|su|sul|sulla)\s+(?:(?:il|lo|la|i|gli|le|un|una|uno)\s+|(?:l|un|dell|all|dall)['’]\s*)?$/i;
 export function padroneDi(t, da, a) {
   const [s, e] = parteDi(t, da, a);
   const pezzo = t.slice(s, e);
+  const qui = parentesiDi(t, s, da);
+  // Chi sta fuori da ogni parentesi conta dappertutto; chi sta dentro una parentesi, solo lì dentro.
+  const stessa = (x) => { const p = parentesiDi(t, s, x); return p === -1 || p === qui; };
   const candidati = [];
   for (const m of pezzo.matchAll(NOSTRO)) candidati.push(['noi', s + m.index, s + m.index + m[0].length]);
   for (const m of pezzo.matchAll(globale(CONCORRENTI))) {
@@ -210,11 +253,22 @@ export function padroneDi(t, da, a) {
     candidati.push([/sdg\s*$/i.test(prima) ? 'noi' : 'concorrente', s + m.index, s + m.index + m[0].length]);
   }
   for (const m of pezzo.matchAll(globale(INCASSO))) candidati.push(['incasso', s + m.index, s + m.index + m[0].length]);
-  const etichetta = etichettaDi(t, s);
-  if (etichetta && !candidati.some(([, , y]) => y <= da)) return etichetta.chi;
+  const vicini = candidati.filter(([, x]) => stessa(x));
+  // L'etichetta sta fuori da ogni parentesi, e presenta solo la prima cifra dopo i due punti: in «Glovo: il 30%
+  // sugli ordini e il 15% … tramite MyCity» il 30% è di Glovo, il 15% no.
+  const etichetta = qui === -1 && !/\d/.test(t.slice(s, da)) ? etichettaDi(t, s) : null;
+  if (etichetta) {
+    if (etichetta.chi === 'noi') {
+      const attaccato = vicini.find(([c, x]) => c !== 'noi' && x >= a && ATTACCATO_DOPO.test(t.slice(a, x)));
+      if (attaccato) return attaccato[0];
+      if (!vicini.some(([, , y]) => y <= da)) return 'noi';
+    }
+    if (etichetta.chi !== 'noi' && !vicini.length) return etichetta.chi;
+    vicini.push([etichetta.chi, etichetta.x, etichetta.y]);
+  }
   let chi = null;
   let distanza = Infinity;
-  for (const [c, x, y] of candidati) {
+  for (const [c, x, y] of vicini) {
     const d = y <= da ? da - y : x >= a ? x - a : 0;
     if (d < distanza || (d === distanza && c === 'noi')) { chi = c; distanza = d; }
   }
@@ -257,7 +311,7 @@ export function importiFuoriListino(frase, canone) {
     }
     const [s, e] = parteDi(t, m.index, fine);
     const et = etichettaDi(t, s); // «Noi: 120 €, un'agenzia: 1.500 €»: il «noi» dell'etichetta conta
-    if ((CONTESTO.test(t) || FASCIA_VECCHIA.test(t) || NOI.test(t.slice(et ? et.da : s, e))) && !ammessi.has(n)) fuori.push({ importo: m[0].trim(), perche: listino });
+    if ((CONTESTO.test(t) || FASCIA_VECCHIA.test(t) || NOI.test(t.slice(s, e)) || (et && NOI.test(t.slice(et.x, et.y)))) && !ammessi.has(n)) fuori.push({ importo: m[0].trim(), perche: listino });
   }
   for (const m of t.matchAll(PREZZO_SENZA_EURO)) {
     const i = m.index + m[0].search(/\d/); // la parola del prezzo non ha cifre: la prima cifra è l'importo
