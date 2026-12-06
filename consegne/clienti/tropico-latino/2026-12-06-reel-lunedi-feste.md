@@ -11,7 +11,7 @@ colore: rosso (pubblicare è di Nicola)
 ## In parole semplici
 Questa è la consegna del video che hai chiesto stasera per il Tropico Latino, il ristorante di via Mazzini. Serve a riempire i lunedì delle feste.
 Il Tropico di solito il lunedì è chiuso. A dicembre, per le feste, apre anche lunedì 7, 14, 21 e 28.
-Il reel lo dice in 13 secondi e mezzo, con le foto vere del locale mosse dall'AI, e chiude col numero per prenotare.
+Il reel lo dice in 13 secondi e mezzo, con le foto vere del locale (tre mosse dall'AI, due ferme con uno zoom lento), e chiude col numero per prenotare.
 Per esempio: chi scorre Instagram vede l'ingresso del locale con «Lunedì chiuso?», e quattro secondi dopo le fajitas con «…aperti anche il LUNEDÌ!».
 È pronto, ma non è uscito da nessuna parte.
 
@@ -21,7 +21,7 @@ Hai un video da caricare su Instagram, Facebook e TikTok del Tropico, con la did
 
 ## Cosa devi fare
 - Guardarlo e dire se va pubblicato, e quando. Il primo lunedì aperto è domani, 7 dicembre.
-- Quando li sai, dire gli orari di quei lunedì. Oggi il reel non li promette.
+- Dire se gli orari di quei lunedì sono 18:30–01:00. Il sito del locale li dichiara già a Google, ma la tabella visibile dice «Lunedì chiuso». Il reel non li promette.
 - Quando lo carichi su Instagram, attivare l'etichetta «Info sull'AI».
 
 ## Cosa non ho verificato
@@ -49,7 +49,7 @@ Video creato con l'AI partendo dalle foto del locale.
 | Quando | Cosa | Da dove viene | Scritta | Perché questa |
 |---|---|---|---|---|
 | 0,0–2,0 s | L'ingresso di sera | clip AI dalla foto | Lunedì chiuso? | dalla prova corta; nelle altre la porta si apriva e compariva una figura bianca |
-| 2,0–4,0 s | Il margarita frozen | clip AI dalla foto | Durante le feste… | la prima delle tre; nelle altre le cannucce si moltiplicavano |
+| 2,0–4,0 s | Il margarita frozen | foto vera, zoom lento | Durante le feste… | in tutte e tre le clip le cannucce da due diventavano quattro (trovato dal revisore nella clip che avevo scelto) |
 | 4,0–6,2 s | Le fajitas | foto vera, zoom lento | …aperti anche il LUNEDÌ! | tutte e tre le clip facevano colare salsa o alzare fiamme dal nulla |
 | 6,2–8,2 s | Il mojito | clip AI dalla foto | Il lunedì diventa VENERDÌ | quella promossa dal giudice, riguardata a occhio |
 | 8,2–10,4 s | La parrillada | clip AI dalla foto | Porta gli amici! | la terza: si muove solo il vapore; il giudice la scartava per volti che non ci sono |

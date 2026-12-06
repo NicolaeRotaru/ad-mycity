@@ -46,9 +46,9 @@ SCELTE = {
     'porta': {'lavoro': 'tropico-lunedi-corta', 'file': 'vincitrice.mp4',
               'perche': "la vincitrice del lancio lungo apre la porta e fa comparire una figura bianca dal secondo 1,5; "
                         "quella della prova corta (stessa scena, giudicata buona) resta ferma e pulita"},
-    'margarita': {'lavoro': 'tropico-lunedi', 'file': 'v1.mp4',
-                  'accettata': "nella vincitrice (v3) e in v2 le cannucce si moltiplicano; in v1 restano due e si muove "
-                               "solo la carta gialla. Il giudice la segna per quella carta (7,7%)"},
+    'margarita': {'foto': 'margarita.jpg',
+                  'perche': "in tutte e tre le varianti le cannucce si moltiplicano: in v1 la gialla si sdoppia verso 2,4 s "
+                            "e la blu verso 3,3 s nel reel montato (revisione indipendente, 6/12 23:50). Foto vera, senza AI"},
     'fajitas': {'foto': 'fajitas.jpg',
                 'perche': "tutte e tre le varianti fanno comparire qualcosa dal nulla (una salsa che cola dall'alto, "
                           "fiamme): si usa la foto vera con un avvicinamento lento, senza AI"},
@@ -150,12 +150,12 @@ def blocco_scritta(righe, corpo=118):
 
 
 def etichetta_ai():
-    f = ImageFont.truetype(TESTO, 30)
+    f = ImageFont.truetype(TESTO, 36)
     t = "Video creato con l'AI"
-    img = Image.new('RGBA', (int(f.getlength(t)) + 28, 48), (0, 0, 0, 0))
+    img = Image.new('RGBA', (int(f.getlength(t)) + 32, 56), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     d.rounded_rectangle([0, 0, img.width - 1, img.height - 1], 12, fill=(0, 0, 0, 140))
-    d.text((14, 7), t, font=f, fill=BIANCO)
+    d.text((16, 8), t, font=f, fill=BIANCO)
     return img
 
 
@@ -187,6 +187,27 @@ def scala_scatto(t):
     if t < 0.24:
         return 1.08 - 0.08 * ((t - 0.12) / 0.12)
     return 1.0
+
+
+def colpo(t):
+    """A ogni taglio l'immagine parte al 112% e torna al 100% in 0,15 s (in uscita morbida): il «colpo» sul battito."""
+    if t >= 0.15:
+        return 1.0
+    u = t / 0.15
+    return 1.0 + 0.12 * (1 - u) ** 2
+
+
+def ingrandisci(fr, z):
+    if z <= 1.0:
+        return fr
+    w, h = round(W / z), round(H / z)
+    x, y = (W - w) // 2, (H - h) // 2
+    return np.asarray(Image.fromarray(fr[y:y + h, x:x + w]).resize((W, H), Image.BICUBIC))
+
+
+def tetto_scatto(img, cy):
+    """Quanto può crescere la scritta nell'entrata senza uscire dalla zona sicura (x 120-960, y 270-1344)."""
+    return max(1.0, min(840 / img.width, (cy - 270) / (img.height / 2), (1344 - cy) / (img.height / 2)))
 
 
 def sopra(fr, img, cx, cy, scala=1.0, alfa=1.0):
@@ -226,10 +247,14 @@ def main():
                             '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
                             '-movflags', '+faststart', video], stdin=subprocess.PIPE)
     for k, (frs, scritta, ai, cy) in enumerate(pezzi):
+        tetto = tetto_scatto(scritta, cy) if scritta is not None else 1.0
         for i, fr in enumerate(frs):
             t = i / FPS
+            fr = ingrandisci(fr, colpo(t))
             if scritta is not None:
-                fr = sopra(fr, scritta, W / 2, cy, scala_scatto(t - 0.05))
+                # la prima scena è il gancio: la domanda c'è dal primo fotogramma, senza aspettare l'entrata
+                sc = 1.0 if k == 0 else min(scala_scatto(t - 0.05), tetto)
+                fr = sopra(fr, scritta, W / 2, cy, sc)
             if ai:
                 fr = sopra(fr, etichetta, 120 + etichetta.width / 2, 1290)
             if scritta is None:  # la chiusura: il cartello entra in 0,25 s

@@ -2790,3 +2790,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** il giudice lasciava passare clip con difetti visibili (la porta che si apre con una figura bianca, le cannucce che si moltiplicano, la salsa che cola o le fiamme dal nulla su tutte e tre le fajitas). Ho scelto ogni scena guardandola, col motivo scritto nella tabella SCELTE di `monta.py`; le fajitas restano la foto vera con uno zoom lento.
 - **Perché:** il giudice è indulgente con le comparse lente, a dissolvenza (porte, cannucce, liquidi). Un reel con un difetto così, sul profilo di un cliente, costa più dei 1,43 $.
 - **Cosa ne segue:** ogni clip AI si guarda a occhio prima del montaggio; la lezione va nel quaderno del tecnico video.
+
+## 2026-12-06 23:55 — Il margarita del reel del Tropico torna foto vera, e il montaggio prende il colpo sul ritmo (🟡)
+- **Cosa:** la revisione indipendente ha bocciato il reel: nella clip del margarita che avevo scelto a occhio (v1) le cannucce passano da due a quattro tra 2,4 e 4,0 s. Ho rimesso la foto vera con l'avvicinamento lento, ho aggiunto un colpo di zoom a ogni taglio, la domanda del gancio dal primo fotogramma, un tetto alle scritte che entrano e l'etichetta AI più grande.
+- **Perché:** il difetto l'avevo guardato sui primi fotogrammi, non sugli ultimi del reel montato. E il revisore ha detto che il reel era chiaro ma calmo, mentre Nicola lo voleva «entusiasmante e divertente».
+- **Cosa ne segue:** una scena scelta a occhio si ricontrolla sul reel montato, fino all'ultimo fotogramma. Le scene mosse dall'AI sono tre su cinque.
