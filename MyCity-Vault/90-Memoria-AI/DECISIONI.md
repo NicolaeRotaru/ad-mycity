@@ -2775,3 +2775,18 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** ho fatto togliere le «ripartenze» che il costruttore aveva aggiunto al terzo giro. Lasciavano ripartire il conto dopo una ricarica fatta a macchine spente.
 - **Perché:** il terzo collaudo ha mostrato che una ricarica nel buco fra due noleggi copre anche una spesa che il registro non vede: 3,35 $ spesi su una firma da 2,50, senza avviso. Nel dubbio, la strada più prudente.
 - **Cosa ne segue:** dopo ogni ricarica i lanci si fermano finché Nicola non firma di nuovo con `--nuova-sessione`. Una firma in più, nessuna spesa oltre la firma. Da dire a Nicola nel riepilogo dei freni.
+
+## 2026-12-06 21:33 — Reel del Tropico coi lunedì delle feste: spesa firmata su vast.ai (🔴, firmato da Nicola)
+- **Cosa:** Nicola ha scelto «Clip AI dalle foto, ~3 $» alle 21:25. Ho registrato la firma da 3 $ per il lavoro «tropico-lunedi», fatto la prova corta (0,44 $) e il lancio lungo (0,99 $) su due RTX 6000 Ada. Totale dal credito 1,43 $, da 19,85 a 18,42 $; nessuna macchina rimasta accesa.
+- **Perché:** il tema l'ha dato lui («durante le feste apriamo anche il lunedì, deve essere entusiasmante e divertente»), e le foto vere del sito del locale bastavano come partenza: niente scene inventate.
+- **Cosa ne segue:** il reel è pronto e NON è pubblicato. Pubblicarlo resta suo (🔴).
+
+## 2026-12-06 22:10 — I lunedì aperti del Tropico nel registro dei fatti e nel piano di dicembre (🟡)
+- **Cosa:** «esatto 7, 14, 21 e 28». Registrato `clienti.tropico-lunedi-feste` e riscritte le righe del piano editoriale di dicembre che dicevano «lunedì chiuso» (s13, p09, p24), più i fatti del cliente nello studio di n8n.
+- **Perché:** una copia vecchia di «lunedì chiuso» avrebbe fatto uscire un post sbagliato il 7/12.
+- **Cosa ne segue:** gli orari di quei lunedì non sono detti: nessun pezzo li promette finché Nicola non li dà.
+
+## 2026-12-06 23:00 — Le clip del reel scelte a occhio, non dal giudice automatico (🟡)
+- **Cosa:** il giudice lasciava passare clip con difetti visibili (la porta che si apre con una figura bianca, le cannucce che si moltiplicano, la salsa che cola o le fiamme dal nulla su tutte e tre le fajitas). Ho scelto ogni scena guardandola, col motivo scritto nella tabella SCELTE di `monta.py`; le fajitas restano la foto vera con uno zoom lento.
+- **Perché:** il giudice è indulgente con le comparse lente, a dissolvenza (porte, cannucce, liquidi). Un reel con un difetto così, sul profilo di un cliente, costa più dei 1,43 $.
+- **Cosa ne segue:** ogni clip AI si guarda a occhio prima del montaggio; la lezione va nel quaderno del tecnico video.
