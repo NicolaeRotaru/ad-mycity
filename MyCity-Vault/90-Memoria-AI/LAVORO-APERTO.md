@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-06 14:28
+aggiornato: 2026-12-06 23:45
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**La Gmail di MyCity per le email automatiche: il primo passo tocca a te (aperto 2026-12-06 23:45).** Nicola ha creato mycity.info@gmail.com e vuole mandare in automatico email scritte da lui. Gli usi sono due. Il primo: è la casella dell'assistenza che mancava dal 6/11. Su Vercel mancano ancora le due impostazioni dell'assistenza (lette il 6/12 alle 23:40). Oggi i messaggi del modulo contatti restano nel database, ma nessuno riceve l'avviso. Anche gli allarmi del sito non arrivano a nessuno, e le risposte dei clienti alle email del sito vanno al mittente automatico. Le metto io quando Nicola dice ok. Il secondo: le email scritte da lui partono dalla Gmail stessa con n8n. Resend non va bene, perché accetta solo mittenti di mycity-marketplace.com. Tocca a Nicola: verifica in due passaggi sulla Gmail, una password per le app, la credenziale «MyCity · Gmail» in n8n, e dire quali email vuole automatiche. Poi l'AD costruisce il flusso. Nessuna email a persone vere parte senza la sua firma. Dettagli: su Vercel mancano `SUPPORT_EMAIL` e `RESEND_REPLY_TO`; in n8n la credenziale è SMTP, `smtp.gmail.com`, porta 465, SSL.
 
 **Tropico: 5 contenuti di dicembre senza audio, da approvare su Telegram (aperto 2026-12-06 01:15).** Nicola li ha chiesti il 5/12 sera. Sono la versione 3 dei video, in grafiche o video muti. Sono per il Tropico, sui temi del suo piano di dicembre, con foto vere e AI insieme. Due sono storie mute: il 6/12 alle 19:00 il quiz «dal 1992», il 16/12 alle 18:30 l'asporto su WhatsApp. Uno è un reel muto, il 9/12 alle 19:15: la cena di Natale, riga nuova del piano. Due sono caroselli: l'11/12 alle 19:00 gli 8 piatti vegetariani, il 13/12 alle 18:30 i 9 nachos per piccantezza. Il direttore creativo ne aveva bocciati 4 su 5: sono stati corretti tutti. Alle 01:10 erano su Drive, nella cartella «Da programmare / Proposte AD 2026-12-06 · versione 3 senza audio». Sono anche nel Calendario «da approvare». Su Telegram ci sono l'anteprima, i tasti e il riepilogo col tasto «Approva tutti». **Tocca a Nicola:** approvarli su Telegram. La storia del 6/12 va approvata entro le 19:00 di quel giorno, se no non esce. Da chiedere al titolare: se i Nachos Jalisco sono piccanti. Per prudenza li ho messi fra i piccanti. Al titolare serve anche una foto di una sala apparecchiata per le feste. Gli orari delle feste non li sappiamo: il reel non promette il 24, il 25 o il 31. Il credito dell'AI Gateway è finito: altre immagini AI vogliono la firma di Nicola. Dettaglio: `consegne/content/2026-12-05-tropico-versione-3-senza-voce.md`.
 
