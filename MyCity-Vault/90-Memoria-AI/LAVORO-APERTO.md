@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-05 23:40
+aggiornato: 2026-12-06 01:15
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**Tropico: 5 contenuti di dicembre senza audio, da approvare su Telegram (aperto 2026-12-06 01:15).** Nicola li ha chiesti il 5/12 sera. Sono la versione 3 dei video, in grafiche o video muti. Sono per il Tropico, sui temi del suo piano di dicembre, con foto vere e AI insieme. Due sono storie mute: il 6/12 alle 19:00 il quiz «dal 1992», il 16/12 alle 18:30 l'asporto su WhatsApp. Uno è un reel muto, il 9/12 alle 19:15: la cena di Natale, riga nuova del piano. Due sono caroselli: l'11/12 alle 19:00 gli 8 piatti vegetariani, il 13/12 alle 18:30 i 9 nachos per piccantezza. Il direttore creativo ne aveva bocciati 4 su 5: sono stati corretti tutti. Alle 01:10 erano su Drive, nella cartella «Da programmare / Proposte AD 2026-12-06 · versione 3 senza audio». Sono anche nel Calendario «da approvare». Su Telegram ci sono l'anteprima, i tasti e il riepilogo col tasto «Approva tutti». **Tocca a Nicola:** approvarli su Telegram. La storia del 6/12 va approvata entro le 19:00 di quel giorno, se no non esce. Da chiedere al titolare: se i Nachos Jalisco sono piccanti. Per prudenza li ho messi fra i piccanti. Al titolare serve anche una foto di una sala apparecchiata per le feste. Gli orari delle feste non li sappiamo: il reel non promette il 24, il 25 o il 31. Il credito dell'AI Gateway è finito: altre immagini AI vogliono la firma di Nicola. Dettaglio: `consegne/content/2026-12-05-tropico-versione-3-senza-voce.md`.
 
 **Prodotti con l'IA e pagamento con la carta: due chiavi e una scelta (aperto 2026-12-05 22:55, aggiornato 2026-12-06 13:05).** Nicola, alle 22:35 del 5/12: «I prodotti bisogna inserirli con l'IA». Poi: «bisogna attivare il pagamento con la carta». L'IA sta nella richiesta di unione del sito numero 427, aperta il 2026-12-05 23:40. Ha l'interruttore acceso e lo sfondo bianco spento a parte. Il grave della categoria è riparato lì: nel registro si chiude dopo l'unione. Il collaudo regge al secondo giro, con cinque minori nel registro. Prima di unirla mancano due cose. La prima è `ANTHROPIC_API_KEY` su Vercel: il 2026-12-06 alle 13:00 non c'era ancora. La seconda è il sì di Nicola, perché cambia la decisione del 24/11 «mai un'API di IA». La carta ha l'interruttore pronto ma fermo. Con la carta accesa, «Guadagni» e le domande frequenti direbbero «Stripe un'ora dopo» anche per i contanti. Serve la scelta di Nicola: contanti al lunedì come oggi (consigliata), oppure tutto da Stripe. Poi le quattro chiavi Stripe su Vercel e un pagamento vero di prova. Le carte stanno in [[AZIONI-IN-ATTESA]]. La modifica della carta va rifatta: due file, l'interruttore e la prova `al-lancio-carta-…`, più le frasi dei contanti.
 
