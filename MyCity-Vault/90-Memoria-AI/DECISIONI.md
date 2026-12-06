@@ -2678,6 +2678,13 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Dove sta il buco:** in `app/api/cron/expire-checkouts/route.ts`, verso la riga 247, l'aggiornamento a EXPIRED non ha `.is('processed_at', null)`. In `lib/stripe/webhook/quadratura.ts` quel filtro c'è.
 - **Resta aperto:** la regia della riparazione non è raggiungibile da questa sessione. Chiude le otto voci nel registro sulla ad-mycity#1216, e lì va scritto anche questo buco.
 
+## 2026-12-05 13:32 — Domanda al Comune sul bando: Nicola dice di mandarla dalla casella di MyCity (🔴 carta #315)
+
+- **Cosa:** Nicola, 13:29, con la foto della carta: «Voglio inviare questo messaggio con l'email di mycity». Vale come «ok 315».
+- **Perché non è partita da qui:** la macchina non ha mani per la posta. Su n8n non c'è nessuna credenziale di posta (né Gmail, né SMTP, né Resend). Su Vercel `RESEND_API_KEY` e `RESEND_FROM` sono segrete e non si leggono, e comunque sono la posta automatica del sito. Sul DNS del dominio gestito da Vercel non risulta nessun record di posta: non è provato che esista una casella che riceva la risposta del Comune.
+- **Il destinatario non è verificato:** la carta indica paola.chiappini@comune.piacenza.it «dopo averla controllata sulla pagina del bando». Da questa sessione il sito del Comune non si apre (il proxy lo blocca), e nemmeno le pagine delle associazioni.
+- **Cosa è stato fatto:** il testo della carta è chiuso. La riga fra parentesi quadre della firma è tolta e c'è il sito al suo posto. Nicola ha il link che apre la sua app di posta con destinatario, oggetto e testo già scritti. Sceglie lui come mittente la casella di MyCity e manda.
+- **Resta aperto:** se si vuole che l'AD mandi davvero «dall'email di MyCity», serve una mano di posta. Per esempio la casella di MyCity collegata a n8n con la sua credenziale. È un lavoro per builder-automazioni, 🟡 con la firma di Nicola.
 ## 2026-12-05 13:30 — Riparazione del sito del 4/12: unite le due proposte di memoria (🟡 firmato da Nicola)
 - **La richiesta:** alle 13:25 Nicola ha scritto «Apri le pr e fai il merge». Si tratta delle due proposte di memoria della campagna, tutte e due ancora in bozza.
 - **Cosa:** l'AD ha unito la ad-mycity#1216 alle 13:28 con uno squash, commit `8dd4c82`. Contiene il registro con le 8 chiusure dell'onda 2, i difetti nati e il quaderno della regia. La CI era verde, 12 controlli su 12. Poi ha portato main dentro la ad-mycity#1215 e ha risolto 5 conflitti. Per i tre file della campagna ha tenuto la versione della regia, che contiene già quella della preparazione. Nella bacheca e nel lavoro aperto ha tenuto le righe di tutte e due le parti.
@@ -2705,6 +2712,7 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Dove:** `consegne/audit/2026-12-05-lezioni-duecento/recupera-nati.mjs` (si può rilanciare, non riscrive due volte), voci con `riverifica_06_12` in `auto-coscienza/radiografia-marketplace.json`.
 
 ## 2026-12-06 12:50 — La coda delle carte torna sotto il limite: sei carte già chiuse vanno in archivio 🟡
+## 2026-12-06 12:45 — La coda delle carte torna sotto il limite: sei carte già chiuse vanno in archivio 🟡
 - **Il problema:** la coda delle azioni da approvare era a 199.947 caratteri, contro un limite di 200.000. Oltre il limite il controllo la legge solo a metà. Le richieste #1229 (lo schermo per gli ordini) e #1226 (cosa offriamo ai negozi) aggiungevano carte e lo superavano: la loro prova era rossa per questo.
 - **Cosa ho fatto:** ho archiviato sei carte già chiuse o superate: #248, #243, #242, #232, #213, #212. Le aveva già controllate una per una il collaudatore della richiesta #1230, stanotte alle 00:58. Ho ricontrollato io tre fatti: la #275 esiste ancora, le carte #202 e #203 sono segnate fatte in questo diario, la palestra è accesa dal 7/11. La coda adesso è a 188.860 caratteri.
 - **Il difetto trovato strada facendo:** lo strumento che archivia ricopiava l'intestazione dell'archivio una volta in più a ogni passata. Su main ce n'erano 25 copie. Riparato in `cervello/housekeeping-azioni.mjs`, con una prova nuova che è rossa sul codice vecchio (3 intestazioni dopo 3 passate) e verde sul nuovo. Le carte nell'archivio e nella coda sono 254 prima e dopo: spariscono solo le intestazioni ripetute.
