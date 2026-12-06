@@ -2691,6 +2691,12 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Il buco segnalato alle 12:50 da un'altra sessione:** è già nel registro. È la voce grave aperta «Se il pagamento con carta arriva negli ultimi secondi della riserva…», con l'esito parziale di R14, che nomina proprio il filtro mancante nel giro dei carrelli scaduti. È una delle 9 voci che aspettano la firma «prove_comuni». Non si aggiunge una voce doppia.
 - **Nota:** nel diario ci sono due righe sulla stessa unione delle 12:45, questa dell'AD e quella delle 12:50 di un'altra sessione. Il diario non si riscrive: restano tutte e due.
 
+## 2026-12-06 01:15 — Tropico: 5 contenuti senza audio proposti nel Calendario «da approvare» (🟡)
+- **La richiesta:** Nicola, il 5/12 sera: i contenuti della versione 3 «però non video, ma contenuti grafica, immagini… oppure video però silenziosi», «dovevano essere creati per tropico latino»; temi «il piano di dicembre», immagini «foto vere + ai».
+- **Cosa:** 5 pezzi (storia 6/12 19:00, reel 9/12 19:15 su riga nuova, carosello 11/12 19:00 al posto della storia del piano, carosello 13/12 18:30, storia 16/12 18:30), caricati su Drive alle 01:10 e mandati a «AD · Proponi nel Calendario» (esecuzioni 13627-13631, riepilogo 13632). Nessuno esce senza il tocco di Nicola su Telegram.
+- **Perché giallo e non rosso:** la riga resta «da approvare»; la pubblicazione è di Nicola. Telegram è ancora il canale dei tasti del Tropico finché le approvazioni non passano sul sito (`avvisi.canale-nicola`): non nasce niente di nuovo lì.
+- **Scelte mie:** il reel parla della cena di Natale senza date delle feste, che non conosciamo; i Nachos Jalisco fra i piccanti per prudenza (col chile con carne, che il menu segna piccante altrove); la sola parte AI è la clip del portico già pagata per MyCity il 5/12, dichiarata nel video e nella didascalia.
+
 ## 2026-12-05 23:10 — Due pezzi nuovi nella catena di riparazione, dalle lezioni dei «200 difetti» (🟡, aspetta la firma di Nicola)
 - **La richiesta:** il 5/12 sera Nicola ha chiesto di studiare a fondo tutte le sessioni aperte per riparare «200 difetti», e di aggiungere gli anelli che mancano alla catena, per chiudere tanti difetti spendendo meno.
 - **Cosa ho trovato:** il 4/12 un difetto chiuso è costato circa 25 $, il 28/11 circa 6 $ (circa 8 $ contando i 300 $ del 27/11). Il 4/12, 76 voci su 183 erano già fallite in una campagna di prima, e se n'è chiusa una: circa 290 $ su almeno 710. La regola «dopo due giri falliti la voce va a Nicola» esisteva dal 15/11, ma solo scritta.

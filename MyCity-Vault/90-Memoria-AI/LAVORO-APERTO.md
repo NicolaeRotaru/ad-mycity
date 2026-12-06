@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-05 13:30
+aggiornato: 2026-12-06 01:15
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**Tropico: 5 contenuti di dicembre senza audio, da approvare su Telegram (aperto 2026-12-06 01:15).** Nicola li ha chiesti il 5/12 sera. Sono la versione 3 dei video, in grafiche o video muti. Sono per il Tropico, sui temi del suo piano di dicembre, con foto vere e AI insieme. Due sono storie mute: il 6/12 alle 19:00 il quiz «dal 1992», il 16/12 alle 18:30 l'asporto su WhatsApp. Uno è un reel muto, il 9/12 alle 19:15: la cena di Natale, riga nuova del piano. Due sono caroselli: l'11/12 alle 19:00 gli 8 piatti vegetariani, il 13/12 alle 18:30 i 9 nachos per piccantezza. Il direttore creativo ne aveva bocciati 4 su 5: sono stati corretti tutti. Alle 01:10 erano su Drive, nella cartella «Da programmare / Proposte AD 2026-12-06 · versione 3 senza audio». Sono anche nel Calendario «da approvare». Su Telegram ci sono l'anteprima, i tasti e il riepilogo col tasto «Approva tutti». **Tocca a Nicola:** approvarli su Telegram. La storia del 6/12 va approvata entro le 19:00 di quel giorno, se no non esce. Da chiedere al titolare: se i Nachos Jalisco sono piccanti. Per prudenza li ho messi fra i piccanti. Al titolare serve anche una foto di una sala apparecchiata per le feste. Gli orari delle feste non li sappiamo: il reel non promette il 24, il 25 o il 31. Il credito dell'AI Gateway è finito: altre immagini AI vogliono la firma di Nicola. Dettaglio: `consegne/content/2026-12-05-tropico-versione-3-senza-voce.md`.
 
 **Le dodici voci europee dentro MyCity: le fondamenta e quattro pagine sono nel sito, manca il tuo «ok migrazioni» (aperto 2026-12-04 21:40, aggiornato 2026-12-05 12:40).** Nicola, alle 21:20: «possiamo inserire dentro MyCity tutte e 12». Il contatore su 12 è già nel sito con la mycity#420. Alle 22:20 Nicola ha chiesto «le fondamenta in verità», e alle 23:40 anche le pagine nel pannello del negozio. Adesso è tutto nella mycity#422. Le pagine nuove sono quattro: «Le 12 voci», «I tuoi numeri», «Vendite al banco» e «Persone del negozio». Quella delle persone è solo un elenco: nessuno riceve un'email. Alle 12:20 del 5/12 Nicola ha chiesto le tre pagine nuove anche nel menu a sinistra: è la mycity#425, unita il 5/12 alle 12:35, senza migrazioni. Le tre righe del menu portano a pagine che, fino alla migrazione, dicono «non ancora attiva». Quattro giri di collaudo hanno fermato sei modi di regalare punti, per esempio «150» scritto per 150.000 euro. **Tocca a te:** scrivere «ok migrazioni» per la 999zq. La #422 è unita dal 5/12 alle 00:42, e senza la migrazione le quattro pagine dicono «non ancora attiva». I vecchi rami `claude/mycity-insert-12-elements-iftinu` non vanno uniti. Tre scelte restano tue. La prima: se le note dei negozi su un cliente escono anche al cliente che chiede i suoi dati. La seconda: accendere la scheda dalla foto, che oggi è spenta. La terza: clienti e analisi oggi contano se la pagina c'è, non se si usa. Non verificato: un browser vero, il database vero, la definizione di Eurostat (sito bloccato da qui). Piano: `consegne/strategia/2026-12-04-dodici-voci-europee.md`.
 

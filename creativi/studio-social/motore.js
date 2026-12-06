@@ -424,7 +424,8 @@
     const n = Number(String(voce.id).match(/storia-(\d)/)?.[1] || 1);
     const ora = Number(String(voce.ora || '12').split(':')[0]);
     const etichette = { sondaggio: 'SONDAGGIO', quiz: 'QUIZ', domanda: 'DOMANDA', 'conto-alla-rovescia': 'CONTO ALLA ROVESCIA', link: 'DAL SITO' };
-    const kicker = etichette[st.adesivo] || (ora < 11 ? (marchio === 'mycity' ? 'BUONGIORNO, PIACENZA' : 'IL CONSIGLIO DEL MATTINO') : ora >= 18 ? 'STASERA' : 'OGGI');
+    // occhiello (5/12/2026): la scritta piccola sopra il titolo, se il calendario la dà. Senza, «STASERA» poteva stare accanto a «Il 6 gennaio».
+    const kicker = st.occhiello || etichette[st.adesivo] || (ora < 11 ? (marchio === 'mycity' ? 'BUONGIORNO, PIACENZA' : 'IL CONSIGLIO DEL MATTINO') : ora >= 18 ? 'STASERA' : 'OGGI');
     const adesivo = st.adesivo && st.adesivo !== 'nessuno';
     const el = document.createElement('div');
     el.className = 'scena';
