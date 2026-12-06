@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-05 23:30
+aggiornato: 2026-12-06 23:57
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-06 23:55 | AD (`session_015BmpnVQoci5tmoGDxosubm`) | **«Inviamo l'email anche senza consensi».** Vuole un'email automatica su misura a ogni potenziale cliente, presa dall'analisi del venditore. **L'AD non la esegue e lo ha detto a Nicola:** è vietata dall'art. 130 del Codice privacy, e anche le regole di Gmail e di Resend vietano le email non richieste, con il rischio di perdere la casella nuova e le email degli ordini. **Nessuna sessione mandi email a chi non ha detto sì.** Proposta la strada legale: telefonata o visita, poi l'email su misura a chi dice sì. |
 | 2026-12-06 00:28 | AD (`session_01R8112MMmowu1HtovTXJCYT`) | **«Fai la terza passata, ok 327, via al sito».** Terza passata sulle proposte del listino nuovo (ad-mycity#1230). Caffè di Piacenza a 100 euro dal canone del 27/12, con la migrazione del sito. Parte la sessione del sito per il listino nuovo (mycity, SDG, N8N): prima mappa, scelte e preventivo. |
 | 2026-12-05 23:40 | AD (`session_01R8112LjWyZphSvjv5HgECP`) | **Prodotti con l'IA: richiesta di unione del sito numero 427 aperta.** Il collaudo ha trovato un grave nella prima versione (un prodotto nuovo dalla voce perdeva categoria, marca e peso): riparato, secondo collaudo «regge». «Sfondo bianco» ha un interruttore suo, spento: usa un fornitore a pagamento che su Vercel non c'è. Si unisce solo dopo la chiave dell'IA su Vercel. La carta resta ferma sulla scelta dei contanti |
 | 2026-12-05 23:28 | AD (`session_01R8112MiPY9goJiVWPvchAs`) | **«Quindi raggruppale in una sola voce»**, e alla domanda: **«Unisci la #426»**. Unita alle 23:39, pubblicata da Vercel alle 23:41, nessun errore dopo. Nel menu del negozio c'è una voce «Analisi» sola. |
