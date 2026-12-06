@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Montaggio del reel «Aperti anche il lunedì» del Tropico Latino (6/12/2026).
+
+Uso:
+  python3 monta.py <cartella del lavoro> <reel.mp4> [--accetta-da-rifare scena,scena] [--senza-musica]
+
+La cartella del lavoro è quella di `genera.mjs prepara` (dentro: lavoro.json, esito.json, uscite/<scena>/vincitrice.mp4).
+Gli stessi cancelli di lib/montaggio.mjs: una scena entra solo se il giudice l'ha data «buona» (o accettata per nome
+dopo averla guardata a schermo intero), se l'esito porta l'impronta di questo lavoro e se il giudice ha guardato
+proprio i secondi che il reel usa. In più del montaggio di serie: le scritte che entrano «a scatto» coi colori del
+marchio, la parola accesa in giallo, la chiusura col numero per prenotare (foto vera, senza AI) e l'etichetta
+«Video creato con l'AI» sulle scene animate. Poi il volume a −14 LUFS in due passate e il controllo della forma
+(controlla-reel.mjs) lo si lancia a parte.
+"""
+import json, os, subprocess, sys, tempfile
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+W, H, FPS = 1080, 1920, 30
+ARDESIA, GIALLO, VERDE, BIANCO = (0x25, 0x30, 0x38), (0xFB, 0xCA, 0x1E), (0x3D, 0x7C, 0x2B), (255, 255, 255)
+TITOLI = os.path.join(QUI, 'font', 'RobotoSlab-800.ttf')
+TESTO = os.path.join(QUI, 'font', 'Archivo-700.ttf')
+
+# Le scritte: righe, e in ogni riga i pezzi [testo, colore]. La zona sicura è x 120-960, y 270-1344 (sotto, Instagram).
+SCRITTE = {
+    'porta': [[['Lunedì', BIANCO]], [['chiuso?', GIALLO]]],
+    'margarita': [[['Durante', BIANCO]], [['le feste…', BIANCO]]],
+    'fajitas': [[['…aperti anche', BIANCO]], [['il LUNEDÌ!', GIALLO]]],
+    'mojito': [[['Il lunedì', BIANCO]], [['diventa', BIANCO]], [['VENERDÌ', GIALLO]]],
+    'parrillada': [[['Porta', BIANCO]], [['gli amici!', GIALLO]]],
+}
+# dove sta il centro della scritta, per non coprire il soggetto (la clip si avvicina verso il centro)
+ALTEZZA = {'porta': 960, 'margarita': 1060, 'fajitas': 560, 'mojito': 510, 'parrillada': 900}
+CHIUSURA_SECONDI = 3.2
+
+
+def esci(msg):
+    print(f'❌ {msg}', file=sys.stderr)
+    sys.exit(1)
+
+
+def cancelli(piano, lavoro, esito, accetta):
+    """Le stesse regole di controllaEsito/controllaLegame in lib/montaggio.mjs."""
+    errori = []
+    for s in piano['scene']:
+        st = (esito.get('scene') or {}).get(s['id'])
+        if not st:
+            errori.append(f"scena {s['id']}: la scheda non l'ha giudicata"); continue
+        if not (st.get('stato') == 'buona' or (s['id'] in accetta and st.get('vincitrice'))):
+            perche = st.get('motivo') or '; '.join(st.get('motivi') or []) or 'nessun motivo scritto'
+            errori.append(f"scena {s['id']}: il giudice l'ha data «{st.get('stato')}» (voto {st.get('voto')}): {perche}"); continue
+        attesa = (((lavoro.get('giudizio') or {}).get('scene') or {}).get(s['id']) or {}).get('impronta')
+        if not attesa or st.get('impronta') != attesa:
+            errori.append(f"scena {s['id']}: l'esito non è di questo lavoro (impronta {st.get('impronta')}, attesa {attesa})"); continue
+        g = st.get('giudicato') or {}
+        if not (isinstance(g.get('inizio'), (int, float)) and isinstance(g.get('secondi'), (int, float))) \
+                or g['inizio'] > 1e-6 or g['inizio'] + g['secondi'] < s['secondi'] - 1e-6:
+            errori.append(f"scena {s['id']}: il giudice non ha guardato i secondi 0-{s['secondi']} che il reel usa ({g})")
+    return errori
+
+
+def fotogrammi(file, secondi, inizio=0.0):
+    """La clip a 1080×1920 e 30 fps, i fotogrammi come array RGB."""
+    n = round(secondi * FPS)
+    cmd = ['ffmpeg', '-nostdin', '-v', 'error', '-ss', f'{inizio}', '-i', file, '-t', f'{secondi + 0.5}',
+           '-vf', f'fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1',
+           '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
+    raw = subprocess.run(cmd, check=True, capture_output=True).stdout
+    fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
+    if len(fr) < n:
+        esci(f'{file}: ha {len(fr)} fotogrammi, ne servono {n}: la clip è più corta della scena')
+    return [f.copy() for f in fr[:n]]
+
+
+def foto_che_avanza(file, secondi):
+    """La chiusura: la foto vera della porta con un avvicinamento lento fatto qui (niente AI)."""
+    im = Image.open(file).convert('RGB').resize((W, H), Image.LANCZOS)
+    n = round(secondi * FPS)
+    out = []
+    for i in range(n):
+        z = 1.0 + 0.06 * i / max(1, n - 1)
+        w, h = round(W / z), round(H / z)
+        x, y = (W - w) // 2, (H - h) // 2
+        out.append(np.asarray(im.crop((x, y, x + w, y + h)).resize((W, H), Image.BICUBIC)))
+    return out
+
+
+def blocco_scritta(righe, corpo=118):
+    """La scritta su una fascia ardesia, una riga per pezzo, la parola accesa in giallo. Ritorna un'immagine RGBA."""
+    f = ImageFont.truetype(TITOLI, corpo)
+    alt = round(corpo * 1.18)
+    larg = max(sum(f.getlength(t) for t, _ in r) for r in righe)
+    pad_x, pad_y = 44, 26
+    img = Image.new('RGBA', (int(larg + 2 * pad_x), alt * len(righe) + 2 * pad_y), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for i, r in enumerate(righe):
+        lr = sum(f.getlength(t) for t, _ in r)
+        y = pad_y + i * alt
+        d.rounded_rectangle([(img.width - lr) / 2 - 28, y - 4, (img.width + lr) / 2 + 28, y + alt + 2], 22, fill=ARDESIA + (235,))
+    for i, r in enumerate(righe):
+        lr = sum(f.getlength(t) for t, _ in r)
+        x = (img.width - lr) / 2
+        for t, c in r:
+            d.text((x, pad_y + i * alt + corpo * 0.06), t, font=f, fill=c)
+            x += f.getlength(t)
+    if img.width > 840:  # zona sicura: x 120-960
+        k = 840 / img.width
+        img = img.resize((840, round(img.height * k)), Image.LANCZOS)
+    return img
+
+
+def etichetta_ai():
+    f = ImageFont.truetype(TESTO, 30)
+    t = "Video creato con l'AI"
+    img = Image.new('RGBA', (int(f.getlength(t)) + 28, 48), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([0, 0, img.width - 1, img.height - 1], 12, fill=(0, 0, 0, 140))
+    d.text((14, 7), t, font=f, fill=BIANCO)
+    return img
+
+
+def chiusura():
+    """Il cartello finale sopra la foto vera: prenota, il numero grande, l'indirizzo, il logo piccolo."""
+    img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, H], fill=(0x25, 0x30, 0x38, 195))
+    logo = Image.open(os.path.join(QUI, 'logo.png')).convert('RGBA')
+    logo = logo.resize((460, round(logo.height * 460 / logo.width)), Image.LANCZOS)
+    img.alpha_composite(logo, ((W - logo.width) // 2, 300))
+    ft, fn, fs = ImageFont.truetype(TITOLI, 92), ImageFont.truetype(TITOLI, 136), ImageFont.truetype(TESTO, 52)
+    righe = [('Prenota il tavolo', ft, BIANCO, 650), ('0523 335932', fn, GIALLO, 770), ('Anche il lunedì delle feste', fs, BIANCO, 965),
+             ('Via Mazzini 77/A · Piacenza', fs, BIANCO, 1045)]
+    for t, f, c, y in righe:
+        d.text(((W - f.getlength(t)) / 2, y), t, font=f, fill=c)
+    return img
+
+
+def scala_scatto(t):
+    """L'entrata «a scatto»: da 0,6 a 1,08 in 0,12 s, poi si posa a 1 entro 0,24 s."""
+    if t < 0:
+        return 0.0
+    if t < 0.12:
+        return 0.6 + (1.08 - 0.6) * (t / 0.12)
+    if t < 0.24:
+        return 1.08 - 0.08 * ((t - 0.12) / 0.12)
+    return 1.0
+
+
+def sopra(fr, img, cx, cy, scala=1.0, alfa=1.0):
+    if scala <= 0 or alfa <= 0:
+        return fr
+    if scala != 1.0:
+        img = img.resize((max(1, round(img.width * scala)), max(1, round(img.height * scala))), Image.BILINEAR)
+    base = Image.fromarray(fr).convert('RGBA')
+    if alfa < 1:
+        a = img.getchannel('A').point(lambda v: int(v * alfa)); img = img.copy(); img.putalpha(a)
+    base.alpha_composite(img, (int(cx - img.width / 2), int(cy - img.height / 2)))
+    return np.asarray(base.convert('RGB'))
+
+
+def main():
+    a = sys.argv[1:]
+    if len(a) < 2:
+        esci('uso: python3 monta.py <cartella del lavoro> <reel.mp4> [--accetta-da-rifare a,b] [--senza-musica]')
+    cartella, reel = a[0], a[1]
+    accetta = a[a.index('--accetta-da-rifare') + 1].split(',') if '--accetta-da-rifare' in a else []
+    senza_musica = '--senza-musica' in a
+    piano = json.load(open(os.path.join(QUI, 'piano.json')))
+    lavoro = json.load(open(os.path.join(cartella, 'lavoro.json')))
+    esito = json.load(open(os.path.join(cartella, 'esito.json')))
+    err = cancelli(piano, lavoro, esito, accetta)
+    if err:
+        esci('il reel non si monta:\n  ' + '\n  '.join(err))
+
+    etichetta, fine = etichetta_ai(), chiusura()
+    pezzi = []  # (fotogrammi, scritta, ai)
+    for s in piano['scene']:
+        st = esito['scene'][s['id']]
+        f = os.path.join(cartella, 'uscite', s['id'], 'vincitrice.mp4')
+        if not os.path.exists(f):
+            if st.get('stato') == 'buona':
+                esci(f"scena {s['id']}: buona ma non ingrandita (manca vincitrice.mp4)")
+            f = os.path.join(cartella, 'uscite', s['id'], st['vincitrice'])
+        pezzi.append((fotogrammi(f, s['secondi']), blocco_scritta(SCRITTE[s['id']]), True, ALTEZZA[s['id']]))
+    pezzi.append((foto_che_avanza(os.path.join(QUI, 'porta.jpg'), CHIUSURA_SECONDI), None, False, 0))
+
+    tmp = tempfile.mkdtemp(prefix='tropico-')
+    video = os.path.join(tmp, 'video.mp4')
+    enc = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
+                            '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
+                            '-movflags', '+faststart', video], stdin=subprocess.PIPE)
+    for k, (frs, scritta, ai, cy) in enumerate(pezzi):
+        for i, fr in enumerate(frs):
+            t = i / FPS
+            if scritta is not None:
+                fr = sopra(fr, scritta, W / 2, cy, scala_scatto(t - 0.05))
+            if ai:
+                fr = sopra(fr, etichetta, 120 + etichetta.width / 2, 1290)
+            if scritta is None:  # la chiusura: il cartello entra in 0,25 s
+                fr = sopra(fr, fine, W / 2, H / 2, 1.0, min(1.0, t / 0.25))
+            enc.stdin.write(np.ascontiguousarray(fr, np.uint8).tobytes())
+    enc.stdin.close()
+    if enc.wait():
+        esci('ffmpeg non ha scritto il video')
+    durata = sum(len(p[0]) for p in pezzi) / FPS
+
+    if senza_musica:
+        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', video, '-f', 'lavfi', '-t', f'{durata}', '-i',
+                        'anullsrc=r=48000:cl=stereo', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-shortest', reel], check=True)
+        print(f'✅ {reel} ({durata:.2f} s, senza musica: per mettere un audio di tendenza dall\'app)')
+        return
+    # la musica: tagliata sulla durata, sfumata alla fine, poi −14 LUFS e picco vero −1,5 dBTP in due passate
+    musica = os.path.join(QUI, piano['musica'])
+    filtro = f'atrim=0:{durata:.3f},asetpts=N/SR/TB,aresample=48000,aformat=channel_layouts=stereo,afade=t=out:st={durata - 0.8:.3f}:d=0.8'
+    misura = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', '-i', musica, '-af', filtro + ',loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json',
+                             '-f', 'null', '-'], capture_output=True, text=True).stderr
+    m = json.loads(misura[misura.rindex('{'):misura.rindex('}') + 1])
+    norm = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+            f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', video, '-i', musica, '-filter_complex',
+                    f'[1:a]{filtro},{norm},aresample=48000[a]', '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac',
+                    '-b:a', '192k', '-shortest', '-movflags', '+faststart', reel], check=True)
+    print(f'✅ {reel} ({durata:.2f} s). Adesso: node creativi/studio-social/controlla-reel.mjs {reel}')
+
+
+if __name__ == '__main__':
+    main()
