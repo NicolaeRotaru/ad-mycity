@@ -1,0 +1,94 @@
+{
+ "versione": 1,
+ "quando": "2026-12-06 22:05",
+ "lancio": "202612062134-419",
+ "lavoro": "tropico-lunedi-corta",
+ "cartella": "/home/user/ad-mycity/creativi/generatore/lavori/tropico-lunedi-corta",
+ "impronta": "aad6ee2f42470722",
+ "configurazione": {
+  "immagine": "pytorch/pytorch:2.7.1-cuda12.8-cudnn9-runtime",
+  "porta": 8080,
+  "runtype": "ssh_direc ssh_proxy",
+  "programmi": {
+   "comfyui": "46cae1dcdc9aa948ab48af9a894005fb48956f70",
+   "interpolazione": "26545cc2dd95bc3d27f056016300673bdeee78f5",
+   "seedvr2": "f7362118d67db1045f4374428a0f5c814c7d0b7a"
+  },
+  "script": {
+   "scheda/avvia.sh": "1b9e23ec5a7c8ad689a88e18d8909cfc7b91a46ead883b5aeee0595adc2193a2",
+   "scheda/lancio.sh": "9833e41335197cadde959c35479304d35d10476b3cffb3fa9eda2813bb827f3b",
+   "scheda/esegui.py": "8c49f7fcfe40eb4144a97b66a50da8120056d1fd55eed8ae3d5f2d139adf003c",
+   "scheda/ponte.py": "7abd7b6dea4baa27a4ce5e408739f7e41913c068aa512a19fa7ecd5f5d244d40",
+   "scheda/sonda.py": "651e97f6a54187ff9d5922ea40534e6b4bf1b438266e8b3b7cdfa0dc00477009",
+   "giudice/giudice.py": "17079760b95e05732f990d713f73934ff21ea8b11971983a1e8a325fc5642786"
+  },
+  "risoluzione": [
+   720,
+   1280
+  ],
+  "fotogrammi_max": 53,
+  "ingrandimento": {
+   "programma": "seedvr2",
+   "modello": "seedvr2_ema_3b_fp8_e4m3fn.safetensors",
+   "lato_corto": 1080,
+   "gruppo": 33
+  },
+  "modelli": [
+   "rife49.pth",
+   "seedvr2_ema_3b_fp8_e4m3fn.safetensors",
+   "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+   "wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+   "wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors",
+   "wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors",
+   "wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+   "wan_2.1_vae.safetensors"
+  ],
+  "nodi": [
+   "CLIPLoader",
+   "CLIPTextEncode",
+   "CreateVideo",
+   "KSamplerAdvanced",
+   "LoadImage",
+   "LoraLoaderModelOnly",
+   "ModelSamplingSD3",
+   "RIFE VFI",
+   "SaveVideo",
+   "UNETLoader",
+   "VAEDecode",
+   "VAELoader",
+   "WanImageToVideo"
+  ],
+  "impostazioni": [
+   "CLIPLoader{clip_name=\"umt5_xxl_fp8_e4m3fn_scaled.safetensors\",device=\"default\",type=\"wan\"}",
+   "CLIPTextEncode{}",
+   "CreateVideo{fps=32}",
+   "KSamplerAdvanced{add_noise=\"disable\",cfg=1,end_at_step=10000,return_with_leftover_noise=\"disable\",sampler_name=\"euler\",scheduler=\"simple\",start_at_step=2,steps=4}",
+   "KSamplerAdvanced{add_noise=\"disable\",cfg=4,end_at_step=10000,return_with_leftover_noise=\"disable\",sampler_name=\"euler\",scheduler=\"simple\",start_at_step=10,steps=20}",
+   "KSamplerAdvanced{add_noise=\"enable\",cfg=1,end_at_step=2,return_with_leftover_noise=\"enable\",sampler_name=\"euler\",scheduler=\"simple\",start_at_step=0,steps=4}",
+   "KSamplerAdvanced{add_noise=\"enable\",cfg=4,end_at_step=10,return_with_leftover_noise=\"enable\",sampler_name=\"euler\",scheduler=\"simple\",start_at_step=0,steps=20}",
+   "LoadImage{}",
+   "LoraLoaderModelOnly{lora_name=\"wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors\",strength_model=1}",
+   "LoraLoaderModelOnly{lora_name=\"wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors\",strength_model=1}",
+   "ModelSamplingSD3{shift=5}",
+   "ModelSamplingSD3{shift=8}",
+   "RIFE VFI{batch_size=1,ckpt_name=\"rife49.pth\",clear_cache_after_n_frames=10,dtype=\"float32\",ensemble=false,fast_mode=true,multiplier=2,scale_factor=1,torch_compile=false}",
+   "SaveVideo{codec=\"auto\",format=\"auto\"}",
+   "UNETLoader{unet_name=\"wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors\",weight_dtype=\"default\"}",
+   "UNETLoader{unet_name=\"wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors\",weight_dtype=\"default\"}",
+   "VAEDecode{}",
+   "VAELoader{vae_name=\"wan_2.1_vae.safetensors\"}",
+   "WanImageToVideo{batch_size=1,height=1280,width=720}"
+  ]
+ },
+ "scheda": {
+  "gpu": "RTX 6000Ada",
+  "gpu_ram_mb": 49140,
+  "macchina": 157018,
+  "istanza": 64456382
+ },
+ "esito": {
+  "uscita": 0,
+  "immagini_fatte": 0,
+  "clip_fatte": 1
+ }
+}
