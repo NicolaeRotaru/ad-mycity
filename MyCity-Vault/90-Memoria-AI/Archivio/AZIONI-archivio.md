@@ -1,6 +1,6 @@
 ---
 tipo: archivio-azioni
-aggiornato: 2026-12-06 00:59
+aggiornato: 2026-12-06 13:08
 fonte: cervello/housekeeping-azioni.mjs
 ---
 
@@ -8,189 +8,7 @@ fonte: cervello/housekeeping-azioni.mjs
 
 > Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
 > del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-12-06 00:59 · 175 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-12-06 00:59 · 174 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-12-04 23:10 · 168 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-12-04 22:20 · 164 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-12-04 22:11 · 162 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-12-04 15:55 · 156 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-12-04 12:59 · 151 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-12-03 17:08 · 135 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-12-03 00:36 · 133 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-12-02 20:52 · 129 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-11-16 01:38 · 125 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-10-29 20:10 · 121 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-10-27 12:02 · 110 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-10-26 09:05 · 109 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-10-25 12:58 · 106 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-10-25 12:11 · 44 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-10-25 12:00 · 43 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-10-24 16:38 · 42 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-10-11 23:18 · 38 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-10-10 12:03 · 37 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-10-10 09:06 · 36 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-09-07 08:52 · 33 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-09-01 20:40 · 28 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-08-29 01:22 · 27 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-08-26 17:51 · 25 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-08-24 20:49 · 24 card totali.
-> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
-
-# 🗄️ Archivio — le card già chiuse
-
-> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-08-24 17:02 · 23 card totali.
+> Ultima pulizia: 2026-12-06 13:08 · 175 card totali.
 > Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
 
 ### ✅ #152 — Applica al database vero le riparazioni dei due buchi piu' grossi · ⏳ accodata 2026-08-21 20:11 · fatta 2026-08-21 21:20
@@ -4652,9 +4470,8 @@ Era rimasta nella coda come riga di tabella, che lo strumento che archivia non r
 
 ---
 
-### ❌ #248 — Dai il via al giro sulle 6 voci gravi dell'onda 2, per circa 70 $ · ⏳ accodata 2026-11-15 00:58 · superata, chiusa 2026-12-06 00:58
-
-> ❌ 2026-12-06 00:58 — Superata: la carta diceva «senza via vanno all'onda 3», e l'onda 3 è partita il 16/11 con le voci gravi (R25 e R26 riparano gravi; LAVORO-APERTO, 16/11 00:50). Il via a questo giro da circa 70 $ non è mai arrivato e non serve più. Archiviata nella terza passata sul listino, per riportare la coda sotto il campo visivo del controllo.
+### ❌ #248 — Dai il via al giro sulle 6 voci gravi dell'onda 2, per circa 70 $ · ⏳ accodata 2026-11-15 00:58 · superata, chiusa 2026-12-06 12:41
+> ❌ 2026-12-06 12:41 — Superata: la carta diceva «senza via vanno all'onda 3», e l'onda 3 è partita il 16/11 con le voci gravi (R25 e R26 riparano gravi; LAVORO-APERTO, 16/11 00:50). Il via a questo giro da circa 70 $ non è mai arrivato e non serve più. (Verifica del collaudatore della ad-mycity#1230, 2026-12-06 00:58; archiviata a parte per riportare la coda sotto i 200.000 caratteri.)
 
 **In parole semplici.** Hai scelto di riprendere solo le 6 voci gravi (carta 252 «a», che allora era la 244). Ecco il preventivo. Le voci si dividono in tre gruppi: due sui soldi, tre sulla vetrina e sul fattorino, una falla di sicurezza riservata.
 
@@ -4673,9 +4490,8 @@ Se va bene: la regista divide le voci, apre le quattro sessioni e le sorveglia o
 
 ---
 
-### ❌ #243 — Leggi nell'app quanto del limite settimanale è già usato · ⏳ accodata 2026-11-15 06:23 · superata, chiusa 2026-12-06 00:58
-
-> ❌ 2026-12-06 00:58 — Superata dalla #275 del 27/11, che chiede la stessa cosa (la percentuale del limite settimanale nell'app) con la data giusta. La domanda resta aperta lì.
+### ❌ #243 — Leggi nell'app quanto del limite settimanale è già usato · ⏳ accodata 2026-11-15 06:23 · superata, chiusa 2026-12-06 12:41
+> ❌ 2026-12-06 12:41 — Superata dalla #275 del 27/11, che chiede la stessa cosa (la percentuale del limite settimanale nell'app) con la data giusta. La domanda resta aperta lì. (Verifica del collaudatore della ad-mycity#1230, 2026-12-06 00:58; archiviata a parte per riportare la coda sotto i 200.000 caratteri.)
 
 **In parole semplici.** Tutto il piano per chiudere più difetti si appoggia a un numero: quanto del limite di questa settimana è già speso. Oggi lo stimo da una tua frase del 12/11, che vale solo come tetto.
 
@@ -4690,9 +4506,24 @@ Se va bene: ricalcolo il preventivo delle fasi e lo scrivo nel piano.
 
 ---
 
-### ✅ #232 — Firma il piano della palestra, la copia del sito per le prove · ⏳ accodata 2026-11-06 19:17 · firmata 2026-11-07 00:55, chiusa 2026-12-06 00:58
+### ❌ #242 — Decidi se un riparatore può spendere di più per sbloccare la cassa del centro · ⏳ accodata 2026-11-13 07:22 · superata, chiusa 2026-12-06 12:41
+> ❌ 2026-12-06 12:41 — Superata: la domanda era sul tetto di R13 dentro la seconda onda. La seconda onda è sul sito dal 15/11 (mycity#290) e la terza è partita il 16/11 (LAVORO-APERTO, 16/11 00:50): senza un sì, le voci di R13 sono passate alla terza onda, come diceva la «b». Non c'è più niente da decidere qui. (Verifica del collaudatore della ad-mycity#1230, 2026-12-06 00:58; archiviata a parte per riportare la coda sotto i 200.000 caratteri.)
 
-> ✅ 2026-12-06 00:58 — Chiusa: la firma è arrivata il 07/11 alle 00:55 e la palestra è stata costruita e accesa il 07/11 alle 02:16. I quattro lotti di prove sono nel registro (ultimo il 12/11 alle 13:55). Quello che resta è lavoro dell'AD, non una firma di Nicola.
+**In parole semplici.** Nella seconda onda ogni riparatore ha un tetto di 35 $ di listino. R13, il riparatore che lavora su cassa, consegne e rimborsi, arriva al tetto dopo il terzo lotto. Restano fuori 22 voci, fra cui il difetto più grave dell'onda: chi abita in via Roma o in via Cavour, in pieno centro, si sente dire «troppo lontano» alla cassa, e l'ordine non parte.
+
+**Cosa cambia per te.** Esempio: senza un sì, quel difetto aspetta la terza onda, cioè qualche ora in più, e un cliente del centro intanto non può ordinare. Con il sì, R13 lo ripara adesso, insieme al grave della posizione del negozio salvata lontano da Piacenza.
+
+**Cosa devi fare tu.** Di' all'AD fin dove può spendere R13. «a»: R13 arriva fino a circa 90 $ e fa tutte le 22 voci (è la sua proposta). «b»: si ferma a 35 $ e tutto passa alla terza onda. «c»: fa solo il lotto del difetto bloccante e della posizione del negozio, per circa 6-10 $ in più. La regista consiglia la «c»: è il difetto che pesa di più, e costa poco.
+
+**Cosa non ho verificato.** I 6-10 $ della «c» sono una stima dai lotti gravi di R14, che costano 5-6 $ l'uno, non una misura di R13. E il tetto della regia di quest'onda, 60 $, è già superato.
+
+Cosa cambia: con la «c» la cassa del centro torna a funzionare in questa onda; con la «b» resta rotta fino alla terza.
+Se va bene: la regista dice a R13 il tetto nuovo, e il bloccante entra nel collaudo di quest'onda.
+
+---
+
+### ✅ #232 — Firma il piano della palestra, la copia del sito per le prove · ⏳ accodata 2026-11-06 19:17 · firmata 2026-11-07 00:55, chiusa 2026-12-06 12:41
+> ✅ 2026-12-06 12:41 — Chiusa: la firma è arrivata il 07/11 alle 00:55 e la palestra è stata costruita e accesa il 07/11 alle 02:16. I quattro lotti di prove sono nel registro (ultimo il 12/11 alle 13:55). Quello che resta è lavoro dell'AD, non una firma di Nicola. (Verifica del collaudatore della ad-mycity#1230, 2026-12-06 00:58; archiviata a parte per riportare la coda sotto i 200.000 caratteri.)
 
 > ✍️ FIRMATA 2026-11-07 00:55 — Nicola: «fallo per tutti i giorni che ti servono per tutti i controlli e ricontrolli finché non sei sicuro che tutto funzioni». Scelte: progetto Vercel separato, intelligenza artificiale finta, anche la carta in modalità test. La palestra è in costruzione.
 >
@@ -4723,9 +4554,8 @@ Il piano completo, con le variabili per nome, i costi e cosa non si può provare
 
 ---
 
-### ✅ #213 — Comincia dal messaggio delle firme: la tua lista dei lavori è rifatta da capo · ⏳ accodata 2026-10-26 08:50 · fatta, chiusa 2026-12-06 00:58
-
-> ✅ 2026-12-06 00:58 — Chiusa: il messaggio delle firme è arrivato il 26/10 alle 09:05, e il cambio delle chiavi del database (#203) è segnato fatto in DECISIONI («Le carte #202 e #203 sono segnate fatte»). I nove lavori trovati dall'analisi vivono nella lista «Cose da fare per me», non in questa carta.
+### ✅ #213 — Comincia dal messaggio delle firme: la tua lista dei lavori è rifatta da capo · ⏳ accodata 2026-10-26 08:50 · fatta, chiusa 2026-12-06 12:41
+> ✅ 2026-12-06 12:41 — Chiusa: il messaggio delle firme è arrivato il 26/10 alle 09:05, e il cambio delle chiavi del database (#203) è segnato fatto in DECISIONI («Le carte #202 e #203 sono segnate fatte»). I nove lavori trovati dall'analisi vivono nella lista «Cose da fare per me», non in questa carta. (Verifica del collaudatore della ad-mycity#1230, 2026-12-06 00:58; archiviata a parte per riportare la coda sotto i 200.000 caratteri.)
 
 > ⏰ **2026-10-26 09:05 — Il messaggio è arrivato.** Resta il cambio delle chiavi del database insieme a me: scrivimi «inizio la 203». Poi le visite brevi della tappa 2.
 
@@ -4755,9 +4585,8 @@ Contenuto: `consegne/ad/2026-10-26-lavori-di-nicola.md` (testo del messaggio, la
 
 ---
 
-### ✅ #212 — Firma il metodo nuovo delle ondate del sito, quello che consuma molti meno gettoni · ⏳ accodata 2026-10-25 15:10 · firmata, chiusa 2026-12-06 00:58
-
-> ✅ 2026-12-06 00:58 — Chiusa: il metodo è unito dal 26/10, il sì al tipo snello è del 27/10, e le ondate del sito girano col flusso `ondata-snella` (ondate 1 e 2 in DECISIONI).
+### ✅ #212 — Firma il metodo nuovo delle ondate del sito, quello che consuma molti meno gettoni · ⏳ accodata 2026-10-25 15:10 · firmata, chiusa 2026-12-06 12:41
+> ✅ 2026-12-06 12:41 — Chiusa: il metodo è unito dal 26/10, il sì al tipo snello è del 27/10, e le ondate del sito girano col flusso `ondata-snella` (ondate 1 e 2 in DECISIONI). (Verifica del collaudatore della ad-mycity#1230, 2026-12-06 00:58; archiviata a parte per riportare la coda sotto i 200.000 caratteri.)
 
 > ⏰ **2026-10-27 15:20 — Hai detto sì al tipo snello.** Lo costruisco appena finisce il giro del sito che sta girando adesso: cambiare il tipo di squadra a metà giro mescolerebbe due misure dei gettoni. Ti arriva in una richiesta di unione sua, col conto prima e dopo.
 >
@@ -4792,20 +4621,3 @@ Contenuto: `consegne/audit/2026-10-25-consumo-token.md`.
   - Insieme decidi il tetto dei clienti Premium, io dico 5, e mi dici il costo di scattiDG.
 - **Cosa cambia:** dopo il tuo sì aggiorno il preventivo sul sito, la proposta che nasce dalla foto e il registro dei fatti. Lo faccio nello stesso lavoro. Il prossimo cliente vede le quantità nuove.
 - **Se va bene:** i clienti che pagano vedono le quantità nuove da subito. Il Tropico gira sul Premium gratis, come prova (Nicola, 26/11 verso le 19:40). A gennaio ci dice cosa spostare fra le fasce, e il modello passa alla 1.1.
-
----
-
-### ❌ #242 — Decidi se un riparatore può spendere di più per sbloccare la cassa del centro · ⏳ accodata 2026-11-13 07:22 · superata, chiusa 2026-12-06 00:59
-
-> ❌ 2026-12-06 00:59 — Superata: la domanda era sul tetto di R13 dentro la seconda onda. La seconda onda è sul sito dal 15/11 (mycity#290) e la terza è partita il 16/11 (LAVORO-APERTO, 16/11 00:50): senza un sì, le voci di R13 sono passate alla terza onda, come diceva la «b». Non c'è più niente da decidere qui.
-
-**In parole semplici.** Nella seconda onda ogni riparatore ha un tetto di 35 $ di listino. R13, il riparatore che lavora su cassa, consegne e rimborsi, arriva al tetto dopo il terzo lotto. Restano fuori 22 voci, fra cui il difetto più grave dell'onda: chi abita in via Roma o in via Cavour, in pieno centro, si sente dire «troppo lontano» alla cassa, e l'ordine non parte.
-
-**Cosa cambia per te.** Esempio: senza un sì, quel difetto aspetta la terza onda, cioè qualche ora in più, e un cliente del centro intanto non può ordinare. Con il sì, R13 lo ripara adesso, insieme al grave della posizione del negozio salvata lontano da Piacenza.
-
-**Cosa devi fare tu.** Di' all'AD fin dove può spendere R13. «a»: R13 arriva fino a circa 90 $ e fa tutte le 22 voci (è la sua proposta). «b»: si ferma a 35 $ e tutto passa alla terza onda. «c»: fa solo il lotto del difetto bloccante e della posizione del negozio, per circa 6-10 $ in più. La regista consiglia la «c»: è il difetto che pesa di più, e costa poco.
-
-**Cosa non ho verificato.** I 6-10 $ della «c» sono una stima dai lotti gravi di R14, che costano 5-6 $ l'uno, non una misura di R13. E il tetto della regia di quest'onda, 60 $, è già superato.
-
-Cosa cambia: con la «c» la cassa del centro torna a funzionare in questa onda; con la «b» resta rotta fino alla terza.
-Se va bene: la regista dice a R13 il tetto nuovo, e il bloccante entra nel collaudo di quest'onda.

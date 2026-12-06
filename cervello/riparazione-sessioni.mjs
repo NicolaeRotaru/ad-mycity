@@ -1532,7 +1532,8 @@ const NOME_DA_DIFETTO = /difett|bug/i;
 const sembraDifetto = (x) => !!x && typeof x === "object" && !Array.isArray(x) && ["file", "titolo", "testo", "descrizione"].some((k) => k in x);
 /**
  * I difetti visti collaudando scritti fuori da «nuovi_difetti_visti». PURA: torna i rossi.
- * Il 4/12 K04, K05 e K06 li hanno messi in «difetti_nuovi_visti», che nessuno leggeva: 18 difetti, 4 gravi.
+ * Il 4/12 K04, K05 e K06 li hanno messi in «difetti_nuovi_visti», che nessuno leggeva: 18 difetti, 5 gravi. La regia
+ * ne ha ricopiati 13 a mano nel registro e ne ha persi 2, uno grave (recuperati il 6/12).
  * La prima versione era una lista di parole e sbagliava nei due versi (collaudo del 5/12, D3): lasciava passare
  * «scoperte» o «problemi_nuovi_visti», e faceva rosso «campionati». Adesso guarda la FORMA: un elenco di oggetti
  * con file, titolo, testo o descrizione, sotto qualunque nome. Il nome conta solo se dice «difetti» o «bug».
@@ -1567,8 +1568,8 @@ export function regoleCollaudo(testo, ctx) {
   if (!dataVera(c.aggiornato)) rossi.push(`«aggiornato» non è una data AAAA-MM-GG HH:MM vera: «${c.aggiornato}»`);
   if (!Array.isArray(c.voci)) { rossi.push("manca l'elenco «voci»"); return { rossi, attese, campioni: {} }; }
   // I difetti visti collaudando nascono nel registro come quelli di riparatori e controllori (applica li legge da qui).
-  // Il 4/12 K04, K05 e K06 li hanno scritti in «difetti_nuovi_visti», che nessuno leggeva: 18 difetti, 4 gravi, mai
-  // entrati nel registro. Un altro nome non si accetta in silenzio: il difetto sparirebbe.
+  // Il 4/12 K04, K05 e K06 li hanno scritti in «difetti_nuovi_visti», che nessuno leggeva: 18 difetti, 5 gravi, entrati
+  // solo ricopiati a mano, e 2 persi. Un altro nome non si accetta in silenzio: il difetto sparirebbe.
   { const nomi = regoleNomiCollaudo(c); rossi.push(...nomi.rossi); attese.push(...nomi.attese); }
   if (c.nuovi_difetti_visti !== undefined && !Array.isArray(c.nuovi_difetti_visti)) rossi.push("«nuovi_difetti_visti» deve essere un elenco");
   else rossi.push(...regoleNuoviDifetti(c.nuovi_difetti_visti));

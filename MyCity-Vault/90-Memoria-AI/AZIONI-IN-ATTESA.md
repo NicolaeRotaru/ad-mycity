@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-06 00:59** — Automatico: **98 aperte · 175 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-06 13:08** — Automatico: **98 aperte · 175 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 

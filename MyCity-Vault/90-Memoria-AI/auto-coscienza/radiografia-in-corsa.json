@@ -1,6 +1,6 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-06 01:08",
+  "aggiornato": "2026-12-06 12:43",
   "scansioni": [
     {
       "quando": "2026-09-08 11:30",
@@ -7752,38 +7752,31 @@
       }
     },
     {
-      "quando": "2026-12-06 01:08",
+      "quando": "2026-12-06 01:36",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
       "repo": "ad",
       "modo": "ad",
-      "chi": "builder-automazioni",
-      "trovati": 1,
-      "schede": [
-        "AR-1432"
-      ],
-      "nota": "riletti listino-registro, kit-visita-check, mappa-azienda, scheda-cliente: nessun segreto, nessuna scrittura nuova (scheda-cliente esce 1 prima di scrivere), una lettura del registro con ripiego; misurate tutte le regole su testi lunghi patologici: una sola quadratica, corretta",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
       "file": {
-        "cervello/kit-visita-check.mjs": "6b02331f16a2",
-        "cervello/listino-registro.mjs": "9f004761b6eb",
-        "cervello/mappa-azienda.mjs": "f0b3c0cf70fd",
-        "cervello/scheda-cliente.mjs": "9b6784c511dd"
+        "cervello/riparazione-sessioni.mjs": "93ce8c2c1926"
       }
     },
     {
-      "quando": "2026-12-06 01:08",
+      "quando": "2026-12-06 12:43",
       "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
+      "dimensione": "rischio-sicurezza-se",
       "repo": "ad",
       "modo": "ad",
-      "chi": "builder-automazioni",
-      "trovati": 1,
-      "schede": [
-        "AR-1433"
-      ],
-      "nota": "riletta la guida scheda-da-foto contro il programma: la mappa delle fasce vecchie era rimasta quella di prima, corretta",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
       "file": {
-        ".claude/skills/scheda-da-foto/SKILL.md": "a986b1ddb687"
+        "cervello/housekeeping-azioni.mjs": "971f12f35da4"
       }
     }
   ]
