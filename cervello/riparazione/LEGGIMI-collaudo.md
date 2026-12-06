@@ -171,7 +171,8 @@ solo un altro sguardo.
 I difetti che vedi collaudando e che non sono una voce della campagna vanno in `nuovi_difetti_visti`, con la
 stessa forma del riparatore (titolo, dimensione, severita, file, descrizione). `applica` li scrive nel registro come
 nati. Un altro nome del campo è rosso: il 4/12 K04, K05 e K06 li hanno scritti in `difetti_nuovi_visti`, che nessuno
-leggeva, e 18 difetti, 4 gravi, non sono mai entrati nel registro. Una falla si scrive in forma riservata, come
+leggeva: 18 difetti, 5 gravi. Nessun programma li ha portati nel registro; la regia ne ha ricopiati 13 a mano e
+ne ha persi 2, uno grave (recuperati il 6/12). Una falla si scrive in forma riservata, come
 nel LEGGIMI del riparatore.
 
 I verdetti: `regge | parziale | non_regge | rompe_altro`. Ogni voce `riparato`, `parziale` o

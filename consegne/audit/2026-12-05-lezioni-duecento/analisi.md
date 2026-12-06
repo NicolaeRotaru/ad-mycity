@@ -99,9 +99,15 @@ Le 8 riparazioni che rompevano altro sarebbero arrivate sul sito. Il collaudo se
 - **I difetti nuovi.** Lavorando sono nati 116 difetti nuovi nel registro, contro 27 chiusi. Quasi tutti c'erano già: li hanno visti i riparatori strada facendo.
 
 ### 2.5 Un buco della catena: i difetti visti dai collaudatori sparivano
-I collaudatori K04, K05 e K06 hanno scritto 18 difetti nuovi in un campo che nessun programma leggeva. Quattro sono gravi.
+I collaudatori K04, K05 e K06 hanno scritto 18 difetti nuovi in un campo che nessun programma leggeva. Cinque erano gravi.
 Uno: in una contestazione carta parziale vinta, il fattorino non riprende la sua parte e perde 1,50 € per sempre.
-Non sono mai entrati nel registro. Il formato del collaudo non aveva un posto per loro.
+Il formato del collaudo non aveva un posto per loro, e nessun programma li ha portati nel registro.
+
+*Correzione del 2026-12-06 01:30.* Avevo scritto che non erano mai entrati nel registro: non è vero per 13 su 18.
+La regia li aveva ricopiati a mano il 5/12, nella sua richiesta di unione. Ne erano rimasti fuori 5.
+Due erano veri sul sito e sono entrati nel registro il 6/12; uno è grave: chi cancella l'account mentre paga con la carta viene addebitato e l'ordine non nasce.
+Uno è la stessa voce di R13-001, ancora aperta. Due erano rotture di un tentativo bocciato, mai arrivato sul sito.
+Il buco del formato resta vero: ricopiando a mano se n'è perso uno grave.
 
 ## 3. Perché il 28/11 ha reso tre volte di più
 Il 28/11 una sessione sola ha lavorato 248 voci con corsie interne, come fa il cantiere della macchina. Sei differenze contano.
@@ -203,4 +209,4 @@ Per arrivare davvero a 200 chiusi servono anche le tue risposte. Oggi aspettano 
 - Prove: `node --test cervello/test/riparazione-vaglio.test.mjs` (13), `node --test cervello/test/riparazione-sessioni.test.mjs` (83), `node cervello/non-vacuita.mjs --difetti AR-1428,AR-1429` (11 mutazioni). Collaudo: D1 e D3 gravi, corretti; D2, D4, D6, D7 minori, corretti; D5 e D8 minori, nelle schede nuove; D9 coperto dalle mutazioni nuove. Le prove della campagna del 12/11 (`officina-minima`, `collaudi-guardati-insieme`) restano verdi: i difetti scritti dentro le voci di un collaudo sono un avviso, non un rosso, per non fermare la chiusura delle campagne vecchie.
 - Perimetro di oggi su main del sito (`--profilo tutto`): 753 aperti, 463 lavorabili (56 gravi, 407 minori); fuori 131 riservate, 63 domande, 75 già tentate, 21 senza percorso. Con `--anche-ritentate`: 538.
 - Scelta 2: `NAME_RE` in `tests/unit/migrations-integrity.test.ts:22` e `scripts/check-migration-drift.mjs:51` del sito; nel programma `eMigrazione`, `numeroMigrazione`, `massimaMigrazione` e le fasce di `dividi` (AR-1194, aperto). Oggi `eMigrazione` non riconosce i nomi con lettere: una 999zr nuova passa la guardia come file nuovo qualsiasi.
-- Da recuperare: i 18 nati dei collaudi del 4/12 (K04 3, K05 9, K06 6) in `consegne/riparazioni/2026-12-04-duecento/collaudi/`, da riscrivere nella forma `nuovi_difetti_visti` e scrivere nel registro dopo l'unione di questa richiesta.
+- Recupero dei 18 nati dei collaudi del 4/12 (K04 3, K05 9, K06 6), fatto il 2026-12-06 01:24 con `recupera-nati.mjs` in questa cartella, riletti su mycity main c7737203. 13 erano già nel registro dalla PR #1216 (fonte «nato dal collaudo 2026-12-04-duecento · K0x»). Scritti come voci nuove K05.1 (grave) e K05.4 (minore). K06.1 è la voce di R13-001; K06.0 e K06.3 rompevano il tentativo di R13-001 e R13-002, che non è sul sito (in `lib/agenzia/rapporto.ts` non c'è `SEGNALE_DI_VOTO`, `nomi-di-persona.ts` è fermo al 28/11): sono finiti come avvertenza nella descrizione di quelle due voci aperte. I file dei collaudi restano com'erano: sono la storia della campagna, e riscriverli in `nuovi_difetti_visti` farebbe riscrivere a `applica` 13 voci con titoli diversi.
