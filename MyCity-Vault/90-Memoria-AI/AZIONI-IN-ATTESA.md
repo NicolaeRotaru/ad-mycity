@@ -31,6 +31,42 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #329 — Compra un tablet Samsung usato per vedere gli ordini sul banco del negozio · ⏳ accodata 2026-12-05 23:50 · @operations
+
+**In parole semplici.** Hai chiesto uno schermo sotto i 50 euro che mostri gli ordini in negozio. La scelta è il Galaxy Tab A da 8 pollici del 2019, usato. Ha Google Play e Android 11, quindi riceve gli avvisi del sito.
+
+**Cosa cambia per te.** Il negoziante vede l'ordine accanto alla cassa senza usare il suo telefono. Usato costa circa 48-64 euro più spedizione: sotto i 50 ci si sta comprandolo in zona o trattando.
+
+**Cosa devi fare tu.** Scrivere «ok 329» e dire per quale negozio. Poi scegli l'annuncio su Subito.it a Piacenza o su eBay, controllando le sei cose della scheda prima di pagare.
+
+**Cosa non ho verificato.** I prezzi di oggi: eBay e Subito non si aprono da questa sessione. Che suoni davvero col nostro sito: si prova il primo giorno con un ordine di prova.
+
+Cosa cambia: il negozio ha uno schermo fisso per gli ordini, per meno di 50 euro.
+Se va bene: lo prepariamo con la pagina degli ordini aperta e le notifiche accese, e facciamo un ordine di prova.
+
+Dettagli: alternativa alla carta 328, che costa meno. Scheda completa in `consegne/operations/2026-12-05-schermo-ordini-sotto-50-euro.md`. Modello SM-T290 o SM-T295. Scartati due modelli. Il Fire 7 non ha Google Play. I tablet nuovi costano da circa 90 euro.
+
+---
+
+### 🔴 #328 — Scegli lo schermo-campanello da 10-20 euro per gli ordini, al posto del tablet · ⏳ accodata 2026-12-05 23:55 · @builder-automazioni
+
+**In parole semplici.** Una schedina con uno schermo a colori da 2,8 pollici fa solo quello che serve: ogni 20 secondi chiede al sito se ci sono ordini nuovi, poi suona e li mostra. Costa 10-20 euro e consuma meno di 1 watt.
+
+**Cosa cambia per te.** Spendi meno che col tablet, e il negozio sa prima degli ordini. Oggi la notifica parte ogni 5 minuti, e un ordine «Adesso» va confermato entro 10.
+
+**Cosa devi fare tu.** Tre scelte, anche con una riga sola. Dove comprarla: Amazon a circa 20 euro in pochi giorni (consigliato) o AliExpress a circa 10 euro in 3 settimane. Cosa mostra: niente nomi né indirizzi (consigliato) o anche il nome. Il tasto «Conferma» sulla schedina: per ora no (consigliato) o sì.
+
+**Cosa non ho verificato.** Il consumo, stimato dai dati del chip e non misurato. I prezzi su Amazon Italia. Il programma non esiste ancora: si prova solo con la scheda in mano.
+
+Cosa cambia: il negozio ha un campanello degli ordini da 10-20 euro, che avvisa entro 20 secondi.
+Se va bene: costruisco la porta sul sito in un ramo e il programma della schedina, poi il collaudo con un ordine di prova.
+
+Aggiornamento 2026-12-06 00:20: Nicola ha trovato su Amazon la Freenove ESP32 Display CYD da 2,8 pollici con schermo ST7789, a 17,95 € con consegna il 7/12. È quella giusta. L'altoparlante non è nella confezione: serve uno da 8 ohm e 1 W, con presa PH1.25. Costa circa 4-11 euro, quindi il totale è circa 22-29 euro. Il tocco serve a spegnere il suono: niente pulsanti da aggiungere. Restano aperte le scelte su nomi e tasto «Conferma».
+
+Dettagli: proposta in `consegne/operations/2026-12-05-schermo-campanello-esp32.md`. Scheda Freenove FNK0103, della stessa famiglia della ESP32-2432S028R: il programma si scrive sui suoi piedini. Se scegli questa, la carta 329 del tablet decade.
+
+---
+
 ### 🔴 #327 — Abbassa a 100 euro il canone di Caffè di Piacenza dal mese prossimo · ⏳ accodata 2026-12-05 23:30 · @contabilita
 
 **Approvata da Nicola il 2026-12-06 00:28 («ok 327»).** Il canone non si cambia a mano: lo cambia la migrazione della sessione del sito, che porta il sito al listino nuovo e parte col «ok migrazioni» di Nicola. Deve girare prima del 27/12, quando parte il canone da 100 euro. La card si archivia quando il canone in Admin dice 100 euro.
@@ -2174,6 +2210,32 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 > ⚠️ **Scritture al database: si approva un gruppo alla volta** (niente «ok a tutte»). Ogni gruppo
 > è un valore DEDOTTO dalla macchina, non fornito dal negozio; per prezzo/orari/descrizione serve prima
 > la conferma del dato dal negozio (restano «da procurare», non li scrive nessun autofill).
+
+---
+
+## Scegli come arrivano al negozio i soldi dei contanti quando accendiamo la carta (aggiunta 2026-12-05 22:55)
+- **Reparto:** @marketplace-payments, con @finanza e l'AD.
+- **Colore:** 🔴. Soldi veri dei clienti e dei negozi.
+- **Contenuto:** Nicola, 5/12 verso le 22:50: «bisogna attivare il pagamento con la carta». L'interruttore nel codice è pronto, ma accenderlo da solo fa dire al sito una cosa falsa: «la tua parte passa sul conto Stripe un'ora dopo la consegna», anche per gli ordini in contanti. Serve una scelta:
+  1. **Contanti come oggi (consigliata):** le carte passano da Stripe, i contanti restano col tuo bonifico del lunedì sull'IBAN. Io sistemo le frasi di «Guadagni», delle domande frequenti e della lista «pronto a incassare» per dire tutte e due le cose. Un negozio senza conto Stripe resta solo in contanti.
+  2. **Tutto da Stripe:** anche i contanti li versa Stripe, dal giorno dopo il tuo ultimo lunedì a mano. Le frasi sono già giuste, ma ogni negozio deve aprire il conto Stripe per ricevere qualunque soldo, e tu devi caricare i contanti incassati sul saldo Stripe.
+  Poi, in tutti e due i casi, su Vercel vanno quattro chiavi: `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_CONNECT_WEBHOOK_SECRET`. Oggi non ce n'è nessuna. Su Stripe va attivato Connect, per collegare i conti dei negozi, con i dati di chi incassa. Questa è ancora la domanda aperta su MyCity o SDG.
+- **Cosa cambia:** un cliente di Pane Quotidiano paga la focaccia con la carta, appena il fornaio ha finito la verifica del suo conto Stripe. Fino ad allora per lui resta solo il contante.
+- **Se va bene:** fai tu un pagamento vero da pochi euro e lo seguiamo fino al bonifico del negozio, prima di dirlo ai clienti.
+
+---
+
+## Metti la chiave dell'IA su Vercel, poi unisci la modifica che riaccende i prodotti con l'IA (aggiunta 2026-12-05 22:45)
+- **Reparto:** @tech, con l'AD.
+- **Colore:** 🔴. È una spesa nuova: ogni prodotto fatto con l'IA costa qualche centesimo. Il tetto c'è già: al massimo 20 euro al giorno, poi l'IA si ferma da sola fino al giorno dopo. La variabile del tetto su Vercel l'ho vista il 2026-12-05 alle 23:30, solo il nome.
+- **⚠️ Cambia una tua decisione:** il 24/11 hai deciso «si resta sul piano Max e non si paga MAI un'API di IA: le funzioni IA del sito restano spente». Riaccendere i prodotti con l'IA vuol dire pagare l'API. Con il tuo sì aggiorno il fatto nel registro (`ad.uso-e-crediti`). Stima mia, non misurata: circa 2 centesimi per prodotto fatto da una foto.
+- **Contenuto:** Nicola, 5/12 verso le 22:35: «I prodotti bisogna inserirli con l'IA, così come è stato ben impostato». L'interruttore nel codice è riacceso nella richiesta di unione del sito di stasera. Manca la chiave del modello: su Vercel, progetto `mycity`, non c'è `ANTHROPIC_API_KEY` (controllato stasera alle 22:45, solo i nomi delle variabili).
+  1. Su console.anthropic.com crea una chiave (API Keys → Create Key) e metti un limite di spesa mensile sull'account, per esempio 50 euro.
+  2. Su vercel.com → progetto `mycity` → Settings → Environment Variables aggiungi `ANTHROPIC_API_KEY` con quella chiave, ambiente Production, tipo Sensitive.
+  3. Solo dopo, unisci la richiesta di unione del sito, la numero 427 (https://github.com/NicolaeRotaru/mycity/pull/427): se la unisci prima, i pulsanti dell'IA compaiono ma rispondono «servizio non configurato».
+  - Aggiornata 2026-12-05 23:40: il collaudo indipendente ha trovato un difetto grave nella prima versione (un prodotto nuovo perdeva categoria, marca e peso). È riparato, e il secondo collaudo dice che regge. Restano cinque difetti minori, scritti nel registro del sito.
+- **Cosa cambia:** il fornaio di Pane Quotidiano, nella pagina «Nuovo prodotto», fa una foto alla focaccia e la scheda si compila da sola: nome, descrizione, categoria e caratteristiche. Lui controlla il prezzo e pubblica. Tornano anche «AI sul catalogo», la dettatura a voce e il codice a barre. Lo sfondo bianco delle foto resta spento: usa un altro servizio a pagamento, che su Vercel non c'è, e ha un interruttore suo.
+- **Se va bene:** provi tu un prodotto dalla foto dal pannello di Pane Quotidiano; se la scheda esce giusta, lo dici ai negozi alla prossima visita.
 
 ---
 
