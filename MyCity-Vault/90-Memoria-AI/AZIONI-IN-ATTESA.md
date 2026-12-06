@@ -31,6 +31,23 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #329 — Compra un tablet Samsung usato per vedere gli ordini sul banco del negozio · ⏳ accodata 2026-12-05 23:50 · @operations
+
+**In parole semplici.** Hai chiesto uno schermo sotto i 50 euro che mostri gli ordini in negozio. La scelta è il Galaxy Tab A da 8 pollici del 2019, usato. Ha Google Play e Android 11, quindi riceve gli avvisi del sito.
+
+**Cosa cambia per te.** Il negoziante vede l'ordine accanto alla cassa senza usare il suo telefono. Usato costa circa 48-64 euro più spedizione: sotto i 50 ci si sta comprandolo in zona o trattando.
+
+**Cosa devi fare tu.** Scrivere «ok 329» e dire per quale negozio. Poi scegli l'annuncio su Subito.it a Piacenza o su eBay, controllando le sei cose della scheda prima di pagare.
+
+**Cosa non ho verificato.** I prezzi di oggi: eBay e Subito non si aprono da questa sessione. Che suoni davvero col nostro sito: si prova il primo giorno con un ordine di prova.
+
+Cosa cambia: il negozio ha uno schermo fisso per gli ordini, per meno di 50 euro.
+Se va bene: lo prepariamo con la pagina degli ordini aperta e le notifiche accese, e facciamo un ordine di prova.
+
+Dettagli: alternativa alla carta 328, che costa meno. Scheda completa in `consegne/operations/2026-12-05-schermo-ordini-sotto-50-euro.md`. Modello SM-T290 o SM-T295. Scartati due modelli. Il Fire 7 non ha Google Play. I tablet nuovi costano da circa 90 euro.
+
+---
+
 ### 🔴 #328 — Scegli lo schermo-campanello da 10-20 euro per gli ordini, al posto del tablet · ⏳ accodata 2026-12-05 23:55 · @builder-automazioni
 
 **In parole semplici.** Una schedina con uno schermo a colori da 2,8 pollici fa solo quello che serve: ogni 20 secondi chiede al sito se ci sono ordini nuovi, poi suona e li mostra. Costa 10-20 euro e consuma meno di 1 watt.
@@ -47,23 +64,6 @@ Se va bene: costruisco la porta sul sito in un ramo e il programma della schedin
 Aggiornamento 2026-12-06 00:20: Nicola ha trovato su Amazon la Freenove ESP32 Display CYD da 2,8 pollici con schermo ST7789, a 17,95 € con consegna il 7/12. È quella giusta. L'altoparlante non è nella confezione: serve uno da 8 ohm e 1 W, con presa PH1.25. Costa circa 4-11 euro, quindi il totale è circa 22-29 euro. Il tocco serve a spegnere il suono: niente pulsanti da aggiungere. Restano aperte le scelte su nomi e tasto «Conferma».
 
 Dettagli: proposta in `consegne/operations/2026-12-05-schermo-campanello-esp32.md`. Scheda Freenove FNK0103, della stessa famiglia della ESP32-2432S028R: il programma si scrive sui suoi piedini. Se scegli questa, la carta 329 del tablet decade.
-
----
-
-### 🔴 #329 — Compra un tablet Samsung usato per vedere gli ordini sul banco del negozio · ⏳ accodata 2026-12-05 23:50 · @operations
-
-**In parole semplici.** Hai chiesto uno schermo sotto i 50 euro che mostri gli ordini in negozio. La scelta è il Galaxy Tab A da 8 pollici del 2019, usato. Ha Google Play e Android 11, quindi riceve gli avvisi del sito.
-
-**Cosa cambia per te.** Il negoziante vede l'ordine accanto alla cassa senza usare il suo telefono. Usato costa circa 48-64 euro più spedizione: sotto i 50 ci si sta comprandolo in zona o trattando.
-
-**Cosa devi fare tu.** Scrivere «ok 329» e dire per quale negozio. Poi scegli l'annuncio su Subito.it a Piacenza o su eBay, controllando le sei cose della scheda prima di pagare.
-
-**Cosa non ho verificato.** I prezzi di oggi: eBay e Subito non si aprono da questa sessione. Che suoni davvero col nostro sito: si prova il primo giorno con un ordine di prova.
-
-Cosa cambia: il negozio ha uno schermo fisso per gli ordini, per meno di 50 euro.
-Se va bene: lo prepariamo con la pagina degli ordini aperta e le notifiche accese, e facciamo un ordine di prova.
-
-Dettagli: alternativa alla carta 328, che costa meno. Scheda completa in `consegne/operations/2026-12-05-schermo-ordini-sotto-50-euro.md`. Modello SM-T290 o SM-T295. Scartati due modelli. Il Fire 7 non ha Google Play. I tablet nuovi costano da circa 90 euro.
 
 ---
 
