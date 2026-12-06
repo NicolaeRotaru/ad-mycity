@@ -33,8 +33,8 @@ SCALETTA = [
     {'id': 'via', 'secondi': 73/30, 'da': 'ai', 'scritta': [[['Lunedì sera.', B]], [['Tutto ', B], ['CHIUSO?', G]]], 'y': 640},
     {'id': 'porta', 'secondi': 64/30, 'da': 'clip', 'file': 'porta-clip.mp4', 'luci': True,
      'scritta': [[['Non al', B]], [['TROPICO!', G]]], 'y': 960},
-    {'id': 'amici', 'secondi': 80/30, 'da': 'ai', 'scritta': [[['Per le feste', B]], [['aperti anche', B]], [['il ', B], ['LUNEDÌ', G]]], 'y': 600},
-    {'id': 'parrillada', 'secondi': 48/30, 'da': 'clip', 'file': 'parrillada-clip.mp4',
+    {'id': 'amici', 'secondi': 78/30, 'da': 'ai', 'scritta': [[['Per le feste', B]], [['aperti anche', B]], [['il ', B], ['LUNEDÌ', G]]], 'y': 600},
+    {'id': 'parrillada', 'secondi': 50/30, 'da': 'clip', 'file': 'parrillada-clip.mp4',
      'scritta': [[['Il lunedì', B]], [['diventa', B]], [['VENERDÌ', G]]], 'y': 900},
     {'id': 'fajitas', 'secondi': 32/30, 'da': 'foto', 'file': 'fajitas.jpg',
      'scritta': [[['Lunedì', B]], [['7 · 14 · 21 · 28', G]], [['dicembre', B]]], 'y': 600},
@@ -42,7 +42,7 @@ SCALETTA = [
     {'id': 'luci', 'secondi': 65/30, 'da': 'ai', 'scritta': [[['Porta gli', B]], [['AMICI!', G]]], 'y': 900},
 ]
 CHIUSURA_SECONDI = 96/30
-# I tagli cadono sui battiti della musica (112 al minuto, uno ogni 0,534 s, il primo a 0,29 s): 2,43 · 4,57 · 7,24 ·
+# I tagli cadono sui battiti della musica (112 al minuto, uno ogni 0,534 s, il primo a 0,29 s): 2,43 · 4,57 · 7,17 (7 centesimi prima del battito: la clip degli amici è giudicata su 2,6 s, come la prova corta) ·
 # 8,84 · 9,91 · 11,51 · 13,65 s. Misurati da musica.mp3 col flusso spettrale; lo spot finisce a 16,85 s.
 
 # Le clip nuove scelte guardandole (si compila dopo il lancio, col perché di ogni scelta diversa dalla vincitrice).

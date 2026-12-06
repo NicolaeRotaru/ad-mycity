@@ -2795,3 +2795,18 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** la revisione indipendente ha bocciato il reel: nella clip del margarita che avevo scelto a occhio (v1) le cannucce passano da due a quattro tra 2,4 e 4,0 s. Ho rimesso la foto vera con l'avvicinamento lento, ho aggiunto un colpo di zoom a ogni taglio, la domanda del gancio dal primo fotogramma, un tetto alle scritte che entrano e l'etichetta AI più grande.
 - **Perché:** il difetto l'avevo guardato sui primi fotogrammi, non sugli ultimi del reel montato. E il revisore ha detto che il reel era chiaro ma calmo, mentre Nicola lo voleva «entusiasmante e divertente».
 - **Cosa ne segue:** una scena scelta a occhio si ricontrolla sul reel montato, fino all'ultimo fotogramma. Le scene mosse dall'AI sono tre su cinque.
+
+## 2026-12-07 00:06 — Spot pubblicitario del Tropico: firma di spesa da 5 $ su vast.ai (🔴, firmato da Nicola)
+- **Cosa:** Nicola alle 23:50: non un reel da profilo ma uno spot da sponsorizzare, «un filmato, scenografia». Ha scelto «Il lunedì diventa venerdì» e «Fino a 5 $». Firma registrata con `--nuova-sessione` per il lavoro «tropico-spot»; prova corta riuscita (0,36 $).
+- **Perché:** le foto del sito mostrano solo ingresso e piatti; le scene che mancano (via chiusa, amici, luci di festa) si generano, i piatti restano foto vere perché un piatto inventato in una pubblicità sarebbe ingannevole.
+- **Cosa ne segue:** lo spot non parte senza la firma di Nicola e del titolare sul budget della pubblicità (proposta: circa 90 €, pagati dal titolare a Meta).
+
+## 2026-12-07 00:20 — Niente brindisi né cocktail nello spot (🟡)
+- **Cosa:** tolto il mojito (al suo posto la foto vera dei camarones) e il brindisi degli amici.
+- **Perché:** il piano di dicembre del Tropico dice già «la pubblicità non punta sull'alcol», e la legge sulla pubblicità degli alcolici è severa.
+- **Cosa ne segue:** pubblico dai 18 anni in su comunque, perché il locale serve alcol.
+
+## 2026-12-07 00:39 — Lancio lungo fermato dopo 2 minuti per le facce inventate (🟡, ripartito con la firma nuova delle 00:42)
+- **Cosa:** la prova corta degli amici, promossa «buona» dal giudice, mostrava due ragazzi e una ragazza con la faccia verso la camera, e cocktail sul tavolo. Ho fermato il lancio lungo appena partito (0,04 $), riscritto la scena (tutti in fila al bancone della vetrina, di spalle) e chiesto la firma nuova.
+- **Perché:** volti inventati in primo piano in una pubblicità sono vietati dallo standard video, e quattro persone «a un tavolo» mettono per forza qualcuno di fronte.
+- **Cosa ne segue:** la composizione deve rendere impossibile il volto (tutti rivolti dalla stessa parte), non basta scrivere «di spalle». Il giudice non guarda i volti: si guarda a occhio.

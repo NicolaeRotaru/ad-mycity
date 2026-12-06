@@ -28,6 +28,9 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-07 00:42 | AD (`session_015BmpnVcwNE7CTJ417W2228`) | **«Sì, riparti»**: nuova firma per lo spot del Tropico dopo il lancio fermato per le facce inventate, sempre dentro il tetto totale di 5 $. |
+| 2026-12-06 23:58 | AD (`session_015BmpnVcwNE7CTJ417W2228`) | Spot del Tropico: scenografia **«Il lunedì diventa venerdì»** («adesso il punto uno, poi ti manderò le riprese di tutto il locale»), **tetto vast.ai 5 $**, voce ElevenLabs. Ha rifiutato il modulo della chiave ElevenLabs e poi ha chiesto come crearla: la voce aspetta la chiave. |
+| 2026-12-06 23:50 | AD (`session_015BmpnVcwNE7CTJ417W2228`) | «devi generare un video in movimento, un filmato, scenografia e l'obbiettivo è di metterlo come **ads** sui social»: per il Tropico serve uno spot a pagamento, non un contenuto da profilo. |
 | 2026-12-06 22:10 | AD (`session_015BmpnVcwNE7CTJ417W2228`) | **«esatto 7, 14, 21 e 28»**: il Tropico, di solito chiuso il lunedì, per le feste di dicembre apre anche lunedì 7, 14, 21 e 28. Fatto `clienti.tropico-lunedi-feste`; gli orari di quei lunedì non sono ancora detti. |
 | 2026-12-06 21:25 | AD (`session_015BmpnVcwNE7CTJ417W2228`) | **«Clip AI dalle foto, ~3 $»**: firma di spesa su vast.ai fino a 3 $ per un reel realistico del Tropico, tema «durante le feste apriamo anche il lunedì, deve essere entusiasmante e divertente». Spesi 1,43 $. Pubblicare resta suo. |
 | 2026-12-05 22:38 | AD (`session_01R8112LKdYA3fgS5s2zAswb`) | video del lancio: a ENTRO risponde una risposta automatica di Instagram (testo in `RISPOSTA-ENTRO.md`, da approvare); un negozio senza abbonamento si vede e vende col 10% («Solo MyCity», già nel registro e nel codice: il contrasto delle 22:22 era un mio errore di lettura) |
