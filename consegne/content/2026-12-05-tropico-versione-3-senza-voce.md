@@ -1,9 +1,9 @@
 ---
 tipo: consegna
-data: 2026-12-06 00:40
+data: 2026-12-06 01:15
 cliente: El Tropico Latino (tropico-latino), cliente dell'agenzia
 reparto: content-social · direttore-creativo (controllo)
-stato: montati, giudicati e corretti · non ancora caricati né proposti
+stato: su Drive e nel Calendario «da approvare» dal 6/12 alle 01:10, coi tasti su Telegram
 colore: verde i file · giallo le righe del Calendario «da approvare» · rosso la pubblicazione
 ---
 
@@ -26,9 +26,10 @@ Esempio: la storia di domenica 6 alle 19:00 chiede «Da che anno siamo in via Ma
 - **Un revisore che non li aveva fatti ne ha bocciati 4 su 5**, e li ho corretti tutti. Il difetto più serio: i Nachos Jalisco erano tra quelli senza piccante, ma sono col chile con carne, che il menu segna piccante.
 
 ## Cosa devi fare
-- Guarda i 5 pezzi e rispondi «sì», oppure dimmi quale cambiare.
-- Col tuo sì li carico su Drive e li propongo nel Calendario, da approvare su Telegram. Esce solo quello che approvi.
-- La storia di domenica 6 esce solo se la approvi entro domani alle 19:00.
+- Su Telegram ti sono arrivati i 5 pezzi, ognuno coi tasti Approva e Rifiuta, e un riepilogo col tasto «Approva tutti». Esce solo quello che approvi.
+- La storia di domenica 6 esce solo se la approvi entro oggi alle 19:00.
+- Quando senti il titolare, chiedigli due cose: se i Nachos Jalisco sono piccanti, e una foto di una sala apparecchiata per le feste.
+- Se un pezzo non ti piace, toccalo «Rifiuta» e dimmi cosa cambiare: lo rifaccio in pochi minuti.
 
 ## Cosa non ho verificato
 - **Non li ho visti su un telefono vero.** Li ho guardati fotogramma per fotogramma, al computer.
@@ -50,6 +51,8 @@ Esempio: la storia di domenica 6 alle 19:00 chiede «Da che anno siamo in via Ma
 | tropico-latino-20261211-1900 | carosello di 2 (la riga era una storia) | ven 11/12 19:00 | «Mangi vegetariano?» | «C'è un vegetariano nel gruppo?», poi gli 8 piatti vegetariani del menu |
 | tropico-latino-20261213-1830 | carosello di 5 | dom 13/12 18:30 | «Nove nachos, nove caratteri» | quanto piccante lo vuoi, 4 delicati, 4 piccanti, 1 molto piccante, prenota al fisso |
 | tropico-latino-20261216-1830 | storia 8 s, muta | mer 16/12 18:30 | «Il Tropico anche a casa: asporto su WhatsApp» | asporto, WhatsApp 331 217 3684, ritiro in via Mazzini |
+
+Consegna: cartella Drive «Da programmare / Proposte AD 2026-12-06 · versione 3 senza audio» (`1_01bGPTiEIcSChA-GmGtcGXDb33lSNXb`), 11 file caricati con «AD · Carica su Drive» (esecuzione 13623); proposte con «AD · Proponi nel Calendario» (13627-13631, riepilogo 13632, gruppo `tropico-latino-1206-0109`).
 
 Il Calendario è stato letto il 5/12 alle 23:00: le quattro righe del piano erano «idea», il 9/12 alle 19:15 era libero.
 Le idee che chiedono riprese dal vivo (sale addobbate, staff, cocktail preparati al bancone) restano idee: le foto non bastano.
