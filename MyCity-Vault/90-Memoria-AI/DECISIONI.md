@@ -2700,3 +2700,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **«ok 327»:** Caffè di Piacenza passa da 200 a 100 euro dal canone che parte il 27/12. Il database cambia solo con la migrazione del sito, col suo «ok migrazioni».
 - **Via al sito:** parte la sessione che porta il listino nuovo sul sito MyCity, sul sito di SDG e nei flussi n8n, col brief `consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md`. Prima il giro di mappa, le scelte da confermare e il preventivo; niente codice prima.
 - **Colore:** rosso, perché tocca prezzi e soldi veri. Firmato da Nicola.
+
+## 2026-12-06 01:03 — Coda delle azioni: sette carte chiuse vanno in archivio (🟡, terza passata sul listino)
+- **Cosa:** la coda era a 202.095 caratteri, oltre i 200.000 che il controllo legge. Due prove sul repo vero erano rosse. Ho segnato sette carte già chiuse o superate, ognuna con la riga che dice perché, e la pulizia le ha spostate in `Archivio/AZIONI-archivio.md` col loro numero. La coda adesso è a 189.158 caratteri.
+- **Chiuse:** #232 (palestra firmata il 07/11 alle 00:55 e accesa), #213 (messaggio arrivato, #203 fatta), #212 (metodo unito, ondate snelle in uso).
+- **Superate:** #248 (passata all'onda 3), #243 (ripresa dalla #275), #242 (la seconda onda è finita), «Firma quanto promette ogni abbonamento ai social» (le fasce non si vendono più dal 05/12).
+- **Lasciate aperte:** #15, perché l'ordine minimo non è nel registro; «Manda a Ora del Gusto il preventivo di SDG», perché nessun'altra carta tiene l'obiettivo. La #327 non l'ho toccata. Nessun tetto cambiato.
+- **Colore:** giallo. Niente si cancella: le carte stanno nell'archivio, e si riportano in coda se Nicola le vuole ancora aperte.
