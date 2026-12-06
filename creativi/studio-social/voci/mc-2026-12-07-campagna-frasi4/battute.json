@@ -1,0 +1,211 @@
+{
+ "origine": "copione corto del 6/12/2026 (freno della durata: copione-frasi3 stimato 33,56 s). Le parole dette sono le stesse del copione della seconda riunione; tre frasi restano solo scritte: «Entrare è gratis.» sotto lo 0 €, «La tua vetrina resta accesa.» sulla vetrina accesa, «Ti rispondiamo noi.» sotto il cartello ENTRO. Voce Gemini (prove-voce/voce-gemini.mjs).",
+ "durata": 27.8,
+ "tolte": [
+  "Entrare è gratis.",
+  "La tua vetrina resta accesa.",
+  "Ti rispondiamo noi."
+ ],
+ "frasi_trovate": [
+  {
+   "testo": "Il sei gennaio... queste luci si spengono.",
+   "ini": 0.27,
+   "fine": 2.87
+  },
+  {
+   "testo": "Arriva il mese vuoto.",
+   "ini": 3.4,
+   "fine": 4.53
+  },
+  {
+   "testo": "Ma tu la serranda la alzi lo stesso!",
+   "ini": 5.09,
+   "fine": 7.68
+  },
+  {
+   "testo": "Con MyCity ti ordinano anche a negozio chiuso.",
+   "ini": 8.34,
+   "fine": 11.41
+  },
+  {
+   "testo": "Mandi le foto: la pagina la scriviamo noi.",
+   "ini": 11.99,
+   "fine": 14.37
+  },
+  {
+   "testo": "Le consegne le facciamo noi, in bici.",
+   "ini": 14.95,
+   "fine": 17.08
+  },
+  {
+   "testo": "Entrare è gratis.",
+   "ini": 17.71,
+   "fine": 18.87
+  },
+  {
+   "testo": "Se non vendi, non paghi.",
+   "ini": 19.31,
+   "fine": 20.55
+  },
+  {
+   "testo": "Se vendi su MyCity, il dieci per cento.",
+   "ini": 21.0,
+   "fine": 23.16
+  },
+  {
+   "testo": "Anche dei clienti di sempre.",
+   "ini": 23.72,
+   "fine": 25.21
+  },
+  {
+   "testo": "E restano tuoi: vedi chi ti compra.",
+   "ini": 25.85,
+   "fine": 28.33
+  },
+  {
+   "testo": "La tua vetrina resta accesa.",
+   "ini": 29.01,
+   "fine": 30.71
+  },
+  {
+   "testo": "Scrivici una parola sola: ENTRO.",
+   "ini": 31.36,
+   "fine": 33.55
+  },
+  {
+   "testo": "Ti rispondiamo noi.",
+   "ini": 34.38,
+   "fine": 35.65
+  }
+ ],
+ "battute": [
+  {
+   "testo": "Il sei gennaio... queste luci si spengono.",
+   "t": 0.27,
+   "fine": 2.87,
+   "punti": {
+    "queste": 1.295,
+    "si spengono": 2.015
+   }
+  },
+  {
+   "testo": "Arriva il mese vuoto.",
+   "t": 3.255,
+   "fine": 4.385
+  },
+  {
+   "testo": "Ma tu la serranda la alzi lo stesso!",
+   "t": 4.72,
+   "fine": 7.31,
+   "punti": {
+    "la alzi": 5.825
+   }
+  },
+  {
+   "testo": "Con MyCity ti ordinano anche a negozio chiuso.",
+   "t": 7.545,
+   "fine": 10.615,
+   "punti": {
+    "ti ordinano": 8.47,
+    "anche": 9.355
+   }
+  },
+  {
+   "testo": "Mandi le foto: la pagina la scriviamo noi.",
+   "t": 10.85,
+   "fine": 13.23
+  },
+  {
+   "testo": "Le consegne le facciamo noi, in bici.",
+   "t": 13.415,
+   "fine": 15.545
+  },
+  {
+   "testo": "Se non vendi, non paghi.",
+   "t": 15.83,
+   "fine": 17.07
+  },
+  {
+   "testo": "Se vendi su MyCity, il dieci per cento.",
+   "t": 17.355,
+   "fine": 19.515,
+   "punti": {
+    "il dieci": 18.485
+   }
+  },
+  {
+   "testo": "Anche dei clienti di sempre.",
+   "t": 19.65,
+   "fine": 21.14
+  },
+  {
+   "testo": "E restano tuoi: vedi chi ti compra.",
+   "t": 21.325,
+   "fine": 23.805,
+   "punti": {
+    "vedi chi": 22.58
+   }
+  },
+  {
+   "testo": "Scrivici una parola sola: ENTRO.",
+   "t": 24.79,
+   "fine": 26.98
+  }
+ ],
+ "prosodia": {
+  "presenza": {
+   "banda_hz": [
+    2000.0,
+    4000.0
+   ],
+   "rispetto_a_hz": [
+    70.0,
+    14000.0
+   ],
+   "soglia_db": -0.5,
+   "grezza_db": -18.03,
+   "rifinita_db": -16.85,
+   "delta_db": 1.17,
+   "verdetto": "verde",
+   "verdetto_banda": "verde",
+   "acuti": {
+    "banda_hz": [
+     4000.0,
+     10000.0
+    ],
+    "rispetto_a_hz": [
+     70.0,
+     14000.0
+    ],
+    "soglia_db": -1.0,
+    "grezza_db": -7.53,
+    "rifinita_db": -7.88,
+    "delta_db": -0.35,
+    "verdetto": "verde"
+   }
+  },
+  "velocita": {
+   "frasi_lunghe": 8,
+   "minimo_sillabe": 9,
+   "avviso": "solo misura: soglia da tarare sulle tre prove di voce",
+   "piu_lenta": {
+    "sillabe_al_secondo": 4.44,
+    "testo": "E restano tuoi: vedi chi ti compra."
+   },
+   "piu_veloce": {
+    "sillabe_al_secondo": 6.02,
+    "testo": "Se vendi su MyCity, il dieci per cento."
+   },
+   "rapporto": 1.356
+  },
+  "tono": {
+   "meta_s": 13.625,
+   "avviso": "solo misura: soglia da tarare sulle tre prove di voce",
+   "prima_hz": 181.8,
+   "seconda_hz": 202.5,
+   "calo_st": -1.87
+  },
+  "catena": "highpass=f=70,equalizer=f=210:t=q:w=0.9:g=1,equalizer=f=3000:t=q:w=1.2:g=2",
+  "stanza_db": -24
+ }
+}

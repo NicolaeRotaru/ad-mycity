@@ -75,3 +75,20 @@ cd /home/user/ad-mycity && node creativi/studio-social/controlla-reel.mjs conseg
 - Voci e musica: `apertura1` e le versioni in archivio restano com'erano.
 - Uscita di controlla-reel sul segnaposto: verde. 1080×1920, 25,3 s, prima inquadratura 1,1 s, mediana 1,5 s, -14 LUFS. Il primo giro era rosso (2,6 s): le due inquadrature iniziali erano la stessa clip senza taglio visibile; ora la seconda è ingrandita.
 - Foglio dei fotogrammi: `foglio-vero-segnaposto.png`.
+
+## Versione con le clip vere e la voce nuova (2026-12-06 21:08)
+
+**In parole semplici.** Il video realistico ha adesso il copione corto della seconda riunione e una voce nuova, quella di Gemini. Il file è `lancio-A-clip-vere-2.mp4` e dura 27,8 secondi. Prende il posto di `lancio-A-clip-vere.mp4`, la cui voce diceva «paghi il dieci per cento solo su quello che vendi con noi»: gli esperti l'avevano trovato il difetto più grave.
+
+**Cosa cambia per te.** Le scene vere sono le stesse del sesto montaggio. Cambiano le frasi e la voce: c'è il mese vuoto, ci sono le consegne in bici, il 10% vale «anche dei clienti di sempre» e si chiude con «una parola sola: ENTRO».
+
+**Cosa devi fare.** Guardarlo con l'audio acceso. Il via alla pubblicità resta tuo.
+
+**Cosa non ho verificato.** È una presa sola. Nessun umano l'ha ascoltata prima di Nicola, e il video non è stato guardato su un telefono. Il giudizio del giudice indipendente si aggiunge qui sotto appena arriva.
+
+### Dettagli tecnici
+- Voce: `voce-gemini.mjs`, voce Sulafat, stile `spot`, una presa, 1.522 token. La presa grezza è in `creativi/studio-social/voci/mc-2026-12-07-campagna-frasi4/presa-grezza.mp3`.
+- **Trappola trovata:** la voce ha letto ad alta voce anche le istruzioni dello stile, cioè i primi 17,4 secondi della presa grezza. Per questo la presa è stata tagliata da 17,45 s prima di `parlato.py`. Il programma della voce va corretto: oggi ogni presa paga e poi butta quella parte.
+- `parlato.py`: 11 frasi trovate, 27 s di voce. Avvisi: velocità 4,44-6,02 sillabe al secondo, tono della seconda metà, presenza +1,17 dB.
+- Montaggio: `node monta.mjs vero --parlato --clip clip-vere-2026-12-05 --voce-dir creativi/studio-social/voci/mc-2026-12-07-campagna-frasi4`, 15 inquadrature, 27,77 s. Il picco usciva a −0,9 dBTP: abbassato di 0,6 dB con ffmpeg, senza toccare il video.
+- `controlla-reel.mjs`: verde. Gancio 1,03 s, mediana 1,55 s, −14,8 LUFS. Un avviso: il finale non torna all'inizio (somiglianza 0,30).
