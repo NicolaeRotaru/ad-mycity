@@ -122,7 +122,7 @@ Fonte: file negozi.json (estratto in sola lettura). Venditori registrati: 4, di 
 
 - Al lancio i clienti pagano solo in contanti, alla consegna. Fonte: `pagamenti.al-lancio`.
 - Stripe non è collegato ai sensori dell'AD.
-- I servizi hanno due livelli: la versione gratis, con un limite al mese, e un abbonamento solo da 100 euro al mese, tutto illimitato, col primo mese gratis (listino del 05/12/2026, corretto a mano: la rigenerazione da qui avrebbe perso le tabelle di n8n e dei negozi). Valgono per tutte le attività locali che hanno bisogno di digitalizzarsi. Fonte: `pricing.abbonamento`, `sdg.abbonamenti`.
+- Tutti e due i livelli dei servizi hanno un limite al mese. La versione gratis non costa niente, l'abbonamento costa 100 euro al mese e vale 10 volte la versione gratis, col primo mese gratis. Riga corretta a mano il 2026-12-06 alle 23:31, coi limiti firmati alle 23:05: rigenerare la mappa avrebbe perso le tabelle di n8n e dei negozi. Valgono per tutte le attività locali che hanno bisogno di digitalizzarsi. Fonte: `pricing.abbonamento`, `sdg.abbonamenti`.
 - Sui prodotti venduti tramite MyCity resta il 10%, perché la consegna va pagata. Su quello che il negozio vende da solo, niente (corretto a mano il 06/12/2026, come la riga di SDG qui sopra). Fonte: `pricing.commissione`.
 - Per l'IA non si paga nessuna API: quel lavoro lo fa l'AD col piano Max. Fonte: `ad.uso-e-crediti`.
 

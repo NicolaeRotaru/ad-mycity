@@ -1,7 +1,7 @@
 {
   "titolo": "Analisi del business di SDG Agenzia",
   "aggiornata_il": "2026-12-02T00:50:00+01:00",
-  "sintesi": "SDG è un'agenzia di Piacenza che gestisce tutta la presenza online delle attività locali: negozi, bar e ristoranti, artigiani, estetiste e parrucchieri, palestre, studi professionali, B&B e strutture. Fa sito, social, scheda Google, foto e video, analisi e vetrina MyCity, a due livelli: gratis per sempre con un limite al mese, oppure un abbonamento unico da 100 € al mese, tutto illimitato, primo mese gratis, senza vincolo. Il punto forte è il prezzo chiaro e il fatto di fare tutto insieme, con una tecnologia che prepara i contenuti e li fa approvare al titolare su Telegram o WhatsApp. Il punto debole è che oggi SDG non si trova sul web aperto: non abbiamo trovato né un sito né profili social intestati a SDG. Le agenzie locali trovate non pubblicano prezzi: SDG con prezzi in chiaro si distingue. Il bacino sono tutte le attività della provincia (25.649 imprese attive). La mossa numero uno è portare in 2-4 settimane i primi clienti paganti con la diagnosi gratuita, partendo da attività che SDG già conosce, e rendere SDG visibile online.",
+  "sintesi": "SDG è un'agenzia di Piacenza che gestisce tutta la presenza online delle attività locali: negozi, bar e ristoranti, artigiani, estetiste e parrucchieri, palestre, studi professionali, B&B e strutture. Fa sito, social, scheda Google, foto e video, analisi e vetrina MyCity, a due livelli: gratis per sempre con un limite al mese, oppure un abbonamento unico da 100 € al mese, che vale 10 volte la versione gratis, primo mese gratis, senza vincolo. Il punto forte è il prezzo chiaro e il fatto di fare tutto insieme, con una tecnologia che prepara i contenuti e li fa approvare al titolare su Telegram o WhatsApp. Il punto debole è che oggi SDG non si trova sul web aperto: non abbiamo trovato né un sito né profili social intestati a SDG. Le agenzie locali trovate non pubblicano prezzi: SDG con prezzi in chiaro si distingue. Il bacino sono tutte le attività della provincia (25.649 imprese attive). La mossa numero uno è portare in 2-4 settimane i primi clienti paganti con la diagnosi gratuita, partendo da attività che SDG già conosce, e rendere SDG visibile online.",
   "numeri_chiave": [
     {
       "voce": "Imprese attive in provincia di Piacenza (al 30/09/2025): il bacino di SDG, che serve tutte le attività locali",
@@ -68,7 +68,7 @@
     },
     {
       "titolo": "Quanto costa oggi in Italia farsi gestire i social e il sito",
-      "testo": "Un social media manager freelance costa in Italia indicativamente 300-1.500 € al mese; un'agenzia può superare i 2.000 € al mese (Cronoshare, cifre indicative). Una guida per piccole imprese indica pacchetti base da 300 a 700 € al mese. Un sito web costa da 500 a 10.000 € una tantum, secondo una stima di un fornitore di siti (Shopify). La pubblicità a pagamento è un costo a parte: per le piccole attività locali si indicano in media 150-300 € al mese (PMI.it, dicembre 2025). Il prezzo di SDG sta sotto tutto il mercato: il livello gratis non costa nulla (con un limite al mese) e l'abbonamento a 100 € al mese, tutto illimitato, costa un terzo del pacchetto d'agenzia più economico indicato dalla guida per piccole imprese (300 €) ed è circa un ventesimo delle agenzie complete oltre 2.000 €, con molto di più dei soli post.",
+      "testo": "Un social media manager freelance costa in Italia indicativamente 300-1.500 € al mese; un'agenzia può superare i 2.000 € al mese (Cronoshare, cifre indicative). Una guida per piccole imprese indica pacchetti base da 300 a 700 € al mese. Un sito web costa da 500 a 10.000 € una tantum, secondo una stima di un fornitore di siti (Shopify). La pubblicità a pagamento è un costo a parte: per le piccole attività locali si indicano in media 150-300 € al mese (PMI.it, dicembre 2025). Il prezzo di SDG sta sotto tutto il mercato: il livello gratis non costa nulla (con un limite al mese) e l'abbonamento a 100 € al mese, che vale 10 volte la versione gratis, costa un terzo del pacchetto d'agenzia più economico indicato dalla guida per piccole imprese (300 €) ed è circa un ventesimo delle agenzie complete oltre 2.000 €, con molto di più dei soli post.",
       "fonti": [
         "https://www.cronoshare.it/quanto-costa/social-media-manager",
         "https://www.kontentino.com/it/blog/pacchetti-social-media-piccole-imprese-prezzi/",
@@ -201,7 +201,7 @@
     "forze": [
       "Prezzi chiari e pubblici, con un livello gratis per sempre, l'abbonamento a 100 € al mese col primo mese gratis e disdetta a 30 giorni: nessuna agenzia locale trovata pubblica i prezzi.",
       "Gestisce tutta l'infrastruttura online in un solo posto: sito, social, scheda Google, foto, video, analisi e vetrina MyCity, per qualsiasi attività locale.",
-      "L'abbonamento a 100 € al mese è circa un ventesimo di un'agenzia completa (oltre 2.000 € secondo Cronoshare) e include foto e video senza limiti.",
+      "L'abbonamento a 100 € al mese è circa un ventesimo di un'agenzia completa (oltre 2.000 € secondo Cronoshare) e include fino a 300 foto e 100 video al mese.",
       "Tecnologia che riduce i tempi: i flussi n8n preparano e pubblicano i contenuti, il titolare approva l'anteprima su Telegram o WhatsApp senza imparare un'app nuova.",
       "Un solo referente, un solo fornitore e il legame con il marketplace MyCity: la vetrina con ordini e consegna è parte dell'abbonamento.",
       "Prove reali già in corso: Tropico Latino (4 pagine social gestite, con il servizio completo di prova) e Ora del Gusto (primo cliente pagante in corso)."
@@ -238,13 +238,13 @@
       "nome": "Bar e pasticcerie del centro",
       "bisogno": "Foto che fanno venire fame, post regolari, essere trovati su Google la mattina.",
       "abbonamento_adatto": "gratis, poi abbonamento",
-      "perche": "Foto, post e scheda Google bastano per partire con il livello gratis; l'abbonamento a 100 € al mese quando vogliono più contenuti senza limite."
+      "perche": "Foto, post e scheda Google bastano per partire con il livello gratis; l'abbonamento a 100 € al mese quando vogliono più contenuti, fino a 150 al mese."
     },
     {
       "nome": "Ristoranti e locali con serate o eventi",
       "bisogno": "Riempire i tavoli nei giorni deboli, video del locale, recensioni gestite.",
       "abbonamento_adatto": "abbonamento",
-      "perche": "Foto e video senza limite fanno la differenza; il rapporto sui concorrenti aiuta a scegliere le serate."
+      "perche": "Tante foto e tanti video fanno la differenza: con l'abbonamento fino a 300 foto e 100 video al mese; il rapporto sui concorrenti aiuta a scegliere le serate."
     },
     {
       "nome": "Piccoli negozi di quartiere (alimentari, regali, abbigliamento)",
@@ -262,7 +262,7 @@
       "nome": "Palestre e studi di danza o sport",
       "bisogno": "Nuovi iscritti a settembre e gennaio, video delle lezioni, orari sempre giusti su Google.",
       "abbonamento_adatto": "abbonamento",
-      "perche": "Video senza limite e scheda Google curata servono nei periodi di iscrizione; il livello gratis basta fuori stagione."
+      "perche": "Tanti video, fino a 100 al mese con l'abbonamento, e la scheda Google curata servono nei periodi di iscrizione; il livello gratis basta fuori stagione."
     },
     {
       "nome": "Artigiani e imprese di servizi (idraulici, elettricisti, officine)",
@@ -274,13 +274,13 @@
       "nome": "Studi professionali (commercialisti, avvocati, dentisti, fisioterapisti)",
       "bisogno": "Sito serio, scheda Google con recensioni, qualche contenuto che spiega il mestiere.",
       "abbonamento_adatto": "abbonamento",
-      "perche": "Sito completo e risposte alle recensioni; Contenuti senza limite con testi prudenti (sanità e legale hanno regole sulla pubblicità: da far rivedere)."
+      "perche": "Sito completo e risposte alle recensioni; con l'abbonamento fino a 150 contenuti al mese, con testi prudenti (sanità e legale hanno regole sulla pubblicità: da far rivedere)."
     },
     {
       "nome": "B&B, affittacamere e strutture ricettive",
       "bisogno": "Foto belle, prenotazioni dirette, recensioni, scheda Google e sito.",
       "abbonamento_adatto": "abbonamento",
-      "perche": "Foto e video senza limite e un sito aggiornato portano prenotazioni dirette; il rapporto sui concorrenti mostra i prezzi della zona."
+      "perche": "Fino a 300 foto e 100 video al mese con l'abbonamento, e un sito aggiornato, portano prenotazioni dirette; il rapporto sui concorrenti mostra i prezzi della zona."
     },
     {
       "nome": "Attività nuove o con più sedi",
@@ -291,7 +291,7 @@
   ],
   "prezzi": [
     {
-      "voce": "Gratis per sempre, con un limite al mese · Abbonamento unico 100 € al mese, tutto illimitato, primo mese gratis. Nessun vincolo, disdetta con 30 giorni.",
+      "voce": "Gratis per sempre, con un limite al mese · Abbonamento unico 100 € al mese, 10 volte la versione gratis, primo mese gratis. Nessun vincolo, disdetta con 30 giorni.",
       "confronto": "Un freelance costa 300-1.500 € al mese solo per i post (Cronoshare); le agenzie oltre 2.000 €. Il livello gratis (una storia al giorno, 15 contenuti, 30 foto e 10 video al mese, sito, analisi) costa zero; l'abbonamento a 100 € costa meno della cifra più bassa indicata per un freelance (300 €) e dei pacchetti base da 300-700 € e non ha limiti. Il rischio non è più il prezzo per il cliente: è il margine di SDG, perché foto, video e visite costano ore di lavoro."
     },
     {
@@ -350,7 +350,7 @@
   "raccomandazioni": [
     {
       "priorita": 1,
-      "cosa": "Fare la diagnosi gratuita a mano e di persona a 20 attività che SDG già conosce, di settori diversi (bar, ristoranti, estetiste, palestre, B&B, artigiani, studi), con la pagina online appena pronta. Chi risponde riceve una pagina con 3 cose che gli mancano online e l'offerta: gratis per sempre, oppure tutto illimitato a 100 € al mese con il primo mese gratis. Obiettivo: 3 clienti paganti entro 4 settimane.",
+      "cosa": "Fare la diagnosi gratuita a mano e di persona a 20 attività che SDG già conosce, di settori diversi (bar, ristoranti, estetiste, palestre, B&B, artigiani, studi), con la pagina online appena pronta. Chi risponde riceve una pagina con 3 cose che gli mancano online e l'offerta: gratis per sempre, oppure l'abbonamento a 100 € al mese, che vale 10 volte la versione gratis, con il primo mese gratis. Obiettivo: 3 clienti paganti entro 4 settimane.",
       "perche": "È la via più corta ai pagamenti: si parte da persone che conosciamo, non da annunci freddi. La diagnosi fa vedere il problema e il prezzo insieme. Contattare persone reali è una decisione da firmare (rosso).",
       "quando": "dal 01/12 al 28/12/2026; la pagina online entro il 15/12",
       "costo": "0 € in cassa; circa 8 ore di Nicola alla settimana"

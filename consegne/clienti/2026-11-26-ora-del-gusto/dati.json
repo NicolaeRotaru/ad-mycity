@@ -15,8 +15,8 @@
     "È già su MyCity dal 24/11, nascosta: ha la sua demo e il suo preventivo col link, che però ha il listino di prima. Quel link non va mandato: dal 05/12 il preventivo dei servizi è fermo finché il sito non ha il listino nuovo."
   ],
   "gancio": "Avete circa 3.500 persone su Facebook e voti sopra il 4: un pubblico che pochi bar hanno. Però chi vi cerca su Google trova tre siti diversi, con orari diversi, e il principale ci mette 11 secondi ad aprirsi. Lo sistemiamo noi, e vi portiamo quel pubblico al banco.",
-  "perche_consigliato": "Consiglio di partire dalla versione gratis (listino del 05/12/2026). Comprende il sito web fatto bene, al posto dei tre siti di oggi, 15 contenuti al mese con una storia al giorno, e le risposte alle recensioni sul servizio (proposta dell'AD nel registro, agenzia.sito-solo-dove-vale-di-piu: la versione gratis fa quello che prima faceva la fascia di mezzo; da confermare con Nicola). SDG viene a fare 30 foto e 10 video al mese, e il banco della colazione è la cosa più bella che hanno. L'abbonamento, 100 euro al mese col primo mese gratis, ha senso se vogliono tutto illimitato, per esempio le storie di ogni serata dell'aperitivo.",
-  "perche_consigliato_cliente": "Per voi consigliamo di partire dalla versione gratis: rimette in ordine sito e scheda Google, dà un ritmo di circa 4 contenuti a settimana e una storia al giorno, e risponde alle recensioni. Se un giorno volete tutto senza limiti, c'è l'abbonamento, col primo mese gratis.",
+  "perche_consigliato": "Consiglio di partire dalla versione gratis (listino del 05/12/2026). Comprende il sito web fatto bene, al posto dei tre siti di oggi, 15 contenuti al mese con una storia al giorno, e le risposte alle recensioni sul servizio (proposta dell'AD nel registro, agenzia.sito-solo-dove-vale-di-piu: la versione gratis fa quello che prima faceva la fascia di mezzo; da confermare con Nicola). SDG viene a fare 30 foto e 10 video al mese, e il banco della colazione è la cosa più bella che hanno. L'abbonamento, 100 euro al mese col primo mese gratis, vale 10 volte la versione gratis (tabella del 06/12/2026): ha senso se vogliono di più, per esempio le storie di ogni serata dell'aperitivo, fino a 10 al giorno.",
+  "perche_consigliato_cliente": "Per voi consigliamo di partire dalla versione gratis: rimette in ordine sito e scheda Google, dà un ritmo di circa 4 contenuti a settimana e una storia al giorno, e risponde alle recensioni. Se un giorno vi serve di più, c'è l'abbonamento: vale 10 volte la versione gratis, col primo mese gratis.",
   "campi": [
     {
       "voce": "Nome",
@@ -269,7 +269,7 @@
     },
     {
       "obiezione": "Non voglio spendere soldi per i social.",
-      "risposta": "Si parte gratis, per sempre: il sito, la scheda Google, 15 contenuti al mese e una storia al giorno. L'abbonamento da 100 euro al mese è solo per chi vuole tutto illimitato, e il primo mese è gratis. Nessun vincolo: si disdice con 30 giorni di preavviso."
+      "risposta": "Si parte gratis, per sempre: il sito, la scheda Google, 15 contenuti al mese e una storia al giorno. L'abbonamento da 100 euro al mese serve a chi vuole di più: vale 10 volte la versione gratis, e il primo mese è gratis. Nessun vincolo: si disdice con 30 giorni di preavviso."
     },
     {
       "obiezione": "Poi mi prendete una percentuale.",
@@ -501,7 +501,7 @@
     ],
     "su_misura": {
       "gratis": "Un sito unico fatto bene al posto dei tre di oggi, con la colazione, gli orari giusti e come arrivare; 4 contenuti a settimana su Facebook e Instagram e una storia al giorno; 30 foto e 10 video al mese del banco della colazione, fatti da SDG.",
-      "abbonamento": "Tutto illimitato: le storie di ogni serata dell’aperitivo e i video del banco tutte le volte che servono, senza il limite al mese."
+      "abbonamento": "Le storie di ogni serata dell’aperitivo, fino a 10 al giorno, e i video del banco, fino a 100 video al mese."
     }
   },
   "sito_bozza": {

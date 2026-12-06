@@ -54,8 +54,8 @@ Gli altri numeri NON si inventano.
 
 **SDG Agenzia**: il sito non è ancora online, quindi l'invito finale è un messaggio in DM, non un link.
 - Si occupa di tutto l'online delle attività locali di Piacenza: foto e video, sito, social, scheda Google, analisi.
-- Due livelli (dal 5/12/2026, fatti `pricing.abbonamento` e `sdg.abbonamenti`). Il livello gratis vale **per sempre, con un limite al mese**. Comprende una storia al giorno, 15 contenuti al mese e 30 foto e 10 video al mese che SDG viene a fare sul posto. Comprende anche il sito web fatto bene, l'analisi di mercato e di business e tutti gli altri servizi.
-  **Abbonamento unico: 100 € al mese, tutto illimitato e sempre a disposizione. Il primo mese è gratis.** Le vecchie tre fasce coi loro prezzi e lo sconto del primo mese non esistono più: non si citano mai.
+- Due livelli (dal 5/12/2026, fatti `pricing.abbonamento` e `sdg.abbonamenti`). Il livello gratis vale **per sempre, con un limite al mese**. Comprende una storia al giorno e 15 contenuti al mese su Instagram e Facebook. SDG viene sul posto 1 volta al mese e fa 30 foto e 10 video. C'è anche il sito web, fino a 5 pagine con 2 modifiche al mese. Su Google rispondiamo a 10 recensioni. L'analisi di mercato e di business è 1 rapporto al mese.
+  **Abbonamento unico: 100 € al mese, che vale 10 volte la versione gratis. Il primo mese è gratis.** Anche l'abbonamento ha un limite al mese (tabella firmata da Nicola il 06/12/2026 alle 23:05): SDG passa 2 volte e fa 300 foto e 100 video, 300 storie (fino a 10 al giorno), 150 contenuti su Instagram, Facebook, TikTok e Google. Non si scrive mai «illimitato» né «senza limiti» per nessuno dei due livelli. Le vecchie tre fasce coi loro prezzi e lo sconto del primo mese non esistono più: non si citano mai.
   Nessun vincolo, disdetta con 30 giorni. Per ora si paga in contanti, di persona.
 - La porta d'ingresso è la **diagnosi gratuita**: mostra a un titolare cosa gli manca online.
 - Al titolare si dice «**la tua attività**», mai «il tuo negozio». Non si parla di tecnologia né di «AI»: si parla di clienti, incassi e tempo.

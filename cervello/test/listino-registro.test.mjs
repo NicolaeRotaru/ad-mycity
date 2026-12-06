@@ -19,7 +19,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { importiFuoriListino, percentualiFuoriListino, fasciaVecchiaNominata, listinoDalRegistro, listinoInParole } from '../listino-registro.mjs';
+import { importiFuoriListino, percentualiFuoriListino, fasciaVecchiaNominata, listinoDalRegistro, listinoInParole, senzaLimiteNelListino, senzaLimiteIn } from '../listino-registro.mjs';
 import { controlla, canoniDalRegistro, pagamentoDalRegistro } from '../scheda-cliente.mjs';
 import { difettiKitVisita, fattiDalRegistro } from '../kit-visita-check.mjs';
 
@@ -318,15 +318,101 @@ test('le tre fasce si riconoscono anche senza articolo, con la parola che le ann
 // programma e «il 10% sugli ordini che porta lui». Adesso le sue righe sui prezzi nascono da `listinoInParole`, che
 // legge il registro: con un canone diverso nel registro, la mappa dice il canone nuovo.
 test('il listino detto in parole (la mappa dell’azienda) segue il registro, e dice il 10% sui prodotti venduti tramite MyCity', () => {
-  const oggi = listinoInParole(listinoDalRegistro(REGISTRO));
-  assert.match(oggi.servizi, new RegExp(`abbonamento solo da ${CANONE} euro al mese, tutto illimitato, col primo mese gratis\\.`));
+  const listino = listinoDalRegistro(REGISTRO);
+  const oggi = listinoInParole(listino);
+  // Dal 06/12/2026 alle 23:05 (tabella dei limiti firmata da Nicola) l'abbonamento non è più «tutto illimitato»:
+  // vale N volte la versione gratis, e N si legge dal registro.
+  assert.equal(typeof listino.fattore, 'number', 'il registro vero dice «N volte la versione gratis»');
+  assert.match(oggi.servizi, new RegExp(`l'abbonamento costa ${CANONE} euro al mese e vale ${listino.fattore} volte la versione gratis, col primo mese gratis\\.`));
+  assert.match(oggi.servizi, /Tutti e due i livelli dei servizi hanno un limite al mese/);
   assert.match(oggi.sdg, new RegExp(`l'abbonamento da ${CANONE} euro al mese$`));
   assert.match(oggi.commissione, new RegExp(`Sui prodotti venduti tramite MyCity resta il ${FATTI.commissione}%`));
-  const altro = listinoInParole({ canone: 120, commissione: 12, primoMeseGratis: false });
-  assert.match(altro.servizi, /da 120 euro al mese, tutto illimitato\.$/, 'senza il primo mese gratis nel registro, la pagina non lo promette');
+  const altro = listinoInParole({ canone: 120, commissione: 12, primoMeseGratis: false, fattore: 7 });
+  assert.match(altro.servizi, /costa 120 euro al mese e vale 7 volte la versione gratis\.$/, 'senza il primo mese gratis nel registro, la pagina non lo promette');
+  for (const x of [oggi, altro, listinoInParole({ canone: 120, commissione: 12, primoMeseGratis: true, fattore: null })]) {
+    assert.equal(senzaLimiteIn(`${x.servizi} ${x.sdg} ${x.commissione}`), null, `nessuna parola «senza limite» nel listino detto in parole: «${x.servizi}»`);
+  }
+  assert.match(listinoInParole({ canone: 120, commissione: 12, primoMeseGratis: true, fattore: null }).servizi, /limiti più alti che il registro oggi non dice/, 'un fattore che il registro non dice non si inventa');
   assert.doesNotMatch(`${altro.servizi} ${altro.sdg}`, /\b100\b/);
   assert.match(altro.commissione, /il 12%/);
   const muto = listinoInParole({ canone: null, commissione: null });
   assert.doesNotMatch(`${muto.servizi} ${muto.sdg} ${muto.commissione}`, /\d+\s*(?:euro|%)/, 'un prezzo che il registro non dice non si inventa');
   assert.match(muto.servizi, /non dice/);
+});
+
+// ——— La tabella dei limiti (Nicola, 06/12/2026 alle 23:05). Fino a quel giorno l'abbonamento era «tutto
+// illimitato» e la regola guardava solo la versione gratis: «Gratis per sempre, o tutto illimitato a 100 € al
+// mese» passava in tutti e tre i controlli. Adesso è rossa per tutti e due i livelli. Le frasi che dicono «senza
+// limiti» di altro (la vetrina, gli orari, Glovo Prime, la manleva) o che lo negano restano verdi: un freno che
+// suona sulla verità si impara a zittire.
+const ROSSE_ILLIMITATO = [
+  'Gratis per sempre, o tutto illimitato a 100 € al mese.',
+  'Tutto illimitato, con l’abbonamento.',
+  'L’abbonamento costa 100 € al mese, tutto illimitato.',
+  'Non pagate niente e avete tutto illimitato con l’abbonamento.',
+  'Video illimitati a 100 € al mese.',
+  'Non c’è nessun limite con l’abbonamento.',
+  'Con l’abbonamento storie senza limiti e contenuti sempre a disposizione.',
+  'La versione gratis: foto e video illimitati, per sempre.',
+];
+const VERDI_ILLIMITATO = [
+  'L’abbonamento non è illimitato: vale 10 volte la versione gratis.',
+  'L’abbonamento non è più senza limiti: ha un limite al mese anche lui.',
+  'Su MyCity vendi senza limiti di prodotti; l’abbonamento costa 100 € al mese.',
+  'Con Glovo Prime le consegne sono illimitate, con l’abbonamento hai 150 contenuti.',
+  'Ritiro in negozio gratis, senza limiti di orario.',
+  'Stare su MyCity è gratis: carica prodotti senza limiti.',
+  'Manleva senza limite, solo per il servizio MyCity.',
+];
+
+test('«illimitato» è rosso per tutti e due i livelli, nella regola comune, nella proposta e nel foglio della visita (tabella del 06/12/2026)', () => {
+  for (const f of ROSSE_ILLIMITATO) {
+    assert.ok(senzaLimiteNelListino(f).length > 0, `regola comune: «${f}» deve essere rossa`);
+    assert.ok(difettiKitVisita(f, FATTI).some((d) => d.regola === 'limite'), `foglio della visita: «${f}» deve essere rossa`);
+    const d = JSON.parse(JSON.stringify(DATI));
+    d.perche_consigliato = f;
+    assert.ok(controlla(d, CANONI, PAGAMENTO).some((e) => /illimitat/.test(e)), `proposta (testo per il venditore): «${f}» deve essere rossa`);
+  }
+});
+
+test('«senza limiti» negato, o detto di altro che non sia il listino, resta verde (tabella del 06/12/2026)', () => {
+  for (const f of VERDI_ILLIMITATO) {
+    assert.deepEqual(senzaLimiteNelListino(f), [], `regola comune: «${f}» deve restare verde`);
+    assert.deepEqual(difettiKitVisita(f, FATTI).filter((d) => d.regola === 'limite'), [], `foglio della visita: «${f}» deve restare verde`);
+  }
+});
+
+// Il registro è l'unica casa dei numeri: se Nicola cambia un limite, chi legge vede il numero nuovo, e se un numero
+// sparisce o i due fatti si contraddicono, chi legge si ferma invece di stamparne uno a memoria.
+const conValore = (id, cambia) => ({
+  ...REGISTRO,
+  fatti: REGISTRO.fatti.map((f) => (f.id === id ? { ...f, valore: cambia(f.valore) } : f)),
+});
+
+test('i limiti dei due livelli si leggono dal registro, numero per numero, e un numero cambiato arriva a chi legge', () => {
+  const l = listinoDalRegistro(REGISTRO);
+  assert.deepEqual(l.problemi, [], 'il registro vero si legge senza problemi');
+  for (const livello of ['gratis', 'abbonamento']) {
+    for (const [campo, v] of Object.entries(l.limiti[livello])) assert.notEqual(v, null, `limiti.${livello}.${campo} letto dal registro`);
+  }
+  assert.ok(l.limiti.abbonamento.foto > l.limiti.gratis.foto && l.limiti.abbonamento.contenuti > l.limiti.gratis.contenuti, 'l’abbonamento vale di più');
+  const pa = REGISTRO.fatti.find((f) => f.id === 'pricing.abbonamento').valore;
+  const foto = l.limiti.abbonamento.foto;
+  assert.ok(pa.includes(`${foto} foto`), 'il numero delle foto dell’abbonamento sta scritto nel fatto');
+  // Nicola alza le foto dell'abbonamento: il numero nuovo arriva, senza toccare il codice.
+  const piu = listinoDalRegistro(conValore('pricing.abbonamento', (v) => v.replace(/(②[\s\S]*?)\b300 foto\b/, '$1250 foto')));
+  assert.equal(piu.limiti.abbonamento.foto, 250);
+  assert.equal(piu.limiti.gratis.foto, l.limiti.gratis.foto, 'la versione gratis non cambia');
+  // Il fattore sparisce: il problema esce, il numero no.
+  const senzaFattore = listinoDalRegistro(conValore('pricing.abbonamento', (v) => v.replace(/\b\d+ volte la versione gratis\b/g, 'molto di più')));
+  assert.equal(senzaFattore.fattore, null);
+  assert.ok(senzaFattore.problemi.some((p) => p.campo === 'fattore'));
+  // Sparisce la sezione dell'abbonamento: tutti i suoi limiti escono null, e chi legge si ferma.
+  const senzaSezione = listinoDalRegistro(conValore('pricing.abbonamento', (v) => v.replace(/②\s*L'ABBONAMENTO/, 'L’ALTRO LIVELLO')));
+  assert.equal(senzaSezione.limiti.abbonamento, null);
+  assert.ok(senzaSezione.problemi.some((p) => p.campo === 'limiti.abbonamento'));
+  // Le foto della versione gratis cambiano in un fatto e non nell'altro: non coincidono, il numero esce null.
+  const storti = listinoDalRegistro(conValore('pricing.abbonamento', (v) => v.replace(/(①[\s\S]*?)\b30 foto\b/, '$160 foto')));
+  assert.equal(storti.limiti.gratis.foto, null);
+  assert.ok(storti.problemi.some((p) => p.campo === 'foto' && /non coincidono/.test(p.messaggio)));
 });

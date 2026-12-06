@@ -544,12 +544,12 @@
   ],
   "pilastro": "Abbonamenti e auguri",
   "obiettivo": "salvataggi",
-  "titolo": "Gratis per sempre, o tutto illimitato a 100 € al mese",
+  "titolo": "Gratis per sempre, o 10 volte tanto a 100 € al mese",
   "gancio": "Quanto costa far curare a noi il tuo online?",
   "slide": [
    {
     "titolo": "Quanto costa far curare a noi il tuo online?",
-    "testo": "Gratis, per sempre. O tutto illimitato a 100 € al mese.",
+    "testo": "Gratis, per sempre. O 10 volte tanto a 100 € al mese.",
     "foto": null
    },
    {
@@ -564,7 +564,7 @@
    },
    {
     "titolo": "Abbonamento · 100 € al mese",
-    "testo": "Tutto illimitato e sempre a disposizione. Nessun limite al mese.",
+    "testo": "10 volte la versione gratis: per esempio 300 foto e 100 video al mese.",
     "foto": null
    },
    {
@@ -590,8 +590,8 @@
     "prompt": "hands holding a phone over a counter in a cosy shop, soft light, shallow depth of field, 4:5 vertical composition, photorealistic editorial photograph, soft neon light, shallow depth of field, no faces of identifiable people, no text, no logos, no readable signs, no recognizable real place"
    }
   ],
-  "didascalia": "Quanto costa far curare a noi il tuo online? Gratis, per sempre, con un limite al mese: una storia al giorno, 15 contenuti, 30 foto e 10 video che veniamo a fare da te. Oppure l'abbonamento: 100 € al mese, tutto illimitato. Il primo mese è gratis. Nessun vincolo: disdici con 30 giorni di preavviso.\n\nNon sai da dove partire? Guardiamo insieme la tua attività: scrivici DIAGNOSI in DM, è gratis.",
-  "testo_tiktok": "Gratis per sempre, o tutto illimitato a 100 € al mese. Primo mese gratis, nessun vincolo. Scrivi DIAGNOSI in DM.",
+  "didascalia": "Quanto costa far curare a noi il tuo online? Gratis, per sempre, con un limite al mese: una storia al giorno, 15 contenuti, 30 foto e 10 video che veniamo a fare da te. Oppure l'abbonamento: 100 € al mese, 10 volte la versione gratis, per esempio 300 foto e 100 video al mese. Il primo mese è gratis. Nessun vincolo: disdici con 30 giorni di preavviso.\n\nNon sai da dove partire? Guardiamo insieme la tua attività: scrivici DIAGNOSI in DM, è gratis.",
+  "testo_tiktok": "Gratis per sempre, o 10 volte tanto a 100 € al mese. Primo mese gratis, nessun vincolo. Scrivi DIAGNOSI in DM.",
   "hashtag": [
    "#piacenza",
    "#attivitalocali",
@@ -657,9 +657,9 @@
   "pilastro": "Abbonamenti e auguri",
   "obiettivo": "messaggi",
   "titolo": "Gratis per sempre",
-  "gancio": "Gratis per sempre, o tutto illimitato a 100 €",
+  "gancio": "Gratis per sempre, o 10 volte tanto a 100 €",
   "storia": {
-   "testo": "Gratis per sempre, o tutto illimitato a 100 € al mese. Il primo mese è gratis. Nessun vincolo. Scrivici DIAGNOSI in DM.",
+   "testo": "Gratis per sempre, o 10 volte tanto a 100 € al mese. Il primo mese è gratis. Nessun vincolo. Scrivici DIAGNOSI in DM.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -2777,7 +2777,7 @@
   ],
   "pilastro": "Abbonamenti e auguri",
   "obiettivo": "messaggi",
-  "titolo": "Gratis per sempre, o tutto illimitato",
+  "titolo": "Gratis per sempre, o 10 volte tanto",
   "gancio": "Gratis per sempre",
   "scene": [
    {
@@ -2810,7 +2810,7 @@
    },
    {
     "durata": 3,
-    "testo": "Oppure tutto illimitato: 100 € al mese",
+    "testo": "Oppure 10 volte tanto: 100 € al mese",
     "sotto": null,
     "foto": "sdg-2026-12-15-f3",
     "stile": "frase"
@@ -2856,8 +2856,8 @@
    "umore": "energico",
    "bpm": 112
   },
-  "didascalia": "Gratis per sempre. E se vuoi tutto, illimitato: 100 € al mese.\n\nIl gratis ha un limite al mese: una storia al giorno, 15 contenuti, 30 foto e 10 video fatti da noi da te. L'abbonamento no: tutto illimitato, e il primo mese è gratis. Disdici con 30 giorni di preavviso, nessun vincolo. Per ora si paga di persona.\n\nNon sai da dove partire? Scrivici DIAGNOSI in DM e te lo diciamo dopo aver guardato la tua attività.",
-  "testo_tiktok": "Gratis per sempre, o tutto illimitato a 100 € al mese. Primo mese gratis. Scrivi DIAGNOSI in DM.",
+  "didascalia": "Gratis per sempre. E se vuoi di più, 10 volte tanto: 100 € al mese.\n\nIl gratis ha un limite al mese: una storia al giorno, 15 contenuti, 30 foto e 10 video fatti da noi da te. L'abbonamento vale 10 volte tanto: per esempio 300 foto e 100 video al mese, e il primo mese è gratis. Disdici con 30 giorni di preavviso, nessun vincolo. Per ora si paga di persona.\n\nNon sai da dove partire? Scrivici DIAGNOSI in DM e te lo diciamo dopo aver guardato la tua attività.",
+  "testo_tiktok": "Gratis per sempre, o 10 volte tanto a 100 € al mese. Primo mese gratis. Scrivi DIAGNOSI in DM.",
   "hashtag": [
    "#piacenza",
    "#attivitalocali",
@@ -2887,7 +2887,7 @@
   "titolo": "Primo mese gratis",
   "gancio": "Primo mese gratis, poi 100 € al mese,",
   "storia": {
-   "testo": "Primo mese gratis, poi 100 € al mese, tutto illimitato, nessun vincolo. Scrivici DIAGNOSI in DM e partiamo dal gratis.",
+   "testo": "Primo mese gratis, poi 100 € al mese, 10 volte la versione gratis, nessun vincolo. Scrivici DIAGNOSI in DM e partiamo dal gratis.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,

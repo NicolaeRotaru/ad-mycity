@@ -37,7 +37,15 @@
 //     lo dice: chi si iscrive da lì finisce sulla pagina dell'abbonamento del sito, che il 05/12/2026 mostra ancora le
 //     tre fasce di prima. Per i servizi il titolare dice sì a chi gli porta la proposta (`sdg.abbonamenti`). Nato
 //     nella terza passata sul listino (06/12/2026): la scheda della visita chiudeva ancora con «Iscrizione insieme…
-//     mycity-marketplace.com/sell» anche per chi voleva i servizi.
+//     mycity-marketplace.com/sell» anche per chi voleva i servizi;
+//   ⑨ nessuno dei due livelli è «illimitato»: dal 06/12/2026 alle 23:05 (tabella dei limiti firmata da Nicola,
+//     `pricing.abbonamento`) anche l'abbonamento ha un limite al mese, 10 volte la versione gratis. La scheda della
+//     visita del 26/11 diceva «Se vuole tutto senza limiti, l'abbonamento costa 100 € al mese»: questo controllo non
+//     lo guardava, e il guardiano dei fatti lo trovava solo nelle due frasi esatte. La regola sta in
+//     cervello/listino-registro.mjs (senzaLimiteNelListino), la stessa della proposta e del calendario social: guarda
+//     solo le frasi che parlano del listino, quindi «la consegna è senza limiti di orario» resta giusta. Nelle
+//     tabelle del listino la colonna dice il livello (senzaLimiteNelleTabelle): «| Storie | Una al giorno | Senza
+//     limite |» sotto «| Listino | Versione gratis | Abbonamento |» è rossa, com'era la tabella della scheda.
 // Una frase che lo nega è giusta: «nessun bando è aperto», «le prenotazioni non ci sono ancora»,
 // «Non promettere: le prenotazioni dei tagli…». La negazione vale solo per la parola che tocca.
 //
@@ -57,7 +65,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { listinoDalRegistro, importiFuoriListino, padroneDi, livelloNominato, FASCIA_VECCHIA, CONCORRENTI } from "./listino-registro.mjs";
+import { listinoDalRegistro, importiFuoriListino, padroneDi, livelloNominato, senzaLimiteNelListino, senzaLimiteNelleTabelle, FASCIA_VECCHIA, CONCORRENTI } from "./listino-registro.mjs";
 
 const RADICE = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REGISTRO = process.env.KIT_VISITA_REGISTRO ? resolve(process.env.KIT_VISITA_REGISTRO) : join(RADICE, "MyCity-Vault/90-Memoria-AI/registro-fatti.json");
@@ -117,6 +125,7 @@ export function fattiDalRegistro(registro) {
     canoni: Object.values(livelli),
     livelli,
     primoMeseGratis: listino.primoMeseGratis === true,
+    fattore: listino.fattore,
     problemi,
     nessunBando: /nessun bando è aperto/i.test(valore("negozi.prima-ondata")),
     // «Stare su MyCity: 0 € al mese» è giusto finché il registro dice che MyCity è gratuita.
@@ -292,6 +301,15 @@ export function difettiKitVisita(testo, fatti) {
       }
     }
 
+    // ⑨ nessun livello è «illimitato» (tabella dei limiti del 06/12/2026): una parola negata non conta
+    // («l'abbonamento non è illimitato»), e nemmeno una che parla d'altro («consegne illimitate», «Glovo Prime»).
+    if (fatti.livelli.abbonamento != null) {
+      const [x] = senzaLimiteNelListino(t);
+      if (x && !DIVIETO.test(t)) {
+        segna("limite", `${x.livello === "gratis" ? "la versione gratis" : "l'abbonamento"} ha un limite al mese (pricing.abbonamento, tabella del 06/12/2026): l'abbonamento vale ${fatti.fattore ?? "?"} volte la versione gratis, niente è illimitato. Qui c'è «${x.parola}»`);
+      }
+    }
+
     // ③ stare su MyCity è gratis
     if (fatti.gratuita) {
       const costa = t.match(/\b(stare|entrare|restare|essere) su mycity\b[^.]{0,30}?(\d+)\s*(€|euro)/i);
@@ -347,6 +365,12 @@ export function difettiKitVisita(testo, fatti) {
       const x = importiFuoriListino(r, fatti.livelli.abbonamento)[0];
       if (x) difetti.push({ riga: i + 1, regola: "canone", frase: r.slice(0, 160), perche: `${x.perche} (sdg.abbonamenti, pricing.abbonamento): qui c'è «${x.importo}»` });
     });
+    // ⑨ anche nelle tabelle del listino: la cella sotto la colonna «Abbonamento» parla dell'abbonamento, anche se
+    // non lo nomina. La scheda della visita fino al 06/12/2026 aveva «| Storie | Una al giorno | Senza limite |».
+    for (const x of senzaLimiteNelleTabelle(testo)) {
+      if (difetti.some((d) => d.riga === x.riga && d.regola === "limite")) continue;
+      difetti.push({ riga: x.riga, regola: "limite", frase: x.testo.slice(0, 160), perche: `${x.livello === "gratis" ? "la versione gratis" : "l'abbonamento"} ha un limite al mese (pricing.abbonamento, tabella del 06/12/2026): l'abbonamento vale ${fatti.fattore ?? "?"} volte la versione gratis, niente è illimitato. Qui, nella colonna ${x.livello === "gratis" ? "della versione gratis" : "dell'abbonamento"}, c'è «${x.parola}»` });
+    }
   }
   return difetti;
 }

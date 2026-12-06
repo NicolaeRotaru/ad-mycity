@@ -6,7 +6,7 @@
 // Esce 0 se è tutto a posto, 1 se c'è anche un solo errore. Gli avvisi non fanno uscire 1.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { listinoDalRegistro, importiFuoriListino, percentualiFuoriListino, fasciaVecchiaNominata, senzaLimiteNelGratis, PRIMO_MESE_A_META } from '../../cervello/listino-registro.mjs';
+import { listinoDalRegistro, importiFuoriListino, percentualiFuoriListino, fasciaVecchiaNominata, senzaLimiteNelListino, PRIMO_MESE_A_META } from '../../cervello/listino-registro.mjs';
 
 // Il canone e la percentuale si leggono dal registro dei fatti, mai scritti qui (terza passata, 06/12/2026: fino
 // alla seconda il canone era un 100 fisso). Se il registro non li dà, il controllo è cieco e lo dice: esce 1.
@@ -28,9 +28,9 @@ if (!Array.isArray(voci)) { console.error('il calendario deve essere un array');
 const errori = [], avvisi = [];
 const err = (id, m) => errori.push(`${id}: ${m}`), avv = (id, m) => avvisi.push(`${id}: ${m}`);
 if (CANONE == null || COMMISSIONE == null) err('registro', `dal registro dei fatti non escono il canone dell'abbonamento o la percentuale (pricing.abbonamento, sdg.abbonamenti, pricing.commissione): il controllo dei prezzi sarebbe cieco${LISTINO?.problemi?.length ? `. Dal registro: ${LISTINO.problemi.map((p) => p.messaggio).join('; ')}` : ''}`);
-// La versione gratis nominata in chiaro: «versione gratis», «senza abbonamento». «Ritiro gratis» o «stare su MyCity è
-// gratis» parlano d'altro, e lì «senza limiti» può essere giusto.
-const GRATIS_DEI_SERVIZI = /\bversione gratis\b|\blivello gratis\b|\bgratis per sempre\b|\bservizi gratis\b|\bsenza (?:l['’]\s*)?abbonamento\b|\bnon serve (?:l['’]\s*)?abbonamento\b/i;
+// «Illimitato» si giudica solo nelle frasi che parlano del listino dei servizi (cervello/listino-registro.mjs,
+// senzaLimiteNelListino): «Ritiro gratis» o «stare su MyCity è gratis» parlano d'altro, e lì «senza limiti» può essere
+// giusto. Dal 06/12/2026 la regola vale per tutti e due i livelli: anche l'abbonamento ha un limite al mese.
 const parole = (s) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const SCHERMO_VIETATO = /\[DA VALIDARE\]|\{\{|\}\}|TODO|XXX/;
 const CARTA = /carta di credito|con la carta|paghi con carta|pagamento con carta|bancomat/i;
@@ -118,10 +118,11 @@ for (const v of voci) {
   // sono pezzi diversi, e non fanno una frase sul primo mese a metà.
   for (const frase of tuttoTesto.split(/(?<=[.!?])\s+|\n/)) {
     if (PRIMO_MESE_A_META.test(frase)) err(id, `primo mese a metà: «${frase.match(PRIMO_MESE_A_META)[0]}» (dal 05/12/2026 il primo mese dell’abbonamento è gratis, pricing.abbonamento)`);
-    // Terza passata (06/12/2026, nuovo 5 e 6 del secondo collaudo): la percentuale sul venduto è quella del registro, e
-    // la versione gratis non ha niente «illimitato» o «infinito».
+    // Terza passata (06/12/2026, nuovo 5 e 6 del secondo collaudo): la percentuale sul venduto è quella del registro.
+    // Tabella dei limiti (06/12/2026 alle 23:05): nessuno dei due livelli ha niente «illimitato» o «infinito»; fino a
+    // quel giorno la regola guardava solo la versione gratis, e «o tutto illimitato a 100 €» passava.
     for (const x of percentualiFuoriListino(frase, COMMISSIONE)) err(id, `percentuale sbagliata: «${x.importo}» (${x.perche})`);
-    if (GRATIS_DEI_SERVIZI.test(frase)) for (const x of senzaLimiteNelGratis(frase)) err(id, `la versione gratis ha un limite al mese (pricing.abbonamento): «${x.parola}» in «${x.parte}»`);
+    for (const x of senzaLimiteNelListino(frase)) err(id, `${x.livello === 'gratis' ? 'la versione gratis' : 'l’abbonamento'} ha un limite al mese (pricing.abbonamento, tabella del 06/12/2026): «${x.parola}» in «${x.parte}»`);
     if (CONSEGNA.test(frase)) continue;
     for (const x of importiFuoriListino(frase, CANONE)) err(id, `prezzo non del listino dei servizi: «${x.importo}» (${x.perche})`);
   }

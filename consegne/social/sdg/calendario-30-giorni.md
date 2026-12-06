@@ -53,7 +53,7 @@ Nella tabella i pilastri hanno un nome corto: Errori, Tempo, Diagnosi, Prima e d
 | | 08:00 · 13:00 · 20:30 | 3 storie | Consiglio: scheda dal telefono del cliente · Sondaggio: ultimo controllo della scheda · Chi siamo | |
 | ven 4/12 | 14:30 | Reel | La diagnosi gratuita: come funziona, in 5 passi | Diagnosi |
 | | 08:00 · 13:00 · 20:30 | 3 storie | Consiglio: la prima riga del profilo · Domanda: cosa ti fa perdere tempo · Diagnosi in un minuto | |
-| sab 5/12 | 11:00 | Carosello | Gratis per sempre, o tutto illimitato a 100 € al mese | Abbonamenti |
+| sab 5/12 | 11:00 | Carosello | Gratis per sempre, o 10 volte tanto a 100 € al mese | Abbonamenti |
 | | 08:00 · 13:00 · 20:30 | 3 storie | Consiglio: foto di oggi · Quiz: il primo mese · Gratis per sempre | |
 | dom 6/12 | 11:00 | Reel | POV: la domenica del titolare che non stacca mai | Tempo |
 | | 08:00 · 13:00 · 20:30 | 3 storie | Consiglio: orari della settimana · Sondaggio: lavori la domenica? · Dietro le quinte: i pezzi di domani | |
@@ -78,7 +78,7 @@ Nella tabella i pilastri hanno un nome corto: Errori, Tempo, Diagnosi, Prima e d
 | | 08:00 · 13:00 · 20:30 | 3 storie | Consiglio: recensioni arretrate · Domanda: messaggi senza risposta · Risposte pronte | |
 | lun 14/12 | 14:30 | Reel | Una recensione senza risposta è un cliente non salutato | Errori |
 | | 08:00 · 13:00 · 20:30 | 3 storie | Consiglio: recensione brutta · Sondaggio: rispondi alle brutte? · La recensione è un saluto | |
-| mar 15/12 | 14:30 | Reel | Gratis per sempre, o tutto illimitato | Abbonamenti |
+| mar 15/12 | 14:30 | Reel | Gratis per sempre, o 10 volte tanto | Abbonamenti |
 | | 08:00 · 13:00 · 20:30 | 3 storie | Consiglio: foto ogni sabato · Quiz: contenuti gratis al mese · Primo mese gratis | |
 | mer 16/12 | 14:30 | Carosello | Come rispondere a una recensione brutta: 3 modelli pronti | Errori |
 | | 08:00 · 13:00 · 20:30 | 3 storie | Consiglio: mai di pancia · Domanda: la recensione più strana · Il carosello delle risposte | |

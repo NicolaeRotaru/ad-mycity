@@ -74,7 +74,7 @@ test("il primo mese a metà, le tre fasce con l'articolo e «scattiDG» fermano 
 
 test("il canone dell'abbonamento di oggi, 100 € al mese, passa, ed esce 0", () => {
   for (const giusto of [
-    "L'abbonamento costa 100 € al mese, tutto illimitato.",
+    "L'abbonamento costa 100 € al mese, 10 volte la versione gratis.",
     "Il primo mese dell'abbonamento è gratis, poi 100 € al mese.",
     "Sistemiamo la scheda Google Business della tua attività.",
     "Le foto le fa SDG, sul posto.",
@@ -108,14 +108,37 @@ test("fasce senza articolo, canone senza €, «illimitate» nella versione grat
 
 test("le frasi giuste sulla versione gratis, l'abbonamento e il 10% restano verdi (terza passata)", () => {
   for (const giusto of [
-    "Gratis per sempre, o tutto illimitato a 100 € al mese.",
-    "Gratis per sempre, oppure tutto illimitato. Il primo mese è gratis.",
-    "L'abbonamento è tutto illimitato, e il primo mese è gratis.",
+    "Gratis per sempre, o 10 volte tanto a 100 € al mese.",
+    "Gratis per sempre, oppure l'abbonamento: 10 volte la versione gratis. Il primo mese è gratis.",
+    "L'abbonamento non è illimitato: vale 10 volte la versione gratis, e il primo mese è gratis.",
+    "Con l'abbonamento fino a 300 foto e 100 video al mese.",
+    "Stare su MyCity è gratis: carica prodotti senza limiti.",
+    "Ritiro in negozio gratis, senza limiti di orario.",
+    "Con Glovo Prime le consegne sono illimitate, con l'abbonamento hai 150 contenuti.",
     "Il 10% solo sui prodotti venduti tramite MyCity.",
     "Glovo prende il 30% su ogni ordine.",
     "Colleghiamo la pagina a Meta Business Suite.",
   ]) {
     const { uscita, stato } = controllaConDidascalia(giusto);
     assert.equal(stato, 0, `«${giusto}» è giusto, il controllo doveva uscire 0:\n${uscita}`);
+  }
+});
+
+// La tabella dei limiti (Nicola, 06/12/2026 alle 23:05): l'abbonamento non è più «tutto illimitato», vale 10 volte la
+// versione gratis. Fino a quel giorno le tre frasi qui sotto erano nella lista delle VERDI (prova di sopra): adesso il
+// controllo le deve fermare, con uscita 1, e dire che l'abbonamento ha un limite al mese.
+test("«tutto illimitato» detto dell'abbonamento ferma il calendario (tabella dei limiti del 06/12/2026)", () => {
+  const casi = [
+    "Gratis per sempre, o tutto illimitato a 100 € al mese.",
+    "Gratis per sempre, oppure tutto illimitato. Il primo mese è gratis.",
+    "L'abbonamento è tutto illimitato, e il primo mese è gratis.",
+    "L'abbonamento costa 100 € al mese, tutto illimitato.",
+    "Con l'abbonamento video senza limiti.",
+    "Non c'è nessun limite con l'abbonamento.",
+  ];
+  for (const testo of casi) {
+    const { uscita, stato } = controllaConDidascalia(testo);
+    assert.match(uscita, /l’abbonamento ha un limite al mese/, `«${testo}» doveva essere bocciato`);
+    assert.equal(stato, 1, `«${testo}»: il controllo doveva uscire 1`);
   }
 });

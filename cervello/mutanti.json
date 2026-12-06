@@ -12944,6 +12944,42 @@
   "sostituisci": ".replace(/<[^>]+>/g, \"\")",
   "test": "cervello/test/kit-visita-check.test.mjs",
   "perche_conta": "Con [^>] un «<» mai chiuso fa ripartire la ricerca su tutto il resto: 50.000 «<» in 2,7 secondi invece di pochi millesimi."
+ },
+ {
+  "lotto": "2026-12-06 tabella dei limiti",
+  "nome": "«tutto illimitato» detto dell'abbonamento torna verde, come prima della tabella dei limiti",
+  "file": "cervello/listino-registro.mjs",
+  "cerca": "    if (livello !== 'gratis' && livello !== 'abbonamento') continue;\n    const m = senzaLimiteIn(testo);",
+  "sostituisci": "    if (livello !== 'gratis') continue;\n    const m = senzaLimiteIn(testo);",
+  "test": "cervello/test/listino-registro.test.mjs",
+  "perche_conta": "Dal 06/12/2026 alle 23:05 l'abbonamento vale 10 volte la versione gratis: «Gratis per sempre, o tutto illimitato a 100 € al mese» è una promessa falsa, e fino a quel giorno passava nella proposta, nel calendario e nel foglio della visita."
+ },
+ {
+  "lotto": "2026-12-06 tabella dei limiti",
+  "nome": "le celle «Senza limite» sotto la colonna dell'abbonamento tornano invisibili nel foglio della visita",
+  "file": "cervello/listino-registro.mjs",
+  "cerca": "      if (!m || padroneDi(cella, m.index, m.index + m[0].length) === 'concorrente') return;\n      fuori.push({ riga: i + 1, parola: m[0], cella, livello, testo: r });",
+  "sostituisci": "      return;",
+  "test": "cervello/test/kit-visita-check.test.mjs",
+  "perche_conta": "La scheda della visita fino al 06/12/2026 aveva «| Storie | Una al giorno | Senza limite |»: letta come frase non nomina nessun livello, e passava."
+ },
+ {
+  "lotto": "2026-12-06 tabella dei limiti",
+  "nome": "un numero dell'abbonamento sopra il tetto della tabella torna verde nella proposta",
+  "file": "cervello/scheda-cliente.mjs",
+  "cerca": "(tetto ? n > limite : n !== limite)",
+  "sostituisci": "(tetto ? false : n !== limite)",
+  "test": "cervello/test/scheda-cliente.test.mjs",
+  "perche_conta": "«400 foto e 150 video» con l'abbonamento sono più di quanto la tabella dà (300 e 100): il venditore lo prometterebbe al titolare."
+ },
+ {
+  "lotto": "2026-12-06 tabella dei limiti",
+  "nome": "il piano editoriale dell'abbonamento torna senza tetto",
+  "file": "cervello/scheda-cliente.mjs",
+  "cerca": "      if (righe.length > f.limite.contenuti) errori.push(",
+  "sostituisci": "      if (false) errori.push(",
+  "test": "cervello/test/scheda-cliente.test.mjs",
+  "perche_conta": "Con l'abbonamento il piano può mostrare al massimo 150 contenuti al mese: fino al 06/12 era «tutto illimitato» e non aveva un limite."
  }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",

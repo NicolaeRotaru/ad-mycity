@@ -12,6 +12,14 @@
 // La scheda (`cervello/scheda-cliente.mjs`), il foglio della visita (`cervello/kit-visita-check.mjs`) e il
 // calendario social (`creativi/studio-social/controlla-calendario.mjs`) leggono tutti da qui: due funzioni
 // che rispondono alla stessa domanda in due modi sono due risposte diverse, e vince quella comoda.
+//
+// LA TABELLA DEI LIMITI (06/12/2026 alle 23:05, firmata da Nicola). L'abbonamento da 100 euro al mese non è più
+// «tutto illimitato»: vale 10 volte la versione gratis, con un numero per ogni servizio (visite di SDG, foto e
+// video, storie, contenuti e canali, Google, sito, analisi). Il registro li dice in `pricing.abbonamento`, nelle
+// sezioni «① GRATIS» e «② L'ABBONAMENTO»: `listinoDalRegistro` li legge tutti, per tutti e due i livelli, e un
+// numero che manca rende cieco chi legge. E da qui una promessa «illimitata» è falsa per TUTTI e due i livelli
+// (`senzaLimiteIn`, `senzaLimiteNelListino`): fino al 06/12 era giusta per l'abbonamento, e la regola guardava
+// solo la versione gratis.
 
 /** Il testo di un fatto del registro, o '' se non c'è. */
 export function valoreFatto(registro, id) {
@@ -25,19 +33,92 @@ const FORMA = (t) => /\bdue livelli\b/i.test(t) && /\bversione gratis\b|\bgratis
 // «l'ABBONAMENTO unico da 100 euro al mese» (sdg.abbonamenti) · «L'ABBONAMENTO, uno solo: 100 euro al mese» (pricing.abbonamento).
 // «Gli abbonamenti già attivi passano a 100 euro» non conta: «abbonamenti» non è «abbonamento».
 const CANONE = /\babbonamento\b[^.]{0,20}?\b(?:uno solo|unico)\b[^.\d]{0,15}?(\d{2,4})\s*euro\s+al\s+mese/i;
+// «10 volte la versione gratis» (pricing.abbonamento) · «10 volte i limiti della versione gratis» (sdg.abbonamenti).
+const FATTORE = /\b(\d+)\s+volte\s+(?:i\s+limiti\s+del)?la\s+versione\s+gratis\b/i;
+
+const NUMERO_PAROLA = { un: 1, una: 1, uno: 1, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10 };
+/** «30» → 30, «una» → 1, «due» → 2; null se non è un numero. */
+export const numeroDi = (s) => (s == null ? null : /^\d+$/.test(s) ? Number(s) : NUMERO_PAROLA[String(s).toLowerCase()] ?? null);
+
+/**
+ * Il pezzo di `pricing.abbonamento` che descrive un livello (tabella del 06/12/2026): «① GRATIS …» fino a «②», e
+ * «② L'ABBONAMENTO …» fino al primo punto che chiude la frase. null se il fatto non ha quella sezione.
+ */
+export function sezioneDelLivello(testo, livello) {
+  const t = String(testo ?? '');
+  const m = livello === 'gratis'
+    ? t.match(/①\s*gratis\b([\s\S]*?)(?=②|$)/i)
+    : t.match(/②\s*l['’]abbonamento\b([\s\S]*?)(?:\.(?=\s|$)|$)/i);
+  return m ? m[1] : null;
+}
+
+/** I nomi dei limiti, come li dice chi legge un problema. */
+export const NOMI_LIMITI = {
+  visite: 'le visite di SDG («SDG passa N volte»)',
+  foto: 'le foto («N foto e N video»)',
+  video: 'i video («N foto e N video»)',
+  storieMese: 'le storie al mese («N storie»)',
+  storieGiorno: 'le storie al giorno («una al giorno», «fino a N al giorno»)',
+  contenuti: 'i contenuti al mese («N contenuti»)',
+  canali: 'i canali dei contenuti («N contenuti … su Instagram e Facebook»)',
+  recensioni: 'le recensioni («risposte a N recensioni»)',
+  aggiornamenti: 'gli aggiornamenti della scheda Google («N aggiornamenti»)',
+  pagine: 'le pagine del sito («fino a N pagine»)',
+  modifiche: 'le modifiche del sito («N modifiche»)',
+  rapporti: 'i rapporti dell’analisi («N rapporto», «N rapporto a settimana»)',
+  concorrenti: 'i concorrenti dell’analisi («N concorrenti»)',
+  domande: 'le domande dell’analisi («N domande»)',
+};
+
+/**
+ * I limiti al mese di un livello, letti dalla sua sezione di `pricing.abbonamento`. Ogni campo che la sezione non
+ * dice esce null. `rapportiOgni` è «mese» o «settimana» («1 rapporto» · «1 rapporto a settimana»); `settimana` è il
+ * ritmo dei contenuti a settimana, ricavato dai contenuti al mese (il registro non lo dice più dal 06/12/2026:
+ * contenuti × 7 / 30, arrotondato; per la versione gratis 15 → circa 4, come diceva il registro fino al 06/12).
+ */
+export function limitiDellaSezione(sez) {
+  if (!sez) return null;
+  const num = (re) => { const m = sez.match(re); return m ? numeroDi(m[1]) : null; };
+  const fv = sez.match(/\b(\d+)\s+foto\s+e\s+(\d+)\s+video\b/i);
+  const giorno = sez.match(/\bstorie\b[^;]*?\b(\d+|una|due|tre|quattro|cinque)\s+al giorno\b/i);
+  const rapporto = sez.match(/\b(\d+|un|uno)\s+rapport[oi]\b(\s+(?:a|alla|ogni)\s+settimana\b)?/i);
+  const canali = sez.match(/\bcontenuti\b[^;]*?\bsu\s+([^;()]+?)\s*(?:;|$)/i);
+  const contenuti = num(/\b(\d+)\s+contenuti\b/i);
+  return {
+    visite: num(/\bpassa\s+(\d+|una|due|tre|quattro)\s+volt[ae]\b/i),
+    foto: fv ? Number(fv[1]) : null,
+    video: fv ? Number(fv[2]) : null,
+    storieMese: num(/\b(\d+)\s+storie\b/i),
+    storieGiorno: giorno ? numeroDi(giorno[1]) : null,
+    contenuti,
+    settimana: contenuti == null ? null : Math.round((contenuti * 7) / 30),
+    canali: canali ? canali[1].split(/\s*,\s*|\s+e\s+/).map((s) => s.trim()).filter(Boolean) : null,
+    recensioni: num(/\brisposte\s+a\s+(\d+)\s+recensioni\b/i),
+    aggiornamenti: num(/\b(\d+|un|uno)\s+aggiornament[oi]\b/i),
+    pagine: num(/\bfino\s+a\s+(\d+)\s+pagine\b/i),
+    modifiche: num(/\b(\d+)\s+modific(?:a|he)\b/i),
+    rapporti: rapporto ? numeroDi(rapporto[1]) : null,
+    rapportiOgni: rapporto ? (rapporto[2] ? 'settimana' : 'mese') : null,
+    concorrenti: num(/\b(\d+)\s+concorrenti\b/i),
+    domande: num(/\b(\d+)\s+domand[ae]\b/i),
+  };
+}
 
 /**
  * Il listino com'è scritto nel registro, numero per numero. Ogni numero che la proposta stampa deve venire da
  * qui: se un fatto non lo dice, o se `sdg.abbonamenti` e `pricing.abbonamento` dicono due cose diverse, il
  * numero esce `null` e il problema finisce in `problemi` (chi legge si ferma).
- *   forma            · tutti e due i fatti sono nella forma del 05/12 (due livelli, la versione gratis)
- *   canone           · euro al mese dell'abbonamento, uguale nei due fatti
- *   primoMeseGratis  · tutti e due i fatti dicono che il primo mese è gratis
- *   preavviso        · giorni di preavviso per la disdetta, uguali nei due fatti
- *   commissione      · la percentuale di `pricing.commissione`
- *   limite           · il limite al mese della versione gratis: una storia al giorno, N contenuti, N foto e N
- *                      video al mese (uguali nei due fatti); circa N storie al mese e circa N a settimana (solo
- *                      `pricing.abbonamento`, che ha il dettaglio)
+ *   forma                 · tutti e due i fatti sono nella forma del 05/12 (due livelli, la versione gratis)
+ *   canone                · euro al mese dell'abbonamento, uguale nei due fatti
+ *   fattore               · quante volte la versione gratis vale l'abbonamento («10 volte»), uguale nei due fatti
+ *   primoMeseGratis       · tutti e due i fatti dicono che il primo mese è gratis
+ *   primoMeseUnaVolta     · `pricing.abbonamento` dice che il primo mese gratis vale una volta sola per attività
+ *   disdettaNelMeseGratis · `pricing.abbonamento` dice che si può disdire anche nel mese gratis
+ *   preavviso             · giorni di preavviso per la disdetta, uguali nei due fatti
+ *   commissione           · la percentuale di `pricing.commissione`
+ *   limiti                · { gratis, abbonamento }: i limiti al mese di ogni livello (tabella del 06/12/2026, solo
+ *                           `pricing.abbonamento`, che ha la tabella). Della versione gratis, la storia al giorno, i
+ *                           contenuti, le foto e i video li dice anche `sdg.abbonamenti`, e devono coincidere.
  */
 export function listinoDalRegistro(registro) {
   const fonti = { 'sdg.abbonamenti': valoreFatto(registro, 'sdg.abbonamenti'), 'pricing.abbonamento': valoreFatto(registro, 'pricing.abbonamento') };
@@ -63,22 +144,48 @@ export function listinoDalRegistro(registro) {
   const numero = (re) => (t) => { const m = t.match(re); return m ? Number(m[1]) : null; };
   const forma = FORMA(fonti['sdg.abbonamenti']) && FORMA(fonti['pricing.abbonamento']);
   if (!forma) problemi.push({ campo: 'forma', messaggio: 'sdg.abbonamenti e pricing.abbonamento non sono tutti e due nella forma del 05/12/2026 (due livelli, la versione gratis per sempre)' });
-  const fotoVideo = dueVolte('fotoVideo', '«N foto e N video al mese»', (t) => { const m = t.match(/\b(\d+)\s+foto e (\d+)\s+video al mese\b/i); return m ? `${m[1]} foto e ${m[2]} video` : null; });
-  const [foto, video] = fotoVideo ? fotoVideo.match(/\d+/g).map(Number) : [null, null];
+  // La tabella dei limiti (06/12/2026) sta in pricing.abbonamento, una sezione per livello. Un campo che manca è un
+  // problema: chi legge si ferma invece di stampare un numero inventato.
+  const limiti = {};
+  for (const livello of ['gratis', 'abbonamento']) {
+    const sez = sezioneDelLivello(fonti['pricing.abbonamento'], livello);
+    const l = limitiDellaSezione(sez);
+    if (!l) {
+      problemi.push({ campo: `limiti.${livello}`, messaggio: `pricing.abbonamento non ha la sezione ${livello === 'gratis' ? '«① GRATIS»' : '«② L’ABBONAMENTO»'} con i limiti al mese (tabella del 06/12/2026)` });
+      limiti[livello] = null;
+      continue;
+    }
+    for (const [campo, nome] of Object.entries(NOMI_LIMITI)) {
+      if (l[campo] == null) problemi.push({ campo: `limiti.${livello}.${campo}`, messaggio: `pricing.abbonamento non dice ${nome} ${livello === 'gratis' ? 'della versione gratis' : 'dell’abbonamento'}` });
+    }
+    limiti[livello] = l;
+  }
+  // Della versione gratis, sdg.abbonamenti dice anche la storia al giorno, i contenuti, le foto e i video: devono
+  // essere gli stessi numeri della tabella (se un fatto li cambia e l'altro no, chi legge si ferma).
+  const g = limiti.gratis;
+  const ancheInSdg = [
+    ['storieGiorno', '«una storia al giorno»', (t) => (/\buna storia al giorno\b/i.test(t) ? 1 : null)],
+    ['contenuti', '«N contenuti al mese»', numero(/\b(\d+)\s+contenuti al mese\b/i)],
+    ['foto', '«N foto e N video al mese»', numero(/\b(\d+)\s+foto e \d+\s+video al mese\b/i)],
+    ['video', '«N foto e N video al mese»', numero(/\b\d+\s+foto e (\d+)\s+video al mese\b/i)],
+  ];
+  for (const [campo, nome, leggi] of ancheInSdg) {
+    const sdg = leggi(fonti['sdg.abbonamenti']);
+    if (sdg == null) problemi.push({ campo, messaggio: `sdg.abbonamenti non dice ${nome} della versione gratis` });
+    else if (g && g[campo] != null && g[campo] !== sdg) problemi.push({ campo, messaggio: `${nome} della versione gratis: sdg.abbonamenti dice ${sdg}, pricing.abbonamento ${g[campo]}: non coincidono` });
+    if (g && (sdg == null || (g[campo] != null && g[campo] !== sdg))) g[campo] = null;
+  }
+  const pa = fonti['pricing.abbonamento'];
   return {
     forma,
     canone: dueVolte('canone', 'il canone dell’abbonamento unico («abbonamento unico da N euro al mese»)', numero(CANONE)),
+    fattore: dueVolte('fattore', '«N volte la versione gratis»', numero(FATTORE)),
     primoMeseGratis: dueVolte('primoMese', '«il primo mese gratis»', (t) => (/\bprimo mese\b[^.]{0,30}?\bgratis\b/i.test(t) ? true : null)),
+    primoMeseUnaVolta: /\bprimo mese\b[^.]{0,60}?\buna volta sola per attivit/i.test(pa),
+    disdettaNelMeseGratis: /\bdisdir\w*\s+anche\s+nel\s+mese\s+gratis\b|\bdisdetta\s+anche\s+nel\s+mese\s+gratis\b/i.test(pa),
     preavviso: dueVolte('preavviso', '«N giorni di preavviso»', numero(/\b(\d+)\s+giorni di preavviso\b/i)),
     commissione: unaVolta('commissione', 'pricing.commissione', 'la percentuale sul venduto («N%»)', numero(/\b(\d{1,2})\s*%/)),
-    limite: {
-      storieGiorno: dueVolte('storieGiorno', '«una storia al giorno»', (t) => (/\buna storia al giorno\b/i.test(t) ? 1 : null)),
-      storieMese: unaVolta('storieMese', 'pricing.abbonamento', '«una storia al giorno (circa N al mese)»', numero(/\buna storia al giorno \(circa (\d+) al mese\)/i)),
-      contenuti: dueVolte('contenuti', '«N contenuti al mese»', numero(/\b(\d+)\s+contenuti al mese\b/i)),
-      settimana: unaVolta('settimana', 'pricing.abbonamento', '«N contenuti al mese (circa N a settimana)»', numero(/\bcontenuti al mese \(circa (\d+) a settimana\)/i)),
-      foto,
-      video,
-    },
+    limiti,
     problemi,
   };
 }
@@ -93,9 +200,15 @@ export function listinoInParole(listino) {
   const l = listino || {};
   const canone = l.canone != null ? `da ${l.canone} euro al mese` : 'dal canone che il registro oggi non dice (`pricing.abbonamento`, da sistemare)';
   const primoMese = l.primoMeseGratis === true ? ', col primo mese gratis' : '';
+  // Dal 06/12/2026 l'abbonamento ha i suoi limiti: vale N volte la versione gratis, e N lo dice il registro. Due
+  // frasi e non una (in una sola erano 31 parole), e parole diverse da `sdg`, che la mappa stampa nella stessa pagina.
+  const costa = l.canone != null ? `costa ${l.canone} euro al mese` : 'costa un canone che il registro oggi non dice (`pricing.abbonamento`, da sistemare)';
+  const quanto = l.fattore != null
+    ? ` e vale ${l.fattore} volte la versione gratis`
+    : ', con limiti più alti che il registro oggi non dice (`pricing.abbonamento`, da sistemare)';
   return {
     sdg: `realizza i servizi (sito, social, foto e video, analisi) in due livelli, la versione gratis e l'abbonamento ${canone}`,
-    servizi: `I servizi hanno due livelli: la versione gratis, con un limite al mese, e un abbonamento solo ${canone}, tutto illimitato${primoMese}.`,
+    servizi: `Tutti e due i livelli dei servizi hanno un limite al mese. La versione gratis non costa niente, l'abbonamento ${costa}${quanto}${primoMese}.`,
     commissione: l.commissione != null
       ? `Sui prodotti venduti tramite MyCity resta il ${l.commissione}%, perché la consegna va pagata. Su quello che il negozio vende da solo, niente.`
       : 'La percentuale sui prodotti venduti tramite MyCity non si legge dal registro (`pricing.commissione`, da sistemare).',
@@ -444,10 +557,110 @@ export function fasciaVecchiaNominata(testo) {
   return m ? m[0].trim() : null;
 }
 
-// ———————————————————————————————————————————————— la versione gratis non è «senza limite»
+// ———————————————————————————————————————————————— nessun livello è «senza limite»
+//
+// Fino al 06/12/2026 questa regola guardava solo la versione gratis: l'abbonamento era «tutto illimitato», e
+// dirlo era giusto. Dal 06/12 alle 23:05 (tabella dei limiti firmata da Nicola) anche l'abbonamento ha un limite
+// al mese, 10 volte la versione gratis: una promessa «illimitata» è falsa per tutti e due i livelli.
 
-/** Le parole che dicono «senza limite»: la versione gratis ha un limite al mese e non le può usare. */
+/** Le parole che dicono «senza limite»: nessuno dei due livelli le può usare, perché tutti e due hanno un limite al mese. */
 export const SENZA_LIMITE = [/illimitat\w*/i, /senza (?:alcun |nessun )?limit\w*/i, /sempre a disposizione/i, /\binfinit\w*/i, /\ba volont[àa](?![\wàèéìòù])/i, /\bquant[ieo] ne vole\w*/i, /\bsenza tetto\b/i, /\bnessun (?:limite|tetto)\b/i];
+
+// La negazione che tocca la parola, nella stessa frase e a non più di tre parole: «non è illimitato», «non è più
+// senza limiti», «niente è illimitato». Una congiunzione in mezzo apre un'altra frase: in «Non pagate niente e avete
+// tutto illimitato» il «niente» non tocca l'«illimitato». «Non c'è nessun limite» invece resta senza limite: in
+// italiano due negazioni dicono «nessun limite», quindi la parola che comincia con «nessun» non si nega.
+const NEGA_PRIMA = /(?:^|[^\wàèéìòù])(?:non|né|neanche|nemmeno|neppure|mai|niente|nulla)\s+(?:(?!(?:e|ed|ma|o|oppure|però|poi|anzi)\s)[\wàèéìòù'’]+\s+){0,3}$/i;
+
+/**
+ * La prima parola «senza limite» di un testo che nessuna negazione tocca, come un risultato di `match` (con
+ * `index`), o null. «L'abbonamento non è illimitato: vale 10 volte la versione gratis» → null.
+ */
+export function senzaLimiteIn(testo) {
+  const t = String(testo ?? '');
+  let primo = null;
+  for (const re of SENZA_LIMITE) {
+    for (const m of t.matchAll(globale(re))) {
+      if (!/^nessun/i.test(m[0]) && NEGA_PRIMA.test(t.slice(Math.max(0, m.index - 80), m.index))) continue;
+      if (!primo || m.index < primo.index) primo = m;
+      break;
+    }
+  }
+  return primo;
+}
+
+// La frase parla del listino dei servizi: lo nomina in chiaro, o dice un canone al mese. «Ritiro gratis» o
+// «stare su MyCity è gratis» parlano d'altro, e lì «senza limiti» può essere giusto.
+const PARLA_DEL_LISTINO = /\babbonament\w*|\bversione gratis\b|\blivello gratis\b|\bgratis per sempre\b|\bservizi gratis\b|\bcanon[ei]\b|\bprimo mese\b[^.;]{0,30}?\bgratis\b|(?<![\d.,])\d+(?:[.,]\d+)?\s?(?:€|euro\b)\s*(?:al mese|\/\s*mese|mensil\w*)|€\s?\d+\s*(?:al mese|\/\s*mese|mensil\w*)/i;
+// I servizi che i due livelli limitano, e «tutto»: «foto e video illimitati», «tutto illimitato». «Consegne
+// illimitate», «prodotti senza limiti», «manleva senza limite» non parlano di un servizio del listino.
+const SERVIZIO_DEL_LISTINO = /\b(?:tutt[oiae]|contenut\w*|post|stori[ae]|foto|video|reel|carosell\w*|visit\w*|uscit\w*|modific\w*|pagin\w*|recension\w*|aggiornament\w*|rapport\w*|analis\w*|domand\w*|concorrent\w*|serviz\w*|sito|siti|social|scheda|ripres\w*|scatt\w*|livell\w*|abbonament\w*)\b/i;
+
+/**
+ * Le parole «senza limite» dette di uno dei due livelli in una frase: [{ parola, parte, livello }]. Si guarda solo
+ * una frase che parla del listino (o, con `predefinito`, una frase che chi chiama sa già essere sul listino); in
+ * quella, le parti che parlano di un livello (`partiConLivello`). Una parte che non nomina il livello conta se parla
+ * di un servizio del listino o di «tutto»; una parola che appartiene a un concorrente («Glovo Prime ha le consegne
+ * illimitate») non conta, e nemmeno una negata («l'abbonamento non è illimitato»).
+ */
+export function senzaLimiteNelListino(frase, predefinito = null) {
+  const t = String(frase ?? '');
+  if (!predefinito && !PARLA_DEL_LISTINO.test(t)) return [];
+  const fuori = [];
+  for (const { testo, livello, nominato } of partiConLivello(t, predefinito)) {
+    if (livello !== 'gratis' && livello !== 'abbonamento') continue;
+    const m = senzaLimiteIn(testo);
+    if (!m) continue;
+    if (!nominato && !SERVIZIO_DEL_LISTINO.test(testo)) continue;
+    if (padroneDi(testo, m.index, m.index + m[0].length) === 'concorrente') continue;
+    fuori.push({ parola: m[0], parte: testo, livello });
+  }
+  return fuori;
+}
+
+/**
+ * Le parole «senza limite» nelle TABELLE del listino: [{ riga, parola, cella, livello, testo }]. Una tabella col
+ * listino ha un'intestazione che nomina i due livelli, una colonna ciascuno («| Listino | Versione gratis |
+ * Abbonamento |»); ogni cella sotto parla del livello della sua colonna, anche se non lo nomina. Così «| Storie |
+ * Una al giorno | Senza limite |», com'era la scheda della visita fino al 06/12/2026, è rossa, mentre la stessa riga
+ * letta come frase non nomina nessun livello. Una riga è una tabella se ha almeno due «|»: quella delle pagine
+ * html lette come testo («Storie | Una al giorno | Senza limite |») e quella del markdown. Le righe vuote fra due
+ * righe di tabella non chiudono la tabella (le pagine html lette come testo ne mettono una dopo ogni riga); una riga
+ * di testo sì, e anche la riga «| --- |» sotto un'intestazione che non nomina i due livelli (è un'altra tabella).
+ */
+export function senzaLimiteNelleTabelle(testo) {
+  const fuori = [];
+  let colonne = null;
+  let primaEraIntestazione = false;
+  String(testo ?? '').split('\n').forEach((grezza, i) => {
+    const r = grezza.trim();
+    if (!r) return;
+    if ((r.match(/\|/g) ?? []).length < 2) { colonne = null; primaEraIntestazione = false; return; }
+    const celle = r.split('|').map((c) => c.trim());
+    if (r.startsWith('|')) celle.shift();
+    if (celle.length && celle[celle.length - 1] === '') celle.pop();
+    if (celle.every((c) => /^:?-{2,}:?$/.test(c))) {
+      if (!primaEraIntestazione) colonne = null;
+      primaEraIntestazione = false;
+      return;
+    }
+    const livelli = celle.map(livelloNominato);
+    primaEraIntestazione = livelli.includes('gratis') && livelli.includes('abbonamento');
+    if (primaEraIntestazione) {
+      colonne = livelli;
+      return;
+    }
+    if (!colonne) return;
+    celle.forEach((cella, k) => {
+      const livello = colonne[k];
+      if (livello !== 'gratis' && livello !== 'abbonamento') return;
+      const m = senzaLimiteIn(cella);
+      if (!m || padroneDi(cella, m.index, m.index + m[0].length) === 'concorrente') return;
+      fuori.push({ riga: i + 1, parola: m[0], cella, livello, testo: r });
+    });
+  });
+  return fuori;
+}
 
 // «senza abbonamento», «non serve l'abbonamento»: chi lo nega parla della versione gratis.
 const ABBONAMENTO_NEGATO = /\b(?:senza|niente|nessun|non\s+serve|non\s+servono|non\s+occorre|non\s+c['’]è\s+bisogno\s+d\w*|neanche|nemmeno|non\s+è\s+necessari\w*)\s+(?:(?:l['’]|un|alcun|di|dell['’])\s*)?abbonament\w*/gi;
@@ -463,7 +676,8 @@ export function livelloNominato(pezzo) {
   let p = String(pezzo ?? '');
   const negato = globale(ABBONAMENTO_NEGATO).test(p);
   p = p.replace(globale(ABBONAMENTO_NEGATO), ' ');
-  if (/\babbonament/i.test(p) || globale(PRIMO_MESE_GRATIS).test(p)) return 'abbonamento';
+  // «10 volte la versione gratis» parla dell'abbonamento, che vale 10 volte la versione gratis (06/12/2026).
+  if (/\babbonament/i.test(p) || globale(PRIMO_MESE_GRATIS).test(p) || FATTORE.test(p)) return 'abbonamento';
   if (negato || /\bversione gratis\b|\blivello gratis\b|\bgratis\b|\bgratuit\w*/i.test(p)) return 'gratis';
   if (PREZZO_PIENO.test(p)) return 'abbonamento';
   return null;
@@ -501,19 +715,6 @@ export function partiConLivello(frase, predefinito = null) {
     if (suo) prima = suo;
   }
   return out;
-}
-
-/**
- * Le parole «senza limite» dette della versione gratis in una frase: [{ parola, parte }]. Si guardano solo le parti
- * che parlano della versione gratis (`partiConLivello`), così «l'abbonamento è tutto illimitato» resta giusto.
- */
-export function senzaLimiteNelGratis(frase, predefinito = null) {
-  const fuori = [];
-  for (const { testo, livello } of partiConLivello(frase, predefinito)) {
-    if (livello !== 'gratis') continue;
-    for (const re of SENZA_LIMITE) { const m = testo.match(re); if (m) fuori.push({ parola: m[0], parte: testo }); }
-  }
-  return fuori;
 }
 
 // ———————————————————————————————————————————————— come si paga (sdg.pagamento)
