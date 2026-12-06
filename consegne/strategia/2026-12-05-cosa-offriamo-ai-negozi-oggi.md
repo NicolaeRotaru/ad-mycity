@@ -1,13 +1,14 @@
 ---
 tipo: analisi
 data: 2026-12-05 22:50
+aggiornato: 2026-12-06 13:36
 fonte: chat di Nicola del 2026-12-05 22:35; codice, flussi n8n e database letti il 2026-12-05
-stato: analisi finita; le contraddizioni in fondo aspettano le scelte di Nicola
+stato: analisi finita; il 2026-12-06 13:36 aggiornata al listino nuovo deciso da Nicola il 2026-12-05 verso le 23:00
 ---
 
 # Cosa offriamo davvero ai negozi, oggi 5 dicembre
 
-> **In due righe:** al negozio offriamo MyCity gratis col 10% sul venduto, più tre abbonamenti di servizi da 100, 200 e 300 euro al mese.
+> **In due righe:** al negozio offriamo MyCity gratis col 10% sul venduto, più i servizi di SDG: gratis con un limite, o tutti con un abbonamento da 100 euro al mese.
 > Dentro gli abbonamenti ci sono sette servizi; sei promesse però non hanno ancora nessuno che le mantiene.
 
 Di cosa parla: di tutto quello che un commerciante di Piacenza riceve se entra con noi. Serve a sapere cosa vendiamo davvero, cosa è solo scritto e cosa manca ancora.
@@ -18,17 +19,22 @@ Al negozio offriamo due cose, e può prenderne una sola o tutte e due.
 
 La prima è **MyCity, il negozio online della città**. Entrare è gratis. Il negozio paga il 10% solo su quello che vende dal sito. Il cliente paga in contanti alla consegna, in bici entro 5 km, oppure ritira in negozio.
 
-La seconda è **l'abbonamento di SDG**, la nostra agenzia: un pacchetto di servizi digitali al mese. Le fasce sono tre: Base a 100 euro, Business a 200 e Premium a 300. Il primo mese costa la metà.
+La seconda sono **i servizi di SDG**, la nostra agenzia. Dal 5/12 verso le 23:00 vale il listino nuovo di Nicola, in due livelli.
 
-Dentro l'abbonamento ci sono sette cose: foto e video, sito, post sui social, scheda Google Maps, un'analisi dell'attività, la vetrina più in vista su MyCity e l'assistenza.
+- **Gratis, per sempre, con un limite al mese:** una storia al giorno, 15 contenuti, 30 foto e 10 video.
+- **L'abbonamento, uno solo:** 100 euro al mese, tutto senza limiti. Il primo mese è gratis.
+
+Le tre fasce di prima, Base, Business e Premium, non si vendono più.
+
+In tutto sono sette: foto e video, sito, post sui social, scheda Google Maps, un'analisi dell'attività, la vetrina più in vista su MyCity e l'assistenza.
 
 Detto in un'altra forma: il marketplace porta ordini, l'abbonamento porta clienti che ti trovano.
 
 ## Cosa cambia per te
 
-Il pacchetto è molto più grande di «abbonamenti da 100 a 300 euro». Però una parte delle promesse non ha ancora nessuno che le mantiene. Sono sei voci, elencate più sotto.
+Il pacchetto è molto più grande di «un abbonamento da 100 euro». Però una parte delle promesse non ha ancora nessuno che le mantiene. Sono sei voci, elencate più sotto.
 
-Il negozio che firma un Business oggi riceve davvero il sito, l'analisi all'avvio e i post approvati da te. Non riceve ancora la cura della scheda Google né il resoconto mensile.
+Il negozio che prende l'abbonamento oggi riceve davvero il sito, l'analisi all'avvio e i post approvati da te. Non riceve ancora la cura della scheda Google né il resoconto mensile.
 
 ## Cosa devi fare
 
@@ -38,7 +44,7 @@ La prima: mettere su Vercel la chiave dell'IA, poi unire la modifica del sito di
 
 La seconda: decidere chi mantiene le sei promesse scoperte, oppure toglierle dal listino.
 
-La terza: firmare le quantità di ogni fascia. Oggi tre documenti dicono tre cose diverse.
+La terza l'hai già fatta: col listino nuovo le quantità delle tre fasce non servono più.
 
 ## Cosa non ho verificato
 
@@ -48,7 +54,9 @@ Non ho provato nessun pagamento vero, né con la carta né in contanti. Non so q
 
 ## 1. Il listino degli abbonamenti, voce per voce
 
-Prezzi decisi da Nicola il 2/12 alle 00:02, «valgono per tutti» dalle 16:41. Nessun vincolo: si disdice con 30 giorni di preavviso. Sui prodotti venduti da MyCity resta il 10% anche per chi è abbonato.
+**Il listino nuovo** è quello scritto in cima, «In parole semplici». Chi paga già si adegua dal mese dopo: oggi è solo il Caffè di Piacenza.
+
+**Il listino di prima, che non si vende più.** Lo tengo qui per capire cosa abbiamo promesso a chi ha firmato prima. Prezzi decisi da Nicola il 2/12 alle 00:02, «valgono per tutti» dalle 16:41. Nessun vincolo: si disdice con 30 giorni di preavviso. Sui prodotti venduti da MyCity resta il 10% anche per chi è abbonato.
 
 | Voce | Base, 100 € al mese | Business, 200 € al mese | Premium (la fascia più alta), 300 € al mese |
 |---|---|---|---|
@@ -118,7 +126,7 @@ Letti dal database il 5/12 verso le 22:45.
 
 - Negozi approvati: 3 su 14 iscritti, cioè uno su cinque. Sono Pane Quotidiano, SDG e un profilo di prova.
 - Pane Quotidiano è l'unico negozio che vende, e non ha un abbonamento.
-- Abbonamenti attivi: 1 vero, il Caffè di Piacenza col Business a 200 euro in contanti, con il profilo ancora da approvare. Più quello del profilo di prova.
+- Abbonamenti attivi: 1 vero, il Caffè di Piacenza col Business a 200 euro in contanti, con il profilo ancora da approvare. Dal canone del 27/12 paga 100 euro. Più quello del profilo di prova.
 - Abbonamenti annullati: 2, Alla Piazza Koya e Osteria del Trentino.
 - Preventivi: 2 accettati su 12 mandati.
 - Tropico Latino ha il Premium gratis come prova, ma nel database la riga dell'abbonamento non c'è.
@@ -126,7 +134,7 @@ Letti dal database il 5/12 verso le 22:45.
 ## 5. Le contraddizioni da sistemare
 
 1. **La vetrina, gratis o nell'abbonamento?** Le tre fasce mettono «Vetrina su MyCity» dentro il canone. Dal 2/12 il marketplace è gratis e separato. Chi si iscrive da solo senza abbonamento resta però nascosto.
-2. **Le quantità di ogni fascia.** Il listino dice 8 post al mese per il Base, 12 per il Business e 20 per il Premium. Il modello del 26/11 aggiunge reel, storie, TikTok, WhatsApp e pubblicità diversi. Lo standard Premium del 2/12 vuole un pezzo al giorno, cioè circa 30 al mese.
+2. **Le quantità di ogni fascia.** Risolta il 5/12 verso le 23:00: le fasce non si vendono più. Prima il listino diceva 8 post al mese per il Base, 12 per il Business e 20 per il Premium. Il modello del 26/11 aggiunge reel, storie, TikTok, WhatsApp e pubblicità diversi. Lo standard Premium del 2/12 vuole un pezzo al giorno, cioè circa 30 al mese.
 3. **Social ai negozi.** Un fatto del 28/11 dice «niente contenuti social per i negozi, per ora». Gli abbonamenti promettono da 8 a 20 post al mese.
 4. **«Anteprima su WhatsApp prima di uscire».** Il sito SDG la promette. Il sito del cliente va online subito, e i post li approvi tu su Telegram.
 5. **Prezzi vecchi ancora in giro.** La scheda visita del 26/11 dice «10 euro al giorno». Il PDF del preventivo di Ora del Gusto dice 300, 600 e 900 euro.
