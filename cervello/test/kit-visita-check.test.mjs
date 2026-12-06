@@ -374,7 +374,7 @@ test("SUL REPO VERO: il PDF della scheda della visita dice la stessa chiusura de
   assert.match(testo, /mycity-marketplace\.com\/sell/);
 });
 
-test("una pagina con tanti «<» senza chiusura si legge in fretta (AR-1428)", () => {
+test("una pagina con tanti «<» senza chiusura si legge in fretta (AR-1432)", () => {
   // Il difetto che tiene (minore, trovato dalla radiografia del perimetro il 06/12/2026): `testoDaHtml` toglieva i
   // tag con /<[^>]+>/, che su un «<» mai chiuso riparte da ogni «<» e legge tutto il resto del testo. Con 50.000
   // «<» ci metteva 2,7 secondi (misurati il 06/12), e il tempo cresce col quadrato del testo: il controllo della

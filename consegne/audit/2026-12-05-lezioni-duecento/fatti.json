@@ -1,0 +1,78 @@
+{
+  "_cosa_e": "Le misure dell'analisi del 5/12 sulle campagne dei 200 difetti. Rigenerato da misura.mjs.",
+  "campagna_4_12": {
+    "voci_date": 183,
+    "si_chiudono": 27,
+    "gia_riparate": 4
+  },
+  "classi_per_tentativi_di_prima": {
+    "A · già scritta «Nicola» o «non è codice»": {
+      "voci": 72,
+      "chiuse": 1,
+      "esiti": {
+        "parziale": 17,
+        "scelta_di_nicola": 28,
+        "non_codice": 9,
+        "serve_file_altrui": 13,
+        "gia_riparato_prima": 4,
+        "riparato": 1
+      }
+    },
+    "D · mai tentata (o solo riparata senza unione)": {
+      "voci": 102,
+      "chiuse": 25,
+      "esiti": {
+        "gia_riparato_prima": 3,
+        "serve_file_altrui": 26,
+        "riparato": 44,
+        "parziale": 22,
+        "non_fatto": 5,
+        "scelta_di_nicola": 2
+      }
+    },
+    "C · un tentativo fallito": {
+      "voci": 6,
+      "chiuse": 1,
+      "esiti": {
+        "parziale": 1,
+        "serve_file_altrui": 2,
+        "gia_riparato_prima": 1,
+        "riparato": 1,
+        "scelta_di_nicola": 1
+      }
+    },
+    "B · due tentativi falliti o più": {
+      "voci": 3,
+      "chiuse": 0,
+      "esiti": {
+        "scelta_di_nicola": 1,
+        "parziale": 2
+      }
+    }
+  },
+  "collaudo_delle_riparate_per_gravita": {
+    "grave": {
+      "regge": 10,
+      "parziale": 10,
+      "rompe_altro": 6
+    },
+    "minore": {
+      "regge": 17,
+      "rompe_altro": 2,
+      "parziale": 1
+    }
+  },
+  "mai_tentate_rimaste_aperte_perche": {
+    "prova comune di più sessioni": 18,
+    "serve una migrazione (vietata nelle onde)": 15,
+    "file di un'altra sessione": 7,
+    "altro": 7,
+    "serve un segreto o un'impostazione": 1
+  },
+  "esiti_che_dicono_nicola": [
+    "scelta_di_nicola",
+    "serve_nicola",
+    "non_codice",
+    "fuori_dal_codice"
+  ]
+}
