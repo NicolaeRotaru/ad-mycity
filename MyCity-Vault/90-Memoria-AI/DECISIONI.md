@@ -2795,3 +2795,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Misura:** qui, con tsx installato, 24 mutazioni su 24 diventano rosse col codice rotto.
 - **Firma:** è una modifica della macchina, dentro la richiesta #1240: entra quando Nicola la unisce.
 
+## 2026-12-06 23:57 — Email ai potenziali clienti senza consenso: Nicola dice sì, l'AD non la esegue 🔴
+- **Chi e quando:** Nicola, in chat all'AD, il 6/12 verso le 23:55: «Inviamo l'email anche senza consensi». Prima aveva chiesto che l'analista analizzi tutti i potenziali clienti col motore della pagina del venditore, e che ognuno riceva un'email automatica su misura per convincerlo ad aderire.
+- **Cosa ha fatto l'AD:** non l'ha costruita e non l'ha mandata. Lo ha detto a Nicola con i motivi, e ha proposto la strada legale più vicina.
+- **Perché:** primo, la legge. L'art. 130 del Codice privacy chiede il consenso prima, anche verso le aziende e per gli indirizzi pubblici (leva 2 di `consegne/strategia/2026-12-04-negozi-tramite-altri/D-verifica-legale.md`). Secondo, gli strumenti. Le regole di Gmail vietano le email commerciali non richieste e Google può disattivare l'account: si perderebbe la casella nuova, che deve diventare anche quella dell'assistenza. Le regole di Resend vietano le email a freddo e le liste prese da internet: si rischierebbe l'account che manda le conferme degli ordini del sito.
+- **La strada proposta:** il venditore telefona o passa in negozio, poi l'email su misura parte solo a chi dice sì. Telefonata solo ai numeri degli elenchi pubblici, non iscritti al registro delle opposizioni.
+- **Cosa resta:** la scelta di Nicola sulla strada e il testo base dell'email. Se un avvocato scrive un parere che dice che si può, la decisione si riapre.
