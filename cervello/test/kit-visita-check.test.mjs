@@ -22,7 +22,7 @@ import { tmpdir } from "node:os";
 import { join, dirname, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { dataUltimoCambio, difettiKitVisita, fattiDalRegistro, fogliDaGiudicare } from "../kit-visita-check.mjs";
+import { dataUltimoCambio, difettiKitVisita, fattiDalRegistro, fogliDaGiudicare, testoDaHtml } from "../kit-visita-check.mjs";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 const RADICE = resolve(QUI, "../..");
@@ -325,4 +325,65 @@ test("da riga di comando: zero fogli guardati non è un verde", () => {
   const vuota = mkdtempSync(join(tmpdir(), "kit-visita-vuota-"));
   const r = spawnSync(process.execPath, [join(RADICE, "cervello/kit-visita-check.mjs"), join(vuota, "non-esiste-kit-visita.md")], { encoding: "utf8" });
   assert.notEqual(r.status, 0, "un file che non c'è non può uscire verde");
+});
+
+// ─── LA SCHEDA DELLA VISITA E IL LINK D'ISCRIZIONE (terza passata sul listino, 06/12/2026) ────────────────────
+// Il difetto che tengono (grave, «chiuso male» due volte): la scheda della visita (consegne/vendite/2026-11-26-
+// scheda-visita.html, il .md e il .pdf) chiudeva con «Iscrizione insieme, dal suo telefono: mycity-marketplace.com/sell»
+// anche per chi voleva i servizi. Chi si iscrive da lì finisce sulla pagina dell'abbonamento del sito, che mostra ancora
+// le tre fasce di prima. Per i servizi il titolare dice sì a chi gli porta la proposta; /sell resta solo per la vetrina
+// «Solo MyCity», e la frase lo dice. Rimettendo nella scheda la chiusura di prima, queste prove diventano rosse.
+const SCHEDA = join(RADICE, "consegne/vendite/2026-11-26-scheda-visita");
+const linkServizi = (testo) => difettiKitVisita(testo, fattiDalRegistro(REGISTRO_VERO)).filter((d) => d.regola === "link-servizi");
+// La chiusura di prima, copiata com'era nella scheda fino al 06/12/2026 (commit 0781a2acd).
+const CHIUSURA_DI_PRIMA = '<li><span><b>Iscrizione insieme, dal suo telefono:</b> <span class="indirizzo">mycity-marketplace.com/sell</span>. Servono tipo di attività, nome, indirizzo, partita IVA e telefono. Subito dopo, i dati di chi firma. Iscriversi è gratis.</span></li>';
+
+test("SUL REPO VERO: la scheda della visita non manda a /sell chi vuole i servizi, e il link lo dà solo per la vetrina", () => {
+  const html = readFileSync(`${SCHEDA}.html`, "utf8");
+  const testo = testoDaHtml(html);
+  assert.deepEqual(linkServizi(testo).map((d) => d.frase), [], "la scheda manda a /sell senza dire che è solo per la vetrina «Solo MyCity»");
+  assert.match(testo, /mycity-marketplace\.com\/sell/, "la vetrina «Solo MyCity» deve avere ancora il suo link nella scheda");
+  // La chiusura è una sequenza vera (<ol class="passi">): la prova guarda proprio quella.
+  const chiusura = html.match(/<section id="chiudere">[\s\S]*?<\/section>/);
+  assert.ok(chiusura, "la scheda non ha più la sezione «Come chiudere»: la prova non sa dove guardare");
+  assert.deepEqual(linkServizi(testoDaHtml(chiusura[0])), []);
+  assert.deepEqual(linkServizi(readFileSync(`${SCHEDA}.md`, "utf8")), [], "la nota della scheda manda a /sell chi vuole i servizi");
+});
+
+test("la chiusura di prima, rimessa nella scheda della visita, fa diventare rossa la prova", () => {
+  const html = readFileSync(`${SCHEDA}.html`, "utf8");
+  const rotta = html.replace(/(<section id="chiudere">[\s\S]*?<ol class="passi">)/, `$1\n          ${CHIUSURA_DI_PRIMA}`);
+  assert.notEqual(rotta, html, "non trovo la lista dei passi per chiudere: la prova va riletta");
+  assert.ok(linkServizi(testoDaHtml(rotta)).length > 0, "col link /sell come chiusura per tutti la prova doveva diventare rossa");
+  // E anche una frase che lo dà per la vetrina e per i servizi insieme.
+  assert.ok(linkServizi("Per la vetrina e per i servizi: mycity-marketplace.com/sell.").length > 0);
+});
+
+test("SUL REPO VERO: il PDF della scheda della visita dice la stessa chiusura della pagina", (t) => {
+  const prova = spawnSync("pdftotext", ["-v"], { encoding: "utf8" });
+  if (prova.error) {
+    t.skip("pdftotext non c'è su questa macchina: il PDF non si legge da qui (la pagina sì, nella prova sopra)");
+    return;
+  }
+  const r = spawnSync("pdftotext", ["-layout", `${SCHEDA}.pdf`, "-"], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  // pdftotext va a capo dentro le frasi, anche subito dopo un trattino («mycity-» a fine riga): si rimettono insieme
+  // le righe di uno stesso blocco, e la parola spezzata dopo il trattino.
+  const testo = r.stdout.replace(/-[ \t]*\n[ \t]*(?=\S)/g, "-").split(/\n\s*\n/).map((b) => b.replace(/\s+/g, " ").trim()).join("\n\n");
+  assert.deepEqual(linkServizi(testo).map((d) => d.frase), [], "il PDF manda a /sell chi vuole i servizi: va rifatto dalla pagina");
+  assert.match(testo, /mycity-marketplace\.com\/sell/);
+});
+
+test("una pagina con tanti «<» senza chiusura si legge in fretta (AR-1428)", () => {
+  // Il difetto che tiene (minore, trovato dalla radiografia del perimetro il 06/12/2026): `testoDaHtml` toglieva i
+  // tag con /<[^>]+>/, che su un «<» mai chiuso riparte da ogni «<» e legge tutto il resto del testo. Con 50.000
+  // «<» ci metteva 2,7 secondi (misurati il 06/12), e il tempo cresce col quadrato del testo: il controllo della
+  // scheda poteva restare appeso su una pagina rotta.
+  // Con /<[^<>]+>/ la ricerca si ferma al «<» dopo: 50.000 «<» in pochi millisecondi.
+  const t0 = performance.now();
+  // Senza nessun «>» in tutto il testo: con un «>» in fondo la ricerca vecchia trovava il tag al primo colpo.
+  testoDaHtml("<".repeat(50000) + " fine");
+  const ms = performance.now() - t0;
+  assert.ok(ms < 500, `50.000 «<» letti in ${Math.round(ms)} ms: la ricerca dei tag riparte da capo a ogni «<»`);
+  assert.equal(testoDaHtml("a <b>b</b> < c"), "a b < c", "un «<» da solo, in mezzo al testo, resta");
 });

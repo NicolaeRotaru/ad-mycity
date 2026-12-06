@@ -30,8 +30,8 @@
 // 05/12/2026 verso le 23:00 — Nicola cambia il listino: le tre fasce (Base, Business, Premium) diventano DUE
 // livelli. La versione GRATIS, per sempre, con un limite al mese, e l'ABBONAMENTO unico da 100 euro al mese,
 // tutto illimitato, col primo mese gratis (registro dei fatti: pricing.abbonamento, sdg.abbonamenti). Le
-// cartelle fatte prima scrivono ancora `base`, `business`, `premium`: si leggono, Base e Business come la
-// versione gratis, Premium come l'abbonamento (proposta dell'AD in agenzia.sito-solo-dove-vale-di-piu).
+// cartelle fatte prima scrivono ancora `base`, `business`, `premium`: si leggono, Base come la versione gratis,
+// Business e Premium come l'abbonamento (ID_VECCHI, qui sotto: il perché è lì).
 //
 // I CONTROLLI (se uno fallisce, niente pagine ed exit 1):
 //   ① ogni dato ha uno stato vero (confermato · da_confermare · frammento · non_trovato) e, se non è
@@ -57,7 +57,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { RADICE_REPO, CARTELLE_MEMORIA } from './casa-memoria.mjs';
-import { listinoDalRegistro, importiFuoriListino, FASCIA_VECCHIA_CON_ARTICOLO, PRIMO_MESE_A_META } from './listino-registro.mjs';
+import { listinoDalRegistro, importiFuoriListino, percentualiFuoriListino, fasciaVecchiaNominata, partiConLivello, pagamentoFuoriListino, SENZA_LIMITE, PRIMO_MESE_A_META } from './listino-registro.mjs';
 
 // Il registro dei fatti si LEGGE e basta: questo programma scrive solo nella cartella del cliente.
 const REGISTRO = path.join(RADICE_REPO, CARTELLE_MEMORIA[0], '90-Memoria-AI', 'registro-fatti.json');
@@ -100,8 +100,14 @@ export const FASCE = {
     ],
   },
 };
-/** Gli id delle tre fasce di prima (fino al 05/12/2026) nel «consigliato» di un dati.json vecchio: Base e Business → gratis, Premium → abbonamento. */
-export const ID_VECCHI = { base: 'gratis', business: 'gratis', premium: 'abbonamento' };
+/**
+ * Gli id delle tre fasce di prima (fino al 05/12/2026) nel «consigliato» di un dati.json vecchio: Base → gratis,
+ * Business e Premium → abbonamento. Il Business va all'abbonamento come ha deciso Nicola per l'unico abbonato vero
+ * (pricing.abbonamento: Caffè di Piacenza, che aveva il Business a 200 euro, passa all'abbonamento da 100), e come
+ * propone il brief al sito (consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md). Fino alla seconda passata
+ * il Business andava alla versione gratis: un venditore che consigliava il Business si trovava proposto il gratis.
+ */
+export const ID_VECCHI = { base: 'gratis', business: 'abbonamento', premium: 'abbonamento' };
 /** Il livello di oggi per un id scritto in un dati.json, nuovo o vecchio; `null` se non è nessuno dei due. */
 export const livelloDi = (id) => (Object.hasOwn(FASCE, id ?? '') ? id : ID_VECCHI[id]) ?? null;
 /**
@@ -218,20 +224,23 @@ const proposta = (d) => ({ ...(d?.preventivo ?? {}), ...(d?.proposta ?? {}) });
  * Cosa un livello NON dà, in parole che una frase su misura non può usare (collaudo del 26/11: una fascia
  * prometteva quello che non aveva e passava). La versione gratis ha un limite al mese: niente «illimitato».
  */
-// La versione gratis ha un limite al mese: niente «illimitato».
-const NON_DA_LIMITE = [
-  [/illimitat\w*/i, 'ha un limite al mese'],
-  [/senza (?:alcun |nessun )?limit\w*/i, 'ha un limite al mese'],
-  [/sempre a disposizione/i, 'ha un limite al mese'],
-];
-// Il registro non promette un referente né incontri in nessun livello (collaudo del 05/12/2026). La visita di SDG
-// per le foto e i video invece è vera, ogni mese: quella non si ferma.
+// La versione gratis ha un limite al mese: niente «illimitato», «infiniti», «a volontà» (le parole stanno in
+// cervello/listino-registro.mjs, le stesse del calendario social).
+const NON_DA_LIMITE = SENZA_LIMITE.map((re) => [re, 'ha un limite al mese']);
+// Il registro non promette un referente né incontri in nessun livello (collaudo del 05/12/2026), e nemmeno coi loro
+// sinonimi: una persona dedicata, una riunione (terza passata, 06/12/2026). La visita di SDG per le foto e i video
+// invece è vera, ogni mese: quella non si ferma.
 const NON_PROMESSO = [
   [/\breferent\w*/i, 'il registro non promette un referente in nessun livello'],
   [/\bincontr\w*/i, 'il registro non promette incontri in nessun livello'],
+  [/\briunion\w*/i, 'il registro non promette riunioni in nessun livello'],
+  [/\bpersona\s+(?:dedicat\w*|di riferimento|tutta (?:vostra|per voi|sua))|\baccount manager\b|\bconsulente\s+(?:dedicat\w*|personal\w*)/i, 'il registro non promette una persona dedicata in nessun livello'],
 ];
+// «Una visita nel locale ogni settimana»: con la versione gratis SDG viene per le 30 foto e i 10 video al mese, e il
+// registro non dice visite ogni settimana. «4 contenuti a settimana» invece è il ritmo dei post, ed è giusto.
+const VISITA_SETTIMANALE = /\b(?:visit\w*|passiamo|passa|veniamo|viene|vengono|sopralluog\w*)\b[^.;]{0,40}?(?<!(?:contenuti|post|storie|video|foto)\s)\b(?:ogni|alla|a|per)\s+settimana\b|\bvisit\w*\s+settimanal\w*/i;
 const NON_DA = {
-  gratis: [...NON_DA_LIMITE, ...NON_PROMESSO, [/\b(?:analisi|resoconto|rapporto)\b[^.;]{0,40}?\bogni settimana\b/i, 'il registro non dice ogni quanto arriva l’analisi']],
+  gratis: [...NON_DA_LIMITE, ...NON_PROMESSO, [/\b(?:analisi|resoconto|rapporto)\b[^.;]{0,40}?\bogni settimana\b/i, 'il registro non dice ogni quanto arriva l’analisi'], [VISITA_SETTIMANALE, 'SDG viene per le foto e i video del mese: il registro non dice visite ogni settimana']],
   abbonamento: [...NON_PROMESSO],
 };
 
@@ -287,8 +296,18 @@ function testiAlCliente(d) {
   return out;
 }
 
-/** Di quale livello parla una frase: quello che nomina, se ne nomina uno; se no quello consigliato. */
-const livelloDellaFrase = (frase, consigliato) => (/abbonament/i.test(frase) ? 'abbonamento' : /\bversione gratis\b|\bgratis\b/i.test(frase) ? 'gratis' : consigliato);
+/**
+ * Le parti di una frase da giudicare, ognuna col suo livello: quello che nomina, se ne nomina uno; se no quello
+ * consigliato. «Senza abbonamento» e «non serve l'abbonamento» parlano della versione gratis (nuovo 3 del secondo
+ * collaudo, 06/12/2026: prima ogni frase con «abbonament» si giudicava col metro dell'abbonamento, anche quando lo
+ * negava). Una frase che nomina tutti e due i livelli si giudica parte per parte (cervello/listino-registro.mjs).
+ */
+function partiDaGiudicare(frase, consigliato) {
+  const parti = partiConLivello(frase, consigliato);
+  const nominati = new Set(parti.map((p) => p.nominato).filter(Boolean));
+  if (nominati.size <= 1) return [{ testo: frase, livello: [...nominati][0] ?? consigliato }];
+  return parti.map((p) => ({ testo: p.testo, livello: p.livello }));
+}
 
 export function controlla(d, canoni, pagamento) {
   const errori = [];
@@ -350,9 +369,14 @@ export function controlla(d, canoni, pagamento) {
           for (const x of importiFuoriListino(frase, canone)) errori.push(`prezzo vecchio o sbagliato nel testo «${dove}»: «${x.importo}» in «${frase.slice(0, 80)}» (${x.perche}; oggi la versione gratis costa 0 e l’abbonamento ${canone} euro al mese, col primo mese gratis)`);
         }
       }
+      // La percentuale sul venduto è quella del registro: «il 15% su quello che vendete» no (terza passata, 06/12/2026).
+      for (const frase of frasiDi(t)) {
+        for (const x of percentualiFuoriListino(frase, canoni.commissione)) errori.push(`percentuale sbagliata nel testo «${dove}»: «${x.importo}» in «${frase.slice(0, 80)}» (${x.perche})`);
+      }
       if (PRIMO_MESE_A_META.test(t)) errori.push(`primo mese a metà nel testo «${dove}»: «${t.match(PRIMO_MESE_A_META)[0]}» (dal 05/12/2026 il primo mese dell’abbonamento è gratis)`);
-      const vecchia = t.match(FASCIA_VECCHIA_CON_ARTICOLO);
-      if (vecchia) errori.push(`fascia di prima nel testo «${dove}»: «${vecchia[0]}» (dal 05/12/2026 ci sono la versione gratis e l’abbonamento, le tre fasce non si vendono più)`);
+      // Le fasce si riconoscono anche senza articolo: «l'abbonamento Premium», «Business 200 €» (terza passata, 06/12/2026).
+      const vecchia = fasciaVecchiaNominata(t);
+      if (vecchia) errori.push(`fascia di prima nel testo «${dove}»: «${vecchia}» (dal 05/12/2026 ci sono la versione gratis e l’abbonamento, le tre fasce non si vendono più)`);
     }
   }
   // ④ piano editoriale = promessa del livello consigliato
@@ -384,10 +408,21 @@ export function controlla(d, canoni, pagamento) {
   // ⑤bis le promesse negli altri testi per il cliente: ogni frase si giudica col livello che nomina, se no con quello
   // consigliato. «L’abbonamento è tutto illimitato» passa anche se si consiglia la versione gratis.
   for (const [t, dove] of testiAlCliente(d)) {
-    for (const frase of frasiDi(t)) errori.push(...promesseSbagliate(livelloDellaFrase(frase, livello ?? 'gratis'), frase, dove, 'promessa'));
+    for (const frase of frasiDi(t)) {
+      for (const p of partiDaGiudicare(frase, livello ?? 'gratis')) {
+        for (const e of promesseSbagliate(p.livello, p.testo, dove, 'promessa')) if (!errori.includes(e)) errori.push(e);
+      }
+    }
   }
-  // ⑥ come si paga: dal registro dei fatti, mai scritto a memoria
+  // ⑥ come si paga: dal registro dei fatti, mai scritto a memoria. Il testo arriva al cliente parola per parola,
+  // quindi si confronta col listino: ogni importo è 0 o il canone, il primo mese è gratis e non si paga prima, la
+  // versione gratis non si paga (terza passata, 06/12/2026: col canone a 120 e sdg.pagamento a 100 la stessa pagina
+  // diceva tutti e due i numeri, e il testo vecchio «al primo servizio» passava).
   if (!pagamento) errori.push('registro dei fatti: non trovo come si paga l’abbonamento (sdg.pagamento)');
+  else if (canoni) {
+    const listino = { canone: canoni.abbonamento == null ? null : canoni.abbonamento / 100, primoMeseGratis: canoni.primoMeseGratis === true, forma: true };
+    for (const p of pagamentoFuoriListino(pagamento, listino)) errori.push(`registro dei fatti: ${p} (sdg.pagamento va nella proposta parola per parola: si corregge il fatto, con Nicola)`);
+  }
   return errori;
 }
 

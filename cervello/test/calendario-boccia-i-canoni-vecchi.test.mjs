@@ -84,3 +84,38 @@ test("il canone dell'abbonamento di oggi, 100 € al mese, passa, ed esce 0", ()
     assert.equal(stato, 0, `«${giusto}» è giusto, il controllo doveva uscire 0:\n${uscita}`);
   }
 });
+
+// Terza passata (06/12/2026), nuovo 5 e 6 del secondo collaudo: passavano con uscita 0 le fasce senza articolo, il
+// canone senza il simbolo, «foto illimitate» detto della versione gratis, «infiniti» e una percentuale diversa da
+// quella del registro. Il canone e la percentuale adesso il controllo li legge dal registro dei fatti.
+test("fasce senza articolo, canone senza €, «illimitate» nella versione gratis e percentuali sbagliate fermano il calendario (terza passata)", () => {
+  const casi = [
+    ["Con la fascia Business hai i video.", /fascia di prima/],
+    ["Scegli l'abbonamento Business.", /fascia di prima/],
+    ["L'abbonamento Premium a 300 al mese.", /fascia di prima/],
+    ["L'abbonamento costa 300 al mese.", new RegExp(ERRORE)],
+    ["La versione gratis ha foto illimitate.", /la versione gratis ha un limite al mese/],
+    ["Con la versione gratis i post sono infiniti.", /la versione gratis ha un limite al mese/],
+    ["Si parte senza abbonamento: foto e video illimitati.", /la versione gratis ha un limite al mese/],
+    ["Il 15% su quello che vendi.", /percentuale sbagliata/],
+  ];
+  for (const [testo, errore] of casi) {
+    const { uscita, stato } = controllaConDidascalia(testo);
+    assert.match(uscita, errore, `«${testo}» doveva essere bocciato`);
+    assert.equal(stato, 1, `«${testo}»: il controllo doveva uscire 1`);
+  }
+});
+
+test("le frasi giuste sulla versione gratis, l'abbonamento e il 10% restano verdi (terza passata)", () => {
+  for (const giusto of [
+    "Gratis per sempre, o tutto illimitato a 100 € al mese.",
+    "Gratis per sempre, oppure tutto illimitato. Il primo mese è gratis.",
+    "L'abbonamento è tutto illimitato, e il primo mese è gratis.",
+    "Il 10% solo sui prodotti venduti tramite MyCity.",
+    "Glovo prende il 30% su ogni ordine.",
+    "Colleghiamo la pagina a Meta Business Suite.",
+  ]) {
+    const { uscita, stato } = controllaConDidascalia(giusto);
+    assert.equal(stato, 0, `«${giusto}» è giusto, il controllo doveva uscire 0:\n${uscita}`);
+  }
+});

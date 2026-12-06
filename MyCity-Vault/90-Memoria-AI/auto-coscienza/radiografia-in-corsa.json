@@ -1,45 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-05 12:23",
+  "aggiornato": "2026-12-06 01:08",
   "scansioni": [
-    {
-      "quando": "2026-09-08 08:33",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-950"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/censimento-guardiani.mjs": "e616b8e5381f",
-        "cervello/chiudi-sito.mjs": "7a980de9ad55",
-        "cervello/entrate-senza-cancello.mjs": "2264a1a31b3f",
-        "cervello/serratura-ramo.mjs": "0c0404f5febb"
-      }
-    },
-    {
-      "quando": "2026-09-08 10:11",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-952"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/censimento-guardiani.mjs": "e616b8e5381f",
-        "cervello/chiudi-sito.mjs": "9cc81b4f5998",
-        "cervello/entrate-senza-cancello.mjs": "2264a1a31b3f",
-        "cervello/serratura-ramo.mjs": "0c0404f5febb"
-      }
-    },
     {
       "quando": "2026-09-08 11:30",
       "casa": "marketplace",
@@ -7866,6 +7828,41 @@
       "nota": "",
       "file": {
         "components/seller/SellerShell.tsx": "a9f1e812320a"
+      }
+    },
+    {
+      "quando": "2026-12-06 01:08",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "builder-automazioni",
+      "trovati": 1,
+      "schede": [
+        "AR-1428"
+      ],
+      "nota": "riletti listino-registro, kit-visita-check, mappa-azienda, scheda-cliente: nessun segreto, nessuna scrittura nuova (scheda-cliente esce 1 prima di scrivere), una lettura del registro con ripiego; misurate tutte le regole su testi lunghi patologici: una sola quadratica, corretta",
+      "file": {
+        "cervello/kit-visita-check.mjs": "6b02331f16a2",
+        "cervello/listino-registro.mjs": "9f004761b6eb",
+        "cervello/mappa-azienda.mjs": "f0b3c0cf70fd",
+        "cervello/scheda-cliente.mjs": "9b6784c511dd"
+      }
+    },
+    {
+      "quando": "2026-12-06 01:08",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "builder-automazioni",
+      "trovati": 1,
+      "schede": [
+        "AR-1429"
+      ],
+      "nota": "riletta la guida scheda-da-foto contro il programma: la mappa delle fasce vecchie era rimasta quella di prima, corretta",
+      "file": {
+        ".claude/skills/scheda-da-foto/SKILL.md": "a986b1ddb687"
       }
     }
   ]

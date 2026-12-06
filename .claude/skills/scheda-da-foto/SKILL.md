@@ -91,8 +91,9 @@ Così due sessioni diverse consegnano la stessa forma, e i controlli non dipendo
    proposta se ne manca una, se sono uguali, se la versione gratis promette «illimitato», o se i suoi numeri non
    sono quelli di Nicola (15 contenuti o 4 a settimana, una storia al giorno, 30 foto, 10 video). Nei testi
    liberi ferma anche i nomi delle tre fasce di prima, il «primo mese a metà» e ogni canone che non sia 0 o 100
-   euro al mese. Le cartelle fatte prima del 05/12 con `base`, `business`, `premium` si leggono ancora (Base e
-   Business come versione gratis, Premium come abbonamento), ma le frasi coi numeri vecchi vanno riscritte.
+   euro al mese. Le cartelle fatte prima del 05/12 con `base`, `business`, `premium` si leggono ancora (Base
+   come versione gratis, Business e Premium come abbonamento: chi pagava una fascia passa all'abbonamento, come
+   Caffè di Piacenza), ma le frasi coi numeri vecchi vanno riscritte.
    Una quantità che Nicola non ha detto non si scrive nella proposta: nei testi interni si scrive «da
    confermare con Nicola».
 6. **Genera e controlla:** `node cervello/scheda-cliente.mjs consegne/clienti/<cartella>`. Deve stampare ✓.

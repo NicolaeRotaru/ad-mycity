@@ -5,7 +5,16 @@
 // Uso: node controlla-calendario.mjs <calendario.json> [--da AAAA-MM-GG --a AAAA-MM-GG] [--campagna mycity-2027-01] [--riserve | --aggiunta]
 // Esce 0 se è tutto a posto, 1 se c'è anche un solo errore. Gli avvisi non fanno uscire 1.
 import { readFileSync } from 'node:fs';
-import { importiFuoriListino, FASCIA_VECCHIA_CON_ARTICOLO, PRIMO_MESE_A_META } from '../../cervello/listino-registro.mjs';
+import { fileURLToPath } from 'node:url';
+import { listinoDalRegistro, importiFuoriListino, percentualiFuoriListino, fasciaVecchiaNominata, senzaLimiteNelGratis, PRIMO_MESE_A_META } from '../../cervello/listino-registro.mjs';
+
+// Il canone e la percentuale si leggono dal registro dei fatti, mai scritti qui (terza passata, 06/12/2026: fino
+// alla seconda il canone era un 100 fisso). Se il registro non li dà, il controllo è cieco e lo dice: esce 1.
+const REGISTRO = fileURLToPath(new URL('../../MyCity-Vault/90-Memoria-AI/registro-fatti.json', import.meta.url));
+let LISTINO = null;
+try { LISTINO = listinoDalRegistro(JSON.parse(readFileSync(REGISTRO, 'utf8'))); } catch { LISTINO = null; }
+const CANONE = LISTINO?.forma ? LISTINO.canone : null;
+const COMMISSIONE = LISTINO?.commissione ?? null;
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const file = process.argv[2];
@@ -18,16 +27,20 @@ if (!Array.isArray(voci)) { console.error('il calendario deve essere un array');
 
 const errori = [], avvisi = [];
 const err = (id, m) => errori.push(`${id}: ${m}`), avv = (id, m) => avvisi.push(`${id}: ${m}`);
+if (CANONE == null || COMMISSIONE == null) err('registro', `dal registro dei fatti non escono il canone dell'abbonamento o la percentuale (pricing.abbonamento, sdg.abbonamenti, pricing.commissione): il controllo dei prezzi sarebbe cieco${LISTINO?.problemi?.length ? `. Dal registro: ${LISTINO.problemi.map((p) => p.messaggio).join('; ')}` : ''}`);
+// La versione gratis nominata in chiaro: «versione gratis», «senza abbonamento». «Ritiro gratis» o «stare su MyCity è
+// gratis» parlano d'altro, e lì «senza limiti» può essere giusto.
+const GRATIS_DEI_SERVIZI = /\bversione gratis\b|\blivello gratis\b|\bgratis per sempre\b|\bservizi gratis\b|\bsenza (?:l['’]\s*)?abbonamento\b|\bnon serve (?:l['’]\s*)?abbonamento\b/i;
 const parole = (s) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const SCHERMO_VIETATO = /\[DA VALIDARE\]|\{\{|\}\}|TODO|XXX/;
 const CARTA = /carta di credito|con la carta|paghi con carta|pagamento con carta|bancomat/i;
 const AI_SDG = /\bAI\b|\bA\.I\.|intelligenza artificiale|\bIA\b/;
 const NOMI_SDG = /tropico|ora del gusto|pane quotidiano|ragazzetta|dolce dispensa|frolla couture/i;
-// 05/12/2026: listino nuovo (pricing.abbonamento): versione gratis e un abbonamento solo da 100 €. I canoni vecchi (50, 150, 200, 300) non passano più.
-const PREZZI_OK = new Set(['1', '3', '4', '5', '6', '10', '100']) // servizi: consegna 3 € +1 € a negozio, soglia 10 €, abbonamento;
+// 05/12/2026: listino nuovo (pricing.abbonamento): versione gratis e un abbonamento solo, col canone del registro. I canoni vecchi (50, 150, 200, 300) non passano più.
+const PREZZI_OK = new Set(['1', '3', '4', '5', '6', '10', ...(CANONE == null ? [] : [String(CANONE)])]); // consegna 3 € +1 € a negozio, soglia 10 €, il canone
 // Collaudo del 05/12/2026: il prezzo col simbolo davanti («€ 300», «€300») e quello scritto alla buona («100 € al
 // giorno», «il primo mese 50») passavano. La regola comune sta in cervello/listino-registro.mjs (la stessa della
-// proposta e del foglio della visita); qui il canone è 100 come in PREZZI_OK. Le frasi della consegna hanno i loro
+// proposta e del foglio della visita); il canone è quello del registro, come in PREZZI_OK. Le frasi della consegna hanno i loro
 // prezzi (3 €, 1 € a negozio, soglia 10 €), che PREZZI_OK già ammette: non si leggono come canoni.
 const IMPORTO = /(?<![\d.,])(?:€\s?(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s?(?:€|euro\b))/gi;
 const CONSEGNA = /consegn|ritir|soglia|spesa minima|negozio in più|negozi in più/i;
@@ -105,11 +118,16 @@ for (const v of voci) {
   // sono pezzi diversi, e non fanno una frase sul primo mese a metà.
   for (const frase of tuttoTesto.split(/(?<=[.!?])\s+|\n/)) {
     if (PRIMO_MESE_A_META.test(frase)) err(id, `primo mese a metà: «${frase.match(PRIMO_MESE_A_META)[0]}» (dal 05/12/2026 il primo mese dell’abbonamento è gratis, pricing.abbonamento)`);
+    // Terza passata (06/12/2026, nuovo 5 e 6 del secondo collaudo): la percentuale sul venduto è quella del registro, e
+    // la versione gratis non ha niente «illimitato» o «infinito».
+    for (const x of percentualiFuoriListino(frase, COMMISSIONE)) err(id, `percentuale sbagliata: «${x.importo}» (${x.perche})`);
+    if (GRATIS_DEI_SERVIZI.test(frase)) for (const x of senzaLimiteNelGratis(frase)) err(id, `la versione gratis ha un limite al mese (pricing.abbonamento): «${x.parola}» in «${x.parte}»`);
     if (CONSEGNA.test(frase)) continue;
-    for (const x of importiFuoriListino(frase, 100)) err(id, `prezzo non del listino dei servizi: «${x.importo}» (${x.perche})`);
+    for (const x of importiFuoriListino(frase, CANONE)) err(id, `prezzo non del listino dei servizi: «${x.importo}» (${x.perche})`);
   }
-  const fascia = tuttoTesto.match(FASCIA_VECCHIA_CON_ARTICOLO);
-  if (fascia) err(id, `fascia di prima: «${fascia[0]}» (dal 05/12/2026 ci sono la versione gratis e l’abbonamento, le tre fasce non si vendono più)`);
+  // Le fasce anche senza articolo: «la fascia Business», «l'abbonamento Premium», «Premium a 300 al mese».
+  const fascia = fasciaVecchiaNominata(tuttoTesto);
+  if (fascia) err(id, `fascia di prima: «${fascia}» (dal 05/12/2026 ci sono la versione gratis e l’abbonamento, le tre fasce non si vendono più)`);
   if (/scattiDG/i.test(tuttoTesto)) err(id, 'scattiDG: dal 05/12/2026 l’agenzia si chiama SDG (agenzia.nome)');
   if (v.marchio === 'sdg') {
     if (AI_SDG.test(tuttoTesto)) err(id, 'SDG non parla di «AI»');

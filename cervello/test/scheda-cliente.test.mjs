@@ -215,7 +215,8 @@ test('④ il piano editoriale mantiene la promessa del livello consigliato', () 
   assert.deepEqual(controlla(a, CANONI, PAGAMENTO), []);
   a.proposta.piano.righe.pop();
   assert.ok(controlla(a, CANONI, PAGAMENTO).some((e) => e.includes('meno dei 15 della versione gratis')));
-  // Gli id di prima si leggono: Premium vale come abbonamento, Business come versione gratis.
+  // Gli id di prima si leggono: Base vale come versione gratis, Business e Premium come abbonamento (terza passata:
+  // chi pagava una fascia passa all'abbonamento). Che Business porti all'abbonamento lo prova «⑪ terza passata».
   const p = copia(leggi(CLIENTI[0]));
   p.consigliato = 'premium';
   assert.deepEqual(controlla(p, CANONI, PAGAMENTO), []);
@@ -304,6 +305,81 @@ test('⑦ la proposta: prezzi, cosa cambia fra gratis e abbonamento, come si pag
   fs.rmSync(tmp, { recursive: true, force: true });
 });
 
+// ⑦bis — COME SI PAGA ARRIVA AL CLIENTE PAROLA PER PAROLA (terza passata, 06/12/2026). Il difetto che tiene, grave:
+// il testo di `sdg.pagamento` finisce nella proposta tale e quale, e nessuno lo confrontava col listino. Il secondo
+// collaudo ha messo il canone a 120 nei due fatti dell'abbonamento e nel programma, lasciando `sdg.pagamento` com'era:
+// il programma usciva 0 e la stessa pagina diceva «120 € al mese» e «L'abbonamento da 100 euro al mese». E col testo
+// vecchio, «paga in contanti al primo servizio», cioè dentro il mese gratis, usciva 0 lo stesso. Queste prove fanno
+// girare il programma vero, da una copia in una cartella temporanea (il programma ricava il registro da dove sta: una
+// prova che gli cambia il registro vicino non deve toccare quello vero), e guardano l'uscita e le pagine scritte.
+// Togliendo da `controlla` il confronto di sdg.pagamento col listino, le due prove rosse escono 0 e falliscono.
+/** Il programma vero in una cartella temporanea, col registro cambiato da `cambiaRegistro` e il programma da `cambiaProgramma`. */
+function programmaInCopia({ cambiaRegistro = (r) => r, cambiaProgramma = (s) => s, cambiaDati = (t) => t } = {}) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pagamento-'));
+  fs.mkdirSync(path.join(tmp, 'cervello'));
+  for (const f of ['scheda-cliente.mjs', 'casa-memoria.mjs', 'listino-registro.mjs']) {
+    const sorgente = fs.readFileSync(path.join(RADICE, 'cervello', f), 'utf8');
+    fs.writeFileSync(path.join(tmp, 'cervello', f), f === 'scheda-cliente.mjs' ? cambiaProgramma(sorgente) : sorgente);
+  }
+  fs.mkdirSync(path.join(tmp, 'MyCity-Vault', '90-Memoria-AI'), { recursive: true });
+  fs.writeFileSync(path.join(tmp, 'MyCity-Vault', '90-Memoria-AI', 'registro-fatti.json'), JSON.stringify(cambiaRegistro(copia(REGISTRO))));
+  const cliente = path.join(tmp, 'cliente');
+  fs.mkdirSync(cliente);
+  fs.writeFileSync(path.join(cliente, 'dati.json'), cambiaDati(fs.readFileSync(path.join(RADICE, CLIENTI[0]), 'utf8')));
+  let stato = 0;
+  let uscita = '';
+  try {
+    uscita = execFileSync(process.execPath, [path.join(tmp, 'cervello', 'scheda-cliente.mjs'), cliente], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  } catch (e) {
+    stato = e.status ?? 1;
+    uscita = `${e.stdout ?? ''}${e.stderr ?? ''}`;
+  }
+  const pagine = fs.readdirSync(cliente).filter((f) => f.endsWith('.html'));
+  fs.rmSync(tmp, { recursive: true, force: true });
+  return { stato, uscita, pagine };
+}
+const conPagamento = (testo) => (r) => conFatto('sdg.pagamento', () => testo, r);
+
+test('⑦bis il canone a 120 nei due fatti e nel programma, con sdg.pagamento che dice ancora 100: niente proposta, exit 1', () => {
+  // Il banco: col registro e il programma veri il programma scrive le tre pagine ed esce 0.
+  const vero = programmaInCopia();
+  assert.equal(vero.stato, 0, vero.uscita);
+  assert.deepEqual(vero.pagine.sort(), ['bozza-sito.html', 'proposta.html', 'scheda.html']);
+  const centoventi = programmaInCopia({
+    cambiaRegistro: (r) => conFatto('pricing.abbonamento', (v) => v.replace('uno solo: 100 euro al mese', 'uno solo: 120 euro al mese'), conFatto('sdg.abbonamenti', (v) => v.replace('unico da 100 euro al mese', 'unico da 120 euro al mese'), r)),
+    cambiaProgramma: (s) => { const t = s.replace("centesimi: 10000, primoMeseGratis: true", "centesimi: 12000, primoMeseGratis: true"); assert.notEqual(t, s, 'il programma ha cambiato forma: la prova non sa più dove mettere il canone'); return t; },
+    // Chi cambia il canone aggiorna anche i testi del venditore: l'unico 100 che resta è quello di sdg.pagamento.
+    cambiaDati: (t) => t.replaceAll('100 euro', '120 euro'),
+  });
+  assert.match(PAGAMENTO, /100 euro al mese/, 'sdg.pagamento non dice più «100 euro al mese»: la prova va riletta');
+  assert.equal(centoventi.stato, 1, `doveva fermarsi: sdg.pagamento dice 100 e il canone è 120\n${centoventi.uscita}`);
+  assert.match(centoventi.uscita, /sdg\.pagamento dice «100 euro»/);
+  assert.deepEqual(centoventi.pagine, [], 'con un problema non si scrive nessuna pagina');
+});
+
+test('⑦bis un sdg.pagamento che contraddice il primo mese gratis o la versione gratis ferma la proposta', () => {
+  // Il testo vecchio del fatto (caccia del 05/12/2026 23:46), copiato com'è: si pagava «al primo servizio».
+  const vecchio = 'Per ora l’abbonamento si paga in contanti, di persona: il pagamento online sul sito arriva più avanti. Chi si iscrive a distanza paga in contanti al primo servizio, a chi va comunque sul posto (per esempio SDG per le foto e i video): Nicola non va dal cliente.';
+  const r = programmaInCopia({ cambiaRegistro: conPagamento(vecchio) });
+  assert.equal(r.stato, 1, `il testo vecchio doveva fermare la proposta\n${r.uscita}`);
+  assert.match(r.uscita, /primo mese dell’abbonamento è gratis/);
+  assert.match(r.uscita, /«al primo servizio»/);
+  assert.deepEqual(r.pagine, []);
+  // Le altre contraddizioni, a livello di funzione: si paga subito, la versione gratis si paga, un canone diverso.
+  const d = leggi(CLIENTI[0]);
+  for (const [testo, atteso] of [
+    [PAGAMENTO.replace('dal secondo mese si paga', 'si paga subito'), /«subito»/],
+    [`${PAGAMENTO} Anche la versione gratis si paga in contanti, a fine mese.`, /fa pagare la versione gratis/],
+    [PAGAMENTO.replace('100 euro al mese', '150 euro al mese'), /«150 euro»/],
+    [PAGAMENTO.replace('ha il primo mese gratis', 'ha il primo mese a metà prezzo'), /primo mese/],
+  ]) {
+    assert.notEqual(testo, PAGAMENTO, 'il fatto sdg.pagamento ha cambiato parole: la prova va riletta');
+    const e = controlla(d, CANONI, testo);
+    assert.ok(e.some((x) => x.includes('sdg.pagamento') && atteso.test(x)), `«${testo}»: ${e.join(' | ')}`);
+  }
+  assert.deepEqual(controlla(d, CANONI, PAGAMENTO), [], 'il testo di oggi passa');
+});
+
 test('⑧ dopo il sì: i dati per il flusso 20 sono solo quelli pubblici, mai un sito non confermato', () => {
   const d = leggi(CLIENTI[0]);
   const x = datiIscrizione(d);
@@ -369,6 +445,43 @@ test('⑨ dal collaudo del 26/11: promesse sbagliate, iscrizione pulita, dati ve
   assert.deepEqual(controlla(misto, CANONI, PAGAMENTO), [], 'aggiungere solo proposta.su_misura a un dati.json vecchio basta');
   // su telefono il consigliato si vede anche senza l'intestazione
   assert.match(paginaProposta(d, PAGAMENTO), /data-l="Gratis · consigliato"/);
+});
+
+test('⑪ terza passata (minori del secondo collaudo): chi nega l’abbonamento parla del gratis, i sinonimi, le percentuali, le fasce senza articolo', () => {
+  const rompi = (consigliato, cambia) => { const d = copia(leggi(CLIENTI[2])); d.consigliato = consigliato; cambia(d); return controlla(d, CANONI, PAGAMENTO); };
+  // Nuovo 3: le due frasi del collaudo, verdi perché «abbonament» faceva scegliere il metro dell'abbonamento.
+  for (const consigliato of ['gratis', 'abbonamento']) {
+    const a = rompi(consigliato, (d) => { d.perche_consigliato_cliente = 'Si parte senza abbonamento: foto e video illimitati.'; });
+    assert.ok(a.some((e) => e.includes('la versione gratis non dà «illimitati»')), `${consigliato}: ${a.join(' | ')}`);
+    const b = rompi(consigliato, (d) => { d.perche_consigliato_cliente = 'Non serve l’abbonamento: 60 foto e 20 video al mese anche gratis.'; });
+    assert.ok(b.some((e) => e.includes('«60 foto» con la versione gratis')) && b.some((e) => e.includes('«20 video» con la versione gratis')), `${consigliato}: ${b.join(' | ')}`);
+  }
+  // Una frase coi due livelli si giudica parte per parte.
+  const m = rompi('abbonamento', (d) => { d.perche_consigliato_cliente = 'Con la versione gratis 60 foto al mese, con l’abbonamento tutto illimitato.'; });
+  assert.ok(m.some((e) => e.includes('«60 foto» con la versione gratis')), m.join(' | '));
+  // Nuovo 6: i sinonimi.
+  const casi = [
+    ['gratis', 'Con la versione gratis una visita nel locale ogni settimana.', /visite ogni settimana/],
+    ['gratis', 'Con la versione gratis avete una persona dedicata.', /persona dedicata/],
+    ['gratis', 'Con la versione gratis post infiniti.', /«infiniti»/],
+    ['abbonamento', 'Con l’abbonamento tutto illimitato, e una riunione al mese.', /riunioni/],
+  ];
+  for (const [consigliato, frase, atteso] of casi) {
+    const e = rompi(consigliato, (d) => { d.perche_consigliato_cliente = frase; });
+    assert.ok(e.some((x) => atteso.test(x)), `«${frase}»: ${e.join(' | ')}`);
+  }
+  // Nuovo 5, nella proposta: la percentuale e le fasce senza articolo.
+  const p = rompi('gratis', (d) => { d.proposta.cosa_facciamo[0].con_noi = 'Il 15% su quello che vendete tramite MyCity.'; });
+  assert.ok(p.some((e) => e.startsWith('percentuale sbagliata') && e.includes('«15%»')), p.join(' | '));
+  const f = rompi('gratis', (d) => { d.obiezioni = [{ obiezione: 'Cosa mi consigliate?', risposta: 'Vi consigliamo l’abbonamento Premium.' }]; });
+  assert.ok(f.some((e) => e.startsWith('fascia di prima') && e.includes('abbonamento Premium')), f.join(' | '));
+  // Le frasi giuste restano verdi.
+  for (const frase of ['L’abbonamento è tutto illimitato, e il primo mese è gratis.', 'Tutto illimitato, con l’abbonamento.', 'Sui prodotti venduti tramite MyCity resta il 10%.', 'SDG viene una volta al mese per le 30 foto e i 10 video, e i post sono 4 a settimana.', 'La scheda Google Business la sistemiamo noi.']) {
+    assert.deepEqual(rompi('gratis', (d) => { d.perche_consigliato_cliente = frase; }), [], frase);
+  }
+  // n.11: il «consigliato» Business di un dati.json vecchio è l'abbonamento, come per Caffè di Piacenza.
+  const vecchio = copia(leggi(CLIENTI[0])); vecchio.consigliato = 'business';
+  assert.match(paginaProposta(vecchio, PAGAMENTO), /data-l="Abbonamento · consigliato"/);
 });
 
 test('⑩ i testi dei due livelli usano solo le quantità di Nicola (05/12/2026), e le condizioni il primo mese gratis', () => {

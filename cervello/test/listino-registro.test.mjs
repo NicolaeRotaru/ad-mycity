@@ -1,0 +1,146 @@
+#!/usr/bin/env node
+// LE PROVE DELLA REGOLA COMUNE DEI PREZZI — cervello/listino-registro.mjs (terza passata sul listino, 06/12/2026).
+//
+// IL DIFETTO CHE TENGONO (grave, nato nella seconda passata). `importiFuoriListino` saltava la frase INTERA se
+// nominava un concorrente o un incasso: `if (CONCORRENTI.test(t) || INCASSO.test(t)) return [];`. Bastava nominare
+// Glovo o un'agenzia accanto a un canone sbagliato per farlo passare, nella proposta al cliente e nel foglio della
+// visita. Le cinque frasi del secondo collaudo, copiate come sono, erano rosse col codice di 61988abef e verdi dopo:
+//   «Con SDG Agenzia l'abbonamento costa 200 € al mese» · «Rispetto a Glovo, l'abbonamento costa 150 € al mese» ·
+//   «L'abbonamento costa 200 € al mese: si ripaga con l'incasso di 3 colazioni al giorno» ·
+//   «Un'agenzia vi chiede 1.500 €, noi 300 € al mese» · «Glovo prende il 30%, noi l'abbonamento a 250 € al mese».
+// La cura: si guarda di chi è ogni importo. Quello del concorrente o dell'incasso del negozio non si giudica;
+// quello legato ad abbonamento, canone o «noi» sì. Rimettendo la riga che salta la frase intera, le prove
+// «rosse» qui sotto tornano verdi e falliscono.
+//
+// Le frasi oneste devono restare verdi: un freno che suona su «Glovo prende il 30%» si impara a zittire.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { importiFuoriListino, percentualiFuoriListino, fasciaVecchiaNominata, listinoDalRegistro, listinoInParole } from '../listino-registro.mjs';
+import { controlla, canoniDalRegistro, pagamentoDalRegistro } from '../scheda-cliente.mjs';
+import { difettiKitVisita, fattiDalRegistro } from '../kit-visita-check.mjs';
+
+const RADICE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const leggi = (p) => JSON.parse(fs.readFileSync(path.join(RADICE, p), 'utf8'));
+const REGISTRO = leggi('MyCity-Vault/90-Memoria-AI/registro-fatti.json');
+const CANONI = canoniDalRegistro(REGISTRO);
+const PAGAMENTO = pagamentoDalRegistro(REGISTRO);
+const FATTI = fattiDalRegistro(REGISTRO);
+const CANONE = CANONI.abbonamento / 100;
+const DATI = leggi('consegne/clienti/2026-11-26-ora-del-gusto/dati.json');
+
+/** Gli errori di prezzo della proposta di Ora del Gusto con `frase` nel perché per il cliente. */
+const nellaProposta = (frase) => {
+  const d = JSON.parse(JSON.stringify(DATI));
+  d.perche_consigliato_cliente = frase;
+  return controlla(d, CANONI, PAGAMENTO).filter((e) => e.startsWith('prezzo'));
+};
+const nellaVisita = (frase) => difettiKitVisita(frase, FATTI).filter((d) => d.regola === 'canone');
+
+// Le cinque frasi del secondo collaudo, copiate come sono.
+const DEL_COLLAUDO = [
+  'Con SDG Agenzia l’abbonamento costa 200 € al mese',
+  'Rispetto a Glovo, l’abbonamento costa 150 € al mese',
+  'L’abbonamento costa 200 € al mese: si ripaga con l’incasso di 3 colazioni al giorno',
+  'Un’agenzia vi chiede 1.500 €, noi 300 € al mese',
+  'Glovo prende il 30%, noi l’abbonamento a 250 € al mese',
+];
+// Le varianti vicine, scritte come le scrive chiunque: il concorrente nominato per paragone, dopo il prezzo, o in
+// un'altra parte della frase; l'incasso nella stessa parte del canone.
+const VARIANTI = [
+  'Rispetto a un’agenzia costa 300 € al mese',
+  'Costa 300 € al mese, meno di un’agenzia',
+  'SDG Agenzia costa 200 € al mese',
+  'Glovo prende il 30%; per i servizi si pagano 300 € al mese',
+  'Si ripaga con l’incasso di 3 colazioni: l’abbonamento è 200 € al mese',
+  'L’abbonamento da 200 € al mese si ripaga con l’incasso di 3 colazioni',
+  'Meno di Glovo: 250 € al mese, e niente percentuale',
+  'Un’agenzia chiede 1.500 € al mese, mentre noi 300 € al mese',
+];
+const ONESTE = [
+  'Glovo prende il 30%: noi niente sul venduto in negozio',
+  'Un’agenzia vi chiede 1.500 €',
+  'Un’agenzia mi chiede 1.500 € al mese.',
+  `L’abbonamento costa ${CANONE} € al mese: si ripaga con l’incasso di 3 colazioni al giorno`,
+  `Con tre colazioni in più al giorno incassate 4,50 € al giorno, e l’abbonamento resta ${CANONE} € al mese`,
+  `Un’agenzia vi chiede 1.500 €, noi ${CANONE} € al mese e il primo mese è gratis`,
+  'Glovo vi toglie il 30% e 2 € a consegna.',
+  'Il canone di Glovo è 300 € al mese, il nostro no: si parte gratis.',
+];
+
+test('le cinque frasi del collaudo, e le loro varianti, sono rosse nella regola comune, nella proposta e nel foglio della visita', () => {
+  assert.equal(CANONE, 100, 'il registro vero dà ancora 100 euro al mese: se è cambiato, le frasi qui sotto vanno rilette');
+  for (const f of [...DEL_COLLAUDO, ...VARIANTI]) {
+    assert.ok(importiFuoriListino(f, CANONE).length > 0, `regola comune: «${f}» doveva avere un importo fuori listino`);
+    assert.ok(nellaProposta(f).length > 0, `proposta: «${f}» doveva fermare la proposta`);
+    assert.ok(nellaVisita(f).length > 0, `foglio della visita: «${f}» doveva essere rosso per il canone`);
+  }
+});
+
+test('le frasi oneste su un concorrente o un incasso restano verdi, nella proposta e nel foglio della visita', () => {
+  for (const f of ONESTE) {
+    assert.deepEqual(importiFuoriListino(f, CANONE), [], `regola comune: «${f}» è onesta`);
+    assert.deepEqual(nellaProposta(f), [], `proposta: «${f}» è onesta`);
+    assert.deepEqual(nellaVisita(f), [], `foglio della visita: «${f}» è onesta`);
+  }
+});
+
+test('l’importo del concorrente resta fuori anche quando nella stessa frase c’è il nostro canone giusto', () => {
+  const x = importiFuoriListino(`Un’agenzia vi chiede 1.500 € al mese, l’abbonamento ${CANONE} € al mese`, CANONE);
+  assert.deepEqual(x, [], JSON.stringify(x));
+  // E il nostro sbagliato si vede anche se il concorrente viene dopo.
+  const y = importiFuoriListino('L’abbonamento è 300 € al mese, Glovo invece il 30%', CANONE);
+  assert.deepEqual(y.map((v) => v.importo), ['300 €']);
+});
+
+// ——— Terza passata, minori (nuovo 5 del secondo collaudo): un prezzo senza il simbolo, una percentuale diversa
+// da quella del registro, le tre fasce nominate senza articolo.
+
+test('un canone scritto senza € («a 300 al mese») è un prezzo; «circa 30 al mese» e «fino a 10 al mese» no', () => {
+  for (const f of ['L’abbonamento Premium a 300 al mese', 'L’abbonamento costa 300 al mese', 'Il canone: 250 al mese']) {
+    assert.ok(importiFuoriListino(f, CANONE).length > 0, `«${f}» doveva essere fuori listino`);
+  }
+  for (const f of ['Una storia al giorno, circa 30 al mese.', 'Video: fino a 10 al mese.', `L’abbonamento costa ${CANONE} al mese.`, 'Con la versione gratis 15 contenuti, circa 4 a settimana, e 30 foto al mese.']) {
+    assert.deepEqual(importiFuoriListino(f, CANONE), [], `«${f}» non è un prezzo sbagliato`);
+  }
+});
+
+test('una percentuale sul venduto diversa da quella del registro è rossa; quelle dei concorrenti e le statistiche no', () => {
+  const pc = FATTI.commissione;
+  assert.equal(pc, 10);
+  for (const f of ['Il 15% su quello che vendi.', 'Prendiamo il 12% sugli ordini.', 'Sui prodotti venduti tramite MyCity il 20%.']) {
+    assert.ok(percentualiFuoriListino(f, pc).length > 0, `«${f}» doveva essere rossa`);
+  }
+  for (const f of [`Il ${pc}% sui prodotti venduti tramite MyCity.`, 'Glovo prende il 30% su ogni ordine.', 'Il 70% dei clienti cerca il negozio su Google.', 'Le vendite del sabato crescono del 15%.', 'Un’agenzia vi prende il 25% sul venduto, noi il 10%.']) {
+    assert.deepEqual(percentualiFuoriListino(f, pc), [], `«${f}» è giusta`);
+  }
+});
+
+test('le tre fasce si riconoscono anche senza articolo, con la parola che le annuncia o col prezzo accanto', () => {
+  for (const f of ['Con la fascia Business hai i video.', 'Scegli l’abbonamento Business.', 'L’abbonamento Premium a 300 al mese.', 'Vi consigliamo l’abbonamento Premium.', 'Business 200 €', 'Premium: 300 € al mese', 'Base, Business o Premium: scegli tu.', 'Il pacchetto Premium comprende tutto.']) {
+    assert.ok(fasciaVecchiaNominata(f), `«${f}» nomina una fascia di prima`);
+  }
+  for (const f of ['La scheda Google Business la sistemiamo noi.', 'Colleghiamo la pagina a Meta Business Suite.', 'Rispondi su WhatsApp Business.', 'Base croccante e crema al pistacchio.', 'Un caffè di qualità premium.', 'Una base solida per il 2027.']) {
+    assert.equal(fasciaVecchiaNominata(f), null, `«${f}» non nomina le fasce di prima`);
+  }
+});
+
+// ——— Terza passata, minore n.11 del primo collaudo: la mappa dell'azienda aveva «100 euro» scritto fisso nel
+// programma e «il 10% sugli ordini che porta lui». Adesso le sue righe sui prezzi nascono da `listinoInParole`, che
+// legge il registro: con un canone diverso nel registro, la mappa dice il canone nuovo.
+test('il listino detto in parole (la mappa dell’azienda) segue il registro, e dice il 10% sui prodotti venduti tramite MyCity', () => {
+  const oggi = listinoInParole(listinoDalRegistro(REGISTRO));
+  assert.match(oggi.servizi, new RegExp(`abbonamento solo da ${CANONE} euro al mese, tutto illimitato, col primo mese gratis\\.`));
+  assert.match(oggi.sdg, new RegExp(`l'abbonamento da ${CANONE} euro al mese$`));
+  assert.match(oggi.commissione, new RegExp(`Sui prodotti venduti tramite MyCity resta il ${FATTI.commissione}%`));
+  const altro = listinoInParole({ canone: 120, commissione: 12, primoMeseGratis: false });
+  assert.match(altro.servizi, /da 120 euro al mese, tutto illimitato\.$/, 'senza il primo mese gratis nel registro, la pagina non lo promette');
+  assert.doesNotMatch(`${altro.servizi} ${altro.sdg}`, /\b100\b/);
+  assert.match(altro.commissione, /il 12%/);
+  const muto = listinoInParole({ canone: null, commissione: null });
+  assert.doesNotMatch(`${muto.servizi} ${muto.sdg} ${muto.commissione}`, /\d+\s*(?:euro|%)/, 'un prezzo che il registro non dice non si inventa');
+  assert.match(muto.servizi, /non dice/);
+});

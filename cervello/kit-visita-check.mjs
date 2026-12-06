@@ -32,7 +32,12 @@
 //   ⑥ quello che la prima ondata non ha (prenotazioni, ordinazioni con data, caparra, ordini che si
 //     ripetono) non si propone;
 //   ⑦ la consegna: il prezzo è per tutto il carrello (`consegna.promessa`), gratis è solo il ritiro, e
-//     non si va oltre il raggio (`consegna.raggio`).
+//     non si va oltre il raggio (`consegna.raggio`);
+//   ⑧ il link d'iscrizione del sito (mycity-marketplace.com/sell) vale solo per la vetrina «Solo MyCity», e la frase
+//     lo dice: chi si iscrive da lì finisce sulla pagina dell'abbonamento del sito, che il 05/12/2026 mostra ancora le
+//     tre fasce di prima. Per i servizi il titolare dice sì a chi gli porta la proposta (`sdg.abbonamenti`). Nato
+//     nella terza passata sul listino (06/12/2026): la scheda della visita chiudeva ancora con «Iscrizione insieme…
+//     mycity-marketplace.com/sell» anche per chi voleva i servizi.
 // Una frase che lo nega è giusta: «nessun bando è aperto», «le prenotazioni non ci sono ancora»,
 // «Non promettere: le prenotazioni dei tagli…». La negazione vale solo per la parola che tocca.
 //
@@ -52,7 +57,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { listinoDalRegistro, importiFuoriListino, FASCIA_VECCHIA, CONCORRENTI, INCASSO } from "./listino-registro.mjs";
+import { listinoDalRegistro, importiFuoriListino, padroneDi, livelloNominato, FASCIA_VECCHIA, CONCORRENTI } from "./listino-registro.mjs";
 
 const RADICE = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REGISTRO = process.env.KIT_VISITA_REGISTRO ? resolve(process.env.KIT_VISITA_REGISTRO) : join(RADICE, "MyCity-Vault/90-Memoria-AI/registro-fatti.json");
@@ -185,6 +190,9 @@ function frasi(testo) {
   return out;
 }
 
+/** L'importo [da, a) di un testo è di un concorrente o dell'incasso del negozio (cervello/listino-registro.mjs). */
+const diAltri = (t, da, a) => ["concorrente", "incasso"].includes(padroneDi(t, da, a));
+
 // ─── le regole ────────────────────────────────────────────────────────────────────────────────
 const PEZZI = /[,;:?]|→|->|\s(?:vs\.?|contro|invece|mentre|anziché|rispetto a)\s/i;
 const STATISTICA = /^\s*(dei|delle|degli)\s+(suoi\s+|sue\s+|loro\s+)?(clienti|piacentini|persone|italiani|negozi|commercianti|consumatori|famiglie|giovani|utenti|intervistat|acquist)/i;
@@ -195,8 +203,9 @@ const NON_PREZZO = /(margin|ricaric|confidenz|probabil|\biva\b|\btass[oi]\b|inte
 const NOSTRA = /\b(mycity|noi|nostr\w*|prendiamo|tratteniamo|commission\w*)\b/i;
 const SOLO_NUOVI = /\bsolo\b[^.]{0,30}?\b(le |vi |ti |gli )?port(o|iamo|ate|eremo|erò)\b[^.]{0,15}?\bclient|\bsolo\b[^.]{0,25}?\b(client\w*\s+nuov|nuov\w*\s+client)|\b(zero|nessuna|senza)\s+(commission|percentual)\w*/i;
 const COSTO = /(cost\w*|abbonament\w*|canon[ei]|\bpag\w*|listino|\bbase\b|business|premium|prezz\w*|primo mese|tariff\w*)/i;
-const AL_MESE = /(\d{1,4})\s*(?:€|euro)\s*(?:\/\s*mese|al mese|mensil\w*|ogni mese|a mese)/gi;
-const ALTRO_PERIODO = /(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|euro)\s*(?:al giorno|\/\s*giorno|a settimana|alla settimana|\/\s*settimana|all'anno|l'anno|\/\s*anno|annu\w*)/gi;
+// «1.500 € al mese» non è «500 € al mese»: il numero comincia dove non c'è una cifra prima (terza passata, 06/12/2026).
+const AL_MESE = /(?<![\d.,])(\d{1,4})\s*(?:€|euro)\s*(?:\/\s*mese|al mese|mensil\w*|ogni mese|a mese)/gi;
+const ALTRO_PERIODO = /(?<![\d.,])(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|euro)\s*(?:al giorno|\/\s*giorno|a settimana|alla settimana|\/\s*settimana|all'anno|l'anno|\/\s*anno|annu\w*)/gi;
 // Le tre fasce di prima (FASCIA_VECCHIA) vengono da cervello/listino-registro.mjs: «Google My Business» non c'entra.
 // La frase che le racconta come storia: «le tre fasce di prima non si vendono più».
 const STORICO = /(non si vendono più|non (esiste|esistono|ci sono|c'è|c’è) più|di prima|superat\w*|vecch\w*|fino al 0?5\/12)/i;
@@ -206,6 +215,10 @@ const PAGA_PER_STARE = /(esce dalla (prova|demo)|solo se (paga|si abbona|sottosc
 const BANDO = /\b(band[oi]|contribut[oi]|fondo perduto|voucher|credito d'imposta|agevolat\w*|agevolazion\w*)\b|\b(stato|regione|comune|camera di commercio|ministero|invitalia|mimit)\b[^.]{0,30}?\b(rimbors|paga|copre|finanzi|regal|mette)\w*|\brimbors\w*\s+(il|del|fino al)\s*\d+\s*%/i;
 const GAR_VERBO = /garantisc\w*|garantiamo|garanzi[ae]|\bassicur(o|iamo)\b/i;
 const ESITO = /\bprimo ordine\b[^.]{0,30}?\b(entro|arriv\w*|in \d+|garantit\w*)|\b\d+\s*(h|ore)\b[^.]{0,40}?\b(ordin|client)|\b(ordin|client)\w*\b[^.]{0,40}?\b\d+\s*(h|ore)\b|\brest\w* a (0|zero|nessun) ordin|\bordini garantiti|\bsicuramente\b[^.]{0,30}?\b(vend|ordin|client)/i;
+// ⑧ il link d'iscrizione del sito: «/sell», non «/seller/…».
+const LINK_SELL = /(?:mycity-marketplace\.com)?\/sell(?![\w/-])/i;
+const SOLO_VETRINA = /\bsolo\b[^.]{0,40}?\bvetrina\b|\bvetrina\b[^.]{0,30}?\bsolo\b|\bsolo mycity\b/i;
+const SERVIZI_DETTI = /\bservizi\b|\babbonament\w*|\bversione gratis\b|\bsocial\b|\bfoto e video\b|\bsito web\b/gi;
 const FUORI = /\b(prenot\w*|ordinazion\w*|caparr\w*|acconto|ordini che si ripetono|ordin\w* ricorrent\w*|mett\w* da parte|busta di fine giornata|lista di produzione|cartello degli allergeni|previsione di quanto fare)/i;
 
 /** Le frasi sbagliate di un foglio. Pura: `fatti` viene da `fattiDalRegistro`. */
@@ -258,18 +271,22 @@ export function difettiKitVisita(testo, fatti) {
       if (fatti.primoMeseGratis && /primo mese/i.test(t) && primaVera(t, A_META)) {
         segna("canone", `il primo mese dell'abbonamento è gratis (pricing.abbonamento, 05/12/2026), non a metà`);
       }
-      for (const pezzo of t.split(/[,;]/)) {
-        if (INCASSO.test(pezzo)) continue;
-        // Il pezzo che parla solo della versione gratis ammette solo 0; gli altri uno dei due livelli.
-        const soloGratis = /\b(versione gratis|gratis|gratuit\w*)\b/i.test(pezzo) && !/abbonament/i.test(pezzo);
+      // Le parti fra virgole e punti e virgola, ma non la virgola dei decimali: «4,50 € al giorno» resta intero
+      // (terza passata, 06/12/2026). L'importo di un concorrente o dell'incasso del negozio non si giudica, quello
+      // nostro accanto sì: «un'agenzia costa 1.500 € al mese» no, «incassate 4,50 € al giorno» no (padroneDi).
+      for (const pezzo of t.split(/(?<!\d)[,;]|[,;](?!\d)/)) {
+        // Il pezzo che parla solo della versione gratis ammette solo 0; gli altri uno dei due livelli. «Il primo mese
+        // è gratis» parla dell'abbonamento (livelloNominato, cervello/listino-registro.mjs).
+        const soloGratis = livelloNominato(pezzo) === "gratis";
         const ammessi = soloGratis && fatti.livelli.gratis != null ? [fatti.livelli.gratis] : fatti.canoni;
         for (const m of pezzo.matchAll(AL_MESE)) {
           const n = Number(m[1]);
+          if (diAltri(pezzo, m.index, m.index + m[0].length)) continue;
           if ((n === 0 && fatti.gratuita) || ammessi.includes(n) || negataQui(pezzo, m.index, m[0].length)) continue;
           segna("canone", soloGratis ? `la versione gratis non costa niente (pricing.abbonamento), qui c'è ${n}` : `${listino}: qui c'è ${n}`);
         }
         for (const m of pezzo.matchAll(ALTRO_PERIODO)) {
-          if (Number(m[1].replace(",", ".")) === 0) continue;
+          if (Number(m[1].replace(",", ".")) === 0 || diAltri(pezzo, m.index, m.index + m[0].length)) continue;
           segna("canone", "il registro dà i prezzi al mese: un prezzo al giorno o all'anno è un conto rifatto a mano (quello di novembre era proprio così). Scrivi il prezzo al mese del registro");
         }
       }
@@ -302,6 +319,14 @@ export function difettiKitVisita(testo, fatti) {
       segna("prima-ondata", "fuori dalla prima ondata (negozi.prima-ondata): prenotazioni, ordinazioni con data e caparra non ci sono ancora. Se descrivi un'abitudine del negozio, scrivi «ordini per telefono»; si propone l'ordine dal sito col ritiro");
     }
 
+    // ⑧ il link d'iscrizione: solo per la vetrina, detto nella frase; mai insieme ai servizi (se non per negarli)
+    if (LINK_SELL.test(t)) {
+      const servizi = [...t.matchAll(SERVIZI_DETTI)].filter((m) => !negataQui(t, m.index, m[0].length));
+      if (!SOLO_VETRINA.test(t) || servizi.length) {
+        segna("link-servizi", "il link d'iscrizione del sito (/sell) porta alla pagina dell'abbonamento, che mostra ancora le tre fasce di prima: vale solo per la vetrina «Solo MyCity», e la frase lo deve dire. Per i servizi il titolare dice sì a chi gli porta la proposta, e lo iscriviamo noi (sdg.abbonamenti)");
+      }
+    }
+
     // ⑦ la consegna
     if (/consegn/i.test(t)) {
       const perNegozio = /consegn\w*[^.]{0,40}?\d+\s*(€|euro)\s*(per|a|ogni)\s+(ogni\s+)?negozio\b/i.test(t) && !/negozi[o]? in più/i.test(t);
@@ -324,6 +349,24 @@ export function difettiKitVisita(testo, fatti) {
     });
   }
   return difetti;
+}
+
+/**
+ * Il testo di una pagina HTML (la scheda della visita), come lo legge il titolare: senza stile né codice, con un
+ * blocco per ogni paragrafo, voce di elenco, titolo o riga di tabella. Pura.
+ */
+export function testoDaHtml(html) {
+  const entita = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", laquo: "«", raquo: "»", egrave: "è", eacute: "é", agrave: "à", ograve: "ò", ugrave: "ù", igrave: "ì", euro: "€", middot: "·", hellip: "…", ndash: "–", mdash: "—" };
+  return String(html || "")
+    .replace(/<(style|script|head)\b[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<\/(p|li|h[1-6]|tr|div|section|header|footer|ol|ul|table|article|aside|blockquote|dt|dd)>|<br\s*\/?>/gi, "\n\n")
+    .replace(/<\/t[dh]>/gi, " | ")
+    .replace(/(<\/[a-z][a-z0-9]*>)(?=<[a-z]|[\p{L}\d])/giu, "$1 ")
+    .replace(/<[^<>]+>/g, "") // [^<>]: un «<» senza chiusura non fa ripartire la ricerca su tutto il resto
+    .replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, (tutto, e) => (e[0] === "#" ? String.fromCodePoint(e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : entita[e.toLowerCase()] ?? tutto))
+    .split("\n").map((r) => r.replace(/[ \t]+/g, " ").trim()).join("\n")
+    .replace(/\n{3,}/g, "\n\n");
 }
 
 function fogliDaGuardare(argomenti, dalGiorno) {
