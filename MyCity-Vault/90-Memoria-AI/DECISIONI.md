@@ -2794,6 +2794,7 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché:** la richiesta dell'ufficio ha toccato `pannello/src/lib/store.ts`. Quel file porta sei mutazioni di AR-801 con prove `.mts`, che si lanciano solo con tsx. In rete tsx non c'era: le sei uscivano non misurate, e tre fette delle prove automatiche erano rosse.
 - **Misura:** qui, con tsx installato, 24 mutazioni su 24 diventano rosse col codice rotto.
 - **Firma:** è una modifica della macchina, dentro la richiesta #1240: entra quando Nicola la unisce.
+
 ## 2026-12-06 22:30 — Le telefonate agli enti di lunedì 7/12: Nicola chiama, l'AD prepara (🔴 azione di Nicola, preparazione 🟢)
 - **Chi e quando:** Nicola, in chat all'AD (`session_015BmpnZAaDRcTJPjLq8HsKW`), verso le 22:00: «domani chiamiamo confcommercio, confesercenti, confartigiani, comune di piacenza e tutti quelli che sono sulla lista che posso portare negozi a mycity. riassumi tutto quello che fa mycity e prepara quello che vogliono sapere questi enti e organizzazioni».
 - **Cosa vale come via:** le telefonate alle associazioni e alla Camera delle carte #316 e #311, fatte da Nicola in persona. La mail al Comune sul bando (#315) aveva già il via dal 5/12 alle 13:29. Restano aperte #317, #318, #319, #314.
