@@ -1,103 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-05 23:30",
+  "aggiornato": "2026-12-06 12:43",
   "scansioni": [
-    {
-      "quando": "2026-09-08 11:30",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 8,
-      "schede": [
-        "Il modulo che ripara la disconnessione silenziosa non e' collegato a niente: middleware.ts butta ancora via i cookie di sessione rinnovati",
-        "L'avviso dovuto a chi ha chiesto la cancellazione viene calcolato ogni notte e buttato via: nessuno chiama recapitaAvvisi",
-        "Due squadre hanno scritto lo stesso modulo di esportazione CSV due volte, e le due copie divergono gia' alla nascita",
-        "La garanzia «non gli si compila» sul codice sconto vale solo sulla cassa con carta: i contanti rifanno validate+claim a mano",
-        "La traccia «chi ha cambiato il prezzo» esce in due forme diverse a seconda della porta",
-        "Le due liste che il semaforo delle variabili deve tenere allineate vivono in due case, e il disallineamento e' silenzioso",
-        "Costanti e tipi doppi nati dentro lo stesso lotto, in due squadre che non si sono viste",
-        "Il tetto di peso del magazzino `products` esiste ancora in una terza copia, che si dichiara «il limite del bucket» e sbaglia"
-      ],
-      "spariti": [
-        "app/rider/onboarding/maggiore-eta.ts"
-      ],
-      "nota": "perimetro del lotto gravi del sito; i reperti gia riparati dentro il lotto non sono contati qui",
-      "file": {
-        "lib/account/cancellazione.ts": "686ae53a9087",
-        "lib/admin/elenco-utenti.ts": "9028cbabce53",
-        "lib/admin/esporta-utenti.ts": "84d6b177766a",
-        "lib/admin/scritture-delle-campagne.ts": "595d082a3d50",
-        "lib/admin/vista-dei-coupon.ts": "32ef21ac4c0d",
-        "lib/admin/vista-delle-campagne.ts": "40af1ea1ec46",
-        "lib/ai/decisioneTettoSpesa.ts": "3d5e773cdf9a",
-        "lib/ai/run.ts": "75933e9c3c33",
-        "lib/ai/tettoSpesa.ts": "e87c77b40415",
-        "lib/api/middleware.ts": "546377f91895",
-        "lib/auth/cookie-di-sessione.ts": "41e09a612c66",
-        "lib/auth/decisione-portiere.ts": "28fd6f005cd6",
-        "lib/captcha.ts": "39806e91da8e",
-        "lib/contatti-pubblici.ts": "9367237793a4",
-        "lib/cron-cancellazioni.ts": "67c4f9f1d0e1",
-        "lib/csv-sicuro.ts": "5c9fc09b207d",
-        "lib/database.types.ts": "375cc04c65c1",
-        "lib/design/contrasto.ts": "1e7239ba3c36",
-        "lib/env.ts": "d3f2f0f5511f",
-        "lib/esito-scrittura.ts": "f39866a82955",
-        "lib/health-env.ts": "54a50b8cd7ed",
-        "lib/immagine-categoria.ts": "c140481c735a",
-        "lib/indirizzo-immagine-ammesso.ts": "662dd27fa73e",
-        "lib/legal/promessa-cliente-assente.ts": "243fdd58b96b",
-        "lib/legal/titolare.ts": "a995eae0e0a8",
-        "lib/letture-cruscotto.ts": "720ebaa8bae1",
-        "lib/maggiore-eta.ts": "5c19f2f1225f",
-        "lib/media/foto-del-negozio.ts": "f6a05abf9d67",
-        "lib/metriche-venditore.ts": "790c9108c82d",
-        "lib/ordini-recenti.ts": "ad793d30c0ea",
-        "lib/ordini/che-fine-ha-fatto-la-pagina-di-pagamento.ts": "bfaf6757c423",
-        "lib/ordini/esporta-ordini.ts": "4072c440e014",
-        "lib/ordini/ordine-in-contanti-puo-nascere.ts": "b7ee2e23ca55",
-        "lib/ordini/rimessa-a-scaffale.ts": "71ba9c3f8682",
-        "lib/ordini/riserve-abbandonate.ts": "376e8ffad91a",
-        "lib/ordini/riuso-della-cassa-aperta.ts": "73f7023f50e6",
-        "lib/ordini/rivendica-il-codice-sconto.ts": "869e937e44fb",
-        "lib/ordini/tentativi-aperti-da-liberare.ts": "2c6edddbe275",
-        "lib/privacy/avvisi-a-chi-aspetta.ts": "b891b3e8540f",
-        "lib/privacy/cancellazioni-in-sospeso.ts": "18bab790bae3",
-        "lib/privacy/colonne-personali.ts": "519b03e9fce8",
-        "lib/privacy/potature-ritenzione.ts": "92a1ebcb4ee9",
-        "lib/products/salva-dal-browser.ts": "9a4c68979099",
-        "lib/products/salvataggio-tracciato.ts": "148b72f0c3a2",
-        "lib/queries/cruscotto-oggi.ts": "b9693ae16866",
-        "lib/salute-marketplace.ts": "9453b5897e92",
-        "lib/storage/carica-immagine.ts": "dfcd13d6614c",
-        "lib/storage/casella-di-caricamento.ts": "845359df2077",
-        "lib/storage/foto-del-sito.ts": "546557a04d90",
-        "lib/storage/percorso-caricamento.ts": "0c725bf44674",
-        "lib/storage/regole-secchi.ts": "4cef23cf2685",
-        "lib/store-hours.ts": "780efc56abac"
-      }
-    },
-    {
-      "quando": "2026-09-08 11:30",
-      "casa": "marketplace",
-      "dimensione": "dati-analytics",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "L'indirizzo d'ingresso intero esce dalla porta dei flag, dove il filtro nuovo non arriva",
-        "La misura che parte dal server e' una seconda porta verso lo stesso raccoglitore, senza nessuna rete",
-        "La rete guarda gli indirizzi, non un dato personale nudo"
-      ],
-      "nota": "perimetro del lotto gravi del sito; i reperti gia riparati dentro il lotto non sono contati qui",
-      "file": {
-        "lib/analytics/filmato-senza-dati-personali.ts": "9e421e0a324e",
-        "lib/analytics/posthog.tsx": "d7ce32f07ee9"
-      }
-    },
     {
       "quando": "2026-09-08 11:30",
       "casa": "marketplace",
@@ -7789,74 +7693,90 @@
       }
     },
     {
-      "quando": "2026-12-05 23:30",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
+      "quando": "2026-12-05 23:10",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/riparazione/SKILL.md": "943d7c143b35"
+      }
+    },
+    {
+      "quando": "2026-12-05 23:31",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
       "modo": "ad",
       "chi": "AD",
       "trovati": 2,
       "schede": [
-        "Se il negoziante chiede alla chat di spostare il pane in una sottocategoria scritta in modo appena diverso, il prodotto finisce sulla sola radice «Alimentari», esce da «Panificio» e torna rimborsabile per ripensamento, mentre la scheda prometteva «Alimentari / Pane»",
-        "una proposta della chat con la sola categoria radice toglie la sottocategoria a un alimento, mentre la scheda tiene acceso «Applica»"
+        "AR-1430",
+        "AR-1431"
       ],
       "nota": "",
       "file": {
-        "lib/funzioni-al-lancio.ts": "e3f38adbb876",
-        "lib/products/aiPatch.ts": "2abb57902a99"
+        "cervello/riparazione-sessioni.mjs": "5665ae1c9f76"
       }
     },
     {
-      "quando": "2026-12-05 23:30",
-      "casa": "marketplace",
-      "dimensione": "ai-endpoints",
-      "repo": "marketplace",
+      "quando": "2026-12-05 23:32",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
       "modo": "ad",
       "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "La sola «Alimentari» proposta su un prodotto che sta già in «Panificio» non scrive niente, e la chat risponde «Nessuna modifica valida» invece di dire che il prodotto resta dov'è",
-        "Su un prodotto senza categoria, una sottocategoria sbagliata proposta dalla chat o dal lotto scrive la sola radice e dice «Modifiche salvate», senza l'avviso che il modulo invece mostra",
-        "Nella chat Assistenza un motivo lungo (prezzo fuori banda più sottocategoria che non c'è) diventa «Qualcosa non ha funzionato. Riprova fra un momento.»"
-      ],
+      "trovati": 0,
+      "schede": [],
       "nota": "",
       "file": {
-        "app/api/ai/catalog-batch/apply/route.ts": "414f300dc975"
+        ".claude/skills/riparazione/SKILL.md": "325df2bbcb6a"
       }
     },
     {
-      "quando": "2026-12-05 23:30",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
+      "quando": "2026-12-05 23:39",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
       "modo": "ad",
       "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "La pagina del lotto non mostra il motivo degli esiti «applicato»: la categoria proposta e non spostata, o «categoria non cambiata, mancano…», non si vedono",
-        "Senza la chiave dell'IA, il fumetto delle foto dice «Riprova con scatti più nitidi» e quello della chat «Ops, qualcosa è andato storto»: il negoziante rifà le foto per niente"
-      ],
+      "trovati": 0,
+      "schede": [],
       "nota": "",
       "file": {
-        "components/seller/CameraCapture.tsx": "f2fa4a68122e",
-        "components/seller/ProductForm.tsx": "0330c4a2fb2d",
-        "components/seller/ProductImagesField.tsx": "3d93f622135b"
+        "cervello/riparazione-sessioni.mjs": "c319bcd04905"
       }
     },
     {
-      "quando": "2026-12-05 23:30",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
+      "quando": "2026-12-06 01:36",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
       "modo": "ad",
       "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "Con l'IA dei negozi riaccesa compariva anche «Sfondo bianco», che passa da un altro fornitore a pagamento assente su Vercel e rispondeva con un errore a ogni foto"
-      ],
+      "trovati": 0,
+      "schede": [],
       "nota": "",
       "file": {
-        "app/api/image/remove-bg/route.ts": "f901ff46428f"
+        "cervello/riparazione-sessioni.mjs": "93ce8c2c1926"
+      }
+    },
+    {
+      "quando": "2026-12-06 12:43",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/housekeeping-azioni.mjs": "971f12f35da4"
       }
     }
   ]

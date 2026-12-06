@@ -375,12 +375,12 @@
   "fonti_non_lette": [],
   "sintesi": "Il problema più grave trovato oggi era una chiave del database leggibile da chiunque, e Nicola l'ha già spenta. Dei difetti nuovi nessuno è bloccante, ma il rimborso di un ordine in contanti va ancora fatto a mano, fuori dal sito.",
   "meta": {
-    "findings": 4149,
+    "findings": 4157,
     "bloccanti": 37,
-    "gravi": 765,
-    "minori": 3347,
+    "gravi": 767,
+    "minori": 3353,
     "agenti": null,
-    "aggiornato": "2026-12-05 12:48"
+    "aggiornato": "2026-12-06 12:46"
   },
   "confronto_precedente": {
     "data": "2026-12-03",
@@ -3997,7 +3997,7 @@
       "impatto": "Sabato 5/12 il fornaio di Pane Quotidiano scrive alla chat «sposta la focaccia in Pane». La categoria vera si chiama «Panificio»: il modello scrive «Pane», la scheda mostra «Categoria → alimentari / Pane» e lui preme Applica. La focaccia da 3,50 € sparisce dalla pagina Panificio, scheda e carrello non dicono più «escluso dal recesso» e un cliente può chiederne il rimborso per ripensamento. Con «Applica tutte» del lotto può succedere a decine di prodotti insieme.",
       "fix": "In resolveAiPatch: se arriva una sottocategoria che non si trova, non scrivere la categoria e metterla fra i rifiutati col motivo; se lo slug è la radice attuale, tenere la sottocategoria di adesso. Applicare la regola della sola radice anche in catalog-apply, catalog-apply-bulk e catalog-batch/apply. Mandare al modello anche i nomi delle sottocategorie. Nella scheda mostrare la categoria risolta, non il testo del modello.",
       "fonte": "marketplace",
-      "stato": "riparato",
+      "stato": "aperto",
       "prova": "cp /tmp/claude-0/s/708069439508/scratchpad/prove-L01a/_s06_tmp_l01a.test.ts tests/unit/ && npx vitest run tests/unit/_s06_tmp_l01a.test.ts -t \"C\" --reporter=verbose (chiama la rotta vera catalog-apply con un database finto che restituisce solo le colonne chieste, poi il vero segnaIDeperibili); poi rm del file",
       "prova_tipo": "comando",
       "prova_eseguita": true,
@@ -4005,9 +4005,7 @@
       "giro": 1,
       "verificato": true,
       "fonte_radiografia": "radiografia 2026-12-04 · S06",
-      "chiuso_il": "2026-12-05 23:40",
-      "chiuso_da": "PR mycity#427 · 5fc53120",
-      "nota_riparazione": "categoriaDellaProposta in lib/products/aiPatch.ts: una sottocategoria che non c'è, su un prodotto che ha già una categoria, non si scrive e il negoziante legge perché; su un prodotto nuovo si scrive la radice con un avviso. Stessa regola per modulo, chat, Copilot e lotto. Prova tests/unit/la-sottocategoria-indovinata-male-non-porta-sulla-radice.test.ts, rossa sul codice di prima. Collaudo qa: REGGE al secondo giro. Non fatto: al modello arrivano ancora solo le categorie di primo livello. Si chiude dopo l'unione."
+      "nota_riparazione": "Riparazione pronta nella PR mycity#427 (5fc53120), non ancora unita: la voce resta aperta e si chiude dopo l’unione. categoriaDellaProposta in lib/products/aiPatch.ts: una sottocategoria che non c'è, su un prodotto che ha già una categoria, non si scrive e il negoziante legge perché; su un prodotto nuovo si scrive la radice con un avviso. Stessa regola per modulo, chat, Copilot e lotto. Prova tests/unit/la-sottocategoria-indovinata-male-non-porta-sulla-radice.test.ts, rossa sul codice di prima. Collaudo qa: REGGE al secondo giro. Non fatto: al modello arrivano ancora solo le categorie di primo livello. Si chiude dopo l'unione."
     },
     {
       "dimensione": "qa-flussi",
@@ -114675,7 +114673,7 @@
       "file": "lib/agenzia/rapporto.ts",
       "fonte": "secondo collaudo indipendente dello standard dell'analisi di mercato, 2026-11-28 16:40 (repo mycity, ramo ccr-e624507c-jsrvr3)",
       "titolo": "Un voto detto senza la parola «Google» passa il controllo comune delle frasi",
-      "descrizione": "fraseMostrabile ferma «4,6 su 5 su Google» ma lascia passare «Il locale ha una media di 4,5 stelle fra i clienti.», «5 stelle», «★★★★★» e «230 opinioni». Vale nella sintesi e nelle parti dell'analisi all'avvio, nel piano e nel sito che usano lo stesso controllo. Nei pezzi nuovi dello standard dell'analisi c'è già un filtro più largo (VOTO_LARGO in analisi-dell-ordine-ad.ts).",
+      "descrizione": "fraseMostrabile ferma «4,6 su 5 su Google» ma lascia passare «Il locale ha una media di 4,5 stelle fra i clienti.», «5 stelle», «★★★★★» e «230 opinioni». Vale nella sintesi e nelle parti dell'analisi all'avvio, nel piano e nel sito che usano lo stesso controllo. Nei pezzi nuovi dello standard dell'analisi c'è già un filtro più largo (VOTO_LARGO in analisi-dell-ordine-ad.ts).\n\nCollaudo del 4/12 (K06), sul tentativo di R13 bocciato e mai arrivato sul sito (riletto il 2026-12-06 su mycity main c7737203 (2026-12-05 22:39): in lib/agenzia/rapporto.ts non c'è SEGNALE_DI_VOTO). Da non ripetere: Il controllo nuovo dei voti scarta frasi lecite, e una frase scartata fa cadere l'analisi, la bozza del sito o il piano dell'AD interi. Su 102 frasi provate, 47 passavano prima e ora si scartano. Le statistiche «8 su 10 a Piacenza cercano il locale sul telefono.» e «4 su 10 ristoranti non rispondono alle recensioni.». Gli alberghi a 3 stelle con una parola di voto nella frase o nella sezione del sito. «Hotel 3★». «6 stelline di frolla nel sacchetto regalo.», che tocca un forno a dicembre. Le date senza preposizione con una parola di voto («Mercatino 4/5 — chiediamo un feedback ai clienti.»). I conti che non sono voti («Tre opinioni diverse sul nuovo parcheggio.»). Il motivo salvato dice «un voto di Google» e inganna chi lo legge. Lasciava ancora passare: I voti detti senza Google passano ancora in forme che la voce nomina. SEGNALE_DI_VOTO non ha il flag u, e \\b dopo «è» o «dà» non scatta: «La media è di 4 stelle per la colazione.» e «Chi passa ci dà 5 stelle.» passano. «N stelle» in una frase senza parola di voto passa sempre: «Il bar ha 4 stelle.», «I nostri ospiti ci regalano 5 stelle.». Passa una fila di 4 simboli («★★★★ per la colazione»). Passano i conteggi con commenti, pareri o feedback («Oltre 230 commenti positivi sulla colazione.»). Passa una frazione a inizio frase («5/5 per la cucina, dicono le recensioni»).",
       "impatto": "Un voto letto su Google può arrivare sulla pagina del titolare, contro il parere del 26/11 sui termini di Google Maps.",
       "fix": "Portare in fraseMostrabile il filtro sulle stelle precedute da una cifra, sui simboli di stella e sui sinonimi di recensione. Le frazioni come «4/5» solo dove non ci sono date. Provare prima che non scarti analisi e siti veri (es. «albergo a 3 stelle»).",
       "fuori_dal_referto": true,
@@ -114702,7 +114700,7 @@
       "file": "lib/agenzia/analisi-dell-ordine-ad.ts",
       "fonte": "secondo collaudo indipendente dello standard dell'analisi di mercato, 2026-11-28 16:40 (repo mycity, ramo ccr-e624507c-jsrvr3)",
       "titolo": "Il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona",
-      "descrizione": "senzaNome toglie il nome del locale senza confini di parola: un locale chiamato «Mario» fa passare «Mario Bianchi gestisce il locale da solo.».",
+      "descrizione": "senzaNome toglie il nome del locale senza confini di parola: un locale chiamato «Mario» fa passare «Mario Bianchi gestisce il locale da solo.».\n\nCollaudo del 4/12 (K06), sul tentativo di R13 bocciato e mai arrivato sul sito (riletto il 2026-12-06 su mycity main c7737203 (2026-12-05 22:39): lib/agenzia/nomi-di-persona.ts è fermo al 28/11). Da non ripetere: Quando il nome del locale finisce con un nome dell'elenco ed è seguito da una parola maiuscola qualsiasi, il nome non si toglie più. Poi NOME_E_COGNOME lo legge come nome e cognome, e l'analisi cade intera. Col locale «Da Mario», «Da Mario Pizzeria è aperto anche la domenica.» passava e ora no; lo stesso per «Gino Pizzeria apre alle sette.» col locale «Gino».",
       "impatto": "Un nome di persona può arrivare sulla pagina del titolare.",
       "fix": "Togliere il nome solo come parola intera, oppure solo se ha almeno due parole o cinque lettere.",
       "fuori_dal_referto": true,
@@ -116265,10 +116263,8 @@
       "impatto": "",
       "fix": "",
       "fonte": "nato dalla riparazione 2026-12-04-duecento · R08",
-      "stato": "riparato",
-      "chiuso_il": "2026-12-05 23:40",
-      "chiuso_da": "PR mycity#427 · 5fc53120",
-      "nota_riparazione": "La sola radice su un prodotto già in una sua sottocategoria lascia il prodotto dov'è (ramo «tenuta» di categoriaDellaProposta). Resta il messaggio sbagliato, scheda a parte («La sola «Alimentari» proposta…»). Si chiude dopo l'unione."
+      "stato": "aperto",
+      "nota_riparazione": "Riparazione pronta nella PR mycity#427 (5fc53120), non ancora unita: la voce resta aperta e si chiude dopo l’unione. La sola radice su un prodotto già in una sua sottocategoria lascia il prodotto dov'è (ramo «tenuta» di categoriaDellaProposta). Resta il messaggio sbagliato, scheda a parte («La sola «Alimentari» proposta…»). Si chiude dopo l'unione."
     },
     {
       "dimensione": "api-backend",
@@ -117195,6 +117191,32 @@
       "stato": "aperto"
     },
     {
+      "dimensione": "pagamenti-stripe",
+      "reparto": "Pagamenti",
+      "titolo": "Chi cancella l'account mentre sta pagando con la carta viene addebitato, ma l'ordine non nasce",
+      "severita": "grave",
+      "file": "app/api/stripe/checkout/route.ts · migrations/042_*.sql:30 · lib/stripe/webhook/ordini.ts:109 · lib/account/cancellazione.ts:1453",
+      "descrizione": "Un pagamento con carta aperto prima del giro delle 5:00 (o del clic dell'amministratore) e chiuso dopo: la guardia di cancellaAccount legge solo orders, il carrello in pending_checkouts sparisce con l'utente (buyer_id ON DELETE CASCADE), e il webhook lancia «pending_checkout non trovato» a ogni ripetizione di Stripe. Risultato: addebito senza ordine, nessun rimborso automatico e nessun recapito per contattare la persona. Rimedio proposto: la guardia conta anche i pending_checkouts PENDING non scaduti, oppure il pagamento rifiuta chi ha deletion_requested_at.",
+      "impatto": "Soldi presi senza ordine, senza rimborso automatico e senza un recapito per restituirli.",
+      "fix": "La guardia della cancellazione conta anche i carrelli in pagamento (pending_checkouts PENDING non scaduti), oppure la cassa con carta rifiuta chi ha chiesto la cancellazione (deletion_requested_at).",
+      "fonte": "nato dal collaudo 2026-12-04-duecento · K05 (scoperta; nessuno: è la parte della voce di R15-002 sulle rotte d'ordine che restano aperte a chi ha chiesto la cancellazione, letta sul codice e non fatta girare) · recuperato il 2026-12-06 dal campo «difetti_nuovi_visti»",
+      "stato": "aperto",
+      "riverifica_06_12": "riletto il 2026-12-06 su mycity main c7737203 (2026-12-05 22:39): lib/account/cancellazione.ts non legge pending_checkouts, app/api/stripe/checkout/route.ts non guarda deletion_requested_at, migrations/042_multi_seller_checkout.sql:30 ha buyer_id ON DELETE CASCADE, lib/stripe/webhook/ordini.ts:109 lancia «pending_checkout non trovato»."
+    },
+    {
+      "dimensione": "qa-flussi",
+      "reparto": "Flussi critici",
+      "titolo": "Un ordine in contanti fatto proprio mentre l'account si cancella perde l'indirizzo di consegna",
+      "severita": "minore",
+      "file": "lib/account/cancellazione.ts:1453 · lib/account/cancellazione.ts:648",
+      "descrizione": "Fra la lettura degli ordini aperti (①bis) e la scrittura che azzera i dati di consegna di TUTTI gli ordini del cliente c'è una finestra (i secondi dei file e di Stripe): un ordine in contanti nato in quella finestra perde l'indirizzo. La chiude la funzione SQL proposta nella voce sul profilo svuotato (controllo nella stessa transazione).",
+      "impatto": "Il fattorino non sa dove portare quell'ordine. Succede solo in una finestra di pochi secondi.",
+      "fix": "Controllo degli ordini aperti e azzeramento dei dati di consegna nella stessa transazione, con la funzione SQL proposta nella voce «Chi chiede di cancellare l'account resta col profilo svuotato e l'account ancora vivo».",
+      "fonte": "nato dal collaudo 2026-12-04-duecento · K05 (scoperta; dichiarato dal riparatore di R15-002, confermato dalla lente nata_rotta) · recuperato il 2026-12-06 dal campo «difetti_nuovi_visti»",
+      "stato": "aperto",
+      "riverifica_06_12": "riletto il 2026-12-06 su mycity main c7737203 (2026-12-05 22:39): la lettura degli ordini aperti (①bis R15-002, lib/account/cancellazione.ts:1451) e la scrittura che azzera i dati di consegna sono due passi separati."
+    },
+    {
       "dimensione": "ai-endpoints",
       "reparto": "Endpoint AI",
       "severita": "minore",
@@ -117282,22 +117304,22 @@
     }
   ],
   "sync_scan": {
-    "aggiornato": "2026-12-04 22:03",
+    "aggiornato": "2026-12-06 12:46",
     "letto": true,
     "motivo": null,
     "forma": "elenco",
-    "findings_aperti": 377,
-    "findings_chiusi": 3368,
-    "findings_tot": 3745,
+    "findings_aperti": 760,
+    "findings_chiusi": 3397,
+    "findings_tot": 4157,
     "aperti_per_severita": {
       "bloccante": 4,
-      "grave": 86,
-      "minore": 287,
+      "grave": 98,
+      "minore": 658,
       "altre": 0
     },
-    "dichiarati_dal_referto": 3745,
+    "dichiarati_dal_referto": 4157,
     "divergenza_dal_dichiarato": 0,
-    "data_scan": "2026-12-03",
+    "data_scan": "2026-12-04",
     "nota": "Per trovare difetti NUOVI serve un nuovo audit marketplace; i fix sul codice non riaprono da soli la lista. Gli aperti qui sono quelli del referto in archivio, aggiornati dai lotti di riparazione."
   }
 }
