@@ -12934,6 +12934,16 @@
   "sostituisci": "    if (false) { rossi.push(",
   "test": "cervello/test/riparazione-vaglio.test.mjs",
   "perche_conta": "Collaudo del 5/12, D4: tre collaudi del 12/11 scrivevano frasi, e il programma rispondeva «cieco»."
+ },
+ {
+  "lotto": "2026-12-06 listino due punti",
+  "difetto": "AR-1432",
+  "nome": "il controllo della scheda della visita torna lento su tanti «<» senza chiusura",
+  "file": "cervello/kit-visita-check.mjs",
+  "cerca": ".replace(/<[^<>]+>/g, \"\")",
+  "sostituisci": ".replace(/<[^>]+>/g, \"\")",
+  "test": "cervello/test/kit-visita-check.test.mjs",
+  "perche_conta": "Con [^>] un «<» mai chiuso fa ripartire la ricerca su tutto il resto: 50.000 «<» in 2,7 secondi invece di pochi millesimi."
  }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",

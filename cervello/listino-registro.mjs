@@ -237,6 +237,23 @@ function chiuseDi(t) {
   return chiuse;
 }
 
+/**
+ * Gli ultimi `quanti` caratteri di t[da, fino), con ogni fila di spazi ridotta a uno solo.
+ * Il paragone (PARAGONE) e «sdg» si leggono uguali: \s* e \s+ accettano uno spazio come una fila.
+ * Il costo resta piccolo: si torna indietro al massimo di 80 caratteri pieni, più gli spazi in mezzo.
+ */
+function codaCompatta(t, da, fino, quanti = 80) {
+  const pezzi = [];
+  let i = fino;
+  while (i > da && pezzi.length < quanti) {
+    if (/\s/.test(t[i - 1])) {
+      while (i > da && /\s/.test(t[i - 1])) i--;
+      pezzi.push(' ');
+    } else pezzi.push(t[--i]);
+  }
+  return pezzi.reverse().join('');
+}
+
 /** I candidati padroni della parte [s, e) e, per ogni posizione, la «(» aperta più interna contando da s (o -1). */
 function parteCalcolata(t, s, e) {
   if (t !== memoTesto) { memoTesto = t; memoChiuse = null; memoParti.clear(); }
@@ -248,7 +265,9 @@ function parteCalcolata(t, s, e) {
   for (const m of pezzo.matchAll(NOSTRO)) candidati.push(['noi', s + m.index, s + m.index + m[0].length]);
   for (const m of pezzo.matchAll(globale(CONCORRENTI))) {
     // Bastano gli ultimi 80 caratteri: le parole del paragone sono corte, e guardarle tutte costava tempo.
-    const prima = t.slice(Math.max(s, s + m.index - 80), s + m.index);
+    // Contati senza gli spazi ripetuti (quinto collaudo, 6/12): con 75 spazi fra «rispetto a» e «Glovo»
+    // la finestra non vedeva più il paragone, e una cifra rossa prima tornava verde.
+    const prima = codaCompatta(t, s, s + m.index);
     if (PARAGONE.test(prima)) continue; // «rispetto a Glovo»: il prezzo accanto è il nostro
     candidati.push([/sdg\s*$/i.test(prima) ? 'noi' : 'concorrente', s + m.index, s + m.index + m[0].length]);
   }

@@ -2777,3 +2777,5 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Sul milione di frasi del vault:** cambiano 4 risultati, tutti rossi giusti. Il controllo sui file veri dà lo stesso risultato di prima, riga per riga.
 - **Il documento dell'offerta ai negozi** arrivato con la richiesta 1226 parlava ancora del listino vecchio. Ora dice: gratis con limite, oppure l'abbonamento a 100 euro col primo mese gratis.
 - **Perché 🟡:** cambia uno strumento della macchina che decide cosa è rosso. Vale con l'unione, che Nicola ha chiesto stamattina.
+- **Aggiunta delle 14:17, dopo il quinto collaudo:** il tester dice che la regola regge. Ha provato 268.651 frasi fatte a caso e nessuna cifra rossa prima è diventata verde. Ha trovato un caso solo, teorico: più di 70 spazi di fila fra «rispetto a» e «Glovo». L'ho chiuso: gli spazi di fila ora contano come uno. Sul milione di frasi del vault non cambia niente.
+- **Un difetto chiuso prima in questa richiesta** (il controllo della scheda della visita, lento su tanti «<» senza chiusura) non aveva un mutante. Ora ce l'ha, e il suo test diventa rosso se si rompe la riparazione.

@@ -1,29 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-06 14:05",
+  "aggiornato": "2026-12-06 14:18",
   "scansioni": [
-    {
-      "quando": "2026-09-08 11:30",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 6,
-      "schede": [
-        "Ordine in contanti annullato: la stessa schermata dice «Ordine annullato» e «Paghi 24,00 EUR in contanti al rider alla consegna»",
-        "«Contatta il rider» chiama il numero del NEGOZIO, non del rider",
-        "Chiesto il reso, la richiesta sparisce: nessuna schermata del cliente ne mostra lo stato, e il modulo si puo' ricompilare a vuoto",
-        "«Invia un messaggio» chiude il pannello e non manda niente",
-        "Sul modulo del reso un problema di rete diventa «Ordine non trovato», senza nessun «Riprova»",
-        "Una foto allegata al reso non si puo' piu' togliere"
-      ],
-      "nota": "perimetro del lotto gravi del sito; i reperti gia riparati dentro il lotto non sono contati qui",
-      "file": {
-        "app/orders/[id]/page.tsx": "f31fcc4ea5d4",
-        "app/orders/[id]/return/page.tsx": "cc4a3ac7d4a4"
-      }
-    },
     {
       "quando": "2026-09-08 11:30",
       "casa": "marketplace",
@@ -7726,6 +7704,23 @@
       "file": {
         "cervello/kit-visita-check.mjs": "6b02331f16a2",
         "cervello/listino-registro.mjs": "0e288d05686f",
+        "cervello/mappa-azienda.mjs": "f0b3c0cf70fd",
+        "cervello/scheda-cliente.mjs": "9b6784c511dd"
+      }
+    },
+    {
+      "quando": "2026-12-06 14:18",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/kit-visita-check.mjs": "6b02331f16a2",
+        "cervello/listino-registro.mjs": "9333f9b615b9",
         "cervello/mappa-azienda.mjs": "f0b3c0cf70fd",
         "cervello/scheda-cliente.mjs": "9b6784c511dd"
       }

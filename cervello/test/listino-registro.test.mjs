@@ -255,6 +255,16 @@ test('una riga lunga con duemila parentesi aperte si giudica in fretta', () => {
   assert.ok(ms < 2000, `ci ha messo ${ms} ms: il conto rifatto per ogni cifra è tornato`);
 });
 
+// Il quinto collaudo (6/12): il paragone si cerca negli ultimi 80 caratteri prima del concorrente. Con una fila
+// di 75 spazi fra «rispetto a» e «Glovo» la finestra finiva negli spazi, Glovo si prendeva la cifra e una frase
+// rossa prima della quarta passata tornava verde. Adesso gli spazi di fila contano come uno solo.
+test('una fila di spazi fra «rispetto a» e il concorrente non nasconde il paragone', () => {
+  const spazi = ' '.repeat(75);
+  assert.deepEqual(percentualiFuoriListino(`Rispetto a${spazi}Glovo il 15% sugli ordini.`, 10).map((v) => v.importo), ['15%']);
+  assert.deepEqual(percentualiFuoriListino(`Invece di${spazi}un${spazi}Glovo il 15% sugli ordini.`, 10).map((v) => v.importo), ['15%']);
+  assert.ok(importiFuoriListino(`Rispetto a${'\t'.repeat(75)}Glovo costa 150 € al mese l’abbonamento.`, CANONE).length > 0);
+});
+
 test('un titolo di confronto o d’argomento, e un cartellino fra parentesi, non rubano la cifra del concorrente', () => {
   for (const f of TITOLI_ONESTI_VERDI) {
     const canone = 100; // il canone di queste frasi: «100 € con noi»
