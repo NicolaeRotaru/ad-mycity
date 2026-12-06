@@ -126,11 +126,14 @@ def chiusura():
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, H], fill=(0x25, 0x30, 0x38, 195))
     logo = Image.open(os.path.join(QUI, 'logo.png')).convert('RGBA')
-    logo = logo.resize((460, round(logo.height * 460 / logo.width)), Image.LANCZOS)
-    img.alpha_composite(logo, ((W - logo.width) // 2, 300))
+    logo = logo.resize((420, round(logo.height * 420 / logo.width)), Image.LANCZOS)
+    # le scritte del logo sono scure: su un fondo chiaro, se no spariscono nel buio della foto
+    x0, y0 = (W - logo.width) // 2, 300
+    d.rounded_rectangle([x0 - 34, y0 - 26, x0 + logo.width + 34, y0 + logo.height + 26], 36, fill=(255, 255, 255, 240))
+    img.alpha_composite(logo, (x0, y0))
     ft, fn, fs = ImageFont.truetype(TITOLI, 92), ImageFont.truetype(TITOLI, 136), ImageFont.truetype(TESTO, 52)
-    righe = [('Prenota il tavolo', ft, BIANCO, 650), ('0523 335932', fn, GIALLO, 770), ('Anche il lunedì delle feste', fs, BIANCO, 965),
-             ('Via Mazzini 77/A · Piacenza', fs, BIANCO, 1045)]
+    righe = [('Prenota il tavolo', ft, BIANCO, 660), ('0523 335932', fn, GIALLO, 775), ('Aperti anche il lunedì:', fs, BIANCO, 965),
+             ('7, 14, 21 e 28 dicembre', fs, GIALLO, 1030), ('Via Mazzini 77/A · Piacenza', fs, BIANCO, 1115)]
     for t, f, c, y in righe:
         d.text(((W - f.getlength(t)) / 2, y), t, font=f, fill=c)
     return img

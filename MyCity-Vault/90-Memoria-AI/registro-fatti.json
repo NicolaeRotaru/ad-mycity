@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-12-06 21:35",
+  "aggiornato": "2026-12-06 22:16",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -2611,11 +2611,33 @@
     {
       "id": "clienti.tropico-lunedi-feste",
       "nome": "Il Tropico aperto anche il lunedì durante le feste",
-      "valore": "Tropico Latino: di solito il lunedì è chiuso, ma durante le feste di dicembre apre anche il lunedì (Nicola, 06/12/2026 verso le 21:25). Quali lunedì esattamente non è ancora detto: va chiesto prima di scrivere una data in un contenuto.",
-      "fonte": "Nicola in chat all'AD (session_015BmpnVcwNE7CTJ417W2228), 06/12/2026 verso le 21:25, risposta alla domanda sul tema del reel: «durante le feste apriamo anche il lunedì, deve essere entusiasmante e divertente»",
-      "aggiornato": "2026-12-06 21:35",
-      "storia": [],
-      "caccia": [],
+      "valore": "Tropico Latino: di solito il lunedì è chiuso, ma durante le feste di dicembre 2026 è aperto anche lunedì 7, 14, 21 e 28 dicembre (Nicola, 06/12/2026 22:10). Gli orari di quei lunedì non sono ancora stati detti.",
+      "fonte": "Nicola in chat all'AD (session_015BmpnVcwNE7CTJ417W2228), 06/12/2026 verso le 21:25 «durante le feste apriamo anche il lunedì» e alle 22:10 «esatto 7, 14, 21 e 28»",
+      "aggiornato": "2026-12-06 22:16",
+      "storia": [
+        {
+          "valore": "Tropico Latino: di solito il lunedì è chiuso, ma durante le feste di dicembre apre anche il lunedì (Nicola, 06/12/2026 verso le 21:25). Quali lunedì esattamente non è ancora detto: va chiesto prima di scrivere una data in un contenuto.",
+          "fino_a": "2026-12-06 22:16"
+        }
+      ],
+      "caccia": [
+        {
+          "pattern": "lunedì 7 chiusi come ogni lunedì",
+          "dal": "2026-12-06 22:16"
+        },
+        {
+          "pattern": "Il lunedì chiusi, da martedì aperti",
+          "dal": "2026-12-06 22:16"
+        },
+        {
+          "pattern": "Il lunedì il locale è chiuso: si legge dicembre",
+          "dal": "2026-12-06 22:16"
+        },
+        {
+          "pattern": "Tropico Latino: di solito il lunedì è chiuso, ma durante le feste di dicembre apre anche il lunedì (Nicola, 06/12/2026 verso le 21:25). Quali lunedì esattamente non è ancora detto: va chiesto prima di scrivere una data in un contenuto.",
+          "dal": "2026-12-06 22:16"
+        }
+      ],
       "esenzioni": []
     }
   ]
