@@ -2770,3 +2770,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa ha scritto:** alla prima domanda «la A, si vede, vende e paga solo il 10% sul venduto»; alla seconda «la A, … una risposta automatica di Instagram».
 - **Correzione mia:** il contrasto che avevo segnalato alle 22:22 non c'era. `negozi.modalita-demo` porta già, in fondo, l'eccezione «Solo MyCity» dall'1/12 (vetrina visibile e vendita col 10% dopo l'approvazione di Nicola), e il codice del sito la applica (`lib/agenzia/solo-mycity.ts`). Avevo letto solo i primi 600 caratteri del fatto. Il registro non cambia.
 - **Cosa ne segue:** chi scrive ENTRO entra col link «Solo MyCity» preparato dal flusso dell'agente, mai con l'iscrizione da solo (resterebbe in demo). Testo della risposta automatica e del secondo messaggio in `RISPOSTA-ENTRO.md`, card in coda da approvare.
+
+## 2026-12-06 02:17 — Freni di vast.ai: ogni ricarica del credito ferma i lanci (🟡, dentro i freni firmati da Nicola il 5/12)
+- **Cosa:** ho fatto togliere le «ripartenze» che il costruttore aveva aggiunto al terzo giro. Lasciavano ripartire il conto dopo una ricarica fatta a macchine spente.
+- **Perché:** il terzo collaudo ha mostrato che una ricarica nel buco fra due noleggi copre anche una spesa che il registro non vede: 3,35 $ spesi su una firma da 2,50, senza avviso. Nel dubbio, la strada più prudente.
+- **Cosa ne segue:** dopo ogni ricarica i lanci si fermano finché Nicola non firma di nuovo con `--nuova-sessione`. Una firma in più, nessuna spesa oltre la firma. Da dire a Nicola nel riepilogo dei freni.

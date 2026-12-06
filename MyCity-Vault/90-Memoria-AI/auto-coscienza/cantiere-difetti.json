@@ -1,6 +1,6 @@
 {
   "_cosa_e": "🚧 CANTIERE DEI DIFETTI — il backlog vivo dei difetti che la macchina trova su sé stessa, portato a ZERO nel tempo. La macchina ne chiude qualcuno a ogni giro (fix 🟡 da firmare), partendo da quelli a maggior impatto sulla crescita. Schema in cervello/auto-coscienza.md. Aggiornato dalla radiografia completa del 2026-07-02: chiuso AR-002, evoluti AR-001/AR-003, aggiunti i 3 bloccanti + i difetti gravi a impatto-crescita alto. I ~30 difetti medio/basso restanti stanno in auto-radiografia.json.",
-  "aggiornato": "2026-12-04 21:23",
+  "aggiornato": "2026-12-06 02:16",
   "_radiografia_23_07_22_20": "Auto-radiografia completa (14 senior in parallelo, sola lettura) su richiesta Nicola. Aggiunti AR-138..AR-151 (nuovi, aperti) + AR-152/AR-153 (chiusi nello stesso turno, solo memoria). Dettaglio: MyCity-Vault/90-Memoria-AI/RADIOGRAFIA-MACCHINA.md.",
   "_review_settimanale_03_07": "Review settimanale 3/7 15:00: cantiere riesaminato, invariato — 20 chiusi in codice · 2 in-corso umani (AR-004 revoca PAT, AR-006 materiale PQ) · 2 aperti (AR-024, AR-025). Radiografia completa NON ri-lanciata (ultima 07-02 12:09 <27h, architettura statica, gate AR-019/AR-025). Le 2 auto-riscritture della settimana chiudono AR-024 e AR-025.",
   "difetti": [
@@ -32759,6 +32759,31 @@
       },
       "chiuso_come": "corretto nella stessa passata, commit sul ramo claude/compassionate-noether-60njcb della richiesta ad-mycity#1205",
       "chiuso_il": "2026-12-04 23:47"
+    },
+    {
+      "id": "AR-1428",
+      "titolo": "La guida dei video descriveva a mano la durata del copione e la prova corta su vast.ai, che ora controllano i programmi",
+      "dove": ".claude/skills/video-virali/SKILL.md (§ voce «Il copione si misura prima di firmarlo» e §14 «Quando fermarsi e chiedere»)",
+      "dimensione": "cadenza-esecuzione",
+      "gravita": "minore",
+      "impatto_crescita": "basso",
+      "colore": "🟢",
+      "stato": "chiuso",
+      "nato": "2026-12-06 02:16",
+      "nato_come": "scoperta",
+      "origine": "radiografia",
+      "owner": "ai-video",
+      "nato_da": "radiografia del perimetro toccato dai sei freni firmati da Nicola il 5/12 (radiografia-in-corsa, dimensione cadenza-esecuzione)",
+      "fonte": "sessione AD del 5-6/12 (sei freni delle lezioni dei video), registrazione con radiografia-in-corsa",
+      "sintomo": "La guida diceva di fare il conto della durata a mano (sillabe ÷ 5,42) e di provare la scheda con «un noleggio di pochi centesimi». Dal 6/12 la durata la misura cervello/durata-copione.mjs e blocca la voce sopra 29,5 s, e lancia.mjs non parte senza una prova corta riuscita, che costa 0,62-0,73 $: chi seguiva la guida si aspettava un costo e un passo sbagliati.",
+      "causa_radice": "La guida è stata scritta salvando le lezioni del 5/12, prima che i freni esistessero; i freni sono arrivati dopo e la guida non è stata riletta.",
+      "fix_proposto": "Accanto a ogni passo, il programma che lo fa (durata-copione.mjs, genera.mjs --prova-corta, lancia.mjs --firma e --spese), il costo vero della prova corta e la regola della firma dopo una ricarica.",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "difetto di testo in una guida sotto .claude, minore: nessun guardiano legge i comandi scritti nelle guide. Verificato a occhio il 6/12 02:16: i tre passi citano il programma che li fa e il costo vero della prova corta."
+      },
+      "chiuso_come": "corretto nella stessa passata, commit 67ebb9872 sul ramo claude/video-clip-vere-179643105311725",
+      "chiuso_il": "2026-12-06 02:16"
     }
   ],
   "meta": {
