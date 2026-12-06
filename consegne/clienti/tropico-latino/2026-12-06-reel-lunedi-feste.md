@@ -8,6 +8,9 @@ colore: rosso (pubblicare è di Nicola)
 
 # Il reel del Tropico per i lunedì delle feste
 
+> **In due righe.** Il reel che dice «aperti anche il lunedì 7, 14, 21 e 28 dicembre» è pronto e passato dal revisore, al secondo giro.
+> Non è pubblicato: aspetta il tuo via, e la tua risposta sugli orari di quei lunedì.
+
 ## In parole semplici
 Questa è la consegna del video che hai chiesto stasera per il Tropico Latino, il ristorante di via Mazzini. Serve a riempire i lunedì delle feste.
 Il Tropico di solito il lunedì è chiuso. A dicembre, per le feste, apre anche lunedì 7, 14, 21 e 28.
@@ -16,6 +19,7 @@ Per esempio: chi scorre Instagram vede l'ingresso del locale con «Lunedì chius
 È pronto, ma non è uscito da nessuna parte.
 
 ## Cosa cambia per te
+Lo guardi e lo scarichi da questa pagina privata: https://claude.ai/artifact/HLMJwT2SKbKf1EWmN2ka7o
 Hai un video da caricare su Instagram, Facebook e TikTok del Tropico, con la didascalia già scritta.
 È costato 1,43 dollari di noleggio della scheda, sui 3 che avevi firmato.
 
@@ -27,7 +31,7 @@ Hai un video da caricare su Instagram, Facebook e TikTok del Tropico, con la did
 ## Cosa non ho verificato
 - Come lo comprime Instagram: ho controllato il file, non il reel caricato.
 - Se al titolare piace: il testo è mio, partito dal tuo tema.
-- Il volume su un telefono vero.
+- Il volume su un telefono vero, e le condizioni d'uso della musica ElevenLabs (non ricontrollate stasera).
 
 ## La didascalia
 
@@ -56,7 +60,12 @@ Video creato con l'AI partendo dalle foto del locale.
 | 10,4–13,6 s | Chiusura | foto dell'ingresso scurita | Prenota il tavolo · 0523 335932 · lunedì 7, 14, 21 e 28 dicembre · Via Mazzini 77/A | logo su un riquadro bianco, perché sul fondo scuro non si leggeva |
 
 ## Revisione indipendente
-REVISIONE_DA_COMPLETARE
+Un revisore che non l'ha montato (qa-designer) ha guardato il reel fotogramma per fotogramma, due volte.
+- **Primo giro, 23:45: non passa.** Nella clip del margarita le cannucce passavano da due a quattro tra 2,4 e 4,0 s. Il gancio era buio e la scritta arrivava dopo il primo fotogramma. Il reel era chiaro ma calmo, non «entusiasmante».
+- **Correzione:** margarita foto vera, colpo di zoom a ogni taglio, domanda del gancio dal primo fotogramma, scritte sempre nella zona sicura, etichetta AI da 30 a 36 px.
+- **Secondo giro, 00:05: passa con riserve.** Tutti i 408 fotogrammi guardati: le cannucce restano due, nessun fotogramma rotto ai tagli, scritte dentro la zona sicura, etichetta leggibile. Fatti della chiusura giusti, confrontati col sito del locale.
+- **Riserve che non bloccano:** il 7 dicembre è domani, e se esce dall'8 la prima data è passata. Il gancio resta un'immagine scura, la regge la domanda. Fra 2,0 e 6,2 s ci sono due foto ferme di fila.
+- **Trovato dal revisore:** il sito del locale dichiara a Google l'orario 18:30–01:00 per quei quattro lunedì, mentre la tabella visibile dice «Lunedì chiuso». Da chiarire con Nicola.
 
 ---
 
