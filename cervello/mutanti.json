@@ -12824,7 +12824,117 @@
    "cerca": "    const altrove = valori({ lotti: r.lotti, difetti:",
    "sostituisci": "    const altrove = valori({ difetti:",
    "test": "cervello/test/radiografia-sessioni.test.mjs"
-  }
+  },
+  {
+   "lezione": "L-2026-1205-01",
+   "difetto": "AR-1428",
+   "nome": "il perimetro torna a ridare ai riparatori le voci già tentate (4/12: 75 voci, 1 chiusa)",
+   "file": "cervello/riparazione-sessioni.mjs",
+   "cerca": "    if (tentata) { fuori.gia_tentate.push(chiave); perchéTentate[chiave] = tentata; continue; }",
+   "sostituisci": "    if (false) { fuori.gia_tentate.push(chiave); perchéTentate[chiave] = tentata; continue; }",
+   "test": "cervello/test/riparazione-vaglio.test.mjs",
+   "perche_conta": "Regola 8 del 15/11, solo testo fino al 5/12: il 4/12 il 41% delle voci date (75 su 183) era già tentato e ne ha chiusa una."
+  },
+  {
+   "lezione": "L-2026-1205-01",
+   "difetto": "AR-1428",
+   "nome": "un esito «scelta di Nicola» o «non è codice» di prima non mette più fuori la voce",
+   "file": "cervello/riparazione-sessioni.mjs",
+   "cerca": "  if (dn) return `${dn.campo}",
+   "sostituisci": "  if (false) return `${dn.campo}",
+   "test": "cervello/test/riparazione-vaglio.test.mjs",
+   "perche_conta": "72 voci del 4/12 erano già scritte così: 28 sono tornate «scelta di Nicola», 9 «non codice»."
+  },
+  {
+   "lezione": "L-2026-1205-01",
+   "difetto": "AR-1428",
+   "nome": "due tentativi falliti non bastano più a mettere fuori la voce",
+   "file": "cervello/riparazione-sessioni.mjs",
+   "cerca": "  if (falliti.length >= TETTO_TENTATIVI) return",
+   "sostituisci": "  if (false) return",
+   "test": "cervello/test/riparazione-vaglio.test.mjs",
+   "perche_conta": "Dopo due giri falliti la voce va a Nicola (regola 8 del 15/11)."
+  },
+  {
+   "lezione": "L-2026-1205-01",
+   "difetto": "AR-1429",
+   "nome": "applica torna a non leggere i difetti visti dai collaudatori",
+   "file": "cervello/riparazione-sessioni.mjs",
+   "cerca": ", ...(collaudi ?? []).map((k) => ({ ...k, sessione: k.collaudatore }))]",
+   "sostituisci": "]",
+   "test": "cervello/test/riparazione-vaglio.test.mjs",
+   "perche_conta": "Il 4/12 18 difetti visti collaudando, 4 gravi, non sono mai entrati nel registro."
+  },
+  {
+   "lezione": "L-2026-1205-01",
+   "difetto": "AR-1429",
+   "nome": "un collaudo col campo dei difetti nuovi sotto un altro nome torna verde e li perde",
+   "file": "cervello/riparazione-sessioni.mjs",
+   "cerca": "    if (NOME_DA_DIFETTO.test(k)) rossi.push(`«${k}»: i difetti nuovi visti collaudando ${dove}`);",
+   "sostituisci": "    if (false) rossi.push(`«${k}»: i difetti nuovi visti collaudando ${dove}`);",
+   "test": "cervello/test/riparazione-vaglio.test.mjs",
+   "perche_conta": "K04, K05 e K06 hanno scritto «difetti_nuovi_visti», che nessuno leggeva."
+  },
+ {
+  "lezione": "L-2026-1205-01",
+  "difetto": "AR-1428",
+  "nome": "lo stesso tentativo ricopiato da un secondo applica torna a contare due volte",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "    if (visti.has(impronta)) continue;",
+  "sostituisci": "    if (false) continue;",
+  "test": "cervello/test/riparazione-vaglio.test.mjs",
+  "perche_conta": "Collaudo del 5/12, D1: rilanciare applica sul 4/12 per recuperare i nati avrebbe tolto 53 voci in più dal perimetro, 37 gravi."
+ },
+ {
+  "lezione": "L-2026-1205-01",
+  "difetto": "AR-1428",
+  "nome": "«serve_file_altrui» torna a contare come tentativo fallito",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "const ESITI_FALLITI = new Set([\"parziale\"]);",
+  "sostituisci": "const ESITI_FALLITI = new Set([\"parziale\", \"serve_file_altrui\"]);",
+  "test": "cervello/test/riparazione-vaglio.test.mjs",
+  "perche_conta": "Collaudo del 5/12, D2: una voce ferma sul file di un altro è lavoro già pagato (regola 7 del 15/11), non una voce che non si chiude."
+ },
+ {
+  "lezione": "L-2026-1205-01",
+  "difetto": "AR-1429",
+  "nome": "un elenco di difetti sotto un nome qualunque («scoperte») torna verde",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "    else if (Array.isArray(val) && val.some(sembraDifetto)) rossi.push(",
+  "sostituisci": "    else if (false) rossi.push(",
+  "test": "cervello/test/riparazione-vaglio.test.mjs",
+  "perche_conta": "Collaudo del 5/12, D3: la lista di parole lasciava passare «scoperte», «problemi_nuovi_visti», «bug_trovati»."
+ },
+ {
+  "lezione": "L-2026-1205-01",
+  "difetto": "AR-1429",
+  "nome": "i difetti dentro le voci del collaudo tornano a perdersi",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "      if (NOME_DA_DIFETTO.test(k) && Array.isArray(val) && val.length) attese.push(",
+  "sostituisci": "      if (false) attese.push(",
+  "test": "cervello/test/riparazione-vaglio.test.mjs",
+  "perche_conta": "Il K05 del 12/11 aveva 24 elenchi «voci[].difetti» mai entrati nel registro."
+ },
+ {
+  "lezione": "L-2026-1205-01",
+  "difetto": "AR-1429",
+  "nome": "i nati dei collaudi perdono il nome del collaudatore",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "...(collaudi ?? []).map((k) => ({ ...k, sessione: k.collaudatore }))",
+  "sostituisci": "...(collaudi ?? []).map((k) => ({ ...k }))",
+  "test": "cervello/test/riparazione-vaglio.test.mjs",
+  "perche_conta": "Collaudo del 5/12, mutazione sopravvissuta: senza la sessione il registro non dice chi ha visto il difetto."
+ },
+ {
+  "lezione": "L-2026-1205-01",
+  "difetto": "AR-1429",
+  "nome": "un difetto scritto come frase torna a far cadere il controllo del collaudo",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "    if (!n || typeof n !== \"object\" || Array.isArray(n)) { rossi.push(",
+  "sostituisci": "    if (false) { rossi.push(",
+  "test": "cervello/test/riparazione-vaglio.test.mjs",
+  "perche_conta": "Collaudo del 5/12, D4: tre collaudi del 12/11 scrivevano frasi, e il programma rispondeva «cieco»."
+ }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",
  "_tolte_2026_09_03": "Una mutazione arrivata con la fusione di main il 3/9: rompeva la riga vecchia del potatore in giro.sh (`node \"$SCRIPT_DIR/pota-apprendimento.mjs\" ... | esito_righe 3 || true`). Questo ramo ha riscritto quella riga con `sensore()` per AR-884, quindi il suo `cerca` non trova piu niente: una mutazione che non morde conta come difesa e non lo e — AR-840 scritto al contrario, ed e la stessa forma della «mutazione fantasma». Il difetto resta coperto e in due modi: le altre due mutazioni di AR-416 rompono la riga NUOVA (`: # potatore mai lanciato` e `true # potatore spento`) e sono state provate su questo albero. Verificato con il sorvegliante, che l ha detto tre volte prima che la togliessi. Con lo stesso metro, altre quattro voci arrivate da main: AR-433 su onesta-check.mjs, AR-812 due volte su cancello-lotto.mjs, AR-840 su mutazioni-senza-esecutore.mjs. Tutte puntano a righe che questo ramo ha riscritto, e per ognuna esiste gia una sorella che rompe la riga NUOVA (una, quattro, quattro e tre rispettivamente). Il criterio per toglierle ha due gambe e la seconda e comportamentale: la voce manca nel lato riconciliato l 1/9 su questo albero E il suo `cerca` non esiste nell albero fuso. Senza la seconda gamba sarebbe «vince il mio».",

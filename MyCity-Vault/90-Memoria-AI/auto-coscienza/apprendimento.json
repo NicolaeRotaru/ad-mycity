@@ -1,6 +1,6 @@
 {
  "data": "2026-07-03 06:28",
- "aggiornato": "2026-12-04 21:50",
+ "aggiornato": "2026-12-05 23:39",
  "lezioni": [
   {
    "id": "L-2026-0814-002",
@@ -10400,9 +10400,9 @@
      "ref": "freno rosso nel cancello: nascita dei difetti"
     },
     {
-     "quando": "2026-11-07 09:54",
+     "quando": "2026-12-05 23:39",
      "ref": "freno rosso nel cancello: nascita dei difetti",
-     "volte": 11
+     "volte": 13
     }
    ]
   },
@@ -10651,9 +10651,9 @@
      "ref": "freno rosso nel cancello: verdetti senza lettore"
     },
     {
-     "quando": "2026-12-04 21:50",
+     "quando": "2026-12-05 23:39",
      "ref": "freno rosso nel cancello: verdetti senza lettore",
-     "volte": 58
+     "volte": 60
     }
    ]
   },
@@ -10879,9 +10879,9 @@
      "ref": "freno rosso nel cancello: verdetti senza lettore"
     },
     {
-     "quando": "2026-12-04 21:50",
+     "quando": "2026-12-05 23:39",
      "ref": "freno rosso nel cancello: verdetti senza lettore",
-     "volte": 58
+     "volte": 60
     }
    ]
   },
@@ -10913,9 +10913,9 @@
      "ref": "freno rosso nel cancello: verdetti senza lettore"
     },
     {
-     "quando": "2026-12-04 21:50",
+     "quando": "2026-12-05 23:39",
      "ref": "freno rosso nel cancello: verdetti senza lettore",
-     "volte": 58
+     "volte": 60
     }
    ]
   },
@@ -11389,9 +11389,9 @@
      "ref": "freno rosso nel cancello: verdetti senza lettore"
     },
     {
-     "quando": "2026-12-04 21:50",
+     "quando": "2026-12-05 23:39",
      "ref": "freno rosso nel cancello: verdetti senza lettore",
-     "volte": 46
+     "volte": 48
     }
    ]
   },
@@ -12395,6 +12395,19 @@
    "gate": "cervello/test/ondata-sito.test.mjs",
    "promosso_il": "2026-11-16 01:34",
    "cristallizzato_in": "memoria-persistente"
+  },
+  {
+   "id": "L-2026-1205-01",
+   "data": "2026-12-05 23:37",
+   "nato": "2026-12-05",
+   "ultima_conferma": "2026-12-05 23:37",
+   "stato": "attiva",
+   "confidenza": 0.75,
+   "evidenze": 1,
+   "fonte": "richiesta di Nicola del 5/12 sera: studiare tutte le sessioni dei 200 difetti",
+   "testo": "**Una voce già fallita non si ridà ai riparatori.** Il 4/12 un difetto chiuso è costato circa 25 $, il 28/11 circa 6 $. Il 4/12, 75 voci su 183 erano già state scritte «scelta di Nicola», «non è codice», oppure avevano due tentativi falliti: se n'è chiusa una, circa 290 $ su almeno 710. La regola «dopo due giri falliti la voce va a Nicola» esisteva dal 15/11, ma solo scritta. Lo stesso giorno 18 difetti visti dai collaudatori sono spariti, perché il collaudo non aveva un campo per loro.",
+   "regola": "Il perimetro toglie le voci che una campagna di prima ha mandato a Nicola o che hanno due tentativi falliti, e le porta a Nicola col perché; i difetti visti collaudando si scrivono in nuovi_difetti_visti, e un altro nome è rosso.",
+   "gate": "node --test cervello/test/riparazione-vaglio.test.mjs"
   }
  ],
  "principi": [

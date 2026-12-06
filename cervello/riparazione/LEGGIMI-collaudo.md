@@ -160,9 +160,20 @@ solo un altro sguardo.
       "lenti": ["chiude_tutta", "nata_rotta"], "rimessa": { "uscita": 0, "comando": "…" },
       "nota": "chiude il caso del contante ma non quello della carta, che la voce nomina" }
   ],
-  "campione": { "R01": { "accettato": true } }
+  "campione": { "R01": { "accettato": true } },
+  "nuovi_difetti_visti": [
+    { "titolo": "come lo diresti a voce", "dimensione": "pagamenti-stripe", "severita": "grave",
+      "file": "lib/stripe/webhook/dispute.ts:420", "descrizione": "cosa succede, con la prova che l'hai visto" }
+  ]
 }
 ```
+
+I difetti che vedi collaudando e che non sono una voce della campagna vanno in `nuovi_difetti_visti`, con la
+stessa forma del riparatore (titolo, dimensione, severita, file, descrizione). `applica` li scrive nel registro come
+nati. Un altro nome del campo è rosso: il 4/12 K04, K05 e K06 li hanno scritti in `difetti_nuovi_visti`, che nessuno
+leggeva: 18 difetti, 5 gravi. Nessun programma li ha portati nel registro; la regia ne ha ricopiati 13 a mano e
+ne ha persi 2, uno grave (recuperati il 6/12). Una falla si scrive in forma riservata, come
+nel LEGGIMI del riparatore.
 
 I verdetti: `regge | parziale | non_regge | rompe_altro`. Ogni voce `riparato`, `parziale` o
 `gia_riparato_prima` dei tuoi riparatori deve comparire. Salva e spingi ogni 20 voci, con `"finita": false`.
