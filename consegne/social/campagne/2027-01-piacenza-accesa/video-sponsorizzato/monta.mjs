@@ -73,7 +73,7 @@ const SOTTO = {
   chat:       { scena: 'telefono',  ss: 0.3, v: 0.75 }, // coperta per intero dal cartello arancio della versione approvata
 };
 // Tempi delle luci che non dipendono dalla voce, in secondi dall'inizio dell'inquadratura: il gancio di via1, la riaccensione di via3 su «MyCity».
-const CLAC_DB = -13; // 6/12 notte: coi tempi di Fibonacci i «clac» cadono sulla voce e il picco saliva a −0,2 dBTP, costringendo ad abbassare tutto (−15,6 LUFS). Erano −9 dB
+const CLAC_DB = -15; // 7/12 00:15: a −13 il clac della prima luce faceva il picco vero del video (−1,03 dBTP, collaudo della versione 9) // 6/12 notte: coi tempi di Fibonacci i «clac» cadono sulla voce e il picco saliva a −0,2 dBTP, costringendo ad abbassare tutto (−15,6 LUFS). Erano −9 dB
 const FIB = [3, 5, 8, 13, 21]; // fotogrammi (a 30 al secondo): durate degli spegnimenti 3-5-8, intervalli fra le luci 13-21
 let GANCIO = 1.0; const RIACCENDI = [0.25, 0.42, 0.59]; // GANCIO si sposta con la voce parlata: le luci a sinistra si spengono nella pausa di «Il sei gennaio...» (fino al copione 5 era la vetrina)
 
@@ -348,14 +348,22 @@ for (let i = 0; i < n; i++) {
 enc.stdin.end(); await fatto; await browser.close();
 // Il picco vero si misura sul file finito: l'AAC sposta i picchi oltre quello che il limitatore vedeva (6/12 sera: −0,5 e −0,7 dBTP
 // col limitatore a −1,4 e a −2 dB). Se passa −1,2 dBTP si abbassa solo l'audio della differenza, il video si copia com'è.
+// 7/12 00:15, collaudo della versione 9: dopo l'abbassamento il picco non si rimisurava, e la seconda codifica lo lasciava a
+// −1,03 dBTP (0,03 dB dal limite). Provato a rimisurare e riabbassare in giro: NON va, perché l'AAC sposta il picco a caso
+// (abbassando di 0,4 dB il picco è SALITO da −1,0 a −0,7 dBTP, e al secondo giro il video è finito a −15,8 LUFS, fuori misura).
+// Quindi: un solo abbassamento verso −1,5, poi si rimisura; se il picco è ancora sopra −1 il montaggio si ferma e lo dice.
+// La cura vera è a monte: il picco era il «clac» della prima luce (CLAC_DB), non la voce.
 {
-  const r = execFileSync('sh', ['-c', `ffmpeg -nostdin -i "${USCITA}" -map 0:a -af ebur128=peak=true -f null - 2>&1`]).toString();
-  const tp = Number((/Peak:\s*(-?[\d.]+) dBFS\s*$/m.exec(r.slice(r.lastIndexOf('True peak'))) || [])[1]);
+  const picco = (f) => { const r = execFileSync('sh', ['-c', `ffmpeg -nostdin -i "${f}" -map 0:a -af ebur128=peak=true -f null - 2>&1`]).toString();
+    return Number((/Peak:\s*(-?[\d.]+) dBFS\s*$/m.exec(r.slice(r.lastIndexOf('True peak'))) || [])[1]); };
+  const tp = picco(USCITA);
   if (Number.isFinite(tp) && tp > -1.2) {
-    const giu = (tp + 1.4).toFixed(2), tmp = USCITA.replace(/\.mp4$/, '-tp.mp4');
+    const giu = (tp + 1.5).toFixed(2), tmp = USCITA.replace(/\.mp4$/, '-tp.mp4');
     ff('-i', USCITA, '-map', '0', '-c:v', 'copy', '-af', `volume=-${giu}dB`, '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', tmp);
     renameSync(tmp, USCITA);
-    console.log(`picco vero ${tp} dBTP dopo l'AAC: audio abbassato di ${giu} dB`);
+    const dopo = picco(USCITA);
+    console.log(`picco vero ${tp} dBTP dopo l'AAC: audio abbassato di ${giu} dB, ora ${dopo} dBTP`);
+    if (dopo > -1) throw new Error(`picco vero ${dopo} dBTP anche dopo l'abbassamento: abbassa il suono che lo fa (di solito CLAC_DB), non tutto il video`);
   }
 }
 rmSync(TMP, { recursive: true, force: true });
