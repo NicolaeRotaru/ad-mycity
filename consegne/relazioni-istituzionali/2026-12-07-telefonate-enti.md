@@ -50,7 +50,7 @@ Domani, in quest'ordine.
 > Il cliente ordina dal telefono, anche a negozio chiuso. Poi passa a ritirare, oppure gli portiamo la spesa entro 5 chilometri.
 > Per il negozio entrare non costa niente. Paga il 10% solo su quello che vende tramite MyCity.
 > La pagina la prepariamo noi, il negozio la guarda e la conferma. I clienti restano suoi.
-> Se vuole, gli facciamo anche sito, social, foto e video. C'è una versione gratis con un limite al mese, oppure tutto senza limiti a 100 euro al mese.
+> Se vuole, gli facciamo anche sito, social, foto e video. C'è una versione gratis con un limite al mese, oppure l'abbonamento a 100 euro al mese, che dà 10 volte tanto.
 > Vi chiamo perché ai vostri soci serve proprio questo. Vorrei venti minuti per farvelo vedere, e per capire cosa serve a voi.
 
 Detto in una riga sola: **la vetrina online è gratis, si paga solo quando si vende, e i clienti restano del negozio.**
@@ -67,7 +67,7 @@ Detto in una riga sola: **la vetrina online è gratis, si paga solo quando si ve
 - **Cosa fa il cliente.** Sceglie una fascia oraria fra le 7:30 e le 21:00. Poi passa al banco, senza spese, oppure aspetta il fattorino.
 - **La consegna.** Entro 5 km dal negozio. La paga il cliente: da 3 euro per tutto il carrello, e 1 euro in più per ogni altro negozio.
 - **Come si paga oggi.** In contanti, alla consegna o al banco. Il pagamento con la carta è in attivazione: ogni negozio lo avrà dopo la verifica del suo conto.
-- **Cosa riceve il negozio.** Un bonifico ogni lunedì, già senza il 10%. L'elenco dei suoi clienti, da scaricare quando vuole. Un pannello per prodotti, prezzi, ordini, promozioni e recensioni.
+- **Cosa riceve il negozio.** Un bonifico ogni lunedì, già senza il 10%. Un pannello per prodotti, prezzi, ordini, promozioni e recensioni.
 - **La fatica del negozio.** Poca. La pagina la prepariamo noi, e le schede dei prodotti le scriviamo noi partendo dalle foto. Prezzi e allergeni li conferma sempre il negoziante. Non c'è niente da installare: si usa dal telefono, come un sito.
 
 ### La seconda: i servizi per portare l'attività online
@@ -75,7 +75,7 @@ Detto in una riga sola: **la vetrina online è gratis, si paga solo quando si ve
 Li realizza SDG, il partner di MyCity per foto, video e contenuti.
 
 - **Gratis, per sempre, con un limite al mese:** una storia al giorno, 15 contenuti al mese, 30 foto e 10 video al mese fatti sul posto, il sito web, l'analisi di mercato e di business.
-- **L'abbonamento, uno solo:** 100 euro al mese, tutto senza limiti. Il primo mese è gratis. Nessun vincolo: si disdice con 30 giorni di preavviso.
+- **L'abbonamento, uno solo:** 100 euro al mese, con un tetto molto più alto: fino a 150 contenuti, 300 foto e 100 video al mese. Il primo mese è gratis. Nessun vincolo: si disdice con 30 giorni di preavviso.
 - **Come si paga oggi:** in contanti, di persona. Il pagamento online arriva più avanti.
 
 ### Chi c'è dietro
@@ -117,7 +117,7 @@ Valgono per tutti gli enti. Le domande proprie di ogni ente sono nella sezione 4
 | Quanto costa al negozio? | Entrare niente: paga solo una percentuale quando vende. I servizi in più hanno due livelli, quelli della sezione 2. |
 | Il 10% non è una commissione come le altre? | Sì, è una percentuale. Ma si paga solo quando si vende, e copre la pagina, la cassa online e la consegna organizzata. Niente costi fissi per entrare, niente se non vende. |
 | Quanti negozi avete? Quanti ordini? | Siamo all'inizio. Un forno vende da giugno, gli ordini veri sono 6, e altri negozi stanno entrando. Per questo vi chiamiamo adesso. |
-| Di chi sono i clienti e i loro dati? | Del negozio. Vede nome e contatti di chi ordina e li scarica quando vuole. MyCity non li usa per portarglieli via. |
+| Di chi sono i clienti e i loro dati? | Del negozio. MyCity non li usa per portarglieli via. Nota per te: lo scarico dell'elenco dei clienti oggi sul sito non c'è, quindi non prometterlo. |
 | Volete la lista dei nostri soci? | No. Il messaggio ai soci lo mandate voi, dai vostri canali. Chi è interessato si iscrive da solo. |
 | Volete un'esclusiva? | No. Potete far conoscere anche altri servizi. Diamo la stessa proposta a tutte le associazioni. |
 | Fate concorrenza alla nostra app o al nostro circuito? | No. Noi facciamo vendere online e consegnare. Se serve, ci appoggiamo a quello che avete già. |
@@ -251,7 +251,7 @@ I clienti restano del negozio.
 
 Chi vuole può avere anche sito, social, foto e video:
 c'è una versione gratis con un limite al mese,
-oppure tutto senza limiti a 100 euro al mese, col primo mese gratis.
+oppure l'abbonamento a 100 euro al mese, che dà 10 volte tanto, col primo mese gratis.
 
 Non chiediamo esclusive, e non vogliamo la lista dei soci.
 Facciamo la stessa proposta a tutte le associazioni di Piacenza.
@@ -282,10 +282,10 @@ COSA CI GUADAGNANO I SOCI
 - Il 10% solo su quello che il negozio vende tramite MyCity. Se non vende, non paga.
   Il 10% vale anche quando ordina un suo cliente abituale.
 - La pagina la prepara MyCity. Il socio la guarda e la conferma.
-- I clienti restano del negozio, e può scaricarne l'elenco quando vuole.
+- I clienti restano del negozio: MyCity non li usa per portarglieli via.
 - Niente da installare: si usa dal telefono, come un sito.
 - Se vuole, anche sito, social, foto e video: gratis con un limite al mese,
-  oppure tutto senza limiti a 100 euro al mese, col primo mese gratis.
+  oppure l'abbonamento a 100 euro al mese, che dà 10 volte tanto, col primo mese gratis.
 
 COSA CHIEDIAMO ALL'ASSOCIAZIONE
 Una cosa sola: un messaggio ai soci, col vostro nome, la prima settimana di gennaio.
