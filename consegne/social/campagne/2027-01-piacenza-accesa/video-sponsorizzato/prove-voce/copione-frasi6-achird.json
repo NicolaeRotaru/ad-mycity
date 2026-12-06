@@ -130,5 +130,39 @@
    33.909,
    35.04
   ]
- ]
+ ],
+ "ritocchi": {
+  "perche": "terza analisi del reel (giudice 2026-12-06 23:10): buco di 0,2 s fra «ti» e «ordinano»; pausa di 0,11 s dopo «non paghi» (le due promesse si fondevano); «tu» di «Sei tu» coperto dalla musica; «Quella accesa?» la frase più forte del video, schiaccia la risposta. I tempi sono dall'inizio della frase.",
+  "taglia": [
+   {
+    "frase": "Con MyCity ti ordinano ANCHE a negozio chiuso.",
+    "da": 1.04,
+    "a": 1.24
+   }
+  ],
+  "pausa_dopo": [
+   {
+    "frase": "Se non vendi, non paghi.",
+    "totale": 0.35
+   }
+  ],
+  "volume": [
+   {
+    "frase": "Sei tu.",
+    "da": 0.11,
+    "db": 6
+   },
+   {
+    "frase": "Quella accesa?",
+    "db": -3
+   }
+  ],
+  "punti": [
+   {
+    "frase": "Mandi le foto: la pagina la scriviamo noi.",
+    "parola": "la pagina",
+    "da": 0.89
+   }
+  ]
+ }
 }

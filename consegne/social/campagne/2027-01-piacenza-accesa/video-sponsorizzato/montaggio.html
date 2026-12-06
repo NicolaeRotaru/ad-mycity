@@ -113,7 +113,7 @@ html,body{background:#000;overflow:hidden}
     const e0 = ease((tl - 0.05) / 0.35);
     const righe = PANE.map(([f, nome], i) => { const e = ease((tl - (costruisci ? 0.3 + i * 0.3 : 0.2 + i * 0.12)) / 0.3);
       return `<div style="display:flex;align-items:center;gap:26px;height:136px;padding:0 32px;border-top:2px solid #EFE6D8;opacity:${e.toFixed(2)};transform:translateY(${((1 - e) * 30).toFixed(0)}px)"><img src="pagina-foto/${f}.jpg" style="width:108px;height:108px;border-radius:20px;object-fit:cover"><div style="flex:1;font:800 50px Fraunces;color:${K.ink};line-height:1.05;white-space:nowrap">${nome}</div><div style="background:${K.terra};color:#fff;font:800 44px Inter;padding:14px 24px;border-radius:40px">Ordina</div></div>`; }).join('');
-    return `<div class="abs" style="left:150px;right:150px;top:560px;height:620px;border-radius:56px;background:${K.crema};box-shadow:0 30px 70px rgba(0,0,0,.45);border:14px solid #1d1b1a;overflow:hidden;opacity:${e0.toFixed(2)};transform:translateY(${((1 - e0) * 80).toFixed(0)}px)"><div style="height:118px;display:flex;align-items:center;justify-content:center;font:800 62px Fraunces;color:${K.ink}"><span style="color:${K.terra}">My</span>City</div><div style="font:700 48px Inter;color:${K.ink};padding:0 32px 18px">Il tuo negozio</div>${righe}</div>`;
+    return `<div class="abs" style="left:150px;right:150px;top:560px;height:620px;border-radius:56px;background:${K.crema};box-shadow:0 30px 70px rgba(0,0,0,.45);border:14px solid #1d1b1a;overflow:hidden;opacity:${e0.toFixed(2)};transform:translateY(${((1 - e0) * 80).toFixed(0)}px)"><div style="height:118px;display:flex;align-items:center;justify-content:center;font:800 62px Fraunces;color:${K.ink}"><span style="color:${K.terra}">My</span>City<span style="font:700 38px Inter;color:${K.ink};opacity:.65;margin-left:14px">· Piacenza</span></div><div style="font:700 48px Inter;color:${K.ink};padding:0 32px 18px">Il tuo negozio</div>${righe}</div>`;
   };
   // «La pagina la prepariamo noi» (5/12/2026 15:55, giudice creativo): non la lista ordini di «Qui si ordina», ma la pagina che si compone da sola:
   // foto che entrano, il nome che si scrive, le tre spunte (dalla seconda riunione la frase è «Mandi le foto: la pagina la scriviamo noi»: Foto, Orari, Prodotti), «Pagina pronta» piena a 1,05 s, così resta in vista 0,8 s prima del taglio (quarto giudizio creativo). Nessuna promessa di tempi o numeri: solo cosa prepariamo.
@@ -133,7 +133,7 @@ html,body{background:#000;overflow:hidden}
   };
   // Onestà (ONESTA-RULES, regola 4): le scene e la voce sembrano vere, quindi si dichiara. Parole senza «AI», che la campagna non usa coi titolari: da confermare con Nicola.
   const etichetta = '<div class="abs" style="left:0;right:0;top:1212px;text-align:center;font:600 34px Inter;color:rgba(251,247,240,.82);text-shadow:0 2px 8px rgba(0,0,0,.8)">Scene e voce ricostruite</div>';
-  const marchio = (tl) => `<div class="abs" style="left:0;right:0;top:300px;text-align:center;font:800 66px Fraunces;color:#fff;opacity:${ease((tl - 0.1) / 0.3).toFixed(2)}"><span style="color:#F4BC53">My</span>City</div>`;
+  const marchio = (tl) => `<div class="abs" style="left:0;right:0;top:300px;text-align:center;font:800 66px Fraunces;color:#fff;opacity:${ease((tl - 0.1) / 0.3).toFixed(2)}"><span style="color:#F4BC53">My</span>City<span style="font:700 36px Inter;color:rgba(251,247,240,.92);margin-left:18px">i negozi di Piacenza, online</span></div>`; // 6/12 notte: «non so cos'è, un'app o un sito?» (titolare simulato dal giudice, 23:10)
   const velo = '<div class="abs" style="left:0;right:0;top:260px;height:620px;background:linear-gradient(180deg,rgba(14,8,10,.74),rgba(14,8,10,.55) 55%,rgba(14,8,10,0))"></div>';
   const domanda = '<div class="abs" style="left:30px;right:30px;top:300px;text-align:center;font:800 66px Fraunces;color:#F4BC53;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.65)">Hai un negozio a Piacenza?</div>';
   const icNegozio = (tl) => { const L = ease((tl - 0.1) / 0.7), hang = 30 + 400 * (1 - L);
@@ -170,7 +170,7 @@ html,body{background:#000;overflow:hidden}
     // seconda riunione (5/12 sera): «Scrivici una parola sola: ENTRO. Ti rispondiamo noi». La riga sotto compare quando la voce dice «Ti risponde»;
     // la riga piccola «Scrivere non ti impegna» risponde alla paura di scrivere e resta in vista più di 2 secondi (giudice).
     chat: (tl) => fondo(K.terra) + righe(K.crema, .08) + disco(K.terraS, -140, 1000, 800, .5, tl) + marchio(tl) + chat(tl) + testo('Scrivici ENTRO', tl, { top: 880, h: 260, size: 104, ev: [1], sotto: 'In privato: ti rispondiamo noi.', sottoSize: 60, colSotto: K.crema, sottoDa: (CUR && CUR.tempi && CUR.tempi.nicola) ?? 0.4 })
-      + `<div class="abs" style="left:0;right:0;top:1146px;text-align:center;font:600 40px Inter;color:rgba(251,247,240,.92);opacity:${ease((tl - 0.5) / 0.35).toFixed(2)}">Scrivere non ti impegna.</div>`,
+      + `<div class="abs" style="left:0;right:0;top:1128px;text-align:center;font:700 52px Inter;color:rgba(251,247,240,.95);opacity:${ease((tl - 0.5) / 0.35).toFixed(2)}">Scrivere non ti impegna.</div>`,
     nonvendi: COL('#2C2A28', righe('#fff', .04), (tl) => testo('Se non vendi, non paghi.', tl, { top: 600, h: 500, size: 120, ev: [3, 4] })),
     // apertura 3
     nonho: COL(K.carta, righe(K.terra, .05), (tl) => disco(K.terra, -200, 150, 700, .13, tl), (tl) => `<div class="abs" style="left:60px;top:300px;font:900 420px Fraunces;color:${K.terra};opacity:.2;line-height:1">“</div>`, (tl) => testo('Non ho tempo per i social.', tl, { top: 560, h: 560, size: 124, col: K.ink, acc: K.terra, ev: [3, 4, 5], scuro: false })),
@@ -182,7 +182,7 @@ html,body{background:#000;overflow:hidden}
   // Niente più ombre rotonde sulle luci (5/12/2026): cadevano sul soffitto dietro la scritta. Le luci si spengono dentro la clip, in monta.mjs (spegniLuci).
   const banda = (top, h, a = 0.58) => `<div class="abs" style="left:0;right:0;top:${top - 150}px;height:${h + 300}px;background:linear-gradient(180deg,rgba(14,8,10,0),rgba(14,8,10,${a}) 28%,rgba(14,8,10,${a}) 72%,rgba(14,8,10,0))"></div>`;
   const scrim = (a) => `<div class="abs" style="inset:0;background:rgba(14,8,10,${a})"></div>`;
-  const domandaV = '<div class="abs" style="left:100px;right:100px;top:300px;text-align:center;font:800 56px Fraunces;color:#F4BC53;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.7),0 6px 30px rgba(0,0,0,.6)">Hai un’attività a Piacenza?</div>'; // seconda riunione: «negozio» lasciava fuori bar e saloni
+  const domandaV = '<div class="abs" style="left:40px;right:40px;top:300px;text-align:center;font:800 66px Fraunces;color:#F4BC53;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.7),0 6px 30px rgba(0,0,0,.6)">Hai un’attività a Piacenza?</div>'; // seconda riunione: «negozio» lasciava fuori bar e saloni
   const numeroV = (txt, tl, size, top = 300) => `<div class="abs" style="left:0;right:0;top:${top}px;height:560px;display:flex;align-items:center;justify-content:center;font:900 ${size}px Fraunces;letter-spacing:-.05em;color:#F4BC53;text-shadow:0 4px 40px rgba(0,0,0,.6);transform:scale(${(0.6 + 0.4 * back(tl / 0.35)).toFixed(3)})">${txt}</div>`;
   const T = (f, tl, o) => testo(f, tl, o);
   const notifica = (t) => t < 0 ? '' : `<div class="abs" style="left:150px;right:150px;top:${(560 - 40 * (1 - back(t / 0.3))).toFixed(1)}px;height:130px;border-radius:30px;background:rgba(251,247,240,.96);box-shadow:0 14px 40px rgba(0,0,0,.45);display:flex;align-items:center;gap:26px;padding:0 34px;opacity:${cl(t / 0.12).toFixed(2)}"><div style="width:70px;height:70px;border-radius:18px;background:${K.terra};display:flex;align-items:center;justify-content:center;font:900 40px Fraunces;color:${K.crema}">M</div><div><div style="font:800 40px Inter;color:${K.ink}">Nuovo ordine</div><div style="font:600 32px Inter;color:rgba(44,42,40,.62)">MyCity · adesso</div></div></div>`;
@@ -197,10 +197,10 @@ html,body{background:#000;overflow:hidden}
     },
     calendario: (tl) => banda(900, 330) + T('E arriva gennaio.', tl, { top: 900, h: 330, ev: [2] }),
     strada: (tl) => banda(900, 330) + T('La gente esce meno.', tl, { top: 900, h: 330, ev: [3] }),
-    serranda1: (tl) => banda(900, 330) + T('La serranda', tl, { top: 900, h: 330 }),
+    serranda1: (tl) => banda(900, 330) + T('Ma tu, la serranda', tl, { top: 900, h: 330, size: 104, ev: [1] }), // 6/12 notte: «Ma tu» detto e mai scritto; in muto il filo è «Ma tu», «TUOI», «Sei tu» (giudice 23:10)
     negozio: (tl) => banda(900, 330) + T('la alzi lo stesso.', tl, { top: 900, h: 330, ev: [3] }),
     via3: (tl) => scrim(0.5 * (1 - ease((tl - 0.25) / 0.5))) + banda(292, 300, 0.62) + T('Con MyCity', tl, { top: 292, h: 300, size: 124, ev: [1] }),
-    via4: (tl) => { const o = CUR && CUR.tempi && CUR.tempi.ordinano; return scrim(0.3) + banda(292, o == null ? 250 : 330) + schermo(tl) + (o == null ? T('Qui si ordina', tl, { top: 292, h: 250, size: 118, ev: [2] }) : T('Con MyCity', tl, { top: 292, h: 330, size: 118, ev: [1], sotto: 'ti ordinano', sottoSize: 72, sottoDa: o })); }, // copione 6: anche «Con MyCity», al posto della via che si riaccendeva
+    via4: (tl) => { const o = CUR && CUR.tempi && CUR.tempi.ordinano; return scrim(0.3) + banda(292, o == null ? 250 : 330) + schermo(tl) + (o == null ? T('Qui si ordina', tl, { top: 292, h: 250, size: 118, ev: [2] }) : T('Con MyCity', tl, { top: 292, h: 330, size: 118, ev: [1], sotto: 'ti ordinano online', sottoSize: 72, sottoDa: o })); }, // copione 6: anche «Con MyCity», al posto della via che si riaccendeva
     mesevuoto: (tl) => banda(900, 330) + T('Arriva il mese vuoto.', tl, { top: 900, h: 330, ev: [3], fisso: true }), // copione 6: solo scritta, sul secondo di silenzio: deve leggersi da subito
     luna: (tl) => banda(900, 330) + T('anche a negozio chiuso.', tl, { top: 900, h: 330, ev: [3] }) + notifica(tl - 0.45),
     // 6/12 sera: su «chiuso» arriva un ordine. Niente ora (la clip ha il sole basso: «21:40» a gennaio è notte, giudice 22:25), nessun nome né importo: è una scena ricostruita
@@ -213,14 +213,16 @@ html,body{background:#000;overflow:hidden}
     // «Se vendi su MyCity, il dieci per cento»: la domanda in alto subito, il 10% quando la voce dice «il dieci»
     dieci: (tl) => { const d = (CUR && CUR.tempi && CUR.tempi.dieci) ?? 0.7; return fondo(K.ink) + righe('#fff', .04) + banda(292, 230) + T('Vendi su MyCity?', tl, { top: 292, h: 230, size: 92, ev: [2] }) + (tl >= d ? numeroV('10%', tl - d, 440, 600) : ''); },
     sacchetto: (tl) => banda(900, 340) + T('anche dei clienti di sempre', tl, { top: 900, h: 340, size: 100, ev: [3, 4] }),
-    pagina: (tl) => scrim(0.3) + banda(292, 260) + paginaFatta(tl) + T('Mandi le foto.', tl, { top: 292, h: 260, size: 104, ev: [2], sotto: 'La pagina la scriviamo noi.', sottoSize: 60, sottoDa: 0.5 }),
+    pagina: (tl) => scrim(0.3) + banda(292, 260) + paginaFatta(tl) + T('Mandi le foto.', tl, { top: 292, h: 260, size: 104, ev: [2], sotto: 'La pagina la scriviamo noi.', sottoSize: 60, sottoDa: (CUR && CUR.tempi && CUR.tempi.pagina) ?? 0.5 }),
     consegne: (tl) => banda(900, 340) + T('Le consegne le facciamo noi.', tl, { top: 900, h: 340, size: 100, ev: [4] }) /* «In bici» tolto: Nicola, 6/12 sera */,
     pacco: (tl) => banda(900, 340) + T('Le consegne le facciamo noi.', tl, { top: 900, h: 340, size: 100, ev: [4] }),
     // due frasi in un'inquadratura: prima «anche dei clienti di sempre» sullo schermo sfocato, poi su «E restano tuoi» la lista dei clienti
     clienti: (tl) => {
       const tm = (CUR && CUR.tempi) || {}, r = tm.restano ?? 1.6, v = tm.vedi ?? r + 0.8;
-      if (tl < r) return banda(900, 340) + T('10% anche sui clienti di sempre', tl, { top: 900, h: 340, size: 100, ev: [0, 4, 5] }); // il 10% resta a schermo: da sola «anche dei clienti di sempre» in muto sembrava un vantaggio (giudice, 6/12 sera)
-      return scrim(0.38) + lista(tl - r) + banda(880, 340) + T('I clienti restano tuoi.', tl - r, { top: 880, h: 340, size: 104, ev: [2], sotto: 'Vedi chi ti compra.', sottoSize: 64, sottoDa: v - r });
+      // 6/12 notte: la lista dei clienti c'è da subito (lo schermo sfocato da solo sembrava una macchia) e «Vedi chi ti compra» è tolta: compariva 0,45 s prima del taglio (regista e giudice 23:10)
+      const L = scrim(0.38) + lista(tl);
+      if (tl < r) return L + banda(900, 340) + T('10% anche sui clienti di sempre', tl, { top: 900, h: 340, size: 100, ev: [0, 4, 5] }); // il 10% resta a schermo: da sola «anche dei clienti di sempre» in muto sembrava un vantaggio (giudice, 6/12 sera)
+      return L + banda(880, 340) + T('I clienti restano tuoi.', tl - r, { top: 880, h: 340, size: 104, ev: [2] });
     },
     // la via buia tutta, tranne la vetrina: un velo con un buco morbido sulla vetrina a destra (giudice creativo, secondo giro)
     via5: (tl) => { const tu = CUR && CUR.tempi && CUR.tempi.tu, c = tu == null ? '985px 1160px' : '950px 1184px'; return `<div class="abs" style="inset:0;background:radial-gradient(ellipse 270px 420px at ${c},rgba(14,8,10,0) 0%,rgba(14,8,10,0) 55%,rgba(14,8,10,.64) 100%)"></div>`

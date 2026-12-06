@@ -1,0 +1,11 @@
+{
+ "origine": "prese corte del 7/12/2026 dalle 9 (terza analisi del reel, giudice 2026-12-06 23:10), voce Achird: si cuciono nella presa grezza intera al posto dello stesso pezzo, poi parlato.py, silenzio.py e ritocca-voce.py come per la presa intera.",
+ "frasi": [
+  "Entrare è gratis.",
+  "Se non vendi, non paghi."
+ ],
+ "pausa": {
+  "Entrare è gratis.": 0.3
+ },
+ "pausa_base": 0.3
+}

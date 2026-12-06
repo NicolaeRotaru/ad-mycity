@@ -38,6 +38,11 @@ export const STILI = {
   // secondo), e Nicola aveva chiesto una voce più veloce. Stesse note, col ritmo chiesto in modo esplicito. Mai accelerare dopo.
   svelta: "### NOTE DI REGIA (da non leggere)\nUna persona di Piacenza che dice una cosa vera al banco del negozio, e ha pochi secondi: ritmo veloce e incalzante, mai lento, pause cortissime. All'inizio tesa e bassa, quasi un segreto. Si accende di colpo su «Ma tu la serranda la alzi lo stesso!», con orgoglio. Svelta e sicura sui soldi. Il finale pieno e sorridente. Le parole in maiuscolo battute. Italiano.\n#### TRASCRIZIONE (leggi solo questo)\n",
   finale: "### NOTE DI REGIA (da non leggere)\nPiano, sicuro, con un sorriso, come una confidenza al banco del negozio. «TUOI» sale. «Sei tu» chiude deciso e verso il basso: è un'affermazione, mai una domanda. Italiano.\n#### TRASCRIZIONE (leggi solo questo)\n",
+  // 6/12/2026 notte, terza analisi del reel (giudice 23:10): con Achird «Sei tu» suonava domanda in 4 ascolti su 8, il peso
+  // cadeva su «Sei» e «tu» spariva; «Quella accesa?» era la frase più forte del video. Prese corte da cucire nella presa intera.
+  rivelazione: "### NOTE DI REGIA (da non leggere)\nDue battute fra amici, al banco del negozio, di sera. «Quella accesa?» detta piano, a mezza voce, lenta, quasi un segreto. Un respiro. Poi «Sei TU.»: il peso tutto su TU, più caldo e più basso di «Sei», con un sorriso. È una rivelazione e un'affermazione, mai una domanda: la voce cade in fondo. Italiano.\n#### TRASCRIZIONE (leggi solo questo)\n",
+  promessa: "### NOTE DI REGIA (da non leggere)\nUna persona di Piacenza che fa una promessa e la mantiene. Calma, sicura, senza fretta: ogni frase ha il suo punto. Il peso sulla parola in fondo: GRATIS, PAGHI. La voce scende e chiude su ogni punto, mai sospesa. Italiano.\n#### TRASCRIZIONE (leggi solo questo)\n",
+  orgoglio: "### NOTE DI REGIA (da non leggere)\nUn complimento sincero a un negoziante che non molla, non una domanda e non una sfida. TU forte ma non gridato, con ammirazione. La frase scende e chiude su STESSO. Italiano.\n#### TRASCRIZIONE (leggi solo questo)\n",
 };
 const MAX_CARATTERI = 1500;
 const SENZA_PROXY = Boolean(process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY;

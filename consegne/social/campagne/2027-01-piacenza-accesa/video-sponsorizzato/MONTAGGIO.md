@@ -105,3 +105,23 @@ Nicola, 6/12 sera, ha chiesto quattro cose. Via «in bici». Voce più veloce e 
 - **Montaggio.** I comandi sono `node monta.mjs vero --parlato --clip clip-vere-2026-12-05 --voce-dir creativi/studio-social/voci/mc-2026-12-07-campagna-frasi6-sulafat` (oppure `-achird`). Il picco vero si corregge da solo dopo l'AAC.
 - **Limiti di oggi.** Il piano gratuito di Google dà 10 voci al giorno (`gemini-3.8-flash-tts`), finite il 6/12; si riapre verso le 9. Vercel è senza credito.
 - **Ritocchi dopo il secondo giudizio (2026-12-06 22:35).** Il giudice ha dato 4 su 5 e ha chiesto due ritocchi, ora fatti. La notifica dice «MyCity · adesso» e non più «21:40», perché la clip ha il sole basso e a gennaio alle 21:40 è notte. Nella chiusura lo zoom è fermo sul bordo destro (1080, 1184), così la vetrina accesa scivola verso il centro invece di uscire. Sulla presa cucita di Sulafat gli acuti sopra 4 kHz sono abbassati di 6 dB, perché la cucitura si sentiva. Prima di «E restano TUOI» c'è una pausa di 0,3 s. I file sono `lancio-A-clip-vere-5-sulafat.mp4` (28,8 s, −14,4 LUFS, picco −1,6 dBTP) e `lancio-A-clip-vere-5-achird.mp4` (26,1 s, −15,2 LUFS, picco −1,3 dBTP), tutti e due verdi a `controlla-reel.mjs`. Le versioni `-4-` restano come storia.
+
+## Terza analisi: Nicola sceglie la voce maschile, i ritocchi della notte e le prese di domattina (2026-12-06 23:15)
+Nicola alle 22:49: «ok achird», poi «analizzalo come prima» e «analizza tutto, anche voce, frase e come viene detta». Due esperti indipendenti, giudice e regista, più le misure frase per frase. I referti stanno in `giudizi-2026-12-06/`. Tutti e due dicono che il video è completo nella storia. Manca davvero una sola cosa: cos'è MyCity e che è di Piacenza. Voto del giudice 4 su 5.
+
+**Fatto stanotte, senza voce nuova** (`lancio-A-clip-vere-6-achird.mp4`):
+- una riga dice cos'è MyCity: «Con MyCity ti ordinano online», «MyCity · Piacenza» in testa alla scheda, «MyCity i negozi di Piacenza, online» sul cartello finale;
+- il cartello ENTRO resta 2,3 s dopo la voce invece di 0,8, e «Scrivere non ti impegna.» passa da 40 a 52 px;
+- «Sei tu»: la musica resta giù anche sotto «tu», «tu» è alzato di 6 dB, il «clac» passa nel silenzio prima, «Quella accesa?» è abbassata di 3 dB;
+- tolto il buco di 0,2 s fra «ti» e «ordinano», e la pausa dopo «Se non vendi, non paghi.» passa da 0,11 a 0,35 s: le due promesse non si fondono più;
+- «Ma tu, la serranda» ora è scritto; «La pagina la scriviamo noi.» compare quando la voce lo dice; la lista dei clienti c'è da subito, e «Vedi chi ti compra» è tolta;
+- la domanda d'apertura «Hai un'attività a Piacenza?» passa da 56 a 66 px.
+I ritocchi della voce li fa `prove-voce/ritocca-voce.py` (nuovo, prove in `cervello/test/ritocca-voce.test.mjs`), dal campo `ritocchi` del copione `copione-frasi6-achird.json`.
+
+**Non fatto, e perché:** la vetrina accesa resta sul bordo destro. Nella clip il negozio è al bordo dell'immagine e non c'è altra immagine a destra: centrarla chiede una clip nuova, cioè spesa.
+
+**Domattina dalle 9** (le 10 voci gratuite di Gemini), voce Achird, prese corte da cucire nella presa grezza:
+1. «Quella accesa? Sei TU.» con lo stile `rivelazione`, 3 prese al massimo. Passa la presa in cui «tu» scende almeno 2 semitoni sotto «Sei» e non sta più di 4 dB sotto.
+2. «Entrare è GRATIS. Se non vendi, non PAGHI.» con lo stile `promessa`, 3 prese al massimo. GRATIS e PAGHI devono chiudere in basso.
+3. «Ma TU la serranda la alzi lo stesso.» con lo stile `orgoglio`, 2 prese al massimo: un complimento, non una domanda.
+Poi si cuce come per Sulafat (volume, tono, acuti sopra 4 kHz), si rifanno parlato, silenzio e ritocchi, e lo guarda un giudice indipendente. Se nessuna presa passa, resta la versione della notte.

@@ -176,7 +176,9 @@ if (PARLATO) {
     t0[iV + 1] = fr(t0[iV] + VIA5_MIN);
     if (t0[iV + 1] > fineDi('Scrivici') - 0.6) throw new Error('Il cartello arriverebbe dopo «ENTRO»: la scritta della vetrina non ci sta, accorcia il copione.');
   }
-  const fine = Math.max(fr(B[B.length - 1].fine + (RISPOSTA_SCRITTA ? 0.8 : 0.2)), RISPOSTA_SCRITTA ? fr(t0[t0.length - 1] + CARTELLO_MIN) : 0);
+  // 6/12 notte (terza analisi, regista): il cartello ENTRO è l'unico punto dove, a video muto, si vede cosa fare. Dopo «ENTRO» resta 2,3 s, non 0,8.
+  const CODA_CARTELLO = 2.3;
+  const fine = Math.max(fr(B[B.length - 1].fine + (RISPOSTA_SCRITTA ? CODA_CARTELLO : 0.2)), RISPOSTA_SCRITTA ? fr(t0[t0.length - 1] + CARTELLO_MIN) : 0);
   const durate = Object.fromEntries(AGGANCI.map(([id], i) => [id, +((i + 1 < t0.length ? t0[i + 1] : fine) - t0[i]).toFixed(4)]));
   const via2 = t0[1], spegni = quando('si spengono');
   // i tre «clac» un po' prima, così la via resta buia più a lungo prima del taglio su «Però» (giudice creativo)
@@ -196,13 +198,14 @@ if (PARLATO) {
     tutte: parla('Tutte') ? +(quando('Tutte') - 0.05 - via2).toFixed(3) : null, // e prima «Tutte…», quando lo dice
     ordinano: SENZA_VIA3 ? +(quando('ti ordinano') - 0.05 - t0[AGGANCI.findIndex(([id]) => id === 'via4')]).toFixed(3) : null,
     entrare: (!SOLO_SCRITTO && parla('Quanto')) ? +(quando('Entrare') - 0.05 - t0[iZ]).toFixed(3) : null, // «Quanto costa?» prima, il «0 €» sulla risposta
-    tu: parla('Sei tu') ? +(quando('Sei tu') - 0.05 - t0[iV]).toFixed(3) : null }; // «Sei tu.» sotto «Quella accesa?»
+    tu: parla('Sei tu') ? +(quando('Sei tu') - 0.05 - t0[iV]).toFixed(3) : null,
+    pagina: parla('la pagina') ? +(quando('la pagina') - 0.05 - t0[AGGANCI.findIndex(([id]) => id === 'pagina')]).toFixed(3) : null }; // «La pagina la scriviamo noi.» quando la voce lo dice, non mezzo secondo prima (giudice 6/12 23:10) // «Sei tu.» sotto «Quella accesa?»
   // i silenzi dove la musica scende: il secondo del «mese vuoto» (−16 dB) e la pausa prima di «Sei tu» (−10 dB, giudice 6/12 sera)
   SILENZIO = [];
   { const i = AGGANCI.findIndex(([id]) => id === 'mesevuoto'); if (B.some((b) => b.scritta && b.testo.startsWith('Arriva'))) SILENZIO.push([t0[i], t0[i + 1], 0.84]); }
   if (parla('Sei tu') && parla('Quella')) {
-    SILENZIO.push([fineDi('Quella') + 0.05, quando('Sei tu') - 0.02, 0.68]);
-    CLAC_EXTRA.push(+(quando('Sei tu') + 0.02).toFixed(3)); // la vetrina si scalda su «Sei tu», con un «clac»
+    SILENZIO.push([fineDi('Quella') + 0.05, fineDi('Sei tu') + 0.05, 0.68]); // 6/12 notte: la musica resta giù anche sotto «tu», che stava 1 dB sopra il fondo (giudice 23:10)
+    CLAC_EXTRA.push(+(quando('Sei tu') - 0.18).toFixed(3)); // la vetrina si scalda prima di «Sei tu», con un «clac»: sull'attacco di «Sei» lo copriva di 4 dB (giudice 6/12 23:10)
   }
   piano = await page.evaluate(([n, a, l, k]) => window.versione(n, a, l, k), [VERSIONE, durate, luciVia2, tempi]);
   console.log('voce parlata: inquadrature', durate, 'luci via2', luciVia2);

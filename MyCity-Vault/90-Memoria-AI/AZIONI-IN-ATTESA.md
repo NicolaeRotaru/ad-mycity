@@ -2315,6 +2315,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Cosa cambia:** dal 7 dicembre i titolari vedono il video, e chi è interessato ti scrive ENTRO in privato.
 - **Se va bene:** rispondi «ok sulafat» oppure «ok achird», oppure dimmi la frase che suona ancora finta. Se vuoi Sulafat più veloce, dalle 9 del 7/12 rifaccio la voce con la regia «svelta».
 - **Risposta di Nicola (2026-12-06 22:49):** «ok achird», cioè la voce maschile. Ha chiesto anche una nuova analisi profonda e se il video è completo: la card resta aperta finché la versione finale coi ritocchi non è pronta. Pubblicazione e 21 € si confermano su quella.
+- **Aggiornato 2026-12-06 23:20:** pronta la versione coi ritocchi della notte, `lancio-A-clip-vere-6-achird.mp4` (27,7 s, verde): dice cos'è MyCity, il cartello ENTRO resta più a lungo, «Sei tu» si sente. Domattina dalle 9 si rifanno con la stessa voce «Sei tu», «Entrare è gratis. Se non vendi, non paghi» e «Ma tu la serranda», poi la versione finale. Restano da chiedere a Nicola: se l'annuncio ha il pulsante «Invia messaggio», e se sul cartello va «Ti risponde Nicola».
 ---
 
 ## Scegli se rimettere al lavoro gli esperti una volta alla settimana, con una sessione nel cloud (aggiunta 2026-12-04 13:15)

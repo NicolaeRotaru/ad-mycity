@@ -284,6 +284,15 @@ Nicola aveva chiesto quattro cose: una voce più veloce e convincente, emozioni 
 - Chi monta non giudica. Un `direttore-creativo` indipendente ascolta il video tramite Gemini (`gemini-3.5-flash-lite`, una chiamata ogni 5 s) e misura il tono. Il brief da riusare è `brief-giudice-modello.md` nella cartella del video sponsorizzato.
 - Il modello Lite non è costante da una chiamata all'altra: al suo giudizio si crede solo dove le misure (tono, sillabe al secondo, LUFS) dicono la stessa cosa.
 
+**La terza analisi (6/12 notte, voce Achird scelta da Nicola).**
+- **Si chiede sempre «è completo?»** con un titolare simulato e le sue domande: parla a me? il problema? cosa mi dà? quanta fatica? quanto costa? cosa faccio e poi? perché adesso? cos'è? chi c'è dietro? Il 6/12 mancava solo «cos'è MyCity»: un titolare simulato ha risposto «un'app, un sito o una startup?». Si risolve con una scritta, senza secondi in più: «ti ordinano online», «MyCity · Piacenza».
+- **Il cartello che chiede l'azione vuole più secondi di tutto il resto**: a video muto è l'unico punto in cui si vede cosa fare. Dopo l'ultima parola restano almeno 2,3 s.
+- **Una parola debole si misura contro la musica, non solo contro la parola prima.** Il «tu» di «Sei tu» stava 1 dB sopra il fondo e un «clac» gli cadeva sull'attacco. Il rimedio: musica giù fino alla fine della frase, la parola +6 dB, il clac nel silenzio prima.
+- **Achird mette la forza all'inizio della frase e lascia cadere la parola chiave in fondo** («gratis», «TUOI», «tu»). Nella regia si scrive dove va il peso: «il peso sulla parola in fondo».
+- **La promessa più forte non va detta di corsa**: «Se non vendi, non paghi» era la frase più veloce del video (7,3 sillabe al secondo), con 0,11 s prima della frase dopo. Tre trascrizioni su tre le fondevano in una.
+- **I ritocchi a mano sulla voce** li fa `prove-voce/ritocca-voce.py`, dal campo `ritocchi` del copione: togliere un buco dentro una frase, allungare una pausa, alzare o abbassare una parola, segnare dove inizia una parola. Non scrive mai sopra la voce di partenza e rifiuta un taglio dove c'è voce.
+- **Le misure frase per frase prima del giudizio** (velocità, tono in fondo, volume, pausa prima): il giudice le usa per credere o no a quello che sente Gemini Lite. La tabella del 6/12 sta in `giudizi-2026-12-06/misure-frasi-8.md`.
+
 ### 14. Quando fermarsi e chiedere
 - 🔴 spesa su vast.ai oltre il tetto firmato; 🔴 pubblicazione; 🔴 volti o voce di persone vere senza consenso scritto.
 - 🟡 cambiare il motore (`rendi.mjs`, `motore.js`) o la moodboard del Montatore: è una modifica alla macchina, vale con la firma di Nicola. La moodboard SDG oggi dice «ritmo lento, nero morbido»: è lo stile vetrina, non quello virale. Per i reel di scoperta serve una variante virale, da decidere con Nicola.
