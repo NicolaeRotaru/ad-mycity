@@ -2706,9 +2706,14 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Correzione mia:** nell'analisi del 5/12 avevo scritto «18 difetti mai entrati nel registro, quattro gravi». I gravi erano cinque, e 13 su 18 erano entrati a mano. Corretti l'analisi, il LEGGIMI del collaudo e due commenti del programma. Il buco del formato resta vero: ricopiando a mano se n'era perso uno grave.
 - **Dove:** `consegne/audit/2026-12-05-lezioni-duecento/recupera-nati.mjs` (si può rilanciare, non riscrive due volte), voci con `riverifica_06_12` in `auto-coscienza/radiografia-marketplace.json`.
 
-## 2026-12-06 12:50 — La coda delle carte torna sotto il limite: sei carte già chiuse vanno in archivio 🟡
 ## 2026-12-06 12:45 — La coda delle carte torna sotto il limite: sei carte già chiuse vanno in archivio 🟡
 - **Il problema:** la coda delle azioni da approvare era a 199.947 caratteri, contro un limite di 200.000. Oltre il limite il controllo la legge solo a metà. Le richieste #1229 (lo schermo per gli ordini) e #1226 (cosa offriamo ai negozi) aggiungevano carte e lo superavano: la loro prova era rossa per questo.
 - **Cosa ho fatto:** ho archiviato sei carte già chiuse o superate: #248, #243, #242, #232, #213, #212. Le aveva già controllate una per una il collaudatore della richiesta #1230, stanotte alle 00:58. Ho ricontrollato io tre fatti: la #275 esiste ancora, le carte #202 e #203 sono segnate fatte in questo diario, la palestra è accesa dal 7/11. La coda adesso è a 188.860 caratteri.
 - **Il difetto trovato strada facendo:** lo strumento che archivia ricopiava l'intestazione dell'archivio una volta in più a ogni passata. Su main ce n'erano 25 copie. Riparato in `cervello/housekeeping-azioni.mjs`, con una prova nuova che è rossa sul codice vecchio (3 intestazioni dopo 3 passate) e verde sul nuovo. Le carte nell'archivio e nella coda sono 254 prima e dopo: spariscono solo le intestazioni ripetute.
 - **Perché 🟡:** cambia la memoria e uno strumento della macchina. Vale con l'unione, che Nicola ha chiesto stamattina («fai il merge se sono pronte»).
+
+## 2026-12-06 13:10 — La carta del tablet prende il numero 329: il 327 resta al Caffè di Piacenza 🟢
+- **Il problema:** due sessioni avevano dato lo stesso numero, 327, a due carte diverse. Il listino l'ha data alle 23:30 al canone del Caffè di Piacenza. Lo schermo l'ha data alle 23:50 al tablet usato.
+- **La scelta:** il 327 resta al Caffè, perché è nato prima e Nicola l'ha già approvato con «ok 327» alle 00:28 del 6/12. Il tablet non era ancora approvato: diventa la carta 329. Il 329 non era usato né su main né nelle richieste aperte.
+- **Dove:** la carta del tablet e il suo rimando nella carta 328 in `AZIONI-IN-ATTESA.md`, e la riga dello schermo in `LAVORO-APERTO.md`.
+- **Perché 🟢:** cambia solo un numero, prima che Nicola lo usi. Si annulla in un minuto.
