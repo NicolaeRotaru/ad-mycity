@@ -15,6 +15,7 @@ stato: aspetta da Nicola le 12 risposte e il tetto di spesa
 Oggi il sito conosce solo Base, Business e Premium. Per riscriverlo deve sapere dove va ogni pezzo delle tre fasce
 vecchie, adesso che i livelli sono due: Gratis e Abbonamento. Ognuna delle 12 scelte è uno di questi pezzi.
 Per tutte e 12 l'AD propone «sì», con quattro attenzioni scritte sotto (scelte 3, 5, 8 e 10).
+Un esempio: oggi il Caffè di Piacenza ha un Business da 200 euro al mese. Con la scelta 4 diventa «Abbonamento» da 100 euro, dal 27/12.
 
 ## Cosa cambia per te
 Quando rispondi, la regista del sito sa cosa scrivere senza tornare a chiederti nulla. Con «ultracode sì» (detto il
@@ -22,7 +23,7 @@ Quando rispondi, la regista del sito sa cosa scrivere senza tornare a chiederti 
 
 ## Cosa devi fare
 Rispondere alle 12 scelte, anche solo con «sì a tutte», oppure coi numeri su cui non sei d'accordo. Poi dare il tetto di
-spesa: la proposta è 300 dollari, con partenza il 9/12 dopo le 2:00.
+spesa: la proposta è scritta in fondo, nella parte sulla spesa.
 
 ## Cosa non ho verificato
 Il messaggio originale della sessione del sito (06/12 alle 01:04) non si apre: le scelte sono ricostruite.
@@ -35,8 +36,8 @@ I 300 dollari sono un conto dell'AD (il preventivo raddoppiato per ultracode), n
    (`analisiPerChiNonHaPagato` in `lib/agenzia/rapporto.ts`), perché il gratis promette l'analisi intera. Proposta: sì.
 2. **Sito e analisi: il gratis prende il vecchio Business, l'abbonamento il vecchio Premium?** Gratis: sito fino a 5 pagine,
    analisi una volta al mese con 3 concorrenti vicini più 3 sui social e sul web. Abbonamento: sito fino a 7 pagine, analisi
-   ogni settimana con 3 vicini più 5, modifiche quando le chiede. Le pagine in più (Novità, In città, Domande) ci sono solo se
-   hanno qualcosa di vero da dire (`lib/agenzia/sito-finito/standard.ts`). Va letta insieme alla 6. Proposta: sì.
+   ogni settimana con 3 vicini più 5, modifiche quando le chiede. Le pagine in più sono Novità, In città e Domande.
+   Ci sono solo se hanno qualcosa di vero da dire (`lib/agenzia/sito-finito/standard.ts`). Va letta insieme alla 6. Proposta: sì.
 3. **SDG passa ogni mese per le 30 foto e i 10 video del gratis, o una volta all'iscrizione?** Nicola ha scritto «al mese»,
    non «ogni mese». Proposta: ogni mese. **Attenzione:** il sito prenota oggi una visita sola per preventivo
    (`preventivi_con_codice.visita_il`), con 3 orari al giorno, domenica e feste escluse: circa 72 visite a dicembre, da
@@ -44,19 +45,21 @@ I 300 dollari sono un conto dell'AD (il preventivo raddoppiato per ultracode), n
 4. **Cosa diventano le righe già nel database?** `business` e `premium` → abbonamento, `base` → gratis; chi non ha righe è
    gratis senza scriverlo. Il vincolo sui tre nomi sta in tre tabelle: `abbonamenti_servizi`, `preventivi_con_codice`
    (`fascia_scelta`) e `ordini_sdg`. Caffè di Piacenza a 100 euro dal canone del 27/12 (card 327 firmata), e la prova
-   «PROVA - Raquel Cafè» a 100. Restano da decidere: l'abbonamento fermo di Te La Do Io La Merenda (600 euro), il
-   preventivo di Alla Piazza Koya, l'ordine Premium da 900 euro dell'attività di prova di SDG, il «Premium incluso» di SDG
-   scritto nel codice (`lib/agenzia/abbonamento-di-sdg.ts`). Proposta: sì e sì.
+   «PROVA - Raquel Cafè» a 100. Restano da decidere quattro righe vecchie.
+   La prima è l'abbonamento fermo di Te La Do Io La Merenda, da 600 euro al mese.
+   La seconda è il preventivo di Alla Piazza Koya.
+   La terza è l'ordine Premium da 900 euro al mese dell'attività di prova di SDG.
+   La quarta è il «Premium incluso» di SDG, scritto nel codice (`lib/agenzia/abbonamento-di-sdg.ts`). Proposta: sì e sì.
 5. **Si può disdire anche durante il mese gratis?** Proposta: sì. Il sì si legge «nel mese gratis il preavviso di 30 giorni
    non conta»: va confermato. **Attenzione:** così un negozio può usare un mese di tutto e andarsene senza pagare; il freno
    è la scelta 10. Oggi la disdetta in contanti la segna Nicola col tasto «Ferma l'abbonamento», e il sito non conta i 30 giorni.
 6. **Nel gratis ci sono limiti oltre i quattro numeri?** I quattro numeri: una storia al giorno, 15 contenuti, 30 foto e 10
    video al mese. Spariscono i limiti delle fasce vecchie (8, 12 e 20 post al mese, risposta su WhatsApp entro 4 ore, settimane
    in evidenza). Proposta: sì, solo i quattro numeri più sito e analisi della scelta 2.
-7. **Il sito conta i limiti o li scrive soltanto?** Proposta: solo scritti. Il sito non conta e non blocca; chi guarda il limite
-   (SDG sul posto, l'AD che prepara i contenuti, Nicola) non è scritto. Un contatore vorrebbe dire dati nuovi nel database
+7. **Il sito conta i limiti o li scrive soltanto?** Proposta: solo scritti. Il sito non conta e non blocca.
+   Non è scritto chi guarda il limite: SDG sul posto, l'AD che prepara i contenuti o Nicola. Un contatore vorrebbe dire dati nuovi nel database
    e un preventivo più alto.
-8. **Il negozio «Solo MyCity» (vetrina gratis col 10%) è nella versione gratis?** Nel codice si chiama già `gratis`
+8. **Il negozio «Solo MyCity» è nella versione gratis?** È la vetrina gratis col 10% sui prodotti venduti. Nel codice si chiama già `gratis`
    (`lib/agenzia/solo-mycity.ts`). Proposta: sì. **Attenzione, proposta dell'AD in più:** SDG passa solo da chi chiede i
    servizi, non da tutti in automatico. Senza questo freno, con la 3, ogni negozio su MyCity avrebbe una visita al mese.
    Il 2/12 Nicola aveva detto che vetrina e servizi sono due scelte separate («uno non esclude l'altro»).
