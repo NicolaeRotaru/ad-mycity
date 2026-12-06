@@ -51,6 +51,15 @@
 # `creativi/generatore/test/mutanti-lancia.mjs`: non è una prova, rompe il programma apposta per
 # vedere quali rotture le prove non vedono. Non lancia `creativi/stampa-2026-12/prova-qr.mjs`: controlla
 # i PDF finiti di una stampa, che nel repo non ci sono.
+#
+# LIMITI NOTI (secondo collaudo del 6/12, non riparati: oggi nessuna prova li tocca).
+#   - D1, medio. Un file di prova che chiude il processo con `process.exit(0)` dopo aver riportato un caso
+#     fa dire «tutte verdi», e i casi dopo non girano. Cura proposta: una sentinella su `process.exit`.
+#   - D2. Il lettore YAML del freno sbaglia in silenzio cinque forme che GitHub accetta: un commento in coda
+#     al job, il job fra virgolette, un commento a colonna 0 dentro il job o il passo, `-   name:`.
+#   - D3. Il caso degli strumenti usa un python finto: la riga python del passo degli strumenti si può
+#     svuotare e il freno resta verde. La rete resta: senza OpenCV le prove si saltano e il passo è rosso.
+#   - D4. `push: tags: [...]` al posto di `branches: [main]` lascia il freno verde.
 
 name: Prove di creativi
 
@@ -103,11 +112,13 @@ jobs:
     # Un ffmpeg diverso misura diverso: è proprio il genere di differenza (11,98 contro 12) che le prove
     # devono scoprire nel codice, non nell'immagine del runner.
     runs-on: ubuntu-24.04
-    # Il conto, misurato il 5/12 in due corse su una macchina a 4 processori: le sette prove in fila fanno
-    # 1103 e 1273 secondi, cioè fra 18 e 21 minuti. La più lunga è controlla-reel, fra 296 e 391 secondi.
-    # Un runner a 2 processori codifica i video più piano, e può arrivare a circa il doppio: 42 minuti.
-    # 60 è poco meno di una volta e mezza quel conto. Non di più: una prova appesa la ferma già il suo
-    # tetto da 20 minuti, qui sotto.
+    # Il conto, misurato il 5/12 in tre corse su una macchina a 4 processori: le sette prove di creativi/ in
+    # fila fanno fra 1103 e 1373 secondi; con le due di cervello/test/ 1439 secondi. Cioè fra 18 e 24 minuti.
+    # La più lunga è controlla-reel, fra 296 e 391 secondi. Un runner a 2 processori codifica i video più
+    # piano, e può arrivare a circa il doppio: 48 minuti. 60 è una volta e un quarto quel conto. Non di più:
+    # una prova appesa la ferma già il suo tetto da 20 minuti, qui sotto. (Collaudo del 6/12, D5.)
+    # La regola del 13/11 vuole le CI della macchina entro 3 minuti: questa ne dura circa 24. La scelta fra
+    # un runner per prova (circa 7 minuti e mezzo) e tenerla così è di Nicola.
     timeout-minutes: 60
     steps:
       # Agganciate al commit, non all'etichetta (AR-637): un tag si sposta, un commit no.

@@ -1,7 +1,7 @@
 {
  "_cosa_e": "🧨 LE MUTAZIONI — i modi in cui ogni fix del cantiere si può rompere apposta, con il test che DEVE diventare rosso. Le esegue cervello/non-vacuita.mjs. Nascono dal passo ④.2 della skill `cantiere`: un test verde dimostra che il codice gira, non che la prova serva a qualcosa. Se rompendo il fix il test resta verde, quella prova non dimostra niente — ed è già successo quattro volte in due giorni.",
  "_come_si_aggiunge": "Una voce per FIX (non per file): { lotto, difetto, nome, file, cerca (il pezzo esatto che rende vero il fix), sostituisci (come sarebbe senza), test }. `cerca` deve essere il cuore del fix: se peschi una riga qualsiasi, misuri la compilazione, non la difesa.",
- "aggiornato": "2026-12-06 00:29",
+ "aggiornato": "2026-12-06 01:25",
  "mutanti": [
   {
    "lotto": 30,
@@ -13284,6 +13284,87 @@
    "sostituisci": "|centesim[oi]|second[oi])\\b|\\b\\d{1,2}:\\d{2}\\b/i.test(corpo) ||",
    "test": "cervello/test/con-nicola-in-italiano.test.mjs",
    "perche_conta": "«Fatto alle 21:30: ho sistemato tutto» spegneva la regola."
+  },
+  {
+   "difetto": "prove-creativi-nella-ci",
+   "nome": "la glob torna a guardare una cartella sola: le prove del generatore escono di nuovo dalla CI",
+   "file": ".github/workflows/test-creativi.yml",
+   "cerca": "for p in creativi/**/*.test.mjs; do",
+   "sostituisci": "for p in creativi/studio-social/test/*.test.mjs; do",
+   "test": "cervello/test/prove-dei-video-nella-ci.test.mjs",
+   "perche_conta": "Il 4/12 la prova del generatore è diventata rossa senza che la CI la guardasse. Con la glob su una cartella sola le cinque prove del generatore tornano fuori dalla CI."
+  },
+  {
+   "difetto": "prove-creativi-nella-ci · shell",
+   "nome": "la shell torna ereditata: GitHub lancia i passi con bash -e, senza pipefail, e il codice di tee copre ogni rosso",
+   "file": ".github/workflows/test-creativi.yml",
+   "cerca": "defaults:\n  run:\n    shell: bash\n",
+   "sostituisci": "",
+   "test": "cervello/test/prove-dei-video-nella-ci.test.mjs",
+   "perche_conta": "Il collaudo del 5/12 ha mostrato che senza shell scritta una prova rossa usciva verde su GitHub. È la difesa che rende vero il rosso."
+  },
+  {
+   "difetto": "prove-creativi-nella-ci · pipefail",
+   "nome": "lo script delle prove perde set -o pipefail: con bash -e il codice letto torna quello di tee",
+   "file": ".github/workflows/test-creativi.yml",
+   "cerca": "          set -o pipefail\n          shopt -s globstar nullglob",
+   "sostituisci": "          shopt -s globstar nullglob",
+   "test": "cervello/test/prove-dei-video-nella-ci.test.mjs",
+   "perche_conta": "È la seconda difesa contro lo stesso buco: regge anche se qualcuno toglie la shell dal workflow."
+  },
+  {
+   "difetto": "prove-creativi-nella-ci · verde muto",
+   "nome": "un file che esce prima delle sue prove torna verde: node lo conta come una prova passata",
+   "file": ".github/workflows/test-creativi.yml",
+   "cerca": "elif grep -qxF \"ok 1 - $p\" \"$uscita\"; then",
+   "sostituisci": "elif false; then",
+   "test": "cervello/test/prove-dei-video-nella-ci.test.mjs",
+   "perche_conta": "Un programma condiviso che perde la guardia «lanciato da riga di comando» esce con 0 quando la prova lo importa, e voce-presenza-vera senza numpy stampa 1..0 # SKIP. Node conta tutti e due come una prova passata."
+  },
+  {
+   "difetto": "prove-creativi-nella-ci · voce",
+   "nome": "voce-presenza-vera esce dal passo: torna a girare solo nella CI del cervello, dove senza numpy si dichiara saltata",
+   "file": ".github/workflows/test-creativi.yml",
+   "cerca": "prove+=(cervello/test/freni-vast.test.mjs cervello/test/voce-presenza-vera.test.mjs)",
+   "sostituisci": "prove+=(cervello/test/freni-vast.test.mjs)",
+   "test": "cervello/test/prove-dei-video-nella-ci.test.mjs",
+   "perche_conta": "È l'unico posto dove parlato.py vero gira con ffmpeg e numpy installati. Fuori da qui il suo freno resta provato solo sul calcolo puro."
+  },
+  {
+   "difetto": "prove-creativi-nella-ci · salto col nome",
+   "nome": "un test che si chiama «… # SKIP …» torna un salto finto: il passo esce rosso con tutte le prove verdi",
+   "file": ".github/workflows/test-creativi.yml",
+   "cerca": "- .* # (SKIP|TODO)'",
+   "sostituisci": "- .*# (SKIP|TODO)'",
+   "test": "cervello/test/prove-dei-video-nella-ci.test.mjs",
+   "perche_conta": "Node scrive il cancelletto dei nomi come «\\#»: senza lo spazio prima, la regex lo prende per una direttiva e un passo verde diventa rosso senza motivo (collaudo del 5/12, C3)."
+  },
+  {
+   "difetto": "prove-creativi-nella-ci · salto annidato",
+   "nome": "la regex dei salti guarda solo la prima colonna: un sotto-test saltato torna verde",
+   "file": ".github/workflows/test-creativi.yml",
+   "cerca": "'^[[:space:]]*(not )?ok",
+   "sostituisci": "'^(not )?ok",
+   "test": "cervello/test/prove-dei-video-nella-ci.test.mjs",
+   "perche_conta": "I salti veri delle prove del generatore sono quasi tutti annidati (scheda.test.mjs, generatore.test.mjs:429): senza il rientro, OpenCV o il font che mancano non fanno rosso (collaudo del 5/12, C6)."
+  },
+  {
+   "difetto": "prove-creativi-nella-ci · paths",
+   "nome": "ora-piacenza esce dai paths del push: un cambio lì non rilancia le prove dei video che la importano",
+   "file": ".github/workflows/test-creativi.yml",
+   "cerca": "      - \"cervello/ora-piacenza.mjs\"\n      - \"cervello/durata-copione.mjs\"\n      - \"cervello/test/freni-vast.test.mjs\"\n      - \"cervello/test/voce-presenza-vera.test.mjs\"\n      - \".github/workflows/test-creativi.yml\"\n  workflow_dispatch",
+   "sostituisci": "      - \"cervello/durata-copione.mjs\"\n      - \"cervello/test/freni-vast.test.mjs\"\n      - \"cervello/test/voce-presenza-vera.test.mjs\"\n      - \".github/workflows/test-creativi.yml\"\n  workflow_dispatch",
+   "test": "cervello/test/prove-dei-video-nella-ci.test.mjs",
+   "perche_conta": "creativi/generatore/lib/freni.mjs la importa: se cambia da sola il rosso esce alla richiesta dopo, come se fosse colpa sua (collaudo del 5/12, C4)."
+  },
+  {
+   "difetto": "prove-creativi-nella-ci · quando parte",
+   "nome": "il push su main diventa branches-ignore: la strada del VPS non lancia più le prove",
+   "file": ".github/workflows/test-creativi.yml",
+   "cerca": "  push:\n    branches: [main]",
+   "sostituisci": "  push:\n    branches-ignore: [main]",
+   "test": "cervello/test/prove-dei-video-nella-ci.test.mjs",
+   "perche_conta": "Il push diretto su main è la strada che usa il VPS e che nessun altro controlla (collaudo del 5/12, C5)."
   }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",
