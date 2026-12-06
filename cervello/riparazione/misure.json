@@ -1,6 +1,6 @@
 {
   "_cosa_e": "I tassi misurati delle campagne di riparazione. Il preventivo di un'onda si fa SOLO da qui (lezione 3 del 15/11), mai da un rimedio sperato. Si aggiunge una riga a ogni fase misurata; le righe vecchie non si riscrivono.",
-  "_aggiornato": "2026-11-27 00:50",
+  "_aggiornato": "2026-12-05 23:05",
   "calibrazione_limite": {
     "usd_per_punto": 30.5,
     "fonte": "Nicola 12/11 sera: onda 1 (610 $) = 20% del limite settimanale",
@@ -301,6 +301,28 @@
       "usd_per_voce_chiusa": 25.35,
       "nati": 34,
       "nota": "Misurato con get_session (usage.cost_usd) il 2026-12-05 10:40, a figlie ferme: riparatori 153,63 (R13 17,45 · R14 23,67 · R15 21,81 · R16 27,36 · R17 11,41 · R18 15,83 · R19 9,66 · R20 13,35 · R21 13,09), collaudatori 27,23 (K05 14,08 · K06 13,14), controllore C02 9,50 (limite 20), regie 12,42 (sesta 9,68 · settima 2,74 al momento della lettura). Escluse le regie quarta e quinta (get_session non mostra la spesa) e l'AD, che ha unito e spinto sul sito. Tetto 450 $, soglia 340 $: mai toccata. applica a vuoto con --git dopo C02, verde: 8 si chiudono (R15-004 grave, R15-006, R15-007, R15-008, R16-004, R18-005, R18-006, R21-003), 43 restano aperte (15 serve_file_altrui, 13 parziali, 6 scelte di Nicola, 3 non codice, 1 non fatto, 1 gia_riparato_prima senza collaudo, 4 riparate che non reggono al collaudo: R13-001 grave e R13-002 tolte col revert, R15-002 grave rompe_altro ma tenuta dentro, R18-003 parziale); 12 gravi su 13 restano aperti. C02: 0 voci rosse, 7 difetti nuovi minori, 107 file su 107. Nati: 34 minori da referti e controllore; in più 15 visti dai collaudatori (K05 9, K06 6, 4 gravi) che applica non conta, perché legge solo nuovi_difetti_visti di referti e controlli. Un solo riparatore oltre il limite: R16, 27,36 $ su 20 (R13-R15 avevano 25 $, R16-R21 20 $). Le chiusure entrano nel registro solo dopo l'unione di Nicola (mycity#424): se non unisce, questa riga va rimessa «in corso»."
+    },
+    {
+      "fase": "campagna del 27/11 «i 200» (12 riparatori e 3 collaudatori in sessioni separate, fermata dal controllo dei permessi)",
+      "voci_lavorate": 174,
+      "voci_che_reggono": null,
+      "voci_chiuse": 0,
+      "usd": 300,
+      "usd_per_voce_lavorata": 1.72,
+      "usd_per_voce_chiusa": null,
+      "nati": null,
+      "nota": "Scritta il 2026-12-05 23:05 dall'analisi delle lezioni (consegne/audit/2026-12-05-lezioni-duecento/analisi.md). Stima dal diario della regia (consegne/riparazioni/2026-11-27-duecento/REGIA.md), non riletta sessione per sessione. I riparatori hanno finito, ma la regia non poteva aprire sessioni sul sito e K01 non poteva scaricarlo: ferma più di 11 ore, rami mai uniti. Non è persa: 121 note con la correzione scritta sono entrate nella campagna del 28/11 (2026-11-28-onda3/note-delle-onde-prima.json). Va letta insieme alla riga del 28/11: circa 1.100 $ per 136 chiusi, circa 8 $ l'uno."
+    },
+    {
+      "fase": "campagna del 28/11 «Difetti riparati» (una sessione sola con corsie interne, 12 poi 5; migrazioni permesse con i nomi 999za…; collaudo indipendente solo su soldi, account e password)",
+      "voci_lavorate": 248,
+      "voci_che_reggono": 136,
+      "voci_chiuse": 136,
+      "usd": 801.22,
+      "usd_per_voce_lavorata": 3.23,
+      "usd_per_voce_chiusa": 5.89,
+      "nati": null,
+      "nota": "Scritta il 2026-12-05 23:05 dall'analisi delle lezioni. usage.cost_usd della sessione letto con get_session: 801,22 $, 2.668.975.344 token riletti dalla cache, finestra arrivata a circa 574 mila token senza passaggi di regia. Voci: 217 dell'onda più 31 di cucitura; chiuse 105 riparate e 31 già a posto, unite con mycity#384 e #385. Nel registro il campo è riparazione_27_11 (155 voci: 103 riparate, 30 già a posto, 4 riaperte dopo). Il vantaggio viene in parte dalle 121 note del 27/11: è una misura sola, non una regola. I nati non sono stati contati a parte."
     }
   ],
   "casi_base_per_il_preventivo": {
@@ -334,5 +356,16 @@
     "regia_quota_misurata": "0,20 dell onda 9 (151,36 su 742,50 $): 0,63 $ per voce data, contro il tetto di 0,25 $ della ricetta del 17/11. Il 19/11 da sola il 30%.",
     "collaudo_usd_per_verdetto": "0,49 (giro 1) · 1,05 (19/11) · circa 2 (giro 3, ultracode e sessioni rifatte), contro 0,4-0,5 della ricetta",
     "nati_contro_chiusi": "onde 6-9 fino al giro 3: almeno 127 nati contro 132 chiusi. Il registro non cala: 727 aperte prima delle chiusure dell onda 9, 751 dopo il giro 3 (669 minori, 77 gravi, 5 bloccanti)."
+  },
+  "casi_misurati_5_12": {
+    "_cosa_e": "Quello che la campagna del 4/12 dice sul tasso di chiusura secondo cosa le campagne di prima avevano scritto su una voce (misura.mjs del 5/12, fatti.json). Serve al preventivo per gruppo: regola 2 del 5/12 nella skill riparazione.",
+    "mai_tentata": "102 voci, 25 chiuse: circa 0,25. È il tasso da usare per i chiusi attesi.",
+    "gia_scritta_nicola_o_non_codice": "72 voci, 1 chiusa. Dal 5/12 il perimetro le toglie (AR-1428) e le porta a Nicola.",
+    "due_tentativi_falliti": "3 voci, 0 chiuse. Tolte dal perimetro dal 5/12. «file di un altro» non conta come fallito, e lo stesso tentativo ricopiato conta una volta (collaudo del 5/12).",
+    "un_tentativo_fallito": "6 voci, 1 chiusa. Restano dentro: il campione è troppo piccolo per toglierle.",
+    "spesa_su_voci_gia_tentate": "circa 290 $ su almeno 710 (75 voci a circa 3,9 $ per voce data) per una chiusura.",
+    "perche_si_fermano_le_mai_tentate": "su 77 rimaste aperte: prova comune di più sessioni 18 · migrazione vietata 15 · file di un'altra sessione 7 · altro 7 · segreto 1 (gli altri esiti sono già riparate, a metà o non fatte).",
+    "collaudo": "gravi 26: reggono 10, a metà 10, rompono altro 6. Minori 20: reggono 17, a metà 1, rompono altro 2. Il collaudo sui minori resta.",
+    "sessione_unica_contro_separate": "28/11 una sessione sola: 5,89 $ a chiusa (circa 8 $ con il 27/11). 4/12 sessioni separate: 20,2 e 25,35 $. Proposta di prova fino a 150 voci, cancello 12/15 $."
   }
 }
