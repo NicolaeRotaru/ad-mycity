@@ -488,6 +488,27 @@ async function fetchLavoriQuery(extra: string, full = false): Promise<Lavoro[]> 
 }
 
 /** Conteggio esatto righe lavori (Prefer: count=exact). Filtro PostgREST es. `stato=eq.fatto`. */
+/**
+ * Come countLavori, ma con più filtri insieme (es. `{ stato: "eq.fatto", updated_at: "gte.<iso>" }`).
+ * Torna `null` se non riesce a leggere: per l'ufficio (/ufficio) «zero lavori finiti» e «non so» sono
+ * due verdetti diversi, e il secondo non deve passare per il primo.
+ */
+export async function contaLavoriCon(filtri: Record<string, string>): Promise<number | null> {
+  if (!memoryConnected()) return null;
+  const params = new URLSearchParams({ select: "id", limit: "1", ...filtri });
+  try {
+    const res = await sbGet(`${URL}/rest/v1/lavori?${params}`, {
+      headers: { ...headers(), Prefer: "count=exact" },
+      cache: "no-store",
+    });
+    if (!res.ok) return null;
+    const m = (res.headers.get("content-range") || "").match(/\/(\d+)/);
+    return m ? Number(m[1]) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function countLavori(filtro?: string): Promise<number> {
   if (!memoryConnected()) return 0;
   const params = new URLSearchParams({ select: "id", limit: "1" });

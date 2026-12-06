@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-06 14:28
+aggiornato: 2026-12-06 23:29
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**L'ufficio della squadra: guardalo nell'anteprima, poi due decisioni (aperto 2026-12-06 23:29).** La pagina /ufficio mostra i 131 senior al lavoro nella pianta di un ufficio. ① Se ti piace, unisci la richiesta e rilasci in produzione: la produzione è tua. ② Vuoi far lavorare tutti i 131 una volta? La prova su 5 è costata in media 45 mila token per un senior su sonnet e 63 mila su opus: tutti i 131 sono circa 6,7 milioni di token. ③ L'autonomia vera: il worker sveglia i senior a rotazione con un compito vero e loro timbrano. Prima va riparato il worker: in 7 giorni 0 lavori finiti e 30 annullati. Dettaglio nel DECISIONI di oggi.
 
 **Tropico: 5 contenuti di dicembre senza audio, da approvare su Telegram (aperto 2026-12-06 01:15).** Nicola li ha chiesti il 5/12 sera. Sono la versione 3 dei video, in grafiche o video muti. Sono per il Tropico, sui temi del suo piano di dicembre, con foto vere e AI insieme. Due sono storie mute: il 6/12 alle 19:00 il quiz «dal 1992», il 16/12 alle 18:30 l'asporto su WhatsApp. Uno è un reel muto, il 9/12 alle 19:15: la cena di Natale, riga nuova del piano. Due sono caroselli: l'11/12 alle 19:00 gli 8 piatti vegetariani, il 13/12 alle 18:30 i 9 nachos per piccantezza. Il direttore creativo ne aveva bocciati 4 su 5: sono stati corretti tutti. Alle 01:10 erano su Drive, nella cartella «Da programmare / Proposte AD 2026-12-06 · versione 3 senza audio». Sono anche nel Calendario «da approvare». Su Telegram ci sono l'anteprima, i tasti e il riepilogo col tasto «Approva tutti». **Tocca a Nicola:** approvarli su Telegram. La storia del 6/12 va approvata entro le 19:00 di quel giorno, se no non esce. Da chiedere al titolare: se i Nachos Jalisco sono piccanti. Per prudenza li ho messi fra i piccanti. Al titolare serve anche una foto di una sala apparecchiata per le feste. Gli orari delle feste non li sappiamo: il reel non promette il 24, il 25 o il 31. Il credito dell'AI Gateway è finito: altre immagini AI vogliono la firma di Nicola. Dettaglio: `consegne/content/2026-12-05-tropico-versione-3-senza-voce.md`.
 
@@ -361,6 +363,7 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 
 ## 3 · La macchina
 
+- **Il cartellino della squadra (nato 2026-12-06 23:29).** Un senior segna quando inizia e quando finisce un lavoro. L'ufficio del Pannello legge queste righe e accende chi ha timbrato. Il comando è in fondo alla voce. Per ora lo usano solo i 5 della prova di vita: perché lo usino tutti va scritto nel loro mansionario o nel giro. È una modifica della macchina: 🟡, con la firma di Nicola. Comando: `node cervello/timbra.mjs <senior> FACCIO|FATTO|SERVE|RIVEDI "<cosa>"`, che scrive in `CARTELLINO.md`.
 - **Due difetti trovati guardando gli esperti (2026-12-04 13:10).** I quaderni grandi non si potano mai: quello di tech pesa 136 mila byte e si legge a ogni chiamata (AR-1198, medio). Il contatore degli esiti salta le righe senza trattino, e qa-designer risulta mai usato pur avendo lavorato 10 volte (AR-1199, minore). Nel registro del sito è entrato anche un minore della ricerca: con un ordinamento diverso dalla pertinenza, un errore di battitura dà zero risultati.
 - **La squadra per convincere i negozi è nata. Il controllo dei fogli aspetta la tua scelta.** Aperto il 2026-12-03 22:20 su tua richiesta, aggiornato alle 23:37. Otto senior nuovi lavorano con vendite, che fa da capofila. Ti preparano la visita in una pagina, ti allenano in chat e fanno il punto dopo. Si chiamano con «convinci [negozio]». Il controllo che rilegge il foglio è stato bocciato tre volte. Tocca a te scegliere fra restringi, semplifica o continua, con la carta in coda. Una seconda carta chiede il sì per sistemare quattro righe vecchie del registro. Dettaglio: `MyCity-Vault/07-Agenti/SQUADRA-CONQUISTA-NEGOZI.md`.
 - **Registrare un fatto nuovo non rimescola più il registro: FATTO, unito il 2026-12-02 alle 14:28.** Il programma dei fatti metteva in ordine alfabetico tutto l'elenco a ogni fatto nuovo. Il registro su main non è in ordine: una riga nuova diventava 269 righe cambiate, e il guardiano della forma dei JSON bocciava. Nicola ha firmato la cura alle 23:30 circa. Adesso il fatto nuovo va in coda e il resto non si muove. La prova nuova è rossa sul codice vecchio e verde sul nuovo (aggiornato 2026-12-01 23:36).
