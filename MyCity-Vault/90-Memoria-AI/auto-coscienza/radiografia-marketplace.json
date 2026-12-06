@@ -375,12 +375,12 @@
   "fonti_non_lette": [],
   "sintesi": "Il problema più grave trovato oggi era una chiave del database leggibile da chiunque, e Nicola l'ha già spenta. Dei difetti nuovi nessuno è bloccante, ma il rimborso di un ordine in contanti va ancora fatto a mano, fuori dal sito.",
   "meta": {
-    "findings": 4151,
+    "findings": 4157,
     "bloccanti": 37,
-    "gravi": 766,
-    "minori": 3348,
+    "gravi": 767,
+    "minori": 3353,
     "agenti": null,
-    "aggiornato": "2026-12-06 01:24"
+    "aggiornato": "2026-12-06 12:46"
   },
   "confronto_precedente": {
     "data": "2026-12-03",
@@ -4004,7 +4004,8 @@
       "causa_radice": "Il ripiego silenzioso sulla radice in resolveCategoryId, nato quando la radice non aveva conseguenze legali, più la regola della sottocategoria scritta in una sola porta invece che nella libreria condivisa. Vicino, ma diverso per effetto, alla voce aperta «la scheda della chat spegne applica su un alimento vecchio se la proposta nomina una sottocategoria che il server ignora».",
       "giro": 1,
       "verificato": true,
-      "fonte_radiografia": "radiografia 2026-12-04 · S06"
+      "fonte_radiografia": "radiografia 2026-12-04 · S06",
+      "nota_riparazione": "Riparazione pronta nella PR mycity#427 (5fc53120), non ancora unita: la voce resta aperta e si chiude dopo l’unione. categoriaDellaProposta in lib/products/aiPatch.ts: una sottocategoria che non c'è, su un prodotto che ha già una categoria, non si scrive e il negoziante legge perché; su un prodotto nuovo si scrive la radice con un avviso. Stessa regola per modulo, chat, Copilot e lotto. Prova tests/unit/la-sottocategoria-indovinata-male-non-porta-sulla-radice.test.ts, rossa sul codice di prima. Collaudo qa: REGGE al secondo giro. Non fatto: al modello arrivano ancora solo le categorie di primo livello. Si chiude dopo l'unione."
     },
     {
       "dimensione": "qa-flussi",
@@ -116262,7 +116263,8 @@
       "impatto": "",
       "fix": "",
       "fonte": "nato dalla riparazione 2026-12-04-duecento · R08",
-      "stato": "aperto"
+      "stato": "aperto",
+      "nota_riparazione": "Riparazione pronta nella PR mycity#427 (5fc53120), non ancora unita: la voce resta aperta e si chiude dopo l’unione. La sola radice su un prodotto già in una sua sottocategoria lascia il prodotto dov'è (ramo «tenuta» di categoriaDellaProposta). Resta il messaggio sbagliato, scheda a parte («La sola «Alimentari» proposta…»). Si chiude dopo l'unione."
     },
     {
       "dimensione": "api-backend",
@@ -117213,23 +117215,109 @@
       "fonte": "nato dal collaudo 2026-12-04-duecento · K05 (scoperta; dichiarato dal riparatore di R15-002, confermato dalla lente nata_rotta) · recuperato il 2026-12-06 dal campo «difetti_nuovi_visti»",
       "stato": "aperto",
       "riverifica_06_12": "riletto il 2026-12-06 su mycity main c7737203 (2026-12-05 22:39): la lettura degli ordini aperti (①bis R15-002, lib/account/cancellazione.ts:1451) e la scrittura che azzera i dati di consegna sono due passi separati."
+    },
+    {
+      "dimensione": "ai-endpoints",
+      "reparto": "Endpoint AI",
+      "severita": "minore",
+      "titolo": "La sola «Alimentari» proposta su un prodotto che sta già in «Panificio» non scrive niente, e la chat risponde «Nessuna modifica valida» invece di dire che il prodotto resta dov'è",
+      "file": "lib/products/aiPatch.ts (categoriaDellaProposta, ramo «tenuta») · lib/products/aiPatch.ts messaggioDellaChatDopoIlPatch · app/api/ai/catalog-apply/route.ts",
+      "descrizione": "Proposta {category_slug:'alimentari'} sulla focaccia in Panificio: niente si scrive (giusto), ma catalog-apply risponde 400 «Nessuna modifica valida da applicare.» in un toast d'errore, il Copilot dice «Ferme: nessuna modifica valida», il lotto «saltato». La chat del modulo dice di scriverla a mano nel campo: invita a mettere la sola radice, cioè a rifare il difetto originale. Cura possibile: nel ramo «tenuta» una nota «Categoria lasciata in «Panificio»» negli avvisi del modulo e nei rifiutati del server.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-05 23:05",
+      "trovato_da": "collaudo indipendente (agente qa) della riaccensione dell'IA per i negozi, sessione AD del 5/12 sera, ramo ccr-30a935da-j9drej",
+      "impatto": "",
+      "fix": ""
+    },
+    {
+      "dimensione": "ai-endpoints",
+      "reparto": "Endpoint AI",
+      "severita": "minore",
+      "titolo": "Su un prodotto senza categoria, una sottocategoria sbagliata proposta dalla chat o dal lotto scrive la sola radice e dice «Modifiche salvate», senza l'avviso che il modulo invece mostra",
+      "file": "lib/products/aiPatch.ts resolveAiPatch (ramo con nota) · app/api/ai/catalog-apply · app/api/ai/catalog-apply-bulk · app/api/ai/catalog-batch/apply",
+      "descrizione": "category_id null e proposta «Alimentari / Pane»: il server scrive la radice come su main, ma la nota «scegli tu la sottocategoria» resta solo negli avvisi del modulo. Nessun danno sul recesso (null e radice sono tutti e due rimborsabili).",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-05 23:05",
+      "trovato_da": "collaudo indipendente (agente qa) della riaccensione dell'IA per i negozi, sessione AD del 5/12 sera, ramo ccr-30a935da-j9drej",
+      "impatto": "",
+      "fix": ""
+    },
+    {
+      "dimensione": "frontend-ux",
+      "reparto": "Interfaccia",
+      "severita": "minore",
+      "titolo": "La pagina del lotto non mostra il motivo degli esiti «applicato»: la categoria proposta e non spostata, o «categoria non cambiata, mancano…», non si vedono",
+      "file": "app/seller/products/ai-batch/page.tsx:451-458 · app/api/ai/catalog-batch/apply/route.ts",
+      "descrizione": "La pagina legge solo i motivi degli esiti «saltato». Dal 5/12 la rotta manda il motivo anche sugli «applicato», ma la pagina dice solo «Applicato a 1 prodotti.». Il buco c'era già prima per la nota «categoria non cambiata, mancano: Allergeni, Ingredienti».",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-05 23:05",
+      "trovato_da": "collaudo indipendente (agente qa) della riaccensione dell'IA per i negozi, sessione AD del 5/12 sera, ramo ccr-30a935da-j9drej",
+      "impatto": "",
+      "fix": ""
+    },
+    {
+      "dimensione": "ai-endpoints",
+      "reparto": "Endpoint AI",
+      "severita": "minore",
+      "titolo": "Nella chat Assistenza un motivo lungo (prezzo fuori banda più sottocategoria che non c'è) diventa «Qualcosa non ha funzionato. Riprova fra un momento.»",
+      "file": "app/api/ai/catalog-apply/route.ts:120 (friendlyError) · lib/products/aiPatch.ts categoriaDellaProposta",
+      "descrizione": "friendlyError scarta i testi da 200 caratteri in su e quelli con network/fetch/timeout. Esempio: focaccia da 3,50 € proposta a 35 € più «Pane»: messaggio unito di 212 caratteri, in chat esce il «Riprova» generico. Le parentesi nel nome si tolgono («Pane (forno)» → «Pane »). Non si scrive niente: il danno è solo il messaggio.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-05 23:05",
+      "trovato_da": "collaudo indipendente (agente qa) della riaccensione dell'IA per i negozi, sessione AD del 5/12 sera, ramo ccr-30a935da-j9drej",
+      "impatto": "",
+      "fix": ""
+    },
+    {
+      "dimensione": "frontend-ux",
+      "reparto": "Interfaccia",
+      "severita": "minore",
+      "titolo": "Senza la chiave dell'IA, il fumetto delle foto dice «Riprova con scatti più nitidi» e quello della chat «Ops, qualcosa è andato storto»: il negoziante rifà le foto per niente",
+      "file": "components/SupportProductAssistant.tsx:320 · components/SupportProductAssistant.tsx:224 · components/seller/ProductChatAssistant.tsx",
+      "descrizione": "Con AI_NEGOZI_ACCESA = true e senza ANTHROPIC_API_KEY la rotta risponde «servizio non configurato» (toast), ma il fumetto resta generico e contraddice il toast. Conta solo se la richiesta di unione dell'IA viene unita prima di mettere la chiave su Vercel.",
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-05 23:05",
+      "trovato_da": "collaudo indipendente (agente qa) della riaccensione dell'IA per i negozi, sessione AD del 5/12 sera, ramo ccr-30a935da-j9drej",
+      "impatto": "",
+      "fix": ""
+    },
+    {
+      "dimensione": "api-backend",
+      "reparto": "Backend",
+      "severita": "grave",
+      "titolo": "Con l'IA dei negozi riaccesa compariva anche «Sfondo bianco», che passa da un altro fornitore a pagamento assente su Vercel e rispondeva con un errore a ogni foto",
+      "file": "app/api/image/remove-bg/route.ts · lib/bg-removal/index.ts:155 · components/seller/ProductImagesField.tsx:54 · components/seller/ProductForm.tsx:1613 · components/seller/CameraCapture.tsx:177",
+      "descrizione": "Il pulsante seguiva solo AI_NEGOZI_ACCESA. Senza BG_REMOVAL_PROVIDER su Vercel il fornitore predefinito è «mock», che in produzione lancia BgRemovalConfigError: 503 a ogni clic, anche con la chiave dell'IA messa. Riparato con un interruttore suo, SFONDO_BIANCO_ACCESO = false, letto da rotta, campo foto, modulo e fotocamera; prova tests/unit/lo-sfondo-bianco-resta-spento-con-l-ia-accesa.test.tsx, rossa sul codice di prima.",
+      "impatto": "",
+      "fix": "",
+      "fonte": "marketplace",
+      "stato": "riparato",
+      "trovato_il": "2026-12-05 23:05",
+      "trovato_da": "collaudo indipendente (agente qa) della riaccensione dell'IA per i negozi, sessione AD del 5/12 sera",
+      "nota_riparazione": "commit 5fc53120, PR mycity#427; si chiude dopo l'unione",
+      "chiuso_da": "PR mycity#427 · 5fc53120"
     }
   ],
   "sync_scan": {
-    "aggiornato": "2026-12-06 01:26",
+    "aggiornato": "2026-12-06 12:46",
     "letto": true,
     "motivo": null,
     "forma": "elenco",
-    "findings_aperti": 755,
-    "findings_chiusi": 3396,
-    "findings_tot": 4151,
+    "findings_aperti": 760,
+    "findings_chiusi": 3397,
+    "findings_tot": 4157,
     "aperti_per_severita": {
       "bloccante": 4,
       "grave": 98,
-      "minore": 653,
+      "minore": 658,
       "altre": 0
     },
-    "dichiarati_dal_referto": 4151,
+    "dichiarati_dal_referto": 4157,
     "divergenza_dal_dichiarato": 0,
     "data_scan": "2026-12-04",
     "nota": "Per trovare difetti NUOVI serve un nuovo audit marketplace; i fix sul codice non riaprono da soli la lista. Gli aperti qui sono quelli del referto in archivio, aggiornati dai lotti di riparazione."
