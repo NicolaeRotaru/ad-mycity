@@ -126,6 +126,19 @@ test("tre pulizie di fila lasciano la coda identica", () => {
   assert.equal(due.coda, tre.coda, "due pulizie di fila devono lasciare lo stesso identico testo");
 });
 
+test("tre pulizie di fila lasciano nell'archivio UNA intestazione sola", () => {
+  // 6/12/2026: fra l'intestazione dell'archivio e la sua prima carta non c'è un «---», e la pulizia
+  // rileggeva la testa vecchia come parte della carta mentre sopra ne scriveva una nuova. Su main
+  // c'erano 25 copie. Ogni giro qui chiude una carta nuova, perché senza carte chiuse la pulizia salta.
+  const testa = /^# 🗄️ Archivio — le card già chiuse$/gm;
+  const uno = pulisci(codaFinta(["### 🟡 #1 — aperta\n\nt", "### ✅ #2 — chiusa\n\nt"]));
+  const due = pulisci(uno.coda.replace("### 🟡 #1 — aperta", "### ✅ #1 — chiusa al secondo giro"), uno.archivio);
+  const tre = pulisci(codaFinta(["### 🟡 #4 — aperta\n\nt", "### ✅ #3 — chiusa al terzo giro\n\nt"]), due.archivio);
+  for (const [giro, r] of [["primo", uno], ["secondo", due], ["terzo", tre]]) assert.equal(r.codice, 0, `${giro}: ${r.uscita}`);
+  assert.equal((tre.archivio.match(testa) || []).length, 1, `dopo tre pulizie l'archivio ha ${(tre.archivio.match(testa) || []).length} intestazioni: la testa vecchia si ricopia a ogni passata`);
+  for (const n of ["#1", "#2", "#3"]) assert.match(tre.archivio, new RegExp(`### ✅ ${n} `), `la carta ${n} è sparita dall'archivio`);
+});
+
 // ───────────────────────────── ④ SUL REPO VERO ─────────────────────────────────
 
 test("SUL REPO VERO: nella coda non è rimasta nessuna carta chiusa", () => {
