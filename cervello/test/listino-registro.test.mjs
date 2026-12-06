@@ -105,10 +105,11 @@ const DUE_PUNTI_ROSSE = [
   'Il canone: 150 € al mese (un’agenzia ne chiede 1.500)',
   'Prezzo dell’abbonamento: 200 € al mese, Glovo invece il 30%',
 ];
+// Le etichette dei concorrenti («Un’agenzia: 1.500 €», «Glovo: il 30%») restano rosse apposta: vedi il terzo giro
+// qui sotto. Le frasi oneste si scrivono senza i due punti.
 const DUE_PUNTI_ONESTE = [
   `Abbonamento: ${CANONE} € al mese (Glovo vi prende il 30%)`,
-  'Un’agenzia: 1.500 € al mese, e nessun risultato garantito',
-  'Incasso in più: 45 € al giorno',
+  'Un’agenzia chiede 1.500 € al mese, e nessun risultato garantito',
 ];
 
 test('i due punti: l’importo dopo i due punti è di chi sta prima, nella regola comune, nella proposta e nel foglio della visita', () => {
@@ -122,8 +123,8 @@ test('i due punti: l’importo dopo i due punti è di chi sta prima, nella regol
     assert.deepEqual(nellaProposta(f), [], `proposta: «${f}» è onesta`);
     assert.deepEqual(nellaVisita(f), [], `foglio della visita: «${f}» è onesta`);
   }
-  // La percentuale di un concorrente annunciato dai due punti resta sua.
-  assert.deepEqual(percentualiFuoriListino('Glovo: il 30% su ogni ordine', 10), []);
+  // La percentuale di un concorrente detta senza i due punti resta sua.
+  assert.deepEqual(percentualiFuoriListino('Glovo prende il 30% su ogni ordine', 10), []);
 });
 
 // ——— Il collaudo della quarta passata (06/12/2026) ha bocciato la prima versione dei due punti. Un'etichetta è solo
@@ -153,48 +154,71 @@ test('i due punti dopo una frase non danno un padrone: il nostro prezzo sbagliat
   }
   // «Noi:» è un'etichetta nostra anche per la regola del «noi»: il 120 si giudica, il 1.500 dell'agenzia no.
   assert.deepEqual(importiFuoriListino('Noi: 120 €, un’agenzia: 1.500 €', CANONE).map((v) => v.importo), ['120 €']);
-  // E le etichette vere dei concorrenti restano loro.
-  assert.deepEqual(importiFuoriListino('Glovo Prime in Italia: circa 5,99 € al mese.', CANONE), []);
-  assert.deepEqual(percentualiFuoriListino('Confronto: Glovo: 30% sugli ordini, MyCity: 10%.', 10), []);
 });
 
-// ——— Quarta passata, secondo e terzo giro del collaudo (06/12/2026). Un'etichetta è un NOME breve: un verbo
-// («Incassa di più»), un aggettivo («Agenzie care», «Glovo addio») o «SDG» non danno la cifra agli altri. Al
-// contrario, un titolo con noi e un concorrente insieme non la dà a noi, e nemmeno un titolo d'argomento
-// («I nostri numeri») o un'etichetta nostra quando il concorrente è attaccato alla cifra («… con Glovo Prime»).
+// ——— Quarta passata, il terzo giro del collaudo (06/12/2026) ha bocciato anche la seconda regola. Ogni etichetta
+// che dava la cifra a un concorrente o all'incasso apriva un buco: complementi («Glovo a parte», «Un’agenzia in
+// meno»), noi detti come agenzia («L’agenzia di quartiere»), maiuscole («GLOVO ADDIO»). Adesso l'etichetta rende
+// nostra una cifra e non la regala mai. Le parentesi tolgono un padrone solo a chi ha una cifra sua lì dentro.
 const ETICHETTE_SBAGLIATE_ROSSE = [
   'Incassa di più: 120 € al mese e i clienti restano tuoi.',
   'Guadagna tempo: 120 € al mese, al resto pensiamo noi.',
   'Agenzie care: 150 € al mese da noi, tutto compreso.',
   'Agenzia SDG: 120 € al mese.',
+  'Agenzia SDG: 120 € al mese e un’agenzia normale 1.500 €',
   'Prezzo: 120 € al mese (Glovo vi prende il 30%)',
   'Abbonamento: 120 € al mese per un supermercato',
   'Il nostro confronto: 120 € al mese con noi, 1.500 € con un’agenzia',
-  // Il concorrente attaccato alla cifra non la ruba se ha una cifra sua subito dopo.
   'Abbonamento: 120 € al mese con Glovo invece paghi il 30%',
+  // Il terzo giro, copiate come le ha scritte il collaudo.
+  'Glovo a parte: 120 € al mese e i clienti restano tuoi.',
+  'Un’agenzia in meno: 120 € al mese, tutto compreso.',
+  'L’agenzia di quartiere: 120 € al mese, tutto compreso.',
+  'Un’agenzia per il tuo negozio: 120 € al mese',
+  'Incasso al sicuro: 120 € al mese e il negozio è online.',
+  'AGENZIE CARE: 150 € al mese e pensiamo a tutto.',
+  'L’AGENZIA IN TASCA: 120 € AL MESE',
+  'Agenzia 1.500 € al mese contro 120 € (MyCity)',
+  'Agenzia per i social: 120 € al mese (la nostra, SDG).',
+  'Abbonamento: 120 € al mese con un’agenzia vera dietro.',
+  'Il nostro abbonamento: 120 € al mese su Glovo non lo trovi.',
 ];
 const PERCENTUALI_SBAGLIATE_ROSSE = [
   'Glovo addio: il 15% sugli ordini e basta.',
   'Glovo: il 30% sugli ordini e il 15% sui prodotti venduti tramite MyCity',
+  'GLOVO ADDIO: il 15% sugli ordini e basta.',
+  'L’agenzia di quartiere: il 15% sui prodotti venduti, niente sul resto.',
+  'Sugli ordini: 15% (MyCity) contro il 30% di Glovo',
+  'Glovo vi prende il 30% e solo il 15% (con MyCity) sui prodotti venduti.',
+  // Il nostro nome conta anche dentro una parentesi con le sue cifre. (Senza virgole: la virgola spezza la frase.)
+  'Il 15% sugli ordini (noi dal 2027 il 10%) contro il 30% di Glovo',
 ];
 const TITOLI_ONESTI_VERDI = [
   'MyCity vs Glovo: il 30% sugli ordini con Glovo, il 10% con noi.',
   'MyCity contro Glovo: 30% sugli ordini a Glovo, 10% a MyCity.',
   'I nostri numeri: il 30% sugli ordini lo prende Glovo, noi il 10%.',
   'Il nostro confronto: 1.500 € al mese per un’agenzia, 100 € con noi.',
-  'Abbonamento: 5,99 € al mese con Glovo Prime, gratis la nostra versione base.',
+  'Noi a confronto: il 30% sugli ordini lo trattiene Glovo, il 10% noi.',
+  'Listino a confronto: il 30% sugli ordini lo prende Glovo, il 10% MyCity.',
+  // Noi e un concorrente nello stesso titolo: nessuna etichetta.
+  'MyCity e Glovo: il 30% sugli ordini lo prende Glovo, il 10% noi.',
+  // L'etichetta presenta solo la prima cifra: il 30% dopo il canone è di Glovo.
+  'Noi: 100 € al mese e il 30% lo prende Glovo sugli ordini.',
+  // Una parentesi senza cifre è un cartellino: dice di chi è la cifra accanto.
+  'Commissione: 30% (Glovo), 10% (MyCity).',
+  'Sugli ordini si paga il 30% (Glovo) oppure il 10% (MyCity).',
 ];
 
-test('l’etichetta è un nome breve: verbi, aggettivi e «SDG» non danno la nostra cifra agli altri', () => {
+test('un’etichetta rende nostra una cifra e non la regala mai: complementi, maiuscole e verbi restano rossi', () => {
   for (const f of ETICHETTE_SBAGLIATE_ROSSE) {
     assert.ok(importiFuoriListino(f, CANONE).length > 0, `«${f}»: il prezzo è nostro e sbagliato, doveva essere rosso`);
   }
   for (const f of PERCENTUALI_SBAGLIATE_ROSSE) {
-    assert.deepEqual(percentualiFuoriListino(f, 10).map((v) => v.importo), ['15%'], `«${f}»: il 15% è nostro`);
+    assert.ok(percentualiFuoriListino(f, 10).map((v) => v.importo).includes('15%'), `«${f}»: il 15% è nostro`);
   }
 });
 
-test('un titolo con noi e un concorrente, o d’argomento, non ruba la cifra del concorrente', () => {
+test('un titolo di confronto o d’argomento, e un cartellino fra parentesi, non rubano la cifra del concorrente', () => {
   for (const f of TITOLI_ONESTI_VERDI) {
     const canone = 100; // il canone di queste frasi: «100 € con noi»
     assert.deepEqual(importiFuoriListino(f, canone), [], `«${f}»: gli importi sono del concorrente o giusti`);
@@ -202,7 +226,7 @@ test('un titolo con noi e un concorrente, o d’argomento, non ruba la cifra del
   }
 });
 
-test('la parentesi chiude in un senso solo: chi sta dentro non possiede le cifre fuori, chi sta fuori sì', () => {
+test('la parentesi: chi sta dentro con una cifra sua non possiede le cifre fuori, chi sta fuori sì', () => {
   // Dentro → fuori: Glovo fra parentesi non si prende il nostro canone sbagliato.
   assert.deepEqual(importiFuoriListino('Abbonamento: 120 € al mese (Glovo vi prende il 30%)', CANONE).map((v) => v.importo), ['120 €']);
   // Fuori → dentro: frasi vere del repo (consegne/sdg-premium/analisi.md, l'archivio delle ricerche).
