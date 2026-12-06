@@ -1,24 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-06 02:17",
+  "aggiornato": "2026-12-06 22:36",
   "scansioni": [
-    {
-      "quando": "2026-09-08 11:30",
-      "casa": "marketplace",
-      "dimensione": "accessibilita",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "La Dichiarazione promette che i dialoghi di CONFERMA trattengono il fuoco e lo riportano indietro: il dialogo di conferma non fa nessuna delle due cose",
-        "La data della Dichiarazione e' ferma al 20 agosto, ma la Dichiarazione stessa e' stata riscritta due volte dopo"
-      ],
-      "nota": "perimetro del lotto gravi del sito; i reperti gia riparati dentro il lotto non sono contati qui",
-      "file": {
-        "app/accessibility/page.tsx": "88bf73cd4bb8"
-      }
-    },
     {
       "quando": "2026-09-08 11:30",
       "casa": "marketplace",
@@ -7861,6 +7844,21 @@
       "file": {
         ".claude/skills/contenuti-premium/SKILL.md": "a2fad3fb1526",
         ".claude/skills/video-virali/SKILL.md": "5fb5a34a3fec"
+      }
+    },
+    {
+      "quando": "2026-12-06 22:36",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/contenuti-premium/SKILL.md": "52e5e7633e4d",
+        ".claude/skills/video-virali/SKILL.md": "db79675a5222"
       }
     }
   ]
