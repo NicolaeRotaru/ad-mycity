@@ -516,7 +516,7 @@ Dettagli: G01-001, G01-002, G01-003, G01-004, N01-003, G01-025 nei referti G01 e
 
 ### 🔴 #296 — Approva i 100 € di pubblicità per i negozianti · ⏳ accodata 2026-12-04 00:10, riscritta 2026-12-04 01:02 · @ads-performance
 
-> **Nota dell'AD, 2026-12-06 22:12.** Nicola ha chiesto se le sponsorizzazioni posso farle io. Oggi no, e il motivo è nella chiave di Meta. Ho guardato in sola lettura la chiave «Meta - System User» che usa n8n. Le prove sono le esecuzioni 14452, 14453 e 14454 del flusso «AD · Calendario e Meta (a mano)». La chiave ha il permesso `ads_read`, cioè legge i risultati. Non ha `ads_management`, cioè non crea inserzioni. Non ha nessun account pubblicitario: la lista `me/adaccounts` è vuota. Vede solo le pagine di Tropico Latino, non quella di MyCity. Per farle partire io servono tre passi di Nicola. Primo: assegnare all'utente di sistema la pagina e l'Instagram di MyCity. Secondo: un account pubblicitario col suo metodo di pagamento e un limite di spesa di 100 €. Terzo: rigenerare la chiave col permesso `ads_management`. Dopo creo le inserzioni in pausa, e le accendo solo col suo «ok». Finché i tre passi non ci sono, vale il piano qui sotto: le fa partire Nicola da Gestione inserzioni.
+> **Nota dell'AD, 2026-12-06 22:12.** Nicola ha chiesto se le sponsorizzazioni posso farle io. Oggi no. La chiave Meta di n8n legge i risultati ma non crea inserzioni, non ha un account pubblicitario e non vede la pagina di MyCity. I tre passi che servono a Nicola sono nel lavoro aperto, alla voce della campagna. Finché mancano, le fa partire lui da Gestione inserzioni.
 
 **In parole semplici.** Hai deciso 100 € di pubblicità per «Piacenza resta accesa», tutti in sponsorizzazioni. La campagna parla solo ai titolari, quindi la pubblicità va solo a chi ha un'attività a Piacenza o entro 10 km.
 Esempio: il reel del lancio, lunedì 7 dicembre, va in pubblicità per sette giorni a 3 € al giorno, cioè 21 €. Chi lo guarda trova un pulsante per scriverci ENTRO in privato.
@@ -2127,8 +2127,6 @@ Al posto di `"Bash(bash cervello/*.sh:*)"` — 18 righe:
 
 ---
 
----
-
 ### 🟡 #15 — Definisci zona, orario e ordine minimo per la prima consegna · ⏳ accodata 2026-07-18 06:30
 
 - **▶️ Pausa finita:** rinvio negozi · classe **business** · riprende con `ripresa.lavoro-operativo`
@@ -2142,12 +2140,6 @@ Al posto di `"Bash(bash cervello/*.sh:*)"` — 18 righe:
 **Se va bene:** parametri impostati → attivi per il lancio.
 
 **Canale:** decisione Nicola → l'AD applica 🟢
-
----
-
----
-
----
 
 ---
 
@@ -2224,18 +2216,6 @@ _(302 = Claude 200 + Vercel 30 + Supabase 50 + VPS 20 + dominio ~2 — fonte uni
 
 - **Colore:** 🟡
 - **Reparto:** supervisione-negozi / onboarding-negozi
-
----
-
----
-
----
-
----
-
-## 🛡️ Supervisione negozi & prodotti — proposte di riempimento
-
-> *Nota AD 14/8 08:41: questo banner era ripetuto 6 volte identiche (13/8 20:21, 21:29, 22:21 · 14/8 01:51, 06:21, 08:22), residuo di più giri consecutivi che non hanno trovato nulla di nuovo da proporre. Stesso pattern già visto e corretto una volta l'11/8. Unificato di nuovo in uno solo, tenuta la versione più recente.*
 
 ---
 
