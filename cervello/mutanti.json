@@ -12966,7 +12966,7 @@
  {
   "lotto": "2026-12-06 tabella dei limiti",
   "nome": "un numero dell'abbonamento sopra il tetto della tabella torna verde nella proposta",
-  "file": "cervello/scheda-cliente.mjs",
+  "file": "cervello/listino-registro.mjs",
   "cerca": "(tetto ? n > limite : n !== limite)",
   "sostituisci": "(tetto ? false : n !== limite)",
   "test": "cervello/test/scheda-cliente.test.mjs",
@@ -12980,6 +12980,213 @@
   "sostituisci": "      if (false) errori.push(",
   "test": "cervello/test/scheda-cliente.test.mjs",
   "perche_conta": "Con l'abbonamento il piano può mostrare al massimo 150 contenuti al mese: fino al 06/12 era «tutto illimitato» e non aveva un limite."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "«È illimitato.» dopo «L'abbonamento costa 100 € al mese.» torna verde: la promessa col soggetto sottinteso non conta più",
+  "file": "cervello/listino-registro.mjs",
+  "cerca": "    if (!nominato && !SERVIZIO_DEL_LISTINO.test(testo) && !soloLaPromessa(testo, m)) continue;",
+  "sostituisci": "    if (!nominato && !SERVIZIO_DEL_LISTINO.test(testo)) continue;",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "Il collaudo del 06/12/2026 ha scritto «L'abbonamento costa 100 € al mese. È illimitato.»: la seconda frase non nomina niente, e passava nella proposta, nel calendario e nel foglio della visita."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "la frase dopo non prende più il livello della frase prima nello stesso paragrafo",
+  "file": "cervello/listino-registro.mjs",
+  "cerca": "      if (PARLA_DEL_LISTINO.test(frase)) porta = partiConLivello(frase).map((p) => p.nominato).filter(Boolean).at(-1) ?? porta;",
+  "sostituisci": "      if (false) porta = porta;",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "È il modo più naturale di scrivere: prima il prezzo, poi la promessa. Senza il livello portato avanti, «Pubblichi quanto vuoi.» dopo il prezzo dell'abbonamento è verde."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "il titolo «## L'abbonamento» non dà più il livello al paragrafo sotto",
+  "file": "cervello/listino-registro.mjs",
+  "cerca": "      titoli.push({ profondita, livello: unSoloLivello(titolo[2]) });",
+  "sostituisci": "      titoli.push({ profondita, livello: null });",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "Il collaudo (G7) ha scritto «## L'abbonamento» e sotto «Tutto illimitato e sempre a disposizione.»: era verde nel foglio della visita."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "le voci sotto «Abbonamento» in un elenco non prendono più il livello della voce madre",
+  "file": "cervello/listino-registro.mjs",
+  "cerca": "      elenco.push({ rientro, livello: unSoloLivello(voce[2]) ?? madre });",
+  "sostituisci": "      elenco.push({ rientro, livello: madre });",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "«- Abbonamento, 100 € al mese» con sotto «- Storie: senza limite.» è un elenco normale in un foglio della visita (G7): le voci figlie non nominano il livello."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "la riga che apre l'elenco («Con l'abbonamento:») non dà più il livello alle voci",
+  "file": "cervello/listino-registro.mjs",
+  "cerca": "    if (blocco.paragrafo) apertura = /:\\s*$/.test(t) ? unSoloLivello(t) : null;",
+  "sostituisci": "    if (blocco.paragrafo) apertura = null;",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "«Con l'abbonamento:» seguito da «- storie senza limite;» è la forma degli elenchi nei brief e nelle schede: senza l'apertura, le voci passano."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "la tabella girata, coi livelli nelle righe, torna invisibile",
+  "file": "cervello/listino-registro.mjs",
+  "cerca": "    const etichetta = colonne ? null : unSoloLivello(celle[0]);",
+  "sostituisci": "    const etichetta = null;",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "«| Abbonamento | 100 € (primo mese gratis) | Tutto illimitato e sempre a disposizione |» era verde (collaudo G7): la tabella del listino si scrive anche così."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "un numero detto al giorno o a settimana non si confronta più col limite al mese",
+  "file": "cervello/listino-registro.mjs",
+  "cerca": "  return n * NEL_MESE_AL_PIU[periodo] > limite * NEL_MESE_ALMENO[ogni];",
+  "sostituisci": "  return false;",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "«20 video al giorno» con l'abbonamento fanno più di 600 video al mese, contro 100 (collaudo G6): passavano perché il periodo era diverso."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "il tetto a settimana dell'abbonamento torna 35, che in un mese di 31 giorni fa 155 contenuti invece di 150",
+  "file": "cervello/listino-registro.mjs",
+  "cerca": "livello === 'abbonamento' ? Math.floor((contenuti * 7) / 31) : ",
+  "sostituisci": "",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "Il collaudo (M4) ha contato: 35 a settimana per 31/7 settimane fa 155, sopra i 150 del mese. Il tetto giusto è 150 × 7 / 31 per difetto, cioè 33."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "«nessuno dei servizi è illimitato» torna rossa: «nessuno» non nega più",
+  "file": "cervello/listino-registro.mjs",
+  "cerca": "|nulla|nessun[oa]?)\\s+(?:(?!",
+  "sostituisci": "|nulla)\\s+(?:(?!",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "È una frase onesta (collaudo M1): un freno che suona sulle frasi giuste si impara a zittire."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "le virgolette tornano a staccare la negazione: «Non si scrive mai «illimitato»» diventa rossa",
+  "file": "cervello/listino-registro.mjs",
+  "cerca": ".replace(/[«»\"“”]/g, ' ')",
+  "sostituisci": "",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "È la regola del brief dei social, scritta per dire cosa NON si scrive: con le virgolette in mezzo il controllo non vedeva il «mai»."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "il foglio della visita smette di guardare i numeri dei limiti",
+  "file": "cervello/kit-visita-check.mjs",
+  "cerca": "    for (const { detti, ...d } of perRiga.values()) difetti.push(",
+  "sostituisci": "    for (const { detti, ...d } of []) difetti.push(",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "«Con l'abbonamento SDG passa 4 volte al mese e fa 500 foto e 200 video» era verde nel foglio della visita (collaudo G5)."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "nella pagina HTML l'elenco dentro un elenco perde il rientro, e le voci figlie il livello della madre",
+  "file": "cervello/kit-visita-check.mjs",
+  "cerca": "      if (/^<li/i.test(tutto)) return `\\n${\"  \".repeat(Math.max(0, profondita - 1))}- `;",
+  "sostituisci": "      if (/^<li/i.test(tutto)) return \"\\n- \";",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "La scheda della visita è una pagina HTML: un elenco «Abbonamento» con dentro «Storie: senza limite» deve leggersi come nel markdown (G7)."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "«Limiti? Nessuno.» si spezza in due frasi, e «Nessuno.» da sola non dice niente",
+  "file": "cervello/listino-registro.mjs",
+  "cerca": "|(?<=\\?)\\s+(?!(?:nessun\\w*|zero|niente)\\b)/gi",
+  "sostituisci": "|(?<=\\?)\\s+/gi",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "«Abbonamento: limiti? Nessuno.» è una delle forme del collaudo (G3): era rossa frase per frase e verde nel foglio intero."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "il confronto fra la pagina e il PDF stampato non trova più niente",
+  "file": "cervello/kit-visita-check.mjs",
+  "cerca": "    .filter((f) => piatto(f) && !piatte.some((p) => p.includes(piatto(f))));",
+  "sostituisci": "    .filter(() => false);",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "Il PDF della scheda della visita diceva «Senza limite» in tre celle mentre la pagina era giusta (collaudo G8): il foglio stampato è quello che arriva al banco."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "il calendario stacca di nuovo il titolo della slide dal suo testo",
+  "file": "creativi/studio-social/controlla-calendario.mjs",
+  "cerca": "  ...(v.slide || []).map((x) => [chiusa(x.titolo), chiusa(x.testo)].filter(Boolean).join('\\n')),",
+  "sostituisci": "  ...(v.slide || []).flatMap((x) => [chiusa(x.titolo), chiusa(x.testo)]),",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "La slide «Abbonamento · 100 € al mese» con sotto «Tutto illimitato e sempre a disposizione.» era verde (collaudo G4)."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "il calendario stacca di nuovo le scene del reel una dall'altra",
+  "file": "creativi/studio-social/controlla-calendario.mjs",
+  "cerca": "  (v.scene || []).flatMap((x) => [chiusa(x.testo), chiusa(x.sotto)]).filter(Boolean).join('\\n'),",
+  "sostituisci": "  ...(v.scene || []).flatMap((x) => [chiusa(x.testo), chiusa(x.sotto)]),",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "La scena «Oppure l'abbonamento» seguita da «Tutto illimitato» era verde (collaudo G4): chi guarda il reel le legge di fila."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "il calendario smette di guardare i numeri dei limiti",
+  "file": "creativi/studio-social/controlla-calendario.mjs",
+  "cerca": "  if (LISTINO?.limiti) for (const x of numeriNelTesto(pezzo, LISTINO)) err(",
+  "sostituisci": "  if (false) for (const x of numeriNelTesto(pezzo, LISTINO)) err(",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "«Gratis per sempre: 50 contenuti al mese e 3 storie al giorno» era verde nel calendario (collaudo G5)."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "i contenuti promessi su un canale che il livello non ha tornano verdi",
+  "file": "cervello/listino-registro.mjs",
+  "cerca": "      if (fuoriCanali.length) fuori.push(",
+  "sostituisci": "      if (false) fuori.push(",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "La versione gratis pubblica su Instagram e Facebook: «anche su TikTok e Google» è una promessa dell'abbonamento (collaudo G5)."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "il programma della proposta non controlla più «una al giorno» detto dell'abbonamento",
+  "file": "cervello/scheda-cliente.mjs",
+  "cerca": "      if (/\\buna (?:storia )?al giorno\\b/i.test(t) && L?.storieGiorno !== 1) errori.push(",
+  "sostituisci": "      if (false) errori.push(",
+  "test": "cervello/test/scheda-cliente.test.mjs",
+  "perche_conta": "L'abbonamento dà fino a 10 storie al giorno: «una al giorno» nella sua colonna è il numero della versione gratis (collaudo M2)."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "le condizioni della proposta possono tacere che il primo mese gratis vale una volta sola",
+  "file": "cervello/scheda-cliente.mjs",
+  "cerca": "  if (!unaVolta && listino.primoMeseUnaVolta === true) errori.push(",
+  "sostituisci": "  if (false) errori.push(",
+  "test": "cervello/test/scheda-cliente.test.mjs",
+  "perche_conta": "Il registro lo dice dal 06/12/2026: senza, chi disdice e riprende potrebbe aspettarsi un altro mese gratis (collaudo M2)."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "le condizioni della proposta possono tacere che si può disdire anche nel mese gratis",
+  "file": "cervello/scheda-cliente.mjs",
+  "cerca": "  if (!disdetta && listino.disdettaNelMeseGratis === true) errori.push(",
+  "sostituisci": "  if (false) errori.push(",
+  "test": "cervello/test/scheda-cliente.test.mjs",
+  "perche_conta": "È la garanzia che rende facile dire sì all'abbonamento, e il registro la dà (collaudo M2)."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "«illimitato» detto di un concorrente torna nostro",
+  "file": "cervello/listino-registro.mjs",
+  "cerca": "    if (padroneDi(testo, m.index, m.index + m[0].length) === 'concorrente') continue;",
+  "sostituisci": "    // il concorrente non conta più",
+  "test": "cervello/test/listino-registro.test.mjs",
+  "perche_conta": "«Glovo Prime ha i video illimitati, l'abbonamento ne dà 100.» è una frase onesta: i video illimitati sono di Glovo Prime (collaudo M2)."
+ },
+ {
+  "lotto": "2026-12-07 limiti detti a parole",
+  "nome": "«10 volte la versione gratis» torna a voler dire la versione gratis",
+  "file": "cervello/listino-registro.mjs",
+  "cerca": "|| globale(PRIMO_MESE_GRATIS).test(p) || FATTORE.test(p)) return 'abbonamento';",
+  "sostituisci": "|| globale(PRIMO_MESE_GRATIS).test(p)) return 'abbonamento';",
+  "test": "cervello/test/limiti-a-parole.test.mjs",
+  "perche_conta": "«L'offerta che vale 10 volte la versione gratis dà 300 foto e 100 video» parla dell'abbonamento: letta come versione gratis, diventa rossa a torto (collaudo M2)."
  }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",

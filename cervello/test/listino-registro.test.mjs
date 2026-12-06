@@ -363,6 +363,8 @@ const VERDI_ILLIMITATO = [
   'Ritiro in negozio gratis, senza limiti di orario.',
   'Stare su MyCity è gratis: carica prodotti senza limiti.',
   'Manleva senza limite, solo per il servizio MyCity.',
+  // I video illimitati sono di Glovo Prime, non dell'abbonamento detto dopo la virgola (collaudo del 06/12/2026, M2).
+  'Glovo Prime ha i video illimitati, l’abbonamento ne dà 100.',
 ];
 
 test('«illimitato» è rosso per tutti e due i livelli, nella regola comune, nella proposta e nel foglio della visita (tabella del 06/12/2026)', () => {

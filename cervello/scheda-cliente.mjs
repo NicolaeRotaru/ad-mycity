@@ -64,7 +64,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { RADICE_REPO, CARTELLE_MEMORIA } from './casa-memoria.mjs';
-import { listinoDalRegistro, importiFuoriListino, percentualiFuoriListino, fasciaVecchiaNominata, partiConLivello, pagamentoFuoriListino, senzaLimiteNelListino, numeroDi, SENZA_LIMITE, PRIMO_MESE_A_META } from './listino-registro.mjs';
+import { listinoDalRegistro, importiFuoriListino, percentualiFuoriListino, fasciaVecchiaNominata, partiConLivello, pagamentoFuoriListino, senzaLimiteNelListino, senzaLimiteNelTesto, frasiColLivello, numeriOltreIlLimite, SENZA_LIMITE, PRIMO_MESE_A_META } from './listino-registro.mjs';
 
 // Il registro dei fatti si LEGGE e basta: questo programma scrive solo nella cartella del cliente.
 const REGISTRO = path.join(RADICE_REPO, CARTELLE_MEMORIA[0], '90-Memoria-AI', 'registro-fatti.json');
@@ -106,8 +106,9 @@ export const FASCE = {
     nome: 'Abbonamento', il: 'l’abbonamento', con: 'con l’abbonamento', centesimi: 10000, primoMeseGratis: true,
     // Il limite al mese dell'abbonamento (tabella del 06/12/2026): 10 volte la versione gratis, tranne le visite di
     // SDG, le pagine del sito e i concorrenti (scelta dell'AD firmata da Nicola). È un tetto: il venditore può
-    // proporre meno, mai di più.
-    limite: { visite: 2, foto: 300, video: 100, storieMese: 300, storieGiorno: 10, contenuti: 150, settimana: 35, canali: ['Instagram', 'Facebook', 'TikTok', 'Google'], recensioni: 100, aggiornamenti: 10, pagine: 7, modifiche: 20, rapporti: 1, rapportiOgni: 'settimana', concorrenti: 8, domande: 10 },
+    // proporre meno, mai di più. `settimana` è il tetto a settimana che non supera i 150 al mese nemmeno in un mese di
+    // 31 giorni: 150 × 7 / 31, per difetto, fa 33 (fino al collaudo del 06/12/2026 era 35, e 35 a settimana fa 155).
+    limite: { visite: 2, foto: 300, video: 100, storieMese: 300, storieGiorno: 10, contenuti: 150, settimana: 33, canali: ['Instagram', 'Facebook', 'TikTok', 'Google'], recensioni: 100, aggiornamenti: 10, pagine: 7, modifiche: 20, rapporti: 1, rapportiOgni: 'settimana', concorrenti: 8, domande: 10 },
     inPratica: {
       sito: 'Il sito web fatto bene, fino a 7 pagine, con 20 modifiche al mese',
       piano: '150 contenuti al mese su Instagram, Facebook, TikTok e Google, e 300 storie, fino a 10 al giorno',
@@ -326,66 +327,24 @@ const NON_DA = {
   gratis: [...NON_DA_LIMITE('gratis'), ...NON_PROMESSO, [/\b(?:analisi|resoconto|rapporto)\b[^.;]{0,40}?\bogni settimana\b/i, 'l’analisi della versione gratis è un rapporto al mese, non ogni settimana'], [VISITA_SETTIMANALE, 'SDG passa una volta al mese per le foto e i video: il registro non dice visite ogni settimana']],
   abbonamento: [...NON_DA_LIMITE('abbonamento'), ...NON_PROMESSO, [VISITA_SETTIMANALE, 'SDG passa due volte al mese per le foto e i video: il registro non dice visite ogni settimana']],
 };
-const PAROLA_NUMERO = String.raw`(\d+|una|due|tre|quattro|cinque|sei|sette|otto|nove|dieci)`;
-// I numeri che una frase del venditore può promettere, ognuno col limite della tabella a cui si confronta.
-const NUMERI_PROMESSI = [
-  [/\brispo\w*\s+a\s+(\d+)\s+recensioni\b/gi, 'recensioni', 'risposte a recensioni'],
-  [/\b(\d+)\s+aggiornament[oi]\b/gi, 'aggiornamenti', 'aggiornamenti della scheda Google'],
-  [/\b(\d+)\s+pagine\b/gi, 'pagine', 'pagine del sito'],
-  [/\b(\d+)\s+modific(?:a|he)\b/gi, 'modifiche', 'modifiche del sito'],
-  [/\b(\d+)\s+concorrenti\b/gi, 'concorrenti', 'concorrenti nell’analisi'],
-  [/\b(\d+)\s+domand[ae]\b/gi, 'domande', 'domande all’analisi'],
-  [/\b(\d+)\s+rapport[oi]\b/gi, 'rapporti', 'rapporti dell’analisi'],
-  [new RegExp(String.raw`\b${PAROLA_NUMERO}\s+visit[ae]\b|\b(?:passa|passiamo|veniamo|viene)\s+${PAROLA_NUMERO}\s+volt[ae]\b`, 'gi'), 'visite', 'visite di SDG'],
-];
-
 /**
  * Le promesse di una frase che il livello non mantiene: le parole di NON_DA, e i numeri fuori dal limite del livello
  * (tabella del 06/12/2026, pricing.abbonamento). La versione gratis promette quei numeri esatti; l'abbonamento li dà
- * «fino a»: un numero più piccolo è un piano su misura, uno più grande una promessa falsa. Anche i canali: con la
- * versione gratis i contenuti vanno solo su Instagram e Facebook. `dove` dice in quale campo del dati.json correggere.
+ * «fino a»: un numero più piccolo è un piano su misura, uno più grande una promessa falsa. Un numero detto al giorno o
+ * a settimana si porta al mese col conto che non supera mai il tetto. Anche i canali: con la versione gratis i
+ * contenuti vanno solo su Instagram e Facebook. La regola dei numeri è quella comune (numeriOltreIlLimite,
+ * cervello/listino-registro.mjs), la stessa del foglio della visita e del calendario. `L` sono i limiti del livello
+ * letti dal registro; senza registro, quelli del programma (che `controllaIlProgramma` confronta col registro).
+ * `dove` dice in quale campo del dati.json correggere.
  */
-function promesseSbagliate(id, frase, dove, prefisso = 'personalizzazione') {
+function promesseSbagliate(id, frase, dove, prefisso = 'personalizzazione', L = FASCE[id]?.limite) {
   const f = FASCE[id];
   const errori = [];
   for (const [cerca, perche] of NON_DA[id] ?? []) {
     const m = typeof cerca === 'function' ? cerca(frase) : frase.match(cerca);
     if (m) errori.push(`${prefisso}: ${f.il} non dà «${m[0]}»: ${perche} (${dove})`);
   }
-  const L = f.limite;
-  if (!L) return errori;
-  const tetto = id === 'abbonamento';
-  const sbaglia = (n, limite) => n == null || limite == null || (tetto ? n > limite : n !== limite);
-  const fino = tetto ? 'fino a ' : '';
-  // «i primi 3 contenuti» conta quelli della prima settimana, non promette 3 contenuti al mese: non si confronta.
-  frase = frase.replace(/\b(?:prim|ultim)[ieao]\s+\d+\s+(?:contenuti|post|video|foto|stori[ae])\b/gi, ' ');
-  for (const m of frase.matchAll(/(\d+)\s+(?:contenuti|post)(\s+(?:a|alla|ogni|per)\s+settimana)?/gi)) {
-    if (sbaglia(Number(m[1]), m[2] ? L.settimana : L.contenuti)) errori.push(`${prefisso}: «${m[0]}» ${f.con}, che ne dà ${fino}${L.contenuti} al mese, circa ${L.settimana} a settimana (${dove})`);
-  }
-  for (const m of frase.matchAll(/(\d+)\s+video/gi)) {
-    if (sbaglia(Number(m[1]), L.video)) errori.push(`${prefisso}: «${m[0]}» ${f.con}, che ne dà ${fino}${L.video} al mese (${dove})`);
-  }
-  for (const m of frase.matchAll(/(\d+)\s+foto/gi)) {
-    if (sbaglia(Number(m[1]), L.foto)) errori.push(`${prefisso}: «${m[0]}» ${f.con}, che ne dà ${fino}${L.foto} al mese (${dove})`);
-  }
-  const storie = `${L.storieGiorno === 1 ? 'una storia' : `${fino}${L.storieGiorno} storie`} al giorno, ${fino}${L.storieMese} al mese`;
-  for (const m of frase.matchAll(new RegExp(String.raw`${PAROLA_NUMERO}\s+stori[ae]\s+al giorno`, 'gi'))) {
-    if (sbaglia(numeroDi(m[1]), L.storieGiorno)) errori.push(`${prefisso}: «${m[0]}» ${f.con}, che dà ${storie} (${dove})`);
-  }
-  for (const m of frase.matchAll(/(\d+)\s+stori[ae]\b(?!\s+al giorno)/gi)) {
-    if (sbaglia(Number(m[1]), L.storieMese)) errori.push(`${prefisso}: «${m[0]}» ${f.con}, che dà ${storie} (${dove})`);
-  }
-  for (const [re, campo, nome] of NUMERI_PROMESSI) {
-    for (const m of frase.matchAll(re)) {
-      const n = numeroDi(m[1] ?? m[2]);
-      if (sbaglia(n, L[campo])) errori.push(`${prefisso}: «${m[0]}» ${f.con}, che dà ${fino}${L[campo]} ${nome} al mese (${dove})`);
-    }
-  }
-  for (const canale of ['Instagram', 'Facebook', 'TikTok', 'Google']) {
-    if ((L.canali ?? []).includes(canale)) continue;
-    const m = frase.match(new RegExp(String.raw`\b(?:contenut\w*|post|reel|carosell\w*|video|stori[ae])\b[^.;]{0,60}?\bsu\b[^.;]{0,40}?\b${canale}\b`, 'i'));
-    if (m) errori.push(`${prefisso}: «${m[0]}» ${f.con}, che pubblica i contenuti solo su ${(L.canali ?? []).join(' e ')} (${dove})`);
-  }
+  for (const x of numeriOltreIlLimite(frase, L, { tetto: id === 'abbonamento' })) errori.push(`${prefisso}: «${x.detto}» ${f.con}, ${x.perche} (${dove})`);
   return errori;
 }
 
@@ -499,10 +458,10 @@ export function controlla(d, canoni, pagamento) {
       // ③quater — «illimitato» anche nei testi per il venditore (06/12/2026): il perché del consiglio, il gancio, le
       // note. Il venditore li ripete al banco. Qui si guarda solo una frase che parla del listino (cervello/listino-
       // registro.mjs, senzaLimiteNelListino); i testi per il cliente li guarda la regola delle promesse, qui sotto.
+      // Il testo si legge intero (collaudo del 06/12/2026, G3): «L’abbonamento costa 100 euro al mese. È illimitato.»
+      // dice «illimitato» dell'abbonamento anche se la seconda frase non lo nomina.
       if (!alCliente.has(dove)) {
-        for (const frase of frasiDi(t)) {
-          for (const x of senzaLimiteNelListino(frase)) errori.push(`promessa illimitata nel testo «${dove}»: «${x.parola}» in «${x.parte.slice(0, 80)}» (dal 06/12/2026 ${x.livello === 'gratis' ? 'la versione gratis' : 'l’abbonamento'} ha un limite al mese: tabella in pricing.abbonamento)`);
-        }
+        for (const x of senzaLimiteNelTesto(t)) errori.push(`promessa illimitata nel testo «${dove}»: «${x.parola}» in «${x.parte.slice(0, 80)}» (dal 06/12/2026 ${x.livello === 'gratis' ? 'la versione gratis' : 'l’abbonamento'} ha un limite al mese: tabella in pricing.abbonamento)`);
       }
     }
   }
@@ -532,16 +491,19 @@ export function controlla(d, canoni, pagamento) {
   const vecchio = d?.preventivo && !d?.proposta ? ' — il blocco «preventivo» dei dati fatti prima del 26/11 ora si chiama «proposta»: rinominalo e aggiungi su_misura' : '';
   ids.forEach((id, i) => {
     if (frasi[i].length < 20) errori.push(`personalizzazione: manca cosa riceve questo cliente ${FASCE[id].con} (proposta.su_misura.${id})${vecchio}`);
-    else errori.push(...promesseSbagliate(id, frasi[i], `proposta.su_misura.${id}`));
+    else errori.push(...promesseSbagliate(id, frasi[i], `proposta.su_misura.${id}`, 'personalizzazione', canoni?.limiti?.[id] ?? FASCE[id].limite));
   });
   if (frasi.every((x) => x.length >= 20) && new Set(frasi).size < frasi.length) errori.push('personalizzazione: i due livelli hanno la stessa frase, ognuno deve dire cosa cambia');
   // ⑤bis le promesse negli altri testi per il cliente: ogni frase si giudica col livello che nomina, se no con quello
   // consigliato. «L’abbonamento dà 300 foto al mese» passa anche se si consiglia la versione gratis, «60 foto con la
   // versione gratis» no; dal 06/12/2026 «illimitato» non passa per nessuno dei due livelli.
+  // Una frase che non nomina il livello prende quello della frase prima, se ne parlava (collaudo del 06/12/2026: in
+  // «Si consiglia la versione gratis. Se vi serve di più, l’abbonamento costa 100 euro. È illimitato.» l'ultima frase
+  // parla dell'abbonamento).
   for (const [t, dove] of testiAlCliente(d)) {
-    for (const frase of frasiDi(t)) {
-      for (const p of partiDaGiudicare(frase, livello ?? 'gratis')) {
-        for (const e of promesseSbagliate(p.livello, p.testo, dove, 'promessa')) if (!errori.includes(e)) errori.push(e);
+    for (const { frase, contesto } of frasiColLivello(t, livello ?? 'gratis')) {
+      for (const p of partiDaGiudicare(frase, contesto)) {
+        for (const e of promesseSbagliate(p.livello, p.testo, dove, 'promessa', canoni?.limiti?.[p.livello] ?? FASCE[p.livello]?.limite)) if (!errori.includes(e)) errori.push(e);
       }
     }
   }

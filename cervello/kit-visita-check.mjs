@@ -46,6 +46,13 @@
 //     solo le frasi che parlano del listino, quindi «la consegna è senza limiti di orario» resta giusta. Nelle
 //     tabelle del listino la colonna dice il livello (senzaLimiteNelleTabelle): «| Storie | Una al giorno | Senza
 //     limite |» sotto «| Listino | Versione gratis | Abbonamento |» è rossa, com'era la tabella della scheda.
+//     Dal collaudo del 06/12/2026 il foglio si legge intero (senzaLimiteNelTesto): una frase che non nomina il
+//     livello prende quello della frase prima («L'abbonamento costa 100 € al mese. È illimitato.»), del titolo
+//     sopra («## L'abbonamento»), della voce d'elenco madre o dell'etichetta della riga di tabella;
+//   ⑩ i numeri dei limiti: «SDG passa 4 volte al mese», «50 contenuti al mese con la versione gratis», «20 video al
+//     giorno» sono più di quanto la tabella dà a quel livello, e i contenuti della versione gratis non vanno su
+//     TikTok o Google. Stessa regola della proposta e del calendario (numeriNelTesto, cervello/listino-registro.mjs):
+//     i numeri vengono dal registro, e uno detto al giorno o a settimana si porta al mese.
 // Una frase che lo nega è giusta: «nessun bando è aperto», «le prenotazioni non ci sono ancora»,
 // «Non promettere: le prenotazioni dei tagli…». La negazione vale solo per la parola che tocca.
 //
@@ -65,7 +72,8 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { listinoDalRegistro, importiFuoriListino, padroneDi, livelloNominato, senzaLimiteNelListino, senzaLimiteNelleTabelle, FASCIA_VECCHIA, CONCORRENTI } from "./listino-registro.mjs";
+import { spawnSync } from "node:child_process";
+import { listinoDalRegistro, importiFuoriListino, padroneDi, livelloNominato, senzaLimiteNelTesto, numeriNelTesto, FASCIA_VECCHIA, CONCORRENTI } from "./listino-registro.mjs";
 
 const RADICE = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REGISTRO = process.env.KIT_VISITA_REGISTRO ? resolve(process.env.KIT_VISITA_REGISTRO) : join(RADICE, "MyCity-Vault/90-Memoria-AI/registro-fatti.json");
@@ -126,6 +134,8 @@ export function fattiDalRegistro(registro) {
     livelli,
     primoMeseGratis: listino.primoMeseGratis === true,
     fattore: listino.fattore,
+    // I limiti al mese dei due livelli (tabella del 06/12/2026), per la regola ⑩: letti dal registro, mai a mano.
+    limiti: listino.limiti,
     problemi,
     nessunBando: /nessun bando è aperto/i.test(valore("negozi.prima-ondata")),
     // «Stare su MyCity: 0 € al mese» è giusto finché il registro dice che MyCity è gratuita.
@@ -149,6 +159,21 @@ function negataQui(t, indice, lunghezza) {
   const prima = t.slice(0, indice);
   const dopo = t.slice(indice + lunghezza);
   return NEG_VICINA.test(prima) || DIVIETO.test(prima) || NEG_DOPO.test(dopo);
+}
+
+/**
+ * Le righe che stanno sotto un titolo che vieta («## Da non dire mai», «### Cosa non promettere»): lì le frasi sono
+ * gli esempi di quello che non si dice, e non si giudicano come promesse. Finisce al titolo dopo dello stesso livello.
+ */
+function sottoUnDivieto(testo) {
+  const righe = new Set();
+  let livello = 0;
+  String(testo || "").split("\n").forEach((riga, i) => {
+    const t = riga.trim().match(/^(#{1,6})\s+(.*)$/);
+    if (t) livello = DIVIETO.test(t[2]) || /\bda non dire\b|\bnon dire\b/i.test(t[2]) ? t[1].length : livello && t[1].length > livello ? livello : 0;
+    else if (livello) righe.add(i + 1);
+  });
+  return righe;
 }
 
 /** La prima occorrenza NON negata, o null. Una negazione su «bando» non salva «contributo» più avanti. */
@@ -301,15 +326,6 @@ export function difettiKitVisita(testo, fatti) {
       }
     }
 
-    // ⑨ nessun livello è «illimitato» (tabella dei limiti del 06/12/2026): una parola negata non conta
-    // («l'abbonamento non è illimitato»), e nemmeno una che parla d'altro («consegne illimitate», «Glovo Prime»).
-    if (fatti.livelli.abbonamento != null) {
-      const [x] = senzaLimiteNelListino(t);
-      if (x && !DIVIETO.test(t)) {
-        segna("limite", `${x.livello === "gratis" ? "la versione gratis" : "l'abbonamento"} ha un limite al mese (pricing.abbonamento, tabella del 06/12/2026): l'abbonamento vale ${fatti.fattore ?? "?"} volte la versione gratis, niente è illimitato. Qui c'è «${x.parola}»`);
-      }
-    }
-
     // ③ stare su MyCity è gratis
     if (fatti.gratuita) {
       const costa = t.match(/\b(stare|entrare|restare|essere) su mycity\b[^.]{0,30}?(\d+)\s*(€|euro)/i);
@@ -365,12 +381,25 @@ export function difettiKitVisita(testo, fatti) {
       const x = importiFuoriListino(r, fatti.livelli.abbonamento)[0];
       if (x) difetti.push({ riga: i + 1, regola: "canone", frase: r.slice(0, 160), perche: `${x.perche} (sdg.abbonamenti, pricing.abbonamento): qui c'è «${x.importo}»` });
     });
-    // ⑨ anche nelle tabelle del listino: la cella sotto la colonna «Abbonamento» parla dell'abbonamento, anche se
-    // non lo nomina. La scheda della visita fino al 06/12/2026 aveva «| Storie | Una al giorno | Senza limite |».
-    for (const x of senzaLimiteNelleTabelle(testo)) {
-      if (difetti.some((d) => d.riga === x.riga && d.regola === "limite")) continue;
-      difetti.push({ riga: x.riga, regola: "limite", frase: x.testo.slice(0, 160), perche: `${x.livello === "gratis" ? "la versione gratis" : "l'abbonamento"} ha un limite al mese (pricing.abbonamento, tabella del 06/12/2026): l'abbonamento vale ${fatti.fattore ?? "?"} volte la versione gratis, niente è illimitato. Qui, nella colonna ${x.livello === "gratis" ? "della versione gratis" : "dell'abbonamento"}, c'è «${x.parola}»` });
+    // ⑨ nessun livello è «illimitato» (tabella dei limiti del 06/12/2026), letto sul foglio intero: una frase senza il
+    // livello prende quello del contesto, e nelle tabelle del listino la colonna o la prima cella dice il livello (la
+    // scheda della visita fino al 06/12/2026 aveva «| Storie | Una al giorno | Senza limite |»). Una parola negata
+    // non conta («l'abbonamento non è illimitato»), e nemmeno una che parla d'altro («consegne illimitate», «Glovo
+    // Prime»), né una frase che la vieta («Da non dire: tutto illimitato»).
+    const vietata = sottoUnDivieto(testo);
+    for (const x of senzaLimiteNelTesto(testo)) {
+      if (DIVIETO.test(x.frase) || vietata.has(x.riga) || difetti.some((d) => d.riga === x.riga && d.regola === "limite")) continue;
+      difetti.push({ riga: x.riga, regola: "limite", frase: x.frase.slice(0, 160), perche: `${x.livello === "gratis" ? "la versione gratis" : "l'abbonamento"} ha un limite al mese (pricing.abbonamento, tabella del 06/12/2026): l'abbonamento vale ${fatti.fattore ?? "?"} volte la versione gratis, niente è illimitato. Qui c'è «${x.parola}» in «${x.parte.slice(0, 80)}»` });
     }
+    // ⑩ i numeri dei limiti, con la stessa lettura del foglio intero: tutti quelli di una riga in un difetto solo.
+    const perRiga = new Map();
+    for (const x of numeriNelTesto(testo, { limiti: fatti.limiti })) {
+      if (DIVIETO.test(x.frase) || vietata.has(x.riga)) continue;
+      const d = perRiga.get(x.riga) ?? { riga: x.riga, regola: "numeri", frase: x.frase.slice(0, 160), detti: [] };
+      perRiga.set(x.riga, d);
+      d.detti.push(`«${x.detto}» ${x.livello === "gratis" ? "con la versione gratis" : "con l'abbonamento"}, ${x.perche}`);
+    }
+    for (const { detti, ...d } of perRiga.values()) difetti.push({ ...d, perche: `${detti.join("; ")} (pricing.abbonamento, tabella del 06/12/2026)` });
   }
   return difetti;
 }
@@ -380,17 +409,96 @@ export function difettiKitVisita(testo, fatti) {
  * blocco per ogni paragrafo, voce di elenco, titolo o riga di tabella. Pura.
  */
 export function testoDaHtml(html) {
+  let profondita = 0;
   const entita = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", laquo: "«", raquo: "»", egrave: "è", eacute: "é", agrave: "à", ograve: "ò", ugrave: "ù", igrave: "ì", euro: "€", middot: "·", hellip: "…", ndash: "–", mdash: "—" };
   return String(html || "")
     .replace(/<(style|script|head)\b[\s\S]*?<\/\1>/gi, " ")
     .replace(/<!--[\s\S]*?-->/g, " ")
+    // I titoli e le voci d'elenco tengono la loro forma («## …», «- …»): il livello di un titolo vale per quello che
+    // sta sotto (collaudo del 06/12/2026, G7).
+    .replace(/<h([1-6])\b[^<>]*>/gi, (_, n) => `\n\n${"#".repeat(Number(n))} `)
+    // Un elenco dentro un altro va rientrato: «Storie: senza limite» sotto la voce «Abbonamento» prende il suo livello.
+    .replace(/<(\/?)(?:ul|ol)\b[^<>]*>|<li\b[^<>]*>\s*/gi, (tutto, chiusa) => {
+      if (/^<li/i.test(tutto)) return `\n${"  ".repeat(Math.max(0, profondita - 1))}- `;
+      profondita = Math.max(0, profondita + (chiusa ? -1 : 1));
+      return "\n\n";
+    })
     .replace(/<\/(p|li|h[1-6]|tr|div|section|header|footer|ol|ul|table|article|aside|blockquote|dt|dd)>|<br\s*\/?>/gi, "\n\n")
     .replace(/<\/t[dh]>/gi, " | ")
     .replace(/(<\/[a-z][a-z0-9]*>)(?=<[a-z]|[\p{L}\d])/giu, "$1 ")
     .replace(/<[^<>]+>/g, "") // [^<>]: un «<» senza chiusura non fa ripartire la ricerca su tutto il resto
     .replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, (tutto, e) => (e[0] === "#" ? String.fromCodePoint(e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : entita[e.toLowerCase()] ?? tutto))
-    .split("\n").map((r) => r.replace(/[ \t]+/g, " ").trim()).join("\n")
+    .split("\n").map((r) => (/^ +- /.test(r) ? r.replace(/^( +- )(.*)$/, (_, voce, resto) => voce + resto.replace(/[ \t]+/g, " ").trim()) : r.replace(/[ \t]+/g, " ").trim())).join("\n")
     .replace(/\n{3,}/g, "\n\n");
+}
+
+/**
+ * Il testo di un PDF come lo stampa la tipografia, letto con pdftotext. Le righe di uno stesso blocco si rimettono
+ * insieme, e la parola spezzata dopo un trattino («mycity-» a fine riga) torna intera. Se pdftotext non c'è o il
+ * file non si legge, torna null: chi chiama lo dice, non lo conta come verde.
+ *
+ * Perché esiste (collaudo del 06/12/2026, G8): la pagina della scheda della visita era giusta, ma il suo PDF diceva
+ * ancora «senza limiti» in 8 righe. Il controllo leggeva solo la pagina, e il foglio stampato restava vecchio.
+ */
+export function testoDaPdf(percorso) {
+  const grezzo = pdfInChiaro(percorso);
+  if (grezzo == null) return null;
+  return grezzo
+    .replace(/-[ \t]*\n[ \t]*(?=\S)/g, "-")
+    .split(/\n\s*\n/)
+    .map((b) => b.replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+function pdfInChiaro(percorso, ...opzioni) {
+  const r = spawnSync("pdftotext", [...opzioni, percorso, "-"], { encoding: "utf8" });
+  return r.error || r.status !== 0 ? null : r.stdout;
+}
+
+const piatto = (s) => String(s).normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+
+/**
+ * Le frasi della pagina che il PDF stampato non dice: [] se il PDF è stampato dalla pagina di oggi, null se il
+ * PDF non si legge. Si confrontano solo lettere e cifre, frase per frase (e cella per cella nelle tabelle), così
+ * gli a capo, i trattini e le virgolette aggiunte dalla stampa non contano. Una frase vale trovata se c'è nel
+ * testo del PDF letto in ordine di stampa o in quello letto riga per riga: pdftotext a volte sposta la prima
+ * parola dopo le virgolette («« Chi» a fine riga), e una delle due letture la tiene al suo posto.
+ *
+ * Perché esiste (collaudo del 06/12/2026, G8): la pagina diceva i limiti nuovi, il PDF della stessa scheda
+ * diceva ancora «Senza limite» in tre celle e «Tutto illimitato» in una quarta. Il controllo delle frasi da
+ * solo non basta sul PDF: le celle di una tabella stampata perdono la colonna, e «Senza limite» da sola non
+ * dice di quale livello parla. Qui invece basta che la pagina sia cambiata e il PDF no.
+ */
+export function frasiDellaPaginaFuoriDalPdf(html, percorsoPdf) {
+  const letture = [pdfInChiaro(percorsoPdf), pdfInChiaro(percorsoPdf, "-layout")];
+  if (letture.some((l) => l == null)) return null;
+  return frasiDellaPaginaFuoriDa(html, letture);
+}
+
+/** Le frasi della pagina che nessuna delle letture del PDF dice. Pura: una prova la gira senza pdftotext. */
+export function frasiDellaPaginaFuoriDa(html, letture) {
+  const piatte = letture.map(piatto);
+  return testoDaHtml(String(html).replace(/<title\b[\s\S]*?<\/title>/i, " "))
+    .split(/\n+|(?<=[.!?»:|])\s+/)
+    .map((f) => f.replace(/^\s*#+\s|^\s*-\s|\|$/g, "").trim())
+    .filter((f) => piatto(f) && !piatte.some((p) => p.includes(piatto(f))));
+}
+
+/**
+ * Di un PDF si giudicano solo i limiti e i numeri del listino. Le altre regole hanno bisogno dei titoli (per
+ * esempio «Da non dire mai», sotto cui le frasi vietate sono giuste), e il PDF i titoli li perde.
+ */
+export const REGOLE_DEL_PDF = ["limite", "numeri"];
+
+function difettiDelFoglio(percorso, fatti) {
+  if (/\.pdf$/i.test(percorso)) {
+    const testo = testoDaPdf(percorso);
+    if (testo == null) return [{ riga: 0, regola: "illeggibile", perche: "il PDF non si legge (manca pdftotext o il file è rotto): non è verde", frase: "" }];
+    return difettiKitVisita(testo, fatti).filter((d) => REGOLE_DEL_PDF.includes(d.regola));
+  }
+  const grezzo = readFileSync(percorso, "utf8");
+  return difettiKitVisita(/\.html?$/i.test(percorso) ? testoDaHtml(grezzo) : grezzo, fatti);
 }
 
 function fogliDaGuardare(argomenti, dalGiorno) {
@@ -421,7 +529,7 @@ function main() {
     process.exit(2);
   }
   const { fogli, storia } = fogliDaGuardare(argomenti, dalGiorno);
-  const esito = fogli.map((p) => ({ file: p.replace(RADICE + "/", ""), difetti: difettiKitVisita(readFileSync(p, "utf8"), fatti) }));
+  const esito = fogli.map((p) => ({ file: p.replace(RADICE + "/", ""), difetti: difettiDelFoglio(p, fatti) }));
   const tot = esito.reduce((s, e) => s + e.difetti.length, 0);
   if (json) {
     console.log(JSON.stringify({ fatti, dalGiorno, fogli: esito.length, storia: storia.length, difetti: tot, esito }, null, 2));

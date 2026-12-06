@@ -6,7 +6,7 @@
 // Esce 0 se è tutto a posto, 1 se c'è anche un solo errore. Gli avvisi non fanno uscire 1.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { listinoDalRegistro, importiFuoriListino, percentualiFuoriListino, fasciaVecchiaNominata, senzaLimiteNelListino, PRIMO_MESE_A_META } from '../../cervello/listino-registro.mjs';
+import { listinoDalRegistro, importiFuoriListino, percentualiFuoriListino, fasciaVecchiaNominata, senzaLimiteNelTesto, numeriNelTesto, PRIMO_MESE_A_META } from '../../cervello/listino-registro.mjs';
 
 // Il canone e la percentuale si leggono dal registro dei fatti, mai scritti qui (terza passata, 06/12/2026: fino
 // alla seconda il canone era un 100 fisso). Se il registro non li dà, il controllo è cieco e lo dice: esce 1.
@@ -32,6 +32,18 @@ if (CANONE == null || COMMISSIONE == null) err('registro', `dal registro dei fat
 // senzaLimiteNelListino): «Ritiro gratis» o «stare su MyCity è gratis» parlano d'altro, e lì «senza limiti» può essere
 // giusto. Dal 06/12/2026 la regola vale per tutti e due i livelli: anche l'abbonamento ha un limite al mese.
 const parole = (s) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
+// Il pezzo come lo legge chi lo guarda, a blocchi (collaudo del 06/12/2026, G4 e G5): il titolo di una slide insieme
+// al suo testo, le scene di un reel una dopo l'altra, così «Abbonamento · 100 € al mese» sopra «Tutto illimitato» è
+// una promessa dell'abbonamento anche se il testo non lo nomina. Ogni pezzo chiude la sua frase. Le opzioni di un quiz
+// restano blocchi a parte: «Illimitate» fra le risposte sbagliate non è una promessa.
+const chiusa = (s) => { const t = String(s ?? '').trim(); return !t || /[.!?…:]$/.test(t) ? t : `${t}.`; };
+const blocchiDelPezzo = (v) => [
+  chiusa(v.gancio),
+  ...(v.slide || []).map((x) => [chiusa(x.titolo), chiusa(x.testo)].filter(Boolean).join('\n')),
+  (v.scene || []).flatMap((x) => [chiusa(x.testo), chiusa(x.sotto)]).filter(Boolean).join('\n'),
+  v.storia ? chiusa(v.storia.testo) : '', v.storia ? chiusa(v.storia.adesivo_testo) : '', ...((v.storia && v.storia.opzioni) || []).map(chiusa),
+  v.didascalia, v.testo_tiktok, v.primo_commento, v.titolo,
+].filter(Boolean).join('\n\n');
 const SCHERMO_VIETATO = /\[DA VALIDARE\]|\{\{|\}\}|TODO|XXX/;
 const CARTA = /carta di credito|con la carta|paghi con carta|pagamento con carta|bancomat/i;
 const AI_SDG = /\bAI\b|\bA\.I\.|intelligenza artificiale|\bIA\b/;
@@ -119,13 +131,16 @@ for (const v of voci) {
   for (const frase of tuttoTesto.split(/(?<=[.!?])\s+|\n/)) {
     if (PRIMO_MESE_A_META.test(frase)) err(id, `primo mese a metà: «${frase.match(PRIMO_MESE_A_META)[0]}» (dal 05/12/2026 il primo mese dell’abbonamento è gratis, pricing.abbonamento)`);
     // Terza passata (06/12/2026, nuovo 5 e 6 del secondo collaudo): la percentuale sul venduto è quella del registro.
-    // Tabella dei limiti (06/12/2026 alle 23:05): nessuno dei due livelli ha niente «illimitato» o «infinito»; fino a
-    // quel giorno la regola guardava solo la versione gratis, e «o tutto illimitato a 100 €» passava.
     for (const x of percentualiFuoriListino(frase, COMMISSIONE)) err(id, `percentuale sbagliata: «${x.importo}» (${x.perche})`);
-    for (const x of senzaLimiteNelListino(frase)) err(id, `${x.livello === 'gratis' ? 'la versione gratis' : 'l’abbonamento'} ha un limite al mese (pricing.abbonamento, tabella del 06/12/2026): «${x.parola}» in «${x.parte}»`);
     if (CONSEGNA.test(frase)) continue;
     for (const x of importiFuoriListino(frase, CANONE)) err(id, `prezzo non del listino dei servizi: «${x.importo}» (${x.perche})`);
   }
+  // Tabella dei limiti (06/12/2026 alle 23:05): nessuno dei due livelli ha niente «illimitato» o «infinito», e i numeri
+  // dei limiti sono quelli del registro (un numero detto al giorno o a settimana si porta al mese). Fino a quel giorno
+  // la regola guardava solo la versione gratis, e «o tutto illimitato a 100 €» passava. Si legge il pezzo a blocchi.
+  const pezzo = blocchiDelPezzo(v);
+  for (const x of senzaLimiteNelTesto(pezzo)) err(id, `${x.livello === 'gratis' ? 'la versione gratis' : 'l’abbonamento'} ha un limite al mese (pricing.abbonamento, tabella del 06/12/2026): «${x.parola}» in «${x.parte}»`);
+  if (LISTINO?.limiti) for (const x of numeriNelTesto(pezzo, LISTINO)) err(id, `«${x.detto}» ${x.livello === 'gratis' ? 'con la versione gratis' : 'con l’abbonamento'}, ${x.perche} (pricing.abbonamento, tabella del 06/12/2026)`);
   // Le fasce anche senza articolo: «la fascia Business», «l'abbonamento Premium», «Premium a 300 al mese».
   const fascia = fasciaVecchiaNominata(tuttoTesto);
   if (fascia) err(id, `fascia di prima: «${fascia}» (dal 05/12/2026 ci sono la versione gratis e l’abbonamento, le tre fasce non si vendono più)`);

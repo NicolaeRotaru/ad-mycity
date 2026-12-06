@@ -68,7 +68,7 @@ test('il registro VERO si legge col listino del 05/12 e la tabella dei limiti de
     gratis: 0, abbonamento: 10000, primoMeseGratis: true, primoMeseUnaVolta: true, disdettaNelMeseGratis: true, commissione: 10, preavviso: 30, fattore: 10,
     limiti: {
       gratis: { visite: 1, foto: 30, video: 10, storieMese: 30, storieGiorno: 1, contenuti: 15, settimana: 4, canali: ['Instagram', 'Facebook'], recensioni: 10, aggiornamenti: 1, pagine: 5, modifiche: 2, rapporti: 1, rapportiOgni: 'mese', concorrenti: 6, domande: 1 },
-      abbonamento: { visite: 2, foto: 300, video: 100, storieMese: 300, storieGiorno: 10, contenuti: 150, settimana: 35, canali: ['Instagram', 'Facebook', 'TikTok', 'Google'], recensioni: 100, aggiornamenti: 10, pagine: 7, modifiche: 20, rapporti: 1, rapportiOgni: 'settimana', concorrenti: 8, domande: 10 },
+      abbonamento: { visite: 2, foto: 300, video: 100, storieMese: 300, storieGiorno: 10, contenuti: 150, settimana: 33, canali: ['Instagram', 'Facebook', 'TikTok', 'Google'], recensioni: 100, aggiornamenti: 10, pagine: 7, modifiche: 20, rapporti: 1, rapportiOgni: 'settimana', concorrenti: 8, domande: 10 },
     },
     problemi: [],
   }, 'il registro non dà più la tabella del 06/12: la versione gratis e l’abbonamento da 100 euro coi loro limiti al mese, il primo mese gratis una volta sola, il 10%, i 30 giorni di preavviso');
@@ -600,4 +600,22 @@ test('⑩ i testi dei due livelli usano solo le quantità della tabella di Nicol
   // Sul lato SDG si dice «la vostra attività», mai «il vostro negozio» (sdg.lessico, 27/11).
   const html = paginaProposta(leggi(CLIENTI[2]), PAGAMENTO);
   assert.doesNotMatch(html.replace(/<iframe[\s\S]*?<\/iframe>/, ''), /\b(tuo|vostro) negozio\b/i);
+});
+
+// Collaudo del 06/12/2026 (M2): togliendo questi tre controlli dal programma, nessuna prova diventava rossa.
+test('il programma della proposta controlla «una al giorno», «una volta sola» e la disdetta nel mese gratis (collaudo del 06/12/2026, M2)', () => {
+  assert.deepEqual(controllaIlProgramma(CANONI), [], 'il programma di oggi è verde');
+  // L'abbonamento dà fino a 10 storie al giorno: «una al giorno» nel suo testo è il numero della versione gratis.
+  const f = copia(FASCE);
+  f.abbonamento.inPratica.piano = f.abbonamento.inPratica.piano.replace(/fino a \d+ al giorno/, 'una al giorno');
+  assert.notEqual(f.abbonamento.inPratica.piano, FASCE.abbonamento.inPratica.piano, 'la frase del piano dell’abbonamento è cambiata: la prova va riletta');
+  assert.ok(controllaIlProgramma(CANONI, { fasce: f }).some((e) => e.includes('una al giorno')));
+  // Il registro dice che il primo mese gratis vale una volta sola per attività, e che si può disdire anche in quel
+  // mese: le condizioni stampate devono dirlo.
+  const senzaUnaVolta = CONDIZIONI.replace(', una volta sola per attività', '');
+  assert.notEqual(senzaUnaVolta, CONDIZIONI);
+  assert.ok(controllaIlProgramma(CANONI, { condizioni: senzaUnaVolta }).some((e) => e.includes('una volta sola')));
+  const senzaDisdetta = CONDIZIONI.replace(', e si può disdire anche in quel mese', '');
+  assert.notEqual(senzaDisdetta, CONDIZIONI);
+  assert.ok(controllaIlProgramma(CANONI, { condizioni: senzaDisdetta }).some((e) => e.includes('disdire anche nel mese gratis')));
 });
