@@ -1,48 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-06 14:18",
+  "aggiornato": "2026-12-07 00:32",
   "scansioni": [
-    {
-      "quando": "2026-09-08 11:30",
-      "casa": "marketplace",
-      "dimensione": "rls-database",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "La 157 poggia su un censimento sbagliato: i magazzini senza tetto sono tre, non uno, e quello lasciato aperto e' l'unico dove scrive ogni utente registrato",
-        "Ritorno indietro assente in tre migrazioni su sei, e la 157 sovrascrive i valori vecchi senza annotarli"
-      ],
-      "nota": "perimetro del lotto gravi del sito; i reperti gia riparati dentro il lotto non sono contati qui",
-      "file": {
-        "migrations/155_il_registro_attivita_oscura_per_difetto.sql": "c3192b4a6754",
-        "migrations/156_niente_fattorini_minorenni.sql": "2cdd43aef41c",
-        "migrations/157_il_magazzino_delle_prove_di_incasso_ha_un_tetto.sql": "bc7423b62af0",
-        "migrations/158_il_conto_della_spesa_ai_esiste_anche_in_produzione.sql": "b25c094ff9de",
-        "migrations/159_la_foto_della_categoria_si_cambia_senza_ripubblicare_il_sito.sql": "867ddc06b304",
-        "migrations/160_la_merce_torna_a_scaffale_una_volta_sola.sql": "8e1d2d8f4c44"
-      }
-    },
-    {
-      "quando": "2026-09-08 11:30",
-      "casa": "marketplace",
-      "dimensione": "sicurezza-auth",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "Il rifiuto non fa partire il cronometro dei 90 giorni: i documenti del respinto non scadono mai",
-        "Sospendere un amministratore non gli toglie niente, e la rotta risponde che e' fatto",
-        "Il bersaglio non e' validato: si modera un id qualunque, sé stessi compresi, con i testi di un altro ruolo",
-        "Se la notifica non parte nessuno lo sa, e i tre passi non sono legati"
-      ],
-      "nota": "perimetro del lotto gravi del sito; i reperti gia riparati dentro il lotto non sono contati qui",
-      "file": {
-        "app/api/admin/users/[id]/moderate/route.ts": "698a3e759e98"
-      }
-    },
     {
       "quando": "2026-09-08 11:43",
       "casa": "macchina",
@@ -7723,6 +7682,36 @@
         "cervello/listino-registro.mjs": "9333f9b615b9",
         "cervello/mappa-azienda.mjs": "f0b3c0cf70fd",
         "cervello/scheda-cliente.mjs": "9b6784c511dd"
+      }
+    },
+    {
+      "quando": "2026-12-07 00:32",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/kit-visita-check.mjs": "2aa8a85cec41",
+        "cervello/listino-registro.mjs": "3508c46e0066",
+        "cervello/scheda-cliente.mjs": "365bbd1c650c"
+      }
+    },
+    {
+      "quando": "2026-12-07 00:32",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/scheda-da-foto/SKILL.md": "a59f646aa606"
       }
     }
   ]
