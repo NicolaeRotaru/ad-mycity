@@ -482,6 +482,8 @@ Dettagli: G01-001, G01-002, G01-003, G01-004, N01-003, G01-025 nei referti G01 e
 
 ### 🔴 #296 — Approva i 100 € di pubblicità per i negozianti · ⏳ accodata 2026-12-04 00:10, riscritta 2026-12-04 01:02 · @ads-performance
 
+> **Nota dell'AD, 2026-12-06 22:12.** Nicola ha chiesto se le sponsorizzazioni posso farle io. Controllo in sola lettura della chiave «Meta - System User» di n8n (esecuzioni 14452-14454 del flusso «AD · Calendario e Meta (a mano)»): ha `ads_read` ma non `ads_management`, nessun account pubblicitario assegnato (`me/adaccounts` vuoto), e vede solo le pagine di Tropico Latino, non quella di MyCity. Per farle partire io via API servono tre passi di Nicola: la pagina e l'Instagram di MyCity assegnati all'utente di sistema, un account pubblicitario col suo metodo di pagamento e un limite di spesa di 100 €, e la chiave rigenerata con `ads_management`. Poi creo le inserzioni in pausa e le accendo solo col suo «ok». Finché non c'è, vale il piano qui sotto: le fa partire lui da Gestione inserzioni.
+
 **In parole semplici.** Hai deciso 100 € di pubblicità per «Piacenza resta accesa», tutti in sponsorizzazioni. La campagna parla solo ai titolari, quindi la pubblicità va solo a chi ha un'attività a Piacenza o entro 10 km.
 Esempio: il reel del lancio, lunedì 7 dicembre, va in pubblicità per sette giorni a 3 € al giorno, cioè 21 €. Chi lo guarda trova un pulsante per scriverci ENTRO in privato.
 
