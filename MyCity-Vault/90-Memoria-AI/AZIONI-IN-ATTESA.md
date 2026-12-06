@@ -33,35 +33,35 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ### 🔴 #331 — Quando approvi il primo fattorino, firma la mappa dei rischi e compra le sue protezioni · ⏳ accodata 2026-12-06 23:58 · @rspp
 
-**In parole semplici.** Oggi MyCity non ha fattorini approvati: 0 su 1 iscritto. Consegni tu in bici, e per te basta avere attrezzi e protezioni a norma. Dal primo fattorino approvato la legge chiede una mappa scritta dei pericoli del suo lavoro, il DVR, firmata da te.
+**In parole semplici.** Oggi non c'è nessun fattorino approvato: 0 su 1 iscritto, e consegni tu in bici. Dal primo fattorino approvato la legge chiede la mappa scritta dei pericoli del suo lavoro, firmata da te.
 
-**Cosa cambia per te.** Adesso niente. Il giorno in cui approvi il fattorino iscritto, lui esce in strada già protetto e formato. Esempio: a dicembre il sole tramonta verso le 16:40, quindi 3 fasce di consegna su 7 cadono col buio.
+**Cosa cambia per te.** Il primo fattorino esce in strada protetto e formato. Esempio: a dicembre 3 fasce di consegna su 7 cadono col buio.
 
-**Cosa devi fare tu.** Niente fino a quel giorno. Prima di approvarlo, scrivi «ok 331». Allora firmi la mappa dei rischi e compri casco, giubbotto ad alta visibilità, luci e guanti. Da subito, quando consegni col buio, accendi le luci davanti e dietro.
+**Cosa devi fare tu.** Niente fino a quel giorno. Prima di approvarlo scrivi «ok 331»: firmi la mappa e compri casco, giubbotto, luci e guanti.
 
-**Cosa non ho verificato.** Se MyCity è una ditta tua o una società: con dei soci che consegnano, la mappa può servire già oggi. Il prezzo delle protezioni, che il senior non ha ancora cercato.
+**Cosa non ho verificato.** Se MyCity è una società con soci che consegnano: allora la mappa serve già oggi.
 
 Cosa cambia: il primo fattorino approvato esce in strada protetto, e tu sei in regola dal primo giro.
-Se va bene: il senior della sicurezza scrive la pagina col pacchetto del primo fattorino entro venerdì 11/12, e te la porta da firmare.
+Se va bene: entro venerdì 11/12 il senior della sicurezza scrive il pacchetto del primo fattorino.
 
-Dettagli: consegna della prova di vita in `consegne/prova-di-vita/2026-12-06/rspp.md`. Legge: D.Lgs 81/08, articoli 17, 21 e 28. Numeri da `STATO.md` del 16/11 alle 01:28, non riletti dal database.
+Dettagli: `consegne/prova-di-vita/2026-12-06/rspp.md`.
 
 ---
 
 ### 🔴 #330 — Porta a un commercialista le quattro domande sui soldi che MyCity incassa già · ⏳ accodata 2026-12-06 23:58 · @commercialista
 
-**In parole semplici.** MyCity incassa già: Caffè di Piacenza paga 200 euro al mese, e da gennaio paga 100. Ogni incasso vero vuole una fattura e un regime fiscale scelto. Il regime fiscale è il modo in cui il Fisco calcola le tasse. Nessun commercialista lo ha ancora confermato.
+**In parole semplici.** Caffè di Piacenza paga 200 euro al mese, e da gennaio 100. Ogni incasso vuole una fattura e un regime fiscale, cioè il modo in cui si calcolano le tasse. Nessun commercialista l'ha ancora confermato.
 
-**Cosa cambia per te.** Il pagamento di gennaio parte già in regola, con la sua fattura. Esempio: 100 euro al mese sono 1.200 euro l'anno, poco più dell'1% della soglia del regime semplice, 85.000 euro l'anno. La domanda che vale di più è se il ricavo di MyCity è la sua parte o tutto lo scontrino.
+**Cosa cambia per te.** Il pagamento di gennaio parte in regola. Esempio: 1.200 euro l'anno sono poco più dell'1% della soglia del regime semplice, 85.000 euro.
 
-**Cosa devi fare tu.** Il senior prepara la scheda di una pagina entro mercoledì 9/12. Tu scrivi «ok 330» e la porti a un commercialista abilitato entro venerdì 11/12. La firma fiscale è sua e tua.
+**Cosa devi fare tu.** Il senior prepara la scheda entro mercoledì 9/12. Tu scrivi «ok 330» e la porti a un commercialista entro venerdì 11/12.
 
-**Cosa non ho verificato.** Se la partita IVA è già aperta. Se MyCity è tua come persona o una società. Se a Caffè di Piacenza le fatture le fai già.
+**Cosa non ho verificato.** Se la partita IVA è aperta, e se MyCity è tua o di una società.
 
-Cosa cambia: gli incassi di MyCity hanno un regime fiscale confermato e una fattura, prima del pagamento di gennaio.
-Se va bene: il commercialista risponde alle quattro domande, e la risposta entra nel registro dei fatti.
+Cosa cambia: gli incassi hanno un regime fiscale confermato e una fattura, prima di gennaio.
+Se va bene: le quattro risposte entrano nel registro dei fatti.
 
-Dettagli: consegna della prova di vita in `consegne/prova-di-vita/2026-12-06/commercialista.md`, con le quattro domande. Registro dei fatti: `finanza.soglia-costi-extra`, `pricing.commissione`, `obiettivo.ricavi`.
+Dettagli: le quattro domande in `consegne/prova-di-vita/2026-12-06/commercialista.md`.
 
 ---
 
