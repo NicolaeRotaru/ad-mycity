@@ -14,7 +14,8 @@
  * Rifiuta (exit 2) un nome che non è nella squadra: un dipendente inventato non timbra.
  * Il testo si taglia a 160 caratteri: una timbratura dice cosa, il resto sta nella consegna.
  */
-import { appendFileSync, existsSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, realpathSync } from "node:fs";
+import { aggiungiRiga } from "./scrivi-json.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -78,26 +79,47 @@ export function riga({ senior, tipo, verso, cosa, quando = new Date(), nomi = sq
   if (!nomi.has(chi)) throw new Error(`«${chi}» non è nella squadra (.claude/agents): un dipendente inventato non timbra`);
   const t = String(tipo || "").toUpperCase();
   if (!TIPI.has(t)) throw new Error(`tipo «${tipo}» non valido: usa FACCIO, FATTO, SERVE, RIVEDI o PASSO-A`);
-  let testo = String(cosa || "").replace(/\s+/g, " ").replace(/·/g, "-").trim();
+  // Una riga sola e pulita: niente a capo (righe false), niente «·» (colonne false), niente commenti HTML
+  // (il segnaposto della Sala), niente caratteri invisibili o che girano il testo al contrario.
+  let testo = String(cosa || "")
+    .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, "")
+    .replace(/<!--|-->/g, "")
+    .replace(/\s+/g, " ")
+    .replace(/·/g, "-")
+    .trim();
   if (!testo) throw new Error("manca cosa: una timbratura vuota non dice niente");
-  if (testo.length > 160) testo = testo.slice(0, 157).trimEnd() + "…";
+  const lettere = Array.from(testo); // si taglia per caratteri veri: una emoji non si spezza a metà
+  if (lettere.length > 160) testo = lettere.slice(0, 157).join("").trimEnd() + "…";
   let tipoScritto = t;
   if (t === "PASSO-A") {
     const a = String(verso || "").replace(/^@/, "").trim();
     if (!a || (!nomi.has(a) && a.toLowerCase() !== "nicola")) throw new Error(`PASSO-A vuole un collega della squadra o Nicola, non «${verso}»`);
+    if (a === chi) throw new Error("PASSO-A a se stessi non passa niente: scegli un collega o Nicola");
     tipoScritto = `PASSO-A · ${a.toLowerCase() === "nicola" ? "Nicola" : "@" + a}`;
   }
   return `- ${oraPiacenza(quando)} · @${chi} · ${tipoScritto} · ${testo}`;
 }
 
-const eseguito = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+const stesso = (a, b) => {
+  try {
+    return realpathSync(a) === realpathSync(b);
+  } catch {
+    return a === b;
+  }
+};
+// Anche lanciato da un collegamento (symlink): altrimenti uscirebbe con 0 senza aver scritto niente.
+const eseguito = process.argv[1] && stesso(fileURLToPath(import.meta.url), process.argv[1]);
 if (eseguito) {
   const [senior, tipo, ...resto] = process.argv.slice(2);
   const passo = String(tipo || "").toUpperCase() === "PASSO-A";
   try {
     const r = riga({ senior, tipo, verso: passo ? resto[0] : undefined, cosa: (passo ? resto.slice(1) : resto).join(" ") });
-    if (!existsSync(FILE)) writeFileSync(FILE, INTESTAZIONE);
-    appendFileSync(FILE, r + "\n");
+    // Dal freno della memoria, come ogni scrittura nel vault: in sola lettura non si scrive niente, e lo si dice.
+    const scritto = aggiungiRiga(FILE, r, process.env, { intestazione: INTESTAZIONE });
+    if (scritto == null) {
+      console.error("timbra: memoria in sola lettura, la timbratura NON è stata scritta.");
+      process.exit(3);
+    }
     console.log(r);
   } catch (e) {
     console.error(`timbra: ${e.message}`);

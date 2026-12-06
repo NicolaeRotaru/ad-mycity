@@ -18,7 +18,8 @@
  * Uso:  node cervello/genera-squadra-ufficio.mjs            → scrive il file
  *       node cervello/genera-squadra-ufficio.mjs --check    → exit 1 se il file nel repo è vecchio
  */
-import { readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, realpathSync } from "node:fs";
+import { scriviTestoAtomico } from "./scrivi-json.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -134,25 +135,48 @@ export function costruisciSquadra({ agenti, organigramma }) {
   };
 }
 
-function genera() {
-  const agenti = readdirSync(AGENTI_DIR)
+/**
+ * Il nome di un senior è il nome del suo file, lo stesso che usa cervello/timbra.mjs. Se il `name` del
+ * frontmatter dice un'altra cosa, si ferma: le timbrature finirebbero a un omino diverso da chi lavora.
+ * Una cartella vuota è un errore, non una squadra di zero persone.
+ */
+export function genera(dir = AGENTI_DIR, organigrammaFile = ORGANIGRAMMA) {
+  const file = readdirSync(dir)
     .filter((f) => f.endsWith(".md"))
-    .sort()
-    .map((f) => {
-      const fm = leggiFrontmatter(readFileSync(join(AGENTI_DIR, f), "utf8"));
-      return { nome: fm.name || f.replace(/\.md$/, ""), descrizione: descrizioneCorta(fm.description) };
-    });
-  const organigramma = leggiOrganigramma(readFileSync(ORGANIGRAMMA, "utf8"));
+    .sort();
+  if (!file.length) throw new Error(`nessun senior in ${dir}: resta il file già nel repo`);
+  const agenti = file.map((f) => {
+    const nome = f.replace(/\.md$/, "");
+    const fm = leggiFrontmatter(readFileSync(join(dir, f), "utf8"));
+    if (fm.name && fm.name !== nome) throw new Error(`${f}: il name del frontmatter è «${fm.name}», il file si chiama «${nome}»`);
+    return { nome, descrizione: descrizioneCorta(fm.description) };
+  });
+  const organigramma = leggiOrganigramma(readFileSync(organigrammaFile, "utf8"));
   return costruisciSquadra({ agenti, organigramma });
 }
 
-const eseguito = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+// Anche lanciato da un collegamento (symlink): altrimenti uscirebbe con 0 senza aver generato niente.
+const stesso = (a, b) => {
+  try {
+    return realpathSync(a) === realpathSync(b);
+  } catch {
+    return a === b;
+  }
+};
+const eseguito = process.argv[1] && stesso(fileURLToPath(import.meta.url), process.argv[1]);
 if (eseguito) {
   if (!existsSync(AGENTI_DIR) || !existsSync(ORGANIGRAMMA)) {
     console.error("genera-squadra-ufficio: fonti non trovate, resta il file già nel repo.");
     process.exit(0);
   }
-  const testo = JSON.stringify(genera(), null, 2) + "\n";
+  let squadraNuova;
+  try {
+    squadraNuova = genera();
+  } catch (e) {
+    console.error(`genera-squadra-ufficio: ${e.message}`);
+    process.exit(1);
+  }
+  const testo = JSON.stringify(squadraNuova, null, 2) + "\n";
   if (process.argv.includes("--check")) {
     const ora = existsSync(USCITA) ? readFileSync(USCITA, "utf8") : "";
     if (ora !== testo) {
@@ -162,8 +186,7 @@ if (eseguito) {
     console.log("genera-squadra-ufficio: squadra.json allineato.");
     process.exit(0);
   }
-  mkdirSync(dirname(USCITA), { recursive: true });
-  writeFileSync(USCITA, testo);
+  scriviTestoAtomico(USCITA, testo);
   const j = JSON.parse(testo);
   console.log(
     `genera-squadra-ufficio: ${j.totale} senior in ${j.stanze.length} stanze` +

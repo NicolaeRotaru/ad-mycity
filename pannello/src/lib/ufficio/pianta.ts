@@ -103,6 +103,16 @@ function impacca(blocchi: Blocco[], W: number) {
   return { pos, file, H };
 }
 
+/** «Squadra conquista negozi» → «sq-squadra-conquista-negozi». */
+export const idStanza = (titolo: string) =>
+  "sq-" +
+  titolo
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 const senzaDoppi = (p: Punto[]) =>
   p.filter((q, i) => i === 0 || Math.abs(q.x - p[i - 1].x) > 1e-6 || Math.abs(q.y - p[i - 1].y) > 1e-6);
 
@@ -111,7 +121,8 @@ export function costruisciPianta(squadre: { titolo: string; membri: { nome: stri
     { id: "nicola", titolo: "Ufficio di Nicola", tipo: "nicola", membri: [], w: 12, h: 8, cols: 1, rows: 1 },
     { id: "ad", titolo: "Direzione", tipo: "ad", membri: ["AD"], w: 12, h: 8, cols: 1, rows: 1 },
     { id: "archivio", titolo: "Archivio e coda dei lavori", tipo: "archivio", membri: [], w: 14, h: 8, cols: 1, rows: 1 },
-    ...squadre.map((s, i) => bloccoSquadra(`s${i}`, s.titolo, s.membri.map((m) => m.nome))),
+    // L'id viene dal nome della squadra, non dalla posizione: cambiando disposizione la stanza scelta resta quella.
+    ...squadre.map((s) => bloccoSquadra(idStanza(s.titolo), s.titolo, s.membri.map((m) => m.nome))),
   ];
 
   // La larghezza che rende la pianta più vicina al rettangolo aureo.
@@ -213,12 +224,15 @@ export function costruisciPianta(squadre: { titolo: string; membri: { nome: stri
     }
   }
 
+  // La fila davanti alla porta di Nicola: nel corridoio, verso destra, su due file se non basta una.
+  // Mai fuori dalla pianta: la stanza di Nicola è la prima a sinistra, a sinistra c'è solo il muro.
   const stN = stanze.find((s) => s.tipo === "nicola")!;
   const attesaNicola: Punto[] = [];
+  const primo = stN.portaX + 1.3;
+  const perFila = Math.max(1, Math.floor((W - SPINA - 0.6 - primo) / 1.1) + 1);
   for (let i = 0; i < 34; i++) {
-    const lato = i % 2 === 0 ? 1 : -1;
-    const passo = Math.floor(i / 2) + 1;
-    attesaNicola.push({ x: stN.portaX + lato * (0.6 + passo * 1.1), y: stN.fuori.y - 0.4 + (passo > 4 ? 0.9 : 0) });
+    const fila = Math.floor(i / perFila) % 2;
+    attesaNicola.push({ x: primo + (i % perFila) * 1.1, y: stN.fuori.y - 0.4 + fila * 0.9 });
   }
 
   return { w: W, h: H, stanze, posti, corridoi, spine, attesaNicola, nicola: nicola!, archivio: archivio!, coda };

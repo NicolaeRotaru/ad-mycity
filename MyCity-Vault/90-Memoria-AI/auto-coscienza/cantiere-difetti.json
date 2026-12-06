@@ -1,6 +1,6 @@
 {
   "_cosa_e": "🚧 CANTIERE DEI DIFETTI — il backlog vivo dei difetti che la macchina trova su sé stessa, portato a ZERO nel tempo. La macchina ne chiude qualcuno a ogni giro (fix 🟡 da firmare), partendo da quelli a maggior impatto sulla crescita. Schema in cervello/auto-coscienza.md. Aggiornato dalla radiografia completa del 2026-07-02: chiuso AR-002, evoluti AR-001/AR-003, aggiunti i 3 bloccanti + i difetti gravi a impatto-crescita alto. I ~30 difetti medio/basso restanti stanno in auto-radiografia.json.",
-  "aggiornato": "2026-12-05 23:25",
+  "aggiornato": "2026-12-06 23:58",
   "_radiografia_23_07_22_20": "Auto-radiografia completa (14 senior in parallelo, sola lettura) su richiesta Nicola. Aggiunti AR-138..AR-151 (nuovi, aperti) + AR-152/AR-153 (chiusi nello stesso turno, solo memoria). Dettaglio: MyCity-Vault/90-Memoria-AI/RADIOGRAFIA-MACCHINA.md.",
   "_review_settimanale_03_07": "Review settimanale 3/7 15:00: cantiere riesaminato, invariato — 20 chiusi in codice · 2 in-corso umani (AR-004 revoca PAT, AR-006 materiale PQ) · 2 aperti (AR-024, AR-025). Radiografia completa NON ri-lanciata (ultima 07-02 12:09 <27h, architettura statica, gate AR-019/AR-025). Le 2 auto-riscritture della settimana chiudono AR-024 e AR-025.",
   "difetti": [
@@ -32896,6 +32896,27 @@
       },
       "chiuso_come": "corretto nella stessa passata, sul ramo ccr-9e357ed9-17njdm della richiesta ad-mycity#1230",
       "chiuso_il": "2026-12-06 01:08"
+    },
+    {
+      "id": "AR-1434",
+      "nato_come": "scoperta",
+      "titolo": "Nell'ufficio un senior con un lavoro in corso da tanti giorni può sembrare fermo: in corso ed errore si leggono solo sulle ultime 34 righe",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-06 23:58",
+      "origine": "collaudo indipendente della pagina Ufficio del 6/12 (reperto 12), sessione di Nicola sull'ufficio",
+      "nato_da": "pannello/src/app/api/ufficio/route.ts",
+      "dove": "pannello/src/app/api/ufficio/route.ts, leggiLavoriOppureNull(34)",
+      "descrizione": "La pagina chiede le 34 righe più recenti della tabella lavori. Chi è in corso o in errore lo si vede solo da quelle righe. I conteggi in alto invece sono esatti, sulla tabella intera. Un lavoro in corso più vecchio delle ultime 34 righe non accende lo schermo del suo senior.",
+      "impatto": "Un senior che lavora da tanto può comparire come fermo, mentre il conteggio in alto lo conta.",
+      "causa_radice": "Una sola lettura leggera per due usi: le ultime mosse e lo stato di ognuno.",
+      "fix_proposto": "Una seconda lettura filtrata solo su in_corso ed errore, senza limite di data, unita alle 34 righe.",
+      "dimensione": "coerenza-azioni",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Serve una prova: un lavoro in_corso più vecchio delle 34 righe recenti accende lo schermo del suo senior."
+      },
+      "impatto_crescita": "indiretto: Nicola vede chi lavora davvero."
     }
   ],
   "meta": {

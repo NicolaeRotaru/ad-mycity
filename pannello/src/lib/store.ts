@@ -487,7 +487,25 @@ async function fetchLavoriQuery(extra: string, full = false): Promise<Lavoro[]> 
   return (await res.json()) as Lavoro[];
 }
 
-/** Conteggio esatto righe lavori (Prefer: count=exact). Filtro PostgREST es. `stato=eq.fatto`. */
+/**
+ * Le ultime righe di `lavori`, per l'ufficio (/ufficio). A differenza di getLavori torna `null` quando la
+ * lettura non riesce (memoria non collegata, 401, 500, rete): un errore non deve diventare una coda vuota.
+ */
+export async function leggiLavoriOppureNull(limit: number): Promise<Lavoro[] | null> {
+  if (!memoryConnected()) return null;
+  try {
+    const res = await sbGet(`${URL}/rest/v1/lavori?select=${LAVORI_SELECT_LIGHT}&order=created_at.desc&limit=${limit}`, {
+      headers: headers(),
+      cache: "no-store",
+    });
+    if (!res.ok) return null;
+    const j = await res.json();
+    return Array.isArray(j) ? (j as Lavoro[]) : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Come countLavori, ma con più filtri insieme (es. `{ stato: "eq.fatto", updated_at: "gte.<iso>" }`).
  * Torna `null` se non riesce a leggere: per l'ufficio (/ufficio) «zero lavori finiti» e «non so» sono
@@ -509,6 +527,7 @@ export async function contaLavoriCon(filtri: Record<string, string>): Promise<nu
   }
 }
 
+/** Conteggio esatto righe lavori (Prefer: count=exact). Filtro PostgREST es. `stato=eq.fatto`. */
 export async function countLavori(filtro?: string): Promise<number> {
   if (!memoryConnected()) return 0;
   const params = new URLSearchParams({ select: "id", limit: "1" });

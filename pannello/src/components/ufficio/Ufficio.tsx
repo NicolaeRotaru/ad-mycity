@@ -24,7 +24,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import squadra from "@/lib/ufficio/squadra.json";
-import { costruisciPianta, lunghezza, percorso, puntoLungo, type Pianta, type Posto, type Punto, type StanzaPianta } from "@/lib/ufficio/pianta";
+import { costruisciPianta, idStanza, lunghezza, percorso, puntoLungo, type Pianta, type Posto, type Punto, type StanzaPianta } from "@/lib/ufficio/pianta";
 import { osservazioni, type Evento, type Osservazione, type SchedaSenior, type StatoSenior, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
 
 const TILE = 16;
@@ -141,6 +141,7 @@ export default function Ufficio() {
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const contRef = useRef<HTMLDivElement | null>(null);
+  const schedaRef = useRef<HTMLDivElement | null>(null);
   const statico = useRef<HTMLCanvasElement | null>(null);
   const datiRef = useRef<DatiApi | null>(null);
   const selRef = useRef<Bersaglio>(null);
@@ -158,7 +159,10 @@ export default function Ufficio() {
     try {
       const r = await fetch("/api/ufficio", { cache: "no-store" });
       if (!r.ok) throw new Error(`il Pannello ha risposto ${r.status}`);
-      setDati(await r.json());
+      const j = await r.json();
+      // Una risposta 200 ma incompleta non deve far cadere la pagina: si dice che i dati non si leggono.
+      if (!j || !Array.isArray(j.senior) || !Array.isArray(j.eventi) || !j.coda || !j.fonti || !j.registro) throw new Error("la risposta è incompleta");
+      setDati(j);
       setErrore(null);
     } catch (e) {
       setErrore(e instanceof Error ? e.message : "lettura non riuscita");
@@ -192,6 +196,10 @@ export default function Ufficio() {
       if (e.key !== "Escape") return;
       setSel(null);
       setFiltro(null);
+      if (replayRef.current) {
+        replayRef.current = null;
+        setReplayUi((r) => ({ ...r, attivo: false }));
+      }
     };
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
@@ -266,7 +274,8 @@ export default function Ufficio() {
     const mosse: Mossa[] = ev.map((e) => {
       const da = pianta.posti[e.chi];
       let arrivo: Posto | Punto | null = null;
-      if (e.tipo === "chiede") arrivo = pianta.attesaNicola[0];
+      if (e.tipo === "chiede" && e.verso === "nicola") arrivo = pianta.attesaNicola[0];
+      else if (e.tipo === "chiede" && e.verso && pianta.posti[e.verso] && e.verso !== e.chi) arrivo = pianta.posti[e.verso];
       else if (e.tipo === "consegna" && e.fonte !== "lavori") arrivo = pianta.archivio;
       else if (e.tipo === "passa" && e.verso && pianta.posti[e.verso] && e.verso !== e.chi) arrivo = pianta.posti[e.verso];
       if (!da || !arrivo) return { e, strada: null, durata: FERMO };
@@ -302,6 +311,10 @@ export default function Ufficio() {
     let ultimo = performance.now();
     let notte = buio(Date.now());
     let prossimoBuio = 0;
+    // Si ridisegna solo quando serve: sempre durante una riproduzione, 30 volte al secondo se qualcosa
+    // si anima, e con «riduci movimento» solo quando cambia qualcosa (dati, scelta, puntatore, filtro, sera).
+    let ultimoDisegno = -Infinity;
+    let ultimaChiave: unknown[] = [];
     const ciclo = (ora: number) => {
       const dt = Math.min(0.1, (ora - ultimo) / 1000);
       ultimo = ora;
@@ -328,9 +341,15 @@ export default function Ufficio() {
             }
           }
         }
-        g.setTransform(1, 0, 0, 1, 0, 0);
-        g.drawImage(fondo, 0, 0);
-        posizioniRef.current = disegnaVivo(g, pianta, c.width / pianta.w, {
+        const chiave = [datiRef.current, selRef.current, hoverRef.current, filtroRef.current, notte, fondo, c.width, r?.indice, r?.pausa];
+        const cambiato = chiave.length !== ultimaChiave.length || chiave.some((v, i) => v !== ultimaChiave[i]);
+        const ogni = fermo ? Infinity : r && !r.pausa ? 0 : 33;
+        if (cambiato || ora - ultimoDisegno >= ogni) {
+          ultimoDisegno = ora;
+          ultimaChiave = chiave;
+          g.setTransform(1, 0, 0, 1, 0, 0);
+          g.drawImage(fondo, 0, 0);
+          posizioniRef.current = disegnaVivo(g, pianta, c.width / pianta.w, {
           dati: datiRef.current,
           replay: replayRef.current,
           t: fermo ? 0 : ora / 1000,
@@ -341,6 +360,7 @@ export default function Ufficio() {
           filtro: filtroRef.current,
           fondo,
         });
+        }
       }
       raf = requestAnimationFrame(ciclo);
     };
@@ -369,12 +389,32 @@ export default function Ufficio() {
     return st && st.tipo === "squadra" ? { tipo: "stanza", id: st.id } : null;
   };
 
+  /** Porta la scheda davanti a chi l'ha chiesta da un elenco: la si vede e la tastiera ci arriva. */
+  const mostraScheda = () =>
+    requestAnimationFrame(() => {
+      const el = schedaRef.current;
+      if (!el) return;
+      el.scrollIntoView({ block: "nearest", behavior: fermo ? "auto" : "smooth" });
+      el.focus({ preventScroll: true });
+    });
+
   const vaiA = (nome: string) => {
     setSel({ tipo: "senior", nome });
+    mostraScheda();
     const p = posizioniRef.current.get(nome) ?? pianta.posti[nome]?.seduto;
     const el = contRef.current;
     if (!p || !el) return;
     el.scrollTo({ left: p.x * TILE * scala - el.clientWidth / 2, top: p.y * TILE * scala - el.clientHeight / 2, behavior: fermo ? "auto" : "smooth" });
+  };
+
+  const vaiAStanza = (titolo: string) => {
+    const id = idStanza(titolo);
+    const st = pianta.stanze.find((s) => s.id === id);
+    if (!st) return;
+    setSel({ tipo: "stanza", id });
+    mostraScheda();
+    const el = contRef.current;
+    if (el) el.scrollTo({ left: st.x * TILE * scala - 13, top: st.y * TILE * scala - 13, behavior: fermo ? "auto" : "smooth" });
   };
 
   const disponiPerAttivita = () => {
@@ -393,11 +433,11 @@ export default function Ufficio() {
   const oraRoma = dati ? partiRoma(new Date(dati.ora)) : null;
 
   const riassunto = dati
-    ? `Pianta dell'ufficio con ${dati.senior.length} posti. ${ORDINE_STATI.map((s) => `${STATI[s].breve}: ${conteggi[s]}`).join(". ")}. Lavori fermi in coda: ${dati.coda.in_attesa}.`
+    ? `Pianta dell'ufficio con ${dati.senior.length} posti. ${ORDINE_STATI.map((s) => `${STATI[s].breve}: ${conteggi[s]}`).join(". ")}. Lavori fermi in coda: ${dati.fonti.lavori && dati.coda.in_attesa != null ? dati.coda.in_attesa : "non letti"}.`
     : "Pianta dell'ufficio in caricamento";
 
   const pannelloScheda = (scheda || stanzaSel) && (
-    <div className="card p-[21px] space-y-[8px] lg:shadow-hover">
+    <div ref={schedaRef} tabIndex={-1} aria-live="polite" className="card p-[21px] space-y-[8px] lg:shadow-hover outline-none focus-visible:ring-2 focus-visible:ring-brand">
       {scheda && (
         <>
           <div className="flex items-start gap-[8px]">
@@ -521,7 +561,7 @@ export default function Ufficio() {
           ))}
           <div className={`kpi-tile min-w-[130px] flex-1 ${dati.fonti.lavori ? "" : "kpi-tile-off"}`}>
             <div className="kpi-tile-label">Lavori fermi in coda</div>
-            <div className={`kpi-tile-value ${dati.fonti.lavori ? "" : "kpi-tile-value-off"}`}>{dati.fonti.lavori ? dati.coda.in_attesa : "non letti"}</div>
+            <div className={`kpi-tile-value ${dati.fonti.lavori && dati.coda.in_attesa != null ? "" : "kpi-tile-value-off"}`}>{dati.fonti.lavori && dati.coda.in_attesa != null ? dati.coda.in_attesa : "non letti"}</div>
           </div>
         </section>
       )}
@@ -616,7 +656,7 @@ export default function Ufficio() {
             ))}
           </datalist>
 
-          <div className="ml-auto flex items-center gap-1" aria-label="Ingrandimento">
+          <div className="ml-auto flex items-center gap-1" role="group" aria-label="Ingrandimento">
             <button type="button" aria-label="Rimpicciolisci" onClick={() => setZoom((z) => Math.max(1, +(z - 0.5).toFixed(1)))} className="w-8 h-8 rounded-lg border border-black/10">
               −
             </button>
@@ -704,9 +744,13 @@ export default function Ufficio() {
               {[...dati.eventi].reverse().map((e, i) => (
                 <li key={i} className="leading-snug">
                   <span className="text-xs text-black/50 tabular-nums">{quando(e.quando)}</span>{" "}
-                  <button type="button" className="font-medium hover:underline" onClick={() => vaiA(e.chi)}>
-                    {nomeDi(e.chi)}
-                  </button>
+                  {e.chi === "nicola" ? (
+                    <span className="font-medium">{nomeDi(e.chi)}</span>
+                  ) : (
+                    <button type="button" className="font-medium hover:underline" onClick={() => vaiA(e.chi)}>
+                      {nomeDi(e.chi)}
+                    </button>
+                  )}
                   {e.verso ? ` → ${nomeDi(e.verso)}` : ""}:{" "}
                   <span className="text-black/70 line-clamp-2" title={e.testo}>
                     {e.testo}
@@ -746,7 +790,15 @@ export default function Ufficio() {
         <div className="mt-[13px] grid gap-[21px] sm:grid-cols-2 lg:grid-cols-3">
           {[{ titolo: "Direzione", membri: [{ nome: "AD" }] }, ...squadra.stanze].map((st) => (
             <div key={st.titolo}>
-              <h3 className="text-sm font-semibold">{st.titolo}</h3>
+              <h3 className="text-sm font-semibold">
+                {st.titolo === "Direzione" ? (
+                  st.titolo
+                ) : (
+                  <button type="button" onClick={() => vaiAStanza(st.titolo)} className="hover:underline text-left">
+                    {st.titolo}
+                  </button>
+                )}
+              </h3>
               <ul className="mt-1 space-y-0.5 text-sm">
                 {st.membri.map((m) => {
                   const s = perNome.get(m.nome);
@@ -974,7 +1026,7 @@ function disegnaVivo(
   }
 
   // la coda: un foglio per ogni lavoro fermo (fino a 34)
-  if (dati?.fonti.lavori) {
+  if (dati?.fonti.lavori && dati.coda.in_attesa != null) {
     const n = dati.coda.in_attesa;
     const c = p.coda;
     for (let i = 0; i < Math.min(n, 34); i++) {
@@ -1102,7 +1154,8 @@ function disegnaVivo(
     g.fillStyle = "rgba(246,241,232,0.68)";
     g.fillRect(0, 0, g.canvas.width, g.canvas.height);
     const sedieF = sedie.filter((c) => c.stato === f);
-    const personeF = persone.filter((x) => x.stato === f);
+    // Chi sta facendo la mossa della riproduzione resta acceso anche se non è di quello stato.
+    const personeF = persone.filter((x) => x.stato === f || (attore != null && x.nome === attore.e.chi));
     for (const c of sedieF) {
       const posto = p.posti[c.nome];
       if (!posto) continue;

@@ -77,3 +77,26 @@ test("da ogni scrivania si arriva alla porta di Nicola, all'archivio e da un col
   }
   assert.ok(stN);
 });
+
+test("ognuno ha una scrivania sua: due senior non siedono mai nello stesso posto", () => {
+  const visti = new Map<string, string>();
+  for (const [nome, posto] of Object.entries(p.posti)) {
+    const k = `${posto.scrivania.x},${posto.scrivania.y}`;
+    assert.ok(!visti.has(k), `${nome} e ${visti.get(k)} hanno la stessa scrivania`);
+    visti.set(k, nome);
+  }
+});
+
+test("la fila alla porta di Nicola sta nel corridoio, dentro la pianta, per tutti i 34 posti", () => {
+  assert.equal(p.attesaNicola.length, 34);
+  for (const q of p.attesaNicola) {
+    assert.ok(q.x > 0 && q.x < p.w && q.y > 0 && q.y < p.h, `posto in fila fuori dalla pianta: ${q.x},${q.y}`);
+    assert.ok(!p.stanze.some((s) => q.x > s.x && q.x < s.x + s.w && q.y > s.y && q.y < s.y + s.h), `posto in fila dentro una stanza: ${q.x},${q.y}`);
+  }
+});
+
+test("una stanza tiene il suo nome qualunque sia la disposizione: la scelta non salta a un'altra squadra", () => {
+  const rovescia = costruisciPianta([...squadra.stanze].reverse());
+  const id = (pp: Pianta, titolo: string) => pp.stanze.find((s) => s.titolo === titolo)!.id;
+  for (const s of squadra.stanze) assert.equal(id(p, s.titolo), id(rovescia, s.titolo));
+});

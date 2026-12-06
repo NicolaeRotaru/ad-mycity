@@ -172,3 +172,78 @@ test("chi timbra nel cartellino si accende: FACCIO fresco = al lavoro, FATTO = h
   assert.equal(stato("vendite", u)?.stato, "consegnato");
   assert.ok(u.eventi.every((e) => e.fonte === "cartellino"));
 });
+
+// ── Le prove nate dal collaudo del 6/12 (ogni rottura che il collaudatore aveva fatto passare) ──────────
+
+const cart = (righe: string) => leggiSala(righe, "cartellino");
+
+test("FACCIO e FATTO nello stesso minuto: vince la riga scritta dopo, non resta «al lavoro» per 6 ore", () => {
+  const u = calcolaUfficio({ roster, sala: cart("- 2026-11-16 11:00 · @dpo · FACCIO · x\n- 2026-11-16 11:00 · @dpo · FATTO · x pronto\n"), lavori: [], quaderni: [], aIso, adesso });
+  assert.equal(stato("dpo", u)?.stato, "consegnato");
+  assert.deepEqual(u.eventi.map((e) => e.tipo), ["inizia", "consegna"]);
+});
+
+test("SERVE e RIVEDI mettono in fila da Nicola solo se è a lui che si chiede", () => {
+  const sala = leggiSala(
+    "- 2026-11-16 09:00 · @tech · SERVE · 🔴 Nicola — firma la PR\n" +
+      "- 2026-11-16 09:00 · @vendite · SERVE · A tutti i reparti: questa linea non si tocca\n" +
+      "- 2026-11-16 09:00 · @analista · RIVEDI · @dpo — controlla il registro\n" +
+      "- 2026-11-16 09:00 · @operations · PASSO-A · @vendite · la lista dei negozi\n",
+  );
+  const u = calcolaUfficio({ roster, sala, lavori: [], quaderni: [], aIso, adesso });
+  assert.equal(stato("tech", u)?.stato, "aspetta-te");
+  assert.notEqual(stato("vendite", u)?.stato, "aspetta-te");
+  assert.notEqual(stato("analista", u)?.stato, "aspetta-te");
+  assert.notEqual(stato("operations", u)?.stato, "aspetta-te");
+  const rivedi = u.eventi.find((e) => e.chi === "analista")!;
+  assert.equal(rivedi.verso, "dpo"); // nella riproduzione va alla scrivania del collega
+  assert.equal(osservazioni(u, [], adesso).filter((o) => o.tono === "agisci").length, 1);
+});
+
+test("la domanda a Nicola scade dopo 3 giorni, l'errore dopo 24 ore", () => {
+  const sala = leggiSala("- 2026-11-12 09:00 · @tech · PASSO-A · Nicola · vecchia domanda\n- 2026-11-14 09:00 · @dpo · PASSO-A · Nicola · domanda di 2 giorni\n");
+  const lavori = [
+    { created_at: "2026-11-14T09:00:00Z", updated_at: "2026-11-14T10:00:00Z", stato: "errore", tipo: "giro", esperto: "analista" },
+    { created_at: "2026-11-16T09:00:00Z", updated_at: "2026-11-16T10:00:00Z", stato: "errore", tipo: "giro", esperto: "vendite" },
+  ];
+  const u = calcolaUfficio({ roster, sala, lavori, quaderni: [], aIso, adesso });
+  assert.notEqual(stato("tech", u)?.stato, "aspetta-te");
+  assert.equal(stato("dpo", u)?.stato, "aspetta-te");
+  assert.notEqual(stato("analista", u)?.stato, "errore");
+  assert.equal(stato("vendite", u)?.stato, "errore");
+});
+
+test("un lavoro «in corso» orfano da giorni e un FACCIO con data futura non fanno lavorare nessuno", () => {
+  const lavori = [{ created_at: "2026-10-12T09:00:00Z", updated_at: "2026-10-12T09:00:00Z", stato: "in_corso", tipo: "giro", esperto: "tech" }];
+  const u = calcolaUfficio({ roster, sala: cart("- 2026-12-01 09:00 · @dpo · FACCIO · dal futuro\n"), lavori, quaderni: [], aIso, adesso });
+  assert.notEqual(stato("tech", u)?.stato, "lavora");
+  assert.notEqual(stato("dpo", u)?.stato, "lavora");
+});
+
+test("un segnaposto dentro una timbratura non nasconde le righe di prima; nella Sala sì, ma solo a inizio riga", () => {
+  const righe = cart("- 2026-11-16 09:00 · @tech · FATTO · a\n- 2026-11-16 09:01 · @dpo · FATTO · <!-- La squadra scrive qui sotto\n");
+  assert.equal(righe.length, 2);
+  const sala = leggiSala("- 2026-11-16 08:00 · @tech · FATTO · esempio vecchio\n<!-- La squadra scrive qui sotto -->\n- 2026-11-16 09:00 · @dpo · FATTO · vero\n");
+  assert.deepEqual(sala.map((r) => r.reparto), ["@dpo"]);
+  assert.equal(leggiSala("- `2026-11-16 09:00 · @tech · FATTO · esempio in backtick`\n").length, 0);
+});
+
+test("fonti mute: i quaderni null restano null, il conteggio non letto resta «non so», Nicola non è un senior", () => {
+  const sala = leggiSala("- 2026-11-16 09:00 · @Nicola · FATTO · ho firmato\n- 2026-11-16 09:00 · @AD · FATTO · a\n- 2026-11-16 09:00 · @AD · FATTO · b\n- 2026-11-16 09:00 · @AD · FATTO · c\n");
+  const u = calcolaUfficio({
+    roster,
+    sala,
+    lavori: [{ created_at: "2026-11-16T09:00:00Z", updated_at: "2026-11-16T09:00:00Z", stato: "in_attesa", tipo: "x", esperto: "" }],
+    quaderni: null,
+    conteggi: { in_attesa: null, fatti_7g: 0, annullati_7g: 0 },
+    aIso,
+    adesso,
+  });
+  assert.equal(u.fonti.quaderni, false);
+  assert.equal(u.coda.in_attesa, null);
+  assert.ok(!u.senior.some((s) => s.nome === "nicola"));
+  const o = osservazioni(u, [], adesso);
+  assert.ok(!o.some((x) => /lavoro è fermo/.test(x.titolo)), "con la coda non contata non si dice «fermo con N in coda»");
+  const reg = o.find((x) => /quasi solo l.AD/.test(x.titolo));
+  assert.match(reg!.dettaglio, /almeno una volta 0 senior su 5/);
+});

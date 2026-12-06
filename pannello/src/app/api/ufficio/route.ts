@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { readVaultFile } from "@/lib/vault";
-import { contaLavoriCon, getLavori, memoryConnected } from "@/lib/store";
+import { contaLavoriCon, leggiLavoriOppureNull } from "@/lib/store";
 import { vaultToIso } from "@/lib/format";
 import squadra from "@/lib/ufficio/squadra.json";
 import { calcolaUfficio, leggiSala, type LavoroLeggero, type Quaderno } from "@/lib/ufficio/stato";
@@ -22,19 +22,11 @@ export async function GET() {
     // Il cartellino (cervello/timbra.mjs): le timbrature dei senior. Se non c'è ancora, la Sala basta.
     readVaultFile("90-Memoria-AI/CARTELLINO.md").catch(() => null),
     (async (): Promise<LavoroLeggero[] | null> => {
-      if (!memoryConnected()) return null;
-      try {
-        // 34 righe: abbastanza per la coda e per le ultime mosse, leggero per un poll ogni minuto.
-        return (await getLavori(34)).map((l) => ({
-          created_at: l.created_at,
-          updated_at: l.updated_at,
-          stato: l.stato,
-          tipo: l.tipo,
-          esperto: l.esperto,
-        }));
-      } catch {
-        return null;
-      }
+      // 34 righe: abbastanza per le ultime mosse, leggero per un poll ogni minuto. Un errore torna null.
+      const righe = await leggiLavoriOppureNull(34);
+      return righe == null
+        ? null
+        : righe.map((l) => ({ created_at: l.created_at, updated_at: l.updated_at, stato: l.stato, tipo: l.tipo, esperto: l.esperto }));
     })(),
     readVaultFile("90-Memoria-AI/auto-coscienza/chiusura-loop.json").catch(() => null),
     // Conteggi esatti sulla tabella intera: le 34 righe sopra non bastano a dire «fermo da 7 giorni».
@@ -65,5 +57,7 @@ export async function GET() {
     adesso: Date.now(),
   });
 
+  // Il registro vero è la SALA: se non si legge, lo si dice anche quando il cartellino risponde.
+  ufficio.fonti.sala = salaRaw != null;
   return NextResponse.json({ ...ufficio, quaderni_aggiornati: quaderniAggiornati });
 }

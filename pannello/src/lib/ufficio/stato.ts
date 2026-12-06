@@ -47,7 +47,8 @@ export type TipoEvento = "inizia" | "consegna" | "passa" | "chiede" | "errore" |
 export type Evento = { quando: string; chi: string; tipo: TipoEvento; verso: string | null; testo: string; fonte: "sala" | "cartellino" | "lavori" };
 
 export type Coda = {
-  in_attesa: number;
+  /** null = la tabella risponde ma il conteggio esatto no: «non so», non zero. */
+  in_attesa: number | null;
   in_corso: number;
   errore: number;
   /** Contati sulla tabella intera, non sulle ultime righe; null = non letti. */
@@ -89,7 +90,11 @@ export function normalizzaChi(raw: string | null | undefined, roster: Set<string
 /** Legge la SALA-OPERATIVA (o il CARTELLINO) come fa /api/agenti-live: solo righe vere, non gli esempi in backtick. */
 export function leggiSala(testo: string | null, fonte: "sala" | "cartellino" = "sala"): RigaSala[] {
   if (!testo) return [];
-  const canale = testo.split("<!-- La squadra scrive qui sotto").slice(-1)[0];
+  // Il segnaposto vale solo nella SALA e solo a inizio riga: una timbratura che lo contiene nel testo
+  // non deve poter nascondere le righe che la precedono.
+  const segno = "<!-- La squadra scrive qui sotto";
+  const da = fonte !== "sala" ? -1 : testo.startsWith(segno) ? 0 : testo.lastIndexOf("\n" + segno);
+  const canale = da >= 0 ? testo.slice(da) : testo;
   const righe: RigaSala[] = [];
   for (const raw of canale.split("\n")) {
     const line = raw.trim();
@@ -113,7 +118,21 @@ const PAROLA_STATO: Record<string, string> = {
   annullato: "è stato annullato",
 };
 
-type Segnale = { t: number; quando: string; cosa: string; fonte: Traccia["fonte"]; tipo: TipoEvento | "esito"; verso: string | null; vivo?: boolean };
+/** `n` è l'ordine di arrivo: a parità di minuto vince la riga scritta dopo (timbra scrive al minuto). */
+type Segnale = { t: number; n: number; quando: string; cosa: string; fonte: Traccia["fonte"]; tipo: TipoEvento | "esito"; verso: string | null; vivo?: boolean };
+
+/**
+ * A chi è rivolta una SERVE (chiedo aiuto) o una RIVEDI (chiedo una revisione): «🔴 Nicola — …», «@Nicola»,
+ * «Da Nicola: …» → Nicola; «@finanza — …» → il collega. Senza un destinatario chiaro, nessuno: la riga
+ * resta una nota, e non mette nessuno in fila alla porta di Nicola.
+ */
+export function destinatario(msg: string, roster: Set<string>): string | null {
+  const testa = msg.replace(/[*_`]/g, "").slice(0, 48);
+  if (/(^|[^\p{L}])@?nicola([^\p{L}]|$)/iu.test(testa)) return "nicola";
+  const m = testa.match(/@([a-z0-9-]+)/i);
+  const nome = m?.[1].toLowerCase();
+  return nome && roster.has(nome) ? nome : null;
+}
 
 export function calcolaUfficio(input: {
   roster: string[];
@@ -129,13 +148,14 @@ export function calcolaUfficio(input: {
   const { roster, aIso, adesso } = input;
   const rosterSet = new Set(roster);
   const segnali = new Map<string, Segnale[]>();
-  const eventi: (Evento & { t: number })[] = [];
+  const eventi: (Evento & { t: number; n: number })[] = [];
+  let n = 0;
   const perChi: Record<string, number> = {};
   let ultimaSala: { t: number; iso: string } | null = null;
-  const aggiungi = (chi: string, s: Segnale) => {
+  const aggiungi = (chi: string, s: Omit<Segnale, "n">) => {
     if (chi === "nicola") return;
     if (!segnali.has(chi)) segnali.set(chi, []);
-    segnali.get(chi)!.push(s);
+    segnali.get(chi)!.push({ ...s, n: n++ });
   };
 
   for (const r of input.sala ?? []) {
@@ -155,27 +175,28 @@ export function calcolaUfficio(input: {
       tipo = verso === "nicola" ? "chiede" : "passa";
       testo = resto.join("·").trim() || r.msg;
     } else if (r.tipo.startsWith("SERVE") || r.tipo.startsWith("RIVEDI")) {
-      tipo = "chiede";
-      verso = "nicola";
+      // Aiuto o revisione: in fila da Nicola solo se è a lui che lo si chiede; a un collega si va alla scrivania.
+      verso = destinatario(r.msg, rosterSet);
+      tipo = verso ? "chiede" : "nota";
     }
     const fonte = r.fonte ?? "sala";
     aggiungi(chi, { t, quando: iso, cosa: testo, fonte, tipo, verso });
     perChi[chi] = (perChi[chi] ?? 0) + 1;
     if (!ultimaSala || t > ultimaSala.t) ultimaSala = { t, iso };
-    eventi.push({ t, quando: iso, chi, tipo, verso, testo, fonte });
+    eventi.push({ t, n: n++, quando: iso, chi, tipo, verso, testo, fonte });
   }
 
   const coda: Coda = { in_attesa: 0, in_corso: 0, errore: 0, fatti_7g: null, annullati_7g: null };
   for (const l of input.lavori ?? []) {
     const chi = normalizzaChi(l.esperto, rosterSet);
-    if (l.stato === "in_attesa") coda.in_attesa++;
+    if (l.stato === "in_attesa") coda.in_attesa = (coda.in_attesa ?? 0) + 1;
     if (l.stato === "in_corso") coda.in_corso++;
     if (l.stato === "errore") coda.errore++;
     const tNascita = Date.parse(l.created_at);
     const tAgg = Date.parse(l.updated_at || l.created_at);
     const nome = `il lavoro «${l.tipo || "senza nome"}»`;
     if (Number.isFinite(tNascita)) {
-      eventi.push({ t: tNascita, quando: l.created_at, chi, tipo: "in-coda", verso: null, testo: `${nome} arriva in coda`, fonte: "lavori" });
+      eventi.push({ t: tNascita, n: n++, quando: l.created_at, chi, tipo: "in-coda", verso: null, testo: `${nome} arriva in coda`, fonte: "lavori" });
     }
     if (!Number.isFinite(tAgg) || l.stato === "in_attesa") continue;
     const tipo: TipoEvento =
@@ -183,11 +204,12 @@ export function calcolaUfficio(input: {
     const testo = `${nome} ${PAROLA_STATO[l.stato] ?? l.stato}`;
     // Un annullamento non è lavoro di nessuno: si vede sulla coda, non sposta un omino.
     if (tipo !== "annullato") aggiungi(chi, { t: tAgg, quando: l.updated_at, cosa: testo, fonte: "lavori", tipo, verso: null, vivo: l.stato === "in_corso" });
-    eventi.push({ t: tAgg, quando: l.updated_at, chi, tipo, verso: null, testo, fonte: "lavori" });
+    eventi.push({ t: tAgg, n: n++, quando: l.updated_at, chi, tipo, verso: null, testo, fonte: "lavori" });
   }
 
   if (input.conteggi) {
-    if (input.conteggi.in_attesa != null) coda.in_attesa = input.conteggi.in_attesa;
+    // Il conteggio esatto non è arrivato: le righe lette sono solo le ultime, e non si spacciano per il totale.
+    coda.in_attesa = input.conteggi.in_attesa;
     coda.fatti_7g = input.conteggi.fatti_7g;
     coda.annullati_7g = input.conteggi.annullati_7g;
   }
@@ -204,18 +226,20 @@ export function calcolaUfficio(input: {
   }
 
   const scheda = (nome: string): SchedaSenior => {
-    const tutti = (segnali.get(nome) ?? []).sort((a, b) => b.t - a.t);
+    // Una data nel futuro (orologio sbagliato, riga scritta a mano) non dice niente di adesso.
+    const tutti = (segnali.get(nome) ?? []).filter((s) => s.t <= adesso + 10 * 60_000).sort((a, b) => b.t - a.t || b.n - a.n);
     const ultimo = tutti[0] ?? null;
     const eta = (s: Segnale) => adesso - s.t;
     let stato: StatoSenior = "mai";
     let verso: string | null = null;
     // L'ordine conta: un lavoro in corso vince su tutto, poi la domanda a Nicola, poi il resto.
-    const inCorso = tutti.find((s) => s.vivo);
+    // Un lavoro «in corso» da più di 6 ore è un orfano rimasto in tabella, non uno che lavora.
+    const inCorso = tutti.find((s) => s.vivo && eta(s) <= SOGLIE.lavora);
     // L'ultimo ATTO (non l'esito del quaderno, che è una nota scritta dopo): decide lavora/consegnato/errore.
     const atto = tutti.find((s) => s.tipo !== "esito") ?? null;
     // FACCIO conta solo se dopo non ha già scritto FATTO, passato il lavoro o chiesto qualcosa.
     const faccio = atto && atto.tipo === "inizia" && (atto.fonte === "sala" || atto.fonte === "cartellino") && eta(atto) <= SOGLIE.lavora ? atto : null;
-    const chiede = tutti.find((s) => s.tipo === "chiede" && eta(s) <= SOGLIE.aspetta);
+    const chiede = tutti.find((s) => s.tipo === "chiede" && s.verso === "nicola" && eta(s) <= SOGLIE.aspetta);
     if (inCorso || faccio) stato = "lavora";
     else if (chiede) {
       stato = "aspetta-te";
@@ -239,9 +263,9 @@ export function calcolaUfficio(input: {
 
   const mosse = eventi
     .filter((e) => Number.isFinite(e.t))
-    .sort((a, b) => a.t - b.t)
+    .sort((a, b) => a.t - b.t || a.n - b.n)
     .slice(-MOSSE_DA_RIVEDERE)
-    .map(({ t: _t, ...e }) => e);
+    .map(({ t: _t, n: _n, ...e }) => e);
 
   return {
     ora: new Date(adesso).toISOString(),
@@ -277,7 +301,7 @@ export function osservazioni(u: Ufficio, stanze: { titolo: string; membri: strin
 
   if (u.fonti.lavori) {
     const { in_attesa, fatti_7g, annullati_7g } = u.coda;
-    if (fatti_7g === 0 && in_attesa > 0) {
+    if (fatti_7g === 0 && in_attesa != null && in_attesa > 0) {
       out.push({
         tono: "allarme",
         titolo: `Il lavoro è fermo: ${in_attesa} lavori in coda e nessuno finito in 7 giorni`,
@@ -290,7 +314,7 @@ export function osservazioni(u: Ufficio, stanze: { titolo: string; membri: strin
       out.push({
         tono: "info",
         titolo: `Negli ultimi 7 giorni sono stati finiti ${fatti_7g} lavori`,
-        dettaglio: in_attesa ? `In coda ne aspettano ${in_attesa}.` : "La coda è vuota.",
+        dettaglio: in_attesa == null ? "Quanti aspettano in coda non sono riuscito a contarlo." : in_attesa ? `In coda ne aspettano ${in_attesa}.` : "La coda è vuota.",
       });
     }
   }
@@ -319,7 +343,7 @@ export function osservazioni(u: Ufficio, stanze: { titolo: string; membri: strin
   const { righe, perChi, ultima } = u.registro;
   if (u.fonti.sala && righe > 0) {
     const ad = perChi.AD ?? 0;
-    const scrittori = Object.keys(perChi).filter((k) => k !== "AD").length;
+    const scrittori = Object.keys(perChi).filter((k) => k !== "AD" && per.has(k)).length; // Nicola non è un senior
     if (ad / righe > 0.7) {
       out.push({
         tono: "attenzione",
