@@ -63,7 +63,7 @@ Dettagli: proposta in `consegne/operations/2026-12-05-schermo-campanello-esp32.m
 Cosa cambia: il negozio ha uno schermo fisso per gli ordini, per meno di 50 euro.
 Se va bene: lo prepariamo con la pagina degli ordini aperta e le notifiche accese, e facciamo un ordine di prova.
 
-Dettagli: alternativa alla carta 328, che costa meno. Scheda completa in `consegne/operations/2026-12-05-schermo-ordini-sotto-50-euro.md`. Modello SM-T290 o SM-T295. Scartati il Fire 7 (niente Google Play) e i tablet nuovi (da circa 90 euro).
+Dettagli: alternativa alla carta 328, che costa meno. Scheda completa in `consegne/operations/2026-12-05-schermo-ordini-sotto-50-euro.md`. Modello SM-T290 o SM-T295. Scartati due modelli. Il Fire 7 non ha Google Play. I tablet nuovi costano da circa 90 euro.
 
 ---
 
