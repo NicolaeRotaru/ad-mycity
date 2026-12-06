@@ -7,6 +7,20 @@ nome: Parafarmacia del Corso
 
 # Parafarmacia del Corso (Corso Vittorio Emanuele II 112, Piacenza)
 
+> **In due righe.** La Parafarmacia del Corso ha già sito, Instagram e Facebook: non si parte da zero. Conviene proporle il livello Gratis.
+
+## In parole semplici
+Questa è la scheda per la visita o la telefonata alla parafarmacia di Corso Vittorio Emanuele II 112. Dice cosa ha, cosa manca e cosa proporre. Il titolare non la vedrà mai.
+
+## Cosa cambia per te
+Non spieghi cos'è internet: il negozio ha già sito e profili. Per esempio, porti 30 foto vere di integratori e cosmetici e una vetrina su MyCity.
+
+## Cosa devi fare
+Chiedi chi cura Instagram e Facebook e quali prodotti vendono di più. Ricorda che per la salute non si fanno promesse mediche. Se dice sì, chiedi il permesso di mandare l'analisi.
+
+## Cosa non ho verificato
+Non ho aperto il sito né i profili: li ho visti solo negli estratti delle ricerche. Non so quale dei due orari sia giusto.
+
 ## In 30 secondi
 - Nessuna notizia di chiusura. Ha un sito suo (parafarmaciadelcorso.it), una pagina Facebook e un profilo Instagram: la mappa libera era incompleta.
 - Vende integratori e cosmetici ed è punto di ritiro pacchi. Telefono pubblico: 0523 304027.
@@ -22,8 +36,8 @@ nome: Parafarmacia del Corso
 | Tipo | Parafarmacia: integratori e cosmetici | da_confermare | https://www.fermopoint.it/punto-di-ritiro-e-di-spedizione-pacchi/parafarmacia-del-corso--20229 |
 | Indirizzo | Corso Vittorio Emanuele II 112, 29121 Piacenza | da_confermare | https://aziende.virgilio.it/alimenti-dietetici/piacenza-pc/parafarmacia-italiana |
 | Telefono pubblico | 0523 304027 | da_confermare | https://aziende.virgilio.it/alimenti-dietetici/piacenza-pc/parafarmacia-italiana |
-| Sito | www.parafarmaciadelcorso.it (visto negli estratti; non aperto: l'indirizzo non si raggiunge da qui) | da_confermare | https://www.parafarmaciadelcorso.it/ |
-| Orari | Lunedì-sabato 9:30-19:30, domenica chiuso (un elenco); un altro elenco dice 10:00-19:30: discordi | frammento | https://piacenza.virgilio.it/pubblicautilita/PARAFARMACIA.html |
+| Sito | www.parafarmaciadelcorso.it. Visto negli estratti, non aperto. | da_confermare | https://www.parafarmaciadelcorso.it/ |
+| Orari | Un elenco dice lunedì-sabato dalle 9:30 alle 19:30. Un altro dice dalle 10:00. Domenica chiuso. | frammento | https://piacenza.virgilio.it/pubblicautilita/PARAFARMACIA.html |
 | Da quando c'è | Non trovato | non_trovato | null |
 | Cosa vende / servizi | Integratori, cosmetici, punto di ritiro e spedizione pacchi | da_confermare | https://www.fermopoint.it/punto-di-ritiro-e-di-spedizione-pacchi/parafarmacia-del-corso--20229 |
 | Consegne o prenotazioni | Ritiro pacchi sì; consegne a domicilio o vendita online non trovate | frammento | https://www.fermopoint.it/punto-di-ritiro-e-di-spedizione-pacchi/parafarmacia-del-corso--20229 |
@@ -32,7 +46,7 @@ nome: Parafarmacia del Corso
 - Un sito proprio, con pagina «Dove siamo» (visto in un estratto, non aperto).
 - Una pagina Facebook con circa 556 «mi piace» e 100% di raccomandazioni su 6 recensioni (letto nell'estratto).
 - Un profilo Instagram con circa 60 post e 355 seguaci (letto nell'estratto).
-- Un servizio utile per portare gente in negozio: il punto ritiro pacchi.
+- Un servizio che porta gente ogni giorno.
 
 ## Cosa non ha
 - Una vendita online dei suoi prodotti: non trovata (non vuol dire che non ci sia).
@@ -69,7 +83,7 @@ nome: Parafarmacia del Corso
 - Limite: i prodotti di salute hanno regole sulla pubblicità: attenzione ai claim.
 
 ## Cosa proporre
-**Gratis.** Ha già sito, Instagram e Facebook: nel primo mese conta di più portare in vetrina i prodotti e farli ritirare in negozio. Con il livello gratuito ha 30 foto, 10 video e 15 contenuti al mese, più l'analisi di mercato. Il 10% si paga solo sui prodotti venduti tramite MyCity, niente sulle vendite al banco. Se dopo il primo mese vuole più contenuti, Abbonamento da 100 euro al mese con primo mese gratis.
+**Gratis.** Ha già sito, Instagram e Facebook: nel primo mese conta di più portare in vetrina i prodotti e farli ritirare in negozio. Con il livello gratuito ha 30 foto, 10 video e 15 contenuti al mese, più l'analisi di mercato. Se dopo il primo mese vuole più contenuti, Abbonamento da 100 euro al mese con primo mese gratis.
 
 ## Domande per il titolare
 - Quanto pubblicate su Instagram e Facebook e chi se ne occupa?
@@ -97,4 +111,4 @@ nome: Parafarmacia del Corso
 (Usabili SOLO se il titolare ha detto sì.)
 1. La parafarmacia ha un sito proprio e una pagina Instagram, quindi una base già pronta.
 2. Siete in pieno Corso: altre 33 attività entro 150 metri, quindi molto passaggio.
-3. Siete anche punto di ritiro pacchi: portate gente in negozio ogni giorno, e noi la facciamo notare online.
+3. Chi viene a ritirare un pacco entra già nel vostro negozio: lo facciamo vedere online.

@@ -2,10 +2,24 @@
 tipo: scheda-potenziale-cliente
 data: 2026-12-07 01:05
 osm: node/4484165562
-nome: Centro Estetico Piacenza Abbronzatura e Nails Piacenza Nuovo Sole
+nome: Nuovo Sole, centro estetico in via Nova 7
 ---
 
 # Nuovo Sole (centro estetico, solarium e unghie, Via Nova 7, Piacenza)
+
+> **In due righe.** Centro già visibile, con sito e Facebook seguito: serve contenuto video, quindi proposta Abbonamento.
+
+## In parole semplici
+Questa è la scheda per la visita al centro estetico di Via Nova 7. Dice cosa ha già online e cosa manca. Mancano soprattutto i video.
+
+## Cosa cambia per te
+Il venditore non parte da zero: parla di video di unghie e solarium. Ha pronta la scelta tra Gratis e Abbonamento.
+
+## Cosa devi fare
+Chiedi gli orari veri, quale pagina Facebook usano e se hanno Instagram. Poi proponi l'Abbonamento col primo mese gratis.
+
+## Cosa non ho verificato
+Non ho aperto il sito. Gli orari e i voti delle recensioni non concordano tra le fonti. Non so da quando il centro esiste.
 
 ## In 30 secondi
 - Non risulta chiuso. Una pagina Facebook mostra una dicitura «Closing Soon» accanto agli orari: di solito vuol dire «chiude a breve» nella giornata, ma chiedilo.
@@ -19,20 +33,20 @@ nome: Centro Estetico Piacenza Abbronzatura e Nails Piacenza Nuovo Sole
 ## I dati
 | Voce | Valore | Stato | Fonte |
 |---|---|---|---|
-| Tipo | Centro estetico, solarium e nails | da_confermare | https://www.paginegialle.it/piacenza-pc/estetiste/nuovo-sole |
+| Tipo | Centro estetico, solarium e unghie | da_confermare | https://www.paginegialle.it/piacenza-pc/estetiste/nuovo-sole |
 | Indirizzo | Via Nova 7, 29121 Piacenza | da_confermare | https://www.fresha.com/it/lvp/centro-estetico-piacenza-abbronzatura-e-nails-piacenza-nuovo-sole-via-nova-xX3w86 |
 | Telefono pubblico | 327 439 0415 | da_confermare | https://www.paginegialle.it/piacenza-pc/estetiste/nuovo-sole |
 | Sito | nuovosolepiacenza.com | da_confermare | https://www.nuovosolepiacenza.com/ |
 | Orari | Fresha: lunedì 12-19, martedì-giovedì 9-18:30, venerdì 9-19, sabato 9-17:30, domenica chiuso. Altro elenco: lunedì-sabato 9-20 | frammento | https://www.fresha.com/it/lvp/centro-estetico-piacenza-abbronzatura-e-nails-piacenza-nuovo-sole-via-nova-xX3w86 |
-| Da quando c'è | non trovato | non_trovato | null |
-| Cosa vende / servizi | Trattamenti viso e corpo, manicure e pedicure, solarium, epilazione, massaggi | da_confermare | https://esteticauno.it/centro-estetico-piacenza-abbronzatura-e-nails-piacenza-nuovo-sole/ |
+| Da quando c'è | non trovato | non_trovato | nessuna |
+| Cosa vende / servizi | Viso e corpo, unghie, solarium, epilazione, massaggi | da_confermare | https://esteticauno.it/centro-estetico-piacenza-abbronzatura-e-nails-piacenza-nuovo-sole/ |
 | Prenotazioni | Telefono, WhatsApp e online | da_confermare | https://www.fresha.com/it/lvp/centro-estetico-piacenza-abbronzatura-e-nails-piacenza-nuovo-sole-via-nova-xX3w86 |
 
 ## Cosa ha
 - Un sito con una pagina dedicata al solarium, ancora con nuove macchine descritte.
 - Una pagina Facebook «Nuovo Sole via nova» con circa 14.300 mi piace.
 - Prenotazione online (Fresha) e un numero WhatsApp.
-- Molti servizi: estetica, unghie, solarium, epilazione.
+- Molti servizi, dall'estetica all'epilazione.
 
 ## Cosa non ha
 - Instagram: non trovato (potrebbe esistere con altro nome).
@@ -50,7 +64,7 @@ nome: Centro Estetico Piacenza Abbronzatura e Nails Piacenza Nuovo Sole
 - Negativi: nessuno trovato. Fresha mostra una valutazione che pare gonfiata (oltre 1.000 voti), da non usare.
 
 ## Sito
-- Livello: medio (non aperto da me; la misura non l'ho fatta).
+- Livello: medio, ma non l'ho aperto e non l'ho misurato.
 - Giudizio: sito del solarium con più pagine e prenotazione collegata, vecchio di circa due anni per un'altra scheda. Da aprire e guardare di persona.
 - Fonte: https://www.nuovosolepiacenza.com/
 
@@ -75,7 +89,7 @@ nome: Centro Estetico Piacenza Abbronzatura e Nails Piacenza Nuovo Sole
 - Quali sono i veri orari oggi: lunedì dalle 12 o dalle 9?
 - Avete un profilo Instagram, magari con un altro nome?
 - Quale pagina Facebook usate: «Nuovo Sole via nova» o l'altra?
-- Quali servizi vi portano più clienti: unghie, solarium o estetica?
+- Quale servizio vi porta più clienti?
 
 ## Obiezioni e risposte
 - «Ho già Facebook e Fresha.» Bene: aggiungiamo i video e Instagram, che sono quelli che oggi mancano.
@@ -85,7 +99,7 @@ nome: Centro Estetico Piacenza Abbronzatura e Nails Piacenza Nuovo Sole
 ## Attenzione
 - Il centro ha già un sito e un sistema di prenotazione: non presentarti come se partisse da zero.
 - Non citare voti o numeri di recensioni: le fonti non concordano.
-- Orari discordi tra gli elenchi: non dirli al titolare come fatti.
+- Gli elenchi danno orari diversi: chiedili al titolare.
 - Il Facebook era segnato «Closing Soon»: verifica che sia aperto.
 
 ## Per la telefonata

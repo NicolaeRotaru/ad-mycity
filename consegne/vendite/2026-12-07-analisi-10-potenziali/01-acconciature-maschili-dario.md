@@ -5,25 +5,39 @@ osm: node/11809581571
 nome: Acconciature Maschili Dario
 ---
 
-# Acconciature Maschili Dario (Piacenza)
+# Scheda: Dario, barbiere a Piacenza
+
+> **In due righe.** Dario è un barbiere di Piacenza quasi invisibile online: nessun sito, nessun social, un solo elenco. Conviene proporgli il livello Gratis.
+
+## In parole semplici
+Questa è la scheda per la visita o la telefonata a un barbiere di Piacenza. Dice cosa si sa del negozio, cosa manca e cosa proporre. Il titolare non la vedrà mai.
+
+## Cosa cambia per te
+Entri sapendo che il negozio ha un solo elenco online, in via Antonio Emmanueli 45. Quindi parti da una cosa semplice: 30 foto gratis, non dall'abbonamento da 100 euro al mese.
+
+## Cosa devi fare
+Verifica l'indirizzo e gli orari entrando. Chiedi il permesso prima di usare il numero 335, che è un cellulare. Se il titolare dice sì, parti dalle foto.
+
+## Cosa non ho verificato
+Non ho aperto nessuna pagina del negozio, perché non ne ho trovata nessuna. Indirizzo, telefono e orari vengono da un solo elenco, quindi possono essere vecchi.
 
 ## In 30 secondi
 - Barbiere e parrucchiere da uomo. Un solo elenco lo mette in via Antonio Emmanueli 45; la mappa libera non ha l'indirizzo. Dati da confermare di persona.
 - Nessun sito, nessun profilo social e nessuna recensione trovati. Non vuol dire che non ci siano: i nomi simili trovati sono di altre città.
-- Attorno ci sono 13 altre attività entro 150 metri (mappa libera), ma nessun dato che dica quanta gente passa.
+- La zona è affollata, ma nessun dato dice quanta gente passa.
 - Cosa proporre: Gratis. Un negozio così piccolo non ha motivo di pagare 100 euro al mese per ora.
 
 ## Il gancio
-«Buongiorno, passavo di qui: su internet il suo negozio si trova solo in un elenco, senza foto e senza orari sicuri. Vi aiutiamo a farvi trovare, gratis, con 30 foto fatte da noi qui in negozio.»
+«Buongiorno, passavo di qui e non ho trovato il suo negozio su internet con foto e orari. Se vuole, le facciamo 30 foto qui in negozio, gratis.»
 
 ## I dati
 | Voce | Valore | Stato | Fonte |
 |---|---|---|---|
 | Tipo | Barbiere / parrucchiere da uomo | da_confermare | https://labarbaperfetta.it/piacenza/acconciature-maschili-dario-piacenza/ |
-| Indirizzo | Via Antonio Emmanueli 45, 29121 Piacenza (la mappa libera non lo ha) | da_confermare | https://labarbaperfetta.it/piacenza/acconciature-maschili-dario-piacenza/ |
-| Telefono pubblico | +39 335 586 7426 (è un cellulare: potrebbe essere personale, chiedere se va bene usarlo) | frammento | https://labarbaperfetta.it/piacenza/acconciature-maschili-dario-piacenza/ |
+| Indirizzo | Via Antonio Emmanueli 45, 29121 Piacenza. La mappa libera non lo ha. | da_confermare | https://labarbaperfetta.it/piacenza/acconciature-maschili-dario-piacenza/ |
+| Telefono pubblico | +39 335 586 7426. È un cellulare e potrebbe essere personale. | frammento | https://labarbaperfetta.it/piacenza/acconciature-maschili-dario-piacenza/ |
 | Sito | Non trovato | non_trovato | null |
-| Orari | Chiuso lunedì e domenica; martedì, giovedì, venerdì e sabato 8-12:30 e 15-19 (mercoledì non letto). Un solo elenco: da verificare | frammento | https://labarbaperfetta.it/piacenza/acconciature-maschili-dario-piacenza/ |
+| Orari | Chiuso lunedì e domenica. Aperto martedì, giovedì, venerdì e sabato dalle 8 alle 12:30 e dalle 15 alle 19. Mercoledì non letto. | frammento | https://labarbaperfetta.it/piacenza/acconciature-maschili-dario-piacenza/ |
 | Da quando c'è | Non trovato | non_trovato | null |
 | Cosa vende / servizi | Taglio uomo (dal tipo di attività, nessun listino letto) | frammento | https://www.localshop24.com/it/piacenza-pc-it/attivita/barbiere-taglio-uomo/ |
 | Consegne o prenotazioni | Non trovato | non_trovato | null |
@@ -31,7 +45,7 @@ nome: Acconciature Maschili Dario
 ## Cosa ha
 - Un nome e un telefono in almeno un elenco di barbieri di Piacenza.
 - Un elenco su un secondo sito di quartiere (LocalShop24), senza altre informazioni.
-- Una zona con molte attività vicine: 13 entro 150 metri, dalla mappa libera.
+- Una zona con 13 altre attività entro 150 metri, dalla mappa libera.
 
 ## Cosa non ha
 - Un sito: le quattro ricerche non ne mostrano nessuno.
@@ -88,8 +102,8 @@ nome: Acconciature Maschili Dario
 - Non è stato letto alcun sito dell'attività: nessuna pagina ufficiale accessibile da qui.
 
 ## Per la telefonata
-1. «Buongiorno, sono di SDG Agenzia per MyCity: aiutiamo i negozi di Piacenza a farsi trovare online, gratis.»
-2. «Il suo negozio oggi si trova solo in un elenco, senza foto: possiamo farne trenta noi, nel suo negozio, senza costi.»
+1. «Buongiorno, sono di SDG Agenzia per MyCity. Aiutiamo i negozi di Piacenza a farsi trovare da telefono.»
+2. «Il livello gratuito comprende trenta foto e dieci video fatti da noi nel suo negozio.»
 3. «Posso mandarle per email l'analisi che abbiamo preparato, così la guarda con calma?»
 
 ## Tre cose vere per l'email su misura

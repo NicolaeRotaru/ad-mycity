@@ -7,6 +7,20 @@ nome: SARA acconciature
 
 # SARA acconciature (Via Tibini 1a, Piacenza)
 
+> **In due righe.** SARA acconciature, in via Tibini 1a, si trova solo in un elenco: nessun profilo e nessun telefono certi. Conviene proporle il livello Gratis.
+
+## In parole semplici
+Questa è la scheda per la visita o la telefonata a un salone di via Tibini 1a. Dice cosa si sa, cosa manca e cosa proporre. Il titolare non la vedrà mai.
+
+## Cosa cambia per te
+Il nome è comune e online ci sono molti saloni uguali. Per esempio, il profilo di Garlasco non è suo. Chiedi sempre l'indirizzo prima di dare per suo un profilo.
+
+## Cosa devi fare
+Chiedi se ha un sito o un profilo e il telefono da mettere online. Poi proponi 30 foto gratis.
+
+## Cosa non ho verificato
+Non so di quale città siano i due siti «Sara acconciature». Non so se il salone sia ancora aperto.
+
 ## In 30 secondi
 - Parrucchiere in via Tibini 1a, strada corta a senso unico. Un solo elenco lo conferma; nessuna notizia di chiusura, ma anche nessun dato recente.
 - Sito, social, telefono e recensioni non trovati con certezza. Esistono due siti «Sara acconciature» (acconciaturesara.it e .com): non si sa di quale città, forse non sono suoi.
@@ -50,7 +64,7 @@ nome: SARA acconciature
 - Le recensioni di «Sara Tailoring» (sartoria in via Cavour) e di «Sartoria Sara» sono di altre attività: non vanno attribuite.
 
 ## Sito
-- **Livello:** nessuno (non trovato con certezza; se uno dei due siti «Sara» è suo, il livello sarebbe semplice).
+- **Livello:** nessuno. Non trovato con certezza. Se uno dei due siti «Sara» fosse suo, sarebbe semplice.
 - **Giudizio:** i due siti trovati non indicano la città nelle parti viste: chiedere al titolare se uno è suo.
 - **Fonte:** https://acconciaturesara.it/
 
@@ -82,7 +96,7 @@ nome: SARA acconciature
 - **«Sono già su altri siti.»** Allora li collegiamo: stesso nome, stesso indirizzo e stessi orari ovunque.
 
 ## Attenzione
-- Nome molto comune: tanti omonimi in altre città. Non attribuire profili o recensioni senza indirizzo uguale.
+- Nome molto comune: non attribuire profili o recensioni senza indirizzo uguale.
 - Nessun telefono pubblico trovato: non inventarlo.
 - Possibile salone chiuso o cambiato: un solo elenco, nessuna data. Verificare la porta.
 - I due siti «Sara acconciature» (.it e .com) sono frammenti: possono essere di un altro salone.

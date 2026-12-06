@@ -7,6 +7,20 @@ nome: Parruchieri Cuzud
 
 # Parruchieri Cuzud (parrucchiere, Via Roma 298, Piacenza)
 
+> **In due righe.** Un salone quasi invisibile in rete: si parte da zero con la proposta Gratis.
+
+## In parole semplici
+Questa è la scheda per la visita o la telefonata al salone di Via Roma 298. Dice cosa ho trovato online e cosa no. Quasi niente.
+
+## Cosa cambia per te
+Il venditore entra sapendo che non ci sono sito, social né telefono pubblico. Può offrire subito foto, video e un sito, senza costi.
+
+## Cosa devi fare
+Entra, chiedi se il salone è aperto e se esiste un sito o un profilo con altro nome. Poi proponi il livello Gratis.
+
+## Cosa non ho verificato
+Non ho aperto nessuna pagina: ho letto solo gli estratti delle ricerche. Il telefono e gli orari mancano.
+
 ## In 30 secondi
 - Non risulta chiusa né trasferita: gli elenchi la danno ancora in Via Roma 298. Ma non ho trovato nessuna pagina propria, quindi va confermata entrando.
 - Quasi niente online: nessun sito, nessun Instagram, nessuna pagina Facebook, nessun telefono, nessuna recensione fuori da Google. Non trovato non vuol dire che non c'è.
@@ -28,7 +42,7 @@ nome: Parruchieri Cuzud
 | Cosa vende / servizi | non trovato (solo «parrucchiere») | non_trovato | null |
 | Consegne o prenotazioni | non trovato | non_trovato | null |
 
-L'indirizzo compare negli elenchi di vie vicine (pagina di Via Neve, Via Tibini); sono elenchi automatici, non una scheda dell'attività.
+L'indirizzo compare negli elenchi di vie vicine, come Via Neve e Via Tibini. Sono elenchi automatici, non una scheda dell'attività.
 
 ## Cosa ha
 - Un indirizzo in un elenco di vie di Piacenza, con la voce «parrucchiere».
@@ -49,7 +63,7 @@ L'indirizzo compare negli elenchi di vie vicine (pagina di Via Neve, Via Tibini)
 - Negativi: nessuno trovato.
 
 ## Sito
-- Livello: nessuno (non trovato; per la tabella dei servizi si tratta come «da fare», ma chiedi al titolare).
+- Livello: nessuno. Non trovato: chiedi al titolare se esiste.
 - Giudizio: nessuna ricerca mostra un sito. Chiedi se ne ha uno.
 - Fonte: null.
 

@@ -7,8 +7,22 @@ nome: LORANZI
 
 # LORANZI (profumeria e cosmetici, Corso Vittorio Emanuele II, Piacenza)
 
+> **In due righe.** LORANZI è una profumeria storica del Corso, con tre indirizzi discordi negli elenchi. Conviene proporle il livello Gratis.
+
+## In parole semplici
+Questa è la scheda per la visita o la telefonata alla profumeria LORANZI. Dice cosa si sa, cosa manca e cosa proporre. Il titolare non la vedrà mai.
+
+## Cosa cambia per te
+Per esempio, un elenco dice via Cavour 41 e un altro via XX Settembre 149. Controlla di essere davanti al negozio del Corso, al numero 145.
+
+## Cosa devi fare
+Chiedi quale negozio è aperto oggi e se esiste un sito o un profilo che non abbiamo trovato. Poi proponi 30 foto dei prodotti, gratis.
+
+## Cosa non ho verificato
+Non so se il negozio sia ancora aperto: gli elenchi sono vecchi. Non ho trovato orari, sito o profili.
+
 ## In 30 secondi
-- Negozio storico di profumi e cosmetici. Gli elenchi lo chiamano «Profumeria del Corso» al numero 145; altri indirizzi LORANZI esistono (via Cavour 41, via XX Settembre 149): indirizzi discordi.
+- Negozio storico di profumi e cosmetici. Gli elenchi lo chiamano «Profumeria del Corso» al numero 145. Altri indirizzi LORANZI esistono: via Cavour 41 e via XX Settembre 149.
 - Telefono pubblico negli elenchi: 0523 321860. Sito e social non trovati.
 - Nessuna notizia di chiusura, ma gli elenchi sono datati: verificare che sia aperto.
 - Cosa proporre: Gratis. I prodotti sono vendibili su MyCity e ogni foto nuova aiuta.
@@ -30,7 +44,7 @@ nome: LORANZI
 
 ## Cosa ha
 - Una storia lunga: 1940, secondo la pagina https://www.publyswiss.com/portfolio/loranzi/.
-- Un telefono pubblico negli elenchi.
+- Un recapito in elenco: 0523 321860.
 - Un indirizzo in pieno Corso, con 34 attività entro 150 metri (mappa libera).
 
 ## Cosa non ha
@@ -39,7 +53,7 @@ nome: LORANZI
 - Recensioni del negozio: nessuna trovata.
 
 ## Cosa migliorare
-- Un solo indirizzo uguale ovunque: gli elenchi ne danno tre diversi.
+- Un solo indirizzo, uguale in tutti gli elenchi.
 - Foto dei prodotti e della vetrina, oggi assenti online.
 - Orari e telefono in un posto che si trovi subito dal cellulare.
 
@@ -50,7 +64,7 @@ nome: LORANZI
 - I risultati su «Loranzi» riguardano un avvocato, un cantante e una persona di un gruppo civico: non c'entrano.
 
 ## Sito
-- **Livello:** nessuno (non trovato; non vuol dire che non esista).
+- **Livello:** nessuno. Non trovato, ma non vuol dire che non esista.
 - **Giudizio:** nessun sito mostrato dalle ricerche. Se nell'ingresso del negozio c'è un indirizzo web, segnarlo.
 - **Fonte:** nessuna.
 

@@ -7,6 +7,20 @@ nome: Hector Acconciature Di Pancini Hector Sas
 
 # Hector Acconciature (parrucchiere, Via Venturini 8, Piacenza)
 
+> **In due righe.** Salone con telefono e una pagina Facebook, ma senza sito: proposta Gratis.
+
+## In parole semplici
+Questa è la scheda per la visita al salone di Via Venturini 8. Dice cosa ho trovato negli elenchi e cosa manca. Manca il sito.
+
+## Cosa cambia per te
+Il venditore sa che il telefono e la pagina Facebook ci sono. Può offrire sito e foto senza costi, ma non sa se serve uomini o donne.
+
+## Cosa devi fare
+Chiedi se serve uomo, donna o entrambi, e se esiste un sito o Instagram. Poi proponi il Gratis.
+
+## Cosa non ho verificato
+Non ho aperto la pagina Facebook né letto i post. Per esempio, il numero 0523 326339 viene solo da un elenco. Gli orari non li ho trovati.
+
 ## In 30 secondi
 - Non risulta chiuso né trasferito: gli elenchi lo danno in Via Venturini 8. Nessun dato recente, quindi va confermato entrando.
 - La mappa libera dice «senza social e telefono»: sbagliato. Trovati una pagina Facebook e un telefono pubblico negli elenchi. Sito non trovato.
@@ -19,7 +33,7 @@ nome: Hector Acconciature Di Pancini Hector Sas
 ## I dati
 | Voce | Valore | Stato | Fonte |
 |---|---|---|---|
-| Tipo | Parrucchiere (uomo o donna: elenchi discordi) | frammento | https://www.tuttocitta.it/parrucchieri/piacenza/via-venturini |
+| Tipo | Parrucchiere | frammento | https://www.tuttocitta.it/parrucchieri/piacenza/via-venturini |
 | Indirizzo | Via Venturini 8, 29121 Piacenza | da_confermare | https://www.tuttocitta.it/parrucchieri/piacenza/via-venturini |
 | Telefono pubblico | 0523 326339 | da_confermare | https://www.tuttocitta.it/parrucchieri/piacenza/via-venturini |
 | Sito | non trovato | non_trovato | null |
@@ -71,7 +85,7 @@ Il giudizio «debole» viene dai 153 mi piace e dal fatto che non ho trovato alt
 **Gratis.** Il salone ha già un telefono e una pagina Facebook, ma poco altro: il Gratis porta il sito fatto bene, 30 foto e 10 video al mese sul posto. È il modo migliore per vedere se le prenotazioni salgono nelle prime 2-4 settimane. Passa all'Abbonamento da 100 euro (primo mese gratis) se il titolare chiede una storia al giorno.
 
 ## Domande per il titolare
-- Fate parrucchiere uomo, donna o entrambi?
+- Servite uomini, donne o entrambi?
 - Avete un sito o un profilo Instagram che non ho trovato?
 - Quali sono i vostri orari?
 - Da quando siete in Via Venturini 8?
@@ -84,8 +98,8 @@ Il giudizio «debole» viene dai 153 mi piace e dal fatto che non ho trovato alt
 
 ## Attenzione
 - Il nome contiene «Pancini Hector Sas»: va citato solo come insegna, nient'altro.
-- Il telefono viene da un elenco: chiedi se è ancora giusto.
-- Elenchi discordi su uomo o donna: non dirlo al titolare come fatto.
+- Chiedi se il numero è ancora giusto.
+- Gli elenchi dicono uomo oppure donna: non darlo per certo.
 - Può esistere un sito o un profilo con un altro nome: non scrivere che mancano.
 
 ## Per la telefonata

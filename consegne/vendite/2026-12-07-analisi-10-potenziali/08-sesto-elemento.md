@@ -7,6 +7,20 @@ nome: Sesto Elemento
 
 # Sesto Elemento (barbiere, Stradone Farnese 3, Piacenza)
 
+> **In due righe.** Barbiere già forte online: manca solo un sito suo, quindi proposta Gratis.
+
+## In parole semplici
+Questa è la scheda per la visita al barbiere di Stradone Farnese 3. Dice cosa ha online e cosa manca. Gli manca solo un sito suo.
+
+## Cosa cambia per te
+Il venditore entra come per un barbiere, non per un salone donna. Per esempio, il profilo Instagram con circa 1.370 seguaci c'è già.
+
+## Cosa devi fare
+Chiedi l'indirizzo giusto, perché le fonti discordano tra Stradone Farnese 3 e Via Ghittoni 4. Poi proponi il Gratis.
+
+## Cosa non ho verificato
+Non ho aperto nessun profilo. I numeri delle recensioni cambiano da un portale all'altro. Non ho una fonte recente per l'indirizzo.
+
 ## In 30 secondi
 - Non è un parrucchiere per donna: tutte le fonti lo descrivono come barbiere (Sesto Elemento Barber Shop). Sul nome cercato c'è anche uno studio di tatuaggi, altra attività.
 - Indirizzo discorde: una fonte dà Via Francesco Ghittoni 4, le altre Stradone Farnese 3. Recensioni su Fresha fino ad agosto 2026 da Stradone Farnese: pare aperto lì.
@@ -14,23 +28,23 @@ nome: Sesto Elemento
 - Già forte online: proposta Gratis, da aggiornare solo se vuole di più.
 
 ## Il gancio
-«Buongiorno, ho visto il vostro Instagram con le foto dei tagli e le tante recensioni di chi vi prenota online. Vi manca solo un sito vostro dove tutto è in un posto: ve lo facciamo gratis?»
+«Buongiorno, ho visto il vostro Instagram con le foto dei tagli e le tante recensioni di chi vi prenota online. Un sito tutto vostro ve lo facciamo gratis?»
 
 ## I dati
 | Voce | Valore | Stato | Fonte |
 |---|---|---|---|
-| Tipo | Barbiere (barber shop), taglio uomo; Treatwell cita anche taglio donna | da_confermare | https://www.treatwell.it/salone/sesto-elemento-barber-shop/ |
+| Tipo | Barbiere. Treatwell cita anche il taglio donna | da_confermare | https://www.treatwell.it/salone/sesto-elemento-barber-shop/ |
 | Indirizzo | Stradone Farnese 3, Piacenza (altra fonte: Via Francesco Ghittoni 4) | frammento | https://www.fresha.com/it/a/sesto-elemento-barber-shop-piacenza-stradone-farnese-3-z3q8rmoj/all-offer |
 | Telefono pubblico | 329 969 8917 | da_confermare | https://www.facebook.com/SestoElementoBarberShop/ |
 | Sito | non trovato | non_trovato | null |
-| Orari | Treatwell: martedì-sabato 9-19, lunedì e domenica chiuso | da_confermare | https://www.treatwell.it/salone/sesto-elemento-barber-shop/ |
+| Orari | Martedì-sabato 9-19. Lunedì e domenica chiuso | da_confermare | https://www.treatwell.it/salone/sesto-elemento-barber-shop/ |
 | Da quando c'è | Dal 2021 (letto in un estratto di Treatwell) | frammento | https://www.treatwell.it/salone/sesto-elemento-barber-shop/ |
 | Cosa vende / servizi | Taglio uomo, barba, cura del capello | da_confermare | https://zetabarber.it/barbiere/sesto-elemento-barber-shop |
 | Prenotazioni | Telefono e online (Fresha, Treatwell) | da_confermare | https://www.fresha.com/it/a/sesto-elemento-barber-shop-piacenza-stradone-farnese-3-z3q8rmoj/all-offer |
 
 ## Cosa ha
 - Profilo Instagram con circa 1.370 seguaci e circa 60 post (estratto, da verificare).
-- Pagina Facebook del barber shop, con una sezione di video brevi (reels).
+- Pagina Facebook del barber shop, con i reels.
 - Prenotazione online già attiva.
 - Recensioni molto alte su Fresha e Treatwell, molte decine.
 
@@ -44,7 +58,7 @@ nome: Sesto Elemento
 - Foto dei tagli prima e dopo, per far vedere la mano dei barbieri.
 
 ## Reputazione
-- Sintesi: giudizi ottimi su più portali. I numeri variano da una fonte all'altra (Treatwell oltre 650 recensioni; Fresha 46): non citare cifre precise.
+- Sintesi: giudizi ottimi su più portali. Su Treatwell sono oltre 650 e su Fresha 46. Non citare cifre precise.
 - Positivi: puntualità, professionalità, ambiente accogliente (da Treatwell e Fresha).
 - Negativi: nessuno trovato.
 
@@ -57,7 +71,7 @@ nome: Sesto Elemento
 | Canale | Trovato | Livello | Post al mese | Video | Fonte |
 |---|---|---|---|---|---|
 | Instagram | sì (visto solo in un estratto) | da vedere | non letto | non so | https://www.instagram.com/sestoelementobarbershop/ |
-| Facebook | sì (visto solo in un estratto) | da vedere | non letto | sì, c'è una sezione di video brevi | https://www.facebook.com/SestoElementoBarberShop/ |
+| Facebook | sì (visto solo in un estratto) | da vedere | non letto | sì, i reels | https://www.facebook.com/SestoElementoBarberShop/ |
 | TikTok | no | nessuno | non letto | non so | null |
 
 ## Potenziale
@@ -87,8 +101,8 @@ nome: Sesto Elemento
 - Non citare il numero di recensioni: le fonti non concordano.
 
 ## Per la telefonata
-1. «Buongiorno, sono di MyCity: ho visto il vostro Instagram e le ottime recensioni dei vostri clienti.»
-2. «Vi manca un sito tutto vostro: noi lo facciamo gratis, con foto e video fatti da noi sul posto.»
+1. «Buongiorno, sono di MyCity: ho visto le ottime recensioni dei vostri clienti.»
+2. «Noi facciamo gratis un sito per voi, con foto e video fatti sul posto.»
 3. «Posso mandarvi l'analisi per email? Se mi dà lei l'indirizzo, gliela invio.»
 
 ## Tre cose vere per l'email su misura
