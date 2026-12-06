@@ -1,7 +1,7 @@
 {
  "_cosa_e": "🧨 LE MUTAZIONI — i modi in cui ogni fix del cantiere si può rompere apposta, con il test che DEVE diventare rosso. Le esegue cervello/non-vacuita.mjs. Nascono dal passo ④.2 della skill `cantiere`: un test verde dimostra che il codice gira, non che la prova serva a qualcosa. Se rompendo il fix il test resta verde, quella prova non dimostra niente — ed è già successo quattro volte in due giorni.",
  "_come_si_aggiunge": "Una voce per FIX (non per file): { lotto, difetto, nome, file, cerca (il pezzo esatto che rende vero il fix), sostituisci (come sarebbe senza), test }. `cerca` deve essere il cuore del fix: se peschi una riga qualsiasi, misuri la compilazione, non la difesa.",
- "aggiornato": "2026-12-06 01:25",
+ "aggiornato": "2026-12-06 02:08",
  "mutanti": [
   {
    "lotto": 30,
@@ -13365,6 +13365,916 @@
    "sostituisci": "  push:\n    branches-ignore: [main]",
    "test": "cervello/test/prove-dei-video-nella-ci.test.mjs",
    "perche_conta": "Il push diretto su main è la strada che usa il VPS e che nessun altro controlla (collaudo del 5/12, C5)."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "il lancio lungo torna a partire senza prova corta: ogni lavoro conta come corto",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  const lungo = !eCorto(L);",
+   "sostituisci": "  const lungo = false;",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il 5/12/2026 sei lanci lunghi da 24 clip si sono fermati ognuno su un guasto nuovo che il ComfyUI finto non vedeva: circa 1,48 $ prima del settimo tentativo. Senza questa riga si torna a scoprire i guasti della scheda vera pagando un lancio lungo a guasto."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "una prova corta fallita scrive lo stesso prova-corta-ok.json",
+   "file": "creativi/generatore/lancia.mjs",
+   "cerca": "const provaOk = esito === 'riuscito' && !LUNGO && esitoGiro?.provaCorta === true;",
+   "sostituisci": "const provaOk = !LUNGO;",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il 5/12/2026 sei lanci lunghi da 24 clip si sono fermati ognuno su un guasto nuovo che il ComfyUI finto non vedeva: circa 1,48 $ prima del settimo tentativo. Una prova caduta che sblocca il lancio lungo è come non averla fatta."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "una prova corta con la clip in errore vale come riuscita",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "for (const c of L?.clip || []) if (!fatto(e.clip?.[`${c.scena}/v${c.variante}`])) mancano.push(",
+   "sostituisci": "for (const c of L?.clip || []) if (false) mancano.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il 5/12/2026 sei lanci lunghi da 24 clip si sono fermati ognuno su un guasto nuovo che il ComfyUI finto non vedeva: circa 1,48 $ prima del settimo tentativo. Se la clip non è stata fatta, il percorso che costa (Wan sulla scheda vera) non è provato."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "uno script della scheda cambiato dopo la prova corta non la fa rifare",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "    else if (attuale.script[f] !== c.script?.[f]) d.push(",
+   "sostituisci": "    else if (false) d.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il terzo e il quinto guasto del 5/12 (compilatore C, ModelPatcher) stavano in lancio.sh e avvia.sh: uno script cambiato è un rischio nuovo."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "un file di modello mai aperto dalla prova corta (rife426.pth) non la fa rifare",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (maiAperti.length) d.push(",
+   "sostituisci": "  if (false) d.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il sesto guasto del 5/12 era rife426.pth, un file che nessun giro aveva mai aperto."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "un commit nuovo di ComfyUI o dei nodi non fa più rifare la prova corta",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "    if ((attuale.programmi || {})[k] !== (c.programmi || {})[k]) d.push(",
+   "sostituisci": "    if (false) d.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Un commit nuovo cambia il codice che gira sulla scheda: la prova vecchia non dice niente su di lui."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "il lancio lungo può finire su una scheda con meno memoria di quella della prova",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (!(minVramGb * 1000 >= QUOTA_MEMORIA * memProva)) return",
+   "sostituisci": "  if (false) return",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il quarto guasto del 5/12: la RTX 5090 da 32 GB è finita la memoria dove la 6000 Ada da 49 GB reggeva."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "una prova corta scritta a mano, senza la sua riga nel registro, sblocca il lancio lungo",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "      if (!giusta || !riga) {",
+   "sostituisci": "      if (false) {",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "La prova vale perché la scrive solo lancia.mjs dopo un giro vero: un file copiato o scritto a mano non prova niente."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "la catena del credito si ferma all ultima chiusura e perde gli addebiti arrivati dopo",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (finito(creditoAdesso) && out.length) out.push(",
+   "sostituisci": "  if (false) out.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il 5/12/2026 la spesa vera dal credito era 2,80 $ su una firma di 4, mentre le voci lette subito facevano 2,61 $. 0,18 $ sono arrivati fra un noleggio e l altro: senza la lettura di adesso non si vedono."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "il lancio parte anche se spesa + tetto + margine supera la firma",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "    else if (!(imp + tetto + MARGINE_TARDIVO <= conto.firma.tetto_totale + 1e-9)) {",
+   "sostituisci": "    else if (false) {",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "È il freno stesso: la spesa oltre il tetto firmato è un rosso (§14 di video-virali)."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "dopo un tentativo fallito il programma riparte senza una firma nuova",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "(r.fase !== 'aperto' && r.esito === 'fallito')",
+   "sostituisci": "false",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il 5/12 ogni tentativo dopo un fallito aveva la sua firma: senza questa riga un riavvio riparte da solo."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "un noleggio senza riga di chiusura (programma ucciso) non conta come fallito",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": " || (r.fase === 'aperto' && !chiusi.has(r.lancio))",
+   "sostituisci": "",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Un server riavviato a metà lavoro lascerebbe ripartire il lancio successivo senza firma."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "il costo nel registro torna a essere la stima del programma, non il credito",
+   "file": "creativi/generatore/lancia.mjs",
+   "cerca": "  const costo = Number.isFinite(dopo) && !salito ? Math.max(0, Math.round((prima - dopo) * 1e4) / 1e4) : null;",
+   "sostituisci": "  const costo = Math.round(speso() * 1e4) / 1e4;",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il 5/12/2026 la spesa vera dal credito era 2,80 $ su una firma di 4, mentre le voci lette subito facevano 2,61 $. La stima non è la spesa: la spesa la dice il credito."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "la riga aperto non si scrive prima del noleggio",
+   "file": "creativi/generatore/lancia.mjs",
+   "cerca": "  aggiungiRiga(FILE_REGISTRO, { tipo: 'noleggio', fase: 'aperto',",
+   "sostituisci": "  if (false) aggiungiRiga(FILE_REGISTRO, { tipo: 'noleggio', fase: 'aperto',",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Senza la riga aperto un programma ucciso a metà non lascia traccia della spesa."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "le righe del registro tornano con l ora UTC invece di quella di Piacenza",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "JSON.stringify({ quando: timbroOra(), ...riga })",
+   "sostituisci": "JSON.stringify({ quando: new Date().toISOString().slice(0, 16).replace('T', ' '), ...riga })",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Nicola deve sapere al minuto quando è partita ogni spesa, nell ora di Piacenza (regola dell orario)."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "a fine noleggio il conto della sessione non si dice più da solo",
+   "file": "creativi/generatore/lancia.mjs",
+   "cerca": "  try { for (const r of righeConto(contaSpese(leggiRegistro(FILE_REGISTRO).righe), { file: FILE_REGISTRO })) log(r); }",
+   "sostituisci": "  try { }",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il conto dopo ogni spesa evita che il numero vero lo debba chiedere Nicola."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "un registro con righe illeggibili non ferma più il lancio",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (registro.illeggibili.length) motivi.push(",
+   "sostituisci": "  if (false) motivi.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Una riga persa è spesa non contata."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "M1 · una ricarica conta come spesa negativa",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "    if (giu >= 0) speso += giu;",
+   "sostituisci": "    if (true) speso += giu;",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Con una ricarica di 10 $ la spesa della sessione scende di 10 $ e si spende oltre la firma (collaudo del 5/12, S2)."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "M2 · «corto» fino a 30 clip",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "export const MAX_CLIP_CORTO = 2;",
+   "sostituisci": "export const MAX_CLIP_CORTO = 30;",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Un lancio da 24 clip passerebbe per prova corta: è la porta d ingresso del freno 3a."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "M3 · «corto» fino a 10 immagini",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "export const MAX_IMMAGINI_CORTO = 2;",
+   "sostituisci": "export const MAX_IMMAGINI_CORTO = 10;",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Un lavoro da 8 foto passerebbe per prova corta."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "M4 · le clip piene non contano fra i pezzi",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "clip: (L?.clip?.length || 0) + (L?.clip_piene?.length || 0)",
+   "sostituisci": "clip: (L?.clip?.length || 0)",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "La clip piena costa 18 minuti di scheda (5/12): non contarla sottostima il lavoro."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "M5 · clip più lunghe della prova non la fanno rifare",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (!(attuale.fotogrammi_max <= (Number(c.fotogrammi_max) || 0))) d.push(",
+   "sostituisci": "  if (false) d.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Più fotogrammi vogliono più memoria: è il genere del quarto e del quinto guasto del 5/12."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "M6 · tipi di nodo nuovi non la fanno rifare",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (nodiNuovi.length) d.push(",
+   "sostituisci": "  if (false) d.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Un nodo mai fatto girare sulla scheda vera è codice non provato."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "M7 · risoluzione cambiata non la fa rifare",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (JSON.stringify(attuale.risoluzione) !== JSON.stringify(c.risoluzione)) d.push(",
+   "sostituisci": "  if (false) d.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "La risoluzione decide la memoria: è un elemento firmato della configurazione."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "M8 · immagine docker, porta e runtype non contano più",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "for (const k of ['immagine', 'porta', 'runtype']) if",
+   "sostituisci": "for (const k of []) if",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Porta dell host e immagine senza compilatore: le prime cause del 5/12."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "M9 · il giro vale riuscito anche se esito.json non dice «concluso»",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": " && e.stato === 'concluso';",
+   "sostituisci": ";",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Un giro fermato a metà non prova i passi che non ha fatto."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "M10 · una prova senza la foto del suo lavoro vale",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  for (const im of L?.immagini || []) if (!fatto(e.immagini?.[im.scena])) mancano.push(",
+   "sostituisci": "  for (const im of L?.immagini || []) if (false) mancano.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Se la foto non è stata fatta, i modelli delle foto (Qwen) non si sono mai aperti sulla scheda vera."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "M11 · una clip con 0 secondi conta come fatta",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "!x.errore && Number(x.secondi) > 0",
+   "sostituisci": "!x.errore",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Una voce vuota in esito.json non è una clip fatta."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "M12 · la riga della prova non deve dire prova_corta_ok",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": " && r.prova_corta_ok === true && r.impronta === prova.impronta",
+   "sostituisci": " && r.impronta === prova.impronta",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Un lancio lungo riuscito non è una prova corta."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "M13 · la riga della prova non deve dire «riuscito»",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": " && r.esito === 'riuscito' && r.prova_corta_ok",
+   "sostituisci": " && r.prova_corta_ok",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Una prova fallita non sblocca niente."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "M14 · la configurazione della prova non deve tornare con la sua impronta",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "const giusta = improntaDi(prova.configurazione || {}) === prova.impronta;",
+   "sostituisci": "const giusta = true;",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Una prova ritoccata a mano (modelli aggiunti) sbloccherebbe un lancio mai provato."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "M15 · prova senza memoria della scheda = va bene",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (!(memProva > 0)) return 'la prova corta non dice quanta memoria video aveva la scheda: va rifatta';",
+   "sostituisci": "  if (!(memProva > 0)) return null;",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Senza la memoria della prova non si sa su che schede vale."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "M16 · corto se una sola delle due soglie regge",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  return p.clip <= MAX_CLIP_CORTO && p.immagini <= MAX_IMMAGINI_CORTO;",
+   "sostituisci": "  return p.clip <= MAX_CLIP_CORTO || p.immagini <= MAX_IMMAGINI_CORTO;",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "24 clip e 0 foto salterebbero la prova corta."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "M17 · il primo noleggio dopo la firma, ucciso, non conta",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  const dopoFirma = iFirma >= 0 ? righe.slice(iFirma + 1) : righe;",
+   "sostituisci": "  const dopoFirma = iFirma >= 0 ? righe.slice(iFirma + 2) : righe;",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Un riavvio del server farebbe ripartire senza firma."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "M18 (riscritto sul codice nuovo) · una riga del registro che non si legge si salta in silenzio",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "    } catch { illeggibili.push(i + 1); }",
+   "sostituisci": "    } catch { /* saltata in silenzio */ }",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Una riga saltata è spesa non contata: senza tipo, JSON rotto o soldi scritti «50,30», deve fermare il lancio. (La M18 letterale del collaudatore, togliere il controllo del tipo, ora è equivalente: la riga nuova che accetta solo firma, noleggio e lettura rifiuta comunque una riga senza tipo.)"
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "M19 · quota di memoria dal 95% all 89%",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "export const QUOTA_MEMORIA = 0.95;",
+   "sostituisci": "export const QUOTA_MEMORIA = 0.89;",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il quarto guasto del 5/12 era la memoria."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "M20 · 4 centesimi di tolleranza oltre la firma",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "    else if (!(imp + tetto + MARGINE_TARDIVO <= conto.firma.tetto_totale + 1e-9)) {",
+   "sostituisci": "    else if (!(imp + tetto + MARGINE_TARDIVO <= conto.firma.tetto_totale + 0.04)) {",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il confine si misura al centesimo: la firma è un tetto, non un indirizzo."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "M21 · uscita 2 del lavoro vale come riuscita",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "(uscitaLavoro === 0 || uscitaLavoro === 1)",
+   "sostituisci": "(uscitaLavoro !== 3)",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Uscita 2 è tetto superato o uso sbagliato: non è un giro riuscito."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "M22 · un noleggio fallito si scrive «senza_noleggio»",
+   "file": "creativi/generatore/lancia.mjs",
+   "cerca": "const esito = esitoGiro?.riuscito ? 'riuscito' : id ? 'fallito' : 'senza_noleggio';",
+   "sostituisci": "const esito = esitoGiro?.riuscito ? 'riuscito' : 'senza_noleggio';",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Un fallito scritto male non chiede la firma nuova."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "S1 · una firma vale per qualunque lavoro",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  else if (f.lavoro !== lavoro) m.push(",
+   "sostituisci": "  else if (false) m.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il collaudo del 5/12 (S1): con la firma da 4 $ del video dei negozi partiva un reel di un altro cliente, la settimana dopo."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "S1 · una firma scaduta vale ancora",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  else if (adessoMs > scadeMs) m.push(",
+   "sostituisci": "  else if (false) m.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Una firma senza fine è un portafoglio aperto (collaudo del 5/12, S1)."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "S1 · una firma senza scadenza vale",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (!Number.isFinite(scadeMs)) m.push(",
+   "sostituisci": "  if (false) m.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Le firme del 5/12 non hanno scadenza: non devono valere per i lanci di domani."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "S1 · una firma senza lavoro vale",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (!f.lavoro) m.push(",
+   "sostituisci": "  if (false) m.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Le firme del 5/12 non dicono il lavoro: non devono valere per un lavoro nuovo."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "S1 · la firma non si consuma dopo il lancio lungo",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (lungo) m.push(",
+   "sostituisci": "  if (false) m.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Un sì di Nicola vale per un tentativo: dopo il lancio lungo resterebbe spendibile il resto, per sempre."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "S1 · una firma vale per tante prove corte",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  else if (corto && conto.corte.length) m.push(",
+   "sostituisci": "  else if (false) m.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Ogni prova corta costa da 0,6 a 0,75 $ coi tempi del 5/12: una firma per tentativo, non per una serie."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "S1 · la prova corta «<id>-corta» non è più lo stesso lavoro del lancio lungo",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (L?.prova_corta_di) return String(L.prova_corta_di);",
+   "sostituisci": "  if (L?.prova_corta_di) return String(L.id);",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Con la firma del lancio lungo la sua prova corta non partirebbe più: freno che blocca a torto."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "S1 · --firma accetta una firma senza scadenza",
+   "file": "creativi/generatore/lancia.mjs",
+   "cerca": "  if (errScade) fermo(errScade);",
+   "sostituisci": "  if (false) fermo(errScade);",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "La scadenza si chiede quando la firma nasce, non dopo."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "S1 · --firma accetta una firma senza lavoro",
+   "file": "creativi/generatore/lancia.mjs",
+   "cerca": "  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(lavoro)) fermo(",
+   "sostituisci": "  if (false) fermo(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il lavoro si chiede quando la firma nasce, non dopo."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "S1 · una firma può scadere fra un anno",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (ms > adessoMs + GIORNI_FIRMA_MAX * 86400000) return",
+   "sostituisci": "  if (false) return",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Una scadenza lontana è una firma senza scadenza."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "S2 · una ricarica durante il noleggio non si segna e il costo non diventa null",
+   "file": "creativi/generatore/lancia.mjs",
+   "cerca": "  const salito = Number.isFinite(dopo) && dopo - prima >= RUMORE_CREDITO;",
+   "sostituisci": "  const salito = false;",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Collaudo del 5/12 (S2): il noleggio da 1 $ con la ricarica da 10 $ scriveva costo −9 e il secondo lancio passava sopra la firma."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "S2 · una ricarica nella sessione non ferma i lanci",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "    if (conto.ricarica) motivi.push(",
+   "sostituisci": "    if (false) motivi.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Con una ricarica il conto dal credito non regge: si spende oltre la firma senza saperlo."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "S3 · la prova corta vale senza il passaggio pieno",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "    if (!(p && typeof p === 'object' && !p.errore && p.file)) mancano.push(",
+   "sostituisci": "    if (false) mancano.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il passaggio pieno (cfg 4, 20 passi) usa più memoria: è il genere del quarto e del quinto guasto del 5/12."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "S3 · la prova corta vale con l ingrandimento ripiegato su ffmpeg",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "    if (s.ingrandita !== 'seedvr2') mancano.push(",
+   "sostituisci": "    if (!s.ingrandita) mancano.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "SeedVR2 che cade ripiega su ffmpeg in silenzio: la prova direbbe «stessa configurazione» senza averlo mai fatto girare."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "S3 · --prova-corta toglie di nuovo la scena eroe",
+   "file": "creativi/generatore/genera.mjs",
+   "cerca": "      daPreparare = { ...piano, id: `${piano.id}-corta`, varianti: 1, scene: [{ ...s, eroe }, ...(fotoAltrove ? [fotoAltrove] : [])] };",
+   "sostituisci": "      daPreparare = { ...piano, id: `${piano.id}-corta`, varianti: 1, scene: [{ ...s, eroe: false }, ...(fotoAltrove ? [fotoAltrove] : [])] };",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Senza eroe la prova corta non fa mai il passaggio pieno (collaudo del 5/12, S3)."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "S3 · la prova corta non dice più a esegui.py di ingrandire sotto soglia",
+   "file": "creativi/generatore/genera.mjs",
+   "cerca": "      corta = { prova_corta: true, prova_corta_di: piano.id, prova_corta_scena: s.id, ",
+   "sostituisci": "      corta = { prova_corta_di: piano.id, prova_corta_scena: s.id, ",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Nel settimo tentativo SeedVR2 è partito per 1 scena su 8: una scena sola di solito non lo apre."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "S3 · l ingrandimento esce dalla configurazione",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "fotogrammi_max: fotogrammi, ingrandimento: L?.ingrandimento ?? null,",
+   "sostituisci": "fotogrammi_max: fotogrammi, ingrandimento: null,",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "SeedVR2 7B col gruppo 97 è un altro carico sulla scheda: senza questo campo passa per la stessa configurazione."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "S3 · un ingrandimento cambiato non fa rifare la prova",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (JSON.stringify(attuale.ingrandimento ?? null) !== JSON.stringify(c.ingrandimento ?? null)) d.push(",
+   "sostituisci": "  if (false) d.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il gruppo di SeedVR2 decide la memoria."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "S3 · il modello di SeedVR2 non è fra i modelli",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (L?.ingrandimento?.modello) modelli.add(L.ingrandimento.modello);",
+   "sostituisci": "",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il LEGGIMI dice «ogni file di modello»: SeedVR2 è un modello."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "S3 · le impostazioni dei nodi (passi, cfg, batch) non contano",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (impNuove.length) d.push(",
+   "sostituisci": "  if (false) d.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "cfg 6 e 40 passi raddoppiano il lavoro del campionatore per passo: memoria e tempo mai provati."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "S3 · semi e testi contano come impostazioni e bloccano ogni lancio lungo",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "const INPUT_DI_CONTENUTO = new Set(['text', 'seed', 'noise_seed', 'filename_prefix', 'image', 'length']);",
+   "sostituisci": "const INPUT_DI_CONTENUTO = new Set([]);",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Un freno che blocca sempre è un freno che si scavalca: il lancio lungo dello stesso piano deve passare."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "S5 · --prova-corta rifiuta di nuovo le scene da foto vera",
+   "file": "creativi/generatore/genera.mjs",
+   "cerca": "      const eroe = piano.scene.some((x) => x.tipo === 'genera' && x.eroe === true);",
+   "sostituisci": "      if (s.immagine) throw new Uso('scena da foto vera'); const eroe = piano.scene.some((x) => x.tipo === 'genera' && x.eroe === true);",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "I reel dei negozi veri partono dalle loro foto: la prova corta non si potrebbe fare e il lancio lungo resterebbe fermo (collaudo del 5/12, S5)."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "S5 · il comando della prova corta torna con un segnaposto",
+   "file": "creativi/generatore/lancia.mjs",
+   "cerca": "const minimo = Number.isFinite(CREDITO_MIN) ? CREDITO_MIN : Math.max(0, Math.floor(prima - 2));",
+   "sostituisci": "const minimo = Number.isFinite(CREDITO_MIN) ? CREDITO_MIN : '<dollari>';",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Un comando con un segnaposto non porta da nessuna parte (collaudo del 5/12, S5)."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "S6 · niente margine per gli addebiti tardivi",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "export const MARGINE_TARDIVO = 0.05;",
+   "sostituisci": "export const MARGINE_TARDIVO = 0;",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Fra un noleggio e l altro del 5/12 sono arrivati da 0,012 a 0,05 $ dopo la chiusura: senza margine si sfora la firma di qualche centesimo."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "S7 · soldi scritti come testo («49,10») passano",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "      for (const k of SOLDI[r.tipo]) if (r[k] !== undefined && r[k] !== null && !finito(r[k])) throw new Error(`${k} non è un numero`);",
+   "sostituisci": "",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Una riga scritta a mano con la virgola veniva saltata: spesa non contata."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "S10 · la prova corta non scade mai",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "      else if (ore === null || ore > ORE_PROVA) {",
+   "sostituisci": "      else if (false) {",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Su avvia.sh è bloccato solo torch: i pacchetti di oggi non sono quelli della prova di una settimana fa."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "S11 · il lancio lungo noleggia una scheda di un altro tipo",
+   "file": "creativi/generatore/lancia.mjs",
+   "cerca": "  if (GPU_PROVA && o.gpu_name !== GPU_PROVA) saltate.push(",
+   "sostituisci": "  if (false) saltate.push(",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il quarto guasto del 5/12 dipendeva dal tipo di scheda, non solo dalla memoria."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "S11 · i freni non guardano il tipo della scheda scelta",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (schedaScelta && schedaScelta.gpu_name !== prova.scheda.gpu) return",
+   "sostituisci": "  if (false) return",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Seconda difesa sul tipo di scheda, se il filtro delle offerte cambia."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "nome": "S11 · una prova senza il tipo di scheda vale",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (!prova?.scheda?.gpu) return",
+   "sostituisci": "  if (false) return",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Senza il tipo non si sa su che schede vale la prova."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "N4 · una ricarica sotto 1 $ non si vede più",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "export const RUMORE_CREDITO = 0.01;",
+   "sostituisci": "export const RUMORE_CREDITO = 1;",
+   "perche_conta": "Il 5/12/2026 la spesa vera dal credito era 2,80 $ su una firma di 4. Una ricarica di 50 centesimi durante un noleggio ne abbassa il costo dal credito: senza vederla la firma si sfora in silenzio."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "N17 · la firma vale anche per un lavoro che allunga il suo nome",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  else if (f.lavoro !== lavoro) m.push(",
+   "sostituisci": "  else if (!lavoro.startsWith(f.lavoro)) m.push(",
+   "perche_conta": "La firma di Nicola è per UN lavoro (S1 del 5/12). Con il confronto per inizio, la firma di «lancio-accesa» spende anche su «lancio-accesa-natale», un video che lui non ha visto."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "D1 · il lancio lungo dopo una sessione nuova non conta la prova corta che lo sblocca",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "...(firma && provaLancio ? [provaLancio] : [])]);",
+   "sostituisci": "...[]]);",
+   "perche_conta": "Secondo collaudo, n7: con --nuova-sessione fra la prova corta e il lancio lungo il tentativo costava 0,70 + 3,45 = 4,15 $ su una firma da 4, e il conto diceva «restano 0,50»."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "D1 · freniDiSpesa non passa la prova del lancio lungo al conto",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "provaLancio: lungo && prova?.lancio ? prova.lancio : null });",
+   "sostituisci": "provaLancio: null });",
+   "perche_conta": "La firma copre tutto il tentativo: senza la prova corta nel conto, una sessione nuova la fa sparire e il lancio lungo spende come se fosse gratis."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "D1 · dopo il lancio lungo il conto dimentica la prova corta di prima della sessione",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  const usate = new Set([...nSess.filter((r) => r.tipo === 'noleggio' && r.prova_lancio).map((r) => r.prova_lancio), ",
+   "sostituisci": "  const usate = new Set([",
+   "perche_conta": "Il conto da dire a Nicola dopo la spesa: senza la prova corta dice «restano» soldi che non ci sono (secondo collaudo: «restano 0,50» dopo 4,15 $ su 4)."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "D1 · la prova corta della stessa sessione si conta due volte",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  const provaFuori = [...usate].filter((l) => !inSess.has(l)).map(",
+   "sostituisci": "  const provaFuori = [...usate].map(",
+   "perche_conta": "Contata due volte, la prova corta blocca a torto un lancio lungo che sta nella firma: una firma in più da chiedere a Nicola per niente."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "D1 · una prova corta senza costo dal credito non usa il suo tetto",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": ": r && finito(r.tetto) ? r.tetto : null",
+   "sostituisci": ": null",
+   "perche_conta": "Una prova corta con una ricarica dentro non ha costo dal credito (S2): il suo tetto è il limite vero, senza il quale il tentativo non si può contare."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "D1 · una prova corta di costo ignoto conta zero e il lancio parte",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "    else if (conto.provaIgnota) motivi.push(",
+   "sostituisci": "    else if (false) motivi.push(",
+   "perche_conta": "Zero cose misurate non è un verde: una prova corta di cui non si sa il costo non può valere zero dentro la firma."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "D1 · sopra la firma il conto scrive «Restano 0.00» invece di dirlo",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (conto.oltre) r.push(",
+   "sostituisci": "  if (false) r.push(",
+   "perche_conta": "Il secondo collaudo: 4,15 $ spesi su una firma da 4 e il conto diceva «restano». Lo sforamento deve arrivare a Nicola scritto."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "D3 · un lancio senza nessuna macchina torna a consumare la firma",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "    if (vuoti.has(r.lancio)) continue;",
+   "sostituisci": "",
+   "perche_conta": "lancia.mjs dice che le offerte economiche spariscono in pochi secondi: ogni tentativo senza macchina chiederebbe a Nicola una firma per niente."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "D4 · il comando della prova corta torna a preferire la scena con la foto generata, anche più corta",
+   "file": "creativi/generatore/lancia.mjs",
+   "cerca": "sort((a, b) => ((fot[b[0]] || 0) - (fot[a[0]] || 0)) || (conFoto.has(b[0]) - conFoto.has(a[0]))",
+   "sostituisci": "sort((a, b) => (conFoto.has(b[0]) - conFoto.has(a[0])) || ((fot[b[0]] || 0) - (fot[a[0]] || 0))",
+   "perche_conta": "Secondo collaudo, n6c: col piano misto il comando diceva «--prova-corta portico», una prova da ~0,6 $ che non sblocca mai il lancio lungo (73 fotogrammi contro 57)."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "D4 · la prova corta da foto vera non fa più la foto generata di un'altra scena",
+   "file": "creativi/generatore/genera.mjs",
+   "cerca": "      const fotoAltrove = s.immagine ? piano.scene.find(",
+   "sostituisci": "      const fotoAltrove = false ? piano.scene.find(",
+   "perche_conta": "Senza la foto generata la prova non apre i modelli Qwen, e il lancio lungo del piano misto la fa rifare per sempre (secondo collaudo, n6c)."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "D4 · la scena «solo foto» della prova corta torna ad avere clip e giudizio",
+   "file": "creativi/generatore/lib/lavoro.mjs",
+   "cerca": "  const generate = piano.scene.filter((s) => s.tipo === 'genera' && !soloFoto.has(s.id));",
+   "sostituisci": "  const generate = piano.scene.filter((s) => s.tipo === 'genera');",
+   "perche_conta": "Con le clip anche della seconda scena la prova non è più corta (3 clip): diventa un lancio lungo che chiede a sua volta una prova."
+  },
+  {
+   "lezione": "L-2026-1205-10",
+   "difetto": "freno-prova-corta",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "D4 · la foto chiave della scena «solo foto» non si prepara",
+   "file": "creativi/generatore/lib/lavoro.mjs",
+   "cerca": "  for (const s of piano.scene.filter((x) => x.tipo === 'genera' && soloFoto.has(x.id) && !x.immagine)) {",
+   "sostituisci": "  for (const s of []) {",
+   "perche_conta": "Senza la foto i modelli delle foto restano fuori dalla prova, e il lancio lungo del piano misto non parte mai."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "D5 · il «-corta» si toglie di nuovo due volte (anche da prova_corta_di)",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  if (L?.prova_corta_di) return String(L.prova_corta_di);",
+   "sostituisci": "  if (L?.prova_corta_di) return String(L.prova_corta_di).replace(/-corta$/, '');",
+   "perche_conta": "Secondo collaudo, S1-corta: la prova corta del piano «lancio-accesa-corta» passava con la firma di «lancio-accesa», cioè la firma si spende su un altro video."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "D5 · un piano lungo che si chiama «x-corta» passa con la firma di «x»",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  return L?.prova_corta === true ? id.replace(/-corta$/, '') : id;",
+   "sostituisci": "  return id.replace(/-corta$/, '');",
+   "perche_conta": "Secondo collaudo: un lancio lungo «altro-lavoro-corta» passava con la firma di «altro-lavoro». La firma vale per un lavoro, col suo nome intero."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "D5 · --firma toglie di nuovo il «-corta» all'id scritto a mano",
+   "file": "creativi/generatore/lancia.mjs",
+   "cerca": "  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(lavoro)) fermo(",
+   "sostituisci": "  lavoro = lavoro.replace(/-corta$/, '');\n  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(lavoro)) fermo(",
+   "perche_conta": "Nicola firma «lancio-accesa-corta» e la riga dice «lancio-accesa»: la firma scritta non è più quella che lui ha dato."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "la spesa della sessione torna a essere la somma delle voci invece della catena del credito",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  const impegnato = sessione.speso + provaFuori",
+   "sostituisci": "  const impegnato = sommaVoci + provaFuori",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Il 5/12/2026 la spesa vera dal credito era 2,80 $ su una firma di 4, mentre le voci lette subito facevano 2,61 $. Le voci perdono gli addebiti tardivi: col loro conto si sfora la firma."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "nome": "S2 · --spese dice misurato anche con una ricarica",
+   "file": "creativi/generatore/lancia.mjs",
+   "cerca": " && !conto.ricarica && !conto.oltre ? 0 : 2);",
+   "sostituisci": " && !conto.oltre ? 0 : 2);",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "perche_conta": "Non misurato non è verde (AR-322): con una ricarica il numero è sbagliato."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "R1 · una salita del credito subito dopo un noleggio chiuso non ferma più (le «ripartenze» tornano)",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "    else if (-giu >= RUMORE_CREDITO) ricariche.push(",
+   "sostituisci": "    else if (-giu >= RUMORE_CREDITO && !String(lett[i - 1].cosa).startsWith('dopo ')) ricariche.push(",
+   "perche_conta": "Terzo collaudo, R1: una spesa che il registro non vede cade fra due noleggi, poi arriva una ricarica. Se la salita dopo un noleggio chiuso non ferma, il lancio spende 3,35 $ su una firma da 2,50 senza che il conto lo dica."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "R1 · una salita vista solo dalla lettura di adesso non ferma",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "    else if (-giu >= RUMORE_CREDITO) ricariche.push(",
+   "sostituisci": "    else if (-giu >= RUMORE_CREDITO && lett[i].cosa !== 'adesso') ricariche.push(",
+   "perche_conta": "La ricarica fatta fra la prova corta e il lancio lungo si vede solo nella lettura del credito al lancio: ignorarla è il caso del secondo collaudo (n7) con la spesa nascosta di R1."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "R4 · --spese esce 0 anche con la spesa oltre la firma",
+   "file": "creativi/generatore/lancia.mjs",
+   "cerca": " && !conto.ricarica && !conto.oltre ? 0 : 2);",
+   "sostituisci": " && !conto.ricarica ? 0 : 2);",
+   "perche_conta": "Terzo collaudo, R4: con «OLTRE LA FIRMA» --spese usciva 0, e chi guarda solo l'uscita (il giro, un altro programma) non si accorge dello sforamento."
+  },
+  {
+   "lezione": "L-2026-1205-07",
+   "difetto": "freno-registro-spese",
+   "test": "cervello/test/freni-vast.test.mjs",
+   "nome": "R4 · «oltre la firma» solo da mezzo dollaro in su",
+   "file": "creativi/generatore/lib/freni.mjs",
+   "cerca": "  const oltre = !!firma && impegnato > firma.tetto_totale + 0.005;",
+   "sostituisci": "  const oltre = !!firma && impegnato > firma.tetto_totale + 0.5;",
+   "perche_conta": "Il 5/12 la firma era 4 $ e la spesa 2,80: uno sforamento di 40 centesimi su 2,50 è il 16% in più, e deve arrivare a Nicola scritto."
   }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",

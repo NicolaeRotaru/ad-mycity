@@ -9,7 +9,8 @@
 // Il collaudo indipendente del 5/12 ha bocciato la prima versione: firma senza lavoro né scadenza (S1), ricarica che abbassava la
 // spesa (S2), prova corta senza passaggio pieno né SeedVR2 (S3), 19 mutanti su 22 vivi (S4), foto vere bloccate (S5). Qui c'è un caso
 // per ognuno, e per ogni mutante del collaudatore. Il secondo collaudo (promossi con riserve) ha aggiunto D1, D3, D4, D5 e i due
-// mutanti vivi N4 e N17: hanno un caso ciascuno, segnato col suo nome.
+// mutanti vivi N4 e N17; il terzo R1-R4 (le «ripartenze» dopo una ricarica a macchine spente lasciavano sforare: tolte). Hanno un
+// caso ciascuno, segnato col suo nome.
 //
 // COSA CONTROLLA, rigiocando lancia.mjs vero contro un vast.ai e un ponte n8n finti, più le funzioni di lib/freni.mjs una per una:
 //  3a · il lancio lungo senza prova corta non noleggia (uscita 5, zero PUT) e stampa il comando della prova corta, senza segnaposti;
@@ -20,9 +21,9 @@
 //       sblocca davvero; «corto» vuol dire al più 2 clip E al più 2 immagini.
 //  3b · ogni noleggio scrive «aperto» e «chiuso» (ora di Piacenza, scheda, motivo, credito prima e dopo, costo DAL CREDITO); la firma
 //       vale per un lavoro, fino a un'ora, per un tentativo (una prova corta e un lancio lungo); la spesa è la catena del credito e
-//       con tetto e 0,05 $ di margine sta nella firma, prova corta compresa anche oltre una sessione nuova; una ricarica a macchine
-//       spente fa ripartire il conto, una con la macchina accesa (anche sotto 1 $) lo rende non misurabile e ferma tutto fino a una
-//       firma nuova; un lancio senza macchina non consuma la firma; la firma non vale per un nome che allunga il suo;
+//       con tetto e 0,05 $ di margine sta nella firma, prova corta compresa anche oltre una sessione nuova, e oltre la firma --spese
+//       esce 2; una ricarica, a macchine accese o spente e anche sotto 1 $, rende la spesa non misurabile e ferma tutto fino a una
+//       firma con --nuova-sessione; un lancio senza macchina non consuma la firma; la firma non vale per un nome che allunga il suo;
 //       dopo un fallito o un programma ucciso, anche il primo dopo la firma, serve una firma nuova; soldi scritti come testo o righe
 //       senza tipo fermano il lancio; il registro vero ricostruito dai log del 5/12 dà 2,80 $ dal credito e 2,61 $ di voci.
 //
@@ -725,59 +726,65 @@ describe('3b · la firma, il registro delle spese, il conto dal credito', () => 
     assert.equal(F.MARGINE_TARDIVO, 0.05);
   });
 
-  test('una ricarica a macchine spente fra la prova corta e il lancio lungo non ferma, e la prova corta resta nel conto della firma (D1)', async () => {
-    // il caso del secondo collaudo (n7): firma da 4 $, prova corta da 0,70 $, poi Nicola ricarica 10 $ con nessuna macchina accesa
+  test('una ricarica a macchine spente fra la prova corta e il lancio lungo ferma e chiede --nuova-sessione; con la firma nuova la prova corta resta nel conto (D1, R1)', async () => {
+    // il caso del secondo collaudo (n7): firma da 4 $, prova corta da 0,70 $, poi Nicola ricarica 10 $ con nessuna macchina accesa.
+    // Il terzo collaudo (R1) ha mostrato che far ripartire il conto qui lascia sforare: nel buco fra due noleggi può cadere una spesa che
+    // il registro non vede, e la ricarica la copre. Quindi si ferma, come ogni salita del credito.
     const gen = copiaGeneratore(), corto = preparaCorto(gen), lungo = preparaLungo(gen);
     assert.equal((await firma(gen, { dollari: '4' })).codice, 0);
     S = nuovo({ credito: 30, costo: 0.7 });
     assert.equal((await lancia(gen, VIA(corto, '1'))).codice, 0);
     S.credito += 10;
     riparti({ costo: 2.75 });
-    // 0,70 della prova + 0,05 per la ricarica + 3,30 + 0,05 = 4,10 > 4: la ricarica non ha cancellato la prova corta dal conto
-    const r1 = await lancia(gen, VIA(lungo, '3.3', ['--min-vram', '31']));
+    const r1 = await lancia(gen, VIA(lungo, '3', ['--min-vram', '31']));
     assert.equal(r1.codice, 5, r1.uscita);
     assert.equal(noleggi(), 0);
     assert.equal(motivi(r1.uscita), 1, r1.uscita);
-    assert.match(r1.uscita, /speso finora 0\.70 \$ .*\+ 0\.05 \$ per 1 ricarica\/e a macchine spente .*= 4\.10 \$: oltre la firma di 4\.00 \$\. Puoi lanciare con --tetto 3\.2 /);
-    assert.doesNotMatch(r1.uscita, /^\s+\d\. .*--nuova-sessione/m, 'una ricarica a macchine spente non chiede una sessione nuova');
-    const r2 = await lancia(gen, VIA(lungo, '3', ['--min-vram', '31']));
-    assert.equal(r2.codice, 0, r2.uscita);
+    assert.match(r1.uscita, /il credito è salito nella sessione \(\+10\.00 \$.*Serve una firma nuova di Nicola con --nuova-sessione/);
+    assert.equal((await firma(gen, { dollari: '4', nota: 'Nicola alle 01:00: «ho ricaricato, riparti con 4 $»', extra: ['--nuova-sessione'] })).codice, 0);
+    // la sessione nuova non toglie la prova corta dal conto: 0,70 + 3,30 + 0,05 = 4,05 > 4
+    const r2 = await lancia(gen, VIA(lungo, '3.3', ['--min-vram', '31']));
+    assert.equal(r2.codice, 5, r2.uscita);
+    assert.equal(noleggi(), 0);
+    assert.equal(motivi(r2.uscita), 1, r2.uscita);
+    assert.match(r2.uscita, /speso finora 0\.00 \$ .*\+ 0\.70 \$ della prova corta del .*fatta prima di questa sessione .*= 4\.05 \$: oltre la firma di 4\.00 \$\. Puoi lanciare con --tetto 3\.25 /);
+    const r3 = await lancia(gen, VIA(lungo, '3.25', ['--min-vram', '31']));
+    assert.equal(r3.codice, 0, r3.uscita);
     assert.equal(noleggi(), 1);
-    assert.match(r2.uscita, /Freni di spesa: via libera .*impegnato sulla firma 0\.75 \$/);
-    assert.match(r2.uscita, /Il credito è salito a macchine spente \(\+10\.00 \$/);
-    assert.match(r2.uscita, /SPESA DELLA SESSIONE, DAL CREDITO: 3\.45 \$/);
-    assert.match(r2.uscita, /Restano 0\.45 \$ della firma da 4\.00 \$/, '4 − 0,70 − 2,75 − 0,05 per la ricarica − 0,05 di margine');
+    assert.match(r3.uscita, /Freni di spesa: via libera .*impegnato sulla firma 0\.70 \$ \(speso nella sessione 0\.00 \$ dal credito, 0\.70 \$ della prova corta di prima della sessione\)/);
+    assert.match(r3.uscita, /SPESA DELLA SESSIONE, DAL CREDITO: 2\.75 \$/);
+    assert.match(r3.uscita, /Più la prova corta del .*0\.70 \$ dal credito/);
+    assert.match(r3.uscita, /Restano 0\.50 \$ della firma da 4\.00 \$/, '4 − 0,70 − 2,75 − 0,05 di margine');
     const s = await lancia(gen, ['--spese']);
     assert.equal(s.codice, 0, s.uscita);
   });
 
-  test('le salite del credito: a macchine spente il conto riparte, con una macchina accesa o senza saperlo ferma; anche sotto 1 $ (D1, N4)', () => {
+  test('ogni salita del credito ferma: durante un noleggio, fra due noleggi a macchine spente, senza sapere com\'era; anche sotto 1 $ (D1, R1-R3, N4)', () => {
     const f = firmaRiga({ tetto_totale: 4 });
     const ap = (lancio, prima) => ({ tipo: 'noleggio', fase: 'aperto', lancio, quando: '2026-12-05 10:00', lavoro: 'lancio-accesa', corto: true, credito_prima: prima });
     const ch = (lancio, prima, dopo, o = {}) => ({ tipo: 'noleggio', fase: 'chiuso', lancio, quando: '2026-12-05 10:30', lavoro: 'lancio-accesa', corto: true, credito_prima: prima, credito_dopo: dopo, costo: Math.max(0, prima - dopo), esito: 'riuscito', uscita: 0, ...o });
-    const vicino = (x, y, cosa) => assert.ok(Math.abs(x - y) < 1e-9, `${cosa}: ${x} invece di ${y}`);
-    // fra un noleggio chiuso (macchina distrutta) e il prossimo: una ricarica che non nasconde niente
-    const k = F.contaSpese([f, ap('a', 12), ch('a', 12, 11.3), ap('b', 21.3), ch('b', 21.3, 18.55)]);
-    assert.deepEqual([k.ricarica, k.sessione.ripartenze.length], [false, 1]);
-    vicino(k.sessione.speso, 3.45, 'la catena'); vicino(k.impegnato, 3.5, 'più 0,05 per la ricarica'); vicino(k.resta, 0.45, 'resta');
-    const adesso = F.contaSpese([f, ap('a', 12), ch('a', 12, 11.3)], { creditoAdesso: 21.3 });
-    assert.deepEqual([adesso.ricarica, adesso.sessione.ripartenze.length], [false, 1], 'anche con la lettura di adesso');
-    // la stessa salita dopo un noleggio che ha lasciato una macchina accesa (uscita 4): ferma
-    assert.equal(F.contaSpese([f, ap('a', 12), ch('a', 12, 11.3, { uscita: 4 })], { creditoAdesso: 21.3 }).ricarica, true);
-    // dopo un noleggio aperto e mai chiuso (programma ucciso): la macchina può essere accesa, ferma
-    assert.equal(F.contaSpese([f, ap('a', 12), ch('a', 12, 11.3), ap('b', 11.3)], { creditoAdesso: 21.3 }).ricarica, true);
-    // senza sapere com'era prima (la prima lettura della sessione): ferma
-    assert.equal(F.contaSpese([f, { tipo: 'lettura', quando: '2026-12-05 09:30', credito: 12 }], { creditoAdesso: 21.3 }).ricarica, true);
-    // dentro un noleggio, anche ricostruito senza la riga «aperto»: ferma
-    assert.equal(F.contaSpese([f, ch('a', 12, 11.3), ch('b', 11.3, 11.8)]).ricarica, true);
-    // N4: una ricarica piccola, 0,50 $, durante il noleggio si vede e ferma; a macchine spente si vede e riparte
-    const piccola = F.contaSpese([f, ap('a', 12), ch('a', 12, 12.5)]);
-    assert.equal(piccola.ricarica, true);
-    vicino(piccola.sessione.ricariche[0].piu, 0.5, 'la salita');
-    assert.equal(F.contaSpese([f, ap('a', 12), ch('a', 12, 11.3)], { creditoAdesso: 11.8 }).sessione.ripartenze.length, 1);
+    const ferma = (righe, o, cosa) => { const k = F.contaSpese(righe, o); assert.equal(k.ricarica, true, cosa); return k; };
+    // R1: fra due noleggi chiusi e spenti, una ricarica può coprire una spesa che il registro non vede
+    ferma([f, ap('a', 12), ch('a', 12, 11.3), ap('b', 21.3), ch('b', 21.3, 18.55)], {}, 'fra due noleggi, a macchine spente');
+    ferma([f, ap('a', 12), ch('a', 12, 11.3)], { creditoAdesso: 21.3 }, 'con la lettura di adesso');
+    // R3: una riga «chiuso» scritta a mano, senza «uscita», non vale come «macchine spente»
+    const { uscita, ...senzaUscita } = ch('a', 12, 10.5);
+    ferma([f, ap('a', 12), senzaUscita], { creditoAdesso: 20 }, 'dopo una chiusura scritta a mano');
+    ferma([f, ap('a', 12), ch('a', 12, 11.3, { uscita: 4 })], { creditoAdesso: 21.3 }, 'dopo una macchina rimasta accesa');
+    ferma([f, ap('a', 12), ch('a', 12, 11.3), ap('b', 11.3)], { creditoAdesso: 21.3 }, 'dopo un «aperto» mai chiuso');
+    ferma([f, { tipo: 'lettura', quando: '2026-12-05 09:30', credito: 12 }], { creditoAdesso: 21.3 }, 'senza sapere com\'era prima');
+    ferma([f, ch('a', 12, 11.3), ch('b', 11.3, 11.8)], {}, 'dentro un noleggio ricostruito senza «aperto»');
+    // N4: una ricarica piccola, 0,50 $, si vede e ferma, durante il noleggio e fra due noleggi
+    const piccola = ferma([f, ap('a', 12), ch('a', 12, 12.5)], {}, '0,50 $ durante il noleggio');
+    assert.ok(Math.abs(piccola.sessione.ricariche[0].piu - 0.5) < 1e-9);
+    assert.equal(piccola.sessione.speso, 0, 'una salita non è una spesa negativa');
+    ferma([f, ap('a', 12), ch('a', 12, 11.3)], { creditoAdesso: 11.8 }, '0,50 $ fra due noleggi');
     // sotto il centesimo è rumore
     const rumore = F.contaSpese([f, ap('a', 12), ch('a', 12, 11.3)], { creditoAdesso: 11.305 });
-    assert.deepEqual([rumore.sessione.ricariche.length, rumore.sessione.ripartenze.length], [0, 0]);
+    assert.deepEqual([rumore.ricarica, rumore.sessione.ricariche.length], [false, 0]);
+    // la ricarica ferma i lanci, prova corta o lungo che sia
+    const fr = F.freniDiSpesa({ registro: { righe: [f, ap('a', 12), ch('a', 12, 11.3)], illeggibili: [] }, creditoAdesso: 21.3, tetto: 1, L: { clip: [{}], immagini: [] }, minVramGb: 31 });
+    assert.match(fr.motivi.join('\n'), /il credito è salito nella sessione \(\+10\.00 \$.*--nuova-sessione/);
   });
 
   test('la firma copre tutto il tentativo: la prova corta fatta prima di una sessione nuova conta, una volta sola (D1)', () => {
@@ -807,6 +814,19 @@ describe('3b · la firma, il registro delle spese, il conto dal credito', () => 
     const salita = { ...corta, costo: null, credito_dopo: 12.5, credito_salito: true };
     vicino(F.contaSpese([f1, salita, f2], { provaLancio: 'pc' }).impegnato, 1, 'il tetto della prova');
     assert.match(freni([f1, { ...salita, tetto: undefined }, f2], 1), /non dice né il costo né il tetto/);
+  });
+
+  test('oltre la firma il conto lo scrive e --spese esce 2, non 0 (R4)', async () => {
+    const gen = copiaGeneratore();
+    const f = firmaRiga({ tetto_totale: 2.5 });
+    const n = (lancio, prima, dopo) => ({ tipo: 'noleggio', fase: 'chiuso', lancio, quando: '2026-12-05 10:30', lavoro: 'lancio-accesa', corto: lancio === 'c', tetto: 1.7, credito_prima: prima, credito_dopo: dopo, costo: Math.round((prima - dopo) * 1e4) / 1e4, esito: 'riuscito', uscita: 0 });
+    scriviRegistro(gen, [f, n('c', 30, 29.3), n('l', 29.3, 27.1)]); // 0,70 + 2,20 = 2,90 su 2,50: il lungo ha speso oltre il suo tetto
+    const s = await lancia(gen, ['--spese']);
+    assert.equal(s.codice, 2, s.uscita);
+    assert.match(s.uscita, /OLTRE LA FIRMA: impegnati 2\.90 \$ su una firma da 2\.50 \$, 0\.40 \$ in più/);
+    assert.doesNotMatch(s.uscita, /Restano/);
+    assert.equal(F.contaSpese([f, n('c', 30, 29.3), n('l', 29.3, 27.1)]).oltre, true);
+    assert.equal(F.contaSpese([f, n('c', 30, 29.3), n('l', 29.3, 27.85)]).oltre, false, '2,15 su 2,50 non è oltre');
   });
 
   test('un lancio in cui vast.ai non dà nessuna macchina non consuma la firma (D3)', () => {

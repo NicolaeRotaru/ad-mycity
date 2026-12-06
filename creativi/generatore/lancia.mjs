@@ -28,8 +28,8 @@
 //      dopo, costo dal credito); prima di ogni lancio serve la firma di Nicola per QUESTO lavoro e non scaduta, che vale per un
 //      tentativo (una prova corta e poi un lancio lungo); la spesa della sessione DAL CREDITO + --tetto + 0,05 $ di addebiti tardivi
 //      deve stare nella firma, e la firma copre tutto il tentativo (anche la prova corta di prima di una sessione nuova); dopo un
-//      tentativo fallito o interrotto, o una ricarica con una macchina accesa, serve una firma nuova (una ricarica a macchine
-//      spente no: il conto riparte da lì). Rifiuto = uscita 5, prima di noleggiare.
+//      tentativo fallito o interrotto, o una ricarica (a macchine accese o spente, anche fra la prova corta e il lancio lungo),
+//      serve una firma nuova. Rifiuto = uscita 5, prima di noleggiare.
 //   node lancia.mjs --firma <dollari> --lavoro <id del piano, o la cartella del lavoro> --scade "AAAA-MM-GG HH:MM" --nota "<la frase di Nicola>" [--nuova-sessione]
 //                                         scrive la firma nel registro (il tetto totale della sessione; scade al più fra 7 giorni)
 //   node lancia.mjs --spese               spesa della sessione e del giorno, dal credito (uscita 2 = non misurata)
@@ -128,8 +128,8 @@ if (ha('stato')) {
   process.exit(0);
 }
 // --spese (3b): quanto è stato speso nella sessione della firma in vigore e oggi, DAL CREDITO (non sommando le voci). Solo il file:
-// niente rete. Uscita 0 = conto fatto · 2 = registro assente, illeggibile, senza letture o con una ricarica nella sessione
-// (⚪: non misurato non vuol dire zero).
+// niente rete. Uscita 0 = conto fatto · 2 = registro assente, illeggibile, senza letture, con una ricarica nella sessione
+// (⚪: non misurato non vuol dire zero) o con la spesa OLTRE LA FIRMA (chi guarda solo l'uscita deve accorgersene: terzo collaudo, R4).
 if (ha('spese')) {
   const reg = leggiRegistro(FILE_REGISTRO);
   if (!reg.esiste) { console.log(`⚪ Il registro delle spese non c'è (${FILE_REGISTRO}): nessuna spesa misurata.`); process.exit(2); }
@@ -137,11 +137,12 @@ if (ha('spese')) {
   console.log(`Spese su vast.ai · registro ${FILE_REGISTRO} (${reg.righe.length} righe)`);
   for (const r of righeConto(conto, { file: FILE_REGISTRO, dettaglio: true })) console.log(r);
   if (reg.illeggibili.length) console.log(`⚠️ ${reg.illeggibili.length} righe del registro non si leggono (righe ${reg.illeggibili.join(', ')}): il conto qui sopra può essere basso.`);
-  process.exit(conto.firma && conto.sessione.n && !reg.illeggibili.length && !conto.ricarica ? 0 : 2);
+  process.exit(conto.firma && conto.sessione.n && !reg.illeggibili.length && !conto.ricarica && !conto.oltre ? 0 : 2);
 }
 // --firma (3b): scrive nel registro il tetto totale firmato da Nicola, per UN lavoro e fino a un'ora (S1 del collaudo del 5/12: una
 // firma senza lavoro né scadenza era un portafoglio aperto). Vale per un tentativo: la prova corta e il lancio lungo che la seguono.
-// Di serie continua la sessione di prima (le spese già fatte restano contate); --nuova-sessione la fa ripartire da zero.
+// Di serie continua la sessione di prima (le spese già fatte restano contate); --nuova-sessione la fa ripartire da zero, ma la prova
+// corta che sblocca il lancio lungo resta nel conto della firma.
 if (ha('firma')) {
   const tetto = leggiTetto(arg('firma'));
   const nota = arg('nota', '');
@@ -373,7 +374,7 @@ if (freni.motivi.length) {
     fermo(testo, 5);
   }
   log(`Con --via NON partirebbe. ${testo}`);
-} else log(`Freni di spesa: via libera (${freni.lungo ? `lancio lungo, prova corta del ${PROVA?.quando} sulla stessa configurazione e su una ${PROVA?.scheda?.gpu}` : 'prova corta'}; firma del ${freni.conto.firma?.quando} per «${freni.conto.firma?.lavoro}», fino al ${freni.conto.firma?.scade}; impegnato sulla firma ${dollari(freni.conto.impegnato)} (speso nella sessione ${dollari(freni.conto.sessione.speso)} dal credito${freni.conto.tardiviNascosti ? `, ${dollari(freni.conto.tardiviNascosti)} per le ricariche a macchine spente` : ''}${freni.conto.provaFuori.length ? `, ${dollari(freni.conto.provaFuori.reduce((s, p) => s + p.costo, 0))} della prova corta di prima della sessione` : ''}) + questo lancio fino a ${TETTO} $ + 0,05 $ di addebiti tardivi ≤ firma di ${freni.conto.firma?.tetto_totale} $).`);
+} else log(`Freni di spesa: via libera (${freni.lungo ? `lancio lungo, prova corta del ${PROVA?.quando} sulla stessa configurazione e su una ${PROVA?.scheda?.gpu}` : 'prova corta'}; firma del ${freni.conto.firma?.quando} per «${freni.conto.firma?.lavoro}», fino al ${freni.conto.firma?.scade}; impegnato sulla firma ${dollari(freni.conto.impegnato)} (speso nella sessione ${dollari(freni.conto.sessione.speso)} dal credito${freni.conto.provaFuori.length ? `, ${dollari(freni.conto.provaFuori.reduce((s, p) => s + p.costo, 0))} della prova corta di prima della sessione` : ''}) + questo lancio fino a ${TETTO} $ + 0,05 $ di addebiti tardivi ≤ firma di ${freni.conto.firma?.tetto_totale} $).`);
 if (!VIA) { log('Solo preventivo: niente noleggiato, niente speso. Per noleggiare aggiungi --via (🔴 spesa vera: serve la firma di Nicola).'); process.exit(0); }
 
 // ---------- 4. il noleggio vero ----------

@@ -279,3 +279,9 @@ del sito (`cervello/prediagnosi.mjs`), dove un testo pubblicato per sbaglio non 
     lei, quindi la prova era verde e il workflow era rotto. *Cura: nel workflow la shell si scrive
     (`shell: bash` dà `bash --noprofile --norc -e -o pipefail {0}`); la prova ricava la shell dal YAML come fa
     GitHub, non la sceglie lei.*
+47. **La comodità aggiunta che apre un buco nel freno.** *(Aggiunta del 6/12, dal terzo collaudo dei freni di vast.ai.)*
+    Il costruttore, oltre a quanto chiesto, ha fatto ripartire il conto dopo una ricarica a macchine spente, per non
+    chiedere a Nicola una firma in più. Ma una ricarica nel buco fra due noleggi copre anche una spesa che il registro
+    non vede: 3,35 $ spesi su una firma da 2,50, senza nessun avviso. *Cura: in un freno di spesa ogni salita del
+    credito ferma, e riparte solo con una firma. Una comodità che allenta un freno di soldi si chiede prima, non si
+    aggiunge in un giro di riparazione.*

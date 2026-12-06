@@ -1,6 +1,6 @@
 {
  "data": "2026-07-03 06:28",
- "aggiornato": "2026-12-06 00:29",
+ "aggiornato": "2026-12-06 02:08",
  "lezioni": [
   {
    "id": "L-2026-0814-002",
@@ -12515,7 +12515,7 @@
    "id": "L-2026-1205-07",
    "data": "2026-12-05 22:10",
    "nato": "2026-12-05",
-   "ultima_conferma": "2026-12-05 22:10",
+   "ultima_conferma": "2026-12-06 02:08",
    "stato": "attiva",
    "confidenza": 0.85,
    "evidenze": 3,
@@ -12528,7 +12528,8 @@
    ],
    "caso_studio_nicola": true,
    "testo": "**Dopo ogni spesa, il totale letto dal credito, senza aspettare la domanda.** Il 4/12 Nicola ha chiesto «dimmi quanto hai consumato per fare il video», il 5/12 «quanto hai speso su vast in totale dall'inizio della sessione e in cosa». I conti non tornavano: la somma delle voci faceva 2,72 $, il credito diceva 2,80 $ spesi su 4; il settimo tentativo valeva 1,30 $ in un posto e 1,32 $ in un altro.",
-   "regola": "Dopo ogni noleggio: costo del pezzo e totale della sessione, letto dal credito (fa fede il credito, non la somma delle voci). Freno non costruito (debito): un registro delle spese scritto da lancia.mjs, con il tetto totale."
+   "regola": "Dopo ogni noleggio: costo del pezzo e totale della sessione, letto dal credito (fa fede il credito, non la somma delle voci). Il freno (6/12): lancia.mjs scrive ogni noleggio in creativi/generatore/registro-spese.jsonl e rifiuta un lancio che porterebbe la sessione oltre la firma di Nicola (--firma, tetto totale, scadenza). Ogni salita del credito ferma e chiede una firma con --nuova-sessione; `lancia.mjs --spese` dà il conto ed esce 2 oltre la firma.",
+   "gate": "cervello/test/freni-vast.test.mjs"
   },
   {
    "id": "L-2026-1205-08",
@@ -12573,7 +12574,7 @@
    "id": "L-2026-1205-10",
    "data": "2026-12-05 22:10",
    "nato": "2026-12-05",
-   "ultima_conferma": "2026-12-05 22:10",
+   "ultima_conferma": "2026-12-06 02:08",
    "stato": "attiva",
    "confidenza": 0.9,
    "evidenze": 7,
@@ -12586,7 +12587,8 @@
    ],
    "caso_studio_nicola": false,
    "testo": "**Una prova pagata corta, presto, invece di ore di prove sul finto.** Il generatore è stato provato solo su un ComfyUI finto (73 più 44 prove). Il 5/12 i primi sei tentativi sulla scheda vera si sono fermati ognuno su un guasto nuovo: la porta, il registro, il compilatore C, la memoria della 5090, il ModelPatcher, il file rife426.pth. Circa 1,48 $ prima del settimo, riuscito (1,32 $); 2,80 $ spesi su 4.",
-   "regola": "Prima di un lancio lungo, un noleggio di pochi centesimi che avvia ComfyUI, apre ogni file di modello, fa una foto e una clip. Dopo un tentativo fallito ci si ferma: una firma per tentativo, dentro il tetto totale. Standard: video-virali §14. Freno non costruito (debito): lancia.mjs che rifiuta --via senza una prova corta riuscita sullo stesso ComfyUI."
+   "regola": "Prima di un lancio lungo, un noleggio di pochi centesimi che avvia ComfyUI, apre ogni file di modello, fa una foto e una clip. Dopo un tentativo fallito ci si ferma: una firma per tentativo, dentro il tetto totale. Standard: video-virali §14. Il freno (6/12): lancia.mjs non parte per un lancio lungo senza una prova corta riuscita dello stesso lavoro nelle ultime 48 ore (`genera.mjs prepara … --prova-corta`), e la firma vale per una prova corta più un lancio lungo, poi è consumata. La prova corta vera costa 0,62-0,73 $, non pochi centesimi: la sua taglia la decide Nicola.",
+   "gate": "cervello/test/freni-vast.test.mjs"
   },
   {
    "id": "L-2026-1205-11",

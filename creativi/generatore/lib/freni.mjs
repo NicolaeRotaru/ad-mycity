@@ -25,9 +25,10 @@
 //       - dopo un tentativo fallito o interrotto serve una firma nuova;
 //       - spesa della sessione + tetto di questo lancio + 0,05 $ di addebiti tardivi ≤ tetto firmato. La firma copre TUTTO il tentativo:
 //         la prova corta che sblocca il lancio lungo conta anche se sta prima di una sessione nuova (collaudo del 5/12, D1);
-//       - una ricarica a macchine spente, fra un noleggio chiuso e il prossimo, non ferma: il conto riparte da lì e tiene 0,05 $ per gli
-//         addebiti tardivi che può nascondere (D1). Se il credito sale con una macchina accesa, o senza saperlo, la spesa non si misura
-//         più: serve una firma con --nuova-sessione;
+//       - se il credito è salito nella sessione (una ricarica, a macchine accese o spente) la spesa non si misura più: serve una firma con
+//         --nuova-sessione. Anche fra la prova corta e il lancio lungo: nel buco fra due noleggi può cadere una spesa che il registro
+//         non vede (un'altra copia della repo, una macchina rimasta accesa, vast.ai usato a mano), e una ricarica la coprirebbe (terzo
+//         collaudo del 5-6/12, R1: 3,35 $ su una firma da 2,50 con le «ripartenze», che per questo sono state tolte);
 //       - un lancio in cui vast.ai non ha dato nessuna macchina non consuma la firma (D3).
 //
 // Le funzioni sono pure, salvo quelle che dicono nel nome che leggono o scrivono un file (leggi…, aggiungiRiga, scriviProva, configurazione
@@ -264,47 +265,38 @@ export function rigaFirma(tettoTotale, nota, { lavoro, scade, nuovaSessione = fa
 }
 
 /**
- * Le letture del credito, nell'ordine in cui sono avvenute (l'ordine del file: è append-only). Ogni lettura dice anche `aSpente`: se
- * dalla lettura di prima a questa nessuna macchina era accesa. È vero solo dopo la chiusura di un noleggio che ha spento tutto (riga
- * «chiuso» con uscita diversa da 4) e finché non si apre il noleggio dopo; al primo giro non si sa, quindi è falso.
+ * Le letture del credito, nell'ordine in cui sono avvenute (l'ordine del file: è append-only).
  * `creditoAdesso`, se c'è, chiude l'elenco con la lettura di adesso (solo se ce n'è già almeno una).
  */
 export function letture(righe, creditoAdesso = null) {
   const aperti = new Set(), out = [];
-  let spente = false; // da quando è stata letta l'ultima lettura, le macchine sono rimaste spente?
-  const metti = (x) => { out.push({ ...x, aSpente: spente }); };
   for (const r of righe) {
-    if (r.tipo === 'lettura' && finito(r.credito)) metti({ quando: r.quando, credito: r.credito, cosa: r.nota || 'lettura del credito' });
+    if (r.tipo === 'lettura' && finito(r.credito)) out.push({ quando: r.quando, credito: r.credito, cosa: r.nota || 'lettura del credito' });
     else if (r.tipo === 'noleggio' && r.fase === 'aperto') {
       aperti.add(r.lancio);
-      if (finito(r.credito_prima)) metti({ quando: r.quando, credito: r.credito_prima, cosa: `prima di ${r.lancio}`, lancio: r.lancio });
-      spente = false; // da qui la macchina si noleggia
+      if (finito(r.credito_prima)) out.push({ quando: r.quando, credito: r.credito_prima, cosa: `prima di ${r.lancio}` });
     } else if (r.tipo === 'noleggio') {
-      if (!aperti.has(r.lancio) && finito(r.credito_prima)) metti({ quando: r.inizio || r.quando, credito: r.credito_prima, cosa: `prima di ${r.lancio}`, lancio: r.lancio });
-      spente = false;
-      if (finito(r.credito_dopo)) metti({ quando: r.quando, credito: r.credito_dopo, cosa: `dopo ${r.lancio}`, lancio: r.lancio });
-      spente = r.uscita !== 4; // uscita 4 = una macchina è rimasta accesa
+      if (!aperti.has(r.lancio) && finito(r.credito_prima)) out.push({ quando: r.inizio || r.quando, credito: r.credito_prima, cosa: `prima di ${r.lancio}` });
+      if (finito(r.credito_dopo)) out.push({ quando: r.quando, credito: r.credito_dopo, cosa: `dopo ${r.lancio}` });
     }
   }
-  if (finito(creditoAdesso) && out.length) metti({ quando: timbroOra(), credito: creditoAdesso, cosa: 'adesso' });
+  if (finito(creditoAdesso) && out.length) out.push({ quando: timbroOra(), credito: creditoAdesso, cosa: 'adesso' });
   return out;
 }
 /**
- * La spesa dalla catena del credito: la somma delle DISCESE fra letture successive. Una salita non è una spesa, e si divide in due:
- * - a macchine spente (dopo un noleggio chiuso e spento, prima del prossimo): una ricarica che non nasconde nessun noleggio. Il conto
- *   riparte da lì; può nascondere solo gli addebiti tardivi del noleggio prima, e per quelli contaSpese mette 0,05 $ (`ripartenze`);
- * - con una macchina accesa, o quando non si sa: una ricarica che può nascondere un costo. Il conto non regge più (`ricariche`).
- * Collaudo del 5/12, D1: prima ogni salita fermava tutto, e Nicola ricarica proprio fra un tentativo e l'altro.
+ * La spesa dalla catena del credito: la somma delle DISCESE fra letture successive. Una salita non è una spesa: è una ricarica, e il
+ * conto dal credito non regge più, che le macchine fossero accese o spente. Una ricarica nel buco fra due noleggi copre qualunque
+ * spesa che il registro non vede (terzo collaudo, R1-R3): per questo ogni salita ferma, e si riparte solo con una firma nuova.
  */
 export function catena(lett) {
   let speso = 0;
-  const ricariche = [], ripartenze = [];
+  const ricariche = [];
   for (let i = 1; i < lett.length; i++) {
     const giu = lett[i - 1].credito - lett[i].credito;
     if (giu >= 0) speso += giu;
-    else if (-giu >= RUMORE_CREDITO) (lett[i].aSpente === true ? ripartenze : ricariche).push({ quando: lett[i].quando, piu: -giu });
+    else if (-giu >= RUMORE_CREDITO) ricariche.push({ quando: lett[i].quando, piu: -giu });
   }
-  return { speso, ricariche, ripartenze, da: lett[0]?.credito ?? null, a: lett.at(-1)?.credito ?? null, n: lett.length };
+  return { speso, ricariche, da: lett[0]?.credito ?? null, a: lett.at(-1)?.credito ?? null, n: lett.length };
 }
 
 /**
@@ -350,12 +342,12 @@ export function contaSpese(righe, { creditoAdesso = null, oggi = giornoPiacenza(
     return { lancio: l, quando: r?.quando ?? null, costo: r && finito(r.costo) ? r.costo : r && finito(r.tetto) ? r.tetto : null, misurato: !!r && finito(r.costo) };
   });
   const provaIgnota = provaFuori.some((p) => p.costo === null);
-  // quanto della firma è già impegnato: la catena, più 0,05 $ per ogni ricarica a macchine spente (può nascondere gli addebiti tardivi
-  // del noleggio prima), più la prova corta fuori sessione
-  const tardiviNascosti = sessione.ripartenze.length * MARGINE_TARDIVO;
-  const impegnato = sessione.speso + tardiviNascosti + provaFuori.reduce((s, p) => s + (p.costo ?? 0), 0);
+  // quanto della firma è già impegnato: la catena, più la prova corta fuori sessione. Sopra la firma = `oltre` (il conto lo scrive e
+  // --spese esce 2: terzo collaudo, R4)
+  const impegnato = sessione.speso + provaFuori.reduce((s, p) => s + (p.costo ?? 0), 0);
   const resta = firma ? firma.tetto_totale - impegnato - MARGINE_TARDIVO : null;
-  return { firma, da, sessione, sommaVoci, noleggiSess, giorno, oggi, falliti, lunghi, corte, resta, impegnato, tardiviNascosti, provaFuori, provaIgnota, ricarica: sessione.ricariche.length > 0 };
+  const oltre = !!firma && impegnato > firma.tetto_totale + 0.005;
+  return { firma, da, sessione, sommaVoci, noleggiSess, giorno, oggi, falliti, lunghi, corte, resta, impegnato, oltre, provaFuori, provaIgnota, ricarica: sessione.ricariche.length > 0 };
 }
 
 /** Le righe da dire a Nicola dopo ogni spesa (e con --spese). Il numero vero è quello dal credito. */
@@ -371,17 +363,16 @@ export function righeConto(conto, { file, dettaglio = false } = {}) {
   if (!s.n) { r.push('⚪ Nessuna lettura del credito dopo la firma: spesa della sessione non misurata (non vuol dire zero).'); return r; }
   r.push(`Somma delle voci (credito letto subito dopo ogni noleggio): ${dl(conto.sommaVoci)} su ${conto.noleggiSess.length} noleggi.`);
   if (conto.ricarica) {
-    r.push(`⚪ SPESA DELLA SESSIONE NON MISURABILE DAL CREDITO: il credito è salito ${s.ricariche.length} volta/e (${s.ricariche.map((x) => `+${dl(x.piu)} alle ${x.quando}`).join(', ')}), una ricarica? Le discese fanno ${dl(s.speso)}, ma una ricarica durante un noleggio ne nasconde il costo. Ricontrolla su console.vast.ai; per spendere ancora serve una firma con --nuova-sessione, e il conto ripartirà dal credito letto al lancio dopo.`);
+    r.push(`⚪ SPESA DELLA SESSIONE NON MISURABILE DAL CREDITO: il credito è salito ${s.ricariche.length} volta/e (${s.ricariche.map((x) => `+${dl(x.piu)} alle ${x.quando}`).join(', ')}), una ricarica? Le discese fanno ${dl(s.speso)}, ma una ricarica, durante un noleggio o fra due, può nasconderne il costo. Ricontrolla su console.vast.ai; per spendere ancora serve una firma con --nuova-sessione, e il conto ripartirà dal credito letto al lancio dopo.`);
     return r;
   }
   r.push(`SPESA DELLA SESSIONE, DAL CREDITO: ${dl(s.speso)} (da ${s.da.toFixed(4)} a ${s.a.toFixed(4)} $, ${s.n} letture). È il numero da dire a Nicola.`);
   const scarto = s.speso - conto.sommaVoci;
   if (scarto >= 0.005) r.push(`La differenza (${dl(scarto)}) sono gli addebiti che vast.ai fa dopo la lettura di chiusura, fra un noleggio e l'altro, più gli arrotondamenti delle voci: vale il credito.`);
-  if (s.ripartenze.length) r.push(`Il credito è salito a macchine spente (${s.ripartenze.map((x) => `+${dl(x.piu)} alle ${x.quando}`).join(', ')}): una ricarica fra un noleggio e l'altro, che non nasconde nessun noleggio. Il conto riparte da lì; per gli addebiti tardivi che può nascondere ne tengo ${dl(conto.tardiviNascosti)}.`);
   for (const p of conto.provaFuori) r.push(`Più la prova corta del ${p.quando ?? '?'} (lancio ${p.lancio}), fatta prima di questa sessione: il lancio lungo che sblocca è lo stesso tentativo, e la firma copre anche lei. ${p.costo === null ? 'Il suo costo non si legge.' : `${dl(p.costo)}${p.misurato ? ' dal credito' : ', il suo tetto: il costo dal credito non c\'è'}.`}`);
   if (conto.impegnato - s.speso >= 0.005) r.push(`Impegnato sulla firma: ${dl(conto.impegnato)}.`);
   // sopra la firma non si scrive «Restano 0.00»: lo si dice (secondo collaudo, n7: 0,70 + 3,45 = 4,15 $ su una firma da 4 $)
-  if (conto.impegnato > f.tetto_totale + 0.005) r.push(`⚠️ OLTRE LA FIRMA: impegnati ${dl(conto.impegnato)} su una firma da ${dl(f.tetto_totale)}, ${dl(conto.impegnato - f.tetto_totale)} in più. Un noleggio ha speso più del suo --tetto: dillo a Nicola e guarda console.vast.ai.`);
+  if (conto.oltre) r.push(`⚠️ OLTRE LA FIRMA: impegnati ${dl(conto.impegnato)} su una firma da ${dl(f.tetto_totale)}, ${dl(conto.impegnato - f.tetto_totale)} in più. Un noleggio ha speso più del suo --tetto: dillo a Nicola e guarda console.vast.ai.`);
   else r.push(`Restano ${dl(centesimiGiu(conto.resta))} della firma da ${dl(f.tetto_totale)} (tolti ${dl(MARGINE_TARDIVO)} per gli addebiti che vast.ai fa dopo la chiusura).`);
   r.push(`Oggi (${conto.oggi}): ${conto.giorno.n ? `${dl(conto.giorno.speso)} dal credito` : 'nessuna lettura'}.`);
   return r;
@@ -441,12 +432,11 @@ export function freniDiSpesa({ registro, creditoAdesso, tetto, L, attuale, prova
   else {
     motivi.push(...controllaFirma(conto, { lavoro, corto: !lungo, adessoMs }));
     const speso = conto.sessione.speso, imp = conto.impegnato;
-    if (conto.ricarica) motivi.push(`il credito è salito nella sessione (${conto.sessione.ricariche.map((x) => `+${dl(x.piu)} alle ${x.quando}`).join(', ')}) con una macchina accesa, o senza sapere se lo era: una ricarica così può nascondere quanto è stato speso, e il conto dal credito non regge più. Serve una firma nuova di Nicola con --nuova-sessione: il conto ripartirà dal credito letto al prossimo lancio.`);
+    if (conto.ricarica) motivi.push(`il credito è salito nella sessione (${conto.sessione.ricariche.map((x) => `+${dl(x.piu)} alle ${x.quando}`).join(', ')}): una ricarica nasconde quanto è stato speso (anche fra due noleggi, a macchine spente: lì può cadere una spesa che il registro non vede), e il conto dal credito non regge più. Serve una firma nuova di Nicola con --nuova-sessione: il conto ripartirà dal credito letto al prossimo lancio, e la prova corta che sblocca il lancio lungo resta nel conto.`);
     else if (conto.provaIgnota) motivi.push(`la prova corta che sblocca questo lancio (lancio ${conto.provaFuori.filter((p) => p.costo === null).map((p) => p.lancio).join(', ')}) è fuori dalla sessione e la sua riga non dice né il costo né il tetto: la firma copre tutto il tentativo, prova corta compresa, e così non so quanto ne resta. Rifai la prova corta dentro questa sessione.`);
     else if (!(imp + tetto + MARGINE_TARDIVO <= conto.firma.tetto_totale + 1e-9)) {
       const resta = centesimiGiu(conto.firma.tetto_totale - imp - MARGINE_TARDIVO);
       const pezzi = [`speso finora ${dl(speso)} (dal credito, dal ${conto.da})`];
-      if (conto.tardiviNascosti) pezzi.push(`${dl(conto.tardiviNascosti)} per ${conto.sessione.ripartenze.length} ricarica/e a macchine spente (possono nascondere gli addebiti tardivi del noleggio prima)`);
       for (const p of conto.provaFuori) pezzi.push(`${dl(p.costo)} della prova corta del ${p.quando ?? '?'}, fatta prima di questa sessione (la firma copre tutto il tentativo, prova corta compresa)`);
       motivi.push(`${pezzi.join(' + ')} + questo lancio fino a ${dl(tetto)} + ${dl(MARGINE_TARDIVO)} di addebiti tardivi = ${dl(imp + tetto + MARGINE_TARDIVO)}: oltre la firma di ${dl(conto.firma.tetto_totale)}. Puoi lanciare con --tetto ${resta} al massimo, oppure chiedere a Nicola una firma più alta.`);
     }
