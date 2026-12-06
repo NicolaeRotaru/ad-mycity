@@ -238,11 +238,14 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-1.56.1-${{ runner.os }}
 
+      # tsx, a versione fissa: le mutazioni sulle prove .mts del Pannello si lanciano con
+      # `npx --no-install tsx` (cervello/esecuzione-prova.mjs, AR-865). Senza, ogni lotto che tocca
+      # pannello/src/lib/store.ts o lavoro-negozio.ts esce ⚪ su sei mutazioni di AR-801 (misurato il 6/12).
       - name: Dipendenze del Pannello, browser per le prove a schermo, chi esegue le prove in bash
         run: |
           npm --prefix pannello ci > "$RUNNER_TEMP/dipendenze.log" 2>&1 &
           dipendenze=$!
-          ( npm i -g playwright@1.56.1 && playwright install --with-deps chromium ) > "$RUNNER_TEMP/browser.log" 2>&1 &
+          ( npm i -g playwright@1.56.1 tsx@4.23.15 && playwright install --with-deps chromium ) > "$RUNNER_TEMP/browser.log" 2>&1 &
           browser=$!
           esito=0
           wait "$dipendenze" || { echo "::error::npm --prefix pannello ci non è andato a buon fine"; esito=1; }
