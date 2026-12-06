@@ -78,6 +78,26 @@ export function senzaRimandoFinale(testo = "") {
 }
 
 
+// 6/12/2026 — L'INTESTAZIONE DELL'ARCHIVIO NON SI RICOPIA. Fra l'intestazione e la prima carta
+// dell'archivio non c'è un `---`: il divisore qui sotto le dava come UN blocco solo, e la pulizia
+// riscriveva quella testa vecchia come se fosse parte della carta, mentre sopra ne metteva una nuova.
+// Una copia in più a ogni passata, in silenzio: il 6/12 su main ce n'erano 25 (circa 10.000 caratteri
+// che nessuno legge). Qui si tolgono le righe dell'intestazione generata, solo prima della prima carta.
+const RIGHE_INTESTAZIONE_ARCHIVIO = [
+  /^# 🗄️ Archivio — le card già chiuse\s*$/,
+  /^> Le card approvate o annullate finiscono qui/,
+  /^> del cancello \(200\.000 caratteri\)\. La coda viva è in/,
+  /^> Ultima pulizia: /,
+  /^> Le card non si buttano: si spostano\./,
+];
+export function senzaIntestazioneArchivio(blocco) {
+  const righe = blocco.split('\n');
+  const primaCarta = righe.findIndex((r) => /^###?\s/.test(r));
+  if (primaCarta <= 0) return blocco;
+  const testa = righe.slice(0, primaCarta).filter((r) => !RIGHE_INTESTAZIONE_ARCHIVIO.some((re) => re.test(r)));
+  return [...testa, ...righe.slice(primaCarta)].join('\n');
+}
+
 // AR-445 — il corpo sta dentro `main()` e parte solo se questo file è il programma lanciato.
 // Senza la guardia, `import`arlo lo ESEGUE: chi volesse provarne una funzione si ritroverebbe la
 // coda di Nicola riscritta sotto i piedi. È la regola che il cancello fa rispettare a ogni lotto,
@@ -217,7 +237,7 @@ function main() {
   const archivioVecchio = existsSync(ARCHIVIO) ? readFileSync(ARCHIVIO, 'utf8') : '';
   const blocchiArchiviati = archivioVecchio
     .split(/\n---\n/)
-    .map((b) => b.trim())
+    .map((b) => senzaIntestazioneArchivio(b).trim())
     .filter((b) => /^###?\s/m.test(b) && !/^tipo:\s*archivio-azioni/m.test(b));
   const archivedAlready = blocchiArchiviati.length;
 
