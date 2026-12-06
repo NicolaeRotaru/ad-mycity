@@ -2766,3 +2766,14 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **La scelta:** il 327 resta al Caffè, perché è nato prima e Nicola l'ha già approvato con «ok 327» alle 00:28 del 6/12. Il tablet non era ancora approvato: diventa la carta 329. Il 329 non era usato né su main né nelle richieste aperte.
 - **Dove:** la carta del tablet e il suo rimando nella carta 328 in `AZIONI-IN-ATTESA.md`, e la riga dello schermo in `LAVORO-APERTO.md`.
 - **Perché 🟢:** cambia solo un numero, prima che Nicola lo usi. Si annulla in un minuto.
+
+## 2026-12-06 14:04 — Il controllo del listino impara i due punti: un'etichetta può solo fare nostra una cifra 🟡
+- **Il problema:** in una frase come «Abbonamento: 120 € al mese» il controllo dei prezzi non capiva di chi era la cifra. Una cifra vecchia passava come se fosse di un concorrente. Nicola ha detto «Continua»: insegnare al controllo i due punti.
+- **Com'è andata:** cinque versioni e quattro collaudi di un tester indipendente. Ogni collaudo ha trovato frasi vecchie che passavano verdi. Ogni volta la regola è stata stretta di nuovo.
+- **La regola finale:** l'etichetta prima dei due punti può solo rendere nostra una cifra. Non la toglie mai al giudizio. Una cifra resta del concorrente solo se il concorrente è nella stessa parentesi o fuori da tutte. Così ogni cambio rispetto a prima va verso il rosso: nessuna frase vecchia può diventare verde per colpa di questa modifica.
+- **La velocità:** la prima versione era lenta su righe con tante parentesi aperte (13 secondi su 500 pezzi). Ora 2.000 pezzi passano in un quarto di secondo. Una prova lo tiene sotto i 2 secondi.
+- **I rossi accettati:** frasi oneste come «Glovo: il 30% su ogni ordine» diventano rosse. Chi scrive un testo vero deve scrivere «Glovo prende il 30%». È il prezzo per non far passare le cifre nostre vecchie.
+- **I buchi che restano:** «I conti del negozio: 120 € al mese e Glovo vi prende il 30%» passa verde. Passava verde anche prima. Sono scritti nel codice, per chi lo riprende.
+- **Sul milione di frasi del vault:** cambiano 4 risultati, tutti rossi giusti. Il controllo sui file veri dà lo stesso risultato di prima, riga per riga.
+- **Il documento dell'offerta ai negozi** arrivato con la richiesta 1226 parlava ancora del listino vecchio. Ora dice: gratis con limite, oppure l'abbonamento a 100 euro col primo mese gratis.
+- **Perché 🟡:** cambia uno strumento della macchina che decide cosa è rosso. Vale con l'unione, che Nicola ha chiesto stamattina.
