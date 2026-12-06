@@ -1,26 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-06 01:36",
+  "aggiornato": "2026-12-06 12:43",
   "scansioni": [
-    {
-      "quando": "2026-09-08 11:30",
-      "casa": "marketplace",
-      "dimensione": "dati-analytics",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "L'indirizzo d'ingresso intero esce dalla porta dei flag, dove il filtro nuovo non arriva",
-        "La misura che parte dal server e' una seconda porta verso lo stesso raccoglitore, senza nessuna rete",
-        "La rete guarda gli indirizzi, non un dato personale nudo"
-      ],
-      "nota": "perimetro del lotto gravi del sito; i reperti gia riparati dentro il lotto non sono contati qui",
-      "file": {
-        "lib/analytics/filmato-senza-dati-personali.ts": "9e421e0a324e",
-        "lib/analytics/posthog.tsx": "d7ce32f07ee9"
-      }
-    },
     {
       "quando": "2026-09-08 11:30",
       "casa": "marketplace",
@@ -7782,6 +7763,20 @@
       "nota": "",
       "file": {
         "cervello/riparazione-sessioni.mjs": "93ce8c2c1926"
+      }
+    },
+    {
+      "quando": "2026-12-06 12:43",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/housekeeping-azioni.mjs": "971f12f35da4"
       }
     }
   ]
