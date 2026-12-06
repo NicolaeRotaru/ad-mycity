@@ -4688,9 +4688,9 @@
     "pilastro": "Errori che ti costano clienti",
     "obiettivo": "commenti",
     "titolo": "Storia 2 · Da febbraio ci pensiamo noi",
-    "gancio": "Quiz: quante foto al mese fa SDG nel",
+    "gancio": "Quiz: SDG, versione gratis: quante foto al mese?",
     "storia": {
-      "testo": "Quiz: quante foto al mese fa SDG nel gratis?",
+      "testo": "Quiz: SDG, versione gratis: quante foto al mese?",
       "adesivo": "quiz",
       "adesivo_testo": "Foto gratis al mese",
       "opzioni": [
@@ -4724,9 +4724,9 @@
     "pilastro": "Diagnosi in un minuto",
     "obiettivo": "messaggi",
     "titolo": "Storia 3 · Da febbraio ci pensiamo noi",
-    "gancio": "Da febbraio ci pensiamo noi. Primo mese gratis,",
+    "gancio": "Da febbraio ci pensiamo noi, gratis per sempre.",
     "storia": {
-      "testo": "Da febbraio ci pensiamo noi. Primo mese gratis, nessun vincolo. Scrivi DIAGNOSI.",
+      "testo": "Da febbraio ci pensiamo noi, gratis per sempre. Oppure l'abbonamento, col primo mese gratis. Nessun vincolo. Scrivi DIAGNOSI.",
       "adesivo": "nessuno",
       "adesivo_testo": null,
       "opzioni": null,

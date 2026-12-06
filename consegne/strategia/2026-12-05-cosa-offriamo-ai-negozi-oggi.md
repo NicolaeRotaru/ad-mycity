@@ -22,7 +22,7 @@ La prima è **MyCity, il negozio online della città**. Entrare è gratis. Il ne
 La seconda sono **i servizi di SDG**, la nostra agenzia. Dal 5/12 verso le 23:00 vale il listino nuovo di Nicola, in due livelli.
 
 - **Gratis, per sempre, con un limite al mese:** una storia al giorno, 15 contenuti, 30 foto e 10 video.
-- **L'abbonamento, uno solo:** 100 euro al mese, e vale 10 volte la versione gratis: 300 storie, 150 contenuti, 300 foto e 100 video. Anche lui ha un limite al mese (tabella firmata da Nicola il 06/12/2026 alle 23:05). Il primo mese è gratis, una volta sola per attività.
+- **L'abbonamento, uno solo:** 100 euro al mese, e vale 10 volte la versione gratis. Anche lui ha un limite al mese, nella tabella firmata da Nicola il 06/12/2026 alle 23:05. Le storie sono fino a 300 al mese, i contenuti fino a 150 al mese. SDG fa fino a 300 foto al mese e 100 video. Il primo mese è gratis, una volta sola per attività.
 
 Le tre fasce di prima, Base, Business e Premium, non si vendono più.
 
