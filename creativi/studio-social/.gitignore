@@ -3,3 +3,6 @@ output/
 foto-ai/
 assets/schermate/
 voci/prova-*/
+
+# fotogrammi delle clip vere preparati da prepara_v3.py o genera-video.mjs: si rifanno, pesano (5/12/2026)
+video-ai/

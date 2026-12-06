@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-05 23:55
+aggiornato: 2026-12-06 01:15
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**Tropico: 5 contenuti di dicembre senza audio, da approvare su Telegram (aperto 2026-12-06 01:15).** Nicola li ha chiesti il 5/12 sera. Sono la versione 3 dei video, in grafiche o video muti. Sono per il Tropico, sui temi del suo piano di dicembre, con foto vere e AI insieme. Due sono storie mute: il 6/12 alle 19:00 il quiz «dal 1992», il 16/12 alle 18:30 l'asporto su WhatsApp. Uno è un reel muto, il 9/12 alle 19:15: la cena di Natale, riga nuova del piano. Due sono caroselli: l'11/12 alle 19:00 gli 8 piatti vegetariani, il 13/12 alle 18:30 i 9 nachos per piccantezza. Il direttore creativo ne aveva bocciati 4 su 5: sono stati corretti tutti. Alle 01:10 erano su Drive, nella cartella «Da programmare / Proposte AD 2026-12-06 · versione 3 senza audio». Sono anche nel Calendario «da approvare». Su Telegram ci sono l'anteprima, i tasti e il riepilogo col tasto «Approva tutti». **Tocca a Nicola:** approvarli su Telegram. La storia del 6/12 va approvata entro le 19:00 di quel giorno, se no non esce. Da chiedere al titolare: se i Nachos Jalisco sono piccanti. Per prudenza li ho messi fra i piccanti. Al titolare serve anche una foto di una sala apparecchiata per le feste. Gli orari delle feste non li sappiamo: il reel non promette il 24, il 25 o il 31. Il credito dell'AI Gateway è finito: altre immagini AI vogliono la firma di Nicola. Dettaglio: `consegne/content/2026-12-05-tropico-versione-3-senza-voce.md`.
 
 **Lo schermo per gli ordini in negozio: due strade, tocca a te scegliere (aperto 2026-12-05 23:50, aggiornato 2026-12-06 00:20).** Nicola vuole uno schermo sotto i 50 euro. Deve mostrare gli ordini che arrivano al negozio. La prima strada è la carta 328, lo schermo-campanello da 10-20 euro. Alle 00:20 Nicola ha trovato su Amazon la scheda giusta, la Freenove da 17,95 euro, più un altoparlante da 4-11 euro. Restano due sue scelte: se mostrare il nome del cliente, e se mettere il tasto «Conferma». Poi si costruiscono la porta sul sito e il programma della schedina. La seconda strada è la carta 329, un Galaxy Tab A usato da comprare in zona. Con la 328 la 329 decade. File: `consegne/operations/2026-12-05-schermo-campanello-esp32.md` e `consegne/operations/2026-12-05-schermo-ordini-sotto-50-euro.md`.
 
