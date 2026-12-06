@@ -185,6 +185,8 @@ Il rimedio è pronto ma nessuno l'ha ancora ascoltato. Nel testo per ElevenLabs 
 
 **Le voci di serie di ElevenLabs si ritirano il 31/12/2026**, compresa la A. Per i video di gennaio la sostituta indicata è Talia: va ascoltata prima.
 
+**Dal 6/12 sera la voce si fa con Gemini**: come si fa, quanto si può fare al giorno e le trappole stanno nella sezione 13-bis.
+
 La ricetta intera e i comandi: `consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/LEGGIMI.md`. Prima della pubblicità va controllata la licenza per l'uso commerciale.
 Dal più forte al più debole: voce vera del titolare (col consenso) → **questo standard** → Qwen3-TTS «disegnata» a parole, **letta di fila** in tre prese, la più fedele scelta con Whisper, tagliata nei silenzi (`vast-genera.mjs --voce-motore qwen3`) → mai Kokoro frase per frase.
 Nicola, 3/12 sera: «adesso è molto robotica non è "umana"». Kokoro letta frase per frase prendeva 3-5 su 10 (due giudizi diversi). Qwen3 da sola sale a 8,5, ma **dentro il video resta a 4 su 10**: la voce non è l'unico difetto, pesano anche il ritmo e le immagini. A fedeltà quasi uguale vince la presa più corta. La voce «col tono del reel» parla troppo lenta: 42 s contro 28,6 sul 19.
@@ -236,6 +238,51 @@ Tre ganci diversi per lo stesso negozio, alla stessa ora, in giorni diversi. Si 
 - il giudice automatico tarato sulle clip AI ha promosso 1 sola clip vera su 8 → sulle clip vere decide l'occhio;
 - le prove con un rumore casuale danno rossi a caso → sinusoide tarata, o rumore col seme fisso;
 - l'ora nel frontmatter si legge (`TZ=Europe/Rome date`), non si stima: il 5/12 ne ho scritte almeno sei più avanti di quella vera → `node cervello/ora-non-futura.mjs` le trova.
+
+### 13-bis. Le lezioni della sera del 6/12 (reel di lancio, versioni 6 e 7)
+Nicola aveva chiesto quattro cose: una voce più veloce e convincente, emozioni forti, un gancio, e un modo per far guardare il video fino in fondo. Il giudice indipendente è passato da 3,5 a 4 su 5. I file sono nella campagna «Piacenza resta accesa», sezione «Versione 7» di `MONTAGGIO.md`.
+
+**La storia che tiene fino in fondo (il ciclo aperto).**
+- Il gancio apre una domanda e la chiude solo alla fine. Inizio: «Il sei gennaio queste luci si spengono. Tutte… tranne una.» Fine, sulla stessa via: «Quella accesa? Sei tu.» Un gancio vale quanto la sua chiusura.
+- La scritta non arriva mai prima della voce, se no brucia la sorpresa. Trappola pagata: in `montaggio.html` un `testo()` con `fisso:true` ignorava `sottoDa`, e «Sei tu.» usciva 0,94 s prima della voce.
+- A metà non si dà la risposta: la vetrina accesa si spiega solo nella chiusura.
+- L'ultima parola deve scendere di tono. Un «Sei tu» che sale in fondo suona come una domanda. Si misura con `prove-voce/tono-traccia.py`.
+- Un secondo di silenzio vero, con la musica giù e una scritta sola («Arriva il mese vuoto.»), ferma il pollice più di una frase detta. Lo mette `prove-voce/silenzio.py`, perché `parlato.py` non allunga mai le pause.
+- Un rilancio a metà riaccende chi stava per scorrere: «Quanto costa?» e poi «0 € per entrare».
+- La promessa si fa vedere invece di dirla: una notifica «Nuovo ordine · MyCity · adesso» sulla serranda chiusa. Mai un orario finto: «21:40» sopra una clip col sole basso è una bugia che si vede.
+
+**La voce con Gemini (la strada che funziona dal 6/12; le voci di ElevenLabs si ritirano il 31/12).**
+- Modello `gemini-3.8-flash-tts`, porta `prove-voce/voce-gemini.mjs`, lanciata con `NODE_USE_ENV_PROXY=1`. Il proxy mette la chiave da solo.
+- **Il piano gratuito dà 10 voci al giorno.** Il 6/12 sono finite in una sera di prove; tornano verso le 09:00 di Piacenza. Si contano prima di cominciare. Dall'AI Gateway di Vercel lo stesso modello chiede credito, e il credito è a zero (risposta 402).
+- **Sulafat** (donna, la voce che Nicola ha lodato) a volte legge ad alta voce le note di regia: si taglia la testa della presa. **Achird** (uomo) e **Puck** non le leggono; Puck però ha una dizione scadente.
+- `systemInstruction` non è accettato (errore 400 «Developer instruction is not enabled»). La regia va nel testo, sotto le intestazioni «### NOTE DI REGIA (da non leggere)» e «#### TRASCRIZIONE (leggi solo questo)». Gli stili sono un elenco chiuso: spot, vivace, emozione, svelta, finale.
+- «Più veloce» si dimostra in sillabe al secondo contro la voce approvata, mai a orecchio. Il 6/12 la voce approvata del 5/12 faceva 5,37 sillabe al secondo: Sulafat 5,45, quasi uguale, e Achird 6,07, cioè il 13% in più. Se una voce non è più veloce, si dice.
+- Quando restano due voci buone si mandano a Nicola tutte e due, col compromesso scritto in numeri, e la raccomandazione del giudice.
+
+**La chiave di Google (segreti di rete).**
+- Va nell'intestazione `x-goog-api-key`. Con `Authorization: Bearer` Google risponde 401.
+- La mette Nicola da claude.ai/code → l'ambiente → Modifica → Segreti di rete. Il modulo `request_credential` non sa scegliere un'intestazione diversa e non corregge una riga già salvata. L'app del telefono non mostra i segreti di rete.
+- La chiave non si chiede mai in chat e non la scrivo mai io: solo il modulo sicuro o le impostazioni. Nicola il 6/12 ha offerto di darmi le chiavi: si rifiuta con gentilezza e si indica la strada.
+
+**Tagliare una presa di Gemini in frasi.**
+- La divisione automatica di `parlato.py` sbaglia sulle prese di Gemini. Il rimedio è il campo `"confini"` nel copione: una coppia [inizio, fine] in secondi per ogni frase.
+- I confini si trovano in due passi. Primo `prove-voce/blocchi.py presa.wav blocchi.json --taglia` (silenzi a −33 dB, buchi sotto 0,25 s uniti). Poi `prove-voce/trascrivi-gemini.mjs blocco-*.mp3`, un blocco alla volta, una chiamata ogni 4,5 s. I tempi dentro una trascrizione lunga di Gemini non sono affidabili.
+- Dove la voce deve respirare si spezza la frase nel copione: stesso testo, due frasi.
+
+**Cucire un pezzo preso da un'altra presa.**
+- Si allineano tre cose: il volume (LUFS), il tono (Hz) e gli acuti sopra 4 kHz. Il 6/12 il finale cucito era più brillante di 1 dB sopra 4 kHz e la cucitura si sentiva. Il rimedio: `highshelf=f=4000:g=-6` sul pezzo cucito.
+
+**Il volume dopo la compressione.**
+- Il picco vero sale dopo l'AAC: −0,5 e −0,7 dBTP col limitatore a −1. Ora `monta.mjs` rimisura il file finito e, sopra −1,2 dBTP, riabbassa solo l'audio e copia il video così com'è.
+
+**Il montaggio.**
+- Due montaggi insieme si pestano i piedi sulla cartella `_tmp-vero-parlato`: si lanciano in fila, uno dopo l'altro.
+- Uno zoom lento verso un punto (`vicino` in `monta.mjs`) trasforma il ritorno sulla stessa via in una scena nuova. Se il soggetto deve scivolare verso il centro, si ancora lo zoom al bordo, non al soggetto.
+- Se un'inquadratura chiede più clip di quella che c'è, l'ultimo fotogramma resta fermo: si abbassa l'inizio (`ss`) o la velocità.
+
+**Il giudice.**
+- Chi monta non giudica. Un `direttore-creativo` indipendente ascolta il video tramite Gemini (`gemini-3.5-flash-lite`, una chiamata ogni 5 s) e misura il tono. Il brief da riusare è `brief-giudice-modello.md` nella cartella del video sponsorizzato.
+- Il modello Lite non è costante da una chiamata all'altra: al suo giudizio si crede solo dove le misure (tono, sillabe al secondo, LUFS) dicono la stessa cosa.
 
 ### 14. Quando fermarsi e chiedere
 - 🔴 spesa su vast.ai oltre il tetto firmato; 🔴 pubblicazione; 🔴 volti o voce di persone vere senza consenso scritto.

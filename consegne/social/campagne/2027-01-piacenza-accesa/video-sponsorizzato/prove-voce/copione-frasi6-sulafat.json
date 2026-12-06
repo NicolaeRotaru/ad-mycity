@@ -1,5 +1,5 @@
 {
- "origine": "copione 6 (6/12/2026 sera, dopo la seconda analisi profonda: regista virale + psicologo del negoziante). Gancio «Tutte... tranne una»: la via si spegne e una vetrina resta accesa; la domanda si chiude solo alla fine, «Quella accesa? Sei tu.», sulla stessa via. «Arriva il mese vuoto» resta scritto su un secondo di silenzio vero (la musica scende), poi la voce riparte di scatto. A metà un rilancio: «Quanto costa?». Il dieci per cento e i clienti di sempre in una frase sola, poi «E restano TUOI». Niente «in bici». Le frasi sono spezzate dove la voce deve respirare («Tutte...» / «tranne una.», «Quanto costa?» / «Entrare è gratis.»): il testo letto è lo stesso, ma così ogni pausa la decide il copione e non la presa. Voce Gemini, stile emozione. Presa Sulafat del 6/12 sera (la voce femminile che Nicola aveva approvato), con le istruzioni lette tagliate in testa; il finale «E restano TUOI. Quella accesa? Sei tu.» viene da una presa corta a parte (stile «finale», copione-finale6.json, presa 2 su 3: l'unica con «Sei tu» che scende), abbassata di 4,9 dB per stare al volume della presa intera. Confini a mano dalla trascrizione pezzo per pezzo.",
+ "origine": "copione 6 (6/12/2026 sera, dopo la seconda analisi profonda: regista virale + psicologo del negoziante). Gancio «Tutte... tranne una»: la via si spegne e una vetrina resta accesa; la domanda si chiude solo alla fine, «Quella accesa? Sei tu.», sulla stessa via. «Arriva il mese vuoto» resta scritto su un secondo di silenzio vero (la musica scende), poi la voce riparte di scatto. A metà un rilancio: «Quanto costa?». Il dieci per cento e i clienti di sempre in una frase sola, poi «E restano TUOI». Niente «in bici». Le frasi sono spezzate dove la voce deve respirare («Tutte...» / «tranne una.», «Quanto costa?» / «Entrare è gratis.»): il testo letto è lo stesso, ma così ogni pausa la decide il copione e non la presa. Voce Gemini, stile emozione. Presa Sulafat del 6/12 sera (la voce femminile che Nicola aveva approvato), con le istruzioni lette tagliate in testa; il finale «E restano TUOI. Quella accesa? Sei tu.» viene da una presa corta a parte (stile «finale», copione-finale6.json, presa 2 su 3: l'unica con «Sei tu» che scende), abbassata di 4,9 dB per stare al volume della presa intera, e con 6 dB in meno sopra i 4 kHz (un ripiano: misurato poi 1-3 dB sopra il resto): era più squillante e la cucitura si sentiva (giudice, 6/12 22:25). Pausa di 0,3 s prima del pezzo incollato. Confini a mano dalla trascrizione pezzo per pezzo.",
  "frasi": [
   "Il sei gennaio queste luci si spengono.",
   "Tutte...",
@@ -36,7 +36,7 @@
   "Entrare è gratis.": 0.12,
   "Se non vendi, non paghi.": 0.12,
   "Se vendi, il dieci per cento.": 0.08,
-  "Anche dei clienti di sempre.": 0.12,
+  "Anche dei clienti di sempre.": 0.3,
   "E restano TUOI.": 0.35,
   "Quella accesa?": 0.6,
   "Sei tu.": 0.4,

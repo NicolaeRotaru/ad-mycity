@@ -104,6 +104,7 @@ Tutte corrette nel motore il 2/12. Se ne rivedi una, è una regressione: corregg
 - **(3/12) `ffprobe` su un'immagine rotta esce con 0 e larghezza 0** → si guarda il numero, non il codice d'uscita;
 - **(3/12) una skill nuova in `.claude/skills/` sparisce dal commit** se non ha la sua riga `!.claude/skills/<nome>` nel `.gitignore`;
 - **(3/12) le storie senza foto loro prendono la foto del feed del giorno, ma `testi.md` diceva «etichetta AI: non serve»**: 133 storie su 180. Corretto in `rendi.mjs`; il controllo lo ferma.
+- **(6/12) i reel con la voce:** Gemini dà 10 voci al giorno gratis, la chiusura deve scendere di tono, la scritta non anticipa mai la voce, un pezzo cucito da un'altra presa va allineato anche negli acuti → tutto in `video-virali`, sezione 13-bis.
 
 ### Le regole delle piattaforme
 - Instagram premia gli **invii in DM** e il **tempo di visione**; penalizza filigrane e contenuti non originali (aggiornamento del 30/4/2026). Il reel senza musica (`reel-senza-musica.mp4`) serve per mettere un audio di tendenza dall'app.

@@ -73,7 +73,22 @@ Nicola ha collegato la chiave di Google «per usare la voce», poi ha scritto «
 
 - **Due strade per lo stesso modello.** `--via google` usa l'API di Google. `--via vercel` passa dall'AI Gateway di Vercel. Il costo da listino è 9 $ per milione di token d'audio, circa 25 token al secondo: meno di un centesimo per 30 secondi.
 - **Lo stile si sceglie da un elenco chiuso** (`spot`, `vivace`), mai un'istruzione libera: un «parla piano» allungherebbe il reel.
-- **Oggi nessuna delle due strade parte.** Google risponde 401, perché il segreto di rete mette la chiave in `Authorization: Bearer` e Google la vuole in `x-goog-api-key`. Vercel risponde 402: il credito dell'AI Gateway è a zero. Nessuna spesa fatta.
+- **Alle 13:25 nessuna delle due strade partiva** (superato la sera stessa: vedi la sezione qui sotto). Google risponde 401, perché il segreto di rete mette la chiave in `Authorization: Bearer` e Google la vuole in `x-goog-api-key`. Vercel risponde 402: il credito dell'AI Gateway è a zero. Nessuna spesa fatta.
 - **Il fetch di Node non legge il proxy da solo:** si lancia con `NODE_USE_ENV_PROXY=1`, altrimenti esce «fetch failed». Il programma lo ricorda nel messaggio d'errore.
 
 Il comando: `NODE_USE_ENV_PROXY=1 node voce-gemini.mjs --copione copione-frasi4.json [--via vercel] Sulafat <presa.wav> testo-frasi4.txt [stile]`. Le prove stanno in `cervello/test/voce-porte-che-pagano.test.mjs`, insieme a quelle delle altre due porte.
+
+## Gemini funziona: cosa si è imparato (2026-12-06 22:35)
+
+La sera del 6/12 Nicola ha rimesso la chiave nell'intestazione giusta e la strada di Google è partita. Con Gemini sono nate le versioni 6 e 7 del reel di lancio. Le lezioni complete sono nella skill `video-virali`, sezione 13-bis; qui restano i comandi.
+
+- **Quante voci al giorno:** 10 nel piano gratuito, poi si aspetta il giorno dopo verso le 09:00 di Piacenza.
+- **Le voci:** Sulafat (donna, lodata da Nicola) a volte legge le note di regia ad alta voce, e si taglia la testa della presa. Achird (uomo) e Puck non le leggono; Puck ha una dizione scadente.
+- **La regia** va nel testo con le intestazioni «NOTE DI REGIA (da non leggere)» e «TRASCRIZIONE (leggi solo questo)»: `systemInstruction` dà errore 400.
+- **I comandi in ordine:**
+  1. `NODE_USE_ENV_PROXY=1 node voce-gemini.mjs --copione copione-frasi6.json Sulafat presa.wav testo-frasi6.txt emozione` (la presa intera);
+  2. `python3 -I blocchi.py presa.wav blocchi.json --taglia` poi `NODE_USE_ENV_PROXY=1 node trascrivi-gemini.mjs blocco-*.mp3` (dove finisce ogni frase);
+  3. scrivi i `confini` nel copione (esempio: `copione-frasi6-sulafat.json`), poi `python3 -I parlato.py …` come sempre;
+  4. `python3 -I silenzio.py <cartella voce> <copione.json>` se il copione chiede un silenzio vero;
+  5. `python3 -I tono-traccia.py voce.wav <da> <a>` sull'ultima frase: deve scendere.
+- **Le due prese del 6/12 sera** sono salvate in `creativi/studio-social/voci/mc-2026-12-07-campagna-frasi6-sulafat/` e `…-frasi6-achird/`.

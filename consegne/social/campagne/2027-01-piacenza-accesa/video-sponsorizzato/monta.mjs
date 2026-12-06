@@ -69,7 +69,7 @@ const SOTTO = {
   // pacco (la consegna sulla porta di una casa americana) è uscito col copione nuovo: «Pagina e consegne» sono una frase sola, sulla pagina.
   // «Anche dei clienti di sempre» + «E restano tuoi: vedi chi ti compra» in un'inquadratura sola: la scritta cambia su «E restano tuoi»
   clienti:    { scena: 'telefono',  ss: 0.1, v: 0.72, z: 1.15, px: 0.5, py: 0.5, sfoca: [330, 720, 520, 740] }, // lo schermo coi vestiti si sfoca, sopra c'è la lista
-  via5:       { scena: 'portico',   ss: 1.2, v: 0.8, z: 1.15, px: 1.0, luci: 'vetrina', vicino: [0.2, 913, 1184] }, // la stessa via dell'inizio, buia, con una vetrina sola accesa; 6/12 sera: ci si avvicina alla vetrina, così è un ritorno e non una replica
+  via5:       { scena: 'portico',   ss: 1.2, v: 0.8, z: 1.15, px: 1.0, luci: 'vetrina', vicino: [0.2, 1080, 1184] }, // la stessa via dell'inizio, buia, con una vetrina sola accesa; 6/12 sera: ci si avvicina alla vetrina, così è un ritorno e non una replica. Fermo il bordo destro (non il centro della vetrina): così la vetrina scivola verso il centro invece di uscire dal bordo (giudice 22:25)
   chat:       { scena: 'telefono',  ss: 0.3, v: 0.75 }, // coperta per intero dal cartello arancio della versione approvata
 };
 // Tempi delle luci che non dipendono dalla voce, in secondi dall'inizio dell'inquadratura: il gancio di via1, la riaccensione di via3 su «MyCity».
