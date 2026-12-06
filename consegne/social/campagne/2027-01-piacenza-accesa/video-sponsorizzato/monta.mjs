@@ -57,7 +57,7 @@ const SOTTO = {
   via4:       { scena: 'bottega',   ss: 0.0, v: 0.9, z: 1.06, py: 1 }, // sopra, la pagina disegnata col pane (sul telefono vero c'erano vestiti); py 1 toglie l'insegna storta
   // «a negozio chiuso», al massimo 0,8 s e a velocità quasi piena (30 su 32 fotogrammi, nessuno ripetuto né fuso): solo 1,97-2,72 s della clip.
   // Prima le lamelle ondeggiano, dal fotogramma 88 si incrociano in controluce; il rallentamento a 0,45 coi fotogrammi fusi dava immagini doppie (sesto collaudo tecnico).
-  luna:       { scena: 'serranda-scende', ss: 1.97, v: 0.9375 },
+  luna:       { scena: 'serranda-scende', ss: 1.97, v: 0.53 }, // 6/12 sera: rallentata, così i 0,75 s puliti della clip coprono 1,4 s (giudice: «anche a negozio chiuso» si leggeva per 0,5 s)
   // seconda riunione (5/12 sera): il portico vuoto di gennaio va sul mese vuoto, una volta sola (giudice: prima compariva due volte)
   mesevuoto:  { scena: 'gennaio',   ss: 0.3, v: 0.85, z: 1.1, spingi: 0.04 }, // «Arriva il mese vuoto»: freddo, senza il colore caldo
   pagina:     { scena: 'vetrina',   ss: 0.2, v: 0.9, z: 1.1 }, // «Mandi le foto: la pagina la scriviamo noi»: la vetrina diventa la pagina che si compone
@@ -147,7 +147,7 @@ if (PARLATO) {
   const fr = (x) => Math.round(x * FPS) / FPS;
   const t0 = AGGANCI.map(([, chi, anticipo]) => fr(chi ? quando(chi) + (anticipo ?? -0.1) : 0));
   // la serranda che scende ha solo 0,8 s puliti: se «anche» viene prima, luna parte più tardi e finisce comunque sul taglio della pagina
-  const iL = AGGANCI.findIndex(([id]) => id === 'luna'), LUNA_MAX = 0.8;
+  const iL = AGGANCI.findIndex(([id]) => id === 'luna'), LUNA_MAX = 1.4; // era 0,8: la scritta della promessa principale deve restare intera almeno 1,2 s (giudice, 6/12 sera)
   t0[iL] = Math.max(t0[iL], fr(t0[iL + 1] - LUNA_MAX));
   // dal copione della seconda riunione la voce parte da «Il sei gennaio...»: via1 dura fino a poco prima di «queste»,
   // e la vetrina vicina si spegne 0,3 s prima del taglio (al massimo a 1 s, come prima), nella pausa dei puntini
@@ -157,7 +157,7 @@ if (PARLATO) {
   // La pausa vera dopo «…ti compra» la decide la presa: parlato.py non allunga un silenzio oltre quello registrato. Nella prova finta
   // del 6/12 via5 durava 0,67 s e della scritta si leggeva solo «La tua». Allora via5 dura almeno 1,2 s: il cartello arriva mentre la
   // voce dice «Scrivici una parola sola», sempre prima di «ENTRO», e resta in vista almeno 2,5 s (la fine slitta se serve).
-  const iV = AGGANCI.findIndex(([id]) => id === 'via5'), VIA5_MIN = 1.2, CARTELLO_MIN = 2.5;
+  const iV = AGGANCI.findIndex(([id]) => id === 'via5'), VIA5_MIN = 1.6, CARTELLO_MIN = 2.5;
   if (VETRINA_SCRITTA && t0[iV + 1] - t0[iV] < VIA5_MIN) {
     t0[iV + 1] = fr(t0[iV] + VIA5_MIN);
     if (t0[iV + 1] > fineDi('Scrivici') - 0.6) throw new Error('Il cartello arriverebbe dopo «ENTRO»: la scritta della vetrina non ci sta, accorcia il copione.');

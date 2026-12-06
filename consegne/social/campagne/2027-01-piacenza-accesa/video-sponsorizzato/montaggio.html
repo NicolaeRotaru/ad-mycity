@@ -200,22 +200,22 @@ html,body{background:#000;overflow:hidden}
     luna: (tl) => banda(900, 330) + T('anche a negozio chiuso.', tl, { top: 900, h: 330, ev: [3] }),
     // piano B (voce oltre i 30 s): «Entrare è gratis» non si dice, il «0 €» resta e sotto va «Se non vendi, non paghi»
     zero: (tl) => scrim(0.42) + numeroV('0 €', tl, 410) + banda(900, 330) + ((CUR && CUR.tempi && CUR.tempi.zeroSolo)
-      ? T('Se non vendi, non paghi.', tl, { top: 900, h: 330, size: 110, ev: [3, 4] }) : T('per entrare', tl, { top: 900, h: 330, size: 120 })),
+      ? '<div class="abs" style="left:0;right:0;top:790px;text-align:center;font:700 58px Inter;color:#F6EFE3;text-shadow:0 2px 16px rgba(0,0,0,.75)">per entrare</div>' + T('Se non vendi, non paghi.', tl, { top: 900, h: 330, size: 110, ev: [3, 4] }) : T('per entrare', tl, { top: 900, h: 330, size: 120 })),
     nonvendi: (tl) => scrim(0.25) + banda(900, 330) + T('Se non vendi, non paghi.', tl, { top: 900, h: 330, size: 110, ev: [3, 4] }),
     // «Se vendi su MyCity, il dieci per cento»: la domanda in alto subito, il 10% quando la voce dice «il dieci»
     dieci: (tl) => { const d = (CUR && CUR.tempi && CUR.tempi.dieci) ?? 0.7; return scrim(0.42) + banda(292, 230) + T('Vendi su MyCity?', tl, { top: 292, h: 230, size: 92, ev: [2] }) + (tl >= d ? numeroV('10%', tl - d, 440, 600) : ''); },
     sacchetto: (tl) => banda(900, 340) + T('anche dei clienti di sempre', tl, { top: 900, h: 340, size: 100, ev: [3, 4] }),
     pagina: (tl) => scrim(0.3) + banda(292, 260) + paginaFatta(tl) + T('Mandi le foto.', tl, { top: 292, h: 260, size: 104, ev: [2], sotto: 'La pagina la scriviamo noi.', sottoSize: 60, sottoDa: 0.5 }),
-    consegne: (tl) => banda(900, 340) + T('Le consegne le facciamo noi.', tl, { top: 900, h: 340, size: 100, ev: [4], sotto: 'In bici.', sottoSize: 64, sottoDa: 1.0 }),
+    consegne: (tl) => banda(900, 340) + T('Le consegne le facciamo noi.', tl, { top: 900, h: 340, size: 100, ev: [4] }) /* «In bici» tolto: Nicola, 6/12 sera */,
     pacco: (tl) => banda(900, 340) + T('Le consegne le facciamo noi.', tl, { top: 900, h: 340, size: 100, ev: [4] }),
     // due frasi in un'inquadratura: prima «anche dei clienti di sempre» sullo schermo sfocato, poi su «E restano tuoi» la lista dei clienti
     clienti: (tl) => {
       const tm = (CUR && CUR.tempi) || {}, r = tm.restano ?? 1.6, v = tm.vedi ?? r + 0.8;
-      if (tl < r) return banda(900, 340) + T('anche dei clienti di sempre', tl, { top: 900, h: 340, size: 100, ev: [3, 4] });
+      if (tl < r) return banda(900, 340) + T('10% anche sui clienti di sempre', tl, { top: 900, h: 340, size: 100, ev: [0, 4, 5] }); // il 10% resta a schermo: da sola «anche dei clienti di sempre» in muto sembrava un vantaggio (giudice, 6/12 sera)
       return scrim(0.38) + lista(tl - r) + banda(880, 340) + T('I clienti restano tuoi.', tl - r, { top: 880, h: 340, size: 104, ev: [2], sotto: 'Vedi chi ti compra.', sottoSize: 64, sottoDa: v - r });
     },
     // la via buia tutta, tranne la vetrina: un velo con un buco morbido sulla vetrina a destra (giudice creativo, secondo giro)
-    via5: (tl) => '<div class="abs" style="inset:0;background:radial-gradient(ellipse 270px 420px at 985px 1160px,rgba(14,8,10,0) 0%,rgba(14,8,10,0) 55%,rgba(14,8,10,.64) 100%)"></div>' + banda(292, 400) + T('La tua vetrina resta accesa.', tl, { top: 292, h: 400, size: 100, ev: [3, 4] }),
+    via5: (tl) => '<div class="abs" style="inset:0;background:radial-gradient(ellipse 270px 420px at 985px 1160px,rgba(14,8,10,0) 0%,rgba(14,8,10,0) 55%,rgba(14,8,10,.64) 100%)"></div>' + banda(292, 400) + T('La tua vetrina resta accesa.', tl, { top: 292, h: 400, size: 100, ev: [3, 4], fisso: true }),
     chat: (tl) => `<div class="abs" style="inset:0;transform:scale(${(1 + 0.012 * tl).toFixed(4)})">${SH.chat(tl)}</div>`, // con un avvicinamento lento, che non resti un fermo immagine; il cartello arancio della versione approvata: sul telefono vero c'erano vestiti, e il marchio torna a colori
   };
   window.setVero = (on) => { window.VERO = !!on; const c = on ? 'transparent' : '#000'; document.documentElement.style.background = c; document.body.style.background = c; };

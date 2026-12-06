@@ -1,0 +1,49 @@
+{
+ "origine": "copione 5 (6/12/2026 sera, richiesta di Nicola: via «in bici», voce più veloce ed emozionante, un gancio e un motivo per guardare fino alla fine). Il gancio apre una domanda («Tutte... tranne una») che si chiude solo alla fine («Quella vetrina accesa? È la tua»). Pause più corte. Voce Gemini, stile emozione. «Vedi chi ti compra» resta solo scritta, sotto «I clienti restano tuoi».",
+ "frasi": [
+  "Il sei gennaio queste luci si spengono. Tutte... tranne una.",
+  "Arriva il mese vuoto.",
+  "Ma tu la serranda la alzi lo stesso!",
+  "Con MyCity ti ordinano ANCHE a negozio chiuso.",
+  "Mandi le foto: la pagina la scriviamo noi.",
+  "Le consegne le facciamo noi.",
+  "Entrare è gratis.",
+  "Se non vendi, non paghi.",
+  "Se vendi su MyCity, il dieci per cento.",
+  "Anche dei clienti di sempre.",
+  "E restano TUOI.",
+  "Quella accesa? È la tua.",
+  "Scrivici una parola sola: ENTRO.",
+  "Ti rispondiamo noi."
+ ],
+ "via": [
+  "Entrare è gratis.",
+  "Ti rispondiamo noi."
+ ],
+ "pausa": {
+  "Il sei gennaio queste luci si spengono. Tutte... tranne una.": 0.3,
+  "Arriva il mese vuoto.": 0.25,
+  "Ma tu la serranda la alzi lo stesso!": 0.15,
+  "Con MyCity ti ordinano ANCHE a negozio chiuso.": 0.15,
+  "Mandi le foto: la pagina la scriviamo noi.": 0.15,
+  "Le consegne le facciamo noi.": 0.1,
+  "Entrare è gratis.": 0.1,
+  "Se non vendi, non paghi.": 0.15,
+  "Se vendi su MyCity, il dieci per cento.": 0.15,
+  "Anche dei clienti di sempre.": 0.15,
+  "E restano TUOI.": 0.3,
+  "Quella accesa? È la tua.": 0.15,
+  "Scrivici una parola sola: ENTRO.": 0.15
+ },
+ "pausa_base": 0.15,
+ "punti": {
+  "queste": "Il sei gennaio queste luci si spengono. Tutte... tranne una.",
+  "si spengono": "Il sei gennaio queste luci si spengono. Tutte... tranne una.",
+  "tranne": "Il sei gennaio queste luci si spengono. Tutte... tranne una.",
+  "la alzi": "Ma tu la serranda la alzi lo stesso!",
+  "ti ordinano": "Con MyCity ti ordinano ANCHE a negozio chiuso.",
+  "anche": "Con MyCity ti ordinano ANCHE a negozio chiuso.",
+  "il dieci": "Se vendi su MyCity, il dieci per cento.",
+  "È la tua": "Quella accesa? È la tua."
+ }
+}
