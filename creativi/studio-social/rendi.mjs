@@ -149,7 +149,9 @@ async function video(page, voce, opts, cartella, nome, conMusica) {
 async function lavora(page, voce) {
   const cartella = join(OUT, voce.marchio, voce.giorno, voce.id);
   mkdirSync(cartella, { recursive: true });
-  const opts = { schermate, foto: fotoAi(voce) };
+  // preferisci_foto (5/12/2026): una voce del calendario può chiedere che la sua foto o clip vinca sulla «grafica che spiega».
+  // Serve quando una parola come «ordinano» farebbe scegliere il telefono, e senza schermate il motore ripiega sul disegno del sacchetto.
+  const opts = { schermate, foto: fotoAi(voce), preferisciFoto: voce.preferisci_foto === true };
   // le clip dei video AI, già scomposte in fotogrammi da genera-video.mjs
   // Il motore chiede i fotogrammi per numero (f0001, f0002…): si contano quelli di fila, perché un buco
   // nella numerazione sarebbe un'immagine mancante a metà clip, non un fotogramma in più.
