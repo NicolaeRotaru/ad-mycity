@@ -100,7 +100,7 @@ I reel escono su Instagram e Facebook, e anche su TikTok.
 | lun 21/12 | 20:45 | Instagram + Facebook | Storia | Storia: una pagina del rapporto, vista da vicino | premium |
 | mar 22/12 | 08:15 | LinkedIn | LinkedIn | Buone feste e un invito per il 2027 | premium |
 | mar 22/12 | 13:15 | Instagram + Facebook | Reel | Reel (girato): il centro di Piacenza a Natale, visto da chi ci lavora | premium |
-| mar 22/12 | 20:45 | Instagram + Facebook | Storia | Gratis per sempre, o tutto illimitato | premium |
+| mar 22/12 | 20:45 | Instagram + Facebook | Storia | Gratis per sempre. O tutto illimitato | premium |
 | mer 23/12 | 07:45 | Instagram + Facebook | Post foto | Post foto: ultima occasione per aggiornare orari e foto | base |
 | mer 23/12 | 13:30 | Scheda Google | Post Google | Buone feste | premium |
 | mer 23/12 | 20:45 | Instagram + Facebook | Storia | Orari delle feste in vetrina | premium |

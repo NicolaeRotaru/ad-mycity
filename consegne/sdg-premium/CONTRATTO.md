@@ -4,7 +4,7 @@ data: 2026-11-27 16:10
 fonte: richiesta di Nicola del 27/11/2026 verso le 16:00. SDG usa la sua tecnologia sui propri social, con l'abbonamento illimitato. Nella sua pagina venditore, dentro Servizi, ci sono il sito, il piano editoriale e l'analisi.
 ---
 
-# SDG cliente di se stessa (abbonamento illimitato) — il formato dei tre lavori consegnati
+# SDG cliente di se stessa con l'abbonamento illimitato — il formato dei tre lavori consegnati
 
 ## In parole semplici
 Questo foglio dice com'è fatto ogni file dei tre lavori di SDG. Serve perché tre senior diversi li scrivono, e la pagina di MyCity li legge tutti allo stesso modo.
@@ -20,7 +20,11 @@ Niente: è un foglio per chi scrive i file e per chi scrive il codice.
 Se domani serve un campo nuovo, va aggiunto qui e nello schema del sito, insieme.
 
 SDG Agenzia è un negozio di sistema su MyCity (id `11111111-1111-1111-1111-5d9000000001`).
-Diventa il primo cliente di se stessa, con l'**abbonamento illimitato** (100 € al mese, primo mese gratis, dal 5/12/2026; le vecchie fasce Base/Business/Premium non si vendono più). Tre lavori, tre file JSON, una forma sola. Nota: i nomi dei campi (`fascia`, `strato`, `abbonamento_adatto`, `extra_premium`, `cosa_ha_di_premium`) restano quelli di prima perché li legge il sito; il listino non c'entra più (oggi: gratis o abbonamento 100 €), si cambieranno insieme al codice del sito:
+Diventa il primo cliente di se stessa, con l'**abbonamento illimitato** (100 € al mese, primo mese gratis, dal 5/12/2026). Le vecchie fasce Base/Business/Premium non si vendono più.
+
+Nota sui nomi dei campi: `fascia`, `strato`, `abbonamento_adatto`, `extra_premium` e `cosa_ha_di_premium` restano quelli di prima, perché li legge il sito. Il listino non c'entra più: oggi è gratis o abbonamento 100 €. I nomi si cambieranno insieme al codice del sito.
+
+Tre lavori, tre file JSON, una forma sola:
 
 | Lavoro | File JSON (lo scrive chi lo produce) | Versione da leggere per Nicola |
 | --- | --- | --- |

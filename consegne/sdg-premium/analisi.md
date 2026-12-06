@@ -108,7 +108,7 @@ Nota di onestà: sui quattro locali ho solo schede di presentazione, nessun list
 - Attività nuove o con più sedi → **abbonamento**.
 
 ## 6. Prezzi
-Gratis per sempre, con un limite al mese · Abbonamento unico 100 € al mese, tutto illimitato, primo mese gratis (dal 05/12/2026; prima c'erano tre fasce da 100, 200 e 300 € e, prima ancora, 300, 600 e 900). L'abbonamento costa meno della cifra più bassa indicata per un freelance (300 €) e dei pacchetti base da 300-700 €, e comprende sito, scheda Google, foto e video senza limiti. Il rischio è il margine di SDG, come detto nei punti deboli.
+Gratis per sempre, con un limite al mese · Abbonamento unico 100 € al mese, tutto illimitato, primo mese gratis (dal 05/12/2026; prima c'erano tre fasce da 100, 200 e 300 € e, prima ancora, 300, 600 e 900). L'abbonamento costa meno della cifra più bassa indicata per un freelance (300 €) e dei pacchetti base da 300-700 €. E comprende sito, scheda Google, foto e video senza limiti. Il rischio è il margine di SDG, come detto nei punti deboli.
 
 ## 7. Presenza online di SDG (ricerca del 27/11/2026)
 | Canale | Stato |
