@@ -28,17 +28,17 @@ Niente esce senza il tuo via: ogni voce è `da_approvare`. Se approvi il calenda
 
 ## Cosa non ho verificato
 - Che i profili di SDG esistano già. Il sito di SDG non è online, per questo nessun link: ogni invito è «Scrivici DIAGNOSI in DM».
-- Cosa include ogni abbonamento: l'ho ripreso dall'analisi di SDG (`consegne/sdg-premium/analisi.md`), che a sua volta cita il file del preventivo. Va riletto prima di uscire (carosello del 5 dicembre).
+- Cosa include il gratis e l'abbonamento: ripreso dal registro dei fatti (`pricing.abbonamento`, 05/12/2026). Va riletto prima di uscire (carosello del 5 dicembre).
 - Gli orari di pubblicazione (feed alle 14:30 nei giorni feriali, alle 11:00 nel weekend) sono una scelta ragionata, non un dato: vanno rivisti con le statistiche dei profili dopo due settimane.
 - Dove compaiono oggi «chiamate, indicazioni, messaggi» nella scheda Google (carosello del 28 dicembre): i nomi dei pulsanti cambiano.
-- Nessun numero o statistica esterna è usato nei testi: gli unici numeri sono i prezzi degli abbonamenti e gli orari.
+- Nessun numero o statistica esterna è usato nei testi: gli unici numeri sono il prezzo dell'abbonamento, i limiti del gratis e gli orari.
 - Le foto non sono ancora fatte: sono prompt, e ogni immagine fotorealistica esce con l'etichetta «Info AI» / «Contenuto generato dall'AI».
 
 ## Come è fatto il calendario
 - **Feed**: 14:30 nei giorni feriali, 11:00 sabato e domenica. **Storie**: 8:00 consiglio rapido · 13:00 interazione (sondaggio, quiz, domanda) · 20:30 invito DIAGNOSI o dietro le quinte. Gli adesivi si mettono a mano nell'app: nel file JSON ogni storia dice quale e con quale testo.
-- **Settimana 1** presenta SDG: il 3 dicembre chi siamo, il 4 la diagnosi gratuita, il 5 i tre abbonamenti.
+- **Settimana 1** presenta SDG: il 3 dicembre chi siamo, il 4 la diagnosi gratuita, il 5 i due livelli (gratis per sempre, o abbonamento a 100 € al mese).
 - **Nessun cliente vero** nominato. «Prima e dopo» solo come esempi, con la parola ESEMPIO scritta sull'immagine (12, 26 e 30 dicembre). Nessuna faccia: persone di spalle, mani, dettagli.
-- **Da riusare dal piano di dicembre**: tutte le idee dei reel sugli orari delle feste, le 4 domande del cliente, le 3 cose da guardare, gli abbonamenti e il primo mese a metà, e i caroselli su scheda Google e prima/dopo. Escluso: l'evento del 14/12 (non confermato), Google, LinkedIn, WhatsApp.
+- **Da riusare dal piano di dicembre**: tutte le idee dei reel sugli orari delle feste, le 4 domande del cliente, le 3 cose da guardare, il gratis e l'abbonamento col primo mese gratis, e i caroselli su scheda Google e prima/dopo. Escluso: l'evento del 14/12 (non confermato), Google, LinkedIn, WhatsApp.
 - **File con tutto** (scene, testi, prompt delle foto, didascalie, TikTok, hashtag): `consegne/social/sdg/calendario-30-giorni.json`.
 
 ## Il calendario, settimana per settimana
@@ -53,8 +53,8 @@ Nella tabella i pilastri hanno un nome corto: Errori, Tempo, Diagnosi, Prima e d
 | | 08:00 · 13:00 · 20:30 | 3 storie | Consiglio: scheda dal telefono del cliente · Sondaggio: ultimo controllo della scheda · Chi siamo | |
 | ven 4/12 | 14:30 | Reel | La diagnosi gratuita: come funziona, in 5 passi | Diagnosi |
 | | 08:00 · 13:00 · 20:30 | 3 storie | Consiglio: la prima riga del profilo · Domanda: cosa ti fa perdere tempo · Diagnosi in un minuto | |
-| sab 5/12 | 11:00 | Carosello | I tre abbonamenti, con il primo mese a metà prezzo | Abbonamenti |
-| | 08:00 · 13:00 · 20:30 | 3 storie | Consiglio: foto di oggi · Quiz: primo mese del Base · Il primo mese a metà | |
+| sab 5/12 | 11:00 | Carosello | Gratis per sempre, o tutto illimitato a 100 € al mese | Abbonamenti |
+| | 08:00 · 13:00 · 20:30 | 3 storie | Consiglio: foto di oggi · Quiz: il primo mese · Gratis per sempre | |
 | dom 6/12 | 11:00 | Reel | POV: la domenica del titolare che non stacca mai | Tempo |
 | | 08:00 · 13:00 · 20:30 | 3 storie | Consiglio: orari della settimana · Sondaggio: lavori la domenica? · Dietro le quinte: i pezzi di domani | |
 | lun 7/12 | 14:30 | Reel | Gli orari delle feste vanno scritti adesso | Errori |
@@ -78,8 +78,8 @@ Nella tabella i pilastri hanno un nome corto: Errori, Tempo, Diagnosi, Prima e d
 | | 08:00 · 13:00 · 20:30 | 3 storie | Consiglio: recensioni arretrate · Domanda: messaggi senza risposta · Risposte pronte | |
 | lun 14/12 | 14:30 | Reel | Una recensione senza risposta è un cliente non salutato | Errori |
 | | 08:00 · 13:00 · 20:30 | 3 storie | Consiglio: recensione brutta · Sondaggio: rispondi alle brutte? · La recensione è un saluto | |
-| mar 15/12 | 14:30 | Reel | Il primo mese costa la metà | Abbonamenti |
-| | 08:00 · 13:00 · 20:30 | 3 storie | Consiglio: foto ogni sabato · Quiz: primo mese del Business · Primo mese a metà | |
+| mar 15/12 | 14:30 | Reel | Gratis per sempre, o tutto illimitato | Abbonamenti |
+| | 08:00 · 13:00 · 20:30 | 3 storie | Consiglio: foto ogni sabato · Quiz: contenuti gratis al mese · Primo mese gratis | |
 | mer 16/12 | 14:30 | Carosello | Come rispondere a una recensione brutta: 3 modelli pronti | Errori |
 | | 08:00 · 13:00 · 20:30 | 3 storie | Consiglio: mai di pancia · Domanda: la recensione più strana · Il carosello delle risposte | |
 
@@ -133,7 +133,7 @@ Nella tabella i pilastri hanno un nome corto: Errori, Tempo, Diagnosi, Prima e d
 ## Da decidere
 1. **Orario del feed**: confermare le 14:30 nei giorni feriali e le 11:00 nel weekend, per le prime due settimane. Poi si corregge.
 2. **Promessa del 29 dicembre**: nel reel c'è «entro il 6 gennaio ti rispondiamo». Si può tenere? Altrimenti tolgo la frase.
-3. **Il contenuto dei tre abbonamenti**: confermare il testo del carosello del 5 dicembre.
+3. **Il contenuto dei due livelli**: confermare il testo del carosello del 5 dicembre sul registro dei fatti (pricing.abbonamento).
 
 ## Dettagli tecnici
 - JSON: 120 voci, forma del brief §4. Conteggi: 90 storie · 20 reel · 6 caroselli · 4 post. Tutti `stato: da_approvare`, `link: null`, `primo_commento: null`.

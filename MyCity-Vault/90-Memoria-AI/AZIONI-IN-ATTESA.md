@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-06 12:43** — Automatico: **98 aperte · 174 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-06 13:08** — Automatico: **98 aperte · 175 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -64,6 +64,26 @@ Se va bene: costruisco la porta sul sito in un ramo e il programma della schedin
 Aggiornamento 2026-12-06 00:20: Nicola ha trovato su Amazon la Freenove ESP32 Display CYD da 2,8 pollici con schermo ST7789, a 17,95 € con consegna il 7/12. È quella giusta. L'altoparlante non è nella confezione: serve uno da 8 ohm e 1 W, con presa PH1.25. Costa circa 4-11 euro, quindi il totale è circa 22-29 euro. Il tocco serve a spegnere il suono: niente pulsanti da aggiungere. Restano aperte le scelte su nomi e tasto «Conferma».
 
 Dettagli: proposta in `consegne/operations/2026-12-05-schermo-campanello-esp32.md`. Scheda Freenove FNK0103, della stessa famiglia della ESP32-2432S028R: il programma si scrive sui suoi piedini. Se scegli questa, la carta 329 del tablet decade.
+
+---
+
+### 🔴 #327 — Abbassa a 100 euro il canone di Caffè di Piacenza dal mese prossimo · ⏳ accodata 2026-12-05 23:30 · @contabilita
+
+**Approvata da Nicola il 2026-12-06 00:28 («ok 327»).** Il canone non si cambia a mano: lo cambia la migrazione della sessione del sito, che porta il sito al listino nuovo e parte col «ok migrazioni» di Nicola. Deve girare prima del 27/12, quando parte il canone da 100 euro. La card si archivia quando il canone in Admin dice 100 euro.
+
+**In parole semplici.** Stasera hai deciso il listino nuovo: un abbonamento solo, da 100 euro al mese. Caffè di Piacenza oggi paga il Business a 200 euro al mese, in contanti, dal 27 novembre. Hai detto che passa a 100 euro dal prossimo mese. Nel database il suo canone dice ancora 200 euro.
+Esempio: il mese di novembre-dicembre, già incassato a 200 euro, resta com'è. Il canone successivo, quello che parte il 27 dicembre, è di 100 euro.
+
+**Cosa cambia per te.** Il titolare paga la metà e riceve tutto senza limiti. Glielo dici tu di persona, come per ogni cosa che riguarda i soldi.
+
+**Cosa devi fare tu.** Dire «ok 327». Poi dirlo al titolare del Caffè di Piacenza alla prossima visita.
+
+**Cosa non ho verificato.** Se in Admin c'è già un comando che cambia il canone senza toccare il database a mano. Non ho guardato quando cade davvero il prossimo pagamento in contanti: nel database il rinnovo è vuoto.
+
+Cosa cambia: Caffè di Piacenza passa da 200 a 100 euro al mese dal canone che parte il 27 dicembre.
+Se va bene: il canone in Admin dice 100 euro e il prossimo incasso in contanti è di 100 euro.
+
+Dettagli: tabella `abbonamenti_servizi`, riga di Caffè di Piacenza (fascia `business`, `canone_centesimi` 20000, origine contanti, creata il 2026-11-27). Il valore nuovo è 10000. Va fatto con la stessa migrazione o lo stesso comando dell'admin che porta il sito al listino del 05/12 (brief `consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md`). Mai una scrittura a mano sul database dalla macchina. Fatto `pricing.abbonamento`.
 
 ---
 
@@ -233,7 +253,7 @@ Esempio: la torrefazione porta un bar che prende il Base. Il bar paga 50 € il 
 Cosa cambia: ogni portatore sa cosa riceve prima di cominciare. MyCity paga un'azienda solo dopo aver incassato due mesi dal negozio che ha portato.
 Se va bene: scrivo il registro dei fatti, le bozze del contratto di segnalazione e della convenzione con le associazioni per l'avvocato, e le righe dell'offerta nei messaggi della carta #316.
 
-Dettagli: sezioni 7 e 8 di `consegne/strategia/2026-12-04-negozi-tramite-altri/STRATEGIA.md`. Il parere è in `D-verifica-legale.md`, leve da 3a a 3d. Le norme sono gli art. 1742 e 1751 del codice civile, Enasarco, il codice dei commercialisti dal 1/4/2024 e la ritenuta dell'art. 25-bis del DPR 600/73. Oggi il primo mese è a metà prezzo per tutti (`sdg.abbonamenti`).
+Dettagli: sezioni 7 e 8 di `consegne/strategia/2026-12-04-negozi-tramite-altri/STRATEGIA.md`. Il parere è in `D-verifica-legale.md`, leve da 3a a 3d. Le norme sono gli art. 1742 e 1751 del codice civile, Enasarco, il codice dei commercialisti dal 1/4/2024 e la ritenuta dell'art. 25-bis del DPR 600/73. Dal 05/12/2026 il primo mese dell'abbonamento è gratis per tutti (`pricing.abbonamento`).
 
 ---
 
@@ -543,7 +563,7 @@ Dettagli: il documento è `consegne/social/campagne/2027-01-piacenza-accesa/CAMP
 
 ### 🔴 #288 — Guarda la prima settimana dei social e dimmi cosa può uscire · ⏳ accodata 2026-12-02 20:10 · @content-social
 
-**Aggiornamento 2026-12-03 00:25:** tre pezzi di SDG del 5 dicembre erano montati coi prezzi vecchi (300, 600 e 900 euro). Sono il carosello «Quanto costa…» e due storie, il quiz e «Il primo mese a metà». Il calendario adesso dice i prezzi nuovi: 100, 200 e 300 euro, e il primo mese 50, 100 e 150. I file già montati invece vanno rifatti prima di uscire. I due pezzi del 15 dicembre non sono ancora montati: nasceranno già coi prezzi nuovi.
+**Aggiornamento 2026-12-03 00:25:** tre pezzi di SDG del 5 dicembre erano montati coi prezzi vecchi (300, 600 e 900 euro). Sono il carosello «Quanto costa…» e due storie, il quiz e la storia sullo sconto del primo mese. Il 3/12 il calendario era passato a 100, 200 e 300 euro. **Dal 05/12/2026 il listino è cambiato ancora:** versione gratis con un limite al mese e un abbonamento solo da 100 euro, primo mese gratis (`pricing.abbonamento`). I testi del calendario si riscrivono, e i file già montati coi prezzi vanno rifatti prima di uscire. I due pezzi del 15 dicembre non sono ancora montati: nasceranno già coi prezzi nuovi.
 
 **In parole semplici.** La prima settimana dei social di MyCity e di SDG è montata: dal 3 al 9 dicembre, un contenuto nel feed e tre storie al giorno per ogni marchio. Sono 56 pezzi: 14 nel feed e 42 storie. Ogni pezzo ha il suo file con la didascalia per Instagram e Facebook, il testo per TikTok e gli hashtag.
 Esempio: giovedì 3 dicembre alle 18:30 MyCity apre col reel «Una città resta accesa a turno».
@@ -769,7 +789,7 @@ Se va bene: produco i primi sette contenuti coi colori del sito SDG e li metto n
 
 **Stato:** ⏳ in attesa di Nicola
 
-**In parole semplici.** Il sito SDG rifatto per il Premium è pronto: parla alle attività locali di Piacenza, ha i tre abbonamenti a 100, 200 e 300 euro (prezzi del 2/12, nella SDG#3), e non c'è niente di inventato. Ma email e WhatsApp sono vuoti, quindi il modulo dei contatti resta spento.
+**In parole semplici.** Il sito SDG rifatto per il Premium è pronto: parla alle attività locali di Piacenza, ha ancora i tre abbonamenti del 2/12 (nella SDG#3): col listino del 05/12/2026, versione gratis e un abbonamento solo da 100 euro, la pagina dei prezzi va rifatta prima di unire. Non c'è niente di inventato. Ma email e WhatsApp sono vuoti, quindi il modulo dei contatti resta spento.
 
 **Cosa cambia per te.** Con i contatti veri, chi apre il sito può chiedere la diagnosi gratuita e scriverti su WhatsApp.
 
@@ -2341,21 +2361,6 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-## Firma quanto promette ogni abbonamento ai social (aggiunta 2026-11-26 19:30)
-- **Reparto:** @content-social, con @marketing e @finanza.
-- **Colore:** 🔴. Cambia cosa vendiamo ai clienti.
-- **Contenuto:** il modello delle tre fasce è in `cervello/modelli/piano-editoriale-fasce.json`. L'esempio del Tropico a dicembre è in `consegne/clienti/tropico-latino/piano-editoriale-2026-12.html`.
-  - ⚠️ Dal 2026-12-02 i prezzi sono 100, 200 e 300 euro: queste quantità erano pensate per 300, 600 e 900, quindi vanno riviste prima della firma.
-  - Base, 100 €: 8 contenuti con 2 reel dalle foto. Poi 4 storie, 4 post e 4 foto su Google, il sito di una pagina.
-  - Business, 200 €: 12 contenuti con 4 reel, di cui 2 girati. Poi 12 storie, 8 post e 8 foto su Google, TikTok e le risposte alle recensioni. In più un messaggio WhatsApp alla lista, una mossa al mese, un creator a trimestre e una spinta pubblicitaria.
-  - Premium, 300 €: 20 contenuti con 8 reel, di cui 4 girati. Una storia ogni sera di apertura, 12 post e 15 foto su Google, TikTok e YouTube Shorts. In più 2 WhatsApp, una email, l'evento, 2 creator, campagne su Meta e Google, giornali e aziende vicine.
-  - La frase del Premium: «tutti i mestieri di un'agenzia completa». Si dice chiaro che il lavoro ripetitivo lo fa l'intelligenza artificiale. Mai «50 persone».
-  - Insieme decidi il tetto dei clienti Premium, io dico 5, e mi dici il costo di scattiDG.
-- **Cosa cambia:** dopo il tuo sì aggiorno il preventivo sul sito, la proposta che nasce dalla foto e il registro dei fatti. Lo faccio nello stesso lavoro. Il prossimo cliente vede le quantità nuove.
-- **Se va bene:** i clienti che pagano vedono le quantità nuove da subito. Il Tropico gira sul Premium gratis, come prova (Nicola, 26/11 verso le 19:40). A gennaio ci dice cosa spostare fra le fasce, e il modello passa alla 1.1.
-
----
-
 ## Manda a Ora del Gusto il preventivo di SDG e fallo iscrivere su MyCity (aggiunta 2026-11-24 02:20, corretta 03:50)
 - **Reparto:** @onboarding-negozi · **Colore:** 🔴 (preventivo a un cliente vero; iscrizione sul sito vero)
 - **Contenuto:** preventivo di SDG Agenzia `consegne/preventivi/2026-11-24-ora-del-gusto/preventivo-sdg-ora-del-gusto.pdf` (⚠️ il PDF dice Base 300 · Business 600 · Premium 900 €/mese, i prezzi del 27/11: dal 2026-12-02 sono 100, 200 e 300, quindi va rifatto prima di mandarlo; nessun vincolo con 30 giorni di preavviso). Prima di mandarlo scrivi a mano email e WhatsApp di SDG e il nome del titolare. Iscrizione MyCity: il titolare da mycity-marketplace.com/sell, tipo «Bar o caffetteria».
@@ -2364,5 +2369,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 174.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 175.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.

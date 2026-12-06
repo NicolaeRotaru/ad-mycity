@@ -2691,6 +2691,29 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Il buco segnalato alle 12:50 da un'altra sessione:** è già nel registro. È la voce grave aperta «Se il pagamento con carta arriva negli ultimi secondi della riserva…», con l'esito parziale di R14, che nomina proprio il filtro mancante nel giro dei carrelli scaduti. È una delle 9 voci che aspettano la firma «prove_comuni». Non si aggiunge una voce doppia.
 - **Nota:** nel diario ci sono due righe sulla stessa unione delle 12:45, questa dell'AD e quella delle 12:50 di un'altra sessione. Il diario non si riscrive: restano tutte e due.
 
+## 2026-12-05 23:30 — Listino nuovo: i servizi sono gratis con un limite al mese, e c'è un abbonamento solo da 100 euro (🔴 deciso da Nicola)
+- **Chi e quando:** Nicola, in chat all'AD (`session_01R8112MMmowu1HtovTXJCYT`), verso le 23:00. Poi ha risposto alle quattro domande dell'AD.
+- **Cosa:** tutti i servizi sono gratis, per sempre, con un limite al mese: una storia al giorno, 15 contenuti al mese, 30 foto e 10 video al mese, il sito web fatto bene, l'analisi di mercato e di business e gli altri servizi. Le foto e i video li fa SDG sul posto, con l'AI accanto. L'abbonamento è uno solo: 100 euro al mese, tutto illimitato e sempre a disposizione, col primo mese gratis. Le tre fasce Base, Business e Premium non si vendono più.
+- **Le risposte alle domande:** foto «30 e 10 video al mese» (l'AD consigliava 20); chi le fa «sia con AI che con scattiDG (che ora si chiama SDG) ed SDG va a fare 30 foto e 10 video»; Caffè di Piacenza «100 euro dal prossimo mese»; primo mese «1 mese è gratis» (l'AD proponeva di togliere lo sconto).
+- **Perché:** l'ha deciso Nicola. Col listino nuovo l'obiettivo dei 10.000 euro al mese si legge diretto: 100 attività abbonate per 100 euro.
+- **Cosa resta uguale, perché Nicola non l'ha toccato:** il 10% sui prodotti venduti tramite MyCity, nessun vincolo con disdetta a 30 giorni, i contanti.
+- **Fatto dall'AD:** 22 fatti riscritti nel registro, con la caccia sulle frasi vecchie; memoria, strategia, generatore delle proposte, controllo del kit di visita e testi social di gennaio riscritti nella stessa proposta di unione.
+- **Proposte dell'AD da confermare:** la versione gratis basta per uscire dalla demo; nella versione gratis sito e analisi sono quelli che dava il Business, nell'abbonamento quelli del Premium; lo standard Premium dei social vale per l'abbonamento, e la versione gratis ha la stessa cura in quantità minore.
+- **Colore:** rosso, perché tocca i prezzi, ed è firmato da Nicola. Il cambio del canone di Caffè di Piacenza nel database è la card #327. Il sito e i flussi aspettano il suo via.
+
+## 2026-12-06 00:28 — Listino nuovo: terza passata sulle proposte, «ok 327» e via al sito (🔴 firmato da Nicola)
+- **Cosa:** Nicola ha scritto «fai la terza passata, ok 327, via al sito».
+- **Terza passata:** il collaudo aveva bocciato la seconda (tre difetti gravi: il controllo delle proposte saltava le frasi con un concorrente o un incasso; la riga sul pagamento con l'importo fisso; la coda delle azioni oltre i 200.000 caratteri). La regola delle due ondate chiedeva la sua firma per la terza: firmata.
+- **«ok 327»:** Caffè di Piacenza passa da 200 a 100 euro dal canone che parte il 27/12. Il database cambia solo con la migrazione del sito, col suo «ok migrazioni».
+- **Via al sito:** parte la sessione che porta il listino nuovo sul sito MyCity, sul sito di SDG e nei flussi n8n, col brief `consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md`. Prima il giro di mappa, le scelte da confermare e il preventivo; niente codice prima.
+- **Colore:** rosso, perché tocca prezzi e soldi veri. Firmato da Nicola.
+
+## 2026-12-06 01:03 — Coda delle azioni: sette carte chiuse vanno in archivio (🟡, terza passata sul listino)
+- **Cosa:** la coda era a 202.095 caratteri, oltre i 200.000 che il controllo legge. Due prove sul repo vero erano rosse. Ho segnato sette carte già chiuse o superate, ognuna con la riga che dice perché, e la pulizia le ha spostate in `Archivio/AZIONI-archivio.md` col loro numero. La coda adesso è a 189.158 caratteri.
+- **Chiuse:** #232 (palestra firmata il 07/11 alle 00:55 e accesa), #213 (messaggio arrivato, #203 fatta), #212 (metodo unito, ondate snelle in uso).
+- **Superate:** #248 (passata all'onda 3), #243 (ripresa dalla #275), #242 (la seconda onda è finita), «Firma quanto promette ogni abbonamento ai social» (le fasce non si vendono più dal 05/12).
+- **Lasciate aperte:** #15, perché l'ordine minimo non è nel registro; «Manda a Ora del Gusto il preventivo di SDG», perché nessun'altra carta tiene l'obiettivo. La #327 non l'ho toccata. Nessun tetto cambiato.
+- **Colore:** giallo. Niente si cancella: le carte stanno nell'archivio, e si riportano in coda se Nicola le vuole ancora aperte.
 ## 2026-12-05 23:15 — Le 12 voci: accese le quattro pagine, una voce sola per l'analisi, parte la scheda dalla foto (🔴 firmato da Nicola)
 - **La richiesta:** alle 22:30 Nicola ha scritto «guarda le nuove funzioni nella pagina del venditore e lavora su quelle, così iniziamo già ad attivare le cose dei 12 punti». Alle 22:39, dal telefono: «le due voci analisi del menu fossero una sola voce».
 - **Le sue tre risposte (22:40):** «ok migrazioni» per la 999zq; i collaboratori entrano davvero nel pannello; la scheda dalla foto «preparala, interruttore tuo». Al preventivo (23:05): «prima la scheda dalla foto».
@@ -2743,3 +2766,16 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **La scelta:** il 327 resta al Caffè, perché è nato prima e Nicola l'ha già approvato con «ok 327» alle 00:28 del 6/12. Il tablet non era ancora approvato: diventa la carta 329. Il 329 non era usato né su main né nelle richieste aperte.
 - **Dove:** la carta del tablet e il suo rimando nella carta 328 in `AZIONI-IN-ATTESA.md`, e la riga dello schermo in `LAVORO-APERTO.md`.
 - **Perché 🟢:** cambia solo un numero, prima che Nicola lo usi. Si annulla in un minuto.
+
+## 2026-12-06 14:04 — Il controllo del listino impara i due punti: un'etichetta può solo fare nostra una cifra 🟡
+- **Il problema:** in una frase come «Abbonamento: 120 € al mese» il controllo dei prezzi non capiva di chi era la cifra. Una cifra vecchia passava come se fosse di un concorrente. Nicola ha detto «Continua»: insegnare al controllo i due punti.
+- **Com'è andata:** cinque versioni e quattro collaudi di un tester indipendente. Ogni collaudo ha trovato frasi vecchie che passavano verdi. Ogni volta la regola è stata stretta di nuovo.
+- **La regola finale:** l'etichetta prima dei due punti può solo rendere nostra una cifra. Non la toglie mai al giudizio. Una cifra resta del concorrente solo se il concorrente è nella stessa parentesi o fuori da tutte. Così ogni cambio rispetto a prima va verso il rosso: nessuna frase vecchia può diventare verde per colpa di questa modifica.
+- **La velocità:** la prima versione era lenta su righe con tante parentesi aperte (13 secondi su 500 pezzi). Ora 2.000 pezzi passano in un quarto di secondo. Una prova lo tiene sotto i 2 secondi.
+- **I rossi accettati:** frasi oneste come «Glovo: il 30% su ogni ordine» diventano rosse. Chi scrive un testo vero deve scrivere «Glovo prende il 30%». È il prezzo per non far passare le cifre nostre vecchie.
+- **I buchi che restano:** «I conti del negozio: 120 € al mese e Glovo vi prende il 30%» passa verde. Passava verde anche prima. Sono scritti nel codice, per chi lo riprende.
+- **Sul milione di frasi del vault:** cambiano 4 risultati, tutti rossi giusti. Il controllo sui file veri dà lo stesso risultato di prima, riga per riga.
+- **Il documento dell'offerta ai negozi** arrivato con la richiesta 1226 parlava ancora del listino vecchio. Ora dice: gratis con limite, oppure l'abbonamento a 100 euro col primo mese gratis.
+- **Perché 🟡:** cambia uno strumento della macchina che decide cosa è rosso. Vale con l'unione, che Nicola ha chiesto stamattina.
+- **Aggiunta delle 14:17, dopo il quinto collaudo:** il tester dice che la regola regge. Ha provato 268.651 frasi fatte a caso e nessuna cifra rossa prima è diventata verde. Ha trovato un caso solo, teorico: più di 70 spazi di fila fra «rispetto a» e «Glovo». L'ho chiuso: gli spazi di fila ora contano come uno. Sul milione di frasi del vault non cambia niente.
+- **Un difetto chiuso prima in questa richiesta** (il controllo della scheda della visita, lento su tanti «<» senza chiusura) non aveva un mutante. Ora ce l'ha, e il suo test diventa rosso se si rompe la riparazione.

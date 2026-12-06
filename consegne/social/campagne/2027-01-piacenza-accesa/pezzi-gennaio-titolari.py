@@ -87,7 +87,7 @@ F_CHI = 'entrano tutte le attività che vendono qualcosa, ristoranti compresi; c
 F_BONIFICO = ('ogni lunedì il bonifico al negozio per le consegne della settimana prima: registro, pagamenti.bonifico-contanti-al-negozio e '
               'pricing.commissione. Al lancio il cliente paga in contanti alla consegna; la carta è spenta e non si promette. «Nient\'altro» '
               'non si scrive: la formula sull\'IVA è sospesa finché non risponde il commercialista (collaudo del 4/12, M5)')
-F_ABBONAMENTI = ('abbonamenti ai servizi Base 100 €, Business 200 €, Premium 300 € al mese; primo mese a metà prezzo (50, 100, 150 €); '
+F_ABBONAMENTI = ('servizi di MyCity realizzati da SDG: gratis per sempre con un limite al mese (una storia al giorno, 15 contenuti, 30 foto e 10 video); abbonamento 100 € al mese, tutto illimitato, primo mese gratis; '
                  'nessun vincolo, disdetta con 30 giorni; stare su MyCity e abbonarsi sono due scelte separate: registro, pricing.abbonamento, sdg.abbonamenti')
 F_RISULTATO = 'il primo risultato in 2-4 settimane è un obiettivo, non una promessa: CONTESTO_BUSINESS.md, paletto 4'
 F_STORIA = 'la storia delle 8:00, delle 13:00 e delle 20:30 esce agli orari fissi del controllo (08:00, 13:00, 20:30): «mattina presto» è le 8:00'
@@ -530,18 +530,18 @@ carosello('22', '13:00', 'Quando arrivano i soldi', 'Quando arrivano i soldi?', 
 
 # ── sab 23: gli abbonamenti ai servizi (carosello, a parte e facoltativo) ──
 f = Foto('mc0123', '4:5')
-carosello('23', '20:30', 'I servizi in più: tre abbonamenti, a parte e facoltativi', 'Vuoi anche sito e social?', [
+carosello('23', '20:30', 'I servizi in più: gratis per sempre, o tutto illimitato a 100 €', 'Vuoi anche sito e social?', [
     sl('Vuoi anche sito e social?', 'Sono servizi a parte, facoltativi. Stare su MyCity non li richiede.', f('quaderno')),
-    sl('Base: 100 € al mese.', 'Foto e video, social, sito e scheda Google, nella misura base.'),
-    sl('Business: 200 € al mese.', 'Gli stessi servizi, in misura più grande.'),
-    sl('Premium: 300 € al mese.', 'Gli stessi servizi, nella misura più grande.'),
-    sl('Primo mese a metà prezzo.', '50, 100 o 150 €. Nessun vincolo, disdetta con 30 giorni.'),
+    sl('Gratis, per sempre.', 'Con un limite al mese: una storia al giorno, 15 contenuti, 30 foto e 10 video fatti da SDG da te.'),
+    sl('Dentro anche il sito.', 'Il sito fatto bene, l\'analisi di mercato e di business, tutti gli altri servizi.'),
+    sl('Oppure: 100 € al mese.', 'Tutto illimitato e sempre a disposizione.'),
+    sl('Il primo mese è gratis.', 'Nessun vincolo, disdetta con 30 giorni.'),
     sl('Due scelte separate.', 'Stare su MyCity è gratis. Il servizio è facoltativo. Se ti interessa, scrivi ENTRO.', f('porta')),
 ], f,
     'Oltre a stare su MyCity puoi, se vuoi, avere anche sito, social, foto e video, scheda Google per la tua attività a Piacenza. È un servizio a parte, facoltativo.\n\n'
-    'Tre abbonamenti: Base 100 € al mese, Business 200 €, Premium 300 €. Il primo mese è a metà prezzo (50, 100 o 150 €). Nessun vincolo, disdetta con 30 giorni.\n\n'
-    'Stare su MyCity e l\'abbonamento sono due scelte separate: su MyCity entri gratis e paghi il 10% solo su quello che vendi tramite MyCity.\n\n' + INVITO,
-    'Sito, social, foto e video per la tua attività a Piacenza: Base 100 €, Business 200 €, Premium 300 € al mese. Facoltativo. Scrivi ENTRO. #piacenza #negozipiacenza',
+    'Due livelli: gratis per sempre, con un limite al mese (una storia al giorno, 15 contenuti, 30 foto e 10 video che SDG viene a fare da te). Oppure l\'abbonamento: 100 € al mese, tutto illimitato. Il primo mese è gratis. Nessun vincolo, disdetta con 30 giorni.\n\n'
+    'Stare su MyCity e i servizi sono due scelte separate: su MyCity entri gratis e paghi il 10% solo su quello che vendi tramite MyCity.\n\n' + INVITO,
+    'Sito, social, foto e video per la tua attività a Piacenza: gratis per sempre, o tutto illimitato a 100 € al mese. Primo mese gratis. Facoltativo. Scrivi ENTRO. #piacenza #negozipiacenza',
     [F_ABBONAMENTI, F_GRATIS, F_DIECI])
 
 # ── dom 24: dopo la chiusura (reel senza voce) ──
@@ -579,7 +579,7 @@ carosello('25', '13:00', 'Le cinque risposte da salvare', 'Cinque risposte da sa
 post('26', '13:00', 'Stare su MyCity e l\'abbonamento: due scelte separate', 'Due scelte separate.',
      'Stare su MyCity è gratis, col 10% su quello che vendi tramite MyCity. L\'abbonamento per i servizi è facoltativo: uno, l\'altro, o tutti e due.',
      None, None,
-     'Stare su MyCity e avere un abbonamento per i servizi sono due scelte separate.\n\nSu MyCity entri gratis e paghi il 10% solo su quello che vendi tramite MyCity. L\'abbonamento (Base 100 €, Business 200 €, Premium 300 € al mese, primo mese a metà prezzo) è facoltativo: puoi avere uno, l\'altro, o tutti e due.\n\n' + INVITO,
+     'Stare su MyCity e avere un abbonamento per i servizi sono due scelte separate.\n\nSu MyCity entri gratis e paghi il 10% solo su quello che vendi tramite MyCity. I servizi sono facoltativi: gratis per sempre con un limite al mese, oppure l\'abbonamento a 100 € al mese, tutto illimitato, primo mese gratis. Puoi avere uno, l\'altro, o tutti e due.\n\n' + INVITO,
     'Su MyCity entri gratis. L\'abbonamento per i servizi è facoltativo. Due scelte separate, per le attività di Piacenza. Scrivi ENTRO. #piacenza #negozipiacenza',
     [F_ABBONAMENTI, F_GRATIS, F_DIECI], tit_slide='Due scelte separate.')
 
@@ -753,7 +753,7 @@ ST = {
     '23': ([F_ABBONAMENTI], [
         ('Vuoi anche sito, social e foto? Un servizio a parte, facoltativo.', D, 'Altre domande?', None, None),
         ('Chi cura i tuoi social oggi?', S, 'I tuoi social', ['Io', 'Nessuno'], None),
-        ('Base 100 €, Business 200 €, Premium 300 €: primo mese a metà prezzo.', D, E, None, None)]),
+        ('Gratis per sempre, o tutto illimitato a 100 € al mese. Primo mese gratis.', D, E, None, None)]),
     '24': ([F_CONSEGNA], [
         ('Domenica: apri o riposi? Buona giornata comunque.', D, 'Come passi la domenica?', None, None),
         ('Dopo la chiusura guardi il telefono?', S, 'Dopo la chiusura', ['Sì', 'Poco'], None),

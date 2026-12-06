@@ -288,20 +288,20 @@ feed(29,"14:30","carosello",E,"salvataggi","Il piano di gennaio in una pagina: s
  "Il piano di gennaio in una pagina. Attività di Piacenza, salva e scrivi DIAGNOSI in DM.",
  H+["#pianodigennaio"],"Salva e scrivi DIAGNOSI",None)
 # ---------- 30/1 carosello abbonamenti
-feed(30,"11:00","carosello",AB,"messaggi","Da febbraio ci pensiamo noi: i tre abbonamenti, primo mese a metà","Da febbraio ci pensiamo noi",
- [("Da febbraio ci pensiamo noi","Tre formule, nessun vincolo, il primo mese costa la metà.",1),
-  ("Base · 100 € al mese","Foto e video, social, scheda Google e sito, nella misura più leggera. Per partire.",N),
-  ("Business · 200 € al mese","Le stesse cose, in misura maggiore. Per chi vuole farsi vedere di più.",2),
-  ("Premium · 300 € al mese","Le stesse cose, nella misura più ampia. Per chi vuole il massimo.",N),
-  ("Il primo mese: 50 · 100 · 150 €","Poi il prezzo pieno. Nessun vincolo, disdetta con 30 giorni. Per ora si paga in contanti, di persona.",3),
-  ("Non sai quale ti serve?","Scrivici DIAGNOSI in messaggio privato: ti consigliamo noi dopo aver guardato la tua attività.",N)],
+feed(30,"11:00","carosello",AB,"messaggi","Da febbraio ci pensiamo noi: gratis per sempre, o tutto illimitato a 100 €","Da febbraio ci pensiamo noi",
+ [("Da febbraio ci pensiamo noi","Gratis per sempre, oppure tutto illimitato. Il primo mese è gratis.",1),
+  ("Gratis · per sempre","Con un limite al mese: una storia al giorno, 15 contenuti, 30 foto e 10 video. Per partire.",N),
+  ("Dentro anche sito e analisi","Il sito fatto bene, l'analisi di mercato e di business, tutti gli altri servizi.",2),
+  ("Abbonamento · 100 € al mese","Tutto illimitato e sempre a disposizione. Per chi vuole il massimo.",N),
+  ("Il primo mese è gratis","Poi 100 € al mese. Nessun vincolo, disdetta con 30 giorni. Per ora si paga in contanti, di persona.",3),
+  ("Non sai da dove partire?","Scrivici DIAGNOSI in messaggio privato: ti consigliamo noi dopo aver guardato la tua attività.",N)],
  [("a tidy desk in a small local shop with a phone, notebook and a plant in warm morning light, 4:5","4:5"),
   ("hands holding a phone over a counter in a cosy shop, soft light, 4:5","4:5"),
   ("a shop owner seen from behind raising the shutter early in the morning, winter light, 4:5","4:5")],
- "Il piano di gennaio finisce, ma l'online di un'attività si cura tutto l'anno. Da febbraio ci pensiamo noi, se vuoi.\n\nTre abbonamenti: Base 100 €, Business 200 €, Premium 300 € al mese. Il primo mese costa la metà (50, 100 o 150 €). Nessun vincolo, disdetta con 30 giorni. Per ora si paga in contanti, di persona.\n\nNon sai quale ti serve? Scrivici DIAGNOSI in messaggio privato, a Piacenza partiamo da lì.",
- "Base 100, Business 200, Premium 300 € al mese. Primo mese a metà, nessun vincolo. Piacenza, scrivi DIAGNOSI in DM.",
+ "Il piano di gennaio finisce, ma l'online di un'attività si cura tutto l'anno. Da febbraio ci pensiamo noi, se vuoi.\n\nGratis, per sempre, con un limite al mese: una storia al giorno, 15 contenuti, 30 foto e 10 video. Oppure l'abbonamento: 100 € al mese, tutto illimitato. Il primo mese è gratis. Nessun vincolo, disdetta con 30 giorni. Per ora si paga in contanti, di persona.\n\nNon sai da dove partire? Scrivici DIAGNOSI in messaggio privato, a Piacenza partiamo da lì.",
+ "Gratis per sempre, o tutto illimitato a 100 € al mese. Primo mese gratis, nessun vincolo. Piacenza, scrivi DIAGNOSI in DM.",
  H+["#abbonamento"],"Scrivici DIAGNOSI in DM",None,
- ["contenuto di ogni abbonamento da confermare con Nicola"])
+ ["prezzo e limiti riletti sul registro dei fatti (pricing.abbonamento) prima dell'uscita"])
 # il carosello dei prezzi non è una lista di passi: niente numeri grandi sulle slide (collaudo 3/12, G20)
 FEED[30]['numeri'] = False
 # 8/1 non ripete le verifiche del carosello del 4/1 (collaudo 3/12, G16)

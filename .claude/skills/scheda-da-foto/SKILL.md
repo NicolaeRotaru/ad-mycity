@@ -7,11 +7,12 @@ description: >-
   [nome]». Due momenti. ① La PROPOSTA, subito: la sessione legge chi è, cerca sul web indirizzo, telefono,
   sito, social e recensioni, e consegna la SCHEDA per il venditore (cosa ha, cosa non ha, cosa va
   migliorato, potenziale, offerta, domande, obiezioni) e la PROPOSTA per l'azienda (punti forti e deboli,
-  bozza del sito, piano editoriale del mese, cosa cambia con ogni abbonamento, prezzi, come si paga).
+  bozza del sito, piano editoriale del mese, cosa cambia fra la versione gratis e l'abbonamento, prezzi, come si paga).
   ② Il PREVENTIVO, solo quando Nicola scrive che il TITOLARE ha detto sì («ha detto sì», «vuole aderire»,
-  «ha accettato»): la sessione iscrive l'attività col flusso 20 di n8n e nasce il link col preventivo, che il
-  titolare accetta; paga in contanti. «Preventivo per [nome]» da solo non basta: fa il primo momento e chiede
-  se il titolare ha già detto sì. Non manda mai niente al cliente.
+  «ha accettato»). Dal 05/12/2026 è FERMO per i servizi: il sito ha ancora le tre fasce di prima, quindi al sì
+  ai servizi la sessione lo scrive a Nicola e non fa nascere né manda nessun link. Per «Solo MyCity» (la
+  vetrina senza servizi) resta com'è: iscrizione col flusso 20 di n8n e link. «Preventivo per [nome]» da solo
+  non basta: fa il primo momento e chiede se il titolare ha già detto sì. Non manda mai niente al cliente.
 ---
 
 # La scheda del cliente dalla foto
@@ -27,17 +28,23 @@ description: >-
 > tramite link, e lui basterà accettare». «Nella proposta si vedono i prezzi», «bisogna spiegare la
 > personalizzazione del prodotto in base all'abbonamento», «paga con i contanti per il momento».
 > Per esempio: lunedì il venditore fotografa un bar, pochi minuti dopo ha scheda e proposta; giovedì il
-> titolare dice sì, Nicola lo scrive in chat, e la sessione fa nascere il link del preventivo.
+> titolare dice sì, Nicola lo scrive in chat, e la sessione fa nascere il link del preventivo. Dal 05/12/2026
+> il link è fermo per i servizi, finché il sito non ha il listino nuovo: vedi il secondo momento.
+
+> **Il listino del 05/12/2026 (Nicola, verso le 23:00).** Le tre fasce di prima (Base, Business, Premium,
+> primo mese a metà) non si vendono più. I livelli sono due (`pricing.abbonamento`, `sdg.abbonamenti`): la
+> **versione gratis**, per sempre, con un limite al mese, e l'**abbonamento** unico da 100 euro al mese, tutto
+> illimitato, col primo mese gratis. Stare su MyCity resta gratis, col 10% sui prodotti venduti tramite MyCity.
 
 ## Le pagine del primo momento, e a chi servono
 
 | Pagina | Per chi | Cosa dice |
 |---|---|---|
 | `scheda.html` | il venditore, **interna** | in 30 secondi · il gancio per aprire · ha / non ha / da migliorare · i dati con stato e fonte · reputazione · sito e social di oggi · potenziale · offerta e perché · domande · obiezioni · attenzione · fonti |
-| `proposta.html` (+ `bozza-sito.html`) | l'azienda | punti forti · dove perde clienti · oggi/con noi · bozza del sito nel telefono · piano editoriale del mese · **cosa cambia con ogni abbonamento** · le tre fasce coi prezzi · **come si paga** · i primi 30 giorni |
+| `proposta.html` (+ `bozza-sito.html`) | l'azienda | punti forti · dove perde clienti · oggi/con noi · bozza del sito nel telefono · piano editoriale del mese · **cosa cambia fra gratis e abbonamento** · i due livelli coi prezzi · **come si paga** · i primi 30 giorni |
 
-Nella proposta **non** c'è nessun pulsante per accettare o pagare: si accetta solo dal link del preventivo,
-che nasce nel secondo momento. Le cartelle fatte prima del pomeriggio del 26/11 avevano `preventivo.html`:
+Nella proposta **non** c'è nessun pulsante per accettare o pagare, e nessuna promessa di un link: dice al
+titolare che, se gli va, lo dice a chi gli ha portato la proposta, e lo iscriviamo noi. Le cartelle fatte prima del pomeriggio del 26/11 avevano `preventivo.html`:
 era la stessa pagina, oggi si chiama `proposta.html`.
 
 Le pagine le scrive **sempre** il programma `cervello/scheda-cliente.mjs`: la sessione scrive solo `dati.json`.
@@ -66,15 +73,29 @@ Così due sessioni diverse consegnano la stessa forma, e i controlli non dipendo
    - `da_confermare` se viene da un elenco, un giornale o un riassunto della ricerca;
    - `frammento` se è un indizio incerto o discorde (orari diversi tra elenchi);
    - `non_trovato` se non c'è: valore `null`, nessuna fonte. Meglio un buco dichiarato che un numero inventato.
-5. **Scegli l'abbonamento** con le tabelle firmate: `agenzia.sito-solo-dove-vale-di-piu` e
-   `agenzia.social-come-il-sito` nel registro dei fatti. Il piano editoriale ha **esattamente** i contenuti e i
-   video della fascia consigliata (Base 8/0, Business 12/2, Premium 20/4): il programma lo controlla.
-   **La personalizzazione:** in `proposta.su_misura` scrivi una frase per OGNI abbonamento (`base`,
-   `business`, `premium`) che dice cosa riceve in pratica *questo* cliente: il suo sito, i suoi temi, le sue
-   foto. Tre frasi diverse, solo promesse che la fascia mantiene davvero (guarda `FASCE` nel programma). Il
-   programma le mette in colonna accanto a sito, piano, foto e analisi di ogni fascia. Ferma la proposta se
-   ne manca una, se due sono uguali, se una fascia promette quello che non dà (video o «più pagine» nel Base,
-   storie o referente nel Business) o se i numeri di contenuti e video non sono quelli della fascia.
+5. **Scegli il livello** con le tabelle firmate: `agenzia.sito-solo-dove-vale-di-piu` e
+   `agenzia.social-come-il-sito` nel registro dei fatti. Dal 05/12/2026 quello che lì vale per Base e Business
+   si rilegge sulla versione gratis, quello del Premium sull'abbonamento (proposta dell'AD, da confermare con
+   Nicola). In `dati.json` scrivi `"consigliato": "gratis"` oppure `"abbonamento"`.
+   - **La versione gratis** ha il limite detto da Nicola: una storia al giorno (circa 30 al mese), 15 contenuti
+     al mese (circa 4 a settimana), 30 foto e 10 video al mese che SDG viene a fare sul posto, il sito web fatto
+     bene, l'analisi di mercato e di business, tutti gli altri servizi. Il piano editoriale ha **esattamente 15**
+     contenuti, e al massimo 10 video.
+   - **L'abbonamento** è tutto illimitato e sempre a disposizione: il piano non può mostrare meno dei 15 della
+     versione gratis.
+
+   Il programma controlla tutti e due. **La personalizzazione:** in `proposta.su_misura` scrivi una frase per
+   OGNI livello (`gratis`, `abbonamento`) che dice cosa riceve in pratica *questo* cliente: il suo sito, i suoi
+   temi, le sue foto. Due frasi diverse, solo promesse che il livello mantiene davvero (guarda `FASCE` nel
+   programma). Il programma le mette in colonna accanto a sito, piano, foto e analisi di ogni livello. Ferma la
+   proposta se ne manca una, se sono uguali, se la versione gratis promette «illimitato», o se i suoi numeri non
+   sono quelli di Nicola (15 contenuti o 4 a settimana, una storia al giorno, 30 foto, 10 video). Nei testi
+   liberi ferma anche i nomi delle tre fasce di prima, il «primo mese a metà» e ogni canone che non sia 0 o 100
+   euro al mese. Le cartelle fatte prima del 05/12 con `base`, `business`, `premium` si leggono ancora (Base
+   come versione gratis, Business e Premium come abbonamento: chi pagava una fascia passa all'abbonamento, come
+   Caffè di Piacenza), ma le frasi coi numeri vecchi vanno riscritte.
+   Una quantità che Nicola non ha detto non si scrive nella proposta: nei testi interni si scrive «da
+   confermare con Nicola».
 6. **Genera e controlla:** `node cervello/scheda-cliente.mjs consegne/clienti/<cartella>`. Deve stampare ✓.
    Se stampa ✗, correggi `dati.json`, mai il programma per farlo passare. Come si paga lo legge dal registro
    dei fatti (`sdg.pagamento`): non scriverlo a mano.
@@ -83,11 +104,26 @@ Così due sessioni diverse consegnano la stessa forma, e i controlli non dipendo
    condivide.
 8. **Lascia la traccia:** una riga in `LAVORO-APERTO.md` (sezione dell'agenzia), commit sul ramo della sessione
    e PR (regola `flusso.pr-sempre`).
-9. **Rispondi a Nicola** col formato «Il punto adesso»: i due link, l'abbonamento consigliato, le 3 domande più
-   importanti da fare al titolare, e «Cosa non ho verificato». Ricordagli che il preventivo nasce quando lui
-   ti scrive che il titolare ha detto sì.
+9. **Rispondi a Nicola** col formato «Il punto adesso»: i due link, il livello consigliato, le 3 domande più
+   importanti da fare al titolare, e «Cosa non ho verificato». Ricordagli che, se il titolare dice sì ai
+   servizi, per ora l'iscrizione la fa lui a mano: il link del preventivo dei servizi è fermo (secondo momento).
 
 ## Secondo momento: il preventivo, solo dopo il sì
+
+> ⛔ **FERMO PER I SERVIZI dal 05/12/2026.** Il preventivo del sito (`app/preventivo/[codice]`,
+> `lib/agenzia/preventivo.ts`, repo del sito) mostra ancora le tre fasce di prima e il primo mese a metà, senza
+> la versione gratis. Finché il sito non ha il listino del 05/12 (brief per il reparto tech:
+> `consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md`), quando Nicola scrive che il titolare ha
+> detto sì **ai servizi** (la versione gratis o l'abbonamento):
+> - **scrivilo a Nicola** in una riga: chi, quale livello, e che l'iscrizione ai servizi per ora la fa lui a
+>   mano, in contanti, di persona (`sdg.pagamento`);
+> - **non** far nascere il link col flusso 20 per i servizi, **non** mandare nessun link e **non** scrivere al
+>   titolare di premere «Accetto il preventivo»: accetterebbe un listino che non esiste più;
+> - lascia la traccia del passo 5 qui sotto, con `"livello"` e `"iscrizione": "a mano, link fermo"`.
+>
+> Per **«Solo MyCity»** (la vetrina su MyCity senza servizi, gratis col 10% sui prodotti venduti tramite
+> MyCity) il secondo momento resta com'è: i passi da 1 a 4 qui sotto, e il titolare sceglie «Solo MyCity» sulla
+> pagina del link.
 
 Parte **solo** quando Nicola scrive che il titolare ha detto sì. Mai prima, nemmeno «per avere il link pronto»:
 iscrivere l'attività scrive sul database vero (🟡), e il sì di Nicola è la firma. Fino al 26/11 Nicola chiamava
@@ -104,17 +140,18 @@ fai il primo momento e chiedi in una riga: «Il titolare ha già detto sì? Se s
    con quei dati, avvialo **una volta** e archivialo subito (DECISIONI, 25/11 16:17). Il sito crea il negozio
    nascosto, senza accesso, e il **link col preventivo**; Nicola riceve l'avviso su Telegram. Se l'attività
    c'è già, MyCity risponde «era già in MyCity» e non fa doppioni.
-4. **Il link lo manda Nicola**, da Admin → Preventivi col link. Se col titolare si è già scelto l'abbonamento,
-   il link giusto è `…/preventivo/<codice>/abbonamento?fascia=<base|business|premium>`. Il titolare lo apre,
-   lascia la sua email e preme «Accetto il preventivo». **Paga in contanti, di persona** (`sdg.pagamento`): sul
-   sito il pagamento online è spento (`lib/agenzia/pagamento-servizi.ts`, repo del sito).
-5. **Lascia la traccia:** in `dati.json` aggiungi `"adesione": {"data": "AAAA-MM-GG HH:MM", "fascia": "…"}`,
+4. **Il link lo manda Nicola**, da Admin → Preventivi col link, solo per «Solo MyCity» finché il listino del
+   sito è quello di prima (vedi il riquadro sopra). Il titolare lo apre, lascia la sua email e sceglie «Solo
+   MyCity». Per i servizi, quando il sito avrà il listino del 05/12, **si paga in contanti, di persona**
+   (`sdg.pagamento`): sul sito il pagamento online è spento (`lib/agenzia/pagamento-servizi.ts`, repo del sito).
+5. **Lascia la traccia:** in `dati.json` aggiungi `"adesione": {"data": "AAAA-MM-GG HH:MM", "livello": "gratis|abbonamento"}`,
    una riga in `DECISIONI.md` (🟡, iscrizione chiesta da Nicola) e in `LAVORO-APERTO.md`.
 
 ## I paletti
 
 - 🟢 foto, ricerca, `dati.json`, pagine, pubblicazione privata. 🟡 iscrivere l'attività su MyCity (flusso 20):
-  solo dopo che Nicola scrive che il titolare ha detto sì. 🔴 mandare qualunque cosa al cliente o al titolare:
+  solo dopo che Nicola scrive che il titolare ha detto sì, e dal 05/12/2026 solo per «Solo MyCity» (per i
+  servizi il link è fermo finché il sito non ha il listino nuovo). 🔴 mandare qualunque cosa al cliente o al titolare:
   mai da qui.
 - Mai scritture nel database. Mai dati personali del titolare o dei clienti (nomi, telefoni privati, email):
   solo i recapiti pubblici dell'attività.

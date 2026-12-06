@@ -1,143 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-06 12:43",
+  "aggiornato": "2026-12-06 14:18",
   "scansioni": [
-    {
-      "quando": "2026-09-08 11:30",
-      "casa": "marketplace",
-      "dimensione": "deploy-sre",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "La copia del database muore per colpa delle foto, quaranta righe sopra la riga che dice che non deve succedere",
-        "Un secchio di foto svuotato all'origine passa per verde: il controllo di vuoto guarda il totale, non il singolo secchio",
-        "La passphrase del backup viaggia sulla riga di comando"
-      ],
-      "nota": "perimetro del lotto gravi del sito; i reperti gia riparati dentro il lotto non sono contati qui",
-      "file": {
-        ".github/workflows/backup-db.yml": "983ae599c212",
-        ".github/workflows/ci.yml": "56f8f9d0ef7e",
-        ".github/workflows/deploy-dopo-ci.yml": "77b9a4ef3b94",
-        "scripts/backup-db.sh": "cf9b905b7f3e"
-      }
-    },
-    {
-      "quando": "2026-09-08 11:30",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 9,
-      "schede": [
-        "Le foto dell'iPhone (HEIC) adesso entrano davvero, ma nessuno le converte: sul telefono Android e su Chrome restano un riquadro rotto",
-        "Il pannello ordini dice «0 ordini · Nessun ordine» quando la lettura e' caduta — lo stesso difetto che il lotto ha chiuso nelle due pagine sorelle",
-        "Il cruscotto admin resta sullo scheletro PER SEMPRE se la lettura non riesce — la riga che il lotto ha appena descritto come difetto sul cruscotto del negoziante",
-        "«Elimina campagna» cancella senza chiedere conferma, su un bersaglio da premere alto sedici punti — mentre la pagina sorella dei coupon la conferma",
-        "Tolte le foto, le tessere della home restano sotto un velo scuro pensato per le foto — con una banda chiara in mezzo",
-        "Il rifiuto dice «usa una foto JPG, PNG o WEBP» mentre la porta ne accetta sette",
-        "Se la lettura delle categorie cade, il negoziante vede il suo prodotto «senza categoria» e non gli viene detto niente",
-        "Nell'elenco negozi la copertina viene chiesta 320 punti dove il riquadro ne e' 400: fra 1025 e 1279 di larghezza si vede sgranata",
-        "Tre tabelle admin sorelle, toccate nello stesso lotto, dicono «e' vuoto» in tre registri diversi"
-      ],
-      "nota": "perimetro del lotto gravi del sito; i reperti gia riparati dentro il lotto non sono contati qui",
-      "file": {
-        "app/admin/coupons/page.tsx": "a8afb0c1f6ec",
-        "app/admin/orders/page.tsx": "927c82d9a7c2",
-        "app/admin/page.tsx": "e7e2af7f64a5",
-        "app/admin/sponsored/page.tsx": "7c59342aeb29",
-        "app/admin/today/page.tsx": "17121d3b0dc3",
-        "app/admin/users/page.tsx": "8d55267d8024",
-        "app/contact/page.tsx": "9c48fb30c05b",
-        "app/help/page.tsx": "f271a0811250",
-        "app/lavora-con-noi/page.tsx": "a7b108afec69",
-        "app/rider/onboarding/page.tsx": "97699d2db132",
-        "app/sell/page.tsx": "9522fe24837d",
-        "app/seller/dashboard/page.tsx": "0c39475a54ed",
-        "app/seller/help/page.tsx": "e0a18ec1fc03",
-        "app/seller/products/[id]/edit/page.tsx": "d001a6a18bd6",
-        "app/seller/products/page.tsx": "f3cd50a43999",
-        "app/seller/stories/page.tsx": "ac95c4245567",
-        "app/stores/page.tsx": "0ef40ffb4a0b",
-        "app/terms/page.tsx": "7f71cdf508b1",
-        "components/CategoryShowcase.tsx": "7a66db7d10b2",
-        "components/Footer.tsx": "eea06997e872",
-        "components/ImageUrlField.tsx": "4c94b0ed06e4",
-        "components/PhotoReviewUpload.tsx": "7a1447a11b4b",
-        "components/StoreMediaCarousel.tsx": "2fd9bbb9543c",
-        "components/StorePreviewCard.tsx": "8bcd81faa2e2",
-        "components/StoreShowcase.tsx": "4e7ebd0de90a",
-        "components/WelcomeCreditBanner.tsx": "e6f8358d4ab3",
-        "components/rider/CashConfirmDialog.tsx": "d7d715e76e08",
-        "components/seller/ProductForm.tsx": "3110a65f0fe1",
-        "components/seller/site/GalleryFields.tsx": "89c89a054b82",
-        "components/seller/site/ImageUpload.tsx": "bfe052873870",
-        "components/store-sections/HeroSection.tsx": "9d2aa289d159"
-      }
-    },
-    {
-      "quando": "2026-09-08 11:30",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "La merce puo' tornare a scaffale due volte fra il rimborso e l'eco di Stripe: il nuovo guardiano non vede l'altro processo",
-        "La pulizia gira prima di ogni convalida del carrello: un tentativo respinto uccide una cassa ancora buona",
-        "Una riga di intento senza id di sessione viene scaduta mentre la sua cassa sta nascendo: ordine pagato senza merce"
-      ],
-      "nota": "perimetro del lotto gravi del sito; i reperti gia riparati dentro il lotto non sono contati qui",
-      "file": {
-        "app/api/stripe/checkout/route.ts": "ef093a89e7e0",
-        "lib/stripe/payout.ts": "4eef2fae804c"
-      }
-    },
-    {
-      "quando": "2026-09-08 11:30",
-      "casa": "marketplace",
-      "dimensione": "privacy-legale",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "Le copie vecchie del documento d'identita' restano nel secchio e nessuna regola di conservazione le trova piu'",
-        "I documenti di chi si ferma a meta' iscrizione non scadono mai",
-        "Il documento d'identita' lo puo' caricare qualunque account, per qualunque ruolo",
-        "L'ingresso di un documento d'identita' non lascia una riga di registro"
-      ],
-      "nota": "perimetro del lotto gravi del sito; i reperti gia riparati dentro il lotto non sono contati qui",
-      "file": {
-        "app/api/kyc/start-check/route.ts": "f3e9a92cd3b0",
-        "app/api/kyc/upload-document/route.ts": "ecee48f5b4e6"
-      }
-    },
-    {
-      "quando": "2026-09-08 11:30",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 6,
-      "schede": [
-        "Ordine in contanti annullato: la stessa schermata dice «Ordine annullato» e «Paghi 24,00 EUR in contanti al rider alla consegna»",
-        "«Contatta il rider» chiama il numero del NEGOZIO, non del rider",
-        "Chiesto il reso, la richiesta sparisce: nessuna schermata del cliente ne mostra lo stato, e il modulo si puo' ricompilare a vuoto",
-        "«Invia un messaggio» chiude il pannello e non manda niente",
-        "Sul modulo del reso un problema di rete diventa «Ordine non trovato», senza nessun «Riprova»",
-        "Una foto allegata al reso non si puo' piu' togliere"
-      ],
-      "nota": "perimetro del lotto gravi del sito; i reperti gia riparati dentro il lotto non sono contati qui",
-      "file": {
-        "app/orders/[id]/page.tsx": "f31fcc4ea5d4",
-        "app/orders/[id]/return/page.tsx": "cc4a3ac7d4a4"
-      }
-    },
     {
       "quando": "2026-09-08 11:30",
       "casa": "marketplace",
@@ -7777,6 +7641,88 @@
       "nota": "",
       "file": {
         "cervello/housekeeping-azioni.mjs": "971f12f35da4"
+      }
+    },
+    {
+      "quando": "2026-12-06 13:22",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/kit-visita-check.mjs": "6b02331f16a2",
+        "cervello/listino-registro.mjs": "280a9ee1f176",
+        "cervello/mappa-azienda.mjs": "f0b3c0cf70fd",
+        "cervello/scheda-cliente.mjs": "9b6784c511dd"
+      }
+    },
+    {
+      "quando": "2026-12-06 13:22",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/scheda-da-foto/SKILL.md": "a986b1ddb687"
+      }
+    },
+    {
+      "quando": "2026-12-06 13:38",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/kit-visita-check.mjs": "6b02331f16a2",
+        "cervello/listino-registro.mjs": "ce82b90c0b1f",
+        "cervello/mappa-azienda.mjs": "f0b3c0cf70fd",
+        "cervello/scheda-cliente.mjs": "9b6784c511dd"
+      }
+    },
+    {
+      "quando": "2026-12-06 14:05",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/kit-visita-check.mjs": "6b02331f16a2",
+        "cervello/listino-registro.mjs": "0e288d05686f",
+        "cervello/mappa-azienda.mjs": "f0b3c0cf70fd",
+        "cervello/scheda-cliente.mjs": "9b6784c511dd"
+      }
+    },
+    {
+      "quando": "2026-12-06 14:18",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/kit-visita-check.mjs": "6b02331f16a2",
+        "cervello/listino-registro.mjs": "9333f9b615b9",
+        "cervello/mappa-azienda.mjs": "f0b3c0cf70fd",
+        "cervello/scheda-cliente.mjs": "9b6784c511dd"
       }
     }
   ]

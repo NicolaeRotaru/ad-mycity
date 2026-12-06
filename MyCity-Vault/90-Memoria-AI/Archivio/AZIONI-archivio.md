@@ -1,6 +1,6 @@
 ---
 tipo: archivio-azioni
-aggiornato: 2026-12-06 12:43
+aggiornato: 2026-12-06 13:08
 fonte: cervello/housekeeping-azioni.mjs
 ---
 
@@ -8,7 +8,7 @@ fonte: cervello/housekeeping-azioni.mjs
 
 > Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
 > del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-12-06 12:43 · 174 card totali.
+> Ultima pulizia: 2026-12-06 13:08 · 175 card totali.
 > Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
 
 ### ✅ #152 — Applica al database vero le riparazioni dei due buchi piu' grossi · ⏳ accodata 2026-08-21 20:11 · fatta 2026-08-21 21:20
@@ -4604,3 +4604,20 @@ Contenuto: `consegne/ad/2026-10-26-lavori-di-nicola.md` (testo del messaggio, la
 **Se va bene:** alla prossima ondata uso il metodo nuovo, e ti porto il conto vero accanto a quello dell'ondata 1.
 
 Contenuto: `consegne/audit/2026-10-25-consumo-token.md`.
+
+---
+
+### ❌ Firma quanto promette ogni abbonamento ai social · aggiunta 2026-11-26 19:30, superata 2026-12-05 23:00
+
+> ❌ 2026-12-06 00:58 — Superata dal listino del 05/12/2026 (Nicola, verso le 23:00, fatto `pricing.abbonamento`): le tre fasce non si vendono più. Ci sono la versione gratis con un limite al mese e un abbonamento solo, tutto illimitato. Le quantità della versione gratis le ha già decise Nicola, quindi non c'è più niente da firmare fascia per fascia.
+- **Reparto:** @content-social, con @marketing e @finanza.
+- **Colore:** 🔴. Cambia cosa vendiamo ai clienti.
+- **Contenuto:** il modello delle tre fasce è in `cervello/modelli/piano-editoriale-fasce.json`. L'esempio del Tropico a dicembre è in `consegne/clienti/tropico-latino/piano-editoriale-2026-12.html`.
+  - ⚠️ Dal 2026-12-02 i prezzi sono 100, 200 e 300 euro: queste quantità erano pensate per 300, 600 e 900, quindi vanno riviste prima della firma.
+  - Base, 100 €: 8 contenuti con 2 reel dalle foto. Poi 4 storie, 4 post e 4 foto su Google, il sito di una pagina.
+  - Business, 200 €: 12 contenuti con 4 reel, di cui 2 girati. Poi 12 storie, 8 post e 8 foto su Google, TikTok e le risposte alle recensioni. In più un messaggio WhatsApp alla lista, una mossa al mese, un creator a trimestre e una spinta pubblicitaria.
+  - Premium, 300 €: 20 contenuti con 8 reel, di cui 4 girati. Una storia ogni sera di apertura, 12 post e 15 foto su Google, TikTok e YouTube Shorts. In più 2 WhatsApp, una email, l'evento, 2 creator, campagne su Meta e Google, giornali e aziende vicine.
+  - La frase del Premium: «tutti i mestieri di un'agenzia completa». Si dice chiaro che il lavoro ripetitivo lo fa l'intelligenza artificiale. Mai «50 persone».
+  - Insieme decidi il tetto dei clienti Premium, io dico 5, e mi dici il costo di scattiDG.
+- **Cosa cambia:** dopo il tuo sì aggiorno il preventivo sul sito, la proposta che nasce dalla foto e il registro dei fatti. Lo faccio nello stesso lavoro. Il prossimo cliente vede le quantità nuove.
+- **Se va bene:** i clienti che pagano vedono le quantità nuove da subito. Il Tropico gira sul Premium gratis, come prova (Nicola, 26/11 verso le 19:40). A gennaio ci dice cosa spostare fra le fasce, e il modello passa alla 1.1.

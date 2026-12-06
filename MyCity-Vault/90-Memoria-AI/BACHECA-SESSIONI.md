@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-05 22:55
+aggiornato: 2026-12-05 23:30
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,9 +28,11 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-06 00:28 | AD (`session_01R8112MMmowu1HtovTXJCYT`) | **«Fai la terza passata, ok 327, via al sito».** Terza passata sulle proposte del listino nuovo (ad-mycity#1230). Caffè di Piacenza a 100 euro dal canone del 27/12, con la migrazione del sito. Parte la sessione del sito per il listino nuovo (mycity, SDG, N8N): prima mappa, scelte e preventivo. |
 | 2026-12-05 23:40 | AD (`session_01R8112LjWyZphSvjv5HgECP`) | **Prodotti con l'IA: richiesta di unione del sito numero 427 aperta.** Il collaudo ha trovato un grave nella prima versione (un prodotto nuovo dalla voce perdeva categoria, marca e peso): riparato, secondo collaudo «regge». «Sfondo bianco» ha un interruttore suo, spento: usa un fornitore a pagamento che su Vercel non c'è. Si unisce solo dopo la chiave dell'IA su Vercel. La carta resta ferma sulla scelta dei contanti |
 | 2026-12-05 23:28 | AD (`session_01R8112MiPY9goJiVWPvchAs`) | **«Quindi raggruppale in una sola voce»**, e alla domanda: **«Unisci la #426»**. Unita alle 23:39, pubblicata da Vercel alle 23:41, nessun errore dopo. Nel menu del negozio c'è una voce «Analisi» sola. |
 | 2026-12-05 23:05 | AD (`session_01R8112MiPY9goJiVWPvchAs`) | **Preventivo dei due lavori lunghi delle 12 voci: «Prima la scheda dalla foto».** Parte solo la sessione della scheda (`session_01R8112MNwFGnHRk8SXv37KC`, tetto 6 subagenti e 1,5 milioni di token). I collaboratori nel pannello partono dopo che la scheda è unita. Per le altre sessioni: l'interruttore della scheda resta `false`, lo gira Nicola. |
+| 2026-12-05 23:00 | AD (`session_01R8112MMmowu1HtovTXJCYT`) | **Listino nuovo dei servizi.** «Tutti i servizi che offriamo sono gratuiti, però con un limite di utilizzo»: una storia al giorno, 15 contenuti al mese, **30 foto e 10 video al mese** («SDG va a fare 30 foto e 10 video», con l'AI accanto), il sito fatto bene, analisi di mercato e di business. **«L'abbonamento sarà solo uno e sarà di 100 euro al mese»**, tutto illimitato; **«1 mese è gratis»**. Caffè di Piacenza passa a **100 euro dal prossimo mese**. **scattiDG ora si chiama SDG.** Registro dei fatti aggiornato (`pricing.abbonamento`, `sdg.abbonamenti`, `agenzia.nome` e altri 19). Il sito e i flussi aspettano il via: brief `consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md` |
 | 2026-12-05 22:50 | AD (`session_01R8112LjWyZphSvjv5HgECP`) | **«E in più bisogna attivare il pagamento con la carta».** L'interruttore è pronto, ma non è nella richiesta di unione. Con la carta accesa il sito direbbe a tutti i negozi che i soldi passano da Stripe un'ora dopo la consegna. Lo direbbe anche per i contanti, che invece restano col bonifico del lunedì. Domanda a Nicola su come pagare i contanti. Su Vercel non c'è nessuna chiave Stripe. Carta in AZIONI-IN-ATTESA |
 | 2026-12-05 22:40 | AD (`session_01R8112MiPY9goJiVWPvchAs`) | **Le 12 voci, tre risposte:** ① **«ok migrazioni»** per la 999zq: lanciata alle 22:44, finita alle 22:59 coi controlli finali verdi; le quattro pagine sono accese. ② **I collaboratori entrano davvero nel pannello** (cambia la scelta del 4/12 «solo l'elenco per ora»): invito, account suo, solo ordini e prodotti, mai soldi né impostazioni. ③ **La scheda dalla foto: «Preparala, interruttore tuo»**: difetti chiusi in un ramo, l'interruttore, la chiave e la spesa restano a Nicola. |
 | 2026-12-05 22:39 | AD (`session_01R8112MiPY9goJiVWPvchAs`) | **«Le due voci analisi del menu fossero una sola voce»**, dal telefono col menu aperto su «Analisi di mercato». Fatto nella mycity#426: una voce «Analisi» al posto di «Analisi di mercato», due schede in cima alle pagine («Le tue vendite», «Analisi di mercato»). Il negozio in verifica tiene «Analisi di mercato». Da unire. |
@@ -345,6 +347,8 @@ un elenco che da qui non si vede: il loro stato non è verificato.
 
 | Ruolo | Id |
 |---|---|
+| AD, «Listino AD secondo» (06/12 01:50): prende il posto di «Servizi gratuiti e abbonamento» (`session_01R8112MMmowu1HtovTXJCYT`, 312 mila token). Aspetta da Nicola le scelte del sito, il tetto, ultracode e la scelta sull'ultimo difetto della ad-mycity#1230. Passaggio: `consegne/sessioni/2026-12-06-passaggio-ad-listino.md` | `session_01R8112KmgB4QGLxpv44RmG7` |
+| Regista del listino nuovo sul sito, «Listino sito primo» (06/12 00:40, etichetta `listino-05-12`): fa il giro di mappa, scelte e preventivo. Niente codice prima del via. Nata senza ultracode: il prompt `/effort ultracode` ora viene rifiutato da create_session | `session_01R8112KUU5ZpHhYeUujS5BK` |
 | AD, sessione «Difetti rimasti e risolvibili» (29/11): domande di Nicola e unioni | `session_015BmpnWFwbHRBXuK9B7HRYz` |
 | Regia della riparazione degli 89 difetti della macchina (29/11, ramo `claude/great-dijkstra-2yfhmx-riparazione`, tetto 300 $) | `session_015BmpnXbfHGRgmfetKM2erg` |
 | «Sito, piano e analisi automatici all'accettazione», PR su mycity | `session_01R8112Kun6Wo8nBHSChBjwv` |
@@ -368,6 +372,7 @@ un elenco che da qui non si vede: il loro stato non è verificato.
 ## La quota
 | Quando | Chi l'ha vista | Stato |
 |---|---|---|
+| 06/12 00:40 | AD (`…MMmowu1HtovTXJCYT`, «Servizi gratuiti e abbonamento») | Il limite settimanale è in avviso fino al 09/12 alle 02:00, senza uso extra e senza blocchi. La sessione è a 38,78 $. Per questo la sessione del sito parte con un tetto di 20 $ per il solo giro di mappa. Detto a Nicola nel messaggio dopo |
 | 03/12 17:15 | Regia della radiografia (`…VdkyKx7Mnm8H5x47H`) | limite settimanale `allowed`, niente uso extra, nessun blocco. Nicola in app: sotto il 40%. Prima del via all'onda 3 |
 | 03/12 02:00 | AD (sessione «chiudi i gravi del sito», `…m6CRB`) | avviso sul limite settimanale fino al 09/12 alle 02:00, niente uso extra, nessun blocco. La sessione è a 48,68 $. Detto a Nicola nel messaggio dopo l'ondata 2 |
 | 26/11 23:50 | Goku (`…V6RomU`) | avviso sul limite settimanale fino al 03/12 alle 10, niente uso extra, nessun blocco; uguale nella settima regia, in R21 secondo e in KS02. Detto a Nicola alle 23:50 |

@@ -4,23 +4,23 @@ data: 2026-11-27 16:45
 fonte: richiesta di Nicola del 27/11/2026 ~16:00; ricerca web del 27/11/2026
 ---
 
-# Analisi del business di SDG Agenzia — versione Premium
+# Analisi del business di SDG Agenzia 
 
 ## In parole semplici
-Questa è l'analisi di SDG come se fosse un'attività qualsiasi che compra il Premium: dove sta, chi ha intorno, cosa le manca, cosa fare per prima. SDG lavora con tutte le attività locali che devono digitalizzarsi (negozi, bar e ristoranti, artigiani, estetiste e parrucchieri, palestre, studi professionali, B&B) e gestisce tutta la loro infrastruttura online. In una riga: **SDG ha un'offerta chiara e a buon prezzo, ma sul web non si trova**. Per esempio: chi cerca «agenzia social Piacenza» su Google oggi trova Meteora Web e Sì4Web, non SDG. Non abbiamo trovato né un sito, né profili social, né una scheda Google intestati a SDG o a scattiDG. Per un'agenzia che vende visibilità è il primo problema da sistemare. Il secondo: i clienti paganti sono ancora uno.
+Questa è l'analisi di SDG come se fosse un'attività qualsiasi che prende l'abbonamento: dove sta, chi ha intorno, cosa le manca, cosa fare per prima. SDG lavora con tutte le attività locali che devono digitalizzarsi (negozi, bar e ristoranti, artigiani, estetiste e parrucchieri, palestre, studi professionali, B&B) e gestisce tutta la loro infrastruttura online. In una riga: **SDG ha un'offerta chiara e a buon prezzo, ma sul web non si trova**. Per esempio: chi cerca «agenzia social Piacenza» su Google oggi trova Meteora Web e Sì4Web, non SDG. Non abbiamo trovato né un sito, né profili social, né una scheda Google intestati a SDG. Per un'agenzia che vende visibilità è il primo problema da sistemare. Il secondo: i clienti paganti sono ancora uno.
 
 ## Cosa cambia per te
-- SDG si presenta con prezzi scritti (100 / 200 / 300 € al mese, dal 02/12/2026). Le agenzie locali che abbiamo trovato non pubblicano nessun prezzo: è un vantaggio che oggi nessuno sa.
-- Premium a 300 € costa circa un settimo di un'agenzia completa (oltre 2.000 € al mese secondo Cronoshare). Con questi prezzi il rischio non è più il prezzo per il cliente: è il margine di SDG, perché foto, video e visite costano ore di lavoro.
+- SDG si presenta con prezzi scritti: gratis per sempre con un limite al mese, oppure tutto illimitato a 100 € al mese col primo mese gratis (dal 05/12/2026). Le agenzie locali che abbiamo trovato non pubblicano nessun prezzo: è un vantaggio che oggi nessuno sa.
+- L'abbonamento a 100 € costa circa un ventesimo di un'agenzia completa (oltre 2.000 € al mese secondo Cronoshare). Con questi prezzi il rischio non è più il prezzo per il cliente: è il margine di SDG, perché foto, video e visite costano ore di lavoro.
 - Vendere ai primi 3 clienti non richiede soldi, richiede tempo tuo: circa 8 ore a settimana per quattro settimane.
 
 ## Cosa devi fare
 - **Decidere se avviare la diagnosi gratuita di persona a 20 attività che conosci**, di settori diversi (bar, ristoranti, estetiste, palestre, B&B, artigiani, studi, negozi) dal 1° dicembre. È la mossa n. 1. Contattare persone vere è una decisione rossa: serve il tuo via.
-- **Controllare a mano se SDG o scattiDG hanno già un profilo** su Instagram, Facebook, TikTok, LinkedIn o Google. Da qui non si vede.
+- **Controllare a mano se SDG ha già un profilo** su Instagram, Facebook, TikTok, LinkedIn o Google. Da qui non si vede.
 - **Chiedere a Tropico Latino** di passare da prova a pagante entro il 15/01/2027, con tre numeri di prima e dopo e un permesso scritto per citarla.
 
 ## Cosa non ho verificato
-- **La presenza online di SDG**: ho cercato sul web «SDG agenzia Piacenza», «"SDG Agenzia" Piacenza», «scattiDG». Non è uscito niente di nostro. Questo non prova che non esistano: un profilo social senza pagina indicizzata non lo vede il motore di ricerca. Confidenza che manchino davvero: 70%.
+- **La presenza online di SDG**: ho cercato sul web «SDG agenzia Piacenza», «"SDG Agenzia" Piacenza», «scattiDG» (il vecchio nome del partner foto e video, oggi SDG). Non è uscito niente di nostro. Questo non prova che non esistano: un profilo social senza pagina indicizzata non lo vede il motore di ricerca. Confidenza che manchino davvero: 70%.
 - **Quante attività di commercio e ristorazione ci sono a Piacenza**: non ho trovato il numero ufficiale. Ho il totale delle imprese attive (25.649 al 30/09/2025). Va chiesto all'Ufficio Studi della Camera di Commercio.
 - **Quante microimprese (sotto i 10 addetti) usano social e sito**: i dati ISTAT riguardano solo imprese con almeno 10 addetti, quindi non coprono i nostri clienti. Il dato del Politecnico non l'ho trovato.
 - **I prezzi dei concorrenti locali**: nessuno li pubblica. Quelli di Meteora Web, MADE comunicazione, Sì4Web e SP Studio sono «non pubblici», non «zero».
@@ -30,15 +30,14 @@ Questa è l'analisi di SDG come se fosse un'attività qualsiasi che compra il Pr
 ---
 
 ## 1. Dove sta SDG in una pagina
-SDG è l'agenzia di MyCity per web, social, foto e video. I servizi si vendono come «di MyCity realizzati tramite SDG». Su MyCity è un negozio di sistema con tre prodotti: i tre abbonamenti.
+SDG è l'agenzia di MyCity per web, social, foto e video. I servizi si vendono come «di MyCity realizzati tramite SDG». Su MyCity è un negozio di sistema con due livelli: gratis e abbonamento.
 
-| Fascia | Prezzo al mese | Cosa comprende (sintesi) |
+| Livello | Prezzo al mese | Cosa comprende (sintesi) |
 |---|---|---|
-| Base | 100 € | Foto all'avvio, sito di una pagina, 8 post al mese, scheda Google sistemata, rapporto all'avvio |
-| Business | 200 € | Foto all'avvio e ogni 3 mesi, sito completo, 12 post e 2 video al mese, risposte alle recensioni, rapporto mensile con 3 concorrenti |
-| Premium | 300 € | Foto e video ogni mese, sito aggiornato ogni mese, 20 post, 4 video, storie, scheda Google curata, rapporto ogni settimana con fino a 5 concorrenti, un incontro al mese, referente tutto tuo |
+| Gratis, per sempre | 0 € | Con un limite al mese: una storia al giorno, 15 contenuti, 30 foto e 10 video fatti da SDG sul posto, il sito web fatto bene, l'analisi di mercato e di business, tutti gli altri servizi |
+| Abbonamento | 100 € (primo mese gratis) | Tutto illimitato e sempre a disposizione: il massimo che MyCity può dare coi suoi servizi |
 
-Nessun vincolo, disdetta con 30 giorni, primo mese a metà prezzo, pagamento in contanti di persona. Il 10% resta solo sui prodotti venduti tramite MyCity con consegna. I clienti oggi: Tropico Latino (Premium di prova, 4 pagine social), Ora del Gusto (primo pagante, in corso), Pane Quotidiano (negozio su MyCity).
+Nessun vincolo, disdetta con 30 giorni, pagamento in contanti di persona. Il 10% resta solo sui prodotti venduti tramite MyCity con consegna. I clienti oggi: Tropico Latino (in prova, 4 pagine social), Ora del Gusto (primo pagante, in corso), Pane Quotidiano (negozio su MyCity).
 
 ## 2. Il mercato locale
 - **25.649 imprese attive** in provincia di Piacenza al 30/09/2025, in calo dello 0,2%. Registrate a fine 2025: 27.676 (Camera di Commercio dell'Emilia). Per SDG il bacino è questo intero numero: tutte le attività locali che hanno bisogno di digitalizzarsi, non solo i negozi. Una parte non serve (grandi aziende, agricole): quanta, non lo sappiamo.
@@ -66,7 +65,7 @@ Nota di onestà: sui quattro locali ho solo schede di presentazione, nessun list
 **Forze**
 - Prezzi chiari.
 - Tutto l'online in un posto solo: sito, social, scheda Google, foto, video, rapporto e vetrina.
-- Il Premium costa meno di un'agenzia completa.
+- L'abbonamento costa molto meno di un'agenzia completa.
 - L'anteprima si approva su Telegram o WhatsApp, quindi niente app nuova.
 - Il legame con la vetrina MyCity.
 - Due clienti reali in corso.
@@ -75,8 +74,8 @@ Nota di onestà: sui quattro locali ho solo schede di presentazione, nessun list
 - SDG non si trova online.
 - C'è un solo cliente pagante.
 - Si paga solo in contanti.
-- Tutto dipende da Nicola e da scattiDG.
-- Con prezzi così bassi il margine di SDG dipende dalle ore di foto, video e visite: vanno contate fascia per fascia.
+- Tutto dipende da Nicola e da SDG per foto e video.
+- Con prezzi così bassi il margine di SDG dipende dalle ore di foto, video e visite: vanno contate per ogni attività, tenendo il limite mensile del livello gratis.
 - Troppi settori da seguire insieme.
 - La diagnosi gratuita non è ancora online.
 
@@ -98,18 +97,18 @@ Nota di onestà: sui quattro locali ho solo schede di presentazione, nessun list
 - Un errore pubblicato per sbaglio.
 
 ## 5. Che cliente per quale abbonamento
-- Bar e pasticcerie del centro → **Business**.
-- Ristoranti e locali con serate → **Premium**.
-- Negozi di quartiere → **Base**.
-- Parrucchieri, estetiste, centri benessere → **Business**.
-- Palestre e studi di danza o sport → **Business**.
-- Artigiani e imprese di servizi → **Base**.
-- Studi professionali → **Business** (testi prudenti: sanità e legale hanno regole sulla pubblicità).
-- B&B e strutture ricettive → **Premium**.
-- Attività nuove o con più sedi → **Premium**.
+- Bar e pasticcerie del centro → **gratis per partire, abbonamento** quando vogliono più contenuti.
+- Ristoranti e locali con serate → **abbonamento**.
+- Negozi di quartiere → **gratis**.
+- Parrucchieri, estetiste, centri benessere → **abbonamento**.
+- Palestre e studi di danza o sport → **abbonamento** nei periodi di iscrizione, gratis fuori stagione.
+- Artigiani e imprese di servizi → **gratis**.
+- Studi professionali → **abbonamento** (testi prudenti: sanità e legale hanno regole sulla pubblicità).
+- B&B e strutture ricettive → **abbonamento**.
+- Attività nuove o con più sedi → **abbonamento**.
 
 ## 6. Prezzi
-Base 100 · Business 200 · Premium 300 € al mese, primo mese a metà prezzo (50 / 100 / 150 €), dal 02/12/2026 (prima 300 / 600 / 900). Il Base costa meno della cifra più bassa indicata per un freelance (300 €) e comprende sito e scheda Google. Il Business sta sotto i pacchetti base da 300-700 €. Il Premium costa quanto il pacchetto base più economico, con foto e video ogni mese. Il rischio è il margine di SDG, come detto nei punti deboli.
+Gratis per sempre, con un limite al mese · Abbonamento unico 100 € al mese, tutto illimitato, primo mese gratis (dal 05/12/2026; prima c'erano tre fasce da 100, 200 e 300 € e, prima ancora, 300, 600 e 900). L'abbonamento costa meno della cifra più bassa indicata per un freelance (300 €) e dei pacchetti base da 300-700 €. E comprende sito, scheda Google, foto e video senza limiti. Il rischio è il margine di SDG, come detto nei punti deboli.
 
 ## 7. Presenza online di SDG (ricerca del 27/11/2026)
 | Canale | Stato |
@@ -118,10 +117,10 @@ Base 100 · Business 200 · Premium 300 € al mese, primo mese a metà prezzo (
 | Instagram, Facebook, TikTok | da verificare (non trovati) |
 | LinkedIn | da verificare (esistono altre società «SDG» non nostre) |
 | Google Maps | da verificare |
-| scattiDG | nessun risultato |
+| Foto e video (SDG, già scattiDG) | nessun risultato |
 
 ## 8. Raccomandazioni in ordine di priorità
-1. **Diagnosi gratuita di persona a 20 attività conosciute di settori diversi**, con primo mese a metà prezzo. Obiettivo: 3 clienti paganti in 4 settimane. Dal 01/12 al 28/12; pagina online entro il 15/12. Costo: 0 € in cassa, circa 8 ore di Nicola a settimana. *(contattare persone reali: rosso)*
+1. **Diagnosi gratuita di persona a 20 attività conosciute di settori diversi**, e l'offerta nuova (gratis per sempre, o tutto illimitato a 100 € al mese col primo mese gratis). Obiettivo: 3 clienti paganti in 4 settimane. Dal 01/12 al 28/12; pagina online entro il 15/12. Costo: 0 € in cassa, circa 8 ore di Nicola a settimana. *(contattare persone reali: rosso)*
 2. **Tropico Latino da prova a pagante**, con 3 numeri di prima e dopo e permesso scritto. Entro il 15/01/2027. 0 €.
 3. **Rendere SDG visibile**: profilo Google (gratuito), Instagram e Facebook di SDG, sito online. Entro il 15/12. 0 €.
 4. **Pagamento con carta o addebito (Stripe)** accanto ai contanti. Entro il 31/01/2027. Commissioni Stripe da verificare.

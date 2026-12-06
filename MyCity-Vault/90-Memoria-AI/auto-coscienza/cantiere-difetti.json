@@ -32845,27 +32845,78 @@
         "nota": "Serve una prova: due nati con titoli diversi sullo stesso file, nella stessa campagna, escono segnati come doppione probabile."
       },
       "impatto_crescita": "indiretto: un registro che conta giusto."
+    },
+    {
+      "id": "AR-1432",
+      "titolo": "Il controllo della scheda della visita si inceppa su una pagina con tanti «<» senza chiusura",
+      "dove": "cervello/kit-visita-check.mjs (testoDaHtml, la riga che toglie i tag)",
+      "dimensione": "rischio-sicurezza-se",
+      "gravita": "minore",
+      "impatto_crescita": "basso",
+      "colore": "🟢",
+      "stato": "chiuso",
+      "nato": "2026-12-06 01:08",
+      "nato_come": "scoperta",
+      "origine": "radiografia",
+      "owner": "builder-automazioni",
+      "nato_da": "radiografia del perimetro toccato nella terza passata sul listino (lente rischio-sicurezza-se), ramo ccr-9e357ed9-17njdm della richiesta ad-mycity#1230",
+      "fonte": "sessione builder-automazioni del 06/12 (terza passata sul listino), misura con un testo di prova",
+      "sintomo": "testoDaHtml toglieva i tag con /<[^>]+>/. Su un testo senza nessun «>» la ricerca riparte da ogni «<» e legge tutto il resto: 50.000 «<» in 2,7 secondi, e il tempo cresce col quadrato. Una pagina rotta poteva tenere appeso il controllo.",
+      "causa_radice": "La classe [^>] lascia passare anche «<», quindi un tag mai chiuso si allunga fino alla fine del testo a ogni tentativo.",
+      "fix_proposto": "/<[^<>]+>/: la ricerca si ferma al «<» dopo. 50.000 «<» in pochi millisecondi.",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node --test --test-name-pattern=\"AR-1432\" cervello/test/kit-visita-check.test.mjs",
+        "nota": "Rossa con la riga di prima (2.760 ms contro un tetto di 500), verde con la correzione. Misurata il 06/12."
+      },
+      "chiuso_come": "corretto nella stessa passata, sul ramo ccr-9e357ed9-17njdm della richiesta ad-mycity#1230",
+      "chiuso_il": "2026-12-06 01:08"
+    },
+    {
+      "id": "AR-1433",
+      "titolo": "La guida della scheda dalla foto diceva che le cartelle «business» valgono come versione gratis",
+      "dove": ".claude/skills/scheda-da-foto/SKILL.md (passo 5, «Scegli il livello»)",
+      "dimensione": "cadenza-esecuzione",
+      "gravita": "minore",
+      "impatto_crescita": "basso",
+      "colore": "🟢",
+      "stato": "chiuso",
+      "nato": "2026-12-06 01:08",
+      "nato_come": "scoperta",
+      "origine": "radiografia",
+      "owner": "builder-automazioni",
+      "nato_da": "radiografia del perimetro toccato nella terza passata sul listino (lente cadenza-esecuzione), ramo ccr-9e357ed9-17njdm della richiesta ad-mycity#1230",
+      "fonte": "sessione builder-automazioni del 06/12 (terza passata sul listino)",
+      "sintomo": "Nella terza passata ID_VECCHI di cervello/scheda-cliente.mjs porta business all’abbonamento, come chiedeva il collaudo. La guida diceva ancora «Base e Business come versione gratis»: chi la segue scrive una proposta che consiglia un livello e un programma che ne legge un altro.",
+      "causa_radice": "La regola è cambiata nel programma e la guida che la racconta non era nella lista dei file da rileggere.",
+      "fix_proposto": "La guida dice «Base come versione gratis, Business e Premium come abbonamento», come ID_VECCHI.",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "difetto di testo in una guida sotto .claude, minore: nessun guardiano legge le regole scritte nelle guide. Il comportamento del programma lo tiene la prova «⑪ terza passata» di cervello/test/scheda-cliente.test.mjs (business → «Abbonamento · consigliato»). Verificato a occhio il 06/12."
+      },
+      "chiuso_come": "corretto nella stessa passata, sul ramo ccr-9e357ed9-17njdm della richiesta ad-mycity#1230",
+      "chiuso_il": "2026-12-06 01:08"
     }
   ],
   "meta": {
     "letto": true,
-    "totale": 1421,
+    "totale": 1423,
     "aperti": 576,
     "in_corso": 1,
     "da_riverificare": 17,
-    "chiusi": 827,
+    "chiusi": 829,
     "altri": 0,
     "da_fare": 594,
     "senza_data_nascita": 17,
     "per_stato": {
-      "chiuso": 827,
+      "chiuso": 829,
       "aperto": 576,
       "da-riverificare": 17,
       "in-corso": 1
     },
     "stati_ignoti": [],
-    "senza_owner": 445,
-    "senza_scadenza": 592,
+    "senza_owner": 447,
+    "senza_scadenza": 594,
     "scaduti": 0,
     "derivato_dalla_lista": true,
     "somma_torna": true
