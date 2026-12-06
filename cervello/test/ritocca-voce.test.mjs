@@ -113,3 +113,11 @@ test('comprimi abbassa la parola gridata più del resto della frase', () => {
   const prima = salto(join(c.src, 'intera.mp3')), dopo = salto(join(c.out, 'intera.mp3'));
   assert.ok(prima - dopo > 4, `il grido doveva staccarsi almeno 4 dB in meno: prima ${prima.toFixed(1)}, dopo ${dopo.toFixed(1)}`);
 });
+
+test('comprimi non tocca le parti della frase che stanno sotto la soglia (collaudo della versione 8: il ginocchio largo partiva 4 dB prima)', () => {
+  const espr = "if(between(t,0.5,0.8),0.6,if(lt(t,1.5)+between(t,1.6,2.6)+gte(t,2.9),0.1,0))*sin(2*PI*220*t)";
+  const c = cartellaLivelli({ comprimi: { sopra_db: 4, rapporto: 2.5 } }, espr);
+  assert.equal(lancia(c.src, c.cop, c.out).status, 0);
+  const giu = livello(join(c.src, 'intera.mp3'), 1.8, 0.6) - livello(join(c.out, 'intera.mp3'), 1.8, 0.6);
+  assert.ok(Math.abs(giu) < 0.5, `la frase B, al livello mediano, doveva restare com'era: è scesa di ${giu.toFixed(1)} dB`);
+});

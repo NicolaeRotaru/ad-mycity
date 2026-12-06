@@ -215,6 +215,10 @@ if (PARLATO) {
     SILENZIO.push([fineDi('Quella') + 0.05, fineDi('Sei tu') + 0.05, 0.68]); // 6/12 notte: la musica resta giù anche sotto «tu», che stava 1 dB sopra il fondo (giudice 23:10)
     // 6/12 notte, Nicola: «è brutto quel fascio di luce che copre la vetrina»: tolto il bagliore su «Sei tu», e con lui il suo «clac»
   }
+  // 7/12 00:05, collaudo della versione 8: la chiamata finale «Scrivici una parola sola: ENTRO» era la frase meno sopra la musica
+  // (+8,4 dB contro +11,3 della frase mediana). Sotto la chiamata la musica resta 3 dB giù: dopo «Sei tu» risale solo fin lì,
+  // e torna piena sul cartello. Le due discese si sommano: dopo «tu» la musica passa da −7,6 a −3 dB senza gradini.
+  if (parla('Scrivici')) SILENZIO.push([parla('Sei tu') ? fineDi('Sei tu') + 0.05 : quando('Scrivici') - 0.25, fineDi('Scrivici'), 0.3]);
   piano = await page.evaluate(([n, a, l, k]) => window.versione(n, a, l, k), [VERSIONE, durate, luciVia2, tempi]);
   console.log('voce parlata: inquadrature', durate, 'luci via2', luciVia2);
 }

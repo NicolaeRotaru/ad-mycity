@@ -124,8 +124,10 @@ def main():
         if f not in ('intera.mp3', 'battute.json') and os.path.isfile(os.path.join(src, f)): shutil.copy2(os.path.join(src, f), out)
     C = R.get('comprimi'); filtro = None
     if C:  # le parole che escono di «sopra_db» sopra il livello mediano scendono, dolcemente (valore efficace, attacco 5 ms)
+        # ginocchio 1, cioè spigolo vivo: col 2,8 di ffmpeg (±4,5 dB) la compressione partiva dal livello mediano e toglieva
+        # più di 1 dB a metà del parlato, fino a 6,3 dB sulla chiamata finale (collaudo della versione 8, 7/12/2026 00:05)
         soglia = 10 ** ((mediano + float(C.get('sopra_db', 4))) / 20)
-        filtro = f"acompressor=threshold={soglia:.5f}:ratio={float(C.get('rapporto', 2.5))}:attack=5:release=120:knee=2.8:detection=rms:makeup=1"
+        filtro = f"acompressor=threshold={soglia:.5f}:ratio={float(C.get('rapporto', 2.5))}:attack=5:release=120:knee=1:detection=rms:makeup=1"
     scrivi(x, os.path.join(out, 'intera.mp3'), filtro)
     B['durata'] = round(len(x) / SR, 3)
     B['ritocchi'] = {'da': os.path.abspath(src), 'copione': os.path.basename(cop_p), 'chiesti': R}
