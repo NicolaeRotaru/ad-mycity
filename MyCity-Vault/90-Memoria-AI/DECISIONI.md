@@ -2779,3 +2779,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché 🟡:** cambia uno strumento della macchina che decide cosa è rosso. Vale con l'unione, che Nicola ha chiesto stamattina.
 - **Aggiunta delle 14:17, dopo il quinto collaudo:** il tester dice che la regola regge. Ha provato 268.651 frasi fatte a caso e nessuna cifra rossa prima è diventata verde. Ha trovato un caso solo, teorico: più di 70 spazi di fila fra «rispetto a» e «Glovo». L'ho chiuso: gli spazi di fila ora contano come uno. Sul milione di frasi del vault non cambia niente.
 - **Un difetto chiuso prima in questa richiesta** (il controllo della scheda della visita, lento su tanti «<» senza chiusura) non aveva un mutante. Ora ce l'ha, e il suo test diventa rosso se si rompe la riparazione.
+
+## 2026-12-06 22:03 — Listino nel sito: ultracode acceso sulle sessioni che scrivono il codice (🟡 firmato da Nicola)
+- **Chi e quando:** Nicola, nella chat «Tre abbonamenti invece di uno» (`session_015BmpnW6t8BrLHEaThP5nBw`), alle 22:03: «ultracode si».
+- **Cosa:** delle tre risposte che la sessione del sito aspetta dal 06/12 all'01:04, questa è la terza. Le sessioni «Listino mycity», «Listino SDG», «Listino flussi» e «Collaudo listino» lavorano con ultracode acceso.
+- **Come:** `create_session` oggi rifiuta il prompt `/effort ultracode`. Quindi lo accende Nicola dall'app, sessione per sessione, appena nascono. La regola 10 di `cervello/sessioni-insieme.md` dice ancora di accenderlo col prompt: va aggiornata, ed è un lavoro a parte.
+- **Cosa resta aperto:** le 12 scelte e il sì alla spesa di circa 150 dollari. Nicola ha chiesto di spiegargliele: spiegate nella stessa chat.
+- **Colore:** giallo, perché cambia quanto costa il lavoro, non i prezzi. Firmato da Nicola.
