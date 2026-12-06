@@ -2786,3 +2786,20 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Come:** `create_session` oggi rifiuta il prompt `/effort ultracode`. Quindi lo accende Nicola dall'app, sessione per sessione, appena nascono. La regola 10 di `cervello/sessioni-insieme.md` dice ancora di accenderlo col prompt: va aggiornata, ed è un lavoro a parte.
 - **Cosa resta aperto:** le 12 scelte e il sì alla spesa di circa 150 dollari. Nicola ha chiesto di spiegargliele: spiegate nella stessa chat.
 - **Colore:** giallo, perché cambia quanto costa il lavoro, non i prezzi. Firmato da Nicola.
+
+## 2026-12-06 22:46 — Listino nel sito: Nicola risponde alle 12 scelte (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, nella chat «Tre abbonamenti invece di uno» (`session_015BmpnW6t8BrLHEaThP5nBw`), alle 22:45.
+- **Le risposte, con le sue parole:**
+  1. «si»: la versione gratis basta per uscire dalla demo, con l'approvazione dell'admin.
+  2. «l'abbonamento da 10x di performance della versione gratis e nella versione gratis c'è: sviluppo sito web, gestione social (30 storie e 15 contenuti al mese) e google, analisi di business e mercato, etc...»
+  3. «si»: SDG passa ogni mese.
+  4. «quello che hai capito»: business e premium diventano abbonamento, base diventa gratis, chi non ha righe è gratis; Caffè di Piacenza e la prova del Raquel Cafè a 100 euro.
+  5. «si»: si disdice anche nel mese gratis.
+  6. «ragiona tu su come aggiungere i limiti sui servizi del punto 2»: i limiti li propone l'AD.
+  7. «aggiungi una fonzione per controllarli, sdg usa mycity per inserire le foto che serviranno poi da dare in pasto alla macchina per creare contenuti di vario genere e con ai».
+  8. «si». 9. «si». 10. «si». 11. «si».
+  12. «togli quelli esistono adesso e sostituisci con: Foto e video, sito web, gestione social, analisi di mercato. e mettili come servizi». «Togli» si legge «archivia» (regola base).
+- **Cosa cambia rispetto al 05/12:** l'abbonamento non è più «tutto illimitato»: vale 10 volte la versione gratis. Il fatto `pricing.abbonamento` va riscritto, con tutti i file vivi che dicono «tutto illimitato». Lo faccio in un lavoro solo, appena Nicola firma i numeri dei limiti: la proposta è in `consegne/sessioni/2026-12-06-le-12-scelte-spiegate.md`.
+- **Lavoro nuovo (scelta 7):** il sito non ha oggi un posto dove SDG carica foto e video, né un contatore dei limiti. Proposta: è un lavoro a sé, dopo il listino, con mappa e preventivo suoi.
+- **Ancora aperto:** il tetto di spesa del lavoro sul sito. Nicola non l'ha dato.
+- **Colore:** rosso, perché tocca prezzi e promesse ai clienti. Firmato da Nicola.

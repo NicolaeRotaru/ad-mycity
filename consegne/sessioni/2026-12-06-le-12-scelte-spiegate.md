@@ -2,7 +2,7 @@
 tipo: quaderno
 data: 2026-12-06 22:26
 fonte: AD digitale, session_015BmpnW6t8BrLHEaThP5nBw («Tre abbonamenti invece di uno»)
-stato: aspetta da Nicola le 12 risposte e il tetto di spesa
+stato: 12 risposte firmate il 2026-12-06 alle 22:46; aspetta la firma sui limiti e il tetto
 ---
 
 # Le 12 scelte sul listino nel sito, e la spesa, spiegate a Nicola
@@ -96,7 +96,56 @@ I 300 dollari sono un conto dell'AD (il preventivo raddoppiato per ultracode), n
 - **Regola sopra i 100 dollari:** prima del via serve la percentuale del limite che Nicola legge nell'app.
 - **Proposta:** tetto 300 dollari, partenza il 9/12 dopo le 2:00.
 
+## Le risposte di Nicola (2026-12-06 22:46)
+Sì alle scelte 1, 3, 4, 5, 8, 9, 10 e 11. Tre risposte cambiano il lavoro:
+- **Scelta 2:** l'abbonamento vale 10 volte la versione gratis. Non è più «tutto illimitato».
+  Il gratis comprende il sito web, i social (30 storie e 15 contenuti al mese), Google e l'analisi di business e di mercato.
+- **Scelte 6 e 7:** i limiti li propone l'AD (tabella sotto). Il sito li conta con una funzione nuova.
+  SDG carica in MyCity le foto e i video, e la macchina li usa per fare i contenuti con l'AI.
+- **Scelta 12:** le tre schede di SDG si archiviano. Al loro posto vanno quattro servizi: Foto e video, Sito web,
+  Gestione social, Analisi di mercato. Google sta dentro Gestione social, come nel menu del negozio.
+
+## La proposta dei limiti (da firmare)
+Ogni numero vale per un mese. Esempio: il Caffè di Piacenza, con l'abbonamento, riceve due visite di SDG e 300 foto.
+
+| Servizio | Gratis | Abbonamento da 100 euro |
+|---|---|---|
+| Foto e video di SDG | 1 visita: 30 foto e 10 video | 2 visite: 300 foto e 100 video |
+| Storie | 30, una al giorno | 300, fino a 10 al giorno |
+| Contenuti: post, caroselli, reel | 15, su Instagram e Facebook | 150, su Instagram, Facebook, TikTok e Google |
+| Google | risposte a 10 recensioni, 1 aggiornamento della scheda | risposte a 100 recensioni, 10 aggiornamenti |
+| Sito web | fino a 5 pagine, 2 modifiche | fino a 7 pagine, 20 modifiche |
+| Analisi | 1 rapporto con 6 concorrenti, 1 domanda | 1 rapporto a settimana con 8 concorrenti, 10 domande |
+
+Dove non c'è il 10 volte, c'è un motivo:
+- **Visite di SDG, 2 e non 10.** Una squadra fa circa 70 visite al mese. Il materiale invece cresce 10 volte: in due ore si fanno 150 foto.
+- **Pagine del sito, 7 e non 50.** A un negozio non servono. Il 10 volte va sulle modifiche: 20 invece di 2.
+- **Concorrenti, 8 e non 60.** Oltre gli 8 l'analisi diventa rumore. Il 10 volte va sulle domande: 10 invece di 1.
+- **Contenuti su quattro canali.** 150 contenuti su Instagram soltanto vorrebbero dire 5 post al giorno, che fanno calare la
+  visibilità. Divisi su quattro canali sono circa uno al giorno per canale.
+
+Tre conseguenze da sapere:
+- **Costo della macchina.** Le immagini costano da 0,017 a 0,045 dollari l'una (misura di `contenuti-premium`). I 450 pezzi
+  al mese di un abbonato costano circa 10-20 dollari di immagini. Testi, voci e clip su vast.ai non sono misurati.
+- **Fatica del negoziante.** 450 anteprime al mese da approvare sono troppe. Proposta: una sola anteprima a settimana
+  su WhatsApp, con il calendario intero da approvare in blocco. Così resta il paletto «nessuna app nuova».
+- **Tempo di SDG.** Con una squadra e circa 70 visite al mese ci stanno, per esempio, 30 abbonati e 10 negozi gratis.
+  Per 100 abbonati servono circa 200 visite al mese, cioè tre squadre.
+
+## Il lavoro diviso in due, e la spesa aggiornata
+La regola del brief dice: una funzione per volta, al massimo due ondate. Le risposte aggiungono una funzione nuova, quindi
+il lavoro si divide.
+1. **Listino nel sito, dal 9/12 dopo le 2:00.** Due livelli, limiti scritti, quattro servizi di SDG, migrazioni.
+   Preventivo della mappa: circa 150 dollari senza ultracode, quindi circa 300 con ultracode. Le risposte aggiungono poco:
+   proposta di tetto 350 dollari.
+2. **Foto di SDG e contatore, dopo il listino.** SDG carica foto e video per ogni negozio, il sito conta i limiti di ogni mese,
+   la macchina legge le foto. Servono un archivio delle foto, i permessi e le pagine per SDG. Non è stimato: prima una mappa
+   da circa 20 dollari, poi il preventivo da firmare.
+3. **La memoria e le proposte della macchina.** «Tutto illimitato» si riscrive coi numeri firmati: registro dei fatti,
+   proposte, scheda della visita, testi social. Parte appena Nicola firma la tabella. Fino ad allora le proposte e la scheda
+   della visita dicono ancora «tutto illimitato».
+
 ## Prossimo passo
-Alle risposte di Nicola: registrarle in DECISIONI e BACHECA, poi aprire la regista del sito col brief
-`consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md` e questo foglio. La regista «Listino sito primo»
-(`session_01R8112KUU5ZpHhYeUujS5BK`) da questa chat risulta non trovata. Ultracode lo accende Nicola dall'app su ogni sessione.
+Alla firma di Nicola su tabella e tetto: registrare i numeri nel registro dei fatti, riscrivere i file vivi, aprire la regista
+del sito col brief `consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md` e questo foglio. La regista «Listino sito
+primo» (`session_01R8112KUU5ZpHhYeUujS5BK`) da questa chat risulta non trovata. Ultracode lo accende Nicola dall'app.
