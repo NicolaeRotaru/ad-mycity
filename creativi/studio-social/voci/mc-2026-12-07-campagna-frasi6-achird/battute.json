@@ -1,6 +1,6 @@
 {
  "origine": "copione 6 (6/12/2026 sera, dopo la seconda analisi profonda: regista virale + psicologo del negoziante). Gancio «Tutte... tranne una»: la via si spegne e una vetrina resta accesa; la domanda si chiude solo alla fine, «Quella accesa? Sei tu.», sulla stessa via. «Arriva il mese vuoto» resta scritto su un secondo di silenzio vero (la musica scende), poi la voce riparte di scatto. A metà un rilancio: «Quanto costa?». Il dieci per cento e i clienti di sempre in una frase sola, poi «E restano TUOI». Niente «in bici». Le frasi sono spezzate dove la voce deve respirare («Tutte...» / «tranne una.», «Quanto costa?» / «Entrare è gratis.»): il testo letto è lo stesso, ma così ogni pausa la decide il copione e non la presa. Voce Gemini, stile emozione. Presa Achird del 6/12 sera: confini a mano dalla trascrizione pezzo per pezzo.",
- "durata": 25.65,
+ "durata": 26.15,
  "tolte": [
   "Arriva il mese vuoto.",
   "Ti rispondiamo noi."
@@ -190,13 +190,13 @@
   },
   {
    "testo": "Sei tu.",
-   "t": 22.435,
-   "fine": 22.745
+   "t": 22.785,
+   "fine": 23.095
   },
   {
    "testo": "Scrivici una parola sola: ENTRO.",
-   "t": 22.98,
-   "fine": 24.83
+   "t": 23.48,
+   "fine": 25.33
   }
  ],
  "prosodia": {
@@ -211,7 +211,7 @@
    ],
    "soglia_db": -0.5,
    "grezza_db": -15.58,
-   "rifinita_db": -14.46,
+   "rifinita_db": -14.47,
    "delta_db": 1.11,
    "verdetto": "verde",
    "verdetto_banda": "verde",
@@ -246,11 +246,11 @@
    "rapporto": 1.496
   },
   "tono": {
-   "meta_s": 12.082,
+   "meta_s": 12.332,
    "avviso": "solo misura: soglia da tarare sulle tre prove di voce",
-   "prima_hz": 139.7,
+   "prima_hz": 140.4,
    "seconda_hz": 149.5,
-   "calo_st": -1.17
+   "calo_st": -1.1
   },
   "catena": "highpass=f=70,equalizer=f=210:t=q:w=0.9:g=1,equalizer=f=3000:t=q:w=1.2:g=2",
   "stanza_db": -24

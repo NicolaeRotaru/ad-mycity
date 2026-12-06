@@ -1,0 +1,13 @@
+{
+ "origine": "finale del copione 6, ripreso da solo (6/12/2026 sera): il giudice ha sentito «Sei tu?» come domanda. Si incolla al posto dello stesso pezzo della presa intera.",
+ "frasi": [
+  "E restano TUOI.",
+  "Quella accesa?",
+  "Sei tu!"
+ ],
+ "pausa": {
+  "E restano TUOI.": 0.35,
+  "Quella accesa?": 0.6
+ },
+ "pausa_base": 0.3
+}

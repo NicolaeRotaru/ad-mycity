@@ -2308,13 +2308,12 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-## Guarda il video per far entrare i negozi (aggiunta 2026-12-04 18:12, aggiornata 21:10)
+## Guarda il video per far entrare i negozi (aggiunta 2026-12-04 18:12, aggiornata 2026-12-06 22:20)
 - **Reparto:** @ai-video.
 - **Colore:** 🔴. Esce in pubblico, con 21 € di pubblicità.
-- **Contenuto:** il reel del lancio di lunedì 7 dicembre alle 20:30, per i titolari: lancio-A-parlato.mp4, 29 secondi, verde, con la voce più umana che abbiamo (tua scelta delle 20:57). Cartella: consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/ (inserzione in SCALETTA.md, voci in MONTAGGIO.md). La versione con immagini vere è in lavorazione.
+- **Contenuto:** il reel del lancio di lunedì 7 dicembre alle 20:30, per i titolari, con le clip vere. Ci sono due versioni, uguali tranne la voce: `lancio-A-clip-vere-4-sulafat.mp4` (la voce femminile che ti era piaciuta, col finale rifatto) e `lancio-A-clip-vere-4-achird.mp4` (voce maschile, più veloce del 13%). Gancio «Tutte... tranne una», un secondo di silenzio, «Quanto costa?» a metà, chiusura «Quella accesa? Sei tu.», niente «in bici». Cartella: consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/ (come sono fatte in MONTAGGIO.md). La vecchia `lancio-A-clip-vere.mp4` non va pubblicata: la sua voce dice male il 10%.
 - **Cosa cambia:** dal 7 dicembre i titolari vedono il video, e chi è interessato ti scrive ENTRO in privato.
-- **Se va bene:** rispondi «ok parlato», oppure dimmi la frase che suona ancora finta.
-
+- **Se va bene:** rispondi «ok sulafat» oppure «ok achird», oppure dimmi la frase che suona ancora finta. Se vuoi Sulafat più veloce, dalle 9 del 7/12 rifaccio la voce con la regia «svelta».
 ---
 
 ## Scegli se rimettere al lavoro gli esperti una volta alla settimana, con una sessione nel cloud (aggiunta 2026-12-04 13:15)

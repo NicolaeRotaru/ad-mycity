@@ -2775,3 +2775,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** ho fatto togliere le «ripartenze» che il costruttore aveva aggiunto al terzo giro. Lasciavano ripartire il conto dopo una ricarica fatta a macchine spente.
 - **Perché:** il terzo collaudo ha mostrato che una ricarica nel buco fra due noleggi copre anche una spesa che il registro non vede: 3,35 $ spesi su una firma da 2,50, senza avviso. Nel dubbio, la strada più prudente.
 - **Cosa ne segue:** dopo ogni ricarica i lanci si fermano finché Nicola non firma di nuovo con `--nuova-sessione`. Una firma in più, nessuna spesa oltre la firma. Da dire a Nicola nel riepilogo dei freni.
+
+## 2026-12-06 22:15 — Video del lancio, versione 7: finale rifatto e due voci da far scegliere a Nicola (🟡)
+- **Cosa:** copione 6 dopo la seconda analisi (regista e psicologo). C'è il gancio «Il sei gennaio queste luci si spengono. Tutte... tranne una.», un secondo di silenzio con la sola scritta «Arriva il mese vuoto.», poi «Quanto costa?» a metà e la chiusura «Quella accesa? Sei tu.». Il giudice indipendente ha dato 3,5 su 5 e ha trovato il finale bruciato. Ho corretto i difetti gravi: la scritta ora aspetta la voce, la via non si riaccende più a metà, «Sei tu» è ripreso a parte e scende. Ho corretto anche quasi tutti i minori.
+- **Perché due voci:** Nicola ha chiesto una voce più veloce. Sulafat, la voce che gli era piaciuta, con la regia nuova va alla stessa velocità di prima: 5,45 sillabe al secondo contro 5,37. Achird è più veloce del 13% (6,07), ma è una voce maschile. Decide il suo orecchio.
+- **Cosa ne segue:** il piano gratuito di Google dà 10 voci al giorno, e oggi le ho usate tutte. Prese nuove (per esempio Sulafat con la regia «svelta») dalle 9 circa del 7/12, oppure prima se Nicola ricarica Vercel. Pubblicazione e spesa restano 🔴, con la sua firma.
+

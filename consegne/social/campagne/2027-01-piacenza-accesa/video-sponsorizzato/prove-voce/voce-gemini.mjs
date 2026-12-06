@@ -33,6 +33,11 @@ export const STILI = {
   // regista virale. Scritte a intestazioni (note sopra, trascrizione sotto) perché con «spot» Gemini leggeva ad alta voce anche
   // l'istruzione: la presa del 6/12 aveva 17,4 s di istruzione letta prima del testo, da tagliare a mano.
   emozione: "### NOTE DI REGIA (da non leggere)\nUna persona di Piacenza che dice una cosa vera al banco del negozio: voce calda, ritmo svelto, pause brevi e diverse fra loro. All'inizio tesa e bassa, quasi un segreto, mentre le luci si spengono. Si accende di colpo su «Ma tu la serranda la alzi lo stesso!», con orgoglio. Bassa e confidenziale quando parla di soldi. Il finale pieno e sorridente. Le parole in maiuscolo battute. Italiano.\n#### TRASCRIZIONE (leggi solo questo)\n",
+  // 6/12/2026 sera, giudice del reel: «Sei tu» usciva come una domanda («Sei tu?») e «TUOI» scendeva. Solo per riprendere il finale.
+  // 6/12/2026 sera: con «emozione» Sulafat leggeva alla stessa velocità della presa del 5/12 (5,45 contro 5,37 sillabe al
+  // secondo), e Nicola aveva chiesto una voce più veloce. Stesse note, col ritmo chiesto in modo esplicito. Mai accelerare dopo.
+  svelta: "### NOTE DI REGIA (da non leggere)\nUna persona di Piacenza che dice una cosa vera al banco del negozio, e ha pochi secondi: ritmo veloce e incalzante, mai lento, pause cortissime. All'inizio tesa e bassa, quasi un segreto. Si accende di colpo su «Ma tu la serranda la alzi lo stesso!», con orgoglio. Svelta e sicura sui soldi. Il finale pieno e sorridente. Le parole in maiuscolo battute. Italiano.\n#### TRASCRIZIONE (leggi solo questo)\n",
+  finale: "### NOTE DI REGIA (da non leggere)\nPiano, sicuro, con un sorriso, come una confidenza al banco del negozio. «TUOI» sale. «Sei tu» chiude deciso e verso il basso: è un'affermazione, mai una domanda. Italiano.\n#### TRASCRIZIONE (leggi solo questo)\n",
 };
 const MAX_CARATTERI = 1500;
 const SENZA_PROXY = Boolean(process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY;

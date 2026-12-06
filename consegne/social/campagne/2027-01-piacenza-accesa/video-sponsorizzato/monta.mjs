@@ -49,7 +49,7 @@ const SOTTO = {
   // 5/12/2026, dopo i due giudici: ogni scena vera riletta contro la sua frase. luci = come si comportano le luci del portico (vedi luciPortico).
   // 6/12/2026 sera, copione 6 («Tutte... tranne una»): la vetrina vicina, a destra, è quella che RESTA accesa fino alla fine.
   via1:       { scena: 'portico',   ss: 0.0, v: 1.0, luci: 'gancio' }, // le luci a sinistra tremolano e si spengono prima di 1 s: il gancio prima dei 3 s
-  via2:       { scena: 'portico',   ss: 0.4, v: 0.85, z: 1.25, px: 0.8, py: 0.3, luci: 'spegni' }, // ss 0,4 e v 0,85 (erano 0,9 e 0,9): col copione 6 via2 dura ~3,4 s e la clip ne ha 3,53. Si spengono le altre sui due «clac»; la vetrina tremola sul terzo e resta accesa. px 0,8 (era 0,5): la vetrina entra in campo
+  via2:       { scena: 'portico',   ss: 0.1, v: 0.85, z: 1.25, px: 1.0, py: 0.3, luci: 'spegni', vicino: [0.05, 886, 1300] }, // px 1 e un avvicinamento lento sulla vetrina (giudice 6/12 sera: era tagliata dal bordo). // ss 0,1 e v 0,85 (erano 0,9 e 0,9): col copione 6 via2 dura fino a 4 s (voce Sulafat) e la clip ne ha 3,53. Si spengono le altre sui due «clac»; la vetrina tremola sul terzo e resta accesa. px 0,8 (era 0,5): la vetrina entra in campo
   calendario: { scena: 'gennaio',   ss: 0.0, v: 1.0 },
   strada:     { scena: 'gennaio',   ss: 1.0, v: 0.9, z: 1.3, px: 0.7, py: 0.5 },
   serranda1:  { scena: 'serranda-sale', ss: 0.0, v: 0.9 }, // la v1 saliva e poi riscendeva: la v2 sale e resta aperta
@@ -69,7 +69,7 @@ const SOTTO = {
   // pacco (la consegna sulla porta di una casa americana) è uscito col copione nuovo: «Pagina e consegne» sono una frase sola, sulla pagina.
   // «Anche dei clienti di sempre» + «E restano tuoi: vedi chi ti compra» in un'inquadratura sola: la scritta cambia su «E restano tuoi»
   clienti:    { scena: 'telefono',  ss: 0.1, v: 0.72, z: 1.15, px: 0.5, py: 0.5, sfoca: [330, 720, 520, 740] }, // lo schermo coi vestiti si sfoca, sopra c'è la lista
-  via5:       { scena: 'portico',   ss: 1.2, v: 0.8, luci: 'vetrina' }, // la stessa via dell'inizio, buia, con una vetrina sola accesa
+  via5:       { scena: 'portico',   ss: 1.2, v: 0.8, z: 1.15, px: 1.0, luci: 'vetrina', vicino: [0.2, 913, 1184] }, // la stessa via dell'inizio, buia, con una vetrina sola accesa; 6/12 sera: ci si avvicina alla vetrina, così è un ritorno e non una replica
   chat:       { scena: 'telefono',  ss: 0.3, v: 0.75 }, // coperta per intero dal cartello arancio della versione approvata
 };
 // Tempi delle luci che non dipendono dalla voce, in secondi dall'inizio dell'inquadratura: il gancio di via1, la riaccensione di via3 su «MyCity».
@@ -108,6 +108,9 @@ const sfoca = (k, [x, y, w, h]) => `,split=3[ba${k}][bb${k}][bm${k}];[bb${k}]box
 
 // Un avvicinamento lento (spingi = quanto cresce l'ingrandimento ogni secondo) sulle clip quasi ferme: il portico di gennaio
 // per 3 s di fila sembrava un fermo immagine (freezedetect, prova del 5/12 17:50). Si lavora a doppia risoluzione così il passo non trema.
+// vicino = [velocità, x, y]: un avvicinamento DOPO le luci, verso un punto dell'inquadratura già ritagliata, che resta fermo
+// (lo spingi qui sotto va verso il centro e sta prima delle luci: verso la vetrina la porterebbe fuori dalla zona accesa)
+const vicino = ([k, cx, cy]) => `,scale=2160:3840:flags=lanczos,zoompan=z='1+${k}*on/30':x='${2 * cx}*(1-1/zoom)':y='${2 * cy}*(1-1/zoom)':d=1:s=1080x1920:fps=30`;
 const spingi = (k) => `scale=2160:3840:flags=lanczos,zoompan=z='1+${k}*on/30':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,`;
 const TMP = join(QUI, '_tmp-' + nome + (SEGNAPOSTO ? '-sp' : '') + (PARLATO && VERO ? '-parlato' : '')); mkdirSync(TMP, { recursive: true });
 const FPS = 30;
@@ -125,7 +128,7 @@ await page.goto(pathToFileURL(join(QUI, 'montaggio.html')).href);
 await page.evaluate(async () => { await Promise.all(['800 50px Fraunces', '900 50px Fraunces', '800 50px Inter', '700 50px Inter'].map((x) => document.fonts.load(x))); await document.fonts.ready; });
 if (VERO) await page.evaluate(() => window.setVero(true));
 let piano = await page.evaluate((n) => window.versione(n), VERSIONE);
-let LUCI2 = null, SILENZIO = null; // SILENZIO = [inizio, fine] del secondo senza voce (copione 6): lì la musica scende
+let LUCI2 = null, SILENZIO = null, CLAC_EXTRA = []; // SILENZIO = [inizio, fine] del secondo senza voce (copione 6): lì la musica scende
 if (PARLATO) {
   // Il video segue la voce: ogni inquadratura comincia 0,1 s prima della sua frase (il taglio un attimo prima della parola si legge meglio).
   // via2 parte 0,25 s prima di «queste»: la voce comincia dalle luci, quindi il primo taglio cade comunque entro 2,5 s; le tre vetrine si spengono su «si spengono».
@@ -148,6 +151,10 @@ if (PARLATO) {
   // l'inquadratura parte poco dopo «tranne una» e la voce riparte di scatto sul taglio di «Ma tu».
   // Piano B se la voce vera supera i 30 s (lo standard): «Entrare è gratis.» si toglie dalla voce (copione: "via", con parlato.py, gratis)
   // e resta scritto. Il «0 €» prende il posto di «Se non vendi», con la sua frase sotto; l'inquadratura nonvendi esce.
+  // copione 6: via3 (la via che si riaccende su «MyCity») esce. A metà video rispondeva prima del tempo alla domanda del gancio,
+  // «Tutte... tranne una» (giudice 6/12 sera, difetto 2): «Con MyCity» va sulla bottega col telefono (via4).
+  const SENZA_VIA3 = parla('tranne');
+  if (SENZA_VIA3) { AGGANCI.splice(AGGANCI.findIndex(([id]) => id === 'via3'), 1); AGGANCI.find(([id]) => id === 'via4').splice(1, 2, 'Con MyCity', -0.1); }
   const SOLO_SCRITTO = !B.some((b) => b.testo.startsWith('Entrare'));
   if (SOLO_SCRITTO) { AGGANCI.splice(AGGANCI.findIndex(([id]) => id === 'zero'), 1); AGGANCI.find(([id]) => id === 'nonvendi')[0] = 'zero'; }
   // ogni taglio cade su un fotogramma intero: se no lo sfondo cambia un fotogramma prima o dopo le scritte (collaudo tecnico, 11 tagli su 13)
@@ -177,6 +184,7 @@ if (PARLATO) {
   const tranne = parla('tranne') ? quando('tranne') : null;
   const luciVia2 = (tranne ? [-0.07, 0.12, tranne - 0.3 - spegni] : [-0.07, 0.08, 0.23]).map((r) => +(spegni + r - via2).toFixed(3)); LUCI2 = luciVia2;
   if (SOLO_SCRITTO) durate.nonvendi = 0; // 0 = l'inquadratura non c'è (window.versione la salta)
+  if (SENZA_VIA3) durate.via3 = 0;
   if (Object.values(durate).some((d) => d > 0 && d < 0.6)) throw new Error('Un\'inquadratura verrebbe più corta di 0,6 s: ' + JSON.stringify(durate));
   // «Ti rispondiamo noi» compare sotto il cartello quando la voce lo dice, non prima; la scritta dei clienti cambia su «E restano tuoi»
   // il «10%» compare quando la voce dice «il dieci»; «Vedi chi ti compra» quando lo dice
@@ -185,9 +193,17 @@ if (PARLATO) {
     vedi: parla('vedi chi') ? +(quando('vedi chi') - 0.1 - t0[iC]).toFixed(3) : +(quando('E restano') - t0[iC] + 0.6).toFixed(3), // copione 6: «Vedi chi ti compra» solo scritto
     dieci: +(quando('il dieci') - 0.05 - t0[iD]).toFixed(3), zeroSolo: SOLO_SCRITTO,
     tranne: tranne ? +(tranne - 0.05 - via2).toFixed(3) : null, // «Tranne una.» compare sotto le luci quando la voce lo dice
+    tutte: parla('Tutte') ? +(quando('Tutte') - 0.05 - via2).toFixed(3) : null, // e prima «Tutte…», quando lo dice
+    ordinano: SENZA_VIA3 ? +(quando('ti ordinano') - 0.05 - t0[AGGANCI.findIndex(([id]) => id === 'via4')]).toFixed(3) : null,
     entrare: (!SOLO_SCRITTO && parla('Quanto')) ? +(quando('Entrare') - 0.05 - t0[iZ]).toFixed(3) : null, // «Quanto costa?» prima, il «0 €» sulla risposta
     tu: parla('Sei tu') ? +(quando('Sei tu') - 0.05 - t0[iV]).toFixed(3) : null }; // «Sei tu.» sotto «Quella accesa?»
-  SILENZIO = (() => { const i = AGGANCI.findIndex(([id]) => id === 'mesevuoto'); return B.some((b) => b.scritta && b.testo.startsWith('Arriva')) ? [t0[i], t0[i + 1]] : null; })();
+  // i silenzi dove la musica scende: il secondo del «mese vuoto» (−16 dB) e la pausa prima di «Sei tu» (−10 dB, giudice 6/12 sera)
+  SILENZIO = [];
+  { const i = AGGANCI.findIndex(([id]) => id === 'mesevuoto'); if (B.some((b) => b.scritta && b.testo.startsWith('Arriva'))) SILENZIO.push([t0[i], t0[i + 1], 0.84]); }
+  if (parla('Sei tu') && parla('Quella')) {
+    SILENZIO.push([fineDi('Quella') + 0.05, quando('Sei tu') - 0.02, 0.68]);
+    CLAC_EXTRA.push(+(quando('Sei tu') + 0.02).toFixed(3)); // la vetrina si scalda su «Sei tu», con un «clac»
+  }
   piano = await page.evaluate(([n, a, l, k]) => window.versione(n, a, l, k), [VERSIONE, durate, luciVia2, tempi]);
   console.log('voce parlata: inquadrature', durate, 'luci via2', luciVia2);
 }
@@ -235,6 +251,7 @@ if (VERO) {
   const sh = (id) => piano.shots.find((x) => x.id === id);
   if (sh('via1') && SOTTO.via1.luci === 'gancio') piano.clac.push(+(sh('via1').t0 + GANCIO + 0.12).toFixed(3));
   if (sh('via3') && SOTTO.via3.luci === 'riaccendi') piano.clac.push(...RIACCENDI.map((r) => +(sh('via3').t0 + r).toFixed(3)));
+  piano.clac.push(...CLAC_EXTRA);
 }
 
 // ——— Audio: voci agganciate alle inquadrature, musica vera sotto (voce 7 dB sopra), un fruscio su ogni taglio ———
@@ -244,8 +261,8 @@ const voce = join(TMP, 'voce.wav'), mus = join(TMP, 'musica.wav'), fru = join(TM
   piano.voci.forEach((v, i) => { ing.push('-i', FILE[v.file]); fl.push(`[${i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(v.t * 1000)}:all=1[v${i}]`); });
   ff(...ing, '-filter_complex', `${fl.join(';')};${piano.voci.map((_, i) => `[v${i}]`).join('')}amix=inputs=${piano.voci.length}:normalize=0:duration=longest,apad=whole_dur=${D}[o]`, '-map', '[o]', '-t', D.toFixed(3), voce);
   // nel secondo di silenzio la musica scende di ~16 dB in 0,1 s e torna su in 0,05 s sul taglio di «Ma tu» (il silenzio deve sentirsi)
-  const giuMusica = SILENZIO ? `,volume='1-0.84*clip(min((t-${SILENZIO[0].toFixed(3)})/0.1\,(${SILENZIO[1].toFixed(3)}-t)/0.05)\,0\,1)':eval=frame` : '';
-  ff('-ss', '6', '-t', D.toFixed(3), '-i', join(STUDIO, 'musica-vera/caldo.mp3'), '-af', `aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.3,afade=t=out:st=${(D - 1.0).toFixed(2)}:d=1.0${giuMusica}`, mus);
+  const giuMusica = SILENZIO && SILENZIO.length ? `,volume='1${SILENZIO.map(([a, b, g]) => `-${g}*clip(min((t-${a.toFixed(3)})/0.1\,(${b.toFixed(3)}-t)/0.05)\,0\,1)`).join('')}':eval=frame` : '';
+  ff('-ss', '6', '-t', D.toFixed(3), '-i', join(STUDIO, 'musica-vera/caldo.mp3'), '-af', `aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.3,afade=t=out:st=${(D - (PARLATO ? 0.3 : 1.0)).toFixed(2)}:d=${PARLATO ? 0.3 : 1.0}${giuMusica}`, mus); // voce parlata: niente coda in dissolvenza, il video riparte netto (giudice 6/12 sera)
   // fruscio: rumore filtrato di 0,14 s che finisce sul taglio e dà l'accento
   const tagli = piano.shots.slice(1).map((s) => s.t0);
   const ing2 = []; const fl2 = [];
@@ -287,7 +304,7 @@ if (!VERO) {
     const z = c.z || 1, px = c.px ?? 0.5, py = c.py ?? 0.5, v = c.v || 1;
     // la scena si ripete (split) perché lo stesso ingresso serve a più inquadrature
     fl.push(`[${IDX[c.scena]}:v]trim=start=${c.ss},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=4,setpts=PTS/${v},${v < 0.75 ? 'framerate=fps=' : 'fps='}${FPS},trim=end_frame=${Math.round(sh.d * FPS)},setpts=PTS-STARTPTS,`
-      + `scale=${Math.ceil(1080 * z / 2) * 2}:${Math.ceil(1920 * z / 2) * 2}:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*${px}:(ih-1920)*${py},${c.spingi ? spingi(c.spingi) : ''}${c.flip ? 'hflip,' : ''}setsar=1,format=yuv420p${c.caldo ? ',colorbalance=rs=0.10:gs=0.02:bs=-0.12:rm=0.08:bm=-0.10,eq=saturation=1.15' : ''}${c.luci ? luciPortico(k, c, c.luci, LUCI2 || piano.clac.slice(0, 3).map((t) => +(t - sh.t0).toFixed(3))) : ''}${c.sfoca ? sfoca(k, c.sfoca) : ''}[s${k}]`);
+      + `scale=${Math.ceil(1080 * z / 2) * 2}:${Math.ceil(1920 * z / 2) * 2}:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*${px}:(ih-1920)*${py},${c.spingi ? spingi(c.spingi) : ''}${c.flip ? 'hflip,' : ''}setsar=1,format=yuv420p${c.caldo ? ',colorbalance=rs=0.10:gs=0.02:bs=-0.12:rm=0.08:bm=-0.10,eq=saturation=1.15' : ''}${c.luci ? luciPortico(k, c, c.luci, LUCI2 || piano.clac.slice(0, 3).map((t) => +(t - sh.t0).toFixed(3))) : ''}${c.sfoca ? sfoca(k, c.sfoca) : ''}${c.vicino ? vicino(c.vicino) : ''}[s${k}]`);
   });
   // ogni ingresso è usato più volte: lo si moltiplica con split
   const usi = SCENE.map((sc) => piano.shots.filter((x) => SOTTO[x.id].scena === sc).length);

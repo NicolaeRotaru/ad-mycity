@@ -1,0 +1,264 @@
+{
+ "origine": "copione 6 (6/12/2026 sera, dopo la seconda analisi profonda: regista virale + psicologo del negoziante). Gancio «Tutte... tranne una»: la via si spegne e una vetrina resta accesa; la domanda si chiude solo alla fine, «Quella accesa? Sei tu.», sulla stessa via. «Arriva il mese vuoto» resta scritto su un secondo di silenzio vero (la musica scende), poi la voce riparte di scatto. A metà un rilancio: «Quanto costa?». Il dieci per cento e i clienti di sempre in una frase sola, poi «E restano TUOI». Niente «in bici». Le frasi sono spezzate dove la voce deve respirare («Tutte...» / «tranne una.», «Quanto costa?» / «Entrare è gratis.»): il testo letto è lo stesso, ma così ogni pausa la decide il copione e non la presa. Voce Gemini, stile emozione. Presa Sulafat del 6/12 sera (la voce femminile che Nicola aveva approvato), con le istruzioni lette tagliate in testa; il finale «E restano TUOI. Quella accesa? Sei tu.» viene da una presa corta a parte (stile «finale», copione-finale6.json, presa 2 su 3: l'unica con «Sei tu» che scende), abbassata di 4,9 dB per stare al volume della presa intera. Confini a mano dalla trascrizione pezzo per pezzo.",
+ "durata": 28.65,
+ "tolte": [
+  "Arriva il mese vuoto.",
+  "Ti rispondiamo noi."
+ ],
+ "frasi_trovate": [
+  {
+   "testo": "Il sei gennaio queste luci si spengono.",
+   "ini": 0.12,
+   "fine": 3.12
+  },
+  {
+   "testo": "Tutte...",
+   "ini": 3.61,
+   "fine": 4.03
+  },
+  {
+   "testo": "tranne una.",
+   "ini": 4.61,
+   "fine": 5.2
+  },
+  {
+   "testo": "Arriva il mese vuoto.",
+   "ini": 6.01,
+   "fine": 7.45
+  },
+  {
+   "testo": "Ma tu la serranda la alzi lo stesso!",
+   "ini": 8.03,
+   "fine": 9.82
+  },
+  {
+   "testo": "Con MyCity ti ordinano ANCHE a negozio chiuso.",
+   "ini": 10.11,
+   "fine": 13.21
+  },
+  {
+   "testo": "Mandi le foto: la pagina la scriviamo noi.",
+   "ini": 13.52,
+   "fine": 15.7
+  },
+  {
+   "testo": "Le consegne le facciamo noi.",
+   "ini": 15.86,
+   "fine": 17.58
+  },
+  {
+   "testo": "Quanto costa?",
+   "ini": 18.2,
+   "fine": 18.85
+  },
+  {
+   "testo": "Entrare è gratis.",
+   "ini": 19.29,
+   "fine": 20.34
+  },
+  {
+   "testo": "Se non vendi, non paghi.",
+   "ini": 20.48,
+   "fine": 21.81
+  },
+  {
+   "testo": "Se vendi, il dieci per cento.",
+   "ini": 22.08,
+   "fine": 23.63
+  },
+  {
+   "testo": "Anche dei clienti di sempre.",
+   "ini": 23.96,
+   "fine": 25.35
+  },
+  {
+   "testo": "E restano TUOI.",
+   "ini": 25.98,
+   "fine": 27.21
+  },
+  {
+   "testo": "Quella accesa?",
+   "ini": 27.6,
+   "fine": 28.34
+  },
+  {
+   "testo": "Sei tu.",
+   "ini": 28.88,
+   "fine": 29.41
+  },
+  {
+   "testo": "Scrivici una parola sola: ENTRO.",
+   "ini": 30.06,
+   "fine": 32.26
+  },
+  {
+   "testo": "Ti rispondiamo noi.",
+   "ini": 32.73,
+   "fine": 33.9
+  }
+ ],
+ "battute": [
+  {
+   "testo": "Il sei gennaio queste luci si spengono.",
+   "t": 0.12,
+   "fine": 3.12,
+   "punti": {
+    "queste": 1.125,
+    "si spengono": 2.12
+   }
+  },
+  {
+   "testo": "Tutte...",
+   "t": 3.405,
+   "fine": 3.825
+  },
+  {
+   "testo": "tranne una.",
+   "t": 4.26,
+   "fine": 4.85
+  },
+  {
+   "testo": "Arriva il mese vuoto.",
+   "t": 5.0,
+   "fine": 5.8,
+   "scritta": true
+  },
+  {
+   "testo": "Ma tu la serranda la alzi lo stesso!",
+   "t": 5.9,
+   "fine": 7.69,
+   "punti": {
+    "la alzi": 6.925
+   }
+  },
+  {
+   "testo": "Con MyCity ti ordinano ANCHE a negozio chiuso.",
+   "t": 7.795,
+   "fine": 10.895,
+   "punti": {
+    "ti ordinano": 8.67,
+    "anche": 9.565
+   }
+  },
+  {
+   "testo": "Mandi le foto: la pagina la scriviamo noi.",
+   "t": 11.02,
+   "fine": 13.2
+  },
+  {
+   "testo": "Le consegne le facciamo noi.",
+   "t": 13.285,
+   "fine": 15.005
+  },
+  {
+   "testo": "Quanto costa?",
+   "t": 15.19,
+   "fine": 15.84
+  },
+  {
+   "testo": "Entrare è gratis.",
+   "t": 16.125,
+   "fine": 17.175
+  },
+  {
+   "testo": "Se non vendi, non paghi.",
+   "t": 17.28,
+   "fine": 18.61
+  },
+  {
+   "testo": "Se vendi, il dieci per cento.",
+   "t": 18.715,
+   "fine": 20.265,
+   "punti": {
+    "il dieci": 19.29
+   }
+  },
+  {
+   "testo": "Anche dei clienti di sempre.",
+   "t": 20.33,
+   "fine": 21.72
+  },
+  {
+   "testo": "E restano TUOI.",
+   "t": 21.825,
+   "fine": 23.055
+  },
+  {
+   "testo": "Quella accesa?",
+   "t": 23.39,
+   "fine": 24.13
+  },
+  {
+   "testo": "Sei tu.",
+   "t": 24.715,
+   "fine": 25.245
+  },
+  {
+   "testo": "Scrivici una parola sola: ENTRO.",
+   "t": 25.63,
+   "fine": 27.83
+  }
+ ],
+ "prosodia": {
+  "presenza": {
+   "banda_hz": [
+    2000.0,
+    4000.0
+   ],
+   "rispetto_a_hz": [
+    70.0,
+    14000.0
+   ],
+   "soglia_db": -0.5,
+   "grezza_db": -16.48,
+   "rifinita_db": -15.23,
+   "delta_db": 1.25,
+   "verdetto": "verde",
+   "verdetto_banda": "verde",
+   "acuti": {
+    "banda_hz": [
+     4000.0,
+     10000.0
+    ],
+    "rispetto_a_hz": [
+     70.0,
+     14000.0
+    ],
+    "soglia_db": -1.0,
+    "grezza_db": -8.35,
+    "rifinita_db": -8.59,
+    "delta_db": -0.24,
+    "verdetto": "verde"
+   }
+  },
+  "velocita": {
+   "frasi_lunghe": 7,
+   "minimo_sillabe": 9,
+   "avviso": "solo misura: soglia da tarare sulle tre prove di voce",
+   "piu_lenta": {
+    "sillabe_al_secondo": 4.0,
+    "testo": "Il sei gennaio queste luci si spengono."
+   },
+   "piu_veloce": {
+    "sillabe_al_secondo": 6.7,
+    "testo": "Ma tu la serranda la alzi lo stesso!"
+   },
+   "rapporto": 1.675
+  },
+  "tono": {
+   "meta_s": 13.643,
+   "avviso": "solo misura: soglia da tarare sulle tre prove di voce",
+   "prima_hz": 205.1,
+   "seconda_hz": 219.2,
+   "calo_st": -1.15
+  },
+  "catena": "highpass=f=70,equalizer=f=210:t=q:w=0.9:g=1,equalizer=f=3000:t=q:w=1.2:g=2",
+  "stanza_db": -24
+ },
+ "silenzio": {
+  "dopo": "tranne una.",
+  "inserito_s": 0.665,
+  "a_s": 5.043,
+  "pausa_totale_s": 1.05
+ }
+}
