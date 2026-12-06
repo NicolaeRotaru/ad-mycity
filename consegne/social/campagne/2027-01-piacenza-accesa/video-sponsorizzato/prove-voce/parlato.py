@@ -32,7 +32,8 @@
 # Uso: python3 -I parlato.py <registrazione.mp3> <cartella di uscita> <copione.json>
 #      python3 -I parlato.py --catena      → stampa CATENA_RIFINITURA (prova-voce.sh la prende da qui: una fonte sola)
 # copione.json: {"frasi": [...], "via": [frasi da togliere], "pausa": {frase: secondi dopo}, "pausa_base": 0.30,
-#                "punti": {"parole dentro una frase": "frase"}, "origine": "testo per battute.json"}
+#                "punti": {"parole dentro una frase": "frase"}, "origine": "testo per battute.json",
+#                "confini": [[inizio, fine] per ogni frase, secondi della presa grezza] (facoltativo: salta la divisione per sillabe)}
 # Exit: 0 = voce pronta e presenza tenuta (intera.mp3 + battute.json)
 #       1 = ROSSO, la rifinitura toglie presenza: i file escono come intera-presenza-persa.mp3 e battute-presenza-persa.json,
 #           così il montaggio non li prende al posto di quelli buoni (e un intera.mp3 buono già nella cartella resta com'era)
@@ -328,6 +329,25 @@ def _prepara(src, out, cop):
     for i in range(n, 0, -1):
         a = da[i][b]; gruppi.append((a, b - 1)); b = a
     gruppi.reverse()
+    # confini a mano (6/12/2026 sera): con le voci Gemini la divisione per sillabe sbaglia, perché la voce fa pause lunghe dentro
+    # le frasi («Tutte... tranne una») e nessuna pausa fra due frasi («non paghi, se vendi»). Allora il copione può portare
+    # "confini": per ogni frase [inizio, fine] in secondi della presa grezza, letti da una trascrizione pezzo per pezzo.
+    # Ogni pezzo di voce va alla frase che contiene il suo centro; una frase senza pezzi è un errore, non un'ipotesi.
+    if cop.get('confini'):
+        C = cop['confini']
+        if len(C) != n:
+            print(f'I confini a mano sono {len(C)} e le frasi {n}: devono essere uno per frase.', file=sys.stderr)
+            return 2
+        gruppi = []
+        for i, (c0, c1) in enumerate(C):
+            idx = [k for k, (a_, b_) in enumerate(S) if c0 - 0.03 <= (a_ + b_) / 2 <= c1 + 0.03]
+            if not idx:
+                print(f'Nessun pezzo di voce fra {c0} e {c1} s per «{frasi[i]}».', file=sys.stderr)
+                return 2
+            gruppi.append((idx[0], idx[-1]))
+        if any(gruppi[i][0] <= gruppi[i - 1][1] for i in range(1, n)):
+            print('Due frasi a mano si accavallano: controlla i confini.', file=sys.stderr)
+            return 2
     FRASI = [(frasi[i], round(S[a][0], 3), round(S[b][1], 3)) for i, (a, b) in enumerate(gruppi)]
     interne = {i: [S[k + 1][0] for k in range(a, b)] for i, (a, b) in enumerate(gruppi)}  # dove la voce riparte dopo una pausa breve
 
@@ -335,7 +355,7 @@ def _prepara(src, out, cop):
     PUNTI = {}
     for parola, frase in cop.get('punti', {}).items():
         i = frasi.index(frase)
-        k = frase.index(parola)
+        k = frase.lower().index(parola.lower())  # «anche» deve trovare «ANCHE» (6/12 sera: le maiuscole sono per la voce, non per il taglio)
         prima = len(re.findall(r'[aeiouàèéìòóù]+', frase[:k].lower().replace('mycity', 'maisiti')))
         _, ini, fin = FRASI[i]
         stima = ini + prima / syl[i] * (fin - ini)

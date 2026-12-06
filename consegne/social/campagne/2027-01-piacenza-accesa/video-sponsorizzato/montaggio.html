@@ -188,7 +188,11 @@ html,body{background:#000;overflow:hidden}
   const SHV = {
     via1: (tl) => banda(280, 420) + domandaV + T('Il 6 gennaio', 0, { top: 400, h: 220, size: 110, ev: [1], fisso: true }),
     via2: (tl) => {
-      return scrim(0.6 * ease((tl - luci()[0]) / 0.95)) + banda(280, 420) + domandaV + T('queste luci si spengono.', tl, { top: 400, h: 300, size: 104, ev: [3] });
+      // copione 6 («Tutte... tranne una»): il velo scuro risparmia la vetrina a destra, che resta accesa (luciPortico in monta.mjs),
+      // e «Tranne una.» compare sotto quando la voce lo dice
+      const tr = CUR && CUR.tempi && CUR.tempi.tranne, a = (0.6 * ease((tl - luci()[0]) / 0.95)).toFixed(3);
+      const velo = tr == null ? scrim(a) : `<div class="abs" style="inset:0;background:radial-gradient(ellipse 190px 360px at 945px 1300px,rgba(14,8,10,0) 0%,rgba(14,8,10,0) 50%,rgba(14,8,10,${a}) 100%)"></div>`;
+      return velo + banda(280, 420) + domandaV + T('queste luci si spengono.', tl, tr == null ? { top: 400, h: 300, size: 104, ev: [3] } : { top: 400, h: 300, size: 104, ev: [3], sotto: 'Tranne una.', sottoSize: 92, colSotto: K.amb, sottoDa: tr });
     },
     calendario: (tl) => banda(900, 330) + T('E arriva gennaio.', tl, { top: 900, h: 330, ev: [2] }),
     strada: (tl) => banda(900, 330) + T('La gente esce meno.', tl, { top: 900, h: 330, ev: [3] }),
@@ -196,11 +200,13 @@ html,body{background:#000;overflow:hidden}
     negozio: (tl) => banda(900, 330) + T('la alzi lo stesso.', tl, { top: 900, h: 330, ev: [3] }),
     via3: (tl) => scrim(0.5 * (1 - ease((tl - 0.25) / 0.5))) + banda(292, 300, 0.62) + T('Con MyCity', tl, { top: 292, h: 300, size: 124, ev: [1] }),
     via4: (tl) => scrim(0.3) + banda(292, 250) + schermo(tl) + T('Qui si ordina', tl, { top: 292, h: 250, size: 118, ev: [2] }),
-    mesevuoto: (tl) => banda(900, 330) + T('Arriva il mese vuoto.', tl, { top: 900, h: 330, ev: [3] }),
+    mesevuoto: (tl) => banda(900, 330) + T('Arriva il mese vuoto.', tl, { top: 900, h: 330, ev: [3], fisso: true }), // copione 6: solo scritta, sul secondo di silenzio: deve leggersi da subito
     luna: (tl) => banda(900, 330) + T('anche a negozio chiuso.', tl, { top: 900, h: 330, ev: [3] }),
     // piano B (voce oltre i 30 s): «Entrare è gratis» non si dice, il «0 €» resta e sotto va «Se non vendi, non paghi»
-    zero: (tl) => scrim(0.42) + numeroV('0 €', tl, 410) + banda(900, 330) + ((CUR && CUR.tempi && CUR.tempi.zeroSolo)
+    zero: (tl) => (CUR && CUR.tempi && CUR.tempi.entrare != null) ? SHV.zeroDomanda(tl, CUR.tempi.entrare) : scrim(0.42) + numeroV('0 €', tl, 410) + banda(900, 330) + ((CUR && CUR.tempi && CUR.tempi.zeroSolo)
       ? '<div class="abs" style="left:0;right:0;top:790px;text-align:center;font:700 58px Inter;color:#F6EFE3;text-shadow:0 2px 16px rgba(0,0,0,.75)">per entrare</div>' + T('Se non vendi, non paghi.', tl, { top: 900, h: 330, size: 110, ev: [3, 4] }) : T('per entrare', tl, { top: 900, h: 330, size: 120 })),
+    // copione 6: «Quanto costa?» in alto subito, il «0 €» e «per entrare» sulla risposta «Entrare è gratis»
+    zeroDomanda: (tl, e) => scrim(0.42) + banda(292, 230) + T('Quanto costa?', tl, { top: 292, h: 230, size: 104, ev: [1] }) + (tl >= e ? numeroV('0 €', tl - e, 410, 500) + banda(1010, 160) + T('per entrare', tl - e, { top: 1010, h: 160, size: 110 }) : ''),
     nonvendi: (tl) => scrim(0.25) + banda(900, 330) + T('Se non vendi, non paghi.', tl, { top: 900, h: 330, size: 110, ev: [3, 4] }),
     // «Se vendi su MyCity, il dieci per cento»: la domanda in alto subito, il 10% quando la voce dice «il dieci»
     dieci: (tl) => { const d = (CUR && CUR.tempi && CUR.tempi.dieci) ?? 0.7; return scrim(0.42) + banda(292, 230) + T('Vendi su MyCity?', tl, { top: 292, h: 230, size: 92, ev: [2] }) + (tl >= d ? numeroV('10%', tl - d, 440, 600) : ''); },
@@ -215,7 +221,9 @@ html,body{background:#000;overflow:hidden}
       return scrim(0.38) + lista(tl - r) + banda(880, 340) + T('I clienti restano tuoi.', tl - r, { top: 880, h: 340, size: 104, ev: [2], sotto: 'Vedi chi ti compra.', sottoSize: 64, sottoDa: v - r });
     },
     // la via buia tutta, tranne la vetrina: un velo con un buco morbido sulla vetrina a destra (giudice creativo, secondo giro)
-    via5: (tl) => '<div class="abs" style="inset:0;background:radial-gradient(ellipse 270px 420px at 985px 1160px,rgba(14,8,10,0) 0%,rgba(14,8,10,0) 55%,rgba(14,8,10,.64) 100%)"></div>' + banda(292, 400) + T('La tua vetrina resta accesa.', tl, { top: 292, h: 400, size: 100, ev: [3, 4], fisso: true }),
+    via5: (tl) => { const tu = CUR && CUR.tempi && CUR.tempi.tu; return '<div class="abs" style="inset:0;background:radial-gradient(ellipse 270px 420px at 985px 1160px,rgba(14,8,10,0) 0%,rgba(14,8,10,0) 55%,rgba(14,8,10,.64) 100%)"></div>' + banda(292, 400)
+      + (tu == null ? T('La tua vetrina resta accesa.', tl, { top: 292, h: 400, size: 100, ev: [3, 4], fisso: true })
+        : T('Quella accesa?', tl, { top: 292, h: 400, size: 112, ev: [1], fisso: true, sotto: 'Sei tu.', sottoSize: 110, colSotto: K.amb, sottoDa: tu })); }, // copione 6: la domanda dell'inizio si chiude qui
     chat: (tl) => `<div class="abs" style="inset:0;transform:scale(${(1 + 0.012 * tl).toFixed(4)})">${SH.chat(tl)}</div>`, // con un avvicinamento lento, che non resti un fermo immagine; il cartello arancio della versione approvata: sul telefono vero c'erano vestiti, e il marchio torna a colori
   };
   window.setVero = (on) => { window.VERO = !!on; const c = on ? 'transparent' : '#000'; document.documentElement.style.background = c; document.body.style.background = c; };

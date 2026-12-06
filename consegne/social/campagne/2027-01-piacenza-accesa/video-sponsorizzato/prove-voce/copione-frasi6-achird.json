@@ -1,0 +1,134 @@
+{
+ "origine": "copione 6 (6/12/2026 sera, dopo la seconda analisi profonda: regista virale + psicologo del negoziante). Gancio «Tutte... tranne una»: la via si spegne e una vetrina resta accesa; la domanda si chiude solo alla fine, «Quella accesa? Sei tu.», sulla stessa via. «Arriva il mese vuoto» resta scritto su un secondo di silenzio vero (la musica scende), poi la voce riparte di scatto. A metà un rilancio: «Quanto costa?». Il dieci per cento e i clienti di sempre in una frase sola, poi «E restano TUOI». Niente «in bici». Le frasi sono spezzate dove la voce deve respirare («Tutte...» / «tranne una.», «Quanto costa?» / «Entrare è gratis.»): il testo letto è lo stesso, ma così ogni pausa la decide il copione e non la presa. Voce Gemini, stile emozione. Presa Achird del 6/12 sera: confini a mano dalla trascrizione pezzo per pezzo.",
+ "frasi": [
+  "Il sei gennaio queste luci si spengono.",
+  "Tutte...",
+  "tranne una.",
+  "Arriva il mese vuoto.",
+  "Ma tu la serranda la alzi lo stesso!",
+  "Con MyCity ti ordinano ANCHE a negozio chiuso.",
+  "Mandi le foto: la pagina la scriviamo noi.",
+  "Le consegne le facciamo noi.",
+  "Quanto costa?",
+  "Entrare è gratis.",
+  "Se non vendi, non paghi.",
+  "Se vendi, il dieci per cento.",
+  "Anche dei clienti di sempre.",
+  "E restano TUOI.",
+  "Quella accesa?",
+  "Sei tu.",
+  "Scrivici una parola sola: ENTRO.",
+  "Ti rispondiamo noi."
+ ],
+ "via": [
+  "Arriva il mese vuoto.",
+  "Ti rispondiamo noi."
+ ],
+ "pausa": {
+  "Il sei gennaio queste luci si spengono.": 0.3,
+  "Tutte...": 0.45,
+  "tranne una.": 0.4,
+  "Ma tu la serranda la alzi lo stesso!": 0.12,
+  "Con MyCity ti ordinano ANCHE a negozio chiuso.": 0.14,
+  "Mandi le foto: la pagina la scriviamo noi.": 0.1,
+  "Le consegne le facciamo noi.": 0.2,
+  "Quanto costa?": 0.3,
+  "Entrare è gratis.": 0.12,
+  "Se non vendi, non paghi.": 0.12,
+  "Se vendi, il dieci per cento.": 0.08,
+  "Anche dei clienti di sempre.": 0.12,
+  "E restano TUOI.": 0.35,
+  "Quella accesa?": 0.25,
+  "Sei tu.": 0.25,
+  "Scrivici una parola sola: ENTRO.": 0.1
+ },
+ "pausa_base": 0.14,
+ "silenzio": {
+  "dopo": "tranne una.",
+  "totale": 1.05,
+  "scritta": "Arriva il mese vuoto.",
+  "perche": "«Arriva il mese vuoto» resta solo scritto: un secondo di silenzio vero sul portico vuoto (la musica scende), poi la voce riparte di scatto su «Ma tu». Il silenzio rompe il ritmo e tiene chi guarda (regista virale, 6/12 sera)."
+ },
+ "punti": {
+  "queste": "Il sei gennaio queste luci si spengono.",
+  "si spengono": "Il sei gennaio queste luci si spengono.",
+  "la alzi": "Ma tu la serranda la alzi lo stesso!",
+  "ti ordinano": "Con MyCity ti ordinano ANCHE a negozio chiuso.",
+  "anche": "Con MyCity ti ordinano ANCHE a negozio chiuso.",
+  "il dieci": "Se vendi, il dieci per cento."
+ },
+ "confini": [
+  [
+   0.0,
+   2.473
+  ],
+  [
+   3.42,
+   3.768
+  ],
+  [
+   4.552,
+   5.083
+  ],
+  [
+   6.43,
+   8.175
+  ],
+  [
+   8.958,
+   10.579
+  ],
+  [
+   10.805,
+   14.066
+  ],
+  [
+   14.704,
+   16.813
+  ],
+  [
+   17.213,
+   18.577
+  ],
+  [
+   19.442,
+   20.087
+  ],
+  [
+   20.539,
+   21.722
+  ],
+  [
+   22.079,
+   23.019
+  ],
+  [
+   23.289,
+   24.802
+  ],
+  [
+   25.26,
+   26.446
+  ],
+  [
+   27.057,
+   28.039
+  ],
+  [
+   28.953,
+   29.555
+  ],
+  [
+   30.378,
+   30.706
+  ],
+  [
+   31.376,
+   33.2
+  ],
+  [
+   33.909,
+   35.04
+  ]
+ ]
+}

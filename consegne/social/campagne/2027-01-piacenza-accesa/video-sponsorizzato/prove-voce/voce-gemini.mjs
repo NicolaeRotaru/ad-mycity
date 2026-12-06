@@ -29,6 +29,10 @@ export const MODELLO = process.env.GEMINI_TTS_MODELLO || 'gemini-3.8-flash-tts';
 export const STILI = {
   spot: 'Leggi in italiano questo breve spot per i titolari dei negozi di Piacenza. Voce calda e sicura, energia di chi ci crede, ritmo naturale e scorrevole, senza fretta e senza rallentare. Le parole in maiuscolo hanno un piccolo accento. Leggi solo il testo dopo i due punti:',
   vivace: 'Leggi in italiano questo breve spot, con un sorriso nella voce, vivace e vicina, ritmo naturale e scorrevole. Le parole in maiuscolo hanno un piccolo accento. Leggi solo il testo dopo i due punti:',
+  // 6/12/2026 sera, Nicola: «la voce falla più veloce e più convincente, fagli generare delle emozioni forti». Note di regia del
+  // regista virale. Scritte a intestazioni (note sopra, trascrizione sotto) perché con «spot» Gemini leggeva ad alta voce anche
+  // l'istruzione: la presa del 6/12 aveva 17,4 s di istruzione letta prima del testo, da tagliare a mano.
+  emozione: "### NOTE DI REGIA (da non leggere)\nUna persona di Piacenza che dice una cosa vera al banco del negozio: voce calda, ritmo svelto, pause brevi e diverse fra loro. All'inizio tesa e bassa, quasi un segreto, mentre le luci si spengono. Si accende di colpo su «Ma tu la serranda la alzi lo stesso!», con orgoglio. Bassa e confidenziale quando parla di soldi. Il finale pieno e sorridente. Le parole in maiuscolo battute. Italiano.\n#### TRASCRIZIONE (leggi solo questo)\n",
 };
 const MAX_CARATTERI = 1500;
 const SENZA_PROXY = Boolean(process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY;
