@@ -139,3 +139,25 @@ Il collaudo indipendente della versione 6 ha detto «pronto» e ha trovato tre m
 - il fumetto finale si avvicinava dell'1,2% al secondo e usciva dalla zona sicura: ora si avvicina dello 0,5% al secondo, con un tetto al 2%;
 - la domanda d'apertura passa da 66 a 62 px: misurata sulla pagina va da 130 a 950 px, dentro la zona sicura.
 Il terzo resta aperto: «Quella accesa?» abbassata di 3 dB sulla traccia voce **non si sente nel video**, perché il mix rialza la voce al volume giusto. Lo risolve la presa «rivelazione» di domattina, detta più piano; un ritocco di volume va misurato sul video finito, non sulla traccia.
+
+## La conversazione più fluida (2026-12-06 23:50)
+Nicola, guardando la versione 7: «rendi la conversazione molto più fluida, adesso sbalza da un picco all'altro».
+**Cosa sbalzava, misurato** (`prove-voce/analizza-fluida.py` sulla voce della versione 7):
+- il livello delle frasi andava da −30,3 a −23,4 dB: le prime tre stavano 5 dB sotto quelle di metà video;
+- le parole gridate («ANCHE», «PAGHI») uscivano fino a 10 dB sopra il resto della frase: i picchi andavano da −22,9 a −12,9 dB;
+- il tono saltava fino a 7,5 semitoni fra due frasi vicine: «Quanto costa?» a 13,8 contro 6,3 della frase prima;
+- le pause andavano da 0,06 a 0,59 s: frasi attaccate l'una all'altra, poi un vuoto.
+La causa è lo stile «emozione» della presa: chiedeva pause diverse fra loro, una voce che «si accende di colpo» e le maiuscole battute.
+
+**Fatto stanotte, con la stessa presa** (versione 8):
+- ogni frase portata al livello mediano, al massimo ±4 dB, con il guadagno che cambia solo nelle pause (`ritocca-voce.py`, ritocco `uniforma`);
+- un compressore dolce schiaccia le parole che escono di 4 dB sopra quel livello (ritocco `comprimi`, rapporto 2,5);
+- pause regolari: 0,2 s fra due frasi dello stesso pensiero, 0,3-0,4 s fra un pensiero e l'altro;
+- la musica sotto «Sei tu» risale in 0,35 s invece che in 0,05: prima tornava su di colpo proprio su «Scrivici»;
+- tolto il −3 dB su «Quella accesa?»: il pareggio lo fa già, e il mix lo annullava comunque.
+Risultato sulla voce: livello delle frasi da −30,0 a −26,2 dB (deviazione da 1,8 a 1,0 dB), picchi tutti fra −23,1 e −19,8 dB, pause da 0,18 a 0,39 s.
+**Resta**: i salti di tono. «Quanto costa?» sale ancora di 7,5 semitoni. Abbassarlo dopo, a macchina, fa la voce metallica: va registrato meglio.
+
+**Domattina dalle 9, piano nuovo.** Le prese corte da cucire (rivelazione, promessa, orgoglio) sono annullate: tre stili cuciti insieme farebbero altri salti. Al loro posto, fino a 4 prese **intere** di Achird con lo stile nuovo `conversazione`: un discorso solo, stessa energia dall'inizio alla fine, l'accento fatto rallentando e non gridando, «Quanto costa?» a voce bassa, il prezzo franco, «Sei tu» che scende. Testo `prove-voce/testo-conversazione.txt` (senza maiuscole battute, tranne ENTRO), copione `prove-voce/copione-conversazione8.json` con la regola per scegliere la presa: salto di tono fra frasi vicine ≤ 4 semitoni, livello con deviazione ≤ 1,2 dB, voce ≤ 27,8 s. Se nessuna presa passa, resta la versione 8.
+
+**Fatto alle 23:52 del 6/12.** `lancio-A-clip-vere-8-achird.mp4`: 29,17 s, −14,5 LUFS, `controlla-reel` verde. Voce in `creativi/studio-social/voci/mc-2026-12-07-campagna-frasi6-achird-v8/`. Misurato **dentro il video finito** (voce più musica): le frasi stavano fra −15,7 e −11,6 dB, ora fra −15,0 e −12,5 (escursione da 4,2 a 2,5 dB); il salto più grande fra due frasi vicine passa da 3,3 a 2,1 dB.

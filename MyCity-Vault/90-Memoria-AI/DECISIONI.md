@@ -2791,3 +2791,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** Nicola ha chiesto di far dire alla voce «Arriva il mese vuoto», di rifare «il 10%», di togliere il fascio di luce sulla vetrina in chiusura e di spegnere le luci dell'apertura con i tempi di Fibonacci («sembra un terremoto»). Fatte stanotte la 1, la 3 e la 4. La 2 entra nelle prese di domattina dalle 9.
 - **Perché:** sono le sue correzioni dirette sul video. Il secondo di silenzio era una scelta del regista virale, e Nicola preferisce la frase detta.
 - **Cosa ne segue:** versione `lancio-A-clip-vere-7-achird.mp4` stanotte, quella finale domattina. Pubblicazione e 21 € restano 🔴.
+
+## 2026-12-06 23:50 — Video del lancio: la voce più fluida, e le prese di domattina tutte di fila (🟡)
+- **Cosa:** Nicola, sulla versione 7: «rendi la conversazione molto più fluida, adesso sbalza da un picco all'altro». Stanotte la stessa presa è stata pareggiata frase per frase, le parole gridate schiacciate, le pause rese regolari e la musica fatta risalire piano (versione 8). Il piano di domattina cambia: niente più tre prese corte cucite, ma fino a 4 prese intere con uno stile solo, «conversazione».
+- **Perché:** misurato sulla versione 7: frasi da −30 a −23 dB, parole fino a 10 dB sopra la frase, salti di tono di 7,5 semitoni, pause da 0,06 a 0,59 s. Tre stili cuciti insieme avrebbero aggiunto salti. I salti di tono non si aggiustano a macchina senza una voce metallica.
+- **Cosa ne segue:** versione 8 stanotte; alle 9 del 7/12 il risveglio programmato registra le prese intere e le sceglie con le misure (salto di tono ≤ 4 semitoni). Pubblicazione e 21 € restano 🔴.

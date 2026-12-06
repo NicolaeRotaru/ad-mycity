@@ -6,8 +6,13 @@
 #     "taglia":     [{"frase": "<testo>", "da": 1.04, "a": 1.24}],          # toglie un silenzio dentro la frase
 #     "pausa_dopo": [{"frase": "<testo>", "totale": 0.35}],                # porta la pausa dopo la frase a "totale" secondi
 #     "volume":     [{"frase": "<testo>", "da": 0.11, "db": 6}],           # da/a facoltativi: senza, tutta la frase
-#     "punti":      [{"frase": "<testo>", "parola": "la pagina", "da": 0.89}] # dove inizia una parola (per agganciarci una scritta)
+#     "punti":      [{"frase": "<testo>", "parola": "la pagina", "da": 0.89}], # dove inizia una parola (per agganciarci una scritta)
+#     "uniforma":   {"max_db": 4},                                           # porta ogni frase al livello mediano (al massimo ±4 dB)
+#     "comprimi":   {"sopra_db": 4, "rapporto": 2.5}                         # schiaccia le parole che escono di 4 dB sopra quel livello
 #   }
+# «uniforma» e «comprimi» (6/12/2026 notte, Nicola: «rendi la conversazione molto più fluida, adesso sbalza da un picco all'altro»):
+# le frasi d'apertura stavano 5 dB sotto quelle di metà video e le parole gridate («ANCHE», «PAGHI») 10 dB sopra il resto.
+# Il guadagno di ogni frase cambia solo nelle pause, mai dentro una parola; il compressore lavora sul valore efficace, dolce.
 # Non scrive mai sopra la voce di partenza: legge una cartella e scrive in un'altra.
 # Rifiuta (exit 2): una frase che non c'è, un taglio dove c'è voce (sopra −40 dBFS), una pausa già più lunga del totale,
 # una voce già ritoccata, una cartella d'uscita uguale a quella di partenza.
@@ -25,9 +30,16 @@ def leggi(mp3):
     return np.frombuffer(raw, dtype=np.float32).copy()
 
 
-def scrivi(x, mp3):
+def scrivi(x, mp3, filtro=None):
     subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-',
-                    '-b:a', '192k', mp3], input=x.astype(np.float32).tobytes(), check=True)
+                    *(['-af', filtro] if filtro else []), '-b:a', '192k', mp3], input=x.astype(np.float32).tobytes(), check=True)
+
+
+def livello(x):
+    """Livello della voce in una frase (dBFS): media dell'energia dei pezzi da 50 ms che stanno entro 20 dB dal più forte."""
+    n = int(0.05 * SR); p = np.array([np.mean(x[i:i + n] ** 2) for i in range(0, len(x) - n + 1, n)]) if len(x) >= n else np.array([np.mean(x ** 2)])
+    p = p[p > p.max() * 10 ** (-20 / 10)]
+    return 10 * np.log10(p.mean() + 1e-12)
 
 
 def main():
@@ -49,6 +61,19 @@ def main():
         return b
     x = leggi(os.path.join(src, 'intera.mp3'))
     eventi = []  # (secondo, spostamento): da quel punto in poi i tempi si spostano
+    dette = [b for b in bat if not b.get('scritta')]
+    liv = [livello(x[int(b['t'] * SR):int(b['fine'] * SR)]) for b in dette]
+    mediano = float(np.median(liv))
+    U = R.get('uniforma')
+    if U:  # 0. ogni frase al livello mediano; il guadagno passa da una frase all'altra dentro la pausa, in linea retta
+        m = float(U.get('max_db', 4)); g = [float(np.clip(mediano - l, -m, m)) for l in liv]
+        xp, fp = [], []
+        for b, gi in zip(dette, g):
+            if xp and b['t'] <= xp[-1]: continue
+            xp += [b['t'], b['fine']]; fp += [gi, gi]
+        db = np.interp(np.arange(len(x)) / SR, xp, fp)
+        x = x * (10 ** (db / 20)).astype(np.float32)
+        U['fatto'] = {b['testo']: round(gi, 1) for b, gi in zip(dette, g)}
     try:
         # 1. volume: non sposta niente
         for r in R.get('volume', []):
@@ -97,10 +122,15 @@ def main():
     os.makedirs(out, exist_ok=True)
     for f in os.listdir(src):
         if f not in ('intera.mp3', 'battute.json') and os.path.isfile(os.path.join(src, f)): shutil.copy2(os.path.join(src, f), out)
-    scrivi(x, os.path.join(out, 'intera.mp3'))
+    C = R.get('comprimi'); filtro = None
+    if C:  # le parole che escono di «sopra_db» sopra il livello mediano scendono, dolcemente (valore efficace, attacco 5 ms)
+        soglia = 10 ** ((mediano + float(C.get('sopra_db', 4))) / 20)
+        filtro = f"acompressor=threshold={soglia:.5f}:ratio={float(C.get('rapporto', 2.5))}:attack=5:release=120:knee=2.8:detection=rms:makeup=1"
+    scrivi(x, os.path.join(out, 'intera.mp3'), filtro)
     B['durata'] = round(len(x) / SR, 3)
     B['ritocchi'] = {'da': os.path.abspath(src), 'copione': os.path.basename(cop_p), 'chiesti': R}
     json.dump(B, open(os.path.join(out, 'battute.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    if U: print('Frasi pareggiate (dB): ' + ', '.join(f'«{k[:18]}» {v:+.1f}' for k, v in U['fatto'].items()))
     print(f'Ritocchi fatti: {len(R.get("volume", []))} di volume, {len(R.get("taglia", []))} tagli, {len(R.get("pausa_dopo", []))} pause, '
           f'{len(R.get("punti", []))} punti. Voce lunga {B["durata"]:.2f} s → {out}')
     return 0

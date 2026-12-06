@@ -271,8 +271,8 @@ const voce = join(TMP, 'voce.wav'), mus = join(TMP, 'musica.wav'), fru = join(TM
   const ing = []; const fl = [];
   piano.voci.forEach((v, i) => { ing.push('-i', FILE[v.file]); fl.push(`[${i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(v.t * 1000)}:all=1[v${i}]`); });
   ff(...ing, '-filter_complex', `${fl.join(';')};${piano.voci.map((_, i) => `[v${i}]`).join('')}amix=inputs=${piano.voci.length}:normalize=0:duration=longest,apad=whole_dur=${D}[o]`, '-map', '[o]', '-t', D.toFixed(3), voce);
-  // nel secondo di silenzio la musica scende di ~16 dB in 0,1 s e torna su in 0,05 s sul taglio di «Ma tu» (il silenzio deve sentirsi)
-  const giuMusica = SILENZIO && SILENZIO.length ? `,volume='1${SILENZIO.map(([a, b, g]) => `-${g}*clip(min((t-${a.toFixed(3)})/0.1\,(${b.toFixed(3)}-t)/0.05)\,0\,1)`).join('')}':eval=frame` : '';
+  // dove la voce deve restare sola la musica scende in 0,2 s e risale in 0,35 s, finendo 0,3 s dopo la fine del tratto (6/12 notte, Nicola: «sbalza da un picco all'altro»: prima risaliva in 0,05 s, un salto di 10 dB proprio su «Scrivici»)
+  const giuMusica = SILENZIO && SILENZIO.length ? `,volume='1${SILENZIO.map(([a, b, g]) => `-${g}*clip(min((t-${a.toFixed(3)})/0.2\,(${(b + 0.3).toFixed(3)}-t)/0.35)\,0\,1)`).join('')}':eval=frame` : '';
   ff('-ss', '6', '-t', D.toFixed(3), '-i', join(STUDIO, 'musica-vera/caldo.mp3'), '-af', `aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.3,afade=t=out:st=${(D - (PARLATO ? 0.3 : 1.0)).toFixed(2)}:d=${PARLATO ? 0.3 : 1.0}${giuMusica}`, mus); // voce parlata: niente coda in dissolvenza, il video riparte netto (giudice 6/12 sera)
   // fruscio: rumore filtrato di 0,14 s che finisce sul taglio e dà l'accento
   const tagli = piano.shots.slice(1).map((s) => s.t0);

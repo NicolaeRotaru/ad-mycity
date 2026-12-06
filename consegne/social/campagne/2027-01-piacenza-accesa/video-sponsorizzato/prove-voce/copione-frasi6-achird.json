@@ -24,23 +24,23 @@
   "Ti rispondiamo noi."
  ],
  "pausa": {
-  "Il sei gennaio queste luci si spengono.": 0.3,
-  "Tutte...": 0.45,
-  "tranne una.": 0.55,
-  "Ma tu la serranda la alzi lo stesso!": 0.12,
-  "Con MyCity ti ordinano ANCHE a negozio chiuso.": 0.14,
-  "Mandi le foto: la pagina la scriviamo noi.": 0.1,
-  "Le consegne le facciamo noi.": 0.2,
-  "Quanto costa?": 0.3,
-  "Entrare è gratis.": 0.12,
-  "Se non vendi, non paghi.": 0.12,
-  "Se vendi, il dieci per cento.": 0.08,
-  "Anche dei clienti di sempre.": 0.12,
+  "Il sei gennaio queste luci si spengono.": 0.28,
+  "Tutte...": 0.35,
+  "tranne una.": 0.4,
+  "Arriva il mese vuoto.": 0.25,
+  "Ma tu la serranda la alzi lo stesso!": 0.3,
+  "Con MyCity ti ordinano ANCHE a negozio chiuso.": 0.2,
+  "Mandi le foto: la pagina la scriviamo noi.": 0.2,
+  "Le consegne le facciamo noi.": 0.3,
+  "Quanto costa?": 0.25,
+  "Entrare è gratis.": 0.2,
+  "Se non vendi, non paghi.": 0.35,
+  "Se vendi, il dieci per cento.": 0.2,
+  "Anche dei clienti di sempre.": 0.2,
   "E restano TUOI.": 0.35,
-  "Quella accesa?": 0.6,
-  "Sei tu.": 0.4,
-  "Scrivici una parola sola: ENTRO.": 0.1,
-  "Arriva il mese vuoto.": 0.25
+  "Quella accesa?": 0.4,
+  "Sei tu.": 0.3,
+  "Scrivici una parola sola: ENTRO.": 0.1
  },
  "pausa_base": 0.14,
  "punti": {
@@ -134,21 +134,12 @@
     "a": 1.24
    }
   ],
-  "pausa_dopo": [
-   {
-    "frase": "Se non vendi, non paghi.",
-    "totale": 0.35
-   }
-  ],
+  "pausa_dopo": [],
   "volume": [
    {
     "frase": "Sei tu.",
     "da": 0.11,
     "db": 6
-   },
-   {
-    "frase": "Quella accesa?",
-    "db": -3
    }
   ],
   "punti": [
@@ -157,7 +148,15 @@
     "parola": "la pagina",
     "da": 0.89
    }
-  ]
+  ],
+  "uniforma": {
+   "max_db": 4
+  },
+  "comprimi": {
+   "sopra_db": 4,
+   "rapporto": 2.5
+  },
+  "perche_fluida": "6/12/2026 23:44, Nicola: «rendi la conversazione molto più fluida, adesso sbalza da un picco all'altro». Misure sulla versione 7: livello delle frasi da -30,3 a -23,4 dB (le prime 5 dB sotto quelle di metà), parole gridate fino a 10 dB sopra la frase, pause da 0,06 a 0,59 s. Ora: ogni frase al livello mediano (±4 dB), le parole che escono di 4 dB sopra schiacciate dolcemente, pause di 0,2 s dentro un pensiero e 0,3-0,4 s fra un pensiero e l'altro. Tolto il -3 dB su «Quella accesa?»: il mix lo annullava comunque."
  },
  "silenzio_tolto": {
   "dopo": "tranne una.",
@@ -165,5 +164,24 @@
   "scritta": "Arriva il mese vuoto.",
   "perche": "«Arriva il mese vuoto» resta solo scritto: un secondo di silenzio vero sul portico vuoto (la musica scende), poi la voce riparte di scatto su «Ma tu». Il silenzio rompe il ritmo e tiene chi guarda (regista virale, 6/12 sera).",
   "tolto": "2026-12-06 23:30, Nicola sulla versione 6: «3-5 sec \"arriva il mese vuoto\" non lo dice». La frase torna detta, dalla stessa presa Achird; il secondo di silenzio non c'è più."
+ },
+ "pausa_prima_fluida": {
+  "Il sei gennaio queste luci si spengono.": 0.3,
+  "Tutte...": 0.45,
+  "tranne una.": 0.55,
+  "Ma tu la serranda la alzi lo stesso!": 0.12,
+  "Con MyCity ti ordinano ANCHE a negozio chiuso.": 0.14,
+  "Mandi le foto: la pagina la scriviamo noi.": 0.1,
+  "Le consegne le facciamo noi.": 0.2,
+  "Quanto costa?": 0.3,
+  "Entrare è gratis.": 0.12,
+  "Se non vendi, non paghi.": 0.12,
+  "Se vendi, il dieci per cento.": 0.08,
+  "Anche dei clienti di sempre.": 0.12,
+  "E restano TUOI.": 0.35,
+  "Quella accesa?": 0.6,
+  "Sei tu.": 0.4,
+  "Scrivici una parola sola: ENTRO.": 0.1,
+  "Arriva il mese vuoto.": 0.25
  }
 }

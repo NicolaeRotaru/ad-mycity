@@ -78,3 +78,38 @@ test('non si ritocca due volte, né sopra la voce di partenza, né una pausa gi�
   const c = cartella({ pausa_dopo: [{ frase: 'Frase A.', totale: 0.05 }] });
   assert.equal(lancia(c.src, c.cop, c.out).status, 2, 'pausa già più lunga del totale');
 });
+
+// «uniforma» e «comprimi» (6/12/2026 notte, Nicola: «la conversazione sbalza da un picco all'altro»)
+function cartellaLivelli(ritocchi, espr) {
+  const d = mkdtempSync(join(tmpdir(), 'ritocca-liv-'));
+  const src = join(d, 'voce'); execFileSync('mkdir', ['-p', src]);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', `aevalsrc='${espr}':s=48000:d=4`, '-b:a', '192k', join(src, 'intera.mp3')]);
+  writeFileSync(join(src, 'battute.json'), JSON.stringify({ durata: 4, battute: [
+    { testo: 'Frase A.', t: 0, fine: 1.5 }, { testo: 'Frase B.', t: 1.6, fine: 2.6 }, { testo: 'Frase C.', t: 2.9, fine: 4.0 },
+  ] }));
+  const cop = join(d, 'copione.json'); writeFileSync(cop, JSON.stringify({ frasi: [], ritocchi }));
+  return { src, cop, out: join(d, 'uscita') };
+}
+// A e C a 0,3 di ampiezza, B a 0,1 (quasi 10 dB sotto)
+const TRE = "if(lt(t,1.5)+gte(t,2.9),0.3,if(between(t,1.6,2.6),0.1,0))*sin(2*PI*220*t)";
+
+test('uniforma porta la frase bassa al livello delle altre, entro il tetto, e non tocca le altre', () => {
+  const a = cartellaLivelli({ uniforma: { max_db: 6 } }, TRE);
+  assert.equal(lancia(a.src, a.cop, a.out).status, 0);
+  const su = livello(join(a.out, 'intera.mp3'), 1.8, 0.6) - livello(join(a.src, 'intera.mp3'), 1.8, 0.6);
+  assert.ok(Math.abs(su - 6) < 0.7, `col tetto a 6 dB la frase B doveva salire di 6, è salita di ${su.toFixed(1)}`);
+  assert.ok(Math.abs(livello(join(a.out, 'intera.mp3'), 0.2, 1) - livello(join(a.src, 'intera.mp3'), 0.2, 1)) < 0.6, 'la frase A non doveva cambiare');
+  const b = cartellaLivelli({ uniforma: { max_db: 12 } }, TRE);
+  assert.equal(lancia(b.src, b.cop, b.out).status, 0);
+  assert.ok(Math.abs(livello(join(b.out, 'intera.mp3'), 1.8, 0.6) - livello(join(b.out, 'intera.mp3'), 0.2, 1)) < 1, 'senza tetto stretto, B e A devono stare entro 1 dB');
+});
+
+test('comprimi abbassa la parola gridata più del resto della frase', () => {
+  // frase A a 0,1 con un «grido» a 0,6 fra 0,5 e 0,8 s
+  const espr = "if(between(t,0.5,0.8),0.6,if(lt(t,1.5)+between(t,1.6,2.6)+gte(t,2.9),0.1,0))*sin(2*PI*220*t)";
+  const c = cartellaLivelli({ comprimi: { sopra_db: 4, rapporto: 3 } }, espr);
+  assert.equal(lancia(c.src, c.cop, c.out).status, 0);
+  const salto = (f) => livello(f, 0.55, 0.2) - livello(f, 1.0, 0.4);
+  const prima = salto(join(c.src, 'intera.mp3')), dopo = salto(join(c.out, 'intera.mp3'));
+  assert.ok(prima - dopo > 4, `il grido doveva staccarsi almeno 4 dB in meno: prima ${prima.toFixed(1)}, dopo ${dopo.toFixed(1)}`);
+});

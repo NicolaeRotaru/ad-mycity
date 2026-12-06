@@ -293,6 +293,13 @@ Nicola aveva chiesto quattro cose: una voce più veloce e convincente, emozioni 
 - **I ritocchi a mano sulla voce** li fa `prove-voce/ritocca-voce.py`, dal campo `ritocchi` del copione: togliere un buco dentro una frase, allungare una pausa, alzare o abbassare una parola, segnare dove inizia una parola. Non scrive mai sopra la voce di partenza e rifiuta un taglio dove c'è voce.
 - **Le misure frase per frase prima del giudizio** (velocità, tono in fondo, volume, pausa prima): il giudice le usa per credere o no a quello che sente Gemini Lite. La tabella del 6/12 sta in `giudizi-2026-12-06/misure-frasi-8.md`.
 
+**La conversazione fluida (6/12 notte, Nicola: «sbalza da un picco all'altro»).**
+- **«Emozioni forti» non vuol dire salti.** Le note di regia «pause diverse fra loro», «si accende di colpo», «maiuscole battute» davano frasi da −30 a −23 dB, parole gridate 10 dB sopra la frase, salti di tono di 7,5 semitoni. L'orecchio lo sente come un video che sobbalza. L'emozione si fa col contenuto e col rallentare, non col volume.
+- **Una presa intera, un tono solo.** Cucire prese corte registrate con stili diversi aggiunge salti invece di toglierli. Si rifà tutto il testo con lo stile `conversazione` e si sceglie la presa con le misure.
+- **Prima di consegnare si misura quanto sbalza**: `prove-voce/analizza-fluida.py`. Soglie: deviazione del livello delle frasi ≤ 1,2 dB, salto di tono fra frasi vicine ≤ 4 semitoni, pause fra 0,2 e 0,4 s.
+- **Il livello si pareggia frase per frase** (`ritocca-voce.py`, `uniforma`): il guadagno cambia solo nelle pause, mai dentro una parola. Le parole gridate le schiaccia un compressore dolce (`comprimi`, 4 dB sopra il livello, rapporto 2,5). Il tono invece non si aggiusta a macchina: abbassarlo dopo fa la voce metallica.
+- **Anche la musica può sbalzare**: risalire di 10 dB in 0,05 s, proprio sulla frase dopo, è un salto. Va fatta risalire in 0,3-0,4 s.
+
 ### 14. Quando fermarsi e chiedere
 - 🔴 spesa su vast.ai oltre il tetto firmato; 🔴 pubblicazione; 🔴 volti o voce di persone vere senza consenso scritto.
 - 🟡 cambiare il motore (`rendi.mjs`, `motore.js`) o la moodboard del Montatore: è una modifica alla macchina, vale con la firma di Nicola. La moodboard SDG oggi dice «ritmo lento, nero morbido»: è lo stile vetrina, non quello virale. Per i reel di scoperta serve una variante virale, da decidere con Nicola.
