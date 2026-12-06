@@ -21,13 +21,12 @@
   "Ti rispondiamo noi."
  ],
  "via": [
-  "Arriva il mese vuoto.",
   "Ti rispondiamo noi."
  ],
  "pausa": {
   "Il sei gennaio queste luci si spengono.": 0.3,
   "Tutte...": 0.45,
-  "tranne una.": 0.4,
+  "tranne una.": 0.55,
   "Ma tu la serranda la alzi lo stesso!": 0.12,
   "Con MyCity ti ordinano ANCHE a negozio chiuso.": 0.14,
   "Mandi le foto: la pagina la scriviamo noi.": 0.1,
@@ -40,15 +39,10 @@
   "E restano TUOI.": 0.35,
   "Quella accesa?": 0.6,
   "Sei tu.": 0.4,
-  "Scrivici una parola sola: ENTRO.": 0.1
+  "Scrivici una parola sola: ENTRO.": 0.1,
+  "Arriva il mese vuoto.": 0.25
  },
  "pausa_base": 0.14,
- "silenzio": {
-  "dopo": "tranne una.",
-  "totale": 1.05,
-  "scritta": "Arriva il mese vuoto.",
-  "perche": "«Arriva il mese vuoto» resta solo scritto: un secondo di silenzio vero sul portico vuoto (la musica scende), poi la voce riparte di scatto su «Ma tu». Il silenzio rompe il ritmo e tiene chi guarda (regista virale, 6/12 sera)."
- },
  "punti": {
   "queste": "Il sei gennaio queste luci si spengono.",
   "si spengono": "Il sei gennaio queste luci si spengono.",
@@ -164,5 +158,12 @@
     "da": 0.89
    }
   ]
+ },
+ "silenzio_tolto": {
+  "dopo": "tranne una.",
+  "totale": 1.05,
+  "scritta": "Arriva il mese vuoto.",
+  "perche": "«Arriva il mese vuoto» resta solo scritto: un secondo di silenzio vero sul portico vuoto (la musica scende), poi la voce riparte di scatto su «Ma tu». Il silenzio rompe il ritmo e tiene chi guarda (regista virale, 6/12 sera).",
+  "tolto": "2026-12-06 23:30, Nicola sulla versione 6: «3-5 sec \"arriva il mese vuoto\" non lo dice». La frase torna detta, dalla stessa presa Achird; il secondo di silenzio non c'è più."
  }
 }

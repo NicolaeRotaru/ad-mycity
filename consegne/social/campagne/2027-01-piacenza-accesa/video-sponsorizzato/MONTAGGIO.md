@@ -125,3 +125,17 @@ I ritocchi della voce li fa `prove-voce/ritocca-voce.py` (nuovo, prove in `cerve
 2. «Entrare è GRATIS. Se non vendi, non PAGHI.» con lo stile `promessa`, 3 prese al massimo. GRATIS e PAGHI devono chiudere in basso.
 3. «Ma TU la serranda la alzi lo stesso.» con lo stile `orgoglio`, 2 prese al massimo: un complimento, non una domanda.
 Poi si cuce come per Sulafat (volume, tono, acuti sopra 4 kHz), si rifanno parlato, silenzio e ritocchi, e lo guarda un giudice indipendente. Se nessuna presa passa, resta la versione della notte.
+
+## Le correzioni di Nicola sulla versione 6 (2026-12-06 23:32)
+Nicola, guardando `lancio-A-clip-vere-6-achird.mp4`, ha scritto quattro cose.
+1. **«3-5 sec "arriva il mese vuoto" non lo dice».** La frase torna detta, dalla stessa presa Achird. Il secondo di silenzio non c'è più (nel copione resta come `silenzio_tolto`, per la storia). Prima di «Arriva» c'è una pausa di 0,55 s.
+2. **«16-18 sec non mi piace il modo in cui dici "il 10%"».** Serve una presa nuova: domattina la presa «promessa» comprende anche «Se vendi, il DIECI per cento. Anche dei clienti di sempre.». Così il blocco del prezzo ha lo stesso tono. La regia chiede il prezzo «a testa alta, chiaro e franco, senza esitare e senza scusarsi».
+3. **«22-23 sec è brutto quel fascio di luce che copre la vetrina».** Era il bagliore caldo aggiunto su «Sei tu»: tolto, e con lui il suo «clac».
+4. **«1-2 sec le luci che si spengono a catena sembra un terremoto, usa la regola di Fibonacci».** Niente più tremolio delle luci a sinistra. Le tre luci si spengono a 13 e poi 21 fotogrammi di distanza (0,43 e 0,70 s). Ognuna si spegne in 3, 5 e 8 fotogrammi: ogni passo è il precedente per circa 1,6. La catena rallenta invece di scuotere. In `monta.mjs`: `FIB`, `giu(t, d)` e `luciVia2`.
+La versione con le correzioni 1, 3 e 4 è `lancio-A-clip-vere-7-achird.mp4`. La 2 arriva con le prese di domattina.
+
+**Fatto alle 23:41 del 6/12.** `lancio-A-clip-vere-7-achird.mp4`: 29,07 s, −14,3 LUFS, picco −1,2 dBTP, `controlla-reel` verde. La voce è in `creativi/studio-social/voci/mc-2026-12-07-campagna-frasi6-achird-v7/`. Per stare nel volume giusto i tre «clac» delle luci sono scesi da −9 a −13 dB: sopra la voce costringevano a tagliare tutto di 1,2 dB.
+Il collaudo indipendente della versione 6 ha detto «pronto» e ha trovato tre margini. Due sono già nel codice e entrano nella versione di domattina:
+- il fumetto finale si avvicinava dell'1,2% al secondo e usciva dalla zona sicura: ora si avvicina dello 0,5% al secondo, con un tetto al 2%;
+- la domanda d'apertura passa da 66 a 62 px: misurata sulla pagina va da 130 a 950 px, dentro la zona sicura.
+Il terzo resta aperto: «Quella accesa?» abbassata di 3 dB sulla traccia voce **non si sente nel video**, perché il mix rialza la voce al volume giusto. Lo risolve la presa «rivelazione» di domattina, detta più piano; un ritocco di volume va misurato sul video finito, non sulla traccia.

@@ -1,0 +1,297 @@
+{
+ "origine": "copione 6 (6/12/2026 sera, dopo la seconda analisi profonda: regista virale + psicologo del negoziante). Gancio «Tutte... tranne una»: la via si spegne e una vetrina resta accesa; la domanda si chiude solo alla fine, «Quella accesa? Sei tu.», sulla stessa via. «Arriva il mese vuoto» resta scritto su un secondo di silenzio vero (la musica scende), poi la voce riparte di scatto. A metà un rilancio: «Quanto costa?». Il dieci per cento e i clienti di sempre in una frase sola, poi «E restano TUOI». Niente «in bici». Le frasi sono spezzate dove la voce deve respirare («Tutte...» / «tranne una.», «Quanto costa?» / «Entrare è gratis.»): il testo letto è lo stesso, ma così ogni pausa la decide il copione e non la presa. Voce Gemini, stile emozione. Presa Achird del 6/12 sera: confini a mano dalla trascrizione pezzo per pezzo.",
+ "durata": 27.595,
+ "tolte": [
+  "Ti rispondiamo noi."
+ ],
+ "frasi_trovate": [
+  {
+   "testo": "Il sei gennaio queste luci si spengono.",
+   "ini": 0.0,
+   "fine": 2.47
+  },
+  {
+   "testo": "Tutte...",
+   "ini": 3.4,
+   "fine": 3.76
+  },
+  {
+   "testo": "tranne una.",
+   "ini": 4.55,
+   "fine": 5.09
+  },
+  {
+   "testo": "Arriva il mese vuoto.",
+   "ini": 6.41,
+   "fine": 8.09
+  },
+  {
+   "testo": "Ma tu la serranda la alzi lo stesso!",
+   "ini": 8.94,
+   "fine": 10.59
+  },
+  {
+   "testo": "Con MyCity ti ordinano ANCHE a negozio chiuso.",
+   "ini": 10.82,
+   "fine": 14.05
+  },
+  {
+   "testo": "Mandi le foto: la pagina la scriviamo noi.",
+   "ini": 14.68,
+   "fine": 16.83
+  },
+  {
+   "testo": "Le consegne le facciamo noi.",
+   "ini": 17.19,
+   "fine": 18.51
+  },
+  {
+   "testo": "Quanto costa?",
+   "ini": 19.49,
+   "fine": 20.11
+  },
+  {
+   "testo": "Entrare è gratis.",
+   "ini": 20.51,
+   "fine": 21.74
+  },
+  {
+   "testo": "Se non vendi, non paghi.",
+   "ini": 22.08,
+   "fine": 23.04
+  },
+  {
+   "testo": "Se vendi, il dieci per cento.",
+   "ini": 23.28,
+   "fine": 24.82
+  },
+  {
+   "testo": "Anche dei clienti di sempre.",
+   "ini": 25.25,
+   "fine": 26.45
+  },
+  {
+   "testo": "E restano TUOI.",
+   "ini": 27.03,
+   "fine": 28.04
+  },
+  {
+   "testo": "Quella accesa?",
+   "ini": 28.93,
+   "fine": 29.58
+  },
+  {
+   "testo": "Sei tu.",
+   "ini": 30.42,
+   "fine": 30.73
+  },
+  {
+   "testo": "Scrivici una parola sola: ENTRO.",
+   "ini": 31.37,
+   "fine": 33.22
+  },
+  {
+   "testo": "Ti rispondiamo noi.",
+   "ini": 33.93,
+   "fine": 35.04
+  }
+ ],
+ "battute": [
+  {
+   "testo": "Il sei gennaio queste luci si spengono.",
+   "t": 0.0,
+   "fine": 2.47,
+   "punti": {
+    "queste": 1.025,
+    "si spengono": 1.465
+   }
+  },
+  {
+   "testo": "Tutte...",
+   "t": 2.755,
+   "fine": 3.115
+  },
+  {
+   "testo": "tranne una.",
+   "t": 3.55,
+   "fine": 4.09
+  },
+  {
+   "testo": "Arriva il mese vuoto.",
+   "t": 4.625,
+   "fine": 6.305
+  },
+  {
+   "testo": "Ma tu la serranda la alzi lo stesso!",
+   "t": 6.54,
+   "fine": 8.19,
+   "punti": {
+    "la alzi": 7.465
+   }
+  },
+  {
+   "testo": "Con MyCity ti ordinano ANCHE a negozio chiuso.",
+   "t": 8.295,
+   "fine": 11.325,
+   "punti": {
+    "ti ordinano": 9.15,
+    "anche": 10.01
+   }
+  },
+  {
+   "testo": "Mandi le foto: la pagina la scriviamo noi.",
+   "t": 11.45,
+   "fine": 13.6,
+   "punti": {
+    "la pagina": 12.34
+   }
+  },
+  {
+   "testo": "Le consegne le facciamo noi.",
+   "t": 13.685,
+   "fine": 15.005
+  },
+  {
+   "testo": "Quanto costa?",
+   "t": 15.19,
+   "fine": 15.81
+  },
+  {
+   "testo": "Entrare è gratis.",
+   "t": 16.095,
+   "fine": 17.325
+  },
+  {
+   "testo": "Se non vendi, non paghi.",
+   "t": 17.43,
+   "fine": 18.39
+  },
+  {
+   "testo": "Se vendi, il dieci per cento.",
+   "t": 18.74,
+   "fine": 20.28,
+   "punti": {
+    "il dieci": 19.33
+   }
+  },
+  {
+   "testo": "Anche dei clienti di sempre.",
+   "t": 20.345,
+   "fine": 21.545
+  },
+  {
+   "testo": "E restano TUOI.",
+   "t": 21.65,
+   "fine": 22.66
+  },
+  {
+   "testo": "Quella accesa?",
+   "t": 22.995,
+   "fine": 23.645
+  },
+  {
+   "testo": "Sei tu.",
+   "t": 24.23,
+   "fine": 24.54
+  },
+  {
+   "testo": "Scrivici una parola sola: ENTRO.",
+   "t": 24.925,
+   "fine": 26.775
+  }
+ ],
+ "prosodia": {
+  "presenza": {
+   "banda_hz": [
+    2000.0,
+    4000.0
+   ],
+   "rispetto_a_hz": [
+    70.0,
+    14000.0
+   ],
+   "soglia_db": -0.5,
+   "grezza_db": -15.66,
+   "rifinita_db": -14.55,
+   "delta_db": 1.12,
+   "verdetto": "verde",
+   "verdetto_banda": "verde",
+   "acuti": {
+    "banda_hz": [
+     4000.0,
+     10000.0
+    ],
+    "rispetto_a_hz": [
+     70.0,
+     14000.0
+    ],
+    "soglia_db": -1.0,
+    "grezza_db": -14.06,
+    "rifinita_db": -14.26,
+    "delta_db": -0.2,
+    "verdetto": "verde"
+   }
+  },
+  "velocita": {
+   "frasi_lunghe": 7,
+   "minimo_sillabe": 9,
+   "avviso": "solo misura: soglia da tarare sulle tre prove di voce",
+   "piu_lenta": {
+    "sillabe_al_secondo": 4.86,
+    "testo": "Il sei gennaio queste luci si spengono."
+   },
+   "piu_veloce": {
+    "sillabe_al_secondo": 7.27,
+    "testo": "Ma tu la serranda la alzi lo stesso!"
+   },
+   "rapporto": 1.496
+  },
+  "tono": {
+   "meta_s": 13.365,
+   "avviso": "solo misura: soglia da tarare sulle tre prove di voce",
+   "prima_hz": 132.2,
+   "seconda_hz": 152.4,
+   "calo_st": -2.46
+  },
+  "catena": "highpass=f=70,equalizer=f=210:t=q:w=0.9:g=1,equalizer=f=3000:t=q:w=1.2:g=2",
+  "stanza_db": -24
+ },
+ "ritocchi": {
+  "da": "/tmp/claude-0/s/797654221231/scratchpad/voce6/out-Achird-10",
+  "copione": "copione-frasi6-achird.json",
+  "chiesti": {
+   "perche": "terza analisi del reel (giudice 2026-12-06 23:10): buco di 0,2 s fra «ti» e «ordinano»; pausa di 0,11 s dopo «non paghi» (le due promesse si fondevano); «tu» di «Sei tu» coperto dalla musica; «Quella accesa?» la frase più forte del video, schiaccia la risposta. I tempi sono dall'inizio della frase.",
+   "taglia": [
+    {
+     "frase": "Con MyCity ti ordinano ANCHE a negozio chiuso.",
+     "da": 1.04,
+     "a": 1.24
+    }
+   ],
+   "pausa_dopo": [
+    {
+     "frase": "Se non vendi, non paghi.",
+     "totale": 0.35
+    }
+   ],
+   "volume": [
+    {
+     "frase": "Sei tu.",
+     "da": 0.11,
+     "db": 6
+    },
+    {
+     "frase": "Quella accesa?",
+     "db": -3
+    }
+   ],
+   "punti": [
+    {
+     "frase": "Mandi le foto: la pagina la scriviamo noi.",
+     "parola": "la pagina",
+     "da": 0.89
+    }
+   ]
+  }
+ }
+}

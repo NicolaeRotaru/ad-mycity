@@ -2786,3 +2786,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** Nicola ha risposto «ok achird» alla card «Guarda il video per far entrare i negozi», sul file `lancio-A-clip-vere-5-achird.mp4`. Nello stesso messaggio ha chiesto se il video è completo o se mancano pezzi, e una nuova analisi profonda «come prima» per trovare cosa non va.
 - **Perché:** la voce maschile è più veloce del 13% (6,07 sillabe al secondo contro 5,37), ed era la sua richiesta. Il giudice preferiva Sulafat; decide l'orecchio di Nicola.
 - **Cosa ne segue:** la voce resta Achird. Il video passa a una terza analisi (giudice e regista indipendenti) e ai ritocchi che ne escono. La pubblicazione del 7/12 alle 20:30 e i 21 € restano 🔴: si confermano con Nicola sulla versione finale. Restano aperte la licenza della musica e della voce per la pubblicità.
+
+## 2026-12-06 23:32 — Video del lancio: le quattro correzioni di Nicola sulla versione 6 (🟡)
+- **Cosa:** Nicola ha chiesto di far dire alla voce «Arriva il mese vuoto», di rifare «il 10%», di togliere il fascio di luce sulla vetrina in chiusura e di spegnere le luci dell'apertura con i tempi di Fibonacci («sembra un terremoto»). Fatte stanotte la 1, la 3 e la 4. La 2 entra nelle prese di domattina dalle 9.
+- **Perché:** sono le sue correzioni dirette sul video. Il secondo di silenzio era una scelta del regista virale, e Nicola preferisce la frase detta.
+- **Cosa ne segue:** versione `lancio-A-clip-vere-7-achird.mp4` stanotte, quella finale domattina. Pubblicazione e 21 € restano 🔴.

@@ -73,6 +73,8 @@ const SOTTO = {
   chat:       { scena: 'telefono',  ss: 0.3, v: 0.75 }, // coperta per intero dal cartello arancio della versione approvata
 };
 // Tempi delle luci che non dipendono dalla voce, in secondi dall'inizio dell'inquadratura: il gancio di via1, la riaccensione di via3 su «MyCity».
+const CLAC_DB = -13; // 6/12 notte: coi tempi di Fibonacci i «clac» cadono sulla voce e il picco saliva a −0,2 dBTP, costringendo ad abbassare tutto (−15,6 LUFS). Erano −9 dB
+const FIB = [3, 5, 8, 13, 21]; // fotogrammi (a 30 al secondo): durate degli spegnimenti 3-5-8, intervalli fra le luci 13-21
 let GANCIO = 1.0; const RIACCENDI = [0.25, 0.42, 0.59]; // GANCIO si sposta con la voce parlata: le luci a sinistra si spengono nella pausa di «Il sei gennaio...» (fino al copione 5 era la vetrina)
 
 // Le luci del portico vero (5/12/2026, quarto giro 16:10). Prima si cercava ogni lampadina con una maschera: restavano dischi scuri
@@ -88,12 +90,15 @@ const luciPortico = (k, c, modo, L) => {
   const bordo = `(845+45*clip((${c.ss}+T*${c.v || 1}-0.1)/2.5,0,1))`;
   const V = `gte(${xb},${bordo})*gte(${yb},900)`;
   const z1 = `lt(${yb},650)`, z2 = `gte(${yb},650)*lt(${xb},660)`, z3 = `gte(${yb},650)*gte(${xb},660)*(1-${V})`;
-  const giu = (t) => `clip((T-${t}+0.033)/0.06,0,1)`; // 0 accesa → 1 spenta, un fotogramma prima del «clac»
+  const giu = (t, d) => d ? `clip((T-${t})/${d},0,1)` : `clip((T-${t}+0.033)/0.06,0,1)`; // 0 accesa → 1 spenta (d: durata dello spegnimento; senza, un fotogramma prima del «clac»)
   const on = {
-    gancio: ['0', `gte(T,${GANCIO})*(1-between(T,${GANCIO + 0.05},${GANCIO + 0.12}))`, '0', '0'],
+    // 6/12 notte, Nicola: «le luci che si spengono a catena sembra un terremoto, usa la regola di Fibonacci». Niente più tremolio:
+    // le tre luci si spengono a intervalli di 13 e 21 fotogrammi (0,43 e 0,70 s) e ognuna in 3, 5 e 8 fotogrammi. Ogni passo è
+    // il precedente per 1,6 circa (Fibonacci): la catena rallenta come una corrente che se ne va, invece di scuotere.
+    gancio: ['0', giu(GANCIO, FIB[0] / 30), '0', '0'],
     // «Tutte... tranne una» (copione 6): il sinistro è già spento dal gancio, alto e destro si spengono sui primi due «clac»,
     // la vetrina sul terzo tremola due volte e resta accesa: è la luce che si ritrova alla fine, «Quella accesa? Sei tu.»
-    spegni: [giu(L[0]), '1', giu(L[1]), `between(T,${L[2]},${(L[2] + 0.07).toFixed(3)})+between(T,${(L[2] + 0.13).toFixed(3)},${(L[2] + 0.17).toFixed(3)})`],
+    spegni: [giu(L[0], FIB[1] / 30), '1', giu(L[1], FIB[2] / 30), `between(T,${L[2]},${(L[2] + 0.07).toFixed(3)})+between(T,${(L[2] + 0.13).toFixed(3)},${(L[2] + 0.17).toFixed(3)})`],
     riaccendi: [`(1-${giu(RIACCENDI[2])})`, `(1-${giu(RIACCENDI[2])})`, `(1-${giu(RIACCENDI[1])})`, `(1-${giu(RIACCENDI[0])})`],
     vetrina: ['1', '1', '1', '0'],
   }[modo];
@@ -184,7 +189,10 @@ if (PARLATO) {
   // i tre «clac» un po' prima, così la via resta buia più a lungo prima del taglio su «Però» (giudice creativo)
   // copione 6: le prime due su «si spengono», la terza è la vetrina che tremola nella pausa di «Tutte...», 0,3 s prima di «tranne»
   const tranne = parla('tranne') ? quando('tranne') : null;
-  const luciVia2 = (tranne ? [-0.07, 0.12, tranne - 0.3 - spegni] : [-0.07, 0.08, 0.23]).map((r) => +(spegni + r - via2).toFixed(3)); LUCI2 = luciVia2;
+  // Fibonacci (Nicola, 6/12 notte): la luce in alto si spegne 13 fotogrammi dopo quella a sinistra (via1), quella a destra 21 dopo l'alta
+  const fibA = GANCIO + FIB[3] / 30, fibB = fibA + FIB[4] / 30;
+  const luciVia2 = [fibA - via2, fibB - via2, tranne ? tranne - 0.3 - via2 : fibB + 0.15 - via2].map((r) => +r.toFixed(3)); LUCI2 = luciVia2;
+  if (luciVia2[0] <= 0) throw new Error('La seconda luce cadrebbe prima del taglio su via2: ' + luciVia2[0]);
   if (SOLO_SCRITTO) durate.nonvendi = 0; // 0 = l'inquadratura non c'è (window.versione la salta)
   if (SENZA_VIA3) durate.via3 = 0;
   if (Object.values(durate).some((d) => d > 0 && d < 0.6)) throw new Error('Un\'inquadratura verrebbe più corta di 0,6 s: ' + JSON.stringify(durate));
@@ -205,7 +213,7 @@ if (PARLATO) {
   { const i = AGGANCI.findIndex(([id]) => id === 'mesevuoto'); if (B.some((b) => b.scritta && b.testo.startsWith('Arriva'))) SILENZIO.push([t0[i], t0[i + 1], 0.84]); }
   if (parla('Sei tu') && parla('Quella')) {
     SILENZIO.push([fineDi('Quella') + 0.05, fineDi('Sei tu') + 0.05, 0.68]); // 6/12 notte: la musica resta giù anche sotto «tu», che stava 1 dB sopra il fondo (giudice 23:10)
-    CLAC_EXTRA.push(+(quando('Sei tu') - 0.18).toFixed(3)); // la vetrina si scalda prima di «Sei tu», con un «clac»: sull'attacco di «Sei» lo copriva di 4 dB (giudice 6/12 23:10)
+    // 6/12 notte, Nicola: «è brutto quel fascio di luce che copre la vetrina»: tolto il bagliore su «Sei tu», e con lui il suo «clac»
   }
   piano = await page.evaluate(([n, a, l, k]) => window.versione(n, a, l, k), [VERSIONE, durate, luciVia2, tempi]);
   console.log('voce parlata: inquadrature', durate, 'luci via2', luciVia2);
@@ -252,7 +260,7 @@ if (PROVA) {
 // i «clac» che non sono di via2: la vetrina del gancio (via1) e le tre luci che si riaccendono su «MyCity» (via3)
 if (VERO) {
   const sh = (id) => piano.shots.find((x) => x.id === id);
-  if (sh('via1') && SOTTO.via1.luci === 'gancio') piano.clac.push(+(sh('via1').t0 + GANCIO + 0.12).toFixed(3));
+  if (sh('via1') && SOTTO.via1.luci === 'gancio') piano.clac.push(+(sh('via1').t0 + GANCIO).toFixed(3)); // il clac sullo spegnimento, non più sulla fine del tremolio
   if (sh('via3') && SOTTO.via3.luci === 'riaccendi') piano.clac.push(...RIACCENDI.map((r) => +(sh('via3').t0 + r).toFixed(3)));
   piano.clac.push(...CLAC_EXTRA);
 }
@@ -283,7 +291,7 @@ const voce = join(TMP, 'voce.wav'), mus = join(TMP, 'musica.wav'), fru = join(TM
   // Voce parlata: musica − 10 e fruscii − 15, perché una voce viva si sente nei respiri e nelle pause, e la musica alta li copre.
   const gm = (lv - (PARLATO ? 10 : 7)) - lm, gf = (lv - (PARLATO ? 15 : 13)) - lf;
   console.log(`LUFS voce ${lv} musica ${lm} fruscii ${lf} → guadagni ${gm.toFixed(1)} / ${gf.toFixed(1)} dB`);
-  ff('-i', voce, '-i', mus, '-i', fru, '-i', join(TMP, 'clac.wav'), '-filter_complex', `[0:a]volume=${SENZA_VOCE ? 0 : 1}[v];[1:a]volume=${gm.toFixed(2)}dB[m];[2:a]volume=${gf.toFixed(2)}dB[f];[3:a]volume=-9dB[c];[v][m][f][c]amix=inputs=4:normalize=0:duration=first[o]`, '-map', '[o]', mix);
+  ff('-i', voce, '-i', mus, '-i', fru, '-i', join(TMP, 'clac.wav'), '-filter_complex', `[0:a]volume=${SENZA_VOCE ? 0 : 1}[v];[1:a]volume=${gm.toFixed(2)}dB[m];[2:a]volume=${gf.toFixed(2)}dB[f];[3:a]volume=${CLAC_DB}dB[c];[v][m][f][c]amix=inputs=4:normalize=0:duration=first[o]`, '-map', '[o]', mix);
 }
 // loudnorm a due passaggi (−14 LUFS, picco ≤ −1,5 dBTP) e un limitatore di sicurezza a −2 dB (era 0,85 = −1,4: dopo l'AAC il picco vero usciva a −0,5/−0,9 dBTP, 6/12 sera)
 const norm = (() => {
