@@ -259,7 +259,10 @@ export function padroneDi(t, da, a) {
   const etichetta = qui === -1 && !/\d/.test(t.slice(s, da)) ? etichettaDi(t, s) : null;
   if (etichetta) {
     if (etichetta.chi === 'noi') {
-      const attaccato = vicini.find(([c, x]) => c !== 'noi' && x >= a && ATTACCATO_DOPO.test(t.slice(a, x)));
+      // …ma solo se il concorrente non ha una cifra sua prima della virgola o della parentesi: «120 € al mese con Glovo invece paghi
+      // il 30%» resta nostro, il 30% è di Glovo.
+      const senzaCifraSua = (y) => !/\d/.test(t.slice(y, e).split(/[,;.:()\n]/)[0]);
+      const attaccato = vicini.find(([c, x, y]) => c !== 'noi' && x >= a && ATTACCATO_DOPO.test(t.slice(a, x)) && senzaCifraSua(y));
       if (attaccato) return attaccato[0];
       if (!vicini.some(([, , y]) => y <= da)) return 'noi';
     }

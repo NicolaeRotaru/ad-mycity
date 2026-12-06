@@ -170,6 +170,8 @@ const ETICHETTE_SBAGLIATE_ROSSE = [
   'Prezzo: 120 € al mese (Glovo vi prende il 30%)',
   'Abbonamento: 120 € al mese per un supermercato',
   'Il nostro confronto: 120 € al mese con noi, 1.500 € con un’agenzia',
+  // Il concorrente attaccato alla cifra non la ruba se ha una cifra sua subito dopo.
+  'Abbonamento: 120 € al mese con Glovo invece paghi il 30%',
 ];
 const PERCENTUALI_SBAGLIATE_ROSSE = [
   'Glovo addio: il 15% sugli ordini e basta.',
