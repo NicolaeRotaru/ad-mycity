@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot Tropico: lunedì delle feste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Roboto+Slab:wght@800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: una consegna da agenzia, da approvare in due minuti: lo spot, i testi, i soldi.
+   IDEA: la lavagna del locale la sera, con lo spot appeso in due formati come due cartelli.
+   PICTURE: i due video stessi, grandi, nel primo schermo.
+   COLOUR and TYPE: ardesia del marchio a tutta pagina, giallo per il punto, verde di appoggio; Roboto Slab 800 e Archivo, come nello spot.
+   LAYOUT: video e fatti chiave, poi testi dell'inserzione da copiare, campagna da firmare, scena per scena, cosa tocca a Nicola, cosa non è verificato. */
+:root{color-scheme:dark;--bg:#253038;--bg2:#1c252b;--ink:#ffffff;--soft:#c9d2d8;--gold:#FBCA1E;--green:#3D7C2B;--line:#3a4852}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Roboto Slab",Georgia,serif;font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:18px}
+h3{font:700 17px Archivo,sans-serif;margin:0 0 6px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.alt{background:var(--bg2)}
+.kicker{color:var(--gold);font-weight:700;margin:0 0 12px}
+.lead{font-size:17px;color:var(--soft);max-width:62ch;margin:16px 0 26px}
+.videos{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,10fr);gap:clamp(16px,3vw,36px);align-items:end;margin-bottom:26px}
+.phone{background:#0e1418;border-radius:30px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 2px #3a4852}
+.phone video{display:block;width:100%;border-radius:22px;background:#000}
+.v916 video{aspect-ratio:9/16}.v45 video{aspect-ratio:4/5}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cap span{color:var(--soft);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.facts li{border-top:2px solid var(--green);padding-top:10px}
+.facts b{display:block;font-family:"Roboto Slab",Georgia,serif;font-size:26px;color:var(--gold);white-space:nowrap}
+.facts span{color:var(--soft);font-size:14px}
+.btn{font:700 15px Archivo,sans-serif;min-height:44px;padding:10px 18px;border-radius:12px;border:0;cursor:pointer;background:var(--gold);color:#253038}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--gold)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.msg{color:var(--soft);font-size:14px;margin:10px 0 0;min-height:1.5em}
+.copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.box{background:var(--bg);border-radius:14px;padding:16px 18px;border-left:4px solid var(--gold)}
+.alt .box{background:var(--bg)}
+.box pre{white-space:pre-wrap;font:16px/1.5 Archivo,sans-serif;margin:8px 0 12px}
+.box .lbl{color:var(--soft);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600}
+td.t{white-space:nowrap;color:var(--gold);font-weight:700}
+.kv td:first-child{width:9em;color:var(--soft);font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--green);color:#fff;white-space:nowrap}
+.tag.photo{background:#fff;color:#253038}
+.todo{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.todo li{background:var(--bg2);border-radius:14px;padding:16px 18px;border-left:4px solid var(--gold)}
+.todo b{display:block;font-size:17px;margin-bottom:4px}
+.todo span{color:var(--soft)}
+.unver li{border-left-color:var(--soft)}
+.note{color:var(--soft);font-size:15px;max-width:72ch}
+details{margin-top:18px;color:var(--soft);font-size:14px}
+summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;display:flex;align-items:center}
+code{overflow-wrap:anywhere;font-size:13px}
+@media(max-width:760px){.videos{grid-template-columns:minmax(0,1fr)}.phone{max-width:360px;margin:0 auto;width:100%}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.copy{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.kv td:first-child{width:6.5em}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <p class="kicker">El Tropico Latino · spot da sponsorizzare su Instagram, Facebook e TikTok</p>
+    <h1>Lo spot dei lunedì delle feste è pronto: «Il lunedì diventa venerdì»</h1>
+    <p class="lead">Una via chiusa sotto la pioggia, poi l'ingresso vero del Tropico che si accende, gli amici, i piatti veri e il numero per prenotare. Ogni taglio cade sul battito della musica. Non parte finché non firmate tu e il titolare.</p>
+    <div class="videos">
+      <div><div class="phone v916"><video src="spot-9x16.mp4" poster="copertina-9x16.jpg" controls playsinline preload="metadata"></video></div>
+        <div class="cap"><span>Verticale: Reels, Storie, TikTok</span><button class="btn" type="button" data-dl="spot-9x16.mp4" hidden>Scarica</button></div></div>
+      <div><div class="phone v45"><video src="spot-4x5.mp4" poster="copertina-4x5.jpg" controls playsinline preload="metadata"></video></div>
+        <div class="cap"><span>4:5: il feed di Instagram e Facebook</span><button class="btn" type="button" data-dl="spot-4x5.mp4" hidden>Scarica</button></div></div>
+    </div>
+    <p class="msg" id="dlmsg" aria-live="polite"></p>
+    <ul class="facts">
+      <li><b id="durata">16,9 s</b><span>sette scene e la chiusura</span></li>
+      <li><b id="spesa">SPESA_SPOT</b><span>spesi su vast.ai, sui 5 $ che hai firmato</span></li>
+      <li><b>0 piatti AI</b><span>tutti i piatti sono foto vere del locale</span></li>
+      <li><b id="rev">REVISIONE_SPOT</b><span id="revt">revisore indipendente</span></li>
+    </ul>
+  </div>
+</header>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>I testi dell'inserzione, pronti da incollare</h2>
+    <div class="copy">
+      <div class="box"><div class="lbl">Testo principale</div><pre id="t1">Lunedì sera, tutto chiuso? Non al Tropico.
+Per le feste siamo aperti anche il lunedì: 7, 14, 21 e 28 dicembre.
+Fajitas, parrillada e cucina latina, in via Mazzini 77/A a Piacenza.
+Prenota il tavolo: 0523 335932</pre><button class="btn ghost" type="button" data-copy="t1">Copia</button></div>
+      <div class="box"><div class="lbl">Titolo · Descrizione · Pulsante</div><pre id="t2">Il lunedì diventa venerdì
+Aperti anche il lunedì delle feste
+Pulsante: Chiama ora (0523 335932)</pre><button class="btn ghost" type="button" data-copy="t2">Copia</button>
+        <div class="lbl" style="margin-top:16px">TikTok</div><pre id="t3">Lunedì chiuso? Non al Tropico 🌮 Aperti anche il lunedì 7, 14, 21 e 28 dicembre. Prenota: 0523 335932 #piacenza</pre><button class="btn ghost" type="button" data-copy="t3">Copia</button></div>
+    </div>
+    <p class="msg" id="cpmsg" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>La campagna da firmare: circa 90 euro, pagati dal titolare</h2>
+    <table class="kv"><tbody>
+      <tr><td>Dove</td><td>8 km intorno a via Mazzini 77/A, Piacenza</td></tr>
+      <tr><td>A chi</td><td>Dai 18 anni in su: il locale serve alcol, anche se lo spot non lo mostra</td></tr>
+      <tr><td>Quando</td><td>Il 7 dicembre dalle 10 alle 20; poi dal sabato al lunedì: 12-14, 19-21 e 26-28 dicembre</td></tr>
+      <tr><td>Quanto</td><td>8 euro al giorno, circa 90 euro in tutto, dentro i 150 previsti a dicembre</td></tr>
+      <tr><td>Obiettivo</td><td>Chiamate: il pulsante «Chiama ora» porta dritto al numero del locale</td></tr>
+      <tr><td>Come si misura</td><td>Chiamate arrivate dall'inserzione e tavoli prenotati il lunedì, chiesti al titolare ogni martedì</td></tr>
+    </tbody></table>
+    <p class="note">Niente brindisi né cocktail nello spot: il piano di dicembre del Tropico dice già che la pubblicità non punta sull'alcol.</p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>Scena per scena</h2>
+    <table class="stack"><thead><tr><th>Quando</th><th>Cosa si vede</th><th>Da dove viene</th><th>Scritta</th></tr></thead><tbody id="scene"></tbody></table>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Cosa tocca a te</h2>
+    <ul class="todo">
+      <li><b>Guardare lo spot e dire se va</b><span>Se va, lo carichi in Gestione inserzioni di Meta coi testi qui sopra, oppure lo carico io quando avremo l'accesso.</span></li>
+      <li><b>Far firmare il budget al titolare</b><span>Propongo circa 90 euro, pagati da lui a Meta. Il primo lunedì è oggi: per oggi conviene partire entro la mattina.</span></li>
+      <li><b>La chiave di ElevenLabs, se vuoi la voce</b><span>Il copione è pronto, circa 18 secondi. Prima controlla che il tuo piano permetta l'uso commerciale.</span></li>
+      <li><b>Le riprese vere del locale</b><span>La sala, la cucina, la gente: con quelle rifaccio lo spot, e le scene fatte con l'AI diventano vere.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>Cosa non ho verificato</h2>
+    <ul class="todo unver">
+      <li><b>L'uso commerciale della musica</b><span>La traccia è nostra, fatta con ElevenLabs Music: il piano che lo permette va controllato nel tuo account.</span></li>
+      <li><b>L'approvazione di Meta</b><span>Non ho caricato l'inserzione: le regole di Meta le vede solo il caricamento vero.</span></li>
+      <li><b>Se al titolare piace</b><span>Lo spot non l'ha ancora visto.</span></li>
+    </ul>
+    <details><summary>Dettagli tecnici</summary>
+      <p>Lavoro <code>tropico-spot</code> sul generatore vast.ai: Qwen-Image per le immagini chiave, Wan 2.2 da immagine a video, giudice automatico, SeedVR2. Scene vere dalle clip di stasera (<code>tropico-lunedi</code>) già passate dal revisore. Montaggio <code>creativi/generatore/piani/tropico-spot/monta-spot.py</code>: 9:16 a 1080×1920 e 4:5 a 1080×1350 tagliato dal centro; tagli sui battiti a 112 al minuto. Consegna: <code>consegne/clienti/tropico-latino/2026-12-07-spot-lunedi-feste.md</code>.</p>
+    </details>
+  </div>
+</section>
+
+<script>
+{
+  const scene = SCENE_SPOT;
+  document.getElementById('scene').innerHTML = scene.map(s => `<tr><td class="t">${s[0]}</td><td>${s[1]}</td><td><span class="tag ${s[2] === 'foto' ? 'photo' : ''}">${s[2] === 'foto' ? 'Foto vera' : s[2] === 'mossa' ? 'Foto vera mossa dall\'AI' : 'Fatta con l\'AI'}</span></td><td>${s[3]}</td></tr>`).join('');
+
+  const cpmsg = document.getElementById('cpmsg'), dlmsg = document.getElementById('dlmsg');
+  for (const b of document.querySelectorAll('[data-copy]')) {
+    b.addEventListener('click', async () => {
+      const el = document.getElementById(b.dataset.copy);
+      try { await navigator.clipboard.writeText(el.textContent); cpmsg.textContent = 'Copiato.'; }
+      catch (e) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); cpmsg.textContent = 'Il browser non mi lascia copiare: il testo è selezionato, copialo tu.'; }
+    });
+  }
+
+  let saver = null;
+  const dls = document.querySelectorAll('[data-dl]');
+  if (window.claude && typeof window.claude.use === 'function') {
+    window.claude.use('downloads').then(d => { saver = d; if (d) dls.forEach(b => { b.hidden = false; }); }).catch(() => {});
+  }
+  for (const b of dls) {
+    b.addEventListener('click', async () => {
+      if (!saver) return;
+      b.disabled = true; dlmsg.textContent = 'Preparo il file…';
+      try {
+        const blob = await (await fetch(b.dataset.dl)).blob();
+        await saver.save({filename: 'tropico-' + b.dataset.dl, data: blob});
+        dlmsg.textContent = 'Fatto: lo spot è nei download o nella condivisione del telefono.';
+      } catch (e) {
+        const c = e && e.code;
+        dlmsg.textContent = c === 'declined' ? 'Salvataggio annullato.' : c === 'host_unavailable' ? "Da quest'app non si salva: apri la pagina dal browser o dal computer." : c === 'rate_limited' ? 'Aspetta qualche secondo e riprova.' : 'Non sono riuscito a salvarlo da qui.';
+      } finally { b.disabled = false; }
+    });
+  }
+}
+</script>
+</body>
+</html>
