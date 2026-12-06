@@ -339,7 +339,7 @@ un elenco che da qui non si vede: il loro stato non è verificato.
 
 | Ruolo | Id |
 |---|---|
-| AD, sessione «Servizi gratuiti e abbonamento» (05/12): listino nuovo, terza passata sulle proposte (ad-mycity#1230) | `session_01R8112MMmowu1HtovTXJCYT` |
+| AD, «Listino AD secondo» (06/12 01:50): prende il posto di «Servizi gratuiti e abbonamento» (`session_01R8112MMmowu1HtovTXJCYT`, 312 mila token). Aspetta da Nicola le scelte del sito, il tetto, ultracode e la scelta sull'ultimo difetto della ad-mycity#1230. Passaggio: `consegne/sessioni/2026-12-06-passaggio-ad-listino.md` | `session_01R8112KmgB4QGLxpv44RmG7` |
 | Regista del listino nuovo sul sito, «Listino sito primo» (06/12 00:40, etichetta `listino-05-12`): giro di mappa, scelte e preventivo; niente codice prima del via. Nata senza ultracode: il prompt `/effort ultracode` ora viene rifiutato da create_session | `session_01R8112KUU5ZpHhYeUujS5BK` |
 | AD, sessione «Difetti rimasti e risolvibili» (29/11): domande di Nicola e unioni | `session_015BmpnWFwbHRBXuK9B7HRYz` |
 | Regia della riparazione degli 89 difetti della macchina (29/11, ramo `claude/great-dijkstra-2yfhmx-riparazione`, tetto 300 $) | `session_015BmpnXbfHGRgmfetKM2erg` |
