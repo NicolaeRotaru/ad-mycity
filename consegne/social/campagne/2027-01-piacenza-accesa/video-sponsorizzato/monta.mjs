@@ -1,6 +1,6 @@
 // Monta il video sponsorizzato «Piacenza resta accesa», versione A.
 // Uso (da questa cartella): node monta.mjs apertura1|apertura3 [--voce A|C] [--prova] [--out file.mp4]
-//        node monta.mjs vero --parlato --clip <cartella uscite> [--voce-dir <cartella>]: la voce parlata in una tirata sola sopra le clip vere;
+//        node monta.mjs vero --parlato --clip <cartella uscite> [--voce-dir <cartella>] [--senza-voce]: la voce parlata in una tirata sola sopra le clip vere;
 //        il video segue la voce, ogni inquadratura parte sulla sua frase (battute.json, fatto da prove-voce/parlato.py).
 //        Dal 5/12/2026 sera è il copione della seconda riunione (FRASI-E-VOCE-2.md, 14 frasi), voce in voci/mc-2026-12-07-campagna-frasi3.
 //        Il montaggio sulle 12 frasi delle 17:15 è nel commit 658bbeced; quello sulle 11 frasi di prima nel commit ee5e5b5ed.
@@ -22,6 +22,9 @@ const nome = process.argv[2];
 if (!['apertura1', 'apertura3', 'vero', 'parlato'].includes(nome)) { console.error('Uso: node monta.mjs apertura1|apertura3|parlato [--prova] [--out file.mp4]\n     node monta.mjs vero --clip <cartella uscite> [--prova] [--out file.mp4]'); process.exit(2); }
 const VERO = nome === 'vero';
 const PROVA = process.argv.includes('--prova');
+// --senza-voce (6/12/2026): stesso montaggio, la voce resta solo come metro dei tempi e nel suono si toglie. Serve per
+// l'anteprima muta (scritte e musica) quando la voce vera non c'è ancora, e per chi guarda senza audio.
+const SENZA_VOCE = process.argv.includes('--senza-voce');
 const oi = process.argv.indexOf('--out');
 const ci = process.argv.indexOf('--clip');
 const CLIP = ci > 0 ? resolve(process.argv[ci + 1]) : null;
@@ -244,7 +247,7 @@ const voce = join(TMP, 'voce.wav'), mus = join(TMP, 'musica.wav'), fru = join(TM
   // Voce parlata: musica − 10 e fruscii − 15, perché una voce viva si sente nei respiri e nelle pause, e la musica alta li copre.
   const gm = (lv - (PARLATO ? 10 : 7)) - lm, gf = (lv - (PARLATO ? 15 : 13)) - lf;
   console.log(`LUFS voce ${lv} musica ${lm} fruscii ${lf} → guadagni ${gm.toFixed(1)} / ${gf.toFixed(1)} dB`);
-  ff('-i', voce, '-i', mus, '-i', fru, '-i', join(TMP, 'clac.wav'), '-filter_complex', `[1:a]volume=${gm.toFixed(2)}dB[m];[2:a]volume=${gf.toFixed(2)}dB[f];[3:a]volume=-9dB[c];[0:a][m][f][c]amix=inputs=4:normalize=0:duration=first[o]`, '-map', '[o]', mix);
+  ff('-i', voce, '-i', mus, '-i', fru, '-i', join(TMP, 'clac.wav'), '-filter_complex', `[0:a]volume=${SENZA_VOCE ? 0 : 1}[v];[1:a]volume=${gm.toFixed(2)}dB[m];[2:a]volume=${gf.toFixed(2)}dB[f];[3:a]volume=-9dB[c];[v][m][f][c]amix=inputs=4:normalize=0:duration=first[o]`, '-map', '[o]', mix);
 }
 // loudnorm a due passaggi (−14 LUFS, picco ≤ −1,5 dBTP) e un limitatore di sicurezza
 const norm = (() => {
