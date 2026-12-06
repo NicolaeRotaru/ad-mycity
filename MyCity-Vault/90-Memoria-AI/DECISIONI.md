@@ -2788,3 +2788,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **La prova di vita:** 5 senior che non avevano mai lavorato (category-manager, live-ops, commercialista, rspp, grant-writer) hanno fatto un primo lavoro vero e hanno timbrato. Consegne in `consegne/prova-di-vita/2026-12-06/`. Costo misurato: in media 45 mila token per un senior su sonnet e 63 mila su opus, da 20 secondi a 2 minuti l'uno.
 - **Cosa ha mostrato la pagina, coi dati veri:** in 7 giorni 0 lavori finiti, 16 fermi in coda e 30 annullati (lettura del Supabase di memoria). Il registro lo scrive quasi solo l'AD: 469 righe su 535. 60 senior su 131 non hanno mai lavorato.
 - **Perché 🟡:** è una pagina nuova del Pannello su un ramo, con l'anteprima di Vercel. La produzione resta di Nicola: unione della richiesta e rilascio.
+
+## 2026-12-07 00:22 — 🟡 Le prove automatiche installano tsx per le prove-trappola del Pannello
+- **Cosa:** il lavoro delle mutazioni in `.github/workflows/cancello-lotto.yml` installa anche `tsx@4.23.15`, a versione fissa.
+- **Perché:** la richiesta dell'ufficio ha toccato `pannello/src/lib/store.ts`. Quel file porta sei mutazioni di AR-801 con prove `.mts`, che si lanciano solo con tsx. In rete tsx non c'era: le sei uscivano non misurate, e tre fette delle prove automatiche erano rosse.
+- **Misura:** qui, con tsx installato, 24 mutazioni su 24 diventano rosse col codice rotto.
+- **Firma:** è una modifica della macchina, dentro la richiesta #1240: entra quando Nicola la unisce.
+

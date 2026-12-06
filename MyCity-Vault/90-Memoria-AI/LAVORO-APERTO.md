@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-06 23:29
+aggiornato: 2026-12-07 00:22
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -30,7 +30,7 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 
 ## 1 · Cose che toccano a te
 
-**L'ufficio della squadra: guardalo nell'anteprima, poi due decisioni (aperto 2026-12-06 23:29).** La pagina /ufficio mostra i 131 senior al lavoro nella pianta di un ufficio. ① Se ti piace, unisci la richiesta e rilasci in produzione: la produzione è tua. ② Vuoi far lavorare tutti i 131 una volta? La prova su 5 è costata in media 45 mila token per un senior su sonnet e 63 mila su opus: tutti i 131 sono circa 6,7 milioni di token. ③ L'autonomia vera: il worker sveglia i senior a rotazione con un compito vero e loro timbrano. Prima va riparato il worker: in 7 giorni 0 lavori finiti e 30 annullati. Dettaglio nel DECISIONI di oggi.
+**L'ufficio della squadra: guardalo nell'anteprima, poi due decisioni (aperto 2026-12-06 23:29).** La pagina /ufficio mostra i 131 senior al lavoro nella pianta di un ufficio. ① Se ti piace, unisci la richiesta e rilasci in produzione: la produzione è tua. ② Vuoi far lavorare tutti i 131 una volta? La prova su 5 è costata in media 45 mila token per un senior su sonnet e 63 mila su opus: tutti i 131 sono circa 6,7 milioni di token. ③ L'autonomia vera: il worker sveglia i senior a rotazione con un compito vero e loro timbrano. Prima va riparato il worker: in 7 giorni 0 lavori finiti e 46 annullati, letti nell'anteprima il 7/12 alle 00:05. Ogni mattina alle 10 «giro» e «playbook» entrano in coda e vengono annullati nello stesso secondo. ④ Dalla prova sono nate due carte in coda: la 330 (quattro domande a un commercialista entro l'11/12) e la 331 (protezioni e mappa dei rischi al primo fattorino). La richiesta è la #1240 su ad-mycity. Dettaglio nel DECISIONI di oggi.
 
 **Tropico: 5 contenuti di dicembre senza audio, da approvare su Telegram (aperto 2026-12-06 01:15).** Nicola li ha chiesti il 5/12 sera. Sono la versione 3 dei video, in grafiche o video muti. Sono per il Tropico, sui temi del suo piano di dicembre, con foto vere e AI insieme. Due sono storie mute: il 6/12 alle 19:00 il quiz «dal 1992», il 16/12 alle 18:30 l'asporto su WhatsApp. Uno è un reel muto, il 9/12 alle 19:15: la cena di Natale, riga nuova del piano. Due sono caroselli: l'11/12 alle 19:00 gli 8 piatti vegetariani, il 13/12 alle 18:30 i 9 nachos per piccantezza. Il direttore creativo ne aveva bocciati 4 su 5: sono stati corretti tutti. Alle 01:10 erano su Drive, nella cartella «Da programmare / Proposte AD 2026-12-06 · versione 3 senza audio». Sono anche nel Calendario «da approvare». Su Telegram ci sono l'anteprima, i tasti e il riepilogo col tasto «Approva tutti». **Tocca a Nicola:** approvarli su Telegram. La storia del 6/12 va approvata entro le 19:00 di quel giorno, se no non esce. Da chiedere al titolare: se i Nachos Jalisco sono piccanti. Per prudenza li ho messi fra i piccanti. Al titolare serve anche una foto di una sala apparecchiata per le feste. Gli orari delle feste non li sappiamo: il reel non promette il 24, il 25 o il 31. Il credito dell'AI Gateway è finito: altre immagini AI vogliono la firma di Nicola. Dettaglio: `consegne/content/2026-12-05-tropico-versione-3-senza-voce.md`.
 
