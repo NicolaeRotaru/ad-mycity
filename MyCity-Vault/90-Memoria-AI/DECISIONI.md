@@ -2803,3 +2803,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Lavoro nuovo (scelta 7):** il sito non ha oggi un posto dove SDG carica foto e video, né un contatore dei limiti. Proposta: è un lavoro a sé, dopo il listino, con mappa e preventivo suoi.
 - **Ancora aperto:** il tetto di spesa del lavoro sul sito. Nicola non l'ha dato.
 - **Colore:** rosso, perché tocca prezzi e promesse ai clienti. Firmato da Nicola.
+
+## 2026-12-06 23:05 — Listino: firmata la tabella dei limiti, tetto di 350 dollari per il sito (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, nella chat «Tre abbonamenti invece di uno» (`session_015BmpnW6t8BrLHEaThP5nBw`), alle 23:05: «firmo la tabella, 350 tetto».
+- **La tabella, al mese.** Gratis: SDG passa 1 volta (30 foto e 10 video), 30 storie, 15 contenuti su Instagram e Facebook, Google con 10 risposte alle recensioni e 1 aggiornamento, sito fino a 5 pagine con 2 modifiche, 1 rapporto di analisi con 6 concorrenti e 1 domanda. Abbonamento da 100 euro: SDG passa 2 volte (300 foto e 100 video), 300 storie, 150 contenuti su Instagram, Facebook, TikTok e Google, 100 risposte e 10 aggiornamenti su Google, sito fino a 7 pagine con 20 modifiche, 1 rapporto a settimana con 8 concorrenti e 10 domande.
+- **Registro dei fatti:** riscritti il 06/12 alle 23:09 sette fatti: `pricing.abbonamento` (con la caccia su «tutto illimitato» e «tutto senza limiti»), `sdg.abbonamenti`, `agenzia.listino`, `strategia.linee-ricavo`, `sdg.premium-incluso`, `clienti.tropico-premium`, `pricing.mycity_gratuita`. Il guardiano trova 106 copie vecchie in 28 file vivi: le riscrive un costruttore, e un collaudatore separato le controlla.
+- **Tetto:** 350 dollari per il listino nel sito, con ultracode acceso da Nicola sulle sessioni. Partenza il 09/12 dopo le 02:00. La percentuale del limite che Nicola legge nell'app serve prima del via, perché la cifra supera 100 dollari.
+- **Fuori dal tetto:** le foto di SDG in MyCity e il contatore dei limiti (scelta 7) sono un lavoro a sé, con mappa e preventivo suoi.
+- **Colore:** rosso, perché tocca prezzi, promesse ai clienti e spesa. Firmato da Nicola.
