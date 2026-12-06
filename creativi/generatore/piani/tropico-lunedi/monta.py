@@ -2,9 +2,9 @@
 """Montaggio del reel «Aperti anche il lunedì» del Tropico Latino (6/12/2026).
 
 Uso:
-  python3 monta.py <cartella del lavoro> <reel.mp4> [--accetta-da-rifare scena,scena] [--senza-musica]
+  python3 monta.py <cartella dei lavori> <reel.mp4> [--senza-musica]
 
-La cartella del lavoro è quella di `genera.mjs prepara` (dentro: lavoro.json, esito.json, uscite/<scena>/vincitrice.mp4).
+La cartella dei lavori contiene quelli di `genera.mjs prepara` (lavoro.json, esito.json, uscite/<scena>/); quale clip prende ogni scena lo dice SCELTE.
 Gli stessi cancelli di lib/montaggio.mjs: una scena entra solo se il giudice l'ha data «buona» (o accettata per nome
 dopo averla guardata a schermo intero), se l'esito porta l'impronta di questo lavoro e se il giudice ha guardato
 proprio i secondi che il reel usa. In più del montaggio di serie: le scritte che entrano «a scatto» coi colori del
@@ -40,24 +40,63 @@ def esci(msg):
     sys.exit(1)
 
 
-def cancelli(piano, lavoro, esito, accetta):
-    """Le stesse regole di controllaEsito/controllaLegame in lib/montaggio.mjs."""
-    errori = []
+# Le scelte dopo aver guardato le clip a fotogrammi (AD, 6/12/2026 23:35-23:45). Il giudice automatico ne aveva date
+# per buone tre che non lo erano: qui ogni scelta diversa dalla vincitrice porta il suo perché.
+SCELTE = {
+    'porta': {'lavoro': 'tropico-lunedi-corta', 'file': 'vincitrice.mp4',
+              'perche': "la vincitrice del lancio lungo apre la porta e fa comparire una figura bianca dal secondo 1,5; "
+                        "quella della prova corta (stessa scena, giudicata buona) resta ferma e pulita"},
+    'margarita': {'lavoro': 'tropico-lunedi', 'file': 'v1.mp4',
+                  'accettata': "nella vincitrice (v3) e in v2 le cannucce si moltiplicano; in v1 restano due e si muove "
+                               "solo la carta gialla. Il giudice la segna per quella carta (7,7%)"},
+    'fajitas': {'foto': 'fajitas.jpg',
+                'perche': "tutte e tre le varianti fanno comparire qualcosa dal nulla (una salsa che cola dall'alto, "
+                          "fiamme): si usa la foto vera con un avvicinamento lento, senza AI"},
+    'mojito': {'lavoro': 'tropico-lunedi', 'file': 'vincitrice.mp4'},
+    'parrillada': {'lavoro': 'tropico-lunedi', 'file': 'v3.mp4',
+                   'accettata': "il giudice le dà 0 per il vapore (17%) e per due «volti» che non ci sono; il vapore è "
+                                "quello chiesto. v1 fa comparire una piastra, v2 un filo di liquido dall'alto"},
+}
+
+
+def cancelli(piano, lavori):
+    """Le regole di controllaEsito/controllaLegame in lib/montaggio.mjs, scena per scena secondo SCELTE:
+    una vincitrice entra se il giudice l'ha data buona; una variante solo se è accettata per nome col suo perché;
+    in tutti e due i casi l'esito deve portare l'impronta del suo lavoro e il giudice deve aver guardato i secondi usati."""
+    errori, sorgenti = [], {}
     for s in piano['scene']:
-        st = (esito.get('scene') or {}).get(s['id'])
+        sc = SCELTE.get(s['id'])
+        if not sc:
+            errori.append(f"scena {s['id']}: manca la scelta"); continue
+        if 'foto' in sc:
+            sorgenti[s['id']] = ('foto', os.path.join(QUI, sc['foto'])); continue
+        cart = os.path.join(lavori, sc['lavoro'])
+        lavoro = json.load(open(os.path.join(cart, 'lavoro.json')))
+        st = (json.load(open(os.path.join(cart, 'esito.json'))).get('scene') or {}).get(s['id'])
         if not st:
-            errori.append(f"scena {s['id']}: la scheda non l'ha giudicata"); continue
-        if not (st.get('stato') == 'buona' or (s['id'] in accetta and st.get('vincitrice'))):
-            perche = st.get('motivo') or '; '.join(st.get('motivi') or []) or 'nessun motivo scritto'
-            errori.append(f"scena {s['id']}: il giudice l'ha data «{st.get('stato')}» (voto {st.get('voto')}): {perche}"); continue
+            errori.append(f"scena {s['id']}: la scheda di {sc['lavoro']} non l'ha giudicata"); continue
         attesa = (((lavoro.get('giudizio') or {}).get('scene') or {}).get(s['id']) or {}).get('impronta')
         if not attesa or st.get('impronta') != attesa:
-            errori.append(f"scena {s['id']}: l'esito non è di questo lavoro (impronta {st.get('impronta')}, attesa {attesa})"); continue
-        g = st.get('giudicato') or {}
+            errori.append(f"scena {s['id']}: l'esito non è di {sc['lavoro']} (impronta {st.get('impronta')}, attesa {attesa})"); continue
+        if sc['file'] == 'vincitrice.mp4':
+            if st.get('stato') != 'buona':
+                errori.append(f"scena {s['id']}: la vincitrice è «{st.get('stato')}», non buona"); continue
+            g = st.get('giudicato') or {}
+        else:
+            if not sc.get('accettata'):
+                errori.append(f"scena {s['id']}: {sc['file']} non è la vincitrice e nessuno l'ha accettata per nome"); continue
+            voto = next((v for v in st.get('voti') or [] if v.get('file') == sc['file']), None)
+            if not voto:
+                errori.append(f"scena {s['id']}: il giudice non ha mai guardato {sc['file']}"); continue
+            g = voto.get('giudicato') or {}
         if not (isinstance(g.get('inizio'), (int, float)) and isinstance(g.get('secondi'), (int, float))) \
                 or g['inizio'] > 1e-6 or g['inizio'] + g['secondi'] < s['secondi'] - 1e-6:
-            errori.append(f"scena {s['id']}: il giudice non ha guardato i secondi 0-{s['secondi']} che il reel usa ({g})")
-    return errori
+            errori.append(f"scena {s['id']}: il giudice non ha guardato i secondi 0-{s['secondi']} che il reel usa ({g})"); continue
+        f = os.path.join(cart, 'uscite', s['id'], sc['file'])
+        if not os.path.exists(f):
+            errori.append(f"scena {s['id']}: manca {f}"); continue
+        sorgenti[s['id']] = ('clip', f)
+    return errori, sorgenti
 
 
 def fotogrammi(file, secondi, inizio=0.0):
@@ -74,7 +113,7 @@ def fotogrammi(file, secondi, inizio=0.0):
 
 
 def foto_che_avanza(file, secondi):
-    """La chiusura: la foto vera della porta con un avvicinamento lento fatto qui (niente AI)."""
+    """Una foto vera con un avvicinamento lento fatto qui (niente AI): la chiusura e le scene senza una clip buona."""
     im = Image.open(file).convert('RGB').resize((W, H), Image.LANCZOS)
     n = round(secondi * FPS)
     out = []
@@ -165,27 +204,20 @@ def sopra(fr, img, cx, cy, scala=1.0, alfa=1.0):
 def main():
     a = sys.argv[1:]
     if len(a) < 2:
-        esci('uso: python3 monta.py <cartella del lavoro> <reel.mp4> [--accetta-da-rifare a,b] [--senza-musica]')
-    cartella, reel = a[0], a[1]
-    accetta = a[a.index('--accetta-da-rifare') + 1].split(',') if '--accetta-da-rifare' in a else []
+        esci('uso: python3 monta.py <cartella dei lavori> <reel.mp4> [--senza-musica]')
+    lavori, reel = a[0], a[1]
     senza_musica = '--senza-musica' in a
     piano = json.load(open(os.path.join(QUI, 'piano.json')))
-    lavoro = json.load(open(os.path.join(cartella, 'lavoro.json')))
-    esito = json.load(open(os.path.join(cartella, 'esito.json')))
-    err = cancelli(piano, lavoro, esito, accetta)
+    err, sorgenti = cancelli(piano, lavori)
     if err:
         esci('il reel non si monta:\n  ' + '\n  '.join(err))
 
     etichetta, fine = etichetta_ai(), chiusura()
-    pezzi = []  # (fotogrammi, scritta, ai)
+    pezzi = []  # (fotogrammi, scritta, ai, altezza della scritta)
     for s in piano['scene']:
-        st = esito['scene'][s['id']]
-        f = os.path.join(cartella, 'uscite', s['id'], 'vincitrice.mp4')
-        if not os.path.exists(f):
-            if st.get('stato') == 'buona':
-                esci(f"scena {s['id']}: buona ma non ingrandita (manca vincitrice.mp4)")
-            f = os.path.join(cartella, 'uscite', s['id'], st['vincitrice'])
-        pezzi.append((fotogrammi(f, s['secondi']), blocco_scritta(SCRITTE[s['id']]), True, ALTEZZA[s['id']]))
+        tipo, f = sorgenti[s['id']]
+        frs = fotogrammi(f, s['secondi']) if tipo == 'clip' else foto_che_avanza(f, s['secondi'])
+        pezzi.append((frs, blocco_scritta(SCRITTE[s['id']]), tipo == 'clip', ALTEZZA[s['id']]))
     pezzi.append((foto_che_avanza(os.path.join(QUI, 'porta.jpg'), CHIUSURA_SECONDI), None, False, 0))
 
     tmp = tempfile.mkdtemp(prefix='tropico-')
