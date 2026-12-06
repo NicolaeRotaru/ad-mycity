@@ -126,6 +126,38 @@ test('i due punti: l’importo dopo i due punti è di chi sta prima, nella regol
   assert.deepEqual(percentualiFuoriListino('Glovo: il 30% su ogni ordine', 10), []);
 });
 
+// ——— Il collaudo della quarta passata (06/12/2026) ha bocciato la prima versione dei due punti. Un'etichetta è solo
+// un nome breve che comincia con chi possiede («Glovo:», «Il canone mensile:»), e vince sulla prima cifra dopo i due
+// punti. Prima: «Dimentica Glovo: 120 € al mese» dava il 120 a Glovo e passava; «Abbonamento mensile: 120 € (Glovo…)»
+// lo dava a Glovo per vicinanza e passava.
+const ETICHETTE_FINTE_ROSSE = [
+  'Un’agenzia vi chiede 1.500 € al mese: qui bastano 120 € al mese.',
+  'Dimentica Glovo: 120 € al mese e i clienti restano tuoi.',
+  'Altro che agenzia: 150 € al mese, tutto compreso.',
+  'Abbonamento mensile: 120 € (Glovo vi prende il 30%)',
+  'Il canone mensile: 150 € (un’agenzia 1.500)',
+];
+const PERCENTUALI_DOPO_UNA_FRASE_ROSSE = [
+  'Glovo vi prende il 30% su ogni ordine: qui solo il 15% sui prodotti venduti.',
+  'Basta commissioni di Glovo: il 15% sugli ordini e basta.',
+  'Glovo prende il 30%: con l’app di Piacenza il 15% sugli ordini.',
+];
+
+test('i due punti dopo una frase non danno un padrone: il nostro prezzo sbagliato resta rosso', () => {
+  for (const f of ETICHETTE_FINTE_ROSSE) {
+    assert.ok(importiFuoriListino(f, CANONE).length > 0, `regola comune: «${f}» doveva avere un importo fuori listino`);
+    assert.ok(nellaProposta(f).length > 0, `proposta: «${f}» doveva fermare la proposta`);
+  }
+  for (const f of PERCENTUALI_DOPO_UNA_FRASE_ROSSE) {
+    assert.ok(percentualiFuoriListino(f, 10).length > 0, `«${f}»: il 15% è nostro, doveva essere fuori listino`);
+  }
+  // «Noi:» è un'etichetta nostra anche per la regola del «noi»: il 120 si giudica, il 1.500 dell'agenzia no.
+  assert.deepEqual(importiFuoriListino('Noi: 120 €, un’agenzia: 1.500 €', CANONE).map((v) => v.importo), ['120 €']);
+  // E le etichette vere dei concorrenti restano loro.
+  assert.deepEqual(importiFuoriListino('Glovo Prime in Italia: circa 5,99 € al mese.', CANONE), []);
+  assert.deepEqual(percentualiFuoriListino('Confronto: Glovo: 30% sugli ordini, MyCity: 10%.', 10), []);
+});
+
 // ——— Terza passata, minori (nuovo 5 del secondo collaudo): un prezzo senza il simbolo, una percentuale diversa
 // da quella del registro, le tre fasce nominate senza articolo.
 

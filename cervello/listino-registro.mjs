@@ -158,24 +158,49 @@ function parteDi(t, da, a) {
   return [s, e];
 }
 
-// LA QUARTA PASSATA (06/12/2026, scelta di Nicola: «Continua»). I due punti sono un confine, ma chi sta PRIMA dei
-// due punti possiede quello che viene DOPO: «Abbonamento: 120 € al mese (Glovo vi prende il 30%)». Senza
-// l'etichetta, nella parte dopo i due punti la parola più vicina al 120 era Glovo, e il prezzo sbagliato passava.
-// Lo stesso vale al contrario: «Un'agenzia: 1.500 € al mese» è il prezzo dell'agenzia, «Incasso in più: 45 € al
-// giorno» è l'incasso del negozio. Si guarda solo la parte subito prima dei due punti, mai oltre.
-function conEtichetta(t, s, e) {
-  if (s === 0 || t[s - 1] !== ':') return [s, e];
-  const [prima] = parteDi(t, s - 1, s - 1);
-  return [prima, e];
+// LA QUARTA PASSATA (06/12/2026, scelta di Nicola: «Continua»). I due punti sono un confine, ma quello che sta PRIMA
+// dei due punti può essere un'ETICHETTA che possiede la cifra DOPO: «Abbonamento: 120 € al mese (Glovo vi prende il
+// 30%)» è il nostro prezzo, anche se la parola più vicina al 120 è Glovo. Allo stesso modo «Un'agenzia: 1.500 € al
+// mese» è il prezzo dell'agenzia e «Incasso in più: 45 € al giorno» è l'incasso del negozio.
+//
+// IL COLLAUDO DELLA QUARTA PASSATA (06/12/2026) ha bocciato la prima versione, e con due ragioni vere:
+// · l'etichetta era QUALSIASI cosa prima dei due punti. «Dimentica Glovo: 120 € al mese» e «Glovo vi prende il 30% su
+//   ogni ordine: qui solo il 15%» davano la cifra a Glovo, e il nostro prezzo sbagliato passava. Prima era rosso:
+//   la correzione aveva aperto un buco della stessa famiglia di quello che chiudeva;
+// · l'etichetta entrava nella gara di vicinanza invece di vincerla: «Abbonamento mensile: 120 € (Glovo vi prende il
+//   30%)» restava verde, perché «mensile» allontanava abbastanza «Abbonamento» da far vincere Glovo.
+// Quindi: è un'etichetta solo un nome breve (al massimo cinque parole, senza cifre) che COMINCIA con chi possiede o
+// con la parola del prezzo — «Glovo:», «Un'agenzia:», «Il canone mensile:», «Prezzo dell'abbonamento:», «Incasso in
+// più:». «Dimentica Glovo:», «Altro che agenzia:», «Più incassi in negozio:» non lo sono: i due punti lì spiegano e
+// basta. E un'etichetta VINCE sulla cifra se fra i due punti e la cifra nessun'altra parola rivendica qualcosa: in
+// «Abbonamento: 100 € al mese (Glovo vi prende il 30%)» il 100 è nostro, il 30% resta di Glovo.
+const TESTA_ETICHETTA = new RegExp(String.raw`^(?:${NOSTRO.source}|${CONCORRENTI.source}|${INCASSO.source}|prezz\w*|cost[oi]\b|tariff\w*|quot[ae]\b)`, 'i');
+const ARTICOLO = /^(?:(?:il|lo|la|i|gli|le|un|una|uno)\s+|(?:l|un|dell|dall|all)['’]\s*)/i;
+
+/** L'etichetta prima dei due punti che aprono la parte [s, …): `{ da, chi }`, oppure null se non c'è. */
+export function etichettaDi(t, s) {
+  if (s === 0 || t[s - 1] !== ':') return null;
+  const [da] = parteDi(t, s - 1, s - 1);
+  const testo = t.slice(da, s - 1).trim();
+  if (!testo || /\d/.test(testo) || testo.split(/\s+/).length > 5) return null;
+  if (!TESTA_ETICHETTA.test(testo.replace(ARTICOLO, ''))) return null;
+  // Il padrone è la prima parola dell'etichetta che possiede: «Prezzo dell'abbonamento» → noi, «Glovo Prime» → Glovo.
+  const trovati = [];
+  for (const m of testo.matchAll(globale(NOSTRO))) trovati.push([m.index, 'noi']);
+  for (const m of testo.matchAll(globale(CONCORRENTI))) trovati.push([m.index, /sdg\s*$/i.test(testo.slice(0, m.index)) ? 'noi' : 'concorrente']);
+  for (const m of testo.matchAll(globale(INCASSO))) trovati.push([m.index, 'incasso']);
+  if (!trovati.length) return null; // «Prezzo:» da solo non dice di chi è
+  trovati.sort((x, y) => x[0] - y[0]);
+  return { da, chi: trovati[0][1] };
 }
 
 /**
  * Di chi è il pezzo di testo [da, a) di una frase: 'noi', 'concorrente', 'incasso', o null se la sua parte di frase
- * non nomina nessuno. Vince la parola più vicina; a pari distanza vince «noi» (meglio un rosso in più che un prezzo
- * sbagliato che passa).
+ * non nomina nessuno. Prima l'etichetta, se c'è e nessuno sta fra lei e la cifra (`etichettaDi`); poi vince la
+ * parola più vicina, e a pari distanza vince «noi» (meglio un rosso in più che un prezzo sbagliato che passa).
  */
 export function padroneDi(t, da, a) {
-  const [s, e] = conEtichetta(t, ...parteDi(t, da, a));
+  const [s, e] = parteDi(t, da, a);
   const pezzo = t.slice(s, e);
   const candidati = [];
   for (const m of pezzo.matchAll(NOSTRO)) candidati.push(['noi', s + m.index, s + m.index + m[0].length]);
@@ -185,6 +210,8 @@ export function padroneDi(t, da, a) {
     candidati.push([/sdg\s*$/i.test(prima) ? 'noi' : 'concorrente', s + m.index, s + m.index + m[0].length]);
   }
   for (const m of pezzo.matchAll(globale(INCASSO))) candidati.push(['incasso', s + m.index, s + m.index + m[0].length]);
+  const etichetta = etichettaDi(t, s);
+  if (etichetta && !candidati.some(([, , y]) => y <= da)) return etichetta.chi;
   let chi = null;
   let distanza = Infinity;
   for (const [c, x, y] of candidati) {
@@ -229,7 +256,8 @@ export function importiFuoriListino(frase, canone) {
       continue;
     }
     const [s, e] = parteDi(t, m.index, fine);
-    if ((CONTESTO.test(t) || FASCIA_VECCHIA.test(t) || NOI.test(t.slice(s, e))) && !ammessi.has(n)) fuori.push({ importo: m[0].trim(), perche: listino });
+    const et = etichettaDi(t, s); // «Noi: 120 €, un'agenzia: 1.500 €»: il «noi» dell'etichetta conta
+    if ((CONTESTO.test(t) || FASCIA_VECCHIA.test(t) || NOI.test(t.slice(et ? et.da : s, e))) && !ammessi.has(n)) fuori.push({ importo: m[0].trim(), perche: listino });
   }
   for (const m of t.matchAll(PREZZO_SENZA_EURO)) {
     const i = m.index + m[0].search(/\d/); // la parola del prezzo non ha cifre: la prima cifra è l'importo
