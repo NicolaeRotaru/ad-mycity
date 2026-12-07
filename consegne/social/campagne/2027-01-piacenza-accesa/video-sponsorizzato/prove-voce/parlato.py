@@ -4,7 +4,7 @@
 #      misurati a mano per una sola registrazione); può togliere frasi intere lungo le pause, mai dentro le parole, mai accelerando;
 #   2. accorcia le pause troppo lunghe tenendo l'inizio e la fine di ognuna, così i respiri restano;
 #   3. dà squillo alla voce (presenza a 3 kHz, niente tagli agli acuti) e la mette in una stanza piccola e vicina (riverbero leggero).
-#      5/12/2026 sera: prima scaldava il timbro tagliando gli acuti, e Nicola la sentiva «anestetizzata» (riunione-frasi-2/voce.md: −1,6 dB di presenza).
+#      5/12/2026 sera: prima scaldava il timbro tagliando gli acuti, e Nicola la sentiva «anestetizzata» (archivio/riunione-frasi-2/voce.md: −1,6 dB di presenza).
 #   4. scrive un referto «prosodia» e FRENA se la rifinitura toglie presenza (sotto).
 # Scrive intera.mp3 e battute.json (dove comincia ogni frase nel nuovo tempo: il montaggio aggancia lì le inquadrature).
 #

@@ -85,6 +85,6 @@ Tre scelte, una riga ciascuna:
 ---
 
 ## Dettagli tecnici
-- Testi della riunione: `riunione-frasi-2026-12-05/`, con il foglio comune `BRIEF.md`, i quattro esperti, la sintesi `SINTESI.md` e il giudizio `giudizio.md`.
+- Testi della riunione: `archivio/riunione-frasi-2026-12-05/`, con il foglio comune `BRIEF.md`, i quattro esperti, la sintesi `SINTESI.md` e il giudizio `giudizio.md`.
 - Fatti usati dal registro: `pricing.commissione`, il 10% su tutti gli ordini della piattaforma, anche dei clienti già del negozio; `pricing.mycity_gratuita`; `consegna.promessa` e `consegna.raggio`; `prodotto.paletti`, punti 2 e 3.
 - Copione di oggi: `creativi/studio-social/voci/mc-2026-12-07-campagna-parlato/battute.json`.
