@@ -9,7 +9,7 @@ Scrive due file nella cartella di uscita: spot-9x16.mp4 (1080×1920, Reels, Stor
 l'etichetta dell'AI e il cartello finale stanno fra y 420 e y 1340: dentro la zona sicura dei reel (y 270-1344) e
 dentro il 4:5 (y 285-1635).
 
-Le scene nuove (via, amici, luci) vengono dal lavoro «tropico-spot» su vast.ai e passano dagli stessi cancelli del
+Le scene nuove (via e luci; gli amici sono usciti alla revisione) vengono dal lavoro «tropico-spot» su vast.ai e passano dagli stessi cancelli del
 reel di stasera (`../tropico-lunedi/monta.py`): vincitrice «buona», oppure variante accettata per nome col suo
 perché. I piatti restano foto vere del locale: un piatto inventato in una pubblicità sarebbe ingannevole. Niente
 brindisi né cocktail: il piano di dicembre del Tropico dice che la pubblicità non punta sull'alcol.
@@ -30,32 +30,32 @@ B, G = BIANCO, GIALLO
 # La scaletta: id, secondi, da dove viene, scritta (righe di pezzi [testo, colore]) e altezza del suo centro.
 # «scritta: None» = la scritta della scena prima resta a schermo (le date passano sopra due tagli).
 SCALETTA = [
-    {'id': 'via', 'secondi': 73/30, 'da': 'ai', 'scritta': [[['Lunedì sera.', B]], [['Tutto ', B], ['CHIUSO?', G]]], 'y': 640},
+    {'id': 'via', 'secondi': 73/30, 'inizio': 0.25, 'da': 'ai', 'scritta': [[['Lunedì sera.', B]], [['Tutto ', B], ['CHIUSO?', G]]], 'y': 640},
     {'id': 'porta', 'secondi': 64/30, 'da': 'clip', 'file': 'porta-clip.mp4', 'luci': True,
      'scritta': [[['Non al', B]], [['TROPICO!', G]]], 'y': 960},
-    {'id': 'amici', 'secondi': 78/30, 'da': 'ai', 'scritta': [[['Per le feste', B]], [['aperti anche', B]], [['il ', B], ['LUNEDÌ', G]]], 'y': 600},
-    {'id': 'parrillada', 'secondi': 50/30, 'da': 'clip', 'file': 'parrillada-clip.mp4',
+    {'id': 'luci', 'secondi': 64/30, 'da': 'ai', 'scurisci': True,
+     'scritta': [[['Per le feste', B]], [['aperti anche', B]], [['il ', B], ['LUNEDÌ', G]]], 'y': 900},
+    {'id': 'parrillada', 'secondi': 48/30, 'da': 'clip', 'file': 'parrillada-clip.mp4',
      'scritta': [[['Il lunedì', B]], [['diventa', B]], [['VENERDÌ', G]]], 'y': 900},
     {'id': 'fajitas', 'secondi': 32/30, 'da': 'foto', 'file': 'fajitas.jpg',
      'scritta': [[['Lunedì', B]], [['7 · 14 · 21 · 28', G]], [['dicembre', B]]], 'y': 600},
     {'id': 'camarones', 'secondi': 48/30, 'da': 'foto', 'file': 'camarones.jpg', 'scritta': None, 'y': 600},
-    {'id': 'luci', 'secondi': 65/30, 'da': 'ai', 'scritta': [[['Porta gli', B]], [['AMICI!', G]]], 'y': 900},
 ]
+# Via: si parte da 0,25 s della clip, perché prima sul bordo sinistro c'è una targa con una scritta inventata dall'AI.
+# Gli amici sono usciti (revisione del 2026-12-07 02:05): a piena risoluzione il ragazzo a destra gira il profilo
+# (4,57-5,77 s) e le mani si alzano con le dita fuse (6,40-7,17 s), in tutte e tre le varianti.
 CHIUSURA_SECONDI = 96/30
-# I tagli cadono sui battiti della musica (112 al minuto, uno ogni 0,534 s, il primo a 0,29 s): 2,43 · 4,57 · 7,17 (7 centesimi prima del battito: la clip degli amici è giudicata su 2,6 s, come la prova corta) ·
-# 8,84 · 9,91 · 11,51 · 13,65 s. Misurati da musica.mp3 col flusso spettrale; lo spot finisce a 16,85 s.
+# I tagli cadono sui battiti della musica (112 al minuto, uno ogni 0,534 s, il primo a 0,29 s): 2,43 · 4,57 · 6,70 ·
+# 8,30 · 9,37 · 10,97 s. Misurati da musica.mp3 col flusso spettrale; lo spot finisce a 14,17 s.
 
 # Le clip nuove scelte guardandole (lancio lungo del 2026-12-07 00:40-01:41, riguardate a occhio alle 01:50).
 SCELTE = {
     'via': {'lavoro': 'tropico-spot', 'file': 'vincitrice.mp4',
             'perche': "v1, la vincitrice: la camera avanza piano nella via bagnata, serrande giù, lampioni accesi; "
                       "le tre varianti sono quasi uguali e nessuna fa comparire niente"},
-    'amici': {'lavoro': 'tropico-spot', 'file': 'vincitrice.mp4',
-              'perche': "v3, la vincitrice: i quattro restano di spalle per tutta la clip, nessuna faccia né di profilo; "
-                        "in v1 l'uomo a destra gira la testa di profilo, in v2 la camera trema (giudice 94)"},
     'luci': {'lavoro': 'tropico-spot', 'file': 'vincitrice.mp4',
              'perche': "v1, la vincitrice: festoni e lucine con la panoramica a destra, niente persone; "
-                       "dalle finestre sullo sfondo, sfocate, si vede ancora luce di giorno"},
+                       "dalle finestre sullo sfondo si vede luce di giorno: il terzo basso si scurisce (scurisci)"},
 }
 
 
@@ -75,12 +75,12 @@ def etichetta():
 
 def chiusura():
     """Il cartello finale, raccolto intorno a y 880 così sta intero sia nel 9:16 sia nel 4:5."""
+    fondo = Image.new('RGBA', (W, H), ARDESIA + (200,))
     img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, W, H], fill=ARDESIA + (200,))
     logo = Image.open(os.path.join(LUNEDI, 'logo.png')).convert('RGBA')
     logo = logo.resize((380, round(logo.height * 380 / logo.width)), Image.LANCZOS)
-    ft, fn, fs = ImageFont.truetype(M.TITOLI, 88), ImageFont.truetype(M.TITOLI, 132), ImageFont.truetype(M.TESTO, 50)
+    ft, fn, fs = ImageFont.truetype(M.TITOLI, 88), ImageFont.truetype(M.TITOLI, 132), ImageFont.truetype(M.TESTO, 54)
     righe = [('Prenota il tavolo', ft, BIANCO, 36), ('0523 335932', fn, GIALLO, 6), ('Aperti anche il lunedì', fs, BIANCO, 34),
              ('7, 14, 21 e 28 dicembre', fs, GIALLO, 4), ('Via Mazzini 77/A · Piacenza', fs, BIANCO, 20)]
     alt = lambda f, t: f.getbbox(t)[3] - f.getbbox(t)[1]
@@ -96,21 +96,28 @@ def chiusura():
         bb = f.getbbox(t)
         d.text(((W - f.getlength(t)) / 2, y - bb[1]), t, font=f, fill=c)
         y += bb[3] - bb[1]
-    return img, round(880 - totale / 2), y
+    return fondo, img, round(880 - totale / 2), y
+
+
+# Il terzo basso della scena delle luci, dove dalle finestre entra luce di giorno: da y 1000 a 1500 scende fino al 35%,
+# un po' più freddo sul rosso, così la sala resta «di sera».
+_y = np.clip((np.arange(H) - 1000) / 500, 0, 1)[:, None, None]
+NOTTE = (1 - _y * 0.65) * (1 - _y * np.array([0.15, 0.08, 0.0]))
 
 
 def accendi(fr, t):
-    """L'ingresso parte al buio e si accende con un piccolo sfarfallio, come un'insegna: 0-0,15 s buio, poi due battiti."""
-    if t >= 0.45:
+    """L'ingresso parte al buio e si accende con un piccolo sfarfallio, come un'insegna: due fotogrammi di buio, un lampo,
+    poi sale in 0,2 s (la revisione delle 02:05 contava 5 fotogrammi quasi neri: troppi, nei primi 3 secondi)."""
+    if t >= 0.3:
         return fr
-    if t < 0.15:
-        k = 0.2
-    elif t < 0.2:
-        k = 0.75
-    elif t < 0.26:
-        k = 0.3
+    if t < 0.067:
+        k = 0.25
+    elif t < 0.1:
+        k = 0.8
+    elif t < 0.133:
+        k = 0.4
     else:
-        k = 0.3 + 0.7 * (t - 0.26) / 0.19
+        k = 0.4 + 0.6 * (t - 0.133) / 0.167
     return (fr.astype(np.float32) * k).clip(0, 255).astype(np.uint8)
 
 
@@ -124,19 +131,21 @@ def main():
     piano = json.load(open(os.path.join(QUI, 'piano.json')))
     per_id = {s['id']: s for s in piano['scene']}
     M.SCELTE = SCELTE
-    ai = [dict(per_id[s['id']], secondi=s['secondi']) for s in SCALETTA if s['da'] == 'ai']
+    # il giudice deve aver guardato da 0 fino a dove la clip si usa: inizio + secondi
+    ai = [dict(per_id[s['id']], secondi=s.get('inizio', 0) + s['secondi']) for s in SCALETTA if s['da'] == 'ai']
     err, sorgenti = M.cancelli({'scene': ai}, lavori)
     if err:
         esci('lo spot non si monta:\n  ' + '\n  '.join(err))
 
     eti = etichetta()
-    fine, fine_su, fine_giu = chiusura()
-    assert 420 <= fine_su and fine_giu <= 1340, (fine_su, fine_giu)
+    fondo, fine, fine_su, fine_giu = chiusura()
+    # nelle inserzioni Reels il 35% basso (da y 1248) lo coprono testo e pulsante: il cartello resta sopra
+    assert 420 <= fine_su and fine_giu <= 1248, (fine_su, fine_giu)
     pezzi = []
     scritta_corrente = None
     for s in SCALETTA:
         if s['da'] == 'ai':
-            frs = M.fotogrammi(sorgenti[s['id']][1], s['secondi'])
+            frs = M.fotogrammi(sorgenti[s['id']][1], s['secondi'], s.get('inizio', 0.0))
         elif s['da'] == 'clip':
             frs = M.fotogrammi(os.path.join(QUI, s['file']), s['secondi'])
         else:
@@ -145,7 +154,7 @@ def main():
         if nuova:
             scritta_corrente = M.blocco_scritta(s['scritta'])
         pezzi.append({'frs': frs, 'scritta': scritta_corrente, 'nuova': nuova, 'y': s['y'], 'ai': s['da'] != 'foto',
-                      'luci': s.get('luci', False)})
+                      'luci': s.get('luci', False), 'scurisci': s.get('scurisci', False)})
     pezzi.append({'frs': M.foto_che_avanza(os.path.join(LUNEDI, 'porta.jpg'), CHIUSURA_SECONDI), 'fine': True})
 
     tmp = tempfile.mkdtemp(prefix='tropico-spot-')
@@ -161,10 +170,13 @@ def main():
             t = i / FPS
             fr = M.ingrandisci(fr, M.colpo(t))
             if p.get('fine'):
+                fr = M.sopra(fr, fondo, W / 2, H / 2)  # scuro dal primo fotogramma: niente stacco sull'ingresso pieno
                 fr = M.sopra(fr, fine, W / 2, H / 2, 1.0, min(1.0, t / 0.25))
             else:
                 if p['luci']:
                     fr = accendi(fr, t)
+                if p['scurisci']:
+                    fr = (fr.astype(np.float32) * NOTTE).clip(0, 255).astype(np.uint8)
                 sc = p['scritta']
                 if sc is not None:
                     if k == 0:
@@ -172,11 +184,11 @@ def main():
                     elif not p['nuova']:
                         s_ = 1.0  # la stessa scritta continua sopra il taglio
                     else:
-                        ritardo = 0.3 if p['luci'] else 0.05  # all'ingresso la scritta arriva con le luci
+                        ritardo = 0.1 if p['luci'] else 0.05  # all'ingresso la scritta arriva con le luci
                         s_ = min(M.scala_scatto(t - ritardo), M.tetto_scatto(sc, p['y']))
                     fr = M.sopra(fr, sc, W / 2, p['y'], s_)
                 if p['ai']:
-                    fr = M.sopra(fr, eti, 120 + eti.width / 2, 1300)
+                    fr = M.sopra(fr, eti, 120 + eti.width / 2, 1200)  # sopra il 35% basso delle inserzioni Reels
             fr = np.ascontiguousarray(fr, np.uint8)
             enc['9x16'].stdin.write(fr.tobytes())
             enc['4x5'].stdin.write(np.ascontiguousarray(fr[Y45:Y45 + 1350]).tobytes())
