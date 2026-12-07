@@ -49,7 +49,7 @@ Alimentari aperto: **da confermare**. Il negozio esiste negli elenchi, ma l'indi
 
 ## Cosa ha
 - Una pagina Facebook del negozio, con circa 245 mi piace negli estratti letti.
-- Una specialità chiara: prodotti calabresi e agrumi.
+- Una specialità chiara, legata al Sud.
 - Una scheda in elenchi con indirizzo e telefono.
 
 ## Cosa non ha
@@ -81,7 +81,7 @@ Alimentari aperto: **da confermare**. Il negozio esiste negli elenchi, ma l'indi
 
 ## Potenziale
 - Frutta e verdura si vendono bene da ritirare già pronte, con la spesa della settimana.
-- Una specialità riconoscibile: prodotti calabresi e agrumi in cesta.
+- Una specialità riconoscibile, che si presta a ceste regalo.
 - Limite: indirizzo e telefono incerti, quindi prima si verifica che sia aperto.
 
 ## Cosa proporre

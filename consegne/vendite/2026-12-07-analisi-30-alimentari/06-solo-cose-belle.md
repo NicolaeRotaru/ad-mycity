@@ -26,7 +26,7 @@ Alimentari aperto: da confermare. Il profilo Instagram descrive un negozio vivo 
 
 ## In 30 secondi
 - Fruttivendolo in via Calzolai, nella stessa via di altri negozi della fila.
-- Profilo Instagram con circa 1.664 follower e 266 post, secondo un estratto di ricerca.
+- Ha un profilo Instagram, letto solo da un estratto di ricerca.
 - Il profilo parla di consegna a domicilio gratis.
 - Cosa proporre: livello Gratis, ordini da ritirare già pronti e cassetta di frutta e verdura.
 
@@ -37,19 +37,19 @@ Alimentari aperto: da confermare. Il profilo Instagram descrive un negozio vivo 
 | Voce | Valore | Stato | Fonte |
 |---|---|---|---|
 | Tipo | Frutta e verdura | da_confermare | https://mapcarta.com/N4484421927 |
-| Indirizzo | Via Calzolai 54 (mappa); 56/58 (profilo Instagram) | frammento | https://www.instagram.com/solocosebellefruttaverdura/ |
+| Indirizzo | Via Calzolai 54 sulla mappa, 56/58 sul profilo | frammento | https://www.instagram.com/solocosebellefruttaverdura/ |
 | Telefono | Non trovato | non_trovato | null |
 | Sito | Non trovato | non_trovato | null |
 | Orari | Non trovati | non_trovato | null |
 | Da quando c'è | Non trovato | non_trovato | null |
-| Cosa vende | Frutta e verdura fresca ogni giorno | da_confermare | https://www.facebook.com/lafruttasottocasasolocosebelle/ |
+| Cosa vende | Frutta e verdura portata nel negozio ogni giorno | da_confermare | https://www.facebook.com/lafruttasottocasasolocosebelle/ |
 | Consegne | Consegna a domicilio gratis, secondo il profilo Instagram | da_confermare | https://www.instagram.com/solocosebellefruttaverdura/ |
-| Instagram | Circa 1.664 follower, 266 post | da_confermare | https://www.instagram.com/solocosebellefruttaverdura/ |
+| Instagram | 1.664 iscritti al profilo e 266 post, in tutto | da_confermare | https://www.instagram.com/solocosebellefruttaverdura/ |
 | Facebook | Pagina con 77 mi piace | da_confermare | https://www.facebook.com/lafruttasottocasasolocosebelle/ |
 
 ## Cosa ha
-- Un profilo Instagram con 266 post, quindi un negozio che mostra i prodotti.
-- Una pagina Facebook con 77 mi piace.
+- Un profilo Instagram ricco di post, quindi un negozio che mostra i prodotti.
+- Una pagina Facebook, piccola.
 - Una consegna a domicilio gratis già dichiarata sul profilo.
 
 ## Cosa non ha
@@ -87,7 +87,7 @@ Alimentari aperto: da confermare. Il profilo Instagram descrive un negozio vivo 
 - Limite: non so se sia aperto e non conosco orari né telefono.
 
 ## Cosa proporre
-**Gratis.** Entrare e stare su MyCity non costa niente. Sugli ordini fatti tramite MyCity si paga il 10%, anche sul ritiro in negozio. Si parte con la cassetta della settimana pronta da ritirare. Se vuole contenuti senza limiti, c'è l'Abbonamento da 100 € al mese, primo mese gratis, disdetta con 30 giorni.
+**Gratis.** Stare su MyCity non costa niente. Sugli ordini fatti tramite MyCity si paga il 10%, anche sul ritiro in negozio. Si parte con la cassetta della settimana pronta da ritirare. Se vuole contenuti senza limiti, c'è l'Abbonamento da 100 € al mese, primo mese gratis, disdetta con 30 giorni.
 
 ## Domande
 - Qual è il numero giusto, 54 o 56/58?
@@ -102,16 +102,16 @@ Alimentari aperto: da confermare. Il profilo Instagram descrive un negozio vivo 
 
 ## Attenzione
 - Numero civico discorde: 54 sulla mappa, 56/58 sul profilo. Verificare davanti al negozio.
-- Frutta e verdura fresca: se si consegna d'estate serve riparo dal caldo. Chiedere come fa.
+- Frutta e verdura sono delicate: se si consegna d'estate serve riparo dal caldo. Chiedere come fa.
 - Possibile negozio chiuso o con orari ridotti: nessuna prova letta, ma non ho aperto i profili.
 
 ## Per la telefonata
 1. «Buongiorno, sono di SDG Agenzia per MyCity: aiutiamo i negozi di Piacenza a ricevere ordini da ritirare già pronti.»
-2. «Ho visto che consegnate la frutta a casa gratis: noi aggiungiamo il ritiro, e i clienti restano suoi.»
+2. «Voi consegnate già a casa. Noi aggiungiamo chi vuole ritirare, e i clienti restano suoi.»
 3. «Posso passare cinque minuti in negozio a mostrarle com'è fatta l'anteprima su WhatsApp?»
 
 ## Tre fatti veri per chi dirà sì
 (Usabili SOLO se il titolare dice sì di persona o al telefono.)
-1. Il vostro negozio ha un profilo Instagram con 266 post e una pagina Facebook.
+1. Il vostro negozio ha un profilo Instagram molto curato e una pagina Facebook.
 2. Sul profilo c'è scritto che consegnate a domicilio gratis.
-3. Entrare su MyCity non costa niente: il 10% si paga solo sugli ordini arrivati da MyCity.
+3. Il costo è il 10% solo sugli ordini arrivati da MyCity, niente altro.
