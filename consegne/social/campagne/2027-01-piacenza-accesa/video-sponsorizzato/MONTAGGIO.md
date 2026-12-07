@@ -280,3 +280,24 @@ Il problema principale resta il tono (salto medio 2,7 semitoni, massimo 7,5 su �
 ### Dettagli tecnici
 - `monta.mjs`: nuova proprietà `fino` (l'ultimo istante buono della clip), usata dalla velocità automatica insieme alla durata della clip; avviso sotto velocità 0,5. `clienti` a `ss 1.6, z 1.3, sfoca [300, 690, 590, 840], vicino [0.03, 596, 1107]`.
 - `montaggio.html`: `testo()` accetta `sottoIn` (la durata della dissolvenza della seconda riga); `zeroNonVendi(t, domanda)` con le tre dissolvenze; `SHV.dieci` con `DIECI_DY = 18` e le due frasi ritagliate sopra 540 px, il confine sotto disegnato a parte; `pagina` con la sfumatura scura a destra.
+
+## Versione 13: le correzioni dopo il collaudo della versione 12 (2026-12-07 03:00)
+
+**In parole semplici.** Il collaudo della 12 l'ha data **non pronta, ma senza gravi**: 6 correzioni vere su 6, ma tre con un effetto collaterale. La 13 sistema i tre difetti nuovi e le due fragilità segnalate.
+
+**Cosa cambia per te.** Il video è `lancio-A-clip-vere-13-achird.mp4`: 29,17 s, −14,2 LUFS, `controlla-reel` verde. Voce e testo sono quelli della notte.
+
+**Cosa non ho verificato.** Non l'ho visto su un telefono. Il ricontrollo mirato della 13 è in corso mentre scrivo.
+
+**Cosa è cambiato, e perché** (in grassetto il difetto della versione 12):
+- **Scurire lo sfondo della pagina l'aveva fatta tornare quasi ferma (1,07 s di fermo).** Adesso l'avvicinamento lento è più forte (0,09, era 0,05) e la sfumatura scura più leggera (al massimo 0,45, era 0,75). Misurato: zero fermi a −45 dB.
+- **«per entrare» diventava grigia di colpo e sfumava sopra «Se non vendi».** Era disegnata sotto la fascia scura della riga nuova. Adesso sta sopra la fascia, e la transizione parte 0,15 s prima della voce: quando entra «Se», lo 0 € grande e «per entrare» sono già spariti.
+- **La dissolvenza del 10% toglieva 0,17 s alla seconda frase.** Adesso dura 0,1 s e parte 0,05 s prima.
+- **Il limite della serranda era a 1,08 s, ma a 1,094 s la mano è già mossa.** Adesso è 1,06 s (velocità 0,578).
+- **I due divani reggevano sui numeri, non sul codice.** Adesso le due inquadrature hanno lo stesso `tratto: 'divano'`, e se usano gli stessi secondi di clip il montaggio si ferma con un errore. Provato: con il secondo divano spostato a 1,0 s il montaggio si ferma («clienti e luna usano gli stessi secondi della clip “telefono” (1,00-1,51 s)») e il video non nasce.
+
+**L'etichetta resta dov'è, e perché.** Il collaudo chiede di toglierla dalle lucine, dalla mano col telefono e dal pacco. Ma deve stare su ogni fotogramma e dentro la zona che Meta lascia libera: sotto i 1250 px dall'alto non si può scendere. In tutte le 13 inquadrature quella striscia passa sopra qualcosa, e spostarla da una scena all'altra la farebbe saltare. A 27 px con l'ombra scura si legge ovunque (lo conferma il collaudo). Se Nicola sceglie le parole nuove, si rivede anche il posto.
+
+### Dettagli tecnici
+- `monta.mjs`: `serrandaSola.fino` 1,06; `pagina.spingi` 0,09; `tratto: 'divano'` su `lunaSera` e `clienti`, con il controllo `usati` nel ciclo delle inquadrature, che stampa anche il tratto di clip usato.
+- `montaggio.html`: `zero` chiama `zeroNonVendi` 0,15 s prima di `nonvendi`, e «Se non vendi» entra a `t − 0,15`; `SHV.dieci` con dissolvenza di 0,06 s + 0,06 s che parte a `clientiDieci − 0,05`; la sfumatura della pagina a 0,38-0,45.

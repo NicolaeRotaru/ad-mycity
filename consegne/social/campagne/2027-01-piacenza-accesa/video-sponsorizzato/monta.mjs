@@ -62,7 +62,7 @@ const SOTTO = {
   // Si usa solo il tratto in cui spinge (0-1,1 s), rallentato a 0,6 coi fotogrammi fusi; sera 0,7: subito dopo il mese vuoto l'alba piena era un salto.
   // Versione 12 (collaudo della versione 11): la correzione reggeva per 2 fotogrammi e si sarebbe rotta con la voce nuova. Ora è nel codice:
   // `fino` è l'ultimo istante buono della clip (la mano spinge fino a 1,08 s), e la velocità scende da sola perché l'inquadratura non lo superi.
-  serrandaSola: { scena: 'serranda', ss: 0.0, v: 0.6, sera: 0.7, fino: 1.08 },
+  serrandaSola: { scena: 'serranda', ss: 0.0, v: 0.6, sera: 0.7, fino: 1.06 }, // versione 13: 1,06 (a 1,094 s la mano è già mossa: collaudo della versione 12)
   negozio:    { scena: 'serranda-sale', ss: 1.2, v: 0.9, z: 1.2, px: 0, py: 0.4 }, // px 0 lascia fuori campo la mano fantasma che spunta dal montante destro verso la fine
   via3:       { scena: 'portico',   ss: 0.4, v: 0.85, z: 1.3, px: 0.3, py: 0.4, luci: 'riaccendi' }, // parte buia, su «MyCity» si riaccende
   via4:       { scena: 'bottega',   ss: 0.0, v: 0.9375, z: 1.06, py: 1, sfuma: 10 }, // 7/12 notte: 0,9375 (a 0,9 ripeteva 2 fotogrammi) e sfocata dietro la scheda: «dietro c'è sempre l'interno del forno» (giudizio della versione 10) // sopra, la pagina disegnata col pane (sul telefono vero c'erano vestiti); py 1 toglie l'insegna storta
@@ -71,10 +71,10 @@ const SOTTO = {
   luna:       { scena: 'serranda-scende', ss: 1.97, v: 0.53 }, // fino alla versione 9
   // 7/12 notte: «anche a negozio chiuso» mostrava lo stesso uomo alla serranda, di giorno e col sole. Ora la sera di chi ordina dal divano, con lo schermo
   // (coi vestiti) sfocato e la notifica «Nuovo ordine» sopra.
-  lunaSera:   { scena: 'telefono',  ss: 0.1, v: 0.9375, z: 1.15, px: 0.5, py: 0.5, sfoca: [330, 720, 520, 740] },
+  lunaSera:   { scena: 'telefono',  tratto: 'divano', ss: 0.1, v: 0.9375, z: 1.15, px: 0.5, py: 0.5, sfoca: [330, 720, 520, 740] },
   // seconda riunione (5/12 sera): il portico vuoto di gennaio va sul mese vuoto, una volta sola (giudice: prima compariva due volte)
   mesevuoto:  { scena: 'gennaio',   ss: 0.3, v: 0.9375, z: 1.1, spingi: 0.04, sera: 1 }, // 7/12 notte: «sera» = il portico innevato di giorno diventa un crepuscolo freddo (dal nero al bianco era un lampo, «un minestrone») // «Arriva il mese vuoto»: freddo, senza il colore caldo
-  pagina:     { scena: 'vetrina',   ss: 0.2, v: 0.9375, z: 1.1, sfuma: 8, spingi: 0.05 }, // 7/12 notte, collaudo della versione 10: a sfuma 16 era quasi nera e ferma 1,2 s (una diapositiva): meno sfocata, meno scura, un avvicinamento lento // 7/12 notte: sfocata (e scurita dal velo): la vetrina accesa nella via buia è l'immagine del finale e la anticipava // «Mandi le foto: la pagina la scriviamo noi»: la vetrina diventa la pagina che si compone
+  pagina:     { scena: 'vetrina',   ss: 0.2, v: 0.9375, z: 1.1, sfuma: 8, spingi: 0.09 }, // versione 13: spingi 0,09 (con lo sfondo scurito a destra il fermo era tornato: 1,07 s) // 7/12 notte, collaudo della versione 10: a sfuma 16 era quasi nera e ferma 1,2 s (una diapositiva): meno sfocata, meno scura, un avvicinamento lento // 7/12 notte: sfocata (e scurita dal velo): la vetrina accesa nella via buia è l'immagine del finale e la anticipava // «Mandi le foto: la pagina la scriviamo noi»: la vetrina diventa la pagina che si compone
   consegne:   { scena: 'sacchetto', ss: 0.0, v: 0.9375, z: 1.2, py: 0.6, sera: 0.35 }, // 7/12 notte: più stretta sulle mani e più scura (la casa americana, giudizio della versione 10) // 7/12 notte: il sacchetto passato di mano alla porta (prima le mani che incartano: «si vede lui che lavora, nessuna consegna»)  // «Le consegne le facciamo noi, in bici»: le mani che incartano l'ordine
   zero:       { scena: 'bottega',   ss: 0.1, v: 0.9375, z: 1.3, py: 0.75, spingi: 0.03, sfuma: 5 },  // 7/12 notte: anche «Se non vendi, non paghi» (3,6 s): la bottega non compare più tre volte  // «Entrare è gratis»: dentro la bottega, sul banco del pane
   nonvendi:   { scena: 'bottega',   ss: 1.7, v: 0.9, z: 1.55, py: 0.8, spingi: 0.04 }, // «Se non vendi, non paghi»: la stessa bottega, più vicina
@@ -83,7 +83,7 @@ const SOTTO = {
   // «Anche dei clienti di sempre» + «E restano tuoi: vedi chi ti compra» in un'inquadratura sola: la scritta cambia su «E restano tuoi»
   // Versione 12 (collaudo della versione 11: i secondi 0,90-1,51 del divano comparivano due volte, con lo stesso ritaglio): parte da 1,6 s,
   // dove «luna» finisce, ed è più stretta (1,3). La zona sfocata è ingrandita con lei; il telefono ci resta dentro fino alla fine (controllato a 1,6-3,45 s).
-  clienti:    { scena: 'telefono',  ss: 1.6, v: 0.9375, z: 1.3, px: 0.5, py: 0.5, sfoca: [300, 690, 590, 840], vicino: [0.03, 596, 1107] }, // 7/12 notte: avvicinamento lento (dopo la sfocatura, che lo segue): era un fermo immagine di 2 s // lo schermo coi vestiti si sfoca, sopra c'è la lista
+  clienti:    { scena: 'telefono',  tratto: 'divano', ss: 1.6, v: 0.9375, z: 1.3, px: 0.5, py: 0.5, sfoca: [300, 690, 590, 840], vicino: [0.03, 596, 1107] }, // 7/12 notte: avvicinamento lento (dopo la sfocatura, che lo segue): era un fermo immagine di 2 s // lo schermo coi vestiti si sfoca, sopra c'è la lista
   via5:       { scena: 'portico',   ss: 1.2, v: 0.9375, z: 1.15, px: 1.0, luci: 'vetrina', vicino: [0.1, 1080, 1184] }, // la stessa via dell'inizio, buia, con una vetrina sola accesa; 6/12 sera: ci si avvicina alla vetrina, così è un ritorno e non una replica. Fermo il bordo destro (non il centro della vetrina): così la vetrina scivola verso il centro invece di uscire dal bordo (giudice 22:25)
   chat:       { scena: 'telefono',  ss: 0.3, v: 0.75 }, // fino alla versione 10
   // 7/12 notte (giudizio della versione 10: «arancio piatto, fermo 4,3 s, cartello dei cantieri»): il cartello è arancio all'84% sopra la via buia con la vetrina accesa
@@ -347,6 +347,7 @@ if (!VERO) {
   // Versione vera: ogni inquadratura = un pezzo di clip (ritaglio verticale, velocità, taglio); sopra, lo strato delle scritte in PNG trasparente.
   const ing = []; const fl = []; const IDX = {};
   SCENE.forEach((sc, i) => { IDX[sc] = i; ing.push('-i', clipDi(sc)); });
+  const usati = {}; // tratto → [inquadratura, da, a]: i secondi di clip già usati (versione 13)
   piano.shots.forEach((sh, k) => {
     const c0 = SOTTO[sh.id]; if (!c0) throw new Error('Manca la clip per ' + sh.id);
     // 7/12 notte (versione 11): se l'inquadratura chiede più clip di quella che c'è, la velocità scende quanto basta (fotogrammi fusi) invece di fermare l'ultimo fotogramma
@@ -354,6 +355,10 @@ if (!VERO) {
     const fine = Math.min(c0.fino ?? Infinity, durClip[c0.scena] ? durClip[c0.scena] - 0.04 : Infinity);
     const vMax = Number.isFinite(fine) ? (fine - c0.ss) / sh.d : Infinity, c = (c0.v || 1) > vMax ? { ...c0, v: +vMax.toFixed(4) } : c0;
     if (c !== c0) console.log(`  ${sh.id}: velocità ${c0.v} → ${c.v}, per non andare oltre ${fine.toFixed(2)} s di clip`);
+    // versione 13 (collaudo della versione 12): le inquadrature con lo stesso `tratto` non devono mai usare gli stessi secondi di clip
+    if (c.tratto) { const da = c.ss, a = c.ss + sh.d * c.v; for (const [id2, d2, a2] of (usati[c.tratto] ||= [])) if (da < a2 && d2 < a)
+      throw new Error(`${sh.id} e ${id2} usano gli stessi secondi della clip «${c.scena}» (${Math.max(da, d2).toFixed(2)}-${Math.min(a, a2).toFixed(2)} s): lo stesso divano due volte`);
+      usati[c.tratto].push([sh.id, da, a]); console.log(`  ${sh.id}: clip «${c.scena}» da ${da.toFixed(2)} a ${a.toFixed(2)} s`); }
     if (c.v < 0.5) console.warn(`  ⚠️  ${sh.id}: velocità ${c.v}, sotto 0,5: i fotogrammi fusi vanno ricontrollati uno per uno (mani doppie, bordi che si sfaldano)`);
     const z = c.z || 1, px = c.px ?? 0.5, py = c.py ?? 0.5, v = c.v || 1;
     // la scena si ripete (split) perché lo stesso ingresso serve a più inquadrature
