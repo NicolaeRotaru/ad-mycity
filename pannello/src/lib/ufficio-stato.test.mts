@@ -12,7 +12,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { calcolaUfficio, leggiSala, normalizzaChi, osservazioni, statoWorker, MOSSE_DA_RIVEDERE } from "./ufficio/stato.ts";
+import { battitoWorker, calcolaUfficio, leggiSala, normalizzaChi, osservazioni, statoWorker, MOSSE_DA_RIVEDERE } from "./ufficio/stato.ts";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 // Nel test le date del vault si leggono in UTC: basta che siano coerenti fra loro.
@@ -258,4 +258,23 @@ test("il worker: vivo se ha battuto negli ultimi 6 minuti, spento se no, «non s
   assert.deepEqual(statoWorker(null, adesso, true), { ultimo: null, vivo: false }); // mai battuto
   assert.deepEqual(statoWorker(null, adesso, false), { ultimo: null, vivo: null }); // memoria muta: non so
   assert.deepEqual(statoWorker("non è una data", adesso, true), { ultimo: null, vivo: false });
+});
+
+test("il worker si dice acceso solo se batte la corsia che prende i lavori, e «non so» se le impostazioni non si leggono", async () => {
+  const adesso = Date.parse("2026-12-07T22:30:00Z");
+  // Il caso del 18-20/8: la chat batte (worker:ultimo fresco), la corsia dei lavori è ferma dal 1/12.
+  const impostazioni: Record<string, string> = { "worker:ultimo": "2026-12-07T22:29:00Z", "worker:ultimo:all": "2026-12-01T10:00:00Z" };
+  const chieste: string[] = [];
+  const leggi = async (k: string) => {
+    chieste.push(k);
+    return { letto: true, valore: impostazioni[k] ?? null };
+  };
+  assert.deepEqual(await battitoWorker(leggi, adesso), { ultimo: "2026-12-01T10:00:00.000Z", vivo: false });
+  assert.deepEqual(chieste, ["worker:ultimo:all"]);
+  // La corsia dei lavori batte: acceso.
+  impostazioni["worker:ultimo:all"] = "2026-12-07T22:28:00Z";
+  assert.equal((await battitoWorker(leggi, adesso)).vivo, true);
+  // Le impostazioni non rispondono (anche se la coda si leggesse): non so, non «spento».
+  assert.deepEqual(await battitoWorker(async () => ({ letto: false, valore: null }), adesso), { ultimo: null, vivo: null });
+  assert.deepEqual(await battitoWorker(async () => { throw new Error("rete"); }, adesso), { ultimo: null, vivo: null });
 });

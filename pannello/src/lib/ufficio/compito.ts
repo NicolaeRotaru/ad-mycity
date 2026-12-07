@@ -45,10 +45,13 @@ const REGOLE =
   "Poi rispondi a Nicola in parole semplici: cosa è stato fatto, dove sta il risultato, cosa resta da fare a lui.";
 
 export function preparaCompito(
-  input: { senior?: unknown; stanza?: unknown; testo?: unknown },
+  corpo: unknown,
   squadra: SquadraMinima,
   adesso: Date,
 ): CompitoPronto | CompitoRifiutato {
+  // Il corpo arriva dalla rete: `null`, un numero o una lista facevano cadere la pagina con un 500.
+  if (!corpo || typeof corpo !== "object" || Array.isArray(corpo)) return { ok: false, errore: "Richiesta non leggibile." };
+  const input = corpo as { senior?: unknown; stanza?: unknown; testo?: unknown };
   const testo = typeof input.testo === "string" ? input.testo.replace(/\r\n/g, "\n").trim() : "";
   if (testo.length < MIN_TESTO) return { ok: false, errore: "Scrivi il compito: bastano poche parole." };
   if (testo.length > MAX_TESTO) return { ok: false, errore: `Il compito è troppo lungo: al massimo ${MAX_TESTO} caratteri.` };
@@ -144,4 +147,39 @@ export function leggiCompito(r: {
  */
 export function testoPerSessione(richiesta: string): string {
   return `Sei l'AD digitale di MyCity: leggi CLAUDE.md e cervello/MANUALE-AD.md, poi esegui questo compito.\n\n${richiesta}`;
+}
+
+/** Un compito pronto da toccare nel profilo: cosa c'è scritto sul bottone, e cosa finisce nella casella. */
+export type IdeaPronta = { etichetta: string; testo: string };
+
+// «[partner]», «X», «…»: il mansionario scrive un modello, non un compito. Si taglia lì e si lascia finire a Nicola.
+const SEGNAPOSTO = /\[[^\]]*\]|(?<![\p{L}\d])[XYZ](?![\p{L}\d])|…|\.\.\./u;
+
+/**
+ * Le richieste tipiche del mansionario diventano compiti da toccare (collaudo del 7/12/2026: 23 avevano un
+ * segnaposto, «posizionamento per [categoria] a [zona]», e 58 erano una parola sola, «RLS», e partivano così).
+ * Con un segnaposto la casella si riempie fino a lì e il cursore aspetta il resto; una parola sola diventa
+ * «RLS: » da completare. Le frasi intere si mandano come sono.
+ */
+export function ideePronte(richieste: readonly string[], quante = 5): IdeaPronta[] {
+  const maiuscola = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+  const out: IdeaPronta[] = [];
+  const viste = new Set<string>();
+  for (const grezza of richieste) {
+    const r = String(grezza || "").replace(/\s+/g, " ").trim();
+    if (r.length < 2 || viste.has(r.toLowerCase())) continue;
+    viste.add(r.toLowerCase());
+    const m = SEGNAPOSTO.exec(r);
+    if (m) {
+      const prima = r.slice(0, m.index).trim();
+      if (prima.length < 3) continue; // «X?» da solo non dice niente
+      out.push({ etichetta: r.replace(new RegExp(SEGNAPOSTO.source, "gu"), "…"), testo: `${maiuscola(prima)} ` });
+    } else if (!r.includes(" ")) {
+      out.push({ etichetta: r, testo: `${maiuscola(r)}: ` });
+    } else {
+      out.push({ etichetta: r, testo: maiuscola(r) });
+    }
+    if (out.length >= quante) break;
+  }
+  return out;
 }

@@ -99,3 +99,32 @@ test("nella squadra vera quasi tutti hanno cosa sa fare, e ogni rimando porta a 
   assert.ok(tutti.filter((m) => m.sa_fare.length).length >= 125, "le competenze mancano a troppi senior");
   for (const m of tutti) for (const r of m.rimanda) assert.ok(nomi.has(r.a) && r.a !== m.nome, `${m.nome} rimanda a «${r.a}»`);
 });
+
+test("le liste non si spezzano dentro le parentesi, e le etichette dei rimandi restano intere (collaudo del 7/12)", async () => {
+  const { competenzeDa, rimandiDa } = await import("../genera-squadra-ufficio.mjs");
+  assert.deepEqual(
+    competenzeDa("Usa per verificare — test dei flussi (onboarding, catalogo, consegna), regressioni; il catalogo vivo («costa», «ci penso»)."),
+    ["test dei flussi (onboarding, catalogo, consegna)", "regressioni", "il catalogo vivo («costa», «ci penso»)"],
+  );
+  const nomi = new Set(["frontend-dev", "innovation-lab", "montatore-video", "cro"]);
+  assert.deepEqual(
+    rimandiDa(
+      "(→ scrivere il codice della schermata, dei componenti e della scheda prodotto = **frontend-dev**; prototipi 0→1 su tecnologie nuove = **innovation-lab**; A/B test = **cro**)",
+      nomi,
+      "ux-designer",
+    ),
+    [
+      { per: "scrivere il codice della schermata, dei componenti e della scheda prodotto", a: "frontend-dev" },
+      { per: "prototipi 0-1 su tecnologie nuove", a: "innovation-lab" },
+      { per: "A/B test", a: "cro" },
+    ],
+  );
+  // Nella squadra vera: nessuna voce con le parentesi spaiate, nessuna etichetta che comincia da un numero.
+  const { readFileSync } = await import("node:fs");
+  const squadra = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "..", "pannello", "src", "lib", "ufficio", "squadra.json"), "utf8"));
+  const membri = squadra.stanze.flatMap((s) => s.membri);
+  const spaiate = membri.flatMap((m) => m.sa_fare.filter((x) => (x.match(/\(/g) || []).length !== (x.match(/\)/g) || []).length).map((x) => `${m.nome}: ${x}`));
+  assert.deepEqual(spaiate, []);
+  const mozze = membri.flatMap((m) => m.rimanda.filter((r) => /^\d/.test(r.per)).map((r) => `${m.nome}: ${r.per}`));
+  assert.deepEqual(mozze, []);
+});

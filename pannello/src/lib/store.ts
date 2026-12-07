@@ -184,6 +184,9 @@ function bodyJsonLavoro(payload: Record<string, string>): string {
   // AR-801 — questa funzione RICOSTRUISCE il corpo campo per campo: un campo che non è qui non
   // arriva al database, e chi l'ha messo nel payload non se ne accorge. Il negozio deve passare.
   if (payload.negozio_id) body.negozio_id = sanitizeDbText(payload.negozio_id);
+  // Il senior a cui l'ufficio affida il lavoro. Stessa trappola di AR-801: prima non era in questa lista,
+  // e un compito dato a tech accendeva l'AD sulla mappa (collaudo del 7/12/2026).
+  if (payload.esperto) body.esperto = sanitizeDbText(payload.esperto);
   const raw = JSON.stringify(body);
   if (!richiesta.trim() || !raw || raw.length < 10) {
     throw new Error("payload-lavoro-vuoto");
@@ -722,6 +725,25 @@ export async function getImpostazione(chiave: string): Promise<string | null> {
   if (!res.ok) return null;
   const rows = (await res.json()) as { valore: string }[];
   return rows[0]?.valore ?? null;
+}
+
+/**
+ * Come getImpostazione, ma distingue «la chiave non c'è» da «non sono riuscito a leggere»: `letto: false`
+ * vuol dire che la tabella non ha risposto, e allora chi mostra lo stato deve dire «non so».
+ */
+export async function leggiImpostazione(chiave: string): Promise<{ letto: boolean; valore: string | null }> {
+  if (!memoryConnected()) return { letto: false, valore: null };
+  try {
+    const res = await sbGet(
+      `${URL}/rest/v1/impostazioni?select=valore&chiave=eq.${encodeURIComponent(chiave)}&limit=1`,
+      { headers: headers(), cache: "no-store" }
+    );
+    if (!res.ok) return { letto: false, valore: null };
+    const rows = (await res.json()) as { valore: string }[];
+    return { letto: true, valore: rows[0]?.valore ?? null };
+  } catch {
+    return { letto: false, valore: null };
+  }
 }
 
 /** Legge tutte le impostazioni come mappa chiave→valore. */

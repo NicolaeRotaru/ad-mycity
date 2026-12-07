@@ -21,13 +21,13 @@ export async function GET() {
 
 /** POST {senior | stanza, testo}: mette il compito in coda. Lo stesso controllo d'ingresso di ogni API (middleware). */
 export async function POST(req: NextRequest) {
-  let corpo: Record<string, unknown> = {};
+  let corpo: unknown = null;
   try {
     corpo = await req.json();
   } catch {
     return NextResponse.json({ ok: false, error: "Richiesta non leggibile." }, { status: 400 });
   }
-  const pronto = preparaCompito({ senior: corpo.senior, stanza: corpo.stanza, testo: corpo.testo }, squadra, new Date());
+  const pronto = preparaCompito(corpo, squadra, new Date());
   if (!pronto.ok) return NextResponse.json({ ok: false, error: pronto.errore }, { status: 400 });
 
   const esito = await creaLavoroEsito(pronto.richiesta, "analisi", undefined, undefined, pronto.esperto || undefined);

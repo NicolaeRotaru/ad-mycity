@@ -4,7 +4,10 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { MARCA, MAX_TESTO, leggiCompito, preparaCompito, quandoRoma, testoPerSessione } from "./ufficio/compito.ts";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { MARCA, MAX_TESTO, ideePronte, leggiCompito, preparaCompito, quandoRoma, testoPerSessione } from "./ufficio/compito.ts";
 
 const SQUADRA = {
   stanze: [
@@ -66,6 +69,12 @@ test("si rifiuta senza scrivere niente: testo vuoto o troppo lungo, nessuno o du
   no({ stanza: "Cucina", testo: "fai qualcosa" }, /non c'è nella squadra/);
   no({ senior: 42, testo: "fai qualcosa" }, /a chi dare/);
   assert.equal(preparaCompito({ senior: "tech", testo: "x".repeat(MAX_TESTO) }, SQUADRA, ADESSO).ok, true);
+  // Un corpo che non è un oggetto (null, un numero, una lista) è un errore di chi chiama, non un crollo.
+  for (const corpo of [null, undefined, 42, "testo", [{ senior: "tech", testo: "fai qualcosa" }]]) {
+    const r = preparaCompito(corpo, SQUADRA, ADESSO);
+    assert.equal(r.ok, false);
+    if (!r.ok) assert.match(r.errore, /non leggibile/);
+  }
 });
 
 test("i compiti dati si rileggono dalla coda: chi, testo, stato, esito; gli altri lavori no", () => {
@@ -97,4 +106,29 @@ test("il testo per una sessione porta lo stesso compito, con chi è e dove sono 
   const t = testoPerSessione("[ufficio] Compito di Nicola per «tech»");
   assert.ok(t.startsWith("Sei l'AD digitale di MyCity"));
   assert.ok(t.endsWith("[ufficio] Compito di Nicola per «tech»"));
+});
+
+test("i compiti pronti del profilo: i modelli si fermano al segnaposto, una parola sola chiede il resto", () => {
+  assert.deepEqual(
+    ideePronte(["posizionamento per [categoria] a [zona]", "accordo con [partner]", "crea/aggiusta l'endpoint X", "chi si prende il rischio se…", "RLS", "trova la causa di questo bug", "funziona X?"]),
+    [
+      { etichetta: "posizionamento per … a …", testo: "Posizionamento per " },
+      { etichetta: "accordo con …", testo: "Accordo con " },
+      { etichetta: "crea/aggiusta l'endpoint …", testo: "Crea/aggiusta l'endpoint " },
+      { etichetta: "chi si prende il rischio se…", testo: "Chi si prende il rischio se " },
+      { etichetta: "RLS", testo: "RLS: " },
+    ],
+  );
+  // «X?» da solo non dice niente e si salta; le frasi intere restano intere, e una ripetuta conta una volta.
+  assert.deepEqual(ideePronte(["X?", "funziona X?", "trova la causa di questo bug", "Trova la causa di questo bug"]), [
+    { etichetta: "funziona …?", testo: "Funziona " },
+    { etichetta: "trova la causa di questo bug", testo: "Trova la causa di questo bug" },
+  ]);
+  // Nella squadra vera nessun compito pronto porta un segnaposto dentro la casella.
+  const vera = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "ufficio", "squadra.json"), "utf8"));
+  const sporchi = vera.stanze
+    .flatMap((st: { membri: { richieste?: string[] }[] }) => st.membri)
+    .flatMap((m: { richieste?: string[] }) => ideePronte(m.richieste ?? [], 99))
+    .filter((i: { testo: string }) => /\[|\]|…|(?<![\p{L}\d])X(?![\p{L}\d])/u.test(i.testo));
+  assert.deepEqual(sporchi, []);
 });

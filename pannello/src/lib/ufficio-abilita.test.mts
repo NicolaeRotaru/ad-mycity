@@ -71,3 +71,39 @@ test("sulla squadra vera le richieste di tutti i giorni arrivano al senior giust
   assert.ok(primi("un reel per Pane Quotidiano").includes("ai-video"));
   assert.ok(primi("vendite").includes("vendite")); // anche il nome da solo
 });
+
+// Le richieste su cui il collaudo del 7/12/2026 ha visto sbagliare la ricerca, più quelle del mandato.
+// Per ognuna: chi deve stare fra i primi 5 (almeno uno dei nomi dell'elenco).
+const CASI_VERI: [string, string[]][] = [
+  ["devo fare la fattura", ["contabilita"]],
+  ["devi preparare il bilancio", ["commercialista"]],
+  ["devo scrivere un post", ["content-social"]],
+  ["il sito è lento", ["devops-sre", "tech"]],
+  ["il sito non si apre dal telefono", ["tech", "devops-sre", "mobile-app", "frontend-dev"]],
+  ["trovami nuovi negozi da far entrare", ["vendite"]],
+  ["voglio aprire una srl", ["notaio"]],
+  ["pagare meno tasse", ["commercialista"]],
+  ["un bando per le botteghe", ["grant-writer"]],
+  ["un contratto con un fornitore", ["legale-contrattualista"]],
+  ["mi servono rider", ["courier-acquisition"]],
+  ["la privacy è a posto?", ["dpo"]],
+  ["i prezzi delle consegne", ["pricing-scientist"]],
+  ["un post su Instagram", ["content-social"]],
+  ["un reel per il fornaio", ["ai-video"]],
+  ["un QR code per la vetrina", ["designer"]],
+  ["c'è un bug nel carrello", ["tech"]],
+  ["i numeri della settimana", ["analista"]],
+];
+
+test("le richieste vere trovano il senior giusto fra i primi 5, e i verbi di chi chiede non contano", () => {
+  const profili: ProfiloSenior[] = squadra.stanze.flatMap((s: { membri: ProfiloSenior[] }) => s.membri);
+  const sbagliate = CASI_VERI.flatMap(([r, attesi]) => {
+    const primi = chiSaFare(r, profili, 5).map((c) => c.nome);
+    return attesi.some((a) => primi.includes(a)) ? [] : [`«${r}» → ${primi.join(", ") || "nessuno"} (atteso ${attesi.join(" o ")})`];
+  });
+  assert.deepEqual(sbagliate, []);
+  // «devo» non è più il nome di backend-dev; «a posto» non è un post Instagram.
+  for (const r of ["devo fare la fattura", "devo chiamare un negozio", "devo scrivere un post"])
+    assert.ok(!chiSaFare(r, profili, 5).some((c) => /-dev$/.test(c.nome)), r);
+  assert.ok(!chiSaFare("la privacy è a posto?", profili, 5).some((c) => c.nome === "content-social"));
+});

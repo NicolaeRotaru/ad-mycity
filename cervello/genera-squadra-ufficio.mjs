@@ -77,6 +77,31 @@ function senzaDoppi(lista) {
   });
 }
 
+/**
+ * Spezza alle virgole e ai punti e virgola, ma non dentro parentesi o virgolette: «test dei flussi
+ * (onboarding, catalogo, consegna)» resta UNA voce. Prima diventava «test dei flussi (onboarding» e
+ * «consegna)», 32 voci rotte in 13 profili (collaudo del 7/12/2026).
+ */
+export function spezzaFuoriParentesi(testo) {
+  const voci = [];
+  let prof = 0;
+  let voce = "";
+  const t = String(testo || "");
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (ch === "(" || ch === "«" || ch === "[") prof++;
+    else if ((ch === ")" || ch === "»" || ch === "]") && prof > 0) prof--;
+    if (prof === 0 && (ch === "," || ch === ";") && /\s/.test(t[i + 1] ?? "")) {
+      voci.push(voce);
+      voce = "";
+      continue;
+    }
+    voce += ch;
+  }
+  voci.push(voce);
+  return voci;
+}
+
 /** Le competenze della descrizione: «Usa per X — a, b, c (→ …)» → [a, b, c]. Senza trattino lungo: []. */
 export function competenzeDa(descrizione) {
   const d = String(descrizione || "").replace(/\s+/g, " ");
@@ -84,10 +109,10 @@ export function competenzeDa(descrizione) {
   if (i < 0) return [];
   const coda = d.slice(i + 3).split(/\s\(→|Delega qui/)[0];
   return senzaDoppi(
-    coda
-      .split(/,\s+|;\s+/)
+    spezzaFuoriParentesi(coda)
       .map(pulisciVoce)
-      .filter((s) => s.length >= 3 && s.length <= 90),
+      // Una voce con la sua parentesi intera può superare i 90 caratteri: 160 la tiene, una frase intera no.
+      .filter((s) => s.length >= 3 && s.length <= 160),
   ).slice(0, CAP);
 }
 
@@ -115,9 +140,12 @@ export function richiesteDa(sezione) {
  * esistono davvero (`nomi`), mai sé stesso, uno per collega, e scarta le etichette vuote.
  */
 export function rimandiDa(sezione, nomi, se = "") {
-  const s = String(sezione || "");
+  // «0→1» è un modo di dire, non un rimando: senza questo l'etichetta nasceva «1 su tecnologie nuove».
+  const s = String(sezione || "").replace(/(\d)\s*→\s*(\d)/g, "$1-$2");
+  // Le virgole stanno DENTRO l'etichetta («montaggio, suoni, sottotitoli = **montatore-video**»): a
+  // tagliarle si leggeva solo l'ultimo pezzo, «dei componenti e della scheda prodotto».
   const trovati = [
-    ...[...s.matchAll(/([^;()→·,\n]+?)\s*=\s*\*\*([a-z0-9-]+)\*\*/g)].map((m) => [m[1], m[2]]),
+    ...[...s.matchAll(/([^;()→·\n]+?)\s*=\s*\*\*([a-z0-9-]+)\*\*/g)].map((m) => [m[1], m[2]]),
     ...[...s.matchAll(/([^;()·\n]+?)\s*→\s*@?\*{0,2}([a-z0-9-]{3,})\*{0,2}/g)].map((m) => [m[1], m[2]]),
   ];
   const visti = new Set();

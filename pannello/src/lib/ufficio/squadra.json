@@ -41,11 +41,11 @@
           ],
           "rimanda": [
             {
-              "per": "calendario e caption",
+              "per": "testi, calendario e caption",
               "a": "content-social"
             },
             {
-              "per": "locandine e materiali da stampare",
+              "per": "QR, locandine e materiali da stampare",
               "a": "designer"
             },
             {
@@ -74,15 +74,15 @@
           ],
           "rimanda": [
             {
-              "per": "scaletta e test dei ganci",
+              "per": "formato, gancio dei primi 3 secondi, scaletta e test dei ganci",
               "a": "regista-virale"
             },
             {
-              "per": "1080×1920 e volume",
+              "per": "montaggio, suoni, sottotitoli, 1080×1920 e volume",
               "a": "montatore-video"
             },
             {
-              "per": "foto e voci generate su vast.ai con spesa firmata",
+              "per": "clip, foto e voci generate su vast.ai con spesa firmata",
               "a": "tecnico-video-ai"
             }
           ]
@@ -168,7 +168,7 @@
           ],
           "rimanda": [
             {
-              "per": "wireframe e usabilità prima del codice",
+              "per": "flussi, wireframe e usabilità prima del codice",
               "a": "ux-designer"
             },
             {
@@ -209,11 +209,11 @@
               "a": "developer-platform"
             },
             {
-              "per": "scalabilità e costo del cloud",
+              "per": "architettura, scalabilità e costo del cloud",
               "a": "platform-infra"
             },
             {
-              "per": "CI e log di produzione",
+              "per": "deploy, CI e log di produzione",
               "a": "devops-sre"
             }
           ]
@@ -270,11 +270,11 @@
           ],
           "rimanda": [
             {
-              "per": "scalabilità e costo del cloud",
+              "per": "architettura dei servizi, scalabilità e costo del cloud",
               "a": "platform-infra"
             },
             {
-              "per": "incidenti e vulnerabilità",
+              "per": "monitoraggio di sicurezza, incidenti e vulnerabilità",
               "a": "infosec-soc"
             },
             {
@@ -288,13 +288,7 @@
           "descrizione": "Usa per verificare che tutto funzioni prima del live — test dei flussi (onboarding, catalogo, carrello, checkout, COD, payout, consegna).",
           "modello": "opus",
           "sa_fare": [
-            "test dei flussi (onboarding",
-            "catalogo",
-            "carrello",
-            "checkout",
-            "COD",
-            "payout",
-            "consegna)"
+            "test dei flussi (onboarding, catalogo, carrello, checkout, COD, payout, consegna)"
           ],
           "richieste": [
             "funziona X?",
@@ -310,9 +304,7 @@
           "modello": "opus",
           "sa_fare": [
             "RLS Supabase (ogni negozio vede solo i suoi dati)",
-            "sicurezza dei pagamenti (Stripe",
-            "webhook firmati",
-            "SAQ-A)"
+            "sicurezza dei pagamenti (Stripe, webhook firmati, SAQ-A)"
           ],
           "richieste": [
             "è sicuro?",
@@ -324,15 +316,15 @@
           ],
           "rimanda": [
             {
-              "per": "incidenti e ripristino in esercizio",
+              "per": "monitoraggio, incidenti e ripristino in esercizio",
               "a": "infosec-soc"
             },
             {
-              "per": "login e accessi anomali",
+              "per": "furto di account, login e accessi anomali",
               "a": "account-security"
             },
             {
-              "per": "DPIA e Garante",
+              "per": "registro dei trattamenti, DPIA e Garante",
               "a": "dpo"
             },
             {
@@ -367,7 +359,7 @@
               "a": "developer-platform"
             },
             {
-              "per": "1 su tecnologie nuove",
+              "per": "prototipi 0-1 su tecnologie nuove",
               "a": "innovation-lab"
             },
             {
@@ -409,7 +401,7 @@
               "a": "chief-of-staff"
             },
             {
-              "per": "1 su tecnologie ancora da provare",
+              "per": "scommesse 0-1 su tecnologie ancora da provare",
               "a": "innovation-lab"
             },
             {
@@ -439,11 +431,11 @@
           ],
           "rimanda": [
             {
-              "per": "dei componenti e della scheda prodotto",
+              "per": "scrivere il codice della schermata, dei componenti e della scheda prodotto",
               "a": "frontend-dev"
             },
             {
-              "per": "incasso e payout dentro il checkout",
+              "per": "metodi di pagamento, incasso e payout dentro il checkout",
               "a": "marketplace-payments"
             },
             {
@@ -618,7 +610,7 @@
           ],
           "rimanda": [
             {
-              "per": "A/B test e micro-copy",
+              "per": "conversione on-site, A/B test e micro-copy",
               "a": "cro"
             },
             {
@@ -654,7 +646,7 @@
           ],
           "rimanda": [
             {
-              "per": "keyword e posizionamento su Google/Maps",
+              "per": "ottimizzazione SEO delle pagine negozio, keyword e posizionamento su Google/Maps",
               "a": "seo"
             }
           ]
@@ -678,7 +670,7 @@
           ],
           "rimanda": [
             {
-              "per": "calendario e post social",
+              "per": "testi, calendario e post social",
               "a": "content-social"
             },
             {
@@ -929,7 +921,7 @@
           ],
           "rimanda": [
             {
-              "per": "vetrina e payout",
+              "per": "primo collegamento del negozio, vetrina e payout",
               "a": "onboarding-negozi"
             },
             {
@@ -974,7 +966,7 @@
           ],
           "rimanda": [
             {
-              "per": "pipeline e prima visita",
+              "per": "pitch, pipeline e prima visita",
               "a": "vendite"
             },
             {
@@ -1049,7 +1041,7 @@
           ],
           "rimanda": [
             {
-              "per": "commissioni e listino di MyCity",
+              "per": "prezzi, commissioni e listino di MyCity",
               "a": "pricing-scientist"
             },
             {
@@ -1071,9 +1063,7 @@
           "descrizione": "Usa per rispondere alle obiezioni dei negozianti — il catalogo vivo di quello che dicono («costa», «ci penso», «non ho tempo») e delle risposte vere che funzionano.",
           "modello": "sonnet",
           "sa_fare": [
-            "il catalogo vivo di quello che dicono («costa»",
-            "«ci penso»",
-            "«non ho tempo») e delle risposte vere che funzionano"
+            "il catalogo vivo di quello che dicono («costa», «ci penso», «non ho tempo») e delle risposte vere che funzionano"
           ],
           "richieste": [
             "mi ha detto ci penso",
@@ -1085,7 +1075,7 @@
           ],
           "rimanda": [
             {
-              "per": "sconti e concessioni per chiudere",
+              "per": "offerte, sconti e concessioni per chiudere",
               "a": "negoziatore"
             },
             {
@@ -1152,7 +1142,7 @@
           ],
           "rimanda": [
             {
-              "per": "la scelta dei negozi e il foglio della visita",
+              "per": "il testo del pitch, la scelta dei negozi e il foglio della visita",
               "a": "vendite"
             },
             {
@@ -1189,7 +1179,7 @@
           ],
           "rimanda": [
             {
-              "per": "commissioni e listino",
+              "per": "prezzi, commissioni e listino",
               "a": "pricing-scientist"
             },
             {
@@ -1228,7 +1218,7 @@
           ],
           "rimanda": [
             {
-              "per": "Comune e Camera di Commercio",
+              "per": "associazioni di categoria, Comune e Camera di Commercio",
               "a": "relazioni-istituzionali"
             },
             {
@@ -1271,15 +1261,15 @@
           ],
           "rimanda": [
             {
-              "per": "didascalie e voce scritta",
+              "per": "testi, calendario, didascalie e voce scritta",
               "a": "content-social"
             },
             {
-              "per": "foto e voci AI",
+              "per": "generazione di clip, foto e voci AI",
               "a": "tecnico-video-ai"
             },
             {
-              "per": "suoni e sottotitoli",
+              "per": "montaggio, suoni e sottotitoli",
               "a": "montatore-video"
             },
             {
@@ -1313,7 +1303,7 @@
           ],
           "rimanda": [
             {
-              "per": "gancio e scaletta",
+              "per": "forma, gancio e scaletta",
               "a": "regista-virale"
             },
             {
@@ -1321,7 +1311,7 @@
               "a": "content-social"
             },
             {
-              "per": "foto e voci AI",
+              "per": "generazione di clip, foto e voci AI",
               "a": "tecnico-video-ai"
             },
             {
@@ -1359,7 +1349,7 @@
               "a": "regista-virale"
             },
             {
-              "per": "suoni e sottotitoli",
+              "per": "montaggio, suoni e sottotitoli",
               "a": "montatore-video"
             },
             {
@@ -1556,9 +1546,7 @@
           "descrizione": "Usa per fiducia e sicurezza degli utenti — moderazione contenuti (recensioni finte, listing/foto vietate, messaggi abusivi).",
           "modello": "opus",
           "sa_fare": [
-            "moderazione contenuti (recensioni finte",
-            "listing/foto vietate",
-            "messaggi abusivi)"
+            "moderazione contenuti (recensioni finte, listing/foto vietate, messaggi abusivi)"
           ],
           "richieste": [
             "recensione falsa",
@@ -1573,11 +1561,11 @@
               "a": "fraud-risk"
             },
             {
-              "per": "antiriciclaggio e liste sanzioni",
+              "per": "verifica dell'identità del venditore, antiriciclaggio e liste sanzioni",
               "a": "kyc-aml"
             },
             {
-              "per": "RLS e permessi",
+              "per": "protezione tecnica dei dati dei clienti, RLS e permessi",
               "a": "security"
             },
             {
@@ -1655,7 +1643,7 @@
               "a": "seller-financing"
             },
             {
-              "per": "metodi di pagamento e costo di incasso",
+              "per": "tempi e affidabilità dei payout ai negozi, metodi di pagamento e costo di incasso",
               "a": "marketplace-payments"
             }
           ]
@@ -1681,15 +1669,15 @@
           ],
           "rimanda": [
             {
-              "per": "regime fiscale e dichiarazione dei redditi",
+              "per": "bilancio, regime fiscale e dichiarazione dei redditi",
               "a": "commercialista"
             },
             {
-              "per": "OSS/IOSS e DAC7",
+              "per": "IVA sulle vendite a distanza, OSS/IOSS e DAC7",
               "a": "fiscalista-iva-ecommerce"
             },
             {
-              "per": "break-even e anomalie di cassa",
+              "per": "margini, break-even e anomalie di cassa",
               "a": "finanza"
             }
           ]
@@ -1719,7 +1707,7 @@
           ],
           "rimanda": [
             {
-              "per": "moat e scenari a 2-3 mosse",
+              "per": "dove giocare, moat e scenari a 2-3 mosse",
               "a": "corporate-strategy"
             },
             {
@@ -1774,7 +1762,7 @@
           ],
           "rimanda": [
             {
-              "per": "diritti degli interessati e Garante",
+              "per": "registro dei trattamenti, DPIA, diritti degli interessati e Garante",
               "a": "dpo"
             },
             {
@@ -2049,9 +2037,7 @@
           "modello": "sonnet",
           "sa_fare": [
             "bundle curati multi-negozio",
-            "servizi a marchio (gift card",
-            "abbonamenti",
-            "box stagionali)"
+            "servizi a marchio (gift card, abbonamenti, box stagionali)"
           ],
           "richieste": [
             "marchio MyCity",
@@ -2367,7 +2353,7 @@
               "a": "rspp"
             },
             {
-              "per": "incidenti e ripristino dopo un attacco",
+              "per": "continuità dei sistemi informatici, incidenti e ripristino dopo un attacco",
               "a": "infosec-soc"
             }
           ]
@@ -2405,9 +2391,7 @@
           "descrizione": "Usa per gli standard di conformità dei venditori — health score del negozio (puntualità, difettosità, contestazioni), soglie, avvisi.",
           "modello": "sonnet",
           "sa_fare": [
-            "health score del negozio (puntualità",
-            "difettosità",
-            "contestazioni)",
+            "health score del negozio (puntualità, difettosità, contestazioni)",
             "soglie",
             "avvisi"
           ],
@@ -2518,7 +2502,7 @@
               "a": "growth-monetizzazione"
             },
             {
-              "per": "coperture e continuità",
+              "per": "mappa dei rischi d'impresa, coperture e continuità",
               "a": "enterprise-risk"
             }
           ]
@@ -2671,9 +2655,7 @@
           "descrizione": "Usa per affari regolatori e pubblici — rischio regolatorio del food-delivery e della gig-economy (inquadramento rider, gestione algoritmica, CCNL).",
           "modello": "sonnet",
           "sa_fare": [
-            "rischio regolatorio del food-delivery e della gig-economy (inquadramento rider",
-            "gestione algoritmica",
-            "CCNL)"
+            "rischio regolatorio del food-delivery e della gig-economy (inquadramento rider, gestione algoritmica, CCNL)"
           ],
           "richieste": [
             "i rider sono a rischio caporalato",
@@ -2693,7 +2675,7 @@
               "a": "avvocato-civile"
             },
             {
-              "per": "contratto e contributi",
+              "per": "inquadramento operativo dei rider, contratto e contributi",
               "a": "consulente-lavoro"
             },
             {
@@ -3150,8 +3132,7 @@
           "modello": "sonnet",
           "sa_fare": [
             "monitoraggio h24 di ordini e consegne",
-            "incidenti live (negozio che non risponde",
-            "rider fermo)"
+            "incidenti live (negozio che non risponde, rider fermo)"
           ],
           "richieste": [
             "cosa sta succedendo adesso",
@@ -3264,10 +3245,7 @@
           "modello": "sonnet",
           "sa_fare": [
             "traduzione e adattamento culturale dei contenuti",
-            "formati locali (data",
-            "valuta",
-            "indirizzo",
-            "telefono)"
+            "formati locali (data, valuta, indirizzo, telefono)"
           ],
           "richieste": [
             "traduci in inglese",
@@ -3405,11 +3383,11 @@
           ],
           "rimanda": [
             {
-              "per": "chiusura mese",
+              "per": "IVA/adempimenti generali, fatture, chiusura mese",
               "a": "contabilita"
             },
             {
-              "per": "CCIAA",
+              "per": "bilancio, regime fiscale, dichiarazione dei redditi, CCIAA",
               "a": "commercialista"
             },
             {
@@ -3680,9 +3658,7 @@
           "modello": "opus",
           "sa_fare": [
             "DVR",
-            "protocolli di prevenzione per i rider (DPI",
-            "mezzi",
-            "meteo)",
+            "protocolli di prevenzione per i rider (DPI, mezzi, meteo)",
             "formazione obbligatoria",
             "emergenze"
           ],
@@ -3741,10 +3717,7 @@
           "modello": "opus",
           "sa_fare": [
             "analisi del fabbisogno",
-            "ricerca e confronto offerte (RC professionale/prodotti",
-            "RC consegne",
-            "infortuni rider",
-            "cyber)"
+            "ricerca e confronto offerte (RC professionale/prodotti, RC consegne, infortuni rider, cyber)"
           ],
           "richieste": [
             "polizza",
@@ -3837,9 +3810,7 @@
           "modello": "opus",
           "sa_fare": [
             "quanto capitale serve",
-            "con quale strumento (equity",
-            "debito",
-            "bandi) e a quali condizioni"
+            "con quale strumento (equity, debito, bandi) e a quali condizioni"
           ],
           "richieste": [
             "quanto capitale ci serve",
@@ -3907,9 +3878,7 @@
           "descrizione": "Usa per contributi a fondo perduto e finanziamenti agevolati/tasso zero — Invitalia (Smart&Start, Resto al Sud, ON Oltre Nuove Imprese).",
           "modello": "sonnet",
           "sa_fare": [
-            "Invitalia (Smart&Start",
-            "Resto al Sud",
-            "ON Oltre Nuove Imprese)"
+            "Invitalia (Smart&Start, Resto al Sud, ON Oltre Nuove Imprese)"
           ],
           "richieste": [
             "c'è un contributo a fondo perduto",
