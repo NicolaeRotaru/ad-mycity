@@ -99,7 +99,7 @@ const SOTTO = {
   b_divano:   { scena: 'telefono',  ss: 0.1, v: 0.9375, z: 1.15, px: 0.5, py: 0.5, sfoca: [300, 690, 580, 800] }, // sul telefono vero ci sono vestiti: sfocati
   b_riapri:   { scena: 'serranda-sale', ss: 0.0, v: 0.9375 }, // la mattina dopo: la serranda sale
   b_prepari:  { scena: 'banco',     ss: 0.2, v: 0.9375, z: 1.15, py: 1 },
-  b_portiamo: { scena: 'sacchetto', ss: 0.0, v: 0.9375, z: 1.5, px: 0.5, py: 0.55, sera: 0.5 }, // 7/12 14:45, direttore creativo: stretta su mani e sacchetto, più sera: fuori lanterna e buca delle lettere della casa americana
+  b_portiamo: { scena: 'sacchetto', ss: 0.0, v: 0.9375, z: 1.5, px: 1.0, py: 0.62, sera: 0.6 }, // 7/12 16:07: senza «fino» (fermare la clip a 1,7 s la rallentava a 0,68, con fotogrammi fusi e mani sdoppiate); finestra tutta a destra, il sacchetto resta dentro fino a fine inquadratura, mani sotto la scritta; la buca delle lettere resta, scurita dalla sera; // 7/12 16:00, ricontrollo B-3: fuori la lanterna, a destra dietro al sacchetto (dopo 1,7 s di clip esce dal bordo), mani appena sotto la scritta; // 7/12 14:45, direttore creativo: stretta su mani e sacchetto, più sera: fuori lanterna e buca delle lettere della casa americana
   b_chiusa:   { scena: 'serranda-scende', ss: 3.3, v: 0.13, sera: 0.8, spingi: 0.05 }, // 7/12 14:45, direttore creativo: la serranda giù sotto «a serranda chiusa» (gli ultimi 0,2 s della clip, quasi fermi, spinti piano); prima era la vetrina accesa del finale di A
   b_dieci:    { scena: 'bottega',   ss: 0.1, v: 0.9375, z: 1.3, py: 0.75, spingi: 0.03, sfuma: 5 },
   b_nonvendi: { scena: 'gennaio',   ss: 0.3, v: 0.9375, z: 1.1, spingi: 0.04, sera: 1 },
@@ -110,7 +110,7 @@ const SOTTO = {
   c_prodotti: { scena: 'bottega',   riuso: 'la stessa bottega: prima stretta sul pane del banco, poi tutta la porta', ss: 1.2, v: 0.9375, z: 1.6, px: 0.71, py: 0.6 },
   c_botteghe: { scena: 'vetrina',   ss: 0.2, v: 0.9375, z: 1.1, sfuma: 8, spingi: 0.09 },
   c_prepari:  { scena: 'banco',     ss: 0.0, v: 0.9375, z: 1.15, py: 1 }, // 7/12 14:55: parte 0,2 s prima (collaudo C-1), quindi la clip da 0: così non tocca i secondi di c_dieci
-  c_portiamo: { scena: 'sacchetto', ss: 0.0, v: 0.9375, z: 1.5, px: 0.5, py: 0.55, sera: 0.5 }, // come b_portiamo (7/12 14:45)
+  c_portiamo: { scena: 'sacchetto', ss: 0.0, v: 0.9375, z: 1.5, px: 1.0, py: 0.62, sera: 0.6 }, // come b_portiamo (7/12 16:07)
   c_bottega:  { scena: 'bottega',   riuso: 'la stessa bottega: prima stretta sul pane del banco, poi tutta la porta', ss: 0.0, v: 0.9375, z: 1.05, spingi: 0.03 },
   c_zero:     { scena: 'gennaio',   ss: 0.3, v: 0.9375, z: 1.1, spingi: 0.04, sera: 1 },
   c_dieci:    { scena: 'banco',     ss: 1.45, v: 0.9375, z: 1.35, px: 0.5, py: 0.8 }, // 7/12 14:55, collaudo C-1 (minore 3): stessa clip di c_prepari, inquadratura diversa
@@ -442,7 +442,8 @@ if (!VERO) {
   const sfondo = join(TMP, 'sfondo.mp4');
   console.log('clip: primo passaggio (qualche minuto)…');
   ff(...ing, '-filter_complex_script', join(TMP, 'grafo.txt'), '-map', '[bg]', '-t', D.toFixed(3), '-c:v', 'libx264', '-crf', '12', '-preset', 'veryfast', sfondo);
-  a = ['-y', '-loglevel', 'error', '-i', sfondo, '-f', 'image2pipe', '-c:v', 'png', '-framerate', String(FPS), '-i', '-', '-i', wav, '-filter_complex', '[0:v][1:v]overlay=0:0:format=auto:shortest=1,format=yuv420p[o]', '-map', '[o]', '-map', '2:a',
+  a = ['-y', '-loglevel', 'error', '-i', sfondo, '-f', 'image2pipe', '-c:v', 'png', '-framerate', String(FPS), '-i', '-', '-i', wav, '-filter_complex', '[0:v][1:v]overlay=0:0:format=auto:shortest=1,format=yuv420p[o];[2:a]apad[a]', '-map', '[o]', '-map', '[a]', // 7/12 16:00, ricontrollo C-2: l'audio finiva 33 ms prima del video; col silenzio in coda arriva all'ultimo fotogramma
+   
     '-c:a', 'aac', '-b:a', '128k', '-t', D.toFixed(3), '-r', String(FPS), '-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-crf', '21', '-maxrate', '4500k', '-bufsize', '9000k', '-preset', 'medium', '-movflags', '+faststart', USCITA];
 }
 const enc = spawn('ffmpeg', a, { stdio: ['pipe', 'inherit', 'inherit'] });

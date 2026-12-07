@@ -322,9 +322,9 @@ html,body{background:#000;overflow:hidden}
     const righe = ORDINE_C.map(([b, cosa, c], i) => { const e = o.piena ? 1 : o.vuota ? 0 : ease((tl - (o.righe ? o.righe[i] : 0.25 + i * 0.18)) / (o.righe ? 0.18 : 0.25));
       return e >= 1 || !(o.vuota || o.righe) ? riga(b, cosa, c, e) : `<div style="position:relative">${vuota}<div style="position:absolute;inset:0">${riga(b, cosa, c, e)}</div></div>`; }).join('')
       + (o.tua != null ? riga('La tua bottega', 'anche tu', K.amb, ease((tl - o.tua) / 0.25), true) : '');
-    const eu = unoDa == null ? 0 : ease((tl - unoDa) / 0.25);
+    const eu = unoDa == null ? 0 : ease((tl - unoDa) / 0.15);
     return `<div class="abs" style="left:130px;right:130px;top:600px;border-radius:56px;background:${K.crema};box-shadow:0 30px 70px rgba(0,0,0,.45);border:14px solid #1d1b1a;overflow:hidden;opacity:${e0.toFixed(2)};transform:translateY(${((1 - e0) * 80).toFixed(0)}px)">`
-      + `<div style="height:104px;display:flex;align-items:center;justify-content:center;gap:18px;font:800 56px Fraunces;color:${K.ink}">Il suo ordine<span style="font:800 32px Inter;color:${K.terra};border:3px solid ${K.terra};border-radius:22px;padding:3px 14px;letter-spacing:.02em">esempio</span></div>${righe}`
+      + `<div style="height:104px;display:flex;align-items:center;justify-content:center;gap:18px;font:800 56px Fraunces;color:${K.ink}">Il suo ordine<span style="font:800 42px Inter;color:#fff;background:${K.terra};border-radius:26px;padding:4px 20px;letter-spacing:.02em">esempio</span></div>${righe}`
       + (unoDa == null ? '' : `<div style="height:116px;display:flex;align-items:center;justify-content:center;border-top:2px solid #EFE6D8"><div style="background:${K.terra};color:#fff;font:800 42px Inter;padding:14px 32px;border-radius:40px;opacity:${eu.toFixed(2)};transform:scale(${(0.8 + 0.2 * eu).toFixed(3)})">Un ordine solo, una consegna</div></div>`) + '</div>';
   };
   // la scheda d'apertura dello spot C (7/12 14:55). Il direttore creativo la voleva piena dal primo fotogramma, per coprire il telefono sfocato; il collaudo tecnico
@@ -343,9 +343,9 @@ html,body{background:#000;overflow:hidden}
     b_serranda: (tl) => banda(292, 420) + gancioBottega + T('Hai appena abbassato | la serranda.', tl, { top: 400, h: 300, size: 96, ev: [4] }),
     b_divano: (tl) => { const tm = tS(); return scrim(0.15) + banda(292, 330) + T('Dal divano, | una signora ordina da te.', tl, { top: 292, h: 300, size: 90, ev: [5, 6], poi: [2, tm.signora ?? 0.7] }); }, // 7/12 14:45: la notifica «Nuovo ordine» è passata sulla serranda chiusa (b_chiusa), come chiede il direttore creativo
     // 7/12 14:45: la frase è girata in «Lo prepari tu, quando riapri.» (la vecchia finiva salendo, come una domanda): prima il banco, poi la serranda che sale
-    b_prepari: (tl) => banda(292, 250) + T('Lo prepari tu,', tl, { top: 292, h: 250, size: 110, ev: [2], poi: [0, 0.04, 0.12] }), // inquadratura corta (0,7 s): la riga entra tutta in 0,12 s
+    b_prepari: (tl) => banda(292, 250) + T('Lo prepari tu,', tl, { top: 292, h: 250, size: 110, ev: [2], fisso: true }), // inquadratura corta (0,77 s): la riga c'è intera dal primo fotogramma (ricontrollo B-3: entrando restava intera 0,67 s), 0,09 s prima della voce
     b_riapri: (tl) => banda(292, 250) + T('quando riapri.', tl, { top: 292, h: 250, size: 110, ev: [1] }),
-    b_portiamo: (tl) => { const tm = tS(); return banda(292, 300) + T('Glielo | portiamo noi,', tl, { top: 292, h: 300, size: 100, ev: [2], sotto: 'nella fascia che ha scelto lei.', sottoSize: 60, colSotto: K.crema, sottoDa: (tm.ora ?? 0.9) - 0.15, sottoIn: 0.2 }); },
+    b_portiamo: (tl) => { const tm = tS(); return banda(292, 300) + T('Glielo | portiamo noi,', tl, { top: 292, h: 300, size: 100, ev: [2], sotto: 'nella fascia che ha scelto lei.', sottoSize: 60, colSotto: K.crema, sottoDa: (tm.ora ?? 0.9) - 0.27, sottoIn: 0.1 }); },
     // 7/12 14:45, giudizio del direttore creativo: sotto «a serranda chiusa» c'era la vetrina accesa, che diceva il contrario (e che è il finale dello spot A).
     // Ora la serranda tirata giù la sera, e sopra arriva la notifica «Nuovo ordine»: la promessa fatta vedere invece che detta.
     b_chiusa: (tl) => { const tm = tS(); return scrim(0.2) + banda(292, 300) + T('Hai venduto | a serranda chiusa.', tl, { top: 292, h: 300, size: 100, ev: [3, 4], poi: [2, tm.chiusa ?? 0.5] }) + avviso(tl - 0.2, 'Nuovo ordine', 'MyCity · adesso', 680); },
@@ -359,7 +359,7 @@ html,body{background:#000;overflow:hidden}
     c_spesa: (tl) => scrim(0.3) + banda(292, 230) + domandaBottega + ordineMulti(tl, null, { vuota: true }) + banda(1250, 200) + T('Sabato, una cliente | fa la spesa su MyCity.', tl, { top: 1250, h: 200, size: 72, ev: [5], poi: [0, 0.04, 0.15] }),
     // la scheda dell'ordine si riempie sulle quattro parole: Forno su «pane», Frutta e verdura su «frutta», Torrefazione su «caffè», Enoteca su «vino»
     c_prodotti: (tl) => { const tm = tS(); return scrim(0.5) + ordineMulti(tl, null, { righe: [0.05, tm.frutta ?? 0.6, tm.caffe ?? 0.9, tm.vino ?? 1.3] }); },
-    c_botteghe: (tl) => { const tm = tS(); return scrim(0.5) + banda(292, 280) + ordineMulti(tl, (tm.ordine ?? 1.5) - 0.1, { piena: true }) + T('Può prenderli | da più botteghe,', tl, { top: 292, h: 280, size: 92, ev: [3, 4], sotto: 'in un ordine solo.', sottoSize: 60, colSotto: K.crema, sottoDa: (tm.ordine ?? 1.5) - 0.2, sottoIn: 0.2 }); },
+    c_botteghe: (tl) => { const tm = tS(); return scrim(0.5) + banda(292, 280) + ordineMulti(tl, (tm.ordine ?? 1.5) - 0.2, { piena: true }) + T('Può prenderli | da più botteghe,', tl, { top: 292, h: 280, size: 92, ev: [3, 4], sotto: 'in un ordine solo.', sottoSize: 60, colSotto: K.crema, sottoDa: (tm.ordine ?? 1.5) - 0.2, sottoIn: 0.2 }); },
     c_prepari: (tl) => banda(292, 250) + T('Tu prepari | la tua parte,', tl, { top: 292, h: 250, size: 104, ev: [0], poi: [0, 0.04, 0.15] }),
     c_portiamo: (tl) => banda(292, 250) + T('noi portiamo tutto.', tl, { top: 292, h: 250, size: 108, ev: [0] }),
     // «In quell'ordine puoi esserci anche tu.»: la stessa scheda, e in fondo si aggiunge «La tua bottega» quando la voce dice «anche tu»
