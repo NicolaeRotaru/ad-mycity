@@ -3025,3 +3025,16 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché:** primo, la legge. L'art. 130 del Codice privacy chiede il consenso prima, anche verso le aziende e per gli indirizzi pubblici (leva 2 di `consegne/strategia/2026-12-04-negozi-tramite-altri/D-verifica-legale.md`). Secondo, gli strumenti. Le regole di Gmail vietano le email commerciali non richieste e Google può disattivare l'account: si perderebbe la casella nuova, che deve diventare anche quella dell'assistenza. Le regole di Resend vietano le email a freddo e le liste prese da internet: si rischierebbe l'account che manda le conferme degli ordini del sito.
 - **La strada proposta:** il venditore telefona o passa in negozio, poi l'email su misura parte solo a chi dice sì. Telefonata solo ai numeri degli elenchi pubblici, non iscritti al registro delle opposizioni.
 - **Cosa resta:** la scelta di Nicola sulla strada e il testo base dell'email. Se un avvocato scrive un parere che dice che si può, la decisione si riapre.
+
+## 2026-12-07 12:45 — Per ora su MyCity entrano solo i negozi di alimentari 🟡
+- **Chi e quando:** Nicola, in chat all'AD, il 7/12 (messaggio letto alle 12:28): «Al momento inseriamo dentro solo alimentari, fai la ricerca su 30 attività».
+- **Come l'ha letta l'AD:** «alimentari» sono i negozi che vendono cibo: alimentari, panetterie, macellerie, frutta e verdura, gastronomie, pasticcerie, pescherie, negozi bio. Bar e ristoranti sono un'altra cosa (somministrazione) e per ora restano fuori, come artigiani e servizi alla persona. Se Nicola li voleva dentro, basta una parola.
+- **Cosa ha fatto l'AD:** registrato in tre fatti (`negozi.ingresso`, `strategia.cliente-core`, `pricing.mycity_gratuita`), con `coerenza-fatti` verde. La scelta del 22/11 («dentro tutti») resta come meta: è sospesa, non cancellata. Lanciate 30 analisi di negozi di alimentari della fila del venditore.
+- **Cosa resta aperto:** le dieci schede del 7/12 notte (cura della persona, PR #1241) restano nell'archivio, in pausa. Le campagne di dicembre e gennaio e i volantini promettono ancora «negozi, bar, ristoranti, artigiani»: cambiarli è una scelta di Nicola. Il flusso n8n 16 mette in fila anche attività non alimentari: farlo scegliere solo fra gli alimentari è una modifica 🟡 da proporre.
+
+## 2026-12-07 14:46 — La casella dell'assistenza del sito è la Gmail di MyCity 🟡
+- **Chi e quando:** Nicola, in chat all'AD, il 7/12 verso le 14:40: «ok gmail assistenza».
+- **Cosa ha fatto l'AD:** su Vercel, progetto mycity, solo produzione, ha aggiunto `SUPPORT_EMAIL` e `RESEND_REPLY_TO`, tutte e due su mycity.info@gmail.com. Erano assenti dal 6/11.
+- **Cosa cambia:** gli avvisi del modulo contatti e gli allarmi del sito arrivano alla Gmail; le risposte dei clienti alle email del sito anche. Il mittente resta quello del dominio del sito.
+- **Quando vale:** dal prossimo rilascio di produzione. L'AD non ha rifatto il rilascio: è un'azione sul sito vero, la fa Nicola o il prossimo rilascio normale.
+- **Da sapere:** il controllo legale «il modulo arriva anche senza database» resta falso, come prima, perché la casella non è sul dominio del sito. Non peggiora niente.
