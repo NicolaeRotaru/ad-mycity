@@ -7,6 +7,7 @@
 //        La versione disegnata (node monta.mjs parlato) ha ancora le scritte di prima: con la voce nuova si rifiuta.
 //        --voce A|C: la voce umana scelta da Nicola il 4/12 (senza: la voce Kokoro di prima); le inquadrature si allungano quanto serve alla voce
 //        node monta.mjs vero --clip <cartella uscite> [--prova] [--out file.mp4]   (scritte trasparenti sopra le clip vere)
+//        node monta.mjs vero --parlato --spot B|C --clip <cartella uscite> --voce-dir prove-voce/voce-spotB-achird|voce-spotC-achird --out <file.mp4>: gli spot B e C (7/12/2026)
 // Serve: Playwright (PLAYWRIGHT_PATH se non è nel path), ffmpeg, e le voci già registrate.
 // Non modifica il motore: usa solo illustrazioni-mycity.js (le vie) e le voci/musica già nella cartella studio-social.
 import { createRequire } from 'node:module';
@@ -38,7 +39,12 @@ if (nome === 'parlato') { console.error('La versione disegnata ha le scritte del
 const vdi = process.argv.indexOf('--voce-dir');
 if (PARLATO && VOCE) { console.error('--voce e la voce parlata non vanno insieme'); process.exit(2); }
 const SUFFISSO = VOCE ? '-voce' + VOCE : (PARLATO && VERO ? '-parlato' : '');
-const VERSIONE = PARLATO ? 'parlato' : VERO ? 'apertura1' : nome;
+// --spot B|C (7/12/2026 14:00, Nicola: «altri 2 video uguali… un po' diversi… solo alimentari»): i due spot fratelli, con la voce parlata sopra le clip vere
+const spi = process.argv.indexOf('--spot');
+const SPOT = spi > 0 ? process.argv[spi + 1] : null;
+if (SPOT && !['B', 'C'].includes(SPOT)) { console.error('--spot vuole B o C'); process.exit(2); }
+if (SPOT && !(VERO && PARLATO)) { console.error('--spot va con: node monta.mjs vero --parlato --spot B|C --clip <cartella> --voce-dir <cartella>'); process.exit(2); }
+const VERSIONE = PARLATO ? (SPOT ? 'spot' + SPOT : 'parlato') : VERO ? 'apertura1' : nome;
 const USCITA = resolve(oi > 0 ? process.argv[oi + 1] : join(QUI, (VERO ? (SEGNAPOSTO ? 'lancio-A-vero-segnaposto' : 'lancio-A-vero') : nome === 'parlato' ? 'lancio-A-parlato' : nome === 'apertura1' ? 'lancio-A-apertura1' : 'lancio-A-apertura3') + SUFFISSO + '.mp4'));
 
 // ——— Quale clip sta sotto ogni inquadratura (versione vera) ———
@@ -88,6 +94,28 @@ const SOTTO = {
   chat:       { scena: 'telefono',  ss: 0.3, v: 0.75 }, // fino alla versione 10
   // 7/12 notte (giudizio della versione 10: «arancio piatto, fermo 4,3 s, cartello dei cantieri»): il cartello è arancio all'84% sopra la via buia con la vetrina accesa
   chatVetrina: { scena: 'portico',  riuso: 'la stessa via, con luci e inquadrature diverse', ss: 0.0, v: 0.78, z: 1.15, px: 1.0, luci: 'vetrina', vicino: [0.04, 1080, 1184] }, // coperta per intero dal cartello arancio della versione approvata
+  // ——— Spot B e C (7/12 14:00): le stesse clip già pagate, altri tratti e altri ritagli. 0,9375 = ogni fotogramma della clip (32 al secondo) è uno del video ———
+  b_serranda: { scena: 'serranda-scende', ss: 0.5, v: 0.9375, sera: 0.45, fino: 2.7 }, // la serranda che scende; dopo 2,75 s le lamelle si incrociano in controluce (collaudi dello spot A)
+  b_divano:   { scena: 'telefono',  ss: 0.1, v: 0.9375, z: 1.15, px: 0.5, py: 0.5, sfoca: [300, 690, 580, 800] }, // sul telefono vero ci sono vestiti: sfocati
+  b_riapri:   { scena: 'serranda-sale', ss: 0.0, v: 0.9375 }, // la mattina dopo: la serranda sale
+  b_prepari:  { scena: 'banco',     ss: 0.2, v: 0.9375, z: 1.15, py: 1 },
+  b_portiamo: { scena: 'sacchetto', ss: 0.0, v: 0.9375, z: 1.2, py: 0.6, sera: 0.35 },
+  b_chiusa:   { scena: 'portico',   riuso: 'la stessa via buia con la vetrina accesa, poi sotto il cartello', ss: 1.2, v: 0.9375, z: 1.15, px: 1.0, luci: 'vetrina', vicino: [0.1, 1080, 1184] },
+  b_dieci:    { scena: 'bottega',   ss: 0.1, v: 0.9375, z: 1.3, py: 0.75, spingi: 0.03, sfuma: 5 },
+  b_nonvendi: { scena: 'gennaio',   ss: 0.3, v: 0.9375, z: 1.1, spingi: 0.04, sera: 1 },
+  b_pagina:   { scena: 'vetrina',   ss: 0.2, v: 0.9375, z: 1.1, sfuma: 8, spingi: 0.09 },
+  b_clienti:  { scena: 'banco',     ss: 1.2, v: 0.9375, z: 1.3, py: 0.9, sfuma: 3 },
+  b_chat:     { scena: 'portico',   riuso: 'la stessa via buia con la vetrina accesa, poi sotto il cartello', ss: 0.0, v: 0.78, z: 1.15, px: 1.0, luci: 'vetrina', vicino: [0.04, 1080, 1184] },
+  c_spesa:    { scena: 'telefono',  ss: 0.1, v: 0.9375, z: 1.15, px: 0.5, py: 0.5, sfoca: [300, 690, 580, 800] },
+  c_prodotti: { scena: 'bottega',   riuso: 'la stessa bottega: prima stretta sul pane del banco, poi tutta la porta', ss: 1.2, v: 0.9375, z: 1.6, px: 0.71, py: 0.6 },
+  c_botteghe: { scena: 'vetrina',   ss: 0.2, v: 0.9375, z: 1.1, sfuma: 8, spingi: 0.09 },
+  c_prepari:  { scena: 'banco',     ss: 0.1, v: 0.9375, z: 1.15, py: 1 },
+  c_portiamo: { scena: 'sacchetto', ss: 0.0, v: 0.9375, z: 1.2, py: 0.6, sera: 0.35 },
+  c_bottega:  { scena: 'bottega',   riuso: 'la stessa bottega: prima stretta sul pane del banco, poi tutta la porta', ss: 0.0, v: 0.9375, z: 1.05, spingi: 0.03 },
+  c_zero:     { scena: 'gennaio',   ss: 0.3, v: 0.9375, z: 1.1, spingi: 0.04, sera: 1 },
+  c_dieci:    { scena: 'banco',     ss: 1.45, v: 0.9375, z: 1.15, py: 1 },
+  c_clienti:  { scena: 'sacchetto', ss: 1.45, v: 0.9375, z: 1.3, py: 0.55, sera: 0.35, sfuma: 3 },
+  c_chat:     { scena: 'portico',   ss: 0.0, v: 0.78, z: 1.15, px: 1.0, luci: 'vetrina', vicino: [0.04, 1080, 1184] },
 };
 // Tempi delle luci che non dipendono dalla voce, in secondi dall'inizio dell'inquadratura: il gancio di via1, la riaccensione di via3 su «MyCity».
 const CLAC_DB = -15; // 7/12 00:15: a −13 il clac della prima luce faceva il picco vero del video (−1,03 dBTP, collaudo della versione 9) // 6/12 notte: coi tempi di Fibonacci i «clac» cadono sulla voce e il picco saliva a −0,2 dBTP, costringendo ad abbassare tutto (−15,6 LUFS). Erano −9 dB
@@ -138,7 +166,7 @@ const vicino = ([k, cx, cy]) => `,scale=2160:3840:flags=lanczos,zoompan=z='1+${k
 // più scura, meno colore, un po' di blu nelle ombre e nei mezzitoni. Provato sul portico innevato: da giorno bianco a sera fredda.
 const sera = (k) => `,eq=brightness=${(-0.16 * k).toFixed(3)}:saturation=${(1 - 0.35 * k).toFixed(3)}:gamma=${(1 - 0.18 * k).toFixed(3)},colorbalance=rs=${(-0.08 * k).toFixed(3)}:bs=${(0.12 * k).toFixed(3)}:rm=${(-0.06 * k).toFixed(3)}:bm=${(0.09 * k).toFixed(3)}:rh=${(-0.04 * k).toFixed(3)}:bh=${(0.05 * k).toFixed(3)}`;
 const spingi = (k) => `scale=2160:3840:flags=lanczos,zoompan=z='1+${k}*on/30':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,`;
-const TMP = join(QUI, '_tmp-' + nome + (SEGNAPOSTO ? '-sp' : '') + (PARLATO && VERO ? '-parlato' : '')); mkdirSync(TMP, { recursive: true });
+const TMP = join(QUI, '_tmp-' + nome + (SEGNAPOSTO ? '-sp' : '') + (PARLATO && VERO ? '-parlato' : '') + (SPOT ? '-spot' + SPOT : '')); mkdirSync(TMP, { recursive: true });
 const FPS = 30;
 const VO = join(STUDIO, 'voci/mc-2026-12-07-campagna' + (VOCE ? '-voce' + VOCE : ''));
 const FILE = { f0: `${VO}/0.mp3`, f1: `${VO}/1.mp3`, f2: `${VO}/2.mp3`, f3: `${VO}/3.mp3`, f4: `${VO}/4.mp3`, f5: `${VO}/5.mp3`, f6: `${VO}/6.mp3`, f7: `${VO}/7.mp3`,
@@ -155,7 +183,7 @@ await page.evaluate(async () => { await Promise.all(['800 50px Fraunces', '900 5
 if (VERO) await page.evaluate(() => window.setVero(true));
 let piano = await page.evaluate((n) => window.versione(n), VERSIONE);
 let LUCI2 = null, SILENZIO = null, CLAC_EXTRA = []; // SILENZIO = [inizio, fine] del secondo senza voce (copione 6): lì la musica scende
-if (PARLATO) {
+if (PARLATO && !SPOT) {
   // Il video segue la voce: ogni inquadratura comincia 0,1 s prima della sua frase (il taglio un attimo prima della parola si legge meglio).
   // via2 parte 0,25 s prima di «queste»: la voce comincia dalle luci, quindi il primo taglio cade comunque entro 2,5 s; le tre vetrine si spengono su «si spengono».
   const B = JSON.parse(readFileSync(join(dirname(FILE.intera), 'battute.json'), 'utf8')).battute;
@@ -255,6 +283,35 @@ if (PARLATO) {
   if (parla('Scrivici')) SILENZIO.push([parla('Sei tu') ? fineDi('Sei tu') + 0.05 : quando('Scrivici') - 0.25, fineDi('Scrivici'), 0.3]);
   piano = await page.evaluate(([n, a, l, k]) => window.versione(n, a, l, k), [VERSIONE, durate, luciVia2, tempi]);
   console.log('voce parlata: inquadrature', durate, 'luci via2', luciVia2);
+}
+// ——— Spot B e C: la stessa regola dello spot A (ogni inquadratura parte 0,1 s prima della sua frase), senza i casi speciali della via che si spegne ———
+if (PARLATO && SPOT) {
+  const B = JSON.parse(readFileSync(join(dirname(FILE.intera), 'battute.json'), 'utf8')).battute;
+  const quando = (chi) => { for (const b of B) { if (b.punti && chi in b.punti) return b.punti[chi]; if (b.testo.startsWith(chi)) return b.t; } throw new Error('Nella voce parlata manca: ' + chi + ' (i punti dentro una frase vanno nel copione, campo "punti", poi parlato.py e ritocca-voce.py)'); };
+  const fineDi = (chi) => { const b = B.find((x) => x.testo.startsWith(chi)); if (!b) throw new Error('Nella voce parlata manca: ' + chi); return b.fine; };
+  const AGG = {
+    B: [['b_serranda', null], ['b_divano', 'Dal divano'], ['b_riapri', 'Quando riapri'], ['b_prepari', 'lo prepari'], ['b_portiamo', 'Glielo'], ['b_chiusa', 'Hai venduto'],
+      ['b_dieci', 'Su quell'], ['b_nonvendi', 'Se non vendi'], ['b_pagina', 'La tua pagina'], ['b_clienti', 'I clienti'], ['b_chat', 'Scrivici']],
+    C: [['c_spesa', null], ['c_prodotti', 'Il pane'], ['c_botteghe', 'Può prenderli'], ['c_prepari', 'Tu prepari'], ['c_portiamo', 'noi portiamo'], ['c_bottega', 'Nel suo ordine'],
+      ['c_zero', 'Entrare'], ['c_dieci', 'Se vendi'], ['c_clienti', 'I clienti'], ['c_chat', 'Scrivici']],
+  }[SPOT];
+  const fr = (x) => Math.round(x * FPS) / FPS;
+  const t0 = AGG.map(([, chi, anticipo]) => fr(chi ? quando(chi) + (anticipo ?? -0.1) : 0));
+  // il cartello resta 2,3 s dopo l'ultima parola, come nello spot A: a video muto è l'unico punto dove si vede cosa fare
+  const fine = fr(B[B.length - 1].fine + 2.3);
+  const durate = Object.fromEntries(AGG.map(([id], i) => [id, +((i + 1 < t0.length ? t0[i + 1] : fine) - t0[i]).toFixed(4)]));
+  for (const [id, d] of Object.entries(durate)) if (d < 0.6) throw new Error(`L'inquadratura ${id} durerebbe ${d} s: sotto 0,6 s non si legge niente`);
+  const rel = (chi, id, a = 0) => +(quando(chi) + a - t0[AGG.findIndex(([k]) => k === id)]).toFixed(3);
+  const tempi = SPOT === 'B'
+    ? { signora: rel('una signora', 'b_divano', -0.05), ordina: rel('ordina da te', 'b_divano'), ora: rel('all\'ora', 'b_portiamo'), chiusa: rel('a serranda chiusa', 'b_chiusa', -0.05),
+        dieci: rel('il dieci', 'b_dieci', -0.05), foto: rel('con le tue foto', 'b_pagina'), nicola: rel('qui in privato', 'b_chat', -0.1), poi: rel('Poi decidi', 'b_chat', -0.05) }
+    : { frutta: rel('la frutta', 'c_prodotti', -0.05), caffe: rel('il caffè', 'c_prodotti', -0.05), vino: rel('il vino', 'c_prodotti', -0.05), ordine: rel('in un ordine solo', 'c_botteghe'),
+        bottega: rel('la tua bottega', 'c_bottega', -0.05), nonvendi: rel('Se non vendi', 'c_zero', -0.05), dieci: rel('il dieci', 'c_dieci', -0.05), suquell: rel('su quell\'ordine', 'c_dieci'),
+        nicola: rel('qui in privato', 'c_chat', -0.1), poi: rel('Poi decidi', 'c_chat', -0.05) };
+  // sotto la chiamata finale la musica resta 3 dB giù, come nello spot A (la frase meno sopra la musica era proprio quella)
+  SILENZIO = [[quando('Scrivici') - 0.25, fineDi('Poi decidi'), 0.3]];
+  piano = await page.evaluate(([n, a, l, k]) => window.versione(n, a, l, k), [VERSIONE, durate, null, tempi]);
+  console.log('spot ' + SPOT + ': inquadrature', durate, 'tempi', tempi);
 }
 if (VOCE) {
   // ogni voce deve finire prima che parta la successiva, con 0,25 s d'aria: se non ci sta, si allungano in proporzione

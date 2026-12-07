@@ -302,6 +302,57 @@ html,body{background:#000;overflow:hidden}
         : T('Quella accesa?', tl, { top: 292, h: 400, size: 112, ev: [1], fisso: true, sotto: 'Sei tu.', sottoSize: 110, colSotto: K.amb, sottoDa: tu })); }, // copione 6: la domanda dell'inizio si chiude qui
     chat: (tl) => `<div class="abs" style="inset:0;transform:scale(${(1 + 0.005 * Math.min(tl, 4)).toFixed(4)})">${SH.chat(tl, true)}</div>`, // avvicinamento lento ma con un tetto (+2% al massimo, 6/12 notte: col +1,2% al secondo il fumetto usciva dalla zona sicura e arrivava a 8 px dalla riga d'onestà); con un avvicinamento lento, che non resti un fermo immagine; il cartello arancio della versione approvata: sul telefono vero c'erano vestiti, e il marchio torna a colori
   };
+  // ——— Spot B e C (7/12/2026 14:00, Nicola: «altri 2 video uguali, con l'obiettivo di essere dei spot… solo alimentari: panificio, frutta e verdura, caffè, vino») ———
+  // Stesse clip, stessi colori, stessa chiusura dello spot A; storie diverse. I tempi (CUR.tempi) li calcola monta.mjs --spot B|C dalle frasi della voce.
+  // Il primo secondo dice a chi parla, come nello spot A («Hai un'attività a Piacenza?»): qui «bottega», perché i due spot cercano solo alimentari.
+  const gancioBottega = `<div class="abs" style="left:40px;right:40px;top:290px;text-align:center;font:800 66px Fraunces;color:#F4BC53;letter-spacing:-.01em;white-space:nowrap;${ombraV}">Hai una bottega a Piacenza?</div>`;
+  const tS = () => (CUR && CUR.tempi) || {};
+  // una notifica con titolo e riga sotto (quella dello spot A dice sempre «Nuovo ordine · MyCity · adesso»)
+  const avviso = (t, titolo, riga, top = 560) => t < 0 ? '' : `<div class="abs" style="left:150px;right:150px;top:${(top - 40 * (1 - back(t / 0.3))).toFixed(1)}px;height:130px;border-radius:30px;background:rgba(251,247,240,.96);box-shadow:0 14px 40px rgba(0,0,0,.45);display:flex;align-items:center;gap:26px;padding:0 34px;opacity:${cl(t / 0.12).toFixed(2)}"><div style="width:70px;height:70px;border-radius:18px;background:${K.terra};display:flex;align-items:center;justify-content:center;font:900 40px Fraunces;color:${K.crema}">M</div><div><div style="font:800 40px Inter;color:${K.ink}">${titolo}</div><div style="font:600 32px Inter;color:rgba(44,42,40,.62)">${riga}</div></div></div>`;
+  // l'ordine di una cliente da più botteghe (spot C): solo tipi di bottega, nessun nome di negozio, nessun prezzo
+  const ORDINE_C = [['Forno', 'pane', K.terra], ['Frutta e verdura', 'frutta', '#5A7C42'], ['Torrefazione', 'caffè', '#7A4E2D'], ['Enoteca', 'vino', '#8C2F39']];
+  const ordineMulti = (tl, unoDa) => {
+    const e0 = ease((tl - 0.05) / 0.3);
+    const righe = ORDINE_C.map(([b, cosa, c], i) => { const e = ease((tl - 0.25 - i * 0.18) / 0.25);
+      return `<div style="display:flex;align-items:center;gap:22px;height:104px;padding:0 34px;border-top:2px solid #EFE6D8;opacity:${e.toFixed(2)};transform:translateX(${((1 - e) * -60).toFixed(0)}px)"><div style="width:30px;height:30px;border-radius:15px;background:${c};flex:none"></div><div style="flex:1;font:800 48px Fraunces;color:${K.ink};white-space:nowrap">${b}</div><div style="font:700 40px Inter;color:${K.muto}">${cosa}</div></div>`; }).join('');
+    const eu = unoDa == null ? 0 : ease((tl - unoDa) / 0.25);
+    return `<div class="abs" style="left:130px;right:130px;top:600px;border-radius:56px;background:${K.crema};box-shadow:0 30px 70px rgba(0,0,0,.45);border:14px solid #1d1b1a;overflow:hidden;opacity:${e0.toFixed(2)};transform:translateY(${((1 - e0) * 80).toFixed(0)}px)">`
+      + `<div style="height:104px;display:flex;align-items:center;justify-content:center;font:800 56px Fraunces;color:${K.ink}">Il suo ordine</div>${righe}`
+      + `<div style="height:116px;display:flex;align-items:center;justify-content:center;border-top:2px solid #EFE6D8"><div style="background:${K.terra};color:#fff;font:800 42px Inter;padding:14px 32px;border-radius:40px;opacity:${eu.toFixed(2)};transform:scale(${(0.8 + 0.2 * eu).toFixed(3)})">Un ordine solo, una consegna</div></div></div>`;
+  };
+  // «Il pane, la frutta, il caffè, il vino.»: una parola per volta, quando la voce la dice
+  const parolaLista = (tl, voci) => voci.map(([w, da, ev], i) => { const x = (tl - da) / 0.22, e = back(x);
+    return `<div class="abs" style="left:0;right:0;top:${300 + i * 128}px;text-align:center;font:800 112px Fraunces;letter-spacing:-.02em;line-height:1;color:${ev ? K.amb : K.crema};${ombraV};opacity:${cl(x * 2.4).toFixed(2)};transform:translateY(${((1 - e) * 50).toFixed(1)}px)">${w}</div>`; }).join('');
+  // il cartello finale degli spot B e C: come quello dello spot A, con la riga in fondo che la voce dice («Poi decidi tu.»)
+  const chatSpot = (tl) => { const tm = tS(); return `<div class="abs" style="inset:0;transform:scale(${(1 + 0.005 * Math.min(tl, 4)).toFixed(4)})">` + fondo('rgba(192,73,44,.84)') + righe(K.crema, .08) + disco(K.terraS, -140, 1000, 800, .5, tl) + marchio(tl) + chat(tl)
+      + testo('Scrivici la parola | “ENTRO”', tl, { top: 790, h: 300, size: 100, ev: [3], sotto: 'In privato: ti rispondiamo noi.', sottoSize: 56, colSotto: K.crema, sottoDa: tm.nicola ?? 0.6, sottoIn: 0.25 })
+      + `<div class="abs" style="left:0;right:0;top:1100px;text-align:center;font:800 54px Fraunces;color:rgba(251,247,240,.97);opacity:${ease((tl - (tm.poi ?? 1.5)) / 0.3).toFixed(2)}">Poi decidi tu.</div></div>`; };
+  Object.assign(SHV, {
+    // ——— Spot B: «Hai venduto a serranda chiusa» ———
+    b_serranda: (tl) => banda(292, 420) + gancioBottega + T('Hai appena abbassato | la serranda.', tl, { top: 400, h: 300, size: 96, ev: [4] }),
+    b_divano: (tl) => { const tm = tS(); return scrim(0.15) + banda(292, 330) + T('Dal divano, | una signora ordina da te.', tl, { top: 292, h: 300, size: 90, ev: [5, 6], poi: [2, tm.signora ?? 0.7] }) + avviso(tl - (tm.ordina ?? 1.5), 'Nuovo ordine', 'MyCity · adesso', 680); }, // la frase va su tre righe (fino a 600 px): la notifica sta sotto, a 680
+    b_riapri: (tl) => banda(292, 250) + T('Quando riapri,', tl, { top: 292, h: 250, size: 110, ev: [1] }),
+    b_prepari: (tl) => banda(292, 250) + T('lo prepari tu.', tl, { top: 292, h: 250, size: 110, ev: [2] }),
+    b_portiamo: (tl) => { const tm = tS(); return banda(292, 300) + T('Glielo | portiamo noi,', tl, { top: 292, h: 300, size: 100, ev: [2], sotto: 'all’ora che ha scelto lei.', sottoSize: 62, colSotto: K.crema, sottoDa: (tm.ora ?? 0.9) - 0.15, sottoIn: 0.2 }); },
+    // la via buia con una vetrina sola accesa, come «Quella accesa? Sei tu.» dello spot A: chiuso per tutti, aperto su MyCity
+    b_chiusa: (tl) => { const tm = tS(); return `<div class="abs" style="inset:0;background:radial-gradient(ellipse 270px 420px at 985px 1160px,rgba(14,8,10,0) 0%,rgba(14,8,10,0) 55%,rgba(14,8,10,.64) 100%)"></div>` + banda(292, 300) + T('Hai venduto | a serranda chiusa.', tl, { top: 292, h: 300, size: 100, ev: [3, 4], poi: [2, tm.chiusa ?? 0.5] }); },
+    b_dieci: (tl) => { const d = tS().dieci ?? 1.4; return scrim(0.42) + banda(292, 230) + T('Su quell’ordine,', tl, { top: 292, h: 230, size: 100 }) + (tl >= d ? numeroV('10%', tl - d, 360, 500) + banda(1010, 160) + T('di commissione', tl - d, { top: 1010, h: 160, size: 96 }) : ''); },
+    b_nonvendi: (tl) => scrim(0.25) + banda(900, 330) + T('Se non vendi, | non paghi.', tl, { top: 900, h: 330, size: 110, ev: [3, 4] }),
+    b_pagina: (tl) => { const tm = tS(); return scrim(0.5) + '<div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(14,8,10,0) 40%,rgba(14,8,10,.38) 72%,rgba(14,8,10,.45) 100%)"></div>' + banda(280, 300) + paginaFatta(tl) + T('La tua pagina | la prepariamo noi,', tl, { top: 280, h: 300, size: 90, ev: [2], sotto: 'con le tue foto.', sottoSize: 60, colSotto: K.crema, sottoDa: (tm.foto ?? 1.6) - 0.2, sottoIn: 0.2 }); },
+    b_clienti: (tl) => scrim(0.38) + lista(tl) + banda(880, 340) + T('I clienti | restano tuoi.', tl, { top: 880, h: 340, size: 104, ev: [3] }),
+    b_chat: chatSpot,
+    // ——— Spot C: «la spesa da più botteghe, in un ordine solo» ———
+    c_spesa: (tl) => scrim(0.15) + banda(292, 300) + gancioBottega + T('Sabato, una cliente | fa la spesa su MyCity.', tl, { top: 370, h: 220, size: 80, ev: [5] }) + schermo(tl),
+    c_prodotti: (tl) => { const tm = tS(); return scrim(0.3) + banda(300, 500) + parolaLista(tl, [['Il pane,', 0.04, true], ['la frutta,', tm.frutta ?? 0.6], ['il caffè,', tm.caffe ?? 0.9], ['il vino.', tm.vino ?? 1.3]]); },
+    c_botteghe: (tl) => { const tm = tS(); return scrim(0.5) + banda(292, 280) + ordineMulti(tl, (tm.ordine ?? 1.5) - 0.1) + T('Può prenderli | da più botteghe,', tl, { top: 292, h: 280, size: 92, ev: [3, 4], sotto: 'in un ordine solo.', sottoSize: 60, colSotto: K.crema, sottoDa: (tm.ordine ?? 1.5) - 0.2, sottoIn: 0.2 }); },
+    c_prepari: (tl) => banda(292, 250) + T('Tu prepari | la tua parte,', tl, { top: 292, h: 250, size: 104, ev: [0] }),
+    c_portiamo: (tl) => banda(292, 250) + T('noi portiamo tutto.', tl, { top: 292, h: 250, size: 108, ev: [0] }),
+    c_bottega: (tl) => { const tm = tS(); return banda(292, 400) + T('Nel suo ordine | può esserci anche | la tua bottega.', tl, { top: 292, h: 400, size: 92, ev: [7, 8], poi: [6, tm.bottega ?? 1.7] }); },
+    c_zero: (tl) => { const tm = tS(), n = tm.nonvendi ?? 1.7; return scrim(0.3) + banda(292, 250) + T('Entrare | non costa niente.', tl, { top: 292, h: 250, size: 100, ev: [2, 3] }) + (tl >= n - 0.05 ? banda(900, 330) + T('Se non vendi, | non paghi.', tl - n, { top: 900, h: 330, size: 110, ev: [3, 4] }) : ''); },
+    c_dieci: (tl) => { const tm = tS(), d = tm.dieci ?? 0.5; return scrim(0.5) + banda(292, 360) + T('Se vendi, | il 10%', tl, { top: 292, h: 360, size: 104, ev: [3], poi: [2, d], sotto: 'su quell’ordine.', sottoSize: 64, colSotto: K.crema, sottoDa: (tm.suquell ?? 1.2) - 0.15, sottoIn: 0.2 }); },
+    c_clienti: (tl) => scrim(0.38) + lista(tl) + banda(880, 340) + T('I clienti | restano tuoi.', tl, { top: 880, h: 340, size: 104, ev: [3] }),
+    c_chat: chatSpot,
+  });
   window.setVero = (on) => { window.VERO = !!on; const c = on ? 'transparent' : '#000'; document.documentElement.style.background = c; document.body.style.background = c; };
 
   // ——— Il montaggio: quante inquadrature, quanto durano, dove entra ogni voce ———
@@ -315,6 +366,9 @@ html,body{background:#000;overflow:hidden}
     // Dalla seconda riunione (5/12 sera) il copione di 14 frasi: il mese vuoto ha la sua inquadratura, le consegne di Nicola pure; i clienti di sempre e «restano tuoi» stanno insieme.
     // (Il copione delle 12 frasi delle 17:15 è nel commit 658bbeced.)
     parlato: { seq: ['via1', 'via2', 'mesevuoto', 'serranda1', 'negozio', 'via3', 'via4', 'luna', 'pagina', 'consegne', 'zero', 'nonvendi', 'dieci', 'clienti', 'via5', 'chat'], durate: D, voci: { via1: ['intera', 0] } },
+    // spot B e C (7/12 14:00): le durate le dà monta.mjs --spot B|C, una voce sola dall'inizio
+    spotB: { seq: ['b_serranda', 'b_divano', 'b_riapri', 'b_prepari', 'b_portiamo', 'b_chiusa', 'b_dieci', 'b_nonvendi', 'b_pagina', 'b_clienti', 'b_chat'], durate: {}, voci: { b_serranda: ['intera', 0] } },
+    spotC: { seq: ['c_spesa', 'c_prodotti', 'c_botteghe', 'c_prepari', 'c_portiamo', 'c_bottega', 'c_zero', 'c_dieci', 'c_clienti', 'c_chat'], durate: {}, voci: { c_spesa: ['intera', 0] } },
     apertura3: {
       // come A dalla serranda in poi; la pagina (inq. 13) si toglie, la voce 5 si taglia dopo «noi.»
       seq: ['nonho', 'infatti', 'serranda1', 'serranda2', 'via3', 'via4', 'luna', 'zero', 'dieci', 'sacchetto', 'pacco', 'clienti', 'via5', 'chat'],

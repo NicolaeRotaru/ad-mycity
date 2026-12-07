@@ -339,3 +339,24 @@ Il problema principale resta il tono (salto medio 2,7 semitoni, massimo 7,5 su �
 - `monta.mjs`: `CLIENTI` vale `null` se la voce non dice né «Anche dei» né «Anche coi», e allora `clientiDieci` è `null`. Il cartello finale prende la clip da 0,00 a 3,43 s a velocità 0,78: prima finiva la clip e restava un fermo immagine sotto il cartello.
 - Le icone disegnate restano nel codice (`IC`, `icona3`), archiviate e non usate.
 - La dichiarazione dell'AI si sposta alla pubblicazione: l'etichetta «Informazioni sull'AI» di Meta. È da verificare con @legale-privacy prima della firma (AI Act, art. 50).
+
+## Versione 16: le correzioni del collaudo della versione 15 (2026-12-07 13:53)
+
+Il collaudo indipendente della 15 (`giudizi-2026-12-07/collaudo-15.md`) ha detto «non pronto»: tre difetti gravi nati togliendo le due frasi, tutti in punti che nella 14 erano a posto. La 16 li corregge senza registrare niente. Il file è `lancio-A-clip-vere-16-achird.mp4`: 27,0 s, −14,4 LUFS, controllo della forma verde. Il ricontrollo indipendente è in `giudizi-2026-12-07/collaudo-16.md`.
+
+- **Lo «0 €» che saltava** (15,63 s). Senza «Quanto costa?» lo zero veniva disegnato 200 pixel più in alto, e la fascia scura in alto si accendeva di colpo. Ora lo zero resta dov'era e sfuma, e la fascia entra sfumando insieme a «0 € per entrare.».
+- **«La pagina la scriviamo noi.» in anticipo** (0,52 s prima della voce). Il copione 15 non segnava dove comincia «la pagina». Adesso il punto c'è, a 11,11 s, misurato sull'onda e aggiunto con `ritocca-voce.py`; l'audio è identico byte per byte. La scritta parte 0,25 s prima ed entra in 0,2 s.
+- **«Solo sugli ordini da MyCity.» troppo breve** (0,8 s). Ora entra 0,3 s prima di «il dieci», in 0,15 s. La voce non la dice, quindi entrare prima non anticipa niente.
+- **I quattro minori.** «ti ordinano online» entra 0,15 s prima. Il taglio sulla pagina cade 0,04 s prima di «Mandi», così «anche a negozio chiuso.» resta 1,2 s. La voce ha una dissolvenza di 10 millesimi all'attacco, contro il «tic» che si sentiva a ogni giro. Le foto delle schede sono ritagliate dalla clip della bottega a piena risoluzione (1080×1920), non più dalla foto a 720. «Pasticceria» diventa «Panificio», perché i panini non sembravano brioche. Le foto di prima sono in `foto-prodotti/archivio-v15/`.
+
+## Spot B e C: i due fratelli dello spot A (2026-12-07 13:53)
+
+Nicola, 12:33: «creare altri 2 video uguali, con l'obiettivo di essere dei spot… un po' diversi… solo alimentari: panificio, frutta e verdura, caffè, vino». Stesse clip già pagate, stessi colori, stessa chiusura ENTRO; storie diverse. Si montano con:
+
+`node monta.mjs vero --parlato --spot B --clip clip-vere-2026-12-05 --voce-dir prove-voce/voce-spotB-achird --out lancio-B-clip-vere-1-achird.mp4` (e `--spot C` con `voce-spotC-achird`).
+
+- **Spot B, «Hai venduto a serranda chiusa».** La serranda che scende la sera. La signora che ordina dal divano, con «Nuovo ordine». La mattina la serranda sale e il negoziante incarta. Il sacchetto alla porta «all'ora che ha scelto lei». La via buia con la vetrina accesa, come «Sei tu» dello spot A. Poi il 10% con «di commissione», «Se non vendi, non paghi.» sul portico vuoto, la pagina con le foto, i clienti, il cartello ENTRO. Voce in `prove-voce/voce-spotB-achird/`, giudizio d'ascolto 5 su 5.
+- **Spot C, «la spesa da più botteghe».** Una cliente fa la spesa sul telefono. «Il pane, la frutta, il caffè, il vino.» una parola per volta sul banco del pane. La scheda «Il suo ordine» con Forno, Frutta e verdura, Torrefazione, Enoteca e «Un ordine solo, una consegna». Poi chi prepara e chi porta, «la tua bottega» sulla porta della bottega, «Entrare non costa niente. Se non vendi, non paghi.», il 10% «su quell'ordine», i clienti, il cartello. Voce in `prove-voce/voce-spotC-achird/`, giudizio d'ascolto 4,5 su 5.
+- **Il primo secondo** di tutti e due dice «Hai una bottega a Piacenza?», come lo spot A dice «Hai un'attività a Piacenza?».
+- **Onestà.** Nessun nome di negozio, nessun prezzo, nessun tempo di consegna. Nello spot C l'ordine da più botteghe è una possibilità («può»): oggi la bottega vera è una sola. Il vino a domicilio vuole il controllo dell'età: va chiesto al legale prima di pubblicare C.
+- **I punti dentro le frasi** (dove cambia una scritta) sono nei copioni `copione-spotB2-P1.json` e `copione-spotC4-P1.json`, campo `punti`; `parlato.py` e `ritocca-voce.py` rifanno la stessa voce byte per byte.

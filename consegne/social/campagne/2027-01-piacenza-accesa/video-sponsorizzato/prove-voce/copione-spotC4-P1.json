@@ -1,108 +1,112 @@
 {
- "origine": "copione C3 (2026-12-07 13:20). Il C2 (chiamata ai mestieri) prendeva 2 su 5 dal giudizio esterno di Gemini: «freddo, scolastico, volantino». Angolo nuovo, una storia vera come B: la spesa da più botteghe in un ordine solo e una consegna sola (consegna.promessa: 3 euro per il carrello, 1 euro per ogni negozio in più). Tiene i mestieri di Nicola (pane, frutta, caffè, vino) dentro la storia. Non dice che le botteghe ci sono già: dice che nel suo ordine può esserci la tua. Stretto al freno (31,90 s rosso): tolta «Ognuno prepara la sua parte.», «Sabato mattina» → «Sabato». — C4 (2026-12-07 13:22): giudizio esterno di Gemini sul C3, 3,5 su 5: «Da botteghe diverse» faceva credere che ce ne siano già tante → «Può prenderli da più botteghe»; il 10% «di cosa?» → «su quell'ordine», come B; rimessa la parte del negoziante: «Tu prepari la tua parte, noi portiamo tutto».",
- "frasi": [
-  "Sabato, una cliente fa la spesa su MyCity.",
-  "Il pane, la frutta, il caffè, il vino.",
-  "Può prenderli da più botteghe, in un ordine solo.",
-  "Tu prepari la tua parte, noi portiamo tutto.",
-  "Nel suo ordine può esserci anche la tua bottega.",
-  "Entrare non costa niente. Se non vendi, non paghi.",
-  "Se vendi, il dieci per cento su quell'ordine.",
-  "I clienti restano tuoi.",
-  "Scrivici la parola ENTRO, qui in privato.",
-  "Poi decidi tu."
- ],
- "via": [],
- "pausa": {
-  "Sabato, una cliente fa la spesa su MyCity.": 0.42,
-  "Il pane, la frutta, il caffè, il vino.": 0.32,
-  "Può prenderli da più botteghe, in un ordine solo.": 0.42,
-  "Tu prepari la tua parte, noi portiamo tutto.": 0.47,
-  "Nel suo ordine può esserci anche la tua bottega.": 0.47,
-  "Entrare non costa niente. Se non vendi, non paghi.": 0.42,
-  "Se vendi, il dieci per cento su quell'ordine.": 0.42,
-  "I clienti restano tuoi.": 0.47,
-  "Scrivici la parola ENTRO, qui in privato.": 0.32,
-  "Poi decidi tu.": 0.1
- },
- "pausa_base": 0.14,
- "punti": {
-  "il pane": "Il pane, la frutta, il caffè, il vino.",
-  "la frutta": "Il pane, la frutta, il caffè, il vino.",
-  "il caffè": "Il pane, la frutta, il caffè, il vino.",
-  "il vino": "Il pane, la frutta, il caffè, il vino.",
-  "in un ordine solo": "Può prenderli da più botteghe, in un ordine solo.",
-  "noi portiamo": "Tu prepari la tua parte, noi portiamo tutto.",
-  "la tua bottega": "Nel suo ordine può esserci anche la tua bottega.",
-  "il dieci": "Se vendi, il dieci per cento su quell'ordine.",
-  "la parola ENTRO": "Scrivici la parola ENTRO, qui in privato."
- },
- "regia": {
-  "Sabato, una cliente fa la spesa su MyCity.": "una cosa vera detta piano, a tono medio, come un racconto al banco",
-  "Il pane, la frutta, il caffè, il vino.": "la merce detta piano, una cosa dopo l'altra, si chiude in basso sul vino: è la spesa, non una pubblicità",
-  "Può prenderli da più botteghe, in un ordine solo.": "pratico, «in un ordine solo» si sente",
-  "Tu prepari la tua parte, noi portiamo tutto.": "rassicurante, due metà alla pari",
-  "Nel suo ordine può esserci anche la tua bottega.": "calda, il cuore dello spot: piena, verso il basso, mai trionfale",
-  "Entrare non costa niente. Se non vendi, non paghi.": "due fatti piatti, senza enfasi",
-  "Se vendi, il dieci per cento su quell'ordine.": "franca, stesso volume, «su quell'ordine» chiaro",
-  "I clienti restano tuoi.": "calma",
-  "Scrivici la parola ENTRO, qui in privato.": "come un messaggio a un amico: ENTRO detto normale, «qui in privato» si sente",
-  "Poi decidi tu.": "caldo, verso il basso"
- },
- "stile_voce_proposto": "### NOTE DI REGIA (da non leggere)\nUna persona di Piacenza che racconta a un negoziante che conosce come fa la spesa una sua cliente, al banco, tutto di fila: niente narratore, niente teatro, niente pubblicità. Voce calda e costante, stesso volume dall'inizio alla fine, nessuna frase gridata e nessun salto di tono. Ritmo svelto ma sciolto, pause brevi e regolari. Nessuna frase lenta o cupa. «Sabato, una cliente fa la spesa su MyCity.»: una cosa vera detta piano, a tono medio, come un racconto al banco. «Il pane, la frutta, il caffè, il vino.»: la merce detta piano, una cosa dopo l'altra, si chiude in basso sul vino: è la spesa, non una pubblicità. «Può prenderli da più botteghe, in un ordine solo.»: pratico, «in un ordine solo» si sente. «Tu prepari la tua parte, noi portiamo tutto.»: rassicurante, due metà alla pari. «Nel suo ordine può esserci anche la tua bottega.»: calda, il cuore dello spot: piena, verso il basso, mai trionfale. «Entrare non costa niente. Se non vendi, non paghi.»: due fatti piatti, senza enfasi. «Se vendi, il dieci per cento su quell'ordine.»: franca, stesso volume, «su quell'ordine» chiaro. «I clienti restano tuoi.»: calma. «Scrivici la parola ENTRO, qui in privato.»: come un messaggio a un amico: ENTRO detto normale, «qui in privato» si sente. «Poi decidi tu.»: caldo, verso il basso. Italiano.\n#### TRASCRIZIONE (leggi solo questo)\n",
- "confini": [
-  [
-   0.0,
-   2.104
+  "origine": "copione C3 (2026-12-07 13:20). Il C2 (chiamata ai mestieri) prendeva 2 su 5 dal giudizio esterno di Gemini: «freddo, scolastico, volantino». Angolo nuovo, una storia vera come B: la spesa da più botteghe in un ordine solo e una consegna sola (consegna.promessa: 3 euro per il carrello, 1 euro per ogni negozio in più). Tiene i mestieri di Nicola (pane, frutta, caffè, vino) dentro la storia. Non dice che le botteghe ci sono già: dice che nel suo ordine può esserci la tua. Stretto al freno (31,90 s rosso): tolta «Ognuno prepara la sua parte.», «Sabato mattina» → «Sabato». — C4 (2026-12-07 13:22): giudizio esterno di Gemini sul C3, 3,5 su 5: «Da botteghe diverse» faceva credere che ce ne siano già tante → «Può prenderli da più botteghe»; il 10% «di cosa?» → «su quell'ordine», come B; rimessa la parte del negoziante: «Tu prepari la tua parte, noi portiamo tutto».",
+  "frasi": [
+    "Sabato, una cliente fa la spesa su MyCity.",
+    "Il pane, la frutta, il caffè, il vino.",
+    "Può prenderli da più botteghe, in un ordine solo.",
+    "Tu prepari la tua parte, noi portiamo tutto.",
+    "Nel suo ordine può esserci anche la tua bottega.",
+    "Entrare non costa niente. Se non vendi, non paghi.",
+    "Se vendi, il dieci per cento su quell'ordine.",
+    "I clienti restano tuoi.",
+    "Scrivici la parola ENTRO, qui in privato.",
+    "Poi decidi tu."
   ],
-  [
-   2.605,
-   4.551
-  ],
-  [
-   4.981,
-   7.493
-  ],
-  [
-   8.038,
-   10.341
-  ],
-  [
-   10.854,
-   13.261
-  ],
-  [
-   13.955,
-   16.917
-  ],
-  [
-   17.492,
-   19.204
-  ],
-  [
-   19.839,
-   20.896
-  ],
-  [
-   21.335,
-   23.404
-  ],
-  [
-   23.766,
-   24.387
-  ]
- ],
- "scelta_presa": "C1 (Achird, 2026-12-07; ascolto Gemini flash-lite 4,5 su 5). «Ti rispondiamo noi.» non è detta: resta scritta sul cartello (monta.mjs, RISPOSTA_SCRITTA).",
- "ritocchi": {
-  "uniforma": {
-   "max_db": 4
+  "via": [],
+  "pausa": {
+    "Sabato, una cliente fa la spesa su MyCity.": 0.42,
+    "Il pane, la frutta, il caffè, il vino.": 0.32,
+    "Può prenderli da più botteghe, in un ordine solo.": 0.42,
+    "Tu prepari la tua parte, noi portiamo tutto.": 0.47,
+    "Nel suo ordine può esserci anche la tua bottega.": 0.47,
+    "Entrare non costa niente. Se non vendi, non paghi.": 0.42,
+    "Se vendi, il dieci per cento su quell'ordine.": 0.42,
+    "I clienti restano tuoi.": 0.47,
+    "Scrivici la parola ENTRO, qui in privato.": 0.32,
+    "Poi decidi tu.": 0.1
   },
-  "comprimi": {
-   "sopra_db": 4,
-   "rapporto": 2.5
+  "pausa_base": 0.14,
+  "punti": {
+    "il pane": "Il pane, la frutta, il caffè, il vino.",
+    "la frutta": "Il pane, la frutta, il caffè, il vino.",
+    "il caffè": "Il pane, la frutta, il caffè, il vino.",
+    "il vino": "Il pane, la frutta, il caffè, il vino.",
+    "in un ordine solo": "Può prenderli da più botteghe, in un ordine solo.",
+    "noi portiamo": "Tu prepari la tua parte, noi portiamo tutto.",
+    "la tua bottega": "Nel suo ordine può esserci anche la tua bottega.",
+    "il dieci": "Se vendi, il dieci per cento su quell'ordine.",
+    "la parola ENTRO": "Scrivici la parola ENTRO, qui in privato.",
+    "fa la spesa": "Sabato, una cliente fa la spesa su MyCity.",
+    "Se non vendi": "Entrare non costa niente. Se non vendi, non paghi.",
+    "su quell'ordine": "Se vendi, il dieci per cento su quell'ordine.",
+    "qui in privato": "Scrivici la parola ENTRO, qui in privato."
   },
-  "punti": [],
-  "perche": "come la voce della versione 15 dello spot A"
- },
- "pausa_nota": "pause +0,12 s rispetto al copione: la voce Achird stava a 22 s, c'è aria (come la voce della versione 15 dello spot A)"
+  "regia": {
+    "Sabato, una cliente fa la spesa su MyCity.": "una cosa vera detta piano, a tono medio, come un racconto al banco",
+    "Il pane, la frutta, il caffè, il vino.": "la merce detta piano, una cosa dopo l'altra, si chiude in basso sul vino: è la spesa, non una pubblicità",
+    "Può prenderli da più botteghe, in un ordine solo.": "pratico, «in un ordine solo» si sente",
+    "Tu prepari la tua parte, noi portiamo tutto.": "rassicurante, due metà alla pari",
+    "Nel suo ordine può esserci anche la tua bottega.": "calda, il cuore dello spot: piena, verso il basso, mai trionfale",
+    "Entrare non costa niente. Se non vendi, non paghi.": "due fatti piatti, senza enfasi",
+    "Se vendi, il dieci per cento su quell'ordine.": "franca, stesso volume, «su quell'ordine» chiaro",
+    "I clienti restano tuoi.": "calma",
+    "Scrivici la parola ENTRO, qui in privato.": "come un messaggio a un amico: ENTRO detto normale, «qui in privato» si sente",
+    "Poi decidi tu.": "caldo, verso il basso"
+  },
+  "stile_voce_proposto": "### NOTE DI REGIA (da non leggere)\nUna persona di Piacenza che racconta a un negoziante che conosce come fa la spesa una sua cliente, al banco, tutto di fila: niente narratore, niente teatro, niente pubblicità. Voce calda e costante, stesso volume dall'inizio alla fine, nessuna frase gridata e nessun salto di tono. Ritmo svelto ma sciolto, pause brevi e regolari. Nessuna frase lenta o cupa. «Sabato, una cliente fa la spesa su MyCity.»: una cosa vera detta piano, a tono medio, come un racconto al banco. «Il pane, la frutta, il caffè, il vino.»: la merce detta piano, una cosa dopo l'altra, si chiude in basso sul vino: è la spesa, non una pubblicità. «Può prenderli da più botteghe, in un ordine solo.»: pratico, «in un ordine solo» si sente. «Tu prepari la tua parte, noi portiamo tutto.»: rassicurante, due metà alla pari. «Nel suo ordine può esserci anche la tua bottega.»: calda, il cuore dello spot: piena, verso il basso, mai trionfale. «Entrare non costa niente. Se non vendi, non paghi.»: due fatti piatti, senza enfasi. «Se vendi, il dieci per cento su quell'ordine.»: franca, stesso volume, «su quell'ordine» chiaro. «I clienti restano tuoi.»: calma. «Scrivici la parola ENTRO, qui in privato.»: come un messaggio a un amico: ENTRO detto normale, «qui in privato» si sente. «Poi decidi tu.»: caldo, verso il basso. Italiano.\n#### TRASCRIZIONE (leggi solo questo)\n",
+  "confini": [
+    [
+      0.0,
+      2.104
+    ],
+    [
+      2.605,
+      4.551
+    ],
+    [
+      4.981,
+      7.493
+    ],
+    [
+      8.038,
+      10.341
+    ],
+    [
+      10.854,
+      13.261
+    ],
+    [
+      13.955,
+      16.917
+    ],
+    [
+      17.492,
+      19.204
+    ],
+    [
+      19.839,
+      20.896
+    ],
+    [
+      21.335,
+      23.404
+    ],
+    [
+      23.766,
+      24.387
+    ]
+  ],
+  "scelta_presa": "C1 (Achird, 2026-12-07; ascolto Gemini flash-lite 4,5 su 5). «Ti rispondiamo noi.» non è detta: resta scritta sul cartello (monta.mjs, RISPOSTA_SCRITTA).",
+  "ritocchi": {
+    "uniforma": {
+      "max_db": 4
+    },
+    "comprimi": {
+      "sopra_db": 4,
+      "rapporto": 2.5
+    },
+    "punti": [],
+    "perche": "come la voce della versione 15 dello spot A"
+  },
+  "pausa_nota": "pause +0,12 s rispetto al copione: la voce Achird stava a 22 s, c'è aria (come la voce della versione 15 dello spot A)"
 }

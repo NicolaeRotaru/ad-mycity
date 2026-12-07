@@ -70,20 +70,25 @@
    "t": 1.925,
    "fine": 4.375,
    "punti": {
-    "una signora": 2.615
+    "una signora": 2.615,
+    "ordina da te": 3.35
    }
   },
   {
    "testo": "Quando riapri, lo prepari tu.",
    "t": 4.73,
-   "fine": 6.18
+   "fine": 6.18,
+   "punti": {
+    "lo prepari": 5.52
+   }
   },
   {
    "testo": "Glielo portiamo noi, all'ora che ha scelto lei.",
    "t": 6.485,
    "fine": 8.395,
    "punti": {
-    "noi": 7.37
+    "noi": 7.37,
+    "all'ora": 7.465
    }
   },
   {
@@ -110,7 +115,10 @@
   {
    "testo": "La tua pagina la prepariamo noi, con le tue foto.",
    "t": 15.125,
-   "fine": 17.465
+   "fine": 17.465,
+   "punti": {
+    "con le tue foto": 16.775
+   }
   },
   {
    "testo": "I clienti restano tuoi.",
@@ -122,7 +130,8 @@
    "t": 19.245,
    "fine": 21.465,
    "punti": {
-    "la parola ENTRO": 19.83
+    "la parola ENTRO": 19.83,
+    "qui in privato": 20.775
    }
   },
   {
@@ -188,7 +197,7 @@
   "stanza_db": -24
  },
  "ritocchi": {
-  "da": "/tmp/claude-0/s/797654221231/scratchpad/voceBC/parl-B1",
+  "da": "/tmp/claude-0/s/797654221231/scratchpad/voceBC/parl2-B1",
   "copione": "copione-spotB2-P1.json",
   "chiesti": {
    "uniforma": {

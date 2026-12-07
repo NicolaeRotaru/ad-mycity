@@ -58,7 +58,10 @@
   {
    "testo": "Sabato, una cliente fa la spesa su MyCity.",
    "t": 0.0,
-   "fine": 2.13
+   "fine": 2.13,
+   "punti": {
+    "fa la spesa": 1.045
+   }
   },
   {
    "testo": "Il pane, la frutta, il caffè, il vino.",
@@ -97,14 +100,18 @@
   {
    "testo": "Entrare non costa niente. Se non vendi, non paghi.",
    "t": 13.385,
-   "fine": 16.375
+   "fine": 16.375,
+   "punti": {
+    "Se non vendi": 15.165
+   }
   },
   {
    "testo": "Se vendi, il dieci per cento su quell'ordine.",
    "t": 16.78,
    "fine": 18.53,
    "punti": {
-    "il dieci": 17.335
+    "il dieci": 17.335,
+    "su quell'ordine": 18.005
    }
   },
   {
@@ -117,7 +124,8 @@
    "t": 20.48,
    "fine": 22.25,
    "punti": {
-    "la parola ENTRO": 20.985
+    "la parola ENTRO": 20.985,
+    "qui in privato": 21.625
    }
   },
   {
@@ -183,7 +191,7 @@
   "stanza_db": -24
  },
  "ritocchi": {
-  "da": "/tmp/claude-0/s/797654221231/scratchpad/voceBC/parl-C1",
+  "da": "/tmp/claude-0/s/797654221231/scratchpad/voceBC/parl2-C1",
   "copione": "copione-spotC4-P1.json",
   "chiesti": {
    "uniforma": {
