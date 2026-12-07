@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-12-06 00:09",
+  "aggiornato": "2026-12-07 12:36",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -1268,13 +1268,17 @@
     {
       "id": "negozi.ingresso",
       "nome": "Come entrano i negozi nuovi",
-      "valore": "Dopo l'apertura, 5 o più negozi nuovi a settimana, a partire dal fresco vicino a Pane Quotidiano (frutta e verdura, macelleria, gastronomia). Prima delle visite la squadra mappa tutti i negozi di fresco entro 5 km e li mette in fila per chi conviene di più; ogni settimana dossier completo sulle prime 30 della fila, le più prioritarie (Nicola, 28/11/2026: «30 dossier a settimana di quelli prioritari»; prima erano 10): chi è, cosa vende e a quanto, cosa ci guadagna LUI visto dal suo punto di vista, come convincerlo. Lo fa il flusso n8n «16 · Attività da visitare», ogni lunedì alle 7:10. Dopo l'entrata: numeri ogni settimana a costo zero, esperti ogni mese o subito se il negozio cala. Gli uffici e le aziende vicine partono subito dopo l'apertura. Niente contenuti social per i negozi, per ora.",
-      "fonte": "Nicola, chat all'AD session_01R8112M5D9gpnvNTgCVuTV1, 28/11/2026 verso le 02:25",
-      "aggiornato": "2026-11-28 02:28",
+      "valore": "Per ora entrano su MyCity solo le attività di alimentari: alimentari, panetterie, macellerie, frutta e verdura, gastronomie, pasticcerie, pescherie e negozi bio (Nicola, 7/12/2026: «Al momento inseriamo dentro solo alimentari»). Bar, ristoranti, artigiani e servizi alla persona aspettano. Dopo l'apertura, 5 o più negozi nuovi a settimana, a partire dal fresco vicino a Pane Quotidiano (frutta e verdura, macelleria, gastronomia). Prima delle visite la squadra mappa tutti i negozi di fresco entro 5 km e li mette in fila per chi conviene di più; ogni settimana dossier completo sulle prime 30 della fila, le più prioritarie (Nicola, 28/11/2026: «30 dossier a settimana di quelli prioritari»; prima erano 10): chi è, cosa vende e a quanto, cosa ci guadagna LUI visto dal suo punto di vista, come convincerlo. Lo fa il flusso n8n «16 · Attività da visitare», ogni lunedì alle 7:10. Dopo l'entrata: numeri ogni settimana a costo zero, esperti ogni mese o subito se il negozio cala. Gli uffici e le aziende vicine partono subito dopo l'apertura. Niente contenuti social per i negozi, per ora.",
+      "fonte": "Nicola, chat all'AD session_015BmpnVQoci5tmoGDxosubm, 7/12/2026 (messaggio letto alle 12:28)",
+      "aggiornato": "2026-12-07 12:28",
       "storia": [
         {
           "valore": "Dopo l'apertura, 5 o più negozi nuovi a settimana, a partire dal fresco vicino a Pane Quotidiano (frutta e verdura, macelleria, gastronomia). Prima delle visite la squadra mappa tutti i negozi di fresco entro 5 km e li mette in fila per chi conviene di più; dossier completo sui primi 10: chi è, cosa vende e a quanto, cosa ci guadagna LUI visto dal suo punto di vista, come convincerlo. Dopo l'entrata: numeri ogni settimana a costo zero, esperti ogni mese o subito se il negozio cala. Gli uffici e le aziende vicine partono subito dopo l'apertura. Niente contenuti social per i negozi, per ora.",
           "fino_a": "2026-11-28 02:28"
+        },
+        {
+          "valore": "Dopo l'apertura, 5 o più negozi nuovi a settimana, a partire dal fresco vicino a Pane Quotidiano (frutta e verdura, macelleria, gastronomia). Prima delle visite la squadra mappa tutti i negozi di fresco entro 5 km e li mette in fila per chi conviene di più; ogni settimana dossier completo sulle prime 30 della fila, le più prioritarie (Nicola, 28/11/2026: «30 dossier a settimana di quelli prioritari»; prima erano 10): chi è, cosa vende e a quanto, cosa ci guadagna LUI visto dal suo punto di vista, come convincerlo. Lo fa il flusso n8n «16 · Attività da visitare», ogni lunedì alle 7:10. Dopo l'entrata: numeri ogni settimana a costo zero, esperti ogni mese o subito se il negozio cala. Gli uffici e le aziende vicine partono subito dopo l'apertura. Niente contenuti social per i negozi, per ora.",
+          "fino_a": "2026-12-07 12:28"
         }
       ],
       "caccia": [
@@ -2226,9 +2230,9 @@
     {
       "id": "strategia.cliente-core",
       "nome": "strategia.cliente-core",
-      "valore": "I clienti MyCity sono tutte le attività che vendono qualcosa: botteghe, bar, ristoranti, artigiani, servizi alla persona. All'iscrizione non serve più essere una bottega (Nicola 22/11/2026: «dentro tutti», anche i ristoranti)",
-      "fonte": "Nicola, chat della notte fra il 22 e il 23/11/2026 (risposta «Sì, dentro tutti» alle domande dell'AD)",
-      "aggiornato": "2026-11-23 01:08",
+      "valore": "I clienti MyCity sono tutte le attività che vendono qualcosa: botteghe, bar, ristoranti, artigiani, servizi alla persona. All'iscrizione non serve più essere una bottega (Nicola 22/11/2026: «dentro tutti», anche i ristoranti). Per ora però entrano solo le attività di alimentari (Nicola, 7/12/2026: «Al momento inseriamo dentro solo alimentari»; vedi negozi.ingresso)",
+      "fonte": "Nicola, chat all'AD session_015BmpnVQoci5tmoGDxosubm, 7/12/2026 (messaggio letto alle 12:28)",
+      "aggiornato": "2026-12-07 12:28",
       "storia": [
         {
           "valore": "botteghe (carrello multi-negozio settimanale) — i 6 del 13/7 sono ristoranti/trattorie, mossa tattica non profilo core",
@@ -2237,6 +2241,10 @@
         {
           "valore": "I clienti MyCity sono le botteghe (carrello multi-negozio settimanale) — né ristoranti né trattorie",
           "fino_a": "2026-11-23 01:08"
+        },
+        {
+          "valore": "I clienti MyCity sono tutte le attività che vendono qualcosa: botteghe, bar, ristoranti, artigiani, servizi alla persona. All'iscrizione non serve più essere una bottega (Nicola 22/11/2026: «dentro tutti», anche i ristoranti)",
+          "fino_a": "2026-12-07 12:28"
         }
       ],
       "caccia": [
@@ -2737,9 +2745,9 @@
     {
       "id": "pricing.mycity_gratuita",
       "nome": "MyCity gratuita: si guadagna solo sui servizi",
-      "valore": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (la versione gratis con un limite al mese, oppure l'abbonamento unico da 100 euro al mese, tutto illimitato: vedi pricing.abbonamento, listino del 05/12/2026). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sull'abbonamento ai servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): il venditore segna «Sì, su MyCity» e nessun abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%. Stare su MyCity e l'abbonamento ai servizi sono due scelte separate (Nicola, 02/12/2026: «uno non esclude l'altro»): chi vuole solo i servizi può non stare sul marketplace. Quello che il venditore ha scelto, il titolare dal link lo vede e non lo cambia; quello che il venditore ha lasciato vuoto, lo sceglie il titolare.",
-      "fonte": "Nicola, 2026-12-01 17:05 e 17:40, e 02/12/2026 in chat all'AD: «uno non esclude l'altro»; «il venditore non deve poter cambiare ciò che ha scelto il venditore, può solo vedere» (inteso: il titolare) · Aggiornato il 05/12/2026 col listino nuovo di Nicola (gratis con limiti + abbonamento unico da 100 euro): session_01R8112MMmowu1HtovTXJCYT",
-      "aggiornato": "2026-12-05 23:08",
+      "valore": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (la versione gratis con un limite al mese, oppure l'abbonamento unico da 100 euro al mese, tutto illimitato: vedi pricing.abbonamento, listino del 05/12/2026). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sull'abbonamento ai servizi. Per questo MyCity vuole dentro tutte le attività di Piacenza: essendo gratuita, è più facile farle entrare. Per ora però entrano solo le attività di alimentari (Nicola, 7/12/2026; vedi negozi.ingresso), anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): il venditore segna «Sì, su MyCity» e nessun abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%. Stare su MyCity e l'abbonamento ai servizi sono due scelte separate (Nicola, 02/12/2026: «uno non esclude l'altro»): chi vuole solo i servizi può non stare sul marketplace. Quello che il venditore ha scelto, il titolare dal link lo vede e non lo cambia; quello che il venditore ha lasciato vuoto, lo sceglie il titolare.",
+      "fonte": "Nicola, chat all'AD session_015BmpnVQoci5tmoGDxosubm, 7/12/2026 (messaggio letto alle 12:28): «Al momento inseriamo dentro solo alimentari»",
+      "aggiornato": "2026-12-07 12:36",
       "storia": [
         {
           "valore": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (gli abbonamenti Base, Business e Premium: vedi pricing.abbonamento). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sui servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi.",
@@ -2753,6 +2761,10 @@
         {
           "valore": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (gli abbonamenti Base, Business e Premium: vedi pricing.abbonamento). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sui servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): il venditore segna «Sì, su MyCity» e nessun abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%. Stare su MyCity e l'abbonamento ai servizi sono due scelte separate (Nicola, 02/12/2026: «uno non esclude l'altro»): chi vuole solo i servizi può non stare sul marketplace. Quello che il venditore ha scelto, il titolare dal link lo vede e non lo cambia; quello che il venditore ha lasciato vuoto, lo sceglie il titolare.",
           "fino_a": "2026-12-05 23:08"
+        },
+        {
+          "valore": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (la versione gratis con un limite al mese, oppure l'abbonamento unico da 100 euro al mese, tutto illimitato: vedi pricing.abbonamento, listino del 05/12/2026). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sull'abbonamento ai servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): il venditore segna «Sì, su MyCity» e nessun abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%. Stare su MyCity e l'abbonamento ai servizi sono due scelte separate (Nicola, 02/12/2026: «uno non esclude l'altro»): chi vuole solo i servizi può non stare sul marketplace. Quello che il venditore ha scelto, il titolare dal link lo vede e non lo cambia; quello che il venditore ha lasciato vuoto, lo sceglie il titolare.",
+          "fino_a": "2026-12-07 12:36"
         }
       ],
       "caccia": [
@@ -2767,6 +2779,14 @@
         {
           "pattern": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (gli abbonamenti Base, Business e Premium: vedi pricing.abbonamento). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sui servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): il venditore segna «Sì, su MyCity» e nessun abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%. Stare su MyCity e l'abbonamento ai servizi sono due scelte separate (Nicola, 02/12/2026: «uno non esclude l'altro»): chi vuole solo i servizi può non stare sul marketplace. Quello che il venditore ha scelto, il titolare dal link lo vede e non lo cambia; quello che il venditore ha lasciato vuoto, lo sceglie il titolare.",
           "dal": "2026-12-05 23:08"
+        },
+        {
+          "pattern": "adesso si inseriscono tutte le attività di Piacenza",
+          "dal": "2026-12-07 12:36"
+        },
+        {
+          "pattern": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (la versione gratis con un limite al mese, oppure l'abbonamento unico da 100 euro al mese, tutto illimitato: vedi pricing.abbonamento, listino del 05/12/2026). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sull'abbonamento ai servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): il venditore segna «Sì, su MyCity» e nessun abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%. Stare su MyCity e l'abbonamento ai servizi sono due scelte separate (Nicola, 02/12/2026: «uno non esclude l'altro»): chi vuole solo i servizi può non stare sul marketplace. Quello che il venditore ha scelto, il titolare dal link lo vede e non lo cambia; quello che il venditore ha lasciato vuoto, lo sceglie il titolare.",
+          "dal": "2026-12-07 12:36"
         }
       ],
       "esenzioni": []
