@@ -58,10 +58,12 @@ const SOTTO = {
   serranda1:  { scena: 'serranda-sale', ss: 0.0, v: 0.9 }, // fino alla versione 9
   // 7/12 notte: un'inquadratura sola per tutta la frase «Ma tu, la serranda la alzi lo stesso». Con serranda-sale la serranda era su in 1,2 s e al taglio
   // di 7,10 s saltava in alto: l'uomo alzava le mani nel vuoto. La clip «serranda» (già pagata, mai usata) sale piano per tutti i 3,5 s.
-  serrandaSola: { scena: 'serranda', ss: 0.2, v: 0.9375, sera: 0.4 },
+  // 7/12 notte, collaudo della versione 10: da 1,14 s di clip l'uomo lascia la sbarra, la serranda sale da sola e compare una terza mano sul vetro.
+  // Si usa solo il tratto in cui spinge (0-1,1 s), rallentato a 0,6 coi fotogrammi fusi; sera 0,7: subito dopo il mese vuoto l'alba piena era un salto.
+  serrandaSola: { scena: 'serranda', ss: 0.0, v: 0.6, sera: 0.7 },
   negozio:    { scena: 'serranda-sale', ss: 1.2, v: 0.9, z: 1.2, px: 0, py: 0.4 }, // px 0 lascia fuori campo la mano fantasma che spunta dal montante destro verso la fine
   via3:       { scena: 'portico',   ss: 0.4, v: 0.85, z: 1.3, px: 0.3, py: 0.4, luci: 'riaccendi' }, // parte buia, su «MyCity» si riaccende
-  via4:       { scena: 'bottega',   ss: 0.0, v: 0.9, z: 1.06, py: 1 }, // sopra, la pagina disegnata col pane (sul telefono vero c'erano vestiti); py 1 toglie l'insegna storta
+  via4:       { scena: 'bottega',   ss: 0.0, v: 0.9375, z: 1.06, py: 1, sfuma: 10 }, // 7/12 notte: 0,9375 (a 0,9 ripeteva 2 fotogrammi) e sfocata dietro la scheda: «dietro c'è sempre l'interno del forno» (giudizio della versione 10) // sopra, la pagina disegnata col pane (sul telefono vero c'erano vestiti); py 1 toglie l'insegna storta
   // «a negozio chiuso», al massimo 0,8 s e a velocità quasi piena (30 su 32 fotogrammi, nessuno ripetuto né fuso): solo 1,97-2,72 s della clip.
   // Prima le lamelle ondeggiano, dal fotogramma 88 si incrociano in controluce; il rallentamento a 0,45 coi fotogrammi fusi dava immagini doppie (sesto collaudo tecnico).
   luna:       { scena: 'serranda-scende', ss: 1.97, v: 0.53 }, // fino alla versione 9
@@ -70,16 +72,18 @@ const SOTTO = {
   lunaSera:   { scena: 'telefono',  ss: 0.1, v: 0.9375, z: 1.15, px: 0.5, py: 0.5, sfoca: [330, 720, 520, 740] },
   // seconda riunione (5/12 sera): il portico vuoto di gennaio va sul mese vuoto, una volta sola (giudice: prima compariva due volte)
   mesevuoto:  { scena: 'gennaio',   ss: 0.3, v: 0.9375, z: 1.1, spingi: 0.04, sera: 1 }, // 7/12 notte: «sera» = il portico innevato di giorno diventa un crepuscolo freddo (dal nero al bianco era un lampo, «un minestrone») // «Arriva il mese vuoto»: freddo, senza il colore caldo
-  pagina:     { scena: 'vetrina',   ss: 0.2, v: 0.9375, z: 1.1, sfuma: 16 }, // 7/12 notte: sfocata (e scurita dal velo): la vetrina accesa nella via buia è l'immagine del finale e la anticipava // «Mandi le foto: la pagina la scriviamo noi»: la vetrina diventa la pagina che si compone
-  consegne:   { scena: 'sacchetto', ss: 0.0, v: 0.9375, z: 1.1 }, // 7/12 notte: il sacchetto passato di mano alla porta (prima le mani che incartano: «si vede lui che lavora, nessuna consegna»)  // «Le consegne le facciamo noi, in bici»: le mani che incartano l'ordine
-  zero:       { scena: 'bottega',   ss: 0.1, v: 0.9375, z: 1.3, py: 0.75, spingi: 0.03 },  // 7/12 notte: anche «Se non vendi, non paghi» (3,6 s): la bottega non compare più tre volte  // «Entrare è gratis»: dentro la bottega, sul banco del pane
+  pagina:     { scena: 'vetrina',   ss: 0.2, v: 0.9375, z: 1.1, sfuma: 8, spingi: 0.05 }, // 7/12 notte, collaudo della versione 10: a sfuma 16 era quasi nera e ferma 1,2 s (una diapositiva): meno sfocata, meno scura, un avvicinamento lento // 7/12 notte: sfocata (e scurita dal velo): la vetrina accesa nella via buia è l'immagine del finale e la anticipava // «Mandi le foto: la pagina la scriviamo noi»: la vetrina diventa la pagina che si compone
+  consegne:   { scena: 'sacchetto', ss: 0.0, v: 0.9375, z: 1.2, py: 0.6, sera: 0.35 }, // 7/12 notte: più stretta sulle mani e più scura (la casa americana, giudizio della versione 10) // 7/12 notte: il sacchetto passato di mano alla porta (prima le mani che incartano: «si vede lui che lavora, nessuna consegna»)  // «Le consegne le facciamo noi, in bici»: le mani che incartano l'ordine
+  zero:       { scena: 'bottega',   ss: 0.1, v: 0.9375, z: 1.3, py: 0.75, spingi: 0.03, sfuma: 5 },  // 7/12 notte: anche «Se non vendi, non paghi» (3,6 s): la bottega non compare più tre volte  // «Entrare è gratis»: dentro la bottega, sul banco del pane
   nonvendi:   { scena: 'bottega',   ss: 1.7, v: 0.9, z: 1.55, py: 0.8, spingi: 0.04 }, // «Se non vendi, non paghi»: la stessa bottega, più vicina
   dieci:      { scena: 'banco',     ss: 0.2, v: 0.9375, z: 1.15, py: 1 }, // 7/12 notte: le mani che incartano sotto un velo al 50% (prima un fondo grigio pieno); z 1,15, a 1,5 era impastata // «Se vendi su MyCity, il dieci per cento»: il pacco da vicino; py 1 tiene fuori il volto
   // pacco (la consegna sulla porta di una casa americana) è uscito col copione nuovo: «Pagina e consegne» sono una frase sola, sulla pagina.
   // «Anche dei clienti di sempre» + «E restano tuoi: vedi chi ti compra» in un'inquadratura sola: la scritta cambia su «E restano tuoi»
   clienti:    { scena: 'telefono',  ss: 0.9, v: 0.9375, z: 1.15, px: 0.5, py: 0.5, sfoca: [330, 720, 520, 740], vicino: [0.03, 590, 1090] }, // 7/12 notte: avvicinamento lento (dopo la sfocatura, che lo segue): era un fermo immagine di 2 s // lo schermo coi vestiti si sfoca, sopra c'è la lista
   via5:       { scena: 'portico',   ss: 1.2, v: 0.9375, z: 1.15, px: 1.0, luci: 'vetrina', vicino: [0.1, 1080, 1184] }, // la stessa via dell'inizio, buia, con una vetrina sola accesa; 6/12 sera: ci si avvicina alla vetrina, così è un ritorno e non una replica. Fermo il bordo destro (non il centro della vetrina): così la vetrina scivola verso il centro invece di uscire dal bordo (giudice 22:25)
-  chat:       { scena: 'telefono',  ss: 0.3, v: 0.75 }, // coperta per intero dal cartello arancio della versione approvata
+  chat:       { scena: 'telefono',  ss: 0.3, v: 0.75 }, // fino alla versione 10
+  // 7/12 notte (giudizio della versione 10: «arancio piatto, fermo 4,3 s, cartello dei cantieri»): il cartello è arancio all'84% sopra la via buia con la vetrina accesa
+  chatVetrina: { scena: 'portico',  ss: 0.3, v: 0.8, z: 1.15, px: 1.0, luci: 'vetrina', vicino: [0.04, 1080, 1184] }, // coperta per intero dal cartello arancio della versione approvata
 };
 // Tempi delle luci che non dipendono dalla voce, in secondi dall'inizio dell'inquadratura: il gancio di via1, la riaccensione di via3 su «MyCity».
 const CLAC_DB = -15; // 7/12 00:15: a −13 il clac della prima luce faceva il picco vero del video (−1,03 dBTP, collaudo della versione 9) // 6/12 notte: coi tempi di Fibonacci i «clac» cadono sulla voce e il picco saliva a −0,2 dBTP, costringendo ad abbassare tutto (−15,6 LUFS). Erano −9 dB
@@ -151,7 +155,7 @@ if (PARLATO) {
   // Il video segue la voce: ogni inquadratura comincia 0,1 s prima della sua frase (il taglio un attimo prima della parola si legge meglio).
   // via2 parte 0,25 s prima di «queste»: la voce comincia dalle luci, quindi il primo taglio cade comunque entro 2,5 s; le tre vetrine si spengono su «si spengono».
   const B = JSON.parse(readFileSync(join(dirname(FILE.intera), 'battute.json'), 'utf8')).battute;
-  SOTTO.serranda1 = SOTTO.serrandaSola; SOTTO.luna = SOTTO.lunaSera; // 7/12 notte: le scene nuove della versione 10 (vedi sopra)
+  SOTTO.serranda1 = SOTTO.serrandaSola; SOTTO.luna = SOTTO.lunaSera; SOTTO.chat = SOTTO.chatVetrina; // 7/12 notte: le scene nuove delle versioni 10 e 11 (vedi sopra)
   const parla = (chi) => B.some((b) => (b.punti && chi in b.punti) || b.testo.startsWith(chi));
   // Copione corto del 6/12 (freno della durata, 33,56 s → 29,35 s): «La tua vetrina resta accesa.» e «Ti rispondiamo noi.» possono
   // restare solo scritte (campo "via" del copione). Allora via5 parte alla fine di «…vedi chi ti compra.» e dura almeno 1,2 s (sotto),
@@ -170,7 +174,7 @@ if (PARLATO) {
   // e «Se non vendi, non paghi» sta nell'inquadratura dello 0 € (la stessa bottega compariva tre volte). Se «Entrare» non si dice, lo 0 € parte su «Se non vendi».
   const SOLO_SCRITTO = !B.some((b) => b.testo.startsWith('Entrare'));
   const AGGANCI = [['via1', null], ['via2', 'queste', -0.25], ['mesevuoto', 'Arriva'], ['serranda1', 'Ma tu', 0], ['via3', 'Con MyCity', -0.2], ['via4', 'ti ordinano'], ['luna', 'anche'],
-    ['pagina', 'Mandi le foto'], ['consegne', 'Le consegne'], ['zero', parla('Quanto') ? 'Quanto' : SOLO_SCRITTO ? 'Se non vendi' : 'Entrare'], ['dieci', 'Se vendi'], ['clienti', CLIENTI], ['via5', VIA5], ['chat', 'Scrivici']];
+    ['pagina', 'Mandi le foto'], ['consegne', 'Le consegne'], ['zero', parla('Quanto') ? 'Quanto' : SOLO_SCRITTO ? 'Se non vendi' : 'Entrare'], ['dieci', 'Se vendi'], ['clienti', RESTANO], ['via5', VIA5], ['chat', 'Scrivici']];
   // «Arriva il mese vuoto» del copione 6 è solo scritto, su un silenzio messo da prove-voce/silenzio.py (battuta segnata «scritta»):
   // l'inquadratura parte poco dopo «tranne una» e la voce riparte di scatto sul taglio di «Ma tu».
   // Piano B se la voce vera supera i 30 s (lo standard): «Entrare è gratis.» si toglie dalla voce (copione: "via", con parlato.py, gratis)
@@ -183,7 +187,7 @@ if (PARLATO) {
   const fr = (x) => Math.round(x * FPS) / FPS;
   const t0 = AGGANCI.map(([, chi, anticipo]) => fr(chi ? quando(chi) + (anticipo ?? -0.1) : 0));
   // la serranda che scende ha solo 0,8 s puliti: se «anche» viene prima, luna parte più tardi e finisce comunque sul taglio della pagina
-  const iL = AGGANCI.findIndex(([id]) => id === 'luna'), LUNA_MAX = 1.4; // era 0,8: la scritta della promessa principale deve restare intera almeno 1,2 s (giudice, 6/12 sera)
+  const iL = AGGANCI.findIndex(([id]) => id === 'luna'), LUNA_MAX = 1.6; // 7/12 notte: 1,6 (era 1,4): la promessa intera almeno 1,2 s (collaudo della versione 10: 1,07 s) // era 0,8: la scritta della promessa principale deve restare intera almeno 1,2 s (giudice, 6/12 sera)
   t0[iL] = Math.max(t0[iL], fr(t0[iL + 1] - LUNA_MAX));
   // dal copione della seconda riunione la voce parte da «Il sei gennaio...»: via1 dura fino a poco prima di «queste»,
   // e le luci a sinistra si spengono 0,3 s prima del taglio (al massimo a 1 s, come prima); dal copione 6 la vetrina resta accesa
@@ -223,7 +227,9 @@ if (PARLATO) {
     // versione 10: «la alzi lo stesso» quando la voce lo dice, «queste luci si spengono» su «queste», «Se non vendi» nell'inquadratura dello 0 €
     alzi: parla('la alzi') ? +(quando('la alzi') - 0.05 - t0[AGGANCI.findIndex(([id]) => id === 'serranda1')]).toFixed(3) : null,
     queste: +(quando('queste') - 0.05 - via2).toFixed(3),
-    banco: parla('Al banco') ? +(quando('Al banco') - 0.05 - t0[iC]).toFixed(3) : null, // copione 8-B
+    // versione 11: il banco del 10% resta fino a «E restano tuoi»; «Anche dei clienti di sempre» e «Al banco, niente» (copione 8-B) cadono dentro l'inquadratura del 10%
+    clientiDieci: +(quando(CLIENTI) - 0.1 - t0[iD]).toFixed(3),
+    banco: parla('Al banco') ? +(quando('Al banco') - 0.05 - t0[iD]).toFixed(3) : null,
     nonvendi: (!SOLO_SCRITTO && parla('Se non vendi')) ? +(quando('Se non vendi') - 0.1 - t0[iZ]).toFixed(3) : null,
     tranne: tranne ? +(tranne - 0.05 - via2).toFixed(3) : null, // «Tranne una.» compare sotto le luci quando la voce lo dice
     tutte: parla('Tutte') ? +(quando('Tutte') - 0.05 - via2).toFixed(3) : null, // e prima «Tutte…», quando lo dice
@@ -264,10 +270,10 @@ console.log(`${nome}: ${piano.shots.length} inquadrature, ${D.toFixed(2)} s`);
 
 // controllo clip (versione vera): tutte e 8 devono esserci
 const clipDi = (sc) => join(CLIP, sc, 'vincitrice.mp4');
+const durClip = {}; // durata di ogni clip: serve anche al filtro di ogni inquadratura (versione 11)
 if (VERO) {
   const mancano = SCENE.filter((sc) => !existsSync(clipDi(sc)));
   if (mancano.length) { console.error('Clip mancanti in ' + CLIP + ': ' + mancano.join(', ')); await browser.close(); process.exit(1); }
-  const durClip = {};
   for (const sc of SCENE) {
     const r = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height:format=duration', '-of', 'csv=p=0', clipDi(sc)]).toString().trim().split(/\s+/).join(' ');
     console.log(`clip ${sc}: ${r}`);
@@ -338,10 +344,13 @@ if (!VERO) {
   const ing = []; const fl = []; const IDX = {};
   SCENE.forEach((sc, i) => { IDX[sc] = i; ing.push('-i', clipDi(sc)); });
   piano.shots.forEach((sh, k) => {
-    const c = SOTTO[sh.id]; if (!c) throw new Error('Manca la clip per ' + sh.id);
+    const c0 = SOTTO[sh.id]; if (!c0) throw new Error('Manca la clip per ' + sh.id);
+    // 7/12 notte (versione 11): se l'inquadratura chiede più clip di quella che c'è, la velocità scende quanto basta (fotogrammi fusi) invece di fermare l'ultimo fotogramma
+    const vMax = durClip[c0.scena] ? (durClip[c0.scena] - 0.04 - c0.ss) / sh.d : Infinity, c = (c0.v || 1) > vMax ? { ...c0, v: +vMax.toFixed(4) } : c0;
+    if (c !== c0) console.log(`  ${sh.id}: velocità ${c0.v} → ${c.v}, per stare nei ${durClip[c0.scena].toFixed(2)} s della clip`);
     const z = c.z || 1, px = c.px ?? 0.5, py = c.py ?? 0.5, v = c.v || 1;
     // la scena si ripete (split) perché lo stesso ingresso serve a più inquadrature
-    fl.push(`[${IDX[c.scena]}:v]trim=start=${c.ss},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=4,setpts=PTS/${v},${v < 0.75 ? 'framerate=fps=' : 'fps='}${FPS},trim=end_frame=${Math.round(sh.d * FPS)},setpts=PTS-STARTPTS,`
+    fl.push(`[${IDX[c.scena]}:v]trim=start=${c.ss},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=4,setpts=PTS/${v},${v < 0.92 ? 'framerate=fps=' : 'fps='}${FPS},trim=end_frame=${Math.round(sh.d * FPS)},setpts=PTS-STARTPTS,`
       + `scale=${Math.ceil(1080 * z / 2) * 2}:${Math.ceil(1920 * z / 2) * 2}:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*${px}:(ih-1920)*${py},${c.spingi ? spingi(c.spingi) : ''}${c.flip ? 'hflip,' : ''}setsar=1,format=yuv420p${c.caldo ? ',colorbalance=rs=0.10:gs=0.02:bs=-0.12:rm=0.08:bm=-0.10,eq=saturation=1.15' : ''}${c.sera ? sera(c.sera) : ''}${c.sfuma ? `,gblur=sigma=${c.sfuma}` : ''}${c.luci ? luciPortico(k, c, c.luci, LUCI2 || piano.clac.slice(0, 4).map((t) => +(t - sh.t0).toFixed(3))) : ''}${c.sfoca ? sfoca(k, c.sfoca) : ''}${c.vicino ? vicino(c.vicino) : ''}[s${k}]`);
   });
   // ogni ingresso è usato più volte: lo si moltiplica con split

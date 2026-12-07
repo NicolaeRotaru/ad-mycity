@@ -41,8 +41,9 @@ html,body{background:#000;overflow:hidden}
     const w = parole.map((p) => {
       if (p === '|') return '<br>';
       k++;
-      const da = o.poi && k >= o.poi[0] ? o.poi[1] + (k - o.poi[0]) * 0.07 : 0.04 + k * 0.07;
-      const x = o.fisso ? 1 : (tl - da) / 0.28, e = back(x);
+      // 7/12 notte (giudizio della versione 10): 0,045 s fra una parola e l'altra e 0,22 s per entrare (erano 0,07 e 0,28): la frase è intera prima
+      const da = o.poi && k >= o.poi[0] ? o.poi[1] + (k - o.poi[0]) * 0.045 : 0.04 + k * 0.045;
+      const x = o.fisso ? 1 : (tl - da) / 0.22, e = back(x);
       return `<span class="p" style="margin:0 .12em;opacity:${cl(x * 2.4).toFixed(2)};transform:translateY(${((1 - e) * 50).toFixed(1)}px);color:${ev.includes(k) ? acc : col}">${esc(p)}</span>`;
     }).join('');
     const sombra = V ? 'text-shadow:0 2px 6px rgba(0,0,0,.7),0 6px 30px rgba(0,0,0,.6);' : (o.scuro === false ? '' : 'text-shadow:0 4px 22px rgba(0,0,0,.35);');
@@ -151,8 +152,8 @@ html,body{background:#000;overflow:hidden}
   };
   // Onestà (ONESTA-RULES, regola 4): le scene e la voce sembrano vere, quindi si dichiara. Parole senza «AI», che la campagna non usa coi titolari: da confermare con Nicola.
   // 7/12 notte (analisi della versione 9): 4 titolari simulati su 4 citavano la scritta al centro per 29 s come prova che è tutto finto,
-  // e passava sopra le lucine della ghirlanda. Ora è piccola, in basso a destra, con un'ombra scura stretta. Le parole le decide Nicola.
-  const etichetta = '<div class="abs" style="right:120px;top:1218px;text-align:right;font:600 27px Inter;color:rgba(251,247,240,.8);text-shadow:0 1px 2px rgba(0,0,0,.95),0 2px 8px rgba(0,0,0,.9),0 0 20px rgba(0,0,0,.7)">Scene e voce ricostruite</div>';
+  // e passava sopra le lucine della ghirlanda. Ora è piccola, in basso a sinistra (a destra copriva la vetrina accesa, giudizio della versione 10), con un'ombra scura stretta. Le parole le decide Nicola.
+  const etichetta = '<div class="abs" style="left:120px;top:1218px;text-align:left;font:600 27px Inter;color:rgba(251,247,240,.8);text-shadow:0 1px 2px rgba(0,0,0,.95),0 2px 8px rgba(0,0,0,.9),0 0 20px rgba(0,0,0,.7)">Scene e voce ricostruite</div>';
   const marchio = (tl) => `<div class="abs" style="left:0;right:0;top:300px;text-align:center;font:800 66px Fraunces;color:#fff;opacity:${ease((tl - 0.1) / 0.3).toFixed(2)}"><span style="color:#F4BC53">My</span>City<span style="font:700 36px Inter;color:rgba(251,247,240,.92);margin-left:18px">i negozi di Piacenza, online</span></div>`; // 6/12 notte: «non so cos'è, un'app o un sito?» (titolare simulato dal giudice, 23:10)
   const velo = '<div class="abs" style="left:0;right:0;top:260px;height:620px;background:linear-gradient(180deg,rgba(14,8,10,.74),rgba(14,8,10,.55) 55%,rgba(14,8,10,0))"></div>';
   const domanda = '<div class="abs" style="left:30px;right:30px;top:300px;text-align:center;font:800 66px Fraunces;color:#F4BC53;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.65)">Hai un negozio a Piacenza?</div>';
@@ -190,7 +191,7 @@ html,body{background:#000;overflow:hidden}
     // seconda riunione (5/12 sera): «Scrivici una parola sola: ENTRO. Ti rispondiamo noi». La riga sotto compare quando la voce dice «Ti risponde»;
     // la riga piccola «Scrivere non ti impegna» risponde alla paura di scrivere e resta in vista più di 2 secondi (giudice).
     // 7/12 notte: «Scrivici la parola “ENTRO”», con le virgolette: a video muto «Scrivici ENTRO» si leggeva «entro quando? manca la data» (titolare simulato)
-    chat: (tl) => fondo(K.terra) + righe(K.crema, .08) + disco(K.terraS, -140, 1000, 800, .5, tl) + marchio(tl) + chat(tl) + testo('Scrivici la parola | “ENTRO”', tl, { top: 790, h: 300, size: 100, ev: [3], sotto: 'In privato: ti rispondiamo noi.', sottoSize: 56, colSotto: K.crema, sottoDa: (CUR && CUR.tempi && CUR.tempi.nicola) ?? 0.4 })
+    chat: (tl, sopra) => fondo(sopra ? 'rgba(192,73,44,.84)' : K.terra) + righe(K.crema, .08) + disco(K.terraS, -140, 1000, 800, .5, tl) + marchio(tl) + chat(tl) + testo('Scrivici la parola | “ENTRO”', tl, { top: 790, h: 300, size: 100, ev: [3], sotto: 'In privato: ti rispondiamo noi.', sottoSize: 56, colSotto: K.crema, sottoDa: (CUR && CUR.tempi && CUR.tempi.nicola) ?? 0.4 })
       + `<div class="abs" style="left:0;right:0;top:1100px;text-align:center;font:700 46px Inter;color:rgba(251,247,240,.95);opacity:${ease((tl - 0.5) / 0.35).toFixed(2)}">Scrivere non ti impegna.</div>`,
     nonvendi: COL('#2C2A28', righe('#fff', .04), (tl) => testo('Se non vendi, non paghi.', tl, { top: 600, h: 500, size: 120, ev: [3, 4] })),
     // apertura 3
@@ -233,7 +234,7 @@ html,body{background:#000;overflow:hidden}
     via3: (tl) => scrim(0.5 * (1 - ease((tl - 0.25) / 0.5))) + banda(292, 300, 0.62) + T('Con MyCity', tl, { top: 292, h: 300, size: 124, ev: [1] }),
     via4: (tl) => { const o = CUR && CUR.tempi && CUR.tempi.ordinano; return scrim(0.3) + banda(292, o == null ? 250 : 330) + schermo(tl) + (o == null ? T('Qui si ordina', tl, { top: 292, h: 250, size: 118, ev: [2] }) : T('Con MyCity', tl, { top: 292, h: 330, size: 118, ev: [1], sotto: 'ti ordinano online', sottoSize: 72, sottoDa: o })); }, // copione 6: anche «Con MyCity», al posto della via che si riaccendeva
     mesevuoto: (tl) => banda(900, 330) + T('Arriva il mese vuoto.', tl, { top: 900, h: 330, ev: [3], fisso: true }), // copione 6: solo scritta, sul secondo di silenzio: deve leggersi da subito
-    luna: (tl) => banda(292, 250) + T('anche a | negozio chiuso.', tl, { top: 292, h: 250, size: 104, ev: [3, 4] }) + notifica(tl - 0.45), // 7/12 notte: sulla sera di chi ordina dal divano (prima: lo stesso uomo alla serranda, di giorno); la scritta in alto continua «Con MyCity / ti ordinano online»
+    luna: (tl) => banda(292, 250) + T('anche | a negozio chiuso.', tl, { top: 292, h: 250, size: 104, ev: [3, 4], fisso: true }) + notifica(tl - 0.45), // 7/12 notte: sulla sera di chi ordina dal divano (prima: lo stesso uomo alla serranda, di giorno); la scritta in alto continua «Con MyCity / ti ordinano online»
     // 6/12 sera: su «chiuso» arriva un ordine. Niente ora (la clip ha il sole basso: «21:40» a gennaio è notte, giudice 22:25), nessun nome né importo: è una scena ricostruita
     // piano B (voce oltre i 30 s): «Entrare è gratis» non si dice, il «0 €» resta e sotto va «Se non vendi, non paghi»
     zero: (tl) => { const tm = (CUR && CUR.tempi) || {}; if (tm.nonvendi != null && tl >= tm.nonvendi) return SHV.zeroNonVendi(tl - tm.nonvendi); return tm.entrare != null ? SHV.zeroDomanda(tl, tm.entrare) : SHV.zeroSolo(tl); },
@@ -241,13 +242,19 @@ html,body{background:#000;overflow:hidden}
       ? '<div class="abs" style="left:0;right:0;top:790px;text-align:center;font:700 58px Inter;color:#F6EFE3;text-shadow:0 2px 16px rgba(0,0,0,.75)">per entrare</div>' + T('Se non vendi, non paghi.', tl, { top: 900, h: 330, size: 110, ev: [3, 4] }) : T('per entrare', tl, { top: 900, h: 330, size: 120 })),
     // copione 6: «Quanto costa?» in alto subito, il «0 €» e «per entrare» sulla risposta «Entrare è gratis»
     // 7/12 notte: «Se non vendi, non paghi» entra nella stessa inquadratura (la bottega compariva tre volte), con «0 € per entrare.» che resta in alto
-    zeroNonVendi: (t) => scrim(0.42) + banda(292, 230) + T('0 € per entrare.', 0, { top: 292, h: 230, size: 96, ev: [0, 1], fisso: true }) + banda(900, 330) + T('Se non vendi, | non paghi.', t, { top: 900, h: 330, size: 110, ev: [3, 4] }),
+    zeroNonVendi: (t) => scrim(0.42) + (t < 0.25 ? `<div style="opacity:${(1 - t / 0.25).toFixed(2)}">${numeroV('0 €', 1, 410, 500)}</div>` : '') + banda(292, 230) + T('0 € per entrare.', 0, { top: 292, h: 230, size: 96, ev: [0, 1], fisso: true }) + banda(900, 330) + T('Se non vendi, | non paghi.', t, { top: 900, h: 330, size: 110, ev: [3, 4] }),
     zeroDomanda: (tl, e) => { return scrim(0.42) + banda(292, 230) + T('Quanto costa?', tl, { top: 292, h: 230, size: 104, ev: [1] }) + (tl >= e ? numeroV('0 €', tl - e, 410, 500) + banda(1010, 160) + T('per entrare', tl - e, { top: 1010, h: 160, size: 110 }) : ''); },
     nonvendi: (tl) => scrim(0.25) + banda(900, 330) + T('Se non vendi, non paghi.', tl, { top: 900, h: 330, size: 110, ev: [3, 4] }),
     // «Se vendi su MyCity, il dieci per cento»: la domanda in alto subito, il 10% quando la voce dice «il dieci»
     // 7/12 notte (analisi della versione 9): era l'unica schermata senza scena, un fondo grigio a righe, col 10% grande come lo 0 €.
     // Ora un velo al 50% sulle mani che incartano, la frase della voce alla grandezza di «Se non vendi, non paghi», e il confine: sugli ordini da MyCity
-    dieci: (tl) => { const d = (CUR && CUR.tempi && CUR.tempi.dieci) ?? 0.7; return scrim(0.5) + banda(860, 330) + T('Se vendi, | il 10%.', tl, { top: 860, h: 330, size: 110, ev: [3], poi: [2, d], sotto: 'sugli ordini da MyCity', sottoSize: 58, sottoDa: d + 0.25 }); },
+    // 7/12 notte (collaudo e giudizio della versione 10): la scritta copriva le mani che legano il pacco (ora in alto), «sugli ordini da MyCity»
+    // restava 0,8 s, e il divano tornava sotto il prezzo. Ora il banco resta anche per «Anche dei clienti di sempre», il confine resta sotto
+    // fino a «E restano tuoi», e il divano compare solo coi nomi. Variante B: sotto arriva anche «Al banco, niente.» (lo spazio è tenuto da subito).
+    dieci: (tl) => { const tm = (CUR && CUR.tempi) || {}, d = tm.dieci ?? 0.7, c = tm.clientiDieci, bn = tm.banco;
+      const sotto = 'Solo sugli ordini da MyCity.' + (bn == null ? '' : '\n' + (tl >= bn ? 'Al banco, niente.' : '\u00a0'));
+      if (c == null || tl < c) return scrim(0.5) + banda(292, 360) + T('Se vendi, | il 10%.', tl, { top: 292, h: 360, size: 104, ev: [3], poi: [2, d], sotto, sottoSize: 56, sottoDa: d + 0.2 });
+      return scrim(0.5) + banda(292, 360) + T(bn == null ? '10% anche | sui clienti di sempre.' : '10% anche | coi clienti di sempre.', tl, { top: 292, h: 360, size: 86, ev: [0], fisso: true, sotto, sottoSize: 56 }); },
     sacchetto: (tl) => banda(900, 340) + T('anche dei clienti di sempre', tl, { top: 900, h: 340, size: 100, ev: [3, 4] }),
     pagina: (tl) => scrim(0.5) + banda(292, 260) + paginaFatta(tl) + T('Mandi le foto.', tl, { top: 292, h: 260, size: 104, ev: [2], sotto: 'La pagina la scriviamo noi.', sottoSize: 60, sottoDa: (CUR && CUR.tempi && CUR.tempi.pagina) ?? 0.5 }),
     consegne: (tl) => banda(292, 300) + T('Le consegne | le facciamo noi.', tl, { top: 292, h: 300, size: 100, ev: [4] }), // 7/12 notte: in alto, sul sacchetto consegnato alla porta (prima copriva le mani che incartano)
@@ -268,7 +275,7 @@ html,body{background:#000;overflow:hidden}
       /* 6/12 notte, Nicola: «è brutto quel fascio di luce che copre la vetrina»: il bagliore caldo su «Sei tu» è tolto */ + banda(292, 400)
       + (tu == null ? T('La tua vetrina resta accesa.', tl, { top: 292, h: 400, size: 100, ev: [3, 4], fisso: true })
         : T('Quella accesa?', tl, { top: 292, h: 400, size: 112, ev: [1], fisso: true, sotto: 'Sei tu.', sottoSize: 110, colSotto: K.amb, sottoDa: tu })); }, // copione 6: la domanda dell'inizio si chiude qui
-    chat: (tl) => `<div class="abs" style="inset:0;transform:scale(${(1 + 0.005 * Math.min(tl, 4)).toFixed(4)})">${SH.chat(tl)}</div>`, // avvicinamento lento ma con un tetto (+2% al massimo, 6/12 notte: col +1,2% al secondo il fumetto usciva dalla zona sicura e arrivava a 8 px dalla riga d'onestà); con un avvicinamento lento, che non resti un fermo immagine; il cartello arancio della versione approvata: sul telefono vero c'erano vestiti, e il marchio torna a colori
+    chat: (tl) => `<div class="abs" style="inset:0;transform:scale(${(1 + 0.005 * Math.min(tl, 4)).toFixed(4)})">${SH.chat(tl, true)}</div>`, // avvicinamento lento ma con un tetto (+2% al massimo, 6/12 notte: col +1,2% al secondo il fumetto usciva dalla zona sicura e arrivava a 8 px dalla riga d'onestà); con un avvicinamento lento, che non resti un fermo immagine; il cartello arancio della versione approvata: sul telefono vero c'erano vestiti, e il marchio torna a colori
   };
   window.setVero = (on) => { window.VERO = !!on; const c = on ? 'transparent' : '#000'; document.documentElement.style.background = c; document.body.style.background = c; };
 

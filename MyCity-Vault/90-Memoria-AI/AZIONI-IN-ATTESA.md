@@ -2329,6 +2329,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
      - A, il testo firmato: «Se vendi, il dieci per cento. Anche dei clienti di sempre. E restano tuoi.»
      - B: «Se vendi con MyCity, il dieci per cento. Anche coi clienti di sempre. Al banco, niente. I clienti restano tuoi.» Senza «Quanto costa?».
      Con la A, 4 titolari simulati su 4 si arrabbiano: «se sono miei, perché vi pago?». La B dice il confine. Il fatto è lo stesso, dal registro: il 10% vale su tutti gli ordini fatti con MyCity e copre tutto il servizio, non solo la consegna.
+     Se scegli B, un dettaglio in più (aggiunto 2026-12-07 02:00). Il direttore propone «Quello che vendi in negozio resta tutto tuo» al posto di «Al banco, niente». Tutte e due sono vere per quello che il cliente compra di persona. Ma «in negozio» è ambiguo: anche un ordine fatto su MyCity e ritirato in negozio paga il 10%. Per questo consiglio «Al banco, niente».
   2. **Le parole dell'etichetta.** Oggi c'è «Scene e voce ricostruite», piccola, in un angolo. Il direttore propone «Immagini e voce create con l'AI».
   3. **2 secondi girati dal vero a Piacenza**, col telefono: per esempio Piazza Cavalli la sera, o la serranda di Pane Quotidiano. Gratis, ma serve uscire a girarli. 4 titolari su 4 dicono «non sembra Piacenza».
   4. **Il pulsante dell'annuncio.** Si mette «Invia messaggio» e sul cartello «Tocca Invia messaggio qui sotto»? E poi: «Ti risponde Nicola» oppure «Ti rispondiamo noi»?

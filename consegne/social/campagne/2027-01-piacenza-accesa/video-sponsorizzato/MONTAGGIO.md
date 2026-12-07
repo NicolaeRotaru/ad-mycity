@@ -217,3 +217,41 @@ Il problema principale resta il tono (salto medio 2,7 semitoni, massimo 7,5 su �
   - nuove le funzioni `sera(k)` (eq e colorbalance) e `sfuma` (gblur);
   - `CLIENTI` e `RESTANO` seguono la variante del copione.
 - Le copie della versione 9 di `monta.mjs` e `montaggio.html` stanno nella cronologia git (commit `ab0033b75`).
+
+## Versione 11: le correzioni dopo il giudizio e il collaudo della versione 10 (2026-12-07 02:00)
+
+**In parole semplici.** La versione 10 l'hanno guardata di nuovo due agenti che non l'avevano montata. Il direttore creativo l'ha data **gialla**: nessuno dei quattro titolari simulati scriverebbe ENTRO, soprattutto per la frase del 10% e per l'aria finta. Il collaudo tecnico l'ha data **non pronta**: 12 difetti nuovi, nati proprio dalle correzioni della notte. La versione 11 sistema tutti quelli che si sistemano nel montaggio, gratis. Restano quelli che decide Nicola e quelli che chiedono clip nuove (spesa).
+
+**Cosa cambia per te.** Il video nuovo è `lancio-A-clip-vere-11-achird.mp4`: 29,17 s, −14,2 LUFS, picco vero −1,7 dBTP, `controlla-reel` verde (resta solo l'avviso noto sul giro). La voce è ancora quella della notte. I quattro referti stanno in `giudizi-2026-12-07/`.
+
+**Cosa devi fare.** Le stesse quattro risposte di prima (la frase del 10%, l'etichetta, i 2 secondi girati dal vero, il pulsante). In più, se scegli B: «Al banco, niente» oppure «Quello che vendi in negozio resta tutto tuo» (vedi sotto).
+
+**Cosa non ho verificato.** Non l'ho visto su un telefono, né dentro la cornice di Meta. La variante B è provata solo con tempi finti. Il ricollaudo della versione 11 è in corso mentre scrivo.
+
+**Cosa è cambiato, e perché** (in grassetto il difetto della versione 10):
+- **La serranda saliva da sola e compariva una terza mano sul vetro.** Guardata fotogramma per fotogramma, la clip «serranda» mostra l'uomo che spinge la sbarra solo nel primo secondo e un decimo. Dopo la lascia e la serranda sale da sola, poi riscende. Adesso si usa solo quel tratto, rallentato a 0,6 coi fotogrammi fusi: le mani restano sulla sbarra per tutta l'inquadratura. Il colore «sera» sale a 0,7, perché dopo il mese vuoto l'alba piena era un salto.
+- **La scritta del 10% copriva le mani che legano il pacco.** Adesso sta in alto. Il banco resta anche per «Anche dei clienti di sempre», così il divano non torna sotto il prezzo. Sotto resta il confine «Solo sugli ordini da MyCity.» fino a «E restano tuoi» (prima restava 0,8 s). Poi la scritta diventa «10% anche / sui clienti di sempre.», intera e ferma.
+- **La via dietro la scheda di via4 ripeteva 2 fotogrammi, ed era sempre l'interno del forno.** Adesso va a 0,9375 ed è sfocata dietro la scheda.
+- **La vetrina sotto «Mandi le foto» era quasi nera e ferma 1,2 s: una diapositiva.** Adesso è meno sfocata (8, era 16), con un avvicinamento lento.
+- **Nelle consegne si vedeva la casa americana.** Adesso l'inquadratura è più stretta sulle mani e più scura. La casa non sparisce del tutto: per toglierla serve una clip nuova (spesa).
+- **Lo «0 €» spariva di colpo.** Adesso sfuma in un quarto di secondo prima di «0 € per entrare.». La bottega dietro è un po' sfocata, così non sembra la stessa scena di prima.
+- **«anche a negozio chiuso» restava intera solo 1,07 s.** Adesso la scritta compare tutta insieme, e l'inquadratura può durare fino a 1,6 s.
+- **Il cartello finale era arancio piatto, fermo 4,3 s: «un cartello dei cantieri».** Adesso l'arancio è all'84% sopra la via buia con la vetrina accesa, che si muove piano dietro.
+- **L'etichetta in basso a destra copriva la vetrina accesa.** Adesso sta in basso a sinistra. Le parole restano «Scene e voce ricostruite» finché Nicola non sceglie.
+- **Le parole entravano troppo piano: la frase era intera dopo che la voce l'aveva già detta.** Adesso entrano con 0,045 s fra una parola e l'altra (prima 0,07), e ognuna ci mette 0,22 s (prima 0,28).
+- **Clip troppo corte.** Se un'inquadratura chiede più clip di quella che c'è, la velocità scende quanto basta coi fotogrammi fusi, invece di fermare l'ultimo fotogramma. Sotto 0,92 di velocità i fotogrammi si fondono sempre: nessuno si ripete.
+
+**La frase di B sul negozio.** Il direttore propone «Quello che vendi in negozio resta tutto tuo» al posto di «Al banco, niente». Tutte e due dicono una cosa vera: quello che il cliente compra di persona, fuori da MyCity, non paga niente. Ma «in negozio» è ambiguo: anche un ordine fatto su MyCity e **ritirato in negozio** paga il 10% (registro-fatti, `pricing.commissione`). «Al banco» lo dice meglio. Decide Nicola.
+
+**Cosa resta, e di chi è.**
+- Di Nicola: la frase del 10%, le parole dell'etichetta, i 2 secondi girati dal vero, il pulsante. Il direttore dice che la leva più forte contro l'aria finta sono i 2 secondi dal vero.
+- Spesa (rosso): la casa americana nelle consegne e il divano che torna due volte si tolgono solo con clip nuove.
+
+### Dettagli tecnici
+- `monta.mjs`:
+  - `serrandaSola` passa a `ss 0, v 0.6, sera 0.7`; `via4` a `v 0.9375, sfuma 10`; `pagina` a `sfuma 8, spingi 0.05`; `consegne` a `z 1.2, py 0.6, sera 0.35`; `zero` aggiunge `sfuma 5`;
+  - nuova `chatVetrina` (portico, `luci 'vetrina'`), messa al posto di `chat` nella versione parlata;
+  - nuovo tempo `clientiDieci`, e `banco` ora si misura da `dieci`; l'aggancio di `clienti` è `RESTANO`; `LUNA_MAX` passa a 1,6;
+  - `durClip` sta fuori da `if (VERO)`, e serve alla velocità automatica; i fotogrammi fusi (`framerate`) partono sotto 0,92 (prima 0,75).
+- `montaggio.html`: `testo()` con 0,045 s e 0,22 s; `SHV.dieci` in due tempi; `zeroNonVendi` con lo 0 € che sfuma; `luna` fissa; `SH.chat(tl, sopra)` con l'arancio all'84%; l'etichetta a sinistra.
+- Le copie della versione 10 di `monta.mjs` e `montaggio.html` stanno nella cronologia git.
