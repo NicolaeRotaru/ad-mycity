@@ -150,7 +150,7 @@ export function testoPerSessione(richiesta: string): string {
 }
 
 /** Un compito pronto da toccare nel profilo: cosa c'è scritto sul bottone, e cosa finisce nella casella. */
-export type IdeaPronta = { etichetta: string; testo: string };
+export type IdeaPronta = { etichetta: string; testo: string; /** false = la casella aspetta il resto */ completa: boolean };
 
 // «[partner]», «X», «…»: il mansionario scrive un modello, non un compito. Si taglia lì e si lascia finire a Nicola.
 const SEGNAPOSTO = /\[[^\]]*\]|(?<![\p{L}\d])[XYZ](?![\p{L}\d])|…|\.\.\./u;
@@ -173,13 +173,22 @@ export function ideePronte(richieste: readonly string[], quante = 5): IdeaPronta
     if (m) {
       const prima = r.slice(0, m.index).trim();
       if (prima.length < 3) continue; // «X?» da solo non dice niente
-      out.push({ etichetta: r.replace(new RegExp(SEGNAPOSTO.source, "gu"), "…"), testo: `${maiuscola(prima)} ` });
+      out.push({ etichetta: r.replace(new RegExp(SEGNAPOSTO.source, "gu"), "…"), testo: `${maiuscola(prima)} `, completa: false });
     } else if (!r.includes(" ")) {
-      out.push({ etichetta: r, testo: `${maiuscola(r)}: ` });
+      out.push({ etichetta: r, testo: `${maiuscola(r)}: `, completa: false });
     } else {
-      out.push({ etichetta: r, testo: maiuscola(r) });
+      out.push({ etichetta: r, testo: maiuscola(r), completa: true });
     }
     if (out.length >= quante) break;
   }
   return out;
+}
+
+/**
+ * La casella contiene ancora SOLO l'inizio di un compito pronto («Accordo con », «SEO: »): non è un compito,
+ * e «Affida» resta spento finché Nicola non scrive il resto (secondo collaudo del 7/12/2026: partiva così).
+ */
+export function compitoDaFinire(bozza: string, idee: readonly IdeaPronta[]): boolean {
+  const b = bozza.trim().replace(/:$/, "").trim().toLowerCase();
+  return idee.some((i) => !i.completa && i.testo.trim().replace(/:$/, "").trim().toLowerCase() === b);
 }

@@ -31,51 +31,108 @@ const VUOTE = new Set(
     "servono ho hai abbiamo dammi trova trovami prepara preparami scrivi scrivimi aiuto aiutami qualcosa tutto tutti " +
     // I verbi di chi chiede. «devo» diventava «dev», cioè il nome di backend-dev e frontend-dev, che pesa
     // più di tutto: «devo fare la fattura» dava loro due per primi (collaudo del 7/12/2026).
-    "devo devi deve dobbiamo dovete devono dovrei posso puoi puo possiamo potete vuoi vuole vogliamo volete " +
+    "devo devi deve dobbiamo dovete devono dovrei dovere posso puoi puo possiamo potete vuoi vuole vogliamo volete " +
     "sono sei siamo era c ce mi serve servirebbe bisogna occorre far " +
+    // Gli ausiliari e le parole di quantità o di tempo che si dicono di tutto (secondo collaudo, 7/12/2026:
+    // «ha» lasciato dentro faceva vincere chi ha «ha» nelle sue frasi).
+    "ha hanno avete essere avere stato stata fatto fatta fatti tanto molto poco troppo bene male quando dove " +
+    "perche qualcuno ancora gia sempre mai partire " +
     // «a posto» diventava «post», e portava i senior dei post Instagram nella privacy.
     "posto"
   ).split(" "),
 );
 
 /**
+ * Modi di dire che valgono come altre parole, letti PRIMA di spezzare la frase. Vanno qui e non fra le
+ * parole singole perché la parola da sola significa altro: «apre» in «non si apre» è un guasto, in «apre il
+ * nuovo negozio» no; «telefono» in «dal telefono» è il cellulare di chi naviga, in «il telefono del negozio»
+ * no; «numeri di telefono» sono dati personali, non i numeri della settimana.
+ */
+const MODI_DI_DIRE: [RegExp, string][] = [
+  [/\bnon si apre\b|\bnon (?:va|funziona|parte)\b/g, " giu errori bug "],
+  [/\b(?:dal|sul|col|dallo|sullo) (?:telefono|cellulare|telefonino|smartphone)\b/g, " mobile smartphone "],
+  [/\bnumer[oi] di telefono\b/g, " dati personali contatti "],
+  [/\bci mette (?:tanto|molto|troppo)\b/g, " lento "],
+  [/\bditta individuale\b/g, " impresa registro imprese regime fiscale partita iva "],
+  [/\bpunto vendita\b/g, " negozio "],
+  [/\bnon si vede\b|\bsi vede male\b/g, " interfaccia schermo "],
+];
+
+/**
  * Parole che il mansionario dice in un altro modo. La parola di Nicola si sostituisce con queste prima di
  * cercare: «srl» non c'è in nessun mansionario, «società» e «statuto» sì; «tasse» avrebbe la stessa
- * radice di «tasso» (credito), «lento» quella del «ritmo lento» dei video. Poche voci, solo dove una
- * richiesta vera sbagliava: è un vocabolario, non un'intelligenza.
+ * radice di «tasso» (credito), «lento» quella del «ritmo lento» dei video. È un vocabolario, non
+ * un'intelligenza: ogni voce viene da una richiesta vera che sbagliava, e la prova misura anche richieste
+ * che non sono servite a scriverlo.
  */
+const LENTO = ["prestazioni", "affidabilita", "giu"]; // non «performance»: è nel nome di ads-performance
 const ALTRE_PAROLE: Record<string, string[]> = {
   srl: ["societa", "costituire", "statuto"],
   spa: ["societa", "costituire", "statuto"],
   snc: ["societa", "costituire", "statuto"],
   tasse: ["fiscale", "fisco", "imposte", "tributi", "dichiarazione"],
   tassa: ["fiscale", "fisco", "imposte", "tributi", "dichiarazione"],
-  // Non «performance»: è nel nome di ads-performance, che col sito lento non c'entra.
-  lento: ["prestazioni", "affidabilita", "giu"],
-  lenta: ["prestazioni", "affidabilita", "giu"],
-  lentezza: ["prestazioni", "affidabilita", "giu"],
+  lento: LENTO,
+  lenta: LENTO,
+  lentezza: LENTO,
+  caricare: LENTO,
+  caricamento: LENTO,
   numeri: ["numeri", "kpi", "analisi"],
-  apre: ["giu", "errori", "bug"],
-  telefono: ["telefono", "mobile", "smartphone"],
-  cellulare: ["telefono", "mobile", "smartphone"],
+  quanti: ["quanti", "numeri", "analisi"],
+  quante: ["quante", "numeri", "analisi"],
+  soldi: ["soldi", "payout", "incassi", "pagamenti"],
+  logo: ["logo", "grafica", "grafiche", "marchio"],
+  sicuro: ["sicurezza", "protezione", "privacy"],
+  sicuri: ["sicurezza", "protezione", "privacy"],
+  sicura: ["sicurezza", "protezione", "privacy"],
+  andarsene: ["churn", "abbandono", "retention", "calo"],
+  negoziante: ["negoziante", "negozio"],
+  negozianti: ["negozianti", "negozi"],
+  assicurazione: ["assicurazione", "polizza", "polizze", "assicurativo"],
+  assicurazioni: ["assicurazioni", "polizza", "polizze", "assicurativo"],
+  presta: ["prestito", "credito", "finanziamento", "mutuo"],
+  prestito: ["prestito", "credito", "finanziamento", "mutuo"],
+  prestiti: ["prestiti", "credito", "finanziamento", "mutuo"],
+  scaduto: ["scaduto", "alimentare", "haccp"],
+  scaduti: ["scaduti", "alimentare", "haccp"],
+  scaduta: ["scaduta", "alimentare", "haccp"],
+  scadute: ["scadute", "alimentare", "haccp"],
+  menu: ["menu", "interfaccia", "pagine", "componenti"],
+  hacker: ["hacker", "attacco", "incidenti", "sicurezza"],
+  attaccato: ["attacco", "incidenti", "sicurezza"],
+  caduto: ["infortunio", "incidente", "sicurezza", "infortuni"],
+  caduta: ["infortunio", "incidente", "sicurezza", "infortuni"],
 };
 
-/** «Negozi», «negozio» → «negoz»; «bando», «bandi» → «band». Sotto le 3 lettere la parola resta intera. */
+/**
+ * La radice: si toglie la desinenza. «Negozi», «negozio» → «negoz»; «bando», «bandi» → «band».
+ *
+ * Due regole in più, dal secondo collaudo del 7/12/2026:
+ *  · un verbo con un pronome attaccato torna all'infinito: «convincerli» → «convincere», così trova
+ *    «convinco»; «andarsene» → «andare»;
+ *  · una radice di 3 lettere ricorda se la parola finiva in vocale: «logo» → «log~», «log» → «log». Senza,
+ *    un logo nuovo andava a chi «controlla i log», e «devo» a backend-dev. «sito» e «siti» restano uguali.
+ */
 export function radice(parola: string): string {
   const p = parola
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "");
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/(ar|er|ir)(?:sene|sela|selo|celo|cela|gli|li|lo|la|le|ne|mi|ti|ci|si|vi)$/, "$1e");
   const r = p.replace(/[aeiou]+$/, "");
-  return r.length >= 3 ? r : p;
+  if (r.length >= 4) return r;
+  if (r.length === 3) return r === p ? r : `${r}~`;
+  return p;
 }
 
 /** Le radici in ordine, ripetizioni comprese: servono a riconoscere due parole che stanno vicine. */
 export function radiciInFila(testo: string, conAltreParole = false): string[] {
-  const parole = String(testo || "")
+  let t = String(testo || "")
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[̀-ͯ]/g, "");
+  if (conAltreParole) for (const [re, al] of MODI_DI_DIRE) t = t.replace(re, al);
+  const parole = t
     .split(/[^a-z0-9]+/)
     .filter((w) => w.length >= 2 && !VUOTE.has(w))
     .flatMap((w) => (conAltreParole && ALTRE_PAROLE[w]) || [w]);
@@ -92,7 +149,8 @@ export function radici(testo: string): string[] {
  * «comunicato».
  */
 export function tocca(q: string, t: string): boolean {
-  return q === t || (q.length >= 6 && t.startsWith(q));
+  // Anche al contrario, da 6 lettere: «convincer» (convincerli) trova «convinc» (convinco).
+  return q === t || (q.length >= 6 && t.startsWith(q)) || (t.length >= 6 && q.startsWith(t));
 }
 
 // «titolo» è la descrizione fino al trattino lungo: «Usa per il lato rider — reclutamento, …». È la riga che

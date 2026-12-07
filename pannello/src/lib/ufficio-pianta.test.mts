@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { costruisciPianta, percorso, lunghezza, puntoLungo, PHI, type Pianta, type Punto } from "./ufficio/pianta.ts";
+import { chiStaQui, costruisciPianta, percorso, lunghezza, puntoLungo, PHI, type Pianta, type Punto } from "./ufficio/pianta.ts";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 const squadra = JSON.parse(readFileSync(join(QUI, "ufficio", "squadra.json"), "utf8"));
@@ -129,4 +129,32 @@ test("la pianta prende la forma dello schermo (telefono, quadrato, schermo largo
   // un rapporto senza senso non rompe la pianta: torna alla forma aurea
   assert.equal(costruisciPianta(squadra.stanze, Number.NaN).w, costruisciPianta(squadra.stanze).w);
   assert.equal(costruisciPianta(squadra.stanze, -3).w, p.w);
+});
+
+test("un tocco vicino a una sedia vuota apre chi siede lì, non il collega accanto (secondo collaudo, 7/12/2026)", () => {
+  // La pianta di un telefono stretto: circa 4 px per quadretto, quindi 14 px di raggio = 3,5 quadretti.
+  const pianta = costruisciPianta(squadra.stanze, 0.55);
+  const raggio = 14 / 4;
+  const alzo = 0.7 * 1.25;
+  const posti = Object.values(pianta.posti);
+  // Metà dei senior è presente (un poco spostata, come chi si alza), l'altra metà non è mai venuta.
+  const presenti = new Map<string, Punto>();
+  posti.forEach((x, i) => {
+    if (i % 2 === 0) presenti.set(x.nome, { x: x.seduto.x + 0.2, y: x.seduto.y });
+  });
+  const dove = (nome: string) => presenti.get(nome) ?? pianta.posti[nome].seduto;
+  let sbagli = 0;
+  for (const x of posti) {
+    const q = dove(x.nome);
+    const vicino = Math.min(...posti.filter((y) => y.nome !== x.nome).map((y) => Math.hypot(dove(y.nome).x - q.x, dove(y.nome).y - q.y)));
+    // Otto direzioni, a poco meno di metà strada dal vicino più vicino (e mai oltre il raggio).
+    const passo = Math.min(0.45 * vicino, 0.95 * raggio);
+    for (let k = 0; k < 8; k++) {
+      const a = (k * Math.PI) / 4;
+      if (chiStaQui(q.x + passo * Math.cos(a), q.y - alzo + passo * Math.sin(a), pianta.posti, presenti, raggio, alzo) !== x.nome) sbagli++;
+    }
+  }
+  assert.equal(sbagli, 0, `${sbagli} tocchi su ${posti.length * 8} hanno aperto un altro senior`);
+  // Lontano da tutti, nessuno.
+  assert.equal(chiStaQui(-50, -50, pianta.posti, presenti, raggio, alzo), null);
 });

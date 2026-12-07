@@ -287,3 +287,34 @@ export function puntoLungo(p: Punto[], d: number): Punto {
   }
   return p[p.length - 1];
 }
+
+/**
+ * Chi sta sotto il dito (o il mouse) nel punto (x, y) della pianta, in quadretti.
+ *
+ * Vince il più vicino fra TUTTI i posti, entro `raggio`: chi è presente conta dove sta adesso (anche se
+ * cammina), chi non è mai venuto conta dove si siederebbe. Il secondo collaudo del 7/12/2026 ha trovato il
+ * difetto che questo chiude: il raggio largo valeva solo per gli omini presenti, così un tocco poco fuori
+ * dalla scrivania di una sedia vuota apriva il collega accanto (60 sedie vuote su 131). Se nessuno è
+ * abbastanza vicino, vale ancora la scrivania toccata. `alzo` è quanto il centro del corpo sta sopra i piedi.
+ */
+export function chiStaQui(
+  x: number,
+  y: number,
+  posti: Record<string, Posto>,
+  presenti: ReadonlyMap<string, Punto>,
+  raggio: number,
+  alzo: number,
+): string | null {
+  let migliore: { nome: string; d: number } | null = null;
+  for (const [nome, posto] of Object.entries(posti)) {
+    const p = presenti.get(nome) ?? posto.seduto;
+    const d = Math.hypot(p.x - x, p.y - alzo - y);
+    if (d < raggio && (!migliore || d < migliore.d)) migliore = { nome, d };
+  }
+  if (migliore) return migliore.nome;
+  for (const [nome, posto] of Object.entries(posti)) {
+    const s = posto.scrivania;
+    if (x >= s.x - 0.3 && x <= s.x + s.w + 0.3 && y >= s.y - 0.3 && y <= posto.sedia.y + 0.7) return nome;
+  }
+  return null;
+}

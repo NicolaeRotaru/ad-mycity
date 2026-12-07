@@ -24,10 +24,10 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import squadra from "@/lib/ufficio/squadra.json";
-import { costruisciPianta, idStanza, lunghezza, percorso, puntoLungo, PHI, type Pianta, type Posto, type Punto, type StanzaPianta } from "@/lib/ufficio/pianta";
+import { chiStaQui, costruisciPianta, idStanza, lunghezza, percorso, puntoLungo, PHI, type Pianta, type Posto, type Punto, type StanzaPianta } from "@/lib/ufficio/pianta";
 import { osservazioni, type Evento, type Osservazione, type SchedaSenior, type StatoSenior, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
 import { chiSaFare, type ProfiloSenior } from "@/lib/ufficio/abilita";
-import { ideePronte, MAX_TESTO, testoPerSessione, type CompitoUfficio } from "@/lib/ufficio/compito";
+import { compitoDaFinire, ideePronte, MAX_TESTO, testoPerSessione, type CompitoUfficio } from "@/lib/ufficio/compito";
 
 const TILE = 16;
 const S = 1.25; // grandezza degli omini rispetto al quadretto
@@ -466,19 +466,10 @@ export default function Ufficio() {
     const y = ((ev.clientY - box.top) / box.height) * pianta.h;
     // Il raggio del tocco è almeno 14 px veri sullo schermo, non solo «un omino»: sul telefono un omino è
     // alto 9-10 px, e un dito spostato di 8 px lo mancava quasi sempre (collaudo del 7/12/2026: 3 su 132).
-    // Vince il più vicino, quindi due omini accanto non si rubano il tocco.
+    // Vince il più vicino fra tutti i posti, sedie vuote comprese (chiStaQui, provata in ufficio-pianta.test).
     const pxPerQuadretto = (box.width / Math.max(1, pianta.w)) || 1;
-    const raggio = Math.max(0.95 * S, 14 / pxPerQuadretto);
-    let migliore: { nome: string; d: number } | null = null;
-    for (const [nome, p] of posizioniRef.current) {
-      const d = Math.hypot(p.x - x, p.y - 0.7 * S - y);
-      if (d < raggio && (!migliore || d < migliore.d)) migliore = { nome, d };
-    }
-    if (migliore) return { tipo: "senior", nome: migliore.nome };
-    for (const [nome, posto] of Object.entries(pianta.posti)) {
-      const s = posto.scrivania;
-      if (x >= s.x - 0.3 && x <= s.x + s.w + 0.3 && y >= s.y - 0.3 && y <= posto.sedia.y + 0.7) return { tipo: "senior", nome };
-    }
+    const nome = chiStaQui(x, y, pianta.posti, posizioniRef.current, Math.max(0.95 * S, 14 / pxPerQuadretto), 0.7 * S);
+    if (nome) return { tipo: "senior", nome };
     const st = pianta.stanze.find((s) => x >= s.x && x <= s.x + s.w && y >= s.y && y <= s.y + s.h);
     return st && st.tipo === "squadra" ? { tipo: "stanza", id: st.id } : null;
   };
@@ -605,6 +596,8 @@ export default function Ufficio() {
     const k = chiaveDi(a);
     const bozza = bozze[k] ?? "";
     const invio = invii[k] ?? { stato: "pronto" };
+    const pronte = ideePronte(idee, 5);
+    const daFinire = compitoDaFinire(bozza, pronte);
     const scrivi = (testo: string) => {
       setBozze((m) => ({ ...m, [k]: testo }));
       if (invio.stato !== "invio") setInvii((m) => ({ ...m, [k]: { stato: "pronto" } }));
@@ -614,7 +607,7 @@ export default function Ufficio() {
       className="surface-muted p-[13px] space-y-[8px]"
       onSubmit={(e) => {
         e.preventDefault();
-        affida(a);
+        if (!daFinire) affida(a);
       }}
     >
       <label className="block text-[13px] font-semibold" htmlFor="ufficio-compito">
@@ -627,7 +620,7 @@ export default function Ufficio() {
         onKeyDown={(e) => {
           if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
             e.preventDefault();
-            affida(a);
+            if (!daFinire) affida(a);
           }
           // Esc nella casella non chiude il profilo: chi scrive non deve perdere il posto.
           if (e.key === "Escape") e.stopPropagation();
@@ -639,7 +632,7 @@ export default function Ufficio() {
       />
       {idee.length > 0 && (
         <div className="flex flex-wrap gap-1.5" aria-label="Compiti pronti: tocca per scriverlo nella casella">
-          {ideePronte(idee, 5).map((x) => (
+          {pronte.map((x) => (
             <button
               key={x.etichetta}
               type="button"
@@ -662,12 +655,12 @@ export default function Ufficio() {
       <div className="flex items-center gap-2">
         <button
           type="submit"
-          disabled={bozza.trim().length < 3 || invio.stato === "invio"}
+          disabled={bozza.trim().length < 3 || daFinire || invio.stato === "invio"}
           className="rounded-lg bg-brand text-white text-sm font-medium px-3 py-1.5 hover:bg-brand-dark disabled:opacity-50"
         >
           {invio.stato === "invio" ? "Lo metto in coda…" : "stanza" in a ? "Affida alla squadra" : `Affida a ${nome}`}
         </button>
-        <span className="text-xs text-black/50">Ctrl+Invio per mandarlo</span>
+        <span className="text-xs text-black/50">{daFinire ? "Finisci la frase, poi mandalo" : "Ctrl+Invio per mandarlo"}</span>
       </div>
       {invio.stato === "errore" && <p className="text-sm text-[#b23a48]">{invio.messaggio}</p>}
       {invio.stato === "ok" && (
@@ -1667,6 +1660,23 @@ function etichetta(g: CanvasRenderingContext2D, k: number, q: Punto | undefined,
       if (v === 0) break;
     }
     occupati.push({ x, y, w, h: hh });
+    // Un cartellino spostato dal suo posto porta un filo fino alla testa del suo omino: in una stanza
+    // affollata i nomi impilati non dicevano di chi erano (secondo collaudo, 7/12/2026).
+    if (y !== candidati[0]) {
+      // Sopra la testa punta alla testa; sotto i piedi punta ai piedi, così il filo non attraversa l'omino.
+      const testa = { x: q.x * k, y: y < (q.y - 1.5 * S) * k ? (q.y - 1.5 * S) * k : (q.y + 0.3 * S) * k };
+      const bordoY = y + hh < testa.y ? y + hh : y > testa.y ? y : testa.y;
+      g.strokeStyle = sfondo;
+      g.lineWidth = Math.max(1, dpr);
+      g.beginPath();
+      g.moveTo(Math.min(Math.max(testa.x, x + 3), x + w - 3), bordoY);
+      g.lineTo(testa.x, testa.y);
+      g.stroke();
+      g.beginPath();
+      g.arc(testa.x, testa.y, Math.max(1.5 * dpr, k * 0.12), 0, Math.PI * 2);
+      g.fillStyle = sfondo;
+      g.fill();
+    }
   }
   g.fillStyle = sfondo;
   g.fillRect(x, y, w, hh);

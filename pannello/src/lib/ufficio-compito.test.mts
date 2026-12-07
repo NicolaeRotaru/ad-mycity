@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { MARCA, MAX_TESTO, ideePronte, leggiCompito, preparaCompito, quandoRoma, testoPerSessione } from "./ufficio/compito.ts";
+import { MARCA, MAX_TESTO, compitoDaFinire, ideePronte, leggiCompito, preparaCompito, quandoRoma, testoPerSessione } from "./ufficio/compito.ts";
 
 const SQUADRA = {
   stanze: [
@@ -112,17 +112,17 @@ test("i compiti pronti del profilo: i modelli si fermano al segnaposto, una paro
   assert.deepEqual(
     ideePronte(["posizionamento per [categoria] a [zona]", "accordo con [partner]", "crea/aggiusta l'endpoint X", "chi si prende il rischio se…", "RLS", "trova la causa di questo bug", "funziona X?"]),
     [
-      { etichetta: "posizionamento per … a …", testo: "Posizionamento per " },
-      { etichetta: "accordo con …", testo: "Accordo con " },
-      { etichetta: "crea/aggiusta l'endpoint …", testo: "Crea/aggiusta l'endpoint " },
-      { etichetta: "chi si prende il rischio se…", testo: "Chi si prende il rischio se " },
-      { etichetta: "RLS", testo: "RLS: " },
+      { etichetta: "posizionamento per … a …", testo: "Posizionamento per ", completa: false },
+      { etichetta: "accordo con …", testo: "Accordo con ", completa: false },
+      { etichetta: "crea/aggiusta l'endpoint …", testo: "Crea/aggiusta l'endpoint ", completa: false },
+      { etichetta: "chi si prende il rischio se…", testo: "Chi si prende il rischio se ", completa: false },
+      { etichetta: "RLS", testo: "RLS: ", completa: false },
     ],
   );
   // «X?» da solo non dice niente e si salta; le frasi intere restano intere, e una ripetuta conta una volta.
   assert.deepEqual(ideePronte(["X?", "funziona X?", "trova la causa di questo bug", "Trova la causa di questo bug"]), [
-    { etichetta: "funziona …?", testo: "Funziona " },
-    { etichetta: "trova la causa di questo bug", testo: "Trova la causa di questo bug" },
+    { etichetta: "funziona …?", testo: "Funziona ", completa: false },
+    { etichetta: "trova la causa di questo bug", testo: "Trova la causa di questo bug", completa: true },
   ]);
   // Nella squadra vera nessun compito pronto porta un segnaposto dentro la casella.
   const vera = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "ufficio", "squadra.json"), "utf8"));
@@ -131,4 +131,14 @@ test("i compiti pronti del profilo: i modelli si fermano al segnaposto, una paro
     .flatMap((m: { richieste?: string[] }) => ideePronte(m.richieste ?? [], 99))
     .filter((i: { testo: string }) => /\[|\]|…|(?<![\p{L}\d])X(?![\p{L}\d])/u.test(i.testo));
   assert.deepEqual(sporchi, []);
+});
+
+test("un compito pronto lasciato a metà non si può mandare; finito sì", () => {
+  const idee = ideePronte(["accordo con [partner]", "SEO", "trova la causa di questo bug"]);
+  assert.equal(compitoDaFinire("Accordo con ", idee), true);
+  assert.equal(compitoDaFinire("SEO: ", idee), true);
+  assert.equal(compitoDaFinire("SEO", idee), true);
+  assert.equal(compitoDaFinire("Accordo con Stripe per i rimborsi", idee), false);
+  assert.equal(compitoDaFinire("SEO: la pagina del fornaio", idee), false);
+  assert.equal(compitoDaFinire("Trova la causa di questo bug", idee), false); // una frase intera parte
 });

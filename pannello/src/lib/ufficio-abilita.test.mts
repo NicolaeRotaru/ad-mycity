@@ -72,8 +72,10 @@ test("sulla squadra vera le richieste di tutti i giorni arrivano al senior giust
   assert.ok(primi("vendite").includes("vendite")); // anche il nome da solo
 });
 
-// Le richieste su cui il collaudo del 7/12/2026 ha visto sbagliare la ricerca, più quelle del mandato.
-// Per ognuna: chi deve stare fra i primi 5 (almeno uno dei nomi dell'elenco).
+// Le richieste su cui i due collaudi del 7/12/2026 hanno visto sbagliare la ricerca, quelle del mandato, e
+// due serie scritte da me. Per ognuna: chi deve stare fra i primi 5 (almeno uno dei nomi dell'elenco).
+// ⚠️ Queste richieste sono servite anche a TARARE la ricerca: passarle dice che non è tornata indietro, non
+// quanto indovina su una frase nuova. Misurata una volta su 12 richieste mai viste prima: 10 giuste.
 const CASI_VERI: [string, string[]][] = [
   ["devo fare la fattura", ["contabilita"]],
   ["devi preparare il bilancio", ["commercialista"]],
@@ -93,6 +95,42 @@ const CASI_VERI: [string, string[]][] = [
   ["un QR code per la vetrina", ["designer"]],
   ["c'è un bug nel carrello", ["tech"]],
   ["i numeri della settimana", ["analista"]],
+  // secondo collaudo
+  ["un negozio non ha ricevuto i soldi", ["marketplace-payments", "finanza", "contabilita"]],
+  ["ci serve un logo nuovo", ["designer", "ai-designer"]],
+  ["voglio aprire una ditta individuale", ["registro-imprese", "commercialista", "notaio"]],
+  ["il sito ci mette tanto a caricare", ["devops-sre", "frontend-dev", "platform-infra"]],
+  ["chiama i negozi per convincerli", ["vendite"]],
+  ["quanti ordini abbiamo fatto ieri", ["analista", "bi-lead"]],
+  ["un negoziante vuole andarsene", ["account-negozi"]],
+  ["i numeri di telefono dei clienti sono al sicuro?", ["legale-privacy", "dpo", "security"]],
+  // le mie due serie
+  ["prepara la locandina per Natale", ["designer"]],
+  ["un cliente vuole il rimborso", ["supporto", "reverse-logistics"]],
+  ["scrivi una email ai clienti che non comprano da un mese", ["crm-lifecycle"]],
+  ["il pagamento con carta non va", ["marketplace-payments", "tech"]],
+  ["serve un'assicurazione per i fattorini", ["broker-assicurativo"]],
+  ["come andiamo su Google Maps", ["seo"]],
+  ["un comunicato per il giornale di Piacenza", ["pr-stampa"]],
+  ["il negozio vende prodotti scaduti", ["food-safety", "seller-standards", "trust-safety"]],
+  ["chi ci presta i soldi per partire", ["credito-impresa", "cfo", "consulente-bancario"]],
+  ["qualcuno ha rubato l'account di un cliente", ["account-security"]],
+  ["una recensione falsa sul negozio", ["trust-safety"]],
+  ["il menu del sito non si vede bene", ["frontend-dev", "ux-designer", "tech"]],
+  ["un influencer di Piacenza per il lancio", ["influencer-partnership"]],
+  ["contratto di lavoro per il primo dipendente", ["consulente-lavoro"]],
+  ["registra il marchio MyCity", ["avvocato-ip"]],
+  ["un fattorino è caduto in bici", ["rspp", "broker-assicurativo", "medico-competente", "operations", "live-ops"]],
+  ["traduci il sito in inglese", ["localization"]],
+  ["un hacker ha attaccato il sito", ["infosec-soc", "security"]],
+  ["trova un bando della Regione Emilia-Romagna", ["grant-writer", "finanza-agevolata"]],
+];
+
+// Il vocabolario non deve inventare un guasto del sito o un cellulare dove non ce n'è.
+const PRIMI_SBAGLIATI: [string, string][] = [
+  ["quando apre il nuovo negozio di via Roma", "devops-sre"],
+  ["il fornaio apre un secondo punto vendita", "devops-sre"],
+  ["il telefono del negozio non risponde", "mobile-app"],
 ];
 
 test("le richieste vere trovano il senior giusto fra i primi 5, e i verbi di chi chiede non contano", () => {
@@ -106,4 +144,13 @@ test("le richieste vere trovano il senior giusto fra i primi 5, e i verbi di chi
   for (const r of ["devo fare la fattura", "devo chiamare un negozio", "devo scrivere un post"])
     assert.ok(!chiSaFare(r, profili, 5).some((c) => /-dev$/.test(c.nome)), r);
   assert.ok(!chiSaFare("la privacy è a posto?", profili, 5).some((c) => c.nome === "content-social"));
+  for (const [r, no] of PRIMI_SBAGLIATI) assert.notEqual(chiSaFare(r, profili, 1)[0]?.nome, no, r);
+});
+
+test("la radice: un pronome attaccato al verbo torna all'infinito, e una radice corta ricorda la vocale", () => {
+  assert.equal(radice("convincerli"), radice("convincere"));
+  assert.ok(tocca(radice("convincerli"), radice("convinco")));
+  assert.notEqual(radice("logo"), radice("log")); // un logo non è «controlla i log»
+  assert.notEqual(radice("devo"), radice("dev")); // «devo» non è backend-dev
+  assert.equal(radice("sito"), radice("siti"));
 });
