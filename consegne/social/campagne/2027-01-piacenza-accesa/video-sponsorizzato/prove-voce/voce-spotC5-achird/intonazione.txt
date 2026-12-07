@@ -1,0 +1,12 @@
+  ok    ultimo quinto  -7.4 st · ultimi 60 ms  -7.8 st  Sabato, una cliente fa la spesa su MyCity.
+  ok    ultimo quinto  -6.9 st · ultimi 60 ms  -6.9 st  Il pane, la frutta, il caffè, il vino.
+  ok    ultimo quinto  -0.1 st · ultimi 60 ms  -9.1 st  Può prenderli da più botteghe, in un ordine solo.
+  ok    ultimo quinto  -0.7 st · ultimi 60 ms  -4.6 st  Tu prepari la tua parte, noi portiamo tutto.
+  ok    ultimo quinto  -2.0 st · ultimi 60 ms  -3.0 st  In quell'ordine puoi esserci anche tu.
+  ok    ultimo quinto  +3.5 st · ultimi 60 ms  -5.6 st  Entrare non costa niente. Se non vendi, non paghi.
+  ok    ultimo quinto  -0.4 st · ultimi 60 ms  -7.0 st  Se vendi, su quell'ordine paghi il dieci per cento.
+  ok    ultimo quinto  -7.5 st · ultimi 60 ms  -7.2 st  I clienti restano tuoi.
+  ok    ultimo quinto  -2.8 st · ultimi 60 ms  -1.9 st  Scrivici la parola ENTRO, qui in privato.
+  ok    ultimo quinto  -2.6 st · ultimi 60 ms  -3.8 st  Poi decidi tu.
+
+Nessuna affermazione sale: 10 frasi misurate.

@@ -1,0 +1,13 @@
+  ok    ultimo quinto  -7.2 st · ultimi 60 ms  -7.5 st  Hai appena abbassato la serranda.
+  ok    ultimo quinto  -3.1 st · ultimi 60 ms  -9.0 st  Dal divano, una signora ordina da te su MyCity.
+  SALE  ultimo quinto  -1.7 st · ultimi 60 ms  +6.8 st  Quando riapri, lo prepari tu.
+  ok    ultimo quinto  -0.4 st · ultimi 60 ms  -7.7 st  Glielo portiamo noi, all'ora che ha scelto lei.
+  ok    ultimo quinto  -5.9 st · ultimi 60 ms  -4.4 st  Hai venduto a serranda chiusa.
+  ok    ultimo quinto  -8.8 st · ultimi 60 ms  -9.4 st  Su quell'ordine, la commissione è il dieci per cento.
+  ok    ultimo quinto  -4.7 st · ultimi 60 ms  -4.8 st  Se non vendi, non paghi.
+  ok    ultimo quinto  -1.0 st · ultimi 60 ms  -3.6 st  La tua pagina la prepariamo noi, con le tue foto.
+  ok    ultimo quinto -11.7 st · ultimi 60 ms -12.0 st  I clienti restano tuoi.
+  ok    ultimo quinto  -6.8 st · ultimi 60 ms  -7.9 st  Scrivici la parola ENTRO, qui in privato.
+  ok    ultimo quinto  -4.1 st · ultimi 60 ms  -4.9 st  Poi decidi tu.
+
+1 affermazioni su 11 salgono come una domanda: Quando riapri, lo prepari tu.

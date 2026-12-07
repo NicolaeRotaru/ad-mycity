@@ -1,0 +1,220 @@
+{
+ "origine": "copione C3 (2026-12-07 13:20). Il C2 (chiamata ai mestieri) prendeva 2 su 5 dal giudizio esterno di Gemini: «freddo, scolastico, volantino». Angolo nuovo, una storia vera come B: la spesa da più botteghe in un ordine solo e una consegna sola (consegna.promessa: 3 euro per il carrello, 1 euro per ogni negozio in più). Tiene i mestieri di Nicola (pane, frutta, caffè, vino) dentro la storia. Non dice che le botteghe ci sono già: dice che nel suo ordine può esserci la tua. Stretto al freno (31,90 s rosso): tolta «Ognuno prepara la sua parte.», «Sabato mattina» → «Sabato». — C4 (2026-12-07 13:22): giudizio esterno di Gemini sul C3, 3,5 su 5: «Da botteghe diverse» faceva credere che ce ne siano già tante → «Può prenderli da più botteghe»; il 10% «di cosa?» → «su quell'ordine», come B; rimessa la parte del negoziante: «Tu prepari la tua parte, noi portiamo tutto». — C5 (2026-12-07 14:28): giudizio del direttore creativo sugli spot B e C. «Nel suo ordine può esserci anche la tua bottega» → «In quell'ordine puoi esserci anche tu.» (più diretta, parla al negoziante); «Se vendi, il dieci per cento su quell'ordine.» → «Se vendi, su quell'ordine paghi il dieci per cento.» (frase intera, come B); la lista della spesa usciva piatta: regia più viva.",
+ "durata": 24.166,
+ "tolte": [],
+ "frasi_trovate": [
+  {
+   "testo": "Sabato, una cliente fa la spesa su MyCity.",
+   "ini": 0.0,
+   "fine": 2.13
+  },
+  {
+   "testo": "Il pane, la frutta, il caffè, il vino.",
+   "ini": 2.59,
+   "fine": 4.55
+  },
+  {
+   "testo": "Può prenderli da più botteghe, in un ordine solo.",
+   "ini": 5.05,
+   "fine": 7.58
+  },
+  {
+   "testo": "Tu prepari la tua parte, noi portiamo tutto.",
+   "ini": 8.04,
+   "fine": 10.37
+  },
+  {
+   "testo": "In quell'ordine puoi esserci anche tu.",
+   "ini": 10.87,
+   "fine": 12.97
+  },
+  {
+   "testo": "Entrare non costa niente. Se non vendi, non paghi.",
+   "ini": 13.43,
+   "fine": 16.4
+  },
+  {
+   "testo": "Se vendi, su quell'ordine paghi il dieci per cento.",
+   "ini": 16.9,
+   "fine": 19.26
+  },
+  {
+   "testo": "I clienti restano tuoi.",
+   "ini": 19.75,
+   "fine": 20.83
+  },
+  {
+   "testo": "Scrivici la parola ENTRO, qui in privato.",
+   "ini": 21.64,
+   "fine": 23.41
+  },
+  {
+   "testo": "Poi decidi tu.",
+   "ini": 23.87,
+   "fine": 24.51
+  }
+ ],
+ "battute": [
+  {
+   "testo": "Sabato, una cliente fa la spesa su MyCity.",
+   "t": 0.0,
+   "fine": 2.13,
+   "punti": {
+    "fa la spesa": 1.045
+   }
+  },
+  {
+   "testo": "Il pane, la frutta, il caffè, il vino.",
+   "t": 2.535,
+   "fine": 4.495,
+   "punti": {
+    "la frutta": 3.18,
+    "il caffè": 3.505,
+    "il vino": 3.89
+   }
+  },
+  {
+   "testo": "Può prenderli da più botteghe, in un ordine solo.",
+   "t": 4.8,
+   "fine": 7.33,
+   "punti": {
+    "in un ordine solo": 6.34
+   }
+  },
+  {
+   "testo": "Tu prepari la tua parte, noi portiamo tutto.",
+   "t": 7.735,
+   "fine": 10.065,
+   "punti": {
+    "noi portiamo": 9.115
+   }
+  },
+  {
+   "testo": "In quell'ordine puoi esserci anche tu.",
+   "t": 10.52,
+   "fine": 12.62,
+   "punti": {
+    "anche tu": 12.105
+   }
+  },
+  {
+   "testo": "Entrare non costa niente. Se non vendi, non paghi.",
+   "t": 13.075,
+   "fine": 16.045,
+   "punti": {
+    "Se non vendi": 14.845
+   }
+  },
+  {
+   "testo": "Se vendi, su quell'ordine paghi il dieci per cento.",
+   "t": 16.45,
+   "fine": 18.81,
+   "punti": {
+    "il dieci": 17.785,
+    "su quell'ordine": 16.995
+   }
+  },
+  {
+   "testo": "I clienti restano tuoi.",
+   "t": 19.215,
+   "fine": 20.295
+  },
+  {
+   "testo": "Scrivici la parola ENTRO, qui in privato.",
+   "t": 20.75,
+   "fine": 22.52,
+   "punti": {
+    "la parola ENTRO": 21.265,
+    "qui in privato": 21.905
+   }
+  },
+  {
+   "testo": "Poi decidi tu.",
+   "t": 22.825,
+   "fine": 23.465
+  }
+ ],
+ "prosodia": {
+  "presenza": {
+   "banda_hz": [
+    2000.0,
+    4000.0
+   ],
+   "rispetto_a_hz": [
+    70.0,
+    14000.0
+   ],
+   "soglia_db": -0.5,
+   "grezza_db": -14.93,
+   "rifinita_db": -13.8,
+   "delta_db": 1.14,
+   "verdetto": "verde",
+   "verdetto_banda": "verde",
+   "acuti": {
+    "banda_hz": [
+     4000.0,
+     10000.0
+    ],
+    "rispetto_a_hz": [
+     70.0,
+     14000.0
+    ],
+    "soglia_db": -1.0,
+    "grezza_db": -17.72,
+    "rifinita_db": -17.75,
+    "delta_db": -0.03,
+    "verdetto": "verde"
+   }
+  },
+  "velocita": {
+   "frasi_lunghe": 8,
+   "minimo_sillabe": 9,
+   "avviso": "solo misura: soglia da tarare sulle tre prove di voce",
+   "piu_lenta": {
+    "sillabe_al_secondo": 5.05,
+    "testo": "Entrare non costa niente. Se non vendi, non paghi."
+   },
+   "piu_veloce": {
+    "sillabe_al_secondo": 7.91,
+    "testo": "Scrivici la parola ENTRO, qui in privato."
+   },
+   "rapporto": 1.566
+  },
+  "tono": {
+   "meta_s": 11.732,
+   "avviso": "solo misura: soglia da tarare sulle tre prove di voce",
+   "prima_hz": 141.6,
+   "seconda_hz": 137.3,
+   "calo_st": 0.53
+  },
+  "catena": "highpass=f=70,equalizer=f=210:t=q:w=0.9:g=1,equalizer=f=3000:t=q:w=1.2:g=2",
+  "stanza_db": -24
+ },
+ "ritocchi": {
+  "da": "/tmp/claude-0/s/797654221231/scratchpad/voceBC2/parl-C5",
+  "copione": "copione-spotC5-P1.json",
+  "chiesti": {
+   "uniforma": {
+    "max_db": 4,
+    "fatto": {
+     "Sabato, una cliente fa la spesa su MyCity.": -1.8,
+     "Il pane, la frutta, il caffè, il vino.": 0.3,
+     "Può prenderli da più botteghe, in un ordine solo.": -0.3,
+     "Tu prepari la tua parte, noi portiamo tutto.": -1.6,
+     "In quell'ordine puoi esserci anche tu.": 2.4,
+     "Entrare non costa niente. Se non vendi, non paghi.": 0.5,
+     "Se vendi, su quell'ordine paghi il dieci per cento.": -2.2,
+     "I clienti restano tuoi.": 2.3,
+     "Scrivici la parola ENTRO, qui in privato.": -1.4,
+     "Poi decidi tu.": 2.7
+    }
+   },
+   "comprimi": {
+    "sopra_db": 4,
+    "rapporto": 2.5
+   },
+   "punti": [],
+   "perche": "come la voce della versione 15 dello spot A"
+  }
+ }
+}
