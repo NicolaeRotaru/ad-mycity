@@ -2840,3 +2840,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
   - Nicola, 23:09: «la C è perfetta, invece la A e B rianalizzale». Poi, 23:10: «sono tutte bellissime e perfette, però a quelle 2 manco poco per essere del tutto pronte e finite».
   - Lo spot C (`lancio-C-clip-vere-3-achird.mp4`) diventa il metro: non si tocca.
   - A (`lancio-A-clip-vere-18-achird.mp4`) e B (`lancio-B-clip-vere-6-achird.mp4`) non si riscrivono: pochi ritocchi precisi per portarli al livello della C. Il direttore creativo li cerca, con la C come modello, in `giudizi-2026-12-07/rianalisi-A-B-sul-modello-C.md`.
+
+## 2026-12-08 00:10 — Spot A versione 20 e spot B versione 7: i due difetti detti da Nicola (🟢 il montaggio; 🔴 restano pubblicazione e spesa)
+  - Nicola, 7/12 23:1x: «gli errori della A è che va veloce e la B quando cambia la clip il modo in cui parla è strano». Poi: «riesci a diminuire ancora di pochissimo la voce per farla sembrare meno robotica», letto come «un poco più lenta».
+  - **A:** la voce resta la registrazione che Nicola ha già sentito. Le pause si allungano in proporzione, da 0,35 a 0,52 s, e tutta la voce va il 4% più lenta, con lo stesso tono. Così non si cambia il modo di dire le frasi che a Nicola piace. La versione 19, con le pause tutte uguali, è stata scartata dal collaudo come «metronomo».
+  - **B:** la voce è registrata di nuovo in una presa sola, con le stesse parole. Il tono ai cambi di clip salta 1,6 semitoni, contro 3,8 di prima.
+  - Ricontrollo indipendente: A-20 e B-7 **pronti**. Spesa: zero euro, una voce del piano gratuito di Google.
+  - Non fatte, lasciate a Nicola: le due proposte del direttore creativo sulla A, cioè togliere la frase delle foto e togliere la scheda dei tre negozi. Restano a Nicola la riga dell'etichetta AI, la pubblicazione e la spesa.

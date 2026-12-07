@@ -416,3 +416,32 @@ Il ricontrollo della 16 (`giudizi-2026-12-07/collaudo-16.md`) dice «pronto con 
 **I file.** Quelli da pubblicare sono `lancio-B-clip-vere-6-achird.mp4` (25,1 s, −14,3 LUFS) e `lancio-C-clip-vere-3-achird.mp4` (25,8 s, −14,2 LUFS), tutti e due verdi a `controlla-reel`. Audio e video sono lunghi uguali: 25,100 e 25,767 s. Le prove B-4, B-5 e C-4 restano nella cartella e nel deposito, da non pubblicare. Le versioni di prima restano nel deposito, nei commit di prima. La prova scartata del sacchetto sta nella scratchpad, in `archivio-render/`.
 
 `node monta.mjs vero --parlato --spot B --clip clip-vere-2026-12-05 --voce-dir prove-voce/voce-spotB5-achird --out lancio-B-clip-vere-6-achird.mp4` (e `--spot C` con `voce-spotC5-achird`, `--out lancio-C-clip-vere-3-achird.mp4`).
+
+## Spot A versione 20 e spot B versione 7: le due cose che mancavano secondo Nicola (2026-12-08 00:10)
+
+**In parole semplici.** Il 7/12 alle 23:09 Nicola ha scritto: «la C è perfetta, invece la A e B rianalizzale». Poi: «sono tutte bellissime e perfette, però a quelle 2 manco poco». Poi ha detto i due difetti: «gli errori della A è che va veloce e la B quando cambia la clip il modo in cui parla è strano». Infine: «riesci a diminuire ancora di pochissimo la voce per farla sembrare meno robotica», letto come «più lenta». La C resta com'è. A e B ricevono solo questi ritocchi, a zero euro: una presa sola del piano gratuito di Google e il montaggio. Rianalisi del direttore creativo: `giudizi-2026-12-07/rianalisi-A-B-sul-modello-C.md`. Collaudo: `giudizi-2026-12-07/collaudo-A19-B7.md`. Verdetto del ricontrollo indipendente: tutti e due **pronti**. Restano due punti lievi, già noti: le lamelle della serranda un po' morbide nei fotogrammi fusi della A, e «Se non vendi, non paghi.» a 0,27 s a parola, il minimo.
+
+**Spot A, «va veloce».**
+- La voce della A non era più svelta della C: 6,4 sillabe al secondo contro 6,3. A correre erano le pause del blocco centrale, da 0,19 a 0,34 s contro 0,40-0,46 nella C, e 15 frasi una dietro l'altra.
+- La voce è la stessa registrazione che Nicola ha già sentito (`voce-15-achird`), passata da `prove-voce/allunga-voce.py`. Le pause si allungano in proporzione, da 0,35 a 0,52 s, e restano diverse tra loro. Tutta la voce va il 4% più lenta, col filtro rubberband di ffmpeg, che lascia uguali tono e timbro. Il collaudo non trova segni del filtro.
+- La versione 19 aveva tutte le pause corte portate a 0,40 s: otto di fila lunghe uguali, «un metronomo». Per questo c'è la 20.
+- Tre tagli (la serranda, la pagina, il banco del 10%) partono 0,12 s prima della frase, nella pausa, come nella C. Prima il fruscio del taglio cadeva sulla prima sillaba.
+- La serranda ora dura di più, quindi la clip va a 0,44 invece di 0,52. Il collaudo non trova mani doppie: i bordi sono morbidi solo ingrandendo.
+- Video: 29,1 s.
+
+**Spot B, «quando cambia la clip il modo in cui parla è strano».**
+- La voce B5 era cucita da tre registrazioni in quattro frasi di fila. Le due frasi innestate stavano 5-6 semitoni sotto le frasi intorno, e il salto cadeva proprio sui cambi di clip.
+- La B-7 ha una voce registrata tutta in una presa sola, con le stesse parole (`prove-voce/voce-spotB6-achird/`, regia `spotB6`). Ai cambi di clip il tono salta in media 1,6 semitoni: nella B-6 erano 3,8, nella C sono 3,0.
+- La frase del prezzo è rallentata da sola: da 8,5 a 7,4 sillabe al secondo.
+- Tutti e 10 i tagli cadono nel silenzio, anche quello a metà di «Lo prepari tu, | quando riapri».
+- Video: 27,0 s.
+
+**Attrezzi nuovi.** `prove-voce/allunga-voce.py` allunga una voce finita senza cambiarne il tono: pause, una frase sola o tutta la voce, e ricalcola i tempi su cui il montaggio aggancia le scene. `prove-voce/misura-frasi.py` dà frase per frase pausa, sillabe al secondo, altezza e volume. `prove-voce/intonazione.py` ora ignora un respiro dopo la fine della frase, se è almeno 8 dB sotto la voce: lo leggeva come una nota alta.
+
+**Restano a Nicola, proposti dal direttore creativo e non fatti.**
+- Togliere dalla A «Mandi le foto: la pagina la scriviamo noi.»: la frase con la sua pausa dura 2,66 s, quindi la A scenderebbe a circa 26,5 s.
+- Mettere la promessa della A su un'inquadratura sola, il divano con «Nuovo ordine», senza la scheda dei tre negozi col pulsante «Ordina». Quella scheda fa credere che ce ne siano già tre; nella C lo stesso problema è stato tolto con la scheda «esempio».
+
+**I file.** `lancio-A-clip-vere-20-achird.mp4` (29,1 s, −14,4 LUFS) e `lancio-B-clip-vere-7-achird.mp4` (27,0 s, −14,2 LUFS), verdi a `controlla-reel`. La C da pubblicare resta `lancio-C-clip-vere-3-achird.mp4`.
+
+`node monta.mjs vero --parlato --clip clip-vere-2026-12-05 --voce-dir prove-voce/voce-A20-achird --out lancio-A-clip-vere-20-achird.mp4` · `node monta.mjs vero --parlato --spot B --clip clip-vere-2026-12-05 --voce-dir prove-voce/voce-spotB6-achird --out lancio-B-clip-vere-7-achird.mp4`

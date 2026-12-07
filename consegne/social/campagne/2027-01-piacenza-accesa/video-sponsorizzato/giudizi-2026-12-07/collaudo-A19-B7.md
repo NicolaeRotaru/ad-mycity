@@ -91,3 +91,45 @@ esito: spot A pronto con riserve · spot B pronto
 - **Taglio dei respiri.** Unico verdetto cambiato: A-19 «Scrivici una parola sola: ENTRO.», pezzo di 3 campioni a 196 Hz, −33/−40 dBFS contro la mediana della frase a −22,6, a 26,60 s. Nella A-15 lo stesso pezzo sta a 258 Hz, quindi era già nella registrazione. Pezzo forte tolto: B-6 «Hai venduto a serranda chiusa.», 1 campione a 81 Hz, −2 dB sulla mediana.
 - **Volume voce e musica.** Guadagni del montaggio: A-18 −17,8 / −9,7 dB, A-19 −17,9 / −9,7 dB. Il rapporto fra voce e musica non è cambiato.
 - **Comandi.** `ffmpeg … -vf freezedetect=n=0.003:d=0.8` su tutti e due: nessun fermo. `python3 -I prove-voce/intonazione.py prove-voce/voce-A19-achird` e `… voce-spotB6-achird`: uscita 0 tutte e due.
+
+## Ricontrollo A-20 · 2026-12-08 00:08
+
+**In due righe.** La A-20 è pronta: le pause non fanno più il metronomo e variano quasi come nella C. Scritte, mani e controllo dei respiri sono a posto.
+
+Cosa è cambiato rispetto alla versione 19: le pause della voce non vengono più alzate tutte alla stessa soglia. Ora si allungano in proporzione a quelle della registrazione, senza mai accorciarsi. Il resto è come prima: voce rallentata del 4% e gli stessi tre tagli anticipati. Lo spot dura 29,13 secondi invece di 28,93.
+
+**1 · Le pause fanno ancora il metronomo? No. Gravità: nessuna.**
+- **Quanto variano.** Ora vanno da 0,35 a 0,52 secondi, uno spazio di 0,17 secondi. Nella C vanno da 0,30 a 0,46, uno spazio di 0,16. Si scostano dalla media di 0,049 secondi, nella C di 0,058. Nella versione 19 lo scarto era 0,031.
+- **Niente file di pause uguali.** Al massimo due pause di fila hanno la stessa durata, come nella C. Nella versione 19 erano otto di fila.
+- **Tornano le differenze naturali.** La pausa più corta è dopo «Mandi le foto…», 0,35 secondi. Le più lunghe, 0,52 secondi, sono dopo «tranne una.» e prima di «Scrivici». È la stessa forma della registrazione originale, solo più distesa.
+- **Una differenza che resta, piccola.** In proporzione alla loro durata media, le pause della A variano un po' meno di quelle della C: l'11% contro il 15%. Non si sente come un passo regolare.
+
+**2 · Le scritte sono a tempo? Sì. Gravità: nessuna.**
+- **Nessuna riga anticipa la voce di più di 0,3 secondi.** La più vicina al limite resta «si spengono.», 0,26 secondi prima della voce, come nella versione 19. Poi viene «ti ordinano», 0,20 secondi prima. Le altre compaiono insieme alla voce o fino a 0,14 secondi dopo.
+- **Il tempo per leggere.** Il minimo è 0,27 secondi a parola, su «Se non vendi, non paghi.», come prima.
+- **I tagli anticipati.** Ogni cambio di clip arriva fra 0,09 e 0,14 secondi prima della frase: serranda 0,12, pagina 0,14, banco del 10% 0,13.
+
+**3 · La serranda a velocità 0,4356: mani doppie? No. Gravità: lieve, come prima.**
+- Ho guardato i 73 fotogrammi, da 5,83 a 8,27 secondi, ingranditi sulle mani. Ogni mano resta sempre una sola.
+- I fotogrammi fusi perdono nitidezza come nella versione 19: 34 su 73 ne perdono più del 15%, il peggiore la metà, a 7,17 secondi. Lì le lamelle hanno i bordi un po' doppi.
+- La sbarra accanto alla mano sinistra sembra ancora di vetro, fra 7,13 e 7,20 secondi. Viene dalla clip, come nella versione 19.
+
+**4 · Il nuovo controllo dei respiri fa quello che proponevo? Sì. Gravità: nessuna.**
+- **Cosa fa.** Toglie il pezzetto in coda solo se è almeno 8 dB sotto la frase. Così toglie i respiri e tiene le sillabe vere.
+- **La prova sulle 9 voci.** I respiri tolti stanno fra 8,5 e 17,5 dB sotto la frase. I pezzi tenuti stanno fra 1,0 e 5,0 dB sotto: sono voce vera.
+- **I due casi di prima.** Sulla frase finale della A toglie il respiro a 196-255 Hz, da 9,7 a 11 dB sotto. Tiene invece l'ultimo pezzo di «ENTRO», da 2,4 a 3,1 dB sotto. Su «Hai venduto a serranda chiusa.» della B toglie il respiro, 11 dB sotto, e tiene la nota bassa finale, 1 dB sotto.
+- **La salita vera c'è ancora.** Nella voce vecchia della B, «Quando riapri, lo prepari tu.» risulta ancora una frase che sale: +6,8 semitoni negli ultimi 60 millesimi. Nessun'altra frase sale, in nessuna delle 9 voci.
+- **Una differenza dalla mia proposta, senza effetti.** Io misuravo rispetto alla voce, il programma rispetto a tutta la frase, che pesa 1-3 dB meno. In tutte e 9 le voci le due misure prendono le stesse decisioni. Il caso più stretto è «Entrare è gratis.», con un respiro a 8,5 dB sotto: mezzo dB di margine.
+
+**Verdetto del ricontrollo (semaforo tecnico)**
+- **Spot A versione 20: pronto.** La riserva della versione 19 è chiusa: le pause hanno di nuovo un ritmo vario, vicino a quello della C. Scritte, mani e intonazione sono a posto.
+- **Spot B versione 7**: resta pronto, con le note lievi scritte nei verdetti in cima a questo verbale.
+- **Cosa non ho verificato.** Anche qui niente ascolto umano né prova su un telefono: le pause sono misurate sui tempi della voce e sui silenzi del file.
+
+Misure del ricontrollo:
+- File: `lancio-A-clip-vere-20-achird.mp4`, md5 33c90341810e70bbd800f17db4798f19, 874 fotogrammi, 29,133 s di video e 29,133 s di audio. Voce: `prove-voce/voce-A20-achird/`, `--pausa-mappa 0.19,0.48,0.34,0.50 --tempo 0.96`.
+- Pause A-20 (s): 0,47 0,49 0,52 0,44 0,41 0,41 0,35 0,44 0,41 0,41 0,44 0,50 0,50 0,52. C-5: 0,41 0,30 0,41 0,46 0,46 0,40 0,41 0,45 0,30.
+- Tagli (fotogrammi): 0-19, 20-129, 130-174, 175-247 (serranda), 248-290, 291-327, 328-406 (pagina), 407-466, 467-561, 562-627 (banco del 10%), 628-675, 676-738, 739-873. Registro del montaggio: `serranda1` 0,4356, clip 0-1,06 s.
+- Scritte, scarto dalla voce (s): «queste luci» +0,08, «si spengono.» −0,26, «Tutte… tranne una.» intera +0,01, «Arriva il mese vuoto.» −0,12 (fissa), «Ma tu,» +0,02, «la alzi lo stesso.» +0,06, «ti ordinano» −0,20, «anche a negozio chiuso.» −0,09, «la pagina…» −0,12, «0 €» −0,11, «Se non vendi, non paghi.» −0,05, «il 10%.» +0,03, «I clienti restano tuoi.» +0,03, «Quella accesa?» −0,12 (fissa), «Sei tu.» +0,14, «Scrivici la parola ENTRO» +0,02.
+- Nitidezza serranda: calo medio 17,7%, massimo 50,2% (fotogramma 215). Nella versione 19: 18,7% e 50,0%.
+- Intonazione: `intonazione.py` sulle 9 cartelle `voce-*`: uscita 1 solo su `voce-spotB-achird`, con 1 frase che sale; uscita 0 su tutte le altre. Pezzi in coda misurati con `tools/coda-8db.py` nel mio scratchpad.
