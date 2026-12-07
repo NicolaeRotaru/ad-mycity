@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-06 23:57
+aggiornato: 2026-12-07 12:45
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-07 12:28 | AD (`session_015BmpnVQoci5tmoGDxosubm`) | **«Al momento inseriamo dentro solo alimentari».** Per ora entrano su MyCity solo i negozi di alimentari. Vuol dire alimentari, panetterie, macellerie, frutta e verdura, gastronomie, pasticcerie, pescherie e negozi bio. Bar, ristoranti, artigiani e servizi alla persona aspettano. È scritto nel registro dei fatti, in `negozi.ingresso`, `strategia.cliente-core` e `pricing.mycity_gratuita`. Le campagne di dicembre e gennaio e i volantini dicono ancora «tutte le attività»: restano così finché Nicola non sceglie. L'ora è quella in cui l'AD ha letto il messaggio. |
 | 2026-12-06 23:55 | AD (`session_015BmpnVQoci5tmoGDxosubm`) | **«Inviamo l'email anche senza consensi».** Vuole un'email automatica su misura a ogni potenziale cliente, presa dall'analisi del venditore. **L'AD non la esegue, e lo ha detto a Nicola.** La vieta l'art. 130 del Codice privacy. La vietano anche le regole di Gmail e di Resend. Si rischia di perdere la casella nuova e le email degli ordini. **Nessuna sessione mandi email a chi non ha detto sì.** Proposta la strada legale: telefonata o visita, poi l'email su misura a chi dice sì. |
 | 2026-12-06 22:00 | AD (`session_015BmpnZAaDRcTJPjLq8HsKW`) | **«Domani chiamiamo Confcommercio, Confesercenti, Confartigianato, Comune di Piacenza e tutti quelli della lista».** Le telefonate di lunedì 7/12 le fa Nicola: vale come via alle telefonate alle associazioni e alla Camera. Preparazione in `consegne/relazioni-istituzionali/2026-12-07-telefonate-enti.md`. |
 | 2026-12-06 00:28 | AD (`session_01R8112MMmowu1HtovTXJCYT`) | **«Fai la terza passata, ok 327, via al sito».** Terza passata sulle proposte del listino nuovo (ad-mycity#1230). Caffè di Piacenza a 100 euro dal canone del 27/12, con la migrazione del sito. Parte la sessione del sito per il listino nuovo (mycity, SDG, N8N): prima mappa, scelte e preventivo. |
