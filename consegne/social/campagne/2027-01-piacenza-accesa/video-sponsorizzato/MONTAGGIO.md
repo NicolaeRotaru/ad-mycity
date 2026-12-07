@@ -360,3 +360,14 @@ Nicola, 12:33: «creare altri 2 video uguali, con l'obiettivo di essere dei spot
 - **Il primo secondo** di tutti e due dice «Hai una bottega a Piacenza?», come lo spot A dice «Hai un'attività a Piacenza?».
 - **Onestà.** Nessun nome di negozio, nessun prezzo, nessun tempo di consegna. Nello spot C l'ordine da più botteghe è una possibilità («può»): oggi la bottega vera è una sola. Il vino a domicilio vuole il controllo dell'età: va chiesto al legale prima di pubblicare C.
 - **I punti dentro le frasi** (dove cambia una scritta) sono nei copioni `copione-spotB2-P1.json` e `copione-spotC4-P1.json`, campo `punti`; `parlato.py` e `ritocca-voce.py` rifanno la stessa voce byte per byte.
+
+## Versione 17: i sei ritocchi del ricontrollo della 16 (2026-12-07 14:16)
+
+Il ricontrollo della 16 (`giudizi-2026-12-07/collaudo-16.md`) dice «pronto con riserve»: i tre gravi della 15 sono chiusi, nessun grave nuovo, sei minori. La 17 li fa tutti, senza registrare niente. Il file è `lancio-A-clip-vere-17-achird.mp4`: 27,0 s, −14,4 LUFS, verde.
+
+- **«Tutte…» non salta più.** Prima era centrata da sola e scattava di 226 pixel a sinistra quando arrivava «tranne una.». Ora sta già nella sua posizione finale, e «tranne una.» sfuma accanto in 0,15 s. Per farlo, `testo()` accetta `sottoHtml`, cioè una riga sotto con dentro una parte che sfuma.
+- **«la alzi lo stesso.» resta più a lungo.** Entra tutta insieme in 0,15 s invece che una parola alla volta, e resta intera più di 1 s. `poi` accetta un terzo numero, la durata: con quella, le parole entrano insieme.
+- **«ti ordinano online»** parte 0,27 s prima della voce ed entra in 0,1 s.
+- **«Se non vendi, non paghi.»** entra 0,05 s prima, e il taglio sul 10% cade 0,03 s prima di «Se vendi» invece di 0,1 s.
+- **Il «tic» all'attacco della voce** ha una dissolvenza di 20 ms invece di 10. La voce comincia a parlare a 24 ms, quindi la parola non si tocca.
+- **Le foto Forno e Alimentari** sono ritagliate più a destra, senza lo stipite blu della porta. Quelle della 16 sono in `foto-prodotti/archivio-v16/`.
