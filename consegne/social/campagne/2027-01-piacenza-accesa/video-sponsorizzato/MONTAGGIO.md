@@ -314,3 +314,28 @@ Il problema principale resta il tono (salto medio 2,7 semitoni, massimo 7,5 su �
 - «0 € per entrare.» comincia a comparire a 0,15 s, quando «Quanto costa?» è già sparita (prima a 0,1 s: un fotogramma le mostrava tutte e due).
 - Il blocco sui secondi ripetuti ora vale per ogni clip, non solo per i divani, con un margine di 0,06 s (due fotogrammi della clip). Chi riusa una clip apposta lo scrive in tutte e due le inquadrature: `riuso: '<motivo>'`. Oggi lo dichiarano la via (via1, via2, via5, cartello) e la bottega (via4 e zero). Provato in due casi: un divano a 0,04 s dall'altro e la bottega senza `riuso`. Tutti e due fermano il montaggio con l'errore, e il video non nasce.
 - Il ricontrollo avverte: a −40 dB, una soglia più severa, la pagina ha ancora 1,1 s quasi fermi. Se si scurisce ancora lo sfondo, il fermo torna.
+
+## Versione 15: le correzioni di Nicola sulla versione 14 (2026-12-07 13:06)
+
+**In parole semplici.** Nicola ha chiesto cinque cose. Primo: togliere la scritta «Scene e voce ricostruite». Secondo: ridire «Arriva il mese vuoto» con un'altra intonazione. Terzo: mettere immagini vere al posto delle icone dei negozi. Quarto: non dire più «anche dei clienti di sempre» dopo il 10%. Quinto: guardare bene le frasi dette male. La versione 15 fa tutte e cinque. La voce è nuova e intera, letta di fila: un ascolto severo le dà 5 su 5, la voce vecchia ne prendeva 1 o 2 su quattro frasi.
+
+**Cosa cambia per te.** Il video è `lancio-A-clip-vere-15-achird.mp4`: 27,0 s (era 29,2), −14,5 LUFS, `controlla-reel` verde. Il collaudo indipendente è in `giudizi-2026-12-07/collaudo-15.md`.
+
+**Cosa devi fare.** Niente sul montaggio. Se vuoi foto vere di frutta e verdura, caffè e vino, devi aprire alla sessione l'archivio di foto libere: `commons.wikimedia.org` e `upload.wikimedia.org`.
+
+**Cosa non ho verificato.** Le foto delle schede sono ritagli piccoli delle nostre scene (128 px allargati a 456 px): si capisce che è cibo, ma non sono nitide come una foto vera. La voce l'ha giudicata un modello di Google, non un ascoltatore umano.
+
+**Le frasi dette male nella versione 14** (ascolto severo, `prove-voce/voce-15-achird/ascolto-voce-vecchia-v14.md`):
+- «Sei tu» mangiato in 0,32 s (1 su 5) → ora 0,45 s di voce, con una pausa prima e una dopo, e il tono che scende (5 su 5).
+- «Anche dei clienti di sempre» (1 su 5: «la clausola scritta in piccolo letta in fretta») → tolta dalla voce e dallo schermo.
+- «Quanto costa?» (2 su 5: «domanda finta da televendita») → tolta.
+- «ANCHE» urlato (2 su 5) → detto normale.
+- «E restano TUOI» (2 su 5: «troppo recitata») → «I clienti restano tuoi.», calma.
+- «Arriva il mese vuoto» con la «voce da funerale» (3 su 5) → detta come una constatazione fra colleghi, a tono medio (4,5 su 5 sulla presa grezza, 5 su 5 sulla voce finita).
+
+**Cosa è cambiato nei file.**
+- Voce: copione `prove-voce/copione-conversazione15.json`, stile `conversazione15` in `voce-gemini.mjs` (una riga di regia per ogni frase criticata), freno della durata verde (29,23 s stimati). Due prese intere. Ha vinto la prima (`prove-voce/voce-15-achird/`). Ho segnato i confini delle 16 frasi in `copione-conversazione15-P1.json`, con pause più larghe di quelle del copione 8: senza le due frasi tolte c'è aria. Le misure: livello con deviazione 0,8 dB, pause da 0,19 a 0,48 s. Il tono di «Tutte...» misura alto (14 semitoni contro 2-8), ma all'ascolto «non è affatto alta né stonata».
+- `montaggio.html`: la scritta `etichetta` non si disegna più. Al posto delle icone ci sono le foto `foto-prodotti/<chiave>.jpg`: Forno, Alimentari, Pasticceria, tutte ritagliate da `immagini-vere-2026-12-05/bottega.png`. Per cambiare negozio basta cambiare il file e una riga, `FOTO_PRODOTTI`. Lo schermo dei clienti mostra «10% anche… clienti di sempre» solo se la voce lo dice.
+- `monta.mjs`: `CLIENTI` vale `null` se la voce non dice né «Anche dei» né «Anche coi», e allora `clientiDieci` è `null`. Il cartello finale prende la clip da 0,00 a 3,43 s a velocità 0,78: prima finiva la clip e restava un fermo immagine sotto il cartello.
+- Le icone disegnate restano nel codice (`IC`, `icona3`), archiviate e non usate.
+- La dichiarazione dell'AI si sposta alla pubblicazione: l'etichetta «Informazioni sull'AI» di Meta. È da verificare con @legale-privacy prima della firma (AI Act, art. 50).

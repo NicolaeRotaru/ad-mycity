@@ -1,0 +1,129 @@
+{
+ "origine": "copione 15 (2026-12-07 12:34). Nicola sulla versione 14: «arriva il mese vuoto, correggila… più che altro l'intonazione» e «dove dici il 10%, non specificare quello dei clienti di sempre, brutto». Dal copione 8: tolta «Anche dei clienti di sempre.»; «E restano TUOI.» diventa «I clienti restano tuoi.» (da sola «restano tuoi» non si capisce); tolta «Quanto costa?» (ascolto Gemini 12:40: «fintissima, da televendita», 2 su 5); «ANCHE» in minuscolo (ascolto: «urlato», 2 su 5). Si legge tutto di fila con lo stile «conversazione15» di voce-gemini.mjs, che dice come va detta ogni frase criticata.",
+ "frasi": [
+  "Il sei gennaio queste luci si spengono.",
+  "Tutte...",
+  "tranne una.",
+  "Arriva il mese vuoto.",
+  "Ma tu la serranda la alzi lo stesso.",
+  "Con MyCity ti ordinano anche a negozio chiuso.",
+  "Mandi le foto: la pagina la scriviamo noi.",
+  "Le consegne le facciamo noi.",
+  "Entrare è gratis.",
+  "Se non vendi, non paghi.",
+  "Se vendi, il dieci per cento.",
+  "I clienti restano tuoi.",
+  "Quella accesa?",
+  "Sei tu.",
+  "Scrivici una parola sola: ENTRO.",
+  "Ti rispondiamo noi."
+ ],
+ "via": [
+  "Ti rispondiamo noi."
+ ],
+ "pausa": {
+  "Il sei gennaio queste luci si spengono.": 0.4,
+  "Tutte...": 0.45,
+  "tranne una.": 0.5,
+  "Arriva il mese vuoto.": 0.35,
+  "Ma tu la serranda la alzi lo stesso.": 0.3,
+  "Con MyCity ti ordinano anche a negozio chiuso.": 0.3,
+  "Mandi le foto: la pagina la scriviamo noi.": 0.2,
+  "Le consegne le facciamo noi.": 0.35,
+  "Entrare è gratis.": 0.3,
+  "Se non vendi, non paghi.": 0.3,
+  "Se vendi, il dieci per cento.": 0.35,
+  "I clienti restano tuoi.": 0.45,
+  "Quella accesa?": 0.45,
+  "Sei tu.": 0.5,
+  "Scrivici una parola sola: ENTRO.": 0.1
+ },
+ "pausa_base": 0.14,
+ "punti": {
+  "queste": "Il sei gennaio queste luci si spengono.",
+  "si spengono": "Il sei gennaio queste luci si spengono.",
+  "la alzi": "Ma tu la serranda la alzi lo stesso.",
+  "ti ordinano": "Con MyCity ti ordinano anche a negozio chiuso.",
+  "anche": "Con MyCity ti ordinano anche a negozio chiuso.",
+  "il dieci": "Se vendi, il dieci per cento."
+ },
+ "ritocchi": {
+  "uniforma": {
+   "max_db": 4
+  },
+  "comprimi": {
+   "sopra_db": 4,
+   "rapporto": 2.5
+  },
+  "punti": [],
+  "perche": "Pareggio delle frasi e compressore dolce, come nella versione 8 della notte; i punti delle parole si misurano sulla presa nuova."
+ },
+ "scelta_presa": "P1 (presa Achird del 2026-12-07, 28.77 s grezza; ascolto Gemini 4.5/5)",
+ "confini": [
+  [
+   0.0,
+   2.015
+  ],
+  [
+   2.78,
+   3.072
+  ],
+  [
+   3.727,
+   4.204
+  ],
+  [
+   4.827,
+   5.809
+  ],
+  [
+   6.24,
+   8.163
+  ],
+  [
+   8.515,
+   10.956
+  ],
+  [
+   11.516,
+   13.835
+  ],
+  [
+   14.02,
+   15.494
+  ],
+  [
+   15.984,
+   17.153
+  ],
+  [
+   17.596,
+   18.921
+  ],
+  [
+   19.035,
+   20.684
+  ],
+  [
+   21.203,
+   22.257
+  ],
+  [
+   22.999,
+   23.608
+  ],
+  [
+   23.969,
+   24.421
+  ],
+  [
+   25.062,
+   27.05
+  ],
+  [
+   27.583,
+   28.282
+  ]
+ ],
+ "pausa_nota": "2026-12-07 13:2x: pause più larghe di quelle del copione 8 (tarate su 30 s stretti), vicine a quelle naturali della presa P1: senza «Quanto costa?» e «Anche dei clienti di sempre» c'è aria. Prima di «Sei tu» 0,45 s e dopo 0,5 s (ascolto Gemini: «una pausa prima»)."
+}

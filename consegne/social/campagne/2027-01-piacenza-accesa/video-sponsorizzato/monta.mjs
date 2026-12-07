@@ -87,7 +87,7 @@ const SOTTO = {
   via5:       { scena: 'portico',   riuso: 'la stessa via, con luci e inquadrature diverse', ss: 1.2, v: 0.9375, z: 1.15, px: 1.0, luci: 'vetrina', vicino: [0.1, 1080, 1184] }, // la stessa via dell'inizio, buia, con una vetrina sola accesa; 6/12 sera: ci si avvicina alla vetrina, così è un ritorno e non una replica. Fermo il bordo destro (non il centro della vetrina): così la vetrina scivola verso il centro invece di uscire dal bordo (giudice 22:25)
   chat:       { scena: 'telefono',  ss: 0.3, v: 0.75 }, // fino alla versione 10
   // 7/12 notte (giudizio della versione 10: «arancio piatto, fermo 4,3 s, cartello dei cantieri»): il cartello è arancio all'84% sopra la via buia con la vetrina accesa
-  chatVetrina: { scena: 'portico',  riuso: 'la stessa via, con luci e inquadrature diverse', ss: 0.3, v: 0.8, z: 1.15, px: 1.0, luci: 'vetrina', vicino: [0.04, 1080, 1184] }, // coperta per intero dal cartello arancio della versione approvata
+  chatVetrina: { scena: 'portico',  riuso: 'la stessa via, con luci e inquadrature diverse', ss: 0.0, v: 0.78, z: 1.15, px: 1.0, luci: 'vetrina', vicino: [0.04, 1080, 1184] }, // coperta per intero dal cartello arancio della versione approvata
 };
 // Tempi delle luci che non dipendono dalla voce, in secondi dall'inizio dell'inquadratura: il gancio di via1, la riaccensione di via3 su «MyCity».
 const CLAC_DB = -15; // 7/12 00:15: a −13 il clac della prima luce faceva il picco vero del video (−1,03 dBTP, collaudo della versione 9) // 6/12 notte: coi tempi di Fibonacci i «clac» cadono sulla voce e il picco saliva a −0,2 dBTP, costringendo ad abbassare tutto (−15,6 LUFS). Erano −9 dB
@@ -168,7 +168,8 @@ if (PARLATO) {
   const VIA5 = parla('Quella') ? 'Quella' : 'La tua vetrina';
   const VETRINA_SCRITTA = !parla(VIA5), RISPOSTA_SCRITTA = !parla('Ti rispond');
   // copione 8-B (7/12 notte, la frase del 10% col confine): «Anche coi clienti di sempre. Al banco, niente. I clienti restano TUOI.» al posto di «Anche dei… E restano TUOI.»
-  const CLIENTI = parla('Anche dei') ? 'Anche dei clienti' : 'Anche coi clienti', RESTANO = parla('E restano') ? 'E restano' : 'I clienti restano';
+  // copione 15 (7/12 13:00, Nicola: «non specificare quello dei clienti di sempre, brutto»): nessuna delle due frasi, CLIENTI = null e il 10% resta da solo
+  const CLIENTI = parla('Anche dei') ? 'Anche dei clienti' : parla('Anche coi') ? 'Anche coi clienti' : null, RESTANO = parla('E restano') ? 'E restano' : 'I clienti restano';
   const fineDi = (chi) => { const b = B.find((x) => x.testo.startsWith(chi)); if (!b) throw new Error('Nella voce parlata manca: ' + chi); return b.fine; };
   const quando = (chi) => {
     if (chi === 'La tua vetrina' && VETRINA_SCRITTA) return fineDi(RESTANO) + 0.1;
@@ -232,7 +233,7 @@ if (PARLATO) {
     alzi: parla('la alzi') ? +(quando('la alzi') - 0.05 - t0[AGGANCI.findIndex(([id]) => id === 'serranda1')]).toFixed(3) : null,
     queste: +(quando('queste') - 0.05 - via2).toFixed(3),
     // versione 11: il banco del 10% resta fino a «E restano tuoi»; «Anche dei clienti di sempre» e «Al banco, niente» (copione 8-B) cadono dentro l'inquadratura del 10%
-    clientiDieci: +(quando(CLIENTI) - 0.1 - t0[iD]).toFixed(3),
+    clientiDieci: CLIENTI ? +(quando(CLIENTI) - 0.1 - t0[iD]).toFixed(3) : null,
     banco: parla('Al banco') ? +(quando('Al banco') - 0.05 - t0[iD]).toFixed(3) : null,
     nonvendi: (!SOLO_SCRITTO && parla('Se non vendi')) ? +(quando('Se non vendi') - 0.1 - t0[iZ]).toFixed(3) : null,
     tranne: tranne ? +(tranne - 0.05 - via2).toFixed(3) : null, // «Tranne una.» compare sotto le luci quando la voce lo dice

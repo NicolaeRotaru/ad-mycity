@@ -126,20 +126,25 @@ html,body{background:#000;overflow:hidden}
     pane: '<rect width="108" height="108" fill="#F5E4C8"/><ellipse cx="54" cy="62" rx="40" ry="24" fill="#B8742F"/><ellipse cx="54" cy="56" rx="37" ry="20" fill="#D99A55"/><path d="M34 54 l10 -9 M50 56 l10 -9 M66 58 l10 -9" stroke="#F3D19A" stroke-width="5" stroke-linecap="round"/>',
     fiori: '<rect width="108" height="108" fill="#E1EDD8"/><path d="M54 90 L38 54 M54 90 L54 44 M54 90 L70 54" stroke="#4E7A3A" stroke-width="4" stroke-linecap="round"/>' + fiore(38, 50, '#C0492C') + fiore(54, 38, '#E8A33D') + fiore(70, 50, '#B4527F') + '<path d="M38 80 h32 l-6 18 h-20 z" fill="#5A7C42"/>',
   };
-  const icona3 = (k, w, h, r) => `<svg width="${w}" height="${h}" viewBox="0 0 108 108" preserveAspectRatio="xMidYMid slice" style="border-radius:${r}px;flex:none">${IC[k]}</svg>`;
-  const NEGOZI = [['gomitolo', 'Merceria'], ['pane', 'Forno'], ['fiori', 'Fiorista']];
+  const icona3 = (k, w, h, r) => `<svg width="${w}" height="${h}" viewBox="0 0 108 108" preserveAspectRatio="xMidYMid slice" style="border-radius:${r}px;flex:none">${IC[k]}</svg>`; // archiviata: le icone disegnate (fino alla versione 14)
+  // 7/12 13:00, Nicola: «non dico delle icone ma delle immagini adeguate» e, nello stesso giro, «solo alimentari: panificio, frutta e verdura, caffè, vino».
+  // Foto vere al posto dei disegni: i file stanno in foto-prodotti/<chiave>.jpg (456×340); per cambiare negozio si cambia il file e il nome qui sotto.
+  const FOTO_PRODOTTI = [['forno', 'Forno'], ['alimentari', 'Alimentari'], ['pasticceria', 'Pasticceria']];
+  FOTO_PRODOTTI.forEach(([f]) => { const im = new Image(); im.src = 'foto-prodotti/' + f + '.jpg'; });
+  const foto3 = (k, w, h, r) => `<div style="width:${w}px;height:${h}px;border-radius:${r}px;flex:none;background:#E6DCCB url('foto-prodotti/${k}.jpg') center/cover no-repeat;box-shadow:inset 0 0 0 2px rgba(44,42,40,.08)"></div>`;
+  const NEGOZI = FOTO_PRODOTTI;
   const schermo = (tl, costruisci) => {
     const e0 = ease((tl - 0.05) / 0.35);
     const righe = NEGOZI.map(([f, nome], i) => { const e = ease((tl - (costruisci ? 0.3 + i * 0.3 : 0.2 + i * 0.12)) / 0.3);
-      return `<div style="display:flex;align-items:center;gap:26px;height:136px;padding:0 32px;border-top:2px solid #EFE6D8;opacity:${e.toFixed(2)};transform:translateY(${((1 - e) * 30).toFixed(0)}px)">${icona3(f, 108, 108, 20)}<div style="flex:1;font:800 54px Fraunces;color:${K.ink};line-height:1.05;white-space:nowrap">${nome}</div><div style="background:${K.terra};color:#fff;font:800 44px Inter;padding:14px 24px;border-radius:40px">Ordina</div></div>`; }).join('');
+      return `<div style="display:flex;align-items:center;gap:26px;height:136px;padding:0 32px;border-top:2px solid #EFE6D8;opacity:${e.toFixed(2)};transform:translateY(${((1 - e) * 30).toFixed(0)}px)">${foto3(f, 108, 108, 20)}<div style="flex:1;font:800 54px Fraunces;color:${K.ink};line-height:1.05;white-space:nowrap">${nome}</div><div style="background:${K.terra};color:#fff;font:800 44px Inter;padding:14px 24px;border-radius:40px">Ordina</div></div>`; }).join('');
     return `<div class="abs" style="left:150px;right:150px;top:600px;height:572px;border-radius:56px;background:${K.crema};box-shadow:0 30px 70px rgba(0,0,0,.45);border:14px solid #1d1b1a;overflow:hidden;opacity:${e0.toFixed(2)};transform:translateY(${((1 - e0) * 80).toFixed(0)}px)"><div style="height:118px;display:flex;align-items:center;justify-content:center;font:800 62px Fraunces;color:${K.ink}"><span style="color:${K.terra}">My</span>City<span style="font:700 38px Inter;color:${K.ink};opacity:.65;margin-left:14px">· Piacenza</span></div>${righe}</div>`;
   };
   // «La pagina la prepariamo noi» (5/12/2026 15:55, giudice creativo): non la lista ordini di «Qui si ordina», ma la pagina che si compone da sola:
   // foto che entrano, il nome che si scrive, le tre spunte (dalla seconda riunione la frase è «Mandi le foto: la pagina la scriviamo noi»: Foto, Orari, Prodotti), «Pagina pronta» piena a 1,05 s, così resta in vista 0,8 s prima del taglio (quarto giudizio creativo). Nessuna promessa di tempi o numeri: solo cosa prepariamo.
   const paginaFatta = (tl) => {
     const e0 = ease((tl - 0.05) / 0.3), nome = 'Il tuo negozio', n = Math.max(0, Math.min(nome.length, Math.floor((tl - 0.35) / 0.018)));
-    const foto = ['gomitolo', 'pane', 'fiori'].map((f, i) => { const e = ease((tl - 0.15 - i * 0.08) / 0.2);
-      return `<div style="opacity:${e.toFixed(2)};transform:scale(${(0.85 + 0.15 * e).toFixed(3)})">${icona3(f, 228, 170, 22)}</div>`; }).join('');
+    const foto = FOTO_PRODOTTI.map(([f], i) => { const e = ease((tl - 0.15 - i * 0.08) / 0.2);
+      return `<div style="opacity:${e.toFixed(2)};transform:scale(${(0.85 + 0.15 * e).toFixed(3)})">${foto3(f, 228, 170, 22)}</div>`; }).join('');
     const spunte = ['Foto', 'Orari', 'Prodotti'].map((s, i) => { const e = ease((tl - 0.62 - i * 0.1) / 0.15);
       return `<div style="display:flex;align-items:center;gap:12px;font:800 42px Inter;color:${K.ink};opacity:${(0.35 + 0.65 * e).toFixed(2)}"><span style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:26px;background:${e > 0.5 ? K.terra : '#E6DCCB'};color:#fff;font:900 34px Inter;transform:scale(${(0.7 + 0.3 * e).toFixed(2)})">✓</span>${s}</div>`; }).join('');
     const ep = ease((tl - 0.85) / 0.2);
@@ -286,7 +291,7 @@ html,body{background:#000;overflow:hidden}
       const L = scrim(0.38) + lista(tl - r);
       // 7/12 notte (analisi della versione 9): la lista coi nomi sotto il 10% diceva «ogni tuo cliente = 10% a noi». Ora i nomi arrivano solo con «I clienti restano tuoi»;
       // la frase del 10% compare intera e col punto (6 parole in 0,9 s non si leggevano)
-      if (tl < r) return scrim(0.38) + banda(900, 340) + (tm.banco == null ? T('10% anche sui | clienti di sempre.', tl, { top: 900, h: 340, size: 100, ev: [0], fisso: true })
+      if (tl < r && tm.clientiDieci != null) return scrim(0.38) + banda(900, 340) + (tm.banco == null ? T('10% anche sui | clienti di sempre.', tl, { top: 900, h: 340, size: 100, ev: [0], fisso: true })
         : T('10% anche coi | clienti di sempre.', tl, { top: 880, h: 360, size: 100, ev: [0], fisso: true, sotto: 'Al banco, niente.', sottoSize: 64, colSotto: K.amb, sottoDa: tm.banco })); // copione 8-B: il confine detto dalla voce // il 10% resta a schermo: da sola «anche dei clienti di sempre» in muto sembrava un vantaggio (giudice, 6/12 sera)
       return L + banda(880, 340) + T('I clienti | restano tuoi.', tl - r, { top: 880, h: 340, size: 104, ev: [3] }); // TUOI in evidenza: il filo a video muto è «Ma tu», «TUOI», «Sei tu»
     },
@@ -332,7 +337,7 @@ html,body{background:#000;overflow:hidden}
     const { shots, durata } = CUR;
     let k = shots.findIndex((s) => t >= s.t0 && t < s.t0 + s.d); if (k < 0) k = shots.length - 1;
     const s = shots[k];
-    let html = (window.VERO ? SHV : SH)[s.id](Math.max(0, t - s.t0)) + (window.VERO ? etichetta : '');
+    let html = (window.VERO ? SHV : SH)[s.id](Math.max(0, t - s.t0)); // 7/12 13:00, Nicola: la scritta «Scene e voce ricostruite» si toglie; l'uso dell'AI si dichiara con l'etichetta di Meta alla pubblicazione
     document.getElementById('stage').innerHTML = html;
   };
   window.provaFoto = (t) => window.render(t);
