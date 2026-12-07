@@ -2835,3 +2835,8 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
   - Nuova prova `prove-voce/intonazione.py`: diventa rossa se un'affermazione sale come una domanda.
   - Spesa: zero euro, sei voci del piano gratuito di Google (due prese intere, quattro pezzi corti).
   - Restano a Nicola la pubblicazione e i 21 €. Per C servono anche il legale sul vino portato a casa (controllo dell'età) e la sua scelta su «esempio» e «anche tu».
+
+## 2026-12-07 23:10 — Spot C approvato com'è; A e B solo da rifinire (🟢 la rianalisi; 🔴 restano pubblicazione e spesa)
+  - Nicola, 23:09: «la C è perfetta, invece la A e B rianalizzale». Poi, 23:10: «sono tutte bellissime e perfette, però a quelle 2 manco poco per essere del tutto pronte e finite».
+  - Lo spot C (`lancio-C-clip-vere-3-achird.mp4`) diventa il metro: non si tocca.
+  - A (`lancio-A-clip-vere-18-achird.mp4`) e B (`lancio-B-clip-vere-6-achird.mp4`) non si riscrivono: pochi ritocchi precisi per portarli al livello della C. Il direttore creativo li cerca, con la C come modello, in `giudizi-2026-12-07/rianalisi-A-B-sul-modello-C.md`.
