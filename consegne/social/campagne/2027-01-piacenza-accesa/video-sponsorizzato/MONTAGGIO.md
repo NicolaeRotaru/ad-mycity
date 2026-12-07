@@ -301,3 +301,16 @@ Il problema principale resta il tono (salto medio 2,7 semitoni, massimo 7,5 su �
 ### Dettagli tecnici
 - `monta.mjs`: `serrandaSola.fino` 1,06; `pagina.spingi` 0,09; `tratto: 'divano'` su `lunaSera` e `clienti`, con il controllo `usati` nel ciclo delle inquadrature, che stampa anche il tratto di clip usato.
 - `montaggio.html`: `zero` chiama `zeroNonVendi` 0,15 s prima di `nonvendi`, e «Se non vendi» entra a `t − 0,15`; `SHV.dieci` con dissolvenza di 0,06 s + 0,06 s che parte a `clientiDieci − 0,05`; la sfumatura della pagina a 0,38-0,45.
+
+## Versione 14: il ricontrollo della versione 13 e l'ultimo fotogramma (2026-12-07 03:19)
+
+**In parole semplici.** Il ricontrollo indipendente della 13 l'ha data **pronta**: nessun difetto grave o medio. Restava un lieve di un solo fotogramma, a 17,50 s: «Quanto costa?» e «0 € per entrare.» si vedevano insieme. La 14 lo toglie. Il confronto fotogramma per fotogramma con la 13 dice che cambiano solo i fotogrammi 526-529 (sotto 40 dB); tutti gli altri restano sopra 49,6 dB, cioè solo rumore di compressione. L'audio è identico.
+
+**Cosa cambia per te.** Il video della notte è `lancio-A-clip-vere-14-achird.mp4`: 29,17 s, −14,2 LUFS, `controlla-reel` verde.
+
+**Cosa non ho verificato.** I fotogrammi 523-530 della 14 li ho guardati io, che li ho montati: il ricontrollo indipendente è sulla 13, ed è stato lui a chiedere di guardare solo questo tratto. Non l'ho visto su un telefono.
+
+**Cosa è cambiato.**
+- «0 € per entrare.» comincia a comparire a 0,15 s, quando «Quanto costa?» è già sparita (prima a 0,1 s: un fotogramma le mostrava tutte e due).
+- Il blocco sui secondi ripetuti ora vale per ogni clip, non solo per i divani, con un margine di 0,06 s (due fotogrammi della clip). Chi riusa una clip apposta lo scrive in tutte e due le inquadrature: `riuso: '<motivo>'`. Oggi lo dichiarano la via (via1, via2, via5, cartello) e la bottega (via4 e zero). Provato in due casi: un divano a 0,04 s dall'altro e la bottega senza `riuso`. Tutti e due fermano il montaggio con l'errore, e il video non nasce.
+- Il ricontrollo avverte: a −40 dB, una soglia più severa, la pagina ha ancora 1,1 s quasi fermi. Se si scurisce ancora lo sfondo, il fermo torna.

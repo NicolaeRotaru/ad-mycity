@@ -245,10 +245,10 @@ html,body{background:#000;overflow:hidden}
     // versione 12 (collaudo della versione 11): «Quanto costa?» diventava «0 € per entrare.» in un fotogramma, con due «0 €» insieme per 0,2 s.
     // versione 13 (collaudo della versione 12): «per entrare» stava sotto la fascia della riga nuova (grigia di colpo) e sfumava sopra «Se non vendi».
     // Ora tutto parte 0,15 s prima della voce (t = 0 è 0,15 s prima di «Se non vendi»): lo 0 € grande e «per entrare» sfumano in 0,15 s, disegnati
-    // sopra la fascia; «Quanto costa?» sfuma in 0,15 s; «0 € per entrare.» arriva da 0,1 a 0,3 s; «Se non vendi» entra quando lo dice la voce.
+    // sopra la fascia; «Quanto costa?» sfuma in 0,15 s; «0 € per entrare.» arriva da 0,15 a 0,35 s (mai insieme alla domanda: ricontrollo della versione 13); «Se non vendi» entra quando lo dice la voce.
     zeroNonVendi: (t, domanda) => scrim(0.42) + banda(292, 230)
       + (domanda && t < 0.15 ? `<div style="opacity:${(1 - t / 0.15).toFixed(2)}">${T('Quanto costa?', 1, { top: 292, h: 230, size: 104, ev: [1], fisso: true })}</div>` : '')
-      + `<div style="opacity:${ease((t - 0.1) / 0.2).toFixed(2)}">${T('0 € per entrare.', 0, { top: 292, h: 230, size: 96, ev: [0, 1], fisso: true })}</div>`
+      + `<div style="opacity:${ease((t - 0.15) / 0.2).toFixed(2)}">${T('0 € per entrare.', 0, { top: 292, h: 230, size: 96, ev: [0, 1], fisso: true })}</div>`
       + banda(900, 330)
       + (t < 0.15 ? `<div style="opacity:${(1 - t / 0.15).toFixed(2)}">${numeroV('0 €', 1, 410, 500)}${domanda ? T('per entrare', 1, { top: 1010, h: 160, size: 110, fisso: true }) : T('per entrare', 1, { top: 900, h: 330, size: 120, fisso: true })}</div>` : '')
       + T('Se non vendi, | non paghi.', t - 0.15, { top: 900, h: 330, size: 110, ev: [3, 4] }),
