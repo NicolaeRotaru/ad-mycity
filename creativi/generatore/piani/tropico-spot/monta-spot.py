@@ -30,7 +30,7 @@ B, G = BIANCO, GIALLO
 # La scaletta: id, secondi, da dove viene, scritta (righe di pezzi [testo, colore]) e altezza del suo centro.
 # «scritta: None» = la scritta della scena prima resta a schermo (le date passano sopra due tagli).
 SCALETTA = [
-    {'id': 'via', 'secondi': 73/30, 'inizio': 0.25, 'da': 'ai', 'scritta': [[['Lunedì sera.', B]], [['Tutto ', B], ['CHIUSO?', G]]], 'y': 640},
+    {'id': 'via', 'secondi': 73/30, 'inizio': 0.25, 'zoom': 1.18, 'da': 'ai', 'scritta': [[['Lunedì sera.', B]], [['Tutto ', B], ['CHIUSO?', G]]], 'y': 640},
     {'id': 'porta', 'secondi': 64/30, 'da': 'clip', 'file': 'porta-clip.mp4', 'luci': True,
      'scritta': [[['Non al', B]], [['TROPICO!', G]]], 'y': 960},
     {'id': 'luci', 'secondi': 64/30, 'da': 'ai', 'scurisci': True,
@@ -41,7 +41,8 @@ SCALETTA = [
      'scritta': [[['Lunedì', B]], [['7 · 14 · 21 · 28', G]], [['dicembre', B]]], 'y': 600},
     {'id': 'camarones', 'secondi': 48/30, 'da': 'foto', 'file': 'camarones.jpg', 'scritta': None, 'y': 600},
 ]
-# Via: si parte da 0,25 s della clip, perché prima sul bordo sinistro c'è una targa con una scritta inventata dall'AI.
+# Via: la targa con la scritta inventata dall'AI resta sul bordo sinistro fino a circa 1,05 s della clip (larga al massimo
+# 75 px): uno zoom fisso di 1,18 taglia 82 px per lato e la lascia fuori. Partire più tardi no: il giudice ha guardato 0-2,69 s.
 # Gli amici sono usciti (revisione del 2026-12-07 02:05): a piena risoluzione il ragazzo a destra gira il profilo
 # (4,57-5,77 s) e le mani si alzano con le dita fuse (6,40-7,17 s), in tutte e tre le varianti.
 CHIUSURA_SECONDI = 96/30
@@ -107,17 +108,12 @@ NOTTE = (1 - _y * 0.65) * (1 - _y * np.array([0.15, 0.08, 0.0]))
 
 def accendi(fr, t):
     """L'ingresso parte al buio e si accende con un piccolo sfarfallio, come un'insegna: due fotogrammi di buio, un lampo,
-    poi sale in 0,2 s (la revisione delle 02:05 contava 5 fotogrammi quasi neri: troppi, nei primi 3 secondi)."""
-    if t >= 0.3:
+    uno scuro, poi sale in 0,2 s (la revisione delle 02:05 contava 5 fotogrammi quasi neri: troppi, nei primi 3 secondi).
+    Si conta per fotogrammi, non per secondi: col confine in secondi il lampo cadeva fra due fotogrammi e spariva."""
+    n = round(t * FPS)
+    if n >= 10:
         return fr
-    if t < 0.067:
-        k = 0.25
-    elif t < 0.1:
-        k = 0.8
-    elif t < 0.133:
-        k = 0.4
-    else:
-        k = 0.4 + 0.6 * (t - 0.133) / 0.167
+    k = {0: 0.25, 1: 0.25, 2: 0.8, 3: 0.4}.get(n, 0.4 + 0.6 * (n - 3) / 7)
     return (fr.astype(np.float32) * k).clip(0, 255).astype(np.uint8)
 
 
@@ -154,7 +150,7 @@ def main():
         if nuova:
             scritta_corrente = M.blocco_scritta(s['scritta'])
         pezzi.append({'frs': frs, 'scritta': scritta_corrente, 'nuova': nuova, 'y': s['y'], 'ai': s['da'] != 'foto',
-                      'luci': s.get('luci', False), 'scurisci': s.get('scurisci', False)})
+                      'luci': s.get('luci', False), 'scurisci': s.get('scurisci', False), 'zoom': s.get('zoom', 1.0)})
     pezzi.append({'frs': M.foto_che_avanza(os.path.join(LUNEDI, 'porta.jpg'), CHIUSURA_SECONDI), 'fine': True})
 
     tmp = tempfile.mkdtemp(prefix='tropico-spot-')
@@ -168,7 +164,7 @@ def main():
     for k, p in enumerate(pezzi):
         for i, fr in enumerate(p['frs']):
             t = i / FPS
-            fr = M.ingrandisci(fr, M.colpo(t))
+            fr = M.ingrandisci(fr, M.colpo(t) * p.get('zoom', 1.0))
             if p.get('fine'):
                 fr = M.sopra(fr, fondo, W / 2, H / 2)  # scuro dal primo fotogramma: niente stacco sull'ingresso pieno
                 fr = M.sopra(fr, fine, W / 2, H / 2, 1.0, min(1.0, t / 0.25))
