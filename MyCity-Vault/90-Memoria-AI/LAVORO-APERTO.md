@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-07 01:05
+aggiornato: 2026-12-07 01:15
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**Dieci potenziali clienti analizzati: scegli chi li chiama o ci passa (aperto 2026-12-07 01:15).** Nicola le ha chieste il 7/12 verso le 00:40. Sono i primi dieci della fila del venditore senza un'analisi, tutti di cura della persona: sei parrucchieri, due parafarmacie o profumerie, un'ottica e un centro estetico. Ogni scheda ha cosa proporre, tre frasi per la telefonata e tre frasi per l'email a chi dice sì. La mappa libera diceva che nessuno ha sito, social o telefono: invece 8 su 10 hanno un telefono pubblico, e 5 su 10 un sito o un profilo loro. Restano da confermare entrando, perché da qui nessuna pagina si è aperta. Le schede non sono nel sito: il giro del lunedì può rifarle. Riepilogo: `consegne/vendite/2026-12-07-analisi-10-potenziali/00-RIEPILOGO.md`.
 
 **La Gmail di MyCity per le email automatiche: il primo passo tocca a te (aperto 2026-12-06 23:45).** Nicola ha creato mycity.info@gmail.com e vuole mandare in automatico email scritte da lui. Gli usi sono due. Il primo: è la casella dell'assistenza che mancava dal 6/11. Su Vercel mancano ancora le due impostazioni dell'assistenza (lette il 6/12 alle 23:40). Oggi i messaggi del modulo contatti restano nel database, ma nessuno riceve l'avviso. Anche gli allarmi del sito non arrivano a nessuno, e le risposte dei clienti alle email del sito vanno al mittente automatico. Le metto io quando Nicola dice ok. Il secondo: le email scritte da lui partono dalla Gmail stessa con n8n. Resend non va bene, perché accetta solo mittenti di mycity-marketplace.com. Tocca a Nicola: verifica in due passaggi sulla Gmail, una password per le app, la credenziale «MyCity · Gmail» in n8n, e dire quali email vuole automatiche. Poi l'AD costruisce il flusso. Nessuna email a persone vere parte senza la sua firma. Dettagli: su Vercel mancano `SUPPORT_EMAIL` e `RESEND_REPLY_TO`; in n8n la credenziale è SMTP, `smtp.gmail.com`, porta 465, SSL.
 **Aggiornato il 2026-12-06 23:50: l'uso che vuole Nicola è un'email a freddo, ferma per legge.** Nicola vuole che l'analista analizzi tutti i potenziali clienti col motore della pagina del venditore. Poi vuole mandare a ognuno un'email automatica e personalizzata per convincerlo ad aderire. Scrivere per primi per email a un'attività che non ci conosce chiede il consenso prima, anche verso le aziende: è l'art. 130 del Codice privacy, leva 2 di `consegne/strategia/2026-12-04-negozi-tramite-altri/D-verifica-legale.md`. Lo dice anche la regola del flusso 16 del 27/11. L'AD si è fermata prima di costruire e ha proposto tre strade legali con lo stesso motore. Uno: l'email parte dopo il sì del titolare alla visita o al telefono, segnato sulla pagina dell'agente. Due: la lettera di carta con il QR, scelta da Nicola il 27/11. Tre: la diagnosi gratuita chiesta dal titolare, che arriva per email. Aspetta la scelta di Nicola e il testo base. Analizzare tutte le attività in fila (655 il 27/11) chiede prima il preventivo dei consumi.
