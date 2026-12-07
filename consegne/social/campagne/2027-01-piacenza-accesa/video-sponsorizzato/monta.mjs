@@ -99,22 +99,22 @@ const SOTTO = {
   b_divano:   { scena: 'telefono',  ss: 0.1, v: 0.9375, z: 1.15, px: 0.5, py: 0.5, sfoca: [300, 690, 580, 800] }, // sul telefono vero ci sono vestiti: sfocati
   b_riapri:   { scena: 'serranda-sale', ss: 0.0, v: 0.9375 }, // la mattina dopo: la serranda sale
   b_prepari:  { scena: 'banco',     ss: 0.2, v: 0.9375, z: 1.15, py: 1 },
-  b_portiamo: { scena: 'sacchetto', ss: 0.0, v: 0.9375, z: 1.2, py: 0.6, sera: 0.35 },
-  b_chiusa:   { scena: 'portico',   riuso: 'la stessa via buia con la vetrina accesa, poi sotto il cartello', ss: 1.2, v: 0.9375, z: 1.15, px: 1.0, luci: 'vetrina', vicino: [0.1, 1080, 1184] },
+  b_portiamo: { scena: 'sacchetto', ss: 0.0, v: 0.9375, z: 1.5, px: 0.5, py: 0.55, sera: 0.5 }, // 7/12 14:45, direttore creativo: stretta su mani e sacchetto, più sera: fuori lanterna e buca delle lettere della casa americana
+  b_chiusa:   { scena: 'serranda-scende', ss: 3.3, v: 0.13, sera: 0.8, spingi: 0.05 }, // 7/12 14:45, direttore creativo: la serranda giù sotto «a serranda chiusa» (gli ultimi 0,2 s della clip, quasi fermi, spinti piano); prima era la vetrina accesa del finale di A
   b_dieci:    { scena: 'bottega',   ss: 0.1, v: 0.9375, z: 1.3, py: 0.75, spingi: 0.03, sfuma: 5 },
   b_nonvendi: { scena: 'gennaio',   ss: 0.3, v: 0.9375, z: 1.1, spingi: 0.04, sera: 1 },
   b_pagina:   { scena: 'vetrina',   ss: 0.2, v: 0.9375, z: 1.1, sfuma: 8, spingi: 0.09 },
   b_clienti:  { scena: 'banco',     ss: 1.2, v: 0.9375, z: 1.3, py: 0.9, sfuma: 3 },
   b_chat:     { scena: 'portico',   riuso: 'la stessa via buia con la vetrina accesa, poi sotto il cartello', ss: 0.0, v: 0.78, z: 1.15, px: 1.0, luci: 'vetrina', vicino: [0.04, 1080, 1184] },
-  c_spesa:    { scena: 'telefono',  ss: 0.1, v: 0.9375, z: 1.15, px: 0.5, py: 0.5, sfoca: [300, 690, 580, 800] },
+  c_spesa:    { scena: 'telefono',  ss: 0.1, v: 0.9375, z: 1.15, px: 0.5, py: 0.5, sfoca: [300, 690, 580, 800], spingi: 0.03 }, // 7/12 14:55, collaudo C-1: i primi secondi erano quasi fermi
   c_prodotti: { scena: 'bottega',   riuso: 'la stessa bottega: prima stretta sul pane del banco, poi tutta la porta', ss: 1.2, v: 0.9375, z: 1.6, px: 0.71, py: 0.6 },
   c_botteghe: { scena: 'vetrina',   ss: 0.2, v: 0.9375, z: 1.1, sfuma: 8, spingi: 0.09 },
-  c_prepari:  { scena: 'banco',     ss: 0.1, v: 0.9375, z: 1.15, py: 1 },
-  c_portiamo: { scena: 'sacchetto', ss: 0.0, v: 0.9375, z: 1.2, py: 0.6, sera: 0.35 },
+  c_prepari:  { scena: 'banco',     ss: 0.0, v: 0.9375, z: 1.15, py: 1 }, // 7/12 14:55: parte 0,2 s prima (collaudo C-1), quindi la clip da 0: così non tocca i secondi di c_dieci
+  c_portiamo: { scena: 'sacchetto', ss: 0.0, v: 0.9375, z: 1.5, px: 0.5, py: 0.55, sera: 0.5 }, // come b_portiamo (7/12 14:45)
   c_bottega:  { scena: 'bottega',   riuso: 'la stessa bottega: prima stretta sul pane del banco, poi tutta la porta', ss: 0.0, v: 0.9375, z: 1.05, spingi: 0.03 },
   c_zero:     { scena: 'gennaio',   ss: 0.3, v: 0.9375, z: 1.1, spingi: 0.04, sera: 1 },
-  c_dieci:    { scena: 'banco',     ss: 1.45, v: 0.9375, z: 1.15, py: 1 },
-  c_clienti:  { scena: 'sacchetto', ss: 1.45, v: 0.9375, z: 1.3, py: 0.55, sera: 0.35, sfuma: 3 },
+  c_dieci:    { scena: 'banco',     ss: 1.45, v: 0.9375, z: 1.35, px: 0.5, py: 0.8 }, // 7/12 14:55, collaudo C-1 (minore 3): stessa clip di c_prepari, inquadratura diversa
+  c_clienti:  { scena: 'serranda-sale', ss: 1.0, v: 0.9375, z: 1.2, px: 0.5, py: 0.4, sfuma: 3 }, // 7/12 14:55, collaudo C-1 (minore 3): il sacchetto tornava identico a c_portiamo; la serranda che sale non è usata altrove in C
   c_chat:     { scena: 'portico',   ss: 0.0, v: 0.78, z: 1.15, px: 1.0, luci: 'vetrina', vicino: [0.04, 1080, 1184] },
 };
 // Tempi delle luci che non dipendono dalla voce, in secondi dall'inizio dell'inquadratura: il gancio di via1, la riaccensione di via3 su «MyCity».
@@ -290,9 +290,9 @@ if (PARLATO && SPOT) {
   const quando = (chi) => { for (const b of B) { if (b.punti && chi in b.punti) return b.punti[chi]; if (b.testo.startsWith(chi)) return b.t; } throw new Error('Nella voce parlata manca: ' + chi + ' (i punti dentro una frase vanno nel copione, campo "punti", poi parlato.py e ritocca-voce.py)'); };
   const fineDi = (chi) => { const b = B.find((x) => x.testo.startsWith(chi)); if (!b) throw new Error('Nella voce parlata manca: ' + chi); return b.fine; };
   const AGG = {
-    B: [['b_serranda', null], ['b_divano', 'Dal divano'], ['b_riapri', 'Quando riapri'], ['b_prepari', 'lo prepari'], ['b_portiamo', 'Glielo'], ['b_chiusa', 'Hai venduto'],
+    B: [['b_serranda', null], ['b_divano', 'Dal divano'], ['b_prepari', 'Lo prepari'], ['b_riapri', 'quando riapri'], ['b_portiamo', 'Glielo'], ['b_chiusa', 'Hai venduto'],
       ['b_dieci', 'Su quell'], ['b_nonvendi', 'Se non vendi'], ['b_pagina', 'La tua pagina'], ['b_clienti', 'I clienti'], ['b_chat', 'Scrivici']],
-    C: [['c_spesa', null], ['c_prodotti', 'Il pane'], ['c_botteghe', 'Può prenderli'], ['c_prepari', 'Tu prepari'], ['c_portiamo', 'noi portiamo'], ['c_bottega', 'Nel suo ordine'],
+    C: [['c_spesa', null], ['c_prodotti', 'Il pane'], ['c_botteghe', 'Può prenderli'], ['c_prepari', 'Tu prepari', -0.2], ['c_portiamo', 'noi portiamo'], ['c_bottega', 'In quell'],
       ['c_zero', 'Entrare'], ['c_dieci', 'Se vendi'], ['c_clienti', 'I clienti'], ['c_chat', 'Scrivici']],
   }[SPOT];
   const fr = (x) => Math.round(x * FPS) / FPS;
@@ -303,13 +303,15 @@ if (PARLATO && SPOT) {
   for (const [id, d] of Object.entries(durate)) if (d < 0.6) throw new Error(`L'inquadratura ${id} durerebbe ${d} s: sotto 0,6 s non si legge niente`);
   const rel = (chi, id, a = 0) => +(quando(chi) + a - t0[AGG.findIndex(([k]) => k === id)]).toFixed(3);
   const tempi = SPOT === 'B'
-    ? { signora: rel('una signora', 'b_divano', -0.05), ordina: rel('ordina da te', 'b_divano'), ora: rel('all\'ora', 'b_portiamo'), chiusa: rel('a serranda chiusa', 'b_chiusa', -0.05),
+    ? { signora: rel('una signora', 'b_divano', -0.05), ordina: rel('ordina da te', 'b_divano'), ora: rel('nella fascia', 'b_portiamo'), chiusa: rel('a serranda chiusa', 'b_chiusa', -0.05),
         dieci: rel('il dieci', 'b_dieci', -0.05), foto: rel('con le tue foto', 'b_pagina'), nicola: rel('qui in privato', 'b_chat', -0.1), poi: rel('Poi decidi', 'b_chat', -0.05) }
     : { frutta: rel('la frutta', 'c_prodotti', -0.05), caffe: rel('il caffè', 'c_prodotti', -0.05), vino: rel('il vino', 'c_prodotti', -0.05), ordine: rel('in un ordine solo', 'c_botteghe'),
-        bottega: rel('la tua bottega', 'c_bottega', -0.05), nonvendi: rel('Se non vendi', 'c_zero', -0.05), dieci: rel('il dieci', 'c_dieci', -0.05), suquell: rel('su quell\'ordine', 'c_dieci'),
+        bottega: rel('anche tu', 'c_bottega', -0.05), nonvendi: rel('Se non vendi', 'c_zero', -0.05), dieci: rel('il dieci', 'c_dieci', -0.05), suquell: rel('su quell\'ordine', 'c_dieci'),
         nicola: rel('qui in privato', 'c_chat', -0.1), poi: rel('Poi decidi', 'c_chat', -0.05) };
   // sotto la chiamata finale la musica resta 3 dB giù, come nello spot A (la frase meno sopra la musica era proprio quella)
   SILENZIO = [[quando('Scrivici') - 0.25, fineDi('Poi decidi'), 0.3]];
+  // 7/12 14:55, collaudo C-1: «Entrare non costa niente» era la frase meno sopra la musica (8,4 dB) e il modello sentiva «Entrare in un costa»: sotto quella frase la musica scende 3 dB
+  if (SPOT === 'C') SILENZIO.unshift([quando('Entrare') - 0.25, fineDi('Entrare'), 0.3]);
   piano = await page.evaluate(([n, a, l, k]) => window.versione(n, a, l, k), [VERSIONE, durate, null, tempi]);
   console.log('spot ' + SPOT + ': inquadrature', durate, 'tempi', tempi);
 }
@@ -368,7 +370,9 @@ const voce = join(TMP, 'voce.wav'), mus = join(TMP, 'musica.wav'), fru = join(TM
   ff(...ing, '-filter_complex', `${fl.join(';')};${piano.voci.map((_, i) => `[v${i}]`).join('')}amix=inputs=${piano.voci.length}:normalize=0:duration=longest,apad=whole_dur=${D}[o]`, '-map', '[o]', '-t', D.toFixed(3), voce);
   // dove la voce deve restare sola la musica scende in 0,2 s e risale in 0,35 s, finendo 0,3 s dopo la fine del tratto (6/12 notte, Nicola: «sbalza da un picco all'altro»: prima risaliva in 0,05 s, un salto di 10 dB proprio su «Scrivici»)
   const giuMusica = SILENZIO && SILENZIO.length ? `,volume='1${SILENZIO.map(([a, b, g]) => `-${g}*clip(min((t-${a.toFixed(3)})/0.2\,(${(b + 0.3).toFixed(3)}-t)/0.35)\,0\,1)`).join('')}':eval=frame` : '';
-  ff('-ss', '6', '-t', D.toFixed(3), '-i', join(STUDIO, 'musica-vera/caldo.mp3'), '-af', `aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.3,afade=t=out:st=${(D - (PARLATO ? 0.3 : 1.0)).toFixed(2)}:d=${PARLATO ? 0.3 : 1.0}${giuMusica}`, mus); // voce parlata: niente coda in dissolvenza, il video riparte netto (giudice 6/12 sera)
+  // 7/12 14:45, direttore creativo («la musica tagliata» in coda allo spot B): la dissolvenza durava 0,3 s e finiva sull'ultimo istante, ma il video
+  // si chiude un fotogramma prima, quindi la musica restava a −34 dB. Ora 0,5 s, finita 0,1 s prima della fine.
+  ff('-ss', '6', '-t', D.toFixed(3), '-i', join(STUDIO, 'musica-vera/caldo.mp3'), '-af', `aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.3,afade=t=out:st=${(D - (PARLATO ? 0.6 : 1.0)).toFixed(2)}:d=${PARLATO ? 0.5 : 1.0}${giuMusica}`, mus); // voce parlata: niente coda in dissolvenza, il video riparte netto (giudice 6/12 sera)
   // fruscio: rumore filtrato di 0,14 s che finisce sul taglio e dà l'accento
   const tagli = piano.shots.slice(1).map((s) => s.t0);
   const ing2 = []; const fl2 = [];

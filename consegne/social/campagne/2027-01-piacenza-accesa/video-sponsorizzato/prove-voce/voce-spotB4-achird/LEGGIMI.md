@@ -1,4 +1,4 @@
-# Voce dello spot B, versione con la frase girata (2026-12-07 14:45)
+# Voce dello spot B, versione con la frase girata (2026-12-07 14:37)
 
 È la presa B1 di stamattina (ascolto 5 su 5), con dentro una frase sola della presa B4b: «Lo prepari tu, quando riapri.» al posto di «Quando riapri, lo prepari tu.».
 

@@ -1,0 +1,22 @@
+{
+ "origine": "pezzo dello spot B5 (2026-12-07 14:49): la frase nuova fra le due vicine; si usa solo quella di mezzo.",
+ "frasi": [
+  "Lo prepari tu, quando riapri.",
+  "Glielo portiamo noi, nella fascia che ha scelto lei.",
+  "Hai venduto a serranda chiusa."
+ ],
+ "via": [],
+ "pausa": {
+  "Lo prepari tu, quando riapri.": 0.2,
+  "Glielo portiamo noi, nella fascia che ha scelto lei.": 0.35,
+  "Hai venduto a serranda chiusa.": 0.4
+ },
+ "pausa_base": 0.14,
+ "punti": {},
+ "regia": {
+  "Lo prepari tu, quando riapri.": "pratico e tranquillo: il peso su «tu», poi «quando riapri» scende e chiude, come un punto. Un'affermazione, mai una domanda",
+  "Glielo portiamo noi, nella fascia che ha scelto lei.": "rassicurante, scorre: «nella fascia che ha scelto lei» detto semplice, chiude in basso. Un'affermazione",
+  "Hai venduto a serranda chiusa.": "con un mezzo sorriso, piena, verso il basso, mai trionfale"
+ },
+ "stile_voce_proposto": "### NOTE DI REGIA (da non leggere)\nUna persona di Piacenza che racconta a un negoziante che conosce una sera qualunque, al banco: niente narratore, niente teatro, niente pubblicità. Voce calda e costante, stesso volume dall'inizio alla fine, nessuna frase gridata e nessun salto di tono. Ritmo svelto ma sciolto, pause brevi e regolari. Nessuna frase lenta o cupa. «Lo prepari tu, quando riapri.»: pratico e tranquillo: il peso su «tu», poi «quando riapri» scende e chiude, come un punto. Un'affermazione, mai una domanda. «Glielo portiamo noi, nella fascia che ha scelto lei.»: rassicurante, scorre: «nella fascia che ha scelto lei» detto semplice, chiude in basso. Un'affermazione. «Hai venduto a serranda chiusa.»: con un mezzo sorriso, piena, verso il basso, mai trionfale. Italiano.\n#### TRASCRIZIONE (leggi solo questo)\n"
+}

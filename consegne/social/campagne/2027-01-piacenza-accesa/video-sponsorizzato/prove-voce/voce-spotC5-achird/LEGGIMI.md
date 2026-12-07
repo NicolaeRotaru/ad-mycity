@@ -1,4 +1,4 @@
-# Voce dello spot C, versione con le due frasi nuove (2026-12-07 14:45)
+# Voce dello spot C, versione con le due frasi nuove (2026-12-07 14:37)
 
 È la presa C1 di stamattina (ascolto 4,5 su 5), con dentro due frasi della presa C5:
 - «In quell'ordine puoi esserci anche tu.» al posto di «Nel suo ordine può esserci anche la tua bottega.»;

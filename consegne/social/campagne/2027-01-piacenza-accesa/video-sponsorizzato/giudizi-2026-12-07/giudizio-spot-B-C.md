@@ -10,6 +10,9 @@ colore: verde (solo giudizio: nessun video toccato, niente speso, niente pubblic
 # Gli spot B e C visti e ascoltati: cosa va, cosa non va, quanto costa sistemarli
 
 ## In parole semplici
+**In due righe:** lo spot B può uscire stasera con lo spot A, dopo tre ritocchi gratuiti e una frase rifatta.
+Lo spot C così non esce: due frasi da rifare e le schede dell'apertura da cambiare, sempre a zero euro.
+
 Ho guardato i due spot nuovi tre fotogrammi al secondo. La voce l'ha ascoltata un modello di Google, e il tono delle frasi dubbie l'ho misurato io.
 - **Lo spot B, «Hai venduto a serranda chiusa», funziona.** Il primo secondo è il gesto di ogni negoziante a fine giornata. La storia si capisce anche senza audio. Ha un difetto di voce: «Quando riapri, lo prepari tu» viene detta come una domanda.
 - **Lo spot C, «la spesa da più botteghe», ha l'idea giusta ma due difetti seri.** La frase del prezzo non ha il verbo: a orecchio «Se vendi, il dieci per cento» si può capire «se vendi il dieci per cento». E nei primi 5 secondi la voce dice pane, frutta, caffè e vino, ma si vede solo il banco del pane.
@@ -24,7 +27,7 @@ Tutte le correzioni che propongo costano zero euro. Non serve nessuna clip nuova
 
 ## Cosa devi fare
 - **Rispondi «ok correzioni B e C»**: chi monta fa i ritocchi elencati più sotto. Servono due voci nuove dal piano gratuito di Google, una per B e una per C: zero euro.
-- **Scegli come uscire stasera.** Io raccomando A e B stasera, poi C appena è corretto e il legale ha risposto sul vino. Se vuoi i tre spot insieme, si aspetta C.
+- **Scegli come uscire stasera.** Io raccomando A e B stasera, poi C appena è corretto e il legale ha risposto sul vino. Se vuoi i tre spot insieme, bisogna aspettare che lo spot C sia pronto.
 
 ## Cosa non ho verificato
 - **Non ho sentito la voce con le mie orecchie.** L'ha ascoltata la versione leggera del modello di Google, che cambia idea da una chiamata all'altra. Gli ho creduto solo dove le mie misure di tono e volume dicevano la stessa cosa. Quattro sue critiche non reggevano alle misure: le ho scartate e le trovi in fondo.
@@ -67,14 +70,14 @@ Tutte le correzioni che propongo costano zero euro. Non serve nessuna clip nuova
 | 10,9–13,0 | B | «Su quell'ordine, la commissione è il dieci per cento.» | Si capisce e scende bene: finisce a 82-88 Hz. Però è la frase più lunga dello spot e suona da contratto. | Solo se si rifà la presa: «Su quell'ordine paghi il dieci per cento.» Con la frase dopo fa coppia: paghi, non paghi. | facoltativo |
 | 15,1–17,5 | B | «La tua pagina la prepariamo noi, con le tue foto.» | Ad audio solo, «pagina» può sembrare la pagina Facebook. A video la scheda «Pagina pronta» lo chiarisce. | Lasciare. | lieve |
 | 24,9 | B | la musica in coda | Si ferma di colpo: resta a −28/−30 dB fino all'ultimo ventesimo di secondo. A e C sfumano fino a −41/−44. Il modello lo sente «troncato». | 0,3 s di dissolvenza in fondo. | lieve |
-| 0,0–2,1 | C | «Sabato, una cliente fa la spesa su MyCity.» | Per chi ha l'audio acceso, la prima frase parla alla cliente, non a lui. | La voce si può lasciare; il rimedio va sulle scritte (difetto C3 più sotto). | medio |
+| 0,0–2,1 | C | «Sabato, una cliente fa la spesa su MyCity.» | Per chi ha l'audio acceso, la prima frase parla alla cliente, non a lui. | La voce si può lasciare. Il rimedio va sulle scritte: è il difetto 3 di C, più sotto. | medio |
 | 2,5–4,5 | C | «Il pane, la frutta, il caffè, il vino.» | Le parole sono le tue e vanno bene. Detta un po' come un elenco: è 2 dB sotto le frasi vicine. Il difetto vero è l'immagine (sezione 3). | Lasciare la voce. | lieve |
 | 4,8–7,3 | C | «Può prenderli da più botteghe, in un ordine solo.» | «Prenderli» è lingua scritta; si capisce lo stesso. | Se si rifà la presa: «Li può prendere da più botteghe, con un ordine solo.» Il «può» resta: oggi la bottega vera è una sola. | lieve |
 | 10,5–12,9 | C | «Nel suo ordine può esserci anche la tua bottega.» | È la frase che chiude la storia, ma «può esserci» la fa suonare incerta. È il secondo «può» in 6 secondi. | «In quell'ordine puoi esserci anche tu.» Richiama il «Sei tu» dello spot A, resta vera, ed è più corta: serve a far stare la frase del prezzo sotto il freno della durata. | medio, va con la frase del prezzo |
 | 16,8–18,5 | C | «Se vendi, il dieci per cento su quell'ordine.» | Manca il verbo. La virgola non si sente, quindi si può capire «se vendi il dieci per cento». Il limite «su quell'ordine» sta in fondo, dove la voce cala: è lo stesso errore che abbiamo pagato il 5/12. Il modello la sente «sospesa, come una domanda implicita». La misura dà una coda piatta che sale appena, da 85 a 91 Hz. | «Se vendi, su quell'ordine paghi il dieci per cento.» Stesso schema di B: prima il limite, poi la cifra. | grave |
 | 22,6–23,2 | C | «Poi decidi tu.» | Chiude piatta: né sale né scende (−0,6 semitoni). | Va bene così. Se si rifà la presa, chiedere che scenda. | lieve |
 
-Le altre frasi di B e C le ho controllate e vanno bene. «Hai appena abbassato la serranda», «Hai venduto a serranda chiusa», «Se non vendi, non paghi», «I clienti restano tuoi» e «Tu prepari la tua parte, noi portiamo tutto» sono dette da collega a collega.
+Le altre frasi di B e C le ho controllate e vanno bene. Le migliori sono «Hai appena abbassato la serranda», «Hai venduto a serranda chiusa» e «Se non vendi, non paghi». Anche «I clienti restano tuoi» e «Tu prepari la tua parte, noi portiamo tutto» suonano da collega a collega.
 
 ## 3. Immagini contro parole
 
@@ -94,7 +97,7 @@ Le altre frasi di B e C le ho controllate e vanno bene. «Hai appena abbassato l
 
 ## 4. I tre spot insieme
 
-Quale pezzo usa ciascuno spot (secondi presi dai fotogrammi; per A sono indicativi, a un fotogramma al secondo):
+Ecco quale pezzo usa ciascuno spot. I secondi vengono dai fotogrammi. Per A sono indicativi, perché lì ho preso un fotogramma al secondo.
 
 | Pezzo | A | B | C |
 |---|---|---|---|
@@ -113,7 +116,7 @@ Quale pezzo usa ciascuno spot (secondi presi dai fotogrammi; per A sono indicati
 | Cartello ENTRO | 23–27 s | 19,0–24,9 s | 20,3–25,5 s |
 
 - **Le parole sono abbastanza diverse.** A emoziona: le luci si spengono, tranne una. B racconta un ordine dalla sera alla consegna. C racconta la spesa da più botteghe e chiama i quattro mestieri. Tre lavori diversi, la stessa chiusura ENTRO: è la stessa campagna.
-- **I primi 3 secondi sono diversi:** la via accesa in A, la serranda in B, il divano con la scheda in C. È il punto che conta di più, perché lì si decide se restare.
+- **I primi 3 secondi sono diversi:** la via accesa in A, la serranda in B, il divano con la scheda in C. È il punto che conta di più. Lì chi scorre decide se restare.
 - **Il corpo è quasi lo stesso.** B usa 10 dei 12 pezzi dello spot A, C ne usa 9, cartello ENTRO compreso. L'unico pezzo di A che nessuno dei due riprende è la via con le luci di Natale. In tutti e tre, nella seconda metà, tornano le stesse schede: i clienti Marta, Luca e Anna, il portico vuoto, il cartello arancio. Chi ha già visto A riconosce «lo stesso spot» a metà di B.
 - **Fra B e C** cambiano l'apertura e la scheda «Il suo ordine»; il resto è in comune.
 - **Il rimedio a costo zero:** dare a B e a C un'immagine loro sulla frase chiave. B prende la serranda chiusa con la notifica, e la vetrina accesa torna solo ad A. C costruisce la sua scheda dell'ordine sulle quattro parole dell'apertura. Così ogni spot ha un fotogramma che gli altri non hanno, proprio nel momento più forte.
@@ -156,9 +159,9 @@ Sono persone inventate:
 6. **Facoltativo, con la stessa presa del punto 1:** «Su quell'ordine paghi il dieci per cento.» Il freno della durata resta verde: 28,06 s stimati, contro i 29,00 di adesso.
 
 ### Spot C · non pronto così com'è
-1. **Grave · da 16,8 a 18,5 s · la frase del prezzo senza verbo.** Correzione: presa nuova con «Se vendi, su quell'ordine paghi il dieci per cento.», poi rimontaggio. Costo: 0 €, una voce gratuita. **Attenzione al freno della durata:** da sola la frase nuova lo porta a 29,74 s stimati, 0,24 s sopra il tetto di 29,5, e il freno non fa partire la voce. Insieme alla frase finale più corta del punto 6 («In quell'ordine puoi esserci anche tu.») scende a 29,00 s: verde. Per questo le due frasi vanno cambiate insieme.
+1. **Grave · da 16,8 a 18,5 s · la frase del prezzo senza verbo.** Correzione: presa nuova con la frase proposta nella sezione 2, poi rimontaggio. Costo: 0 €, una voce gratuita. **Attenzione al freno della durata.** Da sola, la frase nuova porta la stima a 29,74 s: 0,24 s sopra il tetto di 29,5. Il freno allora non fa partire la voce. Con la frase più corta del punto 6 la stima scende a 29,00 s, verde. Per questo le due frasi vanno cambiate insieme.
 2. **Grave · da 0 a 4,5 s · si vede solo il pane.** Correzione: la scheda «Il suo ordine» si riempie riga per riga sulle quattro parole: Forno su «pane», Frutta e verdura su «frutta», Torrefazione su «caffè», Enoteca su «vino». La parola e l'immagine arrivano nello stesso istante, come piace a te. Nella scheda d'apertura, Forno, Frutta e verdura e Torrefazione al posto di Forno, Alimentari e Panificio. Costo: 0 €.
-3. **Medio · i primi 2 secondi.** Correzione: la domanda «Hai una bottega a Piacenza?» diventa la scritta più grande, come nello spot A. La scheda è già piena dal fotogramma zero, così sparisce la macchia del telefono sfocato. Costo: 0 €.
+3. **Medio · i primi 2 secondi.** Correzione: la domanda scritta diventa la scritta più grande. Poi la scheda compare già piena al fotogramma zero. Così sparisce la macchia del telefono sfocato. Costo: 0 €.
 4. **Medio · da 9,0 a 10,0 s e da 19,0 a 20,3 s · la casa americana.** Stesso zoom di B. Costo: 0 €.
 5. **Riserva legale · il vino portato a casa.** Prima di pubblicare C serve il parere sul controllo dell'età di chi riceve. Era già segnato nel montaggio, la risposta non c'è.
 6. **Da fare con la stessa presa del punto 1:** «In quell'ordine puoi esserci anche tu.» al posto di «Nel suo ordine può esserci anche la tua bottega.». Serve per restare sotto il freno, e in più richiama il «Sei tu» dello spot A. Facoltativo: se vuoi più prudenza, la parola «esempio» piccola in testa alla scheda «Il suo ordine».
