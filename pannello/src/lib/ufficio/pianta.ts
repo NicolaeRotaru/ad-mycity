@@ -116,7 +116,13 @@ export const idStanza = (titolo: string) =>
 const senzaDoppi = (p: Punto[]) =>
   p.filter((q, i) => i === 0 || Math.abs(q.x - p[i - 1].x) > 1e-6 || Math.abs(q.y - p[i - 1].y) > 1e-6);
 
-export function costruisciPianta(squadre: { titolo: string; membri: { nome: string }[] }[]): Pianta {
+/**
+ * `rapporto` = larghezza/altezza dello schermo che la ospita (Nicola, 7/12/2026: «posso vedere tutti i
+ * dipendenti», senza ingrandire). Fra le larghezze possibili si sceglie quella con la forma più vicina a
+ * quello schermo: su un computer la pianta viene larga, su un telefono alta, e in tutti e due i casi
+ * entra intera. Senza rapporto, il rettangolo aureo.
+ */
+export function costruisciPianta(squadre: { titolo: string; membri: { nome: string }[] }[], rapporto: number = PHI): Pianta {
   const blocchi: Blocco[] = [
     { id: "nicola", titolo: "Ufficio di Nicola", tipo: "nicola", membri: [], w: 12, h: 8, cols: 1, rows: 1 },
     { id: "ad", titolo: "Direzione", tipo: "ad", membri: ["AD"], w: 12, h: 8, cols: 1, rows: 1 },
@@ -125,12 +131,14 @@ export function costruisciPianta(squadre: { titolo: string; membri: { nome: stri
     ...squadre.map((s) => bloccoSquadra(idStanza(s.titolo), s.titolo, s.membri.map((m) => m.nome))),
   ];
 
-  // La larghezza che rende la pianta più vicina al rettangolo aureo.
+  // La larghezza che rende la pianta più vicina alla forma dello schermo (in scala logaritmica: «il doppio
+  // più larga» e «il doppio più alta» sono lo stesso errore).
+  const obiettivo = Number.isFinite(rapporto) && rapporto > 0 ? Math.min(Math.max(rapporto, 0.25), 6) : PHI;
   const minW = Math.max(...blocchi.map((b) => b.w)) + 2 * SPINA;
   let migliore = { W: minW, scarto: Infinity };
-  for (let W = minW; W <= 220; W++) {
+  for (let W = minW; W <= 400; W++) {
     const { H } = impacca(blocchi, W);
-    const scarto = Math.abs(W / H - PHI);
+    const scarto = Math.abs(Math.log(W / H / obiettivo));
     if (scarto < migliore.scarto - 1e-9) migliore = { W, scarto };
   }
   const W = migliore.W;

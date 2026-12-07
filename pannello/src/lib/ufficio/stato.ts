@@ -73,6 +73,19 @@ export const SOGLIE = { lavora: 6 * ORA, aspetta: 3 * GIORNO, consegnato: GIORNO
 /** Quante mosse rivede la riproduzione: 21, un numero della serie di Fibonacci (8-13-21-34). */
 export const MOSSE_DA_RIVEDERE = 21;
 
+/**
+ * Il worker (il programma sul server che prende i lavori dalla coda) è vivo se ha battuto negli ultimi
+ * 6 minuti: la stessa soglia di /api/worker-salute (0,1 ore). Senza worker un compito dato dall'ufficio
+ * aspetta in coda, e la pagina lo deve dire accanto al pulsante.
+ * `letto` = la memoria ha risposto (la coda si è letta). Se non ha risposto, un battito mancante non vuol
+ * dire «spento»: `vivo: null`, cioè «non so».
+ */
+export function statoWorker(battito: string | null | undefined, adesso: number, letto: boolean): { ultimo: string | null; vivo: boolean | null } {
+  const ms = battito ? Date.parse(battito) : NaN;
+  if (!Number.isFinite(ms)) return { ultimo: null, vivo: letto ? false : null };
+  return { ultimo: new Date(ms).toISOString(), vivo: adesso - ms <= 6 * 60_000 };
+}
+
 /** «@tech (×3, sfondo)» → «tech»; «@ad» → «AD»; «Nicola» → «nicola»; esperto vuoto → «AD». */
 export function normalizzaChi(raw: string | null | undefined, roster: Set<string>): string {
   const s = String(raw ?? "")

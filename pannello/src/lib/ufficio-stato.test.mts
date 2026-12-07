@@ -12,7 +12,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { calcolaUfficio, leggiSala, normalizzaChi, osservazioni, MOSSE_DA_RIVEDERE } from "./ufficio/stato.ts";
+import { calcolaUfficio, leggiSala, normalizzaChi, osservazioni, statoWorker, MOSSE_DA_RIVEDERE } from "./ufficio/stato.ts";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 // Nel test le date del vault si leggono in UTC: basta che siano coerenti fra loro.
@@ -246,4 +246,16 @@ test("fonti mute: i quaderni null restano null, il conteggio non letto resta «n
   assert.ok(!o.some((x) => /lavoro è fermo/.test(x.titolo)), "con la coda non contata non si dice «fermo con N in coda»");
   const reg = o.find((x) => /quasi solo l.AD/.test(x.titolo));
   assert.match(reg!.dettaglio, /almeno una volta 0 senior su 5/);
+});
+
+test("il worker: vivo se ha battuto negli ultimi 6 minuti, spento se no, «non so» se la memoria non risponde", () => {
+  const adesso = Date.parse("2026-12-07T22:30:00Z");
+  assert.deepEqual(statoWorker("2026-12-07T23:26:00+01:00", adesso, true), { ultimo: "2026-12-07T22:26:00.000Z", vivo: true });
+  assert.deepEqual(statoWorker("2026-12-07T22:24:00Z", adesso, true), { ultimo: "2026-12-07T22:24:00.000Z", vivo: true }); // 6 minuti: ancora vivo
+  assert.equal(statoWorker("2026-12-07T22:23:59Z", adesso, true).vivo, false);
+  // il caso vero del 7/12: ultimo battito il 7 ottobre
+  assert.deepEqual(statoWorker("2026-10-07T15:37:09+02:00", adesso, true), { ultimo: "2026-10-07T13:37:09.000Z", vivo: false });
+  assert.deepEqual(statoWorker(null, adesso, true), { ultimo: null, vivo: false }); // mai battuto
+  assert.deepEqual(statoWorker(null, adesso, false), { ultimo: null, vivo: null }); // memoria muta: non so
+  assert.deepEqual(statoWorker("non è una data", adesso, true), { ultimo: null, vivo: false });
 });

@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { readVaultFile } from "@/lib/vault";
-import { contaLavoriCon, leggiLavoriOppureNull } from "@/lib/store";
+import { contaLavoriCon, getImpostazione, leggiLavoriOppureNull } from "@/lib/store";
 import { vaultToIso } from "@/lib/format";
 import squadra from "@/lib/ufficio/squadra.json";
-import { calcolaUfficio, leggiSala, type LavoroLeggero, type Quaderno } from "@/lib/ufficio/stato";
+import { calcolaUfficio, leggiSala, statoWorker, type LavoroLeggero, type Quaderno } from "@/lib/ufficio/stato";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,7 +17,7 @@ export async function GET() {
   const roster = squadra.stanze.flatMap((s) => s.membri.map((m) => m.nome));
 
   const sette = new Date(Date.now() - 7 * 86_400_000).toISOString();
-  const [salaRaw, cartellinoRaw, lavori, cl, inAttesa, fatti7, annullati7] = await Promise.all([
+  const [salaRaw, cartellinoRaw, lavori, cl, inAttesa, fatti7, annullati7, battitoWorker] = await Promise.all([
     readVaultFile("90-Memoria-AI/SALA-OPERATIVA.md").catch(() => null),
     // Il cartellino (cervello/timbra.mjs): le timbrature dei senior. Se non c'è ancora, la Sala basta.
     readVaultFile("90-Memoria-AI/CARTELLINO.md").catch(() => null),
@@ -33,6 +33,8 @@ export async function GET() {
     contaLavoriCon({ stato: "eq.in_attesa" }),
     contaLavoriCon({ stato: "eq.fatto", updated_at: `gte.${sette}` }),
     contaLavoriCon({ stato: "eq.annullato", updated_at: `gte.${sette}` }),
+    // L'ultimo battito del worker, che prende i lavori dalla coda: senza, un compito dato dall'ufficio aspetta.
+    getImpostazione("worker:ultimo").catch(() => null),
   ]);
 
   let quaderni: Quaderno[] | null = null;
@@ -59,5 +61,5 @@ export async function GET() {
 
   // Il registro vero è la SALA: se non si legge, lo si dice anche quando il cartellino risponde.
   ufficio.fonti.sala = salaRaw != null;
-  return NextResponse.json({ ...ufficio, quaderni_aggiornati: quaderniAggiornati });
+  return NextResponse.json({ ...ufficio, quaderni_aggiornati: quaderniAggiornati, worker: statoWorker(battitoWorker, Date.now(), lavori != null) });
 }

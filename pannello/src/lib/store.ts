@@ -239,7 +239,14 @@ const LAVORO_TIMEOUT_MS = 4000;
 const LAVORO_TENTATIVI = 2;
 
 /** Crea un lavoro e dice ESATTAMENTE cosa è successo (per la chat/coda del Pannello). */
-export async function creaLavoroEsito(richiesta: string, tipo = "analisi", gruppoId?: string | null, negozioId?: string | null): Promise<EsitoLavoro> {
+export async function creaLavoroEsito(
+  richiesta: string,
+  tipo = "analisi",
+  gruppoId?: string | null,
+  negozioId?: string | null,
+  /** Il senior a cui è affidato (l'ufficio del Pannello): vuoto = l'AD. */
+  esperto?: string | null,
+): Promise<EsitoLavoro> {
   if (!memoryConnected()) {
     return { ok: false, motivo: "config", dettaglio: "mancano SUPABASE_URL / SUPABASE_SERVICE_KEY negli env di Vercel" };
   }
@@ -252,6 +259,7 @@ export async function creaLavoroEsito(richiesta: string, tipo = "analisi", grupp
     negozio_id: negozioPerLaCoda(negozioId),
   };
   if (gruppoId) payload.gruppo_id = sanitizeDbText(gruppoId);
+  if (esperto) payload.esperto = sanitizeDbText(esperto);
   let ultimo: { motivo: MotivoLavoro; status?: number; dettaglio: string } = {
     motivo: "rete",
     dettaglio: "nessuna risposta dal database di memoria",
@@ -498,6 +506,29 @@ export async function leggiLavoriOppureNull(limit: number): Promise<Lavoro[] | n
       headers: headers(),
       cache: "no-store",
     });
+    if (!res.ok) return null;
+    const j = await res.json();
+    return Array.isArray(j) ? (j as Lavoro[]) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * I compiti dati dall'ufficio (/ufficio), dal più recente: le righe la cui richiesta comincia col segno
+ * «[ufficio]». `null` se la lettura non riesce, come leggiLavoriOppureNull: «nessun compito» e «non so»
+ * sono due cose diverse.
+ */
+export async function leggiRigheCompitiUfficio(limit: number): Promise<Lavoro[] | null> {
+  if (!memoryConnected()) return null;
+  const params = new URLSearchParams({
+    select: "id,created_at,updated_at,stato,richiesta,risultato,esperto",
+    richiesta: "like.[ufficio]*",
+    order: "created_at.desc",
+    limit: String(limit),
+  });
+  try {
+    const res = await sbGet(`${URL}/rest/v1/lavori?${params}`, { headers: headers(), cache: "no-store" });
     if (!res.ok) return null;
     const j = await res.json();
     return Array.isArray(j) ? (j as Lavoro[]) : null;

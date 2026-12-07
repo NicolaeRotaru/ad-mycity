@@ -1,0 +1,147 @@
+/**
+ * DARE UN COMPITO A UN DIPENDENTE (Nicola, 7/12/2026: «voglio dare dei compiti ad ogni dipendente»).
+ *
+ * Dal profilo di un senior, o da una stanza, Nicola scrive un compito: diventa un lavoro nella coda vera,
+ * la stessa che il worker prende e fa eseguire all'AD. Il testo del lavoro dice all'AD di affidarlo a
+ * quel senior, che lo esegue davvero e timbra il cartellino. `esperto` è il nome del senior: così,
+ * quando il lavoro parte e finisce, nell'ufficio si muove l'omino giusto (vedi stato.ts).
+ *
+ * Funzione pura: costruisce e rilegge il testo, non scrive niente. La prova è lib/ufficio-compito.test.mts.
+ *
+ * Perché il compito passa dall'AD e non va dritto al senior: l'AD tiene le regole 🟢🟡🔴, controlla il
+ * risultato e lo riporta in parole semplici. È la stessa strada di ogni altro lavoro della coda.
+ */
+
+/** Il segno all'inizio di ogni compito dato dall'ufficio: serve a ritrovarli nella coda. */
+export const MARCA = "[ufficio]";
+export const MIN_TESTO = 3;
+export const MAX_TESTO = 4000;
+
+type SquadraMinima = { stanze: { titolo: string; membri: { nome: string }[] }[] };
+
+export type CompitoPronto = { ok: true; richiesta: string; esperto: string; chi: string; squadra: boolean };
+export type CompitoRifiutato = { ok: false; errore: string };
+
+/** «07/12/2026 alle 23:31», l'ora di Piacenza. */
+export function quandoRoma(d: Date): string {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("it-IT", {
+      timeZone: "Europe/Rome",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(d)
+      .map((x) => [x.type, x.value]),
+  );
+  return `${p.day}/${p.month}/${p.year} alle ${p.hour}:${p.minute}`;
+}
+
+const REGOLE =
+  "Rispetta 🟢🟡🔴: se il compito tocca soldi veri, clienti o negozi reali, o la produzione, si prepara completo e si accoda in AZIONI-IN-ATTESA, senza eseguirlo. " +
+  "Poi rispondi a Nicola in parole semplici: cosa è stato fatto, dove sta il risultato, cosa resta da fare a lui.";
+
+export function preparaCompito(
+  input: { senior?: unknown; stanza?: unknown; testo?: unknown },
+  squadra: SquadraMinima,
+  adesso: Date,
+): CompitoPronto | CompitoRifiutato {
+  const testo = typeof input.testo === "string" ? input.testo.replace(/\r\n/g, "\n").trim() : "";
+  if (testo.length < MIN_TESTO) return { ok: false, errore: "Scrivi il compito: bastano poche parole." };
+  if (testo.length > MAX_TESTO) return { ok: false, errore: `Il compito è troppo lungo: al massimo ${MAX_TESTO} caratteri.` };
+
+  const senior = typeof input.senior === "string" ? input.senior.trim() : "";
+  const stanza = typeof input.stanza === "string" ? input.stanza.trim() : "";
+  if (!!senior === !!stanza) return { ok: false, errore: "Scegli a chi dare il compito: un dipendente o una stanza." };
+
+  const quando = quandoRoma(adesso);
+  const testa = (per: string) => `${MARCA} Compito di Nicola per ${per} · dato dall'ufficio del Pannello il ${quando}.`;
+
+  if (stanza) {
+    const st = squadra.stanze.find((s) => s.titolo === stanza);
+    if (!st) return { ok: false, errore: "Questa stanza non c'è nella squadra." };
+    const membri = st.membri.map((m) => m.nome);
+    const richiesta =
+      `${testa(`la squadra «${st.titolo}»`)}\n\n` +
+      `Come lo esegui: è un compito per la squadra ${st.titolo} (${membri.join(", ")}). Dividilo fra i membri che servono davvero, ` +
+      `non per forza tutti, e affidalo a ognuno con lo strumento Task (subagent_type col suo nome), anche in parallelo. ` +
+      `Ogni senior timbra il cartellino: node cervello/timbra.mjs <nome> FACCIO "…" all'inizio e node cervello/timbra.mjs <nome> FATTO "…" alla fine. ` +
+      `Tu tieni le fila e metti insieme i risultati. ${REGOLE}\n\nIl compito:\n${testo}`;
+    return { ok: true, richiesta, esperto: "", chi: st.titolo, squadra: true };
+  }
+
+  if (senior === "AD") {
+    const richiesta =
+      `${testa("«AD»")}\n\n` +
+      `Come lo esegui: scegli tu il senior giusto, o più di uno, e affidaglielo con lo strumento Task; se è breve fallo tu. ${REGOLE}\n\nIl compito:\n${testo}`;
+    return { ok: true, richiesta, esperto: "", chi: "AD", squadra: false };
+  }
+
+  const st = squadra.stanze.find((s) => s.membri.some((m) => m.nome === senior));
+  if (!st) return { ok: false, errore: "Questo dipendente non c'è nella squadra." };
+  const richiesta =
+    `${testa(`«${senior}» (stanza ${st.titolo})`)}\n\n` +
+    `Come lo esegui: affidalo a «${senior}» con lo strumento Task (subagent_type: "${senior}"). È lui che lo fa, davvero: non lo descrive soltanto. ` +
+    `Timbra per lui il cartellino: node cervello/timbra.mjs ${senior} FACCIO "<il compito in poche parole>" all'inizio, ` +
+    `e node cervello/timbra.mjs ${senior} FATTO "<cosa ha consegnato>" alla fine. ${REGOLE}\n\nIl compito:\n${testo}`;
+  return { ok: true, richiesta, esperto: senior, chi: senior, squadra: false };
+}
+
+/** Un compito già in coda, come lo mostra l'ufficio. */
+export type CompitoUfficio = {
+  id: string;
+  creato: string;
+  aggiornato: string;
+  stato: string;
+  /** il nome del senior, «AD», o il titolo della stanza */
+  chi: string;
+  squadra: boolean;
+  testo: string;
+  /** l'inizio del risultato, quando c'è */
+  esito: string | null;
+};
+
+const TESTA = /^\[ufficio\] Compito di Nicola per (la squadra )?«([^»]+)»/;
+
+function corto(s: string, n: number): string {
+  const t = s.replace(/\s+/g, " ").trim();
+  return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : t;
+}
+
+/** Da una riga della coda al compito dell'ufficio. Una riga che non è un compito dell'ufficio: null. */
+export function leggiCompito(r: {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  stato: string;
+  richiesta?: string | null;
+  risultato?: string | null;
+}): CompitoUfficio | null {
+  const richiesta = String(r.richiesta ?? "");
+  const m = TESTA.exec(richiesta);
+  if (!m) return null;
+  const i = richiesta.indexOf("\nIl compito:\n");
+  const testo = i >= 0 ? richiesta.slice(i + "\nIl compito:\n".length) : "";
+  const esito = r.risultato ? corto(String(r.risultato), 400) : null;
+  return {
+    id: r.id,
+    creato: r.created_at,
+    aggiornato: r.updated_at,
+    stato: r.stato,
+    chi: m[2],
+    squadra: Boolean(m[1]),
+    testo: corto(testo, 280),
+    esito,
+  };
+}
+
+/**
+ * Il testo da incollare in una sessione di Claude Code quando il worker è spento: lo stesso compito,
+ * con le stesse regole, che una sessione può eseguire subito.
+ */
+export function testoPerSessione(richiesta: string): string {
+  return `Sei l'AD digitale di MyCity: leggi CLAUDE.md e cervello/MANUALE-AD.md, poi esegui questo compito.\n\n${richiesta}`;
+}

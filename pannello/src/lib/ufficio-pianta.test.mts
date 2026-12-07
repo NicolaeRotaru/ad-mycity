@@ -51,7 +51,7 @@ function ostacolo(pt: Punto, pianta: Pianta, stanzeAmmesse: Set<string>): string
   return null;
 }
 
-function controlla(strada: Punto[], ammesse: Set<string>, nome: string) {
+function controlla(strada: Punto[], ammesse: Set<string>, nome: string, pianta: Pianta = p) {
   for (let i = 1; i < strada.length; i++) {
     const dritto = Math.abs(strada[i].x - strada[i - 1].x) < 1e-6 || Math.abs(strada[i].y - strada[i - 1].y) < 1e-6;
     assert.ok(dritto, `${nome}: tratto in diagonale`);
@@ -59,7 +59,7 @@ function controlla(strada: Punto[], ammesse: Set<string>, nome: string) {
   const L = lunghezza(strada);
   for (let d = 0; d <= L; d += 0.1) {
     const pt = puntoLungo(strada, d);
-    const o = ostacolo(pt, p, ammesse);
+    const o = ostacolo(pt, pianta, ammesse);
     assert.equal(o, null, `${nome}: a ${d.toFixed(1)} quadretti passa nel ${o}`);
   }
 }
@@ -99,4 +99,34 @@ test("una stanza tiene il suo nome qualunque sia la disposizione: la scelta non 
   const rovescia = costruisciPianta([...squadra.stanze].reverse());
   const id = (pp: Pianta, titolo: string) => pp.stanze.find((s) => s.titolo === titolo)!.id;
   for (const s of squadra.stanze) assert.equal(id(p, s.titolo), id(rovescia, s.titolo));
+});
+
+test("la pianta prende la forma dello schermo (telefono, quadrato, schermo largo) e resta percorribile", () => {
+  const nomi = squadra.stanze.flatMap((s: { membri: { nome: string }[] }) => s.membri.map((m) => m.nome));
+  const forme: number[] = [];
+  for (const rapporto of [0.55, 1, 2.4]) {
+    const q = costruisciPianta(squadra.stanze, rapporto);
+    forme.push(q.w / q.h);
+    // la forma è vicina a quella chiesta: al massimo un terzo più larga o più stretta
+    assert.ok(Math.abs(Math.log(q.w / q.h / rapporto)) < Math.log(1.34), `chiesto ${rapporto}, venuto ${(q.w / q.h).toFixed(2)}`);
+    for (const n of [...nomi, "AD"]) assert.ok(q.posti[n], `${rapporto}: manca la scrivania di ${n}`);
+    for (const a of q.stanze) {
+      assert.ok(a.x >= 0 && a.y >= 0 && a.x + a.w <= q.w && a.y + a.h <= q.h, `${rapporto}: ${a.titolo} esce dalla pianta`);
+      for (const b of q.stanze) {
+        if (a === b) continue;
+        assert.ok(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y, `${rapporto}: ${a.titolo} e ${b.titolo} si sovrappongono`);
+      }
+    }
+    const stA = q.stanze.find((s) => s.tipo === "archivio")!;
+    for (const [i, n] of Object.keys(q.posti).entries()) {
+      if (i % 5) continue; // uno ogni cinque: le strade sono le stesse regole della pianta di sempre
+      const da = q.posti[n];
+      controlla(percorso(q, da, q.attesaNicola[i % q.attesaNicola.length]), new Set([da.stanza]), `${rapporto} ${n} → Nicola`, q);
+      controlla(percorso(q, da, q.archivio), new Set([da.stanza, stA.id]), `${rapporto} ${n} → archivio`, q);
+    }
+  }
+  assert.ok(forme[0] < 1 && forme[2] > 1.8, `telefono ${forme[0].toFixed(2)}, schermo largo ${forme[2].toFixed(2)}`);
+  // un rapporto senza senso non rompe la pianta: torna alla forma aurea
+  assert.equal(costruisciPianta(squadra.stanze, Number.NaN).w, costruisciPianta(squadra.stanze).w);
+  assert.equal(costruisciPianta(squadra.stanze, -3).w, p.w);
 });
