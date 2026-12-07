@@ -1,0 +1,13 @@
+{
+  "corsia": 21,
+  "territorio": "R21",
+  "difetti": [
+    {
+      "chiave": "qa-flussi|l'avviso «prezzo cambiato» di carrello e cassa perde molti cambi veri di un centesimo",
+      "esito": "riparato",
+      "verifica_comando": "npx vitest run tests/unit/riparazione-r21-prezzo-cassa.test.tsx --reporter=dot",
+      "non_vacuita": "timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base 4d7d902f8112e7020b2d9f810c14d878629e5767^ --file app/checkout/page.tsx --prove tests/unit/riparazione-r21-prezzo-cassa.test.tsx --json → uscita 0 (riparatore); git -C ../wt-R21-003 checkout --quiet --detach 4d7d902f8112e7020b2d9f810c14d878629e5767 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R21-003 --base 4d7d902f8112e7020b2d9f810c14d878629e5767^ --file app/checkout/page.tsx --prove tests/unit/riparazione-r21-prezzo-cassa.test.tsx --json → uscita 0 (K05)",
+      "nota_fix": "La cassa ora decide «il prezzo è cambiato» con prezzoCambiato (confronto in centesimi interi) invece di Math.abs(adesso - prima) >= 0.01; il carrello lo faceva già sulla base (app/cart/page.tsx:457). Prova: la cassa vera montata con 1,12→1,13 e 2,30→2,29 mostra l'avviso, 1,035→1,03 e prezzo uguale no."
+    }
+  ]
+}

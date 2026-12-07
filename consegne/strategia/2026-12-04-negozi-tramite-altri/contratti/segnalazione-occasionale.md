@@ -20,7 +20,7 @@ Il contratto resta una segnalazione occasionale: niente zona, niente obiettivi, 
 ## Cosa cambia per te
 
 - Il fornitore parla di MyCity ai suoi clienti quando li incontra già, di persona o al telefono. Noi paghiamo solo dopo aver incassato due mesi di abbonamento.
-- Un esempio con numeri veri. Un bar prende il Base a gennaio e paga 50 €, perché il primo mese è a metà prezzo. A febbraio paga 100 €. A marzo noi diamo 100 € alla torrefazione.
+- Un esempio con numeri veri. Un bar prende l'abbonamento a gennaio e non paga niente, perché il primo mese è gratis (listino del 05/12/2026). A febbraio paga 100 €. A marzo noi diamo 100 € alla torrefazione.
 - Nel primo anno quel bar porta a MyCity 1.150 €. Tolti i 100 € alla torrefazione, ne restano 1.050 €.
 - Sui 100 € MyCity può dover trattenere una parte di tasse per conto dello Stato. Si chiama ritenuta d'acconto. Su 100 € sono 11,50 €, che versiamo noi allo Stato: non è un costo in più.
 - Il rischio da evitare è uno solo. Se il fornitore porta negozi ogni settimana per anni, un giudice può dire che è un nostro agente.

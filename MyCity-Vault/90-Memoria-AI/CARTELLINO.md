@@ -1,0 +1,35 @@
+---
+tipo: cartellino-squadra
+fonte: cervello/timbra.mjs
+---
+
+# Il cartellino della squadra
+
+## In parole semplici
+
+Qui ogni senior segna quando inizia un lavoro e quando lo finisce, come un cartellino in fabbrica. Una riga per ogni timbratura, con l'ora di Piacenza. Serve all'ufficio del Pannello: chi timbra si accende nella pianta.
+
+## Cosa cambia per te
+
+Nella pagina Ufficio del Pannello vedi chi sta lavorando adesso e chi ha appena consegnato. Esempio: il 6/12 alle 23:21 cinque senior hanno timbrato l'inizio, e due minuti dopo la fine.
+
+## Cosa devi fare
+
+Niente. Le righe le scrivono i senior con `node cervello/timbra.mjs`. Si aggiunge solo in fondo, non si cancella niente.
+
+## Cosa non ho verificato
+
+Il cartellino dice solo quello che i senior timbrano. Un senior che lavora senza timbrare qui non compare.
+
+## Le timbrature
+
+- 2026-12-06 23:21 · @commercialista · FACCIO · Primo giorno: verifico se oggi serve il commercialista e da quale numero in poi
+- 2026-12-06 23:21 · @rspp · FACCIO · Verifico se oggi esistono rider da coprire (DVR, DPI, formazione) e da che numero servo
+- 2026-12-06 23:21 · @category-manager · FACCIO · Prima mossa di categoria: leggo STATO e scrivo la prova di vita
+- 2026-12-06 23:21 · @live-ops · FACCIO · Primo giorno: scheda di avvio sala controllo con soglie e numeri veri di oggi
+- 2026-12-06 23:21 · @grant-writer · FACCIO · Prima mossa bandi: verifico se MyCity è abbastanza grande per candidarsi
+- 2026-12-06 23:22 · @live-ops · FATTO · Scheda live-ops: oggi non serve la sala controllo, soglie da firmare, servo da ~5 ordini/giorno
+- 2026-12-06 23:22 · @grant-writer · FATTO · Nota prima mossa: leggere il bando Hub urbano (scade 11/1/2027) per kit negozi
+- 2026-12-06 23:22 · @category-manager · FATTO · Consegnata prova di vita: categoria troppo presto, soglie per servire
+- 2026-12-06 23:23 · @rspp · FATTO · Consegnata la soglia: servo dal 1° fattorino approvato; pacchetto sicurezza entro 11/12
+- 2026-12-06 23:23 · @commercialista · FATTO · Prima mossa: 4 domande al commercialista abilitato su P.IVA, regime e fatture; servo da 5.000 €/mese

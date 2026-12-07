@@ -97,6 +97,6 @@ _debug_*
 # sopra per i worktree degli agenti.
 marketplace
 
-# Copie temporanee che Python crea da solo quando lancia un programma: non si salvano mai.
+# File compilati di Python: si rifanno da soli, non vanno salvati
 __pycache__/
 *.pyc

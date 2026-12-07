@@ -132,7 +132,7 @@ paragrafo 7). Ogni mese una riga: coorte di ottobre, di novembre, quanti sono to
 che se il valore nel tempo è una stima debole, anche il 3 a 1 lo è.
 **L'idea collegata.** I piccoli negozi disdicono spesso. Le stime che girano dicono circa il 3% al mese.
 Il dato viene da Point Nine e SaaStr, che lo riportano senza ricerca propria.
-**Per MyCity.** Il primo mese a metà prezzo **è** costo d'acquisto, come il kit QR e vetrofania in
+**Per MyCity.** Il primo mese gratis dell'abbonamento (listino del 05/12/2026), e prima la metà prezzo, **è** costo d'acquisto, come il kit QR e vetrofania in
 copisteria. Lo stesso vale per le ore di Nicola. Si contano tutti.
 
 ### 12. Sta in piedi o no? «Default alive»

@@ -31,7 +31,7 @@
 // variabile e lanciava un tick che non ereditava niente. `cervello/casa-memoria.mjs` lo sposta sul
 // dato, e i processi figli lo ereditano dall'ambiente senza sapere che esiste.
 
-import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, basename } from "node:path";
 import { decidiDestinazione } from "./casa-memoria.mjs";
 import { decidiScrittura } from "./scrittura-misura.mjs";
@@ -179,5 +179,29 @@ export function scriviTestoAtomico(percorso, testo, env = process.env) {
     } catch {}
     throw e;
   }
+  return percorso;
+}
+
+/**
+ * Aggiunge una riga in fondo a un registro di testo, passando dal freno della memoria come le altre due.
+ * È la forma «a righe» della metà ② di AR-296: due processi che aggiungono insieme non si cancellano,
+ * perché nessuno dei due rilegge e risalva il file intero. Se il file non c'è ancora, nasce con
+ * `intestazione` (flag `wx`: se due lo creano insieme, uno solo la scrive). Torna il percorso scritto,
+ * o `null` se il freno l'ha fermata.
+ */
+export function aggiungiRiga(percorso, riga, env = process.env, { intestazione = "" } = {}) {
+  const dove = decidiDestinazione(percorso, { env });
+  if (!dove.scrivi) return null;
+  percorso = dove.percorso;
+  mkdirSync(dirname(percorso), { recursive: true });
+  if (intestazione) {
+    try {
+      writeFileSync(percorso, intestazione, { flag: "wx" });
+    } catch (e) {
+      if (e.code !== "EEXIST") throw e;
+    }
+  }
+  const testo = String(riga ?? "");
+  appendFileSync(percorso, testo.endsWith("\n") ? testo : testo + "\n");
   return percorso;
 }

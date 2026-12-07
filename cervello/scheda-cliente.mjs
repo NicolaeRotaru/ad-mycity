@@ -14,80 +14,114 @@
 //   ② il PREVENTIVO, solo dopo il sì del titolare: è il link col codice del sito (flusso 20 di n8n),
 //     che il titolare apre e accetta. Questo programma lo prepara e basta: `--iscrizione` stampa i
 //     dati pubblici da dare al flusso 20.
+//     ⛔ Dal 05/12/2026 il momento ② è FERMO per i servizi: il preventivo del sito (mycity,
+//     app/preventivo/[codice], lib/agenzia/preventivo.ts) mostra ancora le tre fasce e il primo mese a metà,
+//     senza la versione gratis. Finché il sito non ha il listino del 05/12 il link dei servizi non si manda:
+//     al sì del titolare la sessione lo scrive a Nicola (brief consegne/sessioni/2026-12-05-listino-gratis-e-
+//     abbonamento.md). Per «solo MyCity», il marketplace senza servizi, `--iscrizione` resta com'è.
 //
 // La sessione che riceve la foto fa la ricerca e scrive UN file di dati (`dati.json`). Questo programma
 // lo controlla e ne fa sempre le stesse tre pagine:
 //   · scheda.html      → per il venditore, interna: ha / non ha / da migliorare / potenziale / offerta;
 //   · proposta.html    → per il cliente: punti forti e deboli, bozza del sito, piano editoriale, cosa
-//                        cambia con ogni abbonamento, i prezzi e come si paga;
+//                        cambia fra la versione gratis e l’abbonamento, i prezzi e come si paga;
 //   · bozza-sito.html  → la bozza del sito a schermo intero (la stessa che la proposta mostra nel telefono).
+//
+// 05/12/2026 verso le 23:00 — Nicola cambia il listino: le tre fasce (Base, Business, Premium) diventano DUE
+// livelli. La versione GRATIS, per sempre, con un limite al mese, e l'ABBONAMENTO unico da 100 euro al mese,
+// tutto illimitato, col primo mese gratis (registro dei fatti: pricing.abbonamento, sdg.abbonamenti). Le
+// cartelle fatte prima scrivono ancora `base`, `business`, `premium`: si leggono, Base come la versione gratis,
+// Business e Premium come l'abbonamento (ID_VECCHI, qui sotto: il perché è lì).
 //
 // I CONTROLLI (se uno fallisce, niente pagine ed exit 1):
 //   ① ogni dato ha uno stato vero (confermato · da_confermare · frammento · non_trovato) e, se non è
 //     «non_trovato», l'indirizzo https della pagina da cui viene (o "foto", se l'ha letto il venditore
 //     sulla foto che ha scattato): niente dati orfani;
 //   ② nella bozza del sito niente prezzi (stessa regola del sito: lib/agenzia/bozza-sito-ad.ts);
-//   ③ i canoni degli abbonamenti sono quelli del registro dei fatti (sdg.abbonamenti): se Nicola li
-//     cambia lì e qui no, il programma si ferma invece di stampare un preventivo vecchio;
-//   ④ il piano editoriale ha esattamente i post e i video promessi dall'abbonamento consigliato;
-//   ⑤ la personalizzazione: per OGNI abbonamento una frase su misura per questo cliente
-//     (`proposta.su_misura.base|business|premium`), tutte e tre diverse;
+//   ③ il canone dell'abbonamento e il primo mese gratis sono quelli del registro dei fatti
+//     (sdg.abbonamenti): se Nicola li cambia lì e qui no, o se il registro cambia forma, il programma si
+//     ferma invece di stampare una proposta vecchia. Nel testo libero non passano i canoni di prima, il
+//     «primo mese a metà» né i nomi delle tre fasce;
+//   ④ il piano editoriale mantiene la promessa del livello consigliato: con la versione gratis 15
+//     contenuti al mese e al massimo 10 video, con l'abbonamento non meno della versione gratis;
+//   ⑤ la personalizzazione: per OGNI livello una frase su misura per questo cliente
+//     (`proposta.su_misura.gratis|abbonamento`), diverse fra loro e con i numeri del livello;
 //   ⑥ come si paga lo dice il registro dei fatti (sdg.pagamento): se manca, niente proposta.
 //
 // Uso:  node cervello/scheda-cliente.mjs consegne/clienti/<cartella>        (scrive le tre pagine)
 //       node cervello/scheda-cliente.mjs consegne/clienti/<cartella> --solo-controlla
-//       node cervello/scheda-cliente.mjs consegne/clienti/<cartella> --iscrizione   (dopo il sì: i dati per il flusso 20)
+//       node cervello/scheda-cliente.mjs consegne/clienti/<cartella> --iscrizione   (dopo il sì a «solo MyCity»: i dati per il flusso 20)
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { RADICE_REPO, CARTELLE_MEMORIA } from './casa-memoria.mjs';
+import { listinoDalRegistro, importiFuoriListino, percentualiFuoriListino, fasciaVecchiaNominata, partiConLivello, pagamentoFuoriListino, SENZA_LIMITE, PRIMO_MESE_A_META } from './listino-registro.mjs';
 
 // Il registro dei fatti si LEGGE e basta: questo programma scrive solo nella cartella del cliente.
 const REGISTRO = path.join(RADICE_REPO, CARTELLE_MEMORIA[0], '90-Memoria-AI', 'registro-fatti.json');
 
-// Le tre fasce come le scrive il sito (mycity, lib/agenzia/preventivo.ts → FASCE, 25/11/2026).
+// I due livelli del 05/12/2026 (pricing.abbonamento). Ogni testo viene dalle parole di Nicola e da nient'altro:
+// sul sito «il sito web fatto bene», sull'analisi «l'analisi di mercato e di business», nell'abbonamento «tutto
+// illimitato e sempre a disposizione». Nessuna quantità in più: quelle di prima (8, 12, 20 post, una sessione ogni
+// tre mesi, il referente) erano una proposta dell'AD e col listino nuovo non valgono. «Con l'AI accanto per il
+// resto» Nicola lo ha detto per la versione gratis: resta una nota interna, la proposta al cliente non lo nomina
+// (la scheda della visita lo mette fra le parole da non dire). Il sito, lib/agenzia/preventivo.ts, il 05/12 ha
+// ancora le tre fasce: lo porta ai due livelli il reparto tech.
 export const FASCE = {
-  base: {
-    nome: 'Base', centesimi: 10000, post: 8, video: 0,
-    inPratica: { sito: 'Una pagina col vostro nome', piano: '8 contenuti al mese, senza video', foto: 'Una sessione all’avvio', analisi: 'Una, all’avvio' },
-    perChi: 'Per essere online e vendere da subito, con un aiuto costante ma leggero.',
+  gratis: {
+    nome: 'Gratis', il: 'la versione gratis', con: 'con la versione gratis', centesimi: 0,
+    // Il limite al mese (Nicola, 05/12): una storia al giorno, 15 contenuti (circa 4 a settimana), 30 foto e 10 video fatti da SDG sul posto.
+    limite: { contenuti: 15, settimana: 4, storieGiorno: 1, storieMese: 30, foto: 30, video: 10 },
+    inPratica: { sito: 'Il sito web fatto bene', piano: '15 contenuti al mese, circa 4 a settimana, e una storia al giorno', foto: '30 foto e 10 video al mese, che SDG viene a fare sul posto', analisi: 'L’analisi di mercato e di business' },
+    notaPrezzo: 'Per sempre, con un limite al mese',
+    perChi: 'Per partire senza pagare niente: tutti i servizi, con un limite al mese.',
     servizi: [
-      ['Foto e video', 'Una sessione di foto all’avvio: copertina e prodotti principali.'],
-      ['Sito web', 'Un sito di una pagina col tuo nome, collegato alla vetrina.'],
-      ['Social e Google', '8 post al mese, preparati e pubblicati da noi. Scheda Google Maps creata o sistemata all’avvio.'],
-      ['Analisi', 'Un’analisi completa all’avvio: la tua attività, i social, la scheda Google e il sito, con cosa migliorare.'],
-      ['Assistenza', 'Su WhatsApp, risposta entro 24 ore lavorative.'],
+      ['Social', 'Una storia al giorno, circa 30 al mese, e 15 contenuti al mese, circa 4 a settimana.'],
+      ['Foto e video', '30 foto e 10 video al mese, che SDG viene a fare sul posto.'],
+      ['Sito web', 'Il sito web fatto bene.'],
+      ['Analisi', 'L’analisi di mercato e di business.'],
+      ['Il resto', 'Tutti gli altri servizi di MyCity.'],
     ],
   },
-  business: {
-    nome: 'Business', centesimi: 20000, post: 12, video: 2,
-    inPratica: { sito: 'Più pagine col vostro nome', piano: '12 contenuti al mese, di cui 2 video brevi', foto: 'Una sessione di foto ogni tre mesi, più un video al mese', analisi: 'Una ogni mese' },
-    perChi: 'Per crescere ogni settimana: più contenuti, più clienti che ti trovano.',
+  abbonamento: {
+    nome: 'Abbonamento', il: 'l’abbonamento', con: 'con l’abbonamento', centesimi: 10000, primoMeseGratis: true,
+    limite: null, // tutto illimitato: nessun numero da mantenere
+    inPratica: { sito: 'Il sito web fatto bene, sempre a disposizione', piano: 'Contenuti e storie senza limite: tutto illimitato', foto: 'Foto e video senza limite: tutto illimitato', analisi: 'L’analisi di mercato e di business, sempre a disposizione' },
+    notaPrezzo: 'Il primo mese è gratis',
+    perChi: 'Per chi vuole di più: tutto illimitato e sempre a disposizione.',
     servizi: [
-      ['Foto e video', 'Foto all’avvio e una nuova sessione ogni tre mesi, più un video al mese.'],
-      ['Sito web', 'Un sito completo di più pagine, col tuo nome.'],
-      ['Social e Google', '12 post al mese, 3 a settimana, con 2 video brevi. Scheda Google Maps sistemata, più le risposte alle recensioni scritte da noi.'],
-      ['Analisi', 'L’analisi completa all’avvio e una nuova ogni mese: cosa è cambiato e cosa fare il mese dopo.'],
-      ['Assistenza', 'Su WhatsApp, risposta entro 4 ore lavorative.'],
-    ],
-  },
-  premium: {
-    nome: 'Premium', centesimi: 30000, post: 20, video: 4,
-    inPratica: { sito: 'Più pagine, aggiornato da noi ogni mese', piano: '20 contenuti al mese, 4 sono video, più le storie', foto: 'Foto e video ogni mese', analisi: 'Una ogni settimana, e un incontro al mese' },
-    perChi: 'Il servizio completo: foto e video ogni mese, un referente tutto tuo.',
-    servizi: [
-      ['Foto e video', 'Una sessione di foto e video ogni mese.'],
-      ['Sito web', 'Un sito completo, aggiornato da noi ogni mese.'],
-      ['Social e Google', '20 post al mese, 4 video brevi e le storie. Scheda Google Maps curata ogni mese: foto nuove, post e risposte alle recensioni.'],
-      ['Analisi', 'L’analisi ogni settimana, e un incontro al mese per leggerla insieme.'],
-      ['Assistenza', 'Un referente tutto tuo e una visita nel locale ogni mese.'],
+      ['Tutto illimitato', 'Storie, contenuti, foto e video senza limite al mese.'],
+      ['Sempre a disposizione', 'Il massimo che MyCity può darvi coi suoi servizi.'],
+      ['Sito web', 'Il sito web fatto bene.'],
+      ['Analisi', 'L’analisi di mercato e di business.'],
+      ['Il primo mese', 'Gratis: si paga dal secondo mese.'],
     ],
   },
 };
-// Il 10% sui prodotti venduti tramite MyCity resta anche con l'abbonamento (pricing.commissione, Nicola 26/11/2026).
-export const CONDIZIONI = 'Nessun vincolo di durata: disdici quando vuoi, con 30 giorni di preavviso. Il primo mese costa la metà. Su quello che vendete al banco non prendiamo niente; sui prodotti venduti tramite MyCity resta il 10%, che paga la consegna e il servizio.';
+/**
+ * Gli id delle tre fasce di prima (fino al 05/12/2026) nel «consigliato» di un dati.json vecchio: Base → gratis,
+ * Business e Premium → abbonamento. Il Business va all'abbonamento come ha deciso Nicola per l'unico abbonato vero
+ * (pricing.abbonamento: Caffè di Piacenza, che aveva il Business a 200 euro, passa all'abbonamento da 100), e come
+ * propone il brief al sito (consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md). Fino alla seconda passata
+ * il Business andava alla versione gratis: un venditore che consigliava il Business si trovava proposto il gratis.
+ */
+export const ID_VECCHI = { base: 'gratis', business: 'abbonamento', premium: 'abbonamento' };
+/** Il livello di oggi per un id scritto in un dati.json, nuovo o vecchio; `null` se non è nessuno dei due. */
+export const livelloDi = (id) => (Object.hasOwn(FASCE, id ?? '') ? id : ID_VECCHI[id]) ?? null;
+/**
+ * La frase su misura di ogni livello: solo `gratis` e `abbonamento`. Le frasi scritte per le tre fasce di prima
+ * (`base`, `business`, `premium`) non si leggono più e fermano la scheda (collaudo del 05/12/2026): promettevano
+ * quantità che il listino nuovo non ha, e non devono mai finire in pagina.
+ */
+export function suMisura(pv) {
+  const sm = pv?.su_misura ?? {};
+  return { gratis: sm.gratis, abbonamento: sm.abbonamento };
+}
+// Stare su MyCity è gratis (pricing.mycity_gratuita). Il 10% sui prodotti venduti tramite MyCity resta anche con
+// l'abbonamento (pricing.commissione, Nicola 26/11/2026). Il primo mese dell'abbonamento è gratis (05/12/2026).
+export const CONDIZIONI = 'Stare su MyCity è gratis. Nessun vincolo di durata: si disdice quando si vuole, con 30 giorni di preavviso. Il primo mese dell’abbonamento è gratis. Su quello che vendete al banco non prendiamo niente; sui prodotti venduti tramite MyCity resta il 10%, che paga la consegna e il servizio.';
 
 const STATI = {
   confermato: 'Confermato',
@@ -105,14 +139,70 @@ export function haPrezzo(t) {
   return /€|\beuro\b|\b\d+,\d{2}\b/i.test(s);
 }
 
-/** I canoni scritti nel registro dei fatti (sdg.abbonamenti), in centesimi. */
+/**
+ * Il listino scritto nel registro dei fatti, letto da `sdg.abbonamenti` E da `pricing.abbonamento` (più
+ * `pricing.commissione`): i canoni in centesimi, il primo mese, il preavviso, la percentuale e il limite al mese
+ * della versione gratis (cervello/listino-registro.mjs). Si legge solo la forma del 05/12/2026: se il registro
+ * torna a tre fasce o cambia le parole, esce `null` e la scheda si ferma, cieca. Un numero che un fatto non dice,
+ * o che i due fatti dicono diverso, esce `null` e finisce in `problemi`: anche lì la scheda si ferma.
+ */
 export function canoniDalRegistro(registro) {
-  const fatti = registro?.fatti ?? registro;
-  const voce = Array.isArray(fatti) ? fatti.find((f) => f.id === 'sdg.abbonamenti') : fatti?.['sdg.abbonamenti'];
-  const v = String(voce?.valore ?? '');
-  const m = v.match(/Base\s+(\d+)\s*euro.*?Business\s+(\d+)\s*euro.*?Premium\s+(\d+)\s*euro/i);
-  if (!m) return null;
-  return { base: +m[1] * 100, business: +m[2] * 100, premium: +m[3] * 100 };
+  const l = listinoDalRegistro(registro);
+  if (!l.forma) return null;
+  return {
+    gratis: 0,
+    abbonamento: l.canone == null ? null : l.canone * 100,
+    primoMeseGratis: l.primoMeseGratis,
+    commissione: l.commissione,
+    preavviso: l.preavviso,
+    limite: l.limite,
+    problemi: l.problemi.map((p) => p.messaggio),
+  };
+}
+
+// I numeri che il programma stampa di suo, ognuno con la sua unità: la pagina ne stampa solo di questi tipi.
+const NUMERI_STAMPATI = [
+  [/\bcirca (\d+) al mese\b/gi, ['storieMese']],
+  [/\b(\d+) contenuti al mese\b/gi, ['contenuti']],
+  [/\bcirca (\d+) a settimana\b/gi, ['settimana']],
+  [/\b(\d+) foto e (\d+) video al mese\b/gi, ['foto', 'video']],
+  [/\b(\d+)\s*%/g, ['commissione']],
+  [/\b(\d+) giorni di preavviso\b/gi, ['preavviso']],
+];
+
+/**
+ * Il programma si controlla da solo prima di scrivere (collaudo del 05/12/2026): ogni numero che stampa di suo
+ * (FASCE e CONDIZIONI) deve essere quello del registro, e un numero che il registro non dice ferma la pagina; la
+ * versione gratis non dice «illimitato» da nessuna parte; le condizioni non promettono la carta, che è spenta.
+ * `fasce` e `condizioni` si passano solo nelle prove.
+ */
+export function controllaIlProgramma(listino, { fasce = FASCE, condizioni = CONDIZIONI } = {}) {
+  if (!listino) return [];
+  const errori = [];
+  const valoreDi = (campo) => (campo === 'commissione' ? listino.commissione : campo === 'preavviso' ? listino.preavviso : listino.limite?.[campo]);
+  const testi = [condizioni, ...Object.values(fasce).flatMap((f) => [f.perChi, f.notaPrezzo, ...Object.values(f.inPratica ?? {}), ...(f.servizi ?? []).flat()])].filter(Boolean);
+  for (const t of testi) {
+    let resto = String(t);
+    if (/\buna storia al giorno\b/i.test(resto) && listino.limite?.storieGiorno !== 1) errori.push(`programma: la pagina stampa «una storia al giorno», il registro dice ${listino.limite?.storieGiorno ?? 'niente'}`);
+    for (const [re, campi] of NUMERI_STAMPATI) {
+      resto = resto.replace(re, (tutto, ...gruppi) => {
+        campi.forEach((campo, i) => {
+          const v = valoreDi(campo);
+          if (Number(gruppi[i]) !== v) errori.push(`programma: la pagina stampa «${tutto}», il registro dice ${v ?? 'niente'} (${campo})`);
+        });
+        return ' ';
+      });
+    }
+    for (const m of resto.matchAll(/\d+/g)) errori.push(`programma: la pagina stampa «${m[0]}» in «${t}», un numero che il registro non dice`);
+  }
+  // Il limite che il programma usa per controllare le promesse del venditore.
+  for (const [campo, n] of Object.entries(fasce.gratis?.limite ?? {})) {
+    if (listino.limite?.[campo] !== n) errori.push(`programma: il limite della versione gratis dice ${campo} ${n}, il registro ${listino.limite?.[campo] ?? 'niente'}`);
+  }
+  const gratisTesti = [fasce.gratis?.perChi, fasce.gratis?.notaPrezzo, ...Object.values(fasce.gratis?.inPratica ?? {}), ...(fasce.gratis?.servizi ?? []).flat()].filter(Boolean);
+  for (const t of gratisTesti) for (const [re] of NON_DA_LIMITE) if (re.test(t)) errori.push(`programma: la versione gratis dice «${t.match(re)[0]}» in «${t}», ma ha un limite al mese`);
+  if (/\bcarta\b|bancomat/i.test(condizioni)) errori.push('programma: le condizioni parlano di carta, ma per ora si paga in contanti (sdg.pagamento)');
+  return errori;
 }
 
 /** Come si paga l'abbonamento, scritto nel registro dei fatti (sdg.pagamento), con le parole per il cliente. */
@@ -131,28 +221,92 @@ export function pagamentoDalRegistro(registro) {
 const proposta = (d) => ({ ...(d?.preventivo ?? {}), ...(d?.proposta ?? {}) });
 
 /**
- * Cosa una fascia NON dà, in parole che una frase su misura non può usare (collaudo del 26/11: «Base
- * con due video al mese e la visita nel locale» passava). Le parole vengono da FASCE[*].servizi.
+ * Cosa un livello NON dà, in parole che una frase su misura non può usare (collaudo del 26/11: una fascia
+ * prometteva quello che non aveva e passava). La versione gratis ha un limite al mese: niente «illimitato».
  */
+// La versione gratis ha un limite al mese: niente «illimitato», «infiniti», «a volontà» (le parole stanno in
+// cervello/listino-registro.mjs, le stesse del calendario social).
+const NON_DA_LIMITE = SENZA_LIMITE.map((re) => [re, 'ha un limite al mese']);
+// Il registro non promette un referente né incontri in nessun livello (collaudo del 05/12/2026), e nemmeno coi loro
+// sinonimi: una persona dedicata, una riunione (terza passata, 06/12/2026). La visita di SDG per le foto e i video
+// invece è vera, ogni mese: quella non si ferma.
+const NON_PROMESSO = [
+  [/\breferent\w*/i, 'il registro non promette un referente in nessun livello'],
+  [/\bincontr\w*/i, 'il registro non promette incontri in nessun livello'],
+  [/\briunion\w*/i, 'il registro non promette riunioni in nessun livello'],
+  [/\bpersona\s+(?:dedicat\w*|di riferimento|tutta (?:vostra|per voi|sua))|\baccount manager\b|\bconsulente\s+(?:dedicat\w*|personal\w*)/i, 'il registro non promette una persona dedicata in nessun livello'],
+];
+// «Una visita nel locale ogni settimana»: con la versione gratis SDG viene per le 30 foto e i 10 video al mese, e il
+// registro non dice visite ogni settimana. «4 contenuti a settimana» invece è il ritmo dei post, ed è giusto.
+const VISITA_SETTIMANALE = /\b(?:visit\w*|passiamo|passa|veniamo|viene|vengono|sopralluog\w*)\b[^.;]{0,40}?(?<!(?:contenuti|post|storie|video|foto)\s)\b(?:ogni|alla|a|per)\s+settimana\b|\bvisit\w*\s+settimanal\w*/i;
 const NON_DA = {
-  base: [/\bvideo\b/i, /\bstorie\b/i, /referente/i, /\bvisit/i, /più pagine/i, /ogni (tre )?mes[ei]/i, /ogni settimana/i, /incontr/i],
-  business: [/\bstorie\b/i, /referente/i, /\bvisit/i, /ogni settimana/i, /incontr/i, /foto e video ogni mese/i],
-  premium: [],
+  gratis: [...NON_DA_LIMITE, ...NON_PROMESSO, [/\b(?:analisi|resoconto|rapporto)\b[^.;]{0,40}?\bogni settimana\b/i, 'il registro non dice ogni quanto arriva l’analisi'], [VISITA_SETTIMANALE, 'SDG viene per le foto e i video del mese: il registro non dice visite ogni settimana']],
+  abbonamento: [...NON_PROMESSO],
 };
 
-/** I numeri di contenuti e video detti in una frase devono essere quelli della fascia. */
-function promesseSbagliate(id, frase) {
+/**
+ * Le promesse di una frase che il livello non mantiene: le parole di NON_DA, e i numeri diversi dal limite della
+ * versione gratis (pricing.abbonamento, 05/12/2026). `dove` dice in quale campo del dati.json correggere.
+ */
+function promesseSbagliate(id, frase, dove, prefisso = 'personalizzazione') {
   const f = FASCE[id];
   const errori = [];
-  for (const re of NON_DA[id] ?? []) if (re.test(frase)) errori.push(`personalizzazione: il ${f.nome} non dà «${frase.match(re)[0]}» (proposta.su_misura.${id})`);
-  for (const m of frase.matchAll(/(\d+)\s+(?:contenuti|post)(\s+(?:a|alla|ogni)\s+settimana)?/gi)) {
-    const al_mese = Number(m[1]) * (m[2] ? 4 : 1);
-    if (al_mese !== f.post) errori.push(`personalizzazione: «${m[0]}» col ${f.nome}, che ne dà ${f.post} al mese (proposta.su_misura.${id})`);
+  for (const [re, perche] of NON_DA[id] ?? []) if (re.test(frase)) errori.push(`${prefisso}: ${f.il} non dà «${frase.match(re)[0]}»: ${perche} (${dove})`);
+  const L = f.limite;
+  if (!L) return errori; // l'abbonamento è tutto illimitato: nessun numero da mantenere
+  // «i primi 3 contenuti» conta quelli della prima settimana, non promette 3 contenuti al mese: non si confronta.
+  frase = frase.replace(/\b(?:prim|ultim)[ieao]\s+\d+\s+(?:contenuti|post|video|foto|stori[ae])\b/gi, ' ');
+  for (const m of frase.matchAll(/(\d+)\s+(?:contenuti|post)(\s+(?:a|alla|ogni|per)\s+settimana)?/gi)) {
+    if (Number(m[1]) !== (m[2] ? L.settimana : L.contenuti)) errori.push(`${prefisso}: «${m[0]}» ${f.con}, che ne dà ${L.contenuti} al mese, circa ${L.settimana} a settimana (${dove})`);
   }
   for (const m of frase.matchAll(/(\d+)\s+video/gi)) {
-    if (Number(m[1]) !== f.video) errori.push(`personalizzazione: «${m[0]}» col ${f.nome}, che ne dà ${f.video} al mese (proposta.su_misura.${id})`);
+    if (Number(m[1]) !== L.video) errori.push(`${prefisso}: «${m[0]}» ${f.con}, che ne dà ${L.video} al mese (${dove})`);
+  }
+  for (const m of frase.matchAll(/(\d+)\s+foto/gi)) {
+    if (Number(m[1]) !== L.foto) errori.push(`${prefisso}: «${m[0]}» ${f.con}, che ne dà ${L.foto} al mese (${dove})`);
+  }
+  for (const m of frase.matchAll(/(\d+|due|tre|quattro|cinque)\s+stori[ae]\s+(al giorno|al mese)/gi)) {
+    const n = /^\d+$/.test(m[1]) ? Number(m[1]) : null;
+    if (n !== (m[2].toLowerCase() === 'al giorno' ? L.storieGiorno : L.storieMese)) errori.push(`${prefisso}: «${m[0]}» ${f.con}, che dà una storia al giorno, circa ${L.storieMese} al mese (${dove})`);
   }
   return errori;
+}
+
+/** Le frasi di un testo: ognuna si giudica da sola (una riga di tabella è una frase). */
+const frasiDi = (t) => String(t ?? '').split(/(?<=[.!?])\s+|\n+/).map((x) => x.trim()).filter(Boolean);
+
+// Nei testi per il cliente queste parti DESCRIVONO (com'è oggi l'attività, le didascalie dei post per i suoi
+// clienti, le date): non promettono niente. «Su Google ci sono 45 foto» non è una promessa di 45 foto.
+const NON_PROMESSE = new Set(['su_misura', 'forti', 'deboli', 'oggi', 'tema', 'righe', 'mese', 'quando', 'data']);
+/**
+ * I testi in cui si promette qualcosa al cliente, fuori da su_misura (collaudo del 05/12/2026: «foto e video
+ * illimitati» o «60 foto e 20 video al mese» passavano in perche_consigliato_cliente e in cosa_facciamo): il perché
+ * per il cliente, le risposte alle obiezioni che il venditore dice a voce, e la proposta.
+ */
+function testiAlCliente(d) {
+  const out = [];
+  const raccogli = (v, dove) => {
+    if (typeof v === 'string') out.push([v, dove]);
+    else if (Array.isArray(v)) v.forEach((x, i) => raccogli(x, `${dove}[${i}]`));
+    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!NON_PROMESSE.has(k)) raccogli(x, `${dove}.${k}`);
+  };
+  raccogli(d?.perche_consigliato_cliente, 'perche_consigliato_cliente');
+  (d?.obiezioni ?? []).forEach((o, i) => raccogli(o?.risposta, `obiezioni[${i}].risposta`));
+  raccogli(proposta(d), 'proposta');
+  return out;
+}
+
+/**
+ * Le parti di una frase da giudicare, ognuna col suo livello: quello che nomina, se ne nomina uno; se no quello
+ * consigliato. «Senza abbonamento» e «non serve l'abbonamento» parlano della versione gratis (nuovo 3 del secondo
+ * collaudo, 06/12/2026: prima ogni frase con «abbonament» si giudicava col metro dell'abbonamento, anche quando lo
+ * negava). Una frase che nomina tutti e due i livelli si giudica parte per parte (cervello/listino-registro.mjs).
+ */
+function partiDaGiudicare(frase, consigliato) {
+  const parti = partiConLivello(frase, consigliato);
+  const nominati = new Set(parti.map((p) => p.nominato).filter(Boolean));
+  if (nominati.size <= 1) return [{ testo: frase, livello: [...nominati][0] ?? consigliato }];
+  return parti.map((p) => ({ testo: p.testo, livello: p.livello }));
 }
 
 export function controlla(d, canoni, pagamento) {
@@ -162,7 +316,8 @@ export function controlla(d, canoni, pagamento) {
   const provato = (u) => https(u) || u === 'foto';
   for (const k of ['nome', 'tipo', 'citta', 'data', 'consigliato']) if (!d?.[k]) errori.push(`manca «${k}»`);
   if (d?.data && !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(d.data)) errori.push('«data» va scritta AAAA-MM-GG HH:MM (regola dell’orario)');
-  if (d?.consigliato && !FASCE[d.consigliato]) errori.push(`abbonamento consigliato sconosciuto: «${d.consigliato}»`);
+  const livello = livelloDi(d?.consigliato);
+  if (d?.consigliato && !livello) errori.push(`livello consigliato sconosciuto: «${d.consigliato}» (si scrive «gratis» o «abbonamento»)`);
   // ① niente dati orfani
   for (const c of d?.campi ?? []) {
     if (!STATI[c.stato]) errori.push(`«${c.voce}»: stato «${c.stato}» non ammesso`);
@@ -181,16 +336,25 @@ export function controlla(d, canoni, pagamento) {
   const testiBozza = [b.claim, b.chi_siamo, b.dove_siamo, b.orari, ...(b.cosa_offriamo ?? []).flatMap((x) => [x.titolo, x.testo]),
     ...(b.extra ?? []).flatMap((x) => [x.titolo, x.testo])];
   for (const t of testiBozza) if (haPrezzo(t)) errori.push(`bozza del sito: c’è un prezzo in «${String(t).slice(0, 60)}» (i prezzi li scrive il titolare)`);
-  // ③ canoni uguali al registro
-  if (!canoni) errori.push('registro dei fatti: non trovo i canoni in sdg.abbonamenti');
-  else for (const [id, f] of Object.entries(FASCE)) {
-    if (canoni[id] !== f.centesimi) errori.push(`canone ${f.nome}: il registro dice ${canoni[id] / 100} €, il programma ${f.centesimi / 100} €`);
+  // ③ listino uguale al registro: ogni numero che la pagina stampa lo dice il registro, in tutti e due i fatti
+  // (sdg.abbonamenti e pricing.abbonamento), e il programma stampa quei numeri e non altri (collaudo del 05/12/2026).
+  if (!canoni) errori.push('registro dei fatti: non trovo il listino del 05/12 in sdg.abbonamenti e pricing.abbonamento (la versione gratis e l’abbonamento unico): se ha cambiato forma, prima si aggiorna questo programma');
+  else {
+    for (const p of canoni.problemi ?? []) errori.push(`registro dei fatti: ${p}`);
+    for (const [id, f] of Object.entries(FASCE)) {
+      if (canoni[id] != null && canoni[id] !== f.centesimi) errori.push(`canone ${f.nome}: il registro dice ${canoni[id] / 100} €, il programma ${f.centesimi / 100} €`);
+    }
+    if (canoni.primoMeseGratis === true && !FASCE.abbonamento.primoMeseGratis) errori.push('primo mese: il registro dice che il primo mese dell’abbonamento è gratis, il programma non lo promette');
+    if (canoni.primoMeseGratis !== true && FASCE.abbonamento.primoMeseGratis) errori.push('primo mese: il registro non dice più «il primo mese gratis», il programma lo promette');
+    errori.push(...controllaIlProgramma(canoni));
   }
-  // ③bis — un canone scritto a mano nel testo libero (obiezioni, risposte, gancio…) deve essere uno dei canoni di oggi
-  // o un primo mese a metà. Collaudo del 27/11/2026: dopo il cambio a 300/600/900 la scheda di Ora del Gusto diceva
-  // ancora «500 euro al mese sono tanti», e nessun controllo guardava il testo libero.
+  // ③bis — un prezzo scritto a mano nel testo libero (obiezioni, risposte, gancio, proposta…) deve essere uno dei
+  // canoni di oggi. Collaudo del 27/11/2026: dopo il cambio a 300/600/900 la scheda di Ora del Gusto diceva ancora
+  // «500 euro al mese sono tanti». Collaudo del 05/12/2026: anche scritto alla buona, senza «al mese» («Business
+  // 200 €», «L'abbonamento costa 120 euro», «Primo mese 50 €», «| Al mese | 0 € | 120 € |»). La regola sta in
+  // cervello/listino-registro.mjs, la stessa del kit della visita e del calendario social.
+  // ③ter — nel testo libero niente «primo mese a metà» e niente nomi delle tre fasce di prima.
   if (canoni) {
-    const ammessi = new Set(Object.values(canoni).flatMap((c) => [c / 100, c / 200]));
     const testi = [];
     const raccogli = (v, dove) => {
       if (typeof v === 'string') testi.push([v, dove]);
@@ -198,33 +362,67 @@ export function controlla(d, canoni, pagamento) {
       else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (k !== 'fonti' && k !== 'sito_bozza') raccogli(x, dove ? `${dove}.${k}` : k);
     };
     raccogli(d, '');
+    const canone = canoni.abbonamento == null ? null : canoni.abbonamento / 100;
     for (const [t, dove] of testi) {
-      // (?<![\d.,]): «1.500 € al mese» di un concorrente non va letto come «500 € al mese».
-      for (const m of t.matchAll(/(?<![\d.,])(\d{2,4}(?:,\d{1,2})?)\s*(?:€|euro)\s*(?:al mese|\/\s*mese|mensili)/gi)) {
-        const n = Number(m[1].replace(',', '.'));
-        if (!ammessi.has(n)) errori.push(`prezzo vecchio o sbagliato nel testo «${dove}»: «${m[0]}» (i canoni di oggi sono ${Object.values(canoni).map((c) => c / 100).join(', ')} euro al mese)`);
+      if (canone != null) {
+        for (const frase of frasiDi(t)) {
+          for (const x of importiFuoriListino(frase, canone)) errori.push(`prezzo vecchio o sbagliato nel testo «${dove}»: «${x.importo}» in «${frase.slice(0, 80)}» (${x.perche}; oggi la versione gratis costa 0 e l’abbonamento ${canone} euro al mese, col primo mese gratis)`);
+        }
       }
+      // La percentuale sul venduto è quella del registro: «il 15% su quello che vendete» no (terza passata, 06/12/2026).
+      for (const frase of frasiDi(t)) {
+        for (const x of percentualiFuoriListino(frase, canoni.commissione)) errori.push(`percentuale sbagliata nel testo «${dove}»: «${x.importo}» in «${frase.slice(0, 80)}» (${x.perche})`);
+      }
+      if (PRIMO_MESE_A_META.test(t)) errori.push(`primo mese a metà nel testo «${dove}»: «${t.match(PRIMO_MESE_A_META)[0]}» (dal 05/12/2026 il primo mese dell’abbonamento è gratis)`);
+      // Le fasce si riconoscono anche senza articolo: «l'abbonamento Premium», «Business 200 €» (terza passata, 06/12/2026).
+      const vecchia = fasciaVecchiaNominata(t);
+      if (vecchia) errori.push(`fascia di prima nel testo «${dove}»: «${vecchia}» (dal 05/12/2026 ci sono la versione gratis e l’abbonamento, le tre fasce non si vendono più)`);
     }
   }
-  // ④ piano editoriale = promessa dell'abbonamento consigliato
-  const f = FASCE[d?.consigliato];
+  // ④ piano editoriale = promessa del livello consigliato
+  const f = FASCE[livello];
   const righe = proposta(d).piano?.righe ?? [];
   if (f) {
     const video = righe.filter((r) => VIDEO.test(r.formato)).length;
-    if (righe.length !== f.post) errori.push(`piano editoriale: ${righe.length} contenuti, il ${f.nome} ne promette ${f.post}`);
-    if (video !== f.video) errori.push(`piano editoriale: ${video} video, il ${f.nome} ne promette ${f.video}`);
+    const gratis = FASCE.gratis.limite;
+    if (f.limite) {
+      if (righe.length !== f.limite.contenuti) errori.push(`piano editoriale: ${righe.length} contenuti, ${f.il} ne promette ${f.limite.contenuti} al mese`);
+      if (video > f.limite.video) errori.push(`piano editoriale: ${video} video, ${f.il} ne dà al massimo ${f.limite.video} al mese`);
+    } else if (righe.length < gratis.contenuti) {
+      errori.push(`piano editoriale: ${righe.length} contenuti, meno dei ${gratis.contenuti} della versione gratis: ${f.il} è tutto illimitato e non può mostrare di meno`);
+    }
   }
-  // ⑤ la personalizzazione per abbonamento: una frase su misura per ognuno, e diverse tra loro
-  const sm = proposta(d).su_misura ?? {};
-  const frasi = Object.keys(FASCE).map((id) => String(sm[id] ?? '').trim());
+  // ⑤ la personalizzazione per livello: una frase su misura per ognuno, e diverse tra loro. Le frasi scritte per le
+  // tre fasce di prima fermano la scheda: si riscrivono, non si traducono (collaudo del 05/12/2026).
+  const chiaviVecchie = Object.keys(proposta(d).su_misura ?? {}).filter((k) => Object.hasOwn(ID_VECCHI, k));
+  if (chiaviVecchie.length) errori.push(`personalizzazione: proposta.su_misura ha ancora le frasi delle tre fasce di prima (chiavi ${chiaviVecchie.join(', ')}): da riscrivere sul listino del 05/12, con le chiavi «gratis» e «abbonamento»`);
+  const sm = suMisura(proposta(d));
+  const ids = Object.keys(FASCE);
+  const frasi = ids.map((id) => String(sm[id] ?? '').trim());
   const vecchio = d?.preventivo && !d?.proposta ? ' — il blocco «preventivo» dei dati fatti prima del 26/11 ora si chiama «proposta»: rinominalo e aggiungi su_misura' : '';
-  Object.entries(FASCE).forEach(([id, fx], i) => {
-    if (frasi[i].length < 20) errori.push(`personalizzazione: manca cosa riceve questo cliente col ${fx.nome} (proposta.su_misura.${id})${vecchio}`);
-    else errori.push(...promesseSbagliate(id, frasi[i]));
+  ids.forEach((id, i) => {
+    if (frasi[i].length < 20) errori.push(`personalizzazione: manca cosa riceve questo cliente ${FASCE[id].con} (proposta.su_misura.${id})${vecchio}`);
+    else errori.push(...promesseSbagliate(id, frasi[i], `proposta.su_misura.${id}`));
   });
-  if (frasi.every((x) => x.length >= 20) && new Set(frasi).size < frasi.length) errori.push('personalizzazione: due abbonamenti hanno la stessa frase, ognuno deve dire cosa cambia');
-  // ⑥ come si paga: dal registro dei fatti, mai scritto a memoria
+  if (frasi.every((x) => x.length >= 20) && new Set(frasi).size < frasi.length) errori.push('personalizzazione: i due livelli hanno la stessa frase, ognuno deve dire cosa cambia');
+  // ⑤bis le promesse negli altri testi per il cliente: ogni frase si giudica col livello che nomina, se no con quello
+  // consigliato. «L’abbonamento è tutto illimitato» passa anche se si consiglia la versione gratis.
+  for (const [t, dove] of testiAlCliente(d)) {
+    for (const frase of frasiDi(t)) {
+      for (const p of partiDaGiudicare(frase, livello ?? 'gratis')) {
+        for (const e of promesseSbagliate(p.livello, p.testo, dove, 'promessa')) if (!errori.includes(e)) errori.push(e);
+      }
+    }
+  }
+  // ⑥ come si paga: dal registro dei fatti, mai scritto a memoria. Il testo arriva al cliente parola per parola,
+  // quindi si confronta col listino: ogni importo è 0 o il canone, il primo mese è gratis e non si paga prima, la
+  // versione gratis non si paga (terza passata, 06/12/2026: col canone a 120 e sdg.pagamento a 100 la stessa pagina
+  // diceva tutti e due i numeri, e il testo vecchio «al primo servizio» passava).
   if (!pagamento) errori.push('registro dei fatti: non trovo come si paga l’abbonamento (sdg.pagamento)');
+  else if (canoni) {
+    const listino = { canone: canoni.abbonamento == null ? null : canoni.abbonamento / 100, primoMeseGratis: canoni.primoMeseGratis === true, forma: true };
+    for (const p of pagamentoFuoriListino(pagamento, listino)) errori.push(`registro dei fatti: ${p} (sdg.pagamento va nella proposta parola per parola: si corregge il fatto, con Nicola)`);
+  }
   return errori;
 }
 
@@ -262,6 +460,8 @@ export function datiIscrizione(d) {
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const euro = (c) => (c / 100).toLocaleString('it-IT', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
+/** Il prezzo di un livello in breve: «0 € al mese» o «100 € al mese». */
+const prezzoBreve = (f) => `${euro(f.centesimi)} al mese`;
 const lista = (xs, cls = '') => (xs?.length ? `<ul class="${cls}">${xs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="vuoto">Niente da dire, per ora.</p>');
 const dominio = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
 const fonte = (u) => (u === 'foto' ? '<span class="fonte">foto del venditore</span>' : /^https:\/\//.test(u ?? '') ? `<a class="fonte" href="${esc(u)}" target="_blank" rel="noopener">${esc(dominio(u))}</a>` : '<span class="fonte nessuna">nessuna fonte</span>');
@@ -301,7 +501,7 @@ const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link r
 const testa = (titolo, css = '') => `<title>${esc(titolo)}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n${FONT}\n<style>${TOKENS}${css}</style>\n`;
 
 export function paginaScheda(d) {
-  const f = FASCE[d.consigliato];
+  const f = FASCE[livelloDi(d.consigliato)];
   const righe = (d.campi ?? []).map((c) => `<tr><td>${esc(c.voce)}</td><td>${c.valore ? esc(c.valore) : '<span class="vuoto">—</span>'}</td><td><span class="stato ${esc(c.stato)}">${esc(STATI[c.stato])}</span></td><td>${fonte(c.fonte)}</td></tr>`).join('');
   const social = (d.social ?? []).map((s) => `<tr><td>${esc(s.canale)}</td><td><span class="stato ${s.stato === 'non_trovato' ? 'non_trovato' : 'da_confermare'}">${esc(s.livello ?? STATI[s.stato])}</span></td><td>${esc(s.giudizio ?? '')}</td><td>${fonte(s.fonte)}</td></tr>`).join('');
   const sito = d.sito ?? {};
@@ -320,7 +520,7 @@ export function paginaScheda(d) {
   <span class="occhiello">Scheda cliente · ${esc(d.data)}</span>
   <h1>${esc(d.nome)}</h1>
   <p>${esc(d.tipo)} · ${esc(d.indirizzo ?? d.citta)}</p>
-  <div class="chips"><span class="chip">${esc(d.stato_mycity ?? 'Non ancora su MyCity')}</span><span class="chip forte">Consigliato: ${esc(f.nome)} · ${euro(f.centesimi)} al mese</span><span class="chip">Primo mese ${euro(f.centesimi / 2)}</span></div>
+  <div class="chips"><span class="chip">${esc(d.stato_mycity ?? 'Non ancora su MyCity')}</span><span class="chip forte">Consigliato: ${esc(f.nome)} · ${esc(prezzoBreve(f))}</span><span class="chip">${esc(f.notaPrezzo)}</span></div>
 </header>
 
 <section class="trenta"><span class="occhiello">In 30 secondi, prima di entrare</span>${lista(d.in_30_secondi)}<p><b>Il gancio per aprire:</b> ${esc(d.gancio)}</p></section>
@@ -341,7 +541,7 @@ export function paginaScheda(d) {
 <div class="tabella"><table class="pila"><thead><tr><th>Canale</th><th>Livello</th><th>Cosa si vede</th><th>Fonte</th></tr></thead><tbody>${social}</tbody></table></div></section>
 
 <section class="sezione"><h2>Potenziale</h2><div class="riquadro">${lista(d.potenziale)}</div></section>
-<section class="sezione"><h2>Cosa possiamo offrire, e perché</h2><div class="griglia">${offerta}</div><p class="nota">Abbonamento consigliato: <b>${esc(f.nome)}</b>. ${esc(d.perche_consigliato ?? '')}</p></section>
+<section class="sezione"><h2>Cosa possiamo offrire, e perché</h2><div class="griglia">${offerta}</div><p class="nota">Consigliato: <b>${esc(f.il)}</b>. ${esc(d.perche_consigliato ?? '')}</p></section>
 <section class="sezione"><h2>Domande da fare al titolare</h2><div class="riquadro">${lista(d.domande)}</div></section>
 <section class="sezione"><h2>Obiezioni probabili</h2><div class="griglia">${obiezioni}</div></section>
 <section class="sezione"><h2>Attenzione</h2><div class="riquadro">${lista(d.attenzione)}</div></section>
@@ -364,13 +564,13 @@ export function paginaSito(d, { incorporata = false } = {}) {
 ${b.lingue?.length > 1 ? `<p class="lingue">${b.lingue.map((l) => esc(l.toUpperCase())).join(' · ')}</p>` : ''}</div></header>
 <main class="dentro">
 <section class="blocco"><h2>Chi siamo</h2><p>${esc(b.chi_siamo)}</p></section>
-<figure class="foto"><span>${esc(b.foto_segnaposto ?? `Qui una foto del locale, scattata da scattiDG`)}</span></figure>
+<figure class="foto"><span>${esc(b.foto_segnaposto ?? `Qui una foto del locale, scattata da SDG`)}</span></figure>
 <section class="blocco"><h2>Cosa offriamo</h2><div class="voci">${offerte}</div></section>
 ${extra}
 <section class="blocco"><h2>Dove siamo e orari</h2><p>${esc(b.dove_siamo)}</p><p class="orari">${esc(b.orari)}</p></section>
 <section class="blocco"><h2>Contatti</h2><p>${esc(b.contatti?.indirizzo ?? '')}</p>${b.contatti?.telefono ? `<p>Telefono: ${esc(b.contatti.telefono)}</p>` : ''}${b.contatti?.altro ? `<p>${esc(b.contatti.altro)}</p>` : ''}</section>
 </main>
-<footer class="dentro piede"><p>${esc(d.nome)} · ${esc(b.contatti?.indirizzo ?? d.citta)}</p><p>Foto: le scatta scattiDG, il partner di MyCity per foto e video. Qui al loro posto ci sono colori pieni.</p></footer>
+<footer class="dentro piede"><p>${esc(d.nome)} · ${esc(b.contatti?.indirizzo ?? d.citta)}</p><p>Foto: le scatta SDG, il partner di MyCity per foto e video. Qui al loro posto ci sono colori pieni.</p></footer>
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
   const css = `*{box-sizing:border-box}body{margin:0;background:${p.fondo};color:${p.testo};font:16px/1.65 "${font.testo}",system-ui,sans-serif}
 h1,h2,h3{font-family:"${font.titoli}",Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
@@ -391,13 +591,14 @@ main{display:grid;gap:2.2rem;padding-block:2.4rem}.blocco{display:grid;gap:.7rem
 
 export function paginaProposta(d, pagamento) {
   const pv = proposta(d);
-  const consigliato = d.consigliato;
-  // La personalizzazione (Nicola, 26/11): cosa cambia, in pratica, per QUESTO cliente con ogni abbonamento.
+  const consigliato = livelloDi(d.consigliato);
+  const sm = suMisura(pv);
+  // La personalizzazione (Nicola, 26/11): cosa cambia, in pratica, per QUESTO cliente con ogni livello.
   const ids = Object.keys(FASCE);
   const cella = (id, testo) => `<td data-l="${esc(FASCE[id].nome)}${id === consigliato ? ' · consigliato' : ''}"${id === consigliato ? ' class="scelta"' : ''}>${esc(testo)}</td>`;
   const riga = (titolo, testoDi) => `<tr><th scope="row">${esc(titolo)}</th>${ids.map((id) => cella(id, testoDi(id))).join('')}</tr>`;
   const cambia = [
-    riga('Per voi, in pratica', (id) => pv.su_misura?.[id] ?? ''),
+    riga('Per voi, in pratica', (id) => sm[id] ?? ''),
     riga('Il sito', (id) => FASCE[id].inPratica.sito),
     riga('Il piano editoriale', (id) => FASCE[id].inPratica.piano),
     riga('Foto e video', (id) => FASCE[id].inPratica.foto),
@@ -406,7 +607,7 @@ export function paginaProposta(d, pagamento) {
   const testaCambia = ids.map((id) => `<th scope="col"${id === consigliato ? ' class="scelta"' : ''}>${esc(FASCE[id].nome)}${id === consigliato ? ' · consigliato' : ''}</th>`).join('');
   const fasce = Object.entries(FASCE).map(([id, f]) => `<article class="fascia${id === consigliato ? ' scelta' : ''}">
 <div class="cima"><h3>${esc(f.nome)}</h3>${id === consigliato ? '<span class="chip forte">Consigliato per voi</span>' : ''}</div>
-<p class="prezzo"><b>${euro(f.centesimi)}</b> al mese</p><p class="nota">Il primo mese ${euro(f.centesimi / 2)}</p><p>${esc(f.perChi)}</p>
+<p class="prezzo"><b>${euro(f.centesimi)}</b> al mese</p><p class="nota">${esc(f.notaPrezzo)}</p><p>${esc(f.perChi)}</p>
 <dl>${f.servizi.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></article>`).join('');
   const confronto = (pv.cosa_facciamo ?? []).map((r) => `<tr><td>${esc(r.tema)}</td><td>${esc(r.oggi)}</td><td>${esc(r.con_noi)}</td></tr>`).join('');
   const piano = (pv.piano?.righe ?? []).map((r) => `<tr><td class="quando">${esc(r.data)}</td><td><span class="formato${VIDEO.test(r.formato) ? ' video' : ''}">${esc(r.formato)}</span></td><td><b>${esc(r.tema)}</b><br><span class="didascalia">${esc(r.testo)}</span></td></tr>`).join('');
@@ -452,16 +653,18 @@ dl{margin:.3rem 0 0;display:grid;gap:.45rem}dt{font-size:.74rem;letter-spacing:.
 <p class="nota">${esc(pv.piano?.nota ?? '')}</p>
 <div class="tabella"><table class="pila"><thead><tr><th>Quando</th><th>Formato</th><th>Il contenuto</th></tr></thead><tbody>${piano}</tbody></table></div></section>
 
-<section class="sezione"><h2>Cosa cambia con ogni abbonamento</h2>
-<p class="nota">La bozza del sito e il piano editoriale che avete visto sopra sono quelli del ${esc(FASCE[consigliato].nome)}, l’abbonamento che vi consigliamo. Con un altro abbonamento cambia quanto facciamo per voi: ecco cosa ricevereste, in pratica.</p>
+<section class="sezione"><h2>Gratis o abbonamento: cosa cambia per voi</h2>
+<p class="nota">${consigliato === 'gratis'
+    ? 'La bozza del sito e il piano editoriale che avete visto sopra sono quelli della versione gratis, che vi consigliamo per partire: non costa niente, e ha un limite al mese. Con l’abbonamento è tutto illimitato: ecco cosa cambia, in pratica.'
+    : 'La bozza del sito e il piano editoriale che avete visto sopra sono quelli dell’abbonamento, che vi consigliamo: è tutto illimitato. Con la versione gratis c’è un limite al mese: ecco cosa cambia, in pratica.'}</p>
 <div class="tabella"><table class="cambia"><thead><tr><th scope="col"><span class="nota">Cosa</span></th>${testaCambia}</tr></thead><tbody>${cambia}</tbody></table></div></section>
 
-<section class="sezione"><h2>Gli abbonamenti</h2><p class="nota">${esc(CONDIZIONI)}</p><p class="paga">${esc(pagamento)}</p><div class="fasce">${fasce}</div>
+<section class="sezione"><h2>Quanto costa</h2><p class="nota">${esc(CONDIZIONI)}</p><p class="paga">${esc(pagamento)}</p><div class="fasce">${fasce}</div>
 <p class="nota">${esc(d.perche_consigliato_cliente ?? '')}</p></section>
 
 <section class="sezione"><h2>I primi 30 giorni</h2><div class="riquadro"><ul class="passi">${passi}</ul></div></section>
 
-<p class="firma">I servizi li realizza SDG Agenzia, il partner di MyCity per foto, video, social e web. Foto e video con scattiDG. Questa proposta è un’anteprima: nulla viene pubblicato senza il vostro sì. Se vi convince, vi mandiamo il preventivo con un link: per partire basta accettarlo.</p>
+<p class="firma">I servizi li realizza SDG, il partner di MyCity per foto, video, social e web. Questa proposta è un’anteprima: nulla viene pubblicato senza il vostro sì. Se vi convince, ditelo a chi vi ha portato questa proposta: vi iscriviamo noi.</p>
 </div>`;
 }
 
@@ -485,8 +688,8 @@ function principale(argv) {
   fs.writeFileSync(path.join(cartella, 'proposta.html'), paginaProposta(dati, pagamento));
   fs.writeFileSync(path.join(cartella, 'bozza-sito.html'), paginaSito(dati));
   const n = (dati.campi ?? []).length; const conf = (dati.campi ?? []).filter((c) => c.stato === 'confermato').length;
-  console.log(`✓ ${dati.nome}: scheda, proposta e bozza del sito scritti in ${cartella} · ${n} dati, ${conf} confermati · consigliato ${FASCE[dati.consigliato].nome}`);
-  console.log('  Il preventivo nasce solo dopo il sì del titolare: allora --iscrizione dà i dati per il flusso 20.');
+  console.log(`✓ ${dati.nome}: scheda, proposta e bozza del sito scritti in ${cartella} · ${n} dati, ${conf} confermati · consigliato ${FASCE[livelloDi(dati.consigliato)].il}`);
+  console.log('  Al sì del titolare: per i servizi si scrive a Nicola, il link del preventivo è fermo finché il sito non ha il listino del 05/12. Per «solo MyCity» --iscrizione dà i dati per il flusso 20.');
   if (fs.existsSync(path.join(cartella, 'preventivo.html'))) console.log('  ⚠ c’è ancora preventivo.html del modello vecchio: la proposta adesso è proposta.html. Toglilo con «git rm preventivo.html»: la storia di git lo conserva.');
   return 0;
 }

@@ -140,7 +140,7 @@ const TEMPORANEI = [
 ];
 
 // ── Opzioni ──────────────────────────────────────────────────────────────────────────────────────
-const BOOLEANE = new Set(["json", "anche-umani", "anche-rimandati", "ultima", "scrivi", "tutti", "preventivo"]);
+const BOOLEANE = new Set(["json", "anche-umani", "anche-rimandati", "anche-ritentate", "ultima", "scrivi", "tutti", "preventivo"]);
 export function leggiOpzioni(argv) {
   const opz = { posizionali: [] };
   for (let i = 0; i < argv.length; i++) {
@@ -369,6 +369,12 @@ const CONTATORE_DI = Object.freeze({ bloccante: "bloccanti", grave: "gravi", min
  * che il registro non ha, e la scheda del Pannello non sapeva come chiamarla.
  * Il testimone non si ricalcola dall'elenco: chi scrive dichiara quanti ne ha aggiunti, e solo quelli.
  */
+/** I difetti nati in una campagna: dai referti, dai controlli e dai collaudi (AR-1429), ognuno con la sessione che
+ *  l'ha visto, così il registro dice chi guardare. PURA. */
+export function natiDellaCampagna(referti, controlli, collaudi) {
+  return [...Object.values(referti ?? {}), ...(controlli ?? []).map((c) => ({ ...c, sessione: c.controllore })), ...(collaudi ?? []).map((k) => ({ ...k, sessione: k.collaudatore }))]
+    .flatMap((r) => (Array.isArray(r.nuovi_difetti_visti) ? r.nuovi_difetti_visti : []).map((n) => ({ ...n, sessione: r.sessione })));
+}
 export function scriviNatiSito(reg, nati, { campagna, perChiave }) {
   const aree = new Set((reg.grezzo.dimensioni ?? []).map((d) => d?.chiave).filter(Boolean));
   const scritti = [], gianoti = [], riservati = [], aggiunte = [];
@@ -408,13 +414,65 @@ function dataDi(casa, d) {
   return (testo.match(/\d{4}-\d{2}-\d{2}/) || [])[0] ?? null;
 }
 
+// ── il vaglio dei già tentati (5/12) ─────────────────────────────────────────────────────────────
+// La regola 8 del 15/11 diceva «dopo due giri falliti la voce va a Nicola», ma era solo testo: il perimetro non
+// leggeva i tentativi di prima. Il conto del 4/12: 72 voci su 183 erano già state scritte «scelta di Nicola» o
+// «non è codice» da una campagna precedente, e 3 avevano due tentativi falliti. Ridate ai riparatori, se ne è chiusa
+// UNA. Le 102 mai tentate ne hanno chiuse 25. Il vaglio legge gli esiti che `applica --scrivi` lascia sulla voce
+// (`riparazione_GG_MM: { esito, collaudo }`) e mette fuori quelle che un riparatore oggi non può chiudere.
+/** Esiti che dicono «la voce non è lavoro di un riparatore finché Nicola non risponde». */
+export const ESITI_DI_NICOLA = new Set(["scelta_di_nicola", "serve_nicola", "non_codice", "fuori_dal_codice"]);
+/** Esiti di un tentativo sul codice che non è arrivato in fondo. «non_fatto», «senza_referto» e le rimandate non
+ *  contano: lì nessuno ci ha provato davvero (la sessione è finita prima), e la voce non ne ha colpa. Nemmeno
+ *  «serve_file_altrui»: viene da come `dividi` ha dato i file, non dalla voce, e con la diff già scritta è il lavoro
+ *  più economico che c'è (regola 7 del 15/11, «prima il già pagato»). Collaudo del 5/12: due voci erano fuori così. */
+const ESITI_FALLITI = new Set(["parziale"]);
+/** Il verdetto che smentisce un «riparato»: il collaudo o il controllore l'hanno fatto cadere. Davanti può esserci il
+ *  nome del collaudatore («K18 non_regge», «K04 · rompe_altro»): il campo «collaudo» porta l'uno, l'altro o tutti e due. */
+const VERDETTO_SMENTISCE = /^(?:[A-Z]{1,3}\d+\w*\s*(?:·\s*)?)?(parziale|non_regge|rompe_altro|rossa_al_controllo)\b/;
+/** Le note scritte a mano come testo (le ondate del 2/12) dicono il fallimento a parole. */
+const TESTO_FALLITO = /bocciat|non[ _]regge|rompe[ _]altro/i;
+export const TETTO_TENTATIVI = 2;
+/** I tentativi di riparazione scritti su una voce del registro. PURA.
+ *  Lo stesso tentativo scritto due volte conta una volta: `applica --scrivi` rilanciato un altro giorno ricopia
+ *  l'esito sotto un campo con la data nuova (il 12/11 ha lasciato quattro copie, 13-17/11). Senza questo, rilanciarlo
+ *  per recuperare i nati del 4/12 avrebbe tolto dal perimetro 53 voci in più, 37 gravi (collaudo del 5/12, D1). */
+export function tentativiDi(d) {
+  const t = [], visti = new Set();
+  for (const [campo, v] of Object.entries(d ?? {})) {
+    if (!/^riparazione_/.test(campo) || !v) continue;
+    if (typeof v === "string") {
+      if (TESTO_FALLITO.test(v)) t.push({ campo, esito: "testo", nicola: false, fallito: true });
+      continue;
+    }
+    if (typeof v !== "object" || typeof v.esito !== "string") continue;
+    const esito = v.esito.trim();
+    const impronta = JSON.stringify([esito, v.sessione ?? null, v.collaudo ?? null, v.perche ?? v.cosa_resta ?? v.nota ?? null]);
+    if (visti.has(impronta)) continue;
+    visti.add(impronta);
+    const smentito = (esito === "riparato" || esito === "gia_riparato_prima") && VERDETTO_SMENTISCE.test(String(v.collaudo ?? "").trim());
+    t.push({ campo, esito, nicola: ESITI_DI_NICOLA.has(esito), fallito: ESITI_FALLITI.has(esito) || smentito });
+  }
+  return t;
+}
+/** Perché una voce già tentata non si ridà ai riparatori, oppure null. PURA. */
+export function perchéGiaTentata(d) {
+  const t = tentativiDi(d);
+  const dn = t.find((x) => x.nicola);
+  if (dn) return `${dn.campo}: «${dn.esito}»: aspetta una risposta di Nicola o non è codice`;
+  const falliti = t.filter((x) => x.fallito);
+  if (falliti.length >= TETTO_TENTATIVI) return `${falliti.length} tentativi falliti (${falliti.map((x) => `${x.campo} ${x.esito}`).join(", ")}): un altro giro alle stesse condizioni non rende`;
+  return null;
+}
+
 // ── perimetro ────────────────────────────────────────────────────────────────────────────────────
 /**
  * Divide le voci aperte in lavorabili e «fuori». PURA (riceve tutto quello che legge).
  * L'ordine dei «fuori» conta: una riservata resta riservata anche se ha una domanda per Nicola.
  */
 export function classifica(casa, elenco, { filtri = {}, fileDelDeposito = null, risposte = new Set(), radice = "" } = {}) {
-  const fuori = { riservate: [], domande: [], rimandati: [], umani: [], sospese: [], senza_percorso: [] };
+  const fuori = { riservate: [], domande: [], rimandati: [], umani: [], gia_tentate: [], sospese: [], senza_percorso: [] };
+  const perchéTentate = {};
   const lavorabili = [];
   const spariti = [];
   let nelFiltro = 0, aperti = 0;
@@ -436,6 +494,9 @@ export function classifica(casa, elenco, { filtri = {}, fileDelDeposito = null, 
     if (casa === "sito" && !vuoto(d.domanda_per_nicola) && !risposte.has(chiave)) { fuori.domande.push(chiave); continue; }
     if (casa === "macchina" && !vuoto(d.ripresa) && !filtri.ancheRimandati) { fuori.rimandati.push(chiave); continue; }
     if (casa === "macchina" && d.verifica?.tipo === "umano" && !filtri.ancheUmani) { fuori.umani.push(chiave); continue; }
+    // Una risposta di Nicola (--risposte) o una condizione cambiata (--anche-ritentate) la rimettono dentro.
+    const tentata = filtri.ancheRitentate || risposte.has(chiave) ? null : perchéGiaTentata(d);
+    if (tentata) { fuori.gia_tentate.push(chiave); perchéTentate[chiave] = tentata; continue; }
     let file = [...new Set(estratti.file.map(normPerc))];
     if (fileDelDeposito) {
       const via = file.filter((f) => !fileDelDeposito.has(f));
@@ -445,7 +506,7 @@ export function classifica(casa, elenco, { filtri = {}, fileDelDeposito = null, 
     if (file.length === 0) { fuori.senza_percorso.push(chiave); continue; }
     lavorabili.push({ chiave, titolo: String(d.titolo ?? ""), gravita: gravitaDi(casa, d), dimensione: String(d.dimensione ?? "(senza dimensione)"), file: [...new Set(file.map(normPerc))] });
   }
-  return { aperti, nel_filtro: nelFiltro, lavorabili, fuori, spariti };
+  return { aperti, nel_filtro: nelFiltro, lavorabili, fuori, spariti, perche_gia_tentate: perchéTentate };
 }
 function passaIFiltri(casa, d, f, chiave) {
   if (f.chiavi && !f.chiavi.has(chiave)) return false;
@@ -491,6 +552,7 @@ function perimetro(opz) {
   }
   filtri.ancheUmani = !!opz["anche-umani"];
   filtri.ancheRimandati = !!opz["anche-rimandati"];
+  filtri.ancheRitentate = !!opz["anche-ritentate"];
   if (profilo === "urgente" && !filtri.chiavi && !filtri.gravita) filtri.gravita = new Set(["bloccante"]);
   if (profilo === "funzione" && !filtri.diff && !filtri.natiDal) return uso("perimetro --profilo funzione vuole --diff <base>..<testa> oppure --nati-dal AAAA-MM-GG");
   if (profilo === "scelta" && !filtri.chiavi && !filtri.gravita && !filtri.dimensioni && !filtri.natiDal && !filtri.diff) return uso("perimetro --profilo scelta vuole almeno un filtro");
@@ -512,19 +574,20 @@ function perimetro(opz) {
     filtri: {
       gravita: filtri.gravita ? [...filtri.gravita] : null, dimensioni: filtri.dimensioni ? [...filtri.dimensioni] : null,
       chiavi: filtri.chiavi ? filtri.chiavi.size : null, nati_dal: filtri.natiDal ?? null, diff: opz.diff ?? null,
-      anche_umani: filtri.ancheUmani, anche_rimandati: filtri.ancheRimandati,
+      anche_umani: filtri.ancheUmani, anche_rimandati: filtri.ancheRimandati, anche_ritentate: filtri.ancheRitentate,
     },
     conti: {
       aperti: r.aperti, nel_filtro: r.nel_filtro, lavorabili: r.lavorabili.length,
       ...Object.fromEntries(Object.entries(r.fuori).map(([k, v]) => [k, v.length])),
     },
-    lavorabili: r.lavorabili, fuori: r.fuori, percorsi_spariti: r.spariti,
+    lavorabili: r.lavorabili, fuori: r.fuori, perche_gia_tentate: r.perche_gia_tentate, percorsi_spariti: r.spariti,
   };
   scriviJson(join(cartella, "perimetro.json"), dati);
   const g = {};
   for (const v of r.lavorabili) g[v.gravita] = (g[v.gravita] ?? 0) + 1;
   console.log(`📋 ${casa} · profilo ${profilo}: ${r.aperti} aperti, ${r.nel_filtro} nel filtro, ${r.lavorabili.length} lavorabili (${Object.entries(g).sort((a, b) => (RANGO[a[0]] ?? 9) - (RANGO[b[0]] ?? 9)).map(([k, v]) => `${v} ${k}`).join(", ") || "nessuno"})`);
   for (const [k, v] of Object.entries(r.fuori)) if (v.length) console.log(`   fuori · ${k}: ${v.length}`);
+  if (r.fuori.gia_tentate.length) console.log(`   le ${r.fuori.gia_tentate.length} già tentate vanno nella lista per Nicola (il perché in perimetro.json, «perche_gia_tentate»): rientrano con --risposte se Nicola risponde, o con --anche-ritentate se una condizione è cambiata (migrazioni permesse, prove comuni firmate)`);
   if (r.spariti.length) console.log(`   ${r.spariti.length} voci citano percorsi che alla base non esistono (file spariti, o testo che sembra un percorso): restano con i file veri`);
   if (r.nel_filtro === 0) return chiudi("perimetro", [], ["nessuna voce aperta nel filtro: niente da riparare"], opz, { conti: dati.conti });
   if (r.lavorabili.length === 0) return chiudi("perimetro", [], ["nessuna voce lavorabile: restano solo voci «fuori» (lista per Nicola)"], opz, { conti: dati.conti });
@@ -1268,6 +1331,9 @@ function guardiaCollaudatore(opz, ramo, nome) {
 export function regoleNuoviDifetti(lista) {
   const rossi = [];
   for (const n of lista ?? []) {
+    // Un elemento che non è un oggetto (tre collaudi del 12/11 scrivevano frasi) faceva cadere il controllo con un
+    // TypeError, e il programma rispondeva «cieco» invece di dire cosa correggere (collaudo del 5/12, D4).
+    if (!n || typeof n !== "object" || Array.isArray(n)) { rossi.push(`un difetto nuovo va scritto come oggetto (titolo, dimensione, severita, file), non ${JSON.stringify(n).slice(0, 60)}`); continue; }
     // Il deposito è pubblico: una riservata si scrive in UNA forma sola. Il collaudo del 7/11 ha fatto passare
     // il dettaglio nel titolo («Falla di sicurezza: …route.ts:42…»), nel NOME di una chiave e in una parola sola.
     if (n && "riservato" in n && typeof n.riservato !== "boolean") rossi.push(`«riservato» deve essere true o false, non ${JSON.stringify(n.riservato)}: un valore ambiguo fa sparire un difetto o pubblica una falla`);
@@ -1460,6 +1526,37 @@ export function pieniAltrove(collaudi, tranne) {
   return fuori;
 }
 /** ctx: { nome, riparatori: {RNN: {voci:[{id,chiave,gravita,file}], referto|null}}, hub:Set, deroga?(regola, perché, RNN), altrui?: Map } */
+/** I campi di primo livello del collaudo che possono portare elenchi di cose viste. */
+const CAMPI_ELENCO_COLLAUDO = new Set(["voci", "nuovi_difetti_visti", "prove_ritoccate"]);
+const NOME_DA_DIFETTO = /difett|bug/i;
+const sembraDifetto = (x) => !!x && typeof x === "object" && !Array.isArray(x) && ["file", "titolo", "testo", "descrizione"].some((k) => k in x);
+/**
+ * I difetti visti collaudando scritti fuori da «nuovi_difetti_visti». PURA: torna i rossi.
+ * Il 4/12 K04, K05 e K06 li hanno messi in «difetti_nuovi_visti», che nessuno leggeva: 18 difetti, 5 gravi. La regia
+ * ne ha ricopiati 13 a mano nel registro e ne ha persi 2, uno grave (recuperati il 6/12).
+ * La prima versione era una lista di parole e sbagliava nei due versi (collaudo del 5/12, D3): lasciava passare
+ * «scoperte» o «problemi_nuovi_visti», e faceva rosso «campionati». Adesso guarda la FORMA: un elenco di oggetti
+ * con file, titolo, testo o descrizione, sotto qualunque nome. Il nome conta solo se dice «difetti» o «bug».
+ * Torna { rossi, attese }: dentro una voce è un'attesa, non un rosso, perché il K05 del 12/11 li teneva lì e un rosso
+ * fermerebbe `applica` su quella campagna, che le prove di AR-1180 e AR-1184 rilanciano (CI del 5/12).
+ */
+export function regoleNomiCollaudo(c) {
+  const rossi = [], attese = [];
+  const dove = "vanno in «nuovi_difetti_visti» (titolo, dimensione, severita, file), se no non entrano nel registro";
+  for (const [k, val] of Object.entries(c ?? {})) {
+    if (CAMPI_ELENCO_COLLAUDO.has(k)) continue;
+    if (NOME_DA_DIFETTO.test(k)) rossi.push(`«${k}»: i difetti nuovi visti collaudando ${dove}`);
+    else if (Array.isArray(val) && val.some(sembraDifetto)) rossi.push(`«${k}» è un elenco di cose viste (con file, titolo o testo): se sono difetti nuovi ${dove}`);
+  }
+  // Anche dentro una voce: il K05 del 12/11 aveva 24 elenchi «voci[].difetti» rimasti fuori dal registro.
+  for (const v of Array.isArray(c?.voci) ? c.voci : []) {
+    for (const [k, val] of Object.entries(v && typeof v === "object" ? v : {})) {
+      if (NOME_DA_DIFETTO.test(k) && Array.isArray(val) && val.length) attese.push(`la voce «${v.id ?? "?"}» ha «${k}»: i difetti nuovi visti collaudando ${dove}`);
+    }
+  }
+  return { rossi, attese };
+}
+
 export function regoleCollaudo(testo, ctx) {
   const rossi = [], attese = [];
   // Un rosso che un'eccezione firmata sospende nell'onda del riparatore non entra fra i rossi (la deroga lo annota).
@@ -1470,6 +1567,12 @@ export function regoleCollaudo(testo, ctx) {
   if (c.collaudatore !== ctx.nome) rossi.push(`collaudatore «${c.collaudatore}», atteso «${ctx.nome}»`);
   if (!dataVera(c.aggiornato)) rossi.push(`«aggiornato» non è una data AAAA-MM-GG HH:MM vera: «${c.aggiornato}»`);
   if (!Array.isArray(c.voci)) { rossi.push("manca l'elenco «voci»"); return { rossi, attese, campioni: {} }; }
+  // I difetti visti collaudando nascono nel registro come quelli di riparatori e controllori (applica li legge da qui).
+  // Il 4/12 K04, K05 e K06 li hanno scritti in «difetti_nuovi_visti», che nessuno leggeva: 18 difetti, 5 gravi, entrati
+  // solo ricopiati a mano, e 2 persi. Un altro nome non si accetta in silenzio: il difetto sparirebbe.
+  { const nomi = regoleNomiCollaudo(c); rossi.push(...nomi.rossi); attese.push(...nomi.attese); }
+  if (c.nuovi_difetti_visti !== undefined && !Array.isArray(c.nuovi_difetti_visti)) rossi.push("«nuovi_difetti_visti» deve essere un elenco");
+  else rossi.push(...regoleNuoviDifetti(c.nuovi_difetti_visti));
   const perId = new Map();
   const elencati = new Set(Object.keys(ctx.riparatori));
   for (const v of c.voci) {
@@ -1899,8 +2002,7 @@ function applica(opz) {
   const chiude = decisioni.filter((d) => d.decisione === "si_chiude");
   const gia = decisioni.filter((d) => d.decisione === "gia_riparato_prima");
   const restano = decisioni.filter((d) => d.decisione === "resta_aperta");
-  const nati = [...Object.values(referti), ...controlli.map((c) => ({ ...c, sessione: c.controllore }))]
-    .flatMap((r) => (r.nuovi_difetti_visti ?? []).map((n) => ({ ...n, sessione: r.sessione })));
+  const nati = natiDellaCampagna(referti, controlli, collaudi);
   const avvisi = decisioni.filter((d) => d.avviso).map((d) => `${d.id}: ${d.avviso}`);
   for (const a of avvisi) console.log(`⚠️  ${a}`);
   console.log(`🧾 ${decisioni.length} voci: ${chiude.length} si chiudono (dopo l'unione), ${gia.length} erano già riparate, ${restano.length} restano aperte · ${nati.length} difetti nati`);

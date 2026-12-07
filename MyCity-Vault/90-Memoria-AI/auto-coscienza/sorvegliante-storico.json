@@ -2,51 +2,6 @@
   "_cosa_e": "La memoria lunga del sorvegliante: una riga per sessione archiviata, con le voci che sono rimaste aperte. Il battito vive fuori da git e muore con la copia; questo no.",
   "sessioni": [
     {
-      "quando": "2026-11-07T08:32:52.270Z",
-      "scatti": 148,
-      "voci": 2,
-      "per_classe": {
-        "prova-accecata": 2
-      },
-      "mai_risolte": []
-    },
-    {
-      "quando": "2026-11-07T08:35:24.716Z",
-      "scatti": 164,
-      "voci": 2,
-      "per_classe": {
-        "prova-accecata": 2
-      },
-      "mai_risolte": []
-    },
-    {
-      "quando": "2026-11-07T08:37:57.278Z",
-      "scatti": 172,
-      "voci": 2,
-      "per_classe": {
-        "prova-accecata": 2
-      },
-      "mai_risolte": []
-    },
-    {
-      "quando": "2026-11-07T08:40:29.908Z",
-      "scatti": 186,
-      "voci": 2,
-      "per_classe": {
-        "prova-accecata": 2
-      },
-      "mai_risolte": []
-    },
-    {
-      "quando": "2026-11-07T08:55:58.102Z",
-      "scatti": 210,
-      "voci": 2,
-      "per_classe": {
-        "prova-accecata": 2
-      },
-      "mai_risolte": []
-    },
-    {
       "quando": "2026-11-07T08:59:20.549Z",
       "scatti": 232,
       "voci": 2,
@@ -1439,7 +1394,42 @@
       "voci": 0,
       "per_classe": {},
       "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-04T22:28:15.724Z",
+      "scatti": 97,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-04T22:33:58.986Z",
+      "scatti": 102,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-05T07:05:29.178Z",
+      "scatti": 6,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-05T08:33:59.260Z",
+      "scatti": 103,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-05T09:25:25.561Z",
+      "scatti": 20,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
     }
   ],
-  "aggiornato": "2026-12-04T20:32:20.411Z"
+  "aggiornato": "2026-12-05T09:25:25.563Z"
 }

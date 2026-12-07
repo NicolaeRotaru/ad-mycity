@@ -1,5 +1,5 @@
 {
-  "titolo": "Il sito di SDG Agenzia — versione Premium",
+  "titolo": "Il sito di SDG Agenzia",
   "aggiornato_il": "2026-11-29T14:43:00+01:00",
   "stato": "online",
   "indirizzo": "https://sdg-nine-woad.vercel.app",
@@ -8,12 +8,12 @@
     {
       "titolo": "Home",
       "percorso": "/",
-      "cosa_contiene": "Il problema del titolare di un'attività di Piacenza in parole sue, la promessa «ci occupiamo di tutto il tuo online, tu pensi alla tua attività» (clienti tuoi, niente app nuove, primo risultato in 2-4 settimane), cinque passi, i servizi, i tre abbonamenti in breve, un riquadro onesto sui lavori, domande frequenti e invito alla diagnosi gratuita."
+      "cosa_contiene": "Il problema del titolare di un'attività di Piacenza in parole sue, la promessa «ci occupiamo di tutto il tuo online, tu pensi alla tua attività» (clienti tuoi, niente app nuove, primo risultato in 2-4 settimane), cinque passi, i servizi, i due livelli in breve (gratis per sempre, abbonamento a 100 € al mese), un riquadro onesto sui lavori, domande frequenti e invito alla diagnosi gratuita."
     },
     {
       "titolo": "Abbonamenti",
       "percorso": "/abbonamenti",
-      "cosa_contiene": "Base 100 €, Business 200 €, Premium 300 € al mese (primo mese a metà: 50, 100, 150 €) con tutto ciò che comprende ognuno, Premium in evidenza, e le condizioni: nessun vincolo, disdetta con 30 giorni di preavviso."
+      "cosa_contiene": "Il livello gratis, per sempre, con un limite al mese (una storia al giorno, 15 contenuti, 30 foto e 10 video al mese, sito, analisi) e l'abbonamento unico da 100 € al mese, tutto illimitato, primo mese gratis, con le condizioni: nessun vincolo, disdetta con 30 giorni di preavviso."
     },
     {
       "titolo": "Servizi",
@@ -23,7 +23,7 @@
     {
       "titolo": "Pagina di ogni servizio",
       "percorso": "/servizi/[servizio]",
-      "cosa_contiene": "Cosa comprende il servizio e cosa ne ricevi in Base, Business e Premium (5 pagine)."
+      "cosa_contiene": "Cosa comprende il servizio e cosa ne ricevi nel livello gratis e con l'abbonamento (5 pagine)."
     },
     {
       "titolo": "Come lavoriamo",
@@ -33,7 +33,7 @@
     {
       "titolo": "Chi siamo",
       "percorso": "/chi-siamo",
-      "cosa_contiene": "Chi è SDG, il legame con MyCity e con il partner scattiDG, i quattro principi di lavoro."
+      "cosa_contiene": "Chi è SDG, il legame con MyCity e con il partner SDG per foto e video, i quattro principi di lavoro."
     },
     {
       "titolo": "Contatti",
@@ -48,9 +48,9 @@
   ],
   "cosa_ha_di_premium": [
     "Scritto per tutte le attività locali di Piacenza (negozi, bar e ristoranti, artigiani, estetiste e parrucchieri, palestre, studi, B&B), con la loro lingua e il loro problema",
-    "Pagina Abbonamenti con i tre prezzi (100, 200, 300 € al mese) e Premium in evidenza",
+    "Pagina Abbonamenti con i due livelli (gratis per sempre, abbonamento a 100 € al mese) e l'abbonamento in evidenza",
     "Niente di inventato: tolti lavori finti, clienti, numeri, email e contatti segnaposto",
-    "Dati strutturati per Google (ProfessionalService con area Piacenza e le tre offerte), sitemap e robots aggiornati, titoli e descrizioni in italiano per ogni pagina, anteprima social coerente",
+    "Dati strutturati per Google (ProfessionalService con area Piacenza e le due offerte), sitemap e robots aggiornati, titoli e descrizioni in italiano per ogni pagina, anteprima social coerente",
     "Accessibilità: contrasti alzati, focus visibile da tastiera, collegamento «Vai al contenuto», animazioni ferme per chi le disattiva",
     "Pensato per il telefono: provato a 390 px senza scorrimento laterale",
     "Pulsante WhatsApp pronto: basta compilare il numero in src/lib/site.ts"
@@ -82,7 +82,7 @@
     },
     {
       "voce": "Prezzi con o senza IVA",
-      "perche": "il sito dice 100, 200 e 300 € al mese ma non se l'IVA è inclusa; i testi degli abbonamenti sul sito vanno allineati a MyCity"
+      "perche": "il sito andrà aggiornato al listino nuovo (gratis oppure 100 € al mese, primo mese gratis) e non dice se l'IVA è inclusa"
     }
   ],
   "prossimi_passi": [

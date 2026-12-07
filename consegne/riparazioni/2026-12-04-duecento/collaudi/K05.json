@@ -1,0 +1,230 @@
+{
+  "collaudatore": "K05",
+  "riparatori": [
+    "R15",
+    "R21"
+  ],
+  "aggiornato": "2026-12-05 09:37",
+  "finita": true,
+  "voci": [
+    {
+      "id": "R15-002",
+      "chiave": "qa-flussi|se il cliente ha chiesto di cancellare l'account e ha ancora un ordine da consegnare, la cancellazione toglie indirizzo e telefono anche da quell'ordine, e il fattorino non sa più dove andare",
+      "verdetto": "rompe_altro",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R15-002 checkout --quiet --detach ecf35f3b9c2a4cb6c0457913e838d7f7e9e3e0de && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R15-002 --base ecf35f3b9c2a4cb6c0457913e838d7f7e9e3e0de^ --file lib/account/cancellazione.ts,app/api/admin/users/[id]/delete/route.ts,app/api/cron/process-deletions/route.ts --prove tests/unit/riparazione-r15-cancellazione-ordine-aperto.test.ts --json"
+      },
+      "nota": "Due revisori qa diversi, uno per lente (R15 ha consegnato senza revisori interni). LA CORREZIONE VA TENUTA: il caso della voce è chiuso su tutte e due le strade; il verdetto è il peggiore delle due lenti. chiude_tutta → PARZIALE. Regge: cancellaAccount ha solo due chiamanti (rotta admin e giro notturno); il cliente che chiede da sé scrive solo deletion_requested_at; togliLaPersona (archiviazione.ts:317) non tocca orders; nessun trigger azzera orders e orders.user_id è ON DELETE SET NULL (018:22). La regola «aperto» vede tutti gli ordini veri: la carta nasce sempre PAID (webhook/ordini.ts:230), i contanti sempre 'cod' minuscolo (orders/cod/route.ts:1791), tutti gli stati diversi da DELIVERED e CANCELED, stato vuoto = NEW (anche il programmato per domani). Il giro lascia il turno a ogni esito non riuscito (process-deletions/route.ts:333) e ritenta la notte dopo; la persona riceve la frase giusta. process_expired_deletions non estesa: solo pulizia. Resta aperto un pezzo che la voce nomina («le rotte d'ordine non bloccano chi ha deletion_requested_at»): nessun controllo in app/api/stripe/checkout/route.ts né nella rotta dei contanti, e la guardia legge solo orders, non pending_checkouts. pending_checkouts.buyer_id è ON DELETE CASCADE (migrations/042:30) e il webhook lancia «pending_checkout non trovato» (lib/stripe/webhook/ordini.ts:109) a ogni ripetizione: con il pagamento aperto alle 4:55 e chiuso alle 5:02, dopo il giro delle 5:00 (o il clic dell'amministratore), addebito senza ordine e nessun recapito. Verificato da me sul codice, non fatto girare. nata_rotta → ROMPE_ALTRO (minore). Il sorvegliante delle cancellazioni non conosce la regola nuova: lib/privacy/cancellazioni-in-sospeso.ts:124 esclude solo chi ha la cassa aperta, e app/api/cron/operational-alerts/route.ts:882 lo usa così. Una cliente trattenuta da un ordine fermo in ACCEPTED dal nono giorno fa arrivare ogni giorno agli amministratori «nessuna nostra regola la sta trattenendo. Guarda gli errori del giro notturno» (cancellazioni-in-sospeso.ts:172), mentre il giro è verde con un rinvio: un'affermazione falsa nata dalla correzione (la stessa lacuna c'era già per i negozi della 572). Rimedio fuori dai file di R15: far escludere a quel modulo anche chi ha un ordine aperto da cliente. Il resto della lente regge: nessun chiamante tratta il rinvio come guasto o successo; nessun testo dice «il tuo negozio» al cliente; l'avviso ha una chiave per richiesta (una volta, non ogni notte); nessun blocco per sempre (gli stati finali sono solo DELIVERED e CANCELED per la 011, il ritiro finisce DELIVERED, i NEW fermi li annulla expire-stale-orders); tsc pulito; 93 file di prove su cancellazione, giro e rotta admin verdi (610 casi); prova nuova verde 2 su 2. Mutanti a mano: rossa con guardia tolta (7/8), regola 'cod' tolta o maiuscola, lettura fallita come «nessun ordine», conversione del motivo tolta, 409 tolto. Resta VERDE con PARTIALLY_REFUNDED tolto (cancellazione.ts:1309), stato vuoto letto come DELIVERED (1321), READY/ASSIGNED/PICKED_UP fra le consegne chiuse (1308): il codice oggi è giusto, ma la prova non guarda proprio PICKED_UP, lo stato del fattorino col pane in borsa."
+    },
+    {
+      "id": "R15-004",
+      "chiave": "qa-flussi|nelle contestazioni carta i conti del fattorino non hanno prove: si toglie il controllo contro il doppio storno e 578 file restano verdi",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R15-004 checkout --quiet --detach d8eee2cf47f6231f24bffe36dc7e85ec2eff4742 && (commit locale mai spinto «mutante»: dispute.ts:246 `const fattorinoGiaStornato = false && …`, payout.ts:1463 idempotencyKey sostituita da `{}`; sopra, commit locale «correzione rimessa» coi due file come in d8eee2cf) && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R15-004 --base HEAD^ --file lib/stripe/webhook/dispute.ts,lib/stripe/payout.ts --prove tests/unit/riparazione-r15-contestazione-fattorino.test.ts --json → uscita 0 (rossa per ognuno dei due file). Secondo giro, stesso schema con il mutante dispute.ts:436 (contatore del fattorino che non scende alla vittoria): timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R15-004 --base HEAD^ --file lib/stripe/webhook/dispute.ts --prove tests/unit/riparazione-r15-contestazione-fattorino.test.ts --json → uscita 0. Poi worktree rimesso a d8eee2cf."
+      },
+      "nota": "Due revisori qa diversi, uno per lente, più due giri della macchina con mutanti miei (vedi comando). Il commit d8eee2cf tocca solo il file di prova. chiude_tutta → REGGE: la prova usa la rotta vera del webhook con il vero dispute.ts e il vero payout.ts (finti solo logger, email, database e client Stripe); la finta Stripe è fedele sulle chiavi (stessa chiave → stesso storno, stessa chiave e importo diverso → errore come Stripe, niente storno oltre il bonifico); ci sono i tre casi del fix (parziale ripetuta → un solo storno; vinta 300/300 → 0; 400/300 → 100). Rossa con: giaPassati.has tolto, > 0 in >= 0, condizione tolta, chiave col solo importo (payout.ts:1463), residuo senza giaStornato (1452), filtro REVERSED tolto (dispute.ts:420), contatore azzerato o fermo (436), chiave casuale. nata_rotta → la prova regge (3 corse su 3; 48 file vicini nella stessa corsa verdi; nessuno stato globale sporcato) ma il revisore l'ha data parziale per un caso fratello rotto nel codice: contestazione PARZIALE vinta, il fattorino non riprende la sua fetta (dispute.ts:420 rimette in coda solo i REVERSED, contestazione-parziale-vinta.ts restituisce solo la quota del negozio). L'hanno trovato tutte e due le lenti, ognuna con una sonda temporanea: alla fine rider_payout_status TRANSFERRED, rider_payout_reversed_cents 150, dispute_rider_reversed_cents 150. Non lo conto contro la voce: è un difetto del codice che la voce non nomina (la voce chiede prove che mordano su 246 e 436, e le ha), e una prova di sola lettura non lo chiuderebbe. Va aperto come voce nuova: è fra i difetti nuovi visti, con gravità proposta grave. Limiti dichiarati della finta: le chiavi non scadono (su Stripe 24 ore; nessun caso fa passare tempo), manca transfers.create. Mutante sopravvissuto fuori dalle righe della voce: rider_payout_tentativo fisso a 1 (dispute.ts:440), perché la prova parte sempre da 0."
+    },
+    {
+      "id": "R15-006",
+      "chiave": "api-backend|se la coda della posta non accetta la riga, nessun amministratore lo sa",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R15-006 checkout --quiet --detach 301fe7688b3722d1f904169e7a00de578c8767a9 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R15-006 --base 301fe7688b3722d1f904169e7a00de578c8767a9^ --file lib/email/client.ts --prove tests/unit/riparazione-r15-posta-coda-rifiutata.test.ts --json"
+      },
+      "nota": "Revisore qa (minori, due lenti). chiude_tutta: nel catch di rimettiInCoda parte notifyAdmins (client.ts:392-397), con unaVoltaPer coda-della-posta:<chiave> quando c'è la chiave; non rilancia. nata_rotta: nessun ciclo né tempesta, notifyAdmins (lib/stripe/webhook/comune.ts:127-178) scrive solo in profiles e notifications e non chiama sendEmail; import dinamico sicuro (comune.ts importa solo node:crypto, supabase server e logger; posta-non-partita importa comune solo come tipo; le uniche rotte edge sono tre opengraph-image che non importano client.ts). Visto e accettato: con la coda che rifiuta arrivano due campanelle per la stessa perdita («Email persa: la coda…» e «Email non partita… Avvisa tu»), ripetizione e non errore; senza chiave d'idempotenza un avviso per ogni email persa. 407 file di prova che importano client.ts o posta-non-partita.ts: 2384 verdi sulla testa 1b2d31e8."
+    },
+    {
+      "id": "R15-007",
+      "chiave": "api-backend|l'avviso agli amministratori dice «avvisa tu il destinatario» anche quando l'email è già in coda",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R15-007 checkout --quiet --detach 91a0746db1b8eb96acb56f193671bc4c0b78f0d6 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R15-007 --base 91a0746db1b8eb96acb56f193671bc4c0b78f0d6^ --file lib/email/client.ts --prove tests/unit/riparazione-r15-posta-in-coda.test.ts --json"
+      },
+      "nota": "Revisore qa (minori, due lenti). chiude_tutta: su ok:false non skipped, inCoda:true esce solo se rimettiInCoda ha risposto true (client.ts:272-274); posta-non-partita.ts:60 legge e.inCoda === true: «È in coda» solo se la riga è entrata. nata_rotta: nessuna rottura. Con R15-005 (parziale, sulla testa) giaInCoda risponde true senza insert (client.ts:315-318): vero finché la riga è da spedire; giaInCoda non filtra su sent_at (client.ts:352-362), quindi per un messaggio già spedito dice «in coda»: imprecisione di parole senza doppio avviso, minore. Lettura di giaInCoda caduta → si scrive la riga (dichiarato). La rimessa è col solo client.ts come il riparatore: posta-non-partita.ts in questo commit porta solo un commento."
+    },
+    {
+      "id": "R15-008",
+      "chiave": "api-backend|l'avviso della posta spenta dice «è in coda» anche quando la scrittura in email_queue è fallita",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R15-008 checkout --quiet --detach 3b17bbc0d3b6e1bc51616c74d082e44949cf92a0 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R15-008 --base 3b17bbc0d3b6e1bc51616c74d082e44949cf92a0^ --file lib/email/client.ts,lib/stripe/webhook/posta-non-partita.ts --prove tests/unit/riparazione-r15-posta-spenta-coda.test.ts --json"
+      },
+      "nota": "Revisore qa (minori) e controllo mio sul codice. chiude_tutta: sì. Quando la riga si prova a scrivere, l'esito skipped porta inCoda true o false (client.ts:114-115, 138-139) e segnaLaCodaSeLaPostaESpenta non lo sovrascrive (posta-non-partita.ts:96): una scrittura fallita in email_queue non diventa più «È in coda». Il revisore l'aveva dato parziale per il caso inCoda undefined: rimandaQuandoLaPostaTorna non prova nemmeno a scrivere (email non transazionale, o fuori da VERCEL_ENV=production, client.ts:295-296) e segna mette lo stesso inCoda:true. Non lo conto contro la voce: la voce parla della scrittura fallita, qui la scrittura non è tentata; in produzione ci si arriva solo con tipo non transazionale e rimandaA, e oggi nessun chiamante lo fa (orders/cod/route.ts:2157,2187 e webhook/ordini.ts:426,465 sono transazionali). Lo scrivo fra i difetti nuovi visti. Fuori voce come dichiarato dal riparatore: la campanella separata di app/api/orders/cod/route.ts."
+    },
+    {
+      "id": "R21-003",
+      "chiave": "qa-flussi|l'avviso «prezzo cambiato» di carrello e cassa perde molti cambi veri di un centesimo",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R21-003 checkout --quiet --detach 4d7d902f8112e7020b2d9f810c14d878629e5767 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R21-003 --base 4d7d902f8112e7020b2d9f810c14d878629e5767^ --file app/checkout/page.tsx --prove tests/unit/riparazione-r21-prezzo-cassa.test.tsx --json"
+      },
+      "nota": "Revisore qa (minori) e controllo mio sul codice. chiude_tutta: sì per la voce com'è scritta («di carrello e cassa»): il carrello usava già prezzoCambiato sulla base (ffc6eae5, app/cart/page.tsx:457), la cassa ora pure (app/checkout/page.tsx, con import da lib/ordini/prezzo-cambiato). La prova monta la cassa vera in jsdom; 103 file di prova che citano cassa o carrello: 804 verdi sulla testa a050fec4. prezzoCambiato: 1,12→1,13 vero, 1,035→1,03 falso, 0,1+0,2→0,3 falso, null e stringhe falso. Il revisore l'aveva dato parziale per lib/riordino.ts:276 (Math.abs(adesso - a.prezzoStorico) >= 0.01, toast «un prezzo è cambiato dall'ultima volta» del riordino): è lo stesso errore in un terzo posto che la voce non nomina, quindi lo scrivo fra i difetti nuovi visti e non lo conto contro la voce."
+    },
+    {
+      "id": "R15-003",
+      "chiave": "qa-flussi|un ritiro pagato in contanti al banco e poi rimborsato lascia i soldi al negozio: nicola paga il cliente e nessuno riprende al negozio né la merce né la commissione",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R15-003 checkout --quiet --detach 174e8b9761f66b00c2ddc808bfd1cb5206523b38 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R15-003 --base 174e8b9761f66b00c2ddc808bfd1cb5206523b38^ --file lib/stripe/payout.ts --prove tests/unit/riparazione-r15-ritiro-contanti-rimborsato.test.ts --json"
+      },
+      "nota": "Voce parziale per dichiarazione del riparatore: non si chiude. Solo la prova della macchina sul commit 174e8b97 (uscita 0, la parte riparata morde); nessun giudizio, come chiesto dalla regia."
+    },
+    {
+      "id": "R15-005",
+      "chiave": "api-backend|con la posta spenta l'avviso in coda perde la chiave di idempotenza: due invii dello stesso avviso diventano due email",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R15-005 checkout --quiet --detach 1b2d31e82886ac8c96c9dad6f30b6ff3d5cbeea4 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R15-005 --base 1b2d31e82886ac8c96c9dad6f30b6ff3d5cbeea4^ --file lib/email/client.ts --prove tests/unit/riparazione-r15-posta-chiave-in-coda.test.ts --json"
+      },
+      "nota": "Voce parziale per dichiarazione del riparatore (manca l'indice unico o il consumatore in serve_file_altrui): non si chiude. Prova della macchina sul commit 1b2d31e8: uscita 0. Il revisore dei minori l'ha guardata solo per vedere se smonta R15-006/007/008: non le smonta."
+    },
+    {
+      "id": "R21-001",
+      "chiave": "privacy-legale|il link «ho già un account» lascia nome, indirizzo e telefono nel browser senza scadenza",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 0,
+        "comando": "git -C ../wt-R21-001 checkout --quiet --detach a050fec40f962f78c3b8481b6e1458259d68ad69 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R21-001 --base a050fec40f962f78c3b8481b6e1458259d68ad69^ --file app/checkout/page.tsx --prove tests/unit/riparazione-r21-dati-del-link-un-ora.test.ts --json"
+      },
+      "nota": "Voce parziale per dichiarazione del riparatore: non si chiude. Prova della macchina sul commit a050fec4: uscita 0; nessun giudizio, come chiesto dalla regia."
+    },
+    {
+      "id": "R15-001",
+      "chiave": "qa-flussi|chi chiede di cancellare l'account resta col profilo svuotato e l'account ancora vivo",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 2,
+        "comando": "nessuno: la voce non ha commit (il riparatore propone l'SQL nel referto), quindi non c'è una correzione da togliere"
+      },
+      "nota": "Voce parziale senza commit (SQL proposto nel referto, migrazioni vietate in questa onda): resta aperta. Non giudicata, come chiesto dalla regia."
+    },
+    {
+      "id": "R21-002",
+      "chiave": "privacy-legale|nel riquadro «venduto da» il cliente non trova l'email del negozio",
+      "verdetto": "parziale",
+      "giudizio": "nessuno",
+      "rimessa": {
+        "uscita": 2,
+        "comando": "nessuno: la voce non ha commit (il riparatore propone l'SQL nel referto), quindi non c'è una correzione da togliere"
+      },
+      "nota": "Voce parziale senza commit (serve una migrazione o una scelta di Nicola): resta aperta. Non giudicata, come chiesto dalla regia."
+    }
+  ],
+  "campione": {
+    "R15": {
+      "accettato": true
+    },
+    "R21": {
+      "accettato": true
+    }
+  },
+  "difetti_nuovi_visti": [
+    {
+      "file": "lib/stripe/webhook/dispute.ts:420 · lib/stripe/webhook/contestazione-parziale-vinta.ts",
+      "gravita_proposta": "grave",
+      "nato_come": "scoperta",
+      "nato_da": "nessuno: codice invariato dalla base ffc6eae5, visto collaudando R15-004 da tutte e due le lenti",
+      "testo": "In una contestazione carta PARZIALE vinta il fattorino non riprende la sua fetta: alla vittoria si rimettono in coda solo i compensi in stato REVERSED (dispute.ts:420), e restituisciLeQuoteParziali restituisce solo la quota del negozio. Sonda sulla finta della prova R15: metà di un carrello contestata (apertura e prelievo), poi vinta → rider_payout_status TRANSFERRED, rider_payout_reversed_cents 150, dispute_rider_reversed_cents 150, rider_payout_tentativo 0. Il fattorino perde 1,50 € per sempre e nessuno lo sa."
+    },
+    {
+      "file": "app/api/stripe/checkout/route.ts · migrations/042_*.sql:30 · lib/stripe/webhook/ordini.ts:109 · lib/account/cancellazione.ts:1453",
+      "gravita_proposta": "grave",
+      "nato_come": "scoperta",
+      "nato_da": "nessuno: è la parte della voce di R15-002 sulle rotte d'ordine che restano aperte a chi ha chiesto la cancellazione, letta sul codice e non fatta girare",
+      "testo": "Un pagamento con carta aperto prima del giro delle 5:00 (o del clic dell'amministratore) e chiuso dopo: la guardia di cancellaAccount legge solo orders, il carrello in pending_checkouts sparisce con l'utente (buyer_id ON DELETE CASCADE), e il webhook lancia «pending_checkout non trovato» a ogni ripetizione di Stripe. Risultato: addebito senza ordine, nessun rimborso automatico e nessun recapito per contattare la persona. Rimedio proposto: la guardia conta anche i pending_checkouts PENDING non scaduti, oppure il pagamento rifiuta chi ha deletion_requested_at."
+    },
+    {
+      "file": "lib/privacy/cancellazioni-in-sospeso.ts:124 · lib/privacy/cancellazioni-in-sospeso.ts:172 · app/api/cron/operational-alerts/route.ts:882",
+      "gravita_proposta": "minore",
+      "nato_come": "regressione",
+      "nato_da": "R15-002 (commit ecf35f3b): la regola nuova trattiene il cliente, il sorvegliante non la conosce",
+      "testo": "Il sorvegliante delle cancellazioni esclude solo chi ha la cassa del fattorino aperta. Una cliente trattenuta da un ordine fermo (per esempio ACCEPTED, che nessun giro chiude da solo) dal nono giorno fa arrivare ogni giorno agli amministratori «nessuna nostra regola la sta trattenendo. Guarda gli errori del giro notturno», mentre il giro notturno è verde con un rinvio. La stessa lacuna c'era già per i negozi trattenuti dalla migrazione 572."
+    },
+    {
+      "file": "tests/unit/riparazione-r15-cancellazione-ordine-aperto.test.ts · lib/account/cancellazione.ts:1308-1321",
+      "gravita_proposta": "minore",
+      "nato_come": "regressione",
+      "nato_da": "R15-002: la prova nuova",
+      "testo": "La prova della guardia resta verde con PARTIALLY_REFUNDED tolto dai pagamenti aperti, con lo stato vuoto letto come DELIVERED e con READY, ASSIGNED o PICKED_UP messi fra le consegne chiuse. Il codice oggi è giusto, ma PICKED_UP (il fattorino con la merce in borsa) è proprio lo stato del caso della voce."
+    },
+    {
+      "file": "lib/account/cancellazione.ts:1453 · lib/account/cancellazione.ts:648",
+      "gravita_proposta": "minore",
+      "nato_come": "scoperta",
+      "nato_da": "dichiarato dal riparatore di R15-002, confermato dalla lente nata_rotta",
+      "testo": "Fra la lettura degli ordini aperti (①bis) e la scrittura che azzera i dati di consegna di TUTTI gli ordini del cliente c'è una finestra (i secondi dei file e di Stripe): un ordine in contanti nato in quella finestra perde l'indirizzo. La chiude la funzione SQL proposta nella voce sul profilo svuotato (controllo nella stessa transazione)."
+    },
+    {
+      "file": "lib/riordino.ts:276",
+      "gravita_proposta": "minore",
+      "nato_come": "scoperta",
+      "nato_da": "nessuno: identico sulla base, visto collaudando R21-003",
+      "testo": "Il riordino conta i prezzi cambiati con Math.abs(adesso - a.prezzoStorico) >= 0.01: da 1,12 a 1,13 € il toast «un prezzo è cambiato dall'ultima volta» non esce, mentre carrello e cassa ora avvisano. Stesso rimedio: prezzoCambiato di lib/ordini/prezzo-cambiato."
+    },
+    {
+      "file": "lib/stripe/webhook/posta-non-partita.ts:96 · lib/email/client.ts:295-296",
+      "gravita_proposta": "minore",
+      "nato_come": "scoperta",
+      "nato_da": "latente, visto collaudando R15-008",
+      "testo": "Con un esito skipped senza inCoda (niente tentato: email non transazionale o fuori dal sito vero) segnaLaCodaSeLaPostaESpenta scrive lo stesso inCoda:true, e la campanella direbbe «È in coda» senza riga in email_queue. Oggi nessun chiamante ci arriva in produzione (tutti transazionali)."
+    },
+    {
+      "file": "lib/email/client.ts:352-362",
+      "gravita_proposta": "minore",
+      "nato_come": "regressione",
+      "nato_da": "R15-005 (commit 1b2d31e8, voce parziale)",
+      "testo": "giaInCoda non filtra su sent_at: per un avviso già spedito dalla coda risponde «già in coda» e l'avviso agli amministratori dice «è in coda» per un messaggio già partito. Il destinatario l'ha comunque ricevuto: imprecisione di parole, niente doppio invio."
+    },
+    {
+      "file": "lib/stripe/webhook/dispute.ts:440 · tests/unit/riparazione-r15-contestazione-fattorino.test.ts",
+      "gravita_proposta": "minore",
+      "nato_come": "scoperta",
+      "nato_da": "visto collaudando R15-004",
+      "testo": "rider_payout_tentativo fisso a 1 alla contestazione vinta lascia verde la prova, che parte sempre da 0. Con un tentativo già a 1 bonificoGiaFatto (payout.ts:1037) ritroverebbe il vecchio bonifico e il fattorino non verrebbe ripagato."
+    }
+  ],
+  "nota": "Collaudo di R15 e R21 (onda 2). Regole della regia sopra il LEGGIMI: effort xhigh senza ultracode, niente Workflow, al massimo 4 subagenti in tutto: ne ho usati 3 (due qa, uno per lente, sui due gravi di R15; un qa sui quattro minori). Per il tetto, un revisore per lente ha guardato tutti e due i gravi invece di «un grave da solo». Nessuno strumento del database vero, della messa online o di Stripe: scritto nel mandato di ogni subagente. Prove della macchina: tutte le voci con un commit, a ogni commit dichiarato, uscita 0. Le voci parziali non si chiudono e non sono state giudicate, come chiesto. R21-004 (serve_file_altrui) non è nel collaudo: il suo commit 95c87844 non è sul ramo di R21. La spesa letta con get_session sul mio id alla chiusura (2026-12-05 09:36, ora di Piacenza): usage.cost_usd 12,95 $ su 25 (freno del 70% a 17,5 $). Chiuso su «chiudi» della regia quinta: R14 non arriva (nessuna voce riparata da collaudare senza la firma sul suo ramo)."
+}

@@ -1,8 +1,24 @@
 ---
 tipo: stato
-aggiornato: 2026-12-04 21:40
+aggiornato: 2026-12-06 13:10
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🎬 **2026-12-06 13:10 — Tropico: 5 contenuti di dicembre senza audio aspettano il tuo sì su Telegram.**
+>
+> Sono 2 storie mute, 1 reel muto e 2 caroselli, dal 6 al 16 dicembre. La storia del quiz esce oggi alle 19:00, ma solo se la approvi prima. Insieme sono pronti 5 contenuti muti per la campagna di gennaio di MyCity. Quelli aspettano il tuo sì al copione della versione 3.
+
+> 💶 **2026-12-05 23:30 — I servizi diventano gratis con un limite al mese, e resta un abbonamento solo: 100 euro al mese, tutto illimitato.**
+>
+> Nicola l'ha deciso stasera verso le 23:00. Gratis, per sempre: una storia al giorno, 15 contenuti al mese, 30 foto e 10 video al mese che SDG va a fare sul posto, il sito fatto bene, l'analisi di mercato e di business. L'abbonamento costa 100 euro al mese, dà tutto senza limiti, e il primo mese è gratis. Le tre fasce di prima non si vendono più. Caffè di Piacenza, l'unica attività che paga davvero, passa da 200 a 100 euro dal mese prossimo. scattiDG adesso si chiama SDG. Il registro dei fatti dice già tutto questo. Il sito MyCity, il sito di SDG e i flussi n8n hanno ancora le tre fasce: lì il cambio è un lavoro a parte, che aspetta il via di Nicola (brief in `consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md`).
+
+> 🔧 **2026-12-05 12:50 — Riparazione del sito del 4/12: l'onda 2 è online, 8 difetti chiusi nel registro.**
+>
+> Nicola ha chiesto l'unione alle 12:45 e la proposta del sito è unita. In tutta la campagna si sono chiusi 27 difetti, più 4 che erano già riparati: nel registro ne restano aperti 146 su 177. I difetti nuovi trovati lavorando sono 129, quasi tutti minori: 6 sono gravi. La seconda onda è costata 202,77 $, cioè 25,35 $ per difetto chiuso. Un altro giro lo decide Nicola.
+
+> 🔧 **2026-12-05 01:45 — Riparazione del sito del 4/12: l'onda 1 è online, 19 difetti chiusi nel registro.**
+>
+> Nicola ha unito la proposta del sito alle 01:37. Nel registro le voci del perimetro passano da 177 aperte a 154 aperte: 19 chiuse adesso e 4 che erano già riparate. Tre prove scelte a caso passano sul sito unito. L'onda è costata 465,66 $, cioè 20,2 $ per difetto chiuso, contro un preventivo di 9-12 $. Il giro di correzione e l'onda 2 aspettano che Nicola scelga una delle tre strade proposte. Intanto una piccola proposta toglie dal sito 12 file di lavoro entrati per errore: è la mycity#423.
 
 > 🩻 **2026-12-04 21:40 — La ricerca sul codice nuovo del sito è chiusa: 96 difetti, 3 gravi.**
 >
@@ -72,9 +88,9 @@ fonte: AD digitale (giro, cervello/giro.md)
 >
 > Aspettano Nicola i quattro controlli di n8n spenti dal 25/11: serve la sua chiave di n8n, oppure li accende lui. Il resto è nella pagina del lavoro aperto.
 
-> 💶 **2026-12-02 00:35 — I tre abbonamenti costano 100, 200 e 300 euro al mese. Il cambio è pronto, si accende quando unisci.**
+> 💶 **2026-12-02 00:35 — I tre abbonamenti costano 100, 200 e 300 euro al mese. Il cambio è pronto, si accende quando unisci.** *(Superato il 05/12/2026: ora c'è la versione gratis e un abbonamento solo da 100 euro. Vedi la voce del 05/12 in cima.)*
 >
-> Nicola ha scritto «Metti i prezzi dei abbonamenti a 100, 200 e 300€». Prima erano 300, 600 e 900. Il primo mese resta a metà: 50, 100 e 150 euro. Il registro dei fatti dice già i prezzi nuovi. Sito MyCity, sito SDG e flussi n8n aspettano l'unione (card #279). Oggi pagano il Business tre attività vere: una a 500 euro e due a 600. Se scendono a 200 lo decide Nicola (card #280), e va deciso prima di unire: due di loro non hanno ancora firmato dal link, che dopo l'unione direbbe 200 euro.
+> Nicola ha scritto «Metti i prezzi dei abbonamenti a 100, 200 e 300€». Prima erano 300, 600 e 900. Il primo mese restava a metà prezzo. Il registro dei fatti diceva già i prezzi nuovi. Sito MyCity, sito SDG e flussi n8n aspettano l'unione (card #279). Oggi pagano il Business tre attività vere: una a 500 euro e due a 600. Se scendono a 200 lo decide Nicola (card #280), e va deciso prima di unire: due di loro non hanno ancora firmato dal link, che dopo l'unione direbbe 200 euro.
 
 > ✅ **2026-11-29 20:45 — Stasera sono entrate le tre richieste del sito e quella dei flussi. Due di queste aspettano Nicola per accendersi.**
 >

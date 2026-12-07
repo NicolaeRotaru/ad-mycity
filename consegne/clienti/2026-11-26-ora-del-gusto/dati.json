@@ -6,17 +6,17 @@
   "data": "2026-11-26 14:00",
   "foto": null,
   "stato_mycity": "Su MyCity dal 24/11: nascosta, non approvata, con demo e preventivo",
-  "consigliato": "business",
+  "consigliato": "gratis",
   "in_30_secondi": [
     "Bar, caffetteria e pasticceria in Viale Sant'Ambrogio 6/B: apre all'alba, colazione a buffet con brioche anche vegane, aperitivo la sera.",
     "Ha già un pubblico: la pagina Facebook ha circa 3.500 follower, e i voti sui siti di recensioni stanno tra 4,2 e 4,5 su cinque.",
     "Il punto debole è la rete: tre siti diversi, quello misurato ci mette 11 secondi ad aprirsi, Instagram non si trova con certezza.",
     "Le recensioni recenti lamentano il servizio e meno scelta di dolci: è il tasto da toccare con garbo.",
-    "È già su MyCity dal 24/11, nascosta: ha la sua demo e il suo preventivo col link."
+    "È già su MyCity dal 24/11, nascosta: ha la sua demo e il suo preventivo col link, che però ha il listino di prima. Quel link non va mandato: dal 05/12 il preventivo dei servizi è fermo finché il sito non ha il listino nuovo."
   ],
   "gancio": "Avete circa 3.500 persone su Facebook e voti sopra il 4: un pubblico che pochi bar hanno. Però chi vi cerca su Google trova tre siti diversi, con orari diversi, e il principale ci mette 11 secondi ad aprirsi. Lo sistemiamo noi, e vi portiamo quel pubblico al banco.",
-  "perche_consigliato": "Il Base dà 8 post e un sito di una pagina: non basta per rimettere in ordine tre siti e rispondere alle recensioni sul servizio. Il Business dà un sito di più pagine, 12 contenuti al mese con 2 video e le risposte alle recensioni. Il Premium ha senso più avanti, se vogliono le storie ogni giorno e una sessione di foto al mese.",
-  "perche_consigliato_cliente": "Per voi consigliamo il Business: rimette in ordine sito e scheda Google, dà un ritmo di 3 contenuti a settimana e risponde alle recensioni. Potete partire dal Base e salire quando volete.",
+  "perche_consigliato": "Consiglio di partire dalla versione gratis (listino del 05/12/2026). Comprende il sito web fatto bene, al posto dei tre siti di oggi, 15 contenuti al mese con una storia al giorno, e le risposte alle recensioni sul servizio (proposta dell'AD nel registro, agenzia.sito-solo-dove-vale-di-piu: la versione gratis fa quello che prima faceva la fascia di mezzo; da confermare con Nicola). SDG viene a fare 30 foto e 10 video al mese, e il banco della colazione è la cosa più bella che hanno. L'abbonamento, 100 euro al mese col primo mese gratis, ha senso se vogliono tutto illimitato, per esempio le storie di ogni serata dell'aperitivo.",
+  "perche_consigliato_cliente": "Per voi consigliamo di partire dalla versione gratis: rimette in ordine sito e scheda Google, dà un ritmo di circa 4 contenuti a settimana e una storia al giorno, e risponde alle recensioni. Se un giorno volete tutto senza limiti, c'è l'abbonamento, col primo mese gratis.",
   "campi": [
     {
       "voce": "Nome",
@@ -186,7 +186,7 @@
         "valore": 11
       }
     ],
-    "giudizio": "Tre siti per lo stesso bar, due su eatbu e uno su weebly: chi cerca non sa qual è quello vero. Quello misurato da Google il 25/11 è un modello di eatbu: 11 secondi per mostrare il contenuto principale, immagini senza descrizione, testi con poco contrasto. Per la tabella firmata da Nicola è un sito «semplice», quindi si rifà già dal Base.",
+    "giudizio": "Tre siti per lo stesso bar, due su eatbu e uno su weebly: chi cerca non sa qual è quello vero. Quello misurato da Google il 25/11 è un modello di eatbu: 11 secondi per mostrare il contenuto principale, immagini senza descrizione, testi con poco contrasto. Per la tabella firmata da Nicola è un sito «semplice», quindi si rifà subito: la versione gratis comprende il sito web fatto bene.",
     "fonte": "https://oradelgustovialesantambrogiopiacenzapcitalia.eatbu.com/"
   },
   "social": [
@@ -222,7 +222,7 @@
   "potenziale": [
     "Il mattino presto: chi entra prima delle 6 ha poche alternative. È un pubblico da far tornare ogni giorno, e da far conoscere a chi non sa che il bar è già aperto.",
     "Dicembre: vassoi di pasticceria e colazioni da portare via ordinati prima, se il laboratorio li fa.",
-    "I 3.500 follower di Facebook sono già un canale: con 3 contenuti a settimana diventano clienti al banco.",
+    "I 3.500 follower di Facebook sono già un canale: con circa 4 contenuti a settimana diventano clienti al banco.",
     "Le recensioni: con risposte curate il servizio smette di essere il tema e il voto può salire.",
     "Su MyCity: colazioni da asporto e vassoi da ritirare in negozio. Sugli ordini fatti da MyCity c'è il 10%; quello che vende al banco resta tutto suo.",
     "La via ha passaggio anche a pranzo e cena: allo stesso civico c'è una pizzeria."
@@ -234,15 +234,15 @@
     },
     {
       "servizio": "Social e scheda Google",
-      "perche": "Facebook ha già il pubblico: gli diamo 3 contenuti a settimana, con 2 video al mese. Instagram si apre o si sistema. Le recensioni sul servizio ricevono una risposta scritta da noi."
+      "perche": "Facebook ha già il pubblico: gli diamo circa 4 contenuti a settimana e una storia al giorno. Instagram si apre o si sistema. Le recensioni sul servizio ricevono una risposta scritta da noi."
     },
     {
-      "servizio": "Foto e video con scattiDG",
-      "perche": "La vetrina non ha foto, e il banco della colazione è la cosa più bella che hanno. Una sessione all'avvio, una ogni tre mesi, un video al mese."
+      "servizio": "Foto e video con SDG",
+      "perche": "La vetrina non ha foto, e il banco della colazione è la cosa più bella che hanno. SDG viene a fare 30 foto e 10 video al mese."
     },
     {
-      "servizio": "Analisi ogni mese",
-      "perche": "Cosa è cambiato su recensioni, scheda Google e social, e cosa fare il mese dopo."
+      "servizio": "Analisi di mercato e di business",
+      "perche": "Cosa è cambiato su recensioni, scheda Google e social, e cosa fare dopo."
     },
     {
       "servizio": "Vetrina su MyCity",
@@ -265,11 +265,11 @@
     },
     {
       "obiezione": "Non ho tempo per i social.",
-      "risposta": "Non vi serve: le foto le fa scattiDG, i testi li scriviamo noi, voi approvate l'anteprima su WhatsApp."
+      "risposta": "Non vi serve: le foto le fa SDG, i testi li scriviamo noi, voi approvate l'anteprima su WhatsApp."
     },
     {
-      "obiezione": "200 euro al mese sono tanti.",
-      "risposta": "Il primo mese costa la metà e non c'è vincolo: si disdice con 30 giorni di preavviso. Il Base parte da 100 euro, e si sale quando si vuole."
+      "obiezione": "Non voglio spendere soldi per i social.",
+      "risposta": "Si parte gratis, per sempre: il sito, la scheda Google, 15 contenuti al mese e una storia al giorno. L'abbonamento da 100 euro al mese è solo per chi vuole tutto illimitato, e il primo mese è gratis. Nessun vincolo: si disdice con 30 giorni di preavviso."
     },
     {
       "obiezione": "Poi mi prendete una percentuale.",
@@ -364,12 +364,12 @@
       {
         "tema": "Social",
         "oggi": "Facebook c'è, Instagram non si trova",
-        "con_noi": "12 contenuti al mese, 3 a settimana, con 2 video brevi; voi approvate l'anteprima su WhatsApp"
+        "con_noi": "15 contenuti al mese, circa 4 a settimana, e una storia al giorno; voi approvate l'anteprima su WhatsApp"
       },
       {
         "tema": "Foto e video",
         "oggi": "Nessuna foto del locale nella vetrina",
-        "con_noi": "Una sessione con scattiDG all'avvio, una ogni tre mesi, più un video al mese"
+        "con_noi": "30 foto e 10 video al mese, che SDG viene a fare al bar"
       },
       {
         "tema": "Vendite",
@@ -387,7 +387,7 @@
     ],
     "piano": {
       "mese": "dicembre 2026",
-      "nota": "12 contenuti, 3 a settimana, con 2 video brevi. I temi partono da quello che abbiamo letto in rete: prodotti, orari e persone li confermiamo con voi prima di pubblicare.",
+      "nota": "15 contenuti, circa 4 a settimana, più una storia al giorno. I temi partono da quello che abbiamo letto in rete: prodotti, orari e persone li confermiamo con voi prima di pubblicare.",
       "righe": [
         {
           "data": "mar 1/12",
@@ -400,6 +400,12 @@
           "formato": "Carosello",
           "tema": "Il buffet della colazione",
           "testo": "Cinque foto dei vassoi del mattino. «Colazione a buffet: scegli tu, ogni mattina.»"
+        },
+        {
+          "data": "ven 4/12",
+          "formato": "Post",
+          "tema": "Dove siamo e quando apriamo",
+          "testo": "Una mappa semplice e gli orari giusti, confermati con voi: oggi gli elenchi in rete non concordano."
         },
         {
           "data": "sab 5/12",
@@ -420,6 +426,12 @@
           "testo": "Le persone che vi preparano la colazione, con il loro permesso. Racconta il servizio dalla parte di chi lo fa."
         },
         {
+          "data": "ven 11/12",
+          "formato": "Reel",
+          "tema": "Il caffè, dalla macchina alla tazza",
+          "testo": "Quindici secondi al banco: il caffè che esce, la schiuma del cappuccino. «Il primo della giornata lo facciamo noi.»"
+        },
+        {
           "data": "sab 12/12",
           "formato": "Post",
           "tema": "Aperitivo con l'Ortrugo",
@@ -436,6 +448,12 @@
           "formato": "Post",
           "tema": "Come ordinare il vassoio di Natale",
           "testo": "Due righe chiare: cosa si può ordinare, entro quando, come ritirarlo."
+        },
+        {
+          "data": "ven 18/12",
+          "formato": "Carosello",
+          "tema": "Le brioche della settimana",
+          "testo": "Una foto per ogni brioche del buffet, comprese le vegane. «Quale prendi domani?»"
         },
         {
           "data": "sab 19/12",
@@ -466,7 +484,7 @@
     "primi_30_giorni": [
       {
         "quando": "Settimana 1",
-        "cosa": "Mezz'ora al bar con voi: orari, prodotti, accessi a Facebook e Google. Sessione di foto con scattiDG."
+        "cosa": "Mezz'ora al bar con voi: orari, prodotti, accessi a Facebook e Google. Foto e video con SDG."
       },
       {
         "quando": "Settimana 2",
@@ -482,9 +500,8 @@
       }
     ],
     "su_misura": {
-      "base": "Un sito unico di una pagina con la colazione, gli orari giusti e come arrivare; 8 contenuti al mese su Facebook e Instagram; la scheda Google sistemata all’avvio.",
-      "business": "Un sito di più pagine (colazione, pasticceria, aperitivo); 3 contenuti a settimana, con 2 video del banco della colazione; le risposte alle recensioni sul servizio scritte da noi.",
-      "premium": "Il banco della colazione fotografato e filmato ogni mese, anche le storie per le serate dell’aperitivo, e un incontro al mese per leggere i numeri insieme."
+      "gratis": "Un sito unico fatto bene al posto dei tre di oggi, con la colazione, gli orari giusti e come arrivare; 4 contenuti a settimana su Facebook e Instagram e una storia al giorno; 30 foto e 10 video al mese del banco della colazione, fatti da SDG.",
+      "abbonamento": "Tutto illimitato: le storie di ogni serata dell’aperitivo e i video del banco tutte le volte che servono, senza il limite al mese."
     }
   },
   "sito_bozza": {
@@ -535,6 +552,6 @@
       "telefono": "0523 337635",
       "altro": "Facebook: Ora del gusto piacenza"
     },
-    "foto_segnaposto": "Qui la foto del banco della colazione, scattata da scattiDG"
+    "foto_segnaposto": "Qui la foto del banco della colazione, scattata da SDG"
   }
 }

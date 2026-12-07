@@ -285,3 +285,10 @@ del sito (`cervello/prediagnosi.mjs`), dove un testo pubblicato per sbaglio non 
     non vede: 3,35 $ spesi su una firma da 2,50, senza nessun avviso. *Cura: in un freno di spesa ogni salita del
     credito ferma, e riparte solo con una firma. Una comodità che allenta un freno di soldi si chiede prima, non si
     aggiunge in un giro di riparazione.*
+48. **Il freno che salta la frase intera quando c'è un nome che lo spaventa.** Il 5/12 la regola comune dei
+    prezzi saltava ogni frase che nominava un concorrente o un incasso, per non giudicare «Glovo prende il
+    30%». Così passava anche «Un'agenzia vi chiede 1.500 €, noi 300 € al mese»: bastava nominare Glovo
+    accanto al canone sbagliato. *Cura: non si salta la frase, si guarda di chi è ogni importo (la parola più
+    vicina fra «noi/abbonamento/canone», un concorrente, un incasso). Un concorrente nominato per paragone
+    («rispetto a Glovo», «meno di un'agenzia») non si prende il prezzo. La prova tiene insieme le frasi rosse
+    e quelle oneste: un freno che suona su «Glovo prende il 30%» si impara a zittire.*

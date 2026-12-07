@@ -2503,6 +2503,11 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché adesso:** dopo l'alleggerimento della coda fatto su main, c'era posto per le carte sotto i 200.000 caratteri.
 - **Cosa resta a Nicola:** le otto carte. La #304 ha una scadenza possibile: domenica 7 dicembre alle 12:50, se va avvisato il Garante.
 
+## 2026-12-04 22:30 — Riparazione dei difetti del sito: 177 voci, tetto 3.000 $ (🔴 spesa firmata da Nicola)
+- **Chi e quando:** Nicola all'AD (`session_015BmpnWREw2a8k2ZGDnLCY7`), 21:40: «ripara 200 difetti esatti», poi «nel minor tempo possibile e nel modo giusto». Alle domande dell'AD, verso le 22:20: solo il sito, tetto 3.000 $, limite settimanale sotto il 50%.
+- **Cosa:** campagna in sessioni (skill `riparazione`) sulle 177 voci del sito che si lavorano senza risposte di Nicola: 3 bloccanti, 54 gravi, 120 minori. Onda 1 con 12 riparatori e 132 voci, onda 2 con 45. Regia in una sessione sua, figlie senza ultracode.
+- **Perché così:** il perimetro lavorabile è 177, non 200. Alle ultime misure regge una voce lavorata su tre: i chiusi attesi sono 55-75, a circa 650 $ (fra 400 e 850). L'AD l'ha detto a Nicola. Per avvicinarsi a 200 servono altri gruppi: macchina 89, riservate 116, i nuovi della radiografia del 4/12.
+- **Colore:** 🔴 per la spesa (firmata), 🟡 per il codice del sito (le unioni le firma Nicola). Quaderno: `consegne/riparazioni/2026-12-04-duecento/REGIA.md`.
 ## 2026-12-04 21:45 — Le dodici voci europee: si parte dal contatore nel pannello del negozio (🟡, scelta di Nicola)
 - **Chi e quando:** Nicola, nella chat dell'AD, alle 21:20: «Noi possiamo inserire dentro mycity tutte e 12». Alle 21:45 ha scelto il primo pezzo fra quattro proposte.
 - **Cosa ho fatto:** ho confrontato le dodici voci col codice del sito. Cinque ci sono già, due sono a metà, una è pronta ma spenta, una manca, una è del negozio. Ho scritto il piano e costruito il contatore nel ramo del sito, con le prove.
@@ -2581,6 +2586,12 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Dodici voci, il seguito:** la sessione aprirà due richieste nuove, con la migrazione 999zq. I vecchi rami `claude/mycity-insert-12-elements-iftinu` non vanno uniti: hanno ancora una migrazione col numero 999zp, che è già di un'altra.
 - **Migrazioni:** nessuna nuova stanotte. L'ultima in produzione resta la 999zp, delle 22:02.
 
+## 2026-12-05 00:55 — Riparazione dei difetti del sito del 4/12: onda 1 chiusa, il resto aspetta Nicola
+- **Esito:** su 132 voci se ne chiudono 23, cioè 19 riparate adesso e 4 già a posto. Spesa 465,66 $, quindi 20,2 $ per voce chiusa contro un preventivo di 9-12 $. Il controllore C01 non toglie nessuna chiusura. Ha trovato 12 difetti nuovi minori e 0 gravi.
+- **🟡 fatto dall'AD:** il ramo del sito dell'onda (mycity#421) ha ricevuto main @ e3b4e39, cioè la #419 e la #422, senza conflitti. Il titolo e il corpo della PR ora dicono che è pronta per l'unione di Nicola. Resta in bozza finché le prove sul nuovo commit non sono verdi.
+- **Fermi:** il giro di correzione e l'onda 2. Sopra 12 $ a chiusa decide Nicola: A (ci si ferma), B (giro mirato, circa 150 $, consigliato) o C (onda 2 più le voci mai toccate, circa 350-450 $).
+- **Nomi delle migrazioni:** main ha preso `999zp` e `999zq`. Un'onda delle migrazioni di questa campagna parte da `999zr`.
+- **Promemoria:** quello della regia per sorvegliare C01 è disattivato, non cancellato.
 ## 2026-12-05 00:45 — Le dodici voci: fondamenta e quattro pagine nel pannello del negozio, pronte da unire (🟡, l'unione e la migrazione restano a Nicola)
 - **Chi e quando:** l'AD (`session_01R8112NhZCpJ5DMoVT9B2g5`), su due richieste di Nicola: «le fondamenta in verità» (22:20) e «crea anche tutte le pagine dentro la pagina del venditore» (23:40). Per le pagine ha scelto la pagina «Le 12 voci» più tre pagine nuove, e per le persone «solo l'elenco per ora».
 - **Cosa ho fatto:** la migrazione 999zq (note sui clienti, numeri dichiarati, persone, vendite al banco, strumenti usati, vendite online dell'anno) e le quattro pagine. Tutto nella richiesta mycity#422, ramo `claude/fondamenta-undici-voci-179642128417413`.
@@ -2815,3 +2826,202 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** il revisore indipendente (qa-designer, 01:59) ha bocciato il primo montaggio: a piena risoluzione il ragazzo a destra gira il profilo (4,57–5,77 s) e le mani si alzano con le dita fuse (6,40–7,17 s), in tutte e tre le varianti. Io avevo guardato 4 fotogrammi a 720p e scritto «nessuna faccia»: sbagliato. La scena è uscita; le luci di festa prendono il suo posto con «Per le feste aperti anche il LUNEDÌ», lo spot passa da 16,9 a 14,2 s, tagli sempre sul battito.
 - **Perché:** rigenerarla voleva dire un'altra firma di Nicola (che dormiva) e un'altra ora di scheda senza garanzia: con quattro persone in scena il modello alza le mani e gira le teste. Tagliare è gratis e lo spot regge lo stesso. Le persone vere arriveranno con le riprese del locale che Nicola ha promesso.
 - **Cosa ne segue:** volti e mani si guardano sempre a piena risoluzione, su ogni fotogramma, prima di scrivere «nessuna faccia» nella tabella SCELTE. Nella stessa revisione: campagna allineata al piano di dicembre (5 km e non 8; circa 80 € per 10 giorni e non 90), pubblicità solo nelle ore in cui il fisso risponde, licenza della musica da controllare prima di pagare.
+## 2026-12-05 01:45 — Riparazione del sito del 4/12: l'onda 1 è unita e chiusa nel registro
+- **🔴 firmato da Nicola:** ha unito mycity#421 alle 01:37. Il sito si è pubblicato con le 19 riparazioni.
+- **Registro:** la regia terza ha scritto 19 chiusure con `chiudi-sito` e 82 difetti nati. Il perimetro scende da 177 voci aperte a 154. Tre prove scelte a caso passano sul sito unito.
+- **🟡 fatto dall'AD:** i 12 referti dei riparatori sono entrati nel sito con l'unione, perché la ricetta d'unione non toglieva la cartella `.riparazione/`. Ho aperto mycity#423, che li toglie. Le copie identiche restano in ad-mycity. La firma è di Nicola.
+- **Lezione:** la ricetta d'unione deve finire togliendo `.riparazione/`, come dice il passo 7 della skill. Questa volta l'unione l'ha fatta l'AD a mano e il passo è saltato.
+- **Fermi:** il giro di correzione e l'onda 2 aspettano la scelta A, B o C. La regia terza ha passato il tetto di contesto: alla scelta l'AD apre la quarta.
+## 2026-12-05 01:55 — Notte: unita la prima onda della riparazione dei difetti del sito (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, alla sessione «Review PR e migration», ha scritto «continua» alle 21:40. Vale la sua frase del mattino sulle unioni.
+- **Cosa:** unita la mycity#421 alle 01:37: la prima onda della riparazione del 4/12, con 19 difetti chiusi. Dodici sessioni hanno riparato, quattro hanno collaudato, e un controllore ha ricontrollato il lavoro unito. Le nove riparazioni che rompevano altro erano già state tolte.
+- **Prima di unire:** CI verde (20 su 23, i tre saltati sono quelli che saltano sempre), nessun conflitto con main, nessuna migrazione. La regia della riparazione non era raggiungibile da questa sessione: l'AD ha seguito il corpo della richiesta, «unirla, quando vuoi».
+- **Dopo:** il rilascio su Vercel è finito bene alle 01:40. Nei 15 minuti dopo, il sito non ha registrato errori.
+- **Resta aperto:** la ad-mycity#1216 della campagna è una bozza. Le chiusure del registro dei difetti le scrive la regia lì, non qui.
+- **Scheda a noleggio:** il primo tentativo del lancio vero, la macchina 64158915, è stato fermato alle 01:28 e distrutto dal programma, per 0,12 $. Il secondo tentativo è la 64160831, accesa alle 01:36, con un tetto di 2,75 $. La sveglia della sessione controlla alle 05:37.
+
+## 2026-12-05 02:05 — Notte: tolti dal codice del sito i dodici referti della riparazione, e il secondo lancio dei video fermato dal programma
+- **Cosa:** l'AD ha unito la mycity#423 alle 01:55. Toglie dal codice del sito i dodici referti della riparazione, `.riparazione/referto-R01..R12.json`. Erano entrati nel sito con la mycity#421, ma sono carte di lavoro della regia, non codice.
+- **Perché non è una cancellazione:** i referti restano in due posti. Il primo è la storia del sito, al commit a0291ac. Il secondo è il ramo della regia, con copie identiche in `consegne/riparazioni/2026-12-04-duecento/referti/` della bozza ad-mycity#1216.
+- **Il rischio che resta:** nel vault le copie entrano solo quando la #1216 viene unita. Se quel ramo si chiudesse senza unione, resterebbe solo la storia del sito.
+- **Dopo:** il rilascio su Vercel è finito bene. Nei 25 minuti dopo, il sito non ha registrato errori.
+- **Il generatore di video:** il secondo lancio, la macchina 64160831, l'ha distrutto il programma alle 01:41. ComfyUI non ha risposto entro 120 secondi, e il freno ha spento la scheda come doveva. Il tentativo è costato 0,05 $.
+- **La spesa della notte:** la sessione video ha speso in tutto 0,289 $ su 3 $, quindi ne restano 2,71 $. Alle 02:04 su vast.ai non c'è nessuna macchina accesa.
+- **Cosa succede adesso:** il tecnico ripara tre cose sul ramo `claude/video-clip-vere-179643105311725`. I registri della scheda devono tornare sempre a casa, il programma non deve aspettare un ComfyUI morto, e la versione di torch resta quella dell'immagine. Poi un altro collauda, e solo dopo si rilancia.
+
+## 2026-12-05 07:58 — Riparazione del sito del 4/12: Nicola sceglie C, parte l'onda 2 (🔴 firmato da Nicola)
+- **Scelta:** alle 07:56 Nicola ha scritto «C». L'onda 2 prende le 45 voci rimaste e le 62 dell'onda 1 che nessuno ha toccato, circa 107. Il giro di correzione non parte.
+- **Tetto:** 450 $ per tutta l'onda, la cifra massima che Nicola ha visto scegliendo. Con le misure dell'onda 1 non basta per tutte le 107: si fanno prima i bloccanti e i gravi.
+- **Perché lo stesso, sopra 12 $ a chiusa:** la soglia dice che decide Nicola, e Nicola ha deciso conoscendo i 20 $ a chiusa dell'onda 1.
+- **Cosa cambia rispetto all'onda 1:** lotti da circa 6 voci, perché quelli da 16 si fermavano a 6; l'unione sul sito la fa l'AD; la ricetta d'unione toglie `.riparazione/`.
+- **Chi la guida:** la regia quarta, `session_015BmpnXYdDSnzDtcPU87w53`, aperta dall'AD alle 07:57. La terza resta ferma: ha passato il tetto di contesto.
+
+## 2026-12-05 10:45 — Riparazione del sito del 4/12: l'onda 2 è unita sul ramo e controllata (🟡, poi l'unione di Nicola)
+- **Esito:** dopo l'unione della proposta mycity#424 si chiudono 8 voci su 51 lavorate, una grave: R15-004, i conti del fattorino nelle contestazioni carta. Il controllore finale C02 ha guardato i 107 file: 0 riparazioni da togliere, 7 difetti nuovi minori.
+- **Costo:** 202,77 $ misurati su 450 $, cioè 25,35 $ a chiusa. Mancano le regie quarta e quinta, che non mostrano il contatore. Il prossimo giro lo decide Nicola, perché la soglia è 12 $.
+- **Perché si chiude poco:** delle 43 rimaste aperte, 15 chiedono un file di un'altra sessione, 13 sono a metà e 6 aspettano una scelta di Nicola. 9 voci, 5 gravi, aspettano la firma «prove_comuni»: sono riparate su rami a parte, non buttate.
+- **Due scelte della regia, accettate dall'AD:** R13-001 (grave) e R13-002 escono con un revert, perché rompono altro. R15-002 (grave) resta dentro: senza, la cancellazione dell'account cancella l'indirizzo di un ordine da consegnare. Il suo effetto collaterale è un falso allarme minore.
+- **Una riga a parte per Nicola:** R16-004 cambia una riga della prova delle notifiche «segna tutte» dell'onda 1. La voce nominava quella prova: è un errore del piano, non una deroga. K06 ha verificato che la prova non si indebolisce (commit 6b65843 di ad-mycity).
+- **Strada diversa:** la spinta forzata su `claude/epic-cori-yoitk2` del sito è stata negata. L'unione sta sul ramo nuovo `claude/epic-cori-yoitk2-onda2-179646219716936`, albero `dc88cefd`, verify verde due volte (regia sesta e AD).
+- **CI:** le prove unitarie della #424 hanno superato il tetto di 15 minuti su una macchina più lenta di un quarto. Rilanciate una volta. Su main durano circa 11 minuti e mezzo: alzare il tetto è una scelta di Nicola.
+- **Buco trovato:** `riparazione-sessioni.mjs` non legge i difetti nuovi scritti dai collaudatori (`difetti_nuovi_visti`). Ne restano fuori 18, 3 gravi. Ripararlo tocca la macchina: serve la firma di Nicola.
+
+## 2026-12-05 12:50 — Riparazione del sito del 4/12: unita l'onda 2 (🔴 firmato da Nicola)
+- **La richiesta:** alle 12:45 Nicola ha scritto «Fai il merge dei difetti che hai già risolto». L'AD ha unito mycity#424 con uno squash, commit `a1276b1d`.
+- **Prima di unire:** su main era entrata la mycity#425, nel menu del pannello del negozio. Nessun file in comune con l'onda 2. Le due prove del menu e i tipi sono verdi sull'unione delle due.
+- **Il registro:** 8 chiusure scritte con PR #424. Lo strumento di chiusura aveva riscritto anche le 19 dell'onda 1 col riferimento nuovo: rimesse com'erano, con PR #421. Entrano i 34 difetti nati dai riparatori e, a mano, 13 dei 18 trovati dai collaudi, 2 gravi. Restano fuori 5: due nascono da riparazioni tolte, tre sono già coperti da una voce aperta.
+- **Prova dopo l'unione:** R15-004, R18-005 e R21-003 rilanciate su main del sito, uscita 0.
+- **I conti della campagna:** 27 chiuse più 4 già riparate su 177; 146 restano aperte. Difetti nuovi: 116 nel registro dai riparatori e dai controllori, più 13 dai collaudi, cioè 129; 6 sono gravi.
+## 2026-12-05 12:25 — Le 12 voci: le tre pagine nuove anche nel menu a sinistra del pannello
+- **Cosa:** Nicola, alle 12:20, dal telefono: «aggiungi le voci anche dentro il menu a sinistra». Alla domanda ha scelto le tre pagine nuove, non le dodici voci una per una. Nel gruppo «Negozio» del menu, sotto «Le 12 voci», ora ci sono «I tuoi numeri», «Vendite al banco» e «Persone del negozio».
+- **Perché:** prima le tre pagine si aprivano solo dai link dentro la pagina delle 12 voci. Chi vuole scrivere l'incasso del giorno la sera ci arriva con un tocco.
+- **Colore:** giallo. Codice del sito in un ramo, mycity#425, nessuna migrazione. L'unione è di Nicola.
+- **Prova:** due prove nuove montano il guscio vero del pannello; col menu di prima sono rosse tutte e due. Le 33 prove del guscio sono verdi, 212 su 212.
+
+## 2026-12-05 12:40 — Le 12 voci: unito il menu a sinistra (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola ha chiesto di unire le richieste pronte. Con «continua» vale anche per quelle nuove. La richiesta del menu è sua, delle 12:20 dal telefono.
+- **Cosa:** l'AD ha unito la mycity#425 alle 12:35, e subito dopo la memoria, la ad-mycity#1222. Nel menu del negozio, sotto «Le 12 voci», ora ci sono «I tuoi numeri», «Vendite al banco» e «Persone del negozio».
+- **Prima di unire:** l'AD ha letto le sei righe e la prova nuova. I tre indirizzi del menu vengono dalle costanti già in main, e le tre pagine esistono. La CI del sito era verde, 20 controlli su 23: i tre saltati sono quelli che saltano sempre. Quella della memoria era verde, 14 su 14. Nessuna migrazione.
+- **Dopo:** la pubblicazione su Vercel è finita bene. Nei 15 minuti dopo, il sito non ha registrato errori.
+- **Da sapere:** finché manca la migrazione 999zq, le tre righe del menu portano a pagine che dicono «non ancora attiva». La migrazione parte solo con il «ok migrazioni» di Nicola.
+
+## 2026-12-05 12:50 — Unita la seconda onda di riparazioni, 🔴 firmato da Nicola
+- **Chi e quando:** vale il mandato di Nicola sulle unioni. Il corpo della richiesta chiedeva a Nicola di unirla quando vuole.
+- **Cosa:** l'AD ha unito la mycity#424 alle 12:45. Chiude 8 difetti del sito, uno grave. Per esempio: quando un cliente contesta un pagamento con la carta, i conti del fattorino tornano giusti.
+- **Prima di unire:** CI verde, 20 controlli su 23, con i soliti tre saltati. Nessuna migrazione e nessun file in comune con il menu della #425, unita poco prima. L'AD ha letto le parti sui soldi: il pagamento con carta che diventa ordine, il giro dei carrelli scaduti, il rimborso di un ritiro pagato al banco e la divisione dello sconto.
+- **Dopo:** la pubblicazione su Vercel è finita bene. Nei 15 minuti dopo, il sito non ha registrato errori.
+- **Un buco che resta, minore:** la riparazione del carrello preso dal pagamento è chiusa solo in parte. Il giro dei carrelli scaduti salta i carrelli già presi quando li legge. Però, quando li scade, non ricontrolla. Se il pagamento arriva in quei pochi secondi, la merce torna a scaffale e l'ordine nasce lo stesso. Prima di questa onda la finestra era più larga: per questo l'unione non si è fermata.
+- **Dove sta il buco:** in `app/api/cron/expire-checkouts/route.ts`, verso la riga 247, l'aggiornamento a EXPIRED non ha `.is('processed_at', null)`. In `lib/stripe/webhook/quadratura.ts` quel filtro c'è.
+- **Resta aperto:** la regia della riparazione non è raggiungibile da questa sessione. Chiude le otto voci nel registro sulla ad-mycity#1216, e lì va scritto anche questo buco.
+
+## 2026-12-05 13:32 — Domanda al Comune sul bando: Nicola dice di mandarla dalla casella di MyCity (🔴 carta #315)
+
+- **Cosa:** Nicola, 13:29, con la foto della carta: «Voglio inviare questo messaggio con l'email di mycity». Vale come «ok 315».
+- **Perché non è partita da qui:** la macchina non ha mani per la posta. Su n8n non c'è nessuna credenziale di posta (né Gmail, né SMTP, né Resend). Su Vercel `RESEND_API_KEY` e `RESEND_FROM` sono segrete e non si leggono, e comunque sono la posta automatica del sito. Sul DNS del dominio gestito da Vercel non risulta nessun record di posta: non è provato che esista una casella che riceva la risposta del Comune.
+- **Il destinatario non è verificato:** la carta indica paola.chiappini@comune.piacenza.it «dopo averla controllata sulla pagina del bando». Da questa sessione il sito del Comune non si apre (il proxy lo blocca), e nemmeno le pagine delle associazioni.
+- **Cosa è stato fatto:** il testo della carta è chiuso. La riga fra parentesi quadre della firma è tolta e c'è il sito al suo posto. Nicola ha il link che apre la sua app di posta con destinatario, oggetto e testo già scritti. Sceglie lui come mittente la casella di MyCity e manda.
+- **Resta aperto:** se si vuole che l'AD mandi davvero «dall'email di MyCity», serve una mano di posta. Per esempio la casella di MyCity collegata a n8n con la sua credenziale. È un lavoro per builder-automazioni, 🟡 con la firma di Nicola.
+## 2026-12-05 13:30 — Riparazione del sito del 4/12: unite le due proposte di memoria (🟡 firmato da Nicola)
+- **La richiesta:** alle 13:25 Nicola ha scritto «Apri le pr e fai il merge». Si tratta delle due proposte di memoria della campagna, tutte e due ancora in bozza.
+- **Cosa:** l'AD ha unito la ad-mycity#1216 alle 13:28 con uno squash, commit `8dd4c82`. Contiene il registro con le 8 chiusure dell'onda 2, i difetti nati e il quaderno della regia. La CI era verde, 12 controlli su 12. Poi ha portato main dentro la ad-mycity#1215 e ha risolto 5 conflitti. Per i tre file della campagna ha tenuto la versione della regia, che contiene già quella della preparazione. Nella bacheca e nel lavoro aperto ha tenuto le righe di tutte e due le parti.
+- **Il buco segnalato alle 12:50 da un'altra sessione:** è già nel registro. È la voce grave aperta «Se il pagamento con carta arriva negli ultimi secondi della riserva…», con l'esito parziale di R14, che nomina proprio il filtro mancante nel giro dei carrelli scaduti. È una delle 9 voci che aspettano la firma «prove_comuni». Non si aggiunge una voce doppia.
+- **Nota:** nel diario ci sono due righe sulla stessa unione delle 12:45, questa dell'AD e quella delle 12:50 di un'altra sessione. Il diario non si riscrive: restano tutte e due.
+
+## 2026-12-05 23:30 — Listino nuovo: i servizi sono gratis con un limite al mese, e c'è un abbonamento solo da 100 euro (🔴 deciso da Nicola)
+- **Chi e quando:** Nicola, in chat all'AD (`session_01R8112MMmowu1HtovTXJCYT`), verso le 23:00. Poi ha risposto alle quattro domande dell'AD.
+- **Cosa:** tutti i servizi sono gratis, per sempre, con un limite al mese: una storia al giorno, 15 contenuti al mese, 30 foto e 10 video al mese, il sito web fatto bene, l'analisi di mercato e di business e gli altri servizi. Le foto e i video li fa SDG sul posto, con l'AI accanto. L'abbonamento è uno solo: 100 euro al mese, tutto illimitato e sempre a disposizione, col primo mese gratis. Le tre fasce Base, Business e Premium non si vendono più.
+- **Le risposte alle domande:** foto «30 e 10 video al mese» (l'AD consigliava 20); chi le fa «sia con AI che con scattiDG (che ora si chiama SDG) ed SDG va a fare 30 foto e 10 video»; Caffè di Piacenza «100 euro dal prossimo mese»; primo mese «1 mese è gratis» (l'AD proponeva di togliere lo sconto).
+- **Perché:** l'ha deciso Nicola. Col listino nuovo l'obiettivo dei 10.000 euro al mese si legge diretto: 100 attività abbonate per 100 euro.
+- **Cosa resta uguale, perché Nicola non l'ha toccato:** il 10% sui prodotti venduti tramite MyCity, nessun vincolo con disdetta a 30 giorni, i contanti.
+- **Fatto dall'AD:** 22 fatti riscritti nel registro, con la caccia sulle frasi vecchie; memoria, strategia, generatore delle proposte, controllo del kit di visita e testi social di gennaio riscritti nella stessa proposta di unione.
+- **Proposte dell'AD da confermare:** la versione gratis basta per uscire dalla demo; nella versione gratis sito e analisi sono quelli che dava il Business, nell'abbonamento quelli del Premium; lo standard Premium dei social vale per l'abbonamento, e la versione gratis ha la stessa cura in quantità minore.
+- **Colore:** rosso, perché tocca i prezzi, ed è firmato da Nicola. Il cambio del canone di Caffè di Piacenza nel database è la card #327. Il sito e i flussi aspettano il suo via.
+
+## 2026-12-06 00:28 — Listino nuovo: terza passata sulle proposte, «ok 327» e via al sito (🔴 firmato da Nicola)
+- **Cosa:** Nicola ha scritto «fai la terza passata, ok 327, via al sito».
+- **Terza passata:** il collaudo aveva bocciato la seconda (tre difetti gravi: il controllo delle proposte saltava le frasi con un concorrente o un incasso; la riga sul pagamento con l'importo fisso; la coda delle azioni oltre i 200.000 caratteri). La regola delle due ondate chiedeva la sua firma per la terza: firmata.
+- **«ok 327»:** Caffè di Piacenza passa da 200 a 100 euro dal canone che parte il 27/12. Il database cambia solo con la migrazione del sito, col suo «ok migrazioni».
+- **Via al sito:** parte la sessione che porta il listino nuovo sul sito MyCity, sul sito di SDG e nei flussi n8n, col brief `consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md`. Prima il giro di mappa, le scelte da confermare e il preventivo; niente codice prima.
+- **Colore:** rosso, perché tocca prezzi e soldi veri. Firmato da Nicola.
+
+## 2026-12-06 01:03 — Coda delle azioni: sette carte chiuse vanno in archivio (🟡, terza passata sul listino)
+- **Cosa:** la coda era a 202.095 caratteri, oltre i 200.000 che il controllo legge. Due prove sul repo vero erano rosse. Ho segnato sette carte già chiuse o superate, ognuna con la riga che dice perché, e la pulizia le ha spostate in `Archivio/AZIONI-archivio.md` col loro numero. La coda adesso è a 189.158 caratteri.
+- **Chiuse:** #232 (palestra firmata il 07/11 alle 00:55 e accesa), #213 (messaggio arrivato, #203 fatta), #212 (metodo unito, ondate snelle in uso).
+- **Superate:** #248 (passata all'onda 3), #243 (ripresa dalla #275), #242 (la seconda onda è finita), «Firma quanto promette ogni abbonamento ai social» (le fasce non si vendono più dal 05/12).
+- **Lasciate aperte:** #15, perché l'ordine minimo non è nel registro; «Manda a Ora del Gusto il preventivo di SDG», perché nessun'altra carta tiene l'obiettivo. La #327 non l'ho toccata. Nessun tetto cambiato.
+- **Colore:** giallo. Niente si cancella: le carte stanno nell'archivio, e si riportano in coda se Nicola le vuole ancora aperte.
+## 2026-12-05 23:15 — Le 12 voci: accese le quattro pagine, una voce sola per l'analisi, parte la scheda dalla foto (🔴 firmato da Nicola)
+- **La richiesta:** alle 22:30 Nicola ha scritto «guarda le nuove funzioni nella pagina del venditore e lavora su quelle, così iniziamo già ad attivare le cose dei 12 punti». Alle 22:39, dal telefono: «le due voci analisi del menu fossero una sola voce».
+- **Le sue tre risposte (22:40):** «ok migrazioni» per la 999zq; i collaboratori entrano davvero nel pannello; la scheda dalla foto «preparala, interruttore tuo». Al preventivo (23:05): «prima la scheda dalla foto».
+- **Migrazione 999zq (🔴):** prima l'AD ha controllato in sola lettura che mancasse solo quella. Lanciata col pulsante «Migrazioni a mano» alle 22:44 (attese 1, l'ultima 999zq), finita alle 22:59: conto, seconda passata, sei controlli finali e registro tutti verdi. Ricontrollo in sola lettura: le cinque tabelle nuove hanno la protezione per riga accesa, chi non è entrato non le legge, nessuna query bloccata. Le pagine «I tuoi numeri», «Vendite al banco», «Persone del negozio» e le note sui clienti non dicono più «non ancora attiva».
+- **Menu (🟡):** mycity#426, ramo `ccr-5f4cfece-ktwhu2`. Una voce «Analisi» al posto di «Analisi di mercato», due schede in cima alle due pagine. Il negozio in verifica tiene la voce di prima. Prova nuova di 9, quattro rosse sul codice di prima; `npm run verify` verde (2887 file); collaudo indipendente: 0 gravi, 4 minori, uno corretto. L'unione è di Nicola.
+- **Scheda dalla foto (🟡):** aperta la sessione `session_01R8112MNwFGnHRk8SXv37KC`. Interruttore separato, che resta spento; i difetti del percorso della foto (circa 47, 8 gravi; il modello in uso si è spento il 30/11); il costo per scheda misurato in euro. Tetto: 6 subagenti, 1,5 milioni di token.
+- **Collaboratori:** scelti, non ancora partiti. Partono dopo l'unione della scheda, con due collaudi perché toccano i permessi. Preventivo dato: circa 5 agenti e 1-1,5 milioni di token.
+- **Restano a Nicola:** unire la #426; le due scelte delle 12 voci ancora aperte (le note del negozio al cliente che chiede i suoi dati; clienti e analisi contati sulla presenza della pagina e non sull'uso).
+
+## 2026-12-06 00:10 — Le 12 voci: unita la voce «Analisi» unica (🔴 firmato da Nicola)
+- **La richiesta:** Nicola ha scritto «quindi raggruppale in una sola voce». Alla domanda su cosa intendesse ha scelto «Unisci la #426», entro le 23:28 del 5/12.
+- **Cosa:** l'AD ha unito la mycity#426 alle 23:39, con uno squash, commit `c7737203`. Nel menu del negozio c'è una voce «Analisi» sola, con le due schede in cima alla pagina.
+- **Prima di unire:** tutti i controlli verdi, nessun conflitto con main. Le prove unitarie avevano superato il tetto dei 15 minuti: rilanciate una volta, verdi in 10 minuti.
+- **Dopo:** anche su main le prove unitarie hanno superato i 15 minuti, rilanciate una volta e verdi. Vercel ha pubblicato la produzione da solo alle 23:41, con esito positivo. Il lavoro «Rilascio dopo CI verde» segna rosso come sempre, perché è spento apposta. Dalle 23:41 alle 00:08 il sito non ha registrato errori. La home risponde, e la pagina dell'analisi rimanda all'accesso a chi non è entrato.
+- **Da sapere:** oggi è la terza volta che le prove unitarie superano il tetto dei 15 minuti (#424, #426, main). Alzare il tetto è una scelta di Nicola.
+## 2026-12-05 22:55 — Prodotti con l'IA riaccesi in una richiesta di unione; la carta aspetta una scelta (🟡, il merge e le chiavi sono di Nicola)
+- **La richiesta:** alle 22:35 Nicola ha scritto che i prodotti si inseriscono con l'IA, «così come è stato ben impostato»; poi «bisogna attivare il pagamento con la carta».
+- **Cosa:** sul ramo `ccr-30a935da-j9drej` del sito l'interruttore `AI_NEGOZI_ACCESA` torna `true`. Nello stesso lavoro si chiude il grave aperto dell'IA: una sottocategoria indovinata male non porta più il prodotto sulla sola radice «Alimentari» (`categoriaDellaProposta` in `lib/products/aiPatch.ts`). La prova nuova è rossa sul codice vecchio (4 casi su 7) e verde sul nuovo.
+- **Perché non è ancora acceso:** su Vercel manca `ANTHROPIC_API_KEY` (letti i soli nomi delle variabili, 22:45). E il 24/11 Nicola aveva deciso «non si paga MAI un'API di IA» (`ad.uso-e-crediti`): il fatto non si riscrive finché non conferma.
+- **La carta:** l'interruttore `CARTA_ACCESA` acceso fa cambiare 11 prove su 1.499. Otto controllano solo la versione «spenta». Tre mostrano un problema vero: con la carta accesa «Guadagni» e le domande frequenti dicono a ogni negozio che i soldi passano da Stripe un'ora dopo la consegna, ma i contanti restano col bonifico del lunedì finché `PAGAMENTI_CONTANTI_DA_STRIPE_DAL` è vuota. Non si accende a metà: prima la scelta di Nicola, poi le frasi. Su Vercel non c'è nessuna delle quattro chiavi Stripe.
+## 2026-12-06 01:15 — Tropico: 5 contenuti senza audio proposti nel Calendario «da approvare» (🟡)
+- **La richiesta:** Nicola, il 5/12 sera: i contenuti della versione 3 «però non video, ma contenuti grafica, immagini… oppure video però silenziosi», «dovevano essere creati per tropico latino»; temi «il piano di dicembre», immagini «foto vere + ai».
+- **Cosa:** 5 pezzi (storia 6/12 19:00, reel 9/12 19:15 su riga nuova, carosello 11/12 19:00 al posto della storia del piano, carosello 13/12 18:30, storia 16/12 18:30), caricati su Drive alle 01:10 e mandati a «AD · Proponi nel Calendario» (esecuzioni 13627-13631, riepilogo 13632). Nessuno esce senza il tocco di Nicola su Telegram.
+- **Perché giallo e non rosso:** la riga resta «da approvare»; la pubblicazione è di Nicola. Telegram è ancora il canale dei tasti del Tropico finché le approvazioni non passano sul sito (`avvisi.canale-nicola`): non nasce niente di nuovo lì.
+- **Scelte mie:** il reel parla della cena di Natale senza date delle feste, che non conosciamo; i Nachos Jalisco fra i piccanti per prudenza (col chile con carne, che il menu segna piccante altrove); la sola parte AI è la clip del portico già pagata per MyCity il 5/12, dichiarata nel video e nella didascalia.
+
+## 2026-12-05 23:10 — Due pezzi nuovi nella catena di riparazione, dalle lezioni dei «200 difetti» (🟡, aspetta la firma di Nicola)
+- **La richiesta:** il 5/12 sera Nicola ha chiesto di studiare a fondo tutte le sessioni aperte per riparare «200 difetti», e di aggiungere gli anelli che mancano alla catena, per chiudere tanti difetti spendendo meno.
+- **Cosa ho trovato:** il 4/12 un difetto chiuso è costato circa 25 $, il 28/11 circa 6 $ (circa 8 $ contando i 300 $ del 27/11). Il 4/12, 76 voci su 183 erano già fallite in una campagna di prima, e se n'è chiusa una: circa 290 $ su almeno 710. La regola «dopo due giri falliti la voce va a Nicola» esisteva dal 15/11, ma solo scritta.
+- **Cosa ho fatto:** il perimetro adesso toglie le voci già tentate e le mette nella lista per Nicola, col perché (AR-1428). Il collaudo ha un campo per i difetti nuovi che vede, e il programma che chiude la campagna li scrive nel registro (AR-1429): il 4/12 se n'erano persi 18, quattro gravi. Prove: 9 casi nuovi e 5 mutazioni, tutte rosse senza il pezzo.
+- **Perché 🟡:** cambia la macchina. Vale con l'unione di Nicola della richiesta di questa sera.
+- **Cosa resta a Nicola:** tre scelte. Una firma fissa per adattare le prove comuni (18 voci ferme il 4/12). I nomi delle migrazioni oltre 999zz (15 voci). La prova di una campagna fino a 150 voci in una sessione sola, con il cancello a 12 e 15 $ per difetto chiuso.
+- **Dove:** `consegne/audit/2026-12-05-lezioni-duecento/analisi.md`, la sezione «Le regole del 5/12» della skill riparazione, le righe del 27/11 e del 28/11 in `cervello/riparazione/misure.json`.
+- **Correzione delle 2026-12-05 23:25, dopo il collaudo indipendente:** il collaudatore ha trovato due difetti gravi nei pezzi nuovi, ora corretti. Rilanciare la chiusura della campagna un altro giorno ricopiava ogni esito, e il vaglio contava la copia come secondo tentativo: le gravi da riparare sarebbero scese da 56 a 19. Il controllo dei nomi del collaudo era una lista di parole: adesso guarda la forma. Con le correzioni le voci già tentate del 4/12 sono 75, non 76, e oggi il perimetro ne toglie 75, non 77. Due minori restano aperti in due schede nuove (AR-1430, AR-1431).
+
+## 2026-12-06 01:30 — I difetti visti dai collaudi del 4/12: 13 c'erano già, 2 entrano ora nel registro del sito 🟡
+- **Cosa ho fatto:** ho riletto uno per uno, sul codice del sito (main c7737203, 2026-12-05 22:39), i 18 difetti che K04, K05 e K06 avevano scritto nel campo che nessun programma leggeva. 13 erano già nel registro: la regia li aveva ricopiati a mano il 5/12 (PR #1216). Ne ho scritti 2 come voci nuove: chi cancella l'account mentre paga con la carta viene addebitato e l'ordine non nasce (grave); un ordine in contanti fatto mentre l'account si cancella perde l'indirizzo (minore). Gli altri 3 non sono difetti nuovi del sito: uno è la voce di R13-001 ancora aperta, due erano rotture del tentativo bocciato di R13, mai arrivato sul sito. Li ho messi come avvertenza nella descrizione delle due voci aperte, per chi le riprende.
+- **Perché 🟡:** cambia la memoria (registro del sito). Vale con l'unione di Nicola.
+- **Correzione mia:** nell'analisi del 5/12 avevo scritto «18 difetti mai entrati nel registro, quattro gravi». I gravi erano cinque, e 13 su 18 erano entrati a mano. Corretti l'analisi, il LEGGIMI del collaudo e due commenti del programma. Il buco del formato resta vero: ricopiando a mano se n'era perso uno grave.
+- **Dove:** `consegne/audit/2026-12-05-lezioni-duecento/recupera-nati.mjs` (si può rilanciare, non riscrive due volte), voci con `riverifica_06_12` in `auto-coscienza/radiografia-marketplace.json`.
+
+## 2026-12-06 12:45 — La coda delle carte torna sotto il limite: sei carte già chiuse vanno in archivio 🟡
+- **Il problema:** la coda delle azioni da approvare era a 199.947 caratteri, contro un limite di 200.000. Oltre il limite il controllo la legge solo a metà. Le richieste #1229 (lo schermo per gli ordini) e #1226 (cosa offriamo ai negozi) aggiungevano carte e lo superavano: la loro prova era rossa per questo.
+- **Cosa ho fatto:** ho archiviato sei carte già chiuse o superate: #248, #243, #242, #232, #213, #212. Le aveva già controllate una per una il collaudatore della richiesta #1230, stanotte alle 00:58. Ho ricontrollato io tre fatti: la #275 esiste ancora, le carte #202 e #203 sono segnate fatte in questo diario, la palestra è accesa dal 7/11. La coda adesso è a 188.860 caratteri.
+- **Il difetto trovato strada facendo:** lo strumento che archivia ricopiava l'intestazione dell'archivio una volta in più a ogni passata. Su main ce n'erano 25 copie. Riparato in `cervello/housekeeping-azioni.mjs`, con una prova nuova che è rossa sul codice vecchio (3 intestazioni dopo 3 passate) e verde sul nuovo. Le carte nell'archivio e nella coda sono 254 prima e dopo: spariscono solo le intestazioni ripetute.
+- **Perché 🟡:** cambia la memoria e uno strumento della macchina. Vale con l'unione, che Nicola ha chiesto stamattina («fai il merge se sono pronte»).
+
+## 2026-12-06 13:10 — La carta del tablet prende il numero 329: il 327 resta al Caffè di Piacenza 🟢
+- **Il problema:** due sessioni avevano dato lo stesso numero, 327, a due carte diverse. Il listino l'ha data alle 23:30 al canone del Caffè di Piacenza. Lo schermo l'ha data alle 23:50 al tablet usato.
+- **La scelta:** il 327 resta al Caffè, perché è nato prima e Nicola l'ha già approvato con «ok 327» alle 00:28 del 6/12. Il tablet non era ancora approvato: diventa la carta 329. Il 329 non era usato né su main né nelle richieste aperte.
+- **Dove:** la carta del tablet e il suo rimando nella carta 328 in `AZIONI-IN-ATTESA.md`, e la riga dello schermo in `LAVORO-APERTO.md`.
+- **Perché 🟢:** cambia solo un numero, prima che Nicola lo usi. Si annulla in un minuto.
+
+## 2026-12-06 14:04 — Il controllo del listino impara i due punti: un'etichetta può solo fare nostra una cifra 🟡
+- **Il problema:** in una frase come «Abbonamento: 120 € al mese» il controllo dei prezzi non capiva di chi era la cifra. Una cifra vecchia passava come se fosse di un concorrente. Nicola ha detto «Continua»: insegnare al controllo i due punti.
+- **Com'è andata:** cinque versioni e quattro collaudi di un tester indipendente. Ogni collaudo ha trovato frasi vecchie che passavano verdi. Ogni volta la regola è stata stretta di nuovo.
+- **La regola finale:** l'etichetta prima dei due punti può solo rendere nostra una cifra. Non la toglie mai al giudizio. Una cifra resta del concorrente solo se il concorrente è nella stessa parentesi o fuori da tutte. Così ogni cambio rispetto a prima va verso il rosso: nessuna frase vecchia può diventare verde per colpa di questa modifica.
+- **La velocità:** la prima versione era lenta su righe con tante parentesi aperte (13 secondi su 500 pezzi). Ora 2.000 pezzi passano in un quarto di secondo. Una prova lo tiene sotto i 2 secondi.
+- **I rossi accettati:** frasi oneste come «Glovo: il 30% su ogni ordine» diventano rosse. Chi scrive un testo vero deve scrivere «Glovo prende il 30%». È il prezzo per non far passare le cifre nostre vecchie.
+- **I buchi che restano:** «I conti del negozio: 120 € al mese e Glovo vi prende il 30%» passa verde. Passava verde anche prima. Sono scritti nel codice, per chi lo riprende.
+- **Sul milione di frasi del vault:** cambiano 4 risultati, tutti rossi giusti. Il controllo sui file veri dà lo stesso risultato di prima, riga per riga.
+- **Il documento dell'offerta ai negozi** arrivato con la richiesta 1226 parlava ancora del listino vecchio. Ora dice: gratis con limite, oppure l'abbonamento a 100 euro col primo mese gratis.
+- **Perché 🟡:** cambia uno strumento della macchina che decide cosa è rosso. Vale con l'unione, che Nicola ha chiesto stamattina.
+- **Aggiunta delle 14:17, dopo il quinto collaudo:** il tester dice che la regola regge. Ha provato 268.651 frasi fatte a caso e nessuna cifra rossa prima è diventata verde. Ha trovato un caso solo, teorico: più di 70 spazi di fila fra «rispetto a» e «Glovo». L'ho chiuso: gli spazi di fila ora contano come uno. Sul milione di frasi del vault non cambia niente.
+- **Un difetto chiuso prima in questa richiesta** (il controllo della scheda della visita, lento su tanti «<» senza chiusura) non aveva un mutante. Ora ce l'ha, e il suo test diventa rosso se si rompe la riparazione.
+
+## 2026-12-06 23:29 — Nasce l'ufficio della squadra, una pagina del Pannello dove si vedono i senior lavorare 🟡
+- **Cosa:** la pagina /ufficio del Pannello. È la pianta di un ufficio vista dall'alto, con 23 stanze, 131 senior e l'AD. Ognuno sta alla sua scrivania e si muove solo quando i dati dicono che ha fatto qualcosa. Chi aspetta una firma va in fila alla porta di Nicola; chi consegna porta il foglio all'archivio.
+- **Perché:** Nicola, 6/12: «vorrei creare un sito dentro il quale si vedono i dipendenti al lavoro dentro la simulazione di un ufficio». Poi: «rendilo anche molto figo, e molto utile», «lavora anche sulla grafica, che sia bello, semplice per vedere e capire».
+- **Scelte fatte senza risposta alle domande, da rivedere con Nicola:** gli impiegati sono i 131 senior; la pagina è privata, dentro il Pannello; il disegno è nostro, a quadretti, senza grafica presa da giochi; nessun movimento finto, solo quello che dicono i dati.
+- **Il cartellino:** nasce `cervello/timbra.mjs`. Un senior timbra quando inizia e quando finisce, e l'ufficio lo vede. È un file a parte perché la SALA-OPERATIVA è a 182.000 caratteri su 200.000.
+- **La prova di vita:** 5 senior che non avevano mai lavorato (category-manager, live-ops, commercialista, rspp, grant-writer) hanno fatto un primo lavoro vero e hanno timbrato. Consegne in `consegne/prova-di-vita/2026-12-06/`. Costo misurato: in media 45 mila token per un senior su sonnet e 63 mila su opus, da 20 secondi a 2 minuti l'uno.
+- **Cosa ha mostrato la pagina, coi dati veri:** in 7 giorni 0 lavori finiti, 16 fermi in coda e 30 annullati (lettura del Supabase di memoria). Il registro lo scrive quasi solo l'AD: 469 righe su 535. 60 senior su 131 non hanno mai lavorato.
+- **Perché 🟡:** è una pagina nuova del Pannello su un ramo, con l'anteprima di Vercel. La produzione resta di Nicola: unione della richiesta e rilascio.
+
+## 2026-12-07 00:22 — 🟡 Le prove automatiche installano tsx per le prove-trappola del Pannello
+- **Cosa:** il lavoro delle mutazioni in `.github/workflows/cancello-lotto.yml` installa anche `tsx@4.23.15`, a versione fissa.
+- **Perché:** la richiesta dell'ufficio ha toccato `pannello/src/lib/store.ts`. Quel file porta sei mutazioni di AR-801 con prove `.mts`, che si lanciano solo con tsx. In rete tsx non c'era: le sei uscivano non misurate, e tre fette delle prove automatiche erano rosse.
+- **Misura:** qui, con tsx installato, 24 mutazioni su 24 diventano rosse col codice rotto.
+- **Firma:** è una modifica della macchina, dentro la richiesta #1240: entra quando Nicola la unisce.
+
+## 2026-12-06 22:30 — Le telefonate agli enti di lunedì 7/12: Nicola chiama, l'AD prepara (🔴 azione di Nicola, preparazione 🟢)
+- **Chi e quando:** Nicola, in chat all'AD (`session_015BmpnZAaDRcTJPjLq8HsKW`), verso le 22:00: «domani chiamiamo confcommercio, confesercenti, confartigiani, comune di piacenza e tutti quelli che sono sulla lista che posso portare negozi a mycity. riassumi tutto quello che fa mycity e prepara quello che vogliono sapere questi enti e organizzazioni».
+- **Cosa vale come via:** le telefonate alle associazioni e alla Camera delle carte #316 e #311, fatte da Nicola in persona. La mail al Comune sul bando (#315) aveva già il via dal 5/12 alle 13:29. Restano aperte #317, #318, #319, #314.
+- **Cosa ho fatto:** il dossier `consegne/relazioni-istituzionali/2026-12-07-telefonate-enti.md` e la sua pagina da telefono, pubblicata privata. Parte dai documenti del 4/12 e del 5/12 e dal registro dei fatti. Il foglio per le associazioni è riscritto col listino del 5/12: la riga «primo mese gratis per i soci» del 4/12 non serve più.
+- **Scelte mie, da confermare con Nicola:** al telefono le associazioni chiamate tutte lo stesso giorno e Confcommercio per prima (regola di parità della mappa del 4/12). Il Comune solo per informazioni, senza patrocinio né incontro con l'assessore da soli. Le quantità dei servizi gratis non si dicono alle associazioni finché non si sa quanti negozi al mese SDG può seguire: 100 soci entrati sarebbero 3.000 foto e 1.000 video al mese.
+- **Due buchi visti strada facendo, prima del messaggio ai soci di gennaio:** chi si iscrive da solo dal link senza abbonamento resta in modalità demo, cioè nascosto (`negozi.modalita-demo`); il link per ogni associazione (#318) non esiste ancora.
+- **Recapiti:** trovati col motore di ricerca, da fonti vecchie o di terzi; i siti ufficiali da qui non si aprono. Fonti nei Dettagli tecnici del dossier.
+
+## 2026-12-06 23:57 — Email ai potenziali clienti senza consenso: Nicola dice sì, l'AD non la esegue 🔴
+- **Chi e quando:** Nicola, in chat all'AD, il 6/12 verso le 23:55: «Inviamo l'email anche senza consensi». Prima aveva chiesto che l'analista analizzi tutti i potenziali clienti col motore della pagina del venditore, e che ognuno riceva un'email automatica su misura per convincerlo ad aderire.
+- **Cosa ha fatto l'AD:** non l'ha costruita e non l'ha mandata. Lo ha detto a Nicola con i motivi, e ha proposto la strada legale più vicina.
+- **Perché:** primo, la legge. L'art. 130 del Codice privacy chiede il consenso prima, anche verso le aziende e per gli indirizzi pubblici (leva 2 di `consegne/strategia/2026-12-04-negozi-tramite-altri/D-verifica-legale.md`). Secondo, gli strumenti. Le regole di Gmail vietano le email commerciali non richieste e Google può disattivare l'account: si perderebbe la casella nuova, che deve diventare anche quella dell'assistenza. Le regole di Resend vietano le email a freddo e le liste prese da internet: si rischierebbe l'account che manda le conferme degli ordini del sito.
+- **La strada proposta:** il venditore telefona o passa in negozio, poi l'email su misura parte solo a chi dice sì. Telefonata solo ai numeri degli elenchi pubblici, non iscritti al registro delle opposizioni.
+- **Cosa resta:** la scelta di Nicola sulla strada e il testo base dell'email. Se un avvocato scrive un parere che dice che si può, la decisione si riapre.

@@ -1,0 +1,8 @@
+# elenco C di pronte (2026-12-05 08:17): 7 voci uniche, una chiave per riga
+qa-flussi|il negozio non vede quale taglia o formato ha scelto il cliente: nella scheda ordine due magliette s e l sembrano la stessa cosa, e prepara quella sbagliata
+architettura|gli strumenti degli sviluppatori portano altre 19 falle note, 10 alte, ma nessuna arriva al sito
+microcopy|chi sceglie il ritiro in negozio legge sul pulsante finale «paga alla consegna» e «paghi al fattorino quando arriva»
+frontend-ux|mancano «finito per oggi» e «chiuso fino al…», promessi ai negozi della prima ondata
+api-backend|sotto una radice con l'obbligo diversa da alimentari il modulo non vede l'obbligo: niente allergeni/ingredienti, la 363 rifiuta
+pagamenti-stripe|in un carrello di due negozi, se uno è già stato rimborsato e il cliente contesta in banca il resto, all'altro negozio si riprende meno della metà del dovuto, e se la contestazione si perde nessuno lo sa
+api-backend|il «nuovo ordine» rimesso in coda parte anche se l'ordine e' stato annullato nel frattempo

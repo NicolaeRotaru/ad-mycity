@@ -1,0 +1,45 @@
+# elenco D di pronte (2026-12-05 08:17): 44 voci uniche, una chiave per riga
+deploy-sre|il rilascio non applica le migrazioni: il codice nuovo arriva su un database vecchio
+deploy-sre|ogni unione su main pubblica in produzione senza aspettare la ci
+deploy-sre|la regola che dovrebbe fermare il codice rosso esiste su github ma è spenta, non guarda nessun ramo e aspetta un controllo che non esiste
+architettura|zod, resend, @sentry/nextjs, minimatch e glob, librerie che vanno nel sito, hanno 10 avvisi pubblici di npm audit (zod alto) che si chiudono solo con aggiornamenti che rompono
+deploy-sre|il pulsante delle migrazioni si ferma a metà se nel database c'è anche un solo ordine chiuso con la posizione del fattorino rimasta e senza fattorino
+deploy-sre|le foto nuove dei resi escono dalla copia delle foto che gira sempre
+deploy-sre|con il rilascio automatico acceso il ritorno indietro automatico non scatta quasi mai
+privacy-legale|la consegna è un incasso di mycity, ma per quei soldi non nasce nessun documento fiscale e i termini mandano il cliente a chiedere la fattura al negozio
+qa-flussi|chi chiede di cancellare l'account resta col profilo svuotato e l'account ancora vivo
+architettura|le schede degli agenti restano in n8n dopo la cancellazione dell'account
+architettura|senza la casella vera, l'unico recapito del titolare nell'informativa e nella cookie policy è il modulo web
+privacy-legale|l'informativa non dice quanto teniamo i messaggi dei contatti e della chat, e per l'email con l'iban scrive «finché non la cancelliamo»
+privacy-legale|il campo città della cassa è testo libero
+privacy-legale|le domande sotto i prodotti si pubblicano subito, non si possono segnalare una per una e nessuno può toglierle
+privacy-legale|i termini chiamano i tempi di consegna «stimati e non vincolanti», mentre in cassa il cliente sceglie la sua fascia oraria
+rls-database|senza la migrazione 999b la stessa ora della visita si dà a due attività
+api-backend|se nicola archivia un negozio che ha ordini pagati ancora aperti, il sito risponde «fatto» e nessuno prepara più quegli ordini: il negozio non può più entrare per accettarli o prepararli
+deploy-sre|sul sito vero manca la chiave della posta: il negozio non riceverà l'email del nuovo ordine e il cliente nessuna conferma
+rls-database|la migrazione 320 si blocca su un database con anche un solo negozio o fattorino respinto, e con lei restano fuori tutte le migrazioni che vengono dopo
+api-backend|con un ordinamento diverso dalla pertinenza, un errore di battitura nella ricerca dà zero risultati
+architettura|il codice pgrst204 su una colonna della 124 ora fa scattare il ripiego per tutti: con la cache dello schema di postgrest vecchia, la scrittura salta gross_total_cents anche a migrazione applicata
+architettura|la scrittura della contestazione vinta toglie il numero del tentativo del bonifico anche quando a mancare è solo la cache di postgrest
+architettura|due migrazioni citano una migrazione 426 sui profili che nel deposito non c'è
+architettura|il finto clienteavvisi è riscritto in quattro posti e la prova da 1033 righe mescola rotte, notte e una scansione del sorgente
+mobile-pwa|il manifest blocca l'app in verticale e non ha le schermate per la finestra d'installazione
+flussi-conversione|il negozio che si iscrive da solo dal sito ed è approvato resta nascosto ai clienti finché non paga un abbonamento, contro la regola che mycity è gratis, e il cruscotto lo chiama «negozio attivo»
+architettura|un negozio entrato gratis che poi prende un abbonamento tiene scheda e pagella aperte senza pagare
+architettura|ferie salvate con l'editor di prima su 3 giorni o meno: il negozio resta aperto a qualunque ora
+frontend-ux|in admin «contanti da ritirare» resta per sempre: manca «incassato» e il promemoria del mese
+frontend-ux|un tasso di conversione fra il 50% e il 99% resta verde anche se gonfiato dal consenso ai cookie
+frontend-ux|la pagina clienti del negozio mostra solo i nomi, senza contatti né esportazione, e consiglia offerte che non si possono mandare
+frontend-ux|il cliente legge «il tuo rider» e il negozio legge «cliente» al posto dei nomi, perché le due strade nuove per i nomi non esistono nel database vero
+performance|ogni pagina scarica due caratteri in corsivo che quasi nessuna pagina usa
+qa-flussi|il precarico proposto nel layout pesa su ogni pagina (costo dichiarato, da far decidere a chi lo applica)
+microcopy|la campanella «ordine pronto» e quella del ritiro dicono ancora «rider»; la pagina dell'ordine, la cassa e altre pagine del cliente pure
+sicurezza-auth|la registrazione non passa ancora dal server: niente freno sulle iscrizioni e niente verifica anti-robot
+qa-flussi|le email «ordine pronto» e «ordine consegnato» in produzione non partono mai: il grilletto che le accoda non c'è
+pagamenti-stripe|il webhook della carta non rifà il controllo della veloce (fattorini online, 8-21) quando arrivano i soldi
+qa-flussi|due veloci pagate con la carta nello stesso momento con un fattorino solo passano tutte e due
+qa-flussi|nel reclamo non si può allegare la foto del prodotto rotto, mentre nel reso sì
+qa-flussi|indirizzo, cap e città del profilo non si correggono più
+qa-flussi|il campanello del sito conta ancora gruppi e aggiornamenti d'ordine di chi li ha spenti
+qa-flussi|due regole diverse per il tetto del portiere sulla sessione
+qa-flussi|una migrazione che aggiunge una colonna non si può consegnare da sola: i tipi generati vanno rigenerati nello stesso commit

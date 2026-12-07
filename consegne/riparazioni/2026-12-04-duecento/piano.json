@@ -1,0 +1,2862 @@
+{
+  "casa": "sito",
+  "profilo": "tutto",
+  "creato": "2026-12-04 21:41",
+  "onde": [
+    {
+      "onda": 1,
+      "base": "aa6954b43ffa1b7f02044f0c3b88fd163b3a1398",
+      "creata": "2026-12-04 21:41",
+      "per_sessione": 16,
+      "candidate": [
+        "ai-endpoints|il filtro che toglie dalla scheda le promesse oltre l'abbonamento è spento sul premium e non capisce «a settimana»",
+        "api-backend|se nicola archivia un negozio che ha ordini pagati ancora aperti, il sito risponde «fatto» e nessuno prepara più quegli ordini: il negozio non può più entrare per accettarli o prepararli",
+        "api-backend|un ordine pagato con la carta, annullato e mai rimborsato, non fa suonare nessun allarme: il sorvegliante risponde «nessuna anomalia» mentre il cliente ha pagato per niente",
+        "api-backend|una pagina o una rotta che va in errore non entra nel conto degli errori: con sentry spento l'allarme degli errori del sito non suona, e la pagina di salute dice che li conta",
+        "architettura|il titolare conferma dal link un prezzo, ma l'ordine a sdg e la pagina dell'agente gli fanno ritirare quello vecchio",
+        "dati-analytics|se il controllo di resi e reclami non riesce, il pannello dei bonifici scrive «fermo: reclamo o contestazione» su ogni contante e dice a nicola che lunedì non c'è niente da versare, senza avvisarlo",
+        "flussi-conversione|nel link del preventivo il titolare conferma l'abbonamento senza leggere come si disdice né che resta il 10% sul venduto",
+        "flussi-conversione|il negozio che si iscrive da solo dal sito ed è approvato resta nascosto ai clienti finché non paga un abbonamento, contro la regola che mycity è gratis, e il cruscotto lo chiama «negozio attivo»",
+        "flussi-conversione|nella pagina dove il negozio sceglie l'abbonamento da 100, 200 o 300 euro non c'è scritto che resta il 10% sul venduto, anzi sembra tutto compreso",
+        "flussi-conversione|l'ospite che sceglie il ritiro in negozio e passa dall'accesso torna in cassa col ritiro tolto e 3 euro di consegna in più",
+        "flussi-conversione|il pulsante «categoria» del banner porta i clienti del negozio fra i prodotti di tutti gli altri negozi",
+        "flussi-conversione|la pagina di un abbonamento di sdg promette consegna, pagamento alla consegna, costo di consegna e reso in 14 giorni, come per una pagnotta",
+        "frontend-ux|sulla scheda prodotto compare il bollino dop, doc o igp appena la sigla è scritta da qualche parte nel testo: anche se parla del vino da abbinare, o se dice «non dop»",
+        "layout-responsive|sul telefono, quando apri la chat con un negozio, il campo per scrivere e il tasto invia restano sotto il bordo dello schermo",
+        "microcopy|il negoziante entrato gratis riapre il link e legge che l'abbonamento si paga in contanti",
+        "microcopy|su sette pagine, termini compresi, diciamo ai negozi «nessun canone finché non incassi», come se un canone arrivasse dopo il primo incasso, ma dal 2 dicembre stare su mycity è gratis",
+        "microcopy|la pagina guadagni dice due giorni diversi per il bonifico dei contanti: «quando la cassa del fattorino viene controllata» e, subito sotto, «ogni lunedì»",
+        "microcopy|chi sceglie il ritiro in negozio legge sul pulsante finale «paga alla consegna» e «paghi al fattorino quando arriva»",
+        "microcopy|il profilo dice al negozio in modalità demo che i suoi prodotti sono visibili, mentre la dashboard gli dice di no",
+        "microcopy|sulla pagina di un abbonamento di sdg il riquadro «venduto da» dice che il contratto è col negozio e che mycity gestisce pagamento e consegna",
+        "microcopy|prima del sì il sito promette «niente va online senza il tuo sì», ma il sito va online da solo appena è pronto",
+        "microcopy|il preventivo degli abbonamenti non dice mai che il 10% sul venduto resta: lo dice solo per chi sceglie «solo mycity»",
+        "microcopy|la bozza del sito mostra un indirizzo «.it» col nome del negozio e promette di comprarlo, ma il sito consegnato sta su un indirizzo di mycity o di vercel",
+        "pagamenti-stripe|accendendo le sponsorizzate si accende anche l'abbonamento della vetrina da 50 euro al mese, che il negozio paga in più sopra al base già pagato in contanti",
+        "pagamenti-stripe|in un carrello di due negozi, se uno è già stato rimborsato e il cliente contesta in banca il resto, all'altro negozio si riprende meno della metà del dovuto, e se la contestazione si perde nessuno lo sa",
+        "pagamenti-stripe|se dopo un rimborso parziale non si riesce a scrivere la quota del negozio, il negozio viene pagato per intero e nessuno lo sa; sui contanti l'avviso a nicola dice pure che la quota è già tolta",
+        "pagamenti-stripe|storno parziale di un bonifico al negozio: se il sito lo prende per totale nessuna prova se ne accorge, e il resto non si riprende più",
+        "privacy-legale|la scheda di un prodotto che nomina soltanto un ingrediente dop o un vino doc prende il bollino «dop» o «doc»: il cliente crede di comprare un prodotto a denominazione protetta, e il negozio rischia una sanzione per un marchio che non ha mai dichiarato",
+        "privacy-legale|la pulizia notturna cancella le foto della consegna e dei contanti dopo 90 giorni anche se c'è un reclamo ancora aperto, mentre l'informativa promette di tenerle fino alla chiusura della contestazione",
+        "privacy-legale|chi ha scritto una domanda sotto un prodotto se la vede togliere dopo una segnalazione senza ricevere né il motivo né come contestare",
+        "privacy-legale|il negozio che chiede di cancellare l'account mentre ha ancora un ordine o un bonifico aperto resta in attesa senza ricevere mai una spiegazione",
+        "privacy-legale|chi esercita il recesso dal sito non riceve nessuna conferma: l'email parte solo al negozio",
+        "qa-flussi|un ritiro pagato in contanti al banco e poi rimborsato lascia i soldi al negozio: nicola paga il cliente e nessuno riprende al negozio né la merce né la commissione",
+        "qa-flussi|se il pagamento con carta arriva negli ultimi secondi della riserva, il giro dei carrelli scaduti rimette il pezzo in vendita mentre l'ordine pagato sta nascendo, e l'ultimo pezzo si vende due volte",
+        "qa-flussi|al telefono la barra d'acquisto in fondo scrive «esaurito» su un prodotto con le taglie tutte disponibili, finché il cliente non sceglie la taglia",
+        "qa-flussi|se il cliente ha chiesto di cancellare l'account e ha ancora un ordine da consegnare, la cancellazione toglie indirizzo e telefono anche da quell'ordine, e il fattorino non sa più dove andare",
+        "qa-flussi|il negozio non vede quale taglia o formato ha scelto il cliente: nella scheda ordine due magliette s e l sembrano la stessa cosa, e prepara quella sbagliata",
+        "qa-flussi|chi ritira in negozio e paga in contanti al banco legge sulla pagina dell'ordine «paghi al fattorino alla consegna», anche quando l'ordine è pronto in negozio",
+        "qa-flussi|nelle contestazioni carta i conti del fattorino non hanno prove: si toglie il controllo contro il doppio storno e 578 file restano verdi",
+        "qa-flussi|su un pagamento arrivato a carrello scaduto o con fascia persa, il «non rimborsare se l’ordine è già nato» non ha prove in 2 posti",
+        "qa-flussi|se cade il filtro sul cliente stripe, una fattura d'abbonamento non pagata segna «in ritardo» e avvisa tutti i profili: nessuna prova lo vede",
+        "rls-database|rilanciare le semine 005 e 007, che si dicono rieseguibili, stacca dal negozio mycity i suoi prodotti e i suoi ordini e cancella le quadrature dei contanti del fattorino",
+        "rls-database|la migrazione 320 si blocca su un database con anche un solo negozio o fattorino respinto, e con lei restano fuori tutte le migrazioni che vengono dopo",
+        "stati-ui|un banner senza foto si salva e si vede nell'anteprima, ma sulla vetrina vera non compare niente",
+        "stati-ui|nel giorno in cui il negozio ha scritto «chiuso», la copertina della vetrina e le schede dei negozi dicono comunque «aperto ora»",
+        "stati-ui|il negoziante legge «sito salvato!» ma il sito del suo negozio torna quello di partenza: spariscono pagine, menu e tema",
+        "frontend-ux|in «dati del negozio» la partita iva si chiede due volte quando manca e il modulo dei bonifici non vede quella appena salvata",
+        "frontend-ux|il titolo della pagina dice «profilo negozio» mentre la voce del menu in verifica dice «dati del negozio»",
+        "frontend-ux|col pagamento dell'abbonamento fallito il negozio in verifica riceve un link all'aiuto che per lui è chiuso",
+        "api-backend|il modulo /sell accetta la partita iva «00000000000» che poi l'approvazione rifiuta",
+        "api-backend|se la partita iva entra dal modulo dei bonifici l'avviso a nicola dice «dati fiscali cambiati» e non se il negozio si può approvare",
+        "qa-flussi|con due schede aperte il credito mycity si spende nella prima, e la seconda ordina mostrando ancora lo sconto del credito",
+        "qa-flussi|gli orari dei negozi non conoscono i festivi: a natale e al patrono la cassa vende consegne come in un giorno qualunque",
+        "qa-flussi|nel reclamo non si può allegare la foto del prodotto rotto, mentre nel reso sì",
+        "privacy-legale|nel riquadro «venduto da» il cliente non trova l'email del negozio",
+        "privacy-legale|i termini chiamano i tempi di consegna «stimati e non vincolanti», mentre in cassa il cliente sceglie la sua fascia oraria",
+        "flussi-conversione|nel pannello del negozio non c'è un posto dove vedere e approvare le anteprime",
+        "deploy-sre|sul sito vero manca la chiave della posta: il negozio non riceverà l'email del nuovo ordine e il cliente nessuna conferma",
+        "deploy-sre|il pulsante delle migrazioni si ferma a metà se nel database c'è anche un solo ordine chiuso con la posizione del fattorino rimasta e senza fattorino",
+        "deploy-sre|manca il tasto per fermare tutti gli ordini in un colpo: oggi si può solo sospendere il negozio, e il fornaio riceve un avviso brusco",
+        "deploy-sre|la notifica sul telefono per un nuovo ordine arriva fino a 5 minuti dopo, non in pochi secondi",
+        "privacy-legale|la consegna è un incasso di mycity, ma per quei soldi non nasce nessun documento fiscale e i termini mandano il cliente a chiedere la fattura al negozio",
+        "privacy-legale|le domande sotto i prodotti si pubblicano subito, non si possono segnalare una per una e nessuno può toglierle",
+        "privacy-legale|i nomi di sedici account cancellati restano nel registro delle azioni",
+        "privacy-legale|l'informativa non dice quanto teniamo i messaggi dei contatti e della chat, e per l'email con l'iban scrive «finché non la cancelliamo»",
+        "privacy-legale|chi cancella l'account da negozio o da fattorino lascia aperto il suo conto stripe collegato, e noi perdiamo il codice per chiuderlo",
+        "qa-flussi|due ordini dello stesso carrello possono finire a due fattorini diversi, e il secondo fa un viaggio intero per 1 euro",
+        "qa-flussi|il nome scritto alla registrazione si perde e il profilo resta senza nome",
+        "sicurezza-auth|la registrazione non passa ancora dal server: niente freno sulle iscrizioni e niente verifica anti-robot",
+        "sicurezza-auth|il freno contro chi prova mille password vale per ogni copia del sito, perché manca il contatore condiviso",
+        "frontend-ux|mancano «finito per oggi» e «chiuso fino al…», promessi ai negozi della prima ondata",
+        "frontend-ux|il cliente legge «il tuo rider» e il negozio legge «cliente» al posto dei nomi, perché le due strade nuove per i nomi non esistono nel database vero",
+        "qa-flussi|l'interruttore online/offline e le zone preferite del fattorino non cambiano niente: gli avvisi arrivano a tutti",
+        "privacy-legale|il sito non dice chi c'è dietro: niente nome, sede, partita iva né pec, il titolare risulta solo «mycity»",
+        "privacy-legale|il sito suggerisce di cercare il vino ma non controlla mai i 18 anni: non lo chiede all'iscrizione, non lo segnala sul prodotto e non lo fa verificare alla consegna",
+        "privacy-legale|sugli alimenti confezionati il peso netto è facoltativo e il prezzo al chilo non compare mai",
+        "frontend-ux|le pagine di prodotti, negozi e categorie che non esistono rispondono «tutto ok» invece di «non trovato»",
+        "frontend-ux|la pagina clienti del negozio mostra solo i nomi, senza contatti né esportazione, e consiglia offerte che non si possono mandare",
+        "deploy-sre|la regola che dovrebbe fermare il codice rosso esiste su github ma è spenta, non guarda nessun ramo e aspetta un controllo che non esiste",
+        "deploy-sre|il giorno del lancio un errore del sito non lo vede nessuno: il registratore degli errori è spento e l'unico allarme dipende dalla chiave che manca",
+        "deploy-sre|il negozio di prova è ancora pubblico: su google, nella mappa del sito e nel conteggio dei negozi",
+        "pagamenti-stripe|il codice sconto di mycity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18",
+        "dati-analytics|gli ordini annullati o rimborsati restano venduti per sempre in google analytics e posthog",
+        "architettura|gli strumenti degli sviluppatori portano altre 19 falle note, 10 alte, ma nessuna arriva al sito",
+        "performance|ogni pagina scarica due caratteri in corsivo che quasi nessuna pagina usa",
+        "performance|quasi tutte le pagine del sito nascono vuote e le riempie il browser con chiamate al database, non solo la home e la scheda prodotto",
+        "qa-flussi|chi chiede di cancellare l'account resta col profilo svuotato e l'account ancora vivo",
+        "qa-flussi|le email «ordine pronto» e «ordine consegnato» in produzione non partono mai: il grilletto che le accoda non c'è",
+        "deploy-sre|ogni unione su main pubblica in produzione senza aspettare la ci",
+        "coerenza-brand|la scala tipografica è aggirata 330 volte con misure a mano",
+        "coerenza-brand|la primitiva card è usata in 10 file, mentre 141 card sono ridisegnate a mano con quattro raggi diversi",
+        "tipografia|con un solo elemento il sito scrive «1 negozi», «1 articoli», «1 ordini», «1 giorni fa»: il plurale è fisso",
+        "tipografia|la scala delle dimensioni del testo viene scavalcata circa trecentotrenta volte",
+        "mobile-pwa|il manifest blocca l'app in verticale e non ha le schermate per la finestra d'installazione",
+        "microcopy|nella campanella metà degli avvisi comincia con una faccina e metà no",
+        "performance|le pagine che vendono si disegnano solo nel browser, e il preload della prima foto non serve a niente",
+        "deploy-sre|il rilascio non applica le migrazioni: il codice nuovo arriva su un database vecchio",
+        "api-backend|il cron degli ordini scaduti ricopia la logica di annullo invece di usare annullaerimborsa",
+        "architettura|audit_logs, il registro delle azioni amministrative, diventa il lucchetto delle email, scritto fuori da lib/audit.ts e dal catalogo",
+        "architettura|il finto clienteavvisi è riscritto in quattro posti e la prova da 1033 righe mescola rotte, notte e una scansione del sorgente",
+        "architettura|senza la casella vera, l'unico recapito del titolare nell'informativa e nella cookie policy è il modulo web",
+        "pagamenti-stripe|se il credito mycity copre quasi tutto l ordine annullato, la differenza della consegna non viene tolta da nessuna parte",
+        "architettura|il codice pgrst204 su una colonna della 124 ora fa scattare il ripiego per tutti: con la cache dello schema di postgrest vecchia, la scrittura salta gross_total_cents anche a migrazione applicata",
+        "pagamenti-stripe|ordine coperto dal credito e pagato con la carta: al cliente tornano 2 € in più e la frutta resta incassata a 13 €",
+        "frontend-ux|la pagina di richiesta reso accetta il ripensamento anche su ordini di pane",
+        "architettura|da controllare sui dati: un negozio che oggi ha salvato 7 giorni vuoti diventa chiuso sempre appena esce la modifica",
+        "architettura|ferie salvate con l'editor di prima su 3 giorni o meno: il negozio resta aperto a qualunque ora",
+        "pagamenti-stripe|il webhook della carta non rifà il controllo della veloce (fattorini online, 8-21) quando arrivano i soldi",
+        "rls-database|manca la colonna della scadenza del documento d'identità: si può controllare solo patente e polizza",
+        "deploy-sre|con il rilascio automatico acceso il ritorno indietro automatico non scatta quasi mai",
+        "qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito",
+        "qa-flussi|il modulo contatti e la porta cancella account giudicano support_email in due modi",
+        "qa-flussi|indirizzo, cap e città del profilo non si correggono più",
+        "qa-flussi|due regole diverse per il tetto del portiere sulla sessione",
+        "privacy-legale|il campo città della cassa è testo libero",
+        "deploy-sre|nessuna pagina admin mostra la configurazione mancante (chiave di servizio, dati del titolare)",
+        "privacy-legale|una recensione segnalata come falsa non si può accogliere né togliere",
+        "frontend-ux|lo scheletro del negozio impedisce il 404 vero sulle pagine dei negozi anche senza lo scheletro della radice",
+        "qa-flussi|il precarico proposto nel layout pesa su ogni pagina (costo dichiarato, da far decidere a chi lo applica)",
+        "architettura|la scrittura della contestazione vinta toglie il numero del tentativo del bonifico anche quando a mancare è solo la cache di postgrest",
+        "immagini-media|next.config.js ammette ancora le immagini di placehold.co, che il sito non usa più",
+        "privacy-legale|il link «ho già un account» lascia nome, indirizzo e telefono nel browser senza scadenza",
+        "architettura|due migrazioni citano una migrazione 426 sui profili che nel deposito non c'è",
+        "qa-flussi|le prove unitarie montano i componenti con react 18.3.1, ma il sito gira con il react 19.2 di next",
+        "architettura|zod, resend, @sentry/nextjs, minimatch e glob, librerie che vanno nel sito, hanno 10 avvisi pubblici di npm audit (zod alto) che si chiudono solo con aggiornamenti che rompono",
+        "frontend-ux|altri percorsi di facebook non elencati possono essere salvati come nome del profilo",
+        "deploy-sre|l'avviso «registratore degli errori acceso solo sul server» resta finché non si rifà il deploy",
+        "frontend-ux|un tasso di conversione fra il 50% e il 99% resta verde anche se gonfiato dal consenso ai cookie",
+        "api-backend|la chiave di cifratura del link di disiscrizione si ricava con lo stesso calcolo usato per firmare i link vecchi",
+        "qa-flussi|il fattorino nuovo non può finire l'iscrizione: la pagina dei documenti lo tiene fuori finché non è approvato",
+        "architettura|il conto della cassa riceve ancora le coordinate di negozio e consegna, che non entrano più in nessun conto",
+        "qa-flussi|una migrazione che aggiunge una colonna non si può consegnare da sola: i tipi generati vanno rigenerati nello stesso commit",
+        "microcopy|la campanella «ordine pronto» e quella del ritiro dicono ancora «rider»; la pagina dell'ordine, la cassa e altre pagine del cliente pure",
+        "qa-flussi|due veloci pagate con la carta nello stesso momento con un fattorino solo passano tutte e due",
+        "qa-flussi|un negozio che chiude solo uno o due giorni resta «sempre aperto» negli altri",
+        "qa-flussi|il reso di un solo articolo: il cliente vede il prezzo pieno della riga, il negozio si vede proporre la riga meno la sua parte di sconto",
+        "qa-flussi|il campanello del sito conta ancora gruppi e aggiornamenti d'ordine di chi li ha spenti",
+        "qa-flussi|l'avviso «prezzo cambiato» di carrello e cassa perde molti cambi veri di un centesimo",
+        "qa-flussi|gli indirizzi salvati in rubrica prima della correzione tengono le coordinate sbagliate e la cassa li usa per primi",
+        "architettura|le schede degli agenti restano in n8n dopo la cancellazione dell'account",
+        "pagamenti-stripe|col pagamento online acceso il «sì» sblocca ancora in contanti e la cassa rifiuta",
+        "frontend-ux|in admin «contanti da ritirare» resta per sempre: manca «incassato» e il promemoria del mese",
+        "rls-database|senza la migrazione 999b la stessa ora della visita si dà a due attività",
+        "architettura|un voto detto senza la parola «google» passa il controllo comune delle frasi",
+        "architettura|il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona",
+        "architettura|il campo «canali e tono» scritto dall'ad non è confrontato col listino",
+        "qa-flussi|il pulsante tondo «tu» dell'amministratore copre la parte destra di «vai alla cassa» e «aggiungi al carrello»",
+        "frontend-ux|nei menu che devono scorrere la riga «cambia account» scende quando si apre la finestra",
+        "frontend-ux|le prove non si accorgono se l'attesa dopo l'apertura della finestra scende a 100 ms",
+        "frontend-ux|l'attesa di 377 ms dopo l'apertura vale anche per i clic dati con la tastiera",
+        "frontend-ux|il riquadro della dashboard promette la vetrina a chi ha scelto solo i servizi",
+        "frontend-ux|prima della migrazione 999zm il «sì» con abbonamento del venditore non si vede fermo sul link",
+        "architettura|un negozio entrato gratis che poi prende un abbonamento tiene scheda e pagella aperte senza pagare",
+        "architettura|un negozio entrato con «solo mycity» che poi prende un abbonamento resta segnato «gratis»: alla disdetta la vetrina resta visibile",
+        "qa-flussi|l'allarme sul fattorino che non ritira conta da quando l'ordine è pronto, non da quando lui l'ha preso",
+        "api-backend|l'avviso agli amministratori dice «avvisa tu il destinatario» anche quando l'email è già in coda",
+        "api-backend|un messaggio segnalato non si può accogliere né togliere dal pannello",
+        "api-backend|con la posta spenta l'avviso in coda perde la chiave di idempotenza: due invii dello stesso avviso diventano due email",
+        "microcopy|la campanella della posta spenta dice ancora «avvisa tu il negozio», ma ora l'email arriva fino a 3 giorni dopo",
+        "pagamenti-stripe|il debito non si registra quando lo storno di un bonifico stripe già partito non riesce",
+        "pagamenti-stripe|ordine held già pagato a mano senza segnare «bonifico fatto»: il sito non lo vede",
+        "api-backend|se la coda della posta non accetta la riga, nessun amministratore lo sa",
+        "api-backend|il «nuovo ordine» rimesso in coda parte anche se l'ordine e' stato annullato nel frattempo",
+        "qa-flussi|il gps usato mentre «cerca» lavora non è coperto dalle prove: togliere il suo conteggio lascia verdi i test",
+        "qa-flussi|la prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma in (...)",
+        "api-backend|sotto una radice con l'obbligo diversa da alimentari il modulo non vede l'obbligo: niente allergeni/ingredienti, la 363 rifiuta",
+        "api-backend|il riassunto ai delle recensioni ignora l'errore di lettura e risponde come se non ci fossero recensioni",
+        "deploy-sre|le foto nuove dei resi escono dalla copia delle foto che gira sempre",
+        "api-backend|l'avviso della posta spenta dice «è in coda» anche quando la scrittura in email_queue è fallita",
+        "api-backend|con la posta spenta, la campanella del contante scrive «l'email «email «nuovo ordine» al negozio»»",
+        "frontend-ux|la scheda della chat spegne applica su un alimento vecchio se la proposta nomina una sottocategoria che il server ignora",
+        "api-backend|la pagella del negozio conta le recensioni nascoste: legge col client di servizio senza filtro",
+        "frontend-ux|un amministratore collegato vede le recensioni nascoste nella pagina del prodotto, e anche nella media",
+        "api-backend|il riassunto delle recensioni prende le ultime n righe prima di togliere le nascoste: ne usa meno del previsto",
+        "api-backend|se lo staff accoglie due volte, l'autore riceve due avvisi e la data di quando è stata nascosta si perde",
+        "frontend-ux|chi ha la recensione nascosta rivede il modulo per recensire e poi riceve «hai già recensito»",
+        "api-backend|con un ordinamento diverso dalla pertinenza, un errore di battitura nella ricerca dà zero risultati"
+      ],
+      "sessioni": {
+        "R01": {
+          "tema": "deploy-sre",
+          "voci": [
+            {
+              "id": "R01-001",
+              "chiave": "deploy-sre|il rilascio non applica le migrazioni: il codice nuovo arriva su un database vecchio",
+              "gravita": "bloccante",
+              "titolo": "Il rilascio non applica le migrazioni: il codice nuovo arriva su un database vecchio",
+              "file": [
+                ".github/workflows/deploy-dopo-ci.yml",
+                ".github/workflows/ci.yml",
+                "package.json"
+              ]
+            },
+            {
+              "id": "R01-002",
+              "chiave": "deploy-sre|ogni unione su main pubblica in produzione senza aspettare la ci",
+              "gravita": "bloccante",
+              "titolo": "Ogni unione su main pubblica in produzione senza aspettare la CI",
+              "file": [
+                ".github/workflows/deploy-dopo-ci.yml",
+                "vercel.json"
+              ]
+            },
+            {
+              "id": "R01-003",
+              "chiave": "deploy-sre|la regola che dovrebbe fermare il codice rosso esiste su github ma è spenta, non guarda nessun ramo e aspetta un controllo che non esiste",
+              "gravita": "grave",
+              "titolo": "La regola che dovrebbe fermare il codice rosso esiste su GitHub ma è spenta, non guarda nessun ramo e aspetta un controllo che non esiste",
+              "file": [
+                "vercel.json",
+                ".github/workflows/deploy-dopo-ci.yml"
+              ]
+            },
+            {
+              "id": "R01-004",
+              "chiave": "architettura|zod, resend, @sentry/nextjs, minimatch e glob, librerie che vanno nel sito, hanno 10 avvisi pubblici di npm audit (zod alto) che si chiudono solo con aggiornamenti che rompono",
+              "gravita": "minore",
+              "titolo": "zod, resend, @sentry/nextjs, minimatch e glob, librerie che vanno nel sito, hanno 10 avvisi pubblici di npm audit (zod alto) che si chiudono solo con aggiornamenti che rompono",
+              "file": [
+                "package.json"
+              ]
+            },
+            {
+              "id": "R01-005",
+              "chiave": "deploy-sre|la notifica sul telefono per un nuovo ordine arriva fino a 5 minuti dopo, non in pochi secondi",
+              "gravita": "minore",
+              "titolo": "La notifica sul telefono per un nuovo ordine arriva fino a 5 minuti dopo, non in pochi secondi",
+              "file": [
+                "app/api/cron/send-push/route.ts"
+              ]
+            },
+            {
+              "id": "R01-006",
+              "chiave": "deploy-sre|il negozio di prova è ancora pubblico: su google, nella mappa del sito e nel conteggio dei negozi",
+              "gravita": "minore",
+              "titolo": "Il negozio di prova è ancora pubblico: su Google, nella mappa del sito e nel conteggio dei negozi",
+              "file": [
+                "app/sitemap.ts",
+                "app/about/page.tsx"
+              ]
+            },
+            {
+              "id": "R01-007",
+              "chiave": "deploy-sre|nessuna pagina admin mostra la configurazione mancante (chiave di servizio, dati del titolare)",
+              "gravita": "minore",
+              "titolo": "Nessuna pagina admin mostra la configurazione mancante (chiave di servizio, dati del titolare)",
+              "file": [
+                "lib/health/checks.ts"
+              ]
+            },
+            {
+              "id": "R01-008",
+              "chiave": "deploy-sre|il pulsante delle migrazioni si ferma a metà se nel database c'è anche un solo ordine chiuso con la posizione del fattorino rimasta e senza fattorino",
+              "gravita": "minore",
+              "titolo": "Il pulsante delle migrazioni si ferma a metà se nel database c'è anche un solo ordine chiuso con la posizione del fattorino rimasta e senza fattorino",
+              "file": [
+                "migrations/191_la_posizione_non_si_scrive_su_un_ordine_chiuso.sql",
+                "migrations/127_minori_22_agosto.sql",
+                "migrations/179_l_interruttore_sull_ordine_non_si_accende_da_fuori.sql",
+                "tests/sql/harness/migrazione-su-database-pieno.sh"
+              ]
+            },
+            {
+              "id": "R01-009",
+              "chiave": "deploy-sre|le foto nuove dei resi escono dalla copia delle foto che gira sempre",
+              "gravita": "minore",
+              "titolo": "Le foto nuove dei resi escono dalla copia delle foto che gira sempre",
+              "file": [
+                "scripts/copia-foto.mjs",
+                "docs/backup-restore.md"
+              ]
+            },
+            {
+              "id": "R01-010",
+              "chiave": "deploy-sre|con il rilascio automatico acceso il ritorno indietro automatico non scatta quasi mai",
+              "gravita": "minore",
+              "titolo": "Con il rilascio automatico acceso il ritorno indietro automatico non scatta quasi mai",
+              "file": [
+                "vercel.json"
+              ]
+            },
+            {
+              "id": "R01-011",
+              "chiave": "qa-flussi|le prove unitarie montano i componenti con react 18.3.1, ma il sito gira con il react 19.2 di next",
+              "gravita": "minore",
+              "titolo": "Le prove unitarie montano i componenti con React 18.3.1, ma il sito gira con il React 19.2 di Next",
+              "file": [
+                "package.json",
+                "vitest.config.ts"
+              ]
+            }
+          ],
+          "file": [
+            ".github/workflows/ci.yml",
+            ".github/workflows/deploy-dopo-ci.yml",
+            "app/about/page.tsx",
+            "app/api/cron/send-push/route.ts",
+            "app/sitemap.ts",
+            "docs/backup-restore.md",
+            "lib/health/checks.ts",
+            "package.json",
+            "scripts/copia-foto.mjs",
+            "vercel.json",
+            "vitest.config.ts"
+          ],
+          "migrazioni": [
+            1000,
+            1009
+          ]
+        },
+        "R02": {
+          "tema": "privacy-legale",
+          "voci": [
+            {
+              "id": "R02-001",
+              "chiave": "privacy-legale|il sito non dice chi c'è dietro: niente nome, sede, partita iva né pec, il titolare risulta solo «mycity»",
+              "gravita": "bloccante",
+              "titolo": "Il sito non dice chi c'è dietro: niente nome, sede, partita IVA né PEC, il titolare risulta solo «MyCity»",
+              "file": [
+                "lib/legal/titolare.ts",
+                "app/privacy/page.tsx",
+                "app/terms/page.tsx",
+                "components/Footer.tsx"
+              ]
+            },
+            {
+              "id": "R02-002",
+              "chiave": "microcopy|su sette pagine, termini compresi, diciamo ai negozi «nessun canone finché non incassi», come se un canone arrivasse dopo il primo incasso, ma dal 2 dicembre stare su mycity è gratis",
+              "gravita": "grave",
+              "titolo": "Su sette pagine, Termini compresi, diciamo ai negozi «nessun canone finché non incassi», come se un canone arrivasse dopo il primo incasso, ma dal 2 dicembre stare su MyCity è gratis",
+              "file": [
+                "app/seller/earnings/commissione.ts",
+                "app/come-funziona/page.tsx",
+                "app/terms/page.tsx",
+                "app/sell/layout.tsx",
+                "components/SellerApplicationForm.tsx"
+              ]
+            },
+            {
+              "id": "R02-003",
+              "chiave": "microcopy|la pagina guadagni dice due giorni diversi per il bonifico dei contanti: «quando la cassa del fattorino viene controllata» e, subito sotto, «ogni lunedì»",
+              "gravita": "grave",
+              "titolo": "La pagina Guadagni dice due giorni diversi per il bonifico dei contanti: «quando la cassa del fattorino viene controllata» e, subito sotto, «ogni lunedì»",
+              "file": [
+                "app/seller/earnings/page.tsx",
+                "app/seller/earnings/commissione.ts"
+              ]
+            },
+            {
+              "id": "R02-004",
+              "chiave": "pagamenti-stripe|accendendo le sponsorizzate si accende anche l'abbonamento della vetrina da 50 euro al mese, che il negozio paga in più sopra al base già pagato in contanti",
+              "gravita": "grave",
+              "titolo": "Accendendo le sponsorizzate si accende anche l'abbonamento della vetrina da 50 euro al mese, che il negozio paga in più sopra al Base già pagato in contanti",
+              "file": [
+                "lib/funzioni-al-lancio.ts",
+                "app/api/seller/subscription/checkout/route.ts",
+                "app/seller/earnings/commissione.ts",
+                "app/api/sponsored/checkout/route.ts",
+                "app/seller/promote/page.tsx",
+                "components/seller/SubscriptionBanner.tsx"
+              ]
+            },
+            {
+              "id": "R02-005",
+              "chiave": "privacy-legale|il negozio che chiede di cancellare l'account mentre ha ancora un ordine o un bonifico aperto resta in attesa senza ricevere mai una spiegazione",
+              "gravita": "grave",
+              "titolo": "Il negozio che chiede di cancellare l'account mentre ha ancora un ordine o un bonifico aperto resta in attesa senza ricevere mai una spiegazione",
+              "file": [
+                "app/api/cron/process-deletions/route.ts",
+                "lib/cron-cancellazioni.ts",
+                "migrations/572_la_cancellazione_aspetta_gli_ordini_aperti_del_negozio.sql",
+                "app/api/account/delete/route.ts"
+              ]
+            },
+            {
+              "id": "R02-006",
+              "chiave": "privacy-legale|chi ha scritto una domanda sotto un prodotto se la vede togliere dopo una segnalazione senza ricevere né il motivo né come contestare",
+              "gravita": "grave",
+              "titolo": "Chi ha scritto una domanda sotto un prodotto se la vede togliere dopo una segnalazione senza ricevere né il motivo né come contestare",
+              "file": [
+                "app/api/segnalazioni/esito/comunica.ts",
+                "app/admin/segnalazioni/page.tsx",
+                "app/api/segnalazioni/route.ts"
+              ]
+            },
+            {
+              "id": "R02-007",
+              "chiave": "privacy-legale|la consegna è un incasso di mycity, ma per quei soldi non nasce nessun documento fiscale e i termini mandano il cliente a chiedere la fattura al negozio",
+              "gravita": "grave",
+              "titolo": "La consegna è un incasso di MyCity, ma per quei soldi non nasce nessun documento fiscale e i Termini mandano il cliente a chiedere la fattura al negozio",
+              "file": [
+                "app/terms/page.tsx"
+              ]
+            },
+            {
+              "id": "R02-008",
+              "chiave": "privacy-legale|la pulizia notturna cancella le foto della consegna e dei contanti dopo 90 giorni anche se c'è un reclamo ancora aperto, mentre l'informativa promette di tenerle fino alla chiusura della contestazione",
+              "gravita": "grave",
+              "titolo": "La pulizia notturna cancella le foto della consegna e dei contanti dopo 90 giorni anche se c'è un reclamo ancora aperto, mentre l'informativa promette di tenerle fino alla chiusura della contestazione",
+              "file": [
+                "lib/privacy/potature-ritenzione.ts",
+                "migrations/999zd_il_turno_della_cancellazione_e_la_quarta_prova.sql",
+                "app/privacy/page.tsx",
+                "app/api/disputes/route.ts"
+              ]
+            },
+            {
+              "id": "R02-009",
+              "chiave": "qa-flussi|chi chiede di cancellare l'account resta col profilo svuotato e l'account ancora vivo",
+              "gravita": "grave",
+              "titolo": "Chi chiede di cancellare l'account resta col profilo svuotato e l'account ancora vivo",
+              "file": [
+                "lib/account/cancellazione.ts",
+                "app/api/cron/process-deletions/route.ts",
+                "migrations/114_hardening_radiografia.sql",
+                "migrations/040_account_deletion_cooldown.sql"
+              ]
+            },
+            {
+              "id": "R02-010",
+              "chiave": "api-backend|un messaggio segnalato non si può accogliere né togliere dal pannello",
+              "gravita": "minore",
+              "titolo": "Un messaggio segnalato non si può accogliere né togliere dal pannello",
+              "file": [
+                "app/admin/segnalazioni/page.tsx",
+                "app/api/segnalazioni/route.ts"
+              ]
+            },
+            {
+              "id": "R02-011",
+              "chiave": "architettura|le schede degli agenti restano in n8n dopo la cancellazione dell'account",
+              "gravita": "minore",
+              "titolo": "Le schede degli agenti restano in n8n dopo la cancellazione dell'account",
+              "file": [
+                "lib/account/cancellazione.ts"
+              ]
+            },
+            {
+              "id": "R02-012",
+              "chiave": "architettura|senza la casella vera, l'unico recapito del titolare nell'informativa e nella cookie policy è il modulo web",
+              "gravita": "minore",
+              "titolo": "Senza la casella vera, l'unico recapito del titolare nell'informativa e nella cookie policy è il modulo web",
+              "file": [
+                "lib/legal/titolare.ts",
+                "app/privacy/page.tsx",
+                "app/cookies/page.tsx"
+              ]
+            },
+            {
+              "id": "R02-013",
+              "chiave": "privacy-legale|una recensione segnalata come falsa non si può accogliere né togliere",
+              "gravita": "minore",
+              "titolo": "Una recensione segnalata come falsa non si può accogliere né togliere",
+              "file": [
+                "app/api/segnalazioni/route.ts"
+              ]
+            },
+            {
+              "id": "R02-014",
+              "chiave": "privacy-legale|l'informativa non dice quanto teniamo i messaggi dei contatti e della chat, e per l'email con l'iban scrive «finché non la cancelliamo»",
+              "gravita": "minore",
+              "titolo": "L'informativa non dice quanto teniamo i messaggi dei Contatti e della chat, e per l'email con l'IBAN scrive «finché non la cancelliamo»",
+              "file": [
+                "app/privacy/page.tsx",
+                "lib/privacy/potature-ritenzione.ts",
+                "lib/privacy/iban-per-email.ts"
+              ]
+            },
+            {
+              "id": "R02-015",
+              "chiave": "privacy-legale|il campo città della cassa è testo libero",
+              "gravita": "minore",
+              "titolo": "Il campo città della cassa è testo libero",
+              "file": [
+                "components/checkout/ShippingAddressForm.tsx"
+              ]
+            },
+            {
+              "id": "R02-016",
+              "chiave": "privacy-legale|le domande sotto i prodotti si pubblicano subito, non si possono segnalare una per una e nessuno può toglierle",
+              "gravita": "minore",
+              "titolo": "Le domande sotto i prodotti si pubblicano subito, non si possono segnalare una per una e nessuno può toglierle",
+              "file": [
+                "components/ProductQA.tsx"
+              ]
+            }
+          ],
+          "file": [
+            "app/admin/segnalazioni/page.tsx",
+            "app/api/account/delete/route.ts",
+            "app/api/cron/process-deletions/route.ts",
+            "app/api/disputes/route.ts",
+            "app/api/segnalazioni/esito/comunica.ts",
+            "app/api/segnalazioni/route.ts",
+            "app/api/seller/subscription/checkout/route.ts",
+            "app/api/sponsored/checkout/route.ts",
+            "app/come-funziona/page.tsx",
+            "app/cookies/page.tsx",
+            "app/privacy/page.tsx",
+            "app/sell/layout.tsx",
+            "app/seller/earnings/commissione.ts",
+            "app/seller/earnings/page.tsx",
+            "app/seller/promote/page.tsx",
+            "app/terms/page.tsx",
+            "components/Footer.tsx",
+            "components/ProductQA.tsx",
+            "components/SellerApplicationForm.tsx",
+            "components/checkout/ShippingAddressForm.tsx",
+            "components/seller/SubscriptionBanner.tsx",
+            "lib/account/cancellazione.ts",
+            "lib/cron-cancellazioni.ts",
+            "lib/funzioni-al-lancio.ts",
+            "lib/legal/titolare.ts",
+            "lib/privacy/iban-per-email.ts",
+            "lib/privacy/potature-ritenzione.ts",
+            "migrations/999zd_il_turno_della_cancellazione_e_la_quarta_prova.sql"
+          ],
+          "migrazioni": [
+            1010,
+            1019
+          ]
+        },
+        "R03": {
+          "tema": "ai-endpoints",
+          "voci": [
+            {
+              "id": "R03-001",
+              "chiave": "ai-endpoints|il filtro che toglie dalla scheda le promesse oltre l'abbonamento è spento sul premium e non capisce «a settimana»",
+              "gravita": "grave",
+              "titolo": "Il filtro che toglie dalla scheda le promesse oltre l'abbonamento è spento sul Premium e non capisce «a settimana»",
+              "file": [
+                "lib/agenti/scheda.ts",
+                "lib/agenzia/ordine-sdg.ts",
+                "lib/agenti/attivita.ts"
+              ]
+            },
+            {
+              "id": "R03-002",
+              "chiave": "architettura|il titolare conferma dal link un prezzo, ma l'ordine a sdg e la pagina dell'agente gli fanno ritirare quello vecchio",
+              "gravita": "grave",
+              "titolo": "Il titolare conferma dal link un prezzo, ma l'ordine a SDG e la pagina dell'agente gli fanno ritirare quello vecchio",
+              "file": [
+                "lib/agenzia/abbonamento-contanti.ts",
+                "lib/agenzia/ordine-sdg.ts",
+                "app/preventivo/[codice]/page.tsx",
+                "lib/agenti/passi-di-sdg.ts",
+                "lib/agenzia/preventivo-col-codice.ts",
+                "tests/unit/agenzia/l-ordine-di-servizio-arriva-a-sdg.test.ts"
+              ]
+            },
+            {
+              "id": "R03-003",
+              "chiave": "microcopy|il negoziante entrato gratis riapre il link e legge che l'abbonamento si paga in contanti",
+              "gravita": "grave",
+              "titolo": "Il negoziante entrato gratis riapre il link e legge che l'abbonamento si paga in contanti",
+              "file": [
+                "app/preventivo/[codice]/(demo)/abbonamento/page.tsx",
+                "app/preventivo/[codice]/page.tsx"
+              ]
+            },
+            {
+              "id": "R03-004",
+              "chiave": "frontend-ux|prima della migrazione 999zm il «sì» con abbonamento del venditore non si vede fermo sul link",
+              "gravita": "minore",
+              "titolo": "Prima della migrazione 999zm il «sì» con abbonamento del venditore non si vede fermo sul link",
+              "file": [
+                "app/preventivo/[codice]/page.tsx"
+              ]
+            },
+            {
+              "id": "R03-005",
+              "chiave": "privacy-legale|i termini chiamano i tempi di consegna «stimati e non vincolanti», mentre in cassa il cliente sceglie la sua fascia oraria",
+              "gravita": "minore",
+              "titolo": "I Termini chiamano i tempi di consegna «stimati e non vincolanti», mentre in cassa il cliente sceglie la sua fascia oraria",
+              "file": [
+                "lib/legal/promessa-cliente-assente.ts",
+                "lib/promesse-pubbliche.ts",
+                "components/checkout/DeliverySlotPicker.tsx"
+              ]
+            },
+            {
+              "id": "R03-006",
+              "chiave": "rls-database|senza la migrazione 999b la stessa ora della visita si dà a due attività",
+              "gravita": "minore",
+              "titolo": "Senza la migrazione 999b la stessa ora della visita si dà a due attività",
+              "file": [
+                "lib/agenzia/preventivo-col-codice.ts"
+              ]
+            }
+          ],
+          "file": [
+            "app/preventivo/[codice]/(demo)/abbonamento/page.tsx",
+            "app/preventivo/[codice]/page.tsx",
+            "components/checkout/DeliverySlotPicker.tsx",
+            "lib/agenti/attivita.ts",
+            "lib/agenti/passi-di-sdg.ts",
+            "lib/agenti/scheda.ts",
+            "lib/agenzia/abbonamento-contanti.ts",
+            "lib/agenzia/ordine-sdg.ts",
+            "lib/agenzia/preventivo-col-codice.ts",
+            "lib/legal/promessa-cliente-assente.ts",
+            "lib/promesse-pubbliche.ts"
+          ],
+          "migrazioni": [
+            1020,
+            1029
+          ]
+        },
+        "R04": {
+          "tema": "api-backend",
+          "voci": [
+            {
+              "id": "R04-001",
+              "chiave": "api-backend|se nicola archivia un negozio che ha ordini pagati ancora aperti, il sito risponde «fatto» e nessuno prepara più quegli ordini: il negozio non può più entrare per accettarli o prepararli",
+              "gravita": "grave",
+              "titolo": "Se Nicola archivia un negozio che ha ordini pagati ancora aperti, il sito risponde «fatto» e nessuno prepara più quegli ordini: il negozio non può più entrare per accettarli o prepararli",
+              "file": [
+                "app/api/admin/users/[id]/archivia/route.ts",
+                "lib/account/archiviazione.ts",
+                "app/api/admin/users/[id]/delete/route.ts",
+                "migrations/572_la_cancellazione_aspetta_gli_ordini_aperti_del_negozio.sql",
+                "app/api/cron/operational-alerts/route.ts"
+              ]
+            },
+            {
+              "id": "R04-002",
+              "chiave": "api-backend|un ordine pagato con la carta, annullato e mai rimborsato, non fa suonare nessun allarme: il sorvegliante risponde «nessuna anomalia» mentre il cliente ha pagato per niente",
+              "gravita": "grave",
+              "titolo": "Un ordine pagato con la carta, annullato e mai rimborsato, non fa suonare nessun allarme: il sorvegliante risponde «nessuna anomalia» mentre il cliente ha pagato per niente",
+              "file": [
+                "app/api/cron/operational-alerts/route.ts",
+                "app/api/cron/expire-stale-orders/route.ts",
+                "lib/stripe/webhook/comune.ts",
+                "lib/stripe/payout.ts"
+              ]
+            },
+            {
+              "id": "R04-003",
+              "chiave": "api-backend|una pagina o una rotta che va in errore non entra nel conto degli errori: con sentry spento l'allarme degli errori del sito non suona, e la pagina di salute dice che li conta",
+              "gravita": "grave",
+              "titolo": "Una pagina o una rotta che va in errore non entra nel conto degli errori: con Sentry spento l'allarme degli errori del sito non suona, e la pagina di salute dice che li conta",
+              "file": [
+                "instrumentation.ts",
+                "lib/logger.ts",
+                "app/api/health/route.ts"
+              ]
+            },
+            {
+              "id": "R04-004",
+              "chiave": "deploy-sre|sul sito vero manca la chiave della posta: il negozio non riceverà l'email del nuovo ordine e il cliente nessuna conferma",
+              "gravita": "grave",
+              "titolo": "Sul sito vero manca la chiave della posta: il negozio non riceverà l'email del nuovo ordine e il cliente nessuna conferma",
+              "file": [
+                "lib/email/client.ts",
+                "app/api/orders/cod/route.ts",
+                "app/api/health/route.ts"
+              ]
+            },
+            {
+              "id": "R04-005",
+              "chiave": "pagamenti-stripe|se dopo un rimborso parziale non si riesce a scrivere la quota del negozio, il negozio viene pagato per intero e nessuno lo sa; sui contanti l'avviso a nicola dice pure che la quota è già tolta",
+              "gravita": "grave",
+              "titolo": "Se dopo un rimborso parziale non si riesce a scrivere la quota del negozio, il negozio viene pagato per intero e nessuno lo sa; sui contanti l'avviso a Nicola dice pure che la quota è già tolta",
+              "file": [
+                "lib/stripe/payout.ts"
+              ]
+            },
+            {
+              "id": "R04-006",
+              "chiave": "pagamenti-stripe|storno parziale di un bonifico al negozio: se il sito lo prende per totale nessuna prova se ne accorge, e il resto non si riprende più",
+              "gravita": "grave",
+              "titolo": "Storno parziale di un bonifico al negozio: se il sito lo prende per totale nessuna prova se ne accorge, e il resto non si riprende più",
+              "file": [
+                "lib/stripe/webhook/trasferimenti.ts",
+                "lib/stripe/payout.ts",
+                "tests/unit/se-il-database-sbaglia-stripe-riprova.test.ts"
+              ]
+            },
+            {
+              "id": "R04-007",
+              "chiave": "qa-flussi|il negozio non vede quale taglia o formato ha scelto il cliente: nella scheda ordine due magliette s e l sembrano la stessa cosa, e prepara quella sbagliata",
+              "gravita": "grave",
+              "titolo": "Il negozio non vede quale taglia o formato ha scelto il cliente: nella scheda ordine due magliette S e L sembrano la stessa cosa, e prepara quella sbagliata",
+              "file": [
+                "app/seller/orders/[id]/page.tsx",
+                "lib/ordini/riga-ordine.ts",
+                "app/api/orders/cod/route.ts",
+                "app/orders/[id]/page.tsx"
+              ]
+            },
+            {
+              "id": "R04-008",
+              "chiave": "qa-flussi|chi ritira in negozio e paga in contanti al banco legge sulla pagina dell'ordine «paghi al fattorino alla consegna», anche quando l'ordine è pronto in negozio",
+              "gravita": "grave",
+              "titolo": "Chi ritira in negozio e paga in contanti al banco legge sulla pagina dell'ordine «paghi al fattorino alla consegna», anche quando l'ordine è pronto in negozio",
+              "file": [
+                "lib/ordini/riepilogo-ordine.ts",
+                "app/orders/[id]/page.tsx"
+              ]
+            },
+            {
+              "id": "R04-009",
+              "chiave": "api-backend|se lo staff accoglie due volte, l'autore riceve due avvisi e la data di quando è stata nascosta si perde",
+              "gravita": "minore",
+              "titolo": "Se lo staff accoglie due volte, l'autore riceve due avvisi e la data di quando è stata nascosta si perde",
+              "file": [
+                "app/api/admin/segnalazioni/accogli/route.ts"
+              ]
+            },
+            {
+              "id": "R04-010",
+              "chiave": "api-backend|il riassunto ai delle recensioni ignora l'errore di lettura e risponde come se non ci fossero recensioni",
+              "gravita": "minore",
+              "titolo": "Il riassunto AI delle recensioni ignora l'errore di lettura e risponde come se non ci fossero recensioni",
+              "file": [
+                "app/api/ai/reviews-summary/route.ts"
+              ]
+            },
+            {
+              "id": "R04-011",
+              "chiave": "api-backend|il riassunto delle recensioni prende le ultime n righe prima di togliere le nascoste: ne usa meno del previsto",
+              "gravita": "minore",
+              "titolo": "Il riassunto delle recensioni prende le ultime N righe prima di togliere le nascoste: ne usa meno del previsto",
+              "file": [
+                "app/api/ai/reviews-summary/route.ts"
+              ]
+            },
+            {
+              "id": "R04-012",
+              "chiave": "api-backend|il cron degli ordini scaduti ricopia la logica di annullo invece di usare annullaerimborsa",
+              "gravita": "minore",
+              "titolo": "Il cron degli ordini scaduti ricopia la logica di annullo invece di usare annullaERimborsa",
+              "file": [
+                "app/api/cron/expire-stale-orders/route.ts",
+                "lib/ordini/annulla.ts"
+              ]
+            },
+            {
+              "id": "R04-013",
+              "chiave": "api-backend|con la posta spenta, la campanella del contante scrive «l'email «email «nuovo ordine» al negozio»»",
+              "gravita": "minore",
+              "titolo": "Con la posta spenta, la campanella del contante scrive «l'email «email «Nuovo ordine» al negozio»»",
+              "file": [
+                "app/api/orders/cod/route.ts"
+              ]
+            },
+            {
+              "id": "R04-014",
+              "chiave": "api-backend|il modulo /sell accetta la partita iva «00000000000» che poi l'approvazione rifiuta",
+              "gravita": "minore",
+              "titolo": "Il modulo /sell accetta la partita IVA «00000000000» che poi l'approvazione rifiuta",
+              "file": [
+                "app/api/seller/apply/route.ts",
+                "lib/admin/regole-approvazione.ts"
+              ]
+            },
+            {
+              "id": "R04-015",
+              "chiave": "api-backend|se la partita iva entra dal modulo dei bonifici l'avviso a nicola dice «dati fiscali cambiati» e non se il negozio si può approvare",
+              "gravita": "minore",
+              "titolo": "Se la partita IVA entra dal modulo dei bonifici l'avviso a Nicola dice «dati fiscali cambiati» e non se il negozio si può approvare",
+              "file": [
+                "app/api/seller/apply/route.ts"
+              ]
+            },
+            {
+              "id": "R04-016",
+              "chiave": "api-backend|la pagella del negozio conta le recensioni nascoste: legge col client di servizio senza filtro",
+              "gravita": "minore",
+              "titolo": "La pagella del negozio conta le recensioni nascoste: legge col client di servizio senza filtro",
+              "file": [
+                "app/api/seller/pagella/route.ts"
+              ]
+            }
+          ],
+          "file": [
+            "app/api/admin/segnalazioni/accogli/route.ts",
+            "app/api/admin/users/[id]/archivia/route.ts",
+            "app/api/admin/users/[id]/delete/route.ts",
+            "app/api/ai/reviews-summary/route.ts",
+            "app/api/cron/expire-stale-orders/route.ts",
+            "app/api/cron/operational-alerts/route.ts",
+            "app/api/health/route.ts",
+            "app/api/orders/cod/route.ts",
+            "app/api/seller/apply/route.ts",
+            "app/api/seller/pagella/route.ts",
+            "app/orders/[id]/page.tsx",
+            "app/seller/orders/[id]/page.tsx",
+            "instrumentation.ts",
+            "lib/account/archiviazione.ts",
+            "lib/admin/regole-approvazione.ts",
+            "lib/email/client.ts",
+            "lib/logger.ts",
+            "lib/ordini/annulla.ts",
+            "lib/ordini/riepilogo-ordine.ts",
+            "lib/ordini/riga-ordine.ts",
+            "lib/stripe/payout.ts",
+            "lib/stripe/webhook/comune.ts",
+            "lib/stripe/webhook/trasferimenti.ts"
+          ],
+          "migrazioni": [
+            1030,
+            1039
+          ]
+        },
+        "R05": {
+          "tema": "architettura",
+          "voci": [
+            {
+              "id": "R05-001",
+              "chiave": "architettura|un voto detto senza la parola «google» passa il controllo comune delle frasi",
+              "gravita": "grave",
+              "titolo": "Un voto detto senza la parola «Google» passa il controllo comune delle frasi",
+              "file": [
+                "lib/agenzia/rapporto.ts"
+              ]
+            },
+            {
+              "id": "R05-002",
+              "chiave": "rls-database|la migrazione 320 si blocca su un database con anche un solo negozio o fattorino respinto, e con lei restano fuori tutte le migrazioni che vengono dopo",
+              "gravita": "grave",
+              "titolo": "La migrazione 320 si blocca su un database con anche un solo negozio o fattorino respinto, e con lei restano fuori tutte le migrazioni che vengono dopo",
+              "file": [
+                "migrations/320_il_rifiuto_ha_la_sua_ora.sql",
+                "migrations/119_radiografia_18_agosto.sql",
+                "scripts/applica-migrazioni-mancanti.sh",
+                "app/api/admin/users/[id]/moderate/route.ts"
+              ]
+            },
+            {
+              "id": "R05-003",
+              "chiave": "api-backend|con un ordinamento diverso dalla pertinenza, un errore di battitura nella ricerca dà zero risultati",
+              "gravita": "minore",
+              "titolo": "Con un ordinamento diverso dalla pertinenza, un errore di battitura nella ricerca dà zero risultati",
+              "file": [
+                "lib/queries/griglia-prodotti.ts",
+                "migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql"
+              ]
+            },
+            {
+              "id": "R05-004",
+              "chiave": "architettura|il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona",
+              "gravita": "minore",
+              "titolo": "Il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona",
+              "file": [
+                "lib/agenzia/analisi-dell-ordine-ad.ts"
+              ]
+            },
+            {
+              "id": "R05-005",
+              "chiave": "architettura|il campo «canali e tono» scritto dall'ad non è confrontato col listino",
+              "gravita": "minore",
+              "titolo": "Il campo «Canali e tono» scritto dall'AD non è confrontato col listino",
+              "file": [
+                "lib/agenzia/piano-completo-ad.ts"
+              ]
+            },
+            {
+              "id": "R05-006",
+              "chiave": "architettura|il codice pgrst204 su una colonna della 124 ora fa scattare il ripiego per tutti: con la cache dello schema di postgrest vecchia, la scrittura salta gross_total_cents anche a migrazione applicata",
+              "gravita": "minore",
+              "titolo": "Il codice PGRST204 su una colonna della 124 ora fa scattare il ripiego per tutti: con la cache dello schema di PostgREST vecchia, la scrittura salta gross_total_cents anche a migrazione applicata",
+              "file": [
+                "lib/db/migrazione-124.ts"
+              ]
+            },
+            {
+              "id": "R05-007",
+              "chiave": "architettura|la scrittura della contestazione vinta toglie il numero del tentativo del bonifico anche quando a mancare è solo la cache di postgrest",
+              "gravita": "minore",
+              "titolo": "La scrittura della contestazione vinta toglie il numero del tentativo del bonifico anche quando a mancare è solo la cache di PostgREST",
+              "file": [
+                "lib/db/migrazione-148.ts"
+              ]
+            },
+            {
+              "id": "R05-008",
+              "chiave": "architettura|il conto della cassa riceve ancora le coordinate di negozio e consegna, che non entrano più in nessun conto",
+              "gravita": "minore",
+              "titolo": "Il conto della cassa riceve ancora le coordinate di negozio e consegna, che non entrano più in nessun conto",
+              "file": [
+                "lib/ordini/prezzi.ts"
+              ]
+            },
+            {
+              "id": "R05-009",
+              "chiave": "architettura|audit_logs, il registro delle azioni amministrative, diventa il lucchetto delle email, scritto fuori da lib/audit.ts e dal catalogo",
+              "gravita": "minore",
+              "titolo": "audit_logs, il registro delle azioni amministrative, diventa il lucchetto delle email, scritto fuori da lib/audit.ts e dal catalogo",
+              "file": [
+                "lib/privacy/avvisi-a-chi-aspetta.ts",
+                "app/admin/audit/page.tsx"
+              ]
+            },
+            {
+              "id": "R05-010",
+              "chiave": "architettura|due migrazioni citano una migrazione 426 sui profili che nel deposito non c'è",
+              "gravita": "minore",
+              "titolo": "Due migrazioni citano una migrazione 426 sui profili che nel deposito non c'è",
+              "file": [
+                "migrations/425_i_permessi_del_sito_sono_scritti_nelle_migrazioni.sql"
+              ]
+            },
+            {
+              "id": "R05-011",
+              "chiave": "architettura|gli strumenti degli sviluppatori portano altre 19 falle note, 10 alte, ma nessuna arriva al sito",
+              "gravita": "minore",
+              "titolo": "Gli strumenti degli sviluppatori portano altre 19 falle note, 10 alte, ma nessuna arriva al sito",
+              "file": [
+                "package-lock.json"
+              ]
+            },
+            {
+              "id": "R05-012",
+              "chiave": "architettura|il finto clienteavvisi è riscritto in quattro posti e la prova da 1033 righe mescola rotte, notte e una scansione del sorgente",
+              "gravita": "minore",
+              "titolo": "Il finto ClienteAvvisi è riscritto in quattro posti e la prova da 1033 righe mescola rotte, notte e una scansione del sorgente",
+              "file": [
+                "tests/unit/aiuti/finto-giro-notturno.ts"
+              ]
+            },
+            {
+              "id": "R05-013",
+              "chiave": "privacy-legale|i nomi di sedici account cancellati restano nel registro delle azioni",
+              "gravita": "minore",
+              "titolo": "I nomi di sedici account cancellati restano nel registro delle azioni",
+              "file": [
+                "app/api/admin/users/[id]/moderate/route.ts"
+              ]
+            }
+          ],
+          "file": [
+            "app/admin/audit/page.tsx",
+            "app/api/admin/users/[id]/moderate/route.ts",
+            "lib/agenzia/analisi-dell-ordine-ad.ts",
+            "lib/agenzia/piano-completo-ad.ts",
+            "lib/agenzia/rapporto.ts",
+            "lib/db/migrazione-124.ts",
+            "lib/db/migrazione-148.ts",
+            "lib/ordini/prezzi.ts",
+            "lib/privacy/avvisi-a-chi-aspetta.ts",
+            "lib/queries/griglia-prodotti.ts",
+            "package-lock.json",
+            "scripts/applica-migrazioni-mancanti.sh"
+          ],
+          "migrazioni": [
+            1040,
+            1049
+          ]
+        },
+        "R06": {
+          "tema": "dati-analytics",
+          "voci": [
+            {
+              "id": "R06-001",
+              "chiave": "dati-analytics|se il controllo di resi e reclami non riesce, il pannello dei bonifici scrive «fermo: reclamo o contestazione» su ogni contante e dice a nicola che lunedì non c'è niente da versare, senza avvisarlo",
+              "gravita": "grave",
+              "titolo": "Se il controllo di resi e reclami non riesce, il pannello dei bonifici scrive «Fermo: reclamo o contestazione» su ogni contante e dice a Nicola che lunedì non c'è niente da versare, senza avvisarlo",
+              "file": [
+                "app/admin/payouts/page.tsx",
+                "lib/guadagni/negozio.ts"
+              ]
+            },
+            {
+              "id": "R06-002",
+              "chiave": "rls-database|rilanciare le semine 005 e 007, che si dicono rieseguibili, stacca dal negozio mycity i suoi prodotti e i suoi ordini e cancella le quadrature dei contanti del fattorino",
+              "gravita": "grave",
+              "titolo": "Rilanciare le semine 005 e 007, che si dicono rieseguibili, stacca dal negozio MyCity i suoi prodotti e i suoi ordini e cancella le quadrature dei contanti del fattorino",
+              "file": [
+                "seeds/007_mycity_seller.sql",
+                "seeds/005_admin_and_rider.sql",
+                "tests/sql/harness/riparazione-r12-le-semine-girano.sh",
+                "app/admin/products/new/page.tsx"
+              ]
+            },
+            {
+              "id": "R06-003",
+              "chiave": "api-backend|l'avviso agli amministratori dice «avvisa tu il destinatario» anche quando l'email è già in coda",
+              "gravita": "minore",
+              "titolo": "L'avviso agli amministratori dice «Avvisa tu il destinatario» anche quando l'email è già in coda",
+              "file": [
+                "lib/stripe/webhook/posta-non-partita.ts"
+              ]
+            },
+            {
+              "id": "R06-004",
+              "chiave": "mobile-pwa|il manifest blocca l'app in verticale e non ha le schermate per la finestra d'installazione",
+              "gravita": "minore",
+              "titolo": "Il manifest blocca l'app in verticale e non ha le schermate per la finestra d'installazione",
+              "file": [
+                "public/manifest.json"
+              ]
+            },
+            {
+              "id": "R06-005",
+              "chiave": "qa-flussi|la prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma in (...)",
+              "gravita": "minore",
+              "titolo": "La prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma IN (...)",
+              "file": [
+                "tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts"
+              ]
+            },
+            {
+              "id": "R06-006",
+              "chiave": "tipografia|la scala delle dimensioni del testo viene scavalcata circa trecentotrenta volte",
+              "gravita": "minore",
+              "titolo": "La scala delle dimensioni del testo viene scavalcata circa trecentotrenta volte",
+              "file": [
+                "app/globals.css",
+                "components/ProductCard.tsx"
+              ]
+            }
+          ],
+          "file": [
+            "app/admin/payouts/page.tsx",
+            "app/admin/products/new/page.tsx",
+            "app/globals.css",
+            "components/ProductCard.tsx",
+            "lib/guadagni/negozio.ts",
+            "lib/stripe/webhook/posta-non-partita.ts",
+            "public/manifest.json",
+            "seeds/005_admin_and_rider.sql",
+            "seeds/007_mycity_seller.sql"
+          ],
+          "migrazioni": [
+            1050,
+            1059
+          ]
+        },
+        "R07": {
+          "tema": "flussi-conversione",
+          "voci": [
+            {
+              "id": "R07-001",
+              "chiave": "flussi-conversione|nel link del preventivo il titolare conferma l'abbonamento senza leggere come si disdice né che resta il 10% sul venduto",
+              "gravita": "grave",
+              "titolo": "Nel link del preventivo il titolare conferma l'abbonamento senza leggere come si disdice né che resta il 10% sul venduto",
+              "file": [
+                "app/preventivo/[codice]/ConfermaAbbonamento.tsx"
+              ]
+            },
+            {
+              "id": "R07-002",
+              "chiave": "flussi-conversione|la pagina di un abbonamento di sdg promette consegna, pagamento alla consegna, costo di consegna e reso in 14 giorni, come per una pagnotta",
+              "gravita": "grave",
+              "titolo": "La pagina di un abbonamento di SDG promette consegna, pagamento alla consegna, costo di consegna e reso in 14 giorni, come per una pagnotta",
+              "file": [
+                "app/product/[id]/page.tsx"
+              ]
+            },
+            {
+              "id": "R07-003",
+              "chiave": "flussi-conversione|nella pagina dove il negozio sceglie l'abbonamento da 100, 200 o 300 euro non c'è scritto che resta il 10% sul venduto, anzi sembra tutto compreso",
+              "gravita": "grave",
+              "titolo": "Nella pagina dove il negozio sceglie l'abbonamento da 100, 200 o 300 euro non c'è scritto che resta il 10% sul venduto, anzi sembra tutto compreso",
+              "file": [
+                "app/seller/abbonamento/page.tsx",
+                "lib/agenzia/preventivo.ts"
+              ]
+            },
+            {
+              "id": "R07-004",
+              "chiave": "flussi-conversione|il pulsante «categoria» del banner porta i clienti del negozio fra i prodotti di tutti gli altri negozi",
+              "gravita": "grave",
+              "titolo": "Il pulsante «Categoria» del banner porta i clienti del negozio fra i prodotti di tutti gli altri negozi",
+              "file": [
+                "components/seller/site/BannerFields.tsx",
+                "lib/store-site.ts",
+                "components/store-sections/BannerSection.tsx"
+              ]
+            },
+            {
+              "id": "R07-005",
+              "chiave": "flussi-conversione|il negozio che si iscrive da solo dal sito ed è approvato resta nascosto ai clienti finché non paga un abbonamento, contro la regola che mycity è gratis, e il cruscotto lo chiama «negozio attivo»",
+              "gravita": "grave",
+              "titolo": "Il negozio che si iscrive da solo dal sito ed è approvato resta nascosto ai clienti finché non paga un abbonamento, contro la regola che MyCity è gratis, e il cruscotto lo chiama «Negozio attivo»",
+              "file": [
+                "migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql",
+                "lib/agenzia/solo-mycity.ts",
+                "migrations/999zi_l_attivita_si_archivia_e_non_si_cancella.sql",
+                "lib/agenzia/riquadro-abbonamento.ts",
+                "app/seller/dashboard/page.tsx"
+              ]
+            },
+            {
+              "id": "R07-006",
+              "chiave": "flussi-conversione|l'ospite che sceglie il ritiro in negozio e passa dall'accesso torna in cassa col ritiro tolto e 3 euro di consegna in più",
+              "gravita": "grave",
+              "titolo": "L'ospite che sceglie il ritiro in negozio e passa dall'accesso torna in cassa col ritiro tolto e 3 euro di consegna in più",
+              "file": [
+                "lib/bozza-checkout.ts",
+                "app/checkout/page.tsx"
+              ]
+            },
+            {
+              "id": "R07-007",
+              "chiave": "frontend-ux|sulla scheda prodotto compare il bollino dop, doc o igp appena la sigla è scritta da qualche parte nel testo: anche se parla del vino da abbinare, o se dice «non dop»",
+              "gravita": "grave",
+              "titolo": "Sulla scheda prodotto compare il bollino DOP, DOC o IGP appena la sigla è scritta da qualche parte nel testo: anche se parla del vino da abbinare, o se dice «non DOP»",
+              "file": [
+                "lib/products/qualityMarks.ts",
+                "app/product/[id]/page.tsx",
+                "lib/queries/catalogo.ts"
+              ]
+            },
+            {
+              "id": "R07-008",
+              "chiave": "microcopy|il profilo dice al negozio in modalità demo che i suoi prodotti sono visibili, mentre la dashboard gli dice di no",
+              "gravita": "grave",
+              "titolo": "Il profilo dice al negozio in modalità demo che i suoi prodotti sono visibili, mentre la dashboard gli dice di no",
+              "file": [
+                "app/seller/profile/page.tsx",
+                "app/seller/dashboard/page.tsx",
+                "components/seller/RiquadroAbbonamento.tsx",
+                "lib/agenzia/riquadro-abbonamento.ts"
+              ]
+            },
+            {
+              "id": "R07-009",
+              "chiave": "microcopy|chi sceglie il ritiro in negozio legge sul pulsante finale «paga alla consegna» e «paghi al fattorino quando arriva»",
+              "gravita": "grave",
+              "titolo": "Chi sceglie il ritiro in negozio legge sul pulsante finale «paga alla consegna» e «paghi al fattorino quando arriva»",
+              "file": [
+                "components/checkout/OrderSummary.tsx",
+                "app/checkout/page.tsx"
+              ]
+            },
+            {
+              "id": "R07-010",
+              "chiave": "microcopy|sulla pagina di un abbonamento di sdg il riquadro «venduto da» dice che il contratto è col negozio e che mycity gestisce pagamento e consegna",
+              "gravita": "grave",
+              "titolo": "Sulla pagina di un abbonamento di SDG il riquadro «Venduto da» dice che il contratto è col negozio e che MyCity gestisce pagamento e consegna",
+              "file": [
+                "components/products/VendutoDa.tsx",
+                "app/product/[id]/page.tsx",
+                "migrations/707_sdg_agenzia_nel_marketplace.sql"
+              ]
+            },
+            {
+              "id": "R07-011",
+              "chiave": "microcopy|il preventivo degli abbonamenti non dice mai che il 10% sul venduto resta: lo dice solo per chi sceglie «solo mycity»",
+              "gravita": "grave",
+              "titolo": "Il preventivo degli abbonamenti non dice mai che il 10% sul venduto resta: lo dice solo per chi sceglie «Solo MyCity»",
+              "file": [
+                "components/seller/AbbonamentiInBreve.tsx",
+                "lib/agenzia/preventivo.ts",
+                "app/seller/abbonamento/page.tsx",
+                "app/preventivo/[codice]/ConfermaAbbonamento.tsx"
+              ]
+            },
+            {
+              "id": "R07-012",
+              "chiave": "privacy-legale|la scheda di un prodotto che nomina soltanto un ingrediente dop o un vino doc prende il bollino «dop» o «doc»: il cliente crede di comprare un prodotto a denominazione protetta, e il negozio rischia una sanzione per un marchio che non ha mai dichiarato",
+              "gravita": "grave",
+              "titolo": "La scheda di un prodotto che nomina soltanto un ingrediente DOP o un vino DOC prende il bollino «DOP» o «DOC»: il cliente crede di comprare un prodotto a denominazione protetta, e il negozio rischia una sanzione per un marchio che non ha mai dichiarato",
+              "file": [
+                "lib/products/qualityMarks.ts",
+                "app/product/[id]/page.tsx"
+              ]
+            },
+            {
+              "id": "R07-013",
+              "chiave": "qa-flussi|al telefono la barra d'acquisto in fondo scrive «esaurito» su un prodotto con le taglie tutte disponibili, finché il cliente non sceglie la taglia",
+              "gravita": "grave",
+              "titolo": "Al telefono la barra d'acquisto in fondo scrive «Esaurito» su un prodotto con le taglie tutte disponibili, finché il cliente non sceglie la taglia",
+              "file": [
+                "components/StickyAddToCart.tsx",
+                "app/product/[id]/page.tsx"
+              ]
+            },
+            {
+              "id": "R07-014",
+              "chiave": "stati-ui|un banner senza foto si salva e si vede nell'anteprima, ma sulla vetrina vera non compare niente",
+              "gravita": "grave",
+              "titolo": "Un banner senza foto si salva e si vede nell'anteprima, ma sulla vetrina vera non compare niente",
+              "file": [
+                "components/store-sections/BannerSection.tsx",
+                "components/seller/site/SitePreview.tsx",
+                "components/seller/site/BannerFields.tsx",
+                "lib/store-site.ts"
+              ]
+            },
+            {
+              "id": "R07-015",
+              "chiave": "stati-ui|il negoziante legge «sito salvato!» ma il sito del suo negozio torna quello di partenza: spariscono pagine, menu e tema",
+              "gravita": "grave",
+              "titolo": "Il negoziante legge «Sito salvato!» ma il sito del suo negozio torna quello di partenza: spariscono pagine, menu e tema",
+              "file": [
+                "lib/store-site.ts",
+                "app/api/seller/site/route.ts",
+                "components/seller/site/SectionConfigForm.tsx",
+                "components/seller/site/SiteEditor.tsx",
+                "components/store-sections/useStorePageData.ts",
+                "app/store/[id]/[slug]/layout.tsx"
+              ]
+            },
+            {
+              "id": "R07-016",
+              "chiave": "architettura|un negozio entrato gratis che poi prende un abbonamento tiene scheda e pagella aperte senza pagare",
+              "gravita": "minore",
+              "titolo": "Un negozio entrato gratis che poi prende un abbonamento tiene scheda e pagella aperte senza pagare",
+              "file": [
+                "lib/agenzia/solo-mycity.ts"
+              ]
+            }
+          ],
+          "file": [
+            "app/api/seller/site/route.ts",
+            "app/checkout/page.tsx",
+            "app/preventivo/[codice]/ConfermaAbbonamento.tsx",
+            "app/product/[id]/page.tsx",
+            "app/seller/abbonamento/page.tsx",
+            "app/seller/dashboard/page.tsx",
+            "app/seller/profile/page.tsx",
+            "app/store/[id]/[slug]/layout.tsx",
+            "components/StickyAddToCart.tsx",
+            "components/checkout/OrderSummary.tsx",
+            "components/products/VendutoDa.tsx",
+            "components/seller/AbbonamentiInBreve.tsx",
+            "components/seller/RiquadroAbbonamento.tsx",
+            "components/seller/site/BannerFields.tsx",
+            "components/seller/site/SectionConfigForm.tsx",
+            "components/seller/site/SiteEditor.tsx",
+            "components/seller/site/SitePreview.tsx",
+            "components/store-sections/BannerSection.tsx",
+            "components/store-sections/useStorePageData.ts",
+            "lib/agenzia/preventivo.ts",
+            "lib/agenzia/riquadro-abbonamento.ts",
+            "lib/agenzia/solo-mycity.ts",
+            "lib/bozza-checkout.ts",
+            "lib/products/qualityMarks.ts",
+            "lib/queries/catalogo.ts",
+            "lib/store-site.ts",
+            "migrations/999zi_l_attivita_si_archivia_e_non_si_cancella.sql"
+          ],
+          "migrazioni": [
+            1060,
+            1069
+          ]
+        },
+        "R08": {
+          "tema": "frontend-ux",
+          "voci": [
+            {
+              "id": "R08-001",
+              "chiave": "frontend-ux|la pagina di richiesta reso accetta il ripensamento anche su ordini di pane",
+              "gravita": "grave",
+              "titolo": "La pagina di richiesta reso accetta il ripensamento anche su ordini di pane",
+              "file": [
+                "app/orders/[id]/return/page.tsx",
+                "app/api/returns/create/route.ts"
+              ]
+            },
+            {
+              "id": "R08-002",
+              "chiave": "stati-ui|nel giorno in cui il negozio ha scritto «chiuso», la copertina della vetrina e le schede dei negozi dicono comunque «aperto ora»",
+              "gravita": "grave",
+              "titolo": "Nel giorno in cui il negozio ha scritto «chiuso», la copertina della vetrina e le schede dei negozi dicono comunque «Aperto ora»",
+              "file": [
+                "components/store-sections/HeroSection.tsx",
+                "components/StorePreviewCard.tsx",
+                "components/StoreListRow.tsx",
+                "components/store-sections/HoursSection.tsx",
+                "lib/store-hours.ts",
+                "app/stores/page.tsx"
+              ]
+            },
+            {
+              "id": "R08-003",
+              "chiave": "architettura|da controllare sui dati: un negozio che oggi ha salvato 7 giorni vuoti diventa chiuso sempre appena esce la modifica",
+              "gravita": "minore",
+              "titolo": "Da controllare sui dati: un negozio che oggi ha salvato 7 giorni vuoti diventa chiuso sempre appena esce la modifica",
+              "file": [
+                "lib/store-hours.ts"
+              ]
+            },
+            {
+              "id": "R08-004",
+              "chiave": "architettura|ferie salvate con l'editor di prima su 3 giorni o meno: il negozio resta aperto a qualunque ora",
+              "gravita": "minore",
+              "titolo": "Ferie salvate con l'editor di prima su 3 giorni o meno: il negozio resta aperto a qualunque ora",
+              "file": [
+                "lib/store-hours.ts"
+              ]
+            },
+            {
+              "id": "R08-005",
+              "chiave": "frontend-ux|in admin «contanti da ritirare» resta per sempre: manca «incassato» e il promemoria del mese",
+              "gravita": "minore",
+              "titolo": "In Admin «contanti da ritirare» resta per sempre: manca «incassato» e il promemoria del mese",
+              "file": [
+                "app/admin/preventivi/page.tsx"
+              ]
+            },
+            {
+              "id": "R08-006",
+              "chiave": "frontend-ux|un tasso di conversione fra il 50% e il 99% resta verde anche se gonfiato dal consenso ai cookie",
+              "gravita": "minore",
+              "titolo": "Un tasso di conversione fra il 50% e il 99% resta verde anche se gonfiato dal consenso ai cookie",
+              "file": [
+                "app/seller/analytics/page.tsx"
+              ]
+            },
+            {
+              "id": "R08-007",
+              "chiave": "frontend-ux|la pagina clienti del negozio mostra solo i nomi, senza contatti né esportazione, e consiglia offerte che non si possono mandare",
+              "gravita": "minore",
+              "titolo": "La pagina Clienti del negozio mostra solo i nomi, senza contatti né esportazione, e consiglia offerte che non si possono mandare",
+              "file": [
+                "app/seller/customers/page.tsx"
+              ]
+            },
+            {
+              "id": "R08-008",
+              "chiave": "frontend-ux|lo scheletro del negozio impedisce il 404 vero sulle pagine dei negozi anche senza lo scheletro della radice",
+              "gravita": "minore",
+              "titolo": "Lo scheletro del negozio impedisce il 404 vero sulle pagine dei negozi anche senza lo scheletro della radice",
+              "file": [
+                "app/store/loading.tsx"
+              ]
+            },
+            {
+              "id": "R08-009",
+              "chiave": "frontend-ux|l'attesa di 377 ms dopo l'apertura vale anche per i clic dati con la tastiera",
+              "gravita": "minore",
+              "titolo": "L'attesa di 377 ms dopo l'apertura vale anche per i clic dati con la tastiera",
+              "file": [
+                "components/account/CambiaAccount.tsx"
+              ]
+            },
+            {
+              "id": "R08-010",
+              "chiave": "frontend-ux|nei menu che devono scorrere la riga «cambia account» scende quando si apre la finestra",
+              "gravita": "minore",
+              "titolo": "Nei menu che devono scorrere la riga «Cambia account» scende quando si apre la finestra",
+              "file": [
+                "components/account/CambiaAccount.tsx"
+              ]
+            },
+            {
+              "id": "R08-011",
+              "chiave": "frontend-ux|col pagamento dell'abbonamento fallito il negozio in verifica riceve un link all'aiuto che per lui è chiuso",
+              "gravita": "minore",
+              "titolo": "Col pagamento dell'abbonamento fallito il negozio in verifica riceve un link all'aiuto che per lui è chiuso",
+              "file": [
+                "components/seller/PianoNelProfilo.tsx",
+                "lib/auth/decisione-portiere.ts"
+              ]
+            },
+            {
+              "id": "R08-012",
+              "chiave": "frontend-ux|mancano «finito per oggi» e «chiuso fino al…», promessi ai negozi della prima ondata",
+              "gravita": "minore",
+              "titolo": "Mancano «finito per oggi» e «chiuso fino al…», promessi ai negozi della prima ondata",
+              "file": [
+                "components/seller/StoreHoursEditor.tsx"
+              ]
+            },
+            {
+              "id": "R08-013",
+              "chiave": "frontend-ux|la scheda della chat spegne applica su un alimento vecchio se la proposta nomina una sottocategoria che il server ignora",
+              "gravita": "minore",
+              "titolo": "La scheda della chat spegne Applica su un alimento vecchio se la proposta nomina una sottocategoria che il server ignora",
+              "file": [
+                "lib/products/prontoPerLaVendita.ts",
+                "components/SupportProductAssistant.tsx",
+                "lib/products/aiPatch.ts"
+              ]
+            },
+            {
+              "id": "R08-014",
+              "chiave": "frontend-ux|il cliente legge «il tuo rider» e il negozio legge «cliente» al posto dei nomi, perché le due strade nuove per i nomi non esistono nel database vero",
+              "gravita": "minore",
+              "titolo": "Il cliente legge «Il tuo rider» e il negozio legge «Cliente» al posto dei nomi, perché le due strade nuove per i nomi non esistono nel database vero",
+              "file": [
+                "lib/queries/seller-public-profiles.ts"
+              ]
+            },
+            {
+              "id": "R08-015",
+              "chiave": "frontend-ux|altri percorsi di facebook non elencati possono essere salvati come nome del profilo",
+              "gravita": "minore",
+              "titolo": "Altri percorsi di Facebook non elencati possono essere salvati come nome del profilo",
+              "file": [
+                "lib/store-customization.ts"
+              ]
+            },
+            {
+              "id": "R08-016",
+              "chiave": "frontend-ux|le prove non si accorgono se l'attesa dopo l'apertura della finestra scende a 100 ms",
+              "gravita": "minore",
+              "titolo": "Le prove non si accorgono se l'attesa dopo l'apertura della finestra scende a 100 ms",
+              "file": [
+                "tests/unit/piu-account-e-cambio-senza-uscire.test.tsx"
+              ]
+            }
+          ],
+          "file": [
+            "app/admin/preventivi/page.tsx",
+            "app/api/returns/create/route.ts",
+            "app/orders/[id]/return/page.tsx",
+            "app/seller/analytics/page.tsx",
+            "app/seller/customers/page.tsx",
+            "app/store/loading.tsx",
+            "app/stores/page.tsx",
+            "components/StoreListRow.tsx",
+            "components/StorePreviewCard.tsx",
+            "components/SupportProductAssistant.tsx",
+            "components/account/CambiaAccount.tsx",
+            "components/seller/PianoNelProfilo.tsx",
+            "components/seller/StoreHoursEditor.tsx",
+            "components/store-sections/HeroSection.tsx",
+            "components/store-sections/HoursSection.tsx",
+            "lib/auth/decisione-portiere.ts",
+            "lib/products/aiPatch.ts",
+            "lib/products/prontoPerLaVendita.ts",
+            "lib/queries/seller-public-profiles.ts",
+            "lib/store-customization.ts",
+            "lib/store-hours.ts"
+          ],
+          "migrazioni": [
+            1070,
+            1079
+          ]
+        },
+        "R09": {
+          "tema": "layout-responsive",
+          "voci": [
+            {
+              "id": "R09-001",
+              "chiave": "layout-responsive|sul telefono, quando apri la chat con un negozio, il campo per scrivere e il tasto invia restano sotto il bordo dello schermo",
+              "gravita": "grave",
+              "titolo": "Sul telefono, quando apri la chat con un negozio, il campo per scrivere e il tasto Invia restano sotto il bordo dello schermo",
+              "file": [
+                "app/messages/[id]/page.tsx",
+                "app/messages/layout.tsx",
+                "components/MobileTabBar.tsx"
+              ]
+            },
+            {
+              "id": "R09-002",
+              "chiave": "api-backend|sotto una radice con l'obbligo diversa da alimentari il modulo non vede l'obbligo: niente allergeni/ingredienti, la 363 rifiuta",
+              "gravita": "minore",
+              "titolo": "Sotto una radice con l'obbligo diversa da Alimentari il modulo non vede l'obbligo: niente Allergeni/Ingredienti, la 363 rifiuta",
+              "file": [
+                "app/seller/products/[id]/edit/page.tsx",
+                "app/seller/products/new/page.tsx",
+                "lib/products/salvataggio-tracciato.ts"
+              ]
+            },
+            {
+              "id": "R09-003",
+              "chiave": "coerenza-brand|la scala tipografica è aggirata 330 volte con misure a mano",
+              "gravita": "minore",
+              "titolo": "La scala tipografica è aggirata 330 volte con misure a mano",
+              "file": [
+                "components/seller/SellerShell.tsx",
+                "app/rider/earnings/page.tsx",
+                "app/search/page.tsx",
+                "components/admin/AdminSidebar.tsx"
+              ]
+            },
+            {
+              "id": "R09-004",
+              "chiave": "performance|ogni pagina scarica due caratteri in corsivo che quasi nessuna pagina usa",
+              "gravita": "minore",
+              "titolo": "Ogni pagina scarica due caratteri in corsivo che quasi nessuna pagina usa",
+              "file": [
+                "app/layout.tsx"
+              ]
+            },
+            {
+              "id": "R09-005",
+              "chiave": "qa-flussi|il precarico proposto nel layout pesa su ogni pagina (costo dichiarato, da far decidere a chi lo applica)",
+              "gravita": "minore",
+              "titolo": "Il precarico proposto nel layout pesa su ogni pagina (costo dichiarato, da far decidere a chi lo applica)",
+              "file": [
+                "app/layout.tsx"
+              ]
+            },
+            {
+              "id": "R09-006",
+              "chiave": "qa-flussi|il pulsante tondo «tu» dell'amministratore copre la parte destra di «vai alla cassa» e «aggiungi al carrello»",
+              "gravita": "minore",
+              "titolo": "Il pulsante tondo «Tu» dell'amministratore copre la parte destra di «Vai alla cassa» e «Aggiungi al carrello»",
+              "file": [
+                "components/MobileTabBar.tsx"
+              ]
+            }
+          ],
+          "file": [
+            "app/layout.tsx",
+            "app/messages/[id]/page.tsx",
+            "app/messages/layout.tsx",
+            "app/rider/earnings/page.tsx",
+            "app/search/page.tsx",
+            "app/seller/products/[id]/edit/page.tsx",
+            "app/seller/products/new/page.tsx",
+            "components/MobileTabBar.tsx",
+            "components/admin/AdminSidebar.tsx",
+            "components/seller/SellerShell.tsx",
+            "lib/products/salvataggio-tracciato.ts"
+          ],
+          "migrazioni": [
+            1080,
+            1089
+          ]
+        },
+        "R10": {
+          "tema": "microcopy",
+          "voci": [
+            {
+              "id": "R10-001",
+              "chiave": "microcopy|la bozza del sito mostra un indirizzo «.it» col nome del negozio e promette di comprarlo, ma il sito consegnato sta su un indirizzo di mycity o di vercel",
+              "gravita": "grave",
+              "titolo": "La bozza del sito mostra un indirizzo «.it» col nome del negozio e promette di comprarlo, ma il sito consegnato sta su un indirizzo di MyCity o di Vercel",
+              "file": [
+                "components/seller/AnteprimaServizio.tsx",
+                "lib/agenzia/contenuti-servizi.ts",
+                "lib/agenzia/sito-finito/indirizzo.ts",
+                "lib/agenzia/sito-finito/dominio.ts"
+              ]
+            },
+            {
+              "id": "R10-002",
+              "chiave": "microcopy|prima del sì il sito promette «niente va online senza il tuo sì», ma il sito va online da solo appena è pronto",
+              "gravita": "grave",
+              "titolo": "Prima del sì il sito promette «niente va online senza il tuo sì», ma il sito va online da solo appena è pronto",
+              "file": [
+                "components/seller/lavoro-consegnato/SitoPronto.tsx",
+                "components/seller/AnteprimaServizio.tsx",
+                "components/seller/lavoro-consegnato/LavoroDellOrdine.tsx"
+              ]
+            },
+            {
+              "id": "R10-003",
+              "chiave": "coerenza-brand|la primitiva card è usata in 10 file, mentre 141 card sono ridisegnate a mano con quattro raggi diversi",
+              "gravita": "minore",
+              "titolo": "La primitiva Card è usata in 10 file, mentre 141 card sono ridisegnate a mano con quattro raggi diversi",
+              "file": [
+                "components/ui/Card.tsx"
+              ]
+            },
+            {
+              "id": "R10-004",
+              "chiave": "microcopy|la campanella «ordine pronto» e quella del ritiro dicono ancora «rider»; la pagina dell'ordine, la cassa e altre pagine del cliente pure",
+              "gravita": "minore",
+              "titolo": "la campanella «ordine pronto» e quella del ritiro dicono ancora «rider»; la pagina dell'ordine, la cassa e altre pagine del cliente pure",
+              "file": [
+                "migrations/321_l_ordine_pronto_dice_la_fascia.sql"
+              ]
+            },
+            {
+              "id": "R10-005",
+              "chiave": "rls-database|manca la colonna della scadenza del documento d'identità: si può controllare solo patente e polizza",
+              "gravita": "minore",
+              "titolo": "Manca la colonna della scadenza del documento d'identità: si può controllare solo patente e polizza",
+              "file": [
+                "migrations/171_i_documenti_d_identita_scadono.sql"
+              ]
+            }
+          ],
+          "file": [
+            "components/seller/AnteprimaServizio.tsx",
+            "components/seller/lavoro-consegnato/LavoroDellOrdine.tsx",
+            "components/seller/lavoro-consegnato/SitoPronto.tsx",
+            "components/ui/Card.tsx",
+            "lib/agenzia/contenuti-servizi.ts",
+            "lib/agenzia/sito-finito/dominio.ts",
+            "lib/agenzia/sito-finito/indirizzo.ts"
+          ],
+          "migrazioni": [
+            1090,
+            1099
+          ]
+        },
+        "R11": {
+          "tema": "pagamenti-stripe",
+          "voci": [
+            {
+              "id": "R11-001",
+              "chiave": "pagamenti-stripe|in un carrello di due negozi, se uno è già stato rimborsato e il cliente contesta in banca il resto, all'altro negozio si riprende meno della metà del dovuto, e se la contestazione si perde nessuno lo sa",
+              "gravita": "grave",
+              "titolo": "In un carrello di due negozi, se uno è già stato rimborsato e il cliente contesta in banca il resto, all'altro negozio si riprende meno della metà del dovuto, e se la contestazione si perde nessuno lo sa",
+              "file": [
+                "lib/stripe/webhook/dispute.ts",
+                "lib/stripe/webhook/quanto-restituire.ts"
+              ]
+            },
+            {
+              "id": "R11-002",
+              "chiave": "api-backend|la chiave di cifratura del link di disiscrizione si ricava con lo stesso calcolo usato per firmare i link vecchi",
+              "gravita": "minore",
+              "titolo": "la chiave di cifratura del link di disiscrizione si ricava con lo stesso calcolo usato per firmare i link vecchi",
+              "file": [
+                "lib/email/unsubscribe.ts"
+              ]
+            },
+            {
+              "id": "R11-003",
+              "chiave": "immagini-media|next.config.js ammette ancora le immagini di placehold.co, che il sito non usa più",
+              "gravita": "minore",
+              "titolo": "next.config.js ammette ancora le immagini di placehold.co, che il sito non usa più",
+              "file": [
+                "next.config.js"
+              ]
+            },
+            {
+              "id": "R11-004",
+              "chiave": "pagamenti-stripe|col pagamento online acceso il «sì» sblocca ancora in contanti e la cassa rifiuta",
+              "gravita": "minore",
+              "titolo": "Col pagamento online acceso il «Sì» sblocca ancora in contanti e la cassa rifiuta",
+              "file": [
+                "app/api/agente/aggiungi/route.ts"
+              ]
+            },
+            {
+              "id": "R11-005",
+              "chiave": "sicurezza-auth|la registrazione non passa ancora dal server: niente freno sulle iscrizioni e niente verifica anti-robot",
+              "gravita": "minore",
+              "titolo": "La registrazione non passa ancora dal server: niente freno sulle iscrizioni e niente verifica anti-robot",
+              "file": [
+                "app/sign-up/page.tsx"
+              ]
+            }
+          ],
+          "file": [
+            "app/api/agente/aggiungi/route.ts",
+            "app/sign-up/page.tsx",
+            "lib/email/unsubscribe.ts",
+            "lib/stripe/webhook/dispute.ts",
+            "lib/stripe/webhook/quanto-restituire.ts",
+            "next.config.js"
+          ],
+          "migrazioni": [
+            1100,
+            1109
+          ]
+        },
+        "R12": {
+          "tema": "qa-flussi",
+          "voci": [
+            {
+              "id": "R12-001",
+              "chiave": "qa-flussi|le email «ordine pronto» e «ordine consegnato» in produzione non partono mai: il grilletto che le accoda non c'è",
+              "gravita": "grave",
+              "titolo": "Le email «ordine pronto» e «ordine consegnato» in produzione non partono mai: il grilletto che le accoda non c'è",
+              "file": [
+                "migrations/150_l_ordine_pronto_e_consegnato_arrivano_per_email.sql",
+                "app/api/cron/send-emails/route.ts"
+              ]
+            },
+            {
+              "id": "R12-002",
+              "chiave": "qa-flussi|se cade il filtro sul cliente stripe, una fattura d'abbonamento non pagata segna «in ritardo» e avvisa tutti i profili: nessuna prova lo vede",
+              "gravita": "grave",
+              "titolo": "Se cade il filtro sul cliente Stripe, una fattura d'abbonamento non pagata segna «in ritardo» e avvisa tutti i profili: nessuna prova lo vede",
+              "file": [
+                "lib/stripe/webhook/abbonamenti.ts"
+              ]
+            },
+            {
+              "id": "R12-003",
+              "chiave": "qa-flussi|se il pagamento con carta arriva negli ultimi secondi della riserva, il giro dei carrelli scaduti rimette il pezzo in vendita mentre l'ordine pagato sta nascendo, e l'ultimo pezzo si vende due volte",
+              "gravita": "grave",
+              "titolo": "Se il pagamento con carta arriva negli ultimi secondi della riserva, il giro dei carrelli scaduti rimette il pezzo in vendita mentre l'ordine pagato sta nascendo, e l'ultimo pezzo si vende due volte",
+              "file": [
+                "lib/stripe/webhook/ordini.ts",
+                "app/api/cron/expire-checkouts/route.ts"
+              ]
+            },
+            {
+              "id": "R12-004",
+              "chiave": "qa-flussi|su un pagamento arrivato a carrello scaduto o con fascia persa, il «non rimborsare se l’ordine è già nato» non ha prove in 2 posti",
+              "gravita": "grave",
+              "titolo": "Su un pagamento arrivato a carrello scaduto o con fascia persa, il «non rimborsare se l’ordine è già nato» non ha prove in 2 posti",
+              "file": [
+                "lib/stripe/webhook/pagamento-senza-ordine.ts",
+                "lib/stripe/webhook/fascia-al-pagamento.ts"
+              ]
+            },
+            {
+              "id": "R12-005",
+              "chiave": "api-backend|il «nuovo ordine» rimesso in coda parte anche se l'ordine e' stato annullato nel frattempo",
+              "gravita": "minore",
+              "titolo": "Il «Nuovo ordine» rimesso in coda parte anche se l'ordine e' stato annullato nel frattempo",
+              "file": [
+                "app/api/cron/send-emails/route.ts"
+              ]
+            },
+            {
+              "id": "R12-006",
+              "chiave": "pagamenti-stripe|il webhook della carta non rifà il controllo della veloce (fattorini online, 8-21) quando arrivano i soldi",
+              "gravita": "minore",
+              "titolo": "Il webhook della carta non rifà il controllo della veloce (fattorini online, 8-21) quando arrivano i soldi",
+              "file": [
+                "lib/stripe/webhook/ordini.ts",
+                "app/api/stripe/checkout/route.ts"
+              ]
+            },
+            {
+              "id": "R12-007",
+              "chiave": "qa-flussi|due veloci pagate con la carta nello stesso momento con un fattorino solo passano tutte e due",
+              "gravita": "minore",
+              "titolo": "Due veloci pagate con la carta nello stesso momento con un fattorino solo passano tutte e due",
+              "file": [
+                "app/api/stripe/checkout/route.ts"
+              ]
+            },
+            {
+              "id": "R12-008",
+              "chiave": "qa-flussi|l'avviso «prezzo cambiato» di carrello e cassa perde molti cambi veri di un centesimo",
+              "gravita": "minore",
+              "titolo": "l'avviso «prezzo cambiato» di carrello e cassa perde molti cambi veri di un centesimo",
+              "file": [
+                "app/cart/page.tsx"
+              ]
+            },
+            {
+              "id": "R12-009",
+              "chiave": "qa-flussi|nel reclamo non si può allegare la foto del prodotto rotto, mentre nel reso sì",
+              "gravita": "minore",
+              "titolo": "Nel reclamo non si può allegare la foto del prodotto rotto, mentre nel reso sì",
+              "file": [
+                "app/orders/[id]/dispute/page.tsx",
+                "migrations/027_growth_engagement_foundations.sql",
+                "app/admin/disputes/page.tsx"
+              ]
+            },
+            {
+              "id": "R12-010",
+              "chiave": "qa-flussi|indirizzo, cap e città del profilo non si correggono più",
+              "gravita": "minore",
+              "titolo": "Indirizzo, CAP e città del profilo non si correggono più",
+              "file": [
+                "app/profile/page.tsx",
+                "app/sell/page.tsx"
+              ]
+            },
+            {
+              "id": "R12-011",
+              "chiave": "qa-flussi|due ordini dello stesso carrello possono finire a due fattorini diversi, e il secondo fa un viaggio intero per 1 euro",
+              "gravita": "minore",
+              "titolo": "Due ordini dello stesso carrello possono finire a due fattorini diversi, e il secondo fa un viaggio intero per 1 euro",
+              "file": [
+                "app/rider/page.tsx"
+              ]
+            },
+            {
+              "id": "R12-012",
+              "chiave": "qa-flussi|il campanello del sito conta ancora gruppi e aggiornamenti d'ordine di chi li ha spenti",
+              "gravita": "minore",
+              "titolo": "Il campanello del sito conta ancora gruppi e aggiornamenti d'ordine di chi li ha spenti",
+              "file": [
+                "components/hooks/useNotificationsCount.ts"
+              ]
+            },
+            {
+              "id": "R12-013",
+              "chiave": "qa-flussi|il gps usato mentre «cerca» lavora non è coperto dalle prove: togliere il suo conteggio lascia verdi i test",
+              "gravita": "minore",
+              "titolo": "Il GPS usato mentre «Cerca» lavora non è coperto dalle prove: togliere il suo conteggio lascia verdi i test",
+              "file": [
+                "components/StoreLocationPicker.tsx",
+                "tests/unit/la-ricerca-arrivata-tardi-non-conferma-la-posizione-vecchia.test.tsx"
+              ]
+            },
+            {
+              "id": "R12-014",
+              "chiave": "qa-flussi|due regole diverse per il tetto del portiere sulla sessione",
+              "gravita": "minore",
+              "titolo": "Due regole diverse per il tetto del portiere sulla sessione",
+              "file": [
+                "lib/auth/cookie-di-sessione.ts",
+                "middleware.ts"
+              ]
+            },
+            {
+              "id": "R12-015",
+              "chiave": "qa-flussi|una migrazione che aggiunge una colonna non si può consegnare da sola: i tipi generati vanno rigenerati nello stesso commit",
+              "gravita": "minore",
+              "titolo": "una migrazione che aggiunge una colonna non si può consegnare da sola: i tipi generati vanno rigenerati nello stesso commit",
+              "file": [
+                "tests/unit/riparazione-r11-tipi-che-possono-restare-vuoti.test.ts",
+                "tests/unit/riparazione-r11-viste-nei-tipi.test.ts",
+                "lib/database.types.ts"
+              ]
+            },
+            {
+              "id": "R12-016",
+              "chiave": "qa-flussi|il nome scritto alla registrazione si perde e il profilo resta senza nome",
+              "gravita": "minore",
+              "titolo": "Il nome scritto alla registrazione si perde e il profilo resta senza nome",
+              "file": [
+                "migrations/161_quello_che_il_ripasso_del_9_settembre_aveva_riportato_indietro.sql"
+              ]
+            }
+          ],
+          "file": [
+            "app/admin/disputes/page.tsx",
+            "app/api/cron/expire-checkouts/route.ts",
+            "app/api/cron/send-emails/route.ts",
+            "app/api/stripe/checkout/route.ts",
+            "app/cart/page.tsx",
+            "app/orders/[id]/dispute/page.tsx",
+            "app/profile/page.tsx",
+            "app/rider/page.tsx",
+            "app/sell/page.tsx",
+            "components/StoreLocationPicker.tsx",
+            "components/hooks/useNotificationsCount.ts",
+            "lib/auth/cookie-di-sessione.ts",
+            "lib/database.types.ts",
+            "lib/stripe/webhook/abbonamenti.ts",
+            "lib/stripe/webhook/fascia-al-pagamento.ts",
+            "lib/stripe/webhook/ordini.ts",
+            "lib/stripe/webhook/pagamento-senza-ordine.ts",
+            "middleware.ts"
+          ],
+          "migrazioni": [
+            1110,
+            1119
+          ]
+        }
+      },
+      "rimandate": [
+        "pagamenti-stripe|il codice sconto di mycity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18",
+        "privacy-legale|chi esercita il recesso dal sito non riceve nessuna conferma: l'email parte solo al negozio",
+        "qa-flussi|se il cliente ha chiesto di cancellare l'account e ha ancora un ordine da consegnare, la cancellazione toglie indirizzo e telefono anche da quell'ordine, e il fattorino non sa più dove andare",
+        "qa-flussi|un ritiro pagato in contanti al banco e poi rimborsato lascia i soldi al negozio: nicola paga il cliente e nessuno riprende al negozio né la merce né la commissione",
+        "qa-flussi|nelle contestazioni carta i conti del fattorino non hanno prove: si toglie il controllo contro il doppio storno e 578 file restano verdi",
+        "api-backend|con la posta spenta l'avviso in coda perde la chiave di idempotenza: due invii dello stesso avviso diventano due email",
+        "api-backend|se la coda della posta non accetta la riga, nessun amministratore lo sa",
+        "api-backend|l'avviso della posta spenta dice «è in coda» anche quando la scrittura in email_queue è fallita",
+        "architettura|un negozio entrato con «solo mycity» che poi prende un abbonamento resta segnato «gratis»: alla disdetta la vetrina resta visibile",
+        "dati-analytics|gli ordini annullati o rimborsati restano venduti per sempre in google analytics e posthog",
+        "deploy-sre|l'avviso «registratore degli errori acceso solo sul server» resta finché non si rifà il deploy",
+        "deploy-sre|manca il tasto per fermare tutti gli ordini in un colpo: oggi si può solo sospendere il negozio, e il fornaio riceve un avviso brusco",
+        "deploy-sre|il giorno del lancio un errore del sito non lo vede nessuno: il registratore degli errori è spento e l'unico allarme dipende dalla chiave che manca",
+        "flussi-conversione|nel pannello del negozio non c'è un posto dove vedere e approvare le anteprime",
+        "frontend-ux|le pagine di prodotti, negozi e categorie che non esistono rispondono «tutto ok» invece di «non trovato»",
+        "frontend-ux|chi ha la recensione nascosta rivede il modulo per recensire e poi riceve «hai già recensito»",
+        "frontend-ux|un amministratore collegato vede le recensioni nascoste nella pagina del prodotto, e anche nella media",
+        "frontend-ux|il titolo della pagina dice «profilo negozio» mentre la voce del menu in verifica dice «dati del negozio»",
+        "frontend-ux|in «dati del negozio» la partita iva si chiede due volte quando manca e il modulo dei bonifici non vede quella appena salvata",
+        "frontend-ux|il riquadro della dashboard promette la vetrina a chi ha scelto solo i servizi",
+        "microcopy|nella campanella metà degli avvisi comincia con una faccina e metà no",
+        "microcopy|la campanella della posta spenta dice ancora «avvisa tu il negozio», ma ora l'email arriva fino a 3 giorni dopo",
+        "pagamenti-stripe|ordine coperto dal credito e pagato con la carta: al cliente tornano 2 € in più e la frutta resta incassata a 13 €",
+        "pagamenti-stripe|se il credito mycity copre quasi tutto l ordine annullato, la differenza della consegna non viene tolta da nessuna parte",
+        "pagamenti-stripe|il debito non si registra quando lo storno di un bonifico stripe già partito non riesce",
+        "pagamenti-stripe|ordine held già pagato a mano senza segnare «bonifico fatto»: il sito non lo vede",
+        "performance|quasi tutte le pagine del sito nascono vuote e le riempie il browser con chiamate al database, non solo la home e la scheda prodotto",
+        "performance|le pagine che vendono si disegnano solo nel browser, e il preload della prima foto non serve a niente",
+        "privacy-legale|il link «ho già un account» lascia nome, indirizzo e telefono nel browser senza scadenza",
+        "privacy-legale|nel riquadro «venduto da» il cliente non trova l'email del negozio",
+        "privacy-legale|il sito suggerisce di cercare il vino ma non controlla mai i 18 anni: non lo chiede all'iscrizione, non lo segnala sul prodotto e non lo fa verificare alla consegna",
+        "privacy-legale|chi cancella l'account da negozio o da fattorino lascia aperto il suo conto stripe collegato, e noi perdiamo il codice per chiuderlo",
+        "privacy-legale|sugli alimenti confezionati il peso netto è facoltativo e il prezzo al chilo non compare mai",
+        "qa-flussi|il modulo contatti e la porta cancella account giudicano support_email in due modi",
+        "qa-flussi|l'allarme sul fattorino che non ritira conta da quando l'ordine è pronto, non da quando lui l'ha preso",
+        "qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito",
+        "qa-flussi|gli indirizzi salvati in rubrica prima della correzione tengono le coordinate sbagliate e la cassa li usa per primi",
+        "qa-flussi|con due schede aperte il credito mycity si spende nella prima, e la seconda ordina mostrando ancora lo sconto del credito",
+        "qa-flussi|l'interruttore online/offline e le zone preferite del fattorino non cambiano niente: gli avvisi arrivano a tutti",
+        "qa-flussi|il reso di un solo articolo: il cliente vede il prezzo pieno della riga, il negozio si vede proporre la riga meno la sua parte di sconto",
+        "qa-flussi|il fattorino nuovo non può finire l'iscrizione: la pagina dei documenti lo tiene fuori finché non è approvato",
+        "qa-flussi|gli orari dei negozi non conoscono i festivi: a natale e al patrono la cassa vende consegne come in un giorno qualunque",
+        "qa-flussi|un negozio che chiude solo uno o due giorni resta «sempre aperto» negli altri",
+        "sicurezza-auth|il freno contro chi prova mille password vale per ogni copia del sito, perché manca il contatore condiviso",
+        "tipografia|con un solo elemento il sito scrive «1 negozi», «1 articoli», «1 ordini», «1 giorni fa»: il plurale è fisso"
+      ],
+      "regia": []
+    },
+    {
+      "onda": 2,
+      "base": "ffc6eae5eeae95232e30f5e23c1cb98a84bb696a",
+      "creata": "2026-12-05 08:19",
+      "per_sessione": 8,
+      "candidate": [
+        "pagamenti-stripe|il codice sconto di mycity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18",
+        "privacy-legale|chi esercita il recesso dal sito non riceve nessuna conferma: l'email parte solo al negozio",
+        "qa-flussi|se il cliente ha chiesto di cancellare l'account e ha ancora un ordine da consegnare, la cancellazione toglie indirizzo e telefono anche da quell'ordine, e il fattorino non sa più dove andare",
+        "qa-flussi|un ritiro pagato in contanti al banco e poi rimborsato lascia i soldi al negozio: nicola paga il cliente e nessuno riprende al negozio né la merce né la commissione",
+        "qa-flussi|nelle contestazioni carta i conti del fattorino non hanno prove: si toglie il controllo contro il doppio storno e 578 file restano verdi",
+        "api-backend|con la posta spenta l'avviso in coda perde la chiave di idempotenza: due invii dello stesso avviso diventano due email",
+        "api-backend|se la coda della posta non accetta la riga, nessun amministratore lo sa",
+        "api-backend|l'avviso della posta spenta dice «è in coda» anche quando la scrittura in email_queue è fallita",
+        "architettura|un negozio entrato con «solo mycity» che poi prende un abbonamento resta segnato «gratis»: alla disdetta la vetrina resta visibile",
+        "dati-analytics|gli ordini annullati o rimborsati restano venduti per sempre in google analytics e posthog",
+        "deploy-sre|l'avviso «registratore degli errori acceso solo sul server» resta finché non si rifà il deploy",
+        "deploy-sre|manca il tasto per fermare tutti gli ordini in un colpo: oggi si può solo sospendere il negozio, e il fornaio riceve un avviso brusco",
+        "deploy-sre|il giorno del lancio un errore del sito non lo vede nessuno: il registratore degli errori è spento e l'unico allarme dipende dalla chiave che manca",
+        "flussi-conversione|nel pannello del negozio non c'è un posto dove vedere e approvare le anteprime",
+        "frontend-ux|le pagine di prodotti, negozi e categorie che non esistono rispondono «tutto ok» invece di «non trovato»",
+        "frontend-ux|chi ha la recensione nascosta rivede il modulo per recensire e poi riceve «hai già recensito»",
+        "frontend-ux|un amministratore collegato vede le recensioni nascoste nella pagina del prodotto, e anche nella media",
+        "frontend-ux|il titolo della pagina dice «profilo negozio» mentre la voce del menu in verifica dice «dati del negozio»",
+        "frontend-ux|in «dati del negozio» la partita iva si chiede due volte quando manca e il modulo dei bonifici non vede quella appena salvata",
+        "frontend-ux|il riquadro della dashboard promette la vetrina a chi ha scelto solo i servizi",
+        "microcopy|nella campanella metà degli avvisi comincia con una faccina e metà no",
+        "microcopy|la campanella della posta spenta dice ancora «avvisa tu il negozio», ma ora l'email arriva fino a 3 giorni dopo",
+        "pagamenti-stripe|ordine coperto dal credito e pagato con la carta: al cliente tornano 2 € in più e la frutta resta incassata a 13 €",
+        "pagamenti-stripe|se il credito mycity copre quasi tutto l ordine annullato, la differenza della consegna non viene tolta da nessuna parte",
+        "pagamenti-stripe|il debito non si registra quando lo storno di un bonifico stripe già partito non riesce",
+        "pagamenti-stripe|ordine held già pagato a mano senza segnare «bonifico fatto»: il sito non lo vede",
+        "performance|quasi tutte le pagine del sito nascono vuote e le riempie il browser con chiamate al database, non solo la home e la scheda prodotto",
+        "performance|le pagine che vendono si disegnano solo nel browser, e il preload della prima foto non serve a niente",
+        "privacy-legale|il link «ho già un account» lascia nome, indirizzo e telefono nel browser senza scadenza",
+        "privacy-legale|nel riquadro «venduto da» il cliente non trova l'email del negozio",
+        "privacy-legale|il sito suggerisce di cercare il vino ma non controlla mai i 18 anni: non lo chiede all'iscrizione, non lo segnala sul prodotto e non lo fa verificare alla consegna",
+        "privacy-legale|chi cancella l'account da negozio o da fattorino lascia aperto il suo conto stripe collegato, e noi perdiamo il codice per chiuderlo",
+        "privacy-legale|sugli alimenti confezionati il peso netto è facoltativo e il prezzo al chilo non compare mai",
+        "qa-flussi|il modulo contatti e la porta cancella account giudicano support_email in due modi",
+        "qa-flussi|l'allarme sul fattorino che non ritira conta da quando l'ordine è pronto, non da quando lui l'ha preso",
+        "qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito",
+        "qa-flussi|gli indirizzi salvati in rubrica prima della correzione tengono le coordinate sbagliate e la cassa li usa per primi",
+        "qa-flussi|con due schede aperte il credito mycity si spende nella prima, e la seconda ordina mostrando ancora lo sconto del credito",
+        "qa-flussi|l'interruttore online/offline e le zone preferite del fattorino non cambiano niente: gli avvisi arrivano a tutti",
+        "qa-flussi|il reso di un solo articolo: il cliente vede il prezzo pieno della riga, il negozio si vede proporre la riga meno la sua parte di sconto",
+        "qa-flussi|il fattorino nuovo non può finire l'iscrizione: la pagina dei documenti lo tiene fuori finché non è approvato",
+        "qa-flussi|gli orari dei negozi non conoscono i festivi: a natale e al patrono la cassa vende consegne come in un giorno qualunque",
+        "qa-flussi|un negozio che chiude solo uno o due giorni resta «sempre aperto» negli altri",
+        "sicurezza-auth|il freno contro chi prova mille password vale per ogni copia del sito, perché manca il contatore condiviso",
+        "tipografia|con un solo elemento il sito scrive «1 negozi», «1 articoli», «1 ordini», «1 giorni fa»: il plurale è fisso",
+        "deploy-sre|la notifica sul telefono per un nuovo ordine arriva fino a 5 minuti dopo, non in pochi secondi",
+        "qa-flussi|le prove unitarie montano i componenti con react 18.3.1, ma il sito gira con il react 19.2 di next",
+        "microcopy|su sette pagine, termini compresi, diciamo ai negozi «nessun canone finché non incassi», come se un canone arrivasse dopo il primo incasso, ma dal 2 dicembre stare su mycity è gratis",
+        "pagamenti-stripe|accendendo le sponsorizzate si accende anche l'abbonamento della vetrina da 50 euro al mese, che il negozio paga in più sopra al base già pagato in contanti",
+        "qa-flussi|chi chiede di cancellare l'account resta col profilo svuotato e l'account ancora vivo",
+        "api-backend|un messaggio segnalato non si può accogliere né togliere dal pannello",
+        "api-backend|il riassunto delle recensioni prende le ultime n righe prima di togliere le nascoste: ne usa meno del previsto",
+        "api-backend|la pagella del negozio conta le recensioni nascoste: legge col client di servizio senza filtro",
+        "architettura|un voto detto senza la parola «google» passa il controllo comune delle frasi",
+        "architettura|il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona",
+        "architettura|il campo «canali e tono» scritto dall'ad non è confrontato col listino",
+        "architettura|il conto della cassa riceve ancora le coordinate di negozio e consegna, che non entrano più in nessun conto",
+        "architettura|audit_logs, il registro delle azioni amministrative, diventa il lucchetto delle email, scritto fuori da lib/audit.ts e dal catalogo",
+        "api-backend|l'avviso agli amministratori dice «avvisa tu il destinatario» anche quando l'email è già in coda",
+        "qa-flussi|la prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma in (...)",
+        "tipografia|la scala delle dimensioni del testo viene scavalcata circa trecentotrenta volte",
+        "microcopy|il profilo dice al negozio in modalità demo che i suoi prodotti sono visibili, mentre la dashboard gli dice di no",
+        "frontend-ux|lo scheletro del negozio impedisce il 404 vero sulle pagine dei negozi anche senza lo scheletro della radice",
+        "frontend-ux|l'attesa di 377 ms dopo l'apertura vale anche per i clic dati con la tastiera",
+        "frontend-ux|le prove non si accorgono se l'attesa dopo l'apertura della finestra scende a 100 ms",
+        "coerenza-brand|la scala tipografica è aggirata 330 volte con misure a mano",
+        "microcopy|la bozza del sito mostra un indirizzo «.it» col nome del negozio e promette di comprarlo, ma il sito consegnato sta su un indirizzo di mycity o di vercel",
+        "microcopy|prima del sì il sito promette «niente va online senza il tuo sì», ma il sito va online da solo appena è pronto",
+        "coerenza-brand|la primitiva card è usata in 10 file, mentre 141 card sono ridisegnate a mano con quattro raggi diversi",
+        "microcopy|la campanella «ordine pronto» e quella del ritiro dicono ancora «rider»; la pagina dell'ordine, la cassa e altre pagine del cliente pure",
+        "immagini-media|next.config.js ammette ancora le immagini di placehold.co, che il sito non usa più",
+        "sicurezza-auth|la registrazione non passa ancora dal server: niente freno sulle iscrizioni e niente verifica anti-robot",
+        "qa-flussi|se il pagamento con carta arriva negli ultimi secondi della riserva, il giro dei carrelli scaduti rimette il pezzo in vendita mentre l'ordine pagato sta nascendo, e l'ultimo pezzo si vende due volte",
+        "qa-flussi|l'avviso «prezzo cambiato» di carrello e cassa perde molti cambi veri di un centesimo"
+      ],
+      "sessioni": {
+        "R13": {
+          "tema": "architettura",
+          "voci": [
+            {
+              "id": "R13-001",
+              "chiave": "architettura|un voto detto senza la parola «google» passa il controllo comune delle frasi",
+              "gravita": "grave",
+              "titolo": "Un voto detto senza la parola «Google» passa il controllo comune delle frasi",
+              "file": [
+                "lib/agenzia/rapporto.ts"
+              ]
+            },
+            {
+              "id": "R13-002",
+              "chiave": "architettura|il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona",
+              "gravita": "minore",
+              "titolo": "Il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona",
+              "file": [
+                "lib/agenzia/analisi-dell-ordine-ad.ts"
+              ]
+            },
+            {
+              "id": "R13-003",
+              "chiave": "architettura|il campo «canali e tono» scritto dall'ad non è confrontato col listino",
+              "gravita": "minore",
+              "titolo": "Il campo «Canali e tono» scritto dall'AD non è confrontato col listino",
+              "file": [
+                "lib/agenzia/piano-completo-ad.ts"
+              ]
+            },
+            {
+              "id": "R13-004",
+              "chiave": "architettura|un negozio entrato con «solo mycity» che poi prende un abbonamento resta segnato «gratis»: alla disdetta la vetrina resta visibile",
+              "gravita": "minore",
+              "titolo": "Un negozio entrato con «Solo MyCity» che poi prende un abbonamento resta segnato «gratis»: alla disdetta la vetrina resta visibile",
+              "file": [
+                "lib/agenzia/preventivo-col-codice.ts",
+                "lib/agenzia/solo-mycity.ts"
+              ]
+            },
+            {
+              "id": "R13-005",
+              "chiave": "architettura|audit_logs, il registro delle azioni amministrative, diventa il lucchetto delle email, scritto fuori da lib/audit.ts e dal catalogo",
+              "gravita": "minore",
+              "titolo": "audit_logs, il registro delle azioni amministrative, diventa il lucchetto delle email, scritto fuori da lib/audit.ts e dal catalogo",
+              "file": [
+                "lib/privacy/avvisi-a-chi-aspetta.ts",
+                "app/admin/audit/page.tsx",
+                "tests/unit/ (riparazione-r14-email-partita-dalla-libreria, riparazione-r03-email-partita, riparazione-r01-email-della-notte-col-loro-tempo, riparazione-r25-registro-invii-illeggibile, minori-s08-avvisi, riparazione-r02-finto-clienteavvisi, riparazione-r05-email-partita-e-segnata, riparazione-onda2-r08-008-…, riparazione-onda2-r08-011-…, riparazione-r03-scrivile-tu-si-chiude, riparazione-r09-allarme-forse-partita, chi-vuole-cancellarsi-trova-una-strada-che-funziona, la-spiegazione-per-email-che-non-parte-si-riprova-la-notte-dopo)",
+                "lib/audit-azioni.ts"
+              ]
+            }
+          ],
+          "file": [
+            "app/admin/audit/page.tsx",
+            "lib/agenzia/analisi-dell-ordine-ad.ts",
+            "lib/agenzia/piano-completo-ad.ts",
+            "lib/agenzia/preventivo-col-codice.ts",
+            "lib/agenzia/rapporto.ts",
+            "lib/agenzia/solo-mycity.ts",
+            "lib/audit-azioni.ts",
+            "lib/privacy/avvisi-a-chi-aspetta.ts"
+          ],
+          "migrazioni": [
+            1120,
+            1129
+          ]
+        },
+        "R14": {
+          "tema": "microcopy",
+          "voci": [
+            {
+              "id": "R14-001",
+              "chiave": "microcopy|su sette pagine, termini compresi, diciamo ai negozi «nessun canone finché non incassi», come se un canone arrivasse dopo il primo incasso, ma dal 2 dicembre stare su mycity è gratis",
+              "gravita": "grave",
+              "titolo": "Su sette pagine, Termini compresi, diciamo ai negozi «nessun canone finché non incassi», come se un canone arrivasse dopo il primo incasso, ma dal 2 dicembre stare su MyCity è gratis",
+              "file": [
+                "app/seller/earnings/commissione.ts",
+                "app/come-funziona/page.tsx",
+                "app/terms/page.tsx",
+                "app/sell/layout.tsx",
+                "components/SellerApplicationForm.tsx",
+                "tests/unit/ai-negozi-diciamo-un-prezzo-solo.test.tsx",
+                "tests/unit/minori-s01-abbonamento.test.ts",
+                "tests/unit/riparazione-r02-stare-su-mycity-e-gratis.test.tsx"
+              ]
+            },
+            {
+              "id": "R14-002",
+              "chiave": "microcopy|il profilo dice al negozio in modalità demo che i suoi prodotti sono visibili, mentre la dashboard gli dice di no",
+              "gravita": "grave",
+              "titolo": "Il profilo dice al negozio in modalità demo che i suoi prodotti sono visibili, mentre la dashboard gli dice di no",
+              "file": [
+                "app/seller/profile/page.tsx",
+                "app/seller/dashboard/page.tsx",
+                "components/seller/RiquadroAbbonamento.tsx",
+                "lib/agenzia/riquadro-abbonamento.ts",
+                "tests/unit/riparazione-r16-residenza-dal-profilo.test.tsx"
+              ]
+            },
+            {
+              "id": "R14-003",
+              "chiave": "microcopy|la bozza del sito mostra un indirizzo «.it» col nome del negozio e promette di comprarlo, ma il sito consegnato sta su un indirizzo di mycity o di vercel",
+              "gravita": "grave",
+              "titolo": "La bozza del sito mostra un indirizzo «.it» col nome del negozio e promette di comprarlo, ma il sito consegnato sta su un indirizzo di MyCity o di Vercel",
+              "file": [
+                "components/seller/AnteprimaServizio.tsx",
+                "lib/agenzia/contenuti-servizi.ts",
+                "lib/agenzia/sito-finito/indirizzo.ts",
+                "lib/agenzia/sito-finito/dominio.ts",
+                "tests/unit/ogni-servizio-ha-la-sua-voce-nel-menu.test.tsx",
+                "tests/unit/riparazione-r10-indirizzo-del-sito.test.ts",
+                "tests/unit/contenuti-dei-servizi.test.ts",
+                "tests/unit/il-sito-e-il-piano-veri-dalla-scheda.test.tsx"
+              ]
+            },
+            {
+              "id": "R14-004",
+              "chiave": "microcopy|prima del sì il sito promette «niente va online senza il tuo sì», ma il sito va online da solo appena è pronto",
+              "gravita": "grave",
+              "titolo": "Prima del sì il sito promette «niente va online senza il tuo sì», ma il sito va online da solo appena è pronto",
+              "file": [
+                "components/seller/lavoro-consegnato/SitoPronto.tsx",
+                "components/seller/AnteprimaServizio.tsx",
+                "components/seller/lavoro-consegnato/LavoroDellOrdine.tsx",
+                "lib/agenzia/offerta-su-misura.ts",
+                "lib/email/templates.ts",
+                "lib/agenti/compito.ts",
+                "lib/agenzia/lavoro-consegnato/sdg/social.json",
+                "tests/unit/il-sito-pronto-nel-link-del-preventivo.test.tsx"
+              ]
+            },
+            {
+              "id": "R14-005",
+              "chiave": "pagamenti-stripe|accendendo le sponsorizzate si accende anche l'abbonamento della vetrina da 50 euro al mese, che il negozio paga in più sopra al base già pagato in contanti",
+              "gravita": "grave",
+              "titolo": "Accendendo le sponsorizzate si accende anche l'abbonamento della vetrina da 50 euro al mese, che il negozio paga in più sopra al Base già pagato in contanti",
+              "file": [
+                "lib/funzioni-al-lancio.ts",
+                "app/api/seller/subscription/checkout/route.ts",
+                "app/seller/earnings/commissione.ts",
+                "app/api/sponsored/checkout/route.ts",
+                "app/seller/promote/page.tsx",
+                "components/seller/SubscriptionBanner.tsx",
+                "tests/unit/onda3-r17-009-chi-entra-col-gettone-trova-il-profilo.test.ts",
+                "tests/unit/riparazione-r02-sponsorizzate-senza-abbonamento.test.ts"
+              ]
+            },
+            {
+              "id": "R14-006",
+              "chiave": "pagamenti-stripe|il codice sconto di mycity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18",
+              "gravita": "grave",
+              "titolo": "Il codice sconto di MyCity lo paga il negozio: su 20 euro di pane con 5 euro di sconto incassa 13,50 invece di 18",
+              "file": [
+                "lib/stripe/client.ts",
+                "lib/stripe/webhook/ordini.ts",
+                "app/api/orders/cod/route.ts",
+                "lib/ordini/prezzi.ts",
+                "app/seller/earnings/commissione.ts",
+                "app/seller/help/domande.ts",
+                "app/terms/page.tsx",
+                "migrations/014_mvp_sprint.sql"
+              ]
+            },
+            {
+              "id": "R14-007",
+              "chiave": "privacy-legale|chi esercita il recesso dal sito non riceve nessuna conferma: l'email parte solo al negozio",
+              "gravita": "grave",
+              "titolo": "Chi esercita il recesso dal sito non riceve nessuna conferma: l'email parte solo al negozio",
+              "file": [
+                "app/api/returns/create/route.ts",
+                "app/returns/page.tsx",
+                "app/orders/[id]/page.tsx",
+                "app/orders/[id]/return/page.tsx",
+                "app/terms/page.tsx"
+              ]
+            },
+            {
+              "id": "R14-008",
+              "chiave": "qa-flussi|se il pagamento con carta arriva negli ultimi secondi della riserva, il giro dei carrelli scaduti rimette il pezzo in vendita mentre l'ordine pagato sta nascendo, e l'ultimo pezzo si vende due volte",
+              "gravita": "grave",
+              "titolo": "Se il pagamento con carta arriva negli ultimi secondi della riserva, il giro dei carrelli scaduti rimette il pezzo in vendita mentre l'ordine pagato sta nascendo, e l'ultimo pezzo si vende due volte",
+              "file": [
+                "lib/stripe/webhook/ordini.ts",
+                "app/api/cron/expire-checkouts/route.ts",
+                "lib/ordini/riserve-abbandonate.ts",
+                "lib/stripe/webhook/quadratura.ts"
+              ]
+            }
+          ],
+          "file": [
+            "app/api/cron/expire-checkouts/route.ts",
+            "app/api/orders/cod/route.ts",
+            "app/api/returns/create/route.ts",
+            "app/api/seller/subscription/checkout/route.ts",
+            "app/api/sponsored/checkout/route.ts",
+            "app/come-funziona/page.tsx",
+            "app/orders/[id]/page.tsx",
+            "app/orders/[id]/return/page.tsx",
+            "app/returns/page.tsx",
+            "app/sell/layout.tsx",
+            "app/seller/dashboard/page.tsx",
+            "app/seller/earnings/commissione.ts",
+            "app/seller/help/domande.ts",
+            "app/seller/profile/page.tsx",
+            "app/seller/promote/page.tsx",
+            "app/terms/page.tsx",
+            "components/SellerApplicationForm.tsx",
+            "components/seller/AnteprimaServizio.tsx",
+            "components/seller/RiquadroAbbonamento.tsx",
+            "components/seller/SubscriptionBanner.tsx",
+            "components/seller/lavoro-consegnato/LavoroDellOrdine.tsx",
+            "components/seller/lavoro-consegnato/SitoPronto.tsx",
+            "lib/agenti/compito.ts",
+            "lib/agenzia/contenuti-servizi.ts",
+            "lib/agenzia/lavoro-consegnato/sdg/social.json",
+            "lib/agenzia/offerta-su-misura.ts",
+            "lib/agenzia/riquadro-abbonamento.ts",
+            "lib/agenzia/sito-finito/dominio.ts",
+            "lib/agenzia/sito-finito/indirizzo.ts",
+            "lib/email/templates.ts",
+            "lib/funzioni-al-lancio.ts",
+            "lib/ordini/prezzi.ts",
+            "lib/ordini/riserve-abbandonate.ts",
+            "lib/stripe/client.ts",
+            "lib/stripe/webhook/ordini.ts",
+            "lib/stripe/webhook/quadratura.ts"
+          ],
+          "migrazioni": [
+            1130,
+            1139
+          ]
+        },
+        "R15": {
+          "tema": "qa-flussi",
+          "voci": [
+            {
+              "id": "R15-001",
+              "chiave": "qa-flussi|chi chiede di cancellare l'account resta col profilo svuotato e l'account ancora vivo",
+              "gravita": "grave",
+              "titolo": "Chi chiede di cancellare l'account resta col profilo svuotato e l'account ancora vivo",
+              "file": [
+                "lib/account/cancellazione.ts",
+                "app/api/cron/process-deletions/route.ts",
+                "migrations/114_hardening_radiografia.sql",
+                "migrations/040_account_deletion_cooldown.sql"
+              ]
+            },
+            {
+              "id": "R15-002",
+              "chiave": "qa-flussi|se il cliente ha chiesto di cancellare l'account e ha ancora un ordine da consegnare, la cancellazione toglie indirizzo e telefono anche da quell'ordine, e il fattorino non sa più dove andare",
+              "gravita": "grave",
+              "titolo": "Se il cliente ha chiesto di cancellare l'account e ha ancora un ordine da consegnare, la cancellazione toglie indirizzo e telefono anche da quell'ordine, e il fattorino non sa più dove andare",
+              "file": [
+                "lib/account/cancellazione.ts",
+                "migrations/572_la_cancellazione_aspetta_gli_ordini_aperti_del_negozio.sql",
+                "app/api/admin/users/[id]/delete/route.ts"
+              ]
+            },
+            {
+              "id": "R15-003",
+              "chiave": "qa-flussi|un ritiro pagato in contanti al banco e poi rimborsato lascia i soldi al negozio: nicola paga il cliente e nessuno riprende al negozio né la merce né la commissione",
+              "gravita": "grave",
+              "titolo": "Un ritiro pagato in contanti al banco e poi rimborsato lascia i soldi al negozio: Nicola paga il cliente e nessuno riprende al negozio né la merce né la commissione",
+              "file": [
+                "lib/stripe/payout.ts",
+                "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+                "app/admin/payouts/page.tsx",
+                "lib/rimborsi/regole-del-rimborso.ts",
+                "app/api/returns/[id]/decide/route.ts",
+                "app/api/returns/[id]/avanza/route.ts",
+                "lib/guadagni/negozio.ts",
+                "lib/ritiro-in-negozio.ts"
+              ]
+            },
+            {
+              "id": "R15-004",
+              "chiave": "qa-flussi|nelle contestazioni carta i conti del fattorino non hanno prove: si toglie il controllo contro il doppio storno e 578 file restano verdi",
+              "gravita": "grave",
+              "titolo": "Nelle contestazioni carta i conti del fattorino non hanno prove: si toglie il controllo contro il doppio storno e 578 file restano verdi",
+              "file": [
+                "lib/stripe/webhook/dispute.ts",
+                "lib/stripe/payout.ts",
+                "tests/unit/contestazione-vinta-paga-anche-il-fattorino.test.ts"
+              ]
+            },
+            {
+              "id": "R15-005",
+              "chiave": "api-backend|con la posta spenta l'avviso in coda perde la chiave di idempotenza: due invii dello stesso avviso diventano due email",
+              "gravita": "minore",
+              "titolo": "Con la posta spenta l'avviso in coda perde la chiave di idempotenza: due invii dello stesso avviso diventano due email",
+              "file": [
+                "lib/email/client.ts",
+                "lib/stripe/payout.ts"
+              ]
+            },
+            {
+              "id": "R15-006",
+              "chiave": "api-backend|se la coda della posta non accetta la riga, nessun amministratore lo sa",
+              "gravita": "minore",
+              "titolo": "Se la coda della posta non accetta la riga, nessun amministratore lo sa",
+              "file": [
+                "lib/email/client.ts"
+              ]
+            },
+            {
+              "id": "R15-007",
+              "chiave": "api-backend|l'avviso agli amministratori dice «avvisa tu il destinatario» anche quando l'email è già in coda",
+              "gravita": "minore",
+              "titolo": "L'avviso agli amministratori dice «Avvisa tu il destinatario» anche quando l'email è già in coda",
+              "file": [
+                "lib/stripe/webhook/posta-non-partita.ts",
+                "lib/email/client.ts"
+              ]
+            },
+            {
+              "id": "R15-008",
+              "chiave": "api-backend|l'avviso della posta spenta dice «è in coda» anche quando la scrittura in email_queue è fallita",
+              "gravita": "minore",
+              "titolo": "L'avviso della posta spenta dice «È in coda» anche quando la scrittura in email_queue è fallita",
+              "file": [
+                "lib/stripe/webhook/posta-non-partita.ts",
+                "lib/email/client.ts"
+              ]
+            }
+          ],
+          "file": [
+            "app/admin/payouts/page.tsx",
+            "app/api/admin/users/[id]/delete/route.ts",
+            "app/api/cron/process-deletions/route.ts",
+            "app/api/returns/[id]/avanza/route.ts",
+            "app/api/returns/[id]/decide/route.ts",
+            "lib/account/cancellazione.ts",
+            "lib/email/client.ts",
+            "lib/guadagni/negozio.ts",
+            "lib/rimborsi/regole-del-rimborso.ts",
+            "lib/ritiro-in-negozio.ts",
+            "lib/stripe/payout.ts",
+            "lib/stripe/webhook/dispute.ts",
+            "lib/stripe/webhook/posta-non-partita.ts"
+          ],
+          "migrazioni": [
+            1140,
+            1149
+          ]
+        },
+        "R16": {
+          "tema": "api-backend",
+          "voci": [
+            {
+              "id": "R16-001",
+              "chiave": "api-backend|un messaggio segnalato non si può accogliere né togliere dal pannello",
+              "gravita": "minore",
+              "titolo": "Un messaggio segnalato non si può accogliere né togliere dal pannello",
+              "file": [
+                "app/admin/segnalazioni/page.tsx",
+                "app/api/segnalazioni/route.ts",
+                "migrations/(onda delle migrazioni, da 999zq)",
+                "app/api/admin/segnalazioni/accogli/route.ts",
+                "tests/unit/riparazione-r01-recensione-accolta.test.ts",
+                "tests/unit/riparazione-r02-segnalazione-accolta-negozio.test.tsx"
+              ]
+            },
+            {
+              "id": "R16-002",
+              "chiave": "api-backend|il riassunto delle recensioni prende le ultime n righe prima di togliere le nascoste: ne usa meno del previsto",
+              "gravita": "minore",
+              "titolo": "Il riassunto delle recensioni prende le ultime N righe prima di togliere le nascoste: ne usa meno del previsto",
+              "file": [
+                "app/api/ai/reviews-summary/route.ts",
+                "tests/unit/api-ai-reviews-summary.test.ts"
+              ]
+            },
+            {
+              "id": "R16-003",
+              "chiave": "api-backend|la pagella del negozio conta le recensioni nascoste: legge col client di servizio senza filtro",
+              "gravita": "minore",
+              "titolo": "La pagella del negozio conta le recensioni nascoste: legge col client di servizio senza filtro",
+              "file": [
+                "app/api/seller/pagella/route.ts",
+                "tests/unit/la-pagella-del-negozio-nell-analisi.test.ts"
+              ]
+            },
+            {
+              "id": "R16-004",
+              "chiave": "qa-flussi|le prove unitarie montano i componenti con react 18.3.1, ma il sito gira con il react 19.2 di next",
+              "gravita": "minore",
+              "titolo": "Le prove unitarie montano i componenti con React 18.3.1, ma il sito gira con il React 19.2 di Next",
+              "file": [
+                "package.json",
+                "vitest.config.ts",
+                "tests/unit/riparazione-r01-notifiche-segna-tutte.test.tsx"
+              ]
+            },
+            {
+              "id": "R16-005",
+              "chiave": "tipografia|la scala delle dimensioni del testo viene scavalcata circa trecentotrenta volte",
+              "gravita": "minore",
+              "titolo": "La scala delle dimensioni del testo viene scavalcata circa trecentotrenta volte",
+              "file": [
+                "app/globals.css",
+                "components/ProductCard.tsx",
+                "app/** e components/** (80 file .tsx con `text-[Npx]`: `grep -rlE 'text-\\[[0-9]+px\\]' app components`; i più carichi app/rider 58, app/seller 27, components/seller 26, app/admin 17, components/ui 12)"
+              ]
+            }
+          ],
+          "file": [
+            "app/** e components/** (80 file .tsx con `text-[Npx]`: `grep -rlE 'text-\\[[0-9]+px\\]' app components`; i più carichi app/rider 58, app/seller 27, components/seller 26, app/admin 17, components/ui 12)",
+            "app/admin/segnalazioni/page.tsx",
+            "app/api/admin/segnalazioni/accogli/route.ts",
+            "app/api/ai/reviews-summary/route.ts",
+            "app/api/segnalazioni/route.ts",
+            "app/api/seller/pagella/route.ts",
+            "app/globals.css",
+            "components/ProductCard.tsx",
+            "migrations/(onda delle migrazioni, da 999zq)",
+            "package.json",
+            "vitest.config.ts",
+            "app/accetta-condizioni/page.tsx",
+            "app/admin/activity/page.tsx",
+            "app/admin/bozze-sito/page.tsx",
+            "app/admin/cod-remittance/page.tsx",
+            "app/admin/funnel/page.tsx",
+            "app/admin/page.tsx",
+            "app/admin/today/page.tsx",
+            "app/admin/users/page.tsx",
+            "app/favorites/page.tsx",
+            "app/messages/page.tsx",
+            "app/notifications/page.tsx",
+            "app/orders/page.tsx",
+            "app/preventivo/[codice]/(demo)/servizi/[servizio]/page.tsx",
+            "app/preventivo/[codice]/ConfermaAbbonamento.tsx",
+            "app/profile/addresses/page.tsx",
+            "app/profile/page.tsx",
+            "app/promozioni/page.tsx",
+            "app/regali/RegaliClient.tsx",
+            "app/rider/availability/page.tsx",
+            "app/rider/help/page.tsx",
+            "app/rider/history/page.tsx",
+            "app/rider/page.tsx",
+            "app/rider/profile/page.tsx",
+            "app/rider/reviews/page.tsx",
+            "app/seller/abbonamento/page.tsx",
+            "app/seller/analytics/page.tsx",
+            "app/seller/earnings/page.tsx",
+            "app/seller/orders/page.tsx",
+            "app/seller/products/ai-batch/page.tsx",
+            "app/seller/products/page.tsx",
+            "app/seller/servizi/[servizio]/page.tsx",
+            "app/sign-in/page.tsx",
+            "components/DeliveryMap.tsx",
+            "components/LocationPill.tsx",
+            "components/MobileTabBar.tsx",
+            "components/OrderTimeline.tsx",
+            "components/SearchBar.tsx",
+            "components/Segnala.tsx",
+            "components/account/AccountShell.tsx",
+            "components/account/AccountSidebar.tsx",
+            "components/admin/ExternalDataPanel.tsx",
+            "components/home-sections/ReorderRail.tsx",
+            "components/home/HeroStoreCard.tsx",
+            "components/home/TrendingNow.tsx",
+            "components/orders/ContactSheet.tsx",
+            "components/preventivo/DemoShell.tsx",
+            "components/products/AllergensAccordion.tsx",
+            "components/products/SellerCard.tsx",
+            "components/seller/AnalisiAziendale.tsx",
+            "components/seller/AnalisiDelBusiness.tsx",
+            "components/seller/CanaliAnalizzati.tsx",
+            "components/seller/OffertaSuMisura.tsx",
+            "components/seller/lavoro-consegnato/AnalisiConsegnata.tsx",
+            "components/seller/lavoro-consegnato/PianoEditorialeConsegnato.tsx",
+            "components/seller/lavoro-consegnato/SitoConsegnato.tsx",
+            "components/seller/lavoro-consegnato/comuni.tsx",
+            "components/seller/site/PageSectionsEditor.tsx",
+            "components/seller/site/SitePreview.tsx",
+            "components/store-sections/HeroSection.tsx",
+            "components/store-sections/ReviewsSection.tsx",
+            "components/ui/AuthShell.tsx",
+            "components/ui/Badge.tsx",
+            "components/ui/LegalLayout.tsx",
+            "components/ui/MenuSezioni.tsx",
+            "components/ui/QualityMarks.tsx",
+            "tests/unit/riparazione-r01-notifiche-segna-tutte.test.tsx"
+          ],
+          "migrazioni": [
+            1150,
+            1159
+          ]
+        },
+        "R17": {
+          "tema": "deploy-sre",
+          "voci": [
+            {
+              "id": "R17-001",
+              "chiave": "deploy-sre|l'avviso «registratore degli errori acceso solo sul server» resta finché non si rifà il deploy",
+              "gravita": "minore",
+              "titolo": "L'avviso «registratore degli errori acceso solo sul server» resta finché non si rifà il deploy",
+              "file": [
+                "app/api/cron/operational-alerts/route.ts"
+              ]
+            },
+            {
+              "id": "R17-002",
+              "chiave": "deploy-sre|il giorno del lancio un errore del sito non lo vede nessuno: il registratore degli errori è spento e l'unico allarme dipende dalla chiave che manca",
+              "gravita": "minore",
+              "titolo": "Il giorno del lancio un errore del sito non lo vede nessuno: il registratore degli errori è spento e l'unico allarme dipende dalla chiave che manca",
+              "file": [
+                "lib/logger.ts",
+                "sentry.server.config.ts",
+                "next.config.js",
+                "app/api/health/route.ts",
+                "app/api/cron/operational-alerts/route.ts",
+                "docs/runbook.md"
+              ]
+            },
+            {
+              "id": "R17-003",
+              "chiave": "immagini-media|next.config.js ammette ancora le immagini di placehold.co, che il sito non usa più",
+              "gravita": "minore",
+              "titolo": "next.config.js ammette ancora le immagini di placehold.co, che il sito non usa più",
+              "file": [
+                "next.config.js",
+                "next.config.js:51",
+                "lib/indirizzo-immagine-ammesso.ts:34",
+                "tests/unit/l-indirizzo-che-il-sito-non-sa-mostrare-lo-dice-subito.test.ts:72-79"
+              ]
+            },
+            {
+              "id": "R17-004",
+              "chiave": "qa-flussi|l'allarme sul fattorino che non ritira conta da quando l'ordine è pronto, non da quando lui l'ha preso",
+              "gravita": "minore",
+              "titolo": "L'allarme sul fattorino che non ritira conta da quando l'ordine è pronto, non da quando lui l'ha preso",
+              "file": [
+                "app/api/cron/operational-alerts/route.ts"
+              ]
+            },
+            {
+              "id": "R17-005",
+              "chiave": "sicurezza-auth|il freno contro chi prova mille password vale per ogni copia del sito, perché manca il contatore condiviso",
+              "gravita": "minore",
+              "titolo": "Il freno contro chi prova mille password vale per ogni copia del sito, perché manca il contatore condiviso",
+              "file": [
+                "lib/rate-limit.ts",
+                "app/api/health/route.ts"
+              ]
+            }
+          ],
+          "file": [
+            "app/api/cron/operational-alerts/route.ts",
+            "app/api/health/route.ts",
+            "docs/runbook.md",
+            "lib/indirizzo-immagine-ammesso.ts",
+            "lib/indirizzo-immagine-ammesso.ts:34",
+            "lib/logger.ts",
+            "lib/rate-limit.ts",
+            "next.config.js",
+            "next.config.js:51",
+            "sentry.server.config.ts"
+          ],
+          "migrazioni": [
+            1160,
+            1169
+          ]
+        },
+        "R18": {
+          "tema": "frontend-ux",
+          "voci": [
+            {
+              "id": "R18-001",
+              "chiave": "frontend-ux|le pagine di prodotti, negozi e categorie che non esistono rispondono «tutto ok» invece di «non trovato»",
+              "gravita": "minore",
+              "titolo": "Le pagine di prodotti, negozi e categorie che non esistono rispondono «tutto ok» invece di «non trovato»",
+              "file": [
+                "app/loading.tsx",
+                "app/product/[id]/layout.tsx",
+                "app/store/[id]/layout.tsx",
+                "app/category/[slug]/layout.tsx",
+                "app/u/[handle]/page.tsx",
+                "app/store/[id]/[slug]/layout.tsx",
+                "app/not-found.tsx"
+              ]
+            },
+            {
+              "id": "R18-002",
+              "chiave": "frontend-ux|chi ha la recensione nascosta rivede il modulo per recensire e poi riceve «hai già recensito»",
+              "gravita": "minore",
+              "titolo": "Chi ha la recensione nascosta rivede il modulo per recensire e poi riceve «hai già recensito»",
+              "file": [
+                "app/product/[id]/page.tsx"
+              ]
+            },
+            {
+              "id": "R18-003",
+              "chiave": "frontend-ux|un amministratore collegato vede le recensioni nascoste nella pagina del prodotto, e anche nella media",
+              "gravita": "minore",
+              "titolo": "Un amministratore collegato vede le recensioni nascoste nella pagina del prodotto, e anche nella media",
+              "file": [
+                "app/product/[id]/page.tsx"
+              ]
+            },
+            {
+              "id": "R18-004",
+              "chiave": "frontend-ux|lo scheletro del negozio impedisce il 404 vero sulle pagine dei negozi anche senza lo scheletro della radice",
+              "gravita": "minore",
+              "titolo": "Lo scheletro del negozio impedisce il 404 vero sulle pagine dei negozi anche senza lo scheletro della radice",
+              "file": [
+                "app/store/loading.tsx",
+                "app/loading.tsx"
+              ]
+            },
+            {
+              "id": "R18-005",
+              "chiave": "frontend-ux|l'attesa di 377 ms dopo l'apertura vale anche per i clic dati con la tastiera",
+              "gravita": "minore",
+              "titolo": "L'attesa di 377 ms dopo l'apertura vale anche per i clic dati con la tastiera",
+              "file": [
+                "components/account/CambiaAccount.tsx",
+                "tests/unit/piu-account-e-cambio-senza-uscire.test.tsx"
+              ]
+            },
+            {
+              "id": "R18-006",
+              "chiave": "frontend-ux|le prove non si accorgono se l'attesa dopo l'apertura della finestra scende a 100 ms",
+              "gravita": "minore",
+              "titolo": "Le prove non si accorgono se l'attesa dopo l'apertura della finestra scende a 100 ms",
+              "file": [
+                "tests/unit/piu-account-e-cambio-senza-uscire.test.tsx"
+              ]
+            },
+            {
+              "id": "R18-007",
+              "chiave": "performance|le pagine che vendono si disegnano solo nel browser, e il preload della prima foto non serve a niente",
+              "gravita": "minore",
+              "titolo": "Le pagine che vendono si disegnano solo nel browser, e il preload della prima foto non serve a niente",
+              "file": [
+                "app/product/[id]/page.tsx",
+                "app/search/page.tsx",
+                "app/category/[slug]/page.tsx",
+                "app/store/[id]/[slug]/page.tsx",
+                "app/stores/page.tsx",
+                "app/near/page.tsx",
+                "components/ProductGrid.tsx"
+              ]
+            },
+            {
+              "id": "R18-008",
+              "chiave": "privacy-legale|sugli alimenti confezionati il peso netto è facoltativo e il prezzo al chilo non compare mai",
+              "gravita": "minore",
+              "titolo": "Sugli alimenti confezionati il peso netto è facoltativo e il prezzo al chilo non compare mai",
+              "file": [
+                "lib/category-attributes.ts",
+                "lib/products/schema.ts",
+                "app/product/[id]/page.tsx"
+              ]
+            }
+          ],
+          "file": [
+            "app/category/[slug]/layout.tsx",
+            "app/category/[slug]/page.tsx",
+            "app/loading.tsx",
+            "app/near/page.tsx",
+            "app/not-found.tsx",
+            "app/product/[id]/layout.tsx",
+            "app/product/[id]/page.tsx",
+            "app/search/page.tsx",
+            "app/store/[id]/[slug]/layout.tsx",
+            "app/store/[id]/[slug]/page.tsx",
+            "app/store/[id]/layout.tsx",
+            "app/store/loading.tsx",
+            "app/stores/page.tsx",
+            "app/u/[handle]/page.tsx",
+            "components/ProductGrid.tsx",
+            "components/account/CambiaAccount.tsx",
+            "lib/category-attributes.ts",
+            "lib/products/schema.ts",
+            "tests/unit/piu-account-e-cambio-senza-uscire.test.tsx"
+          ],
+          "migrazioni": [
+            1170,
+            1179
+          ]
+        },
+        "R19": {
+          "tema": "microcopy",
+          "voci": [
+            {
+              "id": "R19-001",
+              "chiave": "microcopy|la campanella «ordine pronto» e quella del ritiro dicono ancora «rider»; la pagina dell'ordine, la cassa e altre pagine del cliente pure",
+              "gravita": "minore",
+              "titolo": "la campanella «ordine pronto» e quella del ritiro dicono ancora «rider»; la pagina dell'ordine, la cassa e altre pagine del cliente pure",
+              "file": [
+                "migrations/321_l_ordine_pronto_dice_la_fascia.sql"
+              ]
+            },
+            {
+              "id": "R19-002",
+              "chiave": "qa-flussi|il modulo contatti e la porta cancella account giudicano support_email in due modi",
+              "gravita": "minore",
+              "titolo": "Il modulo contatti e la porta Cancella account giudicano SUPPORT_EMAIL in due modi",
+              "file": [
+                "app/api/contact/route.ts",
+                "lib/legal/titolare.ts"
+              ]
+            },
+            {
+              "id": "R19-003",
+              "chiave": "qa-flussi|il fattorino nuovo non può finire l'iscrizione: la pagina dei documenti lo tiene fuori finché non è approvato",
+              "gravita": "minore",
+              "titolo": "il fattorino nuovo non può finire l'iscrizione: la pagina dei documenti lo tiene fuori finché non è approvato",
+              "file": [
+                "lib/auth/decisione-portiere.ts"
+              ]
+            },
+            {
+              "id": "R19-004",
+              "chiave": "qa-flussi|la prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma in (...)",
+              "gravita": "minore",
+              "titolo": "La prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma IN (...)",
+              "file": [
+                "tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts"
+              ]
+            }
+          ],
+          "file": [
+            "app/api/contact/route.ts",
+            "lib/auth/decisione-portiere.ts",
+            "lib/legal/titolare.ts"
+          ],
+          "migrazioni": [
+            1180,
+            1189
+          ]
+        },
+        "R20": {
+          "tema": "pagamenti-stripe",
+          "voci": [
+            {
+              "id": "R20-001",
+              "chiave": "pagamenti-stripe|ordine coperto dal credito e pagato con la carta: al cliente tornano 2 € in più e la frutta resta incassata a 13 €",
+              "gravita": "minore",
+              "titolo": "Ordine coperto dal credito e pagato con la carta: al cliente tornano 2 € in più e la frutta resta incassata a 13 €",
+              "file": [
+                "lib/ordini/annulla.ts"
+              ]
+            },
+            {
+              "id": "R20-002",
+              "chiave": "qa-flussi|il reso di un solo articolo: il cliente vede il prezzo pieno della riga, il negozio si vede proporre la riga meno la sua parte di sconto",
+              "gravita": "minore",
+              "titolo": "Il reso di un solo articolo: il cliente vede il prezzo pieno della riga, il negozio si vede proporre la riga meno la sua parte di sconto",
+              "file": [
+                "app/seller/orders/[id]/page.tsx"
+              ]
+            },
+            {
+              "id": "R20-003",
+              "chiave": "qa-flussi|gli orari dei negozi non conoscono i festivi: a natale e al patrono la cassa vende consegne come in un giorno qualunque",
+              "gravita": "minore",
+              "titolo": "Gli orari dei negozi non conoscono i festivi: a Natale e al patrono la cassa vende consegne come in un giorno qualunque",
+              "file": [
+                "lib/store-hours.ts"
+              ]
+            },
+            {
+              "id": "R20-004",
+              "chiave": "qa-flussi|un negozio che chiude solo uno o due giorni resta «sempre aperto» negli altri",
+              "gravita": "minore",
+              "titolo": "un negozio che chiude solo uno o due giorni resta «sempre aperto» negli altri",
+              "file": [
+                "lib/store-hours.ts"
+              ]
+            }
+          ],
+          "file": [
+            "app/seller/orders/[id]/page.tsx",
+            "lib/ordini/annulla.ts",
+            "lib/store-hours.ts"
+          ],
+          "migrazioni": [
+            1190,
+            1199
+          ]
+        },
+        "R21": {
+          "tema": "privacy-legale",
+          "voci": [
+            {
+              "id": "R21-001",
+              "chiave": "privacy-legale|il link «ho già un account» lascia nome, indirizzo e telefono nel browser senza scadenza",
+              "gravita": "minore",
+              "titolo": "Il link «Ho già un account» lascia nome, indirizzo e telefono nel browser senza scadenza",
+              "file": [
+                "app/checkout/page.tsx"
+              ]
+            },
+            {
+              "id": "R21-002",
+              "chiave": "privacy-legale|nel riquadro «venduto da» il cliente non trova l'email del negozio",
+              "gravita": "minore",
+              "titolo": "Nel riquadro «Venduto da» il cliente non trova l'email del negozio",
+              "file": [
+                "components/products/VendutoDa.tsx",
+                "lib/queries/venduto-da.ts",
+                "migrations/126_radiografia_22_agosto.sql"
+              ]
+            },
+            {
+              "id": "R21-003",
+              "chiave": "qa-flussi|l'avviso «prezzo cambiato» di carrello e cassa perde molti cambi veri di un centesimo",
+              "gravita": "minore",
+              "titolo": "l'avviso «prezzo cambiato» di carrello e cassa perde molti cambi veri di un centesimo",
+              "file": [
+                "app/cart/page.tsx",
+                "app/checkout/page.tsx"
+              ]
+            },
+            {
+              "id": "R21-004",
+              "chiave": "sicurezza-auth|la registrazione non passa ancora dal server: niente freno sulle iscrizioni e niente verifica anti-robot",
+              "gravita": "minore",
+              "titolo": "La registrazione non passa ancora dal server: niente freno sulle iscrizioni e niente verifica anti-robot",
+              "file": [
+                "app/sign-up/page.tsx"
+              ]
+            }
+          ],
+          "file": [
+            "app/cart/page.tsx",
+            "app/checkout/page.tsx",
+            "app/sign-up/page.tsx",
+            "components/products/VendutoDa.tsx",
+            "lib/queries/venduto-da.ts"
+          ],
+          "migrazioni": [
+            1200,
+            1209
+          ]
+        }
+      },
+      "rimandate": [
+        "architettura|il conto della cassa riceve ancora le coordinate di negozio e consegna, che non entrano più in nessun conto",
+        "coerenza-brand|la scala tipografica è aggirata 330 volte con misure a mano",
+        "coerenza-brand|la primitiva card è usata in 10 file, mentre 141 card sono ridisegnate a mano con quattro raggi diversi",
+        "dati-analytics|gli ordini annullati o rimborsati restano venduti per sempre in google analytics e posthog",
+        "deploy-sre|la notifica sul telefono per un nuovo ordine arriva fino a 5 minuti dopo, non in pochi secondi",
+        "deploy-sre|manca il tasto per fermare tutti gli ordini in un colpo: oggi si può solo sospendere il negozio, e il fornaio riceve un avviso brusco",
+        "flussi-conversione|nel pannello del negozio non c'è un posto dove vedere e approvare le anteprime",
+        "frontend-ux|il titolo della pagina dice «profilo negozio» mentre la voce del menu in verifica dice «dati del negozio»",
+        "frontend-ux|in «dati del negozio» la partita iva si chiede due volte quando manca e il modulo dei bonifici non vede quella appena salvata",
+        "frontend-ux|il riquadro della dashboard promette la vetrina a chi ha scelto solo i servizi",
+        "microcopy|nella campanella metà degli avvisi comincia con una faccina e metà no",
+        "microcopy|la campanella della posta spenta dice ancora «avvisa tu il negozio», ma ora l'email arriva fino a 3 giorni dopo",
+        "pagamenti-stripe|se il credito mycity copre quasi tutto l ordine annullato, la differenza della consegna non viene tolta da nessuna parte",
+        "pagamenti-stripe|il debito non si registra quando lo storno di un bonifico stripe già partito non riesce",
+        "pagamenti-stripe|ordine held già pagato a mano senza segnare «bonifico fatto»: il sito non lo vede",
+        "performance|quasi tutte le pagine del sito nascono vuote e le riempie il browser con chiamate al database, non solo la home e la scheda prodotto",
+        "privacy-legale|il sito suggerisce di cercare il vino ma non controlla mai i 18 anni: non lo chiede all'iscrizione, non lo segnala sul prodotto e non lo fa verificare alla consegna",
+        "privacy-legale|chi cancella l'account da negozio o da fattorino lascia aperto il suo conto stripe collegato, e noi perdiamo il codice per chiuderlo",
+        "qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito",
+        "qa-flussi|gli indirizzi salvati in rubrica prima della correzione tengono le coordinate sbagliate e la cassa li usa per primi",
+        "qa-flussi|con due schede aperte il credito mycity si spende nella prima, e la seconda ordina mostrando ancora lo sconto del credito",
+        "qa-flussi|l'interruttore online/offline e le zone preferite del fattorino non cambiano niente: gli avvisi arrivano a tutti",
+        "tipografia|con un solo elemento il sito scrive «1 negozi», «1 articoli», «1 ordini», «1 giorni fa»: il plurale è fisso"
+      ],
+      "regia": []
+    }
+  ],
+  "cucitura": [],
+  "eccedenza": [
+    "architettura|il conto della cassa riceve ancora le coordinate di negozio e consegna, che non entrano più in nessun conto",
+    "coerenza-brand|la scala tipografica è aggirata 330 volte con misure a mano",
+    "coerenza-brand|la primitiva card è usata in 10 file, mentre 141 card sono ridisegnate a mano con quattro raggi diversi",
+    "dati-analytics|gli ordini annullati o rimborsati restano venduti per sempre in google analytics e posthog",
+    "deploy-sre|la notifica sul telefono per un nuovo ordine arriva fino a 5 minuti dopo, non in pochi secondi",
+    "deploy-sre|manca il tasto per fermare tutti gli ordini in un colpo: oggi si può solo sospendere il negozio, e il fornaio riceve un avviso brusco",
+    "flussi-conversione|nel pannello del negozio non c'è un posto dove vedere e approvare le anteprime",
+    "frontend-ux|il titolo della pagina dice «profilo negozio» mentre la voce del menu in verifica dice «dati del negozio»",
+    "frontend-ux|in «dati del negozio» la partita iva si chiede due volte quando manca e il modulo dei bonifici non vede quella appena salvata",
+    "frontend-ux|il riquadro della dashboard promette la vetrina a chi ha scelto solo i servizi",
+    "microcopy|nella campanella metà degli avvisi comincia con una faccina e metà no",
+    "microcopy|la campanella della posta spenta dice ancora «avvisa tu il negozio», ma ora l'email arriva fino a 3 giorni dopo",
+    "pagamenti-stripe|se il credito mycity copre quasi tutto l ordine annullato, la differenza della consegna non viene tolta da nessuna parte",
+    "pagamenti-stripe|il debito non si registra quando lo storno di un bonifico stripe già partito non riesce",
+    "pagamenti-stripe|ordine held già pagato a mano senza segnare «bonifico fatto»: il sito non lo vede",
+    "performance|quasi tutte le pagine del sito nascono vuote e le riempie il browser con chiamate al database, non solo la home e la scheda prodotto",
+    "privacy-legale|il sito suggerisce di cercare il vino ma non controlla mai i 18 anni: non lo chiede all'iscrizione, non lo segnala sul prodotto e non lo fa verificare alla consegna",
+    "privacy-legale|chi cancella l'account da negozio o da fattorino lascia aperto il suo conto stripe collegato, e noi perdiamo il codice per chiuderlo",
+    "qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito",
+    "qa-flussi|gli indirizzi salvati in rubrica prima della correzione tengono le coordinate sbagliate e la cassa li usa per primi",
+    "qa-flussi|con due schede aperte il credito mycity si spende nella prima, e la seconda ordina mostrando ancora lo sconto del credito",
+    "qa-flussi|l'interruttore online/offline e le zone preferite del fattorino non cambiano niente: gli avvisi arrivano a tutti",
+    "tipografia|con un solo elemento il sito scrive «1 negozi», «1 articoli», «1 ordini», «1 giorni fa»: il plurale è fisso"
+  ],
+  "campione_fino_a_40_dall_onda": 1
+}

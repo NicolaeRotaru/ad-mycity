@@ -1,0 +1,13 @@
+{
+  "corsia": 6,
+  "territorio": "R06",
+  "difetti": [
+    {
+      "chiave": "dati-analytics|se il controllo di resi e reclami non riesce, il pannello dei bonifici scrive «fermo: reclamo o contestazione» su ogni contante e dice a nicola che lunedì non c'è niente da versare, senza avvisarlo",
+      "esito": "riparato",
+      "verifica_comando": "npx vitest run tests/unit/riparazione-r06-resi-e-reclami-non-letti.test.ts --reporter=dot",
+      "non_vacuita": "timeout 540 node ../ad-mycity/cervello/prova-rimessa.mjs --repo . --base 047f4fa^ --file app/admin/payouts/page.tsx,lib/guadagni/negozio.ts --prove tests/unit/riparazione-r06-resi-e-reclami-non-letti.test.ts --json → uscita 0 (riparatore); timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-rim-R06-001 --base 047f4fae051281f626fdd406f61610052044fbfb^ --file 'app/admin/payouts/page.tsx,lib/guadagni/negozio.ts' --prove 'tests/unit/riparazione-r06-resi-e-reclami-non-letti.test.ts' --json → uscita 0 (K02)",
+      "nota_fix": "Se la lettura di resi e reclami cade, i contanti restano fermi come prima ma con il segno «resi e reclami non letti» (anche i ritiri al banco) invece di un reclamo inventato; il pannello mostra un avviso rosso con «Riprova», e «Contanti da versare» e «Da versare lunedì» dicono «non so» invece di 0,00 €. «Bonifico fatto» resta fermo; importi, commissioni e cancelli invariati; un reclamo vero resta «reclamo o contestazione»."
+    }
+  ]
+}

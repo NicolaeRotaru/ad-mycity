@@ -34,8 +34,7 @@ La tabella «Dove gira ogni cosa» l'ha letta l'AD a mano, il 25/11.
 | Parte | Cos'è | Dove sta scritto |
 | --- | --- | --- |
 | **MyCity** | il marketplace dei negozi di Piacenza: catalogo, ordini, consegna | registro-fatti, `strategia.cliente-core` |
-| **SDG Agenzia** | l'agenzia di Nicola: web, marketing, foto e video. Vende gli abbonamenti Base, Business e Premium | registro-fatti, `sdg.abbonamenti` |
-| **scattiDG** | azienda partner: solo foto e video | registro-fatti, `agenzia.nome` |
+| **SDG** (fino al 05/12/2026 anche «scattiDG») | l'agenzia di Nicola, partner di MyCity: realizza i servizi (sito, social, foto e video, analisi) in due livelli, la versione gratis e l'abbonamento da 100 euro al mese; il preventivo lo firma MyCity | registro-fatti, `sdg.abbonamenti`, `agenzia.nome` |
 | **L'organizzazione dell'AD** | l'AD, i 120 senior, la memoria e n8n come mani: fa girare MyCity e SDG. Il nome nuovo è da scegliere | DECISIONI 24/11 21:23 |
 
 Com'è fatta dentro la macchina dell'AD (le sue 9 parti): `MAPPA-MACCHINA.md`.
@@ -115,7 +114,7 @@ Fonte: file negozi.json (estratto in sola lettura). Venditori registrati: 4, di 
 | Chi | Cosa fa | Cosa gli prepara l'AD |
 | --- | --- | --- |
 | Nicola | il titolare: dà la rotta e firma soldi, rilasci e messaggi a persone vere. Al lancio consegna lui, in bici, fino a 10 km | le decisioni pronte da firmare, nel Pannello |
-| Fotografo e videomaker | scattiDG, partner per foto e video | elenco degli scatti, appuntamento col negozio, materiale da montare |
+| Fotografo e videomaker | SDG, il partner che va sul posto per foto e video | elenco degli scatti, appuntamento col negozio, materiale da montare |
 | Fattorino | al lancio è Nicola (registro-fatti, `consegna.promessa`) | il giro delle consegne |
 | Commercialista | conferma IVA, bilancio e adempimenti | i documenti del mese in ordine. Il nome non è in memoria |
 
@@ -123,8 +122,8 @@ Fonte: file negozi.json (estratto in sola lettura). Venditori registrati: 4, di 
 
 - Al lancio i clienti pagano solo in contanti, alla consegna. Fonte: `pagamenti.al-lancio`.
 - Stripe non è collegato ai sensori dell'AD.
-- L'agenzia vende tre abbonamenti al mese: Base a 100 euro, Business a 200 euro e Premium a 300 euro. Le vende a tutte le attività locali che devono digitalizzarsi. Riga corretta a mano il 2026-11-27 17:25, perché la mappa rifatta da qui perdeva i dati di n8n. Fonte: `sdg.abbonamenti`.
-- Il marketplace prende il 10% sugli ordini che porta lui. Fonte: `pricing.commissione`.
+- I servizi hanno due livelli: la versione gratis, con un limite al mese, e un abbonamento solo da 100 euro al mese, tutto illimitato, col primo mese gratis (listino del 05/12/2026, corretto a mano: la rigenerazione da qui avrebbe perso le tabelle di n8n e dei negozi). Valgono per tutte le attività locali che hanno bisogno di digitalizzarsi. Fonte: `pricing.abbonamento`, `sdg.abbonamenti`.
+- Sui prodotti venduti tramite MyCity resta il 10%, perché la consegna va pagata. Su quello che il negozio vende da solo, niente (corretto a mano il 06/12/2026, come la riga di SDG qui sopra). Fonte: `pricing.commissione`.
 - Per l'IA non si paga nessuna API: quel lavoro lo fa l'AD col piano Max. Fonte: `ad.uso-e-crediti`.
 
 ## Il codice della macchina: chi lo fa partire

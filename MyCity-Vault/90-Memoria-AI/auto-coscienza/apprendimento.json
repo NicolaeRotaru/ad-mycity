@@ -1,6 +1,6 @@
 {
  "data": "2026-07-03 06:28",
- "aggiornato": "2026-12-06 02:08",
+ "aggiornato": "2026-12-05 23:39",
  "lezioni": [
   {
    "id": "L-2026-0814-002",
@@ -10400,9 +10400,9 @@
      "ref": "freno rosso nel cancello: nascita dei difetti"
     },
     {
-     "quando": "2026-11-07 09:54",
+     "quando": "2026-12-05 23:39",
      "ref": "freno rosso nel cancello: nascita dei difetti",
-     "volte": 11
+     "volte": 13
     }
    ]
   },
@@ -10651,9 +10651,9 @@
      "ref": "freno rosso nel cancello: verdetti senza lettore"
     },
     {
-     "quando": "2026-12-04 21:50",
+     "quando": "2026-12-05 23:39",
      "ref": "freno rosso nel cancello: verdetti senza lettore",
-     "volte": 58
+     "volte": 60
     }
    ]
   },
@@ -10879,9 +10879,9 @@
      "ref": "freno rosso nel cancello: verdetti senza lettore"
     },
     {
-     "quando": "2026-12-04 21:50",
+     "quando": "2026-12-05 23:39",
      "ref": "freno rosso nel cancello: verdetti senza lettore",
-     "volte": 58
+     "volte": 60
     }
    ]
   },
@@ -10913,9 +10913,9 @@
      "ref": "freno rosso nel cancello: verdetti senza lettore"
     },
     {
-     "quando": "2026-12-04 21:50",
+     "quando": "2026-12-05 23:39",
      "ref": "freno rosso nel cancello: verdetti senza lettore",
-     "volte": 58
+     "volte": 60
     }
    ]
   },
@@ -11389,9 +11389,9 @@
      "ref": "freno rosso nel cancello: verdetti senza lettore"
     },
     {
-     "quando": "2026-12-04 21:50",
+     "quando": "2026-12-05 23:39",
      "ref": "freno rosso nel cancello: verdetti senza lettore",
-     "volte": 46
+     "volte": 48
     }
    ]
   },
@@ -12398,23 +12398,16 @@
   },
   {
    "id": "L-2026-1205-01",
-   "data": "2026-12-05 22:10",
+   "data": "2026-12-05 23:37",
    "nato": "2026-12-05",
-   "ultima_conferma": "2026-12-05 22:10",
+   "ultima_conferma": "2026-12-05 23:37",
    "stato": "attiva",
-   "confidenza": 0.9,
-   "evidenze": 7,
-   "fonte": "errore ripetuto, sessione del reel «Piacenza resta accesa», 4-5/12/2026",
-   "reparto": "AD",
-   "tag": [
-    "orario",
-    "memoria",
-    "freno"
-   ],
-   "caso_studio_nicola": false,
-   "testo": "**L'ora si legge, non si stima.** Il 5/12 ho scritto nei frontmatter almeno sei ore più avanti di quella vera: SINTESI «20:05» alle 19:24, psicologo «19:50» alle 19:22, vendite «19:40» alle 19:22, SCALETTA «17:45» alle 17:40, e dopo averle corrette voce.md «19:50» alle 19:36. Il freno, costruito lo stesso giorno, ne ha trovate altre tre nei collaudi del generatore (19:20, 01:20, 03:00 scritte prima). La regola dell'orario era scritta in CLAUDE.md, e una frase non mi aveva fermato.",
-   "regola": "Prima di scrivere un'ora: `TZ=Europe/Rome date '+%Y-%m-%d %H:%M'`. Prima di salvare: `node cervello/ora-non-futura.mjs` (rosso se il frontmatter dichiara un'ora oltre 3 minuti dopo il minimo fra adesso e l'ultima modifica del file).",
-   "gate": "cervello/test/ora-non-futura.test.mjs"
+   "confidenza": 0.75,
+   "evidenze": 1,
+   "fonte": "richiesta di Nicola del 5/12 sera: studiare tutte le sessioni dei 200 difetti",
+   "testo": "**Una voce già fallita non si ridà ai riparatori.** Il 4/12 un difetto chiuso è costato circa 25 $, il 28/11 circa 6 $. Il 4/12, 75 voci su 183 erano già state scritte «scelta di Nicola», «non è codice», oppure avevano due tentativi falliti: se n'è chiusa una, circa 290 $ su almeno 710. La regola «dopo due giri falliti la voce va a Nicola» esisteva dal 15/11, ma solo scritta. Lo stesso giorno 18 difetti visti dai collaudatori sono spariti, perché il collaudo non aveva un campo per loro.",
+   "regola": "Il perimetro toglie le voci che una campagna di prima ha mandato a Nicola o che hanno due tentativi falliti, e le porta a Nicola col perché; i difetti visti collaudando si scrivono in nuovi_difetti_visti, e un altro nome è rosso.",
+   "gate": "node --test cervello/test/riparazione-vaglio.test.mjs"
   },
   {
    "id": "L-2026-1205-02",
@@ -14373,12 +14366,10 @@
   "**Verifica n8n sul worker (chat 19/7 ~21:56):** chiede «Riesci a vedere che n8n è dentro il worker?» — vuole che l'AD **controlli runtime** (servizio/porta 5678 risponde), non solo deduca dallo screenshot; risposta con stato reale + cosa manca (webhook env segnaposto) + passi numerati fino a «webhook collegato».",
   "**n8n webhook collegato (chat 20/7 ~02:34):** «webhook collegato» dopo restart = checkpoint verificabile — AD conferma solo con test runtime sul worker (`n8n health ok`); env duplicati: worker usa **ultima** riga, sensori manuali spesso **prima** → chiedi una sola riga per chiarezza; prossimo Meta OAuth in n8n; post restano 🔴 + interruttore sicurezza off.",
   "**Scenario ottimistico mese per mese (chat 11/7):** Nicola vuole sapere qual è il risultato MASSIMO possibile — «se azzecchiamo tutto al 100%, quali sono i numeri da adesso a un anno, mese per mese?». Non chiede il come: vuole prima i numeri del best-case, concreti e verificabili. Preferenza operativa: quando chiede outlook/proiezioni, fornire SEMPRE una tabella mese-per-mese (negozi / ordini / GMV / ricavi / margine) + le assunzioni dichiarate (scontrino medio, commissione %) + i 2-3 fattori critici che fanno saltare la curva. Scenario di riferimento Piacenza 12 mesi (lug 2026–giu 2027, ipotesi 100% successo): GMV ~1,3M€, ricavi MyCity ~387k€, margine ~169k€, 58 negozi, 15k clienti; scontrino 32€, commissione 20%+fee 2,90€, costo rider 4,50€. Gate critico dichiarato: settembre 2026 con 7+ negozi e 700+ ordini — se manca, la curva esponenziale non parte. Questa tabella è il 'nord' condiviso con Nicola: richiamala quando proponi priorità o sequenze.",
-  "**Fiducia = funzione della densità di errori visibili nella stessa giornata, non della loro gravità singola (chat 23/7 ~23:40):** «perché mi sembra che non sei intelligente, hai fatto tanti errori, non ti ricordi tante cose» — arriva dopo una sera con 7 PR in fila e 2 incidenti minori ripetuti (file sporchi in `git-pr.mjs`, pattern-match sbagliato su una richiesta), nessuno grave da solo ma ravvicinati. Si aspetta: (1) quando il ritmo di lavoro è alto, l'AD rallenta le verifiche di routine invece di correre a chiudere il prossimo fix; (2) sui limiti strutturali (memoria che non attraversa le chat, permessi che bloccano un comando) la spiegazione arriva PRIMA che diventi un problema di fiducia, non solo quando richiesta esplicitamente; (3) un segnale generico/emotivo («non sei intelligente») va preso sul serio e scomposto in causa concreta con onestà, non minimizzato come «solo dettagli tecnici». Vedi L-2026-0723-456.",
-  "**Come vuole i video e le domande (sessione del 4-5/12/2026, 2026-12-05 22:10):** «video» vuol dire riprese vere o realistiche, non grafica; la voce umana ed energica, con un arco; gli piace il montaggio in cui parola e immagine arrivano insieme, i dettagli e zero errori («veramente molto bello… non ci sono errori»), ma vuole vedere presto. Risponde con una parola: domande a lettere, poche, la consigliata per prima, ognuna con prezzo e tempo.",
-  "**Tempi e soldi senza doverli chiedere (4-5/12/2026, 2026-12-05 22:10):** prima di un lavoro lungo vuole sapere quanto dura, e a ogni tappa un messaggio; dopo ogni spesa il costo e il totale della sessione. Sei domande «è pronto?» in 22 ore e due «quanto hai speso?» sono il segno che non l'avevo fatto."
+  "**Fiducia = funzione della densità di errori visibili nella stessa giornata, non della loro gravità singola (chat 23/7 ~23:40):** «perché mi sembra che non sei intelligente, hai fatto tanti errori, non ti ricordi tante cose» — arriva dopo una sera con 7 PR in fila e 2 incidenti minori ripetuti (file sporchi in `git-pr.mjs`, pattern-match sbagliato su una richiesta), nessuno grave da solo ma ravvicinati. Si aspetta: (1) quando il ritmo di lavoro è alto, l'AD rallenta le verifiche di routine invece di correre a chiudere il prossimo fix; (2) sui limiti strutturali (memoria che non attraversa le chat, permessi che bloccano un comando) la spiegazione arriva PRIMA che diventi un problema di fiducia, non solo quando richiesta esplicitamente; (3) un segnale generico/emotivo («non sei intelligente») va preso sul serio e scomposto in causa concreta con onestà, non minimizzato come «solo dettagli tecnici». Vedi L-2026-0723-456."
  ],
  "meta": {
-  "lezioni_attive": 509,
+  "lezioni_attive": 493,
   "promosse_a_principio": 92,
   "decadute": 0,
   "tasso_applicazione": 0.11,
@@ -14388,9 +14379,9 @@
   "usi_marcati_il": "2026-07-17 07:00",
   "usi_marcati_nota": "5 lezioni marcate manualmente con usi verificabili (giro-17-07 diagnosi volano)",
   "cristallizzazione_ultima": "2026-11-16 01:34",
-  "lezioni_totali": 545,
+  "lezioni_totali": 529,
   "lezioni_per_stato": {
-   "attiva": 401,
+   "attiva": 385,
    "principio": 92,
    "in-prova": 5,
    "decaduta": 0,

@@ -544,36 +544,36 @@
   ],
   "pilastro": "Abbonamenti e auguri",
   "obiettivo": "salvataggi",
-  "titolo": "I tre abbonamenti, con il primo mese a metà prezzo",
+  "titolo": "Gratis per sempre, o tutto illimitato a 100 € al mese",
   "gancio": "Quanto costa far curare a noi il tuo online?",
   "slide": [
    {
     "titolo": "Quanto costa far curare a noi il tuo online?",
-    "testo": "Tre abbonamenti. Nessun vincolo. Il primo mese costa la metà.",
+    "testo": "Gratis, per sempre. O tutto illimitato a 100 € al mese.",
     "foto": null
    },
    {
-    "titolo": "Base · 100 € al mese",
-    "testo": "Foto all'avvio, sito di una pagina, post ogni mese, scheda Google sistemata. Per chi parte da zero.",
+    "titolo": "Gratis · per sempre",
+    "testo": "Con un limite al mese: una storia al giorno, 15 contenuti, 30 foto e 10 video fatti da noi da te.",
     "foto": null
    },
    {
-    "titolo": "Business · 200 € al mese",
-    "testo": "Foto ogni 3 mesi, sito completo, post e video ogni mese, risposte alle recensioni.",
+    "titolo": "Sito e analisi inclusi",
+    "testo": "Il sito fatto bene, l'analisi di mercato e di business e tutti gli altri servizi: anche nel gratis.",
     "foto": null
    },
    {
-    "titolo": "Premium · 300 € al mese",
-    "testo": "Foto e video ogni mese, post, video e storie, scheda Google curata, analisi ogni settimana.",
+    "titolo": "Abbonamento · 100 € al mese",
+    "testo": "Tutto illimitato e sempre a disposizione. Nessun limite al mese.",
     "foto": null
    },
    {
-    "titolo": "Il primo mese: 50 · 100 · 150 €",
-    "testo": "Poi il prezzo pieno. Disdetta con 30 giorni di preavviso, nessun vincolo. Per ora si paga di persona.",
+    "titolo": "Il primo mese è gratis",
+    "testo": "Poi 100 € al mese. Disdetta con 30 giorni di preavviso, nessun vincolo. Per ora si paga di persona.",
     "foto": "sdg-2026-12-05-f2"
    },
    {
-    "titolo": "Non sai quale ti serve?",
+    "titolo": "Non sai da dove partire?",
     "testo": "Ti consigliamo noi, dopo la diagnosi. Scrivici DIAGNOSI in DM.",
     "foto": "sdg-2026-12-05-f3"
    }
@@ -590,8 +590,8 @@
     "prompt": "hands holding a phone over a counter in a cosy shop, soft light, shallow depth of field, 4:5 vertical composition, photorealistic editorial photograph, soft neon light, shallow depth of field, no faces of identifiable people, no text, no logos, no readable signs, no recognizable real place"
    }
   ],
-  "didascalia": "Quanto costa far curare a noi il tuo online? Tre abbonamenti: Base 100 €, Business 200 €, Premium 300 € al mese. Il primo mese costa la metà (50, 100 o 150 €), poi il prezzo pieno. Nessun vincolo: disdici con 30 giorni di preavviso.\n\nNon sai quale ti serve? Guardiamo insieme la tua attività: scrivici DIAGNOSI in DM, è gratis.",
-  "testo_tiktok": "Base 100, Business 200, Premium 300 € al mese. Primo mese a metà prezzo, nessun vincolo. Scrivi DIAGNOSI in DM.",
+  "didascalia": "Quanto costa far curare a noi il tuo online? Gratis, per sempre, con un limite al mese: una storia al giorno, 15 contenuti, 30 foto e 10 video che veniamo a fare da te. Oppure l'abbonamento: 100 € al mese, tutto illimitato. Il primo mese è gratis. Nessun vincolo: disdici con 30 giorni di preavviso.\n\nNon sai da dove partire? Guardiamo insieme la tua attività: scrivici DIAGNOSI in DM, è gratis.",
+  "testo_tiktok": "Gratis per sempre, o tutto illimitato a 100 € al mese. Primo mese gratis, nessun vincolo. Scrivi DIAGNOSI in DM.",
   "hashtag": [
    "#piacenza",
    "#attivitalocali",
@@ -602,8 +602,7 @@
   "primo_commento": null,
   "etichetta_ai": true,
   "da_confermare": [
-   "Cosa include ogni abbonamento va riletto da Nicola sul preventivo vero (lib/agenzia/preventivo.ts) prima di uscire.",
-   "Nicola conferma cosa include ogni abbonamento prima dell'uscita (collaudo del 2/12): oggi i testi sono senza quantità"
+   "Prezzo e limiti riletti da Nicola sul registro dei fatti (pricing.abbonamento) prima dell'uscita."
   ],
   "stato": "da_approvare"
  },
@@ -620,16 +619,16 @@
   ],
   "pilastro": "Abbonamenti e auguri",
   "obiettivo": "commenti",
-  "titolo": "Quiz: primo mese del Base",
-  "gancio": "Quiz: quanto costa il PRIMO mese dell'abbonamento Base?",
+  "titolo": "Quiz: il primo mese",
+  "gancio": "Quiz: quanto costa il PRIMO mese dell'abbonamento?",
   "storia": {
-   "testo": "Quiz: quanto costa il PRIMO mese dell'abbonamento Base?",
+   "testo": "Quiz: quanto costa il PRIMO mese dell'abbonamento?",
    "adesivo": "quiz",
-   "adesivo_testo": "Primo mese del Base?",
+   "adesivo_testo": "Primo mese?",
    "opzioni": [
-    "50 €",
-    "100 €",
-    "150 €"
+    "Gratis",
+    "La metà",
+    "100 €"
    ],
    "foto": null
   },
@@ -657,10 +656,10 @@
   ],
   "pilastro": "Abbonamenti e auguri",
   "obiettivo": "messaggi",
-  "titolo": "Il primo mese a metà",
-  "gancio": "Primo mese a metà prezzo: 50, 100 o",
+  "titolo": "Gratis per sempre",
+  "gancio": "Gratis per sempre, o tutto illimitato a 100 €",
   "storia": {
-   "testo": "Primo mese a metà prezzo: 50, 100 o 150 € secondo l'abbonamento. Nessun vincolo. Per sapere quale ti serve: Scrivici DIAGNOSI in DM.",
+   "testo": "Gratis per sempre, o tutto illimitato a 100 € al mese. Il primo mese è gratis. Nessun vincolo. Scrivici DIAGNOSI in DM.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -2741,16 +2740,16 @@
   ],
   "pilastro": "Abbonamenti e auguri",
   "obiettivo": "commenti",
-  "titolo": "Quiz: primo mese del Business",
-  "gancio": "Quiz: quanto costa il PRIMO mese dell'abbonamento Business?",
+  "titolo": "Quiz: quanti contenuti gratis al mese",
+  "gancio": "Quiz: quanti contenuti al mese ci sono nel gratis?",
   "storia": {
-   "testo": "Quiz: quanto costa il PRIMO mese dell'abbonamento Business?",
+   "testo": "Quiz: quanti contenuti al mese ci sono nel gratis?",
    "adesivo": "quiz",
-   "adesivo_testo": "Primo mese del Business?",
+   "adesivo_testo": "Contenuti gratis al mese",
    "opzioni": [
-    "100 €",
-    "150 €",
-    "200 €"
+    "5",
+    "15",
+    "30"
    ],
    "foto": null
   },
@@ -2778,47 +2777,47 @@
   ],
   "pilastro": "Abbonamenti e auguri",
   "obiettivo": "messaggi",
-  "titolo": "Il primo mese costa la metà",
-  "gancio": "Il primo mese costa la metà",
+  "titolo": "Gratis per sempre, o tutto illimitato",
+  "gancio": "Gratis per sempre",
   "scene": [
    {
     "durata": 2,
-    "testo": "Il primo mese costa la metà",
+    "testo": "Gratis per sempre",
     "sotto": null,
     "foto": "sdg-2026-12-15-f1",
     "stile": "gancio"
    },
    {
     "durata": 3,
-    "testo": "Base: 100 € → 50 €",
+    "testo": "Una storia al giorno",
     "sotto": null,
     "foto": "sdg-2026-12-15-f1",
     "stile": "numero"
    },
    {
     "durata": 3,
-    "testo": "Business: 200 € → 100 €",
+    "testo": "15 contenuti al mese",
     "sotto": null,
     "foto": "sdg-2026-12-15-f2",
     "stile": "numero"
    },
    {
     "durata": 3,
-    "testo": "Premium: 300 € → 150 €",
+    "testo": "30 foto e 10 video, fatti da noi",
     "sotto": null,
     "foto": "sdg-2026-12-15-f3",
     "stile": "numero"
    },
    {
     "durata": 3,
-    "testo": "Poi il prezzo pieno. Nessun vincolo.",
+    "testo": "Oppure tutto illimitato: 100 € al mese",
     "sotto": null,
     "foto": "sdg-2026-12-15-f3",
     "stile": "frase"
    },
    {
     "durata": 3,
-    "testo": "Disdici con 30 giorni di preavviso.",
+    "testo": "Primo mese gratis. Disdici con 30 giorni.",
     "sotto": null,
     "foto": "sdg-2026-12-15-f4",
     "stile": "frase"
@@ -2857,8 +2856,8 @@
    "umore": "energico",
    "bpm": 112
   },
-  "didascalia": "Il primo mese costa la metà.\n\nBase: 100 € diventa 50 €. Business: 200 € diventa 100 €. Premium: 300 € diventa 150 €. Poi il prezzo pieno, senza vincoli: disdici con 30 giorni di preavviso. Per ora si paga di persona.\n\nNon sai quale ti serve? Scrivici DIAGNOSI in DM e te lo diciamo dopo aver guardato la tua attività.",
-  "testo_tiktok": "Primo mese a metà prezzo: 50, 100 o 150 €. Nessun vincolo. Scrivi DIAGNOSI in DM.",
+  "didascalia": "Gratis per sempre. E se vuoi tutto, illimitato: 100 € al mese.\n\nIl gratis ha un limite al mese: una storia al giorno, 15 contenuti, 30 foto e 10 video fatti da noi da te. L'abbonamento no: tutto illimitato, e il primo mese è gratis. Disdici con 30 giorni di preavviso, nessun vincolo. Per ora si paga di persona.\n\nNon sai da dove partire? Scrivici DIAGNOSI in DM e te lo diciamo dopo aver guardato la tua attività.",
+  "testo_tiktok": "Gratis per sempre, o tutto illimitato a 100 € al mese. Primo mese gratis. Scrivi DIAGNOSI in DM.",
   "hashtag": [
    "#piacenza",
    "#attivitalocali",
@@ -2885,10 +2884,10 @@
   ],
   "pilastro": "Abbonamenti e auguri",
   "obiettivo": "messaggi",
-  "titolo": "Primo mese a metà",
-  "gancio": "Primo mese a metà prezzo, poi prezzo pieno,",
+  "titolo": "Primo mese gratis",
+  "gancio": "Primo mese gratis, poi 100 € al mese,",
   "storia": {
-   "testo": "Primo mese a metà prezzo, poi prezzo pieno, nessun vincolo. Scrivici DIAGNOSI in DM e scegliamo quello giusto per te.",
+   "testo": "Primo mese gratis, poi 100 € al mese, tutto illimitato, nessun vincolo. Scrivici DIAGNOSI in DM e partiamo dal gratis.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,
@@ -5886,7 +5885,7 @@
    "umore": "ironico",
    "bpm": 100
   },
-  "didascalia": "Il tuo proposito per il 2027 è lo stesso del 2026?\n\n«Sistemare la scheda Google.» «Rifare le foto della vetrina.» «Postare con costanza.» Poi arriva gennaio, e il lavoro vince sempre.\n\nQuest'anno non scriverlo: mandaci una parola sola, DIAGNOSI, in DM. Ti diciamo gratis da cosa partire. Tu lavori, al tuo online pensiamo noi. E se poi vuoi partire, il primo mese costa la metà.\n\nQual è il proposito che rimandi da più anni? Confessalo qui sotto.",
+  "didascalia": "Il tuo proposito per il 2027 è lo stesso del 2026?\n\n«Sistemare la scheda Google.» «Rifare le foto della vetrina.» «Postare con costanza.» Poi arriva gennaio, e il lavoro vince sempre.\n\nQuest'anno non scriverlo: mandaci una parola sola, DIAGNOSI, in DM. Ti diciamo gratis da cosa partire. Tu lavori, al tuo online pensiamo noi. E se poi vuoi partire, c'è il gratis per sempre, e il primo mese dell'abbonamento è gratis.\n\nQual è il proposito che rimandi da più anni? Confessalo qui sotto.",
   "testo_tiktok": "Titolare a Piacenza: il proposito 2027 è lo stesso del 2026? Scheda Google, foto, post. Scrivi DIAGNOSI in DM.",
   "hashtag": [
    "#piacenza",
@@ -5917,9 +5916,9 @@
   "pilastro": "Abbonamenti e auguri",
   "obiettivo": "messaggi",
   "titolo": "Il 2027 comincia con una diagnosi",
-  "gancio": "Il 2027 comincia con una diagnosi gratuita. Primo",
+  "gancio": "Il 2027 comincia con una diagnosi gratuita.",
   "storia": {
-   "testo": "Il 2027 comincia con una diagnosi gratuita. Primo mese a metà prezzo, se poi vuoi andare avanti. Scrivici DIAGNOSI in DM.",
+   "testo": "Il 2027 comincia con una diagnosi gratuita. Poi, se vuoi andare avanti: gratis per sempre, o primo mese gratis dell'abbonamento. Scrivici DIAGNOSI in DM.",
    "adesivo": "nessuno",
    "adesivo_testo": null,
    "opzioni": null,

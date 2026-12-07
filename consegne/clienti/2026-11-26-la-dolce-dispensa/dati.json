@@ -6,7 +6,7 @@
   "data": "2026-11-26 16:50",
   "foto": null,
   "stato_mycity": "Non è su MyCity: nessun negozio con questo nome nel database (controllato il 26/11 alle 16:45)",
-  "consigliato": "business",
+  "consigliato": "gratis",
   "in_30_secondi": [
     "Laboratorio di pasticceria artigianale in via Bianchi 27: torte su ordinazione, cake design, torte da dispensa, panettoni e colombe.",
     "È nato nel 2022 come laboratorio in casa. Da dicembre 2024 è aperto al pubblico: a dicembre compie due anni di porta aperta.",
@@ -15,8 +15,8 @@
     "Natale è fra quattro settimane: è il momento dei panettoni, e quindi il momento giusto per entrare."
   ],
   "gancio": "Natale è fra quattro settimane e i panettoni si prenotano adesso. Oggi però si prenota solo telefonando, o passando la mattina. Vi portiamo le prenotazioni anche quando il laboratorio è chiuso al pubblico, con il giorno del ritiro già scelto.",
-  "perche_consigliato": "Il cake design si vende con i video: il Business dà 12 contenuti al mese con 2 video, e rifà il sito con la pagina per prenotare la torta (il sito non l'ho potuto guardare, quindi per la tabella firmata vale «medio» e si rifà dal Business). Il Base dà 8 post senza video e tiene il sito com'è: va bene se il prezzo frena, e il primo mese costa 50 euro. Prima di proporre i social guarda il suo Instagram dal telefono: se pubblica già più di 12 contenuti al mese con video regolari, fuori dal Premium la gestione social non aggiunge niente, e si punta su Google, sito e vetrina MyCity.",
-  "perche_consigliato_cliente": "Per voi consigliamo il Business: 3 contenuti a settimana con 2 video della decorazione, la scheda Google sistemata e il sito con la pagina per prenotare la torta. Potete partire dal Base e salire quando volete.",
+  "perche_consigliato": "Consiglio di partire dalla versione gratis (listino del 05/12/2026): 15 contenuti al mese, circa 4 a settimana, una storia al giorno, e SDG che viene in laboratorio a fare 30 foto e 10 video al mese. Il cake design si vende coi video, e qui ci stanno. Comprende il sito web fatto bene: il sito di oggi non l'ho potuto guardare, quindi per la tabella firmata vale «medio» e si rifà (proposta dell'AD nel registro, agenzia.sito-solo-dove-vale-di-piu: la versione gratis fa quello che prima faceva la fascia di mezzo; da confermare con Nicola). L'abbonamento, 100 euro al mese col primo mese gratis, serve se vogliono tutto illimitato: per esempio un video per ogni torta, o più storie nei giorni delle prenotazioni. Prima di proporre i social guarda il suo Instagram dal telefono: se pubblica già più di 15 contenuti al mese con video regolari, la versione gratis sui social non aggiunge niente, e si punta su Google, sito e vetrina MyCity.",
+  "perche_consigliato_cliente": "Per voi consigliamo di partire dalla versione gratis: circa 4 contenuti a settimana coi video della decorazione, una storia al giorno, la scheda Google sistemata e il sito con la pagina per prenotare la torta. Se un giorno vi serve di più, l'abbonamento è tutto illimitato, e il primo mese è gratis.",
   "campi": [
     {
       "voce": "Nome",
@@ -178,7 +178,7 @@
   "sito": {
     "livello": "medio",
     "numeri": [],
-    "giudizio": "Il sito c'è, ha più pagine e un titolo pensato per Google. Da questa sessione non si apre, e la misura di Google oggi non è riuscita per un limite di richieste. Per la tabella firmata da Nicola, un sito non guardato vale «medio»: nel Base si tiene e si collega alla vetrina, nel Business si rifà. Guardalo dal telefono prima di entrare: quanto ci mette ad aprirsi, e se c'è un modo per prenotare.",
+    "giudizio": "Il sito c'è, ha più pagine e un titolo pensato per Google. Da questa sessione non si apre, e la misura di Google oggi non è riuscita per un limite di richieste. Per la tabella firmata da Nicola, un sito non guardato vale «medio»: si rifà, perché la versione gratis comprende il sito web fatto bene (proposta dell'AD sul listino del 05/12/2026, da confermare con Nicola). Guardalo dal telefono prima di entrare: quanto ci mette ad aprirsi, e se c'è un modo per prenotare.",
     "fonte": "https://www.ladolcedispensa.it/"
   },
   "social": [
@@ -221,8 +221,8 @@
   ],
   "offerta": [
     {
-      "servizio": "Social con 2 video al mese",
-      "perche": "Le torte decorate si vendono guardando le mani al lavoro: 12 contenuti al mese, 3 a settimana, con 2 video della decorazione. Voi approvate l'anteprima su WhatsApp."
+      "servizio": "Social con i video della decorazione",
+      "perche": "Le torte decorate si vendono guardando le mani al lavoro: 15 contenuti al mese, circa 4 a settimana, coi video della decorazione, e una storia al giorno. Voi approvate l'anteprima su WhatsApp."
     },
     {
       "servizio": "Scheda Google e indirizzi giusti",
@@ -230,11 +230,11 @@
     },
     {
       "servizio": "Il sito con la prenotazione",
-      "perche": "Il sito c'è. Nel Business lo rifacciamo veloce dal telefono, con la pagina per prenotare la torta e scegliere il giorno del ritiro."
+      "perche": "Il sito c'è. Lo rifacciamo fatto bene, veloce dal telefono, con la pagina per prenotare la torta e scegliere il giorno del ritiro."
     },
     {
-      "servizio": "Foto e video con scattiDG",
-      "perche": "Una sessione all'avvio sulle torte di Natale, una ogni tre mesi, e un video al mese."
+      "servizio": "Foto e video con SDG",
+      "perche": "SDG viene in laboratorio a fare 30 foto e 10 video al mese: a dicembre le torte di Natale e i panettoni."
     },
     {
       "servizio": "Vetrina su MyCity",
@@ -253,7 +253,7 @@
   "obiezioni": [
     {
       "obiezione": "Ho già Instagram e il sito.",
-      "risposta": "Bene, li teniamo. Noi aggiungiamo il ritmo, 3 contenuti a settimana con 2 video, e mettiamo nome, indirizzo e orari uguali dappertutto. Così chi vi scopre su Instagram sa anche quando venire."
+      "risposta": "Bene, li teniamo. Noi aggiungiamo il ritmo, circa 4 contenuti a settimana coi video e una storia al giorno, e mettiamo nome, indirizzo e orari uguali dappertutto. Così chi vi scopre su Instagram sa anche quando venire."
     },
     {
       "obiezione": "Lavoro su ordinazione, vendere in rete non mi serve.",
@@ -261,11 +261,11 @@
     },
     {
       "obiezione": "Non ho tempo per i social.",
-      "risposta": "Non vi serve: le foto le fa scattiDG, i testi li scriviamo noi, voi approvate l'anteprima su WhatsApp."
+      "risposta": "Non vi serve: le foto le fa SDG, i testi li scriviamo noi, voi approvate l'anteprima su WhatsApp."
     },
     {
-      "obiezione": "200 euro al mese sono tanti per un laboratorio piccolo.",
-      "risposta": "Il primo mese costa la metà e non c'è vincolo: si disdice con 30 giorni di preavviso. Si può partire dal Base a 100 euro e salire quando si vede il risultato."
+      "obiezione": "Non voglio spendere: siamo un laboratorio piccolo.",
+      "risposta": "Si parte gratis, per sempre: 15 contenuti al mese e una storia al giorno, 30 foto e 10 video fatti da SDG, il sito e l'analisi. L'abbonamento da 100 euro al mese è solo per chi vuole tutto illimitato, e il primo mese è gratis. Nessun vincolo: si disdice con 30 giorni di preavviso."
     },
     {
       "obiezione": "Poi mi prendete una percentuale.",
@@ -274,7 +274,7 @@
   ],
   "attenzione": [
     "Il 10% sui prodotti venduti tramite MyCity resta anche con l'abbonamento (regola del 26/11): dillo subito, mai «nessuna percentuale».",
-    "Prima di proporre i social guarda Instagram: se pubblica già più di 12 contenuti al mese con video regolari, per la tabella firmata la gestione social si offre solo nel Premium.",
+    "Prima di proporre i social guarda Instagram: se pubblica già più di 15 contenuti al mese con video regolari, per la tabella firmata la gestione social si offre solo con l'abbonamento (proposta dell'AD sul listino del 05/12/2026, da confermare con Nicola).",
     "Omonimi da non confondere: «Dalla Dispensa» (un produttore di conserve e biscotti) e «La Dispensa dei Balocchi» (un ristorante di Piacenza).",
     "L'indirizzo vecchio di matrimonio.com era quello di casa: non scriverlo da nessuna parte e non usarlo.",
     "Per vendere dolci in rete, ogni prodotto deve avere gli allergeni scritti prima dell'acquisto: chiedi se li ha già pronti.",
@@ -349,12 +349,12 @@
       {
         "tema": "Social",
         "oggi": "Instagram e Facebook ci sono",
-        "con_noi": "12 contenuti al mese, 3 a settimana, con 2 video della decorazione; voi approvate l'anteprima su WhatsApp"
+        "con_noi": "15 contenuti al mese, circa 4 a settimana, coi video della decorazione, e una storia al giorno; voi approvate l'anteprima su WhatsApp"
       },
       {
         "tema": "Foto e video",
         "oggi": "Ogni torta è diversa, e va fotografata ogni volta",
-        "con_noi": "Una sessione con scattiDG all'avvio, una ogni tre mesi, più un video al mese"
+        "con_noi": "30 foto e 10 video al mese, che SDG viene a fare in laboratorio"
       },
       {
         "tema": "Vendite",
@@ -373,7 +373,7 @@
     ],
     "piano": {
       "mese": "dicembre 2026",
-      "nota": "12 contenuti, 3 a settimana, con 2 video brevi. I temi partono da quello che abbiamo letto in rete e sulla vostra porta: prodotti, date di prenotazione e orari li confermiamo con voi prima di pubblicare.",
+      "nota": "15 contenuti, circa 4 a settimana, più una storia al giorno. I temi partono da quello che abbiamo letto in rete e sulla vostra porta: prodotti, date di prenotazione e orari li confermiamo con voi prima di pubblicare.",
       "righe": [
         {
           "data": "mar 1/12",
@@ -386,6 +386,12 @@
           "formato": "Carosello",
           "tema": "Che cos'è una torta da dispensa",
           "testo": "Crostata, torta di rose, ciambellone, pan brioche: una foto per ciascuna. «Dolci di casa, fatti in laboratorio.»"
+        },
+        {
+          "data": "ven 4/12",
+          "formato": "Post",
+          "tema": "La torta su misura per le feste",
+          "testo": "Come si chiede una torta su misura per Natale: si scrive o si passa in laboratorio, e si sceglie il giorno del ritiro. I tempi li confermate voi."
         },
         {
           "data": "sab 5/12",
@@ -406,6 +412,12 @@
           "testo": "Lo schizzo, la prova dei colori, la torta finita. Con il permesso del cliente che l'ha ordinata."
         },
         {
+          "data": "ven 11/12",
+          "formato": "Carosello",
+          "tema": "La piccola pasticceria, dolce e salata",
+          "testo": "Una foto per ogni pezzo del vassoio. «Per le feste in famiglia e in ufficio.»"
+        },
+        {
           "data": "sab 12/12",
           "formato": "Post",
           "tema": "La bontà nella semplicità",
@@ -422,6 +434,12 @@
           "formato": "Post",
           "tema": "Piccola pasticceria per il pranzo di Natale",
           "testo": "Un vassoio dolce e uno salato, su ordinazione. Chiude con come prenotarli."
+        },
+        {
+          "data": "ven 18/12",
+          "formato": "Reel",
+          "tema": "La torta di rose, dal forno alla tavola",
+          "testo": "Video breve della torta di rose che si apre in forno. «Dolci di casa, anche per Natale.»"
         },
         {
           "data": "sab 19/12",
@@ -452,7 +470,7 @@
     "primi_30_giorni": [
       {
         "quando": "Settimana 1",
-        "cosa": "Mezz'ora in laboratorio con voi: orari, prodotti, date dei panettoni, accessi a Instagram, Facebook e Google. Sessione di foto con scattiDG sulle torte di Natale."
+        "cosa": "Mezz'ora in laboratorio con voi: orari, prodotti, date dei panettoni, accessi a Instagram, Facebook e Google. Foto e video con SDG sulle torte di Natale."
       },
       {
         "quando": "Settimana 2",
@@ -468,9 +486,8 @@
       }
     ],
     "su_misura": {
-      "base": "Il vostro sito resta e lo colleghiamo alla vetrina MyCity; 8 contenuti al mese su Instagram e Facebook su panettoni, torte da dispensa e torte su misura; la scheda Google sistemata con via Bianchi e gli orari giusti.",
-      "business": "Il sito rifatto, di più pagine, con la pagina per prenotare la torta e scegliere il giorno del ritiro; 3 contenuti a settimana, con 2 video delle mani che decorano; le risposte alle recensioni scritte da noi.",
-      "premium": "Le torte della stagione fotografate e filmate ogni mese, le storie dal laboratorio nei giorni delle prenotazioni, e un incontro al mese per leggere insieme quante torte sono arrivate dalla rete."
+      "gratis": "Il sito web fatto bene, con la pagina per prenotare la torta e scegliere il giorno del ritiro; 4 contenuti a settimana e una storia al giorno; 30 foto e 10 video al mese, che SDG viene a fare in laboratorio sulle mani che decorano.",
+      "abbonamento": "Tutto illimitato: un video per ogni torta che decorate, e le storie dal laboratorio tutte le volte che servono nei giorni delle prenotazioni, senza il limite al mese."
     }
   },
   "sito_bozza": {
@@ -526,6 +543,6 @@
       "telefono": "331 5040843",
       "altro": "Instagram: @ladolcedispensa"
     },
-    "foto_segnaposto": "Qui la foto di una torta decorata in laboratorio, scattata da scattiDG"
+    "foto_segnaposto": "Qui la foto di una torta decorata in laboratorio, scattata da SDG"
   }
 }
