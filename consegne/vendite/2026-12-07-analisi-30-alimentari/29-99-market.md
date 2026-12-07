@@ -95,7 +95,6 @@ Da usare solo se il negozio è aperto: «Buongiorno, il vostro minimarket in zon
 ## Attenzione
 - Possibile negozio chiuso o con altro nome: nessuna fonte lo conferma aperto.
 - Non confondere con le catene estere che hanno il numero 99 nel nome.
-- Non attribuire a questo negozio notizie su controlli a minimarket di Piacenza: nessuna articolo lo nomina.
 - Se vende carne, pesce o latticini, per le consegne serve il freddo.
 
 ## Per la telefonata

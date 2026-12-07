@@ -103,7 +103,6 @@ Sì, è un alimentari aperto e vero: gastronomia con più elenchi concordi, un s
 - I clienti giudicano le sedi in modo diverso: non attribuire a una il parere dell'altra.
 - Nome simile a un'altra attività: l'elenco di via Trento 7 è la bottega storica, con un altro indirizzo.
 - Salumi, formaggi e pasta fresca vogliono il freddo: per le consegne a casa serve la catena del freddo.
-- Le ricerche con la parola «spaccio» mostrano cronaca di via Manfredi che non riguarda il negozio: non citarla.
 
 ## Per la telefonata
 1. «Buongiorno, sono di SDG Agenzia per MyCity: aiutiamo le botteghe di Piacenza a ricevere ordini da ritirare, gratis.»

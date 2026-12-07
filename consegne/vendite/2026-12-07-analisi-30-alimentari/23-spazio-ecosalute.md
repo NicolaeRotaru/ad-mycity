@@ -61,7 +61,7 @@ Non si usa. Se Nicola decide di tentare, l'unico appiglio vero è una scheda MyC
 
 ## Reputazione
 - **Sintesi:** sul negozio fisico niente da leggere. Sulla pagina Facebook si legge una raccomandazione alta, ma non ho letto i testi.
-- **Positivi:** il prodotto intestinale ha circa 4,5 stelle su 5 su Amazon.
+- **Positivi:** nessuno letto sul negozio.
 - **Negativi:** nessuno trovato.
 
 ## Sito

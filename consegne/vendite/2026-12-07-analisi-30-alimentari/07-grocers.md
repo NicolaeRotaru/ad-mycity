@@ -99,7 +99,6 @@ Alimentari aperto: da confermare. Gli elenchi lo mettono fra i minimarket, ma no
 
 ## Attenzione
 - Possibile negozio chiuso o con altro nome: gli elenchi non dicono nulla di recente.
-- Un giornale locale ha parlato di polemiche sul decoro dei market etnici in via Campagna. Non è detto che riguardi Grocers: non nominarlo mai al titolare.
 - Se vende latticini o carne confezionata, la consegna deve tenere il freddo.
 
 ## Per la telefonata
