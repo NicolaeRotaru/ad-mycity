@@ -1,0 +1,13 @@
+{
+  "nota": "Voce dello spot del Tropico (7/12/2026). Si registra quando la chiave di ElevenLabs è nell'ambiente: ElevenLabs v3, voce femminile A, tutto d'un fiato, poi parlato.py. Le frasi seguono i tagli dello spot. Prima della pubblicità va controllato che il piano ElevenLabs permetta l'uso commerciale.",
+  "frasi": [
+    "Lunedì sera... tutto chiuso?",
+    "Non al Tropico!",
+    "Per le feste siamo aperti anche il lunedì.",
+    "Il lunedì diventa venerdì.",
+    "Sette, quattordici, ventuno e ventotto dicembre.",
+    "Porta gli amici.",
+    "Prenota allo zero cinque due tre, tre tre cinque nove tre due."
+  ],
+  "pausa_base": 0.25
+}

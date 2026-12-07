@@ -1,0 +1,5 @@
+# foto e logo del cliente (si riprendono con prendi-foto.py) e la copia della musica
+*.jpg
+logo.png
+musica.mp3
+*.mp4

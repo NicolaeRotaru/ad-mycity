@@ -2289,6 +2289,16 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
+## Fai partire la pubblicità del Tropico sui lunedì delle feste (aggiunta 2026-12-07 02:16)
+- **Reparto:** @ads-performance.
+- **Colore:** 🔴. Soldi veri del titolare (circa 80 euro a Meta) e una pubblicità che esce a nome del locale.
+- **Contenuto:** lo spot «Il lunedì diventa venerdì», 14 secondi, in verticale e in 4:5, passato al terzo giro del revisore. Si guarda e si scarica dalla pagina https://claude.ai/artifact/HQfnAA7dXLWvyiSHSf13Ky, dove ci sono anche i testi dell'inserzione da copiare. Campagna: 5 km intorno a via Mazzini 77/A, dai 18 anni, 8 euro al giorno il 7 dicembre e dal sabato al lunedì 12-14, 19-21 e 26-28, obiettivo chiamate col pulsante «Chiama ora». Dettagli in consegne/clienti/tropico-latino/2026-12-07-spot-lunedi-feste.md.
+- **Prima del via, tre controlli:** il tuo piano ElevenLabs deve permettere l'uso commerciale della musica; il titolare dice chi risponde al fisso il lunedì e a che ora, e la pubblicità gira solo in quelle ore; al caricamento si accende l'etichetta dell'AI («Info sull'AI» su Meta).
+- **Cosa cambia:** chi abita a Piacenza e scorre Instagram, Facebook o TikTok vede che il Tropico, di solito chiuso il lunedì, apre il 7, 14, 21 e 28 dicembre, e può chiamare per prenotare con un tocco. Il titolare paga circa 80 euro in tutto, dentro i circa 150 previsti a dicembre.
+- **Se va bene:** rispondi «ok spot Tropico» con le ore del fisso, e carichi lo spot in Gestione inserzioni coi testi della pagina. Prima del 12 preparo la versione senza il 7 (14, 21 e 28), gratis. Ogni martedì chiediamo al titolare quante chiamate e quanti tavoli sono arrivati.
+
+---
+
 ## Approva la risposta automatica per chi scrive ENTRO su Instagram, poi attivala (aggiunta 2026-12-05 22:38)
 - **Reparto:** @content-social.
 - **Colore:** 🔴. Scrive a titolari veri, da lunedì 7 dicembre alle 20:30.

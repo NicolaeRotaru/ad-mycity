@@ -2775,3 +2775,43 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa:** ho fatto togliere le «ripartenze» che il costruttore aveva aggiunto al terzo giro. Lasciavano ripartire il conto dopo una ricarica fatta a macchine spente.
 - **Perché:** il terzo collaudo ha mostrato che una ricarica nel buco fra due noleggi copre anche una spesa che il registro non vede: 3,35 $ spesi su una firma da 2,50, senza avviso. Nel dubbio, la strada più prudente.
 - **Cosa ne segue:** dopo ogni ricarica i lanci si fermano finché Nicola non firma di nuovo con `--nuova-sessione`. Una firma in più, nessuna spesa oltre la firma. Da dire a Nicola nel riepilogo dei freni.
+
+## 2026-12-06 21:33 — Reel del Tropico coi lunedì delle feste: spesa firmata su vast.ai (🔴, firmato da Nicola)
+- **Cosa:** Nicola ha scelto «Clip AI dalle foto, ~3 $» alle 21:25. Ho registrato la firma da 3 $ per il lavoro «tropico-lunedi», fatto la prova corta (0,44 $) e il lancio lungo (0,99 $) su due RTX 6000 Ada. Totale dal credito 1,43 $, da 19,85 a 18,42 $; nessuna macchina rimasta accesa.
+- **Perché:** il tema l'ha dato lui («durante le feste apriamo anche il lunedì, deve essere entusiasmante e divertente»), e le foto vere del sito del locale bastavano come partenza: niente scene inventate.
+- **Cosa ne segue:** il reel è pronto e NON è pubblicato. Pubblicarlo resta suo (🔴).
+
+## 2026-12-06 22:10 — I lunedì aperti del Tropico nel registro dei fatti e nel piano di dicembre (🟡)
+- **Cosa:** «esatto 7, 14, 21 e 28». Registrato `clienti.tropico-lunedi-feste` e riscritte le righe del piano editoriale di dicembre che dicevano «lunedì chiuso» (s13, p09, p24), più i fatti del cliente nello studio di n8n.
+- **Perché:** una copia vecchia di «lunedì chiuso» avrebbe fatto uscire un post sbagliato il 7/12.
+- **Cosa ne segue:** gli orari di quei lunedì non sono detti: nessun pezzo li promette finché Nicola non li dà.
+
+## 2026-12-06 23:00 — Le clip del reel scelte a occhio, non dal giudice automatico (🟡)
+- **Cosa:** il giudice lasciava passare clip con difetti visibili (la porta che si apre con una figura bianca, le cannucce che si moltiplicano, la salsa che cola o le fiamme dal nulla su tutte e tre le fajitas). Ho scelto ogni scena guardandola, col motivo scritto nella tabella SCELTE di `monta.py`; le fajitas restano la foto vera con uno zoom lento.
+- **Perché:** il giudice è indulgente con le comparse lente, a dissolvenza (porte, cannucce, liquidi). Un reel con un difetto così, sul profilo di un cliente, costa più dei 1,43 $.
+- **Cosa ne segue:** ogni clip AI si guarda a occhio prima del montaggio; la lezione va nel quaderno del tecnico video.
+
+## 2026-12-06 23:55 — Il margarita del reel del Tropico torna foto vera, e il montaggio prende il colpo sul ritmo (🟡)
+- **Cosa:** la revisione indipendente ha bocciato il reel: nella clip del margarita che avevo scelto a occhio (v1) le cannucce passano da due a quattro tra 2,4 e 4,0 s. Ho rimesso la foto vera con l'avvicinamento lento, ho aggiunto un colpo di zoom a ogni taglio, la domanda del gancio dal primo fotogramma, un tetto alle scritte che entrano e l'etichetta AI più grande.
+- **Perché:** il difetto l'avevo guardato sui primi fotogrammi, non sugli ultimi del reel montato. E il revisore ha detto che il reel era chiaro ma calmo, mentre Nicola lo voleva «entusiasmante e divertente».
+- **Cosa ne segue:** una scena scelta a occhio si ricontrolla sul reel montato, fino all'ultimo fotogramma. Le scene mosse dall'AI sono tre su cinque.
+
+## 2026-12-07 00:06 — Spot pubblicitario del Tropico: firma di spesa da 5 $ su vast.ai (🔴, firmato da Nicola)
+- **Cosa:** Nicola alle 23:50: non un reel da profilo ma uno spot da sponsorizzare, «un filmato, scenografia». Ha scelto «Il lunedì diventa venerdì» e «Fino a 5 $». Firma registrata con `--nuova-sessione` per il lavoro «tropico-spot»; prova corta riuscita (0,36 $).
+- **Perché:** le foto del sito mostrano solo ingresso e piatti; le scene che mancano (via chiusa, amici, luci di festa) si generano, i piatti restano foto vere perché un piatto inventato in una pubblicità sarebbe ingannevole.
+- **Cosa ne segue:** lo spot non parte senza la firma di Nicola e del titolare sul budget della pubblicità (proposta: circa 90 €, pagati dal titolare a Meta).
+
+## 2026-12-07 00:20 — Niente brindisi né cocktail nello spot (🟡)
+- **Cosa:** tolto il mojito (al suo posto la foto vera dei camarones) e il brindisi degli amici.
+- **Perché:** il piano di dicembre del Tropico dice già «la pubblicità non punta sull'alcol», e la legge sulla pubblicità degli alcolici è severa.
+- **Cosa ne segue:** pubblico dai 18 anni in su comunque, perché il locale serve alcol.
+
+## 2026-12-07 00:39 — Lancio lungo fermato dopo 2 minuti per le facce inventate (🟡, ripartito con la firma nuova delle 00:42)
+- **Cosa:** la prova corta degli amici, promossa «buona» dal giudice, mostrava due ragazzi e una ragazza con la faccia verso la camera, e cocktail sul tavolo. Ho fermato il lancio lungo appena partito (0,04 $), riscritto la scena (tutti in fila al bancone della vetrina, di spalle) e chiesto la firma nuova.
+- **Perché:** volti inventati in primo piano in una pubblicità sono vietati dallo standard video, e quattro persone «a un tavolo» mettono per forza qualcuno di fronte.
+- **Cosa ne segue:** la composizione deve rendere impossibile il volto (tutti rivolti dalla stessa parte), non basta scrivere «di spalle». Il giudice non guarda i volti: si guarda a occhio.
+
+## 2026-12-07 02:03 — Tolta dallo spot la scena degli amici, invece di rigenerarla (🟡)
+- **Cosa:** il revisore indipendente (qa-designer, 01:59) ha bocciato il primo montaggio: a piena risoluzione il ragazzo a destra gira il profilo (4,57–5,77 s) e le mani si alzano con le dita fuse (6,40–7,17 s), in tutte e tre le varianti. Io avevo guardato 4 fotogrammi a 720p e scritto «nessuna faccia»: sbagliato. La scena è uscita; le luci di festa prendono il suo posto con «Per le feste aperti anche il LUNEDÌ», lo spot passa da 16,9 a 14,2 s, tagli sempre sul battito.
+- **Perché:** rigenerarla voleva dire un'altra firma di Nicola (che dormiva) e un'altra ora di scheda senza garanzia: con quattro persone in scena il modello alza le mani e gira le teste. Tagliare è gratis e lo spot regge lo stesso. Le persone vere arriveranno con le riprese del locale che Nicola ha promesso.
+- **Cosa ne segue:** volti e mani si guardano sempre a piena risoluzione, su ogni fotogramma, prima di scrivere «nessuna faccia» nella tabella SCELTE. Nella stessa revisione: campagna allineata al piano di dicembre (5 km e non 8; circa 80 € per 10 giorni e non 90), pubblicità solo nelle ore in cui il fisso risponde, licenza della musica da controllare prima di pagare.
