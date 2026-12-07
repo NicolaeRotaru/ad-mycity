@@ -2319,6 +2319,21 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Aggiornato 2026-12-06 23:42:** pronta la versione con tre correzioni di Nicola: «Arriva il mese vuoto» torna detta, il fascio di luce su «Sei tu» è tolto, le luci all'inizio si spengono una dopo l'altra coi tempi di Fibonacci invece di tremare (`lancio-A-clip-vere-7-achird.mp4`, 29,1 s, verde). Il «dieci per cento» detto meglio arriva domattina dalle 9 con le prese nuove. Il collaudo indipendente ha detto «pronto».
 - **Aggiornato 2026-12-06 23:52:** Nicola ha chiesto una voce più fluida («sbalza da un picco all'altro»). Pronta la versione 8 (`lancio-A-clip-vere-8-achird.mp4`, verde): stesso volume per tutte le frasi, niente parole gridate, pause regolari. Domattina dalle 9 la voce si registra tutta di fila con un tono solo, per togliere anche i salti di tono.
 - **Aggiornato 2026-12-07 00:15:** versione 9 (`lancio-A-clip-vere-9-achird.mp4`, verde, ricontrollo indipendente «pronto»): come la 8, ma la frase finale «Scrivici una parola sola: ENTRO» si sente sopra la musica come le altre. È la versione della notte; quella finale domattina.
+- **Aggiornato 2026-12-07 01:34:** Nicola: «Analizza il video e capisci da solo cosa non va bene». Due agenti che non l'avevano montata, il direttore creativo con quattro titolari simulati e il collaudo tecnico su 875 fotogrammi, dicono che la versione 9 **non è pronta**. Pronta la versione 10 (`lancio-A-clip-vere-10-achird.mp4`, 29,17 s, verde): la via resta accesa fino a «si spengono», la domanda è grande, la serranda sale senza salti, nelle schede ci sono tre negozi diversi, il 10% sta sulla scena col confine «sugli ordini da MyCity», la scritta è «Scrivici la parola “ENTRO”». Quattro scelte di Nicola nella card qui sotto. Collaudo della versione 10 in corso.
+
+## Scegli come il video dice il 10%, e altre tre cose prima della voce di stamattina (aggiunta 2026-12-07 01:34)
+- **Reparto:** @ai-video, col direttore creativo.
+- **Colore:** 🔴. Sono parole che escono in pubblico, sul prezzo.
+- **Contenuto:** quattro scelte per la versione finale del reel di lancio.
+  1. **La frase del 10%.**
+     - A, il testo firmato: «Se vendi, il dieci per cento. Anche dei clienti di sempre. E restano tuoi.»
+     - B: «Se vendi con MyCity, il dieci per cento. Anche coi clienti di sempre. Al banco, niente. I clienti restano tuoi.» Senza «Quanto costa?».
+     Con la A, 4 titolari simulati su 4 si arrabbiano: «se sono miei, perché vi pago?». La B dice il confine. Il fatto è lo stesso, dal registro: il 10% vale su tutti gli ordini fatti con MyCity e copre tutto il servizio, non solo la consegna.
+  2. **Le parole dell'etichetta.** Oggi c'è «Scene e voce ricostruite», piccola, in un angolo. Il direttore propone «Immagini e voce create con l'AI».
+  3. **2 secondi girati dal vero a Piacenza**, col telefono: per esempio Piazza Cavalli la sera, o la serranda di Pane Quotidiano. Gratis, ma serve uscire a girarli. 4 titolari su 4 dicono «non sembra Piacenza».
+  4. **Il pulsante dell'annuncio.** Si mette «Invia messaggio» e sul cartello «Tocca Invia messaggio qui sotto»? E poi: «Ti risponde Nicola» oppure «Ti rispondiamo noi»?
+- **Cosa cambia:** la frase del 10% è il punto in cui un titolare decide se scriverci o scappare. Se Nicola non risponde prima delle 9, stamattina si registrano tutte e due, A e B, e a mezzogiorno arrivano i due video da confrontare.
+- **Se va bene:** rispondi per esempio «10% B, etichetta AI, niente riprese, pulsante sì, Nicola». Alle 9 parte la registrazione della variante scelta, poi il montaggio, il collaudo e il video finale prima di mezzogiorno. Pubblicazione e 21 € restano da firmare.
 ---
 
 ## Scegli se rimettere al lavoro gli esperti una volta alla settimana, con una sessione nel cloud (aggiunta 2026-12-04 13:15)

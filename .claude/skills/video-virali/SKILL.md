@@ -300,6 +300,18 @@ Nicola aveva chiesto quattro cose: una voce più veloce e convincente, emozioni 
 - **Il livello si pareggia frase per frase** (`ritocca-voce.py`, `uniforma`): il guadagno cambia solo nelle pause, mai dentro una parola. Le parole gridate le schiaccia un compressore dolce (`comprimi`, 4 dB sopra il livello, rapporto 2,5). Il tono invece non si aggiusta a macchina: abbassarlo dopo fa la voce metallica.
 - **Anche la musica può sbalzare**: risalire di 10 dB in 0,05 s, proprio sulla frase dopo, è un salto. Va fatta risalire in 0,3-0,4 s.
 
+**L'analisi della versione 9 (7/12 notte, Nicola: «analizza il video e capisci da solo cosa non va bene»).** Le prove e le misure sono in `MONTAGGIO.md`, § «Versione 10».
+- **Il prezzo va detto insieme al motivo e al confine.** Il numero da solo, grande, fa scappare. «Il 10% anche dei clienti di sempre», seguito da «i clienti restano tuoi», fa arrabbiare 4 titolari simulati su 4. Il confine dev'essere vero: si controlla sul registro prima di scriverlo. Per esempio «ci paghi la consegna» è falso, perché il 10% copre tutto il servizio.
+- **Le clip a 32 fotogrammi al secondo vanno a velocità 0,9375 (30/32)**, non a 0,8-0,9: così ogni fotogramma della clip diventa un fotogramma del video. Con 0,9 ogni 7 fotogrammi uno si ripete, e si vede come uno scatto.
+- **Quando l'azione è il senso della frase, ci vuole un'inquadratura sola.** Per esempio la serranda che sale sotto «la alzi lo stesso». Un taglio dentro la stessa clip la fa saltare in avanti: le mani alzate nel vuoto sono un'assurdità da AI.
+- **Ogni scena deve dire la stessa cosa della voce, anche di sera o di giorno.** «Anche a negozio chiuso» sopra un uomo alla serranda, di giorno, dice «aperto». Le clip con luce diversa si portano verso lo stesso crepuscolo (`sera` in `monta.mjs`). Una clip che è l'immagine del finale (la vetrina accesa nella via buia) non si usa a metà video: si sfoca e si scurisce, o si cambia.
+- **A metà video non ci sono diapositive.** Il fondo pieno a righe sembra una slide. Un velo al 50% sopra la scena, invece, la lascia vedere.
+- **Uno sfondo da un solo mestiere esclude tutti gli altri.** Se ci sono solo pane e forni, chi ha una merceria smette di guardare a 8 s. Nelle schede vanno tre mestieri diversi, disegnati e non fotografati.
+- **Il gancio è la domanda, non la data.** «Hai un'attività a Piacenza?» è la scritta più grande. La via accesa resta in vista almeno 1 s prima che si spenga qualcosa, e la luce si spegne quando la voce lo dice.
+- **Va a capo a mano** (`|` in `testo()`): «queste luci / si spengono», mai «queste luci si / spengono». E una parola da sola su una riga non resta mai visibile prima della sua frase: «la» e poi «la alzi» si legge «la la».
+- **L'etichetta d'onestà va piccola, in un angolo, con un'ombra stretta.** Al centro per 29 s, 4 titolari su 4 la citano come la prova che è tutto finto.
+- **Una parola che ha due sensi, a video muto, si mette fra virgolette.** «Scrivici ENTRO» si legge «entro quando?»: si scrive «Scrivici la parola “ENTRO”».
+
 ### 14. Quando fermarsi e chiedere
 - 🔴 spesa su vast.ai oltre il tetto firmato; 🔴 pubblicazione; 🔴 volti o voce di persone vere senza consenso scritto.
 - 🟡 cambiare il motore (`rendi.mjs`, `motore.js`) o la moodboard del Montatore: è una modifica alla macchina, vale con la firma di Nicola. La moodboard SDG oggi dice «ritmo lento, nero morbido»: è lo stile vetrina, non quello virale. Per i reel di scoperta serve una variante virale, da decidere con Nicola.
