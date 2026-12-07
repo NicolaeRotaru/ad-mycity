@@ -37,7 +37,15 @@ salgono = []
 for b in battute:
     a, f = int(b['t'] * SR), int(b['fine'] * SR)
     p = parselmouth.Sound(x[a:f], SR).to_pitch_ac(time_step=0.01, pitch_floor=70, pitch_ceiling=260)
-    v = p.selected_array['frequency']; v = v[v > 0]
+    f0 = p.selected_array['frequency']; idx = np.flatnonzero(f0 > 0)
+    # 7/12 23:18: un respiro dopo la fine della frase veniva letto come una nota alta (258 Hz su una voce che chiude a 81) e faceva
+    # «salire» una frase che scende. Si tolgono in coda i pezzetti di voce di al massimo 4 campioni staccati dal resto da 80 ms o più.
+    for _ in range(2):
+        if len(idx) < 12: break
+        salti = np.flatnonzero(np.diff(idx) >= 8)
+        if len(salti) and len(idx) - (salti[-1] + 1) <= 4: idx = idx[:salti[-1] + 1]
+        else: break
+    v = f0[idx]
     if len(v) < 8:
         print(f"  ?     {b['testo']}  (poca voce, non misurata)"); continue
     st = 12 * np.log2(v / np.median(v))

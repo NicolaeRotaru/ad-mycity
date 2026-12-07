@@ -1,0 +1,13 @@
+  ok    ultimo quinto  -8.9 st · ultimi 60 ms  -9.4 st  Hai appena abbassato la serranda.
+  ok    ultimo quinto  -4.0 st · ultimi 60 ms  -4.6 st  Dal divano, una signora ordina da te su MyCity.
+  ok    ultimo quinto  -3.4 st · ultimi 60 ms  -4.6 st  Lo prepari tu, quando riapri.
+  ok    ultimo quinto  -3.5 st · ultimi 60 ms  -4.0 st  Glielo portiamo noi, nella fascia che ha scelto lei.
+  ok    ultimo quinto  +0.1 st · ultimi 60 ms  -0.7 st  Hai venduto a serranda chiusa.
+  ok    ultimo quinto  -4.2 st · ultimi 60 ms  -6.7 st  Su quell'ordine, la commissione è il dieci per cento.
+  ok    ultimo quinto  -4.7 st · ultimi 60 ms  -7.7 st  Se non vendi, non paghi.
+  ok    ultimo quinto  +0.1 st · ultimi 60 ms  -4.7 st  La tua pagina la prepariamo noi, con le tue foto.
+  ok    ultimo quinto  -0.2 st · ultimi 60 ms  -0.0 st  I clienti restano tuoi.
+  ok    ultimo quinto  -0.0 st · ultimi 60 ms  -4.0 st  Scrivici la parola ENTRO, qui in privato.
+  ok    ultimo quinto  -3.2 st · ultimi 60 ms  -3.5 st  Poi decidi tu.
+
+Nessuna affermazione sale: 11 frasi misurate.

@@ -1,0 +1,278 @@
+{
+  "origine": "copione 15 (2026-12-07 12:34). Nicola sulla versione 14: «arriva il mese vuoto, correggila… più che altro l'intonazione» e «dove dici il 10%, non specificare quello dei clienti di sempre, brutto». Dal copione 8: tolta «Anche dei clienti di sempre.»; «E restano TUOI.» diventa «I clienti restano tuoi.» (da sola «restano tuoi» non si capisce); tolta «Quanto costa?» (ascolto Gemini 12:40: «fintissima, da televendita», 2 su 5); «ANCHE» in minuscolo (ascolto: «urlato», 2 su 5). Si legge tutto di fila con lo stile «conversazione15» di voce-gemini.mjs, che dice come va detta ogni frase criticata. — allungata con allunga-voce.py da voce-15-achird: tempo 0.96, pausa minima 0.4 s",
+  "durata": 27.49,
+  "tolte": [
+    "Ti rispondiamo noi."
+  ],
+  "frasi_trovate": [
+    {
+      "testo": "Il sei gennaio queste luci si spengono.",
+      "ini": 0.0,
+      "fine": 2.03
+    },
+    {
+      "testo": "Tutte...",
+      "ini": 2.76,
+      "fine": 3.06
+    },
+    {
+      "testo": "tranne una.",
+      "ini": 3.72,
+      "fine": 4.23
+    },
+    {
+      "testo": "Arriva il mese vuoto.",
+      "ini": 4.81,
+      "fine": 5.83
+    },
+    {
+      "testo": "Ma tu la serranda la alzi lo stesso.",
+      "ini": 6.22,
+      "fine": 8.17
+    },
+    {
+      "testo": "Con MyCity ti ordinano anche a negozio chiuso.",
+      "ini": 8.77,
+      "fine": 10.95
+    },
+    {
+      "testo": "Mandi le foto: la pagina la scriviamo noi.",
+      "ini": 11.51,
+      "fine": 13.67
+    },
+    {
+      "testo": "Le consegne le facciamo noi.",
+      "ini": 14.0,
+      "fine": 15.51
+    },
+    {
+      "testo": "Entrare è gratis.",
+      "ini": 15.96,
+      "fine": 17.17
+    },
+    {
+      "testo": "Se non vendi, non paghi.",
+      "ini": 17.59,
+      "fine": 18.65
+    },
+    {
+      "testo": "Se vendi, il dieci per cento.",
+      "ini": 19.03,
+      "fine": 20.7
+    },
+    {
+      "testo": "I clienti restano tuoi.",
+      "ini": 21.18,
+      "fine": 22.25
+    },
+    {
+      "testo": "Quella accesa?",
+      "ini": 23.04,
+      "fine": 23.63
+    },
+    {
+      "testo": "Sei tu.",
+      "ini": 23.99,
+      "fine": 24.44
+    },
+    {
+      "testo": "Scrivici una parola sola: ENTRO.",
+      "ini": 25.09,
+      "fine": 27.08
+    },
+    {
+      "testo": "Ti rispondiamo noi.",
+      "ini": 27.61,
+      "fine": 28.28
+    }
+  ],
+  "battute": [
+    {
+      "testo": "Il sei gennaio queste luci si spengono.",
+      "t": 0.0,
+      "fine": 2.115,
+      "punti": {
+        "queste": 0.911,
+        "si spengono": 1.359
+      }
+    },
+    {
+      "testo": "Tutte...",
+      "t": 2.531,
+      "fine": 2.844
+    },
+    {
+      "testo": "tranne una.",
+      "t": 3.297,
+      "fine": 3.828
+    },
+    {
+      "testo": "Arriva il mese vuoto.",
+      "t": 4.333,
+      "fine": 5.396
+    },
+    {
+      "testo": "Ma tu la serranda la alzi lo stesso.",
+      "t": 5.812,
+      "fine": 7.844,
+      "punti": {
+        "la alzi": 6.807
+      }
+    },
+    {
+      "testo": "Con MyCity ti ordinano anche a negozio chiuso.",
+      "t": 8.26,
+      "fine": 10.531,
+      "punti": {
+        "ti ordinano": 8.974,
+        "anche": 9.661
+      }
+    },
+    {
+      "testo": "Mandi le foto: la pagina la scriviamo noi.",
+      "t": 10.948,
+      "fine": 13.198,
+      "punti": {
+        "la pagina": 11.896
+      }
+    },
+    {
+      "testo": "Le consegne le facciamo noi.",
+      "t": 13.615,
+      "fine": 15.187
+    },
+    {
+      "testo": "Entrare è gratis.",
+      "t": 15.604,
+      "fine": 16.865
+    },
+    {
+      "testo": "Se non vendi, non paghi.",
+      "t": 17.281,
+      "fine": 18.385
+    },
+    {
+      "testo": "Se vendi, il dieci per cento.",
+      "t": 18.802,
+      "fine": 20.542,
+      "punti": {
+        "il dieci": 19.536
+      }
+    },
+    {
+      "testo": "I clienti restano tuoi.",
+      "t": 20.958,
+      "fine": 22.073
+    },
+    {
+      "testo": "Quella accesa?",
+      "t": 22.526,
+      "fine": 23.141
+    },
+    {
+      "testo": "Sei tu.",
+      "t": 23.594,
+      "fine": 24.062
+    },
+    {
+      "testo": "Scrivici una parola sola: ENTRO.",
+      "t": 24.568,
+      "fine": 26.641
+    }
+  ],
+  "prosodia": {
+    "presenza": {
+      "banda_hz": [
+        2000.0,
+        4000.0
+      ],
+      "rispetto_a_hz": [
+        70.0,
+        14000.0
+      ],
+      "soglia_db": -0.5,
+      "grezza_db": -13.12,
+      "rifinita_db": -12.11,
+      "delta_db": 1.01,
+      "verdetto": "verde",
+      "verdetto_banda": "verde",
+      "acuti": {
+        "banda_hz": [
+          4000.0,
+          10000.0
+        ],
+        "rispetto_a_hz": [
+          70.0,
+          14000.0
+        ],
+        "soglia_db": -1.0,
+        "grezza_db": -15.41,
+        "rifinita_db": -15.54,
+        "delta_db": -0.13,
+        "verdetto": "verde"
+      }
+    },
+    "velocita": {
+      "frasi_lunghe": 7,
+      "minimo_sillabe": 9,
+      "avviso": "solo misura: soglia da tarare sulle tre prove di voce",
+      "piu_lenta": {
+        "sillabe_al_secondo": 5.39,
+        "testo": "Se vendi, il dieci per cento."
+      },
+      "piu_veloce": {
+        "sillabe_al_secondo": 7.8,
+        "testo": "Con MyCity ti ordinano anche a negozio chiuso."
+      },
+      "rapporto": 1.447
+    },
+    "tono": {
+      "meta_s": 12.345,
+      "avviso": "solo misura: soglia da tarare sulle tre prove di voce",
+      "prima_hz": 142.9,
+      "seconda_hz": 128.0,
+      "calo_st": 1.9
+    },
+    "catena": "highpass=f=70,equalizer=f=210:t=q:w=0.9:g=1,equalizer=f=3000:t=q:w=1.2:g=2",
+    "stanza_db": -24
+  },
+  "ritocchi": {
+    "da": "/tmp/claude-0/s/797654221231/scratchpad/voce15/parl-P1",
+    "copione": "copione-conversazione15-P1.json",
+    "chiesti": {
+      "uniforma": {
+        "max_db": 4,
+        "fatto": {
+          "Il sei gennaio queste luci si spengono.": -0.1,
+          "Tutte...": -1.1,
+          "tranne una.": -0.4,
+          "Arriva il mese vuoto.": -0.0,
+          "Ma tu la serranda la alzi lo stesso.": 1.2,
+          "Con MyCity ti ordinano anche a negozio chiuso.": 1.3,
+          "Mandi le foto: la pagina la scriviamo noi.": 1.0,
+          "Le consegne le facciamo noi.": 1.3,
+          "Entrare è gratis.": -0.0,
+          "Se non vendi, non paghi.": 0.0,
+          "Se vendi, il dieci per cento.": 1.8,
+          "I clienti restano tuoi.": -0.4,
+          "Quella accesa?": -0.3,
+          "Sei tu.": 1.6,
+          "Scrivici una parola sola: ENTRO.": 0.8
+        }
+      },
+      "comprimi": {
+        "sopra_db": 4,
+        "rapporto": 2.5
+      },
+      "punti": [
+        {
+          "frase": "Mandi le foto: la pagina la scriviamo noi.",
+          "parola": "la pagina",
+          "da": 0.91
+        }
+      ],
+      "perche": "Pareggio delle frasi e compressore dolce, come nella versione 8 della notte; i punti delle parole si misurano sulla presa nuova.",
+      "perche_punti": "7/12 13:40, collaudo della versione 15 (grave 2): senza questo punto la scritta «La pagina la scriviamo noi.» partiva 0,52 s prima della voce. «la» attacca a 0,91 s dall'inizio della frase (misura sull'inviluppo: −74 dB a 0,86, −25 dB a 0,92)."
+    }
+  }
+}

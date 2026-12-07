@@ -210,8 +210,11 @@ if (PARLATO && !SPOT) {
   // 7/12 notte (versione 10): negozio e nonvendi escono. La serranda è un'inquadratura sola per tutta la frase (al taglio su «la alzi» saltava in su),
   // e «Se non vendi, non paghi» sta nell'inquadratura dello 0 € (la stessa bottega compariva tre volte). Se «Entrare» non si dice, lo 0 € parte su «Se non vendi».
   const SOLO_SCRITTO = !B.some((b) => b.testo.startsWith('Entrare'));
-  const AGGANCI = [['via1', null], ['via2', 'queste', -0.25], ['mesevuoto', 'Arriva'], ['serranda1', 'Ma tu', 0], ['via3', 'Con MyCity', -0.2], ['via4', 'ti ordinano'], ['luna', 'anche'],
-    ['pagina', 'Mandi le foto', -0.04], ['consegne', 'Le consegne'], ['zero', parla('Quanto') ? 'Quanto' : SOLO_SCRITTO ? 'Se non vendi' : 'Entrare'], ['dieci', 'Se vendi', -0.03], ['clienti', RESTANO], ['via5', VIA5], ['chat', 'Scrivici']];
+  // 7/12 23:29, rianalisi del direttore creativo (Nicola: «la A va veloce»): serranda1, pagina e dieci tagliano 0,12 s prima della frase,
+  // dentro la pausa come nella C; prima stavano a 0 e −0,03/−0,04 e il fruscio del taglio cadeva sulla prima sillaba (serranda1 a 0 veniva dal
+  // copione 6, quando «Arriva il mese vuoto» era solo scritto). via2 su «queste» e luna su «anche» restano a metà frase: la seconda è una scelta di Nicola.
+  const AGGANCI = [['via1', null], ['via2', 'queste', -0.25], ['mesevuoto', 'Arriva'], ['serranda1', 'Ma tu', -0.12], ['via3', 'Con MyCity', -0.2], ['via4', 'ti ordinano'], ['luna', 'anche'],
+    ['pagina', 'Mandi le foto', -0.12], ['consegne', 'Le consegne'], ['zero', parla('Quanto') ? 'Quanto' : SOLO_SCRITTO ? 'Se non vendi' : 'Entrare'], ['dieci', 'Se vendi', -0.12], ['clienti', RESTANO], ['via5', VIA5], ['chat', 'Scrivici']];
   // «Arriva il mese vuoto» del copione 6 è solo scritto, su un silenzio messo da prove-voce/silenzio.py (battuta segnata «scritta»):
   // l'inquadratura parte poco dopo «tranne una» e la voce riparte di scatto sul taglio di «Ma tu».
   // Piano B se la voce vera supera i 30 s (lo standard): «Entrare è gratis.» si toglie dalla voce (copione: "via", con parlato.py, gratis)

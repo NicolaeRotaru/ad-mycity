@@ -1,0 +1,13 @@
+pausa sill/s  F0 Hz     dB  frase
+         6.7    138  -23.0  Hai appena abbassato la serranda.
+ 0.41    6.5    127  -23.4  Dal divano, una signora ordina da te su MyCity.
+ 0.35    6.0    109  -24.2  Lo prepari tu, quando riapri.
+ 0.31    7.3    103  -24.0  Glielo portiamo noi, nella fascia che ha scelto lei.
+ 0.46    6.1    125  -23.1  Hai venduto a serranda chiusa.
+ 0.51    7.4    125  -23.6  Su quell'ordine, la commissione è il dieci per cento.
+ 0.36    5.8    129  -23.4  Se non vendi, non paghi.
+ 0.46    6.6    116  -23.5  La tua pagina la prepariamo noi, con le tue foto.
+ 0.36    5.1    121  -23.6  I clienti restano tuoi.
+ 0.45    5.1    116  -24.8  Scrivici la parola ENTRO, qui in privato.
+ 0.30    5.5     97  -23.1  Poi decidi tu.
+media 6.3 sillabe/s parlate · voce 24.7 s · 130 sillabe

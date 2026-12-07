@@ -1,0 +1,58 @@
+{
+  "origine": "copione B2 (2026-12-07 13:18), dal copione B del direttore creativo (13:13) con le correzioni del giudizio esterno di Gemini (13:2x): «a noi va» suonava da pizzo → «la commissione è»; «Domattina» escludeva i bar → «Quando riapri»; «Se vuoi entrare» faceva pensare a una quota → tolto; aggiunto «Poi decidi tu». Angolo: la storia di un ordine, dalla sera alla consegna. — B4 (2026-12-07 14:35): «Quando riapri, lo prepari tu.» usciva come una domanda due volte, anche con la regia nuova (il «tu» in fondo sale). Girata in «Lo prepari tu, quando riapri.»: fa coppia con «Glielo portiamo noi, all'ora che ha scelto lei.» e finisce scendendo. La presa B1 resta; si innesta solo questa frase. — B5 (2026-12-07 14:49): collaudo tecnico degli spot B e C: «all'ora che ha scelto lei» promette un'ora precisa, ma la cliente sceglie una fascia di 1,5-3,5 ore (registro, consegna.fasce-orarie) → «nella fascia che ha scelto lei». Si innesta solo questa frase. — B6 (2026-12-07 23:14): stesso testo della B5, registrato in una presa sola con la regia «spotB6», più calma: la B5 era cucita da tre prese e il tono saltava ai cambi di clip (Nicola, 23:1x).",
+  "frasi": [
+    "Hai appena abbassato la serranda.",
+    "Dal divano, una signora ordina da te su MyCity.",
+    "Lo prepari tu, quando riapri.",
+    "Glielo portiamo noi, nella fascia che ha scelto lei.",
+    "Hai venduto a serranda chiusa.",
+    "Su quell'ordine, la commissione è il dieci per cento.",
+    "Se non vendi, non paghi.",
+    "La tua pagina la prepariamo noi, con le tue foto.",
+    "I clienti restano tuoi.",
+    "Scrivici la parola ENTRO, qui in privato.",
+    "Poi decidi tu.",
+    "Ti rispondiamo noi."
+  ],
+  "via": [
+    "Ti rispondiamo noi."
+  ],
+  "pausa": {
+    "Hai appena abbassato la serranda.": 0.3,
+    "Dal divano, una signora ordina da te su MyCity.": 0.25,
+    "Lo prepari tu, quando riapri.": 0.2,
+    "Glielo portiamo noi, nella fascia che ha scelto lei.": 0.35,
+    "Hai venduto a serranda chiusa.": 0.4,
+    "Su quell'ordine, la commissione è il dieci per cento.": 0.25,
+    "Se non vendi, non paghi.": 0.35,
+    "La tua pagina la prepariamo noi, con le tue foto.": 0.25,
+    "I clienti restano tuoi.": 0.35,
+    "Scrivici la parola ENTRO, qui in privato.": 0.2,
+    "Poi decidi tu.": 0.1,
+    "Ti rispondiamo noi.": 0.0
+  },
+  "pausa_base": 0.14,
+  "punti": {
+    "una signora": "Dal divano, una signora ordina da te su MyCity.",
+    "noi": "Glielo portiamo noi, nella fascia che ha scelto lei.",
+    "a serranda chiusa": "Hai venduto a serranda chiusa.",
+    "il dieci": "Su quell'ordine, la commissione è il dieci per cento.",
+    "la parola ENTRO": "Scrivici la parola ENTRO, qui in privato.",
+    "quando riapri": "Lo prepari tu, quando riapri.",
+    "nella fascia": "Glielo portiamo noi, nella fascia che ha scelto lei."
+  },
+  "regia": {
+    "Hai appena abbassato la serranda.": "una cosa vera detta piano, a tono medio, come a un collega a fine giornata",
+    "Dal divano, una signora ordina da te su MyCity.": "racconto semplice, «MyCity» detto normale",
+    "Lo prepari tu, quando riapri.": "pratico e tranquillo: il peso su «tu», poi «quando riapri» scende e chiude, come un punto. Un'affermazione, mai una domanda",
+    "Glielo portiamo noi, nella fascia che ha scelto lei.": "rassicurante, scorre: «nella fascia che ha scelto lei» detto semplice, chiude in basso. Un'affermazione",
+    "Hai venduto a serranda chiusa.": "con un mezzo sorriso, piena, verso il basso, mai trionfale",
+    "Su quell'ordine, la commissione è il dieci per cento.": "franca e a testa alta, allo stesso volume: «commissione» è una parola che il negoziante conosce dal POS",
+    "Se non vendi, non paghi.": "un fatto, senza enfasi",
+    "La tua pagina la prepariamo noi, con le tue foto.": "pratica, nessun vanto",
+    "I clienti restano tuoi.": "calma",
+    "Scrivici la parola ENTRO, qui in privato.": "come un messaggio a un amico: ENTRO detto normale, «qui in privato» si sente",
+    "Poi decidi tu.": "caldo, verso il basso, piano"
+  },
+  "stile_voce_proposto": "spotB6"
+}
