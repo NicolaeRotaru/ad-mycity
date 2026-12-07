@@ -8,7 +8,7 @@
 
 Oggi due righe del foglio dei permessi dicono «puoi lanciare qualunque programma finisca in quella
 cartella», e quella cartella la scrive la macchina stessa.
-Qui sotto c'è l'elenco esplicito che le sostituisce: **147 programmi e 18 script di avvio.**
+Qui sotto c'è l'elenco esplicito che le sostituisce: **148 programmi e 18 script di avvio.**
 
 ## In parole semplici
 
@@ -66,6 +66,7 @@ Nel foglio `.claude/settings.json`, sostituisci la riga `"Bash(node cervello/*.m
       "Bash(node cervello/deferral-agenti.mjs:*)",
       "Bash(node cervello/delta-gate.mjs:*)",
       "Bash(node cervello/due-case.mjs:*)",
+      "Bash(node cervello/durata-copione.mjs:*)",
       "Bash(node cervello/entrate-senza-cancello.mjs:*)",
       "Bash(node cervello/errore-motore.mjs:*)",
       "Bash(node cervello/esegui-azione.mjs:*)",

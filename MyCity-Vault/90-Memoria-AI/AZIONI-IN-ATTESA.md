@@ -1904,7 +1904,7 @@ Solo con questo, i 2 pallini della Cabina diventano verdi (o rossi veri, se un g
 
 **⚠️ Aggiornato il 25/10: l'elenco qui sotto era indietro di 19 programmi** (il 23/8 lo era di 51). Dieci erano entrati nel documento ma non in questa card. Nove non li vedeva lo strumento che rifà l'elenco. Adesso una prova diventa rossa se questa card resta indietro rispetto a chi lancia.
 
-Al posto di `"Bash(node cervello/*.mjs:*)"` — 147 righe:
+Al posto di `"Bash(node cervello/*.mjs:*)"` — 148 righe:
 
 ```json
       "Bash(node cervello/adozione-medicine.mjs:*)",
@@ -1941,6 +1941,7 @@ Al posto di `"Bash(node cervello/*.mjs:*)"` — 147 righe:
       "Bash(node cervello/deferral-agenti.mjs:*)",
       "Bash(node cervello/delta-gate.mjs:*)",
       "Bash(node cervello/due-case.mjs:*)",
+      "Bash(node cervello/durata-copione.mjs:*)",
       "Bash(node cervello/entrate-senza-cancello.mjs:*)",
       "Bash(node cervello/errore-motore.mjs:*)",
       "Bash(node cervello/esegui-azione.mjs:*)",
