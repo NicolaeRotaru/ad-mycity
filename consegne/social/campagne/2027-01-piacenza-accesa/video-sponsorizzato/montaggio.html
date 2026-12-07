@@ -47,7 +47,7 @@ html,body{background:#000;overflow:hidden}
       return `<span class="p" style="margin:0 .12em;opacity:${cl(x * 2.4).toFixed(2)};transform:translateY(${((1 - e) * 50).toFixed(1)}px);color:${ev.includes(k) ? acc : col}">${esc(p)}</span>`;
     }).join('');
     const sombra = V ? 'text-shadow:0 2px 6px rgba(0,0,0,.7),0 6px 30px rgba(0,0,0,.6);' : (o.scuro === false ? '' : 'text-shadow:0 4px 22px rgba(0,0,0,.35);');
-    const so = o.sotto ? `<div style="margin-top:26px;font:700 ${o.sottoSize || 44}px Inter;color:${o.colSotto || acc};white-space:pre-line;opacity:${(o.fisso && o.sottoDa == null) ? 1 : ease((tl - (o.sottoDa ?? 0.4)) / 0.35).toFixed(2)};letter-spacing:-.01em">${esc(o.sotto)}</div>` : '';
+    const so = o.sotto ? `<div style="margin-top:26px;font:700 ${o.sottoSize || 44}px Inter;color:${o.colSotto || acc};white-space:pre-line;opacity:${(o.fisso && o.sottoDa == null) ? 1 : ease((tl - (o.sottoDa ?? 0.4)) / (o.sottoIn ?? 0.35)).toFixed(2)};letter-spacing:-.01em">${esc(o.sotto)}</div>` : '';
     return `<div class="abs" style="left:${V ? 120 : 70}px;right:${V ? 120 : 70}px;top:${o.top}px;height:${o.h}px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font:800 ${size}px Fraunces;letter-spacing:-.02em;line-height:1.04;${sombra}">${w}</div>${so}</div>`;
   }
   const fondo = (c, extra = '') => `<div class="abs" style="inset:0;background:${c}">${extra}</div>`;
@@ -232,17 +232,21 @@ html,body{background:#000;overflow:hidden}
       : banda(880, 360) + T('Ma tu, | la serranda | la alzi lo stesso.', tl, { top: 880, h: 360, size: 100, ev: [1], poi: [4, al] }); }, // 7/12 notte: un'inquadratura sola (la serranda saltava in su al taglio di 7,10 s) e tre righe senza «la» da solo
     negozio: (tl) => banda(900, 330) + T('la alzi lo stesso.', tl, { top: 900, h: 330, ev: [3] }),
     via3: (tl) => scrim(0.5 * (1 - ease((tl - 0.25) / 0.5))) + banda(292, 300, 0.62) + T('Con MyCity', tl, { top: 292, h: 300, size: 124, ev: [1] }),
-    via4: (tl) => { const o = CUR && CUR.tempi && CUR.tempi.ordinano; return scrim(0.3) + banda(292, o == null ? 250 : 330) + schermo(tl) + (o == null ? T('Qui si ordina', tl, { top: 292, h: 250, size: 118, ev: [2] }) : T('Con MyCity', tl, { top: 292, h: 330, size: 118, ev: [1], sotto: 'ti ordinano online', sottoSize: 72, sottoDa: o })); }, // copione 6: anche «Con MyCity», al posto della via che si riaccendeva
+    via4: (tl) => { const o = CUR && CUR.tempi && CUR.tempi.ordinano; return scrim(0.3) + banda(292, o == null ? 250 : 330) + schermo(tl) + (o == null ? T('Qui si ordina', tl, { top: 292, h: 250, size: 118, ev: [2] }) : T('Con MyCity', tl, { top: 292, h: 330, size: 118, ev: [1], sotto: 'ti ordinano online', sottoSize: 72, sottoDa: o - 0.05, sottoIn: 0.2 })); }, // versione 12: entra in 0,2 s e 0,05 s prima (collaudo della versione 11: intera solo 0,63 s) // copione 6: anche «Con MyCity», al posto della via che si riaccendeva
     mesevuoto: (tl) => banda(900, 330) + T('Arriva il mese vuoto.', tl, { top: 900, h: 330, ev: [3], fisso: true }), // copione 6: solo scritta, sul secondo di silenzio: deve leggersi da subito
     luna: (tl) => banda(292, 250) + T('anche | a negozio chiuso.', tl, { top: 292, h: 250, size: 104, ev: [3, 4], fisso: true }) + notifica(tl - 0.45), // 7/12 notte: sulla sera di chi ordina dal divano (prima: lo stesso uomo alla serranda, di giorno); la scritta in alto continua «Con MyCity / ti ordinano online»
     // 6/12 sera: su «chiuso» arriva un ordine. Niente ora (la clip ha il sole basso: «21:40» a gennaio è notte, giudice 22:25), nessun nome né importo: è una scena ricostruita
     // piano B (voce oltre i 30 s): «Entrare è gratis» non si dice, il «0 €» resta e sotto va «Se non vendi, non paghi»
-    zero: (tl) => { const tm = (CUR && CUR.tempi) || {}; if (tm.nonvendi != null && tl >= tm.nonvendi) return SHV.zeroNonVendi(tl - tm.nonvendi); return tm.entrare != null ? SHV.zeroDomanda(tl, tm.entrare) : SHV.zeroSolo(tl); },
+    zero: (tl) => { const tm = (CUR && CUR.tempi) || {}; if (tm.nonvendi != null && tl >= tm.nonvendi) return SHV.zeroNonVendi(tl - tm.nonvendi, tm.entrare != null); return tm.entrare != null ? SHV.zeroDomanda(tl, tm.entrare) : SHV.zeroSolo(tl); },
     zeroSolo: (tl) => scrim(0.42) + numeroV('0 €', tl, 410) + banda(900, 330) + ((CUR && CUR.tempi && CUR.tempi.zeroSolo)
       ? '<div class="abs" style="left:0;right:0;top:790px;text-align:center;font:700 58px Inter;color:#F6EFE3;text-shadow:0 2px 16px rgba(0,0,0,.75)">per entrare</div>' + T('Se non vendi, non paghi.', tl, { top: 900, h: 330, size: 110, ev: [3, 4] }) : T('per entrare', tl, { top: 900, h: 330, size: 120 })),
     // copione 6: «Quanto costa?» in alto subito, il «0 €» e «per entrare» sulla risposta «Entrare è gratis»
     // 7/12 notte: «Se non vendi, non paghi» entra nella stessa inquadratura (la bottega compariva tre volte), con «0 € per entrare.» che resta in alto
-    zeroNonVendi: (t) => scrim(0.42) + (t < 0.25 ? `<div style="opacity:${(1 - t / 0.25).toFixed(2)}">${numeroV('0 €', 1, 410, 500)}</div>` : '') + banda(292, 230) + T('0 € per entrare.', 0, { top: 292, h: 230, size: 96, ev: [0, 1], fisso: true }) + banda(900, 330) + T('Se non vendi, | non paghi.', t, { top: 900, h: 330, size: 110, ev: [3, 4] }),
+    // versione 12 (collaudo della versione 11): «Quanto costa?» diventava «0 € per entrare.» in un fotogramma, con due «0 €» insieme per 0,2 s.
+    // Ora lo 0 € grande e «per entrare» sfumano in 0,2 s, «Quanto costa?» in 0,15 s, e «0 € per entrare.» arriva da 0,12 s a 0,32 s.
+    zeroNonVendi: (t, domanda) => scrim(0.42) + (t < 0.2 ? `<div style="opacity:${(1 - t / 0.2).toFixed(2)}">${numeroV('0 €', 1, 410, 500)}${domanda ? banda(1010, 160) + T('per entrare', 1, { top: 1010, h: 160, size: 110, fisso: true }) : ''}</div>` : '') + banda(292, 230)
+      + (domanda && t < 0.15 ? `<div style="opacity:${(1 - t / 0.15).toFixed(2)}">${T('Quanto costa?', 1, { top: 292, h: 230, size: 104, ev: [1], fisso: true })}</div>` : '')
+      + `<div style="opacity:${ease((t - 0.12) / 0.2).toFixed(2)}">${T('0 € per entrare.', 0, { top: 292, h: 230, size: 96, ev: [0, 1], fisso: true })}</div>` + banda(900, 330) + T('Se non vendi, | non paghi.', t, { top: 900, h: 330, size: 110, ev: [3, 4] }),
     zeroDomanda: (tl, e) => { return scrim(0.42) + banda(292, 230) + T('Quanto costa?', tl, { top: 292, h: 230, size: 104, ev: [1] }) + (tl >= e ? numeroV('0 €', tl - e, 410, 500) + banda(1010, 160) + T('per entrare', tl - e, { top: 1010, h: 160, size: 110 }) : ''); },
     nonvendi: (tl) => scrim(0.25) + banda(900, 330) + T('Se non vendi, non paghi.', tl, { top: 900, h: 330, size: 110, ev: [3, 4] }),
     // «Se vendi su MyCity, il dieci per cento»: la domanda in alto subito, il 10% quando la voce dice «il dieci»
@@ -251,12 +255,22 @@ html,body{background:#000;overflow:hidden}
     // 7/12 notte (collaudo e giudizio della versione 10): la scritta copriva le mani che legano il pacco (ora in alto), «sugli ordini da MyCity»
     // restava 0,8 s, e il divano tornava sotto il prezzo. Ora il banco resta anche per «Anche dei clienti di sempre», il confine resta sotto
     // fino a «E restano tuoi», e il divano compare solo coi nomi. Variante B: sotto arriva anche «Al banco, niente.» (lo spazio è tenuto da subito).
-    dieci: (tl) => { const tm = (CUR && CUR.tempi) || {}, d = tm.dieci ?? 0.7, c = tm.clientiDieci, bn = tm.banco;
+    // DIECI_DY: la seconda frase è più piccola; il suo riquadro scende quanto basta perché il confine sotto resti fermo al cambio
+    dieci: (tl) => { const DIECI_DY = 18; const tm = (CUR && CUR.tempi) || {}, d = tm.dieci ?? 0.7, c = tm.clientiDieci, bn = tm.banco;
       const sotto = 'Solo sugli ordini da MyCity.' + (bn == null ? '' : '\n' + (tl >= bn ? 'Al banco, niente.' : '\u00a0'));
       if (c == null || tl < c) return scrim(0.5) + banda(292, 360) + T('Se vendi, | il 10%.', tl, { top: 292, h: 360, size: 104, ev: [3], poi: [2, d], sotto, sottoSize: 56, sottoDa: d + 0.2 });
-      return scrim(0.5) + banda(292, 360) + T(bn == null ? '10% anche | sui clienti di sempre.' : '10% anche | coi clienti di sempre.', tl, { top: 292, h: 360, size: 86, ev: [0], fisso: true, sotto, sottoSize: 56 }); },
+      // versione 12 (collaudo della versione 11): la scritta cambiava in un fotogramma. Ora la prima frase sfuma via in 0,1 s e la seconda entra
+      // da 0,08 a 0,2 s: mai due frasi leggibili una sopra l'altra. Il confine sotto non sfuma: sta fermo (DIECI_DY lo tiene alla stessa altezza).
+      const dopo = { top: 292 + DIECI_DY, h: 360, size: 86, ev: [0], fisso: true, sotto, sottoSize: 56 }, x = tl - c;
+      const B = T(bn == null ? '10% anche | sui clienti di sempre.' : '10% anche | coi clienti di sempre.', tl, dopo);
+      if (x >= 0.2) return scrim(0.5) + banda(292, 360) + B;
+      const sopra = (h, op) => `<div class="abs" style="inset:0;clip-path:inset(0 0 1380px 0);opacity:${op.toFixed(2)}">${h}</div>`;
+      return scrim(0.5) + banda(292, 360)
+        + sopra(T('Se vendi, | il 10%.', 1, { top: 292, h: 360, size: 104, ev: [3], fisso: true, sotto, sottoSize: 56 }), Math.max(0, 1 - x / 0.1))
+        + sopra(B, Math.max(0, Math.min(1, (x - 0.08) / 0.12)))
+        + `<div class="abs" style="inset:0;clip-path:inset(540px 0 0 0)">${B}</div>`; },
     sacchetto: (tl) => banda(900, 340) + T('anche dei clienti di sempre', tl, { top: 900, h: 340, size: 100, ev: [3, 4] }),
-    pagina: (tl) => scrim(0.5) + banda(292, 260) + paginaFatta(tl) + T('Mandi le foto.', tl, { top: 292, h: 260, size: 104, ev: [2], sotto: 'La pagina la scriviamo noi.', sottoSize: 60, sottoDa: (CUR && CUR.tempi && CUR.tempi.pagina) ?? 0.5 }),
+    pagina: (tl) => scrim(0.5) + '<div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(14,8,10,0) 40%,rgba(14,8,10,.6) 72%,rgba(14,8,10,.75) 100%)"></div>' + banda(292, 260) + paginaFatta(tl) + T('Mandi le foto.', tl, { top: 292, h: 260, size: 104, ev: [2], sotto: 'La pagina la scriviamo noi.', sottoSize: 60, sottoDa: (CUR && CUR.tempi && CUR.tempi.pagina) ?? 0.5 }),
     consegne: (tl) => banda(292, 300) + T('Le consegne | le facciamo noi.', tl, { top: 292, h: 300, size: 100, ev: [4] }), // 7/12 notte: in alto, sul sacchetto consegnato alla porta (prima copriva le mani che incartano)
     pacco: (tl) => banda(900, 340) + T('Le consegne le facciamo noi.', tl, { top: 900, h: 340, size: 100, ev: [4] }),
     // due frasi in un'inquadratura: prima «anche dei clienti di sempre» sullo schermo sfocato, poi su «E restano tuoi» la lista dei clienti

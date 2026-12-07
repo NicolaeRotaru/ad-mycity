@@ -255,3 +255,28 @@ Il problema principale resta il tono (salto medio 2,7 semitoni, massimo 7,5 su �
   - `durClip` sta fuori da `if (VERO)`, e serve alla velocità automatica; i fotogrammi fusi (`framerate`) partono sotto 0,92 (prima 0,75).
 - `montaggio.html`: `testo()` con 0,045 s e 0,22 s; `SHV.dieci` in due tempi; `zeroNonVendi` con lo 0 € che sfuma; `luna` fissa; `SH.chat(tl, sopra)` con l'arancio all'84%; l'etichetta a sinistra.
 - Le copie della versione 10 di `monta.mjs` e `montaggio.html` stanno nella cronologia git.
+
+## Versione 12: le correzioni dopo il collaudo della versione 11 (2026-12-07 02:33)
+
+**In parole semplici.** Il collaudo della versione 11 ha detto **non pronta, ma il grave è risolto**: l'uomo spinge la serranda fino all'ultimo fotogramma. Ha trovato un difetto medio nuovo e quattro lievi, tutti gratuiti. La versione 12 li sistema, e toglie anche il divano ripetuto.
+
+**Cosa cambia per te.** Il video è `lancio-A-clip-vere-12-achird.mp4`: 29,17 s, −14,2 LUFS, `controlla-reel` verde (resta l'avviso noto sul giro). Voce e testo sono quelli della 11.
+
+**Cosa devi fare.** Niente di nuovo: restano le quattro scelte della card.
+
+**Cosa non ho verificato.** Non l'ho visto su un telefono. Il ricollaudo della versione 12 è in corso mentre scrivo.
+
+**Cosa è cambiato, e perché** (in grassetto il difetto della versione 11):
+- **La serranda reggeva per 2 fotogrammi: con la voce nuova delle 9 l'uomo avrebbe lasciato la sbarra.** Adesso il limite è scritto nel codice: la clip «serranda» ha `fino: 1.08`, cioè l'ultimo istante in cui la mano spinge. Se l'inquadratura si allunga, la velocità scende da sola (oggi 0,589). Sotto 0,5 il montaggio avvisa di ricontrollare i fotogrammi fusi uno per uno.
+- **Lo stesso divano due volte, con gli stessi secondi di clip.** Il divano coi nomi adesso parte da 1,6 s della clip, dove finisce il primo, ed è più stretto (1,3 invece di 1,15). La zona sfocata è ingrandita con lui. Ho controllato a 1,6, 2,2, 2,8 e 3,45 s: il telefono resta dentro.
+- **«ti ordinano online» intera solo 0,63 s.** Adesso entra 0,05 s prima e in 0,2 s, invece di 0,35.
+- **«Quanto costa?» diventava «0 € per entrare.» in un fotogramma, con due «0 €» insieme.** Adesso «Quanto costa?» sfuma in 0,15 s, lo 0 € grande e «per entrare» in 0,2 s. «0 € per entrare.» arriva fra 0,12 e 0,32 s.
+- **La scritta del 10% cambiava in un fotogramma.** Adesso la prima frase sfuma via in 0,1 s e la seconda entra fra 0,08 e 0,2 s: mai due frasi leggibili una sopra l'altra. Il confine «Solo sugli ordini da MyCity.» non si muove: la seconda frase, più piccola, scende di 18 px apposta (misurato sulle prove: prima il confine saltava di 18 px).
+- **Dietro la pagina si riconosceva di nuovo la vetrina accesa del finale.** Adesso il terzo destro dello sfondo è più scuro.
+- **La skill diceva etichetta di 34 px, il montaggio ne usa 27.** Allineata la skill a quello che si fa dalla versione 10.
+
+**Cosa resta, e di chi è.** La mano sinistra che si fonde con la sbarra per 0,3 s e la casa americana nelle consegne sono difetti delle clip: si accettano, oppure servono clip nuove (spesa). L'etichetta passa ancora sul festone di lucine nel primo secondo e mezzo.
+
+### Dettagli tecnici
+- `monta.mjs`: nuova proprietà `fino` (l'ultimo istante buono della clip), usata dalla velocità automatica insieme alla durata della clip; avviso sotto velocità 0,5. `clienti` a `ss 1.6, z 1.3, sfoca [300, 690, 590, 840], vicino [0.03, 596, 1107]`.
+- `montaggio.html`: `testo()` accetta `sottoIn` (la durata della dissolvenza della seconda riga); `zeroNonVendi(t, domanda)` con le tre dissolvenze; `SHV.dieci` con `DIECI_DY = 18` e le due frasi ritagliate sopra 540 px, il confine sotto disegnato a parte; `pagina` con la sfumatura scura a destra.
