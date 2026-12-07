@@ -13472,8 +13472,8 @@
    "difetto": "prove-creativi-nella-ci · paths",
    "nome": "ora-piacenza esce dai paths del push: un cambio lì non rilancia le prove dei video che la importano",
    "file": ".github/workflows/test-creativi.yml",
-   "cerca": "      - \"cervello/ora-piacenza.mjs\"\n      - \"cervello/durata-copione.mjs\"\n      - \"cervello/test/freni-vast.test.mjs\"\n      - \"cervello/test/voce-presenza-vera.test.mjs\"\n      - \".github/workflows/test-creativi.yml\"\n  workflow_dispatch",
-   "sostituisci": "      - \"cervello/durata-copione.mjs\"\n      - \"cervello/test/freni-vast.test.mjs\"\n      - \"cervello/test/voce-presenza-vera.test.mjs\"\n      - \".github/workflows/test-creativi.yml\"\n  workflow_dispatch",
+   "cerca": "      - \"cervello/ora-piacenza.mjs\"\n      - \"cervello/durata-copione.mjs\"\n      - \"cervello/listino-registro.mjs\"\n      - \"cervello/test/freni-vast.test.mjs\"\n      - \"cervello/test/voce-presenza-vera.test.mjs\"\n      - \".github/workflows/test-creativi.yml\"\n  workflow_dispatch",
+   "sostituisci": "      - \"cervello/durata-copione.mjs\"\n      - \"cervello/listino-registro.mjs\"\n      - \"cervello/test/freni-vast.test.mjs\"\n      - \"cervello/test/voce-presenza-vera.test.mjs\"\n      - \".github/workflows/test-creativi.yml\"\n  workflow_dispatch",
    "test": "cervello/test/prove-dei-video-nella-ci.test.mjs",
    "perche_conta": "creativi/generatore/lib/freni.mjs la importa: se cambia da sola il rosso esce alla richiesta dopo, come se fosse colpa sua (collaudo del 5/12, C4)."
   },

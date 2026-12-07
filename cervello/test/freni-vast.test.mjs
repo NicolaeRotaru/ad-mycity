@@ -31,6 +31,11 @@
 // del generatore (registro-spese.jsonl, prova-corta-ok.json) non si toccano mai, nemmeno sotto mutazione: il programma ricava i suoi
 // percorsi da dove sta, e sta nella copia (scorciatoie, voce 35). Nessuna rete vera, nessuna spesa, nessuna chiave.
 // Uso: node --test cervello/test/freni-vast.test.mjs   · uscita 0 = tutte verdi, 1 = almeno una rossa.
+//
+// SENZA FFMPEG NON SI GUARDA (7/12/2026). La preparazione dei piani legge le foto con ffprobe (lib/montaggio.mjs): sulle macchine
+// della suite del cervello ffmpeg non c'è, e 10 casi su 17 erano rossi per l'attrezzo, non per i freni. Come voce-presenza-vera,
+// quando manca ffmpeg o ffprobe il file si dichiara NON ESEGUITO per intero («1..0 # SKIP», ⚪), mai verde. Gira davvero nelle
+// prove di creativi (test-creativi.yml), che installano ffmpeg e dove quella forma è rossa.
 import { test, describe, before, after, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -41,6 +46,12 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as F from '../../creativi/generatore/lib/freni.mjs';
 import { timbroOra, msDaTimbro } from '../ora-piacenza.mjs';
+
+const manca = ['ffmpeg', 'ffprobe'].find((b) => spawnSync(b, ['-version'], { encoding: 'utf8' }).status !== 0);
+if (manca) {
+  console.log(`1..0 # SKIP manca ${manca}: lancia.mjs e genera.mjs veri NON sono stati provati (i piani si preparano leggendo le foto con ffprobe)`);
+  process.exit(0);
+}
 
 const AD = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const GEN = join(AD, 'creativi', 'generatore');

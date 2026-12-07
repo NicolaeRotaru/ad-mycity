@@ -36,7 +36,7 @@
 
 import { readFileSync, statSync, readdirSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { execFileSync } from "node:child_process";
+import { gitEsegui } from "./git-github.mjs";
 import { fileURLToPath } from "node:url";
 import { msDaTimbro, timbroOra } from "./ora-piacenza.mjs";
 
@@ -73,7 +73,8 @@ export function oraNelFuturo({ testo, mtimeMs, adessoMs }) {
 function fileMd(percorsi, radice) {
   if (!percorsi.length) {
     // -z: senza, git mette fra virgolette i nomi con lettere accentate e il file verrebbe saltato in silenzio (D1)
-    const out = execFileSync("git", ["-C", radice, "ls-files", "-z", "-co", "--exclude-standard", "--", "*.md"], { encoding: "utf8", maxBuffer: 1 << 26 });
+    // dall'esecutore unico (git-github.mjs): niente porta laterale con un tetto suo (malattia git-letto-senza-tetto)
+    const out = gitEsegui(["ls-files", "-z", "-co", "--exclude-standard", "--", "*.md"], radice);
     return out.split("\0").filter(Boolean).map((f) => join(radice, f));
   }
   const tutti = [];

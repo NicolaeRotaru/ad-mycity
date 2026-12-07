@@ -8,6 +8,16 @@
 // `via`). La riunione si era scritta una sua soglia, «se supera i 32», diversa da quella dello
 // standard. Lezione L-2026-1205-09: il copione si misura in sillabe prima di firmarlo.
 //
+// Uso:
+//   node cervello/durata-copione.mjs <copione.json>                  -> referto
+//   node cervello/durata-copione.mjs <copione.json> --json           -> JSON
+//   node cervello/durata-copione.mjs <copione.json> --testo "<testo>" -> anche: il testo viene da questo copione?
+//   node cervello/durata-copione.mjs <copione.json> --tetto 29.5     -> un altro tetto (solo per provare)
+// Exit: 0 = verde (stima sotto il tetto, o deroga firmata) · 1 = rosso · 2 = non ho potuto misurare
+//       (copione che non c'è o non si legge, nessuna frase detta, cifre o simboli che non so contare,
+//       pause che non sono secondi ≥ 0, testo che non viene dal copione: se la durata è già rossa
+//       resta 1, e lo dico insieme). Zero frasi misurate non è un verde.
+//
 // COSA CONTROLLA. La durata del reel che `parlato.py` monterà da quel copione:
 //   sillabe delle frasi dette (tolte quelle in `via`) ÷ 5,42 sillabe al secondo
 //   + le pause DENTRO le frasi: 0,4 s per un punto, un «?» o un «!» a metà frase; 0,3 s per «...», «…»,
@@ -88,16 +98,6 @@
 // quando la stima è sotto il tetto. Nessuno la scrive al posto di Nicola.
 //
 // 🟢 Sola lettura: legge il copione, non scrive niente e non chiama nessun servizio.
-//
-// Uso:
-//   node cervello/durata-copione.mjs <copione.json>                  -> referto
-//   node cervello/durata-copione.mjs <copione.json> --json           -> JSON
-//   node cervello/durata-copione.mjs <copione.json> --testo "<testo>" -> anche: il testo viene da questo copione?
-//   node cervello/durata-copione.mjs <copione.json> --tetto 29.5     -> un altro tetto (solo per provare)
-// Exit: 0 = verde (stima sotto il tetto, o deroga firmata) · 1 = rosso · 2 = non ho potuto misurare
-//       (copione che non c'è o non si legge, nessuna frase detta, cifre o simboli che non so contare,
-//       pause che non sono secondi ≥ 0, testo che non viene dal copione: se la durata è già rossa
-//       resta 1, e lo dico insieme). Zero frasi misurate non è un verde.
 
 import { readFileSync } from "node:fs";
 import { basename, resolve } from "node:path";
