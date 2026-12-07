@@ -2,8 +2,8 @@
 tipo: consegna
 cliente: tropico-latino
 data: 2026-12-07 00:30
-aggiornata: 2026-12-07 02:40
-stato: in revisione (secondo giro)
+aggiornata: 2026-12-07 02:15
+stato: da approvare
 colore: rosso (la spesa della pubblicità e il via sono di Nicola e del titolare)
 ---
 
@@ -19,6 +19,7 @@ Le scene senza un luogo vero (la via e le luci di festa) sono fatte con l'AI, e 
 La scena degli amici di spalle non c'è più: a piena risoluzione un ragazzo girava il profilo e le mani avevano le dita fuse. L'ha trovato il revisore, io l'avevo mancato.
 
 ## Cosa cambia per te
+Lo guardi e lo scarichi da questa pagina privata: https://claude.ai/artifact/HQfnAA7dXLWvyiSHSf13Ky
 Hai uno spot in due formati: verticale per Reels, Storie e TikTok, e 4:5 per il feed. Ci sono anche i testi dell'inserzione pronti e una proposta di campagna da circa 80 euro, da far firmare al titolare.
 Lo spot è costato 1,19 dollari di noleggio della scheda, sui 5 che avevi firmato.
 
@@ -54,7 +55,13 @@ Ogni taglio cade sul battito della musica (112 al minuto). Sulle scene fatte o m
 **Le date dopo il 7.** Dal 12 dicembre il «7» nello spot è una data passata. Prima del secondo giro preparo la versione con 14, 21 e 28: è solo montaggio, gratis.
 
 ## Revisione indipendente
-REVISIONE_IN_CORSO
+Un revisore che non l'ha montato (qa-designer) ha guardato lo spot fotogramma per fotogramma, tre volte.
+- **Primo giro, 01:59: non passa.** Nella scena degli amici, a piena risoluzione, il ragazzo a destra girava il profilo (4,57–5,77 s) e le mani si alzavano con le dita fuse (6,40–7,17 s). Il giudice automatico dava 100 a quella clip, e io avevo scritto «nessuna faccia» dopo averne guardati 4 fotogrammi piccoli. In più c'erano quattro riserve minori. La chiusura entrava con uno stacco sull'ingresso illuminato. L'accensione aveva troppi fotogrammi neri. Dalle finestre della scena delle luci entrava luce di giorno. Sul bordo della via c'era una targa con una scritta inventata.
+- **Correzione:** la scena degli amici è uscita e al suo posto ci sono le luci. La chiusura è scura dal primo fotogramma e l'accensione è più corta. Il terzo basso delle luci è scurito, e la via parte un quarto di secondo dopo. La campagna è allineata al piano di dicembre.
+- **Secondo giro, 02:09: passa con riserve.** Nessun volto né mano inventati in tutto lo spot; le correzioni funzionano, tranne la targa, ancora visibile per 0,8 s.
+- **Correzione:** zoom fisso di 1,18 sulla sola via; accensione contata a fotogrammi.
+- **Terzo giro, 02:14: passa.** La targa non c'è più, l'accensione fa due fotogrammi bui, un lampo e la salita, il resto è identico al secondo giro. Resta un cartellino sul muro a destra della via, con lettere finte larghe 15 px su 1080: a velocità normale sembra il muro, non serve correggerlo.
+- **Riserva di gusto, non tecnica:** senza persone lo spot è ritmato e caldo, ma più calmo che «divertente». Con le riprese vere del locale, gente compresa, si alza.
 
 ## I testi dell'inserzione (Meta)
 
@@ -82,7 +89,7 @@ Lunedì chiuso? Non al Tropico 🌮 Aperti anche il lunedì 7, 14, 21 e 28 dicem
 - **A chi:** dai 18 anni in su. Il locale serve alcol, anche se lo spot non lo mostra.
 - **Quando:** il 7 dicembre, poi dal sabato al lunedì prima di ogni lunedì aperto: 12-14, 19-21 e 26-28 dicembre. Solo nelle ore in cui qualcuno risponde al fisso, da chiedere al titolare.
 - **Quanto:** 8 euro al giorno per 10 giorni, circa 80 euro (prima avevo scritto 90: avevo contato un giorno in più). Dentro i circa 150 euro di pubblicità previsti per dicembre nel piano.
-- **Obiettivo:** chiamate. Il pulsante «Chiama ora» porta dritto al numero del locale. Su TikTok il pulsante di chiamata potrebbe non esserci: lì si usa il testo con il numero.
+- **Obiettivo:** chiamate al fisso del locale. Su TikTok il pulsante di chiamata potrebbe non esserci: lì si usa il testo con il numero.
 - **Come si misura:** quante chiamate arrivano dall'inserzione e quanti tavoli prenotati il lunedì, da chiedere al titolare ogni martedì. La riga va nel quaderno del regista.
 
 ## La voce, per quando arriva la chiave
