@@ -99,7 +99,7 @@ const SOTTO = {
   b_divano:   { scena: 'telefono',  ss: 0.1, v: 0.9375, z: 1.15, px: 0.5, py: 0.5, sfoca: [300, 690, 580, 800] }, // sul telefono vero ci sono vestiti: sfocati
   b_riapri:   { scena: 'serranda-sale', ss: 0.0, v: 0.9375 }, // la mattina dopo: la serranda sale
   b_prepari:  { scena: 'banco',     ss: 0.2, v: 0.9375, z: 1.15, py: 1 },
-  b_portiamo: { scena: 'sacchetto', ss: 0.0, v: 0.9375, z: 1.5, px: 1.0, py: 0.62, sera: 0.6, ombra: [1.0, 0.28, 2.0, 0.75, 1.1] }, // 7/12 16:07: senza «fino» (fermare la clip a 1,7 s la rallentava a 0,68, con fotogrammi fusi e mani sdoppiate); finestra tutta a destra, il sacchetto resta dentro fino a fine inquadratura, mani sotto la scritta; la buca delle lettere resta, scurita dalla sera; // 7/12 16:00, ricontrollo B-3: fuori la lanterna, a destra dietro al sacchetto (dopo 1,7 s di clip esce dal bordo), mani appena sotto la scritta; // 7/12 14:45, direttore creativo: stretta su mani e sacchetto, più sera: fuori lanterna e buca delle lettere della casa americana
+  b_portiamo: { scena: 'sacchetto', ss: 0.0, v: 0.9375, z: 1.5, px: 1.0, py: 0.62, sera: 0.45, ombra: [1.0, 0.28, 2.0, 0.75, 0.8] }, // 7/12 16:49, ricontrollo B-5: l'ombra a 1,1 con sera 0,6 portava l'inquadratura a 24 su 255, la più buia; ora più leggera, e le assi a sinistra le scurisce la sfumatura di montaggio.html; // 7/12 16:07: senza «fino» (fermare la clip a 1,7 s la rallentava a 0,68, con fotogrammi fusi e mani sdoppiate); finestra tutta a destra, il sacchetto resta dentro fino a fine inquadratura, mani sotto la scritta; la buca delle lettere resta, scurita dalla sera; // 7/12 16:00, ricontrollo B-3: fuori la lanterna, a destra dietro al sacchetto (dopo 1,7 s di clip esce dal bordo), mani appena sotto la scritta; // 7/12 14:45, direttore creativo: stretta su mani e sacchetto, più sera: fuori lanterna e buca delle lettere della casa americana
   b_chiusa:   { scena: 'serranda-scende', ss: 3.3, v: 0.13, sera: 0.8, spingi: 0.05 }, // 7/12 14:45, direttore creativo: la serranda giù sotto «a serranda chiusa» (gli ultimi 0,2 s della clip, quasi fermi, spinti piano); prima era la vetrina accesa del finale di A
   b_dieci:    { scena: 'bottega',   ss: 0.1, v: 0.9375, z: 1.3, py: 0.75, spingi: 0.03, sfuma: 5 },
   b_nonvendi: { scena: 'gennaio',   ss: 0.3, v: 0.9375, z: 1.1, spingi: 0.04, sera: 1 },
@@ -110,7 +110,7 @@ const SOTTO = {
   c_prodotti: { scena: 'bottega',   riuso: 'la stessa bottega: prima stretta sul pane del banco, poi tutta la porta', ss: 1.2, v: 0.9375, z: 1.6, px: 0.71, py: 0.6 },
   c_botteghe: { scena: 'vetrina',   ss: 0.2, v: 0.9375, z: 1.1, sfuma: 8, spingi: 0.09 },
   c_prepari:  { scena: 'banco',     ss: 0.0, v: 0.9375, z: 1.15, py: 1 }, // 7/12 14:55: parte 0,2 s prima (collaudo C-1), quindi la clip da 0: così non tocca i secondi di c_dieci
-  c_portiamo: { scena: 'sacchetto', ss: 0.0, v: 0.9375, z: 1.5, px: 1.0, py: 0.62, sera: 0.6, ombra: [1.0, 0.28, 2.0, 0.75, 1.1] }, // come b_portiamo (7/12 16:07)
+  c_portiamo: { scena: 'sacchetto', ss: 0.0, v: 0.9375, z: 1.5, px: 1.0, py: 0.62, sera: 0.6 }, // 7/12 16:49: senza ombra, come la versione 3 di C che il ricontrollo dà «pronta» (inquadratura di 1,4 s: la casa si vede poco)
   c_bottega:  { scena: 'bottega',   riuso: 'la stessa bottega: prima stretta sul pane del banco, poi tutta la porta', ss: 0.0, v: 0.9375, z: 1.05, spingi: 0.03 },
   c_zero:     { scena: 'gennaio',   ss: 0.3, v: 0.9375, z: 1.1, spingi: 0.04, sera: 1 },
   c_dieci:    { scena: 'banco',     ss: 1.45, v: 0.9375, z: 1.35, px: 0.5, py: 0.8 }, // 7/12 14:55, collaudo C-1 (minore 3): stessa clip di c_prepari, inquadratura diversa
@@ -167,7 +167,7 @@ const vicino = ([k, cx, cy]) => `,scale=2160:3840:flags=lanczos,zoompan=z='1+${k
 // 7/12 16:30, ricontrollo B-4/C-3 (medio in B): un'ombra che segue il sacchetto e scurisce quello che gli sta lontano, cioè le assi
 // e la buca delle lettere della casa americana. ombra: [t0, x0, t1, x1, forza] = il centro va da x0 a x1 (frazioni della larghezza)
 // fra t0 e t1 secondi dell'inquadratura; forza = angolo del filtro vignette in radianti (0 = niente, 1,57 = il massimo).
-const ombra = ([t0, x0, t1, x1, f]) => `,vignette=angle=${f}:x0='w*(${x0}+${(x1 - x0).toFixed(3)}*clip((t-${t0})/${(t1 - t0).toFixed(3)},0,1))':y0=h*0.62:eval=frame`;
+const ombra = ([t0, x0, t1, x1, f]) => `,vignette=angle=${f}:x0='w*(${x0}+${(x1 - x0).toFixed(3)}*clip((t-${t0})/${(t1 - t0).toFixed(3)},0,1))':y0=h*0.55:eval=frame`;
 const sera = (k) => `,eq=brightness=${(-0.16 * k).toFixed(3)}:saturation=${(1 - 0.35 * k).toFixed(3)}:gamma=${(1 - 0.18 * k).toFixed(3)},colorbalance=rs=${(-0.08 * k).toFixed(3)}:bs=${(0.12 * k).toFixed(3)}:rm=${(-0.06 * k).toFixed(3)}:bm=${(0.09 * k).toFixed(3)}:rh=${(-0.04 * k).toFixed(3)}:bh=${(0.05 * k).toFixed(3)}`;
 const spingi = (k) => `scale=2160:3840:flags=lanczos,zoompan=z='1+${k}*on/30':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,`;
 const TMP = join(QUI, '_tmp-' + nome + (SEGNAPOSTO ? '-sp' : '') + (PARLATO && VERO ? '-parlato' : '') + (SPOT ? '-spot' + SPOT : '')); mkdirSync(TMP, { recursive: true });

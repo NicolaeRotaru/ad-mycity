@@ -186,3 +186,59 @@ Dettagli tecnici
 - Programma di controllo: `node creativi/studio-social/controlla-reel.mjs <video> --primo-taglio 2.5`, verde su tutti e due. Spot B: avviso del giro, 0,33.
 - Fatti: `registro-fatti.json`, scheda `negozio.faro`: Pane Quotidiano, unico negozio reale.
 - Non ho toccato video, `monta.mjs`, `montaggio.html` né voci. Ho scritto questo verbale e una riga nel quaderno del collaudo.
+
+---
+
+## Ricontrollo B-5 / C-4 · 2026-12-07 16:45
+
+Cosa è cambiato: sul sacchetto alla porta c'è un'ombra ai bordi del quadro, e il suo centro segue il sacchetto. Serve a scurire le assi azzurre e la buca delle lettere della casa americana. Ho confrontato ogni fotogramma del sacchetto con la versione precedente. Nello spot B sono 75 su 75. Nello spot C sono 43 su 43. La «luce» qui sotto è la luminosità media: 0 è il nero, 255 il bianco.
+
+**1 · Le assi e la buca delle lettere si vedono ancora? Meno, ma si vedono.**
+- **La buca delle lettere.** Nel primo secondo ha il 37-39% della luce di prima, e il riflesso dell'ottone scende da 210 a 80. Si intuisce ancora la sagoma. Poi l'ombra scorre a destra e la buca torna al 58-62% della luce di prima: nello spot B da 7,83 s, nello spot C a 10,40 s.
+- **Le assi azzurre nello spot B.** Si vedono di più fra 7,60 e 8,00 s, quando il sacchetto è a sinistra. Lì hanno fra il 47% e il 66% della luce di prima, e fra il 53% e il 75% del contrasto. Da 8,40 s scendono al 19-24% della luce e al 29% del contrasto: si indovinano appena.
+- **La finestra illuminata in alto a sinistra.** Quasi spenta: da 89 a 8 di luce.
+- **Gravità.** Nello spot B la casa americana scende da medio a lieve. Nello spot C era già lieve e resta lieve.
+
+**2 · Il sacchetto e le mani restano in luce? Il sacchetto sì, le mani a metà.**
+- **Il sacchetto** resta la cosa più chiara del quadro. Nel primo secondo, quando sta a sinistra, ha il 76-78% della luce di prima. Dopo ha fra l'81% e l'88%.
+- **Le mani** perdono di più. Dall'inizio fino a 7,40 s, nello spot C fino a 9,93 s, hanno il 52-53% della luce di prima. Dopo hanno fra il 57% e il 76%. Il braccio con la manica bianca, a destra, sfuma nel buio.
+- **Gravità: lieve.** Il passaggio del sacchetto da una mano all'altra si capisce ancora.
+
+**3 · L'ombra si nota come effetto? Sì: l'inquadratura diventa la più buia dei due spot. Gravità: medio.**
+- **Il buio.** La luce media dell'inquadratura scende da 46 a 24, in tutti e due gli spot. La seconda inquadratura più buia sta a 41 nello spot B e a 40 nello spot C. La fascia in alto, 150 pixel, diventa quasi nera: ha l'1% della luce di prima.
+- **Il salto al taglio d'entrata.** Nello spot B si passa dalla serranda in luce a questa inquadratura: la luce scende da 82 a 20, quattro volte più buio. Prima scendeva da 82 a 44. Nello spot C, dal banco del pacco, scende da 104 a 20, cinque volte più buio.
+- **Il salto al taglio d'uscita.** Nello spot B la luce risale da 17 a 46, quasi il triplo. Nello spot C risale da 28 a 76.
+- **L'alone che si muove.** Fra 7,50 e 8,50 s il muro a sinistra si scurisce piano, da 36 a 14, mentre la camera è ferma. Si legge come una luce che segue il sacchetto. Non c'è sfarfallio: da un fotogramma all'altro la luce del quadro cambia al massimo di 1.
+- **Cosa provare, a costo zero.** Un'ombra meno forte: angolo da 1,1 a circa 0,9. E il centro un po' più in alto, da 0,62 a circa 0,55 dell'altezza. Le mani tornerebbero in luce, e la buca, che sta più in basso, resterebbe scura. Non l'ho provato: va rimisurato.
+
+**4 · Il resto dei due video è identico? Sì.**
+- **L'audio** è identico, campione per campione, a quello della versione precedente, in tutti e due gli spot.
+- **Spot C.** 509 fotogrammi su 730 fuori dal sacchetto sono identici bit per bit. Gli altri 221 hanno solo il rumore della ricompressione: almeno 50,6 dB di somiglianza.
+- **Spot B.** Tutti i 678 fotogrammi fuori dal sacchetto hanno solo il rumore della ricompressione. La differenza media è da 1 a 1,8 livelli su 255, su macchie sparse e non su forme. Somiglianza minima 46,7 dB: a occhio non si vede.
+- **Le scritte** sopra il sacchetto non cambiano: l'ombra sta solo sotto, sulla clip.
+
+**Verdetto del ricontrollo (semaforo tecnico)**
+- **Spot B versione 5: pronto con riserve.** La casa americana scende a lieve. Al suo posto c'è un'ombra troppo forte, di gravità media: buio quattro volte più forte al taglio e mani a metà luce. La scelta tocca alla regia. O si ammorbidisce l'ombra come scritto al punto 3, o si torna alla versione 4, anche quella pronta con riserve.
+- **Spot C versione 4: pronto con riserve.** Qui l'ombra porta poco: la casa era già lieve e le assi quasi non c'erano. Costa un lampo buio di 1,4 secondi fra due inquadrature chiare. Il mio consiglio: tenere la versione 3, che era pronta, oppure ammorbidire l'ombra come nello spot B.
+
+Misure del ricontrollo:
+- File: `lancio-B-clip-vere-5-achird.mp4`, md5 5ad4106feca2ae454543f09d0b81f33c, 753 fotogrammi, 25,100 s.
+- File: `lancio-C-clip-vere-4-achird.mp4`, md5 45348d7534d2ed335e61324e692f9a31, 773 fotogrammi, 25,767 s.
+- Ombra (`monta.mjs`, `const ombra`, righe 167-170): `vignette=angle=1.1`, x0 da 0,28 a 0,75 della larghezza fra 1,0 e 2,0 s dell'inquadratura, y0 0,62 dell'altezza.
+- Nello spot C l'inquadratura dura 1,43 s, quindi il centro arriva solo a 0,48 della larghezza.
+- Nella stessa cartella di lavoro: `ombra.py` misura zone e maschere, prima contro dopo; `affianca.py` fa i fogli.
+- Uscite: `ombra-B.txt` e `ombra-C.txt`.
+- Fogli: `B5-vs-B4-a.jpg`, `B5-vs-B4-grandi.jpg` e `C4-vs-C3.jpg`.
+- Zone misurate:
+  - buca delle lettere: x da 830 a 1015, y da 1290 a 1460;
+  - assi: x da 0 a 120, y da 1150 a 1650, dai fotogrammi 228-269;
+  - fascia alta: x da 300 a 800, y da 0 a 150;
+  - finestra in alto a sinistra: x da 0 a 450, y da 0 a 400.
+- Sacchetto e mani: maschere di colore prese sulla versione precedente, poi luce media degli stessi pixel nelle due versioni.
+- Luce media per inquadratura, scala 0-255:
+  - spot B versione 5: 59,6 · 63,3 · 102,9 · 80,7 · **23,7** · 52,5 · 41,4 · 41,0 · 61,1 · 91,6 · 106,5;
+  - spot B versione 4: inquadratura del sacchetto 46,5;
+  - spot C versione 4: inquadratura del sacchetto **23,8**, prima 103,2 e dopo 80,1;
+  - spot C versione 3: inquadratura del sacchetto 46,1.
+- Confronto: `psnr` su 270×480. Spot B sotto 40 dB solo i fotogrammi 195-269, spot C solo 270-312. Audio: md5 del PCM uguale, 24277b34975ff61ab7df7b8faa42cae8 per B e ff8d326e97b416f3e6767dca0277b00e per C.
+- Non ho toccato video né codice. Ho aggiunto solo questa sezione.
