@@ -312,6 +312,8 @@ Nicola aveva chiesto quattro cose: una voce più veloce e convincente, emozioni 
 - **L'etichetta d'onestà va piccola, in un angolo, con un'ombra stretta.** Al centro per 29 s, 4 titolari su 4 la citano come la prova che è tutto finto.
 - **Una parola che ha due sensi, a video muto, si mette fra virgolette.** «Scrivici ENTRO» si legge «entro quando?»: si scrive «Scrivici la parola “ENTRO”».
 
+- **Il freno della voce va provato la sera prima, non alle 9 (7/12 mattina).** I copioni 8 e 8-B della notte non erano mai passati da `node cervello/durata-copione.mjs <copione> --testo "$(cat <testo>)"`: alle 9 il freno li ha fermati tutti e due, per la durata stimata (31,5 e 33,1 s, tetto 29,5) e per un «!» nel copione che nel testo era un punto. La stima è tarata su ElevenLabs: con Achird la voce vera delle stesse 17 frasi dura 27,72 s contro 31,52 stimati, circa il 12% in meno. Ma il freno si sblocca solo con `deroga_durata`, cioè una frase di Nicola con i secondi scritti in cifre: nessuno la scrive al posto suo. Quindi: ogni copione nuovo passa dal freno appena scritto, e se è rosso la richiesta di deroga va a Nicola la sera, insieme alle altre domande.
+
 ### 14. Quando fermarsi e chiedere
 - 🔴 spesa su vast.ai oltre il tetto firmato; 🔴 pubblicazione; 🔴 volti o voce di persone vere senza consenso scritto.
 - 🟡 cambiare il motore (`rendi.mjs`, `motore.js`) o la moodboard del Montatore: è una modifica alla macchina, vale con la firma di Nicola. La moodboard SDG oggi dice «ritmo lento, nero morbido»: è lo stile vetrina, non quello virale. Per i reel di scoperta serve una variante virale, da decidere con Nicola.
