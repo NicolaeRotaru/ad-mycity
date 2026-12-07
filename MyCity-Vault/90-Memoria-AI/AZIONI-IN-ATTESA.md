@@ -2221,7 +2221,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Reparto:** @content-social.
 - **Colore:** 🔴. Scrive a titolari veri, da lunedì 7 dicembre alle 20:30.
 - **Contenuto:** il primo messaggio automatico alle parole chiave ENTRO ed ENTRA, e il secondo messaggio col link «Solo MyCity», che prepara l'AD e mandi tu. Testo e perché in consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/RISPOSTA-ENTRO.md.
-- **Cosa cambia:** ogni titolare che scrive ENTRO dopo il video riceve subito una risposta gratis e senza abbonamenti, con le stesse promesse del video, e ti manda nome, via e cosa vende.
+- **Cosa cambia:** chi scrive ENTRO dopo il video riceve subito una risposta. È gratis, senza abbonamenti, con le stesse promesse del video. Poi il titolare ti manda nome, via e cosa vende.
 - **Se va bene:** rispondi «ok risposta ENTRO» e attivala in Meta Business Suite prima di lunedì sera. Poi prova con un messaggio da un altro profilo.
 
 ---
