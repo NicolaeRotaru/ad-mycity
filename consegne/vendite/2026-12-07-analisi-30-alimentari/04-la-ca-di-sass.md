@@ -7,7 +7,7 @@ nome: La ca' di sass, via Calzolai 36/38
 
 # La ca' di sass (da confermare: forse gioielleria, via Calzolai, Piacenza)
 
-> **In due righe.** Le tracce online dicono che a questo nome in via Calzolai corrisponde un'attività non alimentare, forse una gioielleria. Se la visita lo conferma, la proposta non si fa.
+> **In due righe.** Le tracce online dicono che a questo nome in via Calzolai corrisponde un'attività non alimentare, forse una gioielleria. Se è così, non si propone nulla.
 
 ## In parole semplici
 Questa scheda serve per capire se La ca' di sass è un negozio di alimentari. Dice cosa si è trovato e quale domanda fare per prima. Il titolare non la vedrà mai.
@@ -50,7 +50,7 @@ Alimentari aperto: no, probabilmente. Un elenco di via Calzolai lo mette tra le 
 - Un indirizzo in una via che ha già il panificio Pane Quotidiano su MyCity.
 
 ## Cosa non ha
-- Un sito o un profilo social del negozio: non trovati. I profili con quel nome sono di un ristorante in provincia.
+- Un sito o profili propri: non trovati. Quelli con quel nome sono di un ristorante in provincia.
 - Recensioni del negozio: nessuna trovata.
 - Una conferma che venda cibo.
 

@@ -5,9 +5,9 @@ osm: node/4484421889
 nome: Polleria Bonatti, via Calzolai 40
 ---
 
-# Polleria Bonatti (polleria e vendita di polli, conigli e selvaggina, via Calzolai, Piacenza)
+# Polleria Bonatti (polleria, via Calzolai, Piacenza)
 
-> **In due righe.** È una polleria di quartiere presente in molti elenchi, ma senza sito né profili. Conviene proporle il livello Gratis con ordini da ritirare già pronti per la domenica e per Natale.
+> **In due righe.** È una polleria di quartiere presente in molti elenchi, ma senza sito né profili. Conviene partire dal livello Gratis, con la spesa di domenica e di Natale da ritirare.
 
 ## In parole semplici
 Questa scheda serve per la visita o la telefonata alla Polleria Bonatti. Dice cosa si sa della polleria, cosa manca e cosa proporre. Il titolare non la vedrà mai.
@@ -25,10 +25,10 @@ Non ho aperto nessuna pagina: i siti non erano raggiungibili da qui. Non so se i
 Alimentari aperto: da confermare. Polleria in più elenchi con telefono, ma nessun elenco recente né pagina del negozio.
 
 ## In 30 secondi
-- Vendita al dettaglio di polli, conigli e selvaggina, in una società in accomandita, al civico 40.
+- Negozio di pollame, conigli e cacciagione, gestito da una società in accomandita, al civico 40.
 - Telefono 0523 326621 negli elenchi. Un altro elenco dà il civico 42.
 - Nessun sito, Facebook o Instagram trovati. Nessuna recensione di clienti letta.
-- Proposta: Gratis, con ordini da ritirare già pronti.
+- Proposta: il livello Gratis, poi si vede.
 
 ## Il gancio
 «Buongiorno, i vostri polli e conigli si comprano solo passando in via Calzolai. Online il cliente non può ordinare e trovare tutto pronto: lo mettiamo noi su MyCity, gratis.»
@@ -113,4 +113,4 @@ Alimentari aperto: da confermare. Polleria in più elenchi con telefono, ma ness
 (Usabili SOLO se il titolare ha detto sì di persona o al telefono.)
 1. Il vostro telefono compare in più elenchi, ma senza sito, senza foto e senza profili.
 2. Il panificio Pane Quotidiano, nella vostra stessa strada, è già su MyCity.
-3. Sul banco non pagate niente: il 10% è solo sugli ordini fatti tramite MyCity.
+3. Per entrare non pagate niente e i clienti restano vostri.

@@ -25,7 +25,7 @@ Non ho aperto nessuna pagina: i siti non erano raggiungibili da qui. Non so se i
 Alimentari aperto: da confermare. Un solo elenco di zona cita il nome, nessun sito o profilo.
 
 ## In 30 secondi
-- Una sola traccia: un elenco di negozi vicini cita «Grano e Natura, via Calzolai 34» come negozio di alimentari.
+- Una sola traccia: un elenco di negozi di un'altra via lo cita come negozio di alimentari.
 - Allo stesso civico altri elenchi mettono un panificio con caffè e un locale con altro nome.
 - Nessun sito, Facebook, Instagram o recensione trovati. Telefono non trovato.
 - Proposta: solo dopo la verifica in loco, e solo Gratis.
@@ -108,6 +108,6 @@ Alimentari aperto: da confermare. Un solo elenco di zona cita il nome, nessun si
 
 ## Tre fatti veri per chi dirà sì
 (Usabili SOLO se il titolare ha detto sì di persona o al telefono.)
-1. Online, oggi, il vostro negozio non ha né sito né profili: chi cerca prodotti naturali non vi trova.
+1. Online, oggi, il vostro negozio non ha né sito né profili.
 2. Il panificio Pane Quotidiano, nella vostra stessa strada, è già su MyCity.
 3. Le foto e i testi li facciamo noi, senza costi, e lei approva da WhatsApp.
