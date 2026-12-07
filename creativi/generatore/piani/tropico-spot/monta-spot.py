@@ -45,11 +45,17 @@ CHIUSURA_SECONDI = 96/30
 # I tagli cadono sui battiti della musica (112 al minuto, uno ogni 0,534 s, il primo a 0,29 s): 2,43 · 4,57 · 7,17 (7 centesimi prima del battito: la clip degli amici è giudicata su 2,6 s, come la prova corta) ·
 # 8,84 · 9,91 · 11,51 · 13,65 s. Misurati da musica.mp3 col flusso spettrale; lo spot finisce a 16,85 s.
 
-# Le clip nuove scelte guardandole (si compila dopo il lancio, col perché di ogni scelta diversa dalla vincitrice).
+# Le clip nuove scelte guardandole (lancio lungo del 2026-12-07 00:40-01:41, riguardate a occhio alle 01:50).
 SCELTE = {
-    'via': {'lavoro': 'tropico-spot', 'file': 'vincitrice.mp4'},
-    'amici': {'lavoro': 'tropico-spot', 'file': 'vincitrice.mp4'},
-    'luci': {'lavoro': 'tropico-spot', 'file': 'vincitrice.mp4'},
+    'via': {'lavoro': 'tropico-spot', 'file': 'vincitrice.mp4',
+            'perche': "v1, la vincitrice: la camera avanza piano nella via bagnata, serrande giù, lampioni accesi; "
+                      "le tre varianti sono quasi uguali e nessuna fa comparire niente"},
+    'amici': {'lavoro': 'tropico-spot', 'file': 'vincitrice.mp4',
+              'perche': "v3, la vincitrice: i quattro restano di spalle per tutta la clip, nessuna faccia né di profilo; "
+                        "in v1 l'uomo a destra gira la testa di profilo, in v2 la camera trema (giudice 94)"},
+    'luci': {'lavoro': 'tropico-spot', 'file': 'vincitrice.mp4',
+             'perche': "v1, la vincitrice: festoni e lucine con la panoramica a destra, niente persone; "
+                       "dalle finestre sullo sfondo, sfocate, si vede ancora luce di giorno"},
 }
 
 

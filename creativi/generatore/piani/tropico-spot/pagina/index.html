@@ -79,8 +79,8 @@ code{overflow-wrap:anywhere;font-size:13px}
     <p class="msg" id="dlmsg" aria-live="polite"></p>
     <ul class="facts">
       <li><b id="durata">16,9 s</b><span>sette scene e la chiusura</span></li>
-      <li><b id="spesa">SPESA_SPOT</b><span>spesi su vast.ai, sui 5 $ che hai firmato</span></li>
-      <li><b>0 piatti AI</b><span>tutti i piatti sono foto vere del locale</span></li>
+      <li><b id="spesa">1,19 $</b><span>spesi su vast.ai, sui 5 $ che hai firmato</span></li>
+      <li><b>0 piatti inventati</b><span>i piatti sono foto vere del locale; il vapore della parrillada lo muove l'AI</span></li>
       <li><b id="rev">REVISIONE_SPOT</b><span id="revt">revisore indipendente</span></li>
     </ul>
   </div>
@@ -153,7 +153,7 @@ Pulsante: Chiama ora (0523 335932)</pre><button class="btn ghost" type="button" 
 
 <script>
 {
-  const scene = SCENE_SPOT;
+  const scene = [["0,00–2,43 s", "Una via del centro, sera di pioggia, serrande abbassate", "ai", "Lunedì sera. Tutto CHIUSO?"], ["2,43–4,57 s", "L'ingresso vero del Tropico che si accende", "mossa", "Non al TROPICO!"], ["4,57–7,17 s", "Quattro amici di spalle al bancone della vetrata, fuori piove", "ai", "Per le feste aperti anche il LUNEDÌ"], ["7,17–8,84 s", "La parrillada col vapore", "mossa", "Il lunedì diventa VENERDÌ"], ["8,84–9,91 s", "Le fajitas", "foto", "Lunedì 7 · 14 · 21 · 28 dicembre"], ["9,91–11,51 s", "I camarones", "foto", "(resta la scritta delle date)"], ["11,51–13,65 s", "Festoni e lucine che ondeggiano", "ai", "Porta gli AMICI!"], ["13,65–16,87 s", "Chiusura: logo, numero, date e indirizzo", "foto", "Prenota il tavolo · 0523 335932"]];
   document.getElementById('scene').innerHTML = scene.map(s => `<tr><td class="t">${s[0]}</td><td>${s[1]}</td><td><span class="tag ${s[2] === 'foto' ? 'photo' : ''}">${s[2] === 'foto' ? 'Foto vera' : s[2] === 'mossa' ? 'Foto vera mossa dall\'AI' : 'Fatta con l\'AI'}</span></td><td>${s[3]}</td></tr>`).join('');
 
   const cpmsg = document.getElementById('cpmsg'), dlmsg = document.getElementById('dlmsg');

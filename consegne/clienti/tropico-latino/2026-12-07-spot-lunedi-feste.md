@@ -35,12 +35,12 @@ Hai uno spot in due formati: verticale per Reels, Storie e TikTok, e 4:5 per il 
 |---|---|---|---|
 | 0,00–2,43 s | Una via del centro, sera di pioggia, serrande abbassate | AI (immagine e movimento) | Lunedì sera. Tutto CHIUSO? |
 | 2,43–4,57 s | L'ingresso vero del Tropico che si accende | foto vera, mossa dall'AI | Non al TROPICO! |
-| 4,57–7,24 s | Quattro amici di spalle a tavola, luci e festoni | AI (immagine e movimento) | Per le feste aperti anche il LUNEDÌ |
-| 7,24–8,84 s | La parrillada col vapore | foto vera, mossa dall'AI | Il lunedì diventa VENERDÌ |
+| 4,57–7,17 s | Quattro amici di spalle al bancone della vetrata, fuori piove, festoni e lucine | AI (immagine e movimento) | Per le feste aperti anche il LUNEDÌ |
+| 7,17–8,84 s | La parrillada col vapore | foto vera, mossa dall'AI | Il lunedì diventa VENERDÌ |
 | 8,84–9,91 s | Le fajitas | foto vera, zoom lento | Lunedì 7 · 14 · 21 · 28 dicembre |
 | 9,91–11,51 s | I camarones | foto vera, zoom lento | (la scritta delle date resta) |
 | 11,51–13,65 s | Festoni e lucine che ondeggiano | AI (immagine e movimento) | Porta gli AMICI! |
-| 13,65–16,85 s | Chiusura | foto vera dell'ingresso, scurita | Prenota il tavolo · 0523 335932 · Aperti anche il lunedì 7, 14, 21 e 28 dicembre · Via Mazzini 77/A |
+| 13,65–16,87 s | Chiusura | foto vera dell'ingresso, scurita | Prenota il tavolo · 0523 335932 · Aperti anche il lunedì 7, 14, 21 e 28 dicembre · Via Mazzini 77/A |
 
 Ogni taglio cade sul battito della musica (112 al minuto). Sulle scene fatte o mosse dall'AI c'è la scritta «Scene create con l'AI».
 
@@ -85,3 +85,6 @@ Con la voce, la chiusura si allunga di un battito, fino a 17,4 secondi.
 ## Dettagli tecnici
 - Piano: `creativi/generatore/piani/tropico-spot/piano.json` (scene nuove via, amici, luci; scene vere porta e parrillada dalle clip di stasera già passate dal revisore). Montaggio: `monta-spot.py` nella stessa cartella, due uscite (9:16 e 4:5 tagliato dal centro).
 - Firma: 5 $ per il lavoro «tropico-spot», scade 2026-12-07 23:30, con `--nuova-sessione`.
+- Spesa dello spot, letta dal credito vast.ai: 1,19 $ (da 18,37 a 17,18 $) in tre noleggi: la prova corta degli amici, il lancio lungo fermato per le facce (0,04 $) e il lancio lungo del 2026-12-07 00:40-01:41 su RTX PRO 5000 (macchina 64478443, distrutta). Restano 3,75 $ della firma. Nessuna macchina accesa.
+- Clip scelte (tabella SCELTE in `monta-spot.py`, col perché): via v1, amici v3, luci v1, tutte vincitrici del giudice e riguardate a occhio. Amici v1 scartata: l'uomo a destra gira la testa di profilo.
+- Forma (`controlla-reel.mjs`): 1080×1920, 16,87 s, primo taglio 2,43 s, taglio medio 2,15 s, −13,9 LUFS. Avviso non bloccante: il finale non torna all'inizio (per uno spot chiude sulla chiamata, va bene così).
