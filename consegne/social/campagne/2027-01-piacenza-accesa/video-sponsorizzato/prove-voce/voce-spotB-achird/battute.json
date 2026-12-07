@@ -1,0 +1,218 @@
+{
+ "origine": "copione B2 (2026-12-07 13:18), dal copione B del direttore creativo (13:13) con le correzioni del giudizio esterno di Gemini (13:2x): «a noi va» suonava da pizzo → «la commissione è»; «Domattina» escludeva i bar → «Quando riapri»; «Se vuoi entrare» faceva pensare a una quota → tolto; aggiunto «Poi decidi tu». Angolo: la storia di un ordine, dalla sera alla consegna.",
+ "durata": 23.45,
+ "tolte": [],
+ "frasi_trovate": [
+  {
+   "testo": "Hai appena abbassato la serranda.",
+   "ini": 0.0,
+   "fine": 1.52
+  },
+  {
+   "testo": "Dal divano, una signora ordina da te su MyCity.",
+   "ini": 2.0,
+   "fine": 4.45
+  },
+  {
+   "testo": "Quando riapri, lo prepari tu.",
+   "ini": 5.2,
+   "fine": 6.65
+  },
+  {
+   "testo": "Glielo portiamo noi, all'ora che ha scelto lei.",
+   "ini": 7.31,
+   "fine": 9.22
+  },
+  {
+   "testo": "Hai venduto a serranda chiusa.",
+   "ini": 9.8,
+   "fine": 11.3
+  },
+  {
+   "testo": "Su quell'ordine, la commissione è il dieci per cento.",
+   "ini": 12.06,
+   "fine": 14.21
+  },
+  {
+   "testo": "Se non vendi, non paghi.",
+   "ini": 14.77,
+   "fine": 16.08
+  },
+  {
+   "testo": "La tua pagina la prepariamo noi, con le tue foto.",
+   "ini": 16.73,
+   "fine": 19.07
+  },
+  {
+   "testo": "I clienti restano tuoi.",
+   "ini": 19.63,
+   "fine": 20.6
+  },
+  {
+   "testo": "Scrivici la parola ENTRO, qui in privato.",
+   "ini": 21.29,
+   "fine": 23.51
+  },
+  {
+   "testo": "Poi decidi tu.",
+   "ini": 24.03,
+   "fine": 24.89
+  }
+ ],
+ "battute": [
+  {
+   "testo": "Hai appena abbassato la serranda.",
+   "t": 0.0,
+   "fine": 1.52
+  },
+  {
+   "testo": "Dal divano, una signora ordina da te su MyCity.",
+   "t": 1.925,
+   "fine": 4.375,
+   "punti": {
+    "una signora": 2.615
+   }
+  },
+  {
+   "testo": "Quando riapri, lo prepari tu.",
+   "t": 4.73,
+   "fine": 6.18
+  },
+  {
+   "testo": "Glielo portiamo noi, all'ora che ha scelto lei.",
+   "t": 6.485,
+   "fine": 8.395,
+   "punti": {
+    "noi": 7.37
+   }
+  },
+  {
+   "testo": "Hai venduto a serranda chiusa.",
+   "t": 8.85,
+   "fine": 10.35,
+   "punti": {
+    "a serranda chiusa": 9.385
+   }
+  },
+  {
+   "testo": "Su quell'ordine, la commissione è il dieci per cento.",
+   "t": 10.855,
+   "fine": 13.005,
+   "punti": {
+    "il dieci": 12.38
+   }
+  },
+  {
+   "testo": "Se non vendi, non paghi.",
+   "t": 13.36,
+   "fine": 14.67
+  },
+  {
+   "testo": "La tua pagina la prepariamo noi, con le tue foto.",
+   "t": 15.125,
+   "fine": 17.465
+  },
+  {
+   "testo": "I clienti restano tuoi.",
+   "t": 17.82,
+   "fine": 18.79
+  },
+  {
+   "testo": "Scrivici la parola ENTRO, qui in privato.",
+   "t": 19.245,
+   "fine": 21.465,
+   "punti": {
+    "la parola ENTRO": 19.83
+   }
+  },
+  {
+   "testo": "Poi decidi tu.",
+   "t": 21.77,
+   "fine": 22.63
+  }
+ ],
+ "prosodia": {
+  "presenza": {
+   "banda_hz": [
+    2000.0,
+    4000.0
+   ],
+   "rispetto_a_hz": [
+    70.0,
+    14000.0
+   ],
+   "soglia_db": -0.5,
+   "grezza_db": -15.21,
+   "rifinita_db": -14.13,
+   "delta_db": 1.08,
+   "verdetto": "verde",
+   "verdetto_banda": "verde",
+   "acuti": {
+    "banda_hz": [
+     4000.0,
+     10000.0
+    ],
+    "rispetto_a_hz": [
+     70.0,
+     14000.0
+    ],
+    "soglia_db": -1.0,
+    "grezza_db": -18.25,
+    "rifinita_db": -18.32,
+    "delta_db": -0.07,
+    "verdetto": "verde"
+   }
+  },
+  "velocita": {
+   "frasi_lunghe": 8,
+   "minimo_sillabe": 9,
+   "avviso": "solo misura: soglia da tarare sulle tre prove di voce",
+   "piu_lenta": {
+    "sillabe_al_secondo": 6.21,
+    "testo": "Quando riapri, lo prepari tu."
+   },
+   "piu_veloce": {
+    "sillabe_al_secondo": 7.91,
+    "testo": "Su quell'ordine, la commissione è il dieci per cento."
+   },
+   "rapporto": 1.274
+  },
+  "tono": {
+   "meta_s": 11.315,
+   "avviso": "solo misura: soglia da tarare sulle tre prove di voce",
+   "prima_hz": 163.3,
+   "seconda_hz": 152.4,
+   "calo_st": 1.19
+  },
+  "catena": "highpass=f=70,equalizer=f=210:t=q:w=0.9:g=1,equalizer=f=3000:t=q:w=1.2:g=2",
+  "stanza_db": -24
+ },
+ "ritocchi": {
+  "da": "/tmp/claude-0/s/797654221231/scratchpad/voceBC/parl-B1",
+  "copione": "copione-spotB2-P1.json",
+  "chiesti": {
+   "uniforma": {
+    "max_db": 4,
+    "fatto": {
+     "Hai appena abbassato la serranda.": -0.6,
+     "Dal divano, una signora ordina da te su MyCity.": -0.1,
+     "Quando riapri, lo prepari tu.": 0.8,
+     "Glielo portiamo noi, all'ora che ha scelto lei.": -1.1,
+     "Hai venduto a serranda chiusa.": 0.3,
+     "Su quell'ordine, la commissione è il dieci per cento.": -1.4,
+     "Se non vendi, non paghi.": 0.9,
+     "La tua pagina la prepariamo noi, con le tue foto.": 0.0,
+     "I clienti restano tuoi.": 1.4,
+     "Scrivici la parola ENTRO, qui in privato.": -1.0,
+     "Poi decidi tu.": 2.7
+    }
+   },
+   "comprimi": {
+    "sopra_db": 4,
+    "rapporto": 2.5
+   },
+   "punti": [],
+   "perche": "come la voce della versione 15 dello spot A"
+  }
+ }
+}

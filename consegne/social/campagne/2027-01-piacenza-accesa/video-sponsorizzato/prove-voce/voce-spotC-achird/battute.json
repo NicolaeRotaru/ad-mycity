@@ -1,0 +1,212 @@
+{
+ "origine": "copione C3 (2026-12-07 13:20). Il C2 (chiamata ai mestieri) prendeva 2 su 5 dal giudizio esterno di Gemini: «freddo, scolastico, volantino». Angolo nuovo, una storia vera come B: la spesa da più botteghe in un ordine solo e una consegna sola (consegna.promessa: 3 euro per il carrello, 1 euro per ogni negozio in più). Tiene i mestieri di Nicola (pane, frutta, caffè, vino) dentro la storia. Non dice che le botteghe ci sono già: dice che nel suo ordine può esserci la tua. Stretto al freno (31,90 s rosso): tolta «Ognuno prepara la sua parte.», «Sabato mattina» → «Sabato». — C4 (2026-12-07 13:22): giudizio esterno di Gemini sul C3, 3,5 su 5: «Da botteghe diverse» faceva credere che ce ne siano già tante → «Può prenderli da più botteghe»; il 10% «di cosa?» → «su quell'ordine», come B; rimessa la parte del negoziante: «Tu prepari la tua parte, noi portiamo tutto».",
+ "durata": 24.025,
+ "tolte": [],
+ "frasi_trovate": [
+  {
+   "testo": "Sabato, una cliente fa la spesa su MyCity.",
+   "ini": 0.0,
+   "fine": 2.13
+  },
+  {
+   "testo": "Il pane, la frutta, il caffè, il vino.",
+   "ini": 2.59,
+   "fine": 4.55
+  },
+  {
+   "testo": "Può prenderli da più botteghe, in un ordine solo.",
+   "ini": 4.98,
+   "fine": 7.51
+  },
+  {
+   "testo": "Tu prepari la tua parte, noi portiamo tutto.",
+   "ini": 8.02,
+   "fine": 10.35
+  },
+  {
+   "testo": "Nel suo ordine può esserci anche la tua bottega.",
+   "ini": 10.87,
+   "fine": 13.28
+  },
+  {
+   "testo": "Entrare non costa niente. Se non vendi, non paghi.",
+   "ini": 13.93,
+   "fine": 16.92
+  },
+  {
+   "testo": "Se vendi, il dieci per cento su quell'ordine.",
+   "ini": 17.48,
+   "fine": 19.23
+  },
+  {
+   "testo": "I clienti restano tuoi.",
+   "ini": 19.82,
+   "fine": 20.91
+  },
+  {
+   "testo": "Scrivici la parola ENTRO, qui in privato.",
+   "ini": 21.66,
+   "fine": 23.43
+  },
+  {
+   "testo": "Poi decidi tu.",
+   "ini": 23.75,
+   "fine": 24.4
+  }
+ ],
+ "battute": [
+  {
+   "testo": "Sabato, una cliente fa la spesa su MyCity.",
+   "t": 0.0,
+   "fine": 2.13
+  },
+  {
+   "testo": "Il pane, la frutta, il caffè, il vino.",
+   "t": 2.535,
+   "fine": 4.495,
+   "punti": {
+    "la frutta": 3.19,
+    "il caffè": 3.505,
+    "il vino": 3.89
+   }
+  },
+  {
+   "testo": "Può prenderli da più botteghe, in un ordine solo.",
+   "t": 4.8,
+   "fine": 7.33,
+   "punti": {
+    "in un ordine solo": 6.34
+   }
+  },
+  {
+   "testo": "Tu prepari la tua parte, noi portiamo tutto.",
+   "t": 7.735,
+   "fine": 10.065,
+   "punti": {
+    "noi portiamo": 9.105
+   }
+  },
+  {
+   "testo": "Nel suo ordine può esserci anche la tua bottega.",
+   "t": 10.52,
+   "fine": 12.93,
+   "punti": {
+    "la tua bottega": 12.365
+   }
+  },
+  {
+   "testo": "Entrare non costa niente. Se non vendi, non paghi.",
+   "t": 13.385,
+   "fine": 16.375
+  },
+  {
+   "testo": "Se vendi, il dieci per cento su quell'ordine.",
+   "t": 16.78,
+   "fine": 18.53,
+   "punti": {
+    "il dieci": 17.335
+   }
+  },
+  {
+   "testo": "I clienti restano tuoi.",
+   "t": 18.935,
+   "fine": 20.025
+  },
+  {
+   "testo": "Scrivici la parola ENTRO, qui in privato.",
+   "t": 20.48,
+   "fine": 22.25,
+   "punti": {
+    "la parola ENTRO": 20.985
+   }
+  },
+  {
+   "testo": "Poi decidi tu.",
+   "t": 22.555,
+   "fine": 23.205
+  }
+ ],
+ "prosodia": {
+  "presenza": {
+   "banda_hz": [
+    2000.0,
+    4000.0
+   ],
+   "rispetto_a_hz": [
+    70.0,
+    14000.0
+   ],
+   "soglia_db": -0.5,
+   "grezza_db": -14.79,
+   "rifinita_db": -13.64,
+   "delta_db": 1.15,
+   "verdetto": "verde",
+   "verdetto_banda": "verde",
+   "acuti": {
+    "banda_hz": [
+     4000.0,
+     10000.0
+    ],
+    "rispetto_a_hz": [
+     70.0,
+     14000.0
+    ],
+    "soglia_db": -1.0,
+    "grezza_db": -17.76,
+    "rifinita_db": -17.84,
+    "delta_db": -0.08,
+    "verdetto": "verde"
+   }
+  },
+  "velocita": {
+   "frasi_lunghe": 8,
+   "minimo_sillabe": 9,
+   "avviso": "solo misura: soglia da tarare sulle tre prove di voce",
+   "piu_lenta": {
+    "sillabe_al_secondo": 5.02,
+    "testo": "Entrare non costa niente. Se non vendi, non paghi."
+   },
+   "piu_veloce": {
+    "sillabe_al_secondo": 8.0,
+    "testo": "Se vendi, il dieci per cento su quell'ordine."
+   },
+   "rapporto": 1.594
+  },
+  "tono": {
+   "meta_s": 11.602,
+   "avviso": "solo misura: soglia da tarare sulle tre prove di voce",
+   "prima_hz": 146.8,
+   "seconda_hz": 129.0,
+   "calo_st": 2.23
+  },
+  "catena": "highpass=f=70,equalizer=f=210:t=q:w=0.9:g=1,equalizer=f=3000:t=q:w=1.2:g=2",
+  "stanza_db": -24
+ },
+ "ritocchi": {
+  "da": "/tmp/claude-0/s/797654221231/scratchpad/voceBC/parl-C1",
+  "copione": "copione-spotC4-P1.json",
+  "chiesti": {
+   "uniforma": {
+    "max_db": 4,
+    "fatto": {
+     "Sabato, una cliente fa la spesa su MyCity.": -1.7,
+     "Il pane, la frutta, il caffè, il vino.": 0.5,
+     "Può prenderli da più botteghe, in un ordine solo.": -0.1,
+     "Tu prepari la tua parte, noi portiamo tutto.": -1.4,
+     "Nel suo ordine può esserci anche la tua bottega.": -1.2,
+     "Entrare non costa niente. Se non vendi, non paghi.": 0.6,
+     "Se vendi, il dieci per cento su quell'ordine.": 0.1,
+     "I clienti restano tuoi.": 2.5,
+     "Scrivici la parola ENTRO, qui in privato.": -1.3,
+     "Poi decidi tu.": 3.1
+    }
+   },
+   "comprimi": {
+    "sopra_db": 4,
+    "rapporto": 2.5
+   },
+   "punti": [],
+   "perche": "come la voce della versione 15 dello spot A"
+  }
+ }
+}

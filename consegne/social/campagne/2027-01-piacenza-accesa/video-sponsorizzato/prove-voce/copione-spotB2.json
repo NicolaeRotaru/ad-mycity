@@ -1,0 +1,56 @@
+{
+ "origine": "copione B2 (2026-12-07 13:18), dal copione B del direttore creativo (13:13) con le correzioni del giudizio esterno di Gemini (13:2x): «a noi va» suonava da pizzo → «la commissione è»; «Domattina» escludeva i bar → «Quando riapri»; «Se vuoi entrare» faceva pensare a una quota → tolto; aggiunto «Poi decidi tu». Angolo: la storia di un ordine, dalla sera alla consegna.",
+ "frasi": [
+  "Hai appena abbassato la serranda.",
+  "Dal divano, una signora ordina da te su MyCity.",
+  "Quando riapri, lo prepari tu.",
+  "Glielo portiamo noi, all'ora che ha scelto lei.",
+  "Hai venduto a serranda chiusa.",
+  "Su quell'ordine, la commissione è il dieci per cento.",
+  "Se non vendi, non paghi.",
+  "La tua pagina la prepariamo noi, con le tue foto.",
+  "I clienti restano tuoi.",
+  "Scrivici la parola ENTRO, qui in privato.",
+  "Poi decidi tu.",
+  "Ti rispondiamo noi."
+ ],
+ "via": [
+  "Ti rispondiamo noi."
+ ],
+ "pausa": {
+  "Hai appena abbassato la serranda.": 0.3,
+  "Dal divano, una signora ordina da te su MyCity.": 0.25,
+  "Quando riapri, lo prepari tu.": 0.2,
+  "Glielo portiamo noi, all'ora che ha scelto lei.": 0.35,
+  "Hai venduto a serranda chiusa.": 0.4,
+  "Su quell'ordine, la commissione è il dieci per cento.": 0.25,
+  "Se non vendi, non paghi.": 0.35,
+  "La tua pagina la prepariamo noi, con le tue foto.": 0.25,
+  "I clienti restano tuoi.": 0.35,
+  "Scrivici la parola ENTRO, qui in privato.": 0.2,
+  "Poi decidi tu.": 0.1,
+  "Ti rispondiamo noi.": 0.0
+ },
+ "pausa_base": 0.14,
+ "punti": {
+  "una signora": "Dal divano, una signora ordina da te su MyCity.",
+  "noi": "Glielo portiamo noi, all'ora che ha scelto lei.",
+  "a serranda chiusa": "Hai venduto a serranda chiusa.",
+  "il dieci": "Su quell'ordine, la commissione è il dieci per cento.",
+  "la parola ENTRO": "Scrivici la parola ENTRO, qui in privato."
+ },
+ "regia": {
+  "Hai appena abbassato la serranda.": "una cosa vera detta piano, a tono medio, come a un collega a fine giornata",
+  "Dal divano, una signora ordina da te su MyCity.": "racconto semplice, «MyCity» detto normale",
+  "Quando riapri, lo prepari tu.": "tranquillo, pratico",
+  "Glielo portiamo noi, all'ora che ha scelto lei.": "rassicurante, scorre",
+  "Hai venduto a serranda chiusa.": "con un mezzo sorriso, piena, verso il basso, mai trionfale",
+  "Su quell'ordine, la commissione è il dieci per cento.": "franca e a testa alta, allo stesso volume: «commissione» è una parola che il negoziante conosce dal POS",
+  "Se non vendi, non paghi.": "un fatto, senza enfasi",
+  "La tua pagina la prepariamo noi, con le tue foto.": "pratica, nessun vanto",
+  "I clienti restano tuoi.": "calma",
+  "Scrivici la parola ENTRO, qui in privato.": "come un messaggio a un amico: ENTRO detto normale, «qui in privato» si sente",
+  "Poi decidi tu.": "caldo, verso il basso, piano"
+ },
+ "stile_voce_proposto": "### NOTE DI REGIA (da non leggere)\nUna persona di Piacenza che racconta a un negoziante che conosce una sera qualunque, al banco, tutto di fila: niente narratore, niente teatro, niente pubblicità. Voce calda e costante, stesso volume dall'inizio alla fine, nessuna frase gridata e nessun salto di tono. Ritmo svelto ma sciolto, pause brevi e regolari. Nessuna frase lenta o cupa. «Hai appena abbassato la serranda.»: una cosa vera detta piano, a tono medio, come a un collega a fine giornata. «Dal divano, una signora ordina da te su MyCity.»: racconto semplice, «MyCity» detto normale. «Quando riapri, lo prepari tu.»: tranquillo, pratico. «Glielo portiamo noi, all'ora che ha scelto lei.»: rassicurante, scorre. «Hai venduto a serranda chiusa.»: con un mezzo sorriso, piena, verso il basso, mai trionfale. «Su quell'ordine, la commissione è il dieci per cento.»: franca e a testa alta, allo stesso volume: «commissione» è una parola che il negoziante conosce dal POS. «Se non vendi, non paghi.»: un fatto, senza enfasi. «La tua pagina la prepariamo noi, con le tue foto.»: pratica, nessun vanto. «I clienti restano tuoi.»: calma. «Scrivici la parola ENTRO, qui in privato.»: come un messaggio a un amico: ENTRO detto normale, «qui in privato» si sente. «Poi decidi tu.»: caldo, verso il basso, piano. Italiano.\n#### TRASCRIZIONE (leggi solo questo)\n"
+}

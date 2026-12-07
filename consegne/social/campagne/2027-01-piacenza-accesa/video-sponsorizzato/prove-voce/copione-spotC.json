@@ -1,0 +1,59 @@
+{
+  "origine": "copione spot C «La chiamata e il listino» (2026-12-07 13:13), direttore creativo. Nicola, 7/12/2026 12:33: «…con l'obiettivo di essere dei spot… solo alimentari… panificio, frutta e verdura, caffè, vino, quindi botteghe». Angolo: la chiamata diretta ai mestieri (le parole sono quelle di Nicola: «Hai frutta e verdura, un bar, un'enoteca?») e il prezzo detto come un listino del mercato (zero, zero, dieci): A è il manifesto, B la storia di un ordine. Il primo secondo: «Fai il pane a Piacenza?» + scritta a schermo con i quattro mestieri. Le due domande sono vere (chiedono chi sei), non retoriche come «Quanto costa?». Niente «gratis», niente «senza impegno» (televendita): la chiusura è «Poi decidi tu». Referto: giudizi-2026-12-07/copioni-B-C.md.",
+  "frasi": [
+    "Fai il pane a Piacenza?",
+    "O hai frutta e verdura, un bar, un'enoteca, una bottega?",
+    "Con MyCity, i piacentini comprano da te stando a casa.",
+    "Alla consegna pensiamo noi.",
+    "La pagina la scriviamo noi, con le tue foto.",
+    "Chi ti ordina resta cliente tuo.",
+    "Per entrare, zero euro.",
+    "Se non vendi, zero euro.",
+    "Se vendi su MyCity, il dieci per cento.",
+    "Scrivici qui in privato la parola ENTRO.",
+    "Poi decidi tu.",
+    "Ti rispondiamo noi."
+  ],
+  "via": [
+    "Ti rispondiamo noi."
+  ],
+  "pausa": {
+    "Fai il pane a Piacenza?": 0.25,
+    "O hai frutta e verdura, un bar, un'enoteca, una bottega?": 0.35,
+    "Con MyCity, i piacentini comprano da te stando a casa.": 0.2,
+    "Alla consegna pensiamo noi.": 0.25,
+    "La pagina la scriviamo noi, con le tue foto.": 0.25,
+    "Chi ti ordina resta cliente tuo.": 0.4,
+    "Per entrare, zero euro.": 0.2,
+    "Se non vendi, zero euro.": 0.2,
+    "Se vendi su MyCity, il dieci per cento.": 0.4,
+    "Scrivici qui in privato la parola ENTRO.": 0.2,
+    "Poi decidi tu.": 0.1,
+    "Ti rispondiamo noi.": 0.0
+  },
+  "pausa_base": 0.14,
+  "punti": {
+    "frutta": "O hai frutta e verdura, un bar, un'enoteca, una bottega?",
+    "un bar": "O hai frutta e verdura, un bar, un'enoteca, una bottega?",
+    "un'enoteca": "O hai frutta e verdura, un bar, un'enoteca, una bottega?",
+    "una bottega": "O hai frutta e verdura, un bar, un'enoteca, una bottega?",
+    "piacentini": "Con MyCity, i piacentini comprano da te stando a casa.",
+    "il dieci": "Se vendi su MyCity, il dieci per cento.",
+    "la parola ENTRO": "Scrivici qui in privato la parola ENTRO."
+  },
+  "regia": {
+    "Fai il pane a Piacenza?": "Una domanda vera, bassa e curiosa, come al banco a uno che hai appena conosciuto; sale appena in fondo. Evita la domanda da quiz o da presentatore e il salto di tono.",
+    "O hai frutta e verdura, un bar, un'enoteca, una bottega?": "L'elenco detto svelto ma sciolto, ogni mestiere con lo stesso peso; la domanda si chiude solo in fondo, non a ogni voce. Evita la cantilena da elenco e «una bottega» che si spegne.",
+    "Con MyCity, i piacentini comprano da te stando a casa.": "Una spiegazione semplice; «piacentini» detto con affetto, normale; «MyCity» allo stesso volume. Evita il tono da spot.",
+    "Alla consegna pensiamo noi.": "Breve e rassicurante, un leggero calo in fondo. Evita lo slogan.",
+    "La pagina la scriviamo noi, con le tue foto.": "Pratica e scorrevole. Evita la lista letta.",
+    "Chi ti ordina resta cliente tuo.": "Calma e sincera, a tono medio. Evita il rialzo difensivo su «tuo».",
+    "Per entrare, zero euro.": "Come leggere il cartellino del prezzo al mercato: piatta e chiara. Evita «zero» sottolineato, l'entusiasmo, la voce da televendita.",
+    "Se non vendi, zero euro.": "Stessa forma e stessa altezza della frase prima: è un listino. Evita il crescendo fra le due.",
+    "Se vendi su MyCity, il dieci per cento.": "Stesso tono del listino, franco. «su MyCity» chiaro: è il limite che conta, non si mangia. «dieci per cento» pieno. Evita di abbassare o accelerare la cifra.",
+    "Scrivici qui in privato la parola ENTRO.": "Un invito semplice; «qui in privato» si sente, «ENTRO» detto normale, come una parola qualunque. Evita il comando e l'ultimatum.",
+    "Poi decidi tu.": "Calda e rispettosa, scende in fondo: chiude il discorso. Evita la fretta e il tono da clausola.",
+    "Ti rispondiamo noi.": "Solo scritta a schermo, non si dice."
+  },
+  "stile_voce_proposto": "### NOTE DI REGIA (da non leggere)\nUna persona di Piacenza che entra in bottega e parla al titolare come a un conoscente: niente presentatore, niente teatro, niente pubblicità. Voce calda e costante, stesso volume dall'inizio alla fine, nessuna frase gridata e nessun salto di tono. Ritmo svelto ma sciolto, pause brevi e regolari. Le due domande dell'inizio sono vere, basse e curiose, mai da quiz: l'elenco dei mestieri scorre e si chiude in fondo. «MyCity» si dice normale. «Per entrare, zero euro», «Se non vendi, zero euro» e «Se vendi su MyCity, il dieci per cento» sono un listino letto ad alta voce: stessa altezza, piatto e franco, nessuna enfasi su zero. «Chi ti ordina resta cliente tuo» calmo. «Scrivici qui in privato la parola ENTRO» semplice, ENTRO detto normale. «Poi decidi tu» caldo, verso il basso. Italiano.\n#### TRASCRIZIONE (leggi solo questo)\n"
+}

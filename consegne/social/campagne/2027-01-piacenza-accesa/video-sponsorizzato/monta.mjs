@@ -179,7 +179,7 @@ if (PARLATO) {
   // e «Se non vendi, non paghi» sta nell'inquadratura dello 0 € (la stessa bottega compariva tre volte). Se «Entrare» non si dice, lo 0 € parte su «Se non vendi».
   const SOLO_SCRITTO = !B.some((b) => b.testo.startsWith('Entrare'));
   const AGGANCI = [['via1', null], ['via2', 'queste', -0.25], ['mesevuoto', 'Arriva'], ['serranda1', 'Ma tu', 0], ['via3', 'Con MyCity', -0.2], ['via4', 'ti ordinano'], ['luna', 'anche'],
-    ['pagina', 'Mandi le foto'], ['consegne', 'Le consegne'], ['zero', parla('Quanto') ? 'Quanto' : SOLO_SCRITTO ? 'Se non vendi' : 'Entrare'], ['dieci', 'Se vendi'], ['clienti', RESTANO], ['via5', VIA5], ['chat', 'Scrivici']];
+    ['pagina', 'Mandi le foto', -0.04], ['consegne', 'Le consegne'], ['zero', parla('Quanto') ? 'Quanto' : SOLO_SCRITTO ? 'Se non vendi' : 'Entrare'], ['dieci', 'Se vendi'], ['clienti', RESTANO], ['via5', VIA5], ['chat', 'Scrivici']];
   // «Arriva il mese vuoto» del copione 6 è solo scritto, su un silenzio messo da prove-voce/silenzio.py (battuta segnata «scritta»):
   // l'inquadratura parte poco dopo «tranne una» e la voce riparte di scatto sul taglio di «Ma tu».
   // Piano B se la voce vera supera i 30 s (lo standard): «Entrare è gratis.» si toglie dalla voce (copione: "via", con parlato.py, gratis)
@@ -241,7 +241,7 @@ if (PARLATO) {
     ordinano: SENZA_VIA3 ? +(quando('ti ordinano') - 0.05 - t0[AGGANCI.findIndex(([id]) => id === 'via4')]).toFixed(3) : null,
     entrare: (!SOLO_SCRITTO && parla('Quanto')) ? +(quando('Entrare') - 0.05 - t0[iZ]).toFixed(3) : null, // «Quanto costa?» prima, il «0 €» sulla risposta
     tu: parla('Sei tu') ? +(quando('Sei tu') - 0.05 - t0[iV]).toFixed(3) : null,
-    pagina: parla('la pagina') ? +(quando('la pagina') - 0.05 - t0[AGGANCI.findIndex(([id]) => id === 'pagina')]).toFixed(3) : null }; // «La pagina la scriviamo noi.» quando la voce lo dice, non mezzo secondo prima (giudice 6/12 23:10) // «Sei tu.» sotto «Quella accesa?»
+    pagina: parla('la pagina') ? +(quando('la pagina') - 0.25 - t0[AGGANCI.findIndex(([id]) => id === 'pagina')]).toFixed(3) : null }; // «La pagina la scriviamo noi.» quando la voce lo dice, non mezzo secondo prima (giudice 6/12 23:10); 7/12 13:45 (collaudo della versione 15): parte 0,25 s prima di «la pagina» ed entra in 0,2 s, così resta intera più di 1,3 s // «Sei tu.» sotto «Quella accesa?»
   // i silenzi dove la musica scende: il secondo del «mese vuoto» (−16 dB) e la pausa prima di «Sei tu» (−10 dB, giudice 6/12 sera)
   SILENZIO = [];
   { const i = AGGANCI.findIndex(([id]) => id === 'mesevuoto'); if (B.some((b) => b.scritta && b.testo.startsWith('Arriva'))) SILENZIO.push([t0[i], t0[i + 1], 0.84]); }
@@ -307,7 +307,7 @@ if (VERO) {
 const voce = join(TMP, 'voce.wav'), mus = join(TMP, 'musica.wav'), fru = join(TMP, 'fruscii.wav'), mix = join(TMP, 'mix.wav');
 {
   const ing = []; const fl = [];
-  piano.voci.forEach((v, i) => { ing.push('-i', FILE[v.file]); fl.push(`[${i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(v.t * 1000)}:all=1[v${i}]`); });
+  piano.voci.forEach((v, i) => { ing.push('-i', FILE[v.file]); fl.push(`[${i}:a]aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.01,adelay=${Math.round(v.t * 1000)}:all=1[v${i}]`); }); // 7/12 13:45, collaudo della versione 15 (minore 3): la presa attacca a 0,42 e a ogni giro del video si sentiva un «tic»
   ff(...ing, '-filter_complex', `${fl.join(';')};${piano.voci.map((_, i) => `[v${i}]`).join('')}amix=inputs=${piano.voci.length}:normalize=0:duration=longest,apad=whole_dur=${D}[o]`, '-map', '[o]', '-t', D.toFixed(3), voce);
   // dove la voce deve restare sola la musica scende in 0,2 s e risale in 0,35 s, finendo 0,3 s dopo la fine del tratto (6/12 notte, Nicola: «sbalza da un picco all'altro»: prima risaliva in 0,05 s, un salto di 10 dB proprio su «Scrivici»)
   const giuMusica = SILENZIO && SILENZIO.length ? `,volume='1${SILENZIO.map(([a, b, g]) => `-${g}*clip(min((t-${a.toFixed(3)})/0.2\,(${(b + 0.3).toFixed(3)}-t)/0.35)\,0\,1)`).join('')}':eval=frame` : '';

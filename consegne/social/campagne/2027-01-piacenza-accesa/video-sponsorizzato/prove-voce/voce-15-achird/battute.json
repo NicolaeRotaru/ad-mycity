@@ -131,7 +131,10 @@
   {
    "testo": "Mandi le foto: la pagina la scriviamo noi.",
    "t": 10.2,
-   "fine": 12.36
+   "fine": 12.36,
+   "punti": {
+    "la pagina": 11.11
+   }
   },
   {
    "testo": "Le consegne le facciamo noi.",
@@ -261,8 +264,15 @@
     "sopra_db": 4,
     "rapporto": 2.5
    },
-   "punti": [],
-   "perche": "Pareggio delle frasi e compressore dolce, come nella versione 8 della notte; i punti delle parole si misurano sulla presa nuova."
+   "punti": [
+    {
+     "frase": "Mandi le foto: la pagina la scriviamo noi.",
+     "parola": "la pagina",
+     "da": 0.91
+    }
+   ],
+   "perche": "Pareggio delle frasi e compressore dolce, come nella versione 8 della notte; i punti delle parole si misurano sulla presa nuova.",
+   "perche_punti": "7/12 13:40, collaudo della versione 15 (grave 2): senza questo punto la scritta «La pagina la scriviamo noi.» partiva 0,52 s prima della voce. «la» attacca a 0,91 s dall'inizio della frase (misura sull'inviluppo: −74 dB a 0,86, −25 dB a 0,92)."
   }
  }
 }

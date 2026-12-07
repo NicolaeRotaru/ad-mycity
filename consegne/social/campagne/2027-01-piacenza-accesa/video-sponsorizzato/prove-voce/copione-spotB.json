@@ -1,0 +1,55 @@
+{
+  "origine": "copione spot B «A serranda chiusa» (2026-12-07 13:13), direttore creativo. Nicola, 7/12/2026 12:33: «questi qua sono dei spot, non sono delle cinematografie… creare altri 2 video uguali… un po' diversi… solo alimentari… panificio, frutta e verdura, caffè, vino» e «a volte… usi delle parole che non vanno bene». Angolo: la storia di un ordine, dalla sera alla consegna (A è il manifesto «tranne una: sei tu», C la chiamata ai mestieri col listino). Il primo secondo: voce «serranda» + scritta a schermo «Piacenza, ore 20 · pane, frutta e verdura, caffè, vino». Niente «gratis» (l'ascolto: sfiducia), niente domande finte, niente «clienti di sempre» (Nicola: «brutto»); il 10% detto su un ordine solo, «su quell'ordine», dopo che il valore si è visto. Referto: giudizi-2026-12-07/copioni-B-C.md.",
+  "frasi": [
+    "Hai appena abbassato la serranda.",
+    "Dal divano, una signora ti fa un ordine su MyCity.",
+    "Domattina lo prepari tu.",
+    "Glielo portiamo noi, nell'orario che ha scelto lei.",
+    "Hai venduto a serranda chiusa.",
+    "Su quell'ordine, a noi va il dieci per cento.",
+    "Se non vendi, non paghi.",
+    "E la pagina te la facciamo noi, con le tue foto.",
+    "I clienti restano tuoi.",
+    "Se vuoi entrare, scrivici la parola ENTRO, qui in privato.",
+    "Ti rispondiamo noi."
+  ],
+  "via": [
+    "Ti rispondiamo noi."
+  ],
+  "pausa": {
+    "Hai appena abbassato la serranda.": 0.3,
+    "Dal divano, una signora ti fa un ordine su MyCity.": 0.25,
+    "Domattina lo prepari tu.": 0.2,
+    "Glielo portiamo noi, nell'orario che ha scelto lei.": 0.35,
+    "Hai venduto a serranda chiusa.": 0.4,
+    "Su quell'ordine, a noi va il dieci per cento.": 0.2,
+    "Se non vendi, non paghi.": 0.35,
+    "E la pagina te la facciamo noi, con le tue foto.": 0.2,
+    "I clienti restano tuoi.": 0.35,
+    "Se vuoi entrare, scrivici la parola ENTRO, qui in privato.": 0.1,
+    "Ti rispondiamo noi.": 0.0
+  },
+  "pausa_base": 0.14,
+  "punti": {
+    "una signora": "Dal divano, una signora ti fa un ordine su MyCity.",
+    "noi": "Glielo portiamo noi, nell'orario che ha scelto lei.",
+    "a serranda chiusa": "Hai venduto a serranda chiusa.",
+    "il dieci": "Su quell'ordine, a noi va il dieci per cento.",
+    "la parola ENTRO": "Se vuoi entrare, scrivici la parola ENTRO, qui in privato.",
+    "qui in privato": "Se vuoi entrare, scrivici la parola ENTRO, qui in privato."
+  },
+  "regia": {
+    "Hai appena abbassato la serranda.": "Detta piano, come a un collega che incontri sulla porta a fine giornata: tono medio, un leggero calo in fondo. Evita la voce da narratore, il tono cupo e la pausa d'effetto prima di «serranda».",
+    "Dal divano, una signora ti fa un ordine su MyCity.": "Un racconto semplice, un filo di sorriso su «signora». «MyCity» detto normale e chiaro (mai-si-ti), allo stesso volume del resto. Evita di alzare il tono sul nome come in uno spot e di recitare le virgole.",
+    "Domattina lo prepari tu.": "Pratica, quotidiana, un appoggio leggero su «tu» (tu prepari, noi portiamo). Evita il tono da istruzione.",
+    "Glielo portiamo noi, nell'orario che ha scelto lei.": "Appoggio tranquillo su «noi», poi scorre. «nell'orario che ha scelto lei» resta chiaro fino in fondo: è la promessa vera della fascia oraria. Evita di accelerare o di lasciar cadere la seconda metà.",
+    "Hai venduto a serranda chiusa.": "È la frase che resta: piena e calda, un mezzo sorriso, il tono che scende in fondo. Evita il tono trionfale, «venduto» gridato, qualunque esclamazione nella voce.",
+    "Su quell'ordine, a noi va il dieci per cento.": "Franca, a testa alta, come chi dice un conto onesto. «dieci per cento» ben chiaro, allo stesso volume. Evita di abbassare la voce o di correre (sembra la clausola scritta in piccolo) e anche di sottolinearlo come un affare.",
+    "Se non vendi, non paghi.": "Un fatto, detto fermo e calmo, una pausa corta sulla virgola. Evita lo slogan cantato e l'enfasi da televendita.",
+    "E la pagina te la facciamo noi, con le tue foto.": "Leggera e pratica, come un favore normale fra conoscenti; la «E» la lega alla frase prima (la pagina non si paga a parte). Evita la cantilena da elenco.",
+    "I clienti restano tuoi.": "Calma e sincera, nessuna spinta su «tuoi». Evita il rialzo difensivo (l'ascolto aveva bocciato «E restano TUOI» per questo).",
+    "Se vuoi entrare, scrivici la parola ENTRO, qui in privato.": "Un invito, come un messaggio a un amico. «ENTRO» detto come una parola qualunque, chiara, non staccata; «qui in privato» resta udibile, non cade. Evita il comando, l'ultimatum, ENTRO gridato o scandito.",
+    "Ti rispondiamo noi.": "Solo scritta a schermo, non si dice."
+  },
+  "stile_voce_proposto": "### NOTE DI REGIA (da non leggere)\nUna persona di Piacenza che racconta a un negoziante che conosce una sera qualunque, al banco, tutto di fila: niente narratore, niente teatro, niente pubblicità. Voce calda e costante, stesso volume dall'inizio alla fine, nessuna frase gridata e nessun salto di tono. Ritmo svelto ma sciolto, pause brevi e regolari. L'inizio è una cosa vera detta piano. «MyCity» si dice normale. «Hai venduto a serranda chiusa» con un mezzo sorriso, piena, verso il basso, mai trionfale. Il prezzo franco e a testa alta, allo stesso volume. «Se non vendi, non paghi» è un fatto, senza enfasi. «I clienti restano tuoi» calmo. «Se vuoi entrare, scrivici la parola ENTRO, qui in privato» come un messaggio a un amico: ENTRO detto normale, «qui in privato» si sente. Italiano.\n#### TRASCRIZIONE (leggi solo questo)\n"
+}

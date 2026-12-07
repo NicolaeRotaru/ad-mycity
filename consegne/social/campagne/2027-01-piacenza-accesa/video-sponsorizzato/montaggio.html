@@ -129,7 +129,7 @@ html,body{background:#000;overflow:hidden}
   const icona3 = (k, w, h, r) => `<svg width="${w}" height="${h}" viewBox="0 0 108 108" preserveAspectRatio="xMidYMid slice" style="border-radius:${r}px;flex:none">${IC[k]}</svg>`; // archiviata: le icone disegnate (fino alla versione 14)
   // 7/12 13:00, Nicola: «non dico delle icone ma delle immagini adeguate» e, nello stesso giro, «solo alimentari: panificio, frutta e verdura, caffè, vino».
   // Foto vere al posto dei disegni: i file stanno in foto-prodotti/<chiave>.jpg (456×340); per cambiare negozio si cambia il file e il nome qui sotto.
-  const FOTO_PRODOTTI = [['forno', 'Forno'], ['alimentari', 'Alimentari'], ['pasticceria', 'Pasticceria']];
+  const FOTO_PRODOTTI = [['forno', 'Forno'], ['alimentari', 'Alimentari'], ['panificio', 'Panificio']]; // 7/12 13:50, collaudo della versione 15 (minore 4): ritagli dalla clip della bottega a piena risoluzione (1080×1920), non più dalla foto a 720; i panini non sembravano brioche, la scheda «Pasticceria» diventa «Panificio». Le foto di prima sono in foto-prodotti/archivio-v15/
   FOTO_PRODOTTI.forEach(([f]) => { const im = new Image(); im.src = 'foto-prodotti/' + f + '.jpg'; });
   const foto3 = (k, w, h, r) => `<div style="width:${w}px;height:${h}px;border-radius:${r}px;flex:none;background:#E6DCCB url('foto-prodotti/${k}.jpg') center/cover no-repeat;box-shadow:inset 0 0 0 2px rgba(44,42,40,.08)"></div>`;
   const NEGOZI = FOTO_PRODOTTI;
@@ -237,7 +237,7 @@ html,body{background:#000;overflow:hidden}
       : banda(880, 360) + T('Ma tu, | la serranda | la alzi lo stesso.', tl, { top: 880, h: 360, size: 100, ev: [1], poi: [4, al] }); }, // 7/12 notte: un'inquadratura sola (la serranda saltava in su al taglio di 7,10 s) e tre righe senza «la» da solo
     negozio: (tl) => banda(900, 330) + T('la alzi lo stesso.', tl, { top: 900, h: 330, ev: [3] }),
     via3: (tl) => scrim(0.5 * (1 - ease((tl - 0.25) / 0.5))) + banda(292, 300, 0.62) + T('Con MyCity', tl, { top: 292, h: 300, size: 124, ev: [1] }),
-    via4: (tl) => { const o = CUR && CUR.tempi && CUR.tempi.ordinano; return scrim(0.3) + banda(292, o == null ? 250 : 330) + schermo(tl) + (o == null ? T('Qui si ordina', tl, { top: 292, h: 250, size: 118, ev: [2] }) : T('Con MyCity', tl, { top: 292, h: 330, size: 118, ev: [1], sotto: 'ti ordinano online', sottoSize: 72, sottoDa: o - 0.05, sottoIn: 0.2 })); }, // versione 12: entra in 0,2 s e 0,05 s prima (collaudo della versione 11: intera solo 0,63 s) // copione 6: anche «Con MyCity», al posto della via che si riaccendeva
+    via4: (tl) => { const o = CUR && CUR.tempi && CUR.tempi.ordinano; return scrim(0.3) + banda(292, o == null ? 250 : 330) + schermo(tl) + (o == null ? T('Qui si ordina', tl, { top: 292, h: 250, size: 118, ev: [2] }) : T('Con MyCity', tl, { top: 292, h: 330, size: 118, ev: [1], sotto: 'ti ordinano online', sottoSize: 72, sottoDa: o - 0.2, sottoIn: 0.2 })); }, // versione 12: entra in 0,2 s e 0,05 s prima (collaudo della versione 11: intera solo 0,63 s) // copione 6: anche «Con MyCity», al posto della via che si riaccendeva
     mesevuoto: (tl) => banda(900, 330) + T('Arriva il mese vuoto.', tl, { top: 900, h: 330, ev: [3], fisso: true }), // copione 6: solo scritta, sul secondo di silenzio: deve leggersi da subito
     luna: (tl) => banda(292, 250) + T('anche | a negozio chiuso.', tl, { top: 292, h: 250, size: 104, ev: [3, 4], fisso: true }) + notifica(tl - 0.45), // 7/12 notte: sulla sera di chi ordina dal divano (prima: lo stesso uomo alla serranda, di giorno); la scritta in alto continua «Con MyCity / ti ordinano online»
     // 6/12 sera: su «chiuso» arriva un ordine. Niente ora (la clip ha il sole basso: «21:40» a gennaio è notte, giudice 22:25), nessun nome né importo: è una scena ricostruita
@@ -251,11 +251,11 @@ html,body{background:#000;overflow:hidden}
     // versione 13 (collaudo della versione 12): «per entrare» stava sotto la fascia della riga nuova (grigia di colpo) e sfumava sopra «Se non vendi».
     // Ora tutto parte 0,15 s prima della voce (t = 0 è 0,15 s prima di «Se non vendi»): lo 0 € grande e «per entrare» sfumano in 0,15 s, disegnati
     // sopra la fascia; «Quanto costa?» sfuma in 0,15 s; «0 € per entrare.» arriva da 0,15 a 0,35 s (mai insieme alla domanda: ricontrollo della versione 13); «Se non vendi» entra quando lo dice la voce.
-    zeroNonVendi: (t, domanda) => scrim(0.42) + banda(292, 230)
+    zeroNonVendi: (t, domanda) => scrim(0.42) + banda(292, 230, domanda ? 0.58 : 0.58 * Math.max(0, Math.min(1, ease((t - 0.15) / 0.2)))) // 7/12 13:45, collaudo della versione 15 (grave 1): senza «Quanto costa?» la fascia alta non c'era: ora entra sfumando insieme a «0 € per entrare.»
       + (domanda && t < 0.15 ? `<div style="opacity:${(1 - t / 0.15).toFixed(2)}">${T('Quanto costa?', 1, { top: 292, h: 230, size: 104, ev: [1], fisso: true })}</div>` : '')
       + `<div style="opacity:${ease((t - 0.15) / 0.2).toFixed(2)}">${T('0 € per entrare.', 0, { top: 292, h: 230, size: 96, ev: [0, 1], fisso: true })}</div>`
       + banda(900, 330)
-      + (t < 0.15 ? `<div style="opacity:${(1 - t / 0.15).toFixed(2)}">${numeroV('0 €', 1, 410, 500)}${domanda ? T('per entrare', 1, { top: 1010, h: 160, size: 110, fisso: true }) : T('per entrare', 1, { top: 900, h: 330, size: 120, fisso: true })}</div>` : '')
+      + (t < 0.15 ? `<div style="opacity:${(1 - t / 0.15).toFixed(2)}">${numeroV('0 €', 1, 410, domanda ? 500 : 300)}${domanda ? T('per entrare', 1, { top: 1010, h: 160, size: 110, fisso: true }) : T('per entrare', 1, { top: 900, h: 330, size: 120, fisso: true })}</div>` : '')
       + T('Se non vendi, | non paghi.', t - 0.15, { top: 900, h: 330, size: 110, ev: [3, 4] }),
     zeroDomanda: (tl, e) => { return scrim(0.42) + banda(292, 230) + T('Quanto costa?', tl, { top: 292, h: 230, size: 104, ev: [1] }) + (tl >= e ? numeroV('0 €', tl - e, 410, 500) + banda(1010, 160) + T('per entrare', tl - e, { top: 1010, h: 160, size: 110 }) : ''); },
     nonvendi: (tl) => scrim(0.25) + banda(900, 330) + T('Se non vendi, non paghi.', tl, { top: 900, h: 330, size: 110, ev: [3, 4] }),
@@ -268,7 +268,7 @@ html,body{background:#000;overflow:hidden}
     // DIECI_DY: la seconda frase è più piccola; il suo riquadro scende quanto basta perché il confine sotto resti fermo al cambio
     dieci: (tl) => { const DIECI_DY = 18; const tm = (CUR && CUR.tempi) || {}, d = tm.dieci ?? 0.7, c = tm.clientiDieci, bn = tm.banco;
       const sotto = 'Solo sugli ordini da MyCity.' + (bn == null ? '' : '\n' + (tl >= bn ? 'Al banco, niente.' : '\u00a0'));
-      if (c == null || tl < c - 0.05) return scrim(0.5) + banda(292, 360) + T('Se vendi, | il 10%.', tl, { top: 292, h: 360, size: 104, ev: [3], poi: [2, d], sotto, sottoSize: 56, sottoDa: d + 0.2 });
+      if (c == null || tl < c - 0.05) return scrim(0.5) + banda(292, 360) + T('Se vendi, | il 10%.', tl, { top: 292, h: 360, size: 104, ev: [3], poi: [2, d], sotto, sottoSize: 56, sottoDa: Math.max(0, d - 0.3), sottoIn: 0.15 }); // 7/12 13:45, collaudo della versione 15 (grave 3): la riga del confine restava intera 0,8 s; non è detta dalla voce, quindi entrare prima non anticipa niente
       // versione 12 (collaudo della versione 11): la scritta cambiava in un fotogramma. Ora la prima frase sfuma via in 0,1 s e la seconda entra
       // da 0,08 a 0,2 s: mai due frasi leggibili una sopra l'altra. Il confine sotto non sfuma: sta fermo (DIECI_DY lo tiene alla stessa altezza).
       // versione 13 (collaudo della versione 12): la dissolvenza toglieva 0,17 s alla seconda frase; ora dura 0,1 s e parte 0,05 s prima
@@ -281,7 +281,7 @@ html,body{background:#000;overflow:hidden}
         + sopra(B, Math.max(0, Math.min(1, (x - 0.04) / 0.06)))
         + `<div class="abs" style="inset:0;clip-path:inset(540px 0 0 0)">${B}</div>`; },
     sacchetto: (tl) => banda(900, 340) + T('anche dei clienti di sempre', tl, { top: 900, h: 340, size: 100, ev: [3, 4] }),
-    pagina: (tl) => scrim(0.5) + '<div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(14,8,10,0) 40%,rgba(14,8,10,.38) 72%,rgba(14,8,10,.45) 100%)"></div>' + banda(292, 260) + paginaFatta(tl) + T('Mandi le foto.', tl, { top: 292, h: 260, size: 104, ev: [2], sotto: 'La pagina la scriviamo noi.', sottoSize: 60, sottoDa: (CUR && CUR.tempi && CUR.tempi.pagina) ?? 0.5 }),
+    pagina: (tl) => scrim(0.5) + '<div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(14,8,10,0) 40%,rgba(14,8,10,.38) 72%,rgba(14,8,10,.45) 100%)"></div>' + banda(292, 260) + paginaFatta(tl) + T('Mandi le foto.', tl, { top: 292, h: 260, size: 104, ev: [2], sotto: 'La pagina la scriviamo noi.', sottoSize: 60, sottoDa: (CUR && CUR.tempi && CUR.tempi.pagina) ?? 0.5, sottoIn: (CUR && CUR.tempi && CUR.tempi.pagina != null) ? 0.2 : undefined }),
     consegne: (tl) => banda(292, 300) + T('Le consegne | le facciamo noi.', tl, { top: 292, h: 300, size: 100, ev: [4] }), // 7/12 notte: in alto, sul sacchetto consegnato alla porta (prima copriva le mani che incartano)
     pacco: (tl) => banda(900, 340) + T('Le consegne le facciamo noi.', tl, { top: 900, h: 340, size: 100, ev: [4] }),
     // due frasi in un'inquadratura: prima «anche dei clienti di sempre» sullo schermo sfocato, poi su «E restano tuoi» la lista dei clienti
