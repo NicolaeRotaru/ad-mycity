@@ -174,3 +174,46 @@ Il problema principale resta il tono (salto medio 2,7 semitoni, massimo 7,5 su �
 - **Il ginocchio a 1 ha cambiato poco**: il parlato schiacciato di più di 1 dB passa dal 52 al 44%. Il motivo vero è il rilevatore del compressore: reagisce in 5 ms, legge 4-5 dB sopra la media e comincia a comprimere 4-8 dB prima della soglia. **Domattina da provare**, misurando quanto parlato resta schiacciato: soglia a +8 dB invece di +4, oppure attacco a 20-30 ms.
 - **Il picco vero stava a 0,03 dB dal limite**, per colpa del «clac» della prima luce. Ho provato a rimisurare e riabbassare l'audio in giro: **non va**, perché la codifica AAC sposta il picco a caso. Abbassando di 0,4 dB il picco è salito da −1,0 a −0,7 dBTP; al secondo giro il video è finito a −15,8 LUFS, fuori misura. Quel file è stato scartato. Adesso `monta.mjs` abbassa una volta sola verso −1,5, rimisura e si ferma se il picco resta sopra −1. La cura vera è a monte: il clac passa da −13 a −15 dB (`CLAC_DB`), e vale dal montaggio di domattina.
 - Restano uguali: «ENTRO» stacca dalla sua frase di +4,4 dB (+6,3 nella 7), e il limitatore in uscita abbassa di 2,3-4,1 dB tre parole forti del finale.
+
+## Versione 10: l'analisi della versione 9 e il rimontaggio (2026-12-07 01:33)
+
+**In parole semplici.** Nicola ha chiesto: «Analizza il video e capisci da solo cosa non va bene». Sulla versione 9 hanno lavorato due agenti che non l'avevano montata. Il direttore creativo l'ha fatta guardare a quattro titolari simulati. Il collaudo tecnico ha guardato tutti gli 875 fotogrammi. Insieme hanno trovato 25 difetti: alcuni li hanno trovati tutti e due, molti si sistemano nel montaggio, gratis. La versione 10 li sistema, tranne quelli che decide Nicola.
+
+**Cosa cambia per te.** Il video nuovo è `lancio-A-clip-vere-10-achird.mp4`: 29,17 s, −14,2 LUFS, picco vero −1,7 dBTP (nella 9 era −1,0), `controlla-reel` verde. La voce è quella della notte (Achird, versione 9). Stamattina si registra la presa intera.
+
+**Cosa devi fare.** Rispondere alle quattro domande della notte, meglio prima delle 9:
+1. la frase del 10%, A o B;
+2. le parole dell'etichetta, con o senza «AI»;
+3. i 2 secondi girati dal vero a Piacenza;
+4. il pulsante «Invia messaggio».
+
+**Cosa non ho verificato.** Il video non l'ho visto su un telefono, né dentro la cornice di Meta. La variante B l'ho provata solo con tempi finti: la voce vera si registra dopo le 9. Il collaudo indipendente della versione 10 è in corso mentre scrivo.
+
+**Cosa è cambiato, e perché** (in grassetto il difetto della versione 9):
+- **Il gancio: la via accesa durava meno di mezzo secondo, poi 3 s di quasi nero.** Adesso tutte le luci restano accese finché la voce dice «si spengono», a 1,47 s. Poi parte la stessa catena di Fibonacci, tutta in via2: sinistra, 13 fotogrammi dopo l'alta, 21 dopo la destra. La vetrina tremola a 3,13 s. Il velo nero è più leggero: 0,45, prima 0,6.
+- **«Hai un'attività a Piacenza?» era la scritta più piccola, e «Il 6 gennaio» spariva a 0,77 s.** Adesso la domanda è la più grande, su due righe (100 px). La data è piccola (58 px) e resta fino al mese vuoto. «queste luci / si spengono.» entra quando la voce dice «queste».
+- **Giorno e notte a caso.** Il portico innevato del mese vuoto ha il colore «sera», un crepuscolo freddo: più scuro, meno colore, blu nelle ombre (`sera` in `monta.mjs`). Anche la serranda ne ha un po' (0,4).
+- **La serranda saltava in su al taglio di 7,10 s, e l'uomo alzava le mani nel vuoto.** Adesso è un'inquadratura sola, con la clip «serranda»: era già pagata e mai usata, e sale piano per tutti i 3,5 s. L'inquadratura «negozio» è uscita. La scritta va su tre righe, «Ma tu, / la serranda / la alzi lo stesso.», e l'ultima entra su «la alzi». Non resta più un «la» da solo.
+- **Si vedeva solo pane, e due titolari di merceria si fermavano a 8 s.** Le due schede adesso mostrano tre negozi disegnati: merceria (gomitolo), forno (pagnotta), fiorista (fiori). La scheda di via4 è 40 px più giù, così le righe stanno tutte dentro.
+- **«anche a negozio chiuso» mostrava lo stesso uomo alla serranda, di giorno.** Adesso c'è la sera di chi ordina dal divano, con lo schermo sfocato e la notifica «Nuovo ordine». La scritta sta in alto e continua «Con MyCity / ti ordinano online».
+- **La vetrina accesa sotto la scheda della pagina anticipava il finale.** Adesso è sfocata (`sfuma: 16`) e più scura (velo 0,5).
+- **Le consegne coprivano le mani, e si vedeva lui che lavora, nessuna consegna.** Adesso c'è la clip «sacchetto», col sacchetto passato di mano alla porta, già pagata e mai usata. La scritta sta in alto.
+- **La stessa bottega tre volte.** Lo 0 € e «Se non vendi, non paghi» stanno in un'inquadratura sola: «Quanto costa?», poi «0 €», poi in alto «0 € per entrare.» e sotto «Se non vendi, non paghi.». Adesso la bottega compare due volte.
+- **Il 10% era una diapositiva grigia.** Adesso c'è un velo al 50% sulle mani che incartano, e la scritta «Se vendi, / il 10%.» ha la grandezza di «Se non vendi, non paghi». Sotto c'è il confine: «sugli ordini da MyCity» (è vero: registro-fatti, `pricing.commissione`).
+- **La lista dei nomi stava sotto «10% anche sui clienti di sempre».** Diceva «ogni tuo cliente = 10% a noi». Adesso la frase compare intera e col punto, senza lista. I nomi arrivano solo con «I clienti / restano tuoi.» (in evidenza TUOI). Sul telefono c'è un avvicinamento lento: prima era un fermo immagine di 2 s.
+- **«Scrivici ENTRO» senza audio si leggeva «entro quando?».** Adesso: «Scrivici la parola / “ENTRO”». Il fumetto è più piccolo, «inviato» è tolto, e dopo «ENTRO» il fumetto pulsa piano ogni 1,2 s.
+- **Scatti.** Tutte le clip vanno a velocità 0,9375 (30/32): ogni fotogramma della clip è uno del video, nessuno si ripete.
+- **Il bordo della fascia scura si vedeva come una riga.** Adesso sfuma in 280 px con una curva dolce.
+- **L'etichetta al centro per 29 s.** Adesso è piccola (27 px), in basso a destra, con un'ombra scura stretta. Le parole restano «Scene e voce ricostruite» finché Nicola non sceglie.
+- **Clip impastate.** Il 10% scende a ingrandimento 1,15 (era 1,5). Gli avvicinamenti su via2 e via5 sono dimezzati.
+
+**La variante B della frase del 10%** (`prove-voce/copione-conversazione8-B.json`, `testo-conversazione-B.txt`): «Se vendi con MyCity, il dieci per cento. Anche coi clienti di sempre. Al banco, niente. I clienti restano TUOI.» «Quanto costa?» esce, per stare nei tempi. La proposta del direttore era «ci paghi la consegna» e «in negozio, niente». **Non si usa:** il registro dice che il 10% copre tutto il servizio, non solo la consegna, e che vale anche sul ritiro in negozio. «Al banco, niente» invece è vero: quello che il cliente compra di persona, fuori da MyCity, non paga niente. Il montaggio segue già da solo le frasi di B: la scritta diventa «10% anche coi / clienti di sempre.» e sotto «Al banco, niente.». Con tempi finti B arriva a 28 s di voce e a 30,3 s di video: **è a rischio di sforare**. Se la presa vera supera i 27,8 s ci sono due strade: accorciare la coda del cartello (`CODA_CARTELLO`, minimo 1,8 s) oppure restare sulla A.
+
+### Dettagli tecnici
+- `montaggio.html`: `testo()` accetta `|` per andare a capo e `poi: [k, t]`, cioè le parole dalla k in avanti entrano al tempo t. Nuove: `banda()` con sfumatura smoothstep di 280 px, `domandaV`/`dataV`, `IC`/`icona3`/`NEGOZI` (i disegni), `SHV.zeroNonVendi`/`zeroSolo`, il fumetto che pulsa. Tempi nuovi passati da `monta.mjs`: `queste`, `alzi`, `nonvendi`, `banco`.
+- `monta.mjs`:
+  - `SOTTO.serrandaSola` e `SOTTO.lunaSera` prendono il posto di serranda1 e luna nella versione parlata. `negozio` e `nonvendi` hanno durata 0;
+  - `luciVia2` ha quattro tappe: `[spegni, +13 fotogrammi, +21, max(tranne − 0,3, …)]`, e il modo `spegni` di `luciPortico` è cambiato di conseguenza;
+  - nuove le funzioni `sera(k)` (eq e colorbalance) e `sfuma` (gblur);
+  - `CLIENTI` e `RESTANO` seguono la variante del copione.
+- Le copie della versione 9 di `monta.mjs` e `montaggio.html` stanno nella cronologia git (commit `ab0033b75`).

@@ -1,0 +1,68 @@
+{
+ "origine": "copione 8-B (7/12/2026 01:31): la variante della frase del 10%, da registrare stamattina insieme alla A se Nicola non sceglie prima. Perché: nell'analisi della versione 9 quattro titolari simulati su quattro si arrabbiavano su «Se vendi, il dieci per cento. Anche dei clienti di sempre», seguito da «E restano tuoi» («se sono miei, perché vi pago?»). Il principio del direttore creativo: il prezzo va detto insieme al confine. Il fatto non cambia (registro-fatti, pricing.commissione: 10% su tutti gli ordini fatti tramite MyCity, anche dei clienti di sempre e col ritiro in negozio; copre tutto il servizio, non solo la consegna): per questo NON si dice «ci paghi la consegna» (la proposta del direttore) e NON si dice «in negozio, niente» (il ritiro in negozio paga il 10%). Si dice «Al banco, niente»: quello che il cliente compra di persona al banco, fuori da MyCity, non paga niente. «Quanto costa?» esce per stare nei tempi. Il resto come il copione 8 (A). Decide Nicola.",
+ "frasi": [
+  "Il sei gennaio queste luci si spengono.",
+  "Tutte...",
+  "tranne una.",
+  "Arriva il mese vuoto.",
+  "Ma tu la serranda la alzi lo stesso!",
+  "Con MyCity ti ordinano ANCHE a negozio chiuso.",
+  "Mandi le foto: la pagina la scriviamo noi.",
+  "Le consegne le facciamo noi.",
+  "Entrare è gratis.",
+  "Se non vendi, non paghi.",
+  "Se vendi con MyCity, il dieci per cento.",
+  "Anche coi clienti di sempre.",
+  "Al banco, niente.",
+  "I clienti restano TUOI.",
+  "Quella accesa?",
+  "Sei tu.",
+  "Scrivici una parola sola: ENTRO.",
+  "Ti rispondiamo noi."
+ ],
+ "via": [
+  "Ti rispondiamo noi."
+ ],
+ "pausa": {
+  "Il sei gennaio queste luci si spengono.": 0.28,
+  "Tutte...": 0.35,
+  "tranne una.": 0.4,
+  "Arriva il mese vuoto.": 0.25,
+  "Ma tu la serranda la alzi lo stesso!": 0.3,
+  "Con MyCity ti ordinano ANCHE a negozio chiuso.": 0.2,
+  "Mandi le foto: la pagina la scriviamo noi.": 0.2,
+  "Le consegne le facciamo noi.": 0.3,
+  "Entrare è gratis.": 0.2,
+  "Se non vendi, non paghi.": 0.35,
+  "Se vendi con MyCity, il dieci per cento.": 0.2,
+  "Anche coi clienti di sempre.": 0.2,
+  "Al banco, niente.": 0.3,
+  "I clienti restano TUOI.": 0.35,
+  "Quella accesa?": 0.4,
+  "Sei tu.": 0.3,
+  "Scrivici una parola sola: ENTRO.": 0.1
+ },
+ "pausa_base": 0.14,
+ "punti": {
+  "queste": "Il sei gennaio queste luci si spengono.",
+  "si spengono": "Il sei gennaio queste luci si spengono.",
+  "la alzi": "Ma tu la serranda la alzi lo stesso!",
+  "ti ordinano": "Con MyCity ti ordinano ANCHE a negozio chiuso.",
+  "anche": "Con MyCity ti ordinano ANCHE a negozio chiuso.",
+  "il dieci": "Se vendi con MyCity, il dieci per cento."
+ },
+ "ritocchi": {
+  "uniforma": {
+   "max_db": 4
+  },
+  "comprimi": {
+   "sopra_db": 4,
+   "rapporto": 2.5
+  },
+  "punti": [],
+  "perche": "Pareggio delle frasi e compressore dolce, come nella versione 8 della notte; i punti delle parole si misurano sulla presa nuova."
+ },
+ "scelta_presa": {
+  "regola": "Passa la presa che, dopo parlato.py e ritocca-voce.py, ha: salto di tono fra due frasi vicine ≤ 4 semitoni (la versione 8 ne ha 7,5, su «Quanto costa?»); livello delle frasi con deviazione ≤ 1,2 dB; «Arriva il mese vuoto» detta; «Sei tu» che scende in fondo; voce intera ≤ 27,8 s (il video resta sotto i 30). Misura: analizza-fluida.py. Fra le prese che passano, la più bassa di salti di tono. Se nessuna passa, per la B non c'è riserva: resta la A (versione 9 o la presa A scelta)."
+ }
+}
