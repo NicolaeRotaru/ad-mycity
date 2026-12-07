@@ -371,3 +371,25 @@ Il ricontrollo della 16 (`giudizi-2026-12-07/collaudo-16.md`) dice «pronto con 
 - **«Se non vendi, non paghi.»** entra 0,05 s prima, e il taglio sul 10% cade 0,03 s prima di «Se vendi» invece di 0,1 s.
 - **Il «tic» all'attacco della voce** ha una dissolvenza di 20 ms invece di 10. La voce comincia a parlare a 24 ms, quindi la parola non si tocca.
 - **Le foto Forno e Alimentari** sono ritagliate più a destra, senza lo stipite blu della porta. Quelle della 16 sono in `foto-prodotti/archivio-v16/`.
+
+## Spot B versione 3, spot C versione 2, spot A versione 18 (2026-12-07 15:09)
+
+**In parole semplici.** Il direttore creativo (`giudizi-2026-12-07/giudizio-spot-B-C.md`) ha dato lo spot B «pronto con riserve» e lo spot C «non pronto». Il collaudo tecnico (`collaudo-spotB-2.md`, `collaudo-spotC-1.md`) ha aggiunto un difetto grave di onestà su C e una promessa di troppo su B. Le nuove versioni li correggono tutti, con zero euro: niente clip nuove, solo frasi rifatte col piano gratuito di Google e montaggio. Ricontrollo indipendente in corso: `collaudo-18.md`, `collaudo-spotB-3.md`, `collaudo-spotC-2.md`.
+
+**Le frasi, che sono la cosa che Nicola ha chiesto di curare di più.**
+- Spot B. Prima diceva «Quando riapri, lo prepari tu.», ora dice «Lo prepari tu, quando riapri.». La frase vecchia finiva salendo, come una domanda: Praat misura +6,8 semitoni negli ultimi 60 ms. Anche con una regia nuova, due prese su tre salivano ancora, perché un «tu» in fondo alla frase tende a salire. Girata, la frase scende e fa coppia con quella dopo: «Lo prepari tu… Glielo portiamo noi…».
+- Spot B. Prima diceva «all'ora che ha scelto lei», ora dice «nella fascia che ha scelto lei». La cliente sceglie una fascia di consegna, lunga da un'ora e mezza a tre ore e mezza, non un'ora precisa (registro, `consegna.fasce-orarie`).
+- Spot C. «In quell'ordine puoi esserci anche tu.» prende il posto di «Nel suo ordine può esserci anche la tua bottega.». Prima diceva «Se vendi, il dieci per cento su quell'ordine.», ora dice «Se vendi, su quell'ordine paghi il dieci per cento.»: la frase vecchia non aveva il verbo, e a orecchio si poteva capire «se vendi il dieci per cento».
+- Le frasi nuove sono **innestate** nelle prese di stamattina, che avevano preso 5 e 4,5 su 5 all'ascolto. Si cambia solo la frase, e la voce resta quella. All'ascolto non si sente nessuna cucitura, e il volume delle frasi resta entro 0,9 dB.
+- È nata **`prove-voce/intonazione.py`**: una prova che diventa rossa quando una frase col punto finisce salendo come una domanda. Sulla voce B vecchia è rossa; sulle nuove B e C e sullo spot A è verde. Sull'intonazione il giudice a parole di Google non serve: ha chiamato «domanda» anche una presa che scendeva di 8 semitoni.
+
+**Le immagini.**
+- Spot B. Sotto «Hai venduto a serranda chiusa.» non c'è più la vetrina accesa, che diceva il contrario ed è il finale dello spot A. Ora c'è la serranda tirata giù, con sopra la notifica «Nuovo ordine». Nessuna clip ha la serranda chiusa del tutto: questa è la fine della clip che scende, quasi ferma. La porta col sacchetto è stretta 1,5 volte e più scura, così la casa americana si vede meno.
+- Spot C. Prima, nell'apertura, si vedeva un telefono con tre negozi col pulsante «Ordina». Ora la domanda «Hai una bottega a Piacenza?» è la scritta più grande, e sotto c'è la scheda «Il suo ordine» con l'etichetta **«esempio»**, ancora vuota. La scheda si riempie riga per riga sulle parole pane, frutta, caffè, vino. Su «anche tu» si aggiunge la riga «La tua bottega». Il collaudo tecnico aveva fermato l'elenco di negozi, perché fa credere a un MyCity già pieno, mentre oggi la bottega vera è una sola.
+- Spot C. Il 10% ha un'inquadratura diversa del banco, e «I clienti restano tuoi» va sulla serranda che sale: prima banco e sacchetto tornavano identici. Sotto «Entrare non costa niente» la musica scende di 3 dB.
+- In tutti e tre la musica sfuma in 0,5 s e finisce 0,1 s prima dell'ultimo fotogramma. Nello spot B si spezzava a −34 dB, perché il video si chiudeva prima della fine della dissolvenza.
+- Spot A, versione 18. «Se non vendi, non paghi.» entra tutta insieme, così resta intera più a lungo. Era l'ultimo minore del ricontrollo della 17.
+
+**I file.** `lancio-A-clip-vere-18-achird.mp4` (27,0 s, −14,4 LUFS), `lancio-B-clip-vere-3-achird.mp4` (25,1 s, −14,3 LUFS), `lancio-C-clip-vere-2-achird.mp4` (25,8 s, −14,2 LUFS): tutti verdi a `controlla-reel`. Le voci sono `prove-voce/voce-spotB5-achird/` e `voce-spotC5-achird/`, ognuna col suo LEGGIMI. Le prove di montaggio superate stanno nella scratchpad, in `archivio-render/`.
+
+`node monta.mjs vero --parlato --spot B --clip clip-vere-2026-12-05 --voce-dir prove-voce/voce-spotB5-achird --out lancio-B-clip-vere-3-achird.mp4` (e `--spot C` con `voce-spotC5-achird`).

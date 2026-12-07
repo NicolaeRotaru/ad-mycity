@@ -2818,3 +2818,20 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Perché:** sono scelte sue sul pubblico della campagna e sul numero di spot.
 - **Cosa ne segue:** nelle schede della versione 15 merceria e fiorista escono; restano solo alimentari. Foto di frutta e verdura, caffè e vino non ne abbiamo: i generatori gratuiti di Google rispondono «limite 0», il credito Vercel è finito, vast.ai è spesa 🔴. Ho chiesto di aprire alla sessione Wikimedia Commons (foto libere, gratis): dal telefono non si può approvare, Nicola ha chiesto cos'era. Intanto le schede usano tre ritagli dalle nostre scene (pagnotte, barattoli, brioche). Dopo la versione 15, gli spot B e C.
 
+
+## 2026-12-07 15:09 — Spot B e C: frasi rifatte e scheda «esempio» (🟡 il montaggio; 🔴 restano pubblicazione e spesa)
+- **Cosa:**
+  - Spot B. «Quando riapri, lo prepari tu.» diventa «Lo prepari tu, quando riapri.»: finiva salendo come una domanda (+6,8 semitoni, misura Praat). «all'ora che ha scelto lei» diventa «nella fascia che ha scelto lei».
+  - Spot C. Due frasi nuove: «In quell'ordine puoi esserci anche tu.» e «Se vendi, su quell'ordine paghi il dieci per cento.».
+  - Spot C. La scheda «Il suo ordine» porta l'etichetta «esempio», e nell'apertura non c'è più l'elenco di negozi col pulsante «Ordina».
+  - Spot B. La serranda giù con «Nuovo ordine» prende il posto della vetrina accesa.
+  - Spot A, versione 18: un ritocco minore.
+- **Perché:**
+  - Nicola, 12:33: «analizza bene… a volte le dici in modi che non vanno bene o usi delle parole che non vanno bene».
+  - Il direttore creativo ha dato C «non pronto» (prezzo senza verbo, solo pane nelle immagini) e B «con riserve».
+  - Il collaudo tecnico ha fermato C per onestà: le immagini facevano credere a un MyCity pieno di botteghe, mentre il negozio vero è uno solo (registro, `negozio.faro`). Su B ha trovato una promessa di troppo: la cliente sceglie una fascia, non un'ora (`consegna.fasce-orarie`).
+- **Cosa ne segue:**
+  - Video `lancio-B-clip-vere-3-achird.mp4`, `lancio-C-clip-vere-2-achird.mp4`, `lancio-A-clip-vere-18-achird.mp4`, tutti verdi alla forma. Ricontrollo indipendente in corso.
+  - Nuova prova `prove-voce/intonazione.py`: diventa rossa se un'affermazione sale come una domanda.
+  - Spesa: zero euro, sei voci del piano gratuito di Google (due prese intere, quattro pezzi corti).
+  - Restano a Nicola la pubblicazione e i 21 €. Per C servono anche il legale sul vino portato a casa (controllo dell'età) e la sua scelta su «esempio» e «anche tu».
