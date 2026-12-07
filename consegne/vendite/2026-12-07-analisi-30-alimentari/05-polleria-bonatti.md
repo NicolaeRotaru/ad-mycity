@@ -36,13 +36,13 @@ Alimentari aperto: da confermare. Polleria in più elenchi con telefono, ma ness
 ## I dati
 | Voce | Valore | Stato | Fonte |
 |---|---|---|---|
-| Tipo | Polleria: polli, conigli e selvaggina, vendita al dettaglio | da_confermare | https://www.misterimprese.it/emilia-romagna/piacenza/piacenza/pollame-conigli-e-selvaggina-vendita-al-dettaglio/961414.html |
+| Tipo | Polleria, commercio al dettaglio | da_confermare | https://www.misterimprese.it/emilia-romagna/piacenza/piacenza/pollame-conigli-e-selvaggina-vendita-al-dettaglio/961414.html |
 | Indirizzo | Via Calzolai 40, 29100 Piacenza (un altro elenco: civico 42, 29121) | frammento | https://it.infoaboutcompanies.com/Catalog/Emilia-Romagna/Piacenza/Polleria/Polleria-Bonatti |
 | Telefono pubblico | 0523 326621 | da_confermare | https://www.tuttoindirizzi.it/azienda-indirizzo-telefono-mail/agroalimentari/1623200/pollerie-bonatti-sas-via-calzolai-40-piacenza-piacenza-0523326621 |
 | Sito | Non trovato | non_trovato | null |
 | Orari | Non trovati | non_trovato | null |
 | Da quando c'è | Non trovato | non_trovato | null |
-| Cosa vende | Polli, conigli, selvaggina | da_confermare | https://www.misterimprese.it/emilia-romagna/piacenza/piacenza/pollame-conigli-e-selvaggina-vendita-al-dettaglio/961414.html |
+| Cosa vende | Pollame, conigli e selvaggina (dall'elenco) | da_confermare | https://www.misterimprese.it/emilia-romagna/piacenza/piacenza/pollame-conigli-e-selvaggina-vendita-al-dettaglio/961414.html |
 | Consegne o prenotazioni | Non trovate | non_trovato | null |
 
 ## Cosa ha
