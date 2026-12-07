@@ -242,3 +242,60 @@ Misure del ricontrollo:
   - spot C versione 3: inquadratura del sacchetto 46,1.
 - Confronto: `psnr` su 270×480. Spot B sotto 40 dB solo i fotogrammi 195-269, spot C solo 270-312. Audio: md5 del PCM uguale, 24277b34975ff61ab7df7b8faa42cae8 per B e ff8d326e97b416f3e6767dca0277b00e per C.
 - Non ho toccato video né codice. Ho aggiunto solo questa sezione.
+
+---
+
+## Ricontrollo B-6 · 2026-12-07 17:00
+
+Cosa è cambiato rispetto alla versione 5, solo sul sacchetto alla porta: l'ombra e la «sera» sono più leggere, e dopo 7,85 s il lato sinistro si scurisce con una sfumatura. Ho messo a confronto le versioni 4, 5 e 6, fotogramma per fotogramma. La luce è sempre la luminosità media, da 0 a 255. Le mie cifre non coincidono con quelle del coordinatore, che misura in un altro modo, ma vanno nella stessa direzione.
+
+**1 · La casa si vede ancora? Poco. Gravità: lieve.**
+- **La buca delle lettere**, da 6,50 a 7,80 s, ha circa il 70% della luce della versione 4. Il riflesso dell'ottone scende da 210 a 121, e il contrasto al 60%. Si vede, ma smorzata: nella versione 5 il riflesso arrivava solo a 80.
+- **Le assi azzurre.** Fra 7,40 e 7,85 s, prima che entri la sfumatura, si vedono quasi come nella versione 4: dall'86% al 96% della luce, dall'80% all'86% del contrasto. Da 8,00 s scendono al 29-49% della luce e al 23-34% del contrasto, come nella versione 5.
+- **La finestra in alto a sinistra** ha il 43% della luce, poi il 17% quando entra la sfumatura.
+- Rispetto alla versione 4 resta circa mezzo secondo di assi ben visibili, invece di 1,6 secondi.
+
+**2 · Il soggetto resta in luce? Sì, sacchetto e mani. Gravità: nessuna.**
+- **Il sacchetto** ha fra il 94% e il 104% della luce della versione 4.
+- **Le mani** hanno l'84% nel primo secondo e fra l'88% e il 99% dopo. Nella versione 5 scendevano al 52%.
+- La sfumatura di sinistra non tocca il sacchetto: quando entra, lui è già oltre la metà del quadro. All'ultimo fotogramma se ne vedono 455 pixel di larghezza, come prima.
+
+**3 · L'ombra o la sfumatura si notano? Poco. Gravità: lieve.**
+- **Il buio.** La luce media dell'inquadratura è 33. Nella versione 4 era 46, nella versione 5 era 24. Resta l'inquadratura più buia dello spot, ma vicina alla seconda, che sta a 41.
+- **Il taglio d'entrata.** Dalla serranda in luce la luce scende da 82 a 31: circa 2,6 volte più buio. Nella versione 4 il salto era 1,9 volte, nella versione 5 era 4 volte. È un passaggio dalla mattina alla sera, e si legge così.
+- **Il taglio d'uscita.** La luce risale da 23 a 46, cioè il doppio. Nella versione 4 risaliva solo da 39 a 47.
+- **Il bordo della sfumatura** non si vede. Lungo il quadro la luce sale piano: dal 27% al bordo sinistro al 55% a un terzo, all'83% poco oltre il 40%. Non c'è un gradino né una riga verticale.
+- **L'entrata della sfumatura** si avverte appena. Fra 7,73 e 8,40 s il lato sinistro passa da 52 a 18 di luce, mentre la camera è ferma. Da un fotogramma all'altro cambia al massimo di 4 livelli, e il quadro intero di 1. Sembra la sera che cala dietro al sacchetto.
+
+**4 · Il resto è identico alla versione 5? Sì.**
+- **Il suono** non cambia: stesso file audio, bit per bit.
+- **I fotogrammi fuori dal sacchetto.** Sono identici bit per bit 645 su 678. Gli altri 33 hanno solo il rumore della ricompressione: almeno 50,6 dB di somiglianza.
+- **Il testo** sopra il sacchetto è lo stesso: sui suoi pixel la differenza media è di 2 livelli su 255, solo sui bordi delle lettere.
+
+**Verdetto del ricontrollo (semaforo tecnico)**
+- **Spot B versione 6: pronto.** Della casa americana resta poco. L'ombra non mangia più le mani, e il buio resta un passaggio naturale verso la sera. Restano solo punti lievi:
+  - mezzo secondo di assi ben visibili, fra 7,40 e 7,85 s.
+  - il sacchetto che scivola dietro lo stipite alla fine.
+  - un taglio d'entrata un po' più netto della versione 4.
+- **Spot C**: resta valida la versione 3, pronta.
+- **Prima di pubblicare** resta l'etichetta AI di Meta, come in cima al verbale.
+
+Misure del ricontrollo:
+- File: `lancio-B-clip-vere-6-achird.mp4`, md5 5f3bcad6b3d230f97af230375537dcca, 753 fotogrammi, 25,100 s.
+- Ombra: `vignette=angle=0.8`, y0 0,55 dell'altezza (`monta.mjs`, riga 170). Per `b_portiamo`, sera 0,45 (riga 102).
+- Sfumatura: `montaggio.html`, riga 348. È un gradiente da sinistra: 0,8 al bordo, 0,6 al 24% della larghezza, 0 al 40%. Entra fra 1,35 e 1,85 s dell'inquadratura, con un'accelerazione morbida.
+- Uscite: `ombra-B6.txt`. Fogli: `B6-vs-B4.jpg` e `B6-sfumatura.jpg`, nella cartella di lavoro di prima.
+- Assi, zona x da 0 a 120 e y da 1150 a 1650, luce nelle versioni 4 / 5 / 6:
+  - 7,60 s: 29,4 / 19,4 / 28,3;
+  - 7,80 s: 38,1 / 22,0 / 32,9;
+  - 8,40 s: 41,7 / 10,0 / 12,9;
+  - 8,97 s: 41,5 / 7,9 / 12,1.
+- Buca delle lettere, picco di luce nelle versioni 4 / 5 / 6: 210 / 79 / 121.
+- Luce media per inquadratura, versione 6: 59,6 · 63,3 · 102,9 · 80,7 · **33,4** · 52,5 · 41,4 · 41,0 · 61,1 · 91,6 · 106,5.
+- Tagli, luminosità dei fotogrammi interi:
+  - versione 4: dal 194 al 195 da 83,3 a 43,1; dal 269 al 270 da 38,7 a 46,7;
+  - versione 6: dal 194 al 195 da 82,2 a 31,5; dal 269 al 270 da 23,1 a 46,1.
+- Confronto con la versione 5:
+  - `psnr` su 270×480: sotto 40 dB solo i fotogrammi 195-269;
+  - md5 del PCM uguale, 24277b34975ff61ab7df7b8faa42cae8.
+- Non ho toccato video né codice. Ho aggiunto solo questa sezione.

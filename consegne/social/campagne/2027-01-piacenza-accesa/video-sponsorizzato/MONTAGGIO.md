@@ -393,3 +393,26 @@ Il ricontrollo della 16 (`giudizi-2026-12-07/collaudo-16.md`) dice «pronto con 
 **I file.** `lancio-A-clip-vere-18-achird.mp4` (27,0 s, −14,4 LUFS), `lancio-B-clip-vere-3-achird.mp4` (25,1 s, −14,3 LUFS), `lancio-C-clip-vere-2-achird.mp4` (25,8 s, −14,2 LUFS): tutti verdi a `controlla-reel`. Le voci sono `prove-voce/voce-spotB5-achird/` e `voce-spotC5-achird/`, ognuna col suo LEGGIMI. Le prove di montaggio superate stanno nella scratchpad, in `archivio-render/`.
 
 `node monta.mjs vero --parlato --spot B --clip clip-vere-2026-12-05 --voce-dir prove-voce/voce-spotB5-achird --out lancio-B-clip-vere-3-achird.mp4` (e `--spot C` con `voce-spotC5-achird`).
+
+## Spot B versione 6, spot C versione 3: le riserve del ricontrollo (2026-12-07 16:57)
+
+**In parole semplici.** Il ricontrollo indipendente delle 15:50 ha dato lo spot A versione 18 «pronto», e gli spot B versione 3 e C versione 2 «pronti con riserve» (`collaudo-18.md`, `collaudo-spotB-3.md`, `collaudo-spotC-2.md`). Le versioni nuove sistemano sei delle riserve, solo col montaggio e a zero euro. Restano solo cose lievi, scritte sotto. Il ricontrollo finale (`collaudo-spotB-4-C-3.md`, sezioni in fondo) dà **pronti** lo spot B versione 6 e lo spot C versione 3.
+
+**Cosa cambia.**
+- Spot B. «Lo prepari tu,» c'è intera dal primo fotogramma del banco. Prima entrava in 0,12 s e restava intera solo 0,67 s, cioè 0,22 s a parola contro un minimo di 0,25.
+- Spot B. «nella fascia che ha scelto lei.» arriva 0,27 s prima della voce ed entra in 0,1 s. Così si legge per intero mentre la voce la dice.
+- Spot B e C. Il sacchetto alla porta va alla velocità normale della clip, 0,9375, e la finestra sta tutta a destra, più in basso. Le mani passano sotto la scritta, con almeno 58 pixel di margine. Nello spot C il sacchetto resta intero fino al taglio. Nello spot B, dagli 8,43 s, scivola dietro lo stipite della porta, che fa parte della clip: all'ultimo fotogramma se ne vedono circa due terzi. La finestra è già tutta a destra, quindi di più non si può fare. Una prova di mezz'ora prima fermava la clip a 1,7 s. Il motore allora la rallentava a 0,68 e fondeva i fotogrammi, col rischio di mani doppie, quindi è stata scartata. A 0,9375 la clip, che va a 32 fotogrammi al secondo, dà esattamente un fotogramma vero per ogni fotogramma dello spot.
+- Spot C. L'etichetta «esempio» della scheda dell'ordine è più grande: lettere bianche da 42 px su fondo terracotta, al posto delle lettere terracotta da 32 px con il bordo.
+- Spot C. La pillola «Un ordine solo, una consegna» entra 0,1 s prima e in 0,15 s, così resta intera abbastanza per leggerla.
+- Spot B e C. L'audio adesso è lungo esattamente come il video: prima finiva 33 millesimi prima.
+- Spot B, versioni 5 e 6. Il ricontrollo di B-4 e C-3 (`collaudo-spotB-4-C-3.md`) ha dato C «pronto» e B «pronto con riserve». La riserva media: spostando la finestra a destra erano tornate la buca delle lettere e le assi azzurre della casa americana, circa il 40% del quadro da 7,40 a 9,00 s. La versione 5 ci metteva sopra un'ombra che segue il sacchetto, cioè il filtro `vignette` di ffmpeg con angolo 1,1. La casa spariva, ma l'inquadratura diventava la più buia dello spot: 24 su 255, mentre le altre stanno a 40. La versione 6 usa un'ombra più leggera (angolo 0,8) e una «sera» più leggera (0,45). In più, in `montaggio.html` c'è una sfumatura scura sul lato sinistro, che entra quando il sacchetto è già passato a destra. Misure su questa inquadratura, in luce media su 255: assi 37 (B-4 60), sacchetto 59 (B-4 56), quadro intero 46 (B-4 57, B-5 37). In `monta.mjs` l'ombra è l'opzione `ombra: [t0, x0, t1, x1, forza]`, che si può usare anche su altre inquadrature.
+- Spot C resta alla versione 3. La prova con l'ombra (C-4) era più buia e non migliore: lì il sacchetto dura 1,4 s e la casa si vede poco.
+
+**Cosa resta, lieve.**
+- Spot B: le assi azzurre si vedono ancora fra 7,40 e 7,85 s, prima che entri la sfumatura; da 8,00 s hanno il 29-49% della luce di B-4. Al taglio d'entrata del sacchetto la luce scende di 2,6 volte (in B-4 di 1,9).
+- Spot C, da 17,47 a 17,70 s: una mano un po' doppia sul banco del 10%, perché la clip lì va a 0,74. È la stessa della versione 2.
+- Spot B: nella serranda rallentata le lamelle sono un po' morbide nei fotogrammi fusi, ma la mano è una sola.
+
+**I file.** Quelli da pubblicare sono `lancio-B-clip-vere-6-achird.mp4` (25,1 s, −14,3 LUFS) e `lancio-C-clip-vere-3-achird.mp4` (25,8 s, −14,2 LUFS), tutti e due verdi a `controlla-reel`. Audio e video sono lunghi uguali: 25,100 e 25,767 s. Le prove B-4, B-5 e C-4 restano nella cartella e nel deposito, da non pubblicare. Le versioni di prima restano nel deposito, nei commit di prima. La prova scartata del sacchetto sta nella scratchpad, in `archivio-render/`.
+
+`node monta.mjs vero --parlato --spot B --clip clip-vere-2026-12-05 --voce-dir prove-voce/voce-spotB5-achird --out lancio-B-clip-vere-6-achird.mp4` (e `--spot C` con `voce-spotC5-achird`, `--out lancio-C-clip-vere-3-achird.mp4`).
