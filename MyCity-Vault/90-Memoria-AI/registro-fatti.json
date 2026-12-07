@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-12-04 15:45",
+  "aggiornato": "2026-12-08 00:38",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -2604,6 +2604,16 @@
       "valore": "Bando imprese Hub urbano del Comune di Piacenza 2026: aperto, domande entro l'11/1/2027. 400.000 euro (Comune e Regione), contributo a fondo perduto del 60%, da 3.000 a 20.000 euro per sede (non chiaro se spesa o contributo), graduatoria per merito. Paga solo investimenti: locali, attrezzature, arredi, vetrine, insegne, digitalizzazione e innovazione dell'offerta. Il canone mensile MyCity probabilmente NON conta (non è un investimento); può contare un lavoro digitale una tantum. Serve aderire all'accordo di partenariato dell'Hub (possibile fino alla scadenza). Sportello tecnico il giovedì in via Beverora. Esclusi: compro oro, banche, sanità privata, giochi e scommesse, distributori automatici, locali da ballo. Mai dire «te lo paga il Comune». Testo ufficiale non ancora aperto: confermato da otto fonti concordi.",
       "fonte": "WebSearch estesa 2026-12-04 16:30: comune.piacenza.it/it/news/bando-imprese, liberta.it, unionecommerciantipc.it, piacenza24.eu, artigianipiacenza.it, piacenzasera.it, emiliaromagnanews24.it, quotidianopiacenza.online",
       "aggiornato": "2026-12-04 15:45",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "clienti.tropico-lunedi-dicembre",
+      "nome": "Il Tropico aperto i lunedì di dicembre",
+      "valore": "Il Tropico Latino di solito il lunedì è chiuso. A dicembre 2026 apre anche i lunedì 14, 21 e 28 dicembre, dalle 18:30 alle 23:00, con la cucina aperta dalle 18:30 alle 23:00. Il lunedì non c'è niente di diverso dagli altri giorni. Si prenota su WhatsApp al 331 217 3684. È il tema dello spot sponsorizzato del Tropico.",
+      "fonte": "Nicola in chat all'AD, 2026-12-08 00:3x: «il contesto dell'ads sui social è per promuovere il lunedì, che di solito siamo chiusi»; risposte: solo i lunedì di dicembre, 18:30-23, cucina 18:30-23, niente di speciale, prenota su WhatsApp",
+      "aggiornato": "2026-12-08 00:38",
       "storia": [],
       "caccia": [],
       "esenzioni": []

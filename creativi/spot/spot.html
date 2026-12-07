@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<!-- Il disegnatore dei fotogrammi degli spot (8/12/2026). Lo guida monta-spot.mjs: window.carica(piano), poi window.render(t) per ogni fotogramma.
+     Disegna: la foto vera che si muove piano (o i fotogrammi di una clip), la luce che si accende, le scritte parola per parola
+     come negli spot di MyCity «Piacenza resta accesa», il cartello finale coi colori del marchio. Niente di specifico di un cliente: tutto viene dal piano. -->
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+.abs{position:absolute}
+#fondo,#sopra{position:absolute;inset:0;overflow:hidden}
+.p{display:inline-block;white-space:nowrap}
+</style></head>
+<body><div id="fondo"></div><div id="sopra"></div>
+<script>
+const ease = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+const back = (x) => { x = Math.max(0, Math.min(1, x)); const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const lin = (a, b, p) => a + (b - a) * p;
+let P = null, K = null;
+const IMG = {}, CLIP = {}, GRANA = [];
+
+window.carica = async (piano) => {
+  P = piano; K = piano.marchio;
+  const st = document.createElement('style');
+  st.textContent = (K.font || []).map((f) => `@font-face{font-family:${f.famiglia};font-weight:${f.peso};src:url(${f.url})}`).join('\n');
+  document.head.appendChild(st);
+  await Promise.all((K.font || []).map((f) => document.fonts.load(`${f.peso} 50px ${f.famiglia}`)));
+  await document.fonts.ready;
+  const carica1 = (url) => new Promise((ok, no) => { const im = new Image(); im.onload = () => im.decode().then(() => ok(im), () => ok(im)); im.onerror = () => no(new Error('immagine che non si apre: ' + url)); im.src = url; });
+  for (const s of P.scene) {
+    if (s.foto && !IMG[s.foto]) IMG[s.foto] = await carica1(s.fotoUrl);
+    if (s.clip && !CLIP[s.clip]) CLIP[s.clip] = await Promise.all(s.clipUrl.map(carica1));
+  }
+  if (K.logoUrl) IMG.__logo = await carica1(K.logoUrl);
+  // grana da pellicola: quattro tessere di rumore, una diversa a ogni fotogramma, così la foto ferma «respira» come un video
+  for (let g = 0; g < 4; g++) { const c = document.createElement('canvas'); c.width = 540; c.height = 960; const x = c.getContext('2d'); const d = x.createImageData(540, 960);
+    let seme = 1234567 + g * 7919; const rnd = () => (seme = (seme * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (rnd() - 0.5) * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    x.putImageData(d, 0, 0); GRANA.push(c.toDataURL('image/png')); }
+  return { scene: P.scene.length, foto: Object.keys(IMG).length };
+};
+
+// la foto «copre» il 9:16; z ingrandisce, x e y dicono quale parte resta in vista (0 = sinistra/alto, 1 = destra/basso)
+function fotoHtml(im, m, p, filtro) {
+  const s0 = Math.max(1080 / im.naturalWidth, 1920 / im.naturalHeight);
+  const q = 0.75 * p + 0.25 * (0.5 - 0.5 * Math.cos(Math.PI * p)); // quasi lineare, con l'attacco e la fine morbidi
+  const z = lin(m.z[0], m.z[1], q), x = lin(m.x[0], m.x[1], q), y = lin(m.y[0], m.y[1], q);
+  const W = im.naturalWidth * s0 * z, H = im.naturalHeight * s0 * z;
+  return `<img src="${im.src}" style="position:absolute;left:0;top:0;width:${im.naturalWidth}px;height:${im.naturalHeight}px;transform-origin:0 0;transform:translate(${(-(W - 1080) * x).toFixed(2)}px,${(-(H - 1920) * y).toFixed(2)}px) scale(${(s0 * z).toFixed(5)});filter:${filtro}">`;
+}
+// la foto intera, larga quanto lo schermo, sopra una sua copia sfocata e scura (per le foto orizzontali con un soggetto largo, come le mani col piatto)
+function interaHtml(im, m, p, filtro) {
+  const q = 0.75 * p + 0.25 * (0.5 - 0.5 * Math.cos(Math.PI * p)), z = lin(m.z[0], m.z[1], q);
+  const s = 1080 / im.naturalWidth * z, H = im.naturalHeight * s, y = lin(m.y[0], m.y[1], q);
+  const top = (1920 - H) * y;
+  return fotoHtml(im, { z: [1.15, 1.2], x: [0.5, 0.5], y: [0.5, 0.5] }, p, `blur(28px) brightness(.45) ${filtro}`)
+    + `<img src="${im.src}" style="position:absolute;left:0;top:0;width:${im.naturalWidth}px;transform-origin:0 0;transform:translate(${((1080 - im.naturalWidth * s) / 2).toFixed(2)}px,${top.toFixed(2)}px) scale(${s.toFixed(5)});filter:${filtro};box-shadow:0 30px 80px rgba(0,0,0,.6)">`;
+}
+
+function luceA(s, t) {
+  // luce: [[tempo assoluto, luminosità, durata del passaggio], ...]; prima del primo punto vale la prima luminosità
+  if (!s.luce || !s.luce.length) return s.lum ?? 1;
+  let v = s.luce[0][1];
+  for (let i = 1; i < s.luce.length; i++) { const [ti, vi, di] = s.luce[i]; if (t >= ti) { const pp = cl((t - ti) / Math.max(di, 0.001)); const prec = v;
+    // la luce che si accende ha un piccolo sfarfallio, come un'insegna al neon
+    const sf = s.neon && pp < 1 ? (Math.sin(pp * 31) > 0.2 ? 1 : 0.55) : 1; v = lin(prec, vi, ease(pp)) * sf; } }
+  return v;
+}
+
+function scritta(o, t) {
+  const tl = t - o.t; if (tl < -0.01) return '';
+  if (o.fino != null && t > o.fino + 0.16) return '';
+  const fuori = o.fino != null ? 1 - cl((t - o.fino) / 0.15) : 1;
+  const parole = o.testo.split(' ');
+  const n = o.testo.replace(/ \| /g, ' ').length;
+  const size = o.size || (n <= 12 ? 136 : n <= 22 ? 112 : n <= 32 ? 96 : 86);
+  const ev = o.ev || [];
+  let k = -1;
+  const w = parole.map((p) => {
+    if (p === '|') return '<br>';
+    k++;
+    const insieme = !!o.insieme;
+    const da = insieme ? 0 : 0.04 + k * 0.045;
+    const x = (tl - da) / (insieme ? 0.15 : 0.22), e = back(x);
+    return `<span class="p" style="margin:0 .12em;opacity:${(cl(x * 2.4) * fuori).toFixed(2)};transform:translateY(${((1 - e) * 46).toFixed(1)}px);color:${ev.includes(k) ? K.accento : '#FFFFFF'}">${esc(p)}</span>`;
+  }).join('');
+  const ombra = 'text-shadow:0 2px 6px rgba(0,0,0,.75),0 6px 30px rgba(0,0,0,.6)';
+  let so = '';
+  if (o.sotto) { const ts = o.sottoT ?? o.t + 0.35; so = `<div style="margin-top:24px;font:700 ${o.sottoSize || 52}px ${K.testo};color:${o.sottoColore || '#FFFFFF'};${ombra};opacity:${(ease((t - ts) / 0.2) * fuori).toFixed(2)}">${esc(o.sotto)}</div>`; }
+  return `<div class="abs" style="left:110px;right:110px;top:${o.top ?? 300}px;height:${o.h ?? 420}px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font:800 ${size}px ${K.titoli};letter-spacing:-.015em;line-height:1.06;${ombra}">${w}</div>${so}</div>`;
+}
+
+function cartello(c, s, t) {
+  // in colonna: ogni riga prende lo spazio che le serve, anche se va a capo (8/12, primo provino: le righe a capo si accavallavano)
+  const tl = t - s.t0, en = (i) => ease((tl - 0.05 - i * 0.12) / 0.3), su = (i) => ((1 - en(i)) * 40).toFixed(1);
+  const fondo = c.fondo || K.accento, chiaro = c.chiaro ?? true; // di base il colore d'accento: il logo scuro su fondo scuro spariva
+  const testo = c.colore || (chiaro ? K.scuro : '#FFFFFF');
+  let h = `<div class="abs" style="inset:0;background:${fondo}"></div>`
+    + `<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 40%, rgba(255,255,255,${chiaro ? .22 : .10}), rgba(0,0,0,${chiaro ? .12 : .35}) 78%)"></div>`;
+  const pezzi = []; let i = 0;
+  const st = (k) => `opacity:${en(k).toFixed(2)};transform:translateY(${su(k)}px)`;
+  if (IMG.__logo && c.logo !== false) pezzi.push(`<img src="${IMG.__logo.src}" style="width:${c.logoLargo || 400}px;margin-bottom:46px;${st(i++)}">`);
+  for (const r of c.righe) {
+    if (r.stile === 'bolla') {
+      const bc = r.colore || (chiaro ? '#FFFFFF' : '#FFFFFF');
+      pezzi.push(`<div style="position:relative;margin:26px 0 64px;${st(i++)}"><div style="padding:30px 64px;border-radius:44px;background:${bc};box-shadow:0 18px 50px rgba(0,0,0,.25);text-align:center">`
+        + (r.sopra ? `<div style="font:700 44px ${K.testo};color:${r.coloreSopra || '#1DA851'};margin-bottom:4px">${esc(r.sopra)}</div>` : '')
+        + `<div style="font:800 ${r.size || 96}px ${K.titoli};color:${r.coloreTesto || K.scuro};white-space:nowrap">${esc(r.testo)}</div></div>`
+        + `<div style="position:absolute;right:120px;bottom:-40px;width:0;height:0;border-left:32px solid transparent;border-right:32px solid transparent;border-top:42px solid ${bc}"></div></div>`);
+      continue;
+    }
+    const sz = r.size || (r.stile === 'titolo' ? 100 : r.stile === 'piccola' ? 46 : 58);
+    const font = r.stile === 'titolo' ? `800 ${sz}px ${K.titoli}` : `700 ${sz}px ${K.testo}`;
+    pezzi.push(`<div style="font:${font};line-height:1.12;color:${r.colore || testo};margin:${r.spazio ?? 14}px 0;${st(i++)}">${r.html ?? esc(r.testo)}</div>`);
+  }
+  return h + `<div class="abs" style="left:80px;right:80px;top:${c.top ?? 220}px;bottom:${c.basso ?? 420}px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">${pezzi.join('')}</div>`;
+}
+
+window.render = (t) => {
+  const s = P.scene.findLast((x) => x.t0 <= t + 1e-6) || P.scene[0];
+  const p = cl((t - s.t0) / s.d);
+  const lum = luceA(s, t);
+  const filtro = `brightness(${(lum * (s.luminosita ?? 1)).toFixed(3)}) contrast(${s.contrasto ?? 1.05}) saturate(${s.saturazione ?? 1.08})`;
+  let f = '';
+  if (s.foto) f = s.intera ? interaHtml(IMG[s.foto], s.moto, p, filtro) : fotoHtml(IMG[s.foto], s.moto, p, filtro);
+  else if (s.clip) { const fr = CLIP[s.clip]; const im = fr[Math.min(fr.length - 1, Math.floor((t - s.t0) * (s.clipFps || 30) * (s.vel || 1)))]; f = fotoHtml(im, s.moto, p, filtro); }
+  else f = `<div class="abs" style="inset:0;background:${s.colore || K.scuro}"></div>`;
+  // calore e vignetta: la stessa sera calda su tutte le foto, così le foto del fotografo e quelle da studio stanno insieme
+  if (s.caldo !== 0) f += `<div class="abs" style="inset:0;background:rgba(255,140,40,${(0.10 * (s.caldo ?? 1)).toFixed(3)});mix-blend-mode:soft-light"></div>`;
+  if (s.foto || s.clip) f += `<div class="abs" style="inset:0;background:radial-gradient(ellipse 80% 62% at 50% 46%, rgba(0,0,0,0) 45%, rgba(0,0,0,${(s.vignetta ?? 0.55).toFixed(2)}) 100%)"></div>`;
+  // scurisce dove stanno le scritte, perché si leggano su qualunque foto
+  for (const o of s.scritte || []) if (t >= o.t - 0.1) f += `<div class="abs" style="left:0;right:0;top:${(o.top ?? 300) - 160}px;height:${(o.h ?? 420) + 320}px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,${(s.scrim ?? 0.38).toFixed(2)}) 35%,rgba(0,0,0,${(s.scrim ?? 0.38).toFixed(2)}) 65%,rgba(0,0,0,0));opacity:${ease((t - o.t + 0.1) / 0.25).toFixed(2)}"></div>`;
+  if (P.grana !== 0 && (s.foto || s.clip)) f += `<div class="abs" style="inset:0;background:url(${GRANA[Math.floor(t * 30) % 4]});background-size:1080px 1920px;opacity:${P.grana ?? 0.05};mix-blend-mode:overlay"></div>`;
+  document.getElementById('fondo').innerHTML = f;
+  let h = '';
+  if (s.cartello) h += cartello(s.cartello, s, t);
+  for (const o of s.scritte || []) h += scritta(o, t);
+  if (P.etichetta) h += `<div class="abs" style="left:0;right:0;bottom:250px;text-align:center;font:600 30px ${K.testo};color:rgba(255,255,255,.82);text-shadow:0 1px 3px rgba(0,0,0,.9)">${esc(P.etichetta)}</div>`;
+  document.getElementById('sopra').innerHTML = h;
+};
+</script></body></html>
