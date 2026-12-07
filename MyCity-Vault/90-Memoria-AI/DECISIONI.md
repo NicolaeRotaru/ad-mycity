@@ -2811,3 +2811,12 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Tetto:** 350 dollari per il listino nel sito, con ultracode acceso da Nicola sulle sessioni. Partenza il 09/12 dopo le 02:00. La percentuale del limite che Nicola legge nell'app serve prima del via, perché la cifra supera 100 dollari.
 - **Fuori dal tetto:** le foto di SDG in MyCity e il contatore dei limiti (scelta 7) sono un lavoro a sé, con mappa e preventivo suoi.
 - **Colore:** rosso, perché tocca prezzi, promesse ai clienti e spesa. Firmato da Nicola.
+
+## 2026-12-07 12:40 — Sito: subito il minimo del listino, e iscrizione del venditore con sola email e password (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, nella chat «Tre abbonamenti invece di uno» (`session_015BmpnW6t8BrLHEaThP5nBw`), verso le 12:40. Prima ha mandato una foto del pannello del venditore, dove si vedono ancora Base, Business e Premium. Poi ha scritto: «Cambia il minimo indispensabile, poi il 9 farsi il resto. Togli anche l'obbligo di inserire la partita iva, così il venditore può inscriversi solo con email e password, in modo semplice e veloce, ed è già attivo».
+- **Il minimo di oggi:** nel pannello del venditore compare un abbonamento solo, da 100 euro al mese con il primo mese gratis. Si attiva scrivendo a Nicola su WhatsApp. La cassa, i prezzi nel database e i preventivi non si toccano: arrivano col lavoro del 9/12.
+- **L'iscrizione:** bastano email e password, più le spunte di legge. Partita IVA, nome, posizione e telefono si compilano dopo, dal pannello.
+- **Scelta dell'AD, da confermare con Nicola:** il negozio si vede ai clienti solo con l'approvazione di Nicola, come firmato il 06/12 alle 22:46. Per farsi vedere serve anche la partita IVA, perché chi compra deve sapere chi vende.
+- **Registro dei fatti:** riscritto il fatto `negozi.modalita-demo` il 07/12 alle 12:45.
+- **Il lavoro:** un senior tecnico sul ramo `claude/serene-hamilton-un10kf` di mycity, poi un collaudo. Niente migrazioni e niente deploy. La richiesta di modifica la unisce Nicola.
+- **Colore:** rosso, perché tocca prezzi mostrati ai negozi, contratto e dati di legge. Firmato da Nicola.
