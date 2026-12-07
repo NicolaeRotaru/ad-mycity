@@ -21,6 +21,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument('src'); ap.add_argument('dst')
 ap.add_argument('--tempo', type=float, default=1.0)
 ap.add_argument('--pausa-min', type=float, default=0.0)
+# 7/12 23:58, collaudo della A-19: con --pausa-min otto pause di fila uscivano lunghe uguali (0,42 s), «un metronomo». --pausa-mappa a,b,c,d
+# allunga le pause in proporzione: la durata a diventa c, la b diventa d, in mezzo in linea retta. Una pausa non si accorcia mai.
+ap.add_argument('--pausa-mappa', default='')
 ap.add_argument('--frase', action='append', default=[])
 a = ap.parse_args()
 if not (0.8 <= a.tempo <= 1.0): sys.exit('--tempo va fra 0.8 e 1.0: oltre si sente il filtro')
@@ -64,8 +67,13 @@ cur = 0
 for i, b in enumerate(B):
     t, fine = int(round(b['t'] * SR)), int(round(b['fine'] * SR))
     pausa = x[cur:t]
-    if i > 0 and a.pausa_min > 0 and len(pausa) < a.pausa_min * SR and len(pausa) > 0:
-        manca = int(a.pausa_min * SR) - len(pausa)
+    voluta = 0.0
+    if i > 0 and a.pausa_min > 0: voluta = a.pausa_min
+    if i > 0 and a.pausa_mappa:
+        pa, pb, pc, pd = (float(v) for v in a.pausa_mappa.split(','))
+        voluta = max(voluta, pc + (len(pausa) / SR - pa) * (pd - pc) / (pb - pa))
+    if voluta > 0 and len(pausa) < voluta * SR and len(pausa) > 0:
+        manca = int(voluta * SR) - len(pausa)
         m = len(pausa) // 2  # il silenzio di mezzo si ripete fino alla lunghezza chiesta
         riemp = np.resize(pausa[max(0, m - len(pausa) // 4): m + len(pausa) // 4 + 1], manca)
         pausa = np.concatenate([pausa[:m], riemp, pausa[m:]])
@@ -91,7 +99,7 @@ subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', str(
                 str(dst / 'intera.mp3')], input=y.astype(np.float32).tobytes(), check=True)
 meta['battute'] = nuove
 meta['durata'] = round(len(y) / SR, 2)
-meta['origine'] = (f"{meta.get('origine', '')} — allungata con allunga-voce.py da {src.name}: tempo {a.tempo}, pausa minima {a.pausa_min} s"
+meta['origine'] = (f"{meta.get('origine', '')} — allungata con allunga-voce.py da {src.name}: tempo {a.tempo}, pausa minima {a.pausa_min} s" + (f', pause in proporzione {a.pausa_mappa}' if a.pausa_mappa else '')
                    + (', frasi ' + ', '.join(f'«{B[i]["testo"][:24]}» {f}' for i, f in fattori.items()) if fattori else ''))
 (dst / 'battute.json').write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding='utf-8')
 print(f'voce {n / SR:.2f} s → {len(y) / SR:.2f} s (fattore del filtro misurato {k:.4f}) → {dst}')

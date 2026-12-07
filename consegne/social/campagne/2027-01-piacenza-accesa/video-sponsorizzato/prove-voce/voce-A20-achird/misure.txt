@@ -1,0 +1,17 @@
+pausa sill/s  F0 Hz     dB  frase
+         5.7    156  -22.5  Il sei gennaio queste luci si spengono.
+ 0.47    6.4    140  -23.2  Tutte...
+ 0.49    7.5    123  -21.7  tranne una.
+ 0.52    7.5    108  -22.0  Arriva il mese vuoto.
+ 0.44    5.9    131  -22.6  Ma tu la serranda la alzi lo stesso.
+ 0.41    7.5    143  -21.7  Con MyCity ti ordinano anche a negozio chiuso.
+ 0.41    6.2    122  -22.9  Mandi le foto: la pagina la scriviamo noi.
+ 0.35    5.7    114  -23.0  Le consegne le facciamo noi.
+ 0.44    4.8    133  -23.3  Entrare è gratis.
+ 0.41    6.3    105  -22.8  Se non vendi, non paghi.
+ 0.41    5.2    113  -22.9  Se vendi, il dieci per cento.
+ 0.44    6.3    141  -22.4  I clienti restano tuoi.
+ 0.50    8.1    116  -22.8  Quella accesa?
+ 0.50    4.3    105  -23.7  Sei tu.
+ 0.52    5.8    111  -24.0  Scrivici una parola sola: ENTRO.
+media 6.1 sillabe/s parlate · voce 26.8 s · 126 sillabe

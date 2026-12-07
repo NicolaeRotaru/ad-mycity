@@ -36,14 +36,21 @@ x = np.frombuffer(raw, dtype=np.int16).astype(float) / 32768
 salgono = []
 for b in battute:
     a, f = int(b['t'] * SR), int(b['fine'] * SR)
-    p = parselmouth.Sound(x[a:f], SR).to_pitch_ac(time_step=0.01, pitch_floor=70, pitch_ceiling=260)
+    seg = x[a:f]
+    p = parselmouth.Sound(seg, SR).to_pitch_ac(time_step=0.01, pitch_floor=70, pitch_ceiling=260)
     f0 = p.selected_array['frequency']; idx = np.flatnonzero(f0 > 0)
     # 7/12 23:18: un respiro dopo la fine della frase veniva letto come una nota alta (258 Hz su una voce che chiude a 81) e faceva
     # «salire» una frase che scende. Si tolgono in coda i pezzetti di voce di al massimo 4 campioni staccati dal resto da 80 ms o più.
     for _ in range(2):
         if len(idx) < 12: break
         salti = np.flatnonzero(np.diff(idx) >= 8)
-        if len(salti) and len(idx) - (salti[-1] + 1) <= 4: idx = idx[:salti[-1] + 1]
+        coda = idx[salti[-1] + 1:] if len(salti) else idx[:0]
+        # collaudo A-19 (7/12 23:58): si toglie solo se è almeno 8 dB sotto la frase, cioè un respiro e non una sillaba vera
+        if len(salti) and len(coda) <= 4:
+            tt = p.xs()[coda]; pez = np.concatenate([seg[max(0, int((u - 0.01) * SR)): int((u + 0.01) * SR)] for u in tt])
+            rms = lambda z: 20 * np.log10(np.sqrt(np.mean(z ** 2)) + 1e-9)
+            if rms(pez) <= rms(seg) - 8: idx = idx[:salti[-1] + 1]
+            else: break
         else: break
     v = f0[idx]
     if len(v) < 8:

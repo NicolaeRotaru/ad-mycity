@@ -1,0 +1,17 @@
+  ok    ultimo quinto  -8.7 st · ultimi 60 ms  -9.7 st  Il sei gennaio queste luci si spengono.
+  ok    ultimo quinto  -6.5 st · ultimi 60 ms  -6.4 st  Tutte...
+  ok    ultimo quinto  -3.8 st · ultimi 60 ms  -3.6 st  tranne una.
+  ok    ultimo quinto  -2.4 st · ultimi 60 ms  -1.9 st  Arriva il mese vuoto.
+  ok    ultimo quinto  -6.1 st · ultimi 60 ms  -6.9 st  Ma tu la serranda la alzi lo stesso.
+  ok    ultimo quinto  -5.2 st · ultimi 60 ms -10.9 st  Con MyCity ti ordinano anche a negozio chiuso.
+  ok    ultimo quinto  -6.8 st · ultimi 60 ms  -5.8 st  Mandi le foto: la pagina la scriviamo noi.
+  ok    ultimo quinto  -6.0 st · ultimi 60 ms  -5.7 st  Le consegne le facciamo noi.
+  ok    ultimo quinto  -6.1 st · ultimi 60 ms  -9.1 st  Entrare è gratis.
+  ok    ultimo quinto  -1.9 st · ultimi 60 ms  -4.6 st  Se non vendi, non paghi.
+  ok    ultimo quinto  -4.2 st · ultimi 60 ms  -5.3 st  Se vendi, il dieci per cento.
+  ok    ultimo quinto  -9.4 st · ultimi 60 ms  -9.6 st  I clienti restano tuoi.
+  ok    ultimo quinto  -0.7 st · ultimi 60 ms  -0.7 st  Quella accesa?
+  ok    ultimo quinto  -3.2 st · ultimi 60 ms  -2.3 st  Sei tu.
+  ok    ultimo quinto  -2.3 st · ultimi 60 ms  -3.7 st  Scrivici una parola sola: ENTRO.
+
+Nessuna affermazione sale: 15 frasi misurate.
