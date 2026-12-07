@@ -2822,3 +2822,9 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa cambia:** gli avvisi del modulo contatti e gli allarmi del sito arrivano alla Gmail; le risposte dei clienti alle email del sito anche. Il mittente resta quello del dominio del sito.
 - **Quando vale:** dal prossimo rilascio di produzione. L'AD non ha rifatto il rilascio: è un'azione sul sito vero, la fa Nicola o il prossimo rilascio normale.
 - **Da sapere:** il controllo legale «il modulo arriva anche senza database» resta falso, come prima, perché la casella non è sul dominio del sito. Non peggiora niente.
+
+## 2026-12-07 23:37 — Nell'ufficio del Pannello si danno i compiti ai senior 🟡
+- **Chi e quando:** Nicola, in chat all'AD, il 7/12 sera: «migliora la grafica dell'ufficio in modo che posso vedere tutti i dipendenti eliminando le funzioni "+ e -", voglio dare dei compiti ad ogni dipendente e avere la lista delle cose che sa fare ogni dipendente dentro il profilo».
+- **Cosa ha fatto l'AD:** la pianta ora prende la forma dello schermo ed entra intera, senza + e −. Ogni profilo mostra cosa sa fare il senior, i suoi compiti tipici e a chi chiedere per il resto, presi dal suo mansionario. Da un profilo, da una stanza o dall'AD si scrive un compito, che entra nella coda vera dei lavori col nome del senior. «Cosa ti serve?» accende sulla mappa chi lo sa fare. È in una richiesta di unione: niente va in produzione finché Nicola non la unisce.
+- **Perché passa dall'AD e non dritto al senior:** l'AD tiene le regole verde-giallo-rosso, controlla il risultato e lo riporta in parole semplici. È la stessa strada di ogni altro lavoro della coda.
+- **Il limite vero:** il worker che esegue la coda è spento dal 7/10/2026. I compiti dati dall'ufficio restano in coda finché non si riaccende, e la pagina lo dice. Per un compito urgente la pagina fa copiare il testo, da incollare in una sessione di Claude Code. Riaccendere il worker si fa sul server, ed è di Nicola.
