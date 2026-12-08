@@ -4,9 +4,9 @@ aggiornato: 2026-12-08 13:20
 fonte: AD digitale (giro, cervello/giro.md)
 ---
 
-> 🛒 **2026-12-08 13:20 — Nel pannello del venditore adesso c'è un abbonamento solo, e ci si iscrive con email e password.**
+> 🛒 **2026-12-08 13:20 — Nel pannello del venditore adesso c'è un abbonamento solo.**
 >
-> Nicola ha unito la modifica del sito l'8/12 alle 13:09. Il venditore vede un solo abbonamento, quello da 100 euro al mese col primo mese gratis, al posto dei tre di prima (100, 200 e 300 euro). Si iscrive con email e password più le spunte di legge: la partita IVA e gli altri dati li mette dopo. Un negozio senza nome e senza posizione non si può approvare. Il resto del listino (preventivi, cassa, i tre prodotti di SDG) si fa dal 9/12.
+> Nicola ha unito la modifica del sito l'8/12 alle 13:09. Prima il venditore vedeva tre abbonamenti: 100, 200 e 300 euro. Adesso ne vede uno solo, quello del listino nuovo. Per iscriversi bastano email e password, più le spunte di legge. La partita IVA e gli altri dati li mette dopo. Un negozio senza nome e senza posizione non si può approvare. Il resto del listino si fa dal 9/12: preventivi, cassa e i tre prodotti di SDG.
 
 > 🎬 **2026-12-06 13:10 — Tropico: 5 contenuti di dicembre senza audio aspettano il tuo sì su Telegram.**
 >
