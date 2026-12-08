@@ -42,7 +42,7 @@ Quanto ne prendono Base e Business lo decide Nicola: finché non lo dice, non si
 ## Lo standard «da bottega vera», per ogni attività che aderisce (Nicola, 8/12/2026 verso le 01:30)
 «Questa qualità del contenuto voglio crearla per ogni azienda che aderisce a MyCity.» La qualità è la stessa per la versione
 gratis e per l'abbonamento: cambia solo la quantità (gratis: una storia al giorno, 15 contenuti, 30 foto e 10 video al mese;
-abbonamento: senza limite). Fatto `social.qualita-bottega-vera`. «Da bottega vera» vuol dire che il pezzo sembra girato dentro
+abbonamento: quanto dice il fatto `pricing.abbonamento`). Fatto `social.qualita-bottega-vera`. «Da bottega vera» vuol dire che il pezzo sembra girato dentro
 quella bottega, non un volantino fatto al computer. Ogni pezzo ha cinque cose:
 1. **Si muove dal primo secondo.** Prima scelta la ripresa fatta sul posto (le 30 foto e i 10 video al mese si girano con la
    lista delle tre riprese della skill `video-virali`, sezione 3); la clip AI solo dove il vero manca, con l'etichetta.

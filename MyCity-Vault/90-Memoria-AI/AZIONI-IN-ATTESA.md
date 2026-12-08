@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-06 13:08** — Automatico: **98 aperte · 175 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-08 15:24** — Automatico: **100 aperte · 180 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -71,6 +71,8 @@ Cosa cambia: dal primo giorno chi arriva sul profilo trova una risposta al suo d
 Se va bene: con la card #333 fatta carico io le uscite dal 9 in poi nel calendario automatico; dopo 24 ore ogni storia va nelle «In evidenza»; il 22 dicembre conto i messaggi ENTRO arrivati.
 
 Dettagli: piano `consegne/social/mycity/PARTENZA-2026-12-08.md`. Testi e scalette in `consegne/social/campagne/2027-01-piacenza-accesa/storie-v2/`: `post-partenza.json` (8 post), `carosello-fregatura.json` (il nono), `a-serranda-giu.json` (15 storie e le riserve del 13 e del 21), `reel-partenza.json` (3 reel). File in `creativi/studio-social/output-v2/mycity/pacchetto-lancio/`, fuori dal deposito. I 3 reel sono nuovi: gli spot A, B e C restano in riserva perché nei testi avevano «Hai un'attività», «ti ordinano online», «una signora ordina da te» ed «Enoteca/Torrefazione» (da correggere nella sessione dei video). `controlla-reel.mjs` verde sui 3 reel: primo taglio 2,2 s, mediana 2,6 s, −14 LUFS.
+
+---
 
 ### 🔴 #331 — Quando approvi il primo fattorino, firma la mappa dei rischi e compra le sue protezioni · ⏳ accodata 2026-12-06 23:58 · @rspp
 
@@ -2155,115 +2157,6 @@ Al posto di `"Bash(bash cervello/*.sh:*)"` — 18 righe:
 
 ---
 
-### 🔴 #24 — Accendi la sveglia intelligence (bandi alle 7 + Telegram) · ⏳ accodata 2026-07-20 12:02
-
-**Playbook:** `consegne/intelligence/PLAYBOOK-ACCENSIONE-2026-07-20.md` (**PR #496 ✅ mergiata 17:44** — codice su main)
-
-1. Importa in n8n il workflow **n.41** (RSS bandi — file aggiornato, non più stub)
-2. Aggiungi `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` in n8n
-3. Test workflow → se ok **Active** (messaggio alle 7:00 solo se ci sono bandi)
-4. Stesso per workflow **n.31** (card Da approvare → Telegram) — sblocca le notifiche pendenti
-
-**Cosa cambia:** intelligence ti avvisa da sola su bandi e scadenze, senza chiedere in chat.
-**Se va bene:** domani mattina ricevi il riassunto bandi su Telegram; ogni nuova card 🔴 arriva subito.
-
-- **Colore:** 🔴 (chiavi Telegram + Active n8n)
-- **Reparto:** builder-automazioni / intelligence
-
----
-
-### 🟡 #15 — Definisci zona, orario e ordine minimo per la prima consegna · ⏳ accodata 2026-07-18 06:30
-
-- **▶️ Pausa finita:** rinvio negozi · classe **business** · riprende con `ripresa.lavoro-operativo`
-
-**Contesto:** Bici presto operativa (settimana 21-25/7). Prima di accettare ordini dal pubblico serve definire: raggio max (es. 3 km dal centro), fasce orarie (es. 12-14 / 18-20), ordine minimo (es. €10).
-
-**Cosa decide Nicola:** 3 parametri (raggio, fascia, minimo). L'AD li imposta poi via `cervello/marketplace.mjs`.
-
-**Cosa cambia:** evita over-promise al primo cliente. Regole chiare = primo ordine evadibile senza imprevisti.
-
-**Se va bene:** parametri impostati → attivi per il lancio.
-
-**Canale:** decisione Nicola → l'AD applica 🟢
-
----
-
-### 🟡 #13 — Invia la welcome email ai 4 iscritti via Gmail · ⏳ accodata 2026-07-18 06:30
-
-- **▶️ Pausa finita:** rinvio negozi — gate su PQ operativo · classe **business** · riprende con `ripresa.lavoro-operativo`
-
-**Contesto:** **4 clienti iscritti** (correzione Nicola 19/7 — non 23) non hanno mai ricevuto un messaggio da MyCity. Nessuna welcome email. Rischio: si dimenticano di noi.
-
-**Gate:** PQ deve essere pronto ad evadere ordini (conferma da Nicola). Senza PQ operativo, rimandare.
-
-**Cosa fare:** recupera le 4 email da /admin/users del Pannello → invia via Gmail BCC. Testo: `consegne/crm/welcome-email-23.md` (da adattare al numero reale 🟢 prima dell'invio).
-
-**Cosa cambia:** 4 clienti ricevono il primo messaggio → 1-2 risposte/click attesi → 1 primo ordine entro 48h.
-
-**Se va bene:** 1 ordine completato → sblocca tutto il funnel (recensioni, referral, reputazione).
-
-**Canale:** email manuale via Gmail BCC
-
-<!-- ordine-test-pq -->
-
----
-
-### 🟡 #9 — Aggiungi il burn mensile nel .env VPS per calcolare il runway · ⏳ accodata 2026-07-17 23:35
-
-**Da aggiungere in `cervello/vps/.env` sul VPS (poi riavviare il worker):**
-
-Hai due opzioni — scegli quella che rispecchia la realtà di oggi:
-
-**A) Costi infrastruttura confermati da Nicola (20/7/2026, valore aggiornato 21/7 con dominio incluso)** — Claude 200 + Vercel 30 + Supabase 50 + VPS 20 + dominio ~2 = **302 €/m** (Render in dismissione → marketplace su Vercel):
-```
-BURN_MENSILE_EUR=302
-```
-
-**B) Burn Anno 1 proiettato** (fondatore parzialmente pagato + marketing, da vault):
-```
-BURN_MENSILE_EUR=3000
-```
-
-**Comando completo (una riga nel terminale VPS):**
-```bash
-echo "BURN_MENSILE_EUR=302" >> /opt/mycity/ad-mycity/cervello/vps/.env && sudo systemctl restart mycity-worker-chat.service
-```
-_(302 = Claude 200 + Vercel 30 + Supabase 50 + VPS 20 + dominio ~2 — fonte unica: registro-fatti.json, confermato Nicola 20/7, aggiornato 21/7; aggiorna se Vercel sale dopo migrazione marketplace)_
-
-**Cosa cambia:** il sensore smette di essere "sconosciuto" da 128 giri — calcola `runway = cassa / burn`. Oggi cassa=0€ → runway=0 mesi (critico) finché non entra liquidità. Il Pannello mostra il numero reale invece del punto interrogativo.
-
-**Se va bene:** il sensore-cassa produce risultato valido al prossimo giro; la sentinella "runway < 3 mesi" si attiva se serve.
-
-- **Colore:** 🟡 (modifica file .env sul VPS — Nicola lo fa dal terminale)
-- **Reparto:** finanza/AD
-- **Nota:** se il burn reale è diverso dai due valori sopra, indicalo tu e aggiorno.
-
-<!-- inserisci-tazzina-pq -->
-
----
-
-### 🟡 #8 — Inserisci tazzina espresso decorata su Pane Quotidiano · ⏳ accodata 2026-07-17 10:10 · aggiornata 2026-07-17 12:52
-
-- **▶️ Pausa finita:** rinvio negozi · classe **business** · riprende con `ripresa.lavoro-operativo`
-
-**Prodotto:** tazzina da espresso bianca con decorazioni colorate (blu/rosso, stile decorativo italiano) — PQ vende la tazzina stessa (oggetto fisico), non il caffè.
-
-**Bloccato su:** Nicola deve dire QUALE tazzina è tra i due candidati trovati e il PREZZO:
-- Candidato 1 — Excelsa "Stile Siciliano" (set 6 tazzine ~€31)
-- Candidato 2 — Ginori 1735 "Oriente Italiano" (~€55-80 singola)
-
-**Appena Nicola risponde:**
-- Foto royalty-free già reperite, foto prodotto su sfondo bianco pronti
-- L'AD prepara la riga prodotto e la accoda via `marketplace.mjs aggiorna` per approvazione finale
-
-**Cosa cambia:** primo prodotto non-food a catalogo PQ inserito dall'AD con foto pro trovate online.
-**Se va bene:** workflow "AD inserisce prodotto per il negozio" validato, replicabile su tutta la gamma PQ.
-
-- **Colore:** 🟡
-- **Reparto:** supervisione-negozi / onboarding-negozi
-
----
-
 <!-- SUPERVISIONE-NEGOZI:INIZIO -->
 ## 🛡️ Supervisione negozi & prodotti — proposte di riempimento (aggiornato 2026-09-01 11:53)
 Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/supervisione/2026-09-01-supervisione.md]].
@@ -2430,5 +2323,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 175.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 180.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.

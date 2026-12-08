@@ -242,3 +242,117 @@ test("AR-225 · su un telefono da 375 punti nessun numero resta fuori dallo sche
   }
   await p.close();
 });
+
+// ─── L'UFFICIO (terzo collaudo, 8/12/2026) ───────────────────────────────────────────────────────────────
+// Sul telefono, toccando un omino la pagina salta al suo profilo e sotto il dito arriva un compito pronto.
+// Tre tocchi veloci sullo stesso punto mettevano in coda un compito che Nicola non aveva né scritto né letto.
+// Qui si fa la stessa cosa nella pagina vera. I compiti mandati si contano e NON partono: la richiesta alla
+// coda la intercetta il browser e risponde lui, quindi nessun database viene toccato.
+const TELEFONO_UFFICIO = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" };
+
+async function apriUfficio() {
+  const { p, errori } = await apri("/ufficio", TELEFONO_UFFICIO);
+  const inviati = [];
+  await p.route("**/api/ufficio/compito", (r) => {
+    if (r.request().method() !== "POST") return r.continue();
+    inviati.push(r.request().postDataJSON());
+    return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, compito: null, richiesta: "[ufficio] prova" }) });
+  });
+  await p.waitForSelector("canvas", { timeout: 60000 });
+  return { p, errori, inviati };
+}
+
+/** Apre il profilo come lo apre Nicola (la pagina salta lì) e, subito dopo, fa qualcosa sul profilo. */
+async function apriEFai(p, nome, dopo) {
+  return p.evaluate(
+    async ([nome, dopo]) => {
+      const raf = () => new Promise((r) => requestAnimationFrame(() => r()));
+      const cerca = document.querySelector('input[type="search"]');
+      const imposta = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+      imposta.call(cerca, nome);
+      cerca.dispatchEvent(new Event("input", { bubbles: true }));
+      await raf();
+      cerca.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+      for (let i = 0; i < 4; i++) await raf();
+      const chip = document.querySelector('[aria-label^="Compiti pronti"] button');
+      const casella = document.querySelector("#ufficio-compito");
+      if (!chip || !casella) return { errore: `il profilo di ${nome} non si è aperto` };
+      const prima = casella.value;
+      if (dopo === "tocca-pronto") chip.click();
+      for (let i = 0; i < 2; i++) await raf();
+      return { prima, dopo: casella.value, pronto: chip.textContent };
+    },
+    [nome, dopo],
+  );
+}
+
+test("UFFICIO · sul telefono, il tocco che arriva sul profilo appena aperto non scrive un compito", async () => {
+  const { p, errori, inviati } = await apriUfficio();
+  const r = await apriEFai(p, "seo", "tocca-pronto");
+  assert.equal(r.errore, undefined, r.errore);
+  assert.equal(r.dopo, r.prima, `il tocco doppio ha messo «${r.dopo}» nella casella: era per la mappa, non per il profilo`);
+  assert.equal(inviati.length, 0);
+  assert.deepEqual(errori, []);
+  await p.close();
+});
+
+test("UFFICIO · un compito pronto appena toccato non parte col tocco dopo; letto, sì", async () => {
+  const { p, errori, inviati } = await apriUfficio();
+  const r = await apriEFai(p, "seo", "niente");
+  assert.equal(r.errore, undefined, r.errore);
+  await p.waitForTimeout(900); // Nicola guarda il profilo, poi tocca
+  const form = p.locator("form:has(#ufficio-compito)");
+  const affida = form.locator('button[type="submit"]');
+  const pronti = form.locator('[aria-label^="Compiti pronti"] button');
+  // Il primo compito pronto di seo è una frase intera: si potrebbe mandare così com'è.
+  const testoPronto = await pronti.first().textContent();
+  const subito = await p.evaluate(async () => {
+    const raf = () => new Promise((r) => requestAnimationFrame(() => r()));
+    const f = document.querySelector("#ufficio-compito").form;
+    f.querySelector('[aria-label^="Compiti pronti"] button').click();
+    await raf();
+    const b = f.querySelector('button[type="submit"]');
+    const spento = b.disabled;
+    b.click(); // il tocco veloce dopo: deve andare a vuoto
+    f.requestSubmit(); // e anche l'invio del modulo
+    return { spento, valore: f.querySelector("#ufficio-compito").value };
+  });
+  assert.equal(subito.spento, true, "«Affida» è acceso appena il compito pronto è entrato nella casella");
+  await p.waitForTimeout(300);
+  assert.equal(inviati.length, 0, `è partito un compito non letto: ${JSON.stringify(inviati)}`);
+  // Quello che c'era nella casella (la ricerca «seo») non è perso: si riprende con un tocco.
+  if (r.prima.trim()) {
+    const rimetti = form.locator("button", { hasText: "Rimetti quello che avevi scritto" });
+    assert.equal(await rimetti.count(), 1, "il testo di prima è sparso senza modo di riaverlo");
+  }
+  // Dopo averlo letto, il tocco vale: parte uno, per seo, col testo del compito pronto.
+  await p.waitForTimeout(900);
+  const box = await affida.boundingBox();
+  await p.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+  await p.waitForTimeout(500);
+  assert.equal(inviati.length, 1, "il tocco su «Affida», dopo averlo letto, non ha mandato il compito");
+  assert.equal(inviati[0].senior, "seo");
+  assert.equal(inviati[0].testo.toLowerCase(), subito.valore.trim().toLowerCase());
+  assert.equal(subito.valore.trim().toLowerCase(), String(testoPronto).trim().toLowerCase());
+  assert.deepEqual(errori, []);
+  await p.close();
+});
+
+test("UFFICIO · un compito pronto a metà tiene «Affida» spento finché la frase non è finita", async () => {
+  const { p, errori, inviati } = await apriUfficio();
+  await apriEFai(p, "seo", "niente");
+  await p.waitForTimeout(900);
+  const form = p.locator("form:has(#ufficio-compito)");
+  const affida = form.locator('button[type="submit"]');
+  await form.locator('[aria-label^="Compiti pronti"] button', { hasText: "…" }).first().click();
+  await p.waitForTimeout(900);
+  assert.equal(await affida.isDisabled(), true, "«Affida» è acceso con una frase a metà");
+  await p.keyboard.type(".");
+  assert.equal(await affida.isDisabled(), true, "un punto in fondo ha riacceso «Affida»");
+  await p.keyboard.press("Backspace");
+  await p.keyboard.type("panifici a Piacenza");
+  assert.equal(await affida.isDisabled(), false, "la frase è finita ma «Affida» resta spento");
+  assert.equal(inviati.length, 0);
+  assert.deepEqual(errori, []);
+  await p.close();
+});
