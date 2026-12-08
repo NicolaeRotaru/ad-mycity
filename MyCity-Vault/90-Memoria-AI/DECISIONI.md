@@ -2838,3 +2838,5 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Colore:** 🟡 modifica della macchina con la firma di Nicola; accendere il flusso e mettere il segreto sono suoi.
 
 - **2026-12-08 15:57** 🟡 — Creato su Vercel (progetto ad-mycity, produzione e anteprima) il segreto `N8N_COMPITI_SEGRETO`, 64 caratteri casuali, tipo «sensitive». **Perché:** Nicola, in chat: «crea tu N8N_COMPITI_SEGRETO, almeno 24 caratteri». Serve al Pannello e a n8n per riconoscersi sui compiti dell'ufficio. Il valore non è scritto nel vault: Nicola lo mette a mano nella credenziale n8n «MyCity - Segreto compiti dell'Ufficio», perché n8n da qui non risponde.
+
+- **2026-12-08 16:28** 🟡 — Caricato e acceso su n8n il flusso «28 · Compito dall'Ufficio» (id 9VmEqnP5neP8myEf), collegato alla credenziale creata da Nicola. **Perché:** Nicola: «perché non riesci a importare tu il flusso» e poi «mandami modulo» per la chiave API di n8n, salvata come segreto di rete dell'ambiente «mycity». Provato: senza segreto risponde 403, col segreto e un corpo sbagliato risponde 400. Il giro completo si prova dopo l'unione della modifica del Pannello.
