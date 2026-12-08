@@ -110,6 +110,8 @@ export type CompitoUfficio = {
   testo: string;
   /** l'inizio del risultato, quando c'è */
   esito: string | null;
+  /** il risultato intero (fino a 8.000 caratteri), solo quando `esito` non basta a contenerlo */
+  risposta: string | null;
 };
 
 const TESTA = /^\[ufficio\] Compito di Nicola per (la squadra )?«([^»]+)»/;
@@ -134,6 +136,10 @@ export function leggiCompito(r: {
   const i = richiesta.indexOf("\nIl compito:\n");
   const testo = i >= 0 ? richiesta.slice(i + "\nIl compito:\n".length) : "";
   const esito = r.risultato ? corto(String(r.risultato), 400) : null;
+  const intero = r.risultato ? String(r.risultato).trim() : "";
+  // La risposta dell'AD a un compito è il lavoro stesso: le prime 400 lettere non bastano a leggerla.
+  const tagliato = intero.replace(/\s+/g, " ").length > 400;
+  const risposta = tagliato ? (intero.length > 8000 ? intero.slice(0, 7999) + "…" : intero) : null;
   return {
     id: r.id,
     creato: r.created_at,
@@ -143,6 +149,7 @@ export function leggiCompito(r: {
     squadra: Boolean(m[1]),
     testo: corto(testo, 280),
     esito,
+    risposta,
   };
 }
 

@@ -27,6 +27,7 @@ import squadra from "@/lib/ufficio/squadra.json";
 import { chiStaQui, costruisciPianta, idStanza, lunghezza, percorso, puntoLungo, PHI, type Pianta, type Posto, type Punto, type StanzaPianta } from "@/lib/ufficio/pianta";
 import { osservazioni, type Evento, type Osservazione, type SchedaSenior, type StatoSenior, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
 import { chiSaFare, type ProfiloSenior } from "@/lib/ufficio/abilita";
+import { chiSeNeOccupa } from "@/lib/ufficio/chat";
 import { compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
 
 const TILE = 16;
@@ -36,7 +37,12 @@ const SOSTA = 1.332; // 12 × 111 ms: quanto resta davanti alla porta o all'arch
 const FERMO = 2.109; // 19 × 111 ms: una mossa senza camminata
 const POLL_MS = 60_000;
 
-type DatiApi = DatiUfficio & { quaderni_aggiornati?: string | null; worker?: { ultimo: string | null; vivo: boolean | null } };
+type DatiApi = DatiUfficio & {
+  quaderni_aggiornati?: string | null;
+  worker?: { ultimo: string | null; vivo: boolean | null };
+  /** «ad» = i compiti li fa l'AD sul piano Max passando da n8n; «coda» = restano nella coda del worker. */
+  compiti_via?: "ad" | "coda";
+};
 
 /** Un senior come lo racconta il suo profilo: dal mansionario vero (cervello/genera-squadra-ufficio.mjs). */
 type Profilo = ProfiloSenior & { stanza: string; modello: string | null; rimanda: { per: string; a: string }[] };
@@ -45,7 +51,11 @@ type Profilo = ProfiloSenior & { stanza: string; modello: string | null; rimanda
 type Destinatario = { senior: string } | { stanza: string };
 /** La chiave di una bozza: ogni destinatario ha la sua, così cambiare dipendente non cancella niente. */
 const chiaveDi = (a: Destinatario) => ("senior" in a ? `senior:${a.senior}` : `stanza:${a.stanza}`);
-type Invio = { stato: "pronto" } | { stato: "invio" } | { stato: "ok"; richiesta: string; chi: string } | { stato: "errore"; messaggio: string };
+type Invio =
+  | { stato: "pronto" }
+  | { stato: "invio" }
+  | { stato: "ok"; richiesta: string; chi: string; via: "ad" | "coda" | "incerto" }
+  | { stato: "errore"; messaggio: string };
 
 const STATO_COMPITO: Record<string, { parola: string; colore: string }> = {
   in_attesa: { parola: "In coda", colore: "#e09f3e" },
@@ -148,6 +158,10 @@ export default function Ufficio() {
   const [fermo, setFermo] = useState(false);
   const [ordine, setOrdine] = useState<string[] | null>(null); // null = per squadra (organigramma)
   const [cerca, setCerca] = useState("");
+  // La chat centrale: una richiesta scritta qui va a chi la sa fare, o all'AD (Nicola, 8/12/2026).
+  const [chat, setChat] = useState("");
+  const [sceltoChat, setSceltoChat] = useState<string | null>(null);
+  const [invioChat, setInvioChat] = useState<{ stato: "fermo" | "invio" | "ok" | "errore"; messaggio?: string }>({ stato: "fermo" });
   const [replayUi, setReplayUi] = useState({ attivo: false, indice: 0, totale: 0, pausa: false, velocita: 1 });
   const [filtro, setFiltro] = useState<StatoSenior | null>(null); // un riquadro in alto toccato: si vede solo quello stato
 
@@ -178,6 +192,7 @@ export default function Ufficio() {
 
   // «Cosa ti serve?»: chi lo sa fare, dal più adatto. Gli stessi si accendono sulla mappa.
   const candidati = useMemo(() => (cerca.trim().length >= 2 ? chiSaFare(cerca, profili, 5) : []), [cerca, profili]);
+  const sceltaChat = useMemo(() => chiSeNeOccupa(chat, profili, sceltoChat), [chat, profili, sceltoChat]);
   const evidenzia = useMemo(() => (candidati.length ? new Set(candidati.map((c) => c.nome)) : null), [candidati]);
   // Sul computer «Chi lo sa fare» sta in cima alla colonna accanto alla mappa: quando cambia la ricerca si
   // torna in cima, se no restava nascosto sopra un profilo aperto più in basso.
@@ -537,7 +552,8 @@ export default function Ufficio() {
         metti({ stato: "errore", messaggio: j?.error || `Il Pannello ha risposto ${r.status}: il compito non è partito.` });
         return;
       }
-      metti({ stato: "ok", richiesta: String(j.richiesta || ""), chi: "senior" in a ? a.senior : a.stanza });
+      const via = j.via === "ad" || j.via === "incerto" ? j.via : "coda";
+      metti({ stato: "ok", richiesta: String(j.richiesta || ""), chi: "senior" in a ? a.senior : a.stanza, via });
       // Si svuota solo se nel frattempo non hai scritto altro nella stessa casella.
       setBozze((m) => ((m[k] ?? "").trim() === testo ? { ...m, [k]: "" } : m));
       setTolto((m) => (k in m ? Object.fromEntries(Object.entries(m).filter(([x]) => x !== k)) : m));
@@ -547,6 +563,44 @@ export default function Ufficio() {
       metti({ stato: "errore", messaggio: "Non ho raggiunto il Pannello: il compito non è partito. Riprova." });
     } finally {
       inVolo.current.delete(k);
+    }
+  };
+
+  // La chat parte con la stessa porta dei compiti: chi se ne occupa lo sceglie chiSeNeOccupa.
+  const chiedi = async () => {
+    const testo = chat.trim();
+    const chi = sceltaChat?.nome;
+    if (!chi || inVolo.current.has("__chat")) return;
+    inVolo.current.add("__chat");
+    setInvioChat({ stato: "invio" });
+    try {
+      const r = await fetch("/api/ufficio/compito", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ senior: chi, testo }),
+      });
+      const j = await r.json().catch(() => null);
+      if (!r.ok || !j?.ok) {
+        setInvioChat({ stato: "errore", messaggio: j?.error || `Il Pannello ha risposto ${r.status}: la richiesta non è partita.` });
+        return;
+      }
+      setInvioChat({
+        stato: "ok",
+        messaggio:
+          j.via === "ad"
+            ? `${nomeDi(chi)} si è messo al lavoro: la risposta arriva qui sopra.`
+            : j.via === "incerto"
+              ? "Non so se n8n l'ha ricevuta: se fra qualche minuto è ancora in attesa, riprova."
+              : `${nomeDi(chi)} l'ha in coda: parte quando i compiti hanno una strada accesa.`,
+      });
+      setChat((v) => (v.trim() === testo ? "" : v));
+      setSceltoChat(null);
+      caricaCompiti();
+      carica();
+    } catch {
+      setInvioChat({ stato: "errore", messaggio: "Non ho raggiunto il Pannello: la richiesta non è partita. Riprova." });
+    } finally {
+      inVolo.current.delete("__chat");
     }
   };
 
@@ -592,8 +646,10 @@ export default function Ufficio() {
   // Il worker scarta i lavori rimasti in coda più di 2 giorni (worker.sh, SOGLIA_ABBANDONO_MIN = 2880 minuti):
   // «aspetta finché non lo riaccendi» non è vero per sempre, e va detto.
   const DUE_GIORNI = "Se resta in coda più di 2 giorni, alla ripartenza il worker lo chiude senza farlo: allora ridallo.";
-  const fraseWorker =
-    worker?.vivo === false
+  const viaAD = dati?.compiti_via === "ad";
+  const fraseWorker = viaAD
+    ? null
+    : worker?.vivo === false
       ? `Il worker è spento${worker.ultimo ? ` dal ${quando(worker.ultimo)}${giorniWorker != null && giorniWorker >= 1 ? `, ${giorniWorker} ${giorniWorker === 1 ? "giorno" : "giorni"} fa` : ""}` : ""}: i compiti entrano in coda ma nessuno li prende finché non lo riaccendi. ${DUE_GIORNI}`
       : dati && worker?.vivo == null
         ? "Non so se il worker è acceso: non riesco a leggere il suo segnale di vita. Il compito entra in coda lo stesso."
@@ -684,15 +740,23 @@ export default function Ufficio() {
           disabled={bozza.trim().length < 3 || daFinire || inPausa || invio.stato === "invio"}
           className="rounded-lg bg-brand text-white text-sm font-medium px-3 py-1.5 hover:bg-brand-dark disabled:opacity-50"
         >
-          {invio.stato === "invio" ? "Lo metto in coda…" : "stanza" in a ? "Affida alla squadra" : `Affida a ${nome}`}
+          {invio.stato === "invio" ? "Lo mando…" : "stanza" in a ? "Affida alla squadra" : `Affida a ${nome}`}
         </button>
         <span className="text-xs text-black/50">{daFinire ? "Finisci la frase, poi mandalo" : "Ctrl+Invio per mandarlo"}</span>
       </div>
       {invio.stato === "errore" && <p className="text-sm text-[#b23a48]">{invio.messaggio}</p>}
       {invio.stato === "ok" && (
         <div className="text-sm space-y-1" aria-live="polite">
-          <p className="font-medium text-[#3d7a47]">Fatto: il compito è in coda.</p>
-          {worker?.vivo ? (
+          <p className="font-medium text-[#3d7a47]">{invio.via === "ad" ? "Fatto: il compito è partito." : "Fatto: il compito è in coda."}</p>
+          {invio.via === "ad" ? (
+            <p className="text-black/65">
+              L&apos;AD ci sta lavorando sul tuo piano Max, passando da n8n. La risposta arriva qui sotto, di solito in pochi minuti e al massimo in 15.
+            </p>
+          ) : invio.via === "incerto" ? (
+            <p className="text-black/65">
+              n8n non ha confermato in tempo: forse è partito lo stesso. Se fra 20 minuti qui sotto non vedi la risposta, ridallo.
+            </p>
+          ) : worker?.vivo ? (
             <p className="text-black/65">
               {"senior" in a && a.senior !== "AD"
                 ? `Il worker lo prende fra pochi minuti: vedrai ${nome} mettersi al lavoro sulla mappa.`
@@ -756,7 +820,14 @@ export default function Ufficio() {
                   )}
                 </div>
                 <div className="line-clamp-2 break-words">{c.testo}</div>
-                {c.esito && <div className="mt-0.5 text-black/60 line-clamp-3 break-words">{c.esito}</div>}
+                {c.risposta ? (
+                  <details className="mt-0.5 text-black/60">
+                    <summary className="cursor-pointer line-clamp-3 break-words">{c.esito}</summary>
+                    <div className="mt-1 whitespace-pre-wrap break-words text-black/75">{c.risposta}</div>
+                  </details>
+                ) : (
+                  c.esito && <div className="mt-0.5 text-black/60 line-clamp-3 break-words">{c.esito}</div>
+                )}
               </li>
             );
           })}
@@ -935,7 +1006,9 @@ export default function Ufficio() {
           fare ognuno e i compiti già pronti da affidare.
         </p>
       </div>
-      {fraseWorker ? (
+      {viaAD ? (
+        <p className="text-sm text-[#3d7a47]">I compiti li fa l&apos;AD sul tuo piano Max, passando da n8n: non serve il worker. La risposta arriva qui sotto.</p>
+      ) : fraseWorker ? (
         <p className="text-sm text-[#9a5b13] surface-muted p-[13px]">{fraseWorker}</p>
       ) : worker?.vivo ? (
         <p className="text-sm text-[#3d7a47]">Il worker è acceso: i compiti partono fra pochi minuti.</p>
@@ -953,6 +1026,95 @@ export default function Ufficio() {
         <p className="text-sm text-black/55">Non hai ancora dato compiti dall&apos;ufficio.</p>
       )}
     </div>
+  );
+
+  // La chat centrale: le ultime richieste in ordine di tempo, con chi le ha prese e la risposta.
+  const chatCentrale = (
+    <section aria-label="Chiedi alla squadra" className="card p-[21px] space-y-[13px]">
+      <div>
+        <h2 className="text-[18px] font-semibold">Chiedi alla squadra</h2>
+        <p className="text-sm text-black/60">Scrivi cosa ti serve: lo prende il senior che lo sa fare, e la risposta torna qui.</p>
+      </div>
+      {compiti && compiti.length > 0 && (
+        // In colonna rovesciata: la richiesta più nuova sta in fondo ed è quella che si vede, anche quando la lista scorre.
+        <ol aria-live="polite" className="flex flex-col-reverse gap-[13px] max-h-[377px] overflow-y-auto">
+          {compiti.slice(0, 6).map((c) => {
+            const st = STATO_COMPITO[c.stato] ?? { parola: c.stato, colore: "#8d8d99" };
+            return (
+              <li key={c.id} className="space-y-[5px]">
+                <div className="ml-auto w-fit max-w-[85%] rounded-2xl bg-brand/10 px-[13px] py-[8px] text-sm whitespace-pre-wrap break-words">{c.testo}</div>
+                <div className="w-fit max-w-[85%] rounded-2xl surface-muted px-[13px] py-[8px] text-sm">
+                  <div className="flex flex-wrap items-center gap-x-2 text-xs">
+                    <span className="font-semibold">{c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)}</span>
+                    <span style={{ color: st.colore }}>{st.parola}</span>
+                    <span className="text-black/50">{quando(c.creato)}</span>
+                  </div>
+                  <div className="mt-1 whitespace-pre-wrap break-words text-black/80">
+                    {c.risposta || c.esito || "Ci sta lavorando…"}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+      <form
+        className="space-y-[8px]"
+        onSubmit={(e) => {
+          e.preventDefault();
+          chiedi();
+        }}
+      >
+        <textarea
+          aria-label="La tua richiesta alla squadra"
+          value={chat}
+          maxLength={MAX_TESTO}
+          rows={2}
+          placeholder="Es.: controlla gli incassi di novembre del Pane Quotidiano"
+          className="w-full rounded-xl border border-black/15 p-[8px] text-sm"
+          onChange={(e) => {
+            setChat(e.target.value);
+            if (invioChat.stato !== "invio") setInvioChat({ stato: "fermo" });
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+              e.preventDefault();
+              chiedi();
+            }
+          }}
+        />
+        {sceltaChat && (
+          <div className="text-xs text-black/65">
+            Se ne occupa <strong>{nomeDi(sceltaChat.nome)}</strong>
+            {info.get(sceltaChat.nome)?.stanza ? ` (${info.get(sceltaChat.nome)?.stanza})` : ""}: «{sceltaChat.perche}»
+            {(sceltaChat.altri.length > 0 || sceltaChat.nome !== "AD") && (
+              <span className="ml-1">
+                Oppure:
+                {[...sceltaChat.altri.map((a) => a.nome), ...(sceltaChat.nome !== "AD" ? ["AD"] : [])].map((n) => (
+                  <button key={n} type="button" className="ml-1 underline hover:text-black" onClick={() => setSceltoChat(n)}>
+                    {nomeDi(n)}
+                  </button>
+                ))}
+              </span>
+            )}
+          </div>
+        )}
+        <div className="flex flex-wrap items-center gap-[8px]">
+          <button
+            type="submit"
+            disabled={!sceltaChat || invioChat.stato === "invio"}
+            className="rounded-lg bg-brand text-white text-sm font-medium px-3 py-1.5 hover:bg-brand-dark disabled:opacity-50"
+          >
+            {invioChat.stato === "invio" ? "Lo mando…" : "Manda"}
+          </button>
+          {invioChat.messaggio && (
+            <span role="status" className={invioChat.stato === "errore" ? "text-sm text-[#b3261e]" : "text-sm text-[#3d7a47]"}>
+              {invioChat.messaggio}
+            </span>
+          )}
+        </div>
+      </form>
+    </section>
   );
 
   return (
@@ -978,6 +1140,7 @@ export default function Ufficio() {
           {errore && <div className="text-[#b23a48]">Non riesco a leggere i dati: {errore}</div>}
         </div>
       </header>
+      {chatCentrale}
 
       {dati && (
         <section aria-label="Quanti senior in ogni stato" className="flex flex-wrap gap-[8px]">

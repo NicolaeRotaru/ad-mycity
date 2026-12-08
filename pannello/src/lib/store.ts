@@ -476,6 +476,38 @@ export async function annullaLavoroSeStato(
   return rows[0] || null;
 }
 
+/**
+ * Cambia un compito dell'UFFICIO solo se è ancora in uno degli stati ammessi (compare-and-set, come
+ * annullaLavoroSeStato). Il filtro `richiesta like [ufficio]*` fa sì che la porta di n8n
+ * (/api/ufficio/compito/esito) non possa toccare nessun altro lavoro della coda.
+ * Torna la riga cambiata; `null` se nessuna riga combacia (id sbagliato, già chiuso, non dell'ufficio);
+ * `"non_collegata"` se la memoria non è collegata o il database non risponde.
+ */
+export async function cambiaCompitoUfficioSeStato(
+  id: string,
+  statiAmmessi: string[],
+  patch: { stato: string; risultato: string },
+): Promise<Lavoro | null | "non_collegata"> {
+  if (!memoryConnected()) return "non_collegata";
+  const params = new URLSearchParams({
+    id: `eq.${id}`,
+    stato: `in.(${statiAmmessi.join(",")})`,
+    richiesta: "like.[ufficio]*",
+  });
+  try {
+    const res = await sbFetch(`${URL}/rest/v1/lavori?${params}`, {
+      method: "PATCH",
+      headers: { ...headers(), Prefer: "return=representation" },
+      body: JSON.stringify({ stato: patch.stato, risultato: sanitizeDbText(patch.risultato), updated_at: new Date().toISOString() }),
+    });
+    if (!res.ok) return "non_collegata";
+    const rows = (await res.json()) as Lavoro[];
+    return rows[0] || null;
+  } catch {
+    return "non_collegata";
+  }
+}
+
 /** Metadati soli: niente richiesta/risultato (evita timeout Postgres su poll frequenti). */
 const LAVORI_SELECT_LIGHT =
   "id,created_at,updated_at,stato,tipo,esperto,gruppo_id,tentativi,riprova_dopo";

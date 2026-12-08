@@ -1,8 +1,12 @@
 ---
 tipo: stato
-aggiornato: 2026-12-08 13:20
+aggiornato: 2026-12-08 15:48
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🗂️ **2026-12-08 15:48 — I compiti dell'ufficio li fa l'AD, passando da n8n.**
+>
+> Prima restavano fermi: il server che li eseguiva è spento dal 24/11. Adesso il Pannello lo passa a n8n, n8n lo fa fare all'AD sul piano Max e la risposta torna nell'ufficio. Si accende quando unisci le due modifiche, metti il segreto su Vercel e carichi il flusso 28 su n8n.
 
 > 🛒 **2026-12-08 13:20 — Nel pannello del venditore adesso c'è un abbonamento solo.**
 >

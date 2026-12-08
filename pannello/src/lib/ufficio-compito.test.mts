@@ -91,6 +91,7 @@ test("i compiti dati si rileggono dalla coda: chi, testo, stato, esito; gli altr
     squadra: false,
     testo: "Trova la causa del bug del carrello",
     esito: "Trovata: il prezzo arrotondato. Dettagli…",
+    risposta: null,
   });
   const st = preparaCompito({ stanza: "Bandi", testo: "Bandi aperti" }, SQUADRA, ADESSO);
   assert.ok(st.ok);
@@ -100,6 +101,8 @@ test("i compiti dati si rileggono dalla coda: chi, testo, stato, esito; gli altr
   // testo ed esito lunghi si accorciano
   const lungo = leggiCompito({ ...riga, richiesta: p.richiesta.replace(/Trova la causa.*$/, "parola ".repeat(80)), risultato: "esito ".repeat(100) });
   assert.ok(lungo && lungo.testo.length <= 280 && lungo.testo.endsWith("…") && (lungo.esito ?? "").length <= 400);
+  // ma la risposta intera dell'AD resta leggibile, con gli a capo
+  assert.equal(lungo?.risposta, "esito ".repeat(100).trim());
 });
 
 test("il testo per una sessione porta lo stesso compito, con chi è e dove sono le regole", () => {
