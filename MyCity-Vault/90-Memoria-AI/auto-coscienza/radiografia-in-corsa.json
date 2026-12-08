@@ -1,70 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-08 16:48",
+  "aggiornato": "2026-12-08 17:10",
   "scansioni": [
-    {
-      "quando": "2026-10-11 08:16",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/apprendimento-guardiano.mjs": "b8f832a67ac0",
-        "cervello/documenti-di-governo.mjs": "ecab81e3d95c",
-        "cervello/errore-motore.mjs": "9971410e7263",
-        "cervello/lib-sensori-verdetto.mjs": "4ba52d695fbe",
-        "cervello/retry-policy.mjs": "38d4fb7a9831",
-        "cervello/scadenzario-check.mjs": "d0bf1a0f59a6",
-        "cervello/scadenze-del-cancello.mjs": "6d91c9afd114",
-        "cervello/stampo-check.mjs": "c342a25311db",
-        "cervello/stampo-metro.mjs": "794bd6725b1a"
-      }
-    },
-    {
-      "quando": "2026-10-11 23:28",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "AR-975",
-        "AR-976",
-        "AR-977"
-      ],
-      "nota": "collaudo indipendente dell'11/10: 3 difetti aperti come schede; un quarto (il nome dipendeva dall'ordine delle schede) riparato subito in questo lotto con la prova ⑥-bis e la sua mutazione",
-      "file": {
-        "cervello/radiografia-marketplace-digest.mjs": "6f7e248d5762",
-        "cervello/referti-sito.mjs": "d87f718fcfbe"
-      }
-    },
-    {
-      "quando": "2026-10-17 18:16",
-      "casa": "marketplace",
-      "dimensione": "deploy-sre",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "riesami 1-7 della prima ondata",
-      "trovati": 3,
-      "schede": [
-        "Quando il sito appena pubblicato non risponde, il ritorno indietro va all'ultimo rilascio costruito e non a quello che usavano i clienti: può rimettere online lo stesso codice rotto, e il riepilogo dice «annullato»",
-        "Un giro che non deve rilasciare niente può cancellare il rilascio vero che aspettava il suo turno, e l'ultimo commit di main non va mai online",
-        "Se il database risponde ma non ha il registro delle migrazioni, il controllo stampa un errore tecnico illeggibile invece di dire cosa fare"
-      ],
-      "nota": "Riesami 1-7 della prima ondata del sito (15-17/10/2026): registro solo i file rimasti identici dopo l'ultimo riesame che li ha guardati. Trovati = difetti che c'erano già, messi nel registro. I difetti nati dal lotto (circa 140 in sette riesami) sono stati corretti prima della consegna: referto consegne/audit/2026-10-16-prima-ondata-sito.md. I 34 file cambiati dopo il settimo riesame (correzione 7 e semplificazione del rimborso dei contanti) restano scoperti per scelta di Nicola del 17/10, «Finisci e chiudi»: collaudati da due lenti, non riesaminati. Le schede di qa-flussi (5) e privacy-legale (1) non si registrano qui: i loro file sono fra i 34.",
-      "file": {
-        ".github/workflows/deriva-migrazioni-produzione.yml": "27ba0c1d8cb3",
-        ".github/workflows/ci.yml": "6d9ab089a191",
-        "scripts/applica-migrazioni-mancanti.sh": "0d55b24a5d20",
-        "scripts/check-migration-drift.mjs": "540129dd53f7",
-        "scripts/prova-di-fumo.mjs": "5079fe925b99"
-      }
-    },
     {
       "quando": "2026-10-17 18:16",
       "casa": "marketplace",
@@ -7673,6 +7610,51 @@
       "nota": "",
       "file": {
         "lib/seller/ufficio.ts": "ded5bcb2bf20"
+      }
+    },
+    {
+      "quando": "2026-12-08 17:10",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/durata-copione.mjs": "cd2e62f91e66",
+        "cervello/ora-non-futura.mjs": "b5bc3d817b1a",
+        "cervello/si-capisce.mjs": "3d2ee279efca"
+      }
+    },
+    {
+      "quando": "2026-12-08 17:10",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/montatore-video.md": "7a40c83c9f99"
+      }
+    },
+    {
+      "quando": "2026-12-08 17:10",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/contenuti-premium/SKILL.md": "a2fad3fb1526",
+        ".claude/skills/video-virali/SKILL.md": "5fb5a34a3fec"
       }
     }
   ]
