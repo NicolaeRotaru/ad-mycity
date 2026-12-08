@@ -1,5 +1,5 @@
 ---
-data: 2026-12-08 01:12
+data: 2026-12-08 01:10
 ---
 
 # Voce dello spot del Tropico Latino: aperti i lunedì di dicembre
