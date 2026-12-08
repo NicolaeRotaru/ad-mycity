@@ -16,8 +16,8 @@ Con la tua scelta «A» ne nasce una seconda, col nome «Compiti dell'Ufficio».
 Quando la routine nuova è pronta, un compito come «inserisci quei 10 negozi» lo fa il senior giusto, coi numeri veri del database. Prima lo faceva un AD che non vedeva niente e tirava a indovinare. Finché la routine nuova non c'è, tutto resta come oggi e niente si ferma.
 
 ## Cosa devi fare
-- **Prima** approva l'ambiente «Compiti dell'Ufficio (n8n)» quando te lo propongo: raggiunge solo n8n e non ha chiavi salvate.
-- **Poi** crea la routine nella pagina delle routine di Claude, coi dati della tabella qui sotto.
+- **L'ambiente c'è già.** «Compiti dell'Ufficio (n8n)» l'hai approvato il 2026-12-09 poco dopo mezzanotte: raggiunge solo n8n e non ha chiavi salvate.
+- **Tu** crea la routine nella pagina delle routine di Claude, coi dati della tabella qui sotto.
 - **Poi** genera la chiave dalla pagina della routine. **Non incollarla in chat.** Mandami solo l'id della routine, quello che comincia con `trig_`.
 - **Io** creo su n8n il flusso 91 e la credenziale vuota. Tu ci incolli la chiave.
 - **Io** accendo il 91 e sposto sulla routine nuova il flusso dei compiti dell'Ufficio. Poi la provi con un compito.
@@ -43,7 +43,7 @@ Quando la routine nuova è pronta, un compito come «inserisci quei 10 negozi» 
 | Nome | Compiti dell'Ufficio |
 | Modello | Opus |
 | Repository | `NicolaeRotaru/ad-mycity` per primo, poi `NicolaeRotaru/mycity` |
-| Ambiente | Compiti dell'Ufficio (n8n): rete solo `n8n-shdy.sliplane.app`, connettori sì, nessuna chiave salvata |
+| Ambiente | Compiti dell'Ufficio (n8n), `env_01TdSw9kJWhspoJqY2Jn4pdL`: rete solo `n8n-shdy.sliplane.app`, connettori sì, pacchetti no, nessuna chiave salvata |
 | Connettori | Supabase (o quello in sola lettura, vedi sotto) |
 | Orario | nessuno: parte solo quando la chiama n8n |
 | Notifiche | spente |
