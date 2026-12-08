@@ -2803,7 +2803,7 @@ node /opt/mycity/ad-mycity/cervello/git-pr.mjs --repo ad-mycity --base main
 
 **Canale:** Facebook gruppi locali (manuale da Nicola il 20/7 mattina)
 
-<!-- welcome-email-23 -->
+<!-- ordine-test-pq -->
 
 ---
 
@@ -4657,6 +4657,8 @@ Contenuto: `consegne/audit/2026-10-25-consumo-token.md`.
 
 **Canale:** decisione Nicola → l'AD applica 🟢
 
+<!-- welcome-email-23 -->
+
 ---
 
 ### ❌ #13 — Invia la welcome email ai 4 iscritti via Gmail · ⏳ accodata 2026-07-18 06:30 · archiviata 2026-12-08 15:25
@@ -4675,8 +4677,6 @@ Contenuto: `consegne/audit/2026-10-25-consumo-token.md`.
 **Se va bene:** 1 ordine completato → sblocca tutto il funnel (recensioni, referral, reputazione).
 
 **Canale:** email manuale via Gmail BCC
-
-<!-- ordine-test-pq -->
 
 ---
 
