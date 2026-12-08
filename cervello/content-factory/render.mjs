@@ -97,7 +97,7 @@ export async function renderVoce(voce, outPath, browser = null) {
     titolo: voce.titolo || "",
     testo: voce.testo || "",
     cta: voce.cta || "",
-    handle: voce.handle || "@mycity.piacenza",
+    handle: voce.handle || "@mycity.pc",
   };
   const finalHtml = applica(html, dati);
 
@@ -128,7 +128,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       titolo: "Titolo di prova",
       testo: "Riga uno.\nRiga due del testo di prova per il render.",
       cta: "Iscriviti: primi 50 = consegna gratis",
-      handle: "@mycity.piacenza",
+      handle: "@mycity.pc",
     },
     out
   )

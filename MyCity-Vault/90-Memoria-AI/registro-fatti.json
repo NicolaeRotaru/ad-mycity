@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-12-07 12:45",
+  "aggiornato": "2026-12-08 13:07",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -2988,6 +2988,26 @@
       "valore": "Bando imprese Hub urbano del Comune di Piacenza 2026: aperto, domande entro l'11/1/2027. 400.000 euro (Comune e Regione), contributo a fondo perduto del 60%, da 3.000 a 20.000 euro per sede (non chiaro se spesa o contributo), graduatoria per merito. Paga solo investimenti: locali, attrezzature, arredi, vetrine, insegne, digitalizzazione e innovazione dell'offerta. Il canone mensile MyCity probabilmente NON conta (non è un investimento); può contare un lavoro digitale una tantum. Serve aderire all'accordo di partenariato dell'Hub (possibile fino alla scadenza). Sportello tecnico il giovedì in via Beverora. Esclusi: compro oro, banche, sanità privata, giochi e scommesse, distributori automatici, locali da ballo. Mai dire «te lo paga il Comune». Testo ufficiale non ancora aperto: confermato da otto fonti concordi.",
       "fonte": "WebSearch estesa 2026-12-04 16:30: comune.piacenza.it/it/news/bando-imprese, liberta.it, unionecommerciantipc.it, piacenza24.eu, artigianipiacenza.it, piacenzasera.it, emiliaromagnanews24.it, quotidianopiacenza.online",
       "aggiornato": "2026-12-04 15:45",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "social.profili-mycity",
+      "nome": "social.profili-mycity",
+      "valore": "I profili social di MyCity sono nati l'8/12/2026 alle 00:23 (aperti da Nicola): Instagram mycity.pc, TikTok @mycity054 (nome mostrato «mycity»; da portare a mycity.pc se il nome è libero), pagina Facebook «mycity». Nome proposto dappertutto: «MyCity Piacenza». Tutti a zero post all'apertura. Non sono ancora collegati al pubblicatore automatico di n8n né al conto pubblicitario.",
+      "fonte": "Tre schermate di Nicola in chat, 2026-12-08 00:23-00:30",
+      "aggiornato": "2026-12-08 01:04",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "social.qualita-bottega-vera",
+      "nome": "social.qualita-bottega-vera",
+      "valore": "Lo standard dei contenuti social di MyCity e di ogni attività che aderisce si chiama «da bottega vera» (Nicola, 8/12/2026 verso le 01:30: «questa qualità del contenuto voglio crearla per ogni azienda che aderisce a mycity»). Ogni pezzo: si muove dal primo secondo; la domanda dei clienti con le loro parole al primo fotogramma; la risposta corta col fatto vero; una prova da guardare; un solo gesto alla fine. Al massimo 14 parole a schermo. La qualità è la stessa per la versione gratis e per l'abbonamento: cambia solo la quantità. Lo stampo è creativi/studio-social/storie-v2.",
+      "fonte": "Nicola in chat, 2026-12-08 verso le 01:30",
+      "aggiornato": "2026-12-08 13:07",
       "storia": [],
       "caccia": [],
       "esenzioni": []

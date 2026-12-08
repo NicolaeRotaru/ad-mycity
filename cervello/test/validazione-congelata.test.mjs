@@ -136,8 +136,12 @@ prova("il guardiano resta ROSSO finché a Nicola non è stato chiesto — provat
 // ── La coda vera ─────────────────────────────────────────────────────────────
 
 prova("nella coda vera l'ordine di prova è dichiarato «validazione», non «business»", () => {
-  const c = leggiCard(readFileSync(CODA, "utf8")).find((x) => x.id === "ordine-test-pq");
-  assert.ok(c, "la card #ordine-test-pq dev'esserci: è l'unica mossa verso il primo ordine pagato");
+  // 8/12/2026 — la card vera dell'ordine di prova è la #12, archiviata il 25/10 col «ok 130» di Nicola.
+  // La sua ancora era rimasta nella coda, attaccata per sbaglio alla #9 (il burn mensile): così
+  // questo caso guardava la card sbagliata e saltava. Archiviata la #9, l'ancora è tornata sulla #12.
+  // Vale la regola del caso qui sotto: la card deve ESISTERE, in coda o nel suo archivio.
+  const c = leggiCard(codaEArchivio()).find((x) => x.id === "ordine-test-pq");
+  assert.ok(c, "la card #ordine-test-pq dev'esserci, in coda o nel suo archivio: è l'unica mossa verso il primo ordine pagato");
   if (c.pausa) {
     assert.equal(c.pausa.classe, CLASSI.VALIDAZIONE, "è il collaudo della macchina, non una spinta commerciale");
     return;

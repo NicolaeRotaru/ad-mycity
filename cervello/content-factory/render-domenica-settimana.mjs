@@ -15,7 +15,7 @@ const dati = {
   sottotitolo: "Fai il turno per la settimana.",
   bottega: "Pane Quotidiano · Via Calzolai · bio dal 1976",
   badge: "Ordina stasera · Ricevi lunedì",
-  handle: "@mycity.piacenza",
+  handle: "@mycity.pc",
 };
 
 let html = tpl;

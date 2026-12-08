@@ -1,0 +1,934 @@
+{
+  "nota": "Rubrica «A serranda giù»: 15 storie, una per sera alle 20:30 dall'8 al 22 dicembre 2026 (più la riserva del 13). Le prime 8 rifatte l'8/12 sull'analisi del direttore creativo (analisi-settimana-1-2026-12-08.md), le 7 dopo aggiunte la stessa notte per il pacchetto di lancio (9 post, 15 storie, 3 reel). Le monta: node creativi/studio-social/storie-v2/rendi-storie.mjs <questo file>. Collaudo dell'8/12 13:14 applicato: inquadratura di mezzo divisa in due, 06, 12, 14 e 04 riscritte; la 14 «storia al giorno» è in riserva.",
+  "materiale": "../video-sponsorizzato/clip-vere-2026-12-05",
+  "lento": 0.8,
+  "musica": {
+    "caldo": "../../../../../creativi/studio-social/musica-vera/caldo.mp3"
+  },
+  "adesivo": "link al centro, fra y 1420 e 1520 (sotto il bottone arancio), indirizzo https://ig.me/m/mycity.pc, testo «Scrivi ENTRO». Su Facebook la stessa storia esce senza adesivo finché non c'è l'indirizzo m.me della pagina. Se la prova di stasera dice che l'adesivo non apre la chat privata: niente adesivo, la freccia ↓ del video punta già alla barra «Invia messaggio».",
+  "storie": [
+    {
+      "id": "serranda-01",
+      "giorno": "2026-12-08",
+      "ora": "20:30",
+      "durata": 12,
+      "titolo": "A serranda giù n. 1 · Entrare gratis? E poi quanto mi costa?",
+      "rubrica": "A serranda giù · n. 1",
+      "domanda": "Entrare gratis? E poi quanto mi costa?",
+      "risposta": "Restare: 0&nbsp;€.",
+      "sotto": "Paghi il <em>10%</em> solo sugli ordini fatti con MyCity.",
+      "prova": {
+        "frase": "Se non vendi niente, non paghi <em>niente</em>."
+      },
+      "invito": "Scrivi <b>ENTRO</b> ↓",
+      "invito_sotto": "Ti mandiamo il link.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2.4,
+          "taglio": "basso",
+          "zoom": 1.16
+        },
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.1,
+          "durata": 2,
+          "taglio": "basso"
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
+        },
+        {
+          "nome": "serranda/vincitrice.mp4",
+          "da": 0.6,
+          "durata": 2.6
+        },
+        {
+          "fermo": true,
+          "durata": 3
+        }
+      ],
+      "musica": {
+        "umore": "caldo",
+        "da": 0
+      },
+      "istruzioni": [
+        "Esce la sera dello spot: risponde al primo dubbio che lo spot fa nascere («gratis? e poi?»).",
+        "Dopo 24 ore: In evidenza «Costi»."
+      ],
+      "da_confermare": [
+        "Entrare e restare gratis: fatto pricing.mycity_gratuita. Il 10% col suo confine: pricing.commissione."
+      ]
+    },
+    {
+      "id": "serranda-02",
+      "giorno": "2026-12-09",
+      "ora": "20:30",
+      "durata": 12,
+      "titolo": "A serranda giù n. 2 · Alle 20:30 ho chiuso. E se uno ordina?",
+      "rubrica": "A serranda giù · n. 2",
+      "domanda": "Alle 20:30 ho chiuso. E se uno ordina?",
+      "risposta": "Può ordinarti anche adesso.",
+      "sotto": "Domattina accetti l'ordine. Lo ritiriamo noi in bottega.",
+      "prova": {
+        "frase": "<em>7 fasce</em> al giorno, dalle 7:30 alle 21."
+      },
+      "invito": "Scrivi <b>ENTRO</b> ↓",
+      "invito_sotto": "Ti mandiamo il link.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        {
+          "nome": "serranda-scende/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.4
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.1,
+          "durata": 2
+        },
+        {
+          "nome": "gennaio/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
+        },
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.6,
+          "durata": 2.6,
+          "taglio": "basso"
+        },
+        {
+          "fermo": true,
+          "durata": 3
+        }
+      ],
+      "musica": {
+        "umore": "caldo",
+        "da": 14
+      },
+      "istruzioni": [
+        "Il carosello «dov'è la fregatura» esce lo stesso giorno a pranzo: questa storia la sera ne ripete il punto più forte, gli ordini a serranda giù.",
+        "Dopo 24 ore: In evidenza «Ordini»."
+      ],
+      "da_confermare": [
+        "7 fasce dalle 7:30 alle 21, la merce si ritira quando la bottega è aperta: fatto consegna.fasce-orarie."
+      ]
+    },
+    {
+      "id": "serranda-03",
+      "giorno": "2026-12-10",
+      "ora": "20:30",
+      "durata": 12,
+      "titolo": "A serranda giù n. 3 · Un'altra app da imparare? No, grazie.",
+      "rubrica": "A serranda giù · n. 3",
+      "domanda": "Un'altra app da imparare? No, grazie.",
+      "risposta": "Niente da installare.",
+      "sotto": "L'ordine ti arriva per <em>email</em>: lo accetti dal telefono.",
+      "prova": {
+        "frase": "Tu prepari il sacchetto. <em>Ritiriamo noi</em> in bottega."
+      },
+      "invito": "Scrivi <b>ENTRO</b> ↓",
+      "invito_sotto": "Ti mandiamo il link.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.1,
+          "durata": 2.4,
+          "taglio": "basso"
+        },
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.1,
+          "durata": 2,
+          "taglio": "basso",
+          "zoom": 1.16
+        },
+        {
+          "nome": "serranda-sale/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.4,
+          "durata": 2.6
+        },
+        {
+          "fermo": true,
+          "durata": 3
+        }
+      ],
+      "musica": {
+        "umore": "caldo",
+        "da": 28
+      },
+      "istruzioni": [
+        "Dopo 24 ore: In evidenza «Ordini»."
+      ],
+      "da_confermare": [
+        "«Niente da installare» vale finché l'ordine arriva per email (codice del sito al 3/12). Se l'app Android per i negozi (fatto avvisi.negozio) arriva prima del 10/12, questa storia non esce."
+      ]
+    },
+    {
+      "id": "serranda-04",
+      "giorno": "2026-12-11",
+      "ora": "20:30",
+      "durata": 12,
+      "titolo": "A serranda giù n. 4 · Quanto ci metto a entrare?",
+      "rubrica": "A serranda giù · n. 4",
+      "domanda": "Quanto ci metto a entrare?",
+      "risposta": "Tre passi, dal telefono.",
+      "sotto": "Scrivi ENTRO, apri il link, mandi le foto.",
+      "prova": {
+        "frase": "La pagina <em>la scriviamo noi</em>. Tu controlli."
+      },
+      "invito": "Scrivi <b>ENTRO</b> ↓",
+      "invito_sotto": "Ti mandiamo il link.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        {
+          "nome": "serranda-sale/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.4
+        },
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2,
+          "taglio": "basso"
+        },
+        {
+          "nome": "gennaio/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
+        },
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.6,
+          "durata": 2.6,
+          "taglio": "basso",
+          "zoom": 1.16
+        },
+        {
+          "fermo": true,
+          "durata": 3
+        }
+      ],
+      "musica": {
+        "umore": "caldo",
+        "da": 42
+      },
+      "istruzioni": [
+        "Versione «Come si entra», senza il nome di Pane Quotidiano. Se entro l'11/12 arriva il suo sì scritto, si monta al suo posto la versione A dell'analisi («Chi ha già detto sì? Pane Quotidiano.»).",
+        "Dopo 24 ore: In evidenza «Entra»."
+      ],
+      "da_confermare": [
+        "Chi risponde a ENTRO col link: Nicola a mano o la risposta automatica (nota dell'AD del 4/12 14:53, card #285)."
+      ]
+    },
+    {
+      "id": "serranda-05",
+      "giorno": "2026-12-12",
+      "ora": "20:30",
+      "durata": 12,
+      "titolo": "A serranda giù n. 5 · La pagina chi la fa? Non ho tempo.",
+      "rubrica": "A serranda giù · n. 5",
+      "domanda": "La pagina chi la fa? Non ho tempo.",
+      "risposta": "La facciamo noi.",
+      "sotto": "Mandi le foto dal telefono. Tu guardi l'anteprima e dici sì.",
+      "prova": {
+        "immagine": "la-tua-pagina-scheda.jpg",
+        "fuoco": "50% 30%",
+        "etichetta": "Esempio",
+        "altezza": 720
+      },
+      "invito": "Scrivi <b>ENTRO</b> ↓",
+      "invito_sotto": "Ti mandiamo il link.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2.4,
+          "taglio": "basso"
+        },
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2,
+          "taglio": "basso",
+          "zoom": 1.16
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
+        },
+        {
+          "nome": "serranda-sale/vincitrice.mp4",
+          "da": 0.6,
+          "durata": 2.6
+        },
+        {
+          "fermo": true,
+          "durata": 3
+        }
+      ],
+      "musica": {
+        "umore": "caldo",
+        "da": 56
+      },
+      "istruzioni": [
+        "La pagina nella prova è un esempio montato sulla pagina vera del sito, con «La tua bottega» al posto del nome: c'è scritto «Esempio».",
+        "Col sì scritto di Pane Quotidiano la prova diventa la schermata vera della sua pagina.",
+        "Dopo 24 ore: In evidenza «Pagina»."
+      ]
+    },
+    {
+      "id": "serranda-06",
+      "giorno": "2026-12-13",
+      "ora": "20:30",
+      "durata": 12,
+      "titolo": "A serranda giù n. 6 · Quanti clienti mi porta, davvero?",
+      "rubrica": "A serranda giù · n. 6",
+      "domanda": "Quanti clienti mi porta, davvero?",
+      "risposta": "Nessuna promessa.",
+      "sotto": "Siamo appena partiti. Per questo entrare non costa niente.",
+      "prova": {
+        "frase": "Paghi il 10% solo sugli ordini <em>fatti con MyCity</em>."
+      },
+      "invito": "Scrivi <b>ENTRO</b> ↓",
+      "invito_sotto": "Ti mandiamo il link.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        {
+          "nome": "gennaio/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.4
+        },
+        {
+          "nome": "serranda-sale/vincitrice.mp4",
+          "da": 0.1,
+          "durata": 2
+        },
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2,
+          "taglio": "basso"
+        },
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.4,
+          "durata": 2.6,
+          "taglio": "basso"
+        },
+        {
+          "fermo": true,
+          "durata": 3
+        }
+      ],
+      "musica": {
+        "umore": "caldo",
+        "da": 6
+      },
+      "istruzioni": [
+        "La «storia della verità»: esce solo col sì di Nicola. Se dice no, esce serranda-06-riserva.",
+        "Dopo 24 ore: In evidenza «Costi»."
+      ],
+      "da_confermare": [
+        "Scelta di gusto: dire «siamo appena partiti» (gli ordini consegnati finora sono 0, CAMPAGNA.md)."
+      ]
+    },
+    {
+      "id": "serranda-06-riserva",
+      "giorno": "2026-12-13",
+      "ora": "20:30",
+      "durata": 12,
+      "titolo": "A serranda giù n. 6, riserva · A gennaio qui non entra nessuno.",
+      "rubrica": "A serranda giù · n. 6",
+      "domanda": "A gennaio qui non entra nessuno.",
+      "risposta": "Possono ordinarti lo stesso.",
+      "sotto": "Anche chi resta a casa. Le consegne le facciamo noi.",
+      "prova": {
+        "frase": "Restare su MyCity: <em>0&nbsp;€</em>."
+      },
+      "invito": "Scrivi <b>ENTRO</b> ↓",
+      "invito_sotto": "Ti mandiamo il link.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        {
+          "nome": "gennaio/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.4
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2
+        },
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
+        },
+        {
+          "nome": "serranda-sale/vincitrice.mp4",
+          "da": 0.5,
+          "durata": 2.6
+        },
+        {
+          "fermo": true,
+          "durata": 3
+        }
+      ],
+      "musica": {
+        "umore": "caldo",
+        "da": 6
+      },
+      "istruzioni": [
+        "Esce solo se Nicola dice no alla storia della verità."
+      ]
+    },
+    {
+      "id": "serranda-07",
+      "giorno": "2026-12-14",
+      "ora": "20:30",
+      "durata": 12,
+      "titolo": "A serranda giù n. 7 · Mi chiedono la spesa a casa: chi va?",
+      "rubrica": "A serranda giù · n. 7",
+      "domanda": "Mi chiedono la spesa a casa: chi va?",
+      "risposta": "Andiamo noi.",
+      "sotto": "In bici, fino a 5 km dalla tua bottega.",
+      "prova": {
+        "frase": "La consegna la paga il cliente: <em>da 3&nbsp;€</em>."
+      },
+      "invito": "Scrivi <b>ENTRO</b> ↓",
+      "invito_sotto": "Ti mandiamo il link.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        {
+          "nome": "gennaio/vincitrice.mp4",
+          "da": 0.6,
+          "durata": 2.4
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.1,
+          "durata": 2
+        },
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2,
+          "taglio": "basso"
+        },
+        {
+          "nome": "serranda-scende/vincitrice.mp4",
+          "da": 0.5,
+          "durata": 2.6
+        },
+        {
+          "fermo": true,
+          "durata": 3
+        }
+      ],
+      "musica": {
+        "umore": "caldo",
+        "da": 20
+      },
+      "istruzioni": [
+        "Quando c'è la bici vera (tre riprese col telefono), la clip del portico si cambia con quella.",
+        "Dopo 24 ore: In evidenza «Consegne»."
+      ],
+      "da_confermare": [
+        "In bici fino a 5 km dal negozio: fatto consegna.raggio (il sito oggi misura ancora in linea d aria, la regola dice sul percorso: «fino a 5 km» regge in tutti e due i casi). Da 3 €, la paga il cliente: consegna.promessa."
+      ]
+    },
+    {
+      "id": "serranda-08",
+      "giorno": "2026-12-15",
+      "ora": "20:30",
+      "durata": 12,
+      "titolo": "A serranda giù n. 8 · E poi i miei clienti diventano vostri?",
+      "rubrica": "A serranda giù · n. 8",
+      "domanda": "E poi i miei clienti diventano vostri?",
+      "risposta": "No.",
+      "sotto": "Restano tuoi, e li vedi uno per uno.",
+      "prova": {
+        "frase": "<em>Nome, spesa</em> e ultimo ordine di ognuno."
+      },
+      "invito": "Scrivi <b>ENTRO</b> ↓",
+      "invito_sotto": "Ti mandiamo il link.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.4,
+          "taglio": "basso"
+        },
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2,
+          "taglio": "basso",
+          "zoom": 1.16
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
+        },
+        {
+          "nome": "serranda/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2.6
+        },
+        {
+          "fermo": true,
+          "durata": 3
+        }
+      ],
+      "musica": {
+        "umore": "caldo",
+        "da": 34
+      },
+      "istruzioni": [
+        "Dopo 24 ore: In evidenza «Clienti»."
+      ],
+      "da_confermare": [
+        "La pagina clienti del negozio con nome, spesa e ultimo ordine: codice del sito al 3/12 22:22 (da_confermare del carosello)."
+      ]
+    },
+    {
+      "id": "serranda-09",
+      "giorno": "2026-12-16",
+      "ora": "20:30",
+      "durata": 12,
+      "titolo": "A serranda giù n. 9 · Come so che mi è arrivato un ordine?",
+      "rubrica": "A serranda giù · n. 9",
+      "domanda": "Come so che mi è arrivato un ordine?",
+      "risposta": "Ti arriva un'email.",
+      "sotto": "E all'inizio ti chiamiamo anche noi, a ogni ordine.",
+      "invito": "Scrivi <b>ENTRO</b> ↓",
+      "invito_sotto": "Ti mandiamo il link.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        {
+          "nome": "gennaio/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.4,
+          "taglio": "basso"
+        },
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2,
+          "taglio": "basso",
+          "zoom": 1.16
+        },
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
+        },
+        {
+          "nome": "serranda-sale/vincitrice.mp4",
+          "da": 0.4,
+          "durata": 2.6
+        },
+        {
+          "fermo": true,
+          "durata": 3
+        }
+      ],
+      "musica": {
+        "umore": "caldo",
+        "da": 70
+      },
+      "istruzioni": [
+        "Dopo 24 ore: In evidenza «Ordini»."
+      ],
+      "da_confermare": [
+        "Le telefonate a ogni ordine le fa Nicola finché non c'è l'app (fatto avvisi.negozio): se smette prima, la frase va tolta."
+      ]
+    },
+    {
+      "id": "serranda-10",
+      "giorno": "2026-12-17",
+      "ora": "20:30",
+      "durata": 12,
+      "titolo": "A serranda giù n. 10 · E se un ordine non riesco a farlo?",
+      "rubrica": "A serranda giù · n. 10",
+      "domanda": "E se un ordine non riesco a farlo?",
+      "risposta": "Puoi dire di&nbsp;no.",
+      "sotto": "Un tasto, e l'ordine si annulla.",
+      "prova": {
+        "immagine": "schermo-annulla.jpg",
+        "fuoco": "50% 50%",
+        "etichetta": "Esempio",
+        "altezza": 720
+      },
+      "invito": "Scrivi <b>ENTRO</b> ↓",
+      "invito_sotto": "Ti mandiamo il link.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.4,
+          "taglio": "basso"
+        },
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 4,
+          "taglio": "basso",
+          "zoom": 1.16
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.4,
+          "durata": 2.6
+        },
+        {
+          "fermo": true,
+          "durata": 3
+        }
+      ],
+      "musica": {
+        "umore": "caldo",
+        "da": 84
+      },
+      "istruzioni": [
+        "La prova è la schermata vera della pagina ordini del negozio (un ordine di prova del 7/11, senza nomi): c'è scritto «Esempio».",
+        "Dopo 24 ore: In evidenza «Ordini»."
+      ]
+    },
+    {
+      "id": "serranda-11",
+      "giorno": "2026-12-18",
+      "ora": "20:30",
+      "durata": 12,
+      "titolo": "A serranda giù n. 11 · E i soldi, quando li vedo?",
+      "rubrica": "A serranda giù · n. 11",
+      "domanda": "E i soldi, quando li vedo?",
+      "risposta": "Il lunedì, col bonifico.",
+      "sotto": "Meno il 10% sugli ordini fatti con MyCity.",
+      "prova": {
+        "frase": "<em>Ogni lunedì</em>, per le consegne della settimana prima."
+      },
+      "invito": "Scrivi <b>ENTRO</b> ↓",
+      "invito_sotto": "Ti mandiamo il link.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        {
+          "nome": "serranda-scende/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.4,
+          "taglio": "basso"
+        },
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2,
+          "taglio": "basso",
+          "zoom": 1.16
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
+        },
+        {
+          "nome": "serranda/vincitrice.mp4",
+          "da": 0.4,
+          "durata": 2.6
+        },
+        {
+          "fermo": true,
+          "durata": 3
+        }
+      ],
+      "musica": {
+        "umore": "caldo",
+        "da": 98
+      },
+      "istruzioni": [
+        "Dopo 24 ore: In evidenza «Costi»."
+      ],
+      "da_confermare": [
+        "Al lancio i contanti li incassa Nicola e fa il bonifico ogni lunedì per la settimana prima (registro dei fatti): quando si accende la carta, i tempi della carta vanno ridetti."
+      ]
+    },
+    {
+      "id": "serranda-12",
+      "giorno": "2026-12-19",
+      "ora": "20:30",
+      "durata": 12,
+      "titolo": "A serranda giù n. 12 · E se il cliente vuole passare lui?",
+      "rubrica": "A serranda giù · n. 12",
+      "domanda": "E se il cliente vuole passare lui?",
+      "risposta": "Ritira al banco, gratis.",
+      "sotto": "Tu paghi il 10%: è un ordine fatto con MyCity.",
+      "invito": "Scrivi <b>ENTRO</b> ↓",
+      "invito_sotto": "Ti mandiamo il link.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.4,
+          "taglio": "basso"
+        },
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2,
+          "taglio": "basso",
+          "zoom": 1.16
+        },
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2,
+          "taglio": "basso"
+        },
+        {
+          "nome": "serranda-sale/vincitrice.mp4",
+          "da": 0.4,
+          "durata": 2.6
+        },
+        {
+          "fermo": true,
+          "durata": 3
+        }
+      ],
+      "musica": {
+        "umore": "caldo",
+        "da": 112
+      },
+      "istruzioni": [
+        "Dopo 24 ore: In evidenza «Ordini»."
+      ]
+    },
+    {
+      "id": "serranda-13",
+      "giorno": "2026-12-20",
+      "ora": "20:30",
+      "durata": 12,
+      "titolo": "A serranda giù n. 13 · Pago il 10% anche sui miei clienti?",
+      "rubrica": "A serranda giù · n. 13",
+      "domanda": "Pago il 10% anche sui miei clienti?",
+      "risposta": "Sì, se ordinano con MyCity.",
+      "sotto": "Se comprano al banco come sempre: niente.",
+      "prova": {
+        "frase": "Il 10% è solo sugli <em>ordini fatti con MyCity</em>."
+      },
+      "invito": "Scrivi <b>ENTRO</b> ↓",
+      "invito_sotto": "Ti mandiamo il link.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.4,
+          "taglio": "basso"
+        },
+        {
+          "nome": "gennaio/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2,
+          "taglio": "basso",
+          "zoom": 1.16
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
+        },
+        {
+          "nome": "serranda/vincitrice.mp4",
+          "da": 0.4,
+          "durata": 2.6
+        },
+        {
+          "fermo": true,
+          "durata": 3
+        }
+      ],
+      "musica": {
+        "umore": "caldo",
+        "da": 126
+      },
+      "istruzioni": [
+        "È la storia più onesta della serie: va detta prima che il negoziante lo scopra da solo.",
+        "Dopo 24 ore: In evidenza «Costi»."
+      ]
+    },
+    {
+      "id": "serranda-14",
+      "giorno": "2026-12-21",
+      "ora": "20:30",
+      "durata": 12,
+      "titolo": "A serranda giù n. 14 · E i prezzi, chi li mette?",
+      "rubrica": "A serranda giù · n. 14",
+      "domanda": "E i prezzi, chi li mette?",
+      "risposta": "Li confermi sempre tu.",
+      "sotto": "Noi scriviamo la pagina, tu controlli prezzi e allergeni.",
+      "invito": "Scrivi <b>ENTRO</b> ↓",
+      "invito_sotto": "Ti mandiamo il link.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.4,
+          "taglio": "basso"
+        },
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2,
+          "taglio": "basso",
+          "zoom": 1.16
+        },
+        {
+          "nome": "gennaio/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.4,
+          "durata": 2.6
+        },
+        {
+          "fermo": true,
+          "durata": 3
+        }
+      ],
+      "musica": {
+        "umore": "caldo",
+        "da": 63
+      },
+      "istruzioni": [
+        "Dopo 24 ore: In evidenza «Pagina»."
+      ],
+      "da_confermare": [
+        "Versione sicura del collaudo (8/12): la «storia al giorno, gratis» è in serranda-14-riserva finché Nicola non la conferma."
+      ]
+    },
+    {
+      "id": "serranda-14-riserva",
+      "giorno": "2026-12-21",
+      "ora": "20:30",
+      "durata": 12,
+      "titolo": "A serranda giù n. 14 (riserva) · E i social, chi me li fa?",
+      "rubrica": "A serranda giù · n. 14",
+      "domanda": "E i social, chi me li fa?",
+      "risposta": "Una storia al giorno, gratis.",
+      "sotto": "Mandi le foto: la storia la facciamo noi.",
+      "invito": "Scrivi <b>ENTRO</b> ↓",
+      "invito_sotto": "Ti mandiamo il link.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.4,
+          "taglio": "basso"
+        },
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2,
+          "taglio": "basso",
+          "zoom": 1.16
+        },
+        {
+          "nome": "gennaio/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.4,
+          "durata": 2.6
+        },
+        {
+          "fermo": true,
+          "durata": 3
+        }
+      ],
+      "musica": {
+        "umore": "caldo",
+        "da": 63
+      },
+      "istruzioni": [
+        "Dopo 24 ore: In evidenza «Pagina»."
+      ],
+      "da_confermare": [
+        "Esce solo col sì scritto di Nicola: il listino del 5/12 include la storia al giorno, la regola dei negozi del 7/12 dice «niente contenuti social per i negozi, per ora»."
+      ]
+    },
+    {
+      "id": "serranda-15",
+      "giorno": "2026-12-22",
+      "ora": "20:30",
+      "durata": 12,
+      "titolo": "A serranda giù n. 15 · Ci penso dopo le feste.",
+      "rubrica": "A serranda giù · n. 15",
+      "domanda": "Ci penso dopo le feste.",
+      "risposta": "Intanto scrivi ENTRO.",
+      "sotto": "Ti mandiamo il link. Entri quando vuoi tu.",
+      "invito": "Scrivi <b>ENTRO</b> ↓",
+      "invito_sotto": "Ti mandiamo il link.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        {
+          "nome": "serranda/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.4,
+          "taglio": "basso"
+        },
+        {
+          "nome": "gennaio/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2,
+          "taglio": "basso",
+          "zoom": 1.16
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
+        },
+        {
+          "nome": "serranda-sale/vincitrice.mp4",
+          "da": 0.4,
+          "durata": 2.6
+        },
+        {
+          "fermo": true,
+          "durata": 3
+        }
+      ],
+      "musica": {
+        "umore": "caldo",
+        "da": 77
+      },
+      "istruzioni": [
+        "Ultima storia prima di Natale.",
+        "Dopo 24 ore: In evidenza «Entra»."
+      ]
+    }
+  ]
+}
