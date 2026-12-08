@@ -29,7 +29,7 @@ import { chiStaQui, costruisciPianta, idStanza, lunghezza, percorso, puntoLungo,
 import { osservazioni, type Evento, type Osservazione, type SchedaSenior, type StatoSenior, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
 import { chiSaFare, type ProfiloSenior } from "@/lib/ufficio/abilita";
 import { CHAT_LUNGA, chiSeNeOccupa, elencoChat } from "@/lib/ufficio/chat";
-import { compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
+import { chatDelCompito, compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
 
 const TILE = 16;
 const S = 1.25; // grandezza degli omini rispetto al quadretto
@@ -1113,10 +1113,10 @@ export default function Ufficio() {
         );
       })()}
       {chatAttiva === null && <p className="text-sm text-black/55">Chat nuova: scrivi la prima domanda qui sotto.</p>}
-      {compiti && chatAttiva && compiti.some((c) => c.chat === chatAttiva) && (
+      {compiti && chatAttiva && compiti.some((c) => chatDelCompito(c) === chatAttiva) && (
         // In colonna rovesciata: la richiesta più nuova sta in fondo ed è quella che si vede, anche quando la lista scorre.
         <ol aria-live="polite" className="flex flex-col-reverse gap-[13px] max-h-[377px] overflow-y-auto">
-          {compiti.filter((c) => c.chat === chatAttiva).slice(0, 40).map((c) => {
+          {compiti.filter((c) => chatDelCompito(c) === chatAttiva).slice(0, 40).map((c) => {
             const st = STATO_COMPITO[c.stato] ?? { parola: c.stato, colore: "#8d8d99" };
             return (
               <li key={c.id} className="space-y-[5px]">
@@ -1136,7 +1136,7 @@ export default function Ufficio() {
           })}
         </ol>
       )}
-      {chatAttiva && (compiti?.filter((c) => c.chat === chatAttiva).length ?? 0) >= CHAT_LUNGA && (
+      {chatAttiva && (compiti?.filter((c) => chatDelCompito(c) === chatAttiva).length ?? 0) >= CHAT_LUNGA && (
         <p className="text-sm text-[#9a5b13]">
           Questa chat è lunga: ogni messaggio si porta dietro gli ultimi scambi e consuma di più. Per un argomento nuovo apri una chat nuova.
         </p>

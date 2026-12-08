@@ -143,9 +143,16 @@ export type CompitoUfficio = {
   esito: string | null;
   /** il risultato intero (fino a 8.000 caratteri), solo quando `esito` non basta a contenerlo */
   risposta: string | null;
-  /** la chat dell'ufficio a cui appartiene; null per i compiti dati prima delle chat o dalle schede */
+  /** la chat dell'ufficio a cui appartiene; null per i compiti dati prima delle chat o dalle schede (la loro chat è il compito stesso: `chatDelCompito`) */
   chat: string | null;
 };
+
+/**
+ * La chat a cui appartiene un compito: quella in cui è stato scritto, oppure la sua, se è partito dalla scheda di un
+ * senior o di una stanza, o è di prima delle chat (Nicola, 8/12/2026: «Vedi l'ultimo compito svolto dal seo? Non c'è
+ * la sua chat»). L'id di un compito è un uuid come quello di una chat, quindi si può continuare a scriverci.
+ */
+export const chatDelCompito = (c: { id: string; chat: string | null }): string => c.chat ?? c.id;
 
 const TESTA = /^\[ufficio\] Compito di Nicola per (la squadra )?«([^»]+)»/;
 

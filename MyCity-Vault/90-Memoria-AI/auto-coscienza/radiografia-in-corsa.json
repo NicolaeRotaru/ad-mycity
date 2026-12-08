@@ -1,52 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-08 21:05",
+  "aggiornato": "2026-12-08 21:22",
   "scansioni": [
-    {
-      "quando": "2026-10-17 18:16",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "riesami 1-7 della prima ondata",
-      "trovati": 17,
-      "schede": [
-        "Se la banca contesta solo una parte del pagamento e MyCity vince, al negozio non torna la parte che gli era stata tolta",
-        "Se il cliente viene rimborsato e poi contesta lo stesso pagamento in banca, quando MyCity vince il negozio e il fattorino vengono pagati una seconda volta",
-        "Se la banca respinge un rimborso parziale su un ordine col bonifico già partito, al negozio resta tolta la sua quota",
-        "Il bonifico al negozio usa l'importo letto prima di prendere il turno: un rimborso registrato in quel momento non scende dal bonifico",
-        "Un avviso di Stripe mai lavorato, col turno preso da una consegna morta da meno di cinque minuti, riceve «già visto» e si perde",
-        "Dopo un reclamo, anche chiuso a favore del negozio, il negozio non viene più pagato per quell'ordine",
-        "Se l'annullo di un ordine non riesce a restituire il credito MyCity usato, il cliente lo perde e nessuno se ne accorge",
-        "Dopo un guasto, chiudere il reso con i passi normali registra due volte lo stesso rimborso, e al negozio la sua parte viene tolta due volte",
-        "Il fattorino non riceve mai il compenso delle consegne pagate con carta: il bonifico si ferma prima di partire, ogni volta",
-        "In produzione il bonifico al negozio fallisce ogni volta: il sito scrive una colonna che il database non ha ancora, e il suo piano B non scatta",
-        "Se la banca respinge un rimborso e il sito non riesce a registrarlo, l'avviso agli amministratori dice comunque che il bonifico al negozio è stato rimesso in coda",
-        "Se la banca respinge un rimborso dal cruscotto che aspetta ancora la divisione, il sito lo toglie dagli ordini che non l'avevano mai registrato",
-        "Quando la banca chiede solo informazioni su un pagamento, al negozio vengono ripresi i soldi e non tornano più",
-        "Se la lettura degli amministratori non risponde, gli avvisi sui soldi spariscono senza lasciare traccia nei log",
-        "Se la banca respinge un rimborso vecchio mentre ne parte uno che porta l'ordine al totale, l'ordine resta «rimborsato del tutto» e il negozio non riceve più il resto del bonifico",
-        "Un rimborso pieno dal cruscotto che arriva mentre parte il bonifico al negozio lascia al negozio tutto il netto",
-        "Se uno storno al negozio è già fallito e poi l'ordine viene rimborsato tutto, il segno «da recuperare a mano» sparisce e il resto del netto non lo riprende nessuno"
-      ],
-      "nota": "Riesami 1-7 della prima ondata del sito (15-17/10/2026): registro solo i file rimasti identici dopo l'ultimo riesame che li ha guardati. Trovati = difetti che c'erano già, messi nel registro. I difetti nati dal lotto (circa 140 in sette riesami) sono stati corretti prima della consegna: referto consegne/audit/2026-10-16-prima-ondata-sito.md. I 34 file cambiati dopo il settimo riesame (correzione 7 e semplificazione del rimborso dei contanti) restano scoperti per scelta di Nicola del 17/10, «Finisci e chiudi»: collaudati da due lenti, non riesaminati. Le schede di qa-flussi (5) e privacy-legale (1) non si registrano qui: i loro file sono fra i 34.",
-      "file": {
-        "lib/cassa/prova-incasso.ts": "9bcaf9cbca49",
-        "lib/cassa/registra-incasso.ts": "a073f0884386",
-        "lib/stripe/rimborso-respinto.ts": "503b54d09b65",
-        "lib/stripe/webhook/abbonamenti.ts": "d6fda1931850",
-        "lib/stripe/webhook/carrello-scaduto.ts": "f015b518c9e3",
-        "lib/stripe/webhook/dispute.ts": "f885d9ce1205",
-        "lib/stripe/webhook/esito.ts": "7eebd268c634",
-        "lib/stripe/webhook/firma.ts": "0274f2480605",
-        "lib/stripe/webhook/quadratura.ts": "c7994f7edbb0",
-        "lib/stripe/webhook/registro-eventi.ts": "dadd02c2cc6f",
-        "app/api/stripe/webhook/route.ts": "7a246a3874e8",
-        "lib/stripe/webhook/ordini.ts": "ad6dfa6446ac",
-        "lib/stripe/webhook/sponsorizzati.ts": "621a9395c876",
-        "lib/stripe/webhook/trasferimenti.ts": "888ff1ac6d36"
-      }
-    },
     {
       "quando": "2026-10-17 18:16",
       "casa": "marketplace",
@@ -7520,6 +7475,23 @@
       "nota": "",
       "file": {
         "pannello/src/components/ufficio/Ufficio.tsx": "aef8e61f0531",
+        "pannello/src/lib/ufficio/stato.ts": "ee53a52c8fdf"
+      }
+    },
+    {
+      "quando": "2026-12-08 21:22",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "f7ffb415f6a0",
+        "pannello/src/lib/ufficio/chat.ts": "48a5d2d2f4f5",
+        "pannello/src/lib/ufficio/compito.ts": "25fed2ff8a30",
         "pannello/src/lib/ufficio/stato.ts": "ee53a52c8fdf"
       }
     }
