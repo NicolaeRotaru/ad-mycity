@@ -21,7 +21,7 @@ Niente esce senza il tuo via. Questo foglio serve perché tutti scrivano i conte
 Niente su questo foglio.
 
 ## Cosa non ho verificato
-Se i profili @mycity.piacenza e quelli di SDG esistono già: per ora li tratto come «da aprire».
+I profili di MyCity sono nati l'8/12/2026 alle 00:23: Instagram `mycity.pc`, TikTok `@mycity054`, pagina Facebook «mycity» (registro dei fatti, `social.profili-mycity`). Quelli di SDG per ora li tratto come «da aprire».
 
 ---
 
@@ -50,7 +50,8 @@ Gli altri numeri NON si inventano.
 - Numeri reali al 2/12: 3 negozi pubblici, 8 prodotti, 6 ordini in tutto. **Non si citano** come vanto.
 - Tagline: «La spesa che tiene viva la città.» · Piattaforma creativa: «Il Turno» (`consegne/marketing/PIATTAFORMA-CREATIVA.md`).
 - Marchio: terracotta `#C0492C`, senape `#E8A33D`, oliva `#5A7C42`, panna `#FBF7F0`, inchiostro `#2C2A28` (più le loro tinte del sito: `#A03B25`, `#F4BC53`). Caratteri Fraunces + Inter.
-- Handle proposto: `@mycity.piacenza` (da aprire o confermare).
+- Handle su Instagram: `@mycity.pc`. Il nome visibile è «MyCity Piacenza».
+- Su TikTok oggi il nome è `@mycity054`. Va portato a `mycity.pc` se quel nome è libero.
 
 **SDG Agenzia**: il sito non è ancora online, quindi l'invito finale è un messaggio in DM, non un link.
 - Si occupa di tutto l'online delle attività locali di Piacenza: foto e video, sito, social, scheda Google, analisi.
