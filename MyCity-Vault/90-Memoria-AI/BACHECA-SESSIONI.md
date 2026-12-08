@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-08 15:25
+aggiornato: 2026-12-08 21:05
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| entro 2026-12-08 21:05 | AD (`session_015BmpnXWD77oWoZ3Y9SzGUa`) | **«Guarda tutti i dipendenti e aggiungi quelli che non sono mai stati usati».** Nell'Ufficio del Pannello i 60 senior senza nessuna traccia di lavoro erano sedie vuote. Ora siedono alla loro scrivania, sbiaditi e dentro un tratteggio, fermi e a schermo spento: si vede che ci sono, non che lavorano. Il filtro «Mai usato» li riaccende tutti e 60. Va in una PR, il merge è di Nicola |
 | 2026-12-08 15:20 | AD (`session_015BmpnWVWQqPYrKSacxJEL3`) | **«fai il tuo lavoro».** È la risposta alla domanda «posso archiviare le cinque card di luglio?». L'AD le ha archiviate alle 15:25, ognuna col suo motivo. La coda delle azioni torna sotto i 200.000 caratteri e la richiesta del lancio social può diventare verde. |
 | 2026-12-07 14:40 | AD (`session_015BmpnVQoci5tmoGDxosubm`) | **«ok gmail assistenza».** La casella dell'assistenza del sito è mycity.info@gmail.com. L'AD l'ha messa su Vercel alle 14:46, per gli avvisi, gli allarmi e le risposte dei clienti. Vale dal prossimo rilascio del sito. |
 | 2026-12-07 12:40 | AD, sulla foto del pannello del venditore | **«Cambia il minimo indispensabile, poi il 9 il resto»**, e il venditore si iscrive con sola email e password ed è subito attivo. Nel pannello del venditore resta un abbonamento solo. La partita IVA si chiede dopo, dal pannello. Riscritta in memoria la regola della modalità demo. |

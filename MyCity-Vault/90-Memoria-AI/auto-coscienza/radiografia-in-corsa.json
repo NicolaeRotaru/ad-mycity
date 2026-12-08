@@ -1,56 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-08 18:38",
+  "aggiornato": "2026-12-08 21:05",
   "scansioni": [
-    {
-      "quando": "2026-10-17 18:16",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "riesami 1-7 della prima ondata",
-      "trovati": 5,
-      "schede": [
-        "Il modulo del prodotto applica le proposte dell'assistente con una seconda copia delle regole del server, e le due copie sono già diverse",
-        "Il modulo del prodotto accetta dall'assistente un nome più lungo di quello che il database salva, mentre la stessa proposta passata dal server viene tagliata",
-        "Se l'assistente scrive il nome di una caratteristica con la maiuscola o con lo spazio, la chat dice «Modifiche salvate» e non cambia niente, mentre la creazione dalle foto la stessa chiave la accetta",
-        "Se il cliente cancella l'account con un reso aperto su un ordine pagato in parte col credito, il rimborso non parte più e il bonifico va perso",
-        "Se lo storage non risponde durante la cancellazione, l'account viene cancellato lo stesso e carta d'identità e selfie restano nel secchio per sempre"
-      ],
-      "nota": "Riesami 1-7 della prima ondata del sito (15-17/10/2026): registro solo i file rimasti identici dopo l'ultimo riesame che li ha guardati. Trovati = difetti che c'erano già, messi nel registro. I difetti nati dal lotto (circa 140 in sette riesami) sono stati corretti prima della consegna: referto consegne/audit/2026-10-16-prima-ondata-sito.md. I 34 file cambiati dopo il settimo riesame (correzione 7 e semplificazione del rimborso dei contanti) restano scoperti per scelta di Nicola del 17/10, «Finisci e chiudi»: collaudati da due lenti, non riesaminati. Le schede di qa-flussi (5) e privacy-legale (1) non si registrano qui: i loro file sono fra i 34.",
-      "file": {
-        "app/auth/callback/route.ts": "6b34b6d386a5",
-        "app/auth/confirm/route.ts": "3a46bb9035e0",
-        "lib/ai/catalogBatch.ts": "526c19400654",
-        "lib/audit-azioni.ts": "62e12d1c8f2a",
-        "lib/audit.ts": "55f900e6f838",
-        "lib/auth/accettazione-testi.ts": "f3c976d71812",
-        "lib/auth/conferma-email.ts": "20d107e94cb0",
-        "lib/auth/link-email.ts": "03c7e044e2d3",
-        "lib/db/ripiego-a-gradini.ts": "c528c78c8584",
-        "lib/ordini/soldi-sulla-carta.ts": "2c1a98fa4189",
-        "lib/queries/fasce-prodotti.ts": "c90ac81c31cc",
-        "lib/queries/keys.ts": "9564fd4deaaf",
-        "lib/queries/metadati-vetrina.ts": "72cbcc1d258a",
-        "lib/queries/negozio-del-mese.ts": "920f05b4ae12",
-        "lib/queries/preferiti.ts": "a634d20e91bf",
-        "lib/queries/scheda-con-venduto-da.ts": "aa7d11cc961a",
-        "lib/queries/seller-public-profiles.ts": "a2b1faa1bf4d",
-        "lib/queries/suggerimenti-ricerca.ts": "5a938e8dfba8",
-        "lib/queries/venduto-da.ts": "94551a254a0d",
-        "lib/rider/incasso-alla-consegna.ts": "d679f67dccc3",
-        "lib/rider/leggi-incassi-da-dichiarare.ts": "a15a7721afe2",
-        "lib/rimborsi/credito-da-controllare.ts": "e9dac9c47b29",
-        "lib/rimborsi/divisione-del-rimborso.ts": "e82bf32fc125",
-        "lib/email/client.ts": "f3e766d22fb4",
-        "lib/env.ts": "6ab11d0a04c7",
-        "lib/ordini/annulla.ts": "a90d9d29188f",
-        "lib/ordini/rimessa-a-scaffale.ts": "ceb8a8da2ce3",
-        "lib/products/draftFromVision.ts": "975b10ceb2c4",
-        "lib/queries/catalogo.ts": "d9a655063cd4",
-        "lib/queries/precarico.ts": "6e2726c147d9"
-      }
-    },
     {
       "quando": "2026-10-17 18:16",
       "casa": "marketplace",
@@ -7555,6 +7506,21 @@
         "pannello/src/components/ufficio/Ufficio.tsx": "abda853bea49",
         "pannello/src/lib/ufficio/chat.ts": "46df2c3bd3bb",
         "pannello/src/lib/ufficio/compito.ts": "3e11013f935f"
+      }
+    },
+    {
+      "quando": "2026-12-08 21:05",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "aef8e61f0531",
+        "pannello/src/lib/ufficio/stato.ts": "ee53a52c8fdf"
       }
     }
   ]
