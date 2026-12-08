@@ -1,77 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-08 18:12",
+  "aggiornato": "2026-12-08 18:38",
   "scansioni": [
-    {
-      "quando": "2026-10-17 18:16",
-      "casa": "marketplace",
-      "dimensione": "ai-endpoints",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "riesami 1-7 della prima ondata",
-      "trovati": 13,
-      "schede": [
-        "Quando la lettura della foto non è sicura, il secondo giro cerca sul web e può riempire allergeni e ingredienti presi da internet invece che dall'etichetta",
-        "Se il negoziante spunta «le ho controllate», una lista ingredienti più lunga di 500 caratteri fa fallire la creazione di tutte le bozze, con un messaggio che non dice perché",
-        "«Migliora tutto il catalogo» butta via in silenzio nome e descrizione migliorati quando il modello sposta un prodotto in vendita fra gli alimentari, e il lavoro risulta applicato",
-        "«Migliora tutto» chiede al modello di scrivere gli ingredienti nella descrizione, mentre la regola nuova gli vieta di toccarli",
-        "Dopo «Applica a tutti» del lavoro massivo il negoziante legge quanti prodotti sono cambiati, ma non quali sono stati saltati né perché",
-        "L'anteprima di «Migliora tutto il catalogo» mostra il riassunto scritto dall'AI, che può annunciare modifiche che poi non vengono fatte",
-        "Nella chat del prodotto un messaggio rifiutato dal filtro anti-contenuti arriva lo stesso al modello col messaggio dopo, e la scheda del prodotto non passa mai dal filtro",
-        "Nella chat Assistenza il negoziante approva una descrizione nuova senza poterla leggere, e al primo messaggio l'assistente riscrive tag e descrizione senza aver visto quelli che ci sono",
-        "Nella chat Assistenza la scheda della proposta promette caratteristiche che il server butta via, e dopo «Applica» dice «Modifiche salvate» senza aver cambiato niente",
-        "Nella chat Assistenza un messaggio bocciato dal filtro anti-contenuti arriva lo stesso al modello insieme al messaggio dopo",
-        "La dettatura porta nel prompt, senza tetto e senza filtro, il testo degli elenchi che manda il browser",
-        "Se la lettura delle categorie cade, il Copilot mette in vendita un alimento senza ingredienti; se cade quella dei prodotti, dice al negoziante che i prodotti non sono suoi",
-        "Due voci del Copilot sullo stesso prodotto passano il controllo una per una: insieme mettono in vendita un alimento senza allergeni e cancellano gli attributi l'una dell'altra"
-      ],
-      "nota": "Riesami 1-7 della prima ondata del sito (15-17/10/2026): registro solo i file rimasti identici dopo l'ultimo riesame che li ha guardati. Trovati = difetti che c'erano già, messi nel registro. I difetti nati dal lotto (circa 140 in sette riesami) sono stati corretti prima della consegna: referto consegne/audit/2026-10-16-prima-ondata-sito.md. I 34 file cambiati dopo il settimo riesame (correzione 7 e semplificazione del rimborso dei contanti) restano scoperti per scelta di Nicola del 17/10, «Finisci e chiudi»: collaudati da due lenti, non riesaminati. Le schede di qa-flussi (5) e privacy-legale (1) non si registrano qui: i loro file sono fra i 34.",
-      "file": {
-        "app/api/ai/barcode-lookup/route.ts": "bece9596e0d6",
-        "app/api/ai/catalog-batch/apply/route.ts": "be2ef69543fb",
-        "app/api/ai/catalog-chat/route.ts": "a3f54ebdac00",
-        "app/api/ai/improve-product/route.ts": "a67735d23910",
-        "app/api/ai/product-chat/route.ts": "cb14eddae637",
-        "app/api/ai/voice-product/route.ts": "3570c01075c5",
-        "app/api/ai/catalog-create-bulk/route.ts": "a3d9108829e1",
-        "app/api/ai/catalog-create/route.ts": "68b741449f39",
-        "app/api/ai/diagnose/route.ts": "fa7c8803be98",
-        "app/api/vision/extract-product/route.ts": "fe61e827759f",
-        "app/api/vision/extract-products/route.ts": "f49d8f3cb981"
-      }
-    },
-    {
-      "quando": "2026-10-17 18:16",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "riesami 1-7 della prima ondata",
-      "trovati": 8,
-      "schede": [
-        "L'allarme «contanti non confermati» guarda solo gli ordini creati ieri e perde quelli consegnati due o più giorni dopo l'ordine",
-        "Se la lettura della coda email non riesce, il sorvegliante non lo conta e risponde «nessuna anomalia»",
-        "Sopra i 50 euro qualunque testo vale come foto dei contanti, e l'avviso «incasso senza foto» si evita con un percorso inventato",
-        "Se il negozio scrive una nota di più di 500 caratteri, il rimborso con carta di un reso fallisce ogni volta con «riprova»",
-        "Dall'elenco prodotti, il pulsante «Attiva» mette in vendita la bozza di un alimento senza allergeni e senza ingredienti",
-        "Su un carrello di due negozi con un rimborso dal cruscotto ancora da dividere, il negozio che approva un reso restituisce di nuovo l'ordine intero e il cliente riceve più di quanto ha pagato.",
-        "Con la carta, se la scrittura sul reso cade dopo il rimborso, «Rimborsa e chiudi» rimborsa di nuovo: il negozio perde la sua parte due volte e dopo un giorno il cliente riceve i soldi due volte",
-        "Se mentre parte il rimborso un'altra scheda fa avanzare lo stesso reso, «decide» risponde «rimborsato» ma sul reso il rimborso non resta scritto"
-      ],
-      "nota": "Riesami 1-7 della prima ondata del sito (15-17/10/2026): registro solo i file rimasti identici dopo l'ultimo riesame che li ha guardati. Trovati = difetti che c'erano già, messi nel registro. I difetti nati dal lotto (circa 140 in sette riesami) sono stati corretti prima della consegna: referto consegne/audit/2026-10-16-prima-ondata-sito.md. I 34 file cambiati dopo il settimo riesame (correzione 7 e semplificazione del rimborso dei contanti) restano scoperti per scelta di Nicola del 17/10, «Finisci e chiudi»: collaudati da due lenti, non riesaminati. Le schede di qa-flussi (5) e privacy-legale (1) non si registrano qui: i loro file sono fra i 34.",
-      "file": {
-        "app/api/newsletter/route.ts": "f933572f3c49",
-        "app/api/rider/incassi-da-dichiarare/route.ts": "c49a6ce8bd87",
-        "app/api/cron/abandoned-carts/route.ts": "9e7c05d3dc23",
-        "app/api/cron/expire-stale-orders/route.ts": "7c11844cfcc5",
-        "app/api/cron/operational-alerts/route.ts": "552732ee1db8",
-        "app/api/health/route.ts": "a7b53557e690",
-        "app/api/orders/[id]/cancel/route.ts": "f8e11ff2040f",
-        "app/api/orders/cod/route.ts": "84f960023efe",
-        "app/api/rider/cash-confirm/route.ts": "2b501865cf7d",
-        "app/api/seller/orders/[id]/reject/route.ts": "24636394db70"
-      }
-    },
     {
       "quando": "2026-10-17 18:16",
       "casa": "marketplace",
@@ -7595,6 +7525,36 @@
       "file": {
         ".claude/skills/contenuti-premium/SKILL.md": "a2fad3fb1526",
         ".claude/skills/video-virali/SKILL.md": "5fb5a34a3fec"
+      }
+    },
+    {
+      "quando": "2026-12-08 18:38",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/ufficio/compito/route.ts": "5629c37f7bca"
+      }
+    },
+    {
+      "quando": "2026-12-08 18:38",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "abda853bea49",
+        "pannello/src/lib/ufficio/chat.ts": "46df2c3bd3bb",
+        "pannello/src/lib/ufficio/compito.ts": "3e11013f935f"
       }
     }
   ]

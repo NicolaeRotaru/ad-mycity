@@ -44,7 +44,38 @@ const REGOLE =
   "Rispetta 🟢🟡🔴: se il compito tocca soldi veri, clienti o negozi reali, o la produzione, si prepara completo e si accoda in AZIONI-IN-ATTESA, senza eseguirlo. " +
   "Poi rispondi a Nicola in parole semplici: cosa è stato fatto, dove sta il risultato, cosa resta da fare a lui.";
 
+// Le chat dell'ufficio (Nicola, 8/12/2026: «poter aprire più chat, come Claude»). Una chat è un id che
+// sta scritto dentro la richiesta, prima del compito: niente tabella nuova, la coda resta quella.
+export const RIGA_CHAT = "Chat dell'ufficio: ";
+const UUID_CHAT = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const SEPARA = "\n\nIl compito:\n";
+
+/** Il compito pronto per la coda; con `chat` (un id) la richiesta porta anche la chat a cui appartiene. */
 export function preparaCompito(
+  corpo: unknown,
+  squadra: SquadraMinima,
+  adesso: Date,
+): (CompitoPronto & { chat: string | null }) | CompitoRifiutato {
+  const pronto = preparaCompitoSenzaChat(corpo, squadra, adesso);
+  if (!pronto.ok) return pronto;
+  const grezzo = (corpo as { chat?: unknown }).chat;
+  if (grezzo == null || grezzo === "") return { ...pronto, chat: null };
+  const chat = typeof grezzo === "string" ? grezzo.trim().toLowerCase() : "";
+  if (!UUID_CHAT.test(chat)) return { ok: false, errore: "La chat non è valida: aprine una nuova." };
+  const i = pronto.richiesta.indexOf(SEPARA);
+  if (i < 0) return { ...pronto, chat: null };
+  return { ...pronto, chat, richiesta: `${pronto.richiesta.slice(0, i)}\n\n${RIGA_CHAT}${chat}${pronto.richiesta.slice(i)}` };
+}
+
+/** La chat scritta in una richiesta (solo prima del compito: il testo di Nicola non conta). */
+export function chatDi(richiesta: string): string | null {
+  const i = richiesta.indexOf(SEPARA);
+  const testa = i >= 0 ? richiesta.slice(0, i) : richiesta;
+  const m = new RegExp(`\\n${RIGA_CHAT}([0-9a-f-]{36})(?:\\n|$)`).exec(testa);
+  return m && UUID_CHAT.test(m[1]) ? m[1] : null;
+}
+
+function preparaCompitoSenzaChat(
   corpo: unknown,
   squadra: SquadraMinima,
   adesso: Date,
@@ -112,6 +143,8 @@ export type CompitoUfficio = {
   esito: string | null;
   /** il risultato intero (fino a 8.000 caratteri), solo quando `esito` non basta a contenerlo */
   risposta: string | null;
+  /** la chat dell'ufficio a cui appartiene; null per i compiti dati prima delle chat o dalle schede */
+  chat: string | null;
 };
 
 const TESTA = /^\[ufficio\] Compito di Nicola per (la squadra )?«([^»]+)»/;
@@ -150,6 +183,7 @@ export function leggiCompito(r: {
     testo: corto(testo, 280),
     esito,
     risposta,
+    chat: chatDi(richiesta),
   };
 }
 
