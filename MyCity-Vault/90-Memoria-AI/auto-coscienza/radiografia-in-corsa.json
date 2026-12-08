@@ -1,49 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-08 16:35",
+  "aggiornato": "2026-12-08 14:06",
   "scansioni": [
-    {
-      "quando": "2026-10-11 02:24",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/apprendimento-guardiano.mjs": "b8f832a67ac0",
-        "cervello/documenti-di-governo.mjs": "ecab81e3d95c",
-        "cervello/errore-motore.mjs": "9971410e7263",
-        "cervello/lib-sensori-verdetto.mjs": "4ba52d695fbe",
-        "cervello/retry-policy.mjs": "38d4fb7a9831",
-        "cervello/scadenzario-check.mjs": "6ad7beb8de73",
-        "cervello/stampo-check.mjs": "5fcf5a3360af",
-        "cervello/stampo-metro.mjs": "3b84dc86b882"
-      }
-    },
-    {
-      "quando": "2026-10-11 03:23",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/apprendimento-guardiano.mjs": "b8f832a67ac0",
-        "cervello/documenti-di-governo.mjs": "ecab81e3d95c",
-        "cervello/errore-motore.mjs": "9971410e7263",
-        "cervello/lib-sensori-verdetto.mjs": "4ba52d695fbe",
-        "cervello/retry-policy.mjs": "38d4fb7a9831",
-        "cervello/scadenzario-check.mjs": "d0bf1a0f59a6",
-        "cervello/stampo-check.mjs": "15705e413945",
-        "cervello/stampo-metro.mjs": "28b2efceeae7"
-      }
-    },
     {
       "quando": "2026-10-11 03:53",
       "casa": "macchina",
@@ -7661,7 +7619,7 @@
       }
     },
     {
-      "quando": "2026-12-08 16:35",
+      "quando": "2026-12-08 00:33",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
       "repo": "ad",
@@ -7671,15 +7629,13 @@
       "schede": [],
       "nota": "",
       "file": {
-        "cervello/durata-copione.mjs": "cd2e62f91e66",
-        "cervello/ora-non-futura.mjs": "b5bc3d817b1a",
-        "cervello/si-capisce.mjs": "3d2ee279efca"
+        "cervello/genera-squadra-ufficio.mjs": "755ed581a6b7"
       }
     },
     {
-      "quando": "2026-12-08 16:35",
-      "casa": "macchina",
-      "dimensione": "coerenza-agenti",
+      "quando": "2026-12-08 01:45",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
       "repo": "ad",
       "modo": "ad",
       "chi": "AD",
@@ -7687,11 +7643,46 @@
       "schede": [],
       "nota": "",
       "file": {
-        ".claude/agents/montatore-video.md": "7a40c83c9f99"
+        "pannello/src/app/api/ufficio/compito/route.ts": "4a560e41494b",
+        "pannello/src/app/api/ufficio/route.ts": "1a59b95e03e0"
       }
     },
     {
-      "quando": "2026-12-08 16:35",
+      "quando": "2026-12-08 01:45",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "3ff16d054797",
+        "pannello/src/lib/store.ts": "537c5d7081d6",
+        "pannello/src/lib/ufficio/abilita.ts": "f8da2ae84141",
+        "pannello/src/lib/ufficio/compito.ts": "776e9568628c",
+        "pannello/src/lib/ufficio/pianta.ts": "6f677a45ebbf",
+        "pannello/src/lib/ufficio/stato.ts": "6153e6b76679"
+      }
+    },
+    {
+      "quando": "2026-12-08 14:06",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/content-factory/render-domenica-settimana.mjs": "ff54df7dc6b6",
+        "cervello/content-factory/render.mjs": "3ceca437886f"
+      }
+    },
+    {
+      "quando": "2026-12-08 14:06",
       "casa": "macchina",
       "dimensione": "cadenza-esecuzione",
       "repo": "ad",
@@ -7701,8 +7692,7 @@
       "schede": [],
       "nota": "",
       "file": {
-        ".claude/skills/contenuti-premium/SKILL.md": "a2fad3fb1526",
-        ".claude/skills/video-virali/SKILL.md": "5fb5a34a3fec"
+        ".claude/skills/contenuti-cliente/SKILL.md": "7946349cd31c"
       }
     }
   ]

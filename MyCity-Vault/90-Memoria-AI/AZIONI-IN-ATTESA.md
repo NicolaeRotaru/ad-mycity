@@ -5,7 +5,9 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-07 12:18** — Automatico: **104 aperte · 176 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-08 16:36** — Automatico: **99 aperte · 181 chiuse in archivio**.
+>
+> *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
 > Qui i senior accodano le azioni **🟡/🔴 già PRONTE** (testo esatto, destinatario, importo, canale).
 > Le **🟢** non passano di qui: i senior le fanno e basta.
@@ -28,6 +30,49 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 <!-- radiografia-totale-sito-3-9 -->
 
 <!-- fasce-nuove-della-cassa -->
+
+### 🔴 #333 — Collega Instagram e la pagina di MyCity al pubblicatore automatico · ⏳ accodata 2026-12-08 01:25 · aggiornata 2026-12-08 13:10 · @builder-automazioni
+
+**In parole semplici.** Il pubblicatore automatico è il flusso di n8n che fa uscire da solo i post dei clienti dell'agenzia. Oggi non può pubblicare per MyCity. L'ho controllato alle 13:00 dell'8/12: vede solo le due pagine di Tropico Latino, e nel foglio dei clienti MyCity non c'è. Meta deve dargli il permesso sulla pagina «mycity» e su mycity.pc.
+
+**Cosa cambia per te.** Esempio: il carosello di mercoledì 9 alle 13:00 esce da solo, anche se sei in giro. Senza questo passaggio lo pubblichi tu dal telefono, ogni volta. Con lo stesso permesso può partire anche la pubblicità da 100 € (card #296).
+
+**Cosa devi fare tu.** Circa dieci minuti, dal computer.
+1. Nell'app di Instagram trasforma mycity.pc in un account professionale (Impostazioni, Tipo di account) e collegalo alla pagina Facebook «mycity».
+2. In Meta Business Suite, Impostazioni: aggiungi al tuo portafoglio la pagina «mycity» e l'account Instagram mycity.pc.
+3. Nella stessa pagina, alla voce Utenti di sistema: assegna pagina e Instagram all'utente di sistema che usa già per Tropico Latino, col controllo completo.
+4. Scrivi «ok 333».
+
+**Cosa non ho verificato.** Il tuo portafoglio su Meta non lo vedo. Non so se il permesso che ha oggi l'utente di sistema basta anche per una pagina nuova. Se non basta, va rigenerato il suo codice di accesso, e te lo dico al primo tentativo.
+
+Cosa cambia: i post e le storie di MyCity escono da soli all'ora scritta nel calendario, anche quando consegni.
+Se va bene: attivo MyCity nel foglio dei clienti, provo una storia di prova e poi carico le uscite del pacchetto (card #332) con data e ora.
+
+Dettagli: flusso «01 · Pubblica contenuti (Instagram + Facebook)» (HP8njF4fXq3aTXDa) legge il foglio «Social Clienti», righe con stato approvato e data_ora; il cliente vuole ig_user_id e fb_page_id, che scrive il flusso «10 · Attiva cliente». Controllo dell'8/12 13:00 con «AD · Calendario e Meta (a mano)»: me/accounts restituisce solo «Tropico Latino » e «El Tropico Latino»; la scheda Clienti ha 16 righe, nessuna di MyCity. Ricontrollato alle 15:49 dell'8/12 (esecuzione 16343): uguale, solo le due pagine di Tropico Latino coi loro Instagram. Le storie pubblicate dall'API non hanno l'adesivo link: resta la freccia verso «Invia messaggio». TikTok non ha pubblicatore: sempre a mano. Fatto `social.profili-mycity`.
+
+---
+
+### 🔴 #332 — Pubblica il lancio di MyCity: 9 post, 15 storie e 3 reel, dall'8 al 22 dicembre · ⏳ accodata 2026-12-08 01:25 · aggiornata 2026-12-08 13:18 · @content-social
+
+**In parole semplici.** Hai chiesto 9 post, 15 storie e 3 reel, e di pubblicarli. Sono tutti montati e li trovi in una pagina sola, con la didascalia da copiare. Il feed esce a pranzo; le storie della rubrica «A serranda giù» ogni sera alle 20:30. Ognuno parla ai titolari delle botteghe di alimentari e finisce con «Scrivi ENTRO».
+
+**Cosa cambia per te.** Esempio: stasera alle 20:00 esce «La tua bottega, anche dal telefono», alle 20:15 «0 € per entrare, 0 € per restare», alle 20:30 il primo reel e la prima storia. Chi apre il profilo trova già una riga piena della griglia, non un profilo vuoto.
+
+**Cosa devi fare tu.**
+1. Guarda la pagina «Lancio social MyCity» (il collegamento è nel messaggio di oggi) e scrivi «ok 332».
+2. Prima delle 20:30: nome, bio e foto dei tre profili, da `consegne/social/mycity/profili-2026-12-08.md`.
+3. Stasera pubblica a mano i quattro pezzi delle 20:00-20:30, oppure programma tutto da Meta Business Suite. TikTok va a mano: i post come carosello di foto, i reel come video.
+4. Dimmi quale storia esce domenica 13: «Quanti clienti mi porta? Nessuna promessa» oppure la riserva «A gennaio qui non entra nessuno».
+5. Lunedì 21 esce «E i prezzi, chi li mette? Li confermi sempre tu». La versione «Una storia al giorno, gratis» esce al suo posto solo se mi scrivi che la si può promettere: il listino del 5/12 la dà, la regola dei negozi del 7/12 dice «niente contenuti social per i negozi, per ora».
+
+**Cosa non ho verificato.** I pezzi non li ho visti su un telefono vero. Non so se l'adesivo link apre la chat privata di mycity.pc. Una risposta automatica a ENTRO oggi non c'è: rispondi tu col link. Il collaudo indipendente (`consegne/social/campagne/2027-01-piacenza-accesa/collaudo-pacchetto-lancio-2026-12-08.md`) ha trovato 7 difetti gravi: li ho corretti tutti e ho rimontato i pezzi toccati.
+
+Cosa cambia: dal primo giorno chi arriva sul profilo trova una risposta al suo dubbio e un solo gesto da fare, scrivere ENTRO.
+Se va bene: con la card #333 fatta carico io le uscite dal 9 in poi nel calendario automatico; dopo 24 ore ogni storia va nelle «In evidenza»; il 22 dicembre conto i messaggi ENTRO arrivati.
+
+Dettagli: piano `consegne/social/mycity/PARTENZA-2026-12-08.md`. Testi e scalette in `consegne/social/campagne/2027-01-piacenza-accesa/storie-v2/`: `post-partenza.json` (8 post), `carosello-fregatura.json` (il nono), `a-serranda-giu.json` (15 storie e le riserve del 13 e del 21), `reel-partenza.json` (3 reel). File in `creativi/studio-social/output-v2/mycity/pacchetto-lancio/`, fuori dal deposito. I 3 reel sono nuovi: gli spot A, B e C restano in riserva perché nei testi avevano «Hai un'attività», «ti ordinano online», «una signora ordina da te» ed «Enoteca/Torrefazione» (da correggere nella sessione dei video). `controlla-reel.mjs` verde sui 3 reel: primo taglio 2,2 s, mediana 2,6 s, −14 LUFS.
+
+---
 
 ### 🔴 #331 — Quando approvi il primo fattorino, firma la mappa dei rischi e compra le sue protezioni · ⏳ accodata 2026-12-06 23:58 · @rspp
 
@@ -577,6 +622,8 @@ Dettagli: il documento è `consegne/social/campagne/2027-01-piacenza-accesa/CAMP
 
 ### 🔴 #288 — Guarda la prima settimana dei social e dimmi cosa può uscire · ⏳ accodata 2026-12-02 20:10 · @content-social
 
+**Aggiornamento 2026-12-08 01:25:** per MyCity la settimana che parte è quella dell'8-15 dicembre, nella card #332. Le storie della sera e il carosello della campagna sono stati rifatti; i pezzi base 3-7/12 mai usciti fanno da riserva.
+
 **Aggiornamento 2026-12-03 00:25:** tre pezzi di SDG del 5 dicembre erano montati coi prezzi vecchi (300, 600 e 900 euro). Sono il carosello «Quanto costa…» e due storie, il quiz e la storia sullo sconto del primo mese. Il 3/12 il calendario era passato a 100, 200 e 300 euro. **Dal 05/12/2026 il listino è cambiato ancora:** versione gratis con un limite al mese e un abbonamento solo da 100 euro, primo mese gratis (`pricing.abbonamento`). I testi del calendario si riscrivono, e i file già montati coi prezzi vanno rifatti prima di uscire. I due pezzi del 15 dicembre non sono ancora montati: nasceranno già coi prezzi nuovi.
 
 **In parole semplici.** La prima settimana dei social di MyCity e di SDG è montata: dal 3 al 9 dicembre, un contenuto nel feed e tre storie al giorno per ogni marchio. Sono 56 pezzi: 14 nel feed e 42 storie. Ogni pezzo ha il suo file con la didascalia per Instagram e Facebook, il testo per TikTok e gli hashtag.
@@ -613,6 +660,8 @@ Se va bene: segno il sì con data e ora; se dice no o non risponde entro il 9 di
 ---
 
 ### 🔴 #285 — Apri i profili social di MyCity e di SDG · ⏳ accodata 2026-12-02 20:10 · @marketing
+
+**Aggiornamento 2026-12-08 01:25:** i profili di MyCity sono nati l'8/12 alle 00:23: Instagram mycity.pc, TikTok @mycity054, pagina Facebook «mycity» (fatto `social.profili-mycity`). Nome, bio e foto pronti in `consegne/social/mycity/profili-2026-12-08.md`. Restano da aprire quelli di SDG. Il collegamento al pubblicatore è la card #333.
 
 **In parole semplici.** Per pubblicare servono sei profili: Instagram, Facebook e TikTok per MyCity, e gli stessi per SDG. Non so se qualcuno esiste già. Per MyCity ho proposto `@mycity.piacenza`.
 
@@ -2090,115 +2139,6 @@ Al posto di `"Bash(bash cervello/*.sh:*)"` — 18 righe:
 
 ---
 
-### 🔴 #24 — Accendi la sveglia intelligence (bandi alle 7 + Telegram) · ⏳ accodata 2026-07-20 12:02
-
-**Playbook:** `consegne/intelligence/PLAYBOOK-ACCENSIONE-2026-07-20.md` (**PR #496 ✅ mergiata 17:44** — codice su main)
-
-1. Importa in n8n il workflow **n.41** (RSS bandi — file aggiornato, non più stub)
-2. Aggiungi `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` in n8n
-3. Test workflow → se ok **Active** (messaggio alle 7:00 solo se ci sono bandi)
-4. Stesso per workflow **n.31** (card Da approvare → Telegram) — sblocca le notifiche pendenti
-
-**Cosa cambia:** intelligence ti avvisa da sola su bandi e scadenze, senza chiedere in chat.
-**Se va bene:** domani mattina ricevi il riassunto bandi su Telegram; ogni nuova card 🔴 arriva subito.
-
-- **Colore:** 🔴 (chiavi Telegram + Active n8n)
-- **Reparto:** builder-automazioni / intelligence
-
----
-
-### 🟡 #15 — Definisci zona, orario e ordine minimo per la prima consegna · ⏳ accodata 2026-07-18 06:30
-
-- **▶️ Pausa finita:** rinvio negozi · classe **business** · riprende con `ripresa.lavoro-operativo`
-
-**Contesto:** Bici presto operativa (settimana 21-25/7). Prima di accettare ordini dal pubblico serve definire: raggio max (es. 3 km dal centro), fasce orarie (es. 12-14 / 18-20), ordine minimo (es. €10).
-
-**Cosa decide Nicola:** 3 parametri (raggio, fascia, minimo). L'AD li imposta poi via `cervello/marketplace.mjs`.
-
-**Cosa cambia:** evita over-promise al primo cliente. Regole chiare = primo ordine evadibile senza imprevisti.
-
-**Se va bene:** parametri impostati → attivi per il lancio.
-
-**Canale:** decisione Nicola → l'AD applica 🟢
-
----
-
-### 🟡 #13 — Invia la welcome email ai 4 iscritti via Gmail · ⏳ accodata 2026-07-18 06:30
-
-- **▶️ Pausa finita:** rinvio negozi — gate su PQ operativo · classe **business** · riprende con `ripresa.lavoro-operativo`
-
-**Contesto:** **4 clienti iscritti** (correzione Nicola 19/7 — non 23) non hanno mai ricevuto un messaggio da MyCity. Nessuna welcome email. Rischio: si dimenticano di noi.
-
-**Gate:** PQ deve essere pronto ad evadere ordini (conferma da Nicola). Senza PQ operativo, rimandare.
-
-**Cosa fare:** recupera le 4 email da /admin/users del Pannello → invia via Gmail BCC. Testo: `consegne/crm/welcome-email-23.md` (da adattare al numero reale 🟢 prima dell'invio).
-
-**Cosa cambia:** 4 clienti ricevono il primo messaggio → 1-2 risposte/click attesi → 1 primo ordine entro 48h.
-
-**Se va bene:** 1 ordine completato → sblocca tutto il funnel (recensioni, referral, reputazione).
-
-**Canale:** email manuale via Gmail BCC
-
-<!-- ordine-test-pq -->
-
----
-
-### 🟡 #9 — Aggiungi il burn mensile nel .env VPS per calcolare il runway · ⏳ accodata 2026-07-17 23:35
-
-**Da aggiungere in `cervello/vps/.env` sul VPS (poi riavviare il worker):**
-
-Hai due opzioni — scegli quella che rispecchia la realtà di oggi:
-
-**A) Costi infrastruttura confermati da Nicola (20/7/2026, valore aggiornato 21/7 con dominio incluso)** — Claude 200 + Vercel 30 + Supabase 50 + VPS 20 + dominio ~2 = **302 €/m** (Render in dismissione → marketplace su Vercel):
-```
-BURN_MENSILE_EUR=302
-```
-
-**B) Burn Anno 1 proiettato** (fondatore parzialmente pagato + marketing, da vault):
-```
-BURN_MENSILE_EUR=3000
-```
-
-**Comando completo (una riga nel terminale VPS):**
-```bash
-echo "BURN_MENSILE_EUR=302" >> /opt/mycity/ad-mycity/cervello/vps/.env && sudo systemctl restart mycity-worker-chat.service
-```
-_(302 = Claude 200 + Vercel 30 + Supabase 50 + VPS 20 + dominio ~2 — fonte unica: registro-fatti.json, confermato Nicola 20/7, aggiornato 21/7; aggiorna se Vercel sale dopo migrazione marketplace)_
-
-**Cosa cambia:** il sensore smette di essere "sconosciuto" da 128 giri — calcola `runway = cassa / burn`. Oggi cassa=0€ → runway=0 mesi (critico) finché non entra liquidità. Il Pannello mostra il numero reale invece del punto interrogativo.
-
-**Se va bene:** il sensore-cassa produce risultato valido al prossimo giro; la sentinella "runway < 3 mesi" si attiva se serve.
-
-- **Colore:** 🟡 (modifica file .env sul VPS — Nicola lo fa dal terminale)
-- **Reparto:** finanza/AD
-- **Nota:** se il burn reale è diverso dai due valori sopra, indicalo tu e aggiorno.
-
-<!-- inserisci-tazzina-pq -->
-
----
-
-### 🟡 #8 — Inserisci tazzina espresso decorata su Pane Quotidiano · ⏳ accodata 2026-07-17 10:10 · aggiornata 2026-07-17 12:52
-
-- **▶️ Pausa finita:** rinvio negozi · classe **business** · riprende con `ripresa.lavoro-operativo`
-
-**Prodotto:** tazzina da espresso bianca con decorazioni colorate (blu/rosso, stile decorativo italiano) — PQ vende la tazzina stessa (oggetto fisico), non il caffè.
-
-**Bloccato su:** Nicola deve dire QUALE tazzina è tra i due candidati trovati e il PREZZO:
-- Candidato 1 — Excelsa "Stile Siciliano" (set 6 tazzine ~€31)
-- Candidato 2 — Ginori 1735 "Oriente Italiano" (~€55-80 singola)
-
-**Appena Nicola risponde:**
-- Foto royalty-free già reperite, foto prodotto su sfondo bianco pronti
-- L'AD prepara la riga prodotto e la accoda via `marketplace.mjs aggiorna` per approvazione finale
-
-**Cosa cambia:** primo prodotto non-food a catalogo PQ inserito dall'AD con foto pro trovate online.
-**Se va bene:** workflow "AD inserisce prodotto per il negozio" validato, replicabile su tutta la gamma PQ.
-
-- **Colore:** 🟡
-- **Reparto:** supervisione-negozi / onboarding-negozi
-
----
-
 <!-- SUPERVISIONE-NEGOZI:INIZIO -->
 ## 🛡️ Supervisione negozi & prodotti — proposte di riempimento (aggiornato 2026-09-01 11:53)
 Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/supervisione/2026-09-01-supervisione.md]].
@@ -2382,5 +2322,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 176.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 181.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.

@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-12-07 12:36",
+  "aggiornato": "2026-12-08 13:07",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -2913,6 +2913,26 @@
           "dal": "2026-12-06 22:16"
         }
       ],
+      "esenzioni": []
+    },
+    {
+      "id": "social.profili-mycity",
+      "nome": "social.profili-mycity",
+      "valore": "I profili social di MyCity sono nati l'8/12/2026 alle 00:23 (aperti da Nicola): Instagram mycity.pc, TikTok @mycity054 (nome mostrato «mycity»; da portare a mycity.pc se il nome è libero), pagina Facebook «mycity». Nome proposto dappertutto: «MyCity Piacenza». Tutti a zero post all'apertura. Non sono ancora collegati al pubblicatore automatico di n8n né al conto pubblicitario.",
+      "fonte": "Tre schermate di Nicola in chat, 2026-12-08 00:23-00:30",
+      "aggiornato": "2026-12-08 01:04",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "social.qualita-bottega-vera",
+      "nome": "social.qualita-bottega-vera",
+      "valore": "Lo standard dei contenuti social di MyCity e di ogni attività che aderisce si chiama «da bottega vera» (Nicola, 8/12/2026 verso le 01:30: «questa qualità del contenuto voglio crearla per ogni azienda che aderisce a mycity»). Ogni pezzo: si muove dal primo secondo; la domanda dei clienti con le loro parole al primo fotogramma; la risposta corta col fatto vero; una prova da guardare; un solo gesto alla fine. Al massimo 14 parole a schermo. La qualità è la stessa per la versione gratis e per l'abbonamento: cambia solo la quantità. Lo stampo è creativi/studio-social/storie-v2.",
+      "fonte": "Nicola in chat, 2026-12-08 verso le 01:30",
+      "aggiornato": "2026-12-08 13:07",
+      "storia": [],
+      "caccia": [],
       "esenzioni": []
     }
   ]

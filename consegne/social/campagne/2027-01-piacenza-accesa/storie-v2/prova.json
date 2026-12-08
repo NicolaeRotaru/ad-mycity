@@ -1,0 +1,114 @@
+{
+ "materiale": "../video-sponsorizzato/clip-vere-2026-12-05",
+ "musica": {
+  "caldo": "../../../../../creativi/studio-social/musica-vera/caldo.mp3",
+  "natalizio": "../../../../../creativi/studio-social/musica-vera/natalizio.mp3"
+ },
+ "storie": [
+  {
+   "id": "p-costo",
+   "giorno": "2026-12-09",
+   "ora": "20:30",
+   "titolo": "prova costo",
+   "durata": 10,
+   "rubrica": "La domanda del negoziante · 2",
+   "domanda": "Quanto mi costa entrare su MyCity?",
+   "chi": "— la domanda che ci fanno più spesso",
+   "risposta": "Niente.",
+   "sotto": "Paghi il <em>10%</em> solo sugli ordini fatti con MyCity. Se non vendi, non paghi.",
+   "prova": {
+    "fatti": [
+     [
+      "0",
+      "Entrare: 0 €"
+     ],
+     [
+      "0",
+      "Stare su MyCity: 0 €"
+     ],
+     [
+      "%",
+      "10% sugli ordini fatti con MyCity"
+     ]
+    ]
+   },
+   "invito": "Rispondi <b>ENTRO</b>",
+   "invito_sotto": "qui sotto, ti scriviamo noi",
+   "etichetta_ai": "Video creato con l'AI",
+   "clip": [
+    {
+     "nome": "serranda-scende/vincitrice.mp4",
+     "da": 0.1,
+     "durata": 2.2
+    },
+    {
+     "nome": "bottega/vincitrice.mp4",
+     "da": 0.3,
+     "durata": 2.6,
+     "taglio": "basso"
+    },
+    {
+     "nome": "vetrina/vincitrice.mp4",
+     "da": 0.2,
+     "durata": 2.6
+    },
+    {
+     "nome": "portico/vincitrice.mp4",
+     "da": 0.2,
+     "durata": 2.6
+    }
+   ],
+   "musica": {
+    "umore": "caldo",
+    "da": 0
+   }
+  },
+  {
+   "id": "p-pagina",
+   "giorno": "2026-12-12",
+   "ora": "20:30",
+   "titolo": "prova pagina",
+   "durata": 10,
+   "rubrica": "La domanda del negoziante · 5",
+   "domanda": "La pagina devo farla io?",
+   "chi": "— la domanda che ci fanno più spesso",
+   "risposta": "No.",
+   "sotto": "Mandi le foto dal telefono: <em>la pagina la scriviamo noi</em>. Prima che esca, la guardi e dici sì.",
+   "prova": {
+    "immagine": "la-tua-pagina-scheda.jpg",
+    "fuoco": "50% 30%",
+    "etichetta": "Esempio"
+   },
+   "invito": "Rispondi <b>ENTRO</b>",
+   "invito_sotto": "qui sotto, ti scriviamo noi",
+   "etichetta_ai": "Video creato con l'AI",
+   "clip": [
+    {
+     "nome": "banco/vincitrice.mp4",
+     "da": 0.1,
+     "durata": 2.2
+    },
+    {
+     "nome": "bottega/vincitrice.mp4",
+     "da": 0.5,
+     "durata": 2.6,
+     "taglio": "basso"
+    },
+    {
+     "nome": "vetrina/vincitrice.mp4",
+     "da": 0.2,
+     "durata": 2.6
+    },
+    {
+     "nome": "gennaio/vincitrice.mp4",
+     "da": 0.2,
+     "durata": 2.6
+    }
+   ],
+   "musica": {
+    "umore": "caldo",
+    "da": 12
+   }
+  }
+ ]
+}

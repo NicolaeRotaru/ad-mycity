@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-07 14:46
+aggiornato: 2026-12-08 15:25
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-08 15:20 | AD (`session_015BmpnWVWQqPYrKSacxJEL3`) | **«fai il tuo lavoro».** È la risposta alla domanda «posso archiviare le cinque card di luglio?». L'AD le ha archiviate alle 15:25, ognuna col suo motivo. La coda delle azioni torna sotto i 200.000 caratteri e la richiesta del lancio social può diventare verde. |
 | 2026-12-07 14:40 | AD (`session_015BmpnVQoci5tmoGDxosubm`) | **«ok gmail assistenza».** La casella dell'assistenza del sito è mycity.info@gmail.com. L'AD l'ha messa su Vercel alle 14:46, per gli avvisi, gli allarmi e le risposte dei clienti. Vale dal prossimo rilascio del sito. |
 | 2026-12-07 12:28 | AD (`session_015BmpnVQoci5tmoGDxosubm`) | **«Al momento inseriamo dentro solo alimentari».** Per ora entrano su MyCity solo i negozi di alimentari. Vuol dire alimentari, panetterie, macellerie, frutta e verdura, gastronomie, pasticcerie, pescherie e negozi bio. Bar, ristoranti, artigiani e servizi alla persona aspettano. È scritto nel registro dei fatti, in `negozi.ingresso`, `strategia.cliente-core` e `pricing.mycity_gratuita`. Le campagne di dicembre e gennaio e i volantini dicono ancora «tutte le attività»: restano così finché Nicola non sceglie. L'ora è quella in cui l'AD ha letto il messaggio. |
 | 2026-12-07 00:42 | AD (`session_015BmpnVcwNE7CTJ417W2228`) | **«Sì, riparti»**: nuova firma per lo spot del Tropico dopo il lancio fermato per le facce inventate, sempre dentro il tetto totale di 5 $. |
