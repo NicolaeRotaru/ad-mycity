@@ -1,8 +1,16 @@
 ---
 tipo: stato
-aggiornato: 2026-12-06 13:10
+aggiornato: 2026-12-08 16:06
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🏢 **2026-12-08 16:06 — Il negoziante ha il suo ufficio nel pannello del sito, e aspetta la tua unione.**
+>
+> È come l'ufficio della squadra nel Pannello, ma per il negozio: quattro stanze e 24 scrivanie. Quattordici sono servizi che offriamo già: foto, social e Google, sito e analisi si chiedono su WhatsApp, gli altri aprono la pagina del pannello. Dieci sono in arrivo, pensati per i negozi di alimentari, e il bottone «Lo voglio prima» te li chiede su WhatsApp: conta quali chiedono di più. Sul sito vero non cambia niente finché non unisci la richiesta #429 del marketplace. Dettaglio nel DECISIONI dell'8/12 alle 15:55.
+
+> 🏢 **2026-12-08 02:41 — Nell'ufficio del Pannello si danno i compiti ai senior.**
+>
+> La pianta entra intera nello schermo e ogni profilo dice cosa sa fare il senior. Da un profilo, da una stanza o dall'AD si scrive un compito, che entra nella coda vera dei lavori. Il worker che esegue la coda è spento dal 7/10: finché non lo riaccendi sul server, i compiti restano in coda e la pagina fa copiare il testo per una sessione. Dettaglio nel DECISIONI del 7/12 alle 23:37.
 
 > 🎬 **2026-12-06 13:10 — Tropico: 5 contenuti di dicembre senza audio aspettano il tuo sì su Telegram.**
 >
