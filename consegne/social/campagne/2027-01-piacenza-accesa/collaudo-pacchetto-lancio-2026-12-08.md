@@ -4,8 +4,8 @@ da: 2026-12-08
 a: 2026-12-22
 marchi: [mycity]
 data: 2026-12-08 13:14
-esito: da correggere
-note: 7 difetti gravi, tutti piccoli; 4 si sistemano con una frase. Il resto del pacchetto regge.
+esito: corretto
+note: 7 difetti gravi e 3 pezzi deboli trovati alle 13:14, corretti dall'AD e rimontati alle 2026-12-08 13:45 (sezione in fondo). Restano i minori non toccati e la scelta di Nicola sulla storia al giorno.
 ---
 
 # Collaudo del pacchetto di lancio: 9 post, 15 storie, 3 reel
@@ -179,3 +179,25 @@ Controllati e a posto:
 - G1: la foto dentro `la-tua-pagina-esempio.jpg` è `storie-v2/foto/bottega.jpg`, confrontata a vista. La scheda `output-v2/mycity/2026-12-11/post-04-la-pagina/testi.md` dice «non serve (nessuna foto AI)».
 - Fotogrammi estratti con `ffmpeg -nostdin` a 0,8 / 2,6 / 3,6 / 5,5 / 7,6 / 11 s per le storie e a 0,8 / 2,4 / 3,4 / 5,5 / 8,5 / 13,5 s per i reel.
 - Lezione per il quaderno del QA: il programma di montaggio misura solo il fondo del testo. Una parola lunga a corpo 150 esce a destra senza che nessuno se ne accorga, finché non si misura il bordo.
+
+---
+
+## Correzioni applicate (2026-12-08 13:45, AD)
+
+Le ha fatte chi ha costruito: non è un secondo collaudo. Le misure sono del programma.
+
+| Difetto | Cosa è cambiato | Come l'ho misurato |
+|---|---|---|
+| G1 · post-04 | `ai_dentro` sulla slide: la scritta «Foto creata con l'AI» compare a sinistra, staccata dal telefono; la scheda dice di accendere «Informazioni sull'AI» | immagine guardata; `testi.md` riga Etichetta AI |
+| G2 · serranda-06 | risposta «Nessuna promessa.» | nuovo controllo del bordo destro (massimo 1040 px) verde |
+| G3 · serranda-12 | sotto «Tu paghi il 10%: è un ordine fatto con MyCity.» | conta delle parole del motore verde |
+| G4 · serranda-14 | esce «E i prezzi, chi li mette? / Li confermi sempre tu.»; la «storia al giorno» è in `serranda-14-riserva` finché Nicola non risponde | entrambe montate |
+| G5 · carosello, schermata 4 | «Quel 10% paga la pagina, la cassa e il servizio.» | rimontato senza errori |
+| G6 · post-06 | primo commento «Hai una di queste botteghe? Scrivi ENTRO in privato: ti mandiamo il link.» | — |
+| G7 · 15 storie | l'inquadratura di mezzo da 4 s è diventata due da 2 s, con una scena diversa nella seconda | `controlla-reel.mjs`: 17 storie su 17 verdi, prima inquadratura 2,4 s, mediana 2,2 s; 3 reel su 3 verdi |
+| Debole · reel-02 | gancio «Mi arriva un ordine. E adesso, cosa faccio?» / «Lo accetti, con un tasto.» | verde, 16 s |
+| Debole · serranda-04 | «Quanto ci metto a entrare? / Tre passi, dal telefono. / Scrivi ENTRO, apri il link, mandi le foto.» | verde |
+| Debole · post-01 | «La tua bottega, anche dal telefono.» | rimontato senza errori |
+
+La lezione del bordo destro è diventata un controllo: `storia.html` e `carosello.html` misurano il bordo vero delle righe di testo, `rendi-storie.mjs` e `rendi-carosello.mjs` fermano il montaggio oltre 1040 px.
+Non toccati: i minori (le 14 parole nel feed, «Niente da installare», la telefonata a ogni ordine estesa alle botteghe nuove, le ripetizioni e le sole 7 immagini).
