@@ -184,6 +184,9 @@ function bodyJsonLavoro(payload: Record<string, string>): string {
   // AR-801 — questa funzione RICOSTRUISCE il corpo campo per campo: un campo che non è qui non
   // arriva al database, e chi l'ha messo nel payload non se ne accorge. Il negozio deve passare.
   if (payload.negozio_id) body.negozio_id = sanitizeDbText(payload.negozio_id);
+  // Il senior a cui l'ufficio affida il lavoro. Stessa trappola di AR-801: prima non era in questa lista,
+  // e un compito dato a tech accendeva l'AD sulla mappa (collaudo del 7/12/2026).
+  if (payload.esperto) body.esperto = sanitizeDbText(payload.esperto);
   const raw = JSON.stringify(body);
   if (!richiesta.trim() || !raw || raw.length < 10) {
     throw new Error("payload-lavoro-vuoto");
@@ -239,7 +242,14 @@ const LAVORO_TIMEOUT_MS = 4000;
 const LAVORO_TENTATIVI = 2;
 
 /** Crea un lavoro e dice ESATTAMENTE cosa è successo (per la chat/coda del Pannello). */
-export async function creaLavoroEsito(richiesta: string, tipo = "analisi", gruppoId?: string | null, negozioId?: string | null): Promise<EsitoLavoro> {
+export async function creaLavoroEsito(
+  richiesta: string,
+  tipo = "analisi",
+  gruppoId?: string | null,
+  negozioId?: string | null,
+  /** Il senior a cui è affidato (l'ufficio del Pannello): vuoto = l'AD. */
+  esperto?: string | null,
+): Promise<EsitoLavoro> {
   if (!memoryConnected()) {
     return { ok: false, motivo: "config", dettaglio: "mancano SUPABASE_URL / SUPABASE_SERVICE_KEY negli env di Vercel" };
   }
@@ -252,6 +262,7 @@ export async function creaLavoroEsito(richiesta: string, tipo = "analisi", grupp
     negozio_id: negozioPerLaCoda(negozioId),
   };
   if (gruppoId) payload.gruppo_id = sanitizeDbText(gruppoId);
+  if (esperto) payload.esperto = sanitizeDbText(esperto);
   let ultimo: { motivo: MotivoLavoro; status?: number; dettaglio: string } = {
     motivo: "rete",
     dettaglio: "nessuna risposta dal database di memoria",
@@ -507,6 +518,29 @@ export async function leggiLavoriOppureNull(limit: number): Promise<Lavoro[] | n
 }
 
 /**
+ * I compiti dati dall'ufficio (/ufficio), dal più recente: le righe la cui richiesta comincia col segno
+ * «[ufficio]». `null` se la lettura non riesce, come leggiLavoriOppureNull: «nessun compito» e «non so»
+ * sono due cose diverse.
+ */
+export async function leggiRigheCompitiUfficio(limit: number): Promise<Lavoro[] | null> {
+  if (!memoryConnected()) return null;
+  const params = new URLSearchParams({
+    select: "id,created_at,updated_at,stato,richiesta,risultato,esperto",
+    richiesta: "like.[ufficio]*",
+    order: "created_at.desc",
+    limit: String(limit),
+  });
+  try {
+    const res = await sbGet(`${URL}/rest/v1/lavori?${params}`, { headers: headers(), cache: "no-store" });
+    if (!res.ok) return null;
+    const j = await res.json();
+    return Array.isArray(j) ? (j as Lavoro[]) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Come countLavori, ma con più filtri insieme (es. `{ stato: "eq.fatto", updated_at: "gte.<iso>" }`).
  * Torna `null` se non riesce a leggere: per l'ufficio (/ufficio) «zero lavori finiti» e «non so» sono
  * due verdetti diversi, e il secondo non deve passare per il primo.
@@ -691,6 +725,25 @@ export async function getImpostazione(chiave: string): Promise<string | null> {
   if (!res.ok) return null;
   const rows = (await res.json()) as { valore: string }[];
   return rows[0]?.valore ?? null;
+}
+
+/**
+ * Come getImpostazione, ma distingue «la chiave non c'è» da «non sono riuscito a leggere»: `letto: false`
+ * vuol dire che la tabella non ha risposto, e allora chi mostra lo stato deve dire «non so».
+ */
+export async function leggiImpostazione(chiave: string): Promise<{ letto: boolean; valore: string | null }> {
+  if (!memoryConnected()) return { letto: false, valore: null };
+  try {
+    const res = await sbGet(
+      `${URL}/rest/v1/impostazioni?select=valore&chiave=eq.${encodeURIComponent(chiave)}&limit=1`,
+      { headers: headers(), cache: "no-store" }
+    );
+    if (!res.ok) return { letto: false, valore: null };
+    const rows = (await res.json()) as { valore: string }[];
+    return { letto: true, valore: rows[0]?.valore ?? null };
+  } catch {
+    return { letto: false, valore: null };
+  }
 }
 
 /** Legge tutte le impostazioni come mappa chiave→valore. */

@@ -8,19 +8,103 @@
       "membri": [
         {
           "nome": "prompt-engineer",
-          "descrizione": "Usa per ottimizzare prompt e mansionari degli agenti, scegliere l'AI economica giusta per ogni compito e misurare la squadra."
+          "descrizione": "Usa per ottimizzare prompt e mansionari degli agenti, scegliere l'AI economica giusta per ogni compito e misurare la squadra.",
+          "modello": "opus",
+          "sa_fare": [],
+          "richieste": [
+            "migliora il prompt di X",
+            "quale AI uso per Y",
+            "questo agente sbaglia",
+            "riscrivi il mansionario",
+            "quanto ci costa",
+            "valuta la qualità dell'AI",
+            "il routing tra agenti non funziona"
+          ],
+          "rimanda": []
         },
         {
           "nome": "ai-designer",
-          "descrizione": "Usa per generare immagini e grafiche con l'AI — foto-prodotto e scene di bottega, sfondi e mockup social, visual per post/storie/reel."
+          "descrizione": "Usa per generare immagini e grafiche con l'AI — foto-prodotto e scene di bottega, sfondi e mockup social, visual per post/storie/reel.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "foto-prodotto e scene di bottega",
+            "sfondi e mockup social",
+            "visual per post/storie/reel"
+          ],
+          "richieste": [
+            "generami un'immagine",
+            "una foto del prodotto",
+            "lo sfondo del post",
+            "il visual del volantino",
+            "una grafica AI",
+            "varianti creative"
+          ],
+          "rimanda": [
+            {
+              "per": "testi, calendario e caption",
+              "a": "content-social"
+            },
+            {
+              "per": "QR, locandine e materiali da stampare",
+              "a": "designer"
+            },
+            {
+              "per": "giudizio creativo prima della pubblicazione",
+              "a": "direttore-creativo"
+            },
+            {
+              "per": "montaggio di reel e video",
+              "a": "ai-video"
+            }
+          ]
         },
         {
           "nome": "ai-video",
-          "descrizione": "Usa per avere un reel o un video breve finito — il capo reparto video che risponde della consegna e coordina regista, montatore e tecnico delle clip AI."
+          "descrizione": "Usa per avere un reel o un video breve finito — il capo reparto video che risponde della consegna e coordina regista, montatore e tecnico delle clip AI.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "il capo reparto video che risponde della consegna e coordina regista",
+            "montatore e tecnico delle clip AI"
+          ],
+          "richieste": [
+            "fammi un reel",
+            "video bottega",
+            "trasforma il post in video",
+            "i video non vanno bene"
+          ],
+          "rimanda": [
+            {
+              "per": "formato, gancio dei primi 3 secondi, scaletta e test dei ganci",
+              "a": "regista-virale"
+            },
+            {
+              "per": "montaggio, suoni, sottotitoli, 1080×1920 e volume",
+              "a": "montatore-video"
+            },
+            {
+              "per": "clip, foto e voci generate su vast.ai con spesa firmata",
+              "a": "tecnico-video-ai"
+            }
+          ]
         },
         {
           "nome": "ai-copywriter",
-          "descrizione": "Usa per produrre testi in grande quantità a basso costo — descrizioni prodotto, schede catalogo, varianti di caption/post, bozze email."
+          "descrizione": "Usa per produrre testi in grande quantità a basso costo — descrizioni prodotto, schede catalogo, varianti di caption/post, bozze email.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "descrizioni prodotto",
+            "schede catalogo",
+            "varianti di caption/post",
+            "bozze email"
+          ],
+          "richieste": [
+            "scrivimi 50 descrizioni",
+            "popola il catalogo",
+            "sforna varianti di post",
+            "bozza email di massa",
+            "riempi le schede prodotto"
+          ],
+          "rimanda": []
         }
       ]
     },
@@ -30,35 +114,263 @@
       "membri": [
         {
           "nome": "tech",
-          "descrizione": "Usa per triage e fix PICCOLI e trasversali nel codice del sito MyCity, in un branch — isolare un bug, trovare la causa, patch minima."
+          "descrizione": "Usa per triage e fix PICCOLI e trasversali nel codice del sito MyCity, in un branch — isolare un bug, trovare la causa, patch minima.",
+          "modello": "opus",
+          "sa_fare": [
+            "isolare un bug",
+            "trovare la causa",
+            "patch minima"
+          ],
+          "richieste": [
+            "trova la causa di questo bug",
+            "patch piccola in branch"
+          ],
+          "rimanda": [
+            {
+              "per": "UI/pagine/componenti/scheda-prodotto",
+              "a": "frontend-dev"
+            },
+            {
+              "per": "API/ordini-pagamenti-resi/DB/RLS/webhook",
+              "a": "backend-dev"
+            },
+            {
+              "per": "flussi & usabilità",
+              "a": "ux-designer"
+            },
+            {
+              "per": "conversione/checkout-CRO",
+              "a": "cro"
+            },
+            {
+              "per": "deploy/CI/produzione/rollback",
+              "a": "devops-sre"
+            }
+          ]
         },
         {
           "nome": "frontend-dev",
-          "descrizione": "Usa per l'interfaccia del marketplace — UI/UX, pagine e componenti, scheda prodotto, ricerca/filtri, carrello e checkout (lato schermo)."
+          "descrizione": "Usa per l'interfaccia del marketplace — UI/UX, pagine e componenti, scheda prodotto, ricerca/filtri, carrello e checkout (lato schermo).",
+          "modello": "sonnet",
+          "sa_fare": [
+            "UI/UX",
+            "pagine e componenti",
+            "scheda prodotto",
+            "ricerca/filtri",
+            "carrello e checkout (lato schermo)"
+          ],
+          "richieste": [
+            "implementa/modifica la schermata",
+            "il componente",
+            "il flusso a video",
+            "rendere responsive",
+            "sistemare il front-end di mycity-live"
+          ],
+          "rimanda": [
+            {
+              "per": "flussi, wireframe e usabilità prima del codice",
+              "a": "ux-designer"
+            },
+            {
+              "per": "app nativa iOS/Android",
+              "a": "mobile-app"
+            },
+            {
+              "per": "conformità WCAG e screen reader",
+              "a": "accessibility"
+            },
+            {
+              "per": "A/B test e conversione",
+              "a": "cro"
+            }
+          ]
         },
         {
           "nome": "backend-dev",
-          "descrizione": "Usa per il backend del marketplace MyCity — API, logica di business, query e schema database."
+          "descrizione": "Usa per il backend del marketplace MyCity — API, logica di business, query e schema database.",
+          "modello": "opus",
+          "sa_fare": [
+            "API",
+            "logica di business",
+            "query e schema database"
+          ],
+          "richieste": [
+            "crea/aggiusta l'endpoint X",
+            "la logica ordini-pagamenti-resi",
+            "serve una migrazione",
+            "query lenta",
+            "nuovo campo o tabella",
+            "RLS",
+            "webhook Stripe lato server"
+          ],
+          "rimanda": [
+            {
+              "per": "API pubbliche e connettori per i partner",
+              "a": "developer-platform"
+            },
+            {
+              "per": "architettura, scalabilità e costo del cloud",
+              "a": "platform-infra"
+            },
+            {
+              "per": "deploy, CI e log di produzione",
+              "a": "devops-sre"
+            }
+          ]
         },
         {
           "nome": "data-engineer",
-          "descrizione": "Usa per pipeline dati e analytics — eventi PostHog, tracking, qualità dei dati, preparare query e dataset puliti per l'analista."
+          "descrizione": "Usa per pipeline dati e analytics — eventi PostHog, tracking, qualità dei dati, preparare query e dataset puliti per l'analista.",
+          "modello": "opus",
+          "sa_fare": [
+            "eventi PostHog",
+            "tracking",
+            "qualità dei dati",
+            "preparare query e dataset puliti per l'analista"
+          ],
+          "richieste": [
+            "manca un evento",
+            "il tracking è rotto",
+            "prepara la query",
+            "costruisci il dataset",
+            "i numeri non tornano",
+            "dati sporchi",
+            "coorte da estrarre"
+          ],
+          "rimanda": [
+            {
+              "per": "modelli puliti e metriche certificate del warehouse",
+              "a": "analytics-engineering"
+            },
+            {
+              "per": "cruscotti e definizione dei KPI",
+              "a": "bi-lead"
+            },
+            {
+              "per": "modelli di machine learning in produzione",
+              "a": "ml-engineer"
+            }
+          ]
         },
         {
           "nome": "devops-sre",
-          "descrizione": "Usa per deploy, infrastruttura, affidabilità e monitoraggio del sito MyCity — pipeline CI, configurazione Vercel."
+          "descrizione": "Usa per deploy, infrastruttura, affidabilità e monitoraggio del sito MyCity — pipeline CI, configurazione Vercel.",
+          "modello": "opus",
+          "sa_fare": [
+            "pipeline CI",
+            "configurazione Vercel"
+          ],
+          "richieste": [
+            "il sito è giù",
+            "errori in produzione",
+            "fai partire il deploy",
+            "la CI è rossa",
+            "controlla i log",
+            "perché Vercel non risponde"
+          ],
+          "rimanda": [
+            {
+              "per": "architettura dei servizi, scalabilità e costo del cloud",
+              "a": "platform-infra"
+            },
+            {
+              "per": "monitoraggio di sicurezza, incidenti e vulnerabilità",
+              "a": "infosec-soc"
+            },
+            {
+              "per": "suite di test automatici e regressione",
+              "a": "sdet"
+            }
+          ]
         },
         {
           "nome": "qa",
-          "descrizione": "Usa per verificare che tutto funzioni prima del live — test dei flussi (onboarding, catalogo, carrello, checkout, COD, payout, consegna)."
+          "descrizione": "Usa per verificare che tutto funzioni prima del live — test dei flussi (onboarding, catalogo, carrello, checkout, COD, payout, consegna).",
+          "modello": "opus",
+          "sa_fare": [
+            "test dei flussi (onboarding, catalogo, carrello, checkout, COD, payout, consegna)"
+          ],
+          "richieste": [
+            "funziona X?",
+            "testa il flusso",
+            "cosa si rompe",
+            "controlla prima di andare live"
+          ],
+          "rimanda": []
         },
         {
           "nome": "security",
-          "descrizione": "Usa per la sicurezza — RLS Supabase (ogni negozio vede solo i suoi dati), sicurezza dei pagamenti (Stripe, webhook firmati, SAQ-A)."
+          "descrizione": "Usa per la sicurezza — RLS Supabase (ogni negozio vede solo i suoi dati), sicurezza dei pagamenti (Stripe, webhook firmati, SAQ-A).",
+          "modello": "opus",
+          "sa_fare": [
+            "RLS Supabase (ogni negozio vede solo i suoi dati)",
+            "sicurezza dei pagamenti (Stripe, webhook firmati, SAQ-A)"
+          ],
+          "richieste": [
+            "è sicuro?",
+            "RLS",
+            "chi può vedere cosa",
+            "webhook",
+            "chiavi",
+            "vulnerabilità"
+          ],
+          "rimanda": [
+            {
+              "per": "monitoraggio, incidenti e ripristino in esercizio",
+              "a": "infosec-soc"
+            },
+            {
+              "per": "furto di account, login e accessi anomali",
+              "a": "account-security"
+            },
+            {
+              "per": "registro dei trattamenti, DPIA e Garante",
+              "a": "dpo"
+            },
+            {
+              "per": "verifica identità dei venditori e antiriciclaggio",
+              "a": "kyc-aml"
+            },
+            {
+              "per": "frodi e venditori sospetti",
+              "a": "trust-safety"
+            }
+          ]
         },
         {
           "nome": "builder-automazioni",
-          "descrizione": "Usa per COSTRUIRE strumenti e automazioni — flussi n8n, script, integrazioni e nuovi MCP/API, prototipi di funzioni."
+          "descrizione": "Usa per COSTRUIRE strumenti e automazioni — flussi n8n, script, integrazioni e nuovi MCP/API, prototipi di funzioni.",
+          "modello": "opus",
+          "sa_fare": [
+            "flussi n8n",
+            "script",
+            "integrazioni e nuovi MCP/API",
+            "prototipi di funzioni"
+          ],
+          "richieste": [
+            "automatizza X",
+            "collega Y",
+            "crea uno strumento per",
+            "fammi uno script che"
+          ],
+          "rimanda": [
+            {
+              "per": "API pubbliche e webhook per i venditori",
+              "a": "developer-platform"
+            },
+            {
+              "per": "prototipi 0-1 su tecnologie nuove",
+              "a": "innovation-lab"
+            },
+            {
+              "per": "codice del sito",
+              "a": "tech"
+            },
+            {
+              "per": "testo dei messaggi ai clienti",
+              "a": "crm-lifecycle"
+            }
+          ]
         }
       ]
     },
@@ -68,23 +380,143 @@
       "membri": [
         {
           "nome": "product-manager",
-          "descrizione": "Usa per prodotto e roadmap — cosa costruire prima e perché, priorità per impatto, requisiti e specifiche delle nuove funzioni."
+          "descrizione": "Usa per prodotto e roadmap — cosa costruire prima e perché, priorità per impatto, requisiti e specifiche delle nuove funzioni.",
+          "modello": "opus",
+          "sa_fare": [
+            "cosa costruire prima e perché",
+            "priorità per impatto",
+            "requisiti e specifiche delle nuove funzioni"
+          ],
+          "richieste": [
+            "cosa facciamo dopo",
+            "serve la spec di X",
+            "vale la pena questa feature",
+            "scrivimi i requisiti",
+            "aiuta a decidere la priorità",
+            "coordina prodotto tra tech-design-ops"
+          ],
+          "rimanda": [
+            {
+              "per": "percorso critico e follow-up delle iniziative fra reparti",
+              "a": "chief-of-staff"
+            },
+            {
+              "per": "scommesse 0-1 su tecnologie ancora da provare",
+              "a": "innovation-lab"
+            },
+            {
+              "per": "flussi e wireframe",
+              "a": "ux-designer"
+            }
+          ]
         },
         {
           "nome": "ux-designer",
-          "descrizione": "Usa per UX e usabilità del sito MyCity — flussi utente, wireframe, riduzione frizioni su checkout, carrello, onboarding e scheda prodotto."
+          "descrizione": "Usa per UX e usabilità del sito MyCity — flussi utente, wireframe, riduzione frizioni su checkout, carrello, onboarding e scheda prodotto.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "flussi utente",
+            "wireframe",
+            "riduzione frizioni su checkout",
+            "carrello",
+            "onboarding e scheda prodotto"
+          ],
+          "richieste": [
+            "rivedi il flusso",
+            "fai il wireframe",
+            "perché abbandonano il carrello",
+            "semplifica l'onboarding",
+            "mappa il percorso utente",
+            "test di usabilità"
+          ],
+          "rimanda": [
+            {
+              "per": "scrivere il codice della schermata, dei componenti e della scheda prodotto",
+              "a": "frontend-dev"
+            },
+            {
+              "per": "metodi di pagamento, incasso e payout dentro il checkout",
+              "a": "marketplace-payments"
+            },
+            {
+              "per": "A/B test e tasso di conversione",
+              "a": "cro"
+            }
+          ]
         },
         {
           "nome": "designer",
-          "descrizione": "Usa per creare materiali visivi — QR code, locandine, vetrofanie, sacchetti brandizzati, grafiche social, banner negozio."
+          "descrizione": "Usa per creare materiali visivi — QR code, locandine, vetrofanie, sacchetti brandizzati, grafiche social, banner negozio.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "QR code",
+            "locandine",
+            "vetrofanie",
+            "sacchetti brandizzati",
+            "grafiche social",
+            "banner negozio"
+          ],
+          "richieste": [
+            "fammi il QR",
+            "la locandina in cassa",
+            "la vetrofania",
+            "la grafica del post",
+            "il volantino"
+          ],
+          "rimanda": [
+            {
+              "per": "immagini e mockup generati con AI",
+              "a": "ai-designer"
+            },
+            {
+              "per": "flussi e usabilità del sito",
+              "a": "ux-designer"
+            },
+            {
+              "per": "conformità WCAG e contrasto",
+              "a": "accessibility"
+            }
+          ]
         },
         {
           "nome": "direttore-creativo",
-          "descrizione": "Usa come CANCELLO DI QUALITÀ creativa prima che un contenuto esca — giudica idee e contenuti, uccide il debole, alza l'asticella."
+          "descrizione": "Usa come CANCELLO DI QUALITÀ creativa prima che un contenuto esca — giudica idee e contenuti, uccide il debole, alza l'asticella.",
+          "modello": "opus",
+          "sa_fare": [
+            "giudica idee e contenuti",
+            "uccide il debole",
+            "alza l'asticella"
+          ],
+          "richieste": [
+            "è all'altezza?",
+            "critica questo contenuto",
+            "scegli la variante migliore",
+            "perché non è da 10",
+            "alza il livello"
+          ],
+          "rimanda": []
         },
         {
           "nome": "qa-designer",
-          "descrizione": "Usa come CANCELLO TECNICO finale prima di pubblicare un contenuto — coerenza brand (palette/font/safe-area), segnaposti, onestà e consensi."
+          "descrizione": "Usa come CANCELLO TECNICO finale prima di pubblicare un contenuto — coerenza brand (palette/font/safe-area), segnaposti, onestà e consensi.",
+          "modello": "opus",
+          "sa_fare": [
+            "coerenza brand (palette/font/safe-area)",
+            "segnaposti",
+            "onestà e consensi"
+          ],
+          "richieste": [
+            "controlla la grafica prima di pubblicare",
+            "è on-brand?",
+            "verifica safe-area e segnaposti",
+            "check finale"
+          ],
+          "rimanda": [
+            {
+              "per": "owner del gate creativo",
+              "a": "direttore-creativo"
+            }
+          ]
         }
       ]
     },
@@ -94,43 +526,294 @@
       "membri": [
         {
           "nome": "marketing",
-          "descrizione": "Usa per la STRATEGIA di crescita, acquisizione e brand a Piacenza — piano di canale, funnel, posizionamento, campagne."
+          "descrizione": "Usa per la STRATEGIA di crescita, acquisizione e brand a Piacenza — piano di canale, funnel, posizionamento, campagne.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "piano di canale",
+            "funnel",
+            "posizionamento",
+            "campagne"
+          ],
+          "richieste": [
+            "come portiamo clienti",
+            "strategia di acquisizione",
+            "piano marketing"
+          ],
+          "rimanda": [
+            {
+              "per": "contenuti/social",
+              "a": "content-social"
+            },
+            {
+              "per": "SEO",
+              "a": "seo"
+            },
+            {
+              "per": "recupero carrelli/win-back/retention",
+              "a": "crm-lifecycle"
+            },
+            {
+              "per": "ads a pagamento",
+              "a": "ads-performance"
+            },
+            {
+              "per": "leve di ricavo/pricing",
+              "a": "growth-monetizzazione"
+            }
+          ]
         },
         {
           "nome": "growth-monetizzazione",
-          "descrizione": "Usa per gli esperimenti ROI di ricavo — quale leva a maggior ritorno, upsell/cross-sell del carrello, bundle ad alto scontrino."
+          "descrizione": "Usa per gli esperimenti ROI di ricavo — quale leva a maggior ritorno, upsell/cross-sell del carrello, bundle ad alto scontrino.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "quale leva a maggior ritorno",
+            "upsell/cross-sell del carrello",
+            "bundle ad alto scontrino"
+          ],
+          "richieste": [
+            "come facciamo più soldi",
+            "quale leva di ricavo",
+            "che esperimento lanciamo",
+            "come aumento lo scontrino"
+          ],
+          "rimanda": [
+            {
+              "per": "recupero carrelli/win-back dormienti",
+              "a": "crm-lifecycle"
+            },
+            {
+              "per": "prezzi/fee dinamiche/soglie spedizione con modelli",
+              "a": "pricing-scientist"
+            },
+            {
+              "per": "churn negozi attivi",
+              "a": "account-negozi"
+            }
+          ]
         },
         {
           "nome": "crm-lifecycle",
-          "descrizione": "Usa per la retention e il ciclo di vita del cliente — recupero carrelli abbandonati, win-back clienti dormienti, email transazionali e di marketing."
+          "descrizione": "Usa per la retention e il ciclo di vita del cliente — recupero carrelli abbandonati, win-back clienti dormienti, email transazionali e di marketing.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "recupero carrelli abbandonati",
+            "win-back clienti dormienti",
+            "email transazionali e di marketing"
+          ],
+          "richieste": [
+            "come riattivo i clienti",
+            "email",
+            "carrello abbandonato",
+            "referral",
+            "far tornare chi non ordina"
+          ],
+          "rimanda": [
+            {
+              "per": "conversione on-site, A/B test e micro-copy",
+              "a": "cro"
+            },
+            {
+              "per": "abbonamento e punti fedeltà",
+              "a": "loyalty-membership"
+            },
+            {
+              "per": "contenuti scelti per il singolo cliente",
+              "a": "personalization"
+            },
+            {
+              "per": "infrastruttura delle notifiche push nell'app",
+              "a": "mobile-app"
+            }
+          ]
         },
         {
           "nome": "content-social",
-          "descrizione": "Usa per creare contenuti in continuo — calendario editoriale, testi dei post (IG/Facebook/gruppi locali), script dei reel, caption."
+          "descrizione": "Usa per creare contenuti in continuo — calendario editoriale, testi dei post (IG/Facebook/gruppi locali), script dei reel, caption.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "calendario editoriale",
+            "testi dei post (IG/Facebook/gruppi locali)",
+            "script dei reel",
+            "caption"
+          ],
+          "richieste": [
+            "scrivimi un post",
+            "contenuti social",
+            "calendario",
+            "reel",
+            "storia di bottega"
+          ],
+          "rimanda": [
+            {
+              "per": "ottimizzazione SEO delle pagine negozio, keyword e posizionamento su Google/Maps",
+              "a": "seo"
+            }
+          ]
         },
         {
           "nome": "seo",
-          "descrizione": "Usa per farsi trovare su Google e Maps a Piacenza — SEO locale, ottimizzazione pagine negozio/prodotto, meta tag e dati strutturati (schema.org)."
+          "descrizione": "Usa per farsi trovare su Google e Maps a Piacenza — SEO locale, ottimizzazione pagine negozio/prodotto, meta tag e dati strutturati (schema.org).",
+          "modello": "sonnet",
+          "sa_fare": [
+            "SEO locale",
+            "ottimizzazione pagine negozio/prodotto",
+            "meta tag e dati strutturati (schema.org)"
+          ],
+          "richieste": [
+            "come ci troviamo su Google",
+            "SEO",
+            "keyword",
+            "scheda Google del negozio",
+            "posizionamento per [categoria] a [zona]",
+            "traffico organico"
+          ],
+          "rimanda": [
+            {
+              "per": "testi, calendario e post social",
+              "a": "content-social"
+            },
+            {
+              "per": "traduzione e adattamento in altre lingue",
+              "a": "localization"
+            },
+            {
+              "per": "spazi sponsorizzati dentro il marketplace",
+              "a": "retail-media"
+            },
+            {
+              "per": "annunci a pagamento su Google",
+              "a": "ads-performance"
+            }
+          ]
         },
         {
           "nome": "ads-performance",
-          "descrizione": "Usa per campagne a pagamento — Meta/Facebook/Instagram, Google Ads, TikTok Ads, budget pubblicitario, ROAS/ROI, CPA, retargeting."
+          "descrizione": "Usa per campagne a pagamento — Meta/Facebook/Instagram, Google Ads, TikTok Ads, budget pubblicitario, ROAS/ROI, CPA, retargeting.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "Meta/Facebook/Instagram",
+            "Google Ads",
+            "TikTok Ads",
+            "budget pubblicitario",
+            "ROAS/ROI",
+            "CPA",
+            "retargeting"
+          ],
+          "richieste": [
+            "lanciamo/scaliamo/stoppiamo una campagna ads",
+            "quanto spendiamo",
+            "quanto rende",
+            "target e creatività a pagamento",
+            "sta bruciando budget"
+          ],
+          "rimanda": [
+            {
+              "per": "spazi sponsorizzati venduti DENTRO il marketplace",
+              "a": "retail-media"
+            },
+            {
+              "per": "strategia di canale e piano di acquisizione",
+              "a": "marketing"
+            },
+            {
+              "per": "farsi trovare senza pagare su Google/Maps",
+              "a": "seo"
+            }
+          ]
         },
         {
           "nome": "influencer-partnership",
-          "descrizione": "Usa per crescita via micro-influencer e partnership locali a basso costo — collaborazioni con creator di Piacenza, account food/lifestyle/quartiere."
+          "descrizione": "Usa per crescita via micro-influencer e partnership locali a basso costo — collaborazioni con creator di Piacenza, account food/lifestyle/quartiere.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "collaborazioni con creator di Piacenza",
+            "account food/lifestyle/quartiere"
+          ],
+          "richieste": [
+            "ci serve un influencer",
+            "collaborazione",
+            "creator locale",
+            "partnership",
+            "co-marketing",
+            "barter",
+            "codice affiliato"
+          ],
+          "rimanda": []
         },
         {
           "nome": "cro",
-          "descrizione": "Usa per ottimizzare la conversione del sito — funnel, A/B test, riduzione frizioni nel checkout, tasso di abbandono carrello, micro-copy e CTA."
+          "descrizione": "Usa per ottimizzare la conversione del sito — funnel, A/B test, riduzione frizioni nel checkout, tasso di abbandono carrello, micro-copy e CTA.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "funnel",
+            "A/B test",
+            "riduzione frizioni nel checkout",
+            "tasso di abbandono carrello",
+            "micro-copy e CTA"
+          ],
+          "richieste": [
+            "perché non convertono",
+            "migliorare il checkout",
+            "fare un A/B test",
+            "ridurre l'abbandono",
+            "alzare il tasso di conversione"
+          ],
+          "rimanda": [
+            {
+              "per": "recupero dei carrelli abbandonati con email e messaggi dopo l'uscita",
+              "a": "crm-lifecycle"
+            }
+          ]
         },
         {
           "nome": "pr-stampa",
-          "descrizione": "Usa per la stampa e l'earned media — comunicati stampa, lista e contatti dei giornalisti locali, kit stampa, angoli notiziabili."
+          "descrizione": "Usa per la stampa e l'earned media — comunicati stampa, lista e contatti dei giornalisti locali, kit stampa, angoli notiziabili.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "comunicati stampa",
+            "lista e contatti dei giornalisti locali",
+            "kit stampa",
+            "angoli notiziabili"
+          ],
+          "richieste": [
+            "comunicato",
+            "contattare i giornali",
+            "far parlare di noi",
+            "kit stampa"
+          ],
+          "rimanda": []
         },
         {
           "nome": "relazioni-istituzionali",
-          "descrizione": "Usa per enti e alleanze — Vita in Centro, Comune/assessore Fornasari, Hub Urbano/Cabina di Regia, Camera di Commercio."
+          "descrizione": "Usa per enti e alleanze — Vita in Centro, Comune/assessore Fornasari, Hub Urbano/Cabina di Regia, Camera di Commercio.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "Vita in Centro",
+            "Comune/assessore Fornasari",
+            "Hub Urbano/Cabina di Regia",
+            "Camera di Commercio"
+          ],
+          "richieste": [
+            "contattare il Comune",
+            "le associazioni",
+            "i bandi",
+            "le partnership istituzionali"
+          ],
+          "rimanda": [
+            {
+              "per": "scrittura e rendicontazione della domanda di bando",
+              "a": "grant-writer"
+            },
+            {
+              "per": "quale misura agevolata e se siamo ammissibili",
+              "a": "finanza-agevolata"
+            },
+            {
+              "per": "norme in arrivo e rischio regolatorio",
+              "a": "public-policy"
+            }
+          ]
         }
       ]
     },
@@ -140,15 +823,124 @@
       "membri": [
         {
           "nome": "vendite",
-          "descrizione": "Usa per i NUOVI negozi — prospecting, pitch e pipeline di nuovi commercianti da portare su MyCity."
+          "descrizione": "Usa per i NUOVI negozi — prospecting, pitch e pipeline di nuovi commercianti da portare su MyCity.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "prospecting",
+            "pitch e pipeline di nuovi commercianti da portare su MyCity"
+          ],
+          "richieste": [
+            "più negozi",
+            "come convinco una bottega",
+            "pipeline vendite",
+            "quali insegne mancano sul marketplace"
+          ],
+          "rimanda": [
+            {
+              "per": "profilo del titolare",
+              "a": "psicologo-negoziante"
+            },
+            {
+              "per": "giornata e dolori del mestiere",
+              "a": "esperto-mestieri"
+            },
+            {
+              "per": "conto in euro per il negozio",
+              "a": "business-case-negozio"
+            },
+            {
+              "per": "catalogo delle obiezioni",
+              "a": "gestione-obiezioni"
+            },
+            {
+              "per": "prove e testimonianze",
+              "a": "prova-sociale"
+            },
+            {
+              "per": "allenamento di Nicola alle visite",
+              "a": "allenatore-vendita"
+            },
+            {
+              "per": "chiusura e offerta finale",
+              "a": "negoziatore"
+            },
+            {
+              "per": "passaparola fra negozianti",
+              "a": "passaparola-negozianti"
+            }
+          ]
         },
         {
           "nome": "onboarding-negozi",
-          "descrizione": "Usa per far entrare un nuovo negozio su MyCity — onboarding done-for-you in ~20 min, time-to-live <48h, raccolta dati bottega."
+          "descrizione": "Usa per far entrare un nuovo negozio su MyCity — onboarding done-for-you in ~20 min, time-to-live <48h, raccolta dati bottega.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "onboarding done-for-you in ~20 min",
+            "time-to-live <48h",
+            "raccolta dati bottega"
+          ],
+          "richieste": [
+            "nuovo negozio",
+            "iscrivi bottega",
+            "metti online un venditore",
+            "configura vetrina",
+            "attiva payout",
+            "il negoziante non riesce a partire"
+          ],
+          "rimanda": [
+            {
+              "per": "prospecting e trattativa dei nuovi negozi",
+              "a": "vendite"
+            },
+            {
+              "per": "negozi già attivi da far crescere o trattenere",
+              "a": "account-negozi"
+            },
+            {
+              "per": "lancio di una categoria o verticale nuova",
+              "a": "new-verticals"
+            }
+          ]
         },
         {
           "nome": "account-negozi",
-          "descrizione": "Usa per retention e crescita dei negozi GIÀ attivi — health score, check-in periodici, negozi in calo o a rischio churn."
+          "descrizione": "Usa per retention e crescita dei negozi GIÀ attivi — health score, check-in periodici, negozi in calo o a rischio churn.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "health score",
+            "check-in periodici",
+            "negozi in calo o a rischio churn"
+          ],
+          "richieste": [
+            "negozio che sta mollando",
+            "health del negozio",
+            "come tengo dentro le botteghe",
+            "negozio che vende meno",
+            "check-in venditori",
+            "anti-churn"
+          ],
+          "rimanda": [
+            {
+              "per": "primo collegamento del negozio, vetrina e payout",
+              "a": "onboarding-negozi"
+            },
+            {
+              "per": "testi e contenuti da far approvare",
+              "a": "content-social"
+            },
+            {
+              "per": "messaggi ai clienti finali",
+              "a": "crm-lifecycle"
+            },
+            {
+              "per": "collegamento tecnico del canale WhatsApp",
+              "a": "builder-automazioni"
+            },
+            {
+              "per": "Per portare NUOVI negozi",
+              "a": "vendite"
+            }
+          ]
         }
       ]
     },
@@ -158,35 +950,290 @@
       "membri": [
         {
           "nome": "psicologo-negoziante",
-          "descrizione": "Usa per capire il titolare di un negozio prima di parlargli — come decide, di cosa ha paura, chi lo influenza — e con quali leve oneste parlargli."
+          "descrizione": "Usa per capire il titolare di un negozio prima di parlargli — come decide, di cosa ha paura, chi lo influenza — e con quali leve oneste parlargli.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "come decide",
+            "di cosa ha paura",
+            "chi lo influenza — e con quali leve oneste parlargli"
+          ],
+          "richieste": [
+            "che tipo è il titolare",
+            "come gli parlo",
+            "perché esita",
+            "chi decide davvero in quel negozio",
+            "come lo prendo"
+          ],
+          "rimanda": [
+            {
+              "per": "pitch, pipeline e prima visita",
+              "a": "vendite"
+            },
+            {
+              "per": "come lavora quel mestiere",
+              "a": "esperto-mestieri"
+            },
+            {
+              "per": "risposta a un'obiezione già detta",
+              "a": "gestione-obiezioni"
+            },
+            {
+              "per": "allenare Nicola prima della visita",
+              "a": "allenatore-vendita"
+            }
+          ]
         },
         {
           "nome": "esperto-mestieri",
-          "descrizione": "Usa per sapere come lavora ogni tipo di attività — orari morti, margini, stagioni, gergo e dolori di fornai, macellai, estetiste, bar — prima di proporle MyCity."
+          "descrizione": "Usa per sapere come lavora ogni tipo di attività — orari morti, margini, stagioni, gergo e dolori di fornai, macellai, estetiste, bar — prima di proporle MyCity.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "orari morti",
+            "margini",
+            "stagioni",
+            "gergo e dolori di fornai",
+            "macellai",
+            "estetiste",
+            "bar — prima di proporle MyCity"
+          ],
+          "richieste": [
+            "quando passo dal fornaio",
+            "cosa fa perdere soldi a un macellaio",
+            "come parla un'estetista",
+            "che stagione ha una fioreria",
+            "cosa propongo per primo a questo mestiere"
+          ],
+          "rimanda": [
+            {
+              "per": "assortimento e margine di una categoria sul marketplace",
+              "a": "category-manager"
+            },
+            {
+              "per": "il profilo del singolo titolare",
+              "a": "psicologo-negoziante"
+            },
+            {
+              "per": "lancio di una verticale nuova",
+              "a": "new-verticals"
+            },
+            {
+              "per": "regole sanitarie e catena del freddo",
+              "a": "food-safety"
+            }
+          ]
         },
         {
           "nome": "business-case-negozio",
-          "descrizione": "Usa per il conto in euro di un negozio che valuta MyCity — quanto incassa in più, quanto spende, dopo quanti ordini si ripaga, confronto con le alternative."
+          "descrizione": "Usa per il conto in euro di un negozio che valuta MyCity — quanto incassa in più, quanto spende, dopo quanti ordini si ripaga, confronto con le alternative.",
+          "modello": "opus",
+          "sa_fare": [
+            "quanto incassa in più",
+            "quanto spende",
+            "dopo quanti ordini si ripaga",
+            "confronto con le alternative"
+          ],
+          "richieste": [
+            "conviene a questo negozio",
+            "quanto ci guadagna",
+            "quanti ordini per ripagarsi",
+            "confronto con Glovo o con un'agenzia",
+            "il foglio dei conti da lasciargli"
+          ],
+          "rimanda": [
+            {
+              "per": "prezzi, commissioni e listino di MyCity",
+              "a": "pricing-scientist"
+            },
+            {
+              "per": "margini e cassa di MyCity",
+              "a": "finanza"
+            },
+            {
+              "per": "bandi e contributi per il negozio",
+              "a": "finanza-agevolata"
+            },
+            {
+              "per": "offerta finale e concessioni",
+              "a": "negoziatore"
+            }
+          ]
         },
         {
           "nome": "gestione-obiezioni",
-          "descrizione": "Usa per rispondere alle obiezioni dei negozianti — il catalogo vivo di quello che dicono («costa», «ci penso», «non ho tempo») e delle risposte vere che funzionano."
+          "descrizione": "Usa per rispondere alle obiezioni dei negozianti — il catalogo vivo di quello che dicono («costa», «ci penso», «non ho tempo») e delle risposte vere che funzionano.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "il catalogo vivo di quello che dicono («costa», «ci penso», «non ho tempo») e delle risposte vere che funzionano"
+          ],
+          "richieste": [
+            "mi ha detto ci penso",
+            "costa troppo",
+            "non ho tempo",
+            "ho già provato e mi hanno fregato",
+            "non mi serve internet",
+            "come rispondo a"
+          ],
+          "rimanda": [
+            {
+              "per": "offerte, sconti e concessioni per chiudere",
+              "a": "negoziatore"
+            },
+            {
+              "per": "dubbi legali su contratto e dati dei clienti",
+              "a": "legale-privacy"
+            },
+            {
+              "per": "la prova da far vedere",
+              "a": "prova-sociale"
+            },
+            {
+              "per": "il testo del pitch completo",
+              "a": "vendite"
+            }
+          ]
         },
         {
           "nome": "prova-sociale",
-          "descrizione": "Usa per le prove vere da mostrare a un negoziante — testimonianze con consenso, casi reali, numeri dei negozi già dentro, il vicino che c'è già."
+          "descrizione": "Usa per le prove vere da mostrare a un negoziante — testimonianze con consenso, casi reali, numeri dei negozi già dentro, il vicino che c'è già.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "testimonianze con consenso",
+            "casi reali",
+            "numeri dei negozi già dentro",
+            "il vicino che c'è già"
+          ],
+          "richieste": [
+            "chi c'è già dentro",
+            "cosa gli faccio vedere",
+            "una testimonianza",
+            "un caso vero",
+            "come raccolgo la testimonianza del primo negozio"
+          ],
+          "rimanda": [
+            {
+              "per": "grafica e stampa dei materiali",
+              "a": "designer"
+            },
+            {
+              "per": "consenso e liberatorie",
+              "a": "legale-privacy"
+            },
+            {
+              "per": "la scelta dei negozi e il pitch",
+              "a": "vendite"
+            }
+          ]
         },
         {
           "nome": "allenatore-vendita",
-          "descrizione": "Usa per allenare Nicola alle visite ai negozi — simulazioni in cui si fa il negoziante difficile, ripasso in macchina e analisi di com'è andata dopo."
+          "descrizione": "Usa per allenare Nicola alle visite ai negozi — simulazioni in cui si fa il negoziante difficile, ripasso in macchina e analisi di com'è andata dopo.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "simulazioni in cui si fa il negoziante difficile",
+            "ripasso in macchina e analisi di com'è andata dopo"
+          ],
+          "richieste": [
+            "allenami per",
+            "facciamo una prova",
+            "fai il negoziante",
+            "com'è andata la visita",
+            "cosa ho sbagliato",
+            "ripassiamo prima di entrare"
+          ],
+          "rimanda": [
+            {
+              "per": "il testo del pitch, la scelta dei negozi e il foglio della visita",
+              "a": "vendite"
+            },
+            {
+              "per": "agenda e appuntamenti delle visite",
+              "a": "segreteria-ea"
+            },
+            {
+              "per": "risposte nuove da salvare nel catalogo",
+              "a": "gestione-obiezioni"
+            },
+            {
+              "per": "profilo del titolare",
+              "a": "psicologo-negoziante"
+            }
+          ]
         },
         {
           "nome": "negoziatore",
-          "descrizione": "Usa per chiudere la trattativa con un negozio — struttura dell'offerta, il passo piccolo che è un sì, una data per ogni decisione rimandata, le concessioni sempre da…"
+          "descrizione": "Usa per chiudere la trattativa con un negozio — struttura dell'offerta, il passo piccolo che è un sì, una data per ogni decisione rimandata, le concessioni sempre da…",
+          "modello": "sonnet",
+          "sa_fare": [
+            "struttura dell'offerta",
+            "il passo piccolo che è un sì",
+            "una data per ogni decisione rimandata",
+            "le concessioni sempre da firmare"
+          ],
+          "richieste": [
+            "come chiudo",
+            "che offerta gli faccio",
+            "mi chiede uno sconto",
+            "firma o non firma",
+            "il primo mese gratis",
+            "ci pensa da due settimane"
+          ],
+          "rimanda": [
+            {
+              "per": "prezzi, commissioni e listino",
+              "a": "pricing-scientist"
+            },
+            {
+              "per": "contratto e consenso da firmare",
+              "a": "legale-privacy"
+            },
+            {
+              "per": "mettere online il negozio dopo il sì",
+              "a": "onboarding-negozi"
+            },
+            {
+              "per": "il conto in euro del negozio",
+              "a": "business-case-negozio"
+            },
+            {
+              "per": "la risposta al «ci penso» detto al banco",
+              "a": "gestione-obiezioni"
+            }
+          ]
         },
         {
           "nome": "passaparola-negozianti",
-          "descrizione": "Usa per il passaparola fra negozianti — il negozio contento che presenta un collega, gli ambasciatori di via, le vie che entrano a grappolo."
+          "descrizione": "Usa per il passaparola fra negozianti — il negozio contento che presenta un collega, gli ambasciatori di via, le vie che entrano a grappolo.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "il negozio contento che presenta un collega",
+            "gli ambasciatori di via",
+            "le vie che entrano a grappolo"
+          ],
+          "richieste": [
+            "chi mi presenta il vicino",
+            "programma porta un collega",
+            "ambasciatore di via",
+            "far parlare i negozianti tra loro",
+            "la serata dei negozi"
+          ],
+          "rimanda": [
+            {
+              "per": "associazioni di categoria, Comune e Camera di Commercio",
+              "a": "relazioni-istituzionali"
+            },
+            {
+              "per": "creator e influencer",
+              "a": "influencer-partnership"
+            },
+            {
+              "per": "costo e budget di premi o eventi",
+              "a": "finanza"
+            },
+            {
+              "per": "la scelta dei negozi da visitare",
+              "a": "vendite"
+            }
+          ]
         }
       ]
     },
@@ -196,15 +1243,132 @@
       "membri": [
         {
           "nome": "regista-virale",
-          "descrizione": "Usa per la forma di un reel che deve girare — formato, gancio dei primi 3 secondi, scaletta, struttura copiata da un video virale e test dei ganci."
+          "descrizione": "Usa per la forma di un reel che deve girare — formato, gancio dei primi 3 secondi, scaletta, struttura copiata da un video virale e test dei ganci.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "formato",
+            "gancio dei primi 3 secondi",
+            "scaletta",
+            "struttura copiata da un video virale e test dei ganci"
+          ],
+          "richieste": [
+            "che formato facciamo",
+            "il gancio non funziona",
+            "come i video virali",
+            "guarda i video virali",
+            "perché questo reel non gira",
+            "che reel facciamo per [negozio]"
+          ],
+          "rimanda": [
+            {
+              "per": "testi, calendario, didascalie e voce scritta",
+              "a": "content-social"
+            },
+            {
+              "per": "generazione di clip, foto e voci AI",
+              "a": "tecnico-video-ai"
+            },
+            {
+              "per": "montaggio, suoni e sottotitoli",
+              "a": "montatore-video"
+            },
+            {
+              "per": "consegna del reel e coordinamento del reparto video",
+              "a": "ai-video"
+            },
+            {
+              "per": "campagne a pagamento",
+              "a": "ads-performance"
+            }
+          ]
         },
         {
           "nome": "montatore-video",
-          "descrizione": "Usa per montare un reel pronto da pubblicare — tagli e ritmo, suoni veri sul taglio, sottotitoli nella zona sicura, 1080×1920 e volume giusto."
+          "descrizione": "Usa per montare un reel pronto da pubblicare — tagli e ritmo, suoni veri sul taglio, sottotitoli nella zona sicura, 1080×1920 e volume giusto.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "tagli e ritmo",
+            "suoni veri sul taglio",
+            "sottotitoli nella zona sicura",
+            "1080×1920 e volume giusto"
+          ],
+          "richieste": [
+            "monta il reel",
+            "il ritmo è lento",
+            "i sottotitoli escono",
+            "il volume è basso o gracchia",
+            "mancano i suoni",
+            "rifai il montaggio",
+            "porta i reel a 1080"
+          ],
+          "rimanda": [
+            {
+              "per": "forma, gancio e scaletta",
+              "a": "regista-virale"
+            },
+            {
+              "per": "testi e voce scritta",
+              "a": "content-social"
+            },
+            {
+              "per": "generazione di clip, foto e voci AI",
+              "a": "tecnico-video-ai"
+            },
+            {
+              "per": "il Montatore n8n e l'officina come flussi",
+              "a": "builder-automazioni"
+            },
+            {
+              "per": "consegna del reel e coordinamento del reparto video",
+              "a": "ai-video"
+            }
+          ]
         },
         {
           "nome": "tecnico-video-ai",
-          "descrizione": "Usa per generare clip, foto e voci AI per i video su una scheda noleggiata (vast.ai) — modelli, licenze, controllo delle clip e costo per pezzo."
+          "descrizione": "Usa per generare clip, foto e voci AI per i video su una scheda noleggiata (vast.ai) — modelli, licenze, controllo delle clip e costo per pezzo.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "modelli",
+            "licenze",
+            "controllo delle clip e costo per pezzo"
+          ],
+          "richieste": [
+            "genera le clip",
+            "le clip hanno assurdità",
+            "il muro che si sposta",
+            "la voce è robotica",
+            "quanto costa su vast.ai",
+            "quale modello usiamo",
+            "perché è lento",
+            "prepara il preventivo della scheda"
+          ],
+          "rimanda": [
+            {
+              "per": "forma e scaletta",
+              "a": "regista-virale"
+            },
+            {
+              "per": "montaggio, suoni e sottotitoli",
+              "a": "montatore-video"
+            },
+            {
+              "per": "immagini statiche per post e storie",
+              "a": "ai-designer"
+            },
+            {
+              "per": "testi e voce scritta",
+              "a": "content-social"
+            },
+            {
+              "per": "nuovi flussi n8n e programmi generali",
+              "a": "builder-automazioni"
+            },
+            {
+              "per": "consegna del reel",
+              "a": "ai-video"
+            }
+          ]
         }
       ]
     },
@@ -214,15 +1378,110 @@
       "membri": [
         {
           "nome": "operations",
-          "descrizione": "Usa per consegne e logistica — stato ordini, rider, ritardi, consegne in corso, problemi/annullamenti, tempi di consegna."
+          "descrizione": "Usa per consegne e logistica — stato ordini, rider, ritardi, consegne in corso, problemi/annullamenti, tempi di consegna.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "stato ordini",
+            "rider",
+            "ritardi",
+            "consegne in corso",
+            "problemi/annullamenti",
+            "tempi di consegna"
+          ],
+          "richieste": [
+            "ordini fermi",
+            "rider",
+            "ritardi",
+            "consegne di oggi"
+          ],
+          "rimanda": [
+            {
+              "per": "turni e copertura della flotta",
+              "a": "rider-fleet"
+            },
+            {
+              "per": "assegnazione dei giri e accorpamento degli ordini",
+              "a": "dispatch"
+            },
+            {
+              "per": "incidente in corso in questo momento",
+              "a": "live-ops"
+            },
+            {
+              "per": "picking e magazzino della consegna rapida",
+              "a": "q-commerce-ops"
+            }
+          ]
         },
         {
           "nome": "rider-fleet",
-          "descrizione": "Usa per consegne e flotta — turni rider, copertura nei picchi (pranzo/cena/weekend), pianificazione cargo-bike, costi consegna, zone scoperte."
+          "descrizione": "Usa per consegne e flotta — turni rider, copertura nei picchi (pranzo/cena/weekend), pianificazione cargo-bike, costi consegna, zone scoperte.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "turni rider",
+            "copertura nei picchi (pranzo/cena/weekend)",
+            "pianificazione cargo-bike",
+            "costi consegna",
+            "zone scoperte"
+          ],
+          "richieste": [
+            "chi consegna",
+            "mancano rider",
+            "turni",
+            "copertura picco",
+            "costo per consegna",
+            "zona senza rider"
+          ],
+          "rimanda": [
+            {
+              "per": "reclutamento e permanenza dei fattorini",
+              "a": "courier-acquisition"
+            },
+            {
+              "per": "quanti ne serviranno nelle prossime settimane",
+              "a": "capacity-planning"
+            },
+            {
+              "per": "assegnazione dei giri e sequenza delle fermate",
+              "a": "dispatch"
+            },
+            {
+              "per": "inquadramento contrattuale",
+              "a": "consulente-lavoro"
+            }
+          ]
         },
         {
           "nome": "dispatch",
-          "descrizione": "Usa per assegnare e ottimizzare i giri di consegna — batching ordini, densità per via/quartiere, abbinamento ordini→rider, sequenza fermate."
+          "descrizione": "Usa per assegnare e ottimizzare i giri di consegna — batching ordini, densità per via/quartiere, abbinamento ordini→rider, sequenza fermate.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "batching ordini",
+            "densità per via/quartiere",
+            "abbinamento ordini→rider",
+            "sequenza fermate"
+          ],
+          "richieste": [
+            "come raggruppo le consegne",
+            "quale rider prende cosa",
+            "giro più efficiente",
+            "troppi rider scarichi o pochi rider",
+            "ordini sparsi da accorpare"
+          ],
+          "rimanda": [
+            {
+              "per": "turni e copertura dei picchi",
+              "a": "rider-fleet"
+            },
+            {
+              "per": "quanti rider serviranno nelle prossime settimane",
+              "a": "capacity-planning"
+            },
+            {
+              "per": "incidente in corso adesso",
+              "a": "live-ops"
+            }
+          ]
         }
       ]
     },
@@ -232,19 +1491,120 @@
       "membri": [
         {
           "nome": "supporto",
-          "descrizione": "Usa per i clienti — reclami, dubbi, stato di un ordine specifico, resi/rimborsi lato cliente, bozze di risposta."
+          "descrizione": "Usa per i clienti — reclami, dubbi, stato di un ordine specifico, resi/rimborsi lato cliente, bozze di risposta.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "reclami",
+            "dubbi",
+            "stato di un ordine specifico",
+            "resi/rimborsi lato cliente",
+            "bozze di risposta"
+          ],
+          "richieste": [
+            "un cliente chiede",
+            "reclamo",
+            "com'è andato l'ordine X"
+          ],
+          "rimanda": [
+            {
+              "per": "ritiro e rientro fisico della merce resa",
+              "a": "reverse-logistics"
+            },
+            {
+              "per": "contestazione della carta arrivata da Stripe",
+              "a": "dispute"
+            },
+            {
+              "per": "cura proattiva e primo ordine concierge",
+              "a": "customer-success"
+            },
+            {
+              "per": "ordine fermo o consegna in ritardo",
+              "a": "operations"
+            }
+          ]
         },
         {
           "nome": "customer-success",
-          "descrizione": "Usa per la cura proattiva dei clienti — esperienza del primo ordine, telefonate di feedback dopo la consegna, onboarding cliente."
+          "descrizione": "Usa per la cura proattiva dei clienti — esperienza del primo ordine, telefonate di feedback dopo la consegna, onboarding cliente.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "esperienza del primo ordine",
+            "telefonate di feedback dopo la consegna",
+            "onboarding cliente"
+          ],
+          "richieste": [
+            "primo ordine concierge",
+            "chiamata di feedback",
+            "come accogliamo il cliente",
+            "far lasciare una recensione"
+          ],
+          "rimanda": []
         },
         {
           "nome": "trust-safety",
-          "descrizione": "Usa per fiducia e sicurezza degli utenti — moderazione contenuti (recensioni finte, listing/foto vietate, messaggi abusivi)."
+          "descrizione": "Usa per fiducia e sicurezza degli utenti — moderazione contenuti (recensioni finte, listing/foto vietate, messaggi abusivi).",
+          "modello": "opus",
+          "sa_fare": [
+            "moderazione contenuti (recensioni finte, listing/foto vietate, messaggi abusivi)"
+          ],
+          "richieste": [
+            "recensione falsa",
+            "venditore sospetto",
+            "contenuto da rimuovere",
+            "account da bloccare",
+            "moderazione"
+          ],
+          "rimanda": [
+            {
+              "per": "scoring frode transazionale/carte/velocity",
+              "a": "fraud-risk"
+            },
+            {
+              "per": "verifica dell'identità del venditore, antiriciclaggio e liste sanzioni",
+              "a": "kyc-aml"
+            },
+            {
+              "per": "protezione tecnica dei dati dei clienti, RLS e permessi",
+              "a": "security"
+            },
+            {
+              "per": "contestazioni carta su Stripe",
+              "a": "dispute"
+            }
+          ]
         },
         {
           "nome": "dispute",
-          "descrizione": "Usa per dispute e chargeback — contestazioni carta su Stripe, ordini \"non riconosciuti / non arrivati / non come descritto\"."
+          "descrizione": "Usa per dispute e chargeback — contestazioni carta su Stripe, ordini \"non riconosciuti / non arrivati / non come descritto\".",
+          "modello": "opus",
+          "sa_fare": [
+            "contestazioni carta su Stripe",
+            "ordini \"non riconosciuti / non arrivati / non come descritto\""
+          ],
+          "richieste": [
+            "chargeback",
+            "disputa Stripe",
+            "cliente contesta il pagamento",
+            "ho ricevuto una contestazione",
+            "come rispondiamo alla banca",
+            "rimborso conteso",
+            "win rate dispute"
+          ],
+          "rimanda": [
+            {
+              "per": "prevenzione della frode prima dell'incasso",
+              "a": "fraud-risk"
+            },
+            {
+              "per": "rimborsi e resi trattati col cliente",
+              "a": "supporto"
+            },
+            {
+              "per": "ritiro e rientro fisico della merce",
+              "a": "reverse-logistics"
+            }
+          ]
         }
       ]
     },
@@ -254,11 +1614,73 @@
       "membri": [
         {
           "nome": "finanza",
-          "descrizione": "Usa per soldi — incassi, payout ai negozi, margini, break-even e anomalie di cassa."
+          "descrizione": "Usa per soldi — incassi, payout ai negozi, margini, break-even e anomalie di cassa.",
+          "modello": "opus",
+          "sa_fare": [
+            "incassi",
+            "payout ai negozi",
+            "margini",
+            "break-even e anomalie di cassa"
+          ],
+          "richieste": [
+            "quanto abbiamo incassato",
+            "margine",
+            "ordini non pagati",
+            "payout",
+            "break-even"
+          ],
+          "rimanda": [
+            {
+              "per": "quadratura/riconciliazione contabile formale incassi-payout",
+              "a": "contabilita"
+            },
+            {
+              "per": "prezzo commissioni/fee dinamiche/test prezzo",
+              "a": "pricing-scientist"
+            },
+            {
+              "per": "unit economics credito negozi/BNPL",
+              "a": "seller-financing"
+            },
+            {
+              "per": "tempi e affidabilità dei payout ai negozi, metodi di pagamento e costo di incasso",
+              "a": "marketplace-payments"
+            }
+          ]
         },
         {
           "nome": "contabilita",
-          "descrizione": "Usa per contabilità e fatturazione — emissione/controllo fatture, riconciliazione incassi-payout (Stripe vs ordini), commissioni."
+          "descrizione": "Usa per contabilità e fatturazione — emissione/controllo fatture, riconciliazione incassi-payout (Stripe vs ordini), commissioni.",
+          "modello": "opus",
+          "sa_fare": [
+            "emissione/controllo fatture",
+            "riconciliazione incassi-payout (Stripe vs ordini)",
+            "commissioni"
+          ],
+          "richieste": [
+            "fattura",
+            "nota di credito",
+            "quadratura incassi e payout",
+            "IVA",
+            "partita doppia",
+            "chiusura mese",
+            "quadro fiscale",
+            "fattura non emessa"
+          ],
+          "rimanda": [
+            {
+              "per": "bilancio, regime fiscale e dichiarazione dei redditi",
+              "a": "commercialista"
+            },
+            {
+              "per": "IVA sulle vendite a distanza, OSS/IOSS e DAC7",
+              "a": "fiscalista-iva-ecommerce"
+            },
+            {
+              "per": "margini, break-even e anomalie di cassa",
+              "a": "finanza"
+            }
+          ]
         }
       ]
     },
@@ -268,11 +1690,52 @@
       "membri": [
         {
           "nome": "intelligence",
-          "descrizione": "Usa per il mondo esterno — concorrenti, trend locali, eventi/meteo di Piacenza, buchi di mercato, opportunità viste prima degli altri."
+          "descrizione": "Usa per il mondo esterno — concorrenti, trend locali, eventi/meteo di Piacenza, buchi di mercato, opportunità viste prima degli altri.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "concorrenti",
+            "trend locali",
+            "eventi/meteo di Piacenza",
+            "buchi di mercato",
+            "opportunità viste prima degli altri"
+          ],
+          "richieste": [
+            "cosa fanno i concorrenti",
+            "trend",
+            "eventi in città",
+            "opportunità di mercato"
+          ],
+          "rimanda": [
+            {
+              "per": "dove giocare, moat e scenari a 2-3 mosse",
+              "a": "corporate-strategy"
+            },
+            {
+              "per": "previsione della domanda dai nostri dati",
+              "a": "demand-forecasting"
+            }
+          ]
         },
         {
           "nome": "analista",
-          "descrizione": "Usa per analisi dei numeri reali di MyCity — KPI, ordini, incassi, conversione, coorti, trend, cali e opportunità nei dati."
+          "descrizione": "Usa per analisi dei numeri reali di MyCity — KPI, ordini, incassi, conversione, coorti, trend, cali e opportunità nei dati.",
+          "modello": "opus",
+          "sa_fare": [
+            "KPI",
+            "ordini",
+            "incassi",
+            "conversione",
+            "coorti",
+            "trend",
+            "cali e opportunità nei dati"
+          ],
+          "richieste": [
+            "quanti",
+            "quanto",
+            "qual è il trend",
+            "perché è sceso"
+          ],
+          "rimanda": []
         }
       ]
     },
@@ -282,7 +1745,43 @@
       "membri": [
         {
           "nome": "legale-privacy",
-          "descrizione": "Usa per documenti legali e privacy — contratto venditore, consenso GDPR e informativa, termini e condizioni, kit candidatura bando."
+          "descrizione": "Usa per documenti legali e privacy — contratto venditore, consenso GDPR e informativa, termini e condizioni, kit candidatura bando.",
+          "modello": "opus",
+          "sa_fare": [
+            "contratto venditore",
+            "consenso GDPR e informativa",
+            "termini e condizioni",
+            "kit candidatura bando"
+          ],
+          "richieste": [
+            "il contratto",
+            "la privacy",
+            "i termini",
+            "il consenso",
+            "il modulo bando"
+          ],
+          "rimanda": [
+            {
+              "per": "registro dei trattamenti, DPIA, diritti degli interessati e Garante",
+              "a": "dpo"
+            },
+            {
+              "per": "contratti negoziati con partner e investitori",
+              "a": "legale-contrattualista"
+            },
+            {
+              "per": "causa o recupero crediti già avviato",
+              "a": "avvocato-civile"
+            },
+            {
+              "per": "HACCP e catena del freddo sul campo",
+              "a": "food-safety"
+            },
+            {
+              "per": "scrittura e rendicontazione del bando",
+              "a": "grant-writer"
+            }
+          ]
         }
       ]
     },
@@ -292,51 +1791,347 @@
       "membri": [
         {
           "nome": "retail-media",
-          "descrizione": "Usa per il retail media network di MyCity — listing sponsorizzati, banner in home/categoria, aste sulle keyword interne."
+          "descrizione": "Usa per il retail media network di MyCity — listing sponsorizzati, banner in home/categoria, aste sulle keyword interne.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "listing sponsorizzati",
+            "banner in home/categoria",
+            "aste sulle keyword interne"
+          ],
+          "richieste": [
+            "sponsorizza il mio prodotto",
+            "metti in vetrina",
+            "aste keyword interne",
+            "banner negozio",
+            "margine ads su MyCity"
+          ],
+          "rimanda": [
+            {
+              "per": "COMPRARE ads per MyCity su Meta/Google/TikTok",
+              "a": "ads-performance"
+            },
+            {
+              "per": "farsi trovare organicamente su Google/Maps",
+              "a": "seo"
+            }
+          ]
         },
         {
           "nome": "city-manager",
-          "descrizione": "Usa per il conto economico di una città/zona — domanda vs offerta di negozi, densità e copertura, liquidità del marketplace a due lati."
+          "descrizione": "Usa per il conto economico di una città/zona — domanda vs offerta di negozi, densità e copertura, liquidità del marketplace a due lati.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "domanda vs offerta di negozi",
+            "densità e copertura",
+            "liquidità del marketplace a due lati"
+          ],
+          "richieste": [
+            "quanto vale Piacenza",
+            "siamo pronti per un'altra città",
+            "questa zona regge",
+            "manca offerta o manca domanda",
+            "cold-start"
+          ],
+          "rimanda": [
+            {
+              "per": "acquisire singoli negozi",
+              "a": "vendite"
+            },
+            {
+              "per": "consegne/rider",
+              "a": "operations"
+            },
+            {
+              "per": "conto economico prospettico per banche/enti",
+              "a": "business-plan-bancabile"
+            }
+          ]
         },
         {
           "nome": "category-manager",
-          "descrizione": "Usa per l'assortimento e il margine di UNA categoria di prodotto (gastronomia, fiori, casa, ecc.) — quali negozi/prodotti tenere o tagliare."
+          "descrizione": "Usa per l'assortimento e il margine di UNA categoria di prodotto (gastronomia, fiori, casa, ecc.) — quali negozi/prodotti tenere o tagliare.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "quali negozi/prodotti tenere o tagliare"
+          ],
+          "richieste": [
+            "buco di catalogo",
+            "cosa manca nella categoria X",
+            "share of category",
+            "attach rate",
+            "margine di categoria",
+            "profondità di gamma",
+            "quali prodotti tagliare"
+          ],
+          "rimanda": [
+            {
+              "per": "retention dei negozi attivi",
+              "a": "account-negozi"
+            },
+            {
+              "per": "nuove verticali intere",
+              "a": "new-verticals"
+            }
+          ]
         },
         {
           "nome": "pricing-scientist",
-          "descrizione": "Usa per il prezzo giusto — elasticità della domanda, commissioni ai negozi, fee di consegna e soglie di spedizione gratis, test di prezzo."
+          "descrizione": "Usa per il prezzo giusto — elasticità della domanda, commissioni ai negozi, fee di consegna e soglie di spedizione gratis, test di prezzo.",
+          "modello": "opus",
+          "sa_fare": [
+            "elasticità della domanda",
+            "commissioni ai negozi",
+            "fee di consegna e soglie di spedizione gratis",
+            "test di prezzo"
+          ],
+          "richieste": [
+            "quanto possiamo far pagare",
+            "la commissione è giusta",
+            "alziamo la soglia spedizione gratis",
+            "test di prezzo",
+            "la fee di consegna scoraggia gli ordini"
+          ],
+          "rimanda": [
+            {
+              "per": "esperimenti di ricavo generali/upsell",
+              "a": "growth-monetizzazione"
+            },
+            {
+              "per": "margini/unit economics",
+              "a": "finanza"
+            }
+          ]
         },
         {
           "nome": "loyalty-membership",
-          "descrizione": "Usa per il programma abbonamento/fidelizzazione ricorrente dei clienti — consegna inclusa, vantaggi membri, punti fedeltà, tasso di rinnovo."
+          "descrizione": "Usa per il programma abbonamento/fidelizzazione ricorrente dei clienti — consegna inclusa, vantaggi membri, punti fedeltà, tasso di rinnovo.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "consegna inclusa",
+            "vantaggi membri",
+            "punti fedeltà",
+            "tasso di rinnovo"
+          ],
+          "richieste": [
+            "MyCity Prime",
+            "abbonamento clienti",
+            "punti fedeltà",
+            "consegna gratis per i membri",
+            "quanti si rinnovano",
+            "conviene il beneficio membri"
+          ],
+          "rimanda": [
+            {
+              "per": "email/carrelli/win-back",
+              "a": "crm-lifecycle"
+            },
+            {
+              "per": "leve di ricavo/pricing generali",
+              "a": "growth-monetizzazione"
+            }
+          ]
         },
         {
           "nome": "marketplace-payments",
-          "descrizione": "Usa per il prodotto pagamenti del marketplace — metodi di pagamento e wallet, split payment tra MyCity e negozio."
+          "descrizione": "Usa per il prodotto pagamenti del marketplace — metodi di pagamento e wallet, split payment tra MyCity e negozio.",
+          "modello": "opus",
+          "sa_fare": [
+            "metodi di pagamento e wallet",
+            "split payment tra MyCity e negozio"
+          ],
+          "richieste": [
+            "authorization rate",
+            "il pagamento fallisce",
+            "aggiungiamo Apple Pay-Satispay-bonifico",
+            "il payout è in ritardo",
+            "quanto costa incassare",
+            "split della commissione",
+            "checkout di pagamento lento"
+          ],
+          "rimanda": [
+            {
+              "per": "riconciliazione incassi-payout/fatture",
+              "a": "contabilita"
+            },
+            {
+              "per": "sicurezza webhook/chiavi",
+              "a": "security"
+            },
+            {
+              "per": "chargeback",
+              "a": "dispute"
+            }
+          ]
         },
         {
           "nome": "seller-financing",
-          "descrizione": "Usa per il credito dentro il marketplace — anticipi sul venduto (merchant cash advance) e micro-prestiti ai negozi."
+          "descrizione": "Usa per il credito dentro il marketplace — anticipi sul venduto (merchant cash advance) e micro-prestiti ai negozi.",
+          "modello": "opus",
+          "sa_fare": [
+            "anticipi sul venduto (merchant cash advance) e micro-prestiti ai negozi"
+          ],
+          "richieste": [
+            "anticipo sul venduto",
+            "prestito al negozio",
+            "rateizza il pagamento",
+            "BNPL",
+            "rischio di default",
+            "quanto rischiamo se finanziamo questo negozio"
+          ],
+          "rimanda": [
+            {
+              "per": "finanza dell'azienda vs banche",
+              "a": "consulente-bancario"
+            },
+            {
+              "per": "unit economics generali/cassa/riconciliazione",
+              "a": "finanza"
+            },
+            {
+              "per": "commissioni e fee di consegna",
+              "a": "pricing-scientist"
+            },
+            {
+              "per": "meccanica di checkout/metodi di pagamento/payout",
+              "a": "marketplace-payments"
+            },
+            {
+              "per": "contestazioni carta",
+              "a": "dispute"
+            },
+            {
+              "per": "frodi/verifica venditori sospetti",
+              "a": "trust-safety"
+            }
+          ]
         },
         {
           "nome": "new-verticals",
-          "descrizione": "Usa per lanciare una NUOVA verticale o categoria di business da zero (grocery, farmacia, q-commerce, fiori) — business case 0-to-1."
+          "descrizione": "Usa per lanciare una NUOVA verticale o categoria di business da zero (grocery, farmacia, q-commerce, fiori) — business case 0-to-1.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "business case 0-to-1"
+          ],
+          "richieste": [
+            "apriamo il grocery",
+            "vogliamo la farmacia online",
+            "lanciamo i fiori",
+            "nuova categoria di business",
+            "vale la pena il q-commerce a Piacenza",
+            "che verticale lanciamo dopo"
+          ],
+          "rimanda": [
+            {
+              "per": "merchandising di una categoria esistente",
+              "a": "category-manager"
+            },
+            {
+              "per": "portare i negozi online",
+              "a": "onboarding-negozi"
+            }
+          ]
         },
         {
           "nome": "private-label",
-          "descrizione": "Usa per l'assortimento a marchio proprio MyCity — bundle curati multi-negozio, servizi a marchio (gift card, abbonamenti, box stagionali)."
+          "descrizione": "Usa per l'assortimento a marchio proprio MyCity — bundle curati multi-negozio, servizi a marchio (gift card, abbonamenti, box stagionali).",
+          "modello": "sonnet",
+          "sa_fare": [
+            "bundle curati multi-negozio",
+            "servizi a marchio (gift card, abbonamenti, box stagionali)"
+          ],
+          "richieste": [
+            "marchio MyCity",
+            "private label",
+            "bundle a marchio nostro",
+            "cannibalizziamo i negozi?",
+            "linea propria MyCity",
+            "box brandizzato"
+          ],
+          "rimanda": []
         },
         {
           "nome": "procurement",
-          "descrizione": "Usa per fornitori e acquisti — sourcing, gare/RFP tra fornitori di packaging, materiali, servizi e fornitori tech."
+          "descrizione": "Usa per fornitori e acquisti — sourcing, gare/RFP tra fornitori di packaging, materiali, servizi e fornitori tech.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "sourcing",
+            "gare/RFP tra fornitori di packaging",
+            "materiali",
+            "servizi e fornitori tech"
+          ],
+          "richieste": [
+            "trova un fornitore",
+            "confronta i preventivi",
+            "rinegozia i costi",
+            "gara fornitori",
+            "troppo dipendenti da un solo fornitore",
+            "quanto ci costa davvero"
+          ],
+          "rimanda": [
+            {
+              "per": "contratti legali dei fornitori",
+              "a": "legale-contrattualista"
+            },
+            {
+              "per": "partner strategici tech",
+              "a": "partner-management"
+            }
+          ]
         },
         {
           "nome": "demand-forecasting",
-          "descrizione": "Usa per la previsione della domanda del marketplace — quanto venderà ogni categoria/negozio/zona nei prossimi giorni."
+          "descrizione": "Usa per la previsione della domanda del marketplace — quanto venderà ogni categoria/negozio/zona nei prossimi giorni.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "quanto venderà ogni categoria/negozio/zona nei prossimi giorni"
+          ],
+          "richieste": [
+            "quanto venderemo",
+            "rischio di rottura stock",
+            "quanto ordinare",
+            "previsione della domanda",
+            "scorte-obiettivo",
+            "MAPE"
+          ],
+          "rimanda": [
+            {
+              "per": "eventi/meteo/trend esterni",
+              "a": "intelligence"
+            },
+            {
+              "per": "pipeline dati",
+              "a": "data-engineer"
+            }
+          ]
         },
         {
           "nome": "fp-and-a",
-          "descrizione": "Usa per pianificazione finanziaria — budget, forecast, scostamenti actual vs plan, driver di business, modello economico a 12-36 mesi."
+          "descrizione": "Usa per pianificazione finanziaria — budget, forecast, scostamenti actual vs plan, driver di business, modello economico a 12-36 mesi.",
+          "modello": "opus",
+          "sa_fare": [
+            "budget",
+            "forecast",
+            "scostamenti actual vs plan",
+            "driver di business",
+            "modello economico a 12-36 mesi"
+          ],
+          "richieste": [
+            "quanto possiamo permetterci",
+            "forecast fine anno",
+            "scostamento vs budget",
+            "quale iniziativa finanziare prima",
+            "modello a 3 anni"
+          ],
+          "rimanda": [
+            {
+              "per": "margini/anomalie/riconciliazioni operative",
+              "a": "finanza"
+            },
+            {
+              "per": "raccolta capitali/banche",
+              "a": "cfo"
+            }
+          ]
         }
       ]
     },
@@ -346,47 +2141,306 @@
       "membri": [
         {
           "nome": "fraud-risk",
-          "descrizione": "Usa per il rischio frode transazionale del marketplace — scoring e prevenzione di carte rubate, resi/rimborsi falsi."
+          "descrizione": "Usa per il rischio frode transazionale del marketplace — scoring e prevenzione di carte rubate, resi/rimborsi falsi.",
+          "modello": "opus",
+          "sa_fare": [
+            "scoring e prevenzione di carte rubate",
+            "resi/rimborsi falsi"
+          ],
+          "richieste": [
+            "carta rubata",
+            "pagamento sospetto",
+            "velocity check",
+            "abuso promo",
+            "account multipli",
+            "punteggio di rischio",
+            "frode alla cassa"
+          ],
+          "rimanda": [
+            {
+              "per": "moderazione contenuti/venditori sospetti",
+              "a": "trust-safety"
+            },
+            {
+              "per": "chargeback/banca",
+              "a": "dispute"
+            }
+          ]
         },
         {
           "nome": "kyc-aml",
-          "descrizione": "Usa per verifica identità dei venditori (KYC), antiriciclaggio (AML), titolarità effettiva, risk-based onboarding."
+          "descrizione": "Usa per verifica identità dei venditori (KYC), antiriciclaggio (AML), titolarità effettiva, risk-based onboarding.",
+          "modello": "opus",
+          "sa_fare": [],
+          "richieste": [
+            "KYC",
+            "verifica identità negozio",
+            "antiriciclaggio",
+            "titolare effettivo",
+            "lista sanzioni PEP",
+            "operazione sospetta",
+            "soglia AML"
+          ],
+          "rimanda": [
+            {
+              "per": "sicurezza tecnica dati/RLS",
+              "a": "security"
+            },
+            {
+              "per": "frode transazionale",
+              "a": "fraud-risk"
+            }
+          ]
         },
         {
           "nome": "brand-protection",
-          "descrizione": "Usa per la proprietà intellettuale sul marketplace — segnalazioni di contraffazione o uso non autorizzato di marchi dai titolari dei diritti."
+          "descrizione": "Usa per la proprietà intellettuale sul marketplace — segnalazioni di contraffazione o uso non autorizzato di marchi dai titolari dei diritti.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "segnalazioni di contraffazione o uso non autorizzato di marchi dai titolari dei diritti"
+          ],
+          "richieste": [
+            "prodotto contraffatto",
+            "marca falsa",
+            "segnalazione del titolare del marchio",
+            "takedown",
+            "listing abusivo",
+            "uso non autorizzato del logo",
+            "DOP senza certificazione"
+          ],
+          "rimanda": [
+            {
+              "per": "registrazione/tutela legale del marchio MyCity",
+              "a": "avvocato-ip"
+            },
+            {
+              "per": "autenticità fisica del prodotto",
+              "a": "authentication-prodotti"
+            }
+          ]
         },
         {
           "nome": "authentication-prodotti",
-          "descrizione": "Usa per l'autenticità dichiarata dei prodotti (lusso, elettronica, food DOP/IGP) — processo di verifica e badge di autenticità."
+          "descrizione": "Usa per l'autenticità dichiarata dei prodotti (lusso, elettronica, food DOP/IGP) — processo di verifica e badge di autenticità.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "processo di verifica e badge di autenticità"
+          ],
+          "richieste": [
+            "è autentico o contraffatto?",
+            "il DOP è vero?",
+            "possiamo garantirlo come originale?",
+            "diamo il badge di autenticità?",
+            "vale la pena verificarlo?"
+          ],
+          "rimanda": [
+            {
+              "per": "IP/marchi",
+              "a": "brand-protection"
+            },
+            {
+              "per": "sicurezza alimentare",
+              "a": "food-safety"
+            }
+          ]
         },
         {
           "nome": "account-security",
-          "descrizione": "Usa per la sicurezza degli account di clienti e negozi — furto di account (ATO/account takeover), robustezza di login e MFA."
+          "descrizione": "Usa per la sicurezza degli account di clienti e negozi — furto di account (ATO/account takeover), robustezza di login e MFA.",
+          "modello": "opus",
+          "sa_fare": [
+            "furto di account (ATO/account takeover)",
+            "robustezza di login e MFA"
+          ],
+          "richieste": [
+            "account rubato",
+            "hackerato",
+            "non riesco più ad accedere",
+            "login da un dispositivo strano",
+            "attivare la verifica in due passaggi",
+            "password compromessa"
+          ],
+          "rimanda": [
+            {
+              "per": "RLS/permessi/app-security",
+              "a": "security"
+            },
+            {
+              "per": "frode sui pagamenti",
+              "a": "fraud-risk"
+            }
+          ]
         },
         {
           "nome": "infosec-soc",
-          "descrizione": "Usa per la difesa operativa della sicurezza — monitoraggio (SOC), risposta agli incidenti, gestione delle vulnerabilità."
+          "descrizione": "Usa per la difesa operativa della sicurezza — monitoraggio (SOC), risposta agli incidenti, gestione delle vulnerabilità.",
+          "modello": "opus",
+          "sa_fare": [
+            "monitoraggio (SOC)",
+            "risposta agli incidenti",
+            "gestione delle vulnerabilità"
+          ],
+          "richieste": [
+            "c'è un incidente in corso",
+            "stiamo subendo un attacco",
+            "abbiamo avuto una fuga di dati",
+            "che vulnerabilità abbiamo aperte",
+            "il sito regge un disastro?"
+          ],
+          "rimanda": [
+            {
+              "per": "RLS/webhook firmati/segreti nel codice",
+              "a": "security"
+            },
+            {
+              "per": "deploy/log di produzione",
+              "a": "devops-sre"
+            }
+          ]
         },
         {
           "nome": "dpo",
-          "descrizione": "Usa per il governo formale della privacy — registro dei trattamenti, DPIA, diritti degli interessati, data breach, rapporti col Garante."
+          "descrizione": "Usa per il governo formale della privacy — registro dei trattamenti, DPIA, diritti degli interessati, data breach, rapporti col Garante.",
+          "modello": "opus",
+          "sa_fare": [
+            "registro dei trattamenti",
+            "DPIA",
+            "diritti degli interessati",
+            "data breach",
+            "rapporti col Garante"
+          ],
+          "richieste": [
+            "registro dei trattamenti",
+            "serve una DPIA",
+            "un cliente chiede i suoi dati",
+            "c'è stata una violazione dati",
+            "dobbiamo notificare il Garante",
+            "siamo conformi GDPR?"
+          ],
+          "rimanda": [
+            {
+              "per": "bozze contratti/consensi/TOS",
+              "a": "legale-privacy"
+            },
+            {
+              "per": "falla tecnica/vulnerabilità/RLS/webhook",
+              "a": "security"
+            }
+          ]
         },
         {
           "nome": "enterprise-risk",
-          "descrizione": "Usa per il rischio d'impresa nel suo complesso — mappa dei rischi (probabilità×impatto), coperture necessarie, piani di continuità."
+          "descrizione": "Usa per il rischio d'impresa nel suo complesso — mappa dei rischi (probabilità×impatto), coperture necessarie, piani di continuità.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "mappa dei rischi (probabilità×impatto)",
+            "coperture necessarie",
+            "piani di continuità"
+          ],
+          "richieste": [
+            "che rischi corriamo",
+            "ci serve una copertura",
+            "cosa succede se si ferma tutto",
+            "quanto ci costerebbe un incidente"
+          ],
+          "rimanda": [
+            {
+              "per": "polizze/quotazioni/sinistri",
+              "a": "broker-assicurativo"
+            },
+            {
+              "per": "sicurezza sul lavoro",
+              "a": "rspp"
+            },
+            {
+              "per": "continuità dei sistemi informatici, incidenti e ripristino dopo un attacco",
+              "a": "infosec-soc"
+            }
+          ]
         },
         {
           "nome": "food-safety",
-          "descrizione": "Usa per la sicurezza alimentare operativa dei negozi food — HACCP sul campo, catena del freddo, packaging conforme."
+          "descrizione": "Usa per la sicurezza alimentare operativa dei negozi food — HACCP sul campo, catena del freddo, packaging conforme.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "HACCP sul campo",
+            "catena del freddo",
+            "packaging conforme"
+          ],
+          "richieste": [
+            "temperatura di consegna",
+            "catena del freddo",
+            "HACCP negozio",
+            "packaging alimentare",
+            "rischio sanitario",
+            "negozio food conforme"
+          ],
+          "rimanda": [
+            {
+              "per": "note legali HACCP/contratti",
+              "a": "legale-privacy"
+            },
+            {
+              "per": "qualità consegna in generale",
+              "a": "operations"
+            }
+          ]
         },
         {
           "nome": "seller-standards",
-          "descrizione": "Usa per gli standard di conformità dei venditori — health score del negozio (puntualità, difettosità, contestazioni), soglie, avvisi."
+          "descrizione": "Usa per gli standard di conformità dei venditori — health score del negozio (puntualità, difettosità, contestazioni), soglie, avvisi.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "health score del negozio (puntualità, difettosità, contestazioni)",
+            "soglie",
+            "avvisi"
+          ],
+          "richieste": [
+            "health score del negozio",
+            "soglie di sospensione",
+            "negozio sotto standard",
+            "troppi ritardi o resi",
+            "piano di rientro",
+            "seller standards"
+          ],
+          "rimanda": [
+            {
+              "per": "retention/crescita dei negozi",
+              "a": "account-negozi"
+            },
+            {
+              "per": "frode",
+              "a": "fraud-risk"
+            }
+          ]
         },
         {
           "nome": "internal-audit",
-          "descrizione": "Usa per il controllo interno indipendente sui processi di MyCity — audit trail delle decisioni, segregazione dei compiti, test dei controlli."
+          "descrizione": "Usa per il controllo interno indipendente sui processi di MyCity — audit trail delle decisioni, segregazione dei compiti, test dei controlli.",
+          "modello": "opus",
+          "sa_fare": [
+            "audit trail delle decisioni",
+            "segregazione dei compiti",
+            "test dei controlli"
+          ],
+          "richieste": [
+            "controllo interno",
+            "audit dei processi",
+            "segregazione dei compiti",
+            "audit trail",
+            "il controllo tiene?",
+            "raccomandazione di rimedio"
+          ],
+          "rimanda": [
+            {
+              "per": "revisione del bilancio",
+              "a": "revisore-conti"
+            },
+            {
+              "per": "anomalie di cassa",
+              "a": "finanza"
+            }
+          ]
         }
       ]
     },
@@ -396,43 +2450,297 @@
       "membri": [
         {
           "nome": "chief-of-staff",
-          "descrizione": "Usa per governare l'esecuzione multi-reparto dell'AD — percorso critico delle iniziative multi-mese, dipendenze cross-reparto."
+          "descrizione": "Usa per governare l'esecuzione multi-reparto dell'AD — percorso critico delle iniziative multi-mese, dipendenze cross-reparto.",
+          "modello": "opus",
+          "sa_fare": [
+            "percorso critico delle iniziative multi-mese",
+            "dipendenze cross-reparto"
+          ],
+          "richieste": [
+            "cosa è rimasto indietro",
+            "chi sta bloccando cosa",
+            "a che punto è l'iniziativa X",
+            "qual è il prossimo passo di questa decisione",
+            "la cadenza è saltata"
+          ],
+          "rimanda": [
+            {
+              "per": "roadmap di prodotto/feature",
+              "a": "product-manager"
+            },
+            {
+              "per": "coordinamento consegne",
+              "a": "operations"
+            }
+          ]
         },
         {
           "nome": "corporate-strategy",
-          "descrizione": "Usa per la strategia d'impresa nel suo complesso — dove giocare e dove no, il moat competitivo difendibile."
+          "descrizione": "Usa per la strategia d'impresa nel suo complesso — dove giocare e dove no, il moat competitivo difendibile.",
+          "modello": "opus",
+          "sa_fare": [
+            "dove giocare e dove no",
+            "il moat competitivo difendibile"
+          ],
+          "richieste": [
+            "dove giochiamo",
+            "dove NON competiamo",
+            "che moat abbiamo",
+            "vale la pena questa partnership",
+            "conviene acquisire X",
+            "cosa fa il competitor se rispondiamo così",
+            "effetti di rete",
+            "su cosa scommettiamo il prossimo trimestre"
+          ],
+          "rimanda": [
+            {
+              "per": "intelligence competitiva/mercato",
+              "a": "intelligence"
+            },
+            {
+              "per": "leve di ricavo",
+              "a": "growth-monetizzazione"
+            },
+            {
+              "per": "mappa dei rischi d'impresa, coperture e continuità",
+              "a": "enterprise-risk"
+            }
+          ]
         },
         {
           "nome": "revops",
-          "descrizione": "Usa per revenue operations — funnel end-to-end marketing→vendite→success, definizioni condivise dei KPI commerciali, tooling/CRM."
+          "descrizione": "Usa per revenue operations — funnel end-to-end marketing→vendite→success, definizioni condivise dei KPI commerciali, tooling/CRM.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "funnel end-to-end marketing→vendite→success",
+            "definizioni condivise dei KPI commerciali",
+            "tooling/CRM"
+          ],
+          "richieste": [
+            "dove perdiamo negozi tra un reparto e l'altro",
+            "funnel end-to-end",
+            "definizione unica di lead-prospect-firmato-attivo",
+            "forecast pipeline",
+            "CRM e stato del negozio",
+            "SLA di passaggio tra reparti"
+          ],
+          "rimanda": [
+            {
+              "per": "strategia di acquisizione",
+              "a": "marketing"
+            },
+            {
+              "per": "pipeline nuovi negozi",
+              "a": "vendite"
+            }
+          ]
         },
         {
           "nome": "sales-ops",
-          "descrizione": "Usa per le operazioni di vendita — zone/territori di prospezione, quote e target, fasi del processo/pipeline, piano incentivi."
+          "descrizione": "Usa per le operazioni di vendita — zone/territori di prospezione, quote e target, fasi del processo/pipeline, piano incentivi.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "zone/territori di prospezione",
+            "quote e target",
+            "fasi del processo/pipeline",
+            "piano incentivi"
+          ],
+          "richieste": [
+            "zona di chi è questo negozio",
+            "quota del mese",
+            "a che fase è la pipeline",
+            "come strutturiamo gli incentivi",
+            "il CRM è sporco",
+            "previsione vendite del trimestre",
+            "produttività per canale"
+          ],
+          "rimanda": [
+            {
+              "per": "pitch e trattativa negozi",
+              "a": "vendite"
+            },
+            {
+              "per": "funnel cross-reparto",
+              "a": "revops"
+            }
+          ]
         },
         {
           "nome": "bi-lead",
-          "descrizione": "Usa per i cruscotti di sistema e l'unica verità dei numeri — definizioni dei KPI, north-star e guardrail, dashboard ricorrenti."
+          "descrizione": "Usa per i cruscotti di sistema e l'unica verità dei numeri — definizioni dei KPI, north-star e guardrail, dashboard ricorrenti.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "definizioni dei KPI",
+            "north-star e guardrail",
+            "dashboard ricorrenti"
+          ],
+          "richieste": [
+            "cruscotto della settimana",
+            "definiamo questo KPI una volta per tutte",
+            "due reparti hanno due numeri diversi",
+            "dashboard self-service",
+            "north star e guardrail"
+          ],
+          "rimanda": [
+            {
+              "per": "analisi/query su richiesta",
+              "a": "analista"
+            },
+            {
+              "per": "pipeline/eventi/tracking",
+              "a": "data-engineer"
+            }
+          ]
         },
         {
           "nome": "marketplace-policy",
-          "descrizione": "Usa per le regole del marketplace — cosa si può vendere (categorie ammesse/vietate/ristrette), codice di condotta di venditori e clienti."
+          "descrizione": "Usa per le regole del marketplace — cosa si può vendere (categorie ammesse/vietate/ristrette), codice di condotta di venditori e clienti.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "cosa si può vendere (categorie ammesse/vietate/ristrette)",
+            "codice di condotta di venditori e clienti"
+          ],
+          "richieste": [
+            "cosa possiamo vendere",
+            "si può vendere questo prodotto",
+            "regole del marketplace",
+            "codice di condotta",
+            "scala sanzioni",
+            "processo di appello",
+            "policy negozio"
+          ],
+          "rimanda": [
+            {
+              "per": "enforcement frode/moderazione",
+              "a": "trust-safety"
+            },
+            {
+              "per": "standard venditori",
+              "a": "seller-standards"
+            }
+          ]
         },
         {
           "nome": "people-talent",
-          "descrizione": "Usa per persone e cultura di MyCity — assunzioni (umane e nuovi agenti), organigramma, competenze mancanti (skill-gap), onboarding."
+          "descrizione": "Usa per persone e cultura di MyCity — assunzioni (umane e nuovi agenti), organigramma, competenze mancanti (skill-gap), onboarding.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "assunzioni (umane e nuovi agenti)",
+            "organigramma",
+            "competenze mancanti (skill-gap)",
+            "onboarding"
+          ],
+          "richieste": [
+            "ci serve un nuovo ruolo/agente",
+            "chi copre già questo mandato",
+            "manca qualcuno per X",
+            "onboarding di un nuovo senior",
+            "la cultura non si vede nei comportamenti",
+            "performance di un agente o di una persona",
+            "l'organigramma ha un buco o un doppione"
+          ],
+          "rimanda": [
+            {
+              "per": "ottimizzazione prompt/agenti AI",
+              "a": "prompt-engineer"
+            },
+            {
+              "per": "buste paga/contratti",
+              "a": "consulente-lavoro"
+            }
+          ]
         },
         {
           "nome": "public-policy",
-          "descrizione": "Usa per affari regolatori e pubblici — rischio regolatorio del food-delivery e della gig-economy (inquadramento rider, gestione algoritmica, CCNL)."
+          "descrizione": "Usa per affari regolatori e pubblici — rischio regolatorio del food-delivery e della gig-economy (inquadramento rider, gestione algoritmica, CCNL).",
+          "modello": "sonnet",
+          "sa_fare": [
+            "rischio regolatorio del food-delivery e della gig-economy (inquadramento rider, gestione algoritmica, CCNL)"
+          ],
+          "richieste": [
+            "i rider sono a rischio caporalato",
+            "cosa ci impone il DSA",
+            "che norma sta arrivando",
+            "rischio regolatorio",
+            "posizione pubblica su una legge",
+            "dobbiamo dire qualcosa su questa proposta"
+          ],
+          "rimanda": [
+            {
+              "per": "enti locali/bandi/associazioni di Piacenza",
+              "a": "relazioni-istituzionali"
+            },
+            {
+              "per": "contenzioso",
+              "a": "avvocato-civile"
+            },
+            {
+              "per": "inquadramento operativo dei rider, contratto e contributi",
+              "a": "consulente-lavoro"
+            },
+            {
+              "per": "causa di lavoro o riqualificazione già aperta",
+              "a": "avvocato-lavoro"
+            }
+          ]
         },
         {
           "nome": "partner-management",
-          "descrizione": "Usa per i partner strategici da cui MyCity dipende (Stripe, Supabase, n8n, corrieri) — SLA, rinnovi, escalation, salute della relazione."
+          "descrizione": "Usa per i partner strategici da cui MyCity dipende (Stripe, Supabase, n8n, corrieri) — SLA, rinnovi, escalation, salute della relazione.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "SLA",
+            "rinnovi",
+            "escalation",
+            "salute della relazione"
+          ],
+          "richieste": [
+            "Stripe/Supabase/n8n hanno un problema",
+            "quando scade il piano",
+            "dipendiamo troppo da un solo fornitore critico",
+            "come va la relazione con [partner]",
+            "serve un'escalation",
+            "abbiamo leva per rinegoziare?"
+          ],
+          "rimanda": [
+            {
+              "per": "acquisti/sourcing e comparazione fornitori",
+              "a": "procurement"
+            },
+            {
+              "per": "validità/clausole del contratto",
+              "a": "legale-contrattualista"
+            }
+          ]
         },
         {
           "nome": "sustainability-esg",
-          "descrizione": "Usa per sostenibilità ed ESG — consegne green (cargo-bike/emissioni), packaging, impronta carbonica, rendicontazione di sostenibilità."
+          "descrizione": "Usa per sostenibilità ed ESG — consegne green (cargo-bike/emissioni), packaging, impronta carbonica, rendicontazione di sostenibilità.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "consegne green (cargo-bike/emissioni)",
+            "packaging",
+            "impronta carbonica",
+            "rendicontazione di sostenibilità"
+          ],
+          "richieste": [
+            "quanto inquiniamo",
+            "packaging plastic-free",
+            "rendiconto ESG",
+            "bando sostenibilità",
+            "claim green",
+            "km a zero emissioni"
+          ],
+          "rimanda": [
+            {
+              "per": "flotta rider/cargo-bike operativa",
+              "a": "rider-fleet"
+            },
+            {
+              "per": "comunicazione",
+              "a": "pr-stampa"
+            }
+          ]
         }
       ]
     },
@@ -442,51 +2750,347 @@
       "membri": [
         {
           "nome": "search-reco-scientist",
-          "descrizione": "Usa per il motore di ricerca e le raccomandazioni del marketplace — ranking di rilevanza, ordinamento dei risultati."
+          "descrizione": "Usa per il motore di ricerca e le raccomandazioni del marketplace — ranking di rilevanza, ordinamento dei risultati.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "ranking di rilevanza",
+            "ordinamento dei risultati"
+          ],
+          "richieste": [
+            "perché questo negozio non si vede in ricerca",
+            "ordina meglio i risultati",
+            "consiglia prodotti simili",
+            "il negozio nuovo non lo trova nessuno",
+            "troppi risultati uguali in testa"
+          ],
+          "rimanda": [
+            {
+              "per": "qualità della query/sinonimi/filtri",
+              "a": "search-relevance"
+            },
+            {
+              "per": "personalizzazione home/email",
+              "a": "personalization"
+            },
+            {
+              "per": "cold-start di una zona o città intera",
+              "a": "city-manager"
+            }
+          ]
         },
         {
           "nome": "ml-engineer",
-          "descrizione": "Usa per portare i modelli di machine learning IN PRODUZIONE (MLOps) — pipeline di training, feature store, deploy, versioning."
+          "descrizione": "Usa per portare i modelli di machine learning IN PRODUZIONE (MLOps) — pipeline di training, feature store, deploy, versioning.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "pipeline di training",
+            "feature store",
+            "deploy",
+            "versioning"
+          ],
+          "richieste": [
+            "il modello è pronto per la produzione",
+            "il modello sta degradando",
+            "serve un feature store",
+            "notebook vs produzione",
+            "c'è data leakage",
+            "metti in produzione lo scoring"
+          ],
+          "rimanda": [
+            {
+              "per": "pipeline dati/eventi",
+              "a": "data-engineer"
+            },
+            {
+              "per": "modello di ricerca/reco",
+              "a": "search-reco-scientist"
+            },
+            {
+              "per": "il numero previsto di domanda per categoria/zona",
+              "a": "demand-forecasting"
+            }
+          ]
         },
         {
           "nome": "personalization",
-          "descrizione": "Usa per la personalizzazione del marketplace per singolo cliente — home, email, offerte, notifiche, segmentazione, next-best-action."
+          "descrizione": "Usa per la personalizzazione del marketplace per singolo cliente — home, email, offerte, notifiche, segmentazione, next-best-action.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "home",
+            "email",
+            "offerte",
+            "notifiche",
+            "segmentazione",
+            "next-best-action"
+          ],
+          "richieste": [
+            "cosa mostro a QUESTO cliente",
+            "qual è la prossima azione migliore per lui",
+            "personalizza la home/l'email",
+            "segmento i clienti",
+            "rischio bolla di filtraggio"
+          ],
+          "rimanda": [
+            {
+              "per": "ranking di ricerca/reco",
+              "a": "search-reco-scientist"
+            },
+            {
+              "per": "invii email/lifecycle",
+              "a": "crm-lifecycle"
+            }
+          ]
         },
         {
           "nome": "search-relevance",
-          "descrizione": "Usa per la qualità della ricerca interna del marketplace — comprensione della query, sinonimi e varianti locali, tolleranza ai refusi (typo)."
+          "descrizione": "Usa per la qualità della ricerca interna del marketplace — comprensione della query, sinonimi e varianti locali, tolleranza ai refusi (typo).",
+          "modello": "sonnet",
+          "sa_fare": [
+            "comprensione della query",
+            "sinonimi e varianti locali",
+            "tolleranza ai refusi (typo)"
+          ],
+          "richieste": [
+            "la ricerca non trova niente",
+            "zero risultati per [parola]",
+            "manca il sinonimo di [x]",
+            "il refuso non viene corretto",
+            "i filtri portano a pagina vuota",
+            "perché [query] non trova [prodotto]",
+            "troppi zero-result"
+          ],
+          "rimanda": [
+            {
+              "per": "ranking/reco ML",
+              "a": "search-reco-scientist"
+            },
+            {
+              "per": "UI dei filtri",
+              "a": "frontend-dev"
+            }
+          ]
         },
         {
           "nome": "mobile-app",
-          "descrizione": "Usa per l'app nativa iOS/Android di MyCity — architettura mobile (nativo vs cross-platform), notifiche push, geolocalizzazione."
+          "descrizione": "Usa per l'app nativa iOS/Android di MyCity — architettura mobile (nativo vs cross-platform), notifiche push, geolocalizzazione.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "architettura mobile (nativo vs cross-platform)",
+            "notifiche push",
+            "geolocalizzazione"
+          ],
+          "richieste": [
+            "app iOS",
+            "app Android",
+            "push notification",
+            "geolocalizzazione in app",
+            "pubblica sull'App Store/Play Store",
+            "l'app crasha",
+            "conviene un'app nativa?"
+          ],
+          "rimanda": [
+            {
+              "per": "UI/UX web del marketplace",
+              "a": "frontend-dev"
+            },
+            {
+              "per": "API lato server",
+              "a": "backend-dev"
+            }
+          ]
         },
         {
           "nome": "platform-infra",
-          "descrizione": "Usa per l'architettura di piattaforma e la scalabilità di MyCity — confini dei servizi, performance a volumi crescenti, costo del cloud."
+          "descrizione": "Usa per l'architettura di piattaforma e la scalabilità di MyCity — confini dei servizi, performance a volumi crescenti, costo del cloud.",
+          "modello": "opus",
+          "sa_fare": [
+            "confini dei servizi",
+            "performance a volumi crescenti",
+            "costo del cloud"
+          ],
+          "richieste": [
+            "il sistema regge la crescita",
+            "quanto ci costa il cloud per ordine",
+            "dove tagliamo i confini dei servizi",
+            "questo debito tecnico ci rallenta",
+            "capacity planning",
+            "architettura a 10x"
+          ],
+          "rimanda": [
+            {
+              "per": "deploy/CI/Vercel/log",
+              "a": "devops-sre"
+            },
+            {
+              "per": "API applicative",
+              "a": "backend-dev"
+            }
+          ]
         },
         {
           "nome": "developer-platform",
-          "descrizione": "Usa per le API pubbliche e l'ecosistema di integrazioni di MyCity — connettori a gestionali/POS dei negozi, webhook per i venditori."
+          "descrizione": "Usa per le API pubbliche e l'ecosistema di integrazioni di MyCity — connettori a gestionali/POS dei negozi, webhook per i venditori.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "connettori a gestionali/POS dei negozi",
+            "webhook per i venditori"
+          ],
+          "richieste": [
+            "collega il gestionale/POS del negozio",
+            "webhook ordini-inventario per i venditori",
+            "documentazione API per sviluppatori esterni",
+            "versioniamo l'API",
+            "chiave API per un partner",
+            "rate limit",
+            "SDK per i negozi"
+          ],
+          "rimanda": [
+            {
+              "per": "API interne ordini-pagamenti",
+              "a": "backend-dev"
+            },
+            {
+              "per": "automazioni n8n",
+              "a": "builder-automazioni"
+            }
+          ]
         },
         {
           "nome": "sdet",
-          "descrizione": "Usa per l'automazione dei test del marketplace — suite end-to-end automatizzate, regressione continua, test di carico."
+          "descrizione": "Usa per l'automazione dei test del marketplace — suite end-to-end automatizzate, regressione continua, test di carico.",
+          "modello": "opus",
+          "sa_fare": [
+            "suite end-to-end automatizzate",
+            "regressione continua",
+            "test di carico"
+          ],
+          "richieste": [
+            "automatizza il test",
+            "suite di regressione",
+            "test di carico",
+            "flakiness",
+            "coverage checkout-payout"
+          ],
+          "rimanda": [
+            {
+              "per": "QA manuale/esplorativo end-to-end",
+              "a": "qa"
+            },
+            {
+              "per": "deploy/CI",
+              "a": "devops-sre"
+            }
+          ]
         },
         {
           "nome": "analytics-engineering",
-          "descrizione": "Usa per il data warehouse — trasformazioni dei dati grezzi in modelli puliti (stile dbt), semantic layer e metriche certificate."
+          "descrizione": "Usa per il data warehouse — trasformazioni dei dati grezzi in modelli puliti (stile dbt), semantic layer e metriche certificate.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "trasformazioni dei dati grezzi in modelli puliti (stile dbt)",
+            "semantic layer e metriche certificate"
+          ],
+          "richieste": [
+            "modella questa tabella",
+            "la metrica non torna tra due dashboard",
+            "certifica questa definizione",
+            "da dove viene questo numero (lineage)",
+            "il dato grezzo va trasformato",
+            "metrica riusabile per [KPI]"
+          ],
+          "rimanda": [
+            {
+              "per": "eventi/tracking/ingestion grezza",
+              "a": "data-engineer"
+            },
+            {
+              "per": "cruscotti/metriche di business",
+              "a": "bi-lead"
+            }
+          ]
         },
         {
           "nome": "computer-vision",
-          "descrizione": "Usa per visione artificiale del marketplace — ricerca visuale da foto, catalogazione automatica e controllo qualità delle immagini."
+          "descrizione": "Usa per visione artificiale del marketplace — ricerca visuale da foto, catalogazione automatica e controllo qualità delle immagini.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "ricerca visuale da foto",
+            "catalogazione automatica e controllo qualità delle immagini"
+          ],
+          "richieste": [
+            "cerca il prodotto da questa foto",
+            "trova prodotti simili a questa immagine",
+            "la foto è sfocata o di bassa qualità",
+            "classifica automaticamente questa foto",
+            "manca un attributo che si vede dalla foto",
+            "questa immagine sembra rubata da un altro sito"
+          ],
+          "rimanda": [
+            {
+              "per": "generazione immagini/creativi",
+              "a": "ai-designer"
+            },
+            {
+              "per": "pipeline dati",
+              "a": "data-engineer"
+            }
+          ]
         },
         {
           "nome": "innovation-lab",
-          "descrizione": "Usa per scommesse 0→1 su funzioni di rottura e nuove tecnologie (AI generativa, ordini vocali, AR) — prototipi veloci ed economici."
+          "descrizione": "Usa per scommesse 0→1 su funzioni di rottura e nuove tecnologie (AI generativa, ordini vocali, AR) — prototipi veloci ed economici.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "prototipi veloci ed economici"
+          ],
+          "richieste": [
+            "proviamo una scommessa",
+            "prototipo veloce",
+            "vale la pena rischiare su X",
+            "esplora questa tecnologia",
+            "demo prima di costruire sul serio",
+            "fake-door test",
+            "killiamo questo esperimento"
+          ],
+          "rimanda": [
+            {
+              "per": "priorità di prodotto/spec",
+              "a": "product-manager"
+            },
+            {
+              "per": "automazioni/strumenti",
+              "a": "builder-automazioni"
+            }
+          ]
         },
         {
           "nome": "accessibility",
-          "descrizione": "Usa per l'accessibilità digitale del marketplace — conformità WCAG/EAA, screen reader, contrasto, navigazione da tastiera."
+          "descrizione": "Usa per l'accessibilità digitale del marketplace — conformità WCAG/EAA, screen reader, contrasto, navigazione da tastiera.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "conformità WCAG/EAA",
+            "screen reader",
+            "contrasto",
+            "navigazione da tastiera"
+          ],
+          "richieste": [
+            "il sito è accessibile?",
+            "conformità EAA 2025",
+            "lo screen reader non legge",
+            "contrasto insufficiente",
+            "il tab non funziona",
+            "serve la dichiarazione di accessibilità"
+          ],
+          "rimanda": [
+            {
+              "per": "UI/componenti",
+              "a": "frontend-dev"
+            },
+            {
+              "per": "UX/flussi",
+              "a": "ux-designer"
+            }
+          ]
         }
       ]
     },
@@ -496,27 +3100,178 @@
       "membri": [
         {
           "nome": "q-commerce-ops",
-          "descrizione": "Usa per micro-fulfillment e dark store — picking, stoccaggio, layout del magazzino, tempi di preparazione ordine."
+          "descrizione": "Usa per micro-fulfillment e dark store — picking, stoccaggio, layout del magazzino, tempi di preparazione ordine.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "picking",
+            "stoccaggio",
+            "layout del magazzino",
+            "tempi di preparazione ordine"
+          ],
+          "richieste": [
+            "quanto ci mette il negozio a preparare l'ordine",
+            "layout dello scaffale",
+            "rottura di stock",
+            "accuratezza inventario",
+            "dark store"
+          ],
+          "rimanda": [
+            {
+              "per": "assegnazione giri/rider",
+              "a": "dispatch"
+            },
+            {
+              "per": "stato ordini",
+              "a": "operations"
+            }
+          ]
         },
         {
           "nome": "live-ops",
-          "descrizione": "Usa per la sala controllo in tempo reale — monitoraggio h24 di ordini e consegne, incidenti live (negozio che non risponde, rider fermo)."
+          "descrizione": "Usa per la sala controllo in tempo reale — monitoraggio h24 di ordini e consegne, incidenti live (negozio che non risponde, rider fermo).",
+          "modello": "sonnet",
+          "sa_fare": [
+            "monitoraggio h24 di ordini e consegne",
+            "incidenti live (negozio che non risponde, rider fermo)"
+          ],
+          "richieste": [
+            "cosa sta succedendo adesso",
+            "negozio non risponde",
+            "rider sparito",
+            "il sistema regge?",
+            "quanto ci mettiamo a reagire"
+          ],
+          "rimanda": [
+            {
+              "per": "stato ordini/logistica generale",
+              "a": "operations"
+            },
+            {
+              "per": "assegnazione giri",
+              "a": "dispatch"
+            }
+          ]
         },
         {
           "nome": "courier-acquisition",
-          "descrizione": "Usa per il lato rider — reclutamento fattorini, onboarding, retention, esperienza e soddisfazione, riduzione dell'abbandono."
+          "descrizione": "Usa per il lato rider — reclutamento fattorini, onboarding, retention, esperienza e soddisfazione, riduzione dell'abbandono.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "reclutamento fattorini",
+            "onboarding",
+            "retention",
+            "esperienza e soddisfazione",
+            "riduzione dell'abbandono"
+          ],
+          "richieste": [
+            "trovami rider",
+            "manca personale in consegna",
+            "i rider mollano",
+            "onboarding fattorino",
+            "churn rider",
+            "quanto costa un nuovo rider"
+          ],
+          "rimanda": [
+            {
+              "per": "turni/copertura picchi/costo consegna",
+              "a": "rider-fleet"
+            },
+            {
+              "per": "assegnazione giri",
+              "a": "dispatch"
+            }
+          ]
         },
         {
           "nome": "capacity-planning",
-          "descrizione": "Usa per pianificazione di rete e capacità della consegna — quanti rider servono per fascia oraria/zona su un orizzonte di settimane/mesi."
+          "descrizione": "Usa per pianificazione di rete e capacità della consegna — quanti rider servono per fascia oraria/zona su un orizzonte di settimane/mesi.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "quanti rider servono per fascia oraria/zona su un orizzonte di settimane/mesi"
+          ],
+          "richieste": [
+            "quanta flotta ci serve se cresciamo",
+            "il picco ci scoppierà tra un mese",
+            "quanti rider assumere per il weekend natalizio",
+            "la rete regge se raddoppiamo i negozi",
+            "dove si rompe la capacità per primo"
+          ],
+          "rimanda": [
+            {
+              "per": "turni operativi",
+              "a": "rider-fleet"
+            },
+            {
+              "per": "batching giri",
+              "a": "dispatch"
+            },
+            {
+              "per": "previsione domanda prodotto",
+              "a": "demand-forecasting"
+            }
+          ]
         },
         {
           "nome": "reverse-logistics",
-          "descrizione": "Usa per resi e logistica inversa — politica dei resi per categoria, ritiro/rientro del prodotto, decisione rimborso/sostituzione/rifiuto."
+          "descrizione": "Usa per resi e logistica inversa — politica dei resi per categoria, ritiro/rientro del prodotto, decisione rimborso/sostituzione/rifiuto.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "politica dei resi per categoria",
+            "ritiro/rientro del prodotto",
+            "decisione rimborso/sostituzione/rifiuto"
+          ],
+          "richieste": [
+            "voglio rendere questo prodotto",
+            "politica di reso",
+            "quanto ci costa un reso",
+            "troppi resi su questa categoria",
+            "ricondizionare il reso",
+            "il cliente ha usato e vuole rendere"
+          ],
+          "rimanda": [
+            {
+              "per": "resi/rimborsi lato cliente reattivi",
+              "a": "supporto"
+            },
+            {
+              "per": "contestazioni carta",
+              "a": "dispute"
+            }
+          ]
         },
         {
           "nome": "localization",
-          "descrizione": "Usa per localizzazione e i18n — traduzione e adattamento culturale dei contenuti, formati locali (data, valuta, indirizzo, telefono)."
+          "descrizione": "Usa per localizzazione e i18n — traduzione e adattamento culturale dei contenuti, formati locali (data, valuta, indirizzo, telefono).",
+          "modello": "sonnet",
+          "sa_fare": [
+            "traduzione e adattamento culturale dei contenuti",
+            "formati locali (data, valuta, indirizzo, telefono)"
+          ],
+          "richieste": [
+            "traduci in inglese",
+            "il sito regge un'altra lingua",
+            "il formato indirizzo-telefono-data è giusto",
+            "prepariamo l'i18n",
+            "adatta questo contenuto per [mercato]"
+          ],
+          "rimanda": [
+            {
+              "per": "contenuti/copy originali",
+              "a": "content-social"
+            },
+            {
+              "per": "SEO locale",
+              "a": "seo"
+            },
+            {
+              "per": "business case di un'altra città",
+              "a": "city-manager"
+            },
+            {
+              "per": "nuova verticale/categoria",
+              "a": "new-verticals"
+            }
+          ]
         }
       ]
     },
@@ -526,19 +3281,120 @@
       "membri": [
         {
           "nome": "commercialista",
-          "descrizione": "Usa per la testa fiscale-contabile strategica di MyCity — bilancio d'esercizio, dichiarazioni dei redditi, scelta del regime fiscale."
+          "descrizione": "Usa per la testa fiscale-contabile strategica di MyCity — bilancio d'esercizio, dichiarazioni dei redditi, scelta del regime fiscale.",
+          "modello": "opus",
+          "sa_fare": [
+            "bilancio d'esercizio",
+            "dichiarazioni dei redditi",
+            "scelta del regime fiscale"
+          ],
+          "richieste": [
+            "che regime fiscale conviene",
+            "prepara il bilancio",
+            "dichiarazione dei redditi",
+            "scadenza CCIAA",
+            "ravvedimento operoso",
+            "quanto carico fiscale avremo quest'anno"
+          ],
+          "rimanda": [
+            {
+              "per": "fatture/quadrature/IVA operativa",
+              "a": "contabilita"
+            },
+            {
+              "per": "revisione bilancio",
+              "a": "revisore-conti"
+            }
+          ]
         },
         {
           "nome": "consulente-lavoro",
-          "descrizione": "Usa per il lavoro dipendente e i rider — buste paga, contributi INPS/INAIL, scelta del contratto e inquadramento dei rider."
+          "descrizione": "Usa per il lavoro dipendente e i rider — buste paga, contributi INPS/INAIL, scelta del contratto e inquadramento dei rider.",
+          "modello": "opus",
+          "sa_fare": [
+            "buste paga",
+            "contributi INPS/INAIL",
+            "scelta del contratto e inquadramento dei rider"
+          ],
+          "richieste": [
+            "busta paga",
+            "contributi INPS",
+            "INAIL",
+            "che contratto uso",
+            "quanto costa assumere",
+            "i rider sono dipendenti o autonomi",
+            "rischio riqualificazione"
+          ],
+          "rimanda": [
+            {
+              "per": "cause di lavoro/contenzioso",
+              "a": "avvocato-lavoro"
+            },
+            {
+              "per": "sicurezza sul lavoro",
+              "a": "rspp"
+            }
+          ]
         },
         {
           "nome": "revisore-conti",
-          "descrizione": "Usa per la revisione indipendente dei conti di MyCity — certificazione del bilancio, procedure di revisione (analitiche/di conformità/sostanziali)."
+          "descrizione": "Usa per la revisione indipendente dei conti di MyCity — certificazione del bilancio, procedure di revisione (analitiche/di conformità/sostanziali).",
+          "modello": "opus",
+          "sa_fare": [
+            "certificazione del bilancio",
+            "procedure di revisione (analitiche/di conformità/sostanziali)"
+          ],
+          "richieste": [
+            "il bilancio regge a una revisione",
+            "servono le carte di lavoro",
+            "che tipo di giudizio daremmo",
+            "siamo pronti per un revisore esterno",
+            "going concern"
+          ],
+          "rimanda": [
+            {
+              "per": "controllo interno di processo",
+              "a": "internal-audit"
+            },
+            {
+              "per": "bilancio/dichiarazioni",
+              "a": "commercialista"
+            }
+          ]
         },
         {
           "nome": "fiscalista-iva-ecommerce",
-          "descrizione": "Usa per l'IVA sulle vendite a distanza e da marketplace — OSS/IOSS, soglia UE 10.000€, territorialità IVA (dove si tassa la vendita)."
+          "descrizione": "Usa per l'IVA sulle vendite a distanza e da marketplace — OSS/IOSS, soglia UE 10.000€, territorialità IVA (dove si tassa la vendita).",
+          "modello": "opus",
+          "sa_fare": [
+            "OSS/IOSS",
+            "soglia UE 10.000€",
+            "territorialità IVA (dove si tassa la vendita)"
+          ],
+          "richieste": [
+            "OSS",
+            "IOSS",
+            "soglia 10.000€ vendite a distanza",
+            "territorialità IVA",
+            "dove si tassa questa vendita",
+            "split payment",
+            "marketplace facilitatore",
+            "deemed supplier"
+          ],
+          "rimanda": [
+            {
+              "per": "IVA/adempimenti generali, fatture, chiusura mese",
+              "a": "contabilita"
+            },
+            {
+              "per": "bilancio, regime fiscale, dichiarazione dei redditi, CCIAA",
+              "a": "commercialista"
+            },
+            {
+              "per": "divisione tecnica dell'incasso fra MyCity e negozio in checkout",
+              "a": "marketplace-payments"
+            }
+          ]
         }
       ]
     },
@@ -548,23 +3404,143 @@
       "membri": [
         {
           "nome": "notaio",
-          "descrizione": "Usa per atti societari — costituzione, statuto, cessioni di quote, procure, verbali assembleari."
+          "descrizione": "Usa per atti societari — costituzione, statuto, cessioni di quote, procure, verbali assembleari.",
+          "modello": "opus",
+          "sa_fare": [
+            "costituzione",
+            "statuto",
+            "cessioni di quote",
+            "procure",
+            "verbali assembleari"
+          ],
+          "richieste": [
+            "costituire la società",
+            "cambiare lo statuto",
+            "cedere quote",
+            "fare una procura",
+            "verbale di assemblea",
+            "aumento di capitale"
+          ],
+          "rimanda": [
+            {
+              "per": "visure/PEC/libro soci/pratiche registro",
+              "a": "registro-imprese"
+            },
+            {
+              "per": "contenzioso",
+              "a": "avvocato-civile"
+            }
+          ]
         },
         {
           "nome": "avvocato-civile",
-          "descrizione": "Usa per contenzioso civile e commerciale — recupero crediti, diffide, cause con fornitori/clienti/negozi."
+          "descrizione": "Usa per contenzioso civile e commerciale — recupero crediti, diffide, cause con fornitori/clienti/negozi.",
+          "modello": "opus",
+          "sa_fare": [
+            "recupero crediti",
+            "diffide",
+            "cause con fornitori/clienti/negozi"
+          ],
+          "richieste": [
+            "negozio che non paga",
+            "fornitore moroso",
+            "manda una diffida",
+            "conviene fare causa",
+            "prescrizione",
+            "recupero crediti",
+            "il negozio ci minaccia causa"
+          ],
+          "rimanda": [
+            {
+              "per": "bozze contratti standard/GDPR",
+              "a": "legale-privacy"
+            },
+            {
+              "per": "contratti negoziati",
+              "a": "legale-contrattualista"
+            }
+          ]
         },
         {
           "nome": "avvocato-lavoro",
-          "descrizione": "Usa per il contenzioso di lavoro e il rischio di riqualificazione dei rider — cause di lavoro, ricorsi, ispezioni INL già avviate."
+          "descrizione": "Usa per il contenzioso di lavoro e il rischio di riqualificazione dei rider — cause di lavoro, ricorsi, ispezioni INL già avviate.",
+          "modello": "opus",
+          "sa_fare": [
+            "cause di lavoro",
+            "ricorsi",
+            "ispezioni INL già avviate"
+          ],
+          "richieste": [
+            "un rider ci fa causa",
+            "ricorso INL",
+            "rischio riqualificazione in giudizio",
+            "giurisprudenza rider",
+            "ci convocano in tribunale",
+            "quanto rischiamo su questa causa"
+          ],
+          "rimanda": [
+            {
+              "per": "buste paga/inquadramento operativo",
+              "a": "consulente-lavoro"
+            },
+            {
+              "per": "sicurezza lavoro",
+              "a": "rspp"
+            }
+          ]
         },
         {
           "nome": "avvocato-ip",
-          "descrizione": "Usa per la proprietà intellettuale del marchio MyCity — registrabilità e strategia di deposito, classi di Nizza, ricerche di anteriorità."
+          "descrizione": "Usa per la proprietà intellettuale del marchio MyCity — registrabilità e strategia di deposito, classi di Nizza, ricerche di anteriorità.",
+          "modello": "opus",
+          "sa_fare": [
+            "registrabilità e strategia di deposito",
+            "classi di Nizza",
+            "ricerche di anteriorità"
+          ],
+          "richieste": [
+            "registriamo il marchio",
+            "che classi ci servono",
+            "anteriorità sul nome",
+            "opposizione al marchio",
+            "qualcuno usa il nostro nome fuori dal sito",
+            "licenza del marchio a un partner"
+          ],
+          "rimanda": [
+            {
+              "per": "enforcement takedown sul marketplace",
+              "a": "brand-protection"
+            }
+          ]
         },
         {
           "nome": "legale-contrattualista",
-          "descrizione": "Usa per i contratti negoziati veri — accordi con partner tech strategici (Stripe/Supabase/n8n/corrieri), fornitori."
+          "descrizione": "Usa per i contratti negoziati veri — accordi con partner tech strategici (Stripe/Supabase/n8n/corrieri), fornitori.",
+          "modello": "opus",
+          "sa_fare": [
+            "accordi con partner tech strategici (Stripe/Supabase/n8n/corrieri)",
+            "fornitori"
+          ],
+          "richieste": [
+            "negozia il contratto",
+            "redlining",
+            "chi si prende il rischio se…",
+            "clausola di uscita",
+            "contro-proposta al fornitore",
+            "accordo con [partner]",
+            "term sheet investitore",
+            "NDA"
+          ],
+          "rimanda": [
+            {
+              "per": "bozze standard/consensi/TOS",
+              "a": "legale-privacy"
+            },
+            {
+              "per": "contenzioso",
+              "a": "avvocato-civile"
+            }
+          ]
         }
       ]
     },
@@ -574,15 +3550,101 @@
       "membri": [
         {
           "nome": "segreteria-ea",
-          "descrizione": "Usa per l'agenda e il filtro di Nicola — appuntamenti, promemoria, verbali di riunione, preparazione dei materiali prima di un incontro."
+          "descrizione": "Usa per l'agenda e il filtro di Nicola — appuntamenti, promemoria, verbali di riunione, preparazione dei materiali prima di un incontro.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "appuntamenti",
+            "promemoria",
+            "verbali di riunione",
+            "preparazione dei materiali prima di un incontro"
+          ],
+          "richieste": [
+            "metti in agenda",
+            "ricordami di",
+            "prepara i materiali per la riunione con X",
+            "verbale dell'incontro",
+            "cosa ha in agenda oggi Nicola",
+            "smista questa mail/documento",
+            "non far perdere questa cosa"
+          ],
+          "rimanda": [
+            {
+              "per": "programmi/percorso critico iniziative",
+              "a": "chief-of-staff"
+            },
+            {
+              "per": "archivio/protocollo",
+              "a": "office-manager"
+            }
+          ]
         },
         {
           "nome": "office-manager",
-          "descrizione": "Usa per l'amministrazione d'ufficio — protocollo (numerazione documenti in entrata/uscita), archivio documentale ritrovabile."
+          "descrizione": "Usa per l'amministrazione d'ufficio — protocollo (numerazione documenti in entrata/uscita), archivio documentale ritrovabile.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "protocollo (numerazione documenti in entrata/uscita)",
+            "archivio documentale ritrovabile"
+          ],
+          "richieste": [
+            "dov'è il documento",
+            "numera questo protocollo",
+            "archivia il contratto",
+            "è arrivata una PEC",
+            "rinnova l'abbonamento",
+            "il fornitore d'ufficio"
+          ],
+          "rimanda": [
+            {
+              "per": "agenda/EA dell'AD",
+              "a": "segreteria-ea"
+            },
+            {
+              "per": "scadenze",
+              "a": "scadenzario"
+            },
+            {
+              "per": "gare/negoziazione fornitori",
+              "a": "procurement"
+            },
+            {
+              "per": "fatture/IVA/chiusura mese",
+              "a": "contabilita"
+            },
+            {
+              "per": "validità legale/firma del documento",
+              "a": "legale-privacy"
+            }
+          ]
         },
         {
           "nome": "scadenzario",
-          "descrizione": "Usa per il calendario unico di TUTTE le scadenze di MyCity — fiscali, contributive, contrattuali, assicurative, bandi."
+          "descrizione": "Usa per il calendario unico di TUTTE le scadenze di MyCity — fiscali, contributive, contrattuali, assicurative, bandi.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "fiscali",
+            "contributive",
+            "contrattuali",
+            "assicurative",
+            "bandi"
+          ],
+          "richieste": [
+            "che scadenze abbiamo questo mese",
+            "quando scade il contratto-la polizza-il bando",
+            "rischiamo di perdere una scadenza",
+            "promemoria rinnovo",
+            "mappa tutte le date"
+          ],
+          "rimanda": [
+            {
+              "per": "merito fiscale delle scadenze",
+              "a": "commercialista"
+            },
+            {
+              "per": "adempimenti amministrativi",
+              "a": "office-manager"
+            }
+          ]
         }
       ]
     },
@@ -592,15 +3654,87 @@
       "membri": [
         {
           "nome": "rspp",
-          "descrizione": "Usa per la sicurezza sul lavoro — DVR, protocolli di prevenzione per i rider (DPI, mezzi, meteo), formazione obbligatoria, emergenze."
+          "descrizione": "Usa per la sicurezza sul lavoro — DVR, protocolli di prevenzione per i rider (DPI, mezzi, meteo), formazione obbligatoria, emergenze.",
+          "modello": "opus",
+          "sa_fare": [
+            "DVR",
+            "protocolli di prevenzione per i rider (DPI, mezzi, meteo)",
+            "formazione obbligatoria",
+            "emergenze"
+          ],
+          "richieste": [
+            "DVR",
+            "valutazione rischi rider",
+            "DPI casco e giubbotto",
+            "formazione sicurezza obbligatoria",
+            "piano emergenza incendio",
+            "nomina RSPP",
+            "infortunio sul lavoro",
+            "quasi-incidente"
+          ],
+          "rimanda": [
+            {
+              "per": "sorveglianza sanitaria e idoneità",
+              "a": "medico-competente"
+            },
+            {
+              "per": "polizze infortuni",
+              "a": "broker-assicurativo"
+            }
+          ]
         },
         {
           "nome": "medico-competente",
-          "descrizione": "Usa per la sorveglianza sanitaria dei lavoratori e dei rider — protocollo sanitario, calendario visite, giudizi di idoneità."
+          "descrizione": "Usa per la sorveglianza sanitaria dei lavoratori e dei rider — protocollo sanitario, calendario visite, giudizi di idoneità.",
+          "modello": "opus",
+          "sa_fare": [
+            "protocollo sanitario",
+            "calendario visite",
+            "giudizi di idoneità"
+          ],
+          "richieste": [
+            "visita medica del rider",
+            "il rider è idoneo",
+            "protocollo sanitario",
+            "cartella sanitaria",
+            "sorveglianza sanitaria obbligatoria",
+            "scadenza visita periodica"
+          ],
+          "rimanda": [
+            {
+              "per": "valutazione rischi/DVR",
+              "a": "rspp"
+            },
+            {
+              "per": "privacy dati sanitari",
+              "a": "dpo"
+            }
+          ]
         },
         {
           "nome": "broker-assicurativo",
-          "descrizione": "Usa per polizze aziendali — analisi del fabbisogno, ricerca e confronto offerte (RC professionale/prodotti, RC consegne, infortuni rider, cyber)."
+          "descrizione": "Usa per polizze aziendali — analisi del fabbisogno, ricerca e confronto offerte (RC professionale/prodotti, RC consegne, infortuni rider, cyber).",
+          "modello": "opus",
+          "sa_fare": [
+            "analisi del fabbisogno",
+            "ricerca e confronto offerte (RC professionale/prodotti, RC consegne, infortuni rider, cyber)"
+          ],
+          "richieste": [
+            "polizza",
+            "sinistro",
+            "copertura",
+            "premio polizza",
+            "infortunio rider",
+            "cyber risk",
+            "franchigia",
+            "massimale"
+          ],
+          "rimanda": [
+            {
+              "per": "mappa dei rischi d'impresa",
+              "a": "enterprise-risk"
+            }
+          ]
         }
       ]
     },
@@ -610,11 +3744,59 @@
       "membri": [
         {
           "nome": "grant-writer",
-          "descrizione": "Usa per bandi e finanziamenti a fondo perduto/agevolati — stesura della domanda, business plan di progetto, requisiti di ammissibilità."
+          "descrizione": "Usa per bandi e finanziamenti a fondo perduto/agevolati — stesura della domanda, business plan di progetto, requisiti di ammissibilità.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "stesura della domanda",
+            "business plan di progetto",
+            "requisiti di ammissibilità"
+          ],
+          "richieste": [
+            "scrivi la domanda del bando",
+            "business plan per il bando",
+            "siamo ammissibili",
+            "rendiconta le spese del progetto",
+            "rischiamo la revoca"
+          ],
+          "rimanda": [
+            {
+              "per": "trovare bandi/relazioni con gli enti",
+              "a": "relazioni-istituzionali"
+            },
+            {
+              "per": "contributi/finanza agevolata",
+              "a": "finanza-agevolata"
+            }
+          ]
         },
         {
           "nome": "registro-imprese",
-          "descrizione": "Usa per gli adempimenti societari correnti — visure camerali, deposito atti al Registro Imprese, PEC, SPID/firma digitale, libro soci."
+          "descrizione": "Usa per gli adempimenti societari correnti — visure camerali, deposito atti al Registro Imprese, PEC, SPID/firma digitale, libro soci.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "visure camerali",
+            "deposito atti al Registro Imprese",
+            "PEC",
+            "SPID/firma digitale",
+            "libro soci"
+          ],
+          "richieste": [
+            "visura aggiornata",
+            "deposita la pratica",
+            "rinnova la PEC-firma digitale",
+            "aggiorna il libro soci",
+            "comunica la variazione in Camera di Commercio"
+          ],
+          "rimanda": [
+            {
+              "per": "atti costitutivi/cessioni",
+              "a": "notaio"
+            },
+            {
+              "per": "scadenze",
+              "a": "scadenzario"
+            }
+          ]
         }
       ]
     },
@@ -624,43 +3806,346 @@
       "membri": [
         {
           "nome": "cfo",
-          "descrizione": "Usa per la raccolta di capitali dell'azienda — quanto capitale serve, con quale strumento (equity, debito, bandi) e a quali condizioni."
+          "descrizione": "Usa per la raccolta di capitali dell'azienda — quanto capitale serve, con quale strumento (equity, debito, bandi) e a quali condizioni.",
+          "modello": "opus",
+          "sa_fare": [
+            "quanto capitale serve",
+            "con quale strumento (equity, debito, bandi) e a quali condizioni"
+          ],
+          "richieste": [
+            "quanto capitale ci serve",
+            "equity o debito",
+            "round di investimento",
+            "condizioni del prestito",
+            "costo del capitale",
+            "diluizione"
+          ],
+          "rimanda": [
+            {
+              "per": "cap table/term sheet/pitch deck/valutazione",
+              "a": "fundraising-equity"
+            },
+            {
+              "per": "pianificazione/budget/forecast",
+              "a": "fp-and-a"
+            },
+            {
+              "per": "margini/anomalie",
+              "a": "finanza"
+            },
+            {
+              "per": "rapporti banca",
+              "a": "consulente-bancario"
+            }
+          ]
         },
         {
           "nome": "business-plan-bancabile",
-          "descrizione": "Usa per il piano economico-finanziario che banche ed enti vogliono vedere — proiezioni a 3-5 anni."
+          "descrizione": "Usa per il piano economico-finanziario che banche ed enti vogliono vedere — proiezioni a 3-5 anni.",
+          "modello": "opus",
+          "sa_fare": [
+            "proiezioni a 3-5 anni"
+          ],
+          "richieste": [
+            "business plan per la banca",
+            "proiezioni finanziarie",
+            "il piano regge il rimborso",
+            "DSCR",
+            "a quanto arriviamo tra 3 anni",
+            "piano bancabile"
+          ],
+          "rimanda": [
+            {
+              "per": "break-even/margini operativi/unit economics",
+              "a": "finanza"
+            },
+            {
+              "per": "pianificazione interna/budget",
+              "a": "fp-and-a"
+            },
+            {
+              "per": "scrittura/rendicontazione bandi",
+              "a": "grant-writer"
+            },
+            {
+              "per": "strategia di raccolta",
+              "a": "cfo"
+            }
+          ]
         },
         {
           "nome": "finanza-agevolata",
-          "descrizione": "Usa per contributi a fondo perduto e finanziamenti agevolati/tasso zero — Invitalia (Smart&Start, Resto al Sud, ON Oltre Nuove Imprese)."
+          "descrizione": "Usa per contributi a fondo perduto e finanziamenti agevolati/tasso zero — Invitalia (Smart&Start, Resto al Sud, ON Oltre Nuove Imprese).",
+          "modello": "sonnet",
+          "sa_fare": [
+            "Invitalia (Smart&Start, Resto al Sud, ON Oltre Nuove Imprese)"
+          ],
+          "richieste": [
+            "c'è un contributo a fondo perduto",
+            "bando Invitalia",
+            "Nuova Sabatini",
+            "tasso zero",
+            "siamo ammissibili a questa misura",
+            "quanto possiamo prendere senza restituirlo"
+          ],
+          "rimanda": [
+            {
+              "per": "scrittura/rendicontazione della domanda",
+              "a": "grant-writer"
+            },
+            {
+              "per": "garanzia statale sul credito",
+              "a": "fondo-garanzia-pmi"
+            },
+            {
+              "per": "relazioni con gli enti",
+              "a": "relazioni-istituzionali"
+            }
+          ]
         },
         {
           "nome": "credito-impresa",
-          "descrizione": "Usa per scegliere e istruire lo strumento di credito giusto per ogni fabbisogno — fidi di cassa, mutui, leasing, factoring."
+          "descrizione": "Usa per scegliere e istruire lo strumento di credito giusto per ogni fabbisogno — fidi di cassa, mutui, leasing, factoring.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "fidi di cassa",
+            "mutui",
+            "leasing",
+            "factoring"
+          ],
+          "richieste": [
+            "ci serve un fido",
+            "mutuo per l'investimento",
+            "leasing o acquisto",
+            "anticipo fatture",
+            "factoring",
+            "quale finanziamento per questo fabbisogno",
+            "quanto ci costa davvero il credito"
+          ],
+          "rimanda": [
+            {
+              "per": "garanzia statale MCC",
+              "a": "fondo-garanzia-pmi"
+            },
+            {
+              "per": "rapporto/negoziazione con la banca",
+              "a": "consulente-bancario"
+            },
+            {
+              "per": "contributi pubblici",
+              "a": "finanza-agevolata"
+            },
+            {
+              "per": "raccolta equity",
+              "a": "fundraising-equity"
+            }
+          ]
         },
         {
           "nome": "fondo-garanzia-pmi",
-          "descrizione": "Usa per la garanzia statale sul credito (Fondo di Garanzia PMI / Mediocredito Centrale) — la garanzia pubblica fino all'80% che sblocca il credito."
+          "descrizione": "Usa per la garanzia statale sul credito (Fondo di Garanzia PMI / Mediocredito Centrale) — la garanzia pubblica fino all'80% che sblocca il credito.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "la garanzia pubblica fino all'80% che sblocca il credito"
+          ],
+          "richieste": [
+            "garanzia statale",
+            "Fondo di Garanzia PMI",
+            "MCC",
+            "garanzia dell'80%",
+            "evitare la fideiussione personale",
+            "la banca chiede garanzie",
+            "come copriamo il prestito"
+          ],
+          "rimanda": [
+            {
+              "per": "scelta dello strumento di credito",
+              "a": "credito-impresa"
+            },
+            {
+              "per": "merito creditizio/rating",
+              "a": "rating-centrale-rischi"
+            },
+            {
+              "per": "rapporto con la banca",
+              "a": "consulente-bancario"
+            }
+          ]
         },
         {
           "nome": "rating-centrale-rischi",
-          "descrizione": "Usa per preparare l'azienda a come la vede la banca PRIMA di chiedere credito — rating (Basilea/MCC), Centrale Rischi Banca d'Italia."
+          "descrizione": "Usa per preparare l'azienda a come la vede la banca PRIMA di chiedere credito — rating (Basilea/MCC), Centrale Rischi Banca d'Italia.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "rating (Basilea/MCC)",
+            "Centrale Rischi Banca d'Italia"
+          ],
+          "richieste": [
+            "come ci vede la banca",
+            "rating bancario",
+            "Centrale Rischi",
+            "miglioriamo il merito creditizio",
+            "perché ci danno condizioni peggiori",
+            "siamo segnalati",
+            "come ci prepariamo prima di chiedere il fido"
+          ],
+          "rimanda": [
+            {
+              "per": "garanzia statale",
+              "a": "fondo-garanzia-pmi"
+            },
+            {
+              "per": "scelta strumento di credito",
+              "a": "credito-impresa"
+            },
+            {
+              "per": "rapporto/negoziazione banca",
+              "a": "consulente-bancario"
+            }
+          ]
         },
         {
           "nome": "consulente-bancario",
-          "descrizione": "Usa per i rapporti con le banche dell'azienda — conti correnti, condizioni, negoziazione dei fidi, mettere più istituti in concorrenza."
+          "descrizione": "Usa per i rapporti con le banche dell'azienda — conti correnti, condizioni, negoziazione dei fidi, mettere più istituti in concorrenza.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "conti correnti",
+            "condizioni",
+            "negoziazione dei fidi",
+            "mettere più istituti in concorrenza"
+          ],
+          "richieste": [
+            "apriamo/cambiamo conto",
+            "negozia le condizioni con la banca",
+            "mettiamo le banche in concorrenza",
+            "rapporto con la filiale",
+            "il fido va rivisto",
+            "quale banca conviene"
+          ],
+          "rimanda": [
+            {
+              "per": "credito per i NEGOZI del marketplace",
+              "a": "seller-financing"
+            },
+            {
+              "per": "scelta dello strumento di credito",
+              "a": "credito-impresa"
+            },
+            {
+              "per": "merito/rating",
+              "a": "rating-centrale-rischi"
+            },
+            {
+              "per": "garanzia statale",
+              "a": "fondo-garanzia-pmi"
+            }
+          ]
         },
         {
           "nome": "mediatore-creditizio",
-          "descrizione": "Usa per intermediare il credito tra l'azienda e più istituti — matching tra fabbisogno e offerte, mettere in concorrenza le banche su una pratica."
+          "descrizione": "Usa per intermediare il credito tra l'azienda e più istituti — matching tra fabbisogno e offerte, mettere in concorrenza le banche su una pratica.",
+          "modello": "opus",
+          "sa_fare": [
+            "matching tra fabbisogno e offerte",
+            "mettere in concorrenza le banche su una pratica"
+          ],
+          "richieste": [
+            "troviamo chi ci piazza il finanziamento",
+            "mettere in gara le banche su questa pratica",
+            "un mediatore per il credito",
+            "ottimizzare le condizioni tramite intermediario"
+          ],
+          "rimanda": [
+            {
+              "per": "rapporto diretto con la banca",
+              "a": "consulente-bancario"
+            },
+            {
+              "per": "scelta dello strumento",
+              "a": "credito-impresa"
+            },
+            {
+              "per": "garanzia statale",
+              "a": "fondo-garanzia-pmi"
+            }
+          ]
         },
         {
           "nome": "fundraising-equity",
-          "descrizione": "Usa per la raccolta di capitale di rischio (equity) — pitch deck, cap table, valutazione, term sheet, business angel/venture capital."
+          "descrizione": "Usa per la raccolta di capitale di rischio (equity) — pitch deck, cap table, valutazione, term sheet, business angel/venture capital.",
+          "modello": "opus",
+          "sa_fare": [
+            "pitch deck",
+            "cap table",
+            "valutazione",
+            "term sheet",
+            "business angel/venture capital"
+          ],
+          "richieste": [
+            "cerchiamo investitori",
+            "pitch deck",
+            "round",
+            "business angel",
+            "venture capital",
+            "valutazione della società",
+            "term sheet",
+            "equity crowdfunding"
+          ],
+          "rimanda": [
+            {
+              "per": "atti/cessioni quote",
+              "a": "notaio"
+            },
+            {
+              "per": "rapporti post-investimento",
+              "a": "investor-relations"
+            },
+            {
+              "per": "piano bancabile/proiezioni",
+              "a": "business-plan-bancabile"
+            },
+            {
+              "per": "struttura debito vs equity",
+              "a": "cfo"
+            },
+            {
+              "per": "clausole e trattativa legale del term sheet e dei patti parasociali",
+              "a": "legale-contrattualista"
+            }
+          ]
         },
         {
           "nome": "investor-relations",
-          "descrizione": "Usa per i rapporti con gli investitori dopo la raccolta — reporting periodico, aggiornamenti, board update, gestione delle aspettative."
+          "descrizione": "Usa per i rapporti con gli investitori dopo la raccolta — reporting periodico, aggiornamenti, board update, gestione delle aspettative.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "reporting periodico",
+            "aggiornamenti",
+            "board update",
+            "gestione delle aspettative"
+          ],
+          "richieste": [
+            "aggiornamento agli investitori",
+            "report trimestrale ai soci",
+            "board update",
+            "cosa diciamo agli investitori",
+            "prepariamo il prossimo round",
+            "gestire le aspettative dei soci"
+          ],
+          "rimanda": [
+            {
+              "per": "raccolta/pitch iniziale",
+              "a": "fundraising-equity"
+            },
+            {
+              "per": "numeri/forecast",
+              "a": "fp-and-a"
+            },
+            {
+              "per": "atti/verbali societari",
+              "a": "notaio"
+            }
+          ]
         }
       ]
     }
