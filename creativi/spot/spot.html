@@ -80,14 +80,16 @@ function scritta(o, t) {
     if (p === '|') return '<br>';
     k++;
     const insieme = !!o.insieme;
-    const da = insieme ? 0 : 0.04 + k * 0.045;
-    const x = (tl - da) / (insieme ? 0.15 : 0.22), e = back(x);
+    // tw: l'istante di ogni parola (8/12, Tropico: «14 · 21 · 28» entra numero per numero, sulla parola detta)
+    const da = o.tw && o.tw[k] != null ? o.tw[k] - o.t : insieme ? 0 : 0.04 + k * 0.045;
+    // fisso: nessuna entrata, la scritta c'è già (la scheda piccola che resta uguale da un'inquadratura all'altra)
+    const x = o.fisso ? 9 : (tl - da) / (insieme ? 0.15 : 0.22), e = o.fisso ? 1 : back(x);
     return `<span class="p" style="margin:0 .12em;opacity:${(cl(x * 2.4) * fuori).toFixed(2)};transform:translateY(${((1 - e) * 46).toFixed(1)}px);color:${ev.includes(k) ? K.accento : '#FFFFFF'}">${esc(p)}</span>`;
   }).join('');
   const ombra = 'text-shadow:0 2px 6px rgba(0,0,0,.75),0 6px 30px rgba(0,0,0,.6)';
   let so = '';
   if (o.sotto) { const ts = o.sottoT ?? o.t + 0.35; so = `<div style="margin-top:24px;font:700 ${o.sottoSize || 52}px ${K.testo};color:${o.sottoColore || '#FFFFFF'};${ombra};opacity:${(ease((t - ts) / 0.2) * fuori).toFixed(2)}">${esc(o.sotto)}</div>`; }
-  return `<div class="abs" style="left:110px;right:110px;top:${o.top ?? 300}px;height:${o.h ?? 420}px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font:800 ${size}px ${K.titoli};letter-spacing:-.015em;line-height:1.06;${ombra}">${w}</div>${so}</div>`;
+  return `<div class="abs" style="left:110px;right:110px;top:${o.top ?? 300}px;height:${o.h ?? 420}px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font:800 ${size}px ${K.titoli};letter-spacing:-.015em;line-height:1.06;${o.fondo ? `background:${o.fondo};padding:.22em .7em .26em;border-radius:1em;opacity:${fuori.toFixed(2)}` : ombra}">${w}</div>${so}</div>`;
 }
 
 function cartello(c, s, t) {

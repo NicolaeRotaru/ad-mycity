@@ -73,7 +73,9 @@ Cartella degli attrezzi: `consegne/social/campagne/2027-01-piacenza-accesa/video
 4. `python3 -I parlato.py <presa.mp3> <cartella parl> <copione-P1.json>`. Il copione P1 ha le pause vere; se parlato.py divide male, chiave `"confini"` coi tagli presi da `silencedetect`.
 5. `python3 -I ritocca-voce.py <cartella parl> <copione-P1.json> <cartella voce>`.
 6. Misure: `python3 -I intonazione.py <cartella voce>` deve uscire 0, cioè nessuna affermazione che sale. `python3 -I misura-frasi.py <cartella voce>` dà le pause e le sillabe al secondo.
-7. Se le pause sono sotto 0,35 s o la voce corre, `python3 -I allunga-voce.py <cartella voce> <cartella nuova> --pausa-mappa 0.19,0.48,0.34,0.50 --tempo 0.96`. Le pause si allungano in proporzione e la voce va il 4% più lenta, con lo stesso tono. **Mai `--pausa-min`**: fa il metronomo.
+2b. **Se Google risponde 429 (quota del giorno finita)**, ogni modello ha la sua quota gratuita: `GEMINI_TTS_MODELLO=gemini-3.1-flash-tts-preview` davanti allo stesso comando registra la stessa voce Achird gratis (Tropico, 8/12 01:00: nove frasi giuste in una presa). Il `gemini-3.8-flash-lite-tts` invece legge anche le note di regia (92 s): non usarlo. Gli spot di MyCity sono col 3.8: dillo a Nicola nel messaggio.
+7. Se una frase sola corre (il saluto finale a 8,9 sillabe al secondo nel Tropico), `allunga-voce.py <voce> <nuova> --frase "Ci vediamo=0.84"` rallenta solo lei.
+8. Se le pause sono sotto 0,35 s o la voce corre tutta, `python3 -I allunga-voce.py <cartella voce> <cartella nuova> --pausa-mappa 0.19,0.48,0.34,0.50 --tempo 0.96`. Le pause si allungano in proporzione e la voce va il 4% più lenta, con lo stesso tono. **Mai `--pausa-min`**: fa il metronomo.
 
 ### 5 · Il montaggio (10 minuti): `creativi/spot/monta-spot.mjs`
 - Si scrive `regia.json`, con lo schema e un esempio in `creativi/spot/LEGGIMI.md`:
@@ -83,6 +85,8 @@ Cartella degli attrezzi: `consegne/social/campagne/2027-01-piacenza-accesa/video
   - le scritte e il cartello.
 - `node creativi/spot/monta-spot.mjs regia.json --out spot.mp4 --prova` dà due fotogrammi per inquadratura: si guardano.
 - Poi senza `--prova` fa il video vero, in circa 2 minuti.
+- Se il primo taglio supera 2,5 s perché la voce ha silenzio in testa: `"voce_da": -0.2` e `"anticipo": -0.2` sulla seconda scena (Tropico: da 2,73 a 2,43 s).
+- Numeri che entrano uno per volta sulla parola detta: `"parole"` nella scritta. Una scheda piccola che resta ferma fra più inquadrature: la stessa scritta in ogni scena con `"fisso": true, "anticipo": -0.15`. Le foto originali grandi (zoom 2) si scaricano con n8n, ingresso `interi`.
 - Controlli, tutti verdi prima del collaudo:
   - `node creativi/studio-social/controlla-reel.mjs spot.mp4 --primo-taglio 2.5`;
   - `python3 -I creativi/spot/tagli-sulla-voce.py spot.piano.json`, uscita 0: nessun taglio sulla voce.
@@ -125,3 +129,5 @@ Le riserve si sistemano e si ricontrolla.
 - `ffmpeg` in un ciclo `while read` si mangia l'elenco: sempre `-nostdin`.
 - Il sito del cliente da qui è bloccato dal proxy: si legge con n8n, ingresso `url`.
 - Un'ora scritta in memoria nel futuro: prima `TZ=Europe/Rome date`.
+- Una data con l'ora sola nella riga del cartello (`… dicembre · 18:30–23:00`) va a capo sul puntino: due righe separate (Tropico, 8/12).
+- Python che riscrive un JSON del cliente con `json.dumps` riformatta tutto il file: si cambia il testo con una sostituzione, poi si controlla che il JSON si legga.

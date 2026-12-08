@@ -1,0 +1,48 @@
+{
+ "origine": "copione Tropico 1 (2026-12-08 00:52), scritto e giudicato dal direttore creativo sul modello dello spot C di «Piacenza resta accesa». Fatto: registro-fatti, id clienti.tropico-lunedi-dicembre (Nicola, 2026-12-08 00:3x): il Tropico di solito il lunedì è chiuso; a dicembre apre lunedì 14, 21 e 28, dalle 18:30 alle 23:00, cucina dalle 18:30 alle 23:00, niente di diverso dagli altri giorni; si prenota su WhatsApp al 331 217 3684. Angolo: la regola e l'eccezione. Apre con una cosa che chi conosce il Tropico sa già, e la rompe nella seconda frase. Le date sono una lista detta viva, come «Il pane, la frutta, il caffè, il vino.» dello spot C. Gli orari sono due scene di cucina invece di un orario letto. Una frase con il carattere del posto (il pappagallo sul muro giallo, nessun nome di piatto). Una sola chiamata, WhatsApp, e un saluto che ripete la parola dello spot. Niente prezzi, niente alcol nominato, nessun nome di piatto: nessuna foto da far confermare. Pause: i valori qui sono quelli che parlato.py inserisce; sulla voce finita la pausa misurata esce circa 0,1 s più lunga (C5: 0,30 → 0,41 s; B6: 0,40 → 0,51 s), quindi le pause vere stanno fra 0,36 e 0,49 s, diverse fra loro. Freno: 24,24 s stimati, tetto 29,5. Voce attesa con Achird, tarata su C5 (stima 29,00 → vera 24,17 s) e B6 (29,19 → 25,49 s): circa 20-21 s; video circa 23 s col cartello.",
+ "frasi": [
+  "Il lunedì il Tropico è chiuso.",
+  "A dicembre, apriamo.",
+  "Lunedì quattordici, ventuno e ventotto.",
+  "Tre sere in più per la cena degli auguri.",
+  "Alle sei e mezza si accendono i fornelli.",
+  "I piatti escono fino alle undici.",
+  "Il pappagallo sul muro giallo è al suo posto.",
+  "Scrivici su WhatsApp e prenota il tavolo.",
+  "Ci vediamo lunedì."
+ ],
+ "via": [],
+ "pausa": {
+  "Il lunedì il Tropico è chiuso.": 0.3,
+  "A dicembre, apriamo.": 0.38,
+  "Lunedì quattordici, ventuno e ventotto.": 0.3,
+  "Tre sere in più per la cena degli auguri.": 0.36,
+  "Alle sei e mezza si accendono i fornelli.": 0.25,
+  "I piatti escono fino alle undici.": 0.35,
+  "Il pappagallo sul muro giallo è al suo posto.": 0.38,
+  "Scrivici su WhatsApp e prenota il tavolo.": 0.32,
+  "Ci vediamo lunedì.": 0.0
+ },
+ "pausa_base": 0.14,
+ "punti": {
+  "apriamo": "A dicembre, apriamo.",
+  "quattordici": "Lunedì quattordici, ventuno e ventotto.",
+  "ventuno": "Lunedì quattordici, ventuno e ventotto.",
+  "ventotto": "Lunedì quattordici, ventuno e ventotto.",
+  "sei e mezza": "Alle sei e mezza si accendono i fornelli.",
+  "undici": "I piatti escono fino alle undici.",
+  "WhatsApp": "Scrivici su WhatsApp e prenota il tavolo."
+ },
+ "regia": {
+  "Il lunedì il Tropico è chiuso.": "una cosa che tutti sanno, detta piana e a tono medio, come al bancone a un cliente di sempre; «chiuso» scende, senza tristezza",
+  "A dicembre, apriamo.": "con un mezzo sorriso: la virgola si sente, «apriamo» pieno e verso il basso. Una notizia data a un amico, mai trionfale, mai come una domanda",
+  "Lunedì quattordici, ventuno e ventotto.": "come chi conta sulle dita: ogni numero si appoggia, la virgola si sente, si chiude in basso su «ventotto». Mai piatta, mai cantilena",
+  "Tre sere in più per la cena degli auguri.": "calda, il cuore dello spot: «tre sere in più» chiaro, «auguri» scende piano. Un'affermazione",
+  "Alle sei e mezza si accendono i fornelli.": "pratica, un racconto di cucina; «fornelli» scende",
+  "I piatti escono fino alle undici.": "pratica, stesso tono della frase prima; chiude in basso su «undici», come un punto",
+  "Il pappagallo sul muro giallo è al suo posto.": "con un sorriso complice, a tono medio, non più acuta delle altre; «posto» scende",
+  "Scrivici su WhatsApp e prenota il tavolo.": "come un messaggio a un amico: «WhatsApp» detto normale, «tavolo» scende",
+  "Ci vediamo lunedì.": "un saluto sulla porta, caldo e piano; «lunedì» chiude in basso, mai come una domanda"
+ },
+ "stile_voce_proposto": "### NOTE DI REGIA (da non leggere)\nUno del Tropico, dietro il bancone da anni, che racconta a un cliente che conosce la novità di dicembre, sulla porta, tutto di fila: niente narratore, niente teatro, niente pubblicità. Voce calda e sorridente, mai urlata; stesso volume e stesso tono dall'inizio alla fine, nessun salto di tono, né in su né in giù. Ritmo calmo e sciolto, senza fretta, come chi parla a un amico; pause regolari fra una frase e l'altra. Ogni frase col punto finisce scendendo, mai come una domanda. «Il lunedì il Tropico è chiuso.»: una cosa che tutti sanno, detta piana e a tono medio; «chiuso» scende, senza tristezza. «A dicembre, apriamo.»: con un mezzo sorriso, la virgola si sente, «apriamo» pieno e verso il basso, mai trionfale. «Lunedì quattordici, ventuno e ventotto.»: come chi conta sulle dita, ogni numero si appoggia, si chiude in basso su «ventotto»; mai cantilena. «Tre sere in più per la cena degli auguri.»: calda, «auguri» scende piano. «Alle sei e mezza si accendono i fornelli.»: pratica, un racconto di cucina. «I piatti escono fino alle undici.»: stesso tono, chiude in basso su «undici». «Il pappagallo sul muro giallo è al suo posto.»: con un sorriso complice, a tono medio, non più acuta delle altre. «Scrivici su WhatsApp e prenota il tavolo.»: come un messaggio a un amico, «WhatsApp» detto normale, «tavolo» scende. «Ci vediamo lunedì.»: un saluto sulla porta, caldo e piano, «lunedì» chiude in basso, mai come una domanda. Italiano.\n#### TRASCRIZIONE (leggi solo questo)\n"
+}

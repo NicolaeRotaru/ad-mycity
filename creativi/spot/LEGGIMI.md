@@ -11,7 +11,7 @@ tipo: attrezzo
 
 **Cosa devi fare.** Niente: lo usa la sessione.
 
-**Cosa non ho verificato.** Il programma è provato su uno spot solo, quello del Tropico dell'8/12. Le clip video (al posto delle foto) sono previste ma non ancora provate.
+**Cosa non ho verificato.** Il programma è provato su uno spot solo, quello del Tropico dell'8/12 (25,2 secondi, controllo dei reel verde, nessun taglio sulla voce). Le clip video (al posto delle foto) sono previste ma non ancora provate.
 
 ---
 
@@ -53,4 +53,9 @@ I percorsi sono relativi al file di regia.
 - **moto**: `z` ingrandimento (1 = la foto copre lo schermo), `x` e `y` la parte in vista (0 = sinistra/alto, 1 = destra/basso), dall'inizio alla fine dell'inquadratura. `intera: true` mette la foto intera, larga quanto lo schermo, sopra una sua copia sfocata.
 - **luce**: punti `[quando, luminosità, durata]`; `neon: true` aggiunge lo sfarfallio di un'insegna che si accende. Altre: `luminosita`, `contrasto`, `saturazione`, `caldo` (0 = niente calore), `vignetta`, `scrim` (quanto scurisce dietro le scritte).
 - **cartello**: `fondo` (di base il colore d'accento del marchio), `chiaro` (testo scuro su fondo chiaro), `logo: false`, righe con `stile` `titolo`, `bolla`, `riga` o `piccola`.
+- **parole** di una scritta (8/12, Tropico): per ogni parola, contate da 0 senza i `|`, il suo aggancio sulla voce, oppure `null` per il ritmo normale. Così «14 · 21 · 28» entra numero per numero, ognuno sulla parola detta. Le parole non ancora entrate tengono già il loro posto: la riga non salta.
+- **fisso** di una scritta: nessuna entrata, la scritta c'è già. Serve alla scheda piccola che resta uguale da un'inquadratura all'altra: si ripete in ogni scena con `fisso: true` e `anticipo: -0.15`.
+- **fondo** di una scritta: una pillola dietro le parole (per esempio `rgba(20,20,20,.55)`), al posto dell'ombra.
+- **voce_da** sotto zero: taglia il silenzio in testa alla voce. Sullo spot del Tropico −0,2 ha portato il primo taglio da 2,73 a 2,43 secondi, dentro il limite di 2,5.
+- **musica.giu** con un numero come inizio: `[0, "apriamo", 0.6]` tiene la musica 8 dB più bassa dall'inizio e la fa salire sulla parola (0,6 = −8 dB; 0,3 = −3 dB).
 - **clip** al posto di **foto**: `"clip": "<nome>"`, coi fotogrammi in `<regia.clip>/<nome>/f0001.jpg…`; `clipFps`, `vel`.

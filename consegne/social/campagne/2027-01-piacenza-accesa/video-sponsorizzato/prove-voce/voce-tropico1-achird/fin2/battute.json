@@ -1,0 +1,198 @@
+{
+  "origine": "copione Tropico 1 P1 (2026-12-08 01:05): copione-tropico1.json del direttore creativo, sulla presa T1b (Achird, gemini-3.1-flash-tts-preview, una presa sola, regia tropico1). La quota gratuita di gemini-3.8-flash-tts era finita (429 alle 00:59). — allungata con allunga-voce.py da fin: tempo 1.0, pausa minima 0.0 s, frasi «Ci vediamo lunedì.» 0.84",
+  "durata": 23.96,
+  "tolte": [],
+  "frasi_trovate": [
+    {
+      "testo": "Il lunedì il Tropico è chiuso.",
+      "ini": 0.25,
+      "fine": 2.44
+    },
+    {
+      "testo": "A dicembre, apriamo.",
+      "ini": 3.1,
+      "fine": 4.62
+    },
+    {
+      "testo": "Lunedì quattordici, ventuno e ventotto.",
+      "ini": 5.39,
+      "fine": 8.49
+    },
+    {
+      "testo": "Tre sere in più per la cena degli auguri.",
+      "ini": 9.28,
+      "fine": 11.58
+    },
+    {
+      "testo": "Alle sei e mezza si accendono i fornelli.",
+      "ini": 12.51,
+      "fine": 14.79
+    },
+    {
+      "testo": "I piatti escono fino alle undici.",
+      "ini": 15.58,
+      "fine": 17.72
+    },
+    {
+      "testo": "Il pappagallo sul muro giallo è al suo posto.",
+      "ini": 18.7,
+      "fine": 21.27
+    },
+    {
+      "testo": "Scrivici su WhatsApp e prenota il tavolo.",
+      "ini": 22.21,
+      "fine": 24.58
+    },
+    {
+      "testo": "Ci vediamo lunedì.",
+      "ini": 25.42,
+      "fine": 26.21
+    }
+  ],
+  "battute": [
+    {
+      "testo": "Il lunedì il Tropico è chiuso.",
+      "t": 0.25,
+      "fine": 2.44
+    },
+    {
+      "testo": "A dicembre, apriamo.",
+      "t": 2.845,
+      "fine": 4.365,
+      "punti": {
+        "apriamo": 3.855
+      }
+    },
+    {
+      "testo": "Lunedì quattordici, ventuno e ventotto.",
+      "t": 4.85,
+      "fine": 7.95,
+      "punti": {
+        "quattordici": 5.51,
+        "ventuno": 6.28,
+        "ventotto": 7.22
+      }
+    },
+    {
+      "testo": "Tre sere in più per la cena degli auguri.",
+      "t": 8.355,
+      "fine": 10.655
+    },
+    {
+      "testo": "Alle sei e mezza si accendono i fornelli.",
+      "t": 11.12,
+      "fine": 13.4,
+      "punti": {
+        "sei e mezza": 11.455
+      }
+    },
+    {
+      "testo": "I piatti escono fino alle undici.",
+      "t": 13.755,
+      "fine": 15.895,
+      "punti": {
+        "undici": 15.6
+      }
+    },
+    {
+      "testo": "Il pappagallo sul muro giallo è al suo posto.",
+      "t": 16.35,
+      "fine": 18.92
+    },
+    {
+      "testo": "Scrivici su WhatsApp e prenota il tavolo.",
+      "t": 19.405,
+      "fine": 21.775,
+      "punti": {
+        "WhatsApp": 20.23
+      }
+    },
+    {
+      "testo": "Ci vediamo lunedì.",
+      "t": 22.2,
+      "fine": 23.14
+    }
+  ],
+  "prosodia": {
+    "presenza": {
+      "banda_hz": [
+        2000.0,
+        4000.0
+      ],
+      "rispetto_a_hz": [
+        70.0,
+        14000.0
+      ],
+      "soglia_db": -0.5,
+      "grezza_db": -15.45,
+      "rifinita_db": -14.27,
+      "delta_db": 1.18,
+      "verdetto": "verde",
+      "verdetto_banda": "verde",
+      "acuti": {
+        "banda_hz": [
+          4000.0,
+          10000.0
+        ],
+        "rispetto_a_hz": [
+          70.0,
+          14000.0
+        ],
+        "soglia_db": -1.0,
+        "grezza_db": -15.34,
+        "rifinita_db": -15.45,
+        "delta_db": -0.11,
+        "verdetto": "verde"
+      }
+    },
+    "velocita": {
+      "frasi_lunghe": 7,
+      "minimo_sillabe": 9,
+      "avviso": "solo misura: soglia da tarare sulle tre prove di voce",
+      "piu_lenta": {
+        "sillabe_al_secondo": 4.52,
+        "testo": "Lunedì quattordici, ventuno e ventotto."
+      },
+      "piu_veloce": {
+        "sillabe_al_secondo": 6.58,
+        "testo": "Alle sei e mezza si accendono i fornelli."
+      },
+      "rapporto": 1.456
+    },
+    "tono": {
+      "meta_s": 11.62,
+      "avviso": "solo misura: soglia da tarare sulle tre prove di voce",
+      "prima_hz": 124.0,
+      "seconda_hz": 142.9,
+      "calo_st": -2.45
+    },
+    "catena": "highpass=f=70,equalizer=f=210:t=q:w=0.9:g=1,equalizer=f=3000:t=q:w=1.2:g=2",
+    "stanza_db": -24
+  },
+  "ritocchi": {
+    "da": "/home/user/ad-mycity/consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/voce-tropico1-achird/parl",
+    "copione": "copione-tropico1-P1.json",
+    "chiesti": {
+      "uniforma": {
+        "max_db": 4,
+        "fatto": {
+          "Il lunedì il Tropico è chiuso.": -1.2,
+          "A dicembre, apriamo.": -0.1,
+          "Lunedì quattordici, ventuno e ventotto.": 1.2,
+          "Tre sere in più per la cena degli auguri.": 2.7,
+          "Alle sei e mezza si accendono i fornelli.": 0.0,
+          "I piatti escono fino alle undici.": 1.9,
+          "Il pappagallo sul muro giallo è al suo posto.": 0.9,
+          "Scrivici su WhatsApp e prenota il tavolo.": -1.0,
+          "Ci vediamo lunedì.": -3.0
+        }
+      },
+      "comprimi": {
+        "sopra_db": 4,
+        "rapporto": 2.5
+      },
+      "punti": [],
+      "perche": "come la voce B6"
+    }
+  }
+}

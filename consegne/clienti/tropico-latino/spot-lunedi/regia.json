@@ -1,0 +1,368 @@
+{
+ "nota": "Spot del Tropico Latino, aperti i lunedì di dicembre (2026-12-08 01:20). Regia del direttore creativo (REGIA.md), voce Achird presa T1b. Le foto sono del cliente: stanno nella scratchpad, mai nel deposito. Se la scratchpad è stata pulita si riscaricano da Drive col flusso n8n wiisVcwg30v9r46v (cartella 1xmgA0OlhmuOOCFDF2qHC-l7Cg2DlZOZa; _MG_0286-intero.jpg è _MG_0286.jpg all'originale 6000x4000, id 1fNxEX_sQpcBMWEQ_uxStyF-dnjvj1orK).",
+ "cliente": "/home/user/N8N/flussi/ad-studio/studio-canva/clienti/tropico-latino.json",
+ "cartella_font": "/home/user/N8N/officina/font",
+ "logo": "/tmp/claude-0/s/797654221231/scratchpad/tropico/logo.png",
+ "voce": "/home/user/ad-mycity/consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/voce-tropico1-achird/fin2",
+ "voce_da": -0.2,
+ "foto": "/tmp/claude-0/s/797654221231/scratchpad/tropico/hd",
+ "musica": {
+  "file": "/home/user/ad-mycity/creativi/studio-social/musica-vera/natalizio.mp3",
+  "da": 0,
+  "sotto_voce_db": 10,
+  "giu": [
+   [
+    0,
+    "apriamo",
+    0.6
+   ],
+   [
+    "Scrivici",
+    "fine:Scrivici",
+    0.3
+   ]
+  ]
+ },
+ "dopo_ultima": 2.3,
+ "grana": 0.05,
+ "scene": [
+  {
+   "id": "muro-buio",
+   "foto": "_MG_0286.jpg",
+   "moto": {
+    "z": [
+     1.0,
+     1.04
+    ],
+    "x": [
+     0.47,
+     0.48
+    ],
+    "y": [
+     0.45,
+     0.45
+    ]
+   },
+   "luce": [
+    [
+     null,
+     0.25
+    ]
+   ],
+   "scritte": [
+    {
+     "testo": "Il lunedì | il Tropico | è chiuso.",
+     "quando": "Il lunedì",
+     "ev": [
+      1
+     ],
+     "top": 300,
+     "size": 112
+    }
+   ]
+  },
+  {
+   "id": "muro-luce",
+   "aggancio": "A dicembre",
+   "foto": "_MG_0286.jpg",
+   "moto": {
+    "z": [
+     1.25,
+     1.3
+    ],
+    "x": [
+     0.48,
+     0.48
+    ],
+    "y": [
+     0.48,
+     0.46
+    ]
+   },
+   "luce": [
+    [
+     null,
+     0.25
+    ],
+    [
+     "apriamo",
+     1,
+     0.45
+    ]
+   ],
+   "scritte": [
+    {
+     "testo": "A dicembre | apriamo.",
+     "ev": [
+      2
+     ],
+     "top": 300,
+     "parole": [
+      null,
+      null,
+      "apriamo"
+     ]
+    }
+   ],
+   "anticipo": -0.2
+  },
+  {
+   "id": "date",
+   "aggancio": "Lunedì quattordici",
+   "foto": "_MG_0449.jpg",
+   "moto": {
+    "z": [
+     1.04,
+     1.12
+    ],
+    "y": [
+     0.55,
+     0.5
+    ]
+   },
+   "scritte": [
+    {
+     "testo": "Lunedì | 14 · 21 · 28 | dicembre",
+     "ev": [
+      1,
+      3,
+      5
+     ],
+     "top": 280,
+     "h": 480,
+     "size": 120,
+     "parole": [
+      null,
+      "quattordici",
+      "ventuno",
+      "ventuno",
+      "ventotto",
+      "ventotto",
+      "fine:Lunedì quattordici"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cameriere",
+   "aggancio": "Tre sere",
+   "foto": "_MG_0405.jpg",
+   "moto": {
+    "z": [
+     1.1,
+     1.14
+    ],
+    "x": [
+     0.36,
+     0.48
+    ],
+    "y": [
+     0.58,
+     0.58
+    ]
+   },
+   "scritte": [
+    {
+     "testo": "Lun 14 · 21 · 28",
+     "ev": [
+      1,
+      3,
+      5
+     ],
+     "top": 280,
+     "h": 110,
+     "size": 50,
+     "fondo": "rgba(20,20,20,.55)",
+     "insieme": true
+    },
+    {
+     "testo": "3 sere | in più",
+     "ev": [
+      0,
+      1
+     ],
+     "top": 430,
+     "h": 420
+    }
+   ]
+  },
+  {
+   "id": "cucina",
+   "aggancio": "Alle sei",
+   "foto": "_MG_0430.jpg",
+   "moto": {
+    "z": [
+     1.12,
+     1.22
+    ],
+    "x": [
+     0.4,
+     0.38
+    ],
+    "y": [
+     0.62,
+     0.66
+    ]
+   },
+   "scritte": [
+    {
+     "testo": "Lun 14 · 21 · 28",
+     "ev": [
+      1,
+      3,
+      5
+     ],
+     "top": 280,
+     "h": 110,
+     "size": 50,
+     "fondo": "rgba(20,20,20,.55)",
+     "fisso": true,
+     "anticipo": -0.15
+    },
+    {
+     "testo": "Dalle 18:30",
+     "quando": "sei e mezza",
+     "ev": [
+      1
+     ],
+     "top": 430,
+     "h": 420
+    }
+   ]
+  },
+  {
+   "id": "passe",
+   "aggancio": "I piatti",
+   "foto": "_MG_0399.jpg",
+   "moto": {
+    "z": [
+     1.0,
+     1.06
+    ],
+    "x": [
+     0.56,
+     0.44
+    ],
+    "y": [
+     0.55,
+     0.55
+    ]
+   },
+   "scritte": [
+    {
+     "testo": "Lun 14 · 21 · 28",
+     "ev": [
+      1,
+      3,
+      5
+     ],
+     "top": 280,
+     "h": 110,
+     "size": 50,
+     "fondo": "rgba(20,20,20,.55)",
+     "fisso": true,
+     "anticipo": -0.15
+    },
+    {
+     "testo": "Cucina | fino alle 23:00",
+     "ev": [
+      3
+     ],
+     "top": 430,
+     "h": 420,
+     "parole": [
+      null,
+      null,
+      null,
+      "undici"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pappagallo",
+   "aggancio": "Il pappagallo",
+   "foto": "_MG_0286-intero.jpg",
+   "moto": {
+    "z": [
+     2.0,
+     1.4
+    ],
+    "x": [
+     0.47,
+     0.48
+    ],
+    "y": [
+     0.4,
+     0.46
+    ]
+   },
+   "scritte": [
+    {
+     "testo": "Via Mazzini, | dal 1992",
+     "ev": [
+      3
+     ],
+     "top": 300
+    }
+   ]
+  },
+  {
+   "id": "mani",
+   "aggancio": "Scrivici",
+   "foto": "_MG_0437.jpg",
+   "intera": true,
+   "moto": {
+    "z": [
+     1.0,
+     1.06
+    ],
+    "y": [
+     0.55,
+     0.5
+    ]
+   },
+   "scritte": [
+    {
+     "testo": "Prenota | su WhatsApp",
+     "quando": "WhatsApp",
+     "ev": [
+      2
+     ],
+     "top": 300
+    }
+   ]
+  },
+  {
+   "id": "fine",
+   "aggancio": "Ci vediamo",
+   "cartello": {
+    "chiaro": true,
+    "righe": [
+     {
+      "stile": "titolo",
+      "testo": "Prenota su WhatsApp"
+     },
+     {
+      "stile": "bolla",
+      "sopra": "WhatsApp",
+      "testo": "331 217 3684"
+     },
+     {
+      "stile": "riga",
+      "testo": "Lunedì 14, 21 e 28 dicembre"
+     },
+     {
+      "stile": "riga",
+      "testo": "18:30–23:00",
+      "spazio": 0
+     },
+     {
+      "stile": "piccola",
+      "testo": "Via Mazzini 77/A · Piacenza"
+     }
+    ]
+   }
+  }
+ ]
+}

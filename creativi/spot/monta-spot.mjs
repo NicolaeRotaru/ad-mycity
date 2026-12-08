@@ -54,7 +54,7 @@ const MARCHIO = { ...col, font, titoli: font.some((f) => f.famiglia === 'Titoli'
 // ——— La voce: intera.mp3 + battute.json (parlato.py / ritocca-voce.py / allunga-voce.py) ———
 const VOCE = qui(R.voce);
 const B = JSON.parse(readFileSync(join(VOCE, 'battute.json'), 'utf8')).battute;
-const VDA = R.voce_da ?? 0; // la voce può partire un poco dopo l'inizio del video
+const VDA = R.voce_da ?? 0; // la voce può partire un poco dopo l'inizio del video; sotto zero si taglia il silenzio in testa (8/12, Tropico: primo taglio entro 2,5 s)
 const quando = (chi) => {
   if (typeof chi === 'number') return chi;
   if (chi.startsWith('fine:')) { const b = B.find((x) => x.testo.startsWith(chi.slice(5))); if (!b) throw new Error('Nella voce manca la frase: ' + chi.slice(5)); return b.fine + VDA; }
@@ -78,6 +78,8 @@ for (const s of SC) {
     if (voce - o.t > 0.3 + 1e-6) throw new Error(`La scritta «${o.testo}» anticipa la voce di ${(voce - o.t).toFixed(2)} s: al massimo 0,3`);
     if (o.sottoQuando) o.sottoT = +(quando(o.sottoQuando) + (o.sottoAnticipo ?? -0.05)).toFixed(3);
     if (o.fino != null) o.fino = +(quando(o.fino)).toFixed(3);
+    // parole: per ogni parola (contate da 0, senza i «|») il suo aggancio sulla voce, o null per il ritmo normale
+    if (o.parole) o.tw = o.parole.map((q) => (q == null ? null : +Math.max(o.t, quando(q) + (o.anticipo ?? -0.05)).toFixed(3)));
   }
 }
 const D = fine;
@@ -102,7 +104,7 @@ if (PROVA) {
 const TMP = USCITA.replace(/\.mp4$/, '-tmp'); mkdirSync(TMP, { recursive: true });
 // ——— Audio: la voce intera, la musica 10 dB sotto, un fruscio su ogni taglio ———
 const voce = join(TMP, 'voce.wav'), mus = join(TMP, 'musica.wav'), fru = join(TMP, 'fruscii.wav'), mix = join(TMP, 'mix.wav');
-ff('-i', join(VOCE, 'intera.mp3'), '-af', `aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.02,adelay=${Math.round(VDA * 1000)}:all=1,apad=whole_dur=${D}`, '-t', D.toFixed(3), voce);
+ff('-i', join(VOCE, 'intera.mp3'), '-af', `aresample=48000,aformat=channel_layouts=stereo,${VDA < 0 ? `atrim=start=${(-VDA).toFixed(3)},asetpts=PTS-STARTPTS,` : ''}afade=t=in:d=0.02,adelay=${Math.max(0, Math.round(VDA * 1000))}:all=1,apad=whole_dur=${D}`, '-t', D.toFixed(3), voce);
 {
   const M = R.musica || {};
   if (!M.file || !existsSync(qui(M.file))) throw new Error('Manca la musica (musica.file nella regia)');
@@ -152,6 +154,6 @@ enc.stdin.end(); await fatto; await browser.close();
 }
 // il registro del montaggio: serve al collaudo per misurare tagli e scritte senza rileggere la regia
 writeFileSync(USCITA.replace(/\.mp4$/, '.piano.json'), JSON.stringify({ regia: resolve(FILE_REGIA), voce: VOCE, voce_da: VDA, durata: D, fps: FPS,
-  inquadrature: SC.map((s) => ({ id: s.id, t0: s.t0, d: s.d, foto: s.foto || s.clip || null, aggancio: s.aggancio ?? null, scritte: (s.scritte || []).map((o) => ({ testo: o.testo, t: o.t, fino: o.fino ?? null })) })) }, null, 1));
+  inquadrature: SC.map((s) => ({ id: s.id, t0: s.t0, d: s.d, foto: s.foto || s.clip || null, aggancio: s.aggancio ?? null, scritte: (s.scritte || []).map((o) => ({ testo: o.testo, t: o.t, fino: o.fino ?? null, tw: o.tw ?? null, fisso: !!o.fisso })) })) }, null, 1));
 rmSync(TMP, { recursive: true, force: true });
 console.log(`fatto → ${USCITA} (${durata(USCITA).toFixed(2)} s)`);

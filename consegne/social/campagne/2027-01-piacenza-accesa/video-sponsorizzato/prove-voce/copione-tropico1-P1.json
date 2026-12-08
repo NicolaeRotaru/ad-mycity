@@ -1,0 +1,99 @@
+{
+ "origine": "copione Tropico 1 P1 (2026-12-08 01:05): copione-tropico1.json del direttore creativo, sulla presa T1b (Achird, gemini-3.1-flash-tts-preview, una presa sola, regia tropico1). La quota gratuita di gemini-3.8-flash-tts era finita (429 alle 00:59).",
+ "frasi": [
+  "Il lunedì il Tropico è chiuso.",
+  "A dicembre, apriamo.",
+  "Lunedì quattordici, ventuno e ventotto.",
+  "Tre sere in più per la cena degli auguri.",
+  "Alle sei e mezza si accendono i fornelli.",
+  "I piatti escono fino alle undici.",
+  "Il pappagallo sul muro giallo è al suo posto.",
+  "Scrivici su WhatsApp e prenota il tavolo.",
+  "Ci vediamo lunedì."
+ ],
+ "via": [],
+ "pausa": {
+  "Il lunedì il Tropico è chiuso.": 0.42,
+  "A dicembre, apriamo.": 0.5,
+  "Lunedì quattordici, ventuno e ventotto.": 0.42,
+  "Tre sere in più per la cena degli auguri.": 0.48,
+  "Alle sei e mezza si accendono i fornelli.": 0.37,
+  "I piatti escono fino alle undici.": 0.47,
+  "Il pappagallo sul muro giallo è al suo posto.": 0.5,
+  "Scrivici su WhatsApp e prenota il tavolo.": 0.44,
+  "Ci vediamo lunedì.": 0.1
+ },
+ "pausa_base": 0.14,
+ "punti": {
+  "apriamo": "A dicembre, apriamo.",
+  "quattordici": "Lunedì quattordici, ventuno e ventotto.",
+  "ventuno": "Lunedì quattordici, ventuno e ventotto.",
+  "ventotto": "Lunedì quattordici, ventuno e ventotto.",
+  "sei e mezza": "Alle sei e mezza si accendono i fornelli.",
+  "undici": "I piatti escono fino alle undici.",
+  "WhatsApp": "Scrivici su WhatsApp e prenota il tavolo."
+ },
+ "regia": {
+  "Il lunedì il Tropico è chiuso.": "una cosa che tutti sanno, detta piana e a tono medio, come al bancone a un cliente di sempre; «chiuso» scende, senza tristezza",
+  "A dicembre, apriamo.": "con un mezzo sorriso: la virgola si sente, «apriamo» pieno e verso il basso. Una notizia data a un amico, mai trionfale, mai come una domanda",
+  "Lunedì quattordici, ventuno e ventotto.": "come chi conta sulle dita: ogni numero si appoggia, la virgola si sente, si chiude in basso su «ventotto». Mai piatta, mai cantilena",
+  "Tre sere in più per la cena degli auguri.": "calda, il cuore dello spot: «tre sere in più» chiaro, «auguri» scende piano. Un'affermazione",
+  "Alle sei e mezza si accendono i fornelli.": "pratica, un racconto di cucina; «fornelli» scende",
+  "I piatti escono fino alle undici.": "pratica, stesso tono della frase prima; chiude in basso su «undici», come un punto",
+  "Il pappagallo sul muro giallo è al suo posto.": "con un sorriso complice, a tono medio, non più acuta delle altre; «posto» scende",
+  "Scrivici su WhatsApp e prenota il tavolo.": "come un messaggio a un amico: «WhatsApp» detto normale, «tavolo» scende",
+  "Ci vediamo lunedì.": "un saluto sulla porta, caldo e piano; «lunedì» chiude in basso, mai come una domanda"
+ },
+ "pausa_nota": "pause +0,12 s rispetto al copione, come B6-P1: il direttore ha tarato le pause vere (0,36-0,49 s) su B6, dove il P1 aggiungeva 0,12",
+ "ritocchi": {
+  "uniforma": {
+   "max_db": 4
+  },
+  "comprimi": {
+   "sopra_db": 4,
+   "rapporto": 2.5
+  },
+  "punti": [],
+  "perche": "come la voce B6"
+ },
+ "scelta_presa": "T1b (Achird, gemini-3.1-flash-tts-preview, 2026-12-08 01:00), una presa sola",
+ "stile_voce_proposto": "tropico1",
+ "confini": [
+  [
+   0.2,
+   2.45
+  ],
+  [
+   3.1,
+   4.62
+  ],
+  [
+   5.38,
+   8.51
+  ],
+  [
+   9.27,
+   11.62
+  ],
+  [
+   12.5,
+   14.82
+  ],
+  [
+   15.58,
+   17.71
+  ],
+  [
+   18.7,
+   21.27
+  ],
+  [
+   22.2,
+   24.6
+  ],
+  [
+   25.41,
+   26.25
+  ]
+ ]
+}
