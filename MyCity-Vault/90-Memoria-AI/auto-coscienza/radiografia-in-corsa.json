@@ -1,70 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-08 16:58",
+  "aggiornato": "2026-12-08 17:10",
   "scansioni": [
-    {
-      "quando": "2026-10-11 07:37",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/apprendimento-guardiano.mjs": "b8f832a67ac0",
-        "cervello/documenti-di-governo.mjs": "ecab81e3d95c",
-        "cervello/errore-motore.mjs": "9971410e7263",
-        "cervello/lib-sensori-verdetto.mjs": "4ba52d695fbe",
-        "cervello/retry-policy.mjs": "38d4fb7a9831",
-        "cervello/scadenzario-check.mjs": "d0bf1a0f59a6",
-        "cervello/scadenze-del-cancello.mjs": "9229d4dca022",
-        "cervello/stampo-check.mjs": "c342a25311db",
-        "cervello/stampo-metro.mjs": "794bd6725b1a"
-      }
-    },
-    {
-      "quando": "2026-10-11 08:16",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/apprendimento-guardiano.mjs": "b8f832a67ac0",
-        "cervello/documenti-di-governo.mjs": "ecab81e3d95c",
-        "cervello/errore-motore.mjs": "9971410e7263",
-        "cervello/lib-sensori-verdetto.mjs": "4ba52d695fbe",
-        "cervello/retry-policy.mjs": "38d4fb7a9831",
-        "cervello/scadenzario-check.mjs": "d0bf1a0f59a6",
-        "cervello/scadenze-del-cancello.mjs": "6d91c9afd114",
-        "cervello/stampo-check.mjs": "c342a25311db",
-        "cervello/stampo-metro.mjs": "794bd6725b1a"
-      }
-    },
-    {
-      "quando": "2026-10-11 23:28",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "AR-975",
-        "AR-976",
-        "AR-977"
-      ],
-      "nota": "collaudo indipendente dell'11/10: 3 difetti aperti come schede; un quarto (il nome dipendeva dall'ordine delle schede) riparato subito in questo lotto con la prova ⑥-bis e la sua mutazione",
-      "file": {
-        "cervello/radiografia-marketplace-digest.mjs": "6f7e248d5762",
-        "cervello/referti-sito.mjs": "d87f718fcfbe"
-      }
-    },
     {
       "quando": "2026-10-17 18:16",
       "casa": "marketplace",
@@ -7633,7 +7570,72 @@
       }
     },
     {
-      "quando": "2026-12-08 16:38",
+      "quando": "2026-12-08 16:30",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/ufficio/compito/esito/route.ts": "dfd177767c9f",
+        "pannello/src/app/api/ufficio/compito/route.ts": "68c077de89e2",
+        "pannello/src/app/api/ufficio/route.ts": "ffaddd35bc50"
+      }
+    },
+    {
+      "quando": "2026-12-08 16:30",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "024e70a546ff",
+        "pannello/src/lib/serratura.ts": "bb916594c5d6",
+        "pannello/src/lib/store.ts": "e0f45dcc82ee",
+        "pannello/src/lib/ufficio/chat.ts": "c103afb71891",
+        "pannello/src/lib/ufficio/compito.ts": "80dad2c8269b",
+        "pannello/src/lib/ufficio/via-ad.ts": "ee808d7a47d9"
+      }
+    },
+    {
+      "quando": "2026-12-08 16:48",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/seller/ufficio/page.tsx": "3b601f63ba8d",
+        "components/seller/UfficioDelNegozio.tsx": "f097384cd31b",
+        "components/seller/SellerShell.tsx": "94b837e48765"
+      }
+    },
+    {
+      "quando": "2026-12-08 16:48",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/seller/ufficio.ts": "ded5bcb2bf20"
+      }
+    },
+    {
+      "quando": "2026-12-08 17:10",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
       "repo": "ad",
@@ -7643,13 +7645,14 @@
       "schede": [],
       "nota": "",
       "file": {
+        "cervello/allocazione-check.mjs": "b3a37f367aee",
         "cervello/kit-visita-check.mjs": "ab4672f986a3",
         "cervello/listino-registro.mjs": "26ec1be9366f",
         "cervello/scheda-cliente.mjs": "5cb7a9db07cf"
       }
     },
     {
-      "quando": "2026-12-08 16:38",
+      "quando": "2026-12-08 17:10",
       "casa": "macchina",
       "dimensione": "cadenza-esecuzione",
       "repo": "ad",
@@ -7660,23 +7663,6 @@
       "nota": "",
       "file": {
         ".claude/skills/scheda-da-foto/SKILL.md": "a59f646aa606"
-      }
-    },
-    {
-      "quando": "2026-12-08 16:58",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "Una riga nella mappa: consegne/sessioni/ va a business (9 passaggi su negozi, preventivi, listino, vetrina). Sposta 4 file su 1374 dal non classificato; quota macchina 43% contro soglia 70%: il freno non si indebolisce. Tetto non toccato.",
-      "file": {
-        "cervello/allocazione-check.mjs": "b3a37f367aee",
-        "cervello/kit-visita-check.mjs": "ab4672f986a3",
-        "cervello/listino-registro.mjs": "26ec1be9366f",
-        "cervello/scheda-cliente.mjs": "5cb7a9db07cf"
       }
     }
   ]
