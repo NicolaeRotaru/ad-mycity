@@ -3,7 +3,7 @@
 // stessa ricerca «chi lo sa fare» della casella in alto, e se nessuno ha quelle parole nel mansionario
 // il compito va all'AD, che sceglie lui. La partenza è quella di sempre: POST /api/ufficio/compito.
 import { chiSaFare, type Candidato, type ProfiloSenior } from "./abilita";
-import { chatDi, leggiCompito, type CompitoUfficio } from "./compito";
+import { chatDelCompito, chatDi, leggiCompito, type CompitoUfficio } from "./compito";
 
 export type SceltaChat = { nome: string; perche: string; altri: Candidato[] };
 
@@ -96,7 +96,8 @@ const taglia = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "�
  */
 export function contestoChat(righe: readonly Riga[], chat: string, escludi?: string): string {
   const scambi = righe
-    .filter((r) => r.id !== escludi && chatDi(String(r.richiesta ?? "")) === chat)
+    // Un compito partito dalla scheda di un senior non ha la riga della chat: la sua chat è lui stesso.
+    .filter((r) => r.id !== escludi && chatDelCompito({ id: r.id, chat: chatDi(String(r.richiesta ?? "")) }) === chat)
     .sort((a, b) => a.created_at.localeCompare(b.created_at))
     .slice(-SCAMBI_RICORDATI)
     .map((r) => {
@@ -126,10 +127,14 @@ export function conContesto(richiesta: string, contesto: string): string {
 
 export type ChatUfficio = { id: string; titolo: string; ultima: string; messaggi: number };
 
-/** Le chat che hanno almeno un messaggio, la più recente per prima. Il titolo è il primo messaggio. */
+/** Le chat che hanno almeno un messaggio, la più recente per prima. Il titolo è il primo messaggio. Anche un compito
+ * dato dalla scheda di un senior o di una stanza è una chat: la sua (`chatDelCompito`). */
 export function elencoChat(compiti: readonly CompitoUfficio[]): ChatUfficio[] {
   const per = new Map<string, CompitoUfficio[]>();
-  for (const c of compiti) if (c.chat) per.set(c.chat, [...(per.get(c.chat) ?? []), c]);
+  for (const c of compiti) {
+    const id = chatDelCompito(c);
+    per.set(id, [...(per.get(id) ?? []), c]);
+  }
   return [...per.entries()]
     .map(([id, l]) => {
       const ordinati = [...l].sort((a, b) => a.creato.localeCompare(b.creato));

@@ -28,7 +28,7 @@ test("la persona toccata da Nicola vince, ma solo se esiste", () => {
 });
 
 // ── Le chat multiple ──────────────────────────────────────────────────────────────────────────────
-import { preparaCompito, chatDi, leggiCompito } from "./ufficio/compito.ts";
+import { preparaCompito, chatDi, chatDelCompito, leggiCompito } from "./ufficio/compito.ts";
 import { contestoChat, conContesto, elencoChat, TETTO_RICORDO } from "./ufficio/chat.ts";
 
 const SQUADRA = { stanze: [{ titolo: "Finanza", membri: [{ nome: "finanza" }] }] };
@@ -81,7 +81,7 @@ test("la conversazione va all'AD in ordine, solo della stessa chat, e con un tet
   assert.ok(mandato.indexOf("Nicola: Primo") < mandato.indexOf("\nIl compito:\n"));
 });
 
-test("l'elenco delle chat: titolo dal primo messaggio, la più recente in cima", () => {
+test("l'elenco delle chat: titolo dal primo messaggio, la più recente in cima, e il compito dalla scheda ha la sua", () => {
   const c = (id: string, chat: string | null, creato: string, testo: string) =>
     ({ id, chat, creato, aggiornato: creato, stato: "fatto", chi: "finanza", squadra: false, testo, esito: null, risposta: null });
   const l = elencoChat([
@@ -90,7 +90,27 @@ test("l'elenco delle chat: titolo dal primo messaggio, la più recente in cima",
     c("3", "99999999-2222-4333-8444-555555555555", "2026-12-08T11:00:00Z", "Post per Tropico"),
     c("4", null, "2026-12-08T13:00:00Z", "Compito dalla scheda"),
   ]);
-  assert.deepEqual(l.map((x) => [x.titolo, x.messaggi]), [["Incassi di novembre", 2], ["Post per Tropico", 1]]);
+  // Nicola, 8/12/2026 21:18: «Vedi l'ultimo compito svolto dal seo? Non c'è la sua chat». Prima restava fuori.
+  assert.deepEqual(l.map((x) => [x.titolo, x.messaggi]), [["Compito dalla scheda", 1], ["Incassi di novembre", 2], ["Post per Tropico", 1]]);
+  assert.equal(l[0].id, "4", "la chat di un compito dato dalla scheda è il compito stesso");
+});
+
+test("si può continuare la chat di un compito dato dalla scheda: il seguito si attacca e l'AD rilegge la domanda di prima", () => {
+  const S = "22222222-3333-4444-8555-666666666666"; // l'id del compito dato dalla scheda del seo
+  const primo = preparaCompito({ senior: "finanza", testo: "Hai mai analizzato la seo del marketplace?" }, SQUADRA as never, ora);
+  const seguito = preparaCompito({ senior: "finanza", testo: "Allora fallo adesso", chat: S }, SQUADRA as never, ora);
+  assert.ok(primo.ok && seguito.ok);
+  if (!primo.ok || !seguito.ok) return;
+  const righe = [
+    { id: S, created_at: "2026-12-08T20:14:00Z", stato: "fatto", richiesta: primo.richiesta, risultato: "Non ho i dati del sito." },
+    { id: "33333333-4444-4555-8666-777777777777", created_at: "2026-12-08T20:20:00Z", stato: "in_attesa", richiesta: seguito.richiesta },
+  ];
+  const compiti = righe.map((r) => leggiCompito({ ...r, updated_at: r.created_at })!);
+  assert.deepEqual(compiti.map(chatDelCompito), [S, S]);
+  assert.deepEqual(elencoChat(compiti).map((x) => [x.id, x.titolo, x.messaggi]), [[S, "Hai mai analizzato la seo del marketplace?", 2]]);
+  const contesto = contestoChat(righe, S, "33333333-4444-4555-8666-777777777777");
+  assert.match(contesto, /Hai mai analizzato la seo del marketplace\?/);
+  assert.match(contesto, /Non ho i dati del sito\./);
 });
 
 // ── Lo smistamento delle domande sull'ufficio (Nicola, 8/12/2026) ─────────────────────────────────

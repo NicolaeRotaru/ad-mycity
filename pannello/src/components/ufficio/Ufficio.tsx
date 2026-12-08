@@ -5,7 +5,8 @@
  *
  * Due promesse, tutte e due provate da `node --test` sulle funzioni pure:
  *   - si muove solo ciò che i dati dicono (@/lib/ufficio/stato): chi è fermo dorme, chi non ha mai
- *     lavorato ha la sedia vuota, e «non so» non diventa mai «zero»;
+ *     lavorato siede sbiadito dentro un tratteggio, fermo e a schermo spento (Nicola, 8/12/2026: «aggiungi
+ *     quelli che non sono mai stati usati»: prima era una sedia vuota), e «non so» non diventa mai «zero»;
  *   - nessun omino attraversa un muro o una scrivania (@/lib/ufficio/pianta).
  *
  * Serve a guidare la squadra, non solo a guardarla: in alto «Cosa dice l'ufficio» (chi aspetta una
@@ -28,7 +29,7 @@ import { chiStaQui, costruisciPianta, idStanza, lunghezza, percorso, puntoLungo,
 import { osservazioni, type Evento, type Osservazione, type SchedaSenior, type StatoSenior, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
 import { chiSaFare, type ProfiloSenior } from "@/lib/ufficio/abilita";
 import { CHAT_LUNGA, chiSeNeOccupa, elencoChat } from "@/lib/ufficio/chat";
-import { compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
+import { chatDelCompito, compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
 
 const TILE = 16;
 const S = 1.25; // grandezza degli omini rispetto al quadretto
@@ -73,7 +74,7 @@ const STATI: Record<StatoSenior, { breve: string; lungo: string; colore: string 
   errore: { breve: "Errore", lungo: "Un suo lavoro si è fermato con un errore nelle ultime 24 ore.", colore: "#d1495b" },
   sveglio: { breve: "Sveglio", lungo: "Ha fatto qualcosa negli ultimi 7 giorni.", colore: "#5c7cfa" },
   dorme: { breve: "Dorme", lungo: "Ha lavorato, ma più di 7 giorni fa.", colore: "#8d8d99" },
-  mai: { breve: "Mai usato", lungo: "Nessuna traccia di lavoro in nessuna fonte: la sedia è vuota.", colore: "#bdb7ad" },
+  mai: { breve: "Mai usato", lungo: "Nessuna traccia di lavoro in nessuna fonte: siede alla scrivania, ma non ha ancora fatto un lavoro.", colore: "#bdb7ad" },
 };
 const ORDINE_STATI: StatoSenior[] = ["lavora", "aspetta-te", "consegnato", "errore", "sveglio", "dorme", "mai"];
 const PESO: Record<StatoSenior, number> = { lavora: 5, "aspetta-te": 4, consegnato: 3, errore: 3, sveglio: 2, dorme: 1, mai: 0 };
@@ -522,7 +523,7 @@ export default function Ufficio() {
     const y = ((ev.clientY - box.top) / box.height) * pianta.h;
     // Il raggio del tocco è almeno 14 px veri sullo schermo, non solo «un omino»: sul telefono un omino è
     // alto 9-10 px, e un dito spostato di 8 px lo mancava quasi sempre (collaudo del 7/12/2026: 3 su 132).
-    // Vince il più vicino fra tutti i posti, sedie vuote comprese (chiStaQui, provata in ufficio-pianta.test).
+    // Vince il più vicino fra tutti i posti, anche di chi non ha mai lavorato (chiStaQui, provata in ufficio-pianta.test).
     const pxPerQuadretto = (box.width / Math.max(1, pianta.w)) || 1;
     const nome = chiStaQui(x, y, pianta.posti, posizioniRef.current, Math.max(0.95 * S, 14 / pxPerQuadretto), 0.7 * S);
     if (nome) return { tipo: "senior", nome };
@@ -1113,10 +1114,10 @@ export default function Ufficio() {
         );
       })()}
       {chatAttiva === null && <p className="text-sm text-black/55">Chat nuova: scrivi la prima domanda qui sotto.</p>}
-      {compiti && chatAttiva && compiti.some((c) => c.chat === chatAttiva) && (
+      {compiti && chatAttiva && compiti.some((c) => chatDelCompito(c) === chatAttiva) && (
         // In colonna rovesciata: la richiesta più nuova sta in fondo ed è quella che si vede, anche quando la lista scorre.
         <ol aria-live="polite" className="flex flex-col-reverse gap-[13px] max-h-[377px] overflow-y-auto">
-          {compiti.filter((c) => c.chat === chatAttiva).slice(0, 40).map((c) => {
+          {compiti.filter((c) => chatDelCompito(c) === chatAttiva).slice(0, 40).map((c) => {
             const st = STATO_COMPITO[c.stato] ?? { parola: c.stato, colore: "#8d8d99" };
             return (
               <li key={c.id} className="space-y-[5px]">
@@ -1136,7 +1137,7 @@ export default function Ufficio() {
           })}
         </ol>
       )}
-      {chatAttiva && (compiti?.filter((c) => c.chat === chatAttiva).length ?? 0) >= CHAT_LUNGA && (
+      {chatAttiva && (compiti?.filter((c) => chatDelCompito(c) === chatAttiva).length ?? 0) >= CHAT_LUNGA && (
         <p className="text-sm text-[#9a5b13]">
           Questa chat è lunga: ogni messaggio si porta dietro gli ultimi scambi e consuma di più. Per un argomento nuovo apri una chat nuova.
         </p>
@@ -1373,7 +1374,7 @@ export default function Ufficio() {
           ))}
           <span className="inline-flex items-center gap-1.5">
             <span aria-hidden className="inline-block w-3 h-3 rounded-[3px] border border-dashed border-black/40" />
-            Sedia vuota: mai usato
+            Sbiadito nel tratteggio: mai usato
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span aria-hidden className="inline-flex w-4 h-4 items-center justify-center rounded-full border border-[#e09f3e] text-[10px] font-bold text-[#e09f3e]">?</span>
@@ -1764,7 +1765,11 @@ function disegnaVivo(
     if (st !== "mai" && st !== "dorme") schermi.push({ x: s.x + 1.5, y: s.y + 0.25, st });
     sedie.push({ nome, p: posto.seduto, stato: st });
     if (attore && attore.e.chi === nome) continue;
-    if (st === "mai") continue;
+    // Chi non ha mai lavorato siede al suo posto, fermo e sbiadito (lo sbiadisce `scena`): c'è, ma non ha ancora un lavoro.
+    if (st === "mai") {
+      persone.push({ nome, p: posto.seduto, modo: "seduto", su: true, passo: 0, fumetto: null, colore: "#8d8d99", foglio: false, stato: st, alone: STATI.mai.colore });
+      continue;
+    }
     if (st === "aspetta-te") {
       const q = p.attesaNicola[inFila.indexOf(nome) % p.attesaNicola.length];
       persone.push({ nome, p: q, modo: "piedi", su: true, passo: 0, fumetto: "?", colore: STATI[st].colore, foglio: true, stato: st, alone: STATI[st].colore });
@@ -1986,7 +1991,10 @@ function scena(g: CanvasRenderingContext2D, k: number, t: number, persone: Omino
       y: x.p.y,
       f: () => {
         alone(g, k, x, t, forte);
+        // Chi non ha mai lavorato è sbiadito a 1/φ (0,618), salvo quando un filtro lo riaccende: si vede che c'è, non che lavora.
+        if (x.stato === "mai" && !forte) g.globalAlpha = 1 / PHI;
         disegnaOmino(g, k, x.nome, x.p, x.modo, x.su, x.passo, x.foglio);
+        g.globalAlpha = 1;
       },
     });
   for (const c of sedie) pezzi.push({ y: c.p.y + 0.005, f: () => schienale(g, k, c, forte) });
@@ -2002,7 +2010,7 @@ function alone(g: CanvasRenderingContext2D, k: number, x: Omino, t: number, fort
   const rx = (seduto ? 0.86 : 0.62) * k;
   const ry = (seduto ? 0.5 : 0.26) * k;
   const respiro = x.stato === "lavora" && t ? 0.5 + 0.5 * Math.sin((t * 2 * Math.PI) / 2.22 + (hash(x.nome) % 7)) : 0.5; // 20 × 111 ms
-  const debole = x.stato === "dorme" ? 0.55 : 1;
+  const debole = x.stato === "dorme" ? 0.55 : x.stato === "mai" ? 0.382 : 1; // 0,382 = 1/φ²
   g.fillStyle = x.alone;
   g.globalAlpha = (forte ? 0.55 : 0.26 + 0.16 * respiro) * debole;
   g.beginPath();
@@ -2015,7 +2023,7 @@ function alone(g: CanvasRenderingContext2D, k: number, x: Omino, t: number, fort
   g.globalAlpha = 1;
 }
 
-/** Lo schienale, davanti all'omino seduto. Se chi siede lì non ha mai lavorato, un tratteggio intorno alla sedia vuota. */
+/** Lo schienale, davanti all'omino seduto. Se chi siede lì non ha mai lavorato, un tratteggio intorno al suo posto. */
 function schienale(g: CanvasRenderingContext2D, k: number, c: Sedia, forte: boolean) {
   const { x, y } = c.p;
   rett(g, k, x - 0.56, y - 0.3, 1.12, 0.4, "#3d3f4a");

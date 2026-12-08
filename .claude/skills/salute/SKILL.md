@@ -1,7 +1,7 @@
 ---
 name: salute
 description: >-
-  Aprila per controllare che la macchina stia funzionando: worker, cervello/AD, Cabina, i 131 senior,
+  Aprila per controllare che la macchina stia funzionando: worker, cervello/AD, Cabina, i 135 senior,
   sensori e mani. Vale ogni volta che Nicola — comunque lo dica — chiede se tutto sta funzionando, se
   è tutto a posto, se qualcosa è rotto o fermo, un controllo generale, un checkup, «la macchina sta
   bene?», «il worker gira?», «funziona ancora tutto?», o dopo un rilascio per vedere se ha rotto
@@ -96,7 +96,7 @@ La visita dice *dove* fa male, non *perché*. Il perché lo trova la radiografia
 | Worker, coda, VPS | skill `worker` |
 | Cervello, memoria, guardiani, processi | skill `auto-radiografia` |
 | Cabina | skill `audit-pannello` |
-| I 131 senior | skill `senior` |
+| I 135 senior | skill `senior` |
 | Sito marketplace | skill `analizza-marketplace` / `radiografia` / `audit-design` |
 | Sensori e mani | `verifica-sensori.mjs` + `verifica-automazione.mjs`, poi senior `data-engineer` / `devops-sre` |
 

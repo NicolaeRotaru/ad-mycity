@@ -14,7 +14,7 @@ export const CHIAVE_BATTITO_LAVORI = `worker:ultimo:${CORSIA_LAVORI}`;
  *   ③ `chiusura-loop.json`: l'ultimo ESITO scritto da ogni senior nel suo quaderno.
  *
  * La regola che tiene tutto: un omino si muove solo se una di queste fonti dice che è successo qualcosa.
- * Chi non ha mai lavorato ha la sedia vuota. Chi è fermo da giorni dorme alla scrivania. Un ufficio sempre
+ * Chi non ha mai lavorato siede sbiadito, fermo e a schermo spento. Chi è fermo da giorni dorme alla scrivania. Un ufficio sempre
  * animato sarebbe più bello, ma racconterebbe una bugia.
  */
 

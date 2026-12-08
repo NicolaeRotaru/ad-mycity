@@ -24,7 +24,7 @@ function stato(nome: string, u: ReturnType<typeof calcolaUfficio>) {
   return u.senior.find((s) => s.nome === nome);
 }
 
-test("chi non ha nessuna traccia ha la sedia vuota, non finge di lavorare", () => {
+test("chi non ha nessuna traccia resta «mai usato», non finge di lavorare", () => {
   const u = calcolaUfficio({ roster, sala: [], lavori: [], quaderni: [], aIso, adesso });
   assert.equal(stato("dpo", u)?.stato, "mai");
   assert.equal(stato("dpo", u)?.ultima, null);
