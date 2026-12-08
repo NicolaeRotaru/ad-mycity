@@ -50,7 +50,8 @@ Gli altri numeri NON si inventano.
 - Numeri reali al 2/12: 3 negozi pubblici, 8 prodotti, 6 ordini in tutto. **Non si citano** come vanto.
 - Tagline: «La spesa che tiene viva la città.» · Piattaforma creativa: «Il Turno» (`consegne/marketing/PIATTAFORMA-CREATIVA.md`).
 - Marchio: terracotta `#C0492C`, senape `#E8A33D`, oliva `#5A7C42`, panna `#FBF7F0`, inchiostro `#2C2A28` (più le loro tinte del sito: `#A03B25`, `#F4BC53`). Caratteri Fraunces + Inter.
-- Handle: `@mycity.pc` su Instagram (TikTok `@mycity054`, da portare a `mycity.pc` se il nome è libero); il nome visibile è «MyCity Piacenza».
+- Handle su Instagram: `@mycity.pc`. Il nome visibile è «MyCity Piacenza».
+- Su TikTok oggi il nome è `@mycity054`. Va portato a `mycity.pc` se quel nome è libero.
 
 **SDG Agenzia**: il sito non è ancora online, quindi l'invito finale è un messaggio in DM, non un link.
 - Si occupa di tutto l'online delle attività locali di Piacenza: foto e video, sito, social, scheda Google, analisi.
