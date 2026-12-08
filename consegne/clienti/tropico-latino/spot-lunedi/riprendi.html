@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Riprendi lo spot del Tropico</title>
-<meta name="claude:search" content="Foglio di passaggio di consegne per riprendere da una sessione nuova uno spot video verticale di 25 secondi per un ristorante. Contiene il testo da dare alla sessione con un pulsante Copia, dove sta ogni file, le foto da riscaricare, il comando per rifare il video e la lista delle cose da fare. Somiglia a un foglio di produzione o a un brief di montaggio.">
+<title>Riprendi gli spot di dicembre</title>
+<meta name="claude:search" content="Foglio di passaggio di consegne per riprendere da una sessione nuova quattro spot video verticali da sponsorizzare: uno per un ristorante e tre per una campagna di botteghe. Contiene il testo da dare alla sessione con un pulsante Copia, dove sta ogni file, le foto da riscaricare, il comando per rifare il video e la lista delle cose da fare. Somiglia a un foglio di produzione o a un brief di montaggio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -44,14 +44,14 @@ pre,.scroll{overflow-x:auto}
 </head>
 <body>
 <header class="band hero"><div class="wrap">
-<h1>Riprendi lo spot del Tropico per i lunedì di dicembre</h1>
+<h1>Riprendi gli spot di dicembre: il Tropico e i tre di MyCity</h1>
 <p>Dai questa pagina a una sessione nuova. Il testo nel riquadro è quello da incollare: dice alla sessione dove sta il lavoro e da dove ripartire.</p>
 <div class="prompt">
-<pre id="p">Sei l'AD digitale di MyCity. Riprendi lo spot del Tropico Latino per i lunedì di dicembre.
+<pre id="p">Sei l'AD digitale di MyCity. Riprendi gli spot video di dicembre: quello del Tropico Latino per i lunedì di dicembre, e i tre spot di MyCity «Piacenza resta accesa» (A il lancio, B a serranda chiusa, C un ordine solo).
 
 1. Il lavoro sta sul ramo claude/dazzling-bohr-fvmdsy, non su main. Nei depositi NicolaeRotaru/ad-mycity e NicolaeRotaru/N8N fai: git fetch origin claude/dazzling-bohr-fvmdsy, e parti da lì.
-2. Leggi CLAUDE.md e cervello/MANUALE-AD.md. Poi consegne/clienti/tropico-latino/spot-lunedi/RIPRENDI.md e la skill .claude/skills/ciak/SKILL.md.
-3. Prima di toccare qualcosa chiedi a Nicola cosa vuole rivedere. L'8/12 alle 15:32 ha scritto: «il video è bellissimo e va oltre le mie aspettative, va revisionato», senza dire cosa.
+2. Leggi CLAUDE.md e cervello/MANUALE-AD.md. Poi consegne/clienti/tropico-latino/spot-lunedi/RIPRENDI.md, la skill .claude/skills/ciak/SKILL.md e, per i tre spot di MyCity, consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/MONTAGGIO.md con le card «Guarda il video per far entrare i negozi» e «Guarda gli spot B e C…» in MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md.
+3. Prima di toccare qualcosa chiedi a Nicola due cose. Cosa vuole rivedere nello spot del Tropico: l'8/12 alle 15:32 ha scritto «il video è bellissimo e va oltre le mie aspettative, va revisionato», senza dire cosa. E se gli spot di MyCity sono già usciti: la memoria non lo dice.
 4. Il video e le foto del cliente stavano solo nella scratchpad della sessione dell'8/12, che non c'è più. Le foto non entrano mai nel deposito: riscaricale nella tua scratchpad (elenco in RIPRENDI.md) e in regia.json cambia solo le righe "foto" e "logo".
 5. Niente pubblicazione, spesa o messaggi al titolare senza la firma di Nicola. Ogni ora scritta in memoria è l'ora di Piacenza e mai nel futuro.</pre>
 </div>
@@ -110,9 +110,25 @@ pre,.scroll{overflow-x:auto}
 <li>Prima di pubblicare, tutto rosso e con la firma di Nicola: il sì del titolare, gli orari speciali su Google e sul sito (oggi dicono «Lunedì chiuso»), l'etichetta AI di Meta, la spesa.</li>
 </ol>
 
+<h2>I tre spot di MyCity, «Piacenza resta accesa»</h2>
+<p>Servono a far entrare le botteghe alimentari: il titolare che li vede scrive ENTRO in privato. Stessa voce maschile, Achird. A differenza del Tropico, i video sono già nel deposito, in <code>consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/</code>: non vanno rifatti.</p>
+<table class="stack">
+<thead><tr><th>Spot</th><th>Cosa racconta</th><th>File</th><th>A che punto è</th></tr></thead>
+<tbody>
+<tr><td>A, il lancio</td><td>Le vetrine di Piacenza si spengono una dopo l'altra, tranne una. Dice cos'è MyCity, il 10% solo sugli ordini da MyCity, e chiude con «Quella accesa? Sei tu.»</td><td><code>lancio-A-clip-vere-20-achird.mp4</code></td><td>Ricontrollo indipendente «pronto». Il 7/12 Nicola aveva detto «va veloce»: voce più lenta del 4% e pause più lunghe. Restano a Nicola due proposte del direttore creativo: togliere la frase delle foto e la scheda dei tre negozi.</td></tr>
+<tr><td>B, a serranda chiusa</td><td>Hai appena chiuso, una signora ordina da te dal divano. Tu prepari quando riapri, MyCity consegna nella fascia oraria che ha scelto lei. «Hai venduto a serranda chiusa.»</td><td><code>lancio-B-clip-vere-7-achird.mp4</code></td><td>Ricontrollo «pronto». La voce è registrata in una presa sola, perché ai cambi di clip suonava strana.</td></tr>
+<tr><td>C, un ordine solo</td><td>Una cliente fa la spesa su MyCity: pane, frutta, caffè e vino in un ordine solo. La scheda dell'ordine porta scritto «esempio».</td><td><code>lancio-C-clip-vere-3-achird.mp4</code></td><td>Nicola, 7/12 alle 23:09: «la C è perfetta». È il modello per gli altri: non si tocca.</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Nella cartella c'è anche <code>lancio-C-clip-vere-4-achird.mp4</code>, che la memoria non registra: non usarla senza chiedere.</li>
+<li>Prima di pubblicare, tutto rosso e con la firma di Nicola: l'etichetta «Informazioni sull'AI» di Meta secondo il parere <code>consegne/legale/2026-12-07-parere-spot-campagna.md</code>, la risposta automatica a chi scrive ENTRO (card «Approva la risposta automatica…»), la pubblicazione e la spesa (21 € per lo spot A).</li>
+<li>Come sono montati: <code>MONTAGGIO.md</code>. Giudizi del direttore creativo: <code>giudizi-2026-12-07/</code>.</li>
+</ul>
+
 <h2>Per uno spot nuovo</h2>
 <p>Non serve questa pagina: in una sessione nuova basta scrivere «Ciak», il nome del cliente e il tema. Per esempio «Ciak: Pane Quotidiano, il pane di Natale». La ricetta è nella skill <code>ciak</code>.</p>
-<p class="note">Pagina scritta l'8/12/2026 alle 15:36. Le foto del cliente non sono in questa pagina.</p>
+<p class="note">Pagina scritta l'8/12/2026 alle 15:36, aggiornata alle 15:49 coi tre spot di MyCity. Le foto del cliente del Tropico non sono in questa pagina.</p>
 </div></main>
 
 <script>
