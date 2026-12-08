@@ -2610,6 +2610,222 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Errore dell'AD, corretto:** alle 23:50 l'AD aveva detto «nessuna macchina accesa». Aveva letto l'elenco vecchio di vast.ai, che torna vuoto anche quando una macchina c'è. Quello giusto è /api/v1/instances/.
 - **Per Nicola:** il codice dell'esportazione dice che non è ancora deciso se le note di un negozio su un cliente vadano date anche a quel cliente, quando chiede i suoi dati. È una scelta legale.
 
+## 2026-12-05 01:37 — Video con le clip vere: il primo noleggio non risponde, il secondo lavora (🔴 dentro la firma di Nicola)
+- **Primo tentativo:** macchina 64158915, RTX 5090 in Israele, 0,617 $/h, noleggiata alle 01:15:48. La prima offerta in Florida era stata presa da un altro, così il programma ha preso la successiva. La scheda si è accesa, ma per 13 minuti il ponte sulla porta 8080 non ha risposto da n8n: ogni chiamata scadeva dopo 120 s. Alle 01:28:58 l'ho fermata col segnale di stop e il programma l'ha distrutta da solo. Spesi 0,12 $.
+- **Perché era la scheda e non il nostro codice:** ponte.py risponde in locale sia con Python 3.13 sia con 3.11. L'onstart da 3686 caratteri arriva intero su vast.ai. La causa più probabile è la porta chiusa su quell'host. L'host 151069 è nelle schede scartate.
+- **Secondo tentativo:** macchina 64160831, RTX 5090 in Florida (host 153002), 0,656 $/h, noleggiata alle 01:34:34. Accesa in 139 s, lavoro lanciato alle 01:36:56. Tetto 2,75 $: dei 3 $ firmati ne restano 2,78 dopo la prova (0,094) e il primo tentativo (0,12); il resto è margine per gli addebiti in ritardo.
+- **La sveglia** è spostata alle 05:37: il programma si ferma verso le 05:27 a 2,55 $, il guardiano verso le 05:45 a 2,75 $.
+- **Una sicurezza che ha funzionato:** al primo rilancio con `--tetto 2.75` il programma si è rifiutato di partire, perché il lavoro era preparato con 2,90 $. Prima si è dovuto ripreparare il lavoro.
+
+## 2026-12-05 01:45 — Video con le clip vere: il secondo tentativo si ferma perché ComfyUI non parte, si ripara prima di spendere ancora (🟡)
+- **Cosa è successo:** sulla macchina 64160831 il guardiano si è acceso bene, apt e pip sono andati. Poi ComfyUI non ha risposto in 120 s, lo script di avvio è uscito con 1 e il programma ha distrutto la scheda alle 01:41. Spesi 0,05 $.
+- **Perché non so la causa:** quando l'avvio fallisce, lancio.sh esce prima di copiare il registro di ComfyUI. È arrivato a casa solo l'inizio. L'avvio del ComfyUI vero non era mai stato provato su una scheda: tutte le prove usavano quello finto.
+- **Sospetto principale:** pip, installando i pacchetti di ComfyUI e dei nodi, può aver cambiato la versione di torch dell'immagine con una che la scheda non regge.
+- **Cosa faccio:** il tecnico ripara. I registri devono tornare a casa sempre, un ComfyUI morto non va aspettato, torch va bloccato sulla versione dell'immagine, più N1 e N4. Poi un collaudo fatto da un altro, poi un nuovo lancio dentro quello che resta dei 3 $.
+
+## 2026-12-05 02:55 — Video con le clip vere: terzo tentativo, dopo la riparazione dell'avvio di ComfyUI (🔴 dentro la firma di Nicola)
+- **Prima di rilanciare:** il tecnico ha riparato l'avvio sulla scheda. Ora i registri tornano a casa sempre, un ComfyUI morto non si aspetta, torch è bloccato sulla versione dell'immagine con un file di vincoli, e c'è una riga sull'ambiente. Corretti anche N1 e N4. Il collaudo 6, fatto da un altro, dà sei casi su sei distrutti dentro il tetto, e il via.
+- **Cosa:** macchina 64168715, la stessa RTX 5090 in Florida (host 153002), 0,656 $/h, noleggiata alle 02:54:42. Tetto 2,60 $: fino a questo punto spesi 0,321 $ (addebiti in ritardo compresi), quindi restano 2,679 $, e tengo un margine.
+- **Controlli:** «Accesa in» entro 10 minuti; se 30 minuti dopo «Lavoro lanciato» lo stato è ancora «(prepara)», stop. La sveglia è alle 06:42: il programma si ferma verso le 06:33 a 2,40 $, il guardiano verso le 06:52 a 2,60 $.
+- **Se fallisce ancora:** mi fermo e lo dico a Nicola con la causa che arriva dai registri, senza un quarto tentativo.
+
+## 2026-12-05 03:15 — Video con le clip vere: il terzo tentativo fallisce, mi fermo come promesso (🔴 dentro la firma di Nicola)
+- **Cosa è successo:** la macchina 64168715 si è accesa e ha preparato tutto. ComfyUI è morto 3 secondi dopo la partenza. Il programma ha visto l'uscita 1, ha scaricato i registri e ha distrutto la macchina alle 02:58:06. Spesa del tentativo: circa 0,05 $.
+- **La causa, dai registri arrivati a casa:** l'immagine della scheda («runtime») non ha un compilatore C. Un pezzo di ComfyUI (comfy_kitchen, che usa triton) al primo avvio compila un pezzetto in C per la GPU, e senza compilatore si ferma: «Failed to find C compiler». Torch, CUDA e GPU erano a posto (2.7.1+cu128, RTX 5090 vista).
+- **Il conto vero:** credito 22,6528 $ alla partenza, 22,2783 $ adesso. Spesi 0,3745 $ dei 3 $ firmati, per una prova da 21 minuti e tre tentativi. Nessuna macchina accesa: la lista v1 è vuota alle 02:59. La sveglia delle 06:42 è spenta, non cancellata.
+- **Correzione preparata, non provata su una scheda vera:** lancio.sh installa anche gcc. avvia.sh, prima di ComfyUI, fa lo stesso passo di triton e, se fallisce, esce in pochi secondi (uscita 8) con l'errore vero in avvia.log. Se manca libcuda.so, crea il collegamento. C'è una prova nuova con un triton finto. Un collaudo indipendente è in corso.
+- **Cosa non faccio:** nessun quarto tentativo senza la parola di Nicola. Il prossimo lancio costerebbe circa 0,05 $ se si ferma subito, e fino al tetto se gira tutto. Restano 2,62 $ della firma.
+
+## 2026-12-05 07:41 — La voce del video dei negozi diventa lo standard (decisione di Nicola)
+- **Cosa ha detto Nicola:** «La voce umana nuova è bellissima. Continua, cioè tienila così. Adesso si vede che è umana, non si sente più la parte robotica.»
+- **Cosa diventa standard:** ElevenLabs v3 con la voce A, il testo scritto come si parla e letto tutto d'un fiato, poi `parlato.py`: tagli solo lungo le pause, pause di circa 0,3 s coi respiri, timbro un poco più caldo e una stanza leggera. Davanti ha solo la voce vera del titolare, col consenso. Qwen3 scende al terzo posto.
+- **Dove è scritto:** skill `video-virali` § 9, ricetta `contenuti-premium`, `prove-voce/LEGGIMI.md`, bacheca delle sessioni.
+- **Cosa non è:** non è il via al quarto tentativo delle clip vere, che resta fermo finché Nicola non lo dice.
+- **Aperto:** `parlato.py` va reso generale, perché oggi conosce solo le frasi di questa registrazione. Per le voci nuove serve la ricarica del credito. Va controllata la licenza per la pubblicità.
+
+
+## 2026-12-05 07:46 — Video con le clip vere: quarto tentativo col sì di Nicola (🔴 dentro la sua firma)
+- **Il via:** Nicola alle 07:43: «Fai il quarto tentativo».
+- **Soldi:** credito 22,6528 $ alla partenza e 22,2554 $ alle 07:43, con 2 centesimi di addebito arrivato tardi. Spesi 0,3974 $, ne restano 2,6026 dei 3 $. Tetto di questo tentativo 2,50 $, sotto i 2,55 detti a Nicola: il programma si ferma a 2,30 $, il guardiano sulla scheda a 2,50 $.
+- **Cosa c'è di nuovo:** la scheda installa gcc e prova triton prima di ComfyUI. Se manca qualcosa esce in pochi secondi (uscita 8) con la causa vera. Collaudato due volte da un altro.
+- **Controlli:** «Accesa in» entro 10 minuti. Se 30 minuti dopo «Lavoro lanciato» lo stato è ancora «(prepara)», stop. Se esce con 8 o con un'altra causa nuova, mi fermo e lo dico a Nicola con la causa, senza un quinto tentativo.
+- **Archiviato:** i registri del terzo tentativo stanno in `creativi/generatore/lavori/archivio/`.
+
+## 2026-12-05 07:56 — Video con le clip vere: il quarto tentativo arriva più lontano, poi finisce la memoria della scheda. Mi fermo (🔴 dentro la firma di Nicola)
+- **Cosa è andato bene:** la scheda 64199161 si è accesa in 139 s. Il compilatore ha funzionato («triton compila: ok»), ComfyUI è pronto in 6 s e i 78 GB di modelli sono scesi in circa 4 minuti e mezzo. È la prima volta che si arriva a generare.
+- **Cosa si è rotto:** alla prima immagine chiave è finita la memoria della scheda video (`torch.OutOfMemoryError: Allocation on device`). Il modello delle foto (Qwen-Image, 20,4 GB), il suo lettore del testo (7,9 GB caricati) e l'acceleratore (LoRA Lightning) non stanno insieme in 32 GB con questo ComfyUI e torch 2.7, che usa la gestione della memoria «vecchia» (avviso: DynamicVRAM vuole torch 2.8). Tre errori uguali, quindi il programma si è fermato da solo (uscita 3). Ha scaricato i registri e distrutto la scheda alle 07:53:51.
+- **Il conto:** credito 22,1652 $ alle 07:54. Questo tentativo è costato circa 0,09 $, il totale è 0,4876 $ dei 3 $ e ne restano 2,51. Nessuna macchina accesa, la sveglia è spenta.
+- **Perché non l'avevamo previsto:** `lancia.mjs` sceglie la memoria video sul modello più grosso × 1,4 (29 GB), senza contare il lettore del testo che resta caricato accanto.
+- **Due strade per Nicola.** A: una scheda da 48 GB, con `--min-vram 48` e nessun cambio al codice. La prova a vuoto delle 07:54 sceglie una RTX 6000 Ada in Germania a 0,671 $/h, preventivo 1,96 $ in circa 148 minuti: sta nei 2,51 $, ma è stretto. B: la stessa RTX 5090 (circa 1,38 $), ma il lettore del testo va spostato fuori dalla scheda video. Serve un cambio da collaudare, ed è meno sicuro.
+- **Cosa non faccio:** nessun quinto tentativo senza la parola di Nicola.
+
+
+## 2026-12-05 08:00 — Video con le clip vere: quinto tentativo, strada A (🔴 dentro la firma di Nicola)
+- **Il via:** Nicola alle 07:59 ha scritto «A». Vuol dire una scheda da 48 GB di memoria video (`--min-vram 48`), senza cambiare il codice. Non ha alzato il tetto, quindi si resta dentro i 3 $.
+- **Soldi:** credito 22,1578 $ alle 07:59. Spesi 0,495 $, ne restano 2,505. Tetto di questo tentativo 2,45 $: il programma si ferma a 2,25 $, il guardiano sulla scheda a 2,45 $. Preventivo della prova a vuoto delle 07:54: 1,96 $ su una RTX 6000 Ada da 49 GB in circa 148 minuti.
+- **Controlli:** «Accesa in» entro 10 minuti. Se 30 minuti dopo «Lavoro lanciato» non c'è nessuna immagine pronta, stop. Se fallisce per una causa nuova, mi fermo e lo dico a Nicola.
+- **Archiviato:** i registri del quarto tentativo stanno in `creativi/generatore/lavori/archivio/`.
+
+## 2026-12-05 08:20 — Video con le clip vere: il quinto tentativo fa le 8 immagini, poi finisce la memoria nelle clip. Mi fermo (🔴 dentro la firma di Nicola)
+- **Cosa è andato bene:** sulla RTX 6000 Ada da 49 GB (macchina 64200785, Germania) ComfyUI ha fatto le 8 immagini chiave, la prima in 40 s e le altre in circa 5 s l'una. Sono realistiche. Salvate in `consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/immagini-vere-2026-12-05/`, con un provino. Difetto visto: l'insegna della bottega ha lettere senza senso.
+- **Cosa si è rotto:** la prima clip. Wan 2.2 carica due modelli da 13,6 GB uno dopo l'altro, e al secondo ComfyUI ha lasciato caricati 8-12 GB del primo. Poi OutOfMemory dentro l'attenzione, tre volte uguale. Il programma si è fermato (uscita 3), ha scaricato e ha distrutto la scheda alle 08:14:39.
+- **Il conto:** credito 21,7232 $ alle 08:15. Questo tentativo è costato circa 0,43 $, di cui 0,30 $ di traffico per scaricare i modelli. Il totale è 0,93 $ dei 3 $, ne restano 2,07. Nessuna macchina accesa, la sveglia è spenta.
+- **Correzione preparata, non provata su una scheda:** ComfyUI parte con `--disable-smart-memory`, che svuota la scheda da ogni modello prima del successivo. Prova nuova in `test/avvia.test.mjs`, che diventa rossa se l'opzione manca. Collaudo indipendente in corso.
+- **Cosa non faccio:** nessun sesto tentativo senza Nicola. Il preventivo sulla scheda da 48 GB (1,96 $) non sta con margine nei 2,07 $ che restano.
+
+
+## 2026-12-05 08:40 — Correzione della memoria collaudata: per il sesto tentativo serve un tetto più alto (proposta a Nicola)
+- **Collaudo indipendente:** l'opzione `--disable-smart-memory` esiste a quel commit di ComfyUI. Svuota del tutto il modello precedente, anche dentro lo stesso grafo. Da sola non basta: il gestore cudaMallocAsync ha dato l'errore con 12,7 GB usati su 48 prenotati. Ho aggiunto `--disable-cuda-malloc` ed `expandable_segments:True`. Sulla scheda da 48 GB «regge», sulla 32 GB non è dimostrato. 9 prove su 9 verdi, e quella nuova diventa rossa se le opzioni mancano.
+- **Il conto del sesto tentativo:** la scheda da 48 GB costa circa 1,96 $, più 0,06-0,10 $ perché i modelli si ricaricano a ogni pezzo, cioè circa 2,06 $. Dei 3 $ restano 2,07: non ci sta con un margine.
+- **Proposta a Nicola:** alzare la firma di 1 $, da 3 a 4 $ in tutto, e rifare sulla scheda da 48 GB con tetto circa 3 $. Senza il suo sì non parte niente.
+
+## 2026-12-05 10:17 — Video con le clip vere: Nicola alza la firma a 4 $, sesto tentativo (🔴 firmato)
+- **Il via:** Nicola alle 10:16: «Alzo di 1 dollaro». La firma per le clip vere passa da 3 a 4 $ in tutto, prova e tentativi compresi.
+- **Soldi:** credito 21,6836 $ alle 10:17, con altri 4 centesimi arrivati tardi. Spesi 0,9692 $, quindi sui 4 $ ne restano 3,0308. Tetto di questo tentativo 2,95 $: il programma si ferma a 2,75 $, il guardiano sulla scheda a 2,95 $. Preventivo circa 2,06 $ su una scheda da 48 GB.
+- **Cosa c'è di nuovo:** ComfyUI svuota la scheda fra un modello e l'altro e usa il gestore di memoria di torch (collaudato alle 08:40).
+- **Controlli:** «Accesa in» entro 10 minuti; le 8 immagini entro 30 minuti da «Lavoro lanciato». Se fallisce per una causa nuova, mi fermo e lo dico a Nicola.
+
+## 2026-12-05 10:50 — Video con le clip vere: il sesto tentativo supera la memoria, si ferma sull'ammorbidimento del movimento. Mi fermo (🔴 dentro la firma da 4 $)
+- **Cosa è andato bene:** la correzione della memoria regge. Sulla RTX 6000 Ada (macchina 64217669) le 8 immagini sono rifatte in circa 20 s l'una. Le due metà di Wan hanno girato tutte e due, 43 s ciascuna, e la clip è stata generata e decodificata.
+- **Cosa si è rotto:** il passo dopo, RIFE, che ammorbidisce il movimento raddoppiando i fotogrammi. Il grafo chiedeva `rife426.pth`. Il file della release ha anche «teacher», «caltime» e un quinto blocco, e il nodo al commit 26545cc non lo carica (`Unexpected key(s) in state_dict`). È successo tre volte uguale, quindi stop (uscita 3). La scheda è distrutta alle 10:38:23.
+- **Perché non l'avevamo visto:** il ComfyUI finto delle prove accettava 18 nomi di file RIFE, quello vero ne ha 5, e il file vero non lo apriva nessuno.
+- **Correzione fatta e verificata senza scheda:** il grafo usa `rife49.pth`, che è il file di serie del nodo. Aperto qui senza torch: ha esattamente i blocchi 0-3 e l'encode dell'architettura 4.7. Il ComfyUI finto ora accetta solo i file che il nodo vero carica. 178 prove su 178 verdi; rimettendo rife426 diventano rosse in cinque gruppi.
+- **Il conto:** credito 21,1717 $ alle 10:38. Questo tentativo è costato circa 0,51 $, di cui 0,32 $ di traffico. Il totale è 1,4811 $ dei 4 $, ne restano 2,52. Nessuna macchina accesa, la sveglia è spenta.
+- **Cosa non faccio:** nessun settimo tentativo senza Nicola. Il preventivo è circa 2,0 $ e sta nei 2,52 che restano, con un tetto di circa 2,45.
+
+
+## 2026-12-05 12:19 — Video con le clip vere: settimo tentativo col sì di Nicola (🔴 dentro la firma da 4 $)
+- **Il via:** Nicola alle 12:18: «Si».
+- **Soldi:** credito 21,1640 $ alle 12:19. Spesi 1,4888 $, quindi sui 4 $ ne restano 2,5112. Tetto di questo tentativo 2,43 $: il programma si ferma a 2,23 $, il guardiano sulla scheda a 2,43 $. Preventivo circa 1,94-2,06 $ su una scheda da 48 GB. È stretto: se il lavoro è più lento, il programma si ferma con quello che ha già fatto.
+- **Cosa c'è di nuovo:** RIFE usa rife49.pth.
+- **Controlli:** se fallisce per una causa nuova, mi fermo e lo dico a Nicola. I registri del sesto tentativo stanno in `creativi/generatore/lavori/archivio/`.
+
+## 2026-12-05 14:25 — Video con le clip vere: il settimo tentativo è riuscito, il video è montato (🔴 dentro la firma da 4 $)
+- **Com'è andata:** la scheda ha fatto tutto il lavoro: 8 immagini chiave e 24 clip, tre per scena. Ha finito alle 14:05 e si è distrutta da sola. Alle 14:20 non c'è nessuna macchina accesa e la sveglia delle 15:38 è spenta.
+- **Il conto vero:** credito 19,8479 $ alle 14:20. Questo tentativo è costato 1,3161 $. In tutto, dalle 22,6528 $ di partenza, sono 2,8049 $ dei 4 $ firmati. Ne restano 1,1951.
+- **La scelta delle clip:** il giudice della scheda ha promosso una scena su otto, la bottega. Le altre sette le ho scelte io guardando punteggio e fotogrammi. Il giudice sbaglia su tre cose: vede volti dove non ce ne sono, conta come movimento dello sfondo quello di una frazione di pixel, scarta le mani che toccano il bordo. Le scelte: portico/v1, gennaio/v2, serranda/v1, bottega, telefono/v1, sacchetto/v2, banco/v2, vetrina/v1, in `clip-vere-2026-12-05/`.
+- **Due riparazioni al montaggio:** la versione parlata non usa la scena «gennaio» e ffmpeg rifiutava di dividerla per zero inquadrature (uscita 222): ora le scene non usate restano fuori. E le tre ombre rotonde di «queste luci si spengono» cadevano sul soffitto dietro la scritta, perché erano disegnate per il segnaposto. Ora si spengono le luci vere della clip, in tre gruppi sui tre «clac»: prima i fili e la lanterna, poi la colonna con la ghirlanda, poi la vetrina.
+- **Il risultato:** `lancio-A-clip-vere.mp4`, 29,3 s, 1080×1920, 11 MB. Il controllo della forma è verde: prima inquadratura 2,43 s, mediana 2,02 s, -14 LUFS. L'ho mandato a Nicola alle 14:22. I due giudici indipendenti, creativo e tecnico, sono al lavoro.
+- **Cosa non faccio:** non si pubblica e non si spende altro senza Nicola.
+
+## 2026-12-05 15:26 — Video con le clip vere: bocciato dai due giudici, corretto col montaggio senza spesa (🟡)
+- **Il verdetto:** il direttore creativo ha dato «non passa», 2,7 su 5 con 16 difetti. Anche il collaudo tecnico ha dato «non passa», con 6 difetti da correggere. Le clip vere portano significati loro: la serranda della clip sale e poi riscende, la consegna è davanti a una casa americana, sul telefono c'è un negozio di vestiti, su «a negozio chiuso» si vede un negozio aperto. La serranda l'ho verificata io fotogramma per fotogramma.
+- **Corretto, senza spendere:**
+  - la serranda usa solo la salita, e su «negozio chiuso» si vede quella che scende;
+  - il gancio: la vetrina tremola e si spegne a 1 s;
+  - le luci vere si spengono con una maschera migliore, che lascia stare pavimento e capitello;
+  - la via di MyCity si riaccende su «MyCity»;
+  - la fine torna al portico buio, con una sola vetrina accesa;
+  - la pagina MyCity è disegnata col pane vero, e la chiusura è il cartello arancio;
+  - lo schermo coi vestiti sotto la lista è sfocato;
+  - i tagli sono a fotogrammi interi, quindi niente più scritte vecchie;
+  - le parole evidenziate sono giuste;
+  - aggiunta la riga «Scene e voce ricostruite» per l'onestà (regola 4), senza la parola «AI»;
+  - il montaggio ora gira in due passaggi: in uno solo, ffmpeg finiva la memoria.
+- **Il risultato:** `lancio-A-clip-vere.mp4`, 28,6 s, verde, senza fermi immagine. Mandato a Nicola alle 15:25. I due giudici lo stanno ricontrollando.
+- **Tocca a Nicola:** il sì alla clip nuova della consegna, circa 0,70 $ dentro l'1,20 rimasto; le parole della riga di onestà; la licenza di voce e musica per la pubblicità a pagamento.
+
+## 2026-12-05 15:50 — Video del lancio con le clip vere: terzo giro di ritocchi, senza spendere (🟢)
+- **Perché:** al secondo giro il giudice creativo ha dato 3,3 su 5 con quattro difetti, e il giudice tecnico «non passa».
+- **Corretto:**
+  - la serranda che sale e quella che scende vengono da due clip diverse, ciascuna nel suo verso;
+  - la luna deformata non c'è più;
+  - il banco non si ripete: la pagina del negozio ora sta sugli scaffali della bottega, con i nomi del pane e il bottone «Ordina» pieno;
+  - il sacchetto è inquadrato senza volto;
+  - le luci della via si spengono anche sulla ghirlanda di sinistra, senza anelli né chiazze arancioni;
+  - la sfocatura del telefono ha il bordo morbido;
+  - l'ultima scena ha la via buia attorno alla sola vetrina accesa.
+- **Risultato:** `lancio-A-clip-vere.mp4`, 28,6 s, verde al controllo della forma, nessun fotogramma fermo. È sul ramo `claude/video-clip-vere-179643105311725` (2af6baed1). I due giudici lo stanno riguardando.
+- **Resta da Nicola:** clip nuova della consegna (circa 0,70 $), parole della riga di onestà, licenza voce e musica, ed eventualmente «Con MyCity.» al posto di «Questa è la via di MyCity.».
+
+## 2026-12-05 16:30 — Video del lancio con le clip vere: quarto e quinto giro, sempre senza spendere (🟢)
+- **Giudizi del terzo giro (15:50):** creativo 3,6 su 5, con il banco ancora due volte, la stessa scheda del pane due volte e la serranda che sembrava tornare indietro. Tecnico «non passa»: attorno alle lampadine spente restavano dischi scuri, il festone e i riflessi sul pavimento restavano accesi, dal montante spuntava una mano fantasma.
+- **Cosa ho cambiato:**
+  - le luci della via ora si spengono abbassando tutta la zona, come quando si stacca la corrente, e non più lampadina per lampadina;
+  - «Entrare non costa niente» sta sul portico emiliano innevato, scaldato di colore;
+  - «10%» e «solo su quello che vendi» sono una frase sola, quindi il banco compare in due inquadrature di fila;
+  - «La pagina la prepariamo noi» ha una scheda nuova che si compone (foto, nome, tre spunte, «Pagina pronta»);
+  - la serranda che scende parte più avanti nella clip, senza fotogrammi doppi, con un bagliore dove il sole fondeva le lamelle.
+- **Giudizi del quarto giro (16:10):** creativo 4,1 su 5, «può andare a Nicola» dopo il ritocco dei tempi della scheda (fatto). Tecnico: tutto ok tranne le lamelle in controluce, corrette nel quinto giro e in ricontrollo.
+- **Lezione:** su una clip vera non si spegne una luce per volta con una maschera, perché la maschera lascia il segno. Si abbassa la luce di tutta la zona con una curva che schiaccia i punti forti.
+- **Resta da Nicola:** clip nuova della consegna (circa 0,70 $), parole della riga di onestà, licenza voce e musica, ed eventualmente «Con MyCity.».
+
+## 2026-12-05 17:02 — Frasi del video del lancio: riunione di quattro esperti e copione nuovo da firmare (🟢 il copione, 🔴 il nome di Nicola in pubblicità)
+- **Perché:** Nicola, 16:40, ha chiesto di lavorare sulle frasi del reel ragionando come esperti di marketing e vendita, per migliorarne al massimo l'impatto.
+- **Cosa ho fatto:**
+  - un foglio comune con i fatti veri del registro;
+  - quattro esperti in parallelo: psicologo del negoziante, obiezioni, regista, pubblicità;
+  - una sintesi in due copioni;
+  - il giudizio del direttore creativo: oggi 2 su 5, copione A 4 su 5, copione B 3 su 5.
+- **Il difetto più grave trovato:** «paghi il dieci per cento solo su quello che vendi con noi» fa capire «solo sui clienti nuovi». Invece il 10% vale su tutti gli ordini MyCity, anche dei clienti già del negozio. Il titolare lo scopre in chat e si sente ingannato.
+- **Copione nuovo:** 12 frasi, 79 parole. Tra i cambi: «Se non vendi, non paghi», poi «Se vendi, il dieci per cento su ogni ordine MyCity. Anche dei clienti di sempre», e la chiusura «Scrivici in privato la parola ENTRO: ti risponde Nicola».
+- **Dov'è:** `consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/FRASI-NUOVE.md`.
+- **Tocca a Nicola:**
+  - sì al copione;
+  - «ti risponde Nicola» solo se risponde lui di persona a ogni ENTRO;
+  - dire «anche dei clienti di sempre».
+- **Lezione del direttore creativo:** una frase vera nel reel diventa falsa se la chat dopo non la mantiene. Il primo messaggio di risposta non deve proporre abbonamenti.
+
+## 2026-12-05 17:30 — Nicola firma le frasi nuove del video del lancio (🔴 firmato)
+- **Cosa:** «si» al copione di 12 frasi in `FRASI-NUOVE.md`, a «ti risponde Nicola» e ad «anche dei clienti di sempre».
+- **Conseguenza:** Nicola risponde di persona a ogni messaggio ENTRO. Il primo messaggio di risposta non propone abbonamenti.
+- **Blocco trovato subito dopo:** il credito dell'AI Gateway di Vercel, da cui passa la voce di ElevenLabs, è a -0,011 $ (usati 5,00 $ su 5). Senza ricarica non si registra la voce nuova. Accodata la richiesta a Nicola.
+- **Intanto, senza spesa:** testo parlato nuovo, `parlato.py` che trova da solo le pause, montaggio preparato sulle 12 frasi, serranda corta sul pezzo pulito.
+
+## 2026-12-05 22:22 — Nicola risponde alle tre conferme del video del lancio (🔴 firmato per le prime due, la terza aperta)
+- **Cosa ha scritto:** «La consegna in bici la facciamo, non rispondo io al ENTRA, scrivere "non ti impegna" dimmelo se va bene».
+- **Cosa cambia nel copione:** «Le consegne le porta Nicola, in bici» diventa «Le consegne le facciamo noi, in bici»; «Ti risponde Nicola» diventa «Ti rispondiamo noi». Erano le due varianti già scritte per il caso del no (`FRASI-NUOVE.md`, 17:15).
+- **Aperto:** chi risponde a chi scrive ENTRO dal 7/12 alle 20:30, e con quale primo messaggio (senza abbonamenti). «Scrivere non ti impegna» è vera, ma regge solo se un negozio entrato gratis si vede e vende senza abbonamento: `pricing.mycity_gratuita` dice «entrare e stare su MyCity non costa niente», `negozi.modalita-demo` dice che senza abbonamento la vetrina non è visibile. Contrasto nel registro: chiesto a Nicola, non risolto da me.
+
+## 2026-12-05 22:38 — Nicola sceglie la risposta automatica per ENTRO e conferma che un negozio senza abbonamento vende (🔴 firmato)
+- **Cosa ha scritto:** alla prima domanda «la A, si vede, vende e paga solo il 10% sul venduto»; alla seconda «la A, … una risposta automatica di Instagram».
+- **Correzione mia:** il contrasto che avevo segnalato alle 22:22 non c'era. `negozi.modalita-demo` porta già, in fondo, l'eccezione «Solo MyCity» dall'1/12 (vetrina visibile e vendita col 10% dopo l'approvazione di Nicola), e il codice del sito la applica (`lib/agenzia/solo-mycity.ts`). Avevo letto solo i primi 600 caratteri del fatto. Il registro non cambia.
+- **Cosa ne segue:** chi scrive ENTRO entra col link «Solo MyCity» preparato dal flusso dell'agente, mai con l'iscrizione da solo (resterebbe in demo). Testo della risposta automatica e del secondo messaggio in `RISPOSTA-ENTRO.md`, card in coda da approvare.
+
+## 2026-12-06 02:17 — Freni di vast.ai: ogni ricarica del credito ferma i lanci (🟡, dentro i freni firmati da Nicola il 5/12)
+- **Cosa:** ho fatto togliere le «ripartenze» che il costruttore aveva aggiunto al terzo giro. Lasciavano ripartire il conto dopo una ricarica fatta a macchine spente.
+- **Perché:** il terzo collaudo ha mostrato che una ricarica nel buco fra due noleggi copre anche una spesa che il registro non vede: 3,35 $ spesi su una firma da 2,50, senza avviso. Nel dubbio, la strada più prudente.
+- **Cosa ne segue:** dopo ogni ricarica i lanci si fermano finché Nicola non firma di nuovo con `--nuova-sessione`. Una firma in più, nessuna spesa oltre la firma. Da dire a Nicola nel riepilogo dei freni.
+
+## 2026-12-06 21:33 — Reel del Tropico coi lunedì delle feste: spesa firmata su vast.ai (🔴, firmato da Nicola)
+- **Cosa:** Nicola ha scelto «Clip AI dalle foto, ~3 $» alle 21:25. Ho registrato la firma da 3 $ per il lavoro «tropico-lunedi», fatto la prova corta (0,44 $) e il lancio lungo (0,99 $) su due RTX 6000 Ada. Totale dal credito 1,43 $, da 19,85 a 18,42 $; nessuna macchina rimasta accesa.
+- **Perché:** il tema l'ha dato lui («durante le feste apriamo anche il lunedì, deve essere entusiasmante e divertente»), e le foto vere del sito del locale bastavano come partenza: niente scene inventate.
+- **Cosa ne segue:** il reel è pronto e NON è pubblicato. Pubblicarlo resta suo (🔴).
+
+## 2026-12-06 22:10 — I lunedì aperti del Tropico nel registro dei fatti e nel piano di dicembre (🟡)
+- **Cosa:** «esatto 7, 14, 21 e 28». Registrato `clienti.tropico-lunedi-feste` e riscritte le righe del piano editoriale di dicembre che dicevano «lunedì chiuso» (s13, p09, p24), più i fatti del cliente nello studio di n8n.
+- **Perché:** una copia vecchia di «lunedì chiuso» avrebbe fatto uscire un post sbagliato il 7/12.
+- **Cosa ne segue:** gli orari di quei lunedì non sono detti: nessun pezzo li promette finché Nicola non li dà.
+
+## 2026-12-06 23:00 — Le clip del reel scelte a occhio, non dal giudice automatico (🟡)
+- **Cosa:** il giudice lasciava passare clip con difetti visibili (la porta che si apre con una figura bianca, le cannucce che si moltiplicano, la salsa che cola o le fiamme dal nulla su tutte e tre le fajitas). Ho scelto ogni scena guardandola, col motivo scritto nella tabella SCELTE di `monta.py`; le fajitas restano la foto vera con uno zoom lento.
+- **Perché:** il giudice è indulgente con le comparse lente, a dissolvenza (porte, cannucce, liquidi). Un reel con un difetto così, sul profilo di un cliente, costa più dei 1,43 $.
+- **Cosa ne segue:** ogni clip AI si guarda a occhio prima del montaggio; la lezione va nel quaderno del tecnico video.
+
+## 2026-12-06 23:55 — Il margarita del reel del Tropico torna foto vera, e il montaggio prende il colpo sul ritmo (🟡)
+- **Cosa:** la revisione indipendente ha bocciato il reel: nella clip del margarita che avevo scelto a occhio (v1) le cannucce passano da due a quattro tra 2,4 e 4,0 s. Ho rimesso la foto vera con l'avvicinamento lento, ho aggiunto un colpo di zoom a ogni taglio, la domanda del gancio dal primo fotogramma, un tetto alle scritte che entrano e l'etichetta AI più grande.
+- **Perché:** il difetto l'avevo guardato sui primi fotogrammi, non sugli ultimi del reel montato. E il revisore ha detto che il reel era chiaro ma calmo, mentre Nicola lo voleva «entusiasmante e divertente».
+- **Cosa ne segue:** una scena scelta a occhio si ricontrolla sul reel montato, fino all'ultimo fotogramma. Le scene mosse dall'AI sono tre su cinque.
+
+## 2026-12-07 00:06 — Spot pubblicitario del Tropico: firma di spesa da 5 $ su vast.ai (🔴, firmato da Nicola)
+- **Cosa:** Nicola alle 23:50: non un reel da profilo ma uno spot da sponsorizzare, «un filmato, scenografia». Ha scelto «Il lunedì diventa venerdì» e «Fino a 5 $». Firma registrata con `--nuova-sessione` per il lavoro «tropico-spot»; prova corta riuscita (0,36 $).
+- **Perché:** le foto del sito mostrano solo ingresso e piatti; le scene che mancano (via chiusa, amici, luci di festa) si generano, i piatti restano foto vere perché un piatto inventato in una pubblicità sarebbe ingannevole.
+- **Cosa ne segue:** lo spot non parte senza la firma di Nicola e del titolare sul budget della pubblicità (proposta: circa 90 €, pagati dal titolare a Meta).
+
+## 2026-12-07 00:20 — Niente brindisi né cocktail nello spot (🟡)
+- **Cosa:** tolto il mojito (al suo posto la foto vera dei camarones) e il brindisi degli amici.
+- **Perché:** il piano di dicembre del Tropico dice già «la pubblicità non punta sull'alcol», e la legge sulla pubblicità degli alcolici è severa.
+- **Cosa ne segue:** pubblico dai 18 anni in su comunque, perché il locale serve alcol.
+
+## 2026-12-07 00:39 — Lancio lungo fermato dopo 2 minuti per le facce inventate (🟡, ripartito con la firma nuova delle 00:42)
+- **Cosa:** la prova corta degli amici, promossa «buona» dal giudice, mostrava due ragazzi e una ragazza con la faccia verso la camera, e cocktail sul tavolo. Ho fermato il lancio lungo appena partito (0,04 $), riscritto la scena (tutti in fila al bancone della vetrina, di spalle) e chiesto la firma nuova.
+- **Perché:** volti inventati in primo piano in una pubblicità sono vietati dallo standard video, e quattro persone «a un tavolo» mettono per forza qualcuno di fronte.
+- **Cosa ne segue:** la composizione deve rendere impossibile il volto (tutti rivolti dalla stessa parte), non basta scrivere «di spalle». Il giudice non guarda i volti: si guarda a occhio.
+
+## 2026-12-07 02:03 — Tolta dallo spot la scena degli amici, invece di rigenerarla (🟡)
+- **Cosa:** il revisore indipendente (qa-designer, 01:59) ha bocciato il primo montaggio: a piena risoluzione il ragazzo a destra gira il profilo (4,57–5,77 s) e le mani si alzano con le dita fuse (6,40–7,17 s), in tutte e tre le varianti. Io avevo guardato 4 fotogrammi a 720p e scritto «nessuna faccia»: sbagliato. La scena è uscita; le luci di festa prendono il suo posto con «Per le feste aperti anche il LUNEDÌ», lo spot passa da 16,9 a 14,2 s, tagli sempre sul battito.
+- **Perché:** rigenerarla voleva dire un'altra firma di Nicola (che dormiva) e un'altra ora di scheda senza garanzia: con quattro persone in scena il modello alza le mani e gira le teste. Tagliare è gratis e lo spot regge lo stesso. Le persone vere arriveranno con le riprese del locale che Nicola ha promesso.
+- **Cosa ne segue:** volti e mani si guardano sempre a piena risoluzione, su ogni fotogramma, prima di scrivere «nessuna faccia» nella tabella SCELTE. Nella stessa revisione: campagna allineata al piano di dicembre (5 km e non 8; circa 80 € per 10 giorni e non 90), pubblicità solo nelle ore in cui il fisso risponde, licenza della musica da controllare prima di pagare.
 ## 2026-12-05 01:45 — Riparazione del sito del 4/12: l'onda 1 è unita e chiusa nel registro
 - **🔴 firmato da Nicola:** ha unito mycity#421 alle 01:37. Il sito si è pubblicato con le 19 riparazioni.
 - **Registro:** la regia terza ha scritto 19 chiusure con `chiudi-sito` e 82 difetti nati. Il perimetro scende da 177 voci aperte a 154. Tre prove scelte a caso passano sul sito unito.

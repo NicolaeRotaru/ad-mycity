@@ -1,0 +1,56 @@
+{
+  "id": "tropico-lunedi",
+  "nota": "Reel del Tropico Latino: durante le feste aperto anche il lunedì. Nicola, 6/12/2026 21:2x: «durante le feste apriamo anche il lunedì, deve essere entusiasmante e divertente»; firma su vast.ai «Clip AI dalle foto, ~3 $». Le immagini di partenza sono foto vere del locale, dal sito eltropicolatino.it (assets/img, scaricate il 6/12 alle 21:32), ritagliate in verticale: il modello le anima soltanto. Nessuna persona, nessun nome di piatto sopra le foto, etichetta AI nel montaggio.",
+  "obiettivo": "far prenotare un tavolo al Tropico Latino per un lunedì delle feste, al fisso 0523 335932",
+  "chiusura": "Prenota: 0523 335932",
+  "varianti": 3,
+  "scene": [
+    {
+      "id": "porta",
+      "tipo": "genera",
+      "secondi": 2.0,
+      "eroe": true,
+      "immagine": "porta.jpg",
+      "prompt": "the warm lantern light flickers softly on the old wall beside the glowing doorway",
+      "camera": "avanti-lento",
+      "scritta": "Lunedì chiuso?"
+    },
+    {
+      "id": "margarita",
+      "tipo": "genera",
+      "secondi": 2.0,
+      "immagine": "margarita.jpg",
+      "prompt": "tiny ice crystals sparkle on the surface of the frozen red drink",
+      "camera": "avanti-lento",
+      "scritta": "Durante le feste…"
+    },
+    {
+      "id": "fajitas",
+      "tipo": "genera",
+      "secondi": 2.2,
+      "immagine": "fajitas.jpg",
+      "prompt": "steam rises gently from the sizzling hot iron plate",
+      "camera": "avanti-lento",
+      "scritta": "…aperti anche il lunedì!"
+    },
+    {
+      "id": "mojito",
+      "tipo": "genera",
+      "secondi": 2.0,
+      "immagine": "mojito.jpg",
+      "prompt": "small bubbles rise slowly through the iced glass",
+      "camera": "avanti-lento",
+      "scritta": "Il lunedì diventa venerdì"
+    },
+    {
+      "id": "parrillada",
+      "tipo": "genera",
+      "secondi": 2.2,
+      "immagine": "parrillada.jpg",
+      "prompt": "steam rises gently from the grilled meat on the hot tray",
+      "camera": "panoramica-sinistra",
+      "scritta": "Porta gli amici"
+    }
+  ],
+  "musica": "musica.mp3"
+}

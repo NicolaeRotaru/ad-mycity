@@ -1,5 +1,5 @@
 ---
-data: 2026-12-04 19:20
+data: 2026-12-04 19:15
 oggetto: terzo collaudo del generatore di video, il programma di lancio (lancia.mjs) con scheda/lancio.sh, scheda/sonda.py, scheda/ponte.py e test/lancia.test.mjs
 collaudatore: qa (chi ha costruito non collauda)
 codice collaudato: commit 5927dbc1d sul ramo claude/compassionate-noether-60njcb, lancia.mjs sha256 b958cb99…0e81

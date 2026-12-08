@@ -1,0 +1,7 @@
+{
+ "origine": "F-donna-parlato.mp3 (ElevenLabs v3, voce A, testo parlato in una tirata sola)",
+ "frasi": ["Hai un negozio a Piacenza?", "Allora lo sai...", "il sei gennaio queste luci si spengono.", "E a gennaio la gente esce meno.", "Però tu la serranda la alzi lo stesso.", "Ecco:", "con MyCity i tuoi clienti possono ordinarti qualcosa anche quando sei chiuso.", "Entrare non ti costa niente.", "Paghi il dieci per cento solo su quello che vendi con noi.", "La pagina te la prepariamo noi,", "e le consegne le facciamo noi.", "E i clienti...", "restano tuoi.", "La tua vetrina può restare accesa.", "Scrivici ENTRO,", "in privato."],
+ "via": ["Allora lo sai...", "E a gennaio la gente esce meno.", "Ecco:"],
+ "pausa": {"Hai un negozio a Piacenza?": 0.36, "E i clienti...": 0.38, "La pagina te la prepariamo noi,": 0.17, "Scrivici ENTRO,": 0.17},
+ "punti": {"queste": "il sei gennaio queste luci si spengono.", "si spengono": "il sei gennaio queste luci si spengono.", "la alzi": "Però tu la serranda la alzi lo stesso."}
+}

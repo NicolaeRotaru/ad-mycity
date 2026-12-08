@@ -1,0 +1,118 @@
+// La voce del reel con Gemini (Google), dal 6/12/2026: Nicola ha collegato la chiave «per usare la voce» e poi ha scritto
+// «crea il video». È una porta che paga, quindi ha lo stesso freno di voce.mjs: prima di chiamare misura il copione con
+// cervello/durata-copione.mjs (sopra 29,5 s non chiama), e il testo deve venire da quel copione.
+//
+// Due differenze da voce.mjs, dette chiare:
+//  · la velocità della stima (5,42 sillabe al secondo) è tarata su ElevenLabs, non su Gemini. Per questo la durata vera
+//    si guarda dopo: parlato.py mette le pause del copione e il montaggio fa il video, che deve stare nei 30 secondi.
+//    Una voce Gemini più lenta costa qualche centesimo sprecato, non un reel lungo pubblicato.
+//  · lo stile si sceglie da un elenco chiuso (STILI), mai un'istruzione libera: un «parla piano» allungherebbe la voce.
+//    Nessuno stile chiede lentezza.
+//
+// Due strade per la stessa voce, scelte con --via:
+//  · google (predefinita): l'API di Google; la chiave la mette il proxy nell'intestazione x-goog-api-key (segreto di rete).
+//  · vercel: lo stesso modello passando da Vercel AI Gateway, servizio già collegato (il proxy mette la chiave). Nata il 6/12/2026
+//    perché il segreto di Google arrivava nell'intestazione sbagliata (401). Costo da listino del gateway: 9 $ per milione di token
+//    d'audio, circa 25 token al secondo, quindi meno di un centesimo per 30 secondi.
+// In tutte e due si manda un segnaposto al posto della chiave. Il programma stampa i token usati.
+//
+// Rete: il fetch di Node non legge HTTPS_PROXY da solo. Dove la rete passa da un proxy (le sessioni cloud) si lancia con NODE_USE_ENV_PROXY=1.
+// Uso: node voce-gemini.mjs --copione <copione.json> [--via google|vercel] <voce> <file.wav> <file-testo> [stile]
+//      voce: un nome Gemini (es. Sulafat, Kore, Laomedeia) · stile: una chiave di STILI (predefinito «spot»)
+// Exit: 0 voce scritta · 1 copione rosso (non chiama) · 2 non ho potuto (anche: Gemini rifiuta o non dà audio)
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { controllaPrimaDiPagare } from '../../../../../../cervello/durata-copione.mjs';
+
+export const MODELLO = process.env.GEMINI_TTS_MODELLO || 'gemini-3.8-flash-tts';
+export const STILI = {
+  spot: 'Leggi in italiano questo breve spot per i titolari dei negozi di Piacenza. Voce calda e sicura, energia di chi ci crede, ritmo naturale e scorrevole, senza fretta e senza rallentare. Le parole in maiuscolo hanno un piccolo accento. Leggi solo il testo dopo i due punti:',
+  vivace: 'Leggi in italiano questo breve spot, con un sorriso nella voce, vivace e vicina, ritmo naturale e scorrevole. Le parole in maiuscolo hanno un piccolo accento. Leggi solo il testo dopo i due punti:',
+};
+const MAX_CARATTERI = 1500;
+const SENZA_PROXY = Boolean(process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY;
+const DOPO_I_DUE_PUNTI = ' Leggi solo il testo dopo i due punti:';
+const urlModello = (m) => `${process.env.GEMINI_API || 'https://generativelanguage.googleapis.com/v1beta'}/models/${m}:generateContent`;
+
+/** Un file WAV da PCM 16 bit mono. PURA. */
+export function wavDaPcm(pcm, rate = 24000) {
+  const h = Buffer.alloc(44);
+  h.write('RIFF', 0); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVE', 8); h.write('fmt ', 12);
+  h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(rate, 24);
+  h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40);
+  return Buffer.concat([h, pcm]);
+}
+
+async function main() {
+  let argv = process.argv.slice(2);
+  const prendi = (nome) => { const i = argv.indexOf(nome); if (i < 0) return undefined; const v = argv[i + 1]; argv = argv.filter((_, k) => k !== i && k !== i + 1); return v; };
+  const copione = prendi('--copione');
+  const via = prendi('--via') ?? 'google';
+  if (!['google', 'vercel'].includes(via)) { console.error(`--via «${via}»: le strade sono google e vercel.`); process.exit(2); }
+  const resto = argv;
+  const [voce, out, fileTesto, stile = 'spot'] = resto;
+  if (!copione || !voce || !out || !fileTesto) {
+    console.error('Uso: node voce-gemini.mjs --copione <copione.json> <voce> <file.wav> <file-testo> [stile]');
+    console.error('Senza il copione non parto: prima di pagare devo sapere quanto durerà il reel.');
+    process.exit(2);
+  }
+  if (!STILI[stile]) { console.error(`Lo stile «${stile}» non è nell'elenco (${Object.keys(STILI).join(', ')}): niente istruzioni libere.`); process.exit(2); }
+  if (!/^[A-Z][a-z]+$/.test(voce)) { console.error(`«${voce}» non sembra un nome di voce Gemini (es. Sulafat, Kore).`); process.exit(2); }
+  if (!existsSync(fileTesto)) { console.error(`Non trovo il testo ${fileTesto}.`); process.exit(2); }
+  const testo = readFileSync(fileTesto, 'utf8').trim();
+  if (testo.length > MAX_CARATTERI) { console.error(`Il testo ha ${testo.length} caratteri, più di ${MAX_CARATTERI}: non è un reel.`); process.exit(2); }
+
+  // ① il freno, prima di chiamare
+  const freno = controllaPrimaDiPagare(copione, { testo });
+  console.log(freno.referto);
+  if (freno.codice !== 0) {
+    console.error('Non chiamo la voce: prima si sistema il copione (togli parole o metti una frase in «via»), poi si spende.');
+    process.exit(freno.codice);
+  }
+
+  // ② la chiamata
+  let wav;
+  if (via === 'vercel') {
+    // stesso modello; lo stile va nel campo instructions, il testo da solo nel campo text (non serve dirgli «dopo i due punti»)
+    const corpo = { text: testo, voice: voce, instructions: STILI[stile].replace(DOPO_I_DUE_PUNTI, ''), outputFormat: 'wav' };
+    let r;
+    try {
+      r = await fetch(process.env.VERCEL_SPEECH_URL || 'https://ai-gateway.vercel.sh/v4/ai/speech-model', { method: 'POST', headers: {
+        Authorization: 'Bearer segnaposto-messo-dal-proxy', 'ai-gateway-protocol-version': '0.0.1', 'ai-speech-model-specification-version': '4',
+        'ai-model-id': `google/${MODELLO}`, 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
+    } catch (e) { console.error('La chiamata non è partita:', e.message, SENZA_PROXY ? '· qui la rete passa dal proxy e il fetch di Node lo ignora: rilancia con NODE_USE_ENV_PROXY=1' : ''); process.exit(2); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { console.error(`Vercel risponde ${r.status}: ${j?.error?.message || JSON.stringify(j).slice(0, 300)}`); process.exit(2); }
+    if (typeof j.audio !== 'string' || !j.audio) { console.error('Vercel non ha restituito audio.', JSON.stringify(j).slice(0, 300)); process.exit(2); }
+    wav = Buffer.from(j.audio, 'base64');
+    if (wav.subarray(0, 4).toString() !== 'RIFF') wav = wavDaPcm(wav); // se arriva PCM nudo, gli si mette l'intestazione
+    const { audio, ...resto } = j;
+    console.log(`risposta (senza l'audio): ${JSON.stringify(resto).slice(0, 400)}`);
+  } else {
+    const corpo = {
+      contents: [{ parts: [{ text: `${STILI[stile]} ${testo}` }] }],
+      generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voce } } } },
+    };
+    let r;
+    try {
+      r = await fetch(urlModello(MODELLO), { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': 'segnaposto-messo-dal-proxy' }, body: JSON.stringify(corpo) });
+    } catch (e) { console.error('La chiamata non è partita:', e.message, SENZA_PROXY ? '· qui la rete passa dal proxy e il fetch di Node lo ignora: rilancia con NODE_USE_ENV_PROXY=1' : ''); process.exit(2); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { console.error(`Gemini risponde ${r.status}: ${j?.error?.message || ''}`); process.exit(2); }
+    const parte = j?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
+    if (!parte) { console.error('Gemini non ha restituito audio.', JSON.stringify(j).slice(0, 300)); process.exit(2); }
+    const rate = Number(/rate=(\d+)/.exec(parte.inlineData.mimeType || '')?.[1] || 24000);
+    wav = wavDaPcm(Buffer.from(parte.inlineData.data, 'base64'), rate);
+    console.log(`token: ${JSON.stringify(j.usageMetadata || {})}`);
+  }
+
+  // ③ la voce vera si scrive e si misura. La durata del reel si decide dopo parlato.py (pause del copione) e il montaggio:
+  //    lì si guarda il video finito, che deve stare nei 30 secondi.
+  writeFileSync(out, wav);
+  let durata = NaN;
+  try { durata = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out]).toString()); } catch { /* resta NaN */ }
+  console.log(`✅ voce ${voce} scritta in ${out}: ${Number.isFinite(durata) ? durata.toFixed(2) + ' s grezzi' : 'durata non misurata'}. La durata del reel si misura dopo parlato.py.`);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

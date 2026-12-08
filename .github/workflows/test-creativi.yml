@@ -1,0 +1,212 @@
+# 🎬 LE PROVE DEI VIDEO, ESEGUITE QUANDO CAMBIA CREATIVI/ — uno dei sei freni firmati da Nicola il 5/12/2026.
+#
+# PERCHÉ ESISTE. Il 4/12 `creativi/studio-social/controlla-reel.mjs` è passato alla versione 3. Misurava
+# la durata dell'audio in 11,98 secondi invece di 12, e la prova finta del generatore
+# (`creativi/generatore/test/generatore.test.mjs`) è diventata rossa. In automatico non se n'è accorto
+# nessuno: nessun file di questa cartella citava `creativi/`, e la suite del cervello lancia solo
+# `cervello/test/*.test.mjs`. Il programma era condiviso; la prova di chi lo usava non la guardava
+# nessuno (catalogo delle scorciatoie, voce 44).
+#
+# COSA FA. Installa quello che le prove dei video usano davvero, poi lancia ogni `*.test.mjs` sotto
+# `creativi/`, una prova alla volta. Gli strumenti sono quattro: ffmpeg e ffprobe, il font Inter con cui il
+# montaggio disegna le scritte, e python3 con numpy e OpenCV per il giudice delle clip.
+# L'elenco delle prove non è scritto qui: lo trova la glob. Una cartella di prove nata domani gira
+# senza toccare questo file. In più due prove di cervello/test/ che provano programmi di creativi/ e di
+# consegne/: freni-vast e voce-presenza-vera.
+#
+# QUANDO UNA PROVA È ROSSA, QUI. Non basta l'uscita del file. Il passo la dà rossa in altri tre casi,
+# ognuno misurato il 5/12 su Node 22.23.
+#   - Una prova saltata o «da fare». Metà delle prove del generatore si salta da sola se manca OpenCV.
+#     Qui vorrebbe dire che uno strumento non si è installato: cieco non è verde (AR-322). Un `describe`
+#     saltato NON entra in «# skipped», perciò si contano le righe TAP con la direttiva ` # SKIP`.
+#   - Un file uscito prima di registrare le sue prove. Node lo conta come UNA prova passata, col nome del
+#     file: `ok 1 - creativi/…`. Succede quando un programma condiviso perde la guardia «lanciato da riga
+#     di comando», stampa l'uso ed esce con 0 mentre la prova lo importa.
+#   - Un file senza riepilogo: vuol dire che `node --test` non l'ha eseguito.
+#
+# 🐚 LA SHELL È SCRITTA, NON EREDITATA (collaudo del 5/12, difetto C1). Se un passo non dice `shell:`,
+# GitHub lo lancia con `bash -e {0}`: SENZA `pipefail`. Il passo delle prove manda l'uscita in `tee`,
+# e senza `pipefail` il codice letto era quello di `tee`, cioè 0: una prova rossa usciva verde.
+# Con `shell: bash` scritto, GitHub usa `bash --noprofile --norc -eo pipefail {0}`. Le difese sono due,
+# e il freno le prova una alla volta: la shell dichiarata qui sotto in `defaults`, e `set -o pipefail`
+# in testa ai due script. Il passo degli strumenti non usa pipe: un `ffmpeg … | head` senza pipefail
+# passava anche senza ffmpeg.
+#
+# PERCHÉ UN FILE SUO, e non una fetta in più del cancello o di `test-cervello.yml`. Tre ragioni.
+#   ① Quelle fette contano le prove di `cervello/test/` (cervello/fette-ci.mjs): una prova di un'altra
+#      cartella lì dentro non ha una casa nel conto, e dovrebbe averla in tre posti.
+#   ② Ffmpeg e OpenCV servono a queste prove sole: installarli sulle dodici fette del cancello costerebbe
+#      un minuto a dodici runner, per prove che ne occupano uno.
+#   ③ Toccare i due workflow vecchi rischia i loro vincoli scritti: AR-697 vuole due passi adiacenti,
+#      e cinque mutazioni cercano righe precise. Un file nuovo non ne sposta nessuno.
+#
+# IL FRENO CHE LO TIENE ONESTO: `cervello/test/prove-dei-video-nella-ci.test.mjs`. Esegue i due script qui
+# sotto con la shell che GitHub userebbe, non li legge come testo. Diventa rosso se una prova di creativi/
+# resta fuori, se una prova rossa, saltata, «da fare» o senza casi non fa rosso il passo, se uno strumento
+# manca e il passo degli strumenti passa lo stesso, o se il workflow smette di partire quando cambia creativi/
+# o un file fuori da creativi/ che le prove importano. Se rinomini un passo, rinominalo anche lì.
+#
+# COSA NON FA. Non spende: le prove del generatore parlano con un vast.ai, un ponte e un ComfyUI finti,
+# accesi in locale sul runner (lo dice anche creativi/generatore/LEGGIMI.md). Non lancia
+# `creativi/generatore/test/mutanti-lancia.mjs`: non è una prova, rompe il programma apposta per
+# vedere quali rotture le prove non vedono. Non lancia `creativi/stampa-2026-12/prova-qr.mjs`: controlla
+# i PDF finiti di una stampa, che nel repo non ci sono.
+#
+# LIMITI NOTI (secondo collaudo del 6/12, non riparati: oggi nessuna prova li tocca).
+#   - D1, medio. Un file di prova che chiude il processo con `process.exit(0)` dopo aver riportato un caso
+#     fa dire «tutte verdi», e i casi dopo non girano. Cura proposta: una sentinella su `process.exit`.
+#   - D2. Il lettore YAML del freno sbaglia in silenzio cinque forme che GitHub accetta: un commento in coda
+#     al job, il job fra virgolette, un commento a colonna 0 dentro il job o il passo, `-   name:`.
+#   - D3. Il caso degli strumenti usa un python finto: la riga python del passo degli strumenti si può
+#     svuotare e il freno resta verde. La rete resta: senza OpenCV le prove si saltano e il passo è rosso.
+#   - D4. `push: tags: [...]` al posto di `branches: [main]` lascia il freno verde.
+
+name: Prove di creativi
+
+on:
+  # Sulle richieste verso main: lì il rosso arriva PRIMA del merge. Il 4/12 sarebbe stato visto qui.
+  # Oltre a creativi/, i file di cervello/ che i programmi di creativi/ importano: se cambiano loro, le
+  # prove dei video vanno rifatte (collaudo del 5/12, difetto C4). Il freno ricava l'elenco dagli import
+  # e diventa rosso se qui ne manca uno. E le due prove di cervello/test/ che girano qui (vedi il passo
+  # delle prove), con la cartella prove-voce/ di cui una delle due prova parlato.py.
+  pull_request:
+    branches: [main]
+    paths:
+      - "creativi/**"
+      - "consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/**"
+      - "cervello/ora-piacenza.mjs"
+      - "cervello/durata-copione.mjs"
+      - "cervello/listino-registro.mjs"
+      - "cervello/test/freni-vast.test.mjs"
+      - "cervello/test/voce-presenza-vera.test.mjs"
+      - ".github/workflows/test-creativi.yml"
+  # E sul push diretto su main, la strada che usa il VPS e che nessun altro controlla (AR-377).
+  push:
+    branches: [main]
+    paths:
+      - "creativi/**"
+      - "consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/**"
+      - "cervello/ora-piacenza.mjs"
+      - "cervello/durata-copione.mjs"
+      - "cervello/listino-registro.mjs"
+      - "cervello/test/freni-vast.test.mjs"
+      - "cervello/test/voce-presenza-vera.test.mjs"
+      - ".github/workflows/test-creativi.yml"
+  workflow_dispatch: {}
+
+concurrency:
+  group: test-creativi-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# La shell di ogni passo, scritta. Il perché è in cima, al punto «LA SHELL È SCRITTA».
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  prove:
+    name: prove dei video e del generatore
+    # 🔩 Fissata a Ubuntu 24.04 come gli altri workflow (13/11), e qui c'è una ragione in più: ffmpeg
+    # arriva da apt, e su 24.04 è la 6.1.1, la stessa della postazione dove queste prove sono nate.
+    # Un ffmpeg diverso misura diverso: è proprio il genere di differenza (11,98 contro 12) che le prove
+    # devono scoprire nel codice, non nell'immagine del runner.
+    runs-on: ubuntu-24.04
+    # Il conto, misurato il 5/12 in tre corse su una macchina a 4 processori: le sette prove di creativi/ in
+    # fila fanno fra 1103 e 1373 secondi; con le due di cervello/test/ 1439 secondi. Cioè fra 18 e 24 minuti.
+    # La più lunga è controlla-reel, fra 296 e 391 secondi. Un runner a 2 processori codifica i video più
+    # piano, e può arrivare a circa il doppio: 48 minuti. 60 è una volta e un quarto quel conto. Non di più:
+    # una prova appesa la ferma già il suo tetto da 20 minuti, qui sotto. (Collaudo del 6/12, D5.)
+    # La regola del 13/11 vuole le CI della macchina entro 3 minuti: questa ne dura circa 24. La scelta fra
+    # un runner per prova (circa 7 minuti e mezzo) e tenerla così è di Nicola.
+    timeout-minutes: 60
+    steps:
+      # Agganciate al commit, non all'etichetta (AR-637): un tag si sposta, un commit no.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      # Le versioni di numpy e OpenCV sono quelle della postazione dove le prove sono state scritte e fatte
+      # passare il 5/12. Solo ruote già compilate (`--only-binary`): niente compilazioni a sorpresa sul runner.
+      # Un ambiente python suo, perché il python di sistema di Ubuntu 24.04 rifiuta `pip install` (PEP 668).
+      # Il PATH lo mette per primo: le prove chiamano `python3` per nome.
+      - name: Gli strumenti delle prove dei video
+        run: |
+          set -o pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-inter python3-venv
+          python3 -m venv "$RUNNER_TEMP/python"
+          "$RUNNER_TEMP/python/bin/pip" install --only-binary=:all: numpy==2.5.3 opencv-python-headless==4.14.0.94
+          echo "$RUNNER_TEMP/python/bin" >> "$GITHUB_PATH"
+
+      # Una riga per strumento, così chi legge una corsa rossa sa con cosa è girata. E se uno strumento manca,
+      # si ferma qui con il suo nome, invece che dentro una prova con un errore che non lo nomina.
+      # Niente pipe: la versione si legge in una variabile, e un comando che manca ferma il passo anche
+      # con la shell più permissiva. Il font lo controlla python, insieme a numpy e OpenCV.
+      - name: Gli strumenti ci sono davvero
+        run: |
+          set -o pipefail
+          node --version
+          versione="$(ffmpeg -hide_banner -version)"
+          echo "${versione%%$'\n'*}"
+          versione="$(ffprobe -hide_banner -version)"
+          echo "${versione%%$'\n'*}"
+          python3 -c "import os, sys, numpy, cv2; font = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'; os.path.isfile(font) or sys.exit('manca il font Inter: ' + font); print('python', sys.version.split()[0], '· numpy', numpy.__version__, '· OpenCV', cv2.__version__, '· font Inter')"
+
+      # Una alla volta, e non per comodità: le prove del generatore accendono servizi finti su porte fisse
+      # (lancia.test.mjs usa la 18931 e le vicine). Due prove insieme si rubano la porta, e il rosso
+      # sembrerebbe del codice.
+      # Due prove di cervello/test/ girano qui con le stesse regole (5/12, richiesta del coordinatore):
+      # freni-vast prova i freni di spesa di creativi/generatore/ (lancia.mjs, lib/freni.mjs), e
+      # voce-presenza-vera prova parlato.py di prove-voce/ con ffmpeg e numpy, che ci sono solo qui.
+      # Altrove voce-presenza-vera si dichiara saltata per intero («1..0 # SKIP»); qui quella forma esce
+      # «ok 1 - <file>» ed è rossa. Le due stanno DOPO il controllo «zero prove»: quello guarda creativi/.
+      # Se una delle due sparisce o cambia nome, `node --test` non la trova e il passo è rosso.
+      # Misurate il 5/12: circa 17 e 7 secondi.
+      # Ogni prova ha il suo tetto (20 minuti), così una prova appesa si chiama per nome.
+      # Il tetto del lavoro intero è sopra, e scatta solo se si pianta tutto.
+      - name: Prove di creativi, una alla volta
+        run: |
+          set -o pipefail
+          shopt -s globstar nullglob
+          prove=()
+          for p in creativi/**/*.test.mjs; do
+            case "$p" in */node_modules/*) continue ;; esac
+            prove+=("$p")
+          done
+          if [ "${#prove[@]}" -eq 0 ]; then
+            echo "::error::nessuna prova trovata sotto creativi/: zero esaminate non è un verde"
+            exit 2
+          fi
+          prove+=(cervello/test/freni-vast.test.mjs cervello/test/voce-presenza-vera.test.mjs)
+          echo "Prove da lanciare: ${#prove[@]}"
+          rosse=()
+          for p in "${prove[@]}"; do
+            uscita="$(mktemp)"
+            esito=0
+            inizio=$SECONDS
+            echo "::group::$p"
+            timeout --kill-after=30 1200 node --test --test-reporter=tap "$p" 2>&1 | tee "$uscita" || esito=$?
+            echo "::endgroup::"
+            saltate="$(grep -cE '^[[:space:]]*(not )?ok [0-9]+ - .* # (SKIP|TODO)' "$uscita" || true)"
+            echo "$p → uscita $esito, saltate o da fare $saltate, in $((SECONDS - inizio)) s"
+            if [ "$esito" -ne 0 ]; then
+              rosse+=("$p (uscita $esito)")
+            elif ! grep -qE '^# pass [0-9]+' "$uscita"; then
+              rosse+=("$p (nessun riepilogo: node --test non l'ha eseguita)")
+            elif grep -qxF "ok 1 - $p" "$uscita"; then
+              rosse+=("$p (nessun caso eseguito: il file è uscito prima di registrare le sue prove)")
+            elif [ "$saltate" -gt 0 ]; then
+              rosse+=("$p ($saltate prove saltate o da fare: qui manca uno strumento, o una prova è stata spenta)")
+            fi
+            rm -f "$uscita"
+          done
+          if [ "${#rosse[@]}" -gt 0 ]; then
+            for r in "${rosse[@]}"; do echo "::error::prova rossa: $r"; done
+            exit 1
+          fi
+          echo "Tutte verdi: ${#prove[@]} prove (creativi/ e le due di cervello/test/), nessuna saltata."

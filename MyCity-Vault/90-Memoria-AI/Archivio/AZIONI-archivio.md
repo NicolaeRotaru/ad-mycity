@@ -1,6 +1,6 @@
 ---
 tipo: archivio-azioni
-aggiornato: 2026-12-08 15:24
+aggiornato: 2026-12-08 16:36
 fonte: cervello/housekeeping-azioni.mjs
 ---
 
@@ -8,7 +8,7 @@ fonte: cervello/housekeeping-azioni.mjs
 
 > Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
 > del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-12-08 15:24 · 180 card totali.
+> Ultima pulizia: 2026-12-08 16:36 · 181 card totali.
 > Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
 
 ### ✅ #152 — Applica al database vero le riparazioni dei due buchi piu' grossi · ⏳ accodata 2026-08-21 20:11 · fatta 2026-08-21 21:20
@@ -4621,6 +4621,28 @@ Contenuto: `consegne/audit/2026-10-25-consumo-token.md`.
   - Insieme decidi il tetto dei clienti Premium, io dico 5, e mi dici il costo di scattiDG.
 - **Cosa cambia:** dopo il tuo sì aggiorno il preventivo sul sito, la proposta che nasce dalla foto e il registro dei fatti. Lo faccio nello stesso lavoro. Il prossimo cliente vede le quantità nuove.
 - **Se va bene:** i clienti che pagano vedono le quantità nuove da subito. Il Tropico gira sul Premium gratis, come prova (Nicola, 26/11 verso le 19:40). A gennaio ci dice cosa spostare fra le fasce, e il modello passa alla 1.1.
+
+---
+
+### ✅ #327 — Abbassa a 100 euro il canone di Caffè di Piacenza dal mese prossimo · ⏳ accodata 2026-12-05 23:30 · approvata 2026-12-06 00:28 · @contabilita
+
+**Stato:** ✅ APPROVATA 2026-12-06 00:28 col tuo «ok 327» (in DECISIONI alla stessa ora). Il canone nel database scende a 100 euro con la migrazione del sito, al tuo «ok migrazioni». Archiviata il 2026-12-07 alle 13:40.
+
+**Approvata da Nicola il 2026-12-06 00:28 («ok 327»).** Il canone non si cambia a mano: lo cambia la migrazione della sessione del sito, che porta il sito al listino nuovo e parte col «ok migrazioni» di Nicola. Deve girare prima del 27/12, quando parte il canone da 100 euro. La card si archivia quando il canone in Admin dice 100 euro.
+
+**In parole semplici.** Stasera hai deciso il listino nuovo: un abbonamento solo, da 100 euro al mese. Caffè di Piacenza oggi paga il Business a 200 euro al mese, in contanti, dal 27 novembre. Hai detto che passa a 100 euro dal prossimo mese. Nel database il suo canone dice ancora 200 euro.
+Esempio: il mese di novembre-dicembre, già incassato a 200 euro, resta com'è. Il canone successivo, quello che parte il 27 dicembre, è di 100 euro.
+
+**Cosa cambia per te.** Il titolare paga la metà e riceve tutto senza limiti. Glielo dici tu di persona, come per ogni cosa che riguarda i soldi.
+
+**Cosa devi fare tu.** Dire «ok 327». Poi dirlo al titolare del Caffè di Piacenza alla prossima visita.
+
+**Cosa non ho verificato.** Se in Admin c'è già un comando che cambia il canone senza toccare il database a mano. Non ho guardato quando cade davvero il prossimo pagamento in contanti: nel database il rinnovo è vuoto.
+
+Cosa cambia: Caffè di Piacenza passa da 200 a 100 euro al mese dal canone che parte il 27 dicembre.
+Se va bene: il canone in Admin dice 100 euro e il prossimo incasso in contanti è di 100 euro.
+
+Dettagli: tabella `abbonamenti_servizi`, riga di Caffè di Piacenza (fascia `business`, `canone_centesimi` 20000, origine contanti, creata il 2026-11-27). Il valore nuovo è 10000. Va fatto con la stessa migrazione o lo stesso comando dell'admin che porta il sito al listino del 05/12 (brief `consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md`). Mai una scrittura a mano sul database dalla macchina. Fatto `pricing.abbonamento`.
 
 ---
 

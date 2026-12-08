@@ -37,7 +37,7 @@ Dei tempi, il 2/12 ne sono stati misurati solo due. Il montaggio: 56 pezzi su 56
 Per ogni marchio e ogni settimana:
 - **ogni giorno** un pezzo del feed (reel, carosello o post) e **almeno 2 storie** (il calendario ne ha 3);
 - **almeno metà dei pezzi con foto realistica o video** (foto vere del cliente se ci sono, altrimenti AI con la scritta «Foto creata con l'AI»);
-- **2 reel eroe** con voce narrante per ogni settimana del calendario: gancio sotto 1,5 s, sottotitoli parola per parola, musica vera, finale che torna all'inizio. La voce dev'essere allineata alle scene (una durata per ogni scena parlata, lo stesso testo) e il reel montato con quella voce: `rendi.mjs` lascia accanto al reel `voce-usata.json`, e se la voce si rifà il reel si rimonta;
+- **2 reel eroe** con voce narrante per ogni settimana del calendario: gancio sotto 1,5 s, sottotitoli parola per parola, musica vera, finale che torna all'inizio. La voce dev'essere allineata alle scene (una durata per ogni scena parlata, lo stesso testo) e il reel montato con quella voce: `rendi.mjs` lascia accanto al reel `voce-usata.json`, e se la voce si rifà il reel si rimonta. ⚠️ Dal 5/12 lo standard della voce sta in `video-virali` §9: una presa sola d'un fiato, poi `parlato.py` trova le frasi da solo. `genera-voce.mjs` (passo 5 della tabella) fa ancora una frase alla volta, cioè la voce che Nicola il 3/12 ha chiamato «molto robotica»: per i reel eroe si segue `video-virali` finché il programma non si aggiorna;
 - **reel fra 9 e 30 s**, con copertina, audio a **−14 LUFS**;
 - **etichetta AI** chiesta in `testi.md` quando il pezzo usa foto, video o voce AI;
 - **zero segnaposti** (`[DA VALIDARE]`, `{{`) nei testi a schermo;
@@ -74,7 +74,7 @@ Il controllo da solo, quando vuoi: `node controlla-premium.mjs --calendario ../.
 |---|---|---|
 | foto verticale normale | `bfl/flux-2-klein-9b` | ~0,017 $ |
 | prima foto dei reel e copertine dei caroselli | `bfl/flux-2-pro` | ~0,045 $ |
-| voce italiana | `elevenlabs/eleven-v3` | pochi centesimi a reel; limite 5 frasi al minuto |
+| voce italiana | `elevenlabs/eleven-v3`, voce A letta tutto d'un fiato e poi `parlato.py`: lo standard firmato da Nicola il 5/12 07:41 (skill `video-virali`, § 9) | pochi centesimi a reel; limite 5 frasi al minuto |
 | musica 75 s | `elevenlabs/music-v2.5` con `musicLengthMs` | ~0,19 $ |
 | **settimana dei due marchi, solo foto** (65 foto) | | **~1,60 $** |
 | **due settimane complete** (191 foto + 3 brani + 8 voci) | | **~4,86 $** |

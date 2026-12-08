@@ -2,7 +2,7 @@
 // Un mutante «ucciso» = almeno una prova è diventata rossa (bene). Un mutante «sopravvissuto» = tutte verdi: la prova non vede quella rottura.
 //   node creativi/generatore/test/mutanti-lancia.mjs [parte-del-nome ...]     (da 20 a 30 minuti per l'elenco intero; non spende niente)
 // Non gira con `node --test "…/*.test.mjs"` (il nome non finisce in .test.mjs). Il deposito non si tocca: si lavora in una cartella temporanea.
-import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +12,7 @@ const GEN = join(dirname(fileURLToPath(import.meta.url)), '..');
 const filtro = process.argv.slice(2);
 
 // [nome, file, da, a, nota]. «da» deve esserci una volta sola nel file, altrimenti il mutante non si applica (e lo dice).
+const AVVIA = 'avvia'; // il mutante vive nelle prove di avvia.test.mjs (la prova lenta, 130 s, si fa solo per i mutanti dell'attesa)
 const SCHEDA = 'scheda'; // il mutante vive nelle prove di scheda.test.mjs (S2), non in lancia.test.mjs
 const M = [
   // L1: il programma muore
@@ -30,7 +31,17 @@ const M = [
   ['R2 guardiano: conta dall\'avvio del contenitore e non dal noleggio', 'scheda/avvia.sh', '  ACCESO_ALLE="$NOLEGGIATA_ALLE"', '  true'],
   ['R2 lancia.mjs non scrive l\'ora del noleggio', 'lancia.mjs', '\\nexport NOLEGGIATA_ALLE=${Math.floor(noleggiataAlle / 1000)}', ''],
   ['R1 guardiano: basta un JSON qualunque, success non letto', 'scheda/esegui.py', "if isinstance(j, dict) and j.get('success') is True:", 'if True:', SCHEDA],
-  ['R1 guardiano: il 404 non conta come distrutta', 'scheda/esegui.py', "        if e.code == 404:\n            return True, 'già sparita (404)'\n", '', SCHEDA],
+  ['AV pip senza i vincoli di torch', 'scheda/avvia.sh', 'pip install -q --root-user-action=ignore -c "$VINCOLI" "$@"', 'pip install -q --root-user-action=ignore "$@"', AVVIA],
+  ['AV torch cambiato non ferma l\'avvio', 'scheda/avvia.sh', 'if [ "$TORCH_PRIMA" != "$TORCH_DOPO" ]; then', 'if false; then', AVVIA],
+  ['AV ComfyUI morto si aspetta lo stesso', 'scheda/avvia.sh', 'if ! kill -0 "$COMFY_PID" 2>/dev/null; then', 'if false; then', AVVIA],
+  ['AV la coda di comfy.log non si stampa', 'scheda/avvia.sh', '    tail -80 "$LAVORO/comfy.log" >&2\n    exit 1\n  fi', '    exit 1\n  fi', AVVIA],
+  ['AV attesa di ComfyUI di 120 s', 'scheda/avvia.sh', 'ATTESA="${COMFY_ATTESA_S:-600}"', 'ATTESA="${COMFY_ATTESA_S:-120}"', AVVIA, 'lento'],
+  ['AV nessuna riga ogni 30 s', 'scheda/avvia.sh', 'if [ $(( i % 30 )) -eq 0 ]; then', 'if false; then', AVVIA, 'lento'],
+  ['AV lancio.sh non porta a casa i registri', 'scheda/lancio.sh', 'portaACasa() { cp "$LAV/comfy.log" "$LAV/guardiano.log" "$LAV/pip.log" "$OUT/" 2>/dev/null || true; }', 'portaACasa() { true; }', AVVIA],
+  ['AV lancio.sh senza il trap (restano le copie nei percorsi di errore)', 'scheda/lancio.sh', "trap 'S=$?; portaACasa; exit $S' EXIT", '', AVVIA],
+  ['AV il trap cambia il codice d\'uscita', 'scheda/lancio.sh', "trap 'S=$?; portaACasa; exit $S' EXIT", "trap 'portaACasa; exit 0' EXIT", AVVIA],
+  ['N1 guardiano: il 404 conta come distrutta', 'scheda/esegui.py', "        # il 404 NON vuol dire", "        if e.code == 404:\n            return True, 'x'\n        # il 404 NON vuol dire", SCHEDA],
+  ['N1 ponte: il 404 conta come distrutta', 'scheda/ponte.py', "            except urllib.error.HTTPError as x:\n", "            except urllib.error.HTTPError as x:\n                if x.code == 404:\n                    return\n"],
   ['R1 guardiano: GET invece di DELETE', 'scheda/esegui.py', "urllib.request.Request(url, method='DELETE'", "urllib.request.Request(url, method='GET'", SCHEDA],
   ['R1 guardiano: senza la chiave dell\'istanza', 'scheda/esegui.py', "'Bearer ' + chiave, 'Accept'", "'Bearer ', 'Accept'", SCHEDA],
   ['R1 guardiano: un 200 non-JSON conta come distrutta', 'scheda/esegui.py', "        return False, f'risposta senza JSON: {corpo[:120]!r}'", "        return True, 'ok'", SCHEDA],
@@ -86,6 +97,11 @@ const M = [
 ];
 
 const copia = mkdtempSync(join(tmpdir(), 'mutanti-'));
+// la copia tiene la struttura del deposito: lib/freni.mjs importa ../../../cervello/ora-piacenza.mjs, e una copia piatta non partirebbe
+// (ogni mutante sembrerebbe «ucciso» da un import rotto: scorciatoie, voce 5)
+const G = join(copia, 'creativi', 'generatore');
+mkdirSync(join(copia, 'cervello'), { recursive: true });
+cpSync(join(GEN, '..', '..', 'cervello', 'ora-piacenza.mjs'), join(copia, 'cervello', 'ora-piacenza.mjs'));
 const risultati = [];
 // R8: ogni giro di prove gira in un GRUPPO di processi che si uccide per intero alla fine: un lancia.mjs mutato che gira in tondo non resta orfano
 function corri(file, argomenti = []) {
@@ -99,18 +115,18 @@ function corri(file, argomenti = []) {
   });
 }
 try {
-  for (const [nome, file, da, a, dove] of M) {
+  for (const [nome, file, da, a, dove, lento] of M) {
     if (filtro.length && !filtro.some((f) => nome.includes(f))) continue;
-    rmSync(join(copia, 'g'), { recursive: true, force: true });
-    cpSync(GEN, join(copia, 'g'), { recursive: true, filter: (s) => !/__pycache__|\/lavori(\/|$)|\/collaudi(\/|$)|\.lancia\.blocco|\.log$/.test(s) });
+    rmSync(G, { recursive: true, force: true });
+    cpSync(GEN, G, { recursive: true, filter: (s) => !/__pycache__|\/lavori(\/|$)|\/collaudi(\/|$)|\.lancia\.blocco|\.log$|\/registro-spese\.jsonl$|\/prova-corta-ok\.json$|\/archivio-prove-corte(\/|$)/.test(s) });
     const dasa = Array.isArray(da) ? da : [da], asa = Array.isArray(a) ? a : [a];
-    const f = join(copia, 'g', file);
+    const f = join(G, file);
     let t = readFileSync(f, 'utf8');
     let ok = true;
     dasa.forEach((x, i) => { const n = t.split(x).length - 1; if (n !== 1) { ok = false; console.log(`   (il pezzo ${i + 1} compare ${n} volte, non 1)`); } else t = t.replace(x, () => asa[i]); });
     if (!ok) { risultati.push([nome, 'NON APPLICATO']); console.log(`?? ${nome}: NON APPLICATO`); continue; }
     writeFileSync(f, t);
-    const r = dove === SCHEDA ? await corri(join(copia, 'g', 'test', 'scheda.test.mjs'), ['--test-name-pattern=S2']) : await corri(join(copia, 'g', 'test', 'lancia.test.mjs'));
+    const r = dove === AVVIA ? await corri(join(G, 'test', 'avvia.test.mjs'), lento ? ['--test-name-pattern=lento'] : ['--test-name-pattern=^(?!.*lento)']) : dove === SCHEDA ? await corri(join(G, 'test', 'scheda.test.mjs'), ['--test-name-pattern=S2']) : await corri(join(G, 'test', 'lancia.test.mjs'));
     const stato = r.status === 0 ? 'SOPRAVVISSUTO' : 'ucciso';
     risultati.push([nome, stato]);
     console.log(`${r.status === 0 ? '!!' : 'ok'} ${nome}: ${stato}${r.status === 0 ? '' : ` (${(r.out.match(/^# fail (\d+)/m) || [])[1] || '?'} prove rosse)`}`);
