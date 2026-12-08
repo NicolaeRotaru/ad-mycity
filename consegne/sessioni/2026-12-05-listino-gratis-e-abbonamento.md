@@ -32,7 +32,8 @@ Il flusso 20 di n8n, quello dell'iscrizione, non è ancora stato riletto.
 ## Il listino (unica fonte: `registro-fatti.json`, fatti `pricing.abbonamento` e `sdg.abbonamenti`)
 - **Gratis**, per sempre, con un limite al mese: una storia al giorno, 15 contenuti al mese, 30 foto e 10 video al mese
   che SDG va a fare sul posto (con l'AI accanto), il sito web fatto bene, l'analisi di mercato e di business, il resto.
-- **Abbonamento** unico: 100 euro al mese, tutto illimitato, primo mese gratis. Nessun vincolo, disdetta a 30 giorni, contanti.
+- **Abbonamento** unico: 100 euro al mese, primo mese gratis. Dal 06/12/2026 alle 23:05 ha un limite al mese anche lui: vale 10 volte
+  la versione gratis (tabella in `pricing.abbonamento`), non è «tutto illimitato». Nessun vincolo, disdetta a 30 giorni, contanti.
 - Restano: MyCity gratis col 10% sui prodotti venduti tramite MyCity. SDG, che prima si chiamava scattiDG, ha l'abbonamento
   incluso. Anche Tropico Latino ce l'ha incluso. Caffè di Piacenza passa da 200 a 100 euro dal canone che parte il 27/12 (card #327).
 

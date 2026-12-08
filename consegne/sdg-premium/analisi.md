@@ -10,7 +10,7 @@ fonte: richiesta di Nicola del 27/11/2026 ~16:00; ricerca web del 27/11/2026
 Questa è l'analisi di SDG come se fosse un'attività qualsiasi che prende l'abbonamento: dove sta, chi ha intorno, cosa le manca, cosa fare per prima. SDG lavora con tutte le attività locali che devono digitalizzarsi (negozi, bar e ristoranti, artigiani, estetiste e parrucchieri, palestre, studi professionali, B&B) e gestisce tutta la loro infrastruttura online. In una riga: **SDG ha un'offerta chiara e a buon prezzo, ma sul web non si trova**. Per esempio: chi cerca «agenzia social Piacenza» su Google oggi trova Meteora Web e Sì4Web, non SDG. Non abbiamo trovato né un sito, né profili social, né una scheda Google intestati a SDG. Per un'agenzia che vende visibilità è il primo problema da sistemare. Il secondo: i clienti paganti sono ancora uno.
 
 ## Cosa cambia per te
-- SDG si presenta con prezzi scritti: gratis per sempre con un limite al mese, oppure tutto illimitato a 100 € al mese col primo mese gratis (dal 05/12/2026). Le agenzie locali che abbiamo trovato non pubblicano nessun prezzo: è un vantaggio che oggi nessuno sa.
+- SDG si presenta con prezzi scritti: gratis per sempre con un limite al mese, oppure l'abbonamento a 100 € al mese, che vale 10 volte la versione gratis, col primo mese gratis (listino del 05/12/2026, limiti del 06/12/2026). Le agenzie locali che abbiamo trovato non pubblicano nessun prezzo: è un vantaggio che oggi nessuno sa.
 - L'abbonamento a 100 € costa circa un ventesimo di un'agenzia completa (oltre 2.000 € al mese secondo Cronoshare). Con questi prezzi il rischio non è più il prezzo per il cliente: è il margine di SDG, perché foto, video e visite costano ore di lavoro.
 - Vendere ai primi 3 clienti non richiede soldi, richiede tempo tuo: circa 8 ore a settimana per quattro settimane.
 
@@ -35,7 +35,7 @@ SDG è l'agenzia di MyCity per web, social, foto e video. I servizi si vendono c
 | Livello | Prezzo al mese | Cosa comprende (sintesi) |
 |---|---|---|
 | Gratis, per sempre | 0 € | Con un limite al mese: una storia al giorno, 15 contenuti, 30 foto e 10 video fatti da SDG sul posto, il sito web fatto bene, l'analisi di mercato e di business, tutti gli altri servizi |
-| Abbonamento | 100 € (primo mese gratis) | Tutto illimitato e sempre a disposizione: il massimo che MyCity può dare coi suoi servizi |
+| Abbonamento | 100 € (primo mese gratis) | 10 volte la versione gratis: per esempio SDG passa 2 volte e fa 300 foto e 100 video, e 150 contenuti al mese |
 
 Nessun vincolo, disdetta con 30 giorni, pagamento in contanti di persona. Il 10% resta solo sui prodotti venduti tramite MyCity con consegna. I clienti oggi: Tropico Latino (in prova, 4 pagine social), Ora del Gusto (primo pagante, in corso), Pane Quotidiano (negozio su MyCity).
 
@@ -108,7 +108,7 @@ Nota di onestà: sui quattro locali ho solo schede di presentazione, nessun list
 - Attività nuove o con più sedi → **abbonamento**.
 
 ## 6. Prezzi
-Gratis per sempre, con un limite al mese · Abbonamento unico 100 € al mese, tutto illimitato, primo mese gratis (dal 05/12/2026; prima c'erano tre fasce da 100, 200 e 300 € e, prima ancora, 300, 600 e 900). L'abbonamento costa meno della cifra più bassa indicata per un freelance (300 €) e dei pacchetti base da 300-700 €. E comprende sito, scheda Google, foto e video senza limiti. Il rischio è il margine di SDG, come detto nei punti deboli.
+Gratis per sempre, con un limite al mese · Abbonamento unico 100 € al mese, 10 volte la versione gratis, primo mese gratis (dal 05/12/2026, coi limiti del 06/12/2026; prima c'erano tre fasce da 100, 200 e 300 € e, prima ancora, 300, 600 e 900). L'abbonamento costa meno della cifra più bassa indicata per un freelance (300 €) e dei pacchetti base da 300-700 €. E comprende sito, scheda Google, foto e video: fino a 300 foto e 100 video al mese. Il rischio è il margine di SDG, come detto nei punti deboli.
 
 ## 7. Presenza online di SDG (ricerca del 27/11/2026)
 | Canale | Stato |
@@ -120,7 +120,7 @@ Gratis per sempre, con un limite al mese · Abbonamento unico 100 € al mese, t
 | Foto e video (SDG, già scattiDG) | nessun risultato |
 
 ## 8. Raccomandazioni in ordine di priorità
-1. **Diagnosi gratuita di persona a 20 attività conosciute di settori diversi**, e l'offerta nuova (gratis per sempre, o tutto illimitato a 100 € al mese col primo mese gratis). Obiettivo: 3 clienti paganti in 4 settimane. Dal 01/12 al 28/12; pagina online entro il 15/12. Costo: 0 € in cassa, circa 8 ore di Nicola a settimana. *(contattare persone reali: rosso)*
+1. **Diagnosi gratuita di persona a 20 attività conosciute di settori diversi**, e l'offerta nuova: gratis per sempre, o l'abbonamento. L'abbonamento costa 100 € al mese, vale 10 volte tanto e il primo mese è gratis. Obiettivo: 3 clienti paganti in 4 settimane. Dal 01/12 al 28/12; pagina online entro il 15/12. Costo: 0 € in cassa, circa 8 ore di Nicola a settimana. *(contattare persone reali: rosso)*
 2. **Tropico Latino da prova a pagante**, con 3 numeri di prima e dopo e permesso scritto. Entro il 15/01/2027. 0 €.
 3. **Rendere SDG visibile**: profilo Google (gratuito), Instagram e Facebook di SDG, sito online. Entro il 15/12. 0 €.
 4. **Pagamento con carta o addebito (Stripe)** accanto ai contanti. Entro il 31/01/2027. Commissioni Stripe da verificare.

@@ -14,15 +14,15 @@ fonte: AD digitale (giro, cervello/giro.md)
 
 > 🛒 **2026-12-08 13:20 — Nel pannello del venditore adesso c'è un abbonamento solo.**
 >
-> Nicola ha unito la modifica del sito l'8/12 alle 13:09. Il venditore vede un solo abbonamento, quello da 100 euro al mese col primo mese gratis, al posto dei tre di prima (100, 200 e 300 euro). Si iscrive con email e password più le spunte di legge: la partita IVA e gli altri dati li mette dopo. Un negozio senza nome e senza posizione non si può approvare. Il resto del listino (preventivi, cassa, i tre prodotti di SDG) si fa dal 9/12.
+> Nicola ha unito la modifica del sito l'8/12 alle 13:09. Prima il venditore vedeva tre abbonamenti: 100, 200 e 300 euro. Adesso ne vede uno solo, quello del listino nuovo. Per iscriversi bastano email e password, più le spunte di legge. La partita IVA e gli altri dati li mette dopo. Un negozio senza nome e senza posizione non si può approvare. Il resto del listino si fa dal 9/12: preventivi, cassa e i tre prodotti di SDG.
 
 > 🎬 **2026-12-06 13:10 — Tropico: 5 contenuti di dicembre senza audio aspettano il tuo sì su Telegram.**
 >
 > Sono 2 storie mute, 1 reel muto e 2 caroselli, dal 6 al 16 dicembre. La storia del quiz esce oggi alle 19:00, ma solo se la approvi prima. Insieme sono pronti 5 contenuti muti per la campagna di gennaio di MyCity. Quelli aspettano il tuo sì al copione della versione 3.
 
-> 💶 **2026-12-05 23:30 — I servizi diventano gratis con un limite al mese, e resta un abbonamento solo: 100 euro al mese, tutto illimitato.**
+> 💶 **2026-12-05 23:30 — I servizi diventano gratis con un limite al mese, e resta un abbonamento solo: 100 euro al mese. Dal 2026-12-06 23:05 l'abbonamento vale 10 volte la versione gratis.**
 >
-> Nicola l'ha deciso stasera verso le 23:00. Gratis, per sempre: una storia al giorno, 15 contenuti al mese, 30 foto e 10 video al mese che SDG va a fare sul posto, il sito fatto bene, l'analisi di mercato e di business. L'abbonamento costa 100 euro al mese, dà tutto senza limiti, e il primo mese è gratis. Le tre fasce di prima non si vendono più. Caffè di Piacenza, l'unica attività che paga davvero, passa da 200 a 100 euro dal mese prossimo. scattiDG adesso si chiama SDG. Il registro dei fatti dice già tutto questo. Il sito MyCity, il sito di SDG e i flussi n8n hanno ancora le tre fasce: lì il cambio è un lavoro a parte, che aspetta il via di Nicola (brief in `consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md`).
+> Nicola l'ha deciso stasera verso le 23:00. Gratis, per sempre: una storia al giorno, 15 contenuti al mese, 30 foto e 10 video al mese che SDG va a fare sul posto, il sito fatto bene, l'analisi di mercato e di business. L'abbonamento costa 100 euro al mese e il primo mese è gratis. Il 2026-12-06 alle 23:05 Nicola ha firmato i limiti: anche l'abbonamento ne ha uno, e vale 10 volte la versione gratis. Per esempio, SDG fa 300 foto e 100 video al mese invece di 30 e 10. I contenuti sono 150 invece di 15. La tabella sta in `consegne/sessioni/2026-12-06-le-12-scelte-spiegate.md`. Le tre fasce di prima non si vendono più. Caffè di Piacenza, l'unica attività che paga davvero, passa da 200 a 100 euro dal mese prossimo. scattiDG adesso si chiama SDG. Il registro dei fatti dice già tutto questo. Il sito MyCity, il sito di SDG e i flussi n8n hanno ancora le tre fasce: lì il cambio è un lavoro a parte, che aspetta il via di Nicola (brief in `consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md`).
 
 > 🔧 **2026-12-05 12:50 — Riparazione del sito del 4/12: l'onda 2 è online, 8 difetti chiusi nel registro.**
 >

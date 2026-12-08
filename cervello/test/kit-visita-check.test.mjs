@@ -14,6 +14,11 @@
 // IL LISTINO DEL 05/12/2026. Nicola ha tolto le tre fasce: ci sono la versione gratis, per sempre, con un
 // limite al mese, e l'abbonamento unico da 100 euro al mese col primo mese gratis. Le prove sotto
 // difendono il listino nuovo: rimettendo nel controllo le tre fasce o il «primo mese a metà», diventano rosse.
+//
+// LA TABELLA DEI LIMITI DEL 06/12/2026 (23:05, firmata da Nicola). L'abbonamento non è più «tutto illimitato»:
+// vale 10 volte la versione gratis. «Se vuole i servizi senza limiti, l'abbonamento costa 100 euro al mese» fino a
+// quel giorno era una frase giusta, e stava fra le verdi: adesso è rossa (regola ⑨, «limite»). Il registro finto
+// qui sotto ha la forma di quello vero del 06/12.
 
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -32,11 +37,11 @@ const REGISTRO_VERO = JSON.parse(readFileSync(join(RADICE, "MyCity-Vault/90-Memo
 // Dentro ci sono apposta i pezzi che non vanno letti come listino: le tre fasce di prima tra parentesi e il
 // passaggio a 100 euro di chi era già abbonato. Il canone si legge da DUE fatti, sdg.abbonamenti e
 // pricing.abbonamento (collaudo del 05/12/2026): se non dicono la stessa cosa, il controllo è cieco.
-const ABBONAMENTI = "I servizi di MyCity realizzati da SDG hanno due livelli dal 05/12/2026 (Nicola): la versione GRATIS, per sempre, con un limite al mese (una storia al giorno, 15 contenuti al mese, 30 foto e 10 video al mese fatti da SDG sul posto) e l'ABBONAMENTO unico da 100 euro al mese, tutto illimitato, col primo mese gratis. Condizioni: nessun vincolo di durata, disdetta con 30 giorni di preavviso.";
+const ABBONAMENTI = "I servizi di MyCity realizzati da SDG hanno due livelli dal 05/12/2026 (Nicola): la versione GRATIS, per sempre, con un limite al mese (una storia al giorno, 15 contenuti al mese, 30 foto e 10 video al mese fatti da SDG sul posto) e l'ABBONAMENTO unico da 100 euro al mese, con 10 volte i limiti della versione gratis (tabella firmata il 06/12/2026), col primo mese gratis. Condizioni: nessun vincolo di durata, disdetta con 30 giorni di preavviso.";
 const FINTO = {
   fatti: [
     { id: "pricing.commissione", valore: "10% sul venduto tramite la piattaforma, su TUTTI gli ordini." },
-    { id: "pricing.abbonamento", valore: "Dal 05/12/2026 il listino di MyCity ha due livelli (Nicola, 05/12/2026 verso le 23:00). ① GRATIS, per sempre, con un limite al mese: una storia al giorno (circa 30 al mese); 15 contenuti al mese (circa 4 a settimana); 30 foto e 10 video al mese. ② L'ABBONAMENTO, uno solo: 100 euro al mese, tutto illimitato. Il primo mese dell'abbonamento è gratis. Le tre fasce di prima (Base, Business, Premium) non si vendono più. Gli abbonamenti già attivi passano a 100 euro dal mese dopo. Nessun vincolo, disdetta con 30 giorni di preavviso." },
+    { id: "pricing.abbonamento", valore: "Dal 06/12/2026 alle 23:05 (tabella dei limiti firmata da Nicola) il listino di MyCity ha due livelli, con limiti al mese. ① GRATIS, per sempre: SDG passa 1 volta e fa 30 foto e 10 video; 30 storie, una al giorno; 15 contenuti (post, caroselli, reel) su Instagram e Facebook; Google con risposte a 10 recensioni e 1 aggiornamento della scheda; sito web fino a 5 pagine con 2 modifiche; analisi di mercato e di business con 1 rapporto, 6 concorrenti e 1 domanda. ② L'ABBONAMENTO, uno solo: 100 euro al mese, 10 volte la versione gratis: SDG passa 2 volte e fa 300 foto e 100 video; 300 storie, fino a 10 al giorno; 150 contenuti su Instagram, Facebook, TikTok e Google; Google con risposte a 100 recensioni e 10 aggiornamenti; sito fino a 7 pagine con 20 modifiche; analisi con 1 rapporto a settimana, 8 concorrenti e 10 domande. Il primo mese dell'abbonamento è gratis, una volta sola per attività; si può disdire anche nel mese gratis. Le tre fasce di prima (Base, Business, Premium) non si vendono più. Gli abbonamenti già attivi passano a 100 euro dal mese dopo. Nessun vincolo, disdetta con 30 giorni di preavviso." },
     { id: "sdg.abbonamenti", valore: ABBONAMENTI },
     { id: "negozi.prima-ondata", valore: "Fuori dalla prima ondata: caparra, prenotazioni. Contributi: oggi nessun bando è aperto." },
     { id: "pricing.mycity_gratuita", valore: "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente." },
@@ -78,7 +83,7 @@ test("il canone si legge da sdg.abbonamenti E da pricing.abbonamento: se non coi
   const d = fattiDalRegistro(diverso);
   assert.equal(d.livelli.abbonamento, undefined, "con due canoni diversi non si sceglie: nessun canone");
   assert.ok(d.problemi.some((p) => /non coincidono/.test(p)), d.problemi.join(" | "));
-  const muto = fattiDalRegistro(con(ABBONAMENTI.replace("unico da 100 euro al mese", "unico, tutto illimitato")));
+  const muto = fattiDalRegistro(con(ABBONAMENTI.replace("unico da 100 euro al mese", "unico")));
   assert.equal(muto.livelli.abbonamento, undefined);
   assert.ok(muto.problemi.some((p) => /sdg\.abbonamenti non dice/.test(p)), muto.problemi.join(" | "));
   const primo = fattiDalRegistro(con(ABBONAMENTI.replace("col primo mese gratis", "col primo mese a metà prezzo")));
@@ -137,7 +142,7 @@ test("le frasi giuste restano verdi", () => {
     "Stare su MyCity non costa niente: MyCity prende il 10% su tutti gli ordini che passano dal sito.",
     "Oggi nessun bando è aperto.",
     "Glovo le toglie il 30% su ogni consegna.",
-    "Se vuole i servizi senza limiti, l'abbonamento costa 100 euro al mese.",
+    "Se vuole di più, l'abbonamento costa 100 euro al mese e vale 10 volte la versione gratis.",
     "Le prenotazioni non ci sono ancora: si parte dal ritiro in negozio.",
     "Una garanzia la può dare solo Nicola con la sua firma (🔴): oggi non è autorizzata.",
     "Non le garantisco ordini: le prometto che tra tre settimane guardiamo i numeri insieme.",
@@ -386,4 +391,93 @@ test("una pagina con tanti «<» senza chiusura si legge in fretta (AR-1432)", (
   const ms = performance.now() - t0;
   assert.ok(ms < 500, `50.000 «<» letti in ${Math.round(ms)} ms: la ricerca dei tag riparte da capo a ogni «<»`);
   assert.equal(testoDaHtml("a <b>b</b> < c"), "a b < c", "un «<» da solo, in mezzo al testo, resta");
+});
+
+// ─── ⑨ NESSUN LIVELLO È «ILLIMITATO» (tabella dei limiti del 06/12/2026) ──────────────────────────────────────────
+// Il difetto che tengono: fino al 06/12 la scheda della visita diceva «Se vuole tutto senza limiti, l'abbonamento
+// costa 100 € al mese», e il controllo non aveva una regola per dirlo. Adesso l'abbonamento vale 10 volte la versione
+// gratis, con un limite al mese. Le frasi rosse sono quelle vere della scheda di prima, copiate come erano.
+test("⑨ «senza limiti» detto di un livello diventa rosso, anche con le frasi vere della scheda di prima", () => {
+  const rosse = [
+    "Si parte gratis, per sempre, con un limite al mese. Se vuole tutto senza limiti, l'abbonamento costa 100 € al mese, e il primo mese è gratis.",
+    "Quale proporre: si parte dalla versione gratis. L'abbonamento a chi vuole tutto senza limiti, per esempio più storie o più video di quelli del mese.",
+    "Se vuole i servizi senza limiti, l'abbonamento costa 100 euro al mese.",
+    "Gratis per sempre, o tutto illimitato a 100 € al mese.",
+    "Con la versione gratis foto e video illimitati.",
+  ];
+  for (const r of rosse) assert.ok(regole(r).includes("limite"), r);
+  const [d] = difettiKitVisita("L'abbonamento è tutto illimitato.", F).filter((x) => x.regola === "limite");
+  assert.match(d.messaggio ?? d.perche ?? JSON.stringify(d), /10 volte la versione gratis/, "il messaggio dice quanto vale l'abbonamento, letto dal registro");
+});
+
+// La tabella del listino della scheda di prima, copiata com'era (righe dalla 308 alla 313 dell'html, commit f03693a6a).
+// Le celle «Senza limite» non nominano un livello: lo dice la colonna. Lette come frasi erano verdi.
+const TABELLA_DI_PRIMA = [
+  "| Listino | Versione gratis | Abbonamento |",
+  "| --- | --- | --- |",
+  "| Al mese | 0 € | 100 € |",
+  "| Storie | Una al giorno, circa 30 al mese | Senza limite |",
+  "| Post | 15 al mese, circa 4 a settimana | Senza limite |",
+  "| Foto e video | 30 foto e 10 video al mese, SDG viene sul posto | Senza limite |",
+  "| Il resto | Tutti gli altri servizi, con un limite al mese | Tutto illimitato, sempre a disposizione |",
+  "| Stare su MyCity | Gratis | Gratis |",
+].join("\n");
+
+test("⑨ nelle tabelle del listino la colonna dice il livello: «Senza limite» sotto «Abbonamento» è rosso", () => {
+  const righe = difettiKitVisita(TABELLA_DI_PRIMA, F).filter((d) => d.regola === "limite").map((d) => d.riga);
+  assert.deepEqual(righe, [4, 5, 6, 7], "le quattro righe con «Senza limite» o «Tutto illimitato» nella colonna dell'abbonamento");
+  // La stessa tabella letta dalla pagina html, con la riga vuota dopo ogni riga.
+  const html = `<table><tr><th>Listino</th><th>Versione gratis</th><th>Abbonamento</th></tr><tr><th>Storie</th><td>Una al giorno</td><td>Senza limite</td></tr></table>`;
+  assert.ok(difettiKitVisita(testoDaHtml(html), F).some((d) => d.regola === "limite"), testoDaHtml(html));
+  // Le righe giuste di oggi restano verdi, e così una tabella che non è il listino o una cella del concorrente.
+  const giusta = [
+    "| Listino | Versione gratis | Abbonamento |",
+    "| Foto e video | SDG passa 1 volta al mese: 30 foto e 10 video | SDG passa 2 volte al mese: fino a 300 foto e 100 video |",
+    "| Storie | 30 al mese, una al giorno | Fino a 300 al mese, fino a 10 al giorno, non illimitate |",
+    "",
+    "| Servizio | Glovo | Noi |",
+    "| Consegne | illimitate con Glovo Prime | 3 € per carrello |",
+    "",
+    "| Cosa | Oggi | Con MyCity |",
+    "| --- | --- | --- |",
+    "| Prodotti in vetrina | 12 | senza limiti |",
+  ].join("\n");
+  assert.deepEqual(difettiKitVisita(giusta, F).filter((d) => d.regola === "limite"), []);
+});
+
+test("⑨ «senza limiti» negato, o detto d'altro, resta verde", () => {
+  const verdi = [
+    "L'abbonamento non è illimitato: vale 10 volte la versione gratis.",
+    "Stare su MyCity è gratis: carica prodotti senza limiti.",
+    "Ritiro in negozio gratis, senza limiti di orario.",
+    "Con Glovo Prime le consegne sono illimitate, con l'abbonamento hai 150 contenuti.",
+    "Si parte gratis, per sempre, con un limite al mese. Se vuole di più, l'abbonamento costa 100 € al mese e le dà 10 volte tanto.",
+  ];
+  for (const v of verdi) assert.deepEqual(regole(v).filter((x) => x === "limite"), [], v);
+});
+
+test("⑨ da riga di comando: un foglio che promette l'abbonamento «tutto illimitato» esce 1", () => {
+  const dir = mkdtempSync(join(tmpdir(), "kit-visita-illimitato-"));
+  const registro = join(dir, "registro-fatti.json");
+  writeFileSync(registro, JSON.stringify(FINTO));
+  const rosso = join(dir, "2026-12-07-kit-visita-rosso.md");
+  writeFileSync(rosso, "# Kit visita\n\n## I prezzi\nSi parte gratis. Se vuole tutto senza limiti, l'abbonamento costa 100 € al mese.\n");
+  const r = spawnSync(process.execPath, [join(RADICE, "cervello/kit-visita-check.mjs"), rosso], { encoding: "utf8", env: { ...process.env, KIT_VISITA_REGISTRO: registro } });
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stdout + r.stderr, /limite/);
+  const verde = join(dir, "2026-12-07-kit-visita-verde.md");
+  writeFileSync(verde, "# Kit visita\n\n## I prezzi\nSi parte gratis. Se vuole di più, l'abbonamento costa 100 € al mese e vale 10 volte la versione gratis.\n");
+  const v = spawnSync(process.execPath, [join(RADICE, "cervello/kit-visita-check.mjs"), verde], { encoding: "utf8", env: { ...process.env, KIT_VISITA_REGISTRO: registro } });
+  assert.equal(v.status, 0, v.stdout + v.stderr);
+});
+
+test("⑨ SUL REPO VERO: la scheda della visita e la sua nota non promettono niente «senza limiti»", () => {
+  const vero = fattiDalRegistro(REGISTRO_VERO);
+  for (const [nome, testo] of [["pagina", testoDaHtml(readFileSync(`${SCHEDA}.html`, "utf8"))], ["nota", readFileSync(`${SCHEDA}.md`, "utf8")]]) {
+    const d = difettiKitVisita(testo, vero).filter((x) => x.regola === "limite");
+    assert.deepEqual(d.map((x) => x.frase ?? x), [], `la ${nome} della scheda della visita promette un livello senza limiti`);
+  }
+  // La scheda di prima, con la frase «Se vuole tutto senza limiti», diventa rossa: la prova non è vuota.
+  const prima = readFileSync(`${SCHEDA}.html`, "utf8").replace(/<p class="dire">[^<]*<\/p>/, '<p class="dire">Si parte gratis, per sempre, con un limite al mese. Se vuole tutto senza limiti, l\'abbonamento costa 100 € al mese, e il primo mese è gratis.</p>');
+  assert.ok(difettiKitVisita(testoDaHtml(prima), vero).some((x) => x.regola === "limite"));
 });

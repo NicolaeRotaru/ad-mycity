@@ -118,8 +118,8 @@ STORIE={
  S("Il piano di gennaio in una pagina è nel feed. Le caselle vuote? Scrivi DIAGNOSI.")]),
 30:("Da febbraio ci pensiamo noi",[
  S("Compito di oggi, 5 minuti: rileggi le quattro settimane e segna cosa manca."),
- Q("Quiz: quante foto al mese fa SDG nella versione gratis?","Foto gratis al mese",["10","30","50"]),
- S("Da febbraio ci pensiamo noi. Gratis per sempre, o tutto illimitato a 100 € al mese col primo mese gratis. Scrivi DIAGNOSI.")]),
+ Q("Quiz: SDG, versione gratis: quante foto al mese?","Foto gratis al mese",["15","30","100"]),
+ S("Da febbraio ci pensiamo noi, gratis per sempre. Oppure l'abbonamento, col primo mese gratis. Nessun vincolo. Scrivi DIAGNOSI.")]),
 31:("Quattro domande: sei a posto?",[
  S("Compito di oggi, 5 minuti: scheda, foto, recensioni, profilo e sito. Quale ti manca?"),
  P("Qual è il tuo punto debole?","Il punto debole",["Scheda o foto","Recensioni o sito"]),

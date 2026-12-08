@@ -1,7 +1,7 @@
 ---
 tipo: consegna
 data: 2026-11-27 16:40
-cliente: SDG Agenzia (cliente di se stessa, con l'abbonamento illimitato)
+cliente: SDG Agenzia (cliente di se stessa, con l'abbonamento incluso)
 reparto: content-social
 colore: verde per il piano, che è fatto di bozze. Rosso per pubblicità, WhatsApp alla lista e ogni pubblicazione.
 ---
@@ -78,7 +78,7 @@ I reel escono su Instagram e Facebook, e anche su TikTok.
 |---|---|---|---|---|---|
 | lun 14/12 | 20:45 | Instagram + Facebook | Storia | Oggi diagnosi dal vivo | business |
 | mar 15/12 | 13:15 | Instagram + Facebook | Reel | Reel (girato): le tre cose da guardare per prime (solo se l'evento del 14 si è fatto) | business |
-| mar 15/12 | 13:30 | Scheda Google | Post Google | Offerta: gratis per sempre, o tutto illimitato | business |
+| mar 15/12 | 13:30 | Scheda Google | Post Google | Offerta: gratis per sempre, o 10 volte tanto | business |
 | mar 15/12 | 20:45 | Instagram + Facebook | Storia | Rispondi all'ultima recensione | business |
 | mer 16/12 | 07:45 | Instagram + Facebook | Post foto | Post foto: rispondi alle recensioni, ci vuole un minuto | base |
 | mer 16/12 | 08:15 | LinkedIn | LinkedIn | Per le aziende: cosa misura ogni mese il nostro rapporto | premium |
@@ -88,7 +88,7 @@ I reel escono su Instagram e Facebook, e anche su TikTok.
 | gio 17/12 | 20:45 | Instagram + Facebook | Storia | Più clienti o più tempo | business |
 | ven 18/12 | 20:45 | Instagram + Facebook | Reel | Reel: 3 errori che fanno perdere clienti a Natale | premium |
 | ven 18/12 | 20:45 | Instagram + Facebook | Storia | Ultimo weekend prima di Natale | premium |
-| sab 19/12 | 08:00 | Instagram + Facebook | Post foto | Post foto: gratis, o tutto illimitato a 100 € | business |
+| sab 19/12 | 08:00 | Instagram + Facebook | Post foto | Post foto: gratis, o 10 volte tanto a 100 € | business |
 | sab 19/12 | 13:30 | Scheda Google | Post Google | Prima di Natale, scheda in ordine | business |
 
 ### Settimana 4 (21-27)
@@ -100,7 +100,7 @@ I reel escono su Instagram e Facebook, e anche su TikTok.
 | lun 21/12 | 20:45 | Instagram + Facebook | Storia | Storia: una pagina del rapporto, vista da vicino | premium |
 | mar 22/12 | 08:15 | LinkedIn | LinkedIn | Buone feste e un invito per il 2027 | premium |
 | mar 22/12 | 13:15 | Instagram + Facebook | Reel | Reel (girato): il centro di Piacenza a Natale, visto da chi ci lavora | premium |
-| mar 22/12 | 20:45 | Instagram + Facebook | Storia | Gratis per sempre. O tutto illimitato | premium |
+| mar 22/12 | 20:45 | Instagram + Facebook | Storia | Gratis per sempre. O 10 volte tanto | premium |
 | mer 23/12 | 07:45 | Instagram + Facebook | Post foto | Post foto: ultima occasione per aggiornare orari e foto | base |
 | mer 23/12 | 13:30 | Scheda Google | Post Google | Buone feste | premium |
 | mer 23/12 | 20:45 | Instagram + Facebook | Storia | Orari delle feste in vetrina | premium |

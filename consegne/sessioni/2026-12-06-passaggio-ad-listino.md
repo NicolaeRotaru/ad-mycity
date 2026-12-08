@@ -25,7 +25,7 @@ Quando ho scritto, la CI sull'ultimo commit era ancora in corsa: il suo esito no
 Non so neanche quanto ha pagato davvero Caffè di Piacenza per il primo mese: la card dice 200 €, il codice 100 €.
 
 ## Lo stato
-- **Listino** (05/12 23:00, fatti `pricing.abbonamento`, `sdg.abbonamenti`, `sdg.pagamento`). Gratis per sempre con un limite al mese: una storia al giorno, 15 contenuti, 30 foto e 10 video che SDG fa sul posto, il sito e l'analisi. Abbonamento unico a 100 €/mese, tutto illimitato, primo mese gratis.
+- **Listino** (05/12 23:00, fatti `pricing.abbonamento`, `sdg.abbonamenti`, `sdg.pagamento`). Gratis per sempre con un limite al mese: una storia al giorno, 15 contenuti, 30 foto e 10 video che SDG fa sul posto, il sito e l'analisi. Abbonamento unico a 100 €/mese, primo mese gratis: dal 06/12/2026 alle 23:05 vale 10 volte la versione gratis, con un limite al mese (tabella in `pricing.abbonamento`).
 - **PR ad-mycity#1230**, ramo `ccr-9e357ed9-17njdm`, in bozza. Ultimo commit `a1a5ec95b`. Main è già unito: le schede nuove del registro dei difetti sono AR-1432 e AR-1433. La CI era in corsa sull'ultimo commit; sul commit dell'unione 12 lavori su 14 sono verdi, gli altri 2 annullati dalla spinta dopo.
 - **Collaudo**: tre passate, collaudatore separato (agente qa). La terza, firmata da Nicola alle 00:28, chiude 15 punti su 17. Resta un grave: «Abbonamento: 120 € al mese (Glovo vi prende il 30%)» passa nelle proposte e nel foglio della visita, perché in `cervello/listino-registro.mjs` il «:» fa da confine. È il terzo rosso sullo stesso pezzo: decide Nicola.
   - Semplifica (proposta dell'AD e del collaudatore): solo gli importi del listino nelle proposte e nel foglio della visita, come il calendario.

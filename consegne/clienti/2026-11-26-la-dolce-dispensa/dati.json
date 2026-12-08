@@ -15,8 +15,8 @@
     "Natale è fra quattro settimane: è il momento dei panettoni, e quindi il momento giusto per entrare."
   ],
   "gancio": "Natale è fra quattro settimane e i panettoni si prenotano adesso. Oggi però si prenota solo telefonando, o passando la mattina. Vi portiamo le prenotazioni anche quando il laboratorio è chiuso al pubblico, con il giorno del ritiro già scelto.",
-  "perche_consigliato": "Consiglio di partire dalla versione gratis (listino del 05/12/2026): 15 contenuti al mese, circa 4 a settimana, una storia al giorno, e SDG che viene in laboratorio a fare 30 foto e 10 video al mese. Il cake design si vende coi video, e qui ci stanno. Comprende il sito web fatto bene: il sito di oggi non l'ho potuto guardare, quindi per la tabella firmata vale «medio» e si rifà (proposta dell'AD nel registro, agenzia.sito-solo-dove-vale-di-piu: la versione gratis fa quello che prima faceva la fascia di mezzo; da confermare con Nicola). L'abbonamento, 100 euro al mese col primo mese gratis, serve se vogliono tutto illimitato: per esempio un video per ogni torta, o più storie nei giorni delle prenotazioni. Prima di proporre i social guarda il suo Instagram dal telefono: se pubblica già più di 15 contenuti al mese con video regolari, la versione gratis sui social non aggiunge niente, e si punta su Google, sito e vetrina MyCity.",
-  "perche_consigliato_cliente": "Per voi consigliamo di partire dalla versione gratis: circa 4 contenuti a settimana coi video della decorazione, una storia al giorno, la scheda Google sistemata e il sito con la pagina per prenotare la torta. Se un giorno vi serve di più, l'abbonamento è tutto illimitato, e il primo mese è gratis.",
+  "perche_consigliato": "Consiglio di partire dalla versione gratis (listino del 05/12/2026): 15 contenuti al mese, circa 4 a settimana, una storia al giorno, e SDG che viene in laboratorio a fare 30 foto e 10 video al mese. Il cake design si vende coi video, e qui ci stanno. Comprende il sito web fatto bene: il sito di oggi non l'ho potuto guardare, quindi per la tabella firmata vale «medio» e si rifà (proposta dell'AD nel registro, agenzia.sito-solo-dove-vale-di-piu: la versione gratis fa quello che prima faceva la fascia di mezzo; da confermare con Nicola). L'abbonamento, 100 euro al mese col primo mese gratis, vale 10 volte la versione gratis (tabella del 06/12/2026): serve se vogliono di più, per esempio un video per ogni torta, fino a 100 video al mese, o fino a 10 storie al giorno nei giorni delle prenotazioni. Prima di proporre i social guarda il suo Instagram dal telefono: se pubblica già più di 15 contenuti al mese con video regolari, la versione gratis sui social non aggiunge niente, e si punta su Google, sito e vetrina MyCity.",
+  "perche_consigliato_cliente": "Per voi consigliamo di partire dalla versione gratis: circa 4 contenuti a settimana coi video della decorazione, una storia al giorno, la scheda Google sistemata e il sito con la pagina per prenotare la torta. Se un giorno vi serve di più, l'abbonamento vale 10 volte la versione gratis, e il primo mese è gratis.",
   "campi": [
     {
       "voce": "Nome",
@@ -265,7 +265,7 @@
     },
     {
       "obiezione": "Non voglio spendere: siamo un laboratorio piccolo.",
-      "risposta": "Si parte gratis, per sempre: 15 contenuti al mese e una storia al giorno, 30 foto e 10 video fatti da SDG, il sito e l'analisi. L'abbonamento da 100 euro al mese è solo per chi vuole tutto illimitato, e il primo mese è gratis. Nessun vincolo: si disdice con 30 giorni di preavviso."
+      "risposta": "Si parte gratis, per sempre: 15 contenuti al mese e una storia al giorno, 30 foto e 10 video fatti da SDG, il sito e l'analisi. L'abbonamento da 100 euro al mese serve a chi vuole di più: vale 10 volte la versione gratis, e il primo mese è gratis. Nessun vincolo: si disdice con 30 giorni di preavviso."
     },
     {
       "obiezione": "Poi mi prendete una percentuale.",
@@ -487,7 +487,7 @@
     ],
     "su_misura": {
       "gratis": "Il sito web fatto bene, con la pagina per prenotare la torta e scegliere il giorno del ritiro; 4 contenuti a settimana e una storia al giorno; 30 foto e 10 video al mese, che SDG viene a fare in laboratorio sulle mani che decorano.",
-      "abbonamento": "Tutto illimitato: un video per ogni torta che decorate, e le storie dal laboratorio tutte le volte che servono nei giorni delle prenotazioni, senza il limite al mese."
+      "abbonamento": "Un video per ogni torta che decorate, fino a 100 video al mese, e fino a 10 storie al giorno dal laboratorio nei giorni delle prenotazioni."
     }
   },
   "sito_bozza": {

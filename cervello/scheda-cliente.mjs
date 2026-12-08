@@ -28,22 +28,29 @@
 //   · bozza-sito.html  → la bozza del sito a schermo intero (la stessa che la proposta mostra nel telefono).
 //
 // 05/12/2026 verso le 23:00 — Nicola cambia il listino: le tre fasce (Base, Business, Premium) diventano DUE
-// livelli. La versione GRATIS, per sempre, con un limite al mese, e l'ABBONAMENTO unico da 100 euro al mese,
-// tutto illimitato, col primo mese gratis (registro dei fatti: pricing.abbonamento, sdg.abbonamenti). Le
-// cartelle fatte prima scrivono ancora `base`, `business`, `premium`: si leggono, Base come la versione gratis,
-// Business e Premium come l'abbonamento (ID_VECCHI, qui sotto: il perché è lì).
+// livelli. La versione GRATIS, per sempre, con un limite al mese, e l'ABBONAMENTO unico da 100 euro al mese
+// col primo mese gratis (registro dei fatti: pricing.abbonamento, sdg.abbonamenti). Le cartelle fatte prima
+// scrivono ancora `base`, `business`, `premium`: si leggono, Base come la versione gratis, Business e Premium
+// come l'abbonamento (ID_VECCHI, qui sotto: il perché è lì).
+//
+// 06/12/2026 alle 23:05 — Nicola firma la tabella dei limiti: l'abbonamento non è più «tutto illimitato», vale
+// 10 volte la versione gratis, con un numero per ogni servizio (visite di SDG, foto e video, storie, contenuti e
+// canali, Google, sito, analisi). Ogni numero che la proposta stampa sta nella tabella del registro, e il programma
+// lo controlla prima di scrivere (`controllaIlProgramma`). Una promessa «illimitata» adesso è falsa per tutti e due i
+// livelli, e ferma la proposta.
 //
 // I CONTROLLI (se uno fallisce, niente pagine ed exit 1):
 //   ① ogni dato ha uno stato vero (confermato · da_confermare · frammento · non_trovato) e, se non è
 //     «non_trovato», l'indirizzo https della pagina da cui viene (o "foto", se l'ha letto il venditore
 //     sulla foto che ha scattato): niente dati orfani;
 //   ② nella bozza del sito niente prezzi (stessa regola del sito: lib/agenzia/bozza-sito-ad.ts);
-//   ③ il canone dell'abbonamento e il primo mese gratis sono quelli del registro dei fatti
-//     (sdg.abbonamenti): se Nicola li cambia lì e qui no, o se il registro cambia forma, il programma si
-//     ferma invece di stampare una proposta vecchia. Nel testo libero non passano i canoni di prima, il
-//     «primo mese a metà» né i nomi delle tre fasce;
+//   ③ il canone dell'abbonamento, il primo mese gratis e i limiti di ogni livello sono quelli del registro dei
+//     fatti (pricing.abbonamento, sdg.abbonamenti): se Nicola li cambia lì e qui no, o se il registro cambia
+//     forma, il programma si ferma invece di stampare una proposta vecchia. Nel testo libero non passano i
+//     canoni di prima, il «primo mese a metà», i nomi delle tre fasce né «illimitato» per nessun livello;
 //   ④ il piano editoriale mantiene la promessa del livello consigliato: con la versione gratis 15
-//     contenuti al mese e al massimo 10 video, con l'abbonamento non meno della versione gratis;
+//     contenuti al mese e al massimo 10 video; con l'abbonamento non meno della versione gratis e non più
+//     del suo limite al mese (tabella del 06/12/2026);
 //   ⑤ la personalizzazione: per OGNI livello una frase su misura per questo cliente
 //     (`proposta.su_misura.gratis|abbonamento`), diverse fra loro e con i numeri del livello;
 //   ⑥ come si paga lo dice il registro dei fatti (sdg.pagamento): se manca, niente proposta.
@@ -57,46 +64,68 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { RADICE_REPO, CARTELLE_MEMORIA } from './casa-memoria.mjs';
-import { listinoDalRegistro, importiFuoriListino, percentualiFuoriListino, fasciaVecchiaNominata, partiConLivello, pagamentoFuoriListino, SENZA_LIMITE, PRIMO_MESE_A_META } from './listino-registro.mjs';
+import { listinoDalRegistro, importiFuoriListino, percentualiFuoriListino, fasciaVecchiaNominata, partiConLivello, pagamentoFuoriListino, senzaLimiteNelListino, senzaLimiteNelTesto, frasiColLivello, numeriOltreIlLimite, SENZA_LIMITE, PRIMO_MESE_A_META } from './listino-registro.mjs';
 
 // Il registro dei fatti si LEGGE e basta: questo programma scrive solo nella cartella del cliente.
 const REGISTRO = path.join(RADICE_REPO, CARTELLE_MEMORIA[0], '90-Memoria-AI', 'registro-fatti.json');
 
-// I due livelli del 05/12/2026 (pricing.abbonamento). Ogni testo viene dalle parole di Nicola e da nient'altro:
-// sul sito «il sito web fatto bene», sull'analisi «l'analisi di mercato e di business», nell'abbonamento «tutto
-// illimitato e sempre a disposizione». Nessuna quantità in più: quelle di prima (8, 12, 20 post, una sessione ogni
-// tre mesi, il referente) erano una proposta dell'AD e col listino nuovo non valgono. «Con l'AI accanto per il
-// resto» Nicola lo ha detto per la versione gratis: resta una nota interna, la proposta al cliente non lo nomina
-// (la scheda della visita lo mette fra le parole da non dire). Il sito, lib/agenzia/preventivo.ts, il 05/12 ha
-// ancora le tre fasce: lo porta ai due livelli il reparto tech.
+// I due livelli del listino (05/12/2026) con la tabella dei limiti firmata da Nicola il 06/12/2026 alle 23:05
+// (pricing.abbonamento, sezioni «① GRATIS» e «② L'ABBONAMENTO»). Ogni numero qui sotto è nella tabella, e il
+// programma lo controlla prima di scrivere (`controllaIlProgramma`): se Nicola cambia un limite nel registro e qui
+// no, la proposta si ferma. «Il sito web fatto bene» e «l'analisi di mercato e di business» sono parole di Nicola.
+// Fino al 06/12 l'abbonamento diceva «tutto illimitato e sempre a disposizione»: adesso vale 10 volte la versione
+// gratis, e nessuno dei due livelli promette niente «senza limite». «Con l'AI accanto per il resto» Nicola lo ha
+// detto per la versione gratis: resta una nota interna, la proposta al cliente non lo nomina (la scheda della visita
+// lo mette fra le parole da non dire). Il sito, lib/agenzia/preventivo.ts, il 05/12 ha ancora le tre fasce: lo
+// porta ai due livelli il reparto tech.
 export const FASCE = {
   gratis: {
     nome: 'Gratis', il: 'la versione gratis', con: 'con la versione gratis', centesimi: 0,
-    // Il limite al mese (Nicola, 05/12): una storia al giorno, 15 contenuti (circa 4 a settimana), 30 foto e 10 video fatti da SDG sul posto.
-    limite: { contenuti: 15, settimana: 4, storieGiorno: 1, storieMese: 30, foto: 30, video: 10 },
-    inPratica: { sito: 'Il sito web fatto bene', piano: '15 contenuti al mese, circa 4 a settimana, e una storia al giorno', foto: '30 foto e 10 video al mese, che SDG viene a fare sul posto', analisi: 'L’analisi di mercato e di business' },
+    // Il limite al mese della versione gratis (tabella del 06/12/2026). `settimana` è il ritmo dei contenuti, ricavato
+    // dai 15 al mese (cervello/listino-registro.mjs, limitiDellaSezione): serve a giudicare le frasi del venditore.
+    limite: { visite: 1, foto: 30, video: 10, storieMese: 30, storieGiorno: 1, contenuti: 15, settimana: 4, canali: ['Instagram', 'Facebook'], recensioni: 10, aggiornamenti: 1, pagine: 5, modifiche: 2, rapporti: 1, rapportiOgni: 'mese', concorrenti: 6, domande: 1 },
+    inPratica: {
+      sito: 'Il sito web fatto bene, fino a 5 pagine, con 2 modifiche al mese',
+      piano: '15 contenuti al mese su Instagram e Facebook, e 30 storie, una al giorno',
+      foto: 'SDG passa 1 volta al mese e fa 30 foto e 10 video',
+      google: 'Risposte a 10 recensioni al mese e 1 aggiornamento della scheda',
+      analisi: 'L’analisi di mercato e di business: 1 rapporto al mese con 6 concorrenti, e 1 domanda',
+    },
     notaPrezzo: 'Per sempre, con un limite al mese',
     perChi: 'Per partire senza pagare niente: tutti i servizi, con un limite al mese.',
     servizi: [
-      ['Social', 'Una storia al giorno, circa 30 al mese, e 15 contenuti al mese, circa 4 a settimana.'],
-      ['Foto e video', '30 foto e 10 video al mese, che SDG viene a fare sul posto.'],
-      ['Sito web', 'Il sito web fatto bene.'],
-      ['Analisi', 'L’analisi di mercato e di business.'],
-      ['Il resto', 'Tutti gli altri servizi di MyCity.'],
+      ['Foto e video', 'SDG passa 1 volta al mese e fa 30 foto e 10 video.'],
+      ['Storie', '30 storie al mese, una al giorno.'],
+      ['Contenuti', '15 contenuti al mese su Instagram e Facebook: post, caroselli e reel.'],
+      ['Google', 'Risposte a 10 recensioni al mese e 1 aggiornamento della scheda.'],
+      ['Sito web', 'Il sito web fatto bene, fino a 5 pagine, con 2 modifiche al mese.'],
+      ['Analisi', '1 rapporto al mese con 6 concorrenti, e 1 domanda.'],
     ],
   },
   abbonamento: {
     nome: 'Abbonamento', il: 'l’abbonamento', con: 'con l’abbonamento', centesimi: 10000, primoMeseGratis: true,
-    limite: null, // tutto illimitato: nessun numero da mantenere
-    inPratica: { sito: 'Il sito web fatto bene, sempre a disposizione', piano: 'Contenuti e storie senza limite: tutto illimitato', foto: 'Foto e video senza limite: tutto illimitato', analisi: 'L’analisi di mercato e di business, sempre a disposizione' },
+    // Il limite al mese dell'abbonamento (tabella del 06/12/2026): 10 volte la versione gratis, tranne le visite di
+    // SDG, le pagine del sito e i concorrenti (scelta dell'AD firmata da Nicola). È un tetto: il venditore può
+    // proporre meno, mai di più. `settimana` è il tetto a settimana che non supera i 150 al mese nemmeno in un mese di
+    // 31 giorni: 150 × 7 / 31, per difetto, fa 33 (fino al collaudo del 06/12/2026 era 35, e 35 a settimana fa 155).
+    limite: { visite: 2, foto: 300, video: 100, storieMese: 300, storieGiorno: 10, contenuti: 150, settimana: 33, canali: ['Instagram', 'Facebook', 'TikTok', 'Google'], recensioni: 100, aggiornamenti: 10, pagine: 7, modifiche: 20, rapporti: 1, rapportiOgni: 'settimana', concorrenti: 8, domande: 10 },
+    inPratica: {
+      sito: 'Il sito web fatto bene, fino a 7 pagine, con 20 modifiche al mese',
+      piano: '150 contenuti al mese su Instagram, Facebook, TikTok e Google, e 300 storie, fino a 10 al giorno',
+      foto: 'SDG passa 2 volte al mese e fa 300 foto e 100 video',
+      google: 'Risposte a 100 recensioni al mese e 10 aggiornamenti della scheda',
+      analisi: 'L’analisi di mercato e di business: 1 rapporto a settimana con 8 concorrenti, e 10 domande al mese',
+    },
     notaPrezzo: 'Il primo mese è gratis',
-    perChi: 'Per chi vuole di più: tutto illimitato e sempre a disposizione.',
+    perChi: 'Per chi vuole di più: 10 volte la versione gratis.',
     servizi: [
-      ['Tutto illimitato', 'Storie, contenuti, foto e video senza limite al mese.'],
-      ['Sempre a disposizione', 'Il massimo che MyCity può darvi coi suoi servizi.'],
-      ['Sito web', 'Il sito web fatto bene.'],
-      ['Analisi', 'L’analisi di mercato e di business.'],
-      ['Il primo mese', 'Gratis: si paga dal secondo mese.'],
+      ['Foto e video', 'SDG passa 2 volte al mese e fa 300 foto e 100 video.'],
+      ['Storie', '300 storie al mese, fino a 10 al giorno.'],
+      ['Contenuti', '150 contenuti al mese su Instagram, Facebook, TikTok e Google.'],
+      ['Google', 'Risposte a 100 recensioni al mese e 10 aggiornamenti della scheda.'],
+      ['Sito web', 'Il sito web fatto bene, fino a 7 pagine, con 20 modifiche al mese.'],
+      ['Analisi', '1 rapporto a settimana con 8 concorrenti, e 10 domande al mese.'],
+      ['Il primo mese', 'Gratis, una volta sola per attività: si paga dal secondo mese.'],
     ],
   },
 };
@@ -120,8 +149,16 @@ export function suMisura(pv) {
   return { gratis: sm.gratis, abbonamento: sm.abbonamento };
 }
 // Stare su MyCity è gratis (pricing.mycity_gratuita). Il 10% sui prodotti venduti tramite MyCity resta anche con
-// l'abbonamento (pricing.commissione, Nicola 26/11/2026). Il primo mese dell'abbonamento è gratis (05/12/2026).
-export const CONDIZIONI = 'Stare su MyCity è gratis. Nessun vincolo di durata: si disdice quando si vuole, con 30 giorni di preavviso. Il primo mese dell’abbonamento è gratis. Su quello che vendete al banco non prendiamo niente; sui prodotti venduti tramite MyCity resta il 10%, che paga la consegna e il servizio.';
+// l'abbonamento (pricing.commissione, Nicola 26/11/2026). Il primo mese dell'abbonamento è gratis (05/12/2026), una
+// volta sola per attività, e si può disdire anche in quel mese (pricing.abbonamento, 06/12/2026).
+export const CONDIZIONI = 'Stare su MyCity è gratis. Nessun vincolo di durata: si disdice quando si vuole, con 30 giorni di preavviso. Il primo mese dell’abbonamento è gratis, una volta sola per attività, e si può disdire anche in quel mese. Su quello che vendete al banco non prendiamo niente; sui prodotti venduti tramite MyCity resta il 10%, che paga la consegna e il servizio.';
+
+// La frase sopra la tabella «cosa cambia», secondo il livello consigliato. Il programma la controlla come le altre
+// (`controllaIlProgramma`): «10 volte» è il fattore del registro.
+export const CAMBIA = {
+  gratis: 'La bozza del sito e il piano editoriale che avete visto sopra sono quelli della versione gratis, che vi consigliamo per partire: non costa niente, e ha un limite al mese. L’abbonamento vale 10 volte la versione gratis: ecco cosa cambia, in pratica.',
+  abbonamento: 'La bozza del sito e il piano editoriale che avete visto sopra sono quelli dell’abbonamento, che vi consigliamo: vale 10 volte la versione gratis. Tutti e due i livelli hanno un limite al mese: ecco cosa cambia, in pratica.',
+};
 
 const STATI = {
   confermato: 'Confermato',
@@ -141,10 +178,11 @@ export function haPrezzo(t) {
 
 /**
  * Il listino scritto nel registro dei fatti, letto da `sdg.abbonamenti` E da `pricing.abbonamento` (più
- * `pricing.commissione`): i canoni in centesimi, il primo mese, il preavviso, la percentuale e il limite al mese
- * della versione gratis (cervello/listino-registro.mjs). Si legge solo la forma del 05/12/2026: se il registro
- * torna a tre fasce o cambia le parole, esce `null` e la scheda si ferma, cieca. Un numero che un fatto non dice,
- * o che i due fatti dicono diverso, esce `null` e finisce in `problemi`: anche lì la scheda si ferma.
+ * `pricing.commissione`): i canoni in centesimi, il primo mese, il preavviso, la percentuale, quante volte
+ * l'abbonamento vale la versione gratis e i limiti al mese di tutti e due i livelli (tabella del 06/12/2026,
+ * cervello/listino-registro.mjs). Si legge solo la forma del 05/12/2026: se il registro torna a tre fasce o cambia
+ * le parole, esce `null` e la scheda si ferma, cieca. Un numero che un fatto non dice, o che i due fatti dicono
+ * diverso, esce `null` e finisce in `problemi`: anche lì la scheda si ferma.
  */
 export function canoniDalRegistro(registro) {
   const l = listinoDalRegistro(registro);
@@ -153,54 +191,95 @@ export function canoniDalRegistro(registro) {
     gratis: 0,
     abbonamento: l.canone == null ? null : l.canone * 100,
     primoMeseGratis: l.primoMeseGratis,
+    primoMeseUnaVolta: l.primoMeseUnaVolta,
+    disdettaNelMeseGratis: l.disdettaNelMeseGratis,
     commissione: l.commissione,
     preavviso: l.preavviso,
-    limite: l.limite,
+    fattore: l.fattore,
+    limiti: l.limiti,
     problemi: l.problemi.map((p) => p.messaggio),
   };
 }
 
-// I numeri che il programma stampa di suo, ognuno con la sua unità: la pagina ne stampa solo di questi tipi.
-const NUMERI_STAMPATI = [
-  [/\bcirca (\d+) al mese\b/gi, ['storieMese']],
-  [/\b(\d+) contenuti al mese\b/gi, ['contenuti']],
-  [/\bcirca (\d+) a settimana\b/gi, ['settimana']],
-  [/\b(\d+) foto e (\d+) video al mese\b/gi, ['foto', 'video']],
+// I numeri che il programma stampa di suo nei testi di un livello, ognuno con la sua unità: la pagina ne stampa solo
+// di questi tipi, e ognuno deve essere il limite di QUEL livello nella tabella del registro.
+const NUMERI_DEL_LIVELLO = [
+  [/\bpassa (\d+) volt[ae]\b/gi, ['visite']],
+  [/\b(\d+) foto e (\d+) video\b/gi, ['foto', 'video']],
+  [/\b(\d+) storie\b/gi, ['storieMese']],
+  [/\bfino a (\d+) al giorno\b/gi, ['storieGiorno']],
+  [/\b(\d+) contenuti\b/gi, ['contenuti']],
+  [/\brisposte a (\d+) recensioni\b/gi, ['recensioni']],
+  [/\b(\d+) aggiornament[oi]\b/gi, ['aggiornamenti']],
+  [/\bfino a (\d+) pagine\b/gi, ['pagine']],
+  [/\b(\d+) modific(?:a|he)\b/gi, ['modifiche']],
+  [/\b(\d+) rapport[oi]\b/gi, ['rapporti']],
+  [/\b(\d+) concorrenti\b/gi, ['concorrenti']],
+  [/\b(\d+) domand[ae]\b/gi, ['domande']],
+];
+// I numeri che valgono per tutto il listino: la percentuale, il preavviso, quante volte la versione gratis.
+const NUMERI_GENERALI = [
   [/\b(\d+)\s*%/g, ['commissione']],
   [/\b(\d+) giorni di preavviso\b/gi, ['preavviso']],
+  [/\b(\d+) volte la versione gratis\b/gi, ['fattore']],
 ];
+const CANALI = /\bsu ((?:Instagram|Facebook|TikTok|Google)(?:(?:,\s*|\s+e\s+)(?:Instagram|Facebook|TikTok|Google))*)\b/g;
+const elenco = (xs) => [...(xs ?? [])].sort().join(', ');
 
 /**
- * Il programma si controlla da solo prima di scrivere (collaudo del 05/12/2026): ogni numero che stampa di suo
- * (FASCE e CONDIZIONI) deve essere quello del registro, e un numero che il registro non dice ferma la pagina; la
- * versione gratis non dice «illimitato» da nessuna parte; le condizioni non promettono la carta, che è spenta.
- * `fasce` e `condizioni` si passano solo nelle prove.
+ * Il programma si controlla da solo prima di scrivere (collaudo del 05/12/2026; tabella dei limiti del 06/12/2026):
+ * ogni numero che stampa di suo (FASCE e CONDIZIONI) deve essere quello del registro per il suo livello, e un numero
+ * che il registro non dice ferma la pagina; i canali dei contenuti sono quelli della tabella; nessuno dei due livelli
+ * dice «illimitato»; le condizioni dicono quello che il registro dice del primo mese e non promettono la carta, che è
+ * spenta. `fasce` e `condizioni` si passano solo nelle prove.
  */
-export function controllaIlProgramma(listino, { fasce = FASCE, condizioni = CONDIZIONI } = {}) {
+export function controllaIlProgramma(listino, { fasce = FASCE, condizioni = CONDIZIONI, cambia = CAMBIA } = {}) {
   if (!listino) return [];
   const errori = [];
-  const valoreDi = (campo) => (campo === 'commissione' ? listino.commissione : campo === 'preavviso' ? listino.preavviso : listino.limite?.[campo]);
-  const testi = [condizioni, ...Object.values(fasce).flatMap((f) => [f.perChi, f.notaPrezzo, ...Object.values(f.inPratica ?? {}), ...(f.servizi ?? []).flat()])].filter(Boolean);
-  for (const t of testi) {
-    let resto = String(t);
-    if (/\buna storia al giorno\b/i.test(resto) && listino.limite?.storieGiorno !== 1) errori.push(`programma: la pagina stampa «una storia al giorno», il registro dice ${listino.limite?.storieGiorno ?? 'niente'}`);
-    for (const [re, campi] of NUMERI_STAMPATI) {
-      resto = resto.replace(re, (tutto, ...gruppi) => {
-        campi.forEach((campo, i) => {
-          const v = valoreDi(campo);
-          if (Number(gruppi[i]) !== v) errori.push(`programma: la pagina stampa «${tutto}», il registro dice ${v ?? 'niente'} (${campo})`);
-        });
-        return ' ';
-      });
+  const generale = (campo) => (campo === 'commissione' ? listino.commissione : campo === 'preavviso' ? listino.preavviso : listino.fattore);
+  const sostituisci = (testo, tabella, valoreDi, dove) => tabella.reduce((resto, [re, campi]) => resto.replace(re, (tutto, ...gruppi) => {
+    campi.forEach((campo, i) => {
+      const v = valoreDi(campo);
+      if (Number(gruppi[i]) !== v) errori.push(`programma: la pagina stampa «${tutto}»${dove}, il registro dice ${v ?? 'niente'} (${campo})`);
+    });
+    return ' ';
+  }), testo);
+  const resti = [];
+  for (const [id, f] of Object.entries(fasce)) {
+    const L = listino.limiti?.[id];
+    const dove = ` (${f.il ?? id})`;
+    const testi = [f.perChi, f.notaPrezzo, ...Object.values(f.inPratica ?? {}), ...(f.servizi ?? []).flat()].filter(Boolean).map(String);
+    for (const t of testi) {
+      if (/\buna (?:storia )?al giorno\b/i.test(t) && L?.storieGiorno !== 1) errori.push(`programma: la pagina stampa «una al giorno»${dove}, il registro dice ${L?.storieGiorno ?? 'niente'} storie al giorno`);
+      const ogni = t.match(/\brapport[oi] (al mese|a settimana)\b/i);
+      if (ogni && (ogni[1].toLowerCase() === 'al mese' ? 'mese' : 'settimana') !== L?.rapportiOgni) errori.push(`programma: la pagina stampa «${ogni[0]}»${dove}, il registro dice un rapporto ogni ${L?.rapportiOgni ?? 'niente'}`);
+      for (const m of t.matchAll(CANALI)) {
+        const detti = m[1].split(/\s*,\s*|\s+e\s+/);
+        if (elenco(detti) !== elenco(L?.canali)) errori.push(`programma: la pagina stampa i contenuti «su ${m[1]}»${dove}, il registro dice su ${L?.canali?.join(', ') ?? 'niente'}`);
+      }
+      const resto = sostituisci(sostituisci(t, NUMERI_DEL_LIVELLO, (campo) => L?.[campo], dove), NUMERI_GENERALI, generale, dove);
+      resti.push([resto, t]);
+      for (const re of SENZA_LIMITE) if (re.test(t)) errori.push(`programma: ${f.il ?? id} dice «${t.match(re)[0]}» in «${t}», ma ha un limite al mese`);
     }
-    for (const m of resto.matchAll(/\d+/g)) errori.push(`programma: la pagina stampa «${m[0]}» in «${t}», un numero che il registro non dice`);
+    // Il limite che il programma usa per controllare le promesse del venditore.
+    for (const [campo, n] of Object.entries(f.limite ?? {})) {
+      const r = L?.[campo];
+      if (Array.isArray(n) ? elenco(n) !== elenco(r) : r !== n) errori.push(`programma: il limite ${f.il ?? id} dice ${campo} ${Array.isArray(n) ? n.join(', ') : n}, il registro ${Array.isArray(r) ? r.join(', ') : r ?? 'niente'}`);
+    }
+    if (!f.limite) errori.push(`programma: ${f.il ?? id} non ha un limite al mese, e il registro dal 06/12/2026 ne dà uno a tutti e due i livelli`);
   }
-  // Il limite che il programma usa per controllare le promesse del venditore.
-  for (const [campo, n] of Object.entries(fasce.gratis?.limite ?? {})) {
-    if (listino.limite?.[campo] !== n) errori.push(`programma: il limite della versione gratis dice ${campo} ${n}, il registro ${listino.limite?.[campo] ?? 'niente'}`);
+  for (const [t, dove] of [[condizioni, 'condizioni'], ...Object.entries(cambia ?? {}).map(([id, x]) => [x, `cosa cambia, ${id}`])].map(([x, d]) => [String(x), d])) {
+    resti.push([sostituisci(t, NUMERI_GENERALI, generale, ` (${dove})`), t]);
+    for (const re of SENZA_LIMITE) if (re.test(t)) errori.push(`programma: la pagina dice «${t.match(re)[0]}» in «${t}», ma tutti e due i livelli hanno un limite al mese`);
   }
-  const gratisTesti = [fasce.gratis?.perChi, fasce.gratis?.notaPrezzo, ...Object.values(fasce.gratis?.inPratica ?? {}), ...(fasce.gratis?.servizi ?? []).flat()].filter(Boolean);
-  for (const t of gratisTesti) for (const [re] of NON_DA_LIMITE) if (re.test(t)) errori.push(`programma: la versione gratis dice «${t.match(re)[0]}» in «${t}», ma ha un limite al mese`);
+  for (const [resto, t] of resti) for (const m of resto.matchAll(/\d+/g)) errori.push(`programma: la pagina stampa «${m[0]}» in «${t}», un numero che il registro non dice`);
+  // Il primo mese: le condizioni dicono quello che dice il registro, né di più né di meno.
+  const unaVolta = /\buna volta sola\b/i.test(condizioni);
+  if (unaVolta && listino.primoMeseUnaVolta !== true) errori.push('programma: le condizioni dicono che il primo mese gratis vale una volta sola, e il registro non lo dice');
+  if (!unaVolta && listino.primoMeseUnaVolta === true) errori.push('programma: il registro dice che il primo mese gratis vale una volta sola per attività, e le condizioni non lo dicono');
+  const disdetta = /\bdisdire anche in quel mese\b|\bdisdire anche nel mese gratis\b/i.test(condizioni);
+  if (disdetta && listino.disdettaNelMeseGratis !== true) errori.push('programma: le condizioni dicono che si può disdire anche nel mese gratis, e il registro non lo dice');
+  if (!disdetta && listino.disdettaNelMeseGratis === true) errori.push('programma: il registro dice che si può disdire anche nel mese gratis, e le condizioni non lo dicono');
   if (/\bcarta\b|bancomat/i.test(condizioni)) errori.push('programma: le condizioni parlano di carta, ma per ora si paga in contanti (sdg.pagamento)');
   return errori;
 }
@@ -222,11 +301,15 @@ const proposta = (d) => ({ ...(d?.preventivo ?? {}), ...(d?.proposta ?? {}) });
 
 /**
  * Cosa un livello NON dà, in parole che una frase su misura non può usare (collaudo del 26/11: una fascia
- * prometteva quello che non aveva e passava). La versione gratis ha un limite al mese: niente «illimitato».
+ * prometteva quello che non aveva e passava). Tutti e due i livelli hanno un limite al mese (tabella del
+ * 06/12/2026): niente «illimitato», «infiniti», «a volontà», per nessuno dei due. Le parole stanno in
+ * cervello/listino-registro.mjs, le stesse del calendario social e della scheda della visita; una parola negata
+ * («l'abbonamento non è illimitato») non è una promessa.
  */
-// La versione gratis ha un limite al mese: niente «illimitato», «infiniti», «a volontà» (le parole stanno in
-// cervello/listino-registro.mjs, le stesse del calendario social).
-const NON_DA_LIMITE = SENZA_LIMITE.map((re) => [re, 'ha un limite al mese']);
+// Si giudica con la regola comune (`senzaLimiteNelListino`), la stessa del calendario e della scheda della visita:
+// la parola conta solo se parla di un servizio del listino o di «tutto». «Stare su MyCity è gratis: caricate
+// prodotti senza limiti» parla della vetrina, ed è vera.
+const NON_DA_LIMITE = (id) => [[(t) => { const [x] = senzaLimiteNelListino(t, id); return x ? [x.parola] : null; }, 'ha un limite al mese (tabella del 06/12/2026)']];
 // Il registro non promette un referente né incontri in nessun livello (collaudo del 05/12/2026), e nemmeno coi loro
 // sinonimi: una persona dedicata, una riunione (terza passata, 06/12/2026). La visita di SDG per le foto e i video
 // invece è vera, ogni mese: quella non si ferma.
@@ -236,39 +319,32 @@ const NON_PROMESSO = [
   [/\briunion\w*/i, 'il registro non promette riunioni in nessun livello'],
   [/\bpersona\s+(?:dedicat\w*|di riferimento|tutta (?:vostra|per voi|sua))|\baccount manager\b|\bconsulente\s+(?:dedicat\w*|personal\w*)/i, 'il registro non promette una persona dedicata in nessun livello'],
 ];
-// «Una visita nel locale ogni settimana»: con la versione gratis SDG viene per le 30 foto e i 10 video al mese, e il
+// «Una visita nel locale ogni settimana»: SDG passa 1 volta al mese con la versione gratis e 2 con l'abbonamento, e il
 // registro non dice visite ogni settimana. «4 contenuti a settimana» invece è il ritmo dei post, ed è giusto.
 const VISITA_SETTIMANALE = /\b(?:visit\w*|passiamo|passa|veniamo|viene|vengono|sopralluog\w*)\b[^.;]{0,40}?(?<!(?:contenuti|post|storie|video|foto)\s)\b(?:ogni|alla|a|per)\s+settimana\b|\bvisit\w*\s+settimanal\w*/i;
 const NON_DA = {
-  gratis: [...NON_DA_LIMITE, ...NON_PROMESSO, [/\b(?:analisi|resoconto|rapporto)\b[^.;]{0,40}?\bogni settimana\b/i, 'il registro non dice ogni quanto arriva l’analisi'], [VISITA_SETTIMANALE, 'SDG viene per le foto e i video del mese: il registro non dice visite ogni settimana']],
-  abbonamento: [...NON_PROMESSO],
+  // L'analisi della versione gratis è 1 rapporto al mese: «ogni settimana» è dell'abbonamento.
+  gratis: [...NON_DA_LIMITE('gratis'), ...NON_PROMESSO, [/\b(?:analisi|resoconto|rapporto)\b[^.;]{0,40}?\bogni settimana\b/i, 'l’analisi della versione gratis è un rapporto al mese, non ogni settimana'], [VISITA_SETTIMANALE, 'SDG passa una volta al mese per le foto e i video: il registro non dice visite ogni settimana']],
+  abbonamento: [...NON_DA_LIMITE('abbonamento'), ...NON_PROMESSO, [VISITA_SETTIMANALE, 'SDG passa due volte al mese per le foto e i video: il registro non dice visite ogni settimana']],
 };
-
 /**
- * Le promesse di una frase che il livello non mantiene: le parole di NON_DA, e i numeri diversi dal limite della
- * versione gratis (pricing.abbonamento, 05/12/2026). `dove` dice in quale campo del dati.json correggere.
+ * Le promesse di una frase che il livello non mantiene: le parole di NON_DA, e i numeri fuori dal limite del livello
+ * (tabella del 06/12/2026, pricing.abbonamento). La versione gratis promette quei numeri esatti; l'abbonamento li dà
+ * «fino a»: un numero più piccolo è un piano su misura, uno più grande una promessa falsa. Un numero detto al giorno o
+ * a settimana si porta al mese col conto che non supera mai il tetto. Anche i canali: con la versione gratis i
+ * contenuti vanno solo su Instagram e Facebook. La regola dei numeri è quella comune (numeriOltreIlLimite,
+ * cervello/listino-registro.mjs), la stessa del foglio della visita e del calendario. `L` sono i limiti del livello
+ * letti dal registro; senza registro, quelli del programma (che `controllaIlProgramma` confronta col registro).
+ * `dove` dice in quale campo del dati.json correggere.
  */
-function promesseSbagliate(id, frase, dove, prefisso = 'personalizzazione') {
+function promesseSbagliate(id, frase, dove, prefisso = 'personalizzazione', L = FASCE[id]?.limite) {
   const f = FASCE[id];
   const errori = [];
-  for (const [re, perche] of NON_DA[id] ?? []) if (re.test(frase)) errori.push(`${prefisso}: ${f.il} non dà «${frase.match(re)[0]}»: ${perche} (${dove})`);
-  const L = f.limite;
-  if (!L) return errori; // l'abbonamento è tutto illimitato: nessun numero da mantenere
-  // «i primi 3 contenuti» conta quelli della prima settimana, non promette 3 contenuti al mese: non si confronta.
-  frase = frase.replace(/\b(?:prim|ultim)[ieao]\s+\d+\s+(?:contenuti|post|video|foto|stori[ae])\b/gi, ' ');
-  for (const m of frase.matchAll(/(\d+)\s+(?:contenuti|post)(\s+(?:a|alla|ogni|per)\s+settimana)?/gi)) {
-    if (Number(m[1]) !== (m[2] ? L.settimana : L.contenuti)) errori.push(`${prefisso}: «${m[0]}» ${f.con}, che ne dà ${L.contenuti} al mese, circa ${L.settimana} a settimana (${dove})`);
+  for (const [cerca, perche] of NON_DA[id] ?? []) {
+    const m = typeof cerca === 'function' ? cerca(frase) : frase.match(cerca);
+    if (m) errori.push(`${prefisso}: ${f.il} non dà «${m[0]}»: ${perche} (${dove})`);
   }
-  for (const m of frase.matchAll(/(\d+)\s+video/gi)) {
-    if (Number(m[1]) !== L.video) errori.push(`${prefisso}: «${m[0]}» ${f.con}, che ne dà ${L.video} al mese (${dove})`);
-  }
-  for (const m of frase.matchAll(/(\d+)\s+foto/gi)) {
-    if (Number(m[1]) !== L.foto) errori.push(`${prefisso}: «${m[0]}» ${f.con}, che ne dà ${L.foto} al mese (${dove})`);
-  }
-  for (const m of frase.matchAll(/(\d+|due|tre|quattro|cinque)\s+stori[ae]\s+(al giorno|al mese)/gi)) {
-    const n = /^\d+$/.test(m[1]) ? Number(m[1]) : null;
-    if (n !== (m[2].toLowerCase() === 'al giorno' ? L.storieGiorno : L.storieMese)) errori.push(`${prefisso}: «${m[0]}» ${f.con}, che dà una storia al giorno, circa ${L.storieMese} al mese (${dove})`);
-  }
+  for (const x of numeriOltreIlLimite(frase, L, { tetto: id === 'abbonamento' })) errori.push(`${prefisso}: «${x.detto}» ${f.con}, ${x.perche} (${dove})`);
   return errori;
 }
 
@@ -362,6 +438,8 @@ export function controlla(d, canoni, pagamento) {
       else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (k !== 'fonti' && k !== 'sito_bozza') raccogli(x, dove ? `${dove}.${k}` : k);
     };
     raccogli(d, '');
+    // I testi che la regola delle promesse già giudica (anche nel blocco «preventivo» dei dati.json di prima del 26/11).
+    const alCliente = new Set(testiAlCliente(d).flatMap(([, dove]) => [dove, dove.replace(/^proposta\./, 'preventivo.')]));
     const canone = canoni.abbonamento == null ? null : canoni.abbonamento / 100;
     for (const [t, dove] of testi) {
       if (canone != null) {
@@ -377,6 +455,14 @@ export function controlla(d, canoni, pagamento) {
       // Le fasce si riconoscono anche senza articolo: «l'abbonamento Premium», «Business 200 €» (terza passata, 06/12/2026).
       const vecchia = fasciaVecchiaNominata(t);
       if (vecchia) errori.push(`fascia di prima nel testo «${dove}»: «${vecchia}» (dal 05/12/2026 ci sono la versione gratis e l’abbonamento, le tre fasce non si vendono più)`);
+      // ③quater — «illimitato» anche nei testi per il venditore (06/12/2026): il perché del consiglio, il gancio, le
+      // note. Il venditore li ripete al banco. Qui si guarda solo una frase che parla del listino (cervello/listino-
+      // registro.mjs, senzaLimiteNelListino); i testi per il cliente li guarda la regola delle promesse, qui sotto.
+      // Il testo si legge intero (collaudo del 06/12/2026, G3): «L’abbonamento costa 100 euro al mese. È illimitato.»
+      // dice «illimitato» dell'abbonamento anche se la seconda frase non lo nomina.
+      if (!alCliente.has(dove)) {
+        for (const x of senzaLimiteNelTesto(t)) errori.push(`promessa illimitata nel testo «${dove}»: «${x.parola}» in «${x.parte.slice(0, 80)}» (dal 06/12/2026 ${x.livello === 'gratis' ? 'la versione gratis' : 'l’abbonamento'} ha un limite al mese: tabella in pricing.abbonamento)`);
+      }
     }
   }
   // ④ piano editoriale = promessa del livello consigliato
@@ -385,12 +471,15 @@ export function controlla(d, canoni, pagamento) {
   if (f) {
     const video = righe.filter((r) => VIDEO.test(r.formato)).length;
     const gratis = FASCE.gratis.limite;
-    if (f.limite) {
+    if (livello === 'gratis') {
       if (righe.length !== f.limite.contenuti) errori.push(`piano editoriale: ${righe.length} contenuti, ${f.il} ne promette ${f.limite.contenuti} al mese`);
-      if (video > f.limite.video) errori.push(`piano editoriale: ${video} video, ${f.il} ne dà al massimo ${f.limite.video} al mese`);
-    } else if (righe.length < gratis.contenuti) {
-      errori.push(`piano editoriale: ${righe.length} contenuti, meno dei ${gratis.contenuti} della versione gratis: ${f.il} è tutto illimitato e non può mostrare di meno`);
+    } else {
+      // L'abbonamento vale 10 volte la versione gratis: il piano non mostra meno della versione gratis, e non più del
+      // suo limite al mese (tabella del 06/12/2026; fino al 06/12 era «tutto illimitato» e non aveva un tetto).
+      if (righe.length < gratis.contenuti) errori.push(`piano editoriale: ${righe.length} contenuti, meno dei ${gratis.contenuti} della versione gratis: ${f.il} vale di più e non può mostrare di meno`);
+      if (righe.length > f.limite.contenuti) errori.push(`piano editoriale: ${righe.length} contenuti, ${f.il} ne dà al massimo ${f.limite.contenuti} al mese`);
     }
+    if (video > f.limite.video) errori.push(`piano editoriale: ${video} video, ${f.il} ne dà al massimo ${f.limite.video} al mese`);
   }
   // ⑤ la personalizzazione per livello: una frase su misura per ognuno, e diverse tra loro. Le frasi scritte per le
   // tre fasce di prima fermano la scheda: si riscrivono, non si traducono (collaudo del 05/12/2026).
@@ -402,15 +491,19 @@ export function controlla(d, canoni, pagamento) {
   const vecchio = d?.preventivo && !d?.proposta ? ' — il blocco «preventivo» dei dati fatti prima del 26/11 ora si chiama «proposta»: rinominalo e aggiungi su_misura' : '';
   ids.forEach((id, i) => {
     if (frasi[i].length < 20) errori.push(`personalizzazione: manca cosa riceve questo cliente ${FASCE[id].con} (proposta.su_misura.${id})${vecchio}`);
-    else errori.push(...promesseSbagliate(id, frasi[i], `proposta.su_misura.${id}`));
+    else errori.push(...promesseSbagliate(id, frasi[i], `proposta.su_misura.${id}`, 'personalizzazione', canoni?.limiti?.[id] ?? FASCE[id].limite));
   });
   if (frasi.every((x) => x.length >= 20) && new Set(frasi).size < frasi.length) errori.push('personalizzazione: i due livelli hanno la stessa frase, ognuno deve dire cosa cambia');
   // ⑤bis le promesse negli altri testi per il cliente: ogni frase si giudica col livello che nomina, se no con quello
-  // consigliato. «L’abbonamento è tutto illimitato» passa anche se si consiglia la versione gratis.
+  // consigliato. «L’abbonamento dà 300 foto al mese» passa anche se si consiglia la versione gratis, «60 foto con la
+  // versione gratis» no; dal 06/12/2026 «illimitato» non passa per nessuno dei due livelli.
+  // Una frase che non nomina il livello prende quello della frase prima, se ne parlava (collaudo del 06/12/2026: in
+  // «Si consiglia la versione gratis. Se vi serve di più, l’abbonamento costa 100 euro. È illimitato.» l'ultima frase
+  // parla dell'abbonamento).
   for (const [t, dove] of testiAlCliente(d)) {
-    for (const frase of frasiDi(t)) {
-      for (const p of partiDaGiudicare(frase, livello ?? 'gratis')) {
-        for (const e of promesseSbagliate(p.livello, p.testo, dove, 'promessa')) if (!errori.includes(e)) errori.push(e);
+    for (const { frase, contesto } of frasiColLivello(t, livello ?? 'gratis')) {
+      for (const p of partiDaGiudicare(frase, contesto)) {
+        for (const e of promesseSbagliate(p.livello, p.testo, dove, 'promessa', canoni?.limiti?.[p.livello] ?? FASCE[p.livello]?.limite)) if (!errori.includes(e)) errori.push(e);
       }
     }
   }
@@ -602,6 +695,7 @@ export function paginaProposta(d, pagamento) {
     riga('Il sito', (id) => FASCE[id].inPratica.sito),
     riga('Il piano editoriale', (id) => FASCE[id].inPratica.piano),
     riga('Foto e video', (id) => FASCE[id].inPratica.foto),
+    riga('Google', (id) => FASCE[id].inPratica.google),
     riga('L’analisi', (id) => FASCE[id].inPratica.analisi),
   ].join('');
   const testaCambia = ids.map((id) => `<th scope="col"${id === consigliato ? ' class="scelta"' : ''}>${esc(FASCE[id].nome)}${id === consigliato ? ' · consigliato' : ''}</th>`).join('');
@@ -654,9 +748,7 @@ dl{margin:.3rem 0 0;display:grid;gap:.45rem}dt{font-size:.74rem;letter-spacing:.
 <div class="tabella"><table class="pila"><thead><tr><th>Quando</th><th>Formato</th><th>Il contenuto</th></tr></thead><tbody>${piano}</tbody></table></div></section>
 
 <section class="sezione"><h2>Gratis o abbonamento: cosa cambia per voi</h2>
-<p class="nota">${consigliato === 'gratis'
-    ? 'La bozza del sito e il piano editoriale che avete visto sopra sono quelli della versione gratis, che vi consigliamo per partire: non costa niente, e ha un limite al mese. Con l’abbonamento è tutto illimitato: ecco cosa cambia, in pratica.'
-    : 'La bozza del sito e il piano editoriale che avete visto sopra sono quelli dell’abbonamento, che vi consigliamo: è tutto illimitato. Con la versione gratis c’è un limite al mese: ecco cosa cambia, in pratica.'}</p>
+<p class="nota">${esc(CAMBIA[consigliato] ?? CAMBIA.gratis)}</p>
 <div class="tabella"><table class="cambia"><thead><tr><th scope="col"><span class="nota">Cosa</span></th>${testaCambia}</tr></thead><tbody>${cambia}</tbody></table></div></section>
 
 <section class="sezione"><h2>Quanto costa</h2><p class="nota">${esc(CONDIZIONI)}</p><p class="paga">${esc(pagamento)}</p><div class="fasce">${fasce}</div>
