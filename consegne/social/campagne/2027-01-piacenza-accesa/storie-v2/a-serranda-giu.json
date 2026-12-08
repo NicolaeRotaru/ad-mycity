@@ -1,5 +1,5 @@
 {
-  "nota": "Rubrica «A serranda giù»: 15 storie, una per sera alle 20:30 dall'8 al 22 dicembre 2026 (più la riserva del 13). Le prime 8 rifatte l'8/12 sull'analisi del direttore creativo (analisi-settimana-1-2026-12-08.md), le 7 dopo aggiunte la stessa notte per il pacchetto di lancio (9 post, 15 storie, 3 reel). Le monta: node creativi/studio-social/storie-v2/rendi-storie.mjs <questo file>.",
+  "nota": "Rubrica «A serranda giù»: 15 storie, una per sera alle 20:30 dall'8 al 22 dicembre 2026 (più la riserva del 13). Le prime 8 rifatte l'8/12 sull'analisi del direttore creativo (analisi-settimana-1-2026-12-08.md), le 7 dopo aggiunte la stessa notte per il pacchetto di lancio (9 post, 15 storie, 3 reel). Le monta: node creativi/studio-social/storie-v2/rendi-storie.mjs <questo file>. Collaudo dell'8/12 13:14 applicato: inquadratura di mezzo divisa in due, 06, 12, 14 e 04 riscritte; la 14 «storia al giorno» è in riserva.",
   "materiale": "../video-sponsorizzato/clip-vere-2026-12-05",
   "lento": 0.8,
   "musica": {
@@ -34,8 +34,13 @@
         {
           "nome": "bottega/vincitrice.mp4",
           "da": 0.1,
-          "durata": 4,
+          "durata": 2,
           "taglio": "basso"
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
         },
         {
           "nome": "serranda/vincitrice.mp4",
@@ -84,7 +89,12 @@
         {
           "nome": "portico/vincitrice.mp4",
           "da": 0.1,
-          "durata": 4
+          "durata": 2
+        },
+        {
+          "nome": "gennaio/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
         },
         {
           "nome": "bottega/vincitrice.mp4",
@@ -135,9 +145,14 @@
         {
           "nome": "banco/vincitrice.mp4",
           "da": 0.1,
-          "durata": 4,
+          "durata": 2,
           "taglio": "basso",
           "zoom": 1.16
+        },
+        {
+          "nome": "serranda-sale/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
         },
         {
           "nome": "portico/vincitrice.mp4",
@@ -165,13 +180,13 @@
       "giorno": "2026-12-11",
       "ora": "20:30",
       "durata": 12,
-      "titolo": "A serranda giù n. 4 · Voglio provare. Cosa devo fare?",
+      "titolo": "A serranda giù n. 4 · Quanto ci metto a entrare?",
       "rubrica": "A serranda giù · n. 4",
-      "domanda": "Voglio provare. Cosa devo fare?",
-      "risposta": "Scrivi ENTRO.",
-      "sotto": "Ti mandiamo il link per entrare dal telefono, o ti richiamiamo.",
+      "domanda": "Quanto ci metto a entrare?",
+      "risposta": "Tre passi, dal telefono.",
+      "sotto": "Scrivi ENTRO, apri il link, mandi le foto.",
       "prova": {
-        "frase": "Mandi le foto: <em>la pagina la scriviamo noi</em>."
+        "frase": "La pagina <em>la scriviamo noi</em>. Tu controlli."
       },
       "invito": "Scrivi <b>ENTRO</b> ↓",
       "invito_sotto": "Ti mandiamo il link.",
@@ -185,8 +200,13 @@
         {
           "nome": "bottega/vincitrice.mp4",
           "da": 0.2,
-          "durata": 4,
+          "durata": 2,
           "taglio": "basso"
+        },
+        {
+          "nome": "gennaio/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
         },
         {
           "nome": "banco/vincitrice.mp4",
@@ -241,9 +261,14 @@
         {
           "nome": "banco/vincitrice.mp4",
           "da": 0.2,
-          "durata": 4,
+          "durata": 2,
           "taglio": "basso",
           "zoom": 1.16
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
         },
         {
           "nome": "serranda-sale/vincitrice.mp4",
@@ -273,7 +298,7 @@
       "titolo": "A serranda giù n. 6 · Quanti clienti mi porta, davvero?",
       "rubrica": "A serranda giù · n. 6",
       "domanda": "Quanti clienti mi porta, davvero?",
-      "risposta": "Non lo promettiamo.",
+      "risposta": "Nessuna promessa.",
       "sotto": "Siamo appena partiti. Per questo entrare non costa niente.",
       "prova": {
         "frase": "Paghi il 10% solo sugli ordini <em>fatti con MyCity</em>."
@@ -290,7 +315,13 @@
         {
           "nome": "serranda-sale/vincitrice.mp4",
           "da": 0.1,
-          "durata": 4
+          "durata": 2
+        },
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2,
+          "taglio": "basso"
         },
         {
           "nome": "bottega/vincitrice.mp4",
@@ -340,7 +371,12 @@
         {
           "nome": "portico/vincitrice.mp4",
           "da": 0.2,
-          "durata": 4
+          "durata": 2
+        },
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
         },
         {
           "nome": "serranda-sale/vincitrice.mp4",
@@ -385,7 +421,13 @@
         {
           "nome": "portico/vincitrice.mp4",
           "da": 0.1,
-          "durata": 4
+          "durata": 2
+        },
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2,
+          "taglio": "basso"
         },
         {
           "nome": "serranda-scende/vincitrice.mp4",
@@ -435,9 +477,14 @@
         {
           "nome": "banco/vincitrice.mp4",
           "da": 0.2,
-          "durata": 4,
+          "durata": 2,
           "taglio": "basso",
           "zoom": 1.16
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
         },
         {
           "nome": "serranda/vincitrice.mp4",
@@ -483,9 +530,14 @@
         {
           "nome": "banco/vincitrice.mp4",
           "da": 0.2,
-          "durata": 4,
+          "durata": 2,
           "taglio": "basso",
           "zoom": 1.16
+        },
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
         },
         {
           "nome": "serranda-sale/vincitrice.mp4",
@@ -586,9 +638,14 @@
         {
           "nome": "banco/vincitrice.mp4",
           "da": 0.2,
-          "durata": 4,
+          "durata": 2,
           "taglio": "basso",
           "zoom": 1.16
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
         },
         {
           "nome": "serranda/vincitrice.mp4",
@@ -620,7 +677,7 @@
       "rubrica": "A serranda giù · n. 12",
       "domanda": "E se il cliente vuole passare lui?",
       "risposta": "Ritira al banco, gratis.",
-      "sotto": "Ordina dal telefono, passa in bottega. Per te, il 10%.",
+      "sotto": "Tu paghi il 10%: è un ordine fatto con MyCity.",
       "invito": "Scrivi <b>ENTRO</b> ↓",
       "invito_sotto": "Ti mandiamo il link.",
       "etichetta_ai": "Video creato con l'AI",
@@ -634,9 +691,15 @@
         {
           "nome": "bottega/vincitrice.mp4",
           "da": 0.2,
-          "durata": 4,
+          "durata": 2,
           "taglio": "basso",
           "zoom": 1.16
+        },
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2,
+          "taglio": "basso"
         },
         {
           "nome": "serranda-sale/vincitrice.mp4",
@@ -682,9 +745,14 @@
         {
           "nome": "gennaio/vincitrice.mp4",
           "da": 0.2,
-          "durata": 4,
+          "durata": 2,
           "taglio": "basso",
           "zoom": 1.16
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
         },
         {
           "nome": "serranda/vincitrice.mp4",
@@ -710,11 +778,11 @@
       "giorno": "2026-12-21",
       "ora": "20:30",
       "durata": 12,
-      "titolo": "A serranda giù n. 14 · E i social, chi me li fa?",
+      "titolo": "A serranda giù n. 14 · E i prezzi, chi li mette?",
       "rubrica": "A serranda giù · n. 14",
-      "domanda": "E i social, chi me li fa?",
-      "risposta": "Una storia al giorno, gratis.",
-      "sotto": "Mandi le foto: la storia la facciamo noi.",
+      "domanda": "E i prezzi, chi li mette?",
+      "risposta": "Li confermi sempre tu.",
+      "sotto": "Noi scriviamo la pagina, tu controlli prezzi e allergeni.",
       "invito": "Scrivi <b>ENTRO</b> ↓",
       "invito_sotto": "Ti mandiamo il link.",
       "etichetta_ai": "Video creato con l'AI",
@@ -728,9 +796,14 @@
         {
           "nome": "bottega/vincitrice.mp4",
           "da": 0.2,
-          "durata": 4,
+          "durata": 2,
           "taglio": "basso",
           "zoom": 1.16
+        },
+        {
+          "nome": "gennaio/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
         },
         {
           "nome": "portico/vincitrice.mp4",
@@ -750,7 +823,60 @@
         "Dopo 24 ore: In evidenza «Pagina»."
       ],
       "da_confermare": [
-        "È la versione gratis dei servizi (fatto pricing.abbonamento: una storia al giorno, per sempre). Conferma che si può già promettere in pubblico ai negozi che entrano a dicembre."
+        "Versione sicura del collaudo (8/12): la «storia al giorno, gratis» è in serranda-14-riserva finché Nicola non la conferma."
+      ]
+    },
+    {
+      "id": "serranda-14-riserva",
+      "giorno": "2026-12-21",
+      "ora": "20:30",
+      "durata": 12,
+      "titolo": "A serranda giù n. 14 (riserva) · E i social, chi me li fa?",
+      "rubrica": "A serranda giù · n. 14",
+      "domanda": "E i social, chi me li fa?",
+      "risposta": "Una storia al giorno, gratis.",
+      "sotto": "Mandi le foto: la storia la facciamo noi.",
+      "invito": "Scrivi <b>ENTRO</b> ↓",
+      "invito_sotto": "Ti mandiamo il link.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.4,
+          "taglio": "basso"
+        },
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2,
+          "taglio": "basso",
+          "zoom": 1.16
+        },
+        {
+          "nome": "gennaio/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.4,
+          "durata": 2.6
+        },
+        {
+          "fermo": true,
+          "durata": 3
+        }
+      ],
+      "musica": {
+        "umore": "caldo",
+        "da": 63
+      },
+      "istruzioni": [
+        "Dopo 24 ore: In evidenza «Pagina»."
+      ],
+      "da_confermare": [
+        "Esce solo col sì scritto di Nicola: il listino del 5/12 include la storia al giorno, la regola dei negozi del 7/12 dice «niente contenuti social per i negozi, per ora»."
       ]
     },
     {
@@ -776,9 +902,14 @@
         {
           "nome": "gennaio/vincitrice.mp4",
           "da": 0.2,
-          "durata": 4,
+          "durata": 2,
           "taglio": "basso",
           "zoom": 1.16
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2
         },
         {
           "nome": "serranda-sale/vincitrice.mp4",

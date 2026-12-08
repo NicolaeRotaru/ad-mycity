@@ -85,7 +85,9 @@ window.prepara=(spec)=>{
   if(el.fatti){el.fatti.style.top=el.yP+'px'}
   if(el.frase){el.frase.style.top=el.yP+'px'}
   const box=el.prova||el.fatti||el.frase;
-  return {altezza_domanda:hD, fondo_risposta:el.yR+hR, fondo_sotto:el.yS+hS, fondo_prova: box? el.yP+box.getBoundingClientRect().height : 0};
+  // il bordo destro vero del testo (le righe, non la scatola): una parola che sborda non allarga la scatola, la scavalca
+  const destra=Math.max(0,...[el.domanda,el.risposta,el.sotto,el.frase,el.fatti].filter(Boolean).flatMap(e=>{const r=document.createRange(); r.selectNodeContents(e); return [...r.getClientRects()].map(x=>x.right)}));
+  return {altezza_domanda:hD, fondo_risposta:el.yR+hR, fondo_sotto:el.yS+hS, fondo_prova: box? el.yP+box.getBoundingClientRect().height : 0, destra};
 };
 window.render=(t)=>{
   const T=S.tempi||{};

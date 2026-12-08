@@ -70,7 +70,7 @@ window.slide=(x)=>{
     // domanda e risposta stanno al centro della parte chiara (700-1270), non appese in alto con un vuoto sotto
     const d=s.querySelector('.dom'), r=s.querySelector('.risp'); const hD=d.getBoundingClientRect().height, hR=r.getBoundingClientRect().height;
     const top=Math.max(744, 700+(570-(hD+30+hR))/2); d.style.top=top+'px'; r.style.top=(top+hD+30)+'px'; }
-  else if(x.tipo==='prova'){ s.innerHTML=`<div class="prova-s"></div><div class="prova-t">${x.num?`<span class="prova-n">${x.num}</span>`:''}${x.titolo}</div>${x.testo?`<div class="prova-x">${x.testo}</div>`:''}<div class="telefono"><div class="schermo"><img src="${x.immagine}"></div></div><div class="es">ESEMPIO</div>${piede.replace('class="piede"','class="piede" style="color:rgba(255,255,255,.85)"')}${conta}`;
+  else if(x.tipo==='prova'){ s.innerHTML=`<div class="prova-s"></div><div class="prova-t">${x.num?`<span class="prova-n">${x.num}</span>`:''}${x.titolo}</div>${x.testo?`<div class="prova-x">${x.testo}</div>`:''}<div class="telefono"><div class="schermo"><img src="${x.immagine}"></div></div><div class="es">ESEMPIO</div>${piede.replace('class="piede"','class="piede" style="color:rgba(255,255,255,.85)"')}${conta}${x.ai_dentro&&x.etichetta_ai?`<div class="ai" style="color:rgba(255,255,255,.8);right:auto;left:56px">${x.etichetta_ai}</div>`:''}`;
     // il telefono si mette sotto il testo e si accorcia per restare sopra il piede
     const t=s.querySelector('.prova-t'), tx=s.querySelector('.prova-x'); let y=56+t.getBoundingClientRect().height+22;
     if(tx){tx.style.top=y+'px'; y+=tx.getBoundingClientRect().height+40} else y+=40;
@@ -78,6 +78,7 @@ window.slide=(x)=>{
     s.querySelector('.es').style.top=(y+50)+'px'; }
   else if(x.tipo==='invito') s.innerHTML=`<div class="invito-s">${foto}</div><div class="grana"></div><div class="grande"${x.grande_px?` style="font-size:${x.grande_px}px"`:''}>${x.grande}</div><div class="passi">${(x.passi||[]).map((p,i)=>`<div><i>${i+1}</i><span>${p}</span></div>`).join('')}</div><div class="salva">${x.salva||'Salva il post per dopo'}</div>${ai}${piede.replace('class="piede"','class="piede" style="justify-content:flex-end;gap:24px"')}${conta}`;
   const r=[...s.querySelectorAll('.risp,.passi,.dom,.gancio,.prova-x,.sotto-c')].map(e=>e.getBoundingClientRect().bottom);
-  const g=s.querySelector('.gancio'); return {fondo:Math.max(0,...r), cima:g?g.getBoundingClientRect().top:999};
+  const destra=Math.max(0,...[...s.querySelectorAll('.risp,.passi,.dom,.gancio,.prova-x,.prova-t,.sotto-c,.grande')].flatMap(e=>{const rg=document.createRange(); rg.selectNodeContents(e); return [...rg.getClientRects()].map(x=>x.right)}));
+  const g=s.querySelector('.gancio'); return {fondo:Math.max(0,...r), cima:g?g.getBoundingClientRect().top:999, destra};
 };
 </script></body></html>

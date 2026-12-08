@@ -5,7 +5,12 @@
   "musica": {
     "caldo": "../../../../../creativi/studio-social/musica-vera/caldo.mp3"
   },
-  "hashtag": ["#piacenza", "#negozipiacenza", "#commerciantipiacenza", "#PiacenzaRestaAccesa"],
+  "hashtag": [
+    "#piacenza",
+    "#negozipiacenza",
+    "#commerciantipiacenza",
+    "#PiacenzaRestaAccesa"
+  ],
   "storie": [
     {
       "id": "reel-01-serranda",
@@ -13,25 +18,65 @@
       "giorno": "2026-12-08",
       "ora": "20:30",
       "durata": 16,
-      "tempi": { "risposta": 2.2, "sale": 3.1, "prova": 7.6, "invito": 12.6 },
+      "tempi": {
+        "risposta": 2.2,
+        "sale": 3.1,
+        "prova": 7.6,
+        "invito": 12.6
+      },
       "titolo": "Reel 1 · Hai abbassato la serranda. E se ti cercano?",
       "rubrica": "Botteghe di alimentari · Piacenza",
       "domanda": "Hai abbassato la serranda. E se ti cercano?",
       "risposta": "Possono ordinarti lo stesso.",
       "sotto": "Dal telefono. Tu prepari, le consegne le facciamo noi.",
-      "prova": { "immagine": "la-tua-pagina-scheda.jpg", "fuoco": "50% 30%", "etichetta": "Esempio", "altezza": 720 },
+      "prova": {
+        "immagine": "la-tua-pagina-scheda.jpg",
+        "fuoco": "50% 30%",
+        "etichetta": "Esempio",
+        "altezza": 720
+      },
       "invito": "Scrivi <b>ENTRO</b> ↓",
       "invito_sotto": "Ti mandiamo il link.",
       "etichetta_ai": "Video creato con l'AI",
       "clip": [
-        { "nome": "serranda-scende/vincitrice.mp4", "da": 0.2, "durata": 2.2, "taglio": "basso" },
-        { "nome": "bottega/vincitrice.mp4", "da": 0.2, "durata": 2.6, "taglio": "basso" },
-        { "nome": "banco/vincitrice.mp4", "da": 0.3, "durata": 2.6, "taglio": "basso", "zoom": 1.16 },
-        { "nome": "portico/vincitrice.mp4", "da": 0.3, "durata": 2.6 },
-        { "nome": "serranda-sale/vincitrice.mp4", "da": 0.3, "durata": 2.6 },
-        { "fermo": true, "durata": 3.4 }
+        {
+          "nome": "serranda-scende/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.2,
+          "taglio": "basso"
+        },
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.6,
+          "taglio": "basso"
+        },
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2.6,
+          "taglio": "basso",
+          "zoom": 1.16
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2.6
+        },
+        {
+          "nome": "serranda-sale/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2.6
+        },
+        {
+          "fermo": true,
+          "durata": 3.4
+        }
       ],
-      "musica": { "umore": "caldo", "da": 90 },
+      "musica": {
+        "umore": "caldo",
+        "da": 90
+      },
       "didascalia": "Hai una bottega di alimentari a Piacenza? Alle 20:30 abbassi la serranda, ma chi ti cerca può ordinarti lo stesso, dal telefono.\n\nTu prepari il sacchetto. Le consegne le facciamo noi, in bici. La pagina della tua bottega la scriviamo noi: tu mandi le foto.\n\nEntrare non costa niente. Paghi il 10% solo sugli ordini fatti con MyCity.\n\nScrivi ENTRO in privato: ti mandiamo il link.",
       "testo_tiktok": "Hai abbassato la serranda. E se ti cercano? Possono ordinarti lo stesso. Botteghe di alimentari di Piacenza: scrivi ENTRO in privato.",
       "primo_commento": "Che bottega hai? Scrivilo qui sotto: rispondiamo a tutti.",
@@ -49,27 +94,66 @@
       "giorno": "2026-12-12",
       "ora": "13:00",
       "durata": 16,
-      "tempi": { "risposta": 2.2, "sale": 3.1, "prova": 7.6, "invito": 12.6 },
-      "titolo": "Reel 2 · Come funziona un ordine, in pratica?",
+      "tempi": {
+        "risposta": 2.2,
+        "sale": 3.1,
+        "prova": 7.6,
+        "invito": 12.6
+      },
+      "titolo": "Reel 2 · Mi arriva un ordine. E adesso, cosa faccio?",
       "rubrica": "Botteghe di alimentari · Piacenza",
-      "domanda": "Come funziona un ordine, in pratica?",
-      "risposta": "Ti arriva un'email.",
-      "sotto": "Lo accetti, prepari il sacchetto. Lo ritiriamo noi, in bici.",
-      "prova": { "immagine": "schermo-passi.jpg", "fuoco": "50% 50%", "etichetta": "Esempio", "altezza": 720 },
+      "domanda": "Mi arriva un ordine. E adesso, cosa faccio?",
+      "risposta": "Lo accetti, con un tasto.",
+      "sotto": "Prepari il sacchetto: lo ritiriamo noi, in bici.",
+      "prova": {
+        "immagine": "schermo-passi.jpg",
+        "fuoco": "50% 50%",
+        "etichetta": "Esempio",
+        "altezza": 720
+      },
       "invito": "Scrivi <b>ENTRO</b> ↓",
       "invito_sotto": "Ti mandiamo il link.",
       "etichetta_ai": "Video creato con l'AI",
       "clip": [
-        { "nome": "banco/vincitrice.mp4", "da": 0.2, "durata": 2.2, "taglio": "basso" },
-        { "nome": "bottega/vincitrice.mp4", "da": 0.4, "durata": 2.6, "taglio": "basso", "zoom": 1.16 },
-        { "nome": "gennaio/vincitrice.mp4", "da": 0.3, "durata": 2.6 },
-        { "nome": "portico/vincitrice.mp4", "da": 0.3, "durata": 2.6 },
-        { "nome": "serranda/vincitrice.mp4", "da": 0.3, "durata": 2.6 },
-        { "fermo": true, "durata": 3.4 }
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.2,
+          "taglio": "basso"
+        },
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.4,
+          "durata": 2.6,
+          "taglio": "basso",
+          "zoom": 1.16
+        },
+        {
+          "nome": "gennaio/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2.6
+        },
+        {
+          "nome": "portico/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2.6
+        },
+        {
+          "nome": "serranda/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2.6
+        },
+        {
+          "fermo": true,
+          "durata": 3.4
+        }
       ],
-      "musica": { "umore": "caldo", "da": 105 },
+      "musica": {
+        "umore": "caldo",
+        "da": 105
+      },
       "didascalia": "Un ordine su MyCity, dal lato della bottega.\n\nTi arriva un'email, e all'inizio ti chiamiamo anche noi. Lo accetti, o dici di no se quel giorno non ce la fai. Prepari il sacchetto: lo ritiriamo noi e lo portiamo in bici. Il lunedì ti facciamo il bonifico di quello che hai venduto con MyCity, meno il 10%.\n\nNiente da installare. Scrivi ENTRO in privato: ti mandiamo il link.",
-      "testo_tiktok": "Come funziona un ordine su MyCity, dal lato della bottega. Scrivi ENTRO in privato.",
+      "testo_tiktok": "Mi arriva un ordine su MyCity: e adesso cosa faccio? Lo accetti, prepari il sacchetto, lo ritiriamo noi. Botteghe di alimentari di Piacenza: scrivi ENTRO in privato.",
       "primo_commento": "Quale passo ti lascia un dubbio? Scrivilo qui.",
       "istruzioni": [
         "La prova è la schermata vera della pagina ordini del negozio (un ordine di prova del 7/11, senza nomi): c'è scritto «Esempio»."
@@ -85,25 +169,61 @@
       "giorno": "2026-12-16",
       "ora": "13:00",
       "durata": 16,
-      "tempi": { "risposta": 2.2, "sale": 3.1, "prova": 7.6, "invito": 12.6 },
+      "tempi": {
+        "risposta": 2.2,
+        "sale": 3.1,
+        "prova": 7.6,
+        "invito": 12.6
+      },
       "titolo": "Reel 3 · Gratis? Allora dov'è la fregatura?",
       "rubrica": "Botteghe di alimentari · Piacenza",
       "domanda": "Gratis? Allora dov'è la fregatura?",
       "risposta": "Eccola.",
       "sotto": "Il 10% su ogni ordine fatto con MyCity, anche dei clienti tuoi.",
-      "prova": { "frase": "Al banco, come sempre: <em>niente</em>." },
+      "prova": {
+        "frase": "Al banco, come sempre: <em>niente</em>."
+      },
       "invito": "Scrivi <b>ENTRO</b> ↓",
       "invito_sotto": "Ti mandiamo il link.",
       "etichetta_ai": "Video creato con l'AI",
       "clip": [
-        { "nome": "bottega/vincitrice.mp4", "da": 0.2, "durata": 2.2, "taglio": "basso" },
-        { "nome": "banco/vincitrice.mp4", "da": 0.2, "durata": 2.6, "taglio": "basso", "zoom": 1.16 },
-        { "nome": "serranda-scende/vincitrice.mp4", "da": 0.3, "durata": 2.6 },
-        { "nome": "gennaio/vincitrice.mp4", "da": 0.3, "durata": 2.6 },
-        { "nome": "serranda-sale/vincitrice.mp4", "da": 0.3, "durata": 2.6 },
-        { "fermo": true, "durata": 3.4 }
+        {
+          "nome": "bottega/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.2,
+          "taglio": "basso"
+        },
+        {
+          "nome": "banco/vincitrice.mp4",
+          "da": 0.2,
+          "durata": 2.6,
+          "taglio": "basso",
+          "zoom": 1.16
+        },
+        {
+          "nome": "serranda-scende/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2.6
+        },
+        {
+          "nome": "gennaio/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2.6
+        },
+        {
+          "nome": "serranda-sale/vincitrice.mp4",
+          "da": 0.3,
+          "durata": 2.6
+        },
+        {
+          "fermo": true,
+          "durata": 3.4
+        }
       ],
-      "musica": { "umore": "caldo", "da": 120 },
+      "musica": {
+        "umore": "caldo",
+        "da": 120
+      },
       "didascalia": "La domanda che ci fanno tutti: «gratis? e dov'è la fregatura?». Eccola, detta chiara.\n\nEntrare e restare su MyCity non costa niente. Paghi il 10% su ogni ordine fatto con MyCity, anche quando a ordinare sono i clienti che hai già, e anche quando passano a ritirare. Quello che vendi al banco come sempre resta tutto tuo.\n\nIl 10% copre la pagina, gli ordini e le consegne. Scrivi ENTRO in privato: ti mandiamo il link.",
       "testo_tiktok": "Gratis? Allora dov'è la fregatura? Eccola: il 10% su ogni ordine fatto con MyCity. Al banco, niente. Scrivi ENTRO in privato.",
       "primo_commento": "Domande sui costi? Scrivile qui: le risposte sono pubbliche, così le leggono tutti.",

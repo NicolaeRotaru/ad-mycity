@@ -52,24 +52,25 @@ Dettagli: flusso «01 · Pubblica contenuti (Instagram + Facebook)» (HP8njF4fXq
 
 ---
 
-### 🔴 #332 — Pubblica il lancio di MyCity: 9 post, 15 storie e 3 reel, dall'8 al 22 dicembre · ⏳ accodata 2026-12-08 01:25 · aggiornata 2026-12-08 13:10 · @content-social
+### 🔴 #332 — Pubblica il lancio di MyCity: 9 post, 15 storie e 3 reel, dall'8 al 22 dicembre · ⏳ accodata 2026-12-08 01:25 · aggiornata 2026-12-08 13:18 · @content-social
 
 **In parole semplici.** Hai chiesto 9 post, 15 storie e 3 reel, e di pubblicarli. Sono tutti montati e li trovi in una pagina sola, con la didascalia da copiare. Il feed esce a pranzo; le storie della rubrica «A serranda giù» ogni sera alle 20:30. Ognuno parla ai titolari delle botteghe di alimentari e finisce con «Scrivi ENTRO».
 
-**Cosa cambia per te.** Esempio: stasera alle 20:00 esce «Le botteghe di Piacenza, dal telefono», alle 20:15 «0 € per entrare, 0 € per restare», alle 20:30 il primo reel e la prima storia. Chi apre il profilo trova già una riga piena della griglia, non un profilo vuoto.
+**Cosa cambia per te.** Esempio: stasera alle 20:00 esce «La tua bottega, anche dal telefono», alle 20:15 «0 € per entrare, 0 € per restare», alle 20:30 il primo reel e la prima storia. Chi apre il profilo trova già una riga piena della griglia, non un profilo vuoto.
 
 **Cosa devi fare tu.**
 1. Guarda la pagina «Lancio social MyCity» (il collegamento è nel messaggio di oggi) e scrivi «ok 332».
 2. Prima delle 20:30: nome, bio e foto dei tre profili, da `consegne/social/mycity/profili-2026-12-08.md`.
 3. Stasera pubblica a mano i quattro pezzi delle 20:00-20:30, oppure programma tutto da Meta Business Suite. TikTok va a mano: i post come carosello di foto, i reel come video.
-4. Dimmi quale storia esce domenica 13: «Quanti clienti mi porta? Non lo promettiamo» oppure la riserva «A gennaio qui non entra nessuno».
+4. Dimmi quale storia esce domenica 13: «Quanti clienti mi porta? Nessuna promessa» oppure la riserva «A gennaio qui non entra nessuno».
+5. Lunedì 21 esce «E i prezzi, chi li mette? Li confermi sempre tu». La versione «Una storia al giorno, gratis» esce al suo posto solo se mi scrivi che la si può promettere: il listino del 5/12 la dà, la regola dei negozi del 7/12 dice «niente contenuti social per i negozi, per ora».
 
-**Cosa non ho verificato.** I pezzi non li ho visti su un telefono vero. Non so se l'adesivo link apre la chat privata di mycity.pc. Una risposta automatica a ENTRO oggi non c'è: rispondi tu col link. Il collaudo indipendente è in `consegne/social/campagne/2027-01-piacenza-accesa/collaudo-pacchetto-lancio-2026-12-08.md`.
+**Cosa non ho verificato.** I pezzi non li ho visti su un telefono vero. Non so se l'adesivo link apre la chat privata di mycity.pc. Una risposta automatica a ENTRO oggi non c'è: rispondi tu col link. Il collaudo indipendente (`consegne/social/campagne/2027-01-piacenza-accesa/collaudo-pacchetto-lancio-2026-12-08.md`) ha trovato 7 difetti gravi: li ho corretti tutti e ho rimontato i pezzi toccati.
 
 Cosa cambia: dal primo giorno chi arriva sul profilo trova una risposta al suo dubbio e un solo gesto da fare, scrivere ENTRO.
 Se va bene: con la card #333 fatta carico io le uscite dal 9 in poi nel calendario automatico; dopo 24 ore ogni storia va nelle «In evidenza»; il 22 dicembre conto i messaggi ENTRO arrivati.
 
-Dettagli: piano `consegne/social/mycity/PARTENZA-2026-12-08.md`. Testi e scalette in `consegne/social/campagne/2027-01-piacenza-accesa/storie-v2/`: `post-partenza.json` (8 post), `carosello-fregatura.json` (il nono), `a-serranda-giu.json` (15 storie e la riserva), `reel-partenza.json` (3 reel). File in `creativi/studio-social/output-v2/mycity/pacchetto-lancio/`, fuori dal deposito. I 3 reel sono nuovi: gli spot A, B e C restano in riserva perché nei testi avevano «Hai un'attività», «ti ordinano online», «una signora ordina da te» ed «Enoteca/Torrefazione» (da correggere nella sessione dei video). `controlla-reel.mjs` verde sui 3 reel: primo taglio 2,2 s, mediana 2,6 s, −14 LUFS.
+Dettagli: piano `consegne/social/mycity/PARTENZA-2026-12-08.md`. Testi e scalette in `consegne/social/campagne/2027-01-piacenza-accesa/storie-v2/`: `post-partenza.json` (8 post), `carosello-fregatura.json` (il nono), `a-serranda-giu.json` (15 storie e le riserve del 13 e del 21), `reel-partenza.json` (3 reel). File in `creativi/studio-social/output-v2/mycity/pacchetto-lancio/`, fuori dal deposito. I 3 reel sono nuovi: gli spot A, B e C restano in riserva perché nei testi avevano «Hai un'attività», «ti ordinano online», «una signora ordina da te» ed «Enoteca/Torrefazione» (da correggere nella sessione dei video). `controlla-reel.mjs` verde sui 3 reel: primo taglio 2,2 s, mediana 2,6 s, −14 LUFS.
 
 ### 🔴 #331 — Quando approvi il primo fattorino, firma la mappa dei rischi e compra le sue protezioni · ⏳ accodata 2026-12-06 23:58 · @rspp
 

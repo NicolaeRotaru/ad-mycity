@@ -13,13 +13,13 @@
       "id": "post-01-chi-siamo",
       "giorno": "2026-12-08",
       "ora": "20:00",
-      "titolo": "Le botteghe di Piacenza, dal telefono",
+      "titolo": "La tua bottega, anche dal telefono",
       "slide": [
         {
           "tipo": "copertina",
           "foto": "foto/bottega.jpg",
           "fuoco": "50% 60%",
-          "gancio": "Le botteghe di Piacenza, <em>dal telefono</em>.",
+          "gancio": "La tua bottega, <em>anche dal telefono</em>.",
           "sotto": "I tuoi clienti possono ordinarti. Tu prepari, le consegne le facciamo noi."
         }
       ],
@@ -129,7 +129,8 @@
           "tipo": "prova",
           "titolo": "Mandi le foto. <em>La pagina la scriviamo noi.</em>",
           "testo": "Prima che esca, la guardi e dici sì.",
-          "immagine": "la-tua-pagina-esempio.jpg"
+          "immagine": "la-tua-pagina-esempio.jpg",
+          "ai_dentro": true
         }
       ],
       "didascalia": "«Non ho tempo di fare la pagina.» Non serve.\n\nTu mandi le foto dal telefono: il banco, i prodotti, la vetrina. La pagina della tua bottega la scriviamo noi. Prima che esca la guardi, e se c'è qualcosa che non va lo cambiamo.\n\nScrivi ENTRO in privato: ti mandiamo il link.",
@@ -179,7 +180,7 @@
       ],
       "didascalia": "Per ora su MyCity entrano solo le botteghe di alimentari di Piacenza: forni e panetterie, macellerie, frutta e verdura, gastronomie, pasticcerie, pescherie e negozi bio.\n\nPartiamo da qui perché è la spesa di tutti i giorni. Le altre attività arrivano più avanti.\n\nHai una di queste botteghe? Scrivi ENTRO in privato: ti mandiamo il link.",
       "testo_tiktok": "Chi può entrare su MyCity adesso? Le botteghe di alimentari di Piacenza. Scrivi ENTRO in privato.",
-      "primo_commento": "Conosci una bottega che dovrebbe esserci? Taggala qui sotto.",
+      "primo_commento": "Hai una di queste botteghe? Scrivi ENTRO in privato: ti mandiamo il link.",
       "da_confermare": [
         "Elenco delle categorie: fatto negozi.ingresso (Nicola, 7/12/2026).",
         "«Le altre attività arrivano più avanti»: il fatto dice «per ora»; nessuna data, e non se ne promette una."

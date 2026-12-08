@@ -57,6 +57,7 @@ async function sovrimpressione(pagina, st, dir) {
   if (spec.prova?.immagine) spec.prova = { ...spec.prova, immagine: pathToFileURL(percorso(spec.prova.immagine)).href };
   const misure = await pagina.evaluate((s) => window.prepara(s), spec);
   for (const k of ['fondo_risposta', 'fondo_sotto', 'fondo_prova']) if (misure[k] > 1300) throw new Error(`${st.id}: ${k} scende fino a ${Math.round(misure[k])} px, oltre la zona sicura (1300)`);
+  if (misure.destra > 1040) throw new Error(`${st.id}: il testo arriva a ${Math.round(misure.destra)} px a destra ed esce dallo schermo (massimo 1040)`); // serranda-06, 8/12: «promettiamo.» arrivava a 1079
   // mai più di 14 parole a schermo insieme (analisi del direttore creativo, 8/12): si conta fase per fase
   const parole = (x) => String(x || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
   const fasi = { 'domanda+risposta': parole(st.domanda) + parole(st.risposta), 'risposta+sotto': parole(st.risposta) + parole(st.sotto),

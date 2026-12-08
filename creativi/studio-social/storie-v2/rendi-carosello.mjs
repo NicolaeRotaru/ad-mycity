@@ -35,15 +35,16 @@ for (const c of pezzi) {
   for (const [i, s] of c.slide.entries()) {
     for (const k of ['foto', 'immagine']) if (s[k] && !existsSync(resolve(BASE, s[k]))) { console.log(`✗ ${c.id} slide ${i + 1}: manca ${s[k]}`); errori++; }
     const spec = { ...s, n: i + 1, tot: c.slide.length, rubrica: s.rubrica ?? c.rubrica, etichetta_ai: c.etichetta_ai, colori: c.colori, marchio: c.marchio, foto: url(s.foto), immagine: url(s.immagine) };
-    const { fondo, cima } = await p.evaluate((x) => window.slide(x), spec);
+    const { fondo, cima, destra } = await p.evaluate((x) => window.slide(x), spec);
     await p.evaluate(() => Promise.all([...document.images].map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))));
     await p.waitForTimeout(150);
     if (fondo > 1255) { console.log(`✗ ${c.id} slide ${i + 1}: il testo scende a ${Math.round(fondo)} px e tocca il piede`); errori++; }
+    if (destra > 1040) { console.log(`✗ ${c.id} slide ${i + 1}: il testo arriva a ${Math.round(destra)} px a destra ed esce dall'immagine`); errori++; }
     if (cima < 120) { console.log(`✗ ${c.id} slide ${i + 1}: il titolo sale a ${Math.round(cima)} px e tocca la rubrica`); errori++; }
     await p.screenshot({ path: join(dir, c.slide.length > 1 ? `slide-${String(i + 1).padStart(2, '0')}.png` : 'post.png') });
   }
   const formato = c.slide.length > 1 ? `carosello ${c.slide.length} slide 1080×1350` : 'post singolo 1080×1350';
-  const conAI = c.slide.some((s) => s.foto);
+  const conAI = c.slide.some((s) => s.foto || s.ai_dentro); // ai_dentro: la schermata nel telefono mostra una foto AI (post-04, collaudo 8/12)
   writeFileSync(join(dir, 'testi.md'), [`# ${c.titolo}`, '', `- **Quando:** ${c.giorno} alle ${c.ora} · **Formato:** ${formato} · **Dove:** Instagram e Facebook (feed)${c.slide.length > 1 ? ', TikTok come carosello foto' : ''}`,
     conAI ? `- **Etichetta AI:** accendi «Informazioni sull'AI»: le foto sono realistiche, create con l'AI. La scritta «${c.etichetta_ai}» è già sulle immagini.` : '- **Etichetta AI:** non serve (nessuna foto AI).',
     '', '## Didascalia', c.didascalia || '—', '', '## Testo per TikTok', c.testo_tiktok || c.didascalia || '—', '', '## Hashtag', (c.hashtag || []).join(' '), '', '## Primo commento', c.primo_commento || '—',
