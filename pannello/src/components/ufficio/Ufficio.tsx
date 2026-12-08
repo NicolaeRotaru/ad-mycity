@@ -24,8 +24,10 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import squadra from "@/lib/ufficio/squadra.json";
-import { costruisciPianta, idStanza, lunghezza, percorso, puntoLungo, type Pianta, type Posto, type Punto, type StanzaPianta } from "@/lib/ufficio/pianta";
+import { chiStaQui, costruisciPianta, idStanza, lunghezza, percorso, puntoLungo, PHI, type Pianta, type Posto, type Punto, type StanzaPianta } from "@/lib/ufficio/pianta";
 import { osservazioni, type Evento, type Osservazione, type SchedaSenior, type StatoSenior, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
+import { chiSaFare, type ProfiloSenior } from "@/lib/ufficio/abilita";
+import { compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
 
 const TILE = 16;
 const S = 1.25; // grandezza degli omini rispetto al quadretto
@@ -34,7 +36,25 @@ const SOSTA = 1.332; // 12 × 111 ms: quanto resta davanti alla porta o all'arch
 const FERMO = 2.109; // 19 × 111 ms: una mossa senza camminata
 const POLL_MS = 60_000;
 
-type DatiApi = DatiUfficio & { quaderni_aggiornati?: string | null };
+type DatiApi = DatiUfficio & { quaderni_aggiornati?: string | null; worker?: { ultimo: string | null; vivo: boolean | null } };
+
+/** Un senior come lo racconta il suo profilo: dal mansionario vero (cervello/genera-squadra-ufficio.mjs). */
+type Profilo = ProfiloSenior & { stanza: string; modello: string | null; rimanda: { per: string; a: string }[] };
+
+/** Il destinatario di un compito: un senior (o l'AD) oppure una stanza intera. */
+type Destinatario = { senior: string } | { stanza: string };
+/** La chiave di una bozza: ogni destinatario ha la sua, così cambiare dipendente non cancella niente. */
+const chiaveDi = (a: Destinatario) => ("senior" in a ? `senior:${a.senior}` : `stanza:${a.stanza}`);
+type Invio = { stato: "pronto" } | { stato: "invio" } | { stato: "ok"; richiesta: string; chi: string } | { stato: "errore"; messaggio: string };
+
+const STATO_COMPITO: Record<string, { parola: string; colore: string }> = {
+  in_attesa: { parola: "In coda", colore: "#e09f3e" },
+  in_corso: { parola: "Ci sta lavorando", colore: "#2a9d8f" },
+  fatto: { parola: "Fatto", colore: "#5aa469" },
+  errore: { parola: "Errore", colore: "#d1495b" },
+  annullato: { parola: "Annullato", colore: "#8d8d99" },
+};
+const MODELLO: Record<string, string> = { opus: "Modello forte: ragiona di più, costa di più", sonnet: "Modello economico: veloce, costa meno" };
 
 const STATI: Record<StatoSenior, { breve: string; lungo: string; colore: string }> = {
   lavora: { breve: "Al lavoro", lungo: "Sta lavorando adesso.", colore: "#2a9d8f" },
@@ -117,8 +137,14 @@ export default function Ufficio() {
   const [dati, setDati] = useState<DatiApi | null>(null);
   const [errore, setErrore] = useState<string | null>(null);
   const [sel, setSel] = useState<Bersaglio>(null);
-  const [zoom, setZoom] = useState(1);
-  const [larghezza, setLarghezza] = useState(0);
+  const [area, setArea] = useState({ w: 0, h: 0 }); // lo spazio della mappa: la pianta ci entra intera
+  const [compiti, setCompiti] = useState<CompitoUfficio[] | null | undefined>(undefined); // undefined = non ancora letti
+  // Una bozza e un invio per ogni destinatario (collaudo del 7/12/2026): prima la bozza era una sola, e
+  // un compito che tornava dalla rete mentre avevi aperto un altro dipendente svuotava la SUA casella.
+  const [bozze, setBozze] = useState<Record<string, string>>({});
+  const [invii, setInvii] = useState<Record<string, Invio>>({});
+  const inVolo = useRef<Set<string>>(new Set());
+  const [copiato, setCopiato] = useState<string | null>(null);
   const [fermo, setFermo] = useState(false);
   const [ordine, setOrdine] = useState<string[] | null>(null); // null = per squadra (organigramma)
   const [cerca, setCerca] = useState("");
@@ -130,18 +156,44 @@ export default function Ufficio() {
     const pos = new Map(ordine.map((t, i) => [t, i]));
     return [...squadra.stanze].sort((a, b) => (pos.get(a.titolo) ?? 99) - (pos.get(b.titolo) ?? 99));
   }, [ordine]);
-  const pianta = useMemo<Pianta>(() => costruisciPianta(squadreOrdinate), [squadreOrdinate]);
+  // La forma dello schermo, a passi di un decimo: la pianta si ridispone solo quando cambia davvero.
+  const rapporto = area.w && area.h ? Math.round((area.w / area.h) * 10) / 10 : PHI;
+  const pianta = useMemo<Pianta>(() => costruisciPianta(squadreOrdinate, rapporto), [squadreOrdinate, rapporto]);
 
   const info = useMemo(() => {
-    const m = new Map<string, { stanza: string; descrizione: string }>();
-    for (const s of squadra.stanze) for (const x of s.membri) m.set(x.nome, { stanza: s.titolo, descrizione: x.descrizione });
-    m.set("AD", { stanza: "Direzione", descrizione: "L'AD digitale: dirige la squadra, fa girare il worker e ti porta le decisioni da firmare." });
+    const m = new Map<string, Profilo>();
+    for (const s of squadra.stanze) for (const x of s.membri) m.set(x.nome, { ...x, stanza: s.titolo, modello: x.modello ?? null });
+    m.set("AD", {
+      nome: "AD",
+      stanza: "Direzione",
+      descrizione: "L'AD digitale: dirige la squadra, sceglie a chi dare ogni lavoro e ti porta le decisioni da firmare.",
+      modello: null,
+      sa_fare: ["scegliere il senior giusto per ogni lavoro", "dividere un lavoro grande fra più senior", "controllare i risultati e riportarteli"],
+      richieste: ["non so a chi darlo: scegli tu", "fai un giro e dimmi cosa resta da fare"],
+      rimanda: [],
+    });
     return m;
   }, []);
+  const profili = useMemo(() => [...info.values()], [info]);
+
+  // «Cosa ti serve?»: chi lo sa fare, dal più adatto. Gli stessi si accendono sulla mappa.
+  const candidati = useMemo(() => (cerca.trim().length >= 2 ? chiSaFare(cerca, profili, 5) : []), [cerca, profili]);
+  const evidenzia = useMemo(() => (candidati.length ? new Set(candidati.map((c) => c.nome)) : null), [candidati]);
+  // Sul computer «Chi lo sa fare» sta in cima alla colonna accanto alla mappa: quando cambia la ricerca si
+  // torna in cima, se no restava nascosto sopra un profilo aperto più in basso.
+  useEffect(() => {
+    if (candidati.length) colonnaRef.current?.scrollTo({ top: 0 });
+  }, [candidati]);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const contRef = useRef<HTMLDivElement | null>(null);
   const schedaRef = useRef<HTMLDivElement | null>(null);
+  // Quando la pagina è saltata al profilo: per un attimo i tocchi sul profilo non contano (vedi toccoInPausa).
+  const saltoRef = useRef(0);
+  // La casella riempita da un compito pronto: «Affida» aspetta un attimo, e il testo scritto a mano si può riavere.
+  const [prontoAppena, setProntoAppena] = useState<{ k: string; da: number } | null>(null);
+  const [tolto, setTolto] = useState<Record<string, string>>({});
+  const colonnaRef = useRef<HTMLDivElement | null>(null);
   const statico = useRef<HTMLCanvasElement | null>(null);
   const datiRef = useRef<DatiApi | null>(null);
   const selRef = useRef<Bersaglio>(null);
@@ -151,6 +203,8 @@ export default function Ufficio() {
   const scalaRef = useRef(0);
   const filtroRef = useRef<StatoSenior | null>(null);
   filtroRef.current = filtro;
+  const evidenziaRef = useRef<Set<string> | null>(null);
+  evidenziaRef.current = evidenzia;
   datiRef.current = dati;
   selRef.current = sel;
 
@@ -169,11 +223,26 @@ export default function Ufficio() {
     }
   }, []);
 
+  const caricaCompiti = useCallback(async () => {
+    try {
+      const r = await fetch("/api/ufficio/compito", { cache: "no-store" });
+      const j = await r.json();
+      setCompiti(r.ok && Array.isArray(j?.compiti) ? j.compiti : null);
+    } catch {
+      setCompiti(null);
+    }
+  }, []);
+
   useEffect(() => {
     carica();
-    const id = setInterval(() => document.visibilityState === "visible" && carica(), POLL_MS);
+    caricaCompiti();
+    const id = setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      carica();
+      caricaCompiti();
+    }, POLL_MS);
     return () => clearInterval(id);
-  }, [carica]);
+  }, [carica, caricaCompiti]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -183,13 +252,36 @@ export default function Ufficio() {
     return () => mq.removeEventListener("change", su);
   }, []);
 
+  // Lo spazio della mappa: tutta la larghezza, e l'altezza che resta sotto la barra, misurata davvero.
+  // Niente ingrandimento (Nicola, 7/12/2026: «posso vedere tutti i dipendenti, eliminando + e −»).
+  // Prima l'altezza supponeva 144 px sopra la mappa, ma sul computer sono circa 300: la parte bassa
+  // finiva sotto il bordo. Se sopra c'è troppo (il telefono), la mappa prende uno schermo intero e
+  // si vede tutta appena ci si arriva.
+  const misura = useCallback(() => {
+    const el = contRef.current;
+    if (!el) return;
+    const alto = window.innerHeight;
+    const sopra = el.getBoundingClientRect().top + window.scrollY;
+    const sotto = alto - sopra - 13;
+    // Sul computer basso (1280×720) restano circa 376 px: la mappa è più piccola ma si vede tutta senza scorrere.
+    const h = sotto >= 300 ? sotto : alto - 21;
+    setArea((a) => {
+      const nuova = { w: Math.round(el.clientWidth), h: Math.round(Math.min(Math.max(h, 300), 1100)) };
+      return a.w === nuova.w && a.h === nuova.h ? a : nuova;
+    });
+  }, []);
   useEffect(() => {
     const el = contRef.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setLarghezza(e.contentRect.width));
+    const ro = new ResizeObserver(misura);
     ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
+    window.addEventListener("resize", misura);
+    misura();
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", misura);
+    };
+  }, [misura]);
 
   useEffect(() => {
     const esc = (e: KeyboardEvent) => {
@@ -237,10 +329,11 @@ export default function Ufficio() {
   );
 
   // ── misure ────────────────────────────────────────────────────────────────────────────────────
+  // La scala che fa entrare la pianta intera, in larghezza e in altezza.
   const scala = useMemo(() => {
-    if (!larghezza) return 0;
-    return Math.max(larghezza / (pianta.w * TILE), 9 / TILE) * zoom; // sotto 9 px a quadretto non si legge
-  }, [larghezza, pianta.w, zoom]);
+    if (!area.w || !area.h) return 0;
+    return Math.min(area.w / (pianta.w * TILE), area.h / (pianta.h * TILE));
+  }, [area, pianta.w, pianta.h]);
   scalaRef.current = scala;
   const cssW = Math.round(pianta.w * TILE * scala);
   const cssH = Math.round(pianta.h * TILE * scala);
@@ -341,7 +434,7 @@ export default function Ufficio() {
             }
           }
         }
-        const chiave = [datiRef.current, selRef.current, hoverRef.current, filtroRef.current, notte, fondo, c.width, r?.indice, r?.pausa];
+        const chiave = [datiRef.current, selRef.current, hoverRef.current, filtroRef.current, evidenziaRef.current, notte, fondo, c.width, r?.indice, r?.pausa];
         const cambiato = chiave.length !== ultimaChiave.length || chiave.some((v, i) => v !== ultimaChiave[i]);
         const ogni = fermo ? Infinity : r && !r.pausa ? 0 : 33;
         if (cambiato || ora - ultimoDisegno >= ogni) {
@@ -358,6 +451,7 @@ export default function Ufficio() {
           notte,
           conti: contiRef.current,
           filtro: filtroRef.current,
+          evidenzia: evidenziaRef.current,
           fondo,
         });
         }
@@ -375,16 +469,12 @@ export default function Ufficio() {
     const box = c.getBoundingClientRect();
     const x = ((ev.clientX - box.left) / box.width) * pianta.w;
     const y = ((ev.clientY - box.top) / box.height) * pianta.h;
-    let migliore: { nome: string; d: number } | null = null;
-    for (const [nome, p] of posizioniRef.current) {
-      const d = Math.hypot(p.x - x, p.y - 0.7 * S - y);
-      if (d < 0.95 * S && (!migliore || d < migliore.d)) migliore = { nome, d };
-    }
-    if (migliore) return { tipo: "senior", nome: migliore.nome };
-    for (const [nome, posto] of Object.entries(pianta.posti)) {
-      const s = posto.scrivania;
-      if (x >= s.x - 0.3 && x <= s.x + s.w + 0.3 && y >= s.y - 0.3 && y <= posto.sedia.y + 0.7) return { tipo: "senior", nome };
-    }
+    // Il raggio del tocco è almeno 14 px veri sullo schermo, non solo «un omino»: sul telefono un omino è
+    // alto 9-10 px, e un dito spostato di 8 px lo mancava quasi sempre (collaudo del 7/12/2026: 3 su 132).
+    // Vince il più vicino fra tutti i posti, sedie vuote comprese (chiStaQui, provata in ufficio-pianta.test).
+    const pxPerQuadretto = (box.width / Math.max(1, pianta.w)) || 1;
+    const nome = chiStaQui(x, y, pianta.posti, posizioniRef.current, Math.max(0.95 * S, 14 / pxPerQuadretto), 0.7 * S);
+    if (nome) return { tipo: "senior", nome };
     const st = pianta.stanze.find((s) => x >= s.x && x <= s.x + s.w && y >= s.y && y <= s.y + s.h);
     return st && st.tipo === "squadra" ? { tipo: "stanza", id: st.id } : null;
   };
@@ -394,27 +484,80 @@ export default function Ufficio() {
     requestAnimationFrame(() => {
       const el = schedaRef.current;
       if (!el) return;
+      saltoRef.current = Date.now();
       el.scrollIntoView({ block: "nearest", behavior: fermo ? "auto" : "smooth" });
       el.focus({ preventScroll: true });
     });
 
-  const vaiA = (nome: string) => {
-    setSel({ tipo: "senior", nome });
+  /**
+   * Apre un profilo o una stanza. La bozza di ognuno resta sua: tornando da lui la ritrovi. Un testo che
+   * arriva dalla ricerca («Cosa ti serve?») entra nella casella solo se è vuota, mai sopra quello che hai scritto.
+   */
+  const scegli = (b: Bersaglio, testo = "") => {
+    setSel(b);
+    setCopiato(null);
+    if (!b || !testo) return;
+    const k = b.tipo === "senior" ? chiaveDi({ senior: b.nome }) : chiaveDi({ stanza: pianta.stanze.find((s) => s.id === b.id)?.titolo ?? b.id });
+    setBozze((m) => (m[k]?.trim() ? m : { ...m, [k]: testo }));
+  };
+
+  // La pianta entra tutta nello schermo: scegliere qualcuno non sposta più la mappa, apre il suo profilo.
+  const vaiA = (nome: string, testo = "") => {
+    if (!info.has(nome)) return;
+    scegli({ tipo: "senior", nome }, testo);
     mostraScheda();
-    const p = posizioniRef.current.get(nome) ?? pianta.posti[nome]?.seduto;
-    const el = contRef.current;
-    if (!p || !el) return;
-    el.scrollTo({ left: p.x * TILE * scala - el.clientWidth / 2, top: p.y * TILE * scala - el.clientHeight / 2, behavior: fermo ? "auto" : "smooth" });
   };
 
   const vaiAStanza = (titolo: string) => {
     const id = idStanza(titolo);
-    const st = pianta.stanze.find((s) => s.id === id);
-    if (!st) return;
-    setSel({ tipo: "stanza", id });
+    if (!pianta.stanze.some((s) => s.id === id)) return;
+    scegli({ tipo: "stanza", id });
     mostraScheda();
-    const el = contRef.current;
-    if (el) el.scrollTo({ left: st.x * TILE * scala - 13, top: st.y * TILE * scala - 13, behavior: fermo ? "auto" : "smooth" });
+  };
+
+  // Il compito parte per CHI era aperto quando hai premuto: la risposta torna nella sua casella, anche se
+  // intanto ne hai aperto un altro.
+  const affida = async (a: Destinatario) => {
+    const k = chiaveDi(a);
+    const testo = (bozze[k] ?? "").trim();
+    if (testo.length < 3 || inVolo.current.has(k)) return;
+    if (prontoAppena?.k === k && toccoInPausa(Date.now(), prontoAppena.da)) return;
+    inVolo.current.add(k);
+    const metti = (i: Invio) => setInvii((m) => ({ ...m, [k]: i }));
+    metti({ stato: "invio" });
+    setCopiato(null);
+    try {
+      const r = await fetch("/api/ufficio/compito", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...a, testo }),
+      });
+      const j = await r.json().catch(() => null);
+      if (!r.ok || !j?.ok) {
+        metti({ stato: "errore", messaggio: j?.error || `Il Pannello ha risposto ${r.status}: il compito non è partito.` });
+        return;
+      }
+      metti({ stato: "ok", richiesta: String(j.richiesta || ""), chi: "senior" in a ? a.senior : a.stanza });
+      // Si svuota solo se nel frattempo non hai scritto altro nella stessa casella.
+      setBozze((m) => ((m[k] ?? "").trim() === testo ? { ...m, [k]: "" } : m));
+      setTolto((m) => (k in m ? Object.fromEntries(Object.entries(m).filter(([x]) => x !== k)) : m));
+      caricaCompiti();
+      carica();
+    } catch {
+      metti({ stato: "errore", messaggio: "Non ho raggiunto il Pannello: il compito non è partito. Riprova." });
+    } finally {
+      inVolo.current.delete(k);
+    }
+  };
+
+  const annullaCompito = async (id: string) => {
+    try {
+      const r = await fetch("/api/lavori/annulla", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
+      const j = await r.json().catch(() => null);
+      if (!r.ok || !j?.ok) window.alert(j?.error || "Non sono riuscito ad annullarlo.");
+    } finally {
+      caricaCompiti();
+    }
   };
 
   const disponiPerAttivita = () => {
@@ -430,14 +573,241 @@ export default function Ufficio() {
   const adesso = dati ? Date.parse(dati.ora) : 0;
   const mossaOra = replayUi.attivo && replayRef.current ? replayRef.current.mosse[replayUi.indice]?.e : null;
   const fontiSpente = dati ? Object.entries(dati.fonti).filter(([, v]) => !v).map(([k]) => k) : [];
+  // Quello che sta sopra la mappa cambia altezza quando arrivano i dati, quando una fonte si spegne o
+  // quando si apre «Chi lo sa fare» sul telefono: allora si rimisura lo spazio che resta.
+  const sopraLaMappa = `${dati ? 1 : 0}|${errore ? 1 : 0}|${fontiSpente.join(",")}|${cerca.trim().length >= 2 ? candidati.length : -1}`;
+  useEffect(() => {
+    misura();
+  }, [misura, sopraLaMappa]);
   const oraRoma = dati ? partiRoma(new Date(dati.ora)) : null;
 
   const riassunto = dati
     ? `Pianta dell'ufficio con ${dati.senior.length} posti. ${ORDINE_STATI.map((s) => `${STATI[s].breve}: ${conteggi[s]}`).join(". ")}. Lavori fermi in coda: ${dati.fonti.lavori && dati.coda.in_attesa != null ? dati.coda.in_attesa : "non letti"}.`
     : "Pianta dell'ufficio in caricamento";
 
+  const profiloSel = scheda ? info.get(scheda.nome) ?? null : null;
+  const worker = dati?.worker;
+  const compitiDi = (chi: string) => (compiti ?? []).filter((c) => c.chi === chi).slice(0, 5);
+  const giorniWorker = worker?.ultimo && adesso ? giorniFa(worker.ultimo, adesso) : null;
+  // Il worker scarta i lavori rimasti in coda più di 2 giorni (worker.sh, SOGLIA_ABBANDONO_MIN = 2880 minuti):
+  // «aspetta finché non lo riaccendi» non è vero per sempre, e va detto.
+  const DUE_GIORNI = "Se resta in coda più di 2 giorni, alla ripartenza il worker lo chiude senza farlo: allora ridallo.";
+  const fraseWorker =
+    worker?.vivo === false
+      ? `Il worker è spento${worker.ultimo ? ` dal ${quando(worker.ultimo)}${giorniWorker != null && giorniWorker >= 1 ? `, ${giorniWorker} ${giorniWorker === 1 ? "giorno" : "giorni"} fa` : ""}` : ""}: i compiti entrano in coda ma nessuno li prende finché non lo riaccendi. ${DUE_GIORNI}`
+      : dati && worker?.vivo == null
+        ? "Non so se il worker è acceso: non riesco a leggere il suo segnale di vita. Il compito entra in coda lo stesso."
+        : null;
+
+  /** La casella per dare un compito: a un senior, all'AD o a una stanza intera. */
+  const boxCompito = (a: Destinatario, nome: string, idee: string[]) => {
+    const k = chiaveDi(a);
+    const bozza = bozze[k] ?? "";
+    const invio = invii[k] ?? { stato: "pronto" };
+    const pronte = ideePronte(idee, 5);
+    const daFinire = compitoDaFinire(bozza, pronte);
+    const inPausa = prontoAppena?.k === k;
+    const primaDelPronto = tolto[k];
+    const scrivi = (testo: string) => {
+      setBozze((m) => ({ ...m, [k]: testo }));
+      if (invio.stato !== "invio") setInvii((m) => ({ ...m, [k]: { stato: "pronto" } }));
+    };
+    const scriviAMano = (testo: string) => {
+      scrivi(testo);
+      if (primaDelPronto != null) setTolto((m) => Object.fromEntries(Object.entries(m).filter(([x]) => x !== k)));
+    };
+    return (
+    <form
+      className="surface-muted p-[13px] space-y-[8px]"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!daFinire && !inPausa) affida(a);
+      }}
+    >
+      <label className="block text-[13px] font-semibold" htmlFor="ufficio-compito">
+        {"stanza" in a ? `Dai un compito alla squadra ${nome}` : `Dai un compito a ${nome}`}
+      </label>
+      <textarea
+        id="ufficio-compito"
+        value={bozza}
+        onChange={(e) => scriviAMano(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+            e.preventDefault();
+            if (!daFinire && !inPausa) affida(a);
+          }
+          // Esc nella casella non chiude il profilo: chi scrive non deve perdere il posto.
+          if (e.key === "Escape") e.stopPropagation();
+        }}
+        rows={3}
+        maxLength={MAX_TESTO}
+        placeholder={"stanza" in a ? "Cosa deve fare la squadra? L'AD lo divide fra chi serve." : `Cosa deve fare ${nome}? Scrivilo come lo diresti a voce.`}
+        className="w-full rounded-lg border border-black/15 bg-white text-sm px-3 py-2 leading-snug"
+      />
+      {idee.length > 0 && (
+        <div className="flex flex-wrap gap-1.5" aria-label="Compiti pronti: tocca per scriverlo nella casella">
+          {pronte.map((x) => (
+            <button
+              key={x.etichetta}
+              type="button"
+              onClick={(e) => {
+                // Quello che avevi scritto a mano non sparisce: resta da riprendere con un tocco.
+                const scritto = bozza.trim();
+                if (scritto && !pronte.some((p) => p.testo.trim() === scritto) && scritto !== (primaDelPronto ?? "").trim())
+                  setTolto((m) => ({ ...m, [k]: bozza }));
+                scrivi(x.testo);
+                const da = Date.now();
+                setProntoAppena({ k, da });
+                window.setTimeout(() => setProntoAppena((p) => (p?.da === da ? null : p)), PAUSA_TOCCHI_MS + 30);
+                // Un compito da finire («Accordo con …») lascia il cursore in fondo, pronto a scrivere.
+                const casella = e.currentTarget.form?.querySelector("textarea");
+                requestAnimationFrame(() => {
+                  casella?.focus();
+                  casella?.setSelectionRange(x.testo.length, x.testo.length);
+                });
+              }}
+              className="rounded-full border border-black/15 bg-white px-2.5 py-0.5 text-xs text-black/75 hover:border-black/40"
+            >
+              {x.etichetta}
+            </button>
+          ))}
+        </div>
+      )}
+      {primaDelPronto != null && (
+        <button type="button" className="text-xs font-medium text-black/70 hover:underline" onClick={() => scriviAMano(primaDelPronto)}>
+          ↩ Rimetti quello che avevi scritto
+        </button>
+      )}
+      <div className="flex items-center gap-2">
+        <button
+          type="submit"
+          disabled={bozza.trim().length < 3 || daFinire || inPausa || invio.stato === "invio"}
+          className="rounded-lg bg-brand text-white text-sm font-medium px-3 py-1.5 hover:bg-brand-dark disabled:opacity-50"
+        >
+          {invio.stato === "invio" ? "Lo metto in coda…" : "stanza" in a ? "Affida alla squadra" : `Affida a ${nome}`}
+        </button>
+        <span className="text-xs text-black/50">{daFinire ? "Finisci la frase, poi mandalo" : "Ctrl+Invio per mandarlo"}</span>
+      </div>
+      {invio.stato === "errore" && <p className="text-sm text-[#b23a48]">{invio.messaggio}</p>}
+      {invio.stato === "ok" && (
+        <div className="text-sm space-y-1" aria-live="polite">
+          <p className="font-medium text-[#3d7a47]">Fatto: il compito è in coda.</p>
+          {worker?.vivo ? (
+            <p className="text-black/65">
+              {"senior" in a && a.senior !== "AD"
+                ? `Il worker lo prende fra pochi minuti: vedrai ${nome} mettersi al lavoro sulla mappa.`
+                : "Il worker lo prende fra pochi minuti: vedrai l'AD mettersi al lavoro e passarlo a chi serve."}
+            </p>
+          ) : (
+            <>
+              <p className="text-black/65">
+                {worker?.vivo === false
+                  ? `Ma il worker è spento: finché non lo riaccendi, il compito aspetta. ${DUE_GIORNI} Se lo vuoi adesso, copialo e incollalo in una sessione di Claude Code.`
+                  : "Non so se il worker è acceso. Se lo vuoi adesso, copialo e incollalo in una sessione di Claude Code."}
+              </p>
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(testoPerSessione(invio.richiesta));
+                    setCopiato(k);
+                  } catch {
+                    window.prompt("Copia il compito:", testoPerSessione(invio.richiesta));
+                  }
+                }}
+                className="rounded-lg border border-black/15 bg-white text-sm px-3 py-1"
+              >
+                {copiato === k ? "Copiato" : "Copia il compito per una sessione"}
+              </button>
+            </>
+          )}
+        </div>
+      )}
+      {invio.stato !== "ok" && fraseWorker && <p className="text-xs text-[#9a5b13]">{fraseWorker}</p>}
+    </form>
+    );
+  };
+
+  /** I compiti dati dall'ufficio, col loro stato e l'inizio del risultato. */
+  const elencoCompiti = (lista: CompitoUfficio[], titolo: string, conChi = false) =>
+    lista.length > 0 && (
+      <div>
+        <h3 className="text-[13px] font-semibold">{titolo}</h3>
+        <ul className="mt-1 space-y-[8px] text-sm">
+          {lista.map((c) => {
+            const st = STATO_COMPITO[c.stato] ?? { parola: c.stato, colore: "#8d8d99" };
+            return (
+              <li key={c.id} className="leading-snug">
+                <div className="flex flex-wrap items-center gap-x-2 text-xs text-black/55">
+                  <span className="inline-flex items-center gap-1 font-medium" style={{ color: st.colore }}>
+                    <span aria-hidden className="inline-block w-2 h-2 rounded-full" style={{ background: st.colore }} />
+                    {st.parola}
+                  </span>
+                  <span>{quando(c.creato)}</span>
+                  {conChi && (
+                    <button type="button" className="font-medium text-black/75 hover:underline" onClick={() => (c.squadra ? vaiAStanza(c.chi) : vaiA(c.chi))}>
+                      {c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)}
+                    </button>
+                  )}
+                  {c.stato === "in_attesa" && (
+                    <button type="button" onClick={() => annullaCompito(c.id)} className="ml-auto text-black/55 hover:text-black underline">
+                      Annulla
+                    </button>
+                  )}
+                </div>
+                <div className="line-clamp-2 break-words">{c.testo}</div>
+                {c.esito && <div className="mt-0.5 text-black/60 line-clamp-3 break-words">{c.esito}</div>}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    );
+
+  /** «Chi lo sa fare»: sul computer sta nella colonna accanto alla mappa, così la mappa non si sposta. */
+  const boxCandidati = (
+    <section aria-label="Chi lo sa fare" aria-live="polite" className="surface-muted p-[13px] mb-[8px] text-sm">
+            {candidati.length ? (
+              <>
+                <div className="text-xs text-black/55 mb-1">Chi lo sa fare: sulla mappa si accendono solo loro. Tocca un nome per dargli il compito.</div>
+                <ul className="space-y-1">
+                  {candidati.map((c) => (
+                    <li key={c.nome} className="flex flex-wrap items-baseline gap-x-2">
+                      <button type="button" className="font-semibold hover:underline" onClick={() => vaiA(c.nome, cerca.trim())}>
+                        {nomeDi(c.nome)}
+                      </button>
+                      <span className="text-xs text-black/50">{info.get(c.nome)?.stanza}</span>
+                      <span className="text-black/65 min-w-0 truncate">«{c.perche}»</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <div className="text-black/65">Nessun senior ha queste parole nel suo mansionario.</div>
+            )}
+            <button type="button" onClick={() => vaiA("AD", cerca.trim())} className="mt-[8px] text-sm font-medium hover:underline">
+              Non sai a chi darlo? Dallo all&apos;AD: sceglie lui →
+            </button>
+    </section>
+  );
+
   const pannelloScheda = (scheda || stanzaSel) && (
-    <div ref={schedaRef} tabIndex={-1} aria-live="polite" className="card p-[21px] space-y-[8px] lg:shadow-hover outline-none focus-visible:ring-2 focus-visible:ring-brand">
+    <div
+      ref={schedaRef}
+      tabIndex={-1}
+      aria-live="polite"
+      className="card p-[21px] space-y-[8px] lg:shadow-hover outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      // Il profilo è appena arrivato sotto il dito: il tocco era per la mappa, non per lui.
+      onMouseDownCapture={(e) => {
+        if (toccoInPausa(Date.now(), saltoRef.current)) e.preventDefault();
+      }}
+      onClickCapture={(e) => {
+        if (toccoInPausa(Date.now(), saltoRef.current)) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+    >
       {scheda && (
         <>
           <div className="flex items-start gap-[8px]">
@@ -445,7 +815,7 @@ export default function Ufficio() {
               <div className="text-xs text-black/55">{info.get(scheda.nome)?.stanza}</div>
               <h2 className="text-[20px] font-bold tracking-tight break-words">{nomeDi(scheda.nome)}</h2>
             </div>
-            <button type="button" onClick={() => setSel(null)} className="ml-auto text-xs text-black/55 hover:text-black">
+            <button type="button" onClick={() => scegli(null)} className="ml-auto text-xs text-black/55 hover:text-black">
               Chiudi
             </button>
           </div>
@@ -454,7 +824,41 @@ export default function Ufficio() {
             {STATI[scheda.stato].breve}
           </div>
           <p className="text-sm text-black/70">{STATI[scheda.stato].lungo}</p>
-          {info.get(scheda.nome)?.descrizione && <p className="text-sm text-black/60">{info.get(scheda.nome)?.descrizione}</p>}
+          {profiloSel?.descrizione && <p className="text-sm text-black/60">{profiloSel.descrizione}</p>}
+          {profiloSel?.modello && MODELLO[profiloSel.modello] && <p className="text-xs text-black/55">{MODELLO[profiloSel.modello]}.</p>}
+
+          {boxCompito({ senior: scheda.nome }, nomeDi(scheda.nome), profiloSel?.richieste ?? [])}
+
+          {!!profiloSel?.sa_fare?.length && (
+            <div>
+              <h3 className="text-[13px] font-semibold">Cosa sa fare</h3>
+              <ul className="mt-1 space-y-0.5 text-sm text-black/75 list-disc pl-[21px]">
+                {profiloSel.sa_fare.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {!!profiloSel?.rimanda.length && (
+            <div>
+              <h3 className="text-[13px] font-semibold">Per altre cose, chiedi a</h3>
+              <ul className="mt-1 space-y-0.5 text-sm">
+                {profiloSel.rimanda.map((r) => (
+                  <li key={r.a} className="leading-snug">
+                    <span className="text-black/60">{r.per}:</span>{" "}
+                    <button type="button" className="font-medium hover:underline" onClick={() => vaiA(r.a)}>
+                      {r.a}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {compiti === null ? (
+            <p className="text-sm text-black/55">Non riesco a leggere i suoi compiti: la coda non risponde.</p>
+          ) : (
+            elencoCompiti(compitiDi(scheda.nome), "I suoi compiti")
+          )}
           {scheda.ultima ? (
             <div className="surface-muted p-[13px] text-sm">
               <div className="text-xs text-black/55">
@@ -480,7 +884,7 @@ export default function Ufficio() {
               <div className="text-xs text-black/55">Stanza</div>
               <h2 className="text-[20px] font-bold tracking-tight">{stanzaSel.titolo}</h2>
             </div>
-            <button type="button" onClick={() => setSel(null)} className="ml-auto text-xs text-black/55 hover:text-black">
+            <button type="button" onClick={() => scegli(null)} className="ml-auto text-xs text-black/55 hover:text-black">
               Chiudi
             </button>
           </div>
@@ -494,6 +898,12 @@ export default function Ufficio() {
               </p>
             );
           })()}
+          {boxCompito({ stanza: stanzaSel.titolo }, stanzaSel.titolo, [])}
+          {compiti === null ? (
+            <p className="text-sm text-black/55">Non riesco a leggere i compiti della squadra: la coda non risponde.</p>
+          ) : (
+            elencoCompiti(compiti?.filter((c) => c.squadra && c.chi === stanzaSel.titolo).slice(0, 5) ?? [], "I compiti della squadra")
+          )}
           <ul className="space-y-1 text-sm">
             {stanzaSel.membri.map((n) => {
               const s = perNome.get(n);
@@ -516,6 +926,35 @@ export default function Ufficio() {
     </div>
   );
 
+  const pannelloCompiti = (
+    <div className="card p-[21px] space-y-[13px]">
+      <div>
+        <h2 className="text-[17px] font-bold tracking-tight">Dai un compito</h2>
+        <p className="text-sm text-black/65 mt-1">
+          Tocca un omino o una stanza sulla mappa, oppure scrivi in alto cosa ti serve: ti dico chi lo sa fare. Nel profilo trovi cosa sa
+          fare ognuno e i compiti già pronti da affidare.
+        </p>
+      </div>
+      {fraseWorker ? (
+        <p className="text-sm text-[#9a5b13] surface-muted p-[13px]">{fraseWorker}</p>
+      ) : worker?.vivo ? (
+        <p className="text-sm text-[#3d7a47]">Il worker è acceso: i compiti partono fra pochi minuti.</p>
+      ) : null}
+      <button type="button" onClick={() => vaiA("AD")} className="text-sm font-medium hover:underline">
+        Non sai a chi darlo? Dallo all&apos;AD →
+      </button>
+      {compiti === null ? (
+        <p className="text-sm text-black/55">Non riesco a leggere i compiti già dati: la coda non risponde.</p>
+      ) : compiti === undefined ? (
+        <p className="text-sm text-black/55">Carico i compiti già dati…</p>
+      ) : compiti.length ? (
+        elencoCompiti(compiti.slice(0, 13), "I compiti che hai dato", true)
+      ) : (
+        <p className="text-sm text-black/55">Non hai ancora dato compiti dall&apos;ufficio.</p>
+      )}
+    </div>
+  );
+
   return (
     <div className="mx-auto max-w-[1597px] px-[13px] sm:px-[21px] py-[21px] space-y-[21px]">
       <header className="flex flex-wrap items-end gap-[13px]">
@@ -525,8 +964,8 @@ export default function Ufficio() {
           </Link>
           <h1 className="text-[26px] font-bold tracking-tight leading-tight">L&apos;ufficio della squadra</h1>
           <p className="text-sm text-black/60 max-w-[610px]">
-            Ogni omino è un senior. Si muove solo quando i dati dicono che ha fatto qualcosa: chi è fermo dorme alla scrivania, chi
-            non ha mai lavorato ha la sedia vuota.
+            Ogni omino è un senior, e la pianta li mostra tutti. Si muove solo quando i dati dicono che ha fatto qualcosa. Tocca
+            qualcuno per vedere cosa sa fare e dargli un compito.
           </p>
         </div>
         <div className="ml-auto text-xs text-black/55 text-right">
@@ -563,20 +1002,6 @@ export default function Ufficio() {
             <div className="kpi-tile-label">Lavori fermi in coda</div>
             <div className={`kpi-tile-value ${dati.fonti.lavori && dati.coda.in_attesa != null ? "" : "kpi-tile-value-off"}`}>{dati.fonti.lavori && dati.coda.in_attesa != null ? dati.coda.in_attesa : "non letti"}</div>
           </div>
-        </section>
-      )}
-
-      {frasi.length > 0 && (
-        <section aria-label="Cosa dice l'ufficio" className="grid gap-[8px] sm:grid-cols-2 xl:grid-cols-3">
-          {frasi.map((f, i) => (
-            <div key={i} className="surface-muted p-[13px] border-l-4" style={{ borderLeftColor: TONI[f.tono].colore }}>
-              <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: TONI[f.tono].colore }}>
-                {TONI[f.tono].parola}
-              </div>
-              <div className="text-sm font-semibold leading-snug mt-0.5">{f.titolo}</div>
-              <div className="text-sm text-black/60 mt-1 leading-snug">{f.dettaglio}</div>
-            </div>
-          ))}
         </section>
       )}
 
@@ -643,40 +1068,57 @@ export default function Ufficio() {
             value={cerca}
             onChange={(e) => {
               setCerca(e.target.value);
+              // Apre il profilo solo se il nome è stato SCELTO dall'elenco, non mentre lo scrivi: «seo per il
+              // fornaio» apriva seo alla terza lettera (collaudo del 7/12/2026).
               const n = e.target.value.trim();
-              if (TUTTI_I_NOMI.includes(n)) vaiA(n);
+              const scelto = (e.nativeEvent as InputEvent).inputType === "insertReplacementText" || !(e.nativeEvent as InputEvent).inputType;
+              if (scelto && TUTTI_I_NOMI.includes(n)) vaiA(n);
             }}
-            placeholder="Cerca un senior"
-            aria-label="Cerca un senior"
-            className="rounded-lg border border-black/10 bg-transparent text-sm px-3 py-1.5 w-[180px]"
+            onKeyDown={(e) => {
+              const n = cerca.trim();
+              if (e.key === "Enter" && TUTTI_I_NOMI.includes(n)) {
+                e.preventDefault();
+                vaiA(n);
+              }
+            }}
+            placeholder="Cosa ti serve? Es. un reel, il bando, i numeri della settimana"
+            aria-label="Cosa ti serve? Ti dico chi lo sa fare"
+            className="rounded-lg border border-black/15 bg-white text-sm px-3 py-1.5 min-w-[233px] flex-1"
           />
           <datalist id="ufficio-nomi">
             {TUTTI_I_NOMI.map((n) => (
               <option key={n} value={n} />
             ))}
           </datalist>
-
-          <div className="ml-auto flex items-center gap-1" role="group" aria-label="Ingrandimento">
-            <button type="button" aria-label="Rimpicciolisci" onClick={() => setZoom((z) => Math.max(1, +(z - 0.5).toFixed(1)))} className="w-8 h-8 rounded-lg border border-black/10">
-              −
-            </button>
-            <button type="button" aria-label="Ingrandisci" onClick={() => setZoom((z) => Math.min(2.5, +(z + 0.5).toFixed(1)))} className="w-8 h-8 rounded-lg border border-black/10">
-              +
-            </button>
-          </div>
         </div>
 
-        {mossaOra && (
-          <div className="surface-muted px-[13px] py-[8px] mb-[8px] text-sm" aria-live="polite">
+        {cerca.trim().length >= 2 && <div className="lg:hidden">{boxCandidati}</div>}
+
+
+        {/* Una riga sola sopra la mappa: la mossa del replay, o il filtro, o la legenda. Ha sempre la stessa
+            altezza, così accendere un filtro non sposta la mappa e non ridispone le stanze. */}
+        <div className="min-h-[34px] mb-[8px] flex flex-col justify-center">
+          {mossaOra ? (
+          <div className="surface-muted px-[13px] py-[5px] text-sm truncate" aria-live="polite">
             <span className="font-semibold">
               Mossa {replayUi.indice + 1} di {replayUi.totale} · {quando(mossaOra.quando)}
             </span>{" "}
             · {nomeDi(mossaOra.chi)}
-            {mossaOra.verso ? ` → ${nomeDi(mossaOra.verso)}` : ""}: <span className="line-clamp-2 inline">{mossaOra.testo}</span>
+            {mossaOra.verso ? ` → ${nomeDi(mossaOra.verso)}` : ""}: <span>{mossaOra.testo}</span>
           </div>
-        )}
-
-        <div className="flex flex-wrap items-center gap-x-[13px] gap-y-1 mb-[8px] text-xs text-black/65" aria-label="Legenda della mappa">
+          ) : filtro ? (
+          <div className="surface-muted px-[13px] py-[3px] text-sm flex items-center gap-2" aria-live="polite">
+            <span aria-hidden className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: STATI[filtro].colore }} />
+            <span>
+              Sulla mappa vedi solo chi è <span className="font-semibold">{STATI[filtro].breve.toLowerCase()}</span>: {conteggi[filtro]} senior.{" "}
+              {filtro !== "mai" && conteggi[filtro] === 0 ? "Oggi nessuno." : ""}
+            </span>
+            <button type="button" onClick={() => setFiltro(null)} className="ml-auto shrink-0 rounded-lg border border-black/10 px-3 py-0.5 text-sm">
+              Vedi tutti
+            </button>
+          </div>
+          ) : (
+        <div className="flex flex-wrap items-center gap-x-[13px] gap-y-1 text-xs text-black/65" aria-label="Legenda della mappa">
           {ORDINE_STATI.filter((s) => s !== "mai").map((s) => (
             <span key={s} className="inline-flex items-center gap-1.5">
               <span aria-hidden className="inline-block w-3 h-2 rounded-full" style={{ background: STATI[s].colore, opacity: 0.85 }} />
@@ -696,22 +1138,15 @@ export default function Ufficio() {
             Porta un lavoro
           </span>
         </div>
+          )}
+        </div>
 
-        {filtro && (
-          <div className="surface-muted px-[13px] py-[8px] mb-[8px] text-sm flex flex-wrap items-center gap-2" aria-live="polite">
-            <span aria-hidden className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: STATI[filtro].colore }} />
-            <span>
-              Sulla mappa vedi solo chi è <span className="font-semibold">{STATI[filtro].breve.toLowerCase()}</span>: {conteggi[filtro]} senior.{" "}
-              {filtro !== "mai" && conteggi[filtro] === 0 ? "Oggi nessuno." : ""}
-            </span>
-            <button type="button" onClick={() => setFiltro(null)} className="ml-auto rounded-lg border border-black/10 px-3 py-1 text-sm">
-              Vedi tutti
-            </button>
-          </div>
-        )}
-
-        <div className="relative">
-          <div ref={contRef} className="overflow-auto max-h-[82vh] rounded-xl" style={{ background: "#2b2622" }}>
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_377px] gap-[13px] items-start">
+          <div
+            ref={contRef}
+            className="rounded-xl flex items-center justify-center overflow-hidden"
+            style={{ background: "#2b2622", height: area.h || undefined, minHeight: 300 }}
+          >
             {scala > 0 && (
               <canvas
                 ref={canvasRef}
@@ -724,17 +1159,42 @@ export default function Ufficio() {
                 onPointerLeave={() => {
                   hoverRef.current = null;
                 }}
-                onClick={(e) => setSel(cosaSotto(e))}
+                onClick={(e) => {
+                  const b = cosaSotto(e);
+                  scegli(b);
+                  if (b) mostraScheda();
+                }}
               />
             )}
           </div>
-          {pannelloScheda && (
-            <div className="mt-[13px] lg:mt-0 lg:absolute lg:top-[13px] lg:right-[13px] lg:w-[38.2%] lg:max-w-[420px] lg:max-h-[calc(100%-26px)] lg:overflow-auto">
-              {pannelloScheda}
-            </div>
-          )}
+          {/* L'altezza massima e lo scorrimento valgono solo accanto alla mappa (da lg). Sul telefono la colonna
+              scende sotto la mappa e prende tutta l'altezza che le serve: prima restava alta come la mappa e il
+              profilo finiva sotto «Cosa dice l'ufficio» (collaudo del 7/12/2026). */}
+          <div
+            ref={colonnaRef}
+            className="mt-[13px] lg:mt-0 lg:overflow-auto lg:max-h-[var(--alto-mappa)]"
+            style={{ ["--alto-mappa" as string]: `${Math.max(area.h, 300)}px` } as React.CSSProperties}
+          >
+            {cerca.trim().length >= 2 && <div className="hidden lg:block">{boxCandidati}</div>}
+            {pannelloScheda || pannelloCompiti}
+          </div>
         </div>
       </div>
+
+      {frasi.length > 0 && (
+        <section aria-label="Cosa dice l'ufficio" className="grid gap-[8px] sm:grid-cols-2 xl:grid-cols-3">
+          {frasi.map((f, i) => (
+            <div key={i} className="surface-muted p-[13px] border-l-4" style={{ borderLeftColor: TONI[f.tono].colore }}>
+              <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: TONI[f.tono].colore }}>
+                {TONI[f.tono].parola}
+              </div>
+              <div className="text-sm font-semibold leading-snug mt-0.5">{f.titolo}</div>
+              <div className="text-sm text-black/60 mt-1 leading-snug">{f.dettaglio}</div>
+            </div>
+          ))}
+        </section>
+      )}
+
 
       <div className="grid gap-[21px] lg:grid-cols-[1.618fr_1fr] items-start">
         <section className="card p-[21px]">
@@ -776,8 +1236,9 @@ export default function Ufficio() {
           </ul>
           <p className="mt-[13px] text-xs text-black/55 leading-relaxed">
             L&apos;ovale sotto ogni omino ha il colore del suo stato. Tocca un riquadro in alto per vedere sulla mappa solo quello stato; tocca
-            di nuovo, o premi Esc, per tornare a tutti. Tocca un omino o una scrivania per sapere chi è e cosa ha fatto per ultimo; tocca una
-            stanza per vedere tutta la squadra. Sul
+            di nuovo, o premi Esc, per tornare a tutti. Tocca un omino o una scrivania per aprire il suo profilo: cosa sa fare, cosa ha fatto
+            per ultimo, e la casella per dargli un compito. Tocca una stanza per dare un compito a tutta la squadra. Nella casella in alto
+            scrivi cosa ti serve: si accendono solo i senior che lo sanno fare. Sul
             muro di ogni stanza la luce dice com&apos;è messa: verde se qualcuno lavora o ha lavorato in settimana, arancio se qualcuno
             aspetta te, spenta se non ha mai lavorato. I fogli sul tavolo dell&apos;archivio sono i lavori fermi in coda. Di sera le luci si
             abbassano come a Piacenza.
@@ -993,6 +1454,8 @@ function disegnaVivo(
     notte: number;
     conti: Map<string, ContoStanza>;
     filtro: StatoSenior | null;
+    /** «Chi lo sa fare?»: si accendono solo loro, col nome sopra. */
+    evidenzia: Set<string> | null;
     fondo: HTMLCanvasElement;
   },
 ): Map<string, Punto> {
@@ -1148,14 +1611,19 @@ function disegnaVivo(
     if (x.fumetto) fumetto(g, k, x.p, x.modo, x.fumetto, x.colore, x.fumetto === "z" ? t + (hash(x.nome) % 5) * 0.444 : 0);
   }
 
-  // Un riquadro in alto toccato: un velo chiaro su tutto, e si riaccendono solo le postazioni di quello stato.
-  if (o.filtro) {
-    const f = o.filtro;
+  // I cartellini già messi: quelli dopo si spostano per non coprirli.
+  const occupati: Riquadro[] = [];
+
+  // Un riquadro in alto toccato, o una ricerca «chi lo sa fare?»: un velo chiaro su tutto, e si riaccendono
+  // solo le postazioni di quello stato, o di chi lo sa fare. Con tutti e due, devono valere tutti e due.
+  if (o.filtro || o.evidenzia) {
+    const { filtro: f, evidenzia: ev } = o;
+    const acceso = (nome: string, st: StatoSenior | null) => (!f || st === f) && (!ev || ev.has(nome));
     g.fillStyle = "rgba(246,241,232,0.68)";
     g.fillRect(0, 0, g.canvas.width, g.canvas.height);
-    const sedieF = sedie.filter((c) => c.stato === f);
+    const sedieF = sedie.filter((c) => acceso(c.nome, c.stato));
     // Chi sta facendo la mossa della riproduzione resta acceso anche se non è di quello stato.
-    const personeF = persone.filter((x) => x.stato === f || (attore != null && x.nome === attore.e.chi));
+    const personeF = persone.filter((x) => acceso(x.nome, x.stato) || (attore != null && x.nome === attore.e.chi));
     for (const c of sedieF) {
       const posto = p.posti[c.nome];
       if (!posto) continue;
@@ -1165,10 +1633,16 @@ function disegnaVivo(
       const w = Math.ceil((s.w + 0.6) * k);
       const h = Math.ceil((posto.seduto.y + 1.65 - (s.y - 0.35)) * k);
       g.drawImage(o.fondo, x0, y0, w, h, x0, y0, w, h);
-      rett(g, k, s.x + 1.13, s.y + 0.03, 0.74, 0.44, schermo(f, t + (hash(c.nome) % 7)));
+      rett(g, k, s.x + 1.13, s.y + 0.03, 0.74, 0.44, schermo(c.stato ?? "mai", t + (hash(c.nome) % 7)));
     }
     scena(g, k, t, personeF, sedieF, true);
     for (const x of personeF) if (x.fumetto) fumetto(g, k, x.p, x.modo, x.fumetto, x.colore, x.fumetto === "z" ? t + (hash(x.nome) % 5) * 0.444 : 0);
+    // Chi lo sa fare porta il nome sopra la testa: sono pochi, e vanno trovati a colpo d'occhio.
+    if (ev) {
+      const scelti = new Set([o.sel, o.hover].flatMap((b) => (b?.tipo === "senior" ? [b.nome] : [])));
+      for (const c of sedieF)
+        if (!scelti.has(c.nome)) etichetta(g, k, pos.get(c.nome) ?? p.posti[c.nome]?.seduto, nomeDi(c.nome), "rgba(177,92,67,0.95)", occupati);
+    }
   }
 
   // stanza scelta o sotto il puntatore
@@ -1184,7 +1658,8 @@ function disegnaVivo(
     g.strokeRect(st.x * k, st.y * k, st.w * k, st.h * k);
   }
 
-  // senior scelto o sotto il puntatore, col suo nome
+  // senior scelto o sotto il puntatore, col suo nome: il suo cartellino scuro sostituisce quello della ricerca
+  // e si mette dove non copre gli altri (terzo collaudo, 8/12/2026: montatore-video copriva regista-virale).
   for (const [b, colore] of [
     [o.hover, "rgba(255,255,255,0.9)"],
     [o.sel, "#B15C43"],
@@ -1196,20 +1671,65 @@ function disegnaVivo(
     g.lineWidth = Math.max(2, k * 0.1);
     g.strokeRect((q.x - 0.75 * S) * k, (q.y - 1.5 * S) * k, 1.5 * S * k, 1.85 * S * k);
     const st = stato.get(b.nome);
-    const etichetta = st ? `${nomeDi(b.nome)} · ${STATI[st].breve.toLowerCase()}` : nomeDi(b.nome);
-    const hh = Math.max(18, k * 0.95);
-    g.font = `600 ${Math.max(11, k * 0.62)}px Inter, system-ui, sans-serif`;
-    const w = g.measureText(etichetta).width + 12;
-    const x = Math.min(Math.max(q.x * k - w / 2, 2), g.canvas.width - w - 2);
-    const y = Math.max(2, (q.y - 1.6 * S) * k - hh - 2);
-    g.fillStyle = "rgba(30,26,23,0.9)";
-    g.fillRect(x, y, w, hh);
-    g.fillStyle = "#fff8ef";
-    g.textAlign = "left";
-    g.textBaseline = "middle";
-    g.fillText(etichetta, x + 6, y + hh / 2);
+    etichetta(g, k, q, st ? `${nomeDi(b.nome)} · ${STATI[st].breve.toLowerCase()}` : nomeDi(b.nome), "rgba(30,26,23,0.9)", occupati);
   }
   return pos;
+}
+
+type Riquadro = { x: number; y: number; w: number; h: number };
+
+/**
+ * Un cartellino col nome sopra la testa di un omino, sempre dentro la mappa. Con `occupati` i cartellini
+ * non si coprono: se sopra la testa c'è già un altro nome, si prova sotto i piedi, poi più in alto e più in
+ * basso, e si sceglie il posto che copre meno (collaudo del 7/12/2026: «reg» restava sotto montatore-video).
+ */
+function etichetta(g: CanvasRenderingContext2D, k: number, q: Punto | undefined, scritta: string, sfondo: string, occupati?: Riquadro[]) {
+  if (!q) return;
+  const dpr = g.canvas.width / Math.max(1, g.canvas.clientWidth || g.canvas.width);
+  const hh = Math.max(18 * dpr, k * 0.95);
+  g.font = `600 ${Math.max(11 * dpr, k * 0.62)}px Inter, system-ui, sans-serif`;
+  const w = g.measureText(scritta).width + 12 * dpr;
+  const x = Math.min(Math.max(q.x * k - w / 2, 2), g.canvas.width - w - 2);
+  const sopra = (q.y - 1.6 * S) * k - hh - 2;
+  const sotto = (q.y + 0.5 * S) * k + 2;
+  const candidati = [sopra, sotto, sopra - hh - 2, sotto + hh + 2, sopra - 2 * (hh + 2), sotto + 2 * (hh + 2)].map((y) =>
+    Math.min(Math.max(2, y), g.canvas.height - hh - 2),
+  );
+  const copre = (y: number) =>
+    (occupati ?? []).reduce((tot, o) => tot + Math.max(0, Math.min(x + w, o.x + o.w) - Math.max(x, o.x)) * Math.max(0, Math.min(y + hh, o.y + o.h) - Math.max(y, o.y)), 0);
+  let y = candidati[0];
+  if (occupati) {
+    let meno = Infinity;
+    for (const c of candidati) {
+      const v = copre(c);
+      if (v < meno) [meno, y] = [v, c];
+      if (v === 0) break;
+    }
+    occupati.push({ x, y, w, h: hh });
+    // Un cartellino spostato dal suo posto porta un filo fino alla testa del suo omino: in una stanza
+    // affollata i nomi impilati non dicevano di chi erano (secondo collaudo, 7/12/2026).
+    if (y !== candidati[0]) {
+      // Sopra la testa punta alla testa; sotto i piedi punta ai piedi, così il filo non attraversa l'omino.
+      const testa = { x: q.x * k, y: y < (q.y - 1.5 * S) * k ? (q.y - 1.5 * S) * k : (q.y + 0.3 * S) * k };
+      const bordoY = y + hh < testa.y ? y + hh : y > testa.y ? y : testa.y;
+      g.strokeStyle = sfondo;
+      g.lineWidth = Math.max(1, dpr);
+      g.beginPath();
+      g.moveTo(Math.min(Math.max(testa.x, x + 3), x + w - 3), bordoY);
+      g.lineTo(testa.x, testa.y);
+      g.stroke();
+      g.beginPath();
+      g.arc(testa.x, testa.y, Math.max(1.5 * dpr, k * 0.12), 0, Math.PI * 2);
+      g.fillStyle = sfondo;
+      g.fill();
+    }
+  }
+  g.fillStyle = sfondo;
+  g.fillRect(x, y, w, hh);
+  g.fillStyle = "#fff8ef";
+  g.textAlign = "left";
+  g.textBaseline = "middle";
+  g.fillText(scritta, x + 6 * dpr, y + hh / 2);
 }
 
 /** Omini e schienali in ordine di profondità: chi sta più in basso sulla pianta passa davanti. */

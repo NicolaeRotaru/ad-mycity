@@ -116,7 +116,13 @@ export const idStanza = (titolo: string) =>
 const senzaDoppi = (p: Punto[]) =>
   p.filter((q, i) => i === 0 || Math.abs(q.x - p[i - 1].x) > 1e-6 || Math.abs(q.y - p[i - 1].y) > 1e-6);
 
-export function costruisciPianta(squadre: { titolo: string; membri: { nome: string }[] }[]): Pianta {
+/**
+ * `rapporto` = larghezza/altezza dello schermo che la ospita (Nicola, 7/12/2026: «posso vedere tutti i
+ * dipendenti», senza ingrandire). Fra le larghezze possibili si sceglie quella con la forma più vicina a
+ * quello schermo: su un computer la pianta viene larga, su un telefono alta, e in tutti e due i casi
+ * entra intera. Senza rapporto, il rettangolo aureo.
+ */
+export function costruisciPianta(squadre: { titolo: string; membri: { nome: string }[] }[], rapporto: number = PHI): Pianta {
   const blocchi: Blocco[] = [
     { id: "nicola", titolo: "Ufficio di Nicola", tipo: "nicola", membri: [], w: 12, h: 8, cols: 1, rows: 1 },
     { id: "ad", titolo: "Direzione", tipo: "ad", membri: ["AD"], w: 12, h: 8, cols: 1, rows: 1 },
@@ -125,12 +131,14 @@ export function costruisciPianta(squadre: { titolo: string; membri: { nome: stri
     ...squadre.map((s) => bloccoSquadra(idStanza(s.titolo), s.titolo, s.membri.map((m) => m.nome))),
   ];
 
-  // La larghezza che rende la pianta più vicina al rettangolo aureo.
+  // La larghezza che rende la pianta più vicina alla forma dello schermo (in scala logaritmica: «il doppio
+  // più larga» e «il doppio più alta» sono lo stesso errore).
+  const obiettivo = Number.isFinite(rapporto) && rapporto > 0 ? Math.min(Math.max(rapporto, 0.25), 6) : PHI;
   const minW = Math.max(...blocchi.map((b) => b.w)) + 2 * SPINA;
   let migliore = { W: minW, scarto: Infinity };
-  for (let W = minW; W <= 220; W++) {
+  for (let W = minW; W <= 400; W++) {
     const { H } = impacca(blocchi, W);
-    const scarto = Math.abs(W / H - PHI);
+    const scarto = Math.abs(Math.log(W / H / obiettivo));
     if (scarto < migliore.scarto - 1e-9) migliore = { W, scarto };
   }
   const W = migliore.W;
@@ -278,4 +286,35 @@ export function puntoLungo(p: Punto[], d: number): Punto {
     resto -= seg;
   }
   return p[p.length - 1];
+}
+
+/**
+ * Chi sta sotto il dito (o il mouse) nel punto (x, y) della pianta, in quadretti.
+ *
+ * Vince il più vicino fra TUTTI i posti, entro `raggio`: chi è presente conta dove sta adesso (anche se
+ * cammina), chi non è mai venuto conta dove si siederebbe. Il secondo collaudo del 7/12/2026 ha trovato il
+ * difetto che questo chiude: il raggio largo valeva solo per gli omini presenti, così un tocco poco fuori
+ * dalla scrivania di una sedia vuota apriva il collega accanto (60 sedie vuote su 131). Se nessuno è
+ * abbastanza vicino, vale ancora la scrivania toccata. `alzo` è quanto il centro del corpo sta sopra i piedi.
+ */
+export function chiStaQui(
+  x: number,
+  y: number,
+  posti: Record<string, Posto>,
+  presenti: ReadonlyMap<string, Punto>,
+  raggio: number,
+  alzo: number,
+): string | null {
+  let migliore: { nome: string; d: number } | null = null;
+  for (const [nome, posto] of Object.entries(posti)) {
+    const p = presenti.get(nome) ?? posto.seduto;
+    const d = Math.hypot(p.x - x, p.y - alzo - y);
+    if (d < raggio && (!migliore || d < migliore.d)) migliore = { nome, d };
+  }
+  if (migliore) return migliore.nome;
+  for (const [nome, posto] of Object.entries(posti)) {
+    const s = posto.scrivania;
+    if (x >= s.x - 0.3 && x <= s.x + s.w + 0.3 && y >= s.y - 0.3 && y <= posto.sedia.y + 0.7) return nome;
+  }
+  return null;
 }

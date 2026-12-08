@@ -1,3 +1,8 @@
+import { CORSIA_LAVORI } from "../memoria-ferma";
+
+/** La corsia che prende i lavori dalla coda. `worker:ultimo` da solo batte anche quando è viva solo la chat. */
+export const CHIAVE_BATTITO_LAVORI = `worker:ultimo:${CORSIA_LAVORI}`;
+
 /**
  * L'UFFICIO — chi fa cosa, calcolato SOLO dai dati veri (Nicola, 6/12/2026).
  *
@@ -72,6 +77,34 @@ const GIORNO = 24 * ORA;
 export const SOGLIE = { lavora: 6 * ORA, aspetta: 3 * GIORNO, consegnato: GIORNO, errore: GIORNO, sveglio: 7 * GIORNO };
 /** Quante mosse rivede la riproduzione: 21, un numero della serie di Fibonacci (8-13-21-34). */
 export const MOSSE_DA_RIVEDERE = 21;
+
+/**
+ * Il worker (il programma sul server che prende i lavori dalla coda) è vivo se ha battuto negli ultimi
+ * 6 minuti: la stessa soglia di /api/worker-salute (0,1 ore). Senza worker un compito dato dall'ufficio
+ * aspetta in coda, e la pagina lo deve dire accanto al pulsante.
+ * Il battito è quello della corsia che prende i lavori (`worker:ultimo:all`), non quello di chiunque.
+ * `letto` = la tabella delle impostazioni ha risposto. Se non ha risposto, un battito mancante non vuol
+ * dire «spento»: `vivo: null`, cioè «non so». (Prima si guardava se si leggeva la coda: con la coda
+ * leggibile e le impostazioni no, la pagina diceva «spento» senza saperlo — collaudo del 7/12/2026.)
+ */
+/**
+ * Legge il battito del worker dalla corsia GIUSTA e dice se è vivo. `leggi` è la lettura di un'impostazione
+ * (in produzione `leggiImpostazione` di store.ts): passata da fuori, così la prova può controllare QUALE
+ * chiave si chiede, e non solo cosa si fa col valore.
+ */
+export async function battitoWorker(
+  leggi: (chiave: string) => Promise<{ letto: boolean; valore: string | null }>,
+  adesso: number,
+): Promise<{ ultimo: string | null; vivo: boolean | null }> {
+  const b = await leggi(CHIAVE_BATTITO_LAVORI).catch(() => ({ letto: false, valore: null }));
+  return statoWorker(b.valore, adesso, b.letto);
+}
+
+export function statoWorker(battito: string | null | undefined, adesso: number, letto: boolean): { ultimo: string | null; vivo: boolean | null } {
+  const ms = battito ? Date.parse(battito) : NaN;
+  if (!Number.isFinite(ms)) return { ultimo: null, vivo: letto ? false : null };
+  return { ultimo: new Date(ms).toISOString(), vivo: adesso - ms <= 6 * 60_000 };
+}
 
 /** «@tech (×3, sfondo)» → «tech»; «@ad» → «AD»; «Nicola» → «nicola»; esperto vuoto → «AD». */
 export function normalizzaChi(raw: string | null | undefined, roster: Set<string>): string {

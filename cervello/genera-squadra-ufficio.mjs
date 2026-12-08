@@ -47,6 +47,119 @@ export function descrizioneCorta(d) {
   return s;
 }
 
+/**
+ * COSA SA FARE (Nicola, 7/12/2026: «avere la lista delle cose che sa fare ogni dipendente dentro il
+ * profilo»). Tre liste, prese dal mansionario vero e mai scritte a mano:
+ *   - competenze: dalla descrizione, dopo il trattino lungo («Usa per bandi — stesura della domanda,
+ *     business plan di progetto, …»);
+ *   - richieste tipiche: le frasi che il mansionario dice di mandargli («Delega qui per «scrivi la
+ *     domanda del bando / siamo ammissibili»»). Nell'ufficio diventano i compiti pronti da affidare;
+ *   - rimandi: per cosa NON è lui, e a chi chiedere («(→ trovare bandi = **relazioni-istituzionali**)»).
+ * Un mansionario scritto in un'altra forma dà una lista vuota, non una lista inventata.
+ */
+const CAP = 8;
+
+function pulisciVoce(s) {
+  return String(s || "")
+    .replace(/\*\*/g, "")
+    .replace(/^[\s:·,;—-]+|[\s.;,:]+$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function senzaDoppi(lista) {
+  const visti = new Set();
+  return lista.filter((x) => {
+    const k = x.toLowerCase();
+    if (visti.has(k)) return false;
+    visti.add(k);
+    return true;
+  });
+}
+
+/**
+ * Spezza alle virgole e ai punti e virgola, ma non dentro parentesi o virgolette: «test dei flussi
+ * (onboarding, catalogo, consegna)» resta UNA voce. Prima diventava «test dei flussi (onboarding» e
+ * «consegna)», 32 voci rotte in 13 profili (collaudo del 7/12/2026).
+ */
+export function spezzaFuoriParentesi(testo) {
+  const voci = [];
+  let prof = 0;
+  let voce = "";
+  const t = String(testo || "");
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (ch === "(" || ch === "«" || ch === "[") prof++;
+    else if ((ch === ")" || ch === "»" || ch === "]") && prof > 0) prof--;
+    if (prof === 0 && (ch === "," || ch === ";") && /\s/.test(t[i + 1] ?? "")) {
+      voci.push(voce);
+      voce = "";
+      continue;
+    }
+    voce += ch;
+  }
+  voci.push(voce);
+  return voci;
+}
+
+/** Le competenze della descrizione: «Usa per X — a, b, c (→ …)» → [a, b, c]. Senza trattino lungo: []. */
+export function competenzeDa(descrizione) {
+  const d = String(descrizione || "").replace(/\s+/g, " ");
+  const i = d.indexOf(" — ");
+  if (i < 0) return [];
+  const coda = d.slice(i + 3).split(/\s\(→|Delega qui/)[0];
+  return senzaDoppi(
+    spezzaFuoriParentesi(coda)
+      .map(pulisciVoce)
+      // Una voce con la sua parentesi intera può superare i 90 caratteri: 160 la tiene, una frase intera no.
+      .filter((s) => s.length >= 3 && s.length <= 160),
+  ).slice(0, CAP);
+}
+
+/** I primi due paragrafi della sezione «🚪 Quando chiamarmi»: dove il mansionario dice cosa mandargli e cosa no. */
+export function sezioneSmistamento(testo) {
+  const dopo = String(testo || "").split(/^## 🚪 Quando chiamarmi[^\n]*\n/m)[1];
+  if (!dopo) return "";
+  return dopo.split(/^## /m)[0].trim().split(/\n\s*\n/).slice(0, 2).join("\n");
+}
+
+/** «Delega qui per «a / b / c»» (o fra virgolette dritte) → [a, b, c]. */
+export function richiesteDa(sezione) {
+  const m = /Delega qui[^«"“\n]*[«"“]([^»"”]+)[»"”]/.exec(String(sezione || ""));
+  if (!m) return [];
+  return senzaDoppi(
+    m[1]
+      .split(/\s+\/\s+/)
+      .map(pulisciVoce)
+      .filter((s) => s.length >= 3 && s.length <= 90),
+  ).slice(0, CAP);
+}
+
+/**
+ * Per cosa mandare da un collega: «etichetta = **nome**» e «etichetta → nome». Tiene solo i colleghi che
+ * esistono davvero (`nomi`), mai sé stesso, uno per collega, e scarta le etichette vuote.
+ */
+export function rimandiDa(sezione, nomi, se = "") {
+  // «0→1» è un modo di dire, non un rimando: senza questo l'etichetta nasceva «1 su tecnologie nuove».
+  const s = String(sezione || "").replace(/(\d)\s*→\s*(\d)/g, "$1-$2");
+  // Le virgole stanno DENTRO l'etichetta («montaggio, suoni, sottotitoli = **montatore-video**»): a
+  // tagliarle si leggeva solo l'ultimo pezzo, «dei componenti e della scheda prodotto».
+  const trovati = [
+    ...[...s.matchAll(/([^;()→·\n]+?)\s*=\s*\*\*([a-z0-9-]+)\*\*/g)].map((m) => [m[1], m[2]]),
+    ...[...s.matchAll(/([^;()·\n]+?)\s*→\s*@?\*{0,2}([a-z0-9-]{3,})\*{0,2}/g)].map((m) => [m[1], m[2]]),
+  ];
+  const visti = new Set();
+  const out = [];
+  for (const [grezza, a] of trovati) {
+    if (!nomi.has(a) || a === se || visti.has(a)) continue;
+    const per = pulisciVoce(grezza.replace(/^.*\):\s*/, "").replace(/^Deferral[^:]*:\s*/i, ""));
+    if (per.length < 3 || per.length > 90) continue;
+    visti.add(a);
+    out.push({ per, a });
+  }
+  return out.slice(0, CAP);
+}
+
 /** Frontmatter minimo: name e description su una riga ciascuno (il formato di `.claude/agents`). */
 export function leggiFrontmatter(testo) {
   const m = testo.match(/^---\n([\s\S]*?)\n---/);
@@ -129,7 +242,14 @@ export function costruisciSquadra({ agenti, organigramma }) {
     stanze: stanze.map((s) => ({
       titolo: s.titolo,
       nucleo: s.nucleo,
-      membri: s.membri.map((a) => ({ nome: a.nome, descrizione: a.descrizione })),
+      membri: s.membri.map((a) => ({
+        nome: a.nome,
+        descrizione: a.descrizione,
+        modello: a.modello ?? null,
+        sa_fare: a.sa_fare ?? [],
+        richieste: a.richieste ?? [],
+        rimanda: a.rimanda ?? [],
+      })),
     })),
     nell_organigramma_ma_senza_file: fantasmi,
   };
@@ -145,11 +265,21 @@ export function genera(dir = AGENTI_DIR, organigrammaFile = ORGANIGRAMMA) {
     .filter((f) => f.endsWith(".md"))
     .sort();
   if (!file.length) throw new Error(`nessun senior in ${dir}: resta il file già nel repo`);
+  const nomi = new Set(file.map((f) => f.replace(/\.md$/, "")));
   const agenti = file.map((f) => {
     const nome = f.replace(/\.md$/, "");
-    const fm = leggiFrontmatter(readFileSync(join(dir, f), "utf8"));
+    const testo = readFileSync(join(dir, f), "utf8");
+    const fm = leggiFrontmatter(testo);
     if (fm.name && fm.name !== nome) throw new Error(`${f}: il name del frontmatter è «${fm.name}», il file si chiama «${nome}»`);
-    return { nome, descrizione: descrizioneCorta(fm.description) };
+    const smistamento = sezioneSmistamento(testo);
+    return {
+      nome,
+      descrizione: descrizioneCorta(fm.description),
+      modello: fm.model || null,
+      sa_fare: competenzeDa(fm.description),
+      richieste: richiesteDa(smistamento),
+      rimanda: rimandiDa(smistamento, nomi, nome),
+    };
   });
   const organigramma = leggiOrganigramma(readFileSync(organigrammaFile, "utf8"));
   return costruisciSquadra({ agenti, organigramma });
