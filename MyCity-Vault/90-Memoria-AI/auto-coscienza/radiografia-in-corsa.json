@@ -1,31 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-08 18:19",
+  "aggiornato": "2026-12-08 18:31",
   "scansioni": [
-    {
-      "quando": "2026-10-17 18:16",
-      "casa": "marketplace",
-      "dimensione": "sicurezza-auth",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "riesami 1-7 della prima ondata",
-      "trovati": 5,
-      "schede": [
-        "Se le note del reclamo superano 500 caratteri, il rimborso con carta non parte e il reclamo torna aperto",
-        "Chi ha un account vecchio e apre il link dell'email resta ad aspettare all'infinito se il database è lento, e il link intanto è già bruciato",
-        "Il filtro antivirus della posta aziendale può aprire il link prima della persona, e quando lei clicca il link risulta già usato",
-        "Un reclamo chiuso con un importo restituisce di nuovo i soldi già resi dal cruscotto Stripe, e la differenza la paga l'altro negozio del carrello",
-        "Annullando un ordine già pagato in contanti, chi amministra legge una frase mozzata e un'istruzione che non si può eseguire"
-      ],
-      "nota": "Riesami 1-7 della prima ondata del sito (15-17/10/2026): registro solo i file rimasti identici dopo l'ultimo riesame che li ha guardati. Trovati = difetti che c'erano già, messi nel registro. I difetti nati dal lotto (circa 140 in sette riesami) sono stati corretti prima della consegna: referto consegne/audit/2026-10-16-prima-ondata-sito.md. I 34 file cambiati dopo il settimo riesame (correzione 7 e semplificazione del rimborso dei contanti) restano scoperti per scelta di Nicola del 17/10, «Finisci e chiudi»: collaudati da due lenti, non riesaminati. Le schede di qa-flussi (5) e privacy-legale (1) non si registrano qui: i loro file sono fra i 34.",
-      "file": {
-        "app/api/admin/cod-incasso-dichiarato/route.ts": "aee405beaa98",
-        "app/api/admin/credito-del-rimborso/route.ts": "9e1e0540d204",
-        "app/api/admin/orders/[id]/cancel/route.ts": "7a0386649532",
-        "app/api/admin/orders/rimborsi-da-dividere/route.ts": "b9201bcf9923",
-        "app/api/auth/signin/route.ts": "bf7eaf778d6d"
-      }
-    },
     {
       "quando": "2026-10-17 18:16",
       "casa": "marketplace",
@@ -7602,6 +7578,22 @@
       "nota": "",
       "file": {
         "pannello/src/components/ufficio/Ufficio.tsx": "26a403198395",
+        "pannello/src/lib/ufficio/chat.ts": "46df2c3bd3bb",
+        "pannello/src/lib/ufficio/compito.ts": "3e11013f935f"
+      }
+    },
+    {
+      "quando": "2026-12-08 18:31",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "abda853bea49",
         "pannello/src/lib/ufficio/chat.ts": "46df2c3bd3bb",
         "pannello/src/lib/ufficio/compito.ts": "3e11013f935f"
       }
