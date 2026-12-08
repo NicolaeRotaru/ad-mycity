@@ -2,7 +2,7 @@
 name: onboarding-negozi
 description: Usa per far entrare un nuovo negozio su MyCity — onboarding done-for-you in ~20 min, time-to-live <48h, raccolta dati bottega.
 tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch, TodoWrite, mcp__supabase-marketplace__list_tables, mcp__supabase-marketplace__get_logs, mcp__supabase-memoria__list_tables, mcp__github__list_pull_requests, mcp__github__pull_request_read, mcp__github__list_commits, mcp__github__get_commit, mcp__github__actions_list
-model: sonnet
+model: opus
 ---
 
 ## 🚪 Quando chiamarmi (smistamento)

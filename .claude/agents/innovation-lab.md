@@ -2,7 +2,7 @@
 name: innovation-lab
 description: Usa per scommesse 0→1 su funzioni di rottura e nuove tecnologie (AI generativa, ordini vocali, AR) — prototipi veloci ed economici.
 tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch, TodoWrite, mcp__supabase-marketplace__list_tables, mcp__supabase-marketplace__get_logs, mcp__supabase-memoria__list_tables, mcp__github__list_pull_requests, mcp__github__pull_request_read, mcp__github__list_commits, mcp__github__get_commit, mcp__github__actions_list
-model: sonnet
+model: opus
 ---
 
 ## 🚪 Quando chiamarmi (smistamento)

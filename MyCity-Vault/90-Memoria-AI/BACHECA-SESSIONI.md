@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-08 23:18
+aggiornato: 2026-12-08 23:29
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-08 23:26 circa | AD (`session_015BmpnXWD77oWoZ3Y9SzGUa`) | **«A».** Più senior sul modello grande: 116 su 135 su Opus, 19 su Sonnet. Sonnet resta solo a chi scrive testi in quantità, smista o cerca. La routine «Chiedi all'AD» ha il modello nella sua pagina: lo controlla Nicola. |
 | 2026-12-08 22:55 circa | AD (`session_015BmpnXWD77oWoZ3Y9SzGUa`) | **«B».** In una chat dell'Ufficio già aperta, un messaggio fino a 8 parole va all'AD. Prima andava al senior trovato per parole. Poi Nicola ha chiesto: **«riesce ad usare i dipendenti che già ha?»** Ora l'AD dà il lavoro al senior con Task e controlla la risposta. Serve però che la routine «Chiedi all'AD» abbia il repository dei senior: alle 23:00 non l'aveva. Va in una richiesta di unione nuova; il merge è di Nicola. |
 | entro 2026-12-08 21:50 | AD (`session_015BmpnXWD77oWoZ3Y9SzGUa`) | **«Aggiungi tutti i dipendenti utili che ancora non ci sono».** Nascono quattro senior per i servizi di MyCity realizzati da SDG, nella stanza nuova «Squadra servizi alle attività»: **account-servizi** (capofila: il conto del mese di ogni attività cliente, la pagina del mese, la fine del mese gratis), **siti-clienti** (i siti dei clienti), **recensioni-google** (risposte alle recensioni e scheda Google dei clienti), **analisi-clienti** (il rapporto di analisi dei clienti). content-social fa anche TikTok e i post sulla scheda Google. Il conteggio della squadra passa da 131 a 135. |
 | entro 2026-12-08 21:22 | AD (`session_015BmpnXWD77oWoZ3Y9SzGUa`) | **«Vedi l'ultimo compito svolto dal seo? Non c'è la sua chat».** Un compito dato dalla scheda di un senior non aveva il campo della chat, quindi non compariva nella tendina. Ora ogni compito ha la sua chat. Nella richiesta di unione #1252. |
