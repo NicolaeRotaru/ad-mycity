@@ -1036,8 +1036,9 @@ export default function Ufficio() {
         <p className="text-sm text-black/60">Scrivi cosa ti serve: lo prende il senior che lo sa fare, e la risposta torna qui.</p>
       </div>
       {compiti && compiti.length > 0 && (
-        <ol aria-live="polite" className="space-y-[13px] max-h-[377px] overflow-y-auto">
-          {compiti.slice(0, 6).reverse().map((c) => {
+        // In colonna rovesciata: la richiesta più nuova sta in fondo ed è quella che si vede, anche quando la lista scorre.
+        <ol aria-live="polite" className="flex flex-col-reverse gap-[13px] max-h-[377px] overflow-y-auto">
+          {compiti.slice(0, 6).map((c) => {
             const st = STATO_COMPITO[c.stato] ?? { parola: c.stato, colore: "#8d8d99" };
             return (
               <li key={c.id} className="space-y-[5px]">
