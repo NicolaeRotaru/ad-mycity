@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { MARCA, MAX_TESTO, PAUSA_TOCCHI_MS, compitoDaFinire, ideePronte, leggiCompito, preparaCompito, quandoRoma, testoPerSessione, toccoInPausa } from "./ufficio/compito.ts";
+import { COME_LAVORA_AD, MARCA, MAX_TESTO, PAUSA_TOCCHI_MS, compitoDaFinire, ideePronte, leggiCompito, preparaCompito, quandoRoma, testoPerSessione, toccoInPausa } from "./ufficio/compito.ts";
 
 const SQUADRA = {
   stanze: [
@@ -51,7 +51,21 @@ test("un compito per una stanza va all'AD, che lo divide fra i membri", () => {
 
 test("un compito per l'AD: sceglie lui a chi darlo", () => {
   const r = preparaCompito({ senior: "AD", testo: "Chi mi prepara la visita di domani?" }, SQUADRA, ADESSO);
-  assert.ok(r.ok && r.chi === "AD" && r.esperto === "" && /scegli tu il senior giusto/.test(r.richiesta));
+  assert.ok(r.ok && r.chi === "AD" && r.esperto === "" && /scegli tu il senior giusto/i.test(r.richiesta));
+});
+
+test("l'AD non fa il lavoro da solo: lo dà al senior, controlla la risposta e dice chi l'ha fatto (Nicola, 8/12/2026)", () => {
+  const r = preparaCompito({ senior: "AD", testo: "Inserisci i 12 che hai detto" }, SQUADRA, ADESSO);
+  assert.ok(r.ok);
+  assert.ok(r.richiesta.includes(COME_LAVORA_AD), "le istruzioni dell'AD non sono nella richiesta");
+  assert.doesNotMatch(r.richiesta, /se è breve fallo tu/, "con le risposte brevi all'AD, «se è breve fallo tu» gli fa fare tutto da solo");
+  assert.match(r.richiesta, /il lavoro lo fa un senior, non tu/);
+  assert.match(r.richiesta, /strumento Task/);
+  assert.match(r.richiesta, /leggi la sua risposta e controlla/);
+  assert.match(r.richiesta, /è il seguito del lavoro di prima/);
+  assert.match(r.richiesta, /Chi ci ha lavorato: …/);
+  // Il compito di Nicola resta in fondo, dopo le istruzioni: n8n e la chat lo leggono da lì.
+  assert.ok(r.richiesta.endsWith("\n\nIl compito:\nInserisci i 12 che hai detto"));
 });
 
 test("si rifiuta senza scrivere niente: testo vuoto o troppo lungo, nessuno o due destinatari, nomi che non esistono", () => {

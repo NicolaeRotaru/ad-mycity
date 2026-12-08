@@ -60,6 +60,17 @@ export const CONSULTO =
   `poi rilanci il senior con la sua bozza e le risposte, e lui chiude. I colleghi danno solo un parere: non eseguono niente ` +
   `e i colori valgono anche per loro. Se il parere non serve, niente consulto. ` +
   `Nella risposta a Nicola metti una riga «Colleghi sentiti: …» con chi ha risposto e cosa ha detto in breve, oppure «Colleghi sentiti: nessuno».`;
+// Come lavora l'AD quando un compito arriva a lui (Nicola, 8/12/2026: «riesce ad usare i dipendenti che già ha?
+// Affidare il compito al senior qualificato e ragionare sulla risposta che ha dato»). Prima diceva «se è breve fallo
+// tu»: con le risposte brevi che vanno all'AD, ogni «procedi» sarebbe stato fatto da lui da solo. Il lavoro lo fa il
+// senior, l'AD controlla e risponde; da solo solo quando non c'è un lavoro. La riga finale dice a Nicola chi l'ha fatto.
+export const COME_LAVORA_AD =
+  `Come lo esegui: il lavoro lo fa un senior, non tu. Scegli tu il senior giusto, o più di uno, e affidaglielo con lo strumento Task ` +
+  `(subagent_type col suo nome), con quello che gli serve della conversazione. Poi leggi la sua risposta e controlla che faccia ` +
+  `davvero quello che Nicola ha chiesto: se manca qualcosa, rimandagliela una volta dicendo cosa manca. Poi rispondi tu a Nicola. ` +
+  `Un messaggio corto in una chat già avviata («procedi», «inserisci quelli che hai detto») è il seguito del lavoro di prima: ` +
+  `va a chi se ne stava occupando. Lo fai da solo solo se non c'è un lavoro da fare: un grazie, un ok, una domanda su cosa è già stato fatto. ` +
+  `In fondo alla risposta metti una riga «Chi ci ha lavorato: …» col nome di ogni senior, oppure «Chi ci ha lavorato: solo l'AD».`;
 const UUID_CHAT = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SEPARA = "\n\nIl compito:\n";
 
@@ -126,9 +137,7 @@ function preparaCompitoSenzaChat(
   }
 
   if (senior === "AD") {
-    const richiesta =
-      `${testa("«AD»")}\n\n` +
-      `Come lo esegui: scegli tu il senior giusto, o più di uno, e affidaglielo con lo strumento Task; se è breve fallo tu. ${REGOLE}\n\nIl compito:\n${testo}`;
+    const richiesta = `${testa("«AD»")}\n\n${COME_LAVORA_AD} ${REGOLE}\n\nIl compito:\n${testo}`;
     return { ok: true, richiesta, esperto: "", chi: "AD", squadra: false };
   }
 

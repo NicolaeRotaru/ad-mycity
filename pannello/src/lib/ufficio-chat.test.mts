@@ -158,3 +158,51 @@ test("il compito per un senior porta il consulto con il tetto, e i colori in par
   assert.ok(!/[\u{1F7E0}-\u{1F7EB}]/u.test(p.richiesta), "le emoji dei colori si perdono per strada");
   assert.ok(p.richiesta.indexOf(CONSULTO) < p.richiesta.indexOf("\n\nIl compito:\n"), "il consulto sta prima del testo di Nicola");
 });
+
+// ── Le risposte brevi in una chat già aperta (Nicola, 8/12/2026: «B») ───────────────────────────────
+import { contaParole, PAROLE_RISPOSTA_BREVE, PERCHE_BREVE } from "./ufficio/chat.ts";
+
+test("le risposte vere di Nicola nella chat dei 12 senior vanno all'AD, non a un senior a caso", () => {
+  // 8/12: «Inserisci i 12 che hai detto» era andato a gestione-obiezioni per «detto»; «sì, procedi» andava a revisore-conti.
+  for (const frase of ["Riprova", "Inserisci i 12 che hai detto", "Ti do l'approvazione", "sì, procedi", "continua", "va bene così"]) {
+    const s = chiSeNeOccupa(frase, PROFILI, null, STANZE, true);
+    assert.equal(s?.nome, "AD", `«${frase}» è andata a ${s?.nome}`);
+    assert.equal(s?.perche, PERCHE_BREVE);
+  }
+});
+
+test("il confine è di otto parole: la nona fa cercare di nuovo chi lo sa fare", () => {
+  const otto = "controlla gli incassi di novembre del Pane Quotidiano";
+  const nove = `${otto} oggi`;
+  assert.equal(contaParole(otto), PAROLE_RISPOSTA_BREVE);
+  assert.equal(chiSeNeOccupa(otto, PROFILI, null, STANZE, true)?.nome, "AD");
+  const lunga = chiSeNeOccupa(nove, PROFILI, null, STANZE, true);
+  assert.notEqual(lunga?.nome, "AD", "un messaggio lungo in una chat aperta deve ancora andare a chi lo sa fare");
+  assert.notEqual(lunga?.perche, PERCHE_BREVE);
+});
+
+test("il primo messaggio di una chat nuova cerca ancora chi lo sa fare, anche se è breve", () => {
+  const s = chiSeNeOccupa("controlla gli incassi di novembre", PROFILI, null, STANZE, false);
+  assert.notEqual(s?.nome, "AD");
+  assert.equal(chiSeNeOccupa("controlla gli incassi di novembre", PROFILI, null, STANZE)?.nome, s?.nome, "senza il quinto argomento la chat è nuova");
+});
+
+test("in una chat aperta la persona toccata da Nicola vince sulla risposta breve", () => {
+  assert.equal(chiSeNeOccupa("sì, procedi", PROFILI, "finanza", STANZE, true)?.nome, "finanza");
+});
+
+test("sotto i 3 caratteri non sceglie nessuno, anche in una chat aperta", () => {
+  assert.equal(chiSeNeOccupa(" sì ", PROFILI, null, STANZE, true), null);
+});
+
+test("contaParole: gli spazi e gli a capo in più non contano, l'apostrofo non spezza", () => {
+  assert.equal(contaParole("  Ti do\n\nl'approvazione  "), 3);
+  assert.equal(contaParole(""), 0);
+});
+
+test("in una chat aperta una domanda breve sull'ufficio resta una domanda sull'ufficio", () => {
+  // Il collaudo l'ha trovato: spostando la risposta breve prima di questa regola, nessuna prova diventava rossa.
+  const s = chiSeNeOccupa("Quanti dipendenti ci sono in ufficio?", PROFILI, null, STANZE, true);
+  assert.equal(s?.nome, "AD");
+  assert.equal(s?.perche, PERCHE_UFFICIO);
+});
