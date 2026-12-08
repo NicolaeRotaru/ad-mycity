@@ -7,12 +7,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { MARCA, MAX_TESTO, compitoDaFinire, ideePronte, leggiCompito, preparaCompito, quandoRoma, testoPerSessione } from "./ufficio/compito.ts";
+import { MARCA, MAX_TESTO, PAUSA_TOCCHI_MS, compitoDaFinire, ideePronte, leggiCompito, preparaCompito, quandoRoma, testoPerSessione, toccoInPausa } from "./ufficio/compito.ts";
 
 const SQUADRA = {
   stanze: [
     { titolo: "Bandi", membri: [{ nome: "grant-writer" }, { nome: "finanza-agevolata" }] },
-    { titolo: "Engineering", membri: [{ nome: "tech" }] },
+    { titolo: "Engineering", membri: [{ nome: "tech" }, { nome: "seo", richieste: ["SEO", "posizionamento per [categoria] a [zona]", "come ci troviamo su Google"] }] },
   ],
 };
 // 7 dicembre 2026, 22:31 UTC = 23:31 a Piacenza (ora solare)
@@ -141,4 +141,31 @@ test("un compito pronto lasciato a metà non si può mandare; finito sì", () =>
   assert.equal(compitoDaFinire("Accordo con Stripe per i rimborsi", idee), false);
   assert.equal(compitoDaFinire("SEO: la pagina del fornaio", idee), false);
   assert.equal(compitoDaFinire("Trova la causa di questo bug", idee), false); // una frase intera parte
+});
+
+test("un segno o una lettera sola dopo l'inizio non finiscono la frase (terzo collaudo, 8/12/2026)", () => {
+  const idee = ideePronte(["migliora il prompt di [senior]", "RLS"]);
+  for (const b of ["Migliora il prompt di.", "Migliora il prompt di …?", "Migliora il prompt di -", "Migliora il prompt di x", "RLS::", "RLS: …", "rls"])
+    assert.equal(compitoDaFinire(b, idee), true, b);
+  assert.equal(compitoDaFinire("Migliora il prompt di seo", idee), false);
+  assert.equal(compitoDaFinire("RLS: la tabella ordini", idee), false);
+});
+
+test("l'API rifiuta il compito a metà come la pagina: chi la chiama a mano non manda «SEO: »", () => {
+  for (const testo of ["SEO: ", "Posizionamento per ", "Posizionamento per …"]) {
+    const r = preparaCompito({ senior: "seo", testo }, SQUADRA, ADESSO);
+    assert.equal(r.ok, false, testo);
+    if (!r.ok) assert.match(r.errore, /a metà/);
+  }
+  assert.equal(preparaCompito({ senior: "seo", testo: "Posizionamento per panifici a Piacenza" }, SQUADRA, ADESSO).ok, true);
+  assert.equal(preparaCompito({ senior: "seo", testo: "Come ci troviamo su Google" }, SQUADRA, ADESSO).ok, true);
+});
+
+test("dopo un salto della pagina i tocchi aspettano un attimo, poi tornano a valere", () => {
+  const t0 = 1_000_000;
+  assert.equal(toccoInPausa(t0 + 50, t0), true); // il secondo tocco di un tocco doppio
+  assert.equal(toccoInPausa(t0 + PAUSA_TOCCHI_MS - 1, t0), true);
+  assert.equal(toccoInPausa(t0 + PAUSA_TOCCHI_MS, t0), false); // chi ha guardato e poi tocca
+  assert.equal(toccoInPausa(t0, 0), false); // nessun salto: nessuna pausa
+  assert.ok(PAUSA_TOCCHI_MS >= 400 && PAUSA_TOCCHI_MS <= 1000, "abbastanza per un tocco doppio, non tanto da sentirlo");
 });

@@ -157,4 +157,12 @@ test("un tocco vicino a una sedia vuota apre chi siede lì, non il collega accan
   assert.equal(sbagli, 0, `${sbagli} tocchi su ${posti.length * 8} hanno aperto un altro senior`);
   // Lontano da tutti, nessuno.
   assert.equal(chiStaQui(-50, -50, pianta.posti, presenti, raggio, alzo), null);
+  // Su uno schermo grande il raggio è piccolo: un tocco sull'angolo della scrivania, lontano dalla persona,
+  // apre comunque chi siede lì (terzo collaudo, 8/12/2026: senza questo, togliere la scrivania non rompeva niente).
+  let angoli = 0;
+  for (const x of posti) {
+    const s = x.scrivania;
+    if (chiStaQui(s.x + 0.05, s.y + 0.05, pianta.posti, new Map(), 0.5, alzo) === x.nome) angoli++;
+  }
+  assert.equal(angoli, posti.length, `${posti.length - angoli} scrivanie toccate sull'angolo non aprono chi ci siede`);
 });

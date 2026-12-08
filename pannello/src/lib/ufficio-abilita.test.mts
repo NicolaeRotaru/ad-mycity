@@ -147,10 +147,41 @@ test("le richieste vere trovano il senior giusto fra i primi 5, e i verbi di chi
   for (const [r, no] of PRIMI_SBAGLIATI) assert.notEqual(chiSaFare(r, profili, 1)[0]?.nome, no, r);
 });
 
+// Terzo collaudo (8/12/2026): «non parte», «è caduto», «scaduto», «menu», «caricare» spostavano frasi di tutti i
+// giorni sul senior sbagliato, qualunque fosse il soggetto. Ognuna di queste aveva il primo nome giusto prima del
+// vocabolario, e sbagliato dopo. Il primo nome conta: è quello acceso sulla mappa.
+const PRIMO_GIUSTO: [string, string[]][] = [
+  ["il sito è caduto stanotte", ["devops-sre", "tech"]],
+  ["è caduto il server", ["devops-sre", "backend-dev", "tech"]],
+  ["il contratto col fornaio è scaduto", ["legale-contrattualista"]],
+  ["la polizza dei rider è scaduta", ["broker-assicurativo"]],
+  ["metti online il menu della pizzeria", ["onboarding-negozi"]],
+  ["devo caricare il catalogo del fruttivendolo", ["ai-copywriter", "onboarding-negozi", "category-manager"]],
+  ["il negozio non va bene, vende poco", ["account-negozi"]],
+  ["il rider non parte", ["rider-fleet", "dispatch", "operations", "live-ops"]],
+  ["la campagna su facebook non parte", ["ads-performance"]],
+];
+
+test("una parola che cambia senso secondo il soggetto non sposta la frase sul senior sbagliato", () => {
+  const profili: ProfiloSenior[] = squadra.stanze.flatMap((s: { membri: ProfiloSenior[] }) => s.membri);
+  const sbagliate = PRIMO_GIUSTO.flatMap(([r, attesi]) => {
+    const primo = chiSaFare(r, profili, 1)[0]?.nome ?? "nessuno";
+    return attesi.includes(primo) ? [] : [`«${r}» → ${primo} (atteso ${attesi.join(" o ")})`];
+  });
+  assert.deepEqual(sbagliate, []);
+  // «il dominio è scaduto» non è roba da buttare: niente sicurezza alimentare.
+  assert.ok(!chiSaFare("il dominio è scaduto", profili, 5).some((c) => c.nome === "food-safety"));
+});
+
 test("la radice: un pronome attaccato al verbo torna all'infinito, e una radice corta ricorda la vocale", () => {
   assert.equal(radice("convincerli"), radice("convincere"));
   assert.ok(tocca(radice("convincerli"), radice("convinco")));
   assert.notEqual(radice("logo"), radice("log")); // un logo non è «controlla i log»
   assert.notEqual(radice("devo"), radice("dev")); // «devo» non è backend-dev
   assert.equal(radice("sito"), radice("siti"));
+  // Un pronome di 2 lettere si toglie solo da un verbo vero: queste sono parole intere.
+  for (const [a, b] of [["esperti", "esperto"], ["aperti", "aperto"], ["merci", "merce"], ["carne", "carni"], ["parti", "parte"]])
+    assert.equal(radice(a), radice(b), `${a} / ${b}`);
+  assert.equal(radice("caricarlo"), radice("caricare"));
+  assert.equal(radice("andarsene"), radice("andare"));
 });

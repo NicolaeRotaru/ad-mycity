@@ -49,13 +49,32 @@ const VUOTE = new Set(
  * no; «numeri di telefono» sono dati personali, non i numeri della settimana.
  */
 const MODI_DI_DIRE: [RegExp, string][] = [
-  [/\bnon si apre\b|\bnon (?:va|funziona|parte)\b/g, " giu errori bug "],
   [/\b(?:dal|sul|col|dallo|sullo) (?:telefono|cellulare|telefonino|smartphone)\b/g, " mobile smartphone "],
   [/\bnumer[oi] di telefono\b/g, " dati personali contatti "],
   [/\bci mette (?:tanto|molto|troppo)\b/g, " lento "],
   [/\bditta individuale\b/g, " impresa registro imprese regime fiscale partita iva "],
   [/\bpunto vendita\b/g, " negozio "],
-  [/\bnon si vede\b|\bsi vede male\b/g, " interfaccia schermo "],
+];
+
+/**
+ * Parole che cambiano senso secondo DI CHI si parla (terzo collaudo, 8/12/2026). «Non parte» è un guasto
+ * se parla del sito, non se parla del rider o della campagna; «è caduto» è un infortunio per un fattorino
+ * e un guasto per il server; «scaduto» è roba da buttare per un prodotto, non per un contratto o una
+ * polizza; «lento» è un problema di prestazioni per una pagina, non per una persona. Senza il soggetto
+ * giusto la parola resta com'è e conta per quello che dice.
+ */
+const DEL_SITO = /\b(?:sito|siti|app|applicazione|pagina|pagine|server|pannello|link|carrello|checkout|login|piattaforma|database|dominio|portale|marketplace|schermata|pulsante|bottone)\b/;
+const PERSONA = /\b(?:fattorin[oi]|rider|corrier[ei]|dipendent[ei]|ragazz[oa]|commess[oa]|lavorator[ei]|client[ei]|signor[ae]?|persona|collega|operai[oa]?)\b/;
+const CIBO = /\b(?:prodott[oi]|cibo|cibi|aliment[io]|alimentari|merce|merci|pane|latte|carne|pesce|formaggi[oi]?|yogurt|frutta|verdura|confezion[ei]|scaffal[ei])\b/;
+const LENTO = " prestazioni affidabilita giu "; // non «performance»: è nel nome di ads-performance
+const SECONDO_IL_SOGGETTO: [RegExp, RegExp, string][] = [
+  [DEL_SITO, /\bnon si apre\b|\bnon (?:va|funziona|parte|carica)\b|\bcadut[oa]\b/g, " giu errori bug "],
+  [DEL_SITO, /\blent[oaie]\b|\blentezza\b/g, LENTO],
+  [DEL_SITO, /\bnon si vede\b|\bsi vede male\b/g, " interfaccia schermo "],
+  [DEL_SITO, /\bmenu\b/g, " menu interfaccia pagine componenti "],
+  [DEL_SITO, /\battaccat[oa]\b/g, " attacco incidenti sicurezza "],
+  [PERSONA, /\bcadut[oa]\b/g, " infortunio incidente sicurezza infortuni "],
+  [CIBO, /\bscadut[oaie]\b/g, " scaduti alimentare haccp "],
 ];
 
 /**
@@ -65,18 +84,12 @@ const MODI_DI_DIRE: [RegExp, string][] = [
  * un'intelligenza: ogni voce viene da una richiesta vera che sbagliava, e la prova misura anche richieste
  * che non sono servite a scriverlo.
  */
-const LENTO = ["prestazioni", "affidabilita", "giu"]; // non «performance»: è nel nome di ads-performance
 const ALTRE_PAROLE: Record<string, string[]> = {
   srl: ["societa", "costituire", "statuto"],
   spa: ["societa", "costituire", "statuto"],
   snc: ["societa", "costituire", "statuto"],
   tasse: ["fiscale", "fisco", "imposte", "tributi", "dichiarazione"],
   tassa: ["fiscale", "fisco", "imposte", "tributi", "dichiarazione"],
-  lento: LENTO,
-  lenta: LENTO,
-  lentezza: LENTO,
-  caricare: LENTO,
-  caricamento: LENTO,
   numeri: ["numeri", "kpi", "analisi"],
   quanti: ["quanti", "numeri", "analisi"],
   quante: ["quante", "numeri", "analisi"],
@@ -93,15 +106,7 @@ const ALTRE_PAROLE: Record<string, string[]> = {
   presta: ["prestito", "credito", "finanziamento", "mutuo"],
   prestito: ["prestito", "credito", "finanziamento", "mutuo"],
   prestiti: ["prestiti", "credito", "finanziamento", "mutuo"],
-  scaduto: ["scaduto", "alimentare", "haccp"],
-  scaduti: ["scaduti", "alimentare", "haccp"],
-  scaduta: ["scaduta", "alimentare", "haccp"],
-  scadute: ["scadute", "alimentare", "haccp"],
-  menu: ["menu", "interfaccia", "pagine", "componenti"],
   hacker: ["hacker", "attacco", "incidenti", "sicurezza"],
-  attaccato: ["attacco", "incidenti", "sicurezza"],
-  caduto: ["infortunio", "incidente", "sicurezza", "infortuni"],
-  caduta: ["infortunio", "incidente", "sicurezza", "infortuni"],
 };
 
 /**
@@ -109,7 +114,8 @@ const ALTRE_PAROLE: Record<string, string[]> = {
  *
  * Due regole in più, dal secondo collaudo del 7/12/2026:
  *  · un verbo con un pronome attaccato torna all'infinito: «convincerli» → «convincere», così trova
- *    «convinco»; «andarsene» → «andare»;
+ *    «convinco»; «andarsene» → «andare». Con i pronomi di 2 lettere serve un tema lungo, se no «esperti»
+ *    diventerebbe «espere» e non troverebbe più «esperto»;
  *  · una radice di 3 lettere ricorda se la parola finiva in vocale: «logo» → «log~», «log» → «log». Senza,
  *    un logo nuovo andava a chi «controlla i log», e «devo» a backend-dev. «sito» e «siti» restano uguali.
  */
@@ -118,7 +124,10 @@ export function radice(parola: string): string {
     .toLowerCase()
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
-    .replace(/(ar|er|ir)(?:sene|sela|selo|celo|cela|gli|li|lo|la|le|ne|mi|ti|ci|si|vi)$/, "$1e");
+    .replace(/(ar|er|ir)(?:sene|sela|selo|celo|cela|gli)$/, "$1e")
+    // Un pronome di 2 lettere solo dopo un tema di almeno 4: «esperti», «aperti», «merci», «parla», «carne»
+    // e «parti» sono parole intere, non «esper-ti» o «par-la» (terzo collaudo, 8/12/2026).
+    .replace(/^(.{4,}?)(ar|er|ir)(?:li|lo|la|le|ne|mi|ti|ci|si|vi)$/, "$1$2e");
   const r = p.replace(/[aeiou]+$/, "");
   if (r.length >= 4) return r;
   if (r.length === 3) return r === p ? r : `${r}~`;
@@ -131,7 +140,10 @@ export function radiciInFila(testo: string, conAltreParole = false): string[] {
     .toLowerCase()
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "");
-  if (conAltreParole) for (const [re, al] of MODI_DI_DIRE) t = t.replace(re, al);
+  if (conAltreParole) {
+    for (const [re, al] of MODI_DI_DIRE) t = t.replace(re, al);
+    for (const [soggetto, re, al] of SECONDO_IL_SOGGETTO) if (soggetto.test(t)) t = t.replace(re, al);
+  }
   const parole = t
     .split(/[^a-z0-9]+/)
     .filter((w) => w.length >= 2 && !VUOTE.has(w))

@@ -27,7 +27,7 @@ import squadra from "@/lib/ufficio/squadra.json";
 import { chiStaQui, costruisciPianta, idStanza, lunghezza, percorso, puntoLungo, PHI, type Pianta, type Posto, type Punto, type StanzaPianta } from "@/lib/ufficio/pianta";
 import { osservazioni, type Evento, type Osservazione, type SchedaSenior, type StatoSenior, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
 import { chiSaFare, type ProfiloSenior } from "@/lib/ufficio/abilita";
-import { compitoDaFinire, ideePronte, MAX_TESTO, testoPerSessione, type CompitoUfficio } from "@/lib/ufficio/compito";
+import { compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
 
 const TILE = 16;
 const S = 1.25; // grandezza degli omini rispetto al quadretto
@@ -188,6 +188,11 @@ export default function Ufficio() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const contRef = useRef<HTMLDivElement | null>(null);
   const schedaRef = useRef<HTMLDivElement | null>(null);
+  // Quando la pagina è saltata al profilo: per un attimo i tocchi sul profilo non contano (vedi toccoInPausa).
+  const saltoRef = useRef(0);
+  // La casella riempita da un compito pronto: «Affida» aspetta un attimo, e il testo scritto a mano si può riavere.
+  const [prontoAppena, setProntoAppena] = useState<{ k: string; da: number } | null>(null);
+  const [tolto, setTolto] = useState<Record<string, string>>({});
   const colonnaRef = useRef<HTMLDivElement | null>(null);
   const statico = useRef<HTMLCanvasElement | null>(null);
   const datiRef = useRef<DatiApi | null>(null);
@@ -479,6 +484,7 @@ export default function Ufficio() {
     requestAnimationFrame(() => {
       const el = schedaRef.current;
       if (!el) return;
+      saltoRef.current = Date.now();
       el.scrollIntoView({ block: "nearest", behavior: fermo ? "auto" : "smooth" });
       el.focus({ preventScroll: true });
     });
@@ -515,6 +521,7 @@ export default function Ufficio() {
     const k = chiaveDi(a);
     const testo = (bozze[k] ?? "").trim();
     if (testo.length < 3 || inVolo.current.has(k)) return;
+    if (prontoAppena?.k === k && toccoInPausa(Date.now(), prontoAppena.da)) return;
     inVolo.current.add(k);
     const metti = (i: Invio) => setInvii((m) => ({ ...m, [k]: i }));
     metti({ stato: "invio" });
@@ -533,6 +540,7 @@ export default function Ufficio() {
       metti({ stato: "ok", richiesta: String(j.richiesta || ""), chi: "senior" in a ? a.senior : a.stanza });
       // Si svuota solo se nel frattempo non hai scritto altro nella stessa casella.
       setBozze((m) => ((m[k] ?? "").trim() === testo ? { ...m, [k]: "" } : m));
+      setTolto((m) => (k in m ? Object.fromEntries(Object.entries(m).filter(([x]) => x !== k)) : m));
       caricaCompiti();
       carica();
     } catch {
@@ -598,16 +606,22 @@ export default function Ufficio() {
     const invio = invii[k] ?? { stato: "pronto" };
     const pronte = ideePronte(idee, 5);
     const daFinire = compitoDaFinire(bozza, pronte);
+    const inPausa = prontoAppena?.k === k;
+    const primaDelPronto = tolto[k];
     const scrivi = (testo: string) => {
       setBozze((m) => ({ ...m, [k]: testo }));
       if (invio.stato !== "invio") setInvii((m) => ({ ...m, [k]: { stato: "pronto" } }));
+    };
+    const scriviAMano = (testo: string) => {
+      scrivi(testo);
+      if (primaDelPronto != null) setTolto((m) => Object.fromEntries(Object.entries(m).filter(([x]) => x !== k)));
     };
     return (
     <form
       className="surface-muted p-[13px] space-y-[8px]"
       onSubmit={(e) => {
         e.preventDefault();
-        if (!daFinire) affida(a);
+        if (!daFinire && !inPausa) affida(a);
       }}
     >
       <label className="block text-[13px] font-semibold" htmlFor="ufficio-compito">
@@ -616,11 +630,11 @@ export default function Ufficio() {
       <textarea
         id="ufficio-compito"
         value={bozza}
-        onChange={(e) => scrivi(e.target.value)}
+        onChange={(e) => scriviAMano(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
             e.preventDefault();
-            if (!daFinire) affida(a);
+            if (!daFinire && !inPausa) affida(a);
           }
           // Esc nella casella non chiude il profilo: chi scrive non deve perdere il posto.
           if (e.key === "Escape") e.stopPropagation();
@@ -637,7 +651,14 @@ export default function Ufficio() {
               key={x.etichetta}
               type="button"
               onClick={(e) => {
+                // Quello che avevi scritto a mano non sparisce: resta da riprendere con un tocco.
+                const scritto = bozza.trim();
+                if (scritto && !pronte.some((p) => p.testo.trim() === scritto) && scritto !== (primaDelPronto ?? "").trim())
+                  setTolto((m) => ({ ...m, [k]: bozza }));
                 scrivi(x.testo);
+                const da = Date.now();
+                setProntoAppena({ k, da });
+                window.setTimeout(() => setProntoAppena((p) => (p?.da === da ? null : p)), PAUSA_TOCCHI_MS + 30);
                 // Un compito da finire («Accordo con …») lascia il cursore in fondo, pronto a scrivere.
                 const casella = e.currentTarget.form?.querySelector("textarea");
                 requestAnimationFrame(() => {
@@ -652,10 +673,15 @@ export default function Ufficio() {
           ))}
         </div>
       )}
+      {primaDelPronto != null && (
+        <button type="button" className="text-xs font-medium text-black/70 hover:underline" onClick={() => scriviAMano(primaDelPronto)}>
+          ↩ Rimetti quello che avevi scritto
+        </button>
+      )}
       <div className="flex items-center gap-2">
         <button
           type="submit"
-          disabled={bozza.trim().length < 3 || daFinire || invio.stato === "invio"}
+          disabled={bozza.trim().length < 3 || daFinire || inPausa || invio.stato === "invio"}
           className="rounded-lg bg-brand text-white text-sm font-medium px-3 py-1.5 hover:bg-brand-dark disabled:opacity-50"
         >
           {invio.stato === "invio" ? "Lo metto in coda…" : "stanza" in a ? "Affida alla squadra" : `Affida a ${nome}`}
@@ -766,7 +792,22 @@ export default function Ufficio() {
   );
 
   const pannelloScheda = (scheda || stanzaSel) && (
-    <div ref={schedaRef} tabIndex={-1} aria-live="polite" className="card p-[21px] space-y-[8px] lg:shadow-hover outline-none focus-visible:ring-2 focus-visible:ring-brand">
+    <div
+      ref={schedaRef}
+      tabIndex={-1}
+      aria-live="polite"
+      className="card p-[21px] space-y-[8px] lg:shadow-hover outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      // Il profilo è appena arrivato sotto il dito: il tocco era per la mappa, non per lui.
+      onMouseDownCapture={(e) => {
+        if (toccoInPausa(Date.now(), saltoRef.current)) e.preventDefault();
+      }}
+      onClickCapture={(e) => {
+        if (toccoInPausa(Date.now(), saltoRef.current)) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+    >
       {scheda && (
         <>
           <div className="flex items-start gap-[8px]">
@@ -1570,6 +1611,9 @@ function disegnaVivo(
     if (x.fumetto) fumetto(g, k, x.p, x.modo, x.fumetto, x.colore, x.fumetto === "z" ? t + (hash(x.nome) % 5) * 0.444 : 0);
   }
 
+  // I cartellini già messi: quelli dopo si spostano per non coprirli.
+  const occupati: Riquadro[] = [];
+
   // Un riquadro in alto toccato, o una ricerca «chi lo sa fare?»: un velo chiaro su tutto, e si riaccendono
   // solo le postazioni di quello stato, o di chi lo sa fare. Con tutti e due, devono valere tutti e due.
   if (o.filtro || o.evidenzia) {
@@ -1595,8 +1639,9 @@ function disegnaVivo(
     for (const x of personeF) if (x.fumetto) fumetto(g, k, x.p, x.modo, x.fumetto, x.colore, x.fumetto === "z" ? t + (hash(x.nome) % 5) * 0.444 : 0);
     // Chi lo sa fare porta il nome sopra la testa: sono pochi, e vanno trovati a colpo d'occhio.
     if (ev) {
-      const occupati: Riquadro[] = [];
-      for (const c of sedieF) etichetta(g, k, pos.get(c.nome) ?? p.posti[c.nome]?.seduto, nomeDi(c.nome), "rgba(177,92,67,0.95)", occupati);
+      const scelti = new Set([o.sel, o.hover].flatMap((b) => (b?.tipo === "senior" ? [b.nome] : [])));
+      for (const c of sedieF)
+        if (!scelti.has(c.nome)) etichetta(g, k, pos.get(c.nome) ?? p.posti[c.nome]?.seduto, nomeDi(c.nome), "rgba(177,92,67,0.95)", occupati);
     }
   }
 
@@ -1613,7 +1658,8 @@ function disegnaVivo(
     g.strokeRect(st.x * k, st.y * k, st.w * k, st.h * k);
   }
 
-  // senior scelto o sotto il puntatore, col suo nome
+  // senior scelto o sotto il puntatore, col suo nome: il suo cartellino scuro sostituisce quello della ricerca
+  // e si mette dove non copre gli altri (terzo collaudo, 8/12/2026: montatore-video copriva regista-virale).
   for (const [b, colore] of [
     [o.hover, "rgba(255,255,255,0.9)"],
     [o.sel, "#B15C43"],
@@ -1625,7 +1671,7 @@ function disegnaVivo(
     g.lineWidth = Math.max(2, k * 0.1);
     g.strokeRect((q.x - 0.75 * S) * k, (q.y - 1.5 * S) * k, 1.5 * S * k, 1.85 * S * k);
     const st = stato.get(b.nome);
-    etichetta(g, k, q, st ? `${nomeDi(b.nome)} · ${STATI[st].breve.toLowerCase()}` : nomeDi(b.nome), "rgba(30,26,23,0.9)");
+    etichetta(g, k, q, st ? `${nomeDi(b.nome)} · ${STATI[st].breve.toLowerCase()}` : nomeDi(b.nome), "rgba(30,26,23,0.9)", occupati);
   }
   return pos;
 }

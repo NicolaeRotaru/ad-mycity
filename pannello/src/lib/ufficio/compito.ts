@@ -17,7 +17,7 @@ export const MARCA = "[ufficio]";
 export const MIN_TESTO = 3;
 export const MAX_TESTO = 4000;
 
-type SquadraMinima = { stanze: { titolo: string; membri: { nome: string }[] }[] };
+type SquadraMinima = { stanze: { titolo: string; membri: { nome: string; richieste?: readonly string[] }[] }[] };
 
 export type CompitoPronto = { ok: true; richiesta: string; esperto: string; chi: string; squadra: boolean };
 export type CompitoRifiutato = { ok: false; errore: string };
@@ -59,6 +59,11 @@ export function preparaCompito(
   const senior = typeof input.senior === "string" ? input.senior.trim() : "";
   const stanza = typeof input.stanza === "string" ? input.stanza.trim() : "";
   if (!!senior === !!stanza) return { ok: false, errore: "Scegli a chi dare il compito: un dipendente o una stanza." };
+
+  // Lo stesso blocco della pagina vale anche qui: chi chiama l'API a mano non manda «SEO: » come compito.
+  const richieste = senior ? squadra.stanze.flatMap((s) => s.membri).find((m) => m.nome === senior)?.richieste : undefined;
+  if (richieste && compitoDaFinire(testo, ideePronte(richieste, 5)))
+    return { ok: false, errore: "Il compito è a metà: finisci la frase, poi mandalo." };
 
   const quando = quandoRoma(adesso);
   const testa = (per: string) => `${MARCA} Compito di Nicola per ${per} · dato dall'ufficio del Pannello il ${quando}.`;
@@ -184,11 +189,34 @@ export function ideePronte(richieste: readonly string[], quante = 5): IdeaPronta
   return out;
 }
 
+/** Per confrontare una bozza con l'inizio di un compito: minuscole, senza spazi e segni in fondo («RLS::», «di …?»). */
+const senzaCoda = (x: string) => x.trim().toLowerCase().replace(/[\s\p{P}\p{S}]+$/u, "");
+
 /**
  * La casella contiene ancora SOLO l'inizio di un compito pronto («Accordo con », «SEO: »): non è un compito,
  * e «Affida» resta spento finché Nicola non scrive il resto (secondo collaudo del 7/12/2026: partiva così).
+ * Un punto, due puntini, un trattino o una lettera sola dopo l'inizio non bastano (terzo collaudo, 8/12/2026):
+ * servono almeno due lettere o cifre nuove.
  */
 export function compitoDaFinire(bozza: string, idee: readonly IdeaPronta[]): boolean {
-  const b = bozza.trim().replace(/:$/, "").trim().toLowerCase();
-  return idee.some((i) => !i.completa && i.testo.trim().replace(/:$/, "").trim().toLowerCase() === b);
+  const b = senzaCoda(bozza);
+  return idee.some((i) => {
+    if (i.completa) return false;
+    const inizio = senzaCoda(i.testo);
+    if (!inizio || !b.startsWith(inizio)) return false;
+    return (b.slice(inizio.length).match(/[\p{L}\p{N}]/gu) ?? []).length < 2;
+  });
+}
+
+/**
+ * Quanto restano fermi i tocchi dopo che la pagina è saltata a un profilo, o dopo che un compito pronto è
+ * entrato nella casella (terzo collaudo, 8/12/2026). Sul telefono il profilo arriva sotto il dito: tre tocchi
+ * veloci sullo stesso punto toccavano l'omino, poi un compito pronto, poi «Affida», e partiva un compito che
+ * Nicola non aveva né scritto né letto. 700 millesimi bastano a fermare il tocco doppio, e chi legge non li sente.
+ */
+export const PAUSA_TOCCHI_MS = 700;
+
+/** `da` è quando la pagina è saltata o la casella si è riempita da sola; 0 = mai. */
+export function toccoInPausa(adesso: number, da: number, pausa = PAUSA_TOCCHI_MS): boolean {
+  return da > 0 && adesso >= da && adesso - da < pausa;
 }
