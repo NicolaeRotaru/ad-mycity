@@ -2308,6 +2308,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Da sentire con le tue orecchie, in cuffia:** i secondi da 10,5 a 13,6, la frase «Alle sei e mezza si accendono i fornelli». Il tono adesso è giusto, ma il colore della voce è un po' più scuro delle frasi vicine, e nessun programma qui sa dire se si sente. La domanda è una: sembra la stessa persona? Se no, domattina dopo le 9:40 la rifaccio col modello degli spot di MyCity.
 - **Cosa cambia:** il lunedì di dicembre, di solito perso, diventa una sera in più da vendere, tre volte. Il numero da guardare sono i messaggi su WhatsApp per un tavolo nei tre lunedì.
 - **Se va bene:** rispondi «ok Tropico», oppure dimmi la frase o l'immagine che non ti suona. Dopo il sì del titolare, l'annuncio si carica dal Gestore inserzioni di Meta sulla pagina del Tropico, col testo e le impostazioni qui sopra.
+- **Risposta di Nicola (2026-12-08 15:32):** «il video è bellissimo e va oltre le mie aspettative, va revisionato». La revisione è rimandata: il limite settimanale era all'1%. Si riprende da questa card.
 
 ## Approva la risposta automatica per chi scrive ENTRO su Instagram, poi attivala (aggiunta 2026-12-05 22:38)
 - **Reparto:** @content-social.
