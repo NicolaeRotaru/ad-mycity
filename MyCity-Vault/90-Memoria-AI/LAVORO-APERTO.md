@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-07 14:46
+aggiornato: 2026-12-08 15:55
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -39,6 +39,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 **Aggiornato il 2026-12-07 14:46:** Nicola ha scritto «ok gmail assistenza». L'AD ha messo su Vercel le due impostazioni dell'assistenza, tutte e due su mycity.info@gmail.com. La prima fa arrivare lì gli avvisi del modulo contatti e gli allarmi del sito. La seconda fa arrivare lì le risposte dei clienti alle email del sito. Valgono dal prossimo rilascio del sito: va fatto girare di nuovo, con un rilascio nuovo o col pulsante su Vercel. Resta aperto il flusso che manda l'analisi a chi dice sì.
 
 **Aggiornato il 2026-12-06 23:57:** Nicola ha risposto «inviamo l'email anche senza consensi». L'AD non la esegue: oltre alla legge, le regole di Gmail e di Resend vietano le email non richieste. Motivi in `DECISIONI.md` alla stessa ora. Nessuna sessione mandi email a chi non ha detto sì. Aspetta la scelta della strada legale (telefonata o visita, poi l'email a chi dice sì).
+
+**L'ufficio del venditore aspetta l'unione sul marketplace (aperto 2026-12-08 15:55).** Nel pannello del negozio approvato c'è «Il tuo ufficio»: 14 servizi già al lavoro e 10 in arrivo, chiesti su WhatsApp con «Lo voglio prima». **Tocca a Nicola** unire la richiesta sul marketplace. **Resta all'AD**, dopo l'unione, contare quali scrivanie in arrivo chiedono di più i negozianti, per scegliere la prima da costruire. Dettaglio nel DECISIONI dell'8/12 alle 15:55.
 
 **L'ufficio della squadra è nel Pannello in produzione: restano tre decisioni, e la versione coi compiti aspetta l'unione (aperto 2026-12-06 23:29, online dal 2026-12-07 00:48, compiti dal 2026-12-07 23:37).** ⑤ Nuovo, 7/12 sera: la pianta entra intera nello schermo, senza + e −. Ogni profilo dice cosa sa fare il senior. Da un profilo, da una stanza o dall'AD si dà un compito, che entra nella coda vera. Un collaudatore l'ha provata tre volte, l'ultima l'8/12 alle 01:45, e i difetti trovati sono riparati. Aspetta che Nicola unisca la richiesta #1246 su ad-mycity. Il limite: il worker che esegue la coda è spento dal 7/10. Finché Nicola non lo riaccende sul server, i compiti restano in coda. Nel frattempo la pagina fa copiare il compito per una sessione. La pagina /ufficio mostra i 131 senior al lavoro nella pianta di un ufficio. ① Fatto: Nicola ha unito la #1240 e il Pannello si è rilasciato da solo alle 00:48, con l'azione che parte quando cambia il suo codice. I 5 della prova risultano accesi. ② Vuoi far lavorare tutti i 131 una volta? La prova su 5 è costata in media 45 mila token per un senior su sonnet e 63 mila su opus: tutti i 131 sono circa 6,7 milioni di token. ③ L'autonomia vera: il worker sveglia i senior a rotazione con un compito vero e loro timbrano. Prima va riparato il worker: in 7 giorni 0 lavori finiti e 46 annullati, letti nell'anteprima il 7/12 alle 00:05. Ogni mattina alle 10 «giro» e «playbook» entrano in coda e vengono annullati nello stesso secondo. ④ Dalla prova sono nate due carte in coda. La 330 sono quattro domande da portare a un commercialista entro l'11/12. La 331 sono le protezioni e la mappa dei rischi, il giorno del primo fattorino. La richiesta è la #1240 su ad-mycity. Dettaglio nel DECISIONI di oggi.
 

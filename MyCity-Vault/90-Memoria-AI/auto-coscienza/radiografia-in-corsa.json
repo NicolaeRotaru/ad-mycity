@@ -1,49 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-08 01:45",
+  "aggiornato": "2026-12-08 15:49",
   "scansioni": [
-    {
-      "quando": "2026-10-11 02:24",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/apprendimento-guardiano.mjs": "b8f832a67ac0",
-        "cervello/documenti-di-governo.mjs": "ecab81e3d95c",
-        "cervello/errore-motore.mjs": "9971410e7263",
-        "cervello/lib-sensori-verdetto.mjs": "4ba52d695fbe",
-        "cervello/retry-policy.mjs": "38d4fb7a9831",
-        "cervello/scadenzario-check.mjs": "6ad7beb8de73",
-        "cervello/stampo-check.mjs": "5fcf5a3360af",
-        "cervello/stampo-metro.mjs": "3b84dc86b882"
-      }
-    },
-    {
-      "quando": "2026-10-11 03:23",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/apprendimento-guardiano.mjs": "b8f832a67ac0",
-        "cervello/documenti-di-governo.mjs": "ecab81e3d95c",
-        "cervello/errore-motore.mjs": "9971410e7263",
-        "cervello/lib-sensori-verdetto.mjs": "4ba52d695fbe",
-        "cervello/retry-policy.mjs": "38d4fb7a9831",
-        "cervello/scadenzario-check.mjs": "d0bf1a0f59a6",
-        "cervello/stampo-check.mjs": "15705e413945",
-        "cervello/stampo-metro.mjs": "28b2efceeae7"
-      }
-    },
     {
       "quando": "2026-10-11 03:53",
       "casa": "macchina",
@@ -7706,6 +7664,36 @@
         "pannello/src/lib/ufficio/compito.ts": "776e9568628c",
         "pannello/src/lib/ufficio/pianta.ts": "6f677a45ebbf",
         "pannello/src/lib/ufficio/stato.ts": "6153e6b76679"
+      }
+    },
+    {
+      "quando": "2026-12-08 15:49",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/seller/ufficio.ts": "ded5bcb2bf20"
+      }
+    },
+    {
+      "quando": "2026-12-08 15:49",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/seller/ufficio/page.tsx": "3b601f63ba8d",
+        "components/seller/UfficioDelNegozio.tsx": "f097384cd31b",
+        "components/seller/SellerShell.tsx": "94b837e48765"
       }
     }
   ]
