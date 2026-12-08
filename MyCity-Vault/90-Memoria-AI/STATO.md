@@ -1,16 +1,20 @@
 ---
 tipo: stato
-aggiornato: 2026-12-08 16:06
+aggiornato: 2026-12-08 16:48
 fonte: AD digitale (giro, cervello/giro.md)
 ---
 
-> 🏢 **2026-12-08 16:06 — Il negoziante ha il suo ufficio nel pannello del sito: unito alle 16:46.**
+> 🏢 **2026-12-08 16:48 — Il negoziante ha il suo ufficio nel pannello del sito: unito alle 16:46.**
 >
 > È come l'ufficio della squadra nel Pannello, ma per il negozio: quattro stanze e 24 scrivanie. Quattordici sono servizi che offriamo già: foto, social e Google, sito e analisi si chiedono su WhatsApp, gli altri aprono la pagina del pannello. Dieci sono in arrivo, pensati per i negozi di alimentari, e il bottone «Lo voglio prima» te li chiede su WhatsApp: conta quali chiedono di più. Hai unito la richiesta #429 del marketplace alle 16:46, e il rilascio su Vercel è partito subito dopo. Dettaglio nel DECISIONI dell'8/12 alle 15:55.
 
-> 🏢 **2026-12-08 02:41 — Nell'ufficio del Pannello si danno i compiti ai senior.**
+> 🗂️ **2026-12-08 15:48 — I compiti dell'ufficio li fa l'AD, passando da n8n.**
 >
-> La pianta entra intera nello schermo e ogni profilo dice cosa sa fare il senior. Da un profilo, da una stanza o dall'AD si scrive un compito, che entra nella coda vera dei lavori. Il worker che esegue la coda è spento dal 7/10: finché non lo riaccendi sul server, i compiti restano in coda e la pagina fa copiare il testo per una sessione. Dettaglio nel DECISIONI del 7/12 alle 23:37.
+> Prima restavano fermi: il server che li eseguiva è spento dal 24/11. Adesso il Pannello lo passa a n8n, n8n lo fa fare all'AD sul piano Max e la risposta torna nell'ufficio. Si accende quando unisci le due modifiche, metti il segreto su Vercel e carichi il flusso 28 su n8n.
+
+> 🛒 **2026-12-08 13:20 — Nel pannello del venditore adesso c'è un abbonamento solo.**
+>
+> Nicola ha unito la modifica del sito l'8/12 alle 13:09. Il venditore vede un solo abbonamento, quello da 100 euro al mese col primo mese gratis, al posto dei tre di prima (100, 200 e 300 euro). Si iscrive con email e password più le spunte di legge: la partita IVA e gli altri dati li mette dopo. Un negozio senza nome e senza posizione non si può approvare. Il resto del listino (preventivi, cassa, i tre prodotti di SDG) si fa dal 9/12.
 
 > 🎬 **2026-12-06 13:10 — Tropico: 5 contenuti di dicembre senza audio aspettano il tuo sì su Telegram.**
 >

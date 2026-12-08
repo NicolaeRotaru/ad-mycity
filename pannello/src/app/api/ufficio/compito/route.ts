@@ -1,16 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
-import { creaLavoroEsito, leggiRigheCompitiUfficio } from "@/lib/store";
+import { cambiaCompitoUfficioSeStato, creaLavoroEsito, leggiRigheCompitiUfficio } from "@/lib/store";
 import squadra from "@/lib/ufficio/squadra.json";
 import { leggiCompito, preparaCompito, type CompitoUfficio } from "@/lib/ufficio/compito";
+import { corpoPerN8n, mandaCompito, NOTA_IN_CORSO, scegliVia } from "@/lib/ufficio/via-ad";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
-// Come /api/lavori: sopra il budget interno della scrittura (~8 s), così l'errore vero torna sempre.
-export const maxDuration = 20;
+// La scrittura nella coda usa fino a ~8 s e l'invio a n8n fino a 10 s: 30 s lasciano tornare l'errore vero.
+export const maxDuration = 30;
 
 // I COMPITI DATI DALL'UFFICIO (Nicola, 7/12/2026). Il testo e le regole sono in @/lib/ufficio/compito
-// (provati da lib/ufficio-compito.test.mts); qui solo la lettura e la scrittura della coda vera.
+// (provati da lib/ufficio-compito.test.mts); qui la lettura e la scrittura della coda vera.
+// Dall'8/12/2026 il compito parte anche verso n8n («28 · Compito dall'Ufficio» → «90 · Chiedi all'AD», piano
+// Max): il server dell'AD è spento per sempre. Le regole della strada sono in @/lib/ufficio/via-ad.
 
 /** GET: gli ultimi compiti dati dall'ufficio. `compiti: null` = la coda non si legge, non «nessun compito». */
 export async function GET() {
@@ -48,9 +51,30 @@ export async function POST(req: NextRequest) {
       { status: esito.motivo === "config" ? 503 : 502 },
     );
   }
-  return NextResponse.json({
-    ok: true,
-    compito: leggiCompito({ ...esito.lavoro, richiesta: pronto.richiesta }),
-    richiesta: pronto.richiesta,
-  });
+  const lavoro = esito.lavoro;
+  const risposta = (via: "ad" | "coda" | "incerto", extra: Record<string, unknown> = {}, riga = lavoro) =>
+    NextResponse.json({ ok: true, via, compito: leggiCompito({ ...riga, richiesta: pronto.richiesta }), richiesta: pronto.richiesta, ...extra });
+
+  const strada = scegliVia({ url: process.env.N8N_COMPITI_URL, segreto: process.env.N8N_COMPITI_SEGRETO });
+  if (strada.via === "coda") return risposta("coda", { motivo: strada.motivo });
+
+  const invio = await mandaCompito(
+    strada,
+    corpoPerN8n({ id: lavoro.id, chi: pronto.chi, esperto: pronto.esperto, squadra: pronto.squadra, richiesta: pronto.richiesta, origine: req.nextUrl.origin }),
+  );
+  if (invio.preso) {
+    // Se l'AD ha già risposto (risposta dalla memoria di n8n), la riga non è più «in coda» e questo non la tocca.
+    const riga = await cambiaCompitoUfficioSeStato(lavoro.id, ["in_attesa"], { stato: "in_corso", risultato: NOTA_IN_CORSO });
+    return risposta("ad", {}, riga && riga !== "non_collegata" ? riga : lavoro);
+  }
+  if (invio.certo) {
+    // Di sicuro non è partito: la riga si chiude in «errore», così non resta in una coda che nessuno legge.
+    await cambiaCompitoUfficioSeStato(lavoro.id, ["in_attesa"], { stato: "errore", risultato: `Non è partito: ${invio.motivo}.` });
+    return NextResponse.json(
+      { ok: false, error: `Il compito non è partito: ${invio.motivo}. Riprova fra poco; se si ripete, va controllato il flusso n8n «28 · Compito dall'Ufficio».` },
+      { status: 502 },
+    );
+  }
+  // Non si sa: n8n può averlo preso. La riga resta in coda; se la risposta arriva, la chiude n8n.
+  return risposta("incerto", { motivo: invio.motivo });
 }
