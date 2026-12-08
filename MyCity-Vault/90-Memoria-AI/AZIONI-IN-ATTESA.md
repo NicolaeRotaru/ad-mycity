@@ -48,7 +48,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 Cosa cambia: i post e le storie di MyCity escono da soli all'ora scritta nel calendario, anche quando consegni.
 Se va bene: attivo MyCity nel foglio dei clienti, provo una storia di prova e poi carico le uscite del pacchetto (card #332) con data e ora.
 
-Dettagli: flusso «01 · Pubblica contenuti (Instagram + Facebook)» (HP8njF4fXq3aTXDa) legge il foglio «Social Clienti», righe con stato approvato e data_ora; il cliente vuole ig_user_id e fb_page_id, che scrive il flusso «10 · Attiva cliente». Controllo dell'8/12 13:00 con «AD · Calendario e Meta (a mano)»: me/accounts restituisce solo «Tropico Latino » e «El Tropico Latino»; la scheda Clienti ha 16 righe, nessuna di MyCity. Le storie pubblicate dall'API non hanno l'adesivo link: resta la freccia verso «Invia messaggio». TikTok non ha pubblicatore: sempre a mano. Fatto `social.profili-mycity`.
+Dettagli: flusso «01 · Pubblica contenuti (Instagram + Facebook)» (HP8njF4fXq3aTXDa) legge il foglio «Social Clienti», righe con stato approvato e data_ora; il cliente vuole ig_user_id e fb_page_id, che scrive il flusso «10 · Attiva cliente». Controllo dell'8/12 13:00 con «AD · Calendario e Meta (a mano)»: me/accounts restituisce solo «Tropico Latino » e «El Tropico Latino»; la scheda Clienti ha 16 righe, nessuna di MyCity. Ricontrollato alle 15:49 dell'8/12 (esecuzione 16343): uguale, solo le due pagine di Tropico Latino coi loro Instagram. Le storie pubblicate dall'API non hanno l'adesivo link: resta la freccia verso «Invia messaggio». TikTok non ha pubblicatore: sempre a mano. Fatto `social.profili-mycity`.
 
 ---
 
