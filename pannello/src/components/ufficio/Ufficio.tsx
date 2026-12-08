@@ -36,7 +36,12 @@ const SOSTA = 1.332; // 12 × 111 ms: quanto resta davanti alla porta o all'arch
 const FERMO = 2.109; // 19 × 111 ms: una mossa senza camminata
 const POLL_MS = 60_000;
 
-type DatiApi = DatiUfficio & { quaderni_aggiornati?: string | null; worker?: { ultimo: string | null; vivo: boolean | null } };
+type DatiApi = DatiUfficio & {
+  quaderni_aggiornati?: string | null;
+  worker?: { ultimo: string | null; vivo: boolean | null };
+  /** «ad» = i compiti li fa l'AD sul piano Max passando da n8n; «coda» = restano nella coda del worker. */
+  compiti_via?: "ad" | "coda";
+};
 
 /** Un senior come lo racconta il suo profilo: dal mansionario vero (cervello/genera-squadra-ufficio.mjs). */
 type Profilo = ProfiloSenior & { stanza: string; modello: string | null; rimanda: { per: string; a: string }[] };
@@ -45,7 +50,11 @@ type Profilo = ProfiloSenior & { stanza: string; modello: string | null; rimanda
 type Destinatario = { senior: string } | { stanza: string };
 /** La chiave di una bozza: ogni destinatario ha la sua, così cambiare dipendente non cancella niente. */
 const chiaveDi = (a: Destinatario) => ("senior" in a ? `senior:${a.senior}` : `stanza:${a.stanza}`);
-type Invio = { stato: "pronto" } | { stato: "invio" } | { stato: "ok"; richiesta: string; chi: string } | { stato: "errore"; messaggio: string };
+type Invio =
+  | { stato: "pronto" }
+  | { stato: "invio" }
+  | { stato: "ok"; richiesta: string; chi: string; via: "ad" | "coda" | "incerto" }
+  | { stato: "errore"; messaggio: string };
 
 const STATO_COMPITO: Record<string, { parola: string; colore: string }> = {
   in_attesa: { parola: "In coda", colore: "#e09f3e" },
@@ -537,7 +546,8 @@ export default function Ufficio() {
         metti({ stato: "errore", messaggio: j?.error || `Il Pannello ha risposto ${r.status}: il compito non è partito.` });
         return;
       }
-      metti({ stato: "ok", richiesta: String(j.richiesta || ""), chi: "senior" in a ? a.senior : a.stanza });
+      const via = j.via === "ad" || j.via === "incerto" ? j.via : "coda";
+      metti({ stato: "ok", richiesta: String(j.richiesta || ""), chi: "senior" in a ? a.senior : a.stanza, via });
       // Si svuota solo se nel frattempo non hai scritto altro nella stessa casella.
       setBozze((m) => ((m[k] ?? "").trim() === testo ? { ...m, [k]: "" } : m));
       setTolto((m) => (k in m ? Object.fromEntries(Object.entries(m).filter(([x]) => x !== k)) : m));
@@ -592,8 +602,10 @@ export default function Ufficio() {
   // Il worker scarta i lavori rimasti in coda più di 2 giorni (worker.sh, SOGLIA_ABBANDONO_MIN = 2880 minuti):
   // «aspetta finché non lo riaccendi» non è vero per sempre, e va detto.
   const DUE_GIORNI = "Se resta in coda più di 2 giorni, alla ripartenza il worker lo chiude senza farlo: allora ridallo.";
-  const fraseWorker =
-    worker?.vivo === false
+  const viaAD = dati?.compiti_via === "ad";
+  const fraseWorker = viaAD
+    ? null
+    : worker?.vivo === false
       ? `Il worker è spento${worker.ultimo ? ` dal ${quando(worker.ultimo)}${giorniWorker != null && giorniWorker >= 1 ? `, ${giorniWorker} ${giorniWorker === 1 ? "giorno" : "giorni"} fa` : ""}` : ""}: i compiti entrano in coda ma nessuno li prende finché non lo riaccendi. ${DUE_GIORNI}`
       : dati && worker?.vivo == null
         ? "Non so se il worker è acceso: non riesco a leggere il suo segnale di vita. Il compito entra in coda lo stesso."
@@ -684,15 +696,23 @@ export default function Ufficio() {
           disabled={bozza.trim().length < 3 || daFinire || inPausa || invio.stato === "invio"}
           className="rounded-lg bg-brand text-white text-sm font-medium px-3 py-1.5 hover:bg-brand-dark disabled:opacity-50"
         >
-          {invio.stato === "invio" ? "Lo metto in coda…" : "stanza" in a ? "Affida alla squadra" : `Affida a ${nome}`}
+          {invio.stato === "invio" ? "Lo mando…" : "stanza" in a ? "Affida alla squadra" : `Affida a ${nome}`}
         </button>
         <span className="text-xs text-black/50">{daFinire ? "Finisci la frase, poi mandalo" : "Ctrl+Invio per mandarlo"}</span>
       </div>
       {invio.stato === "errore" && <p className="text-sm text-[#b23a48]">{invio.messaggio}</p>}
       {invio.stato === "ok" && (
         <div className="text-sm space-y-1" aria-live="polite">
-          <p className="font-medium text-[#3d7a47]">Fatto: il compito è in coda.</p>
-          {worker?.vivo ? (
+          <p className="font-medium text-[#3d7a47]">{invio.via === "ad" ? "Fatto: il compito è partito." : "Fatto: il compito è in coda."}</p>
+          {invio.via === "ad" ? (
+            <p className="text-black/65">
+              L&apos;AD ci sta lavorando sul tuo piano Max, passando da n8n. La risposta arriva qui sotto, di solito in pochi minuti e al massimo in 15.
+            </p>
+          ) : invio.via === "incerto" ? (
+            <p className="text-black/65">
+              n8n non ha confermato in tempo: forse è partito lo stesso. Se fra 20 minuti qui sotto non vedi la risposta, ridallo.
+            </p>
+          ) : worker?.vivo ? (
             <p className="text-black/65">
               {"senior" in a && a.senior !== "AD"
                 ? `Il worker lo prende fra pochi minuti: vedrai ${nome} mettersi al lavoro sulla mappa.`
@@ -756,7 +776,14 @@ export default function Ufficio() {
                   )}
                 </div>
                 <div className="line-clamp-2 break-words">{c.testo}</div>
-                {c.esito && <div className="mt-0.5 text-black/60 line-clamp-3 break-words">{c.esito}</div>}
+                {c.risposta ? (
+                  <details className="mt-0.5 text-black/60">
+                    <summary className="cursor-pointer line-clamp-3 break-words">{c.esito}</summary>
+                    <div className="mt-1 whitespace-pre-wrap break-words text-black/75">{c.risposta}</div>
+                  </details>
+                ) : (
+                  c.esito && <div className="mt-0.5 text-black/60 line-clamp-3 break-words">{c.esito}</div>
+                )}
               </li>
             );
           })}
@@ -935,7 +962,9 @@ export default function Ufficio() {
           fare ognuno e i compiti già pronti da affidare.
         </p>
       </div>
-      {fraseWorker ? (
+      {viaAD ? (
+        <p className="text-sm text-[#3d7a47]">I compiti li fa l&apos;AD sul tuo piano Max, passando da n8n: non serve il worker. La risposta arriva qui sotto.</p>
+      ) : fraseWorker ? (
         <p className="text-sm text-[#9a5b13] surface-muted p-[13px]">{fraseWorker}</p>
       ) : worker?.vivo ? (
         <p className="text-sm text-[#3d7a47]">Il worker è acceso: i compiti partono fra pochi minuti.</p>

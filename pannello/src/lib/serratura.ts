@@ -92,6 +92,32 @@ export function difesaBattito(a: AmbienteDifesa): EsitoDifesa {
 }
 
 /**
+ * La difesa della porta da cui n8n rimette la risposta dell'AD a un compito dell'ufficio
+ * (/api/ufficio/compito/esito, Nicola 8/12/2026). La chiama solo il flusso n8n «28 · Compito
+ * dall'Ufficio», mai un browser: quindi qui NON c'è la strada «stessa origine» del battito.
+ *
+ * Una strada sola: l'intestazione `x-mycity-segreto` uguale a N8N_COMPITI_SEGRETO. Senza segreto
+ * configurato, o con uno più corto di 24 caratteri, la porta non esiste (503, e il motivo lo dice).
+ * Lo stesso segreto apre solo questa porta: non vale come PANNELLO_TOKEN per le altre rotte.
+ */
+export function difesaEsitoCompito(a: AmbienteDifesa): EsitoDifesa {
+  const h = a.header || {};
+  const segreto = (a.segreto || "").trim();
+  if (segreto.length < 24) {
+    return {
+      ammessa: false,
+      status: 503,
+      motivo: segreto
+        ? "Risposte dell'AD non configurate: N8N_COMPITI_SEGRETO è più corto di 24 caratteri, quindi si indovina. Mettine uno lungo su Vercel e nella credenziale di n8n."
+        : "Risposte dell'AD non configurate: manca N8N_COMPITI_SEGRETO, quindi non posso riconoscere n8n. Impostalo su Vercel con lo stesso valore della credenziale di n8n.",
+    };
+  }
+  const inviato = (h["x-mycity-segreto"] || "").trim();
+  if (inviato && tokenCombacia(segreto, inviato)) return { ammessa: true };
+  return { ammessa: false, status: 401, motivo: "Non autorizzato" };
+}
+
+/**
  * Rotte esentate, con il motivo E la difesa che quel motivo dichiara. Ognuna DEVE avere un proprio
  * controllo in ingresso, e quel controllo deve essere eseguibile: `cervello/test/c1-porta-aperta-per-default.test.mjs`
  * chiama la `difesa` di OGNI voce senza chiave configurata e pretende un rifiuto.
@@ -103,6 +129,12 @@ export const ESENTI: { path: string; perche: string; difesa: (a: AmbienteDifesa)
     perche:
       "chiamata da un cron esterno (nessun Origin di browser): passa solo con CRON_SECRET giusto o dalla UI del Pannello stesso, e senza CRON_SECRET configurato la strada del cron non esiste",
     difesa: difesaBattito,
+  },
+  {
+    path: "/api/ufficio/compito/esito",
+    perche:
+      "la chiama il flusso n8n «28 · Compito dall'Ufficio» (nessun browser) per rimettere la risposta dell'AD: passa solo con N8N_COMPITI_SEGRETO giusto in x-mycity-segreto, e senza quel segreto configurato la porta non esiste",
+    difesa: difesaEsitoCompito,
   },
 ];
 

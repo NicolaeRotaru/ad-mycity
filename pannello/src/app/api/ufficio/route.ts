@@ -3,6 +3,7 @@ import { readVaultFile } from "@/lib/vault";
 import { contaLavoriCon, leggiImpostazione, leggiLavoriOppureNull } from "@/lib/store";
 import { vaultToIso } from "@/lib/format";
 import squadra from "@/lib/ufficio/squadra.json";
+import { scegliVia } from "@/lib/ufficio/via-ad";
 import { battitoWorker, calcolaUfficio, leggiSala, type LavoroLeggero, type Quaderno } from "@/lib/ufficio/stato";
 
 export const runtime = "nodejs";
@@ -62,5 +63,7 @@ export async function GET() {
 
   // Il registro vero è la SALA: se non si legge, lo si dice anche quando il cartellino risponde.
   ufficio.fonti.sala = salaRaw != null;
-  return NextResponse.json({ ...ufficio, quaderni_aggiornati: quaderniAggiornati, worker });
+  // Da dove passano i compiti dati dall'ufficio: dall'AD sul piano Max (n8n) se il segreto c'è, altrimenti la coda.
+  const compitiVia = scegliVia({ url: process.env.N8N_COMPITI_URL, segreto: process.env.N8N_COMPITI_SEGRETO }).via;
+  return NextResponse.json({ ...ufficio, quaderni_aggiornati: quaderniAggiornati, worker, compiti_via: compitiVia });
 }
