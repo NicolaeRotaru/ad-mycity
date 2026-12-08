@@ -1,12 +1,16 @@
 ---
 tipo: stato
-aggiornato: 2026-12-08 15:48
+aggiornato: 2026-12-08 16:48
 fonte: AD digitale (giro, cervello/giro.md)
 ---
 
+> 🏢 **2026-12-08 16:48 — Il negoziante ha il suo ufficio nel pannello del sito: unito alle 16:46.**
+>
+> È come l'ufficio della squadra nel Pannello, ma per il negozio: quattro stanze e 24 scrivanie. Quattordici sono servizi che offriamo già: foto, social e Google, sito e analisi si chiedono su WhatsApp, gli altri aprono la pagina del pannello. Dieci sono in arrivo, pensati per i negozi di alimentari, e il bottone «Lo voglio prima» te li chiede su WhatsApp: conta quali chiedono di più. La richiesta #429 del marketplace l'ho unita alle 16:46, dopo il tuo «margia tutte le pr». Il rilascio su Vercel è partito subito dopo. Dettaglio nel DECISIONI dell'8/12 alle 15:55.
+
 > 🗂️ **2026-12-08 15:48 — I compiti dell'ufficio li fa l'AD, passando da n8n.**
 >
-> Prima restavano fermi: il server che li eseguiva è spento dal 24/11. Adesso il Pannello lo passa a n8n, n8n lo fa fare all'AD sul piano Max e la risposta torna nell'ufficio. Si accende quando unisci le due modifiche, metti il segreto su Vercel e carichi il flusso 28 su n8n.
+> Prima restavano fermi: il server che li eseguiva è spento dal 24/11. Adesso il Pannello lo passa a n8n, n8n lo fa fare all'AD sul piano Max e la risposta torna nell'ufficio. Le due modifiche sono unite: l'ultima l'8/12 alle 16:46, dopo il tuo «margia tutte le pr». Il segreto su Vercel e il flusso 28 su n8n li hai messi tu.
 
 > 🛒 **2026-12-08 13:20 — Nel pannello del venditore adesso c'è un abbonamento solo.**
 >
