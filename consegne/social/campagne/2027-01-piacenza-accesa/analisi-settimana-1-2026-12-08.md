@@ -65,7 +65,7 @@ Il meglio del mondo: nel primo secondo c'è già una scena (un gesto, una botteg
 ### Causa 3 — Parlano di noi, non di lui
 La rubrica si chiama «la domanda del negoziante». Ma le domande sono nostre, e le frasi parlano di MyCity:
 - 7 dicembre, «Da stasera ti raccontiamo MyCity»: annuncia un programma invece di dare una risposta;
-- 9 dicembre, «La via di MyCity è ancora buia. Ogni vetrina accesa sarà un negozio vero»: un indovinello, lo capisce solo chi conosce il disegno della campagna;
+- 9 dicembre, la via di MyCity «ancora buia»: un indovinello, lo capisce solo chi conosce il disegno della campagna;
 - 10 dicembre, «La prima vetrina accesa nella via di MyCity»: ancora noi;
 - 12 dicembre, «Chi consegna?»: una domanda da modulo, non da bottegaio.
 
@@ -128,8 +128,8 @@ Il fermo finale dura 3 secondi. È il tempo per toccare l'adesivo prima che la s
 - Scritte bianche su un velo scuro sopra la clip. Si leggono anche con la luce del telefono al minimo, e da chi porta gli occhiali da vicino.
 - Le scritte stanno nella zona sicura. In basso c'è la barra «Invia messaggio»: lì sotto niente testo.
 - **Parole che non si usano:** AI, tecnologia, digitale, «zero commissioni». Non si dice «negozio»: si dice bottega. Mai «passiamo in negozio». Mai «i clienti ordinano»: si dice «possono ordinarti».
-- Nessun nome di negozio, salvo Pane Quotidiano dopo il sì scritto. Nessun prezzo di prodotto.
-- **Il 10% va sempre col suo confine:** «sugli ordini fatti con MyCity».
+- Nessun nome di negozio e nessun prezzo di prodotto. L'unica eccezione al nome è Pane Quotidiano, quando firma.
+- **Il 10% non si scrive mai da solo:** accanto c'è sempre il suo confine, cioè gli ordini che passano da MyCity.
 
 ### L'adesivo
 - Uno solo, ogni sera: l'adesivo link col testo «Scrivi ENTRO». Apre dritto la chat privata di mycity.pc. Su Facebook apre la chat della pagina. Sta al centro, sotto l'invito, sopra la barra dei messaggi.
@@ -196,9 +196,9 @@ Vince la prima. Dice l'ora in cui la storia esce e in cui lui la guarda: numero 
 Vince la prima: è il rifiuto che sentiremo più spesso, detto con le sue parole. La risposta lo smonta in una riga.
 **Risposta (12 parole):** «Niente da installare. L'ordine ti arriva per email: lo accetti dal telefono.»
 **Prova:** «Tu prepari il sacchetto. Ritiriamo noi in bottega.»
-**Clip, in ordine:** bottega (il banco pieno) → banco (le mani che incartano, da vicino) → foto panini sotto la prova.
+**Clip, in ordine:** bottega, col banco pieno → banco, con le mani che incartano da vicino → foto panini sotto la prova.
 
-### Giovedì 10 dicembre · n. 4 — RISCRIVI col sì scritto, se no SOSTITUISCI
+### Giovedì 10 dicembre · n. 4 — RISCRIVI o SOSTITUISCI
 **Oggi:** «La prima vetrina accesa nella via di MyCity è Pane Quotidiano.» Adesivo domanda «Vuoi accendere la tua?».
 **Perché si riscrive:** Pane Quotidiano è l'unica prova vera che abbiamo. Fra negozianti, la prova di un collega vale più di tutto. Ma oggi la storia parla della «via di MyCity», e l'adesivo non porta a nessun messaggio.
 
@@ -221,7 +221,7 @@ Vince la prima: il nome vero nel primo secondo è la cosa più forte che abbiamo
 
 Vince la prima: è la domanda di chi è già convinto, e la risposta è l'invito stesso.
 **Risposta (13 parole):** «Scrivi ENTRO. Ti arriva il link per entrare dal telefono, o ti richiamiamo.»
-**Prova:** «Mandi le foto: la pagina la scriviamo noi.» È la frase dello spot.
+**Prova:** la frase dello spot su chi fa la pagina, la stessa della storia dell'11 dicembre.
 **Clip, in ordine:** serranda che sale → bottega → foto alimentari (i barattoli). Quando ci sarà la registrazione dello schermo della sezione 5, la prova diventa quella.
 
 ### Venerdì 11 dicembre · n. 5 — RISCRIVI
@@ -234,7 +234,7 @@ Vince la prima: è la domanda di chi è già convinto, e la risposta è l'invito
 
 Vince la prima: la paura vera è il tempo, e la dice lui.
 **Risposta (13 parole):** «Mandi le foto dal telefono. La pagina la scriviamo noi, tu dici sì.»
-**Prova:** col sì di Pane Quotidiano, la schermata vera della sua pagina, con sopra «Così è uscita quella di Pane Quotidiano.» Senza il sì: «Non ti piace? Si cambia prima di uscire.»
+**Prova:** se Pane Quotidiano dice sì, la schermata vera della sua pagina. Sopra: «Così è uscita quella di Pane Quotidiano.» Senza il sì: «Non ti piace? Si cambia prima di uscire.»
 **Clip, in ordine:** bottega → foto panini e pagnotte, una dopo l'altra, come «le tue foto» → schermata vera, oppure banco.
 
 ### Sabato 12 dicembre · n. 6 — UCCIDI come pezzo a sé, e sostituisci
@@ -269,7 +269,7 @@ Vince la prima: resta la sua esperienza, detta in prima persona. La seconda è u
 
 ### Lunedì 14 dicembre · n. 8 — RISCRIVI
 **Oggi:** «I clienti restano tuoi: vedi chi ti compra, quanto spende e l'ultimo ordine.»
-**Perché si riscrive:** il fatto è giusto e controllato sul sito. Ma è una risposta senza domanda: manca la paura, quindi manca la tensione.
+**Perché si riscrive:** il fatto è giusto e controllato sul sito. Ma manca la paura del titolare, quindi manca la tensione.
 **Ganci:**
 1. «E poi i miei clienti diventano vostri?» — **vince**
 2. «I clienti me li rubate voi?»
@@ -281,16 +281,16 @@ Vince la prima: è la paura che ha imparato dalle app di consegna, detta senza n
 **Clip, in ordine:** bottega → banco (le mani sul pacco) → foto forno.
 
 ### Il conto della settimana
-| Giorno | Verdetto | Il gancio nuovo | Adesivo |
+| Giorno | Verdetto | Il dubbio del titolare | Adesivo |
 |---|---|---|---|
-| 7 | uccidi | Entrare gratis? E poi quanto mi costa? | link (era: domanda) |
-| 8 | uccidi | Alle 20:30 ho chiuso. E se uno ordina? | link (era: domanda) |
-| 9 | uccidi | Un'altra app da imparare? No, grazie. | link (era: domanda) |
-| 10 | riscrivi col sì, se no sostituisci | Chi ha già detto sì? Pane Quotidiano. / Voglio provare. Cosa devo fare? | link (era: domanda) |
-| 11 | riscrivi | La pagina chi la fa? Non ho tempo. | link (era: domanda) |
-| 12 | uccidi | Quanti clienti mi porta, davvero? | link (era: domanda) |
-| 13 | riscrivi | Mi chiedono la spesa a casa: chi va? | link (era: sondaggio) |
-| 14 | riscrivi | E poi i miei clienti diventano vostri? | link (era: domanda) |
+| 7 | uccidi | quanto costa | link (era: domanda) |
+| 8 | uccidi | l'ordine a serranda giù | link (era: domanda) |
+| 9 | uccidi | l'app da imparare | link (era: domanda) |
+| 10 | riscrivi col sì, se no sostituisci | chi è già dentro, o come si entra | link (era: domanda) |
+| 11 | riscrivi | chi fa la pagina | link (era: domanda) |
+| 12 | uccidi | quanti clienti porta | link (era: domanda) |
+| 13 | riscrivi | chi fa la consegna | link (era: sondaggio) |
+| 14 | riscrivi | di chi restano i clienti | link (era: domanda) |
 
 ---
 
@@ -303,10 +303,10 @@ Vince la prima: è la paura che ha imparato dalle app di consegna, detta senza n
 
 Cambiano anche le immagini. Via i disegni e le slide arancio e nere di solo testo. Ogni slide ha una foto realistica, o una schermata vera, nella parte alta. Sotto c'è una fascia panna con la domanda e la risposta.
 
-**Copertina.** Tre ganci:
-1. «Gratis per la tua bottega? Allora dov'è la fregatura?» (9 parole) — **vince**
-2. «Le 6 domande da farci prima di dire sì» (9 parole)
-3. «Prima di entrare su MyCity, chiedici queste 6 cose» (9 parole)
+**Copertina.** Tre ganci, tutti di 9 parole:
+1. «Gratis per la tua bottega? Allora dov'è la fregatura?» — **vince**
+2. «Le 6 domande da farci prima di dire sì»
+3. «Prima di entrare su MyCity, chiedici queste 6 cose»
 
 Vince la prima. Mette in scena il sospetto che ogni titolare ha verso le piattaforme, e promette di rispondere. Il carosello è il pezzo che va in pubblicità: il gancio più forte va qui.
 In alto, piccolo: «Botteghe di alimentari · Piacenza». Sotto il titolo: «6 risposte vere, anche quelle scomode. Scorri.»
@@ -315,11 +315,11 @@ In alto, piccolo: «Botteghe di alimentari · Piacenza». Sotto il titolo: «6 r
 |---|---|---|---|
 | 1 | Copertina | «Gratis per la tua bottega? Allora dov'è la fregatura?» | banco: il fotogramma delle mani che legano lo spago al pacco |
 | 2 | Cosa ci guadagno? | Possono ordinarti anche a serranda giù, e anche chi a gennaio resta a casa. | la serranda che scende |
-| 3 | Quanto pago, davvero? | Entrare e restare: niente. Il 10% solo sugli ordini fatti con MyCity. Se non vendi, zero. | foto alimentari (i barattoli) |
+| 3 | Quanto pago, davvero? | La risposta della storia del 7 dicembre, più «Se non vendi, zero.» | foto alimentari (i barattoli) |
 | 4 | Anche sui miei clienti di sempre? | Sì, se ordinano su MyCity. Quel 10% paga la pagina, la cassa e la consegna. Meglio dirtelo subito. | bottega, tagliata in alto |
-| 5 | Chi mi fa la pagina? Non ho tempo. | Mandi le foto dal telefono. La scriviamo noi: tu guardi l'anteprima e dici sì. | col sì scritto: la schermata vera della pagina di Pane Quotidiano dentro un telefono, prezzi coperti. Senza: le foto panini e pagnotte affiancate, come «le tue foto» |
+| 5 | Chi mi fa la pagina? Non ho tempo. | La risposta della storia dell'11 dicembre, con l'anteprima da approvare. | col sì scritto: la schermata vera della pagina di Pane Quotidiano dentro un telefono, prezzi coperti. Senza: le foto panini e pagnotte affiancate, come «le tue foto» |
 | 6 | Arriva un ordine. E io? | Ti arriva una email: lo accetti e prepari. Lo portiamo noi, in bici, fino a 5 km. La consegna la paga il cliente. | portico di notte con le luci |
-| 7 | E poi i clienti diventano vostri? | No. Restano tuoi: vedi chi ti compra, quanto spende e l'ultimo ordine. | foto forno |
+| 7 | La paura della storia del 14 dicembre | La sua risposta: i clienti restano del titolare, e lui li vede uno per uno. | foto forno |
 | 8 | Tutto chiaro? Scrivi ENTRO in privato. | Ti mandiamo il link per entrare dal telefono, o ti richiamiamo noi. Salva il post per dopo. | la serranda che sale: chiude il giro aperto dalla slide 2 |
 
 La slide 4 è quella che fa la differenza. Il titolare diffida perché le piattaforme nascondono il conto. Noi glielo diciamo prima che lo chieda: è la fregatura promessa in copertina, e non è una fregatura.
@@ -355,9 +355,9 @@ Se non vuoi il volto: di spalle in bici, con la tua voce sopra. Il fatto è vero
 
 **2. La bici vera, tre riprese da 5 secondi.** Circa 10 minuti, durante un giro che fai comunque.
 Telefono in verticale, sotto un portico vero di Piacenza:
-- la ruota che parte;
-- le mani che mettono la borsa nel cestino;
-- la bici che si allontana sotto il portico.
+- La ruota che parte.
+- Le mani che mettono la borsa nel cestino.
+- La bici che si allontana sotto il portico.
 
 Nessun volto, nessuna insegna. Sostituisce le clip AI nella storia del 13 dicembre e nella slide 6 del carosello. «Noi, in bici» smette di essere detto e diventa visto.
 
