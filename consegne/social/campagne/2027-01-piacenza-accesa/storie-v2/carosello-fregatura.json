@@ -1,0 +1,28 @@
+{
+  "nota": "Il carosello delle 6 domande, riscritto l'8/12/2026 sull'analisi del direttore creativo (sezione 4). Esce mercoledì 9 dicembre alle 13:00 (pausa pranzo), perché l'8 sera c'è lo spot. Lo monta: node creativi/studio-social/storie-v2/rendi-carosello.mjs <questo file>.",
+  "id": "carosello-fregatura", "giorno": "2026-12-09", "ora": "13:00",
+  "titolo": "Gratis per la tua bottega? Allora dov'è la fregatura? (6 domande, risposte vere)",
+  "rubrica": "Botteghe di alimentari · Piacenza",
+  "etichetta_ai": "Foto creata con l'AI",
+  "slide": [
+    { "tipo": "copertina", "foto": "foto/banco.jpg", "fuoco": "50% 80%", "gancio": "Gratis per la tua bottega? Allora dov'è la <em>fregatura</em>?", "sotto": "6 risposte vere, anche quelle scomode." },
+    { "tipo": "domanda", "num": "1", "foto": "foto/serranda-scende.jpg", "fuoco": "50% 40%", "domanda": "Cosa ci guadagno?", "risposta": "Possono ordinarti anche <b>a serranda giù</b>, e anche chi a gennaio resta a casa." },
+    { "tipo": "domanda", "num": "2", "foto": "foto/bottega.jpg", "fuoco": "50% 70%", "domanda": "Quanto pago, davvero?", "risposta": "Entrare e restare: <b>niente</b>. Il 10% solo sugli ordini fatti con MyCity. Se non vendi, zero." },
+    { "tipo": "domanda", "num": "3", "foto": "foto/gennaio.jpg", "fuoco": "50% 50%", "domanda": "Anche sui miei clienti di sempre?", "risposta": "<b>Sì</b>, se ordinano su MyCity. Quel 10% paga la pagina, la cassa e la consegna. Meglio dirtelo subito." },
+    { "tipo": "prova", "num": "4", "titolo": "Chi mi fa la pagina? <em>Non ho tempo.</em>", "testo": "Mandi le foto dal telefono. La scriviamo noi: tu guardi l'anteprima e dici sì.", "immagine": "la-tua-pagina-esempio.jpg" },
+    { "tipo": "domanda", "num": "5", "foto": "foto/portico.jpg", "fuoco": "50% 55%", "domanda": "Arriva un ordine. E io?", "risposta": "Ti arriva una <b>email</b>: lo accetti e prepari. Lo portiamo noi, in bici, fino a 5 km. La consegna la paga il cliente." },
+    { "tipo": "domanda", "num": "6", "foto": "foto/banco.jpg", "fuoco": "50% 95%", "domanda": "E poi i clienti diventano vostri?", "risposta": "<b>No.</b> Restano tuoi: vedi chi ti compra, quanto spende e l'ultimo ordine." },
+    { "tipo": "invito", "foto": "foto/serranda-sale.jpg", "fuoco": "50% 40%", "grande": "Tutto chiaro?<br>Scrivi <em>ENTRO</em>.", "grande_px": 122, "passi": ["Scrivi ENTRO qui in privato", "Ti mandiamo il link per entrare dal telefono", "Oppure ti richiamiamo noi"], "salva": "Salva il post per dopo" }
+  ],
+  "didascalia": "Hai una bottega di alimentari a Piacenza? Forno, frutta e verdura, macelleria, gastronomia: queste sono le 6 domande da farci prima di dire sì. Con le risposte vere, anche quelle scomode.\n\nEntrare e restare su MyCity non costa niente. Paghi il 10% solo sugli ordini fatti con MyCity, anche quelli dei clienti di sempre. La pagina la scriviamo noi: tu mandi le foto. Le consegne le facciamo noi, in bici. I clienti restano tuoi.\n\nSalva il post. Quando vuoi, scrivi ENTRO in privato: ti mandiamo il link per entrare dal telefono, oppure ti richiamiamo noi.",
+  "testo_tiktok": "Gratis per la tua bottega? Allora dov'è la fregatura. 6 risposte vere per chi ha una bottega di alimentari a Piacenza. Scrivi ENTRO in privato.",
+  "hashtag": ["#piacenza", "#negozipiacenza", "#commerciantipiacenza", "#PiacenzaRestaAccesa"],
+  "primo_commento": "Hai un'altra domanda? Scrivila qui sotto.",
+  "da_confermare": [
+    "Prende il posto del pezzo del feed del 9/12 del calendario base, che resta archiviato.",
+    "Entrare e restare gratis: pricing.mycity_gratuita. Il 10% anche sui clienti di sempre: pricing.commissione.",
+    "Ordine per email, niente app; pagina clienti con nome, spesa e ultimo ordine: codice del sito al 3/12 22:22.",
+    "In bici fino a 5 km dal negozio: consegna.raggio. La consegna la paga il cliente: consegna.promessa.",
+    "Slide 4: la pagina è un esempio montato sulla pagina vera del sito, con «La tua bottega» al posto del nome. Col sì scritto di Pane Quotidiano diventa la schermata vera della sua pagina, prezzi coperti."
+  ]
+}

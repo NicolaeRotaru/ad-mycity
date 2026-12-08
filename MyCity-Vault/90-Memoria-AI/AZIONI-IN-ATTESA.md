@@ -31,6 +31,46 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #333 — Collega Instagram e la pagina di MyCity al pubblicatore automatico · ⏳ accodata 2026-12-08 01:25 · aggiornata 2026-12-08 13:10 · @builder-automazioni
+
+**In parole semplici.** Il pubblicatore automatico è il flusso di n8n che fa uscire da solo i post dei clienti dell'agenzia. Oggi non può pubblicare per MyCity. L'ho controllato alle 13:00 dell'8/12: vede solo le due pagine di Tropico Latino, e nel foglio dei clienti MyCity non c'è. Meta deve dargli il permesso sulla pagina «mycity» e su mycity.pc.
+
+**Cosa cambia per te.** Esempio: il carosello di mercoledì 9 alle 13:00 esce da solo, anche se sei in giro. Senza questo passaggio lo pubblichi tu dal telefono, ogni volta. Con lo stesso permesso può partire anche la pubblicità da 100 € (card #296).
+
+**Cosa devi fare tu.** Circa dieci minuti, dal computer.
+1. Nell'app di Instagram trasforma mycity.pc in un account professionale (Impostazioni, Tipo di account) e collegalo alla pagina Facebook «mycity».
+2. In Meta Business Suite, Impostazioni: aggiungi al tuo portafoglio la pagina «mycity» e l'account Instagram mycity.pc.
+3. Nella stessa pagina, alla voce Utenti di sistema: assegna pagina e Instagram all'utente di sistema che usa già per Tropico Latino, col controllo completo.
+4. Scrivi «ok 333».
+
+**Cosa non ho verificato.** Il tuo portafoglio su Meta non lo vedo. Non so se il permesso che ha oggi l'utente di sistema basta anche per una pagina nuova. Se non basta, va rigenerato il suo codice di accesso, e te lo dico al primo tentativo.
+
+Cosa cambia: i post e le storie di MyCity escono da soli all'ora scritta nel calendario, anche quando consegni.
+Se va bene: attivo MyCity nel foglio dei clienti, provo una storia di prova e poi carico le uscite del pacchetto (card #332) con data e ora.
+
+Dettagli: flusso «01 · Pubblica contenuti (Instagram + Facebook)» (HP8njF4fXq3aTXDa) legge il foglio «Social Clienti», righe con stato approvato e data_ora; il cliente vuole ig_user_id e fb_page_id, che scrive il flusso «10 · Attiva cliente». Controllo dell'8/12 13:00 con «AD · Calendario e Meta (a mano)»: me/accounts restituisce solo «Tropico Latino » e «El Tropico Latino»; la scheda Clienti ha 16 righe, nessuna di MyCity. Le storie pubblicate dall'API non hanno l'adesivo link: resta la freccia verso «Invia messaggio». TikTok non ha pubblicatore: sempre a mano. Fatto `social.profili-mycity`.
+
+---
+
+### 🔴 #332 — Pubblica il lancio di MyCity: 9 post, 15 storie e 3 reel, dall'8 al 22 dicembre · ⏳ accodata 2026-12-08 01:25 · aggiornata 2026-12-08 13:10 · @content-social
+
+**In parole semplici.** Hai chiesto 9 post, 15 storie e 3 reel, e di pubblicarli. Sono tutti montati e li trovi in una pagina sola, con la didascalia da copiare. Il feed esce a pranzo; le storie della rubrica «A serranda giù» ogni sera alle 20:30. Ognuno parla ai titolari delle botteghe di alimentari e finisce con «Scrivi ENTRO».
+
+**Cosa cambia per te.** Esempio: stasera alle 20:00 esce «Le botteghe di Piacenza, dal telefono», alle 20:15 «0 € per entrare, 0 € per restare», alle 20:30 il primo reel e la prima storia. Chi apre il profilo trova già una riga piena della griglia, non un profilo vuoto.
+
+**Cosa devi fare tu.**
+1. Guarda la pagina «Lancio social MyCity» (il collegamento è nel messaggio di oggi) e scrivi «ok 332».
+2. Prima delle 20:30: nome, bio e foto dei tre profili, da `consegne/social/mycity/profili-2026-12-08.md`.
+3. Stasera pubblica a mano i quattro pezzi delle 20:00-20:30, oppure programma tutto da Meta Business Suite. TikTok va a mano: i post come carosello di foto, i reel come video.
+4. Dimmi quale storia esce domenica 13: «Quanti clienti mi porta? Non lo promettiamo» oppure la riserva «A gennaio qui non entra nessuno».
+
+**Cosa non ho verificato.** I pezzi non li ho visti su un telefono vero. Non so se l'adesivo link apre la chat privata di mycity.pc. Una risposta automatica a ENTRO oggi non c'è: rispondi tu col link. Il collaudo indipendente è in `consegne/social/campagne/2027-01-piacenza-accesa/collaudo-pacchetto-lancio-2026-12-08.md`.
+
+Cosa cambia: dal primo giorno chi arriva sul profilo trova una risposta al suo dubbio e un solo gesto da fare, scrivere ENTRO.
+Se va bene: con la card #333 fatta carico io le uscite dal 9 in poi nel calendario automatico; dopo 24 ore ogni storia va nelle «In evidenza»; il 22 dicembre conto i messaggi ENTRO arrivati.
+
+Dettagli: piano `consegne/social/mycity/PARTENZA-2026-12-08.md`. Testi e scalette in `consegne/social/campagne/2027-01-piacenza-accesa/storie-v2/`: `post-partenza.json` (8 post), `carosello-fregatura.json` (il nono), `a-serranda-giu.json` (15 storie e la riserva), `reel-partenza.json` (3 reel). File in `creativi/studio-social/output-v2/mycity/pacchetto-lancio/`, fuori dal deposito. I 3 reel sono nuovi: gli spot A, B e C restano in riserva perché nei testi avevano «Hai un'attività», «ti ordinano online», «una signora ordina da te» ed «Enoteca/Torrefazione» (da correggere nella sessione dei video). `controlla-reel.mjs` verde sui 3 reel: primo taglio 2,2 s, mediana 2,6 s, −14 LUFS.
+
 ### 🔴 #331 — Quando approvi il primo fattorino, firma la mappa dei rischi e compra le sue protezioni · ⏳ accodata 2026-12-06 23:58 · @rspp
 
 **In parole semplici.** Oggi non c'è nessun fattorino approvato: 0 su 1 iscritto, e consegni tu in bici. Dal primo fattorino approvato la legge chiede la mappa scritta dei pericoli del suo lavoro, firmata da te.
@@ -599,6 +639,8 @@ Dettagli: il documento è `consegne/social/campagne/2027-01-piacenza-accesa/CAMP
 
 ### 🔴 #288 — Guarda la prima settimana dei social e dimmi cosa può uscire · ⏳ accodata 2026-12-02 20:10 · @content-social
 
+**Aggiornamento 2026-12-08 01:25:** per MyCity la settimana che parte è quella dell'8-15 dicembre, nella card #332. Le storie della sera e il carosello della campagna sono stati rifatti; i pezzi base 3-7/12 mai usciti fanno da riserva.
+
 **Aggiornamento 2026-12-03 00:25:** tre pezzi di SDG del 5 dicembre erano montati coi prezzi vecchi (300, 600 e 900 euro). Sono il carosello «Quanto costa…» e due storie, il quiz e la storia sullo sconto del primo mese. Il 3/12 il calendario era passato a 100, 200 e 300 euro. **Dal 05/12/2026 il listino è cambiato ancora:** versione gratis con un limite al mese e un abbonamento solo da 100 euro, primo mese gratis (`pricing.abbonamento`). I testi del calendario si riscrivono, e i file già montati coi prezzi vanno rifatti prima di uscire. I due pezzi del 15 dicembre non sono ancora montati: nasceranno già coi prezzi nuovi.
 
 **In parole semplici.** La prima settimana dei social di MyCity e di SDG è montata: dal 3 al 9 dicembre, un contenuto nel feed e tre storie al giorno per ogni marchio. Sono 56 pezzi: 14 nel feed e 42 storie. Ogni pezzo ha il suo file con la didascalia per Instagram e Facebook, il testo per TikTok e gli hashtag.
@@ -635,6 +677,8 @@ Se va bene: segno il sì con data e ora; se dice no o non risponde entro il 9 di
 ---
 
 ### 🔴 #285 — Apri i profili social di MyCity e di SDG · ⏳ accodata 2026-12-02 20:10 · @marketing
+
+**Aggiornamento 2026-12-08 01:25:** i profili di MyCity sono nati l'8/12 alle 00:23: Instagram mycity.pc, TikTok @mycity054, pagina Facebook «mycity» (fatto `social.profili-mycity`). Nome, bio e foto pronti in `consegne/social/mycity/profili-2026-12-08.md`. Restano da aprire quelli di SDG. Il collegamento al pubblicatore è la card #333.
 
 **In parole semplici.** Per pubblicare servono sei profili: Instagram, Facebook e TikTok per MyCity, e gli stessi per SDG. Non so se qualcuno esiste già. Per MyCity ho proposto `@mycity.piacenza`.
 

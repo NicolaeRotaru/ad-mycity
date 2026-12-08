@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-07 14:46
+aggiornato: 2026-12-08 13:15
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**Il lancio dei social di MyCity: 9 post, 15 storie e 3 reel pronti, pubblicazione bloccata sul collegamento a Meta (aperto 2026-12-08 00:30, aggiornato 2026-12-08 13:15).** I profili sono nati l'8/12 alle 00:23 (fatto `social.profili-mycity`). Nicola: «alzare la qualità», poi lo standard «da bottega vera» per ogni attività che aderisce (fatto `social.qualita-bottega-vera`), poi «9 post, 15 storie e 3 reel» e «pubblicarli». Tutto montato dall'8 al 22/12 nello stampo `creativi/studio-social/storie-v2/`; piano in `consegne/social/mycity/PARTENZA-2026-12-08.md`, pagina privata «Lancio social MyCity» con le didascalie da copiare. Il pubblicatore automatico non può pubblicare per MyCity: alle 13:00 vedeva solo le pagine di Tropico Latino, e MyCity non è nel foglio dei clienti. **Tocca a Nicola:** card #333 (collegare pagina e Instagram all'utente di sistema), card #332 («ok 332», profili prima delle 20:30, i quattro pezzi di stasera a mano, la storia di domenica 13). **Resta mio:** al «ok 333» attivare MyCity, provare una storia e caricare le uscite nel calendario; correggere ciò che dice il collaudo `consegne/social/campagne/2027-01-piacenza-accesa/collaudo-pacchetto-lancio-2026-12-08.md`; dire alla sessione dei video cosa correggere negli spot A, B e C (in riserva); il 22/12 contare i messaggi ENTRO.
 
 **Trenta negozi di alimentari analizzati: scegli chi fa il primo giro (aperto 2026-12-07 12:35).** Nicola il 7/12: «Al momento inseriamo dentro solo alimentari, fai la ricerca su 30 attività». Sono i primi trenta negozi di alimentari della fila del venditore ancora da visitare. Sei sono solidi: Torrefazione Pelizzeni, Spaccio Serafini, Il Salumaio Valla, Punjab Shop, Macelleria Callegari e Spaccio Amendolara. Tre non sono alimentari, ventuno vanno guardati di persona. Da firmare: il flusso del lunedì deve mettere in fila solo alimentari e usare il listino del 5/12. Da decidere: le campagne di dicembre e gennaio e i volantini dicono «negozi, bar, ristoranti, artigiani». Vanno corretti o restano così? Riepilogo: `consegne/vendite/2026-12-07-analisi-30-alimentari/00-RIEPILOGO.md`.
 

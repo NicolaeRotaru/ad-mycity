@@ -18,13 +18,13 @@ Non devi scrivere niente: i testi sono già pronti. Il feed ha una regola sempli
 
 ## Cosa devi fare
 - **Dire sì o no al calendario.** Se vuoi cambiare un pezzo, dimmi la data. Niente esce senza il tuo via (pubblicare è 🔴).
-- **Confermare i profili.** Il nome `@mycity.piacenza` è «da aprire»: non so se esistono già su Instagram, Facebook e TikTok.
+- **I profili ci sono.** Aperti da Nicola l'8/12/2026 alle 00:23: Instagram `mycity.pc`, TikTok `@mycity054`, Facebook «mycity». Bio e foto: `consegne/social/mycity/profili-2026-12-08.md`.
 - **Chiedere il via al titolare di Pane Quotidiano** per i 3 pezzi che lo nominano (10, 17 e 28 dicembre: la presentazione e due prodotti della settimana). Ci serve il suo ok a nome, indirizzo e post collaborativo. Se non lo dà, si sostituiscono con pezzi generici.
 - **Far leggere a un piacentino** i pezzi con modi di dire, piatti e curiosità (16, 20, 11, 25, 27 dicembre): sono segnati [DA VALIDARE].
 - **Guardare le prime foto AI** prima di fidarti dei prompt (vedi sotto, «Cosa non ho verificato»).
 
 ## Cosa non ho verificato
-- **I profili social.** Non so se `@mycity.piacenza` esiste.
+- **I profili social.** Aperti l'8/12/2026 (`mycity.pc` su Instagram).
 - **Le foto AI.** Ho scritto i prompt ma nessuna immagine è stata generata: il livello visivo si vede solo dopo. Tutte le immagini AI escono con l'etichetta della piattaforma («Info AI» su Instagram e Facebook, «Contenuto generato dall'AI» su TikTok). Per Pane Quotidiano non abbiamo foto vere: le immagini sono atmosfere, non il negozio né i prodotti.
 - **I fatti.** Prezzi di consegna, fasce orarie, commissione del 10% e dati di Pane Quotidiano vengono dal brief del 2/12/2026 e dal database; non ho riaperto il sito oggi. Curiosità di Piacenza («Primogenita d'Italia» e il 1848, le tre DOP, gli anolini a Natale, Santa Lucia) sono scritte con cura ma da far controllare.
 - **Il 26 dicembre e i giorni di festa.** Non so quali negozi consegnano: prima di pubblicare i pezzi del 22 e del 26 dicembre va controllato sul sito.

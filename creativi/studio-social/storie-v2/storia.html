@@ -1,0 +1,109 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:800;src:url(../node_modules/@fontsource/fraunces/files/fraunces-latin-800-normal.woff2)}
+@font-face{font-family:Fraunces;font-weight:900;src:url(../node_modules/@fontsource/fraunces/files/fraunces-latin-900-normal.woff2)}
+@font-face{font-family:Fraunces;font-weight:800;font-style:italic;src:url(../node_modules/@fontsource/fraunces/files/fraunces-latin-800-italic.woff2)}
+@font-face{font-family:'Bricolage Grotesque';font-weight:700;src:url(../node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2)}
+@font-face{font-family:'Bricolage Grotesque';font-weight:800;src:url(../node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+:root{--senape:#E8A33D;--cotto:#C0492C;--panna:#FBF7F0;--ink:#2C2A28}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+#palco{position:absolute;inset:0;font-family:Inter,sans-serif;color:#fff}
+.velo-alto{position:absolute;left:0;right:0;top:0;height:1180px;background:linear-gradient(180deg,rgba(18,12,8,.86) 0%,rgba(18,12,8,.66) 42%,rgba(18,12,8,0) 100%)}
+.velo-basso{position:absolute;left:0;right:0;bottom:0;height:760px;background:linear-gradient(0deg,rgba(18,12,8,.88) 0%,rgba(18,12,8,.55) 45%,rgba(18,12,8,0) 100%)}
+.testa{position:absolute;left:120px;right:120px;top:286px;display:flex;align-items:center;justify-content:space-between}
+.rubrica{font:700 27px/1 Inter;letter-spacing:.13em;text-transform:uppercase;color:var(--senape);border:2.5px solid var(--senape);border-radius:99px;padding:13px 22px 12px;background:rgba(18,12,8,.35)}
+.marchio{font:800 38px/1 Fraunces;color:#fff;letter-spacing:-.01em}.marchio b{color:var(--senape);font-weight:800}
+.domanda{position:absolute;left:120px;right:110px;top:392px;font:800 92px/1.03 Fraunces;letter-spacing:-.015em;text-shadow:0 4px 28px rgba(0,0,0,.45)}
+.domanda .p{display:inline-block;margin-right:.22em;opacity:0;transform:translateY(22px)}
+.domanda .q{color:var(--senape)}
+.chi{position:absolute;left:122px;font:600 30px/1 Inter;color:rgba(255,255,255,.78);opacity:0}
+.risposta{position:absolute;left:116px;right:110px;font:900 150px/.95 Fraunces;color:var(--senape);letter-spacing:-.025em;transform-origin:left center;opacity:0;text-shadow:0 6px 34px rgba(0,0,0,.5)}
+.sotto{position:absolute;left:122px;right:130px;font:600 50px/1.18 Inter;opacity:0;text-shadow:0 3px 18px rgba(0,0,0,.55)}
+.sotto em{font-style:normal;color:var(--senape)}
+.prova{position:absolute;left:150px;right:150px;opacity:0;border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);border:4px solid rgba(255,255,255,.92);background:var(--panna)}
+.prova img{display:block;width:100%}
+.prova .etichetta{position:absolute;top:18px;right:18px;font:700 24px/1 Inter;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--senape);padding:10px 14px;border-radius:10px}
+.fatti{position:absolute;left:120px;right:120px;display:flex;flex-direction:column;gap:18px}
+.fatto{opacity:0;display:flex;align-items:center;gap:22px;background:rgba(251,247,240,.96);color:var(--ink);border-radius:22px;padding:22px 28px;font:700 44px/1.1 Inter;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.fatto i{font-style:normal;flex:none;width:58px;height:58px;border-radius:50%;background:var(--cotto);color:#fff;display:grid;place-items:center;font:800 34px/1 'Bricolage Grotesque'}
+.frase{position:absolute;left:120px;right:120px;opacity:0;background:rgba(251,247,240,.97);color:var(--ink);border-left:16px solid var(--cotto);border-radius:22px;padding:34px 40px 36px;font:800 62px/1.08 Fraunces;letter-spacing:-.01em;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.frase em{font-style:normal;color:var(--cotto)}
+.invito{position:absolute;left:120px;right:120px;top:1150px;opacity:0;text-align:center}
+.invito .bottone{display:inline-block;background:var(--cotto);color:#fff;font:800 56px/1 'Bricolage Grotesque';padding:30px 44px 28px;border-radius:999px;box-shadow:0 16px 44px rgba(192,73,44,.55)}
+.invito .bottone b{color:var(--senape);font-weight:800}
+.invito .giu{margin-top:14px;font:600 30px/1.2 Inter;color:rgba(255,255,255,.88)}
+.ai{position:absolute;left:120px;top:1590px;font:500 23px/1 Inter;color:rgba(255,255,255,.7)}
+</style></head>
+<body><div id="palco"></div>
+<script>
+// Una storia della rubrica «A serranda giù» (campagna «Piacenza resta accesa»), 12 secondi.
+// Il tempo: 0-2,4 s la domanda del bottegaio, già scritta al primo fotogramma · 2,4 s la risposta arriva sotto la domanda ·
+// 3,3 s la domanda esce e la risposta sale in alto, sotto compare la frase che la spiega · 6,5 s la frase esce, arriva la prova ·
+// 9,0 s la prova esce, arriva l'invito «Scrivi ENTRO ↓» sopra il fermo sfocato (3 s per toccare l'adesivo).
+// Regola del testo (analisi del direttore creativo, 8/12/2026): mai più di 14 parole a schermo nello stesso momento.
+// window.prepara(spec) costruisce il palco; window.render(t) lo porta al secondo t (deterministico, niente CSS animation).
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const ALTO=400; // dove sale la risposta quando la domanda esce
+let S=null, el={};
+window.prepara=(spec)=>{
+  S=spec; el={}; const p=document.getElementById('palco'); p.innerHTML='';
+  // ogni attività coi suoi colori e il suo nome (standard «da bottega vera», 8/12/2026): senza, restano quelli di MyCity
+  const rs=document.documentElement.style; for(const k of ['senape','cotto','panna','ink']) rs.removeProperty('--'+k);
+  for(const [k,v] of Object.entries(spec.colori||{})) rs.setProperty('--'+k,v);
+  const add=(cls,html,tag='div')=>{const d=document.createElement(tag);d.className=cls;if(html!=null)d.innerHTML=html;p.appendChild(d);return d};
+  add('velo-alto'); add('velo-basso');
+  add('testa',`<span class="rubrica">${spec.rubrica}</span><span class="marchio">${spec.marchio||'My<b>City</b>'}</span>`);
+  const parole=spec.domanda.split(' ');
+  el.domanda=add('domanda',parole.map((w,i)=>`<span class="p">${i===0?'<span class="q">«</span>':''}${w}${i===parole.length-1?'<span class="q">»</span>':''}</span>`).join(''));
+  el.parole=[...el.domanda.querySelectorAll('.p')];
+  el.chi=spec.chi?add('chi',spec.chi):null; // nessuna firma inventata: la riga c'è solo se la spec la dà
+  el.risposta=add('risposta',spec.risposta);
+  el.sotto=add('sotto',spec.sotto||'');
+  if(spec.prova&&spec.prova.immagine){el.prova=add('prova',`<img src="${spec.prova.immagine}">${spec.prova.etichetta?`<span class="etichetta">${spec.prova.etichetta}</span>`:''}`)}
+  if(spec.prova&&spec.prova.fatti){el.fatti=add('fatti',spec.prova.fatti.map(f=>`<div class="fatto"><i>${f[0]}</i><span>${f[1]}</span></div>`).join(''));el.fattiL=[...el.fatti.children]}
+  if(spec.prova&&spec.prova.frase){el.frase=add('frase',spec.prova.frase)}
+  el.invito=add('invito',`<span class="bottone">${spec.invito}</span><div class="giu">${spec.invito_sotto||''}</div>`);
+  if(spec.etichetta_ai) add('ai',spec.etichetta_ai);
+  // posizioni: la risposta cade sotto la domanda; poi sale ad ALTO e tutto il resto si appoggia sotto di lei
+  const hD=el.domanda.getBoundingClientRect().height; const yD=392+hD;
+  if(el.chi) el.chi.style.top=(yD+18)+'px';
+  el.yR=yD+(el.chi?92:44); el.risposta.style.top=el.yR+'px';
+  // la risposta sta al massimo su due righe: se è lunga il carattere scende (150 → 96 px)
+  for(const px of [150,132,116,104,96]){el.risposta.style.fontSize=px+'px'; if(el.risposta.getBoundingClientRect().height<=px*0.95*2+4) break}
+  const hR=el.risposta.getBoundingClientRect().height;
+  el.sale=el.yR-ALTO;
+  el.yS=ALTO+hR+24; el.sotto.style.top=el.yS+'px';
+  const hS=el.sotto.getBoundingClientRect().height;
+  el.yP=ALTO+hR+48;
+  if(el.prova){const maxH=Math.min(spec.prova.altezza||760,1290-el.yP); el.prova.style.top=el.yP+'px'; const img=el.prova.querySelector('img'); el.prova.style.height=maxH+'px'; img.style.objectFit='cover'; img.style.objectPosition=spec.prova.fuoco||'50% 45%'; img.style.height='100%'}
+  if(el.fatti){el.fatti.style.top=el.yP+'px'}
+  if(el.frase){el.frase.style.top=el.yP+'px'}
+  const box=el.prova||el.fatti||el.frase;
+  return {altezza_domanda:hD, fondo_risposta:el.yR+hR, fondo_sotto:el.yS+hS, fondo_prova: box? el.yP+box.getBoundingClientRect().height : 0};
+};
+window.render=(t)=>{
+  const T=S.tempi||{};
+  const tD=T.domanda??-0.35, tR=T.risposta??2.4, tQ=T.sale??(tR+0.9), tP=T.prova??6.5, tI=T.invito??9.0;
+  el.parole.forEach((w,i)=>{const k=ease((t-tD-i*0.075)/0.28);w.style.opacity=k;w.style.transform=`translateY(${(1-k)*22}px)`});
+  const dim=ease((t-tR)/0.3), via=ease((t-tQ)/0.4);
+  el.domanda.style.opacity=(1-dim*0.3)*(1-via); el.domanda.style.transform=`translateY(${-70*via}px)`;
+  if(el.chi) el.chi.style.opacity=ease((t-tD-el.parole.length*0.075-0.2)/0.4)*.9*(1-via);
+  const su=-el.sale*ease((t-tQ)/0.45);
+  const kr=cl((t-tR)/0.32); el.risposta.style.opacity=ease(kr*1.6); el.risposta.style.transform=`translateY(${su}px) scale(${1.28-0.28*back(kr)})`;
+  const haProva=!!(el.prova||el.fatti||el.frase);
+  const ks=ease((t-tQ-0.3)/0.4), ksv=haProva?ease((t-tP+0.3)/0.3):ease((t-tI+0.2)/0.3);
+  el.sotto.style.opacity=ks*(1-ksv); el.sotto.style.transform=`translateY(${(1-ks)*18-40*ksv}px)`;
+  const pv=ease((t-tI+0.2)/0.3);
+  if(el.prova){const k=ease((t-tP)/0.5); el.prova.style.opacity=k*(1-pv); el.prova.style.transform=`translateY(${(1-k)*140}px) rotate(${-1.6*k}deg)`}
+  if(el.frase){const k=ease((t-tP)/0.45); el.frase.style.opacity=k*(1-pv); el.frase.style.transform=`translateX(${(1-k)*-70}px)`}
+  if(el.fattiL){el.fattiL.forEach((f,i)=>{const k=ease((t-tP-i*0.32)/0.4);f.style.opacity=k*(1-pv);f.style.transform=`translateX(${(1-k)*-60}px)`})}
+  const ki=ease((t-tI)/0.4); const pulse=1+0.045*Math.sin(cl((t-tI-0.5)/0.6)*Math.PI);
+  el.invito.style.opacity=ki; el.invito.style.transform=`translateY(${(1-ki)*30}px) scale(${pulse})`;
+};
+</script></body></html>

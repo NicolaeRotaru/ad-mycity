@@ -2822,3 +2822,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa cambia:** gli avvisi del modulo contatti e gli allarmi del sito arrivano alla Gmail; le risposte dei clienti alle email del sito anche. Il mittente resta quello del dominio del sito.
 - **Quando vale:** dal prossimo rilascio di produzione. L'AD non ha rifatto il rilascio: è un'azione sul sito vero, la fa Nicola o il prossimo rilascio normale.
 - **Da sapere:** il controllo legale «il modulo arriva anche senza database» resta falso, come prima, perché la casella non è sul dominio del sito. Non peggiora niente.
+
+
+## 2026-12-08 13:15 — I social di MyCity: lo standard «da bottega vera» e il pacchetto di lancio di 27 pezzi (🟡 contenuti fatti, 🔴 pubblicazione)
+- **Cosa:** su richiesta di Nicola (8/12, dalle 00:30) i contenuti della campagna sono stati rifatti da capo sull'analisi del direttore creativo (le storie vecchie valevano 3 su 10, il carosello 5): rubrica «A serranda giù», domanda del titolare al primo fotogramma, risposta col fatto vero, una prova da guardare, «Scrivi ENTRO». Nicola ha chiesto questa qualità per ogni attività che aderisce: è il fatto `social.qualita-bottega-vera` e la sezione nuova della skill `contenuti-cliente`. Poi ha chiesto 9 post, 15 storie e 3 reel, e di pubblicarli: sono montati, dall'8 al 22/12.
+- **Perché:** i pezzi di prima erano cartelli fermi senza un gesto finale; un profilo nuovo ha bisogno subito di una griglia piena e di una risposta a ogni dubbio del negoziante.
+- **Scelte dell'AD:** i 3 reel sono nuovi, fatti con lo stesso stampo; gli spot A, B e C restano in riserva, perché nei testi avevano «Hai un'attività», «ti ordinano online», «una signora ordina da te» ed «Enoteca/Torrefazione». Le prove usano la schermata vera della pagina ordini (ordine di prova, con «Esempio»). Il calendario base dei 30 giorni va in riserva per questi giorni.
+- **Pubblicazione:** è la firma di Nicola («e pubblicarli»), ma da qui non si può: l'utente di sistema di n8n vede solo le pagine di Tropico Latino (controllo delle 13:00). Strade: a mano stasera, oppure in automatico dopo la card #333. Card #332 riscritta.

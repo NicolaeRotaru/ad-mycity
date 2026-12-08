@@ -1,0 +1,236 @@
+{
+  "nota": "Gli 8 post del pacchetto di lancio di MyCity (9 post, 15 storie, 3 reel), scritti l'8/12/2026 nella notte sullo standard «da bottega vera». Il nono post è il carosello «Dov'è la fregatura?» (carosello-fregatura.json). Parlano solo ai titolari delle botteghe di alimentari. Li monta: node creativi/studio-social/storie-v2/rendi-carosello.mjs <questo file>.",
+  "rubrica": "Botteghe di alimentari · Piacenza",
+  "etichetta_ai": "Foto creata con l'AI",
+  "hashtag": [
+    "#piacenza",
+    "#negozipiacenza",
+    "#commerciantipiacenza",
+    "#PiacenzaRestaAccesa"
+  ],
+  "pezzi": [
+    {
+      "id": "post-01-chi-siamo",
+      "giorno": "2026-12-08",
+      "ora": "20:00",
+      "titolo": "Le botteghe di Piacenza, dal telefono",
+      "slide": [
+        {
+          "tipo": "copertina",
+          "foto": "foto/bottega.jpg",
+          "fuoco": "50% 60%",
+          "gancio": "Le botteghe di Piacenza, <em>dal telefono</em>.",
+          "sotto": "I tuoi clienti possono ordinarti. Tu prepari, le consegne le facciamo noi."
+        }
+      ],
+      "didascalia": "Siamo MyCity, e siamo di Piacenza.\n\nAiutiamo le botteghe di alimentari della città a farsi ordinare anche dal telefono: forni, macellerie, frutta e verdura, gastronomie, pasticcerie, pescherie e negozi bio.\n\nTu prepari il sacchetto. Le consegne le facciamo noi, in bici. Entrare non costa niente.\n\nHai una bottega? Scrivi ENTRO in privato: ti mandiamo il link.",
+      "testo_tiktok": "Siamo MyCity: le botteghe di alimentari di Piacenza, anche dal telefono. Hai una bottega? Scrivi ENTRO in privato.",
+      "primo_commento": "Che bottega hai? Scrivilo qui sotto: rispondiamo a tutti.",
+      "da_confermare": [
+        "Esce per primo dei tre della sera dell'8/12 (20:00 questo, 20:15 «0 € per entrare», 20:30 lo spot): sulla griglia lo spot finisce in alto a sinistra.",
+        "Categorie: fatto negozi.ingresso. Entrare gratis: fatto pricing.mycity_gratuita. In bici: consegna.raggio."
+      ]
+    },
+    {
+      "id": "post-02-zero-euro",
+      "giorno": "2026-12-08",
+      "ora": "20:15",
+      "titolo": "0 € per entrare, 0 € per restare",
+      "slide": [
+        {
+          "tipo": "copertina",
+          "foto": "foto/serranda-scende.jpg",
+          "fuoco": "50% 45%",
+          "gancio": "0&nbsp;€ per entrare. 0&nbsp;€ per <em>restare</em>.",
+          "sotto": "Paghi il 10% solo sugli ordini fatti con MyCity. Se non vendi, non paghi."
+        }
+      ],
+      "didascalia": "Quanto costa entrare su MyCity? Niente. E restarci? Niente.\n\nPaghi il 10% solo sugli ordini fatti con MyCity, anche quelli dei clienti che hai già e anche quando passano a ritirare. Quello che vendi al banco come sempre resta tutto tuo.\n\nIl 10% copre la pagina, gli ordini e le consegne. Se in un mese non vendi niente con MyCity, non paghi niente.\n\nScrivi ENTRO in privato: ti mandiamo il link.",
+      "testo_tiktok": "0 € per entrare, 0 € per restare. Il 10% solo sugli ordini fatti con MyCity. Botteghe di alimentari di Piacenza: scrivi ENTRO in privato.",
+      "primo_commento": "Domande sui costi? Scrivile qui: le risposte sono pubbliche, così le leggono tutti.",
+      "da_confermare": [
+        "Entrare e restare gratis: pricing.mycity_gratuita. Il 10% su tutti gli ordini fatti con MyCity, clienti di sempre e ritiro compresi: pricing.commissione, ritiro.in-negozio.",
+        "Mai «zero commissioni»: il 10% c'è e si dice sempre col suo confine."
+      ]
+    },
+    {
+      "id": "post-03-passo-per-passo",
+      "giorno": "2026-12-10",
+      "ora": "13:00",
+      "titolo": "Un ordine su MyCity, passo per passo",
+      "slide": [
+        {
+          "tipo": "copertina",
+          "foto": "foto/portico.jpg",
+          "fuoco": "50% 50%",
+          "gancio": "Un ordine su MyCity, <em>passo per passo</em>.",
+          "sotto": "Dal telefono del cliente al sacchetto pronto, in 4 passi."
+        },
+        {
+          "tipo": "domanda",
+          "num": "1",
+          "foto": "foto/banco.jpg",
+          "fuoco": "50% 55%",
+          "domanda": "Arriva l'ordine.",
+          "risposta": "Ti arriva un'<b>email</b>. E all'inizio ti chiamiamo anche noi, a ogni ordine."
+        },
+        {
+          "tipo": "prova",
+          "num": "2",
+          "titolo": "Lo accetti, <em>o dici di no</em>.",
+          "testo": "Un tasto per dire «pronto», uno per annullare se non ce la fai.",
+          "immagine": "schermo-ordine.jpg"
+        },
+        {
+          "tipo": "domanda",
+          "num": "3",
+          "foto": "foto/gennaio.jpg",
+          "fuoco": "50% 50%",
+          "domanda": "Prepari il sacchetto.",
+          "risposta": "Lo ritiriamo noi e lo portiamo <b>in bici</b>, nella fascia scelta dal cliente."
+        },
+        {
+          "tipo": "domanda",
+          "num": "4",
+          "foto": "foto/serranda.jpg",
+          "fuoco": "50% 35%",
+          "domanda": "Il lunedì, il bonifico.",
+          "risposta": "Quello che hai venduto con MyCity, meno il <b>10%</b>. Per le consegne della settimana prima."
+        },
+        {
+          "tipo": "invito",
+          "foto": "foto/serranda-sale.jpg",
+          "fuoco": "50% 40%",
+          "grande": "Proviamo con <em>un ordine</em>?",
+          "grande_px": 130,
+          "passi": [
+            "Scrivi ENTRO qui in privato",
+            "Ti mandiamo il link per entrare",
+            "Mandi le foto: la pagina la scriviamo noi"
+          ],
+          "salva": "Salva il post per dopo"
+        }
+      ],
+      "didascalia": "Come funziona un ordine su MyCity, dal lato della bottega.\n\n1. Ti arriva un'email. All'inizio ti chiamiamo anche noi, a ogni ordine.\n2. Lo accetti, o dici di no se quel giorno non ce la fai.\n3. Prepari il sacchetto: lo ritiriamo noi e lo portiamo in bici.\n4. Il lunedì ti facciamo il bonifico di quello che hai venduto con MyCity, meno il 10%.\n\nNiente da installare. Scrivi ENTRO in privato: ti mandiamo il link.",
+      "testo_tiktok": "Un ordine su MyCity in 4 passi, dal lato della bottega. Scrivi ENTRO in privato.",
+      "primo_commento": "Quale passo ti lascia un dubbio? Scrivilo qui.",
+      "da_confermare": [
+        "Slide 2: la schermata vera della pagina ordini del negozio, da un ordine di prova del 7/11, senza nomi; c'è scritto «Esempio».",
+        "Email a ogni ordine e telefonata di Nicola finché non c'è l'app: avvisi.negozio. Bonifico del lunedì per la settimana prima: registro dei fatti (contanti incassati da Nicola). Quando si accende la carta, il passo 4 va riletto."
+      ]
+    },
+    {
+      "id": "post-04-la-pagina",
+      "giorno": "2026-12-11",
+      "ora": "13:00",
+      "titolo": "Mandi le foto, la pagina la scriviamo noi",
+      "slide": [
+        {
+          "tipo": "prova",
+          "titolo": "Mandi le foto. <em>La pagina la scriviamo noi.</em>",
+          "testo": "Prima che esca, la guardi e dici sì.",
+          "immagine": "la-tua-pagina-esempio.jpg"
+        }
+      ],
+      "didascalia": "«Non ho tempo di fare la pagina.» Non serve.\n\nTu mandi le foto dal telefono: il banco, i prodotti, la vetrina. La pagina della tua bottega la scriviamo noi. Prima che esca la guardi, e se c'è qualcosa che non va lo cambiamo.\n\nScrivi ENTRO in privato: ti mandiamo il link.",
+      "testo_tiktok": "Mandi le foto, la pagina della tua bottega la scriviamo noi. Prima che esca la guardi e dici sì. Scrivi ENTRO in privato.",
+      "primo_commento": "Quante foto servono? Poche: il banco, i prodotti che vendi di più, la vetrina.",
+      "da_confermare": [
+        "La pagina nel telefono è un esempio montato sulla pagina vera del sito, con «La tua bottega» al posto del nome: c'è scritto «Esempio».",
+        "«Quante foto servono» nel primo commento: è una risposta di buon senso, non una regola scritta. Se c'è un numero minimo, va messo lì."
+      ]
+    },
+    {
+      "id": "post-05-consegne",
+      "giorno": "2026-12-13",
+      "ora": "13:00",
+      "titolo": "Le consegne le facciamo noi",
+      "slide": [
+        {
+          "tipo": "copertina",
+          "foto": "foto/gennaio.jpg",
+          "fuoco": "50% 55%",
+          "gancio": "Le consegne le facciamo <em>noi</em>.",
+          "sotto": "In bici, fino a 5 km dal negozio. Dalle 7:30 alle 21, in 7 fasce."
+        }
+      ],
+      "didascalia": "Il furgone non ti serve, e nemmeno il ragazzo delle consegne.\n\nIl sacchetto lo ritiriamo noi in bottega e lo portiamo in bici, fino a 5 km di strada dal negozio. Il cliente sceglie la fascia: dalle 7:30 alle 21, sette fasce al giorno. La consegna la paga il cliente.\n\nScrivi ENTRO in privato: ti mandiamo il link.",
+      "testo_tiktok": "Le consegne le facciamo noi, in bici, fino a 5 km dalla bottega. Botteghe di alimentari di Piacenza: scrivi ENTRO in privato.",
+      "primo_commento": "Fin dove arrivate? Fino a 5 km di strada dalla bottega: scrivi la via e ti diciamo.",
+      "da_confermare": [
+        "Raggio di 5 km sulla strada: consegna.raggio (il codice del sito misura ancora in linea d'aria). Fasce: consegna.fasce-orarie. Consegna pagata dal cliente: consegna.promessa.",
+        "La foto è una via di Piacenza d'inverno creata con l'AI, senza volti."
+      ]
+    },
+    {
+      "id": "post-06-chi-entra",
+      "giorno": "2026-12-14",
+      "ora": "13:00",
+      "titolo": "Chi può entrare su MyCity",
+      "slide": [
+        {
+          "tipo": "domanda",
+          "num": "",
+          "foto": "foto/banco.jpg",
+          "fuoco": "50% 60%",
+          "domanda": "Chi può entrare su MyCity, adesso?",
+          "risposta": "Per ora le botteghe di <b>alimentari</b>: forni, macellerie, frutta e verdura, gastronomie, pasticcerie, pescherie, negozi bio."
+        }
+      ],
+      "didascalia": "Per ora su MyCity entrano solo le botteghe di alimentari di Piacenza: forni e panetterie, macellerie, frutta e verdura, gastronomie, pasticcerie, pescherie e negozi bio.\n\nPartiamo da qui perché è la spesa di tutti i giorni. Le altre attività arrivano più avanti.\n\nHai una di queste botteghe? Scrivi ENTRO in privato: ti mandiamo il link.",
+      "testo_tiktok": "Chi può entrare su MyCity adesso? Le botteghe di alimentari di Piacenza. Scrivi ENTRO in privato.",
+      "primo_commento": "Conosci una bottega che dovrebbe esserci? Taggala qui sotto.",
+      "da_confermare": [
+        "Elenco delle categorie: fatto negozi.ingresso (Nicola, 7/12/2026).",
+        "«Le altre attività arrivano più avanti»: il fatto dice «per ora»; nessuna data, e non se ne promette una."
+      ]
+    },
+    {
+      "id": "post-07-clienti-tuoi",
+      "giorno": "2026-12-15",
+      "ora": "13:00",
+      "titolo": "I clienti restano tuoi",
+      "slide": [
+        {
+          "tipo": "invito",
+          "foto": "foto/bottega.jpg",
+          "fuoco": "50% 50%",
+          "grande": "I clienti restano <em>tuoi</em>.",
+          "passi": [
+            "Li vedi uno per uno: nome, spesa, ultimo ordine",
+            "Scrivi ENTRO qui in privato",
+            "Ti mandiamo il link per entrare"
+          ],
+          "salva": "Salva il post per dopo"
+        }
+      ],
+      "didascalia": "La paura più giusta di tutte: «poi i miei clienti diventano vostri».\n\nNo. Chi ordina da te resta tuo cliente. Nella tua pagina li vedi uno per uno: il nome, quanto spende, l'ultimo ordine.\n\nScrivi ENTRO in privato: ti mandiamo il link.",
+      "testo_tiktok": "I clienti restano tuoi: li vedi uno per uno, nome, spesa e ultimo ordine. Botteghe di alimentari di Piacenza: scrivi ENTRO in privato.",
+      "primo_commento": "Hai un'altra paura? Scrivila qui: rispondiamo senza giri di parole.",
+      "da_confermare": [
+        "La pagina clienti del negozio con nome, spesa e ultimo ordine: codice del sito al 3/12 22:22 (lo stesso da_confermare del carosello)."
+      ]
+    },
+    {
+      "id": "post-08-dopo-le-feste",
+      "giorno": "2026-12-17",
+      "ora": "13:00",
+      "titolo": "Dopo le feste le luci si spengono",
+      "slide": [
+        {
+          "tipo": "copertina",
+          "foto": "foto/portico.jpg",
+          "fuoco": "50% 50%",
+          "gancio": "Dopo le feste, le luci <em>si spengono</em>.",
+          "sotto": "A gennaio possono ordinarti lo stesso. Scrivi ENTRO in privato."
+        }
+      ],
+      "didascalia": "Dopo le feste le luci si spengono, e a gennaio in centro passa meno gente.\n\nChi resta a casa può ordinarti lo stesso, dal telefono. Tu prepari il sacchetto, le consegne le facciamo noi.\n\nSe vuoi essere dentro per gennaio, scrivi ENTRO in privato: ti mandiamo il link.",
+      "testo_tiktok": "Dopo le feste le luci si spengono. A gennaio possono ordinarti lo stesso. Botteghe di alimentari di Piacenza: scrivi ENTRO in privato.",
+      "primo_commento": "Com'è il tuo gennaio, di solito? Raccontacelo qui.",
+      "da_confermare": [
+        "«A gennaio in centro passa meno gente»: è l'idea della campagna «Piacenza resta accesa», non un numero misurato. Non si aggiungono percentuali."
+      ]
+    }
+  ]
+}

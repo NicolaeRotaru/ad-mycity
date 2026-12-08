@@ -100,3 +100,7 @@ marketplace
 # File compilati di Python: si rifanno da soli, non vanno salvati
 __pycache__/
 *.pyc
+
+# uscite pesanti delle storie e dei post «da bottega vera» (8/12/2026): restano nel contenitore e nella galleria
+creativi/studio-social/output-v2/
+consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/clip-vere-2026-12-05/vetrina/

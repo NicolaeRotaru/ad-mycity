@@ -12,7 +12,7 @@
 - **Posizionamento (lo spazio bianco):** *"L'unica spesa a domicilio che è ancora roba di Piacenza."* Glovo = impulso/globale; GDO/Amazon = settimanale/impersonale; **il quadrante "settimanale + di Piacenza + relazione umana" è vuoto. È nostro.**
 - **Il fossato:** il "di Piacenza" + i volti reali sono **incopiabili** da un colosso globale.
 - **Tono di voce:** **"il Vicino Orgoglioso"** — dà del tu, caldo, diretto, orgoglioso non supponente, ironia bonaria, civico. Dialetto piacentino **solo come spezia** e **sempre [DA VALIDARE]** da madrelingua.
-- **Tagline:** *"La spesa che tiene viva la città."*  ·  **Handle:** @mycity.piacenza
+- **Tagline:** *"La spesa che tiene viva la città."*  ·  **Handle:** @mycity.pc
 - **⚠️ Decisione brand aperta:** "MyCity" è segnalato **debole** per un marchio civico (inglese, generico). Alternativa forte: **"Bottega Piacenza"**. Da decidere con Nicola — cambia il livello di tutto.
 
 ## B. A chi parliamo (scegline UNA per contenuto, non "tutti")
