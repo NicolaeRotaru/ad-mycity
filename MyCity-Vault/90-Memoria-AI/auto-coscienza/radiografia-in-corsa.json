@@ -1,29 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-08 22:02",
+  "aggiornato": "2026-12-08 22:34",
   "scansioni": [
-    {
-      "quando": "2026-10-18 20:52",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 5,
-      "schede": [
-        "La chat con l'Assistenza compare come «Utente», e sotto c'è scritto «Negozio»",
-        "In home ogni sezione chiede di nuovo alla vetrina lo stesso negozio, e ogni fascia compare un giro di rete più tardi",
-        "Un negozio sospeso con il profilo pubblico acceso: cliente e fattorino non ne vedono più nome e indirizzo",
-        "Con la vista dei negozi giù e i profili chiusi, in chat il cliente legge «Utente» al posto di ogni negozio, senza un segno che il nome non è stato letto",
-        "Sulla bacheca del fattorino un guasto passeggero della vista dei negozi toglie il nome del negozio fino al giro dopo, senza riprovare subito"
-      ],
-      "nota": "riesame del 18/10 su 333fea1 (4 revisori + 4 verificatori) e collaudo delle squadre; i file cambiati dopo (f8bd13a, a5c260c: bacheca e consegna del fattorino, chat, ReorderRail, liste) riguardati da 3 collaudatori della correzione; i 2 difetti nati dal riesame sono corretti, non schedati",
-      "file": {
-        "lib/queries/controparte-della-chat.ts": "0b79c611aaa3",
-        "lib/queries/negozio-dell-ordine.ts": "5330001cf272",
-        "lib/queries/profili-pubblici.ts": "f64d6789faff"
-      }
-    },
     {
       "quando": "2026-10-18 21:18",
       "casa": "marketplace",
@@ -7462,6 +7440,30 @@
         "pannello/src/lib/ufficio/chat.ts": "892637ed8ade",
         "pannello/src/lib/ufficio/compito.ts": "5fc38d35ee0f",
         "pannello/src/lib/ufficio/stato.ts": "ee53a52c8fdf"
+      }
+    },
+    {
+      "quando": "2026-12-08 22:34",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/account-negozi.md": "050f7d900ae7",
+        ".claude/agents/account-servizi.md": "1d9e525b89b8",
+        ".claude/agents/analisi-clienti.md": "8fdbad4eb7eb",
+        ".claude/agents/analista.md": "1ca79b0ef41a",
+        ".claude/agents/content-social.md": "57ac682dd38c",
+        ".claude/agents/designer.md": "b3d7e6f4a12b",
+        ".claude/agents/frontend-dev.md": "d2d840f6d2b4",
+        ".claude/agents/intelligence.md": "ddce48009136",
+        ".claude/agents/recensioni-google.md": "409df55e6134",
+        ".claude/agents/seo.md": "7b539c0ee6d9",
+        ".claude/agents/siti-clienti.md": "6998cb1af92d"
       }
     }
   ]
