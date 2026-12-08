@@ -112,3 +112,49 @@ test("si può continuare la chat di un compito dato dalla scheda: il seguito si 
   assert.match(contesto, /Hai mai analizzato la seo del marketplace\?/);
   assert.match(contesto, /Non ho i dati del sito\./);
 });
+
+// ── Lo smistamento delle domande sull'ufficio (Nicola, 8/12/2026) ─────────────────────────────────
+import { sullUfficio, PERCHE_UFFICIO } from "./ufficio/chat.ts";
+import { CONSULTO, MAX_COLLEGHI } from "./ufficio/compito.ts";
+import squadraVera from "./ufficio/squadra.json" with { type: "json" };
+
+const STANZE = squadraVera.stanze.map((s) => s.titolo);
+const PROFILI = squadraVera.stanze.flatMap((s) => s.membri) as never[];
+
+test("la domanda vera di Nicola sull'ufficio va all'AD, non a finanza", () => {
+  const s = chiSeNeOccupa(
+    "Come mai c'è un solo dipendente dentro motori di soldi & crescita? Riesci ad inserire quelli che mancano?",
+    PROFILI,
+    null,
+    STANZE,
+  );
+  assert.equal(s?.nome, "AD");
+  assert.equal(s?.perche, PERCHE_UFFICIO);
+});
+
+test("il nome di una stanza non conta come argomento, anche senza parole dell'ufficio", () => {
+  const u = sullUfficio("Cosa sta facendo Motori di soldi e crescita oggi", STANZE);
+  assert.equal(u.ufficio, true);
+  assert.ok(!/soldi/.test(u.resto), `il nome della stanza resta nel testo: ${u.resto}`);
+  assert.equal(chiSeNeOccupa("Cosa sta facendo Motori di soldi e crescita oggi", PROFILI, null, STANZE)?.nome, "AD");
+});
+
+test("un lavoro vero resta a chi lo sa fare: una stanza di una parola sola è anche un argomento", () => {
+  const s = chiSeNeOccupa("controlla gli incassi di novembre e la finanza del Pane Quotidiano", PROFILI, null, STANZE);
+  assert.notEqual(s?.nome, "AD");
+  assert.equal(sullUfficio("controlla gli incassi", STANZE).ufficio, false);
+});
+
+test("se Nicola tocca un nome, vince lui anche su una domanda sull'ufficio", () => {
+  assert.equal(chiSeNeOccupa("quanti dipendenti ci sono in finanza", PROFILI, "finanza", STANZE)?.nome, "finanza");
+});
+
+test("il compito per un senior porta il consulto con il tetto, e i colori in parole", () => {
+  const p = preparaCompito({ senior: "finanza", testo: "Controlla gli incassi" }, SQUADRA as never, ora);
+  assert.ok(p.ok);
+  if (!p.ok) return;
+  assert.ok(p.richiesta.includes(CONSULTO));
+  assert.equal(MAX_COLLEGHI, 2);
+  assert.ok(!/[\u{1F7E0}-\u{1F7EB}]/u.test(p.richiesta), "le emoji dei colori si perdono per strada");
+  assert.ok(p.richiesta.indexOf(CONSULTO) < p.richiesta.indexOf("\n\nIl compito:\n"), "il consulto sta prima del testo di Nicola");
+});

@@ -1,37 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-08 21:44",
+  "aggiornato": "2026-12-08 22:02",
   "scansioni": [
-    {
-      "quando": "2026-10-18 20:52",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 10,
-      "schede": [
-        "Durante la consegna, un aggiornamento che non riesce sostituisce tutta la pagina dell'ordine con «Non riesco a caricare l'ordine», e il codice di consegna sparisce",
-        "Dopo le migrazioni il cliente non vede più il nome del suo fattorino: pagina dell'ordine e recensione dicono sempre «Il tuo rider»",
-        "Tornando dal pagamento con carta, se la lettura degli ordini cade si legge solo «Impossibile caricare gli ordini»: niente «pagamento completato» e il carrello resta pieno",
-        "Chi apre un reclamo con la rete debole legge «Ordine non trovato» e viene riportato all'elenco degli ordini",
-        "Chi apre un secondo reclamo sullo stesso ordine legge «Questo valore è già stato usato. Prova con uno diverso.»",
-        "In cassa, «Togli dal carrello» sull'articolo esaurito toglie anche le altre varianti dello stesso prodotto, che erano disponibili",
-        "Se la lettura del credito non riesce, la cassa non lo mostra ma il server lo spende lo stesso: il totale a schermo non è quello dell'ordine",
-        "«Ripeti ordine» rimette i prodotti senza la variante scelta, e la pagina dell'ordine non dice quale variante si era comprata",
-        "Se la cassa non riesce a leggere il carrello, il pulsante è spento ma il riepilogo dice «Subtotale 0,00 € · Spedizione Gratis · Totale 0,00 €»",
-        "Se la pagina della recensione non riesce a leggere l'ordine, dice «Ordine non trovato» invece di «Riprova»"
-      ],
-      "nota": "riesame del 18/10 su 333fea1 (4 revisori + 4 verificatori) e collaudo delle squadre; i file cambiati dopo (f8bd13a, a5c260c: bacheca e consegna del fattorino, chat, ReorderRail, liste) riguardati da 3 collaudatori della correzione; i 2 difetti nati dal riesame sono corretti, non schedati",
-      "file": {
-        "app/cart/page.tsx": "d94f85952277",
-        "app/checkout/page.tsx": "22ebc5f417e8",
-        "app/orders/[id]/dispute/page.tsx": "b8acf2c6ca82",
-        "app/orders/[id]/page.tsx": "4d1b4186dc1f",
-        "app/orders/[id]/review/page.tsx": "942a9f3ddaa6",
-        "app/orders/page.tsx": "86256712978f"
-      }
-    },
     {
       "quando": "2026-10-18 20:52",
       "casa": "marketplace",
@@ -2443,20 +2413,6 @@
       "nota": "",
       "file": {
         "cervello/quadro.mjs": "1e8f4611ddbf"
-      }
-    },
-    {
-      "quando": "2026-11-04 21:05",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/quadro.mjs": "cada7023d964"
       }
     },
     {
@@ -6741,6 +6697,65 @@
       }
     },
     {
+      "quando": "2026-12-04 23:46",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/ai-video.md": "bf94e3ad2a53",
+        ".claude/agents/montatore-video.md": "5e8afd959c30",
+        ".claude/agents/regista-virale.md": "90eb62408601",
+        ".claude/agents/tecnico-video-ai.md": "afd5eb493fe5"
+      }
+    },
+    {
+      "quando": "2026-12-04 23:46",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/censimento-guardiani.mjs": "e6267794d785",
+        "cervello/censimento-macchina.mjs": "55901dfa8f0a",
+        "cervello/chiusura-loop.mjs": "b82fb272471a",
+        "cervello/mappa-azienda.mjs": "5621c1d8b3a8",
+        "cervello/porta-senior.mjs": "0d83891405da",
+        "cervello/prompt-senior.mjs": "e35393a90a6e",
+        "cervello/quadro.mjs": "fec40232a3c0",
+        "cervello/salute.mjs": "7ff4be02b5f2",
+        "cervello/utilizzo-senior.mjs": "0dd8e5a21e03"
+      }
+    },
+    {
+      "quando": "2026-12-04 23:47",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1427"
+      ],
+      "nota": "",
+      "file": {
+        ".claude/skills/salute/SKILL.md": "b15f4bbf5c94",
+        ".claude/skills/senior/SKILL.md": "af09f1dd0bdf",
+        ".claude/skills/video-virali/SKILL.md": "3214f7ba6ece",
+        ".claude/workflows/auto-radiografia.js": "5dfd1d4b5c8a",
+        ".claude/workflows/radiografia-totale.js": "e02023aafe33"
+      }
+    },
+    {
       "quando": "2026-12-05 00:24",
       "casa": "marketplace",
       "dimensione": "ai-endpoints",
@@ -6838,65 +6853,6 @@
         "components/seller/segno-della-voce.ts": "30636a5ecbab",
         "components/seller/usa-dodici-voci.ts": "c6c63e3ea0d8",
         "components/seller/vendite-al-banco-client.ts": "302a83819a8f"
-      }
-    },
-    {
-      "quando": "2026-12-04 23:46",
-      "casa": "macchina",
-      "dimensione": "coerenza-agenti",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/agents/ai-video.md": "bf94e3ad2a53",
-        ".claude/agents/montatore-video.md": "5e8afd959c30",
-        ".claude/agents/regista-virale.md": "90eb62408601",
-        ".claude/agents/tecnico-video-ai.md": "afd5eb493fe5"
-      }
-    },
-    {
-      "quando": "2026-12-04 23:46",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/censimento-guardiani.mjs": "e6267794d785",
-        "cervello/censimento-macchina.mjs": "55901dfa8f0a",
-        "cervello/chiusura-loop.mjs": "b82fb272471a",
-        "cervello/mappa-azienda.mjs": "5621c1d8b3a8",
-        "cervello/porta-senior.mjs": "0d83891405da",
-        "cervello/prompt-senior.mjs": "e35393a90a6e",
-        "cervello/quadro.mjs": "fec40232a3c0",
-        "cervello/salute.mjs": "7ff4be02b5f2",
-        "cervello/utilizzo-senior.mjs": "0dd8e5a21e03"
-      }
-    },
-    {
-      "quando": "2026-12-04 23:47",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-1427"
-      ],
-      "nota": "",
-      "file": {
-        ".claude/skills/salute/SKILL.md": "b15f4bbf5c94",
-        ".claude/skills/senior/SKILL.md": "af09f1dd0bdf",
-        ".claude/skills/video-virali/SKILL.md": "3214f7ba6ece",
-        ".claude/workflows/auto-radiografia.js": "5dfd1d4b5c8a",
-        ".claude/workflows/radiografia-totale.js": "e02023aafe33"
       }
     },
     {
@@ -7382,6 +7338,22 @@
       }
     },
     {
+      "quando": "2026-12-08 19:29",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "1f2596ab1ea7",
+        "pannello/src/lib/ufficio/chat.ts": "c93181578cdd",
+        "pannello/src/lib/ufficio/compito.ts": "ebdbf28eb690"
+      }
+    },
+    {
       "quando": "2026-12-08 21:05",
       "casa": "pannello",
       "dimensione": "robustezza-errori",
@@ -7473,6 +7445,23 @@
         ".claude/agents/recensioni-google.md": "409df55e6134",
         ".claude/agents/seo.md": "7b539c0ee6d9",
         ".claude/agents/siti-clienti.md": "6998cb1af92d"
+      }
+    },
+    {
+      "quando": "2026-12-08 22:02",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "c4426a45d9f3",
+        "pannello/src/lib/ufficio/chat.ts": "892637ed8ade",
+        "pannello/src/lib/ufficio/compito.ts": "5fc38d35ee0f",
+        "pannello/src/lib/ufficio/stato.ts": "ee53a52c8fdf"
       }
     }
   ]
