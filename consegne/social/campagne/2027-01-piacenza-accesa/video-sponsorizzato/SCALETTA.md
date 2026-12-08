@@ -51,23 +51,41 @@ Secondo il regista è il formato più forte per un negoziante. Il motivo: chi ve
 
 **Cosa dici, con parole tue:**
 - «Hai un negozio a Piacenza? Il 6 gennaio le luci si spengono, e la gente esce meno.»
-- «Su MyCity entri gratis. Paghi il dieci per cento solo su quello che vendi con noi.»
+- «Su MyCity entri gratis. Se non vendi, non paghi. Se vendi, il dieci per cento su ogni ordine MyCity, anche dei clienti di sempre.»
 - «La pagina te la prepariamo noi. Le consegne, al lancio, le faccio io. I clienti restano tuoi.»
 - «Se ti interessa, scrivimi ENTRO in privato.»
 
 Se non vuoi dire «le faccio io», diventa «le facciamo noi». Mettere la tua faccia in una pubblicità è una tua firma: la versione B parte solo se dici sì.
 
 ## Il testo dell'inserzione
-**Testo principale:**
-> Hai un negozio a Piacenza? Il 6 gennaio le luci di Natale si spengono e la gente esce meno.
-> Su MyCity entrare non costa niente: paghi il 10% solo su quello che vendi con noi. La tua pagina su MyCity e le consegne le facciamo noi, e i clienti restano tuoi.
-> Scrivi ENTRO in privato e ti racconto come funziona.
+Allineato al copione nuovo il 2026-12-05 17:40 (Nicola ha firmato le frasi nuove verso le 17:15, vedi `FRASI-NUOVE.md`). Il testo di prima diceva «paghi il 10% solo su quello che vendi con noi»: si capiva «solo sui clienti nuovi», ed è falso.
 
-**Titolo:** La tua vetrina può restare accesa.
+Da copiare così com'è nell'inserzione:
 
-**Sotto il titolo:** Piacenza, per chi ha un negozio.
+```
+Testo principale:
+Hai un negozio a Piacenza? Il 6 gennaio le luci di Natale si spengono, ma la tua serranda si alza lo stesso.
+Su MyCity entrare non costa niente: se non vendi, non paghi. Se vendi, il 10% su ogni ordine MyCity, anche dei clienti di sempre. Pagina e consegne le facciamo noi, e i clienti restano tuoi.
+Scrivi la parola ENTRO: ti rispondiamo noi.
 
-**Pulsante:** «Invia messaggio», col messaggio ENTRO già scritto.
+Titolo: La tua vetrina resta accesa.
+Sotto il titolo: Piacenza, per chi ha un negozio.
+Pulsante: «Invia messaggio», col messaggio ENTRO già scritto.
+```
+
+### Proposta col copione della seconda riunione (2026-12-05 19:50, da firmare)
+Se Nicola firma le frasi di `FRASI-E-VOCE-2.md`, il testo diventa questo. Fino ad allora vale quello sopra.
+
+```
+Testo principale:
+Hai un'attività a Piacenza? Il 6 gennaio le luci di Natale si spengono e arriva il mese vuoto. Ma la tua serranda si alza lo stesso.
+Con MyCity ti ordinano anche a negozio chiuso. Mandi le foto: la pagina la scriviamo noi. Le consegne le facciamo noi, in bici.
+Entrare è gratis: se non vendi, non paghi. Se vendi su MyCity, il 10%, anche dei clienti di sempre. E i clienti restano tuoi.
+Scrivi la parola ENTRO: ti rispondiamo noi. Scrivere non ti impegna.
+
+Titolo: La tua vetrina resta accesa.
+Sotto il titolo: Piacenza, per chi ha un'attività.
+```
 
 **Dove si vede:** reel e storie di Instagram e di Facebook.
 

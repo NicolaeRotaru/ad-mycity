@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-08 15:24** — Automatico: **100 aperte · 180 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-08 16:36** — Automatico: **99 aperte · 181 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -141,26 +141,6 @@ Se va bene: costruisco la porta sul sito in un ramo e il programma della schedin
 Aggiornamento 2026-12-06 00:20: Nicola ha trovato su Amazon la Freenove ESP32 Display CYD da 2,8 pollici con schermo ST7789, a 17,95 € con consegna il 7/12. È quella giusta. L'altoparlante non è nella confezione: serve uno da 8 ohm e 1 W, con presa PH1.25. Costa circa 4-11 euro, quindi il totale è circa 22-29 euro. Il tocco serve a spegnere il suono: niente pulsanti da aggiungere. Restano aperte le scelte su nomi e tasto «Conferma».
 
 Dettagli: proposta in `consegne/operations/2026-12-05-schermo-campanello-esp32.md`. Scheda Freenove FNK0103, della stessa famiglia della ESP32-2432S028R: il programma si scrive sui suoi piedini. Se scegli questa, la carta 329 del tablet decade.
-
----
-
-### 🔴 #327 — Abbassa a 100 euro il canone di Caffè di Piacenza dal mese prossimo · ⏳ accodata 2026-12-05 23:30 · @contabilita
-
-**Approvata da Nicola il 2026-12-06 00:28 («ok 327»).** Il canone non si cambia a mano: lo cambia la migrazione della sessione del sito, che porta il sito al listino nuovo e parte col «ok migrazioni» di Nicola. Deve girare prima del 27/12, quando parte il canone da 100 euro. La card si archivia quando il canone in Admin dice 100 euro.
-
-**In parole semplici.** Stasera hai deciso il listino nuovo: un abbonamento solo, da 100 euro al mese. Caffè di Piacenza oggi paga il Business a 200 euro al mese, in contanti, dal 27 novembre. Hai detto che passa a 100 euro dal prossimo mese. Nel database il suo canone dice ancora 200 euro.
-Esempio: il mese di novembre-dicembre, già incassato a 200 euro, resta com'è. Il canone successivo, quello che parte il 27 dicembre, è di 100 euro.
-
-**Cosa cambia per te.** Il titolare paga la metà e riceve l'abbonamento nuovo, che vale 10 volte la versione gratis: per esempio 150 contenuti al mese invece di 15. Glielo dici tu di persona, come per ogni cosa che riguarda i soldi.
-
-**Cosa devi fare tu.** Dire «ok 327». Poi dirlo al titolare del Caffè di Piacenza alla prossima visita.
-
-**Cosa non ho verificato.** Se in Admin c'è già un comando che cambia il canone senza toccare il database a mano. Non ho guardato quando cade davvero il prossimo pagamento in contanti: nel database il rinnovo è vuoto.
-
-Cosa cambia: Caffè di Piacenza passa da 200 a 100 euro al mese dal canone che parte il 27 dicembre.
-Se va bene: il canone in Admin dice 100 euro e il prossimo incasso in contanti è di 100 euro.
-
-Dettagli: tabella `abbonamenti_servizi`, riga di Caffè di Piacenza (fascia `business`, `canone_centesimi` 20000, origine contanti, creata il 2026-11-27). Il valore nuovo è 10000. Va fatto con la stessa migrazione o lo stesso comando dell'admin che porta il sito al listino del 05/12 (brief `consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md`). Mai una scrittura a mano sul database dalla macchina. Fatto `pricing.abbonamento`.
 
 ---
 
@@ -1973,7 +1953,7 @@ Solo con questo, i 2 pallini della Cabina diventano verdi (o rossi veri, se un g
 
 **⚠️ Aggiornato il 25/10: l'elenco qui sotto era indietro di 19 programmi** (il 23/8 lo era di 51). Dieci erano entrati nel documento ma non in questa card. Nove non li vedeva lo strumento che rifà l'elenco. Adesso una prova diventa rossa se questa card resta indietro rispetto a chi lancia.
 
-Al posto di `"Bash(node cervello/*.mjs:*)"` — 146 righe:
+Al posto di `"Bash(node cervello/*.mjs:*)"` — 148 righe:
 
 ```json
       "Bash(node cervello/adozione-medicine.mjs:*)",
@@ -2010,6 +1990,7 @@ Al posto di `"Bash(node cervello/*.mjs:*)"` — 146 righe:
       "Bash(node cervello/deferral-agenti.mjs:*)",
       "Bash(node cervello/delta-gate.mjs:*)",
       "Bash(node cervello/due-case.mjs:*)",
+      "Bash(node cervello/durata-copione.mjs:*)",
       "Bash(node cervello/entrate-senza-cancello.mjs:*)",
       "Bash(node cervello/errore-motore.mjs:*)",
       "Bash(node cervello/esegui-azione.mjs:*)",
@@ -2052,6 +2033,7 @@ Al posto di `"Bash(node cervello/*.mjs:*)"` — 146 righe:
       "Bash(node cervello/north-star-check.mjs:*)",
       "Bash(node cervello/notifica-approvazioni.mjs:*)",
       "Bash(node cervello/onesta-check.mjs:*)",
+      "Bash(node cervello/ora-non-futura.mjs:*)",
       "Bash(node cervello/pacchetti-lotto.mjs:*)",
       "Bash(node cervello/pagella-intelligenza.mjs:*)",
       "Bash(node cervello/pausa-check.mjs:*)",
@@ -2167,6 +2149,24 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
+## Fai partire la pubblicità del Tropico sui lunedì delle feste (aggiunta 2026-12-07 02:16)
+- **Reparto:** @ads-performance.
+- **Colore:** 🔴. Soldi veri del titolare (circa 80 euro a Meta) e una pubblicità che esce a nome del locale.
+- **Contenuto:** lo spot «Il lunedì diventa venerdì», 14 secondi, verticale e 4:5, coi testi dell'inserzione, nella pagina https://claude.ai/artifact/HQfnAA7dXLWvyiSHSf13Ky. Campagna e tre controlli prima del via (musica, ore del fisso, etichetta dell'AI) in consegne/clienti/tropico-latino/2026-12-07-spot-lunedi-feste.md.
+- **Cosa cambia:** chi abita a Piacenza e scorre Instagram, Facebook o TikTok vede che il Tropico, di solito chiuso il lunedì, apre il 7, 14, 21 e 28 dicembre, e può chiamare per prenotare con un tocco. Il titolare paga circa 80 euro in tutto, dentro i circa 150 previsti a dicembre.
+- **Se va bene:** rispondi «ok spot Tropico» con le ore del fisso, e carichi lo spot in Gestione inserzioni coi testi della pagina. Prima del 12 preparo la versione senza il 7 (14, 21 e 28), gratis. Ogni martedì chiediamo al titolare quante chiamate e quanti tavoli sono arrivati.
+
+---
+
+## Approva la risposta automatica per chi scrive ENTRO su Instagram, poi attivala (aggiunta 2026-12-05 22:38)
+- **Reparto:** @content-social.
+- **Colore:** 🔴. Scrive a titolari veri, da lunedì 7 dicembre alle 20:30.
+- **Contenuto:** il primo messaggio automatico alle parole chiave ENTRO ed ENTRA, e il secondo messaggio col link «Solo MyCity», che prepara l'AD e mandi tu. Testo e perché in consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/RISPOSTA-ENTRO.md.
+- **Cosa cambia:** chi scrive ENTRO dopo il video riceve subito una risposta. È gratis, senza abbonamenti, con le stesse promesse del video. Poi il titolare ti manda nome, via e cosa vende.
+- **Se va bene:** rispondi «ok risposta ENTRO» e attivala in Meta Business Suite prima di lunedì sera. Poi prova con un messaggio da un altro profilo.
+
+---
+
 ## Scegli come arrivano al negozio i soldi dei contanti quando accendiamo la carta (aggiunta 2026-12-05 22:55)
 - **Reparto:** @marketplace-payments, con @finanza e l'AD.
 - **Colore:** 🔴. Soldi veri dei clienti e dei negozi.
@@ -2179,15 +2179,14 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-## Metti la chiave dell'IA su Vercel, poi unisci la modifica che riaccende i prodotti con l'IA (aggiunta 2026-12-05 22:45)
+## Metti la chiave dell'IA su Vercel: la modifica che riaccende i prodotti con l'IA è già unita (aggiunta 2026-12-05 22:45, aggiornata 2026-12-07 13:30)
 - **Reparto:** @tech, con l'AD.
 - **Colore:** 🔴. È una spesa nuova: ogni prodotto fatto con l'IA costa qualche centesimo. Il tetto c'è già: al massimo 20 euro al giorno, poi l'IA si ferma da sola fino al giorno dopo. La variabile del tetto su Vercel l'ho vista il 2026-12-05 alle 23:30, solo il nome.
 - **⚠️ Cambia una tua decisione:** il 24/11 hai deciso «si resta sul piano Max e non si paga MAI un'API di IA: le funzioni IA del sito restano spente». Riaccendere i prodotti con l'IA vuol dire pagare l'API. Con il tuo sì aggiorno il fatto nel registro (`ad.uso-e-crediti`). Stima mia, non misurata: circa 2 centesimi per prodotto fatto da una foto.
 - **Contenuto:** Nicola, 5/12 verso le 22:35: «I prodotti bisogna inserirli con l'IA, così come è stato ben impostato». L'interruttore nel codice è riacceso nella richiesta di unione del sito di stasera. Manca la chiave del modello: su Vercel, progetto `mycity`, non c'è `ANTHROPIC_API_KEY` (controllato stasera alle 22:45, solo i nomi delle variabili).
   1. Su console.anthropic.com crea una chiave (API Keys → Create Key) e metti un limite di spesa mensile sull'account, per esempio 50 euro.
   2. Su vercel.com → progetto `mycity` → Settings → Environment Variables aggiungi `ANTHROPIC_API_KEY` con quella chiave, ambiente Production, tipo Sensitive.
-  3. Solo dopo, unisci la richiesta di unione del sito, la numero 427 (https://github.com/NicolaeRotaru/mycity/pull/427): se la unisci prima, i pulsanti dell'IA compaiono ma rispondono «servizio non configurato».
-  - Aggiornata 2026-12-05 23:40: il collaudo indipendente ha trovato un difetto grave nella prima versione (un prodotto nuovo perdeva categoria, marca e peso). È riparato, e il secondo collaudo dice che regge. Restano cinque difetti minori, scritti nel registro del sito.
+  3. La richiesta 427 è già unita, il 6/12 alle 21:07 (https://github.com/NicolaeRotaru/mycity/pull/427). Finché manca la chiave, i pulsanti dell'IA rispondono «servizio non configurato».
 - **Cosa cambia:** il fornaio di Pane Quotidiano, nella pagina «Nuovo prodotto», fa una foto alla focaccia e la scheda si compila da sola: nome, descrizione, categoria e caratteristiche. Lui controlla il prezzo e pubblica. Tornano anche «AI sul catalogo», la dettatura a voce e il codice a barre. Lo sfondo bianco delle foto resta spento: usa un altro servizio a pagamento, che su Vercel non c'è, e ha un interruttore suo.
 - **Se va bene:** provi tu un prodotto dalla foto dal pannello di Pane Quotidiano; se la scheda esce giusta, lo dici ai negozi alla prossima visita.
 
@@ -2323,5 +2322,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 180.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 181.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.

@@ -61,9 +61,9 @@ VALORI = {
     ('KSampler', 'scheduler'): {'normal', 'karras', 'exponential', 'sgm_uniform', 'simple', 'ddim_uniform', 'beta'},
     ('KSamplerAdvanced', 'add_noise'): {'enable', 'disable'},
     ('KSamplerAdvanced', 'return_with_leftover_noise'): {'enable', 'disable'},
-    ('RIFE VFI', 'ckpt_name'): {'rife40.pth', 'rife41.pth', 'rife42.pth', 'rife43.pth', 'rife44.pth', 'rife45.pth', 'rife46.pth',
-                                'rife47.pth', 'rife48.pth', 'rife49.pth', 'rife415.pth', 'rife417.pth', 'rife420.pth', 'rife421.pth',
-                                'rife422.pth', 'rife422_lite.pth', 'rife425.pth', 'rife426.pth'},
+    # Quelli che il nodo vero sa caricare al commit 26545cc (CKPT_NAME_VER_DICT). rife426.pth è nell'elenco del nodo, ma il file
+    # della release ha anche «teacher», «caltime» e un quinto blocco: load_state_dict fallisce (sesto lancio vero, 5/12 10:38).
+    ('RIFE VFI', 'ckpt_name'): {'rife47.pth', 'rife49.pth', 'rife417.pth', 'sudo_rife4_269.662_testV1_scale1.pth'},
     ('RIFE VFI', 'dtype'): {'float32', 'float16'},
     ('SaveVideo', 'format'): {'auto', 'mp4'},
     ('SaveVideo', 'codec'): {'auto', 'h264'},

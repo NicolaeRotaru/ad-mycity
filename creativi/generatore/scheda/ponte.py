@@ -22,7 +22,7 @@ json.dump({"silenzio_s": SIL}, open(W + "/out/ponte-avviato.json", "w"))  # dice
 
 def distruggi():
     # DISTRUGGE l'istanza con la chiave che vast.ai mette da sola nell'istanza (CONTAINER_API_KEY: agisce solo su questa istanza).
-    # Una scheda solo ferma paga ancora il disco. Riuscita SOLO con 200 e "success" vero (o 404: già sparita); un 200 con success falso
+    # Una scheda solo ferma paga ancora il disco. Riuscita SOLO con 200 e "success" vero (un 404 NON basta: il ponte gira dentro il contenitore, quindi l'istanza c'è: si riprova, N1); un 200 con success falso
     # si riprova (quarto collaudo, R5). Se non si riesce, si prova kill -TERM 1 (speranza, non garanzia). La chiave non si stampa.
     import urllib.request, urllib.error
     e = dict(os.environ)
@@ -42,8 +42,6 @@ def distruggi():
                     return
                 print("ponte: vast.ai ha risposto 200 ma success non vero:", corpo[:120], file=sys.stderr, flush=True)
             except urllib.error.HTTPError as x:
-                if x.code == 404:
-                    return
                 print("ponte: vast.ai ha risposto", x.code, file=sys.stderr, flush=True)
             except (OSError, ValueError, AttributeError) as x:
                 print("ponte: distruzione non riuscita:", type(x).__name__, x, file=sys.stderr, flush=True)

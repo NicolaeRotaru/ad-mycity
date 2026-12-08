@@ -48,9 +48,28 @@ Prima di scrivere una riga, rispondi a quattro domande e scrivile nella scheda d
 2. **Quale negozio vero ne guadagna?** Lo sforzo pesante va solo dove c'è un negozio `confermato` in `registro-realta.json` (cancello di allocazione AR-006). Oggi l'unico nominabile è Pane Quotidiano.
 3. **Quale azione unica alla fine?** Una sola: scrivi su WhatsApp, vieni domani, salva, mandalo a chi… (gli invii in DM sono uno dei tre segnali che Instagram dichiara).
 4. **Come lo misuriamo a 14 giorni?** Messaggi WhatsApp, ordini, negozi che chiedono: non le view. Scrivilo prima, così il confronto atteso→reale è onesto.
+5. **Con quale materiale, e quanto tempo ci vuole?** Per Nicola «video», se non dice altro, vuol dire immagini vere o realistiche che si muovono, non grafica animata. Il 4/12 ha visto un reel disegnato e ha risposto: «Bellissimo il video, però pensavo che fosse animato… video realistico». Se la strada gratis è la grafica, lo chiedi prima, con una scelta chiusa (materiale, costo, **tempo**) e un fotogramma da guardare. Il tempo sta accanto al prezzo. «Tetto 3 $» non diceva che servivano ore: Nicola ha chiesto sei volte se il video era pronto («pensavo che ci impiegavi 15 minuti al massimo»).
 Due regole del messaggio, dai dati del cittadino e del negoziante:
 - al cittadino si parla di **comodità concreta**, mai di senso di colpa («salviamo il centro» da solo non sposta la spesa: il divario fra il dire e il fare si chiude solo con la comodità);
 - al titolare si parla di **incassi, clienti, tempo**. Mai «AI», «tecnologia», «digitalizzazione» (per SDG il controllo lo ferma).
+
+**Le frasi che fanno scrivere il titolare.** Nicola l'ha chiesto due volte il 5/12, alle 16:48 e alle 19:18: «frasi che la persona abbia davvero voglia di iscriversi… va subito a iscriversi». Chiarezza e verità sono il pavimento, non il traguardo. La prima riunione aveva tolto gli equivoci, ma il copione non faceva venire voglia.
+- Il brief della riunione copia la frase di Nicola alla lettera e fissa un'azione: chi guarda scrive subito.
+- Ogni frase fa almeno una di tre cose: dà un motivo in cassa, porta una prova concreta, toglie una fatica.
+- Il copione si prova su almeno tre titolari diversi (un fornaio, una parrucchiera, un barista), anche immaginari, con due domande: «a quale scriveresti?» e «quale vuole venderti qualcosa?».
+- La scaletta che ha preso 4,5 su 5, contro il 3 del copione vecchio:
+  - la perdita al primo fotogramma (le luci che si spengono), con la domanda solo scritta;
+  - «attività», non «negozio»: bar, saloni e laboratori non si chiamano negozio;
+  - il dolore detto asciutto e breve («Arriva il mese vuoto»);
+  - un solo punto più alto, l'orgoglio («la serranda la alzi lo stesso!»);
+  - la fatica tolta con un dettaglio vero («Mandi le foto: la pagina la scriviamo noi»);
+  - un volto che nessun concorrente può copiare («Le consegne le porta Nicola, in bici»);
+  - il rischio tolto prima del prezzo («Se non vendi, non paghi»); poi il prezzo onesto, con la parola che limita dove la voce sale e la cifra in fondo;
+  - la proprietà («restano tuoi: vedi chi ti compra»);
+  - la chiamata con una parola sola e senza impegno («Scrivici una parola sola: ENTRO» e, piccolo, «Scrivere non ti impegna»).
+- Fuori: la fretta finta, i numeri inventati, ciò che non è nel registro dei fatti («nessun vincolo»), la parola «AI».
+- Una frase vera diventa falsa se la chat dopo non la mantiene: il primo messaggio di risposta non propone abbonamenti.
+- Il copione intero, coi perché: `consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/FRASI-E-VOCE-2.md`.
 
 ### 2. Il principio: copiare la forma, mai il contenuto
 Un formato non ha padrone: struttura, durata delle inquadrature, tipo di gancio, posizione dei sottotitoli, giro finale. Le riprese, la musica, le voci e i personaggi degli altri sì. Dal 30/4/2026 Instagram toglie dalle raccomandazioni chi ripubblica contenuti non suoi: **mai** un video altrui, nemmeno rimontato.
@@ -60,11 +79,11 @@ I casi veri di botteghe esplose (le panettiere di Altamura, Pan Pan Bakery con 1
 La scala, dal più forte al più debole:
 1. **Ripresa vera del negozio** (telefono, verticale, 5-8 s a ripresa) con la voce vera del titolare, anche con il rumore. Serve il consenso scritto, registrato. Il montaggio di materiale vero c'è già: il «31 · Montatore» di n8n (repo N8N, `montatore/`), che monta i servizi SDG da Drive.
 2. **Vocale WhatsApp del titolare** (20-30 s) sopra clip e foto: la voce vera vince su fiducia quando la gente sa che l'altra è sintetica.
-3. **Tutto AI** (clip, foto, voce): solo per i video di contorno e quando il vero non c'è. Etichetta AI sempre.
+3. **Tutto AI** (clip, foto, voce): solo per i video di contorno e quando il vero non c'è. Si dichiara sempre che è ricostruito. Ai cittadini con l'etichetta AI. Nei video per i titolari la parola «AI» non si dice: c'è una riga piccola su ogni fotogramma, «Scene e voce ricostruite» (34 px, crema all'82%, a 1212 px dall'alto). La formula aspetta ancora la firma di Nicola.
 **La lista delle tre riprese** che chiediamo a Nicola o al titolare, una volta, per un reel eroe: ① il gesto che fa rumore (il coltello nella crosta, la saracinesca che sale) da vicino, 5 s; ② le mani al lavoro, 8 s; ③ il titolare che dice una frase sola in camera («Questo l'ho fatto stamattina alle 5»), 5 s. Con queste tre il reel ha un gancio vero.
 
 ### 4. La forma: le regole che misura il programma
-`node creativi/studio-social/controlla-reel.mjs <reel.mp4> [--json] [--piano-sequenza] [--max-inquadratura 8]`. Esce 0 verde, 1 rosso, 2 file che non si apre o strumenti mancanti. Prova: `node --test creativi/studio-social/test/controlla-reel.test.mjs` (42 casi: ogni soglia da tutte e due le parti del confine, ogni opzione, e la **prova d'oro** coi tagli contati a occhio su sei reel veri, in `test/oro/`). Seconda versione del 4/12 pomeriggio, dopo il collaudo che aveva bocciato la prima: misura quello che si vede (fotogrammi decodificati, rotazione, pixel non quadrati), l'apertura su un secondo intero, e i tagli come cambi d'inquadratura (dissolvenze e scorrimenti sì, lampi e scritte che compaiono no).
+`node creativi/studio-social/controlla-reel.mjs <reel.mp4> [--json] [--piano-sequenza] [--max-inquadratura 8]`. Esce 0 verde, 1 rosso, 2 file che non si apre o strumenti mancanti. Prova: `node --test creativi/studio-social/test/controlla-reel.test.mjs` (45 casi: ogni soglia da tutte e due le parti del confine, ogni opzione, e la **prova d'oro** coi tagli contati a occhio su sei reel veri, in `test/oro/`). Seconda versione del 4/12 pomeriggio, dopo il collaudo che aveva bocciato la prima: misura quello che si vede (fotogrammi decodificati, rotazione, pixel non quadrati), l'apertura su un secondo intero, e i tagli come cambi d'inquadratura (dissolvenze e scorrimenti sì, lampi e scritte che compaiono no).
 | Regola | Soglia | Perché |
 |---|---|---|
 | `file-integro` | il video si decodifica tutto, senza errori | un file tagliato a metà passava verde |
@@ -80,12 +99,14 @@ La scala, dal più forte al più debole:
 | `giro` (avviso) | ultimo fotogramma simile al primo | il video si rivede |
 `--piano-sequenza` vale solo per una ripresa unica vera (il titolare che parla): lì il gancio lo fa la persona, e il programma lo scrive nel referto.
 **Il programma misura anche i video virali di riferimento**: `--json` dà i secondi di ogni taglio. È così che si copia una struttura (sezione 6).
-**Cosa non vede** (per non fidarsi troppo del verde): un video piccolo ingrandito a 1080×1920, un orizzontale con le bande nere dentro un verticale, una dissolvenza più lunga di un secondo (il reel sembra più lento: rosso in più, mai verde in più). Una panoramica a frusta verso un'inquadratura nuova conta come un cambio.
+**Cosa non vede** (per non fidarsi troppo del verde): un video piccolo ingrandito a 1080×1920, un orizzontale con le bande nere dentro un verticale, una dissolvenza più lunga di un secondo (il reel sembra più lento: rosso in più, mai verde in più). Una panoramica a frusta verso un'inquadratura nuova conta come un cambio. Il terzo collaudo (4/12 sera) ha trovato quattro buchi su gancio e ritmo, da guardare a occhio finché Nicola non sceglie come chiuderli (`controlla-reel.mjs`, righe 61-70):
+- verso il verde: un riquadro col titolo con la camera che trema di 2-3 px, o uno zoom dell'1-3%, conta come taglio; anche un numero grande che compare su una scheda a tinta unita;
+- verso il rosso: schede di colori diversi con un titolo o un logo perdono i tagli (0 trovati su 5); bande o cornici fisse con scritte fanno sparire gli stacchi (0 su 42).
 
 ### 5. La forma: le regole che guarda l'occhio
 1. **Il primo fotogramma è già l'azione o il risultato** (la mollica che si strappa, il fumo, il gesto), mai un logo, un titolo o un «ciao». Il gancio scritto (2 righe al massimo) sta a schermo nei primi 3 s.
 2. **I sei ganci**, da provare a turno: domanda diretta («Sai perché alle 5 qui è già acceso?») · il risultato subito · la frase controcorrente («Non comprate il pane il lunedì») · numero e ora («Sono le 4:10») · il mistero che si chiude alla fine · il volto che parla subito.
-3. **Sottotitoli** bruciati, 3-6 parole per riga, una parola accesa a colore, dentro la zona sicura: x 120-960, y 270-1500 su 1080×1920 (stima delle guide, non c'è un numero ufficiale). Il video si capisce in muto.
+3. **Sottotitoli** bruciati, 3-6 parole per riga, una parola accesa a colore, dentro la zona sicura: x 120-960, y 270-1344 su 1080×1920. Il generatore lascia libero il 30% in basso; le guide arrivano a 1500, ma è una stima: si tiene la più prudente (stima delle guide, non c'è un numero ufficiale). Il video si capisce in muto.
 4. **Un elemento vero del negozio entro i primi 5 s**, quando c'è (foto, clip o voce).
 5. **Niente mani, volti o scritte generate dall'AI in primo piano.** Prezzi, insegne e nomi sono testo del montaggio, mai dentro l'immagine.
 6. **Un'idea sola e un'azione sola** alla fine; il finale si riaggancia al primo fotogramma.
@@ -93,6 +114,7 @@ La scala, dal più forte al più debole:
 8. **Nei reel con la voce, solo clip e foto vere o realistiche**: un disegno o una schermata in mezzo «rompe l'illusione» (Gemini sui reel del 3/12).
 9. **Copertina**: il prodotto o un volto vero al centro, 5 parole al massimo, dentro il riquadro 4:5 della griglia.
 10. **3-5 hashtag**, uno locale (#piacenza); il luogo Piacenza su TikTok («Nelle vicinanze»); etichetta AI accesa quando serve.
+11. **Parola e immagine insieme.** A Nicola piace il montaggio in cui la parola chiave e l'immagine arrivano nello stesso istante (4/12: «Bellissimo il video»). Le luci della via si spengono proprio su «spengono», ognuna col suo «clac». Scritte di almeno 52 px su 1920, fascia scura morbida dietro le scritte sulle clip chiare, taglio netto alla fine per ricominciare. Si tiene questo mestiere e si cambia solo il materiale.
 
 ### 6. Il metodo: copiare la struttura di un video virale
 Nicola, 4/12 00:11: «Guarda i video virali generati da ai». Quella notte la richiesta è rimasta scoperta: TikTok e Instagram non si aprono da qui. Il metodo che funziona:
@@ -110,7 +132,13 @@ Nicola, 4/12 00:11: «Guarda i video virali generati da ai». Quella notte la ri
 - **Dopo ogni lotto** (il programma arriva col ramo delle settimane 3-4, vedi Dettagli tecnici; finché non c'è, il giudice di `creativi/generatore/giudice/` fa lo stesso controllo): `python3 creativi/studio-social/controlla-clip.py video-ai/<id> … --macchie <cartella>` (OpenCV, gratis: segna il movimento che non si spiega) e il provino di 4 fotogrammi per clip. Si guardano anche le scritte dentro le foto, non solo i testi del motore.
 - **Le scartate si archiviano**, mai cancellate: `foto-ai-scartate/`, `video-ai-scartate/`, col motivo nel LEGGIMI. Una correzione si guarda come un'immagine nuova: il 3/12 la foto proposta per togliere un'insegna ne aveva un'altra.
 - **Licenze**: Wan 2.2 e Qwen-Image sono Apache 2.0, quindi vanno bene. HunyuanVideo 1.5, HunyuanVideo-Foley e MiniMax H3 coi suoi derivati escludono l'Unione Europea: non si usano. CausVid, MMAudio, ThinkSound e Woosh sono non commerciali. La licenza di LTX-2 è da verificare. Si rilegge la licenza su Hugging Face a ogni giro.
-- **Per i reel eroe**: il Wan 2.2 grande (A14B) è la prova in coda per Nicola (tetto 2,50 $), non ancora misurata.
+- **Per i reel eroe**: il Wan 2.2 grande (A14B), misurato il 5/12 (costi in §10). Le impostazioni vengono dai modelli ufficiali:
+  - due passate, prima il modello ad alto rumore, poi quello a basso rumore;
+  - veloce: lightx2v, 4 passi, CFG 1, shift 5, cambio al passo 2;
+  - pieno: 20 passi, CFG 4, shift 8, cambio al passo 10;
+  - la lunghezza è sempre 4n+1 fotogrammi; i modelli pesano circa 35,4 GB (codice: `creativi/generatore/lib/comfy.mjs`, `IMPOSTAZIONI`).
+- **Clip vere** (riprese col telefono o d'archivio): ogni clip si guarda per intero e si usa solo il tratto pulito. A 32 fotogrammi al secondo non si rallenta sotto 0,75: la clip quasi ferma si spinge piano con uno zoom lento. Per spegnere le luci dentro una clip vera si lavora per zone sfumate, non lampadina per lampadina.
+- **Rete**: dal contenitore dell'AD huggingface.co e api.github.com sono bloccati; funzionano raw.githubusercontent.com e `git ls-remote`. La licenza di un modello si legge dalla scheda o da un'altra fonte. Il contenitore non arriva agli indirizzi delle schede: ci arriva solo n8n.
 
 ### 7-bis. La qualità alta, come i generatori migliori (ricerca del 4/12)
 Higgsfield non ha un modello segreto. In gran parte rivende i modelli grandi degli altri (Kling, Veo, Seedance, MAGI-2) e ci aggiunge tre cose: movimenti di camera pronti, il modello giusto per ogni scena e una rifinitura finale. I loro video battono i nostri per tre motivi: **un modello più grande, una rifinitura e un suono vero**. Si arriva vicino restando su vast, con modelli aperti a licenza buona in Europa.
@@ -136,12 +164,30 @@ Higgsfield non ha un modello segreto. In gran parte rivende i modelli grandi deg
 
 ### 8. Il suono
 - **Suoni veri**, registrazioni a licenza libera (CC0) col nome e la licenza in un registro. I suoni scritti da programma (`suoni.py`) si riconoscono nel montaggio (6 su 6 nel reel del 23, prima 0), ma Nicola il 4/12 ha detto che non vanno bene: nel 19 la borsa che si rompe «sembra uno sparo».
-- Il suono parte **sul taglio**, la frase 0,3 s dopo; la voce 6-8 dB sopra la musica.
+- Il suono parte **sul taglio**, la frase 0,3 s dopo; con la voce parlata la musica sta 10 dB sotto la voce, così si sentono i respiri (`MONTAGGIO.md` della campagna «Piacenza resta accesa»; qui prima c'era scritto 6-8 dB).
 - `reel-senza-musica.mp4` accanto al reel, per mettere un audio di tendenza dall'app. Mai brani famosi nel file.
 
 ### 9. La voce
-Dal più forte al più debole: voce vera del titolare (col consenso) → Qwen3-TTS «disegnata» a parole, **letta di fila** in tre prese, la più fedele scelta con Whisper, tagliata nei silenzi (`vast-genera.mjs --voce-motore qwen3`) → mai Kokoro frase per frase.
-Nicola, 3/12 sera: «adesso è molto robotica non è "umana"». Kokoro letta frase per frase prendeva 3-4 su 10. Qwen3 da sola sale a 8,5, ma **dentro il video resta a 4 su 10**: la voce non è l'unico difetto, pesano anche il ritmo e le immagini. A fedeltà quasi uguale vince la presa più corta. La voce «col tono del reel» parla troppo lenta: 42 s contro 28,6 sul 19.
+**Lo standard, firmato da Nicola il 5/12/2026 alle 07:41:** «La voce umana nuova è bellissima. Continua, cioè tienila così. Adesso si vede che è umana, non si sente più la parte robotica.» La ricetta ha quattro passi:
+1. Il testo si scrive come si parla, con «Allora», «Però», «Ecco», e virgole dove si respira (esempio: `prove-voce/testo-parlato.txt` della campagna «Piacenza resta accesa»).
+2. Lo legge **tutto d'un fiato, in una presa sola**, ElevenLabs v3 con la voce femminile A (`EXAVITQu4vr4xnSDxMaL`). Mai una frase alla volta.
+3. Poi `parlato.py` toglie le frasi in più **solo lungo le pause**, accorcia le pause a circa 0,3 s e tiene i respiri. Dà squillo (+2 dB a 3 kHz), una stanza leggera (−24 dB), niente compressore, e pause diverse frase per frase. La rifinitura di prima «scaldava» il timbro e toglieva 1,6 dB di presenza: una delle cause della voce piatta del 5/12. Non accelera niente e non taglia dentro le parole.
+4. Il montaggio aggancia le inquadrature all'inizio delle frasi (`battute.json`).
+
+**L'arco della voce.** Nicola, 5/12 alle 19:18: «sembra che è anestetizzata… alternare la velocità, il tono… più energica, che voglia davvero coinvolgere la persona». Il «tienila così» delle 07:41 voleva dire «umana». Umana è il pavimento, non il traguardo. Il direttore della voce ha misurato la presa in uso:
+- velocità quasi fissa: le 10 frasi lunghe stavano tutte fra 5 e 6,75 sillabe al secondo;
+- tono a dondolo: su e giù 12 volte su 15, senza crescere mai;
+- in 34 secondi spiccava una parola sola, ENTRO;
+- nella seconda metà il tono calava di 1,4 semitoni, proprio su prezzo e chiamata.
+Il rimedio è pronto ma nessuno l'ha ancora ascoltato. Nel testo per ElevenLabs v3 si scrive la regia: indicazioni fra parentesi quadre ([entusiasta], [sicura]), tre parole in maiuscolo dove battere, due pause coi puntini. Le prese si confrontano con stability 0 e 0,5. Si scarta la presa che legge le parentesi o sbaglia MyCity ed ENTRO. Nicola sceglie con due domande: «a quale scriveresti?» e «quale vuole venderti qualcosa?».
+
+**Il copione si misura prima di firmarlo.** È andato oltre i 30 secondi due volte: 34,1 s il 4/12, circa 32,6 s il 5/12. Il conto: sillabe ÷ 5,42 (la velocità della voce standard), più le pause, più 0,9 s di coda; deve stare sotto i 30 s. Vuol dire circa 75 parole per un reel da 30 s, meno con pause lunghe. Dal 6/12 lo misura `node cervello/durata-copione.mjs <copione.json>`, che conta anche le pause dentro le frasi e 0,4 s per scena: sopra 29,5 s i programmi che pagano la voce non partono (il copione del 5/12 sera: 33,56 s, rosso). L'unica uscita è una deroga di Nicola con i secondi scritti in cifre. Se sfora c'è un piano B gratuito: una frase nel campo `via` del copione resta solo scritta. `parlato.py` la toglie dalla voce e `monta.mjs` salta l'inquadratura da solo.
+
+**Le voci di serie di ElevenLabs si ritirano il 31/12/2026**, compresa la A. Per i video di gennaio la sostituta indicata è Talia: va ascoltata prima.
+
+La ricetta intera e i comandi: `consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/LEGGIMI.md`. Prima della pubblicità va controllata la licenza per l'uso commerciale.
+Dal più forte al più debole: voce vera del titolare (col consenso) → **questo standard** → Qwen3-TTS «disegnata» a parole, **letta di fila** in tre prese, la più fedele scelta con Whisper, tagliata nei silenzi (`vast-genera.mjs --voce-motore qwen3`) → mai Kokoro frase per frase.
+Nicola, 3/12 sera: «adesso è molto robotica non è "umana"». Kokoro letta frase per frase prendeva 3-5 su 10 (due giudizi diversi). Qwen3 da sola sale a 8,5, ma **dentro il video resta a 4 su 10**: la voce non è l'unico difetto, pesano anche il ritmo e le immagini. A fedeltà quasi uguale vince la presa più corta. La voce «col tono del reel» parla troppo lenta: 42 s contro 28,6 sul 19.
 Si giudica con il modello più forte e scambiando l'ordine delle due voci. Mai nomi di luoghi non piacentini: «il Liston» è veneto.
 
 ### 10. I costi e i tempi misurati (vast.ai, 3-4/12/2026)
@@ -152,7 +198,10 @@ Si giudica con il modello più forte e scambiando l'ordine delle due voci. Mai n
 | voce Qwen3-TTS, 4 reel (RTX PRO 4000 / 3090, 0,27 $/h) | 8 minuti, ~4 centesimi |
 | download dei modelli (~94 GB) | da 0 a 0,012 $/GB: la prima prova 1,17 $, di cui 1,13 di solo download. Si sceglie la scheda sul costo totale |
 | settimane 3-4 (130 foto, 8 voci, 16 clip) | ~4,7 $ con 1,8 $ di prove; 7,32 $ su 10 col rifacimento «umano» |
+| clip Wan 2.2 A14B, il giro riuscito del 5/12 (settimo tentativo) | 1,32 $; con i sei tentativi falliti 2,80 $ letti dal credito. Fa fede il credito: la somma delle voci faceva 2,72 $ |
+| tempi ufficiali A14B (4090D, 640×640, 81 fotogrammi) | 513-536 s pieno, 71-108 s veloce |
 Ogni noleggio è 🔴: firma di Nicola, tetto scritto, macchina distrutta alla fine. Se il contenitore si riavvia con una macchina accesa: per prima cosa `GET /api/v1/instances/` e si distrugge quello che resta.
+Dopo ogni noleggio si dice a Nicola quanto è costato e il totale della sessione letto dal credito, senza aspettare la domanda: il 4 e il 5/12 ha dovuto chiederlo due volte. I preventivi della ricerca (2,40-2,55 $ a reel) e del generatore (0,89-1,39 $) restano stime: la misura vera è nella tabella.
 
 ### 11. La squadra e la catena
 | Passo | Chi | Consegna |
@@ -178,12 +227,24 @@ Tre ganci diversi per lo stesso negozio, alla stessa ora, in giorni diversi. Si 
 - una parola del testo («orari», «fascia», «buone feste») fa uscire un disegno al posto della foto → si cambia la parola;
 - la scritta «Foto creata con l'AI» coperta dal riquadro delle storie → si misura in pixel;
 - il «revisionali» di Nicola del 4/12 00:10 voleva dire «paragonali ai migliori», non «ricontrolla le regole»: quando Nicola dice che i video «non vanno ancora bene», si fa il confronto coi riferimenti (sezione 6), non un altro collaudo tecnico;
-- con Nicola sempre in italiano, anche nei messaggi lunghi (due messaggi in inglese il 4/12 alle 00:10).
+- con Nicola sempre in italiano, anche nei messaggi lunghi e anche dopo un riassunto in inglese: due messaggi in inglese il 4/12 alle 00:10, e il 5/12 ha dovuto scrivere «Parla in italiano»;
+- il punteggio di scena di ffmpeg (`select='gte(scene,…)'`) non conta i tagli: perde le dissolvenze, conta i lampi e le scritte → i tagli li conta `controlla-reel.mjs`;
+- il volume non si giudica con la voce finta: un tono sinusoidale dà un picco falso (+1,1 dBTP il 5/12) → si rimisura con la voce vera;
+- i fermi immagine (una clip più corta della sua inquadratura) li trovava l'occhio, non il controllo → in prova si fotografa anche la fine di ogni inquadratura (`p-NN-fine.png`);
+- la riga di onestà si disegna per ultima, sopra ogni altro livello, e si controlla in pixel;
+- `split=0` fa uscire ffmpeg con codice 222; i tempi vanno sulla griglia dei fotogrammi (1/30 s);
+- il giudice automatico tarato sulle clip AI ha promosso 1 sola clip vera su 8 → sulle clip vere decide l'occhio;
+- le prove con un rumore casuale danno rossi a caso → sinusoide tarata, o rumore col seme fisso;
+- l'ora nel frontmatter si legge (`TZ=Europe/Rome date`), non si stima: il 5/12 ne ho scritte almeno sei più avanti di quella vera → `node cervello/ora-non-futura.mjs` le trova.
 
 ### 14. Quando fermarsi e chiedere
 - 🔴 spesa su vast.ai oltre il tetto firmato; 🔴 pubblicazione; 🔴 volti o voce di persone vere senza consenso scritto.
 - 🟡 cambiare il motore (`rendi.mjs`, `motore.js`) o la moodboard del Montatore: è una modifica alla macchina, vale con la firma di Nicola. La moodboard SDG oggi dice «ritmo lento, nero morbido»: è lo stile vetrina, non quello virale. Per i reel di scoperta serve una variante virale, da decidere con Nicola.
 - Se manca il materiale vero per un reel eroe, chiedi le tre riprese **prima** di spendere in clip AI.
+- **Una prova pagata corta, presto.** Le parti che girano sulla scheda si provano con una prova corta prima del lancio lungo (`genera.mjs prepara … --prova-corta`, 0,62-0,73 $: la taglia è da decidere con Nicola): avvio di ComfyUI, ogni file di modello aperto una volta, una foto e una clip. Il 5/12 i primi sei tentativi si sono fermati ognuno su un guasto nuovo, che il ComfyUI finto non poteva vedere: la porta, il registro, il compilatore C, la memoria della 5090, il ModelPatcher, il file `rife426.pth`. Sono costati circa 1,48 $ prima di quello riuscito. Dal 6/12 lo impone `lancia.mjs`: niente lancio lungo senza una prova corta riuscita dello stesso lavoro nelle ultime 48 ore.
+- **Dopo un tentativo fallito ci si ferma:** una firma di Nicola per tentativo, sempre dentro il tetto totale. `lancia.mjs --firma` la registra e la consuma; ogni noleggio va in `creativi/generatore/registro-spese.jsonl`; ogni ricarica del credito ferma i lanci finché Nicola non firma di nuovo (`--nuova-sessione`). Il conto: `lancia.mjs --spese`.
+- **Quando un credito finisce**, prima si cerca la strada gratuita, e intanto si prepara tutto il lavoro che non costa, pronto a partire.
+- **Prima di un lavoro lungo** si dice quanto dura in ore, e a ogni tappa si manda un messaggio breve.
 
 ### 15. Da non fare mai
 Copiare o rimontare video, musica o voci di altri · clonare la voce di una persona vera · persone AI realistiche in un negozio vero senza dirlo · prezzi dei prodotti dentro le immagini · nomi di negozi non confermati · «AI» nei testi per i titolari · video «per le view» senza un negozio vero che incassa e senza la misura a 14 giorni.

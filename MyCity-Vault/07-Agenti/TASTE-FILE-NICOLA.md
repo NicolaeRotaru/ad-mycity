@@ -72,6 +72,14 @@ frase vera detta da lui, non con noi che lo descriviamo · #volti #storia-botteg
 
 2026-12-04 10:45 · [video] · COSA: suoni e clip dei reel delle settimane 3-4 · VERDETTO: ❌ · PERCHÉ: «le cose che non vanno bene sono gli effettti sonori e che nel video alcune non hanno senso (… tipo il muro che si sposta o cose che appaiono dal nulla etc...)» · PRINCIPIO: suoni registrati veri; ogni clip coerente con la fisica e controllata prima che la veda Nicola · #video #suoni #assurdita
 
+2026-12-04 18:36 · [video] · COSA: reel da sponsorizzare per i titolari, fatto in grafica disegnata (lancio-A-apertura1) · VERDETTO: ⚠️ · PERCHÉ: «Bellissimo il video, però pensavo che fosse animato, così gli altri reel, video realistico, non so come spiegartelo» · PRINCIPIO: «video», se non dice altro, vuol dire immagini vere o realistiche che si muovono; il materiale si chiede prima, con una scelta chiusa e un fotogramma da guardare. Il montaggio (parola e immagine insieme) invece gli è piaciuto e si tiene · #video #materiale
+
+2026-12-04 19:15 · [video] · COSA: voce dell'ultimo reel, poi di nuovo alle 20:00 · VERDETTO: ❌ · PERCHÉ: «si sente ancora che è robotica, una voce morta… non esprime emozioni» e «È robotica la voce, non è possibile renderla più umana e fluida?» · PRINCIPIO: la voce si legge tutta d'un fiato in una presa sola, mai frase per frase · #video #voce
+
+2026-12-05 07:41 · [video] · COSA: voce nuova letta d'un fiato e rifinita con parlato.py · VERDETTO: ✅ · PERCHÉ: «La voce umana nuova è bellissima. Continua, cioè tienila così» · PRINCIPIO: umana è il pavimento; quel «tienila così» non vuol dire «basta così» (vedi la voce delle 19:18) · #video #voce
+
+2026-12-05 19:18 · [video] · COSA: montaggio del reel per i titolari coi tempi sulla voce · VERDETTO: ✅ sul montaggio, ⚠️ su voce e frasi · PERCHÉ: «veramente molto bello… si vede che è ben studiato, mi piace che ci sono i dettagli, che non ci sono errori»; poi la voce «sembra che è anestetizzata» e servono frasi che facciano «davvero voglia di iscriversi» · PRINCIPIO: dettagli e zero errori gli piacciono; la voce deve avere un arco (velocità e tono che cambiano, un punto più alto, niente calo nel finale) e ogni frase deve dare un motivo, una prova o togliere una fatica · #video #voce #frasi
+
 ---
 *Quando questo file ha ~20 verdetti reali, l'AD lo RIASSUME in alto (aggiorna i Principi) e pota le righe
 vecchie ridondanti — resta piccolo e affilato, come i quaderni `memoria-squadra/`.*
