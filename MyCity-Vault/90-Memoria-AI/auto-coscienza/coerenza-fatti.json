@@ -1,12 +1,12 @@
 {
-  "data": "2026-12-08 13:07",
+  "data": "2026-12-08 19:32",
   "esito": "ok",
-  "copertura": 3193,
+  "copertura": 3185,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
-  "fatti_totali": 105,
-  "cacce_aperte": 171,
-  "file_scansionati": 3193,
+  "fatti_totali": 106,
+  "cacce_aperte": 191,
+  "file_scansionati": 3185,
   "incoerenze": [],
   "cacce": [
     {
@@ -49,6 +49,12 @@
       "fatto": "agenzia.listino",
       "pattern": "SUPERATO dal 24/11/2026: oggi si vendono solo i tre abbonamenti di MyCity, Base 100, Business 200 e Premium 300 euro al mese dal 02/12/2026 (pricing.abbonamento, sdg.abbonamenti). Resta qui come storia il listino per singolo servizio del 22/11: Listino del preventivo di MyCity (22/11/2026; foto e video col partner scattiDG): sito web professionale 500 € una volta; gestione automatica dei social (flusso n8n) 300 € al mese; foto e video (riprese, scatti, montaggio, ritocco) da 50 a 300 € al mese; logo e grafica su richiesta; la vetrina sul marketplace è dentro i tre abbonamenti di MyCity da 100, 200 e 300 euro al mese (= pricing.abbonamento, dal 02/12/2026). Sul sito: lib/agenzia/preventivo.ts (LISTINO), modificabile da site_settings.agenzia senza rifare il sito.",
       "dal": "2026-12-05 23:08",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.listino",
+      "pattern": "SUPERATO dal 24/11/2026: oggi MyCity vende la versione gratis con un limite al mese e l'abbonamento unico da 100 euro al mese, tutto illimitato (listino del 05/12/2026: pricing.abbonamento, sdg.abbonamenti). Resta qui come storia il listino per singolo servizio del 22/11/2026, con foto e video del partner che allora si chiamava scattiDG e oggi SDG: sito web professionale 500 € una volta; gestione automatica dei social (flusso n8n) 300 € al mese; foto e video (riprese, scatti, montaggio, ritocco) da 50 a 300 € al mese; logo e grafica su richiesta. Sul sito: lib/agenzia/preventivo.ts (LISTINO), modificabile da site_settings.agenzia senza rifare il sito.",
+      "dal": "2026-12-06 23:10",
       "copie_trovate": 0
     },
     {
@@ -121,6 +127,18 @@
       "fatto": "agenzia.sito-solo-dove-vale-di-piu",
       "pattern": "Il sito nel preventivo si offre solo dove vale di più di quello che il cliente ha già (Nicola, 25/11/2026 verso le 18:58). Prima si controlla se il sito c'è, quanto è fatto bene e quanto è complesso. Poi la bozza o il rifacimento del sito entra solo nelle fasce in cui possiamo dare un valore più grande del sito di oggi. Esempio di Nicola: un sito fatto molto bene, pagato 10.000 euro, non lo battono né il Base né il Business; forse il Premium. Nelle fasce che non vincono, il sito di oggi si tiene e si collega alla vetrina. Come si misura il valore del sito e quale fascia vince per ogni livello: proposta dell'AD, da confermare con Nicola.",
       "dal": "2026-11-25 19:16",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.social-come-il-sito",
+      "pattern": "nell'abbonamento senza limite",
+      "dal": "2026-12-07 00:11",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "agenzia.social-come-il-sito",
+      "pattern": "ATTENZIONE dal 05/12/2026: le tre fasce sono diventate due, la versione gratis e l'abbonamento unico da 100 euro al mese (pricing.abbonamento). Quello che qui sotto vale per Base e Business va riletto sulla versione gratis, quello del Premium sull'abbonamento. Proposta dell'AD, da confermare con Nicola: le quantità sono quelle decise da Nicola, cioè nella versione gratis una storia al giorno, 15 contenuti, 30 foto e 10 video al mese, nell'abbonamento senza limite; la regola «si offre solo se dà di più di quello che l'attività fa già» resta. — Testo di prima: L'analisi dei social dell'attività si fa come quella del sito, in tutto il lavoro: analisi, preventivo, pagina «Analisi» della demo (Nicola, 25/11/2026 verso le 19:58: «in tutto il lavoro che stai facendo bisogna inserire anche l'analisi dei social dell'azienda come quella del sito web»). Si guarda cosa c'è già: quali profili (Instagram, Facebook, TikTok, scheda Google Maps), quanti post al mese, se ci sono video, com'è la cura, se si risponde alle recensioni. Il servizio social si offre solo negli abbonamenti che danno di più di quello che l'attività fa già (8 post al mese nel Base, 12 con 2 video nel Business, 20 con 4 video e le storie nel Premium). Proposta dell'AD, applicata in attesa di correzioni di Nicola: nessun profilo → gestione dal Base; debole (meno di 8 post al mese, niente video) → gestione dal Base; attivo (da 8 a 12 post al mese, curato) → nel Base si tiene e si collega alla vetrina, gestione dalla prima fascia che fa più post o video di oggi; forte (più di 12 post al mese con video regolari) → nel Base e nel Business si tiene e si collega, gestione solo nel Premium e solo se l'AD scrive cosa aggiungiamo. Risposte alle recensioni dal Business solo se oggi non si risponde. Se l'analisi manca, niente frasi sui social oltre la parte generale, e mai «non hai social» se un profilo è stato trovato. Solo fonti pubbliche e gratuite, col piano Max, mai l'API a pagamento.",
+      "dal": "2026-12-07 00:11",
       "copie_trovate": 0
     },
     {
@@ -322,6 +340,18 @@
       "copie_trovate": 0
     },
     {
+      "fatto": "negozi.modalita-demo",
+      "pattern": "se basti la versione gratis per uscire dalla demo lo decide Nicola",
+      "dal": "2026-12-07 12:45",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "negozi.modalita-demo",
+      "pattern": "Le attività che si iscrivono e non hanno ancora un abbonamento ai servizi entrano in «modalità demo»: entrano nella dashboard, preparano vetrina e prodotti (anche prima dell'approvazione dell'admin: Nicola, 24/11 «Sì, li prepara subito») e vedono il preventivo, ma la loro vetrina e i loro prodotti non sono visibili sul marketplace. Escono dalla demo quando hanno un abbonamento ai servizi attivo (nel codice di oggi una delle tre fasce di prima; col listino del 05/12/2026 c'è la versione gratis e l'abbonamento unico da 100 euro: se basti la versione gratis per uscire dalla demo lo decide Nicola, la proposta dell'AD è sì, con l'approvazione dell'admin) e l'admin li approva. Per chi paga in contanti l'abbonamento è attivo subito: quando l'agente sceglie con il titolare l'abbonamento e preme «Sì, aggiungi», o quando il titolare lo accetta dal link, la pagina del negozio si sblocca in quella fascia e resta sbloccata fino alla disdetta. I contanti si ritirano al primo servizio; se non paga, Nicola lo ferma da Admin → Preventivi col link (Nicola, 27/11/2026 02:30). Vale solo per i nuovi: Pane Quotidiano resta visibile com'è, e così i negozi di sistema (MyCity, SDG). Nel codice: mycity#313, migrazione 709 (public.negozio_in_vetrina); lo sblocco in contanti nel ramo claude/confident-turing-z8z2i5 di mycity, migrazione 999 da applicare. Eccezione dal 1/12/2026: un negozio che il venditore segna «Solo MyCity» (su MyCity gratis, senza abbonamento) non resta in demo: col segno `profiles.visibile_senza_abbonamento` e l'approvazione di Nicola si vede e vende col 10% (pricing.mycity_gratuita; nel codice lib/agenzia/solo-mycity.ts). In demo resta chi si iscrive da solo senza abbonamento.",
+      "dal": "2026-12-07 12:45",
+      "copie_trovate": 0
+    },
+    {
       "fatto": "onboarding.6-ristoranti-tattici",
       "pattern": "ESCLUSI — Nicola 16/7: «non lavoro con i ristoranti». I 6 del dossier 6/7 (Tigellabella, Forchetta, Tre Ganasce, Carducci, Dispensa, Pescatori) non sono prospect validi. MyCity lavora solo con botteghe, non ristoranti/trattorie.",
       "dal": "2026-11-23 01:08",
@@ -514,6 +544,30 @@
       "copie_trovate": 0
     },
     {
+      "fatto": "pricing.abbonamento",
+      "pattern": "tutto illimitato",
+      "dal": "2026-12-06 23:10",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "pricing.abbonamento",
+      "pattern": "tutto senza limiti",
+      "dal": "2026-12-06 23:10",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "pricing.abbonamento",
+      "pattern": "Dal 05/12/2026 il listino di MyCity ha due livelli (Nicola, 05/12/2026 verso le 23:00). ① GRATIS, per sempre, con un limite al mese: una storia al giorno (circa 30 al mese); 15 contenuti al mese (circa 4 a settimana); 30 foto e 10 video al mese, che SDG va a fare sul posto, con l'AI accanto per il resto dei contenuti; il sito web fatto bene; l'analisi di mercato e di business; tutti gli altri servizi. ② L'ABBONAMENTO, uno solo: 100 euro al mese, tutto illimitato e sempre a disposizione, il massimo che MyCity può dare coi suoi servizi. Il primo mese dell'abbonamento è gratis. Le tre fasce di prima (Base, Business, Premium) non si vendono più. Gli abbonamenti già attivi passano a 100 euro dal mese dopo: Caffè di Piacenza, l'unico pagante il 05/12/2026 (Nicola, 05/12/2026: «100 euro dal prossimo mese»). Restano come prima, perché Nicola non li ha toccati: stare su MyCity è gratis col 10% sui prodotti venduti tramite MyCity (pricing.mycity_gratuita, pricing.commissione); nessun vincolo, disdetta con 30 giorni di preavviso; per ora si paga in contanti (sdg.pagamento). Sono servizi di MyCity realizzati da SDG (sdg.abbonamenti). Pane Quotidiano resta com'è finché Nicola non dice altro.",
+      "dal": "2026-12-06 23:10",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "pricing.abbonamento",
+      "pattern": "Dal 06/12/2026 alle 23:05 (tabella dei limiti firmata da Nicola) il listino di MyCity ha due livelli, con limiti al mese. ① GRATIS, per sempre: SDG passa 1 volta e fa 30 foto e 10 video; 30 storie, una al giorno; 15 contenuti (post, caroselli, reel) su Instagram e Facebook; Google con risposte a 10 recensioni e 1 aggiornamento della scheda; sito web fino a 5 pagine con 2 modifiche; analisi di mercato e di business con 1 rapporto, 6 concorrenti e 1 domanda. ② L'ABBONAMENTO, uno solo: 100 euro al mese, 10 volte la versione gratis (Nicola, 06/12/2026: «10x di performance»): SDG passa 2 volte e fa 300 foto e 100 video; 300 storie, fino a 10 al giorno; 150 contenuti su Instagram, Facebook, TikTok e Google; Google con risposte a 100 recensioni e 10 aggiornamenti; sito fino a 7 pagine con 20 modifiche; analisi con 1 rapporto a settimana, 8 concorrenti e 10 domande. Dove non c'è il 10 volte è scelta dell'AD firmata da Nicola: le visite di SDG (una squadra fa circa 70 visite al mese), le pagine del sito, i concorrenti. Il primo mese dell'abbonamento è gratis, una volta sola per attività e non all'indietro; si può disdire anche nel mese gratis. Le tre fasce di prima (Base, Business, Premium) non si vendono più: Business e Premium già venduti diventano abbonamento, Base diventa gratis, chi non ha abbonamento è nella versione gratis. Caffè di Piacenza passa a 100 euro dal canone del 27/12/2026 (Nicola, 05/12/2026: «100 euro dal prossimo mese»). Restano come prima: stare su MyCity è gratis col 10% sui prodotti venduti tramite MyCity (pricing.mycity_gratuita, pricing.commissione); nessun vincolo, disdetta con 30 giorni di preavviso; per ora si paga in contanti (sdg.pagamento). Sono servizi di MyCity realizzati da SDG (sdg.abbonamenti). Pane Quotidiano resta com'è finché Nicola non dice altro.",
+      "dal": "2026-12-07 00:11",
+      "copie_trovate": 0
+    },
+    {
       "fatto": "pricing.commissione",
       "pattern": "10% sul venduto tramite la piattaforma, scritto «IVA inclusa» (scelta 13 della carta #209, firmata il 2026-10-26; l'IVA la conferma il commercialista), e serve a pagare la consegna: non è un margine sullo scontrino che il negozio faceva già. Nicola, 11/8/2026. Regge insieme al paletto «zero commissioni» proprio per questo — la percentuale sta solo sugli ordini portati da MyCity, cioè su denaro nuovo, e copre il costo di portarli. In un pitch va detta così, mai la sola frase «zero commissioni».",
       "dal": "2026-11-01 12:18",
@@ -577,6 +631,18 @@
       "fatto": "pricing.worker-negozi",
       "pattern": "Il Worker (social, recensioni, richiami, report) è compreso nei tre abbonamenti di MyCity (Base 100, Business 200, Premium 300 euro al mese dal 02/12/2026), in misura crescente: vedi pricing.abbonamento. Sostituisce «incluso nel canone della sola vetrina da 50 euro al mese fino a circa 50-100 negozi, poi altri 50 euro» dell'11/8 e del 24/11. Quanto Worker entra in ogni fascia: proposta dell'AD, da confermare con Nicola.",
       "dal": "2026-12-05 23:08",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "pricing.worker-negozi",
+      "pattern": "nell'abbonamento unico da 100 euro al mese senza limiti",
+      "dal": "2026-12-07 00:11",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "pricing.worker-negozi",
+      "pattern": "Il Worker (social, recensioni, richiami, report) è dentro i due livelli dei servizi del 05/12/2026: nella versione gratis coi suoi limiti al mese, nell'abbonamento unico da 100 euro al mese senza limiti (pricing.abbonamento). Sostituisce le tre fasce del 02/12/2026 e il canone della sola vetrina dell'11/8 e del 24/11.",
+      "dal": "2026-12-07 00:11",
       "copie_trovate": 0
     },
     {
@@ -790,6 +856,12 @@
       "copie_trovate": 0
     },
     {
+      "fatto": "sdg.abbonamenti",
+      "pattern": "I servizi di MyCity realizzati da SDG hanno due livelli dal 05/12/2026 (Nicola): la versione GRATIS, per sempre, con un limite al mese (una storia al giorno, 15 contenuti al mese, 30 foto e 10 video al mese fatti da SDG sul posto con l'AI accanto, il sito web fatto bene, l'analisi di mercato e di business, tutti gli altri servizi) e l'ABBONAMENTO unico da 100 euro al mese, tutto illimitato e sempre a disposizione, col primo mese gratis. Dettagli e regole in pricing.abbonamento. SDG non lavora solo coi negozi: lavora con tutte le attività locali che hanno bisogno di digitalizzarsi, e gestisce tutta la loro infrastruttura online (sito, social, scheda Google, foto e video, analisi, vetrina MyCity). Sono servizi di MyCity realizzati da SDG, il partner di MyCity (Nicola, 24/11: «sono servizi che offre mycity, ma tramite SDG»); dal 05/12/2026 foto e video li fa SDG, che prima si chiamava scattiDG (agenzia.nome). Oltre al canone resta il 10% sui prodotti venduti tramite MyCity, perché la consegna va pagata (pricing.commissione); sui servizi prenotati e pagati dal sito è ancora aperto. Condizioni: nessun vincolo di durata, disdetta con 30 giorni di preavviso. Il titolare vede la proposta; finché il sito non passa al listino del 05/12/2026 il link del preventivo per i servizi non si manda, perché mostra ancora le tre fasce di prima: il titolare dice sì a chi gli ha portato la proposta, e la sessione lo scrive a Nicola. Per ora si paga in contanti, di persona (sdg.pagamento): il pagamento con carta dentro il sito è spento finché la piattaforma dei pagamenti non è pronta. Abbonamenti attivi letti nel database il 05/12/2026 alle 23:00: Caffè di Piacenza (in contanti, da 200 a 100 euro dal mese dopo) e una prova (PROVA - Raquel Cafè).",
+      "dal": "2026-12-06 23:10",
+      "copie_trovate": 0
+    },
+    {
       "fatto": "strategia.cliente-core",
       "pattern": "MyCity lavora solo con botteghe",
       "dal": "2026-11-23 01:08",
@@ -805,6 +877,12 @@
       "fatto": "strategia.linee-ricavo",
       "pattern": "DUE linee: (1) Marketplace = 10% sul venduto + 50 euro/mese abbonamento venditore + 3 euro fee consegna — viva, dipende dagli ordini. (2) Worker per i negozi = incluso nei 50 euro/mese fino a circa 50-100 negozi, poi altri 50 euro/mese (vedi pricing.worker-negozi) — ricorrente, incassa anche a zero ordini, NON ancora costruita. Obiettivo dichiarato: 10.000 euro/mese = 100 negozi per 100 euro/mese, con 10-20 fonti di entrata attive entro gennaio 2027. Non mescolare i due listini.",
       "dal": "2026-12-05 23:08",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "strategia.linee-ricavo",
+      "pattern": "DUE linee, riscritte il 05/12/2026 sul listino di Nicola. (1) Marketplace: stare su MyCity è gratis; il 10% sui prodotti venduti tramite MyCity paga la consegna e il resto del servizio, e quello che avanza sono spiccioli (pricing.mycity_gratuita, pricing.commissione). (2) Servizi di MyCity realizzati da SDG: la versione gratis con un limite al mese, più l'abbonamento unico da 100 euro al mese tutto illimitato, primo mese gratis (pricing.abbonamento). È ricorrente, incassa anche a zero ordini, ed è la linea che fa i soldi. Obiettivo dichiarato: 10.000 euro al mese = 100 attività abbonate per 100 euro al mese, con 10-20 fonti di entrata attive entro gennaio 2027: col listino del 05/12 si legge diretto, ogni abbonato vale 100 euro. Il costo da tenere d'occhio è la versione gratis: ogni attività gratis costa le uscite di SDG sul posto (30 foto e 10 video al mese) e il lavoro dell'AI.",
+      "dal": "2026-12-06 23:10",
       "copie_trovate": 0
     },
     {
@@ -868,9 +946,21 @@
       "copie_trovate": 0
     },
     {
+      "fatto": "sdg.premium-incluso",
+      "pattern": "SDG, il partner che realizza i servizi, ha per regola l'abbonamento incluso: è l'unico che non paga e non sceglie l'abbonamento (Nicola, 28/11/2026 verso le 13:40). Era il Premium; col listino del 05/12/2026 è l'abbonamento unico, tutto illimitato (pricing.abbonamento). Sul sito vive in un posto solo, lib/agenzia/abbonamento-di-sdg.ts, senza scritture sul database: menu, dashboard, pagina Abbonamento e Profilo dicono «Piano Premium · incluso» finché il sito non passa al listino del 05/12; le rotte che accettano o pagano un abbonamento rifiutano SDG.",
+      "dal": "2026-12-06 23:10",
+      "copie_trovate": 0
+    },
+    {
       "fatto": "clienti.tropico-premium",
       "pattern": "Tropico Latino è nell'abbonamento Premium dal piano di dicembre 2026, e non paga: è l'unico cliente che non paga. Il Premium sul Tropico è la prova per distinguere bene Premium, Business e Base, cioè capire cosa offrire in ogni fascia. Ogni contenuto porta lo strato da cui viene (base, business, premium) e a fine mese si misura cosa ha reso ogni strato. Le spese vere fuori dal canone (budget della pubblicità, eventi) restano da decidere con Nicola.",
       "dal": "2026-12-05 23:08",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "clienti.tropico-premium",
+      "pattern": "Tropico Latino ha l'abbonamento incluso e non paga: è l'unico cliente che non paga (Nicola, 26/11/2026). Dal piano di dicembre 2026 aveva il Premium, che col listino del 05/12/2026 è diventato l'abbonamento unico, tutto illimitato (pricing.abbonamento). Era la prova per distinguere le tre fasce di prima; ora serve a misurare quanto vale «tutto illimitato» rispetto ai limiti della versione gratis (una storia al giorno, 15 contenuti, 30 foto e 10 video al mese): ogni contenuto porta lo strato da cui viene e a fine mese si misura cosa ha reso (proposta dell'AD sul listino nuovo, da confermare). Le spese vere fuori dal canone (budget della pubblicità, eventi) restano da decidere con Nicola.",
+      "dal": "2026-12-06 23:10",
       "copie_trovate": 0
     },
     {
@@ -1012,6 +1102,12 @@
       "copie_trovate": 0
     },
     {
+      "fatto": "pricing.mycity_gratuita",
+      "pattern": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (la versione gratis con un limite al mese, oppure l'abbonamento unico da 100 euro al mese, tutto illimitato: vedi pricing.abbonamento, listino del 05/12/2026). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sull'abbonamento ai servizi. Per questo adesso si inseriscono tutte le attività di Piacenza su MyCity: essendo gratuita, è più facile farle entrare, anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): il venditore segna «Sì, su MyCity» e nessun abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%. Stare su MyCity e l'abbonamento ai servizi sono due scelte separate (Nicola, 02/12/2026: «uno non esclude l'altro»): chi vuole solo i servizi può non stare sul marketplace. Quello che il venditore ha scelto, il titolare dal link lo vede e non lo cambia; quello che il venditore ha lasciato vuoto, lo sceglie il titolare.",
+      "dal": "2026-12-06 23:10",
+      "copie_trovate": 0
+    },
+    {
       "fatto": "social.ritmo",
       "pattern": "Nessuna campagna a pagamento: solo crescita organica",
       "dal": "2026-12-03 23:51",
@@ -1033,6 +1129,30 @@
       "fatto": "social.campagna-mycity",
       "pattern": "scrivere il nome della bottega che tiene accesa",
       "dal": "2026-12-04 00:25",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "clienti.tropico-lunedi-feste",
+      "pattern": "lunedì 7 chiusi come ogni lunedì",
+      "dal": "2026-12-06 22:16",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "clienti.tropico-lunedi-feste",
+      "pattern": "Il lunedì chiusi, da martedì aperti",
+      "dal": "2026-12-06 22:16",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "clienti.tropico-lunedi-feste",
+      "pattern": "Il lunedì il locale è chiuso: si legge dicembre",
+      "dal": "2026-12-06 22:16",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "clienti.tropico-lunedi-feste",
+      "pattern": "Tropico Latino: di solito il lunedì è chiuso, ma durante le feste di dicembre apre anche il lunedì (Nicola, 06/12/2026 verso le 21:25). Quali lunedì esattamente non è ancora detto: va chiesto prima di scrivere una data in un contenuto.",
+      "dal": "2026-12-06 22:16",
       "copie_trovate": 0
     }
   ],

@@ -10,14 +10,59 @@ export type SceltaChat = { nome: string; perche: string; altri: Candidato[] };
 export const PERCHE_AD =
   "Nessun senior ha queste parole nel suo mansionario: lo prende l'AD e sceglie lui chi lo fa.";
 
+export const PERCHE_UFFICIO =
+  "È una domanda sull'ufficio stesso (dipendenti, stanze, squadra, Pannello): la prende l'AD, che lo conosce tutto.";
+
+// Nicola, 8/12/2026: «Come mai c'è un solo dipendente dentro motori di soldi & crescita?» era finita a
+// finanza per la parola «soldi», che stava nel NOME della stanza. Due regole: ① il nome di una stanza
+// (da due parole in su: «Finanza» da sola è anche un argomento vero) non conta come argomento;
+// ② le domande sull'ufficio stesso vanno all'AD.
+const PAROLE_UFFICIO = new Set([
+  "dipendente", "dipendenti", "stanza", "stanze", "squadra", "squadre", "pannello", "senior",
+  "organigramma", "sedia", "sedie", "colleghi", "collega",
+]);
+
+const piana = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s*&\s*/g, " e ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+
+/**
+ * Se la richiesta parla dell'ufficio stesso, e il testo da usare per cercare chi sa farlo: senza i nomi
+ * delle stanze, che dicono DOVE si guarda, non DI COSA si parla.
+ */
+export function sullUfficio(testo: string, stanze: readonly string[] = []): { ufficio: boolean; resto: string } {
+  let t = ` ${piana(testo)} `;
+  let nominata = false;
+  for (const titolo of stanze) {
+    const n = piana(titolo);
+    if (n.split(" ").length < 2 || !t.includes(` ${n} `)) continue;
+    nominata = true;
+    t = t.split(` ${n} `).join(" ");
+  }
+  const parole = t.trim().split(" ");
+  return { ufficio: nominata || parole.some((p) => PAROLE_UFFICIO.has(p)), resto: nominata ? t.trim() : testo.trim() };
+}
+
 /**
  * Chi si occupa della richiesta scritta in chat. `scelto` è il nome che Nicola ha toccato per cambiare
  * persona: vale solo se è l'AD o un senior che esiste. Sotto i 3 caratteri non c'è ancora una richiesta.
+ * `stanze` sono i titoli delle stanze dell'ufficio.
  */
-export function chiSeNeOccupa(testo: string, profili: ProfiloSenior[], scelto?: string | null): SceltaChat | null {
+export function chiSeNeOccupa(
+  testo: string,
+  profili: ProfiloSenior[],
+  scelto?: string | null,
+  stanze: readonly string[] = [],
+): SceltaChat | null {
   const t = testo.trim();
   if (t.length < 3) return null;
-  const candidati = chiSaFare(t, profili, 4);
+  const { ufficio, resto } = sullUfficio(t, stanze);
+  const candidati = resto.length >= 3 ? chiSaFare(resto, profili, 4) : [];
   if (scelto && (scelto === "AD" || profili.some((p) => p.nome === scelto))) {
     const c = candidati.find((x) => x.nome === scelto);
     return {
@@ -26,9 +71,10 @@ export function chiSeNeOccupa(testo: string, profili: ProfiloSenior[], scelto?: 
       altri: candidati.filter((x) => x.nome !== scelto).slice(0, 3),
     };
   }
+  if (ufficio) return { nome: "AD", perche: PERCHE_UFFICIO, altri: candidati.slice(0, 3) };
   if (!candidati.length) return { nome: "AD", perche: PERCHE_AD, altri: [] };
-  const [primo, ...resto] = candidati;
-  return { nome: primo.nome, perche: primo.perche, altri: resto.slice(0, 3) };
+  const [primo, ...resti] = candidati;
+  return { nome: primo.nome, perche: primo.perche, altri: resti.slice(0, 3) };
 }
 
 // ── Le chat multiple (Nicola, 8/12/2026: «poter aprire più chat, come Claude») ──────────────────────

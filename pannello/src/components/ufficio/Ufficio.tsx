@@ -90,6 +90,7 @@ const PAROLE_FONTE: Record<string, string> = { sala: "dal registro della squadra
 const PELLE = ["#f1c7a5", "#e0ac83", "#c68863", "#8d5a3b", "#5e3a24"];
 const CAPELLI = ["#2b1d14", "#5a3825", "#a4672f", "#d8b35a", "#1a1a1a", "#8a8a8a", "#7a2e1f"];
 const TUTTI_I_NOMI = ["AD", ...squadra.stanze.flatMap((s) => s.membri.map((m) => m.nome))];
+const TITOLI_STANZE = squadra.stanze.map((s) => s.titolo);
 
 function hash(s: string): number {
   let h = 2166136261;
@@ -227,7 +228,7 @@ export default function Ufficio() {
 
   // «Cosa ti serve?»: chi lo sa fare, dal più adatto. Gli stessi si accendono sulla mappa.
   const candidati = useMemo(() => (cerca.trim().length >= 2 ? chiSaFare(cerca, profili, 5) : []), [cerca, profili]);
-  const sceltaChat = useMemo(() => chiSeNeOccupa(chat, profili, sceltoChat), [chat, profili, sceltoChat]);
+  const sceltaChat = useMemo(() => chiSeNeOccupa(chat, profili, sceltoChat, TITOLI_STANZE), [chat, profili, sceltoChat]);
   const evidenzia = useMemo(() => (candidati.length ? new Set(candidati.map((c) => c.nome)) : null), [candidati]);
   // Sul computer «Chi lo sa fare» sta in cima alla colonna accanto alla mappa: quando cambia la ricerca si
   // torna in cima, se no restava nascosto sopra un profilo aperto più in basso.
@@ -1071,7 +1072,7 @@ export default function Ufficio() {
       <div>
         <h2 className="text-[18px] font-semibold">Chiedi alla squadra</h2>
         <p className="text-sm text-black/60">
-          Scrivi cosa ti serve: lo prende il senior che lo sa fare, e la risposta torna qui. In una chat la squadra ricorda gli ultimi scambi.
+          Scrivi cosa ti serve: lo prende il senior che lo sa fare, e la risposta torna qui. In una chat la squadra ricorda gli ultimi scambi, e chi lavora può chiedere un parere a due colleghi.
         </p>
       </div>
       {(() => {

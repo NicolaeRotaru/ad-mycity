@@ -40,13 +40,26 @@ export function quandoRoma(d: Date): string {
   return `${p.day}/${p.month}/${p.year} alle ${p.hour}:${p.minute}`;
 }
 
+// Le emoji dei colori arrivavano nella coda come «Rispetta : …»: si perdevano per strada. In parole reggono.
 const REGOLE =
-  "Rispetta 🟢🟡🔴: se il compito tocca soldi veri, clienti o negozi reali, o la produzione, si prepara completo e si accoda in AZIONI-IN-ATTESA, senza eseguirlo. " +
+  "Rispetta i tre colori (verde lo fai, giallo lo fai e avvisi, rosso lo prepari e aspetti la firma): se il compito tocca soldi veri, clienti o negozi reali, o la produzione, si prepara completo e si accoda in AZIONI-IN-ATTESA, senza eseguirlo. " +
   "Poi rispondi a Nicola in parole semplici: cosa è stato fatto, dove sta il risultato, cosa resta da fare a lui.";
 
 // Le chat dell'ufficio (Nicola, 8/12/2026: «poter aprire più chat, come Claude»). Una chat è un id che
 // sta scritto dentro la richiesta, prima del compito: niente tabella nuova, la coda resta quella.
 export const RIGA_CHAT = "Chat dell'ufficio: ";
+
+// I colleghi che si parlano (Nicola, 8/12/2026: «aggiungi la funzione in cui i dipendenti parlano tra di
+// loro»). Un senior non può chiamare un altro senior da solo: passa dall'AD, che gira la domanda e riporta
+// la risposta. Il tetto tiene basso il conto sul piano Max e impedisce i giri a vuoto.
+export const MAX_COLLEGHI = 2;
+export const CONSULTO =
+  `Se per farlo bene gli serve il parere di un collega di un altro reparto (per esempio quanto sconto regge un negozio, ` +
+  `chiesto a finanza, o se una frase si può usare, chiesto al legale), il senior può chiederlo: al massimo ${MAX_COLLEGHI} colleghi, ` +
+  `una domanda ciascuno, un giro solo. Lui ti scrive per chi è ogni domanda; tu la giri a quel collega con lo strumento Task, ` +
+  `poi rilanci il senior con la sua bozza e le risposte, e lui chiude. I colleghi danno solo un parere: non eseguono niente ` +
+  `e i colori valgono anche per loro. Se il parere non serve, niente consulto. ` +
+  `Nella risposta a Nicola metti una riga «Colleghi sentiti: …» con chi ha risposto e cosa ha detto in breve, oppure «Colleghi sentiti: nessuno».`;
 const UUID_CHAT = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SEPARA = "\n\nIl compito:\n";
 
@@ -125,7 +138,7 @@ function preparaCompitoSenzaChat(
     `${testa(`«${senior}» (stanza ${st.titolo})`)}\n\n` +
     `Come lo esegui: affidalo a «${senior}» con lo strumento Task (subagent_type: "${senior}"). È lui che lo fa, davvero: non lo descrive soltanto. ` +
     `Timbra per lui il cartellino: node cervello/timbra.mjs ${senior} FACCIO "<il compito in poche parole>" all'inizio, ` +
-    `e node cervello/timbra.mjs ${senior} FATTO "<cosa ha consegnato>" alla fine. ${REGOLE}\n\nIl compito:\n${testo}`;
+    `e node cervello/timbra.mjs ${senior} FATTO "<cosa ha consegnato>" alla fine. ${CONSULTO} ${REGOLE}\n\nIl compito:\n${testo}`;
   return { ok: true, richiesta, esperto: senior, chi: senior, squadra: false };
 }
 
