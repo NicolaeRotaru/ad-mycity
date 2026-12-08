@@ -275,15 +275,12 @@ export const MODELLI_AMMESSI = ["sonnet", "opus", "haiku"];
  * più grande: la regola «modello piccolo per i lavori semplici» (registro-fatti, ad.uso-e-crediti)
  * esisteva, ma niente la faceva rispettare. Il 5/11 lo smistamento di 432 schede sul modello grande
  * ha riletto ~9.900 token a scheda; sul piccolo, con una lettura sola, ~460.
- * La regola per scegliere: GRANDE (opus) per ciò che deve reggere senza un secondo controllo —
- * diagnosi e codice che tocca soldi, dati o permessi, collaudi, sicurezza, soldi veri, diritto e
- * fisco, strategia e numeri su cui Nicola decide, governo della macchina. PICCOLO (sonnet) per il
- * resto: testi, grafiche, operazioni, ricerca, vendite, marketing, cura clienti, che passano
- * comunque da un cancello (direttore-creativo, qa, collaudo, firma di Nicola). Sul grande anche chi
- * collega le mani verso i clienti (builder-automazioni), chi banna e sospende (trust-safety) e i
- * cancelli finali (direttore-creativo, qa-designer). frontend-dev resta sul piccolo: le sue schermate
- * passano sempre dal collaudo di qa e da `npm run verify`, e la logica dei soldi sta nel backend.
- * L'elenco esatto dei senior sul grande è fissato in cervello/test/il-senior-dichiara-il-modello.test.mjs.
+ * La regola per scegliere (Nicola, 8/12/2026: «A», al posto di quella del 5/11): GRANDE (opus) dove serve
+ * ragionare — strategia, analisi, numeri, vendite e trattative, soldi, diritto, codice, collaudi, governo
+ * della macchina. PICCOLO (sonnet) solo per scrivere testi in quantità, smistare e cercare: post e
+ * didascalie, grafiche e video, traduzioni, bozze di risposta ai clienti, agenda e archivio, ricerca e
+ * monitoraggio. Il piccolo passa comunque da un cancello (direttore-creativo, qa-designer, firma di Nicola).
+ * L'elenco esatto dei senior sul piccolo è fissato in cervello/test/il-senior-dichiara-il-modello.test.mjs.
  * Pura: prende [{file, testo}], nessun I/O.
  */
 export function analizzaModelli(schede = [], ammessi = MODELLI_AMMESSI) {

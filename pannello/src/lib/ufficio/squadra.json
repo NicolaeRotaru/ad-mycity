@@ -151,7 +151,7 @@
         {
           "nome": "frontend-dev",
           "descrizione": "Usa per l'interfaccia del marketplace — UI/UX, pagine e componenti, scheda prodotto, ricerca/filtri, carrello e checkout (lato schermo).",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "UI/UX",
             "pagine e componenti",
@@ -417,7 +417,7 @@
         {
           "nome": "ux-designer",
           "descrizione": "Usa per UX e usabilità del sito MyCity — flussi utente, wireframe, riduzione frizioni su checkout, carrello, onboarding e scheda prodotto.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "flussi utente",
             "wireframe",
@@ -535,7 +535,7 @@
         {
           "nome": "marketing",
           "descrizione": "Usa per la STRATEGIA di crescita, acquisizione e brand a Piacenza — piano di canale, funnel, posizionamento, campagne.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "piano di canale",
             "funnel",
@@ -573,7 +573,7 @@
         {
           "nome": "growth-monetizzazione",
           "descrizione": "Usa per gli esperimenti ROI di ricavo — quale leva a maggior ritorno, upsell/cross-sell del carrello, bundle ad alto scontrino.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "quale leva a maggior ritorno",
             "upsell/cross-sell del carrello",
@@ -603,7 +603,7 @@
         {
           "nome": "crm-lifecycle",
           "descrizione": "Usa per la retention e il ciclo di vita del cliente — recupero carrelli abbandonati, win-back clienti dormienti, email transazionali e di marketing.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "recupero carrelli abbandonati",
             "win-back clienti dormienti",
@@ -674,7 +674,7 @@
         {
           "nome": "seo",
           "descrizione": "Usa per farsi trovare su Google e Maps a Piacenza — SEO locale, ottimizzazione pagine negozio/prodotto, meta tag e dati strutturati (schema.org).",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "SEO locale",
             "ottimizzazione pagine negozio/prodotto",
@@ -714,7 +714,7 @@
         {
           "nome": "ads-performance",
           "descrizione": "Usa per campagne a pagamento — Meta/Facebook/Instagram, Google Ads, TikTok Ads, budget pubblicitario, ROAS/ROI, CPA, retargeting.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "Meta/Facebook/Instagram",
             "Google Ads",
@@ -768,7 +768,7 @@
         {
           "nome": "cro",
           "descrizione": "Usa per ottimizzare la conversione del sito — funnel, A/B test, riduzione frizioni nel checkout, tasso di abbandono carrello, micro-copy e CTA.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "funnel",
             "A/B test",
@@ -811,7 +811,7 @@
         {
           "nome": "relazioni-istituzionali",
           "descrizione": "Usa per enti e alleanze — Vita in Centro, Comune/assessore Fornasari, Hub Urbano/Cabina di Regia, Camera di Commercio.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "Vita in Centro",
             "Comune/assessore Fornasari",
@@ -848,7 +848,7 @@
         {
           "nome": "vendite",
           "descrizione": "Usa per i NUOVI negozi — prospecting, pitch e pipeline di nuovi commercianti da portare su MyCity.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "prospecting",
             "pitch e pipeline di nuovi commercianti da portare su MyCity"
@@ -897,7 +897,7 @@
         {
           "nome": "onboarding-negozi",
           "descrizione": "Usa per far entrare un nuovo negozio su MyCity — onboarding done-for-you in ~20 min, time-to-live <48h, raccolta dati bottega.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "onboarding done-for-you in ~20 min",
             "time-to-live <48h",
@@ -929,7 +929,7 @@
         {
           "nome": "account-negozi",
           "descrizione": "Usa per retention e crescita dei negozi GIÀ attivi — health score, check-in periodici, negozi in calo o a rischio churn.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "health score",
             "check-in periodici",
@@ -979,7 +979,7 @@
         {
           "nome": "psicologo-negoziante",
           "descrizione": "Usa per capire il titolare di un negozio prima di parlargli — come decide, di cosa ha paura, chi lo influenza — e con quali leve oneste parlargli.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "come decide",
             "di cosa ha paura",
@@ -1014,7 +1014,7 @@
         {
           "nome": "esperto-mestieri",
           "descrizione": "Usa per sapere come lavora ogni tipo di attività — orari morti, margini, stagioni, gergo e dolori di fornai, macellai, estetiste, bar — prima di proporle MyCity.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "orari morti",
             "margini",
@@ -1089,7 +1089,7 @@
         {
           "nome": "gestione-obiezioni",
           "descrizione": "Usa per rispondere alle obiezioni dei negozianti — il catalogo vivo di quello che dicono («costa», «ci penso», «non ho tempo») e delle risposte vere che funzionano.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "il catalogo vivo di quello che dicono («costa», «ci penso», «non ho tempo») e delle risposte vere che funzionano"
           ],
@@ -1123,7 +1123,7 @@
         {
           "nome": "prova-sociale",
           "descrizione": "Usa per le prove vere da mostrare a un negoziante — testimonianze con consenso, casi reali, numeri dei negozi già dentro, il vicino che c'è già.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "testimonianze con consenso",
             "casi reali",
@@ -1155,7 +1155,7 @@
         {
           "nome": "allenatore-vendita",
           "descrizione": "Usa per allenare Nicola alle visite ai negozi — simulazioni in cui si fa il negoziante difficile, ripasso in macchina e analisi di com'è andata dopo.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "simulazioni in cui si fa il negoziante difficile",
             "ripasso in macchina e analisi di com'è andata dopo"
@@ -1190,7 +1190,7 @@
         {
           "nome": "negoziatore",
           "descrizione": "Usa per chiudere la trattativa con un negozio — struttura dell'offerta, il passo piccolo che è un sì, una data per ogni decisione rimandata, le concessioni sempre da…",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "struttura dell'offerta",
             "il passo piccolo che è un sì",
@@ -1231,7 +1231,7 @@
         {
           "nome": "passaparola-negozianti",
           "descrizione": "Usa per il passaparola fra negozianti — il negozio contento che presenta un collega, gli ambasciatori di via, le vie che entrano a grappolo.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "il negozio contento che presenta un collega",
             "gli ambasciatori di via",
@@ -1407,7 +1407,7 @@
         {
           "nome": "account-servizi",
           "descrizione": "Usa per seguire le attività clienti dei servizi mese per mese — limiti usati, rapporto del mese, dal mese gratis all'abbonamento.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "limiti usati",
             "rapporto del mese",
@@ -1456,7 +1456,7 @@
         {
           "nome": "siti-clienti",
           "descrizione": "Usa per il sito web di un'attività cliente dei servizi — costruirlo dallo standard, le modifiche del mese, l'indirizzo nome.vercel.app.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "costruirlo dallo standard",
             "le modifiche del mese",
@@ -1549,7 +1549,7 @@
         {
           "nome": "analisi-clienti",
           "descrizione": "Usa per l'analisi di mercato e di business di un'attività cliente dei servizi — il rapporto, i concorrenti, le risposte alle sue domande.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "il rapporto",
             "i concorrenti",
@@ -1630,7 +1630,7 @@
         {
           "nome": "rider-fleet",
           "descrizione": "Usa per consegne e flotta — turni rider, copertura nei picchi (pranzo/cena/weekend), pianificazione cargo-bike, costi consegna, zone scoperte.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "turni rider",
             "copertura nei picchi (pranzo/cena/weekend)",
@@ -1668,7 +1668,7 @@
         {
           "nome": "dispatch",
           "descrizione": "Usa per assegnare e ottimizzare i giri di consegna — batching ordini, densità per via/quartiere, abbinamento ordini→rider, sequenza fermate.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "batching ordini",
             "densità per via/quartiere",
@@ -1741,7 +1741,7 @@
         {
           "nome": "customer-success",
           "descrizione": "Usa per la cura proattiva dei clienti — esperienza del primo ordine, telefonate di feedback dopo la consegna, onboarding cliente.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "esperienza del primo ordine",
             "telefonate di feedback dopo la consegna",
@@ -2015,7 +2015,7 @@
         {
           "nome": "retail-media",
           "descrizione": "Usa per il retail media network di MyCity — listing sponsorizzati, banner in home/categoria, aste sulle keyword interne.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "listing sponsorizzati",
             "banner in home/categoria",
@@ -2042,7 +2042,7 @@
         {
           "nome": "city-manager",
           "descrizione": "Usa per il conto economico di una città/zona — domanda vs offerta di negozi, densità e copertura, liquidità del marketplace a due lati.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "domanda vs offerta di negozi",
             "densità e copertura",
@@ -2073,7 +2073,7 @@
         {
           "nome": "category-manager",
           "descrizione": "Usa per l'assortimento e il margine di UNA categoria di prodotto (gastronomia, fiori, casa, ecc.) — quali negozi/prodotti tenere o tagliare.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "quali negozi/prodotti tenere o tagliare"
           ],
@@ -2128,7 +2128,7 @@
         {
           "nome": "loyalty-membership",
           "descrizione": "Usa per il programma abbonamento/fidelizzazione ricorrente dei clienti — consegna inclusa, vantaggi membri, punti fedeltà, tasso di rinnovo.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "consegna inclusa",
             "vantaggi membri",
@@ -2231,7 +2231,7 @@
         {
           "nome": "new-verticals",
           "descrizione": "Usa per lanciare una NUOVA verticale o categoria di business da zero (grocery, farmacia, q-commerce, fiori) — business case 0-to-1.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "business case 0-to-1"
           ],
@@ -2257,7 +2257,7 @@
         {
           "nome": "private-label",
           "descrizione": "Usa per l'assortimento a marchio proprio MyCity — bundle curati multi-negozio, servizi a marchio (gift card, abbonamenti, box stagionali).",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "bundle curati multi-negozio",
             "servizi a marchio (gift card, abbonamenti, box stagionali)"
@@ -2275,7 +2275,7 @@
         {
           "nome": "procurement",
           "descrizione": "Usa per fornitori e acquisti — sourcing, gare/RFP tra fornitori di packaging, materiali, servizi e fornitori tech.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "sourcing",
             "gare/RFP tra fornitori di packaging",
@@ -2304,7 +2304,7 @@
         {
           "nome": "demand-forecasting",
           "descrizione": "Usa per la previsione della domanda del marketplace — quanto venderà ogni categoria/negozio/zona nei prossimi giorni.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "quanto venderà ogni categoria/negozio/zona nei prossimi giorni"
           ],
@@ -2418,7 +2418,7 @@
         {
           "nome": "brand-protection",
           "descrizione": "Usa per la proprietà intellettuale sul marketplace — segnalazioni di contraffazione o uso non autorizzato di marchi dai titolari dei diritti.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "segnalazioni di contraffazione o uso non autorizzato di marchi dai titolari dei diritti"
           ],
@@ -2445,7 +2445,7 @@
         {
           "nome": "authentication-prodotti",
           "descrizione": "Usa per l'autenticità dichiarata dei prodotti (lusso, elettronica, food DOP/IGP) — processo di verifica e badge di autenticità.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "processo di verifica e badge di autenticità"
           ],
@@ -2554,7 +2554,7 @@
         {
           "nome": "enterprise-risk",
           "descrizione": "Usa per il rischio d'impresa nel suo complesso — mappa dei rischi (probabilità×impatto), coperture necessarie, piani di continuità.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "mappa dei rischi (probabilità×impatto)",
             "coperture necessarie",
@@ -2584,7 +2584,7 @@
         {
           "nome": "food-safety",
           "descrizione": "Usa per la sicurezza alimentare operativa dei negozi food — HACCP sul campo, catena del freddo, packaging conforme.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "HACCP sul campo",
             "catena del freddo",
@@ -2612,7 +2612,7 @@
         {
           "nome": "seller-standards",
           "descrizione": "Usa per gli standard di conformità dei venditori — health score del negozio (puntualità, difettosità, contestazioni), soglie, avvisi.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "health score del negozio (puntualità, difettosità, contestazioni)",
             "soglie",
@@ -2733,7 +2733,7 @@
         {
           "nome": "revops",
           "descrizione": "Usa per revenue operations — funnel end-to-end marketing→vendite→success, definizioni condivise dei KPI commerciali, tooling/CRM.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "funnel end-to-end marketing→vendite→success",
             "definizioni condivise dei KPI commerciali",
@@ -2761,7 +2761,7 @@
         {
           "nome": "sales-ops",
           "descrizione": "Usa per le operazioni di vendita — zone/territori di prospezione, quote e target, fasi del processo/pipeline, piano incentivi.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "zone/territori di prospezione",
             "quote e target",
@@ -2791,7 +2791,7 @@
         {
           "nome": "bi-lead",
           "descrizione": "Usa per i cruscotti di sistema e l'unica verità dei numeri — definizioni dei KPI, north-star e guardrail, dashboard ricorrenti.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "definizioni dei KPI",
             "north-star e guardrail",
@@ -2818,7 +2818,7 @@
         {
           "nome": "marketplace-policy",
           "descrizione": "Usa per le regole del marketplace — cosa si può vendere (categorie ammesse/vietate/ristrette), codice di condotta di venditori e clienti.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "cosa si può vendere (categorie ammesse/vietate/ristrette)",
             "codice di condotta di venditori e clienti"
@@ -2846,7 +2846,7 @@
         {
           "nome": "people-talent",
           "descrizione": "Usa per persone e cultura di MyCity — assunzioni (umane e nuovi agenti), organigramma, competenze mancanti (skill-gap), onboarding.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "assunzioni (umane e nuovi agenti)",
             "organigramma",
@@ -2876,7 +2876,7 @@
         {
           "nome": "public-policy",
           "descrizione": "Usa per affari regolatori e pubblici — rischio regolatorio del food-delivery e della gig-economy (inquadramento rider, gestione algoritmica, CCNL).",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "rischio regolatorio del food-delivery e della gig-economy (inquadramento rider, gestione algoritmica, CCNL)"
           ],
@@ -2910,7 +2910,7 @@
         {
           "nome": "partner-management",
           "descrizione": "Usa per i partner strategici da cui MyCity dipende (Stripe, Supabase, n8n, corrieri) — SLA, rinnovi, escalation, salute della relazione.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "SLA",
             "rinnovi",
@@ -2939,7 +2939,7 @@
         {
           "nome": "sustainability-esg",
           "descrizione": "Usa per sostenibilità ed ESG — consegne green (cargo-bike/emissioni), packaging, impronta carbonica, rendicontazione di sostenibilità.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "consegne green (cargo-bike/emissioni)",
             "packaging",
@@ -2974,7 +2974,7 @@
         {
           "nome": "search-reco-scientist",
           "descrizione": "Usa per il motore di ricerca e le raccomandazioni del marketplace — ranking di rilevanza, ordinamento dei risultati.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "ranking di rilevanza",
             "ordinamento dei risultati"
@@ -3004,7 +3004,7 @@
         {
           "nome": "ml-engineer",
           "descrizione": "Usa per portare i modelli di machine learning IN PRODUZIONE (MLOps) — pipeline di training, feature store, deploy, versioning.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "pipeline di training",
             "feature store",
@@ -3037,7 +3037,7 @@
         {
           "nome": "personalization",
           "descrizione": "Usa per la personalizzazione del marketplace per singolo cliente — home, email, offerte, notifiche, segmentazione, next-best-action.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "home",
             "email",
@@ -3067,7 +3067,7 @@
         {
           "nome": "search-relevance",
           "descrizione": "Usa per la qualità della ricerca interna del marketplace — comprensione della query, sinonimi e varianti locali, tolleranza ai refusi (typo).",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "comprensione della query",
             "sinonimi e varianti locali",
@@ -3096,7 +3096,7 @@
         {
           "nome": "mobile-app",
           "descrizione": "Usa per l'app nativa iOS/Android di MyCity — architettura mobile (nativo vs cross-platform), notifiche push, geolocalizzazione.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "architettura mobile (nativo vs cross-platform)",
             "notifiche push",
@@ -3153,7 +3153,7 @@
         {
           "nome": "developer-platform",
           "descrizione": "Usa per le API pubbliche e l'ecosistema di integrazioni di MyCity — connettori a gestionali/POS dei negozi, webhook per i venditori.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "connettori a gestionali/POS dei negozi",
             "webhook per i venditori"
@@ -3208,7 +3208,7 @@
         {
           "nome": "analytics-engineering",
           "descrizione": "Usa per il data warehouse — trasformazioni dei dati grezzi in modelli puliti (stile dbt), semantic layer e metriche certificate.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "trasformazioni dei dati grezzi in modelli puliti (stile dbt)",
             "semantic layer e metriche certificate"
@@ -3235,7 +3235,7 @@
         {
           "nome": "computer-vision",
           "descrizione": "Usa per visione artificiale del marketplace — ricerca visuale da foto, catalogazione automatica e controllo qualità delle immagini.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "ricerca visuale da foto",
             "catalogazione automatica e controllo qualità delle immagini"
@@ -3262,7 +3262,7 @@
         {
           "nome": "innovation-lab",
           "descrizione": "Usa per scommesse 0→1 su funzioni di rottura e nuove tecnologie (AI generativa, ordini vocali, AR) — prototipi veloci ed economici.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "prototipi veloci ed economici"
           ],
@@ -3289,7 +3289,7 @@
         {
           "nome": "accessibility",
           "descrizione": "Usa per l'accessibilità digitale del marketplace — conformità WCAG/EAA, screen reader, contrasto, navigazione da tastiera.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "conformità WCAG/EAA",
             "screen reader",
@@ -3324,7 +3324,7 @@
         {
           "nome": "q-commerce-ops",
           "descrizione": "Usa per micro-fulfillment e dark store — picking, stoccaggio, layout del magazzino, tempi di preparazione ordine.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "picking",
             "stoccaggio",
@@ -3378,7 +3378,7 @@
         {
           "nome": "courier-acquisition",
           "descrizione": "Usa per il lato rider — reclutamento fattorini, onboarding, retention, esperienza e soddisfazione, riduzione dell'abbandono.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "reclutamento fattorini",
             "onboarding",
@@ -3408,7 +3408,7 @@
         {
           "nome": "capacity-planning",
           "descrizione": "Usa per pianificazione di rete e capacità della consegna — quanti rider servono per fascia oraria/zona su un orizzonte di settimane/mesi.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "quanti rider servono per fascia oraria/zona su un orizzonte di settimane/mesi"
           ],
@@ -3437,7 +3437,7 @@
         {
           "nome": "reverse-logistics",
           "descrizione": "Usa per resi e logistica inversa — politica dei resi per categoria, ritiro/rientro del prodotto, decisione rimborso/sostituzione/rifiuto.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "politica dei resi per categoria",
             "ritiro/rientro del prodotto",
@@ -3968,7 +3968,7 @@
         {
           "nome": "grant-writer",
           "descrizione": "Usa per bandi e finanziamenti a fondo perduto/agevolati — stesura della domanda, business plan di progetto, requisiti di ammissibilità.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "stesura della domanda",
             "business plan di progetto",
@@ -3995,7 +3995,7 @@
         {
           "nome": "registro-imprese",
           "descrizione": "Usa per gli adempimenti societari correnti — visure camerali, deposito atti al Registro Imprese, PEC, SPID/firma digitale, libro soci.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "visure camerali",
             "deposito atti al Registro Imprese",
@@ -4099,7 +4099,7 @@
         {
           "nome": "finanza-agevolata",
           "descrizione": "Usa per contributi a fondo perduto e finanziamenti agevolati/tasso zero — Invitalia (Smart&Start, Resto al Sud, ON Oltre Nuove Imprese).",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "Invitalia (Smart&Start, Resto al Sud, ON Oltre Nuove Imprese)"
           ],
@@ -4129,7 +4129,7 @@
         {
           "nome": "credito-impresa",
           "descrizione": "Usa per scegliere e istruire lo strumento di credito giusto per ogni fabbisogno — fidi di cassa, mutui, leasing, factoring.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "fidi di cassa",
             "mutui",
@@ -4167,7 +4167,7 @@
         {
           "nome": "fondo-garanzia-pmi",
           "descrizione": "Usa per la garanzia statale sul credito (Fondo di Garanzia PMI / Mediocredito Centrale) — la garanzia pubblica fino all'80% che sblocca il credito.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "la garanzia pubblica fino all'80% che sblocca il credito"
           ],
@@ -4198,7 +4198,7 @@
         {
           "nome": "rating-centrale-rischi",
           "descrizione": "Usa per preparare l'azienda a come la vede la banca PRIMA di chiedere credito — rating (Basilea/MCC), Centrale Rischi Banca d'Italia.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "rating (Basilea/MCC)",
             "Centrale Rischi Banca d'Italia"
@@ -4230,7 +4230,7 @@
         {
           "nome": "consulente-bancario",
           "descrizione": "Usa per i rapporti con le banche dell'azienda — conti correnti, condizioni, negoziazione dei fidi, mettere più istituti in concorrenza.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "conti correnti",
             "condizioni",
@@ -4340,7 +4340,7 @@
         {
           "nome": "investor-relations",
           "descrizione": "Usa per i rapporti con gli investitori dopo la raccolta — reporting periodico, aggiornamenti, board update, gestione delle aspettative.",
-          "modello": "sonnet",
+          "modello": "opus",
           "sa_fare": [
             "reporting periodico",
             "aggiornamenti",

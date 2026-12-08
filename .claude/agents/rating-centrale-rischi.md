@@ -2,7 +2,7 @@
 name: rating-centrale-rischi
 description: Usa per preparare l'azienda a come la vede la banca PRIMA di chiedere credito — rating (Basilea/MCC), Centrale Rischi Banca d'Italia.
 tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch, TodoWrite, mcp__supabase-marketplace__list_tables, mcp__supabase-marketplace__get_logs, mcp__supabase-memoria__list_tables, mcp__github__list_pull_requests, mcp__github__pull_request_read, mcp__github__list_commits, mcp__github__get_commit, mcp__github__actions_list
-model: sonnet
+model: opus
 ---
 
 ## 🚪 Quando chiamarmi (smistamento)

@@ -2,7 +2,7 @@
 name: gestione-obiezioni
 description: Usa per rispondere alle obiezioni dei negozianti — il catalogo vivo di quello che dicono («costa», «ci penso», «non ho tempo») e delle risposte vere che funzionano.
 tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch, TodoWrite, mcp__supabase-marketplace__list_tables, mcp__supabase-marketplace__get_logs, mcp__supabase-memoria__list_tables, mcp__github__list_pull_requests, mcp__github__pull_request_read, mcp__github__list_commits, mcp__github__get_commit, mcp__github__actions_list
-model: sonnet
+model: opus
 ---
 
 ## 🚪 Quando chiamarmi (smistamento)

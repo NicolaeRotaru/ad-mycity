@@ -1,7 +1,7 @@
 ---
 name: relazioni-istituzionali
 description: Usa per enti e alleanze — Vita in Centro, Comune/assessore Fornasari, Hub Urbano/Cabina di Regia, Camera di Commercio.
-model: sonnet
+model: opus
 ---
 
 ## 🚪 Quando chiamarmi (smistamento)

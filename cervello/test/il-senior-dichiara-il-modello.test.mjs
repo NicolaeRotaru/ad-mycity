@@ -59,22 +59,38 @@ test("nel repo vero ogni senior dichiara un modello ammesso", () => {
   for (const m of Object.keys(r.conteggio)) assert.ok(MODELLI_AMMESSI.includes(m));
 });
 
-// L'elenco ESATTO dei senior sul modello grande. Cambiarlo è una scelta: scendere al piccolo chi tocca
-// soldi, permessi o sicurezza fa rosso qui; salire al grande senza motivo costa, e fa rosso uguale.
-const SUL_GRANDE = [
-  "account-security", "analista", "avvocato-civile", "avvocato-ip", "avvocato-lavoro", "backend-dev",
-  "broker-assicurativo", "builder-automazioni", "business-case-negozio", "business-plan-bancabile", "cfo", "chief-of-staff",
-  "commercialista", "consulente-lavoro", "contabilita", "corporate-strategy", "data-engineer", "devops-sre",
-  "direttore-creativo", "dispute", "dpo", "finanza", "fiscalista-iva-ecommerce", "fp-and-a", "fraud-risk",
-  "fundraising-equity", "infosec-soc", "internal-audit", "kyc-aml", "legale-contrattualista", "legale-privacy",
-  "marketplace-payments", "mediatore-creditizio", "medico-competente", "notaio", "platform-infra",
-  "pricing-scientist", "product-manager", "prompt-engineer", "qa", "qa-designer", "revisore-conti", "rspp",
-  "sdet", "security", "seller-financing", "tech", "trust-safety",
+// L'elenco ESATTO dei senior sul modello piccolo (Nicola, 8/12/2026: «A»: il grande dove serve ragionare,
+// il piccolo solo per scrivere testi in quantità, smistare e cercare). Tutti gli altri stanno sul grande.
+// Cambiarlo è una scelta: chi ragiona e scende al piccolo fa rosso qui; chi produce e sale al grande costa, e fa rosso uguale.
+const SUL_PICCOLO = [
+  "ai-copywriter", "ai-designer", "ai-video", "content-social", "designer", "influencer-partnership",
+  "intelligence", "live-ops", "localization", "montatore-video", "office-manager", "operations", "pr-stampa",
+  "recensioni-google", "regista-virale", "scadenzario", "segreteria-ea", "supporto", "tecnico-video-ai",
 ];
 
-test("sul modello grande ci sono esattamente i senior che devono reggere da soli", () => {
-  const grandi = reali().filter((s) => estraiModel(s.testo) === "opus").map((s) => s.file).sort();
-  assert.deepEqual(grandi, [...SUL_GRANDE].sort());
+// Chi tocca soldi, permessi, sicurezza o diritto, chi collauda e i cancelli finali: sul grande da sempre (5/11/2026).
+const SEMPRE_SUL_GRANDE = [
+  "account-security", "avvocato-civile", "avvocato-ip", "avvocato-lavoro", "backend-dev", "commercialista",
+  "contabilita", "direttore-creativo", "dispute", "dpo", "finanza", "fiscalista-iva-ecommerce", "fraud-risk",
+  "infosec-soc", "kyc-aml", "legale-contrattualista", "legale-privacy", "marketplace-payments", "qa",
+  "qa-designer", "revisore-conti", "sdet", "security", "trust-safety",
+];
+
+test("sul modello piccolo ci sono esattamente i senior che producono, smistano e cercano; tutti gli altri sul grande", () => {
+  const schede = reali();
+  const piccoli = schede.filter((s) => estraiModel(s.testo) === "sonnet").map((s) => s.file).sort();
+  assert.deepEqual(piccoli, [...SUL_PICCOLO].sort());
+  const altri = schede.filter((s) => !SUL_PICCOLO.includes(s.file));
+  for (const s of altri) assert.equal(estraiModel(s.testo), "opus", `${s.file} ragiona: va sul grande`);
+});
+
+test("chi tocca soldi, permessi, sicurezza o diritto non scende mai sul piccolo", () => {
+  const perNome = new Map(reali().map((s) => [s.file, estraiModel(s.testo)]));
+  for (const n of SEMPRE_SUL_GRANDE) {
+    assert.ok(perNome.has(n), `${n} non c'è più fra i senior`);
+    assert.equal(perNome.get(n), "opus", `${n} tocca soldi, permessi o diritto: deve stare sul grande`);
+  }
+  for (const n of SEMPRE_SUL_GRANDE) assert.ok(!SUL_PICCOLO.includes(n), `${n} non può stare nell'elenco del piccolo`);
 });
 
 test("model vuoto non ruba la riga dopo, il commento in coda non conta, due righe sono un problema", () => {
