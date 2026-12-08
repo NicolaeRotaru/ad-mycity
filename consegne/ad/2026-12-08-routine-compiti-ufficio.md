@@ -19,12 +19,13 @@ Quando la routine nuova è pronta, un compito come «inserisci quei 10 negozi» 
 - **L'ambiente c'è già.** «Compiti dell'Ufficio (n8n)» l'hai approvato il 2026-12-09 poco dopo mezzanotte: raggiunge solo n8n e non ha chiavi salvate.
 - **Tu** crea la routine nella pagina delle routine di Claude, coi dati della tabella qui sotto.
 - **Poi** genera la chiave dalla pagina della routine. **Non incollarla in chat.** Mandami solo l'id della routine, quello che comincia con `trig_`.
-- **Io** creo su n8n il flusso 91 e la credenziale vuota. Tu ci incolli la chiave.
-- **Io** accendo il 91 e sposto sulla routine nuova il flusso dei compiti dell'Ufficio. Poi la provi con un compito.
+- **Io** creo su n8n il flusso 90b e la credenziale vuota. Tu ci incolli la chiave.
+- **Io** accendo il 90b e sposto sulla routine nuova il flusso dei compiti dell'Ufficio. Poi la provi con un compito.
 
 ## Cosa non ho verificato
 - **Non vedo la pagina delle routine.** Non posso leggere né la routine di oggi né quella nuova: i nomi dei campi della pagina potrebbero essere un po' diversi da quelli scritti qui.
 - **Il divieto di scrivere nel database sta nelle istruzioni**, non in un blocco tecnico. Il connettore Supabase che hai oggi permette anche di scrivere. Il blocco vero è un connettore in sola lettura (vedi «Quando vuoi» qui sotto): non l'ho provato.
+- **Il tetto delle partenze:** non so se Anthropic conta le partenze delle routine per tutto l'account. Se è così, la routine di oggi e quella nuova, fino a 40 corse al giorno ciascuna, potrebbero superarlo insieme.
 - **I tempi:** non ho misurato quanto ci mette una routine che chiama due o tre senior sul modello grande. Per questo n8n aspetta 30 minuti invece di 15.
 - **L'ambiente della routine di oggi non compare più** nell'elenco dei tuoi ambienti. Si chiamava «Chiedi all'AD (n8n)» ed era nato il 25/11. Non so su quale ambiente gira adesso.
 
@@ -93,10 +94,11 @@ Non l'ho provato da qui: se la pagina dei connettori non lo accetta, resta il di
 
 ### Cosa faccio io dopo il tuo id
 Nel repository N8N, ramo unito:
-1. `node flussi/chiedi-all-ad/costruisci.mjs --ufficio --manda`: crea «91 · Chiedi all'AD per l'Ufficio» spento, in prova, e la credenziale vuota «Chiedi all'AD per l'Ufficio - chiave della routine».
+1. `node flussi/chiedi-all-ad/costruisci.mjs --ufficio --manda`: crea «90b · Chiedi all'AD per l'Ufficio» spento, in prova, e la credenziale vuota «Chiedi all'AD per l'Ufficio - chiave della routine».
 2. Tu incolli la chiave nella credenziale: nome `Authorization`, valore `Bearer <chiave>`.
-3. `node flussi/chiedi-all-ad/costruisci.mjs --ufficio --vero --routine trig_… --manda`, poi accendo il 91.
-4. `node flussi/28-compito-ufficio/costruisci.mjs --manda`: il 28 sceglie da solo il 91, perché adesso è acceso, in «vero», con routine e chiave. Se manca una di queste cose resta sul 90 e lo scrive.
+3. `node flussi/chiedi-all-ad/costruisci.mjs --ufficio --vero --routine trig_… --manda`, poi accendo il 90b.
+4. `node flussi/28-compito-ufficio/costruisci.mjs --manda`: il 28 sceglie da solo il 90b, perché adesso è acceso, in «vero», con routine e chiave. Se manca una di queste cose resta sul 90 e lo scrive.
+   Attenzione: da qui non si legge se nella credenziale c'è la chiave vera o ancora il segnaposto. Per questo il passo 3 viene solo dopo il passo 2. Se i compiti tornano con «codice 401», manca la chiave: spengo il 90b e rilancio il passo 4, che torna sul 90.
 
 La prova finale, dall'Ufficio: «Dimmi quali repository vedi, quanti senior trovi e quanti negozi ci sono nel database».
 

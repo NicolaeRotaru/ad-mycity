@@ -9,7 +9,7 @@ export const revalidate = 0;
 export const maxDuration = 20;
 
 // LA RISPOSTA DELL'AD A UN COMPITO DELL'UFFICIO (Nicola, 8/12/2026). La chiama solo il flusso n8n
-// «28 · Compito dall'Ufficio», dopo «90 · Chiedi all'AD». La rotta è esente dalla serratura perché n8n
+// «28 · Compito dall'Ufficio», dopo «90b · Chiedi all'AD per l'Ufficio» (o «90 · Chiedi all'AD»). La rotta è esente dalla serratura perché n8n
 // non è un browser: la sua difesa è `difesaEsitoCompito`, eseguita qui per prima cosa.
 // Cambia solo una riga della coda che comincia con «[ufficio]» ed è ancora «in coda» o «in corso».
 
