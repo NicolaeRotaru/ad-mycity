@@ -21,3 +21,12 @@ Le misure di `fin2/`:
 - pause fra le frasi da 0,36 a 0,48 secondi, tutte diverse.
 - media 5,7 sillabe al secondo (lo spot C 6,3): più calma, come chiedeva la regia.
 - altezza: da 95 a 158 Hz. Due frasi stanno più in alto delle altre: «Alle sei e mezza si accendono i fornelli.» (153 Hz) e «Ci vediamo lunedì.» (158). Le altre stanno fra 95 e 135. È una presa sola, quindi non c'è il cambio di timbro della B5, ma va ascoltato.
+
+## La versione corretta: `fin3/` (2026-12-08 01:30)
+
+Il giudice esterno ha misurato un salto di tono: «Alle sei e mezza si accendono i fornelli.» stava 8,2 semitoni sopra la frase prima, più di qualunque salto dello spot C (al massimo 5,2). È il difetto che Nicola aveva sentito nella B («il modo in cui parla è strano»).
+
+- Una seconda presa (T1c, archiviata fuori dal deposito) aveva salti anche peggiori, da 96 a 158 Hz fra frasi vicine. Scartata. Una terza presa si è fermata con un errore di Google.
+- In `fin3/` la sola frase «Alle sei e mezza…» è abbassata di 4,3 semitoni col filtro rubberband, che conserva il timbro, e alzata di 1,8 dB per pareggiare il volume. Durata e tagli restano uguali. Comando: pezzo da 10,88 a 13,58 s, `rubberband=pitch=0.78:formant=preserved:pitchq=quality,volume=1.8dB`.
+- Le misure: la frase passa da 153 a 126 Hz. Il salto più grande fra frasi vicine scende a 4,9 semitoni. `intonazione.py`: nessuna frase sale.
+- All'ascolto di Gemini, sul pezzo dalla frase 4 alla 6: naturalezza 5 su 5 prima e dopo, uniformità di tono da 4 a 5. Sulla voce intera Gemini è incoerente (dice che «apriamo» sale, mentre la misura dice che scende di 3,3 semitoni): non vale come prova.

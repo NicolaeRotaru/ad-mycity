@@ -3,7 +3,7 @@
  "cliente": "/home/user/N8N/flussi/ad-studio/studio-canva/clienti/tropico-latino.json",
  "cartella_font": "/home/user/N8N/officina/font",
  "logo": "/tmp/claude-0/s/797654221231/scratchpad/tropico/logo.png",
- "voce": "/home/user/ad-mycity/consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/voce-tropico1-achird/fin2",
+ "voce": "/home/user/ad-mycity/consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/voce-tropico1-achird/fin3",
  "voce_da": -0.2,
  "foto": "/tmp/claude-0/s/797654221231/scratchpad/tropico/hd",
  "musica": {
@@ -32,7 +32,7 @@
    "moto": {
     "z": [
      1.0,
-     1.04
+     1.08
     ],
     "x": [
      0.47,
@@ -46,7 +46,7 @@
    "luce": [
     [
      null,
-     0.25
+     0.38
     ]
    ],
    "scritte": [
@@ -82,7 +82,7 @@
    "luce": [
     [
      null,
-     0.25
+     0.38
     ],
     [
      "apriamo",
@@ -139,9 +139,11 @@
       "ventotto",
       "ventotto",
       "fine:Lunedì quattordici"
-     ]
+     ],
+     "fondo": "rgba(20,20,20,.55)"
     }
-   ]
+   ],
+   "scrim": 0.5
   },
   {
    "id": "cameriere",
@@ -149,16 +151,16 @@
    "foto": "_MG_0405.jpg",
    "moto": {
     "z": [
-     1.1,
-     1.14
+     1.22,
+     1.28
     ],
     "x": [
-     0.36,
-     0.48
+     0.4,
+     0.44
     ],
     "y": [
-     0.58,
-     0.58
+     0.95,
+     1.0
     ]
    },
    "scritte": [
@@ -170,8 +172,8 @@
       5
      ],
      "top": 280,
-     "h": 110,
-     "size": 50,
+     "h": 130,
+     "size": 64,
      "fondo": "rgba(20,20,20,.55)",
      "insieme": true
     },
@@ -181,10 +183,11 @@
       0,
       1
      ],
-     "top": 430,
-     "h": 420
+     "top": 1010,
+     "h": 250
     }
-   ]
+   ],
+   "luminosita": 1.12
   },
   {
    "id": "cucina",
@@ -213,8 +216,8 @@
       5
      ],
      "top": 280,
-     "h": 110,
-     "size": 50,
+     "h": 130,
+     "size": 64,
      "fondo": "rgba(20,20,20,.55)",
      "fisso": true,
      "anticipo": -0.15
@@ -257,8 +260,8 @@
       5
      ],
      "top": 280,
-     "h": 110,
-     "size": 50,
+     "h": 130,
+     "size": 64,
      "fondo": "rgba(20,20,20,.55)",
      "fisso": true,
      "anticipo": -0.15
@@ -305,7 +308,8 @@
      ],
      "top": 300
     }
-   ]
+   ],
+   "caldo": 0.3
   },
   {
    "id": "mani",
@@ -319,7 +323,7 @@
     ],
     "y": [
      0.55,
-     0.5
+     0.6
     ]
    },
    "scritte": [
@@ -341,27 +345,33 @@
     "righe": [
      {
       "stile": "titolo",
-      "testo": "Prenota su WhatsApp"
+      "testo": "Prenota su WhatsApp",
+      "size": 90
      },
      {
       "stile": "bolla",
-      "sopra": "WhatsApp",
       "testo": "331 217 3684"
      },
      {
       "stile": "riga",
-      "testo": "Lunedì 14, 21 e 28 dicembre"
+      "testo": "Lunedì 14, 21 e 28 dicembre",
+      "size": 58
      },
      {
       "stile": "riga",
       "testo": "18:30–23:00",
-      "spazio": 0
+      "spazio": 0,
+      "size": 58
      },
      {
       "stile": "piccola",
-      "testo": "Via Mazzini 77/A · Piacenza"
+      "testo": "Via Mazzini 77/A · Piacenza",
+      "size": 48
      }
-    ]
+    ],
+    "logoLargo": 250,
+    "top": 280,
+    "basso": 670
    }
   }
  ]

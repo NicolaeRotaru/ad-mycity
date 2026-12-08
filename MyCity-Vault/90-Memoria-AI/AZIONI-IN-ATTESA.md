@@ -2289,6 +2289,25 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
+## Guarda lo spot del Tropico per i lunedì di dicembre, poi fallo approvare al titolare (aggiunta 2026-12-08 01:30)
+- **Reparto:** @ai-video, col direttore creativo e @qa-designer.
+- **Colore:** 🔴. Esce sulle pagine del Tropico, a nome del locale, con soldi di pubblicità.
+- **Il perché:** Nicola, 8/12 alle 00:2x: «Adesso fanne uno uguale per il tropico latino». Poi: «il contesto dell'ads sui social è per promuovere il lunedì, che di solito siamo chiusi». Il fatto è nel registro, alla voce `clienti.tropico-lunedi-dicembre`.
+- **Contenuto:** uno spot verticale di 25 secondi, `tropico-lunedi-2.mp4`. Sta nella scratchpad della sessione, perché le foto sono del cliente e non vanno nel deposito. Si rifà in 2 minuti con `consegne/clienti/tropico-latino/spot-lunedi/regia.json`.
+  - **La voce dice:** «Il lunedì il Tropico è chiuso. A dicembre, apriamo. Lunedì quattordici, ventuno e ventotto. Tre sere in più per la cena degli auguri. Alle sei e mezza si accendono i fornelli. I piatti escono fino alle undici. Il pappagallo sul muro giallo è al suo posto. Scrivici su WhatsApp e prenota il tavolo. Ci vediamo lunedì.»
+  - **Il cartello finale, giallo:** «Prenota su WhatsApp», 331 217 3684, «Lunedì 14, 21 e 28 dicembre», 18:30–23:00, Via Mazzini 77/A.
+  - **Il testo dell'annuncio proposto:** «Voce creata con l'AI. Di solito il lunedì siamo chiusi. A dicembre apriamo anche lunedì 14, 21 e 28, dalle 18:30 alle 23:00. Scrivici su WhatsApp e prenota il tavolo. Via Mazzini 77/A, Piacenza.»
+  - **Le impostazioni:** pulsante «Invia messaggio WhatsApp» al 331 217 3684; etichetta «Informazioni sull'AI» di Meta accesa; pubblico Piacenza e dintorni, dai 25 anni in su; dal via fino a lunedì 28 alle 18:00. La spesa la decidete tu e il titolare: con tre serate conviene partire subito, il primo lunedì è il 14.
+- **Prima del via servono tre cose:**
+  - l'ok del titolare, perché la voce parla a nome del Tropico («apriamo», «scrivici»);
+  - gli orari speciali di lunedì 14, 21 e 28 sul profilo Google del Tropico e sul sito: oggi tutti e due dicono «Lunedì chiuso», e chi cerca il locale dopo lo spot troverebbe chiuso;
+  - l'etichetta AI con le stesse condizioni del parere di @legale-privacy sugli spot di MyCity (`consegne/legale/2026-12-07-parere-spot-campagna.md`).
+- **Due domande del direttore creativo, nessuna blocca:** il lunedì il Tropico prende anche le tavolate, per esempio una cena d'ufficio da dieci? Vuoi una musica latina fatta apposta? Costa circa 0,19 $: oggi c'è quella natalizia, già pagata.
+- **La voce:** è registrata col modello di Google precedente a quello degli spot di MyCity, perché all'una di notte la quota gratuita del giorno era finita. Se vuoi la stessa voce degli spot di MyCity, domattina dopo le 9:40 la rifaccio, gratis, e rimonto in 10 minuti.
+- **Il collaudo:** la versione 1 era «pronta con riserve» (7,5 su 10; lo spot C ha 9). Corretti nella versione 2: il cartello che scendeva sotto il pulsante di Instagram, le date poco leggibili sulla tortilla, il bordo della foto su «WhatsApp», il cameriere quasi tutto nero, l'apertura troppo scura, un salto di tono su «Alle sei e mezza». Verbali: `consegne/clienti/tropico-latino/spot-lunedi/collaudi/`.
+- **Cosa cambia:** il lunedì di dicembre, di solito perso, diventa una sera in più da vendere, tre volte. Il numero da guardare sono i messaggi su WhatsApp per un tavolo nei tre lunedì.
+- **Se va bene:** rispondi «ok Tropico», oppure dimmi la frase o l'immagine che non ti suona. Dopo il sì del titolare, l'annuncio si carica dal Gestore inserzioni di Meta sulla pagina del Tropico, col testo e le impostazioni qui sopra.
+
 ## Approva la risposta automatica per chi scrive ENTRO su Instagram, poi attivala (aggiunta 2026-12-05 22:38)
 - **Reparto:** @content-social.
 - **Colore:** 🔴. Scrive a titolari veri, da lunedì 7 dicembre alle 20:30.

@@ -111,7 +111,7 @@ ff('-i', join(VOCE, 'intera.mp3'), '-af', `aresample=48000,aformat=channel_layou
   // dove la voce deve restare sola (di solito la chiamata finale) la musica scende in 0,2 s e risale in 0,35 s
   const giu = (M.giu || []).map(([a, b, g]) => [quando(a) - 0.25, quando(b), g]);
   const giuMusica = giu.length ? `,volume='1${giu.map(([a, b, g]) => `-${g}*clip(min((t-${a.toFixed(3)})/0.2\\,(${(b + 0.3).toFixed(3)}-t)/0.35)\\,0\\,1)`).join('')}':eval=frame` : '';
-  ff('-ss', String(M.da ?? 0), '-t', D.toFixed(3), '-i', qui(M.file), '-af', `aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.3,afade=t=out:st=${(D - 0.6).toFixed(2)}:d=0.5${giuMusica}`, mus);
+  ff('-ss', String(M.da ?? 0), '-t', D.toFixed(3), '-i', qui(M.file), '-af', `aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.3,afade=t=out:st=${(D - 1.0).toFixed(2)}:d=0.9${giuMusica}`, mus);
   const tagli = SC.slice(1).map((s) => s.t0);
   const i2 = [], f2 = [];
   tagli.forEach((t, i) => { i2.push('-f', 'lavfi', '-t', '0.16', '-i', 'anoisesrc=color=pink:amplitude=0.9:sample_rate=48000:seed=' + (i + 3));
@@ -145,10 +145,18 @@ enc.stdin.end(); await fatto; await browser.close();
     return Number((/Peak:\s*(-?[\d.]+) dBFS\s*$/m.exec(r.slice(r.lastIndexOf('True peak'))) || [])[1]); };
   const tp = picco(USCITA);
   if (Number.isFinite(tp) && tp > -1.2) {
-    const giu = (tp + 1.5).toFixed(2), tmp = USCITA.replace(/\.mp4$/, '-tp.mp4');
-    ff('-i', USCITA, '-map', '0', '-c:v', 'copy', '-af', `volume=-${giu}dB`, '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', tmp);
+    // 8/12, Tropico: abbassare tutto di 1,1 dB portava lo spot a −15,4 LUFS per un picco solo. Prima si smussano i picchi
+    // (limitatore a −3 dBFS, il volume resta a −14); solo se non basta si abbassa tutto.
+    const tmp = USCITA.replace(/\.mp4$/, '-tp.mp4');
+    ff('-i', USCITA, '-map', '0', '-c:v', 'copy', '-af', 'alimiter=limit=0.708:level=false:attack=1:release=40', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', tmp);
     renameSync(tmp, USCITA);
-    const dopo = picco(USCITA); console.log(`picco vero ${tp} → ${dopo} dBTP`);
+    let dopo = picco(USCITA);
+    if (dopo > -1.2) {
+      const giu = (dopo + 1.5).toFixed(2);
+      ff('-i', USCITA, '-map', '0', '-c:v', 'copy', '-af', `volume=-${giu}dB`, '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', tmp);
+      renameSync(tmp, USCITA); dopo = picco(USCITA);
+    }
+    console.log(`picco vero ${tp} → ${dopo} dBTP`);
     if (dopo > -1) throw new Error(`picco vero ${dopo} dBTP anche dopo l'abbassamento`);
   }
 }
