@@ -2,7 +2,7 @@
 tipo: consegna
 reparto: vendite
 data: 2026-11-26 13:40
-aggiornato: 2026-12-06 00:55
+aggiornato: 2026-12-07 00:40
 fonte: AD digitale, su richiesta di Nicola in chat
 pagina: https://claude.ai/artifact/Ekf7HMc1HBff53nGRM9ChA
 sorgente: consegne/vendite/2026-11-26-scheda-visita.html
@@ -12,9 +12,13 @@ sorgente: consegne/vendite/2026-11-26-scheda-visita.html
 
 > **In due righe.** La scheda per le visite è pronta, in pagina e in PDF, e dal pomeriggio parte dai servizi. Siamo pronti a spiegare e iscrivere; per consegnare manca il fattorino approvato.
 
-> **Aggiornamento del 05/12/2026 alle 23:30.** Nicola ha cambiato il listino. Le tre fasce (Base, Business, Premium) non ci sono più. Ci sono due livelli: la versione gratis, per sempre, con un limite al mese, e l'abbonamento unico da 100 € al mese, tutto illimitato, col primo mese gratis. Nella scheda sono cambiate la tabella dei prezzi, le tre frasi, la risposta a «costa troppo», il «Proponi» di ogni tipo di attività e il passo per chiudere. Il resto di questa nota racconta il 26/11 com'era.
+> **Aggiornamento del 05/12/2026 alle 23:30.** Nicola ha cambiato il listino. Le tre fasce (Base, Business, Premium) non ci sono più. Ci sono due livelli. Il primo è la versione gratis, per sempre, con un limite al mese. Il secondo è l'abbonamento unico da 100 € al mese, col primo mese gratis. Nella scheda sono cambiate la tabella dei prezzi, le tre frasi, la risposta a «costa troppo», il «Proponi» di ogni tipo di attività e il passo per chiudere. Il resto di questa nota racconta il 26/11 com'era.
 
 > **Aggiornamento del 06/12/2026 alle 00:55.** È cambiato il modo di chiudere. Prima la scheda diceva a tutti di iscriversi insieme dal telefono, sulla pagina d'iscrizione del sito. Quella pagina porta all'abbonamento del sito, che mostra ancora le tre fasce di prima. Adesso, per i servizi, il titolare dice sì a chi gli porta la proposta, e lo iscriviamo noi. La pagina d'iscrizione del sito resta solo per chi vuole la vetrina su MyCity senza servizi, e la scheda lo dice. Anche la risposta a «Ci devo pensare» non manda più sul sito.
+
+> **Aggiornamento del 06/12/2026 alle 23:31.** Alle 23:05 Nicola ha firmato i limiti. Anche l'abbonamento ha un limite al mese, e vale 10 volte la versione gratis. Un esempio. Con la versione gratis SDG passa 1 volta e fa 30 foto al mese e 10 video. Con l'abbonamento passa 2 volte e fa fino a 300 foto al mese e 100 video. Nella pagina sono cambiate quattro cose. La tabella «Quanto costa», la terza frase da ricordare, la frase sui prezzi, la risposta a «costa troppo». La pagina pubblicata va ripubblicata.
+
+> **Aggiornamento del 07/12/2026 alle 00:40.** Il PDF è ristampato dalla pagina, e dice gli stessi limiti. Prima diceva ancora «senza limiti» in 8 righe. Adesso ha 5 pagine invece di 4: la quinta ha solo le ultime 4 righe di «Da non dire mai».
 
 Di cosa parlo: della scheda da usare oggi nelle visite ai titolari. A cosa serve questa nota: dire se siamo pronti a farli entrare in MyCity.
 
@@ -22,7 +26,7 @@ Di cosa parlo: della scheda da usare oggi nelle visite ai titolari. A cosa serve
 
 Oggi Nicola va dai titolari, di persona, per farli entrare in MyCity. Serviva un foglio da tenere sul telefono, con le parole giuste da dire. La scheda è pronta, e sta nella pagina linkata sopra. Dentro ci sono le tre frasi da ricordare, come aprire, cosa facciamo, la versione gratis e l'abbonamento, le risposte alle domande difficili e i passi per chiudere.
 
-Per esempio: se il titolare dice «costa troppo», la risposta è «si parte gratis, e resta gratis; l'abbonamento serve solo se vuole tutto senza limiti, e il primo mese è gratis».
+Per esempio: se il titolare dice «costa troppo», la risposta è «si parte gratis, e resta gratis; l'abbonamento serve solo se vuole di più, 10 volte tanto per 100 € al mese, e il primo mese è gratis».
 
 ## Cosa cambia per te
 

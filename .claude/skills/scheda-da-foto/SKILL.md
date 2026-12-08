@@ -33,8 +33,9 @@ description: >-
 
 > **Il listino del 05/12/2026 (Nicola, verso le 23:00).** Le tre fasce di prima (Base, Business, Premium,
 > primo mese a metà) non si vendono più. I livelli sono due (`pricing.abbonamento`, `sdg.abbonamenti`): la
-> **versione gratis**, per sempre, con un limite al mese, e l'**abbonamento** unico da 100 euro al mese, tutto
-> illimitato, col primo mese gratis. Stare su MyCity resta gratis, col 10% sui prodotti venduti tramite MyCity.
+> **versione gratis**, per sempre, con un limite al mese, e l'**abbonamento** unico da 100 euro al mese, col
+> primo mese gratis. Dal 06/12/2026 alle 23:05 anche l'abbonamento ha un limite al mese: vale 10 volte la
+> versione gratis (tabella firmata da Nicola). Stare su MyCity resta gratis, col 10% sui prodotti venduti tramite MyCity.
 
 ## Le pagine del primo momento, e a chi servono
 
@@ -77,19 +78,26 @@ Così due sessioni diverse consegnano la stessa forma, e i controlli non dipendo
    `agenzia.social-come-il-sito` nel registro dei fatti. Dal 05/12/2026 quello che lì vale per Base e Business
    si rilegge sulla versione gratis, quello del Premium sull'abbonamento (proposta dell'AD, da confermare con
    Nicola). In `dati.json` scrivi `"consigliato": "gratis"` oppure `"abbonamento"`.
-   - **La versione gratis** ha il limite detto da Nicola: una storia al giorno (circa 30 al mese), 15 contenuti
-     al mese (circa 4 a settimana), 30 foto e 10 video al mese che SDG viene a fare sul posto, il sito web fatto
-     bene, l'analisi di mercato e di business, tutti gli altri servizi. Il piano editoriale ha **esattamente 15**
-     contenuti, e al massimo 10 video.
-   - **L'abbonamento** è tutto illimitato e sempre a disposizione: il piano non può mostrare meno dei 15 della
-     versione gratis.
+   I numeri dei due livelli **non si scrivono a memoria**: si leggono da `pricing.abbonamento` nel registro dei
+   fatti, o da `FASCE` in `cervello/scheda-cliente.mjs`, che il programma confronta col registro a ogni giro.
+   Al 06/12/2026 alle 23:05 sono questi, al mese:
+   - **La versione gratis:** SDG passa 1 volta e fa 30 foto e 10 video; 30 storie, una al giorno; 15 contenuti
+     (post, caroselli, reel) su Instagram e Facebook; risposte a 10 recensioni e 1 aggiornamento della scheda
+     Google; sito fino a 5 pagine con 2 modifiche; 1 rapporto di analisi al mese, con 6 concorrenti e 1 domanda.
+     Il piano editoriale ha **esattamente 15** contenuti, e al massimo 10 video.
+   - **L'abbonamento** vale 10 volte la versione gratis: SDG passa 2 volte e fa fino a 300 foto e 100 video; fino
+     a 300 storie, fino a 10 al giorno; fino a 150 contenuti su Instagram, Facebook, TikTok e Google; risposte a
+     100 recensioni e 10 aggiornamenti; sito fino a 7 pagine con 20 modifiche; 1 rapporto a settimana, con 8
+     concorrenti e 10 domande. Il piano non può mostrare meno dei 15 contenuti della versione gratis, né più di
+     150. Nei testi i numeri dell'abbonamento sono un tetto: «fino a 100 video» va bene, «200 video» no.
+   - **Nessuno dei due è illimitato.** «Tutto illimitato» o «senza limiti» detto di un livello ferma la proposta.
 
    Il programma controlla tutti e due. **La personalizzazione:** in `proposta.su_misura` scrivi una frase per
    OGNI livello (`gratis`, `abbonamento`) che dice cosa riceve in pratica *questo* cliente: il suo sito, i suoi
    temi, le sue foto. Due frasi diverse, solo promesse che il livello mantiene davvero (guarda `FASCE` nel
    programma). Il programma le mette in colonna accanto a sito, piano, foto e analisi di ogni livello. Ferma la
-   proposta se ne manca una, se sono uguali, se la versione gratis promette «illimitato», o se i suoi numeri non
-   sono quelli di Nicola (15 contenuti o 4 a settimana, una storia al giorno, 30 foto, 10 video). Nei testi
+   proposta se ne manca una, se sono uguali, se un livello promette «illimitato», se un numero della versione
+   gratis non è quello del registro, o se un numero dell'abbonamento lo supera. Nei testi
    liberi ferma anche i nomi delle tre fasce di prima, il «primo mese a metà» e ogni canone che non sia 0 o 100
    euro al mese. Le cartelle fatte prima del 05/12 con `base`, `business`, `premium` si leggono ancora (Base
    come versione gratis, Business e Premium come abbonamento: chi pagava una fascia passa all'abbonamento, come

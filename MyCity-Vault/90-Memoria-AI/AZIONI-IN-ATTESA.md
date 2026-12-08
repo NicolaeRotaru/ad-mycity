@@ -151,7 +151,7 @@ Dettagli: proposta in `consegne/operations/2026-12-05-schermo-campanello-esp32.m
 **In parole semplici.** Stasera hai deciso il listino nuovo: un abbonamento solo, da 100 euro al mese. Caffè di Piacenza oggi paga il Business a 200 euro al mese, in contanti, dal 27 novembre. Hai detto che passa a 100 euro dal prossimo mese. Nel database il suo canone dice ancora 200 euro.
 Esempio: il mese di novembre-dicembre, già incassato a 200 euro, resta com'è. Il canone successivo, quello che parte il 27 dicembre, è di 100 euro.
 
-**Cosa cambia per te.** Il titolare paga la metà e riceve tutto senza limiti. Glielo dici tu di persona, come per ogni cosa che riguarda i soldi.
+**Cosa cambia per te.** Il titolare paga la metà e riceve l'abbonamento nuovo, che vale 10 volte la versione gratis: per esempio 150 contenuti al mese invece di 15. Glielo dici tu di persona, come per ogni cosa che riguarda i soldi.
 
 **Cosa devi fare tu.** Dire «ok 327». Poi dirlo al titolare del Caffè di Piacenza alla prossima visita.
 

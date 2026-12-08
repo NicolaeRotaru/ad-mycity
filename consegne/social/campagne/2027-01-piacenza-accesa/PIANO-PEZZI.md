@@ -114,7 +114,7 @@ Ogni lunedì esce la lista della settimana, da salvare. Chi non ha tempo scrive 
 | mer 27/1 | 14:30 | reel | Il sito dal telefono: la prova dei tre tocchi | Errori | content |
 | gio 28/1 | 14:30 | reel eroe | «Febbraio arriva lunedì.» | Diagnosi | **AD** |
 | ven 29/1 | 14:30 | carosello | Il piano di gennaio in una pagina: salvalo | Errori | content |
-| sab 30/1 | 11:00 | carosello | Da febbraio ci pensiamo noi: gratis per sempre, o tutto illimitato a 100 € al mese col primo mese gratis | Abbonamenti | content |
+| sab 30/1 | 11:00 | carosello | Da febbraio ci pensiamo noi: gratis per sempre, o 10 volte tanto a 100 € al mese col primo mese gratis | Abbonamenti | content |
 | dom 31/1 | 11:00 | reel eroe | «Quattro domande: la tua attività è a posto?» | Diagnosi | **AD** |
 
 Reel eroe parlati: 9 (2, 7, 10, 14, 17, 21, 24, 28 e 31 gennaio).

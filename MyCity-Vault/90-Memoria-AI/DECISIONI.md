@@ -2780,6 +2780,46 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Aggiunta delle 14:17, dopo il quinto collaudo:** il tester dice che la regola regge. Ha provato 268.651 frasi fatte a caso e nessuna cifra rossa prima è diventata verde. Ha trovato un caso solo, teorico: più di 70 spazi di fila fra «rispetto a» e «Glovo». L'ho chiuso: gli spazi di fila ora contano come uno. Sul milione di frasi del vault non cambia niente.
 - **Un difetto chiuso prima in questa richiesta** (il controllo della scheda della visita, lento su tanti «<» senza chiusura) non aveva un mutante. Ora ce l'ha, e il suo test diventa rosso se si rompe la riparazione.
 
+## 2026-12-06 22:03 — Listino nel sito: ultracode acceso sulle sessioni che scrivono il codice (🟡 firmato da Nicola)
+- **Chi e quando:** Nicola, nella chat «Tre abbonamenti invece di uno» (`session_015BmpnW6t8BrLHEaThP5nBw`), alle 22:03: «ultracode si».
+- **Cosa:** delle tre risposte che la sessione del sito aspetta dal 06/12 all'01:04, questa è la terza. Le sessioni «Listino mycity», «Listino SDG», «Listino flussi» e «Collaudo listino» lavorano con ultracode acceso.
+- **Come:** `create_session` oggi rifiuta il prompt `/effort ultracode`. Quindi lo accende Nicola dall'app, sessione per sessione, appena nascono. La regola 10 di `cervello/sessioni-insieme.md` dice ancora di accenderlo col prompt: va aggiornata, ed è un lavoro a parte.
+- **Cosa resta aperto:** le 12 scelte e il sì alla spesa di circa 150 dollari. Nicola ha chiesto di spiegargliele: spiegate nella stessa chat.
+- **Colore:** giallo, perché cambia quanto costa il lavoro, non i prezzi. Firmato da Nicola.
+
+## 2026-12-06 22:46 — Listino nel sito: Nicola risponde alle 12 scelte (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, nella chat «Tre abbonamenti invece di uno» (`session_015BmpnW6t8BrLHEaThP5nBw`), alle 22:45.
+- **Le risposte, con le sue parole:**
+  1. «si»: la versione gratis basta per uscire dalla demo, con l'approvazione dell'admin.
+  2. «l'abbonamento da 10x di performance della versione gratis e nella versione gratis c'è: sviluppo sito web, gestione social (30 storie e 15 contenuti al mese) e google, analisi di business e mercato, etc...»
+  3. «si»: SDG passa ogni mese.
+  4. «quello che hai capito»: business e premium diventano abbonamento, base diventa gratis, chi non ha righe è gratis; Caffè di Piacenza e la prova del Raquel Cafè a 100 euro.
+  5. «si»: si disdice anche nel mese gratis.
+  6. «ragiona tu su come aggiungere i limiti sui servizi del punto 2»: i limiti li propone l'AD.
+  7. «aggiungi una fonzione per controllarli, sdg usa mycity per inserire le foto che serviranno poi da dare in pasto alla macchina per creare contenuti di vario genere e con ai».
+  8. «si». 9. «si». 10. «si». 11. «si».
+  12. «togli quelli esistono adesso e sostituisci con: Foto e video, sito web, gestione social, analisi di mercato. e mettili come servizi». «Togli» si legge «archivia» (regola base).
+- **Cosa cambia rispetto al 05/12:** l'abbonamento non è più «tutto illimitato»: vale 10 volte la versione gratis. Il fatto `pricing.abbonamento` va riscritto, con tutti i file vivi che dicono «tutto illimitato». Lo faccio in un lavoro solo, appena Nicola firma i numeri dei limiti: la proposta è in `consegne/sessioni/2026-12-06-le-12-scelte-spiegate.md`.
+- **Lavoro nuovo (scelta 7):** il sito non ha oggi un posto dove SDG carica foto e video, né un contatore dei limiti. Proposta: è un lavoro a sé, dopo il listino, con mappa e preventivo suoi.
+- **Ancora aperto:** il tetto di spesa del lavoro sul sito. Nicola non l'ha dato.
+- **Colore:** rosso, perché tocca prezzi e promesse ai clienti. Firmato da Nicola.
+
+## 2026-12-06 23:05 — Listino: firmata la tabella dei limiti, tetto di 350 dollari per il sito (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, nella chat «Tre abbonamenti invece di uno» (`session_015BmpnW6t8BrLHEaThP5nBw`), alle 23:05: «firmo la tabella, 350 tetto».
+- **La tabella, al mese.** Gratis: SDG passa 1 volta (30 foto e 10 video), 30 storie, 15 contenuti su Instagram e Facebook, Google con 10 risposte alle recensioni e 1 aggiornamento, sito fino a 5 pagine con 2 modifiche, 1 rapporto di analisi con 6 concorrenti e 1 domanda. Abbonamento da 100 euro: SDG passa 2 volte (300 foto e 100 video), 300 storie, 150 contenuti su Instagram, Facebook, TikTok e Google, 100 risposte e 10 aggiornamenti su Google, sito fino a 7 pagine con 20 modifiche, 1 rapporto a settimana con 8 concorrenti e 10 domande.
+- **Registro dei fatti:** riscritti il 06/12 alle 23:09 sette fatti: `pricing.abbonamento` (con la caccia su «tutto illimitato» e «tutto senza limiti»), `sdg.abbonamenti`, `agenzia.listino`, `strategia.linee-ricavo`, `sdg.premium-incluso`, `clienti.tropico-premium`, `pricing.mycity_gratuita`. Il guardiano trova 106 copie vecchie in 28 file vivi: le riscrive un costruttore, e un collaudatore separato le controlla.
+- **Tetto:** 350 dollari per il listino nel sito, con ultracode acceso da Nicola sulle sessioni. Partenza il 09/12 dopo le 02:00. La percentuale del limite che Nicola legge nell'app serve prima del via, perché la cifra supera 100 dollari.
+- **Fuori dal tetto:** le foto di SDG in MyCity e il contatore dei limiti (scelta 7) sono un lavoro a sé, con mappa e preventivo suoi.
+- **Colore:** rosso, perché tocca prezzi, promesse ai clienti e spesa. Firmato da Nicola.
+
+## 2026-12-07 12:40 — Sito: subito il minimo del listino, e iscrizione del venditore con sola email e password (🔴 firmato da Nicola)
+- **Chi e quando:** Nicola, nella chat «Tre abbonamenti invece di uno» (`session_015BmpnW6t8BrLHEaThP5nBw`), verso le 12:40. Prima ha mandato una foto del pannello del venditore, dove si vedono ancora Base, Business e Premium. Poi ha scritto: «Cambia il minimo indispensabile, poi il 9 farsi il resto. Togli anche l'obbligo di inserire la partita iva, così il venditore può inscriversi solo con email e password, in modo semplice e veloce, ed è già attivo».
+- **Il minimo di oggi:** nel pannello del venditore compare un abbonamento solo, da 100 euro al mese con il primo mese gratis. Si attiva scrivendo a Nicola su WhatsApp. La cassa, i prezzi nel database e i preventivi non si toccano: arrivano col lavoro del 9/12.
+- **L'iscrizione:** bastano email e password, più le spunte di legge. Partita IVA, nome, posizione e telefono si compilano dopo, dal pannello.
+- **Scelta dell'AD, da confermare con Nicola:** il negozio si vede ai clienti solo con l'approvazione di Nicola, come firmato il 06/12 alle 22:46. Per farsi vedere serve anche la partita IVA, perché chi compra deve sapere chi vende.
+- **Registro dei fatti:** riscritto il fatto `negozi.modalita-demo` il 07/12 alle 12:45.
+- **Il lavoro:** un senior tecnico sul ramo `claude/serene-hamilton-un10kf` di mycity, poi un collaudo. Niente migrazioni e niente deploy. La richiesta di modifica la unisce Nicola.
+- **Colore:** rosso, perché tocca prezzi mostrati ai negozi, contratto e dati di legge. Firmato da Nicola.
 ## 2026-12-06 23:29 — Nasce l'ufficio della squadra, una pagina del Pannello dove si vedono i senior lavorare 🟡
 - **Cosa:** la pagina /ufficio del Pannello. È la pianta di un ufficio vista dall'alto, con 23 stanze, 131 senior e l'AD. Ognuno sta alla sua scrivania e si muove solo quando i dati dicono che ha fatto qualcosa. Chi aspetta una firma va in fila alla porta di Nicola; chi consegna porta il foglio all'archivio.
 - **Perché:** Nicola, 6/12: «vorrei creare un sito dentro il quale si vedono i dipendenti al lavoro dentro la simulazione di un ufficio». Poi: «rendilo anche molto figo, e molto utile», «lavora anche sulla grafica, che sia bello, semplice per vedere e capire».
