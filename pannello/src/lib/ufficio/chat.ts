@@ -13,6 +13,18 @@ export const PERCHE_AD =
 export const PERCHE_UFFICIO =
   "È una domanda sull'ufficio stesso (dipendenti, stanze, squadra, Pannello): la prende l'AD, che lo conosce tutto.";
 
+// Nicola, 8/12/2026, strada B: «Inserisci i 12 che hai detto» era finito a gestione-obiezioni per la parola
+// «detto», «sì, procedi» andrebbe a revisore-conti. Dentro una chat già aperta un messaggio breve è una
+// risposta, non una richiesta nuova: lo prende l'AD, che legge gli ultimi scambi e decide chi lo fa.
+// Il primo messaggio di una chat cerca ancora chi lo sa fare; la scelta fatta a mano da Nicola vince sempre.
+export const PAROLE_RISPOSTA_BREVE = 8;
+
+export const PERCHE_BREVE =
+  "È una risposta breve in una chat già aperta: la prende l'AD, che legge gli ultimi scambi e decide chi la fa.";
+
+/** Le parole di un messaggio: quello che sta tra uno spazio e l'altro. «l'approvazione» è una parola sola. */
+export const contaParole = (testo: string): number => testo.trim().split(/\s+/).filter(Boolean).length;
+
 // Nicola, 8/12/2026: «Come mai c'è un solo dipendente dentro motori di soldi & crescita?» era finita a
 // finanza per la parola «soldi», che stava nel NOME della stanza. Due regole: ① il nome di una stanza
 // (da due parole in su: «Finanza» da sola è anche un argomento vero) non conta come argomento;
@@ -51,13 +63,15 @@ export function sullUfficio(testo: string, stanze: readonly string[] = []): { uf
 /**
  * Chi si occupa della richiesta scritta in chat. `scelto` è il nome che Nicola ha toccato per cambiare
  * persona: vale solo se è l'AD o un senior che esiste. Sotto i 3 caratteri non c'è ancora una richiesta.
- * `stanze` sono i titoli delle stanze dell'ufficio.
+ * `stanze` sono i titoli delle stanze dell'ufficio. `chatAperta`: la chat ha già degli scambi, quindi un
+ * messaggio fino a PAROLE_RISPOSTA_BREVE parole va all'AD.
  */
 export function chiSeNeOccupa(
   testo: string,
   profili: ProfiloSenior[],
   scelto?: string | null,
   stanze: readonly string[] = [],
+  chatAperta = false,
 ): SceltaChat | null {
   const t = testo.trim();
   if (t.length < 3) return null;
@@ -72,6 +86,7 @@ export function chiSeNeOccupa(
     };
   }
   if (ufficio) return { nome: "AD", perche: PERCHE_UFFICIO, altri: candidati.slice(0, 3) };
+  if (chatAperta && contaParole(t) <= PAROLE_RISPOSTA_BREVE) return { nome: "AD", perche: PERCHE_BREVE, altri: candidati.slice(0, 3) };
   if (!candidati.length) return { nome: "AD", perche: PERCHE_AD, altri: [] };
   const [primo, ...resti] = candidati;
   return { nome: primo.nome, perche: primo.perche, altri: resti.slice(0, 3) };

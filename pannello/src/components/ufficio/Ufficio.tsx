@@ -229,7 +229,11 @@ export default function Ufficio() {
 
   // «Cosa ti serve?»: chi lo sa fare, dal più adatto. Gli stessi si accendono sulla mappa.
   const candidati = useMemo(() => (cerca.trim().length >= 2 ? chiSaFare(cerca, profili, 5) : []), [cerca, profili]);
-  const sceltaChat = useMemo(() => chiSeNeOccupa(chat, profili, sceltoChat, TITOLI_STANZE), [chat, profili, sceltoChat]);
+  // Una chat con un id ha già degli scambi: si apre col primo messaggio mandato, o scegliendone una dall'elenco.
+  const sceltaChat = useMemo(
+    () => chiSeNeOccupa(chat, profili, sceltoChat, TITOLI_STANZE, chatAttiva !== null),
+    [chat, profili, sceltoChat, chatAttiva],
+  );
   const evidenzia = useMemo(() => (candidati.length ? new Set(candidati.map((c) => c.nome)) : null), [candidati]);
   // Sul computer «Chi lo sa fare» sta in cima alla colonna accanto alla mappa: quando cambia la ricerca si
   // torna in cima, se no restava nascosto sopra un profilo aperto più in basso.

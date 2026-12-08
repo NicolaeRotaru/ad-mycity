@@ -1,21 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-08 22:34",
+  "aggiornato": "2026-12-08 23:17",
   "scansioni": [
-    {
-      "quando": "2026-10-18 21:18",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "collaudo c3",
-      "trovati": 0,
-      "schede": [],
-      "nota": "terzo collaudo del 18/10 su b9bc130 (lenti A e B): regge; un buco di prova chiuso in a08ae23",
-      "file": {
-        "app/rider/orders/[id]/page.tsx": "06226b26cd54"
-      }
-    },
     {
       "quando": "2026-10-20 14:45",
       "casa": "marketplace",
@@ -7464,6 +7450,22 @@
         ".claude/agents/recensioni-google.md": "409df55e6134",
         ".claude/agents/seo.md": "7b539c0ee6d9",
         ".claude/agents/siti-clienti.md": "6998cb1af92d"
+      }
+    },
+    {
+      "quando": "2026-12-08 23:17",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "5b4cf9d4acc1",
+        "pannello/src/lib/ufficio/chat.ts": "1c2e1ff17053",
+        "pannello/src/lib/ufficio/compito.ts": "21b759cfd65c"
       }
     }
   ]
