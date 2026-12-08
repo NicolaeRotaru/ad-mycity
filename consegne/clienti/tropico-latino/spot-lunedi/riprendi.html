@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riprendi lo spot del Tropico</title>
+<meta name="claude:search" content="Foglio di passaggio di consegne per riprendere da una sessione nuova uno spot video verticale di 25 secondi per un ristorante. Contiene il testo da dare alla sessione con un pulsante Copia, dove sta ogni file, le foto da riscaricare, il comando per rifare il video e la lista delle cose da fare. Somiglia a un foglio di produzione o a un brief di montaggio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un foglio di lavoro chiaro, da leggere e copiare, senza fronzoli.
+   IDEA: il foglio di produzione appeso in cucina, sul giallo del muro del Tropico.
+   PICTURE: la fascia gialla in alto col testo da copiare, grande, pronto.
+   COLOUR and TYPE: giallo del muro, ardesia scura, rosso salsa come unico accento; Archivo + Inter.
+   LAYOUT: una colonna calma; prima il testo da dare, poi lo stato, poi i pezzi, poi le cose da fare. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f0,#1f2326);--ink:light-dark(#22262a,#f1ede2);--soft:light-dark(#5b6168,#b9b4a8);--sun:#f2c230;--slate:#22262a;--red:light-dark(#b8372a,#ff7a66);--line:light-dark(#e3dccb,#3a3f44);--card:light-dark(#ffffff,#272b2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+h2{font-size:24px;font-weight:800;margin-top:1.6em}
+.hero{background:var(--sun);color:var(--slate)}
+.hero p{max-width:62ch;margin:.2em 0 1.2em}
+.prompt{background:var(--slate);color:#f6f1e4;border-radius:14px;padding:20px 22px;position:relative;box-shadow:0 10px 0 rgba(0,0,0,.12)}
+.prompt pre{margin:0;white-space:pre-wrap;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--sun);color:var(--slate);cursor:pointer;margin-top:14px}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ok{margin-inline-start:10px;font-size:14px}
+.verdict{border-inline-start:4px solid var(--red);padding:6px 0 6px 16px;margin:0 0 1em;font-size:18px}
+ul,ol{padding-inline-start:1.3em}li{margin:.35em 0}
+code{font:14px ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin:.6em 0;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+.note{color:var(--soft);font-size:14px}
+.red{color:var(--red);font-weight:600}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+<h1>Riprendi lo spot del Tropico per i lunedì di dicembre</h1>
+<p>Dai questa pagina a una sessione nuova. Il testo nel riquadro è quello da incollare: dice alla sessione dove sta il lavoro e da dove ripartire.</p>
+<div class="prompt">
+<pre id="p">Sei l'AD digitale di MyCity. Riprendi lo spot del Tropico Latino per i lunedì di dicembre.
+
+1. Il lavoro sta sul ramo claude/dazzling-bohr-fvmdsy, non su main. Nei depositi NicolaeRotaru/ad-mycity e NicolaeRotaru/N8N fai: git fetch origin claude/dazzling-bohr-fvmdsy, e parti da lì.
+2. Leggi CLAUDE.md e cervello/MANUALE-AD.md. Poi consegne/clienti/tropico-latino/spot-lunedi/RIPRENDI.md e la skill .claude/skills/ciak/SKILL.md.
+3. Prima di toccare qualcosa chiedi a Nicola cosa vuole rivedere. L'8/12 alle 15:32 ha scritto: «il video è bellissimo e va oltre le mie aspettative, va revisionato», senza dire cosa.
+4. Il video e le foto del cliente stavano solo nella scratchpad della sessione dell'8/12, che non c'è più. Le foto non entrano mai nel deposito: riscaricale nella tua scratchpad (elenco in RIPRENDI.md) e in regia.json cambia solo le righe "foto" e "logo".
+5. Niente pubblicazione, spesa o messaggi al titolare senza la firma di Nicola. Ogni ora scritta in memoria è l'ora di Piacenza e mai nel futuro.</pre>
+</div>
+<button id="c" type="button">Copia il testo</button><span class="ok" id="ok" aria-live="polite"></span>
+</div></header>
+
+<main class="band"><div class="wrap">
+<h2>A che punto è</h2>
+<p class="verdict">Nicola, 8/12 alle 15:32: «il video è bellissimo e va oltre le mie aspettative, va revisionato».</p>
+<ul>
+<li>Lo spot dura 25 secondi, verticale, per Instagram e Facebook. Dice che il Tropico, di solito chiuso il lunedì, a dicembre apre lunedì 14, 21 e 28, dalle 18:30 alle 23:00, e che si prenota su WhatsApp al 331 217 3684.</li>
+<li>È fatto con le foto vere del fotografo dentro il locale, la voce maschile Achird, le scritte che entrano sulle parole e il cartello giallo finale.</li>
+<li>Due collaudi indipendenti sulla versione 1 e un ricontrollo sulla versione 2: «pronto con riserve», nessuna riserva blocca.</li>
+<li>La revisione è rimandata: l'8/12 il limite settimanale era all'1%.</li>
+<li>Nicola ha in mano l'unica copia del video, nell'app. La sessione nuova lo rifà uguale in circa 2 minuti.</li>
+</ul>
+
+<h2>Dove sta ogni pezzo</h2>
+<table class="stack">
+<thead><tr><th>Cosa</th><th>Dove</th></tr></thead>
+<tbody>
+<tr><td>Come ripartire, passo per passo</td><td><code>consegne/clienti/tropico-latino/spot-lunedi/RIPRENDI.md</code></td></tr>
+<tr><td>Copione e regia del direttore creativo</td><td><code>copione-tropico1.json</code>, <code>REGIA.md</code> nella stessa cartella</td></tr>
+<tr><td>Regia del montaggio</td><td><code>regia.json</code> nella stessa cartella</td></tr>
+<tr><td>Collaudi</td><td><code>collaudi/</code>: due sulla versione 1, <code>ricontrollo-tecnico-v2.md</code> sulla 2</td></tr>
+<tr><td>Voce in uso</td><td><code>consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/voce-tropico1-achird/fin3/</code></td></tr>
+<tr><td>Motore degli spot</td><td><code>creativi/spot/monta-spot.mjs</code> e <code>spot.html</code></td></tr>
+<tr><td>Card da approvare</td><td><code>MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md</code>, «Guarda lo spot del Tropico…»</td></tr>
+<tr><td>Fatti del cliente</td><td><code>registro-fatti.json</code>, voce <code>clienti.tropico-lunedi-dicembre</code>; nel deposito N8N <code>flussi/ad-studio/studio-canva/clienti/tropico-latino.json</code></td></tr>
+</tbody>
+</table>
+
+<h2>Rifare il video</h2>
+<ol>
+<li>Riscarica nella tua scratchpad le sei foto dalla cartella Drive degli originali <code>1xmgA0OlhmuOOCFDF2qHC-l7Cg2DlZOZa</code>, col flusso n8n <code>wiisVcwg30v9r46v</code>. Gli id sono in <code>RIPRENDI.md</code>.</li>
+<li>Scarica di nuovo <code>_MG_0286</code> all'originale 6000×4000 con <code>{interi:[id]}</code> e salvala come <code>_MG_0286-intero.jpg</code>: serve per lo zoom sul pappagallo.</li>
+<li>Il logo è <code>assets/img/logo-480.png</code> sul sito del Tropico (l'indirizzo è nel file cliente N8N): salvalo come <code>logo.png</code>.</li>
+<li>In <code>regia.json</code> cambia le righe <code>"foto"</code> e <code>"logo"</code> con i percorsi della tua scratchpad.</li>
+<li>Lancia <code>node creativi/spot/monta-spot.mjs regia.json --out &lt;scratchpad&gt;/tropico-lunedi-2.mp4</code>.</li>
+<li>Controlla: <code>controlla-reel.mjs --primo-taglio 2.5</code> verde, 25,23 s, −14,5 LUFS, picco vero −1,2 dBTP; <code>tagli-sulla-voce.py</code> 0 su 8.</li>
+</ol>
+
+<h2>Cosa resta da fare</h2>
+<ol>
+<li><span class="red">Prima di tutto:</span> chiedere a Nicola cosa vuole rivedere.</li>
+<li>La voce di «Alle sei e mezza si accendono i fornelli», secondi 10,5-13,6. Il tono è giusto, il colore della voce è un po' più scuro: va sentita da Nicola. Se non va, si rifà la presa col modello 3.8 dopo le 9:40, accettandola solo se ogni salto di tono resta entro 5 semitoni, e lavorando dal file wav originale.</li>
+<li>Piccole preferenze del ricontrollo, nessuna blocca:
+<ul>
+<li>la scheda scura compare vuota per 2 fotogrammi;</li>
+<li>il «14» sta da solo a sinistra nella scheda larga;</li>
+<li>la riga rossa della salsa si vede attraverso la scheda;</li>
+<li>«Cafetería Taquería» nel logo del cartello non si legge sul telefono;</li>
+<li>il picco vero ha solo 0,2 dB di margine.</li>
+</ul></li>
+<li>Il muro del pappagallo più giallo, se Nicola lo vuole: serve una vera correzione di colore nel modello <code>spot.html</code>, una modifica gialla da avvisare.</li>
+<li>Prima di pubblicare, tutto rosso e con la firma di Nicola: il sì del titolare, gli orari speciali su Google e sul sito (oggi dicono «Lunedì chiuso»), l'etichetta AI di Meta, la spesa.</li>
+</ol>
+
+<h2>Per uno spot nuovo</h2>
+<p>Non serve questa pagina: in una sessione nuova basta scrivere «Ciak», il nome del cliente e il tema. Per esempio «Ciak: Pane Quotidiano, il pane di Natale». La ricetta è nella skill <code>ciak</code>.</p>
+<p class="note">Pagina scritta l'8/12/2026 alle 15:36. Le foto del cliente non sono in questa pagina.</p>
+</div></main>
+
+<script>
+{
+const b=document.getElementById('c'),ok=document.getElementById('ok');
+b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById('p').textContent);ok.textContent='Copiato.';}
+  catch(e){ok.textContent='Seleziona il testo e copialo a mano.';}
+});
+}
+</script>
+</body>
+</html>
