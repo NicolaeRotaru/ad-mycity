@@ -606,21 +606,21 @@ export default function Ufficio() {
     const testo = chat.trim();
     const chi = sceltaChat?.nome;
     if (!chi || inVolo.current.has("__chat")) return;
-    const chat = chatAttiva ?? crypto.randomUUID();
+    const idChat = chatAttiva ?? crypto.randomUUID();
     inVolo.current.add("__chat");
     setInvioChat({ stato: "invio" });
     try {
       const r = await fetch("/api/ufficio/compito", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ senior: chi, testo, chat }),
+        body: JSON.stringify({ senior: chi, testo, chat: idChat }),
       });
       const j = await r.json().catch(() => null);
       if (!r.ok || !j?.ok) {
         setInvioChat({ stato: "errore", messaggio: j?.error || `Il Pannello ha risposto ${r.status}: la richiesta non è partita.` });
         return;
       }
-      if (!chatAttiva) apriChat(chat); // prima del messaggio: aprire una chat azzera l'avviso
+      if (!chatAttiva) apriChat(idChat); // prima del messaggio: aprire una chat azzera l'avviso
       setInvioChat({
         stato: "ok",
         messaggio:
