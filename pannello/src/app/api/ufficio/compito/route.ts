@@ -13,8 +13,8 @@ export const maxDuration = 30;
 
 // I COMPITI DATI DALL'UFFICIO (Nicola, 7/12/2026). Il testo e le regole sono in @/lib/ufficio/compito
 // (provati da lib/ufficio-compito.test.mts); qui la lettura e la scrittura della coda vera.
-// Dall'8/12/2026 il compito parte anche verso n8n («28 · Compito dall'Ufficio» → «90 · Chiedi all'AD», piano
-// Max): il server dell'AD è spento per sempre. Le regole della strada sono in @/lib/ufficio/via-ad.
+// Dall'8/12/2026 il compito parte anche verso n8n («28 · Compito dall'Ufficio» → «90b · Chiedi all'AD per
+// l'Ufficio», o «90 · Chiedi all'AD» finché il 90b non è pronto; piano Max): il server dell'AD è spento per sempre. Le regole della strada sono in @/lib/ufficio/via-ad.
 
 /** GET: gli ultimi compiti dati dall'ufficio. `compiti: null` = la coda non si legge, non «nessun compito». */
 export async function GET() {

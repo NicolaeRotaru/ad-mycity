@@ -4,12 +4,14 @@
  * Il server dell'AD è spento per sempre dal 24/11 (registro dei fatti, `ad.uso-e-crediti`): la coda `lavori`
  * non la prende più nessuno, e un compito dato dall'ufficio aspettava due giorni e poi veniva chiuso senza
  * essere fatto. La strada viva è «90 · Chiedi all'AD», la routine sul piano Max che n8n chiama quando serve l'IA.
+ * Per i compiti dell'Ufficio c'è il gemello «90b · Chiedi all'AD per l'Ufficio», con la routine che usa i senior
+ * e legge il database (Nicola, 8/12: «A»): il 28 lo chiama quando è pronto, altrimenti resta sul 90.
  *
  * Il giro di un compito:
  *   1. il Pannello scrive la riga nella coda (la traccia, e l'omino che si muove sulla mappa);
  *   2. la manda al flusso n8n «28 · Compito dall'Ufficio», col segreto N8N_COMPITI_SEGRETO nell'intestazione;
  *   3. n8n risponde subito «preso», e la riga passa «in corso»;
- *   4. n8n chiede all'AD (fino a 15 minuti), poi richiama POST /api/ufficio/compito/esito con lo stesso segreto;
+ *   4. n8n chiede all'AD (fino a 30 minuti col 90b, 15 col 90), poi richiama POST /api/ufficio/compito/esito con lo stesso segreto;
  *   5. la riga diventa «fatto» o «errore», con la risposta dell'AD.
  *
  * Senza il segreto la strada non esiste e il compito resta nella coda come prima: niente parte a metà.
@@ -131,4 +133,4 @@ function taglia(s: string): string {
 }
 
 /** La nota che sta nella riga mentre l'AD lavora: la pagina la mostra sotto il compito. */
-export const NOTA_IN_CORSO = "L'AD ci sta lavorando sul tuo piano Max, passando da n8n. La risposta arriva qui, di solito in pochi minuti e al massimo in 15.";
+export const NOTA_IN_CORSO = "L'AD ci sta lavorando sul tuo piano Max, passando da n8n. La risposta arriva qui, di solito in pochi minuti e al massimo in mezz'ora.";
