@@ -8,6 +8,10 @@ fonte: AD digitale (giro, cervello/giro.md)
 >
 > Prima restavano fermi: il server che li eseguiva è spento dal 24/11. Adesso il Pannello lo passa a n8n, n8n lo fa fare all'AD sul piano Max e la risposta torna nell'ufficio. Si accende quando unisci le due modifiche, metti il segreto su Vercel e carichi il flusso 28 su n8n.
 
+> 🛒 **2026-12-08 13:20 — Nel pannello del venditore adesso c'è un abbonamento solo.**
+>
+> Nicola ha unito la modifica del sito l'8/12 alle 13:09. Il venditore vede un solo abbonamento, quello da 100 euro al mese col primo mese gratis, al posto dei tre di prima (100, 200 e 300 euro). Si iscrive con email e password più le spunte di legge: la partita IVA e gli altri dati li mette dopo. Un negozio senza nome e senza posizione non si può approvare. Il resto del listino (preventivi, cassa, i tre prodotti di SDG) si fa dal 9/12.
+
 > 🎬 **2026-12-06 13:10 — Tropico: 5 contenuti di dicembre senza audio aspettano il tuo sì su Telegram.**
 >
 > Sono 2 storie mute, 1 reel muto e 2 caroselli, dal 6 al 16 dicembre. La storia del quiz esce oggi alle 19:00, ma solo se la approvi prima. Insieme sono pronti 5 contenuti muti per la campagna di gennaio di MyCity. Quelli aspettano il tuo sì al copione della versione 3.

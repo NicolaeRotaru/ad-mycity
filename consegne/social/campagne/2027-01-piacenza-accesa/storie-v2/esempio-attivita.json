@@ -1,0 +1,30 @@
+{
+  "nota": "ESEMPIO dello standard «da bottega vera» per un'attività che aderisce a MyCity (Nicola, 8/12/2026: «questa qualità del contenuto voglio crearla per ogni azienda che aderisce»). Stesso stampo delle storie di MyCity, con i colori e il nome dell'attività e le domande dei SUOI clienti. Nome, colori e fatti qui sono di prova: per un'attività vera si leggono dal suo file cliente (marchio.mjs) e dal registro dei fatti, e le clip AI lasciano il posto alle riprese fatte sul posto.",
+  "materiale": "../video-sponsorizzato/clip-vere-2026-12-05",
+  "lento": 0.8,
+  "colori": { "senape": "#E9C46A", "cotto": "#2F6B57", "panna": "#FAF6EE", "ink": "#1F2A2A" },
+  "marchio": "La tua <b>bottega</b>",
+  "musica": { "caldo": "../../../../../creativi/studio-social/musica-vera/caldo.mp3" },
+  "adesivo": "link alla pagina dell'attività su MyCity, testo «Ordina qui».",
+  "storie": [
+    {
+      "id": "esempio-dal-banco-01", "giorno": "esempio", "ora": "19:30", "durata": 12,
+      "titolo": "ESEMPIO · Dal banco n. 1 · Il pane di domattina, lo prenoto stasera?",
+      "rubrica": "Dal banco · n. 1",
+      "domanda": "Il pane di domattina, lo prenoto stasera?",
+      "risposta": "Sì, dal telefono.",
+      "sotto": "Te lo portano dalle 7:30, o lo ritiri al banco.",
+      "prova": { "frase": "Ritiro al banco: <em>gratis</em>." },
+      "invito": "Ordina su <b>MyCity</b> ↓", "invito_sotto": "Il link è nella bio.",
+      "etichetta_ai": "Video creato con l'AI",
+      "clip": [
+        { "nome": "banco/vincitrice.mp4", "da": 0.3, "durata": 2.4, "taglio": "basso", "zoom": 1.16 },
+        { "nome": "bottega/vincitrice.mp4", "da": 0.1, "durata": 4.0, "taglio": "basso" },
+        { "nome": "serranda-sale/vincitrice.mp4", "da": 0.4, "durata": 2.6 },
+        { "fermo": true, "durata": 3.0 }
+      ],
+      "musica": { "umore": "caldo", "da": 10 },
+      "da_confermare": ["È un esempio: nessuna attività vera, nessun orario vero. Fasce dalle 7:30: consegna.fasce-orarie; ritiro gratis: ritiro.in-negozio."]
+    }
+  ]
+}

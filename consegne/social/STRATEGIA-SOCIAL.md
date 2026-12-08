@@ -22,7 +22,7 @@ Esempio: il 10 dicembre MyCity pubblica il reel «Ti presentiamo Pane Quotidiano
 - Niente esce senza il tuo via. Pubblicare resta una tua firma.
 
 ## Cosa devi fare
-- **Aprire o confermare i sei profili**, tre per marchio. Per MyCity ho proposto `@mycity.piacenza`.
+- **Aprire o confermare i sei profili**, tre per marchio. Per MyCity sono aperti dall'8/12/2026: Instagram `mycity.pc`, TikTok `@mycity054`, Facebook «mycity».
 - **Mettere la chiave dell'AI Gateway** per le foto realistiche. Senza la chiave, gli sfondi sono disegni.
 - **Chiedere al titolare di Pane Quotidiano** se va bene nominarlo nei 3 pezzi che parlano di lui (10, 17 e 28 dicembre).
 - **Guardare la prima settimana** e dirmi sì, no o cosa cambiare.

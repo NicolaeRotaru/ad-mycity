@@ -37,3 +37,23 @@ quando fermarsi. Qui resta solo il confine: questa skill porta i colori del clie
 il livello Premium (foto realistiche in almeno metà dei pezzi, 2 reel eroe con voce a settimana, collaudo indipendente) lo
 misura `creativi/studio-social/controlla-premium.mjs`, che diventa rosso se lo standard non c'è.
 Quanto ne prendono Base e Business lo decide Nicola: finché non lo dice, non si promette ai clienti Base e Business.
+*(Superato l'8/12/2026: vedi la sezione qui sotto. Dal 05/12 le fasce sono due, `pricing.abbonamento`.)*
+
+## Lo standard «da bottega vera», per ogni attività che aderisce (Nicola, 8/12/2026 verso le 01:30)
+«Questa qualità del contenuto voglio crearla per ogni azienda che aderisce a MyCity.» La qualità è la stessa per la versione
+gratis e per l'abbonamento: cambia solo la quantità (gratis: una storia al giorno, 15 contenuti, 30 foto e 10 video al mese;
+abbonamento: quanto dice il fatto `pricing.abbonamento`). Fatto `social.qualita-bottega-vera`. «Da bottega vera» vuol dire che il pezzo sembra girato dentro
+quella bottega, non un volantino fatto al computer. Ogni pezzo ha cinque cose:
+1. **Si muove dal primo secondo.** Prima scelta la ripresa fatta sul posto (le 30 foto e i 10 video al mese si girano con la
+   lista delle tre riprese della skill `video-virali`, sezione 3); la clip AI solo dove il vero manca, con l'etichetta.
+2. **La domanda dei suoi clienti, con le loro parole**, in prima persona, scritta già al primo fotogramma
+   (esempio: «Il pane di domattina, lo prenoto stasera?»). Al massimo 8 parole.
+3. **La risposta corta col fatto vero**: un orario, un prodotto, «ritiro al banco gratis». Mai un prezzo inventato.
+4. **Una prova da guardare**: la foto vera del prodotto, la pagina dell'attività su MyCity, un fatto col suo metro.
+5. **Un solo gesto alla fine**: «Ordina su MyCity ↓» o «Scrivi al negozio». I clienti restano suoi.
+Regole di forma: mai più di 14 parole a schermo insieme; `controlla-reel.mjs` verde sui video; collaudo di qualcuno che non
+li ha fatti; nome e volti solo col consenso scritto; l'anteprima la approva il titolare prima che esca.
+**Lo stampo** è quello delle storie di MyCity: `creativi/studio-social/storie-v2/` (`storia.html` + `rendi-storie.mjs`,
+`carosello.html` + `rendi-carosello.mjs`). Nel file JSON si mettono `colori` (senape, cotto, panna, ink: dal file cliente di
+`marchio.mjs`) e `marchio` (il nome dell'attività): l'esempio pronto è
+`consegne/social/campagne/2027-01-piacenza-accesa/storie-v2/esempio-attivita.json`. Le storie di MyCity sono `a-serranda-giu.json`.
