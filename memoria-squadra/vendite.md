@@ -8,6 +8,7 @@ reparto: vendite
 > Formato: AAAA-MM-GG · contesto · cosa ha funzionato o no · numero · lezione · #tag
 
 ## Esiti
+- 2026-12-07 12:43 · 30 schede di negozi di alimentari dalla fila del venditore, 7/12 · V4 C5 A5 K5 I2 M4 E4 (media 4.14) · atteso la nota del lunedì regge e le schede la confermano → reale la mappa libera mette 3 non alimentari su 30 fra il cibo; la nota del lunedì ha sbagliato la Torrefazione Pelizzeni e usa ancora i prezzi vecchi · #prospezione
 - 2026-12-03 23:29 · Controllo dei fogli della visita, terzo collaudo su un foglio vero di frutta e verdura · V3 C2 A3 K2 I3 M3 E3 (media 2.71) · atteso il controllo prende le promesse fuori listino nei fogli nuovi → reale ne prende 2 su 33 e segnala 5 frasi giuste: fermo al terzo rosso, sceglie Nicola fra restringi, semplifica o continua · #squadra-conquista-negozi
 - 2026-12-03 22:39 · Capofila della nuova squadra conquista negozi; kit di giugno ripulito dai fatti scaduti · V3 C3 A4 K3 I3 M4 E3 (media 3.29) · atteso kit del capofila allineato al registro dei fatti → reale il collaudo ha trovato bando di luglio, garanzia 72 ore e 10-15% nel kit: tolti, rimando al registro e controllo kit-visita-check · #squadra-conquista-negozi
 - 2026-12-01 23:08 · Lista clienti da visitare rifatta per l'inserimento di massa (MyCity gratis) · V4 C5 A4 K5 I3 M4 E4 (media 4.14) · atteso più attività in lista, priorità per giro → reale N8N#47 pronta, 41 prove verdi; numeri veri al primo giro del flusso 16 · #inserimento-massa

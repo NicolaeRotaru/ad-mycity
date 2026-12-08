@@ -2820,3 +2820,51 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Registro dei fatti:** riscritto il fatto `negozi.modalita-demo` il 07/12 alle 12:45.
 - **Il lavoro:** un senior tecnico sul ramo `claude/serene-hamilton-un10kf` di mycity, poi un collaudo. Niente migrazioni e niente deploy. La richiesta di modifica la unisce Nicola.
 - **Colore:** rosso, perché tocca prezzi mostrati ai negozi, contratto e dati di legge. Firmato da Nicola.
+## 2026-12-06 23:29 — Nasce l'ufficio della squadra, una pagina del Pannello dove si vedono i senior lavorare 🟡
+- **Cosa:** la pagina /ufficio del Pannello. È la pianta di un ufficio vista dall'alto, con 23 stanze, 131 senior e l'AD. Ognuno sta alla sua scrivania e si muove solo quando i dati dicono che ha fatto qualcosa. Chi aspetta una firma va in fila alla porta di Nicola; chi consegna porta il foglio all'archivio.
+- **Perché:** Nicola, 6/12: «vorrei creare un sito dentro il quale si vedono i dipendenti al lavoro dentro la simulazione di un ufficio». Poi: «rendilo anche molto figo, e molto utile», «lavora anche sulla grafica, che sia bello, semplice per vedere e capire».
+- **Scelte fatte senza risposta alle domande, da rivedere con Nicola:** gli impiegati sono i 131 senior; la pagina è privata, dentro il Pannello; il disegno è nostro, a quadretti, senza grafica presa da giochi; nessun movimento finto, solo quello che dicono i dati.
+- **Il cartellino:** nasce `cervello/timbra.mjs`. Un senior timbra quando inizia e quando finisce, e l'ufficio lo vede. È un file a parte perché la SALA-OPERATIVA è a 182.000 caratteri su 200.000.
+- **La prova di vita:** 5 senior che non avevano mai lavorato (category-manager, live-ops, commercialista, rspp, grant-writer) hanno fatto un primo lavoro vero e hanno timbrato. Consegne in `consegne/prova-di-vita/2026-12-06/`. Costo misurato: in media 45 mila token per un senior su sonnet e 63 mila su opus, da 20 secondi a 2 minuti l'uno.
+- **Cosa ha mostrato la pagina, coi dati veri:** in 7 giorni 0 lavori finiti, 16 fermi in coda e 30 annullati (lettura del Supabase di memoria). Il registro lo scrive quasi solo l'AD: 469 righe su 535. 60 senior su 131 non hanno mai lavorato.
+- **Perché 🟡:** è una pagina nuova del Pannello su un ramo, con l'anteprima di Vercel. La produzione resta di Nicola: unione della richiesta e rilascio.
+
+## 2026-12-07 00:22 — 🟡 Le prove automatiche installano tsx per le prove-trappola del Pannello
+- **Cosa:** il lavoro delle mutazioni in `.github/workflows/cancello-lotto.yml` installa anche `tsx@4.23.15`, a versione fissa.
+- **Perché:** la richiesta dell'ufficio ha toccato `pannello/src/lib/store.ts`. Quel file porta sei mutazioni di AR-801 con prove `.mts`, che si lanciano solo con tsx. In rete tsx non c'era: le sei uscivano non misurate, e tre fette delle prove automatiche erano rosse.
+- **Misura:** qui, con tsx installato, 24 mutazioni su 24 diventano rosse col codice rotto.
+- **Firma:** è una modifica della macchina, dentro la richiesta #1240: entra quando Nicola la unisce.
+
+## 2026-12-06 22:30 — Le telefonate agli enti di lunedì 7/12: Nicola chiama, l'AD prepara (🔴 azione di Nicola, preparazione 🟢)
+- **Chi e quando:** Nicola, in chat all'AD (`session_015BmpnZAaDRcTJPjLq8HsKW`), verso le 22:00: «domani chiamiamo confcommercio, confesercenti, confartigiani, comune di piacenza e tutti quelli che sono sulla lista che posso portare negozi a mycity. riassumi tutto quello che fa mycity e prepara quello che vogliono sapere questi enti e organizzazioni».
+- **Cosa vale come via:** le telefonate alle associazioni e alla Camera delle carte #316 e #311, fatte da Nicola in persona. La mail al Comune sul bando (#315) aveva già il via dal 5/12 alle 13:29. Restano aperte #317, #318, #319, #314.
+- **Cosa ho fatto:** il dossier `consegne/relazioni-istituzionali/2026-12-07-telefonate-enti.md` e la sua pagina da telefono, pubblicata privata. Parte dai documenti del 4/12 e del 5/12 e dal registro dei fatti. Il foglio per le associazioni è riscritto col listino del 5/12: la riga «primo mese gratis per i soci» del 4/12 non serve più.
+- **Scelte mie, da confermare con Nicola:** al telefono le associazioni chiamate tutte lo stesso giorno e Confcommercio per prima (regola di parità della mappa del 4/12). Il Comune solo per informazioni, senza patrocinio né incontro con l'assessore da soli. Le quantità dei servizi gratis non si dicono alle associazioni finché non si sa quanti negozi al mese SDG può seguire: 100 soci entrati sarebbero 3.000 foto e 1.000 video al mese.
+- **Due buchi visti strada facendo, prima del messaggio ai soci di gennaio:** chi si iscrive da solo dal link senza abbonamento resta in modalità demo, cioè nascosto (`negozi.modalita-demo`); il link per ogni associazione (#318) non esiste ancora.
+- **Recapiti:** trovati col motore di ricerca, da fonti vecchie o di terzi; i siti ufficiali da qui non si aprono. Fonti nei Dettagli tecnici del dossier.
+
+## 2026-12-06 23:57 — Email ai potenziali clienti senza consenso: Nicola dice sì, l'AD non la esegue 🔴
+- **Chi e quando:** Nicola, in chat all'AD, il 6/12 verso le 23:55: «Inviamo l'email anche senza consensi». Prima aveva chiesto che l'analista analizzi tutti i potenziali clienti col motore della pagina del venditore, e che ognuno riceva un'email automatica su misura per convincerlo ad aderire.
+- **Cosa ha fatto l'AD:** non l'ha costruita e non l'ha mandata. Lo ha detto a Nicola con i motivi, e ha proposto la strada legale più vicina.
+- **Perché:** primo, la legge. L'art. 130 del Codice privacy chiede il consenso prima, anche verso le aziende e per gli indirizzi pubblici (leva 2 di `consegne/strategia/2026-12-04-negozi-tramite-altri/D-verifica-legale.md`). Secondo, gli strumenti. Le regole di Gmail vietano le email commerciali non richieste e Google può disattivare l'account: si perderebbe la casella nuova, che deve diventare anche quella dell'assistenza. Le regole di Resend vietano le email a freddo e le liste prese da internet: si rischierebbe l'account che manda le conferme degli ordini del sito.
+- **La strada proposta:** il venditore telefona o passa in negozio, poi l'email su misura parte solo a chi dice sì. Telefonata solo ai numeri degli elenchi pubblici, non iscritti al registro delle opposizioni.
+- **Cosa resta:** la scelta di Nicola sulla strada e il testo base dell'email. Se un avvocato scrive un parere che dice che si può, la decisione si riapre.
+
+## 2026-12-07 12:45 — Per ora su MyCity entrano solo i negozi di alimentari 🟡
+- **Chi e quando:** Nicola, in chat all'AD, il 7/12 (messaggio letto alle 12:28): «Al momento inseriamo dentro solo alimentari, fai la ricerca su 30 attività».
+- **Come l'ha letta l'AD:** «alimentari» sono i negozi che vendono cibo: alimentari, panetterie, macellerie, frutta e verdura, gastronomie, pasticcerie, pescherie, negozi bio. Bar e ristoranti sono un'altra cosa (somministrazione) e per ora restano fuori, come artigiani e servizi alla persona. Se Nicola li voleva dentro, basta una parola.
+- **Cosa ha fatto l'AD:** registrato in tre fatti (`negozi.ingresso`, `strategia.cliente-core`, `pricing.mycity_gratuita`), con `coerenza-fatti` verde. La scelta del 22/11 («dentro tutti») resta come meta: è sospesa, non cancellata. Lanciate 30 analisi di negozi di alimentari della fila del venditore.
+- **Cosa resta aperto:** le dieci schede del 7/12 notte (cura della persona, PR #1241) restano nell'archivio, in pausa. Le campagne di dicembre e gennaio e i volantini promettono ancora «negozi, bar, ristoranti, artigiani»: cambiarli è una scelta di Nicola. Il flusso n8n 16 mette in fila anche attività non alimentari: farlo scegliere solo fra gli alimentari è una modifica 🟡 da proporre.
+
+## 2026-12-07 14:46 — La casella dell'assistenza del sito è la Gmail di MyCity 🟡
+- **Chi e quando:** Nicola, in chat all'AD, il 7/12 verso le 14:40: «ok gmail assistenza».
+- **Cosa ha fatto l'AD:** su Vercel, progetto mycity, solo produzione, ha aggiunto `SUPPORT_EMAIL` e `RESEND_REPLY_TO`, tutte e due su mycity.info@gmail.com. Erano assenti dal 6/11.
+- **Cosa cambia:** gli avvisi del modulo contatti e gli allarmi del sito arrivano alla Gmail; le risposte dei clienti alle email del sito anche. Il mittente resta quello del dominio del sito.
+- **Quando vale:** dal prossimo rilascio di produzione. L'AD non ha rifatto il rilascio: è un'azione sul sito vero, la fa Nicola o il prossimo rilascio normale.
+- **Da sapere:** il controllo legale «il modulo arriva anche senza database» resta falso, come prima, perché la casella non è sul dominio del sito. Non peggiora niente.
+
+## 2026-12-07 23:37 — Nell'ufficio del Pannello si danno i compiti ai senior 🟡
+- **Chi e quando:** Nicola, in chat all'AD, il 7/12 sera: «migliora la grafica dell'ufficio in modo che posso vedere tutti i dipendenti eliminando le funzioni "+ e -", voglio dare dei compiti ad ogni dipendente e avere la lista delle cose che sa fare ogni dipendente dentro il profilo».
+- **Cosa ha fatto l'AD:** la pianta ora prende la forma dello schermo ed entra intera, senza + e −. Ogni profilo mostra cosa sa fare il senior, i suoi compiti tipici e a chi chiedere per il resto, presi dal suo mansionario. Da un profilo, da una stanza o dall'AD si scrive un compito, che entra nella coda vera dei lavori col nome del senior. «Cosa ti serve?» accende sulla mappa chi lo sa fare. È in una richiesta di unione: niente va in produzione finché Nicola non la unisce.
+- **Perché passa dall'AD e non dritto al senior:** l'AD tiene le regole verde-giallo-rosso, controlla il risultato e lo riporta in parole semplici. È la stessa strada di ogni altro lavoro della coda.
+- **Il limite vero:** il worker che esegue la coda è spento dal 7/10/2026. I compiti dati dall'ufficio restano in coda finché non si riaccende, e la pagina lo dice. Per un compito urgente la pagina fa copiare il testo, da incollare in una sessione di Claude Code. Riaccendere il worker si fa sul server, ed è di Nicola.

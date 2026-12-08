@@ -3139,6 +3139,15 @@ Rispondi in italiano, in modo concreto e operativo. Se ti servono dati che non v
             </div>
           </div>
           <div className="ml-auto flex items-center gap-2">
+            {/* L'ufficio della squadra (6/12/2026): i senior al lavoro, visti dall'alto. */}
+            <a
+              href="/ufficio"
+              className="inline-flex items-center rounded-xl px-2.5 h-9 text-[13px] font-medium transition hover:bg-black/[0.04]"
+              style={{ color: "var(--text-muted)" }}
+              title="L'ufficio della squadra"
+            >
+              Ufficio
+            </a>
             <ThemeToggle />
             <Aggiornato dataDato={datiAl} at={datiAggiornatiAt} className="hidden sm:inline-flex" />
             {/* Mobile: solo il pallino di stato Worker/AD (la pill piena è sm+). (bug #9) */}
