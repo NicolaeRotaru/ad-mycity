@@ -1,28 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-08 16:38",
+  "aggiornato": "2026-12-08 16:58",
   "scansioni": [
-    {
-      "quando": "2026-10-11 04:49",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/apprendimento-guardiano.mjs": "b8f832a67ac0",
-        "cervello/documenti-di-governo.mjs": "ecab81e3d95c",
-        "cervello/errore-motore.mjs": "9971410e7263",
-        "cervello/lib-sensori-verdetto.mjs": "4ba52d695fbe",
-        "cervello/retry-policy.mjs": "38d4fb7a9831",
-        "cervello/scadenzario-check.mjs": "d0bf1a0f59a6",
-        "cervello/stampo-check.mjs": "c342a25311db",
-        "cervello/stampo-metro.mjs": "794bd6725b1a"
-      }
-    },
     {
       "quando": "2026-10-11 07:37",
       "casa": "macchina",
@@ -7681,6 +7660,23 @@
       "nota": "",
       "file": {
         ".claude/skills/scheda-da-foto/SKILL.md": "a59f646aa606"
+      }
+    },
+    {
+      "quando": "2026-12-08 16:58",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "Una riga nella mappa: consegne/sessioni/ va a business (9 passaggi su negozi, preventivi, listino, vetrina). Sposta 4 file su 1374 dal non classificato; quota macchina 43% contro soglia 70%: il freno non si indebolisce. Tetto non toccato.",
+      "file": {
+        "cervello/allocazione-check.mjs": "b3a37f367aee",
+        "cervello/kit-visita-check.mjs": "ab4672f986a3",
+        "cervello/listino-registro.mjs": "26ec1be9366f",
+        "cervello/scheda-cliente.mjs": "5cb7a9db07cf"
       }
     }
   ]
