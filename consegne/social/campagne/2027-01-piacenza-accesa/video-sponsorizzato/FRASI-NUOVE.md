@@ -23,9 +23,9 @@ Esempio: un fornaio di 56 anni guarda il reel alle 21, dopo undici ore di negozi
 
 ## Cosa devi fare
 Tre scelte, una riga ciascuna:
-1. Il copione nuovo qui sotto va bene?
-2. «Ti risponde Nicola»: sì solo se rispondi tu, di persona, a ogni messaggio ENTRO. Se no diventa «ti rispondiamo noi».
-3. Dire nel reel «anche dei clienti di sempre»: gli esperti, cinque su cinque col giudice, dicono di sì.
+- Il copione nuovo qui sotto va bene?
+- «Ti risponde Nicola»: sì solo se rispondi tu, di persona, a ogni messaggio ENTRO. Se no diventa «ti rispondiamo noi».
+- Dire nel reel «anche dei clienti di sempre»: gli esperti, cinque su cinque col giudice, dicono di sì.
 
 ## Cosa non ho verificato
 - La durata vera: 79 parole fanno circa 29 secondi, ma si sa solo con la voce registrata. Se supera i 30 secondi, «Entrare non costa niente» resta solo scritto a schermo.
@@ -69,13 +69,17 @@ Tre scelte, una riga ciascuna:
 - **Il paragone col 30% delle app di consegna:** aspetta il tuo via e quello del legale. Non è nel copione.
 
 ## Il testo dell'inserzione, allineato
-**Testo principale:**
-> Hai un negozio a Piacenza? Il 6 gennaio le luci di Natale si spengono, ma la tua serranda si alza lo stesso.
-> Su MyCity entrare non costa niente: se non vendi, non paghi. Se vendi, il 10% su ogni ordine MyCity, anche dei clienti di sempre. Pagina e consegne le facciamo noi, e i clienti restano tuoi.
-> Scrivi la parola ENTRO: ti risponde Nicola.
+Da copiare così com'è nell'inserzione. Dice le stesse cose del copione, con le stesse parole.
 
-**Titolo:** La tua vetrina resta accesa.
-**Pulsante:** «Invia messaggio», con ENTRO già scritto.
+```
+Testo principale:
+Hai un negozio a Piacenza? Il 6 gennaio le luci di Natale si spengono, ma la tua serranda si alza lo stesso.
+Su MyCity entrare non costa niente: se non vendi, non paghi. Se vendi, il 10% su ogni ordine MyCity, anche dei clienti di sempre. Pagina e consegne le facciamo noi, e i clienti restano tuoi.
+Scrivi la parola ENTRO: ti risponde Nicola.
+
+Titolo: La tua vetrina resta accesa.
+Pulsante: «Invia messaggio», con ENTRO già scritto.
+```
 
 ## Dopo il tuo sì
 1. Voce nuova con lo standard firmato: la voce A di ElevenLabs, letta d'un fiato, poi rifinita. Costa pochi centesimi.

@@ -14,7 +14,7 @@ colore: rosso (la spesa della pubblicità e il via sono di Nicola e del titolare
 
 ## In parole semplici
 Questa è la pubblicità che hai chiesto stasera, al posto del reel da profilo: un filmato con le scene in movimento, fatto per essere sponsorizzato.
-La storia è «Il lunedì diventa venerdì». Per esempio: si apre su una via del centro bagnata, con le serrande abbassate e la scritta «Lunedì sera. Tutto CHIUSO?»; due secondi dopo l'ingresso vero del Tropico si accende: «Non al TROPICO!».
+La storia: nelle feste il Tropico apre anche il primo giorno della settimana, quando il resto del centro dorme. Per esempio: si parte da una strada buia e bagnata, e dopo due secondi si illumina la porta del locale.
 Le scene senza un luogo vero (la via e le luci di festa) sono fatte con l'AI, e lo spot lo dice con una scritta. I piatti sono tutti foto vere del locale.
 La scena degli amici di spalle non c'è più: a piena risoluzione un ragazzo girava il profilo e le mani avevano le dita fuse. L'ha trovato il revisore, io l'avevo mancato.
 
@@ -43,7 +43,7 @@ Lo spot è costato 1,19 dollari di noleggio della scheda, sui 5 che avevi firmat
 | 0,00–2,43 s | Una via del centro, sera di pioggia, serrande abbassate | AI (immagine e movimento) | Lunedì sera. Tutto CHIUSO? |
 | 2,43–4,57 s | L'ingresso vero del Tropico che si accende | foto vera, mossa dall'AI | Non al TROPICO! |
 | 4,57–6,70 s | Festoni e lucine di festa che ondeggiano | AI (immagine e movimento) | Per le feste aperti anche il LUNEDÌ |
-| 6,70–8,30 s | La parrillada col vapore | foto vera, mossa dall'AI | Il lunedì diventa VENERDÌ |
+| 6,70–8,30 s | La parrillada col vapore | foto vera, animata | Il lunedì diventa VENERDÌ |
 | 8,30–9,37 s | Le fajitas | foto vera, zoom lento | Lunedì 7 · 14 · 21 · 28 dicembre |
 | 9,37–10,97 s | I camarones | foto vera, zoom lento | (la scritta delle date resta) |
 | 10,97–14,17 s | Chiusura | foto vera dell'ingresso, scurita | Prenota il tavolo · 0523 335932 · Aperti anche il lunedì 7, 14, 21 e 28 dicembre · Via Mazzini 77/A |
@@ -77,7 +77,7 @@ Prenota il tavolo: 0523 335932
 **Descrizione:** `Aperti anche il lunedì delle feste`
 **Pulsante:** `Chiama ora`, sul numero 0523 335932. Il numero WhatsApp giusto non ce l'abbiamo ancora.
 
-**TikTok (testo sopra il video)**
+**Per TikTok, la scritta sopra il filmato**
 ```
 Lunedì chiuso? Non al Tropico 🌮 Aperti anche il lunedì 7, 14, 21 e 28 dicembre. Prenota: 0523 335932 #piacenza
 ```

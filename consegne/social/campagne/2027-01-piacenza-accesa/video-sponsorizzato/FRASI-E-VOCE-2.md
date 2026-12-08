@@ -23,7 +23,7 @@ Sulla voce un direttore ha misurato la registrazione di oggi, sillaba per sillab
 
 ## Cosa cambia per te
 - **Il titolare si riconosce subito.** Il gennaio senza clienti lo conosce. Basta nominarlo.
-- **La promessa è vicina: in bici.** Le consegne le facciamo noi, in bici. Glovo e Amazon non possono dirlo.
+- **La promessa è vicina: in bici.** Glovo e Amazon non possono dirlo.
 - **Scrivere non fa paura.** Sotto la chiamata compare una riga piccola che lo dice, per più di 2 secondi.
 - **Il prezzo resta onesto.** Il dieci per cento vale anche sui clienti che aveva già, e il video lo dice chiaro. Nessuno potrà dire dopo che non l'aveva capito.
 - Un esempio: la parrucchiera chiusa il lunedì. Col copione di oggi «se lo salva e se ne dimentica». Col nuovo pensa «se intanto mi comprano lo shampoo, una parola la scrivo».
@@ -31,7 +31,7 @@ Sulla voce un direttore ha misurato la registrazione di oggi, sillaba per sillab
 ## Cosa devi fare
 - **Leggi il copione qui sotto.** Rispondi «sì», oppure correggi la riga che non ti torna.
 - **Le tre conferme (risposte di Nicola, 5/12 sera):**
-   - le consegne in bici «la facciamo»: la frase è «Le consegne le facciamo noi, in bici»;
+   - le consegne in bici «la facciamo»: la frase giusta è quella della riga 6 della tabella qui sotto;
    - a ENTRO non risponde Nicola: la frase è «Ti rispondiamo noi». Risponde una risposta automatica di Instagram, col primo messaggio preparato da me; i seguiti li prepara la macchina e tu li approvi. Il testo è in `RISPOSTA-ENTRO.md`;
    - «Scrivere non ti impegna»: regge. Hai scelto che un negozio senza abbonamento si vede, vende e paga solo il 10% sul venduto.
 - **Il copione corto è pronto (6/12, dopo il tuo «crea il video»).** Tre frasi non si dicono più e restano solo scritte: sono nella sezione «Il copione corto», qui sotto. Il freno lo stima 29,35 secondi, sotto il tetto di 29,5.

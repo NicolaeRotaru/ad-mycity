@@ -1,62 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-06 23:56",
+  "aggiornato": "2026-12-08 16:35",
   "scansioni": [
-    {
-      "quando": "2026-10-10 09:17",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/lib-sensori-verdetto.mjs": "4ba52d695fbe"
-      }
-    },
-    {
-      "quando": "2026-10-11 01:35",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/apprendimento-guardiano.mjs": "b8f832a67ac0",
-        "cervello/documenti-di-governo.mjs": "f32d932162fb",
-        "cervello/errore-motore.mjs": "9971410e7263",
-        "cervello/lib-sensori-verdetto.mjs": "4ba52d695fbe",
-        "cervello/retry-policy.mjs": "38d4fb7a9831",
-        "cervello/stampo-check.mjs": "efaf158af6ca",
-        "cervello/stampo-metro.mjs": "0f8f9013d620"
-      }
-    },
-    {
-      "quando": "2026-10-11 02:15",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/apprendimento-guardiano.mjs": "b8f832a67ac0",
-        "cervello/documenti-di-governo.mjs": "ecab81e3d95c",
-        "cervello/errore-motore.mjs": "9971410e7263",
-        "cervello/lib-sensori-verdetto.mjs": "4ba52d695fbe",
-        "cervello/retry-policy.mjs": "38d4fb7a9831",
-        "cervello/scadenzario-check.mjs": "0876b0e454a7",
-        "cervello/stampo-check.mjs": "5fcf5a3360af",
-        "cervello/stampo-metro.mjs": "3b84dc86b882"
-      }
-    },
     {
       "quando": "2026-10-11 02:24",
       "casa": "macchina",
@@ -7713,6 +7658,51 @@
         "pannello/src/lib/store.ts": "7ae6c7aee9a3",
         "pannello/src/lib/ufficio/pianta.ts": "3104d76e2bcf",
         "pannello/src/lib/ufficio/stato.ts": "e2f3ebbd75ed"
+      }
+    },
+    {
+      "quando": "2026-12-08 16:35",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/durata-copione.mjs": "cd2e62f91e66",
+        "cervello/ora-non-futura.mjs": "b5bc3d817b1a",
+        "cervello/si-capisce.mjs": "3d2ee279efca"
+      }
+    },
+    {
+      "quando": "2026-12-08 16:35",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/montatore-video.md": "7a40c83c9f99"
+      }
+    },
+    {
+      "quando": "2026-12-08 16:35",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/contenuti-premium/SKILL.md": "a2fad3fb1526",
+        ".claude/skills/video-virali/SKILL.md": "5fb5a34a3fec"
       }
     }
   ]

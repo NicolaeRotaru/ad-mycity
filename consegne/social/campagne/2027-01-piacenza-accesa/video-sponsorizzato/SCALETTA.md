@@ -60,29 +60,32 @@ Se non vuoi dire «le faccio io», diventa «le facciamo noi». Mettere la tua f
 ## Il testo dell'inserzione
 Allineato al copione nuovo il 2026-12-05 17:40 (Nicola ha firmato le frasi nuove verso le 17:15, vedi `FRASI-NUOVE.md`). Il testo di prima diceva «paghi il 10% solo su quello che vendi con noi»: si capiva «solo sui clienti nuovi», ed è falso.
 
-**Testo principale:**
-> Hai un negozio a Piacenza? Il 6 gennaio le luci di Natale si spengono, ma la tua serranda si alza lo stesso.
-> Su MyCity entrare non costa niente: se non vendi, non paghi. Se vendi, il 10% su ogni ordine MyCity, anche dei clienti di sempre. Pagina e consegne le facciamo noi, e i clienti restano tuoi.
-> Scrivi la parola ENTRO: ti rispondiamo noi.
+Da copiare così com'è nell'inserzione:
 
-**Titolo:** La tua vetrina resta accesa.
+```
+Testo principale:
+Hai un negozio a Piacenza? Il 6 gennaio le luci di Natale si spengono, ma la tua serranda si alza lo stesso.
+Su MyCity entrare non costa niente: se non vendi, non paghi. Se vendi, il 10% su ogni ordine MyCity, anche dei clienti di sempre. Pagina e consegne le facciamo noi, e i clienti restano tuoi.
+Scrivi la parola ENTRO: ti rispondiamo noi.
 
-**Sotto il titolo:** Piacenza, per chi ha un negozio.
-
-**Pulsante:** «Invia messaggio», col messaggio ENTRO già scritto.
+Titolo: La tua vetrina resta accesa.
+Sotto il titolo: Piacenza, per chi ha un negozio.
+Pulsante: «Invia messaggio», col messaggio ENTRO già scritto.
+```
 
 ### Proposta col copione della seconda riunione (2026-12-05 19:50, da firmare)
 Se Nicola firma le frasi di `FRASI-E-VOCE-2.md`, il testo diventa questo. Fino ad allora vale quello sopra.
 
-**Testo principale:**
-> Hai un'attività a Piacenza? Il 6 gennaio le luci di Natale si spengono e arriva il mese vuoto. Ma la tua serranda si alza lo stesso.
-> Con MyCity ti ordinano anche a negozio chiuso. Mandi le foto: la pagina la scriviamo noi. Le consegne le facciamo noi, in bici.
-> Entrare è gratis: se non vendi, non paghi. Se vendi su MyCity, il 10%, anche dei clienti di sempre. E i clienti restano tuoi.
-> Scrivi la parola ENTRO: ti rispondiamo noi. Scrivere non ti impegna.
+```
+Testo principale:
+Hai un'attività a Piacenza? Il 6 gennaio le luci di Natale si spengono e arriva il mese vuoto. Ma la tua serranda si alza lo stesso.
+Con MyCity ti ordinano anche a negozio chiuso. Mandi le foto: la pagina la scriviamo noi. Le consegne le facciamo noi, in bici.
+Entrare è gratis: se non vendi, non paghi. Se vendi su MyCity, il 10%, anche dei clienti di sempre. E i clienti restano tuoi.
+Scrivi la parola ENTRO: ti rispondiamo noi. Scrivere non ti impegna.
 
-**Titolo:** La tua vetrina resta accesa.
-
-**Sotto il titolo:** Piacenza, per chi ha un'attività.
+Titolo: La tua vetrina resta accesa.
+Sotto il titolo: Piacenza, per chi ha un'attività.
+```
 
 **Dove si vede:** reel e storie di Instagram e di Facebook.
 
