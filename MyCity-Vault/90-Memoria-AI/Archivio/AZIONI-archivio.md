@@ -1,6 +1,6 @@
 ---
 tipo: archivio-azioni
-aggiornato: 2026-12-06 13:08
+aggiornato: 2026-12-08 15:24
 fonte: cervello/housekeeping-azioni.mjs
 ---
 
@@ -8,7 +8,7 @@ fonte: cervello/housekeeping-azioni.mjs
 
 > Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
 > del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-12-06 13:08 · 175 card totali.
+> Ultima pulizia: 2026-12-08 15:24 · 180 card totali.
 > Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
 
 ### ✅ #152 — Applica al database vero le riparazioni dei due buchi piu' grossi · ⏳ accodata 2026-08-21 20:11 · fatta 2026-08-21 21:20
@@ -4621,3 +4621,117 @@ Contenuto: `consegne/audit/2026-10-25-consumo-token.md`.
   - Insieme decidi il tetto dei clienti Premium, io dico 5, e mi dici il costo di scattiDG.
 - **Cosa cambia:** dopo il tuo sì aggiorno il preventivo sul sito, la proposta che nasce dalla foto e il registro dei fatti. Lo faccio nello stesso lavoro. Il prossimo cliente vede le quantità nuove.
 - **Se va bene:** i clienti che pagano vedono le quantità nuove da subito. Il Tropico gira sul Premium gratis, come prova (Nicola, 26/11 verso le 19:40). A gennaio ci dice cosa spostare fra le fasce, e il modello passa alla 1.1.
+
+---
+
+### ❌ #24 — Accendi la sveglia intelligence (bandi alle 7 + Telegram) · ⏳ accodata 2026-07-20 12:02 · archiviata 2026-12-08 15:25
+> ❌ 2026-12-08 15:25 — Ferma da luglio senza risposta. Il bando a cui serviva è chiuso per MyCity (`bandi.pi26.scadenza`, 30/7). Archiviata per riportare la coda sotto il tetto (Nicola, 8/12 alle 15:20, alla domanda «posso archiviare le cinque card di luglio?»: «fai il tuo lavoro»). Il piano per accenderla resta nel playbook qui sotto.
+
+**Playbook:** `consegne/intelligence/PLAYBOOK-ACCENSIONE-2026-07-20.md` (**PR #496 ✅ mergiata 17:44** — codice su main)
+
+1. Importa in n8n il workflow **n.41** (RSS bandi — file aggiornato, non più stub)
+2. Aggiungi `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` in n8n
+3. Test workflow → se ok **Active** (messaggio alle 7:00 solo se ci sono bandi)
+4. Stesso per workflow **n.31** (card Da approvare → Telegram) — sblocca le notifiche pendenti
+
+**Cosa cambia:** intelligence ti avvisa da sola su bandi e scadenze, senza chiedere in chat.
+**Se va bene:** domani mattina ricevi il riassunto bandi su Telegram; ogni nuova card 🔴 arriva subito.
+
+- **Colore:** 🔴 (chiavi Telegram + Active n8n)
+- **Reparto:** builder-automazioni / intelligence
+
+---
+
+### ❌ #15 — Definisci zona, orario e ordine minimo per la prima consegna · ⏳ accodata 2026-07-18 06:30 · archiviata 2026-12-08 15:25
+> ❌ 2026-12-08 15:25 — Superata dai fatti già registrati: il raggio è di 5 km dal negozio (`consegna.raggio`, 29/11), le fasce sono sette (`consegna.fasce-orarie`, 30/10), la consegna costa da 3 euro con la soglia dei 10 euro per negozio (`consegna.promessa`, 29/10). Archiviata per riportare la coda sotto il tetto (Nicola, 8/12 alle 15:20, alla domanda «posso archiviare le cinque card di luglio?»: «fai il tuo lavoro»).
+
+- **▶️ Pausa finita:** rinvio negozi · classe **business** · riprende con `ripresa.lavoro-operativo`
+
+**Contesto:** Bici presto operativa (settimana 21-25/7). Prima di accettare ordini dal pubblico serve definire: raggio max (es. 3 km dal centro), fasce orarie (es. 12-14 / 18-20), ordine minimo (es. €10).
+
+**Cosa decide Nicola:** 3 parametri (raggio, fascia, minimo). L'AD li imposta poi via `cervello/marketplace.mjs`.
+
+**Cosa cambia:** evita over-promise al primo cliente. Regole chiare = primo ordine evadibile senza imprevisti.
+
+**Se va bene:** parametri impostati → attivi per il lancio.
+
+**Canale:** decisione Nicola → l'AD applica 🟢
+
+---
+
+### ❌ #13 — Invia la welcome email ai 4 iscritti via Gmail · ⏳ accodata 2026-07-18 06:30 · archiviata 2026-12-08 15:25
+> ❌ 2026-12-08 15:25 — Ferma da luglio, legata a un Pane Quotidiano pronto a consegnare. Archiviata per riportare la coda sotto il tetto (Nicola, 8/12 alle 15:20, alla domanda «posso archiviare le cinque card di luglio?»: «fai il tuo lavoro»). Non è fatta: se vuoi ancora scrivere ai 4 iscritti, si riprende da qui.
+
+- **▶️ Pausa finita:** rinvio negozi — gate su PQ operativo · classe **business** · riprende con `ripresa.lavoro-operativo`
+
+**Contesto:** **4 clienti iscritti** (correzione Nicola 19/7 — non 23) non hanno mai ricevuto un messaggio da MyCity. Nessuna welcome email. Rischio: si dimenticano di noi.
+
+**Gate:** PQ deve essere pronto ad evadere ordini (conferma da Nicola). Senza PQ operativo, rimandare.
+
+**Cosa fare:** recupera le 4 email da /admin/users del Pannello → invia via Gmail BCC. Testo: `consegne/crm/welcome-email-23.md` (da adattare al numero reale 🟢 prima dell'invio).
+
+**Cosa cambia:** 4 clienti ricevono il primo messaggio → 1-2 risposte/click attesi → 1 primo ordine entro 48h.
+
+**Se va bene:** 1 ordine completato → sblocca tutto il funnel (recensioni, referral, reputazione).
+
+**Canale:** email manuale via Gmail BCC
+
+<!-- ordine-test-pq -->
+
+---
+
+### ❌ #9 — Aggiungi il burn mensile nel .env VPS per calcolare il runway · ⏳ accodata 2026-07-17 23:35 · archiviata 2026-12-08 15:25
+> ❌ 2026-12-08 15:25 — Il numero è già nel registro: 302 euro al mese (`finanza.costi_infrastruttura`, 22/8). Non so se la riga è anche nel server. Ferma da luglio, archiviata per riportare la coda sotto il tetto (Nicola, 8/12 alle 15:20, alla domanda «posso archiviare le cinque card di luglio?»: «fai il tuo lavoro»). Se il server deve calcolare i mesi di cassa, si riprende da qui.
+
+**Da aggiungere in `cervello/vps/.env` sul VPS (poi riavviare il worker):**
+
+Hai due opzioni — scegli quella che rispecchia la realtà di oggi:
+
+**A) Costi infrastruttura confermati da Nicola (20/7/2026, valore aggiornato 21/7 con dominio incluso)** — Claude 200 + Vercel 30 + Supabase 50 + VPS 20 + dominio ~2 = **302 €/m** (Render in dismissione → marketplace su Vercel):
+```
+BURN_MENSILE_EUR=302
+```
+
+**B) Burn Anno 1 proiettato** (fondatore parzialmente pagato + marketing, da vault):
+```
+BURN_MENSILE_EUR=3000
+```
+
+**Comando completo (una riga nel terminale VPS):**
+```bash
+echo "BURN_MENSILE_EUR=302" >> /opt/mycity/ad-mycity/cervello/vps/.env && sudo systemctl restart mycity-worker-chat.service
+```
+_(302 = Claude 200 + Vercel 30 + Supabase 50 + VPS 20 + dominio ~2 — fonte unica: registro-fatti.json, confermato Nicola 20/7, aggiornato 21/7; aggiorna se Vercel sale dopo migrazione marketplace)_
+
+**Cosa cambia:** il sensore smette di essere "sconosciuto" da 128 giri — calcola `runway = cassa / burn`. Oggi cassa=0€ → runway=0 mesi (critico) finché non entra liquidità. Il Pannello mostra il numero reale invece del punto interrogativo.
+
+**Se va bene:** il sensore-cassa produce risultato valido al prossimo giro; la sentinella "runway < 3 mesi" si attiva se serve.
+
+- **Colore:** 🟡 (modifica file .env sul VPS — Nicola lo fa dal terminale)
+- **Reparto:** finanza/AD
+- **Nota:** se il burn reale è diverso dai due valori sopra, indicalo tu e aggiorno.
+
+<!-- inserisci-tazzina-pq -->
+
+---
+
+### ❌ #8 — Inserisci tazzina espresso decorata su Pane Quotidiano · ⏳ accodata 2026-07-17 10:10 · aggiornata 2026-07-17 12:52 · archiviata 2026-12-08 15:25
+> ❌ 2026-12-08 15:25 — Ferma da luglio: la scelta della tazzina e del prezzo non è mai arrivata. Archiviata per riportare la coda sotto il tetto (Nicola, 8/12 alle 15:20, alla domanda «posso archiviare le cinque card di luglio?»: «fai il tuo lavoro»). Non è fatta: se Pane Quotidiano vuole ancora venderla, si riprende da qui.
+
+- **▶️ Pausa finita:** rinvio negozi · classe **business** · riprende con `ripresa.lavoro-operativo`
+
+**Prodotto:** tazzina da espresso bianca con decorazioni colorate (blu/rosso, stile decorativo italiano) — PQ vende la tazzina stessa (oggetto fisico), non il caffè.
+
+**Bloccato su:** Nicola deve dire QUALE tazzina è tra i due candidati trovati e il PREZZO:
+- Candidato 1 — Excelsa "Stile Siciliano" (set 6 tazzine ~€31)
+- Candidato 2 — Ginori 1735 "Oriente Italiano" (~€55-80 singola)
+
+**Appena Nicola risponde:**
+- Foto royalty-free già reperite, foto prodotto su sfondo bianco pronti
+- L'AD prepara la riga prodotto e la accoda via `marketplace.mjs aggiorna` per approvazione finale
+
+**Cosa cambia:** primo prodotto non-food a catalogo PQ inserito dall'AD con foto pro trovate online.
+**Se va bene:** workflow "AD inserisce prodotto per il negozio" validato, replicabile su tutta la gamma PQ.
+
+- **Colore:** 🟡
+- **Reparto:** supervisione-negozi / onboarding-negozi
