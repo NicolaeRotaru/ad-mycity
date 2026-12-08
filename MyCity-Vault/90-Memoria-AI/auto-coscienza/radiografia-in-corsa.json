@@ -1,89 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-08 21:22",
+  "aggiornato": "2026-12-08 21:44",
   "scansioni": [
-    {
-      "quando": "2026-10-17 18:16",
-      "casa": "marketplace",
-      "dimensione": "rls-database",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "riesami 1-7 della prima ondata",
-      "trovati": 2,
-      "schede": [
-        "Un cliente può scrivere da solo un reclamo già chiuso a suo favore, con un rimborso inventato che il pannello mostra come vero",
-        "Un alimento caricato da file va in vendita senza allergeni né ingredienti, e il controllo del database guarda solo gli allergeni"
-      ],
-      "nota": "Riesami 1-7 della prima ondata del sito (15-17/10/2026): registro solo i file rimasti identici dopo l'ultimo riesame che li ha guardati. Trovati = difetti che c'erano già, messi nel registro. I difetti nati dal lotto (circa 140 in sette riesami) sono stati corretti prima della consegna: referto consegne/audit/2026-10-16-prima-ondata-sito.md. I 34 file cambiati dopo il settimo riesame (correzione 7 e semplificazione del rimborso dei contanti) restano scoperti per scelta di Nicola del 17/10, «Finisci e chiudi»: collaudati da due lenti, non riesaminati. Le schede di qa-flussi (5) e privacy-legale (1) non si registrano qui: i loro file sono fra i 34.",
-      "file": {
-        "migrations/163_la_consegna_in_contanti_si_chiude_dopo_l_incasso.sql": "ff82ae2b45d9"
-      }
-    },
-    {
-      "quando": "2026-10-18 20:52",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 23,
-      "schede": [
-        "In chat il negoziante vede «Utente» al posto del nome di ogni cliente",
-        "La bacheca del fattorino promette un «Giro intelligente» di consegne vicine con «+15% efficienza» che nessuno calcola",
-        "La mappa vuota dice al fattorino di toccare «Naviga», ma in quel caso il pulsante «Naviga» non c'è mai",
-        "Il pulsante «Chat» del fattorino apre gli SMS del telefono, non una chat",
-        "Gli eventi promettono una notifica all'inizio, ma nessuna notifica parte mai",
-        "Un evento finito resta in pagina con «LIVE ORA» e «Termina 2 giorni fa»",
-        "Dopo «Partecipa» il pulsante dice «Ci sei» ma il contatore resta «0 partecipanti» fino a un minuto",
-        "Una lista vuota mostra a tutti una nota da programmatori: «futuro: pulsante Aggiungi a lista»",
-        "Nella lista, togliere un prodotto, cambiare la nota, renderla privata o eliminarla può fallire senza dire niente",
-        "«La tua spesa della settimana: prodotti che compri spesso» elenca anche cose comprate una volta sola, con un totale a prezzi vecchi",
-        "Il carrello condiviso mostra i prezzi per le quantità scelte, ma nel carrello entra meno merce senza dirlo",
-        "Nel carrello condiviso: «1 prodotto non disponibile sono stati esclusi» e «Il link condiviso e' scaduto o malformato»",
-        "Ogni profilo pubblico dice «Buyer su MyCity Piacenza», anche quello di un negoziante, e in inglese",
-        "Un negozio con tre storie compare tre volte di fila nel carosello della home",
-        "In chat, dopo ogni messaggio inviato, la tastiera del telefono si chiude",
-        "Il profilo pubblico di una persona risponde «Profilo non trovato» quando la lettura non riesce, e nei registri non resta niente",
-        "«Ordina di nuovo» in home rimette i prodotti senza il negozio, e il carrello li raggruppa per nome invece che per negozio",
-        "Ogni profilo pubblico dice «Nessun achievement ancora», anche a chi ne ha",
-        "L'interruttore del profilo pubblico promette «badge e bio», ma la pagina pubblica mostra anche nome e cognome",
-        "Il profilo pubblico cerca l'handle con un confronto che tratta «_» come una lettera qualsiasi",
-        "Chiunque abbia un account può riempire i 30 posti del carosello delle storie in home e svuotarlo per tutti",
-        "La bacheca del fattorino legge tutta la sua storia di consegne a ogni aggiornamento, senza limite",
-        "Il negoziante col negozio non ancora approvato vede «Negozio» al posto della sua insegna nella lista condivisa e alla cassa"
-      ],
-      "nota": "riesame del 18/10 su 333fea1 (4 revisori + 4 verificatori) e collaudo delle squadre; i file cambiati dopo (f8bd13a, a5c260c: bacheca e consegna del fattorino, chat, ReorderRail, liste) riguardati da 3 collaudatori della correzione; i 2 difetti nati dal riesame sono corretti, non schedati",
-      "file": {
-        "app/about/page.tsx": "5ca21cb27492",
-        "app/events/page.tsx": "9946af2f9609",
-        "app/lists/[id]/page.tsx": "990936016225",
-        "app/lists/page.tsx": "bdc4c40421dd",
-        "app/messages/[id]/page.tsx": "7ec22f704e19",
-        "app/messages/page.tsx": "8f410f2b6657",
-        "app/rider/orders/[id]/page.tsx": "8b19b28d5fbb",
-        "app/rider/page.tsx": "60fd2d112fb3",
-        "app/shared-cart/page.tsx": "d213f417e693",
-        "app/u/[handle]/page.tsx": "73e2861e86a9",
-        "components/StoreStoryRing.tsx": "f50e318b7f59",
-        "components/home-sections/ReorderRail.tsx": "10cbc5d3b0db",
-        "components/home/DropOfDay.tsx": "7374ffeb60eb",
-        "components/home/StoriesCarousel.tsx": "4b3c52b378f5"
-      }
-    },
-    {
-      "quando": "2026-10-18 20:52",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "riesame del 18/10 su 333fea1 (4 revisori + 4 verificatori) e collaudo delle squadre; i file cambiati dopo (f8bd13a, a5c260c: bacheca e consegna del fattorino, chat, ReorderRail, liste) riguardati da 3 collaudatori della correzione; i 2 difetti nati dal riesame sono corretti, non schedati",
-      "file": {
-        "app/api/profili-pubblici/route.ts": "f320642883c7"
-      }
-    },
     {
       "quando": "2026-10-18 20:52",
       "casa": "marketplace",
@@ -7493,6 +7411,68 @@
         "pannello/src/lib/ufficio/chat.ts": "48a5d2d2f4f5",
         "pannello/src/lib/ufficio/compito.ts": "25fed2ff8a30",
         "pannello/src/lib/ufficio/stato.ts": "ee53a52c8fdf"
+      }
+    },
+    {
+      "quando": "2026-12-08 21:44",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/salute/SKILL.md": "0694fe637ce1",
+        ".claude/skills/senior/SKILL.md": "03e6a8557b5f",
+        ".claude/workflows/auto-radiografia.js": "004ef233f8cf"
+      }
+    },
+    {
+      "quando": "2026-12-08 21:44",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/censimento-guardiani.mjs": "e4981ce2dcd8",
+        "cervello/censimento-macchina.mjs": "c03a5a9d0675",
+        "cervello/chiusura-loop.mjs": "3ba89eaecf2b",
+        "cervello/mappa-azienda.mjs": "857bf467b39a",
+        "cervello/porta-senior.mjs": "801f688af04c",
+        "cervello/prompt-senior.mjs": "7544ee1ad2e9",
+        "cervello/quadro.mjs": "8eb9372848f5",
+        "cervello/salute.mjs": "0efb96216f8c",
+        "cervello/utilizzo-senior.mjs": "236b75a21574"
+      }
+    },
+    {
+      "quando": "2026-12-08 21:44",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/account-negozi.md": "050f7d900ae7",
+        ".claude/agents/account-servizi.md": "249ea49a908c",
+        ".claude/agents/analisi-clienti.md": "8fdbad4eb7eb",
+        ".claude/agents/analista.md": "1ca79b0ef41a",
+        ".claude/agents/content-social.md": "57ac682dd38c",
+        ".claude/agents/designer.md": "b3d7e6f4a12b",
+        ".claude/agents/frontend-dev.md": "d2d840f6d2b4",
+        ".claude/agents/intelligence.md": "ddce48009136",
+        ".claude/agents/recensioni-google.md": "409df55e6134",
+        ".claude/agents/seo.md": "7b539c0ee6d9",
+        ".claude/agents/siti-clienti.md": "6998cb1af92d"
       }
     }
   ]

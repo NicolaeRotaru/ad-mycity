@@ -1,6 +1,6 @@
 {
   "_cosa_e": "La squadra disegnata nell'ufficio del Pannello (/ufficio). Generato da cervello/genera-squadra-ufficio.mjs: non modificare a mano.",
-  "totale": 131,
+  "totale": 135,
   "stanze": [
     {
       "titolo": "AI Lab",
@@ -182,6 +182,10 @@
             {
               "per": "A/B test e conversione",
               "a": "cro"
+            },
+            {
+              "per": "il sito web di un'attività cliente dei servizi, pagine e modifiche del mese",
+              "a": "siti-clienti"
             }
           ]
         },
@@ -475,6 +479,10 @@
             {
               "per": "conformità WCAG e contrasto",
               "a": "accessibility"
+            },
+            {
+              "per": "il sito web di un'attività cliente dei servizi",
+              "a": "siti-clienti"
             }
           ]
         },
@@ -648,6 +656,18 @@
             {
               "per": "ottimizzazione SEO delle pagine negozio, keyword e posizionamento su Google/Maps",
               "a": "seo"
+            },
+            {
+              "per": "risposte alle recensioni e aggiornamenti della scheda Google di un'attività cliente",
+              "a": "recensioni-google"
+            },
+            {
+              "per": "il sito web di un'attività cliente",
+              "a": "siti-clienti"
+            },
+            {
+              "per": "il conto del mese dei contenuti di un'attività cliente",
+              "a": "account-servizi"
             }
           ]
         },
@@ -684,6 +704,10 @@
             {
               "per": "annunci a pagamento su Google",
               "a": "ads-performance"
+            },
+            {
+              "per": "il sito web di un'attività cliente",
+              "a": "siti-clienti"
             }
           ]
         },
@@ -935,6 +959,10 @@
             {
               "per": "collegamento tecnico del canale WhatsApp",
               "a": "builder-automazioni"
+            },
+            {
+              "per": "l'attività che ha detto sì ai servizi di SDG, il conto e la pagina del mese",
+              "a": "account-servizi"
             },
             {
               "per": "Per portare NUOVI negozi",
@@ -1373,6 +1401,192 @@
       ]
     },
     {
+      "titolo": "Squadra servizi alle attività",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "account-servizi",
+          "descrizione": "Usa per seguire le attività clienti dei servizi mese per mese — limiti usati, rapporto del mese, dal mese gratis all'abbonamento.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "limiti usati",
+            "rapporto del mese",
+            "dal mese gratis all'abbonamento"
+          ],
+          "richieste": [
+            "come sta andando il Tropico",
+            "quanto ha usato il Caffè questo mese",
+            "quante modifiche, risposte o domande gli restano",
+            "il mese gratis sta finendo",
+            "il cliente vuole disdire",
+            "il cliente non approva mai le anteprime",
+            "il rapporto del mese al titolare"
+          ],
+          "rimanda": [
+            {
+              "per": "i negozi che vendono sul marketplace, ordini, vetrina e calo delle vendite",
+              "a": "account-negozi"
+            },
+            {
+              "per": "convincere un'attività a dire sì",
+              "a": "vendite"
+            },
+            {
+              "per": "la trattativa e le condizioni prima della firma",
+              "a": "negoziatore"
+            },
+            {
+              "per": "prezzi e listino",
+              "a": "pricing-scientist"
+            },
+            {
+              "per": "incassi e ricevute in contanti",
+              "a": "contabilita"
+            },
+            {
+              "per": "l'abbonamento dei clienti finali che comprano sul marketplace",
+              "a": "loyalty-membership"
+            },
+            {
+              "per": "il reclamo di chi ha comprato un prodotto",
+              "a": "supporto"
+            }
+          ]
+        },
+        {
+          "nome": "siti-clienti",
+          "descrizione": "Usa per il sito web di un'attività cliente dei servizi — costruirlo dallo standard, le modifiche del mese, l'indirizzo nome.vercel.app.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "costruirlo dallo standard",
+            "le modifiche del mese",
+            "l'indirizzo nome.vercel.app"
+          ],
+          "richieste": [
+            "fai il sito del bar",
+            "cambia gli orari sul sito del cliente",
+            "aggiungi una pagina",
+            "il sito del Caffè di Piacenza",
+            "la bozza del sito è brutta",
+            "pubblica il sito del cliente"
+          ],
+          "rimanda": [
+            {
+              "per": "il codice del generatore e le pagine del marketplace",
+              "a": "frontend-dev"
+            },
+            {
+              "per": "dominio, Vercel e infrastruttura",
+              "a": "devops-sre"
+            },
+            {
+              "per": "locandine, QR e grafiche social",
+              "a": "designer"
+            },
+            {
+              "per": "foto generate con l'AI",
+              "a": "ai-designer"
+            },
+            {
+              "per": "posizionamento su Google",
+              "a": "seo"
+            },
+            {
+              "per": "la scheda Google e le recensioni",
+              "a": "recensioni-google"
+            },
+            {
+              "per": "cookie, informativa e dati personali del sito",
+              "a": "legale-privacy"
+            },
+            {
+              "per": "il rapporto mensile al titolare e quante modifiche gli restano nel mese",
+              "a": "account-servizi"
+            }
+          ]
+        },
+        {
+          "nome": "recensioni-google",
+          "descrizione": "Usa per la scheda Google di un'attività cliente dei servizi — risposte alle recensioni con la voce del titolare, aggiornamenti della scheda.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "risposte alle recensioni con la voce del titolare",
+            "aggiornamenti della scheda"
+          ],
+          "richieste": [
+            "rispondi alle recensioni del bar",
+            "c'è una recensione da una stella",
+            "gli orari di Natale su Google",
+            "la scheda Google del cliente è vecchia"
+          ],
+          "rimanda": [
+            {
+              "per": "farsi trovare su Google e Maps, parole chiave e local pack",
+              "a": "seo"
+            },
+            {
+              "per": "i post pubblicati sulla scheda Google insieme agli altri social",
+              "a": "content-social"
+            },
+            {
+              "per": "recensioni finte o abusive sul marketplace MyCity",
+              "a": "trust-safety"
+            },
+            {
+              "per": "il reclamo di chi ha comprato sul marketplace",
+              "a": "supporto"
+            },
+            {
+              "per": "la voce del titolare nel rapporto del mese e quante risposte gli restano",
+              "a": "account-servizi"
+            },
+            {
+              "per": "il sito dell'attività",
+              "a": "siti-clienti"
+            }
+          ]
+        },
+        {
+          "nome": "analisi-clienti",
+          "descrizione": "Usa per l'analisi di mercato e di business di un'attività cliente dei servizi — il rapporto, i concorrenti, le risposte alle sue domande.",
+          "modello": "sonnet",
+          "sa_fare": [
+            "il rapporto",
+            "i concorrenti",
+            "le risposte alle sue domande"
+          ],
+          "richieste": [
+            "il rapporto del Tropico",
+            "chi sono i concorrenti del bar",
+            "il titolare chiede perché vende meno",
+            "analisi di mercato per il cliente"
+          ],
+          "rimanda": [
+            {
+              "per": "concorrenti, mercato e trend di MyCity stessa",
+              "a": "intelligence"
+            },
+            {
+              "per": "come lavora un tipo di attività, stagioni e margini del mestiere",
+              "a": "esperto-mestieri"
+            },
+            {
+              "per": "il conto in euro di un negozio che valuta MyCity",
+              "a": "business-case-negozio"
+            },
+            {
+              "per": "i numeri del marketplace, ordini e incassi",
+              "a": "analista"
+            },
+            {
+              "per": "il rapporto del mese da consegnare al titolare e quante domande gli restano",
+              "a": "account-servizi"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "titolo": "Operations",
       "nucleo": true,
       "membri": [
@@ -1713,6 +1927,10 @@
             {
               "per": "previsione della domanda dai nostri dati",
               "a": "demand-forecasting"
+            },
+            {
+              "per": "i concorrenti e il mercato di un'attività cliente dei servizi",
+              "a": "analisi-clienti"
             }
           ]
         },
@@ -1735,7 +1953,12 @@
             "qual è il trend",
             "perché è sceso"
           ],
-          "rimanda": []
+          "rimanda": [
+            {
+              "per": "il mercato e i concorrenti di un'attività cliente dei servizi, fuori dal marketplace",
+              "a": "analisi-clienti"
+            }
+          ]
         }
       ]
     },

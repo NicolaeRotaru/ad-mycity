@@ -47,6 +47,10 @@ aggiornato: 2026-09-01 06:55
 | 🎯 regista-virale | Messaggi e ordini al negozio vero entro 14 giorni da un reel; in mezzo, quota che resta dopo 3 s e invii in privato | 1 test di tre ganci chiuso con il numero vero | — · pubblicazione 🔴 |
 | ✂️ montatore-video | Reel consegnati verdi per il controllo della forma e passati al cancello tecnico al primo giro | tutti i reel a 1080×1920 col picco sotto −1 dBTP | — |
 | ⚙️ tecnico-video-ai | Costo per clip tenuta dal montatore, e scarto fra preventivo e consuntivo | consuntivo sempre dentro il tetto firmato | — · spesa vast.ai 🔴 |
+| 🧾 account-servizi | Attività che restano dopo il mese gratis, e pagine del mese consegnate in tempo | nessuna fine del mese gratis senza un messaggio una settimana prima | — · messaggi al titolare 🔴 |
+| 🌐 siti-clienti | Siti online senza fatti senza fonte, approvati dal titolare al primo giro | il sito del Caffè di Piacenza con le quattro cose sopra la piega | — · messa online 🔴 |
+| ⭐ recensioni-google | Recensioni con risposta entro 2 giorni, dentro il limite del mese | 0 risposte uscite senza l'approvazione del titolare | — · pubblicazione 🔴 |
+| 🔎 analisi-clienti | Mosse consigliate che il titolare ha fatto entro il mese | 1 rapporto per cliente con ogni numero datato | — · consegna 🔴 |
 | ✍️ ai-copywriter | testi validati/sett a basso costo AI | descrizioni faro | — |
 | 💻 frontend-dev | PR verdi + UI senza regressioni | — | — · deploy 🔴 |
 | 🧱 backend-dev | branch con test verdi, 0 regressioni | — | — · deploy 🔴 |

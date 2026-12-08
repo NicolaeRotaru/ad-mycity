@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-08 21:05
+aggiornato: 2026-12-08 21:50
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,8 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| entro 2026-12-08 21:50 | AD (`session_015BmpnXWD77oWoZ3Y9SzGUa`) | **«Aggiungi tutti i dipendenti utili che ancora non ci sono».** Nascono quattro senior per i servizi di MyCity realizzati da SDG, nella stanza nuova «Squadra servizi alle attività»: **account-servizi** (capofila: il conto del mese di ogni attività cliente, la pagina del mese, la fine del mese gratis), **siti-clienti** (i siti dei clienti), **recensioni-google** (risposte alle recensioni e scheda Google dei clienti), **analisi-clienti** (il rapporto di analisi dei clienti). content-social fa anche TikTok e i post sulla scheda Google. Il conteggio della squadra passa da 131 a 135. Nella richiesta di unione #1252. |
+| entro 2026-12-08 21:22 | AD (`session_015BmpnXWD77oWoZ3Y9SzGUa`) | **«Vedi l'ultimo compito svolto dal seo? Non c'è la sua chat».** Un compito dato dalla scheda di un senior non aveva il campo della chat, quindi non compariva nella tendina. Ora ogni compito ha la sua chat. Nella richiesta di unione #1252. |
 | entro 2026-12-08 21:05 | AD (`session_015BmpnXWD77oWoZ3Y9SzGUa`) | **«Guarda tutti i dipendenti e aggiungi quelli che non sono mai stati usati».** Nell'Ufficio del Pannello i 60 senior senza nessuna traccia di lavoro erano sedie vuote. Ora siedono alla loro scrivania, sbiaditi e dentro un tratteggio, fermi e a schermo spento: si vede che ci sono, non che lavorano. Il filtro «Mai usato» li riaccende tutti e 60. Va in una PR, il merge è di Nicola |
 | 2026-12-08 15:20 | AD (`session_015BmpnWVWQqPYrKSacxJEL3`) | **«fai il tuo lavoro».** È la risposta alla domanda «posso archiviare le cinque card di luglio?». L'AD le ha archiviate alle 15:25, ognuna col suo motivo. La coda delle azioni torna sotto i 200.000 caratteri e la richiesta del lancio social può diventare verde. |
 | 2026-12-07 14:40 | AD (`session_015BmpnVQoci5tmoGDxosubm`) | **«ok gmail assistenza».** La casella dell'assistenza del sito è mycity.info@gmail.com. L'AD l'ha messa su Vercel alle 14:46, per gli avvisi, gli allarmi e le risposte dei clienti. Vale dal prossimo rilascio del sito. |
