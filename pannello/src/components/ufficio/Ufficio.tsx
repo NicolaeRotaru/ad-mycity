@@ -27,7 +27,7 @@ import squadra from "@/lib/ufficio/squadra.json";
 import { chiStaQui, costruisciPianta, idStanza, lunghezza, percorso, puntoLungo, PHI, type Pianta, type Posto, type Punto, type StanzaPianta } from "@/lib/ufficio/pianta";
 import { osservazioni, type Evento, type Osservazione, type SchedaSenior, type StatoSenior, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
 import { chiSaFare, type ProfiloSenior } from "@/lib/ufficio/abilita";
-import { chiSeNeOccupa } from "@/lib/ufficio/chat";
+import { CHAT_LUNGA, chiSeNeOccupa, elencoChat } from "@/lib/ufficio/chat";
 import { compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
 
 const TILE = 16;
@@ -162,6 +162,41 @@ export default function Ufficio() {
   const [chat, setChat] = useState("");
   const [sceltoChat, setSceltoChat] = useState<string | null>(null);
   const [invioChat, setInvioChat] = useState<{ stato: "fermo" | "invio" | "ok" | "errore"; messaggio?: string }>({ stato: "fermo" });
+  // Più chat, come Claude: quella aperta (null = nuova) e quelle archiviate. Si ricordano su questo
+  // dispositivo; archiviare non cancella niente, la chat resta nella coda e si può riportare.
+  const [chatAttiva, setChatAttiva] = useState<string | null>(null);
+  const [archiviate, setArchiviate] = useState<string[]>([]);
+  const [vediArchiviate, setVediArchiviate] = useState(false);
+  useEffect(() => {
+    try {
+      setChatAttiva(localStorage.getItem("ufficio.chat") || null);
+      const a = JSON.parse(localStorage.getItem("ufficio.chat.archiviate") || "[]");
+      if (Array.isArray(a)) setArchiviate(a.filter((x) => typeof x === "string"));
+    } catch {
+      /* niente memoria locale: si parte da una chat nuova */
+    }
+  }, []);
+  const apriChat = (id: string | null) => {
+    setChatAttiva(id);
+    setSceltoChat(null);
+    setInvioChat({ stato: "fermo" });
+    try {
+      if (id) localStorage.setItem("ufficio.chat", id);
+      else localStorage.removeItem("ufficio.chat");
+    } catch {
+      /* resta solo per questa visita */
+    }
+  };
+  const archivia = (id: string, si: boolean) => {
+    const nuove = si ? [...new Set([...archiviate, id])] : archiviate.filter((x) => x !== id);
+    setArchiviate(nuove);
+    try {
+      localStorage.setItem("ufficio.chat.archiviate", JSON.stringify(nuove));
+    } catch {
+      /* resta solo per questa visita */
+    }
+    if (si) apriChat(null);
+  };
   const [replayUi, setReplayUi] = useState({ attivo: false, indice: 0, totale: 0, pausa: false, velocita: 1 });
   const [filtro, setFiltro] = useState<StatoSenior | null>(null); // un riquadro in alto toccato: si vede solo quello stato
 
@@ -571,19 +606,21 @@ export default function Ufficio() {
     const testo = chat.trim();
     const chi = sceltaChat?.nome;
     if (!chi || inVolo.current.has("__chat")) return;
+    const chat = chatAttiva ?? crypto.randomUUID();
     inVolo.current.add("__chat");
     setInvioChat({ stato: "invio" });
     try {
       const r = await fetch("/api/ufficio/compito", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ senior: chi, testo }),
+        body: JSON.stringify({ senior: chi, testo, chat }),
       });
       const j = await r.json().catch(() => null);
       if (!r.ok || !j?.ok) {
         setInvioChat({ stato: "errore", messaggio: j?.error || `Il Pannello ha risposto ${r.status}: la richiesta non è partita.` });
         return;
       }
+      if (!chatAttiva) apriChat(chat); // prima del messaggio: aprire una chat azzera l'avviso
       setInvioChat({
         stato: "ok",
         messaggio:
@@ -1033,12 +1070,52 @@ export default function Ufficio() {
     <section aria-label="Chiedi alla squadra" className="card p-[21px] space-y-[13px]">
       <div>
         <h2 className="text-[18px] font-semibold">Chiedi alla squadra</h2>
-        <p className="text-sm text-black/60">Scrivi cosa ti serve: lo prende il senior che lo sa fare, e la risposta torna qui.</p>
+        <p className="text-sm text-black/60">
+          Scrivi cosa ti serve: lo prende il senior che lo sa fare, e la risposta torna qui. In una chat la squadra ricorda gli ultimi scambi.
+        </p>
       </div>
-      {compiti && compiti.length > 0 && (
+      {(() => {
+        const tutte = elencoChat(compiti ?? []);
+        const visibili = tutte.filter((c) => vediArchiviate || !archiviate.includes(c.id));
+        const quante = tutte.filter((c) => archiviate.includes(c.id)).length;
+        return (
+          <div className="flex flex-wrap items-center gap-[8px] text-sm">
+            <select
+              aria-label="Le tue chat"
+              value={chatAttiva ?? ""}
+              onChange={(e) => apriChat(e.target.value || null)}
+              className="min-w-0 max-w-full flex-1 rounded-lg border border-black/15 bg-transparent px-2 py-1.5"
+            >
+              <option value="">Nuova chat</option>
+              {chatAttiva && !tutte.some((c) => c.id === chatAttiva) && <option value={chatAttiva}>Chat appena aperta</option>}
+              {visibili.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {archiviate.includes(c.id) ? "(archiviata) " : ""}
+                  {c.titolo} · {c.messaggi}
+                </option>
+              ))}
+            </select>
+            <button type="button" onClick={() => apriChat(null)} className="rounded-lg border border-black/15 px-3 py-1.5 font-medium hover:bg-black/5">
+              Nuova chat
+            </button>
+            {chatAttiva && tutte.some((c) => c.id === chatAttiva) && (
+              <button type="button" onClick={() => archivia(chatAttiva, !archiviate.includes(chatAttiva))} className="text-black/60 underline hover:text-black">
+                {archiviate.includes(chatAttiva) ? "Riporta tra le chat" : "Archivia"}
+              </button>
+            )}
+            {quante > 0 && (
+              <button type="button" onClick={() => setVediArchiviate((v) => !v)} className="text-black/60 underline hover:text-black">
+                {vediArchiviate ? "Nascondi le archiviate" : `Archiviate (${quante})`}
+              </button>
+            )}
+          </div>
+        );
+      })()}
+      {chatAttiva === null && <p className="text-sm text-black/55">Chat nuova: scrivi la prima domanda qui sotto.</p>}
+      {compiti && chatAttiva && compiti.some((c) => c.chat === chatAttiva) && (
         // In colonna rovesciata: la richiesta più nuova sta in fondo ed è quella che si vede, anche quando la lista scorre.
         <ol aria-live="polite" className="flex flex-col-reverse gap-[13px] max-h-[377px] overflow-y-auto">
-          {compiti.slice(0, 6).map((c) => {
+          {compiti.filter((c) => c.chat === chatAttiva).slice(0, 40).map((c) => {
             const st = STATO_COMPITO[c.stato] ?? { parola: c.stato, colore: "#8d8d99" };
             return (
               <li key={c.id} className="space-y-[5px]">
@@ -1057,6 +1134,11 @@ export default function Ufficio() {
             );
           })}
         </ol>
+      )}
+      {chatAttiva && (compiti?.filter((c) => c.chat === chatAttiva).length ?? 0) >= CHAT_LUNGA && (
+        <p className="text-sm text-[#9a5b13]">
+          Questa chat è lunga: ogni messaggio si porta dietro gli ultimi scambi e consuma di più. Per un argomento nuovo apri una chat nuova.
+        </p>
       )}
       <form
         className="space-y-[8px]"

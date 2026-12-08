@@ -3,6 +3,7 @@ import { cambiaCompitoUfficioSeStato, creaLavoroEsito, leggiRigheCompitiUfficio 
 import squadra from "@/lib/ufficio/squadra.json";
 import { leggiCompito, preparaCompito, type CompitoUfficio } from "@/lib/ufficio/compito";
 import { corpoPerN8n, mandaCompito, NOTA_IN_CORSO, scegliVia } from "@/lib/ufficio/via-ad";
+import { conContesto, contestoChat } from "@/lib/ufficio/chat";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,7 +18,7 @@ export const maxDuration = 30;
 
 /** GET: gli ultimi compiti dati dall'ufficio. `compiti: null` = la coda non si legge, non «nessun compito». */
 export async function GET() {
-  const righe = await leggiRigheCompitiUfficio(34);
+  const righe = await leggiRigheCompitiUfficio(120); // le chat dell'ufficio hanno bisogno della loro storia
   const compiti = righe == null ? null : righe.map(leggiCompito).filter((c): c is CompitoUfficio => c != null);
   return NextResponse.json({ compiti });
 }
@@ -58,9 +59,12 @@ export async function POST(req: NextRequest) {
   const strada = scegliVia({ url: process.env.N8N_COMPITI_URL, segreto: process.env.N8N_COMPITI_SEGRETO });
   if (strada.via === "coda") return risposta("coda", { motivo: strada.motivo });
 
+  // In una chat l'AD riceve anche gli ultimi scambi, così «approfondisci il punto 2» si capisce. La coda tiene
+  // solo il messaggio nuovo: la conversazione si ricostruisce ogni volta dalle righe della stessa chat.
+  const contesto = pronto.chat ? contestoChat((await leggiRigheCompitiUfficio(120)) ?? [], pronto.chat, lavoro.id) : "";
   const invio = await mandaCompito(
     strada,
-    corpoPerN8n({ id: lavoro.id, chi: pronto.chi, esperto: pronto.esperto, squadra: pronto.squadra, richiesta: pronto.richiesta, origine: req.nextUrl.origin }),
+    corpoPerN8n({ id: lavoro.id, chi: pronto.chi, esperto: pronto.esperto, squadra: pronto.squadra, richiesta: conContesto(pronto.richiesta, contesto), origine: req.nextUrl.origin }),
   );
   if (invio.preso) {
     // Se l'AD ha già risposto (risposta dalla memoria di n8n), la riga non è più «in coda» e questo non la tocca.

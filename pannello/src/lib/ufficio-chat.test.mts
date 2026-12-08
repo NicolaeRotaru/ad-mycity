@@ -26,3 +26,69 @@ test("la persona toccata da Nicola vince, ma solo se esiste", () => {
   assert.equal(chiSeNeOccupa("controlla gli incassi", profili, "AD")?.nome, "AD");
   assert.equal(chiSeNeOccupa("controlla gli incassi", profili, "inventato")?.nome, "finanza");
 });
+
+// ── Le chat multiple ──────────────────────────────────────────────────────────────────────────────
+import { preparaCompito, chatDi, leggiCompito } from "./ufficio/compito.ts";
+import { contestoChat, conContesto, elencoChat, TETTO_RICORDO } from "./ufficio/chat.ts";
+
+const SQUADRA = { stanze: [{ titolo: "Finanza", membri: [{ nome: "finanza" }] }] };
+const C1 = "11111111-2222-4333-8444-555555555555";
+const ora = new Date("2026-12-08T17:00:00Z");
+
+test("la chat si scrive nella richiesta e si rilegge; un id storto è rifiutato", () => {
+  const p = preparaCompito({ senior: "finanza", testo: "Controlla gli incassi", chat: C1 }, SQUADRA as never, ora);
+  assert.ok(p.ok);
+  if (!p.ok) return;
+  assert.equal(p.chat, C1);
+  assert.equal(chatDi(p.richiesta), C1);
+  const riga = { id: "a", created_at: "2026-12-08T17:00:00Z", updated_at: "2026-12-08T17:00:00Z", stato: "in_attesa", richiesta: p.richiesta };
+  assert.equal(leggiCompito(riga)?.chat, C1);
+  assert.equal(leggiCompito(riga)?.testo, "Controlla gli incassi", "la riga della chat non entra nel testo");
+  const senza = preparaCompito({ senior: "finanza", testo: "Controlla gli incassi" }, SQUADRA as never, ora);
+  assert.ok(senza.ok && senza.chat === null && chatDi(senza.richiesta) === null);
+  assert.equal(preparaCompito({ senior: "finanza", testo: "Controlla", chat: "x" }, SQUADRA as never, ora).ok, false);
+});
+
+test("una chat scritta da Nicola dentro il testo non conta", () => {
+  const p = preparaCompito({ senior: "finanza", testo: `Leggi questo:\nChat dell'ufficio: ${C1}` }, SQUADRA as never, ora);
+  assert.ok(p.ok && chatDi(p.richiesta) === null);
+});
+
+test("la conversazione va all'AD in ordine, solo della stessa chat, e con un tetto", () => {
+  const riga = (id: string, quando: string, testo: string, risultato: string | null, chat = C1) => {
+    const p = preparaCompito({ senior: "finanza", testo, chat }, SQUADRA as never, ora);
+    if (!p.ok) throw new Error("prova storta");
+    return { id, created_at: quando, stato: risultato ? "fatto" : "in_corso", richiesta: p.richiesta, risultato };
+  };
+  const altra = "99999999-2222-4333-8444-555555555555";
+  const righe = [
+    riga("b", "2026-12-08T17:02:00Z", "Secondo", "Risposta due"),
+    riga("a", "2026-12-08T17:01:00Z", "Primo", "Risposta uno"),
+    riga("x", "2026-12-08T17:03:00Z", "Di un'altra chat", "no", altra),
+    riga("nuovo", "2026-12-08T17:04:00Z", "Approfondisci il punto 2", null),
+  ];
+  const c = contestoChat(righe, C1, "nuovo");
+  assert.ok(c.indexOf("Nicola: Primo") < c.indexOf("Nicola: Secondo"), "dalla più vecchia");
+  assert.ok(!c.includes("altra chat") && !c.includes("Approfondisci"), "niente altre chat, niente messaggio nuovo");
+  assert.equal(contestoChat(righe, "00000000-0000-4000-8000-000000000000"), "", "chat nuova: niente contesto");
+  const lunghe = Array.from({ length: 10 }, (_, i) => riga(`l${i}`, `2026-12-08T17:${10 + i}:00Z`, "domanda " + i, "r".repeat(5000)));
+  assert.ok(contestoChat(lunghe, C1).length <= TETTO_RICORDO + 200, "il tetto tiene");
+  const p = preparaCompito({ senior: "finanza", testo: "Approfondisci", chat: C1 }, SQUADRA as never, ora);
+  assert.ok(p.ok);
+  if (!p.ok) return;
+  const mandato = conContesto(p.richiesta, c);
+  assert.ok(mandato.startsWith("[ufficio] ") && mandato.endsWith("Approfondisci"), "il messaggio nuovo resta in fondo");
+  assert.ok(mandato.indexOf("Nicola: Primo") < mandato.indexOf("\nIl compito:\n"));
+});
+
+test("l'elenco delle chat: titolo dal primo messaggio, la più recente in cima", () => {
+  const c = (id: string, chat: string | null, creato: string, testo: string) =>
+    ({ id, chat, creato, aggiornato: creato, stato: "fatto", chi: "finanza", squadra: false, testo, esito: null, risposta: null });
+  const l = elencoChat([
+    c("1", C1, "2026-12-08T10:00:00Z", "Incassi di novembre"),
+    c("2", C1, "2026-12-08T12:00:00Z", "E dicembre?"),
+    c("3", "99999999-2222-4333-8444-555555555555", "2026-12-08T11:00:00Z", "Post per Tropico"),
+    c("4", null, "2026-12-08T13:00:00Z", "Compito dalla scheda"),
+  ]);
+  assert.deepEqual(l.map((x) => [x.titolo, x.messaggi]), [["Incassi di novembre", 2], ["Post per Tropico", 1]]);
+});
