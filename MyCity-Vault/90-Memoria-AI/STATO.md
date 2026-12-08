@@ -4,9 +4,9 @@ aggiornato: 2026-12-08 16:06
 fonte: AD digitale (giro, cervello/giro.md)
 ---
 
-> 🏢 **2026-12-08 16:06 — Il negoziante ha il suo ufficio nel pannello del sito, e aspetta la tua unione.**
+> 🏢 **2026-12-08 16:06 — Il negoziante ha il suo ufficio nel pannello del sito: unito alle 16:46.**
 >
-> È come l'ufficio della squadra nel Pannello, ma per il negozio: quattro stanze e 24 scrivanie. Quattordici sono servizi che offriamo già: foto, social e Google, sito e analisi si chiedono su WhatsApp, gli altri aprono la pagina del pannello. Dieci sono in arrivo, pensati per i negozi di alimentari, e il bottone «Lo voglio prima» te li chiede su WhatsApp: conta quali chiedono di più. Sul sito vero non cambia niente finché non unisci la richiesta #429 del marketplace. Dettaglio nel DECISIONI dell'8/12 alle 15:55.
+> È come l'ufficio della squadra nel Pannello, ma per il negozio: quattro stanze e 24 scrivanie. Quattordici sono servizi che offriamo già: foto, social e Google, sito e analisi si chiedono su WhatsApp, gli altri aprono la pagina del pannello. Dieci sono in arrivo, pensati per i negozi di alimentari, e il bottone «Lo voglio prima» te li chiede su WhatsApp: conta quali chiedono di più. Hai unito la richiesta #429 del marketplace alle 16:46, e il rilascio su Vercel è partito subito dopo. Dettaglio nel DECISIONI dell'8/12 alle 15:55.
 
 > 🏢 **2026-12-08 02:41 — Nell'ufficio del Pannello si danno i compiti ai senior.**
 >
