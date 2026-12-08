@@ -793,7 +793,7 @@ export default function Ufficio() {
           <p className="font-medium text-[#3d7a47]">{invio.via === "ad" ? "Fatto: il compito è partito." : "Fatto: il compito è in coda."}</p>
           {invio.via === "ad" ? (
             <p className="text-black/65">
-              L&apos;AD ci sta lavorando sul tuo piano Max, passando da n8n. La risposta arriva qui sotto, di solito in pochi minuti e al massimo in 15.
+              L&apos;AD ci sta lavorando sul tuo piano Max, passando da n8n. La risposta arriva qui sotto, di solito in pochi minuti e al massimo in mezz&apos;ora.
             </p>
           ) : invio.via === "incerto" ? (
             <p className="text-black/65">

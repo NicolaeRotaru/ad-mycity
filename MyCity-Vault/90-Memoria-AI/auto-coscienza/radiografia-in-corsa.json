@@ -1,22 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-08 23:29",
+  "aggiornato": "2026-12-08 23:51",
   "scansioni": [
-    {
-      "quando": "2026-10-24 19:09",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "prediagnosi.mjs riletto con la lente della sicurezza in tre giri di collaudo a due lenti (24/10): ogni difetto trovato è stato corretto nel lotto e ha una mutazione; i limiti che restano (parafrasi che le reti non vedono, rilettura parziale dichiarata dai revisori, ondate larghe in fondo, prove esistenti non contate come conflitto) sono scritti nel referto consegne/audit/2026-10-24-prediagnosi-sito.md. censimento-macchina.mjs: solo una riga di descrizione",
-      "file": {
-        "cervello/censimento-macchina.mjs": "4000c7bf4d38",
-        "cervello/prediagnosi.mjs": "69a3cf9ce797"
-      }
-    },
     {
       "quando": "2026-10-25 14:36",
       "casa": "macchina",
@@ -7513,6 +7498,21 @@
       "nota": "",
       "file": {
         "cervello/agent-registry-check.mjs": "a3ea2640aa4c"
+      }
+    },
+    {
+      "quando": "2026-12-08 23:51",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "dffc85b815f4",
+        "pannello/src/lib/ufficio/via-ad.ts": "84f28c71d861"
       }
     }
   ]
