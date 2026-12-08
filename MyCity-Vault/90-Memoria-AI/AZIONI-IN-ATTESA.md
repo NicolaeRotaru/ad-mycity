@@ -2289,7 +2289,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-## Guarda lo spot del Tropico per i lunedì di dicembre, poi fallo approvare al titolare (aggiunta 2026-12-08 01:30)
+## Guarda lo spot del Tropico per i lunedì di dicembre, poi fallo approvare al titolare (aggiunta 2026-12-08 01:30, aggiornata 01:46)
 - **Reparto:** @ai-video, col direttore creativo e @qa-designer.
 - **Colore:** 🔴. Esce sulle pagine del Tropico, a nome del locale, con soldi di pubblicità.
 - **Il perché:** Nicola, 8/12 alle 00:2x: «Adesso fanne uno uguale per il tropico latino». Poi: «il contesto dell'ads sui social è per promuovere il lunedì, che di solito siamo chiusi». Il fatto è nel registro, alla voce `clienti.tropico-lunedi-dicembre`.
@@ -2304,7 +2304,8 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
   - l'etichetta AI con le stesse condizioni del parere di @legale-privacy sugli spot di MyCity (`consegne/legale/2026-12-07-parere-spot-campagna.md`).
 - **Due domande del direttore creativo, nessuna blocca:** il lunedì il Tropico prende anche le tavolate, per esempio una cena d'ufficio da dieci? Vuoi una musica latina fatta apposta? Costa circa 0,19 $: oggi c'è quella natalizia, già pagata.
 - **La voce:** è registrata col modello di Google precedente a quello degli spot di MyCity, perché all'una di notte la quota gratuita del giorno era finita. Se vuoi la stessa voce degli spot di MyCity, domattina dopo le 9:40 la rifaccio, gratis, e rimonto in 10 minuti.
-- **Il collaudo:** la versione 1 era «pronta con riserve» (7,5 su 10; lo spot C ha 9). Corretti nella versione 2: il cartello che scendeva sotto il pulsante di Instagram, le date poco leggibili sulla tortilla, il bordo della foto su «WhatsApp», il cameriere quasi tutto nero, l'apertura troppo scura, un salto di tono su «Alle sei e mezza». Verbali: `consegne/clienti/tropico-latino/spot-lunedi/collaudi/`.
+- **Il collaudo:** la versione 1 era «pronta con riserve» (7,5 su 10; lo spot C ha 9). Corretti nella versione 2: il cartello che scendeva sotto il pulsante di Instagram, le date poco leggibili sulla tortilla, il bordo della foto su «WhatsApp», il cameriere quasi tutto nero, l'apertura troppo scura, un salto di tono su «Alle sei e mezza». Il ricontrollo indipendente della versione 2 (01:44) dice «pronto con riserve»: otto correzioni su dieci reggono, nessuna riserva blocca. Dopo il ricontrollo la scritta «3 sere in più» è salita di 15 px e ora sta sopra il pulsante di Instagram (finisce a 1243 px, il limite è 1250). Il muro del pappagallo resta del suo colore: il ritocco non cambiava niente ed è tolto. Verbali: `consegne/clienti/tropico-latino/spot-lunedi/collaudi/`.
+- **Da sentire con le tue orecchie, in cuffia:** i secondi da 10,5 a 13,6, la frase «Alle sei e mezza si accendono i fornelli». Il tono adesso è giusto, ma il colore della voce è un po' più scuro delle frasi vicine, e nessun programma qui sa dire se si sente. La domanda è una: sembra la stessa persona? Se no, domattina dopo le 9:40 la rifaccio col modello degli spot di MyCity.
 - **Cosa cambia:** il lunedì di dicembre, di solito perso, diventa una sera in più da vendere, tre volte. Il numero da guardare sono i messaggi su WhatsApp per un tavolo nei tre lunedì.
 - **Se va bene:** rispondi «ok Tropico», oppure dimmi la frase o l'immagine che non ti suona. Dopo il sì del titolare, l'annuncio si carica dal Gestore inserzioni di Meta sulla pagina del Tropico, col testo e le impostazioni qui sopra.
 
