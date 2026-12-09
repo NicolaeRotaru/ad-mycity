@@ -33,41 +33,32 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ### 🟡 #335 — Spegni i due appuntamenti del Pannello che mettono in coda lavori che nessuno fa · ⏳ accodata 2026-12-09 03:15 · @devops-sre
 
-**In parole semplici.** Il Pannello ha due appuntamenti a orario: il «battito» del mattino e il report della sera. Il battito mette in coda un giro e circa 5 compiti per il server dell'AD, che è spento dal 24/11. Nessuno li esegue. Il report della sera non crea niente dal 5 agosto.
-
-**Cosa cambia per te.** Oggi in coda ci sono 1 giro e 15 compiti fermi, e altri 81 sono già stati annullati a mano. La scheda «Cuore» del Pannello sembra viva perché il battito scrive l'ora, ma dietro non lavora nessuno. Spenti gli appuntamenti, il cuore si ferma e dice la verità.
-
-**Cosa devi fare tu.**
-- Scegli una strada: A spegnerli (consigliata), B farli fare all'AD sul piano Max ogni giorno, C sostituire il report col flusso 25 di n8n dopo il 21.
-- Con la A: su Vercel, nel progetto del Pannello, apri Impostazioni e poi Cron Jobs, e disattivali. Se il pulsante non c'è, tolgo io le due righe da `pannello/vercel.json` e tu ripubblichi il Pannello.
+Il battito delle 10:00 e il report delle 20:07 accodano lavori al server dell'AD, spento dal 24/11. Oggi 1 giro e 15 compiti aspettano per niente.
+- Strada A, consigliata: spegnerli su Vercel, da Impostazioni e poi Cron Jobs.
+- Strada B: farli fare all'AD col piano Max. Strada C: il flusso 25 al posto del report.
 - Scrivi «ok 335 A», o la lettera che scegli.
 
-**Cosa non ho verificato.** Non so perché il report non crea più lavori dal 5/8. Non so se il pulsante di Vercel sia ancora dove lo ricordo.
+Non ho verificato perché il report non nasce dal 5/8, né se il pulsante di Vercel c'è ancora.
 
-Cosa cambia: niente più lavori fantasma in coda ogni mattina, e il Pannello smette di mostrare un cuore che batte a vuoto. Nessun dato si cancella: i lavori in attesa diventano «annullato».
-Se va bene: segno «annullato» i 16 lavori in attesa e controllo il giorno dopo alle 10:05 che non ne sia nato nessuno.
+Cosa cambia: niente più lavori fantasma ogni mattina, e il Pannello smette di mostrare un cuore che batte a vuoto. Nessun dato si cancella: i lavori in attesa diventano «annullato».
+Se va bene: segno «annullato» i 16 lavori in attesa e il giorno dopo alle 10:05 controllo che non ne sia nato nessuno.
 
-Dettagli: `pannello/vercel.json`: `/api/heartbeat` `0 9 * * *` UTC (10:00 a Piacenza d'inverno) e `/api/report?genera=giornaliero` `7 19 * * *`. Tabella `lavori` del database della memoria. In attesa: 1 giro dell'8/12 alle 09:00 UTC e 15 `playbook` del 7 e 8/12. Annullati dal 24/11: 14 giri e 67 playbook. Nessun `report` dal 2026-08-05. Autopilota «off» dal 29/6. Strade spiegate in `consegne/audit/2026-12-09-avviso-ordini-fermi.md`.
+Dettagli: `pannello/vercel.json`, tabella `lavori` del database della memoria; strade e numeri in `consegne/audit/2026-12-09-avviso-ordini-fermi.md`.
 
 ---
 
 ### 🟡 #334 — Accendi l'avviso su Telegram per gli ordini fermi da più di due ore · ⏳ accodata 2026-12-09 03:15 · @builder-automazioni
 
-**In parole semplici.** Il 9/12 cinque ordini di Pane Quotidiano erano fermi da 8 a 26 giorni, e nessuno l'aveva visto. Il flusso 21 di n8n, «Sentinella dei dati», legge gli ordini ogni 15 minuti, solo in lettura. Adesso sa riconoscere un ordine fermo da più di 2 ore. È spento dal 25/11: va acceso.
+Il 9/12 cinque ordini di Pane Quotidiano erano fermi da 8 a 26 giorni, e nessuno l'aveva visto. Il flusso 21 di n8n adesso riconosce un ordine fermo da più di 2 ore. Lo scrive su Telegram una volta sola, e dalle 22 alle 7 tace.
+- Unisci le due richieste, quella dei flussi e quella dell'AD.
+- Conferma l'orario di silenzio, poi scrivi «ok 334».
 
-**Cosa cambia per te.** Esempio: una cliente ordina alle 8:00 e il fornaio non conferma. Entro le 10:15 ti arriva su Telegram il nome del negozio e da quanto è fermo l'ordine. Il messaggio parte una volta, non ogni 15 minuti. Il primo giorno arrivano subito i 5 ordini di oggi.
+Non ho verificato il flusso vero su n8n, né la chiave del database dentro n8n: l'ultima volta buona è il 25/11.
 
-**Cosa devi fare tu.**
-- Unisci la richiesta del repository dei flussi (la regola e le sue prove) e quella dell'AD.
-- Conferma l'orario di silenzio: dalle 22 alle 7 non scrive, e alle 7 manda tutto insieme. Se vuoi altri orari, dimmeli.
-- Scrivi «ok 334».
-
-**Cosa non ho verificato.** Il flusso vero su n8n non l'ho fatto girare: gli strumenti di questa sessione non lo vedono. La regola è provata col codice del flusso su copie degli ordini. Un collaudatore indipendente ha trovato 1 difetto grave e 6 minori: il grave e 5 minori sono corretti, ognuno con la sua prova. La chiave del database dentro n8n ha funzionato il 25/11; oggi non l'ho provata.
-
-Cosa cambia: un ordine di Pane Quotidiano che nessuno muove ti arriva su Telegram entro 2 ore e un quarto, non dopo 26 giorni.
+Cosa cambia: un ordine che nessuno muove ti arriva su Telegram entro 2 ore e un quarto, non dopo 26 giorni.
 Se va bene: lo ricarico su n8n con gli avvisi veri e lo accendo; al primo messaggio controlliamo insieme che i 5 ordini di oggi ci siano tutti.
 
-Dettagli: `N8N/flussi/21-sentinella-dati/` (n8n `TAaW258Swe9Df02q`), comando `N8N_API_KEY=… node flussi/21-sentinella-dati/costruisci.mjs --manda --vero`, poi accensione. Consegna: `consegne/audit/2026-12-09-avviso-ordini-fermi.md`.
+Dettagli: `N8N/flussi/21-sentinella-dati/` (n8n `TAaW258Swe9Df02q`), poi `node flussi/21-sentinella-dati/costruisci.mjs --manda --vero` e accensione. Consegna: `consegne/audit/2026-12-09-avviso-ordini-fermi.md`.
 
 ---
 
