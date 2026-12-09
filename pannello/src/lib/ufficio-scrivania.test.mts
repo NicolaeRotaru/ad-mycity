@@ -11,7 +11,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { cacciaLavori, giornoRoma, rigaChiuso, rigaPreso, rigaTrovato, type Caccia, type CompitoMinimo, type LavoroTrovato } from "./ufficio/caccia.ts";
-import { leggiOkr, leggiQuaderno, parolePromessa, scrivaniaDi, testoScrivania } from "./ufficio/scrivania.ts";
+import { elencoParole, fontiCieche, leggiOkr, leggiQuaderno, parolePromessa, scrivaniaDi, testoScrivania } from "./ufficio/scrivania.ts";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 const aIso = (s: string) => s.replace(" ", "T") + ":00Z";
@@ -93,6 +93,15 @@ test("il giorno di Piacenza cambia a mezzanotte di Piacenza, non a quella di Lon
   assert.equal(giornoRoma(Date.parse("2026-12-09T22:30:00Z")), "2026-12-09");
 });
 
+test("gli esiti spostati in archivio dalla potatura restano nel conto, quelli doppi no", () => {
+  const q = (righe: string[]) => leggiQuaderno(righe.join("\n"), aIso)!.esiti;
+  const esito = "- 2026-12-01 10:00 · chiuso un lavoro · V5 · atteso → reale · #x";
+  assert.equal(q([esito, "> 📦 Storia archiviata: 29 esiti dal 2026-07-01 al 2026-07-25 in `memoria-squadra/archivio/a.md` (potatura del 2026-12-09 03:02). Non si cancella niente: si archivia."]), 30);
+  assert.equal(q([esito, "> 📦 Storia archiviata: 10 esiti dal 2026-07-01 al 2026-07-25 in `memoria-squadra/archivio/a.md` (potatura del 2026-12-09 03:02). Non si cancella niente: si archivia. Di questi, 4 erano già in archivio e non sono stati riscritti."]), 7);
+  assert.equal(q([esito, "> 📦 Storia archiviata: 6 esiti dal 2026-07-01 al 2026-07-25 erano già in archivio (`memoria-squadra/archivio/a.md`) e non sono stati riscritti (potatura del 2026-12-09 03:02)."]), 1);
+  assert.equal(q([esito, "> 📦 Storia archiviata: 3 esiti dal 2026-07-01 al 2026-07-02 in `x.md`.", "> 📦 Storia archiviata: 2 esiti dal 2026-07-03 al 2026-07-04 in `y.md`."]), 6);
+});
+
 test("il foglio degli obiettivi vero si rilegge: ogni senior col suo numero, l'AD con i suoi due", () => {
   const vero = readFileSync(join(QUI, "../../../MyCity-Vault/05-Soldi-Rischi/OKR-Squadra.md"), "utf8");
   const okr = leggiOkr(vero, new Set(["vendite", "tech", "account-negozi", "marketing"]))!;
@@ -107,7 +116,7 @@ test("il foglio degli obiettivi vero si rilegge: ogni senior col suo numero, l'A
 test("il quaderno vero si rilegge: quanti esiti, e il più recente per primo", () => {
   const vero = readFileSync(join(QUI, "../../../memoria-squadra/account-negozi.md"), "utf8");
   const q = leggiQuaderno(vero, aIso)!;
-  assert.ok(q.esiti >= 40, `account-negozi aveva 48 esiti il 9/12, letti ${q.esiti}`);
+  assert.ok(q.esiti >= 40, `account-negozi aveva 48 esiti il 9/12, contando quelli in archivio; letti ${q.esiti}`);
   assert.ok(Date.parse(q.ultimi[0].quando) >= Date.parse(q.ultimi[1].quando));
   assert.equal(leggiQuaderno("", aIso)?.esiti, 0);
   assert.equal(leggiQuaderno(null, aIso), null);
@@ -188,6 +197,7 @@ const lav = (x: Partial<LavoroTrovato> & { id: string; titolo: string }): Lavoro
   compito: "",
   esito: null,
   promessa: null,
+  promessaNonValida: null,
   ...x,
 });
 const promessa = (entro: string, ritardo = 0, chi = "seo", saltate = 0) => ({ entro, chi, quando: "2026-12-02T09:00:00Z", motivo: null, spostata: saltate, saltate, ritardo });
@@ -276,4 +286,84 @@ test("il quaderno scritto in disordine dà comunque il più recente per primo", 
   const q = leggiQuaderno("- 2026-11-01 10:00 · Titoli · V4\n- 2026-12-07 10:00 · Scheda Google · V5\n- 2026-10-01 10:00 · Pagine · V3\n", aIso)!;
   assert.equal(q.ultimi[0].cosa, "Scheda Google");
   assert.deepEqual(q.ultimi.map((e) => e.cosa), ["Scheda Google", "Titoli", "Pagine"]);
+});
+
+// ─── Le prove del terzo collaudo (9/12): le mutazioni rimaste vive e le promesse scritte male ───
+
+test("una sola fonte cieca basta a non dire «niente in sospeso»: anche solo gli obiettivi, o solo il quaderno", () => {
+  const senzaOkr = scrivaniaDi({ senior: "seo", okr: null, quaderno: quadernoFresco, caccia: finta([]), adesso });
+  assert.match(senzaOkr.primaCosa, /^Da qui non vedo il foglio degli obiettivi:/);
+  const senzaQuaderno = scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: null, caccia: finta([]), adesso });
+  assert.match(senzaQuaderno.primaCosa, /^Da qui non vedo il quaderno:/);
+  // Le parole delle fonti: senza «tuo» (il riquadro parla in terza persona) e senza virgole dentro.
+  const tutte = fontiCieche({ okr: null, quaderno: null, caccia: { registro: null, sala: null, compiti: null, marketplace: null } });
+  assert.equal(tutte.length, 6);
+  for (const f of tutte) assert.ok(!/,|\btuo\b/.test(f), f);
+  assert.equal(elencoParole(["a", "b", "c"]), "a, b e c");
+  assert.equal(elencoParole(["a"]), "a");
+  // E nel testo l'elenco compare una volta sola: già detto nella prima cosa, non si ripete in fondo.
+  const t = testoScrivania(scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: quadernoFresco, caccia: finta([], { marketplace: null, sala: null }), adesso }));
+  assert.equal((t.match(/i dati del marketplace/g) ?? []).length, 1, t);
+});
+
+test("una promessa scaduta viene prima anche quando il registro non si legge", () => {
+  // La promessa arriva da un compito: il registro è cieco, ma quella si vede, ed è scaduta.
+  const trovato: CompitoMinimo = { id: "k1", creato: "2026-12-01T09:00:00Z", aggiornato: "2026-12-01T09:30:00Z", stato: "fatto", chi: "seo", squadra: false, testo: "cerca lavoro", esito: null, risposta: "TROVATO: giallo · Completa la scheda Google del forno — 3 campi vuoti visti il 1/12" };
+  const c0 = cacciaLavori({ roster: ROSTER, registro: null, sala: [], compiti: [trovato], marketplace: null, aIso, adesso });
+  const id = c0.lavori[0].id;
+  const preso: CompitoMinimo = { ...trovato, id: "k2", creato: "2026-12-02T09:00:00Z", aggiornato: "2026-12-02T09:30:00Z", risposta: `PRESO: ${id} entro 2026-12-05 · aspetto le foto` };
+  const c = cacciaLavori({ roster: ROSTER, registro: null, sala: [], compiti: [trovato, preso], marketplace: null, aIso, adesso });
+  const s = scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: quadernoFresco, caccia: c, adesso });
+  assert.equal(s.inRitardo, 1);
+  assert.match(s.primaCosa, /^Prima la promessa scaduta: «Completa la scheda Google del forno», promessa per il 5\/12, in ritardo di 4 giorni/);
+});
+
+test("l'ultimo lavoro chiuso si conta coi giorni di Piacenza anche a cavallo della mezzanotte", () => {
+  // Chiuso alle 23:30 dell'8/12 a Piacenza (22:30 a Londra), letto alle 00:30 del 9/12 (23:30 dell'8/12 a Londra).
+  const q = leggiQuaderno("- 2026-12-08 22:30 · Titoli delle pagine · V4\n", aIso);
+  const s = scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: q, caccia: finta([]), adesso: Date.parse("2026-12-08T23:30:00Z") });
+  assert.equal(s.ultimoEsito?.giorni, 1);
+  assert.match(testoScrivania(s), /Ultimo lavoro chiuso: ieri/);
+});
+
+test("la parola data: una data già passata e poi spostata non è «in tempo», anche se il lavoro finisce entro la nuova", () => {
+  const a = trova("Completa la scheda Google del forno");
+  const righe = [
+    a.riga,
+    prendi(a.id, "2026-12-04"),
+    prendi(a.id, "2026-12-10", "2026-12-05 09:00", "il fornaio era malato"),
+    rigaChiuso({ senior: "seo", id: a.id, esito: "fatto, scheda completa", quando: "2026-12-08 10:00" }),
+  ];
+  const l = caccia(righe).lavori[0];
+  assert.deepEqual([l.stato, l.promessa?.ritardo, l.promessa?.saltate], ["chiuso", 0, 1]);
+  const s = scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: quadernoFresco, caccia: caccia(righe), adesso });
+  assert.deepEqual(s.parola, { inTempo: 0, inRitardo: 1, mancate: 1 });
+  // Spostata il giorno stesso della scadenza: non è una data mancata, e il lavoro finito entro la nuova è in tempo.
+  const giusto = [a.riga, prendi(a.id, "2026-12-04"), prendi(a.id, "2026-12-10", "2026-12-04 18:00", "il fornaio rientra il 9"), rigaChiuso({ senior: "seo", id: a.id, esito: "fatto", quando: "2026-12-08 10:00" })];
+  assert.equal(caccia(giusto).lavori[0].promessa?.saltate, 0);
+  assert.deepEqual(scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: quadernoFresco, caccia: caccia(giusto), adesso }).parola, { inTempo: 1, inRitardo: 0, mancate: 0 });
+});
+
+test("una riga PRESO scritta male sta sulla scrivania di chi l'ha scritta, e va riscritta subito dopo le promesse scadute", () => {
+  const a = trova("Completa la scheda Google del forno");
+  const b = trova("Rispondi alle recensioni nuove del forno", "2026-12-01 11:00");
+  const male: CompitoMinimo = { id: "k3", creato: "2026-12-08T09:00:00Z", aggiornato: "2026-12-08T09:30:00Z", stato: "fatto", chi: "AD", squadra: false, testo: "chiedi al seo", esito: null, risposta: `PRESO: @seo · ${a.id} entro 2027-03-01 · rifaccio tutto` };
+  const c = caccia([a.riga, b.riga, prendi(b.id, "2026-12-20")], [male]);
+  const la = c.lavori.find((l) => l.id === a.id)!;
+  assert.equal(la.stato, "preso");
+  assert.equal(la.promessa, null);
+  assert.equal(la.promessaNonValida?.chi, "seo");
+  assert.match(la.promessaNonValida?.perche ?? "", /troppi|60|due mesi/);
+  const s = scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: quadernoFresco, caccia: c, adesso });
+  assert.deepEqual(s.nonValide.map((l) => l.id), [a.id]);
+  assert.match(s.primaCosa, new RegExp(`^Riscrivi la promessa per «Completa la scheda Google del forno»: la riga PRESO non vale: .*PRESO: ${a.id} entro AAAA-MM-GG`));
+  assert.match(testoScrivania(s), /Promesse scritte male, da riscrivere: 1\./);
+  // Una promessa scaduta viene ancora prima.
+  const tardi = caccia([a.riga, b.riga, prendi(b.id, "2026-12-05")], [male]);
+  assert.match(scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: quadernoFresco, caccia: tardi, adesso }).primaCosa, /^Prima la promessa scaduta/);
+  // Una riga giusta scritta dopo la sistema.
+  const giusta: CompitoMinimo = { ...male, id: "k4", creato: "2026-12-08T11:00:00Z", aggiornato: "2026-12-08T11:30:00Z", risposta: `PRESO: @seo · ${a.id} entro 2026-12-30 · rifaccio tutto` };
+  const ok = caccia([a.riga], [male, giusta]).lavori[0];
+  assert.equal(ok.promessaNonValida, null);
+  assert.equal(ok.promessa?.entro, "2026-12-30");
 });

@@ -7,7 +7,7 @@
 // sono in @/lib/ufficio/caccia (pure, provate da lib/ufficio-caccia.test.mts); la lettura nella rotta /api/ufficio/lavori-trovati.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { aperto, type Caccia, type Colore, type FonteTrovato, type LavoroTrovato, type StatoTrovato } from "@/lib/ufficio/caccia";
-import { parolePromessa } from "@/lib/ufficio/scrivania";
+import { paroleNonValida, parolePromessa } from "@/lib/ufficio/scrivania";
 
 // I colori sono quelli della regola d'oro, scritti in parole.
 export type DatiTrovati = Caccia & { marketplace_letto?: string | null; marketplace_collegato?: boolean };
@@ -213,6 +213,11 @@ export function CasellaLavoriTrovati({
                         {l.promessa.motivo ? ` (${l.promessa.motivo})` : ""}
                       </div>
                     )}
+                    {l.promessaNonValida && (
+                      <div className="text-xs mt-1 text-[#b23a48] font-semibold break-words">
+                        {nomeDi(l.promessaNonValida.chi === "AD" || esiste(l.promessaNonValida.chi) ? l.promessaNonValida.chi : nome)}: {paroleNonValida(l)}. Va riscritta.
+                      </div>
+                    )}
                     {l.esito && <div className="text-xs text-black/60 mt-1 break-words">Com&apos;è finita: {l.esito}</div>}
                     <div className="mt-[8px] pt-[8px] flex flex-wrap items-center gap-2 mt-auto">
                       <span className="text-xs font-medium" style={{ color: c.colore }} title={c.parola}>
@@ -285,6 +290,7 @@ export function TrovatiDelSenior({ senior, lt, metti }: { senior: string; lt: La
               {l.promessa && (
                 <span className={`block text-xs ${l.promessa.ritardo > 0 ? "text-[#b23a48] font-semibold" : "text-black/55"}`}>{parolePromessa(l)}</span>
               )}
+              {l.promessaNonValida && <span className="block text-xs text-[#b23a48] font-semibold">{paroleNonValida(l)}</span>}
             </span>
           </li>
         ))}

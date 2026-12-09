@@ -573,6 +573,31 @@ export async function leggiRigheCompitiUfficio(limit: number): Promise<Lavoro[] 
 }
 
 /**
+ * I compiti dell'ufficio dal giorno `dal` che portano una riga per la casella «Lavori trovati» (TROVATO, PRESO, CHIUSO)
+ * o il segno di un lavoro affidato. Una promessa vale fino a 60 giorni, e il suo compito usciva dagli ultimi 120 letti
+ * da leggiRigheCompitiUfficio (collaudo del 9/12). `like` distingue le maiuscole: «preso» nel testo non conta.
+ */
+export async function leggiRigheCompitiUfficioConRighe(dal: string, limit: number): Promise<Lavoro[] | null> {
+  if (!memoryConnected()) return null;
+  const params = new URLSearchParams({
+    select: "id,created_at,updated_at,stato,richiesta,risultato,esperto",
+    richiesta: "like.[ufficio]*",
+    created_at: `gte.${dal}`,
+    or: "(risultato.like.*PRESO*,risultato.like.*CHIUSO*,risultato.like.*TROVATO*,richiesta.like.*lavoro trovato t-*)",
+    order: "created_at.desc",
+    limit: String(limit),
+  });
+  try {
+    const res = await sbGet(`${URL}/rest/v1/lavori?${params}`, { headers: headers(), cache: "no-store" });
+    if (!res.ok) return null;
+    const j = await res.json();
+    return Array.isArray(j) ? (j as Lavoro[]) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Come countLavori, ma con più filtri insieme (es. `{ stato: "eq.fatto", updated_at: "gte.<iso>" }`).
  * Torna `null` se non riesce a leggere: per l'ufficio (/ufficio) «zero lavori finiti» e «non so» sono
  * due verdetti diversi, e il secondo non deve passare per il primo.

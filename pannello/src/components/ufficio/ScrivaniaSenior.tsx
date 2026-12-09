@@ -8,7 +8,7 @@
 import { useEffect, useState } from "react";
 import { usePanelSync } from "@/lib/panel-sync";
 import { giornoCorto } from "@/lib/ufficio/caccia";
-import { GIORNI_FERMO, parolePromessa, quantoFa, type Scrivania } from "@/lib/ufficio/scrivania";
+import { elencoParole, GIORNI_FERMO, paroleNonValida, parolePromessa, quantoFa, type Scrivania } from "@/lib/ufficio/scrivania";
 
 /** Se la scrivania di questo senior è già sullo schermo la tiene; se non c'era, dice «non si legge». */
 function tieniSeGiaLetta(senior: string) {
@@ -93,6 +93,19 @@ export function ScrivaniaSenior({ senior, ora }: { senior: string; ora: string |
           </ul>
         </div>
       )}
+      {(s.nonValide ?? []).length > 0 && (
+        <div>
+          <div className="text-sm text-[#b23a48]">Promesse scritte male, da riscrivere: {(s.nonValide ?? []).length}</div>
+          <ul className="mt-0.5 space-y-0.5 text-sm">
+            {(s.nonValide ?? []).slice(0, 5).map((l) => (
+              <li key={l.id}>
+                <span className="font-medium">{l.titolo}</span>
+                <span className="ml-1 text-xs text-[#b23a48]">— {paroleNonValida(l)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {s.passaggi.length > 0 && <div className="text-sm text-black/75">Passaggi dei colleghi da raccogliere: {s.passaggi.length}.</div>}
       {s.parola.inTempo + s.parola.inRitardo + s.parola.mancate > 0 && (
         <div className="text-xs text-black/60">
@@ -105,7 +118,7 @@ export function ScrivaniaSenior({ senior, ora }: { senior: string; ora: string |
         {s.primaCosa}
       </div>
       {(s.cieche ?? []).length > 0 && (
-        <div className="text-xs text-[#9a6b00]">Da qui non si legge: {(s.cieche ?? []).join(", ")}. Quello che manca qui sopra può stare lì.</div>
+        <div className="text-xs text-[#9a6b00]">Da qui non si legge: {elencoParole(s.cieche ?? [])}. Quello che manca qui sopra può stare lì.</div>
       )}
     </div>
   );

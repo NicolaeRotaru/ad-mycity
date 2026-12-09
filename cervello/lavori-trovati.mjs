@@ -18,12 +18,16 @@
  *   node cervello/lavori-trovati.mjs --tutti               # anche quelli fatti e chiusi
  *   node cervello/lavori-trovati.mjs --json
  *   node cervello/lavori-trovati.mjs trova <senior> "<titolo con un verbo>" --perche "<prova: numero e fonte>" [--colore verde|giallo|rosso]
- *   node cervello/lavori-trovati.mjs chiudi <t-xxxxxx> "<fatto: …, oppure perché non va più fatto>" [--senior <chi chiude>]
+ *   node cervello/lavori-trovati.mjs chiudi <t-xxxxxx> "<fatto: …, oppure perché non va più fatto>" [--senior <chi chiude>] [--dal-compito]
  *   node cervello/lavori-trovati.mjs prendo <t-xxxxxx> --entro 2026-12-12|+3 [--motivo "<perché la data cambia>"] [--senior <chi>]
  *
  * «prendo» è la parola data di un senior vero: prende il lavoro e promette un giorno. Se la data slitta si scrive
  * di nuovo, col motivo, PRIMA della scadenza: la casella e la scrivania (cervello/scrivania.mjs) contano le volte
  * che una data è stata spostata e i giorni di ritardo.
+ *
+ * Un lavoro trovato e preso dentro un compito dell'ufficio sta nel database, non qui: da qui non si vede. Per
+ * chiuderlo da riga di comando si dice che arriva da lì con «--dal-compito --senior <chi>»; dentro un compito basta la
+ * riga «CHIUSO: @nome · t-xxxxxx · com'è finita» in fondo alla risposta (collaudo del 9/12).
  *
  * Da qui si leggono il registro dei lavori trovati, il registro della squadra e il cartellino. I compiti
  * dell'ufficio e i dati del marketplace stanno nel database: li legge solo il Pannello, e qui si dice.
@@ -204,13 +208,18 @@ async function main(argv) {
     // Si chiude un lavoro scritto nel registro, o uno preso con una promessa (anche se arriva da un compito): chi ha
     // promesso deve poter chiudere. Quelli trovati nei dati e mai presi spariscono da soli quando il dato cambia.
     const promesse = await promesseNelRegistro(id);
-    if (!(l && l.fonte === "senior") && !(l?.promessa || promesse.length))
-      throw new Error(`nessun lavoro scritto o preso nel registro ha il segno «${id}»`);
+    const dalCompito = Boolean(opz["dal-compito"]);
+    if (!(l && l.fonte === "senior") && !(l?.promessa || promesse.length) && !dalCompito)
+      throw new Error(
+        `nessun lavoro scritto o preso nel registro ha il segno «${id}». Se l'hai trovato o preso in un compito dell'ufficio, da qui non si vede: aggiungi --dal-compito --senior <chi chiude>, oppure scrivi in fondo alla risposta «CHIUSO: @nome · ${id} · com'è finita»`,
+      );
+    if (dalCompito && !l && !opz.senior) throw new Error("con --dal-compito dì chi chiude: --senior <nome>");
     if (l?.stato === "chiuso") {
       console.log(`Già chiuso (${id}): ${l.esito ?? ""}`);
       return 0;
     }
-    const chiChiude = String(opz.senior ?? l?.senior ?? promesse[promesse.length - 1]?.chi ?? "");
+    const chiChiude = String(opz.senior ?? l?.senior ?? promesse[promesse.length - 1]?.chi ?? "").replace(/^@/, "");
+    if (chiChiude && !nomi.has(chiChiude)) throw new Error(`«${chiChiude}» non è nella squadra (.claude/agents)`);
     const riga = c.rigaChiuso({ senior: chiChiude, id, esito: esito.join(" "), quando: oraPiacenza() });
     const scritto = aggiungiRiga(FILE, riga, process.env, { intestazione: INTESTAZIONE });
     if (scritto == null) {
@@ -218,6 +227,7 @@ async function main(argv) {
       return 3;
     }
     console.log(riga);
+    console.log(`Se questa sessione non pubblica la memoria, scrivi anche in fondo alla risposta: CHIUSO: @${chiChiude} · ${id} · ${esito.join(" ")}`);
     return 0;
   }
 
@@ -249,9 +259,12 @@ async function main(argv) {
     if (gia && c.giorniTra(gia.entro, oggi) > 0)
       console.log(`Attenzione: la data di prima (${c.giornoCorto(gia.entro)}) era già passata. Resta scritta come data mancata: la promessa nuova non la cancella.`);
     if (!l) console.log("Attenzione: questo segno non lo vedo da qui. La promessa vale se il segno è giusto: controllalo nella casella dell'ufficio.");
+    // Le promesse fatte in un compito stanno nel database: da qui non si vedono, e la seconda senza motivo passerebbe.
+    if (!gia)
+      console.log("Se questo lavoro l'avevi già promesso in un compito dell'ufficio, da qui non lo vedo: senza motivo la data nuova non vale. Riscrivi con --motivo \"…\", oppure controlla nella casella dell'ufficio.");
     // Dove la memoria non si pubblica (un compito dell'ufficio, una routine senza push) la riga qui sopra resta su questo
     // disco: la casella la vede solo se la scrivi anche nella risposta.
-    console.log(`Se questa sessione non pubblica la memoria, scrivi anche in fondo alla risposta: PRESO: ${id} entro ${entro}${opz.motivo ? ` · ${String(opz.motivo)}` : ""}`);
+    console.log(`Se questa sessione non pubblica la memoria, scrivi anche in fondo alla risposta: PRESO: @${senior} · ${id} entro ${entro}${opz.motivo ? ` · ${String(opz.motivo)}` : ""}`);
     return 0;
   }
 

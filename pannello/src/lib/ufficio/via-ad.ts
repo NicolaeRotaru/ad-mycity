@@ -136,8 +136,27 @@ export function leggiEsito(corpo: unknown): EsitoLetto {
   return { ok: true, id, stato: "errore", risultato: taglia(`L'AD non ha consegnato il compito: ${perche}.${coda}`) };
 }
 
-function taglia(s: string): string {
-  return s.length > MAX_RISPOSTA ? s.slice(0, MAX_RISPOSTA - 1) + "…" : s;
+/** Le righe che la casella «Lavori trovati» rilegge dalla risposta (le stesse forme di lib/ufficio/caccia). */
+const RE_RIGA_CASELLA = /^[\s>*•`-]*(?:\d{1,2}[.)]\s*)?(?:🔎\s*)?(?:@?[a-z0-9-]+\s*[:·]\s*)?\**(?:TROVATO|PRESO|CHIUSO)\**\s*:/iu;
+export const RIGHE_RICOPIATE = "Righe per la casella «Lavori trovati», ricopiate dalla risposta tagliata:";
+
+/**
+ * Una risposta troppo lunga si taglia tenendo l'inizio. Le righe TROVATO, PRESO e CHIUSO però stanno in fondo: tagliando
+ * si perdevano proprio quelle (collaudo del 9/12). Si ricopiano dopo il taglio, le più recenti, entro un quarto dello
+ * spazio; una riga che c'era già prima del taglio non fa danno, perché la caccia tiene l'ultima per segno.
+ */
+export function taglia(s: string): string {
+  if (s.length <= MAX_RISPOSTA) return s;
+  const righe = s.split("\n").filter((r) => RE_RIGA_CASELLA.test(r)).map((r) => (r.length > 600 ? r.slice(0, 600) : r));
+  const tenute: string[] = [];
+  let spazio = Math.floor(MAX_RISPOSTA / 4);
+  for (const r of righe.reverse()) {
+    if (r.length + 1 > spazio) break;
+    tenute.unshift(r);
+    spazio -= r.length + 1;
+  }
+  const coda = tenute.length ? `\n\n${RIGHE_RICOPIATE}\n${tenute.join("\n")}` : "";
+  return s.slice(0, MAX_RISPOSTA - 1 - coda.length) + "…" + coda;
 }
 
 /** La nota che sta nella riga mentre l'AD lavora: la pagina la mostra sotto il compito. */

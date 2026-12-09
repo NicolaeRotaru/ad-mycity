@@ -61,3 +61,31 @@ test("l'esenzione vale solo per l'esito: la rotta che crea i compiti resta dietr
   assert.equal(sconosciuto("/api/ufficio/compito"), false);
   assert.equal(sconosciuto("/api/ufficio/compito/esito"), true, "passa la serratura: la difesa la esegue la rotta");
 });
+
+test("una risposta troppo lunga si taglia, ma le righe TROVATO, PRESO e CHIUSO in fondo restano", async () => {
+  const { MAX_RISPOSTA, RIGHE_RICOPIATE, taglia } = await import("./ufficio/via-ad.ts");
+  const { compitoPerCaccia, preparaCompito } = await import("./ufficio/compito.ts");
+  const { presiNellaRisposta, chiusiNellaRisposta, trovatiNellaRisposta } = await import("./ufficio/caccia.ts");
+  const fondo = [
+    "TROVATO: giallo · Chiama il fornaio per confermare l'ordine — ordine fermo da 3 giorni nel database",
+    "PRESO: @seo · t-6f152d entro 2026-12-20 · aspetto le foto",
+    "**CHIUSO:** @seo · t-0a0b0c · scheda completata",
+  ].join("\n");
+  const lunga = `${"Il giro di oggi, parola per parola. ".repeat(900)}\n\n${fondo}`;
+  assert.ok(lunga.length > MAX_RISPOSTA, "la prova deve superare il taglio");
+  const t = taglia(lunga);
+  assert.ok(t.length <= MAX_RISPOSTA, `tagliata a ${t.length}, il tetto è ${MAX_RISPOSTA}`);
+  assert.ok(t.includes(RIGHE_RICOPIATE));
+  assert.equal(taglia("corta"), "corta");
+  // E passa dalla strada vera: l'esito tagliato diventa la risposta del compito, e la caccia la rilegge.
+  const e = leggiEsito({ lavoro_id: "6f1c2a3b-1111-4222-8333-444455556666", ok: true, risultato: lunga });
+  assert.ok(e.ok && e.risultato!.length <= MAX_RISPOSTA);
+  const squadra = { stanze: [{ titolo: "Crescita", membri: [{ nome: "seo" }] }] };
+  const p = preparaCompito({ senior: "seo", testo: "guarda le schede" }, squadra, new Date("2026-12-09T09:00:00Z"));
+  assert.ok(p.ok);
+  const c = compitoPerCaccia({ id: "r1", created_at: "2026-12-09T09:00:00Z", updated_at: "2026-12-09T09:30:00Z", stato: "fatto", richiesta: p.richiesta, risultato: e.ok ? e.risultato! : "" })!;
+  const roster = new Set(["seo"]);
+  assert.equal(presiNellaRisposta(c, roster)[0]?.entro, "2026-12-20");
+  assert.equal(chiusiNellaRisposta(c)[0]?.esito, "scheda completata");
+  assert.equal(trovatiNellaRisposta(c, roster).length, 1);
+});

@@ -39,6 +39,8 @@ export type Scrivania = {
   ultimoEsito: (EsitoQuaderno & { giorni: number }) | null;
   /** Le promesse ancora aperte, la più in ritardo per prima. */
   promesse: LavoroTrovato[];
+  /** I lavori presi con una riga PRESO che non vale (data che non si legge, oltre i 60 giorni, spostata senza motivo). */
+  nonValide: LavoroTrovato[];
   inRitardo: number;
   /** I passaggi dei colleghi che non ha ancora raccolto. */
   passaggi: LavoroTrovato[];
@@ -58,18 +60,31 @@ export type Scrivania = {
   cieche: string[];
 };
 
-/** Le fonti non lette, in parole: le stesse per il testo, per il programma e per il riquadro della pagina. */
+/**
+ * Le fonti non lette, in parole: le stesse per il testo, per il programma e per il riquadro della pagina. Senza «tuo»
+ * (il riquadro parla del senior in terza persona) e senza virgole dentro, così l'elenco si legge (collaudo del 9/12).
+ */
 export function fontiCieche(f: Scrivania["fonti"]): string[] {
   const c = f.caccia;
   return [
     f.okr == null ? "il foglio degli obiettivi" : null,
-    f.quaderno == null ? "il tuo quaderno" : null,
+    f.quaderno == null ? "il quaderno" : null,
     c == null ? "i lavori trovati" : null,
-    c && c.registro == null ? "il registro dei lavori trovati, con le promesse" : null,
-    c && c.sala == null ? "il registro della squadra, con i passaggi" : null,
+    c && c.registro == null ? "il registro dei lavori trovati e delle promesse" : null,
+    c && c.sala == null ? "il registro della squadra e dei passaggi" : null,
     c && c.compiti == null ? "i compiti dell'ufficio" : null,
     c && c.marketplace == null ? "i dati del marketplace" : null,
   ].filter((x): x is string => x != null);
+}
+
+/** «a», «a e b», «a, b e c». */
+export function elencoParole(voci: string[]): string {
+  return voci.length < 2 ? (voci[0] ?? "") : `${voci.slice(0, -1).join(", ")} e ${voci[voci.length - 1]}`;
+}
+
+/** Una riga PRESO che non vale, in parole: per la scrivania e per la casella. */
+export function paroleNonValida(l: Pick<LavoroTrovato, "promessaNonValida">): string {
+  return l.promessaNonValida ? `la riga PRESO non vale: ${l.promessaNonValida.perche}` : "";
 }
 
 /** «🧠 AD (su sé stessa)», «🤝 vendite», «**seo**» → il nome della squadra, se c'è. */
@@ -103,7 +118,18 @@ export function leggiOkr(testo: string | null, roster: Set<string>): Okr | null 
 export function leggiQuaderno(testo: string | null, aIso: (v: string) => string): Quaderno | null {
   if (testo == null) return null;
   const tutti: EsitoQuaderno[] = [];
+  let archiviati = 0;
   for (const riga of testo.split("\n")) {
+    // La potatura sposta gli esiti vecchi in archivio e lascia una riga che li conta: senza, «in tutto»
+    // diceva 20 a un senior che ne aveva chiusi 49. Gli esiti che erano già in archivio non si ricontano.
+    const rimando = riga.match(/^> 📦 Storia archiviata: (\d+) esiti\b/u);
+    if (rimando) {
+      if (!/^[^`]*erano già in archivio/u.test(riga)) {
+        const doppi = Number(riga.match(/Di questi, (\d+) erano già in archivio/u)?.[1] ?? 0);
+        archiviati += Math.max(0, Number(rimando[1]) - doppi);
+      }
+      continue;
+    }
     const m = riga.match(/^- (\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?)\s+·\s+(.+)$/);
     if (!m) continue;
     const iso = aIso(m[1].length === 10 ? `${m[1]} 12:00` : m[1]);
@@ -111,7 +137,7 @@ export function leggiQuaderno(testo: string | null, aIso: (v: string) => string)
     tutti.push({ quando: iso, cosa: pulisci(m[2].split(" · ")[0].replace(/\*\*|`/g, ""), 110) });
   }
   tutti.sort((a, b) => Date.parse(b.quando) - Date.parse(a.quando));
-  return { esiti: tutti.length, ultimi: tutti.slice(0, 3) };
+  return { esiti: tutti.length + archiviati, ultimi: tutti.slice(0, 3) };
 }
 
 const daFare = (l: LavoroTrovato) => aperto(l);
@@ -122,11 +148,13 @@ export function scrivaniaDi(input: { senior: string; okr: Okr | null; quaderno: 
   const oggi = giornoRoma(adesso);
   // Un lavoro è di chi lo deve fare; una promessa è di chi l'ha fatta (l'AD che prende un lavoro del seo
   // risponde lui della data, non il seo — collaudo del 9/12).
-  const suoi = (caccia?.lavori ?? []).filter((l) => (l.promessa ? l.promessa.chi === senior : l.senior === senior));
+  // Lo stesso per una riga PRESO che non vale: il lavoro è di chi l'ha scritta, che la deve riscrivere.
+  const suoi = (caccia?.lavori ?? []).filter((l) => (l.promessa?.chi ?? l.promessaNonValida?.chi ?? l.senior) === senior);
   const promesse = suoi
     .filter((l) => daFare(l) && l.promessa)
     .sort((a, b) => (b.promessa!.ritardo - a.promessa!.ritardo) || a.promessa!.entro.localeCompare(b.promessa!.entro));
   const inRitardo = promesse.filter((l) => l.promessa!.ritardo > 0).length;
+  const nonValide = suoi.filter((l) => daFare(l) && l.promessaNonValida);
   const passaggi = suoi.filter((l) => l.stato === "nuovo" && l.fonte === "passaggio");
   const trovati = suoi.filter((l) => l.stato === "nuovo" && l.fonte !== "passaggio");
   const affidati = suoi.filter((l) => l.stato === "affidato" && !l.promessa);
@@ -154,6 +182,10 @@ export function scrivaniaDi(input: { senior: string; okr: Okr | null; quaderno: 
       const p = tardi.promessa!;
       return `Prima la promessa scaduta: «${tardi.titolo}», promessa per il ${giornoCorto(p.entro)}, in ritardo di ${p.ritardo} ${p.ritardo === 1 ? "giorno" : "giorni"}. Chiudila oggi, oppure sposta la data e scrivi perché.`;
     }
+    // Una promessa scritta male non si vede da nessuna parte come data: va riscritta prima di tutto il resto.
+    const sbagliata = nonValide[0];
+    if (sbagliata)
+      return `Riscrivi la promessa per «${sbagliata.titolo}»: ${paroleNonValida(sbagliata)}. Scrivi di nuovo «PRESO: ${sbagliata.id} entro AAAA-MM-GG · perché», con un giorno vero entro due mesi.`;
     if (promesseCieche)
       return `Non vedo le tue promesse: da qui non si legge ${!caccia ? "la caccia ai lavori" : "il registro dei lavori trovati"}. Prima di scegliere, guarda cosa hai promesso e per quando.`;
     if (passaggi.length) return `Raccogli il passaggio di ${passaggi[0].da}: un collega aspetta da te. ${passaggi[0].perche}`;
@@ -164,7 +196,7 @@ export function scrivaniaDi(input: { senior: string; okr: Okr | null; quaderno: 
       return `Non chiudi un lavoro da ${ultimoEsito.giorni} giorni. Guarda il tuo numero e i dati veri del tuo campo, e trova un lavoro che lo sposti.`;
     if (quaderno && quaderno.esiti === 0) return "Non hai ancora chiuso nessun lavoro. Guarda il tuo numero e i dati veri del tuo campo, e trova il primo.";
     if (numero && numero.length === 0) return "Non possiedi nessun numero nel foglio degli obiettivi: chiedi all'AD quale numero porti, prima di scegliere il lavoro.";
-    if (cieche.length) return `Da qui non vedo ${cieche.join(", ")}: non posso dire che non hai niente in sospeso. Guardali prima di scegliere.`;
+    if (cieche.length) return `Da qui non vedo ${elencoParole(cieche)}: non posso dire che non hai niente in sospeso. Guardali prima di scegliere.`;
     return "Niente in sospeso: cerca il lavoro che nessuno ti ha chiesto e che sposta il tuo numero.";
   })();
 
@@ -177,6 +209,7 @@ export function scrivaniaDi(input: { senior: string; okr: Okr | null; quaderno: 
     esiti: quaderno ? quaderno.esiti : null,
     ultimoEsito,
     promesse,
+    nonValide,
     inRitardo,
     passaggi,
     trovati,
@@ -225,6 +258,10 @@ export function testoScrivania(s: Scrivania): string {
     r.push(`Le tue promesse aperte: ${s.promesse.length}${s.inRitardo ? `, ${s.inRitardo} in ritardo` : ""}.`);
     r.push(...elencoVoci(s.promesse, (l) => `«${l.titolo}» — ${parolePromessa(l)} · ${l.id}`));
   }
+  if (s.nonValide.length) {
+    r.push(`Promesse scritte male, da riscrivere: ${s.nonValide.length}.`);
+    r.push(...elencoVoci(s.nonValide, (l) => `«${l.titolo}» — ${paroleNonValida(l)} · ${l.id}`));
+  }
   if (s.passaggi.length) {
     r.push(`Passaggi dei colleghi da raccogliere: ${s.passaggi.length}.`);
     r.push(...elencoVoci(s.passaggi, (l) => `da ${l.da}: ${l.perche} · ${l.id}`));
@@ -243,7 +280,9 @@ export function testoScrivania(s: Scrivania): string {
         (s.parola.mancate ? `, ${s.parola.mancate} ${s.parola.mancate === 1 ? "data mancata" : "date mancate"} e poi spostata.` : "."),
     );
   r.push(`Prima cosa da fare: ${s.primaCosa}`);
-  if (s.cieche.length) r.push(`(Da qui non vedo ${s.cieche.join(", ")}: se servono, guardali prima di scegliere.)`);
+  // Se la prima cosa è già «da qui non vedo…», l'elenco non si ripete in fondo (collaudo del 9/12: due volte uguale).
+  const cieche = elencoParole(s.cieche);
+  if (s.cieche.length && !s.primaCosa.includes(cieche)) r.push(`(Da qui non vedo ${cieche}: se servono, guardali prima di scegliere.)`);
   return r.join("\n");
 }
 
