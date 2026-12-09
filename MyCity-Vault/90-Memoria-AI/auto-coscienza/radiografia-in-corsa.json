@@ -1,82 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 03:52",
+  "aggiornato": "2026-12-09 03:57",
   "scansioni": [
-    {
-      "quando": "2026-10-28 01:01",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "workflow",
-      "chi": "riesame wf_b9d92819-bde (qa)",
-      "trovati": 23,
-      "schede": [
-        "L'allarme 'scrivile tu' si chiude solo se l'email parte: se la persona annulla o viene cancellata resta aperto per sempre col suo id",
-        "Oltre i 30 giorni, con la posta ferma, l'amministratore riceve due allarmi identici per la stessa persona e non capisce quale spiegazione è bloccata",
-        "Avvisi ed email in un giro senza tetto di tempo: con posta appesa e ~15 in attesa, gli ultimi non hanno nemmeno l'avviso nel pannello",
-        "Dopo i 30 giorni di attesa, ogni notte ogni amministratore riceve un nuovo avviso «Cancellazioni account non eseguite», uguale a quello della notte prima",
-        "Il giro notturno delle cancellazioni risponde a chi lo chiama, anche al cron esterno, con gli identificativi delle persone e i messaggi grezzi del database",
-        "L'avviso all'assistenza per un messaggio dal modulo contatti parte senza essere aspettato: su Vercel può non partire mai",
-        "Il modulo contatti cade ancora con 500 muto se l'accesso non risponde, e senza inoltro se il database risponde con errore",
-        "Se la lettura del profilo salta durante «Cancella account», una richiesta già in corso riparte da oggi: i 7 giorni e il termine dei 30 si azzerano",
-        "Chi preme di nuovo «Cancella account» su una richiesta già ferma legge «Richiesta registrata… tra 0 giorni» e non vede più il motivo del rinvio",
-        "Se il sito non riesce a rileggere il motivo del rinvio, la pagina dice che non c'è nessun rinvio e torna a contare «tra 0 giorni»",
-        "Cancellazione ferma per un guasto tra l'ottavo e il trentesimo giorno: la pagina conta ancora «tra 0 giorni» con una data già passata",
-        "Se l'email d'allarme fallisce, la campanella dell'admin riceve un avviso nuovo ogni 15 minuti invece che ogni 6 ore",
-        "Le promo saltate per UNSUBSCRIBE_SECRET mancante girano senza scadenza e partono in ritardo quando la chiave arriva",
-        "L'email di annullo dice «il credito ti è stato restituito» anche quando la restituzione è fallita",
-        "Email di annullo spedita dentro la richiesta, senza coda: fino a circa 20 s di attesa, e se fallisce resta solo nel registro",
-        "Promemoria carrello rilasciato senza limite d'età: a posta accesa partono avvisi «4 ore» per carrelli vecchi di settimane",
-        "Senza la casella degli allarmi il sorvegliante si ferma prima della campanella: gli amministratori non ricevono nessun allarme, nemmeno nel pannello",
-        "Quando il giro degli ordini scaduti non riesce a restituire credito, buono o merce, resta solo una riga nel log: il credito del cliente può sparire e nessuno riprova",
-        "Senza la chiave di servizio il giro degli ordini scaduti si rompe con un errore non gestito: niente risposta «non configurato», niente battito",
-        "Se il sorvegliante non riesce a scrivere l'attesa di sei ore o l'avviso nella campanella non lo dice: gli allarmi ripartono a ogni giro o la campanella resta vuota",
-        "L'email d'allarme agli amministratori mette nomi di negozi e fattorini nell'HTML senza filtro: un nome con un link finisce in un messaggio ufficiale MyCity",
-        "Il promemoria del carrello abbandonato può arrivare due volte alla stessa persona se due giri partono insieme: la presa in carico non guarda se era già preso",
-        "Se la lettura dei profili non riesce, la coda email tratta tutti come «senza consenso» e annulla per sempre le promozioni di quel giro"
-      ],
-      "nota": "riesame del perimetro della fase 2, 27/10 sera: 9 revisori, 11 verificatori; gravi nati confermati 1584 e 1658",
-      "file": {
-        "app/api/account/delete/route.ts": "8630b7b3a3ea",
-        "app/api/contact/route.ts": "86f3ae93a53f",
-        "app/api/account/export/route.ts": "4ffad10296df",
-        "app/api/cron/abandoned-carts/route.ts": "a363e04f1e82",
-        "app/api/cron/expire-stale-orders/route.ts": "627de542821e",
-        "app/api/cron/operational-alerts/route.ts": "7d95d8056ada",
-        "app/api/cron/process-deletions/route.ts": "c58cde50d99e",
-        "app/api/cron/send-emails/route.ts": "cfac3688e95e",
-        "app/api/seller/products/[id]/route.ts": "e526c92f682d"
-      }
-    },
-    {
-      "quando": "2026-10-28 01:01",
-      "casa": "marketplace",
-      "dimensione": "privacy-legale",
-      "repo": "marketplace",
-      "modo": "workflow",
-      "chi": "riesame wf_b9d92819-bde (qa)",
-      "trovati": 14,
-      "schede": [
-        "Senza chiave di servizio, «Annulla eliminazione» dice «Riprova fra un momento» invece di dove scrivere, e promette risposta entro un mese a chi ha solo 7 giorni",
-        "Quando nessun canale arriva a una persona, chi chiede la cancellazione resta senza una strada e senza il diritto di reclamo al Garante, e il server non annota chi era",
-        "Il controllo «il modulo arriva a una persona» guarda solo che le variabili non siano vuote: col supporto su mycity.it le richieste privacy vanno dove nessuno legge",
-        "Cookie policy senza casella: due parentesi di fila e un «casella privacy non ancora attiva» che l'informativa privacy non dice",
-        "La correzione della cookie policy non ha una prova: se torna il vecchio mailto al ripiego, i test restano verdi",
-        "La cookie policy dice che il cookie di accesso dura una settimana, ma resta sul dispositivo 400 giorni",
-        "Il sito non dice chi c'è dietro: niente nome, sede, partita IVA né PEC, il titolare risulta solo «MyCity»",
-        "Cancellazione ferma per un guasto tra l'ottavo e il trentesimo giorno: la pagina conta ancora «tra 0 giorni» con una data già passata",
-        "La cookie policy, fra i trasferimenti fuori dall'Unione europea, non nomina PostHog, che la sua stessa tabella mette negli Stati Uniti",
-        "La cookie policy dice che il cookie _ga di Google Analytics dura 14 mesi, ma il sito non ne fissa la durata e quella predefinita è di 2 anni",
-        "Termini, Privacy e Cookie dicono in pubblico di essere bozze da far validare a un avvocato prima del lancio",
-        "Termini e Privacy sono cambiati diciotto volte da agosto ma dicono ancora «versione 2.0 del 24 maggio», e a chi li aveva accettati non viene chiesto di riaccettarli",
-        "La cookie policy dice che i cookie funzionali ricordano lingua, ultima ricerca e mappa salvata, e subito dopo che non ne installiamo nessuno",
-        "Chi aspetta la cancellazione può riscrivere da solo l'avviso che il sito gli rimostra come «quello che ti abbiamo detto, parola per parola»"
-      ],
-      "nota": "riesame del perimetro della fase 2, 27/10 sera: 9 revisori, 11 verificatori; gravi nati confermati 1584 e 1658",
-      "file": {
-        "app/cookies/page.tsx": "c8b0e2bfadfa"
-      }
-    },
     {
       "quando": "2026-10-28 01:01",
       "casa": "marketplace",
@@ -162,6 +87,49 @@
       "nota": "riesame del perimetro della fase 2, 27/10 sera: 9 revisori, 11 verificatori; gravi nati confermati 1584 e 1658",
       "file": {
         "lib/stripe/client.ts": "73fe82c7de4e"
+      }
+    },
+    {
+      "quando": "2026-10-28 01:01",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "workflow",
+      "chi": "riesame wf_b9d92819-bde (qa)",
+      "trovati": 21,
+      "schede": [
+        "Admin e /shipping danno il confine di 10 km per stagno, ma senza coordinate la cassa accetta qualunque indirizzo",
+        "Spedizioni e Domande frequenti promettono «a negozio chiuso puoi prenotare per domani», ma la sera prima del giorno di chiusura la cassa rifiuta tutte le fasce",
+        "«Vicino a te»: a 10 km, il massimo del cursore, l'avviso vuoto dice ancora «Aumenta il raggio», che non si può più",
+        "La scheda prodotto dice due volte il costo di consegna con due nomi diversi: si può leggere come 6 € invece di 3 €",
+        "La pagina categoria tiene il filtro col camioncino «da 30 € in su» della vecchia soglia: tolto da /search, dimenticato qui",
+        "/shipping: col ritiro in negozio acceso le card diventano 4 in una griglia da 3 e l'ultima resta sola sulla seconda riga",
+        "Promessa 30-60 min al limite in bici: 55 min a 10 km senza contare l'andata del fattorino al negozio",
+        "La pagina dell'unico negozio vero e l'errore di cassa offrono il «Ritiro in negozio», ma il servizio è spento",
+        "La pagina Spedizioni elenca ancora lo stato «Pronto per il ritiro / la consegna» fra i passaggi dell’ordine, ma il ritiro in negozio è spento",
+        "«Vicino a te»: dopo aver dato la posizione non si torna più all’elenco intero, e i negozi senza posizione sulla mappa spariscono senza una parola",
+        "Il pulsante «Scrivi a <indirizzo>» non si restringe e schiaccia il messaggio in una colonna stretta, più alta dello schermo su telefono",
+        "Scheda Privacy: senza casella manda sempre al modulo dei contatti, anche quando il server sa che il modulo non arriva a nessuno",
+        "Il riquadro newsletter della home, se riacceso, promette «una volta a settimana, ogni venerdì», ma nessun invio esiste e le impostazioni la chiamano «mensile»",
+        "Il motivo del rinvio è testo semplice: «(pagina /contact)» e l'indirizzo dentro il motivo non sono cliccabili, nell'email sì",
+        "Su ogni scheda prodotto c'è scritto «oppure con carta adesso», ma in produzione la carta non si può usare",
+        "Ai negozianti diciamo «zero commissioni» e «apri gratis», poi chiediamo 50 euro al mese più il 10%",
+        "La home e «Come funziona» promettono «ti rimborsiamo senza domande» su un forno, dove il reso per legge non c'è",
+        "Cancellazione ferma per un guasto tra l'ottavo e il trentesimo giorno: la pagina conta ancora «tra 0 giorni» con una data già passata",
+        "Con la cancellazione automatica spenta la pagina dell'account non lo dice: mostra «Elimina» anche a chi l'ha già chiesta, e il no arriva solo dopo aver scritto ELIMINA",
+        "La striscia in cima al sito promette ancora «Hai €5 di sconto»: è la promessa più visibile e l'ondata l'ha saltata",
+        "Nelle impostazioni si accendono «Newsletter mensile» e «Promozioni e sconti… coupon», funzioni spente al lancio: la scelta si salva per avvisi che non arriveranno"
+      ],
+      "nota": "riesame del perimetro della fase 2, 27/10 sera: 9 revisori, 11 verificatori; gravi nati confermati 1584 e 1658",
+      "file": {
+        "app/admin/delivery/page.tsx": "f7f20c4d6988",
+        "app/near/page.tsx": "4009c7878350",
+        "components/BuyerOnboardingTour.tsx": "fb74dac9f2c9",
+        "app/profile/settings/page.tsx": "0b1eb227f69d",
+        "app/search/page.tsx": "7b8dd2df608e",
+        "app/shipping/page.tsx": "026df9af06a7",
+        "components/home-sections/HomeSectionRenderer.tsx": "2174f5131771",
+        "components/ui/FreeShippingProgress.tsx": "42c34c7885a2"
       }
     },
     {
@@ -7679,6 +7647,33 @@
         "cervello/scorecard-rubrica.mjs": "c687cc82fa8e",
         "cervello/turno-senior.mjs": "bf29e3596f98",
         "cervello/utilizzo-senior.mjs": "f0e048a27752"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:57",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "ce5c12f06b2f",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "39f166d494e7",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "886c0e38e2be",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "f66f2e3f0b11",
+        "cervello/turno-senior.mjs": "ee9362d9a94e",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
       }
     }
   ]

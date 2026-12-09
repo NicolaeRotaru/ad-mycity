@@ -11,7 +11,8 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { dataEsito, potatura, potaSulDisco, SEGNO_RIMANDO } from "../pota-quaderno.mjs";
+import { dataEsito, LETTORI, potatura, potaSulDisco, SEGNO_RIMANDO } from "../pota-quaderno.mjs";
+import { spawnSync } from "node:child_process";
 import { radiceRepo, ultimoEsito } from "../prompt-senior.mjs";
 
 const OGGI = "2026-12-09";
@@ -95,8 +96,16 @@ test("sul disco: archivio scritto prima, mai sovrascritto, e la seconda potatura
   writeFileSync(join(dir, "memoria-squadra/alfa.md"), readFileSync(join(dir, "memoria-squadra/alfa.md"), "utf8").replace("## Esiti\n", `## Esiti\n- ${a.archivio.match(/al-(\d{4}-\d{2}-\d{2})/)[1]} 09:00 · rientrato tardi · V3 C3 A3 K3 I3 M3 E3 (media 3)\n`));
   potaSulDisco("alfa", { radice: dir, oggi: OGGI, scrivi: true, minimo: 5 });
   const dopo = readFileSync(join(dir, a.archivio), "utf8");
-  assert.ok(dopo.startsWith(archivio), "l'archivio vecchio è stato riscritto invece che allungato");
+  // L'unica riga che cambia è il conto dell'intestazione, che dice gli esiti veri (collaudo del 9/12).
+  const senzaConto = (s) => s.replace(/^esiti: \d+$/m, "esiti: N");
+  assert.ok(senzaConto(dopo).startsWith(senzaConto(archivio)), "l'archivio vecchio è stato riscritto invece che allungato");
   assert.match(dopo, /rientrato tardi/);
+  const veri = dopo.split("\n").filter((r) => dataEsito(r)).length;
+  assert.match(dopo, new RegExp(`^esiti: ${veri}$`, "m"), "l'intestazione non conta gli esiti aggiunti");
+  // Il quaderno torna com'era (un crash, un merge all'indietro) e si ripota: l'archivio non si doppia.
+  writeFileSync(join(dir, "memoria-squadra/alfa.md"), quadernoFinto(60));
+  potaSulDisco("alfa", { radice: dir, oggi: OGGI, scrivi: true, minimo: 5 });
+  assert.equal(readFileSync(join(dir, a.archivio), "utf8"), dopo, "le stesse righe sono finite due volte in archivio");
 });
 
 test("sui quaderni veri, in sola lettura: nessuna riga persa e ultimo esito invariato", () => {
@@ -122,4 +131,59 @@ test("un nome che esce dalla cartella dei quaderni non si pota (radiografia del 
     assert.ok(r.errore, `«${nome}» doveva essere rifiutato`);
   }
   assert.equal(readFileSync(join(radice, "CLAUDE.md"), "utf8"), fuori, "il file fuori dai quaderni è stato toccato");
+});
+
+// ── Collaudo del 9/12: le forme che i lettori contano e la potatura no ──
+
+const testa = "---\ntipo: quaderno-memoria\n---\n## Esiti\n";
+const date = (i, base = "2026-12-01") => new Date(Date.parse(`${base}T00:00:00Z`) + i * 864e5).toISOString().slice(0, 10);
+const ultimiDi = (testo) => Object.fromEntries(Object.entries(LETTORI).map(([k, f]) => [k, f(testo)]));
+
+test("qa-designer: 20 esiti senza trattino più nuovi non fanno archiviare l'unico che il turno vede", () => {
+  const nudi = Array.from({ length: 20 }, (_, i) => `${date(20 - i, "2026-12-11")} 10:00 · lavoro nudo ${i} · atteso 1 → reale 1`);
+  const testo = testa + nudi.join("\n") + "\n- 2026-12-05 10:00 · l'unico col trattino · V4 C4 A4 K4 I4 M4 E4 (media 4)\n";
+  const r = potatura(testo, { nome: "qa-designer", oggi: "2027-01-10", minimo: 20, quando: "2027-01-10 10:00" });
+  assert.deepEqual(ultimiDi(r.cambiato ? r.nuovo : testo), ultimiDi(testo), "un lettore ha visto la data cambiare");
+});
+
+test("devops-sre: le righe «- **data ora** —» e «- data —» sono esiti, e la data non torna indietro", () => {
+  const righe = ["- 2026-12-08 — nota datata della settimana"];
+  for (let i = 0; i < 30; i++) righe.push(`- **${date(-i, "2026-10-30")} 08:17** — lavoro ${i}`);
+  righe.splice(1, 0, "- 2026-10-30 10:00 · esito vecchio · V3 C3 A3 K3 I3 M3 E3 (media 3)");
+  const testo = testa + righe.join("\n") + "\n";
+  assert.equal(dataEsito("- **2026-07-02 08:17** — fatto"), "2026-07-02");
+  const r = potatura(testo, { nome: "devops-sre", oggi: "2026-12-09", minimo: 5, quando: "2026-12-09 10:00" });
+  assert.ok(r.cambiato, "doveva spostare qualcosa");
+  assert.deepEqual(ultimiDi(r.nuovo), ultimiDi(testo), "un lettore ha visto la data tornare indietro");
+});
+
+test("a parità di giorno conta l'ora: l'ultimo esito del giorno resta anche in un quaderno in ordine di tempo", () => {
+  // Scritto in ordine di tempo, dal più vecchio: sei esiti del 15 e uno del 16 in fondo.
+  const righe = Array.from({ length: 6 }, (_, i) => `- 2026-01-15 ${String(10 + i).padStart(2, "0")}:00 · lavoro ${i}`);
+  righe.push("- 2026-01-16 09:00 · l'ultimo");
+  const r = potatura(testa + righe.join("\n") + "\n", { nome: "qa", oggi: "2027-01-15", minimo: 3, giorni: 1, quando: "x" });
+  assert.match(r.nuovo, /2026-01-15 15:00/, "è stato archiviato l'esito delle 15:00");
+  assert.match(r.nuovo, /2026-01-15 14:00/);
+  assert.doesNotMatch(r.nuovo, /2026-01-15 10:00/);
+});
+
+test("le note a margine e le «### Lezioni» restano nel quaderno anche sotto un esito vecchio", () => {
+  const righe = ["- 2026-12-08 10:00 · nuovo · atteso 1 → reale 1", "- 2026-01-01 10:00 · vecchio · atteso 1 → reale 1", "  dettaglio rientrato del vecchio",
+    "Regola permanente di Nicola: non si cancella niente.", "### Lezioni", "- la lezione che il senior deve rileggere"];
+  const r = potatura(testa + righe.join("\n") + "\n", { nome: "x", oggi: "2026-12-09", minimo: 1, quando: "y" });
+  assert.ok(r.cambiato);
+  for (const resta of ["Regola permanente di Nicola", "### Lezioni", "la lezione che il senior deve rileggere"]) assert.ok(r.nuovo.includes(resta), `«${resta}» è finita in archivio`);
+  assert.ok(r.storia.join("\n").includes("dettaglio rientrato del vecchio"), "il dettaglio rientrato doveva seguire il suo esito");
+});
+
+test("un numero sbagliato ferma il programma prima di scrivere", () => {
+  const dir = mkdtempSync(join(tmpdir(), "pota-nan-"));
+  mkdirSync(join(dir, "memoria-squadra"), { recursive: true });
+  writeFileSync(join(dir, "memoria-squadra/alfa.md"), quadernoFinto(60));
+  const prima = readFileSync(join(dir, "memoria-squadra/alfa.md"), "utf8");
+  for (const argv of [["--minimo", "--scrivi"], ["--minimo", "abc", "--scrivi"], ["--giorni", "x", "--scrivi"]]) {
+    const r = spawnSync(process.execPath, [join(radiceRepo(), "cervello/pota-quaderno.mjs"), "alfa", ...argv], { cwd: dir, encoding: "utf8", env: { ...process.env, AD_ROOT: dir } });
+    assert.notEqual(r.status, 0, `«${argv.join(" ")}» è uscito con 0`);
+  }
+  assert.equal(readFileSync(join(dir, "memoria-squadra/alfa.md"), "utf8"), prima, "il quaderno è stato toccato");
 });

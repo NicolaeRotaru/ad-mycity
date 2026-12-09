@@ -25,7 +25,8 @@
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, appendFileSync } from "node:fs";
 import { join } from "node:path";
-import { radiceRepo } from "./prompt-senior.mjs";
+import { radiceRepo, ultimoEsito as ultimoPerTurno } from "./prompt-senior.mjs";
+import { ultimoEsito as ultimoPerStampo } from "./stampo-metro.mjs";
 
 export const GIORNI_VIVI = 30;
 export const MINIMO_VIVI = 20;
@@ -33,9 +34,12 @@ export const SOGLIA_KB = 20;
 /** Il segno del rimando: una riga che resta sempre nel quaderno e non viene mai presa come esito. */
 export const SEGNO_RIMANDO = "> 📦 Storia archiviata:";
 
-const RE_ESITO_PUNTO = /^\s*[-*]\s+(\d{4}-\d{2}-\d{2})(?:\s+\d{2}:\d{2})?\s*·/;
-const RE_ESITO_NUDO = /^(\d{4}-\d{2}-\d{2})(?:\s+\d{2}:\d{2})?\s*·/;
-const RE_ESITO_TITOLO = /^#{1,6}\s*ESITO\b.*?(\d{4}-\d{2}-\d{2})/;
+// Un esito si apre con: un punto elenco che comincia con la data, anche in grassetto e senza «·»
+// («- **2026-07-02 08:17** — …», «- 2026-12-08 — …»: lo stampo e la sonda li contano, collaudo del 9/12);
+// una riga che comincia con data e «·» senza trattino (qa-designer); un titolo «# ESITO — … — data».
+const RE_ESITO_PUNTO = /^\s*[-*]\s+\**(\d{4}-\d{2}-\d{2})(?:[ T]+(\d{2}:\d{2}))?/;
+const RE_ESITO_NUDO = /^(\d{4}-\d{2}-\d{2})(?:\s+(\d{2}:\d{2}))?\s*·/;
+const RE_ESITO_TITOLO = /^#{1,6}\s*ESITO\b.*?(\d{4}-\d{2}-\d{2})(?:[ T]+(\d{2}:\d{2}))?/;
 const RE_SEZIONE_ESITI = /^##\s*Esiti/;
 
 /** La data se la riga apre un esito, altrimenti null. */
@@ -43,6 +47,30 @@ export function dataEsito(riga) {
   const m = String(riga).match(RE_ESITO_PUNTO) || String(riga).match(RE_ESITO_NUDO) || String(riga).match(RE_ESITO_TITOLO);
   return m ? m[1] : null;
 }
+
+/** «AAAA-MM-GG HH:MM» se la riga apre un esito (ora 00:00 se manca), altrimenti null: serve per ordinare. */
+export function momentoEsito(riga) {
+  const m = String(riga).match(RE_ESITO_PUNTO) || String(riga).match(RE_ESITO_NUDO) || String(riga).match(RE_ESITO_TITOLO);
+  return m ? `${m[1]} ${m[2] || "00:00"}` : null;
+}
+
+/**
+ * I tre lettori dell'ultimo esito che girano davvero sui quaderni: il turno e la pagella (prompt-senior),
+ * lo stampo (stampo-metro) e la sonda di chiusura-loop (copiata qui: lì non è esportata). La potatura non
+ * deve mai cambiare la data che uno di loro legge (collaudo del 9/12: qa-designer e devops-sre).
+ */
+export function ultimoPerSonda(testo) {
+  const date = [];
+  for (const riga of String(testo || "").split("\n")) {
+    const t = riga.trim();
+    if (!t.startsWith("- ") || /ancora vuoto|placeholder/i.test(t)) continue;
+    const m = t.match(/(\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2})?)/);
+    if (m) date.push(m[1]);
+  }
+  date.sort();
+  return date.length ? date[date.length - 1] : null;
+}
+export const LETTORI = { turno: ultimoPerTurno, stampo: ultimoPerStampo, sonda: ultimoPerSonda };
 
 /**
  * Divide un quaderno in testa, pezzi della zona esiti e coda.
@@ -63,7 +91,7 @@ export function dividiQuaderno(testo) {
     const r = righe[i];
     const data = dataEsito(r);
     if (data) {
-      corrente = { tipo: "esito", data, righe: [r], pos: pezzi.length };
+      corrente = { tipo: "esito", data, momento: momentoEsito(r), titolo: RE_ESITO_TITOLO.test(r), righe: [r], pos: pezzi.length };
       pezzi.push(corrente);
       continue;
     }
@@ -73,8 +101,15 @@ export function dividiQuaderno(testo) {
       pezzi.push({ tipo: "fisso", righe: [r], pos: pezzi.length });
       continue;
     }
-    if (corrente) corrente.righe.push(r);
-    else pezzi.push({ tipo: "fisso", righe: [r], pos: pezzi.length }); // righe prima del primo esito
+    // Sotto un esito a punto elenco continuano solo le righe rientrate e quelle vuote. Una riga a
+    // margine senza data (una nota, una «regola permanente», un «### Lezioni») è un'altra cosa e resta
+    // nel quaderno (collaudo del 9/12). Sotto un titolo «# ESITO» invece il blocco continua intero.
+    const continua = corrente && (corrente.titolo || r.trim() === "" || /^\s/.test(r));
+    if (continua) corrente.righe.push(r);
+    else {
+      corrente = null;
+      pezzi.push({ tipo: "fisso", righe: [r], pos: pezzi.length });
+    }
   }
   return { testa, pezzi, coda: righe.slice(i) };
 }
@@ -97,11 +132,17 @@ export function pianoPotatura(testo, opz) {
   const limite = menoGiorni(opz.oggi, giorni);
   const { testa, pezzi, coda } = dividiQuaderno(testo);
   const esiti = pezzi.filter((p) => p.tipo === "esito");
-  // Il più recente per primo; a parità di data, quello che sta più in alto.
-  const ordinati = [...esiti].sort((a, b) => (a.data < b.data ? 1 : a.data > b.data ? -1 : a.pos - b.pos));
+  // Il più recente per primo, con l'ora; a parità di momento, quello che sta più in alto.
+  const ordinati = [...esiti].sort((a, b) => (a.momento < b.momento ? 1 : a.momento > b.momento ? -1 : a.pos - b.pos));
   const nelMese = ordinati.filter((p) => p.data >= limite).length;
   const quanti = Math.max(minimo, nelMese);
   const tenuti = new Set(ordinati.slice(0, quanti));
+  // Nessun lettore deve vedere la data tornare indietro: il pezzo che porta il suo ultimo esito resta.
+  for (const leggi of Object.values(LETTORI)) {
+    const ultimo = leggi(testo);
+    if (!ultimo) continue;
+    for (const p of esiti) if (!tenuti.has(p) && leggi(p.righe.join("\n")) === ultimo) tenuti.add(p);
+  }
   return {
     testa,
     pezzi,
@@ -140,7 +181,13 @@ export function potatura(testo, opz) {
   });
   const nuovo = [...piano.testa, ...zona, ...piano.coda].join("\n").replace(/\n*$/, "\n");
   const storia = piano.pezzi.filter((p) => vanno.has(p)).flatMap((p) => p.righe);
-  return { cambiato: true, ...piano, file, rimando, quando, dal, al, nuovo, storia };
+  return { cambiato: true, ...piano, pezziVanno: piano.pezzi.filter((p) => vanno.has(p)), file, rimando, quando, dal, al, nuovo, storia };
+}
+
+/** Rifà la riga «esiti: N» dell'intestazione contando gli esiti che l'archivio contiene davvero. */
+export function aggiornaContoArchivio(testo) {
+  const n = String(testo).split("\n").filter((r) => dataEsito(r)).length;
+  return String(testo).replace(/^esiti: \d+$/m, `esiti: ${n}`);
 }
 
 /** L'intestazione di un archivio nuovo. */
@@ -183,10 +230,21 @@ export function potaSulDisco(nome, opz = {}) {
   const dirArchivio = join(radice, "memoria-squadra", "archivio");
   mkdirSync(dirArchivio, { recursive: true });
   const pArchivio = join(dirArchivio, r.file);
-  const corpo = r.storia.join("\n").replace(/\n*$/, "\n");
   // Prima l'archivio, poi il quaderno: se qualcosa si rompe a metà, la storia esiste in due posti, mai in zero.
-  if (existsSync(pArchivio)) appendFileSync(pArchivio, `\n<!-- potatura del ${r.quando}: altri ${r.vanno.length} esiti -->\n${corpo}`);
-  else writeFileSync(pArchivio, `${testaArchivio({ nome, quando: r.quando, n: r.vanno.length, dal: r.dal, al: r.al })}${corpo}`);
+  if (existsSync(pArchivio)) {
+    // Un quaderno tornato com'era (un crash a metà, un merge all'indietro) non deve doppiare l'archivio:
+    // un esito che c'è già, riga per riga, non si riscrive (collaudo del 9/12).
+    const gia = readFileSync(pArchivio, "utf8");
+    const nuovi = r.pezziVanno.filter((p) => !gia.includes(p.righe.join("\n")));
+    if (nuovi.length) {
+      const corpo = nuovi.flatMap((p) => p.righe).join("\n").replace(/\n*$/, "\n");
+      const testo = `${gia.replace(/\n*$/, "\n")}\n<!-- potatura del ${r.quando}: altri ${nuovi.length} esiti -->\n${corpo}`;
+      writeFileSync(pArchivio, aggiornaContoArchivio(testo));
+    }
+  } else {
+    const corpo = r.storia.join("\n").replace(/\n*$/, "\n");
+    writeFileSync(pArchivio, `${testaArchivio({ nome, quando: r.quando, n: r.vanno.length, dal: r.dal, al: r.al })}${corpo}`);
+  }
   writeFileSync(percorso, r.nuovo);
   return esito;
 }
@@ -204,9 +262,17 @@ export function quaderniGrandi(radice = radiceRepo(), sogliaKb = SOGLIA_KB) {
 
 if (process.argv[1] && process.argv[1].endsWith("pota-quaderno.mjs")) {
   const argv = process.argv.slice(2);
+  // Un valore che non è un numero ferma tutto prima di scrivere (collaudo del 9/12: «--minimo --scrivi»
+  // dava NaN, e il minimo saltava in silenzio spostando anche gli esiti di questa settimana).
   const valore = (nome, def) => {
     const i = argv.indexOf(nome);
-    return i >= 0 && argv[i + 1] ? Number(argv[i + 1]) : def;
+    if (i < 0) return def;
+    const n = Number(argv[i + 1]);
+    if (!/^\d+$/.test(String(argv[i + 1] ?? "")) || !Number.isFinite(n)) {
+      console.error(`⛔ ${nome} vuole un numero intero, non «${argv[i + 1] ?? ""}»: non ho scritto niente.`);
+      process.exit(2);
+    }
+    return n;
   };
   const opz = { scrivi: argv.includes("--scrivi"), giorni: valore("--giorni", GIORNI_VIVI), minimo: valore("--minimo", MINIMO_VIVI) };
   const nomi = argv.includes("--grandi")

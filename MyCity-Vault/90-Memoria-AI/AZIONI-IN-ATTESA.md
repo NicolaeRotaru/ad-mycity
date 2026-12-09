@@ -2036,6 +2036,7 @@ Al posto di `"Bash(node cervello/*.mjs:*)"` — 148 righe:
       "Bash(node cervello/ora-non-futura.mjs:*)",
       "Bash(node cervello/pacchetti-lotto.mjs:*)",
       "Bash(node cervello/pagella-intelligenza.mjs:*)",
+      "Bash(node cervello/pagella-squadra.mjs:*)",
       "Bash(node cervello/pausa-check.mjs:*)",
       "Bash(node cervello/percorsi-git.mjs:*)",
       "Bash(node cervello/peso-contesto.mjs:*)",
@@ -2220,13 +2221,13 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 ---
 
 ## Scegli se rimettere al lavoro gli esperti una volta alla settimana, con una sessione nel cloud (aggiunta 2026-12-04 13:15)
-- **Reparto:** @capo-del-personale (dal 2026-12-09 02:50 il turno è suo), con @builder-automazioni.
+- **Reparto:** @capo-del-personale, con @builder-automazioni.
 - **Colore:** 🟡. Consuma ogni settimana una parte del piano Max. Gli esperti preparano bozze, e niente esce senza la tua firma.
 - **Il perché:** il giro che metteva al lavoro 6 esperti ogni giorno ha fatto 26 briefing a luglio e 1 a novembre. Il server è spento per tua scelta dal 24/11. Gli esperti di marketing sono fermi da 102 giorni.
 - **Contenuto:** un'attività programmata nel cloud, ogni lunedì mattina, lancia `cervello/turno-senior.mjs` e mette al lavoro i 6 di turno coi loro mansionari. Il lavoro giallo e rosso finisce in coda come sempre. Prima si toglie dalla rotazione chi oggi non può fare niente, per esempio retail-media con un negozio solo. Preventivo rifatto il 9/12: 4 esperti più il capo, 0,82-0,94 milioni di token a settimana. Referto: `consegne/audit/2026-12-04-senior-marketing-codice.md`.
 - **Cosa cambia:** ogni lunedì 6 esperti lavorano e ti lasciano bozze pronte da firmare. In circa 5 mesi passano tutti e 136. Il capo del personale sceglie i compiti veri, guarda chi consegna e lo scrive nella pagella.
 - **Se va bene:** rispondi «sì al turno del lunedì», oppure un altro giorno, oppure «3 esperti invece di 6». Creo l'attività e il primo lunedì guardo cosa consegnano.
-- **Stato:** in attesa del tuo sì (2026-12-09 03:19). Tutto il resto è pronto: il testo dell'attività è in `consegne/personale/turno-del-lunedi.md`, e i programmi che usa sono nella richiesta di unione ad-mycity#1260. Ho provato a crearla stanotte e il controllo dei permessi della sessione l'ha fermata: serve il tuo sì esplicito. Costo misurato: un senior 138-169 mila token, il capo 263 mila. Con 6 esperti si supera il tetto, con 4 no (03:38).
+- **Stato:** in attesa del tuo sì (2026-12-09 03:19). Il testo dell'attività è pronto in `consegne/personale/turno-del-lunedi.md`. I programmi che usa sono nella richiesta ad-mycity#1260. La creazione l'ha fermata il controllo dei permessi della sessione. Un senior costa fra 138 e 169 mila token, il capo 263 mila. Con 4 esperti si sta nel tetto, con 6 no.
 
 ---
 

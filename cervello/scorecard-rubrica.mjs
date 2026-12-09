@@ -129,9 +129,28 @@ export function aggregaPerReparto(righe = []) {
 
 /** C'è un numero nell'«atteso», e non è solo una data? «circa 107 voci» sì, «la nota regge» no, «entro il 7/12» no. */
 export function impattoDichiarato(atteso) {
-  const senzaDate = String(atteso || "")
-    .replace(/\b\d{4}-\d{2}-\d{2}\b/g, "")
-    .replace(/\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b/g, "")
-    .replace(/\b\d{1,2}:\d{2}\b/g, "");
-  return /\d/.test(senzaDate);
+  // Un numero che misura, non un'etichetta né una scadenza (collaudo del 9/12). Si tolgono: date e orari
+  // (2026-12-09, 2026-12-09T10:00, 9/12/2026, «il 4/12», «9 dicembre», 10:30) e codici (#1234, PR 12,
+  // AR-1435, card 42, SQL 107). «4/4 difetti chiusi» resta: è un rapporto, non una data. «zero» conta.
+  const MESI = "gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre";
+  const pulito = String(atteso || "")
+    .replace(/\b\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?)?\b/g, " ")
+    .replace(/\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/g, " ")
+    .replace(/\b(il|dal|al|del|entro|prima del|dopo il|fino al|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica)\s+\d{1,2}\/\d{1,2}\b/gi, " ")
+    .replace(new RegExp(`\\b\\d{1,2}\\s+(?:${MESI})\\b`, "gi"), " ")
+    .replace(/\b\d{1,2}:\d{2}\b/g, " ")
+    .replace(/#\d+|\bAR-\d+|\b(?:PR|card|carta|SQL|richiesta)\s*#?\d+/gi, " ");
+  return /\d/.test(pulito) || /\bzero\b/i.test(pulito);
+}
+
+/**
+ * L'avviso di chi registra un esito senza numero nell'«atteso» (9/12/2026). Torna le righe da stampare,
+ * vuote se l'impatto c'è: così la prova lo misura senza scrivere un quaderno vero.
+ */
+export function avvisoImpatto(atteso) {
+  if (impattoDichiarato(atteso)) return [];
+  return [
+    `⚠️  Impatto non dichiarato: l'«atteso» non ha un numero (ordini, euro, negozi, ore, errori…).`,
+    `   La pagella della squadra lo conta. La prossima volta scrivi per esempio «3 negozi in prova entro venerdì».`,
+  ];
 }

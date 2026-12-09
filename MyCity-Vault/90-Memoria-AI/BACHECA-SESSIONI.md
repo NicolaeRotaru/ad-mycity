@@ -29,9 +29,9 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
 | entro 2026-12-09 03:52 | AD (`session_01R8112KExDt196LnmFqKJu7`) | **«il totale è 201 e se è tutto fatto bene apri la pr».** La #1264 contiene ora la #1260 (capo del personale): 201 senior. Resta in bozza finché la #1263 non è unita e la pagella della #1260 non è verde. |
-| 2026-12-09 poco dopo le 03:05 | AD (`session_01R8112MK27Yb8Kp4FhKbP1Y`) | **«Risolvi tutti le undici le cose che oggi non fanno i senior».** Fatte: pagella di ogni senior (`cervello/pagella-squadra.mjs`), turno coi motori di soldi fermi davanti e la panchina fuori (`panchina-senior.json`, 9 senior fino al 9/3/2027), quaderni potati con la storia in `memoria-squadra/archivio/` (`cervello/pota-quaderno.mjs`), regola «il lavoro che esce lo fa l'esperto» nel manuale. **Per tutte le sessioni:** un post, un'email, una grafica o un testo per clienti e negozi lo fa il senior del mestiere, anche se piccolo. Il turno del lunedì nel cloud aspetta il sì di Nicola: `consegne/personale/turno-del-lunedi.md`. ad-mycity#1260. |
-| 2026-12-09 02:30 circa | AD (`session_01R8112MK27Yb8Kp4FhKbP1Y`) | **«Crea una figura che si occupa della gestione dei dipendenti per farli dare il massimo ad ognuno di loro».** Nasce il senior **capo-del-personale** (136°), con la lista delle undici cose che i senior non fanno: `consegne/audit/2026-12-09-senior-cosa-non-fanno.md`. Il turno del lunedì è suo, ma parte solo col preventivo firmato. |
+| 2026-12-09 poco dopo le 03:05 | AD (`session_01R8112MK27Yb8Kp4FhKbP1Y`) | Nicola ha chiesto: **«Risolvi tutti le undici le cose che oggi non fanno i senior»**. Sono fatte, nella richiesta ad-mycity#1260. La pagella di ogni senior è `cervello/pagella-squadra.mjs`. Il turno mette davanti i motori di soldi fermi. I 9 senior in panchina restano fuori fino al 9/3/2027 (`panchina-senior.json`). I quaderni grandi sono potati con `cervello/pota-quaderno.mjs`, e la storia sta in `memoria-squadra/archivio/`. **Per tutte le sessioni:** un post, un'email, una grafica o un testo per clienti e negozi lo fa il senior del mestiere, anche se piccolo. Il turno del lunedì nel cloud aspetta il sì di Nicola: `consegne/personale/turno-del-lunedi.md`. |
 | entro 2026-12-09 02:38 | AD (`session_01R8112KExDt196LnmFqKJu7`) | **«Parti, scrittori sul grande».** Nicola aveva chiesto «Fai arrivare i senior a 200», poi «parti». Approva i 65 ruoli in 9 squadre, scritti sul modello grande, con meno del 20% della quota settimanale usata. Fatto alle 03:45: 200 senior, in una richiesta di unione che aspetta la #1260. |
+| 2026-12-09 02:30 circa | AD (`session_01R8112MK27Yb8Kp4FhKbP1Y`) | Nicola ha chiesto: **«Crea una figura che si occupa della gestione dei dipendenti per farli dare il massimo ad ognuno di loro»**. È nato il senior **capo-del-personale**. Ha con sé la lista delle undici cose che i senior non fanno: `consegne/audit/2026-12-09-senior-cosa-non-fanno.md`. Il turno del lunedì è suo, ma parte solo col preventivo firmato. |
 | prima delle 2026-12-08 23:50 | AD (`session_015BmpnXWD77oWoZ3Y9SzGUa`) | **«A», la seconda.** Nicola: «non riesce ad usare i senior né toccare il database». Causa: le istruzioni della routine «Chiedi all'AD» (25/11) permettono solo web, risposta e invio a n8n. Nasce una routine solo per i compiti dell'Ufficio, «Compiti dell'Ufficio»: repository, senior, database in sola lettura. La crea Nicola; n8n la chiama col flusso 90b. La routine di oggi resta per i flussi che leggono il web. |
 | 2026-12-08 23:26 circa | AD (`session_015BmpnXWD77oWoZ3Y9SzGUa`) | **«A».** Più senior sul modello grande: 116 su 135 su Opus, 19 su Sonnet. Sonnet resta solo a chi scrive testi in quantità, smista o cerca. La routine «Chiedi all'AD» ha il modello nella sua pagina: lo controlla Nicola. |
 | 2026-12-08 22:55 circa | AD (`session_015BmpnXWD77oWoZ3Y9SzGUa`) | **«B».** In una chat dell'Ufficio già aperta, un messaggio fino a 8 parole va all'AD. Prima andava al senior trovato per parole. Poi Nicola ha chiesto: **«riesce ad usare i dipendenti che già ha?»** Ora l'AD dà il lavoro al senior con Task e controlla la risposta. Serve però che la routine «Chiedi all'AD» abbia il repository dei senior: alle 23:00 non l'aveva. Va in una richiesta di unione nuova; il merge è di Nicola. |
@@ -344,6 +344,37 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 Aggiornata il 2026-11-26 15:15 da Goku (`…PHDGR6`). Prima di cominciare un lavoro, guarda qui se un'altra sessione fa
 già la stessa cosa: se sì, scrivile invece di rifarlo (regola 3). Oggi tre gruppi lavorano vicini: il cliente nuovo
 (scheda, analisi, preventivo), i contenuti del Tropico, i difetti del sito.
+
+### La pagina Ufficio, dal 2026-12-09 alle 03:00
+Scritta dalla sessione «Coordinamento sessioni pagina ufficio» (`session_01R8112L5J5Chpf7sAHpqzYK`), su richiesta di
+Nicola delle 02:51: «in questo momento tante sessioni stanno lavorando sulla pagina dell'ufficio, seguile tutte e
+assicurati che non si pestano i piedi a vicenda». Ogni file ha un padrone solo. Chi deve toccare un file non suo scrive
+prima al padrone e alla coordinatrice. La mappa è stata mandata alle sessioni 1, 3, 4 e 5 e a quella sull'API alle 02:59.
+
+**L'ordine delle richieste di unione** (aggiornato alle 03:40): la #1263 che archivia diciotto voci finite di
+`LAVORO-APERTO.md`, poi la porta (#1262 con N8N#55), poi la #1260, poi la #1259, poi i lavori autonomi, poi i senior a
+200, per ultima la grafica. Chi viene dopo fa il merge di `main` prima di aprire o aggiornare la sua richiesta. Unisce
+«Review PR e migration» (`session_01R8112Nu3X3ExZo3ntwYSLt`), su mandato di Nicola.
+
+**Le regole di stanotte** (dalle 03:40, chieste da «Review PR e migration»). `LAVORO-APERTO.md` e `AZIONI-IN-ATTESA.md`
+sono vicine al tetto di 200.000 caratteri. Nessuno aggiunge carte senza toglierne altrettante. Le voci di
+`LAVORO-APERTO.md` le sposta solo la sessione delle unioni.
+
+**Decisione di Nicola, verso le 03:20,** arrivata a «New session» (`session_01R8112MudDcNBzWuVGhdZVJ`): «quando ha finito ed
+è tutto pronto riaccendi tutti i workflow». Li riaccende solo quella sessione, non la porta. Prima il 90b, poi la
+ricostruzione del 28, poi il 28. Le condizioni: #1262 e N8N#55 unite, `PANNELLO_PASSWORD` su Vercel,
+`/api/ufficio/compito` che risponde 401 senza login. «Tutti» vuol dire il 28 e il 90b: gli altri flussi spenti restano spenti.
+
+| # | Sessione | Lavoro | File suoi |
+|---|---|---|---|
+| 1 | «Chiudi la porta dell'Ufficio» (`session_01R8112NU7ad4jHsD1Uk2S8b`), ad-mycity#1262 e N8N#55, aperte alle 03:20 | Login su tutte le rotte `/api/ufficio/`, la conversazione passata fuori dal campo `compito`. Flussi 28 e 90b in pausa su n8n dalle 02:51 | `pannello/src/middleware.ts`, `lib/serratura.ts`, `lib/rotte-scriventi.ts`, `app/api/ufficio/**`, `lib/ufficio/chat.ts`, `lib/ufficio/via-ad.ts`, `lib/store.ts` (parte ufficio); flussi n8n 28, 90, 90b. In `Ufficio.tsx` solo il minimo |
+| 2 | «Gestione e ottimizzazione dipendenti» (`session_01R8112MK27Yb8Kp4FhKbP1Y`), ad-mycity#1260 | Il senior capo-del-personale, il 136°. Finita, aspetta il merge | `lib/ufficio/squadra.json` (+1), `cervello/prompt-senior.mjs`, `AGENTI.md`, `ORGANIGRAMMA.md`, `people-talent.md`, `prompt-engineer.md` |
+| 3 | «Lavori autonomi per senior» (`session_01R8112NYj9TErTjSjx4t6nW`), ramo `claude/gallant-curie-m7vm42` | I senior che trovano lavori da soli, e la loro casella nell'Ufficio | `cervello/lavori-trovati.mjs`, `lib/ufficio/caccia.ts`, `app/api/ufficio/lavori-trovati/route.ts`, la riga nuova della Carta nei mansionari e in `prompt-senior.mjs`. In `Ufficio.tsx` solo l'aggancio: la casella sta in un componente a parte |
+| 4 | «Senior a 200» (`session_01R8112KExDt196LnmFqKJu7`), ramo `ccr-6f06b48f-62l46o` | La squadra da 136 a circa 200 | Le schede nuove in `.claude/agents/`, i kit, `AGENTI.md`, `ORGANIGRAMMA.md`, `squadra.json`. Non tocca `Ufficio.tsx` né `pianta.ts` |
+| 5 | «Grafica ed efficienza pagina ufficio» (`session_01R8112MoAXDdbKpFpqGaBJt`), ramo `claude/stoic-mayer-dc50q7` | Rifà la pagina in pezzi. Anteprima pronta, aspetta il via di Nicola | `components/ufficio/Ufficio.tsx` intero, `lib/ufficio/pianta.ts`, i pezzi nuovi. Il codice parte dopo il via, da un `main` con dentro 1-4, e la pianta va disegnata per circa 200 |
+| — | «Analisi ufficio completa» (`session_01R8112LxiisxrWxrK72zWQF`), ad-mycity#1258 | La radiografia della pagina. Aspetta il sì di Nicola per mandare dodici note alla grafica e ai lavori autonomi | Solo referti in `consegne/audit/` |
+| — | «New session» sugli errori della chat (`session_01R8112MudDcNBzWuVGhdZVJ`), dalle 03:03 | Ha trovato perché la chat dell'Ufficio dà errore. Riaccende i flussi 90b e 28 alle condizioni scritte sopra. Non cambia la credenziale | I flussi 28 e 90b, solo per la riaccensione |
+| — | La sessione sull'API a pagamento (`session_01R8112LJngsmw21NC4vXcsW`) | Non lavora sull'Ufficio. Non tocca i flussi 28, 90, 90b né `lib/ufficio/` senza scrivere alla porta | `pannello/src/lib/ai.ts`, `ai-budget.ts` |
 
 | Sessione | Lavoro | File suoi |
 |---|---|---|
