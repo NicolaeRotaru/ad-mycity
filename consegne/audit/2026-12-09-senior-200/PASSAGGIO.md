@@ -1,6 +1,6 @@
 ---
 tipo: passaggio-di-consegne
-data: 2026-12-09 03:50
+data: 2026-12-09 03:52
 chi: AD, sessione «Senior a 200» (session_01R8112KExDt196LnmFqKJu7), ramo ccr-6f06b48f-62l46o
 ---
 
@@ -14,6 +14,10 @@ Chi riprende parte da qui, non dalla chat.
 - Scritti, montati e collaudati: 65 su 65. Tutti passano `misura.mjs`; i quattro guardiani sono verdi; Pannello 23 file su 23.
 - Il collaudo (un agente che non li ha scritti) ha trovato 13 rilievi: 12 corretti, il 13° è CLAUDE.md (paletto 3 dice ancora
   «anteprima su WhatsApp») e va alla firma di Nicola. Rimandi al contrario: 9 senior esistenti prima, 44 (61 rimandi) dopo il collaudo.
+- 03:52 — Nicola: «il totale è 201». La #1260 è unita in questo ramo (a `e82903ee1`) con `unione-1260.py`: 201 senior, guardiani verdi.
+  Se la #1260 riceve altri commit: `git merge origin/claude/gallant-volta-k3tn0q`, poi `python3 consegne/audit/2026-12-09-senior-200/unione-1260.py`,
+  `monta.mjs`, `genera-squadra-ufficio.mjs`, `chiusura-loop.mjs --sonda`, guardiani e prove.
+- Rosse sull'unione, non nostre: 3 prove sulla `pagella-squadra.mjs` della #1260 (rosse anche da sola) e il punto cieco del lavoro aperto (+218, lo risolve la #1263).
 - Resta: la richiesta di unione #1264 (bozza), da unire dopo la #1260 (capo-del-personale) e i lavori autonomi; poi i passi «Dopo il merge» qui sotto.
 
 ## I comandi, in ordine (tutti dalla radice del deposito)

@@ -9,6 +9,8 @@ stato: pronto, aspetta il merge di Nicola (via: «Parti, scrittori sul grande»)
 # Da 135 a 200 senior: il piano
 
 ## Lo stato di adesso
+- 2026-12-09 03:52 — Nicola: «il totale è 201». Unita la #1260 in questo ramo: 201 senior, guardiani verdi, Pannello 23/23.
+  In bozza fino alla #1263 e alla pagella verde della #1260.
 - 2026-12-09 03:50 — Fatto: 65 su 65 scritti, montati e collaudati. Il collaudo ha trovato 13 rilievi, 12 corretti; il 13° (CLAUDE.md,
   paletto 3) va alla firma di Nicola. 61 rimandi al contrario su 44 senior esistenti. Guardiani verdi, Pannello 23/23. Richiesta di
   unione in bozza, da unire dopo la #1260.
