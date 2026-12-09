@@ -7,6 +7,8 @@ fonte: corsa della routine «Compiti dell'Ufficio» del 2026-12-09 22:47-22:59, 
 
 # Il piano dei dieci senior per la prima pagina di Google, intero e corretto
 
+In due righe: qui c'è tutto il piano, anche la metà che nel Pannello non era arrivata. Tre affermazioni erano da correggere, e tre azioni erano già in coda.
+
 ## In parole semplici
 Il 9/12 alle 22:47 hai chiesto all'Ufficio dieci senior per portare MyCity in prima pagina su Google.
 La routine ha lavorato bene: ha letto il codice e il database, ha messo al lavoro dieci senior, ha ricontrollato i punti più gravi.
