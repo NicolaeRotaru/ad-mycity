@@ -32917,6 +32917,32 @@
         "nota": "Serve una prova: un lavoro in_corso più vecchio delle 34 righe recenti accende lo schermo del suo senior."
       },
       "impatto_crescita": "indiretto: Nicola vede chi lavora davvero."
+    },
+    {
+      "id": "AR-1435",
+      "titolo": "Il programma che archivia i quaderni accettava un nome che esce dalla cartella dei quaderni",
+      "dove": "cervello/pota-quaderno.mjs (potaSulDisco)",
+      "dimensione": "rischio-sicurezza-se",
+      "gravita": "minore",
+      "impatto_crescita": "basso",
+      "colore": "🟢",
+      "stato": "chiuso",
+      "nato": "2026-12-09 03:40",
+      "nato_come": "scoperta",
+      "origine": "radiografia",
+      "owner": "capo-del-personale",
+      "nato_da": "radiografia del perimetro toccato (lente rischio-sicurezza-se) sul lavoro delle undici cure dei senior, ramo claude/gallant-volta-k3tn0q della richiesta ad-mycity#1260",
+      "fonte": "sessione dell'AD del 9/12 (le undici cure dei senior)",
+      "sintomo": "`node cervello/pota-quaderno.mjs ../CLAUDE --scrivi` costruiva il percorso memoria-squadra/../CLAUDE.md: un file fuori dai quaderni con righe datate sarebbe stato potato e riscritto.",
+      "causa_radice": "Il nome del senior entrava nel percorso del file senza un controllo di forma.",
+      "fix_proposto": "potaSulDisco accetta solo nomi di senior (lettere minuscole, cifre e trattini) e rifiuta il resto senza toccare niente.",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node --test --test-name-pattern=\"esce dalla cartella\" cervello/test/pota-quaderno.test.mjs",
+        "nota": "Rossa senza il controllo (8 su 9), verde con il controllo (9 su 9). Misurata il 9/12 alle 03:40."
+      },
+      "chiuso_come": "corretto nello stesso lavoro, sul ramo claude/gallant-volta-k3tn0q della richiesta ad-mycity#1260",
+      "chiuso_il": "2026-12-09 03:40"
     }
   ],
   "meta": {

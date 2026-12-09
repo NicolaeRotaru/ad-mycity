@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-08 16:36** — Automatico: **99 aperte · 181 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-09 04:14** — Automatico: **100 aperte · 182 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -31,11 +31,51 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #333 — Collega Instagram e la pagina di MyCity al pubblicatore automatico · ⏳ accodata 2026-12-08 01:25 · aggiornata 2026-12-08 13:10 · @builder-automazioni
+### 🟡 #336 — Accendi l'avviso su Telegram per gli ordini fermi da più di due ore · ⏳ accodata 2026-12-09 03:15 · @builder-automazioni
 
-**In parole semplici.** Il pubblicatore automatico è il flusso di n8n che fa uscire da solo i post dei clienti dell'agenzia. Oggi non può pubblicare per MyCity. L'ho controllato alle 13:00 dell'8/12: vede solo le due pagine di Tropico Latino, e nel foglio dei clienti MyCity non c'è. Meta deve dargli il permesso sulla pagina «mycity» e su mycity.pc.
+Il 9/12 cinque ordini di Pane Quotidiano erano fermi da 8 a 26 giorni, e nessuno l'aveva visto. Il flusso 21 di n8n adesso riconosce un ordine fermo da più di 2 ore. Lo scrive su Telegram una volta sola, e dalle 22 alle 7 tace.
+- Unisci le due richieste, quella dei flussi e quella dell'AD.
+- Conferma l'orario di silenzio, poi scrivi «ok 336».
 
-**Cosa cambia per te.** Esempio: il carosello di mercoledì 9 alle 13:00 esce da solo, anche se sei in giro. Senza questo passaggio lo pubblichi tu dal telefono, ogni volta. Con lo stesso permesso può partire anche la pubblicità da 100 € (card #296).
+Non ho verificato il flusso vero su n8n, né la chiave del database dentro n8n: l'ultima volta buona è il 25/11.
+
+Cosa cambia: un ordine che nessuno muove ti arriva su Telegram entro 2 ore e un quarto, non dopo 26 giorni.
+Se va bene: lo ricarico su n8n con gli avvisi veri e lo accendo; al primo messaggio controlliamo insieme che i 5 ordini di oggi ci siano tutti.
+
+Dettagli: `N8N/flussi/21-sentinella-dati/` (n8n `TAaW258Swe9Df02q`), poi `node flussi/21-sentinella-dati/costruisci.mjs --manda --vero` e accensione. Consegna: `consegne/audit/2026-12-09-avviso-ordini-fermi.md`.
+
+---
+
+### 🟡 #335 — Spegni i due appuntamenti del Pannello che mettono in coda lavori che nessuno fa · ⏳ accodata 2026-12-09 03:15 · @devops-sre
+
+Il battito delle 10:00 e il report delle 20:07 accodano lavori al server dell'AD, spento dal 24/11. Oggi 1 giro e 15 compiti aspettano per niente.
+- Strada A, consigliata: spegnerli su Vercel, da Impostazioni e poi Cron Jobs.
+- Strada B: farli fare all'AD col piano Max. Strada C: il flusso 25 al posto del report.
+- Scrivi «ok 335 A», o la lettera che scegli.
+
+Non ho verificato perché il report non nasce dal 5/8, né se il pulsante di Vercel c'è ancora.
+
+Cosa cambia: niente più lavori fantasma ogni mattina, e il Pannello smette di mostrare un cuore che batte a vuoto. Nessun dato si cancella: i lavori in attesa diventano «annullato».
+Se va bene: segno «annullato» i 16 lavori in attesa e il giorno dopo alle 10:05 controllo che non ne sia nato nessuno.
+
+Dettagli: `pannello/vercel.json`, tabella `lavori` del database della memoria; strade e numeri nella stessa consegna della card #336. Lo segnala anche la radiografia dell'Ufficio del 9/12: `consegne/audit/2026-12-09-radiografia-ufficio-squadra-azioni.md`, riga 206.
+
+---
+
+### 🟡 #334 — Scegli come far uscire i video su TikTok · ⏳ accodata 2026-12-09 03:58 · @builder-automazioni
+
+**Scelta.** Il collegamento ufficiale di TikTok chiede un esame difficile per un uso interno. Consiglio: video e testo su Telegram all'ora giusta, e pubblichi tu. «ok 334» per questa, «334 esterno» per un programma a pagamento. Dettagli: `consegne/social/mycity/collegamento-social-2026-12-09.md`.
+
+Cosa cambia: i reel di MyCity escono anche su TikTok all'ora del calendario, gratis.
+Se va bene: aggiungo al calendario il promemoria TikTok su Telegram.
+
+---
+
+### 🔴 #333 — Collega Instagram e la pagina di MyCity al pubblicatore automatico · ⏳ accodata 2026-12-08 01:25 · aggiornata 2026-12-09 03:58 · @builder-automazioni
+
+**In parole semplici.** Il pubblicatore automatico è il flusso di n8n che fa uscire da solo i post dei clienti dell'agenzia. Oggi non può pubblicare per MyCity: Meta deve dargli la pagina «mycity» e mycity.pc.
+
+**Cosa cambia per te.** Esempio: il carosello di mercoledì 9 alle 13:00 esce da solo, anche se sei in giro. Senza questo passaggio lo pubblichi tu dal telefono, ogni volta.
 
 **Cosa devi fare tu.** Circa dieci minuti, dal computer.
 1. Nell'app di Instagram trasforma mycity.pc in un account professionale (Impostazioni, Tipo di account) e collegalo alla pagina Facebook «mycity».
@@ -43,12 +83,12 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 3. Nella stessa pagina, alla voce Utenti di sistema: assegna pagina e Instagram all'utente di sistema che usa già per Tropico Latino, col controllo completo.
 4. Scrivi «ok 333».
 
-**Cosa non ho verificato.** Il tuo portafoglio su Meta non lo vedo. Non so se il permesso che ha oggi l'utente di sistema basta anche per una pagina nuova. Se non basta, va rigenerato il suo codice di accesso, e te lo dico al primo tentativo.
+**Cosa non ho verificato.** Il tuo portafoglio su Meta non lo vedo. La chiave ha già i permessi per pubblicare: non va rigenerata, salvo per la pubblicità.
 
 Cosa cambia: i post e le storie di MyCity escono da soli all'ora scritta nel calendario, anche quando consegni.
 Se va bene: attivo MyCity nel foglio dei clienti, provo una storia di prova e poi carico le uscite del pacchetto (card #332) con data e ora.
 
-Dettagli: flusso «01 · Pubblica contenuti (Instagram + Facebook)» (HP8njF4fXq3aTXDa) legge il foglio «Social Clienti», righe con stato approvato e data_ora; il cliente vuole ig_user_id e fb_page_id, che scrive il flusso «10 · Attiva cliente». Controllo dell'8/12 13:00 con «AD · Calendario e Meta (a mano)»: me/accounts restituisce solo «Tropico Latino » e «El Tropico Latino»; la scheda Clienti ha 16 righe, nessuna di MyCity. Ricontrollato alle 15:49 dell'8/12 (esecuzione 16343): uguale, solo le due pagine di Tropico Latino coi loro Instagram. Le storie pubblicate dall'API non hanno l'adesivo link: resta la freccia verso «Invia messaggio». TikTok non ha pubblicatore: sempre a mano. Fatto `social.profili-mycity`.
+Dettagli: flussi, ID, permessi e controlli nello stesso file della card #334.
 
 ---
 
@@ -2036,6 +2076,7 @@ Al posto di `"Bash(node cervello/*.mjs:*)"` — 148 righe:
       "Bash(node cervello/ora-non-futura.mjs:*)",
       "Bash(node cervello/pacchetti-lotto.mjs:*)",
       "Bash(node cervello/pagella-intelligenza.mjs:*)",
+      "Bash(node cervello/pagella-squadra.mjs:*)",
       "Bash(node cervello/pausa-check.mjs:*)",
       "Bash(node cervello/percorsi-git.mjs:*)",
       "Bash(node cervello/peso-contesto.mjs:*)",
@@ -2045,6 +2086,7 @@ Al posto di `"Bash(node cervello/*.mjs:*)"` — 148 righe:
       "Bash(node cervello/porte-check.mjs:*)",
       "Bash(node cervello/pota-apprendimento.mjs:*)",
       "Bash(node cervello/pota-memoria.mjs:*)",
+      "Bash(node cervello/pota-quaderno.mjs:*)",
       "Bash(node cervello/prediagnosi.mjs:*)",
       "Bash(node cervello/prossima-card.mjs:*)",
       "Bash(node cervello/prossimo-ar.mjs:*)",
@@ -2068,11 +2110,13 @@ Al posto di `"Bash(node cervello/*.mjs:*)"` — 148 righe:
       "Bash(node cervello/scan-segreti.mjs:*)",
       "Bash(node cervello/scheda-cliente.mjs:*)",
       "Bash(node cervello/schede-pacchetto.mjs:*)",
+      "Bash(node cervello/scorecard-rubrica.mjs:*)",
       "Bash(node cervello/scritture-a-rischio.mjs:*)",
       "Bash(node cervello/senior-sola-lettura.mjs:*)",
       "Bash(node cervello/sensore-cassa.mjs:*)",
       "Bash(node cervello/sensori-spenti-check.mjs:*)",
       "Bash(node cervello/sentinella-budget.mjs:*)",
+      "Bash(node cervello/sentinella-dati.mjs:*)",
       "Bash(node cervello/sentinella-fonti.mjs:*)",
       "Bash(node cervello/serratura-ramo.mjs:*)",
       "Bash(node cervello/si-capisce.mjs:*)",
@@ -2098,6 +2142,7 @@ Al posto di `"Bash(node cervello/*.mjs:*)"` — 148 righe:
       "Bash(node cervello/test/lucchetto-per-corsia.test.mjs:*)",
       "Bash(node cervello/test/pw-driver.mjs:*)",
       "Bash(node cervello/test/quadro.test.mjs:*)",
+      "Bash(node cervello/turno-senior.mjs:*)",
       "Bash(node cervello/uscite-check.mjs:*)",
       "Bash(node cervello/utilizzo-senior.mjs:*)",
       "Bash(node cervello/valida-contratti.mjs:*)",
@@ -2179,19 +2224,6 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-## Metti la chiave dell'IA su Vercel: la modifica che riaccende i prodotti con l'IA è già unita (aggiunta 2026-12-05 22:45, aggiornata 2026-12-07 13:30)
-- **Reparto:** @tech, con l'AD.
-- **Colore:** 🔴. È una spesa nuova: ogni prodotto fatto con l'IA costa qualche centesimo. Il tetto c'è già: al massimo 20 euro al giorno, poi l'IA si ferma da sola fino al giorno dopo. La variabile del tetto su Vercel l'ho vista il 2026-12-05 alle 23:30, solo il nome.
-- **⚠️ Cambia una tua decisione:** il 24/11 hai deciso «si resta sul piano Max e non si paga MAI un'API di IA: le funzioni IA del sito restano spente». Riaccendere i prodotti con l'IA vuol dire pagare l'API. Con il tuo sì aggiorno il fatto nel registro (`ad.uso-e-crediti`). Stima mia, non misurata: circa 2 centesimi per prodotto fatto da una foto.
-- **Contenuto:** Nicola, 5/12 verso le 22:35: «I prodotti bisogna inserirli con l'IA, così come è stato ben impostato». L'interruttore nel codice è riacceso nella richiesta di unione del sito di stasera. Manca la chiave del modello: su Vercel, progetto `mycity`, non c'è `ANTHROPIC_API_KEY` (controllato stasera alle 22:45, solo i nomi delle variabili).
-  1. Su console.anthropic.com crea una chiave (API Keys → Create Key) e metti un limite di spesa mensile sull'account, per esempio 50 euro.
-  2. Su vercel.com → progetto `mycity` → Settings → Environment Variables aggiungi `ANTHROPIC_API_KEY` con quella chiave, ambiente Production, tipo Sensitive.
-  3. La richiesta 427 è già unita, il 6/12 alle 21:07 (https://github.com/NicolaeRotaru/mycity/pull/427). Finché manca la chiave, i pulsanti dell'IA rispondono «servizio non configurato».
-- **Cosa cambia:** il fornaio di Pane Quotidiano, nella pagina «Nuovo prodotto», fa una foto alla focaccia e la scheda si compila da sola: nome, descrizione, categoria e caratteristiche. Lui controlla il prezzo e pubblica. Tornano anche «AI sul catalogo», la dettatura a voce e il codice a barre. Lo sfondo bianco delle foto resta spento: usa un altro servizio a pagamento, che su Vercel non c'è, e ha un interruttore suo.
-- **Se va bene:** provi tu un prodotto dalla foto dal pannello di Pane Quotidiano; se la scheda esce giusta, lo dici ai negozi alla prossima visita.
-
----
-
 ## Rispondi alle domande sui difetti del sito (2026-12-05 08:40)
 - **Contenuto:** 32 voci in consegne/riparazioni/2026-12-04-duecento/per-nicola.md.
 - **Anche (5/12 23:50):** tre scelte per spendere meno, capitolo 6 di consegne/audit/2026-12-05-lezioni-duecento/analisi.md: «sì prove comuni», «sì migrazioni», «sì sessione unica».
@@ -2220,22 +2252,13 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 ---
 
 ## Scegli se rimettere al lavoro gli esperti una volta alla settimana, con una sessione nel cloud (aggiunta 2026-12-04 13:15)
-- **Reparto:** l'AD, con @builder-automazioni.
+- **Reparto:** @capo-del-personale, con @builder-automazioni.
 - **Colore:** 🟡. Consuma ogni settimana una parte del piano Max. Gli esperti preparano bozze, e niente esce senza la tua firma.
 - **Il perché:** il giro che metteva al lavoro 6 esperti ogni giorno ha fatto 26 briefing a luglio e 1 a novembre. Il server è spento per tua scelta dal 24/11. Gli esperti di marketing sono fermi da 102 giorni.
-- **Contenuto:** un'attività programmata nel cloud, ogni lunedì mattina, lancia `cervello/turno-senior.mjs` e mette al lavoro i 6 di turno coi loro mansionari. Il lavoro giallo e rosso finisce in coda come sempre. Prima si toglie dalla rotazione chi oggi non può fare niente, per esempio retail-media con un negozio solo. Preventivo: 6 agenti, 0,5-0,9 milioni di token a settimana. Referto: `consegne/audit/2026-12-04-senior-marketing-codice.md`.
-- **Cosa cambia:** ogni lunedì 6 esperti lavorano e ti lasciano bozze pronte da firmare. In circa 4 mesi passano tutti e 128.
+- **Contenuto:** un'attività programmata nel cloud, ogni lunedì mattina, lancia `cervello/turno-senior.mjs` e mette al lavoro i 6 di turno coi loro mansionari. Il lavoro giallo e rosso finisce in coda come sempre. Prima si toglie dalla rotazione chi oggi non può fare niente, per esempio retail-media con un negozio solo. Preventivo rifatto il 9/12: 4 esperti più il capo, 0,82-0,94 milioni di token a settimana. Referto: `consegne/audit/2026-12-04-senior-marketing-codice.md`.
+- **Cosa cambia:** ogni lunedì 6 esperti lavorano e ti lasciano bozze pronte da firmare. In circa 5 mesi passano tutti e 136. Il capo del personale sceglie i compiti veri, guarda chi consegna e lo scrive nella pagella.
 - **Se va bene:** rispondi «sì al turno del lunedì», oppure un altro giorno, oppure «3 esperti invece di 6». Creo l'attività e il primo lunedì guardo cosa consegnano.
-
----
-
-## Scegli se il lavoro che esce verso il mondo lo fa sempre l'esperto del mestiere (aggiunta 2026-12-04 13:15)
-- **Reparto:** l'AD.
-- **Colore:** 🟡. È una regola nuova per me, e vale solo se la firmi.
-- **Il perché:** quando qualcuno chiama un esperto, la scelta è giusta 48 volte su 48. Ma le istruzioni generali di Claude dicono di fare da sé le cose piccole. Così un post o una email corta li scrive l'AD, senza le regole del mestiere.
-- **Contenuto:** una riga in `cervello/MANUALE-AD.md`: «post, email, grafiche, testi per i clienti e codice che va sul sito li fa l'esperto del mestiere, anche se piccoli; risposte, letture ed elenchi li fa l'AD». All'inizio è una regola solo scritta: nessun programma la controlla.
-- **Cosa cambia:** ogni cosa che esce porta le regole dell'esperto, cioè colori, consensi e nessun numero inventato. Costa di più: ogni chiamata legge il mansionario e il quaderno dell'esperto, da 35 a 100 mila token.
-- **Se va bene:** rispondi «sì alla regola» e la scrivo nel manuale con una richiesta di unione.
+- **Stato:** in attesa del tuo sì (2026-12-09 03:19). Il testo dell'attività è pronto in `consegne/personale/turno-del-lunedi.md`. I programmi che usa sono nella richiesta ad-mycity#1260. La creazione l'ha fermata il controllo dei permessi della sessione. Un senior costa fra 138 e 169 mila token, il capo 263 mila. Con 4 esperti si sta nel tetto, con 6 no.
 
 ---
 
@@ -2322,5 +2345,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 181.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 182.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.

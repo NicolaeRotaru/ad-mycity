@@ -110,6 +110,9 @@ const DESTINAZIONE = [
   // centoventi senior, cioè il lavoro della macchina su se stessa per definizione.
   ["memoria-squadra/", "macchina"],
   ["consegne/ad/", "macchina"], // note di regia dell'AD su se stessa
+  ["consegne/personale/", "macchina"], // 9/12/2026: il capo del personale — pagelle, prove a campione, turno del lunedì dei senior
+  ["consegne/prova-di-vita/", "macchina"], // le prove che un senior risponda davvero
+  ["consegne/sonde/", "macchina"], // le prove a campione sui senior, prima del capo del personale
   // Il banco di lavoro di un lotto di riparazione: il brief comune alle corsie, la misura di
   // partenza, i frammenti che ogni corsia consegna, e gli attrezzi della ricucitura. È lavoro della
   // macchina su se stessa per definizione — la stessa ragione per cui ci sono `cervello/` e i

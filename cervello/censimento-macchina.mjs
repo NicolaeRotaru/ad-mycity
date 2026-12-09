@@ -46,7 +46,7 @@ export const TITOLO_BACHECA = "🗺️ Com'è fatta la macchina";
  * Ognuna vuole la sua riga. Un nome misurato che non è qui = 🔴 (una cosa nuova non spiegata);
  * un nome qui che non esiste più = 🔴 (la mappa promette un pezzo che non c'è).
  *
- * NON sono sorvegliati per nome i 135 senior (hanno già il loro registro in `agent-registry-check`)
+ * NON sono sorvegliati per nome i 201 senior (hanno già il loro registro in `agent-registry-check`)
  * né i 141 script del cervello (li descrive uno per uno il censimento dei guardiani): lì basta il
  * numero, e il numero si conta da solo.
  */
@@ -130,6 +130,7 @@ export const DESCRIZIONI = {
     "contenuti-premium": "La ricetta della settimana di contenuti Premium, per MyCity, SDG e i clienti Premium: comandi in ordine, costi per pezzo, trappole già pagate e quando fermarsi. Il controllo dello studio dei social diventa rosso se lo standard non c'è, e senza il verde il pacchetto non si fa.",
     "video-virali": "Lo standard dei reel che devono girare: la forma dei video virali (gancio entro 2,5 secondi, un taglio ogni 2-3, suono vero, 1080×1920) e come copiarne lo scheletro. Un reel esce solo se il programma che misura la forma è verde; dopo 14 giorni si contano messaggi e ordini al negozio.",
     armonia: "L'armonia nascosta in ogni sito: chi costruisce o ridisegna un sito parte dalla firma dell'attività (lib/armonia nel marketplace) e mette proporzioni, numeri, cielo, simboli e magia dentro il codice e la grafica, mai visibili come simboli.",
+    "schede-dalle-foto": "Il giro delle schede dalle foto dei negozi: ogni giorno una sessione legge dal sito le foto mandate da «Manda le foto», scrive una proposta di scheda per prodotto e la lascia a Nicola in Admin, che la approva o la scarta una per una. Mai prezzo, stato, allergeni o ingredienti.",
     goku: "Il supervisore delle sessioni: con «sei: goku» una sessione guarda per un'ora tutte le sessioni attive, ripara quello che può, porta a Nicola solo quello che tocca a lui e lo avvisa dieci minuti prima di scadere.",
     // Qui si descrive solo ciò che sta in `.claude/skills/`: le skill di un pacchetto plugin
     // entrano quando il pacchetto le mette in quella cartella, non prima (il censimento segna

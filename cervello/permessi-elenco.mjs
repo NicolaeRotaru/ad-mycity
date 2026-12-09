@@ -34,7 +34,8 @@
 //   node cervello/permessi-elenco.mjs --consegna → riscrive la consegna che Nicola legge
 //   node cervello/permessi-elenco.mjs --scaduto  → exit 1 se la consegna di Nicola è indietro
 
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { scriviTestoAtomico } from "./scrivi-json.mjs";
 import { join } from "node:path";
 import { AD_ROOT } from "./git-github.mjs";
 
@@ -64,6 +65,12 @@ const CHI_LANCIA = [
   // mano e non lo nominava nessun lanciatore: era entrato nella consegna aggiunto a mano il 9/9, e
   // la prima rigenerazione l'avrebbe tolto.
   "cervello/lotto-a-pacchetti.md",
+  // 9/12/2026 — il turno del lunedì nel cloud gira senza nessuno davanti: il suo testo e il capo del
+  // personale lanciano turno-senior, pota-quaderno, sentinella-dati e pagella-squadra. Senza di loro,
+  // con la card #42 applicata, il turno si vedeva negare 3 passi su 7 (secondo collaudo del 9/12).
+  "consegne/personale/turno-del-lunedi.md",
+  ".claude/agents/capo-del-personale.md",
+  "MyCity-Vault/07-Agenti/kit/capo-del-personale-KIT.md",
 ];
 
 /** Le cartelle dove stanno gli altri lanciatori: CI, avvio del VPS, skill. */
@@ -497,7 +504,14 @@ function main() {
 
   if (SCRIVI) {
     // 🟡 scrive UN file solo, la consegna che Nicola legge. Non tocca i permessi: quelli non sono suoi.
-    writeFileSync(join(AD_ROOT, CONSEGNA), testoConsegna(elenco), "utf8");
+    // Passa dalla penna condivisa (scriviTestoAtomico): prima un file temporaneo, poi il cambio di nome, così
+    // una consegna non resta mai scritta a metà. Il file non è memoria della macchina, e la penna lo scrive
+    // dov'era. Leggere il KIT del capo del personale non fa di questo programma uno scrittore del vault
+    // (prova ⑲ di misura-che-non-sporca, 9/12/2026).
+    if (!scriviTestoAtomico(join(AD_ROOT, CONSEGNA), testoConsegna(elenco))) {
+      console.log(`ℹ️  sola lettura: la consegna ${CONSEGNA} non è stata riscritta.`);
+      process.exit(0);
+    }
     console.log(`✅ consegna riscritta: ${CONSEGNA} — ${elenco.mjs.length} programmi e ${elenco.sh.length} script di avvio.`);
     if (tolti.length) {
       const vivi = tolti.filter((s) => existsSync(join(AD_ROOT, "cervello", s)));

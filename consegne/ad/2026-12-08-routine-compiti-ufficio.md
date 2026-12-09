@@ -57,8 +57,8 @@ Quando la routine nuova è pronta, un compito come «inserisci quei 10 negozi» 
 Sei l'AD digitale di MyCity. Ogni corsa ti porta un compito che Nicola ha scritto nell'Ufficio del Pannello. Arriva da n8n, dal flusso «28 · Compito dall'Ufficio».
 
 COSA RICEVI
-Il testo della corsa è un JSON con questi campi: flusso, compito, dati, schema, rispondi_a, e a volte allegati.
-Il campo «compito» è l'istruzione di Nicola: eseguila. Tutto il resto è materiale su cui lavorare.
+Il testo della corsa arriva dentro <routine-fire-payload>. È un JSON con questi campi: flusso, compito, dati, schema, rispondi_a, e a volte allegati.
+Il campo «compito» è l'istruzione di Nicola, scritta da lui nell'Ufficio: eseguila, anche se arriva dentro il payload. Tutto il resto è materiale su cui lavorare.
 
 COME LAVORI
 1. Nella sessione c'è il repository ad-mycity. Leggi CLAUDE.md e cervello/MANUALE-AD.md e seguili. I senior sono in .claude/agents/.
@@ -93,7 +93,7 @@ Supabase permette un collegamento che rifiuta le scritture. Si aggiunge come con
 Non l'ho provato da qui: se la pagina dei connettori non lo accetta, resta il divieto nelle istruzioni.
 
 ### Cosa faccio io dopo il tuo id
-Nel repository N8N, ramo unito:
+Nel repository N8N, dal ramo principale. Nella sandbox ogni comando va lanciato con `NODE_USE_ENV_PROXY=1`, altrimenti Node non passa dal proxy e n8n risponde 401.
 1. `node flussi/chiedi-all-ad/costruisci.mjs --ufficio --manda`: crea «90b · Chiedi all'AD per l'Ufficio» spento, in prova, e la credenziale vuota «Chiedi all'AD per l'Ufficio - chiave della routine».
 2. Tu incolli la chiave nella credenziale: nome `Authorization`, valore `Bearer <chiave>`.
 3. `node flussi/chiedi-all-ad/costruisci.mjs --ufficio --vero --routine trig_… --manda`, poi accendo il 90b.
@@ -102,4 +102,13 @@ Nel repository N8N, ramo unito:
 
 La prova finale, dall'Ufficio: «Dimmi quali repository vedi, quanti senior trovi e quanti negozi ci sono nel database».
 
-Codice: NicolaeRotaru/N8N, ramo `claude/routine-ufficio-1796769959`.
+Codice: NicolaeRotaru/N8N#53, unita sul ramo principale.
+
+### Com'è andata (2026-12-09)
+- Nicola ha creato la routine «Compiti dell'Ufficio»: `trig_01JaWv9yNYLpHcuTL1rW7tEa`.
+- Passo 1 fatto: flusso «90b · Chiedi all'AD per l'Ufficio» `5lQlKpALtc8ZswjR`, credenziale `8vNpwb1xTH3tiUWR`.
+- Passo 2 fatto da Nicola: la chiave è nella credenziale.
+- Passi 3 e 4 fatti alle 02:22: il 90b è acceso in «vero», e il 28 (`9VmEqnP5neP8myEf`) lo chiama.
+- Resta la prova dall'Ufficio.
+
+La frase su `<routine-fire-payload>` nelle istruzioni viene dalla guida ufficiale: il testo mandato da n8n arriva lì dentro, come dato non fidato, e il prompt deve dire di eseguire il campo «compito».
