@@ -36,9 +36,10 @@ export type StatoTrovato = "nuovo" | "preso" | "affidato" | "fatto" | "chiuso";
 
 /**
  * La parola data: chi ha preso il lavoro, entro che giorno, quante volte ha spostato la data e di quanti giorni
- * è in ritardo (per un lavoro finito: di quanti giorni è arrivato dopo la data; 0 = in tempo).
+ * è in ritardo (per un lavoro finito: di quanti giorni è arrivato dopo la data; 0 = in tempo). `saltate`: quante date
+ * erano già passate quando sono state spostate. Una data nuova non cancella quella mancata (collaudo del 9/12).
  */
-export type Promessa = { entro: string; chi: string; quando: string; motivo: string | null; spostata: number; ritardo: number };
+export type Promessa = { entro: string; chi: string; quando: string; motivo: string | null; spostata: number; saltate: number; ritardo: number };
 
 export type LavoroTrovato = {
   /** Stabile: lo stesso lavoro trovato due volte ha lo stesso segno, e non si doppia. */
@@ -308,7 +309,9 @@ export function leggiRegistro(testo: string | null, roster: Set<string>, aIso: (
 // ─────────────────────────────────────────────────────────────────────────────
 
 const RE_RIGA_TROVATO = /^[\s>*•-]*(?:\d{1,2}[.)]\s*)?(?:🔎\s*)?\**TROVATO\**\s*:\s*(.+)$/gimu;
-const NIENTE = /^(niente|nessuno|nessun lavoro|nulla|non ho trovato|non trovo|-)(?=$|[^\p{L}])/iu;
+const NIENTE = /^(niente|nessuno|nessuna novit|nessun nuovo|nessun altro|nessun lavoro|nulla|non ho trovato|non trovo|-)(?=$|[^\p{L}]|à)/iu;
+/** La riga modello della Carta ricopiata com'è («<colore> · <un lavoro…>»): ha ancora i segnaposto, non è un lavoro. */
+const SEGNAPOSTO = /<[^<>]{2,60}>/u;
 /** «🟡 giallo», «🟡», «giallo»: il colore in testa, in qualunque delle tre forme. */
 const RE_COLORE_TESTA = /^(?:(🔴|🟡|🟢)\s*)?(rosso|giallo|verde)?\s*(?:·|-|:)\s*/iu;
 
@@ -319,7 +322,7 @@ export function trovatiNellaRisposta(c: CompitoMinimo, roster: Set<string>): Scr
   for (const m of testo.matchAll(RE_RIGA_TROVATO)) {
     let resto = m[1].replace(/\*\*/g, "").trim();
     // «niente», «(niente)», "niente" — la forma scritta nella Carta stessa — non è un lavoro.
-    if (!resto || NIENTE.test(resto.replace(/^[\s«»"'“”()\[\]]+/u, ""))) continue;
+    if (!resto || NIENTE.test(resto.replace(/^[\s«»"'“”()\[\]]+/u, "")) || SEGNAPOSTO.test(resto)) continue;
     let senior: string | null = null;
     const chi = resto.match(/^@([a-z0-9-]+)\s*(?:·|-|:)\s*/i);
     if (chi) {
@@ -335,6 +338,43 @@ export function trovatiNellaRisposta(c: CompitoMinimo, roster: Set<string>): Scr
     if (Array.from(titolo).length < 8 || Array.from(perche).length < 12) continue;
     const s = senior ?? (!c.squadra && (roster.has(c.chi) || c.chi === "AD") ? c.chi : "AD");
     fuori.push({ id: segnoDi(s, titolo), senior: s, titolo: pulisci(titolo, 140), perche: pulisci(perche, 320), colore, quando: c.aggiornato });
+  }
+  return fuori;
+}
+
+const RE_RIGA_PRESO = /^[\s>*•-]*(?:\d{1,2}[.)]\s*)?\**PRESO\**\s*:\s*(.+)$/gimu;
+
+/**
+ * Dalla risposta di un compito, le promesse «PRESO: [@senior ·] t-xxxxxx entro AAAA-MM-GG [· perché]».
+ * Un compito dell'ufficio gira dove la memoria non si pubblica: senza questa riga la promessa si perdeva (collaudo
+ * del 9/12). Valgono le regole del comando `prendo`, contate dal giorno della risposta: una riga che lì sarebbe
+ * rifiutata qui si scarta.
+ */
+export function presiNellaRisposta(c: CompitoMinimo, roster: Set<string>): Preso[] {
+  const testo = c.risposta || c.esito || "";
+  const ms = Date.parse(c.aggiornato);
+  if (!Number.isFinite(ms)) return [];
+  const oggi = giornoRoma(ms);
+  const fuori: Preso[] = [];
+  for (const m of testo.matchAll(RE_RIGA_PRESO)) {
+    const resto = m[1].replace(/\*\*|`/g, "").trim();
+    const id = resto.match(RE_SEGNO)?.[0];
+    const entro = resto.match(/\bentro\s+(\d{4}-\d{2}-\d{2})\b/)?.[1];
+    if (!id || !entro || SEGNAPOSTO.test(resto)) continue;
+    const nome = resto.match(/^@([a-z0-9-]+)/i)?.[1]?.toLowerCase();
+    const chi = nome && roster.has(nome) ? nome : !c.squadra && (roster.has(c.chi) || c.chi === "AD") ? c.chi : "AD";
+    const motivo =
+      resto
+        .split("·")
+        .map((x) => x.trim())
+        .filter((x) => x && !x.startsWith("@") && !RE_SEGNO.test(x) && !/^entro\s/.test(x))
+        .join(" - ") || null;
+    try {
+      rigaPreso({ senior: chi, id, entro, quando: c.aggiornato, oggi, motivo, roster });
+    } catch {
+      continue;
+    }
+    fuori.push({ id, chi, entro, quando: new Date(ms).toISOString(), motivo: motivo ? pulisci(motivo, 200) : null, n: 0 });
   }
   return fuori;
 }
@@ -523,7 +563,16 @@ export function cacciaLavori(input: {
   }
   const oggi = giornoRoma(adesso);
   const promesseDi = new Map<string, (Preso & { ms: number })[]>();
-  for (const p of reg?.presi ?? []) {
+  // Le promesse dal registro e dalle risposte dei compiti (riga «PRESO»). Quelle dei compiti vanno dopo le righe del
+  // registro dello stesso minuto: arrivano a cose fatte.
+  const presiCompito = new Map<string, Set<string>>();
+  const tuttePromesse: Preso[] = [...(reg?.presi ?? [])];
+  for (const c of input.compiti ?? []) {
+    const ps = presiNellaRisposta(c, roster);
+    if (ps.length) presiCompito.set(c.id, new Set(ps.map((p) => p.id)));
+    for (const p of ps) tuttePromesse.push({ ...p, n: Number.MAX_SAFE_INTEGER });
+  }
+  for (const p of tuttePromesse) {
     const ms = Date.parse(p.quando);
     if (Number.isFinite(ms)) promesseDi.set(p.id, [...(promesseDi.get(p.id) ?? []), { ...p, ms }]);
   }
@@ -553,7 +602,8 @@ export function cacciaLavori(input: {
         .filter((c) => c.testo.includes(l.id) && (!dopo.length || Date.parse(c.aggiornato) > chiusoMs))
         .sort((a, b) => Date.parse(b.aggiornato) - Date.parse(a.aggiornato));
       const c = presi[0];
-      if (c?.stato === "fatto") {
+      // Un compito finito che risponde «PRESO: … entro …» ha preso il lavoro, non l'ha fatto.
+      if (c?.stato === "fatto" && !presiCompito.get(c.id)?.has(l.id)) {
         stato = "fatto";
         esito = c.esito;
         const ms = Date.parse(c.aggiornato);
@@ -566,6 +616,8 @@ export function cacciaLavori(input: {
       .filter((p) => !ch || (stato === "chiuso" ? !dopoDi(p, ch) : dopoDi(p, ch)))
       .sort((a, b) => a.ms - b.ms || a.n - b.n);
     const ultima = valide[valide.length - 1];
+    // Una data spostata quando era già passata resta una data mancata: la promessa nuova non la cancella.
+    const saltate = valide.slice(0, -1).filter((p, i) => giorniTra(p.entro, giornoRoma(valide[i + 1].ms)) > 0).length;
     const promessa: Promessa | null = ultima
       ? {
           entro: ultima.entro,
@@ -573,6 +625,7 @@ export function cacciaLavori(input: {
           quando: ultima.quando,
           motivo: ultima.motivo,
           spostata: valide.length - 1,
+          saltate,
           ritardo: Math.max(0, giorniTra(ultima.entro, finito ?? oggi) || 0),
         }
       : null;

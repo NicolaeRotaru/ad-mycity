@@ -12,7 +12,7 @@
  * Uso:
  *   node cervello/carta-caccia.mjs            # dice chi non le ha (exit 1 se qualcuno manca)
  *   node cervello/carta-caccia.mjs --scrivi   # le mette dove mancano
- * Exit: 0 tutti a posto (o sistemati) · 1 qualcuno manca · 2 un mansionario non ha il punto dove metterle.
+ * Exit: 0 tutti a posto (o sistemati) · 1 qualcuno manca · 2 un mansionario non ha il punto dove metterle, o la cartella è vuota.
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -22,7 +22,7 @@ const QUI = dirname(fileURLToPath(import.meta.url));
 const CARTELLA = process.env.CARTA_CACCIA_DIR || join(QUI, "..", ".claude", "agents");
 
 export const RIGA_CACCIA =
-  "   E il lavoro lo cerchi tu, senza aspettare che te lo diano: a ogni turno guarda il tuo campo (il tuo numero in OKR, le tue sentinelle, il registro della squadra, i dati veri) e la tua scrivania (`node cervello/scrivania.mjs <tuo-nome>`: il tuo numero, le promesse con la data, i passaggi dei colleghi, i lavori trovati per te). Un lavoro che nessuno ti ha chiesto e che fa crescere MyCity lo registri: `node cervello/lavori-trovati.mjs trova <tuo-nome> \"<titolo con un verbo>\" --perche \"<la prova, con un numero e la fonte>\" --colore verde|giallo|rosso`. Finisce nella casella «Lavori trovati» della pagina Ufficio. Senza il repository, lo scrivi nella riga TROVATO della chiusura: arriva lì lo stesso. Trovare non è eseguire: i colori valgono anche qui. Quando prendi un lavoro prometti un giorno (`node cervello/lavori-trovati.mjs prendo <t-id> --entro AAAA-MM-GG`); se slitta, lo sposti prima della scadenza dicendo perché. La giornata di un senior vero: `cervello/giornata-senior.md`.";
+  "   E il lavoro lo cerchi tu, senza aspettare che te lo diano: a ogni turno guarda il tuo campo (il tuo numero in OKR, le tue sentinelle, il registro della squadra, i dati veri) e la tua scrivania (`node cervello/scrivania.mjs <tuo-nome>`: il tuo numero, le promesse con la data, i passaggi dei colleghi, i lavori trovati per te). Un lavoro che nessuno ti ha chiesto e che fa crescere MyCity lo registri: `node cervello/lavori-trovati.mjs trova <tuo-nome> \"<titolo con un verbo>\" --perche \"<la prova, con un numero e la fonte>\" --colore verde|giallo|rosso`. Finisce nella casella «Lavori trovati» della pagina Ufficio. Senza il repository, lo scrivi nella riga TROVATO della chiusura: arriva lì lo stesso. Trovare non è eseguire: i colori valgono anche qui. Quando prendi un lavoro prometti un giorno (`node cervello/lavori-trovati.mjs prendo <t-id> --entro AAAA-MM-GG`; in un compito dell'Ufficio, senza memoria da pubblicare, scrivi in fondo alla risposta «PRESO: t-xxxxxx entro AAAA-MM-GG · perché»); se slitta, lo sposti prima della scadenza dicendo perché. La giornata di un senior vero: `cervello/giornata-senior.md`.";
 export const RIGA_TROVATO =
   "  🔎 TROVATO: <colore> · <un lavoro che hai visto da fare e nessuno ti ha chiesto, con un verbo> — <perché, con un numero e la fonte> (una riga per lavoro, oppure «niente»)";
 
@@ -48,6 +48,11 @@ export function conLeRighe(testo, nome = "mansionario") {
 function main(argv) {
   const scrivi = argv.includes("--scrivi");
   const nomi = readdirSync(CARTELLA).filter((f) => f.endsWith(".md")).sort();
+  // Zero mansionari guardati non è un verde: è una cartella sbagliata.
+  if (!nomi.length) {
+    console.error(`⚪ nessun mansionario in ${CARTELLA}: non ho guardato niente.`);
+    return 2;
+  }
   const mancano = [];
   let rotti = 0;
   for (const f of nomi) {

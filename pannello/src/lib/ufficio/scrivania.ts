@@ -15,7 +15,6 @@ import { aperto, giornoCorto, giornoRoma, giorniTra, pulisci, type Caccia, type 
 // La giornata che ne segue è scritta una volta sola in cervello/giornata-senior.md.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const GIORNO = 86_400_000;
 /** Oltre un mese senza un esito, la scrivania lo dice per primo: un senior che non chiude non sta lavorando. */
 export const GIORNI_FERMO = 30;
 /** Il foglio degli obiettivi più vecchio di così va riletto prima di fidarsi del target. */
@@ -47,12 +46,31 @@ export type Scrivania = {
   trovati: LavoroTrovato[];
   /** I lavori che gli sono stati affidati e stanno girando. */
   affidati: LavoroTrovato[];
-  /** La parola data, sui lavori finiti che avevano una data: quanti in tempo, quanti dopo. */
-  parola: { inTempo: number; inRitardo: number };
+  /**
+   * La parola data, sui lavori finiti che avevano una data: quanti in tempo, quanti dopo. `mancate`: le date passate
+   * senza il lavoro finito e spostate dopo, anche su lavori ancora aperti.
+   */
+  parola: { inTempo: number; inRitardo: number; mancate: number };
   /** La prima cosa da fare stamattina: una sola, decisa. */
   primaCosa: string;
   fonti: { okr: boolean | null; quaderno: boolean | null; caccia: Fonti | null };
+  /** Quello che da qui non si legge, in parole. Vuoto = ha letto tutto. Con una fonte cieca non si dice mai «niente». */
+  cieche: string[];
 };
+
+/** Le fonti non lette, in parole: le stesse per il testo, per il programma e per il riquadro della pagina. */
+export function fontiCieche(f: Scrivania["fonti"]): string[] {
+  const c = f.caccia;
+  return [
+    f.okr == null ? "il foglio degli obiettivi" : null,
+    f.quaderno == null ? "il tuo quaderno" : null,
+    c == null ? "i lavori trovati" : null,
+    c && c.registro == null ? "il registro dei lavori trovati, con le promesse" : null,
+    c && c.sala == null ? "il registro della squadra, con i passaggi" : null,
+    c && c.compiti == null ? "i compiti dell'ufficio" : null,
+    c && c.marketplace == null ? "i dati del marketplace" : null,
+  ].filter((x): x is string => x != null);
+}
 
 /** «🧠 AD (su sé stessa)», «🤝 vendite», «**seo**» → il nome della squadra, se c'è. */
 function nomeInCella(cella: string, roster: Set<string>): string | null {
@@ -102,7 +120,9 @@ const daFare = (l: LavoroTrovato) => aperto(l);
 export function scrivaniaDi(input: { senior: string; okr: Okr | null; quaderno: Quaderno | null; caccia: Caccia | null; adesso: number }): Scrivania {
   const { senior, okr, quaderno, caccia, adesso } = input;
   const oggi = giornoRoma(adesso);
-  const suoi = (caccia?.lavori ?? []).filter((l) => l.senior === senior);
+  // Un lavoro è di chi lo deve fare; una promessa è di chi l'ha fatta (l'AD che prende un lavoro del seo
+  // risponde lui della data, non il seo — collaudo del 9/12).
+  const suoi = (caccia?.lavori ?? []).filter((l) => (l.promessa ? l.promessa.chi === senior : l.senior === senior));
   const promesse = suoi
     .filter((l) => daFare(l) && l.promessa)
     .sort((a, b) => (b.promessa!.ritardo - a.promessa!.ritardo) || a.promessa!.entro.localeCompare(b.promessa!.entro));
@@ -111,12 +131,22 @@ export function scrivaniaDi(input: { senior: string; okr: Okr | null; quaderno: 
   const trovati = suoi.filter((l) => l.stato === "nuovo" && l.fonte !== "passaggio");
   const affidati = suoi.filter((l) => l.stato === "affidato" && !l.promessa);
   const finiti = suoi.filter((l) => (l.stato === "fatto" || l.stato === "chiuso") && l.promessa);
-  const parola = { inTempo: finiti.filter((l) => l.promessa!.ritardo === 0).length, inRitardo: finiti.filter((l) => l.promessa!.ritardo > 0).length };
+  const parola = {
+    inTempo: finiti.filter((l) => l.promessa!.ritardo === 0 && !l.promessa!.saltate).length,
+    inRitardo: finiti.filter((l) => l.promessa!.ritardo > 0 || l.promessa!.saltate > 0).length,
+    mancate: suoi.reduce((n, l) => n + (l.promessa?.saltate ?? 0), 0),
+  };
 
   const ultimo = quaderno?.ultimi[0] ?? null;
-  const ultimoEsito = ultimo ? { ...ultimo, giorni: Math.max(0, Math.floor((adesso - Date.parse(ultimo.quando)) / GIORNO)) } : null;
+  // Giorni di calendario a Piacenza, come le promesse: chiuso alle 23:50 di ieri è «ieri», non «oggi».
+  const ultimoEsito = ultimo ? { ...ultimo, giorni: Math.max(0, giorniTra(giornoRoma(Date.parse(ultimo.quando)), oggi) || 0) } : null;
   const okrGiorni = okr?.aggiornato ? giorniTra(okr.aggiornato.slice(0, 10), oggi) : NaN;
   const numero = okr ? okr.righe.get(senior) ?? [] : null;
+  const fonti = { okr: okr == null ? null : true, quaderno: quaderno == null ? null : true, caccia: caccia ? caccia.fonti : null };
+  const cieche = fontiCieche(fonti);
+  // Le promesse stanno nel registro (e quelle fatte dentro un compito, nella sua risposta). Senza il registro la scrivania
+  // non le vede: lo dice per prima cosa. Senza i compiti lo dice in fondo, fra le fonti non lette.
+  const promesseCieche = !caccia || caccia.fonti.registro == null;
 
   const primaCosa = (() => {
     const tardi = promesse.find((l) => l.promessa!.ritardo > 0);
@@ -124,6 +154,8 @@ export function scrivaniaDi(input: { senior: string; okr: Okr | null; quaderno: 
       const p = tardi.promessa!;
       return `Prima la promessa scaduta: «${tardi.titolo}», promessa per il ${giornoCorto(p.entro)}, in ritardo di ${p.ritardo} ${p.ritardo === 1 ? "giorno" : "giorni"}. Chiudila oggi, oppure sposta la data e scrivi perché.`;
     }
+    if (promesseCieche)
+      return `Non vedo le tue promesse: da qui non si legge ${!caccia ? "la caccia ai lavori" : "il registro dei lavori trovati"}. Prima di scegliere, guarda cosa hai promesso e per quando.`;
     if (passaggi.length) return `Raccogli il passaggio di ${passaggi[0].da}: un collega aspetta da te. ${passaggi[0].perche}`;
     const vicina = promesse[0];
     if (vicina) return `Porta avanti «${vicina.titolo}»: l'hai promesso per il ${giornoCorto(vicina.promessa!.entro)}.`;
@@ -132,6 +164,7 @@ export function scrivaniaDi(input: { senior: string; okr: Okr | null; quaderno: 
       return `Non chiudi un lavoro da ${ultimoEsito.giorni} giorni. Guarda il tuo numero e i dati veri del tuo campo, e trova un lavoro che lo sposti.`;
     if (quaderno && quaderno.esiti === 0) return "Non hai ancora chiuso nessun lavoro. Guarda il tuo numero e i dati veri del tuo campo, e trova il primo.";
     if (numero && numero.length === 0) return "Non possiedi nessun numero nel foglio degli obiettivi: chiedi all'AD quale numero porti, prima di scegliere il lavoro.";
+    if (cieche.length) return `Da qui non vedo ${cieche.join(", ")}: non posso dire che non hai niente in sospeso. Guardali prima di scegliere.`;
     return "Niente in sospeso: cerca il lavoro che nessuno ti ha chiesto e che sposta il tuo numero.";
   })();
 
@@ -150,8 +183,14 @@ export function scrivaniaDi(input: { senior: string; okr: Okr | null; quaderno: 
     affidati,
     parola,
     primaCosa,
-    fonti: { okr: okr == null ? null : true, quaderno: quaderno == null ? null : true, caccia: caccia ? caccia.fonti : null },
+    fonti,
+    cieche,
   };
+}
+
+/** «oggi», «ieri», «3 giorni fa». */
+export function quantoFa(giorni: number): string {
+  return giorni <= 0 ? "oggi" : giorni === 1 ? "ieri" : `${giorni} giorni fa`;
 }
 
 function elencoVoci(voci: LavoroTrovato[], riga: (l: LavoroTrovato) => string): string[] {
@@ -163,7 +202,9 @@ function elencoVoci(voci: LavoroTrovato[], riga: (l: LavoroTrovato) => string): 
 export function parolePromessa(l: LavoroTrovato): string {
   const p = l.promessa;
   if (!p) return "";
-  const spostata = p.spostata ? `, data spostata ${p.spostata} ${p.spostata === 1 ? "volta" : "volte"}` : "";
+  const spostata =
+    (p.spostata ? `, data spostata ${p.spostata} ${p.spostata === 1 ? "volta" : "volte"}` : "") +
+    (p.saltate ? ` (${p.saltate === 1 ? "una data era già passata" : `${p.saltate} date erano già passate`} quando è stata spostata)` : "");
   if (!aperto(l)) return p.ritardo ? `finito ${p.ritardo} ${p.ritardo === 1 ? "giorno" : "giorni"} dopo la data promessa${spostata}` : `promessa mantenuta${spostata}`;
   return p.ritardo
     ? `in ritardo di ${p.ritardo} ${p.ritardo === 1 ? "giorno" : "giorni"}: era promesso per il ${giornoCorto(p.entro)}${spostata}`
@@ -179,7 +220,7 @@ export function testoScrivania(s: Scrivania): string {
   if (s.okrVecchio && s.okrAggiornato) r.push(`  (il foglio degli obiettivi è fermo dal ${giornoCorto(s.okrAggiornato.slice(0, 10))}: controlla che l'obiettivo valga ancora)`);
   if (s.esiti == null) r.push("Il tuo quaderno non si legge da qui.");
   else if (!s.ultimoEsito) r.push("Nel tuo quaderno non c'è ancora nessun lavoro chiuso.");
-  else r.push(`Ultimo lavoro chiuso: ${s.ultimoEsito.giorni === 0 ? "oggi" : `${s.ultimoEsito.giorni} giorni fa`}, «${s.ultimoEsito.cosa}». In tutto ${s.esiti}.`);
+  else r.push(`Ultimo lavoro chiuso: ${quantoFa(s.ultimoEsito.giorni)}, «${s.ultimoEsito.cosa}». In tutto ${s.esiti}.`);
   if (s.promesse.length) {
     r.push(`Le tue promesse aperte: ${s.promesse.length}${s.inRitardo ? `, ${s.inRitardo} in ritardo` : ""}.`);
     r.push(...elencoVoci(s.promesse, (l) => `«${l.titolo}» — ${parolePromessa(l)} · ${l.id}`));
@@ -196,11 +237,13 @@ export function testoScrivania(s: Scrivania): string {
     r.push(`Lavori trovati per te, non ancora presi: ${s.trovati.length}.`);
     r.push(...elencoVoci(s.trovati, (l) => `[${l.colore}] «${l.titolo}» — ${l.perche} · ${l.id}`));
   }
-  if (s.parola.inTempo + s.parola.inRitardo > 0)
-    r.push(`La tua parola: ${s.parola.inTempo} promesse mantenute in tempo, ${s.parola.inRitardo} finite dopo la data.`);
+  if (s.parola.inTempo + s.parola.inRitardo + s.parola.mancate > 0)
+    r.push(
+      `La tua parola: ${s.parola.inTempo} promesse mantenute in tempo, ${s.parola.inRitardo} finite dopo la data` +
+        (s.parola.mancate ? `, ${s.parola.mancate} ${s.parola.mancate === 1 ? "data mancata" : "date mancate"} e poi spostata.` : "."),
+    );
   r.push(`Prima cosa da fare: ${s.primaCosa}`);
-  const cieche = [s.fonti.caccia == null ? "i lavori trovati" : null, s.fonti.caccia && s.fonti.caccia.compiti == null ? "i compiti dell'ufficio" : null, s.fonti.caccia && s.fonti.caccia.marketplace == null ? "i dati del marketplace" : null].filter(Boolean);
-  if (cieche.length) r.push(`(Da qui non vedo ${cieche.join(" né ")}: se servono, guardali prima di scegliere.)`);
+  if (s.cieche.length) r.push(`(Da qui non vedo ${s.cieche.join(", ")}: se servono, guardali prima di scegliere.)`);
   return r.join("\n");
 }
 

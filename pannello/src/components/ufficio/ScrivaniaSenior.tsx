@@ -7,7 +7,7 @@
 // nella rotta /api/ufficio/scrivania. Sta in un file suo perché la pagina Ufficio la rifà la sessione della grafica.
 import { useEffect, useState } from "react";
 import { giornoCorto } from "@/lib/ufficio/caccia";
-import { parolePromessa, type Scrivania } from "@/lib/ufficio/scrivania";
+import { GIORNI_FERMO, parolePromessa, quantoFa, type Scrivania } from "@/lib/ufficio/scrivania";
 
 /** `ora`: l'ora dell'ultima caccia ai lavori. Quando cambia, la scrivania si rilegge (promesse prese, lavori chiusi). */
 export function ScrivaniaSenior({ senior, ora }: { senior: string; ora: string | null }) {
@@ -31,7 +31,7 @@ export function ScrivaniaSenior({ senior, ora }: { senior: string; ora: string |
   const s = scrivania && scrivania.senior === senior ? scrivania : null;
   if (scrivania === undefined) return <p className="text-sm text-black/55">Apro la sua scrivania…</p>;
   if (!s) return <p className="text-sm text-[#b23a48]">La sua scrivania non si legge adesso: il Pannello non ha risposto.</p>;
-  const fermo = s.ultimoEsito ? s.ultimoEsito.giorni > 30 : s.esiti === 0;
+  const fermo = s.ultimoEsito ? s.ultimoEsito.giorni > GIORNI_FERMO : s.esiti === 0;
   return (
     <div className="surface-muted p-[13px] space-y-[8px]">
       <h3 className="text-[13px] font-semibold">La sua scrivania</h3>
@@ -58,7 +58,7 @@ export function ScrivaniaSenior({ senior, ora }: { senior: string; ora: string |
         {s.esiti == null
           ? "Il suo quaderno non si legge adesso."
           : s.ultimoEsito
-            ? `Ultimo lavoro chiuso ${s.ultimoEsito.giorni === 0 ? "oggi" : `${s.ultimoEsito.giorni} giorni fa`}: «${s.ultimoEsito.cosa}». In tutto ${s.esiti}.`
+            ? `Ultimo lavoro chiuso ${quantoFa(s.ultimoEsito.giorni)}: «${s.ultimoEsito.cosa}». In tutto ${s.esiti}.`
             : "Non ha ancora chiuso nessun lavoro."}
       </div>
       {s.promesse.length > 0 && (
@@ -78,15 +78,19 @@ export function ScrivaniaSenior({ senior, ora }: { senior: string; ora: string |
         </div>
       )}
       {s.passaggi.length > 0 && <div className="text-sm text-black/75">Passaggi dei colleghi da raccogliere: {s.passaggi.length}.</div>}
-      {s.parola.inTempo + s.parola.inRitardo > 0 && (
+      {s.parola.inTempo + s.parola.inRitardo + s.parola.mancate > 0 && (
         <div className="text-xs text-black/60">
-          La sua parola: {s.parola.inTempo} promesse mantenute in tempo, {s.parola.inRitardo} finite dopo la data.
+          La sua parola: {s.parola.inTempo} promesse mantenute in tempo, {s.parola.inRitardo} finite dopo la data
+          {s.parola.mancate ? `, ${s.parola.mancate} ${s.parola.mancate === 1 ? "data mancata" : "date mancate"} e poi spostata` : ""}.
         </div>
       )}
       <div className="text-sm">
         <span className="font-semibold">Prima cosa da fare: </span>
         {s.primaCosa}
       </div>
+      {(s.cieche ?? []).length > 0 && (
+        <div className="text-xs text-[#9a6b00]">Da qui non si legge: {(s.cieche ?? []).join(", ")}. Quello che manca qui sopra può stare lì.</div>
+      )}
     </div>
   );
 }

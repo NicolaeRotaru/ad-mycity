@@ -22,7 +22,7 @@ Detto in un altro modo: prima un senior sapeva cosa aveva fatto. Adesso sa anche
 
 ## Cosa cambia per te
 
-Nel profilo di ogni senior, nella pagina Ufficio, c'è il riquadro «La sua scrivania». Esempio vero del 9/12: il senior dei negozi già dentro porta la «retention dei negozi», con obiettivo «0 negozi persi». Il suo ultimo lavoro chiuso è di 98 giorni fa. La scrivania gli dice per prima cosa di trovare un lavoro che sposti il suo numero.
+Nel profilo di ogni senior, nella pagina Ufficio, c'è il riquadro «La sua scrivania». Esempio vero del 9/12: il senior dei negozi già dentro porta la «retention dei negozi», con obiettivo «0 negozi persi». Il suo ultimo lavoro chiuso è di 99 giorni fa. La scrivania gli dice per prima cosa di trovare un lavoro che sposti il suo numero.
 
 Quando un senior prende un lavoro, promette un giorno. Se il giorno passa, la casella «Lavori trovati» lo scrive in rosso: «in ritardo di 3 giorni». Conta anche quante volte ha spostato la data. Ogni compito che affidi a un senior dall'Ufficio gli porta la sua scrivania, anche quando la corsa non ha i file.
 
@@ -44,8 +44,8 @@ Il compito di Nicola vince sempre: se te ne ha dato uno, fai quello. Questi gest
 
 1. **Apri la scrivania.** `node cervello/scrivania.mjs <tuo-nome>`. Leggi il tuo numero, le promesse aperte, i passaggi dei colleghi e la prima cosa da fare. Se il foglio degli obiettivi è vecchio, il target va ricontrollato prima di fidarsene.
 2. **Scegli una cosa sola.** È la «prima cosa da fare» della scrivania, nell'ordine di un senior vero: la promessa scaduta, poi il collega che aspetta, poi la promessa più vicina, poi il lavoro trovato che pesa di più.
-3. **Prometti un giorno.** Quando prendi un lavoro: `node cervello/lavori-trovati.mjs prendo <t-id> --entro AAAA-MM-GG` (oppure `--entro +3`, fra tre giorni). Al massimo 60 giorni: un lavoro più lungo si spezza in pezzi.
-4. **Alza la mano presto.** Se ti blocchi lo dici subito, con una proposta, non alla fine. Se la data slitta, la sposti prima che scada, con `prendo` e `--motivo "…"`. Una data spostata prima è un'informazione, una data mancata è una sorpresa: e «mai sorprese» è la regola d'oro.
+3. **Prometti un giorno.** Quando prendi un lavoro: `node cervello/lavori-trovati.mjs prendo <t-id> --entro AAAA-MM-GG` (oppure `--entro +3`, fra tre giorni). Al massimo 60 giorni: un lavoro più lungo si spezza in pezzi. In un compito dell'Ufficio la memoria non si pubblica: lì la promessa si scrive in fondo alla risposta, «PRESO: t-1a2b3c entro 2026-12-12 · perché».
+4. **Alza la mano presto.** Se ti blocchi lo dici subito, con una proposta, non alla fine. Se la data slitta, la sposti prima che scada, con `prendo` e `--motivo "…"`. Una data spostata prima è un'informazione, una data mancata è una sorpresa: e «mai sorprese» è la regola d'oro. Una data spostata quando era già passata resta scritta come mancata.
 5. **Passa il lavoro per bene.** Nel registro della squadra scrivi a chi lo passi, cosa gli serve e per quando. Un passaggio che il collega non raccoglie torna da solo fra i suoi lavori trovati.
 6. **Chiudi il cerchio.** La riga ESITO nel tuo quaderno, con atteso e reale. Poi `node cervello/lavori-trovati.mjs chiudi <t-id> "<com'è finita>"`: la scrivania conta se hai mantenuto la parola.
 7. **Cerca il lavoro che nessuno ti ha chiesto, e di' di no a quello inutile.** `trova` per quello che sposta il tuo numero. A un lavoro che non lo sposta dici di no, col perché e un numero.

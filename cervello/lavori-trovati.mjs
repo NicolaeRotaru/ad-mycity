@@ -120,6 +120,13 @@ export function opzioni(argv) {
   return { opz, resto };
 }
 
+/** Le promesse scritte nel registro per un segno, anche quando il lavoro da qui non si vede (arriva da un compito). */
+async function promesseNelRegistro(id, file = FILE) {
+  const c = await caccia();
+  const roster = new Set([...squadra()].filter((n) => n !== "AD"));
+  return c.leggiRegistro(leggi(file), roster, c.vaultToIso).presi.filter((p) => p.id === id);
+}
+
 /** La caccia sui file locali: registro dei lavori trovati, registro della squadra, cartellino. */
 export async function cacciaLocale({ adesso = Date.now(), file = FILE } = {}) {
   const c = await caccia();
@@ -194,13 +201,17 @@ async function main(argv) {
     const [id, ...esito] = args;
     const r = await cacciaLocale();
     const l = r.lavori.find((x) => x.id === id);
-    // Si chiude solo un lavoro scritto nel registro: quelli trovati nei dati spariscono da soli quando il dato cambia.
-    if (!l || l.fonte !== "senior") throw new Error(`nessun lavoro scritto nel registro ha il segno «${id}»`);
-    if (l.stato === "chiuso") {
+    // Si chiude un lavoro scritto nel registro, o uno preso con una promessa (anche se arriva da un compito): chi ha
+    // promesso deve poter chiudere. Quelli trovati nei dati e mai presi spariscono da soli quando il dato cambia.
+    const promesse = await promesseNelRegistro(id);
+    if (!(l && l.fonte === "senior") && !(l?.promessa || promesse.length))
+      throw new Error(`nessun lavoro scritto o preso nel registro ha il segno «${id}»`);
+    if (l?.stato === "chiuso") {
       console.log(`Già chiuso (${id}): ${l.esito ?? ""}`);
       return 0;
     }
-    const riga = c.rigaChiuso({ senior: String(opz.senior ?? l.senior), id, esito: esito.join(" "), quando: oraPiacenza() });
+    const chiChiude = String(opz.senior ?? l?.senior ?? promesse[promesse.length - 1]?.chi ?? "");
+    const riga = c.rigaChiuso({ senior: chiChiude, id, esito: esito.join(" "), quando: oraPiacenza() });
     const scritto = aggiungiRiga(FILE, riga, process.env, { intestazione: INTESTAZIONE });
     if (scritto == null) {
       console.error("lavori-trovati: memoria in sola lettura, la chiusura NON è stata scritta.");
@@ -225,7 +236,9 @@ async function main(argv) {
     if (!senior) throw new Error(`«${id}» non lo vedo da qui (sta nei compiti o nei dati del marketplace): dì chi lo prende con --senior <nome>`);
     // Lo prende chi lo deve fare. Per darlo a un collega si passa dal registro della squadra, non da qui.
     if (l && senior !== l.senior && senior !== "AD") throw new Error(`«${l.titolo}» è di ${l.senior}: lo prende lui. Per passarlo a un collega usa il registro della squadra`);
-    if (l?.promessa && !opz.motivo) throw new Error(`hai già promesso il ${c.giornoCorto(l.promessa.entro)}: se la data cambia, dì perché con --motivo "…"`);
+    // La promessa di prima si cerca anche nel registro: un lavoro arrivato da un compito da qui non si vede.
+    const gia = l?.promessa ?? (await promesseNelRegistro(id)).at(-1) ?? null;
+    if (gia && !opz.motivo) throw new Error(`hai già promesso il ${c.giornoCorto(gia.entro)}: se la data cambia, dì perché con --motivo "…"`);
     const riga = c.rigaPreso({ senior, id, entro, quando: oraPiacenza(), oggi, motivo: opz.motivo ? String(opz.motivo) : null, roster });
     const scritto = aggiungiRiga(FILE, riga, process.env, { intestazione: INTESTAZIONE });
     if (scritto == null) {
@@ -233,7 +246,12 @@ async function main(argv) {
       return 3;
     }
     console.log(riga);
+    if (gia && c.giorniTra(gia.entro, oggi) > 0)
+      console.log(`Attenzione: la data di prima (${c.giornoCorto(gia.entro)}) era già passata. Resta scritta come data mancata: la promessa nuova non la cancella.`);
     if (!l) console.log("Attenzione: questo segno non lo vedo da qui. La promessa vale se il segno è giusto: controllalo nella casella dell'ufficio.");
+    // Dove la memoria non si pubblica (un compito dell'ufficio, una routine senza push) la riga qui sopra resta su questo
+    // disco: la casella la vede solo se la scrivi anche nella risposta.
+    console.log(`Se questa sessione non pubblica la memoria, scrivi anche in fondo alla risposta: PRESO: ${id} entro ${entro}${opz.motivo ? ` · ${String(opz.motivo)}` : ""}`);
     return 0;
   }
 

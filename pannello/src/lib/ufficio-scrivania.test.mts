@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { cacciaLavori, giornoRoma, rigaChiuso, rigaPreso, rigaTrovato, type CompitoMinimo } from "./ufficio/caccia.ts";
+import { cacciaLavori, giornoRoma, rigaChiuso, rigaPreso, rigaTrovato, type Caccia, type CompitoMinimo, type LavoroTrovato } from "./ufficio/caccia.ts";
 import { leggiOkr, leggiQuaderno, parolePromessa, scrivaniaDi, testoScrivania } from "./ufficio/scrivania.ts";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
@@ -151,7 +151,9 @@ test("la prima cosa da fare segue l'ordine di un senior vero", () => {
   assert.match(primo([], vecchio), /da 99 giorni/);
   assert.match(primo([], vuoto), /nessun lavoro/);
   assert.match(primo([], fresco, leggiOkr("| 🛠️ tech | Bug | 0 |\n", roster)), /nessun numero/);
-  assert.match(primo([], fresco), /Niente in sospeso/);
+  // «Niente» solo con tutte le fonti lette; con il marketplace non letto non si può dire.
+  assert.match(primo([], fresco), /non posso dire che non hai niente in sospeso/);
+  assert.match(scrivaniaDi({ senior: "seo", okr, quaderno: fresco, caccia: finta([]), adesso }).primaCosa, /^Niente in sospeso/);
 });
 
 test("una fonte non letta resta «non letta» anche sulla scrivania", () => {
@@ -161,6 +163,117 @@ test("una fonte non letta resta «non letta» anche sulla scrivania", () => {
   assert.deepEqual(s.fonti, { okr: null, quaderno: null, caccia: null });
   const t = testoScrivania(s);
   assert.match(t, /non si legge da qui/);
-  assert.match(t, /non vedo i lavori trovati/);
+  assert.match(t, /non vedo .*i lavori trovati/);
+  assert.ok(!/Niente in sospeso/.test(t));
   assert.ok(!/nessuna riga per te|nessun lavoro chiuso/.test(t), "non letto non è «niente»");
+});
+
+// ─── Le prove del secondo collaudo (9/12) ───
+
+const vuoti = { registro: true, sala: true, compiti: true, marketplace: true } as const;
+const finta = (lavori: LavoroTrovato[], fonti: Partial<Caccia["fonti"]> = {}): Caccia => ({
+  ora: new Date(adesso).toISOString(),
+  lavori,
+  fonti: { ...vuoti, ...fonti },
+  conteggi: { nuovi: 0, presi: 0, inRitardo: 0, affidati: 0, fatti: 0, chiusi: 0, perColore: { rosso: 0, giallo: 0, verde: 0 } },
+});
+const lav = (x: Partial<LavoroTrovato> & { id: string; titolo: string }): LavoroTrovato => ({
+  senior: "seo",
+  da: null,
+  perche: "visto sui dati veri del 1/12",
+  colore: "giallo",
+  fonte: "senior",
+  quando: "2026-12-01T10:00:00Z",
+  stato: "nuovo",
+  compito: "",
+  esito: null,
+  promessa: null,
+  ...x,
+});
+const promessa = (entro: string, ritardo = 0, chi = "seo", saltate = 0) => ({ entro, chi, quando: "2026-12-02T09:00:00Z", motivo: null, spostata: saltate, saltate, ritardo });
+const okrSeo = leggiOkr("| 🔎 seo | Pagine | 10 |\n", roster);
+const quadernoFresco = leggiQuaderno("- 2026-12-08 10:00 · Titoli delle pagine · V4\n", aIso);
+
+test("senza il registro la scrivania dice che non vede le promesse, mai «niente in sospeso»", () => {
+  const cieca = cacciaLavori({ roster: ROSTER, registro: null, sala: null, compiti: [], marketplace: null, aIso, adesso });
+  const s = scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: quadernoFresco, caccia: cieca, adesso });
+  assert.match(s.primaCosa, /Non vedo le tue promesse.*registro dei lavori trovati/);
+  assert.ok(s.cieche.some((c) => /registro dei lavori trovati/.test(c)) && s.cieche.some((c) => /registro della squadra/.test(c)), s.cieche.join(" | "));
+  const t = testoScrivania(s);
+  assert.ok(!/Niente in sospeso/.test(t), "una fonte cieca non è «niente»");
+  assert.match(t, /non vedo .*registro dei lavori trovati/);
+  // Anche senza i compiti, che portano le promesse fatte dentro un compito: in fondo, non «niente».
+  const senzaCompiti = scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: quadernoFresco, caccia: finta([], { compiti: null }), adesso });
+  assert.ok(!/Niente in sospeso/.test(senzaCompiti.primaCosa), senzaCompiti.primaCosa);
+  assert.match(senzaCompiti.primaCosa, /compiti dell'ufficio/);
+  // Una promessa scaduta che si vede resta la prima cosa, anche se un'altra fonte è cieca.
+  const tardi = finta([lav({ id: "t-aaaaaa", titolo: "Completa la scheda Google", stato: "preso", promessa: promessa("2026-12-06", 3) })], { compiti: null });
+  assert.match(scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: quadernoFresco, caccia: tardi, adesso }).primaCosa, /promessa scaduta/);
+});
+
+test("i giorni dall'ultimo lavoro si contano sul calendario di Piacenza", () => {
+  // Chiuso alle 23:50 di Piacenza dell'8/12 (22:50 a Londra); sono le 03:27 del 9/12 a Piacenza.
+  const q = leggiQuaderno("- 2026-12-08 22:50 · Chiuso il giro della sera · V4\n", aIso);
+  const notte = Date.parse("2026-12-09T02:27:00Z");
+  const s = scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: q, caccia: finta([]), adesso: notte });
+  assert.equal(s.ultimoEsito?.giorni, 1);
+  assert.match(testoScrivania(s), /Ultimo lavoro chiuso: ieri,/);
+  const q4 = leggiQuaderno("- 2026-12-05 22:30 · Pagine nuove · V4\n", aIso); // 23:30 del 5/12 a Piacenza
+  assert.equal(scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: q4, caccia: finta([]), adesso: notte }).ultimoEsito?.giorni, 4);
+});
+
+test("una promessa sta sulla scrivania di chi l'ha fatta", () => {
+  const a = trova("Completa la scheda Google del forno");
+  const c = caccia([a.riga, prendi(a.id, "2026-12-20", "2026-12-02 09:00", null, "AD")]);
+  const seo = scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: quadernoFresco, caccia: c, adesso });
+  const ad = scrivaniaDi({ senior: "AD", okr: okrSeo, quaderno: quadernoFresco, caccia: c, adesso });
+  assert.equal(seo.promesse.length, 0, "la data l'ha data l'AD: ne risponde l'AD");
+  assert.deepEqual(ad.promesse.map((l) => l.id), [a.id]);
+});
+
+test("una data spostata quando era già passata resta una data mancata", () => {
+  const a = trova("Completa la scheda Google del forno");
+  const tardi = caccia([a.riga, prendi(a.id, "2026-12-04"), prendi(a.id, "2026-12-20", "2026-12-06 09:00", "il fornaio era chiuso")]);
+  const p = tardi.lavori[0].promessa!;
+  assert.equal(p.ritardo, 0);
+  assert.equal(p.saltate, 1);
+  assert.match(parolePromessa(tardi.lavori[0]), /già passata/);
+  assert.equal(scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: quadernoFresco, caccia: tardi, adesso }).parola.mancate, 1);
+  const inTempo = caccia([a.riga, prendi(a.id, "2026-12-04"), prendi(a.id, "2026-12-20", "2026-12-03 09:00", "manca una foto")]);
+  assert.equal(inTempo.lavori[0].promessa!.saltate, 0, "spostata prima della scadenza: non è mancata");
+  assert.ok(!/già passata/.test(parolePromessa(inTempo.lavori[0])));
+});
+
+test("la prima cosa: promessa scaduta, poi il passaggio, poi la promessa vicina, poi il lavoro trovato", () => {
+  const tardi = lav({ id: "t-000001", titolo: "Finisci le pagine dei negozi", stato: "preso", promessa: promessa("2026-12-06", 3) });
+  const passaggio = lav({ id: "t-000002", titolo: "Raccogli il lavoro che ti ha passato tech", fonte: "passaggio", da: "tech" });
+  const vicina = lav({ id: "t-000003", titolo: "Rispondi alle recensioni", stato: "preso", promessa: promessa("2026-12-15") });
+  const trovato = lav({ id: "t-000004", titolo: "Sistema i titoli delle pagine" });
+  const primo = (l: LavoroTrovato[]) => scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: quadernoFresco, caccia: finta(l), adesso }).primaCosa;
+  assert.match(primo([trovato, vicina, passaggio, tardi]), /promessa scaduta: «Finisci le pagine/);
+  assert.match(primo([trovato, vicina, passaggio]), /passaggio di tech/);
+  assert.match(primo([trovato, vicina]), /Porta avanti «Rispondi alle recensioni»/);
+  assert.match(primo([trovato]), /Prendi «Sistema i titoli/);
+});
+
+test("le promesse finite non sono aperte, e la parola conta in tempo e dopo la data", () => {
+  const mantenuta = lav({ id: "t-000005", titolo: "Scheda Google del forno", stato: "chiuso", promessa: promessa("2026-12-06", 0) });
+  const tarda = lav({ id: "t-000006", titolo: "Pagine dei negozi", stato: "fatto", promessa: promessa("2026-12-03", 2) });
+  const aperta = lav({ id: "t-000007", titolo: "Recensioni nuove", stato: "preso", promessa: promessa("2026-12-15") });
+  const s = scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: quadernoFresco, caccia: finta([mantenuta, tarda, aperta]), adesso });
+  assert.deepEqual(s.promesse.map((l) => l.id), ["t-000007"]);
+  assert.deepEqual(s.parola, { inTempo: 1, inRitardo: 1, mancate: 0 });
+  assert.match(testoScrivania(s), /La tua parola: 1 promesse mantenute in tempo, 1 finite dopo la data\./);
+});
+
+test("il tetto della promessa è di 60 giorni esatti", () => {
+  const a = trova("Completa la scheda Google del forno");
+  assert.match(prendi(a.id, "2027-01-31"), /entro 2027-01-31$/); // 60 giorni dal 2/12
+  assert.throws(() => prendi(a.id, "2027-02-01"), /troppi/); // 61
+});
+
+test("il quaderno scritto in disordine dà comunque il più recente per primo", () => {
+  const q = leggiQuaderno("- 2026-11-01 10:00 · Titoli · V4\n- 2026-12-07 10:00 · Scheda Google · V5\n- 2026-10-01 10:00 · Pagine · V3\n", aIso)!;
+  assert.equal(q.ultimi[0].cosa, "Scheda Google");
+  assert.deepEqual(q.ultimi.map((e) => e.cosa), ["Scheda Google", "Titoli", "Pagine"]);
 });

@@ -45,7 +45,8 @@ const REGOLE =
   "Rispetta i tre colori (verde lo fai, giallo lo fai e avvisi, rosso lo prepari e aspetti la firma): se il compito tocca soldi veri, clienti o negozi reali, o la produzione, si prepara completo e si accoda in AZIONI-IN-ATTESA, senza eseguirlo. " +
   "Poi rispondi a Nicola in parole semplici: cosa è stato fatto, dove sta il risultato, cosa resta da fare a lui. " +
   // La casella «Lavori trovati» legge le righe TROVATO nella risposta: se l'AD riassume il senior, si perdono (collaudo del 9/12).
-  "Se un senior ha scritto righe «TROVATO: …», ricopiale tali e quali in fondo alla risposta, una per riga: finiscono nella casella «Lavori trovati» dell'ufficio.";
+  "Se un senior ha scritto righe «TROVATO: …» o «PRESO: …», ricopiale tali e quali in fondo alla risposta, una per riga: finiscono nella casella «Lavori trovati» dell'ufficio. " +
+  "Qui la memoria non si pubblica: un senior che prende un lavoro promette il giorno con la riga «PRESO: t-xxxxxx entro AAAA-MM-GG · perché», non col comando.";
 
 // Le chat dell'ufficio (Nicola, 8/12/2026: «poter aprire più chat, come Claude»). Una chat è un id che
 // sta scritto dentro la richiesta, prima del compito: niente tabella nuova, la coda resta quella.

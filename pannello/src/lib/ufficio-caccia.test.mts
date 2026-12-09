@@ -21,7 +21,9 @@ import {
   E_DI_PROVA,
   leggiRegistro,
   passaggiNelVuoto,
+  presiNellaRisposta,
   rigaChiuso,
+  rigaPreso,
   rigaTrovato,
   segnoDi,
   trovatiNeiDati,
@@ -243,7 +245,10 @@ test("ogni senior della squadra ha la caccia, la riga TROVATO, la scrivania e la
     // E la scrivania, con la parola data (9/12): il rituale che apre la giornata di un senior vero.
     const scrivania = (t.match(/node cervello\/scrivania\.mjs <tuo-nome>/g) ?? []).length;
     const promessa = (t.match(/node cervello\/lavori-trovati\.mjs prendo <t-id> --entro/g) ?? []).length;
-    if (caccia !== 1 || riga !== 1 || scrivania !== 1 || promessa !== 1) senza.push(`${f} (caccia ${caccia}, riga ${riga}, scrivania ${scrivania}, promessa ${promessa})`);
+    // E la promessa scritta nella risposta, per i compiti dell'ufficio dove la memoria non si pubblica (collaudo del 9/12).
+    const presoInRisposta = (t.match(/«PRESO: t-xxxxxx entro AAAA-MM-GG · perché»/g) ?? []).length;
+    if (caccia !== 1 || riga !== 1 || scrivania !== 1 || promessa !== 1 || presoInRisposta !== 1)
+      senza.push(`${f} (caccia ${caccia}, riga ${riga}, scrivania ${scrivania}, promessa ${promessa}, PRESO ${presoInRisposta})`);
   }
   assert.ok(nomi.length >= 100, `la squadra ha solo ${nomi.length} mansionari: la cartella è quella giusta?`);
   assert.deepEqual(senza, [], `senior senza la caccia al lavoro: ${senza.join(", ")}`);
@@ -338,4 +343,62 @@ test("i conti per colore contano solo i lavori da affidare, e un passaggio a se 
     "cartellino",
   );
   assert.equal(passaggiNelVuoto(sala, roster, aIso, adesso).length, 0);
+});
+
+// ─── Le prove del secondo collaudo (9/12) ───
+
+test("i compiti per un senior, per l'AD e per una stanza chiedono di ricopiare le righe TROVATO e PRESO", () => {
+  const stanza = SQUADRA.stanze[0].titolo;
+  for (const corpo of [{ senior: "seo", testo: "guarda le schede" }, { senior: "AD", testo: "guarda le schede" }, { stanza, testo: "guarda le schede" }]) {
+    const p = preparaCompito(corpo, SQUADRA, new Date("2026-12-09T09:00:00Z"));
+    assert.ok(p.ok, `il compito ${JSON.stringify(corpo)} non è partito`);
+    assert.match(p.richiesta, /«TROVATO: …» o «PRESO: …», ricopiale tali e quali/, JSON.stringify(corpo));
+    assert.match(p.richiesta, /PRESO: t-xxxxxx entro AAAA-MM-GG/, JSON.stringify(corpo));
+  }
+});
+
+test("una promessa scritta nella risposta di un compito arriva nella casella, con le regole del comando", () => {
+  const t = rigaTrovato({ senior: "seo", titolo: "Completa la scheda Google del forno", perche: "visto il 1/12 sui dati veri, 3 casi", colore: "giallo", quando: "2026-12-01 10:00", roster });
+  const risposta = (r: string, x: Partial<CompitoMinimo> = {}) => compito({ id: "c9", aggiornato: "2026-12-08T10:00:00Z", testo: "cerca lavoro", risposta: r, ...x });
+  const giro = (c: CompitoMinimo) => cacciaLavori({ roster: ROSTER, registro: t.riga, sala: [], compiti: [c], marketplace: null, aIso, adesso }).lavori[0];
+  const l = giro(risposta(`Fatto il giro.\nPRESO: ${t.id} entro 2026-12-20 · aspetto le foto del forno`));
+  assert.equal(l.stato, "preso");
+  assert.deepEqual([l.promessa?.entro, l.promessa?.chi, l.promessa?.motivo], ["2026-12-20", "seo", "aspetto le foto del forno"]);
+  // Anche in grassetto, numerata o con il nome davanti.
+  assert.equal(presiNellaRisposta(risposta(`1. **PRESO:** @seo · ${t.id} · entro 2026-12-20`), roster).length, 1);
+  // Le regole di `prendo`, contate dal giorno della risposta (8/12): passato, oltre 60 giorni, giorno inesistente, segno sbagliato.
+  for (const r of [`PRESO: ${t.id} entro 2026-12-07`, `PRESO: ${t.id} entro 2027-02-07`, `PRESO: ${t.id} entro 2026-02-30`, "PRESO: t-12 entro 2026-12-20", "PRESO: t-xxxxxx entro AAAA-MM-GG · perché"])
+    assert.equal(presiNellaRisposta(risposta(r), roster).length, 0, r);
+  // Un compito affidato (porta il segno) che risponde «PRESO» ha preso il lavoro, non l'ha fatto.
+  const affidato = giro(risposta(`PRESO: ${t.id} entro 2026-12-20 · serve la foto`, { testo: compitoPer({ ...t, senior: "seo", titolo: "Completa la scheda Google del forno", perche: "x", da: null, fonte: "senior" }) }));
+  assert.equal(affidato.stato, "preso");
+  // Senza la riga PRESO, lo stesso compito finito resta «fatto».
+  assert.equal(giro(risposta("Fatto, scheda completata.", { testo: compitoPer({ id: t.id, senior: "seo", titolo: "Completa la scheda Google del forno", perche: "x", da: null, fonte: "senior" }) })).stato, "fatto");
+  // E passa dal lettore vero della coda.
+  const vero = rigaDellaCoda("seo", "guarda le schede", { stato: "fatto", risultato: `Ecco.\nPRESO: ${t.id} entro 2026-12-20 · aspetto le foto`, aggiornato: "2026-12-09T09:30:00Z" });
+  assert.equal(presiNellaRisposta(vero, roster)[0]?.entro, "2026-12-20");
+  assert.ok(rigaPreso, "il comando e la risposta usano le stesse regole");
+});
+
+test("«nessuna novità», «nessun nuovo lavoro» e la riga modello ricopiata non sono lavori", () => {
+  const r = [
+    "TROVATO: nessuna novità — oggi i numeri del mio campo sono fermi come ieri",
+    "TROVATO: Nessun nuovo lavoro — ho guardato le sentinelle e sono tutte verdi",
+    "  🔎 TROVATO: <colore> · <un lavoro che hai visto da fare e nessuno ti ha chiesto, con un verbo> — <perché, con un numero e la fonte> (una riga per lavoro, oppure «niente»)",
+  ].join("\n");
+  assert.deepEqual(trovatiNellaRisposta(compito({ risposta: r }), roster), []);
+});
+
+test("oltre i 15 prodotti elencati, il conto delle scorte a zero viene dal totale", () => {
+  const scorteZero = Array.from({ length: 15 }, (_, i) => ({ nome: `Prodotto ${i + 1}` }));
+  const d = trovatiNeiDati({ negozi: [], scorteZero, scorteTotale: 22 });
+  const s = d.find((x) => /scort|finit|magazzino/i.test(x.titolo + x.perche));
+  assert.ok(s, "nessun lavoro sulle scorte");
+  assert.match(s!.titolo + " " + s!.perche, /22/);
+  assert.match(s!.perche, /e altri 17\./, "5 nomi mostrati su 22");
+});
+
+test("una riga del registro senza colore è gialla", () => {
+  const r = leggiRegistro("- 2026-12-01 10:00 · @seo · TROVATO · Completa la scheda Google del forno — visto il 1/12 sui dati veri, 3 casi", roster, aIso);
+  assert.equal(r.trovati[0]?.colore, "giallo");
 });
