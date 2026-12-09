@@ -357,14 +357,18 @@ Nicola delle 02:51: «in questo momento tante sessioni stanno lavorando sulla pa
 assicurati che non si pestano i piedi a vicenda». Ogni file ha un padrone solo. Chi deve toccare un file non suo scrive
 prima al padrone e alla coordinatrice. La mappa è stata mandata alle sessioni 1, 3, 4 e 5 e a quella sull'API alle 02:59.
 
-**L'ordine delle richieste di unione** (aggiornato alle 04:40). Già entrate: la #1263 alle 03:49, la #1265 alle 04:01,
-la porta #1262 alle 04:15, N8N#55 alle 04:16, la #1268 alle 04:30, la #1259 alle 04:31 e N8N#56 della guardia alle 04:35.
-Dalle 04:40 «Review PR e migration» (`session_01R8112Nu3X3ExZo3ntwYSLt`) unisce chi diventa verde per primo, con quattro
-vincoli: la guardia #1271 prima della #1258, perché il cancello della #1258 aspetta la guardia vera; la #1264 dopo la
-#1260, che contiene, e poi `squadra.json` rigenerato con `monta.mjs`; i lavori autonomi #1267 restano in bozza finché
-Nicola non sceglie fra restringi, continua e semplifica, e i 200 senior passano la Carta solo dopo; per ultima la grafica,
-con una sessione due che parte dal `main` con dentro tutte le altre. Sono aperte anche il social #1266, la chat del Worker
-#1272, la memoria delle unioni #1270 e questa bacheca #1269. Chi viene dopo fa il merge di `main` prima dell'unione.
+**L'ordine delle richieste di unione** (aggiornato alle 05:25). Già entrate: la #1263 alle 03:49, la #1265 alle 04:01,
+la porta #1262 alle 04:15, N8N#55 alle 04:16, la #1268 alle 04:30, la #1259 alle 04:31, N8N#56 della guardia alle 04:35,
+la memoria delle unioni #1270 alle 04:38, il social #1266 alle 04:42, la guardia #1271 alle 04:49, la radiografia #1258
+alle 04:55, il capo del personale #1260 alle 05:01, la bacheca #1269 alle 05:02, la #1273 alle 05:10, i 201 senior #1264
+alle 05:13 e la chat del Worker #1272 alle 05:24. Aperta resta solo la #1267 dei lavori autonomi, in bozza finché Nicola
+non sceglie fra restringi, continua e semplifica. Dopo la sua unione, in quest'ordine: «Senior a 201»
+(`session_01R8112KExDt196LnmFqKJu7`) apre da `main` una richiesta piccola con il solo `node cervello/carta-caccia.mjs
+--scrivi`, così i 201 senior ricevono la riga nuova della Carta; poi la grafica apre da `main` la sessione due, quella che
+cambia la pagina vera. Il ramo della grafica `claude/stoic-mayer-dc50q7` tocca solo file nuovi e alle 05:17 si univa a
+`main` senza conflitti. Le unisce «Review PR e migration» (`session_01R8112Nu3X3ExZo3ntwYSLt`) appena sono verdi; chi
+viene dopo fa il merge di `main` prima dell'unione. Alle 05:24 `AZIONI-IN-ATTESA.md` su `main` è a 198.850 caratteri su
+200.000 (lunghezza in JavaScript).
 La carta #337 della #1258 era la stessa scelta della #335 della guardia: tolta alle 04:36, il referto rimanda alla #335.
 
 **Social di MyCity, dalle 2026-12-09 03:58** (sessione AD `session_01R8112KSBerszgiJKRp444x`, richiesta ad-mycity#1266). Nicola vuole collegare Instagram, Facebook e TikTok. Tocca solo le carte #333 e #334 in `AZIONI-IN-ATTESA.md`, una riga di `LAVORO-APERTO.md` e `consegne/social/mycity/collegamento-social-2026-12-09.md`. La coda scende di 332 caratteri rispetto a `main`. Le cartelle della pagina Ufficio restano intatte.
@@ -406,7 +410,7 @@ sostituisce la riga vecchia senza doppiarla; le schede nuove dei 200 senior la r
 | # | Sessione | Lavoro | File suoi |
 |---|---|---|---|
 | 1 | «Chiudi la porta dell'Ufficio» (`session_01R8112NU7ad4jHsD1Uk2S8b`), ad-mycity#1262 e N8N#55, unite alle 04:15 e alle 04:16 | Login su tutte le rotte `/api/ufficio/`, la conversazione passata fuori dal campo `compito`. Flussi 28 e 90b in pausa su n8n dalle 02:51 | `pannello/src/middleware.ts`, `lib/serratura.ts`, `lib/rotte-scriventi.ts`, `app/api/ufficio/**`, `lib/ufficio/chat.ts`, `lib/ufficio/via-ad.ts`, `lib/store.ts` (parte ufficio); flussi n8n 28, 90, 90b. In `Ufficio.tsx` solo il minimo |
-| 2 | «Gestione e ottimizzazione dipendenti» (`session_01R8112MK27Yb8Kp4FhKbP1Y`), ad-mycity#1260 | Il senior capo-del-personale, il 136°. Finita, aspetta il merge | `lib/ufficio/squadra.json` (+1), `cervello/prompt-senior.mjs`, `AGENTI.md`, `ORGANIGRAMMA.md`, `people-talent.md`, `prompt-engineer.md` |
+| 2 | «Gestione e ottimizzazione dipendenti» (`session_01R8112MK27Yb8Kp4FhKbP1Y`), ad-mycity#1260 | Il senior capo-del-personale, il 136°. Unita alle 05:01 | `lib/ufficio/squadra.json` (+1), `cervello/prompt-senior.mjs`, `AGENTI.md`, `ORGANIGRAMMA.md`, `people-talent.md`, `prompt-engineer.md` |
 | 3 | «Lavori autonomi per senior» (`session_01R8112NYj9TErTjSjx4t6nW`), ad-mycity#1267 in bozza, ramo `claude/gallant-curie-m7vm42` | I senior che trovano lavori da soli, e la loro casella nell'Ufficio | `cervello/lavori-trovati.mjs`, `lib/ufficio/caccia.ts`, `app/api/ufficio/lavori-trovati/route.ts`, la riga nuova della Carta nei mansionari e in `prompt-senior.mjs`. In `Ufficio.tsx` solo l'aggancio: la casella sta in un componente a parte |
 | 4 | «Senior a 200» (`session_01R8112KExDt196LnmFqKJu7`), ad-mycity#1264 in bozza, aperta alle 03:43 | La squadra da 135 a 200, 201 con il capo del personale. Dopo l'unione si rilanciano `monta.mjs` e `carta-caccia.mjs` | Le schede nuove in `.claude/agents/`, i kit, `AGENTI.md`, `ORGANIGRAMMA.md`, `squadra.json`. Non tocca `Ufficio.tsx` né `pianta.ts` |
 | 5 | «Grafica ed efficienza pagina ufficio» (`session_01R8112MoAXDdbKpFpqGaBJt`), ramo `claude/stoic-mayer-dc50q7` | Rifà la pagina in pezzi. Anteprima pronta, aspetta il via di Nicola | `components/ufficio/Ufficio.tsx` intero, `lib/ufficio/pianta.ts`, i pezzi nuovi. Il codice parte dopo il via, da un `main` con dentro 1-4, e la pianta va disegnata per circa 200 |
