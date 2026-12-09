@@ -52,6 +52,13 @@ C. **Lato sito (mycity)** — la porta delle schede accetta fino a 5 foto per pr
 - «AI seller panel integration» (`session_01R8112Kp8WKT5aGrpbLzs84`), mycity#432 + ad-mycity#1285: tocca gli stessi
   file (schede dalle foto, Admin «Da approvare», vetrina automatica). Il lato sito si costruisce **sopra la #432 unita**,
   o d'accordo con lei; migrazione dopo la 999zt.
+- **Nota della #432 (2026-12-10 00:22, via la coordinatrice): leggila prima di disegnare.** La scheda compilata dalle
+  foto c'è già nella #432. Il percorso è «Manda le foto» → porta dell'AD → «Da approvare» → in vendita da sola se è
+  completa. Lì passa anche il controllo fisso della scheda: `lib/products/controllo-della-scheda.ts`, funzione
+  `controllaLaScheda`. Se il lavoro nuovo scrive i testi di un prodotto, usa la stessa porta e lo stesso controllo:
+  niente secondo percorso. Le foto generate invece non le guarda nessun controllo. Lì l'unico filtro è l'«Approva» di
+  Nicola, quindi la parte C deve mostrargli ogni foto accanto all'originale. Le domande sulla porta vanno alla
+  sessione della #432.
 - Coordinamento sessioni: `session_01R8112L5J5Chpf7sAHpqzYK`. Unioni: «Review PR e migration».
 
 ## Freni
