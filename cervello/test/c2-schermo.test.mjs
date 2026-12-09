@@ -550,3 +550,96 @@ test("UFFICIO · con una finestra larga 960 punti la pianta resta intera, come s
   assert.deepEqual(errori, []);
   await p.close();
 });
+
+test("UFFICIO · sul telefono il pizzico ingrandisce anche a dita sfalsate, non lascia bordi vuoti, e la vista si rimette se la finestra cambia", async () => {
+  const { p, errori } = await apriUfficio();
+  await p.waitForTimeout(600);
+  const cdp = await p.context().newCDPSession(p);
+  const dita = (type, pts) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
+  const vista = () => p.evaluate(() => {
+    const c = document.querySelector("canvas");
+    return { ...c.__pianta.cam, cw: c.clientWidth, ch: c.clientHeight, w: c.__pianta.w, h: c.__pianta.h };
+  });
+  const box = await p.locator("canvas").first().boundingBox();
+  const mx = box.x + box.width / 2;
+  const my = box.y + box.height / 2;
+  // 1. Il primo dito scende di 12 punti (trema), poi arriva il secondo e le due dita si allargano: è un pizzico.
+  const k0 = (await vista()).k;
+  await dita("touchStart", [[mx - 21, my]]);
+  await dita("touchMove", [[mx - 21, my + 12]]);
+  await dita("touchStart", [[mx - 21, my + 12], [mx + 21, my]]);
+  for (let i = 1; i <= 13; i++) {
+    await dita("touchMove", [[mx - 21 - i * 8, my + 12], [mx + 21 + i * 8, my]]);
+    await p.waitForTimeout(21);
+  }
+  await dita("touchEnd", []);
+  await p.waitForTimeout(600);
+  const k1 = (await vista()).k;
+  assert.ok(k1 > k0 * 1.5, `un pizzico iniziato con un dito che trema non ha ingrandito (ingrandimento ${k0.toFixed(1)} → ${k1.toFixed(1)})`);
+  // 2. Nella stanza aperta, rimpicciolendo molto col pizzico, la pianta copre ancora tutto il palco. Si usa
+  // la squadra più in alto a sinistra: la vista automatica di una stanza sul bordo mostra un margine fuori pianta.
+  const inAlto = await p.evaluate(() => document.querySelector("canvas").__pianta.stanze.filter((r) => r[1] === "s").sort((a, b) => a[3] - b[3] || a[2] - b[2])[0][0]);
+  await p.locator('nav[aria-label="Gli uffici"] button', { hasText: inAlto }).first().click();
+  await p.waitForTimeout(900);
+  await dita("touchStart", [[mx - 144, my], [mx + 144, my]]);
+  for (let i = 1; i <= 13; i++) {
+    await dita("touchMove", [[mx - 144 + i * 10, my], [mx + 144 - i * 10, my]]);
+    await p.waitForTimeout(21);
+  }
+  await dita("touchEnd", []);
+  await p.waitForTimeout(600);
+  const v = await vista();
+  const fuori = { sinistra: v.ox, sopra: v.oy, destra: v.cw - (v.ox + v.w * v.k), sotto: v.ch - (v.oy + v.h * v.k) };
+  for (const [lato, px] of Object.entries(fuori)) assert.ok(px <= 1, `rimpicciolendo la stanza resta una fascia vuota a ${lato}: ${Math.round(px)} punti`);
+  // 3. Un tocco col dito che trema di 10 punti sopra un ufficio è ancora un tocco: l'ufficio si apre.
+  await p.locator('nav[aria-label="Gli uffici"] button', { hasText: "Tutta la pianta" }).click();
+  await p.waitForTimeout(600);
+  const su = await p.evaluate(() => {
+    const c = document.querySelector("canvas");
+    const v = c.__pianta;
+    const r = c.getBoundingClientRect();
+    const st = v.stanze.find((s) => s[1] === "s" && v.cam.ox + (s[2] + s[4] / 2) * v.cam.k > 40 && v.cam.ox + (s[2] + s[4] / 2) * v.cam.k < r.width - 40);
+    return { x: r.left + v.cam.ox + (st[2] + st[4] / 2) * v.cam.k, y: r.top + v.cam.oy + (st[3] + st[5] / 2) * v.cam.k, nome: st[0] };
+  });
+  await dita("touchStart", [[su.x, su.y]]);
+  await dita("touchMove", [[su.x, su.y + 5]]);
+  await dita("touchMove", [[su.x, su.y + 10]]);
+  await dita("touchEnd", []);
+  await p.waitForTimeout(600);
+  const apertoOra = (await p.locator('nav[aria-label="Gli uffici"] button[aria-pressed="true"]').textContent()).trim();
+  assert.ok(apertoOra.startsWith(su.nome), `un tocco col dito che trema di 10 punti sopra «${su.nome}» non l'ha aperto (aperto: «${apertoOra}»)`);
+  // 4. Spostata a mano, se la finestra cambia misura la vista torna quella automatica (pianta centrata).
+  await p.locator('nav[aria-label="Gli uffici"] button', { hasText: "Tutta la pianta" }).click();
+  await p.waitForTimeout(600);
+  await dita("touchStart", [[mx + 89, my]]);
+  for (let i = 1; i <= 8; i++) {
+    await dita("touchMove", [[mx + 89 - i * 21, my]]);
+    await p.waitForTimeout(21);
+  }
+  await dita("touchEnd", []);
+  await p.waitForTimeout(400);
+  await p.setViewportSize({ width: 400, height: 866 });
+  await p.waitForTimeout(900);
+  const r = await vista();
+  const centrata = (r.cw - r.w * r.k) / 2;
+  assert.ok(Math.abs(r.ox - centrata) <= 1, `cambiata la finestra, la pianta è rimasta dove l'aveva lasciata il dito (spostata di ${Math.round(r.ox - centrata)} punti dal centro)`);
+  assert.deepEqual(errori, []);
+  await p.close();
+});
+
+test("UFFICIO · col telefono in orizzontale, dove la pianta ci sta tutta, il suggerimento non dice di trascinare", async () => {
+  const { p, errori } = await apri("/ufficio", { viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
+  await p.evaluate(async (password) => (await fetch("/api/accesso", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password }) })).status, PASSWORD_PROVA);
+  await p.reload({ waitUntil: "networkidle", timeout: 90000 });
+  await p.waitForSelector("canvas", { timeout: 60000 });
+  await p.waitForTimeout(1500);
+  const v = await p.evaluate(() => {
+    const c = document.querySelector("canvas");
+    return { ...c.__pianta, cw: c.clientWidth };
+  });
+  const nota = (await p.locator('[role="note"]').textContent()).trim();
+  if (v.w * v.cam.k <= v.cw + 0.5) assert.ok(!/trascina/i.test(nota), `la pianta ci sta tutta, ma il suggerimento dice «${nota}»`);
+  else assert.ok(/trascina/i.test(nota), `la pianta è più larga dello schermo, ma il suggerimento non dice di trascinare: «${nota}»`);
+  assert.deepEqual(errori, []);
+  await p.close();
+});

@@ -31,6 +31,8 @@ const VELOCITA = 22; // quadretti al secondo, come nel prototipo
 export const FINESTRA_COMPATTA = 900;
 /** Il dito deve spostarsi di tanti punti prima che il tocco diventi un trascinamento. */
 const SOGLIA_TRASCINA = 8;
+/** Oltre tanti punti in verticale il browser prende lo scorrimento della pagina (circa 15): solo allora la pianta lascia. */
+const SOGLIA_VERTICALE = 16;
 /** Raggio del dito, in punti dello schermo, per trovare chi sta sotto. */
 const RAGGIO_DITO = 21;
 /** Da questo ingrandimento (punti per quadretto) le persone si toccano una per una. */
@@ -403,7 +405,8 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
     const mx = d.reduce((a, p) => a + p.x, 0) / d.length;
     const my = d.reduce((a, p) => a + p.y, 0) / d.length;
     const dist = d.length > 1 ? Math.hypot(d[0].x - d[1].x, d[0].y - d[1].y) : 0;
-    s.gesto = { x: mx, y: my, cam: { ...s.cam }, dist, mx, my, mosso: s.gesto?.mosso ?? false, verticale: s.gesto?.verticale ?? false };
+    // Col secondo dito il gesto diventa un pizzico: la direzione decisa dal primo dito si scorda.
+    s.gesto = { x: mx, y: my, cam: { ...s.cam }, dist, mx, my, mosso: s.gesto?.mosso ?? false, verticale: d.length > 1 ? false : s.gesto?.verticale ?? false };
   };
   const muoviGesto = () => {
     const gs = s.gesto;
@@ -417,8 +420,11 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
     if (!gs.mosso && Math.hypot(mx - gs.x, my - gs.y) < SOGLIA_TRASCINA && !(gs.dist && dist && Math.abs(dist - gs.dist) >= SOGLIA_TRASCINA)) return;
     if (!gs.mosso && d.length === 1 && s.tipoDito !== "mouse" && Math.abs(my - gs.y) > Math.abs(mx - gs.x)) {
       // Un dito che va su o giù scorre la pagina (touch-action: pan-y): la pianta non si muove neanche un po'.
-      gs.verticale = true;
-      s.trascinato = true;
+      // Sotto i 16 punti è solo un dito che trema: si aspetta, e il tocco resta un tocco.
+      if (Math.abs(my - gs.y) >= SOGLIA_VERTICALE) {
+        gs.verticale = true;
+        s.trascinato = true;
+      }
       return;
     }
     if (!gs.mosso) {
