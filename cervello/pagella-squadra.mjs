@@ -62,10 +62,12 @@ export function esitiDi(testo) {
     const corpo = m[3];
     const pezzoVoto = (corpo.match(/\bV[1-5]\s+C[1-5]\s+A[1-5]\s+K[1-5]\s+I[1-5]\s+M[1-5]\s+E[1-5]\b/) || [])[0] || "";
     const atteso = ((corpo.match(/·\s*atteso\s+(.*?)(?:\s*→|$)/) || [])[1] || "").trim();
+    const contesto = corpo.split(" · ")[0].trim();
     fuori.push({
       data: m[1],
       ora: m[2] || "",
-      contesto: corpo.split(" · ")[0].trim(),
+      contesto,
+      nascita: rigaDiNascita(contesto),
       voto: leggiScorecard(pezzoVoto),
       atteso,
       impatto: impattoDichiarato(atteso),
@@ -73,6 +75,14 @@ export function esitiDi(testo) {
     });
   }
   return fuori.sort((a, b) => (a.data + a.ora < b.data + b.ora ? 1 : a.data + a.ora > b.data + b.ora ? -1 : 0));
+}
+
+/**
+ * La riga di nascita non è un lavoro: la scrive l'AD quando crea il senior. Il 9/12 il capo del
+ * personale ha trovato che 11 senior «al lavoro nel mese» avevano solo quella: 45 contati, 34 veri.
+ */
+export function rigaDiNascita(contesto) {
+  return /^(nascita|nasce|nato|nata)\b/i.test(String(contesto || "").trim()) || /riga di nascita/i.test(String(contesto || ""));
 }
 
 /** Quaderno + tutti i suoi archivi: la storia intera, per contare senza perdere la parte potata. */
@@ -183,6 +193,7 @@ export function pagellaSquadra(opz = {}) {
       giorniFermo: ultimo ? giorniDa(ultimo, oggi) : null,
       esiti: esiti.length,
       esiti30: esiti.filter((e) => e.data >= limite).length,
+      lavori30: esiti.filter((e) => e.data >= limite && !e.nascita).length,
       voto: mediaDi(tipizzati.map((e) => e.voto.media)),
       impattoI: mediaDi(tipizzati.map((e) => e.voto.voti.I)),
       conImpatto: recenti.filter((e) => e.impatto).length,
@@ -193,6 +204,7 @@ export function pagellaSquadra(opz = {}) {
     };
     if (s.panchina) s.problemi.push("in panchina");
     else if (!ultimo) s.problemi.push("mai un esito");
+    else if (!esiti.some((e) => !e.nascita)) s.problemi.push("solo la riga di nascita");
     else if (s.giorniFermo > 30) s.problemi.push(`fermo da ${s.giorniFermo} giorni`);
     if (s.motore && ultimo && s.giorniFermo > GIORNI_MOTORE_FERMO) s.problemi.push("motore di soldi fermo");
     if (s.misurati >= 3 && s.conImpatto / s.misurati < 0.5) s.problemi.push(`impatto non dichiarato in ${s.misurati - s.conImpatto} esiti su ${s.misurati}`);
@@ -217,6 +229,7 @@ export function pagellaSquadra(opz = {}) {
       senior: senior.length,
       inPanchina: panchina.attivi.size,
       conEsito30: schede.filter((s) => s.esiti30 > 0).length,
+      conLavoro30: schede.filter((s) => s.lavori30 > 0).length,
       maiUnEsito: schede.filter((s) => !s.ultimo && !s.panchina).length,
       motoriFermi: schede.filter((s) => s.problemi.includes("motore di soldi fermo")).map((s) => ({ key: s.key, giorni: s.giorniFermo })),
       quotaAD: { esitiAd30, esitiSenior30, percento: tot30 ? Math.round((esitiAd30 / tot30) * 100) : null },
@@ -242,7 +255,7 @@ if (process.argv[1] && process.argv[1].endsWith("pagella-squadra.mjs")) {
   const righe = [
     `🧑‍💼 PAGELLA DELLA SQUADRA — ${p.oggi}`,
     "",
-    `① Hanno lavorato nell'ultimo mese ${q.conEsito30} senior su ${q.senior} (${q.inPanchina} in panchina, ${q.maiUnEsito} mai un esito).`,
+    `① Hanno lavorato nell'ultimo mese ${q.conLavoro30} senior su ${q.senior}, senza contare le righe di nascita (con quelle ${q.conEsito30}). In panchina ${q.inPanchina}, mai un esito ${q.maiUnEsito}.`,
     `② Motori di soldi fermi da più di ${GIORNI_MOTORE_FERMO} giorni: ${q.motoriFermi.length ? q.motoriFermi.map((m) => `${m.key} (${m.giorni} giorni)`).join(", ") : "nessuno"}.`,
     `③ Esiti dell'ultimo mese scritti dall'AD: ${q.quotaAD.esitiAd30} su ${q.quotaAD.esitiAd30 + q.quotaAD.esitiSenior30}${q.quotaAD.percento !== null ? `, il ${q.quotaAD.percento}%` : ""}.`,
     `④ Voti rifatti dal capo del personale: ${q.voti.rivisti}${q.voti.scartoMedio !== null ? `, scarto medio ${q.voti.scartoMedio} punti (positivo = il senior si dà di più)` : ""}.`,

@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ORGANIGRAMMA } from "../deferral-agenti.mjs";
 import { PANCHINA } from "../turno-senior.mjs";
-import { impattoDichiarato, pagellaSquadra, scartiVoti, senioriConSentinella, VOTI_INDIPENDENTI, SENTINELLE, SALA, GUSTO } from "../pagella-squadra.mjs";
+import { impattoDichiarato, pagellaSquadra, rigaDiNascita, scartiVoti, senioriConSentinella, VOTI_INDIPENDENTI, SENTINELLE, SALA, GUSTO } from "../pagella-squadra.mjs";
 import { radiceRepo } from "../prompt-senior.mjs";
 
 const OGGI = "2026-12-09";
@@ -94,4 +94,22 @@ test("sul repo vero la pagella gira, e il numero del capo è nella scala giusta"
   assert.equal(p.schede.length, p.squadra.senior);
   assert.ok(p.squadra.conEsito30 > 0 && p.squadra.conEsito30 <= p.squadra.senior);
   assert.ok(p.squadra.sala, "la Sala Operativa non si legge");
+});
+
+test("la riga di nascita non conta come lavoro (il conto vero del 9/12: 34, non 45)", () => {
+  const dir = repo();
+  writeFileSync(join(dir, ".claude/agents/negoziatore.md"), "---\nname: negoziatore\n---\n");
+  writeFileSync(join(dir, "memoria-squadra/negoziatore.md"), quaderno(riga("2026-12-03", "Nascita del senior nella squadra conquista negozi", "V4 C4 A4 K3 I3 M4 E4 (media 3.71)")));
+  const p = pagellaSquadra({ radice: dir, oggi: OGGI });
+  assert.equal(p.squadra.conEsito30, 3, "con la nascita contano vendite, tech e negoziatore");
+  assert.equal(p.squadra.conLavoro30, 2, "senza la nascita restano vendite e tech");
+  assert.ok(p.schede.find((s) => s.key === "negoziatore").problemi.includes("solo la riga di nascita"));
+});
+
+test("le forme della nascita che stanno davvero nei quaderni", () => {
+  assert.equal(rigaDiNascita("Nascita del senior dei siti dei clienti"), true);
+  assert.equal(rigaDiNascita("Nasce il senior capo-del-personale"), true);
+  assert.equal(rigaDiNascita("Correzione della riga di nascita del 4/12"), true);
+  assert.equal(rigaDiNascita("Imbuto dei preventivi degli agenti"), false);
+  assert.equal(rigaDiNascita("Rinascita del quartiere, post per il negozio"), false);
 });

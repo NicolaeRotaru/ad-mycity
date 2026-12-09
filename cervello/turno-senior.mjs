@@ -478,7 +478,10 @@ if (process.argv[1] && process.argv[1].endsWith("turno-senior.mjs")) {
   // --convoca a,b: chi l'AD chiama per nome (per esempio i senior di una sentinella scattata).
   const iConv = argv.indexOf("--convoca");
   const convocati = iConv >= 0 ? String(argv[iConv + 1] || "").split(",").map((s) => s.trim()).filter(Boolean) : [];
-  const { turno, copertura } = turnoDelGiro({ radice, convocati });
+  // --quanti N: quanti senior in turno (il turno del lunedì ne usa 4 dentro il tetto di 0,9 milioni di token).
+  const iQ = argv.indexOf("--quanti");
+  const quanti = iQ >= 0 && Number(argv[iQ + 1]) > 0 ? Number(argv[iQ + 1]) : undefined;
+  const { turno, copertura } = turnoDelGiro({ radice, convocati, quanti });
   if (argv.includes("--json")) {
     console.log(JSON.stringify({ turno, copertura }, null, 2));
   } else {
