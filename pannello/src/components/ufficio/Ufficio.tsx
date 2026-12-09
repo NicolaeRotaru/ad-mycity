@@ -284,6 +284,8 @@ export default function Ufficio() {
   const caricaCompiti = useCallback(async () => {
     try {
       const r = await fetch("/api/ufficio/compito", { cache: "no-store" });
+      // Login scaduto: lo dice già la riga in alto. La lista resta com'era, invece di dire «la coda non risponde».
+      if (r.status === 401) return;
       const j = await r.json();
       setCompiti(r.ok && Array.isArray(j?.compiti) ? j.compiti : null);
     } catch {
