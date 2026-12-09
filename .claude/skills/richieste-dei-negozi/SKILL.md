@@ -74,7 +74,9 @@ schede dalle foto.
      esaurito). Metti solo quello che cambia davvero.
    - **Ogni campo che mandi deve entrare**, o la porta rifiuta tutto il lavoro. Due casi da sapere: un prodotto con
      `disponibilita: "a varianti"` non cambia la disponibilità da qui (si cambia variante per variante: diglielo nel
-     messaggio); `subcategory_name` va sempre insieme a `category_slug`.
+     messaggio); `subcategory_name` va sempre insieme a `category_slug` ed è il nome esatto di una sottocategoria
+     dell'elenco; negli Alimentari la sottocategoria è obbligatoria (dice se il prodotto è fresco ed escluso dal
+     recesso). Il prezzo ha al massimo due decimali.
    - **Mai** allergeni, ingredienti, origine, bio, scadenze, valori nutrizionali, né il prezzo pieno barrato: sono
      del negozio, e la porta li rifiuta.
    - Il prezzo si sposta al massimo del 30% dal prezzo di adesso. Per un cambio più grande non mettere il prezzo:
@@ -93,7 +95,7 @@ schede dalle foto.
    ```
    - 200 → il lavoro è «in attesa» di Nicola.
    - 400 → la porta dice cosa non entrerebbe (prodotto di un altro negozio, prezzo fuori banda o sopra il prezzo
-     pieno barrato, campo protetto, disponibilità di un prodotto a varianti, sottocategoria senza categoria, una
+     pieno barrato, campo protetto, disponibilità di un prodotto a varianti, sottocategoria che manca o non c'è, sola radice «Alimentari», una
      modifica che non cambia niente): togli quelle modifiche, se serve dillo al negozio nel messaggio, e rimanda.
      **Dopo due tentativi non lasciarla ferma**: una richiesta «da fare» occupa uno dei 5 posti del negozio e torna in
      cima a ogni giro. Mandala con `prodotti` vuoto, scrivi al negozio cosa non si può fare da qui e come farlo lui,
