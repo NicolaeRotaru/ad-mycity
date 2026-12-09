@@ -1,6 +1,6 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 00:05",
+  "aggiornato": "2026-12-09 23:46",
   "scansioni": [
     {
       "quando": "2026-10-30 17:26",
@@ -7671,7 +7671,7 @@
       }
     },
     {
-      "quando": "2026-12-10 00:05",
+      "quando": "2026-12-09 23:46",
       "casa": "pannello",
       "dimensione": "robustezza-errori",
       "repo": "ad",
@@ -7679,10 +7679,13 @@
       "chi": "AD",
       "trovati": 0,
       "schede": [],
-      "nota": "",
+      "nota": "dopo l'unione con main (segnalino della pianta, #1289): file del tasto Rispondi riguardati di nuovo",
       "file": {
-        "pannello/src/components/ufficio/Ufficio.tsx": "31748d470d3a",
-        "pannello/src/components/ufficio/disegno/disegna.ts": "c40bc8ef4dcb"
+        "pannello/src/components/ufficio/CasellaLavoriTrovati.tsx": "8f428a316d70",
+        "pannello/src/components/ufficio/Pianta.tsx": "c12a06404603",
+        "pannello/src/components/ufficio/Ufficio.tsx": "b83009b62b58",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "5d3178b42ea8",
+        "pannello/src/lib/ufficio/caccia.ts": "352cc374522c"
       }
     }
   ]
