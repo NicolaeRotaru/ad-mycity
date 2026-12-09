@@ -199,7 +199,8 @@
    "pattern": "readdirSync\\([^)\\n]*\\)[^\\n]*\\.filter\\([^\\n]*endsWith",
    "dove": [
     "cervello",
-    "creativi"
+    "creativi",
+    "consegne/audit"
    ],
    "estensioni": [
     ".mjs"
