@@ -5,65 +5,6 @@
     {
       "quando": "2026-10-27 12:57",
       "casa": "marketplace",
-      "dimensione": "deploy-sre",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "Con le foto configurate a metà, il riepilogo della copia notturna indica una causa sbagliata («rclone non è installato» oppure «mancano il secchio di destinazione e le sue chiavi»)"
-      ],
-      "nota": "",
-      "file": {
-        ".github/workflows/backup-db.yml": "1f16e2cc57e0"
-      }
-    },
-    {
-      "quando": "2026-10-27 12:57",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 11,
-      "schede": [
-        "Reclami: dopo una rilettura caduta, «Segnali di rischio» mostra ancora i numeri vecchi sopra l'avviso «non so se ci sono reclami»",
-        "«Riprova» non dà nessun segno: mentre rilegge, e dopo un secondo fallimento, lo schermo resta identico",
-        "Registro delle azioni: un'azione fatta da una persona compare «da sistema» se il suo profilo non ha il nome o è stato cancellato",
-        "Reclami: chi apre il reclamo è riconosciuto solo dal nome. Due clienti omonimi diventano un unico «possibile abuso», e chi non ha nome è sempre «Cliente»",
-        "Drop del giorno spento: in alto la schermata dice «mostrate in home», in basso «la home non lo mostra», e il modulo resta tutto compilabile",
-        "Payout con elenco tagliato: l'avviso parla dei «totali qui sopra», ma anche i «Da liquidare» dei singoli negozi, che stanno sotto, sono parziali",
-        "L'AI per i negozi risulta spenta, ma la scheda Nuovo prodotto e Modifica prodotto si apre ancora con «Compila con una foto: l'AI compila...» e 7 pulsanti AI che rispondono «Servizio AI non configurato». Il primo pulsante foto della pagina perde la foto scattata.",
-        "Nel piè di pagina pubblico resta una fascia color crema vuota, dove prima c'era la newsletter.",
-        "Le pagine spente (AI e caricamento da file) restano pubblicizzate da menu, pulsante fisso e scorciatoie, e portano a una pagina «non attivo».",
-        "Il Centro venditori dice ancora «Iscriviti alla newsletter per essere avvisato», ma dopo il lotto la newsletter non c'è più in nessuna pagina.",
-        "Difetto dormiente: se l'AI torna accesa e «Traduci» resta spento, AI Studio continua a promettere «traduci» nel modulo prodotto."
-      ],
-      "nota": "",
-      "file": {
-        "app/admin/audit/page.tsx": "78fcf2273f4d",
-        "app/admin/cod-remittance/page.tsx": "310f7b3f8af9",
-        "app/admin/daily-drops/page.tsx": "6aea43dce88a",
-        "app/admin/disputes/page.tsx": "b863b5826757",
-        "app/admin/payouts/page.tsx": "f3b9b4c59756",
-        "app/admin/products/page.tsx": "f453f7fb9339",
-        "app/admin/shop-of-month/page.tsx": "7f853172cbeb",
-        "app/admin/support/page.tsx": "9265b5fc2ae3",
-        "app/profile/gift-cards/page.tsx": "6c678abf2545",
-        "app/profile/referral/leaderboard/page.tsx": "cf85a0f3ab72",
-        "app/profile/referral/page.tsx": "2e5aa87f0ce1",
-        "app/seller/products/ai-batch/page.tsx": "2f36caf7fdbe",
-        "app/seller/products/import/page.tsx": "a0d2ad7aea81",
-        "app/seller/products/new/page.tsx": "1e3bbe7851ae",
-        "app/shop-of-month/page.tsx": "666712b5c509",
-        "components/NewsletterForm.tsx": "a8dd77412185",
-        "components/home/ShopOfMonthHero.tsx": "4000561dbac1",
-        "components/seller/QuickAiTools.tsx": "3dfc1c03d817"
-      }
-    },
-    {
-      "quando": "2026-10-27 12:57",
-      "casa": "marketplace",
       "dimensione": "sicurezza-auth",
       "repo": "marketplace",
       "modo": "ad",
@@ -7422,6 +7363,34 @@
         "pannello/src/lib/ufficio/chat.ts": "4bfd7fb97739",
         "pannello/src/lib/ufficio/via-ad.ts": "020e69ea534c",
         "pannello/src/middleware.ts": "f5e1ed9bcb77"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:17",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/mappa-copertura.mjs": "1ff4744f0310"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:20",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/mappa-copertura.mjs": "ce4932a5c976"
       }
     },
     {

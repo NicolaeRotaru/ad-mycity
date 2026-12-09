@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-09 03:36
+aggiornato: 2026-12-09 04:45
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -31,6 +31,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ## 1 · Cose che toccano a te
 
 **L'Ufficio col login: i compiti sono riaccesi, manca la prova di Nicola (aperto 2026-12-09 03:10, riacceso 2026-12-09 04:18).** `PANNELLO_PASSWORD` è su Vercel dal 2026-12-09 03:47: l'ha creata l'AD, perché Nicola ha scritto «crea tu la password». ad-mycity#1262 e N8N#55 sono unite dal 2026-12-09 04:16. Alle 04:18 l'AD ha riacceso il 90b, ha ricostruito il 28 e lo ha riacceso. Il 28 adesso chiama il 90b e rimanda le risposte solo a ad-mycity.vercel.app. Il suo webhook senza segreto risponde 403, non più 404. **Mancano tre cose:** ① Nicola manda un compito vero dall'Ufficio e guarda la risposta. Se torna «codice 401», la chiave della routine è sbagliata: si spegne il 90b e si rilancia il costruisci del 28, che torna sul 90. ② il connettore Supabase in sola lettura sulla routine. ③ da decidere: il login sul resto del Pannello. I passi completi sono in `consegne/ad/2026-12-09-ufficio-login-e-sola-lettura.md`.
+
+**L'avviso degli ordini fermi e i due appuntamenti del Pannello aspettano la tua firma.** Aperto il 2026-12-09 03:15. La card 336 accende il flusso 21, dopo le due richieste di unione. La card 335 decide dei due cron. Consegna: `consegne/audit/2026-12-09-avviso-ordini-fermi.md`.
 
 **Le due radiografie dell'Ufficio del 9/12 (aperto 2026-12-09 02:55).** Restano da decidere sei punti su ufficio, senior e azioni, e dodici migliorie della pagina che nessuna sessione copre. L'ordine delle sessioni sulla pagina lo tiene la coordinatrice nella bacheca. Referti: `consegne/audit/2026-12-09-radiografia-ufficio-squadra-azioni.md` e `consegne/audit/2026-12-09-radiografia-pagina-ufficio-migliorie.md`.
 
