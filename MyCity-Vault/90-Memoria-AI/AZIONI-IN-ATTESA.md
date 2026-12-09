@@ -58,7 +58,7 @@ Non ho verificato perché il report non nasce dal 5/8, né se il pulsante di Ver
 Cosa cambia: niente più lavori fantasma ogni mattina, e il Pannello smette di mostrare un cuore che batte a vuoto. Nessun dato si cancella: i lavori in attesa diventano «annullato».
 Se va bene: segno «annullato» i 16 lavori in attesa e il giorno dopo alle 10:05 controllo che non ne sia nato nessuno.
 
-Dettagli: `pannello/vercel.json`, tabella `lavori` del database della memoria; strade e numeri nella stessa consegna della card #336.
+Dettagli: `pannello/vercel.json`, tabella `lavori` del database della memoria; strade e numeri nella stessa consegna della card #336. Lo segnala anche la radiografia dell'Ufficio del 9/12: `consegne/audit/2026-12-09-radiografia-ufficio-squadra-azioni.md`, riga 206.
 
 ---
 
