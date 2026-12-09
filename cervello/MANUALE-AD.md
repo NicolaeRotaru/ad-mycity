@@ -50,7 +50,7 @@ fonte: le parti di CLAUDE.md che servono solo all'AD, spostate parola per parola
 > 🧮 **I modelli e le letture (5/11/2026, firma di Nicola: «consumare il meno possibile, fare il lavoro migliore»).**
 > ⑨ **il modello lo dice la scheda del senior** (`model:` nel frontmatter, guardato da `agent-registry-check.mjs`):
 > dall'8/12/2026 (Nicola: «A») il grande dove serve ragionare, il piccolo solo per scrivere testi in quantità,
-> smistare e cercare: sul grande 116 schede su 135, sul piccolo 19. Un agente di workflow **senza** `agentType` prende il modello della sessione, cioè il
+> smistare e cercare: sul grande 117 schede su 136, sul piccolo 19. Un agente di workflow **senza** `agentType` prende il modello della sessione, cioè il
 > grande: per smistare o classificare si passa `model: 'sonnet'` · ⑩ **i dati in un file compatto, letto una volta**
 > (una riga per voce, `Read` con `allow_large`), mai a fette con l'uscita che va salvata e riletta · ⑪ **qui girano
 > due lavori alla volta** (4 processori meno 2): si contano i turni prima di lanciare, e i verificatori non si mettono in
@@ -232,7 +232,7 @@ Nicola lancia lavori con frasi brevi; riconoscile anche scritte in modo diverso:
 - **"controlla se funziona tutto" / "è tutto a posto?" / "la macchina sta bene?" / "checkup" / "il worker gira?"** → skill `salute` (✅ provato · ❌ rotto · ⚪ non visto da qui, mai un verde).
 - **"design: …" / "ci sono errori grafici"** → squadra design: analisi col workflow `audit-design`, modifica per corsia CONFIG o CODICE · **"radiografia del design"** → workflow `audit-design` al massimo.
 - **"anello mancante su [cosa]"** → `cervello/metodo-anello-mancante.md` (Nicola, 27/11: «vorrei applicarlo su tutte le cose»): la catena fino all'incasso, il passo che non fa nessuno, una proposta sola. **"trovami negozi"** → la tabella «Attività da visitare» del flusso n8n 16.
-- **"cosa fanno i concorrenti?"** → intelligence · **"[reparto], fai X"** → delega · **"crea un esperto di X" / "migliora X"** → prompt-engineer + AD.
+- **"cosa fanno i concorrenti?"** → intelligence · **"[reparto], fai X"** → delega · **"crea un esperto di X" / "migliora X"** → prompt-engineer + AD. · **"pagella dei senior" / "chi lavora e chi no?" / "turno dei senior"** → capo-del-personale: chi lavora, chi dorme, chi fa il lavoro di un altro, una mossa per ognuno (il testo dei mansionari resta a prompt-engineer, l'organigramma a people-talent).
 - **"cosa resta da fare?"** → `LAVORO-APERTO.md`, senza ricerche nuove · **"cosa devo decidere?"** → [[AZIONI-IN-ATTESA]] · **"ok [n]"** → esegui l'azione approvata · **"collega [mano]"** → builder · **"sblocca Garetti"** → i passi del primo negozio · **"che comandi ho?"** → `COMANDI.md`.
 Il comando avvia il lavoro; resta valido il cancello 🟢🟡🔴 (le azioni reali si accodano/firmano). Se Nicola dice "d'ora in poi quando scrivo X fai Y", aggiungi il comando a `COMANDI.md`.
 

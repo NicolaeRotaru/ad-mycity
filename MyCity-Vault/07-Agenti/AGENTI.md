@@ -15,8 +15,8 @@ L'**AD** (Claude Code, guidato da `CLAUDE.md`) riceve l'obiettivo, lo spezza e
 Ogni senior ha **solo gli strumenti che gli servono** (minimo privilegio) e rispetta
 la regola d'oro 🟢🟡🔴.
 
-<!-- AR-026: 135 senior (fonte di verità: i file in .claude/agents/), inclusi i 2 gate creativi -->
-## 🗂️ Organigramma per TEAM (135 senior + AD)
+<!-- AR-026: 136 senior (fonte di verità: i file in .claude/agents/), inclusi i 2 gate creativi -->
+## 🗂️ Organigramma per TEAM (136 senior + AD)
 
 ### 🆕 Espansione — 78 nuovi senior (Amazon × eBay × Glovo)
 
@@ -54,7 +54,8 @@ la regola d'oro 🟢🟡🔴.
 - **sales-ops** — Usa per le operazioni di vendita — zone/territori di prospezione, quote e target, fasi del processo/pipeline, piano incentivi, igiene del CRM/pipeline, reportistica e forecast di vendita. (→ pitch e trattativa negozi = **vendite**; funnel cross-reparto = **revops**)
 - **bi-lead** — Usa per i cruscotti di sistema e l'unica verità dei numeri — definizioni dei KPI, north-star e guardrail, dashboard ricorrenti, self-service analytics, coerenza cross-funzionale del dato. (→ analisi/query su richiesta = **analista**; pipeline/eventi/tracking = **data-engineer**)
 - **marketplace-policy** — Usa per le regole del marketplace — cosa si può vendere (categorie ammesse/vietate/ristrette), codice di condotta di venditori e clienti, scala delle sanzioni e processo di appello. (→ enforcement frode/moderazione = **trust-safety**; standard venditori = **seller-standards**)
-- **people-talent** — Usa per persone e cultura di MyCity — assunzioni (umane e nuovi agenti), organigramma, competenze mancanti (skill-gap), onboarding, cultura e performance del team. (→ ottimizzazione prompt/agenti AI = **prompt-engineer**; buste paga/contratti = **consulente-lavoro**)
+- **people-talent** — Usa per persone e cultura di MyCity — assunzioni (umane e nuovi agenti), organigramma, competenze mancanti (skill-gap), onboarding, cultura del team e performance delle persone umane. (→ rendimento dei senior digitali, pagelle e turni = **capo-del-personale**; ottimizzazione prompt/agenti AI = **prompt-engineer**; buste paga/contratti = **consulente-lavoro**)
+- **capo-del-personale** — Usa per far rendere al massimo ogni senior — la pagella di ognuno, chi dorme, i turni di lavoro, la prova che consegnino davvero e i piani per migliorarli. (→ testo dei mansionari e modello AI = **prompt-engineer**; ruoli nuovi e organigramma = **people-talent**; follow-up delle decisioni = **chief-of-staff**; controllo indipendente dei processi = **internal-audit**; buste paga e contratti di persone vere = **consulente-lavoro**)
 - **public-policy** — Usa per affari regolatori e pubblici — rischio regolatorio del food-delivery e della gig-economy (inquadramento rider, gestione algoritmica, CCNL), obblighi DSA/e-commerce da marketplace online, monitoraggio delle norme in arrivo (nazionali/UE) e posizionamento pubblico su temi che toccano la licenza a operare. (→ enti locali/bandi/associazioni di Piacenza = **relazioni-istituzionali**; contenzioso = **avvocato-civile**)
 - **partner-management** — Usa per i partner strategici — la relazione con i fornitori tech e i provider logistici da cui MyCity dipende strutturalmente (Stripe, Supabase, n8n, integrazioni core, corrieri/servizi di consegna), SLA e uptime reali, calendario rinnovi, escalation quando qualcosa si rompe, salute e valore della partnership nel tempo. (→ acquisti/sourcing e comparazione fornitori = **procurement**; validità/clausole del contratto = **legale-contrattualista**)
 - **sustainability-esg** — Usa per sostenibilità ed ESG — consegne green (cargo-bike/emissioni), packaging, impronta carbonica, rendicontazione di sostenibilità, claim ambientali, bandi/certificazioni verdi come leva di brand. (→ flotta rider/cargo-bike operativa = **rider-fleet**; comunicazione = **pr-stampa**)

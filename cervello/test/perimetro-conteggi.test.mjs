@@ -55,31 +55,31 @@ test("il perimetro si deriva da un elenco di file, in ordine e senza doppioni", 
 });
 
 test("un conteggio vecchio viene trovato, uno giusto no", () => {
-  assert.equal(conteggiDi("COMANDI.md", "la propria architettura: 42 agenti, prompt", 135).length, 1);
-  assert.equal(conteggiDi("COMANDI.md", "i 135 senior della squadra", 135).length, 0);
+  assert.equal(conteggiDi("COMANDI.md", "la propria architettura: 42 agenti, prompt", 136).length, 1);
+  assert.equal(conteggiDi("COMANDI.md", "i 136 senior della squadra", 136).length, 0);
 });
 
 test("il reale+1 è ammesso: l'AD a volte si conta e a volte no", () => {
-  assert.equal(conteggiDi("x.md", "136 agenti", 135).length, 0);
-  assert.equal(conteggiDi("x.md", "137 agenti", 135).length, 1);
+  assert.equal(conteggiDi("x.md", "137 agenti", 136).length, 0);
+  assert.equal(conteggiDi("x.md", "138 agenti", 136).length, 1);
 });
 
 test("LA SECONDA CHE CONTA: «73 senior su 120» è una frase giusta, non un errore", () => {
-  assert.equal(conteggiDi("cervello/eta-referto.mjs", "73 senior su 120 non hanno mai consegnato", 135).length, 0);
+  assert.equal(conteggiDi("cervello/eta-referto.mjs", "73 senior su 120 non hanno mai consegnato", 136).length, 0);
   assert.equal(eParziale("73 senior su 120", "73 senior".length), true);
 });
 
 test("anche una scomposizione è un conto di un gruppo, non del roster", () => {
-  assert.equal(conteggiDi("x.md", "26 agenti: 13 revisori + 13 verificatori", 135).length, 0);
+  assert.equal(conteggiDi("x.md", "26 agenti: 13 revisori + 13 verificatori", 136).length, 0);
 });
 
 test("ma un numero secco resta un errore: la tolleranza non diventa un buco", () => {
-  assert.equal(conteggiDi("x.md", "40 agenti al lavoro", 135).length, 1);
+  assert.equal(conteggiDi("x.md", "40 agenti al lavoro", 136).length, 1);
   assert.equal(eParziale("40 agenti al lavoro", "40 agenti".length), false);
 });
 
 test("su più file il conto non perde pezzi", () => {
-  const fuori = conteggiSbagliati({ "a.md": "42 agenti", "b.md": "40 senior", "c.md": "135 agenti" }, 135);
+  const fuori = conteggiSbagliati({ "a.md": "42 agenti", "b.md": "40 senior", "c.md": "136 agenti" }, 136);
   assert.equal(fuori.length, 2);
   assert.deepEqual(fuori.map((f) => f.file).sort(), ["a.md", "b.md"]);
 });
