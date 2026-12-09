@@ -81,6 +81,18 @@ schede dalle foto.
      `disponibilita: "servizio"` non ha disponibilità.
    - **Mai** allergeni, ingredienti, origine, bio, scadenze, valori nutrizionali, né il prezzo pieno barrato: sono
      del negozio, e la porta li rifiuta.
+   - **Prima di mandare, rileggi tutto quello che cambi**. Sul sito c'è un controllo fisso, senza AI e gratis. Gira
+     quando mandi il lavoro e di nuovo quando Nicola preme «Approva». Di solito guarda solo i campi che cambi.
+     Se metti un prodotto in vendita (`status: "available"`), guarda il prodotto intero, con prezzo e pezzi.
+     Guarda anche la descrizione del negozio. Ferma il lavoro se trova: una **promessa** che solo il negozio può fare («il
+     migliore», «garantito», «senza glutine», «bio», «DOP», «km 0», «senza conservanti», «made in Italy»,
+     «vegano»); su un alimento, un **allergene o un ingrediente** («latte», «uova», «nocciole», «tracce di»); un
+     **contatto** fuori da MyCity (telefono, mail, sito, profilo social, IBAN); una cosa che **non si vende**
+     (armi, farmaci, tabacco, droghe, falsi, articoli per adulti); un **numero** che sembra un errore (prezzo sotto
+     10 centesimi o sopra 10.000 euro, più di 10.000 pezzi). Una promessa o un allergene che il negozio ha scritto
+     lui, nella richiesta o nella scheda di adesso, passa. Un contatto o una cosa che non si vende no, chiunque
+     l'abbia scritta. Il controllo cerca parole: **il primo filtro sei tu**. Rileggi anche quello che il controllo
+     non conosce («il top di Piacenza») e, nel dubbio, togli la parola.
    - Il prezzo si sposta al massimo del 30% dal prezzo di adesso. Per un cambio più grande non mettere il prezzo:
      scrivi nel messaggio che lo cambia lui dal pannello, in un minuto.
    - Un prodotto nuovo non si crea da qui: nel messaggio digli di usare «Manda le foto».
@@ -102,6 +114,11 @@ schede dalle foto.
      **Dopo due tentativi non lasciarla ferma**: una richiesta «da fare» occupa uno dei 5 posti del negozio e torna in
      cima a ogni giro. Mandala con `prodotti` vuoto, scrivi al negozio cosa non si può fare da qui e come farlo lui,
      e metti il motivo nella `nota` per Nicola. Così arriva comunque a Nicola, che decide.
+   - 400 con «il controllo della scheda ha trovato …» → la riga dice il campo, la parola e il perché. Se l'hai
+     scritta tu, riscrivi quel campo senza quella cosa e rimanda. Non girarci intorno con un sinonimo. A volte la
+     parola era già nella scheda del negozio, per esempio un telefono nella descrizione. Se stavi mettendo il
+     prodotto in vendita, togli `status`. Poi scrivi al negozio cosa togliere dalla scheda prima di metterlo in
+     vendita lui. Vale la stessa regola dei due tentativi.
    - 409 → già preparata o già decisa: vai avanti.
    - 404 → la richiesta non c'è più: vai avanti.
    - 413 → il lavoro supera i 64 KB: troppi prodotti o testi troppo lunghi. Dividi il lavoro o accorcia le
@@ -135,7 +152,12 @@ schede dalle foto.
 - Codice del sito: `lib/ad/richieste-dei-negozi.ts` (regole, forma del lavoro), il calcolo unico
   `lib/ad/richieste-dei-negozi-server.ts` (`pianoDelLavoro`, la fotografia del prima), porta dell'AD
   `app/api/agenzia/richieste-negozi/route.ts`, approvazione `app/api/admin/richieste-negozi/route.ts`, pagina di
-  Nicola `app/admin/richieste-negozi/page.tsx`, pagina del negozio `app/seller/scrivi-all-ad/page.tsx`.
+  Nicola `app/admin/da-approvare/page.tsx` (le richieste sono in `components/admin/RichiesteDeiNegozi.tsx`;
+  `app/admin/richieste-negozi/page.tsx` è rimasta solo per i vecchi collegamenti), pagina del negozio
+  `app/seller/scrivi-all-ad/page.tsx`.
+- Il controllo della scheda: `lib/products/controllo-della-scheda.ts` (`controllaLaScheda`, gli elenchi `VIETATI`,
+  `PROMESSE`, `ALLERGENI`), chiamato dentro `pianoDelLavoro` col testo della richiesta del negozio: le parole che
+  il negozio ha scritto lì contano come sue.
 - Migrazione: `migrations/999zs_le_richieste_dei_negozi.sql`.
 - La porta e l'approvazione usano lo stesso calcolo (`pianoDelLavoro`, che passa da `resolveAiPatch` in
   `lib/products/aiPatch.ts`): una modifica che non entrerebbe all'approvazione la porta la rifiuta subito (400).

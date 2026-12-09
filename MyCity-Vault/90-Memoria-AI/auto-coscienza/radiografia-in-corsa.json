@@ -1,28 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 23:25",
+  "aggiornato": "2026-12-09 23:54",
   "scansioni": [
-    {
-      "quando": "2026-10-31 01:20",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 5,
-      "schede": [
-        "Con la carta la fascia si controlla quando nasce la sessione, non quando si paga: la 13:00–16:30 pagata alle 13:01 passa",
-        "Le due rotte accettano ancora le sei fasce di prima che Nicola ha tolto",
-        "L'email «Nuovo ordine» calcola la scadenza da new Date() della rotta, non dal created_at scritto nel database",
-        "Un ordine con carta pagato dopo l'ultimo ritiro nasce scaduto: il giro lo annulla e rimborsa entro 30 minuti",
-        "Un pagamento con carta a cavallo della mezzanotte sposta «Domani» di un giorno: scadenza e annullo contano dal giorno dopo"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/stripe/checkout/route.ts": "c2753f7d92ab",
-        "lib/stripe/webhook/ordini.ts": "fdf5ed115ee2"
-      }
-    },
     {
       "quando": "2026-10-31 01:20",
       "casa": "marketplace",
@@ -7641,6 +7620,21 @@
       "file": {
         ".claude/skills/richieste-dei-negozi/SKILL.md": "a43ab578aa2b",
         ".claude/skills/schede-dalle-foto/SKILL.md": "61a8757abac7"
+      }
+    },
+    {
+      "quando": "2026-12-09 23:54",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/richieste-dei-negozi/SKILL.md": "d2993f734c4d",
+        ".claude/skills/schede-dalle-foto/SKILL.md": "49bc1a33eb09"
       }
     }
   ]
