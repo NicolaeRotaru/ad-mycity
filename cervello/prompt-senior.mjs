@@ -288,6 +288,9 @@ export function promptSenior(nome, opzioni = {}) {
   } else {
     rituale.push(`- il tuo quaderno \`${rel(s.quaderno.percorso)}\` non esiste ancora: lo apri tu con il primo ESITO`);
   }
+  // La caccia al lavoro (Nicola, 9/12/2026: «che si trovano da soli i lavori da fare»): prima di partire il senior
+  // guarda cosa è già stato trovato per lui, e a fine turno registra quello che ha visto (Carta, regola 2).
+  rituale.push(`- i lavori già trovati per te: \`node cervello/lavori-trovati.mjs --senior ${nome}\` — guardali prima di partire; se ne vedi uno nuovo, registralo con \`trova\``);
   parti.push("## 🧭 RITUALE D'INIZIO (Carta del Dipendente)", ...rituale, "");
 
   const bf = bloccoFatti(fatti);

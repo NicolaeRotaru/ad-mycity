@@ -1,0 +1,229 @@
+#!/usr/bin/env node
+/**
+ * 🔎 I LAVORI CHE I SENIOR TROVANO DA SOLI — Nicola, 9/12/2026: «rendi i senior più intelligenti, che si trovano da
+ * soli i lavori da fare, e crea una casella nella pagina dell'ufficio con tutti i lavori che hanno trovato».
+ *
+ * Un senior che lavora in una sessione col repository registra qui quello che ha visto da fare e nessuno gli ha
+ * chiesto. La riga finisce in `MyCity-Vault/90-Memoria-AI/LAVORI-TROVATI.md`, e la pagina Ufficio del Pannello la
+ * mostra nella casella «Lavori trovati», accanto a quelli che la caccia trova da sola nei dati (passaggi caduti nel
+ * vuoto, negozi fermi, righe TROVATO nelle risposte dei compiti). Si aggiunge solo in fondo: niente si cancella,
+ * un lavoro si chiude con una riga CHIUSO.
+ *
+ * Le regole (chi può scrivere, il colore, il titolo a voce, la prova obbligatoria) e la lettura sono UNA sola:
+ * `pannello/src/lib/ufficio/caccia.ts`, la stessa che usa il Pannello e che prova `ufficio-caccia.test.mts`.
+ *
+ * Uso:
+ *   node cervello/lavori-trovati.mjs                       # i lavori aperti, di tutta la squadra
+ *   node cervello/lavori-trovati.mjs --senior seo          # solo quelli di un senior (il suo rituale d'inizio)
+ *   node cervello/lavori-trovati.mjs --tutti               # anche quelli fatti e chiusi
+ *   node cervello/lavori-trovati.mjs --json
+ *   node cervello/lavori-trovati.mjs trova <senior> "<titolo con un verbo>" --perche "<prova: numero e fonte>" [--colore verde|giallo|rosso]
+ *   node cervello/lavori-trovati.mjs chiudi <t-xxxxxx> "<fatto: …, oppure perché non va più fatto>" [--senior <chi chiude>]
+ *
+ * Da qui si leggono il registro dei lavori trovati, il registro della squadra e il cartellino. I compiti
+ * dell'ufficio e i dati del marketplace stanno nel database: li legge solo il Pannello, e qui si dice.
+ *
+ * Exit: 0 fatto · 2 richiesta sbagliata (il motivo è scritto) · 3 memoria in sola lettura, non scritto · 4 cieco.
+ */
+import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { aggiungiRiga } from "./scrivi-json.mjs";
+import { oraPiacenza, squadra } from "./timbra.mjs";
+
+const QUI = dirname(fileURLToPath(import.meta.url));
+const RADICE = join(QUI, "..");
+const MEMORIA = join(RADICE, "MyCity-Vault", "90-Memoria-AI");
+export const FILE = process.env.LAVORI_TROVATI_FILE || join(MEMORIA, "LAVORI-TROVATI.md");
+
+export const INTESTAZIONE = `---
+tipo: lavori-trovati
+fonte: cervello/lavori-trovati.mjs
+---
+
+# I lavori che i senior hanno trovato da fare
+
+## In parole semplici
+
+Qui i senior scrivono i lavori che hanno visto da fare e che nessuno gli aveva chiesto. Una riga per lavoro, con il colore, il perché e un segno che lo ritrova.
+
+## Cosa cambia per te
+
+Nella pagina Ufficio del Pannello c'è la casella «Lavori trovati». Lì vedi questi lavori, insieme a quelli che la caccia trova da sola nei dati. Esempio: un collega passa un lavoro al seo, e il seo per giorni non scrive niente. Da un tocco lo affidi.
+
+## Cosa devi fare
+
+Niente qui. Le righe le scrivono i senior con \`node cervello/lavori-trovati.mjs trova\`. Si aggiunge solo in fondo, non si cancella niente: un lavoro finito si chiude con una riga CHIUSO.
+
+## Cosa non ho verificato
+
+Un lavoro trovato è una proposta del senior, non un fatto controllato. Prima di farlo, il senior ricontrolla che il motivo sia ancora vero.
+
+## I lavori trovati
+
+`;
+
+// Node avvisa che i .ts del Pannello non dichiarano il tipo di modulo: è vero e innocuo (Next li compila da sé),
+// ma l'avviso copriva l'elenco. Si tace solo quello; ogni altro avviso passa come prima.
+process.removeAllListeners("warning");
+process.on("warning", (w) => {
+  if (w?.code !== "MODULE_TYPELESS_PACKAGE_JSON") console.error(`${w.name}: ${w.message}`);
+});
+
+/** Il lettore del Pannello, caricato una volta: lo stesso codice, le stesse regole. */
+let modulo;
+async function caccia() {
+  if (modulo) return modulo;
+  if (process.features?.typescript !== "strip" && process.features?.typescript !== "transform") {
+    throw new Error(`questo Node (${process.version}) non sa togliere i tipi dai .ts: non posso caricare il lettore del Pannello`);
+  }
+  const { register } = await import("node:module");
+  // L'avviso nasce nel filo che carica i moduli, che legge l'ambiente quando parte: va detto prima di registrarlo.
+  process.env.NODE_NO_WARNINGS = "1";
+  register("./test/risolvi-ts.mjs", pathToFileURL(join(QUI, "/")));
+  const [c, f] = await Promise.all([
+    import(pathToFileURL(join(RADICE, "pannello/src/lib/ufficio/caccia.ts")).href),
+    import(pathToFileURL(join(RADICE, "pannello/src/lib/format.ts")).href),
+  ]);
+  const s = await import(pathToFileURL(join(RADICE, "pannello/src/lib/ufficio/stato.ts")).href);
+  modulo = { ...c, vaultToIso: f.vaultToIso, leggiSala: s.leggiSala };
+  return modulo;
+}
+
+const leggi = (p) => (existsSync(p) ? readFileSync(p, "utf8") : null);
+
+/** Il valore di `--nome valore` (o `--nome=valore`), e gli argomenti rimasti. */
+export function opzioni(argv) {
+  const opz = {};
+  const resto = [];
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    const m = a.match(/^--([a-z-]+)(?:=(.*))?$/);
+    if (!m) {
+      resto.push(a);
+      continue;
+    }
+    if (m[2] !== undefined) opz[m[1]] = m[2];
+    else if (["perche", "colore", "senior"].includes(m[1]) && i + 1 < argv.length) opz[m[1]] = argv[++i];
+    else opz[m[1]] = true;
+  }
+  return { opz, resto };
+}
+
+/** La caccia sui file locali: registro dei lavori trovati, registro della squadra, cartellino. */
+export async function cacciaLocale({ adesso = Date.now(), file = FILE } = {}) {
+  const c = await caccia();
+  const roster = [...squadra()].filter((n) => n !== "AD");
+  const sala = leggi(join(MEMORIA, "SALA-OPERATIVA.md"));
+  const cartellino = leggi(join(MEMORIA, "CARTELLINO.md"));
+  return c.cacciaLavori({
+    roster,
+    // Il registro che non c'è ancora è vuoto, non illeggibile: nessun senior ha ancora scritto.
+    registro: leggi(file) ?? "",
+    sala: sala == null && cartellino == null ? null : [...c.leggiSala(sala), ...c.leggiSala(cartellino, "cartellino")],
+    compiti: null,
+    marketplace: null,
+    aIso: c.vaultToIso,
+    adesso,
+  });
+}
+
+const PAROLA_STATO = { nuovo: "da fare", affidato: "affidato", fatto: "fatto", chiuso: "chiuso" };
+
+function stampa(r, { senior, tutti }) {
+  const lista = r.lavori.filter((l) => (!senior || l.senior === senior) && (tutti || l.stato === "nuovo" || l.stato === "affidato"));
+  const chi = senior ? `per @${senior}` : "per la squadra";
+  if (!lista.length) {
+    console.log(`Nessun lavoro trovato ${chi}${tutti ? "" : " ancora aperto"}.`);
+  } else {
+    console.log(`🔎 ${lista.length} lavori trovati ${chi}:\n`);
+    for (const l of lista) {
+      console.log(`  [${l.colore}] ${l.titolo}  — @${l.senior} · ${PAROLA_STATO[l.stato]} · ${l.id}`);
+      if (l.perche) console.log(`        ${l.perche}`);
+      if (l.esito) console.log(`        esito: ${l.esito}`);
+    }
+  }
+  console.log("\n(Da qui non leggo i compiti dell'ufficio né i dati del marketplace: quelli li vede la pagina Ufficio del Pannello.)");
+}
+
+async function main(argv) {
+  const { opz, resto } = opzioni(argv);
+  const [comando, ...args] = resto;
+  const c = await caccia();
+  const nomi = squadra();
+  const roster = new Set([...nomi].filter((n) => n !== "AD"));
+
+  if (comando === "trova") {
+    const [senior, ...titolo] = args;
+    const { riga, id } = c.rigaTrovato({
+      senior,
+      titolo: titolo.join(" "),
+      perche: String(opz.perche ?? ""),
+      colore: String(opz.colore ?? "giallo"),
+      quando: oraPiacenza(),
+      roster,
+    });
+    // Lo stesso lavoro già aperto non si riscrive: si dice dov'è.
+    const gia = (await cacciaLocale()).lavori.find((l) => l.id === id && l.stato !== "chiuso");
+    if (gia) {
+      console.log(`Già trovato (${id}): «${gia.titolo}», ${PAROLA_STATO[gia.stato]}. Non lo riscrivo.`);
+      return 0;
+    }
+    const scritto = aggiungiRiga(FILE, riga, process.env, { intestazione: INTESTAZIONE });
+    if (scritto == null) {
+      console.error("lavori-trovati: memoria in sola lettura, il lavoro NON è stato scritto.");
+      return 3;
+    }
+    console.log(riga);
+    console.log(`Segno ${id}: compare nella casella «Lavori trovati» della pagina Ufficio quando la memoria è pubblicata.`);
+    return 0;
+  }
+
+  if (comando === "chiudi") {
+    const [id, ...esito] = args;
+    const r = await cacciaLocale();
+    const l = r.lavori.find((x) => x.id === id);
+    // Si chiude solo un lavoro scritto nel registro: quelli trovati nei dati spariscono da soli quando il dato cambia.
+    if (!l || l.fonte !== "senior") throw new Error(`nessun lavoro scritto nel registro ha il segno «${id}»`);
+    if (l.stato === "chiuso") {
+      console.log(`Già chiuso (${id}): ${l.esito ?? ""}`);
+      return 0;
+    }
+    const riga = c.rigaChiuso({ senior: String(opz.senior ?? l.senior), id, esito: esito.join(" "), quando: oraPiacenza() });
+    const scritto = aggiungiRiga(FILE, riga, process.env, { intestazione: INTESTAZIONE });
+    if (scritto == null) {
+      console.error("lavori-trovati: memoria in sola lettura, la chiusura NON è stata scritta.");
+      return 3;
+    }
+    console.log(riga);
+    return 0;
+  }
+
+  if (comando) throw new Error(`comando «${comando}» sconosciuto: usa trova, chiudi, oppure niente per l'elenco`);
+  const senior = opz.senior ? String(opz.senior).replace(/^@/, "") : null;
+  if (senior && !nomi.has(senior)) throw new Error(`«${senior}» non è nella squadra (.claude/agents)`);
+  const r = await cacciaLocale();
+  if (opz.json) {
+    console.log(JSON.stringify({ ...r, lavori: senior ? r.lavori.filter((l) => l.senior === senior) : r.lavori }, null, 2));
+    return 0;
+  }
+  stampa(r, { senior, tutti: Boolean(opz.tutti) });
+  return 0;
+}
+
+const stesso = (a, b) => {
+  try {
+    return realpathSync(a) === realpathSync(b);
+  } catch {
+    return a === b;
+  }
+};
+if (process.argv[1] && stesso(fileURLToPath(import.meta.url), process.argv[1])) {
+  main(process.argv.slice(2))
+    .then((codice) => process.exit(codice))
+    .catch((e) => {
+      const cieco = /non sa togliere i tipi|Cannot find module|ERR_MODULE_NOT_FOUND/.test(String(e?.message));
+      console.error(`lavori-trovati: ${e?.message ?? e}`);
+      process.exit(cieco ? 4 : 2);
+    });
+}

@@ -1,0 +1,63 @@
+import { NextResponse } from "next/server";
+import { readVaultFile, readVaultFileEsito } from "@/lib/vault";
+import { leggiRigheCompitiUfficio } from "@/lib/store";
+import { getCatalogo, getHealthNegozi, marketplaceDbConnected } from "@/lib/marketplace-db";
+import { vaultToIso } from "@/lib/format";
+import squadra from "@/lib/ufficio/squadra.json";
+import { leggiSala } from "@/lib/ufficio/stato";
+import { leggiCompito, type CompitoUfficio } from "@/lib/ufficio/compito";
+import { cacciaLavori, type Marketplace, type NegozioSalute } from "@/lib/ufficio/caccia";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+// I LAVORI CHE I SENIOR HANNO TROVATO DA FARE, per la casella della pagina /ufficio (Nicola, 9/12/2026). Sola lettura, €0.
+// Le regole sono in @/lib/ufficio/caccia (provate da lib/ufficio-caccia.test.mts); qui solo la lettura delle quattro fonti.
+// Una fonte che non risponde torna `null`: la pagina dice «non letta», non «niente da fare».
+
+/** I dati del marketplace cambiano piano: si rileggono al massimo ogni 10 minuti, non a ogni visita della pagina. */
+const DIECI_MINUTI = 10 * 60_000;
+let cacheMarketplace: { at: number; dati: Marketplace | null } | null = null;
+
+async function leggiMarketplace(adesso: number): Promise<{ dati: Marketplace | null; letto: string | null }> {
+  if (!marketplaceDbConnected()) return { dati: null, letto: null };
+  if (cacheMarketplace && adesso - cacheMarketplace.at < DIECI_MINUTI) return { dati: cacheMarketplace.dati, letto: new Date(cacheMarketplace.at).toISOString() };
+  const [salute, catalogo] = await Promise.all([getHealthNegozi().catch(() => null), getCatalogo().catch(() => null)]);
+  // Senza i negozi non si dice niente del marketplace: un catalogo da solo non basta a dire «tutto a posto».
+  const dati: Marketplace | null =
+    salute?.connected && Array.isArray(salute.negozi)
+      ? {
+          negozi: salute.negozi as NegozioSalute[],
+          scorteZero: catalogo?.connected && Array.isArray(catalogo.stock_zero) ? (catalogo.stock_zero as { nome: string }[]) : null,
+        }
+      : null;
+  // Un errore non si tiene in memoria per dieci minuti: alla prossima visita si riprova.
+  if (dati) cacheMarketplace = { at: adesso, dati };
+  return { dati, letto: dati ? new Date(adesso).toISOString() : null };
+}
+
+export async function GET() {
+  const adesso = Date.now();
+  const roster = squadra.stanze.flatMap((s) => s.membri.map((m) => m.nome));
+  const [registro, salaRaw, cartellinoRaw, righeCompiti, mercato] = await Promise.all([
+    readVaultFileEsito("90-Memoria-AI/LAVORI-TROVATI.md"),
+    readVaultFile("90-Memoria-AI/SALA-OPERATIVA.md").catch(() => null),
+    readVaultFile("90-Memoria-AI/CARTELLINO.md").catch(() => null),
+    leggiRigheCompitiUfficio(120),
+    leggiMarketplace(adesso),
+  ]);
+
+  const compiti = righeCompiti == null ? null : righeCompiti.map(leggiCompito).filter((c): c is CompitoUfficio => c != null);
+  const caccia = cacciaLavori({
+    roster,
+    // Il registro che non c'è ancora è vuoto: nessun senior ha ancora scritto. GitHub giù o la chiave scaduta: non letto.
+    registro: registro.stato === "ok" ? registro.testo ?? "" : registro.stato === "assente" ? "" : null,
+    sala: salaRaw == null && cartellinoRaw == null ? null : [...leggiSala(salaRaw), ...leggiSala(cartellinoRaw, "cartellino")],
+    compiti,
+    marketplace: mercato.dati,
+    aIso: vaultToIso,
+    adesso,
+  });
+  return NextResponse.json({ ...caccia, marketplace_letto: mercato.letto, marketplace_collegato: marketplaceDbConnected() });
+}

@@ -30,6 +30,7 @@ import { osservazioni, type Evento, type Osservazione, type SchedaSenior, type S
 import { chiSaFare, type ProfiloSenior } from "@/lib/ufficio/abilita";
 import { CHAT_LUNGA, chiSeNeOccupa, elencoChat } from "@/lib/ufficio/chat";
 import { chatDelCompito, compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
+import { compitoCaccia, type Caccia, type Colore, type FonteTrovato, type LavoroTrovato, type StatoTrovato } from "@/lib/ufficio/caccia";
 
 const TILE = 16;
 const S = 1.25; // grandezza degli omini rispetto al quadretto
@@ -88,6 +89,33 @@ const TONI: Record<Osservazione["tono"], { colore: string; parola: string }> = {
 };
 
 const PAROLE_FONTE: Record<string, string> = { sala: "dal registro della squadra", cartellino: "dal suo cartellino", lavori: "dalla coda dei lavori", quaderno: "dal suo quaderno" };
+// La casella dei lavori trovati (Nicola, 9/12/2026). I colori sono quelli della regola d'oro, scritti in parole.
+type DatiTrovati = Caccia & { marketplace_letto?: string | null; marketplace_collegato?: boolean };
+const COLORE_TROVATO: Record<Colore, { parola: string; colore: string }> = {
+  rosso: { parola: "Rosso: soldi o legale, si prepara e aspetta la tua firma", colore: "#b23a48" },
+  giallo: { parola: "Giallo: lo fa e ti avvisa", colore: "#9a5b13" },
+  verde: { parola: "Verde: lo fa da solo", colore: "#3d7a47" },
+};
+const FONTE_TROVATO: Record<FonteTrovato, string> = {
+  senior: "l'ha scritto lui nel registro",
+  compito: "l'ha visto lavorando a un compito",
+  passaggio: "un collega gliel'ha passato",
+  marketplace: "dai dati del marketplace",
+};
+const STATO_TROVATO: Record<StatoTrovato, { parola: string; colore: string }> = {
+  nuovo: { parola: "da fare", colore: "#2b2b33" },
+  affidato: { parola: "affidato", colore: "#2f6fb3" },
+  fatto: { parola: "fatto", colore: "#3d7a47" },
+  chiuso: { parola: "chiuso", colore: "#8d8d99" },
+};
+const NOMI_FONTI: Record<keyof Caccia["fonti"], string> = {
+  registro: "il registro dei lavori trovati",
+  sala: "il registro della squadra",
+  compiti: "le risposte dei compiti",
+  marketplace: "i dati del marketplace",
+};
+const POLL_TROVATI_MS = 3 * POLL_MS; // la caccia cambia piano: ogni 3 minuti basta
+const PRIMI_TROVATI = 8;
 const PELLE = ["#f1c7a5", "#e0ac83", "#c68863", "#8d5a3b", "#5e3a24"];
 const CAPELLI = ["#2b1d14", "#5a3825", "#a4672f", "#d8b35a", "#1a1a1a", "#8a8a8a", "#7a2e1f"];
 const TUTTI_I_NOMI = ["AD", ...squadra.stanze.flatMap((s) => s.membri.map((m) => m.nome))];
@@ -201,6 +229,29 @@ export default function Ufficio() {
   };
   const [replayUi, setReplayUi] = useState({ attivo: false, indice: 0, totale: 0, pausa: false, velocita: 1 });
   const [filtro, setFiltro] = useState<StatoSenior | null>(null); // un riquadro in alto toccato: si vede solo quello stato
+  // I lavori che i senior hanno trovato da fare. undefined = non ancora letti; null = la lettura non è riuscita.
+  const [trovati, setTrovati] = useState<DatiTrovati | null | undefined>(undefined);
+  const [vistaTrovati, setVistaTrovati] = useState<"aperti" | "finiti" | "archiviati">("aperti");
+  const [tuttiTrovati, setTuttiTrovati] = useState(false);
+  // Archiviare non cancella niente (regola base di Nicola): il lavoro resta nella fonte, qui si nasconde. Su questo dispositivo.
+  const [archiviatiT, setArchiviatiT] = useState<string[]>([]);
+  useEffect(() => {
+    try {
+      const a = JSON.parse(localStorage.getItem("ufficio.trovati.archiviati") || "[]");
+      if (Array.isArray(a)) setArchiviatiT(a.filter((x) => typeof x === "string"));
+    } catch {
+      /* niente memoria locale: si parte da zero archiviati */
+    }
+  }, []);
+  const archiviaTrovato = (id: string, si: boolean) => {
+    const nuovi = si ? [...new Set([...archiviatiT, id])] : archiviatiT.filter((x) => x !== id);
+    setArchiviatiT(nuovi);
+    try {
+      localStorage.setItem("ufficio.trovati.archiviati", JSON.stringify(nuovi));
+    } catch {
+      /* resta solo per questa visita */
+    }
+  };
 
   const squadreOrdinate = useMemo(() => {
     if (!ordine) return squadra.stanze;
@@ -288,6 +339,24 @@ export default function Ufficio() {
       setCompiti(null);
     }
   }, []);
+
+  const caricaTrovati = useCallback(async () => {
+    try {
+      const r = await fetch("/api/ufficio/lavori-trovati", { cache: "no-store" });
+      const j = await r.json();
+      setTrovati(r.ok && Array.isArray(j?.lavori) && j?.fonti && j?.conteggi ? j : null);
+    } catch {
+      setTrovati(null);
+    }
+  }, []);
+
+  useEffect(() => {
+    caricaTrovati();
+    const id = setInterval(() => {
+      if (document.visibilityState === "visible") caricaTrovati();
+    }, POLL_TROVATI_MS);
+    return () => clearInterval(id);
+  }, [caricaTrovati]);
 
   useEffect(() => {
     carica();
@@ -571,6 +640,25 @@ export default function Ufficio() {
     mostraScheda();
   };
 
+  /**
+   * Mette un testo nella casella di un senior o di una stanza e apre il suo profilo: «Affidalo» e «Fagli cercare
+   * lavoro» preparano il compito, non lo mandano. Lo manda Nicola, dopo averlo letto (prima mostri, poi esegui).
+   * Quello che aveva scritto a mano non sparisce: resta da riprendere con «Rimetti quello che avevi scritto».
+   */
+  const preparaNellaCasella = (a: Destinatario, testo: string) => {
+    const k = chiaveDi(a);
+    const scritto = (bozze[k] ?? "").trim();
+    if (scritto && scritto !== testo.trim()) setTolto((m) => ({ ...m, [k]: bozze[k] ?? "" }));
+    setBozze((m) => ({ ...m, [k]: testo }));
+    setInvii((m) => (m[k]?.stato === "invio" ? m : { ...m, [k]: { stato: "pronto" } }));
+  };
+  const affidaTrovato = (l: LavoroTrovato) => {
+    const nome = info.has(l.senior) ? l.senior : "AD";
+    preparaNellaCasella({ senior: nome }, l.compito);
+    scegli({ tipo: "senior", nome });
+    mostraScheda();
+  };
+
   // Il compito parte per CHI era aperto quando hai premuto: la risposta torna nella sua casella, anche se
   // intanto ne hai aperto un altro.
   const affida = async (a: Destinatario) => {
@@ -600,6 +688,7 @@ export default function Ufficio() {
       setTolto((m) => (k in m ? Object.fromEntries(Object.entries(m).filter(([x]) => x !== k)) : m));
       caricaCompiti();
       carica();
+      caricaTrovati();
     } catch {
       metti({ stato: "errore", messaggio: "Non ho raggiunto il Pannello: il compito non è partito. Riprova." });
     } finally {
@@ -941,7 +1030,39 @@ export default function Ufficio() {
           {profiloSel?.descrizione && <p className="text-sm text-black/60">{profiloSel.descrizione}</p>}
           {profiloSel?.modello && MODELLO[profiloSel.modello] && <p className="text-xs text-black/55">{MODELLO[profiloSel.modello]}.</p>}
 
+          <button
+            type="button"
+            onClick={() => preparaNellaCasella({ senior: scheda.nome }, compitoCaccia(scheda.nome))}
+            className="text-sm font-medium hover:underline text-left"
+          >
+            {scheda.nome === "AD" ? "Fai cercare lavoro alla squadra →" : `Fagli cercare lavoro da solo →`}
+          </button>
           {boxCompito({ senior: scheda.nome }, nomeDi(scheda.nome), profiloSel?.richieste ?? [])}
+          {(() => {
+            const suoi = (trovati?.lavori ?? []).filter((l) => l.senior === scheda.nome && (l.stato === "nuovo" || l.stato === "affidato") && !archiviatiT.includes(l.id));
+            return suoi.length > 0 ? (
+              <div>
+                <h3 className="text-[13px] font-semibold">Lavori che ha trovato da fare</h3>
+                <ul className="mt-1 space-y-1 text-sm">
+                  {suoi.slice(0, 5).map((l) => (
+                    <li key={l.id} className="flex items-start gap-2">
+                      <span aria-hidden className="mt-1.5 inline-block w-2 h-2 rounded-full shrink-0" style={{ background: COLORE_TROVATO[l.colore].colore }} />
+                      <span className="min-w-0">
+                        <span className="font-medium">{l.titolo}</span>
+                        {l.stato === "nuovo" ? (
+                          <button type="button" onClick={() => preparaNellaCasella({ senior: scheda.nome }, l.compito)} className="ml-2 text-xs underline text-black/65 hover:text-black">
+                            Mettilo nella casella
+                          </button>
+                        ) : (
+                          <span className="ml-2 text-xs text-black/55">affidato</span>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null;
+          })()}
 
           {!!profiloSel?.sa_fare?.length && (
             <div>
@@ -1012,6 +1133,13 @@ export default function Ufficio() {
               </p>
             );
           })()}
+          <button
+            type="button"
+            onClick={() => preparaNellaCasella({ stanza: stanzaSel.titolo }, compitoCaccia(""))}
+            className="text-sm font-medium hover:underline text-left"
+          >
+            Fai cercare lavoro a questa squadra →
+          </button>
           {boxCompito({ stanza: stanzaSel.titolo }, stanzaSel.titolo, [])}
           {compiti === null ? (
             <p className="text-sm text-black/55">Non riesco a leggere i compiti della squadra: la coda non risponde.</p>
@@ -1204,6 +1332,140 @@ export default function Ufficio() {
       </form>
     </section>
   );
+
+  // LA CASELLA DEI LAVORI TROVATI (Nicola, 9/12/2026): tutti i lavori che i senior hanno trovato da fare da soli.
+  // Niente parte da qui: «Affidalo» prepara il compito nel profilo del senior, e lo manda Nicola.
+  const boxTrovati = (() => {
+    const lavori = trovati?.lavori ?? [];
+    const archiviato = (l: LavoroTrovato) => archiviatiT.includes(l.id);
+    const aperti = lavori.filter((l) => (l.stato === "nuovo" || l.stato === "affidato") && !archiviato(l));
+    const finiti = lavori.filter((l) => (l.stato === "fatto" || l.stato === "chiuso") && !archiviato(l));
+    const nascosti = lavori.filter(archiviato);
+    const lista = vistaTrovati === "aperti" ? aperti : vistaTrovati === "finiti" ? finiti : nascosti;
+    const mostrati = tuttiTrovati ? lista : lista.slice(0, PRIMI_TROVATI);
+    const fonti = trovati ? (Object.keys(NOMI_FONTI) as (keyof Caccia["fonti"])[]) : [];
+    const lette = fonti.filter((f) => trovati?.fonti[f] === true).map((f) => NOMI_FONTI[f]);
+    const nonLette = fonti
+      .filter((f) => trovati?.fonti[f] !== true)
+      .map((f) => (f === "marketplace" && trovati?.marketplace_collegato === false ? `${NOMI_FONTI[f]} (non collegati al Pannello)` : NOMI_FONTI[f]));
+    const nuovi = aperti.filter((l) => l.stato === "nuovo").length;
+    const schede: { k: typeof vistaTrovati; parola: string; n: number }[] = [
+      { k: "aperti", parola: "Da fare", n: aperti.length },
+      { k: "finiti", parola: "Fatti e chiusi", n: finiti.length },
+      { k: "archiviati", parola: "Archiviati da te", n: nascosti.length },
+    ];
+    return (
+      <section aria-label="Lavori trovati dai senior" className="card p-[21px] space-y-[13px]">
+        <div className="flex flex-wrap items-baseline gap-x-[13px] gap-y-1">
+          <h2 className="text-[18px] font-semibold">Lavori trovati dai senior</h2>
+          {trovati && (
+            <span className="text-sm text-black/60">
+              {nuovi === 1 ? "1 da affidare" : `${nuovi} da affidare`}
+              {aperti.length - nuovi > 0 ? `, ${aperti.length - nuovi} già affidati` : ""}
+            </span>
+          )}
+          {trovati && <span className="ml-auto text-xs text-black/55">cercati alle {quando(trovati.ora).split(" ").pop()}, di nuovo fra 3 minuti</span>}
+        </div>
+        <p className="text-sm text-black/60 max-w-[754px]">
+          I senior cercano da soli cosa c&apos;è da fare: nei dati del marketplace, nei lavori che un collega gli ha passato e che nessuno
+          ha raccolto, e mentre lavorano scrivono quello che hanno visto. Qui non parte niente da solo: «Affidalo» prepara il compito nel
+          profilo del senior, tu lo leggi e lo mandi.
+        </p>
+        {trovati === undefined ? (
+          <p className="text-sm text-black/55">Cerco i lavori trovati…</p>
+        ) : trovati === null ? (
+          <p className="text-sm text-[#b23a48]">Non riesco a leggere i lavori trovati: il Pannello non ha risposto. Riprovo fra 3 minuti.</p>
+        ) : (
+          <>
+            <div role="tablist" aria-label="Quali lavori vedere" className="flex flex-wrap gap-[8px]">
+              {schede.map((x) => (
+                <button
+                  key={x.k}
+                  type="button"
+                  role="tab"
+                  aria-selected={vistaTrovati === x.k}
+                  onClick={() => {
+                    setVistaTrovati(x.k);
+                    setTuttiTrovati(false);
+                  }}
+                  className={`rounded-full border px-3 py-1 text-sm ${vistaTrovati === x.k ? "border-black/60 bg-black/[0.04] font-medium" : "border-black/15 text-black/70 hover:border-black/40"}`}
+                >
+                  {x.parola} · {x.n}
+                </button>
+              ))}
+            </div>
+            {mostrati.length ? (
+              <ul className="grid gap-[8px] lg:grid-cols-2">
+                {mostrati.map((l) => {
+                  const c = COLORE_TROVATO[l.colore];
+                  const st = STATO_TROVATO[l.stato];
+                  const nome = info.has(l.senior) ? l.senior : "AD";
+                  return (
+                    <li key={l.id} className="surface-muted p-[13px] border-l-4 flex flex-col" style={{ borderLeftColor: c.colore }}>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-black/55">
+                        <span className="inline-flex items-center gap-1 font-semibold" style={{ color: st.colore }}>
+                          <span aria-hidden className="inline-block w-2 h-2 rounded-full" style={{ background: st.colore }} />
+                          {st.parola}
+                        </span>
+                        <button type="button" className="font-semibold text-black/80 hover:underline" onClick={() => vaiA(nome)}>
+                          {nomeDi(nome)}
+                        </button>
+                        <span>
+                          {l.fonte === "passaggio" && l.da ? `${nomeDi(l.da)} gliel'ha passato` : FONTE_TROVATO[l.fonte]}
+                        </span>
+                        <span className="tabular-nums">{l.fonte === "marketplace" ? (trovati.marketplace_letto ? `letti ${quando(trovati.marketplace_letto)}` : "") : quando(l.quando)}</span>
+                      </div>
+                      <div className="text-sm font-semibold leading-snug mt-1">{l.titolo}</div>
+                      {l.perche && <div className="text-sm text-black/65 mt-1 leading-snug break-words">{l.perche}</div>}
+                      {l.esito && <div className="text-xs text-black/60 mt-1 break-words">Com&apos;è finita: {l.esito}</div>}
+                      <div className="mt-[8px] pt-[8px] flex flex-wrap items-center gap-2 mt-auto">
+                        <span className="text-xs font-medium" style={{ color: c.colore }} title={c.parola}>
+                          {l.colore === "rosso" ? "Rosso" : l.colore === "giallo" ? "Giallo" : "Verde"}
+                        </span>
+                        {l.stato === "nuovo" && !archiviato(l) && (
+                          <button
+                            type="button"
+                            onClick={() => affidaTrovato(l)}
+                            className="rounded-lg bg-brand text-white text-xs font-medium px-2.5 py-1 hover:bg-brand-dark"
+                          >
+                            Affidalo a {nomeDi(nome)}
+                          </button>
+                        )}
+                        <button type="button" onClick={() => archiviaTrovato(l.id, !archiviato(l))} className="ml-auto text-xs text-black/55 hover:text-black underline">
+                          {archiviato(l) ? "Riportalo fra quelli da fare" : "Archivia"}
+                        </button>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="text-sm text-black/60">
+                {vistaTrovati === "aperti"
+                  ? nonLette.length
+                    ? "Nelle fonti che ho letto non c'è nessun lavoro da fare. Non posso dire lo stesso di quelle che non ho letto, qui sotto."
+                    : "Nelle fonti lette non c'è nessun lavoro da fare adesso."
+                  : vistaTrovati === "finiti"
+                    ? "Nessun lavoro trovato è ancora stato fatto o chiuso."
+                    : "Non hai archiviato niente."}{" "}
+                {vistaTrovati === "aperti" && "Per far cercare lavoro a un senior, tocca il suo omino e premi «Fagli cercare lavoro da solo»."}
+              </p>
+            )}
+            {lista.length > PRIMI_TROVATI && (
+              <button type="button" onClick={() => setTuttiTrovati((v) => !v)} className="text-sm font-medium hover:underline">
+                {tuttiTrovati ? "Mostrane meno" : `Mostrali tutti (${lista.length})`}
+              </button>
+            )}
+            <p className="text-xs text-black/55">
+              {lette.length ? `Ho guardato: ${lette.join(", ")}.` : "Non ho potuto guardare nessuna fonte."}
+              {nonLette.length ? ` Non ho potuto leggere: ${nonLette.join(", ")}.` : ""} Archiviare nasconde il lavoro solo su questo
+              dispositivo: non si cancella niente.
+            </p>
+          </>
+        )}
+      </section>
+    );
+  })();
 
   return (
     <div className="mx-auto max-w-[1597px] px-[13px] sm:px-[21px] py-[21px] space-y-[21px]">
@@ -1431,6 +1693,8 @@ export default function Ufficio() {
           </div>
         </div>
       </div>
+
+      {boxTrovati}
 
       {frasi.length > 0 && (
         <section aria-label="Cosa dice l'ufficio" className="grid gap-[8px] sm:grid-cols-2 xl:grid-cols-3">
