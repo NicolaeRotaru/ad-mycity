@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import { senzaLogin } from "@/lib/accesso-rotta";
 import { readVaultFile } from "@/lib/vault";
 import { contaLavoriCon, leggiImpostazione, leggiLavoriOppureNull } from "@/lib/store";
 import { vaultToIso } from "@/lib/format";
@@ -10,11 +11,14 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-// L'UFFICIO — chi fa cosa adesso, per la pagina /ufficio. Sola lettura, €0.
+// L'UFFICIO — chi fa cosa adesso, per la pagina /ufficio. Sola lettura, €0, solo col login.
 // Le tre fonti e le regole sono in @/lib/ufficio/stato (provate da lib/ufficio-stato.test.mts, che gira nella CI con cervello/test-pannello.mjs).
 // Una fonte che non risponde torna `null`, non `[]`: la pagina dice «non collegato» invece di mostrare
 // un ufficio vuoto che sembra vero.
-export async function GET() {
+export async function GET(req: NextRequest) {
+  // Dal 9/12/2026 l'ufficio si legge solo col login (il middleware lo chiede già: questo è il secondo battente).
+  const fuori = await senzaLogin(req);
+  if (fuori) return fuori;
   const roster = squadra.stanze.flatMap((s) => s.membri.map((m) => m.nome));
 
   const sette = new Date(Date.now() - 7 * 86_400_000).toISOString();

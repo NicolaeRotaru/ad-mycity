@@ -1,11 +1,22 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import Accesso from "@/components/Accesso";
 import Ufficio from "@/components/ufficio/Ufficio";
+import { COOKIE_ACCESSO, leggiPassword, loggatoDalCookie } from "@/lib/accesso";
 
 export const metadata: Metadata = {
   title: "L'ufficio della squadra · AD MyCity",
   description: "La squadra dei senior al lavoro, vista dall'alto: si muove solo quando i dati dicono che è successo qualcosa.",
 };
 
-export default function PaginaUfficio() {
-  return <Ufficio />;
+// Il login si controlla a ogni visita: la pagina non si mette da parte già pronta.
+export const dynamic = "force-dynamic";
+
+// Dal 9/12/2026 l'ufficio si apre solo col login (@/lib/accesso): senza, si vede la scheda d'ingresso.
+// Le sue API chiedono lo stesso login, quindi la pagina da sola non mostra nessun dato.
+export default async function PaginaUfficio() {
+  const valore = (await cookies()).get(COOKIE_ACCESSO)?.value;
+  if (await loggatoDalCookie(valore)) return <Ufficio />;
+  const password = leggiPassword(process.env.PANNELLO_PASSWORD);
+  return <Accesso nonConfigurato={password.ok ? null : password.motivo} />;
 }
