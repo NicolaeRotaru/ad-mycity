@@ -13,13 +13,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ORGANIGRAMMA } from "../deferral-agenti.mjs";
 import { radiceRepo } from "../prompt-senior.mjs";
-import { motoriFermi, panchinaDiOggi, turnoDelGiro, PANCHINA } from "../turno-senior.mjs";
+import { leggiConvocati, motoriFermi, panchinaDiOggi, turnoDelGiro, PANCHINA } from "../turno-senior.mjs";
 
 const OGGI = "2026-12-09";
 const quaderno = (data) => `---\ntipo: quaderno-memoria\n---\n## Esiti\n- ${data} 10:00 · lavoro · V4 C4 A4 K4 I3 M4 E3 (media 3.71)\n`;
 
 /** Repo finto: quattro motori nell'organigramma e otto altri senior senza quaderno. */
-function repo({ quaderni = {}, panchina = null }) {
+function repo({ quaderni = {}, panchina = null, sala = "" }) {
   const dir = mkdtempSync(join(tmpdir(), "motori-"));
   for (const d of [".claude/agents", "MyCity-Vault/05-Soldi-Rischi", "MyCity-Vault/07-Agenti", "MyCity-Vault/90-Memoria-AI", "memoria-squadra"]) mkdirSync(join(dir, d), { recursive: true });
   const motori = ["alfa", "beta", "gamma", "delta"];
@@ -28,7 +28,7 @@ function repo({ quaderni = {}, panchina = null }) {
   writeFileSync(join(dir, ORGANIGRAMMA), `**💰 Motori di soldi & crescita** (i più importanti):\n${motori.map((m) => `- 🧪 **${m}** — vende.`).join("\n")}\n\n**🛡️ Fondamenta:**\n`);
   writeFileSync(join(dir, "CLAUDE.md"), "# finto");
   writeFileSync(join(dir, "MyCity-Vault/05-Soldi-Rischi/OKR-Squadra.md"), "");
-  writeFileSync(join(dir, "MyCity-Vault/90-Memoria-AI/SALA-OPERATIVA.md"), "");
+  writeFileSync(join(dir, "MyCity-Vault/90-Memoria-AI/SALA-OPERATIVA.md"), sala);
   for (const [chi, data] of Object.entries(quaderni)) writeFileSync(join(dir, `memoria-squadra/${chi}.md`), quaderno(data));
   if (panchina) writeFileSync(join(dir, PANCHINA), JSON.stringify({ panchina }));
   return dir;
@@ -94,4 +94,57 @@ test("ogni senior in turno riceve le tre richieste: numero, riga in Sala, esito"
     assert.match(v.focus, /Dichiara il numero che sposti/, `@${v.key} non riceve la richiesta del numero`);
     assert.match(v.focus, /Sala Operativa/, `@${v.key} non riceve la richiesta della riga in Sala`);
   }
+});
+
+// ── Collaudo del 9/12: le prove giravano solo con 6 senior, e il turno del lunedì ne usa 4 o 3 ──
+
+const giorniDal = (inizio, n, passo = 1) => Array.from({ length: n }, (_, i) => new Date(Date.parse(`${inizio}T00:00:00Z`) + i * passo * 864e5).toISOString().slice(0, 10));
+
+test("con 3, 4 e 6 senior il posto del motore fermo c'è tutti i giorni (prima, con 4: mai)", () => {
+  const dir = repo({ quaderni: { alfa: "2026-12-07", beta: "2026-08-01", gamma: "2026-08-31" } });
+  for (const quanti of [3, 4, 6]) {
+    for (const g of giorniDal("2026-12-09", 14)) {
+      const { turno } = turnoDelGiro({ radice: dir, oggi: g, quanti });
+      assert.ok(turno.some((v) => v.motivo === "motore-fermo"), `con ${quanti} senior il ${g} il motore fermo è rimasto fuori`);
+      assert.ok(turno.some((v) => v.key === "alfa"), `con ${quanti} senior il ${g} è sparito il capofila`);
+    }
+  }
+});
+
+test("con 6 senior il motore fermo non si mangia il posto della rotazione", () => {
+  const dir = repo({ quaderni: { alfa: "2026-12-07", beta: "2026-08-01", gamma: "2026-12-05", delta: "2026-12-06" } });
+  for (const g of giorniDal("2026-12-09", 7)) {
+    const motori = turnoDelGiro({ radice: dir, oggi: g, quanti: 6 }).turno.filter((v) => v.motore);
+    assert.ok(motori.length >= 3, `il ${g} solo ${motori.length} motori su 3 posti`);
+    assert.ok(motori.some((v) => v.motivo === "motore-di-soldi" && v.key !== "alfa"), `il ${g} non c'è il motore della rotazione`);
+  }
+});
+
+test("il motore fermo cambia anche se nessuno scrive l'esito: ogni giorno e ogni lunedì", () => {
+  const dir = repo({ quaderni: { alfa: "2026-12-07", beta: "2026-08-01", gamma: "2026-08-31", delta: "2026-07-01" } });
+  const fermoDi = (g) => turnoDelGiro({ radice: dir, oggi: g, quanti: 4 }).turno.find((v) => v.motivo === "motore-fermo")?.key;
+  const giorni = new Set(giorniDal("2026-12-09", 7).map(fermoDi));
+  assert.deepEqual([...giorni].sort(), ["beta", "delta", "gamma"], "in una settimana non sono passati tutti e tre i fermi");
+  const lunedi = new Set(giorniDal("2026-12-14", 3, 7).map(fermoDi));
+  assert.equal(lunedi.size, 3, `tre lunedì di fila hanno dato ${[...lunedi].join(", ")}: lo stesso fermo si è comprato il posto`);
+});
+
+test("un passaggio da raccogliere passa anche dalla panchina", () => {
+  const sala = "- 2026-12-08 10:00 · @alfa · PASSO-A · @o2 — raccogli il pezzo";
+  const dir = repo({ quaderni: { alfa: "2026-12-07" }, panchina: [{ senior: "o2", rivedere_entro: "2027-03-09" }], sala });
+  const o2 = turnoDelGiro({ radice: dir, oggi: OGGI }).turno.find((v) => v.key === "o2");
+  assert.equal(o2?.motivo, "passaggio-da-raccogliere", "la panchina ha bloccato un lavoro vero che aspettava proprio lui");
+});
+
+test("la panchina vale ancora il giorno della revisione, e scade il giorno dopo", () => {
+  const testo = JSON.stringify({ panchina: [{ senior: "a", rivedere_entro: OGGI }] });
+  assert.deepEqual([...panchinaDiOggi(testo, OGGI).attivi], ["a"]);
+  assert.deepEqual(panchinaDiOggi(testo, "2026-12-10").scaduti, ["a"]);
+});
+
+test("--convoca: le due forme, la chiocciola, e i nomi sbagliati detti invece che spariti", () => {
+  const senior = ["marketing", "seo", "vendite"];
+  assert.deepEqual(leggiConvocati(["--convoca", "marketing,@seo"], senior), { convocati: ["marketing", "seo"], sconosciuti: [] });
+  assert.deepEqual(leggiConvocati(["--convoca=marketing"], senior), { convocati: ["marketing"], sconosciuti: [] });
+  assert.deepEqual(leggiConvocati(["--convoca", "marketng,vendite"], senior), { convocati: ["vendite"], sconosciuti: ["marketng"] });
 });

@@ -8,7 +8,7 @@
 
 Oggi due righe del foglio dei permessi dicono «puoi lanciare qualunque programma finisca in quella
 cartella», e quella cartella la scrive la macchina stessa.
-Qui sotto c'è l'elenco esplicito che le sostituisce: **148 programmi e 18 script di avvio.**
+Qui sotto c'è l'elenco esplicito che le sostituisce: **149 programmi e 18 script di avvio.**
 
 ## In parole semplici
 
@@ -29,7 +29,7 @@ Non sto dicendo che sia successo. Sto dicendo che oggi nessuno lo impedirebbe.
 ## Cosa cambia per te
 
 Nel foglio `.claude/settings.json`, sostituisci la riga `"Bash(node cervello/*.mjs:*)"` con queste
-147:
+149:
 
 ```json
       "Bash(node cervello/adozione-medicine.mjs:*)",
@@ -112,6 +112,7 @@ Nel foglio `.claude/settings.json`, sostituisci la riga `"Bash(node cervello/*.m
       "Bash(node cervello/ora-non-futura.mjs:*)",
       "Bash(node cervello/pacchetti-lotto.mjs:*)",
       "Bash(node cervello/pagella-intelligenza.mjs:*)",
+      "Bash(node cervello/pagella-squadra.mjs:*)",
       "Bash(node cervello/pausa-check.mjs:*)",
       "Bash(node cervello/percorsi-git.mjs:*)",
       "Bash(node cervello/peso-contesto.mjs:*)",

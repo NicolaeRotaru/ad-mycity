@@ -291,6 +291,33 @@ export function rotazioneDelGiorno(lista, oggi) {
   return [...lista.slice(k), ...lista.slice(0, k)];
 }
 
+/**
+ * Ruota una lista di uno al giorno E di uno a settimana. Il turno del lunedì cade ogni 7 giorni: con la
+ * sola rotazione del giorno una lista di 7 (o 14) nomi darebbe lo stesso nome tutti i lunedì. Qui il
+ * giro di ogni giorno avanza di uno, e da un lunedì al successivo si avanza comunque di uno.
+ */
+export function rotazioneDellaSettimana(lista, oggi) {
+  if (!lista.length) return [];
+  const giorno = Math.max(0, Math.floor(Date.parse(`${oggi}T00:00:00Z`) / 86400000)) || 0;
+  const k = (Math.floor(giorno / 7) + (giorno % 7)) % lista.length;
+  return [...lista.slice(k), ...lista.slice(0, k)];
+}
+
+/**
+ * I convocati della riga di comando: `--convoca a,b` oppure `--convoca=a,b` (collaudo del 9/12: la seconda
+ * forma e i nomi sbagliati sparivano senza avviso). Un nome che non è un senior torna in `sconosciuti`.
+ */
+export function leggiConvocati(argv, senior) {
+  const nomi = [];
+  argv.forEach((x, i) => {
+    if (x === "--convoca") nomi.push(String(argv[i + 1] || ""));
+    else if (String(x).startsWith("--convoca=")) nomi.push(String(x).slice("--convoca=".length));
+  });
+  const tutti = nomi.join(",").split(",").map((s) => s.trim().replace(/^@/, "")).filter(Boolean);
+  const noti = new Set(senior);
+  return { convocati: tutti.filter((n) => noti.has(n)), sconosciuti: tutti.filter((n) => !noti.has(n)) };
+}
+
 /** Il focus di un senior in turno: il suo numero + il motivo per cui è stato chiamato oggi. */
 export function focusDelTurno(voce) {
   const righe = [];
@@ -417,12 +444,18 @@ export function turnoDelGiro(opzioni = {}) {
     aggiungi(key, motivo, quanti);
     if (scelti.size > prima) motoriPresi++;
   };
-  if (motori.length) aggiungiMotore(motori[0], quotaMotori);
-  // Il secondo posto va al primo motore FERMO nell'ordine dell'organigramma (9/12/2026): appena lavora e
-  // lascia un esito non è più fermo, e la settimana dopo tocca al prossimo. Se nessuno è fermo, il posto
-  // torna alla rotazione del giorno come prima.
-  for (const k of motoriFermi(motori, esiti, oggi)) aggiungiMotore(k, Math.max(1, quotaMotori - 1), "motore-fermo");
-  for (const k of rotazioneDelGiorno(motori, oggi)) aggiungiMotore(k, Math.max(1, quotaMotori - 1));
+  // I posti si contano UNO PER UNO (collaudo del 9/12): prima il tetto era cumulativo, e con 4 senior il
+  // posto del motore fermo non scattava mai (60 giorni su 60), con 6 si mangiava quello della rotazione.
+  //   posto 1: il capofila;
+  //   posto 2: un motore FERMO da più di 30 giorni, che cambia ogni settimana anche se nessuno scrive
+  //            l'esito (il giro di ogni giorno non lo scrive), così nessuno si compra il posto per sempre;
+  //   posto 3: la rotazione del giorno fra tutti i motori;
+  //   gli altri: il più dimenticato.
+  // Se nessuno è fermo, il posto 2 va alla rotazione come prima.
+  if (motori.length) aggiungiMotore(motori[0], 1);
+  const fermi = motoriFermi(motori, esiti, oggi);
+  for (const k of rotazioneDellaSettimana(fermi, oggi)) aggiungiMotore(k, Math.min(2, quotaMotori), "motore-fermo");
+  for (const k of rotazioneDelGiorno(motori, oggi)) aggiungiMotore(k, Math.min(fermi.length ? 3 : 2, quotaMotori));
   for (const k of inCoda(motori)) aggiungiMotore(k, quotaMotori);
 
   for (const k of inCoda(okr.map((o) => o.key))) aggiungi(k, "rotazione", quanti);
@@ -476,8 +509,8 @@ if (process.argv[1] && process.argv[1].endsWith("turno-senior.mjs")) {
     process.exit(0);
   }
   // --convoca a,b: chi l'AD chiama per nome (per esempio i senior di una sentinella scattata).
-  const iConv = argv.indexOf("--convoca");
-  const convocati = iConv >= 0 ? String(argv[iConv + 1] || "").split(",").map((s) => s.trim()).filter(Boolean) : [];
+  const { convocati, sconosciuti } = leggiConvocati(argv, elencoSenior(radice));
+  if (sconosciuti.length) console.error(`⚠️ --convoca: non sono nomi di senior, li salto: ${sconosciuti.join(", ")}`);
   // --quanti N: quanti senior in turno (il turno del lunedì ne usa 4 dentro il tetto di 0,9 milioni di token).
   const iQ = argv.indexOf("--quanti");
   const quanti = iQ >= 0 && Number(argv[iQ + 1]) > 0 ? Number(argv[iQ + 1]) : undefined;

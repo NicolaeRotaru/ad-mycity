@@ -2036,6 +2036,7 @@ Al posto di `"Bash(node cervello/*.mjs:*)"` — 148 righe:
       "Bash(node cervello/ora-non-futura.mjs:*)",
       "Bash(node cervello/pacchetti-lotto.mjs:*)",
       "Bash(node cervello/pagella-intelligenza.mjs:*)",
+      "Bash(node cervello/pagella-squadra.mjs:*)",
       "Bash(node cervello/pausa-check.mjs:*)",
       "Bash(node cervello/percorsi-git.mjs:*)",
       "Bash(node cervello/peso-contesto.mjs:*)",

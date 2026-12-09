@@ -48,7 +48,8 @@ const leggi = (p) => {
   }
 };
 
-const RE_ESITO = /^\s*[-*]\s+(\d{4}-\d{2}-\d{2})(?:\s+(\d{2}:\d{2}))?\s*·\s*(.+)$/;
+// Con o senza trattino: qa-designer scrive gli esiti senza (collaudo del 9/12, 18 esiti che la pagella non vedeva).
+const RE_ESITO = /^\s*(?:[-*]\s+)?(\d{4}-\d{2}-\d{2})(?:\s+(\d{2}:\d{2}))?\s*·\s*(.+)$/;
 
 /**
  * Gli esiti di un testo (quaderno o archivio), il più recente per primo.
@@ -61,7 +62,7 @@ export function esitiDi(testo) {
     if (!m) continue;
     const corpo = m[3];
     const pezzoVoto = (corpo.match(/\bV[1-5]\s+C[1-5]\s+A[1-5]\s+K[1-5]\s+I[1-5]\s+M[1-5]\s+E[1-5]\b/) || [])[0] || "";
-    const atteso = ((corpo.match(/·\s*atteso\s+(.*?)(?:\s*→|$)/) || [])[1] || "").trim();
+    const atteso = ((corpo.match(/·\s*atteso\s*:?\s+(.*?)(?:\s*→|$)/i) || [])[1] || "").trim();
     const contesto = corpo.split(" · ")[0].trim();
     fuori.push({
       data: m[1],

@@ -113,3 +113,25 @@ test("le forme della nascita che stanno davvero nei quaderni", () => {
   assert.equal(rigaDiNascita("Imbuto dei preventivi degli agenti"), false);
   assert.equal(rigaDiNascita("Rinascita del quartiere, post per il negozio"), false);
 });
+
+// ── Collaudo del 9/12 ──
+
+test("la pagella vede gli esiti senza trattino e l'«atteso:» coi due punti", async () => {
+  const { esitiDi } = await import("../pagella-squadra.mjs");
+  const e = esitiDi("## Esiti\n2026-12-07 10:00 · reel corretto · V4 C4 A4 K4 I4 M4 E4 (media 4) · atteso: 3 reel passati → reale 3\n- 2026-12-05 09:00 · altro · atteso 2 negozi → reale 1\n");
+  assert.equal(e.length, 2, "l'esito senza trattino non è stato letto");
+  assert.equal(e[0].atteso, "3 reel passati");
+  assert.equal(e[0].impatto, true);
+});
+
+test("l'impatto è un numero che misura: un rapporto sì, una data o un codice no", async () => {
+  const { impattoDichiarato: f } = await import("../scorecard-rubrica.mjs");
+  for (const s of ["4/4 difetti chiusi", "5/5 pilastri", "zero errori", "3 negozi in più", "+12% scontrino"]) assert.equal(f(s), true, `«${s}» doveva contare`);
+  for (const s of ["PR #1234 unita", "entro il 9 dicembre", "2026-12-09T10:00 pronto", "chiudo AR-1435", "entro il 4/12 il pacchetto", "card 42 fatta"]) assert.equal(f(s), false, `«${s}» non doveva contare`);
+});
+
+test("chi registra un esito senza numero riceve l'avviso, chi lo mette no", async () => {
+  const { avvisoImpatto } = await import("../scorecard-rubrica.mjs");
+  assert.match(avvisoImpatto("fatto bene").join("\n"), /Impatto non dichiarato/);
+  assert.deepEqual(avvisoImpatto("4/4 difetti chiusi"), []);
+});
