@@ -286,7 +286,7 @@ export default function ParlaCasella({
     setMsgs(conMio);
     setInviando(true);
     try {
-      // ① Salva SUBITO la conversazione: compare in Assistente → Conversazioni col messaggio
+      // ① Salva SUBITO la conversazione: resta salvata col messaggio
       //    di Nicola anche se la risposta arriverà quando questa pagina non ci sarà più.
       //    (Prima si salvava solo a risposta ricevuta: un refresh nel mezzo = thread mai
       //    salvato, lavoro presente in Archivio ma conversazione assente dalla lista.)
@@ -430,7 +430,7 @@ export default function ParlaCasella({
         </button>
         {salvata && !inviando && (
           salvataSuServer ? (
-            <span className="t-eti inline-flex items-center gap-1 text-green-700"><CheckCircle2 size={12} /> salvata in Conversazioni</span>
+            <span className="t-eti inline-flex items-center gap-1 text-green-700"><CheckCircle2 size={12} /> salvata</span>
           ) : (
             <span className="t-eti inline-flex items-center gap-1 text-amber-600" title="La memoria condivisa non è collegata: questa chat vive solo nel browser di questo dispositivo e può sparire. Collega il database per salvarla davvero.">
               <CheckCircle2 size={12} /> salvata solo su questo dispositivo

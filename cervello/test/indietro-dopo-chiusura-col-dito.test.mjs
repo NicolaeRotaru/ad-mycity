@@ -209,7 +209,9 @@ test("il ritiro è collegato dove si chiude, e lo spoglio dove si timbra", () =>
   assert.match(useStrato, /history\.back\(\)/, "…e ritirarla davvero");
   const page = readFileSync(join(REPO, "pannello/src/app/page.tsx"), "utf8");
   const spogli = page.match(/voceDiNavigazione\(/g) || [];
-  assert.ok(spogli.length >= 3, `page.tsx timbra ancora voci col merge cieco (voceDiNavigazione usata ${spogli.length} volte su 3)`);
+  // Erano tre timbri: la voce iniziale, il cambio area e l'apertura del Worker. La chat del Worker è
+  // stata tolta dal Pannello il 9/12/2026: restano i primi due.
+  assert.ok(spogli.length >= 2, `page.tsx timbra ancora voci col merge cieco (voceDiNavigazione usata ${spogli.length} volte su 2)`);
   assert.doesNotMatch(
     page,
     /pushState\(\s*\{\s*\.\.\.\(?window\.history\.state/,

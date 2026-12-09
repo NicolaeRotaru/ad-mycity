@@ -100,16 +100,5 @@ test("AR-249 · si aspetta una pausa di battuta prima di filtrare", () => {
   assert.ok(RITARDO_RICERCA_MS >= 120 && RITARDO_RICERCA_MS <= 500, `ritardo fuori scala: ${RITARDO_RICERCA_MS}`);
 });
 
-test("AR-248/AR-249 · i due cassetti chiedono alla STESSA funzione", async () => {
-  // Il filtro era copiato in due posti: il fix a una copia sola è la forma di errore che questo
-  // progetto ha già pagato. Qui si controlla che nel componente non sia rimasta una seconda copia
-  // scritta a mano — cioè che `page.tsx` non filtri più da sé.
-  const { readFileSync } = await import("node:fs");
-  const pagina = readFileSync(join(RADICE, "pannello/src/app/page.tsx"), "utf8");
-  const chiamate = pagina.match(/righeCassetto\(\{/g) || [];
-  assert.equal(chiamate.length, 2, "i due cassetti devono chiamare entrambi righeCassetto");
-  assert.ok(
-    !pagina.includes("m.content.toLowerCase().includes(q)"),
-    "è tornata una copia del filtro dentro il componente",
-  );
-});
+// Il controllo «i due cassetti chiedono alla STESSA funzione» leggeva page.tsx: i due cassetti erano
+// quelli della chat del Worker, tolta dal Pannello il 9/12/2026. Restano le prove della funzione.

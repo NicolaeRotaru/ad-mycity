@@ -1,16 +1,15 @@
-// AR-123 — riproduzione REALE nel browser: aprire «Parla con questa casella» cancella la chat
-// aperta nell'Assistente?
+// AR-123 — riproduzione REALE nel browser della casella «💬 Parla con questa casella».
 //
-// Non legge il codice: guida il Pannello vero (Chromium). Semina una conversazione recente in
-// localStorage — l'Assistente la apre da solo (page.tsx:2261) — apre il Worker per vederla A
-// SCHERMO, lo chiude, clicca «💬 Parla con questa casella» su una casella mai usata, e riapre
-// il Worker per vedere se la conversazione c'è ancora.
+// Non legge il codice: guida il Pannello vero (Chromium). Va nell'area Azioni, clicca «💬 Parla con
+// questa casella» su una casella e guarda che il riquadro si apra davvero (campo di scrittura a
+// schermo) senza errori di pagina.
 //
-// Esito il 25/7 (Pannello in locale, `npm --prefix pannello run dev`):
-//   · PRIMA del fix  → "BUG RIPRODOTTO — la chat e sparita aprendo la casella"  (2 messaggi → 0)
-//   · DOPO  il fix   → "OK — la chat resta"                                      (2 messaggi → 2)
-// Il fix è in pannello/src/lib/chat-unificata.ts (nienteDaDire); la rete anti-ritorno è
-// pannello/src/lib/chat-unificata.test.mts, che senza il fix fallisce.
+// Storia: fino al 9/12/2026 questo driver apriva anche la chat del «Worker» per vedere se aprire una
+// casella mai usata la svuotava (il bug AR-123, riprodotto il 25/7 e chiuso in
+// pannello/src/lib/chat-unificata.ts con `nienteDaDire`). La chat del Worker è stata tolta dal
+// Pannello per sempre (Nicola, 9/12/2026: il server del worker è spento dal 24/11/2026), quindi qui
+// resta la parte della casella. Controlla anche che il bottone «Apri il Worker» non sia tornato.
+// La rete anti-ritorno del protocollo resta pannello/src/lib/chat-unificata.test.mts.
 //
 // Uso:
 //   npm --prefix pannello run dev &     (serve un Pannello vivo: qui si guarda la superficie vera)
@@ -24,71 +23,25 @@ const url = process.argv[2] || "http://localhost:3000/";
 const SC = process.env.SC || "/tmp/pw";
 mkdirSync(SC, { recursive: true });
 
-const ORA = new Date().toISOString();
-const FRASE_UTENTE = "AR123-DOMANDA-DI-NICOLA";
-const FRASE_AI = "AR123-RISPOSTA-DELLA-MACCHINA";
-
-const CONV = [
-  {
-    id: "ar123-conv",
-    titolo: "💬 Azione: chiudere l'ultimo blocco",
-    created_at: ORA,
-    updated_at: ORA,
-    messaggi: [
-      { id: "m1", role: "user", content: FRASE_UTENTE },
-      { id: "m2", role: "assistant", content: FRASE_AI },
-    ],
-  },
-];
-
 const b = await chromium.launch({ headless: true });
 const p = await b.newPage({ viewport: { width: 390, height: 844 } });
 const errori = [];
 p.on("pageerror", (e) => errori.push("PAGEERROR: " + e.message));
 
-await p.addInitScript((conv) => {
-  localStorage.setItem("mycity_conversazioni", JSON.stringify(conv));
-}, CONV);
-
 await p.goto(url, { waitUntil: "networkidle", timeout: 45000 });
 await p.waitForTimeout(2500);
+
+// La chat del Worker non deve essere tornata.
+const bottoneWorker = await p.locator('button[aria-label="Apri il Worker"]').count();
 
 // Vado dove ci sono le caselle con «Parla con questa casella» (evento di navigazione dell'app).
 await p.evaluate(() => window.dispatchEvent(new CustomEvent("mycity:vai", { detail: { vista: "azioni" } })));
 await p.waitForTimeout(3000);
 
-const conta = async () => ({
-  utente: await p.locator(`text=${FRASE_UTENTE}`).count(),
-  ai: await p.locator(`text=${FRASE_AI}`).count(),
-});
-
-async function apriWorker() {
-  const bt = p.locator('button[aria-label="Apri il Worker"]').first();
-  if (!(await bt.count())) return false;
-  await bt.click({ timeout: 8000 }).catch(() => {});
-  await p.waitForTimeout(2500);
-  return true;
-}
-async function chiudiWorker() {
-  // L'overlay trasparente chiude al click fuori: uso Escape, poi un click in alto a sinistra.
-  await p.keyboard.press("Escape").catch(() => {});
-  await p.waitForTimeout(500);
-  if (!(await p.locator('button[aria-label="Apri il Worker"]').count())) {
-    await p.mouse.click(5, 300);
-    await p.waitForTimeout(800);
-  }
-}
-
-// ── ① la chat dell'Assistente, a schermo
-const workerApribile = await apriWorker();
-const prima = await conta();
-await p.screenshot({ path: `${SC}/ar123-1-chat-aperta.png` });
-await chiudiWorker();
-await p.waitForTimeout(800);
-
-// ── ② clicco «Parla con questa casella» su una casella mai usata
+// ── clicco «Parla con questa casella» su una casella
 const bottoni = p.locator('button:has-text("Parla con questa casella")');
 const quanti = await bottoni.count();
+const campiPrima = await p.locator("textarea").count();
 let cliccato = false;
 if (quanti > 0) {
   await bottoni.first().scrollIntoViewIfNeeded().catch(() => {});
@@ -96,38 +49,30 @@ if (quanti > 0) {
   cliccato = true;
   await p.waitForTimeout(2500);
 }
-await p.screenshot({ path: `${SC}/ar123-2-casella-aperta.png` });
-
-// ── ③ riapro il Worker: la conversazione c'è ancora?
-await apriWorker();
-const dopo = await conta();
-await p.screenshot({ path: `${SC}/ar123-3-worker-riaperto.png` });
+const campiDopo = await p.locator("textarea").count();
+await p.screenshot({ path: `${SC}/ar123-casella-aperta.png` });
 await b.close();
 
-const eraAperta = prima.utente > 0 || prima.ai > 0;
-const sopravvive = dopo.utente > 0 || dopo.ai > 0;
+const riquadroAperto = campiDopo > campiPrima;
 
 console.log(
   JSON.stringify(
     {
-      worker_apribile: workerApribile,
+      bottone_worker: bottoneWorker,
       caselle_trovate: quanti,
       cliccato,
-      chat_prima: prima,
-      chat_dopo: dopo,
-      verdetto: !eraAperta
-        ? "INCONCLUSIVO — la chat non era a schermo prima del click: il test non prova niente"
+      campi_scrittura: { prima: campiPrima, dopo: campiDopo },
+      verdetto: bottoneWorker > 0
+        ? "ROSSO — il bottone «Apri il Worker» è tornato"
         : !cliccato
           ? "INCONCLUSIVO — nessuna casella da aprire"
-          : sopravvive
-            ? "OK — la chat resta: AR-123 non si riproduce"
-            : "BUG RIPRODOTTO — la chat e sparita aprendo la casella",
+          : !riquadroAperto
+            ? "ROSSO — cliccata la casella, ma il riquadro con il campo di scrittura non si è aperto"
+            : errori.length
+              ? "ROSSO — il riquadro si apre ma la pagina ha dato errori"
+              : "OK — la casella si apre e il Worker non c'è",
       errori,
-      screenshot: [
-        `${SC}/ar123-1-chat-aperta.png`,
-        `${SC}/ar123-2-casella-aperta.png`,
-        `${SC}/ar123-3-worker-riaperto.png`,
-      ],
+      screenshot: [`${SC}/ar123-casella-aperta.png`],
     },
     null,
     1,

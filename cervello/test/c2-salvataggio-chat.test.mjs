@@ -16,7 +16,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { register } from "node:module";
-import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -111,21 +110,6 @@ test("AR-400 · corpo vuoto o illeggibile non è una conferma", () => {
   }
 });
 
-test("AR-400 · il punto malato chiama davvero il cancello, e lo dice a schermo", () => {
-  // La causa DI SISTEMA della scheda: la medicina esisteva e non era arrivata al punto più caro.
-  // Qui si controlla che ci sia arrivata — e che l'esito finisca sotto gli occhi di Nicola invece
-  // di restare una variabile.
-  const pagina = readFileSync(join(RADICE, "pannello/src/app/page.tsx"), "utf8");
-  assert.ok(
-    pagina.includes("esitoSalvataggioConversazione("),
-    "persistConversazione deve passare dalla funzione pura",
-  );
-  assert.ok(
-    pagina.includes("setChatSoloLocale("),
-    "l'esito deve accendere l'avviso a schermo, non restare dentro una variabile",
-  );
-  assert.ok(
-    !/persistConversazione\([^)]*\): Promise<string \| null>/.test(pagina),
-    "la firma deve restituire {id, suServer}: con string|null i chiamanti non possono distinguere",
-  );
-});
+// Il controllo «il punto malato chiama davvero il cancello» leggeva page.tsx: il punto malato era il
+// salvataggio della chat del Worker (persistConversazione), tolta dal Pannello il 9/12/2026. Restano
+// le prove della funzione pura (lib/pagina-stato.ts), che oggi nessun componente chiama più.
