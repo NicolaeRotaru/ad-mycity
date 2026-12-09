@@ -1,6 +1,6 @@
 ---
 tipo: archivio-azioni
-aggiornato: 2026-12-08 16:36
+aggiornato: 2026-12-09 04:14
 fonte: cervello/housekeeping-azioni.mjs
 ---
 
@@ -8,7 +8,7 @@ fonte: cervello/housekeeping-azioni.mjs
 
 > Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
 > del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-12-08 16:36 · 181 card totali.
+> Ultima pulizia: 2026-12-09 04:14 · 182 card totali.
 > Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
 
 ### ✅ #152 — Applica al database vero le riparazioni dei due buchi piu' grossi · ⏳ accodata 2026-08-21 20:11 · fatta 2026-08-21 21:20
@@ -4757,3 +4757,18 @@ _(302 = Claude 200 + Vercel 30 + Supabase 50 + VPS 20 + dominio ~2 — fonte uni
 
 - **Colore:** 🟡
 - **Reparto:** supervisione-negozi / onboarding-negozi
+
+---
+
+### ❌ Metti la chiave dell'IA su Vercel: la modifica che riaccende i prodotti con l'IA è già unita (aggiunta 2026-12-05 22:45, chiusa 2026-12-09 02:55)
+**Stato:** ❌ NON SI FA — 2026-12-09 02:50, Nicola: «non voglio pagare api, usa il mio obbonamento ovunque c'è bisogno di api a pagamento di claude». Il sito non può usare l'abbonamento: Anthropic non permette di far passare dal piano Max le richieste dei propri utenti (pagina «Legal and compliance» della documentazione di Claude Code, letta il 9/12 alle 02:50). Resta la decisione del 24/11: l'IA del sito si rispegne (richiesta del sito numero 430) e i prodotti con l'IA li prepara l'AD.
+- **Reparto:** @tech, con l'AD.
+- **Colore:** 🔴. È una spesa nuova: ogni prodotto fatto con l'IA costa qualche centesimo. Il tetto c'è già: al massimo 20 euro al giorno, poi l'IA si ferma da sola fino al giorno dopo. La variabile del tetto su Vercel l'ho vista il 2026-12-05 alle 23:30, solo il nome.
+- **⚠️ Cambia una tua decisione:** il 24/11 hai deciso «si resta sul piano Max e non si paga MAI un'API di IA: le funzioni IA del sito restano spente». Riaccendere i prodotti con l'IA vuol dire pagare l'API. Con il tuo sì aggiorno il fatto nel registro (`ad.uso-e-crediti`). Stima mia, non misurata: circa 2 centesimi per prodotto fatto da una foto.
+- **Contenuto:** Nicola, 5/12 verso le 22:35: «I prodotti bisogna inserirli con l'IA, così come è stato ben impostato». L'interruttore nel codice è riacceso nella richiesta di unione del sito di stasera. Manca la chiave del modello: su Vercel, progetto `mycity`, non c'è `ANTHROPIC_API_KEY` (controllato stasera alle 22:45, solo i nomi delle variabili).
+  1. Su console.anthropic.com crea una chiave (API Keys → Create Key) e metti un limite di spesa mensile sull'account, per esempio 50 euro.
+  2. Su vercel.com → progetto `mycity` → Settings → Environment Variables aggiungi `ANTHROPIC_API_KEY` con quella chiave, ambiente Production, tipo Sensitive.
+  3. La richiesta 427 è già unita, il 6/12 alle 21:07 (https://github.com/NicolaeRotaru/mycity/pull/427). Finché manca la chiave, i pulsanti dell'IA rispondono «servizio non configurato».
+  4. **2026-12-09 02:40 — il guasto si vede già.** Nicola ha aperto il Copilota del catalogo dal pannello di Pane Quotidiano: ha scritto «ciao» due volte e in alto a destra è uscito «Servizio AI non configurato.». Su Vercel, progetto `mycity`, `ANTHROPIC_API_KEY` ancora non c'è (letti i soli nomi delle 30 variabili). Una variabile nuova vale dalla pubblicazione successiva: se la chiave entra prima di unire la richiesta del sito numero 430 (il menu), quella pubblicazione accende anche l'IA. Altrimenti su Vercel serve «Redeploy» sull'ultima pubblicazione.
+- **Cosa cambia:** il fornaio di Pane Quotidiano, nella pagina «Nuovo prodotto», fa una foto alla focaccia e la scheda si compila da sola: nome, descrizione, categoria e caratteristiche. Lui controlla il prezzo e pubblica. Tornano anche «AI sul catalogo», la dettatura a voce e il codice a barre. Lo sfondo bianco delle foto resta spento: usa un altro servizio a pagamento, che su Vercel non c'è, e ha un interruttore suo.
+- **Se va bene:** provi tu un prodotto dalla foto dal pannello di Pane Quotidiano; se la scheda esce giusta, lo dici ai negozi alla prossima visita.
