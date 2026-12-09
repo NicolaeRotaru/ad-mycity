@@ -28,6 +28,7 @@ import { join } from "node:path";
 import { elencoSenior, radiceRepo } from "./prompt-senior.mjs";
 import { ORGANIGRAMMA } from "./deferral-agenti.mjs";
 import { leggiScorecard, LETTERE, impattoDichiarato } from "./scorecard-rubrica.mjs";
+import { rigaDiNascita } from "./esiti-quaderno.mjs";
 
 export { impattoDichiarato };
 import { giorniDa, motoriDiSoldi, panchinaDiOggi, PANCHINA, GIORNI_MOTORE_FERMO } from "./turno-senior.mjs";
@@ -78,13 +79,9 @@ export function esitiDi(testo) {
   return fuori.sort((a, b) => (a.data + a.ora < b.data + b.ora ? 1 : a.data + a.ora > b.data + b.ora ? -1 : 0));
 }
 
-/**
- * La riga di nascita non è un lavoro: la scrive l'AD quando crea il senior. Il 9/12 il capo del
- * personale ha trovato che 11 dei 45 «al lavoro nel mese» avevano solo quella: i veri erano 34.
- */
-export function rigaDiNascita(contesto) {
-  return /^(nascita|nasce|nato|nata)\b/i.test(String(contesto || "").trim()) || /riga di nascita/i.test(String(contesto || ""));
-}
+// La riga di nascita non è un lavoro. La regola vive in `esiti-quaderno.mjs`, la stessa che usa la
+// sonda dei quaderni: due regole diverse davano due numeri diversi in due schermi (9/12/2026).
+export { rigaDiNascita };
 
 /** Quaderno + tutti i suoi archivi: la storia intera, per contare senza perdere la parte potata. */
 export function storiaDi(nome, radice) {

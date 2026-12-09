@@ -36,7 +36,8 @@ export type LavoroLeggero = {
   tipo: string;
   esperto: string | null;
 };
-export type Quaderno = { reparto: string; righe_esito?: number; ultimo_esito?: string | null };
+// righe_esito e ultimo_esito contano solo il lavoro: la riga di nascita sta in `nascita` (sonda, 9/12/2026).
+export type Quaderno = { reparto: string; righe_esito?: number; ultimo_esito?: string | null; nascita?: boolean };
 
 export type Traccia = { quando: string; cosa: string; fonte: "sala" | "cartellino" | "lavori" | "quaderno" };
 

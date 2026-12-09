@@ -39,6 +39,8 @@ import { avvisoImpatto, comeSiScrive, leggiScorecard } from "./scorecard-rubrica
 import { concentrazioneVoci, repartiMuti, revisioniTraPari, righeFresche, righeSala } from "./sala-regole.mjs";
 // AR-859 — «l'elenco dei reparti non c'è» (⚪ 2) non è «l'elenco è vuoto» (❌ 1).
 import { rigaReferto, verdettoPostoVuoto } from "./posto-o-contenuto.mjs";
+// 9/12/2026 — la riga di nascita di un senior non è un esito di lavoro: la regola è la stessa della pagella.
+import { righeDiEsito } from "./esiti-quaderno.mjs";
 
 const SQUADRA_DIR = join(AD_ROOT, "memoria-squadra");
 const AGENTS_DIR = join(AD_ROOT, ".claude/agents");
@@ -152,41 +154,50 @@ function giorniFa(dataStr) {
   return t === null ? Infinity : (Date.now() - t) / 86400000;
 }
 
-// Legge un quaderno e trova la data dell'ultimo ESITO reale (righe "- AAAA-MM-GG …" sotto ## Esiti).
+// Legge un quaderno e trova la data dell'ultimo ESITO di LAVORO (righe "- AAAA-MM-GG …" sotto ## Esiti).
+//
+// 9/12/2026 — LA RIGA DI NASCITA NON È UN LAVORO. Ogni senior nuovo nasce con una riga «Nascita del
+// senior …» (tag `#assunzione-AAAA-MM-GG`), e qui si contava come un esito qualunque: il roster diceva
+// 141 quaderni con un esito, quelli con un lavoro vero erano 63 su 201 senior. Adesso la nascita va in un
+// campo suo: `righe`, `ultimo` e `vuoto` parlano solo del lavoro, così un senior appena nato non risulta
+// né «con esito» né «non fermo». La regola che riconosce la nascita è in `esiti-quaderno.mjs`.
 function analizzaQuaderno(path) {
-  if (!existsSync(path)) return { esiste: false, righe: 0, ultimo: null, vuoto: true };
-  const testo = readFileSync(path, "utf8");
-  // Righe-esito: iniziano con "- " e contengono una data AAAA-MM-GG; NON sono il placeholder "(ancora vuoto".
-  const date = [];
-  for (const riga of testo.split("\n")) {
-    const t = riga.trim();
-    if (!t.startsWith("- ")) continue;
-    if (/ancora vuoto|placeholder/i.test(t)) continue;
-    const m = t.match(/(\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2})?)/);
-    if (m) date.push(m[1]);
-  }
-  date.sort();
-  const ultimo = date.length ? date[date.length - 1] : null;
+  if (!existsSync(path)) return { esiste: false, righe: 0, righe_archivio: 0, righe_nascita: 0, nascita: false, tag_assunzione_su_lavoro: 0, ultimo: null, vuoto: true };
+  const { lavoro, nascite, dubbie } = righeDiEsito(readFileSync(path, "utf8"));
+  lavoro.sort();
+  const ultimo = lavoro.length ? lavoro[lavoro.length - 1] : null;
   // Gli esiti potati stanno in memoria-squadra/archivio/<reparto>-fino-al-<data>.md: contano anche loro,
   // se no il Pannello vede tech passare da 302 a 54 esiti dopo la potatura (collaudo del 9/12).
-  const archiviati = righeArchiviate(path);
-  return { esiste: true, righe: date.length + archiviati, righe_archivio: archiviati, ultimo, vuoto: date.length === 0 && archiviati === 0 };
+  const archivio = righeArchiviate(path);
+  const nateTutte = nascite.length + archivio.nascite;
+  return {
+    esiste: true,
+    righe: lavoro.length + archivio.lavoro,
+    righe_archivio: archivio.lavoro,
+    righe_nascita: nateTutte,
+    nascita: nateTutte > 0,
+    // Controprova: righe col tag #assunzione-… contate come lavoro. Nel quaderno di un senior sono una
+    // nascita scritta con parole che la regola non riconosce; in quello dell'AD sono il lavoro di assumere.
+    tag_assunzione_su_lavoro: dubbie.length + archivio.dubbie,
+    ultimo,
+    vuoto: lavoro.length === 0 && archivio.lavoro === 0,
+  };
 }
 
-/** Le righe-esito degli archivi di un quaderno (stessa regola della sonda), 0 se non ci sono. */
+/** Le righe-esito degli archivi di un quaderno (stessa regola della sonda), divise in lavoro e nascite. */
 function righeArchiviate(pathQuaderno) {
+  const conto = { lavoro: 0, nascite: 0, dubbie: 0 };
   const dir = join(pathQuaderno, "..", "archivio");
-  if (!existsSync(dir)) return 0;
+  if (!existsSync(dir)) return conto;
   const prefisso = `${basename(pathQuaderno, ".md")}-fino-al-`;
-  let n = 0;
   for (const f of readdirSync(dir)) {
     if (!f.startsWith(prefisso) || !f.endsWith(".md")) continue;
-    for (const riga of readFileSync(join(dir, f), "utf8").split("\n")) {
-      const t = riga.trim();
-      if (t.startsWith("- ") && !/ancora vuoto|placeholder/i.test(t) && /\d{4}-\d{2}-\d{2}/.test(t)) n++;
-    }
+    const { lavoro, nascite, dubbie } = righeDiEsito(readFileSync(join(dir, f), "utf8"));
+    conto.lavoro += lavoro.length;
+    conto.nascite += nascite.length;
+    conto.dubbie += dubbie.length;
   }
-  return n;
+  return conto;
 }
 
 // --- A) REGISTRA: appende una riga ESITO al quaderno del reparto (chiude il loop di un lavoro). ---
@@ -384,8 +395,11 @@ async function sonda() {
       deroga: derogheConQuaderno.includes(reparto), // AR-623: non è uno dei senior, ma il suo lavoro conta
       esiste: a.esiste,
       mancante,
-      righe_esito: a.righe,
+      righe_esito: a.righe, // solo il lavoro: la riga di nascita sta in `nascita` (9/12/2026)
       righe_archivio: a.righe_archivio || 0,
+      righe_nascita: a.righe_nascita || 0,
+      nascita: a.nascita === true,
+      tag_assunzione_su_lavoro: a.tag_assunzione_su_lavoro || 0,
       ultimo_esito: a.ultimo,
       giorni_fa: Number.isFinite(gg) ? Math.round(gg) : null,
       vuoto: a.vuoto,
@@ -395,6 +409,11 @@ async function sonda() {
 
   const fermi = quaderni.filter((q) => q.fermo);
   const vuoti = quaderni.filter((q) => q.vuoto || q.mancante);
+  // Nati e mai al lavoro: dentro i vuoti, contati a parte perché è una notizia diversa dal quaderno bianco.
+  const soloNascita = quaderni.filter((q) => q.nascita && q.righe_esito === 0);
+  // La controprova della regola: nel quaderno di un SENIOR (non dell'AD) una riga col tag #assunzione-…
+  // che la regola conta come lavoro è una nascita che la regola non ha riconosciuto.
+  const nasciteDaControllare = quaderni.filter((q) => !q.deroga && q.tag_assunzione_su_lavoro > 0).map((q) => q.reparto);
   const mancanti = quaderni.filter((q) => q.mancante);
   const totale = quaderni.length;
 
@@ -444,6 +463,8 @@ async function sonda() {
     _cosa_e:
       "🔁 CHIUSURA-LOOP (AR-009): stato di copertura e freschezza dei quaderni memoria-squadra (roster da .claude/agents/). La sonda flagga mancanti/fermi/vuoti così il loop di apprendimento non resta decorativo. Scritto da cervello/chiusura-loop.mjs.",
     // AR-287 — un verde va letto per quello che vale, non per quello che sembra.
+    _cosa_conta:
+      "Conta solo le righe di LAVORO. La riga di nascita di un senior («Nascita del senior …», tag #assunzione-…) sta nel campo `nascita` e non entra in `righe_esito`, `ultimo_esito`, `vuoto`, `fermo` né `vivi`: un senior appena nato è vuoto e fermo finché non lavora (9/12/2026).",
     _cosa_NON_prova:
       "Non prova che un ESITO sia VERO. Conta righe e date: se un reparto scrive «atteso 10 → reale 12» senza aver misurato niente, qui risulta vivo e puntuale. La verità del numero la giudica la calibrazione (che pretende una fonte esterna al quaderno), non questo conteggio.",
     aggiornato: quando,
@@ -451,6 +472,8 @@ async function sonda() {
     totale,
     mancanti: mancanti.length,
     vuoti: vuoti.length,
+    solo_nascita: soloNascita.length,
+    nascite_da_controllare: nasciteDaControllare,
     fermi: fermi.length,
     vivi: totale - fermi.length,
     reparti_fermi: fermi.map((q) => q.reparto),
@@ -465,7 +488,7 @@ async function sonda() {
   writeJson(STATE_PATH, state);
 
   const mutiTxt = sala.misurabile ? ` · ${sala.reparti_muti_conteggio} muti in Sala` : " · Sala non misurabile";
-  const sintesi = `${state.vivi}/${totale} quaderni vivi · ${mancanti.length} mancanti · ${vuoti.length} vuoti · ${fermi.length} fermi (>${GIORNI_STALLO}gg)${mutiTxt}`;
+  const sintesi = `${state.vivi}/${totale} quaderni vivi · ${mancanti.length} mancanti · ${vuoti.length} vuoti (${soloNascita.length} con la sola riga di nascita) · ${fermi.length} fermi (>${GIORNI_STALLO}gg)${mutiTxt}`;
   await stampSegnale("chiusura-loop", fermi.length > totale / 2 ? "warn" : "ok", `${sintesi} · ${quando}`);
 
   if (JSON_MODE) {
@@ -476,7 +499,7 @@ async function sonda() {
     if (fermi.length) {
       console.log(`\n   Quaderni FERMI (loop non chiuso — l'AD deve lasciare un ESITO):`);
       for (const q of fermi.slice(0, 45)) {
-        const stato = q.mancante ? "MANCANTE" : q.vuoto ? "VUOTO" : `ultimo ${q.giorni_fa}gg fa`;
+        const stato = q.mancante ? "MANCANTE" : q.vuoto ? (q.nascita ? "SOLO NASCITA" : "VUOTO") : `ultimo ${q.giorni_fa}gg fa`;
         console.log(`   • @${q.reparto.padEnd(22)} ${stato}`);
       }
       console.log(
@@ -493,6 +516,10 @@ async function sonda() {
     if (fuoriRoster.length) {
       console.log(`\n   ❓ quaderni che non corrispondono a nessun reparto: ${fuoriRoster.join(", ")}`);
     }
+    if (nasciteDaControllare.length) {
+      console.log(`\n   🐣 righe col tag #assunzione contate come LAVORO nel quaderno di un senior (nascita scritta con parole nuove?): ${nasciteDaControllare.join(", ")}`);
+      console.log(`     Se è la nascita, riscrivila con «Nascita del senior …»; se è lavoro vero (per esempio di chi assume), va bene così.`);
+    }
   }
   // Exit 0 sempre (la sonda informa, non blocca il giro).
   process.exit(0);
@@ -503,7 +530,7 @@ function lista() {
   console.log(`\n🔁 Quaderni memoria-squadra (${reparti.length} reparti nel roster):\n`);
   for (const reparto of reparti) {
     const a = analizzaQuaderno(join(SQUADRA_DIR, `${reparto}.md`));
-    const stato = !a.esiste ? "MANCANTE" : a.vuoto ? "VUOTO" : `${a.righe} esiti · ultimo ${a.ultimo}`;
+    const stato = !a.esiste ? "MANCANTE" : a.vuoto ? (a.nascita ? "SOLO NASCITA" : "VUOTO") : `${a.righe} esiti · ultimo ${a.ultimo}`;
     console.log(`  @${reparto.padEnd(22)} ${stato}`);
   }
 }

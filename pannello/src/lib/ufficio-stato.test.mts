@@ -30,6 +30,14 @@ test("chi non ha nessuna traccia resta «mai usato», non finge di lavorare", ()
   assert.equal(stato("dpo", u)?.ultima, null);
 });
 
+test("chi ha nel quaderno solo la riga di nascita resta «mai usato»: nascere non è lavorare", () => {
+  // Dal 9/12/2026 la sonda tiene la nascita fuori da righe_esito e ultimo_esito, e la segna in `nascita`.
+  const quaderni = [{ reparto: "dpo", righe_esito: 0, ultimo_esito: null, nascita: true }];
+  const u = calcolaUfficio({ roster, sala: [], lavori: [], quaderni, aIso, adesso });
+  assert.equal(stato("dpo", u)?.stato, "mai");
+  assert.equal(stato("dpo", u)?.ultima, null, "la data della nascita non compare come ultimo lavoro");
+});
+
 test("PASSO-A Nicola diventa una domanda per Nicola, con la porta giusta", () => {
   const sala = leggiSala(
     "<!-- La squadra scrive qui sotto -->\n- 2026-11-16 01:41 · @operations · PASSO-A · Nicola · card #259: l'ordine del 13/11 è una prova?\n",

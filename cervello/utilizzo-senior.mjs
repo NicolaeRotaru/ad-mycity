@@ -8,7 +8,13 @@
 // non un elenco che cresce.
 //
 // COSA FA (sola lettura di chiusura-loop.json, la sonda che la macchina già scrive a ogni giro):
-//   utilizzo reale (quaderni con ≥1 ESITO), top-consumatori, dormienti, e la lista dei fermi.
+//   utilizzo reale (quaderni con ≥1 ESITO di lavoro), top-consumatori, dormienti, e la lista dei fermi.
+//
+// 9/12/2026 — DUE COSE CHE GONFIAVANO IL NUMERO. ① La riga di nascita di ogni senior nuovo contava
+// come un esito: diceva «con almeno un ESITO: 141 (69%)», i senior con un lavoro vero erano 63 su 201.
+// Adesso la sonda la tiene fuori da `righe_esito` e la segna in `nascita`. ② Il denominatore era 203:
+// dentro c'erano anche i quaderni dell'AD e della supervisione (`deroga`), che non sono senior. Qui si
+// contano solo le schede di .claude/agents.
 //
 // USO:
 //   node cervello/utilizzo-senior.mjs           -> report umano
@@ -39,12 +45,15 @@ try {
   fine({ esito: "illeggibile" });
 }
 
-const quaderni = Array.isArray(j.quaderni) ? j.quaderni : [];
-const totale = Number(j.totale) || quaderni.length || 0;
-// vivo = ha prodotto almeno un ESITO (righe_esito > 0) e non è fermo
+// I senior sono le schede di .claude/agents: l'AD e la supervisione hanno un quaderno ma non sono senior.
+const quaderni = (Array.isArray(j.quaderni) ? j.quaderni : []).filter((q) => !q.deroga);
+const totale = quaderni.length;
+// vivo = ha prodotto almeno un ESITO di lavoro (righe_esito > 0, la nascita non conta) e non è fermo
 const vivi = quaderni.filter((q) => Number(q.righe_esito) > 0 && !q.fermo);
 const conEsito = quaderni.filter((q) => Number(q.righe_esito) > 0);
 const maiEsito = quaderni.filter((q) => !(Number(q.righe_esito) > 0));
+// Dentro i «mai un esito»: quelli che hanno solo la riga di nascita (nati, mai messi al lavoro).
+const soloNascita = maiEsito.filter((q) => q.nascita === true);
 const fermi = quaderni.filter((q) => q.fermo);
 const utilizzo = totale ? conEsito.length / totale : 0;
 
@@ -62,6 +71,7 @@ const report = {
   vivi: vivi.length,
   fermi: fermi.length,
   mai_un_esito: maiEsito.length,
+  solo_nascita: soloNascita.length,
   utilizzo_reale: Number(utilizzo.toFixed(3)),
   top_consumatori: top,
   dormienti_mai_usati: maiEsito.map((q) => q.reparto),
@@ -70,9 +80,9 @@ const report = {
 if (JSON_OUT) fine(report);
 
 console.log("📊 UTILIZZO SENIOR (roster come numero)");
-console.log(`   agenti totali: ${totale}`);
-console.log(`   con almeno un ESITO: ${conEsito.length} (${(utilizzo * 100).toFixed(0)}% del roster)`);
-console.log(`   mai un ESITO (dormienti): ${maiEsito.length}`);
+console.log(`   senior totali: ${totale} (l'AD e la supervisione non sono contati)`);
+console.log(`   con almeno un ESITO di lavoro: ${conEsito.length} (${(utilizzo * 100).toFixed(0)}% del roster)`);
+console.log(`   mai un ESITO di lavoro (dormienti): ${maiEsito.length}, di cui ${soloNascita.length} con la sola riga di nascita`);
 console.log(`   fermi (nessun esito recente): ${fermi.length}`);
 console.log("");
 console.log("🏆 Top consumatori (chi lavora davvero):");
