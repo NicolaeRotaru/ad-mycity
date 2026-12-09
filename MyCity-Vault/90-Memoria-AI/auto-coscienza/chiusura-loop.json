@@ -1,13 +1,13 @@
 {
   "_cosa_e": "🔁 CHIUSURA-LOOP (AR-009): stato di copertura e freschezza dei quaderni memoria-squadra (roster da .claude/agents/). La sonda flagga mancanti/fermi/vuoti così il loop di apprendimento non resta decorativo. Scritto da cervello/chiusura-loop.mjs.",
   "_cosa_NON_prova": "Non prova che un ESITO sia VERO. Conta righe e date: se un reparto scrive «atteso 10 → reale 12» senza aver misurato niente, qui risulta vivo e puntuale. La verità del numero la giudica la calibrazione (che pretende una fonte esterna al quaderno), non questo conteggio.",
-  "aggiornato": "2026-12-09 05:04",
+  "aggiornato": "2026-12-09 18:23",
   "soglia_giorni": 7,
   "totale": 203,
   "mancanti": 0,
   "vuoti": 62,
-  "fermi": 103,
-  "vivi": 100,
+  "fermi": 101,
+  "vivi": 102,
   "reparti_fermi": [
     "accessibility",
     "account-negozi",
@@ -81,7 +81,6 @@
     "onboarding-negozi",
     "operations",
     "partner-management",
-    "people-talent",
     "personalization",
     "platform-infra",
     "pr-stampa",
@@ -110,7 +109,6 @@
     "supporto",
     "sustainability-esg",
     "trust-safety",
-    "ux-designer",
     "supervisione"
   ],
   "quaderni_doppi": [
@@ -194,6 +192,7 @@
       "operatore-automazioni",
       "passaparola-negozianti",
       "pentester",
+      "people-talent",
       "permessi-comunali",
       "prenotazioni",
       "prestampa-tipografia",
@@ -229,12 +228,13 @@
       "turismo-territorio",
       "tutela-consumatori",
       "universita-stage",
+      "ux-designer",
       "vendite",
       "vendite-aziende",
       "visual-merchandiser",
       "whatsapp-business"
     ],
-    "reparti_muti_conteggio": 99,
+    "reparti_muti_conteggio": 101,
     "peer_review": {
       "richieste": 1,
       "con_risposta": 0,
@@ -254,7 +254,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:14",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -302,7 +302,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-08 21:31",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -314,7 +314,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -338,7 +338,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -386,7 +386,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-03 22:39",
-      "giorni_fa": 5,
+      "giorni_fa": 6,
       "vuoto": false,
       "fermo": false
     },
@@ -398,7 +398,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -410,7 +410,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-08 21:31",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -446,7 +446,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -482,7 +482,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -518,7 +518,7 @@
       "righe_esito": 12,
       "righe_archivio": 0,
       "ultimo_esito": "2026-11-13 03:19",
-      "giorni_fa": 26,
+      "giorni_fa": 27,
       "vuoto": false,
       "fermo": true
     },
@@ -530,7 +530,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -554,7 +554,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -566,7 +566,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -602,7 +602,7 @@
       "righe_esito": 122,
       "righe_archivio": 82,
       "ultimo_esito": "2026-12-08 19:30",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -614,7 +614,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-03 22:39",
-      "giorni_fa": 5,
+      "giorni_fa": 6,
       "vuoto": false,
       "fermo": false
     },
@@ -650,7 +650,7 @@
       "righe_esito": 3,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:32",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -710,7 +710,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:14",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -734,7 +734,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -746,7 +746,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -758,7 +758,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-04 18:58",
-      "giorni_fa": 4,
+      "giorni_fa": 5,
       "vuoto": false,
       "fermo": false
     },
@@ -770,7 +770,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -830,7 +830,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:14",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -842,7 +842,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -854,7 +854,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -866,7 +866,7 @@
       "righe_esito": 6,
       "righe_archivio": 0,
       "ultimo_esito": "2026-11-27 23:14",
-      "giorni_fa": 11,
+      "giorni_fa": 12,
       "vuoto": false,
       "fermo": true
     },
@@ -878,7 +878,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -938,7 +938,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -950,7 +950,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -974,7 +974,7 @@
       "righe_esito": 16,
       "righe_archivio": 0,
       "ultimo_esito": "2026-08-13 22:00",
-      "giorni_fa": 117,
+      "giorni_fa": 118,
       "vuoto": false,
       "fermo": true
     },
@@ -986,7 +986,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1010,7 +1010,7 @@
       "righe_esito": 6,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-04 01:02",
-      "giorni_fa": 5,
+      "giorni_fa": 6,
       "vuoto": false,
       "fermo": false
     },
@@ -1034,7 +1034,7 @@
       "righe_esito": 170,
       "righe_archivio": 150,
       "ultimo_esito": "2026-12-02 00:32",
-      "giorni_fa": 7,
+      "giorni_fa": 8,
       "vuoto": false,
       "fermo": true
     },
@@ -1046,7 +1046,7 @@
       "righe_esito": 8,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-08 01:05",
-      "giorni_fa": 1,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1058,7 +1058,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1094,7 +1094,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-09-06 18:59",
-      "giorni_fa": 93,
+      "giorni_fa": 94,
       "vuoto": false,
       "fermo": true
     },
@@ -1106,7 +1106,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1130,7 +1130,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:14",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1142,7 +1142,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-03 22:39",
-      "giorni_fa": 5,
+      "giorni_fa": 6,
       "vuoto": false,
       "fermo": false
     },
@@ -1154,7 +1154,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1166,7 +1166,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1178,7 +1178,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1202,7 +1202,7 @@
       "righe_esito": 2,
       "righe_archivio": 0,
       "ultimo_esito": "2026-07-21 00:57",
-      "giorni_fa": 141,
+      "giorni_fa": 142,
       "vuoto": false,
       "fermo": true
     },
@@ -1214,7 +1214,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:14",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1262,7 +1262,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1274,7 +1274,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1307,10 +1307,10 @@
       "deroga": false,
       "esiste": true,
       "mancante": false,
-      "righe_esito": 198,
+      "righe_esito": 201,
       "righe_archivio": 178,
-      "ultimo_esito": "2026-12-08 15:49",
-      "giorni_fa": 1,
+      "ultimo_esito": "2026-12-09 12:00",
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
@@ -1334,7 +1334,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1346,7 +1346,7 @@
       "righe_esito": 2,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-05 22:07",
-      "giorni_fa": 3,
+      "giorni_fa": 4,
       "vuoto": false,
       "fermo": false
     },
@@ -1382,7 +1382,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1394,7 +1394,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1406,7 +1406,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1442,7 +1442,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-07-20 21:57",
-      "giorni_fa": 141,
+      "giorni_fa": 142,
       "vuoto": false,
       "fermo": true
     },
@@ -1466,7 +1466,7 @@
       "righe_esito": 8,
       "righe_archivio": 0,
       "ultimo_esito": "2026-07-29 21:05",
-      "giorni_fa": 132,
+      "giorni_fa": 133,
       "vuoto": false,
       "fermo": true
     },
@@ -1526,7 +1526,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:10",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1562,7 +1562,7 @@
       "righe_esito": 7,
       "righe_archivio": 0,
       "ultimo_esito": "2026-07-20 04:05",
-      "giorni_fa": 142,
+      "giorni_fa": 143,
       "vuoto": false,
       "fermo": true
     },
@@ -1598,7 +1598,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1634,7 +1634,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1670,7 +1670,7 @@
       "righe_esito": 3,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-05 22:07",
-      "giorni_fa": 3,
+      "giorni_fa": 4,
       "vuoto": false,
       "fermo": false
     },
@@ -1682,7 +1682,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1694,7 +1694,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1706,7 +1706,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1718,7 +1718,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-03 22:39",
-      "giorni_fa": 5,
+      "giorni_fa": 6,
       "vuoto": false,
       "fermo": false
     },
@@ -1778,7 +1778,7 @@
       "righe_esito": 14,
       "righe_archivio": 0,
       "ultimo_esito": "2026-11-16 01:45",
-      "giorni_fa": 23,
+      "giorni_fa": 24,
       "vuoto": false,
       "fermo": true
     },
@@ -1790,7 +1790,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1802,7 +1802,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-07-20 03:26",
-      "giorni_fa": 142,
+      "giorni_fa": 143,
       "vuoto": false,
       "fermo": true
     },
@@ -1814,7 +1814,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-03 22:39",
-      "giorni_fa": 5,
+      "giorni_fa": 6,
       "vuoto": false,
       "fermo": false
     },
@@ -1826,7 +1826,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1835,12 +1835,12 @@
       "deroga": false,
       "esiste": true,
       "mancante": false,
-      "righe_esito": 6,
+      "righe_esito": 7,
       "righe_archivio": 0,
-      "ultimo_esito": "2026-11-28 13:01",
-      "giorni_fa": 11,
+      "ultimo_esito": "2026-12-09 04:08",
+      "giorni_fa": 1,
       "vuoto": false,
-      "fermo": true
+      "fermo": false
     },
     {
       "reparto": "permessi-comunali",
@@ -1850,7 +1850,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1874,7 +1874,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-11-13 01:35",
-      "giorni_fa": 26,
+      "giorni_fa": 27,
       "vuoto": false,
       "fermo": true
     },
@@ -1898,7 +1898,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1910,7 +1910,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1922,7 +1922,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-07 00:33",
-      "giorni_fa": 2,
+      "giorni_fa": 3,
       "vuoto": false,
       "fermo": false
     },
@@ -1946,7 +1946,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1970,7 +1970,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -1982,7 +1982,7 @@
       "righe_esito": 9,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-05 00:05",
-      "giorni_fa": 4,
+      "giorni_fa": 5,
       "vuoto": false,
       "fermo": false
     },
@@ -1994,7 +1994,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2018,7 +2018,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-03 22:39",
-      "giorni_fa": 5,
+      "giorni_fa": 6,
       "vuoto": false,
       "fermo": false
     },
@@ -2030,7 +2030,7 @@
       "righe_esito": 2,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-05 22:07",
-      "giorni_fa": 3,
+      "giorni_fa": 4,
       "vuoto": false,
       "fermo": false
     },
@@ -2054,7 +2054,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2075,10 +2075,10 @@
       "deroga": false,
       "esiste": true,
       "mancante": false,
-      "righe_esito": 78,
+      "righe_esito": 81,
       "righe_archivio": 29,
-      "ultimo_esito": "2026-12-09 04:52",
-      "giorni_fa": 0,
+      "ultimo_esito": "2026-12-09 05:06",
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2102,7 +2102,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2126,7 +2126,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-08 21:31",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2138,7 +2138,7 @@
       "righe_esito": 2,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-05 22:07",
-      "giorni_fa": 3,
+      "giorni_fa": 4,
       "vuoto": false,
       "fermo": false
     },
@@ -2162,7 +2162,7 @@
       "righe_esito": 9,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-04 17:06",
-      "giorni_fa": 4,
+      "giorni_fa": 5,
       "vuoto": false,
       "fermo": false
     },
@@ -2174,7 +2174,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2198,7 +2198,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:14",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2246,7 +2246,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2294,7 +2294,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-11-16 01:45",
-      "giorni_fa": 23,
+      "giorni_fa": 24,
       "vuoto": false,
       "fermo": true
     },
@@ -2306,7 +2306,7 @@
       "righe_esito": 4,
       "righe_archivio": 0,
       "ultimo_esito": "2026-07-19 18:56",
-      "giorni_fa": 142,
+      "giorni_fa": 143,
       "vuoto": false,
       "fermo": true
     },
@@ -2342,7 +2342,7 @@
       "righe_esito": 27,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:09",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2402,7 +2402,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2414,7 +2414,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-08 21:31",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2426,7 +2426,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2438,7 +2438,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2450,7 +2450,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2462,7 +2462,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2486,7 +2486,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2507,10 +2507,10 @@
       "deroga": false,
       "esiste": true,
       "mancante": false,
-      "righe_esito": 303,
+      "righe_esito": 305,
       "righe_archivio": 248,
-      "ultimo_esito": "2026-12-09 02:46",
-      "giorni_fa": 0,
+      "ultimo_esito": "2026-12-09 05:06",
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2522,7 +2522,7 @@
       "righe_esito": 10,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-07 02:15",
-      "giorni_fa": 2,
+      "giorni_fa": 3,
       "vuoto": false,
       "fermo": false
     },
@@ -2534,7 +2534,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2546,7 +2546,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2570,7 +2570,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2582,7 +2582,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2594,7 +2594,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2603,12 +2603,12 @@
       "deroga": false,
       "esiste": true,
       "mancante": false,
-      "righe_esito": 11,
+      "righe_esito": 12,
       "righe_archivio": 0,
-      "ultimo_esito": "2026-08-21",
-      "giorni_fa": 110,
+      "ultimo_esito": "2026-12-09 05:50",
+      "giorni_fa": 1,
       "vuoto": false,
-      "fermo": true
+      "fermo": false
     },
     {
       "reparto": "vendite",
@@ -2630,7 +2630,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 03:12",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2642,7 +2642,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2654,7 +2654,7 @@
       "righe_esito": 1,
       "righe_archivio": 0,
       "ultimo_esito": "2026-12-09 02:59",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2666,7 +2666,7 @@
       "righe_esito": 193,
       "righe_archivio": 154,
       "ultimo_esito": "2026-12-09 03:41",
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -2678,7 +2678,7 @@
       "righe_esito": 4,
       "righe_archivio": 0,
       "ultimo_esito": "2026-07-19 23:23",
-      "giorni_fa": 142,
+      "giorni_fa": 143,
       "vuoto": false,
       "fermo": true
     }

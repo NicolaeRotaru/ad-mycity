@@ -8,7 +8,7 @@
 
 Oggi due righe del foglio dei permessi dicono «puoi lanciare qualunque programma finisca in quella
 cartella», e quella cartella la scrive la macchina stessa.
-Qui sotto c'è l'elenco esplicito che le sostituisce: **153 programmi e 18 script di avvio.**
+Qui sotto c'è l'elenco esplicito che le sostituisce: **155 programmi e 18 script di avvio.**
 
 ## In parole semplici
 
@@ -29,7 +29,7 @@ Non sto dicendo che sia successo. Sto dicendo che oggi nessuno lo impedirebbe.
 ## Cosa cambia per te
 
 Nel foglio `.claude/settings.json`, sostituisci la riga `"Bash(node cervello/*.mjs:*)"` con queste
-153:
+155:
 
 ```json
       "Bash(node cervello/adozione-medicine.mjs:*)",
@@ -97,6 +97,7 @@ Nel foglio `.claude/settings.json`, sostituisci la riga `"Bash(node cervello/*.m
       "Bash(node cervello/istante-cancello.mjs:*)",
       "Bash(node cervello/keyword-owner-check.mjs:*)",
       "Bash(node cervello/kit-visita-check.mjs:*)",
+      "Bash(node cervello/lavori-trovati.mjs:*)",
       "Bash(node cervello/letargo.mjs:*)",
       "Bash(node cervello/lezione-nuova.mjs:*)",
       "Bash(node cervello/macchina-del-tempo.mjs:*)",
@@ -148,6 +149,7 @@ Nel foglio `.claude/settings.json`, sostituisci la riga `"Bash(node cervello/*.m
       "Bash(node cervello/schede-pacchetto.mjs:*)",
       "Bash(node cervello/scorecard-rubrica.mjs:*)",
       "Bash(node cervello/scritture-a-rischio.mjs:*)",
+      "Bash(node cervello/scrivania.mjs:*)",
       "Bash(node cervello/senior-sola-lettura.mjs:*)",
       "Bash(node cervello/sensore-cassa.mjs:*)",
       "Bash(node cervello/sensori-spenti-check.mjs:*)",

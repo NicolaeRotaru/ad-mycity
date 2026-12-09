@@ -43,7 +43,12 @@ export function quandoRoma(d: Date): string {
 // Le emoji dei colori arrivavano nella coda come «Rispetta : …»: si perdevano per strada. In parole reggono.
 const REGOLE =
   "Rispetta i tre colori (verde lo fai, giallo lo fai e avvisi, rosso lo prepari e aspetti la firma): se il compito tocca soldi veri, clienti o negozi reali, o la produzione, si prepara completo e si accoda in AZIONI-IN-ATTESA, senza eseguirlo. " +
-  "Poi rispondi a Nicola in parole semplici: cosa è stato fatto, dove sta il risultato, cosa resta da fare a lui.";
+  "Poi rispondi a Nicola in parole semplici: cosa è stato fatto, dove sta il risultato, cosa resta da fare a lui. " +
+  // La casella «Lavori trovati» legge le righe TROVATO nella risposta: se l'AD riassume il senior, si perdono (collaudo del 9/12).
+  // Il nome davanti serve nelle stanze e nei compiti all'AD: senza, la promessa del seo finiva all'AD (collaudo del 9/12).
+  "Se un senior ha scritto righe «TROVATO: …», «PRESO: …» o «CHIUSO: …», ricopiale tali e quali in fondo alla risposta, una per riga, solo quelle scritte in questo compito e non quelle vecchie della conversazione, col nome del senior dopo i due punti se manca («PRESO: @seo · …», «CHIUSO: @seo · …»): finiscono nella casella «Lavori trovati» dell'ufficio. " +
+  "Qui la memoria non si pubblica: un senior che prende un lavoro promette il giorno con la riga «PRESO: @nome · t-xxxxxx entro AAAA-MM-GG · perché», con un giorno vero da oggi a due mesi, e se sposta la data scrive perché. " +
+  "Quando lo finisce, anche continuando la stessa chat, scrive «CHIUSO: @nome · t-xxxxxx · com'è finita». Scrivi queste righe proprio in questa forma: in un'altra forma possono perdersi, e una data sbagliata si vede nella casella come promessa da riscrivere.";
 
 // Le chat dell'ufficio (Nicola, 8/12/2026: «poter aprire più chat, come Claude»). Una chat è un id che
 // sta scritto dentro la richiesta, prima del compito: niente tabella nuova, la coda resta quella.
@@ -214,6 +219,17 @@ export function leggiCompito(r: {
     risposta,
     chat: chatDi(richiesta),
   };
+}
+
+/**
+ * Il compito come lo legge la caccia ai lavori (lib/ufficio/caccia): il testo INTERO, dove sta il segno del lavoro
+ * affidato, e la risposta grezza, dove stanno le righe TROVATO. leggiCompito taglia il testo a 280 lettere e tiene
+ * la risposta corta solo nell'esito schiacciato su una riga: alla caccia servono intere (collaudo del 9/12/2026).
+ */
+export function compitoPerCaccia(r: Parameters<typeof leggiCompito>[0]): (CompitoUfficio & { testo: string; risposta: string | null }) | null {
+  const c = leggiCompito(r);
+  if (!c) return null;
+  return { ...c, testo: String(r.richiesta ?? ""), risposta: r.risultato ? String(r.risultato) : null };
 }
 
 /**

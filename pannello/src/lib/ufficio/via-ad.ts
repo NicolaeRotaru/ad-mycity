@@ -1,3 +1,4 @@
+import { RE_RIGA_CASELLA, eRigaDellaRete } from "./caccia";
 /**
  * I COMPITI DELL'UFFICIO LI FA L'AD SUL PIANO MAX, PASSANDO DA n8n (Nicola, 8/12/2026: «quella che mi consigli»).
  *
@@ -136,8 +137,32 @@ export function leggiEsito(corpo: unknown): EsitoLetto {
   return { ok: true, id, stato: "errore", risultato: taglia(`L'AD non ha consegnato il compito: ${perche}.${coda}`) };
 }
 
-function taglia(s: string): string {
-  return s.length > MAX_RISPOSTA ? s.slice(0, MAX_RISPOSTA - 1) + "…" : s;
+/** Le righe che la casella «Lavori trovati» rilegge dalla risposta: la stessa forma che legge la caccia. */
+export { RE_RIGA_CASELLA };
+export const RIGHE_RICOPIATE = "Righe per la casella «Lavori trovati», ricopiate dalla risposta tagliata:";
+
+/**
+ * Una risposta troppo lunga si taglia tenendo l'inizio. Le righe TROVATO, PRESO e CHIUSO però stanno in fondo: tagliando
+ * si perdevano proprio quelle (collaudo del 9/12). Si ricopiano dopo il taglio, le più recenti, entro un quarto dello
+ * spazio; una riga che c'era già prima del taglio non fa danno, perché la caccia tiene l'ultima per segno. Si ricopiano
+ * anche le promesse scritte in una forma che il lettore non sa leggere (`eRigaDellaRete`): senza, il taglio le perdeva.
+ */
+export function taglia(s: string): string {
+  if (s.length <= MAX_RISPOSTA) return s;
+  const righe = s.split("\n").filter((r) => RE_RIGA_CASELLA.test(r) || eRigaDellaRete(r)).map((r) => (r.length > 600 ? r.slice(0, 600) : r));
+  const tenute: string[] = [];
+  let spazio = Math.floor(MAX_RISPOSTA / 4);
+  for (const r of righe.reverse()) {
+    if (r.length + 1 > spazio) break;
+    tenute.unshift(r);
+    spazio -= r.length + 1;
+  }
+  const coda = tenute.length ? `\n\n${RIGHE_RICOPIATE}\n${tenute.join("\n")}` : "";
+  // Il taglio non spezza un'emoji a metà: mezzo carattere diventa un punto di domanda sulla pagina.
+  let fine = MAX_RISPOSTA - 1 - coda.length;
+  const ultimo = s.charCodeAt(fine - 1);
+  if (ultimo >= 0xd800 && ultimo <= 0xdbff) fine -= 1;
+  return s.slice(0, fine) + "…" + coda;
 }
 
 /** La nota che sta nella riga mentre l'AD lavora: la pagina la mostra sotto il compito. */

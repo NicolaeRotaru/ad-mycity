@@ -1,0 +1,771 @@
+/**
+ * LA CACCIA AL LAVORO deve trovare solo lavori veri, ognuno col suo senior e il suo perché.
+ *
+ * Esegui:  node --test pannello/src/lib/ufficio-caccia.test.mts
+ *
+ * Ogni caso è «dato → atteso». Se la regola si rompe la prova diventa rossa: un passaggio già raccolto che
+ * torna fra i lavori, un negozio di prova che diventa lavoro, un senior inventato che scrive nel registro,
+ * un lavoro affidato che resta «nuovo», una fonte non letta che passa per «niente da fare».
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { leggiSala } from "./ufficio/stato.ts";
+import { compitoPerCaccia, preparaCompito } from "./ufficio/compito.ts";
+import {
+  cacciaLavori,
+  chiusiNellaRisposta,
+  compitoCaccia,
+  compitoPer,
+  E_DI_PROVA,
+  leggiEntro,
+  leggiRegistro,
+  passaggiNelVuoto,
+  presiNellaRisposta,
+  promesseDellaRisposta,
+  rigaChiuso,
+  rigaPreso,
+  rigaTrovato,
+  segnoDi,
+  trovatiNeiDati,
+  trovatiNellaRisposta,
+  unisciCompiti,
+  type CompitoMinimo,
+  type NegozioSalute,
+} from "./ufficio/caccia.ts";
+
+const QUI = dirname(fileURLToPath(import.meta.url));
+const aIso = (s: string) => s.replace(" ", "T") + ":00Z";
+const adesso = Date.parse("2026-12-09T12:00:00Z");
+const ROSTER = ["seo", "tech", "finanza", "account-negozi", "onboarding-negozi", "customer-success", "operations", "vendite"];
+const roster = new Set(ROSTER);
+
+const compito = (x: Partial<CompitoMinimo>): CompitoMinimo => ({
+  id: "c1",
+  aggiornato: "2026-12-09T10:00:00Z",
+  stato: "fatto",
+  chi: "seo",
+  squadra: false,
+  testo: "fai qualcosa",
+  esito: null,
+  risposta: null,
+  ...x,
+});
+
+test("la riga scritta da un senior si rilegge uguale, col suo segno", () => {
+  const { riga, id } = rigaTrovato({
+    senior: "@seo",
+    titolo: "Completa la scheda Google di Pane Quotidiano",
+    perche: "Sulla scheda Maps mancano orari e foto (vista il 9/12 alle 10:40).",
+    colore: "verde",
+    quando: "2026-12-09 10:41",
+    roster,
+  });
+  assert.match(riga, /^- 2026-12-09 10:41 · @seo · TROVATO · verde · Completa la scheda/);
+  assert.equal(id, segnoDi("seo", "Completa la scheda Google di Pane Quotidiano"));
+  const { trovati } = leggiRegistro(`intestazione\n\n${riga}\n`, roster, aIso);
+  assert.equal(trovati.length, 1);
+  assert.deepEqual(
+    { id: trovati[0].id, senior: trovati[0].senior, colore: trovati[0].colore, titolo: trovati[0].titolo },
+    { id, senior: "seo", colore: "verde", titolo: "Completa la scheda Google di Pane Quotidiano" },
+  );
+  assert.match(trovati[0].perche, /mancano orari e foto/);
+});
+
+test("il registro rifiuta un senior inventato, un colore sbagliato, un titolo con sigle e un lavoro senza prova", () => {
+  const base = { senior: "seo", titolo: "Completa la scheda Google", perche: "mancano orari e foto, vista il 9/12", colore: "giallo", quando: "2026-12-09 10:41", roster };
+  assert.throws(() => rigaTrovato({ ...base, senior: "mago-merlino" }), /non è nella squadra/);
+  assert.throws(() => rigaTrovato({ ...base, colore: "blu" }), /colore/);
+  assert.throws(() => rigaTrovato({ ...base, titolo: "Ripara AR-1234 subito" }), /a voce/);
+  assert.throws(() => rigaTrovato({ ...base, perche: "perché sì" }), /perché/);
+  // Un «·» nel testo non deve creare colonne false: si sostituisce.
+  const { riga } = rigaTrovato({ ...base, titolo: "Completa la scheda · Google" });
+  assert.equal(riga.split(" · ").length, 6);
+});
+
+test("una chiusura nel registro chiude il lavoro, e il resto resta nuovo", () => {
+  const a = rigaTrovato({ senior: "seo", titolo: "Completa la scheda Google", perche: "mancano orari e foto, vista il 9/12", colore: "giallo", quando: "2026-12-08 10:00", roster });
+  const b = rigaTrovato({ senior: "tech", titolo: "Togli la pagina rotta del carrello", perche: "risponde 500 dal 7/12, visto nei log", colore: "rosso", quando: "2026-12-08 11:00", roster });
+  const chiuso = rigaChiuso({ senior: "seo", id: a.id, esito: "fatto: orari e 5 foto caricati", quando: "2026-12-09 09:00" });
+  const c = cacciaLavori({ roster: ROSTER, registro: [a.riga, b.riga, chiuso].join("\n"), sala: [], compiti: [], marketplace: null, aIso, adesso });
+  const perId = new Map(c.lavori.map((l) => [l.id, l]));
+  assert.equal(perId.get(a.id)?.stato, "chiuso");
+  assert.match(perId.get(a.id)?.esito ?? "", /5 foto/);
+  assert.equal(perId.get(b.id)?.stato, "nuovo");
+  // Il nuovo e rosso viene prima del chiuso.
+  assert.equal(c.lavori[0].id, b.id);
+  assert.equal(c.conteggi.nuovi, 1);
+  assert.equal(c.conteggi.chiusi, 1);
+  assert.throws(() => rigaChiuso({ senior: "seo", id: "t-12", esito: "fatto", quando: "2026-12-09 09:00" }), /segno/);
+});
+
+test("le righe TROVATO nella risposta di un compito diventano lavori del senior che ha risposto", () => {
+  const c = compito({
+    risposta:
+      "✅ FATTO: scheda pronta\n🔎 TROVATO: giallo · Aggiungi gli orari di Natale sulla scheda di Pane Quotidiano — il 24 e il 31/12 chiude alle 13, la scheda dice 19\n" +
+      "- TROVATO: @tech · rosso · Ripara il link rotto della vetrina — risponde 404 da ieri, provato alle 9:10\n" +
+      "TROVATO: niente altro\nTROVATO: corto",
+  });
+  const t = trovatiNellaRisposta(c, roster);
+  assert.equal(t.length, 2);
+  assert.deepEqual(
+    t.map((x) => [x.senior, x.colore, x.titolo]),
+    [
+      ["seo", "giallo", "Aggiungi gli orari di Natale sulla scheda di Pane Quotidiano"],
+      ["tech", "rosso", "Ripara il link rotto della vetrina"],
+    ],
+  );
+  assert.match(t[0].perche, /chiude alle 13/);
+  // Un compito dato a una stanza intera: senza @senior il lavoro va all'AD, che sceglie lui.
+  const s = trovatiNellaRisposta(compito({ squadra: true, chi: "Vendite", risposta: "TROVATO: verde · Prepara il giro dei forni — 3 forni a 200 metri" }), roster);
+  assert.equal(s[0].senior, "AD");
+});
+
+test("un passaggio a un collega che non si è più fatto vivo è un lavoro trovato; uno raccolto no", () => {
+  const sala = leggiSala(
+    [
+      "- 2026-12-01 10:00 · @seo · PASSO-A · @tech · sistemare il titolo della home, troppo lungo per Google",
+      "- 2026-12-02 10:00 · @finanza · PASSO-A · @vendite · il conto del forno è pronto, portalo alla visita",
+      "- 2026-12-03 09:00 · @vendite · FACCIO · preparo la visita al forno",
+      "- 2026-12-04 10:00 · @operations · PASSO-A · Nicola · l'ordine del 13/11 è una prova?",
+      "- 2026-12-05 10:00 · @seo · RIVEDI · @finanza — controlla i numeri del preventivo, cita anche @tech",
+      "- 2026-10-01 10:00 · @seo · PASSO-A · @customer-success · troppo vecchio, è storia",
+    ].join("\n"),
+    "cartellino",
+  );
+  const p = passaggiNelVuoto(sala, roster, aIso, adesso);
+  const coppie = p.map((x) => `${x.da}→${x.a}`).sort();
+  // vendite ha scritto dopo il passaggio di finanza: raccolto. Nicola non è un collega. Il @tech citato nel testo
+  // della RIVEDI non è il destinatario. Il passaggio di ottobre è oltre i 34 giorni.
+  assert.deepEqual(coppie, ["seo→finanza", "seo→tech"]);
+  const tech = p.find((x) => x.a === "tech")!;
+  assert.equal(tech.testo, "sistemare il titolo della home, troppo lungo per Google");
+  const c = cacciaLavori({ roster: ROSTER, registro: "", sala, compiti: [], marketplace: null, aIso, adesso });
+  const l = c.lavori.find((x) => x.senior === "tech")!;
+  assert.equal(l.fonte, "passaggio");
+  assert.equal(l.da, "seo");
+  assert.match(l.titolo, /Raccogli il lavoro che ti ha passato seo/);
+  assert.match(l.perche, /1\/12.*troppo lungo per Google/);
+});
+
+test("i dati del marketplace diventano un lavoro per famiglia, col senior giusto, senza i negozi di prova", () => {
+  const n = (x: Partial<NegozioSalute>): NegozioSalute => ({ nome: "X", stato: "verde", motivo: "attivo", ultimo_ordine_giorni: 1, ordini_30g: 3, trend_pct: 0, recensione_media: 0, ...x });
+  const negozi = [
+    n({ nome: "Pane Quotidiano", stato: "rosso", motivo: "fermo da 20g", ultimo_ordine_giorni: 20 }),
+    n({ nome: "La Ragazzetta", stato: "rosso", motivo: "mai un ordine", ultimo_ordine_giorni: null, ordini_30g: 0 }),
+    n({ nome: "PROVA - Raquel Cafè", stato: "rosso", motivo: "mai un ordine", ultimo_ordine_giorni: null, ordini_30g: 0 }),
+    n({ nome: "Fiori di Maria", stato: "giallo", motivo: "ordini −50% vs mese prima", trend_pct: -50 }),
+    n({ nome: "Bottega Verde", recensione_media: 2.8 }),
+    n({ nome: "Sano", stato: "verde" }),
+  ];
+  const d = trovatiNeiDati({ negozi, scorteZero: [{ nome: "Tortelli di zucca" }] });
+  assert.deepEqual(
+    d.map((x) => [x.senior, x.colore]),
+    [
+      ["account-negozi", "giallo"],
+      ["onboarding-negozi", "giallo"],
+      ["account-negozi", "giallo"],
+      ["customer-success", "giallo"],
+      ["operations", "verde"],
+    ],
+  );
+  assert.match(d[0].titolo, /Pane Quotidiano, fermo da 20 giorni/);
+  assert.match(d[1].titolo, /Porta La Ragazzetta al suo primo ordine/);
+  assert.ok(!d.some((x) => /Raquel/.test(x.perche)), "un negozio di prova non è lavoro");
+  // Se cambiano i negozi coinvolti, cambia il segno: è un lavoro nuovo.
+  const d2 = trovatiNeiDati({ negozi: [...negozi, n({ nome: "Forno Nuovo", stato: "rosso", motivo: "mai un ordine", ultimo_ordine_giorni: null })], scorteZero: [] });
+  assert.notEqual(d2.find((x) => x.senior === "onboarding-negozi")!.id, d[1].id);
+  assert.match(d2.find((x) => x.senior === "onboarding-negozi")!.titolo, /i 2 negozi/);
+  // Nessun dato, nessun lavoro.
+  assert.deepEqual(trovatiNeiDati({ negozi: [], scorteZero: [] }), []);
+});
+
+test("un lavoro affidato dall'ufficio porta il segno: affidato mentre gira, fatto quando finisce", () => {
+  const a = rigaTrovato({ senior: "seo", titolo: "Completa la scheda Google", perche: "mancano orari e foto, vista il 9/12", colore: "giallo", quando: "2026-12-08 10:00", roster });
+  const base = { roster: ROSTER, registro: a.riga, sala: [], marketplace: null, aIso, adesso };
+  const l0 = cacciaLavori({ ...base, compiti: [] }).lavori[0];
+  assert.equal(l0.stato, "nuovo");
+  assert.ok(l0.compito.includes(`(lavoro trovato ${a.id})`), "il testo da affidare porta il segno");
+  const inCorso = compito({ testo: l0.compito, stato: "in_corso", aggiornato: "2026-12-09T09:00:00Z" });
+  assert.equal(cacciaLavori({ ...base, compiti: [inCorso] }).lavori[0].stato, "affidato");
+  const finito = compito({ id: "c2", testo: l0.compito, stato: "fatto", esito: "fatto: orari caricati", aggiornato: "2026-12-09T11:00:00Z" });
+  const l2 = cacciaLavori({ ...base, compiti: [inCorso, finito] }).lavori[0];
+  assert.equal(l2.stato, "fatto");
+  assert.equal(l2.esito, "fatto: orari caricati");
+  // Un compito annullato non lo tiene «affidato»: torna nuovo.
+  assert.equal(cacciaLavori({ ...base, compiti: [compito({ testo: l0.compito, stato: "annullato" })] }).lavori[0].stato, "nuovo");
+});
+
+test("lo stesso lavoro trovato due volte non si doppia", () => {
+  const a = rigaTrovato({ senior: "seo", titolo: "Completa la scheda Google", perche: "mancano orari e foto, vista il 9/12", colore: "giallo", quando: "2026-12-08 10:00", roster });
+  const c = compito({ risposta: "TROVATO: giallo · Completa la scheda Google — mancano ancora gli orari" });
+  const r = cacciaLavori({ roster: ROSTER, registro: a.riga, sala: [], compiti: [c], marketplace: null, aIso, adesso });
+  assert.equal(r.lavori.length, 1);
+  assert.equal(r.lavori[0].fonte, "senior", "resta la prima volta che è stato visto");
+});
+
+test("una fonte non letta resta «non letta», non diventa «niente da fare»", () => {
+  const r = cacciaLavori({ roster: ROSTER, registro: null, sala: null, compiti: null, marketplace: null, aIso, adesso });
+  assert.deepEqual(r.fonti, { registro: null, sala: null, compiti: null, marketplace: null });
+  const v = cacciaLavori({ roster: ROSTER, registro: "", sala: [], compiti: [], marketplace: { negozi: [], scorteZero: [] }, aIso, adesso });
+  assert.deepEqual(v.fonti, { registro: true, sala: true, compiti: true, marketplace: true });
+  assert.equal(v.lavori.length, 0);
+});
+
+test("il compito di caccia chiede righe TROVATO che il lettore sa rileggere", () => {
+  const testo = compitoCaccia("seo");
+  assert.match(testo, /TROVATO: giallo · /);
+  // L'esempio del compito, scritto come risposta, si rilegge davvero.
+  const esempio = testo.match(/«(TROVATO: [^»]+)»/)![1];
+  const t = trovatiNellaRisposta(compito({ risposta: esempio }), roster);
+  assert.equal(t.length, 1);
+  assert.equal(t[0].colore, "giallo");
+  assert.match(compitoCaccia("AD"), /@seo · verde/);
+  // Il segno sta in testa: il lettore della coda taglia il testo a 280 lettere.
+  assert.match(compitoPer({ id: "t-abcdef", titolo: "Fai X", perche: "Y", da: null, fonte: "senior", senior: "seo" }), /^\(lavoro trovato t-abcdef\) /);
+});
+
+test("la Carta del Dipendente insegna a chiudere con la riga TROVATO che il lettore sa rileggere", () => {
+  // La riga del formato di chiusura sta in ogni mansionario: se cambia forma, il lettore smette di vederla.
+  const carta = readFileSync(join(QUI, "../../../.claude/agents/seo.md"), "utf8");
+  const riga = carta.split("\n").find((r) => r.includes("TROVATO:"));
+  assert.ok(riga, "la Carta del seo non ha la riga TROVATO nel formato di chiusura");
+  const esempio = riga!.replace(/<colore>/, "verde").replace(/<[^>]+>/g, "Completa la scheda Google di Pane Quotidiano").replace(/\(.*$/, "");
+  const t = trovatiNellaRisposta(compito({ risposta: esempio }), roster);
+  assert.equal(t.length, 1, `la riga della Carta non si rilegge: «${esempio}»`);
+});
+
+test("ogni senior della squadra ha la caccia, la riga TROVATO, la scrivania e la parola data nella sua Carta", () => {
+  // Un senior nuovo nasce copiando un mansionario: se la copia è di prima del 9/12, non cerca lavoro da solo.
+  const cartella = join(QUI, "../../../.claude/agents");
+  const senza: string[] = [];
+  const nomi = readdirSync(cartella).filter((f) => f.endsWith(".md"));
+  for (const f of nomi) {
+    const t = readFileSync(join(cartella, f), "utf8");
+    const caccia = (t.match(/node cervello\/lavori-trovati\.mjs trova/g) ?? []).length;
+    const riga = (t.match(/^ {2}🔎 TROVATO:/gm) ?? []).length;
+    // E la scrivania, con la parola data (9/12): il rituale che apre la giornata di un senior vero.
+    const scrivania = (t.match(/node cervello\/scrivania\.mjs <tuo-nome>/g) ?? []).length;
+    const promessa = (t.match(/node cervello\/lavori-trovati\.mjs prendo <t-id> --entro/g) ?? []).length;
+    // E la promessa e la chiusura scritte nella risposta, per i compiti dell'ufficio dove la memoria non si pubblica
+    // (collaudi del 9/12): col nome davanti, che nelle stanze decide di chi è la promessa.
+    const presoInRisposta = (t.match(/«PRESO: @<tuo-nome> · t-xxxxxx entro AAAA-MM-GG · perché», con un giorno vero da oggi a due mesi/g) ?? []).length;
+    const chiusoInRisposta = (t.match(/«CHIUSO: @<tuo-nome> · t-xxxxxx · com'è finita»/g) ?? []).length;
+    if (caccia !== 1 || riga !== 1 || scrivania !== 1 || promessa !== 1 || presoInRisposta !== 1 || chiusoInRisposta !== 1)
+      senza.push(`${f} (caccia ${caccia}, riga ${riga}, scrivania ${scrivania}, promessa ${promessa}, PRESO ${presoInRisposta}, CHIUSO ${chiusoInRisposta})`);
+  }
+  assert.ok(nomi.length >= 100, `la squadra ha solo ${nomi.length} mansionari: la cartella è quella giusta?`);
+  assert.deepEqual(senza, [], `senior senza la caccia al lavoro: ${senza.join(", ")}`);
+});
+
+// ─── Le prove del collaudo del 9/12: le strade vere, passando dal lettore della coda ───
+
+const SQUADRA = { stanze: [{ titolo: "Crescita", membri: ROSTER.map((nome) => ({ nome })) }] };
+/** La riga della coda come la scrive il Pannello e la rilegge la rotta: preparaCompito → riga → compitoPerCaccia. */
+function rigaDellaCoda(senior: string, testo: string, x: { stato?: string; risultato?: string | null; aggiornato?: string } = {}): CompitoMinimo {
+  const pronto = preparaCompito({ senior, testo }, SQUADRA, new Date("2026-12-09T09:00:00Z"));
+  assert.ok(pronto.ok, "il compito di prova non è partito");
+  const quando = x.aggiornato ?? "2026-12-09T09:30:00Z";
+  const c = compitoPerCaccia({ id: "r1", created_at: "2026-12-09T09:00:00Z", updated_at: quando, stato: x.stato ?? "in_attesa", richiesta: pronto.richiesta, risultato: x.risultato ?? null });
+  assert.ok(c, "la riga non si rilegge come compito dell'ufficio");
+  return c!;
+}
+
+test("un lavoro lungo affidato dall'ufficio risulta affidato, anche passando dal lettore vero della coda", () => {
+  const perche = "Voto medio delle recensioni sotto 3,5 su 5: Pane Quotidiano (3,2), Bottega Rossi (3,1), Fiori di Lu (3,4). Il dato è del 9/12, letto dal marketplace.";
+  const a = rigaTrovato({ senior: "customer-success", titolo: "Recupera i clienti scontenti di tre negozi del centro", perche, colore: "giallo", quando: "2026-12-08 10:00", roster });
+  const base = { roster: ROSTER, registro: a.riga, sala: [], marketplace: null, aIso, adesso };
+  const l0 = cacciaLavori({ ...base, compiti: [] }).lavori[0];
+  assert.ok(l0.compito.length > 280, "la prova deve usare un testo più lungo del taglio del lettore");
+  // Appena mandato il compito è «in_attesa»: già lì non si deve poter affidare una seconda volta.
+  assert.equal(cacciaLavori({ ...base, compiti: [rigaDellaCoda("customer-success", l0.compito)] }).lavori[0].stato, "affidato");
+  assert.equal(cacciaLavori({ ...base, compiti: [rigaDellaCoda("customer-success", l0.compito, { stato: "in_corso" })] }).lavori[0].stato, "affidato");
+});
+
+test("una risposta corta con due righe TROVATO dà due lavori, anche passando dal lettore vero della coda", () => {
+  const risultato = "TROVATO: giallo · Chiama il fornaio per confermare l'ordine — ordine fermo da 3 giorni nel database\nTROVATO: verde · Aggiorna gli orari di Natale sulla vetrina — mancano dal 1/12, visti oggi\nChi ci ha lavorato: seo";
+  assert.ok(risultato.length < 400, "la prova deve usare una risposta sotto i 400 caratteri");
+  const c = rigaDellaCoda("seo", "cerca lavoro", { stato: "fatto", risultato });
+  const t = trovatiNellaRisposta(c, roster);
+  assert.equal(t.length, 2);
+  assert.deepEqual(t.map((x) => x.colore), ["giallo", "verde"]);
+  assert.ok(!t[0].perche.includes("TROVATO"), "le due righe non si fondono");
+});
+
+test("un lavoro chiuso e poi ritrovato si riapre", () => {
+  const a = rigaTrovato({ senior: "seo", titolo: "Rispondi alle recensioni nuove", perche: "3 recensioni senza risposta su Google, viste l'1/12", colore: "verde", quando: "2026-12-01 10:00", roster });
+  const chiuso = rigaChiuso({ senior: "seo", id: a.id, esito: "fatto: risposte scritte", quando: "2026-12-02 10:00" });
+  const b = rigaTrovato({ senior: "seo", titolo: "Rispondi alle recensioni nuove", perche: "2 recensioni nuove senza risposta, viste l'8/12", colore: "verde", quando: "2026-12-08 10:00", roster });
+  assert.equal(a.id, b.id, "stesso lavoro, stesso segno");
+  const solo = cacciaLavori({ roster: ROSTER, registro: [a.riga, chiuso].join("\n"), sala: [], compiti: [], marketplace: null, aIso, adesso });
+  assert.equal(solo.lavori[0].stato, "chiuso");
+  const r = cacciaLavori({ roster: ROSTER, registro: [a.riga, chiuso, b.riga].join("\n"), sala: [], compiti: [], marketplace: null, aIso, adesso });
+  assert.equal(r.lavori[0].stato, "nuovo");
+  assert.equal(Date.parse(r.lavori[0].quando), Date.parse(aIso("2026-12-08 10:00")), "è trovato da quando è ricomparso");
+  assert.match(r.lavori[0].perche, /2 recensioni nuove/, "il perché è quello nuovo, non quello già chiuso");
+  // Tutto nello stesso minuto (trova, chiudi, ritrova dal programma): vale l'ordine delle righe.
+  const svelto = rigaChiuso({ senior: "seo", id: a.id, esito: "fatto", quando: "2026-12-01 10:00" });
+  assert.equal(cacciaLavori({ roster: ROSTER, registro: [a.riga, svelto, a.riga].join("\n"), sala: [], compiti: [], marketplace: null, aIso, adesso }).lavori[0].stato, "nuovo");
+  assert.equal(cacciaLavori({ roster: ROSTER, registro: [a.riga, svelto].join("\n"), sala: [], compiti: [], marketplace: null, aIso, adesso }).lavori[0].stato, "chiuso");
+  // Il compito che lo aveva fatto PRIMA della chiusura non lo segna «fatto» di nuovo.
+  const vecchio = compito({ testo: compitoPer({ ...r.lavori[0] }), stato: "fatto", esito: "fatto", aggiornato: "2026-12-01T18:00:00Z" });
+  assert.equal(cacciaLavori({ roster: ROSTER, registro: [a.riga, chiuso, b.riga].join("\n"), sala: [], compiti: [vecchio], marketplace: null, aIso, adesso }).lavori[0].stato, "nuovo");
+});
+
+test("un negozio di prova resta fuori anche quando la parola è in fondo al nome", () => {
+  for (const n of ["PROVA - Raquel Cafè", "Panificio Demo", "Bar Test", "negozio (prova)"]) assert.ok(E_DI_PROVA(n), n);
+  for (const n of ["Testoni Pasticceria", "Improvviso Bistrot", "Pane Quotidiano", "Demolizioni Rossi"]) assert.ok(!E_DI_PROVA(n), n);
+});
+
+test("le righe TROVATO si leggono in tutte le forme vere, e «niente» non è un lavoro", () => {
+  const leggi = (risposta: string) => trovatiNellaRisposta(compito({ risposta }), roster);
+  for (const r of ["🔎 TROVATO: «niente»", "TROVATO: (niente)", 'TROVATO: "niente"', "TROVATO: non ho trovato niente che valga", "TROVATO: niente — il campo è in ordine"]) assert.equal(leggi(r).length, 0, r);
+  const numerata = leggi("1. TROVATO: giallo · Chiama il fornaio per l'ordine — fermo da 3 giorni nel database");
+  assert.equal(numerata.length, 1, "la riga numerata si legge");
+  const emoji = leggi("TROVATO: 🟡 giallo · Chiama il fornaio per l'ordine — fermo da 3 giorni nel database");
+  assert.equal(emoji[0].colore, "giallo");
+  assert.ok(!/giallo|🟡/.test(emoji[0].titolo), `il colore non resta nel titolo: «${emoji[0].titolo}»`);
+  // Senza colore è giallo; senza perché non è un lavoro trovato (le stesse soglie del registro).
+  assert.equal(leggi("TROVATO: Chiama il fornaio per l'ordine — fermo da 3 giorni nel database")[0].colore, "giallo");
+  assert.equal(leggi("TROVATO: verde · Chiama il fornaio per l'ordine").length, 0);
+  // Un @nome fuori squadra non diventa un senior: il lavoro resta a chi ha risposto.
+  assert.equal(leggi("TROVATO: @mago · verde · Chiama il fornaio per l'ordine — fermo da 3 giorni nel database")[0].senior, "seo");
+});
+
+test("il registro rifiuta i percorsi nel titolo, anche di script e pagine", () => {
+  for (const titolo of ["Sistema cervello/giro.sh che si ferma", "Rifai la pagina /negozi/pane del sito", "Apri https://mycity.it per vedere"])
+    assert.throws(() => rigaTrovato({ senior: "seo", titolo, perche: "visto il 9/12 nei log del sito", colore: "verde", quando: "2026-12-09 10:00", roster }), /a voce/, titolo);
+});
+
+test("i conti per colore contano solo i lavori da affidare, e un passaggio a se stessi o nel futuro non conta", () => {
+  const a = rigaTrovato({ senior: "seo", titolo: "Completa la scheda Google", perche: "mancano orari e foto, vista il 9/12", colore: "rosso", quando: "2026-12-08 10:00", roster });
+  const chiuso = rigaChiuso({ senior: "seo", id: a.id, esito: "fatto", quando: "2026-12-09 09:00" });
+  const r = cacciaLavori({ roster: ROSTER, registro: [a.riga, chiuso].join("\n"), sala: [], compiti: [], marketplace: null, aIso, adesso });
+  assert.deepEqual(r.conteggi.perColore, { rosso: 0, giallo: 0, verde: 0 });
+  const sala = leggiSala(
+    ["- 2026-12-05 10:00 · @seo · PASSO-A · @seo · promemoria per me stesso", "- 2026-12-20 10:00 · @seo · PASSO-A · @tech · scritto con la data sbagliata"].join("\n"),
+    "cartellino",
+  );
+  assert.equal(passaggiNelVuoto(sala, roster, aIso, adesso).length, 0);
+});
+
+// ─── Le prove del secondo collaudo (9/12) ───
+
+test("i compiti per un senior, per l'AD e per una stanza chiedono di ricopiare le righe TROVATO e PRESO", () => {
+  const stanza = SQUADRA.stanze[0].titolo;
+  for (const corpo of [{ senior: "seo", testo: "guarda le schede" }, { senior: "AD", testo: "guarda le schede" }, { stanza, testo: "guarda le schede" }]) {
+    const p = preparaCompito(corpo, SQUADRA, new Date("2026-12-09T09:00:00Z"));
+    assert.ok(p.ok, `il compito ${JSON.stringify(corpo)} non è partito`);
+    assert.match(p.richiesta, /«TROVATO: …», «PRESO: …» o «CHIUSO: …», ricopiale tali e quali/, JSON.stringify(corpo));
+    assert.match(p.richiesta, /col nome del senior dopo i due punti se manca/, JSON.stringify(corpo));
+    assert.match(p.richiesta, /«CHIUSO: @seo · …»/, JSON.stringify(corpo));
+    assert.match(p.richiesta, /PRESO: @nome · t-xxxxxx entro AAAA-MM-GG · perché», con un giorno vero da oggi a due mesi/, JSON.stringify(corpo));
+    assert.match(p.richiesta, /CHIUSO: @nome · t-xxxxxx · com'è finita/, JSON.stringify(corpo));
+  }
+});
+
+test("una promessa scritta nella risposta di un compito arriva nella casella, con le regole del comando", () => {
+  const t = rigaTrovato({ senior: "seo", titolo: "Completa la scheda Google del forno", perche: "visto il 1/12 sui dati veri, 3 casi", colore: "giallo", quando: "2026-12-01 10:00", roster });
+  const risposta = (r: string, x: Partial<CompitoMinimo> = {}) => compito({ id: "c9", aggiornato: "2026-12-08T10:00:00Z", testo: "cerca lavoro", risposta: r, ...x });
+  const giro = (c: CompitoMinimo) => cacciaLavori({ roster: ROSTER, registro: t.riga, sala: [], compiti: [c], marketplace: null, aIso, adesso }).lavori[0];
+  const l = giro(risposta(`Fatto il giro.\nPRESO: ${t.id} entro 2026-12-20 · aspetto le foto del forno`));
+  assert.equal(l.stato, "preso");
+  assert.deepEqual([l.promessa?.entro, l.promessa?.chi, l.promessa?.motivo], ["2026-12-20", "seo", "aspetto le foto del forno"]);
+  // Anche in grassetto, numerata o con il nome davanti.
+  assert.equal(presiNellaRisposta(risposta(`1. **PRESO:** @seo · ${t.id} · entro 2026-12-20`), roster).length, 1);
+  // Le regole di `prendo`, contate dal giorno della risposta (8/12): passato, oltre 60 giorni, giorno inesistente, segno sbagliato.
+  for (const r of [`PRESO: ${t.id} entro 2026-12-07`, `PRESO: ${t.id} entro 2027-02-07`, `PRESO: ${t.id} entro 2026-02-30`, "PRESO: t-12 entro 2026-12-20", "PRESO: t-xxxxxx entro AAAA-MM-GG · perché"])
+    assert.equal(presiNellaRisposta(risposta(r), roster).length, 0, r);
+  // Un compito affidato (porta il segno) che risponde «PRESO» ha preso il lavoro, non l'ha fatto.
+  const affidato = giro(risposta(`PRESO: ${t.id} entro 2026-12-20 · serve la foto`, { testo: compitoPer({ ...t, senior: "seo", titolo: "Completa la scheda Google del forno", perche: "x", da: null, fonte: "senior" }) }));
+  assert.equal(affidato.stato, "preso");
+  // Senza la riga PRESO, lo stesso compito finito resta «fatto».
+  assert.equal(giro(risposta("Fatto, scheda completata.", { testo: compitoPer({ id: t.id, senior: "seo", titolo: "Completa la scheda Google del forno", perche: "x", da: null, fonte: "senior" }) })).stato, "fatto");
+  // E passa dal lettore vero della coda.
+  const vero = rigaDellaCoda("seo", "guarda le schede", { stato: "fatto", risultato: `Ecco.\nPRESO: ${t.id} entro 2026-12-20 · aspetto le foto`, aggiornato: "2026-12-09T09:30:00Z" });
+  assert.equal(presiNellaRisposta(vero, roster)[0]?.entro, "2026-12-20");
+  assert.ok(rigaPreso, "il comando e la risposta usano le stesse regole");
+});
+
+test("«nessuna novità», «nessun nuovo lavoro» e la riga modello ricopiata non sono lavori", () => {
+  const r = [
+    "TROVATO: nessuna novità — oggi i numeri del mio campo sono fermi come ieri",
+    "TROVATO: Nessun nuovo lavoro — ho guardato le sentinelle e sono tutte verdi",
+    "  🔎 TROVATO: <colore> · <un lavoro che hai visto da fare e nessuno ti ha chiesto, con un verbo> — <perché, con un numero e la fonte> (una riga per lavoro, oppure «niente»)",
+  ].join("\n");
+  assert.deepEqual(trovatiNellaRisposta(compito({ risposta: r }), roster), []);
+});
+
+test("oltre i 15 prodotti elencati, il conto delle scorte a zero viene dal totale", () => {
+  const scorteZero = Array.from({ length: 15 }, (_, i) => ({ nome: `Prodotto ${i + 1}` }));
+  const d = trovatiNeiDati({ negozi: [], scorteZero, scorteTotale: 22 });
+  const s = d.find((x) => /scort|finit|magazzino/i.test(x.titolo + x.perche));
+  assert.ok(s, "nessun lavoro sulle scorte");
+  assert.match(s!.titolo + " " + s!.perche, /22/);
+  assert.match(s!.perche, /e altri 17\./, "5 nomi mostrati su 22");
+});
+
+test("una riga del registro senza colore è gialla", () => {
+  const r = leggiRegistro("- 2026-12-01 10:00 · @seo · TROVATO · Completa la scheda Google del forno — visto il 1/12 sui dati veri, 3 casi", roster, aIso);
+  assert.equal(r.trovati[0]?.colore, "giallo");
+});
+
+// ─── Le prove del terzo collaudo (9/12): le promesse scritte dentro i compiti ───
+
+const T = rigaTrovato({ senior: "seo", titolo: "Completa la scheda Google del forno", perche: "visto il 2/12 sui dati veri, 3 campi vuoti", colore: "giallo", quando: "2026-12-02 10:00", roster });
+const AFFIDO = compitoPer({ id: T.id, senior: "seo", titolo: "Completa la scheda Google del forno", perche: "x", da: null, fonte: "senior" });
+/** Un compito partito `creato`, finito mezz'ora dopo, con la risposta `r`. */
+const nelCompito = (id: string, creato: string, r: string, x: Partial<CompitoMinimo> = {}) =>
+  compito({ id, creato, aggiornato: new Date(Date.parse(creato) + 30 * 60_000).toISOString(), testo: "cerca lavoro", risposta: r, ...x });
+const giroDel = (compiti: CompitoMinimo[], quando = adesso, registro = T.riga) =>
+  cacciaLavori({ roster: ROSTER, registro, sala: [], compiti, marketplace: null, aIso, adesso: quando });
+
+test("la data della riga PRESO si legge come la scrive una persona: «entro il», 20/12, «20 dicembre», e l'anno dopo", () => {
+  const oggi = "2026-12-08";
+  const casi: [string, string | null][] = [
+    ["t-6f152d entro 2026-12-20 · aspetto le foto", "2026-12-20"],
+    ["t-6f152d entro il 2026-12-20 · aspetto le foto", "2026-12-20"],
+    ["t-6f152d entro: 20/12", "2026-12-20"],
+    ["t-6f152d entro il 20/12/2026", "2026-12-20"],
+    ["t-6f152d entro 20/12/26", "2026-12-20"],
+    ["t-6f152d entro il 20 dicembre", "2026-12-20"],
+    ["t-6f152d entro il 5 gennaio · dopo le feste", "2027-01-05"],
+    ["t-6f152d entro 5/1", "2027-01-05"],
+    ["t-6f152d entro 30/02", null],
+    ["t-6f152d entro domani", null],
+  ];
+  for (const [r, atteso] of casi) assert.equal(leggiEntro(r, oggi).entro, atteso, r);
+  assert.deepEqual(leggiEntro("t-6f152d · aspetto le foto", oggi), { entro: null, scritto: null });
+  assert.equal(leggiEntro("t-6f152d entro domani · x", oggi).scritto, "domani");
+  // Un giorno di novembre scritto a dicembre è passato, non «l'anno prossimo»: oltre i 60 giorni resta quest'anno.
+  assert.equal(leggiEntro("t-6f152d entro 5/11", oggi).entro, "2026-11-05");
+});
+
+test("una riga PRESO col segno non porta mai il lavoro affidato a «fatto», anche quando la sua data non vale", () => {
+  const affidato = (id: string, creato: string, r: string) => nelCompito(id, creato, r, { testo: AFFIDO });
+  const casi: [string, string, RegExp | null][] = [
+    [`PRESO: ${T.id} entro il 2026-12-20 · aspetto le foto`, "2026-12-08T09:00:00Z", null],
+    [`PRESO: ${T.id} entro 20/12 · aspetto le foto`, "2026-12-08T09:00:00Z", null],
+    [`PRESO: ${T.id} entro 2027-02-15 · rifaccio il catalogo`, "2026-12-08T09:00:00Z", /troppi/],
+    // Partito alle 00:10 del 10/12 a Piacenza: il 9/12 è già passato.
+    [`PRESO: ${T.id} entro 2026-12-09`, "2026-12-09T23:10:00Z", /passato/],
+    [`seo: PRESO: ${T.id} entro 2027-02-15`, "2026-12-08T09:00:00Z", /troppi/],
+    ["`PRESO: " + T.id + " entro 2027-02-15`", "2026-12-08T09:00:00Z", /troppi/],
+    [`PRESO: ${T.id.toUpperCase()} entro 2027-02-15`, "2026-12-08T09:00:00Z", /troppi/],
+    [`PRESO: ${T.id} entro domani`, "2026-12-08T09:00:00Z", /non si legge/],
+    [`PRESO: ${T.id} · aspetto le foto`, "2026-12-08T09:00:00Z", /manca la data/],
+  ];
+  for (const [r, creato, rifiuto] of casi) {
+    const l = giroDel([affidato("a1", creato, r)], Date.parse("2026-12-10T12:00:00Z")).lavori[0];
+    assert.equal(l.stato, "preso", r);
+    if (rifiuto) {
+      assert.equal(l.promessa, null, r);
+      assert.match(l.promessaNonValida?.perche ?? "", rifiuto, r);
+      assert.equal(l.promessaNonValida?.chi, "seo", r);
+    } else {
+      assert.equal(l.promessa?.entro, "2026-12-20", r);
+      assert.equal(l.promessaNonValida, null, r);
+    }
+  }
+  const c = giroDel([affidato("a1", "2026-12-08T09:00:00Z", `PRESO: ${T.id} entro 2027-02-15`)], Date.parse("2026-12-10T12:00:00Z"));
+  assert.equal(c.conteggi.presi, 1);
+  assert.equal(c.conteggi.fatti, 0);
+  // Le rifiutate escono con il perché; le valide restano quelle di prima.
+  const { valide, rifiutate } = promesseDellaRisposta(affidato("a1", "2026-12-08T09:00:00Z", `PRESO: ${T.id} entro 2027-02-15`), roster);
+  assert.deepEqual([valide.length, rifiutate.length, rifiutate[0]?.id], [0, 1, T.id]);
+});
+
+test("un lavoro preso in un compito si chiude con la riga CHIUSO, anche continuando la stessa chat", () => {
+  // 2/12 trovato (nel registro), 8/12 affidato e preso per il 12/12, 11/12 la chat continua: il compito non porta il segno.
+  const preso = nelCompito("c1", "2026-12-08T09:00:00Z", `PRESO: ${T.id} entro 2026-12-12 · aspetto le foto`, { testo: AFFIDO });
+  const quattordici = Date.parse("2026-12-14T12:00:00Z");
+  const senza = giroDel([preso, nelCompito("c2", "2026-12-11T09:00:00Z", "Fatto: scheda Google completata.")], quattordici);
+  assert.deepEqual([senza.lavori[0].stato, senza.lavori[0].promessa?.ritardo, senza.conteggi.inRitardo], ["preso", 2, 1]);
+  const col = giroDel([preso, nelCompito("c2", "2026-12-11T09:00:00Z", `Fatto.\n**CHIUSO:** @seo · ${T.id} · scheda Google completata`)], quattordici);
+  const l = col.lavori[0];
+  assert.deepEqual([l.stato, l.esito, l.promessa?.ritardo, col.conteggi.inRitardo], ["chiuso", "scheda Google completata", 0, 0]);
+  // Chiuso dopo la data: il ritardo si conta dal giorno della chiusura.
+  const tardi = giroDel([preso, nelCompito("c3", "2026-12-14T09:00:00Z", `CHIUSO: ${T.id}`)], quattordici).lavori[0];
+  assert.deepEqual([tardi.stato, tardi.promessa?.ritardo, tardi.esito], ["chiuso", 2, "chiuso nel compito, senza dire com'è finita"]);
+  // La riga modello ricopiata non chiude niente.
+  assert.deepEqual(chiusiNellaRisposta(nelCompito("c4", "2026-12-11T09:00:00Z", "CHIUSO: @nome · t-xxxxxx · com'è finita")), []);
+  // Ritrovato dopo la chiusura, si riapre come prima.
+  const ancora = rigaTrovato({ senior: "seo", titolo: "Completa la scheda Google del forno", perche: "di nuovo 2 campi vuoti il 13/12", colore: "giallo", quando: "2026-12-13 10:00", roster });
+  assert.equal(giroDel([preso, nelCompito("c2", "2026-12-11T09:00:00Z", `CHIUSO: ${T.id} · fatto`)], quattordici, [T.riga, ancora.riga].join("\n")).lavori[0].stato, "nuovo");
+});
+
+test("nelle stanze e nei compiti all'AD la promessa va al senior col nome davanti; senza nome, a chi deve fare il lavoro", () => {
+  const r = (chi: string, squadra: boolean, riga: string) => giroDel([nelCompito("s1", "2026-12-08T09:00:00Z", riga, { chi, squadra })]).lavori[0].promessa?.chi;
+  assert.equal(r("Crescita", true, `PRESO: @tech · ${T.id} entro 2026-12-20 · lo faccio io`), "tech");
+  assert.equal(r("AD", false, `PRESO: @tech · ${T.id} entro 2026-12-20`), "tech");
+  assert.equal(r("AD", false, `tech: PRESO: ${T.id} entro 2026-12-20`), "tech");
+  // Senza nome, in una stanza o all'AD, è di chi deve fare il lavoro (il seo), non dell'AD.
+  assert.equal(r("Crescita", true, `PRESO: ${T.id} entro 2026-12-20`), "seo");
+  assert.equal(r("AD", false, `PRESO: ${T.id} entro 2026-12-20`), "seo");
+  // In un compito a un senior, il nome davanti vince sul senior del compito.
+  assert.equal(r("seo", false, `PRESO: @tech · ${T.id} entro 2026-12-20`), "tech");
+  assert.equal(r("seo", false, `PRESO: ${T.id} entro 2026-12-20`), "seo");
+  // Un nome che non è della squadra non conta.
+  assert.equal(r("AD", false, `PRESO: @mago · ${T.id} entro 2026-12-20`), "seo");
+});
+
+test("due righe PRESO nella stessa risposta non spostano la data; una data cambiata senza motivo non vale", () => {
+  const due = giroDel([nelCompito("d1", "2026-12-08T09:00:00Z", `PRESO: ${T.id} entro 2026-12-15\nPRESO: ${T.id} entro 2026-12-18 · meglio dopo il fornaio`)]).lavori[0];
+  assert.deepEqual([due.promessa?.entro, due.promessa?.spostata], ["2026-12-18", 0]);
+  const prima = nelCompito("d1", "2026-12-05T09:00:00Z", `PRESO: ${T.id} entro 2026-12-15 · aspetto le foto`);
+  const senzaMotivo = giroDel([prima, nelCompito("d2", "2026-12-08T09:00:00Z", `PRESO: ${T.id} entro 2026-12-22`)]).lavori[0];
+  assert.deepEqual([senzaMotivo.promessa?.entro, senzaMotivo.promessa?.spostata], ["2026-12-15", 0]);
+  assert.match(senzaMotivo.promessaNonValida?.perche ?? "", /hai spostato la data dal 15\/12 al 22\/12 senza dire perché/);
+  const conMotivo = giroDel([prima, nelCompito("d2", "2026-12-08T09:00:00Z", `PRESO: ${T.id} entro 2026-12-22 · il fornaio rientra il 20`)]).lavori[0];
+  assert.deepEqual([conMotivo.promessa?.entro, conMotivo.promessa?.spostata, conMotivo.promessaNonValida], ["2026-12-22", 1, null]);
+  // La stessa data ripetuta non è uno spostamento, e non serve il motivo.
+  const uguale = giroDel([prima, nelCompito("d2", "2026-12-08T09:00:00Z", `PRESO: ${T.id} entro 2026-12-15`)]).lavori[0];
+  assert.deepEqual([uguale.promessa?.spostata, uguale.promessaNonValida], [0, null]);
+  // Vale anche per il registro: `prendo` non vede la promessa del compito, la seconda senza motivo non sposta la data.
+  const daRiga = rigaPreso({ senior: "seo", id: T.id, entro: "2026-12-22", quando: "2026-12-08 10:00", oggi: "2026-12-08", roster });
+  const mista = giroDel([prima], adesso, [T.riga, daRiga].join("\n")).lavori[0];
+  assert.deepEqual([mista.promessa?.entro, Boolean(mista.promessaNonValida)], ["2026-12-15", true]);
+});
+
+test("una data spostata il giorno stesso della scadenza non è mancata; quella spostata il giorno dopo sì, a Piacenza", () => {
+  const prima = nelCompito("g1", "2026-12-05T09:00:00Z", `PRESO: ${T.id} entro 2026-12-12 · aspetto le foto`);
+  // Il nuovo compito parte alle 23:30 del 12/12 a Piacenza: è ancora il 12.
+  const stessoGiorno = giroDel([prima, nelCompito("g2", "2026-12-12T22:30:00Z", `PRESO: ${T.id} entro 2026-12-16 · il fornaio è chiuso`)], Date.parse("2026-12-13T12:00:00Z")).lavori[0];
+  assert.equal(stessoGiorno.promessa?.saltate, 0);
+  // Alle 00:30 del 13/12 a Piacenza (23:30 del 12 a Londra) la data è già passata.
+  const giornoDopo = giroDel([prima, nelCompito("g2", "2026-12-12T23:30:00Z", `PRESO: ${T.id} entro 2026-12-16 · il fornaio è chiuso`)], Date.parse("2026-12-13T12:00:00Z")).lavori[0];
+  assert.equal(giornoDopo.promessa?.saltate, 1);
+});
+
+test("«nessuna opportunità nuova», «tutto in ordine» e le altre frasi del niente non sono lavori; un lavoro vero sì", () => {
+  const r = [
+    "TROVATO: Nessuna opportunità nuova — il campo è fermo",
+    "TROVATO: Nessun intervento necessario — le schede sono complete",
+    "TROVATO: Non c'è niente da segnalare — ho guardato tutto",
+    "TROVATO: Tutto in ordine nel mio campo — le sentinelle sono verdi",
+    "TROVATO: giallo · Rifai le foto di Natale di Pane Quotidiano — 0 su 12 prodotti hanno la foto, catalogo del 9/12",
+  ].join("\n");
+  const t = trovatiNellaRisposta(compito({ risposta: r }), roster);
+  assert.deepEqual(t.map((x) => x.titolo), ["Rifai le foto di Natale di Pane Quotidiano"]);
+});
+
+test("la riga PRESO e la riga CHIUSO della Carta, ricopiate in una risposta, si rileggono", () => {
+  const carta = readFileSync(join(QUI, "../../../.claude/agents/seo.md"), "utf8");
+  const preso = carta.match(/«(PRESO: @<tuo-nome> · t-xxxxxx entro AAAA-MM-GG · perché)»/)?.[1];
+  const chiuso = carta.match(/«(CHIUSO: @<tuo-nome> · t-xxxxxx · com'è finita)»/)?.[1];
+  assert.ok(preso && chiuso, "la Carta del seo non ha le righe PRESO e CHIUSO col nome");
+  const vero = (x: string) => x.replace("<tuo-nome>", "seo").replace("t-xxxxxx", T.id).replace("AAAA-MM-GG", "2026-12-20").replace("perché", "aspetto le foto").replace("com'è finita", "scheda completata");
+  const c = nelCompito("v1", "2026-12-08T09:00:00Z", `${vero(preso!)}\n`, { chi: "AD" });
+  assert.deepEqual(presiNellaRisposta(c, roster).map((p) => [p.chi, p.entro, p.motivo]), [["seo", "2026-12-20", "aspetto le foto"]]);
+  assert.equal(chiusiNellaRisposta(nelCompito("v2", "2026-12-10T09:00:00Z", vero(chiuso!)))[0]?.esito, "scheda completata");
+});
+
+test("una riga PRESO con un'emoji, un titolo o il nome in grassetto davanti si legge; una che non si legge non porta mai a «fatto»", () => {
+  const affidato = (r: string, x: Partial<CompitoMinimo> = {}) => nelCompito("e1", "2026-12-08T09:00:00Z", r, { testo: AFFIDO, ...x });
+  const giro = (r: string, x: Partial<CompitoMinimo> = {}) => giroDel([affidato(r, x)], Date.parse("2026-12-10T12:00:00Z"));
+  // La Carta chiude ogni risposta con righe che hanno un'emoji davanti: il modello la mette anche davanti a PRESO.
+  const leggibili = [
+    `📌 PRESO: ${T.id} entro 2026-12-20 · aspetto le foto`,
+    `🤝 PRESO: @seo · ${T.id} entro 2026-12-20`,
+    `⏳ PRESO: ${T.id} entro 2026-12-20`,
+    `- ✅ PRESO: ${T.id} entro 2026-12-20`,
+    `### PRESO: ${T.id} entro 2026-12-20`,
+    `**seo**: PRESO: ${T.id} entro 2026-12-20`,
+    `PRESO ${T.id} entro 2026-12-20`,
+    `PRESO — ${T.id} entro 2026-12-20`,
+    `_PRESO_: ${T.id} entro 2026-12-20`,
+    `PRESA: ${T.id} entro 2026-12-20`,
+    `Preso: ${T.id} entro 2026-12-20`,
+    `| PRESO | ${T.id} | entro 2026-12-20 |`,
+  ];
+  for (const r of leggibili) {
+    const c = giro(r);
+    assert.deepEqual([c.lavori[0].stato, c.lavori[0].promessa?.entro, c.lavori[0].promessa?.chi, c.conteggi.fatti], ["preso", "2026-12-20", "seo", 0], r);
+  }
+  // Le forme che il lettore non sa leggere: il lavoro resta preso, con la riga da riscrivere, mai «fatto».
+  const illeggibili = [`Ho preso ${T.id}: lo finisco entro il 20/12`, `| seo | PRESO | ${T.id} | entro 2026-12-20 |`, `Il lavoro ${T.id} l'ho PRESO io, entro venerdì`, `Presa in carico: ${T.id} entro 2026-12-20`, `Ho preso ${T.id.toUpperCase()}: lo finisco entro il 20/12`];
+  for (const r of illeggibili) {
+    const c = giro(r);
+    const l = c.lavori[0];
+    assert.deepEqual([l.stato, l.promessa, c.conteggi.fatti], ["preso", null, 0], r);
+    assert.match(l.promessaNonValida?.perche ?? "", /scrivila come «PRESO: @nome · t-[0-9a-f]{6} entro/, r);
+    assert.equal(l.promessaNonValida?.chi, "seo", r);
+  }
+  // Una risposta che non parla di prenderlo resta «fatto», come prima.
+  assert.equal(giro("Fatto: scheda completata, 3 campi su 3.").lavori[0].stato, "fatto");
+});
+
+test("una riga CHIUSO con un'emoji o il grassetto davanti chiude; la parola «preso» dentro una chiusura non la rovina", () => {
+  const preso = nelCompito("c1", "2026-12-08T09:00:00Z", `PRESO: ${T.id} entro 2026-12-12 · aspetto le foto`, { testo: AFFIDO });
+  const quattordici = Date.parse("2026-12-14T12:00:00Z");
+  for (const r of [`✅ CHIUSO: @seo · ${T.id} · scheda completata`, `- ✅ CHIUSO: @seo · ${T.id} · scheda completata`, `**CHIUSO** ${T.id} · scheda completata`, `Chiuso: ${T.id} · scheda completata`, `🏁 CHIUSA: @seo · ${T.id} · scheda completata`]) {
+    const l = giroDel([preso, nelCompito("c2", "2026-12-11T09:00:00Z", r)], quattordici).lavori[0];
+    assert.deepEqual([l.stato, l.esito, l.promessa?.ritardo], ["chiuso", "scheda completata", 0], r);
+  }
+  const conParola = giroDel([preso, nelCompito("c2", "2026-12-11T09:00:00Z", `CHIUSO: @seo · ${T.id} · preso e finito in due giorni`)], quattordici).lavori[0];
+  assert.deepEqual([conParola.stato, conParola.promessaNonValida], ["chiuso", null]);
+});
+
+test("una seconda promessa con «· entro» e senza motivo è una data spostata senza dire perché", () => {
+  const prima = nelCompito("d1", "2026-12-05T09:00:00Z", `PRESO: ${T.id} entro 2026-12-15 · aspetto le foto`);
+  const l = giroDel([prima, nelCompito("d2", "2026-12-08T09:00:00Z", `PRESO: ${T.id} · entro 2026-12-22`)]).lavori[0];
+  assert.deepEqual([l.promessa?.entro, l.promessa?.spostata], ["2026-12-15", 0]);
+  assert.match(l.promessaNonValida?.perche ?? "", /senza dire perché/);
+});
+
+test("la riga da riscrivere sparisce quando il lavoro si chiude, e non torna quando il lavoro si riapre", () => {
+  const male = nelCompito("m1", "2026-12-08T09:00:00Z", `PRESO: ${T.id} entro 2027-03-01 · rifaccio tutto`, { testo: AFFIDO });
+  const chiude = nelCompito("m2", "2026-12-11T09:00:00Z", `CHIUSO: @seo · ${T.id} · fatto`);
+  const quattordici = Date.parse("2026-12-14T12:00:00Z");
+  assert.ok(giroDel([male], quattordici).lavori[0].promessaNonValida, "prima della chiusura la riga va riscritta");
+  const chiuso = giroDel([male, chiude], quattordici).lavori[0];
+  assert.deepEqual([chiuso.stato, chiuso.promessaNonValida], ["chiuso", null]);
+  const ancora = rigaTrovato({ senior: "seo", titolo: "Completa la scheda Google del forno", perche: "di nuovo 2 campi vuoti il 13/12", colore: "giallo", quando: "2026-12-13 10:00", roster });
+  const riaperto = giroDel([male, chiude], quattordici, [T.riga, ancora.riga].join("\n")).lavori[0];
+  assert.deepEqual([riaperto.stato, riaperto.promessaNonValida], ["nuovo", null]);
+});
+
+test("in una stanza, la riga da riscrivere senza nome va a chi deve fare il lavoro, non sparisce", () => {
+  const l = giroDel([nelCompito("s1", "2026-12-08T09:00:00Z", `PRESO: ${T.id} entro 2027-03-01`, { chi: "Crescita", squadra: true })]).lavori[0];
+  assert.equal(l.promessaNonValida?.chi, "seo");
+});
+
+// ─── Le prove del quinto collaudo (9/12): la rete scambiava una frase normale per una promessa ───
+
+const T2 = rigaTrovato({ senior: "seo", titolo: "Rifai le foto dei dolci di Natale", perche: "0 foto di stagione su 12 prodotti, catalogo del 2/12", colore: "verde", quando: "2026-12-02 11:00", roster });
+const DUE = [T.riga, T2.riga].join("\n");
+const lavoroDi = (k: ReturnType<typeof giroDel>, id: string) => k.lavori.find((l) => l.id === id)!;
+
+test("un compito affidato e finito resta «fatto» anche se la risposta dice «preso» in una frase qualunque", () => {
+  const frasi = [
+    `Ho preso in carico il lavoro ${T.id} e l'ho completato: la scheda ora ha orari e 6 foto.`,
+    `Scheda completata.\n\n✅ FATTO: ${T.id} preso e completato — scheda Google aggiornata con orari e 6 foto`,
+    `Lavoro ${T.id}: preso e chiuso, scheda completata.`,
+    `Ho preso le 6 foto dal profilo Instagram del forno e le ho messe sulla scheda (${T.id}). Fatto.`,
+    `Presa visione del lavoro ${T.id}: completato, scheda con orari e 6 foto.`,
+    `Il seo ha preso il lavoro trovato ${T.id} e l'ha finito oggi: scheda con orari e 6 foto.`,
+    `Il lavoro ${T.id} non l'ho preso io: l'ha finito il tech, entro ieri sera era pronto.`,
+    `Scheda completata.\n🔎 TROVATO: verde · Aggiungi i prodotti di Natale — dal lavoro ${T.id} preso l'8/12, entro gennaio servono 12 prodotti di stagione`,
+  ];
+  for (const r of frasi) {
+    const l = lavoroDi(giroDel([nelCompito("a1", "2026-12-08T10:00:00Z", r, { testo: AFFIDO })]), T.id);
+    assert.deepEqual([l.stato, l.promessaNonValida], ["fatto", null], r);
+  }
+});
+
+test("un lavoro mai preso resta nuovo quando una risposta dice che non l'ha preso, e la spiegazione non accende il rosso", () => {
+  const frasi: [string, Partial<CompitoMinimo>][] = [
+    [`Non riscrivo ${T2.id}: è già nella mia scrivania, non ancora preso.\nTROVATO: niente — il campo è fermo`, { testo: compitoCaccia("seo") }],
+    [`Fatto il report SEO di dicembre.\nIl lavoro ${T2.id} non l'ho preso: tocca al reparto foto, entro domani lo passo.`, { testo: "Fai il report SEO di dicembre" }],
+    [`Il gruppo ha diviso il lavoro.\nNota: ${T2.id} non è ancora stato preso da nessuno.`, { chi: "Crescita", squadra: true, testo: "Fate il punto sui lavori aperti" }],
+    [`Non ho mai preso ${T2.id}: non c'è nessuna promessa da riscrivere, entro oggi ve lo confermo.`, { testo: "La scrivania dice di riscrivere la promessa: perché?" }],
+    // Senza il segno nel compito, nemmeno una frase con «preso» ed «entro» diventa una promessa da riscrivere.
+    [`Promessa aperta: ${T2.id} preso, entro il 20/12.`, { testo: "Fai il report SEO di dicembre" }],
+  ];
+  for (const [r, x] of frasi) {
+    const k = giroDel([nelCompito("b1", "2026-12-08T10:00:00Z", r, x)], adesso, DUE);
+    const l = lavoroDi(k, T2.id);
+    assert.deepEqual([l.stato, l.promessaNonValida, k.conteggi.presi], ["nuovo", null, 0], r);
+  }
+});
+
+test("una promessa valida citata in prosa in un altro compito resta valida, senza riga da riscrivere", () => {
+  const p = nelCompito("p1", "2026-12-05T10:00:00Z", `Servono le foto.\nPRESO: @seo · ${T.id} entro 2026-12-20 · aspetto le foto`, { testo: AFFIDO });
+  for (const r of [
+    `Report fatto.\nPromemoria: ${T.id} l'ho già preso per il 20/12, procede.`,
+    `Report fatto.\nPromessa aperta: ${T.id} preso, entro il 20/12.`,
+    `Report fatto.\nLe tue promesse aperte: 1.\n  - «Completa la scheda Google del forno» — promesso per il 20/12 · ${T.id}`,
+  ]) {
+    const l = giroDel([p, nelCompito("p2", "2026-12-08T10:00:00Z", r, { testo: "Fai il report SEO di dicembre" })]).lavori[0];
+    assert.deepEqual([l.stato, l.promessa?.entro, l.promessaNonValida], ["preso", "2026-12-20", null], r);
+  }
+});
+
+test("la rete in una stanza dà la riga da riscrivere al senior che si è firmato, non a chi ha trovato il lavoro", () => {
+  const r = `Il lavoro ${T.id} l'ho PRESO io @tech, entro venerdì`;
+  const l = giroDel([nelCompito("s2", "2026-12-08T09:00:00Z", r, { chi: "Crescita", squadra: true, testo: AFFIDO })]).lavori[0];
+  assert.deepEqual([l.stato, l.promessaNonValida?.chi], ["preso", "tech"]);
+});
+
+test("una riga CHIUSO col nome e la lineetta davanti, o spuntata, chiude; e TROVATA con un numero davanti si legge", () => {
+  const preso = nelCompito("c1", "2026-12-08T09:00:00Z", `PRESO: ${T.id} entro 2026-12-12 · aspetto le foto`, { testo: AFFIDO });
+  const quattordici = Date.parse("2026-12-14T12:00:00Z");
+  for (const r of [`@seo — CHIUSO: ${T.id} · scheda completata`, `seo — CHIUSO: ${T.id} · scheda completata`, `@seo CHIUSO: ${T.id} · scheda completata`, `- [x] CHIUSO: ${T.id} · scheda completata`]) {
+    const l = giroDel([preso, nelCompito("c2", "2026-12-11T09:00:00Z", r)], quattordici).lavori[0];
+    assert.deepEqual([l.stato, l.esito, l.promessaNonValida], ["chiuso", "scheda completata", null], r);
+  }
+  // Senza la chiocciola, la parola prima di CHIUSO non è un nome: «Lavoro CHIUSO» non chiude il lavoro di un senior «lavoro».
+  assert.equal(chiusiNellaRisposta(nelCompito("c3", "2026-12-11T09:00:00Z", `Lavoro CHIUSO: ${T.id} · fatto`)).length, 0);
+  // Una chiusura che racconta quando era stato preso non è una promessa da riscrivere.
+  const chiusura = nelCompito("c4", "2026-12-11T09:00:00Z", `CHIUSO: @seo · ${T.id} · preso l'8/12, finito entro ieri sera`, { testo: AFFIDO });
+  assert.deepEqual(promesseDellaRisposta(chiusura, roster), { valide: [], rifiutate: [] });
+  // La data d'esempio nel motivo non è un giorno fisso: fra una settimana sarebbe già passato.
+  for (const r of [`PRESO: ${T.id} entro domani`, `PRESO: ${T.id} · aspetto le foto`, `Ho preso ${T.id}: lo finisco entro il 20/12`]) {
+    const perche = promesseDellaRisposta(nelCompito("c5", "2026-12-08T09:00:00Z", r, { testo: AFFIDO }), roster).rifiutate[0]?.perche ?? "";
+    assert.match(perche, /AAAA-MM-GG/, r);
+    assert.doesNotMatch(perche, /\d{4}-\d{2}-\d{2}/, r);
+  }
+  const trovati = trovatiNellaRisposta(compito({ risposta: "1. 🔎 TROVATA: Rifai le foto dei dolci di Natale — 0 foto di stagione su 12 prodotti, catalogo del 2/12" }), roster);
+  assert.equal(trovati.length, 1);
+});
+
+// ─── Le prove del sesto collaudo (9/12) ───
+
+test("un lavoro preso dopo che il compito affidato è finito, nel seguito della chat o col comando, è preso e non fatto", () => {
+  const affidato = nelCompito("f1", "2026-12-05T09:00:00Z", "Ho guardato la scheda: mancano orari e foto. Procedo?", { testo: AFFIDO });
+  const seguito = nelCompito("f2", "2026-12-06T09:00:00Z", `Procedo.\nPRESO: @seo · ${T.id} entro 2026-12-20 · aspetto le foto dal fornaio`, { testo: "sì, procedi" });
+  for (const quando of ["2026-12-09T12:00:00Z", "2026-12-28T12:00:00Z"]) {
+    const k = giroDel([affidato, seguito], Date.parse(quando));
+    const l = k.lavori[0];
+    assert.deepEqual([l.stato, l.promessa?.entro, k.conteggi.fatti], ["preso", "2026-12-20", 0], quando);
+  }
+  assert.equal(giroDel([affidato, seguito], Date.parse("2026-12-28T12:00:00Z")).lavori[0].promessa?.ritardo, 8, "dopo la data è in ritardo, non mantenuta");
+  // Anche una promessa scritta male nel seguito dice che il lavoro l'hanno preso: resta da riscrivere, non fatto.
+  const seguitoMale = nelCompito("f4", "2026-12-06T09:00:00Z", `PRESO: @seo · ${T.id} entro 2027-04-01 · rifaccio tutto`, { testo: "sì, procedi" });
+  assert.deepEqual([giroDel([affidato, seguitoMale]).lavori[0].stato, Boolean(giroDel([affidato, seguitoMale]).lavori[0].promessaNonValida)], ["preso", true]);
+  // La data d'esempio del comando `prendo` non è un giorno fisso.
+  assert.throws(() => rigaPreso({ senior: "seo", id: T.id, entro: "domani", quando: "2026-12-06 10:00", oggi: "2026-12-06", motivo: null, roster }), /AAAA-MM-GG/);
+  // Lo stesso col comando `prendo`, scritto nel registro dopo il compito finito.
+  const dopo = rigaPreso({ senior: "seo", id: T.id, entro: "2026-12-20", quando: "2026-12-06 10:00", oggi: "2026-12-06", motivo: null, roster });
+  assert.equal(giroDel([affidato], adesso, [T.riga, dopo].join("\n")).lavori[0].stato, "preso");
+  // Preso prima e poi fatto nel compito affidato resta fatto.
+  const prima = rigaPreso({ senior: "seo", id: T.id, entro: "2026-12-12", quando: "2026-12-04 10:00", oggi: "2026-12-04", motivo: null, roster });
+  const fatto = nelCompito("f3", "2026-12-05T09:00:00Z", "Fatto: scheda con orari e 6 foto.", { testo: AFFIDO });
+  assert.deepEqual([giroDel([fatto], adesso, [T.riga, prima].join("\n")).lavori[0].stato, giroDel([fatto], adesso, [T.riga, prima].join("\n")).lavori[0].promessa?.ritardo], ["fatto", 0]);
+});
+
+test("il «non» conta solo nella stessa frase di «preso», e le parole si guardano intere", () => {
+  const nelAffidato = (r: string) => lavoroDi(giroDel([nelCompito("n1", "2026-12-08T10:00:00Z", r, { testo: AFFIDO })]), T.id);
+  // Promesse vere, in una forma che il lettore non sa leggere: la rete le vede.
+  for (const r of [`Non ho ancora le foto, ma l'ho preso: ${T.id} entro il 20/12`, `Il canone l'ho preso: ${T.id} entro il 20/12`, `Ho PRESO ${T.id}, ENTRO il 20/12`]) {
+    const l = nelAffidato(r);
+    assert.deepEqual([l.stato, l.promessa, Boolean(l.promessaNonValida)], ["preso", null, true], r);
+  }
+  // Frasi che non promettono: il lavoro finito resta fatto.
+  for (const r of [`Lavoro ${T.id} mai preso da me, entro ieri l'ha finito il tech.`, `Ho preso le foto per ${T.id} e le ho messe dentro la scheda.`]) {
+    assert.deepEqual([nelAffidato(r).stato, nelAffidato(r).promessaNonValida], ["fatto", null], r);
+  }
+  // La casella spuntata con la X maiuscola chiude.
+  const preso = nelCompito("n2", "2026-12-08T09:00:00Z", `PRESO: ${T.id} entro 2026-12-12 · aspetto le foto`, { testo: AFFIDO });
+  assert.equal(giroDel([preso, nelCompito("n3", "2026-12-11T09:00:00Z", `- [X] CHIUSO: ${T.id} · scheda completata`)], Date.parse("2026-12-14T12:00:00Z")).lavori[0].stato, "chiuso");
+});
+
+test("un lavoro vero detto al negativo resta un lavoro; «nessuna azione richiesta» no", () => {
+  const r = [
+    "TROVATO: Nessun ordine nuovo da Pane Quotidiano da 20 giorni: chiama il fornaio — ordini fermi dal 19/11, dati del marketplace",
+    "TROVATO: Nessuna recensione nuova da 30 giorni per il forno: chiedine 5 — ultima recensione del 9/11 su Google",
+    "TROVATO: Tutto il catalogo del forno è senza foto nuove: rifalle — 0 su 12 prodotti con la foto di stagione",
+    "TROVATO: Nessun cliente ha riordinato il pane integrale questa settimana — calo visto nel catalogo del 9/12",
+    "TROVATO: Nessuna azione richiesta — il campo è fermo come ieri",
+  ].join("\n");
+  assert.equal(trovatiNellaRisposta(compito({ risposta: r }), roster).length, 4);
+});
+
+test("i compiti letti a metà non sono letti: senza la seconda lettura la fonte resta cieca", () => {
+  const a = [{ id: "1" }, { id: "2" }];
+  assert.deepEqual(unisciCompiti(null, a), { righe: null, letti: false });
+  assert.deepEqual(unisciCompiti(a, null), { righe: a, letti: false });
+  assert.deepEqual(unisciCompiti(a, [{ id: "2" }, { id: "3" }]), { righe: [{ id: "1" }, { id: "2" }, { id: "3" }], letti: true });
+});
