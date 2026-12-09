@@ -33,10 +33,11 @@ import { postiVeri } from "@/lib/ufficio/posti-veri";
 import { datiPianta, profiliDa, type Lettera, type StanzaSquadra } from "@/lib/ufficio/dal-vivo";
 import Pianta, { type OpzioniPianta, type PiantaHandle } from "./Pianta";
 import Scheda, { giornoBreve, quando } from "./Scheda";
-import { chiAlPosto, COL, contaStanza, DOVE_POSTO, impostaDati, luce, MACCHINA, MACCHINA_TESTO, NOME_ST, oraPiacenza, statoDi, statoMacchina } from "./disegno/base";
+import { chiAlPosto, COL, contaStanza, DOVE_POSTO, impostaDati, inAttesa, luce, MACCHINA, MACCHINA_TESTO, NOME_ST, oraPiacenza, statoDi, statoMacchina } from "./disegno/base";
 
 const POLL_MS = 60_000; // una lettura al minuto
 const AVVISO_MS = 5_550; // 50 × 111 ms
+const CHIAVE_SUGGERIMENTO = "ufficio-suggerimento-telefono";
 
 type DatiApi = DatiUfficio & {
   quaderni_aggiornati?: string | null;
@@ -79,7 +80,7 @@ const PROVE: [k: string, titolo: string, sub: string][] = [
 const CSS = `
 .uf-root{font-family:Inter,system-ui,sans-serif;color:#f3ebe0}
 .uf-root a{color:#e9a084}.uf-root a:hover{color:#ffc2a8}
-.uf-g:hover{background:rgba(255,236,214,0.08)!important}
+@media (hover:hover){.uf-g:hover{background:rgba(255,236,214,0.08)!important}}
 .uf-p:hover{background:#c96a4e!important}
 .uf-it:hover{background:rgba(255,236,214,0.07)}
 .uf-scroll::-webkit-scrollbar{width:8px}.uf-scroll::-webkit-scrollbar-thumb{background:rgba(255,236,214,0.12);border-radius:8px}
@@ -88,6 +89,7 @@ const CSS = `
 .uf-bott{height:42px;padding:0 21px;border-radius:12px;border:0;background:#b35e44;color:#fff;font-size:14px;font-weight:700}
 .uf-bott:disabled{opacity:.5}
 .uf-tasto{height:40px;padding:0 13px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#f3ebe0;background:rgba(255,236,214,0.04);border:1px solid rgba(255,236,214,0.1)}
+.uf-striscia{scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}.uf-striscia::-webkit-scrollbar{display:none}.uf-striscia>button{scroll-snap-align:center}.uf-striscia>button[aria-pressed="true"]{background:#f3ebe0!important;color:#1a1410;border-color:#f3ebe0}.uf-striscia>button[aria-pressed="true"] .uf-conto{color:#5f574f}
 @media (max-width:899px){.uf-root{height:auto!important;min-height:0!important}.uf-stage{flex:none!important;height:62vh!important;min-height:377px!important}.uf-col{max-width:none!important;min-width:0!important;flex:none!important}.uf-sez{flex:none!important}.uf-dock{display:none!important}}
 `;
 
@@ -212,6 +214,33 @@ export default function Ufficio() {
   const [sel, setSel] = useState<string | null>(null);
   const [tab, setTab] = useState<"punto" | "scheda" | "chat">("punto");
   const [zoom, setZoom] = useState<unknown[] | null>(null);
+  // Il suggerimento sul telefono («scorri di lato…») resta finché il dito non ha provato una volta.
+  const [suggerimento, setSuggerimento] = useState(false);
+  const strisciaRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    try {
+      if (!window.localStorage.getItem(CHIAVE_SUGGERIMENTO)) setSuggerimento(true);
+    } catch {
+      setSuggerimento(true);
+    }
+  }, []);
+  const suggerimentoVisto = useCallback(() => {
+    setSuggerimento(false);
+    try {
+      window.localStorage.setItem(CHIAVE_SUGGERIMENTO, "1");
+    } catch {
+      /* senza memoria del browser il suggerimento torna alla prossima visita: va bene */
+    }
+  }, []);
+  // L'ufficio aperto ha la sua etichetta in vista nella striscia, anche se lo si è aperto dalla pianta.
+  useEffect(() => {
+    const box = strisciaRef.current;
+    if (!box) return;
+    const attivo = box.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!attivo) return;
+    const sinistra = attivo.offsetLeft - (box.clientWidth - attivo.offsetWidth) / 2;
+    box.scrollTo({ left: Math.max(0, sinistra), behavior: fermo ? "auto" : "smooth" });
+  }, [zoom, fermo]);
   const [filtro, setFiltro] = useState<Lettera | null>(null);
   const [heat, setHeat] = useState(false);
   const [cieloScelto, setCieloScelto] = useState<"giorno" | "notte" | null>(null);
@@ -810,6 +839,42 @@ export default function Ufficio() {
   const totB = B.reduce((a, b) => a + b, 0);
   const iMax = B.indexOf(Math.max(...B, 0));
   const zoomSquadra = zoom && zoom[1] === "s" ? String(zoom[0]) : null;
+  const legenda = (
+    <>
+      {(["S", "L", "A", "D"] as Lettera[]).map((k) => (
+        <span key={k} className="inline-flex items-center gap-[5px]">
+          <span aria-hidden className="h-[6px] w-[10px] rounded-full" style={{ background: COL[k] }} />
+          {k === "D" ? "Dorme: scrivania vuota" : NOME_ST[k]}
+        </span>
+      ))}
+      <span className="inline-flex items-center gap-[5px]">
+        <span aria-hidden className="h-[10px] w-[10px] rounded-[3px] border border-dashed border-[#b5a998]" />
+        Mai usato: scrivania imballata
+      </span>
+      <span className="inline-flex items-center gap-[5px] text-[#9d9282]">Cabine: da collegare</span>
+    </>
+  );
+
+  // ── sul telefono: la striscia degli uffici sopra la pianta e «Chi c'è» sotto ──────────────────
+  // L'ordine è quello della pianta, riga per riga da sinistra a destra: in alto i servizi, poi le squadre.
+  const stanzeStriscia = sede
+    ? sede.r
+        .slice()
+        .sort((a, b) => Math.round(Number(a[3])) - Math.round(Number(b[3])) || Number(a[2]) - Number(b[2]))
+        .map((r) => {
+          const membri = r[8] as string[];
+          const sv = r[1] === "s" ? (contaStanza(r, o) as number) : 0;
+          const aspetta = membri.some((n) => statoDi(n, o) === "A");
+          return {
+            r: r as unknown[],
+            nome: r[1] === "v" ? "Archivio" : String(r[0]),
+            conto: r[1] === "s" ? `${sv}/${membri.length}` : r[1] === "x" ? (stM === "ok" ? "gira" : stM === "ferma" ? "ferma" : "?") : "",
+            lum: r[1] === "s" ? (sv ? (aspetta ? COL.A : "#7bd389") : "#5f574f") : r[1] === "x" ? MACCHINA[stM] : "#b5a998",
+          };
+        })
+    : [];
+  // Chi c'è nell'ufficio aperto: i membri della squadra, oppure chi aspetta davanti alla porta di Nicola.
+  const chiCe: string[] = !zoom || !sede ? [] : zoom[1] === "n" ? (inAttesa(sede, o) as string[]) : ((zoom[8] as string[] | undefined) ?? []);
   const e = evIdx >= 0 ? dp.E[evIdx] : null;
   const dove = sel && opzioni.posto[sel] ? DOVE_POSTO[opzioni.posto[sel]] : null;
   const etichetta = sede
@@ -1238,6 +1303,44 @@ export default function Ufficio() {
 
       <div className="flex min-h-0 flex-1 flex-row gap-[13px] max-[899px]:flex-col">
         <section aria-label="La pianta" className="uf-sez flex min-h-0 min-w-0 flex-col gap-[13px]" style={{ flex: "61.8 1 610px" }}>
+          {sede && (
+            // Solo sul telefono: gli uffici per nome, da toccare. Sulla pianta intera le targhe sono piccole.
+            <nav aria-label="Gli uffici" className="min-[900px]:hidden">
+              <div ref={strisciaRef} className="uf-striscia -mx-[13px] flex gap-[8px] overflow-x-auto px-[13px] pb-[3px]">
+                <button
+                  type="button"
+                  aria-pressed={!zoom}
+                  onClick={() => {
+                    setZoom(null);
+                    piantaRef.current?.rimetti();
+                  }}
+                  className="uf-tasto uf-g h-[44px] flex-none whitespace-nowrap"
+                >
+                  Tutta la pianta
+                </button>
+                {stanzeStriscia.map((x) => {
+                  const attivo = !!zoom && zoom[0] === x.r[0];
+                  return (
+                    <button
+                      key={String(x.r[0])}
+                      type="button"
+                      aria-pressed={attivo}
+                      onClick={() => {
+                        setZoom(x.r);
+                        piantaRef.current?.rimetti();
+                        suggerimentoVisto();
+                      }}
+                      className="uf-tasto uf-g h-[44px] flex-none whitespace-nowrap"
+                    >
+                      <span aria-hidden className="h-[8px] w-[8px] flex-none rounded-full" style={{ background: x.lum }} />
+                      {x.nome}
+                      {x.conto && <span className="uf-conto font-medium tabular-nums text-[#b5a998]">{x.conto}</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            </nav>
+          )}
           <div ref={stageRef} className="uf-stage relative min-h-[377px] flex-1 overflow-hidden rounded-[21px]" style={{ background: "#1a1511", border: "1px solid rgba(255,236,214,0.07)", boxShadow: "inset 0 0 89px rgba(0,0,0,0.45)" }}>
             {sede ? (
               <Pianta
@@ -1248,7 +1351,11 @@ export default function Ufficio() {
                 fermo={fermo}
                 etichetta={etichetta}
                 onSenior={scegli}
-                onStanza={(r) => setZoom(r)}
+                onStanza={(r) => {
+                  setZoom(r);
+                  if (r) suggerimentoVisto();
+                }}
+                onMossa={suggerimentoVisto}
               />
             ) : (
               <div className="flex h-full items-center justify-center text-[13px] text-[#9d9282]">Disegno la pianta…</div>
@@ -1268,25 +1375,57 @@ export default function Ufficio() {
                 Prova · niente di vero
               </div>
             )}
-            <div className="absolute bottom-[13px] left-[13px] flex flex-wrap gap-[10px] rounded-[12px] px-[13px] py-[8px] text-[12px] text-[#d9cfc2]" style={{ background: "rgba(30,25,21,0.8)", border: "1px solid rgba(255,236,214,0.08)" }}>
-              {(["S", "L", "A", "D"] as Lettera[]).map((k) => (
-                <span key={k} className="inline-flex items-center gap-[5px]">
-                  <span aria-hidden className="h-[6px] w-[10px] rounded-full" style={{ background: COL[k] }} />
-                  {k === "D" ? "Dorme: scrivania vuota" : NOME_ST[k]}
-                </span>
-              ))}
-              <span className="inline-flex items-center gap-[5px]">
-                <span aria-hidden className="h-[10px] w-[10px] rounded-[3px] border border-dashed border-[#b5a998]" />
-                Mai usato: scrivania imballata
-              </span>
-              <span className="inline-flex items-center gap-[5px] text-[#9d9282]">Cabine: da collegare</span>
+            {/* Sul telefono la legenda copriva il fondo della pianta: lì sta sotto, fuori dal disegno. */}
+            <div className="absolute bottom-[13px] left-[13px] flex flex-wrap gap-[10px] rounded-[12px] px-[13px] py-[8px] text-[12px] text-[#d9cfc2] max-[899px]:hidden" style={{ background: "rgba(30,25,21,0.8)", border: "1px solid rgba(255,236,214,0.08)" }}>
+              {legenda}
             </div>
+            {suggerimento && sede && !zoom && (
+              <div role="note" className="pointer-events-none absolute bottom-[13px] left-1/2 w-max max-w-[calc(100%-26px)] -translate-x-1/2 rounded-[12px] px-[13px] py-[8px] text-center text-[13px] font-semibold leading-[1.45] text-[#1a1410] min-[900px]:hidden" style={{ background: "#f3ebe0", boxShadow: "0 8px 21px rgba(0,0,0,0.35)" }}>
+                Trascina di lato · due dita per ingrandire · tocca un ufficio
+              </div>
+            )}
             {avviso && (
               <div role="status" className="absolute left-1/2 top-[13px] max-w-[520px] -translate-x-1/2 rounded-[13px] px-[16px] py-[10px] text-[13px] leading-[1.45] text-[#1a1410]" style={{ background: "#f4c25b", boxShadow: "0 13px 34px rgba(0,0,0,0.4)" }}>
                 {avviso}
               </div>
             )}
           </div>
+          {zoom && chiCe.length > 0 && (
+            // Solo sul telefono: chi lavora nell'ufficio aperto, con nomi interi e pulsanti grandi per il dito.
+            <div className="flex flex-col gap-[8px] min-[900px]:hidden">
+              <h2 className="m-0 text-[16px] font-bold text-[#f3ebe0]">
+                {zoom[1] === "n" ? "Aspettano davanti alla tua porta" : `Chi c'è in ${zoom[1] === "v" ? "Archivio" : String(zoom[0])}`}
+              </h2>
+              <div className="grid grid-cols-2 gap-[8px]">
+                {chiCe.map((nm) => {
+                  const st = statoDi(nm, o) as Lettera;
+                  return (
+                    <button
+                      key={nm}
+                      type="button"
+                      onClick={() => scegli(nm)}
+                      aria-pressed={sel === nm}
+                      className="uf-g flex min-h-[55px] min-w-0 items-center gap-[8px] rounded-[13px] px-[13px] py-[8px] text-left text-[#f3ebe0]"
+                      style={{ background: sel === nm ? "rgba(255,236,214,0.12)" : "rgba(255,236,214,0.04)", border: "1px solid rgba(255,236,214,0.1)" }}
+                    >
+                      <span aria-hidden className="h-[10px] w-[10px] flex-none rounded-full" style={{ background: COL[st] }} />
+                      <span className="flex min-w-0 flex-col">
+                        <span className="text-[16px] font-semibold leading-[1.3]" style={{ overflowWrap: "break-word" }}>
+                          {nm}
+                        </span>
+                        <span className="text-[12px] text-[#b5a998]">{NOME_ST[st]}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+          {sede && (
+            <div className="flex flex-wrap gap-x-[13px] gap-y-[5px] px-[3px] text-[12px] text-[#d9cfc2] min-[900px]:hidden">
+              {legenda}
+            </div>
+          )}
           <div className="uf-dock flex flex-none items-center gap-[8px] rounded-[21px] px-[13px] py-[10px]" style={{ background: "rgba(34,28,24,0.82)", border: "1px solid rgba(255,236,214,0.07)" }}>
             <button type="button" onClick={() => vaiEvento(Math.max(0, (evIdx < 0 ? dp.E.length : evIdx) - 1))} aria-label="Mossa prima" className="uf-g h-[36px] w-[36px] rounded-[10px] bg-transparent text-[#f3ebe0]" style={{ border: "1px solid rgba(255,236,214,0.1)" }}>
               ‹

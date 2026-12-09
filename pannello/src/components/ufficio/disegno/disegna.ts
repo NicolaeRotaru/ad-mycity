@@ -59,23 +59,51 @@ export function disegnaFermo(cv?: any, L?: any, o?: any, cam?: any, dpr?: any): 
   // le targhe, nitide in pixel veri
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   var nomi: any = { n: 'Nicola', v: 'Archivio', x: 'La macchina', b: 'Servizi', z: 'Piazza', q: 'Biblioteca', l: 'Zona relax', p: 'Cabine' };
+  // Sul telefono (o.compatto) le targhe non escono dalla loro stanza e non si coprono: se una non ci sta,
+  // prima perde il conto, poi si accorcia, e se ancora tocca una vicina non si scrive. I nomi interi stanno
+  // nella striscia degli uffici sopra la pianta.
+  var targhe: any[] = [];
+  var tocca = function (X?: any, Y?: any, w?: any, h?: any) { for (var i = 0; i < targhe.length; i++) { var b = targhe[i]; if (X < b[0] + b[2] + 3 && X + w + 3 > b[0] && Y < b[1] + b[3] + 2 && Y + h + 2 > b[1]) return true; } return false; };
   var targa = function (X?: any, Y?: any, maxW?: any, lab?: any, cnt?: any, lum?: any) {
-    var fs = Math.max(9.5, Math.min(13, cam.k * 1.15)); g.font = '600 ' + fs + 'px Inter, system-ui, sans-serif';
+    var fs = o.compatto ? Math.max(11, Math.min(13, cam.k * 1.15)) : Math.max(9.5, Math.min(13, cam.k * 1.15)); g.font = '600 ' + fs + 'px Inter, system-ui, sans-serif';
+    if (o.compatto && cnt && g.measureText(lab).width + g.measureText(cnt).width + 31 > maxW) cnt = '';
     var cw = cnt ? g.measureText(cnt).width + 8 : 0; if (g.measureText(lab).width + cw + 23 > maxW) { var cand = nomiCorti(L, lab); for (var ci = 0; ci < cand.length; ci++) { lab = cand[ci]; if (g.measureText(lab).width + cw + 23 <= maxW) break; } } while (g.measureText(lab).width + cw + 23 > maxW && lab.length > 4) lab = lab.slice(0, -2) + '…';
     var bw = g.measureText(lab).width + cw + 23, bh = fs + 9;
+    if (o.compatto) { if (tocca(X, Y, bw, bh)) return; targhe.push([X, Y, bw, bh]); }
     g.fillStyle = 'rgba(28,22,18,0.88)'; rr(g, X, Y, bw, bh, 6); g.fill();
     g.fillStyle = lum; g.beginPath(); g.arc(X + 10, Y + bh / 2, 3.2, 0, 7); g.fill();
     g.fillStyle = '#fff6ea'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(lab, X + 17, Y + bh / 2 + 0.5);
     if (cnt) { g.fillStyle = 'rgba(255,246,234,0.6)'; g.fillText(cnt, X + bw - cw, Y + bh / 2 + 0.5); }
   };
   L.r.forEach(function (r?: any) {
+    // Sul telefono, nella stanza aperta, il nome della stanza è già sopra (striscia e tasto «Tutta la pianta»):
+    // la sua targa lascia il posto ai nomi delle persone.
+    if (o.compatto && o.zoom && o.zoom[0] === r[0]) return;
     var t = r[1], cnt = t === 's' ? conti[r[0]].sv + '/' + conti[r[0]].tot : t === 'x' ? ({ ok: 'gira', ignoto: '?', ferma: 'ferma' } as any)[stM] : '';
     var lum = t === 's' ? (conti[r[0]].sv ? (r[8].some(function (n?: any) { return statoDi(n, o) === 'A'; }) ? COL.A : '#7bd389') : '#5f574f') : t === 'x' ? MACCHINA[stM] : t === 'n' ? (inAttesa(L, o).length ? COL.A : '#f2c14e') : t === 'd' || t === 'v' ? '#f2c14e' : '#b5a998';
     var inX = t === 's' ? 0.35 : 0.5, inY = t === 's' ? 0.3 : t === 'z' ? r[5] - 2.3 : 0.62, larg = t === 's' ? r[4] - 0.7 : r[4] - 0.45;
-    targa(cam.ox + (r[2] + inX) * cam.k, cam.oy + (r[3] + inY) * cam.k, Math.max(larg * cam.k, 74), nomi[t] || r[0], cnt, lum);
+    targa(cam.ox + (r[2] + inX) * cam.k, cam.oy + (r[3] + inY) * cam.k, o.compatto ? Math.max(larg * cam.k, 44) : Math.max(larg * cam.k, 74), nomi[t] || r[0], cnt, lum);
   });
   if (L.lobby) targa(cam.ox + (L.lobby[0] + 0.6) * cam.k, cam.oy + (L.lobby[1] + L.lobby[3] - 3.0) * cam.k, (L.lobby[2] - 1.5) * cam.k, 'Ingresso', '', '#b5a998');
-  if (o.zoom && o.nomiZoom !== false) { o.zoom[8].forEach(function (nm?: any) { var p: any = doveSta(L, nm, o); if (!p) return; var su = L.p[nm][5] === -1 && statoDi(nm, o) !== 'A', X = cam.ox + p[0] * cam.k, Y = su ? cam.oy + (p[1] - 0.05) * cam.k - 9.5 : cam.oy + (p[1] + 1.05) * cam.k; g.font = '600 12px Inter, sans-serif'; var nn = nm, mw = Math.max(40, 2.4 * cam.k - 5); while (g.measureText(nn).width + 12 > mw && nn.length > 3) nn = nn.slice(0, -2) + '…'; var tw = g.measureText(nn).width + 12; g.fillStyle = 'rgba(28,22,18,0.82)'; rr(g, X - tw / 2, Y, tw, 19, 9); g.fill(); g.fillStyle = '#fff6ea'; g.textAlign = 'center'; g.fillText(nn, X, Y + 10); }); }
+  // I nomi sotto le persone: nella stanza aperta, e dappertutto quando la pianta è ingrandita abbastanza
+  // (13 punti per quadretto). Un nome che toccherebbe un altro, o una targa, scende (o sale) di 21 punti, fino a
+  // tre volte; se non trova posto non si scrive, invece di accavallarsi. Fino a 155 punti di larghezza: interi quasi sempre.
+  var chi = o.nomiZoom === false ? [] : o.zoom ? o.zoom[8] : cam.k >= 13 ? Object.keys(L.p) : [];
+  if (chi.length) {
+    var lw = W / dpr, lh = H / dpr, nomiFatti: any[] = targhe.map(function (b?: any) { return [b[0], b[1] + (b[3] - 19) / 2, b[2]]; });
+    g.font = '600 12px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    chi.forEach(function (nm?: any) {
+      var p: any = doveSta(L, nm, o); if (!p) return;
+      var X = cam.ox + p[0] * cam.k; if (X < -60 || X > lw + 60) return;
+      var su = L.p[nm][5] === -1 && statoDi(nm, o) !== 'A', Y0 = su ? cam.oy + (p[1] - 0.05) * cam.k - 9.5 : cam.oy + (p[1] + 1.05) * cam.k, verso = su ? -1 : 1;
+      var nn = nm; while (g.measureText(nn).width + 12 > 155 && nn.length > 3) nn = nn.slice(0, -2) + '…';
+      var tw = g.measureText(nn).width + 12, x0 = X - tw / 2, Y: any = null;
+      for (var v = 0; v < 4 && Y === null; v++) { var yy = Y0 + verso * v * 21, libero = yy > -19 && yy < lh; for (var i = 0; libero && i < nomiFatti.length; i++) { var b = nomiFatti[i]; if (x0 < b[0] + b[2] + 2 && x0 + tw + 2 > b[0] && yy < b[1] + 21 && yy + 21 > b[1]) libero = false; } if (libero) Y = yy; }
+      if (Y === null) return;
+      nomiFatti.push([x0, Y, tw]);
+      g.fillStyle = 'rgba(28,22,18,0.82)'; rr(g, x0, Y, tw, 19, 9); g.fill(); g.fillStyle = '#fff6ea'; g.fillText(nn, X, Y + 10);
+    });
+  }
 }
 // ── la parte viva: sopra la ferma, 9 volte al secondo (o a ogni fotogramma se qualcuno cammina)
 export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?: any): any {

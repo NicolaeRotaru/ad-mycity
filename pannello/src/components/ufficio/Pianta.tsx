@@ -23,6 +23,14 @@ import { lungh } from "./disegno/base";
 export const PASSO_MS = 111;
 export const CORSA_CAMERA_MS = 555;
 const VELOCITA = 22; // quadretti al secondo, come nel prototipo
+/** Sotto questa larghezza (punti CSS) la pianta è «compatta»: telefono. */
+export const LARGHEZZA_COMPATTA = 610;
+/** Il dito deve spostarsi di tanti punti prima che il tocco diventi un trascinamento. */
+const SOGLIA_TRASCINA = 8;
+/** Raggio del dito, in punti dello schermo, per trovare chi sta sotto. */
+const RAGGIO_DITO = 21;
+/** Da questo ingrandimento (punti per quadretto) le persone si toccano una per una. */
+const K_PERSONE = 13;
 
 export type Cam = { k: number; ox: number; oy: number };
 type Walker = { nm: string; pts: { x: number; y: number }[]; t0: number; v: number; foglio: boolean; resta: boolean };
@@ -47,6 +55,8 @@ export type PiantaHandle = {
   cammina: (nm: string, verso: string, foglio?: boolean, poi?: () => void, resta?: boolean, idx?: number) => number;
   /** Ferma tutti quelli che camminano. */
   ferma: () => void;
+  /** Scorda la vista spostata col dito e torna a quella automatica. */
+  rimetti: () => void;
 };
 
 type Props = {
@@ -58,9 +68,41 @@ type Props = {
   etichetta: string;
   onSenior: (nome: string) => void;
   onStanza: (stanza: unknown[] | null) => void;
+  /** Il primo trascinamento o pizzico: serve a togliere il suggerimento «scorri di lato». */
+  onMossa?: () => void;
 };
 
-const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, versione, fermo, etichetta, onSenior, onStanza }, ref) {
+/**
+ * Sul telefono la pianta intera è più larga che alta: messa tutta dentro lo schermo resta piccola e lascia
+ * una fascia vuota. La telecamera «copri» la fa alta quanto lo spazio e la centra; il resto si vede
+ * trascinando di lato. Se la pianta ci sta già (schermo più largo che alto) resta quella di sempre.
+ */
+export function camCopri(L: { w: number; h: number }, cw: number, ch: number): Cam {
+  const tutta = camTutta(L, cw, ch) as Cam;
+  const k = ch / L.h;
+  if (L.w * k <= cw + 0.5) return tutta;
+  return { k, ox: (cw - L.w * k) / 2, oy: 0 };
+}
+
+/**
+ * Tiene la vista dentro la pianta: niente bordi vuoti, ingrandimento fra `kMin` e `kMax`.
+ * `partenza` è la vista da cui il dito è partito: il margine che già mostrava resta lecito,
+ * così al primo movimento la pianta non fa un salto.
+ */
+export function limita(v: Cam, L: { w: number; h: number }, cw: number, ch: number, kMin: number, kMax: number, partenza?: Cam): Cam {
+  const k = Math.min(kMax, Math.max(kMin, v.k));
+  let x0 = 0, x1 = L.w, y0 = 0, y1 = L.h;
+  if (partenza) {
+    x0 = Math.min(x0, -partenza.ox / partenza.k);
+    x1 = Math.max(x1, (cw - partenza.ox) / partenza.k);
+    y0 = Math.min(y0, -partenza.oy / partenza.k);
+    y1 = Math.max(y1, (ch - partenza.oy) / partenza.k);
+  }
+  const asse = (o: number, a: number, b: number, lato: number) => ((b - a) * k <= lato ? (lato - (a + b) * k) / 2 : Math.min(-a * k, Math.max(lato - b * k, o)));
+  return { k, ox: asse(v.ox, x0, x1, cw), oy: asse(v.oy, y0, y1, ch) };
+}
+
+const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, versione, fermo, etichetta, onSenior, onStanza, onMossa }, ref) {
   const cvRef = useRef<HTMLCanvasElement | null>(null);
   const contRef = useRef<HTMLDivElement | null>(null);
   const stato = useRef({
@@ -79,6 +121,18 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
     ultimo: 0,
     t0: typeof performance !== "undefined" ? performance.now() : 0,
     timer: [] as ReturnType<typeof setTimeout>[],
+    compatto: false,
+    /** La vista spostata a mano col dito (null = quella automatica). */
+    vista: null as Cam | null,
+    /** La stanza per cui vale la vista a mano: se cambia, la vista a mano si scorda. */
+    zoomVisto: "",
+    /** Le dita appoggiate, per trascinare e pizzicare. */
+    dita: new Map<number, { x: number; y: number }>(),
+    gesto: null as null | { x: number; y: number; cam: Cam; dist: number; mx: number; my: number; mosso: boolean },
+    /** Dopo un trascinamento il clic che segue non apre niente. */
+    trascinato: false,
+    mossaDetta: false,
+    disegnoChiesto: false,
   });
   const s = stato.current;
   s.sede = sede;
@@ -90,9 +144,31 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
 
   const t = () => (s.fermo ? 0 : (performance.now() - s.t0) / 1000);
 
-  const camera = (cw: number, ch: number): Cam => {
+  /** La telecamera automatica: la stanza aperta, oppure tutta la pianta («copri» sul telefono). */
+  const base = (cw: number, ch: number): Cam => {
     const z = s.opzioni.zoom;
-    const dove: Cam = z ? camStanza(s.sede, z, cw, ch) : camTutta(s.sede, cw, ch);
+    if (z) return camStanza(s.sede, z, cw, ch) as Cam;
+    return cw < LARGHEZZA_COMPATTA ? camCopri(s.sede, cw, ch) : (camTutta(s.sede, cw, ch) as Cam);
+  };
+  /** Quanto si può ingrandire e rimpicciolire col pizzico. */
+  const confini = (cw: number, ch: number, partenza: Cam) => {
+    const kMin = cw < LARGHEZZA_COMPATTA ? camCopri(s.sede, cw, ch).k : (camTutta(s.sede, cw, ch) as Cam).k;
+    return { kMin: Math.min(kMin, partenza.k), kMax: Math.max(34, partenza.k) };
+  };
+
+  const camera = (cw: number, ch: number): Cam => {
+    const z = s.opzioni.zoom as unknown[] | null;
+    const chiaveZoom = z ? String(z[0]) : "";
+    if (chiaveZoom !== s.zoomVisto) {
+      s.zoomVisto = chiaveZoom;
+      s.vista = null;
+    }
+    if (s.vista) {
+      // Il dito comanda: niente corsa animata, la pianta segue subito.
+      s.cam = s.camA = s.camB = s.vista;
+      return s.vista;
+    }
+    const dove: Cam = base(cw, ch);
     if (!s.camB || s.camB.k !== dove.k || s.camB.ox !== dove.ox || s.camB.oy !== dove.oy) {
       s.camA = s.cam || dove;
       s.camB = dove;
@@ -109,6 +185,7 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
     const cw = box.clientWidth;
     const ch = box.clientHeight;
     if (!cw || !ch) return;
+    s.compatto = cw < LARGHEZZA_COMPATTA;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const W = Math.round(cw * dpr);
     const H = Math.round(ch * dpr);
@@ -120,7 +197,7 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
     s.walkers = s.walkers.filter((w) => tt - w.t0 < (w.resta ? lungh(w.pts) / w.v + 0.05 : (2 * lungh(w.pts)) / w.v + 0.9));
     const via: Record<string, true> = {};
     for (const w of s.walkers) via[w.nm] = true;
-    const o = { ...s.opzioni, via, walkers: s.walkers, hover: s.hover };
+    const o = { ...s.opzioni, via, walkers: s.walkers, hover: s.hover, compatto: s.compatto };
     const cam = camera(cw, ch);
     const z = o.zoom as unknown[] | null;
     const chiave = [
@@ -140,6 +217,7 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
       o.codaPiu,
       JSON.stringify(o.posto),
       s.versione,
+      s.compatto,
     ].join("|");
     if (!strato.current) strato.current = document.createElement("canvas");
     const f = strato.current;
@@ -211,6 +289,7 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
     s.walkers = [];
     s.chiave = "";
     s.camA = s.camB = s.cam = null;
+    s.vista = null;
   }, [sede, s]);
 
   useImperativeHandle(ref, () => ({
@@ -233,15 +312,87 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
       for (const id of s.timer) clearTimeout(id);
       s.timer = [];
     },
+    rimetti() {
+      s.vista = null;
+      giro.current.avvia();
+    },
   }));
 
-  const sotto = (ev: React.MouseEvent<HTMLCanvasElement>) => {
+  type Colpo = { tipo: "p"; nome: string } | { tipo: "r"; r: unknown[] } | null;
+  const sotto = (ev: React.MouseEvent<HTMLCanvasElement>): Colpo => {
     const rc = ev.currentTarget.getBoundingClientRect();
-    if (!s.cam) return null;
-    return chiSotto(s.sede, s.cam, ev.clientX - rc.left, ev.clientY - rc.top, { ...s.opzioni, via: {} }) as
-      | { tipo: "p"; nome: string }
-      | { tipo: "r"; r: unknown[] }
-      | null;
+    const cam = s.cam;
+    if (!cam) return null;
+    const mx = ev.clientX - rc.left;
+    const my = ev.clientY - rc.top;
+    if (s.compatto && !s.opzioni.zoom && cam.k < K_PERSONE) {
+      // Sul telefono, da lontano, le persone sono di 5 punti: il dito apre l'ufficio, e lì si sceglie chi.
+      const x = (mx - cam.ox) / cam.k;
+      const y = (my - cam.oy) / cam.k;
+      for (const r of s.sede.r as unknown as number[][]) {
+        if (x >= r[2] && x <= r[2] + r[4] && y >= r[3] && y <= r[3] + r[5]) return { tipo: "r", r };
+      }
+      return null;
+    }
+    return chiSotto(s.sede, cam, mx, my, { ...s.opzioni, via: {} }, s.compatto ? RAGGIO_DITO : 0) as Colpo;
+  };
+
+  // ── il dito: trascinare di lato, pizzicare per ingrandire ──────────────────────────────────────
+  const punto = (ev: React.PointerEvent<HTMLCanvasElement>) => {
+    const rc = ev.currentTarget.getBoundingClientRect();
+    return { x: ev.clientX - rc.left, y: ev.clientY - rc.top };
+  };
+  const avviaGesto = () => {
+    const d = [...s.dita.values()];
+    if (!d.length || !s.cam) {
+      s.gesto = null;
+      return;
+    }
+    const mx = d.reduce((a, p) => a + p.x, 0) / d.length;
+    const my = d.reduce((a, p) => a + p.y, 0) / d.length;
+    const dist = d.length > 1 ? Math.hypot(d[0].x - d[1].x, d[0].y - d[1].y) : 0;
+    s.gesto = { x: mx, y: my, cam: { ...s.cam }, dist, mx, my, mosso: s.gesto?.mosso ?? false };
+  };
+  const muoviGesto = () => {
+    const gs = s.gesto;
+    const box = contRef.current;
+    if (!gs || !box) return;
+    const d = [...s.dita.values()];
+    const mx = d.reduce((a, p) => a + p.x, 0) / d.length;
+    const my = d.reduce((a, p) => a + p.y, 0) / d.length;
+    const dist = d.length > 1 ? Math.hypot(d[0].x - d[1].x, d[0].y - d[1].y) : 0;
+    if (!gs.mosso && Math.hypot(mx - gs.x, my - gs.y) < SOGLIA_TRASCINA && !(gs.dist && dist && Math.abs(dist - gs.dist) >= SOGLIA_TRASCINA)) return;
+    if (!gs.mosso) {
+      gs.mosso = true;
+      if (!s.mossaDetta) {
+        s.mossaDetta = true;
+        onMossa?.();
+      }
+    }
+    s.trascinato = true;
+    const cw = box.clientWidth;
+    const ch = box.clientHeight;
+    const c0 = gs.cam;
+    const { kMin, kMax } = confini(cw, ch, base(cw, ch));
+    const k = gs.dist && dist ? Math.min(kMax, Math.max(kMin, (c0.k * dist) / gs.dist)) : c0.k;
+    // Il punto della pianta che stava sotto le dita resta sotto le dita.
+    const wx = (gs.x - c0.ox) / c0.k;
+    const wy = (gs.y - c0.oy) / c0.k;
+    s.vista = limita({ k, ox: mx - wx * k, oy: my - wy * k }, s.sede, cw, ch, kMin, kMax, base(cw, ch));
+    // Un disegno per fotogramma mentre il dito si muove, anche con «riduci movimento»: segue il dito, non anima.
+    if (!s.disegnoChiesto) {
+      s.disegnoChiesto = true;
+      requestAnimationFrame(() => {
+        s.disegnoChiesto = false;
+        disegna();
+      });
+    }
+  };
+  const togliDito = (ev: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!s.dita.has(ev.pointerId)) return;
+    s.dita.delete(ev.pointerId);
+    if (s.dita.size) avviaGesto();
+    else s.gesto = null;
   };
 
   return (
@@ -251,16 +402,39 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
         role="img"
         aria-label={etichetta}
         className="absolute inset-0 h-full w-full"
+        // In verticale scorre la pagina; in orizzontale e col pizzico comanda la pianta.
+        style={{ touchAction: "pan-y" }}
+        onPointerDown={(ev) => {
+          if (ev.pointerType === "mouse" && ev.button !== 0) return;
+          if (!s.dita.size) {
+            s.trascinato = false;
+            s.gesto = null;
+          }
+          s.dita.set(ev.pointerId, punto(ev));
+          if (ev.pointerType === "mouse") ev.currentTarget.setPointerCapture?.(ev.pointerId);
+          avviaGesto();
+        }}
+        onPointerMove={(ev) => {
+          if (!s.dita.has(ev.pointerId)) return;
+          s.dita.set(ev.pointerId, punto(ev));
+          muoviGesto();
+        }}
+        onPointerUp={togliDito}
+        onPointerCancel={togliDito}
         onClick={(ev) => {
+          if (s.trascinato) {
+            s.trascinato = false;
+            return;
+          }
           const h = sotto(ev);
           const z = s.opzioni.zoom as unknown[] | null;
           if (!h) {
-            if (z) onStanza(null);
+            if (z && !s.compatto) onStanza(null);
             return;
           }
           if (h.tipo === "p") onSenior(h.nome);
           else if (!z || z[0] !== h.r[0]) onStanza(h.r);
-          else onStanza(null);
+          else if (!s.compatto) onStanza(null);
         }}
         onMouseMove={(ev) => {
           const h = sotto(ev);
