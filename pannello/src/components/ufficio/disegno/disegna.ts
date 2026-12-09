@@ -136,7 +136,8 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
   if (o.match) Object.keys(o.match).forEach(function (nm?: any) { var p: any = doveSta(L, nm, o); if (!p || o.via && o.via[nm]) return; g.beginPath(); g.arc(p[0], p[1] - 0.35, 1.25 + 0.09 * Math.sin(t * 5), 0, 7); g.strokeStyle = '#f4c25b'; g.lineWidth = 2.5 * px; g.stroke(); });
   var tags: any[] = [], scritto: any = {};
   // Chi ha già il nome scritto sulla pianta non riceve un cartellino: lo stesso nome due volte non si legge.
-  L._nomi.forEach(function (n?: any) { scritto[n[4]] = 1; });
+  // I nomi li scrive lo strato fermo: con una sede appena arrivata l'elenco può non esserci ancora.
+  (L._nomi || []).forEach(function (n?: any) { scritto[n[4]] = 1; });
   if (o.sel && L.p[o.sel]) {
     var s: any = doveSta(L, o.sel, o);
     var gr = g.createRadialGradient(s[0], s[1] - 0.4, 2, s[0], s[1] - 0.4, 16); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(10,8,6,0.28)'); g.fillStyle = gr; g.fillRect(-1, -1, L.w + 2, L.h + 2);
@@ -162,7 +163,7 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
   var cw = g.canvas.width / dpr, presi: any[] = [];
   L._cartellini = []; L._scelto = null;
   // La persona scelta tiene il suo nome al suo posto, colorato e sopra l'anello e i fili: si legge pulito.
-  L._nomi.forEach(function (n?: any) {
+  (L._nomi || []).forEach(function (n?: any) {
     if (n[4] !== o.sel) return;
     g.font = '600 12px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillStyle = '#b35e44'; rr(g, n[0], n[1], n[2], 19, 9); g.fill(); g.fillStyle = '#fff'; g.fillText(n[5], n[0] + n[2] / 2, n[1] + 10);
