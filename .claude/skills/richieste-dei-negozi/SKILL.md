@@ -76,7 +76,9 @@ schede dalle foto.
      `disponibilita: "a varianti"` non cambia la disponibilità da qui (si cambia variante per variante: diglielo nel
      messaggio); `subcategory_name` va sempre insieme a `category_slug` ed è il nome esatto di una sottocategoria
      dell'elenco; negli Alimentari la sottocategoria è obbligatoria (dice se il prodotto è fresco ed escluso dal
-     recesso). Il prezzo ha al massimo due decimali.
+     recesso). Il prezzo ha al massimo due decimali. Un prodotto con `stato: "tolto dallo staff dopo una
+     segnalazione"` non torna in vetrina da qui: lo decide lo staff, e lo scrivi al negozio. Un prodotto con
+     `disponibilita: "servizio"` non ha disponibilità.
    - **Mai** allergeni, ingredienti, origine, bio, scadenze, valori nutrizionali, né il prezzo pieno barrato: sono
      del negozio, e la porta li rifiuta.
    - Il prezzo si sposta al massimo del 30% dal prezzo di adesso. Per un cambio più grande non mettere il prezzo:
