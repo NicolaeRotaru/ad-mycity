@@ -362,6 +362,8 @@ file dell'Ufficio. Chi viene dopo fa il merge di `main` prima di aprire o aggior
 «Review PR e migration» (`session_01R8112Nu3X3ExZo3ntwYSLt`), su mandato di Nicola. La #1264 va in conflitto con la #1260
 su 37 file: si unisce solo dopo la #1260, e `squadra.json` si rigenera con `monta.mjs`, non si scioglie a mano.
 
+**Social di MyCity, dalle 2026-12-09 03:58** (sessione AD `session_01R8112KSBerszgiJKRp444x`, richiesta ad-mycity#1266). Nicola vuole collegare Instagram, Facebook e TikTok. Tocca solo le carte #333 e #334 in `AZIONI-IN-ATTESA.md`, una riga di `LAVORO-APERTO.md` e `consegne/social/mycity/collegamento-social-2026-12-09.md`. La coda scende di 332 caratteri rispetto a `main`. Le cartelle della pagina Ufficio restano intatte.
+
 **Le regole di stanotte** (dalle 03:40, chieste da «Review PR e migration»). `LAVORO-APERTO.md` e `AZIONI-IN-ATTESA.md`
 sono vicine al tetto di 200.000 caratteri. Nessuno aggiunge carte senza toglierne altrettante. Le voci di
 `LAVORO-APERTO.md` le sposta solo la sessione delle unioni. Alle 03:50 `AZIONI-IN-ATTESA.md` è a 199.510 caratteri su

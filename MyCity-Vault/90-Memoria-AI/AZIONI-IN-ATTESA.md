@@ -31,11 +31,51 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #333 — Collega Instagram e la pagina di MyCity al pubblicatore automatico · ⏳ accodata 2026-12-08 01:25 · aggiornata 2026-12-08 13:10 · @builder-automazioni
+### 🟡 #336 — Accendi l'avviso su Telegram per gli ordini fermi da più di due ore · ⏳ accodata 2026-12-09 03:15 · @builder-automazioni
 
-**In parole semplici.** Il pubblicatore automatico è il flusso di n8n che fa uscire da solo i post dei clienti dell'agenzia. Oggi non può pubblicare per MyCity. L'ho controllato alle 13:00 dell'8/12: vede solo le due pagine di Tropico Latino, e nel foglio dei clienti MyCity non c'è. Meta deve dargli il permesso sulla pagina «mycity» e su mycity.pc.
+Il 9/12 cinque ordini di Pane Quotidiano erano fermi da 8 a 26 giorni, e nessuno l'aveva visto. Il flusso 21 di n8n adesso riconosce un ordine fermo da più di 2 ore. Lo scrive su Telegram una volta sola, e dalle 22 alle 7 tace.
+- Unisci le due richieste, quella dei flussi e quella dell'AD.
+- Conferma l'orario di silenzio, poi scrivi «ok 336».
 
-**Cosa cambia per te.** Esempio: il carosello di mercoledì 9 alle 13:00 esce da solo, anche se sei in giro. Senza questo passaggio lo pubblichi tu dal telefono, ogni volta. Con lo stesso permesso può partire anche la pubblicità da 100 € (card #296).
+Non ho verificato il flusso vero su n8n, né la chiave del database dentro n8n: l'ultima volta buona è il 25/11.
+
+Cosa cambia: un ordine che nessuno muove ti arriva su Telegram entro 2 ore e un quarto, non dopo 26 giorni.
+Se va bene: lo ricarico su n8n con gli avvisi veri e lo accendo; al primo messaggio controlliamo insieme che i 5 ordini di oggi ci siano tutti.
+
+Dettagli: `N8N/flussi/21-sentinella-dati/` (n8n `TAaW258Swe9Df02q`), poi `node flussi/21-sentinella-dati/costruisci.mjs --manda --vero` e accensione. Consegna: `consegne/audit/2026-12-09-avviso-ordini-fermi.md`.
+
+---
+
+### 🟡 #335 — Spegni i due appuntamenti del Pannello che mettono in coda lavori che nessuno fa · ⏳ accodata 2026-12-09 03:15 · @devops-sre
+
+Il battito delle 10:00 e il report delle 20:07 accodano lavori al server dell'AD, spento dal 24/11. Oggi 1 giro e 15 compiti aspettano per niente.
+- Strada A, consigliata: spegnerli su Vercel, da Impostazioni e poi Cron Jobs.
+- Strada B: farli fare all'AD col piano Max. Strada C: il flusso 25 al posto del report.
+- Scrivi «ok 335 A», o la lettera che scegli.
+
+Non ho verificato perché il report non nasce dal 5/8, né se il pulsante di Vercel c'è ancora.
+
+Cosa cambia: niente più lavori fantasma ogni mattina, e il Pannello smette di mostrare un cuore che batte a vuoto. Nessun dato si cancella: i lavori in attesa diventano «annullato».
+Se va bene: segno «annullato» i 16 lavori in attesa e il giorno dopo alle 10:05 controllo che non ne sia nato nessuno.
+
+Dettagli: `pannello/vercel.json`, tabella `lavori` del database della memoria; strade e numeri nella stessa consegna della card #336.
+
+---
+
+### 🟡 #334 — Scegli come far uscire i video su TikTok · ⏳ accodata 2026-12-09 03:58 · @builder-automazioni
+
+**Scelta.** Il collegamento ufficiale di TikTok chiede un esame difficile per un uso interno. Consiglio: video e testo su Telegram all'ora giusta, e pubblichi tu. «ok 334» per questa, «334 esterno» per un programma a pagamento. Dettagli: `consegne/social/mycity/collegamento-social-2026-12-09.md`.
+
+Cosa cambia: i reel di MyCity escono anche su TikTok all'ora del calendario, gratis.
+Se va bene: aggiungo al calendario il promemoria TikTok su Telegram.
+
+---
+
+### 🔴 #333 — Collega Instagram e la pagina di MyCity al pubblicatore automatico · ⏳ accodata 2026-12-08 01:25 · aggiornata 2026-12-09 03:58 · @builder-automazioni
+
+**In parole semplici.** Il pubblicatore automatico è il flusso di n8n che fa uscire da solo i post dei clienti dell'agenzia. Oggi non può pubblicare per MyCity: Meta deve dargli la pagina «mycity» e mycity.pc.
+
+**Cosa cambia per te.** Esempio: il carosello di mercoledì 9 alle 13:00 esce da solo, anche se sei in giro. Senza questo passaggio lo pubblichi tu dal telefono, ogni volta.
 
 **Cosa devi fare tu.** Circa dieci minuti, dal computer.
 1. Nell'app di Instagram trasforma mycity.pc in un account professionale (Impostazioni, Tipo di account) e collegalo alla pagina Facebook «mycity».
@@ -43,12 +83,12 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 3. Nella stessa pagina, alla voce Utenti di sistema: assegna pagina e Instagram all'utente di sistema che usa già per Tropico Latino, col controllo completo.
 4. Scrivi «ok 333».
 
-**Cosa non ho verificato.** Il tuo portafoglio su Meta non lo vedo. Non so se il permesso che ha oggi l'utente di sistema basta anche per una pagina nuova. Se non basta, va rigenerato il suo codice di accesso, e te lo dico al primo tentativo.
+**Cosa non ho verificato.** Il tuo portafoglio su Meta non lo vedo. La chiave ha già i permessi per pubblicare: non va rigenerata, salvo per la pubblicità.
 
 Cosa cambia: i post e le storie di MyCity escono da soli all'ora scritta nel calendario, anche quando consegni.
 Se va bene: attivo MyCity nel foglio dei clienti, provo una storia di prova e poi carico le uscite del pacchetto (card #332) con data e ora.
 
-Dettagli: flusso «01 · Pubblica contenuti (Instagram + Facebook)» (HP8njF4fXq3aTXDa) legge il foglio «Social Clienti», righe con stato approvato e data_ora; il cliente vuole ig_user_id e fb_page_id, che scrive il flusso «10 · Attiva cliente». Controllo dell'8/12 13:00 con «AD · Calendario e Meta (a mano)»: me/accounts restituisce solo «Tropico Latino » e «El Tropico Latino»; la scheda Clienti ha 16 righe, nessuna di MyCity. Ricontrollato alle 15:49 dell'8/12 (esecuzione 16343): uguale, solo le due pagine di Tropico Latino coi loro Instagram. Le storie pubblicate dall'API non hanno l'adesivo link: resta la freccia verso «Invia messaggio». TikTok non ha pubblicatore: sempre a mano. Fatto `social.profili-mycity`.
+Dettagli: flussi, ID, permessi e controlli nello stesso file della card #334.
 
 ---
 
