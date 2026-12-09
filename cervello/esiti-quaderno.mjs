@@ -18,10 +18,16 @@
 /**
  * La riga di nascita non è un lavoro: la scrive l'AD quando crea il senior. Il 9/12 il capo del
  * personale ha trovato che 11 dei 45 «al lavoro nel mese» avevano solo quella: i veri erano 34.
+ * Conta come nascita anche la correzione della propria riga di nascita («Correzione della riga di
+ * nascita del 4/12», regista-virale). Le parole devono stare all'INIZIO del contesto: il collaudo del
+ * 9/12 ha bocciato la versione che le cercava ovunque, perché una riga di lavoro che racconta il conto
+ * delle nascite («… non conta più la riga di nascita …») finiva fra le nascite, e il gate del giro
+ * chiamava inadempiente chi aveva appena scritto il suo esito.
  * @param {string} contesto il primo pezzo della riga, dopo data e ora («Nascita del senior per …»).
  */
 export function rigaDiNascita(contesto) {
-  return /^(nascita|nasce|nato|nata)\b/i.test(String(contesto || "").trim()) || /riga di nascita/i.test(String(contesto || ""));
+  const c = String(contesto || "").trim();
+  return /^(nascita|nasce|nato|nata)\b/i.test(c) || /^correzione della riga di nascita\b/i.test(c);
 }
 
 // «- 2026-12-09 03:14 · Nascita del senior … · V4 C5 …» → il pezzo dopo la data, fino al primo « · ».

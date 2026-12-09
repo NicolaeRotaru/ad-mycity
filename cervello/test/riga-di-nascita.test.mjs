@@ -43,7 +43,7 @@ const lavoro = (quando) =>
   `- ${quando} · sollecito gentile al Caffè per il canone di dicembre · V4 C4 A4 K4 I4 M4 E4 (media 4.00) · atteso 1 pagamento → reale 1 pagamento · #incassi`;
 // La riga dell'AD che ASSUME: porta lo stesso tag, ma è lavoro vero del direttore, non la sua nascita.
 const assunzioneDellAd = (quando) =>
-  `- ${quando} · senior da 135 a 200: 65 mansionari in 9 squadre, collaudo indipendente · V4 C5 A4 K4 I4 M5 E4 (media 4.29) · atteso 65 senior che passano lo stampo → reale 65/65 · #assunzione-2026-12-09 #squadra`;
+  `- ${quando} · senior da 135 a 200: 65 mansionari in 9 squadre, collaudo indipendente · V4 C5 A4 K4 I4 M5 E4 (media 4.29) · atteso i mansionari nuovi che passano lo stampo → reale tutti passano · #assunzione-2026-12-09 #squadra`;
 
 /** Una casa finta: il cervello vero copiato, il roster e i quaderni dati. Ritorna la radice. */
 function casaFinta({ roster, quaderni }) {
@@ -101,7 +101,7 @@ test("il tag #assunzione nel quaderno dell'AD resta lavoro: lì è chi assume, n
   try {
     const s = sonda(dir);
     const ad = s.quaderni.find((x) => x.reparto === "ad");
-    assert.equal(ad.righe_esito, 1, "assumere 65 senior è lavoro del direttore");
+    assert.equal(ad.righe_esito, 1, "assumere i senior nuovi è lavoro del direttore");
     assert.equal(ad.nascita, false);
     assert.equal(ad.fermo, false);
     assert.equal(s.quaderni.find((x) => x.reparto === "tech").vuoto, true);
@@ -171,6 +171,31 @@ test("la controprova: una nascita scritta con parole nuove non sparisce nel lavo
     const s = sonda(dir);
     assert.deepEqual(s.nascite_da_controllare, ["scritto-male"], "il senior con la riga dubbia sì; l'AD che assume e il nato riconosciuto no");
     assert.equal(s.quaderni.find((x) => x.reparto === "scritto-male").tag_assunzione_su_lavoro, 1);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("una riga di lavoro che PARLA della riga di nascita resta lavoro (collaudo del 9/12)", () => {
+  // Il collaudo ha bocciato la prima versione: «riga di nascita» in un punto qualsiasi del contesto bastava
+  // a farla contare come nascita. Questa è la riga con cui l'AD chiude proprio questo lavoro.
+  const oggi = adessoPiacenza();
+  const chiusura = `- ${oggi} · Il conto dei senior al lavoro non conta più la riga di nascita: 63 su 201, non 141 · V4 C4 A4 K4 I4 M4 E4 (media 4.00) · atteso il conto senza le nascite → reale il conto senza le nascite · #squadra`;
+  // E la correzione di una riga di nascita, com'è nel quaderno di regista-virale, resta parte della nascita.
+  const correzione = `- 2026-12-05 22:07 · Correzione della riga di nascita del 4/12: la risoluzione era quella della copia leggera · V4 C4 A4 K4 I3 M4 E4 (media 3.86) · atteso 720x1280 → reale 1080x1920 · #video`;
+  const dir = casaFinta({
+    roster: ["tech", "regista"],
+    quaderni: { tech: quaderno("tech", chiusura), regista: quaderno("regista", correzione, nascita("2026-12-04 12:17")) },
+  });
+  try {
+    const s = sonda(dir);
+    const tech = s.quaderni.find((x) => x.reparto === "tech");
+    assert.equal(tech.righe_esito, 1, "chi scrive «riga di nascita» a metà frase sta raccontando un lavoro");
+    assert.equal(tech.nascita, false);
+    assert.equal(tech.fermo, false, "l'esito di oggi rende vivo il quaderno, e il gate non lo chiama inadempiente");
+    const regista = s.quaderni.find((x) => x.reparto === "regista");
+    assert.equal(regista.righe_esito, 0, "la correzione della propria riga di nascita non è un lavoro nuovo");
+    assert.equal(regista.righe_nascita, 2);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
