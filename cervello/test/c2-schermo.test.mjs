@@ -267,8 +267,8 @@ test("AR-225 · su un telefono da 375 punti nessun numero resta fuori dallo sche
 // coda la intercetta il browser e risponde lui, quindi nessun database viene toccato.
 const TELEFONO_UFFICIO = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" };
 
-async function apriUfficio() {
-  const { p, errori } = await apri("/ufficio", TELEFONO_UFFICIO);
+async function apriUfficio(formato = TELEFONO_UFFICIO, prima = null) {
+  const { p, errori } = await apri("/ufficio", formato);
   // La porta (9/12/2026): senza login la pagina mostra la scheda della password, non l'ufficio.
   assert.equal(await p.locator("canvas").count(), 0, "senza login l'ufficio non deve vedersi");
   assert.equal(await p.locator('input[type="password"]').count(), 1, "senza login deve esserci la scheda della password");
@@ -278,6 +278,7 @@ async function apriUfficio() {
     return r.status;
   }, PASSWORD_PROVA);
   assert.equal(entrato, 200, `il login di prova non è entrato (risposta ${entrato}): il Pannello acceso ha un'altra PANNELLO_PASSWORD?`);
+  if (prima) await prima(p); // per le prove che cambiano i dati che l'ufficio legge (chi lavora, chi dorme)
   await p.reload({ waitUntil: "networkidle", timeout: 90000 });
   await p.waitForTimeout(2000);
   const inviati = [];
@@ -685,6 +686,54 @@ test("UFFICIO · col telefono in orizzontale, dove la pianta ci sta tutta, il su
   const nota = (await p.locator('[role="note"]').textContent()).trim();
   if (v.w * v.cam.k <= v.cw + 0.5) assert.ok(!/trascina/i.test(nota), `la pianta ci sta tutta, ma il suggerimento dice «${nota}»`);
   else assert.ok(/trascina/i.test(nota), `la pianta è più larga dello schermo, ma il suggerimento non dice di trascinare: «${nota}»`);
+  assert.deepEqual(errori, []);
+  await p.close();
+});
+
+// 9/12/2026 — Nicola, davanti alla pianta intera di notte: «non riesco a capire chi sta lavorando in questo
+// momento, mettigli un segnalino per identificarlo». Da lontano una persona è di 5 punti: chi lavora deve
+// portare sopra la testa un segno che si vede, col suo nome, e quel segno deve aprire la sua scheda.
+// La prova è sullo schermo largo (è lì che Nicola guardava): due senior messi «al lavoro» nei dati, tutti
+// gli altri svegli. ROSSA sul codice di prima: lì il segnalino non esisteva.
+test("UFFICIO · chi lavora porta un segnalino col nome sopra la testa, solo lui, e toccarlo apre la sua scheda", async () => {
+  const AL_LAVORO = ["finanza", "seo"];
+  const { p, errori } = await apriUfficio({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" }, (pg) =>
+    pg.route("**/api/ufficio", async (r) => {
+      const risposta = await r.fetch();
+      if (risposta.status() !== 200) return r.fulfill({ response: risposta });
+      const j = await risposta.json();
+      for (const s of j.senior) s.stato = AL_LAVORO.includes(s.nome) ? "lavora" : "sveglio";
+      return r.fulfill({ response: risposta, json: j });
+    }),
+  );
+  await p.waitForTimeout(1200);
+  const pianta = await p.evaluate(() => {
+    const c = document.querySelector("canvas");
+    const info = c.__pianta || {};
+    const dpr = c.width / c.getBoundingClientRect().width;
+    const g = c.getContext("2d");
+    // Il colore dentro ogni segnalino, nel margine destro della pillola (dopo il nome) o nella testa della goccia.
+    const colori = (info.segnalini || []).map(([x, y, w, h, nome]) => {
+      const px = h === 21 ? [x + w - 4, y + h / 2] : [x + w / 2, y + 3.5];
+      const d = g.getImageData(Math.round(px[0] * dpr), Math.round(px[1] * dpr), 1, 1).data;
+      return { nome, rgb: [d[0], d[1], d[2]], pillola: h === 21 };
+    });
+    return { segnalini: info.segnalini ? info.segnalini.map((s) => s[4]) : null, colori };
+  });
+  assert.ok(Array.isArray(pianta.segnalini), "la pianta non disegna nessun segnalino: chi lavora non si distingue da chi è sveglio");
+  assert.deepEqual([...pianta.segnalini].sort(), [...AL_LAVORO].sort(), `il segnalino deve stare solo su chi lavora: lo trovo su ${JSON.stringify(pianta.segnalini)}`);
+  for (const c of pianta.colori) {
+    assert.ok(c.pillola, `in due al lavoro il segnalino di «${c.nome}» deve portare il nome scritto`);
+    const [r, g, b] = c.rgb;
+    // Il colore «al lavoro» (#3cc0b0): verde acqua, ben diverso dal blu degli svegli e dal buio della notte.
+    assert.ok(Math.abs(r - 60) < 30 && Math.abs(g - 192) < 30 && Math.abs(b - 176) < 30, `il segnalino di «${c.nome}» non si vede: lì la pianta è rgb(${c.rgb.join(",")})`);
+  }
+  // Toccato il segnalino, si apre la scheda di quella persona.
+  const [x, y, w, h] = await p.evaluate(() => document.querySelector("canvas").__pianta.segnalini.find((s) => s[4] === "finanza"));
+  const box = await p.locator("canvas").boundingBox();
+  await p.mouse.click(box.x + x + w / 2, box.y + y + h / 2);
+  await p.waitForTimeout(600);
+  assert.equal(await p.locator('[aria-label="La scheda di finanza"]').count(), 1, "toccato il segnalino di «finanza», ma la sua scheda non si è aperta");
   assert.deepEqual(errori, []);
   await p.close();
 });
