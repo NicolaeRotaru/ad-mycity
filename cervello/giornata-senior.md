@@ -28,7 +28,7 @@ Quando un senior prende un lavoro, promette un giorno. Se il giorno passa, la ca
 
 ## Cosa devi fare
 
-Niente per far funzionare la scrivania: legge solo file che ci sono già. Una cosa la decidi tu, ed è la più importante. Un senior esiste solo quando qualcuno lo chiama: la scrivania gli dà la memoria della giornata, il turno gli dà la giornata. Il turno è la card del capo del personale, 6 senior a settimana.
+Niente per far funzionare la scrivania: legge solo file che ci sono già. Una cosa la decidi tu, ed è la più importante. Un senior esiste solo quando qualcuno lo chiama: la scrivania gli dà la memoria della giornata, il turno gli dà la giornata. Il turno è la card del capo del personale: sei colleghi a settimana.
 
 ## Cosa non ho verificato
 

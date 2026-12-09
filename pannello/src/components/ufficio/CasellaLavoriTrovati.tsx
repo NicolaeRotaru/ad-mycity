@@ -5,7 +5,7 @@
 // grafica: lì restano solo l'import, il punto dove si monta e il tasto nel profilo.
 // Niente parte da qui: «Affidalo» prepara il compito nel profilo del senior, e lo manda Nicola. Le regole della caccia
 // sono in @/lib/ufficio/caccia (pure, provate da lib/ufficio-caccia.test.mts); la lettura nella rotta /api/ufficio/lavori-trovati.
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { aperto, type Caccia, type Colore, type FonteTrovato, type LavoroTrovato, type StatoTrovato } from "@/lib/ufficio/caccia";
 import { parolePromessa } from "@/lib/ufficio/scrivania";
 
@@ -59,24 +59,30 @@ export function useLavoriTrovati() {
   const [trovati, setTrovati] = useState<DatiTrovati | null | undefined>(undefined);
   // Archiviare non cancella niente (regola base di Nicola): il lavoro resta nella fonte, qui si nasconde. Su questo dispositivo.
   const [archiviati, setArchiviati] = useState<string[]>([]);
+  // L'elenco corrente sta anche qui, così il salvataggio parte fuori dall'aggiornamento di stato:
+  // un aggiornamento React deve solo calcolare, e in sviluppo gira due volte.
+  const archiviatiOra = useRef<string[]>([]);
   useEffect(() => {
     try {
       const a = JSON.parse(localStorage.getItem(CHIAVE_ARCHIVIO) || "[]");
-      if (Array.isArray(a)) setArchiviati(a.filter((x) => typeof x === "string"));
+      if (Array.isArray(a)) {
+        archiviatiOra.current = a.filter((x) => typeof x === "string");
+        setArchiviati(archiviatiOra.current);
+      }
     } catch {
       /* niente memoria locale: si parte da zero archiviati */
     }
   }, []);
   const archivia = useCallback((id: string, si: boolean) => {
-    setArchiviati((prima) => {
-      const nuovi = si ? [...new Set([...prima, id])] : prima.filter((x) => x !== id);
-      try {
-        localStorage.setItem(CHIAVE_ARCHIVIO, JSON.stringify(nuovi));
-      } catch {
-        /* resta solo per questa visita */
-      }
-      return nuovi;
-    });
+    const prima = archiviatiOra.current;
+    const nuovi = si ? [...new Set([...prima, id])] : prima.filter((x) => x !== id);
+    archiviatiOra.current = nuovi;
+    setArchiviati(nuovi);
+    try {
+      localStorage.setItem(CHIAVE_ARCHIVIO, JSON.stringify(nuovi));
+    } catch {
+      /* resta solo per questa visita */
+    }
   }, []);
   const ricarica = useCallback(async () => {
     try {

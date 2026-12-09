@@ -1,82 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 04:21",
+  "aggiornato": "2026-12-09 04:40",
   "scansioni": [
-    {
-      "quando": "2026-10-28 01:01",
-      "casa": "marketplace",
-      "dimensione": "privacy-legale",
-      "repo": "marketplace",
-      "modo": "workflow",
-      "chi": "riesame wf_b9d92819-bde (qa)",
-      "trovati": 14,
-      "schede": [
-        "Senza chiave di servizio, «Annulla eliminazione» dice «Riprova fra un momento» invece di dove scrivere, e promette risposta entro un mese a chi ha solo 7 giorni",
-        "Quando nessun canale arriva a una persona, chi chiede la cancellazione resta senza una strada e senza il diritto di reclamo al Garante, e il server non annota chi era",
-        "Il controllo «il modulo arriva a una persona» guarda solo che le variabili non siano vuote: col supporto su mycity.it le richieste privacy vanno dove nessuno legge",
-        "Cookie policy senza casella: due parentesi di fila e un «casella privacy non ancora attiva» che l'informativa privacy non dice",
-        "La correzione della cookie policy non ha una prova: se torna il vecchio mailto al ripiego, i test restano verdi",
-        "La cookie policy dice che il cookie di accesso dura una settimana, ma resta sul dispositivo 400 giorni",
-        "Il sito non dice chi c'è dietro: niente nome, sede, partita IVA né PEC, il titolare risulta solo «MyCity»",
-        "Cancellazione ferma per un guasto tra l'ottavo e il trentesimo giorno: la pagina conta ancora «tra 0 giorni» con una data già passata",
-        "La cookie policy, fra i trasferimenti fuori dall'Unione europea, non nomina PostHog, che la sua stessa tabella mette negli Stati Uniti",
-        "La cookie policy dice che il cookie _ga di Google Analytics dura 14 mesi, ma il sito non ne fissa la durata e quella predefinita è di 2 anni",
-        "Termini, Privacy e Cookie dicono in pubblico di essere bozze da far validare a un avvocato prima del lancio",
-        "Termini e Privacy sono cambiati diciotto volte da agosto ma dicono ancora «versione 2.0 del 24 maggio», e a chi li aveva accettati non viene chiesto di riaccettarli",
-        "La cookie policy dice che i cookie funzionali ricordano lingua, ultima ricerca e mappa salvata, e subito dopo che non ne installiamo nessuno",
-        "Chi aspetta la cancellazione può riscrivere da solo l'avviso che il sito gli rimostra come «quello che ti abbiamo detto, parola per parola»"
-      ],
-      "nota": "riesame del perimetro della fase 2, 27/10 sera: 9 revisori, 11 verificatori; gravi nati confermati 1584 e 1658",
-      "file": {
-        "app/cookies/page.tsx": "c8b0e2bfadfa"
-      }
-    },
-    {
-      "quando": "2026-10-28 01:01",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "workflow",
-      "chi": "riesame wf_b9d92819-bde (qa)",
-      "trovati": 20,
-      "schede": [
-        "Dopo il pagamento la pagina dell'ordine scrive «Spedizione GRATUITA» sopra «Consegna MyCity 3,00 €», su ogni ordine (cliente e negoziante)",
-        "L'email «3 cose da sapere» promette a ogni nuovo cliente «oppure la ritiri tu», ma il ritiro in negozio è spento",
-        "Spedizioni e Domande frequenti promettono «a negozio chiuso puoi prenotare per domani», ma la sera prima del giorno di chiusura la cassa rifiuta tutte le fasce",
-        "La pagina Spedizioni dice «ti diciamo subito se ci arriviamo», ma la cassa avvisa del fuori zona solo al clic finale (chi non ha l’account, dopo l’accesso)",
-        "Le note nel codice dei conti dicono ancora «tariffa fissa» e «la consegna paga da sola il fattorino»: col codice sconto è falso, e chi ci crede sbaglia i bonifici",
-        "La prova sulle «quattro promesse della home» controlla un elenco che nessuna pagina mostra: se la home torna a promettere «gratis», le prove restano verdi",
-        "Su ogni scheda prodotto c'è scritto «oppure con carta adesso», ma in produzione la carta non si può usare",
-        "Promessa 30-60 min al limite in bici: 55 min a 10 km senza contare l'andata del fattorino al negozio",
-        "Nel carrello diciamo che ogni euro va ai negozi e che la nostra parte è solo la consegna, ma teniamo anche il 10% della merce",
-        "La home e «Come funziona» promettono «ti rimborsiamo senza domande» su un forno, dove il reso per legge non c'è",
-        "Se manca la posizione del negozio o dell'indirizzo, il confine dei 10 km non scatta: l'ordine passa a qualunque distanza",
-        "L'email di annullo dice «il credito che avevi usato ti è stato restituito» anche quando la restituzione del credito è fallita",
-        "Chi aspetta la cancellazione può ricevere un'email con una cifra diversa da quella che la pagina dell'account dice di avergli mandato",
-        "L'email che spiega a chi aspetta la cancellazione perché è ferma arriva nuda: senza intestazione MyCity e senza il piede con Privacy e Preferenze",
-        "Avvisi ed email in un giro senza tetto di tempo: con posta appesa e ~15 in attesa, gli ultimi non hanno nemmeno l'avviso nel pannello",
-        "Email di annullo spedita dentro la richiesta, senza coda: fino a circa 20 s di attesa, e se fallisce resta solo nel registro",
-        "Nell'email di annullo mancano il nome del negozio e il numero d'ordine nello stesso formato della conferma",
-        "Se l'annullo di un ordine non riesce a restituire il credito MyCity usato, il cliente lo perde e nessuno se ne accorge",
-        "Commento falso 'da nessuna porta': import CSV e Nuovo prodotto scrivono status available dal browser",
-        "Quando un ordine si annulla e la merce non riesce a tornare a scaffale, il prodotto resta con meno pezzi del vero e non resta traccia dell'errore"
-      ],
-      "nota": "riesame del perimetro della fase 2, 27/10 sera: 9 revisori, 11 verificatori; gravi nati confermati 1584 e 1658",
-      "file": {
-        "lib/geo.ts": "27af79961955",
-        "lib/ordini/prezzi.ts": "d22fded5b4ef",
-        "lib/api/middleware.ts": "463797b6eaab",
-        "lib/constants.ts": "56fd3ef724e1",
-        "lib/cron-cancellazioni.ts": "2e6a0d7d9abb",
-        "lib/email/templates.ts": "6fdc0e134c0d",
-        "lib/legal/titolare.ts": "fd5a9f9fc704",
-        "lib/ordini/annulla.ts": "1ec0b30906b1",
-        "lib/privacy/avvisi-a-chi-aspetta.ts": "28eeee00a85a",
-        "lib/products/salvataggio-tracciato.ts": "969741ca45c4",
-        "lib/promesse-pubbliche.ts": "9ca973020efb",
-        "lib/shipping.ts": "6e4843d446ec"
-      }
-    },
     {
       "quando": "2026-10-28 01:01",
       "casa": "marketplace",
@@ -7676,6 +7601,43 @@
         "pannello/src/lib/ufficio/scrivania.ts": "106e9f632f4b",
         "pannello/src/lib/ufficio/via-ad.ts": "020e69ea534c",
         "pannello/src/middleware.ts": "f5e1ed9bcb77"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:40",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/carta-caccia.mjs": "33946ded917c",
+        "cervello/lavori-trovati.mjs": "2562a3070584",
+        "cervello/prompt-senior.mjs": "ea32ec4b37ef",
+        "cervello/scrivania.mjs": "33be4ddea703"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:40",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/CasellaLavoriTrovati.tsx": "ef2fec9ce739",
+        "pannello/src/components/ufficio/ScrivaniaSenior.tsx": "0a3d108c1543",
+        "pannello/src/components/ufficio/Ufficio.tsx": "960fe7749ea6",
+        "pannello/src/lib/ufficio/caccia-server.ts": "f37de4a44e34",
+        "pannello/src/lib/ufficio/caccia.ts": "245d5c6eb214",
+        "pannello/src/lib/ufficio/compito.ts": "504cb82b1cab",
+        "pannello/src/lib/ufficio/scrivania.ts": "106e9f632f4b"
       }
     }
   ]

@@ -14,9 +14,10 @@
  *   node cervello/carta-caccia.mjs --scrivi   # le mette dove mancano
  * Exit: 0 tutti a posto (o sistemati) · 1 qualcuno manca · 2 un mansionario non ha il punto dove metterle, o la cartella è vuota.
  */
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { elencaFile } from "./perimetro.mjs";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 const CARTELLA = process.env.CARTA_CACCIA_DIR || join(QUI, "..", ".claude", "agents");
@@ -47,7 +48,13 @@ export function conLeRighe(testo, nome = "mansionario") {
 
 function main(argv) {
   const scrivi = argv.includes("--scrivi");
-  const nomi = readdirSync(CARTELLA).filter((f) => f.endsWith(".md")).sort();
+  // Il perimetro si misura sul disco, sottocartelle comprese: un mansionario messo in una
+  // cartella dentro .claude/agents/ resterebbe senza la riga e il controllo direbbe verde.
+  const nomi = elencaFile(CARTELLA, { estensioni: [".md"] });
+  if (nomi == null) {
+    console.error(`⚪ non riesco a leggere ${CARTELLA}: non ho guardato niente.`);
+    return 2;
+  }
   // Zero mansionari guardati non è un verde: è una cartella sbagliata.
   if (!nomi.length) {
     console.error(`⚪ nessun mansionario in ${CARTELLA}: non ho guardato niente.`);

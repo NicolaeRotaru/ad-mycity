@@ -6,8 +6,14 @@
 // Sola lettura. Le regole sono in @/lib/ufficio/scrivania (provate da lib/ufficio-scrivania.test.mts); la lettura
 // nella rotta /api/ufficio/scrivania. Sta in un file suo perché la pagina Ufficio la rifà la sessione della grafica.
 import { useEffect, useState } from "react";
+import { usePanelSync } from "@/lib/panel-sync";
 import { giornoCorto } from "@/lib/ufficio/caccia";
 import { GIORNI_FERMO, parolePromessa, quantoFa, type Scrivania } from "@/lib/ufficio/scrivania";
+
+/** Se la scrivania di questo senior è già sullo schermo la tiene; se non c'era, dice «non si legge». */
+function tieniSeGiaLetta(senior: string) {
+  return (prima: Scrivania | null | undefined) => (prima && prima.senior === senior ? prima : null);
+}
 
 /** `ora`: l'ora dell'ultima caccia ai lavori. Quando cambia, la scrivania si rilegge (promesse prese, lavori chiusi). */
 export function ScrivaniaSenior({ senior, ora }: { senior: string; ora: string | null }) {
@@ -15,6 +21,9 @@ export function ScrivaniaSenior({ senior, ora }: { senior: string; ora: string |
   const [scrivania, setScrivania] = useState<Scrivania | null | undefined>(undefined);
   // Il login dura 30 giorni: quando scade lo si dice in parole, non «il Pannello non ha risposto».
   const [scaduto, setScaduto] = useState(false);
+  // Quando un lavoro finisce e pubblica la memoria (un esito, una promessa presa) la scrivania si rilegge da sola.
+  const [giro, setGiro] = useState(0);
+  usePanelSync(["memoria"], () => setGiro((n) => n + 1));
   useEffect(() => setScrivania(undefined), [senior]);
   useEffect(() => {
     let vivo = true;
@@ -22,13 +31,16 @@ export function ScrivaniaSenior({ senior, ora }: { senior: string; ora: string |
       .then(async (r) => {
         if (r.status === 401) return vivo && setScaduto(true);
         const j = await r.json().catch(() => null);
-        if (vivo) setScrivania(r.ok && j?.senior === senior && typeof j?.primaCosa === "string" ? (j as Scrivania) : null);
+        if (!vivo) return;
+        if (r.ok && j?.senior === senior && typeof j?.primaCosa === "string") setScrivania(j as Scrivania);
+        else setScrivania(tieniSeGiaLetta(senior));
       })
-      .catch(() => vivo && setScrivania(null));
+      // Una rilettura che fallisce non cancella la scrivania già mostrata: resta quella di prima.
+      .catch(() => vivo && setScrivania(tieniSeGiaLetta(senior)));
     return () => {
       vivo = false;
     };
-  }, [senior, ora]);
+  }, [senior, ora, giro]);
 
   // La scrivania: quello che un senior vero guarda la mattina prima di scegliere il lavoro.
   const s = scrivania && scrivania.senior === senior ? scrivania : null;
