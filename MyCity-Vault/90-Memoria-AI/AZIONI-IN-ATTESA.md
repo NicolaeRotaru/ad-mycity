@@ -2179,7 +2179,8 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-## Metti la chiave dell'IA su Vercel: la modifica che riaccende i prodotti con l'IA è già unita (aggiunta 2026-12-05 22:45, aggiornata 2026-12-09 02:45)
+## Metti la chiave dell'IA su Vercel: la modifica che riaccende i prodotti con l'IA è già unita (aggiunta 2026-12-05 22:45, chiusa 2026-12-09 02:55)
+**Stato:** ❌ NON SI FA — 2026-12-09 02:50, Nicola: «non voglio pagare api, usa il mio obbonamento ovunque c'è bisogno di api a pagamento di claude». Il sito non può usare l'abbonamento: Anthropic non permette di far passare dal piano Max le richieste dei propri utenti (pagina «Legal and compliance» della documentazione di Claude Code, letta il 9/12 alle 02:50). Resta la decisione del 24/11: l'IA del sito si rispegne (richiesta del sito numero 430) e i prodotti con l'IA li prepara l'AD.
 - **Reparto:** @tech, con l'AD.
 - **Colore:** 🔴. È una spesa nuova: ogni prodotto fatto con l'IA costa qualche centesimo. Il tetto c'è già: al massimo 20 euro al giorno, poi l'IA si ferma da sola fino al giorno dopo. La variabile del tetto su Vercel l'ho vista il 2026-12-05 alle 23:30, solo il nome.
 - **⚠️ Cambia una tua decisione:** il 24/11 hai deciso «si resta sul piano Max e non si paga MAI un'API di IA: le funzioni IA del sito restano spente». Riaccendere i prodotti con l'IA vuol dire pagare l'API. Con il tuo sì aggiorno il fatto nel registro (`ad.uso-e-crediti`). Stima mia, non misurata: circa 2 centesimi per prodotto fatto da una foto.
