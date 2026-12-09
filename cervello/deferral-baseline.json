@@ -3,7 +3,7 @@
   "_come_si_usa": "Ogni voce è un agente il cui disallineamento esisteva già il giorno della misura. La lista può solo ACCORCIARSI: quando allinei un agente, toglilo da qui (il guardiano te lo dice da solo). Aggiungere una voce è una decisione visibile, da motivare — non un effetto collaterale.",
   "dichiarato_il": "2026-07-29",
   "misurato_con": "node cervello/deferral-agenti.mjs --conta",
-  "totale": 13,
+  "totale": 12,
   "agenti": {
     "ai-designer": {
       "solo_roster": [
@@ -57,12 +57,6 @@
       "solo_roster": [
         "dispatch",
         "rider-fleet"
-      ],
-      "solo_scheda": []
-    },
-    "prompt-engineer": {
-      "solo_roster": [
-        "people-talent"
       ],
       "solo_scheda": []
     },

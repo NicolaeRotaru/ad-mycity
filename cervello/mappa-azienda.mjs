@@ -333,7 +333,7 @@ function pagina({ n8n, negozi, codice, peso }) {
   // I prezzi vengono dal registro dei fatti, non da questo file (terza passata sul listino, 06/12/2026).
   const listino = listinoInParole(listinoDiOggi());
   L.push(`| **SDG** (fino al 05/12/2026 anche «scattiDG») | l'agenzia di Nicola, partner di MyCity: ${listino.sdg}; il preventivo lo firma MyCity | registro-fatti, \`sdg.abbonamenti\`, \`agenzia.nome\` |`);
-  L.push("| **L'organizzazione dell'AD** | l'AD, i 135 senior, la memoria e n8n come mani: fa girare MyCity e SDG. Il nome nuovo è da scegliere | DECISIONI 24/11 21:23 |");
+  L.push("| **L'organizzazione dell'AD** | l'AD, i 201 senior, la memoria e n8n come mani: fa girare MyCity e SDG. Il nome nuovo è da scegliere | DECISIONI 24/11 21:23 |");
   L.push('', "Com'è fatta dentro la macchina dell'AD (le sue 9 parti): `MAPPA-MACCHINA.md`.", '');
 
   L.push('## Dove gira ogni cosa', '');

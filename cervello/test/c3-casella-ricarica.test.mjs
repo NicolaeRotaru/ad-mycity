@@ -124,7 +124,7 @@ prova("AR-408: la bozza ripescata non copre MAI quella che stai scrivendo adesso
   assert.notEqual(M.chiaveBozza("assistente"), M.chiaveBozza("fluttuante"), "una chiave per superficie");
 });
 
-prova("AR-408: RegisterSW e la barra di scrittura sono collegati alla regola", () => {
+prova("AR-408: RegisterSW è collegato alla regola", () => {
   const sw = leggi("components/RegisterSW.tsx");
   assert.ok(/decidiRicaricaPagina\(/.test(sw), "la decisione non è più nel gestore");
   assert.ok(/serviceWorker\.controller/.test(sw), "la guardia standard che mancava");
@@ -132,9 +132,8 @@ prova("AR-408: RegisterSW e la barra di scrittura sono collegati alla regola", (
     sw.indexOf("serviceWorker.controller") < sw.indexOf('register("/sw.js")'),
     "e va letta PRIMA della registrazione, o la domanda non ha più risposta",
   );
-  const barra = leggi("components/BarraScritturaChat.tsx");
-  assert.ok(/segnaLavoroInCorso\(/.test(barra), "chi scrive dichiara il gesto in corso");
-  assert.ok(/chiaveBozza\(/.test(barra) && /sessionStorage/.test(barra), "e la bozza sopravvive alla ricarica");
+  // La barra di scrittura che dichiarava il gesto in corso e salvava la bozza era quella della chat
+  // del Worker (components/BarraScritturaChat.tsx), tolta dal Pannello il 9/12/2026.
 });
 
 const rossi = casi.filter((c) => !c.ok);

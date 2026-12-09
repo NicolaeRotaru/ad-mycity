@@ -123,8 +123,8 @@
     ".tsx",
     ".mjs"
    ],
-   "baseline": 55,
-   "nota_baseline": "55 il 2026-11-15 05:44: il segnale di crash di cervello/sensore-cassa.mjs non ingoia più il suo errore (lo scrive in console), nel giro di correzione di AR-962. 56 misurate il 2026-08-14 da spazzata-fratelli dopo il lotto 41 (prec. → 56). 66 dal 2026-07-29 (lotto 35, corsia C): il tetto scende di 8 perché 8 silenzi sono stati curati davvero, non perché il conteggio sia stato riletto. Le 8 stanno in Plancia.tsx (5→1), Bacheca.tsx e StatoMacchina.tsx (2→1): ogni fetch passa ora da leggiDato() in pannello/src/lib/verdetto-dato.ts, che controlla r.ok e distingue letto/assente/cieco invece di ingoiare con .catch(() => {}). Restano 66 istanze in 28 file: debito ereditato, misurato e non nascosto. · sceso a 65 il 2026-08-13 17:57 (lotto 37: main-guard aggiunti da corsia B)",
+   "baseline": 48,
+   "nota_baseline": "48 il 2026-12-09 03:44: NON è una cura, è codice tolto — sette `.catch(() => {})` stavano nella chat del Worker dentro pannello/src/app/page.tsx (diario: scrittura, lettura e svuotamento; eliminazione e svuotamento delle conversazioni; due sostituzioni di lavori), tolta dal Pannello su richiesta di Nicola («elimina per sempre la chat del worker dal pannello»). 55 il 2026-11-15 05:44: il segnale di crash di cervello/sensore-cassa.mjs non ingoia più il suo errore (lo scrive in console), nel giro di correzione di AR-962. 56 misurate il 2026-08-14 da spazzata-fratelli dopo il lotto 41 (prec. → 56). 66 dal 2026-07-29 (lotto 35, corsia C): il tetto scende di 8 perché 8 silenzi sono stati curati davvero, non perché il conteggio sia stato riletto. Le 8 stanno in Plancia.tsx (5→1), Bacheca.tsx e StatoMacchina.tsx (2→1): ogni fetch passa ora da leggiDato() in pannello/src/lib/verdetto-dato.ts, che controlla r.ok e distingue letto/assente/cieco invece di ingoiare con .catch(() => {}). Restano 66 istanze in 28 file: debito ereditato, misurato e non nascosto. · sceso a 65 il 2026-08-13 17:57 (lotto 37: main-guard aggiunti da corsia B)",
    "nota_onesta": "74 istanze in codice vero, misurate il 28/7 (erano 80 prima del lotto 11: curate Plancia, StellePolari e MacchinaHomeCard). Il conteggio esclude i commenti e i file di test: contarli faceva CRESCERE il numero proprio quando qualcuno scriveva la prova che vieta la malattia — il contrario di quello che serve. Verificato incrociando con grep. Qui non elenco i file: conta il tetto, e se domani diventano 75 qualcuno ha aggiunto un silenzio nuovo.",
    "curati": [
     "Plancia.tsx — la coda dice se è stata letta (AR-233)",
@@ -144,7 +144,7 @@
     ".ts",
     ".tsx"
    ],
-   "baseline": 8,
+   "baseline": 5,
    "file_noti": [
     "pannello/src/app/api/azioni-pronte/autopilota/route.ts",
     "pannello/src/app/api/azioni-pronte/route.ts",
@@ -167,7 +167,7 @@
    ],
    "nota_onesta": "22 istanze restano, misurate il 29/7 DOPO il lotto 29. NON sono tutte difetti: alcune sono fallimenti accettati di proposito (il dedup giornaliero dei playbook, il battito del cuore) dove non esiste una conseguenza da mostrare a Nicola. Ma la differenza va DECISA una per una, non lasciata al caso: finché il triage non è fatto, il numero resta scritto qui. La radice — una funzione `scritturaConfermata`/`esitoScritture` che rende la scelta esplicita invece che implicita in un `await` — è installata in pannello/src/lib/esito-scrittura.ts.",
    "esenti": [],
-   "nota_baseline": "8 misurate il 2026-08-14 da spazzata-fratelli dopo il lotto 41 (prec. → 8). 22 dal 2026-07-29 (lotto 29): linea di partenza misurata dopo la cura dei cinque punti che facevano danno visibile. Scende a ogni triage, non si alza mai."
+   "nota_baseline": "5 il 2026-12-09 03:44: NON è una cura, è codice tolto — tre `await persistConversazione(` stavano nella chat del Worker dentro pannello/src/app/page.tsx, tolta dal Pannello su richiesta di Nicola («elimina per sempre la chat del worker dal pannello»). 8 misurate il 2026-08-14 da spazzata-fratelli dopo il lotto 41 (prec. → 8). 22 dal 2026-07-29 (lotto 29): linea di partenza misurata dopo la cura dei cinque punti che facevano danno visibile. Scende a ogni triage, non si alza mai."
   },
   {
    "id": "cadenza-copiata-a-mano",
@@ -199,7 +199,8 @@
    "pattern": "readdirSync\\([^)\\n]*\\)[^\\n]*\\.filter\\([^\\n]*endsWith",
    "dove": [
     "cervello",
-    "creativi"
+    "creativi",
+    "consegne/audit"
    ],
    "estensioni": [
     ".mjs"
@@ -243,6 +244,16 @@
      "file": "cervello/timbra.mjs",
      "quale": "riga 57, readdirSync(dir).filter(… endsWith('.md')) su .claude/agents",
      "perche": "Non è il recinto entro cui un guardiano cerca difetti: è l'elenco dei nomi che possono timbrare. .claude/agents è piatta per costruzione, come per keyword-owner-check (già nella nota onesta), e il registro degli agenti ha un guardiano suo che ne conta i file. Se un giorno un senior stesse in una sottocartella, timbra lo rifiuterebbe ad alta voce (exit 2, «non è nella squadra»): un rifiuto che si vede, non un verde che nasconde. Esenzione dell'AD, 2026-12-06 23:40, per l'ufficio della squadra."
+    },
+    {
+     "file": "consegne/audit/2026-12-09-collaudo-capo-personale-prove/formati.mjs",
+     "quale": "riga 7, readdirSync(dir).filter(… endsWith('.md'))",
+     "perche": "Script di prova del primo collaudo del capo del personale (9/12/2026), tenuti com'erano perché sono la prova del referto: chi rilegge il collaudo deve poter rilanciare lo stesso script. Non è il recinto di un guardiano: leggono la cartella memoria-squadra/, che è piatta per costruzione (un quaderno per senior) ed è proprio la cosa che misurano. Non girano nel giro e non decidono niente."
+    },
+    {
+     "file": "consegne/audit/2026-12-09-collaudo-capo-personale-prove/simula-futuro.mjs",
+     "quale": "riga 12, readdirSync(dir).filter(… endsWith('.md'))",
+     "perche": "Script di prova del primo collaudo del capo del personale (9/12/2026), tenuti com'erano perché sono la prova del referto: chi rilegge il collaudo deve poter rilanciare lo stesso script. Non è il recinto di un guardiano: leggono la cartella memoria-squadra/, che è piatta per costruzione (un quaderno per senior) ed è proprio la cosa che misurano. Non girano nel giro e non decidono niente."
     }
    ],
    "nota_baseline": "5 NETTE dal 2026-07-29 (lotto 33): 7 istanze trovate meno 2 dichiarate esenti col perche. Prima del lotto erano 8 nette — porte-check, uscite-check e firma-check leggevano una cartella sola. Il tetto scende e non si alza mai. 2026-08-22 (lotto 49): tolta l'esenzione su radiografia-marketplace-digest.mjs perché la riga è stata CURATA — e perché il suo perché era falso. Diceva «allargare la scansione non troverebbe niente di più»: allargata il 22/8, ha trovato 208 problemi in più (la radiografia del design, in un'altra cartella con un altro suffisso), due dei quali impedivano a ogni negoziante di caricare la copertina della vetrina mentre la Cabina diceva 0. È il caso limite di questa malattia: qui il recinto non era di un guardiano ma di un CONTATORE, e un contatore che guarda in una cartella sola non nasce rosso — nasce a zero, che è peggio, perché lo zero rassicura. Se un'esenzione futura dice «allargare non troverebbe niente», la si allarga e si misura prima di scriverla. 2026-12-04 14:00 (PR #1202): il perimetro della spazzata comprende anche `creativi/`, perché il sorvegliante del delta guarda già lì; le due istanze trovate sono esenti col perché, le nette restano 5."

@@ -7,6 +7,7 @@ reparto: ux-designer
 > Cosa ho imparato. Leggi all'inizio, aggiungi un ESITO alla fine di ogni lavoro.
 
 ## Esiti
+- 2026-12-09 05:50 · Schede dalle foto, 9/12 notte: revisione delle pagine del negozio e di Admin, poi due ricollaudi · V5 C5 A4 K5 I4 M5 E4 (media 4.57) · atteso 4 gravi e una decina di minori corretti in un giro, il ricollaudo regge al primo → reale Il primo ricollaudo boccia: la correzione di G1 aveva creato un grave nuovo («i clienti lo vedono» a un negozio fuori vetrina) più 4 minori; il secondo regge. Lezione: un'etichetta di stato non promette mai la vetrina senza leggere negozio_in_vetrina · #schede-dalle-foto #microcopy #collaudo
 - 2026-07-13 23:32 · Radiografia design Pannello — Nicola vincolo sola lettura · atteso: mappa frizioni UX senza rimuovere UI · reale: 22 issue catalogate; 9 gravi = nav cronologia+INDIETRO, header affollato, tab Memoria, grafici dark; proposta priorità navigazione prima · L-193 · #pannello #design #information-architecture
 - 2026-07-13 22:28 · Home IA chiusa — Nicola «sì» + cima firmare · atteso: gerarchia visiva Plancia definitiva · reale: azione→ritmo→narrativa→numeri→macchina; PR #356; pattern grilling confermato per IA complessa · L-186 · #pannello #home #information-architecture
 - 2026-07-13 22:22 · Home cima = firmare — Nicola «a» · atteso: primo sguardo = cosa fare · reale: Da approvare in cima; ritmo+lettera come contesto subito sotto · L-186 · #pannello #home #information-architecture

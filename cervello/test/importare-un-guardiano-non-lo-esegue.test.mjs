@@ -2,7 +2,7 @@
 // 🚪 AR-680 — IMPORTARE `keyword-owner-check` NON DEVE ESEGUIRLO (e la guardia deve reggere gli accenti).
 //
 // IL DIFETTO. `cervello/keyword-owner-check.mjs` è insieme libreria e programma: in fondo chiama
-// `main()`, che legge i 135 senior, stampa un rapporto e chiama `process.exit`. Senza la guardia
+// `main()`, che legge i 201 senior, stampa un rapporto e chiama `process.exit`. Senza la guardia
 // dell'entrypoint, chi lo importa per usarne una funzione si ritrova il programma intero che parte e
 // esce — ed è la malattia censita `programma-che-parte-importando` (65 istanze). Nato come
 // regressione: nel lotto 40 il file è stato reso importabile e la guardia è rimasta fuori.

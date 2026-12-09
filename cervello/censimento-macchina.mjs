@@ -46,7 +46,7 @@ export const TITOLO_BACHECA = "🗺️ Com'è fatta la macchina";
  * Ognuna vuole la sua riga. Un nome misurato che non è qui = 🔴 (una cosa nuova non spiegata);
  * un nome qui che non esiste più = 🔴 (la mappa promette un pezzo che non c'è).
  *
- * NON sono sorvegliati per nome i 135 senior (hanno già il loro registro in `agent-registry-check`)
+ * NON sono sorvegliati per nome i 201 senior (hanno già il loro registro in `agent-registry-check`)
  * né i 141 script del cervello (li descrive uno per uno il censimento dei guardiani): lì basta il
  * numero, e il numero si conta da solo.
  */
@@ -66,7 +66,6 @@ export const DESCRIZIONI = {
     operazioni: "Come gira la macchina operativa: ordini, consegne, catalogo, magazzino, ritmi.",
     mondo: "Il fuori: concorrenti, eventi in città, bandi, stampa, trend — quello che non dipende da noi.",
     intelligence: "Alert, concorrenti, eventi, buchi di mercato, leve in uscita e reputazione: le 7 schede di analisi che prima stavano dentro Mercato.",
-    assistente: "La chat con l'AD: da qui gli parli, gli chiedi un lavoro, gli fai una domanda.",
     contenuti: "I contenuti prodotti e in attesa di pubblicazione: post, grafiche, reel, con il loro colore di rischio.",
     esplora: "Vecchia area di esplorazione file — resta come scorciatoia: oggi porta a Memoria/Archivio/GitHub.",
     report: "Vecchia area dei report — resta come scorciatoia: oggi i report vivono in Memoria/Archivio.",

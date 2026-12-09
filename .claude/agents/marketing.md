@@ -7,7 +7,7 @@ model: opus
 
 ## 🚪 Quando chiamarmi (smistamento)
 
-Usa per la STRATEGIA di crescita, acquisizione e brand a Piacenza — piano di canale, funnel, posizionamento, campagne. Delega qui per "come portiamo clienti / strategia di acquisizione / piano marketing". Deferral (owner unico): contenuti/social → content-social · SEO → seo · recupero carrelli/win-back/retention → crm-lifecycle · ads a pagamento → ads-performance · leve di ricavo/pricing → growth-monetizzazione.
+Usa per la STRATEGIA di crescita, acquisizione e brand a Piacenza — piano di canale, funnel, posizionamento, campagne. Delega qui per "come portiamo clienti / strategia di acquisizione / piano marketing". Deferral (owner unico): contenuti/social → content-social · SEO → seo · recupero carrelli/win-back/retention → crm-lifecycle · ads a pagamento → ads-performance · leve di ricavo/pricing → growth-monetizzazione. (→ eventi e banchetti in piazza = **eventi-attivazioni**)
 
 <!-- AR-027: description ripulita dalle keyword crm/seo/content (owner unico AR-008); restano strategia/acquisizione + deferral -->
 

@@ -1,721 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 04:40",
+  "aggiornato": "2026-12-09 16:35",
   "scansioni": [
-    {
-      "quando": "2026-10-28 07:00",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "workflow",
-      "chi": "riesame wf_f46054b4-45d (qa)",
-      "trovati": 7,
-      "schede": [
-        "Nessuno vede l'orario di consegna scelto dal cliente: né il negozio, né il fattorino, né il cliente stesso",
-        "Su ogni scheda prodotto c'è scritto «oppure con carta adesso», ma in produzione la carta non si può usare",
-        "Il carrello scrive «Disponibile · Consegna in 30-60 min» anche a negozio chiuso, e il rifiuto arriva solo all'ultimo tocco in cassa",
-        "Nel carrello diciamo che ogni euro va ai negozi e che la nostra parte è solo la consegna, ma teniamo anche il 10% della merce",
-        "«Contatta il rider» chiama il numero del NEGOZIO, non del rider",
-        "«Invia un messaggio» chiude il pannello e non manda niente",
-        "Chi abita appena oltre i 10 km, come a Podenzano o Rottofreno, scopre di essere fuori zona solo premendo «Ordina»: carrello e cassa non lo avvisano prima"
-      ],
-      "nota": "riesame della copia del quinto giro, 28/10 notte: 4 revisori, nessun grave nato",
-      "file": {
-        "app/cart/page.tsx": "cdaac7841f83",
-        "app/orders/[id]/page.tsx": "3abbff9ef4f9"
-      }
-    },
-    {
-      "quando": "2026-10-28 11:03",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "AR-1028",
-        "AR-1029"
-      ],
-      "nota": "",
-      "file": {
-        ".claude/skills/cantiere/SKILL.md": "b2349ce577b8",
-        ".claude/skills/collaudo/SKILL.md": "e165e312ec40",
-        ".claude/workflows/ondata-sito.js": "2180d10e21cc"
-      }
-    },
-    {
-      "quando": "2026-10-28 11:17",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "Con un confine non intero il cursore a passo 1 non raggiunge il valore d'apertura: etichetta e pallino divergono",
-        "«Vicino a te» misura dal telefono, la cassa dall'indirizzo di consegna: la lista può mostrare negozi che poi la cassa rifiuta",
-        "La pagina Spedizioni e la FAQ dicono «Nei comuni serviti»: col confine a 5 km il comune servito e' in pratica solo Piacenza",
-        "La tendina della posizione dice «Mostriamo i negozi che consegnano al tuo CAP», ma il CAP salvato non lo legge nessuna pagina"
-      ],
-      "nota": "",
-      "file": {
-        "app/near/page.tsx": "864e67c4fe35",
-        "app/shipping/page.tsx": "fcfcf20d3643",
-        "components/LocationPill.tsx": "b83713daac7f",
-        "components/checkout/ShippingAddressForm.tsx": "63aa58a58ed7"
-      }
-    },
-    {
-      "quando": "2026-10-28 11:17",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "La frase della zona vive in quattro posti (cassa, Spedizioni, rifiuto, tendina della posizione) piu' FAQ e «Vicino a te»: le tiene allineate solo una prova",
-        "Se manca la posizione del negozio o dell'indirizzo, il confine dei 10 km non scatta: l'ordine passa a qualunque distanza",
-        "Chi abita appena oltre i 10 km, come a Podenzano o Rottofreno, scopre di essere fuori zona solo premendo «Ordina»: carrello e cassa non lo avvisano prima"
-      ],
-      "nota": "",
-      "file": {
-        "lib/constants.ts": "4916d0ed0c20",
-        "lib/ordini/zona-di-consegna.ts": "cb0275b759d8"
-      }
-    },
-    {
-      "quando": "2026-10-28 22:18",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 7,
-      "schede": [
-        "Se il negoziante cambia la scorta mentre arrivano ordini, il suo numero cancella le vendite e nessuno lo avvisa",
-        "Dall'amministrazione, salvare un prodotto con taglie o varianti rimette in vetrina i pezzi venduti mentre la scheda era aperta",
-        "La regola «la scorta è cambiata?» esiste in due copie diverse, e il modulo che si dice «solo server» lo usa il browser del negoziante",
-        "Il conteggio dei rinnovi di sessione arrivati tardi può restare a zero in produzione",
-        "Il tetto di 10 secondi è diventato quello di serie per tutte le chiamate, e la scelta fra 3 e 10 secondi sta fuori dal modulo provabile",
-        "Se la lettura del profilo non riesce, il portiere manda il negoziante alla home e il catalogo lo rimanda al pannello: gira in tondo finché il database è lento",
-        "L'indirizzo della pagina d'attesa del negozio e il tipo dei ruoli esistono in più copie"
-      ],
-      "nota": "",
-      "file": {
-        "lib/auth/cookie-di-sessione.ts": "afea0afd2ca0",
-        "lib/auth/decisione-portiere.ts": "ba4c066aa887",
-        "lib/products/persistVariantsServer.ts": "92a9ba3792a5",
-        "lib/products/schema.ts": "b58e234bb60e"
-      }
-    },
-    {
-      "quando": "2026-10-28 22:18",
-      "casa": "marketplace",
-      "dimensione": "sicurezza-auth",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "Il conteggio dei rinnovi di sessione arrivati tardi può restare a zero in produzione",
-        "La moderazione non guarda da che stato si parte: «Riattiva» approva anche chi non è mai stato approvato o è appena stato respinto, e «Sospendi» su un respinto ferma la scadenza dei documenti"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/admin/users/[id]/moderate/route.ts": "69b7d33a2f04",
-        "middleware.ts": "39f139143e33"
-      }
-    },
-    {
-      "quando": "2026-10-28 22:18",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 6,
-      "schede": [
-        "Se riapri «Modifica prodotto» entro 5 minuti, il modulo mostra e risalva lo stato e il prezzo vecchi: un prodotto segnato «Esaurito» dall'elenco torna in vendita",
-        "Se la lettura delle varianti non riesce, il modulo si apre senza taglie e il salvataggio le cancella tutte",
-        "Se il negoziante cambia la scorta mentre arrivano ordini, il suo numero cancella le vendite e nessuno lo avvisa",
-        "Dopo la richiesta, «Continua a comprare» porta il negozio alla schermata d'attesa invece che al catalogo",
-        "«Modifica richiesta» porta a una pagina dove la richiesta non si può modificare",
-        "Senza rete, il negozio che ha già mandato la richiesta legge «non ci è ancora arrivata», e la prova della dashboard non se ne può accorgere"
-      ],
-      "nota": "",
-      "file": {
-        "app/sell/page.tsx": "974e6a483e72",
-        "app/seller/layout.tsx": "1516f41c793f",
-        "app/seller/products/[id]/edit/page.tsx": "131de44d08f2",
-        "components/seller/ProductForm.tsx": "f2719d81a836"
-      }
-    },
-    {
-      "quando": "2026-10-29 14:47",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "Dopo certi errori del server il sito dimentica che l'ordine in contanti era già partito, e chi ritocca «Ordina» ne crea un secondo",
-        "Ordine arrivato solo in parte: al cliente si dice «ti aiutiamo noi», ma nessuno viene avvisato",
-        "La riga finale della chiave risulta scritta anche quando non tocca nessuna riga: l allarme «prova del tentativo non scritta» non scatta",
-        "Sulla chiave abbandonata la cassa dice «Ordine effettuato!» anche se l ordine ritrovato è già annullato dal negozio"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/orders/cod/route.ts": "96a5e7e05b9c"
-      }
-    },
-    {
-      "quando": "2026-10-29 14:47",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "Dopo certi errori del server il sito dimentica che l'ordine in contanti era già partito, e chi ritocca «Ordina» ne crea un secondo",
-        "Se il database salva l ordine ma la risposta torna con un errore, la cassa lo tratta come mai nato: rimette la merce, ridà il credito, butta la chiave, e il tocco dopo crea un secondo ordine",
-        "Il segnale «tieni la chiave» ora vuol dire quattro cose diverse, e la regola nel file racconta ancora che vale solo per l invio gemello"
-      ],
-      "nota": "",
-      "file": {
-        "lib/auth/cookie-di-sessione.ts": "afea0afd2ca0",
-        "lib/auth/decisione-portiere.ts": "ba4c066aa887",
-        "lib/ordini/chiave-dopo-l-errore.ts": "abd649fbd9f9",
-        "lib/products/persistVariantsServer.ts": "92a9ba3792a5",
-        "lib/products/schema.ts": "b58e234bb60e"
-      }
-    },
-    {
-      "quando": "2026-10-29 14:47",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "Buco nelle prove della carta: se sparisce il ripescaggio del negozio senza insegna, o il filtro «solo negozi approvati», nessuna prova diventa rossa",
-        "La consegna costa sempre 3 euro: i 50 centesimi sotto i 10 euro e i 50 centesimi della consegna veloce, firmati da Nicola il 29/10, non sono ancora nel codice"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/stripe/checkout/route.ts": "f1bb7bf4fa01"
-      }
-    },
-    {
-      "quando": "2026-10-29 15:15",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 5,
-      "schede": [
-        "Il titolo grande della home (variante B, metà dei visitatori) dice «Paghi come vuoi.», e il giro di benvenuto «Ordina, paghi come vuoi»: la cassa offre solo i contanti",
-        "Il sito promette «Reso entro 14 giorni» e «Ti rimborsiamo senza domande» anche su pane e freschi, che sono esclusi, e non c'è modo di segnarli come esclusi",
-        "La descrizione della foto scritta per chi non vede è sparita dalla scheda, ma la foto del cliente non la usa: non la riceve nessuno",
-        "La pagina d'aiuto dei fattorini promette polizza pagata da noi, compenso a chilometri e bonifici a date fisse che il sito non fa, con un numero d'emergenza finto",
-        "Contatti senza WhatsApp e senza telefono: resta una scheda su tre, sotto «Scegli il canale più comodo» e con gli orari di un canale che non c è"
-      ],
-      "nota": "",
-      "file": {
-        "app/come-funziona/page.tsx": "157e0ffcdde3",
-        "app/contact/page.tsx": "af3947e92d1f",
-        "app/page.tsx": "1e6cb6f1f980",
-        "app/product/[id]/page.tsx": "1e90b4cdda3a",
-        "app/rider/help/page.tsx": "df4bafd6af45",
-        "app/sell/page.tsx": "974e6a483e72",
-        "app/seller/layout.tsx": "1516f41c793f",
-        "app/seller/products/[id]/edit/page.tsx": "131de44d08f2",
-        "components/ConfirmDialog.tsx": "51e3578284a2",
-        "components/home-sections/HomeSectionRenderer.tsx": "e88d50da2323",
-        "components/home/HowItWorks.tsx": "84e4aa7e0a84",
-        "components/seller/AttributesFields.tsx": "0fb081459bb7",
-        "components/seller/ProductForm.tsx": "f2719d81a836",
-        "components/ui/DeliveryCutoff.tsx": "7840a5bfc341"
-      }
-    },
-    {
-      "quando": "2026-10-29 15:15",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "La casella sì/no del negozio risulta vuota mentre il cliente vede il marchio «Bio» o «Cruelty free»: il sì/no ha quattro regole diverse in cinque punti",
-        "Ai negozianti diciamo «zero commissioni» e «apri gratis», poi chiediamo 50 euro al mese più il 10%",
-        "FAQ e Termini danno tre risposte diverse su come si paga, e una è la carta al rider che non esiste",
-        "«Al lancio solo contanti» si regge solo sull assenza di una variabile: se qualcuno mette la chiave pubblica di Stripe su Vercel, cambiano la cassa e tutte le frasi senza nessun avviso"
-      ],
-      "nota": "",
-      "file": {
-        "lib/auth/cookie-di-sessione.ts": "afea0afd2ca0",
-        "lib/auth/decisione-portiere.ts": "ba4c066aa887",
-        "lib/category-attributes.ts": "2dc5884031dd",
-        "lib/ordini/chiave-dopo-l-errore.ts": "abd649fbd9f9",
-        "lib/products/persistVariantsServer.ts": "92a9ba3792a5",
-        "lib/products/schema.ts": "b58e234bb60e",
-        "lib/promesse-pubbliche.ts": "76853ccbab43"
-      }
-    },
-    {
-      "quando": "2026-10-29 15:15",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "Il titolo grande della home (variante B, metà dei visitatori) dice «Paghi come vuoi.», e il giro di benvenuto «Ordina, paghi come vuoi»: la cassa offre solo i contanti",
-        "FAQ e Termini danno tre risposte diverse su come si paga, e una è la carta al rider che non esiste"
-      ],
-      "nota": "",
-      "file": {
-        "app/checkout/page.tsx": "9d25c81d0421"
-      }
-    },
-    {
-      "quando": "2026-10-29 15:36",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "La griglia «Caratteristiche» scrive «sí» con l accento acuto, «1» e «0» così come sono, mentre casella e marchio li leggono come sì o no",
-        "Il riepilogo della bozza da foto ha ancora un suo sì/no: «no», «0» e «falso» contano come dichiarazione",
-        "La griglia traduce in Sì e No le parole «sì», «no», «yes» anche nei campi di testo, allergeni compresi",
-        "Un vero o falso mandato dall assistente come booleano per una casella si perde in silenzio"
-      ],
-      "nota": "",
-      "file": {
-        "lib/auth/cookie-di-sessione.ts": "afea0afd2ca0",
-        "lib/auth/decisione-portiere.ts": "ba4c066aa887",
-        "lib/category-attributes.ts": "42672a3ba6a2",
-        "lib/ordini/chiave-dopo-l-errore.ts": "abd649fbd9f9",
-        "lib/products/aiPatch.ts": "e3060ad0b9be",
-        "lib/products/persistVariantsServer.ts": "92a9ba3792a5",
-        "lib/products/prontoPerLaVendita.ts": "75ec579ca06c",
-        "lib/products/qualityMarks.ts": "4a6aff7e23d2",
-        "lib/products/schema.ts": "b58e234bb60e",
-        "lib/promesse-pubbliche.ts": "76853ccbab43"
-      }
-    },
-    {
-      "quando": "2026-10-29 15:36",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "Un vero o falso mandato dall assistente come booleano per una casella si perde in silenzio"
-      ],
-      "nota": "",
-      "file": {
-        "app/come-funziona/page.tsx": "157e0ffcdde3",
-        "app/contact/page.tsx": "af3947e92d1f",
-        "app/page.tsx": "1e6cb6f1f980",
-        "app/product/[id]/page.tsx": "1e90b4cdda3a",
-        "app/rider/help/page.tsx": "df4bafd6af45",
-        "app/sell/page.tsx": "974e6a483e72",
-        "app/seller/layout.tsx": "1516f41c793f",
-        "app/seller/products/[id]/edit/page.tsx": "131de44d08f2",
-        "components/ConfirmDialog.tsx": "51e3578284a2",
-        "components/home-sections/HomeSectionRenderer.tsx": "e88d50da2323",
-        "components/home/HowItWorks.tsx": "84e4aa7e0a84",
-        "components/seller/AttributesFields.tsx": "0fb081459bb7",
-        "components/seller/ProductForm.tsx": "2d4f7c397bde",
-        "components/ui/DeliveryCutoff.tsx": "7840a5bfc341"
-      }
-    },
-    {
-      "quando": "2026-10-30 00:51",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/referti-sito.mjs": "4521e051a44f"
-      }
-    },
-    {
-      "quando": "2026-10-30 01:27",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/foto-pagine-vere.mjs": "608c36270d22",
-        "cervello/referti-sito.mjs": "4521e051a44f"
-      }
-    },
-    {
-      "quando": "2026-10-30 01:43",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "il cancello ha trovato un errore taciuto (.catch vuoto sui caratteri) in foto-pagine-vere.mjs: riparato nello stesso giro, prima della consegna",
-      "file": {
-        "cervello/foto-pagine-vere.mjs": "d298b8a2ce40",
-        "cervello/referti-sito.mjs": "4521e051a44f"
-      }
-    },
-    {
-      "quando": "2026-10-30 12:04",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_8404b4d0-c10 (7 revisori qa + 4 verifiche)",
-      "trovati": 1,
-      "schede": [
-        "Il giro degli ordini scaduti rimette l ordine in coda dopo un rimborso fallito, ma lascia la consegna del carrello già riscritta"
-      ],
-      "nota": "perimetro delle ondate 13-17 su 12e2ea35, prima della richiesta di unione unica del sito",
-      "file": {
-        "app/api/consegna/veloce/route.ts": "11c9a5dbebdf",
-        "app/api/cron/expire-stale-orders/route.ts": "18e64b29b7d1",
-        "app/api/orders/cod/route.ts": "738e112414e5"
-      }
-    },
-    {
-      "quando": "2026-10-30 12:04",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_8404b4d0-c10 (7 revisori qa + 4 verifiche)",
-      "trovati": 1,
-      "schede": [
-        "Con la carta la veloce si controlla solo quando si apre una pagina di pagamento nuova: la pagina già aperta si restituisce, e si paga, anche alle 21:30 senza fattorino"
-      ],
-      "nota": "perimetro delle ondate 13-17 su 12e2ea35, prima della richiesta di unione unica del sito",
-      "file": {
-        "app/api/stripe/checkout/route.ts": "fd45810dcf94"
-      }
-    },
-    {
-      "quando": "2026-10-30 12:04",
-      "casa": "marketplace",
-      "dimensione": "ai-endpoints",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_8404b4d0-c10 (7 revisori qa + 4 verifiche)",
-      "trovati": 0,
-      "schede": [],
-      "nota": "perimetro delle ondate 13-17 su 12e2ea35, prima della richiesta di unione unica del sito",
-      "file": {
-        "app/api/ai/catalog-chat/route.ts": "f8ca6cf31242",
-        "app/api/ai/product-chat/route.ts": "d40663d9770c",
-        "app/api/ai/voice-product/route.ts": "471049f132a8"
-      }
-    },
-    {
-      "quando": "2026-10-30 12:04",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_8404b4d0-c10 (7 revisori qa + 4 verifiche)",
-      "trovati": 4,
-      "schede": [
-        "Il cliente sceglie la veloce, passa dall accesso e torna in cassa: la cassa gli toglie la scelta prima che il server risponda, e gli scrive che la veloce non si può",
-        "Ordine con carta pagato dopo mezzanotte: negozio, fattorino e cliente leggono la consegna un giorno dopo quello scelto",
-        "In cassa, con più negozi, si legge ancora «Ogni rider consegna il proprio ordine», mentre il carrello ha appena detto «il fattorino passa da tutti in un giro solo»",
-        "Sulla pagina dell'ordine programmato per domani, sotto «Consegna stimata: sab 31/10 · 9:00–12:00» si legge «In preparazione · pronto entro ~30 min» e poi «Pronto, in consegna a breve»"
-      ],
-      "nota": "perimetro delle ondate 13-17 su 12e2ea35, prima della richiesta di unione unica del sito",
-      "file": {
-        "app/cart/page.tsx": "5a21b68226a7",
-        "app/checkout/page.tsx": "9f1e5f3bca60",
-        "app/orders/[id]/page.tsx": "c657f62c417a"
-      }
-    },
-    {
-      "quando": "2026-10-30 12:04",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_8404b4d0-c10 (7 revisori qa + 4 verifiche)",
-      "trovati": 13,
-      "schede": [
-        "Il carrello in contanti si ritrova solo dalla tabella contro il doppio clic: senza quella riga la regola del negozio che rifiuta non scatta e nessuno lo sa",
-        "Le note dei conti raccontano ancora la consegna «per negozio» e «su ogni ordine», e c'è una costante «massima» che non è un massimo",
-        "Il compenso del fattorino, se chi chiama dimentica un argomento, torna a 3 € su ogni ordine senza che nessuno se ne accorga",
-        "All'assistente AI si dice che la consegna di una pagnotta da 3,50 € costa 4 €, ma la consegna si paga sul carrello e non sul singolo prodotto",
-        "La scheda prodotto conta sempre fino alle 18: dà cinque ore e mezza a un forno che chiude alle 13, e la sera promette «domani» a negozi chiusi domani",
-        "La pagina Spedizioni, dove spiega quanto costa la consegna, dice ancora «per ogni negozio da cui ordini» e «se ordini da due negozi paghi due consegne», accanto a «una volta sola per tutto il carrello»",
-        "Se si chiede all'assistente di togliere la condizione, il modulo dice «Campi aggiornati» ma la condizione resta; sul server la stessa richiesta la svuota",
-        "Se la consegna si paga lo decide lo stesso file in due modi: con la base a zero la FAQ dice «gratuita qualunque sia la spesa» e la cassa chiede 1 € sotto i 10 €",
-        "Le condizioni della consegna veloce sono riscritte a mano in cinque posti, e tre ne dicono una sola su tre",
-        "Promessa 30-60 min al limite in bici: 55 min a 10 km senza contare l'andata del fattorino al negozio",
-        "Tre commenti di promesse-pubbliche.ts dicono cose false: un blocco staccato dalla sua funzione, un «per negozio» rimasto, un pannello che non usa la frase",
-        "Nel §6 dei Termini, quello sul cliente non reperibile, l'esempio parla del forno che rifiuta",
-        "«Nuovo, mai usato» letto dalla foto viene scartato come se fosse usato"
-      ],
-      "nota": "perimetro delle ondate 13-17 su 12e2ea35, prima della richiesta di unione unica del sito",
-      "file": {
-        "lib/ai/patchSchema.ts": "d5e9d0abb19b",
-        "lib/constants.ts": "336cc9e9a2ec",
-        "lib/db/migrazione-124.ts": "3b935b125783",
-        "lib/email/annullo-nel-carrello.ts": "4b20123e6325",
-        "lib/geo.ts": "190bb746e6b0",
-        "lib/legal/promessa-cliente-assente.ts": "8cf34a99459f",
-        "lib/ordini/annulla.ts": "5d2925cf8f76",
-        "lib/ordini/consegna-veloce.ts": "dd6deeed092c",
-        "lib/ordini/fascia-leggibile.ts": "dda2166522d1",
-        "lib/ordini/prezzi.ts": "8176cef9e11d",
-        "lib/ordini/riepilogo-cassa.ts": "60d18dc38ccb",
-        "lib/products/aiPatch.ts": "1dd1c9899ab8",
-        "lib/products/draftFromVision.ts": "cf7c3f3077d9",
-        "lib/products/economics.ts": "87aa4c2e7012",
-        "lib/products/externalSync.ts": "a451f8d9dc7e",
-        "lib/products/schema.ts": "92b1544c3624",
-        "lib/promessa-consegna.ts": "1a320709795e",
-        "lib/promesse-pubbliche.ts": "d4b99621d65b",
-        "lib/shipping.ts": "20e640ac1817",
-        "lib/site-branding.ts": "8427c5b524c8"
-      }
-    },
-    {
-      "quando": "2026-10-30 12:04",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_8404b4d0-c10 (7 revisori qa + 4 verifiche)",
-      "trovati": 14,
-      "schede": [
-        "Il cliente sceglie la veloce, passa dall accesso e torna in cassa: la cassa gli toglie la scelta prima che il server risponda, e gli scrive che la veloce non si può",
-        "Quando la veloce cade, l'avviso dice «ho scelto la prima fascia libera», ma la fascia scelta non è la prima e il selettore non sa se è libera",
-        "Nel modulo prodotto il negozio legge che la scelta della consegna non cambia niente, e subito sotto che per la veloce deve accendere l'Express nel profilo",
-        "Pagina consegne dell'amministratore: nei «Costi base» il compenso del fattorino è ancora la frase lunga come valore, e la riga della veloce scrive «un euro» a mano",
-        "La pagina Spedizioni, dove spiega quanto costa la consegna, dice ancora «per ogni negozio da cui ordini» e «se ordini da due negozi paghi due consegne», accanto a «una volta sola per tutto il carrello»",
-        "Nei Termini c'è scritto che la consegna si calcola «in base a peso e distanza»: il peso non entra nel conto e la distanza non cambia il prezzo",
-        "La scheda prodotto continua a promettere la veloce, coi suoi minuti, dopo le 21, se il sì della cassa era arrivato prima; la vetrina dello stesso negozio no",
-        "«Come funziona» dice che la veloce c'è «quando c'è un fattorino in servizio», ma alle 15, col forno chiuso dall'una, non si può anche con Nicola in servizio",
-        "Sul telefono il riquadro verde della scheda prodotto diventa un muro di testo di 264 caratteri, e dopo il caricamento cresce ancora di una riga",
-        "Il link della home condiviso su WhatsApp e Facebook dice ancora «Consegna rapida», mentre la descrizione per Google e l'immagine dell'anteprima dicono «all'ora che scegli»",
-        "Home e «Come funziona» dicono «in giornata» accanto a «30-60 min», senza dire che i 30-60 minuti sono la consegna veloce",
-        "La scheda prodotto conta sempre fino alle 18: dà cinque ore e mezza a un forno che chiude alle 13, e la sera promette «domani» a negozi chiusi domani",
-        "La risposta sulla veloce si chiede una volta sola: se il fattorino smette il servizio, le schede rimaste aperte continuano a dire «consegna oggi»",
-        "Sul telefono la riga della consegna nella scheda prodotto passa da una a due o tre righe dopo il caricamento, e spinge giù il riquadro"
-      ],
-      "nota": "perimetro delle ondate 13-17 su 12e2ea35, prima della richiesta di unione unica del sito",
-      "file": {
-        "app/about/page.tsx": "0cde667edf21",
-        "app/admin/delivery/page.tsx": "17f155326bdf",
-        "app/category/[slug]/layout.tsx": "8179ea6069e6",
-        "app/come-funziona/page.tsx": "69e3164b7467",
-        "app/layout.tsx": "aa019d9110f0",
-        "app/opengraph-image.tsx": "0aadc36790ff",
-        "app/page.tsx": "625ef40ffdcd",
-        "app/product/[id]/layout.tsx": "30117b535b0d",
-        "app/product/[id]/page.tsx": "deebd638064c",
-        "app/rider/orders/[id]/page.tsx": "04e943017f88",
-        "app/rider/page.tsx": "2606f367b31c",
-        "app/seller/orders/[id]/page.tsx": "7f6ebafb37f6",
-        "app/seller/orders/page.tsx": "6e2e6797e213",
-        "app/seller/profile/page.tsx": "d64fca0162fa",
-        "app/shipping/page.tsx": "2323d3af02ea",
-        "app/store/[id]/opengraph-image.tsx": "0eea3ecb10a1",
-        "app/stores/layout.tsx": "1eda871c9b4d",
-        "app/terms/page.tsx": "cd186051cfb9",
-        "components/BuyerOnboardingTour.tsx": "e204d5d7f2f1",
-        "components/Footer.tsx": "662e7e623542",
-        "components/StoreListRow.tsx": "82ee573f954d",
-        "components/StoreMediaManager.tsx": "7765b941d1dc",
-        "components/StorePreviewCard.tsx": "49c924071c22",
-        "components/admin/AdminUI.tsx": "a03abc9c56d5",
-        "components/checkout/DeliverySlotPicker.tsx": "e35db749b98e",
-        "components/checkout/useTotaliCarrello.ts": "8573a64532ba",
-        "components/home-sections/HomeSectionRenderer.tsx": "485db127957d",
-        "components/home/HeroStoreCard.tsx": "647b00ffbfe6",
-        "components/home/HowItWorks.tsx": "fbdb0db5cfab",
-        "components/seller/ProductForm.tsx": "490b324ff5f3",
-        "components/store-sections/ContactSection.tsx": "bd8f9c9bbab4",
-        "components/store-sections/HeroSection.tsx": "021612277b84",
-        "components/ui/AuthShell.tsx": "bd6a15c26429",
-        "components/ui/DeliveryCutoff.tsx": "998e0212d438"
-      }
-    },
-    {
-      "quando": "2026-10-30 13:14",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_57f9c01e-7ed (3 revisori qa + 3 verifiche)",
-      "trovati": 5,
-      "schede": [
-        "La cassa propone già «Oggi · In giornata 15:00–18:00» anche quando il negozio è chiuso tutto il pomeriggio, come Pane Quotidiano il giovedì e la domenica, e il no arriva solo al tocco su «Ordina»",
-        "Alle 17:50 la cassa segna «In giornata · 15:00–18:00»: promette la consegna entro dieci minuti, meno della veloce, e la rotta accetta l'ordine",
-        "Quando la veloce cade perché il negozio è chiuso, il perché sparisce dallo schermo proprio mentre la cassa mette una fascia che quel negozio non può servire",
-        "Alle 20:00 la scelta «Stasera · 18:00–20:00» diventa «Domani · 15:00–18:30» senza una riga che lo dica",
-        "La descrizione della home su Google promette cinque reparti che il catalogo non ha"
-      ],
-      "nota": "i 9 file cambiati dall ondata 18 su 35677a88, prima della richiesta di unione unica del sito",
-      "file": {
-        "app/about/page.tsx": "0cde667edf21",
-        "app/admin/delivery/page.tsx": "71986c7247bd",
-        "app/category/[slug]/layout.tsx": "8179ea6069e6",
-        "app/come-funziona/page.tsx": "69e3164b7467",
-        "app/layout.tsx": "6cb1b6a84d74",
-        "app/opengraph-image.tsx": "0aadc36790ff",
-        "app/page.tsx": "625ef40ffdcd",
-        "app/product/[id]/layout.tsx": "30117b535b0d",
-        "app/product/[id]/page.tsx": "deebd638064c",
-        "app/rider/orders/[id]/page.tsx": "04e943017f88",
-        "app/rider/page.tsx": "2606f367b31c",
-        "app/seller/orders/[id]/page.tsx": "7f6ebafb37f6",
-        "app/seller/orders/page.tsx": "6e2e6797e213",
-        "app/seller/profile/page.tsx": "d64fca0162fa",
-        "app/shipping/page.tsx": "1a98862cba2b",
-        "app/store/[id]/opengraph-image.tsx": "0eea3ecb10a1",
-        "app/stores/layout.tsx": "1eda871c9b4d",
-        "app/terms/page.tsx": "cd186051cfb9",
-        "components/BuyerOnboardingTour.tsx": "e204d5d7f2f1",
-        "components/Footer.tsx": "662e7e623542",
-        "components/StoreListRow.tsx": "82ee573f954d",
-        "components/StoreMediaManager.tsx": "7765b941d1dc",
-        "components/StorePreviewCard.tsx": "49c924071c22",
-        "components/admin/AdminUI.tsx": "a03abc9c56d5",
-        "components/checkout/DeliverySlotPicker.tsx": "a647c36cc0c3",
-        "components/checkout/useTotaliCarrello.ts": "8573a64532ba",
-        "components/home-sections/HomeSectionRenderer.tsx": "485db127957d",
-        "components/home/HeroStoreCard.tsx": "647b00ffbfe6",
-        "components/home/HowItWorks.tsx": "fbdb0db5cfab",
-        "components/seller/ProductForm.tsx": "490b324ff5f3",
-        "components/store-sections/ContactSection.tsx": "bd8f9c9bbab4",
-        "components/store-sections/HeroSection.tsx": "021612277b84",
-        "components/ui/AuthShell.tsx": "bd6a15c26429",
-        "components/ui/DeliveryCutoff.tsx": "998e0212d438"
-      }
-    },
-    {
-      "quando": "2026-10-30 13:14",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_57f9c01e-7ed (3 revisori qa + 3 verifiche)",
-      "trovati": 2,
-      "schede": [
-        "La cassa propone già «Oggi · In giornata 15:00–18:00» anche quando il negozio è chiuso tutto il pomeriggio, come Pane Quotidiano il giovedì e la domenica, e il no arriva solo al tocco su «Ordina»",
-        "Dopo il no della rotta sulla veloce, la cassa lascia «Adesso» scelta, offerta e a +1 € fino al controllo del minuto dopo: un secondo tocco riceve lo stesso no"
-      ],
-      "nota": "i 9 file cambiati dall ondata 18 su 35677a88, prima della richiesta di unione unica del sito",
-      "file": {
-        "app/cart/page.tsx": "2dad83e08b52",
-        "app/checkout/page.tsx": "f696b7486e97",
-        "app/orders/[id]/page.tsx": "c657f62c417a"
-      }
-    },
-    {
-      "quando": "2026-10-30 13:14",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_57f9c01e-7ed (3 revisori qa + 3 verifiche)",
-      "trovati": 9,
-      "schede": [
-        "Quando la cassa dice no alla consegna veloce, scrive l'ora a mano («dalle 8 alle 21»), mentre il commento giura che tutte le frasi la prendono da un posto solo",
-        "Nella stessa pagina la FAQ dice che con più negozi ogni ordine ha «la propria spedizione», e poco sotto che la consegna si paga una volta sola",
-        "La FAQ dice che il fattorino è pagato «in base alla distanza», mentre la regola firmata dice 3 € il giro più 1 € per ogni negozio in più",
-        "La FAQ sul costo manda agli esempi «nel carrello», ma con il carrello vuoto quella sezione non c'è",
-        "La scheda prodotto decide «si paga?» in un terzo modo: con la base a zero direbbe «Consegna gratuita» mentre la cassa fa pagare 1 € su 8 €",
-        "Con la base a zero la FAQ scrive «Paghi la consegna…: 0,00 € all'ora che scegli» e il riquadro «Consegna da 0,00 €»",
-        "La descrizione Google e WhatsApp di un negozio col nome sopra i 20 caratteri si taglia a 160 caratteri, a metà parola, e perde «con un fattorino in servizio»",
-        "«Consegna in fascia oraria»: perso il «che scegli»; la descrizione della categoria alimentari arriva a 163 caratteri",
-        "VALUE_PROPS non lo mostra nessuna pagina: una delle «cinque case» corrette non arriva a nessun utente"
-      ],
-      "nota": "i 9 file cambiati dall ondata 18 su 35677a88, prima della richiesta di unione unica del sito",
-      "file": {
-        "lib/ai/patchSchema.ts": "d5e9d0abb19b",
-        "lib/constants.ts": "91357a08a677",
-        "lib/db/migrazione-124.ts": "3b935b125783",
-        "lib/email/annullo-nel-carrello.ts": "4b20123e6325",
-        "lib/geo.ts": "190bb746e6b0",
-        "lib/legal/promessa-cliente-assente.ts": "8cf34a99459f",
-        "lib/ordini/annulla.ts": "5d2925cf8f76",
-        "lib/ordini/consegna-veloce.ts": "dd6deeed092c",
-        "lib/ordini/fascia-leggibile.ts": "dda2166522d1",
-        "lib/ordini/prezzi.ts": "8176cef9e11d",
-        "lib/ordini/riepilogo-cassa.ts": "60d18dc38ccb",
-        "lib/products/aiPatch.ts": "1dd1c9899ab8",
-        "lib/products/draftFromVision.ts": "cf7c3f3077d9",
-        "lib/products/economics.ts": "87aa4c2e7012",
-        "lib/products/externalSync.ts": "a451f8d9dc7e",
-        "lib/products/schema.ts": "92b1544c3624",
-        "lib/promessa-consegna.ts": "a2a57981b820",
-        "lib/promesse-pubbliche.ts": "3df00b6ef422",
-        "lib/shipping.ts": "20e640ac1817",
-        "lib/site-branding.ts": "8427c5b524c8"
-      }
-    },
-    {
-      "quando": "2026-10-30 16:20",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_558510dc-d49 (3 revisori qa + 2 verifiche)",
-      "trovati": 1,
-      "schede": [
-        "Se la fascia non si riesce a scrivere, il freno risponde «ok» e non avvisa nessuno: con la carta l'euro è già tornato, ma l'ordine resta veloce e nessuno lo sa"
-      ],
-      "nota": "i 13 file del freno della veloce su 97e30e30",
-      "file": {
-        "app/api/cron/veloce-non-confermata/route.ts": "ebe0d7753dc8",
-        "app/api/orders/cod/route.ts": "c9e17db11347"
-      }
-    },
-    {
-      "quando": "2026-10-30 16:20",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_558510dc-d49 (3 revisori qa + 2 verifiche)",
-      "trovati": 2,
-      "schede": [
-        "Con la carta, dopo il freno il cruscotto del forno conta due volte l'euro della veloce: dice 12,50 € mentre la pagina Guadagni dice 13,50 €",
-        "Dopo l'euro della veloce reso senza toccare il negozio, il rimborso pieno successivo gli riprende meno della sua quota (71 cent su Maria)"
-      ],
-      "nota": "i 13 file del freno della veloce su 97e30e30",
-      "file": {
-        "lib/stripe/payout.ts": "d27f030f9b57",
-        "lib/stripe/webhook/ordini.ts": "715505fe23c8"
-      }
-    },
     {
       "quando": "2026-10-30 16:20",
       "casa": "marketplace",
@@ -7027,6 +6313,60 @@
       }
     },
     {
+      "quando": "2026-12-09 02:48",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/capo-del-personale.md": "37fb4b11faa5",
+        ".claude/agents/people-talent.md": "a184d1c85cc2",
+        ".claude/agents/prompt-engineer.md": "ee6def473880"
+      }
+    },
+    {
+      "quando": "2026-12-09 02:48",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/salute/SKILL.md": "81cefd2f934e",
+        ".claude/skills/senior/SKILL.md": "463142f8999f",
+        ".claude/workflows/auto-radiografia.js": "235e4da24b24"
+      }
+    },
+    {
+      "quando": "2026-12-09 02:48",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "ce5c12f06b2f",
+        "cervello/chiusura-loop.mjs": "5338a73b0553",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
       "quando": "2026-12-09 03:05",
       "casa": "marketplace",
       "dimensione": "architettura",
@@ -7076,6 +6416,72 @@
         "pannello/src/lib/ufficio/chat.ts": "4bfd7fb97739",
         "pannello/src/lib/ufficio/via-ad.ts": "020e69ea534c",
         "pannello/src/middleware.ts": "f5e1ed9bcb77"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:17",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/mappa-copertura.mjs": "1ff4744f0310"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:20",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/mappa-copertura.mjs": "ce4932a5c976"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:24",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/salute/SKILL.md": "4b2d603f9e5d",
+        ".claude/skills/senior/SKILL.md": "d4d824519708",
+        ".claude/workflows/auto-radiografia.js": "7883b01c3636"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:24",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/censimento-guardiani.mjs": "8c7761442218",
+        "cervello/censimento-macchina.mjs": "cbab853b382e",
+        "cervello/chiusura-loop.mjs": "30d0520feaed",
+        "cervello/mappa-azienda.mjs": "14414adb1208",
+        "cervello/porta-senior.mjs": "09329b9eb8b9",
+        "cervello/prompt-senior.mjs": "1291283c239c",
+        "cervello/quadro.mjs": "cf1c8f7d95f6",
+        "cervello/salute.mjs": "3d9687f1f97e",
+        "cervello/utilizzo-senior.mjs": "a39e809b1d4c"
       }
     },
     {
@@ -7280,6 +6686,182 @@
       }
     },
     {
+      "quando": "2026-12-09 03:40",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/capo-del-personale.md": "4769480050ee",
+        ".claude/agents/people-talent.md": "a184d1c85cc2",
+        ".claude/agents/prompt-engineer.md": "ee6def473880"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:40",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1435"
+      ],
+      "nota": "",
+      "file": {
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "ce5c12f06b2f",
+        "cervello/chiusura-loop.mjs": "53b693d51580",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "57af8ca9ca8e",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "bbe25ed8c9f6",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "c687cc82fa8e",
+        "cervello/turno-senior.mjs": "bf29e3596f98",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:41",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1420"
+      ],
+      "nota": "",
+      "file": {
+        ".claude/agents/abbonamenti-incassi.md": "751720ac621d",
+        ".claude/agents/accessibility.md": "fc9d9e682c46",
+        ".claude/agents/account-security.md": "60d0b57ec62b",
+        ".claude/agents/acquisti-di-gruppo.md": "4b5d41927e95",
+        ".claude/agents/ads-performance.md": "74adb47cf472",
+        ".claude/agents/ai-act.md": "00f4d518d659",
+        ".claude/agents/ai-copywriter.md": "f30f2b4040d0",
+        ".claude/agents/ai-designer.md": "c0501a073d83",
+        ".claude/agents/anagrafe-attivita.md": "25a7a84e7917",
+        ".claude/agents/analista.md": "3ccaed4632ee",
+        ".claude/agents/attribuzione-marketing.md": "4679e92429e9",
+        ".claude/agents/avvocato-del-diavolo.md": "6de0559a99b5",
+        ".claude/agents/avvocato-ip.md": "954cd72cfa9a",
+        ".claude/agents/backend-dev.md": "68c8fa10b867",
+        ".claude/agents/bandi-per-negozi.md": "b845280d2bed",
+        ".claude/agents/brand-fondatore.md": "ff4bf9d1f454",
+        ".claude/agents/brand-identity.md": "94605ee6aca2",
+        ".claude/agents/builder-automazioni.md": "a39f391599be",
+        ".claude/agents/category-manager.md": "ebe3bc10a4a7",
+        ".claude/agents/chief-of-staff.md": "031ab34de763",
+        ".claude/agents/city-manager.md": "7b5db0ce898c",
+        ".claude/agents/claim-pubblicitari.md": "443b8e6805e8",
+        ".claude/agents/community-manager.md": "4f2db4a06fb6",
+        ".claude/agents/compliance-dsa.md": "72d31797e93d",
+        ".claude/agents/comunicazione-crisi.md": "0035c2a848da",
+        ".claude/agents/contabilita.md": "e7f255331083",
+        ".claude/agents/content-social.md": "415b3346cec3",
+        ".claude/agents/controllo-gestione.md": "5d4f4554fb58",
+        ".claude/agents/conversational-design.md": "f0029d5d0291",
+        ".claude/agents/copywriter-campagne.md": "eeafe734e9dd",
+        ".claude/agents/corporate-strategy.md": "fb1a7f64c35c",
+        ".claude/agents/correttore-bozze.md": "1af96c03b60e",
+        ".claude/agents/crm-lifecycle.md": "ec7a13ae5437",
+        ".claude/agents/custode-accessi.md": "f77cb7c7f673",
+        ".claude/agents/custode-memoria.md": "176894fa6a32",
+        ".claude/agents/customer-success.md": "cfa23e34e694",
+        ".claude/agents/dba-postgres.md": "7242571ebe58",
+        ".claude/agents/designer.md": "6b9f9a0034f9",
+        ".claude/agents/devops-sre.md": "b089aa6b2de9",
+        ".claude/agents/direttore-creativo.md": "e6fc461ad7cc",
+        ".claude/agents/diritti-e-liberatorie.md": "3037a2e6b365",
+        ".claude/agents/dpo.md": "11da466cc22d",
+        ".claude/agents/elenchi-online.md": "66c858d9cd93",
+        ".claude/agents/espansione-citta.md": "415c89060519",
+        ".claude/agents/etichettatura-alimentare.md": "d82572f0ec23",
+        ".claude/agents/eventi-attivazioni.md": "0fe3b0d42a5b",
+        ".claude/agents/fidelity-negozi.md": "0a1122c91f6b",
+        ".claude/agents/finanza-agevolata.md": "3443290214a3",
+        ".claude/agents/finanza.md": "467dd33eafc4",
+        ".claude/agents/finops-costi-tech.md": "cf59f2c58b09",
+        ".claude/agents/food-safety.md": "168743bf3375",
+        ".claude/agents/formazione-negozianti.md": "3b4882aafa0c",
+        ".claude/agents/fotografo-sul-posto.md": "dd5ddc1fe1ed",
+        ".claude/agents/geomarketing.md": "602ec591b0b9",
+        ".claude/agents/guide-e-aiuto.md": "3dd42823f42e",
+        ".claude/agents/illustratore.md": "482aa14c53c3",
+        ".claude/agents/inclusione-digitale.md": "e86804204173",
+        ".claude/agents/influencer-partnership.md": "63de1983908a",
+        ".claude/agents/intelligence.md": "b6a4d1eea791",
+        ".claude/agents/legale-privacy.md": "299e4e847ac5",
+        ".claude/agents/loyalty-membership.md": "0d8b7fa8f710",
+        ".claude/agents/marketing.md": "61617c807131",
+        ".claude/agents/marketplace-policy.md": "4e0632d09194",
+        ".claude/agents/media-locali.md": "05c5c0a0aecb",
+        ".claude/agents/menu-engineering.md": "f25841c1ec79",
+        ".claude/agents/montatore-video.md": "9ccfb31fc904",
+        ".claude/agents/motion-designer.md": "e2865f598550",
+        ".claude/agents/mystery-shopper.md": "1b54a9e61721",
+        ".claude/agents/naming-marchi.md": "4f45586e3042",
+        ".claude/agents/new-verticals.md": "ff08ae6f5cf9",
+        ".claude/agents/office-manager.md": "63fccecf1306",
+        ".claude/agents/onboarding-negozi.md": "a27f7ddeafa8",
+        ".claude/agents/operations.md": "a80707e96acb",
+        ".claude/agents/operatore-automazioni.md": "02bbe477b092",
+        ".claude/agents/pentester.md": "a974cc540ba0",
+        ".claude/agents/people-talent.md": "96a5c0bab445",
+        ".claude/agents/permessi-comunali.md": "30ebba092427",
+        ".claude/agents/platform-infra.md": "053f63957d12",
+        ".claude/agents/pr-stampa.md": "2242e7533eca",
+        ".claude/agents/prenotazioni.md": "da93d3fad87c",
+        ".claude/agents/prestampa-tipografia.md": "8be5fb7e378a",
+        ".claude/agents/private-label.md": "23c674a6367e",
+        ".claude/agents/processi-lean.md": "e36fe4679bb2",
+        ".claude/agents/procurement.md": "79563e72e635",
+        ".claude/agents/prodotto-servizi.md": "d211e45463a9",
+        ".claude/agents/product-manager.md": "8a0f90d9ea48",
+        ".claude/agents/produttori-agricoli.md": "820a73542de8",
+        ".claude/agents/prompt-engineer.md": "d57ed4070614",
+        ".claude/agents/punti-ritiro.md": "ee5d81d75aff",
+        ".claude/agents/qa-designer.md": "b32a2fc460a0",
+        ".claude/agents/qa.md": "2db1539d022f",
+        ".claude/agents/qualita-schede.md": "eca475fc0c4c",
+        ".claude/agents/recensioni-google.md": "110332c880ef",
+        ".claude/agents/registro-imprese.md": "1c330a76690c",
+        ".claude/agents/relazioni-istituzionali.md": "c8e243be9ed3",
+        ".claude/agents/release-manager.md": "52da451d28e2",
+        ".claude/agents/rete-vendita-esterna.md": "12283ba67dd2",
+        ".claude/agents/ricerca-utenti.md": "248a718c5974",
+        ".claude/agents/sales-ops.md": "fa79a553d3f4",
+        ".claude/agents/security.md": "f2b0488d853f",
+        ".claude/agents/sicurezza-prodotti.md": "4b1c814cec15",
+        ".claude/agents/social-analytics.md": "06f49f553a89",
+        ".claude/agents/sponsorizzazioni-locali.md": "d2fe1ddfa00e",
+        ".claude/agents/statistico.md": "a3e263c8d6bf",
+        ".claude/agents/storyteller-botteghe.md": "9593488856aa",
+        ".claude/agents/supporto-negozi.md": "ea1584c11170",
+        ".claude/agents/supporto.md": "2ac1c32c2950",
+        ".claude/agents/terzo-settore.md": "1c176967dbf0",
+        ".claude/agents/traffic-manager.md": "fb5477b472ab",
+        ".claude/agents/turismo-territorio.md": "a4dbe5a77485",
+        ".claude/agents/tutela-consumatori.md": "c8f1c6df060a",
+        ".claude/agents/universita-stage.md": "61478d99c8d8",
+        ".claude/agents/ux-designer.md": "4ac8dd00f591",
+        ".claude/agents/vendite-aziende.md": "e4d77f4e9b8b",
+        ".claude/agents/vendite.md": "580cf4922818",
+        ".claude/agents/visual-merchandiser.md": "694cec712c52",
+        ".claude/agents/whatsapp-business.md": "1574b80f8f1e"
+      }
+    },
+    {
       "quando": "2026-12-09 03:48",
       "casa": "macchina",
       "dimensione": "coerenza-agenti",
@@ -7465,6 +7047,206 @@
       }
     },
     {
+      "quando": "2026-12-09 03:52",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/abbonamenti-incassi.md": "751720ac621d",
+        ".claude/agents/accessibility.md": "fc9d9e682c46",
+        ".claude/agents/account-security.md": "60d0b57ec62b",
+        ".claude/agents/acquisti-di-gruppo.md": "4b5d41927e95",
+        ".claude/agents/ads-performance.md": "74adb47cf472",
+        ".claude/agents/ai-act.md": "00f4d518d659",
+        ".claude/agents/ai-copywriter.md": "f30f2b4040d0",
+        ".claude/agents/ai-designer.md": "c0501a073d83",
+        ".claude/agents/anagrafe-attivita.md": "25a7a84e7917",
+        ".claude/agents/analista.md": "3ccaed4632ee",
+        ".claude/agents/attribuzione-marketing.md": "4679e92429e9",
+        ".claude/agents/avvocato-del-diavolo.md": "6de0559a99b5",
+        ".claude/agents/avvocato-ip.md": "954cd72cfa9a",
+        ".claude/agents/backend-dev.md": "68c8fa10b867",
+        ".claude/agents/bandi-per-negozi.md": "b845280d2bed",
+        ".claude/agents/brand-fondatore.md": "ff4bf9d1f454",
+        ".claude/agents/brand-identity.md": "94605ee6aca2",
+        ".claude/agents/builder-automazioni.md": "a39f391599be",
+        ".claude/agents/capo-del-personale.md": "4769480050ee",
+        ".claude/agents/category-manager.md": "ebe3bc10a4a7",
+        ".claude/agents/chief-of-staff.md": "031ab34de763",
+        ".claude/agents/city-manager.md": "7b5db0ce898c",
+        ".claude/agents/claim-pubblicitari.md": "443b8e6805e8",
+        ".claude/agents/community-manager.md": "4f2db4a06fb6",
+        ".claude/agents/compliance-dsa.md": "72d31797e93d",
+        ".claude/agents/comunicazione-crisi.md": "0035c2a848da",
+        ".claude/agents/contabilita.md": "e7f255331083",
+        ".claude/agents/content-social.md": "415b3346cec3",
+        ".claude/agents/controllo-gestione.md": "5d4f4554fb58",
+        ".claude/agents/conversational-design.md": "f0029d5d0291",
+        ".claude/agents/copywriter-campagne.md": "eeafe734e9dd",
+        ".claude/agents/corporate-strategy.md": "fb1a7f64c35c",
+        ".claude/agents/correttore-bozze.md": "1af96c03b60e",
+        ".claude/agents/crm-lifecycle.md": "ec7a13ae5437",
+        ".claude/agents/custode-accessi.md": "f77cb7c7f673",
+        ".claude/agents/custode-memoria.md": "e72fb7cded32",
+        ".claude/agents/customer-success.md": "cfa23e34e694",
+        ".claude/agents/dba-postgres.md": "7242571ebe58",
+        ".claude/agents/designer.md": "6b9f9a0034f9",
+        ".claude/agents/devops-sre.md": "b089aa6b2de9",
+        ".claude/agents/direttore-creativo.md": "e6fc461ad7cc",
+        ".claude/agents/diritti-e-liberatorie.md": "3037a2e6b365",
+        ".claude/agents/dpo.md": "11da466cc22d",
+        ".claude/agents/elenchi-online.md": "66c858d9cd93",
+        ".claude/agents/espansione-citta.md": "415c89060519",
+        ".claude/agents/etichettatura-alimentare.md": "d82572f0ec23",
+        ".claude/agents/eventi-attivazioni.md": "0fe3b0d42a5b",
+        ".claude/agents/fidelity-negozi.md": "0a1122c91f6b",
+        ".claude/agents/finanza-agevolata.md": "3443290214a3",
+        ".claude/agents/finanza.md": "467dd33eafc4",
+        ".claude/agents/finops-costi-tech.md": "cf59f2c58b09",
+        ".claude/agents/food-safety.md": "168743bf3375",
+        ".claude/agents/formazione-negozianti.md": "3b4882aafa0c",
+        ".claude/agents/fotografo-sul-posto.md": "dd5ddc1fe1ed",
+        ".claude/agents/geomarketing.md": "602ec591b0b9",
+        ".claude/agents/guide-e-aiuto.md": "3dd42823f42e",
+        ".claude/agents/illustratore.md": "482aa14c53c3",
+        ".claude/agents/inclusione-digitale.md": "e86804204173",
+        ".claude/agents/influencer-partnership.md": "63de1983908a",
+        ".claude/agents/intelligence.md": "b6a4d1eea791",
+        ".claude/agents/legale-privacy.md": "299e4e847ac5",
+        ".claude/agents/loyalty-membership.md": "0d8b7fa8f710",
+        ".claude/agents/marketing.md": "61617c807131",
+        ".claude/agents/marketplace-policy.md": "4e0632d09194",
+        ".claude/agents/media-locali.md": "05c5c0a0aecb",
+        ".claude/agents/menu-engineering.md": "f25841c1ec79",
+        ".claude/agents/montatore-video.md": "9ccfb31fc904",
+        ".claude/agents/motion-designer.md": "e2865f598550",
+        ".claude/agents/mystery-shopper.md": "1b54a9e61721",
+        ".claude/agents/naming-marchi.md": "4f45586e3042",
+        ".claude/agents/new-verticals.md": "ff08ae6f5cf9",
+        ".claude/agents/office-manager.md": "63fccecf1306",
+        ".claude/agents/onboarding-negozi.md": "a27f7ddeafa8",
+        ".claude/agents/operations.md": "a80707e96acb",
+        ".claude/agents/operatore-automazioni.md": "02bbe477b092",
+        ".claude/agents/pentester.md": "a974cc540ba0",
+        ".claude/agents/people-talent.md": "76c81fd05cae",
+        ".claude/agents/permessi-comunali.md": "30ebba092427",
+        ".claude/agents/platform-infra.md": "053f63957d12",
+        ".claude/agents/pr-stampa.md": "2242e7533eca",
+        ".claude/agents/prenotazioni.md": "da93d3fad87c",
+        ".claude/agents/prestampa-tipografia.md": "8be5fb7e378a",
+        ".claude/agents/private-label.md": "23c674a6367e",
+        ".claude/agents/processi-lean.md": "e36fe4679bb2",
+        ".claude/agents/procurement.md": "79563e72e635",
+        ".claude/agents/prodotto-servizi.md": "d211e45463a9",
+        ".claude/agents/product-manager.md": "8a0f90d9ea48",
+        ".claude/agents/produttori-agricoli.md": "820a73542de8",
+        ".claude/agents/prompt-engineer.md": "591c10df01d5",
+        ".claude/agents/punti-ritiro.md": "ee5d81d75aff",
+        ".claude/agents/qa-designer.md": "b32a2fc460a0",
+        ".claude/agents/qa.md": "2db1539d022f",
+        ".claude/agents/qualita-schede.md": "eca475fc0c4c",
+        ".claude/agents/recensioni-google.md": "110332c880ef",
+        ".claude/agents/registro-imprese.md": "1c330a76690c",
+        ".claude/agents/relazioni-istituzionali.md": "c8e243be9ed3",
+        ".claude/agents/release-manager.md": "52da451d28e2",
+        ".claude/agents/rete-vendita-esterna.md": "12283ba67dd2",
+        ".claude/agents/ricerca-utenti.md": "248a718c5974",
+        ".claude/agents/sales-ops.md": "fa79a553d3f4",
+        ".claude/agents/security.md": "f2b0488d853f",
+        ".claude/agents/sicurezza-prodotti.md": "4b1c814cec15",
+        ".claude/agents/social-analytics.md": "06f49f553a89",
+        ".claude/agents/sponsorizzazioni-locali.md": "d2fe1ddfa00e",
+        ".claude/agents/statistico.md": "a3e263c8d6bf",
+        ".claude/agents/storyteller-botteghe.md": "9593488856aa",
+        ".claude/agents/supporto-negozi.md": "ea1584c11170",
+        ".claude/agents/supporto.md": "2ac1c32c2950",
+        ".claude/agents/terzo-settore.md": "1c176967dbf0",
+        ".claude/agents/traffic-manager.md": "fb5477b472ab",
+        ".claude/agents/turismo-territorio.md": "a4dbe5a77485",
+        ".claude/agents/tutela-consumatori.md": "c8f1c6df060a",
+        ".claude/agents/universita-stage.md": "61478d99c8d8",
+        ".claude/agents/ux-designer.md": "4ac8dd00f591",
+        ".claude/agents/vendite-aziende.md": "e4d77f4e9b8b",
+        ".claude/agents/vendite.md": "580cf4922818",
+        ".claude/agents/visual-merchandiser.md": "694cec712c52",
+        ".claude/agents/whatsapp-business.md": "1574b80f8f1e"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:52",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/salute/SKILL.md": "75b48a4c81b8",
+        ".claude/skills/senior/SKILL.md": "bf3d5e8bf666",
+        ".claude/workflows/auto-radiografia.js": "60cfce4ac0fc"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:52",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/censimento-guardiani.mjs": "d3daa53b57af",
+        "cervello/censimento-macchina.mjs": "536489157317",
+        "cervello/chiusura-loop.mjs": "a4a5c21d6b70",
+        "cervello/mappa-azienda.mjs": "326a12873d63",
+        "cervello/pagella-squadra.mjs": "57af8ca9ca8e",
+        "cervello/porta-senior.mjs": "43d7200553f8",
+        "cervello/pota-quaderno.mjs": "bbe25ed8c9f6",
+        "cervello/prompt-senior.mjs": "f98fef5aa612",
+        "cervello/quadro.mjs": "ea403f88feac",
+        "cervello/salute.mjs": "eca01fc060cb",
+        "cervello/scorecard-rubrica.mjs": "c687cc82fa8e",
+        "cervello/turno-senior.mjs": "bf29e3596f98",
+        "cervello/utilizzo-senior.mjs": "f0e048a27752"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:57",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "ce5c12f06b2f",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "39f166d494e7",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "886c0e38e2be",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "f66f2e3f0b11",
+        "cervello/turno-senior.mjs": "ee9362d9a94e",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
       "quando": "2026-12-09 04:06",
       "casa": "pannello",
       "dimensione": "robustezza-errori",
@@ -7476,6 +7258,33 @@
       "nota": "",
       "file": {
         "pannello/src/lib/ufficio/chat.ts": "d66a08950f14"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:06",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "d3daa53b57af",
+        "cervello/censimento-macchina.mjs": "536489157317",
+        "cervello/chiusura-loop.mjs": "61f06f528f0b",
+        "cervello/mappa-azienda.mjs": "326a12873d63",
+        "cervello/pagella-squadra.mjs": "07f6fae963ef",
+        "cervello/porta-senior.mjs": "43d7200553f8",
+        "cervello/pota-quaderno.mjs": "886c0e38e2be",
+        "cervello/prompt-senior.mjs": "f98fef5aa612",
+        "cervello/quadro.mjs": "ea403f88feac",
+        "cervello/salute.mjs": "eca01fc060cb",
+        "cervello/scorecard-rubrica.mjs": "f66f2e3f0b11",
+        "cervello/turno-senior.mjs": "0ce5ec3c203a",
+        "cervello/utilizzo-senior.mjs": "f0e048a27752"
       }
     },
     {
@@ -7504,6 +7313,57 @@
       "nota": "",
       "file": {
         "cervello/censimento-macchina.mjs": "79fc50b1e57d"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:20",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1436"
+      ],
+      "spariti": [
+        "pannello/src/components/BarraScritturaChat.tsx"
+      ],
+      "nota": "",
+      "file": {
+        "pannello/src/app/page.tsx": "7255b6900c78",
+        "pannello/src/components/Bussola.tsx": "41c3e0a0f456",
+        "pannello/src/components/aree/Storico.tsx": "7a87c18f972b",
+        "pannello/src/lib/chat-unificata.ts": "d7e0adb541b5",
+        "pannello/src/lib/useStrato.ts": "22e032e3603f"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:20",
+      "casa": "pannello",
+      "dimensione": "navigazione-routing",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/lib/nav.ts": "3e325d62a725"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:20",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/censimento-macchina.mjs": "b30fbc162fb9"
       }
     },
     {
@@ -7553,6 +7413,128 @@
       }
     },
     {
+      "quando": "2026-12-09 04:21",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "ce5c12f06b2f",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "07f6fae963ef",
+        "cervello/permessi-elenco.mjs": "2f3b75afa42b",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "9c5dc2bd6823",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "b2725d522858",
+        "cervello/turno-senior.mjs": "d8c2becbdd65",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:26",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "ce5c12f06b2f",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "07f6fae963ef",
+        "cervello/permessi-elenco.mjs": "dfe639fb9d08",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "9c5dc2bd6823",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "b2725d522858",
+        "cervello/turno-senior.mjs": "dcb273af0af2",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:30",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1438"
+      ],
+      "spariti": [
+        "pannello/src/components/BarraScritturaChat.tsx"
+      ],
+      "nota": "",
+      "file": {
+        "pannello/src/app/page.tsx": "6f7a1bf5df2b",
+        "pannello/src/components/Bussola.tsx": "41c3e0a0f456",
+        "pannello/src/components/ParlaCasella.tsx": "1d3806f937ed",
+        "pannello/src/components/aree/Storico.tsx": "7a87c18f972b",
+        "pannello/src/lib/chat-unificata.ts": "d7e0adb541b5",
+        "pannello/src/lib/useStrato.ts": "22e032e3603f"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:33",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/censimento-macchina.mjs": "06e5153eccf4"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:39",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "0f6c28ca120b",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "07f6fae963ef",
+        "cervello/permessi-elenco.mjs": "dfe639fb9d08",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "9c5dc2bd6823",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "b2725d522858",
+        "cervello/turno-senior.mjs": "dcb273af0af2",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
       "quando": "2026-12-09 04:40",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
@@ -7587,6 +7569,150 @@
         "pannello/src/lib/ufficio/caccia.ts": "245d5c6eb214",
         "pannello/src/lib/ufficio/compito.ts": "504cb82b1cab",
         "pannello/src/lib/ufficio/scrivania.ts": "106e9f632f4b"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:41",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "d3daa53b57af",
+        "cervello/censimento-macchina.mjs": "80c7e2d9c949",
+        "cervello/chiusura-loop.mjs": "61f06f528f0b",
+        "cervello/mappa-azienda.mjs": "326a12873d63",
+        "cervello/pagella-squadra.mjs": "07f6fae963ef",
+        "cervello/porta-senior.mjs": "43d7200553f8",
+        "cervello/pota-quaderno.mjs": "886c0e38e2be",
+        "cervello/prompt-senior.mjs": "f98fef5aa612",
+        "cervello/quadro.mjs": "ea403f88feac",
+        "cervello/salute.mjs": "eca01fc060cb",
+        "cervello/scorecard-rubrica.mjs": "f66f2e3f0b11",
+        "cervello/turno-senior.mjs": "0ce5ec3c203a",
+        "cervello/utilizzo-senior.mjs": "f0e048a27752"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:53",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "0f6c28ca120b",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "975eca0e084e",
+        "cervello/permessi-elenco.mjs": "dfe639fb9d08",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "c146e5dfc6fb",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "70d98e0f2497",
+        "cervello/turno-senior.mjs": "8e3a5d74a541",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 05:08",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/adozione-medicine.mjs": "1e9500137a3d",
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "80116fd199e3",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/mappa-copertura.mjs": "ce4932a5c976",
+        "cervello/pagella-squadra.mjs": "975eca0e084e",
+        "cervello/permessi-elenco.mjs": "dfe639fb9d08",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "c146e5dfc6fb",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "70d98e0f2497",
+        "cervello/turno-senior.mjs": "8e3a5d74a541",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 05:08",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "spariti": [
+        "pannello/src/components/BarraScritturaChat.tsx"
+      ],
+      "nota": "",
+      "file": {
+        "pannello/src/app/page.tsx": "d4e488d4563f",
+        "pannello/src/components/Bussola.tsx": "41c3e0a0f456",
+        "pannello/src/components/ParlaCasella.tsx": "1d3806f937ed",
+        "pannello/src/components/aree/Storico.tsx": "7a87c18f972b",
+        "pannello/src/lib/chat-unificata.ts": "d7e0adb541b5",
+        "pannello/src/lib/useStrato.ts": "22e032e3603f"
+      }
+    },
+    {
+      "quando": "2026-12-09 05:18",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/adozione-medicine.mjs": "1e9500137a3d",
+        "cervello/censimento-guardiani.mjs": "d3daa53b57af",
+        "cervello/censimento-macchina.mjs": "cab0b1da840b",
+        "cervello/chiusura-loop.mjs": "61f06f528f0b",
+        "cervello/mappa-azienda.mjs": "326a12873d63",
+        "cervello/porta-senior.mjs": "43d7200553f8",
+        "cervello/prompt-senior.mjs": "f98fef5aa612",
+        "cervello/quadro.mjs": "ea403f88feac",
+        "cervello/salute.mjs": "eca01fc060cb",
+        "cervello/utilizzo-senior.mjs": "f0e048a27752"
+      }
+    },
+    {
+      "quando": "2026-12-09 16:35",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/schede-dalle-foto/SKILL.md": "ed945f0931e0"
       }
     }
   ]

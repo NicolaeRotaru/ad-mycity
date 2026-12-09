@@ -5,10 +5,10 @@ description: >-
   di «scrivere le schede dalle foto», «fare il giro delle schede», «guardare le foto mandate dai negozi», o quando
   il messaggio dice «GIRO SCHEDE DALLE FOTO». La sessione legge dal sito le foto che i negozi hanno mandato da
   «Manda le foto», le guarda una per una e manda al sito una PROPOSTA di scheda per ogni prodotto (nome, descrizione,
-  categoria, unità, parole chiave). Le proposte aspettano Nicola in Admin → «Schede dalle foto»: nessuna arriva al
-  negozio senza la sua approvazione. NON scrive mai prezzo, stato, allergeni o ingredienti, NON scrive ai negozi e
-  NON tocca il database: parla solo con la porta del sito. NON è la scheda di un'attività nuova da una foto della
-  vetrina (quella è `scheda-da-foto`).
+  categoria, parole chiave). Le proposte aspettano Nicola in Admin → «Schede dalle foto»: nessuna arriva al
+  negozio senza la sua approvazione. NON scrive mai prezzo, unità del prezzo, stato, allergeni o ingredienti, NON
+  scrive ai negozi e NON tocca il database: parla solo con la porta del sito. NON è la scheda di un'attività nuova
+  da una foto della vetrina (quella è `scheda-da-foto`).
 ---
 
 # Le schede dalle foto — il giro dell'AD
@@ -37,7 +37,8 @@ nell'intestazione `x-mycity-secret`: tu non lo vedi e non lo chiedi mai.
    mkdir -p "$SCRATCH/schede" && curl -sS https://www.mycity-marketplace.com/api/agenzia/schede-dalle-foto -o "$SCRATCH/schede/giro.json" -w '%{http_code}\n'
    ```
    (`$SCRATCH` è la cartella temporanea della sessione.) Dentro trovi `data.schede` (una per prodotto: `product_id`,
-   `negozio`, `nome_scritto_dal_negozio`, `prezzo`, `foto`), `data.categorie` (le principali, ognuna con le sue
+   `negozio`, `nome_scritto_dal_negozio`, `prezzo`, `prezzo_per` — l'unità scelta dal negozio, per esempio «al
+   chilo» —, `foto`), `data.categorie` (le principali, ognuna con le sue
    `sottocategorie`), `data.campi_per_radice` (le caratteristiche ammesse per categoria principale) e
    `data.regole`. **Le regole che arrivano dalla porta valgono più di questo file**: rileggile a ogni giro.
    - 503 «non è ancora collegata» → manca il segreto su Vercel o nell'ambiente: fermati, scrivilo nel resoconto.
@@ -60,16 +61,15 @@ nell'intestazione `x-mycity-secret`: tu non lo vedi e non lo chiedi mai.
        "description": "Almeno 30 caratteri: cosa si vede, com'è fatto se si vede, per chi è.",
        "category_slug": "<slug di una categoria principale>",
        "subcategory_name": "<nome esatto di una sua sottocategoria, oppure togli il campo>",
-       "unit": "pezzo",
        "tags": ["torta", "mele"],
        "attributes": { "confezione": "Scatola" }
      },
      "nota": "Facoltativa: il dubbio per Nicola (foto scura, prodotto non chiaro). Al negozio non arriva."
    }
    ```
-   - **Mai** `price`, `status`, `allergeni`, `ingredienti`, `bio`, `origine`, `senza_glutine`, `vegano`,
-     `scadenza`, `valori_nutrizionali`: la porta rifiuta il prezzo e lo stato, e l'approvazione toglie le
-     dichiarazioni. Sono del negozio.
+   - **Mai** `price`, `unit`, `status`, `allergeni`, `ingredienti`, `bio`, `origine`, `senza_glutine`, `vegano`,
+     `scadenza`, `valori_nutrizionali`: la porta rifiuta prezzo, unità e stato (prezzo e unità li ha scelti il
+     negozio nel modulo), e l'approvazione toglie le dichiarazioni. Sono del negozio.
    - Scrivi solo quello che si vede o che il negozio ha scritto. Niente «artigianale», «tipico», «ricetta della
      nonna», provenienze o premi inventati.
    - Il nome del negozio (`nome_scritto_dal_negozio`) è il punto di partenza: se è già giusto, lascia fuori `name`.

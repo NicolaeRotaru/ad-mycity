@@ -87,8 +87,9 @@ export function useStrato(nome: string, aperto: boolean, chiudi: () => void) {
     return () => {
       pila = senzaStrato(pila, nome);
       // AR-403 / AR-606 — il verso simmetrico: chiudendo col dito si RITIRA la voce timbrata
-      // all'apertura, come fa a mano `chiudiWorker` in page.tsx. Senza, resta in cronologia un
-      // gradino che non corrisponde a niente di visibile: il primo indietro lo consuma a vuoto.
+      // all'apertura (come faceva a mano la chiusura del Worker, tolto il 9/12/2026). Senza, resta
+      // in cronologia un gradino che non corrisponde a niente di visibile: il primo indietro lo
+      // consuma a vuoto.
       //
       // Il ritiro è differito di un giro perché la chiusura arriva spesso INSIEME a un'altra
       // navigazione (dal menù si tocca un'altra area: stesso commit, `setVista` + `setNavAperta`).

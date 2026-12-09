@@ -1,4 +1,8 @@
 // Verifica runtime della finestra "Skill & comandi" (⚡) nella chat del Pannello.
+// ⚠️ 9/12/2026 — questo driver guidava la chat del Worker (finestra fluttuante e vista Assistente),
+// tolta dal Pannello per sempre su richiesta di Nicola: le superfici che cerca non esistono più e
+// lanciato oggi fallisce al primo passo. La finestra ⚡ vive ancora dentro «Parla con questa
+// casella» (components/ParlaCasella.tsx); se serve una verifica a schermo, va riscritta lì.
 // Uso: SC=/tmp/pw PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node cervello/test/pw-finestra-skill.mjs
 // NB: per capire se la finestra è aperta/chiusa si guarda la SUA X ("Chiudi skill e comandi"),
 // che esiste solo a finestra aperta — il testo "Skill rapide" può comparire anche nei contenuti

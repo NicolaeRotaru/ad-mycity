@@ -1,0 +1,69 @@
+{
+  "_spiega": "I senior che il turno settimanale NON chiama per rotazione, finché non arriva la data rivedere_entro. Dopo quella data tornano in rotazione da soli. Restano sempre chiamabili: li convoca l'AD, o un collega gli passa un lavoro. Lo legge cervello/turno-senior.mjs. Lo tiene il capo del personale. Mettere o togliere un senior è giallo: si fa e si avvisa Nicola, che può dire no.",
+  "aggiornato": "2026-12-09 03:15",
+  "panchina": [
+    {
+      "senior": "retail-media",
+      "perche": "Vende pubblicità dentro il marketplace. Oggi c'è un negozio reale: non c'è ancora il traffico da vendere a nessuno.",
+      "dal": "2026-12-09 03:15",
+      "rivedere_entro": "2027-03-09",
+      "deciso_da": "AD, giallo: Nicola può dire no"
+    },
+    {
+      "senior": "seller-financing",
+      "perche": "Presta soldi ai negozi sul venduto. Servono volumi che non ci sono, ed è materia regolata: rosso per natura.",
+      "dal": "2026-12-09 03:15",
+      "rivedere_entro": "2027-03-09",
+      "deciso_da": "AD, giallo: Nicola può dire no"
+    },
+    {
+      "senior": "new-verticals",
+      "perche": "Lancia categorie nuove da zero. CONTESTO_BUSINESS dice di non costruire dodici funzioni insieme: prima deve funzionare quella che c'è.",
+      "dal": "2026-12-09 03:15",
+      "rivedere_entro": "2027-03-09",
+      "deciso_da": "AD, giallo: Nicola può dire no"
+    },
+    {
+      "senior": "private-label",
+      "perche": "Prodotti e box a marchio MyCity. Stessa ragione delle categorie nuove: prima i negozi veri che incassano.",
+      "dal": "2026-12-09 03:15",
+      "rivedere_entro": "2027-03-09",
+      "deciso_da": "AD, giallo: Nicola può dire no"
+    },
+    {
+      "senior": "demand-forecasting",
+      "perche": "Prevede la domanda. Con pochi ordini veri non c'è una storia da cui prevedere niente.",
+      "dal": "2026-12-09 03:15",
+      "rivedere_entro": "2027-03-09",
+      "deciso_da": "AD, giallo: Nicola può dire no"
+    },
+    {
+      "senior": "q-commerce-ops",
+      "perche": "Magazzini e dark store. MyCity non ha un magazzino suo: consegnano i negozi.",
+      "dal": "2026-12-09 03:15",
+      "rivedere_entro": "2027-03-09",
+      "deciso_da": "AD, giallo: Nicola può dire no"
+    },
+    {
+      "senior": "investor-relations",
+      "perche": "Rapporti con gli investitori dopo una raccolta. Oggi non ci sono investitori a cui riferire.",
+      "dal": "2026-12-09 03:15",
+      "rivedere_entro": "2027-03-09",
+      "deciso_da": "AD, giallo: Nicola può dire no"
+    },
+    {
+      "senior": "revisore-conti",
+      "perche": "Certifica il bilancio. Serve quando c'è un obbligo o un investitore che lo chiede: oggi nessuno dei due risulta.",
+      "dal": "2026-12-09 03:15",
+      "rivedere_entro": "2027-03-09",
+      "deciso_da": "AD, giallo: Nicola può dire no"
+    },
+    {
+      "senior": "notaio",
+      "perche": "Atti societari. Si chiama quando c'è un atto da fare, non a rotazione.",
+      "dal": "2026-12-09 03:15",
+      "rivedere_entro": "2027-03-09",
+      "deciso_da": "AD, giallo: Nicola può dire no"
+    }
+  ]
+}

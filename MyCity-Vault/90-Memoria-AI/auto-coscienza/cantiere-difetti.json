@@ -32917,6 +32917,103 @@
         "nota": "Serve una prova: un lavoro in_corso più vecchio delle 34 righe recenti accende lo schermo del suo senior."
       },
       "impatto_crescita": "indiretto: Nicola vede chi lavora davvero."
+    },
+    {
+      "id": "AR-1435",
+      "titolo": "Il programma che archivia i quaderni accettava un nome che esce dalla cartella dei quaderni",
+      "dove": "cervello/pota-quaderno.mjs (potaSulDisco)",
+      "dimensione": "rischio-sicurezza-se",
+      "gravita": "minore",
+      "impatto_crescita": "basso",
+      "colore": "🟢",
+      "stato": "chiuso",
+      "nato": "2026-12-09 03:40",
+      "nato_come": "scoperta",
+      "origine": "radiografia",
+      "owner": "capo-del-personale",
+      "nato_da": "radiografia del perimetro toccato (lente rischio-sicurezza-se) sul lavoro delle undici cure dei senior, ramo claude/gallant-volta-k3tn0q della richiesta ad-mycity#1260",
+      "fonte": "sessione dell'AD del 9/12 (le undici cure dei senior)",
+      "sintomo": "`node cervello/pota-quaderno.mjs ../CLAUDE --scrivi` costruiva il percorso memoria-squadra/../CLAUDE.md: un file fuori dai quaderni con righe datate sarebbe stato potato e riscritto.",
+      "causa_radice": "Il nome del senior entrava nel percorso del file senza un controllo di forma.",
+      "fix_proposto": "potaSulDisco accetta solo nomi di senior (lettere minuscole, cifre e trattini) e rifiuta il resto senza toccare niente.",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node --test --test-name-pattern=\"esce dalla cartella\" cervello/test/pota-quaderno.test.mjs",
+        "nota": "Rossa senza il controllo (8 su 9), verde con il controllo (9 su 9). Misurata il 9/12 alle 03:40."
+      },
+      "chiuso_come": "corretto nello stesso lavoro, sul ramo claude/gallant-volta-k3tn0q della richiesta ad-mycity#1260",
+      "chiuso_il": "2026-12-09 03:40"
+    },
+    {
+      "id": "AR-1436",
+      "nato_come": "regressione",
+      "nato_da": "595249b8b — «Il Pannello non ha più la chat del Worker»",
+      "titolo": "Chi aveva lasciato il Pannello sul Worker trova un tasto indietro che non fa niente, la prima volta dopo l'aggiornamento",
+      "gravita": "minore",
+      "stato": "chiuso",
+      "nato": "2026-12-09 04:21",
+      "origine": "collaudo indipendente della tolta della chat del Worker dal Pannello (commit 595249b8b), 9/12/2026, guidando il Pannello con Playwright",
+      "dove": "pannello/src/app/page.tsx — useEffect di avvio (iniz = v, righe ~729-735 e ~775-776) e handler popstate (ultimaVistaStoria.current = v, righe ~825-826) insieme alla rete «!AREE_NOTE[v] → plancia» di applicaVistaSalvata (riga ~725)",
+      "descrizione": "Una vista che il Pannello non conosce più (il vecchio «assistente» salvato in localStorage `mycity_vista` o rimasto in history.state) viene mostrata come Home, ma la voce di cronologia e il ricordo dell'ultima vista restano «assistente». Al ritorno su quella voce l'effetto [vista] vede plancia ≠ assistente e timbra una voce NUOVA (?a=plancia), cancellando il passo avanti; l'indietro successivo atterra sulla voce base, che è di nuovo Home: un clic che non cambia niente. Riprodotto: localStorage mycity_vista=assistente → apro / → tocco Numeri → indietro (Home, url ?a=plancia) → indietro (Home di nuovo, state.vista=assistente) → indietro (fuori). Con il codice di prima (HEAD~1) lo stesso giro tornava sul Worker.",
+      "impatto": "Un tasto indietro a vuoto, una volta sola per dispositivo: alla prima scelta di un'area localStorage viene riscritto e il caso sparisce. Niente pagina bianca, niente errori.",
+      "causa_radice": "La vista viene normalizzata per lo schermo (setVista(\"plancia\")) ma non per la cronologia: iniz e ultimaVistaStoria tengono il valore grezzo. È lo stesso schema già presente per gli alias report/esplora/storico.",
+      "fix_proposto": "Far restituire ad applicaVistaSalvata la vista davvero applicata e usare quella per iniz e per ultimaVistaStoria.current, invece del valore grezzo letto da localStorage o da history.state.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Ricollaudo indipendente del 2026-12-09 04:30 guidando il Pannello con Playwright (Chromium, 1440×900), stesso giro sul codice di prima (595249b8b) e su quello corretto. Con localStorage mycity_vista=assistente → apri / → Numeri → indietro → avanti → indietro → indietro. Prima: l'indietro timbrava ?a=plancia, l'avanti restava sulla Home e il secondo indietro era a vuoto. Dopo: history.length resta 5 (non cresce), l'indietro torna a / (Home, vista plancia), l'avanti torna a Numeri, il secondo indietro esce dal Pannello. Prove della squadra verdi: pannello-senza-chat-worker, pannello-cabina-viva, indietro-dopo-chiusura-col-dito, c2-schermo (32 su 32) e le 27 prove che leggono page.tsx (452 su 452); tsc exit 0. Lo script non è una prova permanente: una prova Playwright fissa del giro resta da scrivere."
+      },
+      "impatto_crescita": "nessuno diretto: fastidio di navigazione per Nicola, transitorio.",
+      "chiuso_il": "2026-12-09 04:30",
+      "chiuso_come": "corretto dall'AD nel commit f66db6ed1 («Il tasto indietro non fa più un clic a vuoto dopo la chat del Worker tolta»): applicaVistaSalvata restituisce la vista applicata, usata da iniz e dal popstate",
+      "malattia": "non-pattern-izzabile",
+      "malattia_perche": "La forma vive nell'effetto, non in una riga: la cronologia del browser tiene il nome della vista salvata mentre lo schermo ne mostra un'altra. Oggi la vede solo il giro a schermo del collaudo (Playwright, tasto indietro contato con history.length); una prova fissa di quel giro è debito dichiarato."
+    },
+    {
+      "id": "AR-1437",
+      "nato_come": "regressione",
+      "nato_da": "595249b8b — «Il Pannello non ha più la chat del Worker»",
+      "titolo": "«Parla con questa casella» dice «salvata in Conversazioni», ma l'elenco Conversazioni non esiste più nel Pannello",
+      "gravita": "minore",
+      "stato": "chiuso",
+      "nato": "2026-12-09 04:21",
+      "origine": "collaudo indipendente della tolta della chat del Worker dal Pannello (commit 595249b8b), 9/12/2026, guidando il Pannello con Playwright",
+      "dove": "pannello/src/components/ParlaCasella.tsx:433 (spunta verde «salvata in Conversazioni»); l'elenco Conversazioni stava solo nella chat del Worker (page.tsx di HEAD~1, righe ~3591 e ~3818), tolta",
+      "descrizione": "Con la memoria collegata (in produzione), dopo l'invio la casella mostra la spunta verde «salvata in Conversazioni». L'unico elenco delle conversazioni del Pannello era dentro la chat del Worker, tolta il 9/12: la scritta promette un posto che non c'è. La conversazione non si perde: si riapre dalla casella stessa. Anche i commenti in ParlaCasella.tsx (righe ~57, ~290) parlano ancora di «Assistente → Conversazioni».",
+      "impatto": "Nicola cerca un elenco che non trova. Nessun dato perso.",
+      "causa_radice": "La scritta descrive dove finiva la conversazione quando esisteva la chat del Worker; togliendo la chat non è stata riletta.",
+      "fix_proposto": "Cambiare la scritta in «salvata» (o «salvata nella memoria») e aggiornare i due commenti. ParlaCasella.tsx era fuori dal perimetro dichiarato del lavoro, per questo il collaudo non l'ha toccata.",
+      "dimensione": "coerenza-azioni",
+      "verifica": {
+        "comando": "node --test cervello/test/pannello-senza-chat-worker.test.mjs",
+        "nota": "Rossa con la scritta vecchia «salvata in Conversazioni» rimessa in ParlaCasella.tsx:433 (5 su 6), verde con «salvata» (6 su 6). Misurata il 2026-12-09 05:20. Guarda i testi fra i tag dei .tsx, non i commenti."
+      },
+      "impatto_crescita": "nessuno diretto: chiarezza della Cabina.",
+      "chiuso_il": "2026-12-09 04:30",
+      "chiuso_come": "corretto dall'AD nel commit f66db6ed1: la spunta verde di ParlaCasella dice «salvata» e il commento sul salvataggio non cita più Assistente → Conversazioni",
+      "malattia": "non-pattern-izzabile",
+      "malattia_perche": "La forma vive fra due file: la scritta in ParlaCasella promette un elenco che stava nella chat tolta da page.tsx. Nessuna riga da sola è sbagliata, quindi un pattern per riga sarebbe una finzione; la difesa è rileggere le promesse a schermo quando si toglie una funzione."
+    },
+    {
+      "id": "AR-1438",
+      "nato_come": "scoperta",
+      "nato_da": "ricollaudo di AR-1436 (commit f66db6ed1): il caso mycity_vista=report si comportava uguale prima e dopo la correzione",
+      "titolo": "Aprendo il Pannello su un'area diversa dalla Home, il primo tasto indietro non fa niente",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-09 04:30",
+      "origine": "ricollaudo indipendente di AR-1436 e AR-1437, 9/12/2026, guidando il Pannello con Playwright sul codice di prima (595249b8b) e su quello corretto (f66db6ed1): stesso comportamento in tutti e due",
+      "dove": "pannello/src/app/page.tsx:781 — al primo giro l'effetto [vista] scrive ultimaVistaStoria.current = vista, cioè il valore iniziale «plancia», sopra il valore iniz appena scritto dall'effetto d'avvio (riga 778)",
+      "descrizione": "Se l'ultima area salvata (localStorage mycity_vista) o il link (?a=…) non è la Home, l'avvio rimpiazza la voce base con quell'area. Poi l'effetto [vista], che al primo giro ha appena ricordato «plancia», vede cambiare la vista e timbra una seconda voce per la stessa area. Riprodotto con mycity_vista=numeri: all'avvio history.length vale 5 invece di 4; il primo indietro da Numeri resta su Numeri (cambia solo l'indirizzo, da ?a=numeri a /); il secondo esce. Stesso schema con report (Memoria) e cervello-marketplace (Salute sito). Con la Home salvata, o con «assistente» che porta alla Home, non succede.",
+      "impatto": "A ogni apertura del Pannello su un'area che non è la Home il primo indietro è a vuoto, e serve un secondo tocco per uscire o tornare indietro. Niente pagina bianca, nessun dato.",
+      "causa_radice": "Due effetti si dividono lo stesso ricordo: l'avvio scrive iniz e il primo giro di [vista] lo sovrascrive con il valore iniziale dello stato.",
+      "fix_proposto": "Alla riga 781 non sovrascrivere al primo giro: `if (vistaPrimaVolta.current) { vistaPrimaVolta.current = false; return; }`. L'effetto d'avvio, dichiarato prima, ha già scritto iniz. Da collaudare sul giro di cronologia (avvio con area salvata, link ?a=, menù del telefono), perché tocca il centro della navigazione.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Con localStorage mycity_vista=numeri apri il Pannello da un'altra pagina: history.length non deve crescere di due, e il primo indietro deve tornare alla pagina di prima, non restare su Numeri."
+      },
+      "impatto_crescita": "nessuno diretto: fastidio di navigazione per Nicola, a ogni apertura su un'area diversa dalla Home."
     }
   ],
   "meta": {

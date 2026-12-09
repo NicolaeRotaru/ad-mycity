@@ -1,0 +1,21 @@
+// Il quaderno vero di qa-designer, più 20 esiti scritti come li scrive lui (senza trattino), poi la potatura del 10/1.
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+const C = process.argv[2];
+const ps = await import(join(C, "cervello/prompt-senior.mjs"));
+const sm = await import(join(C, "cervello/stampo-metro.mjs"));
+const pq = await import(join(C, "cervello/pota-quaderno.mjs"));
+const pg = await import(join(C, "cervello/pagella-squadra.mjs"));
+const p = join(C, "memoria-squadra/qa-designer.md");
+const orig = readFileSync(p, "utf8");
+const nuovi = Array.from({ length: 20 }, (_, i) => { const d = new Date(Date.parse("2026-12-12T00:00:00Z") + i * 86400000).toISOString().slice(0, 10); return `${d} 15:00 · collaudo campagna ${i} · 3 difetti trovati`; });
+writeFileSync(p, orig.trimEnd() + "\n" + nuovi.join("\n") + "\n");
+const prima = readFileSync(p, "utf8");
+const L = (t) => ({ turno: ps.ultimoEsito(t), stampo: sm.statoQuaderno(t, { adessoIso: "2027-01-10" }).stato + "/" + sm.ultimoEsito(t), pagella: pg.esitiDi(t)[0]?.data ?? null });
+console.log("prima della potatura:", JSON.stringify(L(prima)));
+const r = pq.potaSulDisco("qa-designer", { radice: C, oggi: "2027-01-10", scrivi: true, quando: "2027-01-10 09:00" });
+console.log("potatura:", JSON.stringify(r));
+console.log("dopo la potatura:   ", JSON.stringify(L(readFileSync(p, "utf8"))));
+const s = pg.pagellaSquadra({ radice: C, oggi: "2027-01-10" }).schede.find((x) => x.key === "qa-designer");
+console.log("pagella qa-designer:", JSON.stringify({ ultimo: s.ultimo, esiti30: s.esiti30, problemi: s.problemi }));
+writeFileSync(p, orig);

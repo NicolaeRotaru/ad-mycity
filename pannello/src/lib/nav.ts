@@ -29,7 +29,6 @@ export type VistaNav =
   | "operazioni"
   | "mondo"
   | "intelligence"
-  | "assistente"
   | "contenuti"
   | "esplora" // legacy → memoria/archivio/github
   | "report" // legacy → memoria/archivio
@@ -235,7 +234,6 @@ export const AREE_NOTE: Record<string, string> = {
   operazioni: "Operazioni",
   mondo: "Mondo",
   intelligence: "Intelligence",
-  assistente: "Worker",
   contenuti: "Diretta contenuti",
 };
 
