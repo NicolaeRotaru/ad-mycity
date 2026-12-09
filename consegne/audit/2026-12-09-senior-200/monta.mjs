@@ -1,6 +1,9 @@
 #!/usr/bin/env node
-// Monta i senior nuovi del 9/12/2026 (da 135 a 200) dalle specifiche dell'AD e dai corpi degli scrittori.
-// Scrive solo per i senior che hanno già il corpo e il kit: si può rilanciare dopo ogni gruppo, è idempotente.
+// Rimonta i senior nuovi del 9/12/2026 (da 135 a 200, 201 col capo del personale) dalle specifiche dell'AD.
+// Il corpo di ogni senior (dalla SCHEDA MESTIERE alla parte comune) vive in UN posto solo: il suo file in
+// .claude/agents/. Si corregge lì; questo script rifà intestazione, porta e parte comune intorno al corpo.
+// I corpi della nascita, scritti dagli scrittori, sono archiviati in archivio/corpi/ (storia, non si leggono più).
+// Scrive solo per i senior che hanno già il file e il kit: si può rilanciare quando si vuole, è idempotente.
 //   - .claude/agents/<nome>.md       frontmatter + porta «Quando chiamarmi» + corpo + parte comune (da siti-clienti)
 //   - ORGANIGRAMMA.md                una sezione per squadra, fra due segnaposti
 //   - AGENTI.md                      una riga per squadra nell'elenco dei team, fra due segnaposti
@@ -60,13 +63,21 @@ function scheda(x, corpo) {
   ].join("\n");
 }
 
+/** Il corpo dentro il file del senior: dalla SCHEDA MESTIERE fino a prima della parte comune. */
+function corpoDalFile(n) {
+  const t = readFileSync(join(AGENTI, `${n}.md`), "utf8");
+  const a = t.indexOf("## 🎓 SCHEDA MESTIERE");
+  const b = t.indexOf("## ⚙️ Come AGISCI", a);
+  if (a < 0 || b < 0) throw new Error(`${n}: nel file mancano la SCHEDA MESTIERE o la parte comune`);
+  return t.slice(a, b);
+}
+
 const pronti = spec.senior.filter(
-  (x) => existsSync(join(QUI, "corpi", `${x.n}.md`)) && existsSync(join(KIT, `${x.n}-KIT.md`)),
+  (x) => existsSync(join(AGENTI, `${x.n}.md`)) && existsSync(join(KIT, `${x.n}-KIT.md`)),
 );
 const scritti = [];
 for (const x of pronti) {
-  const corpo = readFileSync(join(QUI, "corpi", `${x.n}.md`), "utf8");
-  if (!corpo.trimStart().startsWith("## 🎓 SCHEDA MESTIERE")) throw new Error(`${x.n}: il corpo non comincia con la SCHEDA MESTIERE`);
+  const corpo = corpoDalFile(x.n);
   const testo = scheda(x, corpo);
   const dove = join(AGENTI, `${x.n}.md`);
   if (!PROVA) writeFileSync(dove, testo);
@@ -125,4 +136,4 @@ if (!PROVA) {
 }
 console.log(`${PROVA ? "[prova] " : ""}montati ${scritti.length} su ${spec.senior.length}: ${scritti.join(", ")}`);
 const mancano = spec.senior.filter((x) => !montati.has(x.n)).map((x) => x.n);
-if (mancano.length) console.log(`ancora senza corpo o kit: ${mancano.length}`);
+if (mancano.length) console.log(`ancora senza file o kit: ${mancano.length}`);

@@ -1,63 +1,69 @@
 ---
 tipo: passaggio-di-consegne
-data: 2026-12-09 04:05
-chi: AD, sessione «Senior a 200» (session_01R8112KExDt196LnmFqKJu7), ramo ccr-6f06b48f-62l46o
+data: 2026-12-09 04:40
+chi: AD, sessione «Senior a 200», ramo ccr-6f06b48f-62l46o
 ---
 
-# Passaggio di consegne: senior da 135 a 200
+# Passaggio di consegne: senior da 136 a 201
 
-Lo scrivo perché la mia sessione è vicina al limite di memoria (regola 7 di `cervello/sessioni-insieme.md`).
-Chi riprende parte da qui, non dalla chat.
+Questa pagina serve a chi riprende il lavoro dei senior nuovi senza la mia chat: dice dove siamo e cosa resta.
 
-## Dove siamo (2026-12-09 03:50)
-- Nicola ha approvato i 65 ruoli in 9 squadre. Le sue parole: «Parti, scrittori sul grande». Quota settimanale usata: meno del 20%.
-- Scritti, montati e collaudati: 65 su 65. Tutti passano `misura.mjs`; i quattro guardiani sono verdi; Pannello 23 file su 23.
-- Il collaudo (un agente che non li ha scritti) ha trovato 13 rilievi: 12 corretti, il 13° è CLAUDE.md (paletto 3 dice ancora
-  «anteprima su WhatsApp») e va alla firma di Nicola. Rimandi al contrario: 9 senior esistenti prima, 44 (61 rimandi) dopo il collaudo.
-- 03:52 — Nicola: «il totale è 201». La #1260 è unita in questo ramo (a `e82903ee1`) con `unione-1260.py`: 201 senior, guardiani verdi.
-  Se la #1260 riceve altri commit: `git merge origin/claude/gallant-volta-k3tn0q`, poi `python3 consegne/audit/2026-12-09-senior-200/unione-1260.py`,
-  `monta.mjs`, `genera-squadra-ufficio.mjs`, `chiusura-loop.mjs --sonda`, guardiani e prove.
-  ⚠️ Se la #1260 è già unita in main (le unioni si fanno a commit unico, «squash»), l'unione si rifà da `origin/main`, non dal suo ramo.
-- La riga della Carta è cambiata alle 03:49 nei lavori autonomi (frase «PRESO: t-xxxxxx entro AAAA-MM-GG · perché», commit `edf2de7` su
-  `claude/gallant-curie-m7vm42`). Dopo la loro unione: merge di main, `monta.mjs`, `node cervello/carta-caccia.mjs --scrivi`, prova `ufficio-caccia`.
-- Rosse sull'unione, non nostre: 3 prove sulla `pagella-squadra.mjs` della #1260 (rosse anche da sola) e il punto cieco del lavoro aperto (+218, lo risolve la #1263).
-- 04:05 — Unite la #1260 aggiornata (`11fd537`, le sue tre prove riparate) e main (#1263, #1265). Guardiani verdi su 201, Pannello 23/23,
-  macchina 3884 su 3888 (rossa solo c1, che vuole `next`). La #1264 non è più in bozza.
-- Resta: la richiesta di unione #1264, da unire dopo la #1260 (capo-del-personale) e i lavori autonomi; poi i passi «Dopo il merge» qui sotto.
+## In parole semplici
+I 65 senior nuovi sono scritti, montati e collaudati: la squadra arriva a 201.
+Il lavoro è pronto per essere unito, ma va unito per ultimo, dopo altri due lavori.
+Per esempio: se il lavoro del capo del personale cambia ancora, qui si rifà l'unione con un comando già pronto.
 
-## I comandi, in ordine (tutti dalla radice del deposito)
-1. `node consegne/audit/2026-12-09-senior-200/misura.mjs` → deve dire «N su N passano». Se un loop non dichiara le versioni:
-   nel passo del loop scrivi «2 versioni», «2 ipotesi», «2 proposte» (le parole che il metro riconosce sono in `cervello/mansionario-misure.mjs`, riga 170).
-2. Il voto di ogni scrittore va in `voti.json` (forma `V4 C4 A4 K5 I3 M4 E4`). Se il rapporto è perso, metti `V3 C3 A3 K3 I3 M3 E3`
-   e scrivilo nel quaderno di bordo.
-3. `node consegne/audit/2026-12-09-senior-200/monta.mjs` (idempotente) → schede, ORGANIGRAMMA, AGENTI, OKR.
-4. `node cervello/keyword-owner-check.mjs` → se ci sono doppioni: aggiungi un rimando in `r` o cambia le parole in `p` di `specifiche.json`, poi rifai il punto 3.
-5. `node cervello/agent-registry-check.mjs` → i capifila senza rimando vanno sistemati come in questo lavoro: un «(→ tema = **nuovo**)» in coda
-   al paragrafo «Quando chiamarmi» e nella riga dell'ORGANIGRAMMA.
-6. `node consegne/audit/2026-12-09-senior-200/nascite.mjs` → quaderni di nascita (salta chi l'ha già).
-7. `cervello/stampo-baseline.json`: in `ultimo_esito` aggiungi `"<nome>": "2026-12-09"` per ogni senior nuovo, poi `node cervello/stampo-check.mjs`.
-8. `node cervello/genera-squadra-ufficio.mjs`, poi i test del pannello sull'Ufficio e `node --test cervello/test/` (almeno quelli sui senior).
-9. `node cervello/deferral-agenti.mjs`, `node cervello/radiografia-in-corsa.mjs`.
-10. Collaudo: un senior che non ha scritto (people-talent, sul grande) con domande chiuse su un campione di 10 (uno per squadra e uno legale).
-11. Memoria: DECISIONI (riga 🟡 con l'ora), LAVORO-APERTO, BACHECA-SESSIONI, `memoria-squadra/ad.md`, ESITO dell'AD con chiusura-loop.
-12. PR verso main, ma solo dopo `git fetch origin main && git merge origin/main`.
+## Cosa cambia per te
+Niente di nuovo da imparare: i senior nuovi si chiamano come gli altri.
+Chi riprende questo lavoro trova qui i comandi in ordine, e non deve rileggere la chat.
 
-## Il coordinamento con le altre sessioni (messaggio del 9/12, 02:58)
-- Coordinatrice: «Coordinamento sessioni pagina ufficio», session_01R8112L5J5Chpf7sAHpqzYK. Mandale una riga quando apri la PR, e una
-  PRIMA di toccare un file che non è nostro. I nostri: schede nuove, kit, AGENTI.md, ORGANIGRAMMA.md, squadra.json. Mai Ufficio.tsx né lib/ufficio/pianta.ts.
-- Ordine di unione deciso dalla coordinatrice: porta dell'Ufficio, poi #1260 (capo-del-personale, senior 136), poi i lavori autonomi
-  (riga nuova della Carta in tutti i mansionari), poi noi, per ultima la grafica. Il merge resta di Nicola.
-- Dopo il merge di main: rilancia `monta.mjs`, così le schede nuove prendono la coda aggiornata da `siti-clienti.md`, con la riga
-  nuova della Carta. Nei file dei conteggi tieni il numero giusto: 200 senza la #1260, 201 con.
-- La sovrapposizione custode-memoria ↔ capo-del-personale (potatura dei quaderni) è tolta dalla specifica. Dopo il merge aggiungi in `r` di custode-memoria
-  `["la potatura dei quaderni dei senior", "capo-del-personale"]`.
-- In conflitto quasi sicuro con la #1260: i conteggi (prendi il totale vero), AGENTI.md, ORGANIGRAMMA.md, squadra.json (rigenera), prompt-engineer.md e
-  people-talent.md (tieni tutte e due le aggiunte), stampo-baseline.json.
+## Cosa devi fare
+- Unire la richiesta dei senior quando sono entrati il capo del personale e i lavori autonomi.
+- Rispondere alle sei domande in fondo a questa pagina, quando hai tempo.
 
-## Da portare a Nicola alla fine
-1. Il totale: 65 nuovi danno 200 senza la #1260, 201 con. Se lui vuole 200 esatti, si lascia fuori un ruolo: la proposta è da fare.
-2. Paletto 3: CLAUDE.md dice ancora «anteprima su WhatsApp», mentre il registro (`prodotto.paletti`, 1/11) dice «sul sito, dopo un avviso».
-3. Dal 7/12 sul marketplace entrano solo le attività alimentari (`negozi.ingresso`), ma i servizi di SDG sono per tutte.
-4. Il listino (`pricing.abbonamento`) non nomina le risposte ai commenti né gli elenchi fuori da Google: per ora non si promettono.
-5. Bandi: `negozi.prima-ondata` (1/11) dice «nessun bando aperto», `bando.hub-urbano-2026` (4/12) lo dà aperto fino all'11/1/2027. I senior dicono «annunciato» finché Nicola non risponde.
-6. Le pagine dei prezzi di WhatsApp su developers.facebook.com non si aprono da questa rete: i costi per conversazione restano da verificare.
+## Cosa non ho verificato
+- Nessun senior nuovo ha ancora fatto un lavoro vero.
+- Una prova della macchina su 3.888 non gira qui, perché vuole un programma che manca.
+- I prezzi di WhatsApp per conversazione: le pagine di Meta non si aprono da questa rete.
+
+## Dettagli tecnici
+
+### Dove siamo (2026-12-09 04:40)
+- Nicola ha approvato i 65 ruoli in 9 squadre («Parti, scrittori sul grande»), poi: «il totale è 201 e se è tutto fatto bene apri la pr».
+- 65 su 65 scritti, montati e collaudati. `misura.mjs` 65/65; keyword-owner, agent-registry, stampo e deferral verdi; Pannello 23/23; macchina 3884 su 3888 (rossa solo c1, vuole `next`).
+- Collaudo di un agente che non li ha scritti: 13 rilievi, 12 corretti. Il 13° è CLAUDE.md (paletto 3 dice ancora «anteprima su WhatsApp»): alla firma di Nicola.
+- La #1260 (capo-del-personale, senior 136) è unita in questo ramo, ultima volta a `11fd537`, con `unione-1260.py`. Main unito con #1263 e #1265.
+- PR #1264 pronta (non bozza). Ordine di unione della coordinatrice: porta dell'Ufficio, #1260, lavori autonomi (#1267), noi, per ultima la grafica. Il merge è di Nicola.
+- 04:35 — il corpo di ogni senior vive solo nel suo file in `.claude/agents/`: `monta.mjs` e `misura.mjs` lo leggono da lì (dalla SCHEDA MESTIERE a prima di «## ⚙️ Come AGISCI»). I corpi della nascita e il brief degli scrittori sono in `archivio/`. Motivo: il cancello «verdetti senza lettore» (`cervello/cancello-stop.mjs`, AR-478) misurava 65 file nuovi in `consegne/` come testi per Nicola.
+- CI della #1264: due rossi vengono dalla #1260 (mutazione di AR-1435, malattia-nuova in `consegne/audit/2026-12-09-collaudo-capo-personale-prove/`). Spariscono quando la #1260 è in main e qui si unisce main.
+
+### Se la #1260 cambia ancora o entra in main
+Le unioni si fanno a commit unico («squash»): se la #1260 è già in main, si unisce `origin/main`, non il suo ramo.
+1. `git fetch origin main && git merge origin/main` (oppure il ramo `claude/gallant-volta-k3tn0q` se la #1260 non è ancora entrata).
+2. Sui conflitti: `python3 consegne/audit/2026-12-09-senior-200/unione-1260.py`. Conteggi al totale vero: 201.
+3. `node consegne/audit/2026-12-09-senior-200/monta.mjs` (idempotente: rifà intestazione, porta e coda comune presa da `siti-clienti.md`).
+4. `node cervello/genera-squadra-ufficio.mjs`, `node cervello/chiusura-loop.mjs --sonda`.
+5. Guardiani: `keyword-owner-check`, `agent-registry-check`, `stampo-check`, `deferral-agenti`, poi `misura.mjs`.
+6. Prove: `node --test --test-concurrency=4 --test-reporter=tap 'cervello/test/*.test.mjs'` e `node cervello/test-pannello.mjs`.
+7. `node cervello/radiografia-in-corsa.mjs` e `node cervello/cancello-stop.mjs`; poi commit e push.
+
+### Dopo l'unione dei lavori autonomi (#1267)
+La riga della Carta cambia in tutti i mansionari («PRESO: t-xxxxxx entro AAAA-MM-GG · perché»). Dopo che Nicola sceglie e la #1267 entra:
+merge di main, `monta.mjs`, `node cervello/carta-caccia.mjs --scrivi`, prova `ufficio-caccia`. Non prima.
+
+### Correggere un senior nuovo
+Si corregge il suo file in `.claude/agents/<nome>.md`, fra la SCHEDA MESTIERE e la parte comune. Intestazione e porta vengono da `specifiche.json`: lì si cambiano descrizione (`d`), porta (`p`, `q`) e rimandi (`r`), poi `monta.mjs`.
+Se `misura.mjs` dice che un loop non dichiara le versioni: nel passo del loop scrivi «2 versioni», «2 ipotesi» o «2 proposte» (le parole del metro sono in `cervello/mansionario-misure.mjs`).
+
+### Il coordinamento con le altre sessioni
+- Coordinatrice: «Coordinamento sessioni pagina ufficio», session_01R8112L5J5Chpf7sAHpqzYK. Una riga quando cambia lo stato della PR, e una PRIMA di toccare un file che non è nostro.
+- I nostri file: schede nuove, kit, AGENTI.md, ORGANIGRAMMA.md, squadra.json. Mai Ufficio.tsx né lib/ufficio/pianta.ts.
+- Niente card nuove in AZIONI-IN-ATTESA.md senza toglierne altrettante; in LAVORO-APERTO.md solo righe aggiunte, mai spostate.
+
+### Da portare a Nicola alla fine
+1. Paletto 3: CLAUDE.md dice ancora «anteprima su WhatsApp», mentre il registro (`prodotto.paletti`, 1/11) dice «sul sito, dopo un avviso».
+2. Dal 7/12 sul marketplace entrano solo le attività alimentari (`negozi.ingresso`), ma i servizi di SDG sono per tutte.
+3. Il listino (`pricing.abbonamento`) non nomina le risposte ai commenti né gli elenchi fuori da Google: per ora non si promettono.
+4. Bandi: `negozi.prima-ondata` (1/11) dice «nessun bando aperto», `bando.hub-urbano-2026` (4/12) lo dà aperto fino all'11/1/2027. I senior dicono «annunciato» finché Nicola non risponde.
+5. Le pagine dei prezzi di WhatsApp su developers.facebook.com non si aprono da questa rete: i costi per conversazione restano da verificare.
+6. Il totale: 201 come chiesto. Se un giorno servono 200 esatti, si lascia fuori un ruolo: la proposta è da fare.
