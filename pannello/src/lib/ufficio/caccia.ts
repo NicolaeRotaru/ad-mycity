@@ -199,8 +199,11 @@ export function compitoPer(l: Pick<LavoroTrovato, "id" | "titolo" | "perche" | "
           : "da te";
   // Il segno sta IN TESTA: il lettore della coda (leggiCompito) taglia il testo a 280 lettere, e un segno in fondo
   // spariva proprio nei lavori lunghi. Collaudo del 9/12: «Affidalo» restava acceso e si affidava due volte.
+  // Il titolo sta sulla riga dopo, come in `rispostaPer`: sulla riga del segno, un titolo con «preso … entro» ricopiato
+  // dal senior nella risposta diventava una promessa, e il lavoro fatto restava «preso» (sessione «Rispondi», 9/12).
   return (
-    `(${MARCA_COMPITO} ${l.id}) Lavoro trovato ${chi}: ${l.titolo}.` +
+    `(${MARCA_COMPITO} ${l.id}) Lavoro trovato ${chi}.` +
+    `\nIl lavoro: ${l.titolo}.` +
     (l.perche ? `\nPerché: ${l.perche}` : "") +
     `\nFallo come dice il tuo mansionario. Prima ricontrolla che il motivo sia ancora vero: se non lo è più, dillo e fermati.`
   );
