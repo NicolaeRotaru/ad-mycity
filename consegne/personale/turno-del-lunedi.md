@@ -7,9 +7,18 @@ stato: pronta, da creare col sì di Nicola
 
 # Il turno del lunedì dei senior: il testo pronto dell'attività nel cloud
 
-**In parole semplici.** È il lavoro che ogni lunedì mette al lavoro 4 senior e fa fare la pagella al capo del personale.
-Il 9/12, poco prima delle 03:20, l'AD ha provato a crearla nel cloud, e il controllo dei permessi della sessione l'ha fermata. Qui c'è
-tutto quello che serve per crearla con un sì.
+**In parole semplici.** Parlo del turno dei senior, gli agenti che fanno il lavoro dei reparti. Ogni lunedì mattina una
+sessione nel cloud, cioè sui computer di Anthropic e non sul tuo, mette al lavoro 4 senior. Poi il capo scrive la
+pagella della settimana. Qui c'è il testo pronto per crearla con un sì.
+
+**Cosa cambia per te.** Ogni lunedì 4 senior fanno un lavoro vero e lasciano bozze da firmare. Esempio: il 14/12
+growth-monetizzazione rifà le due card a suo nome col listino del 6/12. Niente esce senza la tua firma.
+
+**Cosa devi fare.** Dire sì, oppure scegliere 6 senior con un tetto più alto. Se poi vuoi fermarlo, scrivi «ferma il
+turno del lunedì» in qualunque chat.
+
+**Cosa non ho verificato.** Il turno non è mai girato. Il costo viene da due prove e da una sola pagella. Il 9/12, poco
+prima delle 03:20, l'AD ha provato a creare l'attività e il controllo dei permessi della sessione l'ha fermata.
 
 **Le impostazioni.**
 - Nome: «La settimana del capo del personale».
@@ -17,8 +26,8 @@ tutto quello che serve per crearla con un sì.
 - Dove: una sessione nuova a ogni lunedì, nell'ambiente «SDG», che ha già le quattro repo.
 - Costo: tetto di 0,9 milioni di token a settimana, al massimo 8 agenti.
 
-**Perché 4 senior e non 6 (conto rifatto alle 03:38 del 9/12).** Un senior con un compito vero è costato fra 138 e 169 mila
-token (le due prove del 9/12). Il capo del personale, per la prima pagella, ne ha spesi 263 mila. Sei senior più il capo
+**Perché 4 senior e non 6.** Il conto è rifatto il 9/12 alle 03:38. Un senior con un compito vero è costato fra 138 e
+169 mila token: lo dicono le due prove del 9/12. Il capo del personale, per la prima pagella, ne ha spesi 263 mila. Sei senior più il capo
 fanno fra 1,09 e 1,28 milioni: sopra il tetto di 0,9. Quattro senior più il capo fanno fra 0,82 e 0,94 milioni: dentro,
 con il margine stretto. La prova a campione non ci sta tutte le settimane, quindi si fa **una settimana sì e una no**, al
 posto del quarto senior. Se Nicola preferisce sei senior, il tetto va portato a 1,3 milioni: basta cambiare 4 in 6 e
