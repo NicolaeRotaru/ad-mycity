@@ -1,269 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 17:35",
+  "aggiornato": "2026-12-09 22:02",
   "scansioni": [
-    {
-      "quando": "2026-10-30 12:04",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_8404b4d0-c10 (7 revisori qa + 4 verifiche)",
-      "trovati": 4,
-      "schede": [
-        "Il cliente sceglie la veloce, passa dall accesso e torna in cassa: la cassa gli toglie la scelta prima che il server risponda, e gli scrive che la veloce non si può",
-        "Ordine con carta pagato dopo mezzanotte: negozio, fattorino e cliente leggono la consegna un giorno dopo quello scelto",
-        "In cassa, con più negozi, si legge ancora «Ogni rider consegna il proprio ordine», mentre il carrello ha appena detto «il fattorino passa da tutti in un giro solo»",
-        "Sulla pagina dell'ordine programmato per domani, sotto «Consegna stimata: sab 31/10 · 9:00–12:00» si legge «In preparazione · pronto entro ~30 min» e poi «Pronto, in consegna a breve»"
-      ],
-      "nota": "perimetro delle ondate 13-17 su 12e2ea35, prima della richiesta di unione unica del sito",
-      "file": {
-        "app/cart/page.tsx": "5a21b68226a7",
-        "app/checkout/page.tsx": "9f1e5f3bca60",
-        "app/orders/[id]/page.tsx": "c657f62c417a"
-      }
-    },
-    {
-      "quando": "2026-10-30 12:04",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_8404b4d0-c10 (7 revisori qa + 4 verifiche)",
-      "trovati": 13,
-      "schede": [
-        "Il carrello in contanti si ritrova solo dalla tabella contro il doppio clic: senza quella riga la regola del negozio che rifiuta non scatta e nessuno lo sa",
-        "Le note dei conti raccontano ancora la consegna «per negozio» e «su ogni ordine», e c'è una costante «massima» che non è un massimo",
-        "Il compenso del fattorino, se chi chiama dimentica un argomento, torna a 3 € su ogni ordine senza che nessuno se ne accorga",
-        "All'assistente AI si dice che la consegna di una pagnotta da 3,50 € costa 4 €, ma la consegna si paga sul carrello e non sul singolo prodotto",
-        "La scheda prodotto conta sempre fino alle 18: dà cinque ore e mezza a un forno che chiude alle 13, e la sera promette «domani» a negozi chiusi domani",
-        "La pagina Spedizioni, dove spiega quanto costa la consegna, dice ancora «per ogni negozio da cui ordini» e «se ordini da due negozi paghi due consegne», accanto a «una volta sola per tutto il carrello»",
-        "Se si chiede all'assistente di togliere la condizione, il modulo dice «Campi aggiornati» ma la condizione resta; sul server la stessa richiesta la svuota",
-        "Se la consegna si paga lo decide lo stesso file in due modi: con la base a zero la FAQ dice «gratuita qualunque sia la spesa» e la cassa chiede 1 € sotto i 10 €",
-        "Le condizioni della consegna veloce sono riscritte a mano in cinque posti, e tre ne dicono una sola su tre",
-        "Promessa 30-60 min al limite in bici: 55 min a 10 km senza contare l'andata del fattorino al negozio",
-        "Tre commenti di promesse-pubbliche.ts dicono cose false: un blocco staccato dalla sua funzione, un «per negozio» rimasto, un pannello che non usa la frase",
-        "Nel §6 dei Termini, quello sul cliente non reperibile, l'esempio parla del forno che rifiuta",
-        "«Nuovo, mai usato» letto dalla foto viene scartato come se fosse usato"
-      ],
-      "nota": "perimetro delle ondate 13-17 su 12e2ea35, prima della richiesta di unione unica del sito",
-      "file": {
-        "lib/ai/patchSchema.ts": "d5e9d0abb19b",
-        "lib/constants.ts": "336cc9e9a2ec",
-        "lib/db/migrazione-124.ts": "3b935b125783",
-        "lib/email/annullo-nel-carrello.ts": "4b20123e6325",
-        "lib/geo.ts": "190bb746e6b0",
-        "lib/legal/promessa-cliente-assente.ts": "8cf34a99459f",
-        "lib/ordini/annulla.ts": "5d2925cf8f76",
-        "lib/ordini/consegna-veloce.ts": "dd6deeed092c",
-        "lib/ordini/fascia-leggibile.ts": "dda2166522d1",
-        "lib/ordini/prezzi.ts": "8176cef9e11d",
-        "lib/ordini/riepilogo-cassa.ts": "60d18dc38ccb",
-        "lib/products/aiPatch.ts": "1dd1c9899ab8",
-        "lib/products/draftFromVision.ts": "cf7c3f3077d9",
-        "lib/products/economics.ts": "87aa4c2e7012",
-        "lib/products/externalSync.ts": "a451f8d9dc7e",
-        "lib/products/schema.ts": "92b1544c3624",
-        "lib/promessa-consegna.ts": "1a320709795e",
-        "lib/promesse-pubbliche.ts": "d4b99621d65b",
-        "lib/shipping.ts": "20e640ac1817",
-        "lib/site-branding.ts": "8427c5b524c8"
-      }
-    },
-    {
-      "quando": "2026-10-30 12:04",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_8404b4d0-c10 (7 revisori qa + 4 verifiche)",
-      "trovati": 14,
-      "schede": [
-        "Il cliente sceglie la veloce, passa dall accesso e torna in cassa: la cassa gli toglie la scelta prima che il server risponda, e gli scrive che la veloce non si può",
-        "Quando la veloce cade, l'avviso dice «ho scelto la prima fascia libera», ma la fascia scelta non è la prima e il selettore non sa se è libera",
-        "Nel modulo prodotto il negozio legge che la scelta della consegna non cambia niente, e subito sotto che per la veloce deve accendere l'Express nel profilo",
-        "Pagina consegne dell'amministratore: nei «Costi base» il compenso del fattorino è ancora la frase lunga come valore, e la riga della veloce scrive «un euro» a mano",
-        "La pagina Spedizioni, dove spiega quanto costa la consegna, dice ancora «per ogni negozio da cui ordini» e «se ordini da due negozi paghi due consegne», accanto a «una volta sola per tutto il carrello»",
-        "Nei Termini c'è scritto che la consegna si calcola «in base a peso e distanza»: il peso non entra nel conto e la distanza non cambia il prezzo",
-        "La scheda prodotto continua a promettere la veloce, coi suoi minuti, dopo le 21, se il sì della cassa era arrivato prima; la vetrina dello stesso negozio no",
-        "«Come funziona» dice che la veloce c'è «quando c'è un fattorino in servizio», ma alle 15, col forno chiuso dall'una, non si può anche con Nicola in servizio",
-        "Sul telefono il riquadro verde della scheda prodotto diventa un muro di testo di 264 caratteri, e dopo il caricamento cresce ancora di una riga",
-        "Il link della home condiviso su WhatsApp e Facebook dice ancora «Consegna rapida», mentre la descrizione per Google e l'immagine dell'anteprima dicono «all'ora che scegli»",
-        "Home e «Come funziona» dicono «in giornata» accanto a «30-60 min», senza dire che i 30-60 minuti sono la consegna veloce",
-        "La scheda prodotto conta sempre fino alle 18: dà cinque ore e mezza a un forno che chiude alle 13, e la sera promette «domani» a negozi chiusi domani",
-        "La risposta sulla veloce si chiede una volta sola: se il fattorino smette il servizio, le schede rimaste aperte continuano a dire «consegna oggi»",
-        "Sul telefono la riga della consegna nella scheda prodotto passa da una a due o tre righe dopo il caricamento, e spinge giù il riquadro"
-      ],
-      "nota": "perimetro delle ondate 13-17 su 12e2ea35, prima della richiesta di unione unica del sito",
-      "file": {
-        "app/about/page.tsx": "0cde667edf21",
-        "app/admin/delivery/page.tsx": "17f155326bdf",
-        "app/category/[slug]/layout.tsx": "8179ea6069e6",
-        "app/come-funziona/page.tsx": "69e3164b7467",
-        "app/layout.tsx": "aa019d9110f0",
-        "app/opengraph-image.tsx": "0aadc36790ff",
-        "app/page.tsx": "625ef40ffdcd",
-        "app/product/[id]/layout.tsx": "30117b535b0d",
-        "app/product/[id]/page.tsx": "deebd638064c",
-        "app/rider/orders/[id]/page.tsx": "04e943017f88",
-        "app/rider/page.tsx": "2606f367b31c",
-        "app/seller/orders/[id]/page.tsx": "7f6ebafb37f6",
-        "app/seller/orders/page.tsx": "6e2e6797e213",
-        "app/seller/profile/page.tsx": "d64fca0162fa",
-        "app/shipping/page.tsx": "2323d3af02ea",
-        "app/store/[id]/opengraph-image.tsx": "0eea3ecb10a1",
-        "app/stores/layout.tsx": "1eda871c9b4d",
-        "app/terms/page.tsx": "cd186051cfb9",
-        "components/BuyerOnboardingTour.tsx": "e204d5d7f2f1",
-        "components/Footer.tsx": "662e7e623542",
-        "components/StoreListRow.tsx": "82ee573f954d",
-        "components/StoreMediaManager.tsx": "7765b941d1dc",
-        "components/StorePreviewCard.tsx": "49c924071c22",
-        "components/admin/AdminUI.tsx": "a03abc9c56d5",
-        "components/checkout/DeliverySlotPicker.tsx": "e35db749b98e",
-        "components/checkout/useTotaliCarrello.ts": "8573a64532ba",
-        "components/home-sections/HomeSectionRenderer.tsx": "485db127957d",
-        "components/home/HeroStoreCard.tsx": "647b00ffbfe6",
-        "components/home/HowItWorks.tsx": "fbdb0db5cfab",
-        "components/seller/ProductForm.tsx": "490b324ff5f3",
-        "components/store-sections/ContactSection.tsx": "bd8f9c9bbab4",
-        "components/store-sections/HeroSection.tsx": "021612277b84",
-        "components/ui/AuthShell.tsx": "bd6a15c26429",
-        "components/ui/DeliveryCutoff.tsx": "998e0212d438"
-      }
-    },
-    {
-      "quando": "2026-10-30 13:14",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_57f9c01e-7ed (3 revisori qa + 3 verifiche)",
-      "trovati": 5,
-      "schede": [
-        "La cassa propone già «Oggi · In giornata 15:00–18:00» anche quando il negozio è chiuso tutto il pomeriggio, come Pane Quotidiano il giovedì e la domenica, e il no arriva solo al tocco su «Ordina»",
-        "Alle 17:50 la cassa segna «In giornata · 15:00–18:00»: promette la consegna entro dieci minuti, meno della veloce, e la rotta accetta l'ordine",
-        "Quando la veloce cade perché il negozio è chiuso, il perché sparisce dallo schermo proprio mentre la cassa mette una fascia che quel negozio non può servire",
-        "Alle 20:00 la scelta «Stasera · 18:00–20:00» diventa «Domani · 15:00–18:30» senza una riga che lo dica",
-        "La descrizione della home su Google promette cinque reparti che il catalogo non ha"
-      ],
-      "nota": "i 9 file cambiati dall ondata 18 su 35677a88, prima della richiesta di unione unica del sito",
-      "file": {
-        "app/about/page.tsx": "0cde667edf21",
-        "app/admin/delivery/page.tsx": "71986c7247bd",
-        "app/category/[slug]/layout.tsx": "8179ea6069e6",
-        "app/come-funziona/page.tsx": "69e3164b7467",
-        "app/layout.tsx": "6cb1b6a84d74",
-        "app/opengraph-image.tsx": "0aadc36790ff",
-        "app/page.tsx": "625ef40ffdcd",
-        "app/product/[id]/layout.tsx": "30117b535b0d",
-        "app/product/[id]/page.tsx": "deebd638064c",
-        "app/rider/orders/[id]/page.tsx": "04e943017f88",
-        "app/rider/page.tsx": "2606f367b31c",
-        "app/seller/orders/[id]/page.tsx": "7f6ebafb37f6",
-        "app/seller/orders/page.tsx": "6e2e6797e213",
-        "app/seller/profile/page.tsx": "d64fca0162fa",
-        "app/shipping/page.tsx": "1a98862cba2b",
-        "app/store/[id]/opengraph-image.tsx": "0eea3ecb10a1",
-        "app/stores/layout.tsx": "1eda871c9b4d",
-        "app/terms/page.tsx": "cd186051cfb9",
-        "components/BuyerOnboardingTour.tsx": "e204d5d7f2f1",
-        "components/Footer.tsx": "662e7e623542",
-        "components/StoreListRow.tsx": "82ee573f954d",
-        "components/StoreMediaManager.tsx": "7765b941d1dc",
-        "components/StorePreviewCard.tsx": "49c924071c22",
-        "components/admin/AdminUI.tsx": "a03abc9c56d5",
-        "components/checkout/DeliverySlotPicker.tsx": "a647c36cc0c3",
-        "components/checkout/useTotaliCarrello.ts": "8573a64532ba",
-        "components/home-sections/HomeSectionRenderer.tsx": "485db127957d",
-        "components/home/HeroStoreCard.tsx": "647b00ffbfe6",
-        "components/home/HowItWorks.tsx": "fbdb0db5cfab",
-        "components/seller/ProductForm.tsx": "490b324ff5f3",
-        "components/store-sections/ContactSection.tsx": "bd8f9c9bbab4",
-        "components/store-sections/HeroSection.tsx": "021612277b84",
-        "components/ui/AuthShell.tsx": "bd6a15c26429",
-        "components/ui/DeliveryCutoff.tsx": "998e0212d438"
-      }
-    },
-    {
-      "quando": "2026-10-30 13:14",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_57f9c01e-7ed (3 revisori qa + 3 verifiche)",
-      "trovati": 2,
-      "schede": [
-        "La cassa propone già «Oggi · In giornata 15:00–18:00» anche quando il negozio è chiuso tutto il pomeriggio, come Pane Quotidiano il giovedì e la domenica, e il no arriva solo al tocco su «Ordina»",
-        "Dopo il no della rotta sulla veloce, la cassa lascia «Adesso» scelta, offerta e a +1 € fino al controllo del minuto dopo: un secondo tocco riceve lo stesso no"
-      ],
-      "nota": "i 9 file cambiati dall ondata 18 su 35677a88, prima della richiesta di unione unica del sito",
-      "file": {
-        "app/cart/page.tsx": "2dad83e08b52",
-        "app/checkout/page.tsx": "f696b7486e97",
-        "app/orders/[id]/page.tsx": "c657f62c417a"
-      }
-    },
-    {
-      "quando": "2026-10-30 13:14",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_57f9c01e-7ed (3 revisori qa + 3 verifiche)",
-      "trovati": 9,
-      "schede": [
-        "Quando la cassa dice no alla consegna veloce, scrive l'ora a mano («dalle 8 alle 21»), mentre il commento giura che tutte le frasi la prendono da un posto solo",
-        "Nella stessa pagina la FAQ dice che con più negozi ogni ordine ha «la propria spedizione», e poco sotto che la consegna si paga una volta sola",
-        "La FAQ dice che il fattorino è pagato «in base alla distanza», mentre la regola firmata dice 3 € il giro più 1 € per ogni negozio in più",
-        "La FAQ sul costo manda agli esempi «nel carrello», ma con il carrello vuoto quella sezione non c'è",
-        "La scheda prodotto decide «si paga?» in un terzo modo: con la base a zero direbbe «Consegna gratuita» mentre la cassa fa pagare 1 € su 8 €",
-        "Con la base a zero la FAQ scrive «Paghi la consegna…: 0,00 € all'ora che scegli» e il riquadro «Consegna da 0,00 €»",
-        "La descrizione Google e WhatsApp di un negozio col nome sopra i 20 caratteri si taglia a 160 caratteri, a metà parola, e perde «con un fattorino in servizio»",
-        "«Consegna in fascia oraria»: perso il «che scegli»; la descrizione della categoria alimentari arriva a 163 caratteri",
-        "VALUE_PROPS non lo mostra nessuna pagina: una delle «cinque case» corrette non arriva a nessun utente"
-      ],
-      "nota": "i 9 file cambiati dall ondata 18 su 35677a88, prima della richiesta di unione unica del sito",
-      "file": {
-        "lib/ai/patchSchema.ts": "d5e9d0abb19b",
-        "lib/constants.ts": "91357a08a677",
-        "lib/db/migrazione-124.ts": "3b935b125783",
-        "lib/email/annullo-nel-carrello.ts": "4b20123e6325",
-        "lib/geo.ts": "190bb746e6b0",
-        "lib/legal/promessa-cliente-assente.ts": "8cf34a99459f",
-        "lib/ordini/annulla.ts": "5d2925cf8f76",
-        "lib/ordini/consegna-veloce.ts": "dd6deeed092c",
-        "lib/ordini/fascia-leggibile.ts": "dda2166522d1",
-        "lib/ordini/prezzi.ts": "8176cef9e11d",
-        "lib/ordini/riepilogo-cassa.ts": "60d18dc38ccb",
-        "lib/products/aiPatch.ts": "1dd1c9899ab8",
-        "lib/products/draftFromVision.ts": "cf7c3f3077d9",
-        "lib/products/economics.ts": "87aa4c2e7012",
-        "lib/products/externalSync.ts": "a451f8d9dc7e",
-        "lib/products/schema.ts": "92b1544c3624",
-        "lib/promessa-consegna.ts": "a2a57981b820",
-        "lib/promesse-pubbliche.ts": "3df00b6ef422",
-        "lib/shipping.ts": "20e640ac1817",
-        "lib/site-branding.ts": "8427c5b524c8"
-      }
-    },
-    {
-      "quando": "2026-10-30 16:20",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_558510dc-d49 (3 revisori qa + 2 verifiche)",
-      "trovati": 1,
-      "schede": [
-        "Se la fascia non si riesce a scrivere, il freno risponde «ok» e non avvisa nessuno: con la carta l'euro è già tornato, ma l'ordine resta veloce e nessuno lo sa"
-      ],
-      "nota": "i 13 file del freno della veloce su 97e30e30",
-      "file": {
-        "app/api/cron/veloce-non-confermata/route.ts": "ebe0d7753dc8",
-        "app/api/orders/cod/route.ts": "c9e17db11347"
-      }
-    },
     {
       "quando": "2026-10-30 16:20",
       "casa": "marketplace",
@@ -7590,6 +7328,136 @@
         "pannello/src/lib/ufficio/etag.ts": "84cda067e226",
         "pannello/src/lib/ufficio/posti-veri.ts": "b6d16b7fb440",
         "pannello/src/lib/ufficio/sede.ts": "95137886bbfa"
+      }
+    },
+    {
+      "quando": "2026-12-09 21:57",
+      "casa": "marketplace",
+      "dimensione": "rls-database",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "migrations/999zs_le_richieste_dei_negozi.sql": "92fbeba6cf4e"
+      }
+    },
+    {
+      "quando": "2026-12-09 22:01",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 4,
+      "schede": [
+        "Il pulsante «Scrivi all'AD» copriva «Salva modifiche» della modifica in blocco e «Salva sito» dell'editor (corretto in e347651)",
+        "Tre prove vecchie diventavano rosse: i tipi del database scritti a mano e la prova del pulsante del Copilot (corretto in e347651)",
+        "L'esempio «Oggi è finito» prometteva una cosa urgente su un canale che passa poche volte al giorno (corretto in 96c4435)",
+        "Le pagine «Richieste dei negozi» e «Scrivi all'AD» non hanno una prova automatica della pagina (aperto)"
+      ],
+      "nota": "",
+      "file": {
+        "app/admin/richieste-negozi/page.tsx": "c83b91fbe49e",
+        "app/seller/products/page.tsx": "a941e1349209",
+        "app/seller/scrivi-all-ad/page.tsx": "d5fa7fcf241f",
+        "components/admin/AdminSidebar.tsx": "68fe48745802",
+        "components/seller/ScriviAllAd.tsx": "e04c0f3048c3",
+        "components/seller/SellerShell.tsx": "40a5b394eb5c",
+        "components/seller/site/SiteEditor.tsx": "b1f47c17fb69"
+      }
+    },
+    {
+      "quando": "2026-12-09 22:01",
+      "casa": "marketplace",
+      "dimensione": "sicurezza-auth",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 3,
+      "schede": [
+        "L'avviso «cambiato nel frattempo» dava la colpa al negozio anche quando era stato un ordine o un'altra richiesta (corretto in 8d1b47b)",
+        "L'«Approva» delle richieste scrive prodotto per prodotto, senza una transazione: un rifiuto del database a metà lascia il lavoro entrato in parte (aperto)",
+        "La guardia della scrittura dell'«Approva» mette i testi letti nell'indirizzo e non copre le parole chiave (aperto)"
+      ],
+      "nota": "",
+      "file": {
+        "app/api/admin/richieste-negozi/route.ts": "4086866a71b7"
+      }
+    },
+    {
+      "quando": "2026-12-09 22:01",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 2,
+      "schede": [
+        "I numeri dei 30 giorni dati all'AD contavano anche i pagamenti falliti, a differenza della pagella (corretto in 8d1b47b)",
+        "Il freno di «Scrivi all'AD» conta anche gli invii rifiutati (aperto)"
+      ],
+      "nota": "",
+      "file": {
+        "app/api/account/export/route.ts": "9ee662fb612f",
+        "app/api/agenzia/richieste-negozi/route.ts": "58e3939b07c9",
+        "app/api/seller/scrivi-all-ad/route.ts": "eba86a661971"
+      }
+    },
+    {
+      "quando": "2026-12-09 22:01",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 9,
+      "schede": [
+        "Su un prodotto a varianti la disponibilità chiesta dall'AD spariva in silenzio, e il negozio leggeva «fatto» (corretto in 8d1b47b)",
+        "Su un prodotto senza categoria una sottocategoria che non c'è spariva in silenzio: entrava solo la principale (corretto in afd2c8e)",
+        "La sola radice «Alimentari» passava dalle richieste dei negozi, contro la regola del recesso (corretto in afd2c8e)",
+        "Un prodotto tolto dallo staff passava la porta con «in vetrina» e all'«Approva» entrava metà lavoro (corretto in df8a688)",
+        "Un prezzo sopra il prezzo pieno barrato passava la porta e cadeva all'«Approva» con un errore generico (corretto in 96c4435)",
+        "Un prezzo con tre decimali o parole chiave che si svuotano davano un lavoro finto o cancellavano le parole del negozio (corretto in afd2c8e e df8a688)",
+        "Un servizio prendeva una disponibilità dalle richieste dei negozi (corretto in df8a688)",
+        "Su un prodotto senza prezzo l'AD può proporre qualsiasi prezzo fino a 100.000 € (aperto)",
+        "Una richiesta «da fare» non si può scartare dall'Admin: se il giro dell'AD non la manda, resta ferma (aperto)"
+      ],
+      "nota": "",
+      "file": {
+        "lib/ad/richieste-dei-negozi-server.ts": "d4689c3fcb92",
+        "lib/ad/richieste-dei-negozi.ts": "33630f211ec8",
+        "lib/database.types.ts": "c8918537b02e"
+      }
+    },
+    {
+      "quando": "2026-12-09 22:02",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/richieste-dei-negozi/SKILL.md": "4c7b4434e3f2"
+      }
+    },
+    {
+      "quando": "2026-12-09 22:02",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/censimento-macchina.mjs": "467705a3adc9"
       }
     }
   ]

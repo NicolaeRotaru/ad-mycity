@@ -140,4 +140,5 @@ schede dalle foto.
 - La porta e l'approvazione usano lo stesso calcolo (`pianoDelLavoro`, che passa da `resolveAiPatch` in
   `lib/products/aiPatch.ts`): una modifica che non entrerebbe all'approvazione la porta la rifiuta subito (400).
 - All'approvazione ogni prodotto si scrive solo se i campi toccati sono ancora come quando hai preparato il
-  lavoro: se il negozio li ha cambiati nel frattempo, Nicola vede l'avviso e il pulsante è spento.
+  lavoro: se nel frattempo sono cambiati (dal negozio, da un ordine o da un'altra richiesta), Nicola vede l'avviso
+  e il pulsante è spento.
