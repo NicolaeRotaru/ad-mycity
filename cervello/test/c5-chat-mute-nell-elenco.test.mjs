@@ -194,11 +194,11 @@ prova("LA STORIA VERA: ricaricata la pagina, la chat c'è, si dichiara incomplet
 // È la domanda ④ del secondo giro. Un modulo importato e mai chiamato somiglia moltissimo a una
 // difesa attiva — ed è già successo in casa (AR-602).
 
+// 9/12/2026 — la chat del Worker è stata tolta dal Pannello: con lei se ne sono andati l'elenco
+// delle conversazioni e i suoi due cassetti, cioè chi chiamava esitoGruppoChat, threadDiLista e
+// conteggioMessaggiDaMostrare. Resta il precarico, che riempie la lista mostrata dall'area Lavori.
 const CABLAGGI = [
-  ["pannello/src/app/page.tsx", "esitoGruppoChat", 2],
-  ["pannello/src/app/page.tsx", "threadDiLista", 2],
   ["pannello/src/app/page.tsx", "idsDaPrecaricareInElenco", 2],
-  ["pannello/src/app/page.tsx", "conteggioMessaggiDaMostrare", 3],
 ];
 
 for (const [file, simbolo, minimo] of CABLAGGI) {

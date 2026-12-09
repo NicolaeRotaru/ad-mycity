@@ -252,7 +252,8 @@ const CABLAGGI = [
   ["pannello/src/components/LavoriCervello.tsx", "dettaglioScaduto", 2],
   ["pannello/src/components/ParlaCasella.tsx", "pianoApertura", 2],
   ["pannello/src/lib/parla.ts", "arricchisciPerThread", 2],
-  ["pannello/src/app/page.tsx", "arricchisciPerThread", 3],
+  // page.tsx usava arricchisciPerThread per riaprire le conversazioni del Worker: la chat è stata
+  // tolta dal Pannello il 9/12/2026, quindi lì non c'è più niente da cablare.
 ];
 
 for (const [file, simbolo, minimo] of CABLAGGI) {

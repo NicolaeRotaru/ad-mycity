@@ -22,7 +22,6 @@ const RIGHE: Riga[] = [
   { q: "Clienti, venditori e rider", area: "persone", dove: "Persone" },
   { q: "Ordini, consegne, catalogo e campagne", area: "operazioni", dove: "Operazioni" },
   { q: "Concorrenti, mercato, eventi e rischi", area: "mondo", dove: "Mondo" },
-  { q: "Parlare con l'AD (chiedere qualcosa)", area: "assistente", dove: "Assistente" },
   { q: "La diretta agenti, pausa AD e controllo macchina", area: "lavori", sub: "governo", dove: "Lavori › Governo & diretta" },
   { q: "Il codice e i file del repo", area: "memoria", sub: "archivio/github", dove: "Memoria › GitHub" },
 ];

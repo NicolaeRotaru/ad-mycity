@@ -66,7 +66,6 @@ export const DESCRIZIONI = {
     operazioni: "Come gira la macchina operativa: ordini, consegne, catalogo, magazzino, ritmi.",
     mondo: "Il fuori: concorrenti, eventi in città, bandi, stampa, trend — quello che non dipende da noi.",
     intelligence: "Alert, concorrenti, eventi, buchi di mercato, leve in uscita e reputazione: le 7 schede di analisi che prima stavano dentro Mercato.",
-    assistente: "La chat con l'AD: da qui gli parli, gli chiedi un lavoro, gli fai una domanda.",
     contenuti: "I contenuti prodotti e in attesa di pubblicazione: post, grafiche, reel, con il loro colore di rischio.",
     esplora: "Vecchia area di esplorazione file — resta come scorciatoia: oggi porta a Memoria/Archivio/GitHub.",
     report: "Vecchia area dei report — resta come scorciatoia: oggi i report vivono in Memoria/Archivio.",

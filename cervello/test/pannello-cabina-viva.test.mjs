@@ -75,17 +75,11 @@ test("AR-219 · la coda da firmare non stampa più tutte le schede spalancate", 
   assert.match(src, /<summary/, "senza summary non è un accordion");
 });
 
-// ── AR-218 / AR-240: le vie d'uscita dal Worker ──────────────────────────────
-test("AR-218 · la barra con la X non è più nascosta a schermo intero", () => {
-  const src = leggi("pannello/src/app/page.tsx");
-  assert.doesNotMatch(
-    src,
-    /\{!workerFull && \(\s*\n\s*<div\s*\n\s*className="shrink-0 flex items-center justify-end/,
-    "la barra con la X era dentro {!workerFull && …}: a schermo intero non veniva renderizzata",
-  );
-  assert.match(src, /aria-label="Chiudi la chat"/, "il bottone di chiusura deve esistere");
-});
-
+// ── AR-218: Esc chiude ciò che sta sopra la Cabina ──────────────────────────────
+// Le prove sulla X a schermo intero, sul timbro di cronologia del Worker e sulla sua porta d'uscita
+// unica (AR-218/AR-240) sono state tolte insieme alla chat del Worker (Nicola, 9/12/2026). Che la
+// chat non torni lo controlla cervello/test/pannello-senza-chat-worker.test.mjs; la fusione dello
+// state di Next nelle voci di cronologia resta provata in cervello/test/strati.test.mjs.
 test("AR-218 · Esc chiude: il gestore del tasto esiste ed è agganciato alle regole", () => {
   const src = leggi("pannello/src/app/page.tsx");
   assert.match(src, /eTastoChiudi/, "prima in tutto pannello/src non c'era un solo gestore di Escape");
@@ -93,36 +87,3 @@ test("AR-218 · Esc chiude: il gestore del tasto esiste ed è agganciato alle re
   assert.match(src, /addEventListener\("keydown"/, "il gestore va registrato davvero");
 });
 
-test("AR-240 · aprire il Worker timbra una voce di cronologia", () => {
-  // Senza, per il browser aprire il Worker non è successo niente: il gesto indietro del telefono
-  // muoveva l'area sotto e lasciava la chat sopra, oppure buttava fuori dal Pannello.
-  const src = leggi("pannello/src/app/page.tsx");
-  assert.match(src, /overlay: "worker"/, "manca il marcatore nella voce di cronologia");
-  // Prima questa riga pretendeva la FORMA esatta `pushState({ ...st, overlay: "worker" }`. Poi
-  // AR-674 ha spostato quella fusione dentro `voceDiNavigazione` — la porta dichiarata, che fonde
-  // lo state E toglie i marcatori degli strati ormai chiusi — e la prova è diventata rossa su un
-  // cambiamento che era un miglioramento. Una prova che sorveglia la forma frena chi la migliora e
-  // non frena chi la rompe: qui si controlla l'EFFETTO, cioè che il timbro passi dalla porta e che
-  // la porta fonda davvero.
-  assert.match(
-    src,
-    /pushState\(\s*voceDiNavigazione\(\s*\w+,\s*\{ overlay: "worker" \}/,
-    "il timbro del Worker deve passare dalla porta dichiarata, non da un oggetto scritto lì per lì",
-  );
-  const porta = leggi("pannello/src/lib/strati.ts");
-  assert.match(
-    porta,
-    /return \{ \.\.\.st, \.\.\.\(campi \|\| \{\}\) \};/,
-    "e la porta deve FONDERE lo state esistente: dentro ci sono gli internals di routing di Next",
-  );
-  assert.match(src, /deveChiudereOverlay\(st\)/, "il gestore dell'indietro non guarda lo strato aperto");
-});
-
-test("AR-240 · c'è una sola porta d'uscita, non una copia per ogni bottone", () => {
-  // La radice del difetto: quattro vie d'uscita, quattro implementazioni, e bastava che una fosse
-  // rotta o assente perché non ci fosse modo di uscire.
-  const src = leggi("pannello/src/app/page.tsx");
-  assert.match(src, /function chiudiWorker\(\)/, "manca la chiusura condivisa");
-  const copie = src.match(/setChatFluttuante\(false\); setWorkerFull\(false\)/g) || [];
-  assert.equal(copie.length, 0, `restano ${copie.length} chiusure copiate a mano invece di chiamare chiudiWorker()`);
-});

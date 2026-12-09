@@ -39,7 +39,7 @@ export default function Storico({ diario, memoria, onSvuotaDiario, fa }: Props) 
   // (EVENTO_VAI): niente più window.location.hash. (contratto nav)
   useEffect(() => {
     const applica = (det: { vista?: string; sub?: string } | undefined) => {
-      if (det?.vista !== "assistente" && det?.vista !== "storico") return;
+      if (det?.vista !== "storico") return;
       if (det.sub === "diario") setTab("diario");
       else if (det.sub === "governo") setTab("governo");
     };

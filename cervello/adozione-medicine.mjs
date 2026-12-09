@@ -87,7 +87,12 @@ export const MEDICINE = [
     id: "aggiornamento-pertinente",
     cura: "un ascoltatore del bus che si sveglia per ogni evento, anche quelli che non lo riguardano",
     usata: /aggiornamentoPertinente/,
-    sintomo: /addEventListener\(\s*["'`]mycity:/,
+    // Due eventi del bus restano fuori, perché la cura non ci si può applicare (9/12/2026, chat del
+    // Worker tolta): `mycity:lavori` è un `new Event` senza dati (lib/panel-sync.ts) — non porta una
+    // conversazione da confrontare, e chi lo ascolta ricarica tutta la lista dei lavori; `mycity:vai`
+    // è la navigazione, e ogni ascoltatore filtra già per la sua area. Contarli come malati diceva
+    // «nato un punto malato» togliendo codice: la pagina era coperta solo dalla chat che li conteneva.
+    sintomo: /addEventListener\(\s*["'`]mycity:(?!lavori["'`]|vai["'`])/,
     dove: ["pannello/src/components", "pannello/src/lib", "pannello/src/app"],
     soglia: 0.8,
   },
