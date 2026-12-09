@@ -94,8 +94,8 @@ trovare l'ordine e cosa fare se non c'è. Se va bene: si segna la domanda come r
 # 🖼️ STRATO 5 — GALLERIA (il bersaglio del 10/10, col PERCHÉ)
 
 ## ✅ GOLD
-- ✅ GOLD (esempio): «Buongiorno! Il bonifico delle consegne di questa settimana parte lunedì, insieme a quelle di
-  tutta la settimana. Sui due ritiri pagati al banco giovedì il 10% di MyCity si toglie da quel bonifico. Il conto
+- ✅ GOLD (esempio): «Buongiorno! Il bonifico per le consegne di questa settimana parte lunedì prossimo, tutte
+  insieme. Sui due ritiri pagati al banco giovedì il 10% di MyCity si toglie da quel bonifico. Il conto
   dettagliato lo trova nel pannello, nella pagina degli incassi.» → risponde alla paura vera (i soldi ci sono?), dà la
   data dal fatto e spiega in anticipo perché la cifra sarà più bassa.
 - ✅ GOLD (esempio): «Il caricamento da un file Excel oggi è spento. Intanto il modo più veloce è una foto per

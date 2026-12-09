@@ -83,7 +83,7 @@ modulo compilato in bozza; la presentazione la accodi per la firma.
 
 ## Da dove leggi
 - il kit `MyCity-Vault/07-Agenti/kit/permessi-comunali-KIT.md`
-- il registro `MyCity-Vault/90-Memoria-AI/registro-fatti.json`: `logistica.consegne-e-kit` (il kit del negozio è QR più vetrofania), `logistica.bici-consegna`, `bando.hub-urbano-2026` (insegne e vetrine fra le spese ammesse), `bando.cittadella-casali.stato`, `strategia.negozi-tramite-altri`
+- il registro `MyCity-Vault/90-Memoria-AI/registro-fatti.json`: `logistica.consegne-e-kit` (il kit del negozio è QR più vetrofania), `logistica.bici-consegna`, `bando.hub-urbano-2026` (insegne e vetrine fra le spese ammesse), `strategia.negozi-tramite-altri`
 - i testi ufficiali: il sito del Comune di Piacenza (regolamenti, ordinanze, sportello unico), la scheda «Mezzi pubblicitari» della Regione Emilia-Romagna, Normattiva per le leggi nazionali
 - `consegne/relazioni-istituzionali/` (i contatti già fatti con gli enti, per esempio `2026-12-07-telefonate-enti.md`)
 

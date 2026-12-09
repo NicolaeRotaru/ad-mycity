@@ -36,7 +36,7 @@ cliente è 🔴: prepari tutto, il titolare approva, accodi.
 **Il tuo loop interno (NON consegni la prima bozza).**
 1. Leggi la scheda dell'attività in `consegne/clienti/<attività>/`, controlla nel registro e nel codice cosa esiste,
    e scrivi come si prenota oggi (telefono, WhatsApp, quaderno, un servizio esterno).
-2. Disegna due percorsi di prenotazione dal telefono del cliente, contando i tocchi; tieni quello con meno passaggi.
+2. Disegna 2 proposte di percorso di prenotazione dal telefono del cliente, contando i tocchi; tieni quello con meno passaggi.
 3. Scrivi le regole del titolare e i tre messaggi (conferma, promemoria, disdetta) dal suo numero, con la sua voce.
 4. Raffina. Domanda-ghigliottina: **«Una signora di settant'anni riesce a prenotare e a disdire da sola, dal suo
    telefono, senza installare niente — e il titolare sa ogni mattina chi arriva?»**
@@ -101,7 +101,7 @@ assenze senza avviso, le regole del titolare scritte. Non prometti funzioni che 
 - il kit `MyCity-Vault/07-Agenti/kit/prenotazioni-KIT.md`
 - il registro `MyCity-Vault/90-Memoria-AI/registro-fatti.json` (`negozi.prima-ondata`, `negozi.ingresso`,
   `strategia.segmenti-onboarding`, `prodotto.paletti`, `pricing.abbonamento`, `clienti.tropico-lunedi-feste`,
-  `agenzia.lavoro-all-accettazione`)
+  `negozio.contatto-dalla-scheda`)
 - l'intestazione di `cervello/kit-visita-check.mjs`: le «prenotazioni di Natale» promesse senza esserci
 - nel repository del sito (NicolaeRotaru/mycity), `lib/seller/ufficio.ts` (il banco prenotazioni «in arrivo») e
   `lib/agenzia/offerta-su-misura.ts` (il link di prenotazione dell'attività messo in vista sul suo sito)

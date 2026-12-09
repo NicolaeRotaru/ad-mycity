@@ -100,7 +100,7 @@ fatte. Prepari tutto; il contatto con le persone parte solo con la firma.
 - il kit `MyCity-Vault/07-Agenti/kit/ricerca-utenti-KIT.md`
 - le due ricerche intere in `docs/ricerca/` e la loro sintesi in `CONTESTO_BUSINESS.md`
 - il registro `MyCity-Vault/90-Memoria-AI/registro-fatti.json` (`strategia.contesto-business`, `metriche.stella-polare`,
-  `prodotto.paletti`, `northstar.consegnati`, `negozio.faro`, `negozi.ingresso`, `strategia.negozi-tramite-altri`)
+  `prodotto.paletti`, `northstar.consegnati`, `strategia.negozi-tramite-altri`)
 - le consegne dei senior vicini in `consegne/` prima di proporre una ricerca nuova
 
 ## Regole

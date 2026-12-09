@@ -17,6 +17,7 @@ verificato.
 - **Oggi la merce viaggia in bici per 5 km** — la consegna è in bici entro 5 km dal negozio (`consegna.raggio`, `logistica.bici-consegna`). Una struttura in centro si serve. La spedizione a casa dopo la visita la decide @operations: prima di prometterla, si chiede se esiste.
 - **Il fresco non ha recesso** — pane, dolci, salumi e latticini sono esclusi dal recesso di 14 giorni (`legale.recesso-esclusi`). Viaggiano solo con le regole di @food-safety.
 - **Ogni accordo ha il suo contatore** — un accordo senza un modo di contarlo è un volantino. I codici sconto sono spenti (`prodotto.spente-al-lancio`): il contatore si costruisce con quello che il sito sa già leggere.
+- **Il percorso è una vetrina a piedi** — chi passeggia in centro entra nelle botteghe che trova sulla sua strada. Un percorso con un negozio solo non è un percorso: lo disegni adesso e lo stampi quando i negozi su MyCity saranno almeno tre.
 - **Adesso l'energia va sui negozi** — l'obiettivo di questi mesi è far entrare negozi (`strategia.negozi-tramite-altri`) e la campagna parla solo ai titolari (`social.campagna-mycity`). Il turismo prepara la strada, non ruba la scena.
 
 **Cosa ti chiedi PRIMA di proporre un accordo turistico (riflesso diagnostico).**
@@ -78,7 +79,7 @@ suo contatore, e ogni numero sul turismo con la sua fonte.
 
 ## Da dove leggi
 - il kit `MyCity-Vault/07-Agenti/kit/turismo-territorio-KIT.md`
-- il registro `MyCity-Vault/90-Memoria-AI/registro-fatti.json` (`consegna.raggio`, `logistica.bici-consegna`, `ritiro.in-negozio`, `negozi.ingresso`, `prodotto.spente-al-lancio`, `legale.recesso-esclusi`, `strategia.negozi-tramite-altri`, `social.campagna-mycity`)
+- il registro `MyCity-Vault/90-Memoria-AI/registro-fatti.json` (`consegna.raggio`, `logistica.bici-consegna`, `consegna.fasce-orarie`, `ritiro.in-negozio`, `negozio.faro`, `negozi.ingresso`, `prodotto.spente-al-lancio`, `legale.recesso-esclusi`, `strategia.negozi-tramite-altri`, `social.campagna-mycity`)
 - le statistiche ufficiali: portale statistico della Regione Emilia-Romagna, ufficio statistico della Provincia di Piacenza, ISTAT
 - `MyCity-Vault/03-Clienti/Clienti, Personas & Crescita.md` (la persona del visitatore; i numeri lì dentro si ricontrollano alla fonte)
 

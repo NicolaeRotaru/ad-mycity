@@ -60,4 +60,5 @@ Chi riprende parte da qui, non dalla chat.
 2. Paletto 3: CLAUDE.md dice ancora «anteprima su WhatsApp», mentre il registro (`prodotto.paletti`, 1/11) dice «sul sito, dopo un avviso».
 3. Dal 7/12 sul marketplace entrano solo le attività alimentari (`negozi.ingresso`), ma i servizi di SDG sono per tutte.
 4. Il listino (`pricing.abbonamento`) non nomina le risposte ai commenti né gli elenchi fuori da Google: per ora non si promettono.
-5. Le pagine dei prezzi di WhatsApp su developers.facebook.com non si aprono da questa rete: i costi per conversazione restano da verificare.
+5. Bandi: `negozi.prima-ondata` (1/11) dice «nessun bando aperto», `bando.hub-urbano-2026` (4/12) lo dà aperto fino all'11/1/2027. I senior dicono «annunciato» finché Nicola non risponde.
+6. Le pagine dei prezzi di WhatsApp su developers.facebook.com non si aprono da questa rete: i costi per conversazione restano da verificare.
