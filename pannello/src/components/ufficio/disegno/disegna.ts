@@ -59,23 +59,54 @@ export function disegnaFermo(cv?: any, L?: any, o?: any, cam?: any, dpr?: any): 
   // le targhe, nitide in pixel veri
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   var nomi: any = { n: 'Nicola', v: 'Archivio', x: 'La macchina', b: 'Servizi', z: 'Piazza', q: 'Biblioteca', l: 'Zona relax', p: 'Cabine' };
+  // Sul telefono (o.compatto) le targhe non escono dalla loro stanza e non si coprono: se una non ci sta,
+  // prima perde il conto, poi si accorcia, e se ancora tocca una vicina non si scrive. I nomi interi stanno
+  // nella striscia degli uffici sopra la pianta.
+  var targhe: any[] = [];
+  var tocca = function (X?: any, Y?: any, w?: any, h?: any) { for (var i = 0; i < targhe.length; i++) { var b = targhe[i]; if (X < b[0] + b[2] + 3 && X + w + 3 > b[0] && Y < b[1] + b[3] + 2 && Y + h + 2 > b[1]) return true; } return false; };
   var targa = function (X?: any, Y?: any, maxW?: any, lab?: any, cnt?: any, lum?: any) {
-    var fs = Math.max(9.5, Math.min(13, cam.k * 1.15)); g.font = '600 ' + fs + 'px Inter, system-ui, sans-serif';
+    var fs = o.compatto ? Math.max(11, Math.min(13, cam.k * 1.15)) : Math.max(9.5, Math.min(13, cam.k * 1.15)); g.font = '600 ' + fs + 'px Inter, system-ui, sans-serif';
+    if (o.compatto && cnt && g.measureText(lab).width + g.measureText(cnt).width + 31 > maxW) cnt = '';
     var cw = cnt ? g.measureText(cnt).width + 8 : 0; if (g.measureText(lab).width + cw + 23 > maxW) { var cand = nomiCorti(L, lab); for (var ci = 0; ci < cand.length; ci++) { lab = cand[ci]; if (g.measureText(lab).width + cw + 23 <= maxW) break; } } while (g.measureText(lab).width + cw + 23 > maxW && lab.length > 4) lab = lab.slice(0, -2) + '…';
     var bw = g.measureText(lab).width + cw + 23, bh = fs + 9;
+    if (o.compatto) { if (tocca(X, Y, bw, bh)) return; targhe.push([X, Y, bw, bh]); }
     g.fillStyle = 'rgba(28,22,18,0.88)'; rr(g, X, Y, bw, bh, 6); g.fill();
     g.fillStyle = lum; g.beginPath(); g.arc(X + 10, Y + bh / 2, 3.2, 0, 7); g.fill();
     g.fillStyle = '#fff6ea'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(lab, X + 17, Y + bh / 2 + 0.5);
     if (cnt) { g.fillStyle = 'rgba(255,246,234,0.6)'; g.fillText(cnt, X + bw - cw, Y + bh / 2 + 0.5); }
   };
   L.r.forEach(function (r?: any) {
+    // Sul telefono, nella stanza aperta, il nome della stanza è già sopra (striscia e tasto «Tutta la pianta»):
+    // la sua targa lascia il posto ai nomi delle persone.
+    if (o.compatto && o.zoom && o.zoom[0] === r[0]) return;
     var t = r[1], cnt = t === 's' ? conti[r[0]].sv + '/' + conti[r[0]].tot : t === 'x' ? ({ ok: 'gira', ignoto: '?', ferma: 'ferma' } as any)[stM] : '';
     var lum = t === 's' ? (conti[r[0]].sv ? (r[8].some(function (n?: any) { return statoDi(n, o) === 'A'; }) ? COL.A : '#7bd389') : '#5f574f') : t === 'x' ? MACCHINA[stM] : t === 'n' ? (inAttesa(L, o).length ? COL.A : '#f2c14e') : t === 'd' || t === 'v' ? '#f2c14e' : '#b5a998';
     var inX = t === 's' ? 0.35 : 0.5, inY = t === 's' ? 0.3 : t === 'z' ? r[5] - 2.3 : 0.62, larg = t === 's' ? r[4] - 0.7 : r[4] - 0.45;
-    targa(cam.ox + (r[2] + inX) * cam.k, cam.oy + (r[3] + inY) * cam.k, Math.max(larg * cam.k, 74), nomi[t] || r[0], cnt, lum);
+    targa(cam.ox + (r[2] + inX) * cam.k, cam.oy + (r[3] + inY) * cam.k, o.compatto ? Math.max(larg * cam.k, 44) : Math.max(larg * cam.k, 74), nomi[t] || r[0], cnt, lum);
   });
   if (L.lobby) targa(cam.ox + (L.lobby[0] + 0.6) * cam.k, cam.oy + (L.lobby[1] + L.lobby[3] - 3.0) * cam.k, (L.lobby[2] - 1.5) * cam.k, 'Ingresso', '', '#b5a998');
-  if (o.zoom && o.nomiZoom !== false) { o.zoom[8].forEach(function (nm?: any) { var p: any = doveSta(L, nm, o); if (!p) return; var su = L.p[nm][5] === -1 && statoDi(nm, o) !== 'A', X = cam.ox + p[0] * cam.k, Y = su ? cam.oy + (p[1] - 0.05) * cam.k - 9.5 : cam.oy + (p[1] + 1.05) * cam.k; g.font = '600 12px Inter, sans-serif'; var nn = nm, mw = Math.max(40, 2.4 * cam.k - 5); while (g.measureText(nn).width + 12 > mw && nn.length > 3) nn = nn.slice(0, -2) + '…'; var tw = g.measureText(nn).width + 12; g.fillStyle = 'rgba(28,22,18,0.82)'; rr(g, X - tw / 2, Y, tw, 19, 9); g.fill(); g.fillStyle = '#fff6ea'; g.textAlign = 'center'; g.fillText(nn, X, Y + 10); }); }
+  // I nomi sotto le persone: nella stanza aperta, e dappertutto quando la pianta è ingrandita abbastanza
+  // (13 punti per quadretto). Un nome che toccherebbe un altro, o una targa, scende (o sale) di 21 punti, fino a
+  // tre volte; se non trova posto non si scrive, invece di accavallarsi. Fino a 155 punti di larghezza: interi quasi sempre.
+  // Ogni nome scritto finisce in L._nomi (punti dello schermo): il tocco guarda prima lì (Pianta.tsx).
+  // Sul telefono, rimpicciolendo la stanza aperta sotto i 9 punti per quadretto, i nomi spariscono come da lontano.
+  L._nomi = [];
+  var chi = o.nomiZoom === false ? [] : o.compatto && cam.k < 9 ? [] : o.zoom ? o.zoom[8] : cam.k >= 13 ? Object.keys(L.p) : [];
+  if (chi.length) {
+    var lw = W / dpr, lh = H / dpr, nomiFatti: any[] = targhe.map(function (b?: any) { return [b[0], b[1] + (b[3] - 19) / 2, b[2]]; });
+    g.font = '600 12px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    chi.forEach(function (nm?: any) {
+      var p: any = doveSta(L, nm, o); if (!p) return;
+      var X = cam.ox + p[0] * cam.k; if (X < -60 || X > lw + 60) return;
+      var su = L.p[nm][5] === -1 && statoDi(nm, o) !== 'A', Y0 = su ? cam.oy + (p[1] - 0.05) * cam.k - 9.5 : cam.oy + (p[1] + 1.05) * cam.k, verso = su ? -1 : 1;
+      var nn = nm; while (g.measureText(nn).width + 12 > 155 && nn.length > 3) nn = nn.slice(0, -2) + '…';
+      var tw = g.measureText(nn).width + 12, x0 = X - tw / 2, Y: any = null;
+      for (var v = 0; v < 4 && Y === null; v++) { var yy = Y0 + verso * v * 21, libero = yy > -19 && yy < lh; for (var i = 0; libero && i < nomiFatti.length; i++) { var b = nomiFatti[i]; if (x0 < b[0] + b[2] + 2 && x0 + tw + 2 > b[0] && yy < b[1] + 21 && yy + 21 > b[1]) libero = false; } if (libero) Y = yy; }
+      if (Y === null) return;
+      nomiFatti.push([x0, Y, tw]); L._nomi.push([x0, Y, tw, 19, nm, nn]);
+      g.fillStyle = 'rgba(28,22,18,0.82)'; rr(g, x0, Y, tw, 19, 9); g.fill(); g.fillStyle = '#fff6ea'; g.fillText(nn, X, Y + 10);
+    });
+  }
 }
 // ── la parte viva: sopra la ferma, 9 volte al secondo (o a ogni fotogramma se qualcuno cammina)
 export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?: any): any {
@@ -103,7 +134,11 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
   });
   if (L._caffe && scrive) { for (var k = 0; k < 3; k++) { var u = (t * 0.6 + k / 3) % 1; g.globalAlpha = Math.sin(u * Math.PI) * 0.5; g.strokeStyle = '#ffffff'; g.lineWidth = 0.07; g.beginPath(); g.moveTo(L._caffe[0] + (k - 1) * 0.15, L._caffe[1] - u * 1.1); g.quadraticCurveTo(L._caffe[0] + (k - 1) * 0.15 + Math.sin(t * 3 + k) * 0.2, L._caffe[1] - u * 1.1 - 0.25, L._caffe[0] + (k - 1) * 0.15, L._caffe[1] - u * 1.1 - 0.5); g.stroke(); } g.globalAlpha = 1; }
   if (o.match) Object.keys(o.match).forEach(function (nm?: any) { var p: any = doveSta(L, nm, o); if (!p || o.via && o.via[nm]) return; g.beginPath(); g.arc(p[0], p[1] - 0.35, 1.25 + 0.09 * Math.sin(t * 5), 0, 7); g.strokeStyle = '#f4c25b'; g.lineWidth = 2.5 * px; g.stroke(); });
-  var tags: any[] = [];
+  var tags: any[] = [], scritto: any = {};
+  // La persona scelta con il nome già scritto non riceve il cartellino: il suo nome si colora più giù. I colleghi
+  // lo tengono, attaccato al loro anello: la loro scritta può stare lontana (ricollaudo del 9/12).
+  // I nomi li scrive lo strato fermo: con una sede appena arrivata l'elenco può non esserci ancora.
+  (L._nomi || []).forEach(function (n?: any) { scritto[n[4]] = 1; });
   if (o.sel && L.p[o.sel]) {
     var s: any = doveSta(L, o.sel, o);
     var gr = g.createRadialGradient(s[0], s[1] - 0.4, 2, s[0], s[1] - 0.4, 16); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(10,8,6,0.28)'); g.fillStyle = gr; g.fillRect(-1, -1, L.w + 2, L.h + 2);
@@ -113,7 +148,7 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
       g.beginPath(); g.moveTo(s[0], s[1] - 0.4); g.quadraticCurveTo(mx, my, d[0], d[1] - 0.4); g.strokeStyle = 'rgba(233,160,132,0.95)'; g.lineWidth = 2.2 * px; g.setLineDash([7 * px, 6 * px]); g.lineDashOffset = -t * 22 * px; g.stroke(); g.setLineDash([]);
       g.beginPath(); g.arc(d[0], d[1] - 0.35, 1.1, 0, 7); g.strokeStyle = '#e9a084'; g.lineWidth = 2 * px; g.stroke(); tags.push([cn, d[0], d[1] - 1.6, 0]);
     });
-    g.beginPath(); g.arc(s[0], s[1] - 0.35, 1.3 + 0.1 * Math.sin(t * 4), 0, 7); g.strokeStyle = '#ffb48f'; g.lineWidth = 3 * px; g.stroke(); tags.push([o.sel, s[0], s[1] - 1.75, 1]);
+    g.beginPath(); g.arc(s[0], s[1] - 0.35, 1.3 + 0.1 * Math.sin(t * 4), 0, 7); g.strokeStyle = '#ffb48f'; g.lineWidth = 3 * px; g.stroke(); if (!scritto[o.sel]) tags.push([o.sel, s[0], s[1] - 1.75, 1]);
   }
   (o.walkers || []).forEach(function (w?: any) {
     var tot = lungh(w.pts), dur = tot / w.v, el = t - w.t0, d, sosta = 0.9;
@@ -127,11 +162,20 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
   if (o.hover && o.hover !== o.sel && L.p[o.hover] && !(o.via && o.via[o.hover])) { var hv: any = doveSta(L, o.hover, o), hc = statoDi(o.hover, o); tags.push([o.hover + ' · ' + (alPosto(L, o, o.hover) ? DOVE_POSTO[o.posto[o.hover]] : DOVE_ST[hc]), hv[0], hv[1] - 1.75, 0]); }
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   var cw = g.canvas.width / dpr, presi: any[] = [];
+  L._cartellini = []; L._scelto = null;
+  // La persona scelta tiene il suo nome al suo posto, colorato e sopra l'anello e i fili: si legge pulito.
+  (L._nomi || []).forEach(function (n?: any) {
+    if (n[4] !== o.sel) return;
+    g.font = '600 12px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#b35e44'; rr(g, n[0], n[1], n[2], 19, 9); g.fill(); g.fillStyle = '#fff'; g.fillText(n[5], n[0] + n[2] / 2, n[1] + 10);
+    L._scelto = n[4];
+    presi.push([n[0], n[1], n[2]]); // i cartellini qui sotto lo scansano invece di coprirlo
+  });
   tags.forEach(function (tg?: any) {
     g.font = '600 12px Inter, sans-serif'; var tw = g.measureText(tg[0]).width + 16, X = cam.ox + tg[1] * cam.k - tw / 2, Y = cam.oy + tg[2] * cam.k - 22;
     X = Math.max(4, Math.min(cw - tw - 4, X)); if (Y < 4) Y = cam.oy + (tg[2] + 2.6) * cam.k;
     for (var i = 0; i < presi.length; i++) { var b = presi[i]; if (X < b[0] + b[2] && X + tw > b[0] && Y < b[1] + 22 && Y + 22 > b[1]) { Y = b[1] - 24; i = -1; } }
-    presi.push([X, Y, tw]);
+    presi.push([X, Y, tw]); L._cartellini.push([X, Y, tw, 22, tg[0]]);
     g.fillStyle = tg[3] === 1 ? '#b35e44' : tg[3] === 2 ? '#f4c25b' : 'rgba(255,250,242,0.96)'; rr(g, X, Y, tw, 22, 11); g.fill();
     g.fillStyle = tg[3] === 1 ? '#fff' : '#1a1410'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(tg[0], X + tw / 2, Y + 11.5);
   });

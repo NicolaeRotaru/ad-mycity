@@ -1,49 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 19:42",
+  "aggiornato": "2026-12-09 22:31",
   "scansioni": [
-    {
-      "quando": "2026-10-30 16:20",
-      "casa": "marketplace",
-      "dimensione": "deploy-sre",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_558510dc-d49 (3 revisori qa + 2 verifiche)",
-      "trovati": 1,
-      "schede": [
-        "Due giri del freno sovrapposti sullo stesso ordine carta prenotano due volte l'euro: Stripe ne rende uno solo, il libro ne segna 2"
-      ],
-      "nota": "i 13 file del freno della veloce su 97e30e30",
-      "file": {
-        "vercel.json": "7f552a169363"
-      }
-    },
-    {
-      "quando": "2026-10-30 16:20",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_558510dc-d49 (3 revisori qa + 2 verifiche)",
-      "trovati": 6,
-      "schede": [
-        "Il messaggio del freno promette «puoi annullare senza costi», ma appena il negozio accetta la fascia nuova l annullo non si può più",
-        "Carrello carta spostato dal freno: se dopo un negozio rifiuta, la consegna dei rimasti non si ricalcola piu'",
-        "Se la lettura del carrello cade, il freno lo tratta come un ordine solo: sposta la frutta a «Stasera», lascia il forno sulla veloce e dice al cliente che tutta la spesa arriva in fascia",
-        "Con la carta, dopo il freno, la pagina dell'ordine dice ancora «Consegna 4,00 €» e «Già pagato 19,00 €», mentre il messaggio dice che l'euro della veloce non lo paghi",
-        "«Zero righe scritte» viene letto come «il negozio ha confermato»: se il cliente annulla mentre il freno rende l'euro, agli amministratori arriva un avviso falso",
-        "Il lavoro nuovo ogni 5 minuti c'è in vercel.json ma manca nell'elenco dei lavori a cui rimanda il manuale"
-      ],
-      "nota": "i 13 file del freno della veloce su 97e30e30",
-      "file": {
-        "lib/cron-health.ts": "bcafd7d92a5a",
-        "lib/email/templates.ts": "676c8f30f078",
-        "lib/ordini/prezzi.ts": "2b8b86ab7ab2",
-        "lib/ordini/riepilogo-ordine.ts": "5673810f5752",
-        "lib/ordini/scadenza-accettazione.ts": "ffc013737c5e",
-        "lib/ordini/veloce-non-confermata.ts": "bb790fbe9425"
-      }
-    },
     {
       "quando": "2026-10-30 16:20",
       "casa": "marketplace",
@@ -7662,6 +7620,42 @@
         "pannello/src/lib/ufficio/compito.ts": "8838f8729794",
         "pannello/src/lib/ufficio/scrivania.ts": "1d4ab202657c",
         "pannello/src/lib/ufficio/via-ad.ts": "75817fa3f73e"
+      }
+    },
+    {
+      "quando": "2026-12-09 22:06",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "trovato e riparato nello stesso lavoro: lo strato vivo leggeva L._nomi senza protezione (sede nuova prima dello strato fermo); ora (L._nomi || []) e prova in ufficio-pianta.test.mts che senza protezione e' rossa",
+      "file": {
+        "pannello/src/components/ufficio/Pianta.tsx": "645d34f699df",
+        "pannello/src/components/ufficio/Scheda.tsx": "ea643d7d9e0d",
+        "pannello/src/components/ufficio/Ufficio.tsx": "9e99704ed962",
+        "pannello/src/components/ufficio/disegno/camera.ts": "d4cd481db542",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "c10565e8e42e"
+      }
+    },
+    {
+      "quando": "2026-12-09 22:31",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "riguardati dopo il fix del ricollaudo: presi col nome arancio e cartellini dei colleghi; nessun accesso nuovo a dati che possono mancare",
+      "file": {
+        "pannello/src/components/ufficio/Pianta.tsx": "645d34f699df",
+        "pannello/src/components/ufficio/Scheda.tsx": "ea643d7d9e0d",
+        "pannello/src/components/ufficio/Ufficio.tsx": "9e99704ed962",
+        "pannello/src/components/ufficio/disegno/camera.ts": "d4cd481db542",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "a6193661a381"
       }
     }
   ]
