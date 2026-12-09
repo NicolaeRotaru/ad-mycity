@@ -35,6 +35,9 @@ const QUI = dirname(fileURLToPath(import.meta.url));
 const RADICE = join(QUI, "..", "..");
 const PORTA = Number(process.env.PANNELLO_PORT || 3939);
 const URL_BASE = (process.env.PANNELLO_URL || `http://127.0.0.1:${PORTA}`).replace(/\/+$/, "");
+// La password del login dell'Ufficio per il Pannello di prova: quella dell'ambiente se c'è (un Pannello già
+// acceso la usa), altrimenti una finta lunga abbastanza (almeno 16 caratteri, come vuole il login vero).
+const PASSWORD_PROVA = process.env.PANNELLO_PASSWORD || "prova-schermo-ufficio-2026-12-09";
 // Telefono: è lì che questi tre difetti si vedono (safe-area, colonna fuori schermo, link ricevuto).
 const TELEFONO = { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true };
 
@@ -110,6 +113,9 @@ before(async () => {
   // anche in `c4-schermo-coda`, e nessuna delle due copie si accorgeva se «npm run dev» moriva
   // subito — aspettavano tre minuti a testa un server già morto, e da sole sfondavano il tetto di
   // tempo dell'intera suite del cervello.
+  // Dal 9/12/2026 l'Ufficio si apre solo col login (pannello/src/lib/accesso.ts): il Pannello di prova parte
+  // con una password finta, e le prove dell'Ufficio entrano dalla porta vera (apriUfficio, sotto).
+  process.env.PANNELLO_PASSWORD = PASSWORD_PROVA;
   ({ server } = await avviaPannello({ radice: RADICE, porta: PORTA, urlBase: URL_BASE }));
   const { chromium } = risolviPlaywright();
   browser = await chromium.launch({ headless: true });
@@ -252,6 +258,17 @@ const TELEFONO_UFFICIO = { viewport: { width: 390, height: 844 }, isMobile: true
 
 async function apriUfficio() {
   const { p, errori } = await apri("/ufficio", TELEFONO_UFFICIO);
+  // La porta (9/12/2026): senza login la pagina mostra la scheda della password, non l'ufficio.
+  assert.equal(await p.locator("canvas").count(), 0, "senza login l'ufficio non deve vedersi");
+  assert.equal(await p.locator('input[type="password"]').count(), 1, "senza login deve esserci la scheda della password");
+  // Si entra come entra Nicola: la password va a /api/accesso dalla pagina stessa, e il server mette il cookie.
+  const entrato = await p.evaluate(async (password) => {
+    const r = await fetch("/api/accesso", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password }) });
+    return r.status;
+  }, PASSWORD_PROVA);
+  assert.equal(entrato, 200, `il login di prova non è entrato (risposta ${entrato}): il Pannello acceso ha un'altra PANNELLO_PASSWORD?`);
+  await p.reload({ waitUntil: "networkidle", timeout: 90000 });
+  await p.waitForTimeout(2000);
   const inviati = [];
   await p.route("**/api/ufficio/compito", (r) => {
     if (r.request().method() !== "POST") return r.continue();
