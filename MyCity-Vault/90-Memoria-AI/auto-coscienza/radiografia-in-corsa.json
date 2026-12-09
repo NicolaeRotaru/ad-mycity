@@ -1,70 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 23:54",
+  "aggiornato": "2026-12-10 00:39",
   "scansioni": [
-    {
-      "quando": "2026-10-31 01:20",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "Sabato sera, quando la veloce cade, l'avviso dice «ho messo Domani · 9:00–12:00» ma per la domenica il negozio è chiuso",
-        "Il selettore non si ridisegna col passare del tempo: aperto alle 16:55 mostra ancora «15:00–18:00» alle 17:05",
-        "Orari passati alla cassa e 409 della rotta contanti: le prove cercano parole nel sorgente, non fanno girare pagina e rotta",
-        "La tessera «Oggi» dice «Negozio chiuso» mentre il forno è ancora aperto"
-      ],
-      "nota": "",
-      "file": {
-        "app/seller/orders/[id]/page.tsx": "80fb118cd947",
-        "app/seller/orders/page.tsx": "8247187bf250",
-        "components/checkout/DeliverySlotPicker.tsx": "dff7d28691e2"
-      }
-    },
-    {
-      "quando": "2026-10-31 01:45",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/workflows/ondata-snella.js": "674fc36222f2"
-      }
-    },
-    {
-      "quando": "2026-10-31 09:56",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/api/stripe/checkout/route.ts": "23b7e4b1c5f2"
-      }
-    },
-    {
-      "quando": "2026-10-31 09:56",
-      "casa": "marketplace",
-      "dimensione": "dati-analytics",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "lib/analytics/posthog.tsx": "b5cae6b1dbd3"
-      }
-    },
     {
       "quando": "2026-10-31 09:57",
       "casa": "marketplace",
@@ -7665,6 +7602,86 @@
       "file": {
         ".claude/skills/richieste-dei-negozi/SKILL.md": "d2993f734c4d",
         ".claude/skills/schede-dalle-foto/SKILL.md": "49bc1a33eb09"
+      }
+    },
+    {
+      "quando": "2026-12-10 00:39",
+      "casa": "marketplace",
+      "dimensione": "sicurezza-auth",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/admin/richieste-negozi/route.ts": "9b689213614b",
+        "app/api/admin/schede-dalle-foto/route.ts": "06a8c6ba3883"
+      }
+    },
+    {
+      "quando": "2026-12-10 00:39",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 3,
+      "schede": [
+        "La card di Admin diceva «va in vetrina» per un prodotto tolto dallo staff (corretto in 9d674ee)",
+        "La pagina del negozio prometteva il contrario: «resta bozza, la pubblichi tu» e «Pubblicato da te» (corretto in 9d674ee)",
+        "Le regole dell'AD dicono «e pubblica lui» e ammettono le diciture viste in foto (DOP, bio) che il controllo poi ferma; la card senza vetrina promette «va in vetrina da solo» (aperto)"
+      ],
+      "nota": "",
+      "file": {
+        "app/admin/da-approvare/page.tsx": "2940cfd6027f",
+        "app/admin/richieste-negozi/page.tsx": "7a9c602934c2",
+        "app/admin/schede-dalle-foto/page.tsx": "0ffe76c08047",
+        "app/seller/products/dalle-foto/page.tsx": "e645f9e5b9e3",
+        "app/seller/products/new/page.tsx": "2240af5e822c",
+        "components/admin/AdminSidebar.tsx": "6f7f1218cd59",
+        "components/admin/RichiesteDeiNegozi.tsx": "b64cdfea43f6",
+        "components/admin/SchedeDalleFoto.tsx": "cdf30244fa57"
+      }
+    },
+    {
+      "quando": "2026-12-10 00:39",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 3,
+      "schede": [
+        "Ogni prodotto dalle foto andava in vetrina «esaurito»: il modulo non chiedeva i pezzi e la bozza nasceva con zero (corretto in 9d674ee)",
+        "I pezzi del modulo «Manda le foto» passano vuoti o scritti a parole («tre»), e il prodotto nasce con zero; il modulo accetta fino a 100.000 mentre il controllo ferma sopra 10.000 (aperto)",
+        "Nelle richieste ogni problema del controllo blocca, anche quelli scritti dal negozio: la descrizione di un «Bar Tabacchi» non si può mai riscrivere (aperto)"
+      ],
+      "nota": "",
+      "file": {
+        "app/api/agenzia/richieste-negozi/route.ts": "6ed66230a32f",
+        "app/api/agenzia/schede-dalle-foto/route.ts": "163a4041035f",
+        "app/api/seller/schede-dalle-foto/route.ts": "708a73e9ade1"
+      }
+    },
+    {
+      "quando": "2026-12-10 00:39",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 2,
+      "schede": [
+        "Il controllo della scheda ferma testi normali come vietati o promesse: «pistola per silicone», «arance tarocco», «pelle ecologica», «noce moscata» (aperto)",
+        "Il controllo della scheda non vede varianti comuni: «gluten-free», «km0», «D.O.P.», «il miglior», «privo di conservanti», un telefono con la barra, «olio CBD» (aperto)"
+      ],
+      "nota": "",
+      "file": {
+        "lib/ad/richieste-dei-negozi-server.ts": "8569d873ff76",
+        "lib/products/controllo-della-scheda.ts": "8f9aa197b8f4",
+        "lib/products/prontoPerLaVendita.ts": "0f18a4fc6dfe",
+        "lib/products/schede-dalle-foto.ts": "24b0edc46c79"
       }
     }
   ]
