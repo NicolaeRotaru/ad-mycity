@@ -14688,6 +14688,16 @@
   "sostituisci": "if (false) return { nome, errore:",
   "test": "cervello/test/pota-quaderno.test.mjs",
   "perche_conta": "Senza la guardia, «../CLAUDE» faceva potare un file fuori da memoria-squadra/ (radiografia del 9/12)."
+ },
+ {
+  "lotto": "2026-12-09 chat del Worker tolta",
+  "difetto": "AR-1437",
+  "nome": "la chat nelle caselle torna a promettere l'elenco «Conversazioni», che stava nella chat tolta",
+  "file": "pannello/src/components/ParlaCasella.tsx",
+  "cerca": "<CheckCircle2 size={12} /> salvata</span>",
+  "sostituisci": "<CheckCircle2 size={12} /> salvata in Conversazioni</span>",
+  "test": "cervello/test/pannello-senza-chat-worker.test.mjs",
+  "perche_conta": "Dopo l'invio la spunta diceva «salvata in Conversazioni»: l'unico elenco con quel nome era nella chat del Worker, tolta il 9/12 (collaudo indipendente)."
  }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",

@@ -96,7 +96,7 @@
 | Segreto esposto nella repo (`scan-segreti.mjs`) | qualsiasi match | security/AD | **BLOCCA il push** del giro + allerta 🔴 (revoca la chiave) | 🔴 |
 | Runway di cassa (`cassa-runway.json`) | < 3 mesi | finanza/AD | allerta immediata: priorità a incasso/riduzione burn | 🔴 |
 | Consumo AI giornaliero (`costo-ai.json`) | > soglia (`COSTO_SOGLIA_TOKEN_GIORNO`) | prompt-engineer/AD | sposta i compiti sull'AI economica, taglia i giri ridondanti | 🟡 |
-| Drift registro agenti (`agent-registry-check.mjs`) | drift > 0 (orfani/conteggio) | AD | riallinea ORGANIGRAMMA.md/AGENTI.md/COMANDI ai 136 file reali | 🟡 |
+| Drift registro agenti (`agent-registry-check.mjs`) | drift > 0 (orfani/conteggio) | AD | riallinea ORGANIGRAMMA.md/AGENTI.md/COMANDI ai 201 file reali | 🟡 |
 | Senior che lavorano (`utilizzo-senior.mjs --json`, `chiusura-loop.mjs --sonda`) | i senior con un esito negli ultimi 30 giorni calano rispetto alla pagella prima, o un motore di soldi è fermo da più di 30 giorni | capo-del-personale | pagella del senior + proposta di turno col preventivo di token | 🟢 pagella · 🟡 turno |
 | Mandato di un senior fatto da altri | l'AD o un collega ha fatto un lavoro del mandato di un senior (quaderni, richieste unite) | capo-del-personale | segnala all'AD chi è il proprietario e lo propone per il turno | 🟢 |
 | Quaderno di un senior troppo pesante | > 20 KB | capo-del-personale | `node cervello/pota-quaderno.mjs --grandi --scrivi`: la storia va in `memoria-squadra/archivio/` parola per parola, in cima restano gli esiti dell'ultimo mese (mai cancellare) | 🟢 |
