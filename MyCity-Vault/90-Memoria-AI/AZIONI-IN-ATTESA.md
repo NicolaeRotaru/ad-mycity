@@ -34,7 +34,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 ### 🟡 #336 — Accendi l'avviso su Telegram per gli ordini fermi da più di due ore · ⏳ accodata 2026-12-09 03:15 · @builder-automazioni
 
 Il 9/12 cinque ordini di Pane Quotidiano erano fermi da 8 a 26 giorni, e nessuno l'aveva visto. Il flusso 21 di n8n adesso riconosce un ordine fermo da più di 2 ore. Lo scrive su Telegram una volta sola, e dalle 22 alle 7 tace.
-- Unisci le due richieste, quella dei flussi e quella dell'AD.
+- Le due richieste sono unite dal 9/12 alle 04:49.
 - Conferma l'orario di silenzio, poi scrivi «ok 336».
 
 Non ho verificato il flusso vero su n8n, né la chiave del database dentro n8n: l'ultima volta buona è il 25/11.
