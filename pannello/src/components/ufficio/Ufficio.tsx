@@ -33,6 +33,9 @@ import { postiVeri } from "@/lib/ufficio/posti-veri";
 import { datiPianta, profiliDa, type Lettera, type StanzaSquadra } from "@/lib/ufficio/dal-vivo";
 import Pianta, { type OpzioniPianta, type PiantaHandle } from "./Pianta";
 import Scheda, { giornoBreve, quando } from "./Scheda";
+import { compitoCaccia, type LavoroTrovato } from "@/lib/ufficio/caccia";
+import { CasellaLavoriTrovati, TrovatiDelSenior, useLavoriTrovati } from "./CasellaLavoriTrovati";
+import { ScrivaniaSenior } from "./ScrivaniaSenior";
 import { chiAlPosto, COL, contaStanza, DOVE_POSTO, impostaDati, inAttesa, luce, MACCHINA, MACCHINA_TESTO, NOME_ST, oraPiacenza, statoDi, statoMacchina } from "./disegno/base";
 
 const POLL_MS = 60_000; // una lettura al minuto
@@ -432,6 +435,29 @@ export default function Ufficio() {
   const [copiato, setCopiato] = useState<string | null>(null);
   const [prontoAppena, setProntoAppena] = useState<{ k: string; da: number } | null>(null);
   const [tolto, setTolto] = useState<Record<string, string>>({});
+  const lt = useLavoriTrovati();
+
+  /** Apre la scheda di un senior che esiste davvero: dalla casella dei lavori trovati. */
+  const vaiA = (nome: string) => {
+    if (info.has(nome)) scegli(nome);
+  };
+  /**
+   * Mette un testo nella casella di un senior o di una squadra: «Affidalo» e «Fagli cercare lavoro» preparano il
+   * compito, non lo mandano. Lo manda Nicola, dopo averlo letto (prima mostri, poi esegui). Quello che aveva scritto
+   * a mano non sparisce: resta da riprendere con «Rimetti quello che avevi scritto».
+   */
+  const preparaNellaCasella = (a: Destinatario, testo: string) => {
+    const k = chiaveDi(a);
+    const scritto = (bozze[k] ?? "").trim();
+    if (scritto && scritto !== testo.trim()) setTolto((m) => ({ ...m, [k]: bozze[k] ?? "" }));
+    setBozze((m) => ({ ...m, [k]: testo }));
+    setInvii((m) => (m[k]?.stato === "invio" ? m : { ...m, [k]: { stato: "pronto" } }));
+  };
+  const affidaTrovato = (l: LavoroTrovato) => {
+    const nome = info.has(l.senior) ? l.senior : "AD";
+    preparaNellaCasella({ senior: nome }, l.compito);
+    scegli(nome);
+  };
 
   const affida = async (a: Destinatario) => {
     const k = chiaveDi(a);
@@ -457,6 +483,7 @@ export default function Ufficio() {
       if ("senior" in a && a.senior !== "AD") piantaRef.current?.cammina("AD", a.senior, true);
       caricaCompiti();
       carica();
+      lt.ricarica();
     } catch {
       metti({ stato: "errore", messaggio: "Non ho raggiunto il Pannello: il compito non è partito. Riprova." });
     } finally {
@@ -904,7 +931,11 @@ export default function Ufficio() {
       </div>
 
       {zoomSquadra && boxCompito({ stanza: zoomSquadra }, zoomSquadra, [])}
-      {/* POSTO-1267-STANZA: qui la #1267 monta il tasto «Trova lavoro da solo» della stanza (zoomSquadra). */}
+      {zoomSquadra && (
+        <button type="button" onClick={() => preparaNellaCasella({ stanza: zoomSquadra }, compitoCaccia(""))} className="uf-tasto uf-g self-start">
+          Fai cercare lavoro a questa squadra →
+        </button>
+      )}
 
       <div className="flex items-center gap-[16px]">
         <div className="relative h-[108px] w-[108px] flex-none rounded-full" style={{ background: donut }}>
@@ -975,7 +1006,7 @@ export default function Ufficio() {
 
       <div className="flex flex-col gap-[13px]">
         <h3 className="m-0 text-[14px] font-bold">Da guardare</h3>
-        {/* POSTO-1267-CASELLA: qui la #1267 monta <CasellaLavoriTrovati lt nomeDi esiste vaiA affida />. */}
+        <CasellaLavoriTrovati lt={lt} nomeDi={nomeDi} esiste={(nome) => info.has(nome)} vaiA={vaiA} affida={affidaTrovato} />
         {frasi.length ? (
           frasi.slice(0, 5).map((f) => (
             <div key={f.titolo} className="flex gap-[13px]">
@@ -1046,8 +1077,15 @@ export default function Ufficio() {
         setTab("punto");
       }}
       compito={boxCompito({ senior: sel }, nomeDi(sel), dp.P[sel]?.re ?? [])}
-      // POSTO-1267-SCRIVANIA: qui la #1267 passa il tasto «Trova lavoro da solo», <ScrivaniaSenior> e <TrovatiDelSenior>.
-      scrivania={null}
+      scrivania={
+        <div className="flex flex-col gap-[8px]">
+          <button type="button" onClick={() => preparaNellaCasella({ senior: sel }, compitoCaccia(sel))} className="uf-tasto uf-g self-start">
+            {sel === "AD" ? "Fai cercare lavoro alla squadra →" : "Fagli cercare lavoro da solo →"}
+          </button>
+          <ScrivaniaSenior senior={sel} ora={lt.trovati?.ora ?? null} />
+          <TrovatiDelSenior senior={sel} lt={lt} metti={(testo) => preparaNellaCasella({ senior: sel }, testo)} />
+        </div>
+      }
       elenco={elencoCompiti((compiti ?? []).filter((c) => c.chi === sel).slice(0, 5), `I compiti dati a ${nomeDi(sel)}`)}
     />
   ) : (
