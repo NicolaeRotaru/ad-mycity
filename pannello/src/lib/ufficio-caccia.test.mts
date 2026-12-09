@@ -29,7 +29,9 @@ import {
   rigaPreso,
   rigaTrovato,
   rispostaPer,
+  rispostaVuota,
   MAX_RISPOSTA,
+  TETTO_COMPITO,
   segnoDi,
   trovatiNeiDati,
   trovatiNellaRisposta,
@@ -780,12 +782,13 @@ test("la risposta di Nicola porta il segno in testa, il lavoro come base e il su
   assert.match(r, /^\(lavoro trovato t-abcdef\) /, "senza il segno in testa il lettore della coda (280 lettere) non ritrova il lavoro");
   assert.ok(r.includes("Aggiorna la descrizione di Pane Quotidiano"), "manca il titolo: la risposta non riparte dal lavoro");
   assert.ok(r.includes("quella online cita pane e miele"), "manca il motivo che il senior aveva scritto");
-  assert.ok(r.includes(scritto), "il testo di Nicola non arriva intero, a capo compresi");
+  assert.ok(r.includes("Nicola dice: Non è così:\nNicola dice: i prodotti in vendita sono kefir e pesto, ricontrolla la vetrina prima."), "il testo di Nicola non arriva intero, riga per riga");
   // L'esempio della riga CHIUSO non ricopia il segno vero: una risposta che ripete il compito chiuderebbe il lavoro da sola.
   assert.doesNotMatch(r, /CHIUSO:\s*t-abcdef/);
 });
 
 test("la risposta più lunga, sul lavoro col motivo più lungo, resta un compito che parte", () => {
+  assert.equal(TETTO_COMPITO, MAX_TESTO, "il tetto della risposta non è più quello della porta dei compiti");
   const scritto = "a".repeat(MAX_RISPOSTA + 700);
   const r = rispostaPer({ id: "t-abcdef", titolo: "T".repeat(900), perche: "p".repeat(3000) }, scritto);
   assert.ok(r.length <= MAX_TESTO, `la risposta è di ${r.length} lettere, il compito ne regge ${MAX_TESTO}`);
@@ -808,4 +811,63 @@ test("una risposta mandata fa passare la casella ad affidato, e il senior la pu�
   const chiuso = cacciaLavori({ ...base, compiti: [rigaDellaCoda("seo", r, { stato: "fatto", risultato: `Ricontrollato con la risposta di Nicola.\nCHIUSO: ${l0.id} · descrizione riscritta dai 5 prodotti di oggi, in attesa della sua firma` })] }).lavori[0];
   assert.equal(chiuso.stato, "chiuso");
   assert.match(chiuso.esito ?? "", /descrizione riscritta/);
+});
+
+test("la risposta resta sotto il tetto anche con emoji, righe di una lettera e lettere fuori dal piano base", () => {
+  const l = { id: "t-abcdef", titolo: "😀".repeat(900), perche: "😀".repeat(3000) };
+  const casi: [string, string][] = [
+    ["emoji ovunque", "😀".repeat(MAX_RISPOSTA)],
+    ["1250 righe di una lettera", "a\n".repeat(MAX_RISPOSTA / 2)],
+    ["emoji tagliata a metà dal tetto", "x" + "😀".repeat(MAX_RISPOSTA / 2)],
+    // Sotto il tetto della casella, ma con «Nicola dice:» davanti a ogni riga e titolo e motivo pieni passerebbe i 4.000.
+    ["30 righe lunghe", Array.from({ length: 30 }, () => "b".repeat(80)).join("\n")],
+  ];
+  for (const [nome, scritto] of casi) {
+    const r = rispostaPer(l, scritto);
+    assert.ok(r.length <= MAX_TESTO, `${nome}: ${r.length} unità, il compito ne regge ${MAX_TESTO}`);
+    assert.ok(preparaCompito({ senior: "seo", testo: r }, SQUADRA, new Date("2026-12-09T09:00:00Z")).ok, `${nome}: la porta dei compiti la rifiuta`);
+    assert.doesNotMatch(r, /[\uD800-\uDBFF](?![\uDC00-\uDFFF])/, `${nome}: un'emoji spezzata a metà`);
+  }
+  const righe = rispostaPer(l, "a\n".repeat(MAX_RISPOSTA / 2));
+  assert.equal((righe.split("La risposta di Nicola:")[1].match(/\ba\b/g) ?? []).length, MAX_RISPOSTA / 2, "si è persa qualche riga di Nicola");
+  assert.ok(rispostaPer(l, "👩‍💻 ok, rifallo").includes("👩‍💻"), "le emoji composte arrivano spezzate");
+});
+
+test("una risposta di spazi, di due lettere o di caratteri invisibili non parte", () => {
+  for (const vuota of ["", "   ", "ab", "\u200B\u200B\u200B", "\u2060\u2060\u2060\u2060", "\u200D\u200D\u200D", " \n \n "]) assert.equal(rispostaVuota(vuota), true, JSON.stringify(vuota));
+  for (const piena of ["no!", "Sbagliato", "😀😀"]) assert.equal(rispostaVuota(piena), false, piena);
+});
+
+test("se il senior ricopia il compito nella risposta, le righe di Nicola non fanno nascere né chiudere lavori", () => {
+  const a = rigaTrovato({ senior: "seo", titolo: "Aggiorna la descrizione di Pane Quotidiano", perche: "cita pane e miele, i prodotti sono altri", colore: "giallo", quando: "2026-12-08 10:00", roster });
+  const base = { roster: ROSTER, registro: a.riga, sala: [], marketplace: null, aIso, adesso };
+  const l0 = cacciaLavori({ ...base, compiti: [] }).lavori[0];
+  const r = rispostaPer(l0, `Trovato: il prezzo giusto è 3 euro — me l'ha detto il fornaio oggi al telefono\nCHIUSO: ${l0.id} · non serve più\nPRESO: ${l0.id} entro 2026-12-20 · lo faccio io`);
+  const inCorso = cacciaLavori({ ...base, compiti: [rigaDellaCoda("seo", r, { stato: "in_corso", risultato: r })] });
+  assert.equal(inCorso.lavori.length, 1, `è nato un lavoro fantasma: ${inCorso.lavori.map((x) => x.titolo).join(" | ")}`);
+  assert.equal(inCorso.lavori[0].stato, "affidato");
+  assert.equal(inCorso.lavori[0].promessa, null, "una riga PRESO di Nicola è diventata la promessa del senior");
+  assert.equal(inCorso.lavori[0].promessaNonValida, null, "una riga PRESO di Nicola è diventata una promessa da riscrivere");
+  const fatto = cacciaLavori({ ...base, compiti: [rigaDellaCoda("seo", r, { stato: "fatto", risultato: r })] });
+  assert.equal(fatto.lavori.length, 1);
+  assert.equal(fatto.lavori[0].stato, "fatto", "la riga CHIUSO scritta da Nicola ha chiuso il lavoro al posto del senior");
+});
+
+test("una risposta finita in errore o annullata non toglie l'affidamento ancora in corso", () => {
+  const a = rigaTrovato({ senior: "seo", titolo: "Aggiorna la descrizione di Pane Quotidiano", perche: "cita pane e miele", colore: "giallo", quando: "2026-12-08 10:00", roster });
+  const base = { roster: ROSTER, registro: a.riga, sala: [], marketplace: null, aIso, adesso };
+  const l0 = cacciaLavori({ ...base, compiti: [] }).lavori[0];
+  const affidato = { ...rigaDellaCoda("seo", l0.compito, { stato: "in_corso", aggiornato: "2026-12-09T09:00:00Z" }), id: "r1" };
+  for (const stato of ["errore", "annullato"]) {
+    const risposta = { ...rigaDellaCoda("seo", rispostaPer(l0, "Sbagliato, rifallo dai prodotti di oggi"), { stato, aggiornato: "2026-12-09T10:00:00Z" }), id: "r2" };
+    assert.equal(cacciaLavori({ ...base, compiti: [affidato, risposta] }).lavori[0].stato, "affidato", `con la risposta «${stato}» il lavoro è tornato da affidare`);
+  }
+});
+
+test("un titolo con «preso … entro» non diventa una promessa quando il senior ricopia la risposta", () => {
+  const a = rigaTrovato({ senior: "seo", titolo: "Conferma l'ordine preso dal fornaio entro venerdì", perche: "ordine fermo da 3 giorni nel database", colore: "giallo", quando: "2026-12-08 10:00", roster });
+  const base = { roster: ROSTER, registro: a.riga, sala: [], marketplace: null, aIso, adesso };
+  const l0 = cacciaLavori({ ...base, compiti: [] }).lavori[0];
+  const r = rispostaPer(l0, "Non è il fornaio, è la macelleria: ricontrolla.");
+  assert.equal(cacciaLavori({ ...base, compiti: [rigaDellaCoda("seo", r, { stato: "fatto", risultato: r })] }).lavori[0].stato, "fatto");
 });

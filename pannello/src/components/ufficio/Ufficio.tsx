@@ -476,8 +476,11 @@ export default function Ufficio() {
       return "Non ho raggiunto il Pannello: la risposta non è partita. Quello che hai scritto resta qui, riprova.";
     }
     const j = await r.json().catch(() => null);
-    if (!r.ok || !j?.ok)
-      return r.status === 401 ? "Il login è scaduto: ricarica la pagina e rimetti la password. Quello che hai scritto resta qui." : j?.error || `Il Pannello ha risposto ${r.status}: la risposta non è partita.`;
+    if (r.status === 401) return "Il login è scaduto: ricarica la pagina e rimetti la password. Quello che hai scritto resta qui.";
+    // Un errore del server senza risposta leggibile (un 504) non dice se il compito è entrato in coda prima di cadere.
+    if (r.status >= 500 && !j)
+      return `Il Pannello ha risposto ${r.status} senza dire com'è andata: la risposta potrebbe essere partita lo stesso. Guarda fra i compiti di ${nomeDi(nome)} prima di rimandarla.`;
+    if (!r.ok || !j?.ok) return j?.error || `Il Pannello ha risposto ${r.status}: la risposta non è partita.`;
     // È partita. Quello che segue è contorno: se si inceppa, non deve dire «non è partita» e far mandare la risposta due volte.
     try {
       if (nome !== "AD") piantaRef.current?.cammina("AD", nome, true);

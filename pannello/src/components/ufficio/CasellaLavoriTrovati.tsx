@@ -11,8 +11,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   aperto,
   MAX_RISPOSTA,
-  MIN_RISPOSTA,
   rispostaPer,
+  rispostaVuota,
   type Caccia,
   type Colore,
   type FonteTrovato,
@@ -141,26 +141,38 @@ export function CasellaLavoriTrovati({
   // La risposta: una casella aperta alla volta; quello che Nicola ha scritto resta se chiude e riapre.
   const [inRisposta, setInRisposta] = useState<string | null>(null);
   const [bozzeRisposta, setBozzeRisposta] = useState<Record<string, string>>({});
+  // Le stesse bozze, lette a invio finito: decide se la casella si chiude o se Nicola stava ancora scrivendo.
+  const bozzeOra = useRef<Record<string, string>>({});
+  const scriviRisposta = (id: string, t: string) => {
+    bozzeOra.current = { ...bozzeOra.current, [id]: t };
+    setBozzeRisposta(bozzeOra.current);
+  };
   const [risposteInVolo, setRisposteInVolo] = useState<Record<string, boolean>>({});
   const inVolo = useRef<Set<string>>(new Set());
   const [esitiRisposta, setEsitiRisposta] = useState<Record<string, { ok: boolean; parola: string }>>({});
   const mandaRisposta = async (l: LavoroTrovato, nome: string) => {
-    const testo = (bozzeRisposta[l.id] ?? "").trim();
-    if (testo.length < MIN_RISPOSTA || inVolo.current.has(l.id)) return;
+    const scritta = bozzeOra.current[l.id] ?? "";
+    if (rispostaVuota(scritta) || inVolo.current.has(l.id)) return;
     inVolo.current.add(l.id);
     setRisposteInVolo((m) => ({ ...m, [l.id]: true }));
     setEsitiRisposta((m) => Object.fromEntries(Object.entries(m).filter(([k]) => k !== l.id)));
     try {
-      const errore = await rispondi(l, testo);
+      const errore = await rispondi(l, scritta);
       if (errore) {
         setEsitiRisposta((m) => ({ ...m, [l.id]: { ok: false, parola: errore } }));
         return;
       }
       const ora = quando(new Date().toISOString()).split(" ").pop();
       setEsitiRisposta((m) => ({ ...m, [l.id]: { ok: true, parola: `Risposta mandata a ${nomeDi(nome)} alle ${ora}: riparte da quello che hai scritto tu.` } }));
-      // Si svuota solo se nel frattempo non è stato scritto altro.
-      setBozzeRisposta((m) => ((m[l.id] ?? "").trim() === testo ? { ...m, [l.id]: "" } : m));
-      setInRisposta((x) => (x === l.id ? null : x));
+      // Se nel frattempo Nicola non ha scritto altro, la casella si svuota e si chiude. Se ha continuato a scrivere,
+      // resta aperta con la parte nuova soltanto: la parte già mandata non si rimanda due volte (collaudo del 9/12).
+      const ora2 = bozzeOra.current[l.id] ?? "";
+      if (ora2.trim() === scritta.trim()) {
+        scriviRisposta(l.id, "");
+        setInRisposta((x) => (x === l.id ? null : x));
+      } else if (ora2.trimStart().startsWith(scritta.trim())) {
+        scriviRisposta(l.id, ora2.trimStart().slice(scritta.trim().length).trimStart());
+      }
     } catch {
       setEsitiRisposta((m) => ({ ...m, [l.id]: { ok: false, parola: "Non so se la risposta è partita: guarda fra i compiti del senior prima di rimandarla." } }));
     } finally {
@@ -270,7 +282,7 @@ export function CasellaLavoriTrovati({
                         l={l}
                         nome={nomeDi(nome)}
                         bozza={bozzeRisposta[l.id] ?? ""}
-                        scrivi={(t) => setBozzeRisposta((m) => ({ ...m, [l.id]: t }))}
+                        scrivi={(t) => scriviRisposta(l.id, t)}
                         inVolo={!!risposteInVolo[l.id]}
                         manda={() => mandaRisposta(l, nome)}
                         chiudi={() => setInRisposta(null)}
@@ -360,8 +372,10 @@ function RispostaAlLavoro({
   manda: () => void;
   chiudi: () => void;
 }) {
-  const pronta = bozza.trim().length >= MIN_RISPOSTA && !inVolo;
-  const lunga = Array.from(bozza).length;
+  const vuota = rispostaVuota(bozza);
+  const pronta = !vuota && !inVolo;
+  // Conta come conta il browser per `maxLength`: un'emoji vale due.
+  const lunga = bozza.length;
   return (
     <div className="mt-[8px] flex flex-col gap-[8px] rounded-[8px] p-[8px]" style={{ background: "rgba(255,236,214,0.04)", border: "1px solid rgba(255,236,214,0.1)" }}>
       <p className="m-0 text-xs text-[#b5a998] leading-snug">
@@ -400,7 +414,7 @@ function RispostaAlLavoro({
           {lunga > MAX_RISPOSTA * 0.8 ? `${lunga} su ${MAX_RISPOSTA} lettere` : "Ctrl+Invio per mandare"}
         </span>
       </div>
-      {bozza.trim().length >= MIN_RISPOSTA && (
+      {!vuota && (
         <details className="text-xs text-[#9d9282]">
           <summary className="cursor-pointer hover:text-[#f3ebe0]">Cosa riceve {nome}, parola per parola</summary>
           <pre className="mt-1 whitespace-pre-wrap break-words font-sans text-[#b5a998]">{rispostaPer(l, bozza)}</pre>

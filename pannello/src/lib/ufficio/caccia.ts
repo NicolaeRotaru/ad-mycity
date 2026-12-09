@@ -206,37 +206,68 @@ export function compitoPer(l: Pick<LavoroTrovato, "id" | "titolo" | "perche" | "
   );
 }
 
-/** Quanto può scrivere Nicola nella risposta a un lavoro trovato: col titolo e il motivo resta sotto i 4.000 del compito. */
+/** Quanto può scrivere Nicola nella risposta a un lavoro trovato, in unità come le conta la casella (`maxLength`). */
 export const MAX_RISPOSTA = 2500;
 /** Sotto queste lettere la risposta non dice niente: il tasto «Manda» resta spento. */
 export const MIN_RISPOSTA = 3;
+/** Il tetto della porta dei compiti (`MAX_TESTO` di ./compito, che la prova confronta): la risposta non lo passa mai. */
+export const TETTO_COMPITO = 4000;
+/** La parola davanti a ogni riga di Nicola: una riga che comincia così non è mai una riga TROVATO, PRESO o CHIUSO. */
+const DICE = "Nicola dice: ";
+/** La riga di Nicola citata, anche ricopiata con un simbolo davanti («> Nicola dice: …»). */
+const RE_RIGA_DI_NICOLA = /^[^\p{L}\p{N}\n]*Nicola dice:/iu;
+
+/**
+ * Il testo di Nicola com'è davvero: a capo uniformi, senza caratteri invisibili, tagliato a MAX_RISPOSTA unità senza
+ * spezzare un'emoji. Il «joiner» resta: tiene insieme le emoji composte («👩‍💻»). La stessa pulizia la usano le
+ * guardie della casella, così il tasto non si accende su tre caratteri invisibili (collaudo del 9/12).
+ */
+export function pulisciRisposta(testo: string): string {
+  let t = String(testo ?? "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\u200B\u200C\u200E\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, "")
+    .trim();
+  if (t.length > MAX_RISPOSTA) {
+    t = t.slice(0, MAX_RISPOSTA);
+    if (/[\uD800-\uDBFF]$/.test(t)) t = t.slice(0, -1);
+  }
+  return t;
+}
+
+/** true se la risposta non dice niente: vuota, troppo corta, o fatta solo di spazi e caratteri invisibili. */
+export function rispostaVuota(testo: string): boolean {
+  return pulisciRisposta(testo).replace(/\u200D/g, "").trim().length < MIN_RISPOSTA;
+}
 
 /**
  * La risposta di Nicola a un lavoro trovato (il tasto «Rispondi» della casella, Nicola 9/12/2026: «voglio poter
  * rispondere, riprendendo in automatico l'argomento come base di partenza, siccome ciò che mi chiede è sbagliato»).
  * Nicola scrive solo la sua parte; il titolo e il motivo del lavoro li attacca questa funzione. Porta il segno in
  * testa come `compitoPer`: così la casella passa ad «affidato» e le righe PRESO e CHIUSO della risposta valgono.
+ * Il segno sta da solo sulla prima riga e ogni riga di Nicola comincia con «Nicola dice:». Così un senior che ricopia
+ * il compito nella risposta non fa nascere un lavoro fantasma da un «Trovato: …» di Nicola, né lo chiude con un suo
+ * «CHIUSO: …» (collaudo del 9/12).
  */
 export function rispostaPer(l: Pick<LavoroTrovato, "id" | "titolo" | "perche">, testo: string): string {
-  const scritto = Array.from(
-    String(testo ?? "")
-      .replace(/\r\n?/g, "\n")
-      .replace(/[​-‏‪-‮⁠-⁩﻿]/g, "")
-      .trim(),
-  )
-    .slice(0, MAX_RISPOSTA)
-    .join("");
-  const titolo = pulisci(l.titolo, 300);
-  const perche = pulisci(l.perche, 600);
-  return (
-    `(${MARCA_COMPITO} ${l.id}) Nicola risponde al lavoro che hai trovato: ${titolo}.` +
+  const righe = pulisciRisposta(testo).split("\n");
+  let blocco = righe.map((r) => (r.trim() ? DICE + r : "")).join("\n");
+  // Tante righe corte gonfierebbero il compito oltre il tetto: allora diventano una riga sola, divise da « / »; e se
+  // anche così è troppo (centinaia di righe di una lettera), divise da uno spazio, che non allunga niente.
+  const piene = righe.filter((r) => r.trim());
+  if (blocco.length > MAX_RISPOSTA + 400) blocco = DICE + piene.join(" / ");
+  if (blocco.length > MAX_RISPOSTA + 400) blocco = DICE + piene.join(" ");
+  const componi = (titolo: string, perche: string) =>
+    `(${MARCA_COMPITO} ${l.id}) Nicola risponde a un lavoro che hai trovato.` +
+    `\nIl lavoro: ${titolo}.` +
     (perche ? `\nIl motivo che avevi scritto: ${perche}` : "") +
-    `\nLa risposta di Nicola:\n${scritto}` +
+    `\nLa risposta di Nicola:\n${blocco}` +
     `\nRiparti da qui. Quello che dice Nicola corregge il lavoro trovato e vale più di quello che avevi scritto: rifallo come lo chiede lui, ` +
     `come dice il tuo mansionario. Se dopo la sua risposta il lavoro non va più fatto, chiudilo con la riga «CHIUSO: t-xxxxxx · com'è finita», ` +
     // Il segno vero non si ricopia nell'esempio: una risposta che ripete il compito chiuderebbe il lavoro da sola.
-    `col segno scritto qui in testa al posto di t-xxxxxx.`
-  );
+    `col segno scritto qui in testa al posto di t-xxxxxx.`;
+  // I tetti sono quelli del registro (140 e 320). Se il compito passasse comunque il tetto, cede prima il motivo.
+  const pieno = componi(pulisci(l.titolo, 140), pulisci(l.perche, 320));
+  return pieno.length <= TETTO_COMPITO ? pieno : componi(pulisci(l.titolo, 140), "");
 }
 
 /**
@@ -434,6 +465,8 @@ const E_UNA_RIGA_TROVATO = new RegExp(RE_RIGA_TROVATO.source, "iu");
  */
 export function eRigaDellaRete(riga: string): boolean {
   return (
+    // Una riga «Nicola dice: …» è Nicola citato dentro una risposta (`rispostaPer`), non una promessa del senior.
+    !RE_RIGA_DI_NICOLA.test(riga) &&
     /\bpres[oa]\b/iu.test(riga) &&
     /\bentro\b/iu.test(riga) &&
     !/\b(?:non|mai)\b[^.:;!?,]*\bpres[oa]\b/iu.test(riga) &&
@@ -817,7 +850,9 @@ export function cacciaLavori(input: {
       }
       // Il compito che l'ha preso porta il segno: il più recente decide.
       const presi = (input.compiti ?? [])
-        .filter((c) => c.testo.includes(l.id) && (!dopo.length || Date.parse(c.aggiornato) > chiusoMs))
+        // Un compito finito in errore o annullato non ha preso niente: decide quello prima (collaudo del 9/12, «Rispondi»
+        // rifiutato dalla coda faceva tornare «nuovo» un lavoro affidato e ancora in corso).
+        .filter((c) => c.testo.includes(l.id) && c.stato !== "errore" && c.stato !== "annullato" && (!dopo.length || Date.parse(c.aggiornato) > chiusoMs))
         .sort((a, b) => Date.parse(b.aggiornato) - Date.parse(a.aggiornato));
       const c = presi[0];
       // Una promessa scritta dopo che il compito è finito, per esempio nel seguito della stessa chat o col comando
