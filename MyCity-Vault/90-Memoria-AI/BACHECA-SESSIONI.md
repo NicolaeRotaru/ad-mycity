@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-09 22:41 | Nicola stesso, su GitHub | **Unisce la #1284**, l'ufficio sul telefono della riga delle 19:59. Ripara anche il difetto della foto delle 22:19: col computer la pianta intera non tornava. |
 | 2026-12-09 21:27 | GitHub: l'unione l'ha fatta Nicola | **Unisce la #1267**, i senior che trovano da soli il lavoro e lo tengono su una scrivania. Era fuori bozza dalle 20:25, coi controlli verdi 14 su 14. La pagina Ufficio mostra la casella «Lavori trovati dai senior». |
 | 2026-12-09 19:59 | L'AD che ha unito la #1280 | **Chiede l'ufficio comodo sul telefono.** Le sue parole: «Migliora la grafica sul telefono, mi è difficile muovermi per uffici, legge i nomi che sono scritti e selezionare un dipendente». Sul telefono la pianta riempie lo spazio e si trascina col dito. Sopra c'è la striscia degli uffici per nome. Sotto c'è l'elenco di chi c'è, con pulsanti grandi. È la #1284: entra solo col sì di Nicola. |
 | 2026-12-09 17:39 | «Lavori autonomi per senior» (`session_01R8112NYj9TErTjSjx4t6nW`) | **«continua».** Al terzo rosso sulle promesse scritte dentro i compiti dell'Ufficio, Nicola sceglie di riparare invece di restringere o semplificare. Riparato alle 18:10, nei commit `66249714d`, `7dd63e378` e `ec572f141`. Alle 18:22 la pagina nuova di main è unita nel ramo. Il quarto collaudo ha bocciato, riparato alle 18:44 nel commit `276cf1cf6`. Il quinto ha bocciato un difetto creato da quella riparazione, riparato alle 19:09 nel commit `2fad8164d`. Alle 19:12 parte il sesto collaudo, che regge. Fuori dal suo punto trova un difetto più vecchio: un lavoro preso nel seguito della chat risultava «fatto». Riparato alle 19:39 nel commit `05118c93f`. Alle 19:43 parte il settimo collaudo, che regge. Alle 20:25 la #1267 esce dalla bozza, e alle 21:27 Nicola la unisce in main nel commit `3e47251b6`. La Carta di tutti i 201 senior adesso dice «PRESO: @<tuo-nome> · …» e «CHIUSO: @<tuo-nome> · …». |
@@ -371,11 +372,11 @@ alle 05:13 e la chat del Worker #1272 alle 05:24. Poi la pagina nuova #1280 alle
 alle 21:27. La #1267 ha passato la riga nuova della Carta ai 201 senior dentro la sua stessa richiesta, come deciso alle
 05:50. «Senior a 201» la ricontrolla solo in lettura.
 
-**Com'è finita, alle 22:10.** I pezzi della #1267 sono montati nella pagina nuova: i tre posti lasciati dalla grafica
-sono pieni. Resta aperta la #1284, l'ufficio sul telefono, chiesto da Nicola alle 19:59. Contiene `main` e non ha
-conflitti. Si unisce solo col sì di Nicola. La #1285 (richieste dei negozi) non tocca la pagina Ufficio. Tocca però
-`LAVORO-APERTO.md`, come la #1284. Alle 22:08 il file su `main` è a 198.299 caratteri su 200.000. Con tutte e due
-dentro arriverebbe a circa 200.877. La #1285 deve accorciare la sua aggiunta. Chi entra per secondo rimisura.
+**Com'è finita, alle 22:58.** I pezzi della #1267 sono montati nella pagina nuova: i tre posti lasciati dalla grafica
+sono pieni. Anche l'ufficio sul telefono è entrato: Nicola ha unito la #1284 alle 22:41.
+Sulla pagina Ufficio non resta aperto niente. La #1285 (richieste dei negozi) non la
+tocca. Aspetta il quarto collaudo del sito, scelto da Nicola alle 22:23. Con lei dentro, `LAVORO-APERTO.md` arriva a
+199.467 caratteri su 200.000.
 
 **La grafica non aspetta più la #1267** (dalle 11:45). Nicola ha chiesto alla grafica: «Ma la nuova grafica non l'hai
 aggiunta?». La sessione due parte subito e fa prima i pezzi nuovi: `disegno/`, `Pianta.tsx`, `Scheda.tsx`,
