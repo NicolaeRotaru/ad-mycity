@@ -1,22 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 05:18",
+  "aggiornato": "2026-12-09 16:35",
   "scansioni": [
-    {
-      "quando": "2026-10-30 01:43",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "il cancello ha trovato un errore taciuto (.catch vuoto sui caratteri) in foto-pagine-vere.mjs: riparato nello stesso giro, prima della consegna",
-      "file": {
-        "cervello/foto-pagine-vere.mjs": "d298b8a2ce40",
-        "cervello/referti-sito.mjs": "4521e051a44f"
-      }
-    },
     {
       "quando": "2026-10-30 12:04",
       "casa": "marketplace",
@@ -7575,6 +7560,20 @@
         "cervello/quadro.mjs": "ea403f88feac",
         "cervello/salute.mjs": "eca01fc060cb",
         "cervello/utilizzo-senior.mjs": "f0e048a27752"
+      }
+    },
+    {
+      "quando": "2026-12-09 16:35",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/schede-dalle-foto/SKILL.md": "ed945f0931e0"
       }
     }
   ]
