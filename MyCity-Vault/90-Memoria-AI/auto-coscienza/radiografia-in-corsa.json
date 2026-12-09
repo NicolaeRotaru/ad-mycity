@@ -1,53 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 05:22",
+  "aggiornato": "2026-12-09 05:50",
   "scansioni": [
-    {
-      "quando": "2026-10-28 01:01",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "workflow",
-      "chi": "riesame wf_b9d92819-bde (qa)",
-      "trovati": 20,
-      "schede": [
-        "Dopo il pagamento la pagina dell'ordine scrive «Spedizione GRATUITA» sopra «Consegna MyCity 3,00 €», su ogni ordine (cliente e negoziante)",
-        "L'email «3 cose da sapere» promette a ogni nuovo cliente «oppure la ritiri tu», ma il ritiro in negozio è spento",
-        "Spedizioni e Domande frequenti promettono «a negozio chiuso puoi prenotare per domani», ma la sera prima del giorno di chiusura la cassa rifiuta tutte le fasce",
-        "La pagina Spedizioni dice «ti diciamo subito se ci arriviamo», ma la cassa avvisa del fuori zona solo al clic finale (chi non ha l’account, dopo l’accesso)",
-        "Le note nel codice dei conti dicono ancora «tariffa fissa» e «la consegna paga da sola il fattorino»: col codice sconto è falso, e chi ci crede sbaglia i bonifici",
-        "La prova sulle «quattro promesse della home» controlla un elenco che nessuna pagina mostra: se la home torna a promettere «gratis», le prove restano verdi",
-        "Su ogni scheda prodotto c'è scritto «oppure con carta adesso», ma in produzione la carta non si può usare",
-        "Promessa 30-60 min al limite in bici: 55 min a 10 km senza contare l'andata del fattorino al negozio",
-        "Nel carrello diciamo che ogni euro va ai negozi e che la nostra parte è solo la consegna, ma teniamo anche il 10% della merce",
-        "La home e «Come funziona» promettono «ti rimborsiamo senza domande» su un forno, dove il reso per legge non c'è",
-        "Se manca la posizione del negozio o dell'indirizzo, il confine dei 10 km non scatta: l'ordine passa a qualunque distanza",
-        "L'email di annullo dice «il credito che avevi usato ti è stato restituito» anche quando la restituzione del credito è fallita",
-        "Chi aspetta la cancellazione può ricevere un'email con una cifra diversa da quella che la pagina dell'account dice di avergli mandato",
-        "L'email che spiega a chi aspetta la cancellazione perché è ferma arriva nuda: senza intestazione MyCity e senza il piede con Privacy e Preferenze",
-        "Avvisi ed email in un giro senza tetto di tempo: con posta appesa e ~15 in attesa, gli ultimi non hanno nemmeno l'avviso nel pannello",
-        "Email di annullo spedita dentro la richiesta, senza coda: fino a circa 20 s di attesa, e se fallisce resta solo nel registro",
-        "Nell'email di annullo mancano il nome del negozio e il numero d'ordine nello stesso formato della conferma",
-        "Se l'annullo di un ordine non riesce a restituire il credito MyCity usato, il cliente lo perde e nessuno se ne accorge",
-        "Commento falso 'da nessuna porta': import CSV e Nuovo prodotto scrivono status available dal browser",
-        "Quando un ordine si annulla e la merce non riesce a tornare a scaffale, il prodotto resta con meno pezzi del vero e non resta traccia dell'errore"
-      ],
-      "nota": "riesame del perimetro della fase 2, 27/10 sera: 9 revisori, 11 verificatori; gravi nati confermati 1584 e 1658",
-      "file": {
-        "lib/geo.ts": "27af79961955",
-        "lib/ordini/prezzi.ts": "d22fded5b4ef",
-        "lib/api/middleware.ts": "463797b6eaab",
-        "lib/constants.ts": "56fd3ef724e1",
-        "lib/cron-cancellazioni.ts": "2e6a0d7d9abb",
-        "lib/email/templates.ts": "6fdc0e134c0d",
-        "lib/legal/titolare.ts": "fd5a9f9fc704",
-        "lib/ordini/annulla.ts": "1ec0b30906b1",
-        "lib/privacy/avvisi-a-chi-aspetta.ts": "28eeee00a85a",
-        "lib/products/salvataggio-tracciato.ts": "969741ca45c4",
-        "lib/promesse-pubbliche.ts": "9ca973020efb",
-        "lib/shipping.ts": "6e4843d446ec"
-      }
-    },
     {
       "quando": "2026-10-28 01:01",
       "casa": "marketplace",
@@ -7368,6 +7322,33 @@
       "nota": "300 migrazioni, rls verdi, idempotente, reversibile",
       "file": {
         "migrations/999zr_le_schede_dalle_foto.sql": "cd6082208c5d"
+      }
+    },
+    {
+      "quando": "2026-12-09 05:50",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 9,
+      "schede": [
+        "L'elenco del negozio diceva «la stiamo scrivendo» anche su un prodotto che il negozio aveva già pubblicato (corretto in cb761fac)",
+        "Il riquadro «Hai solo le foto?» nel modulo portava a una pagina spenta prima della migrazione (corretto in cb761fac)",
+        "Admin: niente pallino nel menu, «Approva» acceso fuori dalla bozza, «Scarta» senza conferma, caratteristiche coi nomi del database (corretto in cb761fac)",
+        "Manda le foto: errore senza «Riprova», errore del campo che restava, cursore non portato al campo sbagliato, «Apri» troppo piccolo da toccare (corretto in cb761fac)",
+        "La pagina di Admin delle schede e il riquadro «Hai solo le foto?» non hanno una prova automatica della pagina (aperto)",
+        "Admin e la rotta promettevano «scartala, l'AD la riscrive», ma nessuno la riscrive (corretto in cb761fac)",
+        "Gli avvisi al negozio dicevano di rimandare le foto, e così nasceva una seconda bozza uguale (corretto in cb761fac)",
+        "Per un prodotto pubblicato l'elenco diceva «i clienti lo vedono» anche a un negozio in verifica o in prova, fuori dalla vetrina (nato in cb761fac, corretto in 0a0c3810)",
+        "La conferma di «Scarta» prometteva un avviso anche quando il server non lo manda, e un guasto di lettura valeva «non era più in bozza» (corretto in 0a0c3810 e ab48afcc)"
+      ],
+      "nota": "Pagine e testi delle schede dalle foto: revisione e due ricollaudi ux-designer; corretti in cb761fac, 0a0c3810 e ab48afcc (un grave nato dalla correzione, preso dal ricollaudo); aperto un minore sulle prove della pagina",
+      "file": {
+        "app/seller/products/dalle-foto/page.tsx": "7f8e923da611",
+        "app/admin/schede-dalle-foto/page.tsx": "f98210391da1",
+        "app/seller/products/new/page.tsx": "c09d42faab8b",
+        "components/admin/AdminSidebar.tsx": "a9f06a13b08a"
       }
     }
   ]
