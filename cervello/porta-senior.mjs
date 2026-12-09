@@ -1,6 +1,6 @@
 // La porta d'ingresso di un senior (Nicola 25/11: «alleggerire la macchina»).
 // Il frontmatter `description:` è una riga corta (~150 byte) che dice QUANDO usare il senior: è
-// quella che ogni sessione dell'AD carica per tutti i 135 senior. Il testo lungo di smistamento
+// quella che ogni sessione dell'AD carica per tutti i 200 senior. Il testo lungo di smistamento
 // — «Delega qui per "…"» e i rimandi «(→ tema = **agente**)» — sta nel corpo, sotto il titolo
 // TITOLO_PORTA. I guardiani che controllano i confini (mandato-owner, deferral-agenti,
 // agent-registry-check, prompt-senior) leggono la porta intera con `portaDi`, così il controllo

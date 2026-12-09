@@ -51,6 +51,30 @@ aggiornato: 2026-09-01 06:55
 | 🌐 siti-clienti | Siti online senza fatti senza fonte, approvati dal titolare al primo giro | il sito del Caffè di Piacenza con le quattro cose sopra la piega | — · messa online 🔴 |
 | ⭐ recensioni-google | Recensioni con risposta entro 2 giorni, dentro il limite del mese | 0 risposte uscite senza l'approvazione del titolare | — · pubblicazione 🔴 |
 | 🔎 analisi-clienti | Mosse consigliate che il titolare ha fatto entro il mese | 1 rapporto per cliente con ogni numero datato | — · consegna 🔴 |
+| 🚦 traffic-manager | Consegne dei servizi uscite entro la data promessa al titolare | nessun cliente con una consegna in ritardo senza un avviso prima | — · data promessa al cliente 🔴 |
+| 🧩 prodotto-servizi | Servizi del listino usati davvero da almeno metà dei clienti | ogni servizio nuovo provato su un cliente vero prima del listino | — · cambio di listino 🔴 |
+| 📸 fotografo-sul-posto | Scatti tenuti per ogni ora di ripresa sul posto | ogni ripresa parte con la lista delle inquadrature scritta | — |
+| 🌀 motion-designer | Modelli animati riusati in più di un contenuto | ogni animazione dentro la zona sicura e leggibile senza audio | — |
+| ✏️ illustratore | Illustrazioni approvate al primo giro dal direttore creativo | ogni mappa illustrata con vie e negozi veri, verificati | — |
+| 🏷️ brand-identity | Clienti dei servizi con un kit di marca scritto prima del primo contenuto | 0 contenuti usciti con colori non del cliente | — · logo nuovo 🔴 |
+| 📖 storyteller-botteghe | Storie approvate dal titolare senza correzioni di fatto | ogni data, nome e premio con una fonte | — · pubblicazione 🔴 |
+| 💡 copywriter-campagne | Idee che passano il direttore creativo al primo giro | ogni campagna con un'idea sola e un titolo sotto le otto parole | — |
+| 🔍 correttore-bozze | Testi usciti senza un refuso segnalato dopo | ogni numero e data confrontati col registro dei fatti | — |
+| 🔤 naming-marchi | Finalisti che passano il controllo di anteriorità dell'avvocato IP | tre finalisti con criteri scritti per ogni richiesta | — · scelta del nome 🔴 |
+| 💬 community-manager | Commenti e messaggi con risposta entro un giorno | 0 risposte uscite senza approvazione | — · risposta pubblica 🔴 |
+| 🗺️ elenchi-online | Attività clienti con nome, indirizzo e telefono identici in tutti gli elenchi | 0 orari diversi fra Google e gli altri elenchi | — · modifica pubblica 🔴 |
+| 📈 social-analytics | Contenuti misurati su un'azione (chiamata, indicazioni, messaggio), non solo sulla copertura | ogni numero con data e fonte | — |
+| 🔑 custode-accessi | Clienti con l'elenco degli accessi aggiornato e la proprietà intestata al titolare | 0 account di un cliente intestati a MyCity o a SDG | — · chiedere o togliere un accesso 🔴 |
+| 📲 whatsapp-business | Messaggi consegnati e letti senza segnalazioni di spam | 0 messaggi a chi non ha dato il consenso | — · invio a clienti reali 🔴 |
+| 🗨️ conversational-design | Conversazioni che arrivano alla fine senza bisogno di una persona | ogni dialogo con la via d'uscita verso una persona vera | — |
+| 🎪 eventi-attivazioni | Contatti di negozi e cittadini raccolti per evento, con il consenso | ogni evento con un obiettivo in numeri scritto prima | budget dell'evento · spesa 🔴 |
+| 📻 media-locali | Costo per contatto misurato di ogni uscita sui media locali | nessuna uscita senza un codice o un QR per misurarla | budget media · acquisto 🔴 |
+| 🖨️ prestampa-tipografia | Lavori accettati dalla tipografia al primo invio | ogni PDF controllato con lo stesso elenco prima dell'invio | — · ordine di stampa 🔴 |
+| 🏅 sponsorizzazioni-locali | Ritorno misurato di ogni sponsorizzazione, in contatti e negozi | ogni sponsorizzazione con le contropartite scritte prima di pagare | budget · impegno 🔴 |
+| 🪟 visual-merchandiser | Vetrine rifatte con la foto prima e dopo e il titolare d'accordo | ogni negozio cliente con il QR al banco nel punto giusto | — |
+| 🎯 attribuzione-marketing | Canali con un costo per negozio entrato misurato | ogni materiale stampato con un QR tracciato diverso | — |
+| 🎙️ brand-fondatore | Post e interventi approvati da Nicola senza riscritture | ogni intervento con le domande scomode preparate | — · pubblicazione 🔴 |
+| 🚨 comunicazione-crisi | Ore fra l'inizio di una crisi e il primo messaggio approvato | un piano delle prime 24 ore pronto prima che serva | — · dichiarazione pubblica 🔴 |
 | ✍️ ai-copywriter | testi validati/sett a basso costo AI | descrizioni faro | — |
 | 💻 frontend-dev | PR verdi + UI senza regressioni | — | — · deploy 🔴 |
 | 🧱 backend-dev | branch con test verdi, 0 regressioni | — | — · deploy 🔴 |

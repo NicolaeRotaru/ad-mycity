@@ -16,7 +16,7 @@
 >
 > **La regola:** se un testo finirà sotto i suoi occhi, questa regola vale. Non importa l'argomento —
 > soldi, vendite, contratti, contenuti, consegne, un messaggio in chat. Non importa chi lo scrive —
-> l'AD o uno qualunque dei 135 senior. **Il costo che stiamo pagando è il suo tempo**, e il suo tempo
+> l'AD o uno qualunque dei 200 senior. **Il costo che stiamo pagando è il suo tempo**, e il suo tempo
 > non cambia colore a seconda del reparto che gli sta scrivendo.
 >
 > Il conto che ha fatto nascere questa riga: **0 mansionari su 120** citavano questa regola. Viveva in

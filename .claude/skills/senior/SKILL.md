@@ -1,7 +1,7 @@
 ---
 name: senior
 description: >-
-  Aprila per guardare A FONDO la squadra dei 135 senior in `.claude/agents/` — non l'elenco, ma se
+  Aprila per guardare A FONDO la squadra dei 200 senior in `.claude/agents/` — non l'elenco, ma se
   funzionano davvero. Vale quando un agente risponde male, non si accende quando dovrebbe, si
   sovrappone a un altro, non consegna nel formato dovuto, quando serve sapere quali sono vivi e quali
   dormono, quando manca un mandato scoperto, o quando `salute` ha trovato rosso su quell'organo.
@@ -13,7 +13,7 @@ description: >-
 
 # Radiografia dei senior — il mansionario
 
-> 135 mansionari sono un organigramma solo se rispondono. Altrimenti sono 135 file.
+> 200 mansionari sono un organigramma solo se rispondono. Altrimenti sono 200 file.
 > Il difetto tipico di questo organo non è l'agente che sbaglia: è **l'agente che non viene mai
 > chiamato**, e che quindi non sbaglia mai — e nessuno se ne accorge.
 
@@ -55,7 +55,7 @@ La `description` **è** il meccanismo di accensione. Un mansionario perfetto die
 che non scatta non esiste.
 
 **Due pezzi, un solo contratto (25/11).** Nel frontmatter la `description` è UNA riga corta, circa
-150 byte, che dice quando usare il senior: è il testo che ogni sessione dell'AD carica per tutti i 135.
+150 byte, che dice quando usare il senior: è il testo che ogni sessione dell'AD carica per tutti i 200.
 Il testo lungo di smistamento («Delega qui per "…"» e i rimandi «(→ tema = **agente**)») sta nel corpo,
 sotto `## 🚪 Quando chiamarmi (smistamento)`. I guardiani dei confini leggono quel paragrafo con
 `portaDi` di `cervello/porta-senior.mjs`. Un rimando nuovo va lì, non nel frontmatter; la prova

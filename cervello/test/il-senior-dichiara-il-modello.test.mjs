@@ -52,7 +52,7 @@ const reali = () =>
 
 test("nel repo vero ogni senior dichiara un modello ammesso", () => {
   const schede = reali();
-  assert.ok(schede.length >= 100, `attesi i 135 senior, trovati ${schede.length}`);
+  assert.ok(schede.length >= 100, `attesi i 200 senior, trovati ${schede.length}`);
   const r = analizzaModelli(schede);
   assert.deepEqual(r.senzaModel, [], "senior senza modello: girerebbero sempre sul più grande");
   assert.deepEqual(r.modelSconosciuto, []);

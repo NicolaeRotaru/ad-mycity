@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 🚪 LA PORTA DEI SENIOR — l'unico modo di mettere al lavoro uno dei 135 senior.
+// 🚪 LA PORTA DEI SENIOR — l'unico modo di mettere al lavoro uno dei 200 senior.
 //
 // PERCHÉ ESISTE (lotto corsia G — AR-434, AR-435). I workflow che mettono al lavoro la squadra
 // (.claude/workflows/*.js) non aprivano mai il mansionario dell'agente: il prompt era ricopiato a

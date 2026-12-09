@@ -71,6 +71,15 @@ Misura: tra 8.000 e 12.000 byte, **mai sotto 7.200** (il guardiano boccia sotto 
 - Regola base: non si cancella mai niente, si archivia.
 - Ogni senior è diverso: niente frasi copiate da un corpo all'altro, niente paragrafi di riempimento.
 
+## Le misure del guardiano dello stampo (`cervello/mansionario-misure.mjs`) — rispettale
+- **Loop interno:** dichiara un numero e un nome di variante nella stessa frase, per esempio «Prepara 3 bozze diverse» o
+  «Abbozza 2 versioni». I nomi validi: varianti, angoli, versioni, bozze, opzioni, ipotesi, alternative, proposte,
+  scenari, idee, concept, tentativi, formulazioni. «2 liste» o «due piani» non contano. La domanda-ghigliottina
+  contiene la parola «ghigliottina» e un punto interrogativo.
+- **Modelli mentali:** almeno 3 voci di elenco, ognuna di almeno 30 caratteri. **Trappole:** almeno 3. **Carburante:** almeno 3.
+- **Galleria:** il ✅ GOLD e il ❌ SPAZZATURA lunghi almeno 60 caratteri, e ognuno col suo perché: la parola «perché»,
+  oppure un trattino lungo «—» seguito da almeno 25 caratteri di giudizio.
+
 ## Il controllo prima di finire (obbligatorio)
 ```
 node -e '
@@ -80,7 +89,8 @@ for(const n of process.argv.slice(1)){const c=fs.readFileSync(`consegne/audit/20
 const mc=H.filter(h=>!c.includes(h)),mk=K.filter(h=>!k.includes(h));const bc=Buffer.byteLength(c),bk=Buffer.byteLength(k);
 console.log(n,"corpo",bc,"kit",bk,(mc.length||mk.length||bc<9000||bk<7200)?"❌ "+[...mc,...mk].join(" | "):"✅");}' NOME1 NOME2 …
 ```
-Tutte le righe devono finire con ✅.
+Tutte le righe devono finire con ✅. Poi `node consegne/audit/2026-12-09-senior-200/misura.mjs NOME1 NOME2 …` (lo stesso metro
+del guardiano dello stampo) deve dire «N su N passano».
 
 ## Cosa mi riporti (al massimo 15 righe)
 Per ogni senior: byte del corpo e del kit, archetipo, la scorecard nel formato `V<1-5> C<1-5> A<1-5> K<1-5> I<1-5> M<1-5> E<1-5>`

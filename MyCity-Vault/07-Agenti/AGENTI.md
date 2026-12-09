@@ -15,8 +15,8 @@ L'**AD** (Claude Code, guidato da `CLAUDE.md`) riceve l'obiettivo, lo spezza e
 Ogni senior ha **solo gli strumenti che gli servono** (minimo privilegio) e rispetta
 la regola d'oro 🟢🟡🔴.
 
-<!-- AR-026: 135 senior (fonte di verità: i file in .claude/agents/), inclusi i 2 gate creativi -->
-## 🗂️ Organigramma per TEAM (135 senior + AD)
+<!-- AR-026: 200 senior (fonte di verità: i file in .claude/agents/), inclusi i 2 gate creativi -->
+## 🗂️ Organigramma per TEAM (200 senior + AD)
 
 ### 🆕 Espansione — 78 nuovi senior (Amazon × eBay × Glovo)
 
@@ -129,6 +129,11 @@ la regola d'oro 🟢🟡🔴.
 - 🎯 **Squadra conquista negozi** (capofila vendite, 3/12/2026): psicologo-negoziante · esperto-mestieri · business-case-negozio · gestione-obiezioni · prova-sociale · allenatore-vendita · negoziatore · passaparola-negozianti — come lavorano insieme in [[SQUADRA-CONQUISTA-NEGOZI]]
 - 🎬 **Squadra video** (capofila ai-video, 4/12/2026): regista-virale · montatore-video · tecnico-video-ai — come lavorano insieme in [[SQUADRA-VIDEO]], lo standard nella skill `video-virali`
 - 🧩 **Squadra servizi alle attività** (capofila account-servizi, 8/12/2026): account-servizi · siti-clienti · recensioni-google · analisi-clienti — i servizi di MyCity realizzati da SDG per ogni attività cliente, coi limiti del mese di `pricing.abbonamento`; foto, video, storie e contenuti restano di content-social e della squadra video
+<!-- senior-200:inizio (generato da consegne/audit/2026-12-09-senior-200/monta.mjs) -->
+- 🎬 **Squadra produzione per i clienti dei servizi** (capofila traffic-manager, 9/12/2026): traffic-manager · prodotto-servizi · fotografo-sul-posto · motion-designer · illustratore · brand-identity · storyteller-botteghe · copywriter-campagne · correttore-bozze · naming-marchi — i servizi venduti dal 24/11 (foto, video, storie, post, sito, scheda Google, analisi) chiedono una produzione da agenzia: chi mette in fila i lavori, chi progetta i pacchetti, i mestieri creativi che mancavano
+- 💬 **Squadra presenza online e conversazioni** (capofila community-manager, 9/12/2026): community-manager · elenchi-online · social-analytics · custode-accessi · whatsapp-business · conversational-design — i commenti, i messaggi, gli elenchi fuori da Google, gli accessi agli account dei clienti e WhatsApp non avevano un responsabile
+- 📍 **Squadra marketing sul territorio** (capofila eventi-attivazioni, 9/12/2026): eventi-attivazioni · media-locali · prestampa-tipografia · sponsorizzazioni-locali · visual-merchandiser · attribuzione-marketing · brand-fondatore · comunicazione-crisi — la campagna per convincere i negozi passa da volantini, piazze, radio e vetrine: il lato fuori da internet non aveva padrone
+<!-- senior-200:fine -->
 - 🛵 **Operations:** operations · rider-fleet · dispatch
 - 🎧 **Clienti & Fiducia:** supporto · customer-success · trust-safety · dispute
 - 💶 **Finanza:** finanza · contabilita

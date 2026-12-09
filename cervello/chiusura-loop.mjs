@@ -9,7 +9,7 @@
 // Questo file è la forcing-function, in due parti:
 //   A) `registra` — la MANO che chiude il loop: dopo ogni lavoro 🟡/🔴 il senior/AD appende una riga
 //      ESITO al quaderno del reparto, con SCORECARD e il numero ATTESO→REALE (la calibrazione).
-//   B) `--sonda`  — il CONTROLLO settimanale/di-giro: scansiona tutti i quaderni (da roster 135 agenti), trova quelli
+//   B) `--sonda`  — il CONTROLLO settimanale/di-giro: scansiona tutti i quaderni (da roster 200 agenti), trova quelli
 //      FERMI (vuoti o senza un ESITO fresco) e li segnala alla Cabina (stampSegnale + stato file),
 //      così l'AD è OBBLIGATO a riempirli (non resta decorativo).
 //

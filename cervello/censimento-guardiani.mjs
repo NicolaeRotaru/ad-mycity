@@ -151,7 +151,7 @@ export const DESCRIZIONI = {
   "rotte-scriventi-check": { famiglia: "sicurezza", cosa: "Trova le pagine del Pannello che cambiano qualcosa mentre fingono di leggere: se una tocca lo stato, deve chiedere il permesso come le altre." },
   "peso-contesto": { famiglia: "sicurezza", cosa: "Sorveglia quanto testo la macchina si porta dietro: un contesto gonfio costa soldi e fa perdere il filo." },
 
-  // ── I 135 senior sono a posto? ────────────────────────────────────────────
+  // ── I 200 senior sono a posto? ────────────────────────────────────────────
   "agent-registry-check": { famiglia: "squadra", cosa: "Confronta i senior che esistono davvero con quelli elencati nei documenti: nessun agente orfano, nessun doppione." },
   "adozione-medicine": { famiglia: "squadra", cosa: "Conta chi usa davvero le cure scritte nei lotti passati: una medicina che nessuno prende è una cura che esiste solo sulla carta." },
   "senior-sola-lettura": { famiglia: "squadra", cosa: "Controlla che i senior che promettono di lavorare in sola lettura non abbiano gli strumenti per scrivere: la promessa e i permessi devono dire la stessa cosa." },
@@ -202,7 +202,7 @@ export const FAMIGLIE = [
   ["apprendimento", "🧠 La macchina impara o accumula?"],
   ["cantiere", "🔧 I difetti si chiudono davvero?"],
   ["sicurezza", "🛡️ Niente esce che non deve uscire"],
-  ["squadra", "👥 I 135 senior sono a posto?"],
+  ["squadra", "👥 I 200 senior sono a posto?"],
   ["soldi-macchina", "💶 Quanto costa tenerla accesa"],
   ["tempo", "⏰ Tempo, code e scadenze"],
   ["test", "🧪 Il codice regge?"],
