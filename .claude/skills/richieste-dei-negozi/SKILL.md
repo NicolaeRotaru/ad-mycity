@@ -92,10 +92,20 @@ schede dalle foto.
      -H 'content-type: application/json' --data @"$SCRATCH/richieste/<richiesta_id>.json" -w '\n%{http_code}\n'
    ```
    - 200 → il lavoro è «in attesa» di Nicola.
-   - 400 → la porta dice cosa non entrerebbe (prodotto di un altro negozio, prezzo fuori banda, campo protetto,
-     disponibilità di un prodotto a varianti, sottocategoria senza categoria, una modifica che non cambia niente): togli quelle modifiche, se serve dillo al negozio nel messaggio, e rimanda,
-     al massimo due volte; poi lasciala e scrivila nel resoconto.
+   - 400 → la porta dice cosa non entrerebbe (prodotto di un altro negozio, prezzo fuori banda o sopra il prezzo
+     pieno barrato, campo protetto, disponibilità di un prodotto a varianti, sottocategoria senza categoria, una
+     modifica che non cambia niente): togli quelle modifiche, se serve dillo al negozio nel messaggio, e rimanda.
+     **Dopo due tentativi non lasciarla ferma**: una richiesta «da fare» occupa uno dei 5 posti del negozio e torna in
+     cima a ogni giro. Mandala con `prodotti` vuoto, scrivi al negozio cosa non si può fare da qui e come farlo lui,
+     e metti il motivo nella `nota` per Nicola. Così arriva comunque a Nicola, che decide.
    - 409 → già preparata o già decisa: vai avanti.
+   - 404 → la richiesta non c'è più: vai avanti.
+   - 413 → il lavoro supera i 64 KB: troppi prodotti o testi troppo lunghi. Dividi il lavoro o accorcia le
+     descrizioni.
+   - 429 → troppe chiamate in poco tempo (la porta ne accetta 120 ogni 10 minuti): fermati e scrivilo nel
+     resoconto; il giro dopo riprende.
+   - 503 «Riprova fra poco» → il database non ha risposto: riprova una volta dopo un minuto, poi scrivilo nel
+     resoconto.
 5. **Il resoconto**, alla fine, in tre righe semplici: quante richieste hai preparato (e di quali negozi), quante
    con un dubbio, quante non sei riuscito a mandare e perché. Chiudi con «Le trovi in Admin → Richieste dei
    negozi». È il testo che arriva a Nicola sul telefono: niente codici, niente percorsi.
