@@ -85,7 +85,7 @@ Due protezioni restano solo di parole e servono a te, sono nel paragrafo «Solo 
 
 ### Nelle altre corse
 
-- **Alle 20:07 una risposta intera persa.** La routine aveva scritto 9.668 caratteri. Quando n8n l'ha rimandata al Pannello, il nome del Pannello non si risolveva (guasto di rete). Tre tentativi in dieci secondi non sono bastati. **Corretto:** cinque tentativi, poi due minuti di attesa, poi altri cinque. La riga, ferma su «Ci sta lavorando» da quattro ore, l'ho chiusa con la spiegazione.
+- **Alle 20:07 una risposta intera persa.** La routine aveva scritto 9.668 caratteri. Quando n8n l'ha rimandata al Pannello, il nome del Pannello non si risolveva (guasto di rete). Tre tentativi in dieci secondi non sono bastati. **La correzione c'è, in una PR di un'altra sessione di stanotte** («Lavori autonomi per senior»): cinque tentativi, poi tre minuti di attesa, poi altri cinque. Io avevo fatto la stessa e l'ho tolta, per non creare un doppione. Vale quando unisci quella PR e il flusso viene ripubblicato. La riga, ferma su «Ci sta lavorando» da quattro ore, l'ho chiusa con la spiegazione.
 - **Il giorno dell'avvio, 9/12 pomeriggio.** 6 compiti respinti per una chiave sbagliata, 2 per un indirizzo n8n che non c'era, 1 respinto, 6 rimasti senza risposta per 30 minuti. Dalle 17:41 col flusso nuovo: 11 compiti, 10 risposte arrivate e 1 persa (quella delle 20:07). Delle 10 arrivate, 9 superano gli 8.000 caratteri che la pagina mostra: quasi tutte si leggevano a metà.
 - **L'8/12, col flusso vecchio,** le corse lavoravano alla cieca: niente codice, niente dati.
 
@@ -98,13 +98,13 @@ Alla sessione che coordina ho scritto che avevo avvisato la sessione «Analisi e
 
 1. **Incolla le istruzioni nuove della routine.** Pagina: https://claude.ai/code/routines/trig_016FFtDEh6cMcX2KsSFm7fmJ. Il testo: `consegne/ad/2026-12-09-istruzioni-routine-compiti-ufficio.md`. Due minuti.
 2. **Apri la rete dell'ambiente «Compiti dell'Ufficio (n8n)».** In claude.ai/code, impostazioni dell'ambiente, accesso alla rete. Aggiungi questi indirizzi: www.mycity-marketplace.com, mycity-marketplace.com, mycity-phi.vercel.app, clmpyfvpvfjgeviworth.supabase.co. Spunta «Allow package managers». Guida: https://code.claude.com/docs/en/cloud-environments#network-access
-3. **Unisci le due PR** (repository ad-mycity e N8N). Dopo l'unione della PR N8N il flusso 28 va ripubblicato su n8n: lo faccio io al tuo «ok».
+3. **Unisci le due PR** (repository ad-mycity e N8N). Nel repository N8N c'è anche la PR dei turni dei senior, che tocca lo stesso flusso: le due si uniscono senza conflitti. Il flusso 28 va ripubblicato su n8n una volta sola, dopo l'unione di tutte e due: lo faccio io al tuo «ok».
 4. **Rosso, consigliato prima del passo 1: metti in sola lettura il connettore del database della routine,** se la sua pagina lo permette.
 5. **Rosso, consigliato: togli la chiave del database dalle prove dei rami.** Oggi ogni push su un ramo claude/ del codice del sito fa partire delle prove. Quelle prove ricevono l'indirizzo del database. Lo prepara il senior delle infrastrutture al tuo via.
 
 ## Dettagli tecnici
 - Pannello: `pannello/src/lib/ufficio/via-ad.ts` (MAX_RISPOSTA 50.000, MAX_AVVISI, notaTaglio), `pannello/src/lib/ufficio/chat.ts` (RISPOSTA_ULTIMA 12.000, RISPOSTA_VECCHIA 1.500, TETTO_RICORDO 20.000).
-- n8n: flusso 28 `9VmEqnP5neP8myEf`, `N8N/flussi/28-compito-ufficio/` (Rimanda al Pannello maxTries 5 + uscita d'errore → Wait 2 min → «Rimanda al Pannello, di nuovo»; TETTO_CONVERSAZIONE 58.500). 90b `5lQlKpALtc8ZswjR` invariato (ATTESA_MINUTI 30).
+- n8n: flusso 28 `9VmEqnP5neP8myEf`, `N8N/flussi/28-compito-ufficio/` (testo in testa al compito e TETTO_CONVERSAZIONE 58.500; il secondo invio è nel ramo N8N claude/gallant-curie-m7vm42 della sessione dei turni). 90b `5lQlKpALtc8ZswjR` invariato (ATTESA_MINUTI 30).
 - Routine `trig_016FFtDEh6cMcX2KsSFm7fmJ`, ambiente `env_01HqFGQQYsQdd5f6oLk73bZx`: allowed_hosts solo n8n-shdy.sliplane.app, allow_package_managers false, connettore Supabase con permitted_tools vuoto.
 - Riga fantasma chiusa: `lavori` 0d5d2748-b580-4440-9c10-a062f01f0010 (stato errore); copia riuscita a1ee9c50-8f07-4a23-9c04-442e7ae6b1cd. Esecuzione n8n 17399.
 - Corsa delle 22:47: sessione cse_01R8112K5AcCyytU5M9nL1S4, riga `lavori` 5c90d24a-6e37-4f41-a456-52be90bbc3ed.

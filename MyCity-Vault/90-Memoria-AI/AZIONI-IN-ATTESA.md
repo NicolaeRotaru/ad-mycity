@@ -33,18 +33,12 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ### 🟡 #337 — Collega il sito a Search Console e dai il via alle correzioni per Google · ⏳ accodata 2026-12-10 00:10 · @seo
 
-Il piano dei dieci senior del 9/12 per la prima pagina di Google, intero e corretto. Cinque azioni nuove:
-- Tu, 10 minuti: collega il sito a Search Console e manda la mappa del sito (passi al punto 4.8).
-- «Vai» nella chat dell'Ufficio per il ramo con le correzioni tecniche e i testi (giallo, la pubblicazione resta tua).
-- Nascondi dal catalogo pubblico i 3 abbonamenti dell'agenzia (rosso, nascondere e non cancellare).
-- Porta a Pane Quotidiano i 6 testi nuovi e la marca giusta del pesto (giallo).
-- Crea la scheda Google di MyCity col tuo account (rosso).
-Le altre tre sono già in coda: 282 (negozio di prova), 118 (comunicato), 316 (telefonate agli enti).
+Il piano dei dieci senior del 9/12, intero e corretto. Le azioni nuove sono al punto 5 della consegna; tre erano già in coda (282, 118, 316).
 
-Cosa cambia: Google riceve le circa 30 pagine del sito e noi vediamo per la prima volta quante ne conosce e per quali ricerche compariamo.
-Se va bene: fra 7 giorni il primo numero vero da Search Console, e il ramo delle correzioni pronto per il collaudo.
+Cosa cambia: Google riceve le circa 30 pagine del sito e vediamo per la prima volta quante ne conosce.
+Se va bene: fra 7 giorni il primo numero vero, poi il «vai» al ramo delle correzioni.
 
-Dettagli: `consegne/seo/2026-12-09-prima-pagina-google-dieci-senior.md` (punti 4.8, 5 e 6).
+Dettagli: `consegne/seo/2026-12-09-prima-pagina-google-dieci-senior.md`.
 
 ---
 
