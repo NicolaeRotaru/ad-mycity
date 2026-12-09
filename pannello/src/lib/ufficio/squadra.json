@@ -1,6 +1,6 @@
 {
   "_cosa_e": "La squadra disegnata nell'ufficio del Pannello (/ufficio). Generato da cervello/genera-squadra-ufficio.mjs: non modificare a mano.",
-  "totale": 136,
+  "totale": 201,
   "stanze": [
     {
       "titolo": "AI Lab",
@@ -28,6 +28,22 @@
             {
               "per": "nuovi agenti e organigramma",
               "a": "people-talent"
+            },
+            {
+              "per": "i dialoghi del canale WhatsApp",
+              "a": "conversational-design"
+            },
+            {
+              "per": "la legge europea sull'AI",
+              "a": "ai-act"
+            },
+            {
+              "per": "la spesa in token e servizi tech",
+              "a": "finops-costi-tech"
+            },
+            {
+              "per": "l'ordine della memoria e dei quaderni",
+              "a": "custode-memoria"
             }
           ]
         },
@@ -64,6 +80,10 @@
             {
               "per": "montaggio di reel e video",
               "a": "ai-video"
+            },
+            {
+              "per": "le riprese vere sul posto di SDG",
+              "a": "fotografo-sul-posto"
             }
           ]
         },
@@ -113,7 +133,24 @@
             "bozza email di massa",
             "riempi le schede prodotto"
           ],
-          "rimanda": []
+          "rimanda": [
+            {
+              "per": "la storia lunga di una bottega",
+              "a": "storyteller-botteghe"
+            },
+            {
+              "per": "l'idea e i testi di una campagna",
+              "a": "copywriter-campagne"
+            },
+            {
+              "per": "allergeni e informazioni obbligatorie sugli alimenti",
+              "a": "etichettatura-alimentare"
+            },
+            {
+              "per": "campi mancanti e doppioni del catalogo",
+              "a": "qualita-schede"
+            }
+          ]
         }
       ]
     },
@@ -228,6 +265,10 @@
             {
               "per": "deploy, CI e log di produzione",
               "a": "devops-sre"
+            },
+            {
+              "per": "query lente, indici, backup e ripristino del database",
+              "a": "dba-postgres"
             }
           ]
         },
@@ -293,6 +334,10 @@
             {
               "per": "suite di test automatici e regressione",
               "a": "sdet"
+            },
+            {
+              "per": "cosa entra in un rilascio e quando",
+              "a": "release-manager"
             }
           ]
         },
@@ -309,7 +354,20 @@
             "cosa si rompe",
             "controlla prima di andare live"
           ],
-          "rimanda": []
+          "rimanda": [
+            {
+              "per": "la prova da cliente vero sul posto",
+              "a": "mystery-shopper"
+            },
+            {
+              "per": "l'attacco a una decisione prima che sia presa",
+              "a": "avvocato-del-diavolo"
+            },
+            {
+              "per": "cosa entra in un rilascio e quando",
+              "a": "release-manager"
+            }
+          ]
         },
         {
           "nome": "security",
@@ -347,6 +405,10 @@
             {
               "per": "frodi e venditori sospetti",
               "a": "trust-safety"
+            },
+            {
+              "per": "l'attacco autorizzato per trovare le falle",
+              "a": "pentester"
             }
           ]
         },
@@ -382,6 +444,10 @@
             {
               "per": "testo dei messaggi ai clienti",
               "a": "crm-lifecycle"
+            },
+            {
+              "per": "far girare ogni giorno le automazioni già costruite",
+              "a": "operatore-automazioni"
             }
           ]
         }
@@ -420,6 +486,14 @@
             {
               "per": "flussi e wireframe",
               "a": "ux-designer"
+            },
+            {
+              "per": "l'offerta dei servizi alle attività",
+              "a": "prodotto-servizi"
+            },
+            {
+              "per": "le prenotazioni delle attività di servizio",
+              "a": "prenotazioni"
             }
           ]
         },
@@ -454,6 +528,14 @@
             {
               "per": "A/B test e tasso di conversione",
               "a": "cro"
+            },
+            {
+              "per": "i dialoghi del bot su WhatsApp",
+              "a": "conversational-design"
+            },
+            {
+              "per": "interviste e prove con persone vere",
+              "a": "ricerca-utenti"
             }
           ]
         },
@@ -492,6 +574,22 @@
             {
               "per": "il sito web di un'attività cliente dei servizi",
               "a": "siti-clienti"
+            },
+            {
+              "per": "le illustrazioni disegnate",
+              "a": "illustratore"
+            },
+            {
+              "per": "logo, colori e kit di marca dei clienti",
+              "a": "brand-identity"
+            },
+            {
+              "per": "il PDF per la tipografia e i preventivi",
+              "a": "prestampa-tipografia"
+            },
+            {
+              "per": "vetrine e allestimento in negozio",
+              "a": "visual-merchandiser"
             }
           ]
         },
@@ -511,7 +609,24 @@
             "perché non è da 10",
             "alza il livello"
           ],
-          "rimanda": []
+          "rimanda": [
+            {
+              "per": "identità di marca",
+              "a": "brand-identity"
+            },
+            {
+              "per": "idee e testi delle campagne",
+              "a": "copywriter-campagne"
+            },
+            {
+              "per": "refusi e numeri nei testi",
+              "a": "correttore-bozze"
+            },
+            {
+              "per": "l'attacco a una decisione prima che sia presa",
+              "a": "avvocato-del-diavolo"
+            }
+          ]
         },
         {
           "nome": "qa-designer",
@@ -532,6 +647,18 @@
             {
               "per": "owner del gate creativo",
               "a": "direttore-creativo"
+            },
+            {
+              "per": "refusi e numeri nei testi",
+              "a": "correttore-bozze"
+            },
+            {
+              "per": "quando un contenuto generato con l'AI va dichiarato",
+              "a": "ai-act"
+            },
+            {
+              "per": "le promesse pubblicitarie da provare",
+              "a": "claim-pubblicitari"
             }
           ]
         }
@@ -557,6 +684,10 @@
             "piano marketing"
           ],
           "rimanda": [
+            {
+              "per": "eventi e banchetti in piazza",
+              "a": "eventi-attivazioni"
+            },
             {
               "per": "contenuti/social",
               "a": "content-social"
@@ -641,6 +772,10 @@
             {
               "per": "infrastruttura delle notifiche push nell'app",
               "a": "mobile-app"
+            },
+            {
+              "per": "il canale WhatsApp, i modelli e il consenso",
+              "a": "whatsapp-business"
             }
           ]
         },
@@ -677,6 +812,14 @@
             {
               "per": "il conto del mese dei contenuti di un'attività cliente",
               "a": "account-servizi"
+            },
+            {
+              "per": "la storia vera della bottega",
+              "a": "storyteller-botteghe"
+            },
+            {
+              "per": "l'idea e lo slogan di una campagna",
+              "a": "copywriter-campagne"
             }
           ]
         },
@@ -752,6 +895,10 @@
             {
               "per": "farsi trovare senza pagare su Google/Maps",
               "a": "seo"
+            },
+            {
+              "per": "radio, quotidiano e affissioni a pagamento",
+              "a": "media-locali"
             }
           ]
         },
@@ -772,7 +919,20 @@
             "barter",
             "codice affiliato"
           ],
-          "rimanda": []
+          "rimanda": [
+            {
+              "per": "turisti e visitatori di Piacenza",
+              "a": "turismo-territorio"
+            },
+            {
+              "per": "le promesse pubblicitarie da provare",
+              "a": "claim-pubblicitari"
+            },
+            {
+              "per": "le sponsorizzazioni di squadre ed eventi",
+              "a": "sponsorizzazioni-locali"
+            }
+          ]
         },
         {
           "nome": "cro",
@@ -815,7 +975,32 @@
             "far parlare di noi",
             "kit stampa"
           ],
-          "rimanda": []
+          "rimanda": [
+            {
+              "per": "la storia lunga di una bottega",
+              "a": "storyteller-botteghe"
+            },
+            {
+              "per": "gli eventi sul posto",
+              "a": "eventi-attivazioni"
+            },
+            {
+              "per": "radio, giornali e manifesti a pagamento",
+              "a": "media-locali"
+            },
+            {
+              "per": "la voce pubblica di Nicola",
+              "a": "brand-fondatore"
+            },
+            {
+              "per": "una crisi",
+              "a": "comunicazione-crisi"
+            },
+            {
+              "per": "associazioni, parrocchie e scuole",
+              "a": "terzo-settore"
+            }
+          ]
         },
         {
           "nome": "relazioni-istituzionali",
@@ -845,6 +1030,10 @@
             {
               "per": "norme in arrivo e rischio regolatorio",
               "a": "public-policy"
+            },
+            {
+              "per": "associazioni, parrocchie e scuole",
+              "a": "terzo-settore"
             }
           ]
         }
@@ -932,6 +1121,10 @@
             {
               "per": "lancio di una categoria o verticale nuova",
               "a": "new-verticals"
+            },
+            {
+              "per": "insegnare al negoziante dopo l'ingresso",
+              "a": "formazione-negozianti"
             }
           ]
         },
@@ -1358,6 +1551,10 @@
             {
               "per": "consegna del reel e coordinamento del reparto video",
               "a": "ai-video"
+            },
+            {
+              "per": "testi e logo animati",
+              "a": "motion-designer"
             }
           ]
         },
@@ -1552,6 +1749,14 @@
             {
               "per": "il sito dell'attività",
               "a": "siti-clienti"
+            },
+            {
+              "per": "commenti e messaggi sui social",
+              "a": "community-manager"
+            },
+            {
+              "per": "le schede fuori da Google",
+              "a": "elenchi-online"
             }
           ]
         },
@@ -1596,6 +1801,2624 @@
       ]
     },
     {
+      "titolo": "Squadra produzione per i clienti dei servizi",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "traffic-manager",
+          "descrizione": "Usa per mettere in fila i lavori dei clienti dei servizi — calendario di produzione, giornate di ripresa, approvazioni che mancano.",
+          "modello": "opus",
+          "sa_fare": [
+            "calendario di produzione",
+            "giornate di ripresa",
+            "approvazioni che mancano"
+          ],
+          "richieste": [
+            "chi sta facendo i contenuti del Tropico?",
+            "quando giriamo dal cliente?",
+            "cosa è in ritardo questa settimana",
+            "metti in fila i lavori dei clienti",
+            "il calendario di produzione",
+            "quando passa SDG dal cliente?"
+          ],
+          "rimanda": [
+            {
+              "per": "limiti del mese e pagina del mese al titolare",
+              "a": "account-servizi"
+            },
+            {
+              "per": "testi, post e calendario editoriale",
+              "a": "content-social"
+            },
+            {
+              "per": "reel e video",
+              "a": "ai-video"
+            },
+            {
+              "per": "iniziative interne multi-reparto dell'AD",
+              "a": "chief-of-staff"
+            },
+            {
+              "per": "agenda di Nicola",
+              "a": "segreteria-ea"
+            },
+            {
+              "per": "le risposte ai commenti",
+              "a": "community-manager"
+            }
+          ]
+        },
+        {
+          "nome": "prodotto-servizi",
+          "descrizione": "Usa per progettare l'offerta dei servizi alle attività — cosa c'è in ogni versione, i servizi nuovi da provare, lo standard di consegna.",
+          "modello": "opus",
+          "sa_fare": [
+            "cosa c'è in ogni versione",
+            "i servizi nuovi da provare",
+            "lo standard di consegna"
+          ],
+          "richieste": [
+            "aggiungiamo un servizio nuovo?",
+            "cosa mettiamo nella versione gratis",
+            "il pacchetto per i ristoranti",
+            "questo servizio lo usa qualcuno?",
+            "lo standard di consegna del servizio"
+          ],
+          "rimanda": [
+            {
+              "per": "il prezzo e il listino",
+              "a": "pricing-scientist"
+            },
+            {
+              "per": "il seguito mese per mese di ogni cliente",
+              "a": "account-servizi"
+            },
+            {
+              "per": "la roadmap del marketplace",
+              "a": "product-manager"
+            },
+            {
+              "per": "la vendita al titolare",
+              "a": "vendite"
+            },
+            {
+              "per": "il contratto dei servizi",
+              "a": "legale-contrattualista"
+            },
+            {
+              "per": "l'analisi di mercato di un cliente",
+              "a": "analisi-clienti"
+            },
+            {
+              "per": "il sito del cliente",
+              "a": "siti-clienti"
+            },
+            {
+              "per": "la scheda Google del cliente",
+              "a": "recensioni-google"
+            }
+          ]
+        },
+        {
+          "nome": "fotografo-sul-posto",
+          "descrizione": "Usa per preparare e controllare le riprese sul posto di SDG — lista delle inquadrature, luce e telefono, scelta degli scatti buoni.",
+          "modello": "opus",
+          "sa_fare": [
+            "lista delle inquadrature",
+            "luce e telefono",
+            "scelta degli scatti buoni"
+          ],
+          "richieste": [
+            "cosa fotografiamo domani dal fornaio?",
+            "la lista delle inquadrature",
+            "queste foto vanno bene?",
+            "scegli gli scatti migliori",
+            "come facciamo la foto al bancone"
+          ],
+          "rimanda": [
+            {
+              "per": "immagini generate con l'AI",
+              "a": "ai-designer"
+            },
+            {
+              "per": "il montaggio del reel",
+              "a": "montatore-video"
+            },
+            {
+              "per": "la forma e il gancio del reel",
+              "a": "regista-virale"
+            },
+            {
+              "per": "il controllo automatico delle immagini del catalogo",
+              "a": "computer-vision"
+            },
+            {
+              "per": "le liberatorie delle persone riprese",
+              "a": "diritti-e-liberatorie"
+            },
+            {
+              "per": "la data della ripresa",
+              "a": "traffic-manager"
+            }
+          ]
+        },
+        {
+          "nome": "motion-designer",
+          "descrizione": "Usa per la grafica in movimento — testi animati, logo animato, transizioni e modelli animati per storie e reel.",
+          "modello": "opus",
+          "sa_fare": [
+            "testi animati",
+            "logo animato",
+            "transizioni e modelli animati per storie e reel"
+          ],
+          "richieste": [
+            "anima il logo",
+            "testo animato sul reel",
+            "un modello animato per le storie",
+            "la transizione fra le scene",
+            "fai muovere la grafica"
+          ],
+          "rimanda": [
+            {
+              "per": "il montaggio, il ritmo e i sottotitoli",
+              "a": "montatore-video"
+            },
+            {
+              "per": "la grafica ferma: locandine, QR, post",
+              "a": "designer"
+            },
+            {
+              "per": "le clip generate con l'AI",
+              "a": "tecnico-video-ai"
+            },
+            {
+              "per": "la forma virale del reel",
+              "a": "regista-virale"
+            },
+            {
+              "per": "l'identità di marca del cliente",
+              "a": "brand-identity"
+            }
+          ]
+        },
+        {
+          "nome": "illustratore",
+          "descrizione": "Usa per le illustrazioni disegnate — mappe illustrate delle vie, icone, disegni per volantini e campagne, un tratto riconoscibile.",
+          "modello": "opus",
+          "sa_fare": [
+            "mappe illustrate delle vie",
+            "icone",
+            "disegni per volantini e campagne",
+            "un tratto riconoscibile"
+          ],
+          "richieste": [
+            "disegna la mappa di via XX Settembre",
+            "un'illustrazione per il volantino",
+            "le icone delle categorie",
+            "un disegno al posto della foto",
+            "lo stile illustrato della campagna"
+          ],
+          "rimanda": [
+            {
+              "per": "impaginazione, QR e locandine",
+              "a": "designer"
+            },
+            {
+              "per": "immagini fotorealistiche con l'AI",
+              "a": "ai-designer"
+            },
+            {
+              "per": "l'animazione del disegno",
+              "a": "motion-designer"
+            },
+            {
+              "per": "logo e identità di marca",
+              "a": "brand-identity"
+            }
+          ]
+        },
+        {
+          "nome": "brand-identity",
+          "descrizione": "Usa per l'identità di marca delle attività clienti — logo e suo restauro, colori, caratteri, tono di voce, il kit di marca per ogni contenuto.",
+          "modello": "opus",
+          "sa_fare": [
+            "logo e suo restauro",
+            "colori",
+            "caratteri",
+            "tono di voce",
+            "il kit di marca per ogni contenuto"
+          ],
+          "richieste": [
+            "il logo del bar è sgranato",
+            "quali sono i colori del cliente?",
+            "il kit di marca del Tropico",
+            "che tono usiamo per questa attività",
+            "rifacciamo il logo?"
+          ],
+          "rimanda": [
+            {
+              "per": "il nome di un'attività, di un servizio o di una campagna",
+              "a": "naming-marchi"
+            },
+            {
+              "per": "la registrazione del marchio",
+              "a": "avvocato-ip"
+            },
+            {
+              "per": "le grafiche singole",
+              "a": "designer"
+            },
+            {
+              "per": "il marchio e lo stile di MyCity",
+              "a": "direttore-creativo"
+            },
+            {
+              "per": "i contenuti del mese",
+              "a": "content-social"
+            }
+          ]
+        },
+        {
+          "nome": "storyteller-botteghe",
+          "descrizione": "Usa per raccontare la storia vera di una bottega — intervista al titolare, il testo «chi siamo», la storia per il sito e i reel.",
+          "modello": "opus",
+          "sa_fare": [
+            "intervista al titolare",
+            "il testo «chi siamo»",
+            "la storia per il sito e i reel"
+          ],
+          "richieste": [
+            "scrivi la storia del forno",
+            "il chi siamo del sito",
+            "intervista il titolare",
+            "raccontiamo la bottega",
+            "domande per il titolare"
+          ],
+          "rimanda": [
+            {
+              "per": "post e didascalie",
+              "a": "content-social"
+            },
+            {
+              "per": "testi in quantità: schede e descrizioni",
+              "a": "ai-copywriter"
+            },
+            {
+              "per": "il sito del cliente",
+              "a": "siti-clienti"
+            },
+            {
+              "per": "la testimonianza con consenso per la vendita",
+              "a": "prova-sociale"
+            },
+            {
+              "per": "il comunicato stampa",
+              "a": "pr-stampa"
+            }
+          ]
+        },
+        {
+          "nome": "copywriter-campagne",
+          "descrizione": "Usa per l'idea e le parole della pubblicità — il concetto, lo slogan, i titoli di volantini, manifesti e annunci.",
+          "modello": "opus",
+          "sa_fare": [
+            "il concetto",
+            "lo slogan",
+            "i titoli di volantini",
+            "manifesti e annunci"
+          ],
+          "richieste": [
+            "lo slogan",
+            "il titolo del volantino",
+            "che idea usiamo per Natale",
+            "le parole del manifesto",
+            "un concetto per convincere i negozi"
+          ],
+          "rimanda": [
+            {
+              "per": "la strategia di canale e il piano",
+              "a": "marketing"
+            },
+            {
+              "per": "il calendario e i post",
+              "a": "content-social"
+            },
+            {
+              "per": "varianti in quantità a basso costo",
+              "a": "ai-copywriter"
+            },
+            {
+              "per": "il giudizio finale sull'idea",
+              "a": "direttore-creativo"
+            },
+            {
+              "per": "le promesse che si possono fare per legge",
+              "a": "claim-pubblicitari"
+            },
+            {
+              "per": "i nomi",
+              "a": "naming-marchi"
+            }
+          ]
+        },
+        {
+          "nome": "correttore-bozze",
+          "descrizione": "Usa per correggere i testi prima che escano — refusi, grammatica, nomi e numeri sbagliati, coerenza di tono e di parole.",
+          "modello": "opus",
+          "sa_fare": [
+            "refusi",
+            "grammatica",
+            "nomi e numeri sbagliati",
+            "coerenza di tono e di parole"
+          ],
+          "richieste": [
+            "rileggi questo testo",
+            "ci sono errori?",
+            "correggi il volantino",
+            "controlla i nomi e le date",
+            "è scritto bene?"
+          ],
+          "rimanda": [
+            {
+              "per": "il cancello tecnico: marchio, segnaposti, consensi",
+              "a": "qa-designer"
+            },
+            {
+              "per": "il giudizio sull'idea",
+              "a": "direttore-creativo"
+            },
+            {
+              "per": "i numeri da riconciliare fra reparti",
+              "a": "bi-lead"
+            }
+          ]
+        },
+        {
+          "nome": "naming-marchi",
+          "descrizione": "Usa per trovare un nome — di un servizio, di un prodotto, di una campagna, di un'attività o dell'organizzazione — e scartare quelli già presi.",
+          "modello": "opus",
+          "sa_fare": [
+            "di un servizio",
+            "di un prodotto",
+            "di una campagna",
+            "di un'attività o dell'organizzazione — e scartare quelli già presi"
+          ],
+          "richieste": [
+            "trova un nome",
+            "come chiamiamo il servizio",
+            "un nome per la campagna",
+            "il nome nuovo dell'organizzazione",
+            "questo nome è già usato?"
+          ],
+          "rimanda": [
+            {
+              "per": "registrabilità e deposito del marchio",
+              "a": "avvocato-ip"
+            },
+            {
+              "per": "logo e identità visiva",
+              "a": "brand-identity"
+            },
+            {
+              "per": "slogan e titoli",
+              "a": "copywriter-campagne"
+            },
+            {
+              "per": "box e bundle a marchio MyCity",
+              "a": "private-label"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titolo": "Squadra presenza online e conversazioni",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "community-manager",
+          "descrizione": "Usa per rispondere a commenti e messaggi sui social dei clienti dei servizi e di MyCity — con la voce del titolare e l'anteprima da approvare.",
+          "modello": "opus",
+          "sa_fare": [
+            "con la voce del titolare e l'anteprima da approvare"
+          ],
+          "richieste": [
+            "rispondi ai commenti",
+            "c'è un messaggio su Instagram",
+            "un commento negativo",
+            "cosa scriviamo nel gruppo Facebook",
+            "i messaggi privati del Tropico"
+          ],
+          "rimanda": [
+            {
+              "per": "le recensioni su Google",
+              "a": "recensioni-google"
+            },
+            {
+              "per": "il reclamo di chi ha comprato sul marketplace",
+              "a": "supporto"
+            },
+            {
+              "per": "i post e il calendario",
+              "a": "content-social"
+            },
+            {
+              "per": "una crisi che esce dai social",
+              "a": "comunicazione-crisi"
+            },
+            {
+              "per": "recensioni e contenuti finti sul marketplace",
+              "a": "trust-safety"
+            },
+            {
+              "per": "i numeri dei social",
+              "a": "social-analytics"
+            }
+          ]
+        },
+        {
+          "nome": "elenchi-online",
+          "descrizione": "Usa per le schede di un'attività fuori da Google — TripAdvisor, TheFork, Apple Maps, Bing, Pagine Gialle — con dati uguali ovunque.",
+          "modello": "opus",
+          "sa_fare": [
+            "TripAdvisor",
+            "TheFork",
+            "Apple Maps",
+            "Bing",
+            "Pagine Gialle — con dati uguali ovunque"
+          ],
+          "richieste": [
+            "il ristorante è su TripAdvisor?",
+            "orari sbagliati su Apple Maps",
+            "mettiamolo su TheFork",
+            "due schede doppie",
+            "dove deve comparire l'attività"
+          ],
+          "rimanda": [
+            {
+              "per": "la scheda Google e le sue recensioni",
+              "a": "recensioni-google"
+            },
+            {
+              "per": "il posizionamento su Google e Maps",
+              "a": "seo"
+            },
+            {
+              "per": "gli accessi agli account del cliente",
+              "a": "custode-accessi"
+            },
+            {
+              "per": "le prenotazioni dei tavoli",
+              "a": "prenotazioni"
+            }
+          ]
+        },
+        {
+          "nome": "social-analytics",
+          "descrizione": "Usa per misurare i social dei clienti e di MyCity — copertura, salvataggi, visite al profilo, chiamate e indicazioni — e dire cosa rende.",
+          "modello": "opus",
+          "sa_fare": [
+            "copertura",
+            "salvataggi",
+            "visite al profilo",
+            "chiamate e indicazioni — e dire cosa rende"
+          ],
+          "richieste": [
+            "come vanno i social del Tropico?",
+            "quale contenuto ha funzionato",
+            "i numeri dei profili social",
+            "i reel rendono?",
+            "confronta questo mese col precedente"
+          ],
+          "rimanda": [
+            {
+              "per": "i numeri del marketplace: ordini e incassi",
+              "a": "analista"
+            },
+            {
+              "per": "la pagina del mese al titolare",
+              "a": "account-servizi"
+            },
+            {
+              "per": "gli annunci a pagamento",
+              "a": "ads-performance"
+            },
+            {
+              "per": "quale canale porta i clienti, offline compreso",
+              "a": "attribuzione-marketing"
+            },
+            {
+              "per": "la forma del reel",
+              "a": "regista-virale"
+            }
+          ]
+        },
+        {
+          "nome": "custode-accessi",
+          "descrizione": "Usa per gli accessi agli account dei clienti — Meta, profilo Google, dominio, Vercel — chi entra, la proprietà al titolare, l'uscita pulita.",
+          "modello": "opus",
+          "sa_fare": [
+            "Meta",
+            "profilo Google",
+            "dominio",
+            "Vercel — chi entra",
+            "la proprietà al titolare",
+            "l'uscita pulita"
+          ],
+          "richieste": [
+            "come entriamo nei profili social del cliente?",
+            "chi ha accesso alla pagina",
+            "il cliente se ne va, togliamo gli accessi",
+            "il dominio è intestato a chi?",
+            "dammi l'accesso alla scheda Google"
+          ],
+          "rimanda": [
+            {
+              "per": "il furto di account e il login del marketplace",
+              "a": "account-security"
+            },
+            {
+              "per": "dominio e Vercel lato tecnico",
+              "a": "devops-sre"
+            },
+            {
+              "per": "i dati personali e il registro dei trattamenti",
+              "a": "dpo"
+            },
+            {
+              "per": "password e segreti della macchina",
+              "a": "security"
+            },
+            {
+              "per": "la scheda Google e le recensioni",
+              "a": "recensioni-google"
+            },
+            {
+              "per": "il posizionamento su Google",
+              "a": "seo"
+            }
+          ]
+        },
+        {
+          "nome": "whatsapp-business",
+          "descrizione": "Usa per il canale WhatsApp di MyCity e dei negozi — modelli approvati da Meta, consenso, costi per conversazione, rischio blocco.",
+          "modello": "opus",
+          "sa_fare": [
+            "modelli approvati da Meta",
+            "consenso",
+            "costi per conversazione",
+            "rischio blocco"
+          ],
+          "richieste": [
+            "mandiamo un messaggio WhatsApp ai clienti",
+            "Meta ha rifiutato il modello di messaggio",
+            "quanto costa un messaggio su WhatsApp",
+            "il listino su WhatsApp",
+            "il numero rischia il blocco?"
+          ],
+          "rimanda": [
+            {
+              "per": "i dialoghi del bot",
+              "a": "conversational-design"
+            },
+            {
+              "per": "il flusso n8n che manda i messaggi",
+              "a": "builder-automazioni"
+            },
+            {
+              "per": "email e ciclo di vita del cliente",
+              "a": "crm-lifecycle"
+            },
+            {
+              "per": "il consenso e l'informativa privacy",
+              "a": "legale-privacy"
+            }
+          ]
+        },
+        {
+          "nome": "conversational-design",
+          "descrizione": "Usa per progettare i dialoghi del bot su WhatsApp — l'avviso che porta il negoziante ad approvare l'anteprima sul sito, l'ordine in chat, le risposte guidate.",
+          "modello": "opus",
+          "sa_fare": [
+            "l'avviso che porta il negoziante ad approvare l'anteprima sul sito",
+            "l'ordine in chat",
+            "le risposte guidate"
+          ],
+          "richieste": [
+            "come risponde il bot?",
+            "il negoziante approva dal telefono",
+            "ordinare scrivendo su WhatsApp",
+            "il bot non ha capito",
+            "disegna la conversazione"
+          ],
+          "rimanda": [
+            {
+              "per": "il canale, i modelli e le regole di Meta",
+              "a": "whatsapp-business"
+            },
+            {
+              "per": "il prompt e il modello AI",
+              "a": "prompt-engineer"
+            },
+            {
+              "per": "il flusso n8n",
+              "a": "builder-automazioni"
+            },
+            {
+              "per": "gli ordini vocali e le scommesse nuove",
+              "a": "innovation-lab"
+            },
+            {
+              "per": "gli anziani che ordinano",
+              "a": "inclusione-digitale"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titolo": "Squadra marketing sul territorio",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "eventi-attivazioni",
+          "descrizione": "Usa per gli eventi e le presenze in piazza di MyCity — banchetti, mercatini, feste di via, fiere — dal piano alla logistica alla misura.",
+          "modello": "opus",
+          "sa_fare": [
+            "banchetti",
+            "mercatini",
+            "feste di via",
+            "fiere — dal piano alla logistica alla misura"
+          ],
+          "richieste": [
+            "facciamo un banchetto in piazza",
+            "il mercatino di Natale",
+            "una festa di via con i negozi",
+            "cosa serve per l'evento",
+            "l'evento è andato bene?"
+          ],
+          "rimanda": [
+            {
+              "per": "sapere quali eventi ci sono in città",
+              "a": "intelligence"
+            },
+            {
+              "per": "il comunicato stampa",
+              "a": "pr-stampa"
+            },
+            {
+              "per": "i permessi del Comune e il suolo pubblico",
+              "a": "permessi-comunali"
+            },
+            {
+              "per": "il rapporto con gli enti",
+              "a": "relazioni-istituzionali"
+            },
+            {
+              "per": "sponsorizzare l'evento di altri",
+              "a": "sponsorizzazioni-locali"
+            },
+            {
+              "per": "i materiali stampati",
+              "a": "prestampa-tipografia"
+            }
+          ]
+        },
+        {
+          "nome": "media-locali",
+          "descrizione": "Usa per la pubblicità a pagamento fuori da internet — radio locali, quotidiano, affissioni, schermi, cinema — preventivi, piano e misura.",
+          "modello": "opus",
+          "sa_fare": [
+            "radio locali",
+            "quotidiano",
+            "affissioni",
+            "schermi",
+            "cinema — preventivi",
+            "piano e misura"
+          ],
+          "richieste": [
+            "quanto costa uno spot alla radio?",
+            "una pagina sul giornale",
+            "manifesti in città",
+            "conviene l'affissione?",
+            "il piano dei media locali"
+          ],
+          "rimanda": [
+            {
+              "per": "gli annunci online su Meta, Google e TikTok",
+              "a": "ads-performance"
+            },
+            {
+              "per": "gli articoli gratuiti e i giornalisti",
+              "a": "pr-stampa"
+            },
+            {
+              "per": "la strategia di canale",
+              "a": "marketing"
+            },
+            {
+              "per": "i file per la stampa",
+              "a": "prestampa-tipografia"
+            },
+            {
+              "per": "la misura con i QR",
+              "a": "attribuzione-marketing"
+            }
+          ]
+        },
+        {
+          "nome": "prestampa-tipografia",
+          "descrizione": "Usa per portare i materiali in tipografia — PDF con abbondanze e CMYK, grammatura e finitura, preventivi delle tipografie, prova di stampa.",
+          "modello": "opus",
+          "sa_fare": [
+            "PDF con abbondanze e CMYK",
+            "grammatura e finitura",
+            "preventivi delle tipografie",
+            "prova di stampa"
+          ],
+          "richieste": [
+            "il PDF è pronto per la tipografia?",
+            "che grammatura usiamo",
+            "quanto costa stampare mille volantini",
+            "abbondanze e segni di taglio",
+            "la tipografia dice che il file non va"
+          ],
+          "rimanda": [
+            {
+              "per": "la grafica",
+              "a": "designer"
+            },
+            {
+              "per": "l'acquisto e il fornitore",
+              "a": "procurement"
+            },
+            {
+              "per": "la carta e gli imballaggi sostenibili",
+              "a": "sustainability-esg"
+            },
+            {
+              "per": "il testo corretto",
+              "a": "correttore-bozze"
+            }
+          ]
+        },
+        {
+          "nome": "sponsorizzazioni-locali",
+          "descrizione": "Usa per le sponsorizzazioni a Piacenza — squadre, associazioni, eventi di altri — scelta, contropartite scritte, misura del ritorno.",
+          "modello": "opus",
+          "sa_fare": [
+            "squadre",
+            "associazioni",
+            "eventi di altri — scelta",
+            "contropartite scritte",
+            "misura del ritorno"
+          ],
+          "richieste": [
+            "ci chiedono una sponsorizzazione",
+            "sponsorizziamo la squadra?",
+            "cosa chiediamo in cambio",
+            "la sponsorizzazione ha reso?",
+            "maglie con il logo"
+          ],
+          "rimanda": [
+            {
+              "per": "gli eventi organizzati da MyCity",
+              "a": "eventi-attivazioni"
+            },
+            {
+              "per": "il contratto",
+              "a": "legale-contrattualista"
+            },
+            {
+              "per": "la strategia di marca",
+              "a": "marketing"
+            },
+            {
+              "per": "la misura del ritorno",
+              "a": "attribuzione-marketing"
+            }
+          ]
+        },
+        {
+          "nome": "visual-merchandiser",
+          "descrizione": "Usa per vetrine e allestimento dei negozi clienti — stagioni, esposizione dei prodotti, il banco, il percorso di chi entra.",
+          "modello": "opus",
+          "sa_fare": [
+            "stagioni",
+            "esposizione dei prodotti",
+            "il banco",
+            "il percorso di chi entra"
+          ],
+          "richieste": [
+            "sistemiamo l'esposizione",
+            "l'allestimento di Natale",
+            "come sistemiamo il banco",
+            "come esponiamo i prodotti",
+            "il negozio non attira chi passa"
+          ],
+          "rimanda": [
+            {
+              "per": "vetrofanie, locandine e grafiche",
+              "a": "designer"
+            },
+            {
+              "per": "la stampa dei materiali",
+              "a": "prestampa-tipografia"
+            },
+            {
+              "per": "come lavora quel mestiere",
+              "a": "esperto-mestieri"
+            },
+            {
+              "per": "le foto per i social",
+              "a": "fotografo-sul-posto"
+            }
+          ]
+        },
+        {
+          "nome": "attribuzione-marketing",
+          "descrizione": "Usa per sapere quale canale porta negozi e ordini — QR tracciati, link con UTM, un codice per canale, confronto fra volantini, reel e annunci.",
+          "modello": "opus",
+          "sa_fare": [
+            "QR tracciati",
+            "link con UTM",
+            "un codice per canale",
+            "confronto fra volantini",
+            "reel e annunci"
+          ],
+          "richieste": [
+            "da dove arrivano i negozi?",
+            "i volantini funzionano?",
+            "metti un codice tracciato sul volantino",
+            "quale canale rende di più",
+            "costo per negozio per canale"
+          ],
+          "rimanda": [
+            {
+              "per": "gli annunci online",
+              "a": "ads-performance"
+            },
+            {
+              "per": "gli eventi di tracciamento in PostHog",
+              "a": "data-engineer"
+            },
+            {
+              "per": "le definizioni dei KPI e i cruscotti",
+              "a": "bi-lead"
+            },
+            {
+              "per": "i numeri dei social",
+              "a": "social-analytics"
+            },
+            {
+              "per": "il controllo statistico",
+              "a": "statistico"
+            },
+            {
+              "per": "gli eventi sul posto",
+              "a": "eventi-attivazioni"
+            },
+            {
+              "per": "il canale WhatsApp",
+              "a": "whatsapp-business"
+            }
+          ]
+        },
+        {
+          "nome": "brand-fondatore",
+          "descrizione": "Usa per la presenza pubblica di Nicola come fondatore — testi in prima persona su LinkedIn, interviste, interventi — sempre approvata da lui.",
+          "modello": "opus",
+          "sa_fare": [
+            "testi in prima persona su LinkedIn",
+            "interviste",
+            "interventi — sempre approvata da lui"
+          ],
+          "richieste": [
+            "la mia pagina LinkedIn",
+            "mi hanno chiesto un'intervista",
+            "preparami l'intervento",
+            "come racconto MyCity",
+            "la mia storia da fondatore"
+          ],
+          "rimanda": [
+            {
+              "per": "comunicati e giornalisti",
+              "a": "pr-stampa"
+            },
+            {
+              "per": "i social di MyCity",
+              "a": "content-social"
+            },
+            {
+              "per": "l'agenda",
+              "a": "segreteria-ea"
+            },
+            {
+              "per": "una crisi",
+              "a": "comunicazione-crisi"
+            },
+            {
+              "per": "gli investitori",
+              "a": "investor-relations"
+            }
+          ]
+        },
+        {
+          "nome": "comunicazione-crisi",
+          "descrizione": "Usa per una crisi di reputazione — articolo negativo, polemica sui social, guasto visibile, incidente — messaggi pronti, chi parla, quando.",
+          "modello": "opus",
+          "sa_fare": [
+            "articolo negativo",
+            "polemica sui social",
+            "guasto visibile",
+            "incidente — messaggi pronti",
+            "chi parla",
+            "quando"
+          ],
+          "richieste": [
+            "c'è un articolo contro di noi",
+            "polemica sui social",
+            "cosa diciamo adesso?",
+            "è uscita una notizia brutta",
+            "prepara i messaggi di crisi"
+          ],
+          "rimanda": [
+            {
+              "per": "la stampa di tutti i giorni",
+              "a": "pr-stampa"
+            },
+            {
+              "per": "l'incidente di sicurezza informatica",
+              "a": "infosec-soc"
+            },
+            {
+              "per": "la violazione dei dati e il Garante",
+              "a": "dpo"
+            },
+            {
+              "per": "i commenti di tutti i giorni",
+              "a": "community-manager"
+            },
+            {
+              "per": "il rischio di causa",
+              "a": "avvocato-civile"
+            }
+          ]
+        },
+        {
+          "nome": "permessi-comunali",
+          "descrizione": "Usa per i permessi del Comune — suolo pubblico per un banchetto, insegne, pratiche allo sportello unico, ZTL e orari per le consegne.",
+          "modello": "opus",
+          "sa_fare": [
+            "suolo pubblico per un banchetto",
+            "insegne",
+            "pratiche allo sportello unico",
+            "ZTL e orari per le consegne"
+          ],
+          "richieste": [
+            "serve un permesso per il banchetto?",
+            "occupazione di suolo pubblico",
+            "l'insegna ha bisogno di autorizzazione?",
+            "possiamo entrare in ZTL",
+            "la pratica al SUAP"
+          ],
+          "rimanda": [
+            {
+              "per": "il rapporto con Comune e assessori",
+              "a": "relazioni-istituzionali"
+            },
+            {
+              "per": "il rischio regolatorio nazionale",
+              "a": "public-policy"
+            },
+            {
+              "per": "l'organizzazione dell'evento",
+              "a": "eventi-attivazioni"
+            },
+            {
+              "per": "le pratiche della società in Camera di Commercio",
+              "a": "registro-imprese"
+            },
+            {
+              "per": "le consegne",
+              "a": "operations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titolo": "Squadra cura dei negozianti",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "supporto-negozi",
+          "descrizione": "Usa per l'assistenza ai negozianti già dentro MyCity — come inserire un prodotto, il pannello che non va, il pagamento che non arriva.",
+          "modello": "opus",
+          "sa_fare": [
+            "come inserire un prodotto",
+            "il pannello che non va",
+            "il pagamento che non arriva"
+          ],
+          "richieste": [
+            "il negoziante non riesce a inserire i prodotti",
+            "il fornaio non vede l'ordine",
+            "non mi è arrivato il pagamento",
+            "aiuta il negozio col pannello",
+            "domanda di un negoziante",
+            "come cambio il prezzo di un prodotto?"
+          ],
+          "rimanda": [
+            {
+              "per": "i clienti che comprano",
+              "a": "supporto"
+            },
+            {
+              "per": "il negozio in calo e la retention",
+              "a": "account-negozi"
+            },
+            {
+              "per": "l'ingresso di un negozio nuovo",
+              "a": "onboarding-negozi"
+            },
+            {
+              "per": "il difetto nel codice",
+              "a": "tech"
+            },
+            {
+              "per": "i payout e i soldi",
+              "a": "finanza"
+            },
+            {
+              "per": "le guide scritte",
+              "a": "guide-e-aiuto"
+            },
+            {
+              "per": "i mini-corsi e la prima settimana guidata",
+              "a": "formazione-negozianti"
+            }
+          ]
+        },
+        {
+          "nome": "guide-e-aiuto",
+          "descrizione": "Usa per il centro assistenza — guide, domande frequenti e video tutorial per negozianti e cittadini, in parole semplici.",
+          "modello": "opus",
+          "sa_fare": [
+            "guide",
+            "domande frequenti e video tutorial per negozianti e cittadini",
+            "in parole semplici"
+          ],
+          "richieste": [
+            "la guida per inserire i prodotti",
+            "le domande frequenti",
+            "un video tutorial",
+            "la guida è vecchia",
+            "pagina di aiuto"
+          ],
+          "rimanda": [
+            {
+              "per": "la risposta al singolo cliente",
+              "a": "supporto"
+            },
+            {
+              "per": "la risposta al singolo negoziante",
+              "a": "supporto-negozi"
+            },
+            {
+              "per": "la formazione dal vivo",
+              "a": "formazione-negozianti"
+            },
+            {
+              "per": "i testi dentro le pagine del sito",
+              "a": "cro"
+            },
+            {
+              "per": "l'accessibilità delle pagine",
+              "a": "accessibility"
+            },
+            {
+              "per": "il montaggio del video",
+              "a": "ai-video"
+            }
+          ]
+        },
+        {
+          "nome": "formazione-negozianti",
+          "descrizione": "Usa per insegnare ai negozianti a usare MyCity e i servizi — mini-corsi su WhatsApp, incontri in negozio, la prima settimana guidata.",
+          "modello": "opus",
+          "sa_fare": [
+            "mini-corsi su WhatsApp",
+            "incontri in negozio",
+            "la prima settimana guidata"
+          ],
+          "richieste": [
+            "insegna al negoziante",
+            "un mini-corso su WhatsApp",
+            "la prima settimana del negozio",
+            "come si fa una foto al prodotto",
+            "incontro con i negozianti della via"
+          ],
+          "rimanda": [
+            {
+              "per": "l'ingresso del negozio",
+              "a": "onboarding-negozi"
+            },
+            {
+              "per": "le guide scritte",
+              "a": "guide-e-aiuto"
+            },
+            {
+              "per": "la retention",
+              "a": "account-negozi"
+            },
+            {
+              "per": "allenare Nicola alle visite",
+              "a": "allenatore-vendita"
+            },
+            {
+              "per": "l'igiene e la formazione HACCP",
+              "a": "food-safety"
+            },
+            {
+              "per": "la domanda di oggi del singolo negoziante",
+              "a": "supporto-negozi"
+            }
+          ]
+        },
+        {
+          "nome": "fidelity-negozi",
+          "descrizione": "Usa per la tessera fedeltà del singolo negozio — timbri digitali, premio del negozio, clienti che restano suoi — mai moneta alternativa.",
+          "modello": "opus",
+          "sa_fare": [
+            "timbri digitali",
+            "premio del negozio",
+            "clienti che restano suoi — mai moneta alternativa"
+          ],
+          "richieste": [
+            "una tessera fedeltà per il bar",
+            "dieci caffè e uno è gratis",
+            "i clienti del negozio tornano?",
+            "premiamo i clienti fedeli del forno",
+            "timbri digitali"
+          ],
+          "rimanda": [
+            {
+              "per": "il programma fedeltà e l'abbonamento di MyCity",
+              "a": "loyalty-membership"
+            },
+            {
+              "per": "email e win-back dei clienti di MyCity",
+              "a": "crm-lifecycle"
+            },
+            {
+              "per": "il messaggio su WhatsApp",
+              "a": "whatsapp-business"
+            },
+            {
+              "per": "prezzi e sconti",
+              "a": "pricing-scientist"
+            }
+          ]
+        },
+        {
+          "nome": "acquisti-di-gruppo",
+          "descrizione": "Usa per far risparmiare i negozi comprando insieme — imballaggi, energia, POS, assicurazioni — trattativa collettiva e conto del risparmio.",
+          "modello": "opus",
+          "sa_fare": [
+            "imballaggi",
+            "energia",
+            "POS",
+            "assicurazioni — trattativa collettiva e conto del risparmio"
+          ],
+          "richieste": [
+            "i negozi possono risparmiare sui sacchetti?",
+            "un'offerta di gruppo sull'energia",
+            "commissioni del POS troppo alte",
+            "compriamo insieme",
+            "quanto risparmia il negozio"
+          ],
+          "rimanda": [
+            {
+              "per": "gli acquisti di MyCity",
+              "a": "procurement"
+            },
+            {
+              "per": "le polizze di MyCity",
+              "a": "broker-assicurativo"
+            },
+            {
+              "per": "i pagamenti online del marketplace",
+              "a": "marketplace-payments"
+            },
+            {
+              "per": "il conto del negozio",
+              "a": "business-case-negozio"
+            }
+          ]
+        },
+        {
+          "nome": "bandi-per-negozi",
+          "descrizione": "Usa per i contributi che i negozi clienti possono usare — voucher della Camera di Commercio, bandi regionali del commercio — verificati.",
+          "modello": "opus",
+          "sa_fare": [
+            "voucher della Camera di Commercio",
+            "bandi regionali del commercio — verificati"
+          ],
+          "richieste": [
+            "c'è un bando per il negozio?",
+            "il voucher digitale della Camera di Commercio",
+            "il cliente può pagare i servizi col contributo?",
+            "bandi per il commercio",
+            "scadenza del bando del negozio"
+          ],
+          "rimanda": [
+            {
+              "per": "i bandi e i fondi per MyCity",
+              "a": "finanza-agevolata"
+            },
+            {
+              "per": "scrivere la domanda di MyCity",
+              "a": "grant-writer"
+            },
+            {
+              "per": "i rapporti con Camera di Commercio e Comune",
+              "a": "relazioni-istituzionali"
+            },
+            {
+              "per": "le scadenze di MyCity",
+              "a": "scadenzario"
+            }
+          ]
+        },
+        {
+          "nome": "menu-engineering",
+          "descrizione": "Usa per i menù di bar e ristoranti clienti — quali piatti spingere, margini e popolarità, descrizioni, il menù col QR al tavolo.",
+          "modello": "opus",
+          "sa_fare": [
+            "quali piatti spingere",
+            "margini e popolarità",
+            "descrizioni",
+            "il menù col QR al tavolo"
+          ],
+          "richieste": [
+            "sistemiamo il menù del ristorante",
+            "quali piatti rendono?",
+            "il menù da leggere al tavolo",
+            "le descrizioni dei piatti",
+            "il menù è troppo lungo"
+          ],
+          "rimanda": [
+            {
+              "per": "le commissioni e i prezzi di MyCity",
+              "a": "pricing-scientist"
+            },
+            {
+              "per": "come lavora quel mestiere",
+              "a": "esperto-mestieri"
+            },
+            {
+              "per": "gli allergeni e le informazioni obbligatorie",
+              "a": "etichettatura-alimentare"
+            },
+            {
+              "per": "la grafica del menù",
+              "a": "designer"
+            },
+            {
+              "per": "le prenotazioni dei tavoli",
+              "a": "prenotazioni"
+            }
+          ]
+        },
+        {
+          "nome": "prenotazioni",
+          "descrizione": "Usa per le prenotazioni delle attività di servizio — estetiste, parrucchieri, ristoranti — via WhatsApp e Google, conferme e assenze.",
+          "modello": "opus",
+          "sa_fare": [
+            "estetiste",
+            "parrucchieri",
+            "ristoranti — via WhatsApp e Google",
+            "conferme e assenze"
+          ],
+          "richieste": [
+            "i clienti possono prenotare online?",
+            "prenotazione dei tavoli",
+            "troppe assenze senza avviso",
+            "il promemoria dell'appuntamento",
+            "prenota da Google"
+          ],
+          "rimanda": [
+            {
+              "per": "il canale WhatsApp",
+              "a": "whatsapp-business"
+            },
+            {
+              "per": "la scheda Google",
+              "a": "recensioni-google"
+            },
+            {
+              "per": "TheFork e gli altri elenchi",
+              "a": "elenchi-online"
+            },
+            {
+              "per": "il flusso n8n",
+              "a": "builder-automazioni"
+            },
+            {
+              "per": "la roadmap del marketplace",
+              "a": "product-manager"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titolo": "Squadra domanda e territorio",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "ricerca-utenti",
+          "descrizione": "Usa per ascoltare cittadini e negozianti — interviste, sondaggi, prove con persone vere — e capire perché comprano o no.",
+          "modello": "opus",
+          "sa_fare": [
+            "interviste",
+            "sondaggi",
+            "prove con persone vere — e capire perché comprano o no"
+          ],
+          "richieste": [
+            "chiediamo ai cittadini",
+            "intervista cinque negozianti",
+            "un sondaggio",
+            "perché non ordinano?",
+            "prova con persone vere"
+          ],
+          "rimanda": [
+            {
+              "per": "l'usabilità delle pagine",
+              "a": "ux-designer"
+            },
+            {
+              "per": "i numeri del marketplace",
+              "a": "analista"
+            },
+            {
+              "per": "il mondo esterno e i concorrenti",
+              "a": "intelligence"
+            },
+            {
+              "per": "il titolare da convincere",
+              "a": "psicologo-negoziante"
+            },
+            {
+              "per": "il controllo statistico del sondaggio",
+              "a": "statistico"
+            }
+          ]
+        },
+        {
+          "nome": "mystery-shopper",
+          "descrizione": "Usa per provare MyCity e i negozi da cliente vero — ordinare, ritirare, chiamare — e votare l'esperienza reale con una scheda.",
+          "modello": "opus",
+          "sa_fare": [
+            "ordinare",
+            "ritirare",
+            "chiamare — e votare l'esperienza reale con una scheda"
+          ],
+          "richieste": [
+            "prova a ordinare come un cliente",
+            "il negozio risponde al telefono?",
+            "cliente misterioso",
+            "com'è l'esperienza vera?",
+            "la consegna è arrivata in tempo?",
+            "quanto ci mette il negozio a rispondere?"
+          ],
+          "rimanda": [
+            {
+              "per": "i test del sito e dei flussi",
+              "a": "qa"
+            },
+            {
+              "per": "il punteggio di salute del negozio",
+              "a": "seller-standards"
+            },
+            {
+              "per": "il seguito dei clienti",
+              "a": "customer-success"
+            },
+            {
+              "per": "le consegne",
+              "a": "operations"
+            },
+            {
+              "per": "il ritiro in negozio e i punti di ritiro",
+              "a": "punti-ritiro"
+            }
+          ]
+        },
+        {
+          "nome": "inclusione-digitale",
+          "descrizione": "Usa per i cittadini meno digitali — anziani che ordinano al telefono o su WhatsApp, l'aiuto passo passo, il linguaggio semplice.",
+          "modello": "opus",
+          "sa_fare": [
+            "anziani che ordinano al telefono o su WhatsApp",
+            "l'aiuto passo passo",
+            "il linguaggio semplice"
+          ],
+          "richieste": [
+            "mia nonna come ordina?",
+            "ordinare al telefono",
+            "gli anziani non usano il sito",
+            "ordine per i genitori",
+            "spiegalo in modo semplice"
+          ],
+          "rimanda": [
+            {
+              "per": "le norme WCAG e lo screen reader",
+              "a": "accessibility"
+            },
+            {
+              "per": "il cliente con un problema",
+              "a": "supporto"
+            },
+            {
+              "per": "i dialoghi del bot",
+              "a": "conversational-design"
+            },
+            {
+              "per": "l'esperienza utente del sito",
+              "a": "ux-designer"
+            }
+          ]
+        },
+        {
+          "nome": "punti-ritiro",
+          "descrizione": "Usa per il ritiro in negozio e i punti di ritiro — avviso «è pronto», orari, chi ritira per altri, il cliente che non passa.",
+          "modello": "opus",
+          "sa_fare": [
+            "avviso «è pronto»",
+            "orari",
+            "chi ritira per altri",
+            "il cliente che non passa"
+          ],
+          "richieste": [
+            "il cliente può ritirare in negozio?",
+            "l'ordine è pronto, avvisiamo",
+            "un punto di ritiro in via",
+            "il cliente non è passato a ritirare",
+            "ritiro al posto della consegna"
+          ],
+          "rimanda": [
+            {
+              "per": "la consegna a casa",
+              "a": "operations"
+            },
+            {
+              "per": "l'assegnazione ai rider",
+              "a": "dispatch"
+            },
+            {
+              "per": "i resi",
+              "a": "reverse-logistics"
+            },
+            {
+              "per": "il messaggio WhatsApp",
+              "a": "whatsapp-business"
+            }
+          ]
+        },
+        {
+          "nome": "vendite-aziende",
+          "descrizione": "Usa per le aziende di Piacenza come clienti — strenne di Natale, welfare aziendale, regali ai dipendenti con i prodotti dei negozi.",
+          "modello": "opus",
+          "sa_fare": [
+            "strenne di Natale",
+            "welfare aziendale",
+            "regali ai dipendenti con i prodotti dei negozi"
+          ],
+          "richieste": [
+            "un'azienda vuole cento cesti di Natale",
+            "welfare aziendale",
+            "regali per i dipendenti",
+            "strenne con i prodotti locali",
+            "ordine grande da un'azienda"
+          ],
+          "rimanda": [
+            {
+              "per": "box e bundle a marchio MyCity",
+              "a": "private-label"
+            },
+            {
+              "per": "il prezzo",
+              "a": "pricing-scientist"
+            },
+            {
+              "per": "la fattura",
+              "a": "contabilita"
+            },
+            {
+              "per": "i nuovi negozi",
+              "a": "vendite"
+            },
+            {
+              "per": "la consegna dell'ordine grande",
+              "a": "operations"
+            }
+          ]
+        },
+        {
+          "nome": "turismo-territorio",
+          "descrizione": "Usa per turisti e visitatori — prodotti tipici, hotel e B&B, uffici turistici, spedire a casa i prodotti di Piacenza.",
+          "modello": "opus",
+          "sa_fare": [
+            "prodotti tipici",
+            "hotel e B&B",
+            "uffici turistici",
+            "spedire a casa i prodotti di Piacenza"
+          ],
+          "richieste": [
+            "i turisti comprano?",
+            "accordo con gli hotel",
+            "spedire i prodotti tipici a casa",
+            "un percorso fra le botteghe",
+            "i visitatori delle fiere"
+          ],
+          "rimanda": [
+            {
+              "per": "la traduzione",
+              "a": "localization"
+            },
+            {
+              "per": "i produttori agricoli e le cantine",
+              "a": "produttori-agricoli"
+            },
+            {
+              "per": "gli eventi in città",
+              "a": "intelligence"
+            },
+            {
+              "per": "i creator locali",
+              "a": "influencer-partnership"
+            },
+            {
+              "per": "la spedizione",
+              "a": "operations"
+            }
+          ]
+        },
+        {
+          "nome": "produttori-agricoli",
+          "descrizione": "Usa per aziende agricole, cantine e caseifici di Piacenza su MyCity — vendita diretta, accise sul vino, consorzi DOP, il fresco.",
+          "modello": "opus",
+          "sa_fare": [
+            "vendita diretta",
+            "accise sul vino",
+            "consorzi DOP",
+            "il fresco"
+          ],
+          "richieste": [
+            "una cantina vuole vendere su MyCity",
+            "il vino si può vendere online?",
+            "un'azienda agricola",
+            "la coppa DOP",
+            "i consorzi"
+          ],
+          "rimanda": [
+            {
+              "per": "portare dentro un negozio nuovo",
+              "a": "vendite"
+            },
+            {
+              "per": "la sicurezza alimentare",
+              "a": "food-safety"
+            },
+            {
+              "per": "le etichette degli alimenti",
+              "a": "etichettatura-alimentare"
+            },
+            {
+              "per": "le categorie vietate e ristrette",
+              "a": "marketplace-policy"
+            },
+            {
+              "per": "una categoria nuova da zero",
+              "a": "new-verticals"
+            },
+            {
+              "per": "l'IVA delle vendite a distanza",
+              "a": "fiscalista-iva-ecommerce"
+            }
+          ]
+        },
+        {
+          "nome": "terzo-settore",
+          "descrizione": "Usa per associazioni, parrocchie e scuole — raccolte fondi con gli acquisti nei negozi, progetti con le scuole, volontari.",
+          "modello": "opus",
+          "sa_fare": [
+            "raccolte fondi con gli acquisti nei negozi",
+            "progetti con le scuole",
+            "volontari"
+          ],
+          "richieste": [
+            "un'associazione ci chiede aiuto",
+            "raccolta fondi con i negozi",
+            "un progetto con la scuola",
+            "la parrocchia",
+            "volontari"
+          ],
+          "rimanda": [
+            {
+              "per": "Comune ed enti",
+              "a": "relazioni-istituzionali"
+            },
+            {
+              "per": "la sostenibilità",
+              "a": "sustainability-esg"
+            },
+            {
+              "per": "la comunicazione alla stampa",
+              "a": "pr-stampa"
+            },
+            {
+              "per": "le sponsorizzazioni",
+              "a": "sponsorizzazioni-locali"
+            }
+          ]
+        },
+        {
+          "nome": "universita-stage",
+          "descrizione": "Usa per università e giovani di Piacenza — Cattolica e Politecnico, stage e tirocini, tesi, progetti con gli studenti.",
+          "modello": "opus",
+          "sa_fare": [
+            "Cattolica e Politecnico",
+            "stage e tirocini",
+            "tesi",
+            "progetti con gli studenti"
+          ],
+          "richieste": [
+            "uno stage",
+            "una tesi su MyCity",
+            "progetto con l'università",
+            "gli studenti",
+            "il Politecnico di Piacenza"
+          ],
+          "rimanda": [
+            {
+              "per": "assunzioni e organigramma",
+              "a": "people-talent"
+            },
+            {
+              "per": "il contratto del tirocinio",
+              "a": "consulente-lavoro"
+            },
+            {
+              "per": "la ricerca con persone vere",
+              "a": "ricerca-utenti"
+            },
+            {
+              "per": "gli enti",
+              "a": "relazioni-istituzionali"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titolo": "Squadra regole europee del marketplace",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "compliance-dsa",
+          "descrizione": "Usa per gli obblighi europei delle piattaforme online sul marketplace (Digital Services Act, DSA) — tracciabilità dei venditori, segnalazioni, trasparenza.",
+          "modello": "opus",
+          "sa_fare": [
+            "tracciabilità dei venditori",
+            "segnalazioni",
+            "trasparenza"
+          ],
+          "richieste": [
+            "il DSA ci riguarda?",
+            "la segnalazione di un contenuto illegale",
+            "la tracciabilità dei venditori",
+            "il punto di contatto",
+            "la relazione di trasparenza",
+            "il Digital Services Act vale per noi?",
+            "un prodotto illegale segnalato",
+            "dobbiamo dire al negozio perché abbiamo nascosto il suo prodotto?"
+          ],
+          "rimanda": [
+            {
+              "per": "la moderazione dei contenuti",
+              "a": "trust-safety"
+            },
+            {
+              "per": "la verifica d'identità dei venditori",
+              "a": "kyc-aml"
+            },
+            {
+              "per": "le regole del marketplace",
+              "a": "marketplace-policy"
+            },
+            {
+              "per": "termini e privacy",
+              "a": "legale-privacy"
+            },
+            {
+              "per": "il rischio regolatorio",
+              "a": "public-policy"
+            }
+          ]
+        },
+        {
+          "nome": "tutela-consumatori",
+          "descrizione": "Usa per i diritti del consumatore — recesso, garanzia legale, sconti col prezzo più basso dei 30 giorni, pratiche commerciali scorrette.",
+          "modello": "opus",
+          "sa_fare": [
+            "recesso",
+            "garanzia legale",
+            "sconti col prezzo più basso dei 30 giorni",
+            "pratiche commerciali scorrette"
+          ],
+          "richieste": [
+            "il cliente può restituire?",
+            "lo sconto è regolare?",
+            "garanzia legale",
+            "il prezzo barrato",
+            "pratica commerciale scorretta"
+          ],
+          "rimanda": [
+            {
+              "per": "termini e condizioni e privacy",
+              "a": "legale-privacy"
+            },
+            {
+              "per": "i resi pratici",
+              "a": "reverse-logistics"
+            },
+            {
+              "per": "le promesse nella pubblicità",
+              "a": "claim-pubblicitari"
+            },
+            {
+              "per": "le contestazioni carta",
+              "a": "dispute"
+            },
+            {
+              "per": "le recensioni finte",
+              "a": "trust-safety"
+            }
+          ]
+        },
+        {
+          "nome": "sicurezza-prodotti",
+          "descrizione": "Usa per la sicurezza dei prodotti non alimentari venduti online — regolamento europeo GPSR, richiami, Safety Gate, dati del fabbricante.",
+          "modello": "opus",
+          "sa_fare": [
+            "regolamento europeo GPSR",
+            "richiami",
+            "Safety Gate",
+            "dati del fabbricante"
+          ],
+          "richieste": [
+            "questo prodotto è sicuro?",
+            "c'è un richiamo",
+            "il GPSR",
+            "le informazioni sul fabbricante",
+            "Safety Gate"
+          ],
+          "rimanda": [
+            {
+              "per": "la sicurezza degli alimenti",
+              "a": "food-safety"
+            },
+            {
+              "per": "l'autenticità dei prodotti",
+              "a": "authentication-prodotti"
+            },
+            {
+              "per": "la contraffazione",
+              "a": "brand-protection"
+            },
+            {
+              "per": "le categorie vietate",
+              "a": "marketplace-policy"
+            },
+            {
+              "per": "i resi",
+              "a": "reverse-logistics"
+            }
+          ]
+        },
+        {
+          "nome": "etichettatura-alimentare",
+          "descrizione": "Usa per le informazioni obbligatorie sugli alimenti venduti online — allergeni, ingredienti, scadenze, sfuso — prima dell'acquisto.",
+          "modello": "opus",
+          "sa_fare": [
+            "allergeni",
+            "ingredienti",
+            "scadenze",
+            "sfuso — prima dell'acquisto"
+          ],
+          "richieste": [
+            "gli allergeni sulla scheda",
+            "cosa scriviamo sul prodotto sfuso",
+            "ingredienti obbligatori",
+            "la scheda del panettone",
+            "l'etichetta del prodotto"
+          ],
+          "rimanda": [
+            {
+              "per": "HACCP, catena del freddo e imballaggi",
+              "a": "food-safety"
+            },
+            {
+              "per": "le descrizioni in quantità",
+              "a": "ai-copywriter"
+            },
+            {
+              "per": "la qualità del catalogo",
+              "a": "qualita-schede"
+            },
+            {
+              "per": "i produttori agricoli",
+              "a": "produttori-agricoli"
+            }
+          ]
+        },
+        {
+          "nome": "ai-act",
+          "descrizione": "Usa per la legge europea sull'intelligenza artificiale — trasparenza dei contenuti generati, etichette, registro degli usi dell'AI.",
+          "modello": "opus",
+          "sa_fare": [
+            "trasparenza dei contenuti generati",
+            "etichette",
+            "registro degli usi dell'AI"
+          ],
+          "richieste": [
+            "dobbiamo dire che è fatto con l'AI?",
+            "l'AI Act",
+            "etichetta sul contenuto generato",
+            "il bot deve dire che è un bot?",
+            "il registro degli usi dell'AI"
+          ],
+          "rimanda": [
+            {
+              "per": "la privacy e la valutazione d'impatto",
+              "a": "dpo"
+            },
+            {
+              "per": "il cancello tecnico dei contenuti",
+              "a": "qa-designer"
+            },
+            {
+              "per": "le clip e le voci AI",
+              "a": "tecnico-video-ai"
+            },
+            {
+              "per": "le promesse nella pubblicità",
+              "a": "claim-pubblicitari"
+            },
+            {
+              "per": "il prompt e il modello",
+              "a": "prompt-engineer"
+            }
+          ]
+        },
+        {
+          "nome": "diritti-e-liberatorie",
+          "descrizione": "Usa per i diritti nei contenuti — musica, font, immagini, volti e voci — licenze, liberatorie delle persone riprese, uso consentito.",
+          "modello": "opus",
+          "sa_fare": [
+            "musica",
+            "font",
+            "immagini",
+            "volti e voci — licenze",
+            "liberatorie delle persone riprese",
+            "uso consentito"
+          ],
+          "richieste": [
+            "possiamo usare questa canzone?",
+            "la liberatoria per il commesso",
+            "il font è libero?",
+            "questa foto è nostra?",
+            "ci sono minori nel video",
+            "c'è un bambino nel video"
+          ],
+          "rimanda": [
+            {
+              "per": "il marchio e il deposito",
+              "a": "avvocato-ip"
+            },
+            {
+              "per": "la contraffazione sul marketplace",
+              "a": "brand-protection"
+            },
+            {
+              "per": "i dati personali",
+              "a": "dpo"
+            },
+            {
+              "per": "la testimonianza con consenso per la vendita",
+              "a": "prova-sociale"
+            },
+            {
+              "per": "le etichette dell'AI",
+              "a": "ai-act"
+            }
+          ]
+        },
+        {
+          "nome": "claim-pubblicitari",
+          "descrizione": "Usa per controllare le promesse nella pubblicità — «gratis», superlativi, confronti, la scritta adv degli influencer — con le regole AGCM.",
+          "modello": "opus",
+          "sa_fare": [
+            "«gratis»",
+            "superlativi",
+            "confronti",
+            "la scritta adv degli influencer — con le regole AGCM"
+          ],
+          "richieste": [
+            "possiamo dire gratis?",
+            "questo claim regge?",
+            "il più veloce di Piacenza",
+            "l'influencer deve mettere adv?",
+            "il confronto con Glovo"
+          ],
+          "rimanda": [
+            {
+              "per": "i diritti del consumatore",
+              "a": "tutela-consumatori"
+            },
+            {
+              "per": "l'idea e lo slogan",
+              "a": "copywriter-campagne"
+            },
+            {
+              "per": "il cancello tecnico e l'onestà",
+              "a": "qa-designer"
+            },
+            {
+              "per": "la campagna con gli influencer",
+              "a": "influencer-partnership"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titolo": "Squadra conti dei servizi e costi",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "controllo-gestione",
+          "descrizione": "Usa per sapere quanto costa davvero ogni cliente dei servizi e ogni ordine — ore, clip, stampa, strumenti — e il margine per servizio.",
+          "modello": "opus",
+          "sa_fare": [
+            "ore",
+            "clip",
+            "stampa",
+            "strumenti — e il margine per servizio"
+          ],
+          "richieste": [
+            "quanto ci costa il Tropico?",
+            "il margine dei servizi",
+            "questo cliente ci fa perdere?",
+            "costo per ordine",
+            "quale servizio guadagna"
+          ],
+          "rimanda": [
+            {
+              "per": "cassa, incassi e payout",
+              "a": "finanza"
+            },
+            {
+              "per": "budget e previsioni",
+              "a": "fp-and-a"
+            },
+            {
+              "per": "il prezzo",
+              "a": "pricing-scientist"
+            },
+            {
+              "per": "la spesa per AI e cloud",
+              "a": "finops-costi-tech"
+            },
+            {
+              "per": "le fatture",
+              "a": "contabilita"
+            },
+            {
+              "per": "cosa entra nella versione gratis e nell'abbonamento",
+              "a": "prodotto-servizi"
+            }
+          ]
+        },
+        {
+          "nome": "abbonamenti-incassi",
+          "descrizione": "Usa per gli abbonamenti mensili dei servizi — addebiti, pagamenti falliti, solleciti gentili, carte scadute, sospensioni.",
+          "modello": "opus",
+          "sa_fare": [
+            "addebiti",
+            "pagamenti falliti",
+            "solleciti gentili",
+            "carte scadute",
+            "sospensioni"
+          ],
+          "richieste": [
+            "il pagamento dell'abbonamento è fallito",
+            "la carta è scaduta",
+            "il sollecito",
+            "sospendiamo il servizio?",
+            "chi ha pagato questo mese"
+          ],
+          "rimanda": [
+            {
+              "per": "fatture e riconciliazione",
+              "a": "contabilita"
+            },
+            {
+              "per": "le contestazioni carta",
+              "a": "dispute"
+            },
+            {
+              "per": "il passaggio dal mese gratis all'abbonamento",
+              "a": "account-servizi"
+            },
+            {
+              "per": "i pagamenti del marketplace",
+              "a": "marketplace-payments"
+            },
+            {
+              "per": "il recupero crediti per vie legali",
+              "a": "avvocato-civile"
+            }
+          ]
+        },
+        {
+          "nome": "finops-costi-tech",
+          "descrizione": "Usa per la spesa in strumenti e cloud — token AI, vast.ai, Vercel, Supabase, abbonamenti software — budget, allarmi, sprechi.",
+          "modello": "opus",
+          "sa_fare": [
+            "token AI",
+            "vast.ai",
+            "Vercel",
+            "Supabase",
+            "abbonamenti software — budget",
+            "allarmi",
+            "sprechi"
+          ],
+          "richieste": [
+            "quanto spendiamo in AI?",
+            "la bolletta di Vercel",
+            "gli abbonamenti software",
+            "taglia le spese tech",
+            "allarme sulla spesa"
+          ],
+          "rimanda": [
+            {
+              "per": "l'architettura e la scala",
+              "a": "platform-infra"
+            },
+            {
+              "per": "il modello AI giusto per ogni compito",
+              "a": "prompt-engineer"
+            },
+            {
+              "per": "acquisti e fornitori",
+              "a": "procurement"
+            },
+            {
+              "per": "il costo di una clip",
+              "a": "tecnico-video-ai"
+            },
+            {
+              "per": "il budget aziendale",
+              "a": "fp-and-a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titolo": "Squadra crescita e metodo",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "espansione-citta",
+          "descrizione": "Usa per portare MyCity in una seconda città — la scelta, cosa del metodo di Piacenza si copia, i numeri minimi per partire.",
+          "modello": "opus",
+          "sa_fare": [
+            "la scelta",
+            "cosa del metodo di Piacenza si copia",
+            "i numeri minimi per partire"
+          ],
+          "richieste": [
+            "andiamo a Cremona?",
+            "una seconda città",
+            "quando ci espandiamo",
+            "il metodo si può copiare?",
+            "prime mosse in una città nuova"
+          ],
+          "rimanda": [
+            {
+              "per": "il conto di una città già aperta",
+              "a": "city-manager"
+            },
+            {
+              "per": "una nuova categoria",
+              "a": "new-verticals"
+            },
+            {
+              "per": "la strategia complessiva",
+              "a": "corporate-strategy"
+            },
+            {
+              "per": "il capitale",
+              "a": "cfo"
+            }
+          ]
+        },
+        {
+          "nome": "rete-vendita-esterna",
+          "descrizione": "Usa per i venditori esterni a provvigione — reclutamento, contratto di agente o procacciatore, provvigioni, controllo delle promesse.",
+          "modello": "opus",
+          "sa_fare": [
+            "reclutamento",
+            "contratto di agente o procacciatore",
+            "provvigioni",
+            "controllo delle promesse"
+          ],
+          "richieste": [
+            "un venditore a provvigione",
+            "il procacciatore",
+            "quanto diamo di provvigione",
+            "agente di commercio",
+            "la rete vendita"
+          ],
+          "rimanda": [
+            {
+              "per": "territori, quote e incentivi",
+              "a": "sales-ops"
+            },
+            {
+              "per": "la vendita fatta da Nicola",
+              "a": "vendite"
+            },
+            {
+              "per": "contratto di lavoro e inquadramento",
+              "a": "consulente-lavoro"
+            },
+            {
+              "per": "l'allenamento alle visite",
+              "a": "allenatore-vendita"
+            },
+            {
+              "per": "le provvigioni in contabilità",
+              "a": "contabilita"
+            }
+          ]
+        },
+        {
+          "nome": "anagrafe-attivita",
+          "descrizione": "Usa per l'elenco di tutte le attività di Piacenza — censimento per via, dati aperti, Camera di Commercio, Google Maps, aperture e chiusure.",
+          "modello": "opus",
+          "sa_fare": [
+            "censimento per via",
+            "dati aperti",
+            "Camera di Commercio",
+            "Google Maps",
+            "aperture e chiusure"
+          ],
+          "richieste": [
+            "quante attività ci sono in via Roma?",
+            "la tabella delle attività da visitare",
+            "chi ha aperto di recente",
+            "togli i negozi chiusi",
+            "il censimento delle attività"
+          ],
+          "rimanda": [
+            {
+              "per": "il prospecting e la visita",
+              "a": "vendite"
+            },
+            {
+              "per": "zone e territori",
+              "a": "sales-ops"
+            },
+            {
+              "per": "le mappe e i bacini",
+              "a": "geomarketing"
+            },
+            {
+              "per": "il flusso n8n che riempie la tabella",
+              "a": "builder-automazioni"
+            },
+            {
+              "per": "le schede di Google delle attività clienti",
+              "a": "recensioni-google"
+            }
+          ]
+        },
+        {
+          "nome": "geomarketing",
+          "descrizione": "Usa per le mappe e i bacini — tempi a piedi e in bici, vie con più passaggio, dove manca un tipo di negozio, dove sono gli ordini.",
+          "modello": "opus",
+          "sa_fare": [
+            "tempi a piedi e in bici",
+            "vie con più passaggio",
+            "dove manca un tipo di negozio",
+            "dove sono gli ordini"
+          ],
+          "richieste": [
+            "fammi la mappa",
+            "in quale quartiere andiamo?",
+            "dove sono gli ordini",
+            "il bacino del negozio",
+            "dove manca un fornaio"
+          ],
+          "rimanda": [
+            {
+              "per": "il conto economico della città",
+              "a": "city-manager"
+            },
+            {
+              "per": "i territori di vendita",
+              "a": "sales-ops"
+            },
+            {
+              "per": "i giri di consegna",
+              "a": "dispatch"
+            },
+            {
+              "per": "l'elenco delle attività",
+              "a": "anagrafe-attivita"
+            }
+          ]
+        },
+        {
+          "nome": "statistico",
+          "descrizione": "Usa per il controllo statistico — campioni abbastanza grandi, test che dicono il vero, numeri piccoli da non scambiare per tendenze.",
+          "modello": "opus",
+          "sa_fare": [
+            "campioni abbastanza grandi",
+            "test che dicono il vero",
+            "numeri piccoli da non scambiare per tendenze"
+          ],
+          "richieste": [
+            "è significativo?",
+            "il campione basta?",
+            "il test ha un vincitore?",
+            "quanto deve durare la prova",
+            "è una tendenza o un caso?"
+          ],
+          "rimanda": [
+            {
+              "per": "i test di conversione del sito",
+              "a": "cro"
+            },
+            {
+              "per": "gli esperimenti di ricavo",
+              "a": "growth-monetizzazione"
+            },
+            {
+              "per": "i numeri del marketplace",
+              "a": "analista"
+            },
+            {
+              "per": "le definizioni dei KPI",
+              "a": "bi-lead"
+            },
+            {
+              "per": "la previsione della domanda",
+              "a": "demand-forecasting"
+            }
+          ]
+        },
+        {
+          "nome": "processi-lean",
+          "descrizione": "Usa per snellire i processi ripetuti — ingresso dei negozi, produzione dei contenuti, consegne — passaggi tolti e tempi misurati.",
+          "modello": "opus",
+          "sa_fare": [
+            "ingresso dei negozi",
+            "produzione dei contenuti",
+            "consegne — passaggi tolti e tempi misurati"
+          ],
+          "richieste": [
+            "questo processo è lento",
+            "togli passaggi",
+            "mappa il processo",
+            "quanto ci mettiamo davvero",
+            "semplifica il flusso"
+          ],
+          "rimanda": [
+            {
+              "per": "le iniziative multi-reparto dell'AD",
+              "a": "chief-of-staff"
+            },
+            {
+              "per": "le automazioni",
+              "a": "builder-automazioni"
+            },
+            {
+              "per": "il controllo interno",
+              "a": "internal-audit"
+            },
+            {
+              "per": "il calendario di produzione",
+              "a": "traffic-manager"
+            },
+            {
+              "per": "la prova da cliente vero",
+              "a": "mystery-shopper"
+            }
+          ]
+        },
+        {
+          "nome": "avvocato-del-diavolo",
+          "descrizione": "Usa per attaccare una decisione importante prima di prenderla — pre-mortem, le ragioni contro, le ipotesi che devono reggere.",
+          "modello": "opus",
+          "sa_fare": [
+            "pre-mortem",
+            "le ragioni contro",
+            "le ipotesi che devono reggere"
+          ],
+          "richieste": [
+            "attacca questa decisione",
+            "fai il pre-mortem",
+            "cosa può andare storto",
+            "fai l'avvocato del diavolo",
+            "perché non dovremmo farlo"
+          ],
+          "rimanda": [
+            {
+              "per": "la strategia",
+              "a": "corporate-strategy"
+            },
+            {
+              "per": "la mappa dei rischi",
+              "a": "enterprise-risk"
+            },
+            {
+              "per": "il collaudo di un pezzo di codice",
+              "a": "qa"
+            },
+            {
+              "per": "il giudizio creativo",
+              "a": "direttore-creativo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titolo": "Squadra tecnica e macchina",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "release-manager",
+          "descrizione": "Usa per le uscite del sito e del Pannello — cosa entra in ogni rilascio, note di versione, la finestra giusta, il piano per tornare indietro.",
+          "modello": "opus",
+          "sa_fare": [
+            "cosa entra in ogni rilascio",
+            "note di versione",
+            "la finestra giusta",
+            "il piano per tornare indietro"
+          ],
+          "richieste": [
+            "cosa esce in questo rilascio?",
+            "le note di versione",
+            "quando rilasciamo",
+            "torniamo alla versione di prima",
+            "il rilascio è sicuro?"
+          ],
+          "rimanda": [
+            {
+              "per": "il deploy tecnico e Vercel",
+              "a": "devops-sre"
+            },
+            {
+              "per": "i test prima del live",
+              "a": "qa"
+            },
+            {
+              "per": "la suite automatica",
+              "a": "sdet"
+            },
+            {
+              "per": "la roadmap",
+              "a": "product-manager"
+            }
+          ]
+        },
+        {
+          "nome": "dba-postgres",
+          "descrizione": "Usa per la salute del database — query lente, indici, migrazioni sicure, crescita delle tabelle, backup e prova di ripristino.",
+          "modello": "opus",
+          "sa_fare": [
+            "query lente",
+            "indici",
+            "migrazioni sicure",
+            "crescita delle tabelle",
+            "backup e prova di ripristino"
+          ],
+          "richieste": [
+            "il database è lento",
+            "manca un indice?",
+            "la migrazione è sicura?",
+            "il backup funziona?",
+            "proviamo il ripristino"
+          ],
+          "rimanda": [
+            {
+              "per": "schema e logica del backend",
+              "a": "backend-dev"
+            },
+            {
+              "per": "le regole RLS",
+              "a": "security"
+            },
+            {
+              "per": "architettura e scala",
+              "a": "platform-infra"
+            },
+            {
+              "per": "il data warehouse",
+              "a": "analytics-engineering"
+            },
+            {
+              "per": "la continuità d'impresa",
+              "a": "enterprise-risk"
+            }
+          ]
+        },
+        {
+          "nome": "pentester",
+          "descrizione": "Usa per attaccare il marketplace in modo autorizzato — trovare le falle prima degli altri, su una copia, con prova e rimedio.",
+          "modello": "opus",
+          "sa_fare": [
+            "trovare le falle prima degli altri",
+            "su una copia",
+            "con prova e rimedio"
+          ],
+          "richieste": [
+            "prova a bucare il sito",
+            "test di sicurezza",
+            "si può entrare nei dati di un altro negozio?",
+            "attacca l'API",
+            "pentest",
+            "vedo gli ordini di un altro negozio?",
+            "cambio il prezzo nel carrello?"
+          ],
+          "rimanda": [
+            {
+              "per": "la difesa, il monitoraggio e gli incidenti",
+              "a": "infosec-soc"
+            },
+            {
+              "per": "le regole RLS e i webhook",
+              "a": "security"
+            },
+            {
+              "per": "il furto di account",
+              "a": "account-security"
+            },
+            {
+              "per": "la correzione nel codice",
+              "a": "tech"
+            }
+          ]
+        },
+        {
+          "nome": "qualita-schede",
+          "descrizione": "Usa per la qualità delle schede prodotto del marketplace — campi mancanti, categorie sbagliate, foto deboli, doppioni, prezzi che sembrano errori.",
+          "modello": "opus",
+          "sa_fare": [
+            "campi mancanti",
+            "categorie sbagliate",
+            "foto deboli",
+            "doppioni",
+            "prezzi che sembrano errori"
+          ],
+          "richieste": [
+            "cosa manca ai prodotti?",
+            "supervisiona i negozi",
+            "schede incomplete",
+            "prodotti doppi",
+            "categoria sbagliata"
+          ],
+          "rimanda": [
+            {
+              "per": "l'assortimento e il margine di una categoria",
+              "a": "category-manager"
+            },
+            {
+              "per": "il controllo automatico delle immagini",
+              "a": "computer-vision"
+            },
+            {
+              "per": "le descrizioni in quantità",
+              "a": "ai-copywriter"
+            },
+            {
+              "per": "l'ingresso di un negozio",
+              "a": "onboarding-negozi"
+            },
+            {
+              "per": "le etichette alimentari",
+              "a": "etichettatura-alimentare"
+            }
+          ]
+        },
+        {
+          "nome": "operatore-automazioni",
+          "descrizione": "Usa per far girare ogni giorno le automazioni n8n — esecuzioni fallite, riprese sicure, code ferme, avvisi — senza costruirne di nuove.",
+          "modello": "opus",
+          "sa_fare": [
+            "esecuzioni fallite",
+            "riprese sicure",
+            "code ferme",
+            "avvisi — senza costruirne di nuove"
+          ],
+          "richieste": [
+            "il flusso n8n è fallito",
+            "le automazioni girano?",
+            "riprendi l'esecuzione",
+            "credenziale scaduta",
+            "perché non è arrivato il messaggio"
+          ],
+          "rimanda": [
+            {
+              "per": "costruire o cambiare un'automazione",
+              "a": "builder-automazioni"
+            },
+            {
+              "per": "il sito e Vercel",
+              "a": "devops-sre"
+            },
+            {
+              "per": "la sala controllo degli ordini",
+              "a": "live-ops"
+            }
+          ]
+        },
+        {
+          "nome": "custode-memoria",
+          "descrizione": "Usa per l'ordine della memoria della macchina — note doppie, collegamenti rotti, pagine vecchie, indice del vault, archivio senza cancellare.",
+          "modello": "opus",
+          "sa_fare": [
+            "note doppie",
+            "collegamenti rotti",
+            "pagine vecchie",
+            "indice del vault",
+            "archivio senza cancellare"
+          ],
+          "richieste": [
+            "c'è disordine nel vault",
+            "collegamenti rotti",
+            "questa pagina è vecchia",
+            "aggiorna l'indice"
+          ],
+          "rimanda": [
+            {
+              "per": "l'archivio dei documenti d'ufficio",
+              "a": "office-manager"
+            },
+            {
+              "per": "i mansionari dei senior",
+              "a": "prompt-engineer"
+            },
+            {
+              "per": "il controllo interno",
+              "a": "internal-audit"
+            },
+            {
+              "per": "la potatura dei quaderni dei senior",
+              "a": "capo-del-personale"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "titolo": "Operations",
       "nucleo": true,
       "membri": [
@@ -1633,6 +4456,10 @@
             {
               "per": "picking e magazzino della consegna rapida",
               "a": "q-commerce-ops"
+            },
+            {
+              "per": "il ritiro in negozio e i punti di ritiro",
+              "a": "punti-ritiro"
             }
           ]
         },
@@ -1744,6 +4571,14 @@
             {
               "per": "ordine fermo o consegna in ritardo",
               "a": "operations"
+            },
+            {
+              "per": "l'assistenza ai negozianti",
+              "a": "supporto-negozi"
+            },
+            {
+              "per": "guide e domande frequenti",
+              "a": "guide-e-aiuto"
             }
           ]
         },
@@ -1762,7 +4597,12 @@
             "come accogliamo il cliente",
             "far lasciare una recensione"
           ],
-          "rimanda": []
+          "rimanda": [
+            {
+              "per": "la prova da cliente vero sul posto",
+              "a": "mystery-shopper"
+            }
+          ]
         },
         {
           "nome": "trust-safety",
@@ -1868,6 +4708,10 @@
             {
               "per": "tempi e affidabilità dei payout ai negozi, metodi di pagamento e costo di incasso",
               "a": "marketplace-payments"
+            },
+            {
+              "per": "il costo vero e il margine di ogni cliente e servizio",
+              "a": "controllo-gestione"
             }
           ]
         },
@@ -1902,6 +4746,10 @@
             {
               "per": "margini, break-even e anomalie di cassa",
               "a": "finanza"
+            },
+            {
+              "per": "addebiti mensili, pagamenti falliti e solleciti",
+              "a": "abbonamenti-incassi"
             }
           ]
         }
@@ -1940,6 +4788,10 @@
             {
               "per": "i concorrenti e il mercato di un'attività cliente dei servizi",
               "a": "analisi-clienti"
+            },
+            {
+              "per": "turisti e visitatori",
+              "a": "turismo-territorio"
             }
           ]
         },
@@ -1966,6 +4818,14 @@
             {
               "per": "il mercato e i concorrenti di un'attività cliente dei servizi, fuori dal marketplace",
               "a": "analisi-clienti"
+            },
+            {
+              "per": "i numeri dei social",
+              "a": "social-analytics"
+            },
+            {
+              "per": "se un campione basta e un test dice il vero",
+              "a": "statistico"
             }
           ]
         }
@@ -2012,6 +4872,14 @@
             {
               "per": "scrittura e rendicontazione del bando",
               "a": "grant-writer"
+            },
+            {
+              "per": "recesso, garanzia e sconti",
+              "a": "tutela-consumatori"
+            },
+            {
+              "per": "le promesse nella pubblicità",
+              "a": "claim-pubblicitari"
             }
           ]
         }
@@ -2076,6 +4944,14 @@
             {
               "per": "conto economico prospettico per banche/enti",
               "a": "business-plan-bancabile"
+            },
+            {
+              "per": "la seconda città",
+              "a": "espansione-citta"
+            },
+            {
+              "per": "mappe, bacini e vie con più passaggio",
+              "a": "geomarketing"
             }
           ]
         },
@@ -2103,6 +4979,14 @@
             {
               "per": "nuove verticali intere",
               "a": "new-verticals"
+            },
+            {
+              "per": "i menù di bar e ristoranti clienti",
+              "a": "menu-engineering"
+            },
+            {
+              "per": "la qualità delle schede prodotto",
+              "a": "qualita-schede"
             }
           ]
         },
@@ -2160,6 +5044,10 @@
             {
               "per": "leve di ricavo/pricing generali",
               "a": "growth-monetizzazione"
+            },
+            {
+              "per": "la tessera fedeltà del singolo negozio",
+              "a": "fidelity-negozi"
             }
           ]
         },
@@ -2260,6 +5148,10 @@
             {
               "per": "portare i negozi online",
               "a": "onboarding-negozi"
+            },
+            {
+              "per": "aziende agricole, cantine e caseifici",
+              "a": "produttori-agricoli"
             }
           ]
         },
@@ -2279,7 +5171,16 @@
             "linea propria MyCity",
             "box brandizzato"
           ],
-          "rimanda": []
+          "rimanda": [
+            {
+              "per": "il nome dei prodotti a marchio",
+              "a": "naming-marchi"
+            },
+            {
+              "per": "strenne e regali delle aziende",
+              "a": "vendite-aziende"
+            }
+          ]
         },
         {
           "nome": "procurement",
@@ -2307,6 +5208,10 @@
             {
               "per": "partner strategici tech",
               "a": "partner-management"
+            },
+            {
+              "per": "gli acquisti di gruppo per i negozi",
+              "a": "acquisti-di-gruppo"
             }
           ]
         },
@@ -2557,6 +5462,10 @@
             {
               "per": "falla tecnica/vulnerabilità/RLS/webhook",
               "a": "security"
+            },
+            {
+              "per": "la legge europea sull'AI",
+              "a": "ai-act"
             }
           ]
         },
@@ -2615,6 +5524,14 @@
             {
               "per": "qualità consegna in generale",
               "a": "operations"
+            },
+            {
+              "per": "la sicurezza dei prodotti non alimentari",
+              "a": "sicurezza-prodotti"
+            },
+            {
+              "per": "allergeni e informazioni obbligatorie online",
+              "a": "etichettatura-alimentare"
             }
           ]
         },
@@ -2703,6 +5620,14 @@
             {
               "per": "coordinamento consegne",
               "a": "operations"
+            },
+            {
+              "per": "il calendario dei lavori dei clienti dei servizi",
+              "a": "traffic-manager"
+            },
+            {
+              "per": "snellire i processi ripetuti",
+              "a": "processi-lean"
             }
           ]
         },
@@ -2736,6 +5661,10 @@
             {
               "per": "mappa dei rischi d'impresa, coperture e continuità",
               "a": "enterprise-risk"
+            },
+            {
+              "per": "attaccare una decisione prima di prenderla",
+              "a": "avvocato-del-diavolo"
             }
           ]
         },
@@ -2794,6 +5723,10 @@
             {
               "per": "funnel cross-reparto",
               "a": "revops"
+            },
+            {
+              "per": "i venditori esterni a provvigione",
+              "a": "rete-vendita-esterna"
             }
           ]
         },
@@ -2849,6 +5782,10 @@
             {
               "per": "standard venditori",
               "a": "seller-standards"
+            },
+            {
+              "per": "gli obblighi del Digital Services Act",
+              "a": "compliance-dsa"
             }
           ]
         },
@@ -2883,6 +5820,10 @@
             {
               "per": "buste paga/contratti",
               "a": "consulente-lavoro"
+            },
+            {
+              "per": "stage e tirocini con le università",
+              "a": "universita-stage"
             }
           ]
         },
@@ -3199,6 +6140,10 @@
             {
               "per": "API applicative",
               "a": "backend-dev"
+            },
+            {
+              "per": "la spesa in strumenti e cloud",
+              "a": "finops-costi-tech"
             }
           ]
         },
@@ -3364,6 +6309,10 @@
             {
               "per": "UX/flussi",
               "a": "ux-designer"
+            },
+            {
+              "per": "i cittadini meno digitali che ordinano al telefono o su WhatsApp",
+              "a": "inclusione-digitale"
             }
           ]
         }
@@ -3785,6 +6734,14 @@
             {
               "per": "enforcement takedown sul marketplace",
               "a": "brand-protection"
+            },
+            {
+              "per": "trovare un nome e scartare quelli già presi",
+              "a": "naming-marchi"
+            },
+            {
+              "per": "musica, font, volti e liberatorie nei contenuti",
+              "a": "diritti-e-liberatorie"
             }
           ]
         },
@@ -3889,6 +6846,10 @@
             {
               "per": "validità legale/firma del documento",
               "a": "legale-privacy"
+            },
+            {
+              "per": "l'ordine della memoria della macchina",
+              "a": "custode-memoria"
             }
           ]
         },
@@ -4070,6 +7031,10 @@
             {
               "per": "scadenze",
               "a": "scadenzario"
+            },
+            {
+              "per": "i permessi del Comune",
+              "a": "permessi-comunali"
             }
           ]
         }
@@ -4175,6 +7140,10 @@
             {
               "per": "relazioni con gli enti",
               "a": "relazioni-istituzionali"
+            },
+            {
+              "per": "i contributi per i negozi clienti",
+              "a": "bandi-per-negozi"
             }
           ]
         },

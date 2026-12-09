@@ -1,28 +1,28 @@
 {
   "_cosa_e": "Guardiano stampo senior: legge il CONTENUTO di mansionario, kit e quaderno di ogni agente e lo confronta col debito dichiarato in cervello/stampo-baseline.json.",
   "_cosa_NON_prova": "Non prova che un kit sia BUONO né che un ESITO sia vero: misura spessore relativo, fotocopie, struttura e presenza di righe ESITO datate. Un kit lungo e originale può essere sbagliato, e una riga ESITO può contenere un numero inventato — quella parte la giudicano il direttore-creativo e la calibrazione, non questo controllo.",
-  "aggiornato": "2026-12-08 21:34",
+  "aggiornato": "2026-12-09 05:04",
   "origine": "cloud",
-  "copertura": 135,
+  "copertura": 201,
   "scritto_da": "stampo-check.mjs",
-  "totale_agenti": 135,
-  "soglia_sottile_byte": 6883,
+  "totale_agenti": 201,
+  "soglia_sottile_byte": 6051,
   "quaderni": {
-    "vivi": 44,
-    "vuoti": 63,
+    "vivi": 111,
+    "vuoti": 62,
     "fermi": 28,
     "assenti": 0
   },
   "con_difetti": 106,
-  "senza_difetti": 29,
+  "senza_difetti": 95,
   "per_tipo": {
     "loop_senza_varianti": 82,
-    "quaderno_vuoto": 63,
+    "quaderno_vuoto": 62,
     "quaderno_fermo": 28,
-    "kit_sottile": 10,
     "kit_fotocopia": 10,
     "kit_struttura_rotta": 9,
     "galleria_senza_perche": 4,
+    "kit_sottile": 8,
     "modelli_mentali_poveri": 1
   },
   "_come_si_leggono_i_nuovi": "AR-472 — `nuovi_rispetto_al_debito` è la somma: tutto ciò che non era nel debito dichiarato. Non è il verdetto. Il verdetto sono le `regressioni` (qualcuno ha peggiorato il suo pezzo: righe di esito sparite, kit rimpicciolito → il guardiano esce 1) separate dagli `invecchiati` (il pezzo è intatto, si è mosso il metro attorno: i 30 giorni del calendario, la mediana del parco → si contano e non bloccano). Chi conta la lista intera per decidere legge 12 difetti nuovi dove non c'è nessun autore.",
@@ -286,6 +286,14 @@
   ],
   "debito_riparato_da_togliere": [
     {
+      "nome": "avvocato-civile",
+      "difetto": "kit_sottile"
+    },
+    {
+      "nome": "business-plan-bancabile",
+      "difetto": "kit_sottile"
+    },
+    {
       "nome": "computer-vision",
       "difetto": "quaderno_vuoto"
     },
@@ -295,6 +303,10 @@
     },
     {
       "nome": "legale-contrattualista",
+      "difetto": "quaderno_vuoto"
+    },
+    {
+      "nome": "live-ops",
       "difetto": "quaderno_vuoto"
     },
     {
@@ -316,6 +328,18 @@
   ],
   "azioni_dei_guariti": [
     {
+      "nome": "avvocato-civile",
+      "difetto": "kit_sottile",
+      "azione": "togli",
+      "testo": ""
+    },
+    {
+      "nome": "business-plan-bancabile",
+      "difetto": "kit_sottile",
+      "azione": "togli",
+      "testo": ""
+    },
+    {
       "nome": "computer-vision",
       "difetto": "quaderno_vuoto",
       "azione": "togli-e-scrivi-data",
@@ -332,6 +356,12 @@
       "difetto": "quaderno_vuoto",
       "azione": "togli-e-scrivi-data",
       "testo": "e scrivi in ultimo_esito \"legale-contrattualista\": \"2026-12-04\""
+    },
+    {
+      "nome": "live-ops",
+      "difetto": "quaderno_vuoto",
+      "azione": "togli-e-scrivi-data",
+      "testo": "e scrivi in ultimo_esito \"live-ops\": \"2026-12-09\""
     },
     {
       "nome": "platform-infra",

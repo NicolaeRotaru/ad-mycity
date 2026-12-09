@@ -1279,7 +1279,7 @@ export const CONTROLLI = [
   {
     id: "senior.registro",
     organo: "senior",
-    titolo: "Il registro dei 136 senior torna",
+    titolo: "Il registro dei 201 senior torna",
     impatto: 3,
     async prova() {
       const r = eseguiNode("agent-registry-check.mjs", [], 60_000);
