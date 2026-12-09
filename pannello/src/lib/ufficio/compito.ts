@@ -186,18 +186,44 @@ export const SOGLIA_ESITO = 400;
 export const rispostaOltreEsito = (c: { risposta: string | null }) => !!c.risposta && c.risposta.replace(/\s+/g, " ").trim().length > SOGLIA_ESITO;
 
 const RIGA_PIEDE = /^\s*(?:[-*]\s+)?\**\s*(chi ci ha lavorato|colleghi sentiti)\s*\**\s*:/i;
+/** La riga che il Pannello scrive quando ha già tagliato lui la risposta al salvataggio (via-ad.ts, `notaTaglio`). */
+const RIGA_TAGLIO_SALVATAGGIO = /^\[Risposta tagliata:/;
+/** Il blocco che il Pannello attacca in fondo alla risposta (via-ad.ts, leggiEsito): «Avvisi dell'AD:» e un avviso per riga. */
+const TESTA_AVVISI = /(?:^|\n)Avvisi dell'AD:[ \t]*(?=\n|$)/g;
+/** Lo spazio sempre tenuto per gli avvisi in una risposta tagliata: un quarto del tetto, di più se il resto è corto. */
+export const TETTO_AVVISI = 4_000;
+function inizioAvvisi(s: string): number {
+  let i = -1;
+  for (const m of s.matchAll(TESTA_AVVISI)) i = m.index + (m[0].startsWith("\n") ? 1 : 0);
+  return i;
+}
 /**
  * Una risposta oltre TETTO_RISPOSTA, tagliata senza rompere la chat (collaudo del 10/12/2026): un blocco di codice
  * lasciato aperto si chiude, sennò tutto quello che segue diventa codice; le righe «Chi ci ha lavorato» e «Colleghi
  * sentiti» della parte tolta si tengono; in fondo l'avviso, sempre l'ultimo pezzo.
+ * Gli «Avvisi dell'AD» stanno in fondo alla risposta: tenendo solo l'inizio sparivano proprio quelli, come il 9/12
+ * (7 avvisi su 7 persi). Si staccano prima del taglio e si rimettono dopo, con lo spazio loro (collaudo del 10/12).
  */
 export function tagliaRisposta(intero: string): string {
   if (intero.length <= TETTO_RISPOSTA) return intero;
-  const testa = intero.slice(0, TETTO_RISPOSTA);
+  const i = inizioAvvisi(intero);
+  const corpo = i >= 0 ? intero.slice(0, i).trimEnd() : intero;
+  let avvisi = i >= 0 ? intero.slice(i).trim() : "";
+  const tettoAvvisi = Math.max(TETTO_AVVISI, TETTO_RISPOSTA - corpo.length - 2);
+  const avvisiTagliati = avvisi.length > tettoAvvisi;
+  if (avvisiTagliati) avvisi = `${avvisi.slice(0, tettoAvvisi - 1)}…`;
+  const coda = avvisi ? `\n\n${avvisi}` : "";
+  const spazio = TETTO_RISPOSTA - coda.length;
+  if (corpo.length <= spazio) return `${corpo}${coda}${avvisiTagliati ? NOTA_TAGLIO : ""}`;
+  const testa = corpo.slice(0, spazio);
   const recinti = testa.match(/^\s*(```|~~~)/gm) ?? [];
   const chiudi = recinti.length % 2 === 1 ? `\n${recinti[recinti.length - 1].trim()}` : "";
-  const piede = intero.slice(TETTO_RISPOSTA).split("\n").slice(1).filter((r) => RIGA_PIEDE.test(r));
-  return `${testa}…${chiudi}${piede.length ? `\n\n${piede.join("\n")}` : ""}${NOTA_TAGLIO}`;
+  const piede = corpo
+    .slice(spazio)
+    .split("\n")
+    .slice(1)
+    .filter((r) => RIGA_PIEDE.test(r) || RIGA_TAGLIO_SALVATAGGIO.test(r));
+  return `${testa}…${chiudi}${piede.length ? `\n\n${piede.join("\n")}` : ""}${coda}${NOTA_TAGLIO}`;
 }
 
 /** Un compito già in coda, come lo mostra l'ufficio. */

@@ -160,3 +160,43 @@ test("le regole di scrittura e la chat si parlano: i blocchi che il compito chie
     );
   }
 });
+
+test("gli «Avvisi dell'AD» in fondo restano a schermo: anche quando la risposta si taglia, e in una sezione aperta", () => {
+  // Il Pannello li attacca in fondo (via-ad.ts, leggiEsito). Il 9/12 se ne erano persi 7 su 7; il collaudo del 10/12
+  // ha visto che il taglio della chat, che tiene l'inizio, li avrebbe persi di nuovo.
+  const avvisi = "Avvisi dell'AD:\n- non ho potuto spingere il ramo\n- la PR è rimasta in bozza";
+  const lunga = `## Il punto adesso\nFatto.\n\n## Dettagli tecnici\n${"riga di dettaglio. ".repeat(1200)}\n\n${avvisi}`;
+  assert.ok(lunga.length > TETTO_RISPOSTA);
+  const tagliata = tagliaRisposta(lunga);
+  assert.ok(tagliata.endsWith(NOTA_TAGLIO));
+  assert.ok(tagliata.includes(avvisi), "gli avvisi devono restare interi");
+  assert.ok(tagliata.length <= TETTO_RISPOSTA + NOTA_TAGLIO.length + 2, `troppo lunga: ${tagliata.length}`);
+  const d = dividiRisposta(tagliata);
+  const sez = d.sezioni.find((s) => s.titolo.startsWith("Avvisi dell'AD"));
+  assert.ok(sez, "gli avvisi hanno una sezione loro");
+  assert.equal(sez.aperta, true);
+  assert.match(sez.corpo, /non ho potuto spingere il ramo/);
+  assert.match(sez.corpo, /la PR è rimasta in bozza/);
+  assert.equal(d.tagliata, true);
+
+  // Anche senza taglio: dopo «Dettagli tecnici» (chiusa) gli avvisi non ci finiscono dentro.
+  const media = `## Il punto adesso\nFatto.\n\n## Dettagli tecnici\n${"riga. ".repeat(400)}\n\n${avvisi}`;
+  const dm = dividiRisposta(tagliaRisposta(media));
+  assert.equal(dm.lunga, true);
+  assert.equal(dm.sezioni.find((s) => s.titolo === "Dettagli tecnici")?.aperta, false);
+  assert.equal(dm.sezioni.find((s) => s.titolo.startsWith("Avvisi dell'AD"))?.aperta, true);
+
+  // La riga del taglio fatto al salvataggio (via-ad.ts, notaTaglio) prima degli avvisi: si tengono tutte e due.
+  const salvata = `${"x".repeat(30_000)}\n\n[Risposta tagliata: l'AD ha scritto 70.000 caratteri, qui ne restano al massimo 50.000.]\n\n${avvisi}`;
+  const ts = tagliaRisposta(salvata);
+  assert.ok(ts.includes("[Risposta tagliata: l'AD ha scritto 70.000 caratteri"));
+  assert.ok(ts.includes(avvisi));
+
+  // Tanti avvisi lunghi e un corpo corto: gli avvisi prendono lo spazio che resta, e il taglio si dice.
+  const tanti = `Fatto in breve.\n\nAvvisi dell'AD:\n${Array.from({ length: 20 }, (_, i) => `- avviso ${i + 1}: ${"a".repeat(900)}`).join("\n")}`;
+  const tt = tagliaRisposta(tanti);
+  assert.ok(tt.startsWith("Fatto in breve.\n\nAvvisi dell'AD:\n- avviso 1:"));
+  assert.ok(tt.endsWith(NOTA_TAGLIO));
+  assert.ok(tt.length <= TETTO_RISPOSTA + NOTA_TAGLIO.length, `troppo lunga: ${tt.length}`);
+  assert.ok((tt.match(/- avviso \d+:/g) ?? []).length >= 16, "quasi tutti gli avvisi restano");
+});

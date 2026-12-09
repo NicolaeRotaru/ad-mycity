@@ -33,8 +33,9 @@ export type RispostaDivisa = {
 };
 
 /** I blocchi che la regola di scrittura mette in cima (cervello/scrittura-umana.md): mai chiusi. */
-export const TITOLI_APERTI = ["Il punto adesso", "Cosa non ho verificato", "In parole semplici", "Cosa cambia per te", "Cosa devi fare"];
-/** Le sezioni che la chat sa riconoscere anche senza «##» davanti. */
+export const TITOLI_APERTI = ["Il punto adesso", "Cosa non ho verificato", "In parole semplici", "Cosa cambia per te", "Cosa devi fare", "Avvisi dell'AD"];
+/** Le sezioni che la chat sa riconoscere anche senza «##» davanti. «Avvisi dell'AD:» lo attacca il Pannello in fondo alla
+ *  risposta (via-ad.ts, leggiEsito): sezione sua e aperta, sennò finiva dentro «Dettagli tecnici», chiusa. */
 const TITOLI_NOTI = [...TITOLI_APERTI, "Dettagli tecnici"];
 
 /** Sopra questa lunghezza la risposta si mostra a sezioni chiuse (basta una: anche i soli dettagli tecnici, lunghi, nascondevano il resto). */
