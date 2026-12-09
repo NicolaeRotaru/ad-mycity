@@ -1,12 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import squadra from "./ufficio/squadra.json" with { type: "json" };
-import { postiVeri, UN_ORA, UN_GIORNO } from "./ufficio/posti-veri.ts";
+import { postiVeri } from "./ufficio/posti-veri.ts";
+
+// I tempi scritti a mano, non presi dal modulo: se la finestra cambia nel modulo, la prova lo vede.
+const UN_ORA = 3_600_000;
+const UN_GIORNO = 86_400_000;
 import { datiPianta, profiliDa, LETTERA, type StanzaSquadra } from "./ufficio/dal-vivo.ts";
 
 const ADESSO = Date.parse("2026-12-09T11:00:00Z");
 const fa = (ms: number) => new Date(ADESSO - ms).toISOString();
-const tutti = new Set(["AD", "analista", "finanza", "seo", "vendite", "content-social"]);
+const tutti = new Set(["AD", "analista", "finanza", "seo", "vendite", "content-social", "finanzaFutura"]);
 const haPosto = (n: string) => tutti.has(n);
 
 test("caffè: chi ha consegnato nell'ultima ora va al caffè, chi un'ora e mezza fa no", () => {
@@ -20,6 +24,9 @@ test("caffè: chi ha consegnato nell'ultima ora va al caffè, chi un'ora e mezza
     adesso: ADESSO,
   });
   assert.deepEqual(pv, { seo: "K" });
+  // Il bordo: 59 minuti dentro, 61 fuori.
+  const bordo = postiVeri({ eventi: [{ quando: fa(59 * 60_000), chi: "seo", tipo: "consegna", verso: null }, { quando: fa(61 * 60_000), chi: "analista", tipo: "consegna", verso: null }], profili: {}, haPosto, adesso: ADESSO });
+  assert.deepEqual(bordo, { seo: "K" });
 });
 
 test("sala riunioni: le due parti di un passaggio vanno tutte e due, e non verso sé stessi o chi non ha posto", () => {
@@ -59,6 +66,7 @@ test("ingresso: solo il primo esito in assoluto, nelle ultime 24 ore, e mai sopr
       analista: { esiti: 1, ultima: fa(UN_GIORNO + 60_000) },
       seo: { esiti: 1, ultima: fa(5 * 60_000) },
       sconosciuto: { esiti: 1, ultima: fa(60_000) },
+      finanzaFutura: { esiti: 1, ultima: new Date(ADESSO + UN_ORA).toISOString() },
     },
     haPosto,
     adesso: ADESSO,
@@ -70,6 +78,11 @@ test("cabine: senza il dato nessuno ci va; col dato ci va chi ha il messaggio pr
   assert.deepEqual(postiVeri({ eventi: [], profili: {}, haPosto, adesso: ADESSO }), {});
   assert.deepEqual(postiVeri({ eventi: [], profili: {}, haPosto, adesso: ADESSO, cabine: null }), {});
   assert.deepEqual(postiVeri({ eventi: [], profili: {}, haPosto, adesso: ADESSO, cabine: ["vendite", "fantasma"] }), { vendite: "T" });
+  // La cabina non ruba un posto già preso: chi ha appena consegnato resta al caffè.
+  assert.deepEqual(
+    postiVeri({ eventi: [{ quando: fa(60_000), chi: "vendite", tipo: "consegna", verso: null }], profili: {}, haPosto, adesso: ADESSO, cabine: ["vendite"] }),
+    { vendite: "K" },
+  );
 });
 
 test("dal vivo: gli stati diventano lettere, chi manca nella risposta è «mai», il battito non si inventa", () => {

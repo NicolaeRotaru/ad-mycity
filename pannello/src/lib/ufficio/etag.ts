@@ -12,7 +12,10 @@ import { createHash } from "node:crypto";
 export const CACHE_UFFICIO = "private, no-cache";
 
 export function impronta(dati: Record<string, unknown>): string {
-  const { ora: _ora, ...resto } = dati;
+  // Fuori anche worker.ultimo: il worker batte ogni 20 secondi, e l'impronta cambierebbe a ogni lettura
+  // (collaudo del 9/12/2026). Conta solo se è vivo o no: «spento dal …» non cambia mentre è spento.
+  const { ora: _ora, worker, ...resto } = dati;
+  if (worker && typeof worker === "object") (resto as Record<string, unknown>).worker = { vivo: (worker as { vivo?: unknown }).vivo ?? null };
   return `"${createHash("sha1").update(JSON.stringify(resto)).digest("base64url")}"`;
 }
 

@@ -88,7 +88,7 @@ const CSS = `
 .uf-bott{height:42px;padding:0 21px;border-radius:12px;border:0;background:#b35e44;color:#fff;font-size:14px;font-weight:700}
 .uf-bott:disabled{opacity:.5}
 .uf-tasto{height:40px;padding:0 13px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#f3ebe0;background:rgba(255,236,214,0.04);border:1px solid rgba(255,236,214,0.1)}
-@media (max-width:899px){.uf-root{height:auto!important;min-height:0!important}.uf-stage{flex:none!important;height:62vh!important;min-height:377px!important}.uf-col{max-width:none!important;min-width:0!important}.uf-dock{display:none!important}}
+@media (max-width:899px){.uf-root{height:auto!important;min-height:0!important}.uf-stage{flex:none!important;height:62vh!important;min-height:377px!important}.uf-col{max-width:none!important;min-width:0!important;flex:none!important}.uf-sez{flex:none!important}.uf-dock{display:none!important}}
 `;
 
 export default function Ufficio() {
@@ -101,12 +101,16 @@ export default function Ufficio() {
   const etag = useRef<string | null>(null);
   const [letto, setLetto] = useState<number | null>(null); // l'ultima lettura riuscita, anche quando non è cambiato niente
 
-  // I profili della squadra (circa 27 KB) arrivano in un pezzo a parte, non dentro il codice della pagina.
+  // I profili della squadra (circa 38 KB compressi) arrivano in un pezzo a parte, non dentro il codice della pagina.
   useEffect(() => {
     let vivo = true;
-    import("@/lib/ufficio/squadra.json").then((m) => {
-      if (vivo) setSquadra(((m as { default?: unknown }).default ?? m) as { stanze: StanzaSquadra[] });
-    });
+    import("@/lib/ufficio/squadra.json")
+      .then((m) => {
+        if (vivo) setSquadra(((m as { default?: unknown }).default ?? m) as { stanze: StanzaSquadra[] });
+      })
+      .catch(() => {
+        if (vivo) setErrore("non riesco a caricare la squadra: ricarica la pagina");
+      });
     return () => {
       vivo = false;
     };
@@ -298,7 +302,8 @@ export default function Ufficio() {
       avvisa("Tutto com'era: solo i dati veri.");
       return;
     }
-    setInProva(true);
+    const parte = (k === "A" && c("seo")) || (k === "K" && c("content-social")) || (k === "R" && c("analista") && c("finanza")) || (k === "T" && c("vendite")) || k === "X";
+    if (parte) setInProva(true);
     if (k === "A" && c("seo")) {
       pm.cammina("seo", "__nicola", true, () => setExtra((x) => ({ ...x, seo: "A" })), true);
       avvisa("Prova: seo ha una domanda per te e si siede fuori dalla tua porta. Niente di vero.");
@@ -1213,8 +1218,8 @@ export default function Ufficio() {
         </div>
       </header>
 
-      <div className="flex min-h-0 flex-1 flex-wrap gap-[13px]">
-        <section aria-label="La pianta" className="flex min-h-0 min-w-0 flex-col gap-[13px]" style={{ flex: "61.8 1 610px" }}>
+      <div className="flex min-h-0 flex-1 flex-row gap-[13px] max-[899px]:flex-col">
+        <section aria-label="La pianta" className="uf-sez flex min-h-0 min-w-0 flex-col gap-[13px]" style={{ flex: "61.8 1 610px" }}>
           <div ref={stageRef} className="uf-stage relative min-h-[377px] flex-1 overflow-hidden rounded-[21px]" style={{ background: "#1a1511", border: "1px solid rgba(255,236,214,0.07)", boxShadow: "inset 0 0 89px rgba(0,0,0,0.45)" }}>
             {sede ? (
               <Pianta

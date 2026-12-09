@@ -16,6 +16,12 @@ test("l'ora della lettura non cambia l'impronta; un dato vero sì", () => {
   assert.match(a, /^"[A-Za-z0-9_-]+"$/);
 });
 
+test("il battito del worker ogni 20 secondi non cambia l'impronta; il worker che si spegne sì", () => {
+  const w = { ...dati, worker: { ultimo: "2026-12-09T11:00:00Z", vivo: true } };
+  assert.equal(impronta({ ...w, worker: { ultimo: "2026-12-09T11:00:20Z", vivo: true } }), impronta(w));
+  assert.notEqual(impronta({ ...w, worker: { ultimo: "2026-12-09T11:00:00Z", vivo: false } }), impronta(w));
+});
+
 test("304 solo con l'impronta giusta, anche in una lista o debole; mai senza intestazione", () => {
   const e = impronta(dati);
   assert.equal(giaVisto(null, e), false);
