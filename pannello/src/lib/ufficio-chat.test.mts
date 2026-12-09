@@ -248,3 +248,32 @@ test("in una chat aperta una domanda breve sull'ufficio resta una domanda sull'u
   assert.equal(s?.nome, "AD");
   assert.equal(s?.perche, PERCHE_UFFICIO);
 });
+
+test("l'ultima risposta arriva lunga al messaggio dopo: «fai il punto 4» si capisce anche dopo un piano di 10.000 caratteri", async () => {
+  const { preparaCompito } = await import("./ufficio/compito.ts");
+  const { contestoChat, RISPOSTA_ULTIMA, RISPOSTA_VECCHIA, TETTO_RICORDO } = await import("./ufficio/chat.ts");
+  const SQ = { stanze: [{ titolo: "Crescita", membri: [{ nome: "seo" }] }] };
+  const CHAT = "7d1e2f3a-4b5c-4d6e-8f70-819203a4b5c6";
+  const ora = new Date("2026-12-09T22:00:00Z");
+  const riga = (id: string, quando: string, testo: string, risultato: string | null) => {
+    const p = preparaCompito({ senior: "seo", testo, chat: CHAT }, SQ as never, ora);
+    if (!p.ok) throw new Error("prova storta");
+    return { id, created_at: quando, stato: risultato ? "fatto" : "in_corso", richiesta: p.richiesta, risultato };
+  };
+  const piano = "Il piano, parola per parola. ".repeat(320) + "\n4. Il punto quattro: PUNTO-QUATTRO-VERO";
+  assert.ok(piano.length > 9_000 && piano.length < RISPOSTA_ULTIMA);
+  const vecchia = "risposta vecchia. ".repeat(400) + "CODA-VECCHIA";
+  const righe = [
+    riga("v", "2026-12-09T20:00:00Z", "Una domanda di prima", vecchia),
+    riga("p", "2026-12-09T21:47:00Z", "Metti 10 senior sulla prima pagina di Google", piano),
+    riga("n", "2026-12-09T22:10:00Z", "fai il punto 4", null),
+  ];
+  const c = contestoChat(righe, CHAT, "n");
+  assert.ok(c.includes("PUNTO-QUATTRO-VERO"), "la fine dell'ultima risposta deve arrivare");
+  assert.ok(!c.includes("CODA-VECCHIA"), `le risposte vecchie restano corte (${RISPOSTA_VECCHIA} caratteri)`);
+  assert.ok(c.includes("Una domanda di prima"), "la domanda vecchia resta, per il filo");
+  assert.ok(c.length <= TETTO_RICORDO + 200, "il tetto tiene");
+  // Anche se l'ultimo scambio è ancora in corso, la risposta lunga è quella chiusa prima.
+  const conInCorso = [...righe.slice(0, 2), riga("q", "2026-12-09T22:05:00Z", "e poi?", null)];
+  assert.ok(contestoChat(conInCorso, CHAT, "n").includes("PUNTO-QUATTRO-VERO"));
+});

@@ -71,7 +71,7 @@ test("una risposta troppo lunga si taglia, ma le righe TROVATO, PRESO e CHIUSO i
     "PRESO: @seo · t-6f152d entro 2026-12-20 · aspetto le foto",
     "**CHIUSO:** @seo · t-0a0b0c · scheda completata",
   ].join("\n");
-  const lunga = `${"Il giro di oggi, parola per parola. ".repeat(900)}\n\n${fondo}`;
+  const lunga = `${"Il giro di oggi, parola per parola. ".repeat(Math.ceil(MAX_RISPOSTA / 36) + 100)}\n\n${fondo}`;
   assert.ok(lunga.length > MAX_RISPOSTA, "la prova deve superare il taglio");
   const t = taglia(lunga);
   assert.ok(t.length <= MAX_RISPOSTA, `tagliata a ${t.length}, il tetto è ${MAX_RISPOSTA}`);
@@ -92,7 +92,8 @@ test("una risposta troppo lunga si taglia, ma le righe TROVATO, PRESO e CHIUSO i
 
 test("nel taglio restano le righe più recenti, entro un quarto dello spazio, in tutte le forme che la caccia legge", async () => {
   const { MAX_RISPOSTA, RIGHE_RICOPIATE, taglia } = await import("./ufficio/via-ad.ts");
-  const testa = "Il giro di oggi, parola per parola. ".repeat(900);
+  // La testa da sola supera il tetto (che è salito da 20.000 a 50.000): così anche la seconda prova taglia davvero.
+  const testa = "Il giro di oggi, parola per parola. ".repeat(Math.ceil(MAX_RISPOSTA / 36) + 100);
   // Trecento righe TROVATO lunghe: non entrano tutte. Restano le ultime, e la risposta non supera il tetto.
   const tante = Array.from({ length: 300 }, (_, i) => `TROVATO: giallo · Rifai la scheda numero ${i} del forno — ${"campo vuoto, ".repeat(30)}catalogo del 9/12`);
   const t = taglia(`${testa}\n${tante.join("\n")}`);
@@ -115,5 +116,44 @@ test("il taglio non spezza un'emoji a metà", async () => {
     const prima = t.charCodeAt(t.length - 2);
     assert.ok(!(prima >= 0xd800 && prima <= 0xdbff), `mezzo carattere prima dei puntini (spinta ${spinta})`);
     assert.ok(t.length <= MAX_RISPOSTA);
+  }
+});
+
+test("la risposta lunga del 9/12 arriva intera, e gli avvisi in fondo non si perdono mai", async () => {
+  const { MAX_RISPOSTA, MAX_AVVISI } = await import("./ufficio/via-ad.ts");
+  // Il caso vero: 39.802 caratteri di risposta più 7 avvisi. Col tetto a 20.000 ne arrivavano 19.998,
+  // senza i punti 5 e 6 e senza nessuno dei 7 avvisi.
+  const corpo = "Il piano dei dieci senior per la prima pagina di Google. ".repeat(690) + "\n## 6. Cosa devi fare tu\nFINE-DEL-PIANO";
+  assert.ok(corpo.length > 39_000 && corpo.length < 40_000, `la prova vuole circa 39.800 caratteri, sono ${corpo.length}`);
+  const avvisi = Array.from({ length: 7 }, (_, i) => `avviso numero ${i + 1}: controlla il dominio`);
+  const e = leggiEsito({ lavoro_id: ID, ok: true, risultato: corpo, avvisi });
+  assert.ok(e.ok && e.stato === "fatto");
+  if (!e.ok) return;
+  assert.ok(e.risultato.includes("FINE-DEL-PIANO"), "il punto 6 deve arrivare");
+  for (const a of avvisi) assert.ok(e.risultato.includes(a), `manca «${a}»`);
+  assert.ok(!e.risultato.includes("Risposta tagliata"), "sotto il tetto non si dice «tagliata»");
+  // Oltre il tetto: si taglia la risposta, ma gli avvisi restano tutti e la pagina dice che manca un pezzo.
+  const enorme = leggiEsito({ lavoro_id: ID, ok: true, risultato: "x".repeat(MAX_RISPOSTA * 2), avvisi });
+  assert.ok(enorme.ok);
+  if (!enorme.ok) return;
+  assert.ok(enorme.risultato.length <= MAX_RISPOSTA, `tagliata a ${enorme.risultato.length}, il tetto è ${MAX_RISPOSTA}`);
+  for (const a of avvisi) assert.ok(enorme.risultato.includes(a), `oltre il tetto manca «${a}»`);
+  assert.ok(enorme.risultato.includes("Risposta tagliata"), "il taglio si deve vedere");
+  // Avvisi a valanga: hanno il loro quarto di spazio e non mangiano la risposta.
+  const valanga = leggiEsito({ lavoro_id: ID, ok: true, risultato: "risposta vera. ".repeat(10), avvisi: ["a".repeat(MAX_RISPOSTA)] });
+  assert.ok(valanga.ok && valanga.risultato.startsWith("risposta vera.") && valanga.risultato.length <= 10 * 15 + MAX_AVVISI);
+  // Anche l'errore tiene i suoi avvisi.
+  const err = leggiEsito({ lavoro_id: ID, ok: false, errore: "rete chiusa", avvisi });
+  assert.ok(err.ok && err.stato === "errore" && err.risultato.includes(avvisi[6]));
+});
+
+test("il taglio non spezza un'emoji a metà, neanche con gli avvisi", async () => {
+  const { MAX_RISPOSTA } = await import("./ufficio/via-ad.ts");
+  for (let spost = 0; spost < 4; spost++) {
+    const e = leggiEsito({ lavoro_id: ID, ok: true, risultato: "a".repeat(spost) + "🍞".repeat(MAX_RISPOSTA), avvisi: ["uno"] });
+    assert.ok(e.ok);
+    if (!e.ok) return;
+    assert.ok(!/[\ud800-\udbff](?![\udc00-\udfff])/.test(e.risultato), `mezza emoji con spostamento ${spost}`);
+    assert.ok(e.risultato.length <= MAX_RISPOSTA);
   }
 });
