@@ -1,24 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 18:44",
+  "aggiornato": "2026-12-09 19:10",
   "scansioni": [
-    {
-      "quando": "2026-10-30 16:20",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_558510dc-d49 (3 revisori qa + 2 verifiche)",
-      "trovati": 1,
-      "schede": [
-        "Se la fascia non si riesce a scrivere, il freno risponde «ok» e non avvisa nessuno: con la carta l'euro è già tornato, ma l'ordine resta veloce e nessuno lo sa"
-      ],
-      "nota": "i 13 file del freno della veloce su 97e30e30",
-      "file": {
-        "app/api/cron/veloce-non-confermata/route.ts": "ebe0d7753dc8",
-        "app/api/orders/cod/route.ts": "c9e17db11347"
-      }
-    },
     {
       "quando": "2026-10-30 16:20",
       "casa": "marketplace",
@@ -7653,6 +7636,28 @@
         "pannello/src/lib/ufficio/compito.ts": "2d0f90e90cb0",
         "pannello/src/lib/ufficio/scrivania.ts": "2719d5c9c558",
         "pannello/src/lib/ufficio/via-ad.ts": "2ca6a89ece0c"
+      }
+    },
+    {
+      "quando": "2026-12-09 19:10",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/CasellaLavoriTrovati.tsx": "0bd8757467b6",
+        "pannello/src/components/ufficio/ScrivaniaSenior.tsx": "fa497878b4ee",
+        "pannello/src/components/ufficio/Ufficio.tsx": "c1898e3c194e",
+        "pannello/src/lib/store.ts": "1327f687c97d",
+        "pannello/src/lib/ufficio/caccia-server.ts": "3668592858f9",
+        "pannello/src/lib/ufficio/caccia.ts": "ee9fc303d92b",
+        "pannello/src/lib/ufficio/compito.ts": "6c8e36ac231f",
+        "pannello/src/lib/ufficio/scrivania.ts": "2719d5c9c558",
+        "pannello/src/lib/ufficio/via-ad.ts": "75817fa3f73e"
       }
     }
   ]
