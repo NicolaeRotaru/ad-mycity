@@ -349,15 +349,15 @@ Nicola delle 02:51: «in questo momento tante sessioni stanno lavorando sulla pa
 assicurati che non si pestano i piedi a vicenda». Ogni file ha un padrone solo. Chi deve toccare un file non suo scrive
 prima al padrone e alla coordinatrice. La mappa è stata mandata alle sessioni 1, 3, 4 e 5 e a quella sull'API alle 02:59.
 
-**L'ordine delle richieste di unione** (aggiornato alle 04:20). Già entrate: la #1263 alle 03:49, la #1265 alle 04:01,
-la porta #1262 alle 04:15 e N8N#55 alle 04:16. Restano, in quest'ordine: la #1260, la #1259 (la carta della chiave
-dell'IA ora è `### ❌` e va in archivio), la #1258, i lavori autonomi #1267 (in bozza: aspetta da Nicola restringi,
-continua o semplifica), i senior a 200 #1264, per ultima la grafica, che parte con una sessione due da quel `main`.
-Se la #1259 non è pronta quando tocca a lei, passano avanti la #1258 e la #1267. La guardia sugli ordini fermi (ramo
-`claude/kind-dirac-hq0bcc` in ad-mycity e in N8N, carte #336 e #335) entra dopo la #1259. Entrano quando vogliono: il
-social #1266 (carte #333 e #334), la memoria della riaccensione #1268, la chat del Worker (`claude/eager-fermi-m43bf3`).
-Chi viene dopo fa il merge di `main` prima dell'unione. Unisce «Review PR e migration» (`session_01R8112Nu3X3ExZo3ntwYSLt`),
-su mandato di Nicola. La #1264 contiene la #1260: si unisce solo dopo, e `squadra.json` si rigenera con `monta.mjs`.
+**L'ordine delle richieste di unione** (aggiornato alle 04:40). Già entrate: la #1263 alle 03:49, la #1265 alle 04:01,
+la porta #1262 alle 04:15, N8N#55 alle 04:16, la #1268 alle 04:30, la #1259 alle 04:31 e N8N#56 della guardia alle 04:35.
+Dalle 04:40 «Review PR e migration» (`session_01R8112Nu3X3ExZo3ntwYSLt`) unisce chi diventa verde per primo, con quattro
+vincoli: la guardia #1271 prima della #1258, perché il cancello della #1258 aspetta la guardia vera; la #1264 dopo la
+#1260, che contiene, e poi `squadra.json` rigenerato con `monta.mjs`; i lavori autonomi #1267 restano in bozza finché
+Nicola non sceglie fra restringi, continua e semplifica, e i 200 senior passano la Carta solo dopo; per ultima la grafica,
+con una sessione due che parte dal `main` con dentro tutte le altre. Sono aperte anche il social #1266, la chat del Worker
+#1272, la memoria delle unioni #1270 e questa bacheca #1269. Chi viene dopo fa il merge di `main` prima dell'unione.
+La carta #337 della #1258 era la stessa scelta della #335 della guardia: tolta alle 04:36, il referto rimanda alla #335.
 
 **Le regole di stanotte** (dalle 03:40, chieste da «Review PR e migration»). `LAVORO-APERTO.md` e `AZIONI-IN-ATTESA.md`
 sono vicine al tetto di 200.000 caratteri. Nessuno aggiunge carte senza toglierne altrettante. Le voci di
