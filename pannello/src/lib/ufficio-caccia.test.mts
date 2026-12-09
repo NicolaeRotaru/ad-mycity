@@ -691,12 +691,21 @@ test("la rete in una stanza dà la riga da riscrivere al senior che si è firmat
 test("una riga CHIUSO col nome e la lineetta davanti, o spuntata, chiude; e TROVATA con un numero davanti si legge", () => {
   const preso = nelCompito("c1", "2026-12-08T09:00:00Z", `PRESO: ${T.id} entro 2026-12-12 · aspetto le foto`, { testo: AFFIDO });
   const quattordici = Date.parse("2026-12-14T12:00:00Z");
-  for (const r of [`@seo — CHIUSO: ${T.id} · scheda completata`, `@seo CHIUSO: ${T.id} · scheda completata`, `- [x] CHIUSO: ${T.id} · scheda completata`]) {
+  for (const r of [`@seo — CHIUSO: ${T.id} · scheda completata`, `seo — CHIUSO: ${T.id} · scheda completata`, `@seo CHIUSO: ${T.id} · scheda completata`, `- [x] CHIUSO: ${T.id} · scheda completata`]) {
     const l = giroDel([preso, nelCompito("c2", "2026-12-11T09:00:00Z", r)], quattordici).lavori[0];
     assert.deepEqual([l.stato, l.esito, l.promessaNonValida], ["chiuso", "scheda completata", null], r);
   }
   // Senza la chiocciola, la parola prima di CHIUSO non è un nome: «Lavoro CHIUSO» non chiude il lavoro di un senior «lavoro».
   assert.equal(chiusiNellaRisposta(nelCompito("c3", "2026-12-11T09:00:00Z", `Lavoro CHIUSO: ${T.id} · fatto`)).length, 0);
+  // Una chiusura che racconta quando era stato preso non è una promessa da riscrivere.
+  const chiusura = nelCompito("c4", "2026-12-11T09:00:00Z", `CHIUSO: @seo · ${T.id} · preso l'8/12, finito entro ieri sera`, { testo: AFFIDO });
+  assert.deepEqual(promesseDellaRisposta(chiusura, roster), { valide: [], rifiutate: [] });
+  // La data d'esempio nel motivo non è un giorno fisso: fra una settimana sarebbe già passato.
+  for (const r of [`PRESO: ${T.id} entro domani`, `PRESO: ${T.id} · aspetto le foto`, `Ho preso ${T.id}: lo finisco entro il 20/12`]) {
+    const perche = promesseDellaRisposta(nelCompito("c5", "2026-12-08T09:00:00Z", r, { testo: AFFIDO }), roster).rifiutate[0]?.perche ?? "";
+    assert.match(perche, /AAAA-MM-GG/, r);
+    assert.doesNotMatch(perche, /\d{4}-\d{2}-\d{2}/, r);
+  }
   const trovati = trovatiNellaRisposta(compito({ risposta: "1. 🔎 TROVATA: Rifai le foto dei dolci di Natale — 0 foto di stagione su 12 prodotti, catalogo del 2/12" }), roster);
   assert.equal(trovati.length, 1);
 });
