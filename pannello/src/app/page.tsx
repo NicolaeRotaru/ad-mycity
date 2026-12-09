@@ -701,37 +701,40 @@ export default function Dashboard() {
   // per non interferire con la navigazione a hash delle aree interne.
   const vistaPrimaVolta = useRef(true);
   const ultimaVistaStoria = useRef<string | null>(null);
-  const applicaVistaSalvata = (v: string) => {
+  // Restituisce la vista DAVVERO applicata (AR-1435): chi la chiama la usa per la cronologia, così una
+  // vista vecchia tradotta in un'altra (un «assistente» → Home, un «report» → Memoria) non lascia nella
+  // cronologia un nome che lo schermo non mostra — era l'indietro a vuoto dopo la chat del Worker tolta.
+  const applicaVistaSalvata = (v: string): string => {
     // Legacy: voci fuse in Memoria (hub 4 tab).
     if (v === "report") {
       setVista("memoria");
       setTimeout(() => ripristinaSub("memoria", "archivio"), 0);
-      return;
+      return "memoria";
     }
     if (v === "esplora") {
       setVista("memoria");
       setTimeout(() => ripristinaSub("memoria", "archivio/github"), 0);
-      return;
+      return "memoria";
     }
     if (v === "storico") {
       setVista("memoria");
       setTimeout(() => ripristinaSub("memoria", "storico-decisioni"), 0);
-      return;
+      return "memoria";
     }
     // Legacy: auto-coscienza e marketplace erano tab dentro «cervello» — ora voci menu a sé.
-    if (v === "cervello-marketplace") setVista("salute-sito");
+    if (v === "cervello-marketplace") { setVista("salute-sito"); return "salute-sito"; }
     // La chat del Worker non c'è più (Nicola, 9/12/2026): una vista che il Pannello non conosce —
     // un vecchio «assistente» salvato o rimasto in cronologia — porta alla Home, non a una pagina vuota.
-    else if (!AREE_NOTE[v]) setVista("plancia");
-    else setVista(v as Vista);
+    if (!AREE_NOTE[v]) { setVista("plancia"); return "plancia"; }
+    setVista(v as Vista);
+    return v;
   };
   useEffect(() => {
     let iniz = "plancia";
     try {
       const v = localStorage.getItem("mycity_vista");
       if (v) {
-        applicaVistaSalvata(v);
-        iniz = v;
+        iniz = applicaVistaSalvata(v);
       }
     } catch {}
     // AR-609 — l'INDIRIZZO comanda sull'ultima area salvata. Prima la vista iniziale veniva solo da
@@ -748,8 +751,7 @@ export default function Dashboard() {
       // vuota e non saprebbe di essere stato chiamato.
       parcheggiaAncoraDaIndirizzo(window.location.hash);
       if (d) {
-        applicaVistaSalvata(d.vista);
-        iniz = d.vista;
+        iniz = applicaVistaSalvata(d.vista);
         // La scheda interna arriva alle aree con lo stesso canale del tasto indietro; il timeout la
         // fa trovare montata (le aree consumano anche il buffer di nav.ts al primo montaggio).
         // AR-244 — il parcheggio SENZA scadenza è la parte che mancava: le aree si caricano quando
@@ -823,8 +825,8 @@ export default function Dashboard() {
         return;
       }
       const v = st.vista;
-      ultimaVistaStoria.current = v; // evita che l'effetto [vista] ri-aggiunga la voce (niente loop)
-      applicaVistaSalvata(v);
+      // evita che l'effetto [vista] ri-aggiunga la voce (niente loop): conta la vista APPLICATA (AR-1435)
+      ultimaVistaStoria.current = applicaVistaSalvata(v);
       // Ripristina la sotto-scheda: le aree la riaprono via EVENTO_SUB.
       if (st?.sub) ripristinaSub(v, st.sub);
     };
