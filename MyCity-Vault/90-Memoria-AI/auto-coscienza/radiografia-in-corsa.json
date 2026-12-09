@@ -1,30 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 23:46",
+  "aggiornato": "2026-12-10 00:16",
   "scansioni": [
-    {
-      "quando": "2026-10-30 17:26",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_421a5dce-dd7 (2 revisori qa)",
-      "trovati": 3,
-      "schede": [
-        "Se il freno sposta la veloce dopo mezzanotte, «Domani» vuol dire lunedì per il cliente e domenica per la scadenza, le pagine e il fattorino",
-        "Il freno conta uno stato «REJECTED» che nel database non esiste: il ramo «ordine rifiutato dal negozio» non scatta mai",
-        "Il commento del colore dell'avviso al negozio parla ancora di «scadenza dei 15 minuti», che l'ondata ha tolto"
-      ],
-      "nota": "i 6 file della correzione del freno su 1f35bb96",
-      "file": {
-        "lib/cron-health.ts": "bcafd7d92a5a",
-        "lib/email/templates.ts": "2d20aba7641d",
-        "lib/ordini/prezzi.ts": "2b8b86ab7ab2",
-        "lib/ordini/riepilogo-ordine.ts": "5673810f5752",
-        "lib/ordini/scadenza-accettazione.ts": "f23ef1e2a3dc",
-        "lib/ordini/veloce-non-confermata.ts": "1e1335f75ad5"
-      }
-    },
     {
       "quando": "2026-10-30 17:26",
       "casa": "marketplace",
@@ -7686,6 +7663,21 @@
         "pannello/src/components/ufficio/Ufficio.tsx": "b83009b62b58",
         "pannello/src/components/ufficio/disegno/disegna.ts": "5d3178b42ea8",
         "pannello/src/lib/ufficio/caccia.ts": "352cc374522c"
+      }
+    },
+    {
+      "quando": "2026-12-10 00:16",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "a889c2176f74",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "c40bc8ef4dcb"
       }
     }
   ]
