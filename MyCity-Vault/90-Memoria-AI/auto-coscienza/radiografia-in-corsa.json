@@ -1,28 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 22:31",
+  "aggiornato": "2026-12-09 23:04",
   "scansioni": [
-    {
-      "quando": "2026-10-30 16:20",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_558510dc-d49 (3 revisori qa + 2 verifiche)",
-      "trovati": 5,
-      "schede": [
-        "La riga «entro quando accettare» resta ferma all'ora in cui la pagina si è aperta: sabato mattina la lista dice ancora «entro le 12:00 di domani»",
-        "Su una fascia 9:00–12:00 la pagina invita ad accettare fino alle 11:59, senza dire che la consegna ormai non arriva più in tempo",
-        "La riga dice «Il tempo per accettarlo è finito, si sta annullando» mentre l'ordine si può ancora accettare",
-        "L'email «Nuovo ordine» della veloce promette il passaggio alla prima fascia libera anche quando il freno non ne trova",
-        "Nell'elenco ordini la frase della veloce (circa 130 caratteri a 11px) sta dentro la riga dei badge e dentro il nome del link"
-      ],
-      "nota": "i 13 file del freno della veloce su 97e30e30",
-      "file": {
-        "app/seller/orders/[id]/page.tsx": "b96c19e14186",
-        "app/seller/orders/page.tsx": "7a0e285fabb2"
-      }
-    },
     {
       "quando": "2026-10-30 17:26",
       "casa": "marketplace",
@@ -7656,6 +7635,56 @@
         "pannello/src/components/ufficio/Ufficio.tsx": "9e99704ed962",
         "pannello/src/components/ufficio/disegno/camera.ts": "d4cd481db542",
         "pannello/src/components/ufficio/disegno/disegna.ts": "a6193661a381"
+      }
+    },
+    {
+      "quando": "2026-12-09 23:04",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "spariti": [
+        "pannello/src/components/BarraScritturaChat.tsx"
+      ],
+      "nota": "",
+      "file": {
+        "pannello/src/app/page.tsx": "d4e488d4563f",
+        "pannello/src/app/ufficio/page.tsx": "e88bb880bbf9",
+        "pannello/src/components/Accesso.tsx": "6a50d58fcbaf",
+        "pannello/src/components/Bussola.tsx": "41c3e0a0f456",
+        "pannello/src/components/ParlaCasella.tsx": "1d3806f937ed",
+        "pannello/src/components/aree/Storico.tsx": "7a87c18f972b",
+        "pannello/src/components/ufficio/CasellaLavoriTrovati.tsx": "0bd8757467b6",
+        "pannello/src/components/ufficio/Pianta.tsx": "c12a06404603",
+        "pannello/src/components/ufficio/Scheda.tsx": "ea643d7d9e0d",
+        "pannello/src/components/ufficio/ScrivaniaSenior.tsx": "fa497878b4ee",
+        "pannello/src/components/ufficio/Ufficio.tsx": "679de5de9ea5",
+        "pannello/src/components/ufficio/disegno/base.ts": "6eed8de0ce74",
+        "pannello/src/components/ufficio/disegno/camera.ts": "d4cd481db542",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "5d3178b42ea8",
+        "pannello/src/components/ufficio/disegno/edificio.ts": "e87527b4cf94",
+        "pannello/src/components/ufficio/disegno/persone.ts": "0aea57005d92",
+        "pannello/src/components/ufficio/disegno/stanze.ts": "9b0b133e85ff",
+        "pannello/src/lib/accesso-rotta.ts": "f4431d52ea73",
+        "pannello/src/lib/accesso.ts": "fef9b5cb8c35",
+        "pannello/src/lib/chat-unificata.ts": "d7e0adb541b5",
+        "pannello/src/lib/serratura.ts": "84fd5e1ee5a2",
+        "pannello/src/lib/store.ts": "1327f687c97d",
+        "pannello/src/lib/ufficio/caccia-server.ts": "3668592858f9",
+        "pannello/src/lib/ufficio/caccia.ts": "799e6a5d38ae",
+        "pannello/src/lib/ufficio/chat.ts": "d66a08950f14",
+        "pannello/src/lib/ufficio/compito.ts": "8838f8729794",
+        "pannello/src/lib/ufficio/dal-vivo.ts": "97973abbf116",
+        "pannello/src/lib/ufficio/etag.ts": "84cda067e226",
+        "pannello/src/lib/ufficio/posti-veri.ts": "b6d16b7fb440",
+        "pannello/src/lib/ufficio/scrivania.ts": "1d4ab202657c",
+        "pannello/src/lib/ufficio/sede.ts": "95137886bbfa",
+        "pannello/src/lib/ufficio/via-ad.ts": "75817fa3f73e",
+        "pannello/src/lib/useStrato.ts": "22e032e3603f",
+        "pannello/src/middleware.ts": "f5e1ed9bcb77"
       }
     }
   ]
