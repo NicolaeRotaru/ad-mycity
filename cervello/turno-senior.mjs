@@ -347,8 +347,8 @@ export function focusDelTurno(voce) {
  * L'elenco dei senior in turno, dai dati. Ordine di priorità:
  *   ① chi l'AD convoca esplicitamente (sentinella scattata, richiesta di Nicola)
  *   ② chi ha un passaggio di un collega non ancora raccolto (AR-620)
- *   ③ i motori di soldi fino a metà turno: il capofila, il primo FERMO nell'ordine dell'organigramma
- *      (da più di 30 giorni senza un esito), il più dimenticato — il giro resta il motore dei ricavi
+ *   ③ i motori di soldi fino a metà turno: il capofila, il PIÙ FERMO (il quaderno fermo da più giorni,
+ *      oltre i 30), la rotazione del giorno, il più dimenticato — il giro resta il motore dei ricavi
  *   ✋ chi è in panchina (MyCity-Vault/90-Memoria-AI/panchina-senior.json) non entra per ③ ④ ⑤
  *   ④ rotazione fra chi possiede un numero in OKR-Squadra, il più fermo per primo
  *   ⑤ riempimento con gli altri senior, il più fermo per primo (così nessuno resta fuori per sempre)
@@ -443,7 +443,9 @@ export function turnoDelGiro(opzioni = {}) {
   //            che non scrive esiti, il posto resta al più fermo finché non lavora: la varietà la dà il posto 3.
   //   posto 3: la rotazione del giorno fra tutti i motori;
   //   gli altri: il più dimenticato (anche i motori mai usati). Quando ci sono dei fermi scatta solo nei
-  //            turni da sette posti in su: col turno del lunedì, che ne ha quattro, un motore mai usato entra solo se convocato.
+  //            turni da sette posti in su. Col turno del lunedì, che ne ha quattro, un motore mai usato non entra
+  //            da qui: può entrare dalla rotazione OKR (④), dal riempimento (⑤) o perché convocato. Il terzo
+  //            collaudo del 9/12 l'ha misurato: 4 su 11 in 26 lunedì, 6 su 11 in 52.
   // Un motore mai usato non è «fermo»: oggi sono mestieri che non servono ancora, e quelli fuori tempo
   // stanno in panchina. Se nessuno è fermo, il posto 2 va alla rotazione come prima.
   if (motori.length) aggiungiMotore(motori[0], 1);

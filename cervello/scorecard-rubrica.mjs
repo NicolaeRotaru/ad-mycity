@@ -150,13 +150,15 @@ export function impattoDichiarato(atteso) {
  * «9/12» da solo è una data o un rapporto? (secondo collaudo del 9/12: «9/12 consegnato» contava come impatto).
  * È una data se il giorno è più grande del mese (17/7: nessuno chiude 17 cose su 7), se dopo non c'è
  * niente o c'è un segno o un orario («6/8 (hook», «3/7 15:38»), oppure se dopo c'è una parola di
- * contorno o un participio («6/7 già», «9/12 consegnato»). È un rapporto se dopo c'è una cosa da
- * contare: «4/4 difetti», «5/5 pilastri», «4/12 vicini». Nel dubbio vince la data: costa solo un avviso.
+ * contorno o un participio singolare («6/7 già», «9/12 consegnato»). È un rapporto se dopo c'è una cosa da
+ * contare o un participio plurale: «4/4 difetti», «5/5 pilastri», «4/12 vicini», «6/8 riparati». Nel dubbio vince la data: costa solo un avviso.
  */
 function dataNuda(g, m, dopo) {
   if (!(g >= 1 && g <= 31 && m >= 1 && m <= 12)) return false;
   if (g > m || !dopo || !/^[a-zàèéìòù]/i.test(dopo)) return true;
-  return /^(?:e|ed|già|al|alle|verso|sono|è|entro|ok|ore)$/i.test(dopo) || /^[a-zàèéìòù]+(?:at|it|ut)[aoie][,.;:]?$/i.test(dopo);
+  // Il participio singolare dice una data («9/12 consegnato»), quello plurale conta delle cose («6/8 riparati»,
+  // «10/12 completati»: terzo collaudo del 9/12). «ok» dopo un rapporto conferma il conto («5/5 ok»).
+  return /^(?:e|ed|già|al|alle|verso|sono|è|entro|ore)$/i.test(dopo) || /^[a-zàèéìòù]+(?:at|it|ut)[oa][,.;:]?$/i.test(dopo);
 }
 
 /**

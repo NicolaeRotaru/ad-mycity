@@ -45,7 +45,7 @@ LA SETTIMANA DEL CAPO DEL PERSONALE (turno del lunedì dei senior di MyCity). Au
 
 PREPARAZIONE
 1. Lavora nella repo NicolaeRotaru/ad-mycity (cartella ad-mycity; se non c'è, clonala). Leggi CLAUDE.md, poi cervello/MANUALE-AD.md, poi .claude/agents/capo-del-personale.md e MyCity-Vault/07-Agenti/kit/capo-del-personale-KIT.md.
-2. Se manca cervello/pagella-squadra.mjs, il lavoro del 9/12 non è ancora nel ramo principale: fai `git fetch origin claude/gallant-volta-k3tn0q` e parti da quel ramo. Poi crea il tuo ramo `claude/capo-personale-AAAA-MM-GG` (data di oggi).
+2. Se manca cervello/pagella-squadra.mjs, il lavoro del 9/12 non è ancora nel ramo principale: fai `git fetch origin claude/gallant-volta-k3tn0q` e parti da quel ramo. Poi crea il tuo ramo `claude/capo-personale-AAAA-MM-GG` (data di oggi). Se la richiesta «La settimana del capo del personale» del lunedì prima è ancora aperta, unisci il suo ramo nel tuo prima del passo 6: `git fetch origin claude/capo-personale-<data del lunedì prima> && git merge --no-edit FETCH_HEAD`. Serve perché il turno legge gli esiti dai quaderni: senza quelli della settimana scorsa, richiama lo stesso motore fermo. Se quella richiesta è stata chiusa senza unirla, non unirla. In tutti e due i casi scrivilo nel rapporto.
 3. Tetto: 0,9 milioni di token in tutto e al massimo 8 agenti. Tieni il conto sommando i token che ogni agente riporta quando finisce. Misurato il 9/12: un senior con un compito vero costa fra 138 e 169 mila token. Perciò a ogni senior chiedi UN compito solo e di leggere solo quello che gli serve. Se a metà ti accorgi che superi il tetto, fermati, consegna quello che hai e scrivi perché.
 
 IL LAVORO, IN ORDINE

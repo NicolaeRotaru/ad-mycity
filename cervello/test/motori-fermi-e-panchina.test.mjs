@@ -34,7 +34,7 @@ function repo({ quaderni = {}, panchina = null, sala = "" }) {
   return dir;
 }
 
-test("un motore fermo da più di 30 giorni passa davanti, nell'ordine dell'organigramma", () => {
+test("un motore fermo da più di 30 giorni passa davanti agli altri motori", () => {
   // alfa capofila e attivo, beta attivo, gamma fermo da 100 giorni, delta mai usato.
   const dir = repo({ quaderni: { alfa: "2026-12-07", beta: "2026-12-01", gamma: "2026-08-31" } });
   const giorni = ["2026-12-09", "2026-12-16", "2026-12-23", "2026-12-30"];
@@ -177,6 +177,7 @@ test("--quanti vale anche nella forma --quanti=4, e un valore che non è un nume
   const { spawnSync } = await import("node:child_process");
   const cli = (...a) => spawnSync(process.execPath, [join(radiceRepo(), "cervello/turno-senior.mjs"), ...a], { encoding: "utf8" });
   assert.match(cli("--quanti=4").stdout, /in turno oggi \(4 di /, "--quanti=4 è stato ignorato");
-  const sbagliato = cli("--quanti=abc");
-  assert.equal(sbagliato.status, 2, "--quanti=abc ha dato un turno invece di fermarsi");
+  for (const v of [["--quanti=abc"], ["--quanti=4.5"], ["--quanti", "0"], ["--quanti=-3"], ["--quanti"]]) {
+    assert.equal(cli(...v).status, 2, `«${v.join(" ")}» ha dato un turno invece di fermarsi`);
+  }
 });

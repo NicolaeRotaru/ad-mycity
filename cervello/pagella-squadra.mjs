@@ -62,7 +62,7 @@ export function esitiDi(testo) {
     if (!m) continue;
     const corpo = m[3];
     const pezzoVoto = (corpo.match(/\bV[1-5]\s+C[1-5]\s+A[1-5]\s+K[1-5]\s+I[1-5]\s+M[1-5]\s+E[1-5]\b/) || [])[0] || "";
-    const atteso = ((corpo.match(/·\s*atteso\s*:?\s+(.*?)(?:\s*→|$)/i) || [])[1] || "").trim();
+    const atteso = ((corpo.match(/·\s*atteso\s*:?\s+(.*?)(?:\s*→|\s*·\s*reale\b|$)/i) || [])[1] || "").trim();
     const contesto = corpo.split(" · ")[0].trim();
     fuori.push({
       data: m[1],
