@@ -341,6 +341,59 @@ Aggiornata il 2026-11-26 15:15 da Goku (`…PHDGR6`). Prima di cominciare un lav
 già la stessa cosa: se sì, scrivile invece di rifarlo (regola 3). Oggi tre gruppi lavorano vicini: il cliente nuovo
 (scheda, analisi, preventivo), i contenuti del Tropico, i difetti del sito.
 
+### La pagina Ufficio, dal 2026-12-09 alle 03:00
+Scritta dalla sessione «Coordinamento sessioni pagina ufficio» (`session_01R8112L5J5Chpf7sAHpqzYK`), su richiesta di
+Nicola delle 02:51: «in questo momento tante sessioni stanno lavorando sulla pagina dell'ufficio, seguile tutte e
+assicurati che non si pestano i piedi a vicenda». Ogni file ha un padrone solo. Chi deve toccare un file non suo scrive
+prima al padrone e alla coordinatrice. La mappa è stata mandata alle sessioni 1, 3, 4 e 5 e a quella sull'API alle 02:59.
+
+**L'ordine delle richieste di unione** (aggiornato alle 03:50): la #1263 che archivia diciotto voci finite di
+`LAVORO-APERTO.md`, poi la porta (#1262 con N8N#55), poi la #1260, poi la #1259, poi la #1258, poi i lavori autonomi, poi
+i senior a 200 (#1264), per ultima la grafica. La guardia sugli ordini fermi (ramo `claude/kind-dirac-hq0bcc` in
+ad-mycity e in N8N) entra dopo la #1259. La chat del Worker (`claude/eager-fermi-m43bf3`) entra quando vuole: non tocca
+file dell'Ufficio. Chi viene dopo fa il merge di `main` prima di aprire o aggiornare la sua richiesta. Unisce
+«Review PR e migration» (`session_01R8112Nu3X3ExZo3ntwYSLt`), su mandato di Nicola. La #1264 va in conflitto con la #1260
+su 37 file: si unisce solo dopo la #1260, e `squadra.json` si rigenera con `monta.mjs`, non si scioglie a mano.
+
+**Le regole di stanotte** (dalle 03:40, chieste da «Review PR e migration»). `LAVORO-APERTO.md` e `AZIONI-IN-ATTESA.md`
+sono vicine al tetto di 200.000 caratteri. Nessuno aggiunge carte senza toglierne altrettante. Le voci di
+`LAVORO-APERTO.md` le sposta solo la sessione delle unioni. Alle 03:50 `AZIONI-IN-ATTESA.md` è a 199.510 caratteri su
+`main`, misurata come la misura il cancello (lunghezza in JavaScript). Non ci sono carte chiuse da archiviare: 101 aperte,
+0 chiuse. Una carta va in archivio solo se la sua intestazione è `### ✅` o `### ❌`: con `## ` resta nella coda anche
+se lo Stato dice «NON SI FA». È il caso della carta sulla chiave dell'IA nella #1259 (3.270 caratteri).
+
+**Decisione di Nicola, verso le 03:20,** arrivata a «New session» (`session_01R8112MudDcNBzWuVGhdZVJ`): «quando ha finito ed
+è tutto pronto riaccendi tutti i workflow». Li riaccende solo quella sessione, non la porta. Prima il 90b, poi la
+ricostruzione del 28, poi il 28. Le condizioni: #1262 e N8N#55 unite, `PANNELLO_PASSWORD` su Vercel,
+`/api/ufficio/compito` che risponde 401 senza login. «Tutti» vuol dire il 28 e il 90b: gli altri flussi spenti restano spenti.
+
+**Decisione di Nicola, alle 03:47,** arrivata a «New session» (`session_01R8112MudDcNBzWuVGhdZVJ`): «crea tu la password».
+`PANNELLO_PASSWORD` creata su Vercel alle 03:47: progetto ad-mycity, solo produzione, tipo sensitive, 28 caratteri a caso.
+Il primo passo della consegna della porta è fatto. Una variabile sensitive Vercel non la fa più rileggere: la sessione
+conferma di aver consegnato a Nicola il file con la password alle 03:47, nella sua chat, con l'invito a salvarla nel
+gestore delle password. Nelle anteprime di Vercel la variabile non c'è: lì l'Ufficio resta chiuso a tutti (letto in
+`lib/accesso.ts`, non provato su un'anteprima).
+
+**Decisione di Nicola, verso le 03:50,** arrivata a «Senior a 200» (`session_01R8112KExDt196LnmFqKJu7`): «il totale è 201 e se
+è tutto fatto bene apri la pr». I senior diventano 201, contando il capo del personale. La sessione porta sulla #1264
+l'unione di prova con la #1260 (34 file, 24 solo per il numero), ma la #1264 si unisce sempre dopo la #1260.
+
+**La riga della Carta è cambiata alle 03:49** (lavori autonomi, commit `edf2de7`): dice anche come promettere una data
+dentro un compito dell'Ufficio, «PRESO: t-xxxxxx entro AAAA-MM-GG · perché». `node cervello/carta-caccia.mjs --scrivi`
+sostituisce la riga vecchia senza doppiarla; le schede nuove dei 200 senior la ricevono dopo l'unione dei lavori autonomi.
+
+| # | Sessione | Lavoro | File suoi |
+|---|---|---|---|
+| 1 | «Chiudi la porta dell'Ufficio» (`session_01R8112NU7ad4jHsD1Uk2S8b`), ad-mycity#1262 e N8N#55, aperte alle 03:20 | Login su tutte le rotte `/api/ufficio/`, la conversazione passata fuori dal campo `compito`. Flussi 28 e 90b in pausa su n8n dalle 02:51 | `pannello/src/middleware.ts`, `lib/serratura.ts`, `lib/rotte-scriventi.ts`, `app/api/ufficio/**`, `lib/ufficio/chat.ts`, `lib/ufficio/via-ad.ts`, `lib/store.ts` (parte ufficio); flussi n8n 28, 90, 90b. In `Ufficio.tsx` solo il minimo |
+| 2 | «Gestione e ottimizzazione dipendenti» (`session_01R8112MK27Yb8Kp4FhKbP1Y`), ad-mycity#1260 | Il senior capo-del-personale, il 136°. Finita, aspetta il merge | `lib/ufficio/squadra.json` (+1), `cervello/prompt-senior.mjs`, `AGENTI.md`, `ORGANIGRAMMA.md`, `people-talent.md`, `prompt-engineer.md` |
+| 3 | «Lavori autonomi per senior» (`session_01R8112NYj9TErTjSjx4t6nW`), ramo `claude/gallant-curie-m7vm42` | I senior che trovano lavori da soli, e la loro casella nell'Ufficio | `cervello/lavori-trovati.mjs`, `lib/ufficio/caccia.ts`, `app/api/ufficio/lavori-trovati/route.ts`, la riga nuova della Carta nei mansionari e in `prompt-senior.mjs`. In `Ufficio.tsx` solo l'aggancio: la casella sta in un componente a parte |
+| 4 | «Senior a 200» (`session_01R8112KExDt196LnmFqKJu7`), ad-mycity#1264 in bozza, aperta alle 03:43 | La squadra da 135 a 200, 201 con il capo del personale. Dopo l'unione si rilanciano `monta.mjs` e `carta-caccia.mjs` | Le schede nuove in `.claude/agents/`, i kit, `AGENTI.md`, `ORGANIGRAMMA.md`, `squadra.json`. Non tocca `Ufficio.tsx` né `pianta.ts` |
+| 5 | «Grafica ed efficienza pagina ufficio» (`session_01R8112MoAXDdbKpFpqGaBJt`), ramo `claude/stoic-mayer-dc50q7` | Rifà la pagina in pezzi. Anteprima pronta, aspetta il via di Nicola | `components/ufficio/Ufficio.tsx` intero, `lib/ufficio/pianta.ts`, i pezzi nuovi. Il codice parte dopo il via, da un `main` con dentro 1-4, e la pianta va disegnata per circa 200 |
+| — | «Analisi ufficio completa» (`session_01R8112LxiisxrWxrK72zWQF`), ad-mycity#1258 | La radiografia della pagina. Aspetta il sì di Nicola per mandare dodici note alla grafica e ai lavori autonomi | Solo referti in `consegne/audit/` |
+| — | «New session» sugli errori della chat (`session_01R8112MudDcNBzWuVGhdZVJ`), dalle 03:03 | Ha trovato perché la chat dell'Ufficio dà errore. Riaccende i flussi 90b e 28 alle condizioni scritte sopra. Non cambia la credenziale | I flussi 28 e 90b, solo per la riaccensione |
+| — | La sessione sull'API a pagamento (`session_01R8112LJngsmw21NC4vXcsW`), ad-mycity#1259 | Non lavora sull'Ufficio. Non tocca i flussi 28, 90, 90b né `lib/ufficio/` senza scrivere alla porta. Alle 03:49 le è stato chiesto di mettere `### ❌` sulla carta della chiave dell'IA e passare `housekeeping-azioni.mjs` | `pannello/src/lib/ai.ts`, `ai-budget.ts` |
+| — | «Metti una guardia vera sugli ordini fermi» (`session_01R8112LWRvBaAnJz9ARNYnT`), ramo `claude/kind-dirac-hq0bcc` in ad-mycity e in N8N | La guardia sugli ordini fermi, il flusso 21 e le carte 334 e 335 (circa 1.060 caratteri l'una). Aspetta che Nicola apra le due richieste. Entra dopo la #1259, perché le sue carte stanno nella coda solo se la #1259 libera spazio | `cervello/mappa-copertura.mjs`, `cervello/sentinelle.md`, `memoria-squadra/live-ops.md`, N8N `flussi/21-sentinella-dati/` |
+
 | Sessione | Lavoro | File suoi |
 |---|---|---|
 | «Settimane 3 e 4 dei social su vast.ai» (`session_01R8112L59PteEZubbB8TbAL`, figlia dell'AD `…R8112L3E4QNXxmKVKuh8qB`), dal 2026-12-03 17:04 | Il programma che fa foto, voci e clip su vast.ai, poi i 112 pezzi dal 17/12 al 30/12 di MyCity e SDG. Tetto 5 $ | `creativi/studio-social/` (programma vast nuovo, foto-ai, voci, video-ai), calendari delle settimane 3 e 4, skill `contenuti-premium` |
