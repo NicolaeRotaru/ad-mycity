@@ -1,15 +1,15 @@
 {
   "_cosa_e": "Guardiano stampo senior: legge il CONTENUTO di mansionario, kit e quaderno di ogni agente e lo confronta col debito dichiarato in cervello/stampo-baseline.json.",
   "_cosa_NON_prova": "Non prova che un kit sia BUONO né che un ESITO sia vero: misura spessore relativo, fotocopie, struttura e presenza di righe ESITO datate. Un kit lungo e originale può essere sbagliato, e una riga ESITO può contenere un numero inventato — quella parte la giudicano il direttore-creativo e la calibrazione, non questo controllo.",
-  "aggiornato": "2026-12-09 03:48",
+  "aggiornato": "2026-12-09 05:04",
   "origine": "cloud",
   "copertura": 201,
   "scritto_da": "stampo-check.mjs",
   "totale_agenti": 201,
   "soglia_sottile_byte": 6051,
   "quaderni": {
-    "vivi": 110,
-    "vuoti": 63,
+    "vivi": 111,
+    "vuoti": 62,
     "fermi": 28,
     "assenti": 0
   },
@@ -17,7 +17,7 @@
   "senza_difetti": 95,
   "per_tipo": {
     "loop_senza_varianti": 82,
-    "quaderno_vuoto": 63,
+    "quaderno_vuoto": 62,
     "quaderno_fermo": 28,
     "kit_fotocopia": 10,
     "kit_struttura_rotta": 9,
@@ -306,6 +306,10 @@
       "difetto": "quaderno_vuoto"
     },
     {
+      "nome": "live-ops",
+      "difetto": "quaderno_vuoto"
+    },
+    {
       "nome": "platform-infra",
       "difetto": "quaderno_vuoto"
     },
@@ -352,6 +356,12 @@
       "difetto": "quaderno_vuoto",
       "azione": "togli-e-scrivi-data",
       "testo": "e scrivi in ultimo_esito \"legale-contrattualista\": \"2026-12-04\""
+    },
+    {
+      "nome": "live-ops",
+      "difetto": "quaderno_vuoto",
+      "azione": "togli-e-scrivi-data",
+      "testo": "e scrivi in ultimo_esito \"live-ops\": \"2026-12-09\""
     },
     {
       "nome": "platform-infra",
