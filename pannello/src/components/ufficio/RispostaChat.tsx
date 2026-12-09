@@ -6,7 +6,8 @@
  *
  * La divisione in sezioni è in @/lib/ufficio/risposta (funzione pura, provata): il punto e «Cosa non ho
  * verificato» sempre aperti; in una risposta lunga le altre sezioni partono chiuse, con il titolo che fa da
- * indice. «Chi ci ha lavorato» e «Colleghi sentiti» in fondo, sempre visibili.
+ * indice. «Chi ci ha lavorato» e «Colleghi sentiti» in fondo, sempre visibili, e sotto l'avviso se la risposta è
+ * stata tagliata. Un titolo senza niente sotto si mostra come titolo: niente sparisce.
  *
  * Il Markdown passa da MarkdownPigro (si scarica solo quando serve; nell'attesa si legge il testo semplice).
  * Niente HTML grezzo: react-markdown senza rehype-raw lo mostra come testo, e i link «javascript:» li toglie lui.
@@ -15,6 +16,7 @@ import { useMemo, useState } from "react";
 import type { Components } from "react-markdown";
 import MarkdownPigro from "@/components/MarkdownPigro";
 import { dividiRisposta } from "@/lib/ufficio/risposta";
+import { AVVISO_TAGLIO } from "@/lib/ufficio/compito";
 
 const TITOLETTO = "mb-[5px] mt-[13px] text-[1em] font-bold leading-[1.35] text-[#fff6ea] first:mt-0";
 const MD: Components = {
@@ -29,7 +31,10 @@ const MD: Components = {
   ol: ({ node: _n, ...p }) => <ol className="my-[8px] list-decimal space-y-[5px] pl-[21px] first:mt-0 last:mb-0" {...p} />,
   li: ({ node: _n, ...p }) => <li className="pl-[3px] marker:text-[#9d9282]" {...p} />,
   strong: ({ node: _n, ...p }) => <strong className="font-bold text-[#fff6ea]" {...p} />,
-  a: ({ node: _n, ...p }) => <a className="text-[#e9a084] underline" target="_blank" rel="noreferrer noopener" {...p} />,
+  // Un link che react-markdown ha svuotato («javascript:», «data:») non è più un link: senza indirizzo, aperto in una
+  // scheda nuova, apriva una copia del Pannello (collaudo del 10/12/2026).
+  a: ({ node: _n, href, ...p }) =>
+    href ? <a className="text-[#e9a084] underline" href={href} target="_blank" rel="noreferrer noopener" {...p} /> : <span {...p} />,
   blockquote: ({ node: _n, ...p }) => <blockquote className="my-[8px] border-l-2 border-[#5b4a3e] pl-[13px] text-[#cfc4b6]" {...p} />,
   hr: () => <hr className="my-[13px] border-0 border-t border-[rgba(255,236,214,0.1)]" />,
   code: ({ node: _n, className, ...p }) =>
@@ -53,7 +58,7 @@ const Testo = ({ children }: { children: string }) => (
 export default function RispostaChat({ testo }: { testo: string }) {
   const d = useMemo(() => dividiRisposta(testo), [testo]);
   const [aperte, setAperte] = useState<ReadonlySet<number>>(() => new Set());
-  const chiudibili = d.lunga ? d.sezioni.flatMap((s, i) => (s.aperta ? [] : [i])) : [];
+  const chiudibili = d.lunga ? d.sezioni.flatMap((s, i) => (s.aperta || !s.corpo ? [] : [i])) : [];
   const tutteAperte = chiudibili.length > 0 && chiudibili.every((i) => aperte.has(i));
   const gira = (i: number) =>
     setAperte((a) => {
@@ -68,7 +73,7 @@ export default function RispostaChat({ testo }: { testo: string }) {
       {d.inizio && <Testo>{d.inizio}</Testo>}
       {d.sezioni.map((s, i) => {
         const punto = /^il punto/i.test(s.titolo);
-        if (!d.lunga || s.aperta)
+        if (!chiudibili.includes(i))
           return (
             <section
               key={i}
@@ -111,6 +116,11 @@ export default function RispostaChat({ testo }: { testo: string }) {
         >
           {tutteAperte ? "Chiudi le sezioni" : `Apri tutte le ${chiudibili.length} sezioni`}
         </button>
+      )}
+      {d.tagliata && (
+        <p role="note" className="m-0 mt-[8px] rounded-[8px] px-[10px] py-[8px] text-[12px] leading-[1.5] text-[#f0b04f]" style={{ background: "rgba(240,176,79,0.08)" }}>
+          {AVVISO_TAGLIO}
+        </p>
       )}
       {d.piede.length > 0 && (
         <div className="mt-[8px] border-t border-[rgba(255,236,214,0.08)] pt-[5px] text-[12px] leading-[1.5] text-[#9d9282]">

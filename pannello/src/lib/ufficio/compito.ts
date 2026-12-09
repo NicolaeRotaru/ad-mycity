@@ -53,7 +53,7 @@ export const COME_SCRIVI =
   "«- **Tocca a te:** …» con una riga per ogni cosa da fare, col verbo e il posto dove farla, oppure «niente», e «- **Quando vuoi:** …». " +
   "Poi «## Cosa non ho verificato»: in poche righe, cosa non è stato provato e di quanto fidarsi. " +
   "Poi il lavoro, solo quello che il punto non dice già, in sezioni con un titolo «## » in parole semplici, mai in maiuscolo: ognuna apre con una frase che dice di cosa parla e a cosa serve. " +
-  "Per ultima «## Dettagli tecnici»: solo lì codici, sigle, percorsi dei file e comandi. " +
+  "Per ultima «## Dettagli tecnici»: solo lì codici, sigle, percorsi dei file e comandi. Le righe «Chi ci ha lavorato», «Colleghi sentiti», «TROVATO», «PRESO» e «CHIUSO» vanno dopo, in fondo a tutto: la chat le trova anche lì. " +
   "In tutto il testo: frasi corte, un'idea per frase, sotto le 30 parole; ogni numero col suo metro e la sua fonte («3 negozi su 14, letti dal database alle 22:50»); " +
   "un esempio concreto, con nomi e giorni veri, per ogni cosa nuova; le parole tecniche spiegate nella stessa riga; la stessa cosa mai in due sezioni; " +
   "niente icone né emoji, niente righe di trattini, niente tabelle con più di tre colonne. " +
@@ -177,8 +177,28 @@ function preparaCompitoSenzaChat(
 
 /** Fin dove la chat mostra una risposta. COME_SCRIVI chiede di restare sotto i 12.000 caratteri: c'è margine. */
 export const TETTO_RISPOSTA = 16_000;
-export const NOTA_TAGLIO =
-  "…\n\n*La risposta continuava, ma la chat ne mostra al massimo 16.000 caratteri. Chiedi qui sotto la parte che ti serve: la squadra ricorda questo scambio.*";
+/** Il testo dell'avviso; NOTA_TAGLIO è il pezzo esatto in fondo alla risposta, che la chat riconosce e mostra a parte. */
+export const AVVISO_TAGLIO =
+  "La risposta continuava, ma la chat ne mostra al massimo 16.000 caratteri. Chiedi qui sotto la parte che ti serve: la squadra ricorda questo scambio.";
+export const NOTA_TAGLIO = `\n\n${AVVISO_TAGLIO}`;
+/** Fin dove `esito` porta la risposta in una riga sola (nei riassunti): oltre, nell'elenco dei compiti si apre la risposta intera. */
+export const SOGLIA_ESITO = 400;
+export const rispostaOltreEsito = (c: { risposta: string | null }) => !!c.risposta && c.risposta.replace(/\s+/g, " ").trim().length > SOGLIA_ESITO;
+
+const RIGA_PIEDE = /^\s*(?:[-*]\s+)?\**\s*(chi ci ha lavorato|colleghi sentiti)\s*\**\s*:/i;
+/**
+ * Una risposta oltre TETTO_RISPOSTA, tagliata senza rompere la chat (collaudo del 10/12/2026): un blocco di codice
+ * lasciato aperto si chiude, sennò tutto quello che segue diventa codice; le righe «Chi ci ha lavorato» e «Colleghi
+ * sentiti» della parte tolta si tengono; in fondo l'avviso, sempre l'ultimo pezzo.
+ */
+export function tagliaRisposta(intero: string): string {
+  if (intero.length <= TETTO_RISPOSTA) return intero;
+  const testa = intero.slice(0, TETTO_RISPOSTA);
+  const recinti = testa.match(/^\s*(```|~~~)/gm) ?? [];
+  const chiudi = recinti.length % 2 === 1 ? `\n${recinti[recinti.length - 1].trim()}` : "";
+  const piede = intero.slice(TETTO_RISPOSTA).split("\n").slice(1).filter((r) => RIGA_PIEDE.test(r));
+  return `${testa}…${chiudi}${piede.length ? `\n\n${piede.join("\n")}` : ""}${NOTA_TAGLIO}`;
+}
 
 /** Un compito già in coda, come lo mostra l'ufficio. */
 export type CompitoUfficio = {
@@ -192,7 +212,7 @@ export type CompitoUfficio = {
   testo: string;
   /** l'inizio del risultato, quando c'è */
   esito: string | null;
-  /** il risultato intero (fino a 8.000 caratteri), solo quando `esito` non basta a contenerlo */
+  /** il risultato intero, con gli a capo (fino a TETTO_RISPOSTA, poi tagliato con l'avviso): dal 10/12 anche quando è corto */
   risposta: string | null;
   /** la chat dell'ufficio a cui appartiene; null per i compiti dati prima delle chat o dalle schede (la loro chat è il compito stesso: `chatDelCompito`) */
   chat: string | null;
@@ -226,14 +246,14 @@ export function leggiCompito(r: {
   if (!m) return null;
   const i = richiesta.indexOf("\nIl compito:\n");
   const testo = i >= 0 ? richiesta.slice(i + "\nIl compito:\n".length) : "";
-  const esito = r.risultato ? corto(String(r.risultato), 400) : null;
+  const esito = r.risultato ? corto(String(r.risultato), SOGLIA_ESITO) : null;
   const intero = r.risultato ? String(r.risultato).trim() : "";
   // La risposta dell'AD a un compito è il lavoro stesso: le prime 400 lettere non bastano a leggerla.
-  const tagliato = intero.replace(/\s+/g, " ").length > 400;
   // Fino al 9/12/2026 il taglio era a 8.000 caratteri e muto: della risposta sul SEO (20.000) si vedeva meno della
   // metà, e niente diceva che mancava il resto. Ora il tetto è più alto della lunghezza che COME_SCRIVI chiede, e
-  // quando scatta lo dice.
-  const risposta = tagliato ? (intero.length > TETTO_RISPOSTA ? intero.slice(0, TETTO_RISPOSTA) + NOTA_TAGLIO : intero) : null;
+  // quando scatta lo dice. Dal 10/12 arriva intera anche una risposta corta: in `esito` gli a capo sono schiacciati in
+  // una riga, e la chat formattata faceva di «## Fatto⏎Ho aggiornato la scheda» un titolo solo, cioè una bolla vuota.
+  const risposta = intero ? tagliaRisposta(intero) : null;
   return {
     id: r.id,
     creato: r.created_at,

@@ -28,7 +28,7 @@ import { costruisciSede, PHI, type Sede, type SquadraIn } from "@/lib/ufficio/se
 import { osservazioni, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
 import { chiSaFare, type ProfiloSenior } from "@/lib/ufficio/abilita";
 import { CHAT_LUNGA, chiSeNeOccupa, elencoChat } from "@/lib/ufficio/chat";
-import { chatDelCompito, compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
+import { chatDelCompito, compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, rispostaOltreEsito, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
 import { postiVeri } from "@/lib/ufficio/posti-veri";
 import { datiPianta, profiliDa, type Lettera, type StanzaSquadra } from "@/lib/ufficio/dal-vivo";
 import Pianta, { type OpzioniPianta, type PiantaHandle } from "./Pianta";
@@ -675,7 +675,7 @@ export default function Ufficio() {
                   )}
                 </div>
                 <div className="line-clamp-2 break-words text-[#e6dccf]">{c.testo}</div>
-                {c.risposta ? (
+                {rispostaOltreEsito(c) ? (
                   <details className="mt-[3px] text-[#b5a998]">
                     <summary className="line-clamp-3 cursor-pointer break-words">{c.esito}</summary>
                     <div className="mt-[5px] whitespace-pre-wrap break-words text-[#d9cfc2]">{c.risposta}</div>
@@ -734,15 +734,25 @@ export default function Ufficio() {
     const m = compiti && chatAttiva ? compiti.find((c) => chatDelCompito(c) === chatAttiva) : undefined;
     return m ? `${chatAttiva}|${m.id}|${m.stato}` : "";
   }, [compiti, chatAttiva]);
+  // Dove sta leggendo Nicola: il messaggio in cima alla vista e quanto ci è dentro. Serve a non perdere il punto quando
+  // ingrandisce o riduce la chat (collaudo del 10/12/2026: prima ingrandire riportava all'ultimo scambio).
+  const letturaChat = useRef<{ id: string; dentro: number } | null>(null);
+  const ancoraChat = useRef(-1);
+  const segnaLettura = (lista: HTMLOListElement) => {
+    if (Math.abs(lista.scrollTop - ancoraChat.current) <= 1) return; // l'ha spostata il programma, non Nicola
+    const li = Array.from(lista.children).find((c) => (c as HTMLElement).offsetTop + (c as HTMLElement).offsetHeight > lista.scrollTop) as HTMLElement | undefined;
+    letturaChat.current = li?.dataset.id ? { id: li.dataset.id, dentro: (lista.scrollTop - li.offsetTop) / Math.max(1, li.offsetHeight) } : null;
+  };
   useEffect(() => {
     const lista = listaChatRef.current;
+    letturaChat.current = null;
     if (!lista) return;
     let messo = -1;
     const ancora = () => {
       const ultimo = lista.querySelector<HTMLElement>("[data-ultimo]");
       if (!ultimo) return;
       lista.scrollTop = Math.max(0, ultimo.offsetTop - 8);
-      messo = lista.scrollTop;
+      messo = ancoraChat.current = lista.scrollTop;
     };
     ancora();
     // Il testo formattato si scarica la prima volta un attimo dopo, e cambia l'altezza dei messaggi sopra: si
@@ -753,7 +763,36 @@ export default function Ufficio() {
       }, ms),
     );
     return () => id.forEach(clearTimeout);
-  }, [ultimoChat, tab, chatGrande]);
+  }, [ultimoChat, tab]);
+  // Ingrandire o ridurre: la lista torna dove Nicola stava leggendo (o sull'ultimo scambio, se non aveva scorso). Sul
+  // telefono, dopo «Riduci», la pagina torna sulla chat: senza, restava sulla pianta (collaudo del 10/12/2026).
+  const eraGrande = useRef(false);
+  useEffect(() => {
+    if (eraGrande.current === chatGrande) return;
+    eraGrande.current = chatGrande;
+    if (!chatGrande && window.matchMedia("(max-width: 899px)").matches) colonnaRef.current?.scrollIntoView({ block: "start" });
+    const lista = listaChatRef.current;
+    if (!lista) return;
+    const l = letturaChat.current;
+    const li = l ? (Array.from(lista.children).find((c) => (c as HTMLElement).dataset.id === l.id) as HTMLElement | undefined) : undefined;
+    const giu = li && l ? li.offsetTop + l.dentro * li.offsetHeight : (lista.querySelector<HTMLElement>("[data-ultimo]")?.offsetTop ?? 8) - 8;
+    lista.scrollTop = Math.max(0, giu);
+    ancoraChat.current = lista.scrollTop;
+  }, [chatGrande]);
+  // La chat ingrandita copre la pagina: quello che sta sotto non si raggiunge col tasto Tab né col dito (collaudo del
+  // 10/12/2026: il Tab usciva dalla chat dopo 4 passi). Lo sfondo resta toccabile: chiude.
+  useEffect(() => {
+    const col = colonnaRef.current;
+    if (!chatGrande || !col) return;
+    const spenti: HTMLElement[] = [];
+    for (let n: HTMLElement = col; n.parentElement && n !== document.body; n = n.parentElement)
+      for (const f of Array.from(n.parentElement.children))
+        if (f !== n && f instanceof HTMLElement && !f.hasAttribute("inert") && !f.hasAttribute("data-sfondo-chat")) {
+          f.setAttribute("inert", "");
+          spenti.push(f);
+        }
+    return () => spenti.forEach((f) => f.removeAttribute("inert"));
+  }, [chatGrande]);
   const sceltaChat = useMemo(() => chiSeNeOccupa(chat, profili, sceltoChat, titoliStanze, chatAttiva !== null), [chat, profili, sceltoChat, titoliStanze, chatAttiva]);
   const chiedi = async () => {
     const testo = chat.trim();
@@ -1188,14 +1227,14 @@ export default function Ufficio() {
         {chatAttiva === null && <p className="m-0 text-[13px] text-[#9d9282]">Chat nuova: scrivi la prima domanda qui sotto.</p>}
         {messaggi.length > 0 && (
           // In ordine di tempo, dal più vecchio: l'ultimo scambio sta in fondo e la lista si ferma al suo inizio.
-          <ol ref={listaChatRef} aria-live="polite" className="uf-chat-lista uf-scroll relative m-0 flex list-none flex-col gap-[21px] overflow-y-auto overscroll-contain p-0 pr-[5px]">
+          <ol ref={listaChatRef} onScroll={(ev) => segnaLettura(ev.currentTarget)} aria-live="polite" className="uf-chat-lista uf-scroll relative m-0 flex list-none flex-col gap-[21px] overflow-y-auto overscroll-contain p-0 pr-[5px]">
             {messaggi
               .slice(0, 40)
               .reverse()
               .map((c, i, tutti) => {
                 const st = STATO_COMPITO[c.stato] ?? { parola: c.stato, colore: "#9a9aa6" };
                 return (
-                  <li key={c.id} data-ultimo={i === tutti.length - 1 ? "" : undefined} className="uf-bolla flex flex-col gap-[8px]">
+                  <li key={c.id} data-id={c.id} data-ultimo={i === tutti.length - 1 ? "" : undefined} className="uf-bolla flex flex-col gap-[8px]">
                     <div className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-[16px_16px_4px_16px] bg-[#5b3326] px-[13px] py-[10px]">{c.testo}</div>
                     <div className="w-full max-w-[96%] rounded-[16px_16px_16px_4px] px-[16px] py-[13px]" style={{ background: "rgba(255,236,214,0.07)" }}>
                       <div className="mb-[8px] flex flex-wrap items-center gap-x-[8px] text-[12px]">
@@ -1238,7 +1277,10 @@ export default function Ufficio() {
                 ev.preventDefault();
                 chiedi();
               }
-              if (ev.key === "Escape") ev.stopPropagation();
+              if (ev.key === "Escape") {
+                ev.stopPropagation(); // chi scrive non perde il senior scelto né la pianta
+                setChatGrande(false); // ma la chat ingrandita si chiude, come dice il suo tasto (collaudo del 10/12)
+              }
             }}
           />
           {sceltaChat && (
@@ -1551,7 +1593,7 @@ export default function Ufficio() {
           </div>
         </section>
 
-        {chatGrande && <div aria-hidden className="fixed inset-0 z-[59]" style={{ background: "rgba(10,8,6,0.62)", backdropFilter: "blur(3px)" }} onClick={() => setChatGrande(false)} />}
+        {chatGrande && <div aria-hidden data-sfondo-chat="" className="fixed inset-0 z-[59]" style={{ background: "rgba(10,8,6,0.62)", backdropFilter: "blur(3px)" }} onClick={() => setChatGrande(false)} />}
         <aside
           ref={colonnaRef}
           // La scheda è appena arrivata sotto il dito: il tocco era per la pianta, non per lei.
