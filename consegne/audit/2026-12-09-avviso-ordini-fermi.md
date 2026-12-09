@@ -28,7 +28,7 @@ Un ordine già confermato che aspetta la sua fascia oraria non suona: è normale
 ## Cosa devi fare
 
 - **Unisci le due richieste di unione.** La prima è nel repository dei flussi e porta la regola con le sue prove. La seconda è quella dell'AD e porta la memoria.
-- **Scrivi «ok 334».** Accendo il flusso 21 con gli avvisi veri.
+- **Scrivi «ok 336».** Accendo il flusso 21 con gli avvisi veri.
 - **Scegli cosa fare dei due appuntamenti del Pannello**, card #335. Io consiglio di spegnerli. Ogni mattina mettono in coda 1 giro e circa 5 compiti che nessuno esegue.
 - **Conferma l'orario di silenzio.** Di notte, dalle 22 alle 7, la sentinella non scrive. Alle 7 manda un messaggio solo con quello che è successo nella notte. Se vuoi altri orari, dimmeli.
 
@@ -80,7 +80,7 @@ Il battito accoda lavori solo quando c'è la memoria; toglierlo non tocca la cha
 - **Regola:** `codice/valuta-sentinelle.js`, blocco «gli ordini fermi». Fermo = ultimo passo (max di `created_at`, `accepted_at`, `ready_at`, `picked_up_at`) più vecchio di `ORE_ORDINE_FERMO` (2) ore, e in più `delivery_status = NEW`, oppure fascia finita, oppure fascia illeggibile. Sentinella `ordini-fermi`, 🔴, firma = elenco degli `id`. `SILENZIO` «22-7» nel Config: di notte non manda e non tocca la memoria. Sostituisce la vecchia «fascia illeggibile e creato da più di 2 ore». La lettura degli ordini chiede in più `accepted_at,ready_at,picked_up_at` (nessun dato del cliente).
 - **Prove:** `node --test flussi/test/21-sentinella-dati.test.mjs` → 29 su 29. Rimisurate il 2026-12-09 03:15 con le prove finali: 13 su 29 rosse sul codice di prima della regola (`f64cdec`), 8 su 29 rosse sul primo commit, prima delle correzioni del collaudo (`fdfa27b`). Mutanti: togliere «da confermare è sempre fermo» → 5 rosse; firma solo numero → 1 rossa; togliere il rimedio al taglio → 1 rossa. Suite intera `node --test "flussi/test/*.test.mjs"` → 424 passate, 0 fallite, 2 saltate su 426.
 - **Collaudo** (agente `qa`, 9/12 ~03:20): grave `SILENZIO` mancante → corretto; minori corretti: firma con lo stato, durata di «affidato», date nulle e future, carta non pagata, taglio dell'entità HTML. Non corretti: doppio segnale ritardo+fermo; messaggio quando un ordine riparte; `quando(null)` = 1970 nelle altre sentinelle (vecchio, fuori da questa regola); stati in minuscolo (il vincolo del database su `delivery_status` accetta solo maiuscole).
-- **Accensione (dopo «ok 334» e il merge):** `N8N_API_KEY=… node flussi/21-sentinella-dati/costruisci.mjs --manda --vero`, poi accendere il flusso in n8n. La chiave n8n la mette il proxy della sessione.
+- **Accensione (dopo «ok 336» e il merge):** `N8N_API_KEY=… node flussi/21-sentinella-dati/costruisci.mjs --manda --vero`, poi accendere il flusso in n8n. La chiave n8n la mette il proxy della sessione.
 - **Cron:** `pannello/vercel.json` → `/api/heartbeat` `0 9 * * *` (UTC, cioè le 10:00 d'inverno a Piacenza) e `/api/report?genera=giornaliero` `7 19 * * *`. Rotte: `pannello/src/app/api/heartbeat/route.ts`, `pannello/src/app/api/report/route.ts`.
 - **Fatto corretto:** `ad.uso-e-crediti`, caccia «Guardia e conto della sera girano nel Pannello», esenzioni `consegne/radiografia/` e `consegne/audit/` (storia). `node cervello/coerenza-fatti.mjs` → exit 0.
 - **Referto del 9/12:** `consegne/audit/2026-12-09-radiografia-ufficio-squadra-azioni.md` non è su `main` né sui rami che ho cercato: ho lavorato coi fatti del messaggio di Nicola e coi dati letti qui.
