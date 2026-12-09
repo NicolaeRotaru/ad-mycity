@@ -1,29 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 04:19",
+  "aggiornato": "2026-12-09 04:41",
   "scansioni": [
-    {
-      "quando": "2026-10-28 11:17",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "Con un confine non intero il cursore a passo 1 non raggiunge il valore d'apertura: etichetta e pallino divergono",
-        "«Vicino a te» misura dal telefono, la cassa dall'indirizzo di consegna: la lista può mostrare negozi che poi la cassa rifiuta",
-        "La pagina Spedizioni e la FAQ dicono «Nei comuni serviti»: col confine a 5 km il comune servito e' in pratica solo Piacenza",
-        "La tendina della posizione dice «Mostriamo i negozi che consegnano al tuo CAP», ma il CAP salvato non lo legge nessuna pagina"
-      ],
-      "nota": "",
-      "file": {
-        "app/near/page.tsx": "864e67c4fe35",
-        "app/shipping/page.tsx": "fcfcf20d3643",
-        "components/LocationPill.tsx": "b83713daac7f",
-        "components/checkout/ShippingAddressForm.tsx": "63aa58a58ed7"
-      }
-    },
     {
       "quando": "2026-10-28 11:17",
       "casa": "marketplace",
@@ -7571,6 +7549,33 @@
       "nota": "",
       "file": {
         "cervello/censimento-macchina.mjs": "79fc50b1e57d"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:41",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "d3daa53b57af",
+        "cervello/censimento-macchina.mjs": "80c7e2d9c949",
+        "cervello/chiusura-loop.mjs": "61f06f528f0b",
+        "cervello/mappa-azienda.mjs": "326a12873d63",
+        "cervello/pagella-squadra.mjs": "07f6fae963ef",
+        "cervello/porta-senior.mjs": "43d7200553f8",
+        "cervello/pota-quaderno.mjs": "886c0e38e2be",
+        "cervello/prompt-senior.mjs": "f98fef5aa612",
+        "cervello/quadro.mjs": "ea403f88feac",
+        "cervello/salute.mjs": "eca01fc060cb",
+        "cervello/scorecard-rubrica.mjs": "f66f2e3f0b11",
+        "cervello/turno-senior.mjs": "0ce5ec3c203a",
+        "cervello/utilizzo-senior.mjs": "f0e048a27752"
       }
     }
   ]
