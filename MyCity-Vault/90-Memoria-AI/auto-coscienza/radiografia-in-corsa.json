@@ -1,38 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 02:48",
+  "aggiornato": "2026-12-09 03:40",
   "scansioni": [
-    {
-      "quando": "2026-10-27 12:53",
-      "casa": "marketplace",
-      "dimensione": "privacy-legale",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/api/kyc/start-check/route.ts": "6039eaaf5eac"
-      }
-    },
-    {
-      "quando": "2026-10-27 12:57",
-      "casa": "marketplace",
-      "dimensione": "ai-endpoints",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "«Traduci» è spento solo sull'ultimo passo. La rotta che avvia il lotto accetta ancora una traduzione, la manda al modello e ne conta la spesa, poi apply la rifiuta: il lavoro è pagato e non si può più usare",
-        "«AI per i negozi» è spenta, ma nessuna rotta del server legge l'interruttore. apply e start restano aperti a una chiamata fatta a mano: oggi le ferma solo la chiave che manca"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/ai/catalog-batch/apply/route.ts": "57b1701020a3"
-      }
-    },
     {
       "quando": "2026-10-27 12:57",
       "casa": "marketplace",
@@ -7478,6 +7447,50 @@
         "cervello/prompt-senior.mjs": "75e1f7385a2f",
         "cervello/quadro.mjs": "cbc663d17b64",
         "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:40",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/capo-del-personale.md": "4769480050ee",
+        ".claude/agents/people-talent.md": "a184d1c85cc2",
+        ".claude/agents/prompt-engineer.md": "ee6def473880"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:40",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1435"
+      ],
+      "nota": "",
+      "file": {
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "ce5c12f06b2f",
+        "cervello/chiusura-loop.mjs": "53b693d51580",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "57af8ca9ca8e",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "bbe25ed8c9f6",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "c687cc82fa8e",
+        "cervello/turno-senior.mjs": "bf29e3596f98",
         "cervello/utilizzo-senior.mjs": "459321aa13f1"
       }
     }

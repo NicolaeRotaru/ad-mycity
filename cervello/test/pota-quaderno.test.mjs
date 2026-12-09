@@ -111,3 +111,15 @@ test("sui quaderni veri, in sola lettura: nessuna riga persa e ultimo esito inva
     assert.deepEqual(conta([...dopo, ...r.storia].filter((x) => x !== "")), conta(testo.split("\n").filter((x) => x !== "")), `${f}: righe perse`);
   }
 });
+
+test("un nome che esce dalla cartella dei quaderni non si pota (radiografia del 9/12)", () => {
+  const radice = mkdtempSync(join(tmpdir(), "pota-nome-"));
+  mkdirSync(join(radice, "memoria-squadra"), { recursive: true });
+  const fuori = "---\nx: 1\n---\n## Esiti\n- 2020-01-01 10:00 · vecchio · V3 C3 A3 K3 I3 M3 E3 (media 3) · atteso 1 → reale 1 · #t\n";
+  writeFileSync(join(radice, "CLAUDE.md"), fuori);
+  for (const nome of ["../CLAUDE", "a/b", "", "Tech"]) {
+    const r = potaSulDisco(nome, { radice, oggi: "2026-12-09", scrivi: true, minimo: 0, giorni: 1 });
+    assert.ok(r.errore, `«${nome}» doveva essere rifiutato`);
+  }
+  assert.equal(readFileSync(join(radice, "CLAUDE.md"), "utf8"), fuori, "il file fuori dai quaderni è stato toccato");
+});

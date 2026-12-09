@@ -1,14 +1,14 @@
 ---
 tipo: attivita-programmata-pronta
-data: 2026-12-09 03:40
-aggiornato: 2026-12-09 04:05
+data: 2026-12-09 03:19
+aggiornato: 2026-12-09 03:38
 stato: pronta, da creare col sì di Nicola
 ---
 
 # Il turno del lunedì dei senior: il testo pronto dell'attività nel cloud
 
 **In parole semplici.** È il lavoro che ogni lunedì mette al lavoro 4 senior e fa fare la pagella al capo del personale.
-Il 9/12 alle 03:39 l'AD ha provato a crearla nel cloud, e il controllo dei permessi della sessione l'ha fermata. Qui c'è
+Il 9/12, poco prima delle 03:20, l'AD ha provato a crearla nel cloud, e il controllo dei permessi della sessione l'ha fermata. Qui c'è
 tutto quello che serve per crearla con un sì.
 
 **Le impostazioni.**
@@ -17,7 +17,7 @@ tutto quello che serve per crearla con un sì.
 - Dove: una sessione nuova a ogni lunedì, nell'ambiente «SDG», che ha già le quattro repo.
 - Costo: tetto di 0,9 milioni di token a settimana, al massimo 8 agenti.
 
-**Perché 4 senior e non 6 (conto rifatto alle 04:05 del 9/12).** Un senior con un compito vero è costato fra 138 e 169 mila
+**Perché 4 senior e non 6 (conto rifatto alle 03:38 del 9/12).** Un senior con un compito vero è costato fra 138 e 169 mila
 token (le due prove del 9/12). Il capo del personale, per la prima pagella, ne ha spesi 263 mila. Sei senior più il capo
 fanno fra 1,09 e 1,28 milioni: sopra il tetto di 0,9. Quattro senior più il capo fanno fra 0,82 e 0,94 milioni: dentro,
 con il margine stretto. La prova a campione non ci sta tutte le settimane, quindi si fa **una settimana sì e una no**, al

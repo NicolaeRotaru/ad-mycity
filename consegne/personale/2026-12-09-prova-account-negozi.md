@@ -1,5 +1,5 @@
 ---
-data: 2026-12-09 03:45
+data: 2026-12-09 03:32
 tipo: referto
 chi-ho-provato: account-negozi
 autore: capo-del-personale

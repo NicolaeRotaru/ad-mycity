@@ -1,5 +1,5 @@
 ---
-data: 2026-12-09 03:40
+data: 2026-12-09 03:32
 tipo: referto
 chi-ho-provato: vendite
 autore: capo-del-personale

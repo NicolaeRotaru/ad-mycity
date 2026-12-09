@@ -168,6 +168,8 @@ export function testaArchivio({ nome, quando, n, dal, al }) {
 export function potaSulDisco(nome, opz = {}) {
   const radice = opz.radice || radiceRepo();
   const oggi = opz.oggi || adessoPiacenza().slice(0, 10);
+  // Solo nomi di senior: un «../qualcosa» farebbe potare un file fuori dai quaderni (radiografia del 9/12).
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(String(nome))) return { nome, errore: `«${nome}» non è il nome di un senior` };
   const percorso = join(radice, "memoria-squadra", `${nome}.md`);
   if (!existsSync(percorso)) return { nome, errore: `nessun quaderno in memoria-squadra/${nome}.md` };
   const testo = readFileSync(percorso, "utf8");
