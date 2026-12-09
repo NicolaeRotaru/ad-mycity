@@ -15,10 +15,10 @@ Con Instagram e Facebook collegati, il carosello di un mercoledì alle 13:00 esc
 
 ## Cosa devi fare
 **Instagram e Facebook (carta 333)**, circa dieci minuti dal computer:
-1. Nell'app Instagram di mycity.pc: Impostazioni, «Tipo di account e strumenti», passa ad account professionale di tipo «Azienda». Poi collegalo alla pagina Facebook «mycity».
-2. In Meta Business Suite, Impostazioni: aggiungi al portafoglio la pagina «mycity» (Account, Pagine) e l'Instagram mycity.pc (Account, Account Instagram).
-3. Sempre lì, in Utenti di sistema: apri quello che usi per Tropico Latino, premi «Assegna risorse» e dagli pagina e Instagram di MyCity col controllo completo.
-4. Scrivi «ok 333».
+- Primo: nell'app Instagram di mycity.pc: Impostazioni, «Tipo di account e strumenti», passa ad account professionale di tipo «Azienda». Poi collegalo alla pagina Facebook «mycity».
+- Secondo: in Meta Business Suite, Impostazioni: aggiungi al portafoglio la pagina «mycity» (Account, Pagine) e l'Instagram mycity.pc (Account, Account Instagram).
+- Terzo: sempre lì, in Utenti di sistema: apri quello che usi per Tropico Latino, premi «Assegna risorse» e dagli pagina e Instagram di MyCity col controllo completo.
+- Quarto: scrivi «ok 333».
 
 **TikTok (carta 334)**, una parola: «ok 334» oppure «334 esterno».
 
@@ -29,9 +29,9 @@ Con Instagram e Facebook collegati, il carosello di un mercoledì alle 13:00 esc
 - I prezzi dei programmi esterni non li ho confrontati.
 
 ## Le tre strade per TikTok
-1. **Promemoria su Telegram (consigliata).** All'ora del calendario arriva il video col testo e gli hashtag, e Nicola pubblica dall'app. Non costa niente e si costruisce sul calendario che c'è già. Tiene anche il paletto dell'anteprima da approvare.
-2. **Programma esterno già approvato da TikTok.** Pubblica da solo all'ora giusta, e di solito si paga un abbonamento al mese. È una spesa, quindi resta rossa: serve il confronto dei prezzi e la firma di Nicola.
-3. **Collegamento ufficiale costruito da noi.** Serve un'app per sviluppatori TikTok e poi il suo esame. Finché l'esame non passa, i video escono visibili solo al proprietario. In più l'esame vuole app per un pubblico ampio, non per uso interno. Sono settimane di attesa con un esito incerto.
+- **Promemoria su Telegram (consigliata).** All'ora del calendario arriva il video col testo e gli hashtag, e Nicola pubblica dall'app. Non costa niente e si costruisce sul calendario che c'è già. Tiene anche il paletto dell'anteprima da approvare.
+- **Programma esterno già approvato da TikTok.** Pubblica da solo all'ora giusta, e di solito si paga un abbonamento al mese. È una spesa, quindi resta rossa: serve il confronto dei prezzi e la firma di Nicola.
+- **Collegamento ufficiale costruito da noi.** Serve un'app per sviluppatori TikTok e poi il suo esame. Finché l'esame non passa, i video escono visibili solo al proprietario. In più l'esame vuole app per un pubblico ampio, non per uso interno. Sono settimane di attesa con un esito incerto.
 
 ---
 **Dettagli tecnici**
