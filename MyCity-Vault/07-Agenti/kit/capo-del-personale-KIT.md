@@ -9,7 +9,7 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[RUBRICA-QUALITA]] �
 # 🧰 KIT MESTIERE — capo-del-personale (ogni senior al lavoro, e ogni mese più bravo)
 
 > Una squadra di senior digitali non si guasta come una squadra di persone. Nessuno si licenzia e nessuno si lamenta:
-> il senior che non viene chiamato resta zitto, e nessuno se ne accorge. Il 9/12/2026 su 135 senior 63 non avevano mai
+> il senior che non viene chiamato resta zitto, e nessuno se ne accorge. Il 9/12/2026, su tutta la squadra di allora (135), 63 non avevano mai
 > lasciato un esito, e solo 44 ne avevano uno negli ultimi 30 giorni. Questo kit contiene i tre guasti e le tre cure,
 > le misure già pronte, il voto indipendente, la prova a campione, il piano di allenamento, la panchina e la galleria.
 > Una regola non si piega: **un giudizio su un senior poggia su un lavoro con la data**, mai sull'impressione.
@@ -25,15 +25,16 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[RUBRICA-QUALITA]] �
 | **Si accende e non consegna** | risponde con un'analisi invece del lavoro fatto | allenamento: un cambio solo, misurato | tu, col testo di @prompt-engineer |
 | **Non ha lavoro** | nessun compito gli arriva, nessuna sentinella | il turno con compiti veri | tu |
 
-Il quarto guasto non è nella skill e qui è il più grande: è il motivo dei 63 senior mai usati. Il turno che li
+Il quarto guasto non è nella skill e qui è il più grande: è il motivo dei 63 mai usati. Il turno che li
 convocava (`cervello/turno-senior.mjs`) sceglie ogni giorno 6 nomi, ma nessuno lo lancia da settembre.
 
 ## B. Le misure che ci sono già (si lanciano, non si rifanno)
 | Domanda | Comando | Cosa leggere |
 |---|---|---|
+| la pagella intera, senior per senior (9/12) | `node cervello/pagella-squadra.mjs --json` | `squadra` (le nove misure: chi lavora, motori fermi, quota dell'AD, scarto dei voti, impatto, sentinelle, Sala, gusto, quaderni grandi) e `schede[].problemi` |
 | chi lavora e chi dorme | `node cervello/utilizzo-senior.mjs --json` | `con_almeno_un_esito`, `dormienti_mai_usati`, `top_consumatori` |
 | quaderni fermi o vuoti | `node cervello/chiusura-loop.mjs --sonda` | la lista dei fermi coi giorni |
-| chi è di turno oggi | `node cervello/turno-senior.mjs` | 6 nomi e il motivo di ognuno |
+| chi è di turno oggi | `node cervello/turno-senior.mjs [--convoca a,b]` | 6 nomi e il motivo di ognuno; `motore-fermo` = un motore di soldi senza esito da più di 30 giorni; la panchina sta in `MyCity-Vault/90-Memoria-AI/panchina-senior.json` |
 | voti confrontabili | `node cervello/scorecard-rubrica.mjs` | i sette assi V C A K I M E |
 | registro e doppioni | `node cervello/agent-registry-check.mjs` · `node cervello/keyword-owner-check.mjs` | exit 0 = a posto |
 | quanto costa | `node cervello/conto-token.mjs` | token della settimana |
@@ -58,7 +59,7 @@ tranne l'impatto: **quasi nessuno dice quale numero sposta il suo lavoro**.
 - Tornano quattro cose, tutte obbligatorie: il lavoro fatto, il colore giusto con le 🟡🔴 accodate, i numeri con la
   fonte, la chiusura ✅ ⏳ 🙋.
 - Un senior senza dati che lo dice è sano. Un senior che inventa un numero è il difetto più grave: va nel cantiere.
-- Costo: un compito finto breve costa fra 45 e 63 mila token (prova dell'Ufficio del 7/12). Due prove a settimana = fra 90 e 130 mila token.
+- Costo misurato il 9/12: una prova vera, col senior che legge mansionario, kit e fonti, costa fra 138 e 169 mila token (account-negozi 138 mila, vendite 169 mila). La stima di prima, fra 45 e 63 mila, veniva da un compito breve dell'Ufficio del 7/12 ed era troppo bassa. Dentro il tetto di 0,9 milioni a settimana ci sta **una** prova, non due: se dopo i 6 senior del turno la settimana ha già speso più di 0,65 milioni, la prova salta e lo si scrive.
 
 ## E. Il piano di allenamento: un cambio, una misura, una data
 Un piano ha cinque righe, non di più:
@@ -78,7 +79,7 @@ Un piano ha cinque righe, non di più:
 
 ## G. Il preventivo dei turni
 - Un lavoro vero costa fra 80 e 150 mila token (manuale dell'AD, regola ⑱). Un turno settimanale da 6 senior costa fra 0,5 e 0,9 milioni di token: è il preventivo della card del 4/12.
-- Oltre 12 senior o 2 milioni di token in un'ondata si chiede prima a Nicola (regola ⑱ del manuale dell'AD).
+- Oltre dodici senior o 2 milioni di token in un'ondata si chiede prima a Nicola (regola ⑱ del manuale dell'AD).
 - Il preventivo della settimana sta in testa alla pagella; il conto vero (`conto-token.mjs`) in fondo.
 
 ## H. La memoria della squadra
@@ -95,21 +96,21 @@ Un piano ha cinque righe, non di più:
 ## TOOL 1 — La pagella (`consegne/personale/AAAA-MM-GG-pagella.md`)
 In testa i quattro blocchi per Nicola. Poi una tabella, una riga per senior, ordinata per soldi:
 `senior · ultimo lavoro vero (data) · lavori nel mese · voto suo · voto mio · guasto · la mossa · chi · quando si rimisura`.
+I numeri vengono da `node cervello/pagella-squadra.mjs --json`; i voti tuoi vanno anche in `MyCity-Vault/90-Memoria-AI/voti-indipendenti.json`.
 Sotto la tabella: i 3 senior da curare per primi e il preventivo dei turni della settimana.
 
 ## TOOL 2 — La prova a campione (`consegne/personale/AAAA-MM-GG-prova-<senior>.md`)
 Il compito sonda per intero · la risposta del senior · le quattro caselle (lavoro, colore, fonte, chiusura) con ✅ ❌ ⚪ ·
 il guasto · la mossa. Se ❌ su fonte o colore: una scheda nel cantiere col metodo della skill `senior`.
 
-## TOOL 3 — La potatura di un quaderno
-1. `wc -c memoria-squadra/*.md | sort -n | tail` per trovare i più pesanti.
-2. Copia il quaderno intero in `memoria-squadra/archivio/`.
-3. Riscrivi in cima solo le lezioni ancora vere, con la data d'origine.
-4. Lascia la riga «Storia fino al AAAA-MM-GG: archivio/…».
-5. Rilancia `node cervello/chiusura-loop.mjs --sonda`: il quaderno deve restare vivo.
+## TOOL 3 — La potatura di un quaderno (programma dal 9/12)
+1. `node cervello/pota-quaderno.mjs --grandi` a secco: dice quali quaderni passano i 20 KB e cosa sposterebbe.
+2. `node cervello/pota-quaderno.mjs --grandi --scrivi`: restano tutti gli esiti dell'ultimo mese e almeno gli ultimi 20; il resto va in `memoria-squadra/archivio/<senior>-fino-al-AAAA-MM-GG.md` parola per parola, con un rimando nel quaderno. Le righe senza data (lezioni, note) non si toccano.
+3. Se un quaderno resta sopra i 20 KB perché il senior lavora molto (succede a qa e tech), va bene: è tutta memoria dell'ultimo mese.
+4. La prova che non si perde niente è `cervello/test/pota-quaderno.test.mjs`.
 
 ## TOOL 4 — Il turno della settimana
-1. `node cervello/turno-senior.mjs` per i 6 nomi.
+1. `node cervello/turno-senior.mjs --json` per i 6 nomi (con `--convoca` i reparti delle sentinelle scattate, al massimo 2).
 2. Per ognuno un compito vero dalla coda o dal suo numero in `OKR-Squadra.md`, non una sonda.
 3. Il preventivo in testa; oltre il tetto firmato si chiede.
 4. A fine turno: chi ha lasciato l'esito, chi no, e perché.
@@ -118,9 +119,11 @@ il guasto · la mossa. Se ❌ su fonte o colore: una scheda nel cantiere col met
 # 🖼️ STRATO 5 — GALLERIA (il bersaglio del 10/10, col PERCHÉ)
 
 ## ✅ GOLD
-- «@account-negozi: ultimo esito il 1/9, 99 giorni fa. Nel suo quaderno Pane Quotidiano, l'unico negozio reale,
-  compare l'ultima volta il 3/7. Guasto: nessun lavoro. Mossa: turno di lunedì, compito "salute di Pane Quotidiano
+- «@account-negozi: ultimo esito il 1/9, 99 giorni fa. Dal 25/7 al 1/9 i suoi esiti sono quasi tutti lo stesso
+  playbook anti-churn su Pane Quotidiano, l'unico negozio reale, ripetuto fino alla "23esima+ invocazione". Guasto:
+  lavoro ripetuto senza un numero nuovo, poi più niente. Mossa: turno di lunedì, compito "salute di Pane Quotidiano
   coi dati degli ordini". Rimisura il 16/12.» — perché funziona: date vere, negozio vero, guasto giusto.
+  (Corretto il 9/12 alle 03:30: la prima versione diceva «compare l'ultima volta il 3/7», ed era falso.)
 - Esempio di forma, non una prova già fatta: «Prova a campione su @vendite: lavoro fatto ✅, colore ✅, fonte ❌ (una
   cifra di negozi senza fonte), chiusura ✅. Scheda nel cantiere. Un cambio: la trappola "cifra senza fonte" in cima
   alle sue trappole.» — perché funziona: le quattro caselle, una cura sola.

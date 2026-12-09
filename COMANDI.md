@@ -101,7 +101,7 @@
 - **"riunione su [obiettivo]"** → faccio collaborare più reparti a catena. 🟢/🟡
 - **"crea un nuovo esperto di [X]"** → aggiungo un nuovo senior alla squadra. 🟢
 - **"migliora [reparto]"** → il prompt-engineer lo affina. 🟢
-- **"pagella dei senior"** (anche *"chi lavora e chi no?"*, *"fai rendere i senior"*, *"turno dei senior"*, *"come stanno lavorando i dipendenti?"*) → il **capo del personale** guarda ogni senior coi programmi: chi ha lavorato davvero e quando, chi dorme, chi fa il lavoro di un altro. Rilegge a caso un lavoro su cinque per dare un voto non solo suo, mette alla prova due senior a settimana con un compito finto e porta una mossa per ogni senior in rosso. Il turno coi compiti veri parte solo col preventivo di token firmato da te. Pagella e prove 🟢 / turno, mansionari e panchina 🟡
+- **"pagella dei senior"** (anche *"chi lavora e chi no?"*, *"fai rendere i senior"*, *"turno dei senior"*, *"come stanno lavorando i dipendenti?"*) → il **capo del personale** guarda ogni senior coi programmi (`node cervello/pagella-squadra.mjs`): chi ha lavorato davvero e quando, chi dorme, chi fa il lavoro di un altro. Rilegge a caso un lavoro su cinque per dare un voto non solo suo, mette alla prova un senior a settimana con un compito finto e porta una mossa per ogni senior in rosso. Il turno coi compiti veri parte solo col preventivo di token firmato da te. Pagella e prove 🟢 / turno, mansionari e panchina 🟡
 - **"sei: goku"** (anche *"sei goku"*, *"modalità goku"*, *"sei: goku 2 ore"*) → la sessione diventa **Goku**, il
   supervisore delle sessioni. Per un'ora guarda tutte le sessioni attive nell'ultima ora e quelle che si accendono
   dopo. Riprende chi si è fermato per un errore, dice a chi è troppo lungo di aprire la sua sessione nuova, e ti

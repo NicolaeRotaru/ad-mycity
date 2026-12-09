@@ -2236,6 +2236,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Contenuto:** una riga in `cervello/MANUALE-AD.md`: «post, email, grafiche, testi per i clienti e codice che va sul sito li fa l'esperto del mestiere, anche se piccoli; risposte, letture ed elenchi li fa l'AD». All'inizio è una regola solo scritta: nessun programma la controlla.
 - **Cosa cambia:** ogni cosa che esce porta le regole dell'esperto, cioè colori, consensi e nessun numero inventato. Costa di più: ogni chiamata legge il mansionario e il quaderno dell'esperto, da 35 a 100 mila token.
 - **Se va bene:** rispondi «sì alla regola» e la scrivo nel manuale con una richiesta di unione.
+- **Stato:** ✅ fatto il 2026-12-09 03:20. Nicola il 2026-12-09, poco dopo le 03:05 (ora non registrata al minuto), ha scritto «risolvi tutti le undici le cose che oggi non fanno i senior», e la cura della terza era questa regola: l'ho letta come un sì. La riga è in `cervello/MANUALE-AD.md`, sezione «I tuoi senior», nella richiesta di unione ad-mycity#1260. Ora un programma la misura: `node cervello/pagella-squadra.mjs`, riga ③. Si toglie con un no.
 
 ---
 

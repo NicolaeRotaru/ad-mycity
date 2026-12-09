@@ -1,0 +1,13 @@
+{
+  "_spiega": "I voti rifatti dal capo del personale su esiti scelti a caso, uno su cinque. Ogni senior si dà il voto da solo sui sette assi (V vero, C concreto, A artefatto, K colore, I impatto, M memoria, E efficiente): qui il capo rilegge il lavoro vero e scrive il suo voto accanto. Lo scarto (voto del senior meno voto del capo) lo calcola cervello/pagella-squadra.mjs. Si aggiunge in fondo, non si riscrive.",
+  "formato": {
+    "quando": "AAAA-MM-GG HH:MM",
+    "senior": "nome del senior",
+    "esito": "la riga dell'esito rivisto, dalla data al voto",
+    "voto_senior": "V5 C5 A5 K5 I3 M4 E3",
+    "voto_capo": "V4 C4 A3 K5 I2 M4 E3",
+    "perche": "una riga: cosa ha visto il capo nel lavoro vero che il voto del senior non diceva",
+    "prova": "il file, il commit o la PR che il capo ha aperto per rivedere"
+  },
+  "voti": []
+}
