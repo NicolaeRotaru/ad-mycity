@@ -36,6 +36,12 @@ Le righe segnate «dall'etichetta» le ho lette io dalle foto: vanno confermate 
 
 ---
 
+## Il controllo che l'ha trovato
+
+Il flusso 21b di n8n legge ogni mattina alle 7:20 tutte le schede, apre le foto e confronta i campi fra loro. Ti scrive su Telegram solo quando qualcosa cambia, più un riepilogo il lunedì, e dalle 22 alle 7 tace. Oggi è spento e in prova.
+- Con «ok 337 accendi» lo ricarico in modalità vera e lo accendo. Il primo messaggio arriva la mattina dopo alle 7:20.
+- Con «ok 337 schede» le correzioni qui sotto partono verso il fornaio, o le fai tu da Admin.
+
 ## Scheda per scheda
 
 **Pesto Genovese Bio**, in vendita.
