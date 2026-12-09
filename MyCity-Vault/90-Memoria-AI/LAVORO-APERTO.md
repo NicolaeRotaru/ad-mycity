@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-09 02:45
+aggiornato: 2026-12-09 02:55
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**I compiti dell'Ufficio tornano tutti «Errore» (aperto 2026-12-09 02:55).** Dal 9/12 alle 02:24 il flusso 28 manda i compiti alla routine nuova (90b), e la sua chiave viene rifiutata. Due strade: Nicola incolla la chiave vera nella credenziale del 90b, oppure dice «spegni il 90b» e i compiti tornano sul 90. Sulla stessa pagina lavorano sei sessioni (grafica, lavori trovati dai senior, porta, squadra a 200, capo del personale): l'ordine proposto è porta, squadra a 200, grafica, casella dei lavori trovati, poi una sessione «Compiti affidabili». Dodici migliorie senza padrone. Referto: `consegne/audit/2026-12-09-radiografia-pagina-ufficio-migliorie.md`.
 
 **La radiografia dell'ufficio, dei senior e delle azioni: sei decisioni da prendere (aperto 2026-12-09 02:45).** L'hai chiesta il 9/12. Le sei decisioni, in ordine: spegnere il flusso nuovo dell'Ufficio finché la porta non ha il login e il database non è in sola lettura; commercialista e sito online per il Caffè di Piacenza; un avviso su Telegram quando un ordine resta fermo; il collegamento a Meta di MyCity; se i sei ordini fermi del sito sono prove; il freno sulle ricerche anche nelle sessioni. I difetti nuovi trovati non sono entrati nel cantiere: aspettano la tua firma. Referto: `consegne/audit/2026-12-09-radiografia-ufficio-squadra-azioni.md`.
 
