@@ -457,9 +457,96 @@ test("UFFICIO · sul telefono la pianta riempie la sua altezza, e il dito la spo
   await dito("touchEnd");
   await p.waitForTimeout(600);
   assert.notEqual(await impronta(), prima, "trascinato col dito di lato, ma la pianta non si è spostata");
-  const aperto = await p.locator('nav[aria-label="Gli uffici"] button[aria-pressed="true"]').textContent();
-  assert.equal(aperto.trim(), "Tutta la pianta", `il trascinamento ha aperto «${aperto.trim()}»: doveva solo spostare la pianta`);
+  const aperto = async () => (await p.locator('nav[aria-label="Gli uffici"] button[aria-pressed="true"]').textContent()).trim();
+  assert.equal(await aperto(), "Tutta la pianta", `il trascinamento ha aperto «${await aperto()}»: doveva solo spostare la pianta`);
+  // Un trascinamento corto, partito proprio sopra un ufficio: il browser manda comunque il clic, e non deve aprire niente.
+  const centro = await p.evaluate(() => {
+    const c = document.querySelector("canvas");
+    const v = c.__pianta;
+    const r = c.getBoundingClientRect();
+    const st = v.stanze.find((s) => s[1] === "s" && v.cam.ox + (s[2] + s[4] / 2) * v.cam.k > 40 && v.cam.ox + (s[2] + s[4] / 2) * v.cam.k < r.width - 40);
+    return { x: r.left + v.cam.ox + (st[2] + st[4] / 2) * v.cam.k, y: r.top + v.cam.oy + (st[3] + st[5] / 2) * v.cam.k, nome: st[0] };
+  });
+  await dito("touchStart", centro.x, centro.y);
+  for (let i = 1; i <= 4; i++) {
+    await dito("touchMove", centro.x - i * 3, centro.y);
+    await p.waitForTimeout(21);
+  }
+  await dito("touchEnd");
+  await p.waitForTimeout(600);
+  assert.equal(await aperto(), "Tutta la pianta", `un trascinamento di 12 punti sopra «${centro.nome}» l'ha aperto: doveva solo spostare la pianta`);
+  // Un dito che sale, partito dalla pianta, scorre la pagina e non sposta la pianta. Si prova in un ufficio
+  // aperto: sulla pianta intera in verticale non c'è niente da spostare, e la prova non vedrebbe il difetto.
+  await p.locator('nav[aria-label="Gli uffici"] button').filter({ hasText: /\d+\/\d+/ }).first().click();
+  await p.waitForTimeout(900);
+  const primaSu = await impronta();
+  await dito("touchStart", box.x + 180, y + 100);
+  for (let i = 1; i <= 10; i++) {
+    await dito("touchMove", box.x + 180, y + 100 - i * 21);
+    await p.waitForTimeout(21);
+  }
+  await dito("touchEnd");
+  await p.waitForTimeout(700);
+  const scesa = await p.evaluate(() => window.scrollY);
+  assert.ok(scesa > 34, `un dito che sale sulla pianta non ha fatto scorrere la pagina (è scesa di ${scesa} punti)`);
+  await p.evaluate(() => window.scrollTo(0, 0));
+  await p.waitForTimeout(300);
+  assert.equal(await impronta(), primaSu, "un dito che sale ha spostato anche la pianta, invece di lasciarla ferma");
   assert.equal(inviati.length, 0);
+  assert.deepEqual(errori, []);
+  await p.close();
+});
+
+test("UFFICIO · toccando un nome scritto sulla pianta si apre la scheda di quella persona, non del vicino", async () => {
+  const { p, errori, inviati } = await apriUfficio();
+  // Con «riduci movimento» (TELEFONO_UFFICIO) l'ufficio scelto deve comparire lo stesso sulla pianta.
+  const k0 = await p.evaluate(() => document.querySelector("canvas").__pianta.cam.k);
+  const squadra = p.locator('nav[aria-label="Gli uffici"] button').filter({ hasText: /\d+\/\d+/ }).first();
+  const nomeSquadra = (await squadra.textContent()).replace(/\d+\/\d+$/, "").trim();
+  await squadra.click();
+  let v = null;
+  for (let i = 0; i < 21 && !(v && v.nomi.length); i++) {
+    await p.waitForTimeout(144);
+    v = await p.evaluate(() => document.querySelector("canvas").__pianta);
+  }
+  assert.ok(v.cam.k > k0 * 1.5, `aperto «${nomeSquadra}» con «riduci movimento», ma la pianta è rimasta intera (ingrandimento ${k0.toFixed(1)} → ${v.cam.k.toFixed(1)})`);
+  assert.ok(v.nomi.length >= 2, `nella stanza aperta mancano i nomi scritti: ne trovo ${v.nomi.length}`);
+  // Nessun nome copre un altro nome.
+  for (let i = 0; i < v.nomi.length; i++)
+    for (let j = i + 1; j < v.nomi.length; j++) {
+      const [a, b] = [v.nomi[i], v.nomi[j]];
+      const tocca = a[0] < b[0] + b[2] && a[0] + a[2] > b[0] && a[1] < b[1] + b[3] && a[1] + a[3] > b[1];
+      assert.ok(!tocca, `i nomi «${a[4]}» e «${b[4]}» sono scritti uno sopra l'altro`);
+    }
+  // Ogni nome scritto, toccato nel suo centro, apre la scheda di chi porta quel nome.
+  for (const [x0, y0, w, h, nome] of v.nomi.slice(0, 8)) {
+    await p.evaluate(() => window.scrollTo(0, 0));
+    await p.waitForTimeout(144);
+    const r = await p.locator("canvas").first().boundingBox(); // dopo la prima scheda c'è anche il canvas della faccia
+    if (y0 + h / 2 < 8 || y0 + h / 2 > r.height - 8) continue;
+    await p.touchscreen.tap(r.x + x0 + w / 2, r.y + y0 + h / 2);
+    await p.waitForTimeout(377);
+    const aperta = await p.evaluate(() => document.querySelector('[aria-label^="La scheda di "]')?.getAttribute("aria-label") ?? "nessuna scheda");
+    assert.equal(aperta, `La scheda di ${nome}`, `toccata la scritta «${nome}», si è aperta «${aperta}»`);
+  }
+  assert.equal(inviati.length, 0);
+  assert.deepEqual(errori, []);
+  await p.close();
+});
+
+test("UFFICIO · con una finestra larga 960 punti la pianta resta intera, come sul computer", async () => {
+  const { p, errori } = await apri("/ufficio", { viewport: { width: 960, height: 1000 } });
+  await p.evaluate(async (password) => (await fetch("/api/accesso", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password }) })).status, PASSWORD_PROVA);
+  await p.reload({ waitUntil: "networkidle", timeout: 90000 });
+  await p.waitForSelector("canvas", { timeout: 60000 });
+  await p.waitForTimeout(1500);
+  const v = await p.evaluate(() => {
+    const c = document.querySelector("canvas");
+    return { ...c.__pianta, cw: c.clientWidth, ch: c.clientHeight };
+  });
+  assert.equal(v.compatto, false, "a 960 punti la pianta si comporta da telefono, ma la striscia degli uffici non c'è");
+  assert.ok(v.w * v.cam.k <= v.cw + 0.5 && v.h * v.cam.k <= v.ch + 0.5, `a 960 punti la pianta è tagliata: larga ${Math.round(v.w * v.cam.k)} punti su ${v.cw}, alta ${Math.round(v.h * v.cam.k)} su ${v.ch}`);
+  assert.equal(await p.locator('nav[aria-label="Gli uffici"]').isVisible(), false, "a 960 punti compare la striscia del telefono");
   assert.deepEqual(errori, []);
   await p.close();
 });

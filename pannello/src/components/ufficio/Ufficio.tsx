@@ -216,6 +216,8 @@ export default function Ufficio() {
   const [zoom, setZoom] = useState<unknown[] | null>(null);
   // Il suggerimento sul telefono («scorri di lato…») resta finché il dito non ha provato una volta.
   const [suggerimento, setSuggerimento] = useState(false);
+  // La pianta intera è più larga dello schermo? Allora si trascina di lato; sul tablet in verticale ci sta tutta.
+  const [copre, setCopre] = useState(false);
   const strisciaRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     try {
@@ -1356,6 +1358,7 @@ export default function Ufficio() {
                   if (r) suggerimentoVisto();
                 }}
                 onMossa={suggerimentoVisto}
+                onCopre={setCopre}
               />
             ) : (
               <div className="flex h-full items-center justify-center text-[13px] text-[#9d9282]">Disegno la pianta…</div>
@@ -1381,7 +1384,7 @@ export default function Ufficio() {
             </div>
             {suggerimento && sede && !zoom && (
               <div role="note" className="pointer-events-none absolute bottom-[13px] left-1/2 w-max max-w-[calc(100%-26px)] -translate-x-1/2 rounded-[12px] px-[13px] py-[8px] text-center text-[13px] font-semibold leading-[1.45] text-[#1a1410] min-[900px]:hidden" style={{ background: "#f3ebe0", boxShadow: "0 8px 21px rgba(0,0,0,0.35)" }}>
-                Trascina di lato · due dita per ingrandire · tocca un ufficio
+                {copre ? "Trascina di lato · due dita per ingrandire · tocca un ufficio" : "Due dita per ingrandire · tocca un ufficio"}
               </div>
             )}
             {avviso && (

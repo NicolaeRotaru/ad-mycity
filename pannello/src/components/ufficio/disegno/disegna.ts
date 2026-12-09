@@ -88,7 +88,10 @@ export function disegnaFermo(cv?: any, L?: any, o?: any, cam?: any, dpr?: any): 
   // I nomi sotto le persone: nella stanza aperta, e dappertutto quando la pianta è ingrandita abbastanza
   // (13 punti per quadretto). Un nome che toccherebbe un altro, o una targa, scende (o sale) di 21 punti, fino a
   // tre volte; se non trova posto non si scrive, invece di accavallarsi. Fino a 155 punti di larghezza: interi quasi sempre.
-  var chi = o.nomiZoom === false ? [] : o.zoom ? o.zoom[8] : cam.k >= 13 ? Object.keys(L.p) : [];
+  // Ogni nome scritto finisce in L._nomi (punti dello schermo): il tocco guarda prima lì (Pianta.tsx).
+  // Sul telefono, rimpicciolendo la stanza aperta sotto i 9 punti per quadretto, i nomi spariscono come da lontano.
+  L._nomi = [];
+  var chi = o.nomiZoom === false ? [] : o.compatto && cam.k < 9 ? [] : o.zoom ? o.zoom[8] : cam.k >= 13 ? Object.keys(L.p) : [];
   if (chi.length) {
     var lw = W / dpr, lh = H / dpr, nomiFatti: any[] = targhe.map(function (b?: any) { return [b[0], b[1] + (b[3] - 19) / 2, b[2]]; });
     g.font = '600 12px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -100,7 +103,7 @@ export function disegnaFermo(cv?: any, L?: any, o?: any, cam?: any, dpr?: any): 
       var tw = g.measureText(nn).width + 12, x0 = X - tw / 2, Y: any = null;
       for (var v = 0; v < 4 && Y === null; v++) { var yy = Y0 + verso * v * 21, libero = yy > -19 && yy < lh; for (var i = 0; libero && i < nomiFatti.length; i++) { var b = nomiFatti[i]; if (x0 < b[0] + b[2] + 2 && x0 + tw + 2 > b[0] && yy < b[1] + 21 && yy + 21 > b[1]) libero = false; } if (libero) Y = yy; }
       if (Y === null) return;
-      nomiFatti.push([x0, Y, tw]);
+      nomiFatti.push([x0, Y, tw]); L._nomi.push([x0, Y, tw, 19, nm]);
       g.fillStyle = 'rgba(28,22,18,0.82)'; rr(g, x0, Y, tw, 19, 9); g.fill(); g.fillStyle = '#fff6ea'; g.fillText(nn, X, Y + 10);
     });
   }
