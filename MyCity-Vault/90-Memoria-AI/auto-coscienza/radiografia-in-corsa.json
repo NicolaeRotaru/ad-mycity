@@ -1,53 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 00:15",
+  "aggiornato": "2026-12-09 03:24",
   "scansioni": [
-    {
-      "quando": "2026-10-25 15:44",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-965"
-      ],
-      "nota": "",
-      "file": {
-        ".claude/workflows/prediagnosi.js": "dea597235591",
-        "cervello/giro.sh": "723af287920c",
-        "cervello/riga-prossima-card.sh": "733a5cca93c5",
-        "cervello/ritmo.sh": "2f2c21793399",
-        "cervello/worker.sh": "b85d4329521b"
-      }
-    },
-    {
-      "quando": "2026-10-25 16:59",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 5,
-      "schede": [
-        "AR-1014",
-        "AR-1015",
-        "AR-1016",
-        "AR-1017",
-        "AR-1018"
-      ],
-      "nota": "",
-      "file": {
-        ".claude/skills/collaudo/SKILL.md": "d1648c1d2554",
-        ".claude/skills/senior/SKILL.md": "58addb645c7b",
-        ".claude/workflows/auto-radiografia.js": "62be1a1e497e",
-        ".claude/workflows/ondata-sito.js": "73613d116660",
-        ".claude/workflows/radiografia-totale.js": "95be76c34139",
-        ".claude/skills/cantiere/SKILL.md": "5b0476d49d73",
-        "cervello/giro.sh": "77e9fbd6e48c"
-      }
-    },
     {
       "quando": "2026-10-25 16:59",
       "casa": "macchina",
@@ -7502,6 +7456,44 @@
       "file": {
         "pannello/src/components/ufficio/Ufficio.tsx": "dffc85b815f4",
         "pannello/src/lib/ufficio/via-ad.ts": "bb30aa09d7e1"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:24",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/salute/SKILL.md": "4b2d603f9e5d",
+        ".claude/skills/senior/SKILL.md": "d4d824519708",
+        ".claude/workflows/auto-radiografia.js": "7883b01c3636"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:24",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/censimento-guardiani.mjs": "8c7761442218",
+        "cervello/censimento-macchina.mjs": "cbab853b382e",
+        "cervello/chiusura-loop.mjs": "30d0520feaed",
+        "cervello/mappa-azienda.mjs": "14414adb1208",
+        "cervello/porta-senior.mjs": "09329b9eb8b9",
+        "cervello/prompt-senior.mjs": "1291283c239c",
+        "cervello/quadro.mjs": "cf1c8f7d95f6",
+        "cervello/salute.mjs": "3d9687f1f97e",
+        "cervello/utilizzo-senior.mjs": "a39e809b1d4c"
       }
     }
   ]

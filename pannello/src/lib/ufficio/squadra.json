@@ -3629,13 +3629,13 @@
         },
         {
           "nome": "claim-pubblicitari",
-          "descrizione": "Usa per controllare le promesse nella pubblicità — «gratis», superlativi, confronti, #adv degli influencer — con le regole AGCM.",
+          "descrizione": "Usa per controllare le promesse nella pubblicità — «gratis», superlativi, confronti, la scritta adv degli influencer — con le regole AGCM.",
           "modello": "opus",
           "sa_fare": [
             "«gratis»",
             "superlativi",
             "confronti",
-            "#adv degli influencer — con le regole AGCM"
+            "la scritta adv degli influencer — con le regole AGCM"
           ],
           "richieste": [
             "possiamo dire gratis?",
@@ -4257,14 +4257,14 @@
         },
         {
           "nome": "custode-memoria",
-          "descrizione": "Usa per l'ordine della memoria della macchina — note doppie, collegamenti rotti, pagine vecchie, quaderni da potare, indice del vault.",
+          "descrizione": "Usa per l'ordine della memoria della macchina — note doppie, collegamenti rotti, pagine vecchie, indice del vault, archivio senza cancellare.",
           "modello": "opus",
           "sa_fare": [
             "note doppie",
             "collegamenti rotti",
             "pagine vecchie",
-            "quaderni da potare",
-            "indice del vault"
+            "indice del vault",
+            "archivio senza cancellare"
           ],
           "richieste": [
             "c'è disordine nel vault",
