@@ -203,7 +203,7 @@ C'è una quarta cosa, più piccola ma pericolosa. In quattro punti la macchina r
 **Da riaprire.** AR-217: chiuso il 12/8 alle 23:42 con un controllo che cercava in `playbook.ts`, mentre il testo vive in `playbook-catalogo.ts`, nato nello stesso minuto (commit `80eacb9ee`). Lì restano 12 «Accoda in AZIONI-PRONTE».
 
 **Nuovi, da firmare prima di entrare nel cantiere** (non li ho scritti: il ritmo di dicembre è 0,11 e la regola dice di chiudere prima di cercare).
-- Bloccante: il fatto `ad.uso-e-crediti` dice che la guardia gira nel Pannello; i cron di `pannello/vercel.json` (`/api/heartbeat`, `/api/report?genera=giornaliero`) accodano a un worker spento.
+- Bloccante: il fatto `ad.uso-e-crediti` dice che la guardia gira nel Pannello; i cron di `pannello/vercel.json` (`/api/heartbeat`, `/api/report?genera=giornaliero`) accodano a un worker spento. In coda (aggiunto 2026-12-09 04:40): carte #335 (i due appuntamenti del Pannello) e #336 (la guardia sugli ordini fermi), sul ramo `claude/kind-dirac-hq0bcc`.
 - Grave: 127 senior su 135 hanno solo `mcp__supabase-marketplace__list_tables` e `get_logs`; `execute_sql` solo in `backend-dev.md` e `contabilita.md`; il server `supabase-marketplace` di `.mcp.json` non è collegato nelle sessioni cloud.
 - Grave: divieto di scrittura nel database solo nelle istruzioni della routine dell'Ufficio; il flusso n8n «90b · Chiedi all'AD per l'Ufficio» risulta attivo dal 9/12 alle 01:21.
 - Grave: compito dell'Ufficio che resta «in corso» senza scadenza; Annulla risponde 409 su `in_corso`.

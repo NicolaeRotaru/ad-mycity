@@ -31,21 +31,6 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🟡 #337 — Spegni i due avvisi del Pannello che mandano lavori al server spento · ⏳ accodata 2026-12-09 04:35 · @devops-sre
-
-Ogni giorno il Pannello mette due lavori in coda per il server, alle 10:00 e alle 20:07. Il server è spento per sempre dal 24/11: quei lavori non li prende nessuno. Oggi in coda ci sono 16 lavori fermi. La guardia vera sugli ordini è un'altra carta, la 336.
-- Scegli se spegnere i due avvisi o farli fare a n8n.
-- Poi scrivi «ok 337».
-
-Non ho verificato se qualcuno legge quei lavori in un altro modo.
-
-Cosa cambia: la coda smette di riempirsi di lavori che nessuno farà.
-Se va bene: tolgo i due avvisi in una richiesta di unione e archivio i lavori fermi, senza cancellarli.
-
-Dettagli: `pannello/vercel.json`, `/api/heartbeat` e `/api/report?genera=giornaliero`, orari in UTC. Referto: `consegne/audit/2026-12-09-radiografia-ufficio-squadra-azioni.md`, riga 206.
-
----
-
 ### 🔴 #333 — Collega Instagram e la pagina di MyCity al pubblicatore automatico · ⏳ accodata 2026-12-08 01:25 · aggiornata 2026-12-08 13:10 · @builder-automazioni
 
 **In parole semplici.** Il pubblicatore automatico è il flusso di n8n che fa uscire da solo i post dei clienti dell'agenzia. Oggi non può pubblicare per MyCity. L'ho controllato alle 13:00 dell'8/12: vede solo le due pagine di Tropico Latino, e nel foglio dei clienti MyCity non c'è. Meta deve dargli il permesso sulla pagina «mycity» e su mycity.pc.
