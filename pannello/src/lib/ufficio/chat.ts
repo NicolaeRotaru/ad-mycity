@@ -124,7 +124,9 @@ export function contestoChat(righe: readonly Riga[], chat: string, escludi?: str
       // Finché è in coda o in corso, il risultato è solo l'avviso «ci sta lavorando»: non è una risposta.
       const chiuso = r.stato === "fatto" || r.stato === "errore";
       // Ogni riga della risposta va rientrata: così una risposta che contiene «Nicola: …» non sembra un turno di Nicola.
-      const risposta = chiuso && r.risultato ? taglia(String(r.risultato).trim(), 2500).replace(/\n/g, "\n    ") : "(ancora senza risposta)";
+      // Un messaggio fermato da Nicola (10/12/2026) non ha risposta e non l'avrà: lo si dice, così l'AD non lo crede in sospeso.
+      const risposta =
+        r.stato === "annullato" ? "(fermato da Nicola prima della risposta)" : chiuso && r.risultato ? taglia(String(r.risultato).trim(), 2500).replace(/\n/g, "\n    ") : "(ancora senza risposta)";
       return `Nicola: ${domanda}\n${c ? (c.squadra ? `squadra ${c.chi}` : c.chi) : "AD"}: ${risposta}`;
     });
   let testo = scambi.join("\n\n");

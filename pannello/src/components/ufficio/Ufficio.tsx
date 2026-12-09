@@ -29,6 +29,7 @@ import { osservazioni, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
 import { chiSaFare, type ProfiloSenior } from "@/lib/ufficio/abilita";
 import { CHAT_LUNGA, chiSeNeOccupa, elencoChat } from "@/lib/ufficio/chat";
 import { chatDelCompito, compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
+import { siPuoFermare } from "@/lib/ufficio/ferma";
 import { postiVeri } from "@/lib/ufficio/posti-veri";
 import { datiPianta, profiliDa, type Lettera, type StanzaSquadra } from "@/lib/ufficio/dal-vivo";
 import Pianta, { type OpzioniPianta, type PiantaHandle } from "./Pianta";
@@ -65,7 +66,7 @@ const STATO_COMPITO: Record<string, { parola: string; colore: string }> = {
   in_corso: { parola: "Ci sta lavorando", colore: "#3cc0b0" },
   fatto: { parola: "Fatto", colore: "#6cc17a" },
   errore: { parola: "Errore", colore: "#ef6b7d" },
-  annullato: { parola: "Annullato", colore: "#9a9aa6" },
+  annullato: { parola: "Fermato", colore: "#9a9aa6" },
 };
 const nomeDi = (n: string) => (n === "AD" ? "AD" : n === "nicola" ? "Nicola" : n);
 const LETTERE: Lettera[] = ["L", "A", "C", "E", "S", "D", "M"];
@@ -525,15 +526,43 @@ export default function Ufficio() {
     }
   };
 
-  const annullaCompito = async (id: string) => {
+  // Fermare un messaggio già mandato (Nicola, 10/12/2026): la riga passa ad «annullato» e la risposta che arriva dopo
+  // non compare. Le regole sono in @/lib/ufficio/ferma. Torna il motivo se non si è fermato, `null` se è fermo.
+  const [fermando, setFermando] = useState<Record<string, true>>({});
+  const fermaCompito = async (id: string): Promise<string | null> => {
+    if (fermando[id]) return null;
+    setFermando((f) => ({ ...f, [id]: true }));
     try {
-      const r = await fetch("/api/lavori/annulla", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
+      const r = await fetch("/api/ufficio/compito/ferma", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
       const j = await r.json().catch(() => null);
-      if (!r.ok || !j?.ok) window.alert(j?.error || "Non sono riuscito ad annullarlo.");
+      if (r.ok && j?.ok) return null;
+      return r.status === 401 ? "Il login è scaduto: ricarica la pagina e rimetti la password." : j?.error || `Il Pannello ha risposto ${r.status}: il messaggio NON è fermato.`;
+    } catch {
+      return "Non ho raggiunto il Pannello: il messaggio NON è fermato. Riprova.";
     } finally {
+      setFermando((f) => {
+        const resto = { ...f };
+        delete resto[id];
+        return resto;
+      });
       caricaCompiti();
+      carica();
     }
   };
+  const tastoFerma = (c: CompitoUfficio, dopo: (errore: string | null) => void) =>
+    siPuoFermare(c.stato) && (
+      <button
+        type="button"
+        disabled={Boolean(fermando[c.id])}
+        aria-label={`Ferma il messaggio «${c.testo.slice(0, 60)}»`}
+        title="Ferma questo messaggio: la risposta non arriverà qui"
+        onClick={async () => dopo(await fermaCompito(c.id))}
+        className="ml-auto inline-flex items-center gap-[5px] rounded-[8px] border border-[rgba(255,236,214,0.18)] bg-transparent px-[8px] py-[2px] text-[12px] font-semibold text-[#e6dccf] disabled:opacity-50 uf-g"
+      >
+        <span aria-hidden className="inline-block h-[8px] w-[8px] rounded-[2px] bg-current" />
+        {fermando[c.id] ? "Lo fermo…" : "Ferma"}
+      </button>
+    );
 
   const worker = dati?.worker;
   const viaAD = dati?.compiti_via === "ad";
@@ -691,11 +720,7 @@ export default function Ufficio() {
                       {c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)}
                     </button>
                   )}
-                  {c.stato === "in_attesa" && (
-                    <button type="button" onClick={() => annullaCompito(c.id)} className="ml-auto border-0 bg-transparent p-0 text-[#b5a998] underline">
-                      Annulla
-                    </button>
-                  )}
+                  {tastoFerma(c, (e) => e && window.alert(e))}
                 </div>
                 <div className="line-clamp-2 break-words text-[#e6dccf]">{c.testo}</div>
                 {c.risposta ? (
@@ -1180,6 +1205,16 @@ export default function Ufficio() {
                       <span className="font-bold">{c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)}</span>
                       <span style={{ color: st.colore }}>· {st.parola}</span>
                       <span className="text-[#9d9282]">{quando(c.creato)}</span>
+                      {tastoFerma(c, (e) => {
+                        if (e) return setInvioChat({ stato: "errore", messaggio: e });
+                        // Il testo fermato torna nella casella, se è vuota: di solito si ferma per correggerlo e rimandarlo.
+                        const torna = !chat.trim() && c.testo && !c.testo.endsWith("…");
+                        if (torna) setChat(c.testo);
+                        setInvioChat({
+                          stato: "ok",
+                          messaggio: `Fermato: la risposta di ${c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)} non arriverà qui.${torna ? " Il testo è tornato nella casella: correggilo e rimandalo." : ""}`,
+                        });
+                      })}
                     </div>
                     <div className="whitespace-pre-wrap break-words text-[#e6dccf]">{c.risposta || c.esito || "Ci sta lavorando…"}</div>
                   </div>
