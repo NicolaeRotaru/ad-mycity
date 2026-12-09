@@ -1,26 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 04:26",
+  "aggiornato": "2026-12-09 04:39",
   "scansioni": [
-    {
-      "quando": "2026-10-28 01:01",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "workflow",
-      "chi": "riesame wf_b9d92819-bde (qa)",
-      "trovati": 4,
-      "schede": [
-        "Lo Storico consegne dice al fattorino che ha guadagnato zero sulle spese sopra i 30 euro",
-        "Rimborso parziale con la carta prima dei bonifici: a negozio e fattorino va più di quanto resta del pagamento, su ogni spesa fino a 30 € col codice «Spedizione gratuita»",
-        "L'email di annullo dice «il credito che avevi usato ti è stato restituito» anche quando la restituzione del credito è fallita",
-        "Se il primo collegamento a Stripe si interrompe e poi cambiano email o ruolo, negozio e fattorino leggono «Errore Stripe» a ogni nuovo tentativo per 24 ore"
-      ],
-      "nota": "riesame del perimetro della fase 2, 27/10 sera: 9 revisori, 11 verificatori; gravi nati confermati 1584 e 1658",
-      "file": {
-        "lib/stripe/client.ts": "73fe82c7de4e"
-      }
-    },
     {
       "quando": "2026-10-28 07:00",
       "casa": "marketplace",
@@ -7372,6 +7353,34 @@
         "cervello/allocazione-check.mjs": "46aadcf2083d",
         "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
         "cervello/censimento-macchina.mjs": "ce5c12f06b2f",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "07f6fae963ef",
+        "cervello/permessi-elenco.mjs": "dfe639fb9d08",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "9c5dc2bd6823",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "b2725d522858",
+        "cervello/turno-senior.mjs": "dcb273af0af2",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:39",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "0f6c28ca120b",
         "cervello/chiusura-loop.mjs": "214b56203aa4",
         "cervello/mappa-azienda.mjs": "21f31451f821",
         "cervello/pagella-squadra.mjs": "07f6fae963ef",
