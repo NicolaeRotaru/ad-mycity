@@ -1,0 +1,104 @@
+{
+  "_spiega": "I voti rifatti dal capo del personale su esiti scelti a caso, uno su cinque. Ogni senior si dà il voto da solo sui sette assi (V vero, C concreto, A artefatto, K colore, I impatto, M memoria, E efficiente): qui il capo rilegge il lavoro vero e scrive il suo voto accanto. Lo scarto (voto del senior meno voto del capo) lo calcola cervello/pagella-squadra.mjs. Si aggiunge in fondo, non si riscrive.",
+  "formato": {
+    "quando": "AAAA-MM-GG HH:MM",
+    "senior": "nome del senior",
+    "esito": "la riga dell'esito rivisto, dalla data al voto",
+    "voto_senior": "V5 C5 A5 K5 I3 M4 E3",
+    "voto_capo": "V4 C4 A3 K5 I2 M4 E3",
+    "perche": "una riga: cosa ha visto il capo nel lavoro vero che il voto del senior non diceva",
+    "prova": "il file, il commit o la PR che il capo ha aperto per rivedere"
+  },
+  "voti": [
+    {
+      "quando": "2026-12-09 03:25",
+      "senior": "ai-video",
+      "esito": "2026-12-06 13:28 · Reel del lancio: copione corto, vetrina leggibile, porta della voce Gemini col freno · V5 C5 A4 K5 I3 M5 E3",
+      "voto_senior": "V5 C5 A4 K5 I3 M5 E3",
+      "voto_capo": "V4 C5 A3 K5 I2 M4 E3",
+      "perche": "Il freno della voce c'è e la sua prova gira (16 su 16), ma il reel con la voce vera non è uscito: c'è il montaggio con la voce finta. «Meno di un centesimo» è il prezzo di listino, non una corsa misurata. L'atteso non ha un numero sui negozi.",
+      "prova": "consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/voce-gemini.mjs; FRASI-E-VOCE-2.md (aggiornato 2026-12-06 13:25, righe 37-46); node --test cervello/test/voce-porte-che-pagano.test.mjs = 16 su 16"
+    },
+    {
+      "quando": "2026-12-09 03:25",
+      "senior": "content-social",
+      "esito": "2026-12-04 00:31 · Campagna social MyCity «Piacenza resta accesa» dal 7/12/2026, girata da cittadini a soli titolari su richiesta di Nicola (4/12 00:10) · V4 C5 A4 K5 I3 M5 E3",
+      "voto_senior": "V4 C5 A4 K5 I3 M5 E3",
+      "voto_capo": "V3 C5 A4 K5 I2 M5 E3",
+      "perche": "La lezione è ottima, ma il collaudo indipendente del 4/12 ha trovato 7 errori gravi e 18 minori nella versione per i titolari, i due più pesanti promettevano cose che il sito non fa: prima della correzione V non era 4. Nessun numero atteso di messaggi ENTRO.",
+      "prova": "consegne/social/campagne/2027-01-piacenza-accesa/CAMPAGNA.md (2026-12-04 00:57, righe 9-30); archivio-versione-cittadini/LEGGIMI.md"
+    },
+    {
+      "quando": "2026-12-09 03:25",
+      "senior": "content-social",
+      "esito": "2026-11-27 02:25 · Skill contenuti-cliente e studio Canva del Tropico Latino (26-27/11) · V4 C4 A4 K5 I2 M4 E3",
+      "voto_senior": "V4 C4 A4 K5 I2 M4 E3",
+      "voto_capo": "V4 C4 A4 K5 I2 M4 E3",
+      "perche": "Voto giusto. La procedura c'è nel deposito N8N coi suoi programmi ed è stata riusata sul Tropico del 3/12 e del 5/12; i tempi dei cinque passi sono stime, non misure.",
+      "prova": ".claude/skills/contenuti-cliente/SKILL.md; NicolaeRotaru/N8N flussi/ad-studio/studio-canva/PROCEDURA.md, piano-tropico-2026-12-03.py, piano-tropico-2026-12-05-v3.py"
+    },
+    {
+      "quando": "2026-12-09 03:25",
+      "senior": "onboarding-negozi",
+      "esito": "2026-11-25 00:27 · Modulo di iscrizione /sell accorciato al minimo per riconoscere l'attività (richiesta di Nicola, 24/11) · V4 C5 A4 K4 I3 M4 E3",
+      "voto_senior": "V4 C5 A4 K4 I3 M4 E3",
+      "voto_capo": "V5 C5 A5 K4 I3 M3 E3",
+      "perche": "Si è dato meno del giusto: la PR mycity#320 è unita il 25/11 alle 12:04 coi numeri misurati (23 campi diventano 5, il modulo sul telefono da 4.782 a 1.968 pixel) e la scelta sui dati di chi firma è detta a Nicola. Manca una lezione nel quaderno.",
+      "prova": "NicolaeRotaru/mycity PR 320, unita 2026-11-25 11:04 UTC, 26 file, +1032 -477 (gh api repos/NicolaeRotaru/mycity/pulls/320)"
+    },
+    {
+      "quando": "2026-12-09 03:25",
+      "senior": "account-servizi",
+      "esito": "2026-12-08 21:31 · Nascita del senior che segue i clienti dei servizi mese per mese (Nicola, 8/12: «aggiungi tutti i dipendenti utili»): primo appuntamento il canone del Caffè di Piacenza del 27/12 · V3 C4 A4 K3 I3 M4 E3",
+      "voto_senior": "V3 C4 A4 K3 I3 M4 E3",
+      "voto_capo": "V4 C4 A4 K4 I2 M3 E3",
+      "perche": "È la riga di nascita scritta dall'AD, non un lavoro del senior. Mansionario e kit ci sono, i limiti del mese tornano con pricing.abbonamento e il canone del 27/12 ha la fonte in DECISIONI («ok 327»). Nessuna lezione, nessun numero atteso.",
+      "prova": ".claude/agents/account-servizi.md; MyCity-Vault/07-Agenti/kit/account-servizi-KIT.md righe 84-93; MyCity-Vault/90-Memoria-AI/DECISIONI.md riga 2923"
+    },
+    {
+      "quando": "2026-12-09 03:25",
+      "senior": "builder-automazioni",
+      "esito": "2026-11-24 03:34 · MyCity collegato a n8n (16 dal modulo 12) e giro dei numeri come flusso n8n (17) · V4 C5 A5 K4 I3 M4 E4",
+      "voto_senior": "V4 C5 A5 K4 I3 M4 E4",
+      "voto_capo": "V4 C4 A5 K5 I2 M4 E4",
+      "perche": "I flussi 16 e 17 ci sono con 79 prove su 79 verdi, e la corsa è in prova senza scrivere niente: colore pieno. Il costo di 0,39 dollari non sta in nessun file. L'atteso non ha un numero.",
+      "prova": "NicolaeRotaru/N8N commit 97ba3fc (2026-11-24 02:38 UTC, 11 file); node --test flussi/test/16-nuovo-cliente-da-mycity.test.mjs flussi/test/17-analisi-marketplace.test.mjs = 79 su 79"
+    },
+    {
+      "quando": "2026-12-09 03:25",
+      "senior": "esperto-mestieri",
+      "esito": "2026-12-03 22:39 · Nascita del senior nella squadra conquista negozi (richiesta di Nicola del 3/12) e primo collaudo indipendente · V3 C3 A4 K3 I3 M4 E3",
+      "voto_senior": "V3 C3 A4 K3 I3 M4 E3",
+      "voto_capo": "V4 C3 A4 K4 I2 M4 E3",
+      "perche": "Riga di nascita dell'AD, copiata uguale nei quaderni della squadra conquista negozi. Il controllo nato dal collaudo c'è e regge (31 prove passate su 32, una saltata, nessuna rossa) e il suo commento racconta il collaudo. L'atteso non ha un numero.",
+      "prova": "cervello/kit-visita-check.mjs righe 4-15; node --test cervello/test/kit-visita-check.test.mjs = 31 passate, 0 rosse"
+    },
+    {
+      "quando": "2026-12-09 03:25",
+      "senior": "prompt-engineer",
+      "esito": "2026-11-21 02:22 · Lezioni delle onde 6-9 della riparazione del sito, scritte nelle misure e nella guida · V4 C5 A4 K5 I3 M5 E4",
+      "voto_senior": "V4 C5 A4 K5 I3 M5 E4",
+      "voto_capo": "V4 C4 A4 K5 I3 M5 E4",
+      "perche": "I numeri dell'onda 9 sono scritti giro per giro in misure.json (197 + 281 + 266 dollari, circa 745; 47 chiuse nei primi due giri): la riga li arrotonda bene. Lezione forte e riusabile. L'atteso ha un numero, ma è un costo e non il suo KPI.",
+      "prova": "cervello/riparazione/misure.json, voci «onda 9 giro 1», «giro del 19/11», «giro 3»; cervello/riparazione/LEGGIMI-riparatore.md riga 184"
+    },
+    {
+      "quando": "2026-12-09 03:25",
+      "senior": "siti-clienti",
+      "esito": "2026-12-08 21:31 · Nascita del senior dei siti dei clienti (Nicola, 8/12: «aggiungi tutti i dipendenti utili»): il lavoro dei siti per le attività lo faceva l'AD da sola · V3 C4 A4 K3 I3 M4 E3",
+      "voto_senior": "V3 C4 A4 K3 I3 M4 E3",
+      "voto_capo": "V4 C4 A4 K4 I2 M3 E3",
+      "perche": "Riga di nascita scritta dall'AD l'8/12. Mansionario e kit ci sono e citano voci del registro che esistono. Nessun lavoro del senior, nessuna lezione, nessun numero atteso.",
+      "prova": ".claude/agents/siti-clienti.md riga 92; MyCity-Vault/07-Agenti/kit/siti-clienti-KIT.md sezione A"
+    },
+    {
+      "quando": "2026-12-09 03:25",
+      "senior": "tech",
+      "esito": "2026-11-25 20:18 · 25/11 sera, chat «Notifiche nella finestra»: 4 lavori sul sito (campanella, più account, demo dal link, preventivo per fascia) · V4 C5 A4 K4 I3 M4 E2",
+      "voto_senior": "V4 C5 A4 K4 I3 M4 E2",
+      "voto_capo": "V4 C5 A5 K5 I2 M4 E2",
+      "perche": "Due PR unite il 25/11, la #331 coi tre lavori e la #333 coi più account a collaudo pulito; le unisce Nicola, quindi colore giusto. E2 è onesto per i cinque collaudi. L'atteso non ha un numero sul suo KPI.",
+      "prova": "NicolaeRotaru/mycity PR 331 (unita 2026-11-25 18:52 UTC, 24 file) e PR 333 (unita 2026-11-25 19:51 UTC, 17 file)"
+    }
+  ]
+}

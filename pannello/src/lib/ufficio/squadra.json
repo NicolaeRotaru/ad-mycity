@@ -1,6 +1,6 @@
 {
   "_cosa_e": "La squadra disegnata nell'ufficio del Pannello (/ufficio). Generato da cervello/genera-squadra-ufficio.mjs: non modificare a mano.",
-  "totale": 135,
+  "totale": 136,
   "stanze": [
     {
       "titolo": "AI Lab",
@@ -8,7 +8,7 @@
       "membri": [
         {
           "nome": "prompt-engineer",
-          "descrizione": "Usa per ottimizzare prompt e mansionari degli agenti, scegliere l'AI economica giusta per ogni compito e misurare la squadra.",
+          "descrizione": "Usa per ottimizzare prompt e mansionari degli agenti, scegliere l'AI economica giusta per ogni compito e misurarne costo e qualità.",
           "modello": "opus",
           "sa_fare": [],
           "richieste": [
@@ -20,7 +20,16 @@
             "valuta la qualità dell'AI",
             "il routing tra agenti non funziona"
           ],
-          "rimanda": []
+          "rimanda": [
+            {
+              "per": "chi lavora e chi dorme, la pagella di ogni senior, i turni e le prove a campione",
+              "a": "capo-del-personale"
+            },
+            {
+              "per": "nuovi agenti e organigramma",
+              "a": "people-talent"
+            }
+          ]
         },
         {
           "nome": "ai-designer",
@@ -2859,16 +2868,59 @@
             "manca qualcuno per X",
             "onboarding di un nuovo senior",
             "la cultura non si vede nei comportamenti",
-            "performance di un agente o di una persona",
+            "performance di una persona assunta",
             "l'organigramma ha un buco o un doppione"
           ],
           "rimanda": [
+            {
+              "per": "rendimento dei senior digitali, pagelle, turni e prove a campione",
+              "a": "capo-del-personale"
+            },
             {
               "per": "ottimizzazione prompt/agenti AI",
               "a": "prompt-engineer"
             },
             {
               "per": "buste paga/contratti",
+              "a": "consulente-lavoro"
+            }
+          ]
+        },
+        {
+          "nome": "capo-del-personale",
+          "descrizione": "Usa per far rendere al massimo ogni senior — la pagella di ognuno, chi dorme, i turni di lavoro, la prova che consegnino davvero e i piani per migliorarli.",
+          "modello": "opus",
+          "sa_fare": [
+            "la pagella di ognuno",
+            "chi dorme",
+            "i turni di lavoro",
+            "la prova che consegnino davvero e i piani per migliorarli"
+          ],
+          "richieste": [
+            "come stanno lavorando i senior",
+            "la pagella della squadra",
+            "chi non lavora mai",
+            "chi rende di più e chi di meno",
+            "[senior] non consegna mai il lavoro fatto",
+            "metti al lavoro chi dorme",
+            "il turno dei senior",
+            "prova se [senior] consegna davvero"
+          ],
+          "rimanda": [
+            {
+              "per": "assumere un ruolo nuovo, organigramma, buchi e doppioni di mandato",
+              "a": "people-talent"
+            },
+            {
+              "per": "follow-up delle decisioni e cadenze dell'azienda",
+              "a": "chief-of-staff"
+            },
+            {
+              "per": "controllo indipendente dei processi",
+              "a": "internal-audit"
+            },
+            {
+              "per": "buste paga e contratti di persone vere",
               "a": "consulente-lavoro"
             }
           ]

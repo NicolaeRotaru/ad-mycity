@@ -228,8 +228,18 @@ prova("e i cinque esiti recuperati sono davvero nella casa vera, non solo archiv
   // Il recupero è la metà del fix che nessun guardiano misura: se qualcuno «pulisse» il tag
   // credendolo rumore, o se un merge riportasse indietro i file, le lezioni sparirebbero di nuovo in
   // silenzio. Il conto è quello vero: intelligence 2, marketing 1, account-negozi 2.
-  const conta = (n) =>
-    readFileSync(join(REPO, "memoria-squadra", `${n}.md`), "utf8").split("#recuperato-dalla-copia-doppia").length - 1;
+  //
+  // 9/12/2026 — la potatura dei quaderni (cervello/pota-quaderno.mjs) sposta gli esiti vecchi in
+  // memoria-squadra/archivio/<senior>-fino-al-AAAA-MM-GG.md, parola per parola: i due di account-negozi
+  // sono finiti lì. L'archivio sta dentro la casa vera, quindi si contano quaderno + archivi. Il freno
+  // resta intero: se il tag sparisce, o se un merge riporta indietro i file, il conto scende lo stesso.
+  const conta = (n) => {
+    const dirArch = join(REPO, "memoria-squadra", "archivio");
+    const archivi = existsSync(dirArch) ? readdirSync(dirArch).filter((f) => f.startsWith(`${n}-fino-al-`)) : [];
+    return [join(REPO, "memoria-squadra", `${n}.md`), ...archivi.map((f) => join(dirArch, f))]
+      .map((p) => readFileSync(p, "utf8").split("#recuperato-dalla-copia-doppia").length - 1)
+      .reduce((a, b) => a + b, 0);
+  };
   assert.equal(conta("intelligence"), 2);
   assert.equal(conta("marketing"), 1);
   assert.equal(conta("account-negozi"), 2);

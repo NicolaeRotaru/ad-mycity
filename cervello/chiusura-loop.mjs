@@ -9,7 +9,7 @@
 // Questo file è la forcing-function, in due parti:
 //   A) `registra` — la MANO che chiude il loop: dopo ogni lavoro 🟡/🔴 il senior/AD appende una riga
 //      ESITO al quaderno del reparto, con SCORECARD e il numero ATTESO→REALE (la calibrazione).
-//   B) `--sonda`  — il CONTROLLO settimanale/di-giro: scansiona tutti i quaderni (da roster 135 agenti), trova quelli
+//   B) `--sonda`  — il CONTROLLO settimanale/di-giro: scansiona tutti i quaderni (da roster 136 agenti), trova quelli
 //      FERMI (vuoti o senza un ESITO fresco) e li segnala alla Cabina (stampSegnale + stato file),
 //      così l'AD è OBBLIGATO a riempirli (non resta decorativo).
 //
@@ -33,7 +33,7 @@ import { msDaTimbro } from "./ora-piacenza.mjs";
 // perimetro, applicata all'identità.
 import { chiaviDoppie, chiaveCanonica, chiaveNormalizzata } from "./finestra-misura.mjs";
 // AR-288 — il voto di fine lavoro deve essere confrontabile, o non è un voto: è prosa.
-import { comeSiScrive, leggiScorecard } from "./scorecard-rubrica.mjs";
+import { avvisoImpatto, comeSiScrive, leggiScorecard } from "./scorecard-rubrica.mjs";
 // AR-621 · AR-622 — il canale di squadra non aveva nessun sensore addosso: chi lavora senza scrivere
 // lì resta invisibile, e una richiesta di revisione senza risposta non la contava nessuno.
 import { concentrazioneVoci, repartiMuti, revisioniTraPari, righeFresche, righeSala } from "./sala-regole.mjs";
@@ -167,7 +167,26 @@ function analizzaQuaderno(path) {
   }
   date.sort();
   const ultimo = date.length ? date[date.length - 1] : null;
-  return { esiste: true, righe: date.length, ultimo, vuoto: date.length === 0 };
+  // Gli esiti potati stanno in memoria-squadra/archivio/<reparto>-fino-al-<data>.md: contano anche loro,
+  // se no il Pannello vede tech passare da 302 a 54 esiti dopo la potatura (collaudo del 9/12).
+  const archiviati = righeArchiviate(path);
+  return { esiste: true, righe: date.length + archiviati, righe_archivio: archiviati, ultimo, vuoto: date.length === 0 && archiviati === 0 };
+}
+
+/** Le righe-esito degli archivi di un quaderno (stessa regola della sonda), 0 se non ci sono. */
+function righeArchiviate(pathQuaderno) {
+  const dir = join(pathQuaderno, "..", "archivio");
+  if (!existsSync(dir)) return 0;
+  const prefisso = `${basename(pathQuaderno, ".md")}-fino-al-`;
+  let n = 0;
+  for (const f of readdirSync(dir)) {
+    if (!f.startsWith(prefisso) || !f.endsWith(".md")) continue;
+    for (const riga of readFileSync(join(dir, f), "utf8").split("\n")) {
+      const t = riga.trim();
+      if (t.startsWith("- ") && !/ancora vuoto|placeholder/i.test(t) && /\d{4}-\d{2}-\d{2}/.test(t)) n++;
+    }
+  }
+  return n;
 }
 
 // --- A) REGISTRA: appende una riga ESITO al quaderno del reparto (chiude il loop di un lavoro). ---
@@ -246,6 +265,12 @@ ${riga}
   console.log(`🔁 ESITO registrato nel quaderno di @${nome}:`);
   console.log(`   ${riga}`);
   console.log(`   → ${path}`);
+
+  // 9/12/2026 — IL NUMERO CHE SI SPOSTA. L'asse più basso di tutta la squadra era «impatto
+  // dichiarato» (3,26 su 5): quasi nessuno scriveva «questo lavoro porta X ordini» o «fa risparmiare
+  // Y». La riga resta scritta (un esito senza numero vale più di nessun esito), ma chi la scrive lo
+  // sa subito, e la pagella del capo del personale la conta come «impatto non dichiarato».
+  if (!q.fixture) for (const riga of avvisoImpatto(atteso)) console.warn(riga);
 
   // Ponte verso calibrazione.mjs (atteso→reale strutturato, non solo markdown).
   if (atteso || reale) {
@@ -360,6 +385,7 @@ async function sonda() {
       esiste: a.esiste,
       mancante,
       righe_esito: a.righe,
+      righe_archivio: a.righe_archivio || 0,
       ultimo_esito: a.ultimo,
       giorni_fa: Number.isFinite(gg) ? Math.round(gg) : null,
       vuoto: a.vuoto,

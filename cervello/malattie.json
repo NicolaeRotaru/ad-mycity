@@ -199,7 +199,8 @@
    "pattern": "readdirSync\\([^)\\n]*\\)[^\\n]*\\.filter\\([^\\n]*endsWith",
    "dove": [
     "cervello",
-    "creativi"
+    "creativi",
+    "consegne/audit"
    ],
    "estensioni": [
     ".mjs"
@@ -243,6 +244,16 @@
      "file": "cervello/timbra.mjs",
      "quale": "riga 57, readdirSync(dir).filter(… endsWith('.md')) su .claude/agents",
      "perche": "Non è il recinto entro cui un guardiano cerca difetti: è l'elenco dei nomi che possono timbrare. .claude/agents è piatta per costruzione, come per keyword-owner-check (già nella nota onesta), e il registro degli agenti ha un guardiano suo che ne conta i file. Se un giorno un senior stesse in una sottocartella, timbra lo rifiuterebbe ad alta voce (exit 2, «non è nella squadra»): un rifiuto che si vede, non un verde che nasconde. Esenzione dell'AD, 2026-12-06 23:40, per l'ufficio della squadra."
+    },
+    {
+     "file": "consegne/audit/2026-12-09-collaudo-capo-personale-prove/formati.mjs",
+     "quale": "riga 7, readdirSync(dir).filter(… endsWith('.md'))",
+     "perche": "Script di prova del primo collaudo del capo del personale (9/12/2026), tenuti com'erano perché sono la prova del referto: chi rilegge il collaudo deve poter rilanciare lo stesso script. Non è il recinto di un guardiano: leggono la cartella memoria-squadra/, che è piatta per costruzione (un quaderno per senior) ed è proprio la cosa che misurano. Non girano nel giro e non decidono niente."
+    },
+    {
+     "file": "consegne/audit/2026-12-09-collaudo-capo-personale-prove/simula-futuro.mjs",
+     "quale": "riga 12, readdirSync(dir).filter(… endsWith('.md'))",
+     "perche": "Script di prova del primo collaudo del capo del personale (9/12/2026), tenuti com'erano perché sono la prova del referto: chi rilegge il collaudo deve poter rilanciare lo stesso script. Non è il recinto di un guardiano: leggono la cartella memoria-squadra/, che è piatta per costruzione (un quaderno per senior) ed è proprio la cosa che misurano. Non girano nel giro e non decidono niente."
     }
    ],
    "nota_baseline": "5 NETTE dal 2026-07-29 (lotto 33): 7 istanze trovate meno 2 dichiarate esenti col perche. Prima del lotto erano 8 nette — porte-check, uscite-check e firma-check leggevano una cartella sola. Il tetto scende e non si alza mai. 2026-08-22 (lotto 49): tolta l'esenzione su radiografia-marketplace-digest.mjs perché la riga è stata CURATA — e perché il suo perché era falso. Diceva «allargare la scansione non troverebbe niente di più»: allargata il 22/8, ha trovato 208 problemi in più (la radiografia del design, in un'altra cartella con un altro suffisso), due dei quali impedivano a ogni negoziante di caricare la copertina della vetrina mentre la Cabina diceva 0. È il caso limite di questa malattia: qui il recinto non era di un guardiano ma di un CONTATORE, e un contatore che guarda in una cartella sola non nasce rosso — nasce a zero, che è peggio, perché lo zero rassicura. Se un'esenzione futura dice «allargare non troverebbe niente», la si allarga e si misura prima di scriverla. 2026-12-04 14:00 (PR #1202): il perimetro della spazzata comprende anche `creativi/`, perché il sorvegliante del delta guarda già lì; le due istanze trovate sono esenti col perché, le nette restano 5."
