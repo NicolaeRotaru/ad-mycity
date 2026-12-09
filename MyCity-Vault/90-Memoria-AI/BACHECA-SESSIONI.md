@@ -362,13 +362,13 @@ la porta #1262 alle 04:15, N8N#55 alle 04:16, la #1268 alle 04:30, la #1259 alle
 la memoria delle unioni #1270 alle 04:38, il social #1266 alle 04:42, la guardia #1271 alle 04:49, la radiografia #1258
 alle 04:55, il capo del personale #1260 alle 05:01, la bacheca #1269 alle 05:02, la #1273 alle 05:10, i 201 senior #1264
 alle 05:13 e la chat del Worker #1272 alle 05:24. Aperta resta solo la #1267 dei lavori autonomi, in bozza finché Nicola
-non sceglie fra restringi, continua e semplifica. Dopo la scelta, la #1267 unisce `main` e lancia dentro la sua stessa
-richiesta `node cervello/carta-caccia.mjs --scrivi`, così i 201 senior ricevono la riga nuova della Carta in una richiesta
-sola (deciso alle 05:50: «Senior a 201» non apre più la sua richiesta piccola). Dopo l'unione della #1267 la grafica apre
-da `main` la sessione due, quella che cambia la pagina vera. Il ramo della grafica `claude/stoic-mayer-dc50q7` tocca solo file nuovi e alle 05:17 si univa a
-`main` senza conflitti. Le unisce «Review PR e migration» (`session_01R8112Nu3X3ExZo3ntwYSLt`) appena sono verdi; chi
-viene dopo fa il merge di `main` prima dell'unione. Alle 05:24 `AZIONI-IN-ATTESA.md` su `main` è a 198.850 caratteri su
-200.000 (lunghezza in JavaScript).
+non sceglie fra restringi, continua e semplifica. Dopo la scelta, la #1267 unisce `main` e lancia
+`node cervello/carta-caccia.mjs --scrivi` dentro la sua stessa richiesta. Così i 201 senior ricevono la riga nuova della
+Carta in una richiesta sola. L'ha deciso la coordinatrice alle 05:50, e «Senior a 201» non apre più la sua richiesta
+piccola. Dopo l'unione della #1267 la grafica apre da `main` la sessione due, quella che cambia la pagina vera. Il ramo
+della grafica `claude/stoic-mayer-dc50q7` tocca solo file nuovi e alle 05:17 si univa a `main` senza conflitti. Le unisce
+«Review PR e migration» appena sono verdi. Chi viene dopo fa il merge di `main` prima dell'unione. Alle 05:24
+`AZIONI-IN-ATTESA.md` su `main` è a 198.850 caratteri su 200.000, misurati in JavaScript.
 La carta #337 della #1258 era la stessa scelta della #335 della guardia: tolta alle 04:36, il referto rimanda alla #335.
 
 **Social di MyCity, dalle 2026-12-09 03:58** (sessione AD `session_01R8112KSBerszgiJKRp444x`, richiesta ad-mycity#1266). Nicola vuole collegare Instagram, Facebook e TikTok. Tocca solo le carte #333 e #334 in `AZIONI-IN-ATTESA.md`, una riga di `LAVORO-APERTO.md` e `consegne/social/mycity/collegamento-social-2026-12-09.md`. La coda scende di 332 caratteri rispetto a `main`. Le cartelle della pagina Ufficio restano intatte.
