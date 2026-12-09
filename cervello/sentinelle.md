@@ -1,5 +1,11 @@
 # 🛰️ sentinelle.md — i trigger dell'iniziativa
 
+> ⛔ **Chi guarda oggi (2026-12-09 03:15).** Il server dell'AD è spento per sempre dal 24/11/2026
+> (fatto `ad.uso-e-crediti`): timer e worker descritti qui sotto NON girano, e nemmeno il Pannello guarda
+> gli ordini. Il lavoro della sentinella dei dati è pronto nel flusso 21 di n8n, «Sentinella dei dati»
+> (`N8N/flussi/21-sentinella-dati/`), con gli ordini fermi da più di 2 ore: resta spento finché Nicola
+> non firma la card #334. Fino ad allora queste soglie valgono come checklist da scorrere a mano.
+
 > Le sentinelle fanno muovere i senior **da soli** (Carta, regola #2). Ogni senior controlla le sue:
 > quando un segnale supera la soglia, AGISCE nei 🟢 e ALLERTA sui 🟡/🔴.
 > ⚠️ Si attivano davvero solo quando il "cervello" gira (worker/giri schedulati in `cervello/`). Finché lo

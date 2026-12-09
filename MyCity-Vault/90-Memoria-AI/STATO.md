@@ -1,8 +1,12 @@
 ---
 tipo: stato
-aggiornato: 2026-12-08 16:48
+aggiornato: 2026-12-09 03:15
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🚨 **2026-12-09 03:15 — Cinque ordini di Pane Quotidiano fermi da 8 a 26 giorni: l'avviso su Telegram è pronto e aspetta la tua firma.**
+>
+> Nel sito ci sono 5 ordini aperti, tutti in contanti e nessuno consegnato; il più vecchio è «pronto» dal 13/11. Nessun programma guardava gli ordini dal 24/11. Il flusso 21 di n8n adesso riconosce un ordine fermo da più di 2 ore e lo manda su Telegram: card #334. I due appuntamenti del Pannello accodano lavori che nessuno fa: card #335, consiglio di spegnerli. Corretto in memoria il fatto che dava al Pannello la guardia e il conto della sera: il Pannello non fa né l'una né l'altro. Dettagli: `consegne/audit/2026-12-09-avviso-ordini-fermi.md`.
 
 > 🏢 **2026-12-08 16:48 — Il negoziante ha il suo ufficio nel pannello del sito: unito alle 16:46.**
 >
