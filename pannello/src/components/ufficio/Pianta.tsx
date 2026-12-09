@@ -257,7 +257,7 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
     g.drawImage(f, 0, 0);
     disegnaVivo(g, s.sede, o, cam, dpr, tt);
     // Per le prove sullo schermo vero (c2-schermo): dove guarda la telecamera e dove stanno i nomi scritti.
-    (cv as unknown as { __pianta?: unknown }).__pianta = { cam, w: s.sede.w, h: s.sede.h, compatto: s.compatto, nomi: (s.sede as unknown as { _nomi?: unknown[] })._nomi || [], stanze: s.sede.r.map((r) => [r[0], r[1], r[2], r[3], r[4], r[5]]) };
+    (cv as unknown as { __pianta?: unknown }).__pianta = { cam, w: s.sede.w, h: s.sede.h, compatto: s.compatto, nomi: (s.sede as unknown as { _nomi?: unknown[] })._nomi || [], cartellini: (s.sede as unknown as { _cartellini?: unknown[] })._cartellini || [], scelto: (s.sede as unknown as { _scelto?: string | null })._scelto ?? null, stanze: s.sede.r.map((r) => [r[0], r[1], r[2], r[3], r[4], r[5]]) };
   };
 
   // ── il ciclo: si ferma quando la pianta non si vede ────────────────────────────────────────────

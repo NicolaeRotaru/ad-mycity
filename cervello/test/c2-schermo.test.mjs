@@ -528,6 +528,17 @@ test("UFFICIO · toccando un nome scritto sulla pianta si apre la scheda di quel
     await p.waitForTimeout(377);
     const aperta = await p.evaluate(() => document.querySelector('[aria-label^="La scheda di "]')?.getAttribute("aria-label") ?? "nessuna scheda");
     assert.equal(aperta, `La scheda di ${nome}`, `toccata la scritta «${nome}», si è aperta «${aperta}»`);
+    // Il nome di chi è scelto resta scritto una volta sola: al suo posto, senza un cartellino uguale sopra.
+    // La scheda aperta fa scorrere la pagina e la pianta fuori dallo schermo non si ridisegna: si torna su.
+    await p.evaluate(() => window.scrollTo(0, 0));
+    let dopo = null;
+    for (let i = 0; i < 8 && !(dopo && dopo.scelto === nome); i++) {
+      await p.waitForTimeout(111);
+      dopo = await p.evaluate(() => document.querySelector("canvas").__pianta);
+    }
+    assert.equal(dopo.nomi.filter((n) => n[4] === nome).length, 1, `scelto «${nome}», il suo nome non è più scritto sotto di lui`);
+    assert.equal(dopo.scelto, nome, `scelto «${nome}», il nome colorato sopra l'anello non è il suo`);
+    assert.deepEqual(dopo.cartellini.filter((c) => c[4] === nome), [], `scelto «${nome}», il suo nome compare due volte: scritto e su un cartellino`);
   }
   assert.equal(inviati.length, 0);
   assert.deepEqual(errori, []);

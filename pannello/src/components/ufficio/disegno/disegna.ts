@@ -103,7 +103,7 @@ export function disegnaFermo(cv?: any, L?: any, o?: any, cam?: any, dpr?: any): 
       var tw = g.measureText(nn).width + 12, x0 = X - tw / 2, Y: any = null;
       for (var v = 0; v < 4 && Y === null; v++) { var yy = Y0 + verso * v * 21, libero = yy > -19 && yy < lh; for (var i = 0; libero && i < nomiFatti.length; i++) { var b = nomiFatti[i]; if (x0 < b[0] + b[2] + 2 && x0 + tw + 2 > b[0] && yy < b[1] + 21 && yy + 21 > b[1]) libero = false; } if (libero) Y = yy; }
       if (Y === null) return;
-      nomiFatti.push([x0, Y, tw]); L._nomi.push([x0, Y, tw, 19, nm]);
+      nomiFatti.push([x0, Y, tw]); L._nomi.push([x0, Y, tw, 19, nm, nn]);
       g.fillStyle = 'rgba(28,22,18,0.82)'; rr(g, x0, Y, tw, 19, 9); g.fill(); g.fillStyle = '#fff6ea'; g.fillText(nn, X, Y + 10);
     });
   }
@@ -134,7 +134,9 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
   });
   if (L._caffe && scrive) { for (var k = 0; k < 3; k++) { var u = (t * 0.6 + k / 3) % 1; g.globalAlpha = Math.sin(u * Math.PI) * 0.5; g.strokeStyle = '#ffffff'; g.lineWidth = 0.07; g.beginPath(); g.moveTo(L._caffe[0] + (k - 1) * 0.15, L._caffe[1] - u * 1.1); g.quadraticCurveTo(L._caffe[0] + (k - 1) * 0.15 + Math.sin(t * 3 + k) * 0.2, L._caffe[1] - u * 1.1 - 0.25, L._caffe[0] + (k - 1) * 0.15, L._caffe[1] - u * 1.1 - 0.5); g.stroke(); } g.globalAlpha = 1; }
   if (o.match) Object.keys(o.match).forEach(function (nm?: any) { var p: any = doveSta(L, nm, o); if (!p || o.via && o.via[nm]) return; g.beginPath(); g.arc(p[0], p[1] - 0.35, 1.25 + 0.09 * Math.sin(t * 5), 0, 7); g.strokeStyle = '#f4c25b'; g.lineWidth = 2.5 * px; g.stroke(); });
-  var tags: any[] = [];
+  var tags: any[] = [], scritto: any = {};
+  // Chi ha già il nome scritto sulla pianta non riceve un cartellino: lo stesso nome due volte non si legge.
+  L._nomi.forEach(function (n?: any) { scritto[n[4]] = 1; });
   if (o.sel && L.p[o.sel]) {
     var s: any = doveSta(L, o.sel, o);
     var gr = g.createRadialGradient(s[0], s[1] - 0.4, 2, s[0], s[1] - 0.4, 16); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(10,8,6,0.28)'); g.fillStyle = gr; g.fillRect(-1, -1, L.w + 2, L.h + 2);
@@ -142,9 +144,9 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
       var d: any = doveSta(L, cn, o); if (!d) return;
       var mx = (s[0] + d[0]) / 2, my = Math.min(s[1], d[1]) - 5 - i * 1.6; if (my < 1) my = Math.max(s[1], d[1]) + 4 + i * 1.6;
       g.beginPath(); g.moveTo(s[0], s[1] - 0.4); g.quadraticCurveTo(mx, my, d[0], d[1] - 0.4); g.strokeStyle = 'rgba(233,160,132,0.95)'; g.lineWidth = 2.2 * px; g.setLineDash([7 * px, 6 * px]); g.lineDashOffset = -t * 22 * px; g.stroke(); g.setLineDash([]);
-      g.beginPath(); g.arc(d[0], d[1] - 0.35, 1.1, 0, 7); g.strokeStyle = '#e9a084'; g.lineWidth = 2 * px; g.stroke(); tags.push([cn, d[0], d[1] - 1.6, 0]);
+      g.beginPath(); g.arc(d[0], d[1] - 0.35, 1.1, 0, 7); g.strokeStyle = '#e9a084'; g.lineWidth = 2 * px; g.stroke(); if (!scritto[cn]) tags.push([cn, d[0], d[1] - 1.6, 0]);
     });
-    g.beginPath(); g.arc(s[0], s[1] - 0.35, 1.3 + 0.1 * Math.sin(t * 4), 0, 7); g.strokeStyle = '#ffb48f'; g.lineWidth = 3 * px; g.stroke(); tags.push([o.sel, s[0], s[1] - 1.75, 1]);
+    g.beginPath(); g.arc(s[0], s[1] - 0.35, 1.3 + 0.1 * Math.sin(t * 4), 0, 7); g.strokeStyle = '#ffb48f'; g.lineWidth = 3 * px; g.stroke(); if (!scritto[o.sel]) tags.push([o.sel, s[0], s[1] - 1.75, 1]);
   }
   (o.walkers || []).forEach(function (w?: any) {
     var tot = lungh(w.pts), dur = tot / w.v, el = t - w.t0, d, sosta = 0.9;
@@ -158,11 +160,19 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
   if (o.hover && o.hover !== o.sel && L.p[o.hover] && !(o.via && o.via[o.hover])) { var hv: any = doveSta(L, o.hover, o), hc = statoDi(o.hover, o); tags.push([o.hover + ' · ' + (alPosto(L, o, o.hover) ? DOVE_POSTO[o.posto[o.hover]] : DOVE_ST[hc]), hv[0], hv[1] - 1.75, 0]); }
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   var cw = g.canvas.width / dpr, presi: any[] = [];
+  L._cartellini = []; L._scelto = null;
+  // La persona scelta tiene il suo nome al suo posto, colorato e sopra l'anello e i fili: si legge pulito.
+  L._nomi.forEach(function (n?: any) {
+    if (n[4] !== o.sel) return;
+    g.font = '600 12px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#b35e44'; rr(g, n[0], n[1], n[2], 19, 9); g.fill(); g.fillStyle = '#fff'; g.fillText(n[5], n[0] + n[2] / 2, n[1] + 10);
+    L._scelto = n[4];
+  });
   tags.forEach(function (tg?: any) {
     g.font = '600 12px Inter, sans-serif'; var tw = g.measureText(tg[0]).width + 16, X = cam.ox + tg[1] * cam.k - tw / 2, Y = cam.oy + tg[2] * cam.k - 22;
     X = Math.max(4, Math.min(cw - tw - 4, X)); if (Y < 4) Y = cam.oy + (tg[2] + 2.6) * cam.k;
     for (var i = 0; i < presi.length; i++) { var b = presi[i]; if (X < b[0] + b[2] && X + tw > b[0] && Y < b[1] + 22 && Y + 22 > b[1]) { Y = b[1] - 24; i = -1; } }
-    presi.push([X, Y, tw]);
+    presi.push([X, Y, tw]); L._cartellini.push([X, Y, tw, 22, tg[0]]);
     g.fillStyle = tg[3] === 1 ? '#b35e44' : tg[3] === 2 ? '#f4c25b' : 'rgba(255,250,242,0.96)'; rr(g, X, Y, tw, 22, 11); g.fill();
     g.fillStyle = tg[3] === 1 ? '#fff' : '#1a1410'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(tg[0], X + tw / 2, Y + 11.5);
   });
