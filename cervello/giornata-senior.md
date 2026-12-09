@@ -7,11 +7,16 @@ perche: «c'è bisogno che loro siano dei veri senior di un'azienda multimiliona
 
 # La giornata di un senior vero
 
+**In due righe:** questo foglio dice come passa la giornata un senior vero, e come lo fanno qui i 135 dipendenti digitali.
+Il cuore è la scrivania: il numero che porti, le promesse con la data, cosa ti hanno passato e la prima cosa da fare.
+
 ## In parole semplici
 
 Un senior vero, in un'azienda grande, non aspetta che gli dicano cosa fare. Ogni mattina sa quale numero porta, cosa ha promesso e per quando, e cosa gli hanno passato i colleghi. Poi sceglie una cosa sola e la porta in fondo.
 
 I nostri senior avevano le regole giuste scritte nella Carta, ma ripartivano da zero a ogni chiamata. Avevano il quaderno, che è la loro storia, ma non la loro giornata. Da oggi hanno una scrivania: un comando che in un colpo mostra il loro numero, le promesse con la data, i passaggi dei colleghi e i lavori trovati per loro.
+
+Un esempio. Il seo trova che la scheda Google di Pane Quotidiano non ha orari né foto. Lunedì 7/12 la prende e promette «entro venerdì 11». Venerdì sera non l'ha chiusa: da sabato 12 la casella scrive in rosso «in ritardo di 1 giorno». Se giovedì aveva scritto che il fornaio rientra il 14, la data nuova vale e la casella conta «spostata una volta».
 
 Detto in un altro modo: prima un senior sapeva cosa aveva fatto. Adesso sa anche cosa ha promesso, e se è in ritardo.
 
@@ -49,7 +54,7 @@ Il compito di Nicola vince sempre: se te ne ha dato uno, fai quello. Questi gest
 
 | Il senior vero | Qui | Com'è oggi |
 |---|---|---|
-| Sa ogni mattina quale numero porta | La scrivania legge la sua riga in OKR-Squadra | C'è. Manca il valore di oggi del numero |
+| Conosce il suo numero prima di scegliere il lavoro | La scrivania legge la sua riga in OKR-Squadra | C'è. Manca il valore di oggi del numero |
 | Ha un elenco solo dei suoi lavori: assegnati, trovati, passati | La scrivania e la casella «Lavori trovati» | C'è |
 | Promette una data e ne risponde | `prendo --entro`: ritardi e date spostate contati | Nuovo, 9/12 |
 | Ha una reputazione: si sa se mantiene la parola | «La sua parola» sulla scrivania: promesse in tempo e in ritardo | Nuovo, 9/12 |
@@ -64,7 +69,7 @@ Il compito di Nicola vince sempre: se te ne ha dato uno, fai quello. Questi gest
 
 ## Perché così e non altrimenti
 
-- **Una riga nella Carta, non sette.** La Carta la rilegge ogni senior a ogni chiamata, quindi pesa su 135 file. La giornata sta qui, scritta una volta. La Carta ha una riga sola che la richiama.
+- **Una riga nella Carta, non sette.** La Carta la rilegge ogni senior a ogni chiamata, quindi una riga in più pesa su tutti i 135 mansionari. La giornata sta qui, scritta una volta. La Carta ha una riga sola che la richiama.
 - **La scrivania legge, non scrive.** Non nasce nessun archivio nuovo. Le promesse stanno nello stesso registro dei lavori trovati, e niente si cancella: una data spostata è una riga in più.
 - **Il ritardo si conta in giorni di Piacenza.** Una promessa «entro il 12» scade a mezzanotte del 12, ora di Piacenza, non di Londra.
 - **Scartato: un'agenda con gli orari.** Un senior che vive solo quando è chiamato non ha un'ora del giorno. Ha una data e una cosa da fare.
