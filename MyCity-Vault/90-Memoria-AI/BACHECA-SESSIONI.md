@@ -347,8 +347,19 @@ Nicola delle 02:51: «in questo momento tante sessioni stanno lavorando sulla pa
 assicurati che non si pestano i piedi a vicenda». Ogni file ha un padrone solo. Chi deve toccare un file non suo scrive
 prima al padrone e alla coordinatrice. La mappa è stata mandata alle sessioni 1, 3, 4 e 5 e a quella sull'API alle 02:59.
 
-**L'ordine delle richieste di unione:** prima la porta, poi la #1260, poi i lavori autonomi, poi i senior a 200, per
-ultima la grafica. Chi viene dopo fa il merge di `main` prima di aprire o aggiornare la sua richiesta. Il merge è di Nicola.
+**L'ordine delle richieste di unione** (aggiornato alle 03:40): la #1263 che archivia diciotto voci finite di
+`LAVORO-APERTO.md`, poi la porta (#1262 con N8N#55), poi la #1260, poi la #1259, poi i lavori autonomi, poi i senior a
+200, per ultima la grafica. Chi viene dopo fa il merge di `main` prima di aprire o aggiornare la sua richiesta. Unisce
+«Review PR e migration» (`session_01R8112Nu3X3ExZo3ntwYSLt`), su mandato di Nicola.
+
+**Le regole di stanotte** (dalle 03:40, chieste da «Review PR e migration»). `LAVORO-APERTO.md` e `AZIONI-IN-ATTESA.md`
+sono vicine al tetto di 200.000 caratteri. Nessuno aggiunge carte senza toglierne altrettante. Le voci di
+`LAVORO-APERTO.md` le sposta solo la sessione delle unioni.
+
+**Decisione di Nicola, verso le 03:20,** arrivata a «New session» (`session_01R8112MudDcNBzWuVGhdZVJ`): «quando ha finito ed
+è tutto pronto riaccendi tutti i workflow». Li riaccende solo quella sessione, non la porta. Prima il 90b, poi la
+ricostruzione del 28, poi il 28. Le condizioni: #1262 e N8N#55 unite, `PANNELLO_PASSWORD` su Vercel,
+`/api/ufficio/compito` che risponde 401 senza login. «Tutti» vuol dire il 28 e il 90b: gli altri flussi spenti restano spenti.
 
 | # | Sessione | Lavoro | File suoi |
 |---|---|---|---|
@@ -358,7 +369,7 @@ ultima la grafica. Chi viene dopo fa il merge di `main` prima di aprire o aggior
 | 4 | «Senior a 200» (`session_01R8112KExDt196LnmFqKJu7`), ramo `ccr-6f06b48f-62l46o` | La squadra da 136 a circa 200 | Le schede nuove in `.claude/agents/`, i kit, `AGENTI.md`, `ORGANIGRAMMA.md`, `squadra.json`. Non tocca `Ufficio.tsx` né `pianta.ts` |
 | 5 | «Grafica ed efficienza pagina ufficio» (`session_01R8112MoAXDdbKpFpqGaBJt`), ramo `claude/stoic-mayer-dc50q7` | Rifà la pagina in pezzi. Anteprima pronta, aspetta il via di Nicola | `components/ufficio/Ufficio.tsx` intero, `lib/ufficio/pianta.ts`, i pezzi nuovi. Il codice parte dopo il via, da un `main` con dentro 1-4, e la pianta va disegnata per circa 200 |
 | — | «Analisi ufficio completa» (`session_01R8112LxiisxrWxrK72zWQF`), ad-mycity#1258 | La radiografia della pagina. Aspetta il sì di Nicola per mandare dodici note alla grafica e ai lavori autonomi | Solo referti in `consegne/audit/` |
-| — | «New session» sugli errori della chat (`session_01R8112MudDcNBzWuVGhdZVJ`), dalle 03:03 | Ha trovato perché la chat dell'Ufficio dà errore. Solo letture. Non riaccende i flussi e non cambia la credenziale: passa tutto alla porta | Nessun file suo |
+| — | «New session» sugli errori della chat (`session_01R8112MudDcNBzWuVGhdZVJ`), dalle 03:03 | Ha trovato perché la chat dell'Ufficio dà errore. Riaccende i flussi 90b e 28 alle condizioni scritte sopra. Non cambia la credenziale | I flussi 28 e 90b, solo per la riaccensione |
 | — | La sessione sull'API a pagamento (`session_01R8112LJngsmw21NC4vXcsW`) | Non lavora sull'Ufficio. Non tocca i flussi 28, 90, 90b né `lib/ufficio/` senza scrivere alla porta | `pannello/src/lib/ai.ts`, `ai-budget.ts` |
 
 | Sessione | Lavoro | File suoi |
