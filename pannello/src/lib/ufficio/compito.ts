@@ -40,10 +40,29 @@ export function quandoRoma(d: Date): string {
   return `${p.day}/${p.month}/${p.year} alle ${p.hour}:${p.minute}`;
 }
 
+// Come si scrive la risposta nella chat (Nicola, 9/12/2026: «che venga migliorato il modo in cui scrive, spiega,
+// risponde»). Prima diceva solo «in parole semplici»: le risposte arrivavano lunghe fino a 20.000 caratteri, coi
+// titoli a volte in maiuscolo, a volte «4.2 |», a volte senza niente, e righe di trattini. È la regola di
+// cervello/scrittura-umana.md (il punto, cosa non ho verificato, i dettagli tecnici in fondo) detta nella forma che
+// la chat mostra: la chat divide ai «## » e tiene chiuse le sezioni di una risposta lunga (@/lib/ufficio/risposta).
+// La prova che i due si parlano è lib/ufficio-risposta.test.mts.
+export const COME_SCRIVI =
+  "Poi rispondi a Nicola. La chat dell'ufficio mostra il testo formattato (titoli «## », elenchi «- », grassetto) e in una risposta lunga tiene chiuse le sezioni: " +
+  "Nicola legge il punto e apre solo quello che gli serve. Se la risposta sta in 8 righe, scrivila e basta, senza titoli. Altrimenti, in quest'ordine: " +
+  "«## Il punto adesso», con una o due frasi che bastano da sole e poi le righe «- **Fatto:** …» coi numeri veri, «- **In corso:** …», " +
+  "«- **Tocca a te:** …» con una riga per ogni cosa da fare, col verbo e il posto dove farla, oppure «niente», e «- **Quando vuoi:** …». " +
+  "Poi «## Cosa non ho verificato»: in poche righe, cosa non è stato provato e di quanto fidarsi. " +
+  "Poi il lavoro, solo quello che il punto non dice già, in sezioni con un titolo «## » in parole semplici, mai in maiuscolo: ognuna apre con una frase che dice di cosa parla e a cosa serve. " +
+  "Per ultima «## Dettagli tecnici»: solo lì codici, sigle, percorsi dei file e comandi. " +
+  "In tutto il testo: frasi corte, un'idea per frase, sotto le 30 parole; ogni numero col suo metro e la sua fonte («3 negozi su 14, letti dal database alle 22:50»); " +
+  "un esempio concreto, con nomi e giorni veri, per ogni cosa nuova; le parole tecniche spiegate nella stessa riga; la stessa cosa mai in due sezioni; " +
+  "niente icone né emoji, niente righe di trattini, niente tabelle con più di tre colonne. " +
+  "Tutta la risposta sotto i 12.000 caratteri, circa due pagine: se il lavoro è più lungo, tieni per intero quello che serve a decidere, riassumi il resto e scrivi che Nicola può chiederlo nel messaggio dopo. ";
+
 // Le emoji dei colori arrivavano nella coda come «Rispetta : …»: si perdevano per strada. In parole reggono.
 const REGOLE =
   "Rispetta i tre colori (verde lo fai, giallo lo fai e avvisi, rosso lo prepari e aspetti la firma): se il compito tocca soldi veri, clienti o negozi reali, o la produzione, si prepara completo e si accoda in AZIONI-IN-ATTESA, senza eseguirlo. " +
-  "Poi rispondi a Nicola in parole semplici: cosa è stato fatto, dove sta il risultato, cosa resta da fare a lui. " +
+  COME_SCRIVI +
   // La casella «Lavori trovati» legge le righe TROVATO nella risposta: se l'AD riassume il senior, si perdono (collaudo del 9/12).
   // Il nome davanti serve nelle stanze e nei compiti all'AD: senza, la promessa del seo finiva all'AD (collaudo del 9/12).
   "Se un senior ha scritto righe «TROVATO: …», «PRESO: …» o «CHIUSO: …», ricopiale tali e quali in fondo alla risposta, una per riga, solo quelle scritte in questo compito e non quelle vecchie della conversazione, col nome del senior dopo i due punti se manca («PRESO: @seo · …», «CHIUSO: @seo · …»): finiscono nella casella «Lavori trovati» dell'ufficio. " +
@@ -156,6 +175,11 @@ function preparaCompitoSenzaChat(
   return { ok: true, richiesta, esperto: senior, chi: senior, squadra: false };
 }
 
+/** Fin dove la chat mostra una risposta. COME_SCRIVI chiede di restare sotto i 12.000 caratteri: c'è margine. */
+export const TETTO_RISPOSTA = 16_000;
+export const NOTA_TAGLIO =
+  "…\n\n*La risposta continuava, ma la chat ne mostra al massimo 16.000 caratteri. Chiedi qui sotto la parte che ti serve: la squadra ricorda questo scambio.*";
+
 /** Un compito già in coda, come lo mostra l'ufficio. */
 export type CompitoUfficio = {
   id: string;
@@ -206,7 +230,10 @@ export function leggiCompito(r: {
   const intero = r.risultato ? String(r.risultato).trim() : "";
   // La risposta dell'AD a un compito è il lavoro stesso: le prime 400 lettere non bastano a leggerla.
   const tagliato = intero.replace(/\s+/g, " ").length > 400;
-  const risposta = tagliato ? (intero.length > 8000 ? intero.slice(0, 7999) + "…" : intero) : null;
+  // Fino al 9/12/2026 il taglio era a 8.000 caratteri e muto: della risposta sul SEO (20.000) si vedeva meno della
+  // metà, e niente diceva che mancava il resto. Ora il tetto è più alto della lunghezza che COME_SCRIVI chiede, e
+  // quando scatta lo dice.
+  const risposta = tagliato ? (intero.length > TETTO_RISPOSTA ? intero.slice(0, TETTO_RISPOSTA) + NOTA_TAGLIO : intero) : null;
   return {
     id: r.id,
     creato: r.created_at,
