@@ -444,7 +444,7 @@ export function turnoDelGiro(opzioni = {}) {
     aggiungi(key, motivo, quanti);
     if (scelti.size > prima) motoriPresi++;
   };
-  // I posti si contano UNO PER UNO (collaudo del 9/12): prima il tetto era cumulativo, e con 4 senior il
+  // I posti si contano UNO PER UNO (collaudo del 9/12): prima il tetto era cumulativo, e con un turno da 4 il
   // posto del motore fermo non scattava mai (60 giorni su 60), con 6 si mangiava quello della rotazione.
   //   posto 1: il capofila;
   //   posto 2: un motore FERMO da più di 30 giorni, che cambia ogni settimana anche se nessuno scrive

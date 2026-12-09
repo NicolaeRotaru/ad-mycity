@@ -80,7 +80,7 @@ export function esitiDi(testo) {
 
 /**
  * La riga di nascita non è un lavoro: la scrive l'AD quando crea il senior. Il 9/12 il capo del
- * personale ha trovato che 11 senior «al lavoro nel mese» avevano solo quella: 45 contati, 34 veri.
+ * personale ha trovato che 11 dei 45 «al lavoro nel mese» avevano solo quella: i veri erano 34.
  */
 export function rigaDiNascita(contesto) {
   return /^(nascita|nasce|nato|nata)\b/i.test(String(contesto || "").trim()) || /riga di nascita/i.test(String(contesto || ""));
