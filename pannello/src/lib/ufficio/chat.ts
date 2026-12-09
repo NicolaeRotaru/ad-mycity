@@ -123,7 +123,8 @@ export function contestoChat(righe: readonly Riga[], chat: string, escludi?: str
       const domanda = taglia((i >= 0 ? richiesta.slice(i + 13) : "").trim(), 1500);
       // Finché è in coda o in corso, il risultato è solo l'avviso «ci sta lavorando»: non è una risposta.
       const chiuso = r.stato === "fatto" || r.stato === "errore";
-      const risposta = chiuso && r.risultato ? taglia(String(r.risultato).trim(), 2500) : "(ancora senza risposta)";
+      // Ogni riga della risposta va rientrata: così una risposta che contiene «Nicola: …» non sembra un turno di Nicola.
+      const risposta = chiuso && r.risultato ? taglia(String(r.risultato).trim(), 2500).replace(/\n/g, "\n    ") : "(ancora senza risposta)";
       return `Nicola: ${domanda}\n${c ? (c.squadra ? `squadra ${c.chi}` : c.chi) : "AD"}: ${risposta}`;
     });
   let testo = scambi.join("\n\n");

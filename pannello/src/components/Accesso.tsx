@@ -27,6 +27,12 @@ export default function Accesso({ nonConfigurato }: { nonConfigurato: string | n
         setStato({ fase: "errore", messaggio: j?.error || `Il Pannello ha risposto ${r.status}: non sei entrato.` });
         return;
       }
+      // Il browser può scartare il cookie (per esempio su un indirizzo http che non è localhost): lo si dice.
+      const prova = await fetch("/api/ufficio", { cache: "no-store" }).catch(() => null);
+      if (prova?.status === 401) {
+        setStato({ fase: "errore", messaggio: "La password è giusta, ma il browser non ha tenuto il login. Apri il Pannello col suo indirizzo https e riprova." });
+        return;
+      }
       window.location.reload();
     } catch {
       setStato({ fase: "errore", messaggio: "Non ho raggiunto il Pannello. Riprova." });
@@ -35,7 +41,7 @@ export default function Accesso({ nonConfigurato }: { nonConfigurato: string | n
 
   return (
     <div className="mx-auto max-w-[377px] px-[13px] py-[55px] space-y-[21px]">
-      <Link href="/" className="text-xs text-black/55 hover:text-black">
+      <Link href="/" className="inline-block py-[8px] text-xs text-black/55 hover:text-black">
         ← Torna al Pannello
       </Link>
       <h1 className="text-[26px] font-bold tracking-tight leading-tight">L&apos;ufficio della squadra</h1>
@@ -54,7 +60,7 @@ export default function Accesso({ nonConfigurato }: { nonConfigurato: string | n
             autoFocus
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-md border border-black/20 px-[13px] py-[8px] text-sm"
+            className="w-full rounded-md border border-black/20 px-[13px] py-[8px] text-base"
           />
           <button
             type="submit"

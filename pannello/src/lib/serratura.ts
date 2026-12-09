@@ -174,7 +174,8 @@ function normalizza(percorso: string): string {
 /** Questa rotta chiede il login? L'esito dei compiti no: ha la sua difesa. */
 export function richiedeLogin(percorso: string): boolean {
   const p = normalizza(percorso);
-  if (esente(p)) return false;
+  // Un percorso con «.» o «..» non vale mai come esente: «esito/../» non deve saltare il login.
+  if (esente(p) && !/(^|\/)\.{1,2}(\/|$)/.test(p)) return false;
   return ROTTE_CON_LOGIN.some((r) => p === r || p.startsWith(r + "/"));
 }
 

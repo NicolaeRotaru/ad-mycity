@@ -57,6 +57,10 @@ test("il percorso scritto in un altro modo chiede lo stesso login", () => {
     assert.equal(richiedeLogin(p), true, p);
     assert.equal(passa("GET", p, { "sec-fetch-site": "same-origin" }), false, p);
   }
+  // Un percorso che sembra l'esito ma risale con «..» non salta il login.
+  for (const p of ["/api/ufficio/compito/esito/..", "/api/ufficio/compito/esito/%2e%2e", "/api/ufficio/compito/esito/./"]) {
+    assert.equal(richiedeLogin(p), true, p);
+  }
   // Una rotta che comincia con le stesse lettere ma è un'altra non è l'ufficio.
   assert.equal(richiedeLogin("/api/ufficiosi"), false);
 });
