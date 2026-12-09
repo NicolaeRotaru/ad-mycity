@@ -1,24 +1,24 @@
 {
   "_cosa_e": "🔎 GUARDIANO DELLE PROVE — classifica la prova di ogni difetto non chiuso del cantiere e smaschera quelli che nessun guardiano potrà mai chiudere (prova umana, o puntatore che indica il file sbagliato). Nasce dal caso AR-144/AR-117 del 2026-07-25: fix mergiato e provato, ma il cantiere continuava a contarlo aperto. Scritto da cervello/cantiere-prove.mjs.",
   "_cosa_NON_prova": "Non prova che le prove siano BUONE: classifica la loro FORMA (comando eseguibile / pattern nel codice / verifica umana) e se il puntatore esiste. Una prova comportamentale che passa anche col fix rotto — una prova vacua — qui risulta sana: quello lo scopre solo chi rompe il fix apposta e guarda se diventa rossa.",
-  "aggiornato": "2026-12-09 05:06",
+  "aggiornato": "2026-12-09 18:03",
   "giorni_sospetto": 3,
-  "difetti_aperti": 595,
-  "difetti_da_fare": 595,
+  "difetti_aperti": 596,
+  "difetti_da_fare": 596,
   "conto": {
     "letto": true,
     "motivo": null,
-    "totale": 1425,
-    "chiusi": 830,
-    "aperti": 577,
+    "totale": 1428,
+    "chiusi": 832,
+    "aperti": 578,
     "in_corso": 1,
     "da_riverificare": 17,
     "altri": 0,
-    "da_fare": 595,
+    "da_fare": 596,
     "senza_data_nascita": 17,
     "per_stato": {
-      "chiuso": 830,
-      "aperto": 577,
+      "chiuso": 832,
+      "aperto": 578,
       "da-riverificare": 17,
       "in-corso": 1
     },
@@ -26,13 +26,13 @@
   },
   "bilancio": {
     "torna": true,
-    "attese": 595,
-    "viste": 595,
+    "attese": 596,
+    "viste": 596,
     "fuori": 0,
-    "motivo": "bilancio a posto: 830 chiuse + 595 classificate = 1425 schede, e ogni stato vivo è dentro (577 aperto · 1 in-corso · 17 da-riverificare)"
+    "motivo": "bilancio a posto: 832 chiuse + 596 classificate = 1428 schede, e ogni stato vivo è dentro (578 aperto · 1 in-corso · 17 da-riverificare)"
   },
   "per_classe": {
-    "umana": 549,
+    "umana": 550,
     "prova-debole-su-grave": 26,
     "auto-comando": 16,
     "auto-sospetta": 3,
@@ -199,8 +199,8 @@
     }
   ],
   "chiuderebbe_lo_stesso": [],
-  "schede_non_giudicabili": 14,
-  "schede_campi_illeggibili": 33,
+  "schede_non_giudicabili": 15,
+  "schede_campi_illeggibili": 34,
   "campi_illeggibili": [
     {
       "id": "AR-576",
@@ -366,6 +366,11 @@
       "id": "AR-1199",
       "gravita": null,
       "impatto_crescita": null
+    },
+    {
+      "id": "AR-1438",
+      "gravita": "minore",
+      "impatto_crescita": "nessuno diretto: fastidio di navigazione per Nicola, a ogni apertura su un'area diversa dalla Home."
     }
   ],
   "chiuse_su_prova_non_ammessa": 0,
@@ -455,9 +460,15 @@
       "gravita": "minore",
       "impatto_crescita": null,
       "perche": "nessuna prova automatica (verifica umana): nessun guardiano potrà mai chiuderlo"
+    },
+    {
+      "id": "AR-1438",
+      "gravita": "minore",
+      "impatto_crescita": "nessuno diretto: fastidio di navigazione per Nicola, a ogni apertura su un'area diversa dalla Home.",
+      "perche": "nessuna prova automatica (verifica umana): nessun guardiano potrà mai chiuderlo"
     }
   ],
-  "non_auto_chiudibili": 578,
+  "non_auto_chiudibili": 579,
   "bloccanti_ciechi": [
     "AR-226",
     "AR-518",
@@ -9802,6 +9813,19 @@
       "prova_obbligatoria": false,
       "non_giudicabile": false,
       "titolo": "Nell'ufficio un senior con un lavoro in corso da tanti giorni può sembrare fermo: in corso ed errore si leggon",
+      "classe": "umana",
+      "perche": "nessuna prova automatica (verifica umana): nessun guardiano potrà mai chiuderlo",
+      "auto_chiudibile": false
+    },
+    {
+      "id": "AR-1438",
+      "gravita": "minore",
+      "eta_giorni": 0,
+      "impatto_crescita": "nessuno diretto: fastidio di navigazione per Nicola, a ogni apertura su un'area diversa dalla Home.",
+      "prova_esegue": false,
+      "prova_obbligatoria": false,
+      "non_giudicabile": true,
+      "titolo": "Aprendo il Pannello su un'area diversa dalla Home, il primo tasto indietro non fa niente",
       "classe": "umana",
       "perche": "nessuna prova automatica (verifica umana): nessun guardiano potrà mai chiuderlo",
       "auto_chiudibile": false

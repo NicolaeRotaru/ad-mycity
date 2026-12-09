@@ -61,7 +61,15 @@ export async function leggiCaccia(adesso = Date.now()): Promise<Caccia & { marke
     aIso: vaultToIso,
     adesso,
   });
-  return { ...caccia, marketplace_letto: mercato.letto, marketplace_collegato: marketplaceDbConnected() };
+  // I compiti letti a metà (gli ultimi sì, quelli vecchi con le promesse no) non sono «letti»: una promessa vecchia
+  // sparirebbe e nessuno lo saprebbe. Nel dubbio la fonte si dice non letta, e la scrivania non dice mai «niente».
+  const compitiLetti = righeCompiti != null && vecchi != null;
+  return {
+    ...caccia,
+    fonti: { ...caccia.fonti, compiti: compitiLetti ? caccia.fonti.compiti : null },
+    marketplace_letto: mercato.letto,
+    marketplace_collegato: marketplaceDbConnected(),
+  };
 }
 
 /** Un nome della squadra (o «AD»): l'unico modo di arrivare a un file di memoria-squadra da una richiesta. */

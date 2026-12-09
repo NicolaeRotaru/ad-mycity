@@ -1,24 +1,24 @@
 {
   "_cosa_e": "Guardiano stampo senior: legge il CONTENUTO di mansionario, kit e quaderno di ogni agente e lo confronta col debito dichiarato in cervello/stampo-baseline.json.",
   "_cosa_NON_prova": "Non prova che un kit sia BUONO né che un ESITO sia vero: misura spessore relativo, fotocopie, struttura e presenza di righe ESITO datate. Un kit lungo e originale può essere sbagliato, e una riga ESITO può contenere un numero inventato — quella parte la giudicano il direttore-creativo e la calibrazione, non questo controllo.",
-  "aggiornato": "2026-12-09 05:04",
+  "aggiornato": "2026-12-09 18:02",
   "origine": "cloud",
   "copertura": 201,
   "scritto_da": "stampo-check.mjs",
   "totale_agenti": 201,
   "soglia_sottile_byte": 6051,
   "quaderni": {
-    "vivi": 111,
+    "vivi": 112,
     "vuoti": 62,
-    "fermi": 28,
+    "fermi": 27,
     "assenti": 0
   },
-  "con_difetti": 106,
-  "senza_difetti": 95,
+  "con_difetti": 105,
+  "senza_difetti": 96,
   "per_tipo": {
     "loop_senza_varianti": 82,
     "quaderno_vuoto": 62,
-    "quaderno_fermo": 28,
+    "quaderno_fermo": 27,
     "kit_fotocopia": 10,
     "kit_struttura_rotta": 9,
     "galleria_senza_perche": 4,
@@ -134,10 +134,6 @@
     },
     {
       "nome": "trust-safety",
-      "difetto": "quaderno_fermo"
-    },
-    {
-      "nome": "ux-designer",
       "difetto": "quaderno_fermo"
     }
   ],
@@ -277,11 +273,6 @@
       "nome": "trust-safety",
       "difetto": "quaderno_fermo",
       "perche": "nessun esito è sparito (ultimo 2026-08-24, era 2026-07-27): a muoversi è stato il calendario"
-    },
-    {
-      "nome": "ux-designer",
-      "difetto": "quaderno_fermo",
-      "perche": "nessun esito è sparito (ultimo 2026-08-21, era 2026-07-13): a muoversi è stato il calendario"
     }
   ],
   "debito_riparato_da_togliere": [
