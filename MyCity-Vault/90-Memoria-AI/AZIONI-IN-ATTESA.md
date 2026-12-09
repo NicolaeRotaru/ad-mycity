@@ -31,6 +31,23 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🟡 #337 — Collega il sito a Search Console e dai il via alle correzioni per Google · ⏳ accodata 2026-12-10 00:10 · @seo
+
+Il piano dei dieci senior del 9/12 per la prima pagina di Google, intero e corretto. Cinque azioni nuove:
+- Tu, 10 minuti: collega il sito a Search Console e manda la mappa del sito (passi al punto 4.8).
+- «Vai» nella chat dell'Ufficio per il ramo con le correzioni tecniche e i testi (giallo, la pubblicazione resta tua).
+- Nascondi dal catalogo pubblico i 3 abbonamenti dell'agenzia (rosso, nascondere e non cancellare).
+- Porta a Pane Quotidiano i 6 testi nuovi e la marca giusta del pesto (giallo).
+- Crea la scheda Google di MyCity col tuo account (rosso).
+Le altre tre sono già in coda: 282 (negozio di prova), 118 (comunicato), 316 (telefonate agli enti).
+
+Cosa cambia: Google riceve le circa 30 pagine del sito e noi vediamo per la prima volta quante ne conosce e per quali ricerche compariamo.
+Se va bene: fra 7 giorni il primo numero vero da Search Console, e il ramo delle correzioni pronto per il collaudo.
+
+Dettagli: `consegne/seo/2026-12-09-prima-pagina-google-dieci-senior.md` (punti 4.8, 5 e 6).
+
+---
+
 ### 🟡 #336 — Accendi l'avviso su Telegram per gli ordini fermi da più di due ore · ⏳ accodata 2026-12-09 03:15 · @builder-automazioni
 
 Il 9/12 cinque ordini di Pane Quotidiano erano fermi da 8 a 26 giorni, e nessuno l'aveva visto. Il flusso 21 di n8n adesso riconosce un ordine fermo da più di 2 ore. Lo scrive su Telegram una volta sola, e dalle 22 alle 7 tace.
