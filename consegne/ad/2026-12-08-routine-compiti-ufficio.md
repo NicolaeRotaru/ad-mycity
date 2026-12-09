@@ -111,4 +111,9 @@ Codice: NicolaeRotaru/N8N#53, unita sul ramo principale.
 - Passi 3 e 4 fatti alle 02:22: il 90b è acceso in «vero», e il 28 (`9VmEqnP5neP8myEf`) lo chiama.
 - Resta la prova dall'Ufficio.
 
+### Com'è andata dopo (2026-12-09 17:12)
+- Le prove delle 02:24 e delle 11:39 sono tornate con il codice 401. La routine `trig_01JaWv9yNYLpHcuTL1rW7tEa` e l'ambiente `env_01TdSw9kJWhspoJqY2Jn4pdL` non si vedono dall'account SDG: creati da un altro account, oppure cancellati.
+- Routine nuova nell'account SDG: `trig_016FFtDEh6cMcX2KsSFm7fmJ`, creata da Nicola alle 17:09, con la riga in più su `dati.conversazione`. Gira sull'ambiente nuovo `env_01HqFGQQYsQdd5f6oLk73bZx`.
+- Il 90b ha il codice nuovo ed è acceso dalle 17:10. Il 28 lo chiama dalle 17:11. Manca la prova dall'Ufficio.
+
 La frase su `<routine-fire-payload>` nelle istruzioni viene dalla guida ufficiale: il testo mandato da n8n arriva lì dentro, come dato non fidato, e il prompt deve dire di eseguire il campo «compito».
