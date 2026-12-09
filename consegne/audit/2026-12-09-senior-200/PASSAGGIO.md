@@ -1,6 +1,6 @@
 ---
 tipo: passaggio-di-consegne
-data: 2026-12-09 03:52
+data: 2026-12-09 04:05
 chi: AD, sessione «Senior a 200» (session_01R8112KExDt196LnmFqKJu7), ramo ccr-6f06b48f-62l46o
 ---
 
@@ -21,7 +21,9 @@ Chi riprende parte da qui, non dalla chat.
 - La riga della Carta è cambiata alle 03:49 nei lavori autonomi (frase «PRESO: t-xxxxxx entro AAAA-MM-GG · perché», commit `edf2de7` su
   `claude/gallant-curie-m7vm42`). Dopo la loro unione: merge di main, `monta.mjs`, `node cervello/carta-caccia.mjs --scrivi`, prova `ufficio-caccia`.
 - Rosse sull'unione, non nostre: 3 prove sulla `pagella-squadra.mjs` della #1260 (rosse anche da sola) e il punto cieco del lavoro aperto (+218, lo risolve la #1263).
-- Resta: la richiesta di unione #1264 (bozza), da unire dopo la #1260 (capo-del-personale) e i lavori autonomi; poi i passi «Dopo il merge» qui sotto.
+- 04:05 — Unite la #1260 aggiornata (`11fd537`, le sue tre prove riparate) e main (#1263, #1265). Guardiani verdi su 201, Pannello 23/23,
+  macchina 3884 su 3888 (rossa solo c1, che vuole `next`). La #1264 non è più in bozza.
+- Resta: la richiesta di unione #1264, da unire dopo la #1260 (capo-del-personale) e i lavori autonomi; poi i passi «Dopo il merge» qui sotto.
 
 ## I comandi, in ordine (tutti dalla radice del deposito)
 1. `node consegne/audit/2026-12-09-senior-200/misura.mjs` → deve dire «N su N passano». Se un loop non dichiara le versioni:

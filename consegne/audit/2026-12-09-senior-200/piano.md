@@ -3,12 +3,13 @@ tipo: quaderno-di-bordo
 data: 2026-12-09 03:50
 chi: AD
 richiesta: «Fai arrivare i senior a 200» (Nicola, 8/12; «parti» il 9/12)
-stato: pronto, aspetta il merge di Nicola (via: «Parti, scrittori sul grande»)
+stato: pronta (non più bozza), aspetta il merge di Nicola (via: «Parti, scrittori sul grande»)
 ---
 
 # Da 135 a 200 senior: il piano
 
 ## Lo stato di adesso
+- 2026-12-09 04:05 — Unite la #1260 aggiornata e main (#1263, #1265): 201 senior, tutte le prove verdi tranne c1 (`next`). Tolta la bozza.
 - 2026-12-09 03:52 — Nicola: «il totale è 201». Unita la #1260 in questo ramo: 201 senior, guardiani verdi, Pannello 23/23.
   In bozza fino alla #1263 e alla pagella verde della #1260.
 - 2026-12-09 03:50 — Fatto: 65 su 65 scritti, montati e collaudati. Il collaudo ha trovato 13 rilievi, 12 corretti; il 13° (CLAUDE.md,

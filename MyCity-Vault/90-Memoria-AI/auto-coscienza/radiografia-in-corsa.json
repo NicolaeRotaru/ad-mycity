@@ -1,53 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 03:57",
+  "aggiornato": "2026-12-09 04:06",
   "scansioni": [
-    {
-      "quando": "2026-10-28 01:01",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "workflow",
-      "chi": "riesame wf_b9d92819-bde (qa)",
-      "trovati": 20,
-      "schede": [
-        "Dopo il pagamento la pagina dell'ordine scrive «Spedizione GRATUITA» sopra «Consegna MyCity 3,00 €», su ogni ordine (cliente e negoziante)",
-        "L'email «3 cose da sapere» promette a ogni nuovo cliente «oppure la ritiri tu», ma il ritiro in negozio è spento",
-        "Spedizioni e Domande frequenti promettono «a negozio chiuso puoi prenotare per domani», ma la sera prima del giorno di chiusura la cassa rifiuta tutte le fasce",
-        "La pagina Spedizioni dice «ti diciamo subito se ci arriviamo», ma la cassa avvisa del fuori zona solo al clic finale (chi non ha l’account, dopo l’accesso)",
-        "Le note nel codice dei conti dicono ancora «tariffa fissa» e «la consegna paga da sola il fattorino»: col codice sconto è falso, e chi ci crede sbaglia i bonifici",
-        "La prova sulle «quattro promesse della home» controlla un elenco che nessuna pagina mostra: se la home torna a promettere «gratis», le prove restano verdi",
-        "Su ogni scheda prodotto c'è scritto «oppure con carta adesso», ma in produzione la carta non si può usare",
-        "Promessa 30-60 min al limite in bici: 55 min a 10 km senza contare l'andata del fattorino al negozio",
-        "Nel carrello diciamo che ogni euro va ai negozi e che la nostra parte è solo la consegna, ma teniamo anche il 10% della merce",
-        "La home e «Come funziona» promettono «ti rimborsiamo senza domande» su un forno, dove il reso per legge non c'è",
-        "Se manca la posizione del negozio o dell'indirizzo, il confine dei 10 km non scatta: l'ordine passa a qualunque distanza",
-        "L'email di annullo dice «il credito che avevi usato ti è stato restituito» anche quando la restituzione del credito è fallita",
-        "Chi aspetta la cancellazione può ricevere un'email con una cifra diversa da quella che la pagina dell'account dice di avergli mandato",
-        "L'email che spiega a chi aspetta la cancellazione perché è ferma arriva nuda: senza intestazione MyCity e senza il piede con Privacy e Preferenze",
-        "Avvisi ed email in un giro senza tetto di tempo: con posta appesa e ~15 in attesa, gli ultimi non hanno nemmeno l'avviso nel pannello",
-        "Email di annullo spedita dentro la richiesta, senza coda: fino a circa 20 s di attesa, e se fallisce resta solo nel registro",
-        "Nell'email di annullo mancano il nome del negozio e il numero d'ordine nello stesso formato della conferma",
-        "Se l'annullo di un ordine non riesce a restituire il credito MyCity usato, il cliente lo perde e nessuno se ne accorge",
-        "Commento falso 'da nessuna porta': import CSV e Nuovo prodotto scrivono status available dal browser",
-        "Quando un ordine si annulla e la merce non riesce a tornare a scaffale, il prodotto resta con meno pezzi del vero e non resta traccia dell'errore"
-      ],
-      "nota": "riesame del perimetro della fase 2, 27/10 sera: 9 revisori, 11 verificatori; gravi nati confermati 1584 e 1658",
-      "file": {
-        "lib/geo.ts": "27af79961955",
-        "lib/ordini/prezzi.ts": "d22fded5b4ef",
-        "lib/api/middleware.ts": "463797b6eaab",
-        "lib/constants.ts": "56fd3ef724e1",
-        "lib/cron-cancellazioni.ts": "2e6a0d7d9abb",
-        "lib/email/templates.ts": "6fdc0e134c0d",
-        "lib/legal/titolare.ts": "fd5a9f9fc704",
-        "lib/ordini/annulla.ts": "1ec0b30906b1",
-        "lib/privacy/avvisi-a-chi-aspetta.ts": "28eeee00a85a",
-        "lib/products/salvataggio-tracciato.ts": "969741ca45c4",
-        "lib/promesse-pubbliche.ts": "9ca973020efb",
-        "lib/shipping.ts": "6e4843d446ec"
-      }
-    },
     {
       "quando": "2026-10-28 01:01",
       "casa": "marketplace",
@@ -7674,6 +7628,33 @@
         "cervello/scorecard-rubrica.mjs": "f66f2e3f0b11",
         "cervello/turno-senior.mjs": "ee9362d9a94e",
         "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:06",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "d3daa53b57af",
+        "cervello/censimento-macchina.mjs": "536489157317",
+        "cervello/chiusura-loop.mjs": "61f06f528f0b",
+        "cervello/mappa-azienda.mjs": "326a12873d63",
+        "cervello/pagella-squadra.mjs": "07f6fae963ef",
+        "cervello/porta-senior.mjs": "43d7200553f8",
+        "cervello/pota-quaderno.mjs": "886c0e38e2be",
+        "cervello/prompt-senior.mjs": "f98fef5aa612",
+        "cervello/quadro.mjs": "ea403f88feac",
+        "cervello/salute.mjs": "eca01fc060cb",
+        "cervello/scorecard-rubrica.mjs": "f66f2e3f0b11",
+        "cervello/turno-senior.mjs": "0ce5ec3c203a",
+        "cervello/utilizzo-senior.mjs": "f0e048a27752"
       }
     }
   ]
