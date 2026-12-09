@@ -6,6 +6,9 @@ oggetto: pagina /ufficio nuova, ramo claude/stoic-mayer-dc50q7, diff 777cb5c..87
 
 # Collaudo della nuova pagina dell'ufficio
 
+> **In due righe (aggiunto il 2026-12-09 12:50).** Il primo collaudo ha bocciato la pagina: non stava in una schermata.
+> Il difetto è riparato, e il ricollaudo in fondo dice che la pagina regge. Il resto si legge solo se serve.
+
 ## In parole semplici
 La pagina nuova disegna l'ufficio identico al prototipo approvato: confrontato pixel per pixel in 9 casi, zero differenze. Compiti, chat, menu Prova, telefono, riduci movimento e il login scaduto funzionano.
 Però su un computer normale la pagina non sta in una schermata. È lunga circa 1.590 px invece di 900, e la pianta resta tagliata a metà: sopra c'è una fascia vuota, sotto finiscono fuori schermo la legenda, i tasti «Rivedi le mosse» e la scritta «Prova · niente di vero».
@@ -95,3 +98,62 @@ Fedeltà, byte diversi per caso: giorno 0 · notte con scelto e due che camminan
 | Altezza della pagina | 3.170 px | 1.589 px (900 col difetto 1 riparato) |
 | Letture di /api/ufficio al minuto | 1,0 (più 1,0 di /compito) | 1,0 (più 1,0 di /compito); 304 solo se il worker non batte |
 | 401 con If-None-Match giusto | — | 401 |
+
+---
+
+# Ricollaudo
+
+data: 2026-12-09 12:35 · collaudatore nuovo, separato dal costruttore e dal primo collaudo · commit b417114 (la pagina è la stessa anche in 2c6b1a7, che aggiunge solo il referto) · solo la lente che aveva bocciato.
+
+## Com'è andata il ricollaudo
+I tre difetti segnalati sono riparati, e l'ho visto succedere, non l'ho dedotto dal codice. Su un computer la pagina ora sta in una schermata: a 1440×900 è alta 900, non più 1.589. Le letture uguali rispondono 304 anche col worker che batte, e senza login resta 401. Le tre varianti rotte apposta che prima passavano inosservate adesso fanno fallire la prova.
+
+## Il verdetto, per te
+Il verdetto è **regge**. Restano due cose piccole, nessuna blocca: sono in fondo.
+
+## Il tuo prossimo passo
+Niente per questa lente.
+
+## I limiti di questo ricollaudo
+- Il battito l'ho fatto arrivare da una finta banca dati in locale, che a ogni lettura dà un battito nuovo. Non ho usato il worker vero né Supabase.
+- Ho usato solo Chromium senza finestra. Niente Safari, Firefox o telefono vero.
+- Il processore l'ho misurato solo sul filo principale della pagina. La misura su tutti i processi del browser dà ancora 0: non funziona.
+
+Dettagli tecnici del ricollaudo
+
+## VERDETTO: regge
+
+Build della copia a b417114 (`git archive` in scratchpad, `next build` exit 0, /ufficio 48,9 kB, First Load 152 kB), `next start` con password di prova e Supabase finto su 127.0.0.1:3199.
+
+### 1. Una schermata sopra i 900 px (era GRAVE): riparato
+`Ufficio.tsx:1221` `flex-row … max-[899px]:flex-col`, `uf-sez`/`uf-col` a `flex:none` sotto i 900 px.
+| Finestra | Pagina | Stage | Barra «Rivedi» (y) | Scritta Prova (y, a 1 s e a 7 s) |
+|---|---|---|---|---|
+| 1440×900 | 900 | 856×738 | 840-876 | 725-760, visibile |
+| 1280×800 | 800 | 757×638 | 729-787 (dock) | 625-660, visibile |
+| 1920×1080 | 1080 | 1255×918 | 1009-1067 (dock) | 905-940, visibile |
+- Pianta intera e legenda dentro lo schermo nelle tre misure (screenshot `shots/r2-1440x900.png`, `shots/lay-3201-1920x1080.png`, `shots/lay-3201-1280x800.png`).
+- Cambio linguetta Il punto → Scheda → Chat → Il punto, con riduci movimento: stage e tela della stessa misura e **screenshot dello stage identico all'md5** in tutte e tre le finestre. Anche con la scheda di un senior aperta, la pagina resta 900 e lo stage 738.
+- La colonna scorre dentro di sé: `.uf-scroll` 754 su 1.505 px a 1440×900, scrollTop arriva a 751, `window.scrollY` resta 0.
+- Bordi provati in più: 900×800, 950×700, 1024×768, 1366×768: pagina uguale alla finestra, scrollWidth uguale alla larghezza. 899×800 passa alla colonna sotto.
+- 390×844 e 768×1024: scrollWidth 390 e 768, la colonna comincia sotto la pianta (y 717 e 773), è alta per intero (1.696 e 1.503 px) e nessuna scatola interna taglia il contenuto. Chat 387 px con casella e Manda visibili (`shots/r2-mob-chat-390x844.png`).
+
+### 2. Il 304 col worker vivo (era minore): riparato
+Server vero, col login, battito nuovo a ogni lettura:
+- lettura 1 → 200, ETag `"jbnurf5C…"`; dopo 2 s con If-None-Match → **304**; dopo altri 21 s, cioè un battito dopo → **304**.
+- worker spento (battito vecchio di 3 ore) → 200 con ETag nuovo; riacceso → di nuovo 304 sull'impronta di prima.
+- Senza login con l'impronta giusta → **401**; senza login con `*` → 401; cookie falso con impronta giusta o con `*` → 401. Impronta debole `W/` col login → 304.
+
+### 3. La prova dei posti veri (era minore): riparato
+In una copia di `posti-veri.ts`, 14 varianti:
+- **le tre di prima ora sono rosse**: UN_ORA a 2 ore nel modulo (2 fail), T sopra un posto preso (1), I con data futura (1);
+- rosse anche le altre 10: 2×UN_ORA nel confronto, evento futuro accettato, UN_GIORNO a 48 ore, I che sovrascrive K/R, I con più esiti, verso senza posto, verso a sé stesso, tolleranza del futuro di un'ora sull'I, T a chi non ha posto, K senza controllo del tipo;
+- verde una sola: `<` diventato `<=` sul bordo esatto dell'ora, cioè al millisecondo. Non conta.
+
+### Processore a pagina ferma, 1440×900 (filo principale, TaskDuration su 20 s)
+4,06% e 4,07% in due giri (prima 7,5-8,1%). Con riduci movimento: 0,76%.
+
+### Note minori (non bocciano)
+- Con finestre basse sotto circa 610 px la pagina scorre di poco: a 1440×600 è alta 610. La causa è il `min-h-[377px]` dello stage, a `Ufficio.tsx:1223`.
+- `etag.ts`: un worker spento senza battito e uno spento con battito danno la stessa impronta, ma il testo è diverso («spento» oppure «spento dal …»). Serve un battito che compare mentre il worker resta spento: caso quasi impossibile.
+- Sul telefono la legenda, su tre righe, copre la striscia più bassa della pianta, vicino all'«Ingresso». C'era già prima: non dipende da questa correzione.
