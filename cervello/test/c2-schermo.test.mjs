@@ -538,6 +538,13 @@ test("UFFICIO · toccando un nome scritto sulla pianta si apre la scheda di quel
     }
     assert.equal(dopo.nomi.filter((n) => n[4] === nome).length, 1, `scelto «${nome}», il suo nome non è più scritto sotto di lui`);
     assert.equal(dopo.scelto, nome, `scelto «${nome}», il nome colorato sopra l'anello non è il suo`);
+    const [ax, ay, aw, ah] = dopo.nomi.find((n) => n[4] === nome);
+    const sopra = dopo.cartellini.filter(([x, y, w, h]) => x < ax + aw && x + w > ax && y < ay + ah && y + h > ay).map((c) => c[4]);
+    assert.deepEqual(sopra, [], `scelto «${nome}», il suo nome arancio è coperto dal cartellino di ${sopra.join(", ")}`);
+    // I colleghi a cui passa il lavoro tengono il cartellino attaccato al loro anello, anche se hanno la scritta.
+    const colleghi = await p.evaluate(() => [...document.querySelectorAll('[aria-label^="La scheda di "] button')].filter((b) => b.textContent.includes("→")).map((b) => b.querySelector("strong")?.textContent).filter(Boolean));
+    const senza = colleghi.filter((c) => !dopo.cartellini.some((t) => t[4] === c));
+    assert.deepEqual(senza, [], `scelto «${nome}», sulla pianta manca il cartellino dei colleghi ${senza.join(", ")}`);
     assert.deepEqual(dopo.cartellini.filter((c) => c[4] === nome), [], `scelto «${nome}», il suo nome compare due volte: scritto e su un cartellino`);
   }
   assert.equal(inviati.length, 0);

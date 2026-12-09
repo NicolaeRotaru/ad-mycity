@@ -135,7 +135,8 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
   if (L._caffe && scrive) { for (var k = 0; k < 3; k++) { var u = (t * 0.6 + k / 3) % 1; g.globalAlpha = Math.sin(u * Math.PI) * 0.5; g.strokeStyle = '#ffffff'; g.lineWidth = 0.07; g.beginPath(); g.moveTo(L._caffe[0] + (k - 1) * 0.15, L._caffe[1] - u * 1.1); g.quadraticCurveTo(L._caffe[0] + (k - 1) * 0.15 + Math.sin(t * 3 + k) * 0.2, L._caffe[1] - u * 1.1 - 0.25, L._caffe[0] + (k - 1) * 0.15, L._caffe[1] - u * 1.1 - 0.5); g.stroke(); } g.globalAlpha = 1; }
   if (o.match) Object.keys(o.match).forEach(function (nm?: any) { var p: any = doveSta(L, nm, o); if (!p || o.via && o.via[nm]) return; g.beginPath(); g.arc(p[0], p[1] - 0.35, 1.25 + 0.09 * Math.sin(t * 5), 0, 7); g.strokeStyle = '#f4c25b'; g.lineWidth = 2.5 * px; g.stroke(); });
   var tags: any[] = [], scritto: any = {};
-  // Chi ha già il nome scritto sulla pianta non riceve un cartellino: lo stesso nome due volte non si legge.
+  // La persona scelta con il nome già scritto non riceve il cartellino: il suo nome si colora più giù. I colleghi
+  // lo tengono, attaccato al loro anello: la loro scritta può stare lontana (ricollaudo del 9/12).
   // I nomi li scrive lo strato fermo: con una sede appena arrivata l'elenco può non esserci ancora.
   (L._nomi || []).forEach(function (n?: any) { scritto[n[4]] = 1; });
   if (o.sel && L.p[o.sel]) {
@@ -145,7 +146,7 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
       var d: any = doveSta(L, cn, o); if (!d) return;
       var mx = (s[0] + d[0]) / 2, my = Math.min(s[1], d[1]) - 5 - i * 1.6; if (my < 1) my = Math.max(s[1], d[1]) + 4 + i * 1.6;
       g.beginPath(); g.moveTo(s[0], s[1] - 0.4); g.quadraticCurveTo(mx, my, d[0], d[1] - 0.4); g.strokeStyle = 'rgba(233,160,132,0.95)'; g.lineWidth = 2.2 * px; g.setLineDash([7 * px, 6 * px]); g.lineDashOffset = -t * 22 * px; g.stroke(); g.setLineDash([]);
-      g.beginPath(); g.arc(d[0], d[1] - 0.35, 1.1, 0, 7); g.strokeStyle = '#e9a084'; g.lineWidth = 2 * px; g.stroke(); if (!scritto[cn]) tags.push([cn, d[0], d[1] - 1.6, 0]);
+      g.beginPath(); g.arc(d[0], d[1] - 0.35, 1.1, 0, 7); g.strokeStyle = '#e9a084'; g.lineWidth = 2 * px; g.stroke(); tags.push([cn, d[0], d[1] - 1.6, 0]);
     });
     g.beginPath(); g.arc(s[0], s[1] - 0.35, 1.3 + 0.1 * Math.sin(t * 4), 0, 7); g.strokeStyle = '#ffb48f'; g.lineWidth = 3 * px; g.stroke(); if (!scritto[o.sel]) tags.push([o.sel, s[0], s[1] - 1.75, 1]);
   }
@@ -168,6 +169,7 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
     g.font = '600 12px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillStyle = '#b35e44'; rr(g, n[0], n[1], n[2], 19, 9); g.fill(); g.fillStyle = '#fff'; g.fillText(n[5], n[0] + n[2] / 2, n[1] + 10);
     L._scelto = n[4];
+    presi.push([n[0], n[1], n[2]]); // i cartellini qui sotto lo scansano invece di coprirlo
   });
   tags.forEach(function (tg?: any) {
     g.font = '600 12px Inter, sans-serif'; var tw = g.measureText(tg[0]).width + 16, X = cam.ox + tg[1] * cam.k - tw / 2, Y = cam.oy + tg[2] * cam.k - 22;
