@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { decidiAccesso } from "@/lib/serratura";
+import { decidiAccesso, richiedeLogin } from "@/lib/serratura";
+import { COOKIE_ACCESSO, loggatoDalCookie } from "@/lib/accesso";
 
 /**
  * AR-226 — SERRATURA SULLE ROTTE CHE MUTANO STATO.
@@ -19,6 +20,8 @@ import { decidiAccesso } from "@/lib/serratura";
  *   ❌ NON CHIUDE: «chiunque abbia l'indirizzo apre il Pannello e usa i pulsanti». Quella è
  *      autenticazione e va fatta a monte — Vercel → Settings → Deployment Protection → Vercel
  *      Authentication. Finché è spenta, questo file è solo il secondo battente.
+ *   🔑 ECCEZIONE, dal 9/12/2026: le rotte di ROTTE_CON_LOGIN (l'Ufficio) chiedono il login vero, il
+ *      cookie firmato di @/lib/accesso, per leggere e per scrivere. Lì «arrivo dal Pannello» non basta.
  *
  * Per questo AR-226 ha `verifica: {tipo:"umano"}` e NON si chiude da solo con questo commit.
  *
@@ -30,10 +33,14 @@ import { decidiAccesso } from "@/lib/serratura";
  * Fail-closed: non esiste una variabile che spenga il controllo. Un cancello che si può spegnere è
  * il difetto che questa radiografia ha trovato dappertutto.
  */
-export function middleware(req: NextRequest) {
+export async function middleware(req: NextRequest) {
+  const percorso = req.nextUrl.pathname;
+  // Il login si controlla solo dove serve (oggi l'Ufficio): rifare la firma costa poco, ma non a ogni chiamata.
+  const loggato = richiedeLogin(percorso) ? await loggatoDalCookie(req.cookies.get(COOKIE_ACCESSO)?.value) : false;
   const verdetto = decidiAccesso({
     metodo: req.method,
-    percorso: req.nextUrl.pathname,
+    percorso,
+    loggato,
     header: {
       "sec-fetch-site": req.headers.get("sec-fetch-site"),
       origin: req.headers.get("origin"),
@@ -45,7 +52,7 @@ export function middleware(req: NextRequest) {
   });
 
   if (verdetto.ammessa) return NextResponse.next();
-  return NextResponse.json({ ok: false, error: verdetto.motivo, dettaglio: verdetto.dettaglio }, { status: 401 });
+  return NextResponse.json({ ok: false, error: verdetto.motivo, dettaglio: verdetto.dettaglio, login: verdetto.login === true }, { status: 401 });
 }
 
 export const config = {

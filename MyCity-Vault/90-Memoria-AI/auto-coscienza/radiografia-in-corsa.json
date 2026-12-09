@@ -3,108 +3,6 @@
   "aggiornato": "2026-12-09 04:26",
   "scansioni": [
     {
-      "quando": "2026-10-27 12:57",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 11,
-      "schede": [
-        "Reclami: dopo una rilettura caduta, «Segnali di rischio» mostra ancora i numeri vecchi sopra l'avviso «non so se ci sono reclami»",
-        "«Riprova» non dà nessun segno: mentre rilegge, e dopo un secondo fallimento, lo schermo resta identico",
-        "Registro delle azioni: un'azione fatta da una persona compare «da sistema» se il suo profilo non ha il nome o è stato cancellato",
-        "Reclami: chi apre il reclamo è riconosciuto solo dal nome. Due clienti omonimi diventano un unico «possibile abuso», e chi non ha nome è sempre «Cliente»",
-        "Drop del giorno spento: in alto la schermata dice «mostrate in home», in basso «la home non lo mostra», e il modulo resta tutto compilabile",
-        "Payout con elenco tagliato: l'avviso parla dei «totali qui sopra», ma anche i «Da liquidare» dei singoli negozi, che stanno sotto, sono parziali",
-        "L'AI per i negozi risulta spenta, ma la scheda Nuovo prodotto e Modifica prodotto si apre ancora con «Compila con una foto: l'AI compila...» e 7 pulsanti AI che rispondono «Servizio AI non configurato». Il primo pulsante foto della pagina perde la foto scattata.",
-        "Nel piè di pagina pubblico resta una fascia color crema vuota, dove prima c'era la newsletter.",
-        "Le pagine spente (AI e caricamento da file) restano pubblicizzate da menu, pulsante fisso e scorciatoie, e portano a una pagina «non attivo».",
-        "Il Centro venditori dice ancora «Iscriviti alla newsletter per essere avvisato», ma dopo il lotto la newsletter non c'è più in nessuna pagina.",
-        "Difetto dormiente: se l'AI torna accesa e «Traduci» resta spento, AI Studio continua a promettere «traduci» nel modulo prodotto."
-      ],
-      "nota": "",
-      "file": {
-        "app/admin/audit/page.tsx": "78fcf2273f4d",
-        "app/admin/cod-remittance/page.tsx": "310f7b3f8af9",
-        "app/admin/daily-drops/page.tsx": "6aea43dce88a",
-        "app/admin/disputes/page.tsx": "b863b5826757",
-        "app/admin/payouts/page.tsx": "f3b9b4c59756",
-        "app/admin/products/page.tsx": "f453f7fb9339",
-        "app/admin/shop-of-month/page.tsx": "7f853172cbeb",
-        "app/admin/support/page.tsx": "9265b5fc2ae3",
-        "app/profile/gift-cards/page.tsx": "6c678abf2545",
-        "app/profile/referral/leaderboard/page.tsx": "cf85a0f3ab72",
-        "app/profile/referral/page.tsx": "2e5aa87f0ce1",
-        "app/seller/products/ai-batch/page.tsx": "2f36caf7fdbe",
-        "app/seller/products/import/page.tsx": "a0d2ad7aea81",
-        "app/seller/products/new/page.tsx": "1e3bbe7851ae",
-        "app/shop-of-month/page.tsx": "666712b5c509",
-        "components/NewsletterForm.tsx": "a8dd77412185",
-        "components/home/ShopOfMonthHero.tsx": "4000561dbac1",
-        "components/seller/QuickAiTools.tsx": "3dfc1c03d817"
-      }
-    },
-    {
-      "quando": "2026-10-27 12:57",
-      "casa": "marketplace",
-      "dimensione": "sicurezza-auth",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "Commento e prova dicono che senza la chiave di servizio il Drop spento risponde comunque 409, ma la rotta vera in quel caso risponde 503"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/admin/daily-drops/route.ts": "8b05eaa1c0e4"
-      }
-    },
-    {
-      "quando": "2026-10-28 01:01",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "workflow",
-      "chi": "riesame wf_b9d92819-bde (qa)",
-      "trovati": 21,
-      "schede": [
-        "Admin e /shipping danno il confine di 10 km per stagno, ma senza coordinate la cassa accetta qualunque indirizzo",
-        "Spedizioni e Domande frequenti promettono «a negozio chiuso puoi prenotare per domani», ma la sera prima del giorno di chiusura la cassa rifiuta tutte le fasce",
-        "«Vicino a te»: a 10 km, il massimo del cursore, l'avviso vuoto dice ancora «Aumenta il raggio», che non si può più",
-        "La scheda prodotto dice due volte il costo di consegna con due nomi diversi: si può leggere come 6 € invece di 3 €",
-        "La pagina categoria tiene il filtro col camioncino «da 30 € in su» della vecchia soglia: tolto da /search, dimenticato qui",
-        "/shipping: col ritiro in negozio acceso le card diventano 4 in una griglia da 3 e l'ultima resta sola sulla seconda riga",
-        "Promessa 30-60 min al limite in bici: 55 min a 10 km senza contare l'andata del fattorino al negozio",
-        "La pagina dell'unico negozio vero e l'errore di cassa offrono il «Ritiro in negozio», ma il servizio è spento",
-        "La pagina Spedizioni elenca ancora lo stato «Pronto per il ritiro / la consegna» fra i passaggi dell’ordine, ma il ritiro in negozio è spento",
-        "«Vicino a te»: dopo aver dato la posizione non si torna più all’elenco intero, e i negozi senza posizione sulla mappa spariscono senza una parola",
-        "Il pulsante «Scrivi a <indirizzo>» non si restringe e schiaccia il messaggio in una colonna stretta, più alta dello schermo su telefono",
-        "Scheda Privacy: senza casella manda sempre al modulo dei contatti, anche quando il server sa che il modulo non arriva a nessuno",
-        "Il riquadro newsletter della home, se riacceso, promette «una volta a settimana, ogni venerdì», ma nessun invio esiste e le impostazioni la chiamano «mensile»",
-        "Il motivo del rinvio è testo semplice: «(pagina /contact)» e l'indirizzo dentro il motivo non sono cliccabili, nell'email sì",
-        "Su ogni scheda prodotto c'è scritto «oppure con carta adesso», ma in produzione la carta non si può usare",
-        "Ai negozianti diciamo «zero commissioni» e «apri gratis», poi chiediamo 50 euro al mese più il 10%",
-        "La home e «Come funziona» promettono «ti rimborsiamo senza domande» su un forno, dove il reso per legge non c'è",
-        "Cancellazione ferma per un guasto tra l'ottavo e il trentesimo giorno: la pagina conta ancora «tra 0 giorni» con una data già passata",
-        "Con la cancellazione automatica spenta la pagina dell'account non lo dice: mostra «Elimina» anche a chi l'ha già chiesta, e il no arriva solo dopo aver scritto ELIMINA",
-        "La striscia in cima al sito promette ancora «Hai €5 di sconto»: è la promessa più visibile e l'ondata l'ha saltata",
-        "Nelle impostazioni si accendono «Newsletter mensile» e «Promozioni e sconti… coupon», funzioni spente al lancio: la scelta si salva per avvisi che non arriveranno"
-      ],
-      "nota": "riesame del perimetro della fase 2, 27/10 sera: 9 revisori, 11 verificatori; gravi nati confermati 1584 e 1658",
-      "file": {
-        "app/admin/delivery/page.tsx": "f7f20c4d6988",
-        "app/near/page.tsx": "4009c7878350",
-        "components/BuyerOnboardingTour.tsx": "fb74dac9f2c9",
-        "app/profile/settings/page.tsx": "0b1eb227f69d",
-        "app/search/page.tsx": "7b8dd2df608e",
-        "app/shipping/page.tsx": "026df9af06a7",
-        "components/home-sections/HomeSectionRenderer.tsx": "2174f5131771",
-        "components/ui/FreeShippingProgress.tsx": "42c34c7885a2"
-      }
-    },
-    {
       "quando": "2026-10-28 01:01",
       "casa": "marketplace",
       "dimensione": "api-backend",
@@ -7397,6 +7295,44 @@
       }
     },
     {
+      "quando": "2026-12-09 03:14",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/accesso/route.ts": "166ef1893f1c",
+        "pannello/src/app/api/ufficio/compito/route.ts": "9511af44d968",
+        "pannello/src/app/api/ufficio/route.ts": "88d8725f2319"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:14",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/ufficio/page.tsx": "e88bb880bbf9",
+        "pannello/src/components/Accesso.tsx": "6a50d58fcbaf",
+        "pannello/src/components/ufficio/Ufficio.tsx": "e211b2a0459c",
+        "pannello/src/lib/accesso-rotta.ts": "f4431d52ea73",
+        "pannello/src/lib/accesso.ts": "fef9b5cb8c35",
+        "pannello/src/lib/serratura.ts": "84fd5e1ee5a2",
+        "pannello/src/lib/ufficio/chat.ts": "4bfd7fb97739",
+        "pannello/src/lib/ufficio/via-ad.ts": "020e69ea534c",
+        "pannello/src/middleware.ts": "f5e1ed9bcb77"
+      }
+    },
+    {
       "quando": "2026-12-09 03:40",
       "casa": "macchina",
       "dimensione": "coerenza-agenti",
@@ -7465,6 +7401,20 @@
         "cervello/scorecard-rubrica.mjs": "f66f2e3f0b11",
         "cervello/turno-senior.mjs": "ee9362d9a94e",
         "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:06",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/lib/ufficio/chat.ts": "d66a08950f14"
       }
     },
     {
