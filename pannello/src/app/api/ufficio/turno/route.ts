@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { difesaEsitoCompito } from "@/lib/serratura";
-import { cambiaCompitoUfficioSeStato, creaLavoroEsito, leggiRigheCompitiUfficio } from "@/lib/store";
+import { cambiaCompitoUfficioSeStato, creaLavoroEsito, leggiCompitiUfficioColSegno } from "@/lib/store";
 import squadra from "@/lib/ufficio/squadra.json";
-import { leggiRichiestaTurno, preparaTurno, turnoRecente } from "@/lib/ufficio/turno";
+import { inizioFinestraTurno, leggiRichiestaTurno, preparaTurno, SEGNO_TURNO, turnoRecente } from "@/lib/ufficio/turno";
 import { corpoPerN8n, mandaCompito, NOTA_IN_CORSO, scegliVia } from "@/lib/ufficio/via-ad";
 
 export const runtime = "nodejs";
@@ -41,9 +41,10 @@ export async function POST(req: NextRequest) {
   const richiesta = preparaTurno(r.quanti, r.convoca, adesso);
   const strada = scegliVia({ url: process.env.N8N_COMPITI_URL, segreto: process.env.N8N_COMPITI_SEGRETO });
 
-  // Due turni non partono a meno di 20 ore: se n8n riprova, il lavoro dell'AD non raddoppia. Una coda che non si legge
-  // ferma il turno: senza sapere se c'è già, è meglio non darne un secondo.
-  const righe = await leggiRigheCompitiUfficio(40);
+  // Due turni non partono a meno di 20 ore: se n8n riprova, il lavoro dell'AD non raddoppia. Si leggono i turni delle
+  // ultime 20 ore, non le ultime righe qualunque. Una coda che non si legge ferma il turno: senza sapere se c'è già, è
+  // meglio non darne un secondo.
+  const righe = await leggiCompitiUfficioColSegno(SEGNO_TURNO, inizioFinestraTurno(adesso), 20);
   if (righe == null) return NextResponse.json({ ok: false, error: "la coda dell'ufficio non si legge: il turno non parte, riprova" }, { status: 503 });
   const gia = turnoRecente(righe, adesso);
   if (gia) return NextResponse.json({ ok: true, gia: true, id: gia.id, stato: gia.stato, prova: r.prova });
@@ -69,6 +70,6 @@ export async function POST(req: NextRequest) {
     await cambiaCompitoUfficioSeStato(lavoro.id, ["in_attesa"], { stato: "errore", risultato: `Il turno dei senior non è partito: ${invio.motivo}.` });
     return NextResponse.json({ ok: false, error: `il turno non è partito: ${invio.motivo}` }, { status: 502 });
   }
-  // Non si sa: n8n può averlo preso. La riga resta in coda; la chiude n8n con la risposta, o il battito dopo un'ora.
+  // Non si sa: n8n può averlo preso. La riga resta in coda; la chiude n8n con la risposta, o il giro degli orfani dopo un'ora.
   return NextResponse.json({ ok: true, via: "incerto", id: lavoro.id, motivo: invio.motivo });
 }

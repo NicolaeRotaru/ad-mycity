@@ -8,12 +8,12 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 export const maxDuration = 30;
 
-// IL BATTITO DELLA CODA DELL'UFFICIO (Nicola, 9/12/2026: «fai fare a n8n tutto quello che fa il server»). La chiama
+// I COMPITI ORFANI DELL'UFFICIO (Nicola, 9/12/2026: «fai fare a n8n tutto quello che fa il server»). La chiama
 // solo il flusso n8n «28b · Turno dei senior», ogni 15 minuti: esente dal login, difesa dal segreto dei compiti. Il
 // server chiudeva da solo i lavori rimasti appesi; da quando è spento un compito senza risposta restava «in corso» per
 // sempre. Qui si chiude in «errore», col motivo, solo se nessuno l'ha toccato nell'ultima ora. Le regole: @/lib/ufficio/turno.
 
-/** Quanti compiti aperti guarda un battito: bastano, e un battito non deve durare più di qualche secondo. */
+/** Quanti compiti aperti guarda un giro: bastano, e un giro non deve durare più di qualche secondo. */
 const QUANTI_APERTI = 50;
 
 export async function POST(req: NextRequest) {
@@ -24,11 +24,12 @@ export async function POST(req: NextRequest) {
   if (!porta.ammessa) return NextResponse.json({ ok: false, error: porta.motivo }, { status: porta.status });
 
   const testo = await req.text().catch(() => "");
-  let prova = false;
+  // Si chiude davvero solo se n8n dice `prova: false` (lo dice il 28b in MODALITA vero): un corpo vuoto o storto è una prova.
+  let prova = true;
   if (testo.trim()) {
     try {
       const c = JSON.parse(testo) as { prova?: unknown } | null;
-      prova = !!c && typeof c === "object" && c.prova === true;
+      prova = !(!!c && typeof c === "object" && c.prova === false);
     } catch {
       return NextResponse.json({ ok: false, error: "corpo non leggibile" }, { status: 400 });
     }
@@ -50,5 +51,5 @@ export async function POST(req: NextRequest) {
     if (riga === "non_collegata") nonScritti++;
     else if (riga) chiusi.push(o);
   }
-  return NextResponse.json({ ok: nonScritti === 0, aperti: aperti.length, chiusi, ...(nonScritti ? { error: `${nonScritti} compiti orfani non si sono potuti chiudere: riprovo al prossimo battito` } : {}) });
+  return NextResponse.json({ ok: nonScritti === 0, aperti: aperti.length, chiusi, ...(nonScritti ? { error: `${nonScritti} compiti orfani non si sono potuti chiudere: riprovo al prossimo giro` } : {}) });
 }

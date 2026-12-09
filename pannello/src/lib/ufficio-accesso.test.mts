@@ -137,7 +137,7 @@ test("anche dentro le rotte dell'ufficio ogni GET e POST chiede il login per pri
   // Il secondo battente: se il middleware un giorno non guardasse più queste rotte, il login resta.
   // Guarda TUTTE le rotte sotto /api/ufficio, anche quelle che nasceranno dopo: una rotta nuova
   // senza il login fa diventare rossa questa prova. Fanno eccezione solo le porte di n8n elencate fra le rotte esenti
-  // della serratura (l'esito, il turno e il battito): per quelle la prima cosa è la loro difesa, il segreto dei compiti.
+  // della serratura (l'esito, il turno e gli orfani): per quelle la prima cosa è la loro difesa, il segreto dei compiti.
   const radice = new URL("../app/api/ufficio/", import.meta.url);
   const esenti = new Map(
     serratura.ESENTI.filter((e) => e.path.startsWith("/api/ufficio/")).map((e) => [`${e.path.slice("/api/ufficio/".length)}/route.ts`, e.difesa.name]),

@@ -865,16 +865,16 @@ test("una risposta finita in errore o annullata non toglie l'affidamento ancora 
   }
 });
 
-test("il battito chiude in errore l'unico compito di un lavoro affidato: il lavoro torna da affidare", () => {
-  // Il battito dell'ufficio (turno.ts, 9/12) chiude come «errore» i compiti fermi da più di un'ora. Se era l'unico
+test("il giro degli orfani chiude in errore l'unico compito di un lavoro affidato: il lavoro torna da affidare", () => {
+  // Il giro degli orfani (turno.ts, 9/12) chiude come «errore» i compiti fermi da più di un'ora. Se era l'unico
   // compito del lavoro, il lavoro non deve restare «affidato» senza nessuno che ci lavori.
   const a = rigaTrovato({ senior: "seo", titolo: "Rispondi alle due recensioni di novembre", perche: "due recensioni senza risposta", colore: "giallo", quando: "2026-12-08 10:00", roster });
   const base = { roster: ROSTER, registro: a.riga, sala: [], marketplace: null, aIso, adesso };
   const l0 = cacciaLavori({ ...base, compiti: [] }).lavori[0];
   const aperto = rigaDellaCoda("seo", compitoPer(l0), { stato: "in_corso" });
   assert.equal(cacciaLavori({ ...base, compiti: [aperto] }).lavori[0].stato, "affidato");
-  const chiusoDalBattito = rigaDellaCoda("seo", compitoPer(l0), { stato: "errore", risultato: motivoOrfano(95) });
-  assert.equal(cacciaLavori({ ...base, compiti: [chiusoDalBattito] }).lavori[0].stato, "nuovo");
+  const chiusoComeOrfano = rigaDellaCoda("seo", compitoPer(l0), { stato: "errore", risultato: motivoOrfano(95) });
+  assert.equal(cacciaLavori({ ...base, compiti: [chiusoComeOrfano] }).lavori[0].stato, "nuovo");
 });
 
 test("«Affidalo»: un titolo con «preso … entro» non diventa una promessa quando il senior ricopia il compito", () => {

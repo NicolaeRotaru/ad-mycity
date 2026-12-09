@@ -2,7 +2,7 @@ import { CACCIA } from "./caccia";
 import { COME_LAVORA_AD, MARCA, REGOLE, leggiCompito, quandoRoma } from "./compito";
 
 /**
- * IL TURNO DEI SENIOR E IL BATTITO DELLA CODA (Nicola, 9/12/2026: «costruisci la seconda strada e fai fare a n8n tutto
+ * IL TURNO DEI SENIOR E I COMPITI ORFANI (Nicola, 9/12/2026: «costruisci la seconda strada e fai fare a n8n tutto
  * quello che fa il server che n8n ancora non fa»).
  *
  * Il server dell'AD è spento per sempre dal 24/11. Metteva al lavoro sei senior ogni due ore e chiudeva da solo i lavori
@@ -15,12 +15,14 @@ import { COME_LAVORA_AD, MARCA, REGOLE, leggiCompito, quandoRoma } from "./compi
  *    risposta arrivano nella casella «Lavori trovati». La scelta di chi lavora resta in un posto solo, quello script:
  *    qui non se ne fa una copia.
  *
- * ② IL BATTITO. Lo stesso flusso chiama POST /api/ufficio/battito ogni 15 minuti. Un compito dell'ufficio che resta «in
+ * ② GLI ORFANI. Lo stesso flusso chiama POST /api/ufficio/orfani ogni 15 minuti. Un compito dell'ufficio che resta «in
  *    coda» o «in corso» oltre l'ora è orfano: n8n aspetta la routine al massimo 30 minuti, poi risponde comunque. Il
  *    server li chiudeva da solo; da quando è spento restavano «in corso» per sempre (il 9/12 uno era fermo dalle 20:07).
- *    Il battito lo chiude in «errore» e dice perché, così Nicola sa che va ridato.
+ *    Il giro degli orfani lo chiude in «errore» e dice perché, così Nicola sa che va ridato. Si chiama «orfani» e non
+ *    «battito»: il battito, nella pagina dell'ufficio, è già il segno di vita della macchina.
  *
- * Qui solo funzioni pure: le prova `lib/ufficio-turno.test.mts`. La lettura e la scrittura della coda stanno nelle rotte.
+ * Qui solo funzioni pure: le prova `lib/ufficio-turno.test.mts`. La lettura e la scrittura della coda stanno nelle rotte,
+ * che `cervello/test/porte-n8n-dell-ufficio.test.mjs` monta davvero con un database e un n8n finti.
  */
 
 /** Quanti senior va in turno di serie: quattro stanno nel tetto di 0,9 milioni di token a settimana (conto del 9/12). */
@@ -40,7 +42,10 @@ const NOME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export type RichiestaTurno = { ok: true; quanti: number; convoca: string[]; prova: boolean } | { ok: false; errore: string };
 
-/** Il corpo che manda n8n: { quanti?, convoca?, prova? }. Un corpo vuoto vale il turno di serie. */
+/**
+ * Il corpo che manda n8n: { quanti?, convoca?, prova? }. Un corpo vuoto vale il turno di serie, in prova: si scrive nella
+ * coda solo se n8n dice `prova: false`, e il flusso 28b lo dice soltanto in MODALITA vero. Nel dubbio non si spende.
+ */
 export function leggiRichiestaTurno(corpo: unknown, roster: ReadonlySet<string>): RichiestaTurno {
   if (corpo != null && (typeof corpo !== "object" || Array.isArray(corpo))) return { ok: false, errore: "corpo non leggibile" };
   const c = (corpo ?? {}) as { quanti?: unknown; convoca?: unknown; prova?: unknown };
@@ -61,7 +66,7 @@ export function leggiRichiestaTurno(corpo: unknown, roster: ReadonlySet<string>)
     if (nomi.length > quanti) return { ok: false, errore: "i senior chiamati per nome sono più di quelli in turno" };
     convoca = nomi;
   }
-  return { ok: true, quanti, convoca, prova: c.prova === true };
+  return { ok: true, quanti, convoca, prova: c.prova !== false };
 }
 
 /** Il compito che l'AD riceve: chi è di turno lo dice lo script, la caccia la fanno i senior. */
@@ -89,6 +94,11 @@ export function eTurno(richiesta: string | null | undefined): boolean {
 }
 
 type RigaCoda = { id: string; created_at: string; updated_at?: string | null; stato: string; richiesta?: string | null };
+
+/** Da quando si guarda se c'è già un turno: la rotta legge la coda da qui in poi, non le ultime righe qualunque. */
+export function inizioFinestraTurno(adesso: Date): string {
+  return new Date(adesso.getTime() - ORE_FRA_DUE_TURNI * 3_600_000).toISOString();
+}
 
 /** Il turno già dato nelle ultime ORE_FRA_DUE_TURNI ore e non finito in errore: se c'è, non se ne dà un altro. */
 export function turnoRecente(righe: readonly RigaCoda[], adesso: Date): RigaCoda | null {
@@ -124,12 +134,12 @@ export function orfani(righe: readonly RigaCoda[], adesso: Date, minuti = MINUTI
   return fuori;
 }
 
-/** Il motivo scritto sulla riga chiusa dal battito: dice cosa è successo e cosa fare, in parole semplici. */
+/** Il motivo scritto sulla riga chiusa come orfana: dice cosa è successo e cosa fare, in parole semplici. */
 export function motivoOrfano(minuti: number): string {
   const tempo = minuti >= 120 ? `${Math.floor(minuti / 60)} ore` : `${minuti} minuti`;
   return (
-    `La risposta dell'AD non è mai arrivata al Pannello: il compito è rimasto aperto per ${tempo}, oltre la mezz'ora che n8n aspetta. ` +
-    `O l'AD non ha risposto, o la risposta si è persa tornando da n8n (il 9/12 è successo per un guasto di rete). ` +
+    `Il compito è rimasto aperto per ${tempo} senza che una risposta arrivasse al Pannello, e chi lo porta all'AD aspetta al massimo mezz'ora. ` +
+    `O il compito non è arrivato all'AD, o l'AD non ha risposto, o la risposta si è persa per strada. ` +
     `Il risultato qui non c'è: se serve ancora, ridallo dall'ufficio.`
   );
 }

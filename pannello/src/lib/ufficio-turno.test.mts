@@ -1,5 +1,7 @@
 /**
- * Il turno dei senior e il battito della coda, chiamati da n8n (Nicola, 9/12/2026: «costruisci la seconda strada»).
+ * Il turno dei senior e i compiti orfani, chiamati da n8n (Nicola, 9/12/2026: «costruisci la seconda strada»).
+ * Qui le regole; le due rotte montate davvero, con un database e un n8n finti, stanno in
+ * cervello/test/porte-n8n-dell-ufficio.test.mjs.
  *   node --import ./cervello/test/hook-ts.mjs --test pannello/src/lib/ufficio-turno.test.mts
  */
 import { test } from "node:test";
@@ -15,6 +17,7 @@ import {
   QUANTI_MAX,
   compitoTurno,
   eTurno,
+  inizioFinestraTurno,
   leggiRichiestaTurno,
   motivoOrfano,
   orfani,
@@ -33,19 +36,20 @@ const ADESSO = new Date("2026-12-14T06:43:00Z");
 const MIN = 60_000;
 const iso = (ms: number) => new Date(ms).toISOString();
 
-test("un corpo vuoto è il turno di serie: quattro senior, nessuno per nome, vero", () => {
+test("un corpo vuoto è il turno di serie, in prova: quattro senior, nessuno per nome, niente scritto", () => {
   for (const corpo of [null, undefined, {}]) {
     const r = leggiRichiestaTurno(corpo, ROSTER);
-    assert.deepEqual(r, { ok: true, quanti: QUANTI_DI_SERIE, convoca: [], prova: false });
+    assert.deepEqual(r, { ok: true, quanti: QUANTI_DI_SERIE, convoca: [], prova: true });
   }
+  assert.deepEqual(leggiRichiestaTurno({ prova: false }, ROSTER), { ok: true, quanti: QUANTI_DI_SERIE, convoca: [], prova: false });
   assert.equal(QUANTI_DI_SERIE, 4);
 });
 
 test("quanti: un intero da 1 a 6, anche scritto come testo da n8n; il resto si rifiuta", () => {
   const q = (v: unknown) => leggiRichiestaTurno({ quanti: v }, ROSTER);
-  assert.deepEqual(q(6), { ok: true, quanti: 6, convoca: [], prova: false });
-  assert.deepEqual(q("2"), { ok: true, quanti: 2, convoca: [], prova: false });
-  assert.deepEqual(q(" 1 "), { ok: true, quanti: 1, convoca: [], prova: false });
+  assert.deepEqual(q(6), { ok: true, quanti: 6, convoca: [], prova: true });
+  assert.deepEqual(q("2"), { ok: true, quanti: 2, convoca: [], prova: true });
+  assert.deepEqual(q(" 1 "), { ok: true, quanti: 1, convoca: [], prova: true });
   for (const v of [0, 7, -1, 2.5, "tanti", true, [3], QUANTI_MAX + 1]) assert.equal(q(v).ok, false, `quanti=${JSON.stringify(v)} doveva essere rifiutato`);
 });
 
@@ -55,9 +59,9 @@ test("convoca: solo senior veri della squadra, al massimo tre, mai più di quell
     ok: true,
     quanti: 4,
     convoca: ["growth-monetizzazione", "ads-performance"],
-    prova: false,
+    prova: true,
   });
-  assert.deepEqual(c("seo, tech"), { ok: true, quanti: 4, convoca: ["seo", "tech"], prova: false });
+  assert.deepEqual(c("seo, tech"), { ok: true, quanti: 4, convoca: ["seo", "tech"], prova: true });
   const inventato = c(["seo", "fornaio-di-fiducia"]);
   assert.equal(inventato.ok, false);
   assert.match(!inventato.ok ? inventato.errore : "", /fornaio-di-fiducia/);
@@ -70,9 +74,11 @@ test("convoca: solo senior veri della squadra, al massimo tre, mai più di quell
   assert.equal(leggiRichiestaTurno("turno", ROSTER).ok, false);
 });
 
-test("prova: solo il vero booleano true; «true» scritto come testo non la accende", () => {
-  assert.equal((leggiRichiestaTurno({ prova: true }, ROSTER) as { prova: boolean }).prova, true);
-  for (const v of ["true", 1, "si"]) assert.equal((leggiRichiestaTurno({ prova: v }, ROSTER) as { prova: boolean }).prova, false);
+test("si scrive davvero solo col booleano false; «false» scritto come testo, 0 o niente restano una prova", () => {
+  assert.equal((leggiRichiestaTurno({ prova: false }, ROSTER) as { prova: boolean }).prova, false);
+  for (const v of [true, "true", "false", 0, "", null, undefined]) {
+    assert.equal((leggiRichiestaTurno({ prova: v }, ROSTER) as { prova: boolean }).prova, true, `prova=${JSON.stringify(v)} non deve scrivere`);
+  }
 });
 
 test("il compito del turno: lo script sceglie chi lavora, la caccia è quella del tasto, niente si esegue", () => {
@@ -129,6 +135,8 @@ const riga = (o: Partial<{ id: string; created_at: string; updated_at: string; s
 
 test("un turno già dato nelle ultime 20 ore ferma il secondo; uno finito in errore, o più vecchio, no", () => {
   const ora = ADESSO.getTime();
+  assert.equal(inizioFinestraTurno(ADESSO), iso(ora - ORE_FRA_DUE_TURNI * 3_600_000), "la rotta legge la coda da 20 ore fa");
+  assert.equal(ORE_FRA_DUE_TURNI, 20);
   assert.equal(turnoRecente([riga({ id: "a", created_at: iso(ora - 3 * 3_600_000) })], ADESSO)?.id, "a");
   assert.equal(turnoRecente([riga({ id: "a", stato: "in_corso", created_at: iso(ora - 60 * MIN) })], ADESSO)?.id, "a");
   assert.equal(turnoRecente([riga({ stato: "errore", created_at: iso(ora - 60 * MIN) })], ADESSO), null);
@@ -164,8 +172,11 @@ test("orfano = compito dell'ufficio aperto e fermo da almeno un'ora, contata dal
 test("il motivo dice cosa è successo e cosa fare, con le ore quando sono tante", () => {
   assert.match(motivoOrfano(61), /61 minuti/);
   assert.match(motivoOrfano(61), /ridallo dall'ufficio/);
-  assert.match(motivoOrfano(61), /si è persa tornando da n8n/, "non dà la colpa all'AD: il 9/12 l'AD aveva risposto e il ritorno era caduto");
-  assert.doesNotMatch(motivoOrfano(61), /L'AD non ha mai risposto/);
+  // Non dà la colpa all'AD: il 9/12 l'AD aveva risposto e il ritorno era caduto. E non dice che n8n l'ha avuto: una riga
+  // rimasta «in coda» può non essere mai arrivata a n8n (secondo collaudo del 10/12).
+  assert.match(motivoOrfano(61), /non è arrivato all'AD/);
+  assert.match(motivoOrfano(61), /si è persa per strada/);
+  assert.doesNotMatch(motivoOrfano(61), /L'AD non ha mai risposto|9\/12|guasto di rete/);
   assert.match(motivoOrfano(240), /4 ore/);
   assert.doesNotMatch(motivoOrfano(240), /AR-|n8n\/|`/);
 });
@@ -178,7 +189,7 @@ test("il turno viaggia verso n8n con la fonte «turno»; tutto il resto resta «
 });
 
 test("le due porte di n8n: senza login, ma chiuse a chi non ha il segreto dei compiti", () => {
-  for (const path of ["/api/ufficio/turno", "/api/ufficio/battito"]) {
+  for (const path of ["/api/ufficio/turno", "/api/ufficio/orfani"]) {
     const e = ESENTI.find((x) => x.path === path);
     assert.ok(e, `${path} deve stare fra le rotte esenti, con la sua difesa`);
     assert.equal(richiedeLogin(path), false);
@@ -196,14 +207,18 @@ test("le due porte di n8n: senza login, ma chiuse a chi non ha il segreto dei co
 
 test("le rotte usano la difesa vera, la leggono per prima cosa e scrivono il turno come un compito per l'AD", () => {
   const turno = readFileSync(join(QUI, "../app/api/ufficio/turno/route.ts"), "utf8");
-  const battito = readFileSync(join(QUI, "../app/api/ufficio/battito/route.ts"), "utf8");
-  for (const src of [turno, battito]) {
-    const corpo = src.slice(src.indexOf("export async function POST"));
+  const orfaniSrc = readFileSync(join(QUI, "../app/api/ufficio/orfani/route.ts"), "utf8");
+  for (const src of [turno, orfaniSrc]) {
+    // Con una regola e non col testo intero: la prova del perimetro (porta-di-servizio-della-firma) cerca quel testo
+    // fuori da app/api e lo troverebbe qui (collaudo del 10/12).
+    const inizio = /export\s+async\s+function\s+POST\(/.exec(src);
+    assert.ok(inizio, "la rotta deve avere il suo POST");
+    const corpo = src.slice(inizio!.index);
     const primaRiga = corpo.split("\n").slice(1).find((l) => l.trim());
     assert.match(primaRiga ?? "", /difesaEsitoCompito\(/, "la porta si controlla prima di leggere il corpo");
     assert.doesNotMatch(src, /export async function GET/, "niente lettura aperta senza login");
   }
   assert.match(turno, /fonte: "turno"/);
   assert.match(turno, /turnoRecente\(/);
-  assert.match(battito, /cambiaCompitoUfficioSeStato\(.*, fermaDa\);/);
+  assert.match(orfaniSrc, /cambiaCompitoUfficioSeStato\(.*, fermaDa\);/);
 });
