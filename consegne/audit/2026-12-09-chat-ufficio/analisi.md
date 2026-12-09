@@ -54,6 +54,11 @@ Due mancanze che non si vedono:
 3. **Darle un posto dove salvare. Pronto, tocca a te incollarlo.** Le istruzioni nuove le permettono una PR, mai l'unione, mai la pubblicazione. Le azioni finiscono nella coda e compaiono in «Da approvare» quando unisci. Io non posso cambiare la routine: il sistema lo lascia fare solo a chi l'ha creata.
 4. **Chi fa il codice dopo un «vai». Deciso: la routine stessa, in una PR.** Per le istruzioni nuove, un «vai» vale per il piano dell'ultima risposta. Ogni correzione porta una prova che fallisce senza la correzione.
 
+### Il collaudo dei permessi sulle istruzioni nuove
+Un revisore indipendente ha attaccato le istruzioni nuove prima di passartele. Ha trovato 11 problemi: 9 gravi e 2 minori. Li ho corretti tutti nel testo da incollare.
+Per esempio: «ok 337» nella chat poteva far segnare FATTO una card mai eseguita, perché il manuale dice che «ok [numero]» approva. Ora il testo dice che dalla chat una card non si approva.
+Due protezioni restano solo di parole e servono a te, sono nel paragrafo «Solo tu».
+
 ### Le altre cose da sistemare, in ordine di danno
 
 1. **La coda delle azioni è piena.** Ha 199.943 caratteri. Il guardiano ne legge al massimo 200.000. Anche la pagina del lavoro aperto è a 199.611. Se la routine comincia a salvare azioni, le card più vecchie usciranno dalla lettura del guardiano. Serve una pulizia: spostare in archivio le card vecchie che nessuno guarda più.
@@ -94,6 +99,8 @@ Alla sessione che coordina ho scritto che avevo avvisato la sessione «Analisi e
 1. **Incolla le istruzioni nuove della routine.** Pagina: https://claude.ai/code/routines/trig_016FFtDEh6cMcX2KsSFm7fmJ. Il testo: `consegne/ad/2026-12-09-istruzioni-routine-compiti-ufficio.md`. Due minuti.
 2. **Apri la rete dell'ambiente «Compiti dell'Ufficio (n8n)».** In claude.ai/code, impostazioni dell'ambiente, accesso alla rete. Aggiungi questi indirizzi: www.mycity-marketplace.com, mycity-marketplace.com, mycity-phi.vercel.app, clmpyfvpvfjgeviworth.supabase.co. Spunta «Allow package managers». Guida: https://code.claude.com/docs/en/cloud-environments#network-access
 3. **Unisci le due PR** (repository ad-mycity e N8N). Dopo l'unione della PR N8N il flusso 28 va ripubblicato su n8n: lo faccio io al tuo «ok».
+4. **Rosso, consigliato prima del passo 1: metti in sola lettura il connettore del database della routine,** se la sua pagina lo permette.
+5. **Rosso, consigliato: sposta la chiave del database del sito fuori dalle prove dei rami.** Oggi ogni push su un ramo claude/ del codice del sito fa partire prove che ricevono l'indirizzo del database. Lo prepara il senior delle infrastrutture al tuo via.
 
 ## Dettagli tecnici
 - Pannello: `pannello/src/lib/ufficio/via-ad.ts` (MAX_RISPOSTA 50.000, MAX_AVVISI, notaTaglio), `pannello/src/lib/ufficio/chat.ts` (RISPOSTA_ULTIMA 12.000, RISPOSTA_VECCHIA 1.500, TETTO_RICORDO 20.000).
