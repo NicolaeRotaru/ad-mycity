@@ -364,7 +364,7 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 
 ## 3 · La macchina
 
-- **Le caselle dei lavori trovati hanno il tasto «Rispondi».** Chiesto il 2026-12-09 alle 23:21, consegnato alle 23:50 in ad-mycity#1291. Tocca a te: l'unione.
+- **Le caselle dei lavori trovati hanno il tasto «Rispondi».** Chiesto il 2026-12-09 alle 23:21. ad-mycity#1291 unita il 2026-12-10 alle 00:00, Pannello in produzione alle 00:01. Da archiviare.
 - **Nella pianta dell'ufficio chi lavora ha un segnalino: manca la tua unione.** L'hai chiesto il 2026-12-09 alle 22:49 e l'ho consegnato alle 23:04 in una richiesta di unione. Sopra la testa di chi lavora c'è una goccia color acqua. Se lavorano al massimo in 8, la goccia porta il nome. Il nome c'è anche con «Vedi solo: al lavoro». Toccarla apre la scheda. Tocca a te: guardarla sul tuo schermo e unire.
 - **65 senior nuovi: col capo del personale la squadra è a 201.** Il capo del personale è entrato in main alle 05:01. La #1264 è entrata in main alle 05:13. Tocca a te: la firma sulla riga di CLAUDE.md che dice ancora «anteprima su WhatsApp».
 - **Il Pannello non ha più la chat del Worker.** L'hai chiesto il 2026-12-09 alle 03:20 e l'ho consegnato alle 04:35. Sono spariti la voce del menù, il bottone in basso a destra e la finestra a schermo intero: mandavano lavori al server spento. Restano la chat dentro le caselle, l'area Lavori e l'Ufficio. Il collaudo su computer e telefono è verde. È entrato nel ramo principale il 2026-12-09 alle 05:24. Resta un difetto vecchio e minore: se il Pannello si apre su un'area diversa dalla Home, il primo tasto indietro non fa niente (AR-1438).
