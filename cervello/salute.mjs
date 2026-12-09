@@ -1323,7 +1323,7 @@ export const CONTROLLI = [
       const vivi = dati?.vivi ?? dati?.utilizzo?.vivi ?? null;
       // Deliberatamente NON è un rosso: quanti senior dormono è una decisione di Nicola, non un
       // guasto. Un controllo che grida al lupo su una scelta legittima si impara a ignorare.
-      return ok(vivi !== null ? `${vivi} senior con un esito di lavoro negli ultimi 7 giorni` : "la sonda dell'apprendimento gira", { vivi });
+      return ok(vivi !== null ? `${vivi} quaderni con un esito di lavoro negli ultimi 7 giorni (contano anche l'AD e la supervisione)` : "la sonda dell'apprendimento gira", { vivi });
     },
   },
 
