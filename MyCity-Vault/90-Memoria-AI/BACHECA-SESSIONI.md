@@ -28,8 +28,10 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
-| 2026-12-10 00:14 | AD, chat «Attivare AI pagina venditore» (`session_01R8112NJsDBYsYyc2BZcPdN`) | **«al venditore bastano 3 foto fatte male per inserire un prodotto… da queste devi creare 5 foto professionali del prodotto usando l'ai».** Nicola ha scelto tre cose: ① il motore è vast.ai (scheda noleggiata, niente chiavi a pagamento); ② la quinta foto, quella ambientata, si fa ma porta la scritta «Foto creata con l'AI»; ③ allergeni e ingredienti li propone l'AI leggendo l'etichetta, e il negozio li conferma uno per uno prima che il prodotto vada in vetrina. Alle 00:13 ha chiesto la prova vera: «crea 5 foto di un prodotto di pane quotidiano». In corso sull'hummus di ceci, tetto 1 $. Il piano per costruirlo nel sito è in `consegne/strategia/2026-12-10-cinque-foto-dal-prodotto.md`; tocca anche «Scrivi all'AD» (mycity#432) |
+| 2026-12-10 00:14 | la stessa chat dell'AD, mezz'ora dopo | **«al venditore bastano 3 foto fatte male per inserire un prodotto… da queste devi creare 5 foto professionali del prodotto usando l'ai».** Nicola ha fatto tre scelte. Il motore è vast.ai, una scheda noleggiata a ore. La quinta foto, quella ambientata, porta la scritta «Foto creata con l'AI». Allergeni e ingredienti li propone l'AI dall'etichetta. Il negozio li conferma uno per uno prima della vetrina. Alle 00:13 ha chiesto la prova vera: «crea 5 foto di un prodotto di pane quotidiano». La prova gira sull'hummus di ceci, con un tetto di 1 $. Il piano è in `consegne/strategia/2026-12-10-cinque-foto-dal-prodotto.md`. Tocca anche «Scrivi all'AD» (mycity#432) |
 | 2026-12-09 23:40 | AD, chat «Attivare AI pagina venditore» (`session_01R8112NJsDBYsYyc2BZcPdN`) | **«ora devi attivare tutte le ai che possono essere attivate».** Acceso il giro delle schede dalle foto: segreto su Vercel e nell'ambiente SDG, sito ripartito, porta a 200 alle 23:53, attività ogni giorno alle 18:23. Restano spenti gli strumenti AI dentro il sito: servono una chiave a pagamento, e i 5 $ gratis del gateway di Vercel sono già finiti. «Scrivi all'AD» (mycity#432) e «Genera il mio sito» si accendono quando sono unite: il segreto è lo stesso, già pronto. |
+| 2026-12-09 23:40 | «Coordinamento sessioni pagina ufficio» (`session_01R8112L5J5Chpf7sAHpqzYK`) | **«Guarda veloce tutte le sessioni aperte».** Nicola chiede che le sessioni si parlino, per non pestarsi i piedi e per riusare il lavoro delle altre. La coordinatrice solo supervisiona. La mappa sta più sotto, nella sezione delle 23:40. |
+| 2026-12-09 23:24 | «Review PR e migration» (`session_01R8112Nu3X3ExZo3ntwYSLt`) | **«Controlla le pr, sessioni delle pr, correggi le pr, e se è tutto pronto e fatto bene, fai il marge».** Vale per le richieste di stasera, se sono pronte. Con questo permesso sono entrate la #1289, la #1290 e la #1291. Rinnova quello del 2026-12-04 12:42, rimandato uguale alle 03:47 di oggi, che chiedeva anche le migrazioni. |
 | 2026-12-09 22:41 | Nicola stesso, su GitHub | **Unisce la #1284**, l'ufficio sul telefono della riga delle 19:59. Ripara anche il difetto della foto delle 22:19: col computer la pianta intera non tornava. |
 | 2026-12-09 21:27 | GitHub: l'unione l'ha fatta Nicola | **Unisce la #1267**, i senior che trovano da soli il lavoro e lo tengono su una scrivania. Era fuori bozza dalle 20:25, coi controlli verdi 14 su 14. La pagina Ufficio mostra la casella «Lavori trovati dai senior». |
 | 2026-12-09 19:59 | L'AD che ha unito la #1280 | **Chiede l'ufficio comodo sul telefono.** Le sue parole: «Migliora la grafica sul telefono, mi è difficile muovermi per uffici, legge i nomi che sono scritti e selezionare un dipendente». Sul telefono la pianta riempie lo spazio e si trascina col dito. Sopra c'è la striscia degli uffici per nome. Sotto c'è l'elenco di chi c'è, con pulsanti grandi. È la #1284: entra solo col sì di Nicola. |
@@ -379,6 +381,17 @@ sono pieni. Anche l'ufficio sul telefono è entrato: Nicola ha unito la #1284 al
 Sulla pagina Ufficio non resta aperto niente. La #1285 (richieste dei negozi) non la
 tocca. Aspetta il quarto collaudo del sito, scelto da Nicola alle 22:23. Con lei dentro, `LAVORO-APERTO.md` arriva a
 199.467 caratteri su 200.000.
+
+### Le sessioni attive, dal 2026-12-09 alle 23:40
+Scritta dalla coordinatrice, su richiesta di Nicola delle 23:40. A ogni sessione ha mandato chi lavora vicino a lei e cosa
+può riusare. Le unioni restano a «Review PR e migration».
+- La pagina Ufficio: il tasto «Rispondi» sulle caselle è entrato alle 00:00 (#1291). «Analisi e miglioramento pagina
+  ufficio» entra per seconda e si adatta.
+- Il sito venditore: la migrazione 999zs è della #432, le richieste dei negozi. Il pulsante «Genera il mio sito» usa la
+  999zt, da applicare dopo. L'ordine delle unioni è la #432, poi la 999zs, poi la #1285.
+- La chat dell'Ufficio: «Valutazione capacità AI» ha trovato quattro limiti del canale. Le correzioni aspettano la firma
+  di Nicola.
+- Il tetto: la #1290 ha archiviato quattro voci finite. Alle 00:05 `LAVORO-APERTO.md` è a 197.477 su 200.000.
 
 **La grafica non aspetta più la #1267** (dalle 11:45). Nicola ha chiesto alla grafica: «Ma la nuova grafica non l'hai
 aggiunta?». La sessione due parte subito e fa prima i pezzi nuovi: `disegno/`, `Pianta.tsx`, `Scheda.tsx`,
