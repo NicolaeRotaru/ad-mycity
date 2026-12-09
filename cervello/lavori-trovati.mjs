@@ -19,6 +19,11 @@
  *   node cervello/lavori-trovati.mjs --json
  *   node cervello/lavori-trovati.mjs trova <senior> "<titolo con un verbo>" --perche "<prova: numero e fonte>" [--colore verde|giallo|rosso]
  *   node cervello/lavori-trovati.mjs chiudi <t-xxxxxx> "<fatto: …, oppure perché non va più fatto>" [--senior <chi chiude>]
+ *   node cervello/lavori-trovati.mjs prendo <t-xxxxxx> --entro 2026-12-12|+3 [--motivo "<perché la data cambia>"] [--senior <chi>]
+ *
+ * «prendo» è la parola data di un senior vero: prende il lavoro e promette un giorno. Se la data slitta si scrive
+ * di nuovo, col motivo, PRIMA della scadenza: la casella e la scrivania (cervello/scrivania.mjs) contano le volte
+ * che una data è stata spostata e i giorni di ritardo.
  *
  * Da qui si leggono il registro dei lavori trovati, il registro della squadra e il cartellino. I compiti
  * dell'ufficio e i dati del marketplace stanno nel database: li legge solo il Pannello, e qui si dice.
@@ -85,10 +90,15 @@ async function caccia() {
     import(pathToFileURL(join(RADICE, "pannello/src/lib/ufficio/caccia.ts")).href),
     import(pathToFileURL(join(RADICE, "pannello/src/lib/format.ts")).href),
   ]);
-  const s = await import(pathToFileURL(join(RADICE, "pannello/src/lib/ufficio/stato.ts")).href);
-  modulo = { ...c, vaultToIso: f.vaultToIso, leggiSala: s.leggiSala };
+  const [s, sc] = await Promise.all([
+    import(pathToFileURL(join(RADICE, "pannello/src/lib/ufficio/stato.ts")).href),
+    import(pathToFileURL(join(RADICE, "pannello/src/lib/ufficio/scrivania.ts")).href),
+  ]);
+  modulo = { ...c, ...sc, vaultToIso: f.vaultToIso, leggiSala: s.leggiSala };
   return modulo;
 }
+/** Il lettore del Pannello (caccia, scrivania, date), per gli altri programmi della macchina. */
+export const moduli = caccia;
 
 const leggi = (p) => (existsSync(p) ? readFileSync(p, "utf8") : null);
 
@@ -104,7 +114,7 @@ export function opzioni(argv) {
       continue;
     }
     if (m[2] !== undefined) opz[m[1]] = m[2];
-    else if (["perche", "colore", "senior"].includes(m[1]) && i + 1 < argv.length) opz[m[1]] = argv[++i];
+    else if (["perche", "colore", "senior", "entro", "motivo"].includes(m[1]) && i + 1 < argv.length) opz[m[1]] = argv[++i];
     else opz[m[1]] = true;
   }
   return { opz, resto };
@@ -128,10 +138,10 @@ export async function cacciaLocale({ adesso = Date.now(), file = FILE } = {}) {
   });
 }
 
-const PAROLA_STATO = { nuovo: "da fare", affidato: "affidato", fatto: "fatto", chiuso: "chiuso" };
+const PAROLA_STATO = { nuovo: "da fare", preso: "preso", affidato: "affidato", fatto: "fatto", chiuso: "chiuso" };
 
-function stampa(r, { senior, tutti }) {
-  const lista = r.lavori.filter((l) => (!senior || l.senior === senior) && (tutti || l.stato === "nuovo" || l.stato === "affidato"));
+function stampa(r, { senior, tutti, c }) {
+  const lista = r.lavori.filter((l) => (!senior || l.senior === senior) && (tutti || c.aperto(l)));
   const chi = senior ? `per @${senior}` : "per la squadra";
   if (!lista.length) {
     console.log(`Nessun lavoro trovato ${chi}${tutti ? "" : " ancora aperto"}.`);
@@ -140,6 +150,7 @@ function stampa(r, { senior, tutti }) {
     for (const l of lista) {
       console.log(`  [${l.colore}] ${l.titolo}  — @${l.senior} · ${PAROLA_STATO[l.stato]} · ${l.id}`);
       if (l.perche) console.log(`        ${l.perche}`);
+      if (l.promessa) console.log(`        ${c.parolePromessa(l)}`);
       if (l.esito) console.log(`        esito: ${l.esito}`);
     }
   }
@@ -199,7 +210,34 @@ async function main(argv) {
     return 0;
   }
 
-  if (comando) throw new Error(`comando «${comando}» sconosciuto: usa trova, chiudi, oppure niente per l'elenco`);
+  if (comando === "prendo") {
+    const [id] = args;
+    const adesso = Date.now();
+    const oggi = c.giornoRoma(adesso);
+    // «+3» = fra tre giorni: il senior pensa in giorni di lavoro, non in date.
+    const e = String(opz.entro ?? "").trim();
+    if (!e) throw new Error("manca la data: --entro 2026-12-12, oppure --entro +3 (fra tre giorni)");
+    const entro = /^\+\d{1,3}$/.test(e) ? c.giornoRoma(Date.parse(`${oggi}T12:00:00Z`) + Number(e.slice(1)) * 86_400_000) : e;
+    const r = await cacciaLocale({ adesso });
+    const l = r.lavori.find((x) => x.id === id);
+    if (l && !c.aperto(l)) throw new Error(`«${l.titolo}» è già ${PAROLA_STATO[l.stato]}: non si promette un lavoro finito`);
+    const senior = String(opz.senior ?? l?.senior ?? "").replace(/^@/, "");
+    if (!senior) throw new Error(`«${id}» non lo vedo da qui (sta nei compiti o nei dati del marketplace): dì chi lo prende con --senior <nome>`);
+    // Lo prende chi lo deve fare. Per darlo a un collega si passa dal registro della squadra, non da qui.
+    if (l && senior !== l.senior && senior !== "AD") throw new Error(`«${l.titolo}» è di ${l.senior}: lo prende lui. Per passarlo a un collega usa il registro della squadra`);
+    if (l?.promessa && !opz.motivo) throw new Error(`hai già promesso il ${c.giornoCorto(l.promessa.entro)}: se la data cambia, dì perché con --motivo "…"`);
+    const riga = c.rigaPreso({ senior, id, entro, quando: oraPiacenza(), oggi, motivo: opz.motivo ? String(opz.motivo) : null, roster });
+    const scritto = aggiungiRiga(FILE, riga, process.env, { intestazione: INTESTAZIONE });
+    if (scritto == null) {
+      console.error("lavori-trovati: memoria in sola lettura, la promessa NON è stata scritta.");
+      return 3;
+    }
+    console.log(riga);
+    if (!l) console.log("Attenzione: questo segno non lo vedo da qui. La promessa vale se il segno è giusto: controllalo nella casella dell'ufficio.");
+    return 0;
+  }
+
+  if (comando) throw new Error(`comando «${comando}» sconosciuto: usa trova, chiudi, prendo, oppure niente per l'elenco`);
   const senior = opz.senior ? String(opz.senior).replace(/^@/, "") : null;
   if (senior && !nomi.has(senior)) throw new Error(`«${senior}» non è nella squadra (.claude/agents)`);
   const r = await cacciaLocale();
@@ -207,7 +245,7 @@ async function main(argv) {
     console.log(JSON.stringify({ ...r, lavori: senior ? r.lavori.filter((l) => l.senior === senior) : r.lavori }, null, 2));
     return 0;
   }
-  stampa(r, { senior, tutti: Boolean(opz.tutti) });
+  stampa(r, { senior, tutti: Boolean(opz.tutti), c });
   return 0;
 }
 

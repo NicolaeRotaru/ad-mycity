@@ -4,6 +4,21 @@ import squadra from "@/lib/ufficio/squadra.json";
 import { leggiCompito, preparaCompito, type CompitoUfficio } from "@/lib/ufficio/compito";
 import { corpoPerN8n, mandaCompito, NOTA_IN_CORSO, scegliVia } from "@/lib/ufficio/via-ad";
 import { conContesto, contestoChat } from "@/lib/ufficio/chat";
+import { leggiScrivania } from "@/lib/ufficio/caccia-server";
+import { contestoScrivania } from "@/lib/ufficio/scrivania";
+
+/** La scrivania non deve far perdere il compito: se non arriva in 4 secondi, il compito parte senza. */
+const ATTESA_SCRIVANIA_MS = 4_000;
+async function scrivaniaPerCompito(senior: string): Promise<string> {
+  let ferma: ReturnType<typeof setTimeout> | undefined;
+  const tempo = new Promise<string>((ok) => (ferma = setTimeout(() => ok(""), ATTESA_SCRIVANIA_MS)));
+  const lettura = leggiScrivania(senior).then(contestoScrivania).catch(() => "");
+  try {
+    return await Promise.race([lettura, tempo]);
+  } finally {
+    clearTimeout(ferma);
+  }
+}
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -61,7 +76,11 @@ export async function POST(req: NextRequest) {
 
   // In una chat l'AD riceve anche gli ultimi scambi, così «approfondisci il punto 2» si capisce. La coda tiene
   // solo il messaggio nuovo: la conversazione si ricostruisce ogni volta dalle righe della stessa chat.
-  const contesto = pronto.chat ? contestoChat((await leggiRigheCompitiUfficio(120)) ?? [], pronto.chat, lavoro.id) : "";
+  const chat = pronto.chat ? contestoChat((await leggiRigheCompitiUfficio(120)) ?? [], pronto.chat, lavoro.id) : "";
+  // Un compito a un senior gli porta anche la sua scrivania (Nicola, 9/12/2026: «veri senior»). Solo a n8n, non nella
+  // coda: la coda tiene il compito di Nicola com'era, la scrivania si rilegge fresca a ogni invio.
+  const scrivania = pronto.esperto ? await scrivaniaPerCompito(pronto.esperto) : "";
+  const contesto = [chat, scrivania].filter(Boolean).join("\n\n");
   const invio = await mandaCompito(
     strada,
     corpoPerN8n({ id: lavoro.id, chi: pronto.chi, esperto: pronto.esperto, squadra: pronto.squadra, richiesta: conContesto(pronto.richiesta, contesto), origine: req.nextUrl.origin }),

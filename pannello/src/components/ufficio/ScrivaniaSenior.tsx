@@ -1,0 +1,92 @@
+"use client";
+
+// LA SCRIVANIA DI UN SENIOR, nel suo profilo della pagina Ufficio (Nicola, 9/12/2026: «che siano dei veri senior di
+// un'azienda multimilionaria»). Quello che un senior vero guarda la mattina prima di scegliere il lavoro: il numero che
+// porta, le promesse con la data, i passaggi dei colleghi, l'ultimo lavoro chiuso, la prima cosa da fare.
+// Sola lettura. Le regole sono in @/lib/ufficio/scrivania (provate da lib/ufficio-scrivania.test.mts); la lettura
+// nella rotta /api/ufficio/scrivania. Sta in un file suo perché la pagina Ufficio la rifà la sessione della grafica.
+import { useEffect, useState } from "react";
+import { giornoCorto } from "@/lib/ufficio/caccia";
+import { parolePromessa, type Scrivania } from "@/lib/ufficio/scrivania";
+
+/** `ora`: l'ora dell'ultima caccia ai lavori. Quando cambia, la scrivania si rilegge (promesse prese, lavori chiusi). */
+export function ScrivaniaSenior({ senior, ora }: { senior: string; ora: string | null }) {
+  // undefined = la sto leggendo; null = non si legge.
+  const [scrivania, setScrivania] = useState<Scrivania | null | undefined>(undefined);
+  useEffect(() => setScrivania(undefined), [senior]);
+  useEffect(() => {
+    let vivo = true;
+    fetch(`/api/ufficio/scrivania?senior=${encodeURIComponent(senior)}`, { cache: "no-store" })
+      .then(async (r) => {
+        const j = await r.json().catch(() => null);
+        if (vivo) setScrivania(r.ok && j?.senior === senior && typeof j?.primaCosa === "string" ? (j as Scrivania) : null);
+      })
+      .catch(() => vivo && setScrivania(null));
+    return () => {
+      vivo = false;
+    };
+  }, [senior, ora]);
+
+  // La scrivania: quello che un senior vero guarda la mattina prima di scegliere il lavoro.
+  const s = scrivania && scrivania.senior === senior ? scrivania : null;
+  if (scrivania === undefined) return <p className="text-sm text-black/55">Apro la sua scrivania…</p>;
+  if (!s) return <p className="text-sm text-[#b23a48]">La sua scrivania non si legge adesso: il Pannello non ha risposto.</p>;
+  const fermo = s.ultimoEsito ? s.ultimoEsito.giorni > 30 : s.esiti === 0;
+  return (
+    <div className="surface-muted p-[13px] space-y-[8px]">
+      <h3 className="text-[13px] font-semibold">La sua scrivania</h3>
+      <div className="text-sm">
+        {s.numero == null ? (
+          <span className="text-black/55">Il foglio degli obiettivi non si legge adesso.</span>
+        ) : s.numero.length === 0 ? (
+          <span className="text-[#b23a48]">Non porta nessun numero nel foglio degli obiettivi.</span>
+        ) : (
+          s.numero.map((n, i) => (
+            <div key={i}>
+              <span className="text-black/60">Il suo numero: </span>
+              <span className="font-medium">{n.kpi}</span>
+              <span className="text-black/60"> · obiettivo: </span>
+              {n.target}
+            </div>
+          ))
+        )}
+        {s.okrVecchio && s.okrAggiornato && (
+          <div className="text-xs text-black/55">Il foglio degli obiettivi è fermo dal {giornoCorto(s.okrAggiornato.slice(0, 10))}: va riletto.</div>
+        )}
+      </div>
+      <div className={`text-sm ${fermo ? "text-[#b23a48]" : "text-black/75"}`}>
+        {s.esiti == null
+          ? "Il suo quaderno non si legge adesso."
+          : s.ultimoEsito
+            ? `Ultimo lavoro chiuso ${s.ultimoEsito.giorni === 0 ? "oggi" : `${s.ultimoEsito.giorni} giorni fa`}: «${s.ultimoEsito.cosa}». In tutto ${s.esiti}.`
+            : "Non ha ancora chiuso nessun lavoro."}
+      </div>
+      {s.promesse.length > 0 && (
+        <div>
+          <div className="text-sm text-black/60">
+            Promesse aperte: {s.promesse.length}
+            {s.inRitardo ? `, ${s.inRitardo} in ritardo` : ""}
+          </div>
+          <ul className="mt-0.5 space-y-0.5 text-sm">
+            {s.promesse.slice(0, 5).map((l) => (
+              <li key={l.id}>
+                <span className="font-medium">{l.titolo}</span>
+                <span className={`ml-1 text-xs ${l.promessa && l.promessa.ritardo > 0 ? "text-[#b23a48] font-semibold" : "text-black/55"}`}>— {parolePromessa(l)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {s.passaggi.length > 0 && <div className="text-sm text-black/75">Passaggi dei colleghi da raccogliere: {s.passaggi.length}.</div>}
+      {s.parola.inTempo + s.parola.inRitardo > 0 && (
+        <div className="text-xs text-black/60">
+          La sua parola: {s.parola.inTempo} promesse mantenute in tempo, {s.parola.inRitardo} finite dopo la data.
+        </div>
+      )}
+      <div className="text-sm">
+        <span className="font-semibold">Prima cosa da fare: </span>
+        {s.primaCosa}
+      </div>
+    </div>
+  );
+}

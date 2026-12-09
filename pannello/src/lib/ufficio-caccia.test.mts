@@ -9,14 +9,16 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { leggiSala } from "./ufficio/stato.ts";
+import { compitoPerCaccia, preparaCompito } from "./ufficio/compito.ts";
 import {
   cacciaLavori,
   compitoCaccia,
   compitoPer,
+  E_DI_PROVA,
   leggiRegistro,
   passaggiNelVuoto,
   rigaChiuso,
@@ -215,7 +217,8 @@ test("il compito di caccia chiede righe TROVATO che il lettore sa rileggere", ()
   assert.equal(t.length, 1);
   assert.equal(t[0].colore, "giallo");
   assert.match(compitoCaccia("AD"), /@seo · verde/);
-  assert.match(compitoPer({ id: "t-abcdef", titolo: "Fai X", perche: "Y", da: null, fonte: "senior", senior: "seo" }), /\(lavoro trovato t-abcdef\)$/);
+  // Il segno sta in testa: il lettore della coda taglia il testo a 280 lettere.
+  assert.match(compitoPer({ id: "t-abcdef", titolo: "Fai X", perche: "Y", da: null, fonte: "senior", senior: "seo" }), /^\(lavoro trovato t-abcdef\) /);
 });
 
 test("la Carta del Dipendente insegna a chiudere con la riga TROVATO che il lettore sa rileggere", () => {
@@ -226,4 +229,113 @@ test("la Carta del Dipendente insegna a chiudere con la riga TROVATO che il lett
   const esempio = riga!.replace(/<colore>/, "verde").replace(/<[^>]+>/g, "Completa la scheda Google di Pane Quotidiano").replace(/\(.*$/, "");
   const t = trovatiNellaRisposta(compito({ risposta: esempio }), roster);
   assert.equal(t.length, 1, `la riga della Carta non si rilegge: «${esempio}»`);
+});
+
+test("ogni senior della squadra ha la caccia, la riga TROVATO, la scrivania e la parola data nella sua Carta", () => {
+  // Un senior nuovo nasce copiando un mansionario: se la copia è di prima del 9/12, non cerca lavoro da solo.
+  const cartella = join(QUI, "../../../.claude/agents");
+  const senza: string[] = [];
+  const nomi = readdirSync(cartella).filter((f) => f.endsWith(".md"));
+  for (const f of nomi) {
+    const t = readFileSync(join(cartella, f), "utf8");
+    const caccia = (t.match(/node cervello\/lavori-trovati\.mjs trova/g) ?? []).length;
+    const riga = (t.match(/^ {2}🔎 TROVATO:/gm) ?? []).length;
+    // E la scrivania, con la parola data (9/12): il rituale che apre la giornata di un senior vero.
+    const scrivania = (t.match(/node cervello\/scrivania\.mjs <tuo-nome>/g) ?? []).length;
+    const promessa = (t.match(/node cervello\/lavori-trovati\.mjs prendo <t-id> --entro/g) ?? []).length;
+    if (caccia !== 1 || riga !== 1 || scrivania !== 1 || promessa !== 1) senza.push(`${f} (caccia ${caccia}, riga ${riga}, scrivania ${scrivania}, promessa ${promessa})`);
+  }
+  assert.ok(nomi.length >= 100, `la squadra ha solo ${nomi.length} mansionari: la cartella è quella giusta?`);
+  assert.deepEqual(senza, [], `senior senza la caccia al lavoro: ${senza.join(", ")}`);
+});
+
+// ─── Le prove del collaudo del 9/12: le strade vere, passando dal lettore della coda ───
+
+const SQUADRA = { stanze: [{ titolo: "Crescita", membri: ROSTER.map((nome) => ({ nome })) }] };
+/** La riga della coda come la scrive il Pannello e la rilegge la rotta: preparaCompito → riga → compitoPerCaccia. */
+function rigaDellaCoda(senior: string, testo: string, x: { stato?: string; risultato?: string | null; aggiornato?: string } = {}): CompitoMinimo {
+  const pronto = preparaCompito({ senior, testo }, SQUADRA, new Date("2026-12-09T09:00:00Z"));
+  assert.ok(pronto.ok, "il compito di prova non è partito");
+  const quando = x.aggiornato ?? "2026-12-09T09:30:00Z";
+  const c = compitoPerCaccia({ id: "r1", created_at: "2026-12-09T09:00:00Z", updated_at: quando, stato: x.stato ?? "in_attesa", richiesta: pronto.richiesta, risultato: x.risultato ?? null });
+  assert.ok(c, "la riga non si rilegge come compito dell'ufficio");
+  return c!;
+}
+
+test("un lavoro lungo affidato dall'ufficio risulta affidato, anche passando dal lettore vero della coda", () => {
+  const perche = "Voto medio delle recensioni sotto 3,5 su 5: Pane Quotidiano (3,2), Bottega Rossi (3,1), Fiori di Lu (3,4). Il dato è del 9/12, letto dal marketplace.";
+  const a = rigaTrovato({ senior: "customer-success", titolo: "Recupera i clienti scontenti di tre negozi del centro", perche, colore: "giallo", quando: "2026-12-08 10:00", roster });
+  const base = { roster: ROSTER, registro: a.riga, sala: [], marketplace: null, aIso, adesso };
+  const l0 = cacciaLavori({ ...base, compiti: [] }).lavori[0];
+  assert.ok(l0.compito.length > 280, "la prova deve usare un testo più lungo del taglio del lettore");
+  // Appena mandato il compito è «in_attesa»: già lì non si deve poter affidare una seconda volta.
+  assert.equal(cacciaLavori({ ...base, compiti: [rigaDellaCoda("customer-success", l0.compito)] }).lavori[0].stato, "affidato");
+  assert.equal(cacciaLavori({ ...base, compiti: [rigaDellaCoda("customer-success", l0.compito, { stato: "in_corso" })] }).lavori[0].stato, "affidato");
+});
+
+test("una risposta corta con due righe TROVATO dà due lavori, anche passando dal lettore vero della coda", () => {
+  const risultato = "TROVATO: giallo · Chiama il fornaio per confermare l'ordine — ordine fermo da 3 giorni nel database\nTROVATO: verde · Aggiorna gli orari di Natale sulla vetrina — mancano dal 1/12, visti oggi\nChi ci ha lavorato: seo";
+  assert.ok(risultato.length < 400, "la prova deve usare una risposta sotto i 400 caratteri");
+  const c = rigaDellaCoda("seo", "cerca lavoro", { stato: "fatto", risultato });
+  const t = trovatiNellaRisposta(c, roster);
+  assert.equal(t.length, 2);
+  assert.deepEqual(t.map((x) => x.colore), ["giallo", "verde"]);
+  assert.ok(!t[0].perche.includes("TROVATO"), "le due righe non si fondono");
+});
+
+test("un lavoro chiuso e poi ritrovato si riapre", () => {
+  const a = rigaTrovato({ senior: "seo", titolo: "Rispondi alle recensioni nuove", perche: "3 recensioni senza risposta su Google, viste l'1/12", colore: "verde", quando: "2026-12-01 10:00", roster });
+  const chiuso = rigaChiuso({ senior: "seo", id: a.id, esito: "fatto: risposte scritte", quando: "2026-12-02 10:00" });
+  const b = rigaTrovato({ senior: "seo", titolo: "Rispondi alle recensioni nuove", perche: "2 recensioni nuove senza risposta, viste l'8/12", colore: "verde", quando: "2026-12-08 10:00", roster });
+  assert.equal(a.id, b.id, "stesso lavoro, stesso segno");
+  const solo = cacciaLavori({ roster: ROSTER, registro: [a.riga, chiuso].join("\n"), sala: [], compiti: [], marketplace: null, aIso, adesso });
+  assert.equal(solo.lavori[0].stato, "chiuso");
+  const r = cacciaLavori({ roster: ROSTER, registro: [a.riga, chiuso, b.riga].join("\n"), sala: [], compiti: [], marketplace: null, aIso, adesso });
+  assert.equal(r.lavori[0].stato, "nuovo");
+  assert.equal(Date.parse(r.lavori[0].quando), Date.parse(aIso("2026-12-08 10:00")), "è trovato da quando è ricomparso");
+  assert.match(r.lavori[0].perche, /2 recensioni nuove/, "il perché è quello nuovo, non quello già chiuso");
+  // Tutto nello stesso minuto (trova, chiudi, ritrova dal programma): vale l'ordine delle righe.
+  const svelto = rigaChiuso({ senior: "seo", id: a.id, esito: "fatto", quando: "2026-12-01 10:00" });
+  assert.equal(cacciaLavori({ roster: ROSTER, registro: [a.riga, svelto, a.riga].join("\n"), sala: [], compiti: [], marketplace: null, aIso, adesso }).lavori[0].stato, "nuovo");
+  assert.equal(cacciaLavori({ roster: ROSTER, registro: [a.riga, svelto].join("\n"), sala: [], compiti: [], marketplace: null, aIso, adesso }).lavori[0].stato, "chiuso");
+  // Il compito che lo aveva fatto PRIMA della chiusura non lo segna «fatto» di nuovo.
+  const vecchio = compito({ testo: compitoPer({ ...r.lavori[0] }), stato: "fatto", esito: "fatto", aggiornato: "2026-12-01T18:00:00Z" });
+  assert.equal(cacciaLavori({ roster: ROSTER, registro: [a.riga, chiuso, b.riga].join("\n"), sala: [], compiti: [vecchio], marketplace: null, aIso, adesso }).lavori[0].stato, "nuovo");
+});
+
+test("un negozio di prova resta fuori anche quando la parola è in fondo al nome", () => {
+  for (const n of ["PROVA - Raquel Cafè", "Panificio Demo", "Bar Test", "negozio (prova)"]) assert.ok(E_DI_PROVA(n), n);
+  for (const n of ["Testoni Pasticceria", "Improvviso Bistrot", "Pane Quotidiano", "Demolizioni Rossi"]) assert.ok(!E_DI_PROVA(n), n);
+});
+
+test("le righe TROVATO si leggono in tutte le forme vere, e «niente» non è un lavoro", () => {
+  const leggi = (risposta: string) => trovatiNellaRisposta(compito({ risposta }), roster);
+  for (const r of ["🔎 TROVATO: «niente»", "TROVATO: (niente)", 'TROVATO: "niente"', "TROVATO: non ho trovato niente che valga", "TROVATO: niente — il campo è in ordine"]) assert.equal(leggi(r).length, 0, r);
+  const numerata = leggi("1. TROVATO: giallo · Chiama il fornaio per l'ordine — fermo da 3 giorni nel database");
+  assert.equal(numerata.length, 1, "la riga numerata si legge");
+  const emoji = leggi("TROVATO: 🟡 giallo · Chiama il fornaio per l'ordine — fermo da 3 giorni nel database");
+  assert.equal(emoji[0].colore, "giallo");
+  assert.ok(!/giallo|🟡/.test(emoji[0].titolo), `il colore non resta nel titolo: «${emoji[0].titolo}»`);
+  // Senza colore è giallo; senza perché non è un lavoro trovato (le stesse soglie del registro).
+  assert.equal(leggi("TROVATO: Chiama il fornaio per l'ordine — fermo da 3 giorni nel database")[0].colore, "giallo");
+  assert.equal(leggi("TROVATO: verde · Chiama il fornaio per l'ordine").length, 0);
+  // Un @nome fuori squadra non diventa un senior: il lavoro resta a chi ha risposto.
+  assert.equal(leggi("TROVATO: @mago · verde · Chiama il fornaio per l'ordine — fermo da 3 giorni nel database")[0].senior, "seo");
+});
+
+test("il registro rifiuta i percorsi nel titolo, anche di script e pagine", () => {
+  for (const titolo of ["Sistema cervello/giro.sh che si ferma", "Rifai la pagina /negozi/pane del sito", "Apri https://mycity.it per vedere"])
+    assert.throws(() => rigaTrovato({ senior: "seo", titolo, perche: "visto il 9/12 nei log del sito", colore: "verde", quando: "2026-12-09 10:00", roster }), /a voce/, titolo);
+});
+
+test("i conti per colore contano solo i lavori da affidare, e un passaggio a se stessi o nel futuro non conta", () => {
+  const a = rigaTrovato({ senior: "seo", titolo: "Completa la scheda Google", perche: "mancano orari e foto, vista il 9/12", colore: "rosso", quando: "2026-12-08 10:00", roster });
+  const chiuso = rigaChiuso({ senior: "seo", id: a.id, esito: "fatto", quando: "2026-12-09 09:00" });
+  const r = cacciaLavori({ roster: ROSTER, registro: [a.riga, chiuso].join("\n"), sala: [], compiti: [], marketplace: null, aIso, adesso });
+  assert.deepEqual(r.conteggi.perColore, { rosso: 0, giallo: 0, verde: 0 });
+  const sala = leggiSala(
+    ["- 2026-12-05 10:00 · @seo · PASSO-A · @seo · promemoria per me stesso", "- 2026-12-20 10:00 · @seo · PASSO-A · @tech · scritto con la data sbagliata"].join("\n"),
+    "cartellino",
+  );
+  assert.equal(passaggiNelVuoto(sala, roster, aIso, adesso).length, 0);
 });

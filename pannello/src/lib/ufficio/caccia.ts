@@ -28,8 +28,17 @@ import { leggiSala, normalizzaChi, type RigaSala } from "./stato";
 export type Colore = "rosso" | "giallo" | "verde";
 /** Da dove viene il lavoro: scritto dal senior, dalla risposta di un suo compito, da un passaggio, dai dati. */
 export type FonteTrovato = "senior" | "compito" | "passaggio" | "marketplace";
-/** nuovo = nessuno l'ha ancora preso · affidato = c'è un compito aperto · fatto = il compito è finito · chiuso = chiuso nel registro. */
-export type StatoTrovato = "nuovo" | "affidato" | "fatto" | "chiuso";
+/**
+ * nuovo = nessuno l'ha ancora preso · preso = il senior l'ha preso e ha promesso una data · affidato = c'è un compito
+ * aperto · fatto = il compito è finito · chiuso = chiuso nel registro.
+ */
+export type StatoTrovato = "nuovo" | "preso" | "affidato" | "fatto" | "chiuso";
+
+/**
+ * La parola data: chi ha preso il lavoro, entro che giorno, quante volte ha spostato la data e di quanti giorni
+ * è in ritardo (per un lavoro finito: di quanti giorni è arrivato dopo la data; 0 = in tempo).
+ */
+export type Promessa = { entro: string; chi: string; quando: string; motivo: string | null; spostata: number; ritardo: number };
 
 export type LavoroTrovato = {
   /** Stabile: lo stesso lavoro trovato due volte ha lo stesso segno, e non si doppia. */
@@ -49,6 +58,8 @@ export type LavoroTrovato = {
   compito: string;
   /** Come è finito, quando è chiuso o fatto. */
   esito: string | null;
+  /** La data promessa da chi l'ha preso, se l'ha presa. */
+  promessa: Promessa | null;
 };
 
 /** Un compito dell'ufficio, ridotto a quello che serve qui (vedi CompitoUfficio in ./compito). */
@@ -64,7 +75,8 @@ export type NegozioSalute = {
   trend_pct: number;
   recensione_media: number;
 };
-export type Marketplace = { negozi: NegozioSalute[] | null; scorteZero: { nome: string }[] | null };
+/** scorteTotale: quanti prodotti sono a zero in tutto (il catalogo ne elenca solo i primi 15). */
+export type Marketplace = { negozi: NegozioSalute[] | null; scorteZero: { nome: string }[] | null; scorteTotale?: number | null };
 
 export type Fonti = { registro: boolean | null; sala: boolean | null; compiti: boolean | null; marketplace: boolean | null };
 
@@ -73,7 +85,7 @@ export type Caccia = {
   lavori: LavoroTrovato[];
   /** true = letta · false = guardata e assente · null = non letta (non si può dire che non ci sia niente). */
   fonti: Fonti;
-  conteggi: { nuovi: number; affidati: number; fatti: number; chiusi: number; perColore: Record<Colore, number> };
+  conteggi: { nuovi: number; presi: number; inRitardo: number; affidati: number; fatti: number; chiusi: number; perColore: Record<Colore, number> };
 };
 
 const ORA = 3_600_000;
@@ -86,7 +98,28 @@ export const RE_SEGNO = /\bt-[0-9a-f]{6}\b/;
 export const MARCA_COMPITO = "lavoro trovato";
 export const COLORI: Colore[] = ["rosso", "giallo", "verde"];
 const PESO_COLORE: Record<Colore, number> = { rosso: 0, giallo: 1, verde: 2 };
-const PESO_STATO: Record<StatoTrovato, number> = { nuovo: 0, affidato: 1, fatto: 2, chiuso: 3 };
+const PESO_STATO: Record<StatoTrovato, number> = { nuovo: 0, preso: 1, affidato: 2, fatto: 3, chiuso: 4 };
+/** Una promessa oltre due mesi non è una promessa: il lavoro va spezzato in pezzi più piccoli. */
+export const GIORNI_PROMESSA_MAX = 60;
+
+/** Il giorno di Piacenza (AAAA-MM-GG) di un istante. */
+export function giornoRoma(ms: number): string {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(ms)).map((x) => [x.type, x.value]),
+  );
+  return `${p.year}-${p.month}-${p.day}`;
+}
+
+/** Quanti giorni da `a` a `b` (AAAA-MM-GG): negativo se b viene prima. NaN se una delle due non è una data. */
+export function giorniTra(a: string, b: string): number {
+  const ms = (g: string) => (/^\d{4}-\d{2}-\d{2}$/.test(g) ? Date.UTC(+g.slice(0, 4), +g.slice(5, 7) - 1, +g.slice(8, 10)) : NaN);
+  return Math.round((ms(b) - ms(a)) / GIORNO);
+}
+
+/** «2026-12-12» → «12/12». */
+export function giornoCorto(g: string): string {
+  return /^\d{4}-\d{2}-\d{2}$/.test(g) ? `${+g.slice(8, 10)}/${+g.slice(5, 7)}` : g;
+}
 
 /** FNV-1a a 32 bit: lo stesso testo dà sempre lo stesso segno, qui e nel programma da riga di comando. */
 export function segnoDi(...parti: string[]): string {
@@ -145,7 +178,7 @@ function giorno(iso: string): string {
   return `${p.day}/${p.month}`;
 }
 
-/** Il testo pronto da affidare: cosa, perché, e il segno in fondo. Il resto (colori, consulto) lo aggiunge preparaCompito. */
+/** Il testo pronto da affidare: il segno, cosa, perché. Il resto (colori, consulto) lo aggiunge preparaCompito. */
 export function compitoPer(l: Pick<LavoroTrovato, "id" | "titolo" | "perche" | "da" | "fonte" | "senior">): string {
   const chi =
     l.fonte === "marketplace"
@@ -155,11 +188,12 @@ export function compitoPer(l: Pick<LavoroTrovato, "id" | "titolo" | "perche" | "
         : l.senior === "AD"
           ? "dall'AD"
           : "da te";
+  // Il segno sta IN TESTA: il lettore della coda (leggiCompito) taglia il testo a 280 lettere, e un segno in fondo
+  // spariva proprio nei lavori lunghi. Collaudo del 9/12: «Affidalo» restava acceso e si affidava due volte.
   return (
-    `Lavoro trovato ${chi}: ${l.titolo}.` +
+    `(${MARCA_COMPITO} ${l.id}) Lavoro trovato ${chi}: ${l.titolo}.` +
     (l.perche ? `\nPerché: ${l.perche}` : "") +
-    `\nFallo come dice il tuo mansionario. Prima ricontrolla che il motivo sia ancora vero: se non lo è più, dillo e fermati.` +
-    ` (${MARCA_COMPITO} ${l.id})`
+    `\nFallo come dice il tuo mansionario. Prima ricontrolla che il motivo sia ancora vero: se non lo è più, dillo e fermati.`
   );
 }
 
@@ -184,6 +218,7 @@ export function compitoCaccia(senior: string): string {
 
 export const TIPO_TROVATO = "TROVATO";
 export const TIPO_CHIUSO = "CHIUSO";
+export const TIPO_PRESO = "PRESO";
 
 /** La riga che il programma aggiunge in fondo al registro. Lancia un errore che dice cosa non va. */
 export function rigaTrovato(i: { senior: string; titolo: string; perche: string; colore: string; quando: string; roster: Set<string> }): { riga: string; id: string } {
@@ -193,7 +228,7 @@ export function rigaTrovato(i: { senior: string; titolo: string; perche: string;
   if (!colore) throw new Error(`colore «${i.colore}» non valido: usa verde, giallo o rosso`);
   const titolo = pulisci(i.titolo, 140);
   if (Array.from(titolo).length < 8) throw new Error("il titolo è troppo corto: dì cosa va fatto, con un verbo («Chiama il fornaio per…»)");
-  if (/\bAR-\d+|`|\b[\w.-]+\/[\w./-]+\.(?:md|mjs|ts|tsx|json)\b/.test(titolo))
+  if (/\bAR-\d+|`|\b[\w.-]+\/[\w./-]*\.(?:md|mjs|js|cjs|ts|tsx|json|sh|sql|yml|yaml)\b|(?:^|\s)\/[\w-]+\/|https?:\/\//.test(titolo))
     throw new Error("il titolo si legge a voce: niente sigle AR-, percorsi o codice. Mettili nel perché");
   const perche = pulisci(i.perche, 320);
   if (Array.from(perche).length < 12) throw new Error("manca il perché: un lavoro trovato senza prova (un numero, una fonte) non è un lavoro trovato");
@@ -210,19 +245,49 @@ export function rigaChiuso(i: { senior: string; id: string; esito: string; quand
   return `- ${i.quando} · @${chi} · ${TIPO_CHIUSO} · ${i.id} · ${esito}`;
 }
 
-type Scritto = { id: string; senior: string; titolo: string; perche: string; colore: Colore; quando: string };
-type Chiuso = { id: string; quando: string; esito: string };
+/** n = la posizione nel registro: due righe dello stesso minuto si ordinano per come sono scritte. */
+/**
+ * La riga della parola data: il senior prende il lavoro e promette un giorno. Se la data slitta si scrive una riga
+ * nuova, col motivo: la vecchia resta (niente si cancella) e conta come una volta che la data è stata spostata.
+ */
+export function rigaPreso(i: { senior: string; id: string; entro: string; quando: string; oggi: string; motivo?: string | null; roster: Set<string> }): string {
+  const chi = String(i.senior ?? "").replace(/^@/, "").trim();
+  if (chi !== "AD" && !i.roster.has(chi)) throw new Error(`«${chi}» non è nella squadra (.claude/agents)`);
+  if (!RE_SEGNO.test(i.id) || i.id.length !== 8) throw new Error(`«${i.id}» non è il segno di un lavoro trovato (t- e sei cifre)`);
+  const entro = String(i.entro ?? "").trim();
+  const d = giorniTra(i.oggi, entro);
+  if (!Number.isFinite(d) || giornoRoma(Date.parse(`${entro}T12:00:00Z`)) !== entro) throw new Error(`«${entro}» non è un giorno: scrivi la data come 2026-12-12`);
+  if (d < 0) throw new Error(`il ${giornoCorto(entro)} è già passato: una promessa si fa per un giorno che deve ancora venire`);
+  if (d > GIORNI_PROMESSA_MAX) throw new Error(`${d} giorni sono troppi per una promessa: spezza il lavoro in pezzi da massimo ${GIORNI_PROMESSA_MAX} giorni`);
+  const motivo = i.motivo ? pulisci(i.motivo, 200) : "";
+  return `- ${i.quando} · @${chi} · ${TIPO_PRESO} · ${i.id} · entro ${entro}${motivo ? ` · ${motivo}` : ""}`;
+}
+
+type Scritto = { id: string; senior: string; titolo: string; perche: string; colore: Colore; quando: string; n?: number };
+type Chiuso = { id: string; quando: string; esito: string; n: number };
+type Preso = { id: string; chi: string; entro: string; quando: string; motivo: string | null; n: number };
 
 /** Legge il registro: i lavori trovati e le chiusure. Le righe che non hanno la forma giusta si scartano. */
-export function leggiRegistro(testo: string | null, roster: Set<string>, aIso: (v: string) => string): { trovati: Scritto[]; chiusi: Chiuso[] } {
+export function leggiRegistro(testo: string | null, roster: Set<string>, aIso: (v: string) => string): { trovati: Scritto[]; chiusi: Chiuso[]; presi: Preso[] } {
   const trovati: Scritto[] = [];
   const chiusi: Chiuso[] = [];
+  const presi: Preso[] = [];
+  let n = 0;
   for (const r of leggiSala(testo, "cartellino")) {
+    n++;
     const iso = aIso(r.ts);
     if (r.tipo === TIPO_CHIUSO) {
       const id = r.msg.match(RE_SEGNO)?.[0];
       if (!id) continue;
-      chiusi.push({ id, quando: iso, esito: r.msg.replace(id, "").replace(/^[\s·-]+/, "").trim() });
+      chiusi.push({ id, quando: iso, esito: r.msg.replace(id, "").replace(/^[\s·-]+/, "").trim(), n });
+      continue;
+    }
+    if (r.tipo === TIPO_PRESO) {
+      const id = r.msg.match(RE_SEGNO)?.[0];
+      const entro = r.msg.match(/\bentro\s+(\d{4}-\d{2}-\d{2})\b/)?.[1];
+      if (!id || !entro) continue;
+      const motivo = r.msg.split("·").map((x) => x.trim()).filter((x) => x && x !== id && !x.startsWith("entro ")).join(" - ") || null;
+      presi.push({ id, chi: normalizzaChi(r.reparto, roster), entro, quando: iso, motivo, n });
       continue;
     }
     if (r.tipo !== TIPO_TROVATO) continue;
@@ -233,17 +298,19 @@ export function leggiRegistro(testo: string | null, roster: Set<string>, aIso: (
     const { titolo, perche } = divide(corpo.join(" - "));
     if (!titolo) continue;
     const senior = normalizzaChi(r.reparto, roster);
-    trovati.push({ id: segno ?? segnoDi(senior, titolo), senior, titolo, perche, colore, quando: iso });
+    trovati.push({ id: segno ?? segnoDi(senior, titolo), senior, titolo, perche, colore, quando: iso, n });
   }
-  return { trovati, chiusi };
+  return { trovati, chiusi, presi };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ② LE RIGHE «TROVATO:» NELLE RISPOSTE DEI COMPITI
 // ─────────────────────────────────────────────────────────────────────────────
 
-const RE_RIGA_TROVATO = /^[\s>*•-]*(?:🔎\s*)?\**TROVATO\**\s*:\s*(.+)$/gimu;
-const NIENTE = /^(niente|nessuno|nessun lavoro|nulla|-)\b/i;
+const RE_RIGA_TROVATO = /^[\s>*•-]*(?:\d{1,2}[.)]\s*)?(?:🔎\s*)?\**TROVATO\**\s*:\s*(.+)$/gimu;
+const NIENTE = /^(niente|nessuno|nessun lavoro|nulla|non ho trovato|non trovo|-)(?=$|[^\p{L}])/iu;
+/** «🟡 giallo», «🟡», «giallo»: il colore in testa, in qualunque delle tre forme. */
+const RE_COLORE_TESTA = /^(?:(🔴|🟡|🟢)\s*)?(rosso|giallo|verde)?\s*(?:·|-|:)\s*/iu;
 
 /** Dalla risposta di un compito, le righe «TROVATO: [@senior ·] [colore ·] titolo — perché». */
 export function trovatiNellaRisposta(c: CompitoMinimo, roster: Set<string>): Scritto[] {
@@ -251,7 +318,8 @@ export function trovatiNellaRisposta(c: CompitoMinimo, roster: Set<string>): Scr
   const fuori: Scritto[] = [];
   for (const m of testo.matchAll(RE_RIGA_TROVATO)) {
     let resto = m[1].replace(/\*\*/g, "").trim();
-    if (!resto || NIENTE.test(resto)) continue;
+    // «niente», «(niente)», "niente" — la forma scritta nella Carta stessa — non è un lavoro.
+    if (!resto || NIENTE.test(resto.replace(/^[\s«»"'“”()\[\]]+/u, ""))) continue;
     let senior: string | null = null;
     const chi = resto.match(/^@([a-z0-9-]+)\s*(?:·|-|:)\s*/i);
     if (chi) {
@@ -259,11 +327,12 @@ export function trovatiNellaRisposta(c: CompitoMinimo, roster: Set<string>): Scr
       if (roster.has(nome)) senior = nome;
       resto = resto.slice(chi[0].length);
     }
-    const col = resto.match(/^(🔴|🟡|🟢|rosso|giallo|verde)\s*(?:·|-|:)\s*/i);
-    const colore = col ? leggiColore(col[1]) ?? "giallo" : "giallo";
-    if (col) resto = resto.slice(col[0].length);
+    const col = resto.match(RE_COLORE_TESTA);
+    const colore = col && (col[1] || col[2]) ? leggiColore(col[2] || col[1]) ?? "giallo" : "giallo";
+    if (col && (col[1] || col[2])) resto = resto.slice(col[0].length);
     const { titolo, perche } = divide(pulisci(resto, 480));
-    if (Array.from(titolo).length < 8) continue;
+    // Le stesse soglie del registro: un lavoro senza titolo vero o senza prova non è un lavoro trovato.
+    if (Array.from(titolo).length < 8 || Array.from(perche).length < 12) continue;
     const s = senior ?? (!c.squadra && (roster.has(c.chi) || c.chi === "AD") ? c.chi : "AD");
     fuori.push({ id: segnoDi(s, titolo), senior: s, titolo: pulisci(titolo, 140), perche: pulisci(perche, 320), colore, quando: c.aggiornato });
   }
@@ -311,15 +380,15 @@ export function passaggiNelVuoto(sala: RigaSala[], roster: Set<string>, aIso: (v
 // ④ I DATI VERI DEL MARKETPLACE
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** I negozi di prova non sono lavoro: «PROVA - Raquel Cafè» resta fuori dai conti. */
-export const E_DI_PROVA = (nome: string) => /^\s*(prova|test|demo)\b/i.test(nome);
+/** I negozi di prova non sono lavoro: «PROVA - Raquel Cafè» e «Panificio Demo» restano fuori dai conti. */
+export const E_DI_PROVA = (nome: string) => /(^|[^\p{L}\p{N}])(prova|test|demo)(?=$|[^\p{L}\p{N}])/iu.test(String(nome ?? ""));
 
 function elenco(nomi: string[], quanti = 5): string {
   const primi = nomi.slice(0, quanti).join(", ");
   return nomi.length > quanti ? `${primi} e altri ${nomi.length - quanti}` : primi;
 }
 
-type DaiDati = Omit<LavoroTrovato, "stato" | "compito" | "esito" | "quando">;
+type DaiDati = Omit<LavoroTrovato, "stato" | "compito" | "esito" | "quando" | "promessa">;
 
 /**
  * Un lavoro per famiglia di segnali, non uno per negozio: «fai il check-in con 3 negozi fermi» si affida in un
@@ -374,12 +443,16 @@ export function trovatiNeiDati(m: Marketplace): DaiDati[] {
     });
   }
   const scorte = (m.scorteZero ?? []).map((p) => p.nome).filter(Boolean);
+  const totale = Math.max(scorte.length, Number(m.scorteTotale) || 0);
   if (scorte.length) {
+    const altri = totale - Math.min(scorte.length, 5);
     aggiungi("scorte", scorte, {
       senior: "operations",
       colore: "verde",
-      titolo: scorte.length === 1 ? `Controlla «${scorte[0]}», finito in magazzino` : `Controlla i ${scorte.length} prodotti finiti in magazzino`,
-      perche: `Scorta a zero nel catalogo: ${elenco(scorte.map((s) => `«${s}»`))}. Un prodotto finito ma in vetrina fa un ordine che non si può consegnare.`,
+      titolo: totale === 1 ? `Controlla «${scorte[0]}», finito in magazzino` : `Controlla i ${totale} prodotti finiti in magazzino`,
+      perche:
+        `Scorta a zero nel catalogo: ${scorte.slice(0, 5).map((s) => `«${s}»`).join(", ")}${altri > 0 ? ` e altri ${altri}` : ""}. ` +
+        `Un prodotto finito ma in vetrina fa un ordine che non si può consegnare. Il catalogo non dice di quale negozio sono: prima togli quelli dei negozi di prova.`,
     });
   }
   return fuori;
@@ -387,6 +460,8 @@ export function trovatiNeiDati(m: Marketplace): DaiDati[] {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LA CACCIA — tutto insieme, con lo stato di ognuno
+/** Ancora da fare: nessuno l'ha finito né chiuso. */
+export const aperto = (l: Pick<LavoroTrovato, "stato">) => l.stato === "nuovo" || l.stato === "preso" || l.stato === "affidato";
 // ─────────────────────────────────────────────────────────────────────────────
 
 export function cacciaLavori(input: {
@@ -405,8 +480,8 @@ export function cacciaLavori(input: {
   const roster = new Set(input.roster);
   const { aIso, adesso } = input;
   const ora = new Date(adesso).toISOString();
-  const tutti = new Map<string, Omit<LavoroTrovato, "stato" | "compito" | "esito">>();
-  const metti = (l: Omit<LavoroTrovato, "stato" | "compito" | "esito">) => {
+  const tutti = new Map<string, Omit<LavoroTrovato, "stato" | "compito" | "esito" | "promessa">>();
+  const metti = (l: Omit<LavoroTrovato, "stato" | "compito" | "esito" | "promessa">) => {
     const c = tutti.get(l.id);
     // Lo stesso lavoro trovato due volte: resta la prima volta, che è quando è stato visto.
     if (!c || Date.parse(l.quando) < Date.parse(c.quando)) tutti.set(l.id, l);
@@ -430,31 +505,86 @@ export function cacciaLavori(input: {
   }
   if (input.marketplace) for (const d of trovatiNeiDati(input.marketplace)) metti({ ...d, quando: ora });
 
-  const chiusi = new Map((reg?.chiusi ?? []).map((c) => [c.id, c]));
-  const lavori: LavoroTrovato[] = [...tutti.values()].map((l) => {
+  // Un CHIUSO vale solo per le volte che il lavoro era stato trovato PRIMA: lo stesso lavoro ritrovato dopo
+  // (le recensioni nuove, il check-in del mese dopo) si riapre. Collaudo del 9/12: restava chiuso per sempre.
+  // Il registro si legge in ordine di tempo; nello stesso minuto vale l'ordine in cui le righe sono scritte.
+  const dopoDi = (a: { ms: number; n: number }, b: { ms: number; n: number }) => a.ms > b.ms || (a.ms === b.ms && a.n > b.n);
+  const chiusi = new Map<string, Chiuso & { ms: number }>();
+  for (const c of reg?.chiusi ?? []) {
+    const x = { ...c, ms: Date.parse(c.quando) };
+    if (!Number.isFinite(x.ms)) continue;
+    const prima = chiusi.get(c.id);
+    if (!prima || dopoDi(x, prima)) chiusi.set(c.id, x);
+  }
+  const visteNelRegistro = new Map<string, { ms: number; n: number; t: Scritto }[]>();
+  for (const t of reg?.trovati ?? []) {
+    const ms = Date.parse(t.quando);
+    if (Number.isFinite(ms)) visteNelRegistro.set(t.id, [...(visteNelRegistro.get(t.id) ?? []), { ms, n: t.n ?? 0, t }]);
+  }
+  const oggi = giornoRoma(adesso);
+  const promesseDi = new Map<string, (Preso & { ms: number })[]>();
+  for (const p of reg?.presi ?? []) {
+    const ms = Date.parse(p.quando);
+    if (Number.isFinite(ms)) promesseDi.set(p.id, [...(promesseDi.get(p.id) ?? []), { ...p, ms }]);
+  }
+  const lavori: LavoroTrovato[] = [...tutti.values()].map((l0) => {
+    let l = l0;
     let stato: StatoTrovato = "nuovo";
     let esito: string | null = null;
+    /** Il giorno in cui il lavoro è finito (chiuso o fatto): serve a dire se la promessa è stata mantenuta. */
+    let finito: string | null = null;
     const ch = chiusi.get(l.id);
-    if (ch) {
+    const chiusoMs = ch ? ch.ms : NaN;
+    const riviste = ch ? (visteNelRegistro.get(l.id) ?? []).filter((v) => dopoDi(v, ch)).sort((a, b) => a.ms - b.ms || a.n - b.n) : [];
+    const dopo = riviste.map((v) => v.ms);
+    if (ch && dopo.length === 0) {
       stato = "chiuso";
       esito = ch.esito || null;
+      finito = giornoRoma(ch.ms);
     } else {
+      // Riaperto: è «trovato» da quando è ricomparso, non dalla prima volta.
+      // Il perché e il colore sono quelli di quando è ricomparso: il motivo vecchio è già stato chiuso.
+      if (riviste.length) {
+        const r = riviste[0].t;
+        l = { ...l, perche: r.perche, colore: r.colore, quando: new Date(riviste[0].ms).toISOString() };
+      }
       // Il compito che l'ha preso porta il segno: il più recente decide.
       const presi = (input.compiti ?? [])
-        .filter((c) => c.testo.includes(l.id))
+        .filter((c) => c.testo.includes(l.id) && (!dopo.length || Date.parse(c.aggiornato) > chiusoMs))
         .sort((a, b) => Date.parse(b.aggiornato) - Date.parse(a.aggiornato));
       const c = presi[0];
       if (c?.stato === "fatto") {
         stato = "fatto";
         esito = c.esito;
+        const ms = Date.parse(c.aggiornato);
+        finito = Number.isFinite(ms) ? giornoRoma(ms) : oggi;
       } else if (c && (c.stato === "in_attesa" || c.stato === "in_corso")) stato = "affidato";
     }
-    return { ...l, stato, esito, compito: compitoPer(l) };
+    // La parola data. Per un lavoro aperto contano le promesse fatte dopo l'ultima chiusura; per uno chiuso,
+    // quelle fatte prima. L'ultima vale; le altre sono le volte che la data è stata spostata.
+    const valide = (promesseDi.get(l.id) ?? [])
+      .filter((p) => !ch || (stato === "chiuso" ? !dopoDi(p, ch) : dopoDi(p, ch)))
+      .sort((a, b) => a.ms - b.ms || a.n - b.n);
+    const ultima = valide[valide.length - 1];
+    const promessa: Promessa | null = ultima
+      ? {
+          entro: ultima.entro,
+          chi: ultima.chi,
+          quando: ultima.quando,
+          motivo: ultima.motivo,
+          spostata: valide.length - 1,
+          ritardo: Math.max(0, giorniTra(ultima.entro, finito ?? oggi) || 0),
+        }
+      : null;
+    if (promessa && stato === "nuovo") stato = "preso";
+    return { ...l, stato, esito, promessa, compito: compitoPer(l) };
   });
 
+  // Una promessa scaduta e ancora aperta viene prima di tutto: è la parola data che non è stata mantenuta.
+  const peso = (l: LavoroTrovato) => (aperto(l) && (l.promessa?.ritardo ?? 0) > 0 ? -1 : PESO_STATO[l.stato]);
   lavori.sort(
     (a, b) =>
-      PESO_STATO[a.stato] - PESO_STATO[b.stato] ||
+      peso(a) - peso(b) ||
       PESO_COLORE[a.colore] - PESO_COLORE[b.colore] ||
       Date.parse(b.quando) - Date.parse(a.quando) ||
       a.id.localeCompare(b.id),
@@ -473,6 +603,8 @@ export function cacciaLavori(input: {
     },
     conteggi: {
       nuovi: lavori.filter((l) => l.stato === "nuovo").length,
+      presi: lavori.filter((l) => l.stato === "preso").length,
+      inRitardo: lavori.filter((l) => aperto(l) && (l.promessa?.ritardo ?? 0) > 0).length,
       affidati: lavori.filter((l) => l.stato === "affidato").length,
       fatti: lavori.filter((l) => l.stato === "fatto").length,
       chiusi: lavori.filter((l) => l.stato === "chiuso").length,
