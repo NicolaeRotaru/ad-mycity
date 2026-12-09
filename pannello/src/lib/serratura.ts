@@ -214,12 +214,21 @@ function tokenValido(h: RichiestaDaValutare["header"], atteso?: string | null): 
 export function decidiAccesso(r: RichiestaDaValutare): Verdetto {
   // Prima di tutto il login, e per ogni metodo: per queste rotte anche leggere è un permesso.
   if (richiedeLogin(r.percorso)) {
-    if (r.loggato === true) return { ammessa: true };
+    if (r.loggato !== true) {
+      return {
+        ammessa: false,
+        login: true,
+        motivo: "Serve il login: questa parte del Pannello si apre solo dopo aver messo la password.",
+        dettaglio: "Apri la pagina dell'Ufficio nel Pannello, entra con la password e riprova.",
+      };
+    }
+    // Col login, una scrittura deve arrivare anche dalla pagina del Pannello: è il controllo contro un altro
+    // sito che fa partire la richiesta dal browser di Nicola. Si aggiunge al login, non lo sostituisce.
+    if (SOLA_LETTURA.has(r.metodo.toUpperCase()) || stessaOrigine(r.header)) return { ammessa: true };
     return {
       ammessa: false,
-      login: true,
-      motivo: "Serve il login: questa parte del Pannello si apre solo dopo aver messo la password.",
-      dettaglio: "Apri la pagina dell'Ufficio nel Pannello, entra con la password e riprova.",
+      motivo: "Richiesta rifiutata: questa scrittura non arriva dalla pagina del Pannello.",
+      dettaglio: "Scrivi il compito dalla pagina dell'Ufficio.",
     };
   }
   // AR-409: prima qui c'era `if (SOLA_LETTURA.has(metodo)) return ammessa` — un passaggio libero a

@@ -69,6 +69,14 @@ test("col login vero si entra, per leggere e per scrivere", () => {
   }
 });
 
+test("col login, una scrittura che arriva da un altro sito resta fuori", () => {
+  // SameSite=Strict già tiene il cookie lontano da un altro sito; questo è il secondo battente.
+  assert.equal(passa("POST", "/api/ufficio/compito", { "sec-fetch-site": "cross-site" }, true), false);
+  assert.equal(passa("POST", "/api/ufficio/compito", { "sec-fetch-site": "same-site" }, true), false, "nemmeno da un sottodominio");
+  assert.equal(passa("POST", "/api/ufficio/compito", { origin: "https://altro.test", host: "pannello.test" }, true), false);
+  assert.equal(passa("GET", "/api/ufficio/compito", { "sec-fetch-site": "cross-site" }, true), true, "leggere col login resta permesso");
+});
+
 test("l'esito dei compiti resta di n8n: niente login, lo difende il suo segreto", () => {
   assert.equal(richiedeLogin?.("/api/ufficio/compito/esito"), false);
   assert.equal(passa("POST", "/api/ufficio/compito/esito", {}), true, "passa la serratura: la difesa la esegue la rotta");
