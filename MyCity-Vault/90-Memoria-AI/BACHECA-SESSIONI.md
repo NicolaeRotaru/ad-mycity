@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-09 23:15 | L'AD, chat del pulsante del sito | **Il pulsante «Genera il mio sito» nella pagina «Sito web» del negozio.** Il lavoro passa da n8n (flusso 14), che sveglia l'AD; l'AD scrive il sito e va online subito. Tetti: 10 al mese per negozio (20 con l'abbonamento), 10 al giorno in tutto. Chi tocca `lib/agenzia/sito-finito/leggi.ts` o la pagina «Sito web» lo sappia: ci lavora backend-dev sul ramo `claude/magical-pascal-qq5krc` del sito. |
 | 2026-12-09 22:41 | Nicola stesso, su GitHub | **Unisce la #1284**, l'ufficio sul telefono della riga delle 19:59. Ripara anche il difetto della foto delle 22:19: col computer la pianta intera non tornava. |
 | 2026-12-09 21:27 | GitHub: l'unione l'ha fatta Nicola | **Unisce la #1267**, i senior che trovano da soli il lavoro e lo tengono su una scrivania. Era fuori bozza dalle 20:25, coi controlli verdi 14 su 14. La pagina Ufficio mostra la casella «Lavori trovati dai senior». |
 | 2026-12-09 19:59 | L'AD che ha unito la #1280 | **Chiede l'ufficio comodo sul telefono.** Le sue parole: «Migliora la grafica sul telefono, mi è difficile muovermi per uffici, legge i nomi che sono scritti e selezionare un dipendente». Sul telefono la pianta riempie lo spazio e si trascina col dito. Sopra c'è la striscia degli uffici per nome. Sotto c'è l'elenco di chi c'è, con pulsanti grandi. È la #1284: entra solo col sì di Nicola. |

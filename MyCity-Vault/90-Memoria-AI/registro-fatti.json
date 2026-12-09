@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-12-09 03:19",
+  "aggiornato": "2026-12-09 23:20",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -3079,6 +3079,16 @@
       "valore": "Lo standard dei contenuti social di MyCity e di ogni attività che aderisce si chiama «da bottega vera» (Nicola, 8/12/2026 verso le 01:30: «questa qualità del contenuto voglio crearla per ogni azienda che aderisce a mycity»). Ogni pezzo: si muove dal primo secondo; la domanda dei clienti con le loro parole al primo fotogramma; la risposta corta col fatto vero; una prova da guardare; un solo gesto alla fine. Al massimo 14 parole a schermo. La qualità è la stessa per la versione gratis e per l'abbonamento: cambia solo la quantità. Lo stampo è creativi/studio-social/storie-v2.",
       "fonte": "Nicola in chat, 2026-12-08 verso le 01:30",
       "aggiornato": "2026-12-08 13:07",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": []
+    },
+    {
+      "id": "sito.pulsante-genera",
+      "nome": "Il pulsante Genera il mio sito",
+      "valore": "Nella pagina «Sito web» del pannello il negozio ha il pulsante «Genera il mio sito» (Nicola, 09/12/2026 verso le 23:10). La strada: il sito di MyCity manda il lavoro a n8n (flusso 14), n8n sveglia l'AD sul piano Max con «90 · Chiedi all'AD», l'AD scrive il sito e il sito di MyCity lo mette online subito all'indirizzo del negozio, e la pagina «Sito web» lo mostra. I tetti, firmati alle 23:15: un negozio lo genera al massimo 10 volte al mese nella versione gratis (20 con l'abbonamento, come nel listino); il pulsante fa partire al massimo 10 siti al giorno in tutto, contando tutti i negozi. Prima versione: solo per chi non ha già il sito dal suo ordine SDG. Stato: in costruzione dal 09/12/2026 23:20, non ancora sul sito.",
+      "fonte": "Nicola in chat, 09/12/2026 23:10 e 23:15 (risposte alle due domande dell'AD)",
+      "aggiornato": "2026-12-09 23:20",
       "storia": [],
       "caccia": [],
       "esenzioni": []

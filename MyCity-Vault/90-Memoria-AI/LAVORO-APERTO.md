@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-09 04:45
+aggiornato: 2026-12-09 23:20
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -300,6 +300,8 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 ## 2 · Il mio lavoro sul sito
 
 ### Ancora da fare
+
+- **Il pulsante «Genera il mio sito» nella pagina «Sito web» del negozio (aperto 2026-12-09 23:20).** Nicola alle 23:10: il negozio preme il pulsante, il lavoro passa da n8n che sveglia l'AD, l'AD scrive il sito e lo mette nella pagina «Sito web». Tetti firmati alle 23:15: 10 al mese per negozio (20 con l'abbonamento) e 10 al giorno in tutto. Riusa la strada dei preventivi accettati (flusso 14 e «90 · Chiedi all'AD»): n8n non si tocca. In costruzione da backend-dev sul ramo `claude/magical-pascal-qq5krc` del sito; poi il collaudo di un altro senior e la richiesta di unione. **Toccherà a Nicola:** la migrazione nuova a mano e l'unione. Fatto `sito.pulsante-genera` nel registro.
 
 - **Schede dalle foto: il negozio manda le foto, l'AD scrive la scheda, Nicola approva in Admin (aperto 2026-12-09 03:45, aggiornato 2026-12-09 16:46).** Nicola alle 03:40 del 9/12: «sì costruiscilo, con la mia approvazione su ogni scheda». La parte del sito è unita il 2026-12-09 alle 06:05 (https://github.com/NicolaeRotaru/mycity/pull/431, bdc8c62). La migrazione 999zr è applicata, corsa 48233384064 di «Migrazioni a mano (produzione)», verde. Dal lato del negozio la funzione è già accesa: il modulo mostra «Hai solo le foto?» e i negozi possono mandare le foto. Le schede però non le scrive nessuno finché la porta dell'AD resta chiusa (verificato dall'AD il 2026-12-09 16:34). Per aprirla servono due passi di Nicola, dopo l'unione di ad-mycity#1277. Primo passo: lo stesso segreto va su Vercel, col nome SCHEDE_DALLE_FOTO_SEGRETO, e nel modulo delle credenziali della sessione cloud. Nel modulo: host www.mycity-marketplace.com, intestazione x-mycity-secret, nessun prefisso. Secondo passo: Nicola scrive «accendi il giro delle schede». Procedura: skill `schede-dalle-foto`. Attività pianificata: `consegne/2026-12-09-schede-dalle-foto-attivita-pianificata.md`. Restano due minori dichiarati: la corsa di pochi millisecondi su caratteristiche e parole chiave, e le prove automatiche della pagina di Admin. Il vecchio ramo `claude/scheda-dalla-foto-pronta` è superato: si archivia, non si cancella.
 
