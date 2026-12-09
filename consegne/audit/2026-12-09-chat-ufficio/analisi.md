@@ -56,12 +56,12 @@ Due mancanze che non si vedono:
 
 ### Il collaudo dei permessi sulle istruzioni nuove
 Un revisore indipendente ha attaccato le istruzioni nuove prima di passartele. Ha trovato 11 problemi: 9 gravi e 2 minori. Li ho corretti tutti nel testo da incollare.
-Per esempio: «ok 337» nella chat poteva far segnare FATTO una card mai eseguita, perché il manuale dice che «ok [numero]» approva. Ora il testo dice che dalla chat una card non si approva.
+Per esempio: «ok 336» nella chat poteva far segnare FATTO una card mai eseguita, perché il manuale dice che «ok [numero]» approva. Ora il testo dice che dalla chat una card non si approva.
 Due protezioni restano solo di parole e servono a te, sono nel paragrafo «Solo tu».
 
 ### Le altre cose da sistemare, in ordine di danno
 
-1. **La coda delle azioni è piena.** Ha 199.943 caratteri. Il guardiano ne legge al massimo 200.000. Anche la pagina del lavoro aperto è a 199.611. Se la routine comincia a salvare azioni, le card più vecchie usciranno dalla lettura del guardiano. Serve una pulizia: spostare in archivio le card vecchie che nessuno guarda più.
+1. **La coda delle azioni è piena.** Ha 198.801 caratteri, e con un ramo in arrivo 199.662. Il guardiano ne legge al massimo 200.000: stanotte non c'era posto nemmeno per la card del piano SEO. Anche la pagina del lavoro aperto è a 199.611. Se la routine comincia a salvare azioni, le card più vecchie usciranno dalla lettura del guardiano. Serve una pulizia: spostare in archivio le card vecchie che nessuno guarda più.
 2. **Due sessioni creano lo stesso file nel Pannello.** Sono «Analisi e miglioramento pagina ufficio» e «Miglioramenti chat e risposte». Tutte e due creano il file della risposta, con tetti diversi: una mostra 16.000 caratteri, l'altra 8.000 più la risposta intera a parte. Chi unisce per secondo avrà un conflitto. Va deciso quale tenere.
 3. **Una risposta che non arriva resta «Ci sta lavorando» per sempre.** Il Pannello non ha una scadenza. Dopo 45 minuti dovrebbe dire «non è arrivata, ridalla». Non l'ho fatto adesso perché tocca la pagina che le due sessioni stanno cambiando: va fatto dopo la loro unione.
 4. **Lo stesso compito partito due volte.** Alle 20:07 la stessa domanda è partita due volte a 16 secondi di distanza: due corse della routine per una domanda. Il Pannello dovrebbe riconoscere lo stesso testo nella stessa chat entro un minuto e non rimandarlo. Da verificare se è stato un doppio clic o due pagine aperte.
