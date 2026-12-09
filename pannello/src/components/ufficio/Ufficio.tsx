@@ -906,7 +906,15 @@ export default function Ufficio() {
     <>
       {(["S", "L", "A", "D"] as Lettera[]).map((k) => (
         <span key={k} className="inline-flex items-center gap-[5px]">
-          <span aria-hidden className="h-[6px] w-[10px] rounded-full" style={{ background: COL[k] }} />
+          {k === "L" ? (
+            // La stessa goccia che chi lavora porta sopra la testa nella pianta (Nicola, 9/12/2026).
+            <svg aria-hidden width="8" height="13" viewBox="-9 -22 18 23">
+              <path d="M0 0C-3-3-8-8-8-13A8 8 0 0 1 8-13C8-8 3-3 0 0Z" fill={COL.L} stroke="#fff" strokeWidth="1.5" />
+              <circle cx="0" cy="-13" r="3" fill="#fff" />
+            </svg>
+          ) : (
+            <span aria-hidden className="h-[6px] w-[10px] rounded-full" style={{ background: COL[k] }} />
+          )}
           {k === "D" ? "Dorme: scrivania vuota" : NOME_ST[k]}
         </span>
       ))}
