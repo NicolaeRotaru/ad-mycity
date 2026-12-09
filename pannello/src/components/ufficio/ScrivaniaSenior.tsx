@@ -44,33 +44,33 @@ export function ScrivaniaSenior({ senior, ora }: { senior: string; ora: string |
 
   // La scrivania: quello che un senior vero guarda la mattina prima di scegliere il lavoro.
   const s = scrivania && scrivania.senior === senior ? scrivania : null;
-  if (scaduto) return <p className="text-sm text-[#b23a48]">Il login è scaduto: ricarica la pagina e rimetti la password.</p>;
-  if (scrivania === undefined) return <p className="text-sm text-black/55">Apro la sua scrivania…</p>;
-  if (!s) return <p className="text-sm text-[#b23a48]">La sua scrivania non si legge adesso: il Pannello non ha risposto.</p>;
+  if (scaduto) return <p className="text-sm text-[#ef6b7d]">Il login è scaduto: ricarica la pagina e rimetti la password.</p>;
+  if (scrivania === undefined) return <p className="text-sm text-[#9d9282]">Apro la sua scrivania…</p>;
+  if (!s) return <p className="text-sm text-[#ef6b7d]">La sua scrivania non si legge adesso: il Pannello non ha risposto.</p>;
   const fermo = s.ultimoEsito ? s.ultimoEsito.giorni > GIORNI_FERMO : s.esiti === 0;
   return (
-    <div className="surface-muted p-[13px] space-y-[8px]">
+    <div className="rounded-[10px] p-[13px] space-y-[8px]" style={{ background: "rgba(255,236,214,0.05)" }}>
       <h3 className="text-[13px] font-semibold">La sua scrivania</h3>
       <div className="text-sm">
         {s.numero == null ? (
-          <span className="text-black/55">Il foglio degli obiettivi non si legge adesso.</span>
+          <span className="text-[#9d9282]">Il foglio degli obiettivi non si legge adesso.</span>
         ) : s.numero.length === 0 ? (
-          <span className="text-[#b23a48]">Non porta nessun numero nel foglio degli obiettivi.</span>
+          <span className="text-[#ef6b7d]">Non porta nessun numero nel foglio degli obiettivi.</span>
         ) : (
           s.numero.map((n, i) => (
             <div key={i}>
-              <span className="text-black/60">Il suo numero: </span>
+              <span className="text-[#b5a998]">Il suo numero: </span>
               <span className="font-medium">{n.kpi}</span>
-              <span className="text-black/60"> · obiettivo: </span>
+              <span className="text-[#b5a998]"> · obiettivo: </span>
               {n.target}
             </div>
           ))
         )}
         {s.okrVecchio && s.okrAggiornato && (
-          <div className="text-xs text-black/55">Il foglio degli obiettivi è fermo dal {giornoCorto(s.okrAggiornato.slice(0, 10))}: va riletto.</div>
+          <div className="text-xs text-[#9d9282]">Il foglio degli obiettivi è fermo dal {giornoCorto(s.okrAggiornato.slice(0, 10))}: va riletto.</div>
         )}
       </div>
-      <div className={`text-sm ${fermo ? "text-[#b23a48]" : "text-black/75"}`}>
+      <div className={`text-sm ${fermo ? "text-[#ef6b7d]" : "text-[#d9cfc2]"}`}>
         {s.esiti == null
           ? "Il suo quaderno non si legge adesso."
           : s.ultimoEsito
@@ -79,7 +79,7 @@ export function ScrivaniaSenior({ senior, ora }: { senior: string; ora: string |
       </div>
       {s.promesse.length > 0 && (
         <div>
-          <div className="text-sm text-black/60">
+          <div className="text-sm text-[#b5a998]">
             Promesse aperte: {s.promesse.length}
             {s.inRitardo ? `, ${s.inRitardo} in ritardo` : ""}
           </div>
@@ -87,7 +87,7 @@ export function ScrivaniaSenior({ senior, ora }: { senior: string; ora: string |
             {s.promesse.slice(0, 5).map((l) => (
               <li key={l.id}>
                 <span className="font-medium">{l.titolo}</span>
-                <span className={`ml-1 text-xs ${l.promessa && l.promessa.ritardo > 0 ? "text-[#b23a48] font-semibold" : "text-black/55"}`}>— {parolePromessa(l)}</span>
+                <span className={`ml-1 text-xs ${l.promessa && l.promessa.ritardo > 0 ? "text-[#ef6b7d] font-semibold" : "text-[#9d9282]"}`}>— {parolePromessa(l)}</span>
               </li>
             ))}
           </ul>
@@ -95,20 +95,20 @@ export function ScrivaniaSenior({ senior, ora }: { senior: string; ora: string |
       )}
       {(s.nonValide ?? []).length > 0 && (
         <div>
-          <div className="text-sm text-[#b23a48]">Promesse scritte male, da riscrivere: {(s.nonValide ?? []).length}</div>
+          <div className="text-sm text-[#ef6b7d]">Promesse scritte male, da riscrivere: {(s.nonValide ?? []).length}</div>
           <ul className="mt-0.5 space-y-0.5 text-sm">
             {(s.nonValide ?? []).slice(0, 5).map((l) => (
               <li key={l.id}>
                 <span className="font-medium">{l.titolo}</span>
-                <span className="ml-1 text-xs text-[#b23a48]">— {paroleNonValida(l)}</span>
+                <span className="ml-1 text-xs text-[#ef6b7d]">— {paroleNonValida(l)}</span>
               </li>
             ))}
           </ul>
         </div>
       )}
-      {s.passaggi.length > 0 && <div className="text-sm text-black/75">Passaggi dei colleghi da raccogliere: {s.passaggi.length}.</div>}
+      {s.passaggi.length > 0 && <div className="text-sm text-[#d9cfc2]">Passaggi dei colleghi da raccogliere: {s.passaggi.length}.</div>}
       {s.parola.inTempo + s.parola.inRitardo + s.parola.mancate > 0 && (
-        <div className="text-xs text-black/60">
+        <div className="text-xs text-[#b5a998]">
           La sua parola: {s.parola.inTempo} promesse mantenute in tempo, {s.parola.inRitardo} finite dopo la data
           {s.parola.mancate ? `, ${s.parola.mancate} ${s.parola.mancate === 1 ? "data mancata" : "date mancate"} e poi spostata` : ""}.
         </div>
@@ -118,7 +118,7 @@ export function ScrivaniaSenior({ senior, ora }: { senior: string; ora: string |
         {s.primaCosa}
       </div>
       {(s.cieche ?? []).length > 0 && (
-        <div className="text-xs text-[#9a6b00]">Da qui non si legge: {elencoParole(s.cieche ?? [])}. Quello che manca qui sopra può stare lì.</div>
+        <div className="text-xs text-[#f0b04f]">Da qui non si legge: {elencoParole(s.cieche ?? [])}. Quello che manca qui sopra può stare lì.</div>
       )}
     </div>
   );

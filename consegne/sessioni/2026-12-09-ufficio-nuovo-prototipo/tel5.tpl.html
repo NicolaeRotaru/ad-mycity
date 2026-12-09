@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>L'ufficio sul telefono</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#120f0c;font-family:Inter,system-ui,sans-serif;color:#f3ebe0}
+button,input{font-family:inherit}button{cursor:pointer}
+.tg:hover{background:rgba(255,236,214,0.08)!important}
+.tp:hover{background:#c96a4e!important}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: radial-gradient(600px 500px at 50% 30%, #2a221c 0%, #17130f 70%)">
+  <header style="flex: none; display: flex; align-items: center; gap: 13px; padding: 13px 16px 8px">
+    <a href="#" aria-label="Torna al Pannello" class="tg" style="flex: none; width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; color: #f3ebe0; text-decoration: none; font-size: 21px; background: rgba(255,236,214,0.04); border: 1px solid rgba(255,236,214,0.1)">‹</a>
+    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+      <h1 style="margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em">L'ufficio della squadra</h1>
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #b5a998"><span style="width: 7px; height: 7px; border-radius: 50%; background: #6cc17a"></span>{{ sotto }}</div>
+    </div>
+    <button type="button" onClick="{{ toggleCielo }}" class="tg" style="flex: none; height: 40px; padding: 0 13px; border-radius: 12px; font-size: 13px; font-weight: 600; color: #f3ebe0; background: rgba(255,236,214,0.04); border: 1px solid rgba(255,236,214,0.1)">{{ cieloBottone }}</button>
+  </header>
+  <div style="flex: none; position: relative; height: 404px; margin: 0 8px; border-radius: 21px; overflow: hidden; background: #1a1511; border: 1px solid rgba(255,236,214,0.07)">
+    <canvas ref="{{ setCv }}" onClick="{{ clickMap }}" role="img" aria-label="{{ aria }}" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%"></canvas>
+    <button type="button" onClick="{{ chipClick }}" class="tg" style="position: absolute; left: 10px; top: 10px; height: 36px; padding: 0 13px; border-radius: 12px; font-size: 13px; font-weight: 600; color: #f3ebe0; background: rgba(30,25,21,0.88); border: 1px solid rgba(255,236,214,0.12)">{{ chipTesto }}</button>
+  </div>
+  <section aria-label="La scheda" style="flex: 1; min-height: 0; margin-top: 8px; padding: 8px 16px 16px; border-radius: 21px 21px 0 0; background: #221c18; border-top: 1px solid rgba(255,236,214,0.08); display: flex; flex-direction: column; gap: 10px; overflow: auto">
+    <div aria-hidden="true" style="align-self: center; width: 34px; height: 5px; border-radius: 3px; background: rgba(255,236,214,0.18)"></div>
+    <div style="display: flex; gap: 13px; align-items: center">
+      <canvas ref="{{ setAv }}" aria-hidden="true" style="flex: none; width: 52px; height: 52px; border-radius: 16px; background: rgba(255,236,214,0.07)"></canvas>
+      <div style="min-width: 0; display: flex; flex-direction: column; gap: 3px">
+        <div style="font-size: 18px; font-weight: 800; letter-spacing: -0.01em">{{ sel }}</div>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #b5a998"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{ selColore }}"></span>{{ selStato }} · {{ selStanza }}</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; line-height: 1.5; color: #d9cfc2">{{ selDescr }}</div>
+    <div style="display: flex; flex-direction: column; gap: 5px">
+      <div aria-hidden="true" style="display: flex; gap: 2px; height: 13px"><sc-for list="{{ att }}" as="a" hint-placeholder-count="30"><span style="flex: 1; border-radius: 2px; background: {{ a.c }}"></span></sc-for></div>
+      <div style="font-size: 12px; color: #9d9282">{{ selAttTesto }} · ultima mossa {{ selQuando }}</div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 5px"><sc-for list="{{ selSa }}" as="s" hint-placeholder-count="3"><span style="font-size: 12px; padding: 5px 10px; border-radius: 9px; background: rgba(255,236,214,0.06); color: #d9cfc2">{{ s.t }}</span></sc-for></div>
+    <input value="{{ compito }}" onInput="{{ setCompito }}" placeholder="Cosa deve fare? Scrivilo come lo diresti a voce" aria-label="Il compito da affidare" style="height: 46px; padding: 0 13px; border-radius: 13px; font-size: 14px; color: #f3ebe0; background: rgba(255,236,214,0.05); border: 1px solid rgba(255,236,214,0.12); outline-color: #e9a084">
+    <button type="button" onClick="{{ affida }}" class="tp" style="flex: none; height: 48px; border-radius: 13px; border: 0; background: #b35e44; color: #fff; font-size: 15px; font-weight: 700">{{ affidaTesto }}</button>
+    <sc-if value="{{ haToast }}" hint-placeholder-val="{{ false }}"><div role="status" style="font-size: 12px; line-height: 1.45; color: #f4c25b">{{ toast }}</div></sc-if>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+//__CODE__
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { sel: 'content-social', zoom: true, compito: '', cielo: null, extra: {}, toast: '' };
+    this.cv = null; this.av = null; this.fermo = null; this.chiave = ''; this.walkers = []; this.camA = null; this.camB = null; this.camT = 0; this.cam = null; this.t0 = performance.now(); this.ultimo = 0; this.vis = true;
+  }
+  t() { return (performance.now() - this.t0) / 1000; }
+  componentDidMount() {
+    var me = this;
+    if (window.IntersectionObserver) this.io = new IntersectionObserver(function (e) { me.vis = e[0].isIntersecting; });
+    if (this.io && this.cv) this.io.observe(this.cv);
+    var ciclo = function (ora) { me.raf = requestAnimationFrame(ciclo); if (!me.vis || document.visibilityState !== 'visible') return; var muove = me.walkers.length || (me.camB && ora - me.camT < 600); if (muove || ora - me.ultimo >= 111) { me.ultimo = ora; me.disegna(); } };
+    this.raf = requestAnimationFrame(ciclo);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); clearTimeout(this.toastT); if (this.io) this.io.disconnect(); }
+  componentDidUpdate() { this.disegna(); this.disegnaAvatar(); }
+  opzioni() {
+    var s = this.state, via = {}; this.walkers.forEach(function (w) { via[w.nm] = true; }); var P = UFF.P[s.sel];
+    return { sel: s.sel, colleghi: P ? P.ri.slice(0, 2).map(function (x) { return x[1]; }) : [], cielo: s.cielo || luce(oraPiacenza()), zoom: s.zoom ? stanzaDi(UFF.D, s.sel) : null, extra: s.extra, via: via, walkers: this.walkers, nomiZoom: false, posto: {} };
+  }
+  disegna() {
+    var cv = this.cv; if (!cv || !cv.parentNode) return; var cw = cv.parentNode.clientWidth, ch = cv.parentNode.clientHeight; if (!cw || !ch) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(cw * dpr), H = Math.round(ch * dpr); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    var t = this.t(); this.walkers = this.walkers.filter(function (w) { return t - w.t0 < 2 * lungh(w.pts) / w.v + 0.9; });
+    var o = this.opzioni(), dove = o.zoom ? camStanza(UFF.D, o.zoom, cw, ch) : camTutta(UFF.D, cw, ch);
+    if (!this.camB || this.camB.k !== dove.k || this.camB.ox !== dove.ox || this.camB.oy !== dove.oy) { this.camA = this.cam || dove; this.camB = dove; this.camT = performance.now(); }
+    var cam = this.cam = camMix(this.camA, this.camB, (performance.now() - this.camT) / 555);
+    var chiave = [W, H, cam.k.toFixed(3), cam.ox.toFixed(1), cam.oy.toFixed(1), o.cielo, Object.keys(o.via).join(), JSON.stringify(o.extra), o.zoom ? o.zoom[0] : ''].join('|');
+    if (!this.fermo) this.fermo = document.createElement('canvas');
+    if (chiave !== this.chiave) { this.fermo.width = W; this.fermo.height = H; disegnaFermo(this.fermo, UFF.D, o, cam, dpr); this.chiave = chiave; }
+    var g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.drawImage(this.fermo, 0, 0); disegnaVivo(g, UFF.D, o, cam, dpr, t);
+  }
+  disegnaAvatar() { var c = this.av; if (!c) return; var dpr = Math.min(window.devicePixelRatio || 1, 2); c.width = 52 * dpr; c.height = 52 * dpr; var g = c.getContext('2d'); g.setTransform(dpr * 20, 0, 0, dpr * 20, dpr * 26, dpr * 45); disegnaInPiedi(g, this.state.sel, 0, 0, 0, false, 0); }
+  renderVals() {
+    var me = this, s = this.state, o = this.opzioni(), P = UFF.P[s.sel] || UFF.P.AD, c = statoDi(s.sel, s), H = (UFF.H[s.sel] || []).slice(-30), nAtt = H.reduce(function (a, b) { return a + b; }, 0), sv = 0;
+    Object.keys(UFF.S).forEach(function (n) { if (sveglio(statoDi(n, s))) sv++; });
+    var att = []; for (var i = 0; i < 30; i++) { var v = H[i] || 0; att.push({ c: v === 0 ? 'rgba(255,236,214,0.07)' : v === 1 ? 'rgba(233,160,132,0.45)' : v === 2 ? 'rgba(233,160,132,0.7)' : '#e9a084' }); }
+    return {
+      sotto: 'dal vivo · ' + sv + ' svegli su ' + Object.keys(UFF.S).length,
+      cieloBottone: o.cielo === 'notte' ? 'Notte' : o.cielo === 'tramonto' ? 'Tramonto' : 'Giorno', toggleCielo: function () { me.setState({ cielo: o.cielo === 'notte' ? 'giorno' : 'notte' }); },
+      aria: 'La pianta dell\'ufficio. Tocca un senior per la sua scheda, una stanza per entrarci.',
+      setCv: function (el) { if (el && el !== me.cv) { me.cv = el; if (me.io) me.io.observe(el); me.disegna(); } },
+      setAv: function (el) { if (el && el !== me.av) { me.av = el; me.disegnaAvatar(); } },
+      clickMap: function (ev) { var rc = ev.currentTarget.getBoundingClientRect(), h = me.cam && chiSotto(UFF.D, me.cam, ev.clientX - rc.left, ev.clientY - rc.top, o); if (!h) return; if (h.tipo === 'p') me.setState({ sel: h.nome }); else if (h.r[8].length) me.setState({ sel: h.r[8][0], zoom: true }); },
+      chipTesto: s.zoom ? '← Tutta la pianta' : 'Entra nel quartiere', chipClick: function () { me.setState({ zoom: !s.zoom }); },
+      sel: s.sel, selColore: COL[c], selStato: NOME_ST[c], selStanza: P.st, selDescr: P.de.replace(/^Usa per /, 'Si occupa di ').slice(0, 150),
+      att: att, selAttTesto: nAtt ? nAtt + ' esiti in 30 giorni' : 'nessun esito in 30 giorni', selQuando: P.q ? quando(P.q) : 'mai',
+      selSa: P.sa.slice(0, 3).map(function (t) { return { t: t.length > 34 ? t.slice(0, 33) + '…' : t }; }),
+      compito: s.compito, setCompito: function (ev) { me.setState({ compito: ev.target.value }); },
+      affidaTesto: 'Affida a ' + s.sel,
+      affida: function () { var nm = s.sel, testo = s.compito; clearTimeout(me.toastT); var pts = strada(UFF.D, 'AD', nm); if (pts) me.walkers = [{ nm: 'AD', pts: pts, t0: me.t(), v: 22, foglio: true }]; me.setState({ compito: '', toast: 'L\'AD porta il compito a ' + nm + (testo ? ': «' + testo.slice(0, 50) + '»' : '') + '. Anteprima: niente è partito davvero.' }); me.toastT = setTimeout(function () { me.setState({ toast: '' }); }, 5550); },
+      haToast: !!s.toast, toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

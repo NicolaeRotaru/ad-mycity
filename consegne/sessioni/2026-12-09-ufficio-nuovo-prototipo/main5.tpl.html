@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>L'ufficio della squadra — il nuovo disegno</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#120f0c;font-family:Inter,system-ui,sans-serif;color:#f3ebe0}
+a{color:#e9a084}a:hover{color:#ffc2a8}
+button,input,textarea{font-family:inherit}button{cursor:pointer}
+.uf-g:hover{background:rgba(255,236,214,0.08)!important}
+.uf-p:hover{background:#c96a4e!important}
+.uf-it:hover{background:rgba(255,236,214,0.07)}
+.uf-scroll::-webkit-scrollbar{width:8px}.uf-scroll::-webkit-scrollbar-thumb{background:rgba(255,236,214,0.12);border-radius:8px}
+@media (max-width: 900px){.uf-root{height:auto!important}.uf-stage{flex:none!important;height:560px}}
+</style>
+</helmet>
+<div class="uf-root" style="height: 100vh; min-height: 760px; box-sizing: border-box; padding: 13px 21px; display: flex; flex-direction: column; gap: 13px; background: radial-gradient(1200px 700px at 38% 45%, #2a221c 0%, #17130f 60%, #100d0a 100%)">
+
+<header style="position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 13px; min-height: 52px">
+  <a href="#" aria-label="Torna al Pannello" class="uf-g" style="width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; color: #f3ebe0; background: rgba(255,236,214,0.04); border: 1px solid rgba(255,236,214,0.08)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+  <div style="display: flex; flex-direction: column; gap: 1px">
+    <h1 style="margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">L'ufficio della squadra</h1>
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #b5a998"><span style="width: 7px; height: 7px; border-radius: 50%; background: #6cc17a; box-shadow: 0 0 0 3px rgba(108,193,122,0.18)"></span>dal vivo · dati delle 02:28 · {{ cieloTesto }}</div>
+  </div>
+  <div style="flex: 1 1 380px; display: flex; justify-content: center; min-width: 0">
+    <div style="position: relative; width: 100%; max-width: 610px">
+      <label style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 8px 0 16px; border-radius: 16px; background: rgba(255,236,214,0.06); border: 1px solid {{ cmdBordo }}; box-shadow: 0 8px 34px rgba(0,0,0,0.25)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b5a998" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input value="{{ query }}" onInput="{{ setQuery }}" onFocus="{{ apriCmd }}" onBlur="{{ chiudiCmdDopo }}" onKeyDown="{{ tastoCmd }}" placeholder="Cerca, chiedi o affida — es. «dai a seo: le parole per il fornaio»" aria-label="Cerca chi lo sa fare, apri una stanza o affida un compito" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #f3ebe0; font-size: 14px">
+      </label>
+      <sc-if value="{{ cmdAperto }}" hint-placeholder-val="{{ false }}">
+        <div role="listbox" style="position: absolute; left: 0; right: 0; top: 52px; padding: 8px; border-radius: 16px; background: rgba(30,25,21,0.97); border: 1px solid rgba(255,236,214,0.1); box-shadow: 0 21px 55px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 2px">
+          <sc-for list="{{ cmdVoci }}" as="v" hint-placeholder-count="5">
+            <sc-if value="{{ v.testa }}" hint-placeholder-val="{{ false }}"><div style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9d9282; padding: 8px 10px 3px">{{ v.testa }}</div></sc-if>
+            <button type="button" role="option" aria-selected="{{ v.on }}" onMouseDown="{{ v.pick }}" class="uf-it" style="display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; border-radius: 10px; padding: 8px 10px; color: #f3ebe0; background: {{ v.bg }}">
+              <span style="flex: none; width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #1a1410; background: {{ v.c }}">{{ v.ic }}</span>
+              <span style="min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">{{ v.titolo }}</span><span style="font-size: 12px; color: #b5a998; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ v.sub }}</span></span>
+              <span style="margin-left: auto; flex: none; font-size: 11px; color: #9d9282">{{ v.tag }}</span>
+            </button>
+          </sc-for>
+          <div style="display: flex; gap: 13px; font-size: 11px; color: #9d9282; padding: 8px 10px 3px; border-top: 1px solid rgba(255,236,214,0.06); margin-top: 5px"><span>↑↓ scegli</span><span>Invio apri</span><span>«nome: compito» per affidare</span></div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap">
+    <div style="position: relative">
+      <button type="button" onClick="{{ toggleProva }}" aria-expanded="{{ provaAperta }}" class="uf-g" style="height: 40px; padding: 0 13px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #f3ebe0; background: rgba(255,236,214,0.04); border: 1px solid rgba(255,236,214,0.1)">Prova ▾</button>
+      <sc-if value="{{ provaAperta }}" hint-placeholder-val="{{ false }}">
+        <div role="menu" style="position: absolute; right: 0; top: 46px; width: 320px; padding: 8px; border-radius: 16px; background: rgba(30,25,21,0.97); border: 1px solid rgba(255,236,214,0.1); box-shadow: 0 21px 55px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 2px; z-index: 9">
+          <div style="font-size: 12px; line-height: 1.45; color: #9d9282; padding: 5px 10px 8px">Simula una scena per vedere come si muove l'ufficio. Niente di quello che fai qui è vero o parte davvero.</div>
+          <sc-for list="{{ vociProva }}" as="vp" hint-placeholder-count="6">
+            <button type="button" role="menuitem" onClick="{{ vp.pick }}" class="uf-it" style="display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; border: 0; border-radius: 10px; padding: 8px 10px; color: #f3ebe0; background: transparent"><span style="font-size: 14px; font-weight: 600">{{ vp.titolo }}</span><span style="font-size: 12px; color: #b5a998">{{ vp.sub }}</span></button>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+    <button type="button" onClick="{{ toggleHeat }}" aria-pressed="{{ heat }}" class="uf-g" style="height: 40px; padding: 0 13px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: {{ heatFg }}; background: {{ heatBg }}; border: 1px solid rgba(255,236,214,0.1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 1 1.5 2 2 3 2-1-2.5-1-5 0-7z"></path></svg>Dove si lavora</button>
+    <button type="button" onClick="{{ toggleCielo }}" aria-label="Giorno o notte" class="uf-g" style="height: 40px; padding: 0 13px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #f3ebe0; background: rgba(255,236,214,0.04); border: 1px solid rgba(255,236,214,0.1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>{{ cieloBottone }}</button>
+    <button type="button" onClick="{{ toggleAvvisi }}" aria-pressed="{{ avvisi }}" class="uf-g" style="height: 40px; padding: 0 13px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: {{ avvisiFg }}; background: {{ avvisiBg }}; border: 1px solid rgba(255,236,214,0.1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>{{ avvisiTesto }}</button>
+  </div>
+</header>
+
+<div style="flex: 1; min-height: 0; display: flex; flex-wrap: wrap; gap: 13px">
+  <section aria-label="La pianta" style="flex: 999 1 620px; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 13px">
+    <div class="uf-stage" style="flex: 1; min-height: 420px; position: relative; border-radius: 21px; overflow: hidden; background: #1a1511; border: 1px solid rgba(255,236,214,0.07); box-shadow: inset 0 0 89px rgba(0,0,0,0.45)">
+      <canvas ref="{{ setCv }}" onClick="{{ clickMap }}" onMouseMove="{{ moveMap }}" onMouseLeave="{{ leaveMap }}" role="img" aria-label="{{ ariaPianta }}" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; cursor: {{ cursore }}"></canvas>
+      <sc-if value="{{ zoomato }}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{ esciZoom }}" class="uf-g" style="position: absolute; left: 13px; top: 13px; height: 40px; padding: 0 16px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #f3ebe0; background: rgba(30,25,21,0.85); border: 1px solid rgba(255,236,214,0.12); backdrop-filter: blur(13px)">← Tutta la pianta <span style="color: #b5a998; font-weight: 500">· {{ zoomNome }}</span></button>
+      </sc-if>
+      <sc-if value="{{ filtroAttivo }}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{ togliFiltro }}" class="uf-g" style="position: absolute; right: 13px; top: 13px; height: 40px; padding: 0 16px; border-radius: 12px; font-size: 13px; color: #f3ebe0; background: rgba(30,25,21,0.85); border: 1px solid rgba(255,236,214,0.12)">Vedi solo: <strong>{{ filtroNome }}</strong> ✕</button>
+      </sc-if>
+      <div style="position: absolute; left: 13px; bottom: 13px; display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 13px; border-radius: 12px; font-size: 12px; color: #d9cfc2; background: rgba(30,25,21,0.8); border: 1px solid rgba(255,236,214,0.08)">
+        <span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 10px; height: 6px; border-radius: 9px; background: #7b95ff"></span>Sveglio</span>
+        <span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 10px; height: 6px; border-radius: 9px; background: #3cc0b0"></span>Al lavoro</span>
+        <span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 10px; height: 6px; border-radius: 9px; background: #f0b04f"></span>Aspetta te</span>
+        <span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 10px; height: 6px; border-radius: 9px; background: #9a9aa6"></span>Dorme: scrivania vuota</span>
+        <span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 3px; border: 1px dashed #b5a998"></span>Mai usato: scrivania imballata</span>
+      </div>
+      <sc-if value="{{ haToast }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="position: absolute; left: 50%; transform: translateX(-50%); top: 13px; max-width: 520px; padding: 10px 16px; border-radius: 13px; font-size: 13px; line-height: 1.45; color: #1a1410; background: #f4c25b; box-shadow: 0 13px 34px rgba(0,0,0,0.4)">{{ toast }}</div>
+      </sc-if>
+    </div>
+    <div style="flex: none; border-radius: 21px; padding: 10px 13px; display: flex; flex-direction: column; gap: 5px; background: rgba(34,28,24,0.82); border: 1px solid rgba(255,236,214,0.07)">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <button type="button" onClick="{{ evPrima }}" aria-label="Mossa prima" class="uf-g" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(255,236,214,0.1); background: transparent; color: #f3ebe0">‹</button>
+        <button type="button" onClick="{{ playPausa }}" class="uf-p" style="height: 36px; padding: 0 16px; border-radius: 10px; border: 0; background: #b35e44; color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap">{{ playTesto }}</button>
+        <button type="button" onClick="{{ evDopo }}" aria-label="Mossa dopo" class="uf-g" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(255,236,214,0.1); background: transparent; color: #f3ebe0">›</button>
+        <div style="flex: 1; min-width: 0; position: relative; height: 40px">
+          <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 12px; height: 26px; display: flex; align-items: flex-end; gap: 2px">
+            <sc-for list="{{ battitoDock }}" as="b" hint-placeholder-count="60"><span style="flex: 1; height: {{ b.h }}; border-radius: 2px 2px 0 0; background: rgba(123,149,255,0.28)"></span></sc-for>
+          </div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 11px; height: 1px; background: rgba(255,236,214,0.18)"></div>
+          <sc-for list="{{ giorniMosse }}" as="gm" hint-placeholder-count="5">
+            <button type="button" onClick="{{ gm.pick }}" title="{{ gm.titolo }}" style="position: absolute; bottom: 3px; left: {{ gm.left }}; transform: translateX(-50%); width: 18px; height: 18px; border-radius: 50%; padding: 0; border: 2px solid #120f0c; background: {{ gm.c }}; color: #1a1410; font-size: 9px; font-weight: 800">{{ gm.n }}</button>
+          </sc-for>
+          <div style="position: absolute; left: 0; right: 0; bottom: -4px; display: flex; justify-content: space-between; font-size: 10px; color: #9d9282"><span>11 ott</span><span>1 nov</span><span>21 nov</span><span>oggi</span></div>
+        </div>
+      </div>
+      <div aria-live="polite" style="font-size: 13px; line-height: 1.45; color: #d9cfc2; padding: 3px 3px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ evTesto }}</div>
+    </div>
+  </section>
+
+  <aside aria-label="La scheda" style="flex: 1 1 377px; max-width: 433px; min-width: 320px; min-height: 0; display: flex; flex-direction: column; border-radius: 21px; background: rgba(34,28,24,0.86); border: 1px solid rgba(255,236,214,0.07); box-shadow: 0 21px 55px rgba(0,0,0,0.35); overflow: hidden">
+    <div role="tablist" style="flex: none; display: flex; gap: 3px; margin: 13px 13px 0; padding: 3px; border-radius: 13px; background: rgba(0,0,0,0.25)">
+      <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="3">
+        <button type="button" role="tab" aria-selected="{{ tb.on }}" onClick="{{ tb.pick }}" style="flex: 1; height: 34px; border: 0; border-radius: 10px; font-size: 13px; font-weight: 600; background: {{ tb.bg }}; color: {{ tb.fg }}">{{ tb.label }}</button>
+      </sc-for>
+    </div>
+    <div class="uf-scroll" style="flex: 1; min-height: 0; overflow: auto; padding: 16px 21px 21px">
+
+    <sc-if value="{{ isPunto }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 21px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #e9a084">Il punto adesso</div>
+          <h2 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15">Nessuno ti aspetta.</h2>
+          <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #d9cfc2">In settimana si sono mossi 36 senior su 135. Il lavoro scritto è quasi tutto dell'AD: 469 righe su 535.</p>
+        </div>
+        <div style="display: flex; gap: 16px; align-items: center">
+          <div style="flex: none; position: relative; width: 108px; height: 108px; border-radius: 50%; background: {{ donut }}">
+            <div style="position: absolute; inset: 15px; border-radius: 50%; background: #221c18; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 24px; font-weight: 800; line-height: 1">136</span><span style="font-size: 11px; color: #b5a998">in squadra</span></div>
+          </div>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0">
+            <sc-for list="{{ legenda }}" as="lg" hint-placeholder-count="3">
+              <button type="button" onClick="{{ lg.pick }}" aria-pressed="{{ lg.on }}" class="uf-g" style="display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; border-radius: 8px; border: 0; color: #f3ebe0; font-size: 13px; background: {{ lg.bg }}"><span style="width: 9px; height: 9px; border-radius: 50%; background: {{ lg.c }}"></span>{{ lg.label }}<strong style="margin-left: auto; font-variant-numeric: tabular-nums">{{ lg.n }}</strong></button>
+            </sc-for>
+            <div style="font-size: 12px; color: #9d9282; padding: 3px 8px 0">Al lavoro, aspetta te, consegnato, errore: 0</div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><h3 style="margin: 0; font-size: 14px; font-weight: 700">Il battito · ultimi 60 giorni</h3><span style="font-size: 12px; color: #b5a998">{{ battitoTot }} esiti</span></div>
+          <div role="img" aria-label="{{ battitoAria }}" style="height: 72px; display: flex; align-items: flex-end; gap: 2px; padding-bottom: 1px; border-bottom: 1px solid rgba(255,236,214,0.14)">
+            <sc-for list="{{ battito }}" as="b" hint-placeholder-count="60"><span title="{{ b.t }}" style="flex: 1; height: {{ b.h }}; min-height: 2px; border-radius: 2px 2px 0 0; background: {{ b.c }}"></span></sc-for>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: #9d9282"><span>11 ott</span><span>9 nov</span><span>oggi</span></div>
+          <div style="font-size: 12px; line-height: 1.5; color: #b5a998">{{ battitoNota }}</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 5px">
+          <h3 style="margin: 0 0 3px; font-size: 14px; font-weight: 700">Cosa lavora davvero, fuori dalle scrivanie</h3>
+          <sc-for list="{{ luoghi }}" as="lu" hint-placeholder-count="7">
+            <button type="button" onClick="{{ lu.pick }}" class="uf-g" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; border: 0; background: transparent; color: #f3ebe0; text-align: left">
+              <span style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: {{ lu.c }}"></span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 600">{{ lu.titolo }}</span><span style="font-size: 12px; line-height: 1.4; color: #b5a998">{{ lu.sub }}</span></span>
+              <span style="flex: none; font-size: 13px; font-weight: 700; color: {{ lu.fg }}">{{ lu.n }}</span>
+            </button>
+          </sc-for>
+          <div style="font-size: 12px; line-height: 1.5; color: #9d9282; padding: 3px 8px 0">Biblioteca, zona relax, bagni, piante e reception sono arredo: non si muovono e non segnalano niente.</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 13px">
+          <h3 style="margin: 0; font-size: 14px; font-weight: 700">Da guardare</h3>
+          <div style="display: flex; gap: 13px"><span style="flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: #f0b04f"></span><div style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 600">58 senior non hanno mai fatto un lavoro</span><span style="font-size: 13px; color: #b5a998; line-height: 1.45">Altri 41 hanno lavorato più di 7 giorni fa.</span><button type="button" onClick="{{ vediMai }}" style="align-self: flex-start; border: 0; background: none; padding: 3px 0; color: #e9a084; font-size: 13px; font-weight: 700">Mostrali sulla pianta →</button></div></div>
+          <div style="display: flex; gap: 13px"><span style="flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: #f0b04f"></span><div style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 600">Hanno timbrato solo 17 senior su 135</span><span style="font-size: 13px; color: #b5a998; line-height: 1.45">Chi non timbra resta fermo sulla pianta anche quando lavora.</span><button type="button" onClick="{{ vediCalore }}" style="align-self: flex-start; border: 0; background: none; padding: 3px 0; color: #e9a084; font-size: 13px; font-weight: 700">Guarda dove si lavora →</button></div></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <h3 style="margin: 0; font-size: 14px; font-weight: 700">Le stanze più sveglie</h3>
+          <sc-for list="{{ stanzeTop }}" as="s" hint-placeholder-count="5">
+            <button type="button" onClick="{{ s.pick }}" class="uf-g" style="display: flex; flex-direction: column; gap: 5px; padding: 8px; margin: 0 -8px; border: 0; border-radius: 10px; background: transparent; color: #f3ebe0; text-align: left">
+              <span style="display: flex; justify-content: space-between; width: 100%; font-size: 13px"><span style="font-weight: 600">{{ s.titolo }}</span><span style="color: #b5a998; font-variant-numeric: tabular-nums">{{ s.sv }} su {{ s.tot }}</span></span>
+              <span style="display: block; width: 100%; height: 6px; border-radius: 9px; background: rgba(255,236,214,0.08)"><span style="display: block; height: 6px; border-radius: 9px; width: {{ s.w }}; background: #7b95ff"></span></span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isScheda }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; gap: 13px; align-items: center">
+          <canvas ref="{{ setAvatar }}" aria-hidden="true" style="flex: none; width: 58px; height: 58px; border-radius: 16px; background: {{ selFondo }}"></canvas>
+          <div style="min-width: 0; display: flex; flex-direction: column; gap: 3px">
+            <h2 style="margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.01em; overflow-wrap: anywhere">{{ sel }}</h2>
+            <span style="font-size: 13px; color: #b5a998">{{ selStanza }}</span>
+          </div>
+          <span style="margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(255,236,214,0.07)"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{ selColore }}"></span>{{ selStato }}</span>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #d9cfc2">{{ selDescr }}</p>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; justify-content: space-between; font-size: 12px"><span style="font-weight: 700">Attività · ultimi 30 giorni</span><span style="color: #b5a998">{{ selAttTesto }}</span></div>
+          <div role="img" aria-label="{{ selAttTesto }}" style="display: flex; gap: 3px">
+            <sc-for list="{{ selAtt }}" as="a" hint-placeholder-count="30"><span title="{{ a.t }}" style="flex: 1; height: 21px; border-radius: 4px; background: {{ a.c }}"></span></sc-for>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <div style="flex: 1; padding: 10px 13px; border-radius: 13px; background: rgba(0,0,0,0.22)"><div style="font-size: 11px; color: #9d9282">Esiti scritti</div><div style="font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums">{{ selEsiti }}</div></div>
+          <div style="flex: 1.618; min-width: 0; padding: 10px 13px; border-radius: 13px; background: rgba(0,0,0,0.22)"><div style="font-size: 11px; color: #9d9282">Ultima mossa</div><div style="font-size: 14px; font-weight: 700; margin-top: 3px">{{ selQuando }}</div><div title="{{ selCosa }}" style="font-size: 12px; color: #b5a998; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ selCosa }}</div></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <h3 style="margin: 0; font-size: 13px; font-weight: 700">Cosa sa fare</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 5px"><sc-for list="{{ selSa }}" as="x" hint-placeholder-count="4"><span style="font-size: 12px; line-height: 1.35; padding: 5px 10px; border-radius: 8px; background: rgba(255,236,214,0.07); color: #e6dccf">{{ x.t }}</span></sc-for></div>
+        </div>
+        <sc-if value="{{ haColleghi }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <h3 style="margin: 0; font-size: 13px; font-weight: 700">Passa il lavoro a <span style="font-weight: 500; color: #9d9282">· i fili sulla pianta</span></h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 5px"><sc-for list="{{ selColleghi }}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{ c.pick }}" class="uf-g" style="min-height: 32px; padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(233,160,132,0.4); background: transparent; color: #f3ebe0; font-size: 12px; text-align: left"><span style="color: #b5a998">{{ c.per }} →</span> <strong>{{ c.nome }}</strong></button></sc-for></div>
+          </div>
+        </sc-if>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid rgba(255,236,214,0.08)">
+          <h3 style="margin: 0; font-size: 15px; font-weight: 700">Dai un compito a {{ sel }}</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 5px"><sc-for list="{{ selPronti }}" as="p" hint-placeholder-count="2"><button type="button" onClick="{{ p.pick }}" class="uf-g" style="min-height: 32px; padding: 5px 10px; border-radius: 8px; border: 1px dashed rgba(255,236,214,0.25); background: transparent; color: #e6dccf; font-size: 12px; text-align: left">+ {{ p.t }}</button></sc-for></div>
+          <textarea value="{{ compito }}" onInput="{{ setCompito }}" rows="3" aria-label="Il compito" placeholder="Scrivi cosa deve fare…" style="box-sizing: border-box; width: 100%; resize: vertical; border-radius: 13px; padding: 10px 13px; font-size: 14px; color: #f3ebe0; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,236,214,0.12); outline: none"></textarea>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+            <button type="button" onClick="{{ affida }}" class="uf-p" style="height: 42px; padding: 0 21px; border-radius: 12px; border: 0; background: #b35e44; color: #fff; font-size: 14px; font-weight: 700">Affida</button>
+            <span style="font-size: 12px; color: #9d9282; line-height: 1.4">{{ selModello }}</span>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isChat }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 13px">
+        <div style="align-self: flex-end; max-width: 85%; padding: 10px 13px; border-radius: 16px 16px 4px 16px; background: #5b3326; font-size: 14px">Fai un giro e dimmi cosa resta da fare</div>
+        <div style="max-width: 92%; padding: 10px 13px; border-radius: 16px 16px 16px 4px; background: rgba(255,236,214,0.07); font-size: 14px; line-height: 1.5"><div style="font-size: 12px; font-weight: 700; margin-bottom: 3px">AD <span style="font-weight: 500; color: #3cc0b0">· ci sta lavorando</span></div>La risposta arriva qui. Intanto sulla pianta vedi l'AD che si alza e va alla scrivania di chi la prepara.</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 5px"><span style="font-size: 12px; padding: 5px 10px; border-radius: 8px; border: 1px dashed rgba(255,236,214,0.25)">+ cosa devo decidere oggi?</span><span style="font-size: 12px; padding: 5px 10px; border-radius: 8px; border: 1px dashed rgba(255,236,214,0.25)">+ i numeri della settimana</span></div>
+        <textarea rows="3" aria-label="La tua richiesta alla squadra" placeholder="Chiedi alla squadra: lo prende chi lo sa fare" style="box-sizing: border-box; width: 100%; resize: vertical; border-radius: 13px; padding: 10px 13px; font-size: 14px; color: #f3ebe0; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,236,214,0.12)"></textarea>
+        <div style="display: flex; gap: 8px; align-items: center"><button type="button" class="uf-p" style="height: 42px; padding: 0 21px; border-radius: 12px; border: 0; background: #b35e44; color: #fff; font-size: 14px; font-weight: 700">Manda</button><span style="font-size: 12px; color: #9d9282">Le chat archiviate restano qui sotto</span></div>
+      </div>
+    </sc-if>
+    </div>
+  </aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+//__CODE__
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { sel: null, tab: 'punto', query: '', cmdOpen: false, cmdIdx: 0, heat: false, cielo: null, filtro: null, zoom: null, evIdx: -1, play: false, hover: null, compito: '', avvisi: true, extra: {}, toast: '', prova: {}, provaAperta: false, wk: null, codaPiu: 0 };
+    this.cv = null; this.fermo = null; this.chiave = ''; this.walkers = []; this.camA = null; this.camB = null; this.camT = 0; this.cam = null; this.t0 = performance.now(); this.ultimo = 0; this.vis = true;
+  }
+  t() { return (performance.now() - this.t0) / 1000; }
+  componentDidMount() {
+    var me = this;
+    if (window.IntersectionObserver) this.io = new IntersectionObserver(function (e) { me.vis = e[0].isIntersecting; });
+    if (this.io && this.cv) this.io.observe(this.cv);
+    var ciclo = function (ora) { me.raf = requestAnimationFrame(ciclo); if (!me.vis || document.visibilityState !== 'visible') return; var muove = me.walkers.length || (me.camB && ora - me.camT < 600); if (muove || ora - me.ultimo >= 111) { me.ultimo = ora; me.disegna(); } };
+    this.raf = requestAnimationFrame(ciclo);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); clearTimeout(this.playT); clearTimeout(this.toastT); if (this.io) this.io.disconnect(); }
+  componentDidUpdate() { this.disegna(); this.disegnaAvatar(); }
+  opzioni() {
+    var s = this.state, m = null;
+    if (s.query.trim().length >= 2 && !/:/.test(s.query)) { var r = trovaVero(s.query); if (r.length) { m = {}; r.forEach(function (x) { m[x.nome] = true; }); } }
+    var via = {}; this.walkers.forEach(function (w) { via[w.nm] = true; });
+    var P = s.sel ? UFF.P[s.sel] : null;
+    var posto = {}, pv = this.postoVero(); for (var k in pv) posto[k] = pv[k]; for (var k2 in s.prova) posto[k2] = s.prova[k2];
+    return { sel: s.sel, colleghi: P ? P.ri.slice(0, 3).map(function (x) { return x[1]; }) : [], match: m, filtro: s.filtro, heat: s.heat, cielo: s.cielo || luce(oraPiacenza()), zoom: s.zoom, hover: s.hover, extra: s.extra, via: via, walkers: this.walkers, posto: posto, wk: s.wk, codaPiu: s.codaPiu };
+  }
+  // dove sono le persone per una cosa vera: caffè = ha consegnato nell'ultima ora; sala = si passano un lavoro nell'ultima ora;
+  // ingresso = il primo lavoro della sua vita, nelle ultime 24 ore. Si ricalcola una volta al minuto.
+  postoVero() {
+    var ora = Date.now(); if (this._pv && ora - this._pvT < 60000) return this._pv; var pv = {}, h1 = 3600000;
+    UFF.E.forEach(function (e) { var t = Date.parse(e[0]); if (!(ora - t < h1) || !UFF.D.p[e[1]]) return; if (e[2] && UFF.D.p[e[2]] && e[2] !== e[1]) { pv[e[1]] = 'R'; pv[e[2]] = 'R'; } else if (e[4] === 'consegna') pv[e[1]] = 'K'; });
+    Object.keys(UFF.P).forEach(function (n) { var p = UFF.P[n]; if (p.es === 1 && p.q && ora - Date.parse(p.q) < 24 * h1 && UFF.D.p[n] && !pv[n]) pv[n] = 'I'; });
+    this._pvT = ora; return (this._pv = pv);
+  }
+  prova(k) {
+    var me = this, s = this.state, dopo = function (nm, v) { return function () { var x = {}; for (var q in me.state.prova) x[q] = me.state.prova[q]; x[nm] = v; me.setState({ prova: x }); }; };
+    var quanti = function (v) { var o = me.opzioni(); return chiAlPosto(UFF.D, o, v).length; };
+    this.setState({ provaAperta: false, zoom: null });
+    if (k === 'A') { this.cammina('seo', '__nicola', true, function () { var x = {}; for (var q in me.state.extra) x[q] = me.state.extra[q]; x.seo = 'A'; me.setState({ extra: x }); }, true); this.avvisa('Prova: seo ha una domanda per te e si siede fuori dalla tua porta. Niente di vero.'); }
+    else if (k === 'K') { this.cammina('content-social', '__K', true, dopo('content-social', 'K'), true, quanti('K')); this.avvisa('Prova: content-social consegna un lavoro e va a prendersi un caffè in piazza. Niente di vero.'); }
+    else if (k === 'R') { this.cammina('analista', '__R', false, dopo('analista', 'R'), true, quanti('R')); this.cammina('finanza', '__R', true, dopo('finanza', 'R'), true, quanti('R') + 1); this.avvisa('Prova: analista passa un lavoro a finanza. Si vedono in sala Farnese. Niente di vero.'); }
+    else if (k === 'T') { this.cammina('vendite', '__T', true, dopo('vendite', 'T'), true, quanti('T')); this.avvisa('Prova: vendite ha pronto un messaggio per un negozio e aspetta il tuo sì in cabina. Niente di vero.'); }
+    else if (k === 'X') { this.setState({ wk: false, zoom: UFF.D.r.filter(function (r) { return r[1] === 'x'; })[0] }); this.avvisa('Prova: la macchina si ferma. Le lucine diventano rosse. Niente di vero.'); }
+    else { this.walkers = []; this.setState({ prova: {}, extra: {}, wk: null, codaPiu: 0 }); this.avvisa('Tutto com\'era: solo i dati veri.'); }
+  }
+  camera(cw, ch) {
+    var dove = this.state.zoom ? camStanza(UFF.D, this.state.zoom, cw, ch) : camTutta(UFF.D, cw, ch);
+    if (!this.camB || this.camB.k !== dove.k || this.camB.ox !== dove.ox || this.camB.oy !== dove.oy) { this.camA = this.cam || dove; this.camB = dove; this.camT = performance.now(); }
+    this.cam = camMix(this.camA, this.camB, (performance.now() - this.camT) / 555);
+    return this.cam;
+  }
+  disegna() {
+    var cv = this.cv; if (!cv || !cv.parentNode) return;
+    var cw = cv.parentNode.clientWidth, ch = cv.parentNode.clientHeight; if (!cw || !ch) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(cw * dpr), H = Math.round(ch * dpr);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    var t = this.t(); this.walkers = this.walkers.filter(function (w) { return t - w.t0 < (w.resta ? lungh(w.pts) / w.v + 0.05 : 2 * lungh(w.pts) / w.v + 0.9); });
+    var o = this.opzioni(), cam = this.camera(cw, ch);
+    var chiave = [W, H, cam.k.toFixed(3), cam.ox.toFixed(1), cam.oy.toFixed(1), o.cielo, o.heat, o.filtro, o.match ? Object.keys(o.match).join() : '', Object.keys(o.via).join(), JSON.stringify(o.extra), o.zoom ? o.zoom[0] : '', o.wk, o.codaPiu, JSON.stringify(o.posto)].join('|');
+    if (!this.fermo) this.fermo = document.createElement('canvas');
+    if (chiave !== this.chiave) { this.fermo.width = W; this.fermo.height = H; disegnaFermo(this.fermo, UFF.D, o, cam, dpr); this.chiave = chiave; }
+    var g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.drawImage(this.fermo, 0, 0);
+    disegnaVivo(g, UFF.D, o, cam, dpr, t);
+  }
+  disegnaAvatar() {
+    var c = this.av; if (!c || !this.state.sel) return; var dpr = Math.min(window.devicePixelRatio || 1, 2); c.width = 58 * dpr; c.height = 58 * dpr;
+    var g = c.getContext('2d'); g.setTransform(dpr * 22, 0, 0, dpr * 22, dpr * 29, dpr * 50); disegnaInPiedi(g, this.state.sel, 0, 0, 0, false, 0);
+  }
+  cammina(nm, verso, foglio, poi, resta, idx) {
+    var pts = strada(UFF.D, nm, verso, idx); if (!pts) { if (poi) poi(); return 0; }
+    var w = { nm: nm, pts: pts, t0: this.t(), v: 22, foglio: foglio, resta: !!resta }; this.walkers = this.walkers.filter(function (x) { return x.nm !== nm; }).concat([w]);
+    var dur = lungh(pts) / w.v; if (poi) setTimeout(poi, dur * 1000);
+    this.setState({ passi: this.walkers.length + ':' + w.t0 }); return 2 * dur + 0.9;
+  }
+  versoDi(e) { if (e[4] === 'chiede' && e[2] === 'nicola') return '__nicola'; if (e[2] && UFF.D.p[e[2]] && e[2] !== e[1]) return e[2]; if (e[4] === 'consegna') return '__archivio'; return null; }
+  vaiEvento(i, poi) {
+    var e = UFF.E[i]; if (!e) return; this.setState({ evIdx: i, sel: UFF.D.p[e[1]] ? e[1] : this.state.sel, zoom: null });
+    var v = this.versoDi(e), d = v && UFF.D.p[e[1]] ? this.cammina(e[1], v, e[4] === 'consegna') : 0;
+    if (poi) { clearTimeout(this.playT); this.playT = setTimeout(poi, Math.max(1.8, d) * 1000 + 333); }
+  }
+  avvisa(testo) { var me = this; clearTimeout(this.toastT); this.setState({ toast: testo }); this.toastT = setTimeout(function () { me.setState({ toast: '' }); }, 5550); }
+  affidaA(nm, testo) {
+    var me = this; if (!UFF.D.p[nm]) return; me.setState({ sel: nm, tab: 'scheda', compito: '', zoom: null });
+    me.avvisa('Compito per ' + nm + (testo ? ': «' + testo.slice(0, 60) + '»' : '') + '. L\'AD glielo porta. (Anteprima: niente è partito davvero.)');
+    me.cammina('AD', nm, true, function () { var x = {}; for (var k in me.state.extra) x[k] = me.state.extra[k]; x[nm] = 'L'; me.setState({ extra: x }); });
+  }
+  vociCmd() {
+    var me = this, q = this.state.query.trim(), voci = [], ql = q.toLowerCase();
+    var m = q.match(/^(?:dai a |affida a |chiedi a )?([a-zA-Z0-9-]+)\s*:\s*(.+)$/);
+    if (m && UFF.P[m[1]]) voci.push({ testa: 'Affida', titolo: 'Affida a ' + m[1], sub: '«' + m[2] + '»', ic: '→', c: '#f4c25b', tag: 'Invio', fai: function () { me.affidaA(m[1], m[2]); } });
+    if (q.length >= 2 && !m) trovaVero(q).forEach(function (r, i) { voci.push({ testa: i === 0 ? 'Chi lo sa fare' : '', titolo: r.nome, sub: r.perche, ic: r.nome.charAt(0).toUpperCase(), c: COL[statoDi(r.nome)], tag: r.stanza, fai: function () { me.setState({ sel: r.nome, tab: 'scheda', query: '', zoom: null }); } }); });
+    if (q.length >= 2) {
+      var st = UFF.D.r.filter(function (r) { return r[0].toLowerCase().indexOf(ql) >= 0; }).slice(0, 2);
+      st.forEach(function (r, i) { voci.push({ testa: i === 0 ? 'Stanze' : '', titolo: r[0], sub: contaStanza(r, me.state) + ' svegli su ' + r[8].length + ' · entra nella stanza', ic: '▢', c: '#b5a998', tag: '', fai: function () { me.setState({ zoom: r, query: '' }); } }); });
+    }
+    var az = [{ k: 'rivedi mosse replay', titolo: 'Rivedi le ultime 21 mosse', sub: 'gli omini camminano dove sono andati davvero', ic: '▶', fai: function () { me.avviaPlay(); } },
+      { k: 'mai usati fermi', titolo: 'Mostra i 58 mai usati', sub: 'sbiaditi, nel tratteggio', ic: '○', fai: function () { me.setState({ filtro: 'M', query: '' }); } },
+      { k: 'dove calore lavora', titolo: 'Dove si lavora', sub: 'le stanze calde e quelle fredde', ic: '≈', fai: function () { me.setState({ heat: !me.state.heat, query: '' }); } },
+      { k: 'giro ad cosa resta', titolo: 'Chiedi all\'AD un giro', sub: '«fai un giro e dimmi cosa resta da fare»', ic: 'A', fai: function () { me.affidaA('AD', 'fai un giro e dimmi cosa resta da fare'); } }];
+    var azv = az.filter(function (a) { return !q || a.k.indexOf(ql.slice(0, 4)) >= 0 || a.titolo.toLowerCase().indexOf(ql) >= 0; });
+    if (!q || !voci.length) azv.forEach(function (a, i) { voci.push({ testa: i === 0 ? 'Azioni' : '', titolo: a.titolo, sub: a.sub, ic: a.ic, c: '#e9a084', tag: '', fai: a.fai }); });
+    return voci.slice(0, 8);
+  }
+  avviaPlay() {
+    var me = this; if (this.state.play) { clearTimeout(this.playT); this.setState({ play: false }); return; }
+    this.setState({ play: true, query: '' });
+    var passo = function (i) { if (i >= UFF.E.length || !me.state.play) { me.setState({ play: false }); return; } me.vaiEvento(i, function () { passo(i + 1); }); };
+    setTimeout(function () { passo(me.state.evIdx >= 0 && me.state.evIdx < UFF.E.length - 1 ? me.state.evIdx + 1 : 0); }, 30);
+  }
+  renderVals() {
+    var me = this, s = this.state, o = this.opzioni();
+    var conti = { L: 0, A: 0, C: 0, E: 0, S: 0, D: 0, M: 0 }; Object.keys(UFF.S).forEach(function (n) { conti[statoDi(n, s)]++; });
+    var tot = Object.keys(UFF.S).length, acc = 0, parti = [];
+    ['L', 'A', 'C', 'E', 'S', 'D', 'M'].forEach(function (k) { if (!conti[k]) return; var a = acc / tot * 100, b = (acc + conti[k]) / tot * 100; acc += conti[k]; var col = k === 'M' ? '#5a534b' : COL[k]; if (s.filtro && s.filtro !== k) col = '#3a332d'; parti.push(col + ' ' + a.toFixed(2) + '% ' + b.toFixed(2) + '%'); });
+    var pick = function (k) { return function () { me.setState({ filtro: s.filtro === k ? null : k, query: '' }); }; };
+    var legenda = ['S', 'D', 'M', 'L'].filter(function (k) { return conti[k] || k !== 'L'; }).map(function (k) { return { label: NOME_ST[k], n: conti[k], c: k === 'M' ? '#7a7166' : COL[k], on: s.filtro === k, bg: s.filtro === k ? 'rgba(233,160,132,0.16)' : 'transparent', pick: pick(k) }; });
+    var maxB = Math.max.apply(null, UFF.B), totB = UFF.B.reduce(function (a, b) { return a + b; }, 0), iMax = UFF.B.indexOf(maxB), sett = UFF.B.slice(-7).reduce(function (a, b) { return a + b; }, 0), prima = UFF.B.slice(-14, -7).reduce(function (a, b) { return a + b; }, 0);
+    var battito = UFF.B.map(function (v, i) { return { h: Math.round(v / maxB * 100) + '%', c: i >= 53 ? '#e9a084' : 'rgba(123,149,255,0.75)', t: giornoBreve(UFF.G[i]) + ': ' + v + ' esiti' }; });
+    var stanzeTop = UFF.D.r.filter(function (r) { return r[1] === 's'; }).map(function (r) { var sv = contaStanza(r, s); return { titolo: r[0], sv: sv, tot: r[8].length, w: Math.round(sv / r[8].length * 100) + '%', pick: function () { me.setState({ zoom: r }); } }; }).sort(function (a, b) { return b.sv - a.sv || b.sv / b.tot - a.sv / a.tot; }).slice(0, 5);
+    var gm = {}; UFF.E.forEach(function (e, i) { var g = e[0].slice(0, 10), gi = UFF.G.indexOf(g); if (gi < 0) return; if (!gm[g]) gm[g] = { gi: gi, n: 0, primo: i }; gm[g].n++; });
+    var giorniMosse = Object.keys(gm).map(function (g) { var x = gm[g], on = s.evIdx >= 0 && UFF.E[s.evIdx][0].slice(0, 10) === g; return { left: (x.gi / 59 * 100).toFixed(2) + '%', n: x.n, c: on ? '#f4c25b' : '#e9a084', titolo: giornoBreve(g) + ': ' + x.n + (x.n > 1 ? ' mosse' : ' mossa'), pick: function () { me.vaiEvento(x.primo); } }; });
+    var e = UFF.E[s.evIdx];
+    var tab = function (id, label) { var on = s.tab === id; return { label: label, on: on, bg: on ? '#3a302a' : 'transparent', fg: on ? '#fff6ea' : '#b5a998', pick: function () { me.setState({ tab: id }); } }; };
+    var P = s.sel ? (UFF.P[s.sel] || UFF.P.AD) : UFF.P.AD, c = s.sel ? statoDi(s.sel, s) : 'S', H = (UFF.H[s.sel] || []).slice(-30), nAtt = H.reduce(function (a, b) { return a + b; }, 0);
+    var att = []; for (var i = 0; i < 30; i++) { var v = H[i] || 0; att.push({ c: v === 0 ? 'rgba(255,236,214,0.06)' : v === 1 ? 'rgba(233,160,132,0.45)' : v === 2 ? 'rgba(233,160,132,0.7)' : '#e9a084', t: giornoBreve(UFF.G[30 + i]) + ': ' + v }); }
+    var voci = s.cmdOpen ? this.vociCmd() : [];
+    return {
+      cieloTesto: o.cielo === 'notte' ? 'a Piacenza è notte' : o.cielo === 'tramonto' ? 'a Piacenza è il tramonto' : 'a Piacenza è giorno',
+      cieloBottone: s.cielo ? (s.cielo === 'notte' ? 'Notte' : 'Giorno') : 'Luce vera', toggleCielo: function () { me.setState({ cielo: o.cielo === 'notte' ? 'giorno' : 'notte' }); },
+      query: s.query, cmdBordo: s.cmdOpen ? 'rgba(233,160,132,0.55)' : 'rgba(255,236,214,0.1)', cmdAperto: s.cmdOpen && voci.length > 0,
+      setQuery: function (ev) { me.setState({ query: ev.target.value, cmdOpen: true, cmdIdx: 0, filtro: null }); },
+      apriCmd: function () { me.setState({ cmdOpen: true }); }, chiudiCmdDopo: function () { setTimeout(function () { me.setState({ cmdOpen: false }); }, 111); },
+      tastoCmd: function (ev) { var vv = me.vociCmd(); if (ev.key === 'ArrowDown') { ev.preventDefault(); me.setState({ cmdIdx: Math.min(vv.length - 1, me.state.cmdIdx + 1) }); } else if (ev.key === 'ArrowUp') { ev.preventDefault(); me.setState({ cmdIdx: Math.max(0, me.state.cmdIdx - 1) }); } else if (ev.key === 'Enter' && vv[me.state.cmdIdx]) { ev.preventDefault(); vv[me.state.cmdIdx].fai(); me.setState({ cmdOpen: false }); } else if (ev.key === 'Escape') { me.setState({ cmdOpen: false, query: '' }); } },
+      cmdVoci: voci.map(function (v, i) { return { testa: v.testa, titolo: v.titolo, sub: v.sub, ic: v.ic, c: v.c, tag: v.tag, on: i === s.cmdIdx, bg: i === s.cmdIdx ? 'rgba(255,236,214,0.08)' : 'transparent', pick: function (ev) { ev.preventDefault(); v.fai(); me.setState({ cmdOpen: false }); } }; }),
+      heat: s.heat, toggleHeat: function () { me.setState({ heat: !s.heat }); }, heatBg: s.heat ? 'rgba(240,176,79,0.18)' : 'rgba(255,236,214,0.04)', heatFg: s.heat ? '#f4c25b' : '#f3ebe0',
+      avvisi: s.avvisi, toggleAvvisi: function () { me.setState({ avvisi: !s.avvisi }); }, avvisiBg: s.avvisi ? 'rgba(233,160,132,0.16)' : 'rgba(255,236,214,0.04)', avvisiFg: s.avvisi ? '#ffc2a8' : '#b5a998', avvisiTesto: s.avvisi ? 'Ti avviso' : 'Avvisi spenti',
+      setCv: function (el) { if (el && el !== me.cv) { me.cv = el; if (me.io) me.io.observe(el); me.disegna(); } },
+      setAvatar: function (el) { if (el && el !== me.av) { me.av = el; me.disegnaAvatar(); } },
+      cursore: s.hover ? 'pointer' : 'default',
+      clickMap: function (ev) { var rc = ev.currentTarget.getBoundingClientRect(), h = me.cam && chiSotto(UFF.D, me.cam, ev.clientX - rc.left, ev.clientY - rc.top); if (!h) { if (me.state.zoom) me.setState({ zoom: null }); return; } if (h.tipo === 'p') me.setState({ sel: h.nome, tab: 'scheda' }); else if (!me.state.zoom || me.state.zoom[0] !== h.r[0]) me.setState({ zoom: h.r }); else me.setState({ zoom: null }); },
+      moveMap: function (ev) { var rc = ev.currentTarget.getBoundingClientRect(), h = me.cam && chiSotto(UFF.D, me.cam, ev.clientX - rc.left, ev.clientY - rc.top), n = h && h.tipo === 'p' ? h.nome : null; if (n !== me.state.hover) me.setState({ hover: n }); },
+      leaveMap: function () { me.setState({ hover: null }); },
+      zoomato: !!s.zoom, zoomNome: s.zoom ? (s.zoom[1] === 'x' ? s.zoom[0] + ' · ' + MACCHINA_TESTO[statoMacchina(o)] : s.zoom[0]) : '', esciZoom: function () { me.setState({ zoom: null }); },
+      filtroAttivo: !!s.filtro, filtroNome: s.filtro ? NOME_ST[s.filtro].toLowerCase() + ' (' + conti[s.filtro] + ')' : '', togliFiltro: function () { me.setState({ filtro: null }); },
+      haToast: !!s.toast, toast: s.toast,
+      ariaPianta: 'La pianta dell\'ufficio: ' + Object.keys(UFF.D.p).length + ' senior in ' + UFF.D.r.filter(function (r) { return r[1] === 's'; }).length + ' quartieri, con le stanze di vetro lungo la strada e la piazza al centro. Tocca una stanza per entrarci, un senior per la sua scheda.',
+      provaAperta: s.provaAperta, toggleProva: function () { me.setState({ provaAperta: !s.provaAperta }); },
+      vociProva: [['A', 'Uno ti aspetta', 'seo si siede fuori dalla tua porta'], ['K', 'Uno consegna', 'content-social va al caffè in piazza'], ['R', 'Due si passano un lavoro', 'analista e finanza in sala Farnese'], ['T', 'Un messaggio per fuori', 'vendite aspetta il tuo sì in cabina'], ['X', 'Si ferma la macchina', 'le lucine del server diventano rosse'], ['0', 'Rimetti com\'era', 'solo i dati veri']].map(function (v) { return { titolo: v[1], sub: v[2], pick: function () { me.prova(v[0]); } }; }),
+      luoghi: (function () {
+        var cnt = { K: 0, R: 0, T: 0, I: 0 }; ['K', 'R', 'T', 'I'].forEach(function (k) { cnt[k] = chiAlPosto(UFF.D, o, k).length; });
+        var stM = statoMacchina(o), cod = (UFF.coda.in_attesa || 0) + (s.codaPiu || 0), zr = function (t) { return function () { me.setState({ zoom: UFF.D.r.filter(function (r) { return r[1] === t || r[0] === t; })[0] || null }); }; };
+        var riga = function (titolo, sub, n, c, pick) { return { titolo: titolo, sub: sub, n: n, c: c, fg: n ? '#fff6ea' : '#7d7368', pick: pick }; };
+        return [riga('Fuori dalla tua porta', 'aspetta una tua risposta', conti.A, COL.A, zr('n')),
+          riga('Al caffè, in piazza', 'ha consegnato un lavoro nell\'ultima ora', cnt.K, '#6cc17a', zr('z')),
+          riga('In sala riunioni', 'due senior si passano un lavoro', cnt.R, '#7b95ff', zr('Sala Farnese')),
+          riga('In cabina', 'messaggio pronto per una persona vera, aspetta il tuo sì. Il dato è da collegare', cnt.T, '#e9a084', zr('p')),
+          riga('All\'ingresso', 'è al suo primo lavoro in assoluto', cnt.I, '#f2c14e', function () { var lb = UFF.D.lobby; me.setState({ zoom: ['Ingresso', 'i', lb[0], lb[1], lb[2], lb[3], 0, 0, [], 0] }); }),
+          riga('Archivio', 'un foglio sul tavolo per ogni lavoro in coda', cod, '#d9cdb8', zr('v')),
+          riga('La macchina', MACCHINA_TESTO[stM], stM === 'ok' ? 'gira' : stM === 'ferma' ? 'ferma' : '?', MACCHINA[stM], zr('x'))];
+      })(),
+      playTesto: s.play ? '❚❚ Pausa' : '▶ Rivedi le mosse', playPausa: function () { me.avviaPlay(); },
+      evPrima: function () { me.vaiEvento(Math.max(0, (s.evIdx < 0 ? UFF.E.length : s.evIdx) - 1)); }, evDopo: function () { me.vaiEvento(Math.min(UFF.E.length - 1, s.evIdx + 1)); },
+      battitoDock: UFF.B.map(function (v) { return { h: Math.round(v / maxB * 100) + '%' }; }), giorniMosse: giorniMosse,
+      evTesto: e ? 'Mossa ' + (s.evIdx + 1) + ' di ' + UFF.E.length + ' · ' + quando(e[0]) + ' — ' + e[1] + (e[2] ? ' → ' + e[2] : '') + ': ' + e[3] : 'Le ultime 21 mosse vere, dal registro e dal cartellino. Premi Rivedi: chi ha fatto la mossa si alza e cammina dove è andato davvero.',
+      tabs: [tab('punto', 'Il punto'), tab('scheda', s.sel ? 'Scheda' : 'Scheda'), tab('chat', 'Chat')],
+      isPunto: s.tab === 'punto', isScheda: s.tab === 'scheda', isChat: s.tab === 'chat',
+      donut: 'conic-gradient(' + parti.join(',') + ')', legenda: legenda,
+      battito: battito, battitoTot: totB, battitoAria: totB + ' esiti in 60 giorni, il giorno più pieno ' + giornoBreve(UFF.G[iMax]) + ' con ' + maxB,
+      battitoNota: 'Il giorno più pieno: ' + giornoBreve(UFF.G[iMax]) + ', con ' + maxB + ' esiti. Ultimi 7 giorni: ' + sett + ', contro ' + prima + ' dei 7 prima. Sono gli esiti scritti nei quaderni dei senior.',
+      vediMai: function () { me.setState({ filtro: 'M', heat: false }); }, vediCalore: function () { me.setState({ heat: true, filtro: null }); },
+      stanzeTop: stanzeTop,
+      sel: s.sel || 'AD', selStanza: P.st, selDescr: P.de.replace(/^Usa per /, 'Si occupa di ').slice(0, 200), selFondo: 'rgba(255,236,214,0.07)',
+      selStato: NOME_ST[c], selColore: COL[c], selEsiti: P.es == null ? '—' : P.es, selQuando: P.q ? quando(P.q) : 'mai', selCosa: P.c || 'nessuna traccia',
+      selAtt: att, selAttTesto: nAtt ? nAtt + ' esiti in 30 giorni' : 'nessun esito in 30 giorni',
+      selSa: P.sa.slice(0, 4).map(function (t) { return { t: t.length > 60 ? t.slice(0, 59) + '…' : t }; }),
+      haColleghi: P.ri.length > 0, selColleghi: P.ri.slice(0, 3).map(function (x) { return { nome: x[1], per: x[0].length > 26 ? x[0].slice(0, 25) + '…' : x[0], pick: function () { me.setState({ sel: x[1] }); } }; }),
+      selPronti: P.re.slice(0, 3).map(function (t) { return { t: t, pick: function () { me.setState({ compito: t.charAt(0).toUpperCase() + t.slice(1) }); } }; }),
+      compito: s.compito, setCompito: function (ev) { me.setState({ compito: ev.target.value }); },
+      affida: function () { me.affidaA(s.sel || 'AD', s.compito); },
+      selModello: P.mo === 'sonnet' ? 'Modello economico: veloce, costa meno. In anteprima non parte niente.' : P.mo === 'opus' ? 'Modello forte: ragiona di più. In anteprima non parte niente.' : 'In anteprima non parte niente.'
+    };
+  }
+}
+</script>
+</body>
+</html>

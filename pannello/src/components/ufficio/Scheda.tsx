@@ -1,0 +1,164 @@
+"use client";
+
+/**
+ * LA SCHEDA DEL SENIOR — la colonna accanto alla pianta quando scegli qualcuno (anteprima del 9/12/2026).
+ *
+ * Avatar, stato, stanza, descrizione, la striscia dei 30 giorni, l'ultima mossa, «Cosa sa fare»,
+ * «Passa il lavoro a» (i fili sulla pianta) e «Dai un compito a», che riceve dal guscio la casella vera
+ * della coda (/api/ufficio/compito): qui c'è solo il disegno, la logica dell'invio resta una sola.
+ * Niente numeri inventati: se la striscia dei 30 giorni non arriva dai dati, lo dice.
+ */
+import { useEffect, useRef, type ReactNode } from "react";
+import { COL, NOME_ST } from "./disegno/base";
+import { disegnaInPiedi } from "./disegno/persone";
+import type { Lettera, ProfiloCorto } from "@/lib/ufficio/dal-vivo";
+
+const MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
+export function giornoBreve(g: string): string {
+  const p = g.split("-");
+  return `${Number(p[2])} ${MESI[Number(p[1]) - 1] ?? ""}`;
+}
+export function quando(iso: string | null | undefined): string {
+  if (!iso) return "mai";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "mai";
+  const p = d
+    .toLocaleString("en-GB", { timeZone: "Europe/Rome", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })
+    .replace(",", "")
+    .split(/[ /:]+/);
+  return `${Number(p[0])} ${MESI[Number(p[1]) - 1]} · ${p[2]}:${p[3]}`;
+}
+
+/** L'omino del senior, in piedi, nello stesso disegno della pianta. */
+export function Avatar({ nome, lato = 58 }: { nome: string; lato?: number }) {
+  const ref = useRef<HTMLCanvasElement | null>(null);
+  useEffect(() => {
+    const c = ref.current;
+    const g = c?.getContext("2d");
+    if (!c || !g) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    c.width = lato * dpr;
+    c.height = lato * dpr;
+    const k = (lato / 58) * 22;
+    g.setTransform(dpr * k, 0, 0, dpr * k, (dpr * lato) / 2, dpr * lato * (50 / 58));
+    disegnaInPiedi(g, nome, 0, 0, 0, false, 0);
+  }, [nome, lato]);
+  return <canvas ref={ref} aria-hidden="true" className="flex-none rounded-[16px]" style={{ width: lato, height: lato, background: "rgba(255,236,214,0.07)" }} />;
+}
+
+type Props = {
+  nome: string;
+  profilo: ProfiloCorto | null;
+  lettera: Lettera;
+  /** Esiti per giorno di questo senior, dal più vecchio a oggi. Vuoto = il dato non arriva. */
+  serie: number[];
+  giorni: string[];
+  /** Il lavoro che sta facendo davvero adesso (camminata o posto speciale), se c'è. */
+  dove: string | null;
+  onCollega: (nome: string) => void;
+  onChiudi: () => void;
+  compito: ReactNode;
+  /** Il posto per la scrivania del senior e i lavori che ha trovato da solo (#1267). */
+  scrivania?: ReactNode;
+  elenco?: ReactNode;
+};
+
+const CELLA = ["rgba(255,236,214,0.06)", "rgba(233,160,132,0.45)", "rgba(233,160,132,0.7)", "#e9a084"];
+
+export default function Scheda({ nome, profilo, lettera, serie, giorni, dove, onCollega, onChiudi, compito, scrivania, elenco }: Props) {
+  const P = profilo;
+  const H = serie.slice(-30);
+  const G = giorni.slice(-30);
+  const nAtt = H.reduce((a, b) => a + b, 0);
+  const testoAtt = !H.length ? "dato da collegare" : nAtt ? `${nAtt} esiti in 30 giorni` : "nessun esito in 30 giorni";
+  return (
+    <div className="flex flex-col gap-[16px]" aria-label={`La scheda di ${nome}`}>
+      <div className="flex items-center gap-[13px]">
+        <Avatar nome={nome} />
+        <div className="flex min-w-0 flex-col gap-[3px]">
+          <h2 className="m-0 text-[21px] font-extrabold tracking-tight" style={{ overflowWrap: "anywhere" }}>
+            {nome}
+          </h2>
+          <span className="text-[13px] text-[#b5a998]">{P?.st ?? "—"}</span>
+        </div>
+        <span className="ml-auto inline-flex flex-none items-center gap-[6px] rounded-full px-[10px] py-[5px] text-[12px] font-semibold" style={{ background: "rgba(255,236,214,0.07)" }}>
+          <span aria-hidden className="h-[8px] w-[8px] rounded-full" style={{ background: COL[lettera] }} />
+          {NOME_ST[lettera]}
+        </span>
+      </div>
+      {dove && <p className="m-0 text-[13px] text-[#f4c25b]">Adesso: {dove}</p>}
+      <p className="m-0 text-[14px] leading-[1.55] text-[#d9cfc2]">{(P?.de || "Nessuna descrizione nel mansionario.").replace(/^Usa per /, "Si occupa di ").slice(0, 200)}</p>
+
+      <div className="flex flex-col gap-[8px]">
+        <div className="flex justify-between text-[12px]">
+          <span className="font-bold">Attività · ultimi 30 giorni</span>
+          <span className="text-[#b5a998]">{testoAtt}</span>
+        </div>
+        <div role="img" aria-label={testoAtt} className="flex gap-[3px]">
+          {Array.from({ length: 30 }, (_, i) => {
+            const v = H[i] ?? 0;
+            return <span key={i} title={G[i] ? `${giornoBreve(G[i])}: ${v}` : undefined} className="h-[21px] flex-1 rounded-[4px]" style={{ background: H.length ? CELLA[Math.min(3, v)] : "rgba(255,236,214,0.04)" }} />;
+          })}
+        </div>
+      </div>
+
+      <div className="flex gap-[8px]">
+        <div className="flex-1 rounded-[13px] px-[13px] py-[10px]" style={{ background: "rgba(0,0,0,0.22)" }}>
+          <div className="text-[11px] text-[#9d9282]">Esiti scritti</div>
+          <div className="text-[21px] font-extrabold tabular-nums">{P?.es == null ? "—" : P.es}</div>
+        </div>
+        <div className="min-w-0 rounded-[13px] px-[13px] py-[10px]" style={{ flex: 1.618, background: "rgba(0,0,0,0.22)" }}>
+          <div className="text-[11px] text-[#9d9282]">Ultima mossa</div>
+          <div className="mt-[3px] text-[14px] font-bold">{quando(P?.q)}</div>
+          <div title={P?.c || undefined} className="truncate text-[12px] text-[#b5a998]">
+            {P?.c || "nessuna traccia"}
+          </div>
+        </div>
+      </div>
+
+      {!!P?.sa.length && (
+        <div className="flex flex-col gap-[8px]">
+          <h3 className="m-0 text-[13px] font-bold">Cosa sa fare</h3>
+          <div className="flex flex-wrap gap-[5px]">
+            {P.sa.slice(0, 4).map((t) => (
+              <span key={t} className="rounded-[8px] px-[10px] py-[5px] text-[12px] leading-[1.35] text-[#e6dccf]" style={{ background: "rgba(255,236,214,0.07)" }}>
+                {t.length > 60 ? `${t.slice(0, 59)}…` : t}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {!!P?.ri.length && (
+        <div className="flex flex-col gap-[8px]">
+          <h3 className="m-0 text-[13px] font-bold">
+            Passa il lavoro a <span className="font-medium text-[#9d9282]">· i fili sulla pianta</span>
+          </h3>
+          <div className="flex flex-wrap gap-[5px]">
+            {P.ri.slice(0, 3).map(([per, a]) => (
+              <button
+                key={a + per}
+                type="button"
+                onClick={() => onCollega(a)}
+                className="uf-g min-h-[32px] rounded-[8px] border bg-transparent px-[10px] py-[5px] text-left text-[12px] text-[#f3ebe0]"
+                style={{ borderColor: "rgba(233,160,132,0.4)" }}
+              >
+                <span className="text-[#b5a998]">{per.length > 26 ? `${per.slice(0, 25)}…` : per} →</span> <strong>{a}</strong>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="flex flex-col gap-[8px] border-t pt-[16px]" style={{ borderColor: "rgba(255,236,214,0.08)" }}>
+        {compito}
+        {P?.mo && <span className="text-[12px] leading-[1.4] text-[#9d9282]">{P.mo === "opus" ? "Modello forte: ragiona di più, costa di più." : P.mo === "sonnet" ? "Modello economico: veloce, costa meno." : ""}</span>}
+      </div>
+      {scrivania}
+      {elenco}
+      <button type="button" onClick={onChiudi} className="self-start border-0 bg-transparent p-0 text-[13px] font-bold text-[#e9a084]">
+        ← Torna al punto
+      </button>
+    </div>
+  );
+}
