@@ -14678,6 +14678,16 @@
   "sostituisci": "|| globale(PRIMO_MESE_GRATIS).test(p)) return 'abbonamento';",
   "test": "cervello/test/limiti-a-parole.test.mjs",
   "perche_conta": "«L'offerta che vale 10 volte la versione gratis dà 300 foto e 100 video» parla dell'abbonamento: letta come versione gratis, diventa rossa a torto (collaudo M2)."
+ },
+ {
+  "lotto": "2026-12-09 capo del personale",
+  "difetto": "AR-1435",
+  "nome": "la potatura torna ad accettare un nome che esce dalla cartella dei quaderni",
+  "file": "cervello/pota-quaderno.mjs",
+  "cerca": "if (!/^[a-z0-9][a-z0-9-]*$/.test(String(nome))) return { nome, errore:",
+  "sostituisci": "if (false) return { nome, errore:",
+  "test": "cervello/test/pota-quaderno.test.mjs",
+  "perche_conta": "Senza la guardia, «../CLAUDE» faceva potare un file fuori da memoria-squadra/ (radiografia del 9/12)."
  }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",
