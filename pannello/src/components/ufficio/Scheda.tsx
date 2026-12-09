@@ -73,18 +73,22 @@ export default function Scheda({ nome, profilo, lettera, serie, giorni, dove, on
   const testoAtt = !H.length ? "dato da collegare" : nAtt ? `${nAtt} esiti in 30 giorni` : "nessun esito in 30 giorni";
   return (
     <div className="flex flex-col gap-[16px]" aria-label={`La scheda di ${nome}`}>
+      {/* Il nome ha tutta la riga accanto alla faccia: lo stato scende sotto, così un nome lungo non si spezza
+          a metà parola (sul telefono «commercialista» andava a capo come «commerci/alista»). */}
       <div className="flex items-center gap-[13px]">
         <Avatar nome={nome} />
-        <div className="flex min-w-0 flex-col gap-[3px]">
-          <h2 className="m-0 text-[21px] font-extrabold tracking-tight" style={{ overflowWrap: "anywhere" }}>
+        <div className="flex min-w-0 flex-1 flex-col gap-[5px]">
+          <h2 lang="it" className="m-0 text-[21px] font-extrabold leading-[1.2] tracking-tight" style={{ overflowWrap: "break-word", hyphens: "auto" }}>
             {nome}
           </h2>
-          <span className="text-[13px] text-[#b5a998]">{P?.st ?? "—"}</span>
+          <span className="flex flex-wrap items-center gap-x-[8px] gap-y-[3px] text-[13px] text-[#b5a998]">
+            <span className="inline-flex flex-none items-center gap-[6px] rounded-full px-[10px] py-[3px] text-[12px] font-semibold text-[#f3ebe0]" style={{ background: "rgba(255,236,214,0.07)" }}>
+              <span aria-hidden className="h-[8px] w-[8px] rounded-full" style={{ background: COL[lettera] }} />
+              {NOME_ST[lettera]}
+            </span>
+            {P?.st ?? "—"}
+          </span>
         </div>
-        <span className="ml-auto inline-flex flex-none items-center gap-[6px] rounded-full px-[10px] py-[5px] text-[12px] font-semibold" style={{ background: "rgba(255,236,214,0.07)" }}>
-          <span aria-hidden className="h-[8px] w-[8px] rounded-full" style={{ background: COL[lettera] }} />
-          {NOME_ST[lettera]}
-        </span>
       </div>
       {dove && <p className="m-0 text-[13px] text-[#f4c25b]">Adesso: {dove}</p>}
       <p className="m-0 text-[14px] leading-[1.55] text-[#d9cfc2]">{(P?.de || "Nessuna descrizione nel mansionario.").replace(/^Usa per /, "Si occupa di ").slice(0, 200)}</p>

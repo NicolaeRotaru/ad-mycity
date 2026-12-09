@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { disegnaVivo } from "../components/ufficio/disegno/disegna.ts";
 import { chiStaQui, costruisciPianta, percorso, lunghezza, puntoLungo, PHI, type Pianta, type Punto } from "./ufficio/pianta.ts";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
@@ -165,4 +166,18 @@ test("un tocco vicino a una sedia vuota apre chi siede lì, non il collega accan
     if (chiStaQui(s.x + 0.05, s.y + 0.05, pianta.posti, new Map(), 0.5, alzo) === x.nome) angoli++;
   }
   assert.equal(angoli, posti.length, `${posti.length - angoli} scrivanie toccate sull'angolo non aprono chi ci siede`);
+});
+
+test("lo strato vivo non si ferma se la sede è appena arrivata e i nomi non sono ancora scritti", () => {
+  // I nomi li scrive lo strato fermo. Con dati nuovi, lo strato vivo può disegnare prima: senza elenco dei
+  // nomi deve andare avanti lo stesso, con la persona scelta, invece di fermare la pianta.
+  const finto: Record<string, unknown> = { canvas: { width: 390, height: 521 } };
+  const g = new Proxy(finto, {
+    get: (t, k: string) => (k in t ? t[k] : k === "measureText" ? () => ({ width: 40 }) : /^create.*Gradient$/.test(k) ? () => ({ addColorStop() {} }) : () => {}),
+    set: (t, k: string, v) => ((t[k] = v), true),
+  });
+  const sede: Record<string, unknown> = { w: 60, h: 40, p: {}, r: [] };
+  assert.doesNotThrow(() => disegnaVivo(g, sede, { sel: "seo", colleghi: [], walkers: [], via: {}, posto: {}, extra: {} }, { k: 13, ox: 0, oy: 0 }, 1, 0));
+  assert.deepEqual(sede._cartellini, []);
+  assert.equal(sede._scelto, null);
 });

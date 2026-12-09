@@ -384,3 +384,307 @@ test("UFFICIO · un compito pronto a metà tiene «Affida» spento finché la fr
   assert.deepEqual(errori, []);
   await p.close();
 });
+
+// ─── L'UFFICIO SUL TELEFONO (9/12/2026) ──────────────────────────────────────────────────────────────────
+// Nicola: «mi è difficile muovermi per uffici, leggere i nomi che sono scritti e selezionare un dipendente».
+// Sul telefono la pianta intera stava in una fascia stretta, le targhe erano tagliate e le persone erano
+// puntini di 5 punti da centrare col dito. Queste due prove rifanno i suoi gesti nella pagina vera.
+test("UFFICIO · sul telefono ogni ufficio si apre dal suo nome intero, e chi c'è si sceglie con un pulsante da dito", async () => {
+  const { p, errori, inviati } = await apriUfficio();
+  const striscia = p.locator('nav[aria-label="Gli uffici"] button');
+  const nomi = await striscia.allTextContents();
+  assert.ok(nomi.length >= 10, `sul telefono mancano gli uffici da toccare: ne trovo ${nomi.length}`);
+  assert.deepEqual(nomi.filter((n) => n.includes("…")), [], "un nome di ufficio nella striscia è tagliato");
+  // Un ufficio di squadra (ha il conto «svegli/tutti») si apre dal suo nome.
+  const squadra = striscia.filter({ hasText: /\d+\/\d+/ }).first();
+  const nomeSquadra = (await squadra.textContent()).replace(/\d+\/\d+$/, "").trim();
+  await squadra.click();
+  await p.waitForTimeout(600);
+  assert.equal(await squadra.getAttribute("aria-pressed"), "true", `toccato «${nomeSquadra}», ma l'ufficio non risulta aperto`);
+  const titolo = p.getByRole("heading", { name: `Chi c'è in ${nomeSquadra}` });
+  assert.equal(await titolo.count(), 1, `aperto «${nomeSquadra}», ma sotto la pianta manca l'elenco di chi c'è`);
+  const persone = titolo.locator("xpath=following-sibling::div[1]").locator("button");
+  const quante = await persone.count();
+  assert.ok(quante >= 1, "l'elenco di chi c'è è vuoto");
+  for (let i = 0; i < quante; i++) {
+    const box = await persone.nth(i).boundingBox();
+    assert.ok(box && box.height >= 44 && box.width >= 44, `il pulsante n. ${i + 1} è troppo piccolo per un dito: ${box && Math.round(box.width)}×${box && Math.round(box.height)} punti`);
+  }
+  // Il nome si legge intero e, toccato, apre la scheda di quella persona.
+  const primo = (await persone.first().locator("span span").first().textContent()).trim();
+  assert.ok(!primo.includes("…"), `il nome «${primo}» è tagliato`);
+  await persone.first().click();
+  await p.waitForTimeout(600);
+  assert.equal(await p.locator(`[aria-label="La scheda di ${primo}"]`).count(), 1, `toccato «${primo}», ma la sua scheda non si è aperta`);
+  assert.equal(inviati.length, 0);
+  assert.deepEqual(errori, []);
+  await p.close();
+});
+
+test("UFFICIO · sul telefono la pianta riempie la sua altezza, e il dito la sposta di lato senza aprire niente", async () => {
+  const { p, errori, inviati } = await apriUfficio();
+  await p.waitForTimeout(600);
+  // Prima la pianta intera lasciava una fascia vuota sopra e sotto: lì il disegno era trasparente.
+  const fasce = await p.evaluate(() => {
+    const c = document.querySelector("canvas");
+    const g = c.getContext("2d");
+    const riga = (y) => {
+      const d = g.getImageData(0, y, c.width, 1).data;
+      let piene = 0;
+      for (let i = 3; i < d.length; i += 4) if (d[i] > 0) piene++;
+      return piene / (d.length / 4);
+    };
+    return { alto: riga(Math.round(c.height * 0.05)), basso: riga(Math.round(c.height * 0.95)) };
+  });
+  assert.ok(fasce.alto > 0.9 && fasce.basso > 0.9, `la pianta non riempie la sua altezza: in alto è disegnato il ${Math.round(fasce.alto * 100)}% della riga, in basso il ${Math.round(fasce.basso * 100)}%`);
+  const impronta = () => p.evaluate(() => {
+    const c = document.querySelector("canvas");
+    const d = c.getContext("2d").getImageData(0, Math.round(c.height / 2), c.width, 1).data;
+    let h = 0;
+    for (let i = 0; i < d.length; i += 4) h = (h * 31 + d[i] + d[i + 1] * 7 + d[i + 2] * 13) % 1000000007;
+    return h;
+  });
+  const prima = await impronta();
+  const box = await p.locator("canvas").boundingBox();
+  const cdp = await p.context().newCDPSession(p);
+  const dito = (type, x, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y, id: 1 }] });
+  const y = box.y + box.height / 2;
+  await dito("touchStart", box.x + 300, y);
+  for (let i = 1; i <= 10; i++) {
+    await dito("touchMove", box.x + 300 - i * 21, y);
+    await p.waitForTimeout(21);
+  }
+  await dito("touchEnd");
+  await p.waitForTimeout(600);
+  assert.notEqual(await impronta(), prima, "trascinato col dito di lato, ma la pianta non si è spostata");
+  const aperto = async () => (await p.locator('nav[aria-label="Gli uffici"] button[aria-pressed="true"]').textContent()).trim();
+  assert.equal(await aperto(), "Tutta la pianta", `il trascinamento ha aperto «${await aperto()}»: doveva solo spostare la pianta`);
+  // Un trascinamento corto, partito proprio sopra un ufficio: il browser manda comunque il clic, e non deve aprire niente.
+  const centro = await p.evaluate(() => {
+    const c = document.querySelector("canvas");
+    const v = c.__pianta;
+    const r = c.getBoundingClientRect();
+    const st = v.stanze.find((s) => s[1] === "s" && v.cam.ox + (s[2] + s[4] / 2) * v.cam.k > 40 && v.cam.ox + (s[2] + s[4] / 2) * v.cam.k < r.width - 40);
+    return { x: r.left + v.cam.ox + (st[2] + st[4] / 2) * v.cam.k, y: r.top + v.cam.oy + (st[3] + st[5] / 2) * v.cam.k, nome: st[0] };
+  });
+  await dito("touchStart", centro.x, centro.y);
+  for (let i = 1; i <= 4; i++) {
+    await dito("touchMove", centro.x - i * 3, centro.y);
+    await p.waitForTimeout(21);
+  }
+  await dito("touchEnd");
+  await p.waitForTimeout(600);
+  assert.equal(await aperto(), "Tutta la pianta", `un trascinamento di 12 punti sopra «${centro.nome}» l'ha aperto: doveva solo spostare la pianta`);
+  // Un dito che sale, partito dalla pianta, scorre la pagina e non sposta la pianta. Si prova in un ufficio
+  // aperto: sulla pianta intera in verticale non c'è niente da spostare, e la prova non vedrebbe il difetto.
+  await p.locator('nav[aria-label="Gli uffici"] button').filter({ hasText: /\d+\/\d+/ }).first().click();
+  await p.waitForTimeout(900);
+  const primaSu = await impronta();
+  await dito("touchStart", box.x + 180, y + 100);
+  for (let i = 1; i <= 10; i++) {
+    await dito("touchMove", box.x + 180, y + 100 - i * 21);
+    await p.waitForTimeout(21);
+  }
+  await dito("touchEnd");
+  await p.waitForTimeout(700);
+  const scesa = await p.evaluate(() => window.scrollY);
+  assert.ok(scesa > 34, `un dito che sale sulla pianta non ha fatto scorrere la pagina (è scesa di ${scesa} punti)`);
+  await p.evaluate(() => window.scrollTo(0, 0));
+  await p.waitForTimeout(300);
+  assert.equal(await impronta(), primaSu, "un dito che sale ha spostato anche la pianta, invece di lasciarla ferma");
+  assert.equal(inviati.length, 0);
+  assert.deepEqual(errori, []);
+  await p.close();
+});
+
+test("UFFICIO · toccando un nome scritto sulla pianta si apre la scheda di quella persona, non del vicino", async () => {
+  const { p, errori, inviati } = await apriUfficio();
+  // Con «riduci movimento» (TELEFONO_UFFICIO) l'ufficio scelto deve comparire lo stesso sulla pianta.
+  const k0 = await p.evaluate(() => document.querySelector("canvas").__pianta.cam.k);
+  const squadra = p.locator('nav[aria-label="Gli uffici"] button').filter({ hasText: /\d+\/\d+/ }).first();
+  const nomeSquadra = (await squadra.textContent()).replace(/\d+\/\d+$/, "").trim();
+  await squadra.click();
+  let v = null;
+  for (let i = 0; i < 21 && !(v && v.nomi.length); i++) {
+    await p.waitForTimeout(144);
+    v = await p.evaluate(() => document.querySelector("canvas").__pianta);
+  }
+  assert.ok(v.cam.k > k0 * 1.5, `aperto «${nomeSquadra}» con «riduci movimento», ma la pianta è rimasta intera (ingrandimento ${k0.toFixed(1)} → ${v.cam.k.toFixed(1)})`);
+  assert.ok(v.nomi.length >= 2, `nella stanza aperta mancano i nomi scritti: ne trovo ${v.nomi.length}`);
+  // Nessun nome copre un altro nome.
+  for (let i = 0; i < v.nomi.length; i++)
+    for (let j = i + 1; j < v.nomi.length; j++) {
+      const [a, b] = [v.nomi[i], v.nomi[j]];
+      const tocca = a[0] < b[0] + b[2] && a[0] + a[2] > b[0] && a[1] < b[1] + b[3] && a[1] + a[3] > b[1];
+      assert.ok(!tocca, `i nomi «${a[4]}» e «${b[4]}» sono scritti uno sopra l'altro`);
+    }
+  // Ogni nome scritto, toccato nel suo centro, apre la scheda di chi porta quel nome.
+  for (const [x0, y0, w, h, nome] of v.nomi.slice(0, 8)) {
+    await p.evaluate(() => window.scrollTo(0, 0));
+    await p.waitForTimeout(144);
+    const r = await p.locator("canvas").first().boundingBox(); // dopo la prima scheda c'è anche il canvas della faccia
+    if (y0 + h / 2 < 8 || y0 + h / 2 > r.height - 8) continue;
+    await p.touchscreen.tap(r.x + x0 + w / 2, r.y + y0 + h / 2);
+    await p.waitForTimeout(377);
+    const aperta = await p.evaluate(() => document.querySelector('[aria-label^="La scheda di "]')?.getAttribute("aria-label") ?? "nessuna scheda");
+    assert.equal(aperta, `La scheda di ${nome}`, `toccata la scritta «${nome}», si è aperta «${aperta}»`);
+    // Il nome di chi è scelto resta scritto una volta sola: al suo posto, senza un cartellino uguale sopra.
+    // La scheda aperta fa scorrere la pagina e la pianta fuori dallo schermo non si ridisegna: si torna su.
+    await p.evaluate(() => window.scrollTo(0, 0));
+    let dopo = null;
+    for (let i = 0; i < 8 && !(dopo && dopo.scelto === nome); i++) {
+      await p.waitForTimeout(111);
+      dopo = await p.evaluate(() => document.querySelector("canvas").__pianta);
+    }
+    assert.equal(dopo.nomi.filter((n) => n[4] === nome).length, 1, `scelto «${nome}», il suo nome non è più scritto sotto di lui`);
+    assert.equal(dopo.scelto, nome, `scelto «${nome}», il nome colorato sopra l'anello non è il suo`);
+    const [ax, ay, aw, ah] = dopo.nomi.find((n) => n[4] === nome);
+    const sopra = dopo.cartellini.filter(([x, y, w, h]) => x < ax + aw && x + w > ax && y < ay + ah && y + h > ay).map((c) => c[4]);
+    assert.deepEqual(sopra, [], `scelto «${nome}», il suo nome arancio è coperto dal cartellino di ${sopra.join(", ")}`);
+    // I colleghi a cui passa il lavoro tengono il cartellino attaccato al loro anello, anche se hanno la scritta.
+    const colleghi = await p.evaluate(() => [...document.querySelectorAll('[aria-label^="La scheda di "] button')].filter((b) => b.textContent.includes("→")).map((b) => b.querySelector("strong")?.textContent).filter(Boolean));
+    const senza = colleghi.filter((c) => !dopo.cartellini.some((t) => t[4] === c));
+    assert.deepEqual(senza, [], `scelto «${nome}», sulla pianta manca il cartellino dei colleghi ${senza.join(", ")}`);
+    assert.deepEqual(dopo.cartellini.filter((c) => c[4] === nome), [], `scelto «${nome}», il suo nome compare due volte: scritto e su un cartellino`);
+  }
+  assert.equal(inviati.length, 0);
+  assert.deepEqual(errori, []);
+  await p.close();
+});
+
+// Nicola, 9/12/2026 22:19, con la foto dal computer: «non riesco più a tornare sulla pianta dell'ufficio grande, si
+// buga quando si seleziona l'ufficio». Con «riduci movimento» acceso (Windows lo accende spesso) la pianta si
+// ridisegnava solo se cambiava il mouse sopra una persona: aperto «Ufficio di Nicola» restava intera, e una volta
+// entrata non tornava indietro con «Tutta la pianta». Qui il mouse non passa su nessuno: deve bastare il clic.
+test("UFFICIO · sul computer con «riduci movimento» l'ufficio di Nicola si apre col clic e «Tutta la pianta» riporta alla pianta intera", async () => {
+  const { p, errori } = await apri("/ufficio", { viewport: { width: 1920, height: 1080 }, reducedMotion: "reduce" });
+  await p.evaluate(async (password) => (await fetch("/api/accesso", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password }) })).status, PASSWORD_PROVA);
+  await p.reload({ waitUntil: "networkidle", timeout: 90000 });
+  await p.waitForSelector("canvas", { timeout: 90000 });
+  await p.waitForTimeout(1000);
+  const leggi = () => p.evaluate(() => document.querySelector("canvas").__pianta);
+  const aspetta = async (va) => { let v = await leggi(); for (let i = 0; i < 21 && !va(v); i++) { await p.waitForTimeout(111); v = await leggi(); } return v; };
+  const v0 = await leggi();
+  const n = v0.stanze.find((r) => r[1] === "n");
+  assert.ok(n, "sulla pianta non trovo l'ufficio di Nicola");
+  const r = await p.locator("canvas").first().boundingBox();
+  await p.mouse.click(r.x + v0.cam.ox + (n[2] + n[4] / 2) * v0.cam.k, r.y + v0.cam.oy + (n[3] + n[5] / 2) * v0.cam.k);
+  const dentro = await aspetta((v) => v.cam.k > v0.cam.k * 2);
+  assert.ok(dentro.cam.k > v0.cam.k * 2, `cliccato «${n[0]}» con «riduci movimento», ma la pianta è rimasta intera (ingrandimento ${v0.cam.k.toFixed(1)} → ${dentro.cam.k.toFixed(1)})`);
+  await p.getByRole("button", { name: /Tutta la pianta/ }).first().click();
+  const fuori = await aspetta((v) => Math.abs(v.cam.k - v0.cam.k) < 0.01);
+  assert.ok(Math.abs(fuori.cam.k - v0.cam.k) < 0.01, `premuto «Tutta la pianta», ma la pianta è rimasta ingrandita (${dentro.cam.k.toFixed(1)} invece di ${v0.cam.k.toFixed(1)})`);
+  assert.equal(await p.getByRole("button", { name: /Tutta la pianta/ }).count(), 0, "dopo «Tutta la pianta» il tasto per tornare indietro è ancora lì");
+  assert.deepEqual(errori, []);
+  await p.close();
+});
+
+test("UFFICIO · con una finestra larga 960 punti la pianta resta intera, come sul computer", async () => {
+  const { p, errori } = await apri("/ufficio", { viewport: { width: 960, height: 1000 } });
+  await p.evaluate(async (password) => (await fetch("/api/accesso", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password }) })).status, PASSWORD_PROVA);
+  await p.reload({ waitUntil: "networkidle", timeout: 90000 });
+  await p.waitForSelector("canvas", { timeout: 60000 });
+  await p.waitForTimeout(1500);
+  const v = await p.evaluate(() => {
+    const c = document.querySelector("canvas");
+    return { ...c.__pianta, cw: c.clientWidth, ch: c.clientHeight };
+  });
+  assert.equal(v.compatto, false, "a 960 punti la pianta si comporta da telefono, ma la striscia degli uffici non c'è");
+  assert.ok(v.w * v.cam.k <= v.cw + 0.5 && v.h * v.cam.k <= v.ch + 0.5, `a 960 punti la pianta è tagliata: larga ${Math.round(v.w * v.cam.k)} punti su ${v.cw}, alta ${Math.round(v.h * v.cam.k)} su ${v.ch}`);
+  assert.equal(await p.locator('nav[aria-label="Gli uffici"]').isVisible(), false, "a 960 punti compare la striscia del telefono");
+  assert.deepEqual(errori, []);
+  await p.close();
+});
+
+test("UFFICIO · sul telefono il pizzico ingrandisce anche a dita sfalsate, non lascia bordi vuoti, e la vista si rimette se la finestra cambia", async () => {
+  const { p, errori } = await apriUfficio();
+  await p.waitForTimeout(600);
+  const cdp = await p.context().newCDPSession(p);
+  const dita = (type, pts) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
+  const vista = () => p.evaluate(() => {
+    const c = document.querySelector("canvas");
+    return { ...c.__pianta.cam, cw: c.clientWidth, ch: c.clientHeight, w: c.__pianta.w, h: c.__pianta.h };
+  });
+  const box = await p.locator("canvas").first().boundingBox();
+  const mx = box.x + box.width / 2;
+  const my = box.y + box.height / 2;
+  // 1. Il primo dito scende di 12 punti (trema), poi arriva il secondo e le due dita si allargano: è un pizzico.
+  const k0 = (await vista()).k;
+  await dita("touchStart", [[mx - 21, my]]);
+  await dita("touchMove", [[mx - 21, my + 12]]);
+  await dita("touchStart", [[mx - 21, my + 12], [mx + 21, my]]);
+  for (let i = 1; i <= 13; i++) {
+    await dita("touchMove", [[mx - 21 - i * 8, my + 12], [mx + 21 + i * 8, my]]);
+    await p.waitForTimeout(21);
+  }
+  await dita("touchEnd", []);
+  await p.waitForTimeout(600);
+  const k1 = (await vista()).k;
+  assert.ok(k1 > k0 * 1.5, `un pizzico iniziato con un dito che trema non ha ingrandito (ingrandimento ${k0.toFixed(1)} → ${k1.toFixed(1)})`);
+  // 2. Nella stanza aperta, rimpicciolendo molto col pizzico, la pianta copre ancora tutto il palco. Si usa
+  // la squadra più in alto a sinistra: la vista automatica di una stanza sul bordo mostra un margine fuori pianta.
+  const inAlto = await p.evaluate(() => document.querySelector("canvas").__pianta.stanze.filter((r) => r[1] === "s").sort((a, b) => a[3] - b[3] || a[2] - b[2])[0][0]);
+  await p.locator('nav[aria-label="Gli uffici"] button', { hasText: inAlto }).first().click();
+  await p.waitForTimeout(900);
+  await dita("touchStart", [[mx - 144, my], [mx + 144, my]]);
+  for (let i = 1; i <= 13; i++) {
+    await dita("touchMove", [[mx - 144 + i * 10, my], [mx + 144 - i * 10, my]]);
+    await p.waitForTimeout(21);
+  }
+  await dita("touchEnd", []);
+  await p.waitForTimeout(600);
+  const v = await vista();
+  const fuori = { sinistra: v.ox, sopra: v.oy, destra: v.cw - (v.ox + v.w * v.k), sotto: v.ch - (v.oy + v.h * v.k) };
+  for (const [lato, px] of Object.entries(fuori)) assert.ok(px <= 1, `rimpicciolendo la stanza resta una fascia vuota a ${lato}: ${Math.round(px)} punti`);
+  // 3. Un tocco col dito che trema di 10 punti sopra un ufficio è ancora un tocco: l'ufficio si apre.
+  await p.locator('nav[aria-label="Gli uffici"] button', { hasText: "Tutta la pianta" }).click();
+  await p.waitForTimeout(600);
+  const su = await p.evaluate(() => {
+    const c = document.querySelector("canvas");
+    const v = c.__pianta;
+    const r = c.getBoundingClientRect();
+    const st = v.stanze.find((s) => s[1] === "s" && v.cam.ox + (s[2] + s[4] / 2) * v.cam.k > 40 && v.cam.ox + (s[2] + s[4] / 2) * v.cam.k < r.width - 40);
+    return { x: r.left + v.cam.ox + (st[2] + st[4] / 2) * v.cam.k, y: r.top + v.cam.oy + (st[3] + st[5] / 2) * v.cam.k, nome: st[0] };
+  });
+  await dita("touchStart", [[su.x, su.y]]);
+  await dita("touchMove", [[su.x, su.y + 5]]);
+  await dita("touchMove", [[su.x, su.y + 10]]);
+  await dita("touchEnd", []);
+  await p.waitForTimeout(600);
+  const apertoOra = (await p.locator('nav[aria-label="Gli uffici"] button[aria-pressed="true"]').textContent()).trim();
+  assert.ok(apertoOra.startsWith(su.nome), `un tocco col dito che trema di 10 punti sopra «${su.nome}» non l'ha aperto (aperto: «${apertoOra}»)`);
+  // 4. Spostata a mano, se la finestra cambia misura la vista torna quella automatica (pianta centrata).
+  await p.locator('nav[aria-label="Gli uffici"] button', { hasText: "Tutta la pianta" }).click();
+  await p.waitForTimeout(600);
+  await dita("touchStart", [[mx + 89, my]]);
+  for (let i = 1; i <= 8; i++) {
+    await dita("touchMove", [[mx + 89 - i * 21, my]]);
+    await p.waitForTimeout(21);
+  }
+  await dita("touchEnd", []);
+  await p.waitForTimeout(400);
+  await p.setViewportSize({ width: 400, height: 866 });
+  await p.waitForTimeout(900);
+  const r = await vista();
+  const centrata = (r.cw - r.w * r.k) / 2;
+  assert.ok(Math.abs(r.ox - centrata) <= 1, `cambiata la finestra, la pianta è rimasta dove l'aveva lasciata il dito (spostata di ${Math.round(r.ox - centrata)} punti dal centro)`);
+  assert.deepEqual(errori, []);
+  await p.close();
+});
+
+test("UFFICIO · col telefono in orizzontale, dove la pianta ci sta tutta, il suggerimento non dice di trascinare", async () => {
+  const { p, errori } = await apri("/ufficio", { viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
+  await p.evaluate(async (password) => (await fetch("/api/accesso", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password }) })).status, PASSWORD_PROVA);
+  await p.reload({ waitUntil: "networkidle", timeout: 90000 });
+  await p.waitForSelector("canvas", { timeout: 60000 });
+  await p.waitForTimeout(1500);
+  const v = await p.evaluate(() => {
+    const c = document.querySelector("canvas");
+    return { ...c.__pianta, cw: c.clientWidth };
+  });
+  const nota = (await p.locator('[role="note"]').textContent()).trim();
+  if (v.w * v.cam.k <= v.cw + 0.5) assert.ok(!/trascina/i.test(nota), `la pianta ci sta tutta, ma il suggerimento dice «${nota}»`);
+  else assert.ok(/trascina/i.test(nota), `la pianta è più larga dello schermo, ma il suggerimento non dice di trascinare: «${nota}»`);
+  assert.deepEqual(errori, []);
+  await p.close();
+});
