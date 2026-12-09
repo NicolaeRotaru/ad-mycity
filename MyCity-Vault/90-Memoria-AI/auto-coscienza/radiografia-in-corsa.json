@@ -1,25 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 19:10",
+  "aggiornato": "2026-12-09 19:42",
   "scansioni": [
-    {
-      "quando": "2026-10-30 16:20",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_558510dc-d49 (3 revisori qa + 2 verifiche)",
-      "trovati": 2,
-      "schede": [
-        "Con la carta, dopo il freno il cruscotto del forno conta due volte l'euro della veloce: dice 12,50 € mentre la pagina Guadagni dice 13,50 €",
-        "Dopo l'euro della veloce reso senza toccare il negozio, il rimborso pieno successivo gli riprende meno della sua quota (71 cent su Maria)"
-      ],
-      "nota": "i 13 file del freno della veloce su 97e30e30",
-      "file": {
-        "lib/stripe/payout.ts": "d27f030f9b57",
-        "lib/stripe/webhook/ordini.ts": "715505fe23c8"
-      }
-    },
     {
       "quando": "2026-10-30 16:20",
       "casa": "marketplace",
@@ -7657,6 +7639,28 @@
         "pannello/src/lib/ufficio/caccia.ts": "ee9fc303d92b",
         "pannello/src/lib/ufficio/compito.ts": "6c8e36ac231f",
         "pannello/src/lib/ufficio/scrivania.ts": "2719d5c9c558",
+        "pannello/src/lib/ufficio/via-ad.ts": "75817fa3f73e"
+      }
+    },
+    {
+      "quando": "2026-12-09 19:42",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/CasellaLavoriTrovati.tsx": "0bd8757467b6",
+        "pannello/src/components/ufficio/ScrivaniaSenior.tsx": "fa497878b4ee",
+        "pannello/src/components/ufficio/Ufficio.tsx": "c1898e3c194e",
+        "pannello/src/lib/store.ts": "1327f687c97d",
+        "pannello/src/lib/ufficio/caccia-server.ts": "3668592858f9",
+        "pannello/src/lib/ufficio/caccia.ts": "799e6a5d38ae",
+        "pannello/src/lib/ufficio/compito.ts": "8838f8729794",
+        "pannello/src/lib/ufficio/scrivania.ts": "1d4ab202657c",
         "pannello/src/lib/ufficio/via-ad.ts": "75817fa3f73e"
       }
     }
