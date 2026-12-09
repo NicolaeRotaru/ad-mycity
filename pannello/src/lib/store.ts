@@ -575,7 +575,9 @@ export async function leggiRigheCompitiUfficio(limit: number): Promise<Lavoro[] 
 /**
  * I compiti dell'ufficio dal giorno `dal` che portano una riga per la casella «Lavori trovati» (TROVATO, PRESO, CHIUSO)
  * o il segno di un lavoro affidato. Una promessa vale fino a 60 giorni, e il suo compito usciva dagli ultimi 120 letti
- * da leggiRigheCompitiUfficio (collaudo del 9/12). `like` distingue le maiuscole: «preso» nel testo non conta.
+ * da leggiRigheCompitiUfficio (collaudo del 9/12). `ilike` non guarda le maiuscole, come la caccia: «Preso:» e «📌 PRESO»
+ * si leggono, e qui non devono restare fuori. Niente spazi nei filtri: nell'indirizzo uno spazio diventa «+», e il
+ * database potrebbe leggerlo come un «+» vero (quarto collaudo del 9/12, m6).
  */
 export async function leggiRigheCompitiUfficioConRighe(dal: string, limit: number): Promise<Lavoro[] | null> {
   if (!memoryConnected()) return null;
@@ -583,7 +585,7 @@ export async function leggiRigheCompitiUfficioConRighe(dal: string, limit: numbe
     select: "id,created_at,updated_at,stato,richiesta,risultato,esperto",
     richiesta: "like.[ufficio]*",
     created_at: `gte.${dal}`,
-    or: "(risultato.like.*PRESO*,risultato.like.*CHIUSO*,risultato.like.*TROVATO*,richiesta.like.*lavoro trovato t-*)",
+    or: "(risultato.ilike.*preso*,risultato.ilike.*presa*,risultato.ilike.*chiuso*,risultato.ilike.*chiusa*,risultato.ilike.*trovato*,richiesta.ilike.*lavoro*trovato*t-*)",
     order: "created_at.desc",
     limit: String(limit),
   });

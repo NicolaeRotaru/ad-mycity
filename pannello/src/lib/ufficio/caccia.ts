@@ -316,7 +316,20 @@ export function leggiRegistro(testo: string | null, roster: Set<string>, aIso: (
 // ② LE RIGHE «TROVATO:» NELLE RISPOSTE DEI COMPITI
 // ─────────────────────────────────────────────────────────────────────────────
 
-const RE_RIGA_TROVATO = /^[\s>*•-]*(?:\d{1,2}[.)]\s*)?(?:🔎\s*)?\**TROVATO\**\s*:\s*(.+)$/gimu;
+/**
+ * Quello che può stare davanti alla parola di una riga della casella: spazi, elenchi, citazioni, titoli («###»), il
+ * grassetto, una cella di tabella, un'emoji qualunque («🔎», «📌», «✅»). La Carta chiude ogni risposta con righe che
+ * hanno un'emoji davanti, e il modello la mette anche davanti a PRESO e CHIUSO (quarto collaudo del 9/12: «📌 PRESO:»
+ * si scartava in silenzio, e il lavoro affidato risultava «fatto»).
+ */
+const SIMBOLI = String.raw`[^\p{L}\p{N}\n]*`;
+/** Il prefisso, più il nome del senior se c'è: «seo: PRESO:», «@seo · PRESO:», «**seo**: PRESO:». */
+const DAVANTI = String.raw`^${SIMBOLI}(?:\d{1,2}[.)]${SIMBOLI})?(?:@?([a-z0-9-]+)${SIMBOLI}[:·]${SIMBOLI})?`;
+/** Dopo la parola: i due punti, una lineetta, una cella di tabella, o direttamente il nome o il segno del lavoro. */
+const DOPO = String.raw`\s*(?:[:|—–-]|(?=\s+(?:@|t-[0-9a-f]{6})))\s*(.+)$`;
+const RE_RIGA_TROVATO = new RegExp(String.raw`^${SIMBOLI}(?:\d{1,2}[.)]${SIMBOLI})?TROVAT[OA][_*]*\s*:\s*(.+)$`, "gimu");
+/** La stessa forma, per chi taglia le risposte lunghe (via-ad): una riga che la casella legge non si perde nel taglio. */
+export const RE_RIGA_CASELLA = new RegExp(String.raw`${DAVANTI}(?:TROVAT[OA]|PRES[OA]|CHIUS[OA])[_*]*${DOPO}`, "imu");
 const NIENTE = /^(niente|nessuno|nessuna novit|nessun nuovo|nessun altro|nessun lavoro|nulla|non ho trovato|non trovo|-)(?=$|[^\p{L}]|à)/iu;
 /**
  * Un titolo che dice «non c'è niente da fare» in altre parole: «Nessuna opportunità nuova», «Nessun intervento
@@ -325,7 +338,13 @@ const NIENTE = /^(niente|nessuno|nessuna novit|nessun nuovo|nessun altro|nessun 
  * un confine di parola per \b (la «è» non è una lettera ASCII): si guarda che non segua una lettera.
  */
 const NIENTE_IN_ALTRE_PAROLE =
-  /^(?:nessun[oa]?|niente|nulla|non (?:c'è|c’è|ci sono|ho|risulta)|tutto)(?![\p{L}]).*\b(?:nuov[oaie]|novit|da segnalare|da fare|da aggiungere|necessari[oaie]?|in ordine|a posto|regolare|opportunit|intervent|problem|criticit|anomali|segnalazion)/iu;
+  /^(?:nessun[oa]?|niente|nulla|non (?:c'è|c’è|ci sono|ho|risulta)|tutto)(?![\p{L}]).*\b(?:nuov[oaie]|novit|da segnalare|da fare|da aggiungere|necessari[oaie]?|in ordine|a posto|regolare|opportunit|intervent|problem|criticit|anomali|segnalazion|azion|richiest)/iu;
+/**
+ * Un lavoro vero detto al negativo porta un numero o una seconda parte: «Nessun ordine nuovo da Pane Quotidiano da 20
+ * giorni: chiama il fornaio», «Tutto il catalogo è senza foto nuove: rifalle». Quelle non sono frasi del niente
+ * (quarto collaudo del 9/12: si scartavano in silenzio).
+ */
+const eNiente = (titolo: string) => NIENTE_IN_ALTRE_PAROLE.test(titolo) && !/[\d:;→]/u.test(titolo);
 /** La riga modello della Carta ricopiata com'è («<colore> · <un lavoro…>»): ha ancora i segnaposto, non è un lavoro. */
 const SEGNAPOSTO = /<[^<>]{2,60}>/u;
 /** «🟡 giallo», «🟡», «giallo»: il colore in testa, in qualunque delle tre forme. */
@@ -351,7 +370,7 @@ export function trovatiNellaRisposta(c: CompitoMinimo, roster: Set<string>): Scr
     if (col && (col[1] || col[2])) resto = resto.slice(col[0].length);
     const { titolo, perche } = divide(pulisci(resto, 480));
     // Le stesse soglie del registro: un lavoro senza titolo vero o senza prova non è un lavoro trovato.
-    if (Array.from(titolo).length < 8 || Array.from(perche).length < 12 || NIENTE_IN_ALTRE_PAROLE.test(titolo)) continue;
+    if (Array.from(titolo).length < 8 || Array.from(perche).length < 12 || eNiente(titolo)) continue;
     const s = senior ?? (!c.squadra && (roster.has(c.chi) || c.chi === "AD") ? c.chi : "AD");
     fuori.push({ id: segnoDi(s, titolo), senior: s, titolo: pulisci(titolo, 140), perche: pulisci(perche, 320), colore, quando: c.aggiornato });
   }
@@ -362,9 +381,10 @@ export function trovatiNellaRisposta(c: CompitoMinimo, roster: Set<string>): Scr
  * Una riga «PRESO:» o «CHIUSO:» della risposta. Davanti può avere un elenco, il grassetto, un apice inverso o il nome
  * del senior («seo: PRESO: …»): sono le forme che un modello scrive da solo (collaudo del 9/12).
  */
-const rigaFinale = (tipo: string) => new RegExp(`^[\\s>*•\`-]*(?:\\d{1,2}[.)]\\s*)?(?:@?([a-z0-9-]+)\\s*[:·]\\s*)?\\**${tipo}\\**\\s*:\\s*(.+)$`, "gimu");
-const RE_RIGA_PRESO = rigaFinale("PRESO");
-const RE_RIGA_CHIUSO = rigaFinale("CHIUSO");
+const rigaFinale = (tipo: string, flag = "gimu") => new RegExp(`${DAVANTI}${tipo}[_*]*${DOPO}`, flag);
+const RE_RIGA_PRESO = rigaFinale("PRES[OA]");
+const RE_RIGA_CHIUSO = rigaFinale("CHIUS[OA]");
+const E_UNA_RIGA_CHIUSO = rigaFinale("CHIUS[OA]", "iu");
 
 const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
 const RE_ENTRO = /\bentro\b\s*(?:il\s+|:\s*)?([^·]*)/iu;
@@ -458,6 +478,16 @@ export function promesseDellaRisposta(c: CompitoMinimo, roster: Set<string>): { 
       continue;
     }
     ultima.set(id, { p: { id, chi, entro, quando, motivo: motivo ? pulisci(motivo, 200) : null, n: 0 } });
+  }
+  // La rete sotto il lettore: una riga col segno del lavoro e la parola «preso», in una forma che il lettore non sa
+  // leggere, non sparisce. Chi l'ha scritta il lavoro l'ha preso: torna fra le rifiutate, e il lavoro non è mai «fatto»
+  // (quarto collaudo del 9/12: la forma della parola cambiava, e la riga si perdeva). Nel dubbio, non è fatto.
+  for (const riga of testo.split("\n")) {
+    if (!/\bpres[oa]\b/iu.test(riga) || E_UNA_RIGA_CHIUSO.test(riga)) continue;
+    const id = riga.toLowerCase().match(RE_SEGNO)?.[0];
+    if (!id || ultima.has(id)) continue;
+    const chi = chiDellaRiga(undefined, riga.match(/@[a-z0-9-]+/i)?.[0] ?? "", c, roster);
+    ultima.set(id, { r: { id, chi, quando, perche: `la riga PRESO non si legge: scrivila come «PRESO: @nome · ${id} entro 2026-12-12 · perché»`, n: 0 } });
   }
   const valide: Preso[] = [];
   const rifiutate: Rifiutato[] = [];
@@ -664,7 +694,9 @@ export function cacciaLavori(input: {
   if (input.marketplace) for (const d of trovatiNeiDati(input.marketplace)) metti({ ...d, quando: ora });
 
   // Un CHIUSO vale solo per le volte che il lavoro era stato trovato PRIMA: lo stesso lavoro ritrovato dopo
-  // (le recensioni nuove, il check-in del mese dopo) si riapre. Collaudo del 9/12: restava chiuso per sempre.
+  // e scritto di nuovo nel registro (le recensioni nuove, il check-in del mese dopo) si riapre. Collaudo del 9/12:
+  // restava chiuso per sempre. Un lavoro che torna solo dai dati del marketplace, senza una riga nuova nel registro,
+  // non si riapre da solo: ha lo stesso segno, e resta chiuso finché un senior non lo ritrova (quarto collaudo, m7).
   // Il registro si legge in ordine di tempo; nello stesso minuto vale l'ordine in cui le righe sono scritte.
   const dopoDi = (a: { ms: number; n: number }, b: { ms: number; n: number }) => a.ms > b.ms || (a.ms === b.ms && a.n > b.n);
   const chiusi = new Map<string, Chiuso & { ms: number }>();
@@ -808,4 +840,16 @@ export function cacciaLavori(input: {
       perColore,
     },
   };
+}
+
+/**
+ * Le due letture dei compiti messe insieme: gli ultimi, più quelli vecchi che portano ancora una riga per la casella.
+ * Letti a metà (gli ultimi sì, i vecchi no) non sono «letti»: una promessa vecchia sparirebbe e nessuno lo saprebbe.
+ * Nel dubbio la fonte si dice non letta, e la scrivania non dice mai «niente in sospeso».
+ */
+export function unisciCompiti<T extends { id: string }>(ultimi: T[] | null, vecchi: T[] | null): { righe: T[] | null; letti: boolean } {
+  if (ultimi == null) return { righe: null, letti: false };
+  const perId = new Map(ultimi.map((r) => [r.id, r]));
+  for (const r of vecchi ?? []) if (!perId.has(r.id)) perId.set(r.id, r);
+  return { righe: [...perId.values()], letti: vecchi != null };
 }

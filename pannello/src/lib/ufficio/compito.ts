@@ -46,7 +46,7 @@ const REGOLE =
   "Poi rispondi a Nicola in parole semplici: cosa è stato fatto, dove sta il risultato, cosa resta da fare a lui. " +
   // La casella «Lavori trovati» legge le righe TROVATO nella risposta: se l'AD riassume il senior, si perdono (collaudo del 9/12).
   // Il nome davanti serve nelle stanze e nei compiti all'AD: senza, la promessa del seo finiva all'AD (collaudo del 9/12).
-  "Se un senior ha scritto righe «TROVATO: …», «PRESO: …» o «CHIUSO: …», ricopiale tali e quali in fondo alla risposta, una per riga, col nome del senior davanti se manca («PRESO: @seo · …»): finiscono nella casella «Lavori trovati» dell'ufficio. " +
+  "Se un senior ha scritto righe «TROVATO: …», «PRESO: …» o «CHIUSO: …», ricopiale tali e quali in fondo alla risposta, una per riga, solo quelle scritte in questo compito e non quelle vecchie della conversazione, col nome del senior davanti se manca («PRESO: @seo · …»): finiscono nella casella «Lavori trovati» dell'ufficio. " +
   "Qui la memoria non si pubblica: un senior che prende un lavoro promette il giorno con la riga «PRESO: @nome · t-xxxxxx entro AAAA-MM-GG · perché», con un giorno vero da oggi a due mesi, e se sposta la data scrive perché. " +
   "Quando lo finisce, anche continuando la stessa chat, scrive «CHIUSO: @nome · t-xxxxxx · com'è finita». Righe che non rispettano queste regole si vedono nella casella come promesse da riscrivere.";
 

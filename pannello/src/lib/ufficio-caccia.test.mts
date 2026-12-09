@@ -31,6 +31,7 @@ import {
   segnoDi,
   trovatiNeiDati,
   trovatiNellaRisposta,
+  unisciCompiti,
   type CompitoMinimo,
   type NegozioSalute,
 } from "./ufficio/caccia.ts";
@@ -558,4 +559,92 @@ test("la riga PRESO e la riga CHIUSO della Carta, ricopiate in una risposta, si 
   const c = nelCompito("v1", "2026-12-08T09:00:00Z", `${vero(preso!)}\n`, { chi: "AD" });
   assert.deepEqual(presiNellaRisposta(c, roster).map((p) => [p.chi, p.entro, p.motivo]), [["seo", "2026-12-20", "aspetto le foto"]]);
   assert.equal(chiusiNellaRisposta(nelCompito("v2", "2026-12-10T09:00:00Z", vero(chiuso!)))[0]?.esito, "scheda completata");
+});
+
+test("una riga PRESO con un'emoji, un titolo o il nome in grassetto davanti si legge; una che non si legge non porta mai a «fatto»", () => {
+  const affidato = (r: string, x: Partial<CompitoMinimo> = {}) => nelCompito("e1", "2026-12-08T09:00:00Z", r, { testo: AFFIDO, ...x });
+  const giro = (r: string, x: Partial<CompitoMinimo> = {}) => giroDel([affidato(r, x)], Date.parse("2026-12-10T12:00:00Z"));
+  // La Carta chiude ogni risposta con righe che hanno un'emoji davanti: il modello la mette anche davanti a PRESO.
+  const leggibili = [
+    `📌 PRESO: ${T.id} entro 2026-12-20 · aspetto le foto`,
+    `🤝 PRESO: @seo · ${T.id} entro 2026-12-20`,
+    `⏳ PRESO: ${T.id} entro 2026-12-20`,
+    `- ✅ PRESO: ${T.id} entro 2026-12-20`,
+    `### PRESO: ${T.id} entro 2026-12-20`,
+    `**seo**: PRESO: ${T.id} entro 2026-12-20`,
+    `PRESO ${T.id} entro 2026-12-20`,
+    `PRESO — ${T.id} entro 2026-12-20`,
+    `_PRESO_: ${T.id} entro 2026-12-20`,
+    `PRESA: ${T.id} entro 2026-12-20`,
+    `Preso: ${T.id} entro 2026-12-20`,
+    `| PRESO | ${T.id} | entro 2026-12-20 |`,
+  ];
+  for (const r of leggibili) {
+    const c = giro(r);
+    assert.deepEqual([c.lavori[0].stato, c.lavori[0].promessa?.entro, c.lavori[0].promessa?.chi, c.conteggi.fatti], ["preso", "2026-12-20", "seo", 0], r);
+  }
+  // Le forme che il lettore non sa leggere: il lavoro resta preso, con la riga da riscrivere, mai «fatto».
+  const illeggibili = [`Ho preso ${T.id}: lo finisco entro il 20/12`, `| seo | PRESO | ${T.id} | 2026-12-20 |`, `Il lavoro ${T.id} l'ho PRESO io, entro venerdì`];
+  for (const r of illeggibili) {
+    const c = giro(r);
+    const l = c.lavori[0];
+    assert.deepEqual([l.stato, l.promessa, c.conteggi.fatti], ["preso", null, 0], r);
+    assert.match(l.promessaNonValida?.perche ?? "", /scrivila come «PRESO: @nome · t-[0-9a-f]{6} entro/, r);
+    assert.equal(l.promessaNonValida?.chi, "seo", r);
+  }
+  // Una risposta che non parla di prenderlo resta «fatto», come prima.
+  assert.equal(giro("Fatto: scheda completata, 3 campi su 3.").lavori[0].stato, "fatto");
+});
+
+test("una riga CHIUSO con un'emoji o il grassetto davanti chiude; la parola «preso» dentro una chiusura non la rovina", () => {
+  const preso = nelCompito("c1", "2026-12-08T09:00:00Z", `PRESO: ${T.id} entro 2026-12-12 · aspetto le foto`, { testo: AFFIDO });
+  const quattordici = Date.parse("2026-12-14T12:00:00Z");
+  for (const r of [`✅ CHIUSO: @seo · ${T.id} · scheda completata`, `- ✅ CHIUSO: @seo · ${T.id} · scheda completata`, `**CHIUSO** ${T.id} · scheda completata`, `Chiuso: ${T.id} · scheda completata`, `🏁 CHIUSA: @seo · ${T.id} · scheda completata`]) {
+    const l = giroDel([preso, nelCompito("c2", "2026-12-11T09:00:00Z", r)], quattordici).lavori[0];
+    assert.deepEqual([l.stato, l.esito, l.promessa?.ritardo], ["chiuso", "scheda completata", 0], r);
+  }
+  const conParola = giroDel([preso, nelCompito("c2", "2026-12-11T09:00:00Z", `CHIUSO: @seo · ${T.id} · preso e finito in due giorni`)], quattordici).lavori[0];
+  assert.deepEqual([conParola.stato, conParola.promessaNonValida], ["chiuso", null]);
+});
+
+test("una seconda promessa con «· entro» e senza motivo è una data spostata senza dire perché", () => {
+  const prima = nelCompito("d1", "2026-12-05T09:00:00Z", `PRESO: ${T.id} entro 2026-12-15 · aspetto le foto`);
+  const l = giroDel([prima, nelCompito("d2", "2026-12-08T09:00:00Z", `PRESO: ${T.id} · entro 2026-12-22`)]).lavori[0];
+  assert.deepEqual([l.promessa?.entro, l.promessa?.spostata], ["2026-12-15", 0]);
+  assert.match(l.promessaNonValida?.perche ?? "", /senza dire perché/);
+});
+
+test("la riga da riscrivere sparisce quando il lavoro si chiude, e non torna quando il lavoro si riapre", () => {
+  const male = nelCompito("m1", "2026-12-08T09:00:00Z", `PRESO: ${T.id} entro 2027-03-01 · rifaccio tutto`, { testo: AFFIDO });
+  const chiude = nelCompito("m2", "2026-12-11T09:00:00Z", `CHIUSO: @seo · ${T.id} · fatto`);
+  const quattordici = Date.parse("2026-12-14T12:00:00Z");
+  assert.ok(giroDel([male], quattordici).lavori[0].promessaNonValida, "prima della chiusura la riga va riscritta");
+  const chiuso = giroDel([male, chiude], quattordici).lavori[0];
+  assert.deepEqual([chiuso.stato, chiuso.promessaNonValida], ["chiuso", null]);
+  const ancora = rigaTrovato({ senior: "seo", titolo: "Completa la scheda Google del forno", perche: "di nuovo 2 campi vuoti il 13/12", colore: "giallo", quando: "2026-12-13 10:00", roster });
+  const riaperto = giroDel([male, chiude], quattordici, [T.riga, ancora.riga].join("\n")).lavori[0];
+  assert.deepEqual([riaperto.stato, riaperto.promessaNonValida], ["nuovo", null]);
+});
+
+test("in una stanza, la riga da riscrivere senza nome va a chi deve fare il lavoro, non sparisce", () => {
+  const l = giroDel([nelCompito("s1", "2026-12-08T09:00:00Z", `PRESO: ${T.id} entro 2027-03-01`, { chi: "Crescita", squadra: true })]).lavori[0];
+  assert.equal(l.promessaNonValida?.chi, "seo");
+});
+
+test("un lavoro vero detto al negativo resta un lavoro; «nessuna azione richiesta» no", () => {
+  const r = [
+    "TROVATO: Nessun ordine nuovo da Pane Quotidiano da 20 giorni: chiama il fornaio — ordini fermi dal 19/11, dati del marketplace",
+    "TROVATO: Nessuna recensione nuova da 30 giorni per il forno: chiedine 5 — ultima recensione del 9/11 su Google",
+    "TROVATO: Tutto il catalogo del forno è senza foto nuove: rifalle — 0 su 12 prodotti con la foto di stagione",
+    "TROVATO: Nessun cliente ha riordinato il pane integrale questa settimana — calo visto nel catalogo del 9/12",
+    "TROVATO: Nessuna azione richiesta — il campo è fermo come ieri",
+  ].join("\n");
+  assert.equal(trovatiNellaRisposta(compito({ risposta: r }), roster).length, 4);
+});
+
+test("i compiti letti a metà non sono letti: senza la seconda lettura la fonte resta cieca", () => {
+  const a = [{ id: "1" }, { id: "2" }];
+  assert.deepEqual(unisciCompiti(null, a), { righe: null, letti: false });
+  assert.deepEqual(unisciCompiti(a, null), { righe: a, letti: false });
+  assert.deepEqual(unisciCompiti(a, [{ id: "2" }, { id: "3" }]), { righe: [{ id: "1" }, { id: "2" }, { id: "3" }], letti: true });
 });

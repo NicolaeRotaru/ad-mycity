@@ -94,6 +94,22 @@ test("la prima promessa dice che le promesse dei compiti da qui non si vedono", 
   assert.match(r.fuori, /già promesso in un compito dell'ufficio, da qui non lo vedo: senza motivo la data nuova non vale/);
 });
 
+test("un lavoro nato in un compito e preso dal registro: la seconda promessa vuole il motivo, e si chiude senza --dal-compito", () => {
+  const { file, lt } = registroDiProva();
+  assert.equal(lt("prendo", "t-0d0e0f", "--entro", "+3", "--senior", "seo").codice, 0);
+  const seconda = lt("prendo", "t-0d0e0f", "--entro", "+6", "--senior", "seo");
+  assert.equal(seconda.codice, 2, "la promessa di prima sta nel registro: senza motivo la data nuova non vale");
+  assert.match(seconda.errore, /dì perché con --motivo/);
+  const chiuso = lt("chiudi", "t-0d0e0f", "fatto, scheda completata");
+  assert.equal(chiuso.codice, 0, chiuso.errore);
+  assert.doesNotMatch(chiuso.fuori, /non lo vedo da qui/, "la promessa nel registro basta a riconoscere il segno");
+  assert.match(readFileSync(file, "utf8"), /· @seo · CHIUSO · t-0d0e0f · fatto, scheda completata$/m);
+  // Un segno che non c'è da nessuna parte si chiude con --dal-compito, ma il programma avverte di controllarlo.
+  const ignoto = lt("chiudi", "t-999999", "fatto", "--dal-compito", "--senior", "seo");
+  assert.equal(ignoto.codice, 0, ignoto.errore);
+  assert.match(ignoto.fuori, /questo segno non lo vedo da qui/);
+});
+
 test("la Carta: cartella vuota o assente non è un verde, un mansionario senza la regola è rotto, uno buono passa", () => {
   const base = mkdtempSync(join(tmpdir(), "carta-caccia-"));
   const vuota = join(base, "vuota");

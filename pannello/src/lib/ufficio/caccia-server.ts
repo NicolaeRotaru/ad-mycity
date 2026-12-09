@@ -5,7 +5,7 @@ import { vaultToIso } from "@/lib/format";
 import squadra from "@/lib/ufficio/squadra.json";
 import { leggiSala } from "@/lib/ufficio/stato";
 import { compitoPerCaccia } from "@/lib/ufficio/compito";
-import { cacciaLavori, GIORNI_PROMESSA_MAX, type Caccia, type Marketplace, type NegozioSalute } from "@/lib/ufficio/caccia";
+import { cacciaLavori, GIORNI_PROMESSA_MAX, unisciCompiti, type Caccia, type Marketplace, type NegozioSalute } from "@/lib/ufficio/caccia";
 import { leggiOkr, leggiQuaderno, scrivaniaDi, type Scrivania } from "@/lib/ufficio/scrivania";
 
 // LA LETTURA delle fonti della caccia e della scrivania, una sola per la casella, la scrivania e i compiti.
@@ -47,10 +47,9 @@ export async function leggiCaccia(adesso = Date.now()): Promise<Caccia & { marke
     leggiRigheCompitiUfficioConRighe(new Date(adesso - (GIORNI_PROMESSA_MAX + 30) * 86_400_000).toISOString(), 400),
     leggiMarketplace(adesso),
   ]);
-  const perId = new Map((righeCompiti ?? []).map((r) => [r.id, r]));
-  for (const r of vecchi ?? []) if (!perId.has(r.id)) perId.set(r.id, r);
+  const uniti = unisciCompiti(righeCompiti, vecchi);
   // Testo intero e risposta grezza: il segno del lavoro affidato e le righe TROVATO (vedi compitoPerCaccia).
-  const compiti = righeCompiti == null ? null : [...perId.values()].map(compitoPerCaccia).filter((c) => c != null);
+  const compiti = uniti.righe == null ? null : uniti.righe.map(compitoPerCaccia).filter((c) => c != null);
   const caccia = cacciaLavori({
     roster: rosterSquadra(),
     // Il registro che non c'è ancora è vuoto: nessun senior ha ancora scritto. GitHub giù o la chiave scaduta: non letto.
@@ -61,12 +60,9 @@ export async function leggiCaccia(adesso = Date.now()): Promise<Caccia & { marke
     aIso: vaultToIso,
     adesso,
   });
-  // I compiti letti a metà (gli ultimi sì, quelli vecchi con le promesse no) non sono «letti»: una promessa vecchia
-  // sparirebbe e nessuno lo saprebbe. Nel dubbio la fonte si dice non letta, e la scrivania non dice mai «niente».
-  const compitiLetti = righeCompiti != null && vecchi != null;
   return {
     ...caccia,
-    fonti: { ...caccia.fonti, compiti: compitiLetti ? caccia.fonti.compiti : null },
+    fonti: { ...caccia.fonti, compiti: uniti.letti ? caccia.fonti.compiti : null },
     marketplace_letto: mercato.letto,
     marketplace_collegato: marketplaceDbConnected(),
   };

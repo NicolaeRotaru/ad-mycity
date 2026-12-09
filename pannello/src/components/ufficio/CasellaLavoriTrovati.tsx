@@ -188,7 +188,7 @@ export function CasellaLavoriTrovati({
             <ul className="grid gap-[8px] lg:grid-cols-2">
               {mostrati.map((l) => {
                 const c = COLORE_TROVATO[l.colore];
-                const st = STATO_TROVATO[l.stato];
+                const st = l.stato === "preso" && !l.promessa ? { ...STATO_TROVATO.preso, parola: "preso, la data va riscritta" } : STATO_TROVATO[l.stato];
                 const nome = esiste(l.senior) ? l.senior : "AD";
                 return (
                   <li key={l.id} className="rounded-[10px] p-[13px] border-l-4 flex flex-col" style={{ borderLeftColor: c.colore, background: "rgba(255,236,214,0.05)" }}>

@@ -227,6 +227,8 @@ async function main(argv) {
       return 3;
     }
     console.log(riga);
+    if (!l && !promesse.length)
+      console.log("Attenzione: questo segno non lo vedo da qui. La chiusura vale se il segno è giusto: controllalo nella casella dell'ufficio.");
     console.log(`Se questa sessione non pubblica la memoria, scrivi anche in fondo alla risposta: CHIUSO: @${chiChiude} · ${id} · ${esito.join(" ")}`);
     return 0;
   }

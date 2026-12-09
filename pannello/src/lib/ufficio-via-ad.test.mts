@@ -89,3 +89,30 @@ test("una risposta troppo lunga si taglia, ma le righe TROVATO, PRESO e CHIUSO i
   assert.equal(chiusiNellaRisposta(c)[0]?.esito, "scheda completata");
   assert.equal(trovatiNellaRisposta(c, roster).length, 1);
 });
+
+test("nel taglio restano le righe più recenti, entro un quarto dello spazio, in tutte le forme che la caccia legge", async () => {
+  const { MAX_RISPOSTA, RIGHE_RICOPIATE, taglia } = await import("./ufficio/via-ad.ts");
+  const testa = "Il giro di oggi, parola per parola. ".repeat(900);
+  // Trecento righe TROVATO lunghe: non entrano tutte. Restano le ultime, e la risposta non supera il tetto.
+  const tante = Array.from({ length: 300 }, (_, i) => `TROVATO: giallo · Rifai la scheda numero ${i} del forno — ${"campo vuoto, ".repeat(30)}catalogo del 9/12`);
+  const t = taglia(`${testa}\n${tante.join("\n")}`);
+  assert.ok(t.length <= MAX_RISPOSTA, `tagliata a ${t.length}, il tetto è ${MAX_RISPOSTA}`);
+  const ricopiate = t.slice(t.indexOf(RIGHE_RICOPIATE));
+  assert.ok(ricopiate.includes("scheda numero 299 del forno"), "l'ultima riga deve restare");
+  assert.ok(!ricopiate.includes("scheda numero 0 del forno"), "la prima riga, la più vecchia, è quella che cede");
+  assert.ok(ricopiate.length <= Math.floor(MAX_RISPOSTA / 4) + RIGHE_RICOPIATE.length + 4, "le righe ricopiate stanno in un quarto dello spazio");
+  // Le forme col nome davanti, con l'emoji o col titolo si ricopiano come le legge la caccia.
+  const fondo = ["seo: PRESO: t-6f152d entro 2026-12-20", "📌 PRESO: @seo · t-0a0b0c entro 2026-12-21", "### ✅ CHIUSO: @seo · t-0d0e0f · fatto"];
+  const u = taglia(`${testa}\n${fondo.join("\n")}`);
+  for (const r of fondo) assert.ok(u.slice(u.indexOf(RIGHE_RICOPIATE)).includes(r), r);
+});
+
+test("il taglio non spezza un'emoji a metà", async () => {
+  const { MAX_RISPOSTA, taglia } = await import("./ufficio/via-ad.ts");
+  for (let spinta = 0; spinta < 4; spinta++) {
+    const t = taglia("x".repeat(spinta) + "🍞".repeat(MAX_RISPOSTA));
+    const prima = t.charCodeAt(t.length - 2);
+    assert.ok(!(prima >= 0xd800 && prima <= 0xdbff), `mezzo carattere prima dei puntini (spinta ${spinta})`);
+    assert.ok(t.length <= MAX_RISPOSTA);
+  }
+});

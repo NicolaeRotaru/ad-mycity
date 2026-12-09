@@ -1,3 +1,4 @@
+import { RE_RIGA_CASELLA } from "./caccia";
 /**
  * I COMPITI DELL'UFFICIO LI FA L'AD SUL PIANO MAX, PASSANDO DA n8n (Nicola, 8/12/2026: «quella che mi consigli»).
  *
@@ -136,8 +137,8 @@ export function leggiEsito(corpo: unknown): EsitoLetto {
   return { ok: true, id, stato: "errore", risultato: taglia(`L'AD non ha consegnato il compito: ${perche}.${coda}`) };
 }
 
-/** Le righe che la casella «Lavori trovati» rilegge dalla risposta (le stesse forme di lib/ufficio/caccia). */
-const RE_RIGA_CASELLA = /^[\s>*•`-]*(?:\d{1,2}[.)]\s*)?(?:🔎\s*)?(?:@?[a-z0-9-]+\s*[:·]\s*)?\**(?:TROVATO|PRESO|CHIUSO)\**\s*:/iu;
+/** Le righe che la casella «Lavori trovati» rilegge dalla risposta: la stessa forma che legge la caccia. */
+export { RE_RIGA_CASELLA };
 export const RIGHE_RICOPIATE = "Righe per la casella «Lavori trovati», ricopiate dalla risposta tagliata:";
 
 /**
@@ -156,7 +157,11 @@ export function taglia(s: string): string {
     spazio -= r.length + 1;
   }
   const coda = tenute.length ? `\n\n${RIGHE_RICOPIATE}\n${tenute.join("\n")}` : "";
-  return s.slice(0, MAX_RISPOSTA - 1 - coda.length) + "…" + coda;
+  // Il taglio non spezza un'emoji a metà: mezzo carattere diventa un punto di domanda sulla pagina.
+  let fine = MAX_RISPOSTA - 1 - coda.length;
+  const ultimo = s.charCodeAt(fine - 1);
+  if (ultimo >= 0xd800 && ultimo <= 0xdbff) fine -= 1;
+  return s.slice(0, fine) + "…" + coda;
 }
 
 /** La nota che sta nella riga mentre l'AD lavora: la pagina la mostra sotto il compito. */
