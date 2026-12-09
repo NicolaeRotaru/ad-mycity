@@ -369,6 +369,10 @@ test("una riga PRESO scritta male sta sulla scrivania di chi l'ha scritta, e va 
   assert.deepEqual(scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: quadernoFresco, caccia: ct, adesso }).nonValide, []);
   // La riga suggerita porta il nome di chi la riscrive: in una stanza, senza nome, andrebbe all'AD (quarto collaudo, m2).
   assert.match(scrivaniaDi({ senior: "tech", okr: okrSeo, quaderno: quadernoFresco, caccia: ct, adesso }).primaCosa, new RegExp(`«PRESO: @tech · ${a.id} entro AAAA-MM-GG`));
+  // Una riga che il lettore non sa leggere: il motivo dice già la forma, e la prima cosa non la ripete (sesto collaudo).
+  const illeggibile: CompitoMinimo = { ...male, id: "k6", testo: `Lavoro trovato da te ${a.id}`, risposta: `Ho preso ${a.id}: lo finisco entro il 20/12` };
+  const pc = scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: quadernoFresco, caccia: caccia([a.riga], [illeggibile]), adesso }).primaCosa;
+  assert.equal(pc.split("«PRESO:").length - 1, 1, pc);
   // Una riga giusta scritta dopo la sistema.
   const giusta: CompitoMinimo = { ...male, id: "k4", creato: "2026-12-08T11:00:00Z", aggiornato: "2026-12-08T11:30:00Z", risposta: `PRESO: @seo · ${a.id} entro 2026-12-30 · rifaccio tutto` };
   const ok = caccia([a.riga], [male, giusta]).lavori[0];

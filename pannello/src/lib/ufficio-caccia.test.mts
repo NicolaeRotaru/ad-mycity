@@ -360,6 +360,7 @@ test("i compiti per un senior, per l'AD e per una stanza chiedono di ricopiare l
     assert.ok(p.ok, `il compito ${JSON.stringify(corpo)} non è partito`);
     assert.match(p.richiesta, /«TROVATO: …», «PRESO: …» o «CHIUSO: …», ricopiale tali e quali/, JSON.stringify(corpo));
     assert.match(p.richiesta, /col nome del senior dopo i due punti se manca/, JSON.stringify(corpo));
+    assert.match(p.richiesta, /«CHIUSO: @seo · …»/, JSON.stringify(corpo));
     assert.match(p.richiesta, /PRESO: @nome · t-xxxxxx entro AAAA-MM-GG · perché», con un giorno vero da oggi a due mesi/, JSON.stringify(corpo));
     assert.match(p.richiesta, /CHIUSO: @nome · t-xxxxxx · com'è finita/, JSON.stringify(corpo));
   }
@@ -708,6 +709,47 @@ test("una riga CHIUSO col nome e la lineetta davanti, o spuntata, chiude; e TROV
   }
   const trovati = trovatiNellaRisposta(compito({ risposta: "1. 🔎 TROVATA: Rifai le foto dei dolci di Natale — 0 foto di stagione su 12 prodotti, catalogo del 2/12" }), roster);
   assert.equal(trovati.length, 1);
+});
+
+// ─── Le prove del sesto collaudo (9/12) ───
+
+test("un lavoro preso dopo che il compito affidato è finito, nel seguito della chat o col comando, è preso e non fatto", () => {
+  const affidato = nelCompito("f1", "2026-12-05T09:00:00Z", "Ho guardato la scheda: mancano orari e foto. Procedo?", { testo: AFFIDO });
+  const seguito = nelCompito("f2", "2026-12-06T09:00:00Z", `Procedo.\nPRESO: @seo · ${T.id} entro 2026-12-20 · aspetto le foto dal fornaio`, { testo: "sì, procedi" });
+  for (const quando of ["2026-12-09T12:00:00Z", "2026-12-28T12:00:00Z"]) {
+    const k = giroDel([affidato, seguito], Date.parse(quando));
+    const l = k.lavori[0];
+    assert.deepEqual([l.stato, l.promessa?.entro, k.conteggi.fatti], ["preso", "2026-12-20", 0], quando);
+  }
+  assert.equal(giroDel([affidato, seguito], Date.parse("2026-12-28T12:00:00Z")).lavori[0].promessa?.ritardo, 8, "dopo la data è in ritardo, non mantenuta");
+  // Anche una promessa scritta male nel seguito dice che il lavoro l'hanno preso: resta da riscrivere, non fatto.
+  const seguitoMale = nelCompito("f4", "2026-12-06T09:00:00Z", `PRESO: @seo · ${T.id} entro 2027-04-01 · rifaccio tutto`, { testo: "sì, procedi" });
+  assert.deepEqual([giroDel([affidato, seguitoMale]).lavori[0].stato, Boolean(giroDel([affidato, seguitoMale]).lavori[0].promessaNonValida)], ["preso", true]);
+  // La data d'esempio del comando `prendo` non è un giorno fisso.
+  assert.throws(() => rigaPreso({ senior: "seo", id: T.id, entro: "domani", quando: "2026-12-06 10:00", oggi: "2026-12-06", motivo: null, roster }), /AAAA-MM-GG/);
+  // Lo stesso col comando `prendo`, scritto nel registro dopo il compito finito.
+  const dopo = rigaPreso({ senior: "seo", id: T.id, entro: "2026-12-20", quando: "2026-12-06 10:00", oggi: "2026-12-06", motivo: null, roster });
+  assert.equal(giroDel([affidato], adesso, [T.riga, dopo].join("\n")).lavori[0].stato, "preso");
+  // Preso prima e poi fatto nel compito affidato resta fatto.
+  const prima = rigaPreso({ senior: "seo", id: T.id, entro: "2026-12-12", quando: "2026-12-04 10:00", oggi: "2026-12-04", motivo: null, roster });
+  const fatto = nelCompito("f3", "2026-12-05T09:00:00Z", "Fatto: scheda con orari e 6 foto.", { testo: AFFIDO });
+  assert.deepEqual([giroDel([fatto], adesso, [T.riga, prima].join("\n")).lavori[0].stato, giroDel([fatto], adesso, [T.riga, prima].join("\n")).lavori[0].promessa?.ritardo], ["fatto", 0]);
+});
+
+test("il «non» conta solo nella stessa frase di «preso», e le parole si guardano intere", () => {
+  const nelAffidato = (r: string) => lavoroDi(giroDel([nelCompito("n1", "2026-12-08T10:00:00Z", r, { testo: AFFIDO })]), T.id);
+  // Promesse vere, in una forma che il lettore non sa leggere: la rete le vede.
+  for (const r of [`Non ho ancora le foto, ma l'ho preso: ${T.id} entro il 20/12`, `Il canone l'ho preso: ${T.id} entro il 20/12`, `Ho PRESO ${T.id}, ENTRO il 20/12`]) {
+    const l = nelAffidato(r);
+    assert.deepEqual([l.stato, l.promessa, Boolean(l.promessaNonValida)], ["preso", null, true], r);
+  }
+  // Frasi che non promettono: il lavoro finito resta fatto.
+  for (const r of [`Lavoro ${T.id} mai preso da me, entro ieri l'ha finito il tech.`, `Ho preso le foto per ${T.id} e le ho messe dentro la scheda.`]) {
+    assert.deepEqual([nelAffidato(r).stato, nelAffidato(r).promessaNonValida], ["fatto", null], r);
+  }
+  // La casella spuntata con la X maiuscola chiude.
+  const preso = nelCompito("n2", "2026-12-08T09:00:00Z", `PRESO: ${T.id} entro 2026-12-12 · aspetto le foto`, { testo: AFFIDO });
+  assert.equal(giroDel([preso, nelCompito("n3", "2026-12-11T09:00:00Z", `- [X] CHIUSO: ${T.id} · scheda completata`)], Date.parse("2026-12-14T12:00:00Z")).lavori[0].stato, "chiuso");
 });
 
 test("un lavoro vero detto al negativo resta un lavoro; «nessuna azione richiesta» no", () => {

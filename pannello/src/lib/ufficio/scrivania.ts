@@ -184,8 +184,12 @@ export function scrivaniaDi(input: { senior: string; okr: Okr | null; quaderno: 
     }
     // Una promessa scritta male non si vede da nessuna parte come data: va riscritta prima di tutto il resto.
     const sbagliata = nonValide[0];
-    if (sbagliata)
-      return `Riscrivi la promessa per «${sbagliata.titolo}»: ${paroleNonValida(sbagliata)}. Scrivi di nuovo «PRESO: @${senior} · ${sbagliata.id} entro AAAA-MM-GG · perché», con un giorno vero entro due mesi.`;
+    if (sbagliata) {
+      const parole = paroleNonValida(sbagliata);
+      // Il motivo «la forma non si legge» dice già come riscriverla: la stessa forma due volte confonde.
+      const come = /scrivila come «PRESO/.test(parole) ? "" : ` Scrivi di nuovo «PRESO: @${senior} · ${sbagliata.id} entro AAAA-MM-GG · perché», con un giorno vero entro due mesi.`;
+      return `Riscrivi la promessa per «${sbagliata.titolo}»: ${parole}.${come}`;
+    }
     if (promesseCieche)
       return `Non vedo le tue promesse: da qui non si legge ${!caccia ? "la caccia ai lavori" : "il registro dei lavori trovati"}. Prima di scegliere, guarda cosa hai promesso e per quando.`;
     if (passaggi.length) return `Raccogli il passaggio di ${passaggi[0].da}: un collega aspetta da te. ${passaggi[0].perche}`;

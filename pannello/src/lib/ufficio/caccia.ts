@@ -265,7 +265,7 @@ export function rigaPreso(i: { senior: string; id: string; entro: string; quando
   if (!RE_SEGNO.test(i.id) || i.id.length !== 8) throw new Error(`«${i.id}» non è il segno di un lavoro trovato (t- e sei cifre)`);
   const entro = String(i.entro ?? "").trim();
   const d = giorniTra(i.oggi, entro);
-  if (!Number.isFinite(d) || giornoRoma(Date.parse(`${entro}T12:00:00Z`)) !== entro) throw new Error(`«${entro}» non è un giorno: scrivi la data come 2026-12-12`);
+  if (!Number.isFinite(d) || giornoRoma(Date.parse(`${entro}T12:00:00Z`)) !== entro) throw new Error(`«${entro}» non è un giorno: scrivi la data come AAAA-MM-GG`);
   if (d < 0) throw new Error(`il ${giornoCorto(entro)} è già passato: una promessa si fa per un giorno che deve ancora venire`);
   if (d > GIORNI_PROMESSA_MAX) throw new Error(`${d} giorni sono troppi per una promessa: spezza il lavoro in pezzi da massimo ${GIORNI_PROMESSA_MAX} giorni`);
   const motivo = i.motivo ? pulisci(i.motivo, 200) : "";
@@ -394,7 +394,8 @@ const E_UNA_RIGA_TROVATO = new RegExp(RE_RIGA_TROVATO.source, "iu");
 /**
  * La rete sotto il lettore: una riga che PROVA a promettere, in una forma che il lettore non sa leggere. Ci vogliono
  * insieme il segno del lavoro, la parola «preso» o «presa», e «entro»: una promessa senza giorno non è una promessa.
- * Un «non» prima di «preso» la esclude («non l'ho preso», «non ancora preso»), e così le righe CHIUSO e TROVATO. Il
+ * Un «non» o un «mai» prima di «preso», nella stessa frase, la esclude («non l'ho preso», «mai preso»), e così le
+ * righe CHIUSO e TROVATO. Nella stessa frase: in «Non ho le foto, ma l'ho preso: … entro …» la promessa c'è. Il
  * quinto collaudo del 9/12 ha visto la rete di prima, senza «entro», scambiare queste frasi per promesse: un lavoro
  * mai preso diventava «preso», uno finito restava «preso» invece di «fatto».
  */
@@ -402,7 +403,7 @@ export function eRigaDellaRete(riga: string): boolean {
   return (
     /\bpres[oa]\b/iu.test(riga) &&
     /\bentro\b/iu.test(riga) &&
-    !/\bnon\b.*\bpres[oa]\b/iu.test(riga) &&
+    !/\b(?:non|mai)\b[^.:;!?,]*\bpres[oa]\b/iu.test(riga) &&
     RE_SEGNO.test(riga.toLowerCase()) &&
     !E_UNA_RIGA_CHIUSO.test(riga) &&
     !E_UNA_RIGA_TROVATO.test(riga)
@@ -786,8 +787,13 @@ export function cacciaLavori(input: {
         .filter((c) => c.testo.includes(l.id) && (!dopo.length || Date.parse(c.aggiornato) > chiusoMs))
         .sort((a, b) => Date.parse(b.aggiornato) - Date.parse(a.aggiornato));
       const c = presi[0];
+      // Una promessa scritta dopo che il compito è finito, per esempio nel seguito della stessa chat o col comando
+      // `prendo`, vuol dire che il lavoro l'hanno preso allora: non è fatto. Prima risultava «fatto, promessa
+      // mantenuta» anche se nessuno l'aveva fatto (sesto collaudo del 9/12).
+      const fattoMs = Date.parse(c?.aggiornato ?? "");
+      const presoDopo = [...(promesseDi.get(l.id) ?? []), ...(rifiutateDi.get(l.id) ?? [])].some((p) => p.ms > fattoMs);
       // Un compito finito che risponde «PRESO: … entro …» ha preso il lavoro, non l'ha fatto.
-      if (c?.stato === "fatto" && !presiCompito.get(c.id)?.has(l.id)) {
+      if (c?.stato === "fatto" && !presiCompito.get(c.id)?.has(l.id) && !presoDopo) {
         stato = "fatto";
         esito = c.esito;
         const ms = Date.parse(c.aggiornato);
