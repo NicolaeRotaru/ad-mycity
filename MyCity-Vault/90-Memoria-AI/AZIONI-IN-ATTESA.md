@@ -33,28 +33,18 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ### 🟡 #334 — Scegli come far uscire i video su TikTok · ⏳ accodata 2026-12-09 03:58 · @builder-automazioni
 
-**In parole semplici.** Il pubblicatore automatico parla con Instagram e Facebook, non con TikTok. Su n8n non c'è nessuna chiave TikTok. TikTok dà il collegamento ufficiale solo a programmi che passano un suo esame. Finché non lo passano, i video escono visibili solo a te. E l'esame chiede programmi per tanti utenti, non per uso interno: il nostro rischia di non passarlo.
+**Scelta.** Il collegamento ufficiale di TikTok chiede un esame difficile per un uso interno. Consiglio: video e testo su Telegram all'ora giusta, e pubblichi tu. «ok 334» per questa, «334 esterno» per un programma a pagamento. Dettagli: `consegne/social/mycity/collegamento-social-2026-12-09.md`.
 
-**Cosa cambia per te.** Le strade sono tre. Prima, consigliata: all'ora giusta ti arriva su Telegram il video col suo testo, e lo pubblichi tu in 30 secondi. Non costa niente e parte subito. Seconda: un programma di pubblicazione esterno, già approvato da TikTok, che pubblica da solo; di solito costa un abbonamento al mese, da scegliere insieme. Terza: costruire noi il collegamento ufficiale, con settimane d'attesa e l'esame incerto.
-
-**Cosa devi fare tu.** Scrivere «ok 334» per la prima strada, oppure «334 esterno» per la seconda, e preparo il confronto dei prezzi.
-
-**Cosa non ho verificato.** Non ho provato il collegamento ufficiale di TikTok. Non so se il caricamento come bozza nella tua casella TikTok chiede lo stesso esame: la documentazione trovata non lo dice. Non ho confrontato i prezzi dei programmi esterni.
-
-Cosa cambia: i reel di MyCity escono anche su TikTok all'ora del calendario, con te che premi pubblica oppure da soli.
-Se va bene: con «ok 334» aggiungo al calendario il promemoria TikTok su Telegram, col file e il testo pronti da incollare.
-
-Dettagli: account TikTok @mycity054 (fatto `social.profili-mycity`). Credenziali n8n al 2026-12-09 03:55: 15, nessuna TikTok. Content Posting API: i client non verificati pubblicano solo con visibilità SELF_ONLY, al massimo 5 utenti in 24 ore, e la verifica chiede app per un pubblico ampio (developers.tiktok.com, Direct Post e Content Sharing Guidelines). Il token TikTok scade ogni 24 ore e usa client_key: la credenziale OAuth2 generica di n8n va adattata.
+Cosa cambia: i reel di MyCity escono anche su TikTok all'ora del calendario, gratis.
+Se va bene: aggiungo al calendario il promemoria TikTok su Telegram.
 
 ---
 
 ### 🔴 #333 — Collega Instagram e la pagina di MyCity al pubblicatore automatico · ⏳ accodata 2026-12-08 01:25 · aggiornata 2026-12-09 03:58 · @builder-automazioni
 
-**Aggiornamento 2026-12-09 03:58:** Nicola ha scritto «devo collegare i miei account ig, fb e tt per pubblicare su di essi». Ricontrollato alle 03:55: il pubblicatore vede ancora solo le due pagine di Tropico Latino. Buona notizia: la chiave ha già tutti i permessi per pubblicare post, storie e reel su Instagram e Facebook. Quindi non va rigenerata: basta assegnarle la pagina «mycity» e mycity.pc (passi 1-3 qui sotto). Va rigenerata solo per la pubblicità, perché manca il permesso delle inserzioni (card #296). TikTok è la card #334.
+**In parole semplici.** Il pubblicatore automatico è il flusso di n8n che fa uscire da solo i post dei clienti dell'agenzia. Oggi non può pubblicare per MyCity: Meta deve dargli la pagina «mycity» e mycity.pc.
 
-**In parole semplici.** Il pubblicatore automatico è il flusso di n8n che fa uscire da solo i post dei clienti dell'agenzia. Oggi non può pubblicare per MyCity. L'ho controllato alle 13:00 dell'8/12: vede solo le due pagine di Tropico Latino, e nel foglio dei clienti MyCity non c'è. Meta deve dargli il permesso sulla pagina «mycity» e su mycity.pc.
-
-**Cosa cambia per te.** Esempio: il carosello di mercoledì 9 alle 13:00 esce da solo, anche se sei in giro. Senza questo passaggio lo pubblichi tu dal telefono, ogni volta. Con lo stesso permesso può partire anche la pubblicità da 100 € (card #296).
+**Cosa cambia per te.** Esempio: il carosello di mercoledì 9 alle 13:00 esce da solo, anche se sei in giro. Senza questo passaggio lo pubblichi tu dal telefono, ogni volta.
 
 **Cosa devi fare tu.** Circa dieci minuti, dal computer.
 1. Nell'app di Instagram trasforma mycity.pc in un account professionale (Impostazioni, Tipo di account) e collegalo alla pagina Facebook «mycity».
@@ -62,12 +52,12 @@ Dettagli: account TikTok @mycity054 (fatto `social.profili-mycity`). Credenziali
 3. Nella stessa pagina, alla voce Utenti di sistema: assegna pagina e Instagram all'utente di sistema che usa già per Tropico Latino, col controllo completo.
 4. Scrivi «ok 333».
 
-**Cosa non ho verificato.** Il tuo portafoglio su Meta non lo vedo. Non so se il permesso che ha oggi l'utente di sistema basta anche per una pagina nuova. Se non basta, va rigenerato il suo codice di accesso, e te lo dico al primo tentativo.
+**Cosa non ho verificato.** Il tuo portafoglio su Meta non lo vedo. La chiave ha già i permessi per pubblicare: non va rigenerata, salvo per la pubblicità.
 
 Cosa cambia: i post e le storie di MyCity escono da soli all'ora scritta nel calendario, anche quando consegni.
 Se va bene: attivo MyCity nel foglio dei clienti, provo una storia di prova e poi carico le uscite del pacchetto (card #332) con data e ora.
 
-Dettagli: flusso «01 · Pubblica contenuti (Instagram + Facebook)» (HP8njF4fXq3aTXDa) legge il foglio «Social Clienti», righe con stato approvato e data_ora; il cliente vuole ig_user_id e fb_page_id, che scrive il flusso «10 · Attiva cliente». Controllo dell'8/12 13:00 con «AD · Calendario e Meta (a mano)»: me/accounts restituisce solo «Tropico Latino » e «El Tropico Latino»; la scheda Clienti ha 16 righe, nessuna di MyCity. Ricontrollato alle 15:49 dell'8/12 (esecuzione 16343): uguale, solo le due pagine di Tropico Latino coi loro Instagram. Le storie pubblicate dall'API non hanno l'adesivo link: resta la freccia verso «Invia messaggio». TikTok non ha pubblicatore: sempre a mano. Fatto `social.profili-mycity`.
+Dettagli: flussi, ID, permessi e controlli in `consegne/social/mycity/collegamento-social-2026-12-09.md`. TikTok: card #334.
 
 ---
 
