@@ -102,7 +102,8 @@ test("nel taglio restano le righe più recenti, entro un quarto dello spazio, in
   assert.ok(!ricopiate.includes("scheda numero 0 del forno"), "la prima riga, la più vecchia, è quella che cede");
   assert.ok(ricopiate.length <= Math.floor(MAX_RISPOSTA / 4) + RIGHE_RICOPIATE.length + 4, "le righe ricopiate stanno in un quarto dello spazio");
   // Le forme col nome davanti, con l'emoji o col titolo si ricopiano come le legge la caccia.
-  const fondo = ["seo: PRESO: t-6f152d entro 2026-12-20", "📌 PRESO: @seo · t-0a0b0c entro 2026-12-21", "### ✅ CHIUSO: @seo · t-0d0e0f · fatto"];
+  // Anche la promessa scritta in una forma che il lettore non sa leggere: la rete la vede, e il taglio non la perde.
+  const fondo = ["seo: PRESO: t-6f152d entro 2026-12-20", "📌 PRESO: @seo · t-0a0b0c entro 2026-12-21", "### ✅ CHIUSO: @seo · t-0d0e0f · fatto", "Ho preso t-0f0f0f: lo finisco entro il 20/12"];
   const u = taglia(`${testa}\n${fondo.join("\n")}`);
   for (const r of fondo) assert.ok(u.slice(u.indexOf(RIGHE_RICOPIATE)).includes(r), r);
 });

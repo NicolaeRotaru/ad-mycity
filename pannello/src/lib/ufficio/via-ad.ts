@@ -1,4 +1,4 @@
-import { RE_RIGA_CASELLA } from "./caccia";
+import { RE_RIGA_CASELLA, eRigaDellaRete } from "./caccia";
 /**
  * I COMPITI DELL'UFFICIO LI FA L'AD SUL PIANO MAX, PASSANDO DA n8n (Nicola, 8/12/2026: «quella che mi consigli»).
  *
@@ -144,11 +144,12 @@ export const RIGHE_RICOPIATE = "Righe per la casella «Lavori trovati», ricopia
 /**
  * Una risposta troppo lunga si taglia tenendo l'inizio. Le righe TROVATO, PRESO e CHIUSO però stanno in fondo: tagliando
  * si perdevano proprio quelle (collaudo del 9/12). Si ricopiano dopo il taglio, le più recenti, entro un quarto dello
- * spazio; una riga che c'era già prima del taglio non fa danno, perché la caccia tiene l'ultima per segno.
+ * spazio; una riga che c'era già prima del taglio non fa danno, perché la caccia tiene l'ultima per segno. Si ricopiano
+ * anche le promesse scritte in una forma che il lettore non sa leggere (`eRigaDellaRete`): senza, il taglio le perdeva.
  */
 export function taglia(s: string): string {
   if (s.length <= MAX_RISPOSTA) return s;
-  const righe = s.split("\n").filter((r) => RE_RIGA_CASELLA.test(r)).map((r) => (r.length > 600 ? r.slice(0, 600) : r));
+  const righe = s.split("\n").filter((r) => RE_RIGA_CASELLA.test(r) || eRigaDellaRete(r)).map((r) => (r.length > 600 ? r.slice(0, 600) : r));
   const tenute: string[] = [];
   let spazio = Math.floor(MAX_RISPOSTA / 4);
   for (const r of righe.reverse()) {

@@ -323,8 +323,12 @@ export function leggiRegistro(testo: string | null, roster: Set<string>, aIso: (
  * si scartava in silenzio, e il lavoro affidato risultava «fatto»).
  */
 const SIMBOLI = String.raw`[^\p{L}\p{N}\n]*`;
-/** Il prefisso, più il nome del senior se c'è: «seo: PRESO:», «@seo · PRESO:», «**seo**: PRESO:». */
-const DAVANTI = String.raw`^${SIMBOLI}(?:\d{1,2}[.)]${SIMBOLI})?(?:@?([a-z0-9-]+)${SIMBOLI}[:·]${SIMBOLI})?`;
+/**
+ * Il prefisso, più il nome del senior se c'è: «seo: PRESO:», «@seo · PRESO:», «**seo**: PRESO:», «@seo — CHIUSO:», e
+ * «@seo CHIUSO:» solo con la chiocciola (senza, «Lavoro CHIUSO» leggerebbe «Lavoro» come un nome). Anche la casella
+ * spuntata «- [x] CHIUSO:» (quinto collaudo del 9/12: queste forme lasciavano in ritardo un lavoro finito).
+ */
+const DAVANTI = String.raw`^${SIMBOLI}(?:\d{1,2}[.)]${SIMBOLI})?(?:\[[ xX]\]${SIMBOLI})?(?:@?([a-z0-9-]+)(?:${SIMBOLI}[:·—–]|(?<=@[a-z0-9-]+)\s)${SIMBOLI})?`;
 /** Dopo la parola: i due punti, una lineetta, una cella di tabella, o direttamente il nome o il segno del lavoro. */
 const DOPO = String.raw`\s*(?:[:|—–-]|(?=\s+(?:@|t-[0-9a-f]{6})))\s*(.+)$`;
 const RE_RIGA_TROVATO = new RegExp(String.raw`^${SIMBOLI}(?:\d{1,2}[.)]${SIMBOLI})?TROVAT[OA][_*]*\s*:\s*(.+)$`, "gimu");
@@ -385,6 +389,25 @@ const rigaFinale = (tipo: string, flag = "gimu") => new RegExp(`${DAVANTI}${tipo
 const RE_RIGA_PRESO = rigaFinale("PRES[OA]");
 const RE_RIGA_CHIUSO = rigaFinale("CHIUS[OA]");
 const E_UNA_RIGA_CHIUSO = rigaFinale("CHIUS[OA]", "iu");
+const E_UNA_RIGA_TROVATO = new RegExp(RE_RIGA_TROVATO.source, "iu");
+
+/**
+ * La rete sotto il lettore: una riga che PROVA a promettere, in una forma che il lettore non sa leggere. Ci vogliono
+ * insieme il segno del lavoro, la parola «preso» o «presa», e «entro»: una promessa senza giorno non è una promessa.
+ * Un «non» prima di «preso» la esclude («non l'ho preso», «non ancora preso»), e così le righe CHIUSO e TROVATO. Il
+ * quinto collaudo del 9/12 ha visto la rete di prima, senza «entro», scambiare queste frasi per promesse: un lavoro
+ * mai preso diventava «preso», uno finito restava «preso» invece di «fatto».
+ */
+export function eRigaDellaRete(riga: string): boolean {
+  return (
+    /\bpres[oa]\b/iu.test(riga) &&
+    /\bentro\b/iu.test(riga) &&
+    !/\bnon\b.*\bpres[oa]\b/iu.test(riga) &&
+    RE_SEGNO.test(riga.toLowerCase()) &&
+    !E_UNA_RIGA_CHIUSO.test(riga) &&
+    !E_UNA_RIGA_TROVATO.test(riga)
+  );
+}
 
 const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
 const RE_ENTRO = /\bentro\b\s*(?:il\s+|:\s*)?([^·]*)/iu;
@@ -468,7 +491,7 @@ export function promesseDellaRisposta(c: CompitoMinimo, roster: Set<string>): { 
         .join(" - ") || null;
     const rifiuta = (perche: string) => ultima.set(id, { r: { id, chi, quando, perche, n: 0 } });
     if (!entro) {
-      rifiuta(scritto ? `la data «${pulisci(scritto, 40)}» non si legge: scrivila come 2026-12-12` : "manca la data: scrivi «entro 2026-12-12»");
+      rifiuta(scritto ? `la data «${pulisci(scritto, 40)}» non si legge: scrivila come AAAA-MM-GG` : "manca la data: scrivi «entro AAAA-MM-GG»");
       continue;
     }
     try {
@@ -479,15 +502,17 @@ export function promesseDellaRisposta(c: CompitoMinimo, roster: Set<string>): { 
     }
     ultima.set(id, { p: { id, chi, entro, quando, motivo: motivo ? pulisci(motivo, 200) : null, n: 0 } });
   }
-  // La rete sotto il lettore: una riga col segno del lavoro e la parola «preso», in una forma che il lettore non sa
-  // leggere, non sparisce. Chi l'ha scritta il lavoro l'ha preso: torna fra le rifiutate, e il lavoro non è mai «fatto»
-  // (quarto collaudo del 9/12: la forma della parola cambiava, e la riga si perdeva). Nel dubbio, non è fatto.
+  // La rete sotto il lettore (vedi `eRigaDellaRete`): una promessa scritta in una forma che il lettore non sa leggere
+  // non sparisce, torna fra le rifiutate da riscrivere (quarto collaudo del 9/12). Vale solo nel compito che ha affidato
+  // quel lavoro, cioè che ne porta il segno: altrove un senior il segno lo cita e basta, per esempio ricopiando la sua
+  // scrivania, e una frase non diventa una promessa (quinto collaudo del 9/12).
+  const affidati = c.testo.toLowerCase();
   for (const riga of testo.split("\n")) {
-    if (!/\bpres[oa]\b/iu.test(riga) || E_UNA_RIGA_CHIUSO.test(riga)) continue;
+    if (!eRigaDellaRete(riga)) continue;
     const id = riga.toLowerCase().match(RE_SEGNO)?.[0];
-    if (!id || ultima.has(id)) continue;
+    if (!id || ultima.has(id) || !affidati.includes(id)) continue;
     const chi = chiDellaRiga(undefined, riga.match(/@[a-z0-9-]+/i)?.[0] ?? "", c, roster);
-    ultima.set(id, { r: { id, chi, quando, perche: `la riga PRESO non si legge: scrivila come «PRESO: @nome · ${id} entro 2026-12-12 · perché»`, n: 0 } });
+    ultima.set(id, { r: { id, chi, quando, perche: `la forma non si legge, scrivila come «PRESO: @nome · ${id} entro AAAA-MM-GG · perché»`, n: 0 } });
   }
   const valide: Preso[] = [];
   const rifiutate: Rifiutato[] = [];
