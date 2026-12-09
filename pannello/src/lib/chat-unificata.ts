@@ -1,5 +1,7 @@
-// 💬 Chat unificata — una sola conversazione visibile ovunque (Assistente, fluttuante, ParlaCasella).
+// 💬 Chat unificata — una sola conversazione visibile ovunque (oggi: le caselle «Parla con questa casella»).
 // Evento leggero: chi aggiorna il thread lo pubblica; le altre superfici si allineano senza loop.
+// La chat del Worker (Assistente e finestra fluttuante), che era l'altra origine, è stata tolta dal
+// Pannello il 9/12/2026: resta l'origine «casella».
 
 export type ChatUnificataMsg = {
   role: "user" | "assistant";
@@ -15,7 +17,7 @@ export type DettaglioChatUnificata = {
 
 export const EVENTO_CHAT_UNIFICATA = "mycity:chat-unificata";
 
-type Payload = DettaglioChatUnificata & { origine: "casella" | "assistente" };
+type Payload = DettaglioChatUnificata & { origine: "casella" };
 
 let ultima: Payload | null = null;
 

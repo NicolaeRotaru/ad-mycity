@@ -63,7 +63,6 @@ prova("AR-220: un campo già a norma non viene toccato (la cura non è un rifaci
 
 prova("AR-220: i campi veri del Pannello passano dalla regola, non se la riscrivono", () => {
   const attesi = [
-    "components/BarraScritturaChat.tsx",
     "components/ParlaCasella.tsx",
     "components/ChatCasella.tsx",
     "components/AutoCoscienza.tsx",

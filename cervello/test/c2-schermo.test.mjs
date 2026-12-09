@@ -187,19 +187,30 @@ test("AR-244 · spostandosi nel Pannello, l'indirizzo dice DOVE sei (prima resta
   await p.close();
 });
 
-test("AR-248 · il cassetto chiuso non esiste nella pagina (prima era solo spinto fuori schermo)", async () => {
-  // La prova a schermo di quello che `c2-cassetto.test.mjs` prova come decisione: a cassetto
-  // chiuso il suo contenuto NON deve stare nella pagina. Prima c'era, spinto fuori dai bordi con
-  // `-translate-x-full`, e ogni ridisegno se lo attraversava tutto.
+// «AR-248 · il cassetto chiuso non esiste nella pagina» apriva `/?a=assistente` e guardava il cassetto
+// delle conversazioni del Worker: la chat del Worker è stata tolta dal Pannello il 9/12/2026, e il
+// cassetto con lei. Al suo posto, la prova a schermo che la chat non c'è più e che un vecchio
+// «assistente» — nell'indirizzo, in cronologia o in un evento di navigazione — porta alla Home.
+test("9/12/2026 · la chat del Worker non c'è più, e un vecchio «assistente» porta alla Home", async () => {
   const { p, errori } = await apri("/?a=assistente");
-  await p.waitForTimeout(2500);
-  const intestazione = p.getByText("Conversazioni", { exact: true });
-  assert.equal(await intestazione.count(), 0, "il cassetto chiuso è ancora montato nella pagina");
-  const bottone = p.locator('[aria-label*="onversazioni"], button[title*="onversazioni"]').first();
-  assert.ok(await bottone.count(), "non trovo il bottone che apre il cassetto");
-  await bottone.click();
-  await p.waitForTimeout(900);
-  assert.equal(await intestazione.count(), 1, "aperto, il cassetto deve esserci davvero");
+  const home = p.getByText("🏠 Cosa conta ora");
+  await home.first().waitFor({ state: "visible", timeout: 30000 });
+  assert.equal(await p.locator('button[aria-label="Apri il Worker"]').count(), 0, "il bottone «Apri il Worker» è tornato");
+  // Un evento di navigazione verso «assistente» (com'erano i vecchi link interni) non apre niente.
+  await p.evaluate(() => window.dispatchEvent(new CustomEvent("mycity:vai", { detail: { vista: "azioni" } })));
+  await p.waitForFunction(() => window.location.search.includes("a=azioni"), null, { timeout: 20000 });
+  await p.evaluate(() => window.dispatchEvent(new CustomEvent("mycity:vai", { detail: { vista: "assistente" } })));
+  await home.first().waitFor({ state: "visible", timeout: 20000 });
+  // Una voce di cronologia rimasta con «assistente» (history.state sopravvive al ricaricamento).
+  await p.evaluate(() => window.dispatchEvent(new CustomEvent("mycity:vai", { detail: { vista: "azioni" } })));
+  await p.waitForFunction(() => window.location.search.includes("a=azioni"), null, { timeout: 20000 });
+  assert.equal(await home.count(), 0, "sull'area Azioni la Home non deve essere a schermo");
+  await p.evaluate(() => {
+    window.history.pushState({ vista: "assistente" }, "", window.location.pathname);
+    window.history.pushState({ vista: "azioni" }, "", window.location.pathname);
+  });
+  await p.goBack({ waitUntil: "commit" }).catch(() => {});
+  await home.first().waitFor({ state: "visible", timeout: 20000 });
   assert.deepEqual(errori.filter((e) => e.startsWith("PAGEERROR")), []);
   await p.close();
 });

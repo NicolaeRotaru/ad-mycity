@@ -120,7 +120,9 @@ test("tutti gli strati noti sono registrati, non solo quelli che qualcuno ha vis
   const REPO = join(QUI, "..", "..");
   const page = readFileSync(join(REPO, "pannello/src/app/page.tsx"), "utf8");
   const doc = readFileSync(join(REPO, "pannello/src/components/aree/Documenti.tsx"), "utf8");
-  for (const nome of ["menu", "conversazioni", "worker-conversazioni"]) {
+  // «conversazioni» e «worker-conversazioni» erano i cassetti della chat del Worker, tolta dal
+  // Pannello il 9/12/2026: in page.tsx resta il menù.
+  for (const nome of ["menu"]) {
     assert.match(page, new RegExp(`useStrato\\("${nome}"`), `page.tsx: lo strato «${nome}» non è navigabile`);
   }
   for (const nome of ["archivio-cartella", "archivio-documento"]) {
