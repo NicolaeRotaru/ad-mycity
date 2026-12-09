@@ -1,24 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 03:40",
+  "aggiornato": "2026-12-09 03:57",
   "scansioni": [
-    {
-      "quando": "2026-10-27 12:57",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "La newsletter risulta spenta, ma il server continua ad accettare iscrizioni e a mandare l'email di conferma"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/gift-cards/checkout/route.ts": "c501841fadd5",
-        "app/api/newsletter/route.ts": "f49c342a4372"
-      }
-    },
     {
       "quando": "2026-10-27 12:57",
       "casa": "marketplace",
@@ -7491,6 +7474,33 @@
         "cervello/salute.mjs": "1f07e2fefd18",
         "cervello/scorecard-rubrica.mjs": "c687cc82fa8e",
         "cervello/turno-senior.mjs": "bf29e3596f98",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:57",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "ce5c12f06b2f",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "39f166d494e7",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "886c0e38e2be",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "f66f2e3f0b11",
+        "cervello/turno-senior.mjs": "ee9362d9a94e",
         "cervello/utilizzo-senior.mjs": "459321aa13f1"
       }
     }

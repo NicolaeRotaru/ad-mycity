@@ -28,8 +28,8 @@ portiamo noi. La seconda: che a Mario arriveranno tanti ordini.
 
 ## Cosa devi fare
 - **Prima delle 10, sappi chi porta le consegne questa settimana.** All'ultima lettura (16/11) nel sito c'erano
-  0 fattorini approvati. L'ordine di Pane Quotidiano del 13/11 è rimasto fermo proprio per questo. Se non lo sai,
-  al banco prometti solo il ritiro in negozio.
+  0 fattorini approvati. L'ordine di Pane Quotidiano del 13/11 è rimasto fermo proprio per questo. Finché non lo sai,
+  di' a Mario che per ora i clienti passano a prendere la spesa da lui.
 - **Alla fine della visita chiedi a Mario il numero e il permesso di scrivergli.** Senza quel sì, il messaggio
   della sera non parte.
 - Se stasera hai un quarto d'ora, scrivi «allenami per Mario»: faccio io il fruttivendolo in chat. È facoltativo.
@@ -189,7 +189,7 @@ motivo è vero: è quello che gli hai promesso al banco, le condizioni per iscri
 > Buonasera Mario, sono Nicola di MyCity, passato oggi in negozio. Grazie del tempo, col negozio aperto.
 > Come le avevo detto, le scrivo le condizioni, così le ha sotto mano.
 > – Stare su MyCity non costa niente.
-> – MyCity tiene il 10% su quello che le arriva dal sito, anche se è un cliente suo.
+> – Su ogni ordine che arriva dal sito, un decimo resta a MyCity, anche se il cliente è suo.
 > – Chi le telefona continua come adesso. Lì non prendo niente.
 > – Foto e schede dei prodotti le facciamo noi. I prezzi li decide lei.
 > Martedì 15 ripasso con le schede dei suoi prodotti già scritte, così decide guardando una cosa vera.

@@ -7,4 +7,7 @@ Gli script sono gli stessi usati nel collaudo. Tutti prendono come primo argomen
 
 Sola lettura: `conserva.mjs <prima> <dopo>`, `date-lettori.mjs <prima> <dopo>`, `simula-futuro.mjs <copia> <oggi> <minimo>`, `attacchi.mjs <copia>`, `formati.mjs <copia>`, `pagella-ricalcolo.mjs <copia>`, `impatto*.mjs <copia>`, `turno-motori.mjs <copia>`.
 
-Scrivono nella copia (mai sul repo vero): `disco.mjs <copia> <cartella-temporanea>` (scrive solo nella cartella temporanea), `qa-designer-e2e.mjs <copia>` (rimette il quaderno com'era ma lascia un archivio nuovo da togliere), `mutanti.mjs <copia>` (cambia un programma alla volta e lo rimette).
+Questi scrivono nella copia, mai sul repo vero:
+- `disco.mjs <copia> <cartella-temporanea>`: scrive solo nella cartella temporanea.
+- `qa-designer-e2e.mjs <copia>`: rimette il quaderno com'era, ma lascia un archivio nuovo da togliere.
+- `mutanti.mjs <copia>`: cambia un programma alla volta e lo rimette.
