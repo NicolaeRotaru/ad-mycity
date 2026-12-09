@@ -5,8 +5,8 @@ description: >-
   di «scrivere le schede dalle foto», «fare il giro delle schede», «guardare le foto mandate dai negozi», o quando
   il messaggio dice «GIRO SCHEDE DALLE FOTO». La sessione legge dal sito le foto che i negozi hanno mandato da
   «Manda le foto», le guarda una per una e manda al sito una PROPOSTA di scheda per ogni prodotto (nome, descrizione,
-  categoria, parole chiave). Le proposte aspettano Nicola in Admin → «Schede dalle foto»: nessuna arriva al
-  negozio senza la sua approvazione. NON scrive mai prezzo, unità del prezzo, stato, allergeni o ingredienti, NON
+  categoria, parole chiave). Le proposte aspettano Nicola in Admin → «Da approvare»: nessuna arriva al
+  negozio senza la sua approvazione, e dopo il suo sì il prodotto completo va in vetrina da solo. NON scrive mai prezzo, unità del prezzo, stato, allergeni o ingredienti, NON
   scrive ai negozi e NON tocca il database: parla solo con la porta del sito. NON è la scheda di un'attività nuova
   da una foto della vetrina (quella è `scheda-da-foto`).
 ---
@@ -18,7 +18,14 @@ description: >-
 Il negozio fotografa un prodotto, scrive il nome in una parola e il prezzo, e preme «Manda le foto» sul sito.
 Nasce una bozza che i clienti non vedono. Tu guardi le foto e scrivi la scheda: un nome curato, una descrizione
 vera, la categoria giusta. La scheda non va al negozio: va a Nicola, che in Admin la approva o la scarta. Solo
-dopo il suo «Approva» entra nella bozza, e il negozio riceve un avviso per controllarla e pubblicarla.
+dopo il suo «Approva» entra nella bozza. Se il prodotto è completo per la vendita (foto, nome, descrizione, prezzo,
+categoria e, per un alimento, allergeni e ingredienti scritti dal negozio) va in vetrina da solo; se manca qualcosa
+resta bozza. In tutti e due i casi il negozio riceve un avviso che dice cosa è successo (Nicola, 9/12/2026 sera:
+«io approvo tutto e tu glielo metti da solo»).
+
+Una conseguenza per te: quello che scrivi va davanti ai clienti appena Nicola dice sì. Scrivi solo quello che si
+vede nelle foto o che il negozio ha scritto, mai una promessa che non puoi controllare («il più buono di
+Piacenza», «senza conservanti»).
 
 ## Perché il giro è fatto così (non si cambia per fare prima)
 
@@ -85,7 +92,7 @@ nell'intestazione `x-mycity-secret`: tu non lo vedi e non lo chiedi mai.
      volte; poi lasciala e scrivila nel resoconto.
    - 409 → già scritta o già decisa: vai avanti.
 5. **Il resoconto**, alla fine, in tre righe semplici: quante schede hai scritto, quante con un dubbio (e quali
-   negozi), quante non sei riuscito a mandare e perché. Chiudi con «Le trovi in Admin → Schede dalle foto». È il
+   negozi), quante non sei riuscito a mandare e perché. Chiudi con «Le trovi in Admin → Da approvare». È il
    testo che arriva a Nicola sul telefono: niente codici, niente percorsi.
 
 ## Cosa non fai mai

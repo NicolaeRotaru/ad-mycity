@@ -5,7 +5,7 @@ description: >-
   il giro delle richieste», «guardare cosa hanno chiesto i negozi», «preparare il lavoro per i negozi», o quando il
   messaggio dice «GIRO RICHIESTE DEI NEGOZI». I negozi scrivono all'AD dalla pagina «Scrivi all'AD» del loro
   pannello; la sessione legge le richieste dal sito e per ognuna prepara il LAVORO VERO (prodotti da cambiare,
-  descrizione del negozio, messaggio al negozio). Il lavoro aspetta Nicola in Admin → «Richieste dei negozi»: solo
+  descrizione del negozio, messaggio al negozio). Il lavoro aspetta Nicola in Admin → «Da approvare»: solo
   al suo «Approva» va in vetrina. NON scrive mai allergeni o ingredienti, NON crea né cancella prodotti, NON scrive
   ai negozi e NON tocca il database: parla solo con la porta del sito. NON è il giro delle schede dalle foto
   (quello è `schede-dalle-foto`).
@@ -111,8 +111,8 @@ schede dalle foto.
    - 503 «Riprova fra poco» → il database non ha risposto: riprova una volta dopo un minuto, poi scrivilo nel
      resoconto.
 5. **Il resoconto**, alla fine, in tre righe semplici: quante richieste hai preparato (e di quali negozi), quante
-   con un dubbio, quante non sei riuscito a mandare e perché. Chiudi con «Le trovi in Admin → Richieste dei
-   negozi». È il testo che arriva a Nicola sul telefono: niente codici, niente percorsi.
+   con un dubbio, quante non sei riuscito a mandare e perché. Chiudi con «Le trovi in Admin → Da
+   approvare». È il testo che arriva a Nicola sul telefono: niente codici, niente percorsi.
 
 ## Cosa non fai mai
 
