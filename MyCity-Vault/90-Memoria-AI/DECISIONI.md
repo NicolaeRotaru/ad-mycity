@@ -3135,3 +3135,10 @@ Ha ripubblicato tre volte lo stesso codice di main (db5164c). L'ultima pubblicaz
 - **Cosa cambia:** l'interruttore `AI_NEGOZI_ACCESA` torna `false` nella richiesta del sito numero 430. Senza chiave, dal 6/12 ogni pulsante dell'IA rispondeva «Servizio AI non configurato». Chiusa la card «Metti la chiave dell'IA su Vercel».
 - **Prossimo passo, da decidere con Nicola:** come l'AD prepara i prodotti con l'IA per i negozi (foto su WhatsApp, scheda pronta, il negozio approva).
 
+
+## 2026-12-09 04:20 — Le schede dei prodotti dalle foto: le scrive l'AD, le approva Nicola una per una (🟡, decisione di Nicola)
+- **Cosa:** Nicola, verso le 03:40: «c'è un modo per girarti le foto del prodotto automatica, senza doverlo farlo io», poi «sì costruiscilo, con la mia approvazione su ogni scheda, e l'approvazione è una pagina di una voce del menu dentro admin».
+- **Come funziona:** il negozio manda foto, nome breve e prezzo da «Manda le foto» e nasce una bozza che i clienti non vedono. Ogni giorno una sessione cloud dell'AD, col piano Max, legge le foto e manda una proposta di scheda. Nicola la approva o la scarta in Admin → «Schede dalle foto». Solo approvata entra nella bozza, e il negozio riceve un avviso per controllarla e pubblicarla.
+- **Perché così:** il sito non può usare l'abbonamento per le richieste dei negozi (decisione delle 02:55). Qui il negozio non parla mai con Claude: l'AD lavora per Nicola su materiale che Nicola rivede scheda per scheda. L'approvazione è la parte che tiene il giro dentro le regole di Anthropic: non si toglie per fare prima.
+- **Cosa l'AD non scrive mai:** prezzo, stato, allergeni, ingredienti e le altre dichiarazioni del negozio (bio, origine, senza glutine…).
+- **Per accenderla servono quattro passi di Nicola:** unire la modifica del sito, applicare la migrazione 999zr, mettere lo stesso segreto su Vercel e nel modulo dei segreti dell'ambiente cloud, dare il via all'attività pianificata.
