@@ -105,8 +105,9 @@ per chi vuole leggere tutto.
 - ✅ GOLD: un pre-mortem su «accendere la carta» (esempio) che trova come prima ragione contro «il conto del negozio non
   è ancora verificato da Stripe» e rimanda alla condizione già scritta in `pagamenti.al-lancio` → l'attacco usa una
   regola del registro, e la decisione aspetta il fatto giusto invece di un'opinione.
-- ✅ GOLD: «la mossa proposta chiede al negozio di imparare un'app nuova: rompe un paletto (`prodotto.paletti`).
-  Alternativa scartata troppo in fretta: la stessa cosa su WhatsApp con l'anteprima da approvare» → la ragione contro
+- ✅ GOLD: «la mossa proposta chiede al negozio un'app in più oltre a quella minima degli ordini: rompe il paletto 3
+  (`prodotto.paletti`, riscritto il 1/11/2026). Alternativa scartata troppo in fretta: la stessa cosa sul sito, con
+  l'anteprima da approvare dopo l'avviso via app ed email» → la ragione contro
   porta con sé una strada migliore.
 - ✅ GOLD: una riga sola su una decisione reversibile: «se il post delle 18 va male, domani si sposta alle 12» → lo
   sforzo dell'attacco è proporzionato al costo dell'errore.

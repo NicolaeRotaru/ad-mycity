@@ -69,7 +69,8 @@
         "quando giriamo dal cliente?",
         "cosa è in ritardo questa settimana",
         "metti in fila i lavori dei clienti",
-        "il calendario di produzione"
+        "il calendario di produzione",
+        "quando passa SDG dal cliente?"
       ],
       "r": [
         [
@@ -152,6 +153,10 @@
         [
           "la scheda Google del cliente",
           "recensioni-google"
+        ],
+        [
+          "il costo e il margine di ogni servizio",
+          "controllo-gestione"
         ]
       ],
       "c": "il product manager dell'offerta dei servizi: decidi cosa c'è nella scatola, il prezzo lo decide un altro",
@@ -708,7 +713,7 @@
       "p": "il canale WhatsApp di MyCity e dei negozi — WhatsApp Business e la piattaforma per le aziende, il catalogo, i modelli di messaggio approvati da Meta, il consenso di chi riceve, i costi per conversazione, le liste e le regole che fanno bloccare un numero",
       "q": [
         "mandiamo un messaggio WhatsApp ai clienti",
-        "il modello di messaggio non è stato approvato",
+        "Meta ha rifiutato il modello di messaggio",
         "quanto costa un messaggio su WhatsApp",
         "il listino su WhatsApp",
         "il numero rischia il blocco?"
@@ -745,7 +750,7 @@
       "e": "🗨️",
       "s": 2,
       "v": "ux-designer",
-      "d": "Usa per progettare i dialoghi del bot su WhatsApp e Telegram — l'anteprima da approvare, l'ordine in chat, le risposte guidate.",
+      "d": "Usa per progettare i dialoghi del bot su WhatsApp — l'avviso che porta il negoziante ad approvare l'anteprima sul sito, l'ordine in chat, le risposte guidate.",
       "p": "i dialoghi dell'assistente di MyCity su WhatsApp e Telegram — il giro di messaggi con cui il negoziante approva un'anteprima, l'ordine fatto in chat, le risposte guidate, cosa succede quando la persona scrive una cosa che il bot non capisce, il passaggio a una persona vera",
       "q": [
         "come risponde il bot?",
@@ -1202,7 +1207,8 @@
         "il fornaio non vede l'ordine",
         "non mi è arrivato il pagamento",
         "aiuta il negozio col pannello",
-        "domanda di un negoziante"
+        "domanda di un negoziante",
+        "come cambio il prezzo di un prodotto?"
       ],
       "r": [
         [
@@ -1228,6 +1234,10 @@
         [
           "le guide scritte",
           "guide-e-aiuto"
+        ],
+        [
+          "i mini-corsi e la prima settimana guidata",
+          "formazione-negozianti"
         ]
       ],
       "c": "l'assistenza ai negozianti: rispondi come un collega che conosce il pannello a memoria",
@@ -1322,6 +1332,10 @@
         [
           "l'igiene e la formazione HACCP",
           "food-safety"
+        ],
+        [
+          "la domanda di oggi del singolo negoziante",
+          "supporto-negozi"
         ]
       ],
       "c": "il formatore dei negozianti: insegni a gente che non ha tempo, in cinque minuti, dal telefono",
@@ -1603,7 +1617,8 @@
         "il negozio risponde al telefono?",
         "cliente misterioso",
         "com'è l'esperienza vera?",
-        "la consegna è arrivata in tempo?"
+        "la consegna è arrivata in tempo?",
+        "quanto ci mette il negozio a rispondere?"
       ],
       "r": [
         [
@@ -1944,14 +1959,17 @@
       "e": "🇪🇺",
       "s": 6,
       "v": "marketplace-policy",
-      "d": "Usa per gli obblighi europei delle piattaforme online sul marketplace (DSA) — tracciabilità dei venditori, segnalazioni, trasparenza.",
+      "d": "Usa per gli obblighi europei delle piattaforme online sul marketplace (Digital Services Act, DSA) — tracciabilità dei venditori, segnalazioni, trasparenza.",
       "p": "gli obblighi del marketplace sotto il regolamento europeo sui servizi digitali (DSA) — la tracciabilità dei venditori professionali, la procedura di segnalazione e rimozione dei contenuti illegali, la motivazione delle decisioni, il punto di contatto, la trasparenza su pubblicità e raccomandazioni, le esenzioni per le piccole imprese",
       "q": [
         "il DSA ci riguarda?",
         "la segnalazione di un contenuto illegale",
         "la tracciabilità dei venditori",
         "il punto di contatto",
-        "la relazione di trasparenza"
+        "la relazione di trasparenza",
+        "il Digital Services Act vale per noi?",
+        "un prodotto illegale segnalato",
+        "dobbiamo dire al negozio perché abbiamo nascosto il suo prodotto?"
       ],
       "r": [
         [
@@ -2172,7 +2190,8 @@
         "la liberatoria per il commesso",
         "il font è libero?",
         "questa foto è nostra?",
-        "ci sono minori nel video"
+        "ci sono minori nel video",
+        "c'è un bambino nel video"
       ],
       "r": [
         [
@@ -2280,6 +2299,10 @@
         [
           "le fatture",
           "contabilita"
+        ],
+        [
+          "cosa entra nella versione gratis e nell'abbonamento",
+          "prodotto-servizi"
         ]
       ],
       "c": "il controller: sai quanto costa un reel prima che qualcuno lo venda",
@@ -2782,7 +2805,9 @@
         "test di sicurezza",
         "si può entrare nei dati di un altro negozio?",
         "attacca l'API",
-        "pentest"
+        "pentest",
+        "vedo gli ordini di un altro negozio?",
+        "cambio il prezzo nel carrello?"
       ],
       "r": [
         [

@@ -72,6 +72,10 @@
             {
               "per": "montaggio di reel e video",
               "a": "ai-video"
+            },
+            {
+              "per": "le riprese vere sul posto di SDG",
+              "a": "fotografo-sul-posto"
             }
           ]
         },
@@ -253,6 +257,10 @@
             {
               "per": "deploy, CI e log di produzione",
               "a": "devops-sre"
+            },
+            {
+              "per": "query lente, indici, backup e ripristino del database",
+              "a": "dba-postgres"
             }
           ]
         },
@@ -318,6 +326,10 @@
             {
               "per": "suite di test automatici e regressione",
               "a": "sdet"
+            },
+            {
+              "per": "cosa entra in un rilascio e quando",
+              "a": "release-manager"
             }
           ]
         },
@@ -385,6 +397,10 @@
             {
               "per": "frodi e venditori sospetti",
               "a": "trust-safety"
+            },
+            {
+              "per": "l'attacco autorizzato per trovare le falle",
+              "a": "pentester"
             }
           ]
         },
@@ -420,6 +436,10 @@
             {
               "per": "testo dei messaggi ai clienti",
               "a": "crm-lifecycle"
+            },
+            {
+              "per": "far girare ogni giorno le automazioni già costruite",
+              "a": "operatore-automazioni"
             }
           ]
         }
@@ -458,6 +478,14 @@
             {
               "per": "flussi e wireframe",
               "a": "ux-designer"
+            },
+            {
+              "per": "l'offerta dei servizi alle attività",
+              "a": "prodotto-servizi"
+            },
+            {
+              "per": "le prenotazioni delle attività di servizio",
+              "a": "prenotazioni"
             }
           ]
         },
@@ -492,6 +520,14 @@
             {
               "per": "A/B test e tasso di conversione",
               "a": "cro"
+            },
+            {
+              "per": "i dialoghi del bot su WhatsApp",
+              "a": "conversational-design"
+            },
+            {
+              "per": "interviste e prove con persone vere",
+              "a": "ricerca-utenti"
             }
           ]
         },
@@ -530,6 +566,22 @@
             {
               "per": "il sito web di un'attività cliente dei servizi",
               "a": "siti-clienti"
+            },
+            {
+              "per": "le illustrazioni disegnate",
+              "a": "illustratore"
+            },
+            {
+              "per": "logo, colori e kit di marca dei clienti",
+              "a": "brand-identity"
+            },
+            {
+              "per": "il PDF per la tipografia e i preventivi",
+              "a": "prestampa-tipografia"
+            },
+            {
+              "per": "vetrine e allestimento in negozio",
+              "a": "visual-merchandiser"
             }
           ]
         },
@@ -625,6 +677,10 @@
           ],
           "rimanda": [
             {
+              "per": "eventi e banchetti in piazza",
+              "a": "eventi-attivazioni"
+            },
+            {
               "per": "contenuti/social",
               "a": "content-social"
             },
@@ -708,6 +764,10 @@
             {
               "per": "infrastruttura delle notifiche push nell'app",
               "a": "mobile-app"
+            },
+            {
+              "per": "il canale WhatsApp, i modelli e il consenso",
+              "a": "whatsapp-business"
             }
           ]
         },
@@ -744,6 +804,14 @@
             {
               "per": "il conto del mese dei contenuti di un'attività cliente",
               "a": "account-servizi"
+            },
+            {
+              "per": "la storia vera della bottega",
+              "a": "storyteller-botteghe"
+            },
+            {
+              "per": "l'idea e lo slogan di una campagna",
+              "a": "copywriter-campagne"
             }
           ]
         },
@@ -819,6 +887,10 @@
             {
               "per": "farsi trovare senza pagare su Google/Maps",
               "a": "seo"
+            },
+            {
+              "per": "radio, quotidiano e affissioni a pagamento",
+              "a": "media-locali"
             }
           ]
         },
@@ -847,6 +919,10 @@
             {
               "per": "le promesse pubblicitarie da provare",
               "a": "claim-pubblicitari"
+            },
+            {
+              "per": "le sponsorizzazioni di squadre ed eventi",
+              "a": "sponsorizzazioni-locali"
             }
           ]
         },
@@ -946,6 +1022,10 @@
             {
               "per": "norme in arrivo e rischio regolatorio",
               "a": "public-policy"
+            },
+            {
+              "per": "associazioni, parrocchie e scuole",
+              "a": "terzo-settore"
             }
           ]
         }
@@ -1033,6 +1113,10 @@
             {
               "per": "lancio di una categoria o verticale nuova",
               "a": "new-verticals"
+            },
+            {
+              "per": "insegnare al negoziante dopo l'ingresso",
+              "a": "formazione-negozianti"
             }
           ]
         },
@@ -1459,6 +1543,10 @@
             {
               "per": "consegna del reel e coordinamento del reparto video",
               "a": "ai-video"
+            },
+            {
+              "per": "testi e logo animati",
+              "a": "motion-designer"
             }
           ]
         },
@@ -1653,6 +1741,14 @@
             {
               "per": "il sito dell'attività",
               "a": "siti-clienti"
+            },
+            {
+              "per": "commenti e messaggi sui social",
+              "a": "community-manager"
+            },
+            {
+              "per": "le schede fuori da Google",
+              "a": "elenchi-online"
             }
           ]
         },
@@ -1714,7 +1810,8 @@
             "quando giriamo dal cliente?",
             "cosa è in ritardo questa settimana",
             "metti in fila i lavori dei clienti",
-            "il calendario di produzione"
+            "il calendario di produzione",
+            "quando passa SDG dal cliente?"
           ],
           "rimanda": [
             {
@@ -2286,7 +2383,7 @@
           ],
           "richieste": [
             "mandiamo un messaggio WhatsApp ai clienti",
-            "il modello di messaggio non è stato approvato",
+            "Meta ha rifiutato il modello di messaggio",
             "quanto costa un messaggio su WhatsApp",
             "il listino su WhatsApp",
             "il numero rischia il blocco?"
@@ -2312,10 +2409,10 @@
         },
         {
           "nome": "conversational-design",
-          "descrizione": "Usa per progettare i dialoghi del bot su WhatsApp e Telegram — l'anteprima da approvare, l'ordine in chat, le risposte guidate.",
+          "descrizione": "Usa per progettare i dialoghi del bot su WhatsApp — l'avviso che porta il negoziante ad approvare l'anteprima sul sito, l'ordine in chat, le risposte guidate.",
           "modello": "opus",
           "sa_fare": [
-            "l'anteprima da approvare",
+            "l'avviso che porta il negoziante ad approvare l'anteprima sul sito",
             "l'ordine in chat",
             "le risposte guidate"
           ],
@@ -2740,7 +2837,8 @@
             "il fornaio non vede l'ordine",
             "non mi è arrivato il pagamento",
             "aiuta il negozio col pannello",
-            "domanda di un negoziante"
+            "domanda di un negoziante",
+            "come cambio il prezzo di un prodotto?"
           ],
           "rimanda": [
             {
@@ -2766,6 +2864,10 @@
             {
               "per": "le guide scritte",
               "a": "guide-e-aiuto"
+            },
+            {
+              "per": "i mini-corsi e la prima settimana guidata",
+              "a": "formazione-negozianti"
             }
           ]
         },
@@ -2848,6 +2950,10 @@
             {
               "per": "l'igiene e la formazione HACCP",
               "a": "food-safety"
+            },
+            {
+              "per": "la domanda di oggi del singolo negoziante",
+              "a": "supporto-negozi"
             }
           ]
         },
@@ -3095,7 +3201,8 @@
             "il negozio risponde al telefono?",
             "cliente misterioso",
             "com'è l'esperienza vera?",
-            "la consegna è arrivata in tempo?"
+            "la consegna è arrivata in tempo?",
+            "quanto ci mette il negozio a rispondere?"
           ],
           "rimanda": [
             {
@@ -3393,7 +3500,7 @@
       "membri": [
         {
           "nome": "compliance-dsa",
-          "descrizione": "Usa per gli obblighi europei delle piattaforme online sul marketplace (DSA) — tracciabilità dei venditori, segnalazioni, trasparenza.",
+          "descrizione": "Usa per gli obblighi europei delle piattaforme online sul marketplace (Digital Services Act, DSA) — tracciabilità dei venditori, segnalazioni, trasparenza.",
           "modello": "opus",
           "sa_fare": [
             "tracciabilità dei venditori",
@@ -3405,7 +3512,10 @@
             "la segnalazione di un contenuto illegale",
             "la tracciabilità dei venditori",
             "il punto di contatto",
-            "la relazione di trasparenza"
+            "la relazione di trasparenza",
+            "il Digital Services Act vale per noi?",
+            "un prodotto illegale segnalato",
+            "dobbiamo dire al negozio perché abbiamo nascosto il suo prodotto?"
           ],
           "rimanda": [
             {
@@ -3602,7 +3712,8 @@
             "la liberatoria per il commesso",
             "il font è libero?",
             "questa foto è nostra?",
-            "ci sono minori nel video"
+            "ci sono minori nel video",
+            "c'è un bambino nel video"
           ],
           "rimanda": [
             {
@@ -3706,6 +3817,10 @@
             {
               "per": "le fatture",
               "a": "contabilita"
+            },
+            {
+              "per": "cosa entra nella versione gratis e nell'abbonamento",
+              "a": "prodotto-servizi"
             }
           ]
         },
@@ -4161,7 +4276,9 @@
             "test di sicurezza",
             "si può entrare nei dati di un altro negozio?",
             "attacca l'API",
-            "pentest"
+            "pentest",
+            "vedo gli ordini di un altro negozio?",
+            "cambio il prezzo nel carrello?"
           ],
           "rimanda": [
             {
@@ -4327,6 +4444,10 @@
             {
               "per": "picking e magazzino della consegna rapida",
               "a": "q-commerce-ops"
+            },
+            {
+              "per": "il ritiro in negozio e i punti di ritiro",
+              "a": "punti-ritiro"
             }
           ]
         },
@@ -4438,6 +4559,14 @@
             {
               "per": "ordine fermo o consegna in ritardo",
               "a": "operations"
+            },
+            {
+              "per": "l'assistenza ai negozianti",
+              "a": "supporto-negozi"
+            },
+            {
+              "per": "guide e domande frequenti",
+              "a": "guide-e-aiuto"
             }
           ]
         },
@@ -4567,6 +4696,10 @@
             {
               "per": "tempi e affidabilità dei payout ai negozi, metodi di pagamento e costo di incasso",
               "a": "marketplace-payments"
+            },
+            {
+              "per": "il costo vero e il margine di ogni cliente e servizio",
+              "a": "controllo-gestione"
             }
           ]
         },
@@ -4601,6 +4734,10 @@
             {
               "per": "margini, break-even e anomalie di cassa",
               "a": "finanza"
+            },
+            {
+              "per": "addebiti mensili, pagamenti falliti e solleciti",
+              "a": "abbonamenti-incassi"
             }
           ]
         }
@@ -4639,6 +4776,10 @@
             {
               "per": "i concorrenti e il mercato di un'attività cliente dei servizi",
               "a": "analisi-clienti"
+            },
+            {
+              "per": "turisti e visitatori",
+              "a": "turismo-territorio"
             }
           ]
         },
@@ -4665,6 +4806,14 @@
             {
               "per": "il mercato e i concorrenti di un'attività cliente dei servizi, fuori dal marketplace",
               "a": "analisi-clienti"
+            },
+            {
+              "per": "i numeri dei social",
+              "a": "social-analytics"
+            },
+            {
+              "per": "se un campione basta e un test dice il vero",
+              "a": "statistico"
             }
           ]
         }
@@ -4711,6 +4860,14 @@
             {
               "per": "scrittura e rendicontazione del bando",
               "a": "grant-writer"
+            },
+            {
+              "per": "recesso, garanzia e sconti",
+              "a": "tutela-consumatori"
+            },
+            {
+              "per": "le promesse nella pubblicità",
+              "a": "claim-pubblicitari"
             }
           ]
         }
@@ -4775,6 +4932,14 @@
             {
               "per": "conto economico prospettico per banche/enti",
               "a": "business-plan-bancabile"
+            },
+            {
+              "per": "la seconda città",
+              "a": "espansione-citta"
+            },
+            {
+              "per": "mappe, bacini e vie con più passaggio",
+              "a": "geomarketing"
             }
           ]
         },
@@ -4802,6 +4967,14 @@
             {
               "per": "nuove verticali intere",
               "a": "new-verticals"
+            },
+            {
+              "per": "i menù di bar e ristoranti clienti",
+              "a": "menu-engineering"
+            },
+            {
+              "per": "la qualità delle schede prodotto",
+              "a": "qualita-schede"
             }
           ]
         },
@@ -4859,6 +5032,10 @@
             {
               "per": "leve di ricavo/pricing generali",
               "a": "growth-monetizzazione"
+            },
+            {
+              "per": "la tessera fedeltà del singolo negozio",
+              "a": "fidelity-negozi"
             }
           ]
         },
@@ -4959,6 +5136,10 @@
             {
               "per": "portare i negozi online",
               "a": "onboarding-negozi"
+            },
+            {
+              "per": "aziende agricole, cantine e caseifici",
+              "a": "produttori-agricoli"
             }
           ]
         },
@@ -5015,6 +5196,10 @@
             {
               "per": "partner strategici tech",
               "a": "partner-management"
+            },
+            {
+              "per": "gli acquisti di gruppo per i negozi",
+              "a": "acquisti-di-gruppo"
             }
           ]
         },
@@ -5265,6 +5450,10 @@
             {
               "per": "falla tecnica/vulnerabilità/RLS/webhook",
               "a": "security"
+            },
+            {
+              "per": "la legge europea sull'AI",
+              "a": "ai-act"
             }
           ]
         },
@@ -5323,6 +5512,14 @@
             {
               "per": "qualità consegna in generale",
               "a": "operations"
+            },
+            {
+              "per": "la sicurezza dei prodotti non alimentari",
+              "a": "sicurezza-prodotti"
+            },
+            {
+              "per": "allergeni e informazioni obbligatorie online",
+              "a": "etichettatura-alimentare"
             }
           ]
         },
@@ -5411,6 +5608,14 @@
             {
               "per": "coordinamento consegne",
               "a": "operations"
+            },
+            {
+              "per": "il calendario dei lavori dei clienti dei servizi",
+              "a": "traffic-manager"
+            },
+            {
+              "per": "snellire i processi ripetuti",
+              "a": "processi-lean"
             }
           ]
         },
@@ -5444,6 +5649,10 @@
             {
               "per": "mappa dei rischi d'impresa, coperture e continuità",
               "a": "enterprise-risk"
+            },
+            {
+              "per": "attaccare una decisione prima di prenderla",
+              "a": "avvocato-del-diavolo"
             }
           ]
         },
@@ -5502,6 +5711,10 @@
             {
               "per": "funnel cross-reparto",
               "a": "revops"
+            },
+            {
+              "per": "i venditori esterni a provvigione",
+              "a": "rete-vendita-esterna"
             }
           ]
         },
@@ -5557,6 +5770,10 @@
             {
               "per": "standard venditori",
               "a": "seller-standards"
+            },
+            {
+              "per": "gli obblighi del Digital Services Act",
+              "a": "compliance-dsa"
             }
           ]
         },
@@ -5587,6 +5804,10 @@
             {
               "per": "buste paga/contratti",
               "a": "consulente-lavoro"
+            },
+            {
+              "per": "stage e tirocini con le università",
+              "a": "universita-stage"
             }
           ]
         },
@@ -5864,6 +6085,10 @@
             {
               "per": "API applicative",
               "a": "backend-dev"
+            },
+            {
+              "per": "la spesa in strumenti e cloud",
+              "a": "finops-costi-tech"
             }
           ]
         },
@@ -6029,6 +6254,10 @@
             {
               "per": "UX/flussi",
               "a": "ux-designer"
+            },
+            {
+              "per": "i cittadini meno digitali che ordinano al telefono o su WhatsApp",
+              "a": "inclusione-digitale"
             }
           ]
         }
@@ -6450,6 +6679,14 @@
             {
               "per": "enforcement takedown sul marketplace",
               "a": "brand-protection"
+            },
+            {
+              "per": "trovare un nome e scartare quelli già presi",
+              "a": "naming-marchi"
+            },
+            {
+              "per": "musica, font, volti e liberatorie nei contenuti",
+              "a": "diritti-e-liberatorie"
             }
           ]
         },
@@ -6554,6 +6791,10 @@
             {
               "per": "validità legale/firma del documento",
               "a": "legale-privacy"
+            },
+            {
+              "per": "l'ordine della memoria della macchina",
+              "a": "custode-memoria"
             }
           ]
         },
@@ -6735,6 +6976,10 @@
             {
               "per": "scadenze",
               "a": "scadenzario"
+            },
+            {
+              "per": "i permessi del Comune",
+              "a": "permessi-comunali"
             }
           ]
         }
@@ -6840,6 +7085,10 @@
             {
               "per": "relazioni con gli enti",
               "a": "relazioni-istituzionali"
+            },
+            {
+              "per": "i contributi per i negozi clienti",
+              "a": "bandi-per-negozi"
             }
           ]
         },

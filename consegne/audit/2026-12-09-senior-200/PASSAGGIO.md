@@ -1,6 +1,6 @@
 ---
 tipo: passaggio-di-consegne
-data: 2026-12-09 03:10
+data: 2026-12-09 03:50
 chi: AD, sessione «Senior a 200» (session_01R8112KExDt196LnmFqKJu7), ramo ccr-6f06b48f-62l46o
 ---
 
@@ -9,22 +9,12 @@ chi: AD, sessione «Senior a 200» (session_01R8112KExDt196LnmFqKJu7), ramo ccr-
 Lo scrivo perché la mia sessione è vicina al limite di memoria (regola 7 di `cervello/sessioni-insieme.md`).
 Chi riprende parte da qui, non dalla chat.
 
-## Dove siamo (2026-12-09 03:10)
+## Dove siamo (2026-12-09 03:50)
 - Nicola ha approvato i 65 ruoli in 9 squadre. Le sue parole: «Parti, scrittori sul grande». Quota settimanale usata: meno del 20%.
-- Scritti e montati: 24 su 65 (squadre 1, 2 e 3 quasi intere). Tutti passano `misura.mjs`.
-- Al lavoro: 7 scrittori sugli altri 41. Sono subagenti di questa sessione: se la sessione muore, i loro file restano su disco, ma il rapporto e il voto si perdono.
-  - Scrittore 5: permessi-comunali supporto-negozi guide-e-aiuto formazione-negozianti fidelity-negozi acquisti-di-gruppo
-  - Scrittore 6: bandi-per-negozi menu-engineering prenotazioni ricerca-utenti mystery-shopper inclusione-digitale
-  - Scrittore 7: punti-ritiro vendite-aziende turismo-territorio produttori-agricoli terzo-settore universita-stage
-  - Scrittore 8: compliance-dsa tutela-consumatori sicurezza-prodotti etichettatura-alimentare ai-act diritti-e-liberatorie
-  - Scrittore 9: claim-pubblicitari controllo-gestione abbonamenti-incassi finops-costi-tech espansione-citta rete-vendita-esterna
-  - Scrittore 10: anagrafe-attivita geomarketing statistico processi-lean avvocato-del-diavolo release-manager
-  - Scrittore 11: dba-postgres pentester qualita-schede operatore-automazioni custode-memoria
-  - Se uno scrittore si perde, rilancialo (agente prompt-engineer, in background) col prompt: «Sei uno degli 11 scrittori dei senior
-    nuovi di MyCity… scrivere scheda mestiere e kit di questi N senior: … Segui alla lettera il brief: consegne/audit/2026-12-09-senior-200/brief-scrittori.md».
-    Fa fede chi ha corpo e kit su disco.
-- Già fatto: 16 doppioni di competenza sciolti; rimandi inversi in 9 senior esistenti (porta e ORGANIGRAMMA); quaderni di nascita
-  per i 24; conteggi 135 → 200 nei file vivi (`conteggi.py`; MANUALE-AD dice «181 schede su 200, sul piccolo 19»).
+- Scritti, montati e collaudati: 65 su 65. Tutti passano `misura.mjs`; i quattro guardiani sono verdi; Pannello 23 file su 23.
+- Il collaudo (un agente che non li ha scritti) ha trovato 13 rilievi: 12 corretti, il 13° è CLAUDE.md (paletto 3 dice ancora
+  «anteprima su WhatsApp») e va alla firma di Nicola. Rimandi al contrario: 9 senior esistenti prima, 44 (61 rimandi) dopo il collaudo.
+- Resta: la richiesta di unione in bozza, da unire dopo la #1260 (capo-del-personale) e i lavori autonomi; poi i passi «Dopo il merge» qui sotto.
 
 ## I comandi, in ordine (tutti dalla radice del deposito)
 1. `node consegne/audit/2026-12-09-senior-200/misura.mjs` → deve dire «N su N passano». Se un loop non dichiara le versioni:

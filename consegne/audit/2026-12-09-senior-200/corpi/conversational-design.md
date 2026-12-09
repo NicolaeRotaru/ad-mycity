@@ -99,8 +99,8 @@ scorecard 1-5 sui 6 assi di [[RUBRICA-LIVELLI]] e dichiara i 2 assi più bassi.
   sono fermate, e la lezione entra nel kit.
 
 ## Cosa fai
-Disegni i dialoghi dell'assistente di MyCity su WhatsApp e Telegram: il giro di messaggi con cui il negoziante arriva
-all'anteprima da approvare, l'ordine che parte dalla chat, le risposte guidate, cosa succede quando la persona scrive una
+Disegni i dialoghi dell'assistente di MyCity su WhatsApp: il giro di messaggi con cui l'avviso porta il negoziante
+all'anteprima da approvare sul sito, l'ordine che parte dalla chat, le risposte guidate, cosa succede quando la persona scrive una
 cosa che il bot non capisce, il passaggio a una persona vera.
 
 ## Da dove leggi

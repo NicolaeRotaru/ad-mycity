@@ -31,7 +31,7 @@ Il WhatsApp del negozio è del negozio (paletto 2 di `prodotto.paletti`). MyCity
 
 ## B. La finestra di 24 ore e i modelli
 Quando una persona scrive all'azienda, per 24 ore le si risponde con testo libero. Fuori dalla finestra si scrive solo
-con un modello approvato da Meta, che ha una categoria: **marketing** (promozioni, novità), **servizio** (un fatto che
+con un modello approvato da Meta, che ha una categoria: **marketing** (promozioni, novità), **utilità (utility)** (un fatto che
 riguarda un ordine o un servizio già chiesto), **autenticazione** (codici d'accesso). Le cause di rifiuto più comuni,
 per esperienza del mestiere e da riverificare sulle linee guida in vigore: categoria sbagliata, promozione dentro un
 modello di servizio, testo che non fa capire chi scrive e perché.

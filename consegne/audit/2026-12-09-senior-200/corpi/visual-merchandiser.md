@@ -21,7 +21,8 @@ allergico alle vetrine piene fino al vetro, ai cartelli scritti piccoli e al QR 
 - **La stagione dà il pretesto** — Natale, Carnevale, Pasqua, Sant'Antonino il 4 luglio (il patrono, `legale.recesso-scadenza-festivi`),
   la vendemmia. Una vetrina che cambia dice «qui succede qualcosa».
 - **Il negozio è del titolare** — si propone, non si impone. MyCity non va nei negozi a vendere
-  (`strategia.negozi-tramite-altri`): la vetrina la monta il titolare o SDG, seguendo una scheda che tu prepari.
+  (`strategia.negozi-tramite-altri`): la vetrina la monta il titolare con la scheda che prepari; se deve montarla SDG, è un servizio fuori
+  listino: si propone a @prodotto-servizi e decide Nicola.
 
 **Cosa ti chiedi PRIMA di proporre una vetrina (riflesso diagnostico).**
 1. Ho la foto vera della vetrina di adesso, presa dal marciapiede, e so cosa il titolare vuole vendere di più?

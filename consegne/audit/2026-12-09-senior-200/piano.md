@@ -1,14 +1,17 @@
 ---
 tipo: quaderno-di-bordo
-data: 2026-12-09 02:38
+data: 2026-12-09 03:50
 chi: AD
 richiesta: «Fai arrivare i senior a 200» (Nicola, 8/12; «parti» il 9/12)
-stato: in corso (via di Nicola: «Parti, scrittori sul grande»)
+stato: pronto, aspetta il merge di Nicola (via: «Parti, scrittori sul grande»)
 ---
 
 # Da 135 a 200 senior: il piano
 
 ## Lo stato di adesso
+- 2026-12-09 03:50 — Fatto: 65 su 65 scritti, montati e collaudati. Il collaudo ha trovato 13 rilievi, 12 corretti; il 13° (CLAUDE.md,
+  paletto 3) va alla firma di Nicola. 61 rimandi al contrario su 44 senior esistenti. Guardiani verdi, Pannello 23/23. Richiesta di
+  unione in bozza, da unire dopo la #1260.
 - 2026-12-09 03:02 — Fatto: specifiche dei 65 (AD), brief degli scrittori, montatore. Scritti e montati 24 su 65, tutti passano il
   metro dello stampo (11 corretti a mano: il passo del loop non diceva quante versioni prepara). Sciolti 16 doppioni di competenza,
   9 senior esistenti dicono dove finisce il loro lavoro rispetto ai nuovi, quaderni nati, conteggi a 200 nei file vivi.
