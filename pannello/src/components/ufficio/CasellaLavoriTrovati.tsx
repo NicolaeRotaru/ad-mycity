@@ -3,10 +3,22 @@
 // LA CASELLA DEI LAVORI TROVATI (Nicola, 9/12/2026: «crea una casella dentro la pagina dell'ufficio in cui ci sono tutti
 // i lavori che i senior hanno trovato da fare»). Sta in un file suo perché la pagina Ufficio la rifà la sessione della
 // grafica: lì restano solo l'import, il punto dove si monta e il tasto nel profilo.
-// Niente parte da qui: «Affidalo» prepara il compito nel profilo del senior, e lo manda Nicola. Le regole della caccia
+// «Affidalo» prepara il compito nel profilo del senior, e lo manda Nicola. «Rispondi» (Nicola, 9/12/2026) apre una casella
+// dentro la card: Nicola scrive solo la sua correzione, il titolo e il motivo li attacca `rispostaPer`, e parte quando
+// preme «Manda». «Archivia» resta com'era. Le regole della caccia
 // sono in @/lib/ufficio/caccia (pure, provate da lib/ufficio-caccia.test.mts); la lettura nella rotta /api/ufficio/lavori-trovati.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { aperto, type Caccia, type Colore, type FonteTrovato, type LavoroTrovato, type StatoTrovato } from "@/lib/ufficio/caccia";
+import {
+  aperto,
+  MAX_RISPOSTA,
+  rispostaPer,
+  rispostaVuota,
+  type Caccia,
+  type Colore,
+  type FonteTrovato,
+  type LavoroTrovato,
+  type StatoTrovato,
+} from "@/lib/ufficio/caccia";
 import { paroleNonValida, parolePromessa } from "@/lib/ufficio/scrivania";
 
 // I colori sono quelli della regola d'oro, scritti in parole.
@@ -113,6 +125,7 @@ export function CasellaLavoriTrovati({
   esiste,
   vaiA,
   affida,
+  rispondi,
 }: {
   lt: LavoriTrovatiStato;
   nomeDi: (nome: string) => string;
@@ -120,9 +133,53 @@ export function CasellaLavoriTrovati({
   esiste: (nome: string) => boolean;
   vaiA: (nome: string) => void;
   affida: (l: LavoroTrovato) => void;
+  /** Manda la risposta di Nicola a chi deve fare il lavoro: null se è partita, altrimenti il perché in parole. */
+  rispondi: (l: LavoroTrovato, testo: string) => Promise<string | null>;
 }) {
   const [vistaTrovati, setVistaTrovati] = useState<"aperti" | "finiti" | "archiviati">("aperti");
   const [tuttiTrovati, setTuttiTrovati] = useState(false);
+  // La risposta: una casella aperta alla volta; quello che Nicola ha scritto resta se chiude e riapre.
+  const [inRisposta, setInRisposta] = useState<string | null>(null);
+  const [bozzeRisposta, setBozzeRisposta] = useState<Record<string, string>>({});
+  // Le stesse bozze, lette a invio finito: decide se la casella si chiude o se Nicola stava ancora scrivendo.
+  const bozzeOra = useRef<Record<string, string>>({});
+  const scriviRisposta = (id: string, t: string) => {
+    bozzeOra.current = { ...bozzeOra.current, [id]: t };
+    setBozzeRisposta(bozzeOra.current);
+  };
+  const [risposteInVolo, setRisposteInVolo] = useState<Record<string, boolean>>({});
+  const inVolo = useRef<Set<string>>(new Set());
+  const [esitiRisposta, setEsitiRisposta] = useState<Record<string, { ok: boolean; parola: string }>>({});
+  const mandaRisposta = async (l: LavoroTrovato, nome: string) => {
+    const scritta = bozzeOra.current[l.id] ?? "";
+    if (rispostaVuota(scritta) || inVolo.current.has(l.id)) return;
+    inVolo.current.add(l.id);
+    setRisposteInVolo((m) => ({ ...m, [l.id]: true }));
+    setEsitiRisposta((m) => Object.fromEntries(Object.entries(m).filter(([k]) => k !== l.id)));
+    try {
+      const errore = await rispondi(l, scritta);
+      if (errore) {
+        setEsitiRisposta((m) => ({ ...m, [l.id]: { ok: false, parola: errore } }));
+        return;
+      }
+      const ora = quando(new Date().toISOString()).split(" ").pop();
+      setEsitiRisposta((m) => ({ ...m, [l.id]: { ok: true, parola: `Risposta mandata a ${nomeDi(nome)} alle ${ora}: riparte da quello che hai scritto tu.` } }));
+      // Se nel frattempo Nicola non ha scritto altro, la casella si svuota e si chiude. Se ha continuato a scrivere,
+      // resta aperta con la parte nuova soltanto: la parte già mandata non si rimanda due volte (collaudo del 9/12).
+      const ora2 = bozzeOra.current[l.id] ?? "";
+      if (ora2.trim() === scritta.trim()) {
+        scriviRisposta(l.id, "");
+        setInRisposta((x) => (x === l.id ? null : x));
+      } else if (ora2.trimStart().startsWith(scritta.trim())) {
+        scriviRisposta(l.id, ora2.trimStart().slice(scritta.trim().length).trimStart());
+      }
+    } catch {
+      setEsitiRisposta((m) => ({ ...m, [l.id]: { ok: false, parola: "Non so se la risposta è partita: guarda fra i compiti del senior prima di rimandarla." } }));
+    } finally {
+      inVolo.current.delete(l.id);
+      setRisposteInVolo((m) => ({ ...m, [l.id]: false }));
+    }
+  };
   const trovati = lt.trovati;
   const lavori = trovati?.lavori ?? [];
   const archiviato = (l: LavoroTrovato) => lt.archiviati.includes(l.id);
@@ -159,7 +216,8 @@ export function CasellaLavoriTrovati({
       <p className="text-sm text-[#b5a998] max-w-[754px]">
         I senior cercano da soli cosa c&apos;è da fare: nei dati del marketplace, nei lavori che un collega gli ha passato e che nessuno
         ha raccolto, e mentre lavorano scrivono quello che hanno visto. Qui non parte niente da solo: «Affidalo» prepara il compito nel
-        profilo del senior, tu lo leggi e lo mandi.
+        profilo del senior, tu lo leggi e lo mandi. Se quello che chiede è sbagliato, «Rispondi»: scrivi solo la tua correzione, e il
+        senior la riceve insieme al lavoro che aveva trovato.
       </p>
       {trovati === undefined ? (
         <p className="text-sm text-[#9d9282]">Cerco i lavori trovati…</p>
@@ -219,6 +277,22 @@ export function CasellaLavoriTrovati({
                       </div>
                     )}
                     {l.esito && <div className="text-xs text-[#b5a998] mt-1 break-words">Com&apos;è finita: {l.esito}</div>}
+                    {inRisposta === l.id && aperto(l) && !archiviato(l) && (
+                      <RispostaAlLavoro
+                        l={l}
+                        nome={nomeDi(nome)}
+                        bozza={bozzeRisposta[l.id] ?? ""}
+                        scrivi={(t) => scriviRisposta(l.id, t)}
+                        inVolo={!!risposteInVolo[l.id]}
+                        manda={() => mandaRisposta(l, nome)}
+                        chiudi={() => setInRisposta(null)}
+                      />
+                    )}
+                    {esitiRisposta[l.id] && (
+                      <div role="status" className={`text-xs mt-[8px] break-words ${esitiRisposta[l.id].ok ? "text-[#6cc17a]" : "text-[#ef6b7d] font-semibold"}`}>
+                        {esitiRisposta[l.id].parola}
+                      </div>
+                    )}
                     <div className="mt-[8px] pt-[8px] flex flex-wrap items-center gap-2 mt-auto">
                       <span className="text-xs font-medium" style={{ color: c.colore }} title={c.parola}>
                         {l.colore === "rosso" ? "Rosso" : l.colore === "giallo" ? "Giallo" : "Verde"}
@@ -230,6 +304,15 @@ export function CasellaLavoriTrovati({
                           className="rounded-lg bg-[#b35e44] text-white text-xs font-medium px-2.5 py-1 hover:bg-[#c96a4e]"
                         >
                           Affidalo a {nomeDi(nome)}
+                        </button>
+                      )}
+                      {aperto(l) && !archiviato(l) && inRisposta !== l.id && (
+                        <button
+                          type="button"
+                          onClick={() => setInRisposta(l.id)}
+                          className="rounded-lg border border-[#b35e44] text-[#f3ebe0] text-xs font-medium px-2.5 py-1 hover:bg-[rgba(179,94,68,0.18)]"
+                        >
+                          Rispondi{(bozzeRisposta[l.id] ?? "").trim() ? " (bozza)" : ""}
                         </button>
                       )}
                       <button type="button" onClick={() => lt.archivia(l.id, !archiviato(l))} className="ml-auto text-xs text-[#9d9282] hover:text-[#f3ebe0] underline">
@@ -265,6 +348,79 @@ export function CasellaLavoriTrovati({
         </>
       )}
     </section>
+  );
+}
+
+/**
+ * La casella della risposta, dentro la card: Nicola scrive solo cosa c'è di sbagliato o cosa vuole; il titolo e il
+ * motivo del lavoro li attacca `rispostaPer`. Sotto, chiuso, il testo intero che riceve il senior: prima mostri, poi esegui.
+ */
+function RispostaAlLavoro({
+  l,
+  nome,
+  bozza,
+  scrivi,
+  inVolo,
+  manda,
+  chiudi,
+}: {
+  l: LavoroTrovato;
+  nome: string;
+  bozza: string;
+  scrivi: (t: string) => void;
+  inVolo: boolean;
+  manda: () => void;
+  chiudi: () => void;
+}) {
+  const vuota = rispostaVuota(bozza);
+  const pronta = !vuota && !inVolo;
+  // Conta come conta il browser per `maxLength`: un'emoji vale due.
+  const lunga = bozza.length;
+  return (
+    <div className="mt-[8px] flex flex-col gap-[8px] rounded-[8px] p-[8px]" style={{ background: "rgba(255,236,214,0.04)", border: "1px solid rgba(255,236,214,0.1)" }}>
+      <p className="m-0 text-xs text-[#b5a998] leading-snug">
+        Riparto da questa casella: {nome} riceve il titolo e il motivo qui sopra, più quello che scrivi tu. Scrivi solo cosa c&apos;è di
+        sbagliato o cosa vuoi che faccia.
+      </p>
+      <textarea
+        autoFocus
+        value={bozza}
+        onChange={(e) => scrivi(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+            e.preventDefault();
+            if (pronta) manda();
+          }
+        }}
+        maxLength={MAX_RISPOSTA}
+        rows={3}
+        aria-label={`La tua risposta a ${nome}`}
+        placeholder={`Es.: «Non è così: i prodotti veri sono altri, ricontrolla prima la vetrina»`}
+        className="w-full resize-y rounded-[8px] border border-[#5a4d42] bg-[rgba(0,0,0,0.2)] p-2 text-sm text-[#f3ebe0] placeholder:text-[#7d7368] focus:border-[#e9a084] focus:outline-none"
+      />
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={manda}
+          disabled={!pronta}
+          className="rounded-lg bg-[#b35e44] text-white text-xs font-medium px-2.5 py-1 hover:bg-[#c96a4e] disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {inVolo ? "La mando…" : `Manda a ${nome}`}
+        </button>
+        <button type="button" onClick={chiudi} disabled={inVolo} className="text-xs text-[#9d9282] hover:text-[#f3ebe0] underline disabled:opacity-50">
+          Chiudi
+        </button>
+        <span className="ml-auto text-[11px] text-[#9d9282] tabular-nums">
+          {lunga > MAX_RISPOSTA * 0.8 ? `${lunga} su ${MAX_RISPOSTA} lettere` : "Ctrl+Invio per mandare"}
+        </span>
+      </div>
+      {!vuota && (
+        <details className="text-xs text-[#9d9282]">
+          <summary className="cursor-pointer hover:text-[#f3ebe0]">Cosa riceve {nome}, parola per parola</summary>
+          <pre className="mt-1 whitespace-pre-wrap break-words font-sans text-[#b5a998]">{rispostaPer(l, bozza)}</pre>
+        </details>
+      )}
+    </div>
   );
 }
 
