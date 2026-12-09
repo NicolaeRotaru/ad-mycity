@@ -152,8 +152,13 @@ export function corpoDelCompito(c: {
   chat: string | null;
   righe: readonly Riga[];
   origine: string;
+  /**
+   * Altro materiale per il senior (la sua «scrivania»: il numero di cui risponde, le promesse, i passaggi dei
+   * colleghi). È materiale come la conversazione, quindi viaggia con lei, dopo la chat, e mai nel compito.
+   */
+  scrivania?: string;
 }): PerN8n {
-  const conversazione = c.chat ? contestoChat(c.righe, c.chat, c.id) : "";
+  const conversazione = [c.chat ? contestoChat(c.righe, c.chat, c.id) : "", (c.scrivania || "").trim()].filter(Boolean).join("\n\n");
   return corpoPerN8n({ id: c.id, chi: c.chi, esperto: c.esperto, squadra: c.squadra, richiesta: c.richiesta, conversazione, origine: c.origine });
 }
 

@@ -112,6 +112,15 @@ test("la conversazione passata viaggia nei dati, non nel compito che la routine 
   // Una chat nuova non porta nessuna conversazione.
   const solo = corpoDelCompito({ id: "nuovo", chi: "finanza", esperto: "finanza", squadra: false, richiesta: nuovo.richiesta, chat: null, righe, origine: "https://pannello.test" });
   assert.equal(solo.conversazione, "");
+  // La scrivania del senior è materiale come la chat: va in fondo alla conversazione, mai nel compito.
+  const scrivania = "LA TUA SCRIVANIA — prima cosa da fare: " + ordineFinto;
+  const conScrivania = corpoDelCompito({ id: "nuovo", chi: "finanza", esperto: "finanza", squadra: false, richiesta: nuovo.richiesta, chat: C1, righe, origine: "https://pannello.test", scrivania });
+  assert.equal(conScrivania.compito, nuovo.richiesta, "la scrivania non entra nel compito");
+  assert.ok(String(conScrivania.conversazione).startsWith(String(corpo.conversazione)), "prima la chat");
+  assert.ok(String(conScrivania.conversazione).endsWith(scrivania), "poi la scrivania");
+  const soloScrivania = corpoDelCompito({ id: "nuovo", chi: "finanza", esperto: "finanza", squadra: false, richiesta: nuovo.richiesta, chat: null, righe, origine: "https://pannello.test", scrivania: `  ${scrivania}\n` });
+  assert.equal(soloScrivania.conversazione, scrivania, "in una chat nuova la conversazione è solo la scrivania");
+  assert.equal(soloScrivania.compito, nuovo.richiesta);
 });
 
 test("l'elenco delle chat: titolo dal primo messaggio, la più recente in cima, e il compito dalla scheda ha la sua", () => {
