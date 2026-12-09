@@ -79,7 +79,7 @@ export const ESENZIONI = {
   Glob: "elenca percorsi: sola lettura",
   ToolSearch: "carica la definizione di uno strumento: non tocca niente",
   TodoWrite: "lista di lavoro della sessione, muore con la sessione",
-  // 2026-12-09 04:15 — spostati qui da IN_ATTESA, dove la data del 7/9 era scaduta da tre mesi senza
+  // 2026-12-09 03:16 — spostati qui da IN_ATTESA, dove la data del 7/9 era scaduta da tre mesi senza
   // che nessuno incollasse il freno. Fanno lo stesso mestiere di TodoWrite, già esente: scrivono la
   // lista dei passi della sessione e muoiono con lei. Non scrivono nel repo, non lanciano comandi,
   // non toccano il mondo fuori. Un freno su di loro non fermerebbe niente di pericoloso. Se in una

@@ -1,11 +1,11 @@
 {
-  "data": "2026-12-09 03:15",
+  "data": "2026-12-09 03:19",
   "esito": "ok",
   "copertura": 3194,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
   "fatti_totali": 106,
-  "cacce_aperte": 195,
+  "cacce_aperte": 197,
   "file_scansionati": 3194,
   "incoerenze": [],
   "cacce": [
@@ -49,6 +49,18 @@
       "fatto": "ad.uso-e-crediti",
       "pattern": "Il server dell'AD resta spento per sempre (Nicola, 24/11 verso le 21:00: «non lo voglio più accendere»). I lavori con l'IA li fa l'AD nel cloud di Anthropic col piano Max: lo chiama n8n col pezzo «Chiedi all'AD» e aspetta la risposta (provato il 24/11 alle 21:11, risposta in 26 secondi). Guardia e conto della sera girano nel Pannello. Si resta sul piano Max attuale e non si paga MAI un'API di IA: le 18 funzioni IA del sito restano spente e quel lavoro lo fa l'AD. Regole del consumo: prima il programma, poi l'IA; tutti i negozi in un giro solo; modello grande dove serve ragionare, piccolo solo per scrivere testi in quantità, smistare e cercare (Nicola, 8/12: «A»); si rifà un lavoro solo se qualcosa è cambiato; ogni negozio ha un tetto di consumo al mese, misurato dal primo e letto nel Pannello. Da solo l'AD fa: diagnosi dei guasti, analisi dei negozi, piano del mattino e report della sera, ricerca settimanale su concorrenti ed eventi. Quando deve scegliere: prima il sito che vende, poi la macchina.",
       "dal": "2026-12-09 03:01",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "ad.uso-e-crediti",
+      "pattern": "il battito delle 9:00 e il report delle 19:07",
+      "dal": "2026-12-09 03:19",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "ad.uso-e-crediti",
+      "pattern": "Il server dell'AD resta spento per sempre (Nicola, 24/11 verso le 21:00: «non lo voglio più accendere»). I lavori con l'IA li fa l'AD nel cloud di Anthropic col piano Max: lo chiama n8n col pezzo «Chiedi all'AD» e aspetta la risposta (provato il 24/11 alle 21:11, risposta in 26 secondi). Nel Pannello non gira niente da solo: i suoi due appuntamenti a orario (il battito delle 9:00 e il report delle 19:07) accodano lavori al server spento, che nessuno esegue, e il report non nasce più dal 5/8/2026 (radiografia del 9/12/2026). La guardia sugli ordini fermi da più di 2 ore è pronta nel flusso 21 di n8n, spento finché Nicola non firma; il conto della sera oggi non lo fa nessuno. Si resta sul piano Max attuale e non si paga MAI un'API di IA: le 18 funzioni IA del sito restano spente e quel lavoro lo fa l'AD. Regole del consumo: prima il programma, poi l'IA; tutti i negozi in un giro solo; modello grande dove serve ragionare, piccolo solo per scrivere testi in quantità, smistare e cercare (Nicola, 8/12: «A»); si rifà un lavoro solo se qualcosa è cambiato; ogni negozio ha un tetto di consumo al mese, misurato dal primo e letto nel Pannello. Quando lo si chiama, l'AD fa da solo: diagnosi dei guasti, analisi dei negozi, piano del mattino e report della sera, ricerca settimanale su concorrenti ed eventi. Quando deve scegliere: prima il sito che vende, poi la macchina.",
+      "dal": "2026-12-09 03:19",
       "copie_trovate": 0
     },
     {
