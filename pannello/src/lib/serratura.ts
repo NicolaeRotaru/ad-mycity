@@ -123,31 +123,6 @@ export function difesaEsitoCompito(a: AmbienteDifesa): EsitoDifesa {
 }
 
 /**
- * La difesa della porta da cui il sito MyCity manda i messaggi dei negozi all'AD
- * (/api/ufficio/dal-negozio, Nicola 9/12/2026: «Arriva a te nell'Ufficio»). La chiama solo il server del
- * sito, mai un browser: quindi qui NON c'è la strada «stessa origine».
- *
- * Una strada sola: l'intestazione `x-mycity-segreto` uguale a NEGOZI_AD_SEGRETO, un segreto suo, diverso da
- * quello di n8n. Senza segreto configurato, o con uno più corto di 24 caratteri, la porta non esiste (503).
- */
-export function difesaMessaggioNegozio(a: AmbienteDifesa): EsitoDifesa {
-  const h = a.header || {};
-  const segreto = (a.segreto || "").trim();
-  if (segreto.length < 24) {
-    return {
-      ammessa: false,
-      status: 503,
-      motivo: segreto
-        ? "Messaggi dei negozi non configurati: NEGOZI_AD_SEGRETO è più corto di 24 caratteri, quindi si indovina."
-        : "Messaggi dei negozi non configurati: manca NEGOZI_AD_SEGRETO. Va messo su Vercel, uguale nel Pannello e nel sito.",
-    };
-  }
-  const inviato = (h["x-mycity-segreto"] || "").trim();
-  if (inviato && tokenCombacia(segreto, inviato)) return { ammessa: true };
-  return { ammessa: false, status: 401, motivo: "Non autorizzato" };
-}
-
-/**
  * Rotte esentate, con il motivo E la difesa che quel motivo dichiara. Ognuna DEVE avere un proprio
  * controllo in ingresso, e quel controllo deve essere eseguibile: `cervello/test/c1-porta-aperta-per-default.test.mjs`
  * chiama la `difesa` di OGNI voce senza chiave configurata e pretende un rifiuto.
@@ -165,12 +140,6 @@ export const ESENTI: { path: string; perche: string; difesa: (a: AmbienteDifesa)
     perche:
       "la chiama il flusso n8n «28 · Compito dall'Ufficio» (nessun browser) per rimettere la risposta dell'AD: passa solo con N8N_COMPITI_SEGRETO giusto in x-mycity-segreto, e senza quel segreto configurato la porta non esiste",
     difesa: difesaEsitoCompito,
-  },
-  {
-    path: "/api/ufficio/dal-negozio",
-    perche:
-      "la chiama il server del sito MyCity (nessun browser) quando un negozio scrive all'AD dal suo pannello: passa solo con NEGOZI_AD_SEGRETO giusto in x-mycity-segreto, e senza quel segreto configurato la porta non esiste",
-    difesa: difesaMessaggioNegozio,
   },
 ];
 

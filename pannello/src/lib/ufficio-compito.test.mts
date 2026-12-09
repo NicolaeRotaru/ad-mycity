@@ -107,9 +107,6 @@ test("i compiti dati si rileggono dalla coda: chi, testo, stato, esito; gli altr
     esito: "Trovata: il prezzo arrotondato. Dettagli…",
     risposta: null,
     chat: null,
-    // 9/12/2026 — un compito di Nicola non è il messaggio di un negozio (lib/ufficio/dal-negozio.ts).
-    negozio: null,
-    bozza: null,
   });
   const st = preparaCompito({ stanza: "Bandi", testo: "Bandi aperti" }, SQUADRA, ADESSO);
   assert.ok(st.ok);
