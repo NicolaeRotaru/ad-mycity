@@ -7,7 +7,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import * as serratura from "./serratura.ts";
 import { creaSessione, leggiPassword, passwordGiusta, sessioneValida, DURATA_ACCESSO_S, PASSWORD_MINIMA } from "./accesso.ts";
 
@@ -135,11 +135,21 @@ test("la password: entra solo quella giusta", async () => {
 
 test("anche dentro le rotte dell'ufficio ogni GET e POST chiede il login per prima cosa", () => {
   // Il secondo battente: se il middleware un giorno non guardasse più queste rotte, il login resta.
+  // Guarda TUTTE le rotte sotto /api/ufficio, anche quelle che nasceranno dopo: una rotta nuova
+  // senza il login fa diventare rossa questa prova. Fa eccezione solo l'esito, che ha il suo segreto.
   const radice = new URL("../app/api/ufficio/", import.meta.url);
-  for (const file of ["route.ts", "compito/route.ts"]) {
+  const rotte = (readdirSync(radice, { recursive: true }) as string[])
+    .map((f) => f.split("\\").join("/"))
+    .filter((f) => f === "route.ts" || f.endsWith("/route.ts"))
+    .filter((f) => f !== "compito/esito/route.ts");
+  assert.ok(rotte.includes("route.ts") && rotte.includes("compito/route.ts"), `rotte trovate: ${rotte.join(", ")}`);
+  for (const file of rotte) {
     const testo = readFileSync(new URL(file, radice), "utf8");
     const handler = [...testo.matchAll(/export async function (GET|POST|PUT|PATCH|DELETE)\(([^)]*)\)\s*\{([\s\S]*?)\n\}/g)];
     assert.ok(handler.length > 0, `${file}: nessun handler trovato, la prova non prova niente`);
+    // Un handler scritto in un'altra forma (senza async, o come costante) sfuggirebbe alla ricerca.
+    const esportati = testo.match(/export\s+(?:const|let|var|async\s+function|function)\s+(?:GET|POST|PUT|PATCH|DELETE)\b/g) ?? [];
+    assert.equal(esportati.length, handler.length, `${file}: un handler non è scritto come «export async function»`);
     for (const [, metodo, , corpo] of handler) {
       const prime = corpo.split("\n").filter((r) => r.trim() && !r.trim().startsWith("//")).slice(0, 2).join("\n");
       assert.match(prime, /await senzaLogin\(req\)/, `${file} ${metodo}: il login non è la prima cosa`);

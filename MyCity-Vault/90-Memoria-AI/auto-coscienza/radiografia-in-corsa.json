@@ -1,53 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 00:15",
+  "aggiornato": "2026-12-09 03:14",
   "scansioni": [
-    {
-      "quando": "2026-10-25 15:44",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-965"
-      ],
-      "nota": "",
-      "file": {
-        ".claude/workflows/prediagnosi.js": "dea597235591",
-        "cervello/giro.sh": "723af287920c",
-        "cervello/riga-prossima-card.sh": "733a5cca93c5",
-        "cervello/ritmo.sh": "2f2c21793399",
-        "cervello/worker.sh": "b85d4329521b"
-      }
-    },
-    {
-      "quando": "2026-10-25 16:59",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 5,
-      "schede": [
-        "AR-1014",
-        "AR-1015",
-        "AR-1016",
-        "AR-1017",
-        "AR-1018"
-      ],
-      "nota": "",
-      "file": {
-        ".claude/skills/collaudo/SKILL.md": "d1648c1d2554",
-        ".claude/skills/senior/SKILL.md": "58addb645c7b",
-        ".claude/workflows/auto-radiografia.js": "62be1a1e497e",
-        ".claude/workflows/ondata-sito.js": "73613d116660",
-        ".claude/workflows/radiografia-totale.js": "95be76c34139",
-        ".claude/skills/cantiere/SKILL.md": "5b0476d49d73",
-        "cervello/giro.sh": "77e9fbd6e48c"
-      }
-    },
     {
       "quando": "2026-10-25 16:59",
       "casa": "macchina",
@@ -7502,6 +7456,44 @@
       "file": {
         "pannello/src/components/ufficio/Ufficio.tsx": "dffc85b815f4",
         "pannello/src/lib/ufficio/via-ad.ts": "bb30aa09d7e1"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:14",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/accesso/route.ts": "166ef1893f1c",
+        "pannello/src/app/api/ufficio/compito/route.ts": "9511af44d968",
+        "pannello/src/app/api/ufficio/route.ts": "88d8725f2319"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:14",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/ufficio/page.tsx": "e88bb880bbf9",
+        "pannello/src/components/Accesso.tsx": "6a50d58fcbaf",
+        "pannello/src/components/ufficio/Ufficio.tsx": "e211b2a0459c",
+        "pannello/src/lib/accesso-rotta.ts": "f4431d52ea73",
+        "pannello/src/lib/accesso.ts": "fef9b5cb8c35",
+        "pannello/src/lib/serratura.ts": "84fd5e1ee5a2",
+        "pannello/src/lib/ufficio/chat.ts": "4bfd7fb97739",
+        "pannello/src/lib/ufficio/via-ad.ts": "020e69ea534c",
+        "pannello/src/middleware.ts": "f5e1ed9bcb77"
       }
     }
   ]
