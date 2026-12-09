@@ -1,57 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 16:35",
+  "aggiornato": "2026-12-09 17:35",
   "scansioni": [
-    {
-      "quando": "2026-10-30 12:04",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_8404b4d0-c10 (7 revisori qa + 4 verifiche)",
-      "trovati": 1,
-      "schede": [
-        "Il giro degli ordini scaduti rimette l ordine in coda dopo un rimborso fallito, ma lascia la consegna del carrello già riscritta"
-      ],
-      "nota": "perimetro delle ondate 13-17 su 12e2ea35, prima della richiesta di unione unica del sito",
-      "file": {
-        "app/api/consegna/veloce/route.ts": "11c9a5dbebdf",
-        "app/api/cron/expire-stale-orders/route.ts": "18e64b29b7d1",
-        "app/api/orders/cod/route.ts": "738e112414e5"
-      }
-    },
-    {
-      "quando": "2026-10-30 12:04",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_8404b4d0-c10 (7 revisori qa + 4 verifiche)",
-      "trovati": 1,
-      "schede": [
-        "Con la carta la veloce si controlla solo quando si apre una pagina di pagamento nuova: la pagina già aperta si restituisce, e si paga, anche alle 21:30 senza fattorino"
-      ],
-      "nota": "perimetro delle ondate 13-17 su 12e2ea35, prima della richiesta di unione unica del sito",
-      "file": {
-        "app/api/stripe/checkout/route.ts": "fd45810dcf94"
-      }
-    },
-    {
-      "quando": "2026-10-30 12:04",
-      "casa": "marketplace",
-      "dimensione": "ai-endpoints",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_8404b4d0-c10 (7 revisori qa + 4 verifiche)",
-      "trovati": 0,
-      "schede": [],
-      "nota": "perimetro delle ondate 13-17 su 12e2ea35, prima della richiesta di unione unica del sito",
-      "file": {
-        "app/api/ai/catalog-chat/route.ts": "f8ca6cf31242",
-        "app/api/ai/product-chat/route.ts": "d40663d9770c",
-        "app/api/ai/voice-product/route.ts": "471049f132a8"
-      }
-    },
     {
       "quando": "2026-10-30 12:04",
       "casa": "marketplace",
@@ -7574,6 +7524,72 @@
       "nota": "",
       "file": {
         ".claude/skills/schede-dalle-foto/SKILL.md": "ed945f0931e0"
+      }
+    },
+    {
+      "quando": "2026-12-09 17:02",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Pianta.tsx": "1a2fa76603b1",
+        "pannello/src/components/ufficio/Scheda.tsx": "972fdc8997c4",
+        "pannello/src/components/ufficio/Ufficio.tsx": "47f3b2092d1d",
+        "pannello/src/components/ufficio/disegno/base.ts": "6eed8de0ce74",
+        "pannello/src/components/ufficio/disegno/camera.ts": "3a0c5b220c7c",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "282ea2b284b0",
+        "pannello/src/components/ufficio/disegno/edificio.ts": "e87527b4cf94",
+        "pannello/src/components/ufficio/disegno/persone.ts": "0aea57005d92",
+        "pannello/src/components/ufficio/disegno/stanze.ts": "9b0b133e85ff",
+        "pannello/src/lib/ufficio/dal-vivo.ts": "97973abbf116",
+        "pannello/src/lib/ufficio/etag.ts": "84cda067e226",
+        "pannello/src/lib/ufficio/posti-veri.ts": "b6d16b7fb440",
+        "pannello/src/lib/ufficio/sede.ts": "95137886bbfa"
+      }
+    },
+    {
+      "quando": "2026-12-09 17:02",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/ufficio/route.ts": "6784c1b4af33"
+      }
+    },
+    {
+      "quando": "2026-12-09 17:35",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Pianta.tsx": "1a2fa76603b1",
+        "pannello/src/components/ufficio/Scheda.tsx": "972fdc8997c4",
+        "pannello/src/components/ufficio/Ufficio.tsx": "feed6e8bfa8b",
+        "pannello/src/components/ufficio/disegno/base.ts": "6eed8de0ce74",
+        "pannello/src/components/ufficio/disegno/camera.ts": "3a0c5b220c7c",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "282ea2b284b0",
+        "pannello/src/components/ufficio/disegno/edificio.ts": "e87527b4cf94",
+        "pannello/src/components/ufficio/disegno/persone.ts": "0aea57005d92",
+        "pannello/src/components/ufficio/disegno/stanze.ts": "9b0b133e85ff",
+        "pannello/src/lib/ufficio/dal-vivo.ts": "97973abbf116",
+        "pannello/src/lib/ufficio/etag.ts": "84cda067e226",
+        "pannello/src/lib/ufficio/posti-veri.ts": "b6d16b7fb440",
+        "pannello/src/lib/ufficio/sede.ts": "95137886bbfa"
       }
     }
   ]
