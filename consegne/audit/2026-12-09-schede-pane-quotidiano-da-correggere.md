@@ -42,6 +42,11 @@ Il flusso 21b di n8n legge ogni mattina alle 7:20 tutte le schede, apre le foto 
 - Con «ok 337 accendi» lo ricarico in modalità vera e lo accendo. Il primo messaggio arriva la mattina dopo alle 7:20.
 - Con «ok 337 schede» le correzioni qui sotto partono verso il fornaio, o le fai tu da Admin.
 
+## Due scelte per te, quando vuoi
+
+- **Il confronto fra la foto dell'etichetta e la scheda.** Oggi lo faccio io a mano: il flusso da solo non guarda dentro le foto. Servirebbe che la routine dell'AD possa guardare le immagini, oppure un'IA a pagamento, che va contro la regola «mai un'API di IA».
+- **Il blocco del database accetta allergeni vuoti travestiti.** Una lista vuota o un trattino nel campo allergeni passano il blocco del sito. Il blocco guarda solo se il testo è vuoto. Il controllo nuovo li conta come mancanti. La proposta è far rifiutare al sito anche quelli: è un lavoro sul sito, da firmare.
+
 ## Scheda per scheda
 
 **Pesto Genovese Bio**, in vendita.
