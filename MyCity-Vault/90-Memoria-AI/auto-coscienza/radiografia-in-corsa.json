@@ -1,358 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 04:33",
+  "aggiornato": "2026-12-09 05:08",
   "scansioni": [
-    {
-      "quando": "2026-10-28 01:01",
-      "casa": "marketplace",
-      "dimensione": "privacy-legale",
-      "repo": "marketplace",
-      "modo": "workflow",
-      "chi": "riesame wf_b9d92819-bde (qa)",
-      "trovati": 14,
-      "schede": [
-        "Senza chiave di servizio, «Annulla eliminazione» dice «Riprova fra un momento» invece di dove scrivere, e promette risposta entro un mese a chi ha solo 7 giorni",
-        "Quando nessun canale arriva a una persona, chi chiede la cancellazione resta senza una strada e senza il diritto di reclamo al Garante, e il server non annota chi era",
-        "Il controllo «il modulo arriva a una persona» guarda solo che le variabili non siano vuote: col supporto su mycity.it le richieste privacy vanno dove nessuno legge",
-        "Cookie policy senza casella: due parentesi di fila e un «casella privacy non ancora attiva» che l'informativa privacy non dice",
-        "La correzione della cookie policy non ha una prova: se torna il vecchio mailto al ripiego, i test restano verdi",
-        "La cookie policy dice che il cookie di accesso dura una settimana, ma resta sul dispositivo 400 giorni",
-        "Il sito non dice chi c'è dietro: niente nome, sede, partita IVA né PEC, il titolare risulta solo «MyCity»",
-        "Cancellazione ferma per un guasto tra l'ottavo e il trentesimo giorno: la pagina conta ancora «tra 0 giorni» con una data già passata",
-        "La cookie policy, fra i trasferimenti fuori dall'Unione europea, non nomina PostHog, che la sua stessa tabella mette negli Stati Uniti",
-        "La cookie policy dice che il cookie _ga di Google Analytics dura 14 mesi, ma il sito non ne fissa la durata e quella predefinita è di 2 anni",
-        "Termini, Privacy e Cookie dicono in pubblico di essere bozze da far validare a un avvocato prima del lancio",
-        "Termini e Privacy sono cambiati diciotto volte da agosto ma dicono ancora «versione 2.0 del 24 maggio», e a chi li aveva accettati non viene chiesto di riaccettarli",
-        "La cookie policy dice che i cookie funzionali ricordano lingua, ultima ricerca e mappa salvata, e subito dopo che non ne installiamo nessuno",
-        "Chi aspetta la cancellazione può riscrivere da solo l'avviso che il sito gli rimostra come «quello che ti abbiamo detto, parola per parola»"
-      ],
-      "nota": "riesame del perimetro della fase 2, 27/10 sera: 9 revisori, 11 verificatori; gravi nati confermati 1584 e 1658",
-      "file": {
-        "app/cookies/page.tsx": "c8b0e2bfadfa"
-      }
-    },
-    {
-      "quando": "2026-10-28 01:01",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "workflow",
-      "chi": "riesame wf_b9d92819-bde (qa)",
-      "trovati": 20,
-      "schede": [
-        "Dopo il pagamento la pagina dell'ordine scrive «Spedizione GRATUITA» sopra «Consegna MyCity 3,00 €», su ogni ordine (cliente e negoziante)",
-        "L'email «3 cose da sapere» promette a ogni nuovo cliente «oppure la ritiri tu», ma il ritiro in negozio è spento",
-        "Spedizioni e Domande frequenti promettono «a negozio chiuso puoi prenotare per domani», ma la sera prima del giorno di chiusura la cassa rifiuta tutte le fasce",
-        "La pagina Spedizioni dice «ti diciamo subito se ci arriviamo», ma la cassa avvisa del fuori zona solo al clic finale (chi non ha l’account, dopo l’accesso)",
-        "Le note nel codice dei conti dicono ancora «tariffa fissa» e «la consegna paga da sola il fattorino»: col codice sconto è falso, e chi ci crede sbaglia i bonifici",
-        "La prova sulle «quattro promesse della home» controlla un elenco che nessuna pagina mostra: se la home torna a promettere «gratis», le prove restano verdi",
-        "Su ogni scheda prodotto c'è scritto «oppure con carta adesso», ma in produzione la carta non si può usare",
-        "Promessa 30-60 min al limite in bici: 55 min a 10 km senza contare l'andata del fattorino al negozio",
-        "Nel carrello diciamo che ogni euro va ai negozi e che la nostra parte è solo la consegna, ma teniamo anche il 10% della merce",
-        "La home e «Come funziona» promettono «ti rimborsiamo senza domande» su un forno, dove il reso per legge non c'è",
-        "Se manca la posizione del negozio o dell'indirizzo, il confine dei 10 km non scatta: l'ordine passa a qualunque distanza",
-        "L'email di annullo dice «il credito che avevi usato ti è stato restituito» anche quando la restituzione del credito è fallita",
-        "Chi aspetta la cancellazione può ricevere un'email con una cifra diversa da quella che la pagina dell'account dice di avergli mandato",
-        "L'email che spiega a chi aspetta la cancellazione perché è ferma arriva nuda: senza intestazione MyCity e senza il piede con Privacy e Preferenze",
-        "Avvisi ed email in un giro senza tetto di tempo: con posta appesa e ~15 in attesa, gli ultimi non hanno nemmeno l'avviso nel pannello",
-        "Email di annullo spedita dentro la richiesta, senza coda: fino a circa 20 s di attesa, e se fallisce resta solo nel registro",
-        "Nell'email di annullo mancano il nome del negozio e il numero d'ordine nello stesso formato della conferma",
-        "Se l'annullo di un ordine non riesce a restituire il credito MyCity usato, il cliente lo perde e nessuno se ne accorge",
-        "Commento falso 'da nessuna porta': import CSV e Nuovo prodotto scrivono status available dal browser",
-        "Quando un ordine si annulla e la merce non riesce a tornare a scaffale, il prodotto resta con meno pezzi del vero e non resta traccia dell'errore"
-      ],
-      "nota": "riesame del perimetro della fase 2, 27/10 sera: 9 revisori, 11 verificatori; gravi nati confermati 1584 e 1658",
-      "file": {
-        "lib/geo.ts": "27af79961955",
-        "lib/ordini/prezzi.ts": "d22fded5b4ef",
-        "lib/api/middleware.ts": "463797b6eaab",
-        "lib/constants.ts": "56fd3ef724e1",
-        "lib/cron-cancellazioni.ts": "2e6a0d7d9abb",
-        "lib/email/templates.ts": "6fdc0e134c0d",
-        "lib/legal/titolare.ts": "fd5a9f9fc704",
-        "lib/ordini/annulla.ts": "1ec0b30906b1",
-        "lib/privacy/avvisi-a-chi-aspetta.ts": "28eeee00a85a",
-        "lib/products/salvataggio-tracciato.ts": "969741ca45c4",
-        "lib/promesse-pubbliche.ts": "9ca973020efb",
-        "lib/shipping.ts": "6e4843d446ec"
-      }
-    },
-    {
-      "quando": "2026-10-28 01:01",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "workflow",
-      "chi": "riesame wf_b9d92819-bde (qa)",
-      "trovati": 6,
-      "schede": [
-        "Dopo il pagamento la pagina dell'ordine scrive «Spedizione GRATUITA» sopra «Consegna MyCity 3,00 €», su ogni ordine (cliente e negoziante)",
-        "In cassa la riga «Il codice copre X € della consegna» non ha nessuna prova: se si stacca, sopra una consegna scontata torna la tariffa piena e tutto resta verde",
-        "Chi abita appena oltre i 10 km, come a Podenzano o Rottofreno, scopre di essere fuori zona solo premendo «Ordina»: carrello e cassa non lo avvisano prima",
-        "Su ogni scheda prodotto c'è scritto «oppure con carta adesso», ma in produzione la carta non si può usare",
-        "Promessa 30-60 min al limite in bici: 55 min a 10 km senza contare l'andata del fattorino al negozio",
-        "Nel carrello diciamo che ogni euro va ai negozi e che la nostra parte è solo la consegna, ma teniamo anche il 10% della merce"
-      ],
-      "nota": "riesame del perimetro della fase 2, 27/10 sera: 9 revisori, 11 verificatori; gravi nati confermati 1584 e 1658",
-      "file": {
-        "app/cart/page.tsx": "a7201c4ff1d7",
-        "app/checkout/page.tsx": "76ba6ed6f60b"
-      }
-    },
-    {
-      "quando": "2026-10-28 01:01",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "workflow",
-      "chi": "riesame wf_b9d92819-bde (qa)",
-      "trovati": 4,
-      "schede": [
-        "Lo Storico consegne dice al fattorino che ha guadagnato zero sulle spese sopra i 30 euro",
-        "Rimborso parziale con la carta prima dei bonifici: a negozio e fattorino va più di quanto resta del pagamento, su ogni spesa fino a 30 € col codice «Spedizione gratuita»",
-        "L'email di annullo dice «il credito che avevi usato ti è stato restituito» anche quando la restituzione del credito è fallita",
-        "Se il primo collegamento a Stripe si interrompe e poi cambiano email o ruolo, negozio e fattorino leggono «Errore Stripe» a ogni nuovo tentativo per 24 ore"
-      ],
-      "nota": "riesame del perimetro della fase 2, 27/10 sera: 9 revisori, 11 verificatori; gravi nati confermati 1584 e 1658",
-      "file": {
-        "lib/stripe/client.ts": "73fe82c7de4e"
-      }
-    },
-    {
-      "quando": "2026-10-28 07:00",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "workflow",
-      "chi": "riesame wf_f46054b4-45d (qa)",
-      "trovati": 18,
-      "schede": [
-        "Con la consegna regalata la cassa la chiama «Consegna MyCity · Gratis» e la pagina dell'ordine «Spedizione GRATUITA»: due nomi per la stessa riga",
-        "Una prova collauda ancora la riga della consegna di un componente che nessuna pagina monta più: se torna nel carrello, la consegna si legge due volte a prove verdi",
-        "Il sito promette «Reso entro 14 giorni» e «Ti rimborsiamo senza domande» anche su pane e freschi, che sono esclusi, e non c'è modo di segnarli come esclusi",
-        "La scheda prodotto promette «Consegna in 2-3 giorni» sui prodotti esauriti e su tutti quelli di un negozio senza Express, ma in cassa quella consegna non esiste",
-        "Su ogni scheda prodotto c'è scritto «oppure con carta adesso», ma in produzione la carta non si può usare",
-        "La scheda prodotto dice che consegna il negozio, i Termini e la cassa dicono MyCity",
-        "Pagina del negozio: se la prima lettura cade, un ordine in contanti appare «Carta (online)» con «Spedizione GRATUITA»",
-        "Pagina dell'ordine del negozio: se la lettura del codice di ritiro o del reso fallisce, il riquadro sparisce senza avviso e senza «Riprova»",
-        "Il riquadro «Rifiutare l'ordine?» del negoziante lascia scappare il fuoco col Tab, non lo riporta su «Rifiuta» alla chiusura, e il campo del motivo non ha nome",
-        "Pagina admin «Zone & tariffe»: accanto alla spiegazione lunga del confine, il valore «10 km» si spezza su due righe, «10» sopra «km»",
-        "Confine senza coordinate chiuso solo a parole: l'ordine non misurato passa senza nessun segno, e ora /shipping lo annuncia",
-        "Promessa 30-60 min al limite in bici: 55 min a 10 km senza contare l'andata del fattorino al negozio",
-        "La pagina Spedizioni dice «ti diciamo subito se ci arriviamo», ma la cassa avvisa del fuori zona solo al clic finale (chi non ha l’account, dopo l’accesso)",
-        "La pagina Spedizioni elenca ancora lo stato «Pronto per il ritiro / la consegna» fra i passaggi dell’ordine, ma il ritiro in negozio è spento",
-        "«Vicino a te» senza posizione: il cursore non c'è, ma la lista vuota dice «entro 5 km, aumenta il raggio»",
-        "«Vicino a te»: dopo aver dato la posizione non si torna più all’elenco intero, e i negozi senza posizione sulla mappa spariscono senza una parola",
-        "Su Google e nelle anteprime WhatsApp le sottocategorie si presentano come «Acquista bambini», «Acquista uomo», «Acquista donna» dai negozi di Piacenza",
-        "Il negozio che scrive l'indirizzo senza premere «Cerca» viene messo a Roma, e da Piacenza nessuno può più ordinargli una consegna"
-      ],
-      "nota": "riesame della copia del quinto giro, 28/10 notte: 4 revisori, nessun grave nato",
-      "file": {
-        "app/category/[slug]/layout.tsx": "474ee9cd2b50",
-        "app/near/layout.tsx": "0d15c4ad98e5",
-        "app/admin/delivery/page.tsx": "ad5664bfe894",
-        "app/near/page.tsx": "941402c83d3b",
-        "app/product/[id]/page.tsx": "9e2ec9c4b83c",
-        "app/seller/orders/[id]/page.tsx": "3af93c832c90",
-        "app/shipping/page.tsx": "68b853b148b0",
-        "components/checkout/OrderSummary.tsx": "aa836568a8ea",
-        "components/ui/FreeShippingProgress.tsx": "2acdde2a7ec4"
-      }
-    },
-    {
-      "quando": "2026-10-28 07:00",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "workflow",
-      "chi": "riesame wf_f46054b4-45d (qa)",
-      "trovati": 8,
-      "schede": [
-        "Su ogni scheda prodotto c'è scritto «oppure con carta adesso», ma in produzione la carta non si può usare",
-        "Promessa 30-60 min al limite in bici: 55 min a 10 km senza contare l'andata del fattorino al negozio",
-        "Nel carrello diciamo che ogni euro va ai negozi e che la nostra parte è solo la consegna, ma teniamo anche il 10% della merce",
-        "Pagina del negozio: se la prima lettura cade, un ordine in contanti appare «Carta (online)» con «Spedizione GRATUITA»",
-        "L’email «3 cose da sapere» scrive «Paghi alla consegna: la carta non è obbligatoria», come se alla porta si potesse pagare con la carta: al lancio solo contanti",
-        "L’email dei 14 giorni promette «gli sconti del momento», ma al lancio codici sconto e prezzi barrati sono spenti",
-        "La consegna da 3 € ha ancora altri nomi: «Costo di consegna» su Stripe, «Consegna a domicilio» in cassa, «Consegna a casa» in home",
-        "A ordine pronto la campanella del sito e la pagina dell’ordine dicono ancora «un rider lo ritirerà», mentre l’email ora dice «passa a prenderlo»"
-      ],
-      "nota": "riesame della copia del quinto giro, 28/10 notte: 4 revisori, nessun grave nato",
-      "file": {
-        "lib/ordini/riepilogo-ordine.ts": "1cd40d54607e",
-        "lib/email/templates.ts": "e1f7a0b0b9ec",
-        "lib/promesse-pubbliche.ts": "3b3d84c5550f"
-      }
-    },
-    {
-      "quando": "2026-10-28 07:00",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "workflow",
-      "chi": "riesame wf_f46054b4-45d (qa)",
-      "trovati": 7,
-      "schede": [
-        "Nessuno vede l'orario di consegna scelto dal cliente: né il negozio, né il fattorino, né il cliente stesso",
-        "Su ogni scheda prodotto c'è scritto «oppure con carta adesso», ma in produzione la carta non si può usare",
-        "Il carrello scrive «Disponibile · Consegna in 30-60 min» anche a negozio chiuso, e il rifiuto arriva solo all'ultimo tocco in cassa",
-        "Nel carrello diciamo che ogni euro va ai negozi e che la nostra parte è solo la consegna, ma teniamo anche il 10% della merce",
-        "«Contatta il rider» chiama il numero del NEGOZIO, non del rider",
-        "«Invia un messaggio» chiude il pannello e non manda niente",
-        "Chi abita appena oltre i 10 km, come a Podenzano o Rottofreno, scopre di essere fuori zona solo premendo «Ordina»: carrello e cassa non lo avvisano prima"
-      ],
-      "nota": "riesame della copia del quinto giro, 28/10 notte: 4 revisori, nessun grave nato",
-      "file": {
-        "app/cart/page.tsx": "cdaac7841f83",
-        "app/orders/[id]/page.tsx": "3abbff9ef4f9"
-      }
-    },
-    {
-      "quando": "2026-10-28 11:03",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "AR-1028",
-        "AR-1029"
-      ],
-      "nota": "",
-      "file": {
-        ".claude/skills/cantiere/SKILL.md": "b2349ce577b8",
-        ".claude/skills/collaudo/SKILL.md": "e165e312ec40",
-        ".claude/workflows/ondata-sito.js": "2180d10e21cc"
-      }
-    },
-    {
-      "quando": "2026-10-28 11:17",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "Con un confine non intero il cursore a passo 1 non raggiunge il valore d'apertura: etichetta e pallino divergono",
-        "«Vicino a te» misura dal telefono, la cassa dall'indirizzo di consegna: la lista può mostrare negozi che poi la cassa rifiuta",
-        "La pagina Spedizioni e la FAQ dicono «Nei comuni serviti»: col confine a 5 km il comune servito e' in pratica solo Piacenza",
-        "La tendina della posizione dice «Mostriamo i negozi che consegnano al tuo CAP», ma il CAP salvato non lo legge nessuna pagina"
-      ],
-      "nota": "",
-      "file": {
-        "app/near/page.tsx": "864e67c4fe35",
-        "app/shipping/page.tsx": "fcfcf20d3643",
-        "components/LocationPill.tsx": "b83713daac7f",
-        "components/checkout/ShippingAddressForm.tsx": "63aa58a58ed7"
-      }
-    },
-    {
-      "quando": "2026-10-28 11:17",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "La frase della zona vive in quattro posti (cassa, Spedizioni, rifiuto, tendina della posizione) piu' FAQ e «Vicino a te»: le tiene allineate solo una prova",
-        "Se manca la posizione del negozio o dell'indirizzo, il confine dei 10 km non scatta: l'ordine passa a qualunque distanza",
-        "Chi abita appena oltre i 10 km, come a Podenzano o Rottofreno, scopre di essere fuori zona solo premendo «Ordina»: carrello e cassa non lo avvisano prima"
-      ],
-      "nota": "",
-      "file": {
-        "lib/constants.ts": "4916d0ed0c20",
-        "lib/ordini/zona-di-consegna.ts": "cb0275b759d8"
-      }
-    },
-    {
-      "quando": "2026-10-28 22:18",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 7,
-      "schede": [
-        "Se il negoziante cambia la scorta mentre arrivano ordini, il suo numero cancella le vendite e nessuno lo avvisa",
-        "Dall'amministrazione, salvare un prodotto con taglie o varianti rimette in vetrina i pezzi venduti mentre la scheda era aperta",
-        "La regola «la scorta è cambiata?» esiste in due copie diverse, e il modulo che si dice «solo server» lo usa il browser del negoziante",
-        "Il conteggio dei rinnovi di sessione arrivati tardi può restare a zero in produzione",
-        "Il tetto di 10 secondi è diventato quello di serie per tutte le chiamate, e la scelta fra 3 e 10 secondi sta fuori dal modulo provabile",
-        "Se la lettura del profilo non riesce, il portiere manda il negoziante alla home e il catalogo lo rimanda al pannello: gira in tondo finché il database è lento",
-        "L'indirizzo della pagina d'attesa del negozio e il tipo dei ruoli esistono in più copie"
-      ],
-      "nota": "",
-      "file": {
-        "lib/auth/cookie-di-sessione.ts": "afea0afd2ca0",
-        "lib/auth/decisione-portiere.ts": "ba4c066aa887",
-        "lib/products/persistVariantsServer.ts": "92a9ba3792a5",
-        "lib/products/schema.ts": "b58e234bb60e"
-      }
-    },
-    {
-      "quando": "2026-10-28 22:18",
-      "casa": "marketplace",
-      "dimensione": "sicurezza-auth",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "Il conteggio dei rinnovi di sessione arrivati tardi può restare a zero in produzione",
-        "La moderazione non guarda da che stato si parte: «Riattiva» approva anche chi non è mai stato approvato o è appena stato respinto, e «Sospendi» su un respinto ferma la scadenza dei documenti"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/admin/users/[id]/moderate/route.ts": "69b7d33a2f04",
-        "middleware.ts": "39f139143e33"
-      }
-    },
-    {
-      "quando": "2026-10-28 22:18",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 6,
-      "schede": [
-        "Se riapri «Modifica prodotto» entro 5 minuti, il modulo mostra e risalva lo stato e il prezzo vecchi: un prodotto segnato «Esaurito» dall'elenco torna in vendita",
-        "Se la lettura delle varianti non riesce, il modulo si apre senza taglie e il salvataggio le cancella tutte",
-        "Se il negoziante cambia la scorta mentre arrivano ordini, il suo numero cancella le vendite e nessuno lo avvisa",
-        "Dopo la richiesta, «Continua a comprare» porta il negozio alla schermata d'attesa invece che al catalogo",
-        "«Modifica richiesta» porta a una pagina dove la richiesta non si può modificare",
-        "Senza rete, il negozio che ha già mandato la richiesta legge «non ci è ancora arrivata», e la prova della dashboard non se ne può accorgere"
-      ],
-      "nota": "",
-      "file": {
-        "app/sell/page.tsx": "974e6a483e72",
-        "app/seller/layout.tsx": "1516f41c793f",
-        "app/seller/products/[id]/edit/page.tsx": "131de44d08f2",
-        "components/seller/ProductForm.tsx": "f2719d81a836"
-      }
-    },
-    {
-      "quando": "2026-10-29 14:47",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "Dopo certi errori del server il sito dimentica che l'ordine in contanti era già partito, e chi ritocca «Ordina» ne crea un secondo",
-        "Ordine arrivato solo in parte: al cliente si dice «ti aiutiamo noi», ma nessuno viene avvisato",
-        "La riga finale della chiave risulta scritta anche quando non tocca nessuna riga: l allarme «prova del tentativo non scritta» non scatta",
-        "Sulla chiave abbandonata la cassa dice «Ordine effettuato!» anche se l ordine ritrovato è già annullato dal negozio"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/orders/cod/route.ts": "96a5e7e05b9c"
-      }
-    },
     {
       "quando": "2026-10-29 14:47",
       "casa": "marketplace",
@@ -7209,6 +6858,60 @@
       }
     },
     {
+      "quando": "2026-12-09 02:48",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/capo-del-personale.md": "37fb4b11faa5",
+        ".claude/agents/people-talent.md": "a184d1c85cc2",
+        ".claude/agents/prompt-engineer.md": "ee6def473880"
+      }
+    },
+    {
+      "quando": "2026-12-09 02:48",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/salute/SKILL.md": "81cefd2f934e",
+        ".claude/skills/senior/SKILL.md": "463142f8999f",
+        ".claude/workflows/auto-radiografia.js": "235e4da24b24"
+      }
+    },
+    {
+      "quando": "2026-12-09 02:48",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "ce5c12f06b2f",
+        "cervello/chiusura-loop.mjs": "5338a73b0553",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
       "quando": "2026-12-09 03:05",
       "casa": "marketplace",
       "dimensione": "architettura",
@@ -7258,6 +6961,105 @@
         "pannello/src/lib/ufficio/chat.ts": "4bfd7fb97739",
         "pannello/src/lib/ufficio/via-ad.ts": "020e69ea534c",
         "pannello/src/middleware.ts": "f5e1ed9bcb77"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:17",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/mappa-copertura.mjs": "1ff4744f0310"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:20",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/mappa-copertura.mjs": "ce4932a5c976"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:40",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/capo-del-personale.md": "4769480050ee",
+        ".claude/agents/people-talent.md": "a184d1c85cc2",
+        ".claude/agents/prompt-engineer.md": "ee6def473880"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:40",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1435"
+      ],
+      "nota": "",
+      "file": {
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "ce5c12f06b2f",
+        "cervello/chiusura-loop.mjs": "53b693d51580",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "57af8ca9ca8e",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "bbe25ed8c9f6",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "c687cc82fa8e",
+        "cervello/turno-senior.mjs": "bf29e3596f98",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:57",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "ce5c12f06b2f",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "39f166d494e7",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "886c0e38e2be",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "f66f2e3f0b11",
+        "cervello/turno-senior.mjs": "ee9362d9a94e",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
       }
     },
     {
@@ -7311,7 +7113,7 @@
       "chi": "AD",
       "trovati": 1,
       "schede": [
-        "AR-1435"
+        "AR-1436"
       ],
       "spariti": [
         "pannello/src/components/BarraScritturaChat.tsx"
@@ -7354,6 +7156,62 @@
       }
     },
     {
+      "quando": "2026-12-09 04:21",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "ce5c12f06b2f",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "07f6fae963ef",
+        "cervello/permessi-elenco.mjs": "2f3b75afa42b",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "9c5dc2bd6823",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "b2725d522858",
+        "cervello/turno-senior.mjs": "d8c2becbdd65",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:26",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "ce5c12f06b2f",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "07f6fae963ef",
+        "cervello/permessi-elenco.mjs": "dfe639fb9d08",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "9c5dc2bd6823",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "b2725d522858",
+        "cervello/turno-senior.mjs": "dcb273af0af2",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
       "quando": "2026-12-09 04:30",
       "casa": "pannello",
       "dimensione": "robustezza-errori",
@@ -7362,7 +7220,7 @@
       "chi": "AD",
       "trovati": 1,
       "schede": [
-        "AR-1437"
+        "AR-1438"
       ],
       "spariti": [
         "pannello/src/components/BarraScritturaChat.tsx"
@@ -7389,6 +7247,114 @@
       "nota": "",
       "file": {
         "cervello/censimento-macchina.mjs": "06e5153eccf4"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:39",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "0f6c28ca120b",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "07f6fae963ef",
+        "cervello/permessi-elenco.mjs": "dfe639fb9d08",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "9c5dc2bd6823",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "b2725d522858",
+        "cervello/turno-senior.mjs": "dcb273af0af2",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:53",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "0f6c28ca120b",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "975eca0e084e",
+        "cervello/permessi-elenco.mjs": "dfe639fb9d08",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "c146e5dfc6fb",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "70d98e0f2497",
+        "cervello/turno-senior.mjs": "8e3a5d74a541",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 05:08",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/adozione-medicine.mjs": "1e9500137a3d",
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "80116fd199e3",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/mappa-copertura.mjs": "ce4932a5c976",
+        "cervello/pagella-squadra.mjs": "975eca0e084e",
+        "cervello/permessi-elenco.mjs": "dfe639fb9d08",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "c146e5dfc6fb",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "70d98e0f2497",
+        "cervello/turno-senior.mjs": "8e3a5d74a541",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 05:08",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "spariti": [
+        "pannello/src/components/BarraScritturaChat.tsx"
+      ],
+      "nota": "",
+      "file": {
+        "pannello/src/app/page.tsx": "d4e488d4563f",
+        "pannello/src/components/Bussola.tsx": "41c3e0a0f456",
+        "pannello/src/components/ParlaCasella.tsx": "1d3806f937ed",
+        "pannello/src/components/aree/Storico.tsx": "7a87c18f972b",
+        "pannello/src/lib/chat-unificata.ts": "d7e0adb541b5",
+        "pannello/src/lib/useStrato.ts": "22e032e3603f"
       }
     }
   ]

@@ -74,3 +74,15 @@ test("una vista sconosciuta (un vecchio «assistente») porta alla Home invece d
   assert.equal(reti.length, 2, `servono due reti verso la Home (ripristino + evento), trovate ${reti.length}`);
   assert.doesNotMatch(PAGINA, /apriWorkerPopup|chiudiWorker|workerFull|chatFluttuante/, "resta un pezzo della chat del Worker");
 });
+
+test("nessuna scritta a schermo promette l'elenco «Conversazioni», che stava nella chat tolta (AR-1437)", () => {
+  // La chat dentro le caselle diceva «salvata in Conversazioni» dopo l'invio: l'unico elenco con quel
+  // nome era nella chat del Worker. Si guardano i testi fra i tag (quello che Nicola legge), non i
+  // commenti: un commento vecchio non promette niente a nessuno.
+  const senzaCommenti = (s) => s.replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  const promesse = sorgenti()
+    .filter((p) => p.endsWith(".tsx"))
+    .filter((p) => />[^<>{}]*\bin Conversazioni\b[^<>{}]*</.test(senzaCommenti(readFileSync(p, "utf8"))))
+    .map((p) => p.slice(SRC.length + 1));
+  assert.deepEqual(promesse, [], `promettono ancora l'elenco Conversazioni: ${promesse.join(", ")}`);
+});

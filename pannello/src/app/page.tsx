@@ -701,7 +701,7 @@ export default function Dashboard() {
   // per non interferire con la navigazione a hash delle aree interne.
   const vistaPrimaVolta = useRef(true);
   const ultimaVistaStoria = useRef<string | null>(null);
-  // Restituisce la vista DAVVERO applicata (AR-1435): chi la chiama la usa per la cronologia, così una
+  // Restituisce la vista DAVVERO applicata (AR-1436): chi la chiama la usa per la cronologia, così una
   // vista vecchia tradotta in un'altra (un «assistente» → Home, un «report» → Memoria) non lascia nella
   // cronologia un nome che lo schermo non mostra — era l'indietro a vuoto dopo la chat del Worker tolta.
   const applicaVistaSalvata = (v: string): string => {
@@ -825,7 +825,7 @@ export default function Dashboard() {
         return;
       }
       const v = st.vista;
-      // evita che l'effetto [vista] ri-aggiunga la voce (niente loop): conta la vista APPLICATA (AR-1435)
+      // evita che l'effetto [vista] ri-aggiunga la voce (niente loop): conta la vista APPLICATA (AR-1436)
       ultimaVistaStoria.current = applicaVistaSalvata(v);
       // Ripristina la sotto-scheda: le aree la riaprono via EVENTO_SUB.
       if (st?.sub) ripristinaSub(v, st.sub);

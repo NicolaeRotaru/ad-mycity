@@ -1,5 +1,11 @@
 # 🛰️ sentinelle.md — i trigger dell'iniziativa
 
+> ⛔ **Chi guarda oggi (2026-12-09 03:15).** Il server dell'AD è spento per sempre dal 24/11/2026
+> (fatto `ad.uso-e-crediti`): timer e worker descritti qui sotto NON girano, e nemmeno il Pannello guarda
+> gli ordini. Il lavoro della sentinella dei dati è pronto nel flusso 21 di n8n, «Sentinella dei dati»
+> (`N8N/flussi/21-sentinella-dati/`), con gli ordini fermi da più di 2 ore: resta spento finché Nicola
+> non firma la card #336. Fino ad allora queste soglie valgono come checklist da scorrere a mano.
+
 > Le sentinelle fanno muovere i senior **da soli** (Carta, regola #2). Ogni senior controlla le sue:
 > quando un segnale supera la soglia, AGISCE nei 🟢 e ALLERTA sui 🟡/🔴.
 > ⚠️ Si attivano davvero solo quando il "cervello" gira (worker/giri schedulati in `cervello/`). Finché lo
@@ -90,7 +96,16 @@
 | Segreto esposto nella repo (`scan-segreti.mjs`) | qualsiasi match | security/AD | **BLOCCA il push** del giro + allerta 🔴 (revoca la chiave) | 🔴 |
 | Runway di cassa (`cassa-runway.json`) | < 3 mesi | finanza/AD | allerta immediata: priorità a incasso/riduzione burn | 🔴 |
 | Consumo AI giornaliero (`costo-ai.json`) | > soglia (`COSTO_SOGLIA_TOKEN_GIORNO`) | prompt-engineer/AD | sposta i compiti sull'AI economica, taglia i giri ridondanti | 🟡 |
-| Drift registro agenti (`agent-registry-check.mjs`) | drift > 0 (orfani/conteggio) | AD | riallinea ORGANIGRAMMA.md/AGENTI.md/COMANDI ai 135 file reali | 🟡 |
+| Drift registro agenti (`agent-registry-check.mjs`) | drift > 0 (orfani/conteggio) | AD | riallinea ORGANIGRAMMA.md/AGENTI.md/COMANDI ai 136 file reali | 🟡 |
+| Senior che lavorano (`utilizzo-senior.mjs --json`, `chiusura-loop.mjs --sonda`) | i senior con un esito negli ultimi 30 giorni calano rispetto alla pagella prima, o un motore di soldi è fermo da più di 30 giorni | capo-del-personale | pagella del senior + proposta di turno col preventivo di token | 🟢 pagella · 🟡 turno |
+| Mandato di un senior fatto da altri | l'AD o un collega ha fatto un lavoro del mandato di un senior (quaderni, richieste unite) | capo-del-personale | segnala all'AD chi è il proprietario e lo propone per il turno | 🟢 |
+| Quaderno di un senior troppo pesante | > 20 KB | capo-del-personale | `node cervello/pota-quaderno.mjs --grandi --scrivi`: la storia va in `memoria-squadra/archivio/` parola per parola, in cima restano gli esiti dell'ultimo mese (mai cancellare) | 🟢 |
+| Lista d'attesa ferma (motore di soldi, 9/12) | 0 iscritti nuovi in 14 giorni (lista d'attesa via REST) | marketing | una mossa di acquisizione a costo zero, pronta da firmare (controllo del lunedì del capo del personale) | 🟡 |
+| Scontrino medio in calo (motore di soldi, 9/12) | −20% in 4 settimane (ordini via REST) | growth-monetizzazione | un esperimento di bundle o di soglia, pronto da firmare (controllo del lunedì) | 🟡 |
+| Negozio che non si trova su Google (motore di soldi, 9/12) | negozio LIVE senza pagina o scheda trovabile dopo 14 giorni | seo | pagina e scheda sistemate in un branch (controllo del lunedì) | 🟡 |
+| Calendario social vuoto (motore di soldi, 9/12) | nessun contenuto pronto per i prossimi 7 giorni | content-social | la settimana di contenuti, da approvare (controllo del lunedì) | 🟡 |
+| Evento in città (motore di soldi, 9/12) | un evento a Piacenza nei prossimi 14 giorni (radar di intelligence) | pr-stampa | un angolo per la stampa locale, pronto da firmare (controllo del lunedì) | 🟡 |
+| Prodotti senza descrizione (motore di soldi, 9/12) | un negozio con prodotti senza descrizione o senza foto (catalogo via REST) | ai-copywriter | le descrizioni scritte, da approvare col titolare (controllo del lunedì) | 🟢 |
 | Dispersione dalla North Star | North Star = 0 per ≥ 3 giri mentre si accumulano asset/coda | AD | STOP produzione: taglia il volume, forza il focus sull'entità confermata | 🟡 |
 | Azione in attesa firma stantia in coda | > 48h (🔴) / > 5 giorni (🟡) senza esito | AD | **reminder** Telegram (non dedup) · escalation se > 7g | 🟡 |
 | Negozio di deperibili verso LIVE senza gate compliance | prima consegna di freschi | qa/legale-privacy | blocca finché `GATE-COMPLIANCE-PRELANCIO.md` non è spuntato | 🔴 |

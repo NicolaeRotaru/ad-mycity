@@ -235,7 +235,7 @@ prova("⑤ senza l'elenco dei senior il guardiano si dichiara CIECO, non verde",
   const oggi = Date.parse("2026-08-15");
   assert.equal(verdettoGoverno([{ id: "AR-1", stato: "aperto" }], { agentiNoti: [], oggiMs: oggi }).codice, CODICE.cieco);
   assert.equal(verdettoGoverno(null, { agentiNoti: ["qa"], oggiMs: oggi }).codice, CODICE.cieco);
-  // I 135 senior esistono davvero sul disco: se un giorno la cartella sparisse, il cieco sarebbe vero.
+  // I 136 senior esistono davvero sul disco: se un giorno la cartella sparisse, il cieco sarebbe vero.
   assert.ok(senioriSulDisco(REPO).length >= 100, "non trovo più i mansionari dei senior");
   assert.ok(senioriSulDisco(REPO).includes("security"));
 });
