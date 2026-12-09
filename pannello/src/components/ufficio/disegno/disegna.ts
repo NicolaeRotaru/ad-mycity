@@ -171,6 +171,42 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
     L._scelto = n[4];
     presi.push([n[0], n[1], n[2]]); // i cartellini qui sotto lo scansano invece di coprirlo
   });
+  // I compiti in viaggio (Nicola, 9/12/2026): sopra chi ha un tuo compito, un fumetto coi puntini e i minuti da quando
+  // l'hai dato; un «!» rosso se l'ultimo è andato in errore. Solo dati veri: arrivano dalla coda dei compiti.
+  L._fumetti = [];
+  Object.keys(o.lavori || {}).forEach(function (nm?: any) {
+    var lv = o.lavori[nm]; if (!L.p[nm] || (o.via && o.via[nm])) return;
+    var d: any = doveSta(L, nm, o); if (!d) return;
+    var X = cam.ox + d[0] * cam.k, Y = cam.oy + (d[1] - 1.7) * cam.k - 26, err = lv.s === 'errore';
+    var min = Math.max(0, Math.round(((o.adesso || Date.now()) - lv.da) / 60000)), testo = err ? '!' : min < 1 ? 'ora' : min < 60 ? min + '′' : Math.floor(min / 60) + 'h';
+    g.font = '700 11px Inter, sans-serif'; var tw = err ? 21 : Math.max(34, g.measureText(testo).width + 34);
+    var bx = Math.round(X - tw / 2), by = Math.round(Y);
+    g.fillStyle = 'rgba(0,0,0,0.28)'; rr(g, bx + 1, by + 2, tw, 21, 11); g.fill();
+    g.fillStyle = err ? '#ef6b7d' : lv.s === 'attesa' ? '#fff3dc' : '#e6fbf7'; rr(g, bx, by, tw, 21, 11); g.fill();
+    g.beginPath(); g.arc(X - 3, by + 25, 2.6, 0, 7); g.fill(); g.beginPath(); g.arc(X - 6, by + 30, 1.6, 0, 7); g.fill();
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    if (err) { g.fillStyle = '#fff'; g.fillText('!', bx + tw / 2, by + 11); }
+    else {
+      for (var i = 0; i < 3; i++) { var a = o.fermo ? 0.75 : 0.3 + 0.7 * ((Math.sin(t * 6 - i * 0.9) + 1) / 2); g.fillStyle = lv.s === 'attesa' ? 'rgba(176,118,32,' + a + ')' : 'rgba(31,138,124,' + a + ')'; g.beginPath(); g.arc(bx + 9 + i * 6, by + 10.5, 2.1, 0, 7); g.fill(); }
+      g.fillStyle = '#3a2f26'; g.textAlign = 'left'; g.fillText(testo, bx + 27, by + 11.5);
+    }
+    L._fumetti.push([bx, by, tw, 21, nm]);
+    presi.push([bx, by, tw]);
+  });
+  // La posta sulla scrivania di Nicola: le risposte arrivate e non ancora aperte. Si tocca per leggerle.
+  L._posta = null;
+  if (o.posta && L.n) {
+    var PX = cam.ox + (L.n[0] + L.n[2] / 2) * cam.k, PY = cam.oy + (L.n[1] - 0.6) * cam.k - 40, sal = o.fermo ? 0 : Math.sin(t * 3) * 1.5;
+    var ex = Math.round(PX - 14), ey = Math.round(PY + sal);
+    g.fillStyle = 'rgba(0,0,0,0.3)'; rr(g, ex + 1, ey + 3, 28, 19, 3); g.fill();
+    g.fillStyle = '#fbf3e4'; rr(g, ex, ey, 28, 19, 3); g.fill();
+    g.strokeStyle = '#b35e44'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(ex + 2, ey + 2); g.lineTo(ex + 14, ey + 11); g.lineTo(ex + 26, ey + 2); g.stroke();
+    var conto = o.posta > 9 ? '9+' : String(o.posta);
+    g.fillStyle = '#ef6b7d'; g.beginPath(); g.arc(ex + 27, ey + 1, 8, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.font = '800 10px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(conto, ex + 27, ey + 1.5);
+    L._posta = [ex - 4, ey - 9, 41, 32];
+    presi.push([ex - 4, ey - 9, 41]);
+  }
   tags.forEach(function (tg?: any) {
     g.font = '600 12px Inter, sans-serif'; var tw = g.measureText(tg[0]).width + 16, X = cam.ox + tg[1] * cam.k - tw / 2, Y = cam.oy + tg[2] * cam.k - 22;
     X = Math.max(4, Math.min(cw - tw - 4, X)); if (Y < 4) Y = cam.oy + (tg[2] + 2.6) * cam.k;

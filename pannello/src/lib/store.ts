@@ -573,6 +573,31 @@ export async function leggiRigheCompitiUfficio(limit: number): Promise<Lavoro[] 
 }
 
 /**
+ * UN compito dell'ufficio, con la risposta intera (Nicola, 9/12/2026: il lettore dell'Ufficio). leggiCompito taglia la
+ * risposta a 8000 lettere perché l'elenco ne porta 120 ogni minuto; il lettore la chiede intera, una alla volta.
+ * Solo righe che cominciano con «[ufficio]»: da qui non si legge un lavoro qualsiasi della coda.
+ * `undefined` = non trovato; `null` = la memoria non risponde (due verdetti diversi).
+ */
+export async function leggiRigaCompitoUfficio(id: string): Promise<Lavoro | undefined | null> {
+  if (!memoryConnected()) return null;
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return undefined;
+  const params = new URLSearchParams({
+    select: "id,created_at,updated_at,stato,richiesta,risultato,esperto",
+    id: `eq.${id}`,
+    richiesta: "like.[ufficio]*",
+    limit: "1",
+  });
+  try {
+    const res = await sbGet(`${URL}/rest/v1/lavori?${params}`, { headers: headers(), cache: "no-store" });
+    if (!res.ok) return null;
+    const j = await res.json();
+    return Array.isArray(j) && j[0] ? (j[0] as Lavoro) : undefined;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * I compiti dell'ufficio dal giorno `dal` che portano una riga per la casella «Lavori trovati» (TROVATO, PRESO, CHIUSO)
  * o il segno di un lavoro affidato. Una promessa vale fino a 60 giorni, e il suo compito usciva dagli ultimi 120 letti
  * da leggiRigheCompitiUfficio (collaudo del 9/12). `ilike` non guarda le maiuscole, come la caccia: «Preso:» e «📌 PRESO»

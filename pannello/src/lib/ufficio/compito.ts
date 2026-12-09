@@ -15,6 +15,12 @@
 /** Il segno all'inizio di ogni compito dato dall'ufficio: serve a ritrovarli nella coda. */
 export const MARCA = "[ufficio]";
 export const MIN_TESTO = 3;
+/**
+ * Dentro una chat già aperta basta una risposta di due lettere: «sì», «ok», «no» (Nicola, 9/12/2026 — la radiografia
+ * dell'Ufficio: «ok/sì/no non si possono mandare»). Fuori da una chat il compito resta di almeno tre: da solo, «sì» non
+ * dice a nessuno cosa fare.
+ */
+export const MIN_RISPOSTA = 2;
 export const MAX_TESTO = 4000;
 
 type SquadraMinima = { stanze: { titolo: string; membri: { nome: string; richieste?: readonly string[] }[] }[] };
@@ -85,9 +91,10 @@ export function preparaCompito(
   squadra: SquadraMinima,
   adesso: Date,
 ): (CompitoPronto & { chat: string | null }) | CompitoRifiutato {
-  const pronto = preparaCompitoSenzaChat(corpo, squadra, adesso);
+  const grezzo = corpo && typeof corpo === "object" ? (corpo as { chat?: unknown }).chat : null;
+  const inChat = typeof grezzo === "string" && UUID_CHAT.test(grezzo.trim().toLowerCase());
+  const pronto = preparaCompitoSenzaChat(corpo, squadra, adesso, inChat ? MIN_RISPOSTA : MIN_TESTO);
   if (!pronto.ok) return pronto;
-  const grezzo = (corpo as { chat?: unknown }).chat;
   if (grezzo == null || grezzo === "") return { ...pronto, chat: null };
   const chat = typeof grezzo === "string" ? grezzo.trim().toLowerCase() : "";
   if (!UUID_CHAT.test(chat)) return { ok: false, errore: "La chat non è valida: aprine una nuova." };
@@ -108,12 +115,13 @@ function preparaCompitoSenzaChat(
   corpo: unknown,
   squadra: SquadraMinima,
   adesso: Date,
+  minimo: number = MIN_TESTO,
 ): CompitoPronto | CompitoRifiutato {
   // Il corpo arriva dalla rete: `null`, un numero o una lista facevano cadere la pagina con un 500.
   if (!corpo || typeof corpo !== "object" || Array.isArray(corpo)) return { ok: false, errore: "Richiesta non leggibile." };
   const input = corpo as { senior?: unknown; stanza?: unknown; testo?: unknown };
   const testo = typeof input.testo === "string" ? input.testo.replace(/\r\n/g, "\n").trim() : "";
-  if (testo.length < MIN_TESTO) return { ok: false, errore: "Scrivi il compito: bastano poche parole." };
+  if (testo.length < minimo) return { ok: false, errore: "Scrivi il compito: bastano poche parole." };
   if (testo.length > MAX_TESTO) return { ok: false, errore: `Il compito è troppo lungo: al massimo ${MAX_TESTO} caratteri.` };
 
   const senior = typeof input.senior === "string" ? input.senior.trim() : "";

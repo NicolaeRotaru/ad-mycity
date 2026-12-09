@@ -7,6 +7,7 @@ import squadra from "@/lib/ufficio/squadra.json";
 import { scegliVia } from "@/lib/ufficio/via-ad";
 import { CACHE_UFFICIO, giaVisto, impronta } from "@/lib/ufficio/etag";
 import { battitoWorker, calcolaUfficio, leggiSala, type LavoroLeggero, type Quaderno } from "@/lib/ufficio/stato";
+import { calcolaBattito } from "@/lib/ufficio/battito";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -56,21 +57,26 @@ export async function GET(req: NextRequest) {
     }
   }
 
+  const salaRighe = salaRaw == null && cartellinoRaw == null ? null : [...leggiSala(salaRaw), ...leggiSala(cartellinoRaw, "cartellino")];
+  const adesso = Date.now();
   const ufficio = calcolaUfficio({
     roster,
-    sala: salaRaw == null && cartellinoRaw == null ? null : [...leggiSala(salaRaw), ...leggiSala(cartellinoRaw, "cartellino")],
+    sala: salaRighe,
     lavori,
     quaderni,
     conteggi: lavori == null ? undefined : { in_attesa: inAttesa, fatti_7g: fatti7, annullati_7g: annullati7 },
     aIso: vaultToIso,
-    adesso: Date.now(),
+    adesso,
   });
+  // Il battito dei 60 giorni (9/12/2026): le stesse fonti, contate per giorno. Niente letture in più: registro e
+  // cartellino sono già qui, e gli esiti per giorno li scrive chiusura-loop.mjs nello stesso file dei quaderni.
+  const battito = calcolaBattito({ roster, sala: salaRighe, quaderni, lavori, aIso: vaultToIso, adesso });
 
   // Il registro vero è la SALA: se non si legge, lo si dice anche quando il cartellino risponde.
   ufficio.fonti.sala = salaRaw != null;
   // Da dove passano i compiti dati dall'ufficio: dall'AD sul piano Max (n8n) se il segreto c'è, altrimenti la coda.
   const compitiVia = scegliVia({ url: process.env.N8N_COMPITI_URL, segreto: process.env.N8N_COMPITI_SEGRETO }).via;
-  const corpo = { ...ufficio, quaderni_aggiornati: quaderniAggiornati, worker, compiti_via: compitiVia };
+  const corpo = { ...ufficio, quaderni_aggiornati: quaderniAggiornati, worker, compiti_via: compitiVia, battito };
   // Dal 9/12/2026 con l'impronta (ETag): se la pagina ha già questi dati, 304 e niente corpo.
   // Il confronto viene dopo il login (prima riga del GET): senza login si risponde 401 e basta.
   const etag = impronta(corpo);
