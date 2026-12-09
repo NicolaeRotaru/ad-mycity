@@ -103,7 +103,9 @@ export function difesaBattito(a: AmbienteDifesa): EsitoDifesa {
  *
  * Una strada sola: l'intestazione `x-mycity-segreto` uguale a N8N_COMPITI_SEGRETO. Senza segreto
  * configurato, o con uno più corto di 24 caratteri, la porta non esiste (503, e il motivo lo dice).
- * Lo stesso segreto apre solo questa porta: non vale come PANNELLO_TOKEN per le altre rotte.
+ * Dal 9/12/2026 lo stesso segreto apre anche le due porte da cui n8n fa da orologio all'ufficio (il turno dei
+ * senior e il battito della coda, lib/ufficio/turno): sono le porte di n8n verso l'ufficio, e nessun'altra.
+ * Non vale come PANNELLO_TOKEN per le altre rotte.
  */
 export function difesaEsitoCompito(a: AmbienteDifesa): EsitoDifesa {
   const h = a.header || {};
@@ -139,6 +141,18 @@ export const ESENTI: { path: string; perche: string; difesa: (a: AmbienteDifesa)
     path: "/api/ufficio/compito/esito",
     perche:
       "la chiama il flusso n8n «28 · Compito dall'Ufficio» (nessun browser) per rimettere la risposta dell'AD: passa solo con N8N_COMPITI_SEGRETO giusto in x-mycity-segreto, e senza quel segreto configurato la porta non esiste",
+    difesa: difesaEsitoCompito,
+  },
+  {
+    path: "/api/ufficio/turno",
+    perche:
+      "la chiama il flusso n8n «28b · Turno dei senior» a orario (nessun browser) per dare all'AD il turno dei senior: passa solo con N8N_COMPITI_SEGRETO giusto in x-mycity-segreto, e senza quel segreto configurato la porta non esiste",
+    difesa: difesaEsitoCompito,
+  },
+  {
+    path: "/api/ufficio/battito",
+    perche:
+      "la chiama il flusso n8n «28b · Turno dei senior» ogni 15 minuti (nessun browser) per chiudere i compiti dell'ufficio rimasti senza risposta: passa solo con N8N_COMPITI_SEGRETO giusto in x-mycity-segreto, e senza quel segreto configurato la porta non esiste",
     difesa: difesaEsitoCompito,
   },
 ];

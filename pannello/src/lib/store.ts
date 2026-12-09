@@ -487,6 +487,8 @@ export async function cambiaCompitoUfficioSeStato(
   id: string,
   statiAmmessi: string[],
   patch: { stato: string; risultato: string },
+  /** Solo se la riga non è cambiata da questo istante in poi (il battito: una risposta arrivata adesso non si copre). */
+  fermaDa?: string,
 ): Promise<Lavoro | null | "non_collegata"> {
   if (!memoryConnected()) return "non_collegata";
   const params = new URLSearchParams({
@@ -494,6 +496,7 @@ export async function cambiaCompitoUfficioSeStato(
     stato: `in.(${statiAmmessi.join(",")})`,
     richiesta: "like.[ufficio]*",
   });
+  if (fermaDa) params.set("updated_at", `lt.${fermaDa}`);
   try {
     const res = await sbFetch(`${URL}/rest/v1/lavori?${params}`, {
       method: "PATCH",
@@ -554,6 +557,26 @@ export async function leggiLavoriOppureNull(limit: number): Promise<Lavoro[] | n
  * «[ufficio]». `null` se la lettura non riesce, come leggiLavoriOppureNull: «nessun compito» e «non so»
  * sono due cose diverse.
  */
+/** I compiti dell'ufficio ancora aperti («in coda» o «in corso»), i più vecchi per primi: li guarda il battito della coda. */
+export async function leggiCompitiUfficioAperti(limit: number): Promise<Lavoro[] | null> {
+  if (!memoryConnected()) return null;
+  const params = new URLSearchParams({
+    select: "id,created_at,updated_at,stato,richiesta",
+    richiesta: "like.[ufficio]*",
+    stato: "in.(in_attesa,in_corso)",
+    order: "updated_at.asc",
+    limit: String(limit),
+  });
+  try {
+    const res = await sbGet(`${URL}/rest/v1/lavori?${params}`, { headers: headers(), cache: "no-store" });
+    if (!res.ok) return null;
+    const j = await res.json();
+    return Array.isArray(j) ? (j as Lavoro[]) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function leggiRigheCompitiUfficio(limit: number): Promise<Lavoro[] | null> {
   if (!memoryConnected()) return null;
   const params = new URLSearchParams({

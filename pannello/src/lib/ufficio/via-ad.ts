@@ -58,11 +58,12 @@ export type PerN8n = {
    */
   conversazione: string;
   ritorno: string;
-  fonte: "pannello";
+  /** «turno» = il compito l'ha scritto il turno dei senior partito da n8n, non Nicola a mano (lib/ufficio/turno). */
+  fonte: "pannello" | "turno";
 };
 
 /** Il corpo che parte verso n8n. `origine` è l'indirizzo del Pannello che ha ricevuto il compito. */
-export function corpoPerN8n(c: { id: string; chi: string; esperto: string; squadra: boolean; richiesta: string; conversazione?: string; origine: string }): PerN8n {
+export function corpoPerN8n(c: { id: string; chi: string; esperto: string; squadra: boolean; richiesta: string; conversazione?: string; origine: string; fonte?: PerN8n["fonte"] }): PerN8n {
   return {
     lavoro_id: c.id,
     chi: c.chi,
@@ -71,7 +72,7 @@ export function corpoPerN8n(c: { id: string; chi: string; esperto: string; squad
     compito: c.richiesta,
     conversazione: (c.conversazione || "").trim(),
     ritorno: new URL(PERCORSO_ESITO, c.origine).toString(),
-    fonte: "pannello",
+    fonte: c.fonte === "turno" ? "turno" : "pannello",
   };
 }
 

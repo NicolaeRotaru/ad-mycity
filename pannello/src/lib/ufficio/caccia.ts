@@ -211,15 +211,16 @@ export function compitoPer(l: Pick<LavoroTrovato, "id" | "titolo" | "perche" | "
  * niente: guarda, e risponde con una riga TROVATO per ogni lavoro. Le righe arrivano nella casella dell'ufficio.
  */
 export function compitoCaccia(senior: string): string {
-  return (
-    `Caccia al lavoro: guarda il tuo campo e trova da solo fino a 3 lavori che nessuno ti ha chiesto e che fanno crescere MyCity. ` +
-    `Parti dal numero che possiedi in OKR-Squadra, dalle tue sentinelle, dal registro della squadra e dai dati veri. ` +
-    `Non eseguirli: per ognuno scrivi una riga sola, così: «TROVATO: giallo · Chiama il fornaio per confermare l'ordine — il motivo, con un numero vero e la sua fonte». ` +
-    `Il colore è quello dei tre colori. Il titolo attacca con un verbo, senza sigle né percorsi. ` +
-    `Se non trovi niente che valga, scrivi «TROVATO: niente» e perché.` +
-    (senior && senior !== "AD" ? "" : " Se sei l'AD, metti davanti al titolo il senior che lo deve fare: «TROVATO: @seo · verde · …».")
-  );
+  return CACCIA + (senior && senior !== "AD" ? "" : " Se sei l'AD, metti davanti al titolo il senior che lo deve fare: «TROVATO: @seo · verde · …».");
 }
+
+/** Il testo della caccia per un senior, senza la riga per l'AD: lo usa anche il turno dei senior (lib/ufficio/turno). */
+export const CACCIA =
+  `Caccia al lavoro: guarda il tuo campo e trova da solo fino a 3 lavori che nessuno ti ha chiesto e che fanno crescere MyCity. ` +
+  `Parti dal numero che possiedi in OKR-Squadra, dalle tue sentinelle, dal registro della squadra e dai dati veri. ` +
+  `Non eseguirli: per ognuno scrivi una riga sola, così: «TROVATO: giallo · Chiama il fornaio per confermare l'ordine — il motivo, con un numero vero e la sua fonte». ` +
+  `Il colore è quello dei tre colori. Il titolo attacca con un verbo, senza sigle né percorsi. ` +
+  `Se non trovi niente che valga, scrivi «TROVATO: niente» e perché.`;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ① IL REGISTRO DEI LAVORI TROVATI — scritto dai senior
