@@ -116,7 +116,10 @@ test("sui quaderni veri, in sola lettura: nessuna riga persa e ultimo esito inva
     const r = potatura(testo, { nome: f.slice(0, -3), oggi: OGGI, quando: "2026-12-09 10:00" });
     if (!r.cambiato) continue;
     assert.equal(ultimoEsito(r.nuovo), ultimoEsito(testo), `${f}: l'ultimo esito è cambiato`);
-    const dopo = r.nuovo.split("\n").filter((x) => !x.startsWith(SEGNO_RIMANDO));
+    // Si toglie solo la nota NUOVA di questa potatura: una nota «Storia archiviata» di una potatura
+    // precedente sta nel quaderno prima e dopo, e va contata come ogni altra riga (9/12, chat del
+    // Worker tolta: con un quaderno già potato il filtro largo dava «righe perse» su un testo intatto).
+    const dopo = r.nuovo.split("\n").filter((x) => x !== r.rimando);
     assert.deepEqual(conta([...dopo, ...r.storia].filter((x) => x !== "")), conta(testo.split("\n").filter((x) => x !== "")), `${f}: righe perse`);
   }
 });
