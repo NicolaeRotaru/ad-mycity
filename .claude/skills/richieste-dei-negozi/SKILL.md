@@ -72,6 +72,9 @@ schede dalle foto.
    - Campi di `cambia`: `name`, `description`, `price`, `unit`, `stock` oppure `unlimited_stock: true`,
      `category_slug` con `subcategory_name`, `tags`, `status` («available» in vetrina, «draft» nascosto, «sold»
      esaurito). Metti solo quello che cambia davvero.
+   - **Ogni campo che mandi deve entrare**, o la porta rifiuta tutto il lavoro. Due casi da sapere: un prodotto con
+     `disponibilita: "a varianti"` non cambia la disponibilità da qui (si cambia variante per variante: diglielo nel
+     messaggio); `subcategory_name` va sempre insieme a `category_slug`.
    - **Mai** allergeni, ingredienti, origine, bio, scadenze, valori nutrizionali, né il prezzo pieno barrato: sono
      del negozio, e la porta li rifiuta.
    - Il prezzo si sposta al massimo del 30% dal prezzo di adesso. Per un cambio più grande non mettere il prezzo:
@@ -89,8 +92,8 @@ schede dalle foto.
      -H 'content-type: application/json' --data @"$SCRATCH/richieste/<richiesta_id>.json" -w '\n%{http_code}\n'
    ```
    - 200 → il lavoro è «in attesa» di Nicola.
-   - 400 → la porta dice cosa non entrerebbe (prodotto di un altro negozio, prezzo fuori banda, campo protetto, una
-     modifica che non cambia niente): togli quelle modifiche, se serve dillo al negozio nel messaggio, e rimanda,
+   - 400 → la porta dice cosa non entrerebbe (prodotto di un altro negozio, prezzo fuori banda, campo protetto,
+     disponibilità di un prodotto a varianti, sottocategoria senza categoria, una modifica che non cambia niente): togli quelle modifiche, se serve dillo al negozio nel messaggio, e rimanda,
      al massimo due volte; poi lasciala e scrivila nel resoconto.
    - 409 → già preparata o già decisa: vai avanti.
 5. **Il resoconto**, alla fine, in tre righe semplici: quante richieste hai preparato (e di quali negozi), quante
