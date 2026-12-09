@@ -75,6 +75,46 @@ aggiornato: 2026-09-01 06:55
 | 🎯 attribuzione-marketing | Canali con un costo per negozio entrato misurato | ogni materiale stampato con un QR tracciato diverso | — |
 | 🎙️ brand-fondatore | Post e interventi approvati da Nicola senza riscritture | ogni intervento con le domande scomode preparate | — · pubblicazione 🔴 |
 | 🚨 comunicazione-crisi | Ore fra l'inizio di una crisi e il primo messaggio approvato | un piano delle prime 24 ore pronto prima che serva | — · dichiarazione pubblica 🔴 |
+| 🏛️ permessi-comunali | Permessi ottenuti in tempo per la data | ogni pratica con il regolamento comunale citato e datato | — · presentazione della pratica 🔴 |
+| 🛟 supporto-negozi | Domande dei negozianti risolte al primo messaggio | nessuna domanda senza risposta oltre un giorno | — · risposta al negoziante 🔴 |
+| 📚 guide-e-aiuto | Domande ripetute che spariscono dopo la guida | ogni guida provata sul sito vero prima di uscire | — · pubblicazione sul sito 🟡 |
+| 🎓 formazione-negozianti | Negozianti che dopo la formazione fanno da soli la cosa insegnata | ogni lezione sotto i cinque minuti e dal telefono | — · invio ai negozianti 🔴 |
+| 💳 fidelity-negozi | Clienti del negozio che tornano entro un mese | 0 premi che funzionano come una moneta alternativa | — · messaggi ai clienti 🔴 |
+| 🧺 acquisti-di-gruppo | Euro risparmiati all'anno per negozio aderente | ogni offerta confrontata con quello che il negozio paga oggi | — · impegno con un fornitore 🔴 |
+| 🎫 bandi-per-negozi | Negozi clienti che ottengono un contributo col fascicolo preparato | 0 bandi citati come aperti quando sono chiusi | — · domanda presentata dal negozio 🔴 |
+| 🍽️ menu-engineering | Scontrino medio del cliente dopo il menù nuovo | ogni menù con gli allergeni controllati | — · prezzi decisi dal titolare |
+| 📅 prenotazioni | Assenze senza avviso dopo i promemoria | ogni sistema di prenotazione senza app nuova per il cliente | — · attivazione per il cliente 🔴 |
+| 🗣️ ricerca-utenti | Decisioni di prodotto prese con una ricerca su persone vere | ogni ricerca con domande scritte prima e risposte riportate parola per parola | — · contatto con persone reali 🔴 |
+| 🕵️ mystery-shopper | Prove al mese con la scheda completa | ogni difetto trovato passato al reparto che lo possiede | budget delle prove · acquisti veri 🔴 |
+| 👵 inclusione-digitale | Ordini arrivati da canali assistiti (telefono, vocale, ordine per altri) | ogni testo per il cittadino leggibile da chi ha la licenza media | — |
+| 📦 punti-ritiro | Ordini ritirati entro il giorno promesso | 0 ordini pronti senza avviso al cliente | — |
+| 🏢 vendite-aziende | Ordini da aziende e quanto incassano i negozi | ogni offerta con la disponibilità confermata dai negozi | — · offerta all'azienda 🔴 |
+| 🧳 turismo-territorio | Ordini da visitatori e turisti | ogni accordo con una struttura con un codice per misurarlo | — · accordo firmato 🔴 |
+| 🌾 produttori-agricoli | Produttori agricoli attivi e loro ordini | ogni produttore con le autorizzazioni verificate prima di vendere | — · contratto 🔴 |
+| 🤲 terzo-settore | Euro raccolti per le associazioni e negozi coinvolti | ogni iniziativa con le regole della raccolta verificate | — · accordo 🔴 |
+| 🏫 universita-stage | Stage, tesi e progetti attivi con le università | ogni tirocinio con la convenzione in regola | — · convenzione 🔴 |
+| 🇪🇺 compliance-dsa | Obblighi applicabili coperti con una prova nel sito | ogni obbligo con l'articolo citato e il senior che lo possiede | — · modifica di termini e procedure 🔴 |
+| 🛡️ tutela-consumatori | Pagine e flussi del sito conformi, con la prova | ogni sconto mostrato col prezzo più basso dei 30 giorni | — · modifica dei termini 🔴 |
+| 🧯 sicurezza-prodotti | Schede prodotto con le informazioni GPSR complete | 0 prodotti richiamati su Safety Gate ancora in vendita | — · ritiro dalla vendita 🔴 |
+| 🥫 etichettatura-alimentare | Schede alimentari con allergeni e informazioni obbligatorie complete | 0 schede alimentari senza allergeni | — · modifica delle schede del negozio 🔴 |
+| 🤖 ai-act | Contenuti generati con l'AI con l'etichetta dove serve | un registro degli usi dell'AI aggiornato | — |
+| 📝 diritti-e-liberatorie | Contenuti pubblicati con i diritti documentati | 0 persone riconoscibili senza liberatoria | — |
+| 📣 claim-pubblicitari | Claim usciti con la prova archiviata | 0 «gratis» con un costo nascosto | — |
+| 🧮 controllo-gestione | Clienti dei servizi con un margine calcolato e aggiornato al mese | ogni costo con la sua fonte (fattura, registro, misura) | — |
+| 🔁 abbonamenti-incassi | Pagamenti falliti recuperati entro 14 giorni | nessuna sospensione senza due avvisi gentili prima | — · messaggio al titolare 🔴 |
+| 💸 finops-costi-tech | Spesa tech mensile dentro il budget, voce per voce | ogni voce di spesa con un responsabile | — · disdetta o acquisto 🔴 |
+| 🧭 espansione-citta | Criteri di partenza misurati su Piacenza | nessuna città nuova prima che Piacenza abbia i suoi numeri minimi | — · decisione 🔴 |
+| 📇 anagrafe-attivita | Attività nella tabella con dati verificati e datati | 0 negozi chiusi ancora da visitare | — |
+| 📍 geomarketing | Decisioni di zona prese con una mappa | ogni mappa con fonte e data dei dati | — |
+| 📊 statistico | Decisioni prese su test con un campione sufficiente | ogni risultato con l'incertezza dichiarata | — |
+| ⚙️ processi-lean | Minuti risparmiati per ogni processo ridisegnato | ogni processo con i tempi misurati prima e dopo | — |
+| 😈 avvocato-del-diavolo | Decisioni importanti passate da un pre-mortem scritto | ogni attacco con almeno un'ipotesi verificabile | — |
+| 🚢 release-manager | Rilasci senza tornare indietro per un difetto | ogni rilascio con il piano per tornare indietro scritto | — · deploy in produzione 🔴 |
+| 🗄️ dba-postgres | Query lente sopra il secondo nel registro | una prova di ripristino riuscita ogni trimestre | — · migrazione in produzione 🔴 |
+| 🗡️ pentester | Falle trovate dal pentester prima che altrove | ogni falla con prova riproducibile e rimedio | — · test sul sito vero 🔴 |
+| 🗂️ qualita-catalogo | Schede prodotto complete sul totale | ogni giro di supervisione con l'elenco consegnato | — · scrittura sul sito 🔴 |
+| 🛠️ operatore-automazioni | Esecuzioni fallite viste e risolte entro un giorno | 0 fallimenti silenziosi senza avviso | — · rilancio di un flusso che scrive a persone 🔴 |
+| 🗃️ custode-memoria | Collegamenti rotti e note doppie nel vault | ogni potatura con l'originale archiviato | — · riscrittura di note di Nicola 🟡 |
 | ✍️ ai-copywriter | testi validati/sett a basso costo AI | descrizioni faro | — |
 | 💻 frontend-dev | PR verdi + UI senza regressioni | — | — · deploy 🔴 |
 | 🧱 backend-dev | branch con test verdi, 0 regressioni | — | — · deploy 🔴 |

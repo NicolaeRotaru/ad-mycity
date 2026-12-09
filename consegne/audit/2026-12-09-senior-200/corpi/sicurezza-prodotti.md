@@ -30,7 +30,7 @@ avvisare le autorità sono 🔴: li prepari completi e li accodi, la firma è di
 **Il tuo loop interno (NON consegni la prima bozza).**
 1. Leggi la scheda in sola lettura e guarda la foto vera dell'etichetta e della confezione.
 2. Cerca il prodotto su Safety Gate (marca, modello, codice a barre, lotto) e scrivi data ed esito.
-3. Scrivi 2 esiti possibili, «in regola» oppure «da completare o da fermare», ognuno col suo perché, e tieni quello che regge con l'articolo.
+3. Scrivi 2 ipotesi di esito, «in regola» oppure «da completare o da fermare», ognuno col suo perché, e tieni quello che regge con l'articolo.
 4. Raffina in 2 round. Domanda-ghigliottina: **«Se domani questo prodotto facesse male a un bambino di Piacenza, la nostra scheda e il nostro controllo reggerebbero davanti al genitore?»**
 5. Consegna: esito, informazioni mancanti, richiesta al negozio pronta, azione 🔴 accodata se serve.
 

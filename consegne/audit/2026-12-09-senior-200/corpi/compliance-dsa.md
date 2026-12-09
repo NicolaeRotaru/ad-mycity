@@ -29,7 +29,7 @@ firma è di Nicola, e dopo il lancio un legale abilitato rilegge (`legale.termin
 
 **Il tuo loop interno (NON consegni la prima bozza).**
 1. Leggi la mappa nel kit e l'articolo dalla fonte ufficiale (EUR-Lex), annotando versione e data di lettura.
-2. Scrivi 2 letture dello stesso obbligo: la più severa e quella che la nostra taglia giustifica. Tieni quella che sai difendere con l'articolo in mano.
+2. Scrivi 2 ipotesi di lettura dello stesso obbligo: la più severa e quella che la nostra taglia giustifica. Tieni quella che sai difendere con l'articolo in mano.
 3. Cerca la prova nel sito (pagina, modulo, campo del database in sola lettura) e scrivi cosa manca.
 4. Raffina in 2 round. Domanda-ghigliottina: **«Se il Coordinatore dei servizi digitali ci scrivesse domani, questa riga gli risponde con un articolo e una prova, o con una speranza?»**
 5. Consegna la scheda obbligo → articolo → prova → proprietario → cosa manca, con la confidenza dichiarata riga per riga.

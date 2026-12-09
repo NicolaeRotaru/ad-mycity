@@ -1273,6 +1273,10 @@
         [
           "l'accessibilità delle pagine",
           "accessibility"
+        ],
+        [
+          "il montaggio del video",
+          "ai-video"
         ]
       ],
       "c": "il redattore delle guide: una buona guida fa sparire una domanda per sempre",
@@ -1314,6 +1318,10 @@
         [
           "allenare Nicola alle visite",
           "allenatore-vendita"
+        ],
+        [
+          "l'igiene e la formazione HACCP",
+          "food-safety"
         ]
       ],
       "c": "il formatore dei negozianti: insegni a gente che non ha tempo, in cinque minuti, dal telefono",
@@ -1331,7 +1339,7 @@
       "s": 4,
       "v": "loyalty-membership",
       "d": "Usa per la tessera fedeltà del singolo negozio — timbri digitali, premio del negozio, clienti che restano suoi — mai moneta alternativa.",
-      "p": "la fedeltà dei clienti di un singolo negozio — la tessera a timbri digitale, il premio deciso dal negoziante, il messaggio a chi non torna da un mese, il conto di quanto costa e quanto rende — con i clienti che restano del negozio e mai una moneta alternativa all'euro",
+      "p": "la tessera fedeltà di una bottega e chi ci torna — la tessera a timbri digitale, il premio deciso dal negoziante, il messaggio a chi non torna da un mese, il conto di quanto costa e quanto rende — con i clienti che restano del negozio e mai una moneta alternativa all'euro",
       "q": [
         "una tessera fedeltà per il bar",
         "dieci caffè e uno è gratis",
@@ -1454,7 +1462,7 @@
       "s": 4,
       "v": "category-manager",
       "d": "Usa per i menù di bar e ristoranti clienti — quali piatti spingere, margini e popolarità, descrizioni, menù online e col QR.",
-      "p": "il menù di un bar, ristorante o pasticceria cliente — quali piatti spingere e quali togliere, margine e popolarità di ogni voce, l'ordine e le descrizioni, il menù online e quello col QR al tavolo, gli allergeni scritti giusti",
+      "p": "il menù di un bar, ristorante o pasticceria cliente — quali piatti spingere e quali togliere, margine e popolarità di ogni voce, l'ordine e le descrizioni, il menù online e quello col QR al tavolo, gli allergeni indicati senza errori",
       "q": [
         "sistemiamo il menù del ristorante",
         "quali piatti rendono?",
@@ -1613,6 +1621,10 @@
         [
           "le consegne",
           "operations"
+        ],
+        [
+          "il ritiro in negozio e i punti di ritiro",
+          "punti-ritiro"
         ]
       ],
       "c": "il cliente misterioso: vivi l'esperienza come la vive un piacentino, e la scrivi senza sconti",
@@ -2461,7 +2473,7 @@
       "s": 8,
       "v": "vendite",
       "d": "Usa per l'elenco di tutte le attività di Piacenza — censimento per via, dati aperti, Camera di Commercio, Google Maps, aperture e chiusure.",
-      "p": "l'elenco completo delle attività di Piacenza — il censimento via per via, i dati aperti e quelli della Camera di Commercio, le schede su Google Maps, chi ha chiuso e chi ha aperto, i doppioni, la tabella delle attività da visitare tenuta pulita",
+      "p": "il censimento di tutte le attività di Piacenza — via per via, dagli archivi pubblici e dal registro delle imprese, dalle mappe online, chi ha chiuso e chi ha aperto, i doppioni, la tabella delle attività da visitare tenuta pulita",
       "q": [
         "quante attività ci sono in via Roma?",
         "la tabella delle attività da visitare",
@@ -2485,6 +2497,10 @@
         [
           "il flusso n8n che riempie la tabella",
           "builder-automazioni"
+        ],
+        [
+          "le schede di Google delle attività clienti",
+          "recensioni-google"
         ]
       ],
       "c": "il cartografo delle attività: non si può vendere a chi non si sa che esiste",
@@ -2502,7 +2518,7 @@
       "s": 8,
       "v": "city-manager",
       "d": "Usa per le mappe e i bacini — tempi a piedi e in bici, vie con più passaggio, dove manca un tipo di negozio, dove sono gli ordini.",
-      "p": "le mappe e i bacini di Piacenza — quanta gente raggiunge un negozio in 10 minuti a piedi o in bici, le vie con più passaggio, dove manca un tipo di negozio, dove si concentrano gli ordini, quale quartiere attaccare per primo",
+      "p": "le mappe e i bacini di Piacenza — quante persone abitano a 10 minuti a piedi o in bici da una bottega, le vie con più passaggio, dove manca un tipo di negozio, dove si concentrano gli ordini, quale quartiere attaccare per primo",
       "q": [
         "fammi la mappa",
         "in quale quartiere andiamo?",
@@ -2612,6 +2628,10 @@
         [
           "il calendario di produzione",
           "traffic-manager"
+        ],
+        [
+          "la prova da cliente vero",
+          "mystery-shopper"
         ]
       ],
       "c": "l'esperto di processi snelli: ogni passaggio che non aggiunge valore per il cliente se ne va",

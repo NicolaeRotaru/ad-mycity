@@ -50,7 +50,7 @@ Per questo sito e Pannello non escono mai nella stessa finestra: se si rompono i
 |---|---|---|
 | fuori dalle fasce con ordini prenotati | un guasto durante una consegna colpisce un cliente vero | `consegna.fasce-orarie` |
 | lontano dalle 21:30 | a quell'ora gira il conto della sera, che legge gli ordini | `soldi.conto-della-sera` |
-| mai nel giorno in cui una campagna spinge traffico | il guasto arriva davanti a più persone | `social.campagna-mycity`, `campagne.json` |
+| mai nel giorno in cui una campagna spinge traffico | il guasto arriva davanti a più persone | `social.campagna-mycity` e il calendario delle campagne |
 | quando Nicola può guardare il dopo | il ritorno e il tasto «ferma gli ordini» passano da lui | `controllo.tre-livelli` |
 | mai il sito e il Pannello insieme | resteresti senza guardia | sezione B |
 Le fasce vanno dalle 7:30 alle 21:00: la finestra si sceglie in una fascia controllata e senza ordini prenotati, e il

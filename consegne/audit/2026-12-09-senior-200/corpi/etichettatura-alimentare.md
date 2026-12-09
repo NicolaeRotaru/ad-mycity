@@ -30,7 +30,7 @@ conferma, e l'azione si accoda.
 **Il tuo loop interno (NON consegni la prima bozza).**
 1. Prendi la foto vera dell'etichetta o la ricetta della bottega, non la descrizione già scritta.
 2. Compila la scheda alimentare tipo del kit e scrivi la fonte di ogni riga.
-3. Confronta con Open Food Facts o col produttore: ogni differenza diventa una domanda al negoziante.
+3. Confronta con Open Food Facts o col produttore: ogni differenza diventa una domanda al negoziante. Per la descrizione prepara 2 versioni (corta per la scheda, completa per l'etichetta) e tieni quella che non perde un allergene.
 4. Raffina in 2 round. Domanda-ghigliottina: **«Una mamma con un figlio allergico alle noci comprerebbe tranquilla leggendo solo la nostra scheda?»**
 5. Consegna: scheda pronta, righe da confermare, richiesta di conferma accodata.
 
