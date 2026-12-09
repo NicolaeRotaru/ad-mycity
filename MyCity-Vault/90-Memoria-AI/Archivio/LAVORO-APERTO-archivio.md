@@ -1,7 +1,7 @@
 ---
 tipo: archivio-lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-09 03:36
+aggiornato: 2026-12-09 23:46
 ---
 
 # 🗄️ Archivio — le voci chiuse del lavoro aperto
@@ -66,3 +66,15 @@ aggiornato: 2026-12-09 03:36
 - **L'ondata 15 è cucita** (strada A, scelta tua del 30/10 alle 07:45).
 - **Il prezzo nuovo è online**: hai unito la #264 il 30/10 alle 14:40. Ho chiuso nel registro 51 voci, ognuna con la sua prova.
 - **Il freno della veloce è online**: hai unito la #265 il 30/10 alle 18:04. Un collaudatore ha rifatto le 8 prove sul codice unito: 5 reggono e le ho chiuse.
+
+## Spostate il 2026-12-09 alle 23:46
+
+Quattro voci finite, per fare posto a tre richieste in arrivo. La voce dei gravi del sito aspettava le migrazioni 999zl e 999zo: alle 23:45 risultano in produzione. La tabella `debiti_dei_negozi` c'è, e la colonna `nascosta_il` c'è su `reviews` e su `store_reviews`.
+
+**Il nuovo disegno dell'ufficio è unito (aperto 2026-12-09 02:30, chiuso con l'unione della #1280, firmata da Nicola alle 17:15).** Pagina rifatta come l'anteprima, collaudata: regge. L'unione rilascia il Pannello da solo. Alle 18:22 la #1267 dei lavori autonomi è montata nei posti lasciati pronti. Il quarto e il quinto collaudo hanno bocciato e sono riparati, il sesto e il settimo reggono. Alle 21:27 la #1267 è unita in main.
+
+**Menu del negozio e IA del sito spenta (aperto 2026-12-09 02:45, chiuso 2026-12-09 03:30).** Nicola, dal pannello di Pane Quotidiano: su AI Studio si colorava anche «Prodotti», e il Copilota rispondeva «Servizio AI non configurato». Tutti e due nella richiesta di unione del sito numero 430 (https://github.com/NicolaeRotaru/mycity/pull/430): il menu riparato e l'interruttore dell'IA di nuovo spento. Nicola l'ha unita (commit 637639c su main).
+
+**La richiesta unica delle cinque sessioni è unita** (NicolaeRotaru/mycity#280, il 1/11 alle 18:17). Nel registro ho chiuso 46 difetti seri su 84, ognuno con una prova, e 1 era già a posto prima. Prima dell'unione avevo scritto 51: il ricontrollo dopo l'unione ne ha trovati alcuni chiusi solo in parte.
+
+- **Riparazione dei gravi del sito: chiusa, restano due migrazioni (aperto 2026-12-02 15:20, aggiornato 2026-12-03 22:25).** Quattro richieste del sito sono unite e chiuse nel registro: mycity#405, #411, #415 e #418. Il voto senza Google è rimasto fuori, come ha scelto Nicola. La migrazione dei debiti `999zl` e quella delle recensioni `999zo` aspettano «ok migrazioni». Quaderno: `consegne/riparazioni/2026-12-02-gravi-sito/PIANO.md`.
