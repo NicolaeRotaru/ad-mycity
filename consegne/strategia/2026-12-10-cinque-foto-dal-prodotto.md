@@ -1,0 +1,73 @@
+---
+data: 2026-12-10 00:15
+tipo: quaderno di bordo (brief della sessione che costruisce)
+stato: da costruire
+---
+
+# Tre foto brutte del negozio, cinque foto professionali e la scheda completa
+
+## In parole semplici
+
+Il negozio fa 3 foto del prodotto, anche fatte male, da «Manda le foto». Al giro dopo l'AD scrive la scheda (già lo
+fa, giro delle schede dalle foto acceso il 2026-12-09 23:55) e in più prepara 5 foto professionali, stile Amazon, e
+propone allergeni e ingredienti letti dall'etichetta. Nicola approva o scarta ogni foto in Admin; il negozio
+conferma allergeni e ingredienti uno per uno prima della vetrina.
+
+## Le parole e le scelte di Nicola
+
+- 2026-12-10 00:00: «al venditore bastano 3 foto fatte male per inserire un prodotto, perché l'AI oltre a compilare
+  tutto crea 4 o 5 versioni della foto del prodotto fatte in modo professionale tipo Amazon».
+- 2026-12-10 00:08, tre scelte: ① motore delle foto **vast.ai** (non Gemini, non solo-gratis) · ② la foto ambientata
+  **sì, con la scritta «Foto creata con l'AI»** · ③ allergeni e ingredienti: **l'IA li propone dall'etichetta, il
+  negozio li conferma uno per uno** prima della vetrina (cambia la regola «l'AD non scrive mai allergeni o ingredienti»).
+
+## Le cinque foto (1:1, almeno 1600 px)
+
+1. Principale: sfondo bianco puro, prodotto al centro, ombra morbida, dalla foto migliore delle tre.
+2. e 3. Le altre due angolazioni, stesse regole, dalle altre due foto.
+4. Dettaglio: un primo piano (crosta, consistenza, etichetta) dalla foto più nitida.
+5. Ambientata: il prodotto in una scena (tagliere, bancone, tavola), segnata «Foto creata con l'AI» sulla scheda.
+
+Regola d'onestà (ONESTA-RULES, tutela consumatori): il prodotto resta identico — forma, colore, etichetta, quantità,
+misura. L'AD confronta ogni foto generata con le originali e scarta quella che cambia il prodotto. Mai inventare un
+lato non fotografato. Le foto originali non si cancellano mai: si archiviano.
+
+## Cosa costruire
+
+A. **Lato AD (ad-mycity)** — nella skill `schede-dalle-foto` un passo nuovo: un noleggio vast.ai per giro, con tutte
+   le schede del giro in fila, poi la macchina si distrugge. Modello di modifica foto con licenza commerciale (es.
+   Qwen-Image-Edit, Apache 2.0: verificare la licenza della versione esatta). Riusare `creativi/generatore/`
+   (`lancia.mjs`, tetto di spesa, guardiano che spegne, `registro-spese.jsonl`). Misurato su Qwen-Image: ~1,4 centesimi
+   a foto (skill `video-virali`).
+B. **Allergeni e ingredienti dall'etichetta** — l'AD li legge solo se l'etichetta è leggibile, altrimenti vuoto; mai
+   inventati. Arrivano come proposta «da confermare dal negozio»; un alimento va in vetrina solo dopo la conferma voce
+   per voce. Lente legale del senior `etichettatura-alimentare` nel collaudo.
+C. **Lato sito (mycity)** — la porta delle schede accetta fino a 5 foto per proposta (caricamento con tetto di
+   dimensione); Admin le mostra con approva/scarta per foto; all'approvazione entrano fra le immagini del prodotto;
+   la scheda pubblica mostra «Foto creata con l'AI» sulla foto 5; il negozio vede gli allergeni proposti da
+   confermare. Skill `armonia` per ciò che si vede.
+
+## Con chi ci si incrocia
+
+- «AI seller panel integration» (`session_01R8112Kp8WKT5aGrpbLzs84`), mycity#432 + ad-mycity#1285: tocca gli stessi
+  file (schede dalle foto, Admin «Da approvare», vetrina automatica). Il lato sito si costruisce **sopra la #432 unita**,
+  o d'accordo con lei; migrazione dopo la 999zt.
+- Coordinamento sessioni: `session_01R8112L5J5Chpf7sAHpqzYK`. Unioni: «Review PR e migration».
+
+## Freni
+
+- Ogni noleggio vast.ai è 🔴: la prima prova su 1 prodotto vero (tetto 1 $) parte solo col sì scritto di Nicola; il giro
+  automatico solo con una sua firma permanente con tetto al mese, scritta in DECISIONI.
+- Niente deploy, niente migrazioni senza il suo ok; ogni modifica in una PR. Chi costruisce non collauda (skill
+  `collaudo`): lenti soldi, legge, dati.
+- Preventivo: al massimo 2 ondate, 12 sottoagenti, 2 milioni di token. Oltre, si chiede.
+
+## Fatto vuol dire
+
+Un negozio manda 3 foto → al giro dopo in Admin ci sono la scheda, 5 foto e gli allergeni proposti → «Approva» → il
+prodotto ha le foto, e il negozio conferma gli allergeni. Provato una volta su un prodotto vero, col sì di Nicola.
+
+## Prossimo passo
+
+Leggere `creativi/generatore/LEGGIMI.md`, la skill `schede-dalle-foto`, `lib/products/schede-dalle-foto.ts` nel sito;
+scrivere i casi da provare (dato → atteso); chiedere a Nicola il sì alla prova da 1 $.
