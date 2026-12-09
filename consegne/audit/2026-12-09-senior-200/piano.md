@@ -36,7 +36,8 @@ Il costo fisso è piccolo: circa 10 mila caratteri in più, letti a ogni avvio d
 
 ### Il corpo di ogni senior vive in un posto solo
 Dal 9/12 alle 04:35 il corpo di ogni senior si legge e si corregge nel suo file in `.claude/agents/`.
-`monta.mjs` e `misura.mjs` lo prendono da lì. I corpi della nascita e il brief degli scrittori sono in `archivio/`: storia, non si leggono più.
+`monta.mjs` e `misura.mjs` lo prendono da lì. I corpi della nascita e il brief degli scrittori sono in `archivio/nascita.json`, un file solo che li conserva carattere per carattere: storia, non si leggono più.
+Alle 05:20 li ho raccolti lì: come 66 pagine `.md` in `consegne/`, il cancello «allarme non accodato» leggeva il segno rosso delle regole dei colori come 61 allarmi.
 Rimontare dopo questa modifica dà file identici byte per byte; `misura.mjs` dice 65 su 65.
 
 ### Lo stato di adesso

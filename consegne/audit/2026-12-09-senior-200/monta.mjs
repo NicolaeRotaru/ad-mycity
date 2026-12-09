@@ -2,7 +2,7 @@
 // Rimonta i senior nuovi del 9/12/2026 (da 135 a 200, 201 col capo del personale) dalle specifiche dell'AD.
 // Il corpo di ogni senior (dalla SCHEDA MESTIERE alla parte comune) vive in UN posto solo: il suo file in
 // .claude/agents/. Si corregge lì; questo script rifà intestazione, porta e parte comune intorno al corpo.
-// I corpi della nascita, scritti dagli scrittori, sono archiviati in archivio/corpi/ (storia, non si leggono più).
+// I corpi della nascita, scritti dagli scrittori, sono archiviati in archivio/nascita.json (storia, non si leggono più).
 // Scrive solo per i senior che hanno già il file e il kit: si può rilanciare quando si vuole, è idempotente.
 //   - .claude/agents/<nome>.md       frontmatter + porta «Quando chiamarmi» + corpo + parte comune (da siti-clienti)
 //   - ORGANIGRAMMA.md                una sezione per squadra, fra due segnaposti

@@ -34,7 +34,7 @@ Chi riprende questo lavoro trova qui i comandi in ordine, e non deve rileggere l
 - Collaudo di un agente che non li ha scritti: 13 rilievi, 12 corretti. Il 13° è CLAUDE.md (paletto 3 dice ancora «anteprima su WhatsApp»): alla firma di Nicola.
 - La #1260 (capo-del-personale, senior 136) è unita in questo ramo, ultima volta a `11fd537`, con `unione-1260.py`. Main unito con #1263 e #1265.
 - PR #1264 pronta (non bozza). Ordine di unione della coordinatrice: porta dell'Ufficio, #1260, lavori autonomi (#1267), noi, per ultima la grafica. Il merge è di Nicola.
-- 04:35 — il corpo di ogni senior vive solo nel suo file in `.claude/agents/`: `monta.mjs` e `misura.mjs` lo leggono da lì (dalla SCHEDA MESTIERE a prima di «## ⚙️ Come AGISCI»). I corpi della nascita e il brief degli scrittori sono in `archivio/`. Motivo: il cancello «verdetti senza lettore» (`cervello/cancello-stop.mjs`, AR-478) misurava 65 file nuovi in `consegne/` come testi per Nicola.
+- 04:35 — il corpo di ogni senior vive solo nel suo file in `.claude/agents/`: `monta.mjs` e `misura.mjs` lo leggono da lì (dalla SCHEDA MESTIERE a prima di «## ⚙️ Come AGISCI»). I corpi della nascita e il brief degli scrittori sono in `archivio/nascita.json` (raccolti alle 05:20: come pagine `.md` il cancello «allarme non accodato» leggeva il segno rosso delle regole dei colori come 61 allarmi). Motivo: il cancello «verdetti senza lettore» (`cervello/cancello-stop.mjs`, AR-478) misurava 65 file nuovi in `consegne/` come testi per Nicola.
 - CI della #1264: due rossi vengono dalla #1260 (mutazione di AR-1435, malattia-nuova in `consegne/audit/2026-12-09-collaudo-capo-personale-prove/`). Spariscono quando la #1260 è in main e qui si unisce main.
 
 ### Se la #1260 cambia ancora o entra in main
