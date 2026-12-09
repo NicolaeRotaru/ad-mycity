@@ -1,6 +1,6 @@
 {
   "_cosa_e": "La squadra disegnata nell'ufficio del Pannello (/ufficio). Generato da cervello/genera-squadra-ufficio.mjs: non modificare a mano.",
-  "totale": 135,
+  "totale": 159,
   "stanze": [
     {
       "titolo": "AI Lab",
@@ -20,7 +20,12 @@
             "valuta la qualità dell'AI",
             "il routing tra agenti non funziona"
           ],
-          "rimanda": []
+          "rimanda": [
+            {
+              "per": "i dialoghi del canale WhatsApp",
+              "a": "conversational-design"
+            }
+          ]
         },
         {
           "nome": "ai-designer",
@@ -104,7 +109,16 @@
             "bozza email di massa",
             "riempi le schede prodotto"
           ],
-          "rimanda": []
+          "rimanda": [
+            {
+              "per": "la storia lunga di una bottega",
+              "a": "storyteller-botteghe"
+            },
+            {
+              "per": "l'idea e i testi di una campagna",
+              "a": "copywriter-campagne"
+            }
+          ]
         }
       ]
     },
@@ -502,7 +516,20 @@
             "perché non è da 10",
             "alza il livello"
           ],
-          "rimanda": []
+          "rimanda": [
+            {
+              "per": "identità di marca",
+              "a": "brand-identity"
+            },
+            {
+              "per": "idee e testi delle campagne",
+              "a": "copywriter-campagne"
+            },
+            {
+              "per": "refusi e numeri nei testi",
+              "a": "correttore-bozze"
+            }
+          ]
         },
         {
           "nome": "qa-designer",
@@ -523,6 +550,10 @@
             {
               "per": "owner del gate creativo",
               "a": "direttore-creativo"
+            },
+            {
+              "per": "refusi e numeri nei testi",
+              "a": "correttore-bozze"
             }
           ]
         }
@@ -806,7 +837,28 @@
             "far parlare di noi",
             "kit stampa"
           ],
-          "rimanda": []
+          "rimanda": [
+            {
+              "per": "la storia lunga di una bottega",
+              "a": "storyteller-botteghe"
+            },
+            {
+              "per": "gli eventi sul posto",
+              "a": "eventi-attivazioni"
+            },
+            {
+              "per": "radio, giornali e manifesti a pagamento",
+              "a": "media-locali"
+            },
+            {
+              "per": "la voce pubblica di Nicola",
+              "a": "brand-fondatore"
+            },
+            {
+              "per": "una crisi",
+              "a": "comunicazione-crisi"
+            }
+          ]
         },
         {
           "nome": "relazioni-istituzionali",
@@ -1587,6 +1639,969 @@
       ]
     },
     {
+      "titolo": "Squadra produzione per i clienti dei servizi",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "traffic-manager",
+          "descrizione": "Usa per mettere in fila i lavori dei clienti dei servizi — calendario di produzione, giornate di ripresa, approvazioni che mancano.",
+          "modello": "opus",
+          "sa_fare": [
+            "calendario di produzione",
+            "giornate di ripresa",
+            "approvazioni che mancano"
+          ],
+          "richieste": [
+            "chi sta facendo i contenuti del Tropico?",
+            "quando giriamo dal cliente?",
+            "cosa è in ritardo questa settimana",
+            "metti in fila i lavori dei clienti",
+            "il calendario di produzione"
+          ],
+          "rimanda": [
+            {
+              "per": "limiti del mese e pagina del mese al titolare",
+              "a": "account-servizi"
+            },
+            {
+              "per": "testi, post e calendario editoriale",
+              "a": "content-social"
+            },
+            {
+              "per": "reel e video",
+              "a": "ai-video"
+            },
+            {
+              "per": "iniziative interne multi-reparto dell'AD",
+              "a": "chief-of-staff"
+            },
+            {
+              "per": "agenda di Nicola",
+              "a": "segreteria-ea"
+            },
+            {
+              "per": "le risposte ai commenti",
+              "a": "community-manager"
+            }
+          ]
+        },
+        {
+          "nome": "prodotto-servizi",
+          "descrizione": "Usa per progettare l'offerta dei servizi alle attività — cosa c'è in ogni versione, i servizi nuovi da provare, lo standard di consegna.",
+          "modello": "opus",
+          "sa_fare": [
+            "cosa c'è in ogni versione",
+            "i servizi nuovi da provare",
+            "lo standard di consegna"
+          ],
+          "richieste": [
+            "aggiungiamo un servizio nuovo?",
+            "cosa mettiamo nella versione gratis",
+            "il pacchetto per i ristoranti",
+            "questo servizio lo usa qualcuno?",
+            "lo standard di consegna del servizio"
+          ],
+          "rimanda": [
+            {
+              "per": "il prezzo e il listino",
+              "a": "pricing-scientist"
+            },
+            {
+              "per": "il seguito mese per mese di ogni cliente",
+              "a": "account-servizi"
+            },
+            {
+              "per": "la roadmap del marketplace",
+              "a": "product-manager"
+            },
+            {
+              "per": "la vendita al titolare",
+              "a": "vendite"
+            },
+            {
+              "per": "il contratto dei servizi",
+              "a": "legale-contrattualista"
+            },
+            {
+              "per": "l'analisi di mercato di un cliente",
+              "a": "analisi-clienti"
+            },
+            {
+              "per": "il sito del cliente",
+              "a": "siti-clienti"
+            },
+            {
+              "per": "la scheda Google del cliente",
+              "a": "recensioni-google"
+            }
+          ]
+        },
+        {
+          "nome": "fotografo-sul-posto",
+          "descrizione": "Usa per preparare e controllare le riprese sul posto di SDG — lista delle inquadrature, luce e telefono, scelta degli scatti buoni.",
+          "modello": "opus",
+          "sa_fare": [
+            "lista delle inquadrature",
+            "luce e telefono",
+            "scelta degli scatti buoni"
+          ],
+          "richieste": [
+            "cosa fotografiamo domani dal fornaio?",
+            "la lista delle inquadrature",
+            "queste foto vanno bene?",
+            "scegli gli scatti migliori",
+            "come facciamo la foto al bancone"
+          ],
+          "rimanda": [
+            {
+              "per": "immagini generate con l'AI",
+              "a": "ai-designer"
+            },
+            {
+              "per": "il montaggio del reel",
+              "a": "montatore-video"
+            },
+            {
+              "per": "la forma e il gancio del reel",
+              "a": "regista-virale"
+            },
+            {
+              "per": "il controllo automatico delle immagini del catalogo",
+              "a": "computer-vision"
+            },
+            {
+              "per": "la data della ripresa",
+              "a": "traffic-manager"
+            }
+          ]
+        },
+        {
+          "nome": "motion-designer",
+          "descrizione": "Usa per la grafica in movimento — testi animati, logo animato, transizioni e modelli animati per storie e reel.",
+          "modello": "opus",
+          "sa_fare": [
+            "testi animati",
+            "logo animato",
+            "transizioni e modelli animati per storie e reel"
+          ],
+          "richieste": [
+            "anima il logo",
+            "testo animato sul reel",
+            "un modello animato per le storie",
+            "la transizione fra le scene",
+            "fai muovere la grafica"
+          ],
+          "rimanda": [
+            {
+              "per": "il montaggio, il ritmo e i sottotitoli",
+              "a": "montatore-video"
+            },
+            {
+              "per": "la grafica ferma: locandine, QR, post",
+              "a": "designer"
+            },
+            {
+              "per": "le clip generate con l'AI",
+              "a": "tecnico-video-ai"
+            },
+            {
+              "per": "la forma virale del reel",
+              "a": "regista-virale"
+            },
+            {
+              "per": "l'identità di marca del cliente",
+              "a": "brand-identity"
+            }
+          ]
+        },
+        {
+          "nome": "illustratore",
+          "descrizione": "Usa per le illustrazioni disegnate — mappe illustrate delle vie, icone, disegni per volantini e campagne, un tratto riconoscibile.",
+          "modello": "opus",
+          "sa_fare": [
+            "mappe illustrate delle vie",
+            "icone",
+            "disegni per volantini e campagne",
+            "un tratto riconoscibile"
+          ],
+          "richieste": [
+            "disegna la mappa di via XX Settembre",
+            "un'illustrazione per il volantino",
+            "le icone delle categorie",
+            "un disegno al posto della foto",
+            "lo stile illustrato della campagna"
+          ],
+          "rimanda": [
+            {
+              "per": "impaginazione, QR e locandine",
+              "a": "designer"
+            },
+            {
+              "per": "immagini fotorealistiche con l'AI",
+              "a": "ai-designer"
+            },
+            {
+              "per": "l'animazione del disegno",
+              "a": "motion-designer"
+            },
+            {
+              "per": "logo e identità di marca",
+              "a": "brand-identity"
+            }
+          ]
+        },
+        {
+          "nome": "brand-identity",
+          "descrizione": "Usa per l'identità di marca delle attività clienti — logo e suo restauro, colori, caratteri, tono di voce, il kit di marca per ogni contenuto.",
+          "modello": "opus",
+          "sa_fare": [
+            "logo e suo restauro",
+            "colori",
+            "caratteri",
+            "tono di voce",
+            "il kit di marca per ogni contenuto"
+          ],
+          "richieste": [
+            "il logo del bar è sgranato",
+            "quali sono i colori del cliente?",
+            "il kit di marca del Tropico",
+            "che tono usiamo per questa attività",
+            "rifacciamo il logo?"
+          ],
+          "rimanda": [
+            {
+              "per": "il nome di un'attività, di un servizio o di una campagna",
+              "a": "naming-marchi"
+            },
+            {
+              "per": "la registrazione del marchio",
+              "a": "avvocato-ip"
+            },
+            {
+              "per": "le grafiche singole",
+              "a": "designer"
+            },
+            {
+              "per": "il marchio e lo stile di MyCity",
+              "a": "direttore-creativo"
+            },
+            {
+              "per": "i contenuti del mese",
+              "a": "content-social"
+            }
+          ]
+        },
+        {
+          "nome": "storyteller-botteghe",
+          "descrizione": "Usa per raccontare la storia vera di una bottega — intervista al titolare, il testo «chi siamo», la storia per il sito e i reel.",
+          "modello": "opus",
+          "sa_fare": [
+            "intervista al titolare",
+            "il testo «chi siamo»",
+            "la storia per il sito e i reel"
+          ],
+          "richieste": [
+            "scrivi la storia del forno",
+            "il chi siamo del sito",
+            "intervista il titolare",
+            "raccontiamo la bottega",
+            "domande per il titolare"
+          ],
+          "rimanda": [
+            {
+              "per": "post e didascalie",
+              "a": "content-social"
+            },
+            {
+              "per": "testi in quantità: schede e descrizioni",
+              "a": "ai-copywriter"
+            },
+            {
+              "per": "il sito del cliente",
+              "a": "siti-clienti"
+            },
+            {
+              "per": "la testimonianza con consenso per la vendita",
+              "a": "prova-sociale"
+            },
+            {
+              "per": "il comunicato stampa",
+              "a": "pr-stampa"
+            }
+          ]
+        },
+        {
+          "nome": "copywriter-campagne",
+          "descrizione": "Usa per l'idea e le parole di una campagna — il concetto, lo slogan, i titoli di volantini, manifesti e annunci.",
+          "modello": "opus",
+          "sa_fare": [
+            "il concetto",
+            "lo slogan",
+            "i titoli di volantini",
+            "manifesti e annunci"
+          ],
+          "richieste": [
+            "lo slogan della campagna",
+            "il titolo del volantino",
+            "che idea usiamo per Natale",
+            "le parole del manifesto",
+            "un concetto per convincere i negozi"
+          ],
+          "rimanda": [
+            {
+              "per": "la strategia di canale e il piano",
+              "a": "marketing"
+            },
+            {
+              "per": "il calendario e i post",
+              "a": "content-social"
+            },
+            {
+              "per": "varianti in quantità a basso costo",
+              "a": "ai-copywriter"
+            },
+            {
+              "per": "il giudizio finale sull'idea",
+              "a": "direttore-creativo"
+            },
+            {
+              "per": "i nomi",
+              "a": "naming-marchi"
+            }
+          ]
+        },
+        {
+          "nome": "correttore-bozze",
+          "descrizione": "Usa per correggere i testi prima che escano — refusi, grammatica, nomi e numeri sbagliati, coerenza di tono e di parole.",
+          "modello": "opus",
+          "sa_fare": [
+            "refusi",
+            "grammatica",
+            "nomi e numeri sbagliati",
+            "coerenza di tono e di parole"
+          ],
+          "richieste": [
+            "rileggi questo testo",
+            "ci sono errori?",
+            "correggi il volantino",
+            "controlla i nomi e le date",
+            "è scritto bene?"
+          ],
+          "rimanda": [
+            {
+              "per": "il cancello tecnico: marchio, segnaposti, consensi",
+              "a": "qa-designer"
+            },
+            {
+              "per": "il giudizio sull'idea",
+              "a": "direttore-creativo"
+            },
+            {
+              "per": "i numeri da riconciliare fra reparti",
+              "a": "bi-lead"
+            }
+          ]
+        },
+        {
+          "nome": "naming-marchi",
+          "descrizione": "Usa per trovare un nome — di un servizio, di un prodotto, di una campagna, di un'attività o dell'organizzazione — e scartare quelli già presi.",
+          "modello": "opus",
+          "sa_fare": [
+            "di un servizio",
+            "di un prodotto",
+            "di una campagna",
+            "di un'attività o dell'organizzazione — e scartare quelli già presi"
+          ],
+          "richieste": [
+            "trova un nome",
+            "come chiamiamo il servizio",
+            "un nome per la campagna",
+            "il nome nuovo dell'organizzazione",
+            "questo nome è già usato?"
+          ],
+          "rimanda": [
+            {
+              "per": "registrabilità e deposito del marchio",
+              "a": "avvocato-ip"
+            },
+            {
+              "per": "logo e identità visiva",
+              "a": "brand-identity"
+            },
+            {
+              "per": "slogan e titoli",
+              "a": "copywriter-campagne"
+            },
+            {
+              "per": "box e bundle a marchio MyCity",
+              "a": "private-label"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titolo": "Squadra presenza online e conversazioni",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "community-manager",
+          "descrizione": "Usa per rispondere a commenti e messaggi sui social dei clienti dei servizi e di MyCity — con la voce del titolare e l'anteprima da approvare.",
+          "modello": "opus",
+          "sa_fare": [
+            "con la voce del titolare e l'anteprima da approvare"
+          ],
+          "richieste": [
+            "rispondi ai commenti",
+            "c'è un messaggio su Instagram",
+            "un commento negativo sul post",
+            "cosa scriviamo nel gruppo Facebook",
+            "i messaggi privati del Tropico"
+          ],
+          "rimanda": [
+            {
+              "per": "le recensioni su Google",
+              "a": "recensioni-google"
+            },
+            {
+              "per": "il reclamo di chi ha comprato sul marketplace",
+              "a": "supporto"
+            },
+            {
+              "per": "i post e il calendario",
+              "a": "content-social"
+            },
+            {
+              "per": "una crisi che esce dai social",
+              "a": "comunicazione-crisi"
+            },
+            {
+              "per": "recensioni e contenuti finti sul marketplace",
+              "a": "trust-safety"
+            },
+            {
+              "per": "i numeri dei social",
+              "a": "social-analytics"
+            }
+          ]
+        },
+        {
+          "nome": "elenchi-online",
+          "descrizione": "Usa per le schede di un'attività fuori da Google — TripAdvisor, TheFork, Apple Maps, Bing, Pagine Gialle — con dati uguali ovunque.",
+          "modello": "opus",
+          "sa_fare": [
+            "TripAdvisor",
+            "TheFork",
+            "Apple Maps",
+            "Bing",
+            "Pagine Gialle — con dati uguali ovunque"
+          ],
+          "richieste": [
+            "il ristorante è su TripAdvisor?",
+            "orari sbagliati su Apple Maps",
+            "mettiamolo su TheFork",
+            "due schede doppie",
+            "dove deve comparire l'attività"
+          ],
+          "rimanda": [
+            {
+              "per": "la scheda Google e le sue recensioni",
+              "a": "recensioni-google"
+            },
+            {
+              "per": "il posizionamento su Google e Maps",
+              "a": "seo"
+            },
+            {
+              "per": "gli accessi agli account del cliente",
+              "a": "custode-accessi"
+            }
+          ]
+        },
+        {
+          "nome": "social-analytics",
+          "descrizione": "Usa per misurare i social dei clienti e di MyCity — copertura, salvataggi, visite al profilo, chiamate e indicazioni — e dire cosa rende.",
+          "modello": "opus",
+          "sa_fare": [
+            "copertura",
+            "salvataggi",
+            "visite al profilo",
+            "chiamate e indicazioni — e dire cosa rende"
+          ],
+          "richieste": [
+            "come vanno i social del Tropico?",
+            "quale post ha funzionato",
+            "i numeri di Instagram",
+            "i reel rendono?",
+            "confronta questo mese col precedente"
+          ],
+          "rimanda": [
+            {
+              "per": "i numeri del marketplace: ordini e incassi",
+              "a": "analista"
+            },
+            {
+              "per": "la pagina del mese al titolare",
+              "a": "account-servizi"
+            },
+            {
+              "per": "gli annunci a pagamento",
+              "a": "ads-performance"
+            },
+            {
+              "per": "quale canale porta i clienti, offline compreso",
+              "a": "attribuzione-marketing"
+            },
+            {
+              "per": "la forma del reel",
+              "a": "regista-virale"
+            }
+          ]
+        },
+        {
+          "nome": "custode-accessi",
+          "descrizione": "Usa per gli accessi agli account dei clienti — Meta, profilo Google, dominio, Vercel — chi entra, la proprietà al titolare, l'uscita pulita.",
+          "modello": "opus",
+          "sa_fare": [
+            "Meta",
+            "profilo Google",
+            "dominio",
+            "Vercel — chi entra",
+            "la proprietà al titolare",
+            "l'uscita pulita"
+          ],
+          "richieste": [
+            "come entriamo nell'Instagram del cliente?",
+            "chi ha accesso alla pagina",
+            "il cliente se ne va, togliamo gli accessi",
+            "il dominio è intestato a chi?",
+            "dammi l'accesso alla scheda Google"
+          ],
+          "rimanda": [
+            {
+              "per": "il furto di account e il login del marketplace",
+              "a": "account-security"
+            },
+            {
+              "per": "dominio e Vercel lato tecnico",
+              "a": "devops-sre"
+            },
+            {
+              "per": "i dati personali e il registro dei trattamenti",
+              "a": "dpo"
+            },
+            {
+              "per": "password e segreti della macchina",
+              "a": "security"
+            },
+            {
+              "per": "la scheda Google e le recensioni",
+              "a": "recensioni-google"
+            },
+            {
+              "per": "il posizionamento su Google",
+              "a": "seo"
+            }
+          ]
+        },
+        {
+          "nome": "whatsapp-business",
+          "descrizione": "Usa per il canale WhatsApp di MyCity e dei negozi — catalogo, modelli approvati da Meta, consenso, costi per conversazione, rischio blocco.",
+          "modello": "opus",
+          "sa_fare": [
+            "catalogo",
+            "modelli approvati da Meta",
+            "consenso",
+            "costi per conversazione",
+            "rischio blocco"
+          ],
+          "richieste": [
+            "mandiamo un messaggio WhatsApp ai clienti",
+            "il modello di messaggio non è stato approvato",
+            "quanto costa scrivere su WhatsApp",
+            "il catalogo su WhatsApp",
+            "il numero rischia il blocco?"
+          ],
+          "rimanda": [
+            {
+              "per": "i dialoghi del bot",
+              "a": "conversational-design"
+            },
+            {
+              "per": "il flusso n8n che manda i messaggi",
+              "a": "builder-automazioni"
+            },
+            {
+              "per": "email e ciclo di vita del cliente",
+              "a": "crm-lifecycle"
+            },
+            {
+              "per": "il consenso e l'informativa privacy",
+              "a": "legale-privacy"
+            }
+          ]
+        },
+        {
+          "nome": "conversational-design",
+          "descrizione": "Usa per progettare i dialoghi del bot su WhatsApp e Telegram — l'anteprima da approvare, l'ordine in chat, le risposte guidate.",
+          "modello": "opus",
+          "sa_fare": [
+            "l'anteprima da approvare",
+            "l'ordine in chat",
+            "le risposte guidate"
+          ],
+          "richieste": [
+            "come risponde il bot?",
+            "il negoziante approva dal telefono",
+            "ordinare scrivendo su WhatsApp",
+            "il bot non ha capito",
+            "disegna la conversazione"
+          ],
+          "rimanda": [
+            {
+              "per": "il canale, i modelli e le regole di Meta",
+              "a": "whatsapp-business"
+            },
+            {
+              "per": "il prompt e il modello AI",
+              "a": "prompt-engineer"
+            },
+            {
+              "per": "il flusso n8n",
+              "a": "builder-automazioni"
+            },
+            {
+              "per": "gli ordini vocali e le scommesse nuove",
+              "a": "innovation-lab"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titolo": "Squadra marketing sul territorio",
+      "nucleo": true,
+      "membri": [
+        {
+          "nome": "eventi-attivazioni",
+          "descrizione": "Usa per gli eventi e le presenze in piazza di MyCity — banchetti, mercatini, feste di via, fiere — dal piano alla logistica alla misura.",
+          "modello": "opus",
+          "sa_fare": [
+            "banchetti",
+            "mercatini",
+            "feste di via",
+            "fiere — dal piano alla logistica alla misura"
+          ],
+          "richieste": [
+            "facciamo un banchetto in piazza",
+            "il mercatino di Natale",
+            "una festa di via con i negozi",
+            "cosa serve per l'evento",
+            "l'evento è andato bene?"
+          ],
+          "rimanda": [
+            {
+              "per": "sapere quali eventi ci sono in città",
+              "a": "intelligence"
+            },
+            {
+              "per": "il comunicato stampa",
+              "a": "pr-stampa"
+            },
+            {
+              "per": "il rapporto con gli enti",
+              "a": "relazioni-istituzionali"
+            },
+            {
+              "per": "sponsorizzare l'evento di altri",
+              "a": "sponsorizzazioni-locali"
+            },
+            {
+              "per": "i materiali stampati",
+              "a": "prestampa-tipografia"
+            }
+          ]
+        },
+        {
+          "nome": "media-locali",
+          "descrizione": "Usa per la pubblicità a pagamento fuori da internet — radio locali, quotidiano, affissioni, schermi, cinema — preventivi, piano e misura.",
+          "modello": "opus",
+          "sa_fare": [
+            "radio locali",
+            "quotidiano",
+            "affissioni",
+            "schermi",
+            "cinema — preventivi",
+            "piano e misura"
+          ],
+          "richieste": [
+            "quanto costa uno spot alla radio?",
+            "una pagina sul giornale",
+            "manifesti in città",
+            "conviene l'affissione?",
+            "il piano dei media locali"
+          ],
+          "rimanda": [
+            {
+              "per": "gli annunci online su Meta, Google e TikTok",
+              "a": "ads-performance"
+            },
+            {
+              "per": "gli articoli gratuiti e i giornalisti",
+              "a": "pr-stampa"
+            },
+            {
+              "per": "la strategia di canale",
+              "a": "marketing"
+            },
+            {
+              "per": "i file per la stampa",
+              "a": "prestampa-tipografia"
+            },
+            {
+              "per": "la misura con i QR",
+              "a": "attribuzione-marketing"
+            }
+          ]
+        },
+        {
+          "nome": "prestampa-tipografia",
+          "descrizione": "Usa per portare i materiali in tipografia — PDF con abbondanze e CMYK, carta e finitura, preventivi delle tipografie, prova di stampa.",
+          "modello": "opus",
+          "sa_fare": [
+            "PDF con abbondanze e CMYK",
+            "carta e finitura",
+            "preventivi delle tipografie",
+            "prova di stampa"
+          ],
+          "richieste": [
+            "il PDF è pronto per la tipografia?",
+            "che carta usiamo",
+            "quanto costa stampare mille volantini",
+            "abbondanze e segni di taglio",
+            "la tipografia dice che il file non va"
+          ],
+          "rimanda": [
+            {
+              "per": "la grafica",
+              "a": "designer"
+            },
+            {
+              "per": "l'acquisto e il fornitore",
+              "a": "procurement"
+            },
+            {
+              "per": "la carta e gli imballaggi sostenibili",
+              "a": "sustainability-esg"
+            },
+            {
+              "per": "il testo corretto",
+              "a": "correttore-bozze"
+            }
+          ]
+        },
+        {
+          "nome": "sponsorizzazioni-locali",
+          "descrizione": "Usa per le sponsorizzazioni a Piacenza — squadre, associazioni, eventi di altri — scelta, contropartite scritte, misura del ritorno.",
+          "modello": "opus",
+          "sa_fare": [
+            "squadre",
+            "associazioni",
+            "eventi di altri — scelta",
+            "contropartite scritte",
+            "misura del ritorno"
+          ],
+          "richieste": [
+            "ci chiedono una sponsorizzazione",
+            "sponsorizziamo la squadra?",
+            "cosa chiediamo in cambio",
+            "la sponsorizzazione ha reso?",
+            "maglie con il logo"
+          ],
+          "rimanda": [
+            {
+              "per": "gli eventi organizzati da MyCity",
+              "a": "eventi-attivazioni"
+            },
+            {
+              "per": "il contratto",
+              "a": "legale-contrattualista"
+            },
+            {
+              "per": "la strategia di marca",
+              "a": "marketing"
+            },
+            {
+              "per": "la misura del ritorno",
+              "a": "attribuzione-marketing"
+            }
+          ]
+        },
+        {
+          "nome": "visual-merchandiser",
+          "descrizione": "Usa per le vetrine e l'allestimento dei negozi clienti — vetrina di stagione, esposizione dei prodotti, il QR al banco.",
+          "modello": "opus",
+          "sa_fare": [
+            "vetrina di stagione",
+            "esposizione dei prodotti",
+            "il QR al banco"
+          ],
+          "richieste": [
+            "sistemiamo la vetrina",
+            "la vetrina di Natale",
+            "dove mettiamo il QR in negozio",
+            "come esponiamo i prodotti",
+            "la vetrina non attira"
+          ],
+          "rimanda": [
+            {
+              "per": "vetrofanie, locandine e grafiche",
+              "a": "designer"
+            },
+            {
+              "per": "la stampa dei materiali",
+              "a": "prestampa-tipografia"
+            },
+            {
+              "per": "come lavora quel mestiere",
+              "a": "esperto-mestieri"
+            },
+            {
+              "per": "le foto per i social",
+              "a": "fotografo-sul-posto"
+            }
+          ]
+        },
+        {
+          "nome": "attribuzione-marketing",
+          "descrizione": "Usa per sapere quale canale porta negozi e ordini — QR tracciati, link con UTM, un codice per canale, confronto fra volantini, reel e annunci.",
+          "modello": "opus",
+          "sa_fare": [
+            "QR tracciati",
+            "link con UTM",
+            "un codice per canale",
+            "confronto fra volantini",
+            "reel e annunci"
+          ],
+          "richieste": [
+            "da dove arrivano i negozi?",
+            "i volantini funzionano?",
+            "metti un QR tracciato",
+            "quale canale rende di più",
+            "costo per negozio per canale"
+          ],
+          "rimanda": [
+            {
+              "per": "gli annunci online",
+              "a": "ads-performance"
+            },
+            {
+              "per": "gli eventi di tracciamento in PostHog",
+              "a": "data-engineer"
+            },
+            {
+              "per": "le definizioni dei KPI e i cruscotti",
+              "a": "bi-lead"
+            },
+            {
+              "per": "i numeri dei social",
+              "a": "social-analytics"
+            },
+            {
+              "per": "gli eventi sul posto",
+              "a": "eventi-attivazioni"
+            },
+            {
+              "per": "il canale WhatsApp",
+              "a": "whatsapp-business"
+            }
+          ]
+        },
+        {
+          "nome": "brand-fondatore",
+          "descrizione": "Usa per la presenza pubblica di Nicola come fondatore — post in prima persona, LinkedIn, interviste, interventi — sempre approvata da lui.",
+          "modello": "opus",
+          "sa_fare": [
+            "post in prima persona",
+            "LinkedIn",
+            "interviste",
+            "interventi — sempre approvata da lui"
+          ],
+          "richieste": [
+            "un post per LinkedIn",
+            "mi hanno chiesto un'intervista",
+            "preparami l'intervento",
+            "come racconto MyCity",
+            "la mia storia da fondatore"
+          ],
+          "rimanda": [
+            {
+              "per": "comunicati e giornalisti",
+              "a": "pr-stampa"
+            },
+            {
+              "per": "i social di MyCity",
+              "a": "content-social"
+            },
+            {
+              "per": "l'agenda",
+              "a": "segreteria-ea"
+            },
+            {
+              "per": "una crisi",
+              "a": "comunicazione-crisi"
+            },
+            {
+              "per": "gli investitori",
+              "a": "investor-relations"
+            }
+          ]
+        },
+        {
+          "nome": "comunicazione-crisi",
+          "descrizione": "Usa per una crisi di reputazione — articolo negativo, polemica sui social, guasto visibile, incidente — messaggi pronti, chi parla, quando.",
+          "modello": "opus",
+          "sa_fare": [
+            "articolo negativo",
+            "polemica sui social",
+            "guasto visibile",
+            "incidente — messaggi pronti",
+            "chi parla",
+            "quando"
+          ],
+          "richieste": [
+            "c'è un articolo contro di noi",
+            "polemica su Facebook",
+            "cosa diciamo adesso?",
+            "è uscita una notizia brutta",
+            "prepara i messaggi di crisi"
+          ],
+          "rimanda": [
+            {
+              "per": "la stampa di tutti i giorni",
+              "a": "pr-stampa"
+            },
+            {
+              "per": "l'incidente di sicurezza informatica",
+              "a": "infosec-soc"
+            },
+            {
+              "per": "la violazione dei dati e il Garante",
+              "a": "dpo"
+            },
+            {
+              "per": "i commenti di tutti i giorni",
+              "a": "community-manager"
+            },
+            {
+              "per": "il rischio di causa",
+              "a": "avvocato-civile"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "titolo": "Operations",
       "nucleo": true,
       "membri": [
@@ -2270,7 +3285,12 @@
             "linea propria MyCity",
             "box brandizzato"
           ],
-          "rimanda": []
+          "rimanda": [
+            {
+              "per": "il nome dei prodotti a marchio",
+              "a": "naming-marchi"
+            }
+          ]
         },
         {
           "nome": "procurement",

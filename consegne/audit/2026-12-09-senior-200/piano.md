@@ -1,16 +1,21 @@
 ---
 tipo: quaderno-di-bordo
-data: 2026-12-09 09:40
+data: 2026-12-09 02:38
 chi: AD
 richiesta: «Fai arrivare i senior a 200» (Nicola, 8/12; «parti» il 9/12)
-stato: in attesa del via sul preventivo
+stato: in corso (via di Nicola: «Parti, scrittori sul grande»)
 ---
 
 # Da 135 a 200 senior: il piano
 
 ## Lo stato di adesso
-- Fatto: letti il manuale dell'AD, la ricerca dell'8/12 sui mestieri mancanti, come è fatto un senior e i controlli.
-- Prossimo passo: il via di Nicola su lista e preventivo, poi le schede di specifica (le scrive l'AD), poi gli scrittori.
+- 2026-12-09 03:02 — Fatto: specifiche dei 65 (AD), brief degli scrittori, montatore. Scritti e montati 24 su 65, tutti passano il
+  metro dello stampo (11 corretti a mano: il passo del loop non diceva quante versioni prepara). Sciolti 16 doppioni di competenza,
+  9 senior esistenti dicono dove finisce il loro lavoro rispetto ai nuovi, quaderni nati, conteggi a 200 nei file vivi.
+- In corso: 7 scrittori sugli altri 41. Poi: montaggio, guardiani verdi, collaudo di un senior che non ha scritto, PR.
+- Da portare a Nicola (dagli scrittori): ① il registro dice che l'anteprima si approva sul sito dopo l'avviso, CLAUDE.md dice «su
+  WhatsApp»; ② dal 7/12 sul marketplace entrano solo le attività alimentari, ma i servizi di SDG sono per tutte; ③ il listino non
+  nomina risposte ai commenti né elenchi fuori da Google: i senior non li promettono finché non c'è una decisione.
 
 ## Cosa serve per ogni senior (misurato sul lotto dell'8/12)
 Scheda in `.claude/agents/` (frontmatter corto, porta «Quando chiamarmi», scheda mestiere; la coda comune di 6.889 byte è uguale per tutti) ·
