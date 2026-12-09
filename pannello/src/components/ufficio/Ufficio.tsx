@@ -268,6 +268,8 @@ export default function Ufficio() {
   const carica = useCallback(async () => {
     try {
       const r = await fetch("/api/ufficio", { cache: "no-store" });
+      // Il login dura 30 giorni: quando scade, lo si dice in parole invece di mostrare un codice.
+      if (r.status === 401) throw new Error("il login è scaduto: ricarica la pagina e rimetti la password");
       if (!r.ok) throw new Error(`il Pannello ha risposto ${r.status}`);
       const j = await r.json();
       // Una risposta 200 ma incompleta non deve far cadere la pagina: si dice che i dati non si leggono.

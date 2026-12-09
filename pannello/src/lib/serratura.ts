@@ -21,9 +21,14 @@ export type RichiestaDaValutare = {
   header: Record<string, string | null | undefined>;
   /** token macchina configurato lato server (process.env.PANNELLO_TOKEN) */
   tokenAtteso?: string | null;
+  /**
+   * Il login VERO: il cookie firmato, già controllato da chi chiama con `@/lib/accesso`. Assente = non
+   * loggato. Non è un'intestazione: lo calcola il server rifacendo la firma, il client non lo sceglie.
+   */
+  loggato?: boolean;
 };
 
-export type Verdetto = { ammessa: true } | { ammessa: false; motivo: string; dettaglio: string };
+export type Verdetto = { ammessa: true } | { ammessa: false; motivo: string; dettaglio: string; login?: true };
 
 /**
  * Metodi che di norma non modificano nulla.
@@ -142,6 +147,37 @@ function esente(percorso: string): boolean {
   return ESENTI.some((e) => percorso === e.path || percorso.startsWith(e.path + "/"));
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// LE ROTTE CHE CHIEDONO IL LOGIN (Nicola, 9/12/2026)
+//
+// Per queste rotte «arrivo dal Pannello» non basta, né per leggere né per scrivere: Sec-Fetch-Site e
+// Origin li manda il browser, ma un programma che non è un browser li scrive come vuole. Qui conta solo
+// la sessione firmata di `@/lib/accesso`, che si ottiene sapendo la password. L'esito dei compiti resta
+// fuori: lo chiama n8n, che non ha un login, e lo difende il suo segreto (ESENTI).
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Le rotte (con tutto quello che sta sotto) che chiedono il login, per ogni metodo. */
+export const ROTTE_CON_LOGIN = ["/api/ufficio"];
+
+/** Il percorso come lo vede il router: minuscolo, decodificato, senza doppie barre né barra in fondo. */
+function normalizza(percorso: string): string {
+  let p = percorso;
+  try {
+    p = decodeURIComponent(p);
+  } catch {
+    // una codifica rotta resta com'è: il router non la servirebbe comunque
+  }
+  p = p.toLowerCase().replace(/\/{2,}/g, "/");
+  return p.length > 1 ? p.replace(/\/+$/, "") : p;
+}
+
+/** Questa rotta chiede il login? L'esito dei compiti no: ha la sua difesa. */
+export function richiedeLogin(percorso: string): boolean {
+  const p = normalizza(percorso);
+  if (esente(p)) return false;
+  return ROTTE_CON_LOGIN.some((r) => p === r || p.startsWith(r + "/"));
+}
+
 /** La richiesta arriva dalla UI del Pannello stesso? */
 function stessaOrigine(h: RichiestaDaValutare["header"]): boolean {
   // Sec-Fetch-Site lo imposta il browser e non è modificabile dal JavaScript di pagina: per una
@@ -176,6 +212,16 @@ function tokenValido(h: RichiestaDaValutare["header"], atteso?: string | null): 
 }
 
 export function decidiAccesso(r: RichiestaDaValutare): Verdetto {
+  // Prima di tutto il login, e per ogni metodo: per queste rotte anche leggere è un permesso.
+  if (richiedeLogin(r.percorso)) {
+    if (r.loggato === true) return { ammessa: true };
+    return {
+      ammessa: false,
+      login: true,
+      motivo: "Serve il login: questa parte del Pannello si apre solo dopo aver messo la password.",
+      dettaglio: "Apri la pagina dell'Ufficio nel Pannello, entra con la password e riprova.",
+    };
+  }
   // AR-409: prima qui c'era `if (SOLA_LETTURA.has(metodo)) return ammessa` — un passaggio libero a
   // tutto ciò che arrivava col verbo «leggi». Tre rotte scrivono da una GET (report accoda un
   // lavoro, azioni-pronte chiude le card mentre le legge, heartbeat timbra la memoria) e nascevano
