@@ -187,3 +187,39 @@ test("un numero sbagliato ferma il programma prima di scrivere", () => {
   }
   assert.equal(readFileSync(join(dir, "memoria-squadra/alfa.md"), "utf8"), prima, "il quaderno è stato toccato");
 });
+
+// Secondo collaudo del 9/12: la guardia anti-doppioni confrontava pezzi di testo dentro un archivio solo.
+const quadernoCon = (esiti) => ["# Quaderno di alfa", "", "## Esiti", ...esiti, "", "## Lezioni", "- resta"].join("\n") + "\n";
+const tuttiGliEsiti = (d) => {
+  const arch = join(d, "memoria-squadra/archivio");
+  const testi = [readFileSync(join(d, "memoria-squadra/alfa.md"), "utf8"), ...(existsSync(arch) ? readdirSync(arch).map((f) => readFileSync(join(arch, f), "utf8")) : [])];
+  return testi.join("\n").split("\n").filter((r) => /^- \d{4}-\d{2}-\d{2} \d{2}:\d{2} · /.test(r));
+};
+
+test("un esito che è l'inizio di uno già archiviato («lavoro 2» e «lavoro 21») non sparisce", () => {
+  const d = mkdtempSync(join(tmpdir(), "pota-prefisso-"));
+  mkdirSync(join(d, "memoria-squadra"), { recursive: true });
+  writeFileSync(join(d, "memoria-squadra/alfa.md"), quadernoCon(["- 2026-12-08 10:00 · recente", ...Array.from({ length: 25 }, (_, i) => `- 2026-10-01 10:00 · lavoro ${i}`)]));
+  potaSulDisco("alfa", { radice: d, oggi: OGGI, minimo: 21, scrivi: true, quando: `${OGGI} 10:00` });
+  potaSulDisco("alfa", { radice: d, oggi: OGGI, minimo: 2, scrivi: true, quando: `${OGGI} 11:00` });
+  const esiti = tuttiGliEsiti(d);
+  assert.equal(esiti.length, 26, `erano 26 esiti, fra quaderno e archivio ne restano ${esiti.length}`);
+  assert.ok(esiti.includes("- 2026-10-01 10:00 · lavoro 2"), "«lavoro 2» è sparito perché esiste «lavoro 21»");
+});
+
+test("un quaderno tornato com'era non doppia gli esiti in un archivio con un'altra data", () => {
+  const d = mkdtempSync(join(tmpdir(), "pota-due-archivi-"));
+  mkdirSync(join(d, "memoria-squadra"), { recursive: true });
+  const g = (i) => new Date(Date.parse(`${OGGI}T00:00:00Z`) - i * 864e5).toISOString().slice(0, 10);
+  const originale = quadernoCon(Array.from({ length: 60 }, (_, i) => `- ${g(i * 3)} 10:00 · lavoro n${i}`));
+  writeFileSync(join(d, "memoria-squadra/alfa.md"), originale);
+  potaSulDisco("alfa", { radice: d, oggi: OGGI, minimo: 20, scrivi: true, quando: `${OGGI} 10:00` });
+  // Il quaderno torna quello di prima (un merge all'indietro) e riceve 5 esiti nuovi.
+  writeFileSync(join(d, "memoria-squadra/alfa.md"), originale.replace("## Esiti\n", "## Esiti\n" + [5, 4, 3, 2, 1].map((x) => `- 2026-12-1${x} 10:00 · nuovo ${x}`).join("\n") + "\n"));
+  const r = potaSulDisco("alfa", { radice: d, oggi: "2026-12-16", minimo: 20, scrivi: true, quando: "2026-12-16 10:00" });
+  const esiti = tuttiGliEsiti(d);
+  assert.equal(esiti.length, 65, `gli esiti veri sono 65, fra quaderno e archivi se ne contano ${esiti.length}`);
+  assert.equal(new Set(esiti).size, 65, "lo stesso esito sta in due archivi");
+  assert.ok(r.giaInArchivio > 0, "il programma non ha detto che alcuni esiti erano già archiviati");
+  assert.match(readFileSync(join(d, "memoria-squadra/alfa.md"), "utf8"), /erano già in archivio/, "il rimando nel quaderno non dice dove stanno gli esiti già archiviati");
+});

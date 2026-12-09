@@ -190,6 +190,30 @@ export function aggiornaContoArchivio(testo) {
   return String(testo).replace(/^esiti: \d+$/m, `esiti: ${n}`);
 }
 
+/** Un esito come testo intero, senza le righe vuote in fondo: la chiave per dire «c'è già». */
+export const chiavePezzo = (p) => p.righe.join("\n").replace(/\s+$/, "");
+
+/**
+ * Gli esiti di tutti gli archivi di un senior, contati: lo stesso esito scritto due volte vale due.
+ * Si legge il corpo dopo l'intestazione con le stesse regole del quaderno, così un esito su più righe
+ * resta un pezzo solo.
+ */
+export function esitiArchiviati(dirArchivio, nome) {
+  const conta = new Map();
+  if (!existsSync(dirArchivio)) return conta;
+  for (const f of readdirSync(dirArchivio)) {
+    if (!f.startsWith(`${nome}-fino-al-`) || !f.endsWith(".md")) continue;
+    const righe = readFileSync(join(dirArchivio, f), "utf8").split("\n");
+    const corpo = righe.slice(righe.findIndex((r) => r.startsWith("# 📦 ")) + 1).join("\n");
+    for (const p of dividiQuaderno(`## Esiti\n${corpo}`).pezzi) {
+      if (p.tipo !== "esito") continue;
+      const k = chiavePezzo(p);
+      conta.set(k, (conta.get(k) || 0) + 1);
+    }
+  }
+  return conta;
+}
+
 /** L'intestazione di un archivio nuovo. */
 export function testaArchivio({ nome, quando, n, dal, al }) {
   return [
@@ -231,22 +255,33 @@ export function potaSulDisco(nome, opz = {}) {
   mkdirSync(dirArchivio, { recursive: true });
   const pArchivio = join(dirArchivio, r.file);
   // Prima l'archivio, poi il quaderno: se qualcosa si rompe a metà, la storia esiste in due posti, mai in zero.
-  if (existsSync(pArchivio)) {
-    // Un quaderno tornato com'era (un crash a metà, un merge all'indietro) non deve doppiare l'archivio:
-    // un esito che c'è già, riga per riga, non si riscrive (collaudo del 9/12).
-    const gia = readFileSync(pArchivio, "utf8");
-    const nuovi = r.pezziVanno.filter((p) => !gia.includes(p.righe.join("\n")));
-    if (nuovi.length) {
-      const corpo = nuovi.flatMap((p) => p.righe).join("\n").replace(/\n*$/, "\n");
-      const testo = `${gia.replace(/\n*$/, "\n")}\n<!-- potatura del ${r.quando}: altri ${nuovi.length} esiti -->\n${corpo}`;
-      writeFileSync(pArchivio, aggiornaContoArchivio(testo));
-    }
-  } else {
-    const corpo = r.storia.join("\n").replace(/\n*$/, "\n");
-    writeFileSync(pArchivio, `${testaArchivio({ nome, quando: r.quando, n: r.vanno.length, dal: r.dal, al: r.al })}${corpo}`);
+  // Un quaderno tornato com'era (un crash a metà, un merge all'indietro) non deve doppiare gli archivi:
+  // un esito che c'è già, in QUALUNQUE archivio di questo senior, non si riscrive. Il confronto è fra esiti
+  // interi, contati: «lavoro 2» non è «già archiviato» perché esiste «lavoro 21» (secondo collaudo del 9/12).
+  const gia = esitiArchiviati(dirArchivio, nome);
+  const nuovi = r.pezziVanno.filter((p) => {
+    const k = chiavePezzo(p);
+    const n = gia.get(k) || 0;
+    if (n) gia.set(k, n - 1);
+    return !n;
+  });
+  let quaderno = r.nuovo;
+  if (nuovi.length < r.pezziVanno.length) {
+    const doppi = r.pezziVanno.length - nuovi.length;
+    quaderno = quaderno.replace(r.rimando, `${r.rimando} Di questi, ${doppi} erano già in archivio e non sono stati riscritti.`);
   }
-  writeFileSync(percorso, r.nuovo);
-  return esito;
+  if (nuovi.length && existsSync(pArchivio)) {
+    const prima = readFileSync(pArchivio, "utf8");
+    const corpo = nuovi.flatMap((p) => p.righe).join("\n").replace(/\n*$/, "\n");
+    const testo = `${prima.replace(/\n*$/, "\n")}\n<!-- potatura del ${r.quando}: altri ${nuovi.length} esiti -->\n${corpo}`;
+    writeFileSync(pArchivio, aggiornaContoArchivio(testo));
+  } else if (nuovi.length) {
+    const date = nuovi.map((p) => p.data).sort();
+    const corpo = nuovi.flatMap((p) => p.righe).join("\n").replace(/\n*$/, "\n");
+    writeFileSync(pArchivio, `${testaArchivio({ nome, quando: r.quando, n: nuovi.length, dal: date[0], al: r.al })}${corpo}`);
+  }
+  writeFileSync(percorso, quaderno);
+  return { ...esito, giaInArchivio: r.pezziVanno.length - nuovi.length };
 }
 
 /** I quaderni sopra la soglia, il più grande per primo. */

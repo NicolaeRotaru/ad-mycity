@@ -292,18 +292,6 @@ export function rotazioneDelGiorno(lista, oggi) {
 }
 
 /**
- * Ruota una lista di uno al giorno E di uno a settimana. Il turno del lunedì cade ogni 7 giorni: con la
- * sola rotazione del giorno una lista di 7 (o 14) nomi darebbe lo stesso nome tutti i lunedì. Qui il
- * giro di ogni giorno avanza di uno, e da un lunedì al successivo si avanza comunque di uno.
- */
-export function rotazioneDellaSettimana(lista, oggi) {
-  if (!lista.length) return [];
-  const giorno = Math.max(0, Math.floor(Date.parse(`${oggi}T00:00:00Z`) / 86400000)) || 0;
-  const k = (Math.floor(giorno / 7) + (giorno % 7)) % lista.length;
-  return [...lista.slice(k), ...lista.slice(0, k)];
-}
-
-/**
  * I convocati della riga di comando: `--convoca a,b` oppure `--convoca=a,b` (collaudo del 9/12: la seconda
  * forma e i nomi sbagliati sparivano senza avviso). Un nome che non è un senior torna in `sconosciuti`.
  */
@@ -447,14 +435,21 @@ export function turnoDelGiro(opzioni = {}) {
   // I posti si contano UNO PER UNO (collaudo del 9/12): prima il tetto era cumulativo, e con un turno da 4 il
   // posto del motore fermo non scattava mai (60 giorni su 60), con 6 si mangiava quello della rotazione.
   //   posto 1: il capofila;
-  //   posto 2: un motore FERMO da più di 30 giorni, che cambia ogni settimana anche se nessuno scrive
-  //            l'esito (il giro di ogni giorno non lo scrive), così nessuno si compra il posto per sempre;
+  //   posto 2: il motore PIÙ FERMO, cioè quello col quaderno fermo da più giorni, oltre i 30. Lavora,
+  //            scrive l'esito, esce dai fermi, e il lunedì dopo tocca al prossimo: con N fermi ognuno è
+  //            chiamato entro N lunedì. Chi supera i 30 giorni si mette in fila dietro a chi è fermo da
+  //            più tempo (secondo collaudo del 9/12: scegliere per posizione in una lista che cambia
+  //            lasciava fuori per mesi growth-monetizzazione e ads-performance). Nel giro di ogni giorno,
+  //            che non scrive esiti, il posto resta al più fermo finché non lavora: la varietà la dà il posto 3.
   //   posto 3: la rotazione del giorno fra tutti i motori;
-  //   gli altri: il più dimenticato.
-  // Se nessuno è fermo, il posto 2 va alla rotazione come prima.
+  //   gli altri: il più dimenticato (anche i motori mai usati). Quando ci sono dei fermi scatta solo nei
+  //            turni da sette posti in su: col turno del lunedì, che ne ha quattro, un motore mai usato entra solo se convocato.
+  // Un motore mai usato non è «fermo»: oggi sono mestieri che non servono ancora, e quelli fuori tempo
+  // stanno in panchina. Se nessuno è fermo, il posto 2 va alla rotazione come prima.
   if (motori.length) aggiungiMotore(motori[0], 1);
   const fermi = motoriFermi(motori, esiti, oggi);
-  for (const k of rotazioneDellaSettimana(fermi, oggi)) aggiungiMotore(k, Math.min(2, quotaMotori), "motore-fermo");
+  const piuFermi = [...fermi].sort((a, b) => giorniDa(esiti.get(b), oggi) - giorniDa(esiti.get(a), oggi));
+  for (const k of piuFermi) aggiungiMotore(k, Math.min(2, quotaMotori), "motore-fermo");
   for (const k of rotazioneDelGiorno(motori, oggi)) aggiungiMotore(k, Math.min(fermi.length ? 3 : 2, quotaMotori));
   for (const k of inCoda(motori)) aggiungiMotore(k, quotaMotori);
 
@@ -512,8 +507,11 @@ if (process.argv[1] && process.argv[1].endsWith("turno-senior.mjs")) {
   const { convocati, sconosciuti } = leggiConvocati(argv, elencoSenior(radice));
   if (sconosciuti.length) console.error(`⚠️ --convoca: non sono nomi di senior, li salto: ${sconosciuti.join(", ")}`);
   // --quanti N: quanti senior in turno (il turno del lunedì ne usa 4 dentro il tetto di 0,9 milioni di token).
-  const iQ = argv.indexOf("--quanti");
-  const quanti = iQ >= 0 && Number(argv[iQ + 1]) > 0 ? Number(argv[iQ + 1]) : undefined;
+  // Vale anche la forma --quanti=4 (secondo collaudo del 9/12: prima la ignorava e dava il turno da 10).
+  const iQ = argv.findIndex((x) => x === "--quanti" || x.startsWith("--quanti="));
+  const testoQ = iQ < 0 ? null : argv[iQ].includes("=") ? argv[iQ].split("=")[1] : argv[iQ + 1];
+  const quanti = testoQ != null && /^\d+$/.test(testoQ) && Number(testoQ) > 0 ? Number(testoQ) : undefined;
+  if (iQ >= 0 && quanti === undefined) { console.error(`--quanti vuole un numero intero maggiore di zero, non «${testoQ ?? ""}».`); process.exit(2); }
   const { turno, copertura } = turnoDelGiro({ radice, convocati, quanti });
   if (argv.includes("--json")) {
     console.log(JSON.stringify({ turno, copertura }, null, 2));

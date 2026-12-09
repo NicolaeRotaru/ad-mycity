@@ -1,44 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 03:57",
+  "aggiornato": "2026-12-09 04:26",
   "scansioni": [
-    {
-      "quando": "2026-10-27 12:57",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "«AI per i negozi» risulta spenta, ma il modulo prodotto mostra ancora 8 pulsanti AI, compreso «l'AI compila nome, descrizione, categoria, prezzo»",
-        "«Traduci»: il lavoro sul catalogo si blocca quando lo si applica, ma parte e si paga quando lo si avvia",
-        "La regola «il freno vero è la rotta», scritta nel file degli interruttori, vale per 2 interruttori su 7: la rotta della newsletter iscrive anche a newsletter spenta",
-        "Nel pannello /admin/home «Drop del giorno» e «Newsletter» risultano visibili, ma la home non le disegna"
-      ],
-      "nota": "",
-      "file": {
-        "lib/ai/catalogBatch.ts": "c27115f01fb6",
-        "lib/funzioni-al-lancio.ts": "264fed9108c8",
-        "lib/home-site.ts": "f17f7a341e04"
-      }
-    },
-    {
-      "quando": "2026-10-27 12:57",
-      "casa": "marketplace",
-      "dimensione": "deploy-sre",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "Con le foto configurate a metà, il riepilogo della copia notturna indica una causa sbagliata («rclone non è installato» oppure «mancano il secchio di destinazione e le sue chiavi»)"
-      ],
-      "nota": "",
-      "file": {
-        ".github/workflows/backup-db.yml": "1f16e2cc57e0"
-      }
-    },
     {
       "quando": "2026-10-27 12:57",
       "casa": "marketplace",
@@ -7501,6 +7464,62 @@
         "cervello/salute.mjs": "1f07e2fefd18",
         "cervello/scorecard-rubrica.mjs": "f66f2e3f0b11",
         "cervello/turno-senior.mjs": "ee9362d9a94e",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:21",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "ce5c12f06b2f",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "07f6fae963ef",
+        "cervello/permessi-elenco.mjs": "2f3b75afa42b",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "9c5dc2bd6823",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "b2725d522858",
+        "cervello/turno-senior.mjs": "d8c2becbdd65",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:26",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "ce5c12f06b2f",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "07f6fae963ef",
+        "cervello/permessi-elenco.mjs": "dfe639fb9d08",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "9c5dc2bd6823",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "b2725d522858",
+        "cervello/turno-senior.mjs": "dcb273af0af2",
         "cervello/utilizzo-senior.mjs": "459321aa13f1"
       }
     }
