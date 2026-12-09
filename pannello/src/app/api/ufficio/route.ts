@@ -5,6 +5,7 @@ import { contaLavoriCon, leggiImpostazione, leggiLavoriOppureNull } from "@/lib/
 import { vaultToIso } from "@/lib/format";
 import squadra from "@/lib/ufficio/squadra.json";
 import { scegliVia } from "@/lib/ufficio/via-ad";
+import { CACHE_UFFICIO, giaVisto, impronta } from "@/lib/ufficio/etag";
 import { battitoWorker, calcolaUfficio, leggiSala, type LavoroLeggero, type Quaderno } from "@/lib/ufficio/stato";
 
 export const runtime = "nodejs";
@@ -69,5 +70,11 @@ export async function GET(req: NextRequest) {
   ufficio.fonti.sala = salaRaw != null;
   // Da dove passano i compiti dati dall'ufficio: dall'AD sul piano Max (n8n) se il segreto c'è, altrimenti la coda.
   const compitiVia = scegliVia({ url: process.env.N8N_COMPITI_URL, segreto: process.env.N8N_COMPITI_SEGRETO }).via;
-  return NextResponse.json({ ...ufficio, quaderni_aggiornati: quaderniAggiornati, worker, compiti_via: compitiVia });
+  const corpo = { ...ufficio, quaderni_aggiornati: quaderniAggiornati, worker, compiti_via: compitiVia };
+  // Dal 9/12/2026 con l'impronta (ETag): se la pagina ha già questi dati, 304 e niente corpo.
+  // Il confronto viene dopo il login (prima riga del GET): senza login si risponde 401 e basta.
+  const etag = impronta(corpo);
+  const intestazioni = { ETag: etag, "Cache-Control": CACHE_UFFICIO };
+  if (giaVisto(req.headers.get("if-none-match"), etag)) return new NextResponse(null, { status: 304, headers: intestazioni });
+  return NextResponse.json(corpo, { headers: intestazioni });
 }

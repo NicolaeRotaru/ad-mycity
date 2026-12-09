@@ -99,6 +99,7 @@ export default function Ufficio() {
   const [squadra, setSquadra] = useState<{ stanze: StanzaSquadra[] } | null>(null);
   const [minuto, setMinuto] = useState(0);
   const etag = useRef<string | null>(null);
+  const [letto, setLetto] = useState<number | null>(null); // l'ultima lettura riuscita, anche quando non è cambiato niente
 
   // I profili della squadra (circa 27 KB) arrivano in un pezzo a parte, non dentro il codice della pagina.
   useEffect(() => {
@@ -116,6 +117,7 @@ export default function Ufficio() {
       const r = await fetch("/api/ufficio", { cache: "no-store", headers: etag.current ? { "If-None-Match": etag.current } : undefined });
       // Niente di nuovo: la pagina non ricalcola niente.
       if (r.status === 304) {
+        setLetto(Date.now());
         setErrore(null);
         return;
       }
@@ -127,6 +129,7 @@ export default function Ufficio() {
       if (!j || !Array.isArray(j.senior) || !Array.isArray(j.eventi) || !j.coda || !j.fonti || !j.registro) throw new Error("la risposta è incompleta");
       etag.current = r.headers.get("ETag");
       setDati(j);
+      setLetto(Date.now());
       setErrore(null);
     } catch (e) {
       setErrore(e instanceof Error ? e.message : "lettura non riuscita");
@@ -736,7 +739,7 @@ export default function Ufficio() {
     [dati, squadra],
   );
   const stM = statoMacchina(o) as "ok" | "ferma" | "ignoto";
-  const oraDati = dati ? new Date(dati.ora).toLocaleTimeString("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" }) : null;
+  const oraDati = dati ? new Date(letto ?? dati.ora).toLocaleTimeString("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" }) : null;
   const fontiSpente = dati ? Object.entries(dati.fonti).filter(([, v]) => !v).map(([k]) => k) : [];
 
   const donut = (() => {
@@ -812,6 +815,7 @@ export default function Ufficio() {
       </div>
 
       {zoomSquadra && boxCompito({ stanza: zoomSquadra }, zoomSquadra, [])}
+      {/* POSTO-1267-STANZA: qui la #1267 monta il tasto «Trova lavoro da solo» della stanza (zoomSquadra). */}
 
       <div className="flex items-center gap-[16px]">
         <div className="relative h-[108px] w-[108px] flex-none rounded-full" style={{ background: donut }}>
@@ -882,7 +886,7 @@ export default function Ufficio() {
 
       <div className="flex flex-col gap-[13px]">
         <h3 className="m-0 text-[14px] font-bold">Da guardare</h3>
-        {/* Il posto della casella «Lavori trovati» (#1267, ancora aperta): quando entra, si monta qui. */}
+        {/* POSTO-1267-CASELLA: qui la #1267 monta <CasellaLavoriTrovati lt nomeDi esiste vaiA affida />. */}
         {frasi.length ? (
           frasi.slice(0, 5).map((f) => (
             <div key={f.titolo} className="flex gap-[13px]">
@@ -953,6 +957,8 @@ export default function Ufficio() {
         setTab("punto");
       }}
       compito={boxCompito({ senior: sel }, nomeDi(sel), dp.P[sel]?.re ?? [])}
+      // POSTO-1267-SCRIVANIA: qui la #1267 passa il tasto «Trova lavoro da solo», <ScrivaniaSenior> e <TrovatiDelSenior>.
+      scrivania={null}
       elenco={elencoCompiti((compiti ?? []).filter((c) => c.chi === sel).slice(0, 5), `I compiti dati a ${nomeDi(sel)}`)}
     />
   ) : (

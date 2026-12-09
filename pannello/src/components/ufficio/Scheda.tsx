@@ -58,12 +58,14 @@ type Props = {
   onCollega: (nome: string) => void;
   onChiudi: () => void;
   compito: ReactNode;
+  /** Il posto per la scrivania del senior e i lavori che ha trovato da solo (#1267). */
+  scrivania?: ReactNode;
   elenco?: ReactNode;
 };
 
 const CELLA = ["rgba(255,236,214,0.06)", "rgba(233,160,132,0.45)", "rgba(233,160,132,0.7)", "#e9a084"];
 
-export default function Scheda({ nome, profilo, lettera, serie, giorni, dove, onCollega, onChiudi, compito, elenco }: Props) {
+export default function Scheda({ nome, profilo, lettera, serie, giorni, dove, onCollega, onChiudi, compito, scrivania, elenco }: Props) {
   const P = profilo;
   const H = serie.slice(-30);
   const G = giorni.slice(-30);
@@ -152,6 +154,7 @@ export default function Scheda({ nome, profilo, lettera, serie, giorni, dove, on
         {compito}
         {P?.mo && <span className="text-[12px] leading-[1.4] text-[#9d9282]">{P.mo === "opus" ? "Modello forte: ragiona di più, costa di più." : P.mo === "sonnet" ? "Modello economico: veloce, costa meno." : ""}</span>}
       </div>
+      {scrivania}
       {elenco}
       <button type="button" onClick={onChiudi} className="self-start border-0 bg-transparent p-0 text-[13px] font-bold text-[#e9a084]">
         ← Torna al punto
