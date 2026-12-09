@@ -183,14 +183,17 @@ test("una riga di lavoro che PARLA della riga di nascita resta lavoro (collaudo 
   const chiusura = `- ${oggi} · Il conto dei senior al lavoro non conta più la riga di nascita: 63 su 201, non 141 · V4 C4 A4 K4 I4 M4 E4 (media 4.00) · atteso il conto senza le nascite → reale il conto senza le nascite · #squadra`;
   // E la correzione di una riga di nascita, com'è nel quaderno di regista-virale, resta parte della nascita.
   const correzione = `- 2026-12-05 22:07 · Correzione della riga di nascita del 4/12: la risoluzione era quella della copia leggera · V4 C4 A4 K4 I3 M4 E4 (media 3.86) · atteso 720x1280 → reale 1080x1920 · #video`;
+  // Il secondo collaudo: le stesse parole della correzione, ma a metà frase, sono lavoro (uccide il mutante senza «^»).
+  const lavoroSullaCorrezione = `- 2026-12-08 10:00 · Pagella: correzione della riga di nascita nel conto del mese · V4 C4 A4 K4 I4 M4 E4 (media 4.00) · atteso il conto giusto → reale il conto giusto · #squadra`;
   const dir = casaFinta({
     roster: ["tech", "regista"],
-    quaderni: { tech: quaderno("tech", chiusura), regista: quaderno("regista", correzione, nascita("2026-12-04 12:17")) },
+    quaderni: { tech: quaderno("tech", chiusura, lavoroSullaCorrezione), regista: quaderno("regista", correzione, nascita("2026-12-04 12:17")) },
   });
   try {
     const s = sonda(dir);
     const tech = s.quaderni.find((x) => x.reparto === "tech");
-    assert.equal(tech.righe_esito, 1, "chi scrive «riga di nascita» a metà frase sta raccontando un lavoro");
+    assert.equal(tech.righe_esito, 2, "chi scrive «riga di nascita» a metà frase sta raccontando un lavoro");
+    assert.equal(tech.righe_nascita, 0);
     assert.equal(tech.nascita, false);
     assert.equal(tech.fermo, false, "l'esito di oggi rende vivo il quaderno, e il gate non lo chiama inadempiente");
     const regista = s.quaderni.find((x) => x.reparto === "regista");
