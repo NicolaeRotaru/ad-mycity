@@ -1,27 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 00:15",
+  "aggiornato": "2026-12-09 02:45",
   "scansioni": [
-    {
-      "quando": "2026-10-25 15:44",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-965"
-      ],
-      "nota": "",
-      "file": {
-        ".claude/workflows/prediagnosi.js": "dea597235591",
-        "cervello/giro.sh": "723af287920c",
-        "cervello/riga-prossima-card.sh": "733a5cca93c5",
-        "cervello/ritmo.sh": "2f2c21793399",
-        "cervello/worker.sh": "b85d4329521b"
-      }
-    },
     {
       "quando": "2026-10-25 16:59",
       "casa": "macchina",
@@ -7502,6 +7482,20 @@
       "file": {
         "pannello/src/components/ufficio/Ufficio.tsx": "dffc85b815f4",
         "pannello/src/lib/ufficio/via-ad.ts": "bb30aa09d7e1"
+      }
+    },
+    {
+      "quando": "2026-12-09 02:45",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "components/seller/SellerShell.tsx": "e3a9bb0f4a51"
       }
     }
   ]

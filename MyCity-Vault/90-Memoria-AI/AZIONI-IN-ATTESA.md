@@ -2179,7 +2179,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-## Metti la chiave dell'IA su Vercel: la modifica che riaccende i prodotti con l'IA è già unita (aggiunta 2026-12-05 22:45, aggiornata 2026-12-07 13:30)
+## Metti la chiave dell'IA su Vercel: la modifica che riaccende i prodotti con l'IA è già unita (aggiunta 2026-12-05 22:45, aggiornata 2026-12-09 02:45)
 - **Reparto:** @tech, con l'AD.
 - **Colore:** 🔴. È una spesa nuova: ogni prodotto fatto con l'IA costa qualche centesimo. Il tetto c'è già: al massimo 20 euro al giorno, poi l'IA si ferma da sola fino al giorno dopo. La variabile del tetto su Vercel l'ho vista il 2026-12-05 alle 23:30, solo il nome.
 - **⚠️ Cambia una tua decisione:** il 24/11 hai deciso «si resta sul piano Max e non si paga MAI un'API di IA: le funzioni IA del sito restano spente». Riaccendere i prodotti con l'IA vuol dire pagare l'API. Con il tuo sì aggiorno il fatto nel registro (`ad.uso-e-crediti`). Stima mia, non misurata: circa 2 centesimi per prodotto fatto da una foto.
@@ -2187,6 +2187,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
   1. Su console.anthropic.com crea una chiave (API Keys → Create Key) e metti un limite di spesa mensile sull'account, per esempio 50 euro.
   2. Su vercel.com → progetto `mycity` → Settings → Environment Variables aggiungi `ANTHROPIC_API_KEY` con quella chiave, ambiente Production, tipo Sensitive.
   3. La richiesta 427 è già unita, il 6/12 alle 21:07 (https://github.com/NicolaeRotaru/mycity/pull/427). Finché manca la chiave, i pulsanti dell'IA rispondono «servizio non configurato».
+  4. **2026-12-09 02:40 — il guasto si vede già.** Nicola ha aperto il Copilota del catalogo dal pannello di Pane Quotidiano: ha scritto «ciao» due volte e in alto a destra è uscito «Servizio AI non configurato.». Su Vercel, progetto `mycity`, `ANTHROPIC_API_KEY` ancora non c'è (letti i soli nomi delle 30 variabili). Una variabile nuova vale dalla pubblicazione successiva: se la chiave entra prima di unire la richiesta del sito numero 430 (il menu), quella pubblicazione accende anche l'IA. Altrimenti su Vercel serve «Redeploy» sull'ultima pubblicazione.
 - **Cosa cambia:** il fornaio di Pane Quotidiano, nella pagina «Nuovo prodotto», fa una foto alla focaccia e la scheda si compila da sola: nome, descrizione, categoria e caratteristiche. Lui controlla il prezzo e pubblica. Tornano anche «AI sul catalogo», la dettatura a voce e il codice a barre. Lo sfondo bianco delle foto resta spento: usa un altro servizio a pagamento, che su Vercel non c'è, e ha un interruttore suo.
 - **Se va bene:** provi tu un prodotto dalla foto dal pannello di Pane Quotidiano; se la scheda esce giusta, lo dici ai negozi alla prossima visita.
 
