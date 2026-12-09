@@ -2,31 +2,6 @@
   "_cosa_e": "La memoria lunga del sorvegliante: una riga per sessione archiviata, con le voci che sono rimaste aperte. Il battito vive fuori da git e muore con la copia; questo no.",
   "sessioni": [
     {
-      "quando": "2026-11-13T00:33:02.849Z",
-      "scatti": 115,
-      "voci": 3,
-      "per_classe": {
-        "prova-accecata": 3
-      },
-      "mai_risolte": []
-    },
-    {
-      "quando": "2026-11-13T00:34:30.975Z",
-      "scatti": 115,
-      "voci": 3,
-      "per_classe": {
-        "prova-accecata": 3
-      },
-      "mai_risolte": []
-    },
-    {
-      "quando": "2026-11-13T01:27:10.389Z",
-      "scatti": 8,
-      "voci": 0,
-      "per_classe": {},
-      "mai_risolte": []
-    },
-    {
       "quando": "2026-11-13T01:40:44.961Z",
       "scatti": 26,
       "voci": 0,
@@ -1423,7 +1398,28 @@
       "voci": 0,
       "per_classe": {},
       "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-09T03:40:42.536Z",
+      "scatti": 206,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-09T03:47:49.802Z",
+      "scatti": 208,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-09T03:56:00.172Z",
+      "scatti": 212,
+      "voci": 0,
+      "per_classe": {},
+      "mai_risolte": []
     }
   ],
-  "aggiornato": "2026-12-09T03:15:30.063Z"
+  "aggiornato": "2026-12-09T03:56:00.172Z"
 }
