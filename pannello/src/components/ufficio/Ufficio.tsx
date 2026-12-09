@@ -37,6 +37,7 @@ import { compitoCaccia, rispostaPer, type LavoroTrovato } from "@/lib/ufficio/ca
 import { CasellaLavoriTrovati, TrovatiDelSenior, useLavoriTrovati } from "./CasellaLavoriTrovati";
 import { ScrivaniaSenior } from "./ScrivaniaSenior";
 import RispostaChat from "./RispostaChat";
+import { useStrato } from "@/lib/useStrato";
 import { chiAlPosto, COL, contaStanza, DOVE_POSTO, impostaDati, inAttesa, luce, MACCHINA, MACCHINA_TESTO, NOME_ST, oraPiacenza, statoDi, statoMacchina } from "./disegno/base";
 
 const POLL_MS = 60_000; // una lettura al minuto
@@ -226,6 +227,9 @@ export default function Ufficio() {
   useEffect(() => {
     if (tab !== "chat") setChatGrande(false);
   }, [tab]);
+  // La chat ingrandita copre la pagina: sul telefono il gesto indietro la deve chiudere, come ogni riquadro a schermo
+  // intero (c3-strati-censimento). Esc la chiudeva già: chiudere due volte non fa danni.
+  useStrato("chat-ufficio-grande", chatGrande, () => setChatGrande(false));
   const [zoom, setZoom] = useState<unknown[] | null>(null);
   // Il suggerimento sul telefono («scorri di lato…») resta finché il dito non ha provato una volta.
   const [suggerimento, setSuggerimento] = useState(false);
@@ -804,7 +808,15 @@ export default function Ufficio() {
   useEffect(() => {
     if (eraGrande.current === chatGrande) return;
     eraGrande.current = chatGrande;
-    if (!chatGrande && window.matchMedia("(max-width: 899px)").matches) colonnaRef.current?.scrollIntoView({ block: "start" });
+    if (!chatGrande && window.matchMedia("(max-width: 899px)").matches) {
+      const torna = () => colonnaRef.current?.scrollIntoView({ block: "start" });
+      torna();
+      // Chiudendo, lo strato ritira la sua voce dalla cronologia (useStrato fa `history.back()` un giro dopo) e il
+      // browser rimette la pagina dov'era all'apertura: senza questo secondo passo «Riduci» tornava a metà pianta.
+      const dopo = () => requestAnimationFrame(torna);
+      window.addEventListener("popstate", dopo, { once: true });
+      setTimeout(() => window.removeEventListener("popstate", dopo), 1000);
+    }
     const lista = listaChatRef.current;
     if (!lista) return;
     const l = letturaChat.current;
