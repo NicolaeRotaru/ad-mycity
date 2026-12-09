@@ -11,12 +11,12 @@ carte: "#333, #334"
 Nicola ha scritto «devo collegare i miei account ig, fb e tt per pubblicare su di essi». Il pubblicatore automatico è il flusso di n8n che fa uscire i post da solo. Per Instagram e Facebook c'è già, e la sua chiave ha già tutti i permessi per pubblicare: deve solo ricevere la pagina e l'Instagram di MyCity. Per TikTok non esiste ancora niente, e la strada ufficiale è difficile.
 
 ## Cosa cambia per te
-Con Instagram e Facebook collegati, il carosello di un mercoledì alle 13:00 esce da solo anche se stai consegnando. Per TikTok, con la strada consigliata, all'ora giusta ti arriva su Telegram il video col testo da incollare, e pubblichi tu in circa 30 secondi.
+Per esempio: il carosello di mercoledì 16 dicembre alle 13:00 esce da solo su Instagram e Facebook. Esce anche se in quel momento stai consegnando. Per TikTok, con la strada consigliata, all'ora giusta ti arriva su Telegram il video col testo da incollare, e pubblichi tu in circa 30 secondi.
 
 ## Cosa devi fare
 **Instagram e Facebook (carta 333)**, circa dieci minuti dal computer:
 - Primo: nell'app Instagram di mycity.pc: Impostazioni, «Tipo di account e strumenti», passa ad account professionale di tipo «Azienda». Poi collegalo alla pagina Facebook «mycity».
-- Secondo: in Meta Business Suite, Impostazioni: aggiungi al portafoglio la pagina «mycity» (Account, Pagine) e l'Instagram mycity.pc (Account, Account Instagram).
+- Secondo: in Meta Business Suite, Impostazioni, aggiungi al portafoglio la pagina «mycity» dalla voce Account, Pagine. Poi aggiungi l'Instagram mycity.pc dalla voce Account, Account Instagram.
 - Terzo: sempre lì, in Utenti di sistema: apri quello che usi per Tropico Latino, premi «Assegna risorse» e dagli pagina e Instagram di MyCity col controllo completo.
 - Quarto: scrivi «ok 333».
 
