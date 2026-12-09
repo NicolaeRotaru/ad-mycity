@@ -79,6 +79,14 @@ export const ESENZIONI = {
   Glob: "elenca percorsi: sola lettura",
   ToolSearch: "carica la definizione di uno strumento: non tocca niente",
   TodoWrite: "lista di lavoro della sessione, muore con la sessione",
+  // 2026-12-09 03:16 — spostati qui da IN_ATTESA, dove la data del 7/9 era scaduta da tre mesi senza
+  // che nessuno incollasse il freno. Fanno lo stesso mestiere di TodoWrite, già esente: scrivono la
+  // lista dei passi della sessione e muoiono con lei. Non scrivono nel repo, non lanciano comandi,
+  // non toccano il mondo fuori. Un freno su di loro non fermerebbe niente di pericoloso. Se in una
+  // squadra un collega prende un passo dalla lista, quello che poi fa passa dalle guardie di sempre,
+  // come per Skill: l'esenzione vale per la riga scritta, non per il lavoro che ne segue.
+  TaskCreate: "aggiunge una riga alla lista dei passi della sessione, come TodoWrite: non scrive nel repo, non lancia comandi e muore con la sessione",
+  TaskUpdate: "cambia lo stato di una riga della lista dei passi della sessione, come TodoWrite: non scrive nel repo, non lancia comandi e muore con la sessione",
   ListMcpResourcesTool: "elenca risorse esterne: sola lettura",
   // Trovato dal cancello dello Stop il 16/8, ed è la prima cosa che questa mappa ha scoperto da sola.
   // Aprire una skill non tocca niente: carica un mansionario nel turno. Quello che poi FACCIO
@@ -190,14 +198,6 @@ export const IN_ATTESA = {
   Agent: {
     perche: "delega compiti a un collega (sub-agente) che apre/scrive file veri e lancia comandi per conto mio. La guardia pre-scrittura si sveglia su Agent (il matcher «Task» lo prende), ma non pianta l'ancora del senior perché confronta il nome con «Task» e basta: lo ripara il lotto del freno dei senior, partendo da consegne/audit/2026-10-25-freno-senior-rinviato.patch (card #119 e #212)",
     scade: "2026-11-08",
-  },
-  TaskCreate: {
-    perche: "crea righe nella lista dei task di sessione (stato locale, non scrive nel repo né tocca il mondo fuori): nessuna guardia lo vede perché non è in POTERI né nel matcher del file dei freni",
-    scade: "2026-09-07",
-  },
-  TaskUpdate: {
-    perche: "aggiorna righe nella lista dei task di sessione (stato locale, non scrive nel repo né tocca il mondo fuori): nessuna guardia lo vede perché non è in POTERI né nel matcher del file dei freni",
-    scade: "2026-09-07",
   },
   CronList: {
     perche: "legge l'elenco delle sveglie programmate in questa sessione (sola lettura, non scrive nel repo né tocca il mondo fuori): usato il 24/8 per cercare la fonte del trigger ricorrente del playbook anti-churn (card #160); nessuna guardia lo vede perché non è in POTERI né nel matcher del file dei freni",

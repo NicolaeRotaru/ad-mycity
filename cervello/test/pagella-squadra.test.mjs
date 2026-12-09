@@ -122,12 +122,15 @@ test("la pagella vede gli esiti senza trattino e l'«atteso:» coi due punti", a
   assert.equal(e.length, 2, "l'esito senza trattino non è stato letto");
   assert.equal(e[0].atteso, "3 reel passati");
   assert.equal(e[0].impatto, true);
+  const r = esitiDi("## Esiti\n- 2026-12-07 10:00 · lavoro · atteso: pronto per lunedì · reale: 3 negozi\n");
+  assert.equal(r[0].atteso, "pronto per lunedì", "l'«atteso» si è preso anche il pezzo «· reale»");
+  assert.equal(r[0].impatto, false, "il numero del «reale» è stato contato come impatto dichiarato");
 });
 
 test("l'impatto è un numero che misura: un rapporto sì, una data o un codice no", async () => {
   const { impattoDichiarato: f } = await import("../scorecard-rubrica.mjs");
-  for (const s of ["4/4 difetti chiusi", "5/5 pilastri", "zero errori", "3 negozi in più", "+12% scontrino"]) assert.equal(f(s), true, `«${s}» doveva contare`);
-  for (const s of ["PR #1234 unita", "entro il 9 dicembre", "2026-12-09T10:00 pronto", "chiudo AR-1435", "entro il 4/12 il pacchetto", "card 42 fatta"]) assert.equal(f(s), false, `«${s}» non doveva contare`);
+  for (const s of ["4/4 difetti chiusi", "5/5 pilastri", "4/12 vicini", "4/4 finding", "6/8 riparati", "10/12 completati", "5/5 ok", "zero errori", "3 negozi in più", "+12% scontrino"]) assert.equal(f(s), true, `«${s}» doveva contare`);
+  for (const s of ["PR #1234 unita", "entro il 9 dicembre", "2026-12-09T10:00 pronto", "chiudo AR-1435", "entro il 4/12 il pacchetto", "card 42 fatta", "9/12 consegnato", "17/7 (ultima prova)", "6/7 già fatto", "3/7 15:38 pronto", "v2.3 rilasciata", "node 22 aggiornato"]) assert.equal(f(s), false, `«${s}» non doveva contare`);
 });
 
 test("chi registra un esito senza numero riceve l'avviso, chi lo mette no", async () => {

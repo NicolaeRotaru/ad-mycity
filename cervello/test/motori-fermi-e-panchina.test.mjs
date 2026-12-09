@@ -34,7 +34,7 @@ function repo({ quaderni = {}, panchina = null, sala = "" }) {
   return dir;
 }
 
-test("un motore fermo da più di 30 giorni passa davanti, nell'ordine dell'organigramma", () => {
+test("un motore fermo da più di 30 giorni passa davanti agli altri motori", () => {
   // alfa capofila e attivo, beta attivo, gamma fermo da 100 giorni, delta mai usato.
   const dir = repo({ quaderni: { alfa: "2026-12-07", beta: "2026-12-01", gamma: "2026-08-31" } });
   const giorni = ["2026-12-09", "2026-12-16", "2026-12-23", "2026-12-30"];
@@ -120,13 +120,37 @@ test("con 6 senior il motore fermo non si mangia il posto della rotazione", () =
   }
 });
 
-test("il motore fermo cambia anche se nessuno scrive l'esito: ogni giorno e ogni lunedì", () => {
+test("il posto del motore fermo va al PIÙ fermo, quello col quaderno fermo da più giorni", () => {
   const dir = repo({ quaderni: { alfa: "2026-12-07", beta: "2026-08-01", gamma: "2026-08-31", delta: "2026-07-01" } });
-  const fermoDi = (g) => turnoDelGiro({ radice: dir, oggi: g, quanti: 4 }).turno.find((v) => v.motivo === "motore-fermo")?.key;
-  const giorni = new Set(giorniDal("2026-12-09", 7).map(fermoDi));
-  assert.deepEqual([...giorni].sort(), ["beta", "delta", "gamma"], "in una settimana non sono passati tutti e tre i fermi");
-  const lunedi = new Set(giorniDal("2026-12-14", 3, 7).map(fermoDi));
-  assert.equal(lunedi.size, 3, `tre lunedì di fila hanno dato ${[...lunedi].join(", ")}: lo stesso fermo si è comprato il posto`);
+  const fermo = turnoDelGiro({ radice: dir, oggi: OGGI, quanti: 4 }).turno.find((v) => v.motivo === "motore-fermo")?.key;
+  assert.equal(fermo, "delta", "delta è fermo dal 1/7, più di beta (1/8) e di gamma (31/8): il posto era suo");
+});
+
+test("con N fermi, se chi lavora scrive l'esito, ognuno è chiamato entro N lunedì, anche quando rientrano fra i fermi", () => {
+  // Secondo collaudo del 9/12: scegliendo per posizione in una lista che cambia, due fermi restavano fuori per mesi.
+  // Qui ogni lunedì il fermo chiamato lavora e scrive l'esito; alfa diventa fermo il 6/1, a turno già partito.
+  const dir = repo({ quaderni: { alfa: "2026-12-07", beta: "2026-08-01", gamma: "2026-08-31", delta: "2026-07-01" } });
+  const chiamati = [];
+  for (const lunedi of giorniDal("2026-12-14", 10, 7)) {
+    const k = turnoDelGiro({ radice: dir, oggi: lunedi, quanti: 4 }).turno.find((v) => v.motivo === "motore-fermo")?.key;
+    chiamati.push(`${lunedi} ${k || "-"}`);
+    if (k) writeFileSync(join(dir, `memoria-squadra/${k}.md`), quaderno(lunedi));
+  }
+  const primo = (chi) => chiamati.findIndex((r) => r.endsWith(` ${chi}`));
+  for (const chi of ["beta", "gamma", "delta"]) assert.ok(primo(chi) >= 0 && primo(chi) < 3, `${chi} non è stato chiamato nei primi 3 lunedì: ${chiamati.join(" · ")}`);
+  // alfa è motori[0] e ha già il posto 1 ogni giorno: il posto 2 non deve sprecarsi su di lui.
+  assert.ok(!chiamati.some((r) => r.endsWith(" alfa")), `il posto del fermo è andato ad alfa, che lavora già dal posto 1: ${chiamati.join(" · ")}`);
+  // Dopo il primo giro nessuno resta fuori più di N lunedì di fila: lo stesso nome non torna prima degli altri.
+  const nomi = chiamati.map((r) => r.split(" ")[1]).filter((n) => n !== "-");
+  for (let i = 0; i + 2 < nomi.length; i++) assert.equal(new Set(nomi.slice(i, i + 3)).size, 3, `in tre lunedì di fila è tornato lo stesso fermo: ${chiamati.join(" · ")}`);
+});
+
+test("nel giro di ogni giorno, che non scrive esiti, il fermo resta lo stesso finché non lavora; la rotazione cambia", () => {
+  const dir = repo({ quaderni: { alfa: "2026-12-07", beta: "2026-08-01", gamma: "2026-08-31", delta: "2026-07-01" } });
+  const turni = giorniDal("2026-12-09", 7).map((g) => turnoDelGiro({ radice: dir, oggi: g, quanti: 4 }).turno);
+  assert.deepEqual([...new Set(turni.map((t) => t.find((v) => v.motivo === "motore-fermo")?.key))], ["delta"]);
+  const giro = new Set(turni.map((t) => t.filter((v) => v.motivo !== "motore-fermo").map((v) => v.key).join(",")));
+  assert.ok(giro.size > 1, "in una settimana il resto del turno non è mai cambiato");
 });
 
 test("un passaggio da raccogliere passa anche dalla panchina", () => {
@@ -147,4 +171,13 @@ test("--convoca: le due forme, la chiocciola, e i nomi sbagliati detti invece ch
   assert.deepEqual(leggiConvocati(["--convoca", "marketing,@seo"], senior), { convocati: ["marketing", "seo"], sconosciuti: [] });
   assert.deepEqual(leggiConvocati(["--convoca=marketing"], senior), { convocati: ["marketing"], sconosciuti: [] });
   assert.deepEqual(leggiConvocati(["--convoca", "marketng,vendite"], senior), { convocati: ["vendite"], sconosciuti: ["marketng"] });
+});
+
+test("--quanti vale anche nella forma --quanti=4, e un valore che non è un numero ferma il programma", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const cli = (...a) => spawnSync(process.execPath, [join(radiceRepo(), "cervello/turno-senior.mjs"), ...a], { encoding: "utf8" });
+  assert.match(cli("--quanti=4").stdout, /in turno oggi \(4 di /, "--quanti=4 è stato ignorato");
+  for (const v of [["--quanti=abc"], ["--quanti=4.5"], ["--quanti", "0"], ["--quanti=-3"], ["--quanti"]]) {
+    assert.equal(cli(...v).status, 2, `«${v.join(" ")}» ha dato un turno invece di fermarsi`);
+  }
 });

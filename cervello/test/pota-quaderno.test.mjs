@@ -187,3 +187,110 @@ test("un numero sbagliato ferma il programma prima di scrivere", () => {
   }
   assert.equal(readFileSync(join(dir, "memoria-squadra/alfa.md"), "utf8"), prima, "il quaderno è stato toccato");
 });
+
+// Secondo collaudo del 9/12: la guardia anti-doppioni confrontava pezzi di testo dentro un archivio solo.
+const quadernoCon = (esiti) => ["# Quaderno di alfa", "", "## Esiti", ...esiti, "", "## Lezioni", "- resta"].join("\n") + "\n";
+const tuttiGliEsiti = (d) => {
+  const arch = join(d, "memoria-squadra/archivio");
+  const testi = [readFileSync(join(d, "memoria-squadra/alfa.md"), "utf8"), ...(existsSync(arch) ? readdirSync(arch).map((f) => readFileSync(join(arch, f), "utf8")) : [])];
+  return testi.join("\n").split("\n").filter((r) => /^- \d{4}-\d{2}-\d{2} \d{2}:\d{2} · /.test(r));
+};
+
+test("un esito che è l'inizio di uno già archiviato («lavoro 2» e «lavoro 21») non sparisce", () => {
+  const d = mkdtempSync(join(tmpdir(), "pota-prefisso-"));
+  mkdirSync(join(d, "memoria-squadra"), { recursive: true });
+  writeFileSync(join(d, "memoria-squadra/alfa.md"), quadernoCon(["- 2026-12-08 10:00 · recente", ...Array.from({ length: 25 }, (_, i) => `- 2026-10-01 10:00 · lavoro ${i}`)]));
+  potaSulDisco("alfa", { radice: d, oggi: OGGI, minimo: 21, scrivi: true, quando: `${OGGI} 10:00` });
+  potaSulDisco("alfa", { radice: d, oggi: OGGI, minimo: 2, scrivi: true, quando: `${OGGI} 11:00` });
+  const esiti = tuttiGliEsiti(d);
+  assert.equal(esiti.length, 26, `erano 26 esiti, fra quaderno e archivio ne restano ${esiti.length}`);
+  assert.ok(esiti.includes("- 2026-10-01 10:00 · lavoro 2"), "«lavoro 2» è sparito perché esiste «lavoro 21»");
+});
+
+test("un quaderno tornato com'era non doppia gli esiti in un archivio con un'altra data", () => {
+  const d = mkdtempSync(join(tmpdir(), "pota-due-archivi-"));
+  mkdirSync(join(d, "memoria-squadra"), { recursive: true });
+  const g = (i) => new Date(Date.parse(`${OGGI}T00:00:00Z`) - i * 864e5).toISOString().slice(0, 10);
+  const originale = quadernoCon(Array.from({ length: 60 }, (_, i) => `- ${g(i * 3)} 10:00 · lavoro n${i}`));
+  writeFileSync(join(d, "memoria-squadra/alfa.md"), originale);
+  potaSulDisco("alfa", { radice: d, oggi: OGGI, minimo: 20, scrivi: true, quando: `${OGGI} 10:00` });
+  // Il quaderno torna quello di prima (un merge all'indietro) e riceve 5 esiti nuovi.
+  writeFileSync(join(d, "memoria-squadra/alfa.md"), originale.replace("## Esiti\n", "## Esiti\n" + [5, 4, 3, 2, 1].map((x) => `- 2026-12-1${x} 10:00 · nuovo ${x}`).join("\n") + "\n"));
+  const r = potaSulDisco("alfa", { radice: d, oggi: "2026-12-16", minimo: 20, scrivi: true, quando: "2026-12-16 10:00" });
+  const esiti = tuttiGliEsiti(d);
+  assert.equal(esiti.length, 65, `gli esiti veri sono 65, fra quaderno e archivi se ne contano ${esiti.length}`);
+  assert.equal(new Set(esiti).size, 65, "lo stesso esito sta in due archivi");
+  assert.ok(r.giaInArchivio > 0, "il programma non ha detto che alcuni esiti erano già archiviati");
+  assert.match(readFileSync(join(d, "memoria-squadra/alfa.md"), "utf8"), /erano già in archivio/, "il rimando nel quaderno non dice dove stanno gli esiti già archiviati");
+});
+
+// Terzo collaudo del 9/12: due minori nati dalla riparazione dell'archivio, più il rimando e l'uguale.
+const nuovaCartella = (prefisso, testo) => {
+  const d = mkdtempSync(join(tmpdir(), prefisso));
+  mkdirSync(join(d, "memoria-squadra"), { recursive: true });
+  writeFileSync(join(d, "memoria-squadra/alfa.md"), testo);
+  return d;
+};
+const contaRighe = (d, re) => {
+  const arch = join(d, "memoria-squadra/archivio");
+  const testi = [readFileSync(join(d, "memoria-squadra/alfa.md"), "utf8"), ...(existsSync(arch) ? readdirSync(arch).map((f) => readFileSync(join(arch, f), "utf8")) : [])];
+  return testi.join("\n").split("\n").filter((r) => re.test(r)).length;
+};
+
+test("lo stesso esito scritto due volte resta due volte anche se la potatura cade fra i due", () => {
+  const gemello = "- 2026-11-01 10:00 · campagna di gennaio · atteso 240 pezzi → reale 240";
+  const d = nuovaCartella("pota-gemelli-", quadernoCon(["- 2026-12-08 10:00 · recente", gemello, gemello, "- 2026-10-01 10:00 · vecchio 1", "- 2026-09-01 10:00 · vecchio 2"]));
+  potaSulDisco("alfa", { radice: d, oggi: OGGI, minimo: 2, scrivi: true, quando: `${OGGI} 10:00` });
+  potaSulDisco("alfa", { radice: d, oggi: "2026-12-16", minimo: 1, scrivi: true, quando: "2026-12-16 10:00" });
+  assert.equal(contaRighe(d, /· campagna di gennaio ·/), 2, "uno dei due esiti uguali è sparito fra quaderno e archivi");
+  assert.equal(contaRighe(d, /^- \d{4}-\d{2}-\d{2} \d{2}:\d{2} · /), 5, "gli esiti erano 5");
+});
+
+test("blocchi «# ESITO» archiviati in due potature: un quaderno tornato com'era non li doppia", () => {
+  const blocchi = Array.from({ length: 30 }, (_, i) => `# ESITO — lavoro ${i} — 2026-10-01 ${String(i).padStart(2, "0").slice(-2)}:${String(i).padStart(2, "0")}\ncorpo del lavoro ${i}\n`);
+  const originale = ["# Quaderno di alfa", "", "## Esiti", ...blocchi.reverse(), "## Lezioni", "- resta"].join("\n") + "\n";
+  const d = nuovaCartella("pota-titoli-", originale);
+  potaSulDisco("alfa", { radice: d, oggi: OGGI, minimo: 25, scrivi: true, quando: `${OGGI} 10:00` });
+  potaSulDisco("alfa", { radice: d, oggi: OGGI, minimo: 20, scrivi: true, quando: `${OGGI} 11:00` });
+  writeFileSync(join(d, "memoria-squadra/alfa.md"), originale);
+  potaSulDisco("alfa", { radice: d, oggi: OGGI, minimo: 20, scrivi: true, quando: `${OGGI} 12:00` });
+  assert.equal(contaRighe(d, /^# ESITO — /), 30, "i blocchi erano 30: il commento della potatura ne ha fatto riscrivere uno");
+});
+
+test("se tutti gli esiti che vanno erano già in archivio, il rimando punta a un archivio che esiste", () => {
+  const g = (i) => new Date(Date.parse(`${OGGI}T00:00:00Z`) - (40 + i) * 864e5).toISOString().slice(0, 10);
+  const originale = quadernoCon(Array.from({ length: 30 }, (_, i) => `- ${g(i)} 10:00 · lavoro n${i}`));
+  const d = nuovaCartella("pota-rimando-", originale);
+  potaSulDisco("alfa", { radice: d, oggi: OGGI, minimo: 10, scrivi: true, quando: `${OGGI} 10:00` });
+  writeFileSync(join(d, "memoria-squadra/alfa.md"), originale);
+  potaSulDisco("alfa", { radice: d, oggi: OGGI, minimo: 15, scrivi: true, quando: `${OGGI} 11:00` });
+  const archivi = readdirSync(join(d, "memoria-squadra/archivio"));
+  assert.equal(archivi.length, 1, `è nato un archivio senza esiti nuovi: ${archivi.join(", ")}`);
+  const rimandi = readFileSync(join(d, "memoria-squadra/alfa.md"), "utf8").split("\n").filter((r) => r.startsWith(SEGNO_RIMANDO));
+  for (const r of rimandi) for (const [, f] of r.matchAll(/memoria-squadra\/archivio\/([^`\s]+\.md)/g)) assert.ok(archivi.includes(f), `il rimando punta a ${f}, che non esiste`);
+});
+
+test("--minimo=50 vale come --minimo 50, e --minimo=abc ferma il programma", () => {
+  const cli = (...a) => spawnSync(process.execPath, [join(radiceRepo(), "cervello/pota-quaderno.mjs"), "tech", ...a], { encoding: "utf8" });
+  assert.equal(cli("--minimo=50").stdout, cli("--minimo", "50").stdout, "la forma con l'uguale dà un piano diverso");
+  assert.equal(cli("--minimo=abc", "--scrivi").status, 2);
+});
+
+test("la guardia conta le copie, guarda l'esito intero e non le righe vuote in fondo", () => {
+  const d = nuovaCartella("pota-chiave-", "x");
+  mkdirSync(join(d, "memoria-squadra/archivio"), { recursive: true });
+  // Nell'archivio c'è già: l'esito «uno» con il dettaglio A, e una copia sola di «doppio».
+  writeFileSync(join(d, "memoria-squadra/archivio/alfa-fino-al-2026-10-02.md"),
+    "---\ntipo: archivio-quaderno\nesiti: 2\n---\n\n# 📦 Storia del quaderno di alfa, fino al 2026-10-02\n> spostata\n- 2026-10-01 10:00 · uno\n  dettaglio A\n- 2026-10-02 10:00 · doppio\n");
+  writeFileSync(join(d, "memoria-squadra/alfa.md"), quadernoCon([
+    "- 2026-12-08 10:00 · recente",
+    "- 2026-10-01 10:00 · uno", "  dettaglio B",     // stessa prima riga, esito diverso: va scritto (sta prima apposta)
+    "- 2026-10-01 10:00 · uno", "  dettaglio A", "", // lo stesso esito, con una riga vuota in fondo: è già archiviato
+    "- 2026-10-02 10:00 · doppio", "- 2026-10-02 10:00 · doppio", // due copie, una sola in archivio: una va scritta
+  ]));
+  potaSulDisco("alfa", { radice: d, oggi: OGGI, minimo: 1, scrivi: true, quando: `${OGGI} 10:00` });
+  assert.equal(contaRighe(d, /^  dettaglio A$/), 1, "l'esito già archiviato è stato riscritto: le righe vuote in fondo contano");
+  assert.equal(contaRighe(d, /^  dettaglio B$/), 1, "un esito con la stessa prima riga ma diverso è sparito");
+  // Due copie nel quaderno e una in archivio: una delle due è quella già archiviata, l'altra si scrive. Totale 2.
+  assert.equal(contaRighe(d, /· doppio$/), 2, "le copie non tornano: la guardia deve contare una copia per ogni copia archiviata");
+});

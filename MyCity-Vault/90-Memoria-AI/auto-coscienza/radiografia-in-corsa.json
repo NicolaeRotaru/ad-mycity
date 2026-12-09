@@ -1,134 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 04:41",
+  "aggiornato": "2026-12-09 04:53",
   "scansioni": [
-    {
-      "quando": "2026-10-28 11:17",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "La frase della zona vive in quattro posti (cassa, Spedizioni, rifiuto, tendina della posizione) piu' FAQ e «Vicino a te»: le tiene allineate solo una prova",
-        "Se manca la posizione del negozio o dell'indirizzo, il confine dei 10 km non scatta: l'ordine passa a qualunque distanza",
-        "Chi abita appena oltre i 10 km, come a Podenzano o Rottofreno, scopre di essere fuori zona solo premendo «Ordina»: carrello e cassa non lo avvisano prima"
-      ],
-      "nota": "",
-      "file": {
-        "lib/constants.ts": "4916d0ed0c20",
-        "lib/ordini/zona-di-consegna.ts": "cb0275b759d8"
-      }
-    },
-    {
-      "quando": "2026-10-28 22:18",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 7,
-      "schede": [
-        "Se il negoziante cambia la scorta mentre arrivano ordini, il suo numero cancella le vendite e nessuno lo avvisa",
-        "Dall'amministrazione, salvare un prodotto con taglie o varianti rimette in vetrina i pezzi venduti mentre la scheda era aperta",
-        "La regola «la scorta è cambiata?» esiste in due copie diverse, e il modulo che si dice «solo server» lo usa il browser del negoziante",
-        "Il conteggio dei rinnovi di sessione arrivati tardi può restare a zero in produzione",
-        "Il tetto di 10 secondi è diventato quello di serie per tutte le chiamate, e la scelta fra 3 e 10 secondi sta fuori dal modulo provabile",
-        "Se la lettura del profilo non riesce, il portiere manda il negoziante alla home e il catalogo lo rimanda al pannello: gira in tondo finché il database è lento",
-        "L'indirizzo della pagina d'attesa del negozio e il tipo dei ruoli esistono in più copie"
-      ],
-      "nota": "",
-      "file": {
-        "lib/auth/cookie-di-sessione.ts": "afea0afd2ca0",
-        "lib/auth/decisione-portiere.ts": "ba4c066aa887",
-        "lib/products/persistVariantsServer.ts": "92a9ba3792a5",
-        "lib/products/schema.ts": "b58e234bb60e"
-      }
-    },
-    {
-      "quando": "2026-10-28 22:18",
-      "casa": "marketplace",
-      "dimensione": "sicurezza-auth",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "Il conteggio dei rinnovi di sessione arrivati tardi può restare a zero in produzione",
-        "La moderazione non guarda da che stato si parte: «Riattiva» approva anche chi non è mai stato approvato o è appena stato respinto, e «Sospendi» su un respinto ferma la scadenza dei documenti"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/admin/users/[id]/moderate/route.ts": "69b7d33a2f04",
-        "middleware.ts": "39f139143e33"
-      }
-    },
-    {
-      "quando": "2026-10-28 22:18",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 6,
-      "schede": [
-        "Se riapri «Modifica prodotto» entro 5 minuti, il modulo mostra e risalva lo stato e il prezzo vecchi: un prodotto segnato «Esaurito» dall'elenco torna in vendita",
-        "Se la lettura delle varianti non riesce, il modulo si apre senza taglie e il salvataggio le cancella tutte",
-        "Se il negoziante cambia la scorta mentre arrivano ordini, il suo numero cancella le vendite e nessuno lo avvisa",
-        "Dopo la richiesta, «Continua a comprare» porta il negozio alla schermata d'attesa invece che al catalogo",
-        "«Modifica richiesta» porta a una pagina dove la richiesta non si può modificare",
-        "Senza rete, il negozio che ha già mandato la richiesta legge «non ci è ancora arrivata», e la prova della dashboard non se ne può accorgere"
-      ],
-      "nota": "",
-      "file": {
-        "app/sell/page.tsx": "974e6a483e72",
-        "app/seller/layout.tsx": "1516f41c793f",
-        "app/seller/products/[id]/edit/page.tsx": "131de44d08f2",
-        "components/seller/ProductForm.tsx": "f2719d81a836"
-      }
-    },
-    {
-      "quando": "2026-10-29 14:47",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "Dopo certi errori del server il sito dimentica che l'ordine in contanti era già partito, e chi ritocca «Ordina» ne crea un secondo",
-        "Ordine arrivato solo in parte: al cliente si dice «ti aiutiamo noi», ma nessuno viene avvisato",
-        "La riga finale della chiave risulta scritta anche quando non tocca nessuna riga: l allarme «prova del tentativo non scritta» non scatta",
-        "Sulla chiave abbandonata la cassa dice «Ordine effettuato!» anche se l ordine ritrovato è già annullato dal negozio"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/orders/cod/route.ts": "96a5e7e05b9c"
-      }
-    },
-    {
-      "quando": "2026-10-29 14:47",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "Dopo certi errori del server il sito dimentica che l'ordine in contanti era già partito, e chi ritocca «Ordina» ne crea un secondo",
-        "Se il database salva l ordine ma la risposta torna con un errore, la cassa lo tratta come mai nato: rimette la merce, ridà il credito, butta la chiave, e il tocco dopo crea un secondo ordine",
-        "Il segnale «tieni la chiave» ora vuol dire quattro cose diverse, e la regola nel file racconta ancora che vale solo per l invio gemello"
-      ],
-      "nota": "",
-      "file": {
-        "lib/auth/cookie-di-sessione.ts": "afea0afd2ca0",
-        "lib/auth/decisione-portiere.ts": "ba4c066aa887",
-        "lib/ordini/chiave-dopo-l-errore.ts": "abd649fbd9f9",
-        "lib/products/persistVariantsServer.ts": "92a9ba3792a5",
-        "lib/products/schema.ts": "b58e234bb60e"
-      }
-    },
     {
       "quando": "2026-10-29 14:47",
       "casa": "marketplace",
@@ -7069,6 +6942,34 @@
       }
     },
     {
+      "quando": "2026-12-09 03:17",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/mappa-copertura.mjs": "1ff4744f0310"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:20",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/mappa-copertura.mjs": "ce4932a5c976"
+      }
+    },
+    {
       "quando": "2026-12-09 03:24",
       "casa": "macchina",
       "dimensione": "cadenza-esecuzione",
@@ -7552,6 +7453,90 @@
       }
     },
     {
+      "quando": "2026-12-09 04:21",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "ce5c12f06b2f",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "07f6fae963ef",
+        "cervello/permessi-elenco.mjs": "2f3b75afa42b",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "9c5dc2bd6823",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "b2725d522858",
+        "cervello/turno-senior.mjs": "d8c2becbdd65",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:26",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "ce5c12f06b2f",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "07f6fae963ef",
+        "cervello/permessi-elenco.mjs": "dfe639fb9d08",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "9c5dc2bd6823",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "b2725d522858",
+        "cervello/turno-senior.mjs": "dcb273af0af2",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:39",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "0f6c28ca120b",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "07f6fae963ef",
+        "cervello/permessi-elenco.mjs": "dfe639fb9d08",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "9c5dc2bd6823",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "b2725d522858",
+        "cervello/turno-senior.mjs": "dcb273af0af2",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
+      }
+    },
+    {
       "quando": "2026-12-09 04:41",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
@@ -7576,6 +7561,34 @@
         "cervello/scorecard-rubrica.mjs": "f66f2e3f0b11",
         "cervello/turno-senior.mjs": "0ce5ec3c203a",
         "cervello/utilizzo-senior.mjs": "f0e048a27752"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:53",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "46aadcf2083d",
+        "cervello/censimento-guardiani.mjs": "44d6ee1920c7",
+        "cervello/censimento-macchina.mjs": "0f6c28ca120b",
+        "cervello/chiusura-loop.mjs": "214b56203aa4",
+        "cervello/mappa-azienda.mjs": "21f31451f821",
+        "cervello/pagella-squadra.mjs": "975eca0e084e",
+        "cervello/permessi-elenco.mjs": "dfe639fb9d08",
+        "cervello/porta-senior.mjs": "588c8a6d8959",
+        "cervello/pota-quaderno.mjs": "c146e5dfc6fb",
+        "cervello/prompt-senior.mjs": "75e1f7385a2f",
+        "cervello/quadro.mjs": "cbc663d17b64",
+        "cervello/salute.mjs": "1f07e2fefd18",
+        "cervello/scorecard-rubrica.mjs": "70d98e0f2497",
+        "cervello/turno-senior.mjs": "8e3a5d74a541",
+        "cervello/utilizzo-senior.mjs": "459321aa13f1"
       }
     }
   ]
