@@ -100,7 +100,7 @@ Alla sessione che coordina ho scritto che avevo avvisato la sessione «Analisi e
 2. **Apri la rete dell'ambiente «Compiti dell'Ufficio (n8n)».** In claude.ai/code, impostazioni dell'ambiente, accesso alla rete. Aggiungi questi indirizzi: www.mycity-marketplace.com, mycity-marketplace.com, mycity-phi.vercel.app, clmpyfvpvfjgeviworth.supabase.co. Spunta «Allow package managers». Guida: https://code.claude.com/docs/en/cloud-environments#network-access
 3. **Unisci le due PR** (repository ad-mycity e N8N). Dopo l'unione della PR N8N il flusso 28 va ripubblicato su n8n: lo faccio io al tuo «ok».
 4. **Rosso, consigliato prima del passo 1: metti in sola lettura il connettore del database della routine,** se la sua pagina lo permette.
-5. **Rosso, consigliato: sposta la chiave del database del sito fuori dalle prove dei rami.** Oggi ogni push su un ramo claude/ del codice del sito fa partire prove che ricevono l'indirizzo del database. Lo prepara il senior delle infrastrutture al tuo via.
+5. **Rosso, consigliato: togli la chiave del database dalle prove dei rami.** Oggi ogni push su un ramo claude/ del codice del sito fa partire delle prove. Quelle prove ricevono l'indirizzo del database. Lo prepara il senior delle infrastrutture al tuo via.
 
 ## Dettagli tecnici
 - Pannello: `pannello/src/lib/ufficio/via-ad.ts` (MAX_RISPOSTA 50.000, MAX_AVVISI, notaTaglio), `pannello/src/lib/ufficio/chat.ts` (RISPOSTA_ULTIMA 12.000, RISPOSTA_VECCHIA 1.500, TETTO_RICORDO 20.000).
