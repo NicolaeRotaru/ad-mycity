@@ -361,6 +361,12 @@ test("una riga PRESO scritta male sta sulla scrivania di chi l'ha scritta, e va 
   // Una promessa scaduta viene ancora prima.
   const tardi = caccia([a.riga, b.riga, prendi(b.id, "2026-12-05")], [male]);
   assert.match(scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: quadernoFresco, caccia: tardi, adesso }).primaCosa, /^Prima la promessa scaduta/);
+  // Scritta dal tech per un lavoro del seo: va sulla scrivania del tech, che la deve riscrivere, non su quella del seo.
+  const delTech: CompitoMinimo = { ...male, id: "k5", risposta: `PRESO: @tech · ${a.id} entro 2027-03-01 · lo rifaccio io` };
+  const ct = caccia([a.riga], [delTech]);
+  assert.equal(ct.lavori[0].promessaNonValida?.chi, "tech");
+  assert.deepEqual(scrivaniaDi({ senior: "tech", okr: okrSeo, quaderno: quadernoFresco, caccia: ct, adesso }).nonValide.map((l) => l.id), [a.id]);
+  assert.deepEqual(scrivaniaDi({ senior: "seo", okr: okrSeo, quaderno: quadernoFresco, caccia: ct, adesso }).nonValide, []);
   // Una riga giusta scritta dopo la sistema.
   const giusta: CompitoMinimo = { ...male, id: "k4", creato: "2026-12-08T11:00:00Z", aggiornato: "2026-12-08T11:30:00Z", risposta: `PRESO: @seo · ${a.id} entro 2026-12-30 · rifaccio tutto` };
   const ok = caccia([a.riga], [male, giusta]).lavori[0];

@@ -113,3 +113,9 @@ test("la Carta: cartella vuota o assente non è un verde, un mansionario senza l
   assert.equal(ok.codice, 0, ok.errore + ok.fuori);
   assert.match(ok.fuori, /1 mansionari su 1/);
 });
+
+test("le Carte vere hanno la riga della caccia com'è scritta oggi nel programma: se cambia, vanno riscritte", () => {
+  const r = lancia(CARTA, []);
+  assert.equal(r.codice, 0, `lancia «node cervello/carta-caccia.mjs --scrivi»: ${r.fuori.slice(0, 300)}${r.errore.slice(0, 300)}`);
+  assert.match(r.fuori, /^✅ (\d+) mansionari su \1 hanno la caccia/m);
+});
