@@ -19,7 +19,7 @@ Chi riprende parte da qui, non dalla chat.
   - Scrittore 8: compliance-dsa tutela-consumatori sicurezza-prodotti etichettatura-alimentare ai-act diritti-e-liberatorie
   - Scrittore 9: claim-pubblicitari controllo-gestione abbonamenti-incassi finops-costi-tech espansione-citta rete-vendita-esterna
   - Scrittore 10: anagrafe-attivita geomarketing statistico processi-lean avvocato-del-diavolo release-manager
-  - Scrittore 11: dba-postgres pentester qualita-catalogo operatore-automazioni custode-memoria
+  - Scrittore 11: dba-postgres pentester qualita-schede operatore-automazioni custode-memoria
   - Se uno scrittore si perde, rilancialo (agente prompt-engineer, in background) col prompt: «Sei uno degli 11 scrittori dei senior
     nuovi di MyCity… scrivere scheda mestiere e kit di questi N senior: … Segui alla lettera il brief: consegne/audit/2026-12-09-senior-200/brief-scrittori.md».
     Fa fede chi ha corpo e kit su disco.

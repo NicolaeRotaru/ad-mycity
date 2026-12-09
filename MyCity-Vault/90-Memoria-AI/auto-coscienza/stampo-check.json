@@ -1,28 +1,28 @@
 {
   "_cosa_e": "Guardiano stampo senior: legge il CONTENUTO di mansionario, kit e quaderno di ogni agente e lo confronta col debito dichiarato in cervello/stampo-baseline.json.",
   "_cosa_NON_prova": "Non prova che un kit sia BUONO né che un ESITO sia vero: misura spessore relativo, fotocopie, struttura e presenza di righe ESITO datate. Un kit lungo e originale può essere sbagliato, e una riga ESITO può contenere un numero inventato — quella parte la giudicano il direttore-creativo e la calibrazione, non questo controllo.",
-  "aggiornato": "2026-12-09 03:00",
+  "aggiornato": "2026-12-09 03:14",
   "origine": "cloud",
-  "copertura": 159,
+  "copertura": 200,
   "scritto_da": "stampo-check.mjs",
-  "totale_agenti": 159,
-  "soglia_sottile_byte": 6511,
+  "totale_agenti": 200,
+  "soglia_sottile_byte": 6053,
   "quaderni": {
-    "vivi": 68,
+    "vivi": 109,
     "vuoti": 63,
     "fermi": 28,
     "assenti": 0
   },
   "con_difetti": 106,
-  "senza_difetti": 53,
+  "senza_difetti": 94,
   "per_tipo": {
     "loop_senza_varianti": 82,
     "quaderno_vuoto": 63,
     "quaderno_fermo": 28,
     "kit_fotocopia": 10,
     "kit_struttura_rotta": 9,
-    "kit_sottile": 9,
     "galleria_senza_perche": 4,
+    "kit_sottile": 8,
     "modelli_mentali_poveri": 1
   },
   "_come_si_leggono_i_nuovi": "AR-472 — `nuovi_rispetto_al_debito` è la somma: tutto ciò che non era nel debito dichiarato. Non è il verdetto. Il verdetto sono le `regressioni` (qualcuno ha peggiorato il suo pezzo: righe di esito sparite, kit rimpicciolito → il guardiano esce 1) separate dagli `invecchiati` (il pezzo è intatto, si è mosso il metro attorno: i 30 giorni del calendario, la mediana del parco → si contano e non bloccano). Chi conta la lista intera per decidere legge 12 difetti nuovi dove non c'è nessun autore.",
@@ -290,6 +290,10 @@
       "difetto": "kit_sottile"
     },
     {
+      "nome": "business-plan-bancabile",
+      "difetto": "kit_sottile"
+    },
+    {
       "nome": "computer-vision",
       "difetto": "quaderno_vuoto"
     },
@@ -321,6 +325,12 @@
   "azioni_dei_guariti": [
     {
       "nome": "avvocato-civile",
+      "difetto": "kit_sottile",
+      "azione": "togli",
+      "testo": ""
+    },
+    {
+      "nome": "business-plan-bancabile",
       "difetto": "kit_sottile",
       "azione": "togli",
       "testo": ""
@@ -368,103 +378,6 @@
       "testo": "e scrivi in ultimo_esito \"scadenzario\": \"2026-11-16\""
     }
   ],
-  "baseline_cieca": [
-    {
-      "nome": "attribuzione-marketing",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "brand-fondatore",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "brand-identity",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "community-manager",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "comunicazione-crisi",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "conversational-design",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "copywriter-campagne",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "correttore-bozze",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "custode-accessi",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "elenchi-online",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "eventi-attivazioni",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "fotografo-sul-posto",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "illustratore",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "media-locali",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "motion-designer",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "naming-marchi",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "prestampa-tipografia",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "prodotto-servizi",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "social-analytics",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "sponsorizzazioni-locali",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "storyteller-botteghe",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "traffic-manager",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "visual-merchandiser",
-      "ultimo_oggi": "2026-12-09"
-    },
-    {
-      "nome": "whatsapp-business",
-      "ultimo_oggi": "2026-12-09"
-    }
-  ],
+  "baseline_cieca": [],
   "baseline_letta": true
 }

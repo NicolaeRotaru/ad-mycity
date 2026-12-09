@@ -106,7 +106,7 @@ con gli allergeni controllati. I prezzi li proponi; li decide il titolare.
   `onboarding.6-ristoranti-tattici`, `negozi.prima-ondata`, `prodotto.non-costruire`, `pricing.commissione`,
   `pricing.abbonamento`, `sdg.lessico`)
 - la cartella del cliente `consegne/clienti/<attività>/` (scheda, foto, sito già fatto)
-- nel repository del sito (NicolaeRotaru/mycity), `lib/agenzia/offerta-su-misura.ts`: il menù è una delle funzioni del sito
+- nel repository del sito (NicolaeRotaru/mycity), lib/agenzia/offerta-su-misura.ts: il menù è una delle funzioni del sito
   del cliente; lo cambia @frontend-dev
 
 ## Regole

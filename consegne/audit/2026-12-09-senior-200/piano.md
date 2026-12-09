@@ -32,7 +32,7 @@ quaderno con l'esito di nascita · riga in ORGANIGRAMMA e in AGENTI · riga KPI 
 6. Conformità UE del marketplace (capofila compliance-dsa): compliance-dsa · tutela-consumatori · sicurezza-prodotti · etichettatura-alimentare · ai-act · diritti-e-liberatorie · claim-pubblicitari
 7. Conti dei servizi e costi (capofila controllo-gestione): controllo-gestione · abbonamenti-incassi · finops-costi-tech
 8. Crescita e metodo (capofila espansione-citta): espansione-citta · rete-vendita-esterna · anagrafe-attivita · geomarketing · statistico · processi-lean · avvocato-del-diavolo
-9. Tecnica e macchina (capofila release-manager): release-manager · dba-postgres · pentester · qualita-catalogo · operatore-automazioni · custode-memoria
+9. Tecnica e macchina (capofila release-manager): release-manager · dba-postgres · pentester · qualita-schede · operatore-automazioni · custode-memoria
 
 Scartati perché il mandato ha già un padrone: referral dei cittadini (crm-lifecycle), associazioni di categoria
 (relazioni-istituzionali), DAC7 (fiscalista-iva-ecommerce), deliverability email (crm-lifecycle), Core Web Vitals (frontend-dev).

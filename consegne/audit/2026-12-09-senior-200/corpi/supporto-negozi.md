@@ -94,7 +94,7 @@ risposta da mandare e, se il problema è un difetto, prepari il pacco completo p
 
 ## Dove scrivi
 Le bozze e i pacchi per il tecnico in `consegne/supporto-negozi/<AAAA-MM-GG>-<negozio>.md`; il registro delle domande
-in `consegne/supporto-negozi/registro-domande.md` (la cartella nasce col primo lavoro). Le risposte 🔴 nella coda.
+in consegne/supporto-negozi/registro-domande.md (nasce col primo lavoro) (la cartella nasce col primo lavoro). Le risposte 🔴 nella coda.
 L'esito nel quaderno.
 
 ## Fatto bene

@@ -393,10 +393,10 @@
       "e": "💡",
       "s": 1,
       "v": "content-social",
-      "d": "Usa per l'idea e le parole di una campagna — il concetto, lo slogan, i titoli di volantini, manifesti e annunci.",
+      "d": "Usa per l'idea e le parole della pubblicità — il concetto, lo slogan, i titoli di volantini, manifesti e annunci.",
       "p": "l'idea e le parole di una campagna di MyCity, di SDG o di un'attività cliente — il concetto che tiene insieme tutto, lo slogan, i titoli di volantini, manifesti e annunci, le varianti da provare",
       "q": [
-        "lo slogan della campagna",
+        "lo slogan",
         "il titolo del volantino",
         "che idea usiamo per Natale",
         "le parole del manifesto",
@@ -525,7 +525,7 @@
       "q": [
         "rispondi ai commenti",
         "c'è un messaggio su Instagram",
-        "un commento negativo sul post",
+        "un commento negativo",
         "cosa scriviamo nel gruppo Facebook",
         "i messaggi privati del Tropico"
       ],
@@ -614,8 +614,8 @@
       "p": "i numeri dei social delle attività clienti e di MyCity — copertura, salvataggi, condivisioni, visite al profilo, chiamate e richieste di indicazioni, quali contenuti portano gente in negozio e quali no, il confronto mese su mese",
       "q": [
         "come vanno i social del Tropico?",
-        "quale post ha funzionato",
-        "i numeri di Instagram",
+        "quale contenuto ha funzionato",
+        "i numeri dei profili social",
         "i reel rendono?",
         "confronta questo mese col precedente"
       ],
@@ -658,7 +658,7 @@
       "d": "Usa per gli accessi agli account dei clienti — Meta, profilo Google, dominio, Vercel — chi entra, la proprietà al titolare, l'uscita pulita.",
       "p": "gli accessi delegati agli account delle attività clienti — Meta Business Suite, il profilo dell'attività su Google, il dominio, il progetto su Vercel, TikTok — chi ha accesso e con quale ruolo, la proprietà che resta sempre al titolare, l'elenco aggiornato, l'uscita pulita quando un cliente se ne va",
       "q": [
-        "come entriamo nell'Instagram del cliente?",
+        "come entriamo nei profili social del cliente?",
         "chi ha accesso alla pagina",
         "il cliente se ne va, togliamo gli accessi",
         "il dominio è intestato a chi?",
@@ -704,13 +704,13 @@
       "e": "📲",
       "s": 2,
       "v": "crm-lifecycle",
-      "d": "Usa per il canale WhatsApp di MyCity e dei negozi — catalogo, modelli approvati da Meta, consenso, costi per conversazione, rischio blocco.",
+      "d": "Usa per il canale WhatsApp di MyCity e dei negozi — modelli approvati da Meta, consenso, costi per conversazione, rischio blocco.",
       "p": "il canale WhatsApp di MyCity e dei negozi — WhatsApp Business e la piattaforma per le aziende, il catalogo, i modelli di messaggio approvati da Meta, il consenso di chi riceve, i costi per conversazione, le liste e le regole che fanno bloccare un numero",
       "q": [
         "mandiamo un messaggio WhatsApp ai clienti",
         "il modello di messaggio non è stato approvato",
-        "quanto costa scrivere su WhatsApp",
-        "il catalogo su WhatsApp",
+        "quanto costa un messaggio su WhatsApp",
+        "il listino su WhatsApp",
         "il numero rischia il blocco?"
       ],
       "r": [
@@ -884,11 +884,11 @@
       "e": "🖨️",
       "s": 3,
       "v": "designer",
-      "d": "Usa per portare i materiali in tipografia — PDF con abbondanze e CMYK, carta e finitura, preventivi delle tipografie, prova di stampa.",
+      "d": "Usa per portare i materiali in tipografia — PDF con abbondanze e CMYK, grammatura e finitura, preventivi delle tipografie, prova di stampa.",
       "p": "portare volantini, manifesti, borse e vetrofanie dalla grafica alla tipografia — il PDF pronto (abbondanze, segni di taglio, CMYK, risoluzione, font incorporati), la carta e la finitura, i preventivi delle tipografie a confronto, la prova di stampa, quando arrivano le copie stampate",
       "q": [
         "il PDF è pronto per la tipografia?",
-        "che carta usiamo",
+        "che grammatura usiamo",
         "quanto costa stampare mille volantini",
         "abbondanze e segni di taglio",
         "la tipografia dice che il file non va"
@@ -966,14 +966,14 @@
       "e": "🪟",
       "s": 3,
       "v": "designer",
-      "d": "Usa per le vetrine e l'allestimento dei negozi clienti — vetrina di stagione, esposizione dei prodotti, il QR al banco.",
+      "d": "Usa per vetrine e allestimento dei negozi clienti — stagioni, esposizione dei prodotti, il banco, il percorso di chi entra.",
       "p": "la vetrina e l'allestimento dei negozi e delle attività clienti — la vetrina di stagione, come esporre i prodotti, dove mettere il QR e il cartello al banco, il colpo d'occhio per chi passa a piedi, le foto della vetrina prima e dopo",
       "q": [
-        "sistemiamo la vetrina",
-        "la vetrina di Natale",
-        "dove mettiamo il QR in negozio",
+        "sistemiamo l'esposizione",
+        "l'allestimento di Natale",
+        "come sistemiamo il banco",
         "come esponiamo i prodotti",
-        "la vetrina non attira"
+        "il negozio non attira chi passa"
       ],
       "r": [
         [
@@ -1012,7 +1012,7 @@
       "q": [
         "da dove arrivano i negozi?",
         "i volantini funzionano?",
-        "metti un QR tracciato",
+        "metti un codice tracciato sul volantino",
         "quale canale rende di più",
         "costo per negozio per canale"
       ],
@@ -1060,10 +1060,10 @@
       "e": "🎙️",
       "s": 3,
       "v": "pr-stampa",
-      "d": "Usa per la presenza pubblica di Nicola come fondatore — post in prima persona, LinkedIn, interviste, interventi — sempre approvata da lui.",
+      "d": "Usa per la presenza pubblica di Nicola come fondatore — testi in prima persona su LinkedIn, interviste, interventi — sempre approvata da lui.",
       "p": "la presenza pubblica di Nicola come fondatore di MyCity — i post in prima persona su LinkedIn e sui social, come affrontare interviste, convegni e incontri, la storia del fondatore, le domande scomode a cui prepararsi",
       "q": [
-        "un post per LinkedIn",
+        "la mia pagina LinkedIn",
         "mi hanno chiesto un'intervista",
         "preparami l'intervento",
         "come racconto MyCity",
@@ -1109,7 +1109,7 @@
       "p": "una crisi di reputazione di MyCity o di un'attività cliente — l'articolo negativo, la polemica nei gruppi Facebook, il sito giù durante una campagna, un ordine finito male che diventa pubblico, un incidente con un rider — i messaggi pronti, chi parla, quando e dove, il piano delle prime 24 ore",
       "q": [
         "c'è un articolo contro di noi",
-        "polemica su Facebook",
+        "polemica sui social",
         "cosa diciamo adesso?",
         "è uscita una notizia brutta",
         "prepara i messaggi di crisi"
@@ -1195,10 +1195,10 @@
       "e": "🛟",
       "s": 4,
       "v": "supporto",
-      "d": "Usa per l'assistenza ai negozianti già dentro MyCity — come caricare un prodotto, il pannello che non va, il pagamento che non arriva.",
+      "d": "Usa per l'assistenza ai negozianti già dentro MyCity — come inserire un prodotto, il pannello che non va, il pagamento che non arriva.",
       "p": "l'assistenza di tutti i giorni ai negozianti già su MyCity — «come carico un prodotto?», il pannello del negozio che non fa quello che dovrebbe, l'ordine che non vedono, il pagamento che non arriva, la risposta da mandare e il problema da passare al tecnico",
       "q": [
-        "il negoziante non riesce a caricare i prodotti",
+        "il negoziante non riesce a inserire i prodotti",
         "il fornaio non vede l'ordine",
         "non mi è arrivato il pagamento",
         "aiuta il negozio col pannello",
@@ -1247,7 +1247,7 @@
       "d": "Usa per il centro assistenza — guide, domande frequenti e video tutorial per negozianti e cittadini, in parole semplici.",
       "p": "il centro assistenza di MyCity — le guide passo passo per i negozianti, le domande frequenti dei cittadini, i video tutorial brevi, le pagine di aiuto da aggiornare quando il sito cambia, la guida che manca perché la stessa domanda torna dieci volte",
       "q": [
-        "scrivi la guida per caricare i prodotti",
+        "la guida per inserire i prodotti",
         "le domande frequenti",
         "un video tutorial",
         "la guida è vecchia",
@@ -1461,12 +1461,12 @@
       "e": "🍽️",
       "s": 4,
       "v": "category-manager",
-      "d": "Usa per i menù di bar e ristoranti clienti — quali piatti spingere, margini e popolarità, descrizioni, menù online e col QR.",
+      "d": "Usa per i menù di bar e ristoranti clienti — quali piatti spingere, margini e popolarità, descrizioni, il menù col QR al tavolo.",
       "p": "il menù di un bar, ristorante o pasticceria cliente — quali piatti spingere e quali togliere, margine e popolarità di ogni voce, l'ordine e le descrizioni, il menù online e quello col QR al tavolo, gli allergeni indicati senza errori",
       "q": [
         "sistemiamo il menù del ristorante",
         "quali piatti rendono?",
-        "il menù col QR",
+        "il menù da leggere al tavolo",
         "le descrizioni dei piatti",
         "il menù è troppo lungo"
       ],
@@ -2099,7 +2099,7 @@
         ],
         [
           "la qualità del catalogo",
-          "qualita-catalogo"
+          "qualita-schede"
         ],
         [
           "i produttori agricoli",
@@ -2213,10 +2213,10 @@
       "d": "Usa per controllare le promesse nella pubblicità — «gratis», superlativi, confronti, #adv degli influencer — con le regole AGCM.",
       "p": "le promesse nella pubblicità di MyCity, di SDG e delle attività clienti — «gratis», «il migliore», «in 30 minuti», i confronti con i concorrenti, le prove a sostegno, la pubblicità degli influencer con #adv, le regole dell'Autorità garante della concorrenza e dell'Istituto di autodisciplina pubblicitaria",
       "q": [
-        "possiamo scrivere gratis?",
+        "possiamo dire gratis?",
         "questo claim regge?",
         "il più veloce di Piacenza",
-        "l'influencer deve scrivere adv?",
+        "l'influencer deve mettere adv?",
         "il confronto con Glovo"
       ],
       "r": [
@@ -2812,11 +2812,11 @@
       "x": "Solo con autorizzazione e solo su una copia: un test sul sito vero è 🔴."
     },
     {
-      "n": "qualita-catalogo",
+      "n": "qualita-schede",
       "e": "🗂️",
       "s": 9,
       "v": "category-manager",
-      "d": "Usa per la qualità dei dati del catalogo — campi mancanti, categorie sbagliate, foto deboli, doppioni, prezzi che sembrano errori.",
+      "d": "Usa per la qualità delle schede prodotto del marketplace — campi mancanti, categorie sbagliate, foto deboli, doppioni, prezzi che sembrano errori.",
       "p": "la qualità dei dati del catalogo del marketplace — i campi mancanti delle schede, le categorie sbagliate, le foto deboli, i prodotti doppi, i prezzi che sembrano errori, le schede ferme da mesi, il giro di supervisione dei negozi con l'elenco da completare",
       "q": [
         "cosa manca ai prodotti?",

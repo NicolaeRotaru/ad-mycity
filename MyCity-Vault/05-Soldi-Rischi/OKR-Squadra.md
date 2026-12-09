@@ -104,6 +104,7 @@ aggiornato: 2026-09-01 06:55
 | 🔁 abbonamenti-incassi | Pagamenti falliti recuperati entro 14 giorni | nessuna sospensione senza due avvisi gentili prima | — · messaggio al titolare 🔴 |
 | 💸 finops-costi-tech | Spesa tech mensile dentro il budget, voce per voce | ogni voce di spesa con un responsabile | — · disdetta o acquisto 🔴 |
 | 🧭 espansione-citta | Criteri di partenza misurati su Piacenza | nessuna città nuova prima che Piacenza abbia i suoi numeri minimi | — · decisione 🔴 |
+| 🧑‍💼 rete-vendita-esterna | Negozi portati dalla rete esterna e ancora attivi dopo 3 mesi | 0 promesse fuori dal registro dei fatti | — · contratto 🔴 |
 | 📇 anagrafe-attivita | Attività nella tabella con dati verificati e datati | 0 negozi chiusi ancora da visitare | — |
 | 📍 geomarketing | Decisioni di zona prese con una mappa | ogni mappa con fonte e data dei dati | — |
 | 📊 statistico | Decisioni prese su test con un campione sufficiente | ogni risultato con l'incertezza dichiarata | — |
@@ -112,7 +113,7 @@ aggiornato: 2026-09-01 06:55
 | 🚢 release-manager | Rilasci senza tornare indietro per un difetto | ogni rilascio con il piano per tornare indietro scritto | — · deploy in produzione 🔴 |
 | 🗄️ dba-postgres | Query lente sopra il secondo nel registro | una prova di ripristino riuscita ogni trimestre | — · migrazione in produzione 🔴 |
 | 🗡️ pentester | Falle trovate dal pentester prima che altrove | ogni falla con prova riproducibile e rimedio | — · test sul sito vero 🔴 |
-| 🗂️ qualita-catalogo | Schede prodotto complete sul totale | ogni giro di supervisione con l'elenco consegnato | — · scrittura sul sito 🔴 |
+| 🗂️ qualita-schede | Schede prodotto complete sul totale | ogni giro di supervisione con l'elenco consegnato | — · scrittura sul sito 🔴 |
 | 🛠️ operatore-automazioni | Esecuzioni fallite viste e risolte entro un giorno | 0 fallimenti silenziosi senza avviso | — · rilancio di un flusso che scrive a persone 🔴 |
 | 🗃️ custode-memoria | Collegamenti rotti e note doppie nel vault | ogni potatura con l'originale archiviato | — · riscrittura di note di Nicola 🟡 |
 | ✍️ ai-copywriter | testi validati/sett a basso costo AI | descrizioni faro | — |

@@ -43,7 +43,7 @@
   "universita-stage": "V4 C4 A4 K5 I3 M3 E4",
   "dba-postgres": "V4 C5 A4 K5 I4 M3 E4",
   "pentester": "V4 C5 A4 K5 I4 M3 E4",
-  "qualita-catalogo": "V5 C5 A4 K5 I4 M3 E4",
+  "qualita-schede": "V5 C5 A4 K5 I4 M3 E4",
   "operatore-automazioni": "V4 C4 A4 K5 I4 M3 E4",
   "custode-memoria": "V5 C5 A4 K5 I4 M3 E4",
   "compliance-dsa": "V4 C4 A4 K5 I4 M3 E4",
@@ -57,5 +57,11 @@
   "statistico": "V4 C4 A4 K5 I3 M3 E4",
   "processi-lean": "V4 C4 A4 K5 I3 M3 E4",
   "avvocato-del-diavolo": "V3 C4 A4 K5 I3 M3 E4",
-  "release-manager": "V4 C4 A4 K5 I3 M3 E4"
+  "release-manager": "V4 C4 A4 K5 I3 M3 E4",
+  "claim-pubblicitari": "V4 C5 A4 K5 I4 M4 E4",
+  "controllo-gestione": "V4 C5 A4 K5 I4 M4 E4",
+  "abbonamenti-incassi": "V4 C5 A4 K5 I4 M4 E4",
+  "finops-costi-tech": "V4 C5 A4 K5 I4 M4 E4",
+  "espansione-citta": "V4 C5 A4 K5 I4 M4 E4",
+  "rete-vendita-esterna": "V4 C5 A4 K5 I4 M4 E4"
 }

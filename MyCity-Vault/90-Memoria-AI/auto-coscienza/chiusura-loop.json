@@ -1,13 +1,13 @@
 {
   "_cosa_e": "🔁 CHIUSURA-LOOP (AR-009): stato di copertura e freschezza dei quaderni memoria-squadra (roster da .claude/agents/). La sonda flagga mancanti/fermi/vuoti così il loop di apprendimento non resta decorativo. Scritto da cervello/chiusura-loop.mjs.",
   "_cosa_NON_prova": "Non prova che un ESITO sia VERO. Conta righe e date: se un reparto scrive «atteso 10 → reale 12» senza aver misurato niente, qui risulta vivo e puntuale. La verità del numero la giudica la calibrazione (che pretende una fonte esterna al quaderno), non questo conteggio.",
-  "aggiornato": "2026-12-08 21:35",
+  "aggiornato": "2026-12-09 03:14",
   "soglia_giorni": 7,
-  "totale": 137,
+  "totale": 202,
   "mancanti": 0,
   "vuoti": 63,
-  "fermi": 104,
-  "vivi": 33,
+  "fermi": 105,
+  "vivi": 97,
   "reparti_fermi": [
     "accessibility",
     "account-negozi",
@@ -43,6 +43,7 @@
     "data-engineer",
     "demand-forecasting",
     "developer-platform",
+    "devops-sre",
     "dispatch",
     "dispute",
     "dpo",
@@ -135,40 +136,104 @@
     "voce_dominante": null,
     "quota_voce_dominante": null,
     "reparti_muti": [
+      "abbonamenti-incassi",
       "account-servizi",
+      "acquisti-di-gruppo",
+      "ai-act",
       "ai-video",
       "allenatore-vendita",
+      "anagrafe-attivita",
       "analisi-clienti",
       "analista",
+      "attribuzione-marketing",
+      "avvocato-del-diavolo",
+      "bandi-per-negozi",
+      "brand-fondatore",
+      "brand-identity",
       "builder-automazioni",
       "business-case-negozio",
+      "claim-pubblicitari",
+      "community-manager",
+      "compliance-dsa",
       "computer-vision",
+      "comunicazione-crisi",
       "content-social",
+      "controllo-gestione",
+      "conversational-design",
+      "copywriter-campagne",
+      "correttore-bozze",
+      "custode-accessi",
+      "custode-memoria",
+      "dba-postgres",
       "designer",
-      "devops-sre",
       "direttore-creativo",
+      "diritti-e-liberatorie",
+      "elenchi-online",
+      "espansione-citta",
       "esperto-mestieri",
+      "etichettatura-alimentare",
+      "eventi-attivazioni",
+      "fidelity-negozi",
+      "finops-costi-tech",
+      "formazione-negozianti",
+      "fotografo-sul-posto",
       "frontend-dev",
+      "geomarketing",
       "gestione-obiezioni",
+      "guide-e-aiuto",
+      "illustratore",
+      "inclusione-digitale",
       "legale-contrattualista",
+      "media-locali",
+      "menu-engineering",
       "montatore-video",
+      "motion-designer",
+      "mystery-shopper",
+      "naming-marchi",
       "negoziatore",
+      "operatore-automazioni",
       "passaparola-negozianti",
+      "pentester",
+      "permessi-comunali",
+      "prenotazioni",
+      "prestampa-tipografia",
       "pricing-scientist",
+      "processi-lean",
+      "prodotto-servizi",
       "product-manager",
+      "produttori-agricoli",
       "prova-sociale",
       "psicologo-negoziante",
+      "punti-ritiro",
       "qa",
       "qa-designer",
+      "qualita-schede",
       "recensioni-google",
       "regista-virale",
       "relazioni-istituzionali",
+      "release-manager",
+      "rete-vendita-esterna",
+      "ricerca-utenti",
+      "sicurezza-prodotti",
       "siti-clienti",
+      "social-analytics",
+      "sponsorizzazioni-locali",
+      "statistico",
+      "storyteller-botteghe",
+      "supporto-negozi",
       "tech",
       "tecnico-video-ai",
-      "vendite"
+      "terzo-settore",
+      "traffic-manager",
+      "turismo-territorio",
+      "tutela-consumatori",
+      "universita-stage",
+      "vendite",
+      "vendite-aziende",
+      "visual-merchandiser",
+      "whatsapp-business"
     ],
-    "reparti_muti_conteggio": 32,
+    "reparti_muti_conteggio": 96,
     "peer_review": {
       "richieste": 1,
       "con_risposta": 0,
@@ -180,6 +245,17 @@
     "_cosa_significa": "un reparto «muto» ha un ESITO fresco nel suo quaderno e nessuna riga in Sala nella stessa finestra: ha lavorato, e per la squadra non è successo niente (AR-621). Le richieste di revisione senza risposta sono peer review solo sulla carta (AR-622)."
   },
   "quaderni": [
+    {
+      "reparto": "abbonamenti-incassi",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:14",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
     {
       "reparto": "accessibility",
       "deroga": false,
@@ -198,7 +274,7 @@
       "mancante": false,
       "righe_esito": 48,
       "ultimo_esito": "2026-09-01 11:21",
-      "giorni_fa": 98,
+      "giorni_fa": 99,
       "vuoto": false,
       "fermo": true
     },
@@ -225,15 +301,37 @@
       "fermo": false
     },
     {
+      "reparto": "acquisti-di-gruppo",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "ads-performance",
       "deroga": false,
       "esiste": true,
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-07-01",
-      "giorni_fa": 160,
+      "giorni_fa": 161,
       "vuoto": false,
       "fermo": true
+    },
+    {
+      "reparto": "ai-act",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
     },
     {
       "reparto": "ai-copywriter",
@@ -242,7 +340,7 @@
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-07-01",
-      "giorni_fa": 160,
+      "giorni_fa": 161,
       "vuoto": false,
       "fermo": true
     },
@@ -253,7 +351,7 @@
       "mancante": false,
       "righe_esito": 2,
       "ultimo_esito": "2026-08-21 14:20",
-      "giorni_fa": 109,
+      "giorni_fa": 110,
       "vuoto": false,
       "fermo": true
     },
@@ -264,7 +362,7 @@
       "mancante": false,
       "righe_esito": 5,
       "ultimo_esito": "2026-12-06 13:28",
-      "giorni_fa": 2,
+      "giorni_fa": 3,
       "vuoto": false,
       "fermo": false
     },
@@ -276,6 +374,17 @@
       "righe_esito": 1,
       "ultimo_esito": "2026-12-03 22:39",
       "giorni_fa": 5,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "anagrafe-attivita",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
@@ -313,6 +422,17 @@
       "fermo": true
     },
     {
+      "reparto": "attribuzione-marketing",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "authentication-prodotti",
       "deroga": false,
       "esiste": true,
@@ -333,6 +453,17 @@
       "giorni_fa": null,
       "vuoto": true,
       "fermo": true
+    },
+    {
+      "reparto": "avvocato-del-diavolo",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
     },
     {
       "reparto": "avvocato-ip",
@@ -368,6 +499,17 @@
       "fermo": true
     },
     {
+      "reparto": "bandi-per-negozi",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "bi-lead",
       "deroga": false,
       "esiste": true,
@@ -377,6 +519,28 @@
       "giorni_fa": null,
       "vuoto": true,
       "fermo": true
+    },
+    {
+      "reparto": "brand-fondatore",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "brand-identity",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
     },
     {
       "reparto": "brand-protection",
@@ -405,8 +569,8 @@
       "deroga": false,
       "esiste": true,
       "mancante": false,
-      "righe_esito": 121,
-      "ultimo_esito": "2026-12-08 18:19",
+      "righe_esito": 122,
+      "ultimo_esito": "2026-12-08 19:30",
       "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
@@ -473,7 +637,7 @@
       "mancante": false,
       "righe_esito": 17,
       "ultimo_esito": "2026-11-28 12:45",
-      "giorni_fa": 10,
+      "giorni_fa": 11,
       "vuoto": false,
       "fermo": true
     },
@@ -489,6 +653,17 @@
       "fermo": true
     },
     {
+      "reparto": "claim-pubblicitari",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:14",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "commercialista",
       "deroga": false,
       "esiste": true,
@@ -500,6 +675,28 @@
       "fermo": true
     },
     {
+      "reparto": "community-manager",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "compliance-dsa",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "computer-vision",
       "deroga": false,
       "esiste": true,
@@ -507,6 +704,17 @@
       "righe_esito": 1,
       "ultimo_esito": "2026-12-04 18:58",
       "giorni_fa": 4,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "comunicazione-crisi",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
@@ -539,7 +747,7 @@
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-07-01",
-      "giorni_fa": 160,
+      "giorni_fa": 161,
       "vuoto": false,
       "fermo": true
     },
@@ -550,6 +758,39 @@
       "mancante": false,
       "righe_esito": 47,
       "ultimo_esito": "2026-12-08 13:08",
+      "giorni_fa": 1,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "controllo-gestione",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:14",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "conversational-design",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "copywriter-campagne",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
       "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
@@ -564,6 +805,17 @@
       "giorni_fa": 11,
       "vuoto": false,
       "fermo": true
+    },
+    {
+      "reparto": "correttore-bozze",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
     },
     {
       "reparto": "courier-acquisition",
@@ -594,7 +846,7 @@
       "mancante": false,
       "righe_esito": 35,
       "ultimo_esito": "2026-08-24 14:17",
-      "giorni_fa": 106,
+      "giorni_fa": 107,
       "vuoto": false,
       "fermo": true
     },
@@ -605,9 +857,31 @@
       "mancante": false,
       "righe_esito": 3,
       "ultimo_esito": "2026-08-21",
-      "giorni_fa": 109,
+      "giorni_fa": 110,
       "vuoto": false,
       "fermo": true
+    },
+    {
+      "reparto": "custode-accessi",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "custode-memoria",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
     },
     {
       "reparto": "customer-success",
@@ -616,7 +890,7 @@
       "mancante": false,
       "righe_esito": 22,
       "ultimo_esito": "2026-09-01 12:13",
-      "giorni_fa": 98,
+      "giorni_fa": 99,
       "vuoto": false,
       "fermo": true
     },
@@ -630,6 +904,17 @@
       "giorni_fa": 117,
       "vuoto": false,
       "fermo": true
+    },
+    {
+      "reparto": "dba-postgres",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
     },
     {
       "reparto": "demand-forecasting",
@@ -673,7 +958,7 @@
       "ultimo_esito": "2026-12-02 00:32",
       "giorni_fa": 7,
       "vuoto": false,
-      "fermo": false
+      "fermo": true
     },
     {
       "reparto": "direttore-creativo",
@@ -687,13 +972,24 @@
       "fermo": false
     },
     {
+      "reparto": "diritti-e-liberatorie",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "dispatch",
       "deroga": false,
       "esiste": true,
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-07-01",
-      "giorni_fa": 160,
+      "giorni_fa": 161,
       "vuoto": false,
       "fermo": true
     },
@@ -704,7 +1000,7 @@
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-07-01",
-      "giorni_fa": 160,
+      "giorni_fa": 161,
       "vuoto": false,
       "fermo": true
     },
@@ -720,6 +1016,17 @@
       "fermo": true
     },
     {
+      "reparto": "elenchi-online",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "enterprise-risk",
       "deroga": false,
       "esiste": true,
@@ -729,6 +1036,17 @@
       "giorni_fa": null,
       "vuoto": true,
       "fermo": true
+    },
+    {
+      "reparto": "espansione-citta",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:14",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
     },
     {
       "reparto": "esperto-mestieri",
@@ -742,13 +1060,46 @@
       "fermo": false
     },
     {
+      "reparto": "etichettatura-alimentare",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "eventi-attivazioni",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "fidelity-negozi",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "finanza",
       "deroga": false,
       "esiste": true,
       "mancante": false,
       "righe_esito": 24,
       "ultimo_esito": "2026-07-23 12:24",
-      "giorni_fa": 138,
+      "giorni_fa": 139,
       "vuoto": false,
       "fermo": true
     },
@@ -762,6 +1113,17 @@
       "giorni_fa": 141,
       "vuoto": false,
       "fermo": true
+    },
+    {
+      "reparto": "finops-costi-tech",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:14",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
     },
     {
       "reparto": "fiscalista-iva-ecommerce",
@@ -795,6 +1157,28 @@
       "giorni_fa": null,
       "vuoto": true,
       "fermo": true
+    },
+    {
+      "reparto": "formazione-negozianti",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "fotografo-sul-posto",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
     },
     {
       "reparto": "fp-and-a",
@@ -841,6 +1225,17 @@
       "fermo": true
     },
     {
+      "reparto": "geomarketing",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "gestione-obiezioni",
       "deroga": false,
       "esiste": true,
@@ -869,9 +1264,42 @@
       "mancante": false,
       "righe_esito": 9,
       "ultimo_esito": "2026-08-24 13:24",
-      "giorni_fa": 106,
+      "giorni_fa": 107,
       "vuoto": false,
       "fermo": true
+    },
+    {
+      "reparto": "guide-e-aiuto",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "illustratore",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "inclusione-digitale",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
     },
     {
       "reparto": "influencer-partnership",
@@ -880,7 +1308,7 @@
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-07-01",
-      "giorni_fa": 160,
+      "giorni_fa": 161,
       "vuoto": false,
       "fermo": true
     },
@@ -913,7 +1341,7 @@
       "mancante": false,
       "righe_esito": 33,
       "ultimo_esito": "2026-11-26 15:13",
-      "giorni_fa": 12,
+      "giorni_fa": 13,
       "vuoto": false,
       "fermo": true
     },
@@ -968,7 +1396,7 @@
       "mancante": false,
       "righe_esito": 3,
       "ultimo_esito": "2026-11-25 13:45",
-      "giorni_fa": 13,
+      "giorni_fa": 14,
       "vuoto": false,
       "fermo": true
     },
@@ -1039,6 +1467,17 @@
       "fermo": true
     },
     {
+      "reparto": "media-locali",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "mediatore-creditizio",
       "deroga": false,
       "esiste": true,
@@ -1061,6 +1500,17 @@
       "fermo": true
     },
     {
+      "reparto": "menu-engineering",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "ml-engineer",
       "deroga": false,
       "esiste": true,
@@ -1078,7 +1528,7 @@
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-08-21 15:19",
-      "giorni_fa": 109,
+      "giorni_fa": 110,
       "vuoto": false,
       "fermo": true
     },
@@ -1090,6 +1540,39 @@
       "righe_esito": 3,
       "ultimo_esito": "2026-12-05 22:07",
       "giorni_fa": 3,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "motion-designer",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "mystery-shopper",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "naming-marchi",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
@@ -1160,6 +1643,17 @@
       "fermo": true
     },
     {
+      "reparto": "operatore-automazioni",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "partner-management",
       "deroga": false,
       "esiste": true,
@@ -1182,15 +1676,37 @@
       "fermo": false
     },
     {
+      "reparto": "pentester",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "people-talent",
       "deroga": false,
       "esiste": true,
       "mancante": false,
       "righe_esito": 6,
       "ultimo_esito": "2026-11-28 13:01",
-      "giorni_fa": 10,
+      "giorni_fa": 11,
       "vuoto": false,
       "fermo": true
+    },
+    {
+      "reparto": "permessi-comunali",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
     },
     {
       "reparto": "personalization",
@@ -1221,9 +1737,31 @@
       "mancante": false,
       "righe_esito": 7,
       "ultimo_esito": "2026-08-24 13:50",
-      "giorni_fa": 106,
+      "giorni_fa": 107,
       "vuoto": false,
       "fermo": true
+    },
+    {
+      "reparto": "prenotazioni",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "prestampa-tipografia",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
     },
     {
       "reparto": "pricing-scientist",
@@ -1248,6 +1786,17 @@
       "fermo": true
     },
     {
+      "reparto": "processi-lean",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "procurement",
       "deroga": false,
       "esiste": true,
@@ -1257,6 +1806,17 @@
       "giorni_fa": null,
       "vuoto": true,
       "fermo": true
+    },
+    {
+      "reparto": "prodotto-servizi",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
     },
     {
       "reparto": "product-manager",
@@ -1270,13 +1830,24 @@
       "fermo": false
     },
     {
+      "reparto": "produttori-agricoli",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "prompt-engineer",
       "deroga": false,
       "esiste": true,
       "mancante": false,
       "righe_esito": 49,
       "ultimo_esito": "2026-11-25 14:02",
-      "giorni_fa": 13,
+      "giorni_fa": 14,
       "vuoto": false,
       "fermo": true
     },
@@ -1314,6 +1885,17 @@
       "fermo": true
     },
     {
+      "reparto": "punti-ritiro",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "q-commerce-ops",
       "deroga": false,
       "esiste": true,
@@ -1331,7 +1913,7 @@
       "mancante": false,
       "righe_esito": 75,
       "ultimo_esito": "2026-12-06 14:13",
-      "giorni_fa": 2,
+      "giorni_fa": 3,
       "vuoto": false,
       "fermo": false
     },
@@ -1343,6 +1925,17 @@
       "righe_esito": 1,
       "ultimo_esito": "2026-12-05 15:26",
       "giorni_fa": 3,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "qualita-schede",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
@@ -1402,6 +1995,17 @@
       "fermo": false
     },
     {
+      "reparto": "release-manager",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "retail-media",
       "deroga": false,
       "esiste": true,
@@ -1411,6 +2015,17 @@
       "giorni_fa": null,
       "vuoto": true,
       "fermo": true
+    },
+    {
+      "reparto": "rete-vendita-esterna",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:14",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
     },
     {
       "reparto": "reverse-logistics",
@@ -1446,13 +2061,24 @@
       "fermo": true
     },
     {
+      "reparto": "ricerca-utenti",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "rider-fleet",
       "deroga": false,
       "esiste": true,
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-07-01",
-      "giorni_fa": 160,
+      "giorni_fa": 161,
       "vuoto": false,
       "fermo": true
     },
@@ -1573,9 +2199,20 @@
       "mancante": false,
       "righe_esito": 8,
       "ultimo_esito": "2026-07-27 11:06",
-      "giorni_fa": 134,
+      "giorni_fa": 135,
       "vuoto": false,
       "fermo": true
+    },
+    {
+      "reparto": "sicurezza-prodotti",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
     },
     {
       "reparto": "siti-clienti",
@@ -1589,15 +2226,70 @@
       "fermo": false
     },
     {
+      "reparto": "social-analytics",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "sponsorizzazioni-locali",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "statistico",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "storyteller-botteghe",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "supporto",
       "deroga": false,
       "esiste": true,
       "mancante": false,
       "righe_esito": 1,
       "ultimo_esito": "2026-07-01",
-      "giorni_fa": 160,
+      "giorni_fa": 161,
       "vuoto": false,
       "fermo": true
+    },
+    {
+      "reparto": "supporto-negozi",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
     },
     {
       "reparto": "sustainability-esg",
@@ -1633,15 +2325,70 @@
       "fermo": false
     },
     {
+      "reparto": "terzo-settore",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "traffic-manager",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
       "reparto": "trust-safety",
       "deroga": false,
       "esiste": true,
       "mancante": false,
       "righe_esito": 8,
       "ultimo_esito": "2026-08-24 14:02",
-      "giorni_fa": 106,
+      "giorni_fa": 107,
       "vuoto": false,
       "fermo": true
+    },
+    {
+      "reparto": "turismo-territorio",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "tutela-consumatori",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "universita-stage",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
     },
     {
       "reparto": "ux-designer",
@@ -1650,7 +2397,7 @@
       "mancante": false,
       "righe_esito": 11,
       "ultimo_esito": "2026-08-21",
-      "giorni_fa": 109,
+      "giorni_fa": 110,
       "vuoto": false,
       "fermo": true
     },
@@ -1661,7 +2408,40 @@
       "mancante": false,
       "righe_esito": 32,
       "ultimo_esito": "2026-12-07 12:43",
-      "giorni_fa": 1,
+      "giorni_fa": 2,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "vendite-aziende",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 03:12",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "visual-merchandiser",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
+      "vuoto": false,
+      "fermo": false
+    },
+    {
+      "reparto": "whatsapp-business",
+      "deroga": false,
+      "esiste": true,
+      "mancante": false,
+      "righe_esito": 1,
+      "ultimo_esito": "2026-12-09 02:59",
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
@@ -1670,8 +2450,8 @@
       "deroga": true,
       "esiste": true,
       "mancante": false,
-      "righe_esito": 186,
-      "ultimo_esito": "2026-12-08 21:05",
+      "righe_esito": 191,
+      "ultimo_esito": "2026-12-08 23:50",
       "giorni_fa": 0,
       "vuoto": false,
       "fermo": false

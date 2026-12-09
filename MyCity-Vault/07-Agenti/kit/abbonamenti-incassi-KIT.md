@@ -28,6 +28,9 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · cervello/sensore-cass
 
 Gli stati del registro sono sette: nel mese gratis · da pagare · pagato · non incassato (con la causa) · in disdetta ·
 archiviato · incluso. Ogni abbonato ne ha uno solo, ogni mese.
+Dove siamo: il 05/12/2026 alle 23:00 il database aveva un solo abbonamento attivo vero, Caffè di Piacenza in contanti,
+più una prova (`sdg.abbonamenti`); il Caffè passa a 100 euro dal canone del 27/12/2026 (`pricing.abbonamento`). Chi
+ferma un abbonamento non pagato è Nicola, da Admin → Preventivi (`negozi.modalita-demo`): tu prepari la proposta.
 
 ## B. Chi non paga per regola
 - SDG, il partner che realizza i servizi, ha l'abbonamento incluso (`sdg.premium-incluso`).

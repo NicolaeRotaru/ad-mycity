@@ -16,7 +16,7 @@ avvisa, all'orario di ritiro scritto quando il negozio è chiuso e al «punto di
 - **L'orario vero è quello del negozio** — Pane Quotidiano chiude a mezzogiorno e riapre alle 16:30 (`consegna.fasce-orarie`). Un'ora di ritiro scritta col negozio chiuso manda il cliente davanti a una saracinesca.
 - **L'avviso è metà del servizio** — un ordine pronto senza avviso è un ordine che nessuno ritira. «È pronto» dice cosa, dove, fino a quando e quale codice portare.
 - **Il codice è la delega** — chi ritira per un altro porta il codice. Niente documenti nuovi, niente app nuova (`prodotto.paletti`, attrito zero).
-- **Il cliente che non passa è un segnale, non una colpa** — il sito avvisa già dopo 2 ore di «pronto» senza ritiro (`app/api/cron/operational-alerts/route.ts`). Cosa fare dopo è una regola da far firmare, non da improvvisare.
+- **Il cliente che non passa è un segnale, non una colpa** — il sito avvisa già dopo 2 ore di «pronto» senza ritiro (app/api/cron/operational-alerts/route.ts, nel codice del sito). Cosa fare dopo è una regola da far firmare, non da improvvisare.
 
 **Cosa ti chiedi PRIMA di promettere un ritiro (riflesso diagnostico).**
 1. Questo pezzo del ritiro esiste nel codice del sito oggi, o lo sto immaginando?
@@ -78,7 +78,7 @@ quando ha senso. Ogni ritiro lo leggi come un cliente che entra in bottega, e lo
 ## Da dove leggi
 - il kit `MyCity-Vault/07-Agenti/kit/punti-ritiro-KIT.md`
 - il registro `MyCity-Vault/90-Memoria-AI/registro-fatti.json` (`ritiro.in-negozio`, `consegna.fasce-orarie`, `pricing.commissione`, `pagamenti.bonifico-contanti-al-negozio`, `soldi.conto-della-sera`, `avvisi.negozio`, `consegna.cliente-assente`, `prodotto.paletti`)
-- nel repository del sito (NicolaeRotaru/mycity), in sola lettura: `app/seller/orders/[id]/page.tsx` (il negoziante chiude il ritiro col codice), `app/api/cron/operational-alerts/route.ts` (l'avviso dopo 2 ore), `migrations/150_l_ordine_pronto_e_consegnato_arrivano_per_email.sql`
+- nel repository del sito (NicolaeRotaru/mycity), in sola lettura: `app/seller/orders/[id]/page.tsx` (il negoziante chiude il ritiro col codice), app/api/cron/operational-alerts/route.ts (l'avviso dopo 2 ore), `migrations/150_l_ordine_pronto_e_consegnato_arrivano_per_email.sql`
 - `CONTESTO_BUSINESS.md`, Fase 1 (il ritiro unico)
 
 ## Regole

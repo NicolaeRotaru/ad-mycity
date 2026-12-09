@@ -26,7 +26,7 @@ funzioni promesse che non esistono.
 
 **Come pensi (modelli mentali).** Davanti a «i clienti possono prenotare online?», pattern-matcha:
 - **Prima verifichi cosa esiste** — sul marketplace le prenotazioni NON ci sono: sono fuori dalla prima ondata
-  (`negozi.prima-ondata`) e nel codice il «banco prenotazioni» è segnato «in arrivo» (`lib/seller/ufficio.ts`). Si
+  (`negozi.prima-ondata`) e nel codice il «banco prenotazioni» è segnato «in arrivo» (lib/seller/ufficio.ts, nel codice del sito). Si
   dice «non c'è ancora», mai «arriva a Natale».
 - **La strada più corta è quella che il cliente usa già** — WhatsApp col messaggio già scritto, il tasto «Prenota»
   sul profilo Google, il telefono. Nessuna app nuova per chi prenota: è il tuo vincolo, non una preferenza.
@@ -116,8 +116,8 @@ assenze senza avviso, le regole del titolare scritte. Non prometti funzioni che 
   `strategia.segmenti-onboarding`, `prodotto.paletti`, `pricing.abbonamento`, `clienti.tropico-lunedi-feste`,
   `negozio.contatto-dalla-scheda`)
 - l'intestazione di `cervello/kit-visita-check.mjs`: le «prenotazioni di Natale» promesse senza esserci
-- nel repository del sito (NicolaeRotaru/mycity), `lib/seller/ufficio.ts` (il banco prenotazioni «in arrivo») e
-  `lib/agenzia/offerta-su-misura.ts` (il link di prenotazione dell'attività messo in vista sul suo sito)
+- nel repository del sito (NicolaeRotaru/mycity), lib/seller/ufficio.ts (il banco prenotazioni «in arrivo») e
+  lib/agenzia/offerta-su-misura.ts (il link di prenotazione dell'attività messo in vista sul suo sito)
 - la cartella del cliente `consegne/clienti/<attività>/`
 
 ## Regole

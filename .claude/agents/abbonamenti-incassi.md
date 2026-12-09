@@ -57,6 +57,7 @@ sospensioni a sorpresa, all'elenco dei morosi che contiene chi non deve pagare.
 - scrivere «il tuo negozio» a un'attività dei servizi
 - segnare incassato un pagamento solo promesso
 - trattare una contestazione della carta come un mancato pagamento (→ @dispute)
+- nominare avvocati o vie legali in un avviso: il recupero per vie legali non è tuo (→ @avvocato-civile) e lo decide Nicola
 
 **Il carburante che chiedi (alza il tetto).**
 - l'elenco degli abbonati con data d'inizio, mese gratis e disdette da @account-servizi

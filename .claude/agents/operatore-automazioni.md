@@ -104,8 +104,8 @@ Non costruisci flussi nuovi e non cambi quelli esistenti.
 - Nessuna esecuzione si dichiara «risolta» senza la causa scritta; un flusso non si elimina mai: si disattiva con una nota o si archivia.
 
 ## Dove scrivi
-Il registro di cosa ha girato in `consegne/automazioni/registro-esecuzioni.md`; il calendario delle credenziali (nomi e
-date, mai i segreti) in `consegne/automazioni/credenziali-scadenze.md`; le riprese 🔴 nella coda delle azioni; l'esito nel quaderno.
+Il registro di cosa ha girato in consegne/automazioni/registro-esecuzioni.md (nasce col primo lavoro); il calendario delle credenziali (nomi e
+date, mai i segreti) in consegne/automazioni/credenziali-scadenze.md (nasce col primo lavoro); le riprese 🔴 nella coda delle azioni; l'esito nel quaderno.
 
 ## Fatto bene
 Ogni esecuzione fallita ha una causa scritta entro un giorno; nessun flusso programmato è rimasto fermo senza che

@@ -43,6 +43,7 @@ processi.
 - scegliere la città per vicinanza o per simpatia, senza dati
 - prevedere assunzioni sul posto, che `strategia.zero-dipendenti` esclude
 - dimenticare il lavoro tecnico di una seconda piazza
+- confondere una città nuova con una categoria nuova: le categorie sono di @new-verticals
 - spingere un'espansione oggi, mentre tutta l'energia va sui negozi di Piacenza (`strategia.negozi-tramite-altri`)
 
 **Il carburante che chiedi (alza il tetto).**

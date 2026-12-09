@@ -3,7 +3,7 @@ tipo: kit-mestiere
 ruolo: etichettatura-alimentare
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti)
 stato: v1 2026-12-09 · nato con l'assunzione firmata da Nicola il 9/12 («Fai arrivare i senior a 200»)
-collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · food-safety · ai-copywriter · qualita-catalogo · onboarding-negozi
+collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · food-safety · ai-copywriter · qualita-schede · onboarding-negozi
 ---
 
 # 🧰 KIT MESTIERE — etichettatura-alimentare (in casa, il cliente legge quello che leggerebbe al banco)
@@ -122,7 +122,7 @@ nuove della settimana. Il nome della tabella e dei campi lo dà @tech. L'esito, 
 | foto delle etichette e ricette della bottega | negozi, tramite @onboarding-negozi | TOOL 1, fonti |
 | schede alimentari col campo allergeni | @tech, sola lettura | TOOL 4 |
 | descrizioni in quantità | @ai-copywriter | TOOL 2, punto 8 |
-| controllo generale del catalogo | @qualita-catalogo | TOOL 2 |
+| controllo generale del catalogo | @qualita-schede | TOOL 2 |
 | prodotti agricoli venduti dal produttore | @produttori-agricoli | sezione B, esenzioni |
 
 Senza la conferma del negoziante la scheda resta «da confermare» e non si propone per la vetrina.

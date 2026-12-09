@@ -1,12 +1,12 @@
 ---
 tipo: kit-mestiere
-ruolo: qualita-catalogo
+ruolo: qualita-schede
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti)
 stato: v1 2026-12-09 · nato con l'assunzione firmata da Nicola il 9/12 («Fai arrivare i senior a 200»)
 collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · cervello/supervisione-negozi.md · consegne/supervisione/
 ---
 
-# 🧰 KIT MESTIERE — qualita-catalogo (la scheda che vende perché è vera e completa)
+# 🧰 KIT MESTIERE — qualita-schede (la scheda che vende perché è vera e completa)
 
 > Un cliente decide in pochi secondi davanti a una scheda prodotto: se la foto è buia, il prezzo strano o la categoria
 > sbagliata, passa oltre e non torna. Questo kit contiene cos'è una scheda completa a MyCity, le tre classi dei campi
@@ -133,4 +133,4 @@ Senza chiavi di lettura il giro non parte: si consegna la riga «sensori ciechi,
 
 ---
 *Manutenzione: ogni errore che si ripete entra nella sezione C come segnale; ogni soglia di lavoro si rivede coi casi veri
-e si scrive la data della revisione. Gli esiti vanno in `memoria-squadra/qualita-catalogo.md`.*
+e si scrive la data della revisione. Gli esiti vanno in `memoria-squadra/qualita-schede.md`.*
