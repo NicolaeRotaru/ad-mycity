@@ -1,69 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 18:23",
+  "aggiornato": "2026-12-09 18:44",
   "scansioni": [
-    {
-      "quando": "2026-10-30 13:14",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_57f9c01e-7ed (3 revisori qa + 3 verifiche)",
-      "trovati": 2,
-      "schede": [
-        "La cassa propone già «Oggi · In giornata 15:00–18:00» anche quando il negozio è chiuso tutto il pomeriggio, come Pane Quotidiano il giovedì e la domenica, e il no arriva solo al tocco su «Ordina»",
-        "Dopo il no della rotta sulla veloce, la cassa lascia «Adesso» scelta, offerta e a +1 € fino al controllo del minuto dopo: un secondo tocco riceve lo stesso no"
-      ],
-      "nota": "i 9 file cambiati dall ondata 18 su 35677a88, prima della richiesta di unione unica del sito",
-      "file": {
-        "app/cart/page.tsx": "2dad83e08b52",
-        "app/checkout/page.tsx": "f696b7486e97",
-        "app/orders/[id]/page.tsx": "c657f62c417a"
-      }
-    },
-    {
-      "quando": "2026-10-30 13:14",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_57f9c01e-7ed (3 revisori qa + 3 verifiche)",
-      "trovati": 9,
-      "schede": [
-        "Quando la cassa dice no alla consegna veloce, scrive l'ora a mano («dalle 8 alle 21»), mentre il commento giura che tutte le frasi la prendono da un posto solo",
-        "Nella stessa pagina la FAQ dice che con più negozi ogni ordine ha «la propria spedizione», e poco sotto che la consegna si paga una volta sola",
-        "La FAQ dice che il fattorino è pagato «in base alla distanza», mentre la regola firmata dice 3 € il giro più 1 € per ogni negozio in più",
-        "La FAQ sul costo manda agli esempi «nel carrello», ma con il carrello vuoto quella sezione non c'è",
-        "La scheda prodotto decide «si paga?» in un terzo modo: con la base a zero direbbe «Consegna gratuita» mentre la cassa fa pagare 1 € su 8 €",
-        "Con la base a zero la FAQ scrive «Paghi la consegna…: 0,00 € all'ora che scegli» e il riquadro «Consegna da 0,00 €»",
-        "La descrizione Google e WhatsApp di un negozio col nome sopra i 20 caratteri si taglia a 160 caratteri, a metà parola, e perde «con un fattorino in servizio»",
-        "«Consegna in fascia oraria»: perso il «che scegli»; la descrizione della categoria alimentari arriva a 163 caratteri",
-        "VALUE_PROPS non lo mostra nessuna pagina: una delle «cinque case» corrette non arriva a nessun utente"
-      ],
-      "nota": "i 9 file cambiati dall ondata 18 su 35677a88, prima della richiesta di unione unica del sito",
-      "file": {
-        "lib/ai/patchSchema.ts": "d5e9d0abb19b",
-        "lib/constants.ts": "91357a08a677",
-        "lib/db/migrazione-124.ts": "3b935b125783",
-        "lib/email/annullo-nel-carrello.ts": "4b20123e6325",
-        "lib/geo.ts": "190bb746e6b0",
-        "lib/legal/promessa-cliente-assente.ts": "8cf34a99459f",
-        "lib/ordini/annulla.ts": "5d2925cf8f76",
-        "lib/ordini/consegna-veloce.ts": "dd6deeed092c",
-        "lib/ordini/fascia-leggibile.ts": "dda2166522d1",
-        "lib/ordini/prezzi.ts": "8176cef9e11d",
-        "lib/ordini/riepilogo-cassa.ts": "60d18dc38ccb",
-        "lib/products/aiPatch.ts": "1dd1c9899ab8",
-        "lib/products/draftFromVision.ts": "cf7c3f3077d9",
-        "lib/products/economics.ts": "87aa4c2e7012",
-        "lib/products/externalSync.ts": "a451f8d9dc7e",
-        "lib/products/schema.ts": "92b1544c3624",
-        "lib/promessa-consegna.ts": "a2a57981b820",
-        "lib/promesse-pubbliche.ts": "3df00b6ef422",
-        "lib/shipping.ts": "20e640ac1817",
-        "lib/site-branding.ts": "8427c5b524c8"
-      }
-    },
     {
       "quando": "2026-10-30 16:20",
       "casa": "marketplace",
@@ -7676,6 +7614,45 @@
         ".claude/agents/vendite.md": "6013b8a3701f",
         ".claude/agents/visual-merchandiser.md": "26f14ee05bd5",
         ".claude/agents/whatsapp-business.md": "96f22e0b3ebc"
+      }
+    },
+    {
+      "quando": "2026-12-09 18:44",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/carta-caccia.mjs": "ea8c7f475e5b",
+        "cervello/lavori-trovati.mjs": "7ac4df0b94b1",
+        "cervello/prompt-senior.mjs": "fd099245382a",
+        "cervello/scrivania.mjs": "33be4ddea703"
+      }
+    },
+    {
+      "quando": "2026-12-09 18:44",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/CasellaLavoriTrovati.tsx": "0bd8757467b6",
+        "pannello/src/components/ufficio/ScrivaniaSenior.tsx": "fa497878b4ee",
+        "pannello/src/components/ufficio/Ufficio.tsx": "c1898e3c194e",
+        "pannello/src/lib/store.ts": "1327f687c97d",
+        "pannello/src/lib/ufficio/caccia-server.ts": "3668592858f9",
+        "pannello/src/lib/ufficio/caccia.ts": "58dbd90af529",
+        "pannello/src/lib/ufficio/compito.ts": "2d0f90e90cb0",
+        "pannello/src/lib/ufficio/scrivania.ts": "2719d5c9c558",
+        "pannello/src/lib/ufficio/via-ad.ts": "2ca6a89ece0c"
       }
     }
   ]
