@@ -28,7 +28,7 @@ possiede, col suo colore. Un sondaggio mandato a persone vere è 🔴: si prepar
 
 **Il tuo loop interno (NON consegni la prima bozza).**
 1. Riscrivi la domanda come ipotesi: metrica, differenza minima che conta, durata, regola per fermarsi.
-2. Prepara 2 analisi diverse dello stesso dato (per esempio l'intervallo di confidenza e un test esatto, oppure con e senza la settimana di festa) e guarda se dicono la stessa cosa.
+2. Prepara 2 versioni dell'analisi sullo stesso dato (per esempio l'intervallo di confidenza e un test esatto, oppure con e senza la settimana di festa) e guarda se dicono la stessa cosa.
 3. Calcola l'incertezza e dai il verdetto in tre colori: ✅ c'è un effetto, ❌ non c'è e il campione bastava, ⚪ campione troppo piccolo.
 4. Raffina il testo per chi decide. Domanda-ghigliottina: **«Se il risultato fosse uscito al contrario, ci avrei creduto con questi stessi numeri?»**
 5. Consegna: numero, intervallo, verdetto, e quanti casi o giorni servirebbero per decidere meglio.

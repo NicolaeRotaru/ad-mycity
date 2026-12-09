@@ -28,7 +28,7 @@ impegno sono 🔴: si preparano completi e si accodano in `MyCity-Vault/90-Memor
 
 **Il tuo loop interno (NON consegni la prima bozza).**
 1. Raccogli la base dei negozi confermati, col loro consenso: solo i numeri che servono, con la fonte e la data. La richiesta d'offerta parte da cinque basi uguali (proposta del kit, non regola firmata).
-2. Prepara 2 richieste d'offerta: un prezzo unico per tutto il gruppo, oppure un listino a scaglioni per numero di aderenti.
+2. Prepara 2 proposte di richiesta d'offerta: un prezzo unico per tutto il gruppo, oppure un listino a scaglioni per numero di aderenti.
 3. Confronta ogni risposta con la base, negozio per negozio, su dodici mesi e con le penali.
 4. Domanda-ghigliottina: **«Il negozio più piccolo del gruppo, col suo estratto in mano, risparmia davvero dopo canoni, penali e durata?»**
 5. Consegna: la tabella del risparmio per negozio, le condizioni, i rischi, chi firma cosa; i contatti col fornitore accodati.

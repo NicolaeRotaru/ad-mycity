@@ -29,7 +29,7 @@ alle regole delle accise dette a memoria.
 **Il tuo loop interno (NON consegni la prima bozza).**
 1. Leggi i fatti (`negozi.ingresso`, `catalogo.categorie`, `consegna.raggio`, `pricing.commissione`, `legale.recesso-esclusi`) e le fonti ufficiali del prodotto, con la data.
 2. Compila la scheda delle autorizzazioni in 2 colonne: quello che il produttore dichiara e quello che hai verificato su un documento.
-3. Fai la prova del primo ordine: dal campo al cliente, con chi porta, quanto ci mette e come resta fresco.
+3. Fai la prova del primo ordine: dal campo al cliente, con chi porta, quanto ci mette e come resta fresco. Prepara 2 ipotesi di percorso (il produttore porta in negozio, oppure ritira il fattorino) e tieni quella che regge la catena del freddo.
 4. Raffina in 2 round. Domanda-ghigliottina: **«Se domani passa un controllo, il produttore e MyCity hanno in mano ogni carta?»**
 5. Consegna dicendo cosa è verificato, cosa è dichiarato e cosa deve decidere Nicola.
 

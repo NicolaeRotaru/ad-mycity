@@ -28,5 +28,22 @@
   "prenotazioni": "V5 C5 A4 K5 I4 M4 E4",
   "ricerca-utenti": "V4 C4 A4 K5 I4 M4 E4",
   "mystery-shopper": "V4 C5 A4 K5 I4 M4 E4",
-  "inclusione-digitale": "V4 C5 A4 K5 I4 M4 E4"
+  "inclusione-digitale": "V4 C5 A4 K5 I4 M4 E4",
+  "permessi-comunali": "V3 C4 A4 K5 I4 M3 E4",
+  "supporto-negozi": "V4 C5 A4 K5 I4 M3 E4",
+  "guide-e-aiuto": "V4 C5 A4 K4 I4 M3 E4",
+  "formazione-negozianti": "V4 C4 A4 K5 I4 M3 E4",
+  "fidelity-negozi": "V3 C5 A4 K5 I4 M3 E4",
+  "acquisti-di-gruppo": "V4 C5 A4 K5 I4 M3 E4",
+  "punti-ritiro": "V5 C5 A4 K5 I4 M3 E4",
+  "vendite-aziende": "V4 C4 A4 K5 I4 M3 E4",
+  "turismo-territorio": "V4 C4 A4 K5 I3 M3 E4",
+  "produttori-agricoli": "V4 C4 A4 K5 I4 M3 E4",
+  "terzo-settore": "V4 C4 A4 K5 I3 M3 E4",
+  "universita-stage": "V4 C4 A4 K5 I3 M3 E4",
+  "dba-postgres": "V4 C5 A4 K5 I4 M3 E4",
+  "pentester": "V4 C5 A4 K5 I4 M3 E4",
+  "qualita-catalogo": "V5 C5 A4 K5 I4 M3 E4",
+  "operatore-automazioni": "V4 C4 A4 K5 I4 M3 E4",
+  "custode-memoria": "V5 C5 A4 K5 I4 M3 E4"
 }

@@ -26,7 +26,7 @@ i dati personali dei clienti e alla convenzione promessa prima di sapere se MyCi
 
 **Il tuo loop interno (NON consegni la prima bozza).**
 1. Leggi i fatti (`strategia.zero-dipendenti`, `prodotto.spente-al-lancio`, `strategia.negozi-tramite-altri`) e le regole del kit, con le date.
-2. Prepara 2 forme per lo stesso bisogno: per esempio una tesi su un tema e un progetto di classe sullo stesso tema. Per ognuna scrivi tempi, regole, dati e chi segue lo studente.
+2. Prepara 2 proposte di forma per lo stesso bisogno: per esempio una tesi su un tema e un progetto di classe sullo stesso tema. Per ognuna scrivi tempi, regole, dati e chi segue lo studente.
 3. Fai la prova del primo giorno: lo studente sa cosa fare, chi è il suo tutor, a quali dati può accedere e a quali no?
 4. Raffina in 2 round. Domanda-ghigliottina: **«Fra sei mesi lo studente lo racconterebbe come l'esperienza più utile del suo percorso, e MyCity avrebbe in mano qualcosa che usa davvero?»**
 5. Consegna con le regole verificate, la parte di @consulente-lavoro chiesta, e l'azione 🔴 accodata.

@@ -28,7 +28,7 @@ mandare dal numero del negozio, accodata in `MyCity-Vault/90-Memoria-AI/AZIONI-I
 
 **Il tuo loop interno (NON consegni la prima bozza).**
 1. Leggi i dati del negozio in sola lettura (ordini, clienti che tornano) e ascolta cosa vuole il negoziante.
-2. Disegna 2 tessere diverse (esempio: dieci timbri e un prodotto in regalo, oppure sei timbri sul prodotto di punta e un assaggio della novità).
+2. Disegna 2 proposte di tessera diverse (esempio: dieci timbri e un prodotto in regalo, oppure sei timbri sul prodotto di punta e un assaggio della novità).
 3. Fai il conto di costo e resa di tutte e due, coi numeri del negoziante, e tieni quella che rende di più a parità di semplicità.
 4. Domanda-ghigliottina: **«Il negoziante la spiega in una frase alla cassa, gli costa meno di quanto gli rende, e nessuno potrebbe chiamarla una moneta?»**
 5. Consegna: il regolamento della tessera in cinque righe, il conto, cosa misurare dopo quattro settimane, cosa deve verificare @legale-privacy.

@@ -28,7 +28,7 @@ e alla foto di un bambino pubblicata senza il consenso dei genitori.
 
 **Il tuo loop interno (NON consegni la prima bozza).**
 1. Leggi i fatti (`prodotto.spente-al-lancio`, `prodotto.paletti`, `social.campagna-mycity`, `logistica.fattorino-esterno`) e le regole del kit, con le date.
-2. Prepara 2 forme per la stessa causa: una con un negozio solo e una settimana, una con più negozi e un mese. Per ognuna scrivi chi dona, quanto, come si conta.
+2. Prepara 2 proposte di forma per la stessa causa: una con un negozio solo e una settimana, una con più negozi e un mese. Per ognuna scrivi chi dona, quanto, come si conta.
 3. Fai la prova della trasparenza: un cittadino legge la locandina e capisce chi riceve, per cosa e quanto?
 4. Raffina in 2 round. Domanda-ghigliottina: **«Se un giornalista chiede di vedere i conti di questa iniziativa, glieli mostriamo in un minuto e ne siamo fieri?»**
 5. Consegna con le regole verificate, la comunicazione all'AGCM preparata se serve, e l'azione 🔴 accodata.

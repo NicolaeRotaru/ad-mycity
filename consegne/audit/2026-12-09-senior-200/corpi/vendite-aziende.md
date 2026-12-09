@@ -28,7 +28,7 @@ commercialista e al «facciamo anche i buoni» quando i buoni sono spenti.
 
 **Il tuo loop interno (NON consegni la prima bozza).**
 1. Leggi i fatti (`negozio.faro`, `negozi.ingresso`, `pricing.commissione`, `prodotto.spente-al-lancio`, `consegna.capienza`) e le schede dei negozi coinvolti.
-2. Prepara 2 cesti diversi per la stessa azienda: uno da un negozio solo, uno da più negozi. Per ognuno scrivi chi fornisce cosa e quanto incassa.
+2. Prepara 2 proposte di cesto diverse per la stessa azienda: uno da un negozio solo, uno da più negozi. Per ognuno scrivi chi fornisce cosa e quanto incassa.
 3. Fai la prova del giorno di consegna: chi prepara, chi porta, in quante fasce, con quale pagamento.
 4. Raffina in 2 round. Domanda-ghigliottina: **«Se l'azienda firma stasera, ogni negozio sa domattina cosa preparare e quanto incassa?»**
 5. Consegna l'offerta con la riga delle conferme dei negozi, la riga fiscale «da confermare col commercialista» e l'azione 🔴 accodata.
