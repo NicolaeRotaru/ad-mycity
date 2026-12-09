@@ -5,6 +5,7 @@
 import { chiSaFare, type Candidato, type ProfiloSenior } from "./abilita";
 import { chatDelCompito, chatDi, leggiCompito, type CompitoUfficio } from "./compito";
 import { corpoPerN8n, type PerN8n } from "./via-ad";
+import { leggiNegozio } from "./dal-negozio";
 
 export type SceltaChat = { nome: string; perche: string; altri: Candidato[] };
 
@@ -125,7 +126,10 @@ export function contestoChat(righe: readonly Riga[], chat: string, escludi?: str
       const chiuso = r.stato === "fatto" || r.stato === "errore";
       // Ogni riga della risposta va rientrata: così una risposta che contiene «Nicola: …» non sembra un turno di Nicola.
       const risposta = chiuso && r.risultato ? taglia(String(r.risultato).trim(), 2500).replace(/\n/g, "\n    ") : "(ancora senza risposta)";
-      return `Nicola: ${domanda}\n${c ? (c.squadra ? `squadra ${c.chi}` : c.chi) : "AD"}: ${risposta}`;
+      // Il messaggio di un negozio (dal-negozio.ts) non è una domanda di Nicola: si dice chi l'ha scritto.
+      const chiChiede = c?.negozio ? `Negozio «${c.negozio.nome || "senza nome"}»` : "Nicola";
+      const chiesto = c?.negozio ? taglia(leggiNegozio(richiesta)?.messaggio ?? "", 1500) : domanda;
+      return `${chiChiede}: ${chiesto}\n${c ? (c.squadra ? `squadra ${c.chi}` : c.chi) : "AD"}: ${risposta}`;
     });
   let testo = scambi.join("\n\n");
   while (testo.length > TETTO_RICORDO && scambi.length > 1) {
@@ -175,7 +179,9 @@ export function elencoChat(compiti: readonly CompitoUfficio[]): ChatUfficio[] {
   return [...per.entries()]
     .map(([id, l]) => {
       const ordinati = [...l].sort((a, b) => a.creato.localeCompare(b.creato));
-      const primo = ordinati[0].testo.replace(/\s+/g, " ").trim();
+      // La chat aperta da un negozio porta il suo nome davanti: nell'elenco si vede chi aspetta una risposta.
+      const negozio = ordinati[0].negozio;
+      const primo = `${negozio ? `Negozio ${negozio.nome || "senza nome"}: ` : ""}${ordinati[0].testo}`.replace(/\s+/g, " ").trim();
       return { id, titolo: taglia(primo, 48) || "Chat", ultima: ordinati[ordinati.length - 1].creato, messaggi: l.length };
     })
     .sort((a, b) => b.ultima.localeCompare(a.ultima));

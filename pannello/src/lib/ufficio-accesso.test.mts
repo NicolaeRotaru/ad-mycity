@@ -136,12 +136,15 @@ test("la password: entra solo quella giusta", async () => {
 test("anche dentro le rotte dell'ufficio ogni GET e POST chiede il login per prima cosa", () => {
   // Il secondo battente: se il middleware un giorno non guardasse più queste rotte, il login resta.
   // Guarda TUTTE le rotte sotto /api/ufficio, anche quelle che nasceranno dopo: una rotta nuova
-  // senza il login fa diventare rossa questa prova. Fa eccezione solo l'esito, che ha il suo segreto.
+  // senza il login fa diventare rossa questa prova. Fanno eccezione solo le porte dell'elenco ESENTI della
+  // serratura (l'esito di n8n e, dal 9/12/2026, i messaggi dei negozi), che hanno il loro segreto: la prova
+  // dopo questa pretende che la loro difesa sia la prima cosa.
   const radice = new URL("../app/api/ufficio/", import.meta.url);
+  const esenti = new Set(serratura.ESENTI.map((e) => e.path.replace(/^\/api\/ufficio\//, "") + "/route.ts"));
   const rotte = (readdirSync(radice, { recursive: true }) as string[])
     .map((f) => f.split("\\").join("/"))
     .filter((f) => f === "route.ts" || f.endsWith("/route.ts"))
-    .filter((f) => f !== "compito/esito/route.ts");
+    .filter((f) => !esenti.has(f));
   assert.ok(rotte.includes("route.ts") && rotte.includes("compito/route.ts"), `rotte trovate: ${rotte.join(", ")}`);
   for (const file of rotte) {
     const testo = readFileSync(new URL(file, radice), "utf8");
@@ -155,4 +158,36 @@ test("anche dentro le rotte dell'ufficio ogni GET e POST chiede il login per pri
       assert.match(prime, /await senzaLogin\(req\)/, `${file} ${metodo}: il login non è la prima cosa`);
     }
   }
+});
+
+test("le porte dell'ufficio senza login aprono con la loro difesa, come prima cosa", () => {
+  const radice = new URL("../app/api/ufficio/", import.meta.url);
+  const porte = serratura.ESENTI.filter((e) => e.path.startsWith("/api/ufficio/"));
+  assert.ok(porte.some((e) => e.path === "/api/ufficio/dal-negozio"), "la porta dei negozi è nell'elenco");
+  for (const e of porte) {
+    const testo = readFileSync(new URL(e.path.replace(/^\/api\/ufficio\//, "") + "/route.ts", radice), "utf8");
+    const handler = [...testo.matchAll(/export async function (GET|POST|PUT|PATCH|DELETE)\(([^)]*)\)\s*\{([\s\S]*?)\n\}/g)];
+    assert.ok(handler.length > 0, `${e.path}: nessun handler trovato`);
+    for (const [, metodo, , corpo] of handler) {
+      const prima = corpo.split("\n").filter((r) => r.trim() && !r.trim().startsWith("//"))[0] ?? "";
+      assert.match(prima, new RegExp(`=\\s*${e.difesa.name}\\(`), `${e.path} ${metodo}: la difesa ${e.difesa.name} non è la prima cosa`);
+    }
+  }
+});
+
+test("la porta dei negozi: niente login, solo il suo segreto, mai quello di n8n", () => {
+  const { difesaMessaggioNegozio, difesaEsitoCompito } = serratura;
+  assert.equal(serratura.richiedeLogin("/api/ufficio/dal-negozio"), false);
+  assert.equal(serratura.richiedeLogin("/api/ufficio/dal-negozio/.."), true, "un percorso con .. non salta il login");
+  const segreto = "n".repeat(40);
+  assert.equal(difesaMessaggioNegozio({ header: { "x-mycity-segreto": segreto } }).ammessa, false, "senza segreto configurato la porta non esiste");
+  assert.equal(difesaMessaggioNegozio({ segreto: "corto", header: { "x-mycity-segreto": "corto" } }).ammessa, false, "un segreto corto non apre");
+  assert.equal(difesaMessaggioNegozio({ segreto, header: {} }).ammessa, false);
+  assert.equal(difesaMessaggioNegozio({ segreto, header: { "sec-fetch-site": "same-origin" } }).ammessa, false, "il browser del Pannello non basta");
+  assert.equal(difesaMessaggioNegozio({ segreto, header: { "x-mycity-segreto": segreto + "x" } }).ammessa, false);
+  assert.equal(difesaMessaggioNegozio({ segreto, header: { "x-mycity-segreto": segreto } }).ammessa, true);
+  // Le due porte hanno segreti diversi: quello dei negozi non apre l'esito, e viceversa (la rotta legge env diverse).
+  const rotta = readFileSync(new URL("../app/api/ufficio/dal-negozio/route.ts", import.meta.url), "utf8");
+  assert.match(rotta, /segreto: process\.env\.NEGOZI_AD_SEGRETO/);
+  assert.equal(typeof difesaEsitoCompito, "function");
 });

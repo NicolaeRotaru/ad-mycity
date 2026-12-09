@@ -137,14 +137,16 @@ test("le chiamate macchina passano SOLO col token, e solo se è configurato", ()
   assert.equal(ammessa({ header: { authorization: "Bearer qualunque" }, token: "" }), false);
 });
 
-test("le esenzioni sono due, dichiarate e motivate: il battito e la risposta dell'AD ai compiti dell'ufficio", () => {
+test("le esenzioni sono tre, dichiarate e motivate: il battito, la risposta dell'AD ai compiti dell'ufficio e i messaggi dei negozi", () => {
   assert.equal(ammessa({ percorso: "/api/heartbeat" }), true, "cron esterno, ha il suo CRON_SECRET");
   // 8/12/2026: n8n (flusso 28) rimette la risposta dell'AD; la difesa è difesaEsitoCompito, provata in c1 e ufficio-via-ad.
   assert.equal(ammessa({ percorso: "/api/ufficio/compito/esito" }), true, "n8n non è un browser: la difesa la esegue la rotta");
   assert.equal(ammessa({ percorso: "/api/ufficio/compito" }), false, "la rotta che crea i compiti resta dietro la serratura");
+  // 9/12/2026: il server del sito manda i messaggi dei negozi; la difesa è difesaMessaggioNegozio, provata in c1 e ufficio-accesso.
+  assert.equal(ammessa({ percorso: "/api/ufficio/dal-negozio" }), true, "il sito non è un browser col login: la difesa la esegue la rotta");
   assert.deepEqual(
     ESENTI.map((e) => e.path),
-    ["/api/heartbeat", "/api/ufficio/compito/esito"],
+    ["/api/heartbeat", "/api/ufficio/compito/esito", "/api/ufficio/dal-negozio"],
     "se qualcuno aggiunge un'esenzione, questo test lo dice",
   );
   for (const e of ESENTI) assert.ok(e.perche && e.perche.length > 20, `l'esenzione ${e.path} deve portare il motivo scritto`);

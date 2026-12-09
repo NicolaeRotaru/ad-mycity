@@ -12,6 +12,8 @@
  * risultato e lo riporta in parole semplici. È la stessa strada di ogni altro lavoro della coda.
  */
 
+import { bozzaPerIlNegozio, leggiNegozio } from "./dal-negozio";
+
 /** Il segno all'inizio di ogni compito dato dall'ufficio: serve a ritrovarli nella coda. */
 export const MARCA = "[ufficio]";
 export const MIN_TESTO = 3;
@@ -167,6 +169,10 @@ export type CompitoUfficio = {
   risposta: string | null;
   /** la chat dell'ufficio a cui appartiene; null per i compiti dati prima delle chat o dalle schede (la loro chat è il compito stesso: `chatDelCompito`) */
   chat: string | null;
+  /** 9/12/2026 — il negozio che ha scritto all'AD dal suo pannello (lib/ufficio/dal-negozio.ts); null per i compiti di Nicola */
+  negozio: { nome: string; telefono: string } | null;
+  /** la bozza da mandare al negozio su WhatsApp, fra le righe convenute della risposta dell'AD; null se non c'è */
+  bozza: string | null;
 };
 
 /**
@@ -195,8 +201,10 @@ export function leggiCompito(r: {
   const richiesta = String(r.richiesta ?? "");
   const m = TESTA.exec(richiesta);
   if (!m) return null;
+  // Il messaggio di un negozio: il testo da mostrare è il suo, non l'ordine fisso scritto per l'AD.
+  const negozio = leggiNegozio(richiesta);
   const i = richiesta.indexOf("\nIl compito:\n");
-  const testo = i >= 0 ? richiesta.slice(i + "\nIl compito:\n".length) : "";
+  const testo = negozio ? negozio.messaggio : i >= 0 ? richiesta.slice(i + "\nIl compito:\n".length) : "";
   const esito = r.risultato ? corto(String(r.risultato), 400) : null;
   const intero = r.risultato ? String(r.risultato).trim() : "";
   // La risposta dell'AD a un compito è il lavoro stesso: le prime 400 lettere non bastano a leggerla.
@@ -213,6 +221,8 @@ export function leggiCompito(r: {
     esito,
     risposta,
     chat: chatDi(richiesta),
+    negozio: negozio ? { nome: negozio.nome, telefono: negozio.telefono } : null,
+    bozza: negozio && r.stato === "fatto" ? bozzaPerIlNegozio(r.risultato) : null,
   };
 }
 

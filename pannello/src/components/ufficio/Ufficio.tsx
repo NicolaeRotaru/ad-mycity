@@ -29,6 +29,7 @@ import { osservazioni, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
 import { chiSaFare, type ProfiloSenior } from "@/lib/ufficio/abilita";
 import { CHAT_LUNGA, chiSeNeOccupa, elencoChat } from "@/lib/ufficio/chat";
 import { chatDelCompito, compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
+import { linkWhatsApp } from "@/lib/ufficio/dal-negozio";
 import { postiVeri } from "@/lib/ufficio/posti-veri";
 import { datiPianta, profiliDa, type Lettera, type StanzaSquadra } from "@/lib/ufficio/dal-vivo";
 import Pianta, { type OpzioniPianta, type PiantaHandle } from "./Pianta";
@@ -90,6 +91,29 @@ const CSS = `
 .uf-tasto{height:40px;padding:0 13px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#f3ebe0;background:rgba(255,236,214,0.04);border:1px solid rgba(255,236,214,0.1)}
 @media (max-width:899px){.uf-root{height:auto!important;min-height:0!important}.uf-stage{flex:none!important;height:62vh!important;min-height:377px!important}.uf-col{max-width:none!important;min-width:0!important;flex:none!important}.uf-sez{flex:none!important}.uf-dock{display:none!important}}
 `;
+
+/**
+ * La bozza per il negozio che ha scritto all'AD dal suo pannello (lib/ufficio/dal-negozio.ts, Nicola 9/12/2026:
+ * «Arriva a te nell'Ufficio»). Il bottone apre WhatsApp col testo già scritto: Nicola lo rilegge e lo manda lui.
+ */
+function BozzaPerNegozio({ c }: { c: CompitoUfficio }) {
+  if (!c.negozio || !c.bozza) return null;
+  const link = linkWhatsApp(c.negozio.telefono, c.bozza);
+  return (
+    <div className="mt-[8px] flex flex-wrap items-center gap-[8px] text-[13px]">
+      {link ? (
+        <a href={link} target="_blank" rel="noopener noreferrer" className="uf-tasto uf-g no-underline">
+          Manda su WhatsApp a {c.negozio.nome || "il negozio"}
+        </a>
+      ) : (
+        <span className="text-[#f0b04f]">Il negozio non ha lasciato un numero valido: copia la bozza e mandala tu.</span>
+      )}
+      <button type="button" onClick={() => void navigator.clipboard?.writeText(c.bozza ?? "")} className="border-0 bg-transparent p-0 text-[#b5a998] underline">
+        Copia la bozza
+      </button>
+    </div>
+  );
+}
 
 export default function Ufficio() {
   // ── i dati ────────────────────────────────────────────────────────────────────────────────────
@@ -605,7 +629,7 @@ export default function Ufficio() {
                     </button>
                   )}
                 </div>
-                <div className="line-clamp-2 break-words text-[#e6dccf]">{c.testo}</div>
+                <div className="line-clamp-2 break-words text-[#e6dccf]">{c.negozio ? `Negozio ${c.negozio.nome || "senza nome"}: ` : ""}{c.testo}</div>
                 {c.risposta ? (
                   <details className="mt-[3px] text-[#b5a998]">
                     <summary className="line-clamp-3 cursor-pointer break-words">{c.esito}</summary>
@@ -614,6 +638,7 @@ export default function Ufficio() {
                 ) : (
                   c.esito && <div className="mt-[3px] line-clamp-3 break-words text-[#b5a998]">{c.esito}</div>
                 )}
+                <BozzaPerNegozio c={c} />
               </li>
             );
           })}
@@ -1027,7 +1052,10 @@ export default function Ufficio() {
               const st = STATO_COMPITO[c.stato] ?? { parola: c.stato, colore: "#9a9aa6" };
               return (
                 <li key={c.id} className="flex flex-col gap-[5px]">
-                  <div className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-[16px_16px_4px_16px] bg-[#5b3326] px-[13px] py-[10px] text-[14px]">{c.testo}</div>
+                  <div className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-[16px_16px_4px_16px] bg-[#5b3326] px-[13px] py-[10px] text-[14px]">
+                    {c.negozio && <div className="mb-[3px] text-[12px] font-bold text-[#f0c9a8]">Negozio {c.negozio.nome || "senza nome"} · dal suo pannello</div>}
+                    {c.testo}
+                  </div>
                   <div className="w-fit max-w-[92%] rounded-[16px_16px_16px_4px] px-[13px] py-[10px] text-[14px] leading-[1.5]" style={{ background: "rgba(255,236,214,0.07)" }}>
                     <div className="mb-[3px] flex flex-wrap items-center gap-x-[8px] text-[12px]">
                       <span className="font-bold">{c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)}</span>
@@ -1035,6 +1063,7 @@ export default function Ufficio() {
                       <span className="text-[#9d9282]">{quando(c.creato)}</span>
                     </div>
                     <div className="whitespace-pre-wrap break-words text-[#e6dccf]">{c.risposta || c.esito || "Ci sta lavorando…"}</div>
+                    <BozzaPerNegozio c={c} />
                   </div>
                 </li>
               );
