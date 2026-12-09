@@ -12,6 +12,7 @@ Il 9/12 alle 22:47 hai chiesto all'Ufficio dieci senior per portare MyCity in pr
 La routine ha lavorato bene: ha letto il codice e il database, ha messo al lavoro dieci senior, ha ricontrollato i punti più gravi.
 Ma nel Pannello è arrivata solo la prima metà della risposta, e dentro c'erano tre affermazioni da correggere.
 Qui sotto c'è la risposta intera, parola per parola, con le correzioni in testa.
+Per esempio: il punto 5 con le otto azioni pronte e il punto 6 con le sette decisioni non li avevi mai visti.
 
 ## Cosa cambia per te
 Hai il piano completo in un posto solo, anche i punti 5 e 6 che non avevi visto: le otto azioni pronte e le sette decisioni.
@@ -33,6 +34,9 @@ I numeri delle ricerche al mese (punto 4.1) sono stime dei senior, non dati di G
 5. **Tre azioni del punto 5 erano già in coda.** La 3 (nascondere «PROVA - Raquel Cafè») è la card 282. La 7 (comunicato ai giornali) è la card 118. La 8 (telefonate a Vita in Centro e Confesercenti) è la card 316. Le altre cinque sono riassunte nella card nuova 337.
 6. **Privacy.** Il senior degli elenchi online ha messo il tuo nome in una ricerca web. L'ha dichiarato lui. Da ora il testo di ogni compito vieta di cercare il nome, la mail o il telefono tuoi, dei clienti e dei negozianti.
 7. **Il ramo promesso non c'era.** La routine scriveva «darmi il via per un ramo di lavoro»: con le sue istruzioni di allora non poteva aprirlo. Con quelle nuove, una volta incollate, può farlo in una PR che unisci tu.
+
+## Dettagli tecnici
+Da qui in giù la risposta della routine, parola per parola, come l'ha mandata: è l'archivio, le correzioni sono qui sopra.
 
 ---
 
