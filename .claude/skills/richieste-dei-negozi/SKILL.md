@@ -141,4 +141,6 @@ schede dalle foto.
   `lib/products/aiPatch.ts`): una modifica che non entrerebbe all'approvazione la porta la rifiuta subito (400).
 - All'approvazione ogni prodotto si scrive solo se i campi toccati sono ancora come quando hai preparato il
   lavoro: se nel frattempo sono cambiati (dal negozio, da un ordine o da un'altra richiesta), Nicola vede l'avviso
-  e il pulsante è spento.
+  e il pulsante è spento. La scrittura è tutto o niente (funzione del database `applica_richiesta_negozio`, nella
+  stessa migrazione): se il database rifiuta un prodotto, non entra niente e la richiesta torna a Nicola, che può
+  rimandarla a te col motivo.
