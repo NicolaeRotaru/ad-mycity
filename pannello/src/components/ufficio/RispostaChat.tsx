@@ -4,7 +4,7 @@
  * Una risposta della squadra nella chat dell'ufficio, formattata (Nicola, 9/12/2026: «che venga migliorato il
  * modo in cui viene scritto»). Prima il testo andava a schermo grezzo: «##» e «**» si leggevano come simboli.
  *
- * La divisione in sezioni è in @/lib/ufficio/risposta (funzione pura, provata): il punto e «Cosa non ho
+ * La divisione in sezioni è in @/lib/ufficio/risposta-chat (funzione pura, provata): il punto e «Cosa non ho
  * verificato» sempre aperti; in una risposta lunga le altre sezioni partono chiuse, con il titolo che fa da
  * indice. «Chi ci ha lavorato» e «Colleghi sentiti» in fondo, sempre visibili, e sotto l'avviso se la risposta è
  * stata tagliata. Un titolo senza niente sotto si mostra come titolo: niente sparisce.
@@ -15,7 +15,7 @@
 import { useMemo, useState } from "react";
 import type { Components } from "react-markdown";
 import MarkdownPigro from "@/components/MarkdownPigro";
-import { dividiRisposta } from "@/lib/ufficio/risposta";
+import { dividiRisposta } from "@/lib/ufficio/risposta-chat";
 import { AVVISO_TAGLIO } from "@/lib/ufficio/compito";
 
 const TITOLETTO = "mb-[5px] mt-[13px] text-[1em] font-bold leading-[1.35] text-[#fff6ea] first:mt-0";

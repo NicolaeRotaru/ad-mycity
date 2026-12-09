@@ -15,7 +15,7 @@
  * La regola che tiene (collaudo del 10/12/2026): NIENTE SI PERDE. Ogni riga che non è un separatore, un titolo o una
  * riga del piede finisce in `inizio` o nel corpo di una sezione, e un titolo resta anche senza niente sotto. Per
  * questo le righe in maiuscolo NON sono titoli: «ATTENZIONE: SOLDI VERI», «FIRMA IL CONTRATTO» o la testata di una
- * tabella sparivano dentro una sezione chiusa. Funzione pura: la prova è lib/ufficio-risposta.test.mts.
+ * tabella sparivano dentro una sezione chiusa. Funzione pura: la prova è lib/ufficio-risposta-chat.test.mts.
  */
 import { NOTA_TAGLIO } from "./compito";
 

@@ -44,8 +44,8 @@ export function quandoRoma(d: Date): string {
 // risponde»). Prima diceva solo «in parole semplici»: le risposte arrivavano lunghe fino a 20.000 caratteri, coi
 // titoli a volte in maiuscolo, a volte «4.2 |», a volte senza niente, e righe di trattini. È la regola di
 // cervello/scrittura-umana.md (il punto, cosa non ho verificato, i dettagli tecnici in fondo) detta nella forma che
-// la chat mostra: la chat divide ai «## » e tiene chiuse le sezioni di una risposta lunga (@/lib/ufficio/risposta).
-// La prova che i due si parlano è lib/ufficio-risposta.test.mts.
+// la chat mostra: la chat divide ai «## » e tiene chiuse le sezioni di una risposta lunga (@/lib/ufficio/risposta-chat).
+// La prova che i due si parlano è lib/ufficio-risposta-chat.test.mts.
 export const COME_SCRIVI =
   "Poi rispondi a Nicola. La chat dell'ufficio mostra il testo formattato (titoli «## », elenchi «- », grassetto) e in una risposta lunga tiene chiuse le sezioni: " +
   "Nicola legge il punto e apre solo quello che gli serve. Se la risposta sta in 8 righe, scrivila e basta, senza titoli. Altrimenti, in quest'ordine: " +
@@ -179,7 +179,7 @@ function preparaCompitoSenzaChat(
 export const TETTO_RISPOSTA = 16_000;
 /** Il testo dell'avviso; NOTA_TAGLIO è il pezzo esatto in fondo alla risposta, che la chat riconosce e mostra a parte. */
 export const AVVISO_TAGLIO =
-  "La risposta continuava, ma la chat ne mostra al massimo 16.000 caratteri. Chiedi qui sotto la parte che ti serve: la squadra ricorda questo scambio.";
+  "La risposta continuava, ma la chat ne mostra al massimo 16.000 caratteri. Per avere il resto, chiedi qui sotto la parte che ti serve e scrivi di cosa parla.";
 export const NOTA_TAGLIO = `\n\n${AVVISO_TAGLIO}`;
 /** Fin dove `esito` porta la risposta in una riga sola (nei riassunti): oltre, nell'elenco dei compiti si apre la risposta intera. */
 export const SOGLIA_ESITO = 400;

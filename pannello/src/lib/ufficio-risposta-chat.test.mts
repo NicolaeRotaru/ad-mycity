@@ -1,11 +1,11 @@
 /**
  * Come si mostra una risposta nella chat dell'ufficio (Nicola, 9/12/2026): titoli veri, sezioni chiuse nelle
  * risposte lunghe, il punto sempre aperto, «Chi ci ha lavorato» in fondo.
- *   node --import ./cervello/test/hook-ts.mjs --test pannello/src/lib/ufficio-risposta.test.mts
+ *   node --import ./cervello/test/hook-ts.mjs --test pannello/src/lib/ufficio-risposta-chat.test.mts
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { dividiRisposta, SOGLIA_LUNGA, TITOLI_APERTI } from "./ufficio/risposta.ts";
+import { dividiRisposta, SOGLIA_LUNGA, TITOLI_APERTI } from "./ufficio/risposta-chat.ts";
 import { leggiCompito, NOTA_TAGLIO, preparaCompito, tagliaRisposta, TETTO_RISPOSTA } from "./ufficio/compito.ts";
 
 const lungo = (parola: string) => `${parola} `.repeat(Math.ceil(SOGLIA_LUNGA / 4));
