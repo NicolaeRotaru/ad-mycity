@@ -14,7 +14,7 @@ Chi riprende parte da qui, non dalla chat.
 - Scritti, montati e collaudati: 65 su 65. Tutti passano `misura.mjs`; i quattro guardiani sono verdi; Pannello 23 file su 23.
 - Il collaudo (un agente che non li ha scritti) ha trovato 13 rilievi: 12 corretti, il 13° è CLAUDE.md (paletto 3 dice ancora
   «anteprima su WhatsApp») e va alla firma di Nicola. Rimandi al contrario: 9 senior esistenti prima, 44 (61 rimandi) dopo il collaudo.
-- Resta: la richiesta di unione in bozza, da unire dopo la #1260 (capo-del-personale) e i lavori autonomi; poi i passi «Dopo il merge» qui sotto.
+- Resta: la richiesta di unione #1264 (bozza), da unire dopo la #1260 (capo-del-personale) e i lavori autonomi; poi i passi «Dopo il merge» qui sotto.
 
 ## I comandi, in ordine (tutti dalla radice del deposito)
 1. `node consegne/audit/2026-12-09-senior-200/misura.mjs` → deve dire «N su N passano». Se un loop non dichiara le versioni:
