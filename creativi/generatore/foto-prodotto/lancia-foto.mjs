@@ -38,7 +38,7 @@ async function offerte() {
   const j = await vast('GET', `/bundles/?q=${encodeURIComponent(JSON.stringify(q))}`);
   return (j.offers || []).filter((o) => !/\b(CN|HK|RU)\b/.test(o.geolocation || '') && /RTX PRO|L40|A40|A6000|6000Ada|RTX 4090/.test(o.gpu_name) && !/CMP/.test(o.gpu_name)).sort((a, b) => stima(a).tot - stima(b).tot);
 }
-let id = null, base = null, S = randomBytes(8).toString('hex'), distrutta = false, finito = false;
+let id = null, base = null, S = randomBytes(16).toString('hex'), distrutta = false, finito = false;
 async function distruggi(motivo) {
   if (!id || distrutta) return;
   log(`DISTRUGGO la macchina ${id} (${motivo})`);
@@ -92,7 +92,7 @@ const prezzo = pieno(sc.o);
 try {
   let ist = {};
   for (let k = 0; ; k++) {
-    if (Date.now() > t0 + 20 * 60000) throw new Error('non si accende in 20 minuti');
+    if (Date.now() > t0 + 10 * 60000) throw new Error('ponte non risponde dopo 10 minuti dal noleggio');
     await dorme(15000);
     try { ist = (await vast('GET', `/instances/${id}/`)).instances || {}; } catch (e) { log('stato non letto', e.message); continue; }
     const p = ist.ports?.[`${PORTA}/tcp`]?.[0]?.HostPort;
