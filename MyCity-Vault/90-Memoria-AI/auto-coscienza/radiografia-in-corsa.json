@@ -1,24 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 23:04",
+  "aggiornato": "2026-12-09 23:46",
   "scansioni": [
-    {
-      "quando": "2026-10-30 17:26",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_421a5dce-dd7 (2 revisori qa)",
-      "trovati": 1,
-      "schede": [
-        "Se campanella ed email al cliente non partono, il freno conta il carrello come spostato, risponde 200 e agli amministratori non arriva niente"
-      ],
-      "nota": "i 6 file della correzione del freno su 1f35bb96",
-      "file": {
-        "app/api/cron/veloce-non-confermata/route.ts": "1b5300d795c6",
-        "app/api/orders/cod/route.ts": "c9e17db11347"
-      }
-    },
     {
       "quando": "2026-10-30 17:26",
       "casa": "marketplace",
@@ -7685,6 +7668,24 @@
         "pannello/src/lib/ufficio/via-ad.ts": "75817fa3f73e",
         "pannello/src/lib/useStrato.ts": "22e032e3603f",
         "pannello/src/middleware.ts": "f5e1ed9bcb77"
+      }
+    },
+    {
+      "quando": "2026-12-09 23:46",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "dopo l'unione con main (segnalino della pianta, #1289): file del tasto Rispondi riguardati di nuovo",
+      "file": {
+        "pannello/src/components/ufficio/CasellaLavoriTrovati.tsx": "8f428a316d70",
+        "pannello/src/components/ufficio/Pianta.tsx": "c12a06404603",
+        "pannello/src/components/ufficio/Ufficio.tsx": "b83009b62b58",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "5d3178b42ea8",
+        "pannello/src/lib/ufficio/caccia.ts": "352cc374522c"
       }
     }
   ]
