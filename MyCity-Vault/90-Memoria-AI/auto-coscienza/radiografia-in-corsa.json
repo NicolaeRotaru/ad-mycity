@@ -1,45 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 04:06",
+  "aggiornato": "2026-12-09 04:19",
   "scansioni": [
-    {
-      "quando": "2026-10-27 12:57",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "La newsletter risulta spenta, ma il server continua ad accettare iscrizioni e a mandare l'email di conferma"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/gift-cards/checkout/route.ts": "c501841fadd5",
-        "app/api/newsletter/route.ts": "f49c342a4372"
-      }
-    },
-    {
-      "quando": "2026-10-27 12:57",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "«AI per i negozi» risulta spenta, ma il modulo prodotto mostra ancora 8 pulsanti AI, compreso «l'AI compila nome, descrizione, categoria, prezzo»",
-        "«Traduci»: il lavoro sul catalogo si blocca quando lo si applica, ma parte e si paga quando lo si avvia",
-        "La regola «il freno vero è la rotta», scritta nel file degli interruttori, vale per 2 interruttori su 7: la rotta della newsletter iscrive anche a newsletter spenta",
-        "Nel pannello /admin/home «Drop del giorno» e «Newsletter» risultano visibili, ma la home non le disegna"
-      ],
-      "nota": "",
-      "file": {
-        "lib/ai/catalogBatch.ts": "c27115f01fb6",
-        "lib/funzioni-al-lancio.ts": "264fed9108c8",
-        "lib/home-site.ts": "f17f7a341e04"
-      }
-    },
     {
       "quando": "2026-10-27 12:57",
       "casa": "marketplace",
@@ -7474,6 +7436,34 @@
       "nota": "",
       "file": {
         "pannello/src/lib/ufficio/chat.ts": "d66a08950f14"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:19",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/schede-dalle-foto/SKILL.md": "010d451e19bf"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:19",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/censimento-macchina.mjs": "79fc50b1e57d"
       }
     }
   ]
