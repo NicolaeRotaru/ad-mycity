@@ -177,7 +177,6 @@ function analizzaQuaderno(path) {
   return { esiste: true, righe: date.length + archiviati, righe_archivio: archiviati, ultimo, vuoto: date.length === 0 && archiviati === 0, esiti_giorni: esitiGiorni };
 }
 
-
 /** Le righe-esito degli archivi di un quaderno (stessa regola della sonda), 0 se non ci sono. */
 function righeArchiviate(pathQuaderno) {
   const dir = join(pathQuaderno, "..", "archivio");

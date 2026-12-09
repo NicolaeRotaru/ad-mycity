@@ -228,7 +228,9 @@ export default function Ufficio() {
   }, [carica, caricaCompiti]);
 
   // Un compito in viaggio (dato nelle ultime due ore e non ancora finito): i compiti si rileggono ogni 13 secondi.
-  const inViaggio = useMemo(() => (compiti ?? []).some((c) => (c.stato === "in_attesa" || c.stato === "in_corso") && Date.now() - Date.parse(c.creato) < 7_200_000), [compiti]);
+  // `minuto` fra le dipendenze: un compito rimasto appeso oltre le due ore spegne il ritmo veloce da solo, anche se la
+  // lista non cambia più (le risposte 304 non toccano `compiti`).
+  const inViaggio = useMemo(() => (compiti ?? []).some((c) => (c.stato === "in_attesa" || c.stato === "in_corso") && Date.now() - Date.parse(c.creato) < 7_200_000), [compiti, minuto]);
   useEffect(() => {
     if (!inViaggio) return;
     const id = setInterval(() => {
