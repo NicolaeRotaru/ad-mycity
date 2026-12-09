@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-08 16:36** — Automatico: **99 aperte · 181 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-09 04:14** — Automatico: **100 aperte · 182 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -31,11 +31,20 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #333 — Collega Instagram e la pagina di MyCity al pubblicatore automatico · ⏳ accodata 2026-12-08 01:25 · aggiornata 2026-12-08 13:10 · @builder-automazioni
+### 🟡 #334 — Scegli come far uscire i video su TikTok · ⏳ accodata 2026-12-09 03:58 · @builder-automazioni
 
-**In parole semplici.** Il pubblicatore automatico è il flusso di n8n che fa uscire da solo i post dei clienti dell'agenzia. Oggi non può pubblicare per MyCity. L'ho controllato alle 13:00 dell'8/12: vede solo le due pagine di Tropico Latino, e nel foglio dei clienti MyCity non c'è. Meta deve dargli il permesso sulla pagina «mycity» e su mycity.pc.
+**Scelta.** Il collegamento ufficiale di TikTok chiede un esame difficile per un uso interno. Consiglio: video e testo su Telegram all'ora giusta, e pubblichi tu. «ok 334» per questa, «334 esterno» per un programma a pagamento. Dettagli: `consegne/social/mycity/collegamento-social-2026-12-09.md`.
 
-**Cosa cambia per te.** Esempio: il carosello di mercoledì 9 alle 13:00 esce da solo, anche se sei in giro. Senza questo passaggio lo pubblichi tu dal telefono, ogni volta. Con lo stesso permesso può partire anche la pubblicità da 100 € (card #296).
+Cosa cambia: i reel di MyCity escono anche su TikTok all'ora del calendario, gratis.
+Se va bene: aggiungo al calendario il promemoria TikTok su Telegram.
+
+---
+
+### 🔴 #333 — Collega Instagram e la pagina di MyCity al pubblicatore automatico · ⏳ accodata 2026-12-08 01:25 · aggiornata 2026-12-09 03:58 · @builder-automazioni
+
+**In parole semplici.** Il pubblicatore automatico è il flusso di n8n che fa uscire da solo i post dei clienti dell'agenzia. Oggi non può pubblicare per MyCity: Meta deve dargli la pagina «mycity» e mycity.pc.
+
+**Cosa cambia per te.** Esempio: il carosello di mercoledì 9 alle 13:00 esce da solo, anche se sei in giro. Senza questo passaggio lo pubblichi tu dal telefono, ogni volta.
 
 **Cosa devi fare tu.** Circa dieci minuti, dal computer.
 1. Nell'app di Instagram trasforma mycity.pc in un account professionale (Impostazioni, Tipo di account) e collegalo alla pagina Facebook «mycity».
@@ -43,12 +52,12 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 3. Nella stessa pagina, alla voce Utenti di sistema: assegna pagina e Instagram all'utente di sistema che usa già per Tropico Latino, col controllo completo.
 4. Scrivi «ok 333».
 
-**Cosa non ho verificato.** Il tuo portafoglio su Meta non lo vedo. Non so se il permesso che ha oggi l'utente di sistema basta anche per una pagina nuova. Se non basta, va rigenerato il suo codice di accesso, e te lo dico al primo tentativo.
+**Cosa non ho verificato.** Il tuo portafoglio su Meta non lo vedo. La chiave ha già i permessi per pubblicare: non va rigenerata, salvo per la pubblicità.
 
 Cosa cambia: i post e le storie di MyCity escono da soli all'ora scritta nel calendario, anche quando consegni.
 Se va bene: attivo MyCity nel foglio dei clienti, provo una storia di prova e poi carico le uscite del pacchetto (card #332) con data e ora.
 
-Dettagli: flusso «01 · Pubblica contenuti (Instagram + Facebook)» (HP8njF4fXq3aTXDa) legge il foglio «Social Clienti», righe con stato approvato e data_ora; il cliente vuole ig_user_id e fb_page_id, che scrive il flusso «10 · Attiva cliente». Controllo dell'8/12 13:00 con «AD · Calendario e Meta (a mano)»: me/accounts restituisce solo «Tropico Latino » e «El Tropico Latino»; la scheda Clienti ha 16 righe, nessuna di MyCity. Ricontrollato alle 15:49 dell'8/12 (esecuzione 16343): uguale, solo le due pagine di Tropico Latino coi loro Instagram. Le storie pubblicate dall'API non hanno l'adesivo link: resta la freccia verso «Invia messaggio». TikTok non ha pubblicatore: sempre a mano. Fatto `social.profili-mycity`.
+Dettagli: flussi, ID, permessi e controlli nello stesso file della card #334.
 
 ---
 
@@ -2181,19 +2190,6 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-## Metti la chiave dell'IA su Vercel: la modifica che riaccende i prodotti con l'IA è già unita (aggiunta 2026-12-05 22:45, aggiornata 2026-12-07 13:30)
-- **Reparto:** @tech, con l'AD.
-- **Colore:** 🔴. È una spesa nuova: ogni prodotto fatto con l'IA costa qualche centesimo. Il tetto c'è già: al massimo 20 euro al giorno, poi l'IA si ferma da sola fino al giorno dopo. La variabile del tetto su Vercel l'ho vista il 2026-12-05 alle 23:30, solo il nome.
-- **⚠️ Cambia una tua decisione:** il 24/11 hai deciso «si resta sul piano Max e non si paga MAI un'API di IA: le funzioni IA del sito restano spente». Riaccendere i prodotti con l'IA vuol dire pagare l'API. Con il tuo sì aggiorno il fatto nel registro (`ad.uso-e-crediti`). Stima mia, non misurata: circa 2 centesimi per prodotto fatto da una foto.
-- **Contenuto:** Nicola, 5/12 verso le 22:35: «I prodotti bisogna inserirli con l'IA, così come è stato ben impostato». L'interruttore nel codice è riacceso nella richiesta di unione del sito di stasera. Manca la chiave del modello: su Vercel, progetto `mycity`, non c'è `ANTHROPIC_API_KEY` (controllato stasera alle 22:45, solo i nomi delle variabili).
-  1. Su console.anthropic.com crea una chiave (API Keys → Create Key) e metti un limite di spesa mensile sull'account, per esempio 50 euro.
-  2. Su vercel.com → progetto `mycity` → Settings → Environment Variables aggiungi `ANTHROPIC_API_KEY` con quella chiave, ambiente Production, tipo Sensitive.
-  3. La richiesta 427 è già unita, il 6/12 alle 21:07 (https://github.com/NicolaeRotaru/mycity/pull/427). Finché manca la chiave, i pulsanti dell'IA rispondono «servizio non configurato».
-- **Cosa cambia:** il fornaio di Pane Quotidiano, nella pagina «Nuovo prodotto», fa una foto alla focaccia e la scheda si compila da sola: nome, descrizione, categoria e caratteristiche. Lui controlla il prezzo e pubblica. Tornano anche «AI sul catalogo», la dettatura a voce e il codice a barre. Lo sfondo bianco delle foto resta spento: usa un altro servizio a pagamento, che su Vercel non c'è, e ha un interruttore suo.
-- **Se va bene:** provi tu un prodotto dalla foto dal pannello di Pane Quotidiano; se la scheda esce giusta, lo dici ai negozi alla prossima visita.
-
----
-
 ## Rispondi alle domande sui difetti del sito (2026-12-05 08:40)
 - **Contenuto:** 32 voci in consegne/riparazioni/2026-12-04-duecento/per-nicola.md.
 - **Anche (5/12 23:50):** tre scelte per spendere meno, capitolo 6 di consegne/audit/2026-12-05-lezioni-duecento/analisi.md: «sì prove comuni», «sì migrazioni», «sì sessione unica».
@@ -2324,5 +2320,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 181.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 182.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.
