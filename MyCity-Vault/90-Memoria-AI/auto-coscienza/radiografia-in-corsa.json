@@ -5,22 +5,6 @@
     {
       "quando": "2026-10-27 12:57",
       "casa": "marketplace",
-      "dimensione": "deploy-sre",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "Con le foto configurate a metà, il riepilogo della copia notturna indica una causa sbagliata («rclone non è installato» oppure «mancano il secchio di destinazione e le sue chiavi»)"
-      ],
-      "nota": "",
-      "file": {
-        ".github/workflows/backup-db.yml": "1f16e2cc57e0"
-      }
-    },
-    {
-      "quando": "2026-10-27 12:57",
-      "casa": "marketplace",
       "dimensione": "frontend-ux",
       "repo": "marketplace",
       "modo": "ad",
@@ -59,22 +43,6 @@
         "components/NewsletterForm.tsx": "a8dd77412185",
         "components/home/ShopOfMonthHero.tsx": "4000561dbac1",
         "components/seller/QuickAiTools.tsx": "3dfc1c03d817"
-      }
-    },
-    {
-      "quando": "2026-10-27 12:57",
-      "casa": "marketplace",
-      "dimensione": "sicurezza-auth",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "Commento e prova dicono che senza la chiave di servizio il Drop spento risponde comunque 409, ma la rotta vera in quel caso risponde 503"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/admin/daily-drops/route.ts": "8b05eaa1c0e4"
       }
     },
     {
@@ -7422,6 +7390,34 @@
         "pannello/src/lib/ufficio/chat.ts": "4bfd7fb97739",
         "pannello/src/lib/ufficio/via-ad.ts": "020e69ea534c",
         "pannello/src/middleware.ts": "f5e1ed9bcb77"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:17",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/mappa-copertura.mjs": "1ff4744f0310"
+      }
+    },
+    {
+      "quando": "2026-12-09 03:20",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/mappa-copertura.mjs": "ce4932a5c976"
       }
     },
     {
