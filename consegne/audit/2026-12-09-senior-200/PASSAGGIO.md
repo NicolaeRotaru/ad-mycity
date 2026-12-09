@@ -17,6 +17,9 @@ Chi riprende parte da qui, non dalla chat.
 - 03:52 — Nicola: «il totale è 201». La #1260 è unita in questo ramo (a `e82903ee1`) con `unione-1260.py`: 201 senior, guardiani verdi.
   Se la #1260 riceve altri commit: `git merge origin/claude/gallant-volta-k3tn0q`, poi `python3 consegne/audit/2026-12-09-senior-200/unione-1260.py`,
   `monta.mjs`, `genera-squadra-ufficio.mjs`, `chiusura-loop.mjs --sonda`, guardiani e prove.
+  ⚠️ Se la #1260 è già unita in main (le unioni si fanno a commit unico, «squash»), l'unione si rifà da `origin/main`, non dal suo ramo.
+- La riga della Carta è cambiata alle 03:49 nei lavori autonomi (frase «PRESO: t-xxxxxx entro AAAA-MM-GG · perché», commit `edf2de7` su
+  `claude/gallant-curie-m7vm42`). Dopo la loro unione: merge di main, `monta.mjs`, `node cervello/carta-caccia.mjs --scrivi`, prova `ufficio-caccia`.
 - Rosse sull'unione, non nostre: 3 prove sulla `pagella-squadra.mjs` della #1260 (rosse anche da sola) e il punto cieco del lavoro aperto (+218, lo risolve la #1263).
 - Resta: la richiesta di unione #1264 (bozza), da unire dopo la #1260 (capo-del-personale) e i lavori autonomi; poi i passi «Dopo il merge» qui sotto.
 
