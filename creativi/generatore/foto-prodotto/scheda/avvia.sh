@@ -3,7 +3,7 @@
 # Prepara ComfyUI + Qwen-Image-Edit-2509 fp8 (Apache-2.0) + Lightning 4 passi, poi lancia lavora.py. Nessuna chiave nostra.
 set -u
 export DEBIAN_FRONTEND=noninteractive
-W=/work; OUT=$W/out; COMFY=/workspace/ComfyUI; MOD=$COMFY/models
+W=/work; OUT=$W/out; COMFY=/workspace/ComfyUI; MOD=/workspace/modelli
 mkdir -p $OUT/foto $W/jobs
 say() { echo "[$(date +%H:%M:%S)] $*"; }
 for v in CONTAINER_ID CONTAINER_API_KEY; do
@@ -68,6 +68,7 @@ T1="$(python3 -c 'import torch;print(torch.__version__)')"
 [ "$T0" = "$T1" ] || { say "TORCH CAMBIATO $T0 -> $T1"; echo '{"errore":"torch cambiato"}' > $OUT/fine.json; exit 7; }
 python3 -c "import torch;print('torch',torch.__version__,torch.cuda.get_device_name(0),torch.cuda.get_device_properties(0).total_memory//2**20,'MiB')" || exit 8
 say "ComfyUI installato"
+for d in diffusion_models text_encoders vae loras; do rm -rf $COMFY/models/$d; ln -s $MOD/$d $COMFY/models/$d; done
 mkdir -p $COMFY/input; tar xzf $W/pacco.tgz -C $COMFY/input
 while [ ! -f $W/scarichi.fine ]; do sleep 3; done
 say "download finiti: $(tail -4 $OUT/scarichi.log | tr '\n' ' ')"
