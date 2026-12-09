@@ -357,7 +357,7 @@ Nicola delle 02:51: «in questo momento tante sessioni stanno lavorando sulla pa
 assicurati che non si pestano i piedi a vicenda». Ogni file ha un padrone solo. Chi deve toccare un file non suo scrive
 prima al padrone e alla coordinatrice. La mappa è stata mandata alle sessioni 1, 3, 4 e 5 e a quella sull'API alle 02:59.
 
-**L'ordine delle richieste di unione** (aggiornato alle 05:25). Già entrate: la #1263 alle 03:49, la #1265 alle 04:01,
+**L'ordine delle richieste di unione** (aggiornato alle 11:48). Già entrate: la #1263 alle 03:49, la #1265 alle 04:01,
 la porta #1262 alle 04:15, N8N#55 alle 04:16, la #1268 alle 04:30, la #1259 alle 04:31, N8N#56 della guardia alle 04:35,
 la memoria delle unioni #1270 alle 04:38, il social #1266 alle 04:42, la guardia #1271 alle 04:49, la radiografia #1258
 alle 04:55, il capo del personale #1260 alle 05:01, la bacheca #1269 alle 05:02, la #1273 alle 05:10, i 201 senior #1264
@@ -365,9 +365,16 @@ alle 05:13 e la chat del Worker #1272 alle 05:24. Aperta resta solo la #1267 dei
 non sceglie fra restringi, continua e semplifica. Dopo la scelta, la #1267 unisce `main` e lancia
 `node cervello/carta-caccia.mjs --scrivi` dentro la sua stessa richiesta. Così i 201 senior ricevono la riga nuova della
 Carta in una richiesta sola. L'ha deciso la coordinatrice alle 05:50, e «Senior a 201» non apre più la sua richiesta
-piccola. Dopo l'unione della #1267 la grafica apre da `main` la sessione due, quella che cambia la pagina vera. Il ramo
-della grafica `claude/stoic-mayer-dc50q7` tocca solo file nuovi e alle 05:17 si univa a `main` senza conflitti. Le unisce
-«Review PR e migration» appena sono verdi. Chi viene dopo fa il merge di `main` prima dell'unione. Alle 05:24
+piccola.
+
+**La grafica non aspetta più la #1267** (dalle 11:45). Nicola ha chiesto alla grafica: «Ma la nuova grafica non l'hai
+aggiunta?». La sessione due parte subito e fa prima i pezzi nuovi: `disegno/`, `Pianta.tsx`, `Scheda.tsx`,
+`posti-veri.ts` e il guscio nuovo. Non tocca i file della #1267: `ScrivaniaSenior.tsx`, `CasellaLavoriTrovati.tsx`,
+`caccia*.ts`, `scrivania.ts`, `compito.ts` e le loro rotte. L'unico file in comune è `Ufficio.tsx`. La grafica lo
+cambia per ultimo e prima scrive alla coordinatrice e ai lavori autonomi. Chi entra in `main` per secondo si adatta. Se
+entra prima la grafica, il guscio lascia un posto con un nome chiaro e la #1267 ci monta la casella e la scrivania. Se
+entra prima la #1267, li monta la grafica. Il ramo della grafica è sempre `claude/stoic-mayer-dc50q7`.
+Le unisce «Review PR e migration» appena sono verdi. Chi viene dopo fa il merge di `main` prima dell'unione. Alle 11:48
 `AZIONI-IN-ATTESA.md` su `main` è a 198.850 caratteri su 200.000, misurati in JavaScript.
 La carta #337 della #1258 era la stessa scelta della #335 della guardia: tolta alle 04:36, il referto rimanda alla #335.
 
