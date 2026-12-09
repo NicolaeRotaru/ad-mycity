@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#14110e">
+<canvas id="a" style="display:block;width:1000px;height:860px"></canvas>
+<canvas id="b" style="display:block;width:1000px;height:640px;margin-top:8px"></canvas>
+<canvas id="c" style="display:block;width:1000px;height:640px;margin-top:8px"></canvas>
+<canvas id="d" style="display:block;width:1000px;height:640px;margin-top:8px"></canvas>
+<canvas id="e" style="display:block;width:1000px;height:640px;margin-top:8px"></canvas>
+<script src="data5.js"></script><script src="abilita.js"></script><script src="render5.js"></script>
+<script>
+function prova(id, o, zoom, H){ var cv=document.getElementById(id), dpr=1; cv.width=1000; cv.height=H; var cam = zoom ? camStanza(UFF.D, zoom, 1000, H) : camTutta(UFF.D, 1000, H);
+ var f=document.createElement('canvas'); f.width=1000; f.height=H; o.zoom=zoom; disegnaFermo(f, UFF.D, o, cam, dpr); var g=cv.getContext('2d'); g.drawImage(f,0,0); disegnaVivo(g, UFF.D, o, cam, dpr, 1.3); }
+var R = function(n){ return UFF.D.r.filter(function(r){return r[0]===n;})[0]; };
+var ex = {'seo':'A','cro':'L','content-social':'L'};
+prova('a', {cielo:'giorno', extra:ex}, null, 860);
+var w = { nm:'AD', pts: strada(UFF.D,'AD','content-social'), t0:0, v:14 };
+var w2 = { nm:'commercialista', pts: strada(UFF.D,'commercialista','__archivio'), t0:0, v:9 };
+prova('b', {cielo:'notte', extra:ex, sel:'content-social', colleghi:['seo','recensioni-google','siti-clienti'], walkers:[w,w2], via:{AD:true, commercialista:true}}, null, 640);
+prova('c', {cielo:'giorno', extra:ex}, R('Marketing & Growth'), 640);
+prova('d', {cielo:'tramonto', posto:{'content-social':'K','seo':'K','analista':'R','finanza':'R','vendite':'T','tech':'I'}}, ['centro','x',UFF.D.w*0.18,UFF.D.r.filter(function(r){return r[1]==='z';})[0][3]-1,UFF.D.w*0.64,15,0,0,[],0], 640);
+prova('e', {cielo:'giorno'}, ['fondo','x',0,UFF.D.lobby[1]-4,UFF.D.w,UFF.D.h-UFF.D.lobby[1]+5,0,0,[],0], 640);
+console.log(JSON.stringify(w.pts.map(function(p){return [+p.x.toFixed(1),+p.y.toFixed(1)];})));
+</script></body></html>

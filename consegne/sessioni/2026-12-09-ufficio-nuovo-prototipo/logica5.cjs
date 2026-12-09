@@ -1,0 +1,13 @@
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 990, height: 700 } });
+ const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => console.log('log:', m.text().slice(0, 400)));
+ await p.goto('file://' + process.cwd() + '/logica5.html'); await p.waitForTimeout(700);
+ await p.screenshot({ path: 'shots/l5a.png' });
+ await p.evaluate(() => { C.prova('K'); C.prova('R'); C.prova('T'); C.prova('A'); }); await p.waitForTimeout(4500);
+ await p.screenshot({ path: 'shots/l5b.png' });
+ console.log('dopo', await p.evaluate(() => JSON.stringify(C.renderVals().luoghi.map(l => [l.titolo, l.n]))));
+ await p.evaluate(() => { C.prova('X'); }); await p.waitForTimeout(900); await p.screenshot({ path: 'shots/l5c.png' });
+ console.log('chip', await p.evaluate(() => C.renderVals().zoomNome));
+ await p.evaluate(() => { C.prova('0'); }); await p.waitForTimeout(900);
+ console.log('reset', await p.evaluate(() => JSON.stringify(C.renderVals().luoghi.map(l => l.n))));
+ console.log('errors', errs); await b.close(); })();

@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#14110e">
+<div style="position:relative;width:374px;height:404px"><canvas id="cv" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
+<script>class DCLogic { constructor(p){ this.props=p||{}; this.state={}; } setState(x){ var me=this; Object.assign(this.state, typeof x==='function'?x(this.state):x); if(this.componentDidUpdate) this.componentDidUpdate(); } }</script>
+<script src="logicaTel.js"></script>
+<script>
+window.C = new Component({}); C.componentDidMount(); var v = C.renderVals(); v.setCv(document.getElementById('cv'));
+window.VALS = v; console.log('tel', v.sotto, v.selStato, v.selStanza, v.chipTesto);
+</script></body></html>

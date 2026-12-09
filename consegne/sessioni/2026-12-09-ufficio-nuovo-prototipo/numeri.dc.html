@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>I numeri della nuova pianta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#f3ebe0;background:#17130f}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border-radius:13px;border:1px solid rgba(255,236,214,0.1);font-size:13px;line-height:1.4}
+.t th,.t td{padding:8px 13px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,236,214,0.07)}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.t thead th{background:#2a231e;font-size:12px;font-weight:600;color:#b5a998}
+.t tbody th{font-weight:600;color:#f3ebe0}
+.t td{color:#d9cfc2}
+.t .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.k{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;font-weight:600}
+.k i{width:8px;height:8px;border-radius:50%;flex:none}
+.h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-0.01em}
+.sub{margin:0;font-size:13px;line-height:1.5;color:#b5a998}
+.c{padding:13px;border-radius:13px;background:#221c18;border:1px solid rgba(255,236,214,0.07);display:flex;flex-direction:column;gap:5px}
+.c b{font-size:13px;font-weight:700;color:#f3ebe0}
+.c span{font-size:12px;line-height:1.45;color:#b5a998}
+.c em{font-style:normal;font-size:11px;color:#e9a084}
+</style>
+</helmet>
+<div style="width: 880px; box-sizing: border-box; padding: 34px; background: radial-gradient(700px 500px at 30% 0%, #2a221c 0%, #17130f 70%); display: flex; flex-direction: column; gap: 34px">
+  <div style="display: flex; flex-direction: column; gap: 5px">
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #e9a084">I numeri</div>
+    <h1 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">Più leggera, e ogni stanza che si accende ha un dato vero dietro</h1>
+  </div>
+
+  <section style="display: flex; flex-direction: column; gap: 13px">
+    <h2 class="h2">Fa le stesse cose e di più, consumando meno</h2>
+    <table class="t">
+      <thead>
+        <tr><th scope="col" style="width: 27%">Cosa ho misurato</th><th scope="col" style="width: 19%">Oggi</th><th scope="col" style="width: 17%">Dopo</th><th scope="col" style="width: 37%">Come</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Processore occupato a pagina ferma</th><td class="n">21% di un processore</td><td class="n">sotto il 3%</td><td>Ridisegna solo quello che si muove, 9 volte al secondo invece di 30</td></tr>
+        <tr><th scope="row">Con la pianta fuori dallo schermo</th><td class="n">21%</td><td class="n">0%</td><td>Se non la vedi, la pianta si ferma</td></tr>
+        <tr><th scope="row">Codice che la pagina scarica</th><td class="n">50 KB</td><td class="n">circa 25 KB</td><td>I profili dei senior (27 KB) arrivano solo quando ne apri uno</td></tr>
+        <tr><th scope="row">Dove comincia la pianta</th><td class="n">a 690 px, sotto la chat</td><td class="n">a circa 80 px</td><td>Una testata sola; la chat entra nella scheda accanto alla pianta</td></tr>
+        <tr><th scope="row">Lunghezza della pagina</th><td class="n">3.170 px</td><td class="n">una schermata</td><td>Tutto a colpo d'occhio, senza scorrere</td></tr>
+        <tr><th scope="row">Letture dei dati</th><td class="n">2 al minuto</td><td class="n">1 al minuto</td><td>Se niente è cambiato il server risponde «uguale a prima» e la pagina non ridisegna</td></tr>
+        <tr><th scope="row">Il codice della pagina</th><td class="n">1 file da 2.124 righe</td><td class="n">6 pezzi</td><td>Scrivere nella chat non ridisegna più tutta la pagina a ogni lettera</td></tr>
+      </tbody>
+    </table>
+    <p class="sub">«Oggi» l'ho misurato sulla pagina attuale. «Dopo» è l'obiettivo: si misura di nuovo a lavoro fatto, prima della richiesta di unione.</p>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 13px">
+    <h2 class="h2">Cosa lavora davvero, fuori dalle scrivanie</h2>
+    <p class="sub">Un posto si accende solo se c'è un dato vero dietro. Quello che non ha un dato è arredo, e la legenda lo dice.</p>
+    <table class="t">
+      <thead>
+        <tr><th scope="col" style="width: 20%">Il posto</th><th scope="col" style="width: 33%">Cosa mostra</th><th scope="col" style="width: 29%">Da dove arriva il dato</th><th scope="col" style="width: 18%">Stato</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">La tua porta</th><td>Si apre e c'è la fila quando qualcosa aspetta la tua firma</td><td>Le card «Da approvare»</td><td><span class="k" style="color: #6cc17a"><i style="background: #6cc17a"></i>Collegato</span></td></tr>
+        <tr><th scope="row">Il caffè in piazza</th><td>Chi ha consegnato un lavoro nell'ultima ora</td><td>Le consegne nel diario della squadra</td><td><span class="k" style="color: #6cc17a"><i style="background: #6cc17a"></i>Collegato</span></td></tr>
+        <tr><th scope="row">La sala riunioni</th><td>Due senior che si sono passati un lavoro nell'ultima ora</td><td>I passaggi di mano nel diario</td><td><span class="k" style="color: #6cc17a"><i style="background: #6cc17a"></i>Collegato</span></td></tr>
+        <tr><th scope="row">L'ingresso</th><td>Chi ha fatto il suo primo lavoro nelle ultime 24 ore</td><td>Il primo esito di ogni senior</td><td><span class="k" style="color: #6cc17a"><i style="background: #6cc17a"></i>Collegato</span></td></tr>
+        <tr><th scope="row">L'archivio</th><td>Quanti fogli aspettano in coda</td><td>La coda dei lavori</td><td><span class="k" style="color: #6cc17a"><i style="background: #6cc17a"></i>Collegato</span></td></tr>
+        <tr><th scope="row">La macchina</th><td>Luci verdi se il server lavora, ambra se tace</td><td>Il battito del server</td><td><span class="k" style="color: #f4c25b"><i style="background: #f4c25b"></i>Oggi tace</span></td></tr>
+        <tr><th scope="row">Lavagne e schermone</th><td>I risultati degli ultimi 7 giorni e il grafico dei 30</td><td>Gli esiti della squadra</td><td><span class="k" style="color: #6cc17a"><i style="background: #6cc17a"></i>Collegato</span></td></tr>
+        <tr><th scope="row">Orologi e luce</th><td>Giorno, tramonto e notte veri</td><td>L'ora di Piacenza</td><td><span class="k" style="color: #6cc17a"><i style="background: #6cc17a"></i>Collegato</span></td></tr>
+        <tr><th scope="row">Le cabine</th><td>Chi ha un messaggio pronto per fuori</td><td>Le card «Da approvare» col loro canale</td><td><span class="k" style="color: #b5a998"><i style="background: rgba(255,236,214,0.3)"></i>Da collegare</span></td></tr>
+      </tbody>
+    </table>
+    <p class="sub">Arredo, senza dato: biblioteca, zona relax, ping-pong, divani, piante, bagni, reception, stampante, estintori.</p>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 13px">
+    <h2 class="h2">Cosa ho preso dagli uffici delle grandi aziende tech</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 13px">
+      <div class="c"><b>Le squadre lungo le finestre</b><span>I quartieri stanno sui lati con la luce; le stanze chiuse stanno dentro.</span><em>Google Bay View, Facebook a Menlo Park</em></div>
+      <div class="c"><b>Una via principale, come in un paese</b><span>Le sale di vetro si affacciano sulla via come negozi: chi passa vede chi lavora.</span><em>Facebook MPK 20, Googleplex</em></div>
+      <div class="c"><b>La piazza al centro</b><span>Gradinata davanti allo schermone, caffè, muro verde e un albero: il posto dove ci si incrocia.</span><em>Le gradinate degli uffici tech</em></div>
+      <div class="c"><b>Il caffè vicino a tutti</b><span>Google tiene il cibo entro 150 piedi, circa 45 metri. Qui la scrivania più lontana è a 36,8 metri.</span><em>La regola dei 150 piedi di Google</em></div>
+      <div class="c"><b>Sale col nome della città</b><span>Sala Farnese e Saletta Gotico, come le sale di Airbnb rifatte su case vere del mondo.</span><em>Airbnb a San Francisco</em></div>
+      <div class="c"><b>Un posto per ogni tipo di lavoro</b><span>Cabine per telefonare, biblioteca in silenzio, angoli per due chiacchiere.</span><em>Il lavoro per attività</em></div>
+      <div class="c"><b>Verde dentro</b><span>Alberi sulla via, muri verdi, piante tra le scrivanie.</span><em>Apple Park</em></div>
+      <div class="c"><b>Il tuo ufficio a vetri sulla via</b><span>Vedi la squadra e la squadra vede se la porta è aperta.</span><em>Gli uffici a vetri dei capi tech</em></div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":1740}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
