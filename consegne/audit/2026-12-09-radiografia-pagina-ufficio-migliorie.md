@@ -7,6 +7,8 @@ autore: AD digitale (richiesta di Nicola del 9/12: «radiografia della pagina de
 
 > **In due righe.** Adesso i compiti dell'Ufficio tornano tutti «Errore», perché la chiave della routine nuova è rifiutata: serve una tua scelta.
 > Sulla pagina lavorano già sei sessioni: propongo un ordine, e dodici migliorie che nessuna di loro copre.
+>
+> **Cosa è cambiato dopo, alle 04:30 del 9/12.** L'Ufficio ora chiede la password: la porta è chiusa. Il flusso dei compiti è stato riacceso alle 04:18 da un'altra sessione dell'AD, che ha ricostruito il 28 sul 90b. Resta da provare con un compito vero: se torna l'errore della chiave, si spegne il 90b e si torna al 90. L'ordine delle sessioni lo tiene ora la coordinatrice, nella bacheca.
 
 ## In parole semplici
 Ho guardato la pagina Ufficio dal vivo alle 02:46 del 9/12, sul computer e su un telefono, senza premere niente.

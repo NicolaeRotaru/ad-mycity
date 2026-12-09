@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { cambiaCompitoUfficioSeStato, creaLavoroEsito, leggiRigheCompitiUfficio } from "@/lib/store";
 import squadra from "@/lib/ufficio/squadra.json";
 import { leggiCompito, preparaCompito, type CompitoUfficio } from "@/lib/ufficio/compito";
-import { corpoPerN8n, mandaCompito, NOTA_IN_CORSO, scegliVia } from "@/lib/ufficio/via-ad";
-import { conContesto, contestoChat } from "@/lib/ufficio/chat";
+import { mandaCompito, NOTA_IN_CORSO, scegliVia } from "@/lib/ufficio/via-ad";
+import { corpoDelCompito } from "@/lib/ufficio/chat";
+import { senzaLogin } from "@/lib/accesso-rotta";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,15 +17,19 @@ export const maxDuration = 30;
 // Dall'8/12/2026 il compito parte anche verso n8n («28 · Compito dall'Ufficio» → «90b · Chiedi all'AD per
 // l'Ufficio», o «90 · Chiedi all'AD» finché il 90b non è pronto; piano Max): il server dell'AD è spento per sempre. Le regole della strada sono in @/lib/ufficio/via-ad.
 
-/** GET: gli ultimi compiti dati dall'ufficio. `compiti: null` = la coda non si legge, non «nessun compito». */
-export async function GET() {
+/** GET: gli ultimi compiti dati dall'ufficio, solo col login. `compiti: null` = la coda non si legge, non «nessun compito». */
+export async function GET(req: NextRequest) {
+  const fuori = await senzaLogin(req);
+  if (fuori) return fuori;
   const righe = await leggiRigheCompitiUfficio(120); // le chat dell'ufficio hanno bisogno della loro storia
   const compiti = righe == null ? null : righe.map(leggiCompito).filter((c): c is CompitoUfficio => c != null);
   return NextResponse.json({ compiti });
 }
 
-/** POST {senior | stanza, testo}: mette il compito in coda. Lo stesso controllo d'ingresso di ogni API (middleware). */
+/** POST {senior | stanza, testo}: mette il compito in coda. Solo col login: il middleware lo chiede, e lo richiede la rotta. */
 export async function POST(req: NextRequest) {
+  const fuori = await senzaLogin(req);
+  if (fuori) return fuori;
   let corpo: unknown = null;
   try {
     corpo = await req.json();
@@ -61,10 +66,12 @@ export async function POST(req: NextRequest) {
 
   // In una chat l'AD riceve anche gli ultimi scambi, così «approfondisci il punto 2» si capisce. La coda tiene
   // solo il messaggio nuovo: la conversazione si ricostruisce ogni volta dalle righe della stessa chat.
-  const contesto = pronto.chat ? contestoChat((await leggiRigheCompitiUfficio(120)) ?? [], pronto.chat, lavoro.id) : "";
+  // Dal 9/12/2026 viaggia in un campo suo, `conversazione`, che n8n mette nei «dati» della routine: il campo
+  // «compito» è l'ordine di Nicola e porta solo il messaggio nuovo. Le risposte passate sono materiale.
+  const righe = pronto.chat ? ((await leggiRigheCompitiUfficio(120)) ?? []) : [];
   const invio = await mandaCompito(
     strada,
-    corpoPerN8n({ id: lavoro.id, chi: pronto.chi, esperto: pronto.esperto, squadra: pronto.squadra, richiesta: conContesto(pronto.richiesta, contesto), origine: req.nextUrl.origin }),
+    corpoDelCompito({ id: lavoro.id, chi: pronto.chi, esperto: pronto.esperto, squadra: pronto.squadra, richiesta: pronto.richiesta, chat: pronto.chat, righe, origine: req.nextUrl.origin }),
   );
   if (invio.preso) {
     // Se l'AD ha già risposto (risposta dalla memoria di n8n), la riga non è più «in coda» e questo non la tocca.
