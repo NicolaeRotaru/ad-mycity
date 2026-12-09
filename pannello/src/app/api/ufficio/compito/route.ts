@@ -5,6 +5,21 @@ import { leggiCompito, preparaCompito, type CompitoUfficio } from "@/lib/ufficio
 import { mandaCompito, NOTA_IN_CORSO, scegliVia } from "@/lib/ufficio/via-ad";
 import { corpoDelCompito } from "@/lib/ufficio/chat";
 import { senzaLogin } from "@/lib/accesso-rotta";
+import { leggiScrivania } from "@/lib/ufficio/caccia-server";
+import { contestoScrivania } from "@/lib/ufficio/scrivania";
+
+/** La scrivania non deve far perdere il compito: se non arriva in 4 secondi, il compito parte senza. */
+const ATTESA_SCRIVANIA_MS = 4_000;
+async function scrivaniaPerCompito(senior: string): Promise<string> {
+  let ferma: ReturnType<typeof setTimeout> | undefined;
+  const tempo = new Promise<string>((ok) => (ferma = setTimeout(() => ok(""), ATTESA_SCRIVANIA_MS)));
+  const lettura = leggiScrivania(senior).then(contestoScrivania).catch(() => "");
+  try {
+    return await Promise.race([lettura, tempo]);
+  } finally {
+    clearTimeout(ferma);
+  }
+}
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -69,9 +84,12 @@ export async function POST(req: NextRequest) {
   // Dal 9/12/2026 viaggia in un campo suo, `conversazione`, che n8n mette nei «dati» della routine: il campo
   // «compito» è l'ordine di Nicola e porta solo il messaggio nuovo. Le risposte passate sono materiale.
   const righe = pronto.chat ? ((await leggiRigheCompitiUfficio(120)) ?? []) : [];
+  // Un compito a un senior gli porta anche la sua scrivania (Nicola, 9/12/2026: «veri senior»). È materiale, non un
+  // ordine: va in fondo alla conversazione, mai nel compito. Solo a n8n: la coda tiene il compito di Nicola com'era.
+  const scrivania = pronto.esperto ? await scrivaniaPerCompito(pronto.esperto) : "";
   const invio = await mandaCompito(
     strada,
-    corpoDelCompito({ id: lavoro.id, chi: pronto.chi, esperto: pronto.esperto, squadra: pronto.squadra, richiesta: pronto.richiesta, chat: pronto.chat, righe, origine: req.nextUrl.origin }),
+    corpoDelCompito({ id: lavoro.id, chi: pronto.chi, esperto: pronto.esperto, squadra: pronto.squadra, richiesta: pronto.richiesta, chat: pronto.chat, righe, scrivania, origine: req.nextUrl.origin }),
   );
   if (invio.preso) {
     // Se l'AD ha già risposto (risposta dalla memoria di n8n), la riga non è più «in coda» e questo non la tocca.

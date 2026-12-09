@@ -17,6 +17,20 @@
       "conseguenza": "Dall'11/12 all'01:00 scade l'esenzione che il registro delle porte dà al programma usa-e-getta cervello/round2-applica.mjs: porte-gemelle diventa rosso, e con lui il cancello del lotto di ogni richiesta di unione. È la trappola trovata dal sesto collaudo dell'11/10, che scattava il 16/10: rinnovata invece che tolta, perché togliere il programma fa scattare falsi allarmi del sorvegliante (AR-969).",
       "fonte": "cervello/atti-con-porte.json → esenzione di cervello/round2-applica.mjs, fino_al «2026-12-10» (rinnovata il 25/11 e di nuovo il 3/12, tutte e due le volte su scelta di Nicola). porte-gemelle la confronta con la data di Greenwich (toISOString): vale per tutto il 10/12 e muore alla mezzanotte di Greenwich dell'11/12, cioè l'01:00 a Piacenza. La prova c9-governo-senza-sveglia controlla che le due date restino uguali, nei due versi.",
       "chi_la_chiude": "Chi toglie il programma, o rinnova l'esenzione, sposta questa voce in `chiuse` (intera, con la sua fonte) o ne aggiorna la data nello stesso lavoro: la prova c9 lo pretende. Chi lo toglie toglie anche, dal registro delle mutazioni, le due di AR-966 che rompono la data dell'esenzione, se nel registro delle porte non resta un'altra esenzione a scadenza: senza una data da rompere il banco le dà per cieche, e il cancello si ferma."
+    },
+    {
+      "id": "esenzione-caccia-lavori-trovati",
+      "titolo": "Correggere il controllo che scambia i lavori trovati chiusi per schede del cantiere, o la CI torna rossa per tutti",
+      "scade": "2027-01-09T01:00:00+01:00",
+      "cancello": {
+        "registro": "porte",
+        "chiave": "pannello/src/lib/ufficio/caccia.ts"
+      },
+      "colore": "🟡",
+      "chi": "una sessione di lavoro sulla macchina: insegnare al rilevatore dell'atto «chiudere-un-difetto» a guardare solo le schede del cantiere, oppure rinnovare l'esenzione con un perché nuovo",
+      "conseguenza": "Dal 9/1/2027 all'01:00 scade l'esenzione che il registro delle porte dà a pannello/src/lib/ufficio/caccia.ts: porte-gemelle diventa rosso, e con lui il cancello del lotto di ogni richiesta di unione. Il file non chiude schede del cantiere: il rilevatore prende lo stato «chiuso» di un lavoro trovato. È lo stesso falso allarme già esentato per sempre su cantiere-snello.ts.",
+      "fonte": "cervello/atti-con-porte.json → esenzione di pannello/src/lib/ufficio/caccia.ts, fino_al «2027-01-08» (nata il 2026-12-09 con la richiesta di unione dei lavori trovati e della scrivania dei senior). porte-gemelle la confronta con la data di Greenwich (toISOString): vale per tutto l'8/1 e muore alla mezzanotte di Greenwich del 9/1, cioè l'01:00 a Piacenza. La prova c9-governo-senza-sveglia controlla che le due date restino uguali, nei due versi.",
+      "chi_la_chiude": "Chi corregge il rilevatore, o rinnova l'esenzione, sposta questa voce in `chiuse` (intera, con la sua fonte) o ne aggiorna la data nello stesso lavoro: la prova c9 lo pretende."
     }
   ],
   "chiuse": [

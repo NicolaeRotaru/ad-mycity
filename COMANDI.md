@@ -114,6 +114,8 @@
 ## ⚡ Decisioni & azioni
 - **"cosa resta da fare?"** → ti mostro tutto il lavoro aperto in una pagina ([[LAVORO-APERTO]]): tuo e mio, sito e macchina, con dove sta ogni dettaglio. 🟢
 - **"cosa devo decidere?"** → ti mostro la coda delle cose da firmare ([[AZIONI-IN-ATTESA]]). 🟢
+- **"cosa hanno trovato i senior?" / "lavori trovati" / "fai cercare lavoro a [senior]"** → ti mostro i lavori che i senior hanno trovato da fare da soli: la casella «Lavori trovati dai senior» nella pagina Ufficio, o da qui `node cervello/lavori-trovati.mjs` (`--senior <nome>` per uno solo). Per farne cercare di nuovi, nel profilo del senior o della stanza premi «Fagli cercare lavoro da solo». Guardare costa zero; il modello parte solo quando affidi. 🟢
+- **"la scrivania di [senior]" / "cosa ha promesso [senior]?" / "chi è in ritardo?"** → ti mostro la scrivania del senior: il numero che porta, le promesse con la data (e quelle scadute), i passaggi dei colleghi, i lavori trovati per lui, da quanto non chiude un lavoro e la prima cosa da fare. Nella pagina Ufficio è nel suo profilo; da qui `node cervello/scrivania.mjs <senior>`. Le promesse scadute di tutta la squadra sono in rosso nella casella «Lavori trovati». La giornata di un senior vero è in `cervello/giornata-senior.md`. 🟢
 - **"ok [numero]" / "approva [azione]"** → eseguo l'azione approvata. ▶️
 - **"collega [Telegram / Gemini / …]"** → ti guido a collegare una "mano". 🟢
 - **"sblocca Garetti"** → la lista esatta dei passi per il primo negozio. 🟢

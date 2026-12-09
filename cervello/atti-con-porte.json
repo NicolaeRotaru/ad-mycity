@@ -41,6 +41,13 @@
      "perche": "Non chiude niente: costruisce la COPIA ridotta del cantiere che la Cabina mostra a Nicola, e riscrive `stato: \"chiuso\"` sulle schede già chiuse per non perdere il campo mentre le sfoltisce. È una proiezione in sola lettura del registro vero, non un atto di chiusura.",
      "natura": "strutturale",
      "perche_per_sempre": "Non chiude niente e non chiudera' mai niente: e' la proiezione ridotta del cantiere che la Cabina mostra a Nicola, e riscrive `stato: \"chiuso\"` solo per non perdere il campo mentre sfoltisce schede gia' chiuse altrove. Farla passare dalla guardia vorrebbe dire chiedere il permesso di chiudere a chi sta solo ricopiando: la risposta sarebbe sempre si', e un controllo la cui risposta e' nota non e' un controllo. Cambierebbe solo se la Cabina iniziasse a chiudere davvero le schede — e allora sarebbe una porta nuova, non questa."
+    },
+    {
+     "file": "pannello/src/lib/ufficio/caccia.ts",
+     "perche": "Non chiude nessuna scheda del cantiere: è il cacciatore dei lavori che i senior trovano da soli (la casella «Lavori trovati» dell'Ufficio). La riga che il rilevatore prende è `stato = \"chiuso\"` di un LAVORO TROVATO, cioè di una riga «CHIUSO» del registro dei lavori trovati con il suo esito; il file non legge e non scrive cantiere-difetti.json, e non importa né contratto-scheda né timbraChiusura. Farlo passare da ammissibilitaProva non avrebbe senso: quella guardia giudica la prova di una scheda del cantiere, qui una scheda non c'è.",
+     "fino_al": "2027-01-08",
+     "natura": "temporanea",
+     "si_toglie_quando": "quando il rilevatore di questo atto smette di prendere lo stato «chiuso» di oggetti che non sono schede del cantiere (per esempio guardando solo i file che scrivono in cantiere-difetti.json), oppure quando caccia.ts smette di avere uno stato «chiuso». Non è un'esenzione per sempre perché quella casella (tetto_strutturali 1) è già presa da cantiere-snello.ts per lo stesso falso allarme, e il tetto non si alza: due falsi allarmi uguali sono il segno che va corretto il rilevatore, e la data serve a non dimenticarlo."
     }
    ],
    "tetto_strutturali": 1,

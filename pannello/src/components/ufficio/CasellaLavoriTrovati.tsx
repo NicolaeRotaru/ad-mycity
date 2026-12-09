@@ -1,0 +1,300 @@
+"use client";
+
+// LA CASELLA DEI LAVORI TROVATI (Nicola, 9/12/2026: «crea una casella dentro la pagina dell'ufficio in cui ci sono tutti
+// i lavori che i senior hanno trovato da fare»). Sta in un file suo perché la pagina Ufficio la rifà la sessione della
+// grafica: lì restano solo l'import, il punto dove si monta e il tasto nel profilo.
+// Niente parte da qui: «Affidalo» prepara il compito nel profilo del senior, e lo manda Nicola. Le regole della caccia
+// sono in @/lib/ufficio/caccia (pure, provate da lib/ufficio-caccia.test.mts); la lettura nella rotta /api/ufficio/lavori-trovati.
+import { useCallback, useEffect, useRef, useState } from "react";
+import { aperto, type Caccia, type Colore, type FonteTrovato, type LavoroTrovato, type StatoTrovato } from "@/lib/ufficio/caccia";
+import { paroleNonValida, parolePromessa } from "@/lib/ufficio/scrivania";
+
+// I colori sono quelli della regola d'oro, scritti in parole.
+export type DatiTrovati = Caccia & { marketplace_letto?: string | null; marketplace_collegato?: boolean };
+const COLORE_TROVATO: Record<Colore, { parola: string; colore: string }> = {
+  rosso: { parola: "Rosso: soldi o legale, si prepara e aspetta la tua firma", colore: "#ef6b7d" },
+  giallo: { parola: "Giallo: lo fa e ti avvisa", colore: "#f0b04f" },
+  verde: { parola: "Verde: lo fa da solo", colore: "#6cc17a" },
+};
+const FONTE_TROVATO: Record<FonteTrovato, string> = {
+  senior: "l'ha scritto lui nel registro",
+  compito: "l'ha visto lavorando a un compito",
+  passaggio: "un collega gliel'ha passato",
+  marketplace: "dai dati del marketplace",
+};
+const STATO_TROVATO: Record<StatoTrovato, { parola: string; colore: string }> = {
+  nuovo: { parola: "da fare", colore: "#e6dccf" },
+  preso: { parola: "preso, con una data", colore: "#f0b04f" },
+  affidato: { parola: "affidato", colore: "#7b95ff" },
+  fatto: { parola: "fatto", colore: "#6cc17a" },
+  chiuso: { parola: "chiuso", colore: "#9d9282" },
+};
+const NOMI_FONTI: Record<keyof Caccia["fonti"], string> = {
+  registro: "il registro dei lavori trovati",
+  sala: "il registro della squadra",
+  compiti: "le risposte dei compiti",
+  marketplace: "i dati del marketplace",
+};
+const POLL_TROVATI_MS = 3 * 60_000; // la caccia cambia piano: ogni 3 minuti basta
+const PRIMI_TROVATI = 8;
+
+/** «9/12 alle 14:05», ora di Piacenza. */
+function quando(iso: string | null | undefined): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })
+      .formatToParts(d)
+      .map((x) => [x.type, x.value]),
+  );
+  return `${p.day}/${p.month} alle ${p.hour}:${p.minute}`;
+}
+
+const CHIAVE_ARCHIVIO = "ufficio.trovati.archiviati";
+
+/** I lavori trovati, riletti ogni 3 minuti, e chi li ha archiviati su questo dispositivo. */
+export function useLavoriTrovati() {
+  // undefined = non ancora letti; null = la lettura non è riuscita.
+  const [trovati, setTrovati] = useState<DatiTrovati | null | undefined>(undefined);
+  // Archiviare non cancella niente (regola base di Nicola): il lavoro resta nella fonte, qui si nasconde. Su questo dispositivo.
+  const [archiviati, setArchiviati] = useState<string[]>([]);
+  // L'elenco corrente sta anche qui, così il salvataggio parte fuori dall'aggiornamento di stato:
+  // un aggiornamento React deve solo calcolare, e in sviluppo gira due volte.
+  const archiviatiOra = useRef<string[]>([]);
+  useEffect(() => {
+    try {
+      const a = JSON.parse(localStorage.getItem(CHIAVE_ARCHIVIO) || "[]");
+      if (Array.isArray(a)) {
+        archiviatiOra.current = a.filter((x) => typeof x === "string");
+        setArchiviati(archiviatiOra.current);
+      }
+    } catch {
+      /* niente memoria locale: si parte da zero archiviati */
+    }
+  }, []);
+  const archivia = useCallback((id: string, si: boolean) => {
+    const prima = archiviatiOra.current;
+    const nuovi = si ? [...new Set([...prima, id])] : prima.filter((x) => x !== id);
+    archiviatiOra.current = nuovi;
+    setArchiviati(nuovi);
+    try {
+      localStorage.setItem(CHIAVE_ARCHIVIO, JSON.stringify(nuovi));
+    } catch {
+      /* resta solo per questa visita */
+    }
+  }, []);
+  const ricarica = useCallback(async () => {
+    try {
+      const r = await fetch("/api/ufficio/lavori-trovati", { cache: "no-store" });
+      // Login scaduto: lo dice già la riga in alto della pagina. La casella resta com'era, non «non si legge».
+      if (r.status === 401) return;
+      const j = await r.json();
+      setTrovati(r.ok && Array.isArray(j?.lavori) && j?.fonti && j?.conteggi ? j : null);
+    } catch {
+      setTrovati(null);
+    }
+  }, []);
+  useEffect(() => {
+    ricarica();
+    const id = setInterval(() => {
+      if (document.visibilityState === "visible") ricarica();
+    }, POLL_TROVATI_MS);
+    return () => clearInterval(id);
+  }, [ricarica]);
+  return { trovati, archiviati, archivia, ricarica };
+}
+export type LavoriTrovatiStato = ReturnType<typeof useLavoriTrovati>;
+
+/** La casella grande della pagina Ufficio: da fare, fatti e chiusi, archiviati. */
+export function CasellaLavoriTrovati({
+  lt,
+  nomeDi,
+  esiste,
+  vaiA,
+  affida,
+}: {
+  lt: LavoriTrovatiStato;
+  nomeDi: (nome: string) => string;
+  /** true se il nome ha un omino nella pagina (altrimenti il lavoro va all'AD). */
+  esiste: (nome: string) => boolean;
+  vaiA: (nome: string) => void;
+  affida: (l: LavoroTrovato) => void;
+}) {
+  const [vistaTrovati, setVistaTrovati] = useState<"aperti" | "finiti" | "archiviati">("aperti");
+  const [tuttiTrovati, setTuttiTrovati] = useState(false);
+  const trovati = lt.trovati;
+  const lavori = trovati?.lavori ?? [];
+  const archiviato = (l: LavoroTrovato) => lt.archiviati.includes(l.id);
+  const aperti = lavori.filter((l) => aperto(l) && !archiviato(l));
+  const finiti = lavori.filter((l) => (l.stato === "fatto" || l.stato === "chiuso") && !archiviato(l));
+  const nascosti = lavori.filter(archiviato);
+  const lista = vistaTrovati === "aperti" ? aperti : vistaTrovati === "finiti" ? finiti : nascosti;
+  const mostrati = tuttiTrovati ? lista : lista.slice(0, PRIMI_TROVATI);
+  const fonti = trovati ? (Object.keys(NOMI_FONTI) as (keyof Caccia["fonti"])[]) : [];
+  const lette = fonti.filter((f) => trovati?.fonti[f] === true).map((f) => NOMI_FONTI[f]);
+  const nonLette = fonti
+    .filter((f) => trovati?.fonti[f] !== true)
+    .map((f) => (f === "marketplace" && trovati?.marketplace_collegato === false ? `${NOMI_FONTI[f]} (non collegati al Pannello)` : NOMI_FONTI[f]));
+  const nuovi = aperti.filter((l) => l.stato === "nuovo").length;
+  const tardi = aperti.filter((l) => (l.promessa?.ritardo ?? 0) > 0).length;
+  const schede: { k: typeof vistaTrovati; parola: string; n: number }[] = [
+    { k: "aperti", parola: "Da fare", n: aperti.length },
+    { k: "finiti", parola: "Fatti e chiusi", n: finiti.length },
+    { k: "archiviati", parola: "Archiviati da te", n: nascosti.length },
+  ];
+  return (
+    <section aria-label="Lavori trovati dai senior" className="flex flex-col gap-[13px] rounded-[13px] p-[13px]" style={{ background: "rgba(255,236,214,0.03)", border: "1px solid rgba(255,236,214,0.08)" }}>
+      <div className="flex flex-wrap items-baseline gap-x-[13px] gap-y-1">
+        <h2 className="m-0 text-[15px] font-bold">Lavori trovati dai senior</h2>
+        {trovati && (
+          <span className="text-sm text-[#b5a998]">
+            {nuovi === 1 ? "1 da affidare" : `${nuovi} da affidare`}
+            {aperti.length - nuovi > 0 ? `, ${aperti.length - nuovi} già presi o affidati` : ""}
+            {tardi > 0 && <span className="text-[#ef6b7d] font-semibold">{`, ${tardi === 1 ? "1 promessa scaduta" : `${tardi} promesse scadute`}`}</span>}
+          </span>
+        )}
+        {trovati && <span className="ml-auto text-xs text-[#9d9282]">cercati alle {quando(trovati.ora).split(" ").pop()}, di nuovo fra 3 minuti</span>}
+      </div>
+      <p className="text-sm text-[#b5a998] max-w-[754px]">
+        I senior cercano da soli cosa c&apos;è da fare: nei dati del marketplace, nei lavori che un collega gli ha passato e che nessuno
+        ha raccolto, e mentre lavorano scrivono quello che hanno visto. Qui non parte niente da solo: «Affidalo» prepara il compito nel
+        profilo del senior, tu lo leggi e lo mandi.
+      </p>
+      {trovati === undefined ? (
+        <p className="text-sm text-[#9d9282]">Cerco i lavori trovati…</p>
+      ) : trovati === null ? (
+        <p className="text-sm text-[#ef6b7d]">Non riesco a leggere i lavori trovati: il Pannello non ha risposto. Riprovo fra 3 minuti.</p>
+      ) : (
+        <>
+          <div role="tablist" aria-label="Quali lavori vedere" className="flex flex-wrap gap-[8px]">
+            {schede.map((x) => (
+              <button
+                key={x.k}
+                type="button"
+                role="tab"
+                aria-selected={vistaTrovati === x.k}
+                onClick={() => {
+                  setVistaTrovati(x.k);
+                  setTuttiTrovati(false);
+                }}
+                className={`rounded-full border px-3 py-1 text-sm ${vistaTrovati === x.k ? "border-[#e9a084] text-[#f3ebe0] font-medium" : "border-[#5a4d42] text-[#b5a998] hover:border-[#b5a998]"}`}
+              >
+                {x.parola} · {x.n}
+              </button>
+            ))}
+          </div>
+          {mostrati.length ? (
+            <ul className="grid gap-[8px] lg:grid-cols-2">
+              {mostrati.map((l) => {
+                const c = COLORE_TROVATO[l.colore];
+                const st = l.stato === "preso" && !l.promessa ? { ...STATO_TROVATO.preso, parola: "preso, la data va riscritta" } : STATO_TROVATO[l.stato];
+                const nome = esiste(l.senior) ? l.senior : "AD";
+                return (
+                  <li key={l.id} className="rounded-[10px] p-[13px] border-l-4 flex flex-col" style={{ borderLeftColor: c.colore, background: "rgba(255,236,214,0.05)" }}>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#9d9282]">
+                      <span className="inline-flex items-center gap-1 font-semibold" style={{ color: st.colore }}>
+                        <span aria-hidden className="inline-block w-2 h-2 rounded-full" style={{ background: st.colore }} />
+                        {st.parola}
+                      </span>
+                      <button type="button" className="font-semibold text-[#f3ebe0] hover:underline" onClick={() => vaiA(nome)}>
+                        {nomeDi(nome)}
+                      </button>
+                      <span>
+                        {l.fonte === "passaggio" && l.da ? `${nomeDi(l.da)} gliel'ha passato` : FONTE_TROVATO[l.fonte]}
+                      </span>
+                      <span className="tabular-nums">{l.fonte === "marketplace" ? (trovati.marketplace_letto ? `letti ${quando(trovati.marketplace_letto)}` : "") : quando(l.quando)}</span>
+                    </div>
+                    <div className="text-sm font-semibold leading-snug mt-1">{l.titolo}</div>
+                    {l.perche && <div className="text-sm text-[#b5a998] mt-1 leading-snug break-words">{l.perche}</div>}
+                    {l.promessa && (
+                      <div className={`text-xs mt-1 ${l.promessa.ritardo > 0 && aperto(l) ? "text-[#ef6b7d] font-semibold" : "text-[#b5a998]"}`}>
+                        {nomeDi(l.promessa.chi === "AD" || esiste(l.promessa.chi) ? l.promessa.chi : nome)}: {parolePromessa(l)}
+                        {l.promessa.motivo ? ` (${l.promessa.motivo})` : ""}
+                      </div>
+                    )}
+                    {l.promessaNonValida && (
+                      <div className="text-xs mt-1 text-[#ef6b7d] font-semibold break-words">
+                        {nomeDi(l.promessaNonValida.chi === "AD" || esiste(l.promessaNonValida.chi) ? l.promessaNonValida.chi : nome)}: {paroleNonValida(l)}. Va riscritta.
+                      </div>
+                    )}
+                    {l.esito && <div className="text-xs text-[#b5a998] mt-1 break-words">Com&apos;è finita: {l.esito}</div>}
+                    <div className="mt-[8px] pt-[8px] flex flex-wrap items-center gap-2 mt-auto">
+                      <span className="text-xs font-medium" style={{ color: c.colore }} title={c.parola}>
+                        {l.colore === "rosso" ? "Rosso" : l.colore === "giallo" ? "Giallo" : "Verde"}
+                      </span>
+                      {(l.stato === "nuovo" || l.stato === "preso") && !archiviato(l) && (
+                        <button
+                          type="button"
+                          onClick={() => affida(l)}
+                          className="rounded-lg bg-[#b35e44] text-white text-xs font-medium px-2.5 py-1 hover:bg-[#c96a4e]"
+                        >
+                          Affidalo a {nomeDi(nome)}
+                        </button>
+                      )}
+                      <button type="button" onClick={() => lt.archivia(l.id, !archiviato(l))} className="ml-auto text-xs text-[#9d9282] hover:text-[#f3ebe0] underline">
+                        {archiviato(l) ? "Riportalo fra quelli da fare" : "Archivia"}
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="text-sm text-[#b5a998]">
+              {vistaTrovati === "aperti"
+                ? nonLette.length
+                  ? "Nelle fonti che ho letto non c'è nessun lavoro da fare. Non posso dire lo stesso di quelle che non ho letto, qui sotto."
+                  : "Nelle fonti lette non c'è nessun lavoro da fare adesso."
+                : vistaTrovati === "finiti"
+                  ? "Nessun lavoro trovato è ancora stato fatto o chiuso."
+                  : "Non hai archiviato niente."}{" "}
+              {vistaTrovati === "aperti" && "Per far cercare lavoro a un senior, tocca il suo omino e premi «Fagli cercare lavoro da solo»."}
+            </p>
+          )}
+          {lista.length > PRIMI_TROVATI && (
+            <button type="button" onClick={() => setTuttiTrovati((v) => !v)} className="text-sm font-medium hover:underline">
+              {tuttiTrovati ? "Mostrane meno" : `Mostrali tutti (${lista.length})`}
+            </button>
+          )}
+          <p className="text-xs text-[#9d9282]">
+            {lette.length ? `Ho guardato: ${lette.join(", ")}.` : "Non ho potuto guardare nessuna fonte."}
+            {nonLette.length ? ` Non ho potuto leggere: ${nonLette.join(", ")}.` : ""} Archiviare nasconde il lavoro solo su questo
+            dispositivo: non si cancella niente.
+          </p>
+        </>
+      )}
+    </section>
+  );
+}
+
+/** Nel profilo di un senior: i lavori trovati per lui, da mettere nella sua casella con un tocco. */
+export function TrovatiDelSenior({ senior, lt, metti }: { senior: string; lt: LavoriTrovatiStato; metti: (testo: string) => void }) {
+  const suoi = (lt.trovati?.lavori ?? []).filter((l) => l.senior === senior && aperto(l) && !lt.archiviati.includes(l.id));
+  return suoi.length > 0 ? (
+    <div>
+      <h3 className="text-[13px] font-semibold">Lavori che ha trovato da fare</h3>
+      <ul className="mt-1 space-y-1 text-sm">
+        {suoi.slice(0, 5).map((l) => (
+          <li key={l.id} className="flex items-start gap-2">
+            <span aria-hidden className="mt-1.5 inline-block w-2 h-2 rounded-full shrink-0" style={{ background: COLORE_TROVATO[l.colore].colore }} />
+            <span className="min-w-0">
+              <span className="font-medium">{l.titolo}</span>
+              {l.stato !== "affidato" ? (
+                <button type="button" onClick={() => metti(l.compito)} className="ml-2 text-xs underline text-[#b5a998] hover:text-[#f3ebe0]">
+                  Mettilo nella casella
+                </button>
+              ) : (
+                <span className="ml-2 text-xs text-[#9d9282]">affidato</span>
+              )}
+              {l.promessa && (
+                <span className={`block text-xs ${l.promessa.ritardo > 0 ? "text-[#ef6b7d] font-semibold" : "text-[#9d9282]"}`}>{parolePromessa(l)}</span>
+              )}
+              {l.promessaNonValida && <span className="block text-xs text-[#ef6b7d] font-semibold">{paroleNonValida(l)}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ) : null;
+}
