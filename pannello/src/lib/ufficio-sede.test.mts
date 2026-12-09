@@ -46,12 +46,13 @@ test("la squadra di oggi: tutti al posto, niente sovrapposizioni, caffè entro 4
   assert.ok(s.caffe_max_m <= CAFFE_MAX_METRI, `caffè a ${s.caffe_max_m} m`);
 });
 
-test("201 senior in 33 squadre: entrano tutti e il caffè resta entro 45 metri", () => {
-  const sq = cresciuta(201);
-  assert.equal(sq.length, 33);
+test("la squadra a 201 (33 squadre, decisa da Nicola il 9/12): entrano tutti e il caffè resta entro 45 metri", () => {
+  const quanti = Math.max(201, totaleVero);
+  const sq = cresciuta(quanti);
+  assert.ok(sq.length >= 33);
   for (const rapporto of [1.2, PHI, 1.8]) {
     const s = costruisciSede(sq, rapporto);
-    regge(s, 201);
+    regge(s, quanti);
     assert.ok(s.caffe_max_m <= CAFFE_MAX_METRI, `rapporto ${rapporto}: caffè a ${s.caffe_max_m} m`);
   }
 });

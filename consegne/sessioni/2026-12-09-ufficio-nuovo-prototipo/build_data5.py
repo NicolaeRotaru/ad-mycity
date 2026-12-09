@@ -50,7 +50,7 @@ def genera(W):
             top = y + 2.4 + bi * 7.0; yc = top + 2.9; dx = x0 + j * 2.4
             posti[nm] = [r1(dx + 1.2), r1(yc - 1.7), r1(dx), r1(yc), 2.4, -1] if sopra else [r1(dx + 1.2), r1(yc + 2.0), r1(dx), r1(yc + 0.16), 2.4, 1]
     def fila(segs, y, fi, basso=False, stretto=False, hmin=0.0):
-        hf = max([misure(len(z[8]))[3] for sg in segs for z in sg[2]] + [hmin] or [8.3])
+        hf = max([misure(len(z[8]))[3] + (0.4 if basso else 0) for sg in segs for z in sg[2]] + [hmin])  # la più alta non sporge sopra la fila
         for si, sg in enumerate(segs):
             ms = [misure(len(z[8])) for z in sg[2]]
             if not ms: continue

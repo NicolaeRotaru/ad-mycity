@@ -184,7 +184,9 @@ export function disponiSede(squadreIn: SquadraIn[], W: number): Sede {
   };
 
   const fila = (segs: Segmento[], y: number, fi: number, basso = false, stretto = false, hmin = 0) => {
-    const hf = Math.max(hmin, ...segs.flatMap((sg) => sg.z.map((z) => misure(z.membri.length)[3])));
+    // in fondo le squadre stanno 0,4 sopra il muro: la fila conta anche quel margine, così la più alta non sporge
+    // sopra la fila (con 201 senior una squadra di 9 sporgeva, e la biblioteca le finiva sopra)
+    const hf = Math.max(hmin, ...segs.flatMap((sg) => sg.z.map((z) => misure(z.membri.length)[3] + (basso ? 0.4 : 0))));
     segs.forEach((sg, si) => {
       const ms = sg.z.map((z) => misure(z.membri.length));
       if (!ms.length) return;
