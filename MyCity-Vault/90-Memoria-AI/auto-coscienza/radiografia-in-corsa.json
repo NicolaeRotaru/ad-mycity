@@ -1,24 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 23:34",
+  "aggiornato": "2026-12-09 23:45",
   "scansioni": [
-    {
-      "quando": "2026-10-30 17:26",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_421a5dce-dd7 (2 revisori qa)",
-      "trovati": 1,
-      "schede": [
-        "Se campanella ed email al cliente non partono, il freno conta il carrello come spostato, risponde 200 e agli amministratori non arriva niente"
-      ],
-      "nota": "i 6 file della correzione del freno su 1f35bb96",
-      "file": {
-        "app/api/cron/veloce-non-confermata/route.ts": "1b5300d795c6",
-        "app/api/orders/cod/route.ts": "c9e17db11347"
-      }
-    },
     {
       "quando": "2026-10-30 17:26",
       "casa": "marketplace",
@@ -7675,6 +7658,56 @@
         "pannello/src/lib/store.ts": "1327f687c97d",
         "pannello/src/lib/ufficio/caccia-server.ts": "3668592858f9",
         "pannello/src/lib/ufficio/caccia.ts": "e49b02f819e3",
+        "pannello/src/lib/ufficio/chat.ts": "d66a08950f14",
+        "pannello/src/lib/ufficio/compito.ts": "8838f8729794",
+        "pannello/src/lib/ufficio/dal-vivo.ts": "97973abbf116",
+        "pannello/src/lib/ufficio/etag.ts": "84cda067e226",
+        "pannello/src/lib/ufficio/posti-veri.ts": "b6d16b7fb440",
+        "pannello/src/lib/ufficio/scrivania.ts": "1d4ab202657c",
+        "pannello/src/lib/ufficio/sede.ts": "95137886bbfa",
+        "pannello/src/lib/ufficio/via-ad.ts": "75817fa3f73e",
+        "pannello/src/lib/useStrato.ts": "22e032e3603f",
+        "pannello/src/middleware.ts": "f5e1ed9bcb77"
+      }
+    },
+    {
+      "quando": "2026-12-09 23:45",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "spariti": [
+        "pannello/src/components/BarraScritturaChat.tsx"
+      ],
+      "nota": "riguardati dopo le correzioni del collaudo (6 minori: 4 riparati nello stesso lotto, 2 restano nella PR come non fatti)",
+      "file": {
+        "pannello/src/app/page.tsx": "d4e488d4563f",
+        "pannello/src/app/ufficio/page.tsx": "e88bb880bbf9",
+        "pannello/src/components/Accesso.tsx": "6a50d58fcbaf",
+        "pannello/src/components/Bussola.tsx": "41c3e0a0f456",
+        "pannello/src/components/ParlaCasella.tsx": "1d3806f937ed",
+        "pannello/src/components/aree/Storico.tsx": "7a87c18f972b",
+        "pannello/src/components/ufficio/CasellaLavoriTrovati.tsx": "8f428a316d70",
+        "pannello/src/components/ufficio/Pianta.tsx": "645d34f699df",
+        "pannello/src/components/ufficio/Scheda.tsx": "ea643d7d9e0d",
+        "pannello/src/components/ufficio/ScrivaniaSenior.tsx": "fa497878b4ee",
+        "pannello/src/components/ufficio/Ufficio.tsx": "bf9fff558391",
+        "pannello/src/components/ufficio/disegno/base.ts": "6eed8de0ce74",
+        "pannello/src/components/ufficio/disegno/camera.ts": "d4cd481db542",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "a6193661a381",
+        "pannello/src/components/ufficio/disegno/edificio.ts": "e87527b4cf94",
+        "pannello/src/components/ufficio/disegno/persone.ts": "0aea57005d92",
+        "pannello/src/components/ufficio/disegno/stanze.ts": "9b0b133e85ff",
+        "pannello/src/lib/accesso-rotta.ts": "f4431d52ea73",
+        "pannello/src/lib/accesso.ts": "fef9b5cb8c35",
+        "pannello/src/lib/chat-unificata.ts": "d7e0adb541b5",
+        "pannello/src/lib/serratura.ts": "84fd5e1ee5a2",
+        "pannello/src/lib/store.ts": "1327f687c97d",
+        "pannello/src/lib/ufficio/caccia-server.ts": "3668592858f9",
+        "pannello/src/lib/ufficio/caccia.ts": "352cc374522c",
         "pannello/src/lib/ufficio/chat.ts": "d66a08950f14",
         "pannello/src/lib/ufficio/compito.ts": "8838f8729794",
         "pannello/src/lib/ufficio/dal-vivo.ts": "97973abbf116",
