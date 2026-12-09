@@ -161,6 +161,8 @@ export function CasellaLavoriTrovati({
       // Si svuota solo se nel frattempo non è stato scritto altro.
       setBozzeRisposta((m) => ((m[l.id] ?? "").trim() === testo ? { ...m, [l.id]: "" } : m));
       setInRisposta((x) => (x === l.id ? null : x));
+    } catch {
+      setEsitiRisposta((m) => ({ ...m, [l.id]: { ok: false, parola: "Non so se la risposta è partita: guarda fra i compiti del senior prima di rimandarla." } }));
     } finally {
       inVolo.current.delete(l.id);
       setRisposteInVolo((m) => ({ ...m, [l.id]: false }));

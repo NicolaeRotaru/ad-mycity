@@ -465,23 +465,29 @@ export default function Ufficio() {
    */
   const rispondiTrovato = async (l: LavoroTrovato, scritto: string): Promise<string | null> => {
     const nome = info.has(l.senior) ? l.senior : "AD";
+    let r: Response;
     try {
-      const r = await fetch("/api/ufficio/compito", {
+      r = await fetch("/api/ufficio/compito", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ senior: nome, testo: rispostaPer(l, scritto) }),
       });
-      const j = await r.json().catch(() => null);
-      if (!r.ok || !j?.ok)
-        return r.status === 401 ? "Il login è scaduto: ricarica la pagina e rimetti la password. Quello che hai scritto resta qui." : j?.error || `Il Pannello ha risposto ${r.status}: la risposta non è partita.`;
+    } catch {
+      return "Non ho raggiunto il Pannello: la risposta non è partita. Quello che hai scritto resta qui, riprova.";
+    }
+    const j = await r.json().catch(() => null);
+    if (!r.ok || !j?.ok)
+      return r.status === 401 ? "Il login è scaduto: ricarica la pagina e rimetti la password. Quello che hai scritto resta qui." : j?.error || `Il Pannello ha risposto ${r.status}: la risposta non è partita.`;
+    // È partita. Quello che segue è contorno: se si inceppa, non deve dire «non è partita» e far mandare la risposta due volte.
+    try {
       if (nome !== "AD") piantaRef.current?.cammina("AD", nome, true);
       caricaCompiti();
       carica();
       lt.ricarica();
-      return null;
     } catch {
-      return "Non ho raggiunto il Pannello: la risposta non è partita. Quello che hai scritto resta qui, riprova.";
+      /* la pianta o la rilettura si rifanno al prossimo giro */
     }
+    return null;
   };
 
   const affida = async (a: Destinatario) => {
