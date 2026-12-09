@@ -737,3 +737,72 @@ test("UFFICIO · chi lavora porta un segnalino col nome sopra la testa, solo lui
   assert.deepEqual(errori, []);
   await p.close();
 });
+
+// 9/12/2026 alle 23:55 — Nicola, dopo il segnalino: «quelli che hanno consegnato faccio ancora fatica a distinguerli
+// da quelli che non c'entrano, si deve distinguere molto meglio il soggetto, nel momento in cui schiaccio sulla voce
+// specifica». Con una voce scelta: il segnalino passa a chi è di quella voce, nel suo colore; il resto della pianta
+// si scurisce mentre attorno a loro resta luce; e la legenda, che copriva l'ultima fila di uffici, si toglie.
+// ROSSA sul codice di prima: lì la voce scelta faceva solo più trasparenti gli altri, e il segnalino restava su chi lavora.
+test("UFFICIO · scelta una voce in «Il punto», chi è di quella voce ha il segnalino nel suo colore e il resto si scurisce", async () => {
+  const CONSEGNATO = ["contabilita", "designer"];
+  const { p, errori } = await apriUfficio({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" }, (pg) =>
+    pg.route("**/api/ufficio", async (r) => {
+      const risposta = await r.fetch();
+      if (risposta.status() !== 200) return r.fulfill({ response: risposta });
+      const j = await risposta.json();
+      for (const s of j.senior) s.stato = CONSEGNATO.includes(s.nome) ? "consegnato" : s.nome === "finanza" ? "lavora" : "sveglio";
+      return r.fulfill({ response: risposta, json: j });
+    }),
+  );
+  await p.waitForTimeout(1200);
+  // Quanto è chiara la pianta: tutta, e in un quadratino attorno a ognuno di quelli segnati.
+  const luce = (punti) => p.evaluate((punti) => {
+    const c = document.querySelector("canvas");
+    const dpr = c.width / c.getBoundingClientRect().width;
+    const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+    const lum = (i) => 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+    let tot = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4 * 7) { tot += lum(i); n++; }
+    const vicino = punti.map(([x, y]) => {
+      let s = 0, m = 0;
+      for (let dy = -5; dy <= 5; dy++) for (let dx = -5; dx <= 5; dx++) { s += lum((Math.round((y + dy) * dpr) * c.width + Math.round((x + dx) * dpr)) * 4); m++; }
+      return s / m;
+    });
+    const legenda = [...document.querySelectorAll("span")].filter((e) => e.textContent === "Dorme: scrivania vuota" && e.offsetParent !== null).length;
+    return { tutta: tot / n, vicino, legenda };
+  }, punti);
+  const voce = p.getByRole("button", { name: /Ha consegnato/ }).first();
+  await voce.click();
+  await p.waitForTimeout(900);
+  const segnati = await p.evaluate(() => {
+    const c = document.querySelector("canvas");
+    const dpr = c.width / c.getBoundingClientRect().width;
+    const g = c.getContext("2d");
+    return (c.__pianta.segnalini || []).map(([x, y, w, h, nome, px, py]) => {
+      const q = h === 21 ? [x + w - 4, y + h / 2] : [x + w / 2, y + 3.5];
+      const d = g.getImageData(Math.round(q[0] * dpr), Math.round(q[1] * dpr), 1, 1).data;
+      return { nome, rgb: [d[0], d[1], d[2]], persona: [px, py] };
+    });
+  });
+  assert.deepEqual(segnati.map((s) => s.nome).sort(), [...CONSEGNATO].sort(), `scelto «Ha consegnato», il segnalino deve stare solo su chi ha consegnato: lo trovo su ${JSON.stringify(segnati.map((s) => s.nome))}`);
+  for (const s of segnati) {
+    const [r, g, b] = s.rgb;
+    // Il colore di «Ha consegnato» (#6cc17a): verde, non il verde acqua di chi lavora.
+    assert.ok(Math.abs(r - 108) < 30 && Math.abs(g - 193) < 30 && Math.abs(b - 122) < 30, `il segnalino di «${s.nome}» non è verde «consegnato»: è rgb(${s.rgb.join(",")})`);
+  }
+  const conVoce = await luce(segnati.map((s) => s.persona));
+  await voce.click(); // si spegne la voce: torna la pianta di sempre
+  await p.waitForTimeout(900);
+  const senza = await luce(segnati.map((s) => s.persona));
+  assert.ok(conVoce.tutta < senza.tutta * 0.75, `con la voce scelta il resto della pianta deve scurirsi: luce media ${conVoce.tutta.toFixed(1)} contro ${senza.tutta.toFixed(1)} senza voce`);
+  // Quello che conta è quanto risalta: la luce attorno a chi è segnato divisa per la luce media della pianta.
+  // Di notte anche attorno a lui cala un po' (i vicini svegli non fanno più luce): per questo non si guarda il valore da solo.
+  conVoce.vicino.forEach((v, i) => {
+    const prima = senza.vicino[i] / senza.tutta, dopo = v / conVoce.tutta;
+    assert.ok(dopo > prima * 1.5, `«${segnati[i].nome}» deve risaltare almeno una volta e mezzo di più: risalto ${dopo.toFixed(2)} con la voce, ${prima.toFixed(2)} senza (luce ${v.toFixed(1)} su ${conVoce.tutta.toFixed(1)}, prima ${senza.vicino[i].toFixed(1)} su ${senza.tutta.toFixed(1)})`);
+  });
+  assert.equal(conVoce.legenda, 0, "con una voce scelta la legenda deve togliersi: copriva l'ultima fila di uffici");
+  assert.equal(senza.legenda, 1, "senza voce scelta la legenda deve tornare");
+  assert.deepEqual(errori, []);
+  await p.close();
+});
