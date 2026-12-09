@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-09 entro 23:49 | AD (`session_01R8112Kp8WKT5aGrpbLzs84`) | Nicola: **«il controllo deve essere su tutto del singolo prodotto»**. Il filtro dei testi dell'IA restava spento perché chiede una chiave a pagamento. Al suo posto: un controllo fisso e gratuito del sito su tutto il prodotto, all'invio dell'AD e all'«Approva». In più l'AD rilegge prodotto e foto prima di mandare. Nel ramo della mycity#432. |
 | 2026-12-09 23:05 | AD (`session_01R8112Kp8WKT5aGrpbLzs84`) | Nicola: **«io approvo tutto e tu glielo metti da solo»**. Il prodotto dalle foto approvato va in vetrina da solo, se è completo. Per un alimento servono allergeni e ingredienti scritti dal negozio. La bozza del sito resta senza la sua approvazione. In Admin nasce una pagina sola, «Da approvare». Nel ramo della mycity#432. |
 | 2026-12-09 22:41 | Nicola stesso, su GitHub | **Unisce la #1284**, l'ufficio sul telefono della riga delle 19:59. Ripara anche il difetto della foto delle 22:19: col computer la pianta intera non tornava. |
 | 2026-12-09 22:23 | AD (`session_01R8112Kp8WKT5aGrpbLzs84`) | **«continua con il tutto o niente e il quarto collaudo».** Sulle richieste dei negozi (mycity#432) l'«Approva» diventa una scrittura sola del database, tutto o niente, dentro la migrazione 999zs. **La 999zs non si applica** finché il quarto collaudo non regge. L'unione della #432 e della #1285 aspetta. |
