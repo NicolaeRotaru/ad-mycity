@@ -111,7 +111,7 @@ test("i compiti dati si rileggono dalla coda: chi, testo, stato, esito; gli altr
     squadra: false,
     testo: "Trova la causa del bug del carrello",
     esito: "Trovata: il prezzo arrotondato. Dettagli…",
-    risposta: null,
+    risposta: "Trovata: il prezzo arrotondato.\n\nDettagli…",
     chat: null,
   });
   const st = preparaCompito({ stanza: "Bandi", testo: "Bandi aperti" }, SQUADRA, ADESSO);

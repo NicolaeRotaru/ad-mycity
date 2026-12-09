@@ -41,6 +41,28 @@ export function ultimiGiorni(adesso: number, n = GIORNI_BATTITO): string[] {
   return out;
 }
 
+/** Quante righe della coda al massimo per il battito. Se la lettura ne porta tante quante il tetto, è tagliata. */
+export const TETTO_LAVORI_BATTITO = 2000;
+
+/**
+ * I lavori della coda per il battito: TUTTI quelli finiti dei 60 giorni, non le ultime righe. Prima il battito
+ * riceveva le ultime 34 righe della coda (quelle che la pagina usa per le ultime mosse) e le contava come 60 giorni:
+ * i giorni non letti risultavano «letti e vuoti», e la frase sotto il grafico inventava una crescita (collaudo del
+ * 9/12: 34 lavori contati su 240, tracce in 9 giorni su 60). `leggi` chiede alla coda i lavori aggiornati da `dal`
+ * in poi; una lettura fallita o tagliata dal tetto vale null, cioè «non letti»: meglio dire «non so» che contare metà.
+ */
+export async function lavoriPerBattito(
+  leggi: (dal: string, limite: number) => Promise<LavoroLeggero[] | null>,
+  adesso: number,
+  giorni = GIORNI_BATTITO,
+): Promise<LavoroLeggero[] | null> {
+  // Un giorno di margine prima del primo: il giorno di Piacenza comincia alle 23 o alle 22 del giorno prima in UTC.
+  const dal = new Date(Date.parse(`${ultimiGiorni(adesso, giorni)[0]}T00:00:00Z`) - 86_400_000).toISOString();
+  const righe = await leggi(dal, TETTO_LAVORI_BATTITO);
+  if (righe == null || righe.length >= TETTO_LAVORI_BATTITO) return null;
+  return righe;
+}
+
 export function calcolaBattito(input: {
   roster: string[];
   sala: RigaSala[] | null;
@@ -51,7 +73,10 @@ export function calcolaBattito(input: {
   adesso: number;
   giorni?: number;
 }): Battito | null {
-  if (input.sala == null && input.quaderni == null && input.lavori == null) return null;
+  // Un chiusura-loop.json scritto da un programma di prima del 9/12 non ha `esiti_giorni`: quella fonte non è
+  // «letta e vuota» (412 tracce su 443 il 9/12 vengono dai quaderni), è non letta.
+  const quaderni = input.quaderni?.some((q) => q.esiti_giorni != null && typeof q.esiti_giorni === "object") ? input.quaderni : null;
+  if (input.sala == null && quaderni == null && input.lavori == null) return null;
   const giorni = ultimiGiorni(input.adesso, input.giorni ?? GIORNI_BATTITO);
   const indice = new Map(giorni.map((g, i) => [g, i]));
   const roster = new Set(input.roster);
@@ -72,7 +97,7 @@ export function calcolaBattito(input: {
     if (!Number.isFinite(t) || t > input.adesso + 10 * 60_000) continue;
     segna(normalizzaChi(r.reparto, roster), giornoPiacenza(t), 1, "sala");
   }
-  for (const q of input.quaderni ?? []) {
+  for (const q of quaderni ?? []) {
     const chi = normalizzaChi(q.reparto, roster);
     // Un quaderno che non è di un senior (o del direttore) non accende nessuno.
     if (chi !== q.reparto && !(chi === "AD" && /^ad$/i.test(q.reparto))) continue;
@@ -88,7 +113,7 @@ export function calcolaBattito(input: {
     giorni,
     totale,
     perChi,
-    fonti: { sala: input.sala == null ? null : fonti.sala, quaderni: input.quaderni == null ? null : fonti.quaderni, lavori: input.lavori == null ? null : fonti.lavori },
+    fonti: { sala: input.sala == null ? null : fonti.sala, quaderni: quaderni == null ? null : fonti.quaderni, lavori: input.lavori == null ? null : fonti.lavori },
   };
 }
 

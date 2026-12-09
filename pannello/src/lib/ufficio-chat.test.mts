@@ -233,8 +233,13 @@ test("in una chat aperta la persona toccata da Nicola vince sulla risposta breve
   assert.equal(chiSeNeOccupa("sì, procedi", PROFILI, "finanza", STANZE, true)?.nome, "finanza");
 });
 
-test("sotto i 3 caratteri non sceglie nessuno, anche in una chat aperta", () => {
-  assert.equal(chiSeNeOccupa(" sì ", PROFILI, null, STANZE, true), null);
+// Prima qui c'era la regola opposta («sotto i 3 caratteri nessuno, anche in una chat aperta»). Le due radiografie
+// dell'Ufficio del 9/12 l'hanno segnata come difetto: «ok», «sì» e «no» non si potevano mandare. Il server li accetta
+// dentro una chat (MIN_RISPOSTA in compito.ts); il collaudo ha trovato la pagina che teneva spento «Manda».
+test("dentro una chat aperta «sì», «ok» e «no» partono e vanno all'AD; fuori, sotto i 3 caratteri, nessuno", () => {
+  for (const r of [" sì ", "ok", "no", "Ok"]) assert.equal(chiSeNeOccupa(r, PROFILI, null, STANZE, true)?.nome, "AD", r);
+  assert.equal(chiSeNeOccupa("s", PROFILI, null, STANZE, true), null, "una lettera sola non è ancora una risposta");
+  assert.equal(chiSeNeOccupa(" sì ", PROFILI, null, STANZE, false), null, "senza una chat aperta «sì» non risponde a niente");
 });
 
 test("contaParole: gli spazi e gli a capo in più non contano, l'apostrofo non spezza", () => {

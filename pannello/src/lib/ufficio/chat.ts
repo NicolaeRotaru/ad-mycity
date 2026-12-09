@@ -3,7 +3,7 @@
 // stessa ricerca «chi lo sa fare» della casella in alto, e se nessuno ha quelle parole nel mansionario
 // il compito va all'AD, che sceglie lui. La partenza è quella di sempre: POST /api/ufficio/compito.
 import { chiSaFare, type Candidato, type ProfiloSenior } from "./abilita";
-import { chatDelCompito, chatDi, leggiCompito, type CompitoUfficio } from "./compito";
+import { chatDelCompito, chatDi, leggiCompito, MIN_RISPOSTA, type CompitoUfficio } from "./compito";
 import { corpoPerN8n, type PerN8n } from "./via-ad";
 
 export type SceltaChat = { nome: string; perche: string; altri: Candidato[] };
@@ -63,7 +63,8 @@ export function sullUfficio(testo: string, stanze: readonly string[] = []): { uf
 
 /**
  * Chi si occupa della richiesta scritta in chat. `scelto` è il nome che Nicola ha toccato per cambiare
- * persona: vale solo se è l'AD o un senior che esiste. Sotto i 3 caratteri non c'è ancora una richiesta.
+ * persona: vale solo se è l'AD o un senior che esiste. Sotto i 3 caratteri non c'è ancora una richiesta, tranne
+ * dentro una chat aperta: lì «sì», «ok», «no» sono una risposta (MIN_RISPOSTA, la stessa regola del server).
  * `stanze` sono i titoli delle stanze dell'ufficio. `chatAperta`: la chat ha già degli scambi, quindi un
  * messaggio fino a PAROLE_RISPOSTA_BREVE parole va all'AD.
  */
@@ -75,7 +76,8 @@ export function chiSeNeOccupa(
   chatAperta = false,
 ): SceltaChat | null {
   const t = testo.trim();
-  if (t.length < 3) return null;
+  // Il collaudo del 9/12: il server accettava «sì» in una chat, ma qui il bottone «Manda» restava spento.
+  if (t.length < (chatAperta ? MIN_RISPOSTA : 3)) return null;
   const { ufficio, resto } = sullUfficio(t, stanze);
   const candidati = resto.length >= 3 ? chiSaFare(resto, profili, 4) : [];
   if (scelto && (scelto === "AD" || profili.some((p) => p.nome === scelto))) {

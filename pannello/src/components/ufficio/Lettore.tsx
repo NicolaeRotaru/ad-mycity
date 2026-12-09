@@ -264,7 +264,8 @@ export default function Lettore({ compito: c, lista, nomeDi, colore, fermo, onCh
           <button ref={chiudiRef} type="button" onClick={() => (zitto(), onChiudi())} aria-label="Chiudi il lettore (Esc)" className={tasto} style={bordo}>
             ✕
           </button>
-          <div className="flex min-w-0 flex-1 flex-col">
+          {/* Almeno 200 punti per il nome: sul telefono i bottoni vanno a capo invece di schiacciarlo a zero (collaudo del 9/12). */}
+          <div className="flex min-w-[200px] flex-1 flex-col">
             <h2 id="uf-let-titolo" className="m-0 flex min-w-0 items-center gap-[8px] text-[17px] font-extrabold leading-tight">
               <span aria-hidden className="h-[10px] w-[10px] flex-none rounded-full" style={{ background: colore }} />
               <button type="button" onClick={() => (c.squadra ? null : onApriSenior(c.chi))} className="truncate border-0 bg-transparent p-0 text-left font-extrabold text-[#fff6ea] hover:underline">
@@ -280,7 +281,7 @@ export default function Lettore({ compito: c, lista, nomeDi, colore, fermo, onCh
               {testo && (c.stato === "fatto" || c.stato === "errore") ? ` · ${minuti === 1 ? "un minuto" : `${minuti} minuti`} di lettura` : ""}
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-[5px]">
+          <div className="ml-auto flex flex-wrap items-center gap-[5px]">
             {puoParlare && testo && (
               <button type="button" onClick={leggiAVoce} aria-pressed={voce} className={tasto} style={voce ? { ...bordo, background: "rgba(233,160,132,0.18)", color: "#ffc2a8" } : bordo}>
                 {voce ? "■ Ferma" : "▶ Ascolta"}

@@ -550,6 +550,29 @@ export async function leggiLavoriOppureNull(limit: number): Promise<Lavoro[] | n
 }
 
 /**
+ * I lavori finiti (o finiti in errore) aggiornati da `dal` in poi, solo i campi che servono al battito dell'ufficio
+ * (pannello/src/lib/ufficio/battito.ts, `lavoriPerBattito`). `null` se la memoria non risponde.
+ */
+export async function leggiLavoriFinitiDal(dal: string, limit: number): Promise<Pick<Lavoro, "created_at" | "updated_at" | "stato" | "tipo" | "esperto">[] | null> {
+  if (!memoryConnected()) return null;
+  const params = new URLSearchParams({
+    select: "created_at,updated_at,stato,tipo,esperto",
+    stato: "in.(fatto,errore)",
+    updated_at: `gte.${dal}`,
+    order: "updated_at.desc",
+    limit: String(limit),
+  });
+  try {
+    const res = await sbGet(`${URL}/rest/v1/lavori?${params}`, { headers: headers(), cache: "no-store" });
+    if (!res.ok) return null;
+    const j = await res.json();
+    return Array.isArray(j) ? j : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * I compiti dati dall'ufficio (/ufficio), dal più recente: le righe la cui richiesta comincia col segno
  * «[ufficio]». `null` se la lettura non riesce, come leggiLavoriOppureNull: «nessun compito» e «non so»
  * sono due cose diverse.

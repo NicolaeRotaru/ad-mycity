@@ -279,6 +279,9 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
   if (o.posta && L.n) {
     var PX = cam.ox + (L.n[0] + L.n[2] / 2) * cam.k, PY = cam.oy + (L.n[1] - 0.6) * cam.k - 40, sal = o.fermo ? 0 : Math.sin(t * 3) * 1.5;
     var ex = Math.round(PX - 14), ey = Math.round(PY + sal);
+    // Non copre il nome dell'ufficio («Nicola»): se lo tocca, si sposta alla sua destra (collaudo del 9/12).
+    var tg = L._targhe || [];
+    for (var ti = 0; ti < tg.length; ti++) { var qq = tg[ti]; if (ex - 4 < qq[0] + qq[2] + 2 && ex + 37 > qq[0] && ey - 9 < qq[1] + qq[3] + 2 && ey + 23 > qq[1]) { ex = Math.round(qq[0] + qq[2] + 10); ti = -1; } }
     g.fillStyle = 'rgba(0,0,0,0.3)'; rr(g, ex + 1, ey + 3, 28, 19, 3); g.fill();
     g.fillStyle = '#fbf3e4'; rr(g, ex, ey, 28, 19, 3); g.fill();
     g.strokeStyle = '#b35e44'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(ex + 2, ey + 2); g.lineTo(ex + 14, ey + 11); g.lineTo(ex + 26, ey + 2); g.stroke();

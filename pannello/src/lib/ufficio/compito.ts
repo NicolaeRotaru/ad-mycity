@@ -176,7 +176,7 @@ export type CompitoUfficio = {
   testo: string;
   /** l'inizio del risultato, quando c'è */
   esito: string | null;
-  /** il risultato intero (fino a 8.000 caratteri), solo quando `esito` non basta a contenerlo */
+  /** il risultato intero (fino a 8.000 caratteri), con gli a capo: anche quando è corto e `esito` lo contiene già */
   risposta: string | null;
   /** la chat dell'ufficio a cui appartiene; null per i compiti dati prima delle chat o dalle schede (la loro chat è il compito stesso: `chatDelCompito`) */
   chat: string | null;
@@ -212,9 +212,10 @@ export function leggiCompito(r: {
   const testo = i >= 0 ? richiesta.slice(i + "\nIl compito:\n".length) : "";
   const esito = r.risultato ? corto(String(r.risultato), 400) : null;
   const intero = r.risultato ? String(r.risultato).trim() : "";
-  // La risposta dell'AD a un compito è il lavoro stesso: le prime 400 lettere non bastano a leggerla.
-  const tagliato = intero.replace(/\s+/g, " ").length > 400;
-  const risposta = tagliato ? (intero.length > 8000 ? intero.slice(0, 7999) + "…" : intero) : null;
+  // La risposta dell'AD a un compito è il lavoro stesso: le prime 400 lettere non bastano a leggerla. Anche quella
+  // corta viaggia intera, con gli a capo: schiacciata su una riga sola (l'`esito`) perdeva i blocchi del «punto
+  // adesso», e l'elenco diceva «Fatto» a una risposta che chiedeva qualcosa a Nicola (collaudo del 9/12).
+  const risposta = intero ? (intero.length > 8000 ? intero.slice(0, 7999) + "…" : intero) : null;
   return {
     id: r.id,
     creato: r.created_at,
@@ -231,8 +232,8 @@ export function leggiCompito(r: {
 
 /**
  * Il compito come lo legge la caccia ai lavori (lib/ufficio/caccia): il testo INTERO, dove sta il segno del lavoro
- * affidato, e la risposta grezza, dove stanno le righe TROVATO. leggiCompito taglia il testo a 280 lettere e tiene
- * la risposta corta solo nell'esito schiacciato su una riga: alla caccia servono intere (collaudo del 9/12/2026).
+ * affidato, e la risposta grezza, dove stanno le righe TROVATO. leggiCompito taglia il testo a 280 lettere e la
+ * risposta a 8.000: alla caccia servono intere (collaudo del 9/12/2026).
  */
 export function compitoPerCaccia(r: Parameters<typeof leggiCompito>[0]): (CompitoUfficio & { testo: string; risposta: string | null }) | null {
   const c = leggiCompito(r);

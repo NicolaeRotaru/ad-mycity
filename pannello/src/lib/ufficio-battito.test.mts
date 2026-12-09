@@ -9,7 +9,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { calcolaBattito, giornoPiacenza, statiAlGiorno, ultimiGiorni } from "./ufficio/battito.ts";
+import { calcolaBattito, giornoPiacenza, lavoriPerBattito, statiAlGiorno, TETTO_LAVORI_BATTITO, ultimiGiorni } from "./ufficio/battito.ts";
 import { leggiSala } from "./ufficio/stato.ts";
 
 // Le date del vault sono ora di Piacenza: d'inverno UTC+1.
@@ -53,6 +53,8 @@ test("registro, quaderni e coda si sommano nel giorno giusto e sul senior giusto
       { created_at: "2026-12-09T10:00:00Z", updated_at: "2026-12-09T10:20:00Z", stato: "fatto", tipo: "analisi", esperto: "finanza" },
       { created_at: "2026-12-09T10:00:00Z", updated_at: "2026-12-09T10:20:00Z", stato: "in_attesa", tipo: "analisi", esperto: "finanza" },
       { created_at: "2026-12-09T10:00:00Z", updated_at: "2026-12-11T10:20:00Z", stato: "fatto", tipo: "analisi", esperto: "tech" }, // nel futuro
+      // nel futuro di un'ora e mezza ma nello stesso giorno di Piacenza (le 23:30): la guardia sul futuro la tiene fuori
+      { created_at: "2026-12-09T22:00:00Z", updated_at: "2026-12-09T22:30:00Z", stato: "fatto", tipo: "analisi", esperto: "tech" },
     ],
     aIso,
     adesso,
@@ -78,4 +80,28 @@ test("la macchina del tempo: chi ha lavorato quel giorno, chi era sveglio, chi d
   assert.deepEqual(statiAlGiorno(perChi, nomi, 2), { seo: "C", tech: "M", finanza: "M" }, "tech quel giorno non c'era ancora");
   assert.deepEqual(statiAlGiorno(perChi, nomi, 9), { seo: "S", tech: "C", finanza: "M" }, "7 giorni dopo seo è ancora sveglio");
   assert.deepEqual(statiAlGiorno(perChi, nomi, 10), { seo: "D", tech: "S", finanza: "M" }, "8 giorni dopo seo dorme");
+});
+
+test("una fonte non letta resta null anche quando le altre ci sono", () => {
+  const b = calcolaBattito({ roster, sala: null, quaderni: [{ reparto: "seo", esiti_giorni: {} }], lavori: null, aIso, adesso })!;
+  assert.deepEqual(b.fonti, { sala: null, quaderni: 0, lavori: null }, "il registro non letto non è «zero tracce»");
+  // un chiusura-loop.json di prima del 9/12, senza esiti per giorno: i quaderni sono non letti, non vuoti
+  assert.equal(calcolaBattito({ roster, sala: null, quaderni: [{ reparto: "seo" }, { reparto: "tech" }], lavori: null, aIso, adesso }), null);
+  const conSala = calcolaBattito({ roster, sala: [], quaderni: [{ reparto: "seo" }], lavori: null, aIso, adesso })!;
+  assert.equal(conSala.fonti.quaderni, null);
+});
+
+// Il collaudo del 9/12: il battito riceveva le ultime 34 righe della coda e le contava come 60 giorni.
+test("i lavori del battito sono quelli dei 60 giorni; una lettura tagliata o fallita vale «non letti»", async () => {
+  const chieste: { dal: string; limite: number }[] = [];
+  const righe = [{ created_at: "2026-11-01T10:00:00Z", updated_at: "2026-11-01T10:20:00Z", stato: "fatto", tipo: "analisi", esperto: "seo" }];
+  const letti = await lavoriPerBattito(async (dal, limite) => (chieste.push({ dal, limite }), righe), adesso);
+  assert.deepEqual(letti, righe);
+  // chiede dal primo dei 60 giorni (11/10) con un giorno di margine per il fuso, non le ultime N righe
+  assert.equal(chieste[0].dal, "2026-10-10T00:00:00.000Z");
+  assert.equal(ultimiGiorni(adesso)[0], "2026-10-11");
+  assert.equal(chieste[0].limite, TETTO_LAVORI_BATTITO);
+  const pieno = Array.from({ length: TETTO_LAVORI_BATTITO }, () => righe[0]);
+  assert.equal(await lavoriPerBattito(async () => pieno, adesso), null, "tante righe quante il tetto: la lettura è tagliata");
+  assert.equal(await lavoriPerBattito(async () => null, adesso), null, "la memoria non risponde: non letti");
 });

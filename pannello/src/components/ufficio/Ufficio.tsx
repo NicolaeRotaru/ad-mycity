@@ -40,7 +40,8 @@ import Lettore from "./Lettore";
 import Microfono from "./Microfono";
 import { useMeteo, VeloMeteo } from "./Meteo";
 import MarkdownPigro from "@/components/MarkdownPigro";
-import { anteprima, appenaArrivate, durata, esitoDi, haRisposta, nonLette } from "@/lib/ufficio/risposta";
+import { anteprima, appenaArrivate, daSegnareLetta, durata, esitoDi, haRisposta, nonLette } from "@/lib/ufficio/risposta";
+import { leggiCompitiConImpronta } from "@/lib/ufficio/leggi-compiti";
 import { statiAlGiorno } from "@/lib/ufficio/battito";
 import { chiAlPosto, COL, contaStanza, DOVE_POSTO, impostaDati, inAttesa, luce, MACCHINA, MACCHINA_TESTO, NOME_ST, oraPiacenza, statoDi, statoMacchina } from "./disegno/base";
 
@@ -109,7 +110,7 @@ const CSS = `
 .uf-md h1,.uf-md h2,.uf-md h3,.uf-md h4{color:#fff6ea;font-weight:750;line-height:1.25;margin:34px 0 13px;scroll-margin-top:89px}
 .uf-md h1{font-size:23px}.uf-md h2{font-size:20px}.uf-md h3{font-size:17px}.uf-md h4{font-size:15px}
 .uf-md p{margin:0 0 13px}
-.uf-md ul,.uf-md ol{margin:0 0 13px;padding-left:21px}
+.uf-md ul,.uf-md ol{margin:0 0 13px;padding-left:21px}.uf-md ul{list-style:disc}.uf-md ol{list-style:decimal}.uf-md li::marker{color:#e9a084}
 .uf-md li{margin:3px 0}
 .uf-md a{color:#e9a084;text-decoration:underline}
 .uf-md strong{color:#fff6ea}
@@ -180,22 +181,19 @@ export default function Ufficio() {
   /** Cosa fare quando arriva una risposta: lo aggiorna ogni disegno della pagina (ha bisogno della pianta e degli avvisi). */
   const annunciaRef = useRef<(arrivati: CompitoUfficio[]) => void>(() => {});
   const caricaCompiti = useCallback(async () => {
-    try {
-      const r = await fetch("/api/ufficio/compito", { cache: "no-store", headers: etagCompiti.current ? { "If-None-Match": etagCompiti.current } : undefined });
-      if (r.status === 304) return;
-      // Login scaduto: lo dice già la riga in alto. La lista resta com'era.
-      if (r.status === 401) return;
-      const j = await r.json();
-      const lista: CompitoUfficio[] | null = r.ok && Array.isArray(j?.compiti) ? j.compiti : null;
-      etagCompiti.current = lista ? r.headers.get("ETag") : null;
-      setCompiti(lista);
-      if (lista) {
-        const arrivati = appenaArrivate(compitiPrima.current, lista);
-        compitiPrima.current = lista;
-        if (arrivati.length) annunciaRef.current(arrivati);
-      }
-    } catch {
-      setCompiti(null);
+    // L'impronta vale solo insieme alla lista che descrive: dopo un intoppo di rete si scorda (lib/ufficio/leggi-compiti).
+    const letta = await leggiCompitiConImpronta<CompitoUfficio>(
+      (e) => fetch("/api/ufficio/compito", { cache: "no-store", headers: e ? { "If-None-Match": e } : undefined }),
+      etagCompiti.current,
+    );
+    etagCompiti.current = letta.etag;
+    if (!letta.cambiata) return;
+    const lista = letta.lista;
+    setCompiti(lista);
+    if (lista) {
+      const arrivati = appenaArrivate(compitiPrima.current, lista);
+      compitiPrima.current = lista;
+      if (arrivati.length) annunciaRef.current(arrivati);
     }
   }, []);
 
@@ -431,9 +429,13 @@ export default function Ufficio() {
   }, [compiti, minuto]);
   const apriLettore = (id: string) => {
     setLettore(id);
-    segnaLette([id]);
     setBiglietto(null);
   };
+  // Letta quando la risposta c'è ed è aperta nel lettore: anche se arriva mentre il lettore è già aperto su quel compito.
+  useEffect(() => {
+    const id = daSegnareLetta(lettore, compiti, letti);
+    if (id) segnaLette([id]);
+  }, [lettore, compiti, letti]);
 
   // Il numero delle risposte nuove nel titolo della scheda del browser: si vede anche da un'altra scheda.
   const titoloBase = useRef<string | null>(null);
@@ -546,12 +548,29 @@ export default function Ufficio() {
   useEffect(() => {
     if (!viaggia) return;
     if (giorno == null || giorno >= dp.G.length - 1) {
-      setViaggia(false);
-      return;
+      // All'ultimo giorno il film resta un attimo su oggi, poi l'ufficio torna dal vivo da solo (collaudo del 9/12:
+      // restava su «Com'era 9 dic», col velo seppia e senza posta, finché Nicola non premeva Esc).
+      const fine = setTimeout(() => {
+        setViaggia(false);
+        setGiorno(null);
+      }, 1332);
+      return () => clearTimeout(fine);
     }
     const id = setTimeout(() => setGiorno((g) => (g == null ? 0 : Math.min(dp.G.length - 1, g + 1))), 333);
     return () => clearTimeout(id);
   }, [viaggia, giorno, dp.G.length]);
+  // Entrando nella macchina del tempo la pianta si porta sullo schermo: sul telefono il battito sta sotto, e il banner
+  // «Com'era …» restava fuori, più in alto (collaudo del 9/12). Sul computer la pianta è già lì e non si muove niente.
+  const eraNelTempo = useRef(false);
+  useEffect(() => {
+    const ora = giorno != null;
+    if (ora && !eraNelTempo.current) {
+      const el = stageRef.current;
+      const r = el?.getBoundingClientRect();
+      if (el && r && (r.top < 0 || r.top > window.innerHeight * 0.618)) el.scrollIntoView({ block: "start", behavior: fermo ? "auto" : "smooth" });
+    }
+    eraNelTempo.current = ora;
+  }, [giorno, fermo]);
   const tornaAOggi = () => {
     setViaggia(false);
     setGiorno(null);
@@ -695,7 +714,8 @@ export default function Ufficio() {
     const tasto = (e: KeyboardEvent) => {
       const scrive = (e.target as HTMLElement | null)?.closest?.("textarea, input, select, [contenteditable='true']");
       const ck = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k";
-      if (!ck && (e.key !== "/" || scrive || e.altKey || e.ctrlKey || e.metaKey)) return;
+      // Mentre si scrive in un campo nessuna scorciatoia: sul Mac Ctrl+K lì cancella fino a fine riga (collaudo del 9/12).
+      if (scrive || (!ck && (e.key !== "/" || e.altKey || e.ctrlKey || e.metaKey))) return;
       if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
       e.preventDefault();
       inputCmd.current?.focus();
@@ -1626,9 +1646,10 @@ export default function Ufficio() {
       <div className="flex flex-wrap items-center gap-[5px]">
         {(
           [
-            ["tutte", `Tutte · ${risposte.length}`],
-            ["nuove", `Da leggere · ${nuove.length}`],
-            ["tocca", `Chiedono a te · ${toccaATe.length}`],
+            // Con la coda non letta niente numeri: «0» direbbe «letta e vuota» (collaudo del 9/12).
+            ["tutte", compiti == null ? "Tutte" : `Tutte · ${risposte.length}`],
+            ["nuove", compiti == null ? "Da leggere" : `Da leggere · ${nuove.length}`],
+            ["tocca", compiti == null ? "Chiedono a te" : `Chiedono a te · ${toccaATe.length}`],
           ] as const
         ).map(([k, etichetta]) => (
           <button key={k} type="button" aria-pressed={filtroPosta === k} onClick={() => setFiltroPosta(k)} className="uf-g h-[32px] rounded-full border px-[13px] text-[12px] font-semibold" style={{ borderColor: "rgba(255,236,214,0.12)", background: filtroPosta === k ? "#f3ebe0" : "transparent", color: filtroPosta === k ? "#1a1410" : "#e6dccf" }}>

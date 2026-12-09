@@ -79,9 +79,14 @@ export function leggiPunto(testo: string | null | undefined): Punto {
 }
 
 /** «Tocca a te: niente.» non è una decisione per Nicola. */
+// «niente», «per ora nulla», «zero», «non devi fare niente», «non c'è niente da firmare», «—». Il confine della parola
+// è scritto a mano con /u: `\b` non scatta dopo una lettera accentata, e «non c'è» non veniva mai riconosciuto
+// (collaudo del 9/12). «nota: serve la tua firma» resta una richiesta: «no» deve essere una parola intera.
+const NIENTE_PER_TE =
+  /^(?:(?:per ora|per adesso|per il momento|al momento|adesso|oggi|ancora)[,\s]+)?(?:niente|nulla|nessuna?|no|zero|n\/a|non (?:ti )?serve|non c['’]è|non devi|non ti chiedo|non ho bisogno)(?=$|[^\p{L}])|^[—–-]+\.?$/iu;
 export function chiedeQualcosa(toccaATe: string | null): boolean {
   if (!toccaATe) return false;
-  return !/^(niente|nulla|nessun[ao]?|no|non (ti )?serve|non c'è)\b/i.test(toccaATe.replace(/^[«"“(]/, "").trim());
+  return !NIENTE_PER_TE.test(toccaATe.replace(/^[«"“(]/, "").trim());
 }
 
 export type EsitoParola = { parola: string; colore: string; tono: "attesa" | "lavoro" | "fatto" | "tocca" | "errore" | "spento" };
@@ -182,6 +187,18 @@ export const haRisposta = (c: { stato: string }) => c.stato === "fatto" || c.sta
 export function nonLette<T extends { id: string; stato: string; aggiornato: string }>(compiti: readonly T[], letti: ReadonlySet<string>, base: string | null): T[] {
   const tBase = base ? Date.parse(base) : NaN;
   return compiti.filter((c) => haRisposta(c) && !letti.has(c.id) && (!Number.isFinite(tBase) || Date.parse(c.aggiornato) > tBase));
+}
+
+/**
+ * La risposta aperta nel lettore da segnare come letta, o null. Solo quando la risposta c'è: un compito aperto mentre è
+ * ancora in viaggio non ha niente da leggere, e segnarlo letto lì faceva arrivare la risposta senza numero, senza busta
+ * e senza «(1)» nel titolo (collaudo del 9/12). Se la risposta arriva col lettore aperto su quel compito, la si sta
+ * leggendo: allora sì.
+ */
+export function daSegnareLetta(aperto: string | null, compiti: readonly { id: string; stato: string }[] | null | undefined, letti: ReadonlySet<string>): string | null {
+  if (!aperto || letti.has(aperto)) return null;
+  const c = (compiti ?? []).find((x) => x.id === aperto);
+  return c && haRisposta(c) ? aperto : null;
 }
 
 /** I compiti che sono appena passati a «risposta arrivata» fra due letture. */

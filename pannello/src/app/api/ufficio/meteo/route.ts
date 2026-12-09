@@ -21,8 +21,10 @@ export async function GET(req: NextRequest) {
       const r = await fetch(URL_METEO, { cache: "no-store", signal: AbortSignal.timeout(4_000) });
       if (r.ok) {
         const j = await r.json();
-        const codice = Number(j?.current?.weather_code);
-        const gradi = Number(j?.current?.temperature_2m);
+        // Number(null) vale 0: un campo vuoto diventava «sereno, 0 gradi», un tempo inventato (collaudo del 9/12).
+        const num = (v: unknown) => (typeof v === "number" ? v : typeof v === "string" && v.trim() ? Number(v) : NaN);
+        const codice = num(j?.current?.weather_code);
+        const gradi = num(j?.current?.temperature_2m);
         if (Number.isFinite(codice)) tempo = { ...tempoDaCodice(codice), gradi: Number.isFinite(gradi) ? Math.round(gradi) : null, letto: String(j?.current?.time ?? "") };
       }
     } catch {

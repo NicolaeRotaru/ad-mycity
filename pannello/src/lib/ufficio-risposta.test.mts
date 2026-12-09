@@ -8,7 +8,8 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { anteprima, appenaArrivate, chiedeQualcosa, durata, esitoDi, leggiPunto, nonLette, paroleErrore, risposteSuggerite, titoliDi } from "./ufficio/risposta.ts";
+import { anteprima, appenaArrivate, chiedeQualcosa, daSegnareLetta, durata, esitoDi, leggiPunto, nonLette, paroleErrore, risposteSuggerite, titoliDi } from "./ufficio/risposta.ts";
+import { leggiCompito } from "./ufficio/compito.ts";
 
 const SEO =
   "## Il punto adesso\n\nFatto. Sì, ho capito: vuoi che chi cerca su Google trovi MyCity in prima pagina. Ho messo al lavoro dieci senior.\n\n" +
@@ -48,6 +49,11 @@ test("«Tocca a te» solo quando chiede davvero qualcosa", () => {
   assert.equal(chiedeQualcosa("Nulla da fare."), false);
   assert.equal(chiedeQualcosa("Nessuna decisione."), false);
   assert.equal(chiedeQualcosa("Una firma."), true);
+  // le forme del «niente» che il collaudo del 9/12 ha trovato scambiate per una richiesta
+  for (const f of ["per ora niente.", "Al momento nulla.", "zero.", "non devi fare niente.", "non c'è niente da firmare.", "Non c’è niente.", "Non serve.", "«niente».", "no.", "—"])
+    assert.equal(chiedeQualcosa(f), false, f);
+  // e le richieste vere che cominciano come un «no» restano richieste
+  for (const f of ["nota: serve la tua firma.", "nominare il commercialista entro venerdì.", "nessuno l'ha ancora firmato: firmalo tu."]) assert.equal(chiedeQualcosa(f), true, f);
 });
 
 test("l'anteprima è la frase che conta, non l'intestazione", () => {
@@ -91,4 +97,42 @@ test("durata e titoli", () => {
   assert.equal(durata("2026-12-09T20:00:00Z", "2026-12-09T21:05:00Z"), "in un'ora e 5 minuti");
   assert.equal(durata("x", "y"), null);
   assert.deepEqual(titoliDi(SEO), ["Il punto adesso", "1. Cosa hanno fatto"]);
+});
+
+// Il collaudo del 9/12: una risposta corta (fino a 400 lettere) arrivava all'elenco schiacciata su una riga sola, e
+// l'elenco diceva «Fatto» a una risposta che chiedeva qualcosa a Nicola. La prova passa dalla porta vera, leggiCompito,
+// cioè dalla stessa strada che fa la riga della coda prima di arrivare all'elenco.
+test("una risposta corta arriva all'elenco intera: «Tocca a te» resta «Tocca a te»", () => {
+  const riga = (risultato: string) => ({
+    id: "11111111-1111-4111-8111-111111111111",
+    created_at: "2026-12-09T21:00:00Z",
+    updated_at: "2026-12-09T21:05:00Z",
+    stato: "fatto",
+    richiesta: "[ufficio] Compito di Nicola per «vendite»\nIl compito:\nprepara il messaggio",
+    risultato,
+  });
+  const corta = "Il punto adesso\n\nFatto: ho preparato il messaggio per il fornaio.\n\nIn corso: niente.\n\nTocca a te: scrivi «ok fornaio» per mandarlo.\n";
+  assert.ok(corta.length < 400, "è proprio una risposta corta");
+  const c = leggiCompito(riga(corta))!;
+  assert.equal(esitoDi(c).parola, "Tocca a te");
+  assert.deepEqual(risposteSuggerite(c.risposta ?? c.esito ?? ""), ["ok fornaio"]);
+  const saluto = leggiCompito(riga(CIAO))!;
+  assert.equal(esitoDi(saluto).parola, "Fatto");
+  assert.match(anteprima(saluto), /^il compito delle 17:41/);
+});
+
+// Il collaudo del 9/12: aprire un compito mentre era in viaggio lo segnava letto, e la risposta arrivava già letta.
+test("un compito aperto mentre è in viaggio non è letto: lo diventa quando la risposta arriva col lettore aperto", () => {
+  const inViaggio = [{ id: "a", stato: "in_corso" }];
+  const arrivata = [{ id: "a", stato: "fatto" }];
+  assert.equal(daSegnareLetta("a", inViaggio, new Set()), null, "in viaggio non c'è niente da leggere");
+  assert.equal(daSegnareLetta("a", arrivata, new Set()), "a", "la risposta è arrivata e il lettore è aperto lì");
+  assert.equal(daSegnareLetta("a", arrivata, new Set(["a"])), null, "già letta");
+  assert.equal(daSegnareLetta(null, arrivata, new Set()), null);
+  assert.equal(daSegnareLetta("a", null, new Set()), null, "coda non letta: niente da segnare");
+  // e la posta conta la risposta arrivata dopo che il compito era stato aperto in viaggio
+  const letti = new Set<string>();
+  const id = daSegnareLetta("a", inViaggio, letti);
+  if (id) letti.add(id);
+  assert.equal(nonLette([{ id: "a", stato: "fatto", aggiornato: "2026-12-09T22:00:00Z" }], letti, "2026-12-09T20:00:00Z").length, 1);
 });

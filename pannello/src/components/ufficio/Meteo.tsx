@@ -71,9 +71,13 @@ export function VeloMeteo({ tempo, fermo }: { tempo: Tempo | null; fermo: boolea
     let raf = 0;
     let vis = true;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Cambiare width cancella il disegno: con «riduci movimento» il velo fermo si ridisegna (collaudo del 9/12: il
+    // primo richiamo di ResizeObserver lo cancellava e il velo non si vedeva mai).
+    let pronto = false;
     const misura = () => {
       cv.width = Math.round(cv.clientWidth * dpr);
       cv.height = Math.round(cv.clientHeight * dpr);
+      if (pronto && fermo) disegna(0);
     };
     misura();
     const ro = new ResizeObserver(misura);
@@ -133,6 +137,7 @@ export function VeloMeteo({ tempo, fermo }: { tempo: Tempo | null; fermo: boolea
       disegna(dt);
       raf = requestAnimationFrame(passo);
     };
+    pronto = true;
     if (fermo) disegna(0);
     else raf = requestAnimationFrame(passo);
     const torna = () => {
