@@ -369,8 +369,18 @@ ricostruzione del 28, poi il 28. Le condizioni: #1262 e N8N#55 unite, `PANNELLO_
 
 **Decisione di Nicola, alle 03:47,** arrivata a «New session» (`session_01R8112MudDcNBzWuVGhdZVJ`): «crea tu la password».
 `PANNELLO_PASSWORD` creata su Vercel alle 03:47: progetto ad-mycity, solo produzione, tipo sensitive, 28 caratteri a caso.
-Il primo passo della consegna della porta è fatto. Prima di unire la #1262 Nicola deve avere in mano la password: una
-variabile sensitive Vercel non la fa più rileggere. Chiesto alla sessione alle 03:49.
+Il primo passo della consegna della porta è fatto. Una variabile sensitive Vercel non la fa più rileggere: la sessione
+conferma di aver consegnato a Nicola il file con la password alle 03:47, nella sua chat, con l'invito a salvarla nel
+gestore delle password. Nelle anteprime di Vercel la variabile non c'è: lì l'Ufficio resta chiuso a tutti (letto in
+`lib/accesso.ts`, non provato su un'anteprima).
+
+**Decisione di Nicola, verso le 03:50,** arrivata a «Senior a 200» (`session_01R8112KExDt196LnmFqKJu7`): «il totale è 201 e se
+è tutto fatto bene apri la pr». I senior diventano 201, contando il capo del personale. La sessione porta sulla #1264
+l'unione di prova con la #1260 (34 file, 24 solo per il numero), ma la #1264 si unisce sempre dopo la #1260.
+
+**La riga della Carta è cambiata alle 03:49** (lavori autonomi, commit `edf2de7`): dice anche come promettere una data
+dentro un compito dell'Ufficio, «PRESO: t-xxxxxx entro AAAA-MM-GG · perché». `node cervello/carta-caccia.mjs --scrivi`
+sostituisce la riga vecchia senza doppiarla; le schede nuove dei 200 senior la ricevono dopo l'unione dei lavori autonomi.
 
 | # | Sessione | Lavoro | File suoi |
 |---|---|---|---|
