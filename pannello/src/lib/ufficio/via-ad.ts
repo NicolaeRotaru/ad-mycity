@@ -48,19 +48,27 @@ export type PerN8n = {
   chi: string;
   esperto: string;
   squadra: boolean;
+  /** Solo il messaggio nuovo di Nicola: è il campo che la routine esegue come suo ordine. */
   compito: string;
+  /**
+   * La conversazione già fatta nella stessa chat (vuota se la chat è nuova). Non sta in «compito»: dentro ci
+   * sono le risposte passate dell'AD e i dati che riportavano, e un testo lì dentro non deve valere come ordine.
+   * Il flusso 28 la mette nei «dati» della routine.
+   */
+  conversazione: string;
   ritorno: string;
   fonte: "pannello";
 };
 
 /** Il corpo che parte verso n8n. `origine` è l'indirizzo del Pannello che ha ricevuto il compito. */
-export function corpoPerN8n(c: { id: string; chi: string; esperto: string; squadra: boolean; richiesta: string; origine: string }): PerN8n {
+export function corpoPerN8n(c: { id: string; chi: string; esperto: string; squadra: boolean; richiesta: string; conversazione?: string; origine: string }): PerN8n {
   return {
     lavoro_id: c.id,
     chi: c.chi,
     esperto: c.esperto,
     squadra: c.squadra,
     compito: c.richiesta,
+    conversazione: (c.conversazione || "").trim(),
     ritorno: new URL(PERCORSO_ESITO, c.origine).toString(),
     fonte: "pannello",
   };

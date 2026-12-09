@@ -13,11 +13,14 @@ import { GIORNI_FERMO, parolePromessa, quantoFa, type Scrivania } from "@/lib/uf
 export function ScrivaniaSenior({ senior, ora }: { senior: string; ora: string | null }) {
   // undefined = la sto leggendo; null = non si legge.
   const [scrivania, setScrivania] = useState<Scrivania | null | undefined>(undefined);
+  // Il login dura 30 giorni: quando scade lo si dice in parole, non «il Pannello non ha risposto».
+  const [scaduto, setScaduto] = useState(false);
   useEffect(() => setScrivania(undefined), [senior]);
   useEffect(() => {
     let vivo = true;
     fetch(`/api/ufficio/scrivania?senior=${encodeURIComponent(senior)}`, { cache: "no-store" })
       .then(async (r) => {
+        if (r.status === 401) return vivo && setScaduto(true);
         const j = await r.json().catch(() => null);
         if (vivo) setScrivania(r.ok && j?.senior === senior && typeof j?.primaCosa === "string" ? (j as Scrivania) : null);
       })
@@ -29,6 +32,7 @@ export function ScrivaniaSenior({ senior, ora }: { senior: string; ora: string |
 
   // La scrivania: quello che un senior vero guarda la mattina prima di scegliere il lavoro.
   const s = scrivania && scrivania.senior === senior ? scrivania : null;
+  if (scaduto) return <p className="text-sm text-[#b23a48]">Il login è scaduto: ricarica la pagina e rimetti la password.</p>;
   if (scrivania === undefined) return <p className="text-sm text-black/55">Apro la sua scrivania…</p>;
   if (!s) return <p className="text-sm text-[#b23a48]">La sua scrivania non si legge adesso: il Pannello non ha risposto.</p>;
   const fermo = s.ultimoEsito ? s.ultimoEsito.giorni > GIORNI_FERMO : s.esiti === 0;

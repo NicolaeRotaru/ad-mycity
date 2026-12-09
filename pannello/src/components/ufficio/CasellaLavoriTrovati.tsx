@@ -81,6 +81,8 @@ export function useLavoriTrovati() {
   const ricarica = useCallback(async () => {
     try {
       const r = await fetch("/api/ufficio/lavori-trovati", { cache: "no-store" });
+      // Login scaduto: lo dice già la riga in alto della pagina. La casella resta com'era, non «non si legge».
+      if (r.status === 401) return;
       const j = await r.json();
       setTrovati(r.ok && Array.isArray(j?.lavori) && j?.fonti && j?.conteggi ? j : null);
     } catch {
