@@ -1,7 +1,7 @@
 ---
 tipo: archivio-lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-09 03:50
+aggiornato: 2026-12-09 03:36
 ---
 
 # 🗄️ Archivio — le voci chiuse del lavoro aperto
@@ -36,7 +36,7 @@ aggiornato: 2026-12-09 03:50
 
 **Riparato e online: l'area dell'amministratore che restava su «Caricamento…» dopo l'accesso (28/11 10:35, unita e pubblicata 10:49).** Alle 9:56 Nicola ha mandato uno screenshot da Brave sul telefono. Era entrato 6 volte dalle 9:51 alle 9:56, con Google e con la password, e il server lo aveva sempre riconosciuto. Però dopo le 9:54 il telefono non ha più fatto richieste. La causa: le schede di MyCity si passano un lucchetto per leggere la sessione. Se un'altra scheda lo tiene, la libreria dovrebbe riprenderselo dopo 5 secondi. Ma supabase-js 2.106.1 cancella quel tempo, e la pagina aspetta per sempre. Ho riprodotto il blocco su un telefono simulato: era identico allo screenshot. Con la correzione la pagina si apre in circa 5 secondi. La prova è rossa sul codice vecchio e verde sul nuovo. Il collaudo indipendente non ha trovato difetti. Alle 10:45 Nicola ha chiesto di unirla: la PR mycity#371 è unita (10:46), con 10 controlli verdi e 1 saltato apposta. Vercel l'ha pubblicata alle 10:49, e la correzione è nei file del sito vero. Resta a Nicola una prova dal telefono vero: riaprire /admin. Nel registro va anche un caso visto e non riparato: due biscotti di sessione con lo stesso nome bloccano lo stesso la pagina, ma niente nel codice li crea.
 
-## Spostate il 2026-12-09 alle 03:50
+## Spostate il 2026-12-09 alle 03:36
 
 > Dieci richieste del sito unite fra il 28/11 e il 3/12, i sette punti di «Fatto di recente» e la riparazione dell'amministratore del 28/11. La pagina viva era a 198.726 caratteri, e quattro richieste aperte la portavano oltre i 200.000. Spostate dall'AD della sessione «Review PR e migration».
 

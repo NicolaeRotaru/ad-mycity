@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-09 03:50
+aggiornato: 2026-12-09 03:36
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -348,7 +348,7 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 
 ### Fatto di recente
 
-- Le voci di questa sezione sono nell'archivio, spostate il 2026-12-09 alle 03:50: `Archivio/LAVORO-APERTO-archivio.md`.
+- Le voci di questa sezione sono nell'archivio, spostate il 2026-12-09 alle 03:36: `Archivio/LAVORO-APERTO-archivio.md`.
 
 ## 3 · La macchina
 
@@ -400,7 +400,7 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 
 ## Dettagli tecnici
 
-Le voci chiuse (FATTO) stanno in `Archivio/LAVORO-APERTO-archivio.md`, spostate il 2026-12-07 alle 13:45 e poi a gruppi, l'ultimo il 2026-12-09 alle 03:50, per tenere la pagina sotto i 200.000 caratteri.
+Le voci chiuse (FATTO) stanno in `Archivio/LAVORO-APERTO-archivio.md`, spostate il 2026-12-07 alle 13:45 e poi a gruppi, l'ultimo il 2026-12-09 alle 03:36, per tenere la pagina sotto i 200.000 caratteri.
 
 - Tua lista, letta dalla Cabina: `MyCity-Vault/90-Memoria-AI/CHECKLIST-NICOLA.md`. Carte: `AZIONI-IN-ATTESA.md`. Decisioni: `DECISIONI.md`. Fatti: `registro-fatti.json` (prezzo: `consegna.promessa`, `logistica.compenso-fattorino`, `consegna.negozio-che-rifiuta`).
 - Registro del sito: `auto-coscienza/radiografia-marketplace.json`, 2.007 voci, 1.005 aperte (8 bloccanti, 110 gravi). Chiusure della #265: 5 (`chiudi-sito.mjs --pr 265 --commit 40cb09ff`, prove rifatte nel run `wf_1bce6480-7d0`): 264, 1980, 1984, 1985, 1958. Dall ondata 18 e dal suo controllo: 1928-1955. Dalle ondate 19 e 20 del freno e dai loro controlli: 1956-2006 (la 2006 sono i commenti del freno con l ora sbagliata della tua scelta). Chiusure della #264: 51 (`chiudi-sito.mjs --pr 264 --commit 0a4bfe81`). Dall'ondata 16: 1851-1883; dall'ondata 17: 1884-1903; dal controllo dei 64 file: 1904-1927. Dall'ondata 15: 1825-1850 (il caso raro col codice è la 1825, con la prova `consegne/audit/prove-sito/2026-10-30-secondo-rifiuto-col-codice.prova.ts`; il freno della veloce è la 1826). Dalla #900: 1821 (vetrina «Consegna oggi» a negozio chiuso), 1822 («Trending ora»), 1823 («usato»), 1824 («Prezzo crescente»). Prima della carta: 1810, 1797, 1811, 1812. Testo della home dal database: 1819.
