@@ -31,6 +31,36 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #338 — Fai correggere al fornaio le schede di hummus, pesto, budino e kefir · ⏳ accodata 2026-12-10 00:10 · @qualita-schede
+
+Tre alimenti di Pane Quotidiano sono in vendita senza allergeni né ingredienti: l'hummus, il pesto e il budino alla vaniglia. Il kefir di capra ha il latte negli ingredienti ma non negli allergeni. Il pesto ha la marca sbagliata: l'etichetta dice «Artigiana Amadori», la scheda «Artigiani del Madouri».
+- Cosa scrivere in ogni scheda, coi dati letti dalle foto delle etichette, è nella consegna qui sotto.
+- Scrivi «ok 338» e scegli: mandi tu l'elenco al fornaio (consigliato), o correggi tu da Admin coi dati che lui ti conferma.
+
+Non ho verificato le confezioni vere: leggo le foto, e su hummus e budino ingredienti e peso non si leggono.
+
+Cosa cambia: una cliente allergica al latte vede «Latte» sul budino e sul pesto prima di metterli nel carrello. Oggi non vede niente.
+Se va bene: il controllo del mattino dopo dice quali problemi sono risolti e quali restano.
+
+Dettagli: `consegne/audit/2026-12-09-schede-pane-quotidiano-da-correggere.md`. Trovato dal flusso 21b, esecuzione manuale 17667 del 10/12 alle 00:35.
+
+---
+
+### 🟡 #337 — Accendi il controllo delle schede prodotto ogni mattina alle 7:20 · ⏳ accodata 2026-12-10 00:10 · @builder-automazioni
+
+Hai chiesto che n8n guardi ogni scheda del marketplace e controlli che tutto combaci. Il flusso 21b lo fa: legge le schede, apre le foto, confronta nome, prezzo, peso, allergeni e ingredienti. Ti scrive su Telegram solo quando qualcosa cambia, più un riepilogo il lunedì, e dalle 22 alle 7 tace.
+- La prima corsa a mano, il 10/12 alle 00:35, ha guardato le 8 schede: 5 hanno problemi, 7 da sistemare subito. Quelli di Pane Quotidiano sono nella #338.
+- Scrivi «ok 337».
+
+Non ho verificato l'invio su Telegram: la corsa era in prova, che non manda niente.
+
+Cosa cambia: ogni mattina sai se una scheda ha un allergene mancante, un prezzo sbagliato o una foto rotta, senza aprire il sito.
+Se va bene: lo ricarico in modalità vera e lo accendo; il primo messaggio arriva la mattina dopo alle 7:20, con l'elenco di quel giorno.
+
+Dettagli: `N8N/flussi/21b-controllo-schede/` (n8n `ZoCGwUeCTLaiIh8R`, oggi spento e in prova), poi `node flussi/21b-controllo-schede/costruisci.mjs --manda --vero` e accensione. Collaudato in due giri indipendenti.
+
+---
+
 ### 🟡 #336 — Accendi l'avviso su Telegram per gli ordini fermi da più di due ore · ⏳ accodata 2026-12-09 03:15 · @builder-automazioni
 
 Il 9/12 cinque ordini di Pane Quotidiano erano fermi da 8 a 26 giorni, e nessuno l'aveva visto. Il flusso 21 di n8n adesso riconosce un ordine fermo da più di 2 ore. Lo scrive su Telegram una volta sola, e dalle 22 alle 7 tace.
