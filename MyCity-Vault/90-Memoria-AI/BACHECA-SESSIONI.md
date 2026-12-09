@@ -341,6 +341,25 @@ Aggiornata il 2026-11-26 15:15 da Goku (`…PHDGR6`). Prima di cominciare un lav
 già la stessa cosa: se sì, scrivile invece di rifarlo (regola 3). Oggi tre gruppi lavorano vicini: il cliente nuovo
 (scheda, analisi, preventivo), i contenuti del Tropico, i difetti del sito.
 
+### La pagina Ufficio, dal 2026-12-09 alle 03:00
+Scritta dalla sessione «Coordinamento sessioni pagina ufficio» (`session_01R8112L5J5Chpf7sAHpqzYK`), su richiesta di
+Nicola delle 02:51: «in questo momento tante sessioni stanno lavorando sulla pagina dell'ufficio, seguile tutte e
+assicurati che non si pestano i piedi a vicenda». Ogni file ha un padrone solo. Chi deve toccare un file non suo scrive
+prima al padrone e alla coordinatrice. La mappa è stata mandata alle sessioni 1, 3, 4 e 5 e a quella sull'API alle 02:59.
+
+**L'ordine delle richieste di unione:** prima la porta, poi la #1260, poi i lavori autonomi, poi i senior a 200, per
+ultima la grafica. Chi viene dopo fa il merge di `main` prima di aprire o aggiornare la sua richiesta. Il merge è di Nicola.
+
+| # | Sessione | Lavoro | File suoi |
+|---|---|---|---|
+| 1 | «Chiudi la porta dell'Ufficio» (`session_01R8112NU7ad4jHsD1Uk2S8b`), ramo `claude/loving-hopper-tcaohu` | Login su tutte le rotte `/api/ufficio/`, la conversazione passata fuori dal campo `compito`. Flussi 28 e 90b in pausa su n8n dalle 02:51 | `pannello/src/middleware.ts`, `lib/serratura.ts`, `lib/rotte-scriventi.ts`, `app/api/ufficio/**`, `lib/ufficio/chat.ts`, `lib/ufficio/via-ad.ts`, `lib/store.ts` (parte ufficio); flussi n8n 28, 90, 90b. In `Ufficio.tsx` solo il minimo |
+| 2 | «Gestione e ottimizzazione dipendenti» (`session_01R8112MK27Yb8Kp4FhKbP1Y`), ad-mycity#1260 | Il senior capo-del-personale, il 136°. Finita, aspetta il merge | `lib/ufficio/squadra.json` (+1), `cervello/prompt-senior.mjs`, `AGENTI.md`, `ORGANIGRAMMA.md`, `people-talent.md`, `prompt-engineer.md` |
+| 3 | «Lavori autonomi per senior» (`session_01R8112NYj9TErTjSjx4t6nW`), ramo `claude/gallant-curie-m7vm42` | I senior che trovano lavori da soli, e la loro casella nell'Ufficio | `cervello/lavori-trovati.mjs`, `lib/ufficio/caccia.ts`, `app/api/ufficio/lavori-trovati/route.ts`, la riga nuova della Carta nei mansionari e in `prompt-senior.mjs`. In `Ufficio.tsx` solo l'aggancio: la casella sta in un componente a parte |
+| 4 | «Senior a 200» (`session_01R8112KExDt196LnmFqKJu7`), ramo `ccr-6f06b48f-62l46o` | La squadra da 136 a circa 200 | Le schede nuove in `.claude/agents/`, i kit, `AGENTI.md`, `ORGANIGRAMMA.md`, `squadra.json`. Non tocca `Ufficio.tsx` né `pianta.ts` |
+| 5 | «Grafica ed efficienza pagina ufficio» (`session_01R8112MoAXDdbKpFpqGaBJt`), ramo `claude/stoic-mayer-dc50q7` | Rifà la pagina in pezzi. Anteprima pronta, aspetta il via di Nicola | `components/ufficio/Ufficio.tsx` intero, `lib/ufficio/pianta.ts`, i pezzi nuovi. Il codice parte dopo il via, da un `main` con dentro 1-4, e la pianta va disegnata per circa 200 |
+| — | «Analisi ufficio completa» (`session_01R8112LxiisxrWxrK72zWQF`), ad-mycity#1258 | La radiografia della pagina. Aspetta il sì di Nicola per mandare dodici note alla grafica e ai lavori autonomi | Solo referti in `consegne/audit/` |
+| — | La sessione sull'API a pagamento (`session_01R8112LJngsmw21NC4vXcsW`) | Non lavora sull'Ufficio. Non tocca i flussi 28, 90, 90b né `lib/ufficio/` senza scrivere alla porta | `pannello/src/lib/ai.ts`, `ai-budget.ts` |
+
 | Sessione | Lavoro | File suoi |
 |---|---|---|
 | «Settimane 3 e 4 dei social su vast.ai» (`session_01R8112L59PteEZubbB8TbAL`, figlia dell'AD `…R8112L3E4QNXxmKVKuh8qB`), dal 2026-12-03 17:04 | Il programma che fa foto, voci e clip su vast.ai, poi i 112 pezzi dal 17/12 al 30/12 di MyCity e SDG. Tetto 5 $ | `creativi/studio-social/` (programma vast nuovo, foto-ai, voci, video-ai), calendari delle settimane 3 e 4, skill `contenuti-premium` |
