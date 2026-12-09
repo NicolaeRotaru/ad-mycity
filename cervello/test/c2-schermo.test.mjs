@@ -552,6 +552,33 @@ test("UFFICIO · toccando un nome scritto sulla pianta si apre la scheda di quel
   await p.close();
 });
 
+// Nicola, 9/12/2026 22:19, con la foto dal computer: «non riesco più a tornare sulla pianta dell'ufficio grande, si
+// buga quando si seleziona l'ufficio». Con «riduci movimento» acceso (Windows lo accende spesso) la pianta si
+// ridisegnava solo se cambiava il mouse sopra una persona: aperto «Ufficio di Nicola» restava intera, e una volta
+// entrata non tornava indietro con «Tutta la pianta». Qui il mouse non passa su nessuno: deve bastare il clic.
+test("UFFICIO · sul computer con «riduci movimento» l'ufficio di Nicola si apre col clic e «Tutta la pianta» riporta alla pianta intera", async () => {
+  const { p, errori } = await apri("/ufficio", { viewport: { width: 1920, height: 1080 }, reducedMotion: "reduce" });
+  await p.evaluate(async (password) => (await fetch("/api/accesso", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password }) })).status, PASSWORD_PROVA);
+  await p.reload({ waitUntil: "networkidle", timeout: 90000 });
+  await p.waitForSelector("canvas", { timeout: 90000 });
+  await p.waitForTimeout(1000);
+  const leggi = () => p.evaluate(() => document.querySelector("canvas").__pianta);
+  const aspetta = async (va) => { let v = await leggi(); for (let i = 0; i < 21 && !va(v); i++) { await p.waitForTimeout(111); v = await leggi(); } return v; };
+  const v0 = await leggi();
+  const n = v0.stanze.find((r) => r[1] === "n");
+  assert.ok(n, "sulla pianta non trovo l'ufficio di Nicola");
+  const r = await p.locator("canvas").first().boundingBox();
+  await p.mouse.click(r.x + v0.cam.ox + (n[2] + n[4] / 2) * v0.cam.k, r.y + v0.cam.oy + (n[3] + n[5] / 2) * v0.cam.k);
+  const dentro = await aspetta((v) => v.cam.k > v0.cam.k * 2);
+  assert.ok(dentro.cam.k > v0.cam.k * 2, `cliccato «${n[0]}» con «riduci movimento», ma la pianta è rimasta intera (ingrandimento ${v0.cam.k.toFixed(1)} → ${dentro.cam.k.toFixed(1)})`);
+  await p.getByRole("button", { name: /Tutta la pianta/ }).first().click();
+  const fuori = await aspetta((v) => Math.abs(v.cam.k - v0.cam.k) < 0.01);
+  assert.ok(Math.abs(fuori.cam.k - v0.cam.k) < 0.01, `premuto «Tutta la pianta», ma la pianta è rimasta ingrandita (${dentro.cam.k.toFixed(1)} invece di ${v0.cam.k.toFixed(1)})`);
+  assert.equal(await p.getByRole("button", { name: /Tutta la pianta/ }).count(), 0, "dopo «Tutta la pianta» il tasto per tornare indietro è ancora lì");
+  assert.deepEqual(errori, []);
+  await p.close();
+});
+
 test("UFFICIO · con una finestra larga 960 punti la pianta resta intera, come sul computer", async () => {
   const { p, errori } = await apri("/ufficio", { viewport: { width: 960, height: 1000 } });
   await p.evaluate(async (password) => (await fetch("/api/accesso", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password }) })).status, PASSWORD_PROVA);
