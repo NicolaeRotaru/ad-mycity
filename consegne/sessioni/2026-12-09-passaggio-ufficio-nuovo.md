@@ -7,6 +7,18 @@ ramo: claude/stoic-mayer-dc50q7 (ad-mycity)
 
 # Passaggio: la nuova pagina dell'ufficio
 
+> **Aggiornamento 2026-12-09 11:45 — si parte subito, senza aspettare l'ultima richiesta.** Nicola alle 11:40 circa:
+> «Ma la nuova grafica non l'hai aggiunta?». In main è entrato tutto tranne la #1267 dei lavori autonomi, che è in
+> bozza e aspetta una scelta di Nicola. Quindi:
+> - **Adesso**, fai tutti i pezzi nuovi: `disegno/`, `Pianta.tsx`, `Scheda.tsx`, `posti-veri.ts` e il guscio nuovo, con
+>   le loro prove. Questo ramo ha già main dentro, fino al commit della #1274.
+> - **Non toccare** i file della #1267: `ScrivaniaSenior.tsx`, `CasellaLavoriTrovati.tsx`, `lib/ufficio/caccia*.ts`,
+>   `scrivania.ts`, `compito.ts`.
+> - **Il cambio di `Ufficio.tsx`** si fa per ultimo. Prima scrivi alla coordinatrice. Se la #1267 è già entrata, fai il
+>   merge di main e monta la sua casella nella colonna «Da guardare». Se non è entrata, lascia il posto pronto per la
+>   casella e dillo nella richiesta: la #1267 aggiunge 46 righe a `Ufficio.tsx`, e il suo aggancio andrà rifatto
+>   sulla pagina nuova.
+
 ## In parole semplici
 Nicola ha approvato il nuovo disegno della pagina dell'ufficio del Pannello: «sì, procedi», il 9/12 alle 04:00 circa.
 La pianta nuova è già scritta e provata. Resta da rifare la pagina: disegno, scheda, guscio e lettura dei dati.
