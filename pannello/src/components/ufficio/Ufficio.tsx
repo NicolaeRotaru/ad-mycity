@@ -33,7 +33,7 @@ import { postiVeri } from "@/lib/ufficio/posti-veri";
 import { datiPianta, profiliDa, type Lettera, type StanzaSquadra } from "@/lib/ufficio/dal-vivo";
 import Pianta, { type OpzioniPianta, type PiantaHandle } from "./Pianta";
 import Scheda, { giornoBreve, quando } from "./Scheda";
-import { compitoCaccia, type LavoroTrovato } from "@/lib/ufficio/caccia";
+import { compitoCaccia, rispostaPer, type LavoroTrovato } from "@/lib/ufficio/caccia";
 import { CasellaLavoriTrovati, TrovatiDelSenior, useLavoriTrovati } from "./CasellaLavoriTrovati";
 import { ScrivaniaSenior } from "./ScrivaniaSenior";
 import { chiAlPosto, COL, contaStanza, DOVE_POSTO, impostaDati, inAttesa, luce, MACCHINA, MACCHINA_TESTO, NOME_ST, oraPiacenza, statoDi, statoMacchina } from "./disegno/base";
@@ -457,6 +457,31 @@ export default function Ufficio() {
     const nome = info.has(l.senior) ? l.senior : "AD";
     preparaNellaCasella({ senior: nome }, l.compito);
     scegli(nome);
+  };
+  /**
+   * «Rispondi» sulla casella dei lavori trovati: la risposta l'ha scritta Nicola e l'ha mandata lui, quindi parte
+   * subito, per la stessa porta dei compiti. Il titolo e il motivo li attacca `rispostaPer`, col segno in testa:
+   * la casella passa ad «affidato» come con «Affidalo». Torna null se è partita, altrimenti il perché in parole.
+   */
+  const rispondiTrovato = async (l: LavoroTrovato, scritto: string): Promise<string | null> => {
+    const nome = info.has(l.senior) ? l.senior : "AD";
+    try {
+      const r = await fetch("/api/ufficio/compito", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ senior: nome, testo: rispostaPer(l, scritto) }),
+      });
+      const j = await r.json().catch(() => null);
+      if (!r.ok || !j?.ok)
+        return r.status === 401 ? "Il login è scaduto: ricarica la pagina e rimetti la password. Quello che hai scritto resta qui." : j?.error || `Il Pannello ha risposto ${r.status}: la risposta non è partita.`;
+      if (nome !== "AD") piantaRef.current?.cammina("AD", nome, true);
+      caricaCompiti();
+      carica();
+      lt.ricarica();
+      return null;
+    } catch {
+      return "Non ho raggiunto il Pannello: la risposta non è partita. Quello che hai scritto resta qui, riprova.";
+    }
   };
 
   const affida = async (a: Destinatario) => {
@@ -1006,7 +1031,7 @@ export default function Ufficio() {
 
       <div className="flex flex-col gap-[13px]">
         <h3 className="m-0 text-[14px] font-bold">Da guardare</h3>
-        <CasellaLavoriTrovati lt={lt} nomeDi={nomeDi} esiste={(nome) => info.has(nome)} vaiA={vaiA} affida={affidaTrovato} />
+        <CasellaLavoriTrovati lt={lt} nomeDi={nomeDi} esiste={(nome) => info.has(nome)} vaiA={vaiA} affida={affidaTrovato} rispondi={rispondiTrovato} />
         {frasi.length ? (
           frasi.slice(0, 5).map((f) => (
             <div key={f.titolo} className="flex gap-[13px]">

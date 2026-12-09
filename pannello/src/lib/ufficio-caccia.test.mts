@@ -13,7 +13,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { leggiSala } from "./ufficio/stato.ts";
-import { compitoPerCaccia, preparaCompito } from "./ufficio/compito.ts";
+import { compitoPerCaccia, MAX_TESTO, preparaCompito } from "./ufficio/compito.ts";
 import {
   cacciaLavori,
   chiusiNellaRisposta,
@@ -28,6 +28,8 @@ import {
   rigaChiuso,
   rigaPreso,
   rigaTrovato,
+  rispostaPer,
+  MAX_RISPOSTA,
   segnoDi,
   trovatiNeiDati,
   trovatiNellaRisposta,
@@ -768,4 +770,42 @@ test("i compiti letti a metà non sono letti: senza la seconda lettura la fonte 
   assert.deepEqual(unisciCompiti(null, a), { righe: null, letti: false });
   assert.deepEqual(unisciCompiti(a, null), { righe: a, letti: false });
   assert.deepEqual(unisciCompiti(a, [{ id: "2" }, { id: "3" }]), { righe: [{ id: "1" }, { id: "2" }, { id: "3" }], letti: true });
+});
+
+// ─── «Rispondi» sulla casella (Nicola, 9/12/2026): la risposta riparte dal lavoro trovato ───
+
+test("la risposta di Nicola porta il segno in testa, il lavoro come base e il suo testo parola per parola", () => {
+  const scritto = "Non è così:\ni prodotti in vendita sono kefir e pesto, ricontrolla la vetrina prima.";
+  const r = rispostaPer({ id: "t-abcdef", titolo: "Aggiorna la descrizione di Pane Quotidiano", perche: "quella online cita pane e miele" }, `  ${scritto}\r\n`);
+  assert.match(r, /^\(lavoro trovato t-abcdef\) /, "senza il segno in testa il lettore della coda (280 lettere) non ritrova il lavoro");
+  assert.ok(r.includes("Aggiorna la descrizione di Pane Quotidiano"), "manca il titolo: la risposta non riparte dal lavoro");
+  assert.ok(r.includes("quella online cita pane e miele"), "manca il motivo che il senior aveva scritto");
+  assert.ok(r.includes(scritto), "il testo di Nicola non arriva intero, a capo compresi");
+  // L'esempio della riga CHIUSO non ricopia il segno vero: una risposta che ripete il compito chiuderebbe il lavoro da sola.
+  assert.doesNotMatch(r, /CHIUSO:\s*t-abcdef/);
+});
+
+test("la risposta più lunga, sul lavoro col motivo più lungo, resta un compito che parte", () => {
+  const scritto = "a".repeat(MAX_RISPOSTA + 700);
+  const r = rispostaPer({ id: "t-abcdef", titolo: "T".repeat(900), perche: "p".repeat(3000) }, scritto);
+  assert.ok(r.length <= MAX_TESTO, `la risposta è di ${r.length} lettere, il compito ne regge ${MAX_TESTO}`);
+  assert.ok(r.includes("a".repeat(MAX_RISPOSTA)), "il testo di Nicola è stato tagliato prima del suo limite");
+  assert.ok(preparaCompito({ senior: "seo", testo: r }, SQUADRA, new Date("2026-12-09T09:00:00Z")).ok, "la porta dei compiti la rifiuta");
+});
+
+test("una risposta mandata fa passare la casella ad affidato, e il senior la può chiudere, passando dal lettore vero della coda", () => {
+  const perche = "Quella online (133 caratteri, database 9/12) cita pane e miele, mentre i 5 prodotti in vendita sono kefir, pesto, hummus e pudding: da quel campo nascono titolo e descrizione che Google mostra.";
+  const a = rigaTrovato({ senior: "seo", titolo: "Aggiorna la descrizione di Pane Quotidiano sul marketplace, pronta dal 20/7 e mai messa online", perche, colore: "rosso", quando: "2026-12-08 22:34", roster });
+  const base = { roster: ROSTER, registro: a.riga, sala: [], marketplace: null, aIso, adesso };
+  const l0 = cacciaLavori({ ...base, compiti: [] }).lavori[0];
+  assert.equal(l0.stato, "nuovo");
+  const r = rispostaPer(l0, "Sbagliato: la descrizione pronta dal 20/7 è vecchia, i prodotti sono cambiati. Riscrivila dai 5 prodotti di oggi e mandamela da approvare.");
+  assert.ok(r.length > 280, "la prova deve usare un testo più lungo del taglio del lettore");
+  assert.equal(cacciaLavori({ ...base, compiti: [rigaDellaCoda("seo", r)] }).lavori[0].stato, "affidato");
+  // Il senior risponde ripetendo il compito: il lavoro resta suo, non si chiude da solo.
+  assert.equal(cacciaLavori({ ...base, compiti: [rigaDellaCoda("seo", r, { stato: "in_corso", risultato: r })] }).lavori[0].stato, "affidato");
+  // Il senior lo chiude con la riga giusta: la casella esce da «da fare» e dice com'è finita.
+  const chiuso = cacciaLavori({ ...base, compiti: [rigaDellaCoda("seo", r, { stato: "fatto", risultato: `Ricontrollato con la risposta di Nicola.\nCHIUSO: ${l0.id} · descrizione riscritta dai 5 prodotti di oggi, in attesa della sua firma` })] }).lavori[0];
+  assert.equal(chiuso.stato, "chiuso");
+  assert.match(chiuso.esito ?? "", /descrizione riscritta/);
 });

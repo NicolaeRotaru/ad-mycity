@@ -206,6 +206,39 @@ export function compitoPer(l: Pick<LavoroTrovato, "id" | "titolo" | "perche" | "
   );
 }
 
+/** Quanto può scrivere Nicola nella risposta a un lavoro trovato: col titolo e il motivo resta sotto i 4.000 del compito. */
+export const MAX_RISPOSTA = 2500;
+/** Sotto queste lettere la risposta non dice niente: il tasto «Manda» resta spento. */
+export const MIN_RISPOSTA = 3;
+
+/**
+ * La risposta di Nicola a un lavoro trovato (il tasto «Rispondi» della casella, Nicola 9/12/2026: «voglio poter
+ * rispondere, riprendendo in automatico l'argomento come base di partenza, siccome ciò che mi chiede è sbagliato»).
+ * Nicola scrive solo la sua parte; il titolo e il motivo del lavoro li attacca questa funzione. Porta il segno in
+ * testa come `compitoPer`: così la casella passa ad «affidato» e le righe PRESO e CHIUSO della risposta valgono.
+ */
+export function rispostaPer(l: Pick<LavoroTrovato, "id" | "titolo" | "perche">, testo: string): string {
+  const scritto = Array.from(
+    String(testo ?? "")
+      .replace(/\r\n?/g, "\n")
+      .replace(/[​-‏‪-‮⁠-⁩﻿]/g, "")
+      .trim(),
+  )
+    .slice(0, MAX_RISPOSTA)
+    .join("");
+  const titolo = pulisci(l.titolo, 300);
+  const perche = pulisci(l.perche, 600);
+  return (
+    `(${MARCA_COMPITO} ${l.id}) Nicola risponde al lavoro che hai trovato: ${titolo}.` +
+    (perche ? `\nIl motivo che avevi scritto: ${perche}` : "") +
+    `\nLa risposta di Nicola:\n${scritto}` +
+    `\nRiparti da qui. Quello che dice Nicola corregge il lavoro trovato e vale più di quello che avevi scritto: rifallo come lo chiede lui, ` +
+    `come dice il tuo mansionario. Se dopo la sua risposta il lavoro non va più fatto, chiudilo con la riga «CHIUSO: t-xxxxxx · com'è finita», ` +
+    // Il segno vero non si ricopia nell'esempio: una risposta che ripete il compito chiuderebbe il lavoro da sola.
+    `col segno scritto qui in testa al posto di t-xxxxxx.`
+  );
+}
+
 /**
  * Il compito che fa cercare lavoro a un senior (il tasto «Trova lavoro da solo» del suo profilo). Non esegue
  * niente: guarda, e risponde con una riga TROVATO per ogni lavoro. Le righe arrivano nella casella dell'ufficio.
