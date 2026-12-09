@@ -1,82 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 23:04",
+  "aggiornato": "2026-12-10 00:23",
   "scansioni": [
-    {
-      "quando": "2026-10-30 17:26",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_421a5dce-dd7 (2 revisori qa)",
-      "trovati": 1,
-      "schede": [
-        "Se campanella ed email al cliente non partono, il freno conta il carrello come spostato, risponde 200 e agli amministratori non arriva niente"
-      ],
-      "nota": "i 6 file della correzione del freno su 1f35bb96",
-      "file": {
-        "app/api/cron/veloce-non-confermata/route.ts": "1b5300d795c6",
-        "app/api/orders/cod/route.ts": "c9e17db11347"
-      }
-    },
-    {
-      "quando": "2026-10-30 17:26",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_421a5dce-dd7 (2 revisori qa)",
-      "trovati": 3,
-      "schede": [
-        "Se il freno sposta la veloce dopo mezzanotte, «Domani» vuol dire lunedì per il cliente e domenica per la scadenza, le pagine e il fattorino",
-        "Il freno conta uno stato «REJECTED» che nel database non esiste: il ramo «ordine rifiutato dal negozio» non scatta mai",
-        "Il commento del colore dell'avviso al negozio parla ancora di «scadenza dei 15 minuti», che l'ondata ha tolto"
-      ],
-      "nota": "i 6 file della correzione del freno su 1f35bb96",
-      "file": {
-        "lib/cron-health.ts": "bcafd7d92a5a",
-        "lib/email/templates.ts": "2d20aba7641d",
-        "lib/ordini/prezzi.ts": "2b8b86ab7ab2",
-        "lib/ordini/riepilogo-ordine.ts": "5673810f5752",
-        "lib/ordini/scadenza-accettazione.ts": "f23ef1e2a3dc",
-        "lib/ordini/veloce-non-confermata.ts": "1e1335f75ad5"
-      }
-    },
-    {
-      "quando": "2026-10-30 17:26",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "workflow wf_421a5dce-dd7 (2 revisori qa)",
-      "trovati": 5,
-      "schede": [
-        "Quando il negoziante sblocca il telefono e la rilettura non riesce, gli ordini che aveva già sullo schermo spariscono dietro la pagina d'errore",
-        "Tra il decimo minuto e il giro del freno, la riga dice al forno che il tempo della veloce è passato, ma se accetta l'ordine resta veloce con l'euro, e nessuno gli dice che deve consegnare in 30-60 minuti",
-        "La riga dice «Il tempo per accettarlo è finito, si sta annullando» mentre l'ordine si può ancora accettare",
-        "La riga «entro quando accettare» del negozio può restare ferma all ultima lettura: fino a 90 secondi alla riapertura o con la pagina aperta, e senza rete resta quella della sera prima",
-        "Nell'elenco ordini la frase della veloce (circa 130 caratteri a 11px) sta dentro la riga dei badge e dentro il nome del link"
-      ],
-      "nota": "i 6 file della correzione del freno su 1f35bb96",
-      "file": {
-        "app/seller/orders/[id]/page.tsx": "5e93c8e17859",
-        "app/seller/orders/page.tsx": "8c16dae5f180"
-      }
-    },
-    {
-      "quando": "2026-10-30 21:57",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/workflows/ondata-snella.js": "8c619a7655f2"
-      }
-    },
     {
       "quando": "2026-10-30 21:57",
       "casa": "macchina",
@@ -7685,6 +7610,68 @@
         "pannello/src/lib/ufficio/via-ad.ts": "75817fa3f73e",
         "pannello/src/lib/useStrato.ts": "22e032e3603f",
         "pannello/src/middleware.ts": "f5e1ed9bcb77"
+      }
+    },
+    {
+      "quando": "2026-12-10 00:23",
+      "casa": "marketplace",
+      "dimensione": "rls-database",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "migrations/999zt_il_sito_dal_pulsante_del_negozio.sql": "b1e9d8ddbc88"
+      }
+    },
+    {
+      "quando": "2026-12-10 00:23",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/agenzia/bozze-in-attesa.ts": "d04c7d18850e",
+        "lib/agenzia/sito-dal-pulsante-pagina.ts": "5e16ab678d76",
+        "lib/agenzia/sito-dal-pulsante.ts": "4835fddf5049",
+        "lib/agenzia/sito-finito/leggi.ts": "c5561a13bb49",
+        "lib/database.types.ts": "435ee340ff46"
+      }
+    },
+    {
+      "quando": "2026-12-10 00:23",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/seller/servizi/[servizio]/page.tsx": "0f0b765e7d6b",
+        "components/seller/GeneraIlSito.tsx": "66eaa63a5170"
+      }
+    },
+    {
+      "quando": "2026-12-10 00:23",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/account/export/route.ts": "07b1ba71136a",
+        "app/api/seller/sito-generato/route.ts": "8ef1a3af7ca3"
       }
     }
   ]
