@@ -55,9 +55,10 @@ C. **Lato sito (mycity)** — la porta delle schede accetta fino a 5 foto per pr
 - **Nota della #432 (2026-12-10 00:22, via la coordinatrice): leggila prima di disegnare.** La scheda compilata dalle
   foto c'è già nella #432. Il percorso è «Manda le foto» → porta dell'AD → «Da approvare» → in vendita da sola se è
   completa. Lì passa anche il controllo fisso della scheda: `lib/products/controllo-della-scheda.ts`, funzione
-  `controllaLaScheda`. **Correzione delle 00:35:** quel controllo oggi non è né sul ramo pubblicato della #432 né su
-  main. È nei commit in prova di quella sessione, che avvisa quando li spinge. Prima di costruirci sopra, controlla che
-  sia su GitHub. Se il lavoro nuovo scrive i testi di un prodotto, usa la stessa porta e lo stesso controllo:
+  `controllaLaScheda`. **Aggiornamento delle 00:55, verificato dall'AD su GitHub:** il controllo c'è sul ramo della #432
+  (`claude/optimistic-sagan-rprqvt`, testa 0826ff06). Ha cinque regole: vietato, contatti, promessa, allergeni,
+  numeri. La regola «allergeni» va letta prima di costruire la parte B: gli allergeni proposti dall'AI e confermati
+  dal negozio devono passare da lì senza essere bloccati e senza saltarla. Se il lavoro nuovo scrive i testi di un prodotto, usa la stessa porta e lo stesso controllo:
   niente secondo percorso. Le foto generate invece non le guarda nessun controllo. Lì l'unico filtro è l'«Approva» di
   Nicola, quindi la parte C deve mostrargli ogni foto accanto all'originale. Le domande sulla porta vanno alla
   sessione della #432.
