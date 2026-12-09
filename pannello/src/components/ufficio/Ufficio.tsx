@@ -33,7 +33,7 @@ import { postiVeri } from "@/lib/ufficio/posti-veri";
 import { datiPianta, profiliDa, type Lettera, type StanzaSquadra } from "@/lib/ufficio/dal-vivo";
 import Pianta, { type OpzioniPianta, type PiantaHandle } from "./Pianta";
 import Scheda, { giornoBreve, quando } from "./Scheda";
-import { compitoCaccia, type LavoroTrovato } from "@/lib/ufficio/caccia";
+import { compitoCaccia, rispostaPer, type LavoroTrovato } from "@/lib/ufficio/caccia";
 import { CasellaLavoriTrovati, TrovatiDelSenior, useLavoriTrovati } from "./CasellaLavoriTrovati";
 import { ScrivaniaSenior } from "./ScrivaniaSenior";
 import Lettore from "./Lettore";
@@ -771,6 +771,40 @@ export default function Ufficio() {
     preparaNellaCasella({ senior: nome }, l.compito);
     scegli(nome);
   };
+  /**
+   * «Rispondi» sulla casella dei lavori trovati: la risposta l'ha scritta Nicola e l'ha mandata lui, quindi parte
+   * subito, per la stessa porta dei compiti. Il titolo e il motivo li attacca `rispostaPer`, col segno in testa:
+   * la casella passa ad «affidato» come con «Affidalo». Torna null se è partita, altrimenti il perché in parole.
+   */
+  const rispondiTrovato = async (l: LavoroTrovato, scritto: string): Promise<string | null> => {
+    const nome = info.has(l.senior) ? l.senior : "AD";
+    let r: Response;
+    try {
+      r = await fetch("/api/ufficio/compito", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ senior: nome, testo: rispostaPer(l, scritto) }),
+      });
+    } catch {
+      return "Non ho raggiunto il Pannello: la risposta non è partita. Quello che hai scritto resta qui, riprova.";
+    }
+    const j = await r.json().catch(() => null);
+    if (r.status === 401) return "Il login è scaduto: ricarica la pagina e rimetti la password. Quello che hai scritto resta qui.";
+    // Un errore del server senza risposta leggibile (un 504) non dice se il compito è entrato in coda prima di cadere.
+    if (r.status >= 500 && !j)
+      return `Il Pannello ha risposto ${r.status} senza dire com'è andata: la risposta potrebbe essere partita lo stesso. Guarda fra i compiti di ${nomeDi(nome)} prima di rimandarla.`;
+    if (!r.ok || !j?.ok) return j?.error || `Il Pannello ha risposto ${r.status}: la risposta non è partita.`;
+    // È partita. Quello che segue è contorno: se si inceppa, non deve dire «non è partita» e far mandare la risposta due volte.
+    try {
+      if (nome !== "AD") piantaRef.current?.cammina("AD", nome, true);
+      caricaCompiti();
+      carica();
+      lt.ricarica();
+    } catch {
+      /* la pianta o la rilettura si rifanno al prossimo giro */
+    }
+    return null;
+  };
 
   const affida = async (a: Destinatario) => {
     const k = chiaveDi(a);
@@ -1416,7 +1450,7 @@ export default function Ufficio() {
 
       <div className="flex flex-col gap-[13px]">
         <h3 className="m-0 text-[14px] font-bold">Da guardare</h3>
-        <CasellaLavoriTrovati lt={lt} nomeDi={nomeDi} esiste={(nome) => info.has(nome)} vaiA={vaiA} affida={affidaTrovato} />
+        <CasellaLavoriTrovati lt={lt} nomeDi={nomeDi} esiste={(nome) => info.has(nome)} vaiA={vaiA} affida={affidaTrovato} rispondi={rispondiTrovato} />
         {frasi.length ? (
           frasi.slice(0, 5).map((f) => (
             <div key={f.titolo} className="flex gap-[13px]">
