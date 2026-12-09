@@ -119,7 +119,7 @@ export const ORGANI = Object.freeze({
   worker: "Worker e server",
   cervello: "Cervello (l'AD)",
   cabina: "Cabina (il Pannello)",
-  senior: "I 200 senior",
+  senior: "I 201 senior",
   sensori: "Sensori",
 });
 

@@ -9,7 +9,7 @@
 // Questo file è la forcing-function, in due parti:
 //   A) `registra` — la MANO che chiude il loop: dopo ogni lavoro 🟡/🔴 il senior/AD appende una riga
 //      ESITO al quaderno del reparto, con SCORECARD e il numero ATTESO→REALE (la calibrazione).
-//   B) `--sonda`  — il CONTROLLO settimanale/di-giro: scansiona tutti i quaderni (da roster 200 agenti), trova quelli
+//   B) `--sonda`  — il CONTROLLO settimanale/di-giro: scansiona tutti i quaderni (da roster 201 agenti), trova quelli
 //      FERMI (vuoti o senza un ESITO fresco) e li segnala alla Cabina (stampSegnale + stato file),
 //      così l'AD è OBBLIGATO a riempirli (non resta decorativo).
 //
@@ -33,7 +33,7 @@ import { msDaTimbro } from "./ora-piacenza.mjs";
 // perimetro, applicata all'identità.
 import { chiaviDoppie, chiaveCanonica, chiaveNormalizzata } from "./finestra-misura.mjs";
 // AR-288 — il voto di fine lavoro deve essere confrontabile, o non è un voto: è prosa.
-import { comeSiScrive, leggiScorecard } from "./scorecard-rubrica.mjs";
+import { comeSiScrive, impattoDichiarato, leggiScorecard } from "./scorecard-rubrica.mjs";
 // AR-621 · AR-622 — il canale di squadra non aveva nessun sensore addosso: chi lavora senza scrivere
 // lì resta invisibile, e una richiesta di revisione senza risposta non la contava nessuno.
 import { concentrazioneVoci, repartiMuti, revisioniTraPari, righeFresche, righeSala } from "./sala-regole.mjs";
@@ -246,6 +246,15 @@ ${riga}
   console.log(`🔁 ESITO registrato nel quaderno di @${nome}:`);
   console.log(`   ${riga}`);
   console.log(`   → ${path}`);
+
+  // 9/12/2026 — IL NUMERO CHE SI SPOSTA. L'asse più basso di tutta la squadra era «impatto
+  // dichiarato» (3,26 su 5): quasi nessuno scriveva «questo lavoro porta X ordini» o «fa risparmiare
+  // Y». La riga resta scritta (un esito senza numero vale più di nessun esito), ma chi la scrive lo
+  // sa subito, e la pagella del capo del personale la conta come «impatto non dichiarato».
+  if (!q.fixture && !impattoDichiarato(atteso)) {
+    console.warn(`⚠️  Impatto non dichiarato: l'«atteso» non ha un numero (ordini, euro, negozi, ore, errori…).`);
+    console.warn(`   La pagella della squadra lo conta. La prossima volta scrivi per esempio «3 negozi in prova entro venerdì».`);
+  }
 
   // Ponte verso calibrazione.mjs (atteso→reale strutturato, non solo markdown).
   if (atteso || reale) {

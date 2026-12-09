@@ -202,6 +202,7 @@ aggiornato: 2026-09-01 06:55
 | 🗂️ office-manager | Archivio documentale aggiornato | protocollo attivo | — |
 | 🤝 partner-management | SLA rispettati dai partner strategici | uptime Stripe/Supabase monitorato | — |
 | 👥 people-talent | Skill-gap chiusi / nuovi agenti onboardati | 0 ruoli critici scoperti | — |
+| 🧑‍💼 capo-del-personale | Senior con un esito vero negli ultimi 30 giorni | da 44 su 135 il 9/12/2026 a 70 entro il 31/1/2027 (proposta, da firmare) | preventivo token dei turni: da firmare 🔴 |
 | 🎯 personalization | CTR home personalizzata vs default | personalizzazione prototipo | — |
 | 🏗️ platform-infra | Latenza P95 e costo cloud/ordine | architettura scalabile a 10x | — |
 | 💲 pricing-scientist | Elasticità modellata / fee ottimizzata | commissione ottimale calcolata | — |

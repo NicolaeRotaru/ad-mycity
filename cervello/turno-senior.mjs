@@ -35,6 +35,10 @@ import { ORGANIGRAMMA } from "./deferral-agenti.mjs";
 export const QUANTI_PER_GIRO = 6;
 /** Oltre questo, un passaggio è archeologia: si segnala, non si convoca. */
 export const GIORNI_HANDOFF_VIVO = 90;
+/** Un motore di soldi senza un esito da più di così è «fermo»: passa davanti agli altri (9/12/2026). */
+export const GIORNI_MOTORE_FERMO = 30;
+/** La panchina: i senior che il turno non chiama per rotazione finché la data di revisione non scade. */
+export const PANCHINA = "MyCity-Vault/90-Memoria-AI/panchina-senior.json";
 
 /** Chi non è un reparto: l'umano e l'AD stessa non si mettono in turno. */
 const NON_REPARTI = new Set(["nicola", "ad", "tutti", "team", "squadra"]);
@@ -116,6 +120,48 @@ export function motoriDiSoldi(testoOrganigramma, senior) {
 export function statoFonteMotori(testoOrganigramma, motori) {
   if (testoOrganigramma == null) return "mancante";
   return motori.length ? "letta" : "senza-motori";
+}
+
+/**
+ * I motori di soldi fermi, nell'ordine dell'organigramma (che è la priorità dichiarata).
+ * Nicola, 9/12/2026: «risolvi tutte le undici cose che oggi non fanno i senior», la seconda. Il 9/12
+ * marketing era fermo da 142 giorni, crm-lifecycle e growth-monetizzazione da 107, account-negozi da
+ * 99, mentre il posto «il più dimenticato» del turno andava sempre ai motori MAI usati (retail-media,
+ * city-manager…): mestieri che oggi non servono, davanti a quelli che fanno incassare.
+ * @param {string[]} motori  nell'ordine dell'organigramma
+ * @param {Map<string,string|null>} esiti
+ * @param {string} oggi
+ */
+export function motoriFermi(motori, esiti, oggi, giorni = GIORNI_MOTORE_FERMO) {
+  return motori.filter((k) => esiti.get(k) && giorniDa(esiti.get(k), oggi) > giorni);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ①-bis LA PANCHINA — chi oggi non serve non si prende un posto del turno
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * I senior in panchina OGGI. Una voce vale solo fino a `rivedere_entro`: dopo quella data il senior
+ * torna nella rotazione da solo, così la panchina non diventa un licenziamento silenzioso.
+ * Un senior in panchina resta chiamabile: lo convoca l'AD, o un collega gli passa un lavoro.
+ * @param {string|null} testoJson
+ * @param {string} oggi
+ * @returns {{attivi:Set<string>, scaduti:string[], voci:object[]}}
+ */
+export function panchinaDiOggi(testoJson, oggi) {
+  let voci = [];
+  try {
+    voci = (JSON.parse(testoJson || "{}").panchina || []).filter((v) => v && v.senior);
+  } catch {
+    voci = [];
+  }
+  const attivi = new Set();
+  const scaduti = [];
+  for (const v of voci) {
+    if (v.rivedere_entro && String(v.rivedere_entro).slice(0, 10) >= oggi) attivi.add(v.senior);
+    else scaduti.push(v.senior);
+  }
+  return { attivi, scaduti, voci };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -260,6 +306,11 @@ export function focusDelTurno(voce) {
   } else {
     righe.push("Non possiedi ancora un numero in OKR-Squadra: proponi TU quale numero possiedi e la prima mossa che lo muove.");
   }
+  if (voce.motivo === "motore-fermo") {
+    righe.push(
+      `Sei un motore di soldi e il tuo quaderno è fermo da ${voce.fermoDa} giorni: porta UNA mossa che fa incassare entro 2-4 settimane, con il negozio o il cliente vero a cui serve.`
+    );
+  }
   if (voce.motivo === "rotazione") {
     righe.push(
       voce.fermoDa === null
@@ -268,6 +319,12 @@ export function focusDelTurno(voce) {
     );
   }
   righe.push("Proponi le mosse a più alto ritorno per l'azienda ORA, fondate sui dati reali. Se un dato manca, dillo: non inventarlo.");
+  // Le tre cose che il 9/12 non faceva quasi nessuno: dire il numero che si sposta, lasciare traccia ai
+  // colleghi, chiudere il loop. Stanno qui perché il focus è l'unico testo che ogni senior in turno legge.
+  righe.push(
+    "Dichiara il numero che sposti: «atteso» con un numero e la sua unità (ordini, euro, negozi, ore risparmiate). Un lavoro senza impatto dichiarato torna indietro nella pagella.",
+    "Alla fine scrivi UNA riga nella Sala Operativa: `- AAAA-MM-GG HH:MM · @tuo-nome · FATTO · …` oppure `· PASSO-A · @collega — …`. E registra l'esito con chiusura-loop."
+  );
   return righe.join("\n");
 }
 
@@ -275,7 +332,9 @@ export function focusDelTurno(voce) {
  * L'elenco dei senior in turno, dai dati. Ordine di priorità:
  *   ① chi l'AD convoca esplicitamente (sentinella scattata, richiesta di Nicola)
  *   ② chi ha un passaggio di un collega non ancora raccolto (AR-620)
- *   ③ i motori di soldi, a rotazione, fino a metà turno — il giro resta il motore dei ricavi
+ *   ③ i motori di soldi fino a metà turno: il capofila, il primo FERMO nell'ordine dell'organigramma
+ *      (da più di 30 giorni senza un esito), il più dimenticato — il giro resta il motore dei ricavi
+ *   ✋ chi è in panchina (MyCity-Vault/90-Memoria-AI/panchina-senior.json) non entra per ③ ④ ⑤
  *   ④ rotazione fra chi possiede un numero in OKR-Squadra, il più fermo per primo
  *   ⑤ riempimento con gli altri senior, il più fermo per primo (così nessuno resta fuori per sempre)
  *
@@ -299,10 +358,14 @@ export function turnoDelGiro(opzioni = {}) {
   const sala = leggiSePresente(join(radice, "MyCity-Vault/90-Memoria-AI/SALA-OPERATIVA.md"));
   const pendenti = handoffPendenti(sala, { senior, oggi });
   const esiti = ultimiEsitiSenior(radice, senior);
+  const panchina = panchinaDiOggi(leggiSePresente(join(radice, PANCHINA)), oggi);
 
   const scelti = new Map();
+  // Convocati e passaggi passano anche dalla panchina: lì c'è un lavoro vero che aspetta proprio lui.
+  const PASSANO_LA_PANCHINA = new Set(["convocato", "passaggio-da-raccogliere"]);
   const aggiungi = (key, motivo, tetto, extra = {}) => {
     if (!senior.includes(key) || scelti.has(key) || scelti.size >= Math.min(tetto, quanti)) return;
+    if (panchina.attivi.has(key) && !PASSANO_LA_PANCHINA.has(motivo)) return;
     const o = perOkr.get(key);
     const fermoDa = esiti.get(key) ? giorniDa(esiti.get(key), oggi) : null;
     const voce = { key, motivo, kpi: o?.kpi || "", target: o?.target || "", fermoDa, motore: motori.includes(key), ...extra };
@@ -348,13 +411,17 @@ export function turnoDelGiro(opzioni = {}) {
   // solo i primi due — ed è la stessa forma del difetto che stiamo curando, con un'altra faccia.
   const quotaMotori = Math.max(1, Math.ceil(quanti / 2));
   let motoriPresi = 0;
-  const aggiungiMotore = (key, tetto) => {
+  const aggiungiMotore = (key, tetto, motivo = "motore-di-soldi") => {
     if (motoriPresi >= tetto) return;
     const prima = scelti.size;
-    aggiungi(key, "motore-di-soldi", quanti);
+    aggiungi(key, motivo, quanti);
     if (scelti.size > prima) motoriPresi++;
   };
   if (motori.length) aggiungiMotore(motori[0], quotaMotori);
+  // Il secondo posto va al primo motore FERMO nell'ordine dell'organigramma (9/12/2026): appena lavora e
+  // lascia un esito non è più fermo, e la settimana dopo tocca al prossimo. Se nessuno è fermo, il posto
+  // torna alla rotazione del giorno come prima.
+  for (const k of motoriFermi(motori, esiti, oggi)) aggiungiMotore(k, Math.max(1, quotaMotori - 1), "motore-fermo");
   for (const k of rotazioneDelGiorno(motori, oggi)) aggiungiMotore(k, Math.max(1, quotaMotori - 1));
   for (const k of inCoda(motori)) aggiungiMotore(k, quotaMotori);
 
@@ -368,6 +435,9 @@ export function turnoDelGiro(opzioni = {}) {
       senior: senior.length,
       perGiro: quanti,
       motoriInTurno: turno.filter((v) => v.motore).length,
+      motoriFermi: motoriFermi(motori, esiti, oggi).length,
+      inPanchina: [...panchina.attivi],
+      panchinaScaduta: panchina.scaduti,
       giriPerPassareTutti: quanti > 0 ? Math.ceil(senior.length / quanti) : 0,
       passaggiPendenti: pendenti.length,
       fonteMotori,
@@ -405,12 +475,20 @@ if (process.argv[1] && process.argv[1].endsWith("turno-senior.mjs")) {
     }
     process.exit(0);
   }
-  const { turno, copertura } = turnoDelGiro({ radice });
+  // --convoca a,b: chi l'AD chiama per nome (per esempio i senior di una sentinella scattata).
+  const iConv = argv.indexOf("--convoca");
+  const convocati = iConv >= 0 ? String(argv[iConv + 1] || "").split(",").map((s) => s.trim()).filter(Boolean) : [];
+  // --quanti N: quanti senior in turno (il turno del lunedì ne usa 4 dentro il tetto di 0,9 milioni di token).
+  const iQ = argv.indexOf("--quanti");
+  const quanti = iQ >= 0 && Number(argv[iQ + 1]) > 0 ? Number(argv[iQ + 1]) : undefined;
+  const { turno, copertura } = turnoDelGiro({ radice, convocati, quanti });
   if (argv.includes("--json")) {
     console.log(JSON.stringify({ turno, copertura }, null, 2));
   } else {
     console.log(`🎽 in turno oggi (${turno.length} di ${copertura.senior} senior · tutti passano in ${copertura.giriPerPassareTutti} giri):\n`);
     for (const v of turno) console.log(`   · @${v.key} — ${v.motivo}${v.kpi ? ` · ${v.kpi}` : ""}`);
+    if (copertura.inPanchina.length) console.log(`\n   ✋ in panchina fino alla revisione: ${copertura.inPanchina.join(", ")}`);
+    if (copertura.panchinaScaduta.length) console.log(`   ⏰ panchina scaduta, tornano in rotazione: ${copertura.panchinaScaduta.join(", ")}`);
     if (copertura.passaggiPendenti) console.log(`\n   ⚠️ ${copertura.passaggiPendenti} passaggi fra colleghi ancora da raccogliere`);
     if (copertura.motoriCieco) console.log(`\n   ⛔ motori di soldi CIECHI (${copertura.fonteMotori}): ${ORGANIGRAMMA} non li porta, il turno non ha la quota dei soldi`);
   }

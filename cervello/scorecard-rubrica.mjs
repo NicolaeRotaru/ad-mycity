@@ -126,3 +126,12 @@ export function aggregaPerReparto(righe = []) {
   }
   return out.sort((a, b) => a.reparto.localeCompare(b.reparto));
 }
+
+/** C'è un numero nell'«atteso», e non è solo una data? «circa 107 voci» sì, «la nota regge» no, «entro il 7/12» no. */
+export function impattoDichiarato(atteso) {
+  const senzaDate = String(atteso || "")
+    .replace(/\b\d{4}-\d{2}-\d{2}\b/g, "")
+    .replace(/\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b/g, "")
+    .replace(/\b\d{1,2}:\d{2}\b/g, "");
+  return /\d/.test(senzaDate);
+}
