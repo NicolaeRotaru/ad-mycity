@@ -1,38 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-09 03:14",
+  "aggiornato": "2026-12-09 04:06",
   "scansioni": [
-    {
-      "quando": "2026-10-25 16:59",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 7,
-      "schede": [
-        "AR-1019",
-        "AR-1020",
-        "AR-1021",
-        "AR-1022",
-        "AR-1023",
-        "AR-1024",
-        "AR-1009"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/agent-registry-check.mjs": "f6e8eedb8a19",
-        "cervello/conto-token.mjs": "49ede0f02f5e",
-        "cervello/deferral-agenti.mjs": "660d4dd0966b",
-        "cervello/prepara-giro.mjs": "38ce6bb97bcb",
-        "cervello/prova-sito.mjs": "cf41eb97e484",
-        "cervello/schede-pacchetto.mjs": "f9a88df12c58",
-        "cervello/turno-senior.mjs": "af694a70d5fa",
-        "cervello/censimento-macchina.mjs": "cc8b1d74064b",
-        "cervello/keyword-owner-check.mjs": "333599184581",
-        "cervello/mappa-copertura.mjs": "1a0586f9b70c"
-      }
-    },
     {
       "quando": "2026-10-27 12:53",
       "casa": "marketplace",
@@ -7494,6 +7463,20 @@
         "pannello/src/lib/ufficio/chat.ts": "4bfd7fb97739",
         "pannello/src/lib/ufficio/via-ad.ts": "020e69ea534c",
         "pannello/src/middleware.ts": "f5e1ed9bcb77"
+      }
+    },
+    {
+      "quando": "2026-12-09 04:06",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/lib/ufficio/chat.ts": "d66a08950f14"
       }
     }
   ]
