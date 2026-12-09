@@ -54,6 +54,12 @@ Due mancanze che non si vedono:
 3. **Darle un posto dove salvare. Pronto, tocca a te incollarlo.** Le istruzioni nuove le permettono una PR, mai l'unione, mai la pubblicazione. Le azioni finiscono nella coda e compaiono in «Da approvare» quando unisci. Io non posso cambiare la routine: il sistema lo lascia fare solo a chi l'ha creata.
 4. **Chi fa il codice dopo un «vai». Deciso: la routine stessa, in una PR.** Per le istruzioni nuove, un «vai» vale per il piano dell'ultima risposta. Ogni correzione porta una prova che fallisce senza la correzione.
 
+### Il collaudo del codice
+Un secondo revisore ha provato il codice nuovo con 410 risposte a caso e con i casi limite. Ha trovato 9 difetti: 3 gravi e 6 minori. I 5 nel codice del Pannello li ho corretti, con le loro prove.
+Per esempio: con la «scrivania» di un senior (le sue promesse e i suoi numeri, 7.400 caratteri) n8n tagliava proprio l'inizio dell'ultima risposta. Ora chat e scrivania stanno nello spazio da sole.
+Tre difetti minori stanno nel secondo invio di n8n, che adesso è nella PR della sessione dei turni dei senior. Un errore che non passerà mai, come una chiave sbagliata, si riprova 10 volte. Una risposta già salvata può far partire un falso allarme. E il controllo del flusso non si accorge se il secondo invio sparisce. Ho provato a dirlo a quella sessione, ma il messaggio è stato bloccato: sono scritti qui e nella PR.
+Due difetti c'erano già prima, fuori da questo lavoro. Una risposta con una riga lunghissima fatta di sole lettere può far durare il salvataggio più dei 20 secondi concessi. Il Pannello toglie tutte le emoji prima di salvare, quindi i pallini verde, giallo e rosso dell'AD non arrivano mai.
+
 ### Il collaudo dei permessi sulle istruzioni nuove
 Un revisore indipendente ha attaccato le istruzioni nuove prima di passartele. Ha trovato 11 problemi: 9 gravi e 2 minori. Li ho corretti tutti nel testo da incollare.
 Per esempio: «ok 336» nella chat poteva far segnare FATTO una card mai eseguita, perché il manuale dice che «ok [numero]» approva. Ora il testo dice che dalla chat una card non si approva.
