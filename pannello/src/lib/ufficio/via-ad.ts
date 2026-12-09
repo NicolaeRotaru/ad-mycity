@@ -139,11 +139,28 @@ export function leggiEsito(corpo: unknown): EsitoLetto {
   const avvisi = (Array.isArray(b.avvisi) ? b.avvisi : []).map(comeTesto).map((s) => s.trim()).filter(Boolean);
   // Gli avvisi si tengono fuori dal taglio: prima si tagliava «risposta + avvisi» e gli avvisi, in fondo, sparivano
   // per primi (9/12, 7 avvisi persi su 7). Ora la risposta si taglia nello spazio che gli avvisi lasciano.
-  const coda = avvisi.length ? spezzaSicuro(`\n\nAvvisi dell'AD:\n${avvisi.map((a) => `- ${a}`).join("\n")}`, MAX_AVVISI) : "";
+  const coda = bloccoAvvisi(avvisi);
   const risultato = comeTesto(b.risultato).trim();
   if (b.ok && risultato) return { ok: true, id, stato: "fatto", risultato: taglia(risultato, MAX_RISPOSTA - coda.length) + coda };
   const perche = comeTesto(b.errore).trim() || (b.ok ? "la risposta dell'AD è arrivata vuota" : "nessun motivo indicato");
   return { ok: true, id, stato: "errore", risultato: taglia(`L'AD non ha consegnato il compito: ${perche}.`, MAX_RISPOSTA - coda.length) + coda };
+}
+
+/**
+ * Il blocco degli avvisi, entro MAX_AVVISI. Se non ci stanno tutti si tengono i primi e si dice quanti mancano:
+ * il collaudo del 10/12 ne ha mandati 20 da 900 caratteri e ne arrivavano 14, senza una riga che lo dicesse.
+ */
+function bloccoAvvisi(avvisi: string[]): string {
+  if (!avvisi.length) return "";
+  const testa = "\n\nAvvisi dell'AD:";
+  const righe = avvisi.map((a) => `\n- ${a}`);
+  const nota = (n: number) => `\n[altri ${n} avvisi tagliati: non ci stavano]`;
+  let fuori = 0;
+  while (fuori < righe.length && (testa + righe.slice(0, righe.length - fuori).join("") + (fuori ? nota(fuori) : "")).length > MAX_AVVISI) fuori++;
+  const tenute = righe.slice(0, righe.length - fuori);
+  // Un avviso solo, più lungo di tutto lo spazio: si taglia lui, non si perde.
+  if (!tenute.length) return spezzaSicuro(testa + righe[0], MAX_AVVISI - nota(righe.length - 1).length) + (righe.length > 1 ? nota(righe.length - 1) : "");
+  return testa + tenute.join("") + (fuori ? nota(fuori) : "");
 }
 
 /** Le righe che la casella «Lavori trovati» rilegge dalla risposta: la stessa forma che legge la caccia. */
@@ -169,6 +186,8 @@ export function taglia(s: string, max: number = MAX_RISPOSTA): string {
   // Il taglio si dice: il 9/12 mezza risposta è sparita e nella pagina non c'era un segno che mancasse qualcosa.
   const avviso = `\n\n${notaTaglio(s.length, max)}`;
   const coda = avviso + (tenute.length ? `\n\n${RIGHE_RICOPIATE}\n${tenute.join("\n")}` : "");
+  // Con un tetto piccolo la nota non ci sta: allora solo il testo tagliato, ma mai oltre il tetto.
+  if (coda.length >= max) return spezzaSicuro(s, max);
   return spezzaSicuro(s, max - coda.length) + coda;
 }
 
@@ -179,6 +198,7 @@ export function notaTaglio(lunga: number, tenuti: number = MAX_RISPOSTA): string
 
 /** Taglia a `max` caratteri (puntini compresi) senza spezzare un'emoji a metà: mezzo carattere diventa un punto di domanda sulla pagina. */
 function spezzaSicuro(s: string, max: number): string {
+  if (max <= 0) return "";
   if (s.length <= max) return s;
   let fine = Math.max(0, max - 1);
   const ultimo = s.charCodeAt(fine - 1);

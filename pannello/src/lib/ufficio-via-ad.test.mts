@@ -157,3 +157,19 @@ test("il taglio non spezza un'emoji a metà, neanche con gli avvisi", async () =
     assert.ok(e.risultato.length <= MAX_RISPOSTA);
   }
 });
+
+test("collaudo del 10/12: gli avvisi che non ci stanno si contano, e il taglio non supera mai il tetto", async () => {
+  const { MAX_RISPOSTA, MAX_AVVISI, taglia } = await import("./ufficio/via-ad.ts");
+  const avvisi = Array.from({ length: 20 }, (_, i) => `avviso ${i + 1} ` + "x".repeat(900));
+  const e = leggiEsito({ lavoro_id: ID, ok: true, risultato: "risposta corta", avvisi });
+  assert.ok(e.ok);
+  if (!e.ok) return;
+  const blocco = e.risultato.slice(e.risultato.indexOf("Avvisi dell'AD:"));
+  assert.ok(blocco.length <= MAX_AVVISI, `${blocco.length} oltre ${MAX_AVVISI}`);
+  const tenuti = (blocco.match(/^- avviso \d+/gm) ?? []).length;
+  assert.ok(tenuti < 20 && tenuti > 0);
+  assert.ok(blocco.includes(`[altri ${20 - tenuti} avvisi tagliati`), "quelli che mancano si dicono");
+  assert.ok(e.risultato.length <= MAX_RISPOSTA);
+  // Tetti piccoli o storti: mai oltre.
+  for (const max of [100, 10, 1, 0, -5]) assert.ok(taglia("parola ".repeat(5000), max).length <= Math.max(0, max), `tetto ${max}`);
+});
