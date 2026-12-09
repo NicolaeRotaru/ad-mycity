@@ -7,13 +7,15 @@ ramo: claude/stoic-mayer-dc50q7 (ad-mycity)
 
 # Passaggio: la nuova pagina dell'ufficio
 
+> **In due righe.** Questo è il passaggio di consegne alla seconda sessione, che ha rifatto la pagina /ufficio del Pannello.
+> Il lavoro è finito: è la richiesta #1280, collaudata, e Nicola ne ha firmato l'unione il 2026-12-09 alle 17:15.
+
 > **Aggiornamento 2026-12-09 11:45 — si parte subito, senza aspettare l'ultima richiesta.** Nicola alle 11:40 circa:
 > «Ma la nuova grafica non l'hai aggiunta?». In main è entrato tutto tranne la #1267 dei lavori autonomi, che è in
 > bozza e aspetta una scelta di Nicola. Quindi:
 > - **Adesso**, fai tutti i pezzi nuovi: `disegno/`, `Pianta.tsx`, `Scheda.tsx`, `posti-veri.ts` e il guscio nuovo, con
 >   le loro prove. Questo ramo ha già main dentro, fino al commit della #1274.
-> - **Non toccare** i file della #1267: `ScrivaniaSenior.tsx`, `CasellaLavoriTrovati.tsx`, `lib/ufficio/caccia*.ts`,
->   `scrivania.ts`, `compito.ts`.
+> - **Non toccare** i file della #1267: l'elenco è sotto, nel coordinamento, alla voce dei lavori autonomi.
 > - **Il cambio di `Ufficio.tsx`** si fa per ultimo. Prima scrivi alla coordinatrice. Se la #1267 è già entrata, fai il
 >   merge di main e monta la sua casella nella colonna «Da guardare». Se non è entrata, lascia il posto pronto per la
 >   casella e dillo nella richiesta: la #1267 aggiunge 46 righe a `Ufficio.tsx`, e il suo aggancio andrà rifatto
@@ -23,15 +25,16 @@ ramo: claude/stoic-mayer-dc50q7 (ad-mycity)
 Nicola ha approvato il nuovo disegno della pagina dell'ufficio del Pannello: «sì, procedi», il 9/12 alle 04:00 circa.
 La pianta nuova è già scritta e provata. Resta da rifare la pagina: disegno, scheda, guscio e lettura dei dati.
 Lo fai tu, partendo dal main con dentro le richieste delle altre sessioni.
+Per esempio: alla larghezza di 112 quadretti la pianta ha 35 stanze e 136 posti, e il caffè più lontano è a 36,8 metri.
 
 ## Cosa cambia per te
 Hai l'anteprima approvata, il prototipo che gira e la pianta già in TypeScript con le sue prove.
 Il lavoro è un porting fedele, non un disegno nuovo: quello che si vede nell'anteprima è il contratto.
 
 ## Cosa devi fare
-1. Aspetta che la coordinatrice ti dica che le sei richieste prima di questa sono unite, poi fai il merge del main.
-2. Rifai la pagina nei pezzi elencati sotto, con le prove.
-3. Fai collaudare il lavoro da un agente separato, poi apri la richiesta di unione. Il merge lo fa Nicola, e non si rilascia niente da qui.
+- Aspetta che la coordinatrice ti dica che le sei richieste prima di questa sono unite, poi fai il merge del main.
+- Rifai la pagina nei pezzi elencati sotto, con le prove.
+- Fai collaudare il lavoro da un agente separato, poi apri la richiesta di unione. Il merge lo fa Nicola, e non si rilascia niente da qui.
 
 ## Cosa non ho verificato
 - Non so se il dato delle cabine (le card «Da approvare» con il loro canale) arriva fino a `/api/ufficio`.
@@ -43,13 +46,13 @@ Il lavoro è un porting fedele, non un disegno nuovo: quello che si vede nell'an
 
 ## Coordinamento (leggere prima di toccare un file)
 - **La coordinatrice** è `session_01R8112L5J5Chpf7sAHpqzYK`, «Coordinamento sessioni pagina ufficio». Le scrivi con send_message in tre momenti:
-  - una riga quando cominci il codice;
-  - una quando apri la richiesta;
-  - una **prima** di toccare un file che non è tuo.
+  - Una riga quando cominci il codice.
+  - Una riga quando apri la richiesta.
+  - Una riga **prima** di toccare un file che non è tuo.
 - **I tuoi file:** `Ufficio.tsx` intero, `lib/ufficio/pianta.ts`, `lib/ufficio/sede.ts` e i pezzi nuovi della pagina.
 - **I file delle altre sessioni:**
   - **La porta (#1262 con N8N#55):** `/api/ufficio/*`, `middleware.ts`, `serratura.ts`, `lib/ufficio/chat.ts`, `via-ad.ts`, `accesso*.ts`, `Accesso.tsx`. In `Ufficio.tsx` aggiunge la gestione della risposta 401 (+4 righe): **tienila**.
-  - **Il capo del personale (#1260)** e **i senior a 201 (#1264):** `squadra.json`. La pianta lo legge così com'è.
+  - **Il capo del personale e i senior a 201** toccano `squadra.json`: sono la #1260 e la #1264. La pianta lo legge così com'è.
   - **I lavori autonomi** (ramo `claude/gallant-curie-m7vm42`, commit `edf2de7`): `CasellaLavoriTrovati.tsx`, `ScrivaniaSenior.tsx`, `lib/ufficio/caccia.ts`, `scrivania.ts`, `compito.ts`, `/api/ufficio/lavori-trovati`, `/api/ufficio/scrivania`.
     - **Monta** `CasellaLavoriTrovati` nella colonna «Da guardare»: non riscriverla dentro `Ufficio.tsx`.
     - Se monti `ScrivaniaSenior`, parti dalla versione di `edf2de7`.
@@ -70,8 +73,14 @@ Il lavoro è un porting fedele, non un disegno nuovo: quello che si vede nell'an
     - `r` = `[titolo, tipo, x, y, w, h, tinta, portaX, membri, fila, interno, cols?, bande?]`;
     - `p[nome]` = `[sx, sy, dx, dy, dw, verso]`;
     - `vie` = `[x, y, w, h, 'm'|'v']`.
-    - Gli altri campi sono `cy`, `n`, `ns`, `c`, `as`, `lobby`, `angoli`, `caffe` e `caffe_max_m`, più `mancano`, che deve restare vuoto.
-- `pannello/src/lib/ufficio-sede.test.mts` contiene 5 prove: la squadra di oggi; 201 senior in 33 squadre su tre forme di schermo; 300 senior; la forma che segue lo schermo; la pianta stabile.
+    - Gli altri campi sono `cy`, `n`, `ns`, `c`, `as`, `lobby`, `angoli`, `caffe` e `caffe_max_m`.
+    - C'è anche `mancano`, che deve restare vuoto.
+- `pannello/src/lib/ufficio-sede.test.mts` contiene 5 prove.
+  - La squadra di oggi.
+  - 201 senior in 33 squadre, su tre forme di schermo.
+  - 300 senior.
+  - La forma che segue lo schermo.
+  - La pianta stabile.
   - Cosa verificano: nessuna sovrapposizione, ogni posto dentro la sua stanza, la piazza al centro, il caffè entro 45 m.
   - `node --test src/lib/ufficio-sede.test.mts` dà 5 su 5. `tsc --noEmit -p .` dà 0 errori.
 - Il **prototipo** sta in `consegne/sessioni/2026-12-09-ufficio-nuovo-prototipo/`:
@@ -113,7 +122,7 @@ Il lavoro è un porting fedele, non un disegno nuovo: quello che si vede nell'an
    - la chat «Chiedi alla squadra» resta con tutte le funzioni di oggi: più conversazioni, archivio, gli ultimi 6 scambi;
    - sotto i 900 px la pagina diventa la tavola del telefono.
    - Il menu «Prova» mette la scritta «Prova» su tutto quello che simula.
-6. **I dati:** `/api/ufficio` risponde con ETag e 304 (quella rotta è della porta: scrivi prima a lei e alla coordinatrice).
+6. **I dati:** `/api/ufficio` risponde con ETag e 304. Quella rotta appartiene alla sessione della porta, che va avvisata.
    - La pagina legge 1 volta al minuto, invece di 2.
    - Se la risposta è 304, la pagina non ricalcola niente.
 - `pianta.ts` resta finché qualcosa la importa: `percorso`, `chiStaQui` e la sua prova. Non cancellarla. Se resta senza usi, dillo nella richiesta.
@@ -146,14 +155,14 @@ Misura ogni riga a lavoro fatto e mettila nella richiesta.
 ## Prima della richiesta di unione
 1. `node --test src/lib/ufficio-*.test.mts`, `node_modules/.bin/tsc --noEmit -p .` e `next build`, tutti in `pannello/`.
 2. Un collaudatore separato (skill `collaudo`) con il mandato di distruggere. Deve provare:
-   - la risposta 401 della porta;
-   - i compiti che entrano nella coda;
-   - la chat con più conversazioni;
-   - il menu «Prova»;
-   - il telefono;
-   - riduci movimento;
-   - 201 senior;
-   - la pianta ferma quando non si vede.
+   - La risposta 401 della porta.
+   - I compiti che entrano nella coda.
+   - La chat con più conversazioni.
+   - Il menu «Prova».
+   - Il telefono.
+   - Riduci movimento.
+   - 201 senior.
+   - La pianta ferma quando non si vede.
 3. `node cervello/radiografia-in-corsa.mjs`.
 4. La richiesta di unione su ad-mycity: titolo detto a voce, corpo con i quattro blocchi, per ultima nella fila. Il merge è di Nicola, niente rilascio.
 5. La riga ESITO: `node cervello/chiusura-loop.mjs registra frontend-dev …`.

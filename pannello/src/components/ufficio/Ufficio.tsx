@@ -280,9 +280,24 @@ export default function Ufficio() {
   };
   const o = { ...opzioni, via: {} };
 
+  // Sul telefono la colonna sta sotto la pianta: scegliere qualcuno porta la sua scheda davanti agli occhi.
+  // Per un attimo dopo il salto i tocchi sulla colonna non contano: il dito era per la pianta (toccoInPausa).
+  const colonnaRef = useRef<HTMLElement | null>(null);
+  const saltoRef = useRef(0);
+  const fermoRef = useRef(false);
+  fermoRef.current = fermo;
   const scegli = useCallback((nome: string) => {
     setSel(nome);
     setTab("scheda");
+    saltoRef.current = Date.now();
+    requestAnimationFrame(() => {
+      const el = colonnaRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.top >= 0 && r.bottom <= window.innerHeight) return; // la colonna si vede già tutta: niente salto
+      saltoRef.current = Date.now();
+      el.scrollIntoView({ block: "nearest", behavior: fermoRef.current ? "auto" : "smooth" });
+    });
   }, []);
 
   const quanti = (k: string) => (sede ? chiAlPosto(sede, o, k).length : 0);
@@ -464,7 +479,7 @@ export default function Ufficio() {
           if (!daFinire && !inPausa) affida(a);
         }}
       >
-        <label className="m-0 text-[15px] font-bold" htmlFor={`compito-${k}`}>
+        <label className="m-0 text-[15px] font-bold" htmlFor="ufficio-compito">
           {"stanza" in a ? `Dai un compito alla squadra ${nome}` : `Dai un compito a ${nome}`}
         </label>
         {idee.length > 0 && (
@@ -486,16 +501,18 @@ export default function Ufficio() {
                     casella?.setSelectionRange(x.testo.length, x.testo.length);
                   });
                 }}
-                className="uf-g min-h-[32px] rounded-[8px] border border-dashed bg-transparent px-[10px] py-[5px] text-left text-[12px] text-[#e6dccf]"
+                // Il «+» è solo disegno: il testo del bottone è il compito, uguale a quello che entra nella casella.
+                className="uf-g min-h-[32px] rounded-[8px] border border-dashed bg-transparent px-[10px] py-[5px] text-left text-[12px] text-[#e6dccf] before:mr-[5px] before:content-['+']"
                 style={{ borderColor: "rgba(255,236,214,0.25)" }}
               >
-                + {x.etichetta}
+                {x.etichetta}
               </button>
             ))}
           </div>
         )}
         <textarea
-          id={`compito-${k}`}
+          // Una casella alla volta: la colonna mostra una scheda sola. Le prove sullo schermo la cercano con questo nome.
+          id="ufficio-compito"
           value={bozza}
           onChange={(e) => scriviAMano(e.target.value)}
           onKeyDown={(e) => {
@@ -1120,6 +1137,7 @@ export default function Ufficio() {
               </svg>
               <input
                 ref={inputCmd}
+                type="search"
                 value={query}
                 onChange={(ev) => {
                   setQuery(ev.target.value);
@@ -1287,7 +1305,19 @@ export default function Ufficio() {
           </div>
         </section>
 
-        <aside aria-label="La colonna" className="uf-col flex min-h-0 min-w-[320px] flex-col overflow-hidden rounded-[21px]" style={{ flex: "38.2 1 377px", maxWidth: 610, background: "rgba(34,28,24,0.86)", border: "1px solid rgba(255,236,214,0.07)", boxShadow: "0 21px 55px rgba(0,0,0,0.35)" }}>
+        <aside
+          ref={colonnaRef}
+          // La scheda è appena arrivata sotto il dito: il tocco era per la pianta, non per lei.
+          onMouseDownCapture={(e) => {
+            if (toccoInPausa(Date.now(), saltoRef.current)) e.preventDefault();
+          }}
+          onClickCapture={(e) => {
+            if (toccoInPausa(Date.now(), saltoRef.current)) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+          }}
+          aria-label="La colonna" className="uf-col flex min-h-0 min-w-[320px] flex-col overflow-hidden rounded-[21px]" style={{ flex: "38.2 1 377px", maxWidth: 610, background: "rgba(34,28,24,0.86)", border: "1px solid rgba(255,236,214,0.07)", boxShadow: "0 21px 55px rgba(0,0,0,0.35)" }}>
           <div role="tablist" className="mx-[13px] mt-[13px] flex flex-none gap-[3px] rounded-[13px] p-[3px]" style={{ background: "rgba(0,0,0,0.25)" }}>
             {tasti.map(([id, label]) => (
               <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className="h-[34px] flex-1 rounded-[10px] border-0 text-[13px] font-semibold" style={{ background: tab === id ? "#3a302a" : "transparent", color: tab === id ? "#fff6ea" : "#b5a998" }}>

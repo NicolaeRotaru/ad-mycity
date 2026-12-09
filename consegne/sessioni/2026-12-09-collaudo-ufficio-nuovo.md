@@ -39,7 +39,7 @@ Dettagli tecnici
   2. La scritta «Prova · niente di vero» (`bottom-[55px]`) finisce fuori schermo. Dopo 5,5 s l'avviso sparisce e la simulazione resta senza etichetta visibile. Intanto la colonna «Il punto adesso» dice «Un senior ti aspetta.» con un numero simulato.
   3. Cambiando linguetta la pianta cambia forma. «Il punto» dà stage 1.440 px e pagina 1.589; «Scheda» vuota e «Chat» danno stage 738 e pagina 900. Il rapporto passa da circa 0,6 a circa 1,2, e `costruisciSede` ridispone l'ufficio.
 - **Prova della causa:** con `flexWrap='nowrap'` iniettato nel browser la pagina misura 900 px, lo stage 738 e la barra sta a y=829.
-- **Riparazione proposta:** riga senza `flex-wrap` sopra i 900 px (es. `max-[899px]:flex-col` oppure il wrap solo dentro la `@media (max-width:899px)` già esistente).
+- **Riparazione proposta:** sopra i 900 px una riga sola, senza `flex-wrap`. Si può fare con `max-[899px]:flex-col`. Oppure si tiene il wrap solo dentro la `@media (max-width:899px)` che c'è già.
 
 ### Difetto 2 — minore: l'ETag non dà quasi mai 304 quando il worker è vivo
 - `pannello/src/app/api/ufficio/route.ts:73-78` calcola l'impronta su `corpo`, e `corpo` contiene `worker: { ultimo, vivo }`.
@@ -49,7 +49,7 @@ Dettagli tecnici
 
 ### Difetto 3 — minore: la prova dei posti veri non vede tre varianti
 Rimesse una per una in una copia di `posti-veri.ts`, la prova resta verde:
-- **La finestra di un'ora diventata due ore cambiando la costante** (`UN_ORA = 7_200_000`). La prova costruisce i casi con la stessa costante (`fa(1.5 * UN_ORA)`), quindi scala con lei. La stessa variante scritta nel confronto (`adesso - t < 2 * UN_ORA`) invece la vede.
+- **La finestra di un'ora diventata due ore cambiando la costante** (`UN_ORA = 7_200_000`). La prova costruisce i casi con la stessa costante: `fa(1.5 * UN_ORA)`. Quindi scala con lei. La stessa variante scritta nel confronto invece la vede: `adesso - t < 2 * UN_ORA`.
 - **T che sovrascrive un posto già preso** (togliere `!pv[nome] &&` nel ciclo delle cabine).
 - **I accettato anche con una data nel futuro** (togliere `t <= adesso + 60_000`).
 Riparazione: date scritte a mano nella prova (es. `ADESSO - 5_400_000`) e due casi in più.
@@ -70,16 +70,16 @@ Riparazione: caricare solo i campi che servono alla pianta.
 | Prova | Esito |
 |---|---|
 | Lente A: prova dei posti veri rotta apposta, 11 varianti | 8 rosse, 3 verdi (difetto 3). La variante «R senza il secondo» dà rosso (2 fail) |
-| Prove dell'ufficio dalla radice col loader | 108 su 108; `tsc --noEmit` 0 errori; `next build` riuscito |
-| Fedeltà al prototipo, `disegnaFermo`+`disegnaVivo`, stessi dati e camera | 0 byte diversi in 9 casi su 9 (vedi tabella sotto); il confronto vede anche un colore cambiato di 1 unità (76 byte) |
+| Prove dell'ufficio dalla radice col loader | 108 su 108. `tsc --noEmit`: 0 errori. `next build` riuscito. |
+| Fedeltà al prototipo, `disegnaFermo`+`disegnaVivo`, stessi dati e camera | 0 byte diversi in 9 casi su 9, elencati sotto la tabella. Il confronto si accorge anche di un colore cambiato di 1 unità: 76 byte. |
 | `strada` del porting contro quella del prototipo | 1.104 percorsi, 0 diversi |
-| 1. risposta 401 | riga «il login è scaduto…» in testata, sia alla prima lettura sia dopo dati buoni; la pagina resta su |
+| 1. risposta 401 | In testata compare la riga «il login è scaduto…». Succede alla prima lettura e anche dopo dati buoni. La pagina resta su. |
 | 401 contro If-None-Match giusto (server vero) | senza login, con `*` o con cookie falso: 401; col login: 304 |
-| 2. compiti | POST `{senior:"seo",testo:…}`; bozze separate per seo e analista; un compito pronto non parte nei primi 700 ms (0 POST, Affida disabilitato), dopo la pausa parte |
-| 3. chat | i messaggi della stessa chat hanno lo stesso id; «Nuova chat» dà un id diverso; Archivia e Riporta funzionano |
-| 4. menu Prova, 6 voci | la scritta compare con tutte e 5 le scene; «Rimetti com'era» la toglie (0). Fuori schermo a 1440×900 (difetto 1) |
+| 2. compiti | Parte il POST `{senior:"seo",testo:…}`. Le bozze di seo e analista restano separate. Un compito pronto non parte nei primi 700 ms: 0 POST, Affida spento. Dopo la pausa parte. |
+| 3. chat | I messaggi della stessa chat hanno lo stesso id. «Nuova chat» dà un id diverso. Archivia e Riporta funzionano. |
+| 4. menu Prova, 6 voci | La scritta compare con tutte e 5 le scene. «Rimetti com'era» la toglie. A 1440×900 resta fuori schermo: è il difetto 1. |
 | 5. telefono 390×844 | scrollWidth 390, quindi niente scorrimento orizzontale; la pianta va da 252 a 776, la colonna comincia a 789 |
-| 6. riduci movimento | due screenshot a 1 s e a 2 s identici; senza riduci movimento diversi (il controllo diventa rosso) |
+| 6. riduci movimento | Gli screenshot a 1 s e a 2 s sono identici. Senza riduci movimento sono diversi: il controllo diventa rosso. |
 | 7. 201 senior in 33 squadre | la squadra vera, nessun errore |
 | 8. pianta ferma quando non si vede | telefono: 17 `drawImage` in 2 s; scorsa via: 0; tornata: 9 in 1 s. Scheda nascosta: 0; tornata: 8 |
 | 9. console | nessun errore, a parte il 401 voluto; con 304 manda If-None-Match, niente errori, l'ora in testata si aggiorna |
@@ -96,8 +96,8 @@ Fedeltà, byte diversi per caso: giorno 0 · notte con scelto e due che camminan
 | Totale gzip per vedere la pianta | 64,5 KB | 83,8 KB |
 | y dove comincia la pianta | 691 px | 78 px |
 | Altezza della pagina | 3.170 px | 1.589 px (900 col difetto 1 riparato) |
-| Letture di /api/ufficio al minuto | 1,0 (più 1,0 di /compito) | 1,0 (più 1,0 di /compito); 304 solo se il worker non batte |
-| 401 con If-None-Match giusto | — | 401 |
+| Letture di /api/ufficio al minuto | 1,0, più 1,0 di /compito | 1,0, più 1,0 di /compito. Il 304 arriva solo se il worker non batte. |
+| Chi non ha fatto il login, anche se manda l'impronta giusta | — | resta fuori: risposta 401 |
 
 ---
 
@@ -106,7 +106,7 @@ Fedeltà, byte diversi per caso: giorno 0 · notte con scelto e due che camminan
 data: 2026-12-09 12:35 · collaudatore nuovo, separato dal costruttore e dal primo collaudo · commit b417114 (la pagina è la stessa anche in 2c6b1a7, che aggiunge solo il referto) · solo la lente che aveva bocciato.
 
 ## Com'è andata il ricollaudo
-I tre difetti segnalati sono riparati, e l'ho visto succedere, non l'ho dedotto dal codice. Su un computer la pagina ora sta in una schermata: a 1440×900 è alta 900, non più 1.589. Le letture uguali rispondono 304 anche col worker che batte, e senza login resta 401. Le tre varianti rotte apposta che prima passavano inosservate adesso fanno fallire la prova.
+I tre difetti segnalati sono riparati, e l'ho visto succedere, non l'ho dedotto dal codice. Ora entra tutta senza scorrere: a 1440×900 è alta 900 px, non più 1.589. Le letture uguali rispondono 304 anche col worker che batte, e senza login resta 401. Le tre varianti rotte apposta che prima passavano inosservate adesso fanno fallire la prova.
 
 ## Il verdetto, per te
 Il verdetto è **regge**. Restano due cose piccole, nessuna blocca: sono in fondo.
@@ -117,7 +117,7 @@ Niente per questa lente.
 ## I limiti di questo ricollaudo
 - Il battito l'ho fatto arrivare da una finta banca dati in locale, che a ogni lettura dà un battito nuovo. Non ho usato il worker vero né Supabase.
 - Ho usato solo Chromium senza finestra. Niente Safari, Firefox o telefono vero.
-- Il processore l'ho misurato solo sul filo principale della pagina. La misura su tutti i processi del browser dà ancora 0: non funziona.
+- Anche qui la misura del processore copre solo il filo principale. Quella su tutti i processi del browser dà ancora 0, cioè non funziona.
 
 Dettagli tecnici del ricollaudo
 
@@ -136,18 +136,31 @@ Build della copia a b417114 (`git archive` in scratchpad, `next build` exit 0, /
 - Cambio linguetta Il punto → Scheda → Chat → Il punto, con riduci movimento: stage e tela della stessa misura e **screenshot dello stage identico all'md5** in tutte e tre le finestre. Anche con la scheda di un senior aperta, la pagina resta 900 e lo stage 738.
 - La colonna scorre dentro di sé: `.uf-scroll` 754 su 1.505 px a 1440×900, scrollTop arriva a 751, `window.scrollY` resta 0.
 - Bordi provati in più: 900×800, 950×700, 1024×768, 1366×768: pagina uguale alla finestra, scrollWidth uguale alla larghezza. 899×800 passa alla colonna sotto.
-- 390×844 e 768×1024: scrollWidth 390 e 768, la colonna comincia sotto la pianta (y 717 e 773), è alta per intero (1.696 e 1.503 px) e nessuna scatola interna taglia il contenuto. Chat 387 px con casella e Manda visibili (`shots/r2-mob-chat-390x844.png`).
+- 390×844 e 768×1024: scrollWidth 390 e 768. La colonna comincia sotto la pianta, a y 717 e 773. È alta per intero: 1.696 e 1.503 px. Nessuna scatola interna taglia il contenuto. Chat 387 px con casella e Manda visibili (`shots/r2-mob-chat-390x844.png`).
 
 ### 2. Il 304 col worker vivo (era minore): riparato
 Server vero, col login, battito nuovo a ogni lettura:
-- lettura 1 → 200, ETag `"jbnurf5C…"`; dopo 2 s con If-None-Match → **304**; dopo altri 21 s, cioè un battito dopo → **304**.
-- worker spento (battito vecchio di 3 ore) → 200 con ETag nuovo; riacceso → di nuovo 304 sull'impronta di prima.
-- Senza login con l'impronta giusta → **401**; senza login con `*` → 401; cookie falso con impronta giusta o con `*` → 401. Impronta debole `W/` col login → 304.
+- Lettura 1 → 200, ETag `"jbnurf5C…"`. Dopo 2 s, con If-None-Match → **304**. Dopo altri 21 s, cioè un battito dopo → **304**.
+- Worker spento, con il battito vecchio di 3 ore → 200 con ETag nuovo. Riacceso → di nuovo 304 sull'impronta di prima.
+- Senza login con l'impronta giusta → **401**. Senza login con `*` → 401. Cookie falso con impronta giusta o con `*` → 401. Impronta debole `W/` col login → 304.
 
 ### 3. La prova dei posti veri (era minore): riparato
 In una copia di `posti-veri.ts`, 14 varianti:
-- **le tre di prima ora sono rosse**: UN_ORA a 2 ore nel modulo (2 fail), T sopra un posto preso (1), I con data futura (1);
-- rosse anche le altre 10: 2×UN_ORA nel confronto, evento futuro accettato, UN_GIORNO a 48 ore, I che sovrascrive K/R, I con più esiti, verso senza posto, verso a sé stesso, tolleranza del futuro di un'ora sull'I, T a chi non ha posto, K senza controllo del tipo;
+- **Le tre di prima ora sono rosse.**
+  - UN_ORA a 2 ore nel modulo: 2 fail.
+  - T sopra un posto preso: 1 fail.
+  - I con data futura: 1 fail.
+- Sono rosse anche le altre 10.
+  - 2×UN_ORA nel confronto.
+  - Evento futuro accettato.
+  - UN_GIORNO a 48 ore.
+  - I che sovrascrive K/R.
+  - I con più esiti.
+  - Verso senza posto.
+  - Verso a sé stesso.
+  - Tolleranza del futuro di un'ora sull'I.
+  - T a chi non ha posto.
+  - K senza controllo del tipo.
 - verde una sola: `<` diventato `<=` sul bordo esatto dell'ora, cioè al millisecondo. Non conta.
 
 ### Processore a pagina ferma, 1440×900 (filo principale, TaskDuration su 20 s)
