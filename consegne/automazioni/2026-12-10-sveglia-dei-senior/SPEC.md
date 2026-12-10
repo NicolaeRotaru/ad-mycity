@@ -32,15 +32,21 @@ n8n è solo l'orologio. La decisione su chi svegliare sta in un posto solo: `pan
   Validazione: al massimo 20 segnali; id `^[a-z0-9-]{2,40}$`; firma 1–500 caratteri; titolo 1–600 (si taglia); colore
   `🔴|🟡|🟢|rosso|giallo|verde` → `rosso|giallo|verde`, altro → 400. `senior` = nomi del roster (altro → 400) o `"tutti"`.
   `prova` vale `true` se non è esattamente `false`.
-- Risposte: `{ ok, prova, scelti:[{senior, chiave, colore, motivo}], scartati:[{chiave, senior?, motivo}], conti:{oggi, rossi_oggi, ultima_ora}, avvisi:[], id? , via? }`.
+- Risposte: `{ ok, prova, scelti:[{senior, chiave, colore, motivo}], scartati:[{chiave, senior?, motivo}], conti:{ultime_24_ore, rossi_24_ore, ultima_ora}, avvisi:[], id? , via? }`.
+  *Riparazione del 10/12/2026.* I conti si chiamano `ultime_24_ore` e `rossi_24_ore`, non più `oggi` e `rossi_oggi`.
+  Contano le ultime 24 ore, non il giorno di calendario.
   503 se la coda dell'ufficio non si legge (nessuna sveglia: senza sapere quante ce ne sono state, non si sveglia nessuno).
   Con `prova:false` e nessuno da svegliare: `{ ok:true, niente:true, … }` e nessuna riga scritta.
+  *Riparazione del 10/12/2026 (D2).* A volte nessuno si sveglia perché la sveglia per lo stesso problema è stata rifiutata
+  da n8n meno di un'ora fa. Allora la risposta è 502, con le **stesse parole** del rifiuto: `error: "la sveglia non è partita: <motivo>"`.
+  In più porta `niente:true` e `riprovo_dopo`. Non scrive righe e non manda niente a n8n.
+  Il motivo: il 28c ricorda il guasto per codice e parole. Con un 200 direbbe a Nicola «tornata a funzionare» a ogni giro fermo.
 - Scrittura: `creaLavoroEsito(richiesta, "analisi")`, poi `mandaCompito(strada, corpoPerN8n({ …, fonte: "sveglia" }))`,
   stessi rami preso/certo/incerto del turno. `via-ad.ts`: `fonte` accetta `"sveglia"`.
 
 ## La lettura: `GET /api/ufficio/sveglie` (con login, `senzaLogin`)
-Sola lettura, per la pagina Ufficio: riassunto del registro (quanti senior, quante sveglie attive/scritte), i conti di
-oggi contro i tetti, le ultime 10 sveglie (senior, chiave, ora di Roma, stato del compito). Percorso diverso dalla porta
+Sola lettura, per la pagina Ufficio: riassunto del registro (quanti senior, quante sveglie attive/scritte), i conti delle
+ultime 24 ore contro i tetti, le ultime 10 sveglie (senior, chiave, ora di Roma, stato del compito). Percorso diverso dalla porta
 apposta: `ESENTI` è per percorso, e la lettura non deve essere esente dal login.
 
 ## I candidati
@@ -53,35 +59,55 @@ apposta: `ESENTI` è per percorso, e la lettura non deve essere esente dal login
    Il senior deve avere nel registro una sveglia attiva per quella fonte (`marketplace` → una sveglia `fonte:"dati"`;
    `passaggio` → `passaggio`; `senior`/`compito` → `lavoro-trovato`; promessa → `promessa-scaduta`).
    Se la fonte marketplace della caccia è `null` e non arrivano segnali: nessuna sveglia da dati, avviso «dati del marketplace non letti».
+3. *Riparazione del 10/12/2026 (G1).* **Un lavoro nato da una riga TROVATO nella risposta di una sveglia non sveglia mai nessuno.**
+   Resta nella casella, per il giro e per Nicola. Vale anche per la sua promessa scaduta.
+   Il lavoro ricorda il compito da cui nasce (`origine.primaRiga` in `caccia.ts`). La sveglia guarda quella riga con `eSveglia`.
+   Se l'origine non si legge, nel dubbio non sveglia.
+   Il perché: la sveglia chiede di chiudere con «TROVATO: …». La caccia ne fa un lavoro nuovo dello stesso senior.
+   Così, al giro dopo, la sveglia si ricaricava da sola. I TROVATO dei compiti scritti da Nicola invece svegliano come prima.
 
 ## «Si può fare adesso?» — l'ordine dei controlli (il primo che dice no decide il motivo)
 | # | Controllo | Valore di serie | Motivo scritto |
 |---|---|---|---|
 | 1 | gruppo di prova: senior ∈ PILOTA (o `senior` del corpo; `"tutti"` = tutto il roster) | operations, customer-success, account-negozi, onboarding-negozi, crm-lifecycle | «fuori dal gruppo di prova» |
 | 2 | stessa chiave già svegliata nelle ultime 24 ore | 24 h | «già svegliato per lo stesso problema» |
+| 2b | *Riparazione del 10/12 (D2).* n8n ha rifiutato meno di un'ora fa una sveglia con la stessa chiave o lo stesso segnale `s:<id>`. È la riga in `errore` con «La sveglia non è partita…». Col 28 spento resta una riga all'ora per problema, non quattro. Una data che non si legge vale «adesso» | 60 min | «la sveglia per questo problema non è partita meno di un'ora fa: si riprova dopo» |
 | 3 | stesso segnale (`s:<id>`) svegliato meno di 2 ore fa, anche con firma nuova | 2 h | «stesso segnale meno di 2 ore fa» |
 | 3b | (giunta del 10/12 17:56, accordo con la sessione della notizia, ad-mycity#1315) senior svegliato da una notizia meno di 6 ore fa: passa solo il rosso. Fonte `MyCity-Vault/90-Memoria-AI/giri-della-notizia.json`, oggetto `{ giri: [...] }`, ogni giro `quando: "AAAA-MM-GG HH:MM"` ora di Piacenza (non ISO) e `svegliati[].senior` (solo quelli: non `mancati`, `da_chiedere_a_nicola`, `altri_possibili`). File assente, illeggibile o senza `giri` array = nessun freno | 6 h | «già svegliato da una notizia meno di 6 ore fa» |
 | 4 | silenzio di notte, ora di Piacenza 22:00–6:59: passa solo il rosso | 22-7 | «silenzio di notte: passa solo il rosso» |
 | 5 | tetto dell'ora: risvegli (senior svegliati) nell'ultima ora | 2 | «tetto dell'ora» |
-| 6 | tetto del giorno (giorno di Piacenza) per giallo | 3 | «tetto del giorno» |
-| 7 | rossi oltre il tetto del giorno | 4 in più (massimo assoluto 7) | «tetto massimo del giorno» |
+| 6 | *Riparazione del 10/12 (M2).* Tetto delle ultime 24 ore per il giallo. Sono 24 ore mobili, non il giorno di calendario | 3 | «tetto delle 24 ore» |
+| 7 | rossi oltre quel tetto | 4 in più (massimo assoluto 7 **in 24 ore**) | «tetto massimo delle 24 ore» |
 | 8 | al massimo 3 senior per compito, 2 lavori per senior | 3 / 2 | «rimandato al prossimo giro» |
-Priorità quando sono di più: rosso da segnale > rosso dalla caccia > promessa scaduta > passaggio > giallo; a parità il più vecchio.
+Priorità quando sono di più *(riparazione del 10/12, G1: a parità di colore il segnale di adesso batte il lavoro di ieri)*:
+rosso da segnale > rosso dalla caccia > giallo da segnale > promessa scaduta > passaggio > altro giallo; a parità il più vecchio.
+*(Riparazione del 10/12, M2 e B7.)* La rotta legge la coda dalle **ultime 24 ore**, non dalla mezzanotte: alle 00:10 la sveglia
+delle 23:50 di ieri c'è, e vale sia per la chiave «non due volte in 24 ore» sia per i tetti. «Al massimo 7 in 24 ore» vale sempre,
+anche a cavallo della mezzanotte e nei giorni del cambio d'ora.
 Un «risveglio» = un senior in un compito (costa ~175 mila token). I conti si fanno sulle righe della coda con il segno
 della sveglia (prima riga), escluse quelle in `errore` o `annullato` che non sono mai partite (stato errore con risultato
 che comincia con «La sveglia non è partita»). Le chiavi svegliate stanno in una riga del compito: `Chiavi della sveglia: k1, k2`.
-Due chiamate nello stesso secondo possono superare il tetto di uno: limite noto, scritto; 28c gira ai minuti :07 :22 :37 :52.
+*(Riparazione del 10/12, M1.)* La rotta legge la coda **dopo** la caccia, subito prima di scegliere e scrivere: fra la lettura e
+la scrittura non ci sono più gli 8 secondi della caccia. Nella stessa istanza del server le chiamate vanno in fila: la seconda
+legge la coda dopo che la prima ha scritto. **Limite noto:** due chiamate nello stesso istante su due istanze diverse del server
+possono ancora svegliare due volte (la finestra è un giro col database, decine di millisecondi). Toglierlo del tutto vuole un
+vincolo unico sulla chiave nel database, che qui non si tocca. 28c gira ai minuti :07 :22 :37 :52, il 21 sfasato di 7 minuti.
 
 ## Il compito che riceve l'AD (`preparaSveglia`)
-Testa come i compiti dell'ufficio: `${MARCA} Compito di Nicola per «AD» · ${SEGNO_SVEGLIA} il <ora Roma>.` poi
-`COME_LAVORA_AD`, `REGOLE`, e «Il compito:». `SEGNO_SVEGLIA = "sveglia dei senior partita da sola"`.
+Testa *(riparazione del 10/12, M5: una sveglia non l'ha scritta Nicola)*: `${TESTA_SVEGLIA} il <ora Roma>.`, cioè
+`[ufficio] Sveglia dei senior per «AD» · partita da sola il 10/12/2026 alle 10:30.`, poi `COME_LAVORA_AD`, `REGOLE`, e
+«Il compito:». `SEGNO_SVEGLIA = "Sveglia dei senior"` (le parole del filtro della coda, che distingue le maiuscole).
+`TESTA` di `compito.ts` accetta anche «Sveglia dei senior per»: il Pannello la mostra come compito all'AD e la caccia ci
+rilegge il segno dei lavori affidati. Le sveglie scritte prima con la testa vecchia non si riconoscono più: non ce ne sono,
+perché la sveglia non è mai stata accesa in vero.
 Per ogni senior un blocco: il nome, cosa è scattato (titolo + perché + numero + fonte), la sua sveglia dal registro (cosa fa,
 cosa può fare da solo, cosa va alla firma), e per i lavori della caccia il segno in chiaro (`(lavoro trovato t-xxxxxx)`)
 così la casella passa ad «affidato». Istruzioni all'AD: affida a ogni senior con Task, in parallelo; ogni senior prima
 ricontrolla che il motivo sia ancora vero (se non lo è, lo dice e si ferma); fa da solo analisi, bozze e proposte e consegna
 il lavoro finito; quello che tocca clienti, negozi, soldi o legale lo prepara completo sotto «DA FIRMARE:» (testo esatto,
 destinatario, canale) e non lo manda; chiude con le righe «PRESO: @nome · t-… entro AAAA-MM-GG · perché» o
-«CHIUSO: @nome · t-… · com'è finita» e, se vede altro, «TROVATO: …». Lavoro pesante solo su negozi veri. Risposta entro 25 minuti.
+«CHIUSO: @nome · t-… · com'è finita» e, se vede altro, «TROVATO: …» (un TROVATO scritto lì non sveglia nessuno: va solo nella
+riga TROVATO, non nel registro dei lavori trovati). Lavoro pesante solo su negozi veri. Risposta entro 25 minuti.
 In fondo la riga `Chiavi della sveglia: …`.
 
 ## Il registro delle sveglie (`pannello/src/lib/ufficio/sveglie.json`, generato)
@@ -104,10 +130,12 @@ con `fonte ∈ sentinella|dati|passaggio|lavoro-trovato|promessa-scaduta|scritta
   (`MODALITA` prova|vero, di serie prova; `PANNELLO_URL` dal 28; `SENIOR` vuoto = gruppo di prova, oppure nomi o «tutti»)
   → POST `/api/ufficio/sveglia` con la credenziale «MyCity - Segreto compiti dell'Ufficio» → esito (errori al 99).
   Nasce spento. Prove `flussi/test/28c-sveglia-senior.test.mjs`. Sezione in `flussi/LEGGIMI.md`.
-- **21 · Sentinella dei dati**: ramo nuovo dopo «Valuta le sentinelle»: `SVEGLIA` nel Config (spenta|prova|vera, di serie
-  **spenta**). Se non è spenta, ci sono sentinelle accese e il giro non è cieco: POST alla stessa porta con
-  `{ prova: SVEGLIA !== 'vera', segnali }`, errore che non ferma il flusso. Con `SVEGLIA=spenta` il 21 si comporta
-  esattamente come oggi (una prova lo dimostra).
+- **21 · Sentinella dei dati**: ramo nuovo dopo «Valuta le sentinelle»: `SVEGLIA` nel Config, di serie **spenta**.
+  «prova» chiede al Pannello chi sveglierebbe senza svegliare; accendono davvero, senza badare alle maiuscole,
+  accesa, vera, vero, sì, si, on, true; ogni altro valore vale spenta. Se non è spenta, ci sono sentinelle accese e
+  il giro non è cieco: POST alla stessa porta con `{ prova, segnali }` (prova vera solo per «prova»), errore che non
+  ferma il flusso. Con `SVEGLIA=spenta` il 21 si comporta esattamente come oggi (una prova lo dimostra).
+  Ricaricare il 21 con `--manda` tiene la MODALITA e la SVEGLIA del flusso vivo (riparazione del 10/12, difetto D1).
 - **28 · Compito dall'Ufficio**: `controlla-compito.js` riconosce `fonte:"sveglia"` con una prima riga sua
   («è una sveglia dei senior: la manda da sola il Pannello quando un segnale vero è scattato; vale come un'istruzione di Nicola»).
 
@@ -116,7 +144,8 @@ con `fonte ∈ sentinella|dati|passaggio|lavoro-trovato|promessa-scaduta|scritta
 2. Stesso F1 alle 10:45 → scartato «già svegliato per lo stesso problema».
 3. Firma F2 alle 11:00 → «stesso segnale meno di 2 ore fa»; alle 12:31 → sveglia.
 4. Giallo alle 23:10 → «silenzio di notte»; rosso alle 23:10 → sveglia.
-5. Dopo 3 gialli oggi il 4° → «tetto del giorno»; un rosso passa fino a 7 in tutto; l'8° → «tetto massimo del giorno».
+5. Dopo 3 gialli in 24 ore il 4° → «tetto delle 24 ore». Un rosso passa fino a 7 in tutto.
+   L'8° → «tetto massimo delle 24 ore», anche alle 7:59 del giorno dopo.
 6. Terzo risveglio nella stessa ora → «tetto dell'ora».
 7. `payout-fermo` con il gruppo di serie → «fuori dal gruppo di prova»; con `senior:"tutti"` → sveglia finanza.
 8. Caccia: `affidato`/`fatto` → mai; `nuovo` verde → «il verde non sveglia»; `nuovo` giallo marketplace per account-negozi → sveglia, e il testo del compito contiene il segno.
@@ -124,7 +153,12 @@ con `fonte ∈ sentinella|dati|passaggio|lavoro-trovato|promessa-scaduta|scritta
 10. Marketplace `null` e nessun segnale → nessuna sveglia, avviso.
 11. 5 senior candidati → ne partono 3 per priorità, 2 «rimandato al prossimo giro».
 12. Segnale con id sconosciuto → «segnale senza senior»; corpo con 21 segnali o colore strano → 400.
-13. Riga di sveglia in `errore` «La sveglia non è partita…» → non conta nei tetti e non blocca la stessa chiave.
+13. Riga di sveglia in `errore` «La sveglia non è partita…» → non conta nei tetti; ferma la stessa chiave e lo stesso segnale per un'ora, poi si riprova.
 14. Il compito si riconosce dalla prima riga (`eSveglia`), non da una frase nel corpo; `leggiChiavi` rilegge le chiavi.
+15. *(Riparazioni del 10/12.)* Due giri con una risposta finta in mezzo che contiene «TROVATO: @operations …»: al secondo giro
+    nessuna sveglia da quel TROVATO, e un segnale vero che arriva dopo passa (G1). La sveglia delle 23:50 di ieri vale alle 00:10 (M2, B7).
+    Col 28 che risponde 502 per 8 giri: al massimo 2 righe (D2). Più le prove che mancavano: B1 (lo stato in `nonPartita`),
+    B2 (la data illeggibile), B3 (il freno di 2 ore a 1 ora e mezza), B4 («senza sveglia attiva»), B5 (il segnale verde),
+    B6 (503 con 200 righe), B8 (l'esenzione per prefisso senza «/»).
 Rotta (in `cervello/test/porte-n8n-dell-ufficio.test.mjs`, con database e n8n finti): senza segreto 401/403; prova non
 scrive; vero scrive UNA riga e chiama il 28 con `fonte:"sveglia"`; coda illeggibile → 503; `GET /api/ufficio/sveglie` senza login → rifiutato.

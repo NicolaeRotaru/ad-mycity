@@ -21,7 +21,7 @@ export const revalidate = 0;
 
 // LA SVEGLIA DEI SENIOR, vista dalla pagina /ufficio (Nicola, 10/12/2026). Sola lettura, €0, con il login: è un percorso
 // diverso dalla porta di n8n (/api/ufficio/sveglia) apposta, perché l'esenzione dal login della serratura vale per
-// percorso e questa lettura non deve esserne esente. Dice: il registro in breve, i conti di oggi contro i tetti, le
+// percorso e questa lettura non deve esserne esente. Dice: il registro in breve, i conti delle ultime 24 ore contro i tetti, le
 // ultime 10 sveglie. Una coda che non si legge torna `null`: la pagina dice «non letta», non «nessuna sveglia».
 
 const REGISTRO = sveglie.senior as VoceRegistro[];

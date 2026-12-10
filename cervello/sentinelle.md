@@ -11,9 +11,9 @@
 > ⏰ **La sveglia dei senior (costruita il 2026-12-10, nasce spenta e in prova).** È il pezzo che fa
 > lavorare un senior quando scatta una riga di questa tabella, senza aspettare il giro. Il flusso 21 passa
 > i suoi segnali, e il flusso 28c bussa ogni 15 minuti, alla porta del Pannello `POST /api/ufficio/sveglia`.
-> La porta apre al massimo un compito nella coda dell'Ufficio, per al massimo 3 senior. Il compito va alla
-> routine dell'AD come ogni compito dell'Ufficio. I freni: 2 sveglie l'ora, 3 al giorno più 4 rosse
-> (massimo 7), silenzio dalle 22 alle 7 salvo il rosso. Chi si sveglia per quale riga lo scrive il
+> La porta apre al massimo un compito nella coda dell'Ufficio, e ogni compito sveglia al massimo tre senior. Va alla
+> routine dell'AD come ogni compito dell'Ufficio. I freni: 2 sveglie l'ora, 3 in 24 ore più 4 rosse
+> (massimo 7 in 24 ore), silenzio dalle 22 alle 7 salvo il rosso. Chi si sveglia per quale riga lo scrive il
 > generatore `node cervello/sveglie-senior.mjs --scrivi`, che legge proprio la tabella qui sotto: se
 > cambi una riga, rilancialo (gira anche prima di ogni build del Pannello). Il contratto completo è in
 > `consegne/automazioni/2026-12-10-sveglia-dei-senior/SPEC.md`.

@@ -23,7 +23,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { test } from "node:test";
+import { after, mock, test } from "node:test";
 import assert from "node:assert/strict";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
@@ -153,7 +153,8 @@ const orfaniRotta = await import(join(SRC, "app/api/ufficio/orfani/route.ts"));
 const { preparaTurno, MINUTI_ORFANO, INIZIO_MOTIVO_ORFANO } = await import(join(SRC, "lib/ufficio/turno.ts"));
 const svegliaRotta = await import(join(SRC, "app/api/ufficio/sveglia/route.ts"));
 const sveglieRotta = await import(join(SRC, "app/api/ufficio/sveglie/route.ts"));
-const { SEGNO_SVEGLIA, INIZIO_NON_PARTITA, eSveglia, leggiChiavi, chiaveSegnale } = await import(join(SRC, "lib/ufficio/sveglia.ts"));
+const { INIZIO_NON_PARTITA, LIMITE_RIGHE, MOTIVO, TESTA_SVEGLIA, eSveglia, leggiChiavi, chiaveSegnale } = await import(join(SRC, "lib/ufficio/sveglia.ts"));
+const { COOKIE_ACCESSO, creaSessione } = await import(join(SRC, "lib/accesso.ts"));
 const { rigaTrovato } = await import(join(SRC, "lib/ufficio/caccia.ts"));
 
 function da_capo() {
@@ -422,6 +423,11 @@ test("se la coda non si legge gli orfani rispondono 503 e non scrivono", async (
 // Il marketplace non è collegato (nessuna MARKETPLACE_SUPABASE_*): la caccia lo dice «non letto».
 const CASA = join(mkdtempSync(join(tmpdir(), "sveglia-")), "casa");
 mkdirSync(join(CASA, "MyCity-Vault", "90-Memoria-AI"), { recursive: true });
+// M8 del collaudo: la casa finta si toglie alla fine (prima restava una cartella in /tmp a ogni giro).
+after(() => {
+  process.chdir(REPO);
+  rmSync(dirname(CASA), { recursive: true, force: true });
+});
 function casaFinta(registro = "", giriNotizia = null) {
   writeFileSync(join(CASA, "MyCity-Vault", "90-Memoria-AI", "LAVORI-TROVATI.md"), registro);
   const verbale = join(CASA, "MyCity-Vault", "90-Memoria-AI", "giri-della-notizia.json");
@@ -456,7 +462,7 @@ test("la sveglia in prova (corpo vuoto, prova vera, «false» scritto) non scriv
   const conSegnale = await allaSveglia({ segnali: [ROSSO_F1] });
   assert.deepEqual(conSegnale.j.scelti.map((x) => x.senior), ["operations"], "in prova dice chi sveglierebbe");
   assert.ok(eSveglia(conSegnale.j.richiesta));
-  assert.deepEqual(conSegnale.j.conti, { oggi: 0, rossi_oggi: 0, ultima_ora: 0 });
+  assert.deepEqual(conSegnale.j.conti, { ultime_24_ore: 0, rossi_24_ore: 0, ultima_ora: 0 });
   assert.ok(conSegnale.j.avvisi.length === 0, "con un segnale l'avviso del marketplace non serve");
   const vuota = await allaSveglia({});
   assert.deepEqual(vuota.j.avvisi, ["dati del marketplace non letti"]);
@@ -474,7 +480,7 @@ test("la sveglia vera scrive UNA riga, la manda al 28 con la fonte «sveglia» e
   assert.equal(scritta.stato, "in_corso");
   assert.ok(!scritta.esperto, "è un compito per l'AD");
   assert.ok(eSveglia(scritta.richiesta));
-  assert.ok(scritta.richiesta.startsWith(`[ufficio] Compito di Nicola per «AD» · ${SEGNO_SVEGLIA} il `));
+  assert.ok(scritta.richiesta.startsWith("[ufficio] Sveglia dei senior per «AD» · partita da sola il "), "la riga si intesta alla sveglia, non a Nicola");
   assert.deepEqual(leggiChiavi(scritta.richiesta), [chiaveSegnale("ordini-fermi", ROSSO_F1.firma)]);
   const inviati = versoN8n();
   assert.equal(inviati.length, 1, "un solo invio");
@@ -488,7 +494,7 @@ test("la sveglia vera scrive UNA riga, la manda al 28 con la fonte «sveglia» e
   assert.equal(due.status, 200);
   assert.equal(due.j.niente, true);
   assert.equal(due.j.scartati[0].motivo, "già svegliato per lo stesso problema");
-  assert.equal(due.j.conti.oggi, 1);
+  assert.equal(due.j.conti.ultime_24_ore, 1);
   assert.equal(righe.length, 1);
   assert.equal(chiamate.slice(prima).filter((c) => c.metodo !== "GET").length, 0, "la seconda non scrive e non chiama n8n");
 });
@@ -552,7 +558,7 @@ test("se la coda non si legge la sveglia non parte: 503, nessuna riga, nessun in
   assert.equal(versoN8n().length, 0);
 });
 
-test("n8n che rifiuta: la riga va in errore «La sveglia non è partita» e non ferma la sveglia dopo; n8n muto: resta in coda e conta", async () => {
+test("n8n che rifiuta: la riga va in errore «La sveglia non è partita», ferma lo stesso problema per un'ora e non conta nei tetti; n8n muto: resta in coda e conta", async () => {
   da_capo();
   casaFinta();
   n8n = { status: 404, corpo: { errore: "flusso spento" }, lancia: null };
@@ -560,10 +566,23 @@ test("n8n che rifiuta: la riga va in errore «La sveglia non è partita» e non 
   assert.equal(rifiutata.status, 502);
   assert.equal(righe[0].stato, "errore");
   assert.ok(righe[0].risultato.startsWith(INIZIO_NON_PARTITA), righe[0].risultato);
+  assert.ok(righe[0].richiesta.startsWith(TESTA_SVEGLIA), "nella coda la riga dice «Sveglia dei senior», non «Compito di Nicola»");
+  // D2: subito dopo la stessa chiave è ferma. La risposta ripete lo stesso codice e le stesse parole del rifiuto: il 28c
+  // ricorda il guasto per codice e parole, e così non scrive a Nicola «tornata a funzionare» a ogni giro fermo.
   n8n = { status: 200, corpo: { ok: true }, lancia: null };
+  const ferma = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+  assert.equal(ferma.status, 502);
+  assert.equal(ferma.j.error, rifiutata.j.error);
+  assert.equal(ferma.j.scartati[0].motivo, MOTIVO.nonPartitaDaPoco);
+  assert.ok(Date.parse(ferma.j.riprovo_dopo) > Date.now() + 55 * MIN, "riprova fra un'ora");
+  assert.equal(righe.length, 1, "nessuna riga nuova");
+  assert.equal(versoN8n().length, 1, "e nessun invio nuovo");
+  // un'ora dopo si riprova, e la riga rifiutata non conta nei tetti
+  righe[0].created_at = fa(61);
+  righe[0].updated_at = fa(61);
   const dopo = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
-  assert.equal(dopo.j.via, "ad", "una sveglia mai partita non blocca la stessa chiave");
-  assert.equal(dopo.j.conti.oggi, 0, "e non conta nei tetti");
+  assert.equal(dopo.j.via, "ad", "passata l'ora, una sveglia mai partita non blocca più la stessa chiave");
+  assert.equal(dopo.j.conti.ultime_24_ore, 0, "e non conta nei tetti");
   assert.equal(righe.length, 2);
 
   da_capo();
@@ -575,6 +594,115 @@ test("n8n che rifiuta: la riga va in errore «La sveglia non è partita» e non 
   n8n.lancia = null;
   const ancora = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
   assert.equal(ancora.j.niente, true, "una sveglia forse partita conta: nel dubbio non se ne dà un'altra");
+});
+
+test("D2 · col 28 che risponde 502 per 8 giri di fila: al massimo una riga, un invio, e lo stesso guasto detto con le stesse parole", async () => {
+  da_capo();
+  casaFinta();
+  n8n = { status: 502, corpo: { errore: "flusso in manutenzione" }, lancia: null };
+  const esiti = [];
+  for (let i = 0; i < 8; i++) esiti.push(await allaSveglia({ prova: false, segnali: [ROSSO_F1] }));
+  assert.ok(righe.length <= 2, `righe nella coda: ${righe.length}`);
+  assert.equal(righe.length, 1);
+  assert.equal(versoN8n().length, 1);
+  assert.deepEqual([...new Set(esiti.map((e) => e.status))], [502]);
+  assert.equal(new Set(esiti.map((e) => e.j.error)).size, 1, "lo stesso guasto, con le stesse parole");
+  // un altro problema intanto prova a partire (e scrive la sua riga sola)
+  const altro = await allaSveglia({ prova: false, segnali: [{ id: "carrelli", colore: "🔴", firma: "carrelli:9", titolo: "9 carrelli fermi" }] });
+  assert.equal(altro.status, 502);
+  assert.equal(righe.length, 2);
+});
+
+test("B6 · con 200 righe di sveglia nelle ultime 24 ore la sveglia non parte (503); con 199 legge e decide", async () => {
+  da_capo();
+  casaFinta();
+  const sveglia = (i) => riga({ created_at: fa(30 + i), updated_at: fa(30 + i), stato: "fatto", richiesta: `${TESTA_SVEGLIA} il 10/12/2026 alle 06:00.\n\nIl compito:\nprova` });
+  righe = Array.from({ length: LIMITE_RIGHE }, (_, i) => sveglia(i));
+  const piena = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+  assert.equal(piena.status, 503, JSON.stringify(piena.j).slice(0, 200));
+  assert.equal(scritture().length, 0);
+  assert.equal(versoN8n().length, 0);
+  righe = righe.slice(1);
+  const quasi = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+  assert.notEqual(quasi.status, 503);
+  assert.equal(quasi.j.niente, true, "199 sveglie senza la riga dei senior contano il massimo: tetti pieni");
+});
+
+test("G1 · due giri con la risposta in mezzo: il TROVATO scritto nella risposta di una sveglia non sveglia nessuno, un segnale vero dopo sì", async () => {
+  da_capo();
+  casaFinta();
+  const primo = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+  assert.equal(primo.j.via, "ad");
+  assert.equal(righe.length, 1);
+  // La risposta dell'AD arriva (come la scrive il 28): chiude con un TROVATO col nome del senior, rosso apposta, così
+  // nemmeno il silenzio di notte o il tetto del giorno lo fermerebbero se la regola mancasse.
+  Object.assign(righe[0], {
+    stato: "fatto",
+    updated_at: new Date().toISOString(),
+    risultato: "Ho ricontrollato l'ordine fermo: era già partito.\nTROVATO: @operations · rosso · Ricontrolla gli ordini del sabato sera — 3 ordini su 12 fermi più di 3 ore (registro ordini di novembre)",
+  });
+  const secondo = await allaSveglia({ prova: false });
+  assert.equal(secondo.status, 200, JSON.stringify(secondo.j).slice(0, 300));
+  assert.equal(secondo.j.niente, true, "nessuna sveglia da quel TROVATO");
+  assert.ok(secondo.j.scartati.some((x) => x.senior === "operations" && x.motivo === MOTIVO.trovatoDaSveglia), JSON.stringify(secondo.j.scartati));
+  assert.equal(righe.length, 1);
+  assert.equal(versoN8n().length, 1);
+  const vero = await allaSveglia({ prova: false, segnali: [{ id: "carrelli", colore: "🔴", firma: "carrelli:4", titolo: "4 carrelli fermi da ieri" }] });
+  assert.equal(vero.j.via, "ad", JSON.stringify(vero.j).slice(0, 300));
+  assert.deepEqual(vero.j.scelti.map((x) => x.senior), ["crm-lifecycle"]);
+  assert.equal(righe.length, 2);
+});
+
+test("M2 e B7 · la sveglia delle 23:50 vale ancora alle 00:10: la rotta legge le ultime 24 ore, non dalla mezzanotte", async () => {
+  da_capo();
+  casaFinta();
+  // 23:50 a Piacenza del 10/12 = 22:50 di Greenwich. Si ferma solo l'orologio di Date: i tempi d'attesa restano veri.
+  mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-10T22:50:00Z") });
+  try {
+    const prima = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+    assert.equal(prima.j.via, "ad");
+    assert.equal(righe[0].created_at, "2026-12-10T22:50:00.000Z");
+    mock.timers.setTime(Date.parse("2026-12-10T23:10:00Z"));
+    const prima_lettura = chiamate.length;
+    const dopo = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+    assert.equal(dopo.j.niente, true, "alle 00:10 la stessa chiave è ancora ferma");
+    assert.equal(dopo.j.scartati[0].motivo, MOTIVO.stessoProblema);
+    assert.deepEqual(dopo.j.conti, { ultime_24_ore: 1, rossi_24_ore: 1, ultima_ora: 1 });
+    const lettura = chiamate.slice(prima_lettura).find((c) => c.metodo === "GET" && new URL(c.url).searchParams.get("richiesta")?.includes("Sveglia"));
+    assert.equal(new URL(lettura.url).searchParams.get("created_at"), "gte.2026-12-09T23:10:00.000Z", "la coda si legge dalle 00:10 di ieri");
+    assert.equal(righe.length, 1);
+  } finally {
+    mock.timers.reset();
+  }
+});
+
+test("M1 · due chiamate insieme nella stessa istanza: la seconda aspetta la prima e vede la sua riga", async () => {
+  da_capo();
+  casaFinta();
+  // La prima lettura della coda fotografa il database subito ma risponde 100 ms dopo: è il caso peggiore, in cui la
+  // seconda chiamata farebbe in tempo a leggere e scrivere mentre la prima aspetta. Senza la fila le righe sarebbero 2.
+  const fetchVero = globalThis.fetch;
+  let lente = 1;
+  globalThis.fetch = async (indirizzo, opts = {}) => {
+    const u = new URL(String(indirizzo));
+    const eLaCoda = u.hostname === "memoria.finta.test" && (opts.method || "GET") === "GET" && String(u.searchParams.get("richiesta") || "").includes("Sveglia");
+    if (eLaCoda && lente-- > 0) {
+      const foto = await fetchVero(indirizzo, opts);
+      await new Promise((ok) => setTimeout(ok, 100));
+      return foto;
+    }
+    return fetchVero(indirizzo, opts);
+  };
+  try {
+    const [a, b] = await Promise.all([allaSveglia({ prova: false, segnali: [ROSSO_F1] }), allaSveglia({ prova: false, segnali: [ROSSO_F1] })]);
+    assert.equal(righe.length, 1, "una sveglia sola");
+    assert.equal(versoN8n().length, 1);
+    assert.equal(a.j.via, "ad");
+    assert.equal(b.j.niente, true);
+    assert.equal(b.j.scartati[0].motivo, MOTIVO.stessoProblema);
+  } finally {
+    globalThis.fetch = fetchVero;
+  }
 });
 
 test("un corpo storto si rifiuta (400) senza scrivere", async () => {
@@ -601,4 +729,27 @@ test("la lettura delle sveglie per la pagina chiede il login: senza, 401 e nessu
   assert.equal(res.status, 401);
   assert.equal((await res.json()).login, true);
   assert.equal(chiamate.length, 0, "senza login non legge nemmeno la coda");
+});
+
+test("la lettura delle sveglie per la pagina, col login: i conti delle ultime 24 ore e le ultime sveglie", async () => {
+  da_capo();
+  casaFinta();
+  await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+  // una sveglia di 23 ore fa conta ancora; una di 25 ore fa no
+  const vecchia = (ore) => ({ ...righe[0], id: randomUUID(), created_at: fa(ore * 60), updated_at: fa(ore * 60) });
+  righe.push(vecchia(23), vecchia(25));
+  const password = "p".repeat(24);
+  process.env.PANNELLO_PASSWORD = password;
+  try {
+    const cookie = await creaSessione(password, Date.now());
+    const req = new NextRequest("https://pannello.finto.test/api/ufficio/sveglie", { method: "GET", headers: { cookie: `${COOKIE_ACCESSO}=${cookie}` } });
+    const res = await sveglieRotta.GET(req);
+    assert.equal(res.status, 200);
+    const j = await res.json();
+    assert.deepEqual(j.conti, { ultime_24_ore: 2, rossi_24_ore: 2, ultima_ora: 1 });
+    assert.equal(j.ultime.length, 3);
+    assert.equal(j.tetti.massimo, 7);
+  } finally {
+    delete process.env.PANNELLO_PASSWORD;
+  }
 });

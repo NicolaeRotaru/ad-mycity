@@ -8,6 +8,8 @@ import sveglie from "@/lib/ufficio/sveglie.json";
 import {
   INIZIO_NON_PARTITA,
   LIMITE_RIGHE,
+  MINUTI_DOPO_NON_PARTITA,
+  MOTIVO,
   PERCORSO_GIRI_NOTIZIA,
   SEGNO_SVEGLIA,
   candidatiSveglia,
@@ -17,6 +19,7 @@ import {
   preparaSveglia,
   scegliSveglie,
   sveglieNellaCoda,
+  sveglieNonPartite,
   type VoceRegistro,
 } from "@/lib/ufficio/sveglia";
 import { corpoPerN8n, mandaCompito, NOTA_IN_CORSO, scegliVia } from "@/lib/ufficio/via-ad";
@@ -37,6 +40,19 @@ export const maxDuration = 30;
 const ROSTER = new Set(squadra.stanze.flatMap((s) => s.membri.map((m) => m.nome)));
 const REGISTRO = sveglie.senior as VoceRegistro[];
 const ATTESA_CACCIA_MS = 8_000;
+
+/**
+ * Le sveglie, una alla volta in questa istanza (M1 del collaudo): due chiamate insieme (il 21 e il 28c, o un avvio a
+ * mano) leggevano la stessa coda e scrivevano due sveglie. In fila, la seconda legge la coda dopo che la prima ha scritto.
+ * Fra due istanze diverse del server la fila non vale: lì resta la finestra fra la lettura della coda e la scrittura,
+ * che ora è un solo giro col database (limite noto, scritto nel contratto).
+ */
+let fila: Promise<unknown> = Promise.resolve();
+function inFila<T>(lavoro: () => Promise<T>): Promise<T> {
+  const turno = fila.then(lavoro, lavoro);
+  fila = turno.catch(() => undefined);
+  return turno;
+}
 
 /** Una lettura, ma non oltre `ms`: una lettura lenta non deve far scadere la rotta a metà scrittura. Scaduta = null. */
 async function entro<T>(ms: number, lettura: Promise<T | null>): Promise<T | null> {
@@ -69,24 +85,32 @@ export async function POST(req: NextRequest) {
   }
   const r = leggiRichiestaSveglia(corpo, ROSTER);
   if (!r.ok) return NextResponse.json({ ok: false, error: r.errore }, { status: 400 });
+  return inFila(() => sveglia(req, r));
+}
 
-  const adesso = new Date();
+async function sveglia(req: NextRequest, r: Extract<ReturnType<typeof leggiRichiestaSveglia>, { ok: true }>) {
+  // La caccia e i giri della notizia, insieme e al massimo in 8 secondi. Un verbale della notizia che non si legge non
+  // frena nessuno (giunta 3b del contratto, accordo con la sessione della notizia del 10/12).
+  const inizio = Date.now();
+  const [caccia, giriNotizia] = await Promise.all([
+    entro(ATTESA_CACCIA_MS, leggiCaccia(inizio)),
+    entro(ATTESA_CACCIA_MS, readVaultFile(PERCORSO_GIRI_NOTIZIA)),
+  ]);
+
+  // La coda si legge DOPO la caccia (M1 del collaudo): fra questa lettura e la scrittura c'è solo la scelta, che è
+  // istantanea. Prima in mezzo c'erano gli 8 secondi della caccia, e due chiamate vicine svegliavano due volte.
   // I conti si fanno sulle sveglie già date: senza sapere quante ce ne sono state, non si sveglia nessuno.
+  const adesso = new Date();
   const righe = await leggiCompitiUfficioColSegno(SEGNO_SVEGLIA, inizioFinestraSveglia(adesso), LIMITE_RIGHE, true);
   if (righe == null) return NextResponse.json({ ok: false, error: "la coda dell'ufficio non si legge: nessuna sveglia, riprova" }, { status: 503 });
   // Più righe di quante se ne leggono vuol dire che i conti non sono interi: meglio nessuna sveglia che una di troppo.
   if (righe.length >= LIMITE_RIGHE) {
-    return NextResponse.json({ ok: false, error: `nella coda ci sono almeno ${LIMITE_RIGHE} sveglie dell'ultimo giorno: i conti non sono interi, nessuna sveglia` }, { status: 503 });
+    return NextResponse.json({ ok: false, error: `nella coda ci sono almeno ${LIMITE_RIGHE} sveglie nelle ultime 24 ore: i conti non sono interi, nessuna sveglia` }, { status: 503 });
   }
 
-  // La caccia e i giri della notizia, insieme e al massimo in 8 secondi. Un verbale della notizia che non si legge non
-  // frena nessuno (giunta 3b del contratto, accordo con la sessione della notizia del 10/12).
-  const [caccia, giriNotizia] = await Promise.all([
-    entro(ATTESA_CACCIA_MS, leggiCaccia(adesso.getTime())),
-    entro(ATTESA_CACCIA_MS, readVaultFile(PERCORSO_GIRI_NOTIZIA)),
-  ]);
   const { candidati, scartati: primi, avvisi } = candidatiSveglia({ segnali: r.segnali, caccia, registro: REGISTRO, adesso });
-  const scelta = scegliSveglie({ candidati, passate: sveglieNellaCoda(righe), adesso, gruppo: r.gruppo, notizie: leggiGiriNotizia(giriNotizia) });
+  const nonPartite = sveglieNonPartite(righe);
+  const scelta = scegliSveglie({ candidati, passate: sveglieNellaCoda(righe), nonPartite, adesso, gruppo: r.gruppo, notizie: leggiGiriNotizia(giriNotizia) });
   const base = {
     prova: r.prova,
     gruppo: r.chi,
@@ -100,7 +124,17 @@ export async function POST(req: NextRequest) {
   if (r.prova) {
     return NextResponse.json({ ok: true, ...base, strada: strada.via, richiesta: scelta.scelti.length ? preparaSveglia(scelta.scelti, adesso, REGISTRO) : null });
   }
-  if (!scelta.scelti.length) return NextResponse.json({ ok: true, niente: true, ...base });
+  if (!scelta.scelti.length) {
+    // Fermata da una sveglia rifiutata da n8n meno di un'ora fa: la sveglia non funziona ancora, e lo si dice con le stesse
+    // parole e lo stesso codice del rifiuto. Il 28c ricorda il guasto per parole e codice: così non scrive «tornata a
+    // funzionare» a Nicola a ogni giro fermo, e non ridice il guasto a ogni ora.
+    const ultimo = nonPartite[0];
+    if (ultimo && scelta.scartati.some((s) => s.motivo === MOTIVO.nonPartitaDaPoco)) {
+      const riprovo = new Date((Number.isFinite(ultimo.ms) ? ultimo.ms : adesso.getTime()) + MINUTI_DOPO_NON_PARTITA * 60_000).toISOString();
+      return NextResponse.json({ ok: false, error: `la sveglia non è partita: ${ultimo.motivo}`, ...base, niente: true, riprovo_dopo: riprovo }, { status: 502 });
+    }
+    return NextResponse.json({ ok: true, niente: true, ...base });
+  }
   if (strada.via === "coda") return NextResponse.json({ ok: false, error: `la sveglia non parte: ${strada.motivo}`, ...base }, { status: 503 });
 
   const richiesta = preparaSveglia(scelta.scelti, adesso, REGISTRO);

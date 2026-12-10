@@ -1,4 +1,4 @@
-import { giornoCorto, giornoRoma, pulisci, type Caccia, type Colore, type LavoroTrovato } from "./caccia";
+import { giornoCorto, pulisci, type Caccia, type Colore, type LavoroTrovato } from "./caccia";
 import { COME_LAVORA_AD, MARCA, REGOLE, quandoRoma } from "./compito";
 
 /**
@@ -10,10 +10,12 @@ import { COME_LAVORA_AD, MARCA, REGOLE, quandoRoma } from "./compito";
  * POST /api/ufficio/sveglia. Qui si decide, in un posto solo, chi svegliare:
  *   ① i candidati: i segnali della sentinella, i lavori gialli e rossi della caccia che nessuno ha preso, le promesse
  *      scadute. Ognuno deve avere la sua sveglia nel registro (lib/ufficio/sveglie.json, scritto da
- *      cervello/sveglie-senior.mjs);
+ *      cervello/sveglie-senior.mjs). Un lavoro nato da una riga TROVATO nella risposta di una sveglia non sveglia mai
+ *      nessuno: senza questa regola la sveglia si ricaricherebbe da sola (G1 del collaudo del 10/12/2026);
  *   ② «si può fare adesso?»: otto controlli in fila, il primo che dice no scrive il motivo (gruppo di prova, stesso
- *      problema, stesso segnale, silenzio di notte, tetto dell'ora, tetto del giorno, tetto massimo, posti nel compito),
- *      più la giunta 3b: chi è stato svegliato da una notizia meno di 6 ore fa si risveglia solo per un rosso;
+ *      problema, stesso segnale, silenzio di notte, tetto dell'ora, tetto delle 24 ore, tetto massimo, posti nel
+ *      compito), più due giunte: 2b, una sveglia rifiutata da n8n meno di un'ora fa ferma lo stesso problema; 3b, chi è
+ *      stato svegliato da una notizia meno di 6 ore fa si risveglia solo per un rosso;
  *   ③ il compito per l'AD: UN compito nella coda dell'ufficio, con un blocco per ogni senior svegliato.
  *
  * Un «risveglio» è un senior in un compito: costa circa 175 mila token. Per questo i tetti contano i senior, non i lavori.
@@ -32,6 +34,17 @@ import { COME_LAVORA_AD, MARCA, REGOLE, quandoRoma } from "./compito";
 export const PILOTA: readonly string[] = ["operations", "customer-success", "account-negozi", "onboarding-negozi", "crm-lifecycle"];
 /** La stessa chiave (lo stesso problema) non sveglia due volte in 24 ore. */
 export const ORE_STESSA_CHIAVE = 24;
+/**
+ * I tetti «del giorno» contano le ultime 24 ore, non il giorno di calendario (collaudo del 10/12/2026, M2): «al massimo 7
+ * in 24 ore» vale sempre, anche a cavallo della mezzanotte. Prima, i rossi delle 20:00 e quelli dell'1:00 stavano in due
+ * giorni diversi, e in 24 ore mobili i risvegli arrivavano a 14.
+ */
+export const ORE_TETTO = 24;
+/**
+ * Una sveglia che di sicuro non è partita (n8n l'ha rifiutata) ferma la stessa chiave, e lo stesso segnale, per un'ora
+ * (collaudo del 10/12/2026, D2): col flusso 28 spento si accumula al massimo una riga all'ora per problema, non quattro.
+ */
+export const MINUTI_DOPO_NON_PARTITA = 60;
 /** Lo stesso segnale non sveglia due volte in 2 ore, anche se la firma è cambiata. */
 export const ORE_STESSO_SEGNALE = 2;
 /** Un senior svegliato da una notizia (cervello/notizia.mjs) non si risveglia per un giallo prima di 6 ore. */
@@ -43,9 +56,9 @@ export const SILENZIO_DALLE = 22;
 export const SILENZIO_FINO_ALLE = 7;
 /** Quanti senior si svegliano al massimo in un'ora (contando anche quelli di questa sveglia). */
 export const TETTO_ORA = 2;
-/** Quanti senior si svegliano al massimo in un giorno di Piacenza per un lavoro giallo. */
+/** Quanti senior si svegliano al massimo nelle ultime 24 ore per un lavoro giallo. */
 export const TETTO_GIORNO = 3;
-/** I rossi possono andare oltre il tetto del giorno di così: mai più di TETTO_GIORNO + ROSSI_IN_PIU in tutto. */
+/** I rossi possono andare oltre quel tetto di così: mai più di TETTO_GIORNO + ROSSI_IN_PIU in 24 ore, in tutto. */
 export const ROSSI_IN_PIU = 4;
 export const TETTO_GIORNO_MASSIMO = TETTO_GIORNO + ROSSI_IN_PIU;
 /** In un compito al massimo 3 senior, e al massimo 2 lavori per senior: deve stare nella mezz'ora che n8n aspetta. */
@@ -56,8 +69,14 @@ export const MAX_SEGNALI = 20;
 /** Quante righe della coda si leggono per fare i conti: oltre, la sveglia non parte (vedi `conti`). */
 export const LIMITE_RIGHE = 200;
 
-/** Il segno nella testa del compito: è come si riconosce una sveglia nella coda. */
-export const SEGNO_SVEGLIA = "sveglia dei senior partita da sola";
+/**
+ * Le parole che la rotta cerca nella coda (filtro `like`, che distingue le maiuscole): stanno nella testa di ogni sveglia.
+ * Dal 10/12/2026 (collaudo, M5) la testa dice «Sveglia dei senior» e non più «Compito di Nicola»: una sveglia non l'ha
+ * scritta Nicola, e le righe di una sveglia rifiutata da n8n si leggevano nella coda come compiti suoi.
+ */
+export const SEGNO_SVEGLIA = "Sveglia dei senior";
+/** La prima riga di ogni sveglia, fino all'ora: è come si riconosce una sveglia (`eSveglia`). */
+export const TESTA_SVEGLIA = `${MARCA} ${SEGNO_SVEGLIA} per «AD» · partita da sola`;
 /** La riga, in fondo al compito, con le chiavi svegliate: la dedup delle prossime sveglie la rilegge. */
 export const RIGA_CHIAVI = "Chiavi della sveglia:";
 /** La riga con i senior svegliati e il loro colore: i tetti la rileggono. */
@@ -215,14 +234,17 @@ export const MOTIVO = {
   verdeCaccia: "il verde non sveglia: resta nella casella",
   verdeSegnale: "il verde non sveglia: resta nell'avviso della sentinella",
   senzaSveglia: "il senior non ha una sveglia attiva per questo lavoro",
+  trovatoDaSveglia: "trovato nella risposta di una sveglia: non sveglia nessuno, resta nella casella per il giro e per Nicola",
+  origineIgnota: "non si legge da quale compito nasce: nel dubbio non sveglia, resta nella casella",
   fuoriGruppo: "fuori dal gruppo di prova",
   stessoProblema: "già svegliato per lo stesso problema",
+  nonPartitaDaPoco: "la sveglia per questo problema non è partita meno di un'ora fa: si riprova dopo",
   stessoSegnale: "stesso segnale meno di 2 ore fa",
   notizia: "già svegliato da una notizia meno di 6 ore fa",
   notte: "silenzio di notte: passa solo il rosso",
   tettoOra: "tetto dell'ora",
-  tettoGiorno: "tetto del giorno",
-  tettoMassimo: "tetto massimo del giorno",
+  tettoGiorno: "tetto delle 24 ore",
+  tettoMassimo: "tetto massimo delle 24 ore",
   rimandato: "rimandato al prossimo giro",
 } as const;
 
@@ -331,6 +353,20 @@ export function candidatiSveglia(input: {
           `Hai promesso di finirlo entro il ${giornoCorto(l.promessa.entro)} e sei in ritardo di ${l.promessa.ritardo} ${l.promessa.ritardo === 1 ? "giorno" : "giorni"}.` +
           (l.perche ? ` Il motivo del lavoro: ${l.perche}` : "");
       } else continue;
+      // G1 (collaudo del 10/12/2026): la sveglia chiede di chiudere con «TROVATO: …», e la caccia fa di quella riga un
+      // lavoro nuovo dello stesso senior. Se svegliasse, la sveglia si ricaricherebbe da sola a ogni giro. Un lavoro nato
+      // dalla risposta di una sveglia resta nella casella; uno di cui non si legge il compito d'origine, nel dubbio, anche.
+      if (l.fonte === "compito") {
+        const da = l.origine?.primaRiga;
+        if (!da) {
+          scartati.push({ chiave, senior, motivo: MOTIVO.origineIgnota });
+          continue;
+        }
+        if (eSveglia(da)) {
+          scartati.push({ chiave, senior, motivo: MOTIVO.trovatoDaSveglia });
+          continue;
+        }
+      }
       if (l.colore === "verde") {
         scartati.push({ chiave, senior, motivo: MOTIVO.verdeCaccia });
         continue;
@@ -370,7 +406,7 @@ export type RigaCoda = { id: string; created_at: string; updated_at?: string | n
 /** Una riga della coda è una sveglia? Si guarda solo la prima riga: il testo di un compito qualunque non conta. */
 export function eSveglia(richiesta: string | null | undefined): boolean {
   const prima = String(richiesta ?? "").split("\n", 1)[0];
-  return prima.startsWith(`${MARCA} Compito di Nicola per «AD» · ${SEGNO_SVEGLIA} `);
+  return prima.startsWith(`${TESTA_SVEGLIA} `);
 }
 
 const CHIAVE_VALIDA = /^(?:s:[a-z0-9-]{2,40}:[0-9a-f]{8}|t:t-[0-9a-f]{6}|p:t-[0-9a-f]{6}:\d{4}-\d{2}-\d{2})$/;
@@ -418,34 +454,54 @@ export function sveglieNellaCoda(righe: readonly RigaCoda[]): SvegliaPassata[] {
   const fuori: SvegliaPassata[] = [];
   for (const r of righe) {
     if (!eSveglia(r.richiesta) || nonPartita(r)) continue;
-    const t = Date.parse(r.created_at);
-    // Una data che non si legge non scagiona: vale «adesso», così conta in tutti i tetti.
-    fuori.push({ id: r.id, ms: Number.isFinite(t) ? t : Number.POSITIVE_INFINITY, chiavi: leggiChiavi(r.richiesta), senior: leggiSeniorSveglia(r.richiesta), stato: r.stato });
+    fuori.push(passata(r));
   }
   return fuori;
+}
+
+function passata(r: RigaCoda): SvegliaPassata {
+  const t = Date.parse(r.created_at);
+  // Una data che non si legge non scagiona: vale «adesso», così conta in tutti i tetti.
+  return { id: r.id, ms: Number.isFinite(t) ? t : Number.POSITIVE_INFINITY, chiavi: leggiChiavi(r.richiesta), senior: leggiSeniorSveglia(r.richiesta), stato: r.stato };
+}
+
+export type SvegliaNonPartita = SvegliaPassata & { motivo: string };
+
+/**
+ * Le sveglie che di sicuro non sono partite (n8n le ha rifiutate), dalla più recente. Non contano nei tetti, ma fermano
+ * la loro chiave e il loro segnale per un'ora (D2 del collaudo): senza, col 28 spento, ogni giro riscriveva la stessa
+ * sveglia. `motivo` è quello che n8n ha detto, senza le parole fisse davanti.
+ */
+export function sveglieNonPartite(righe: readonly RigaCoda[]): SvegliaNonPartita[] {
+  const fuori: SvegliaNonPartita[] = [];
+  for (const r of righe) {
+    if (!eSveglia(r.richiesta) || !nonPartita(r)) continue;
+    const motivo = String(r.risultato ?? "").slice(INIZIO_NON_PARTITA.length).replace(/^\s*:\s*/, "").replace(/\.\s*$/, "").trim();
+    fuori.push({ ...passata(r), motivo });
+  }
+  return fuori.sort((a, b) => b.ms - a.ms);
 }
 
 /** Quanti senior conta una sveglia: quelli scritti; se la riga non si legge, il massimo (nel dubbio si conta di più). */
 const quantiSenior = (s: SvegliaPassata) => s.senior?.length ?? MAX_SENIOR_PER_COMPITO;
 
-export type Conti = { oggi: number; rossi_oggi: number; ultima_ora: number };
+export type Conti = { ultime_24_ore: number; rossi_24_ore: number; ultima_ora: number };
 
-/** I risvegli già dati: oggi (giorno di Piacenza), i rossi di oggi, nell'ultima ora. */
+/** I risvegli già dati: nelle ultime 24 ore (non il giorno di calendario: M2 del collaudo), i rossi fra questi, nell'ultima ora. */
 export function conti(passate: readonly SvegliaPassata[], adesso: Date): Conti {
   const ora = adesso.getTime();
-  const oggi = giornoRoma(ora);
-  let nOggi = 0;
+  let n24 = 0;
   let rossi = 0;
   let ultimaOra = 0;
   for (const s of passate) {
     const t = Number.isFinite(s.ms) ? s.ms : ora;
-    if (giornoRoma(t) === oggi) {
-      nOggi += quantiSenior(s);
+    if (t > ora - ORE_TETTO * 3_600_000) {
+      n24 += quantiSenior(s);
       rossi += (s.senior ?? []).filter((x) => x.colore === "rosso").length;
     }
     if (t > ora - 3_600_000) ultimaOra += quantiSenior(s);
   }
-  return { oggi: nOggi, rossi_oggi: rossi, ultima_ora: ultimaOra };
+  return { ultime_24_ore: n24, rossi_24_ore: rossi, ultima_ora: ultimaOra };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -521,32 +577,26 @@ function scartoRoma(ms: number): number {
   return comeUtc - Math.floor(ms / 1000) * 1000;
 }
 
-/** La mezzanotte di Piacenza del giorno di `adesso`, come istante. Il cambio d'ora cade alle 2 o alle 3: mai a mezzanotte. */
-export function inizioGiornoRoma(adesso: Date): Date {
-  const g = giornoRoma(adesso.getTime());
-  const mezzanotteUtc = Date.UTC(+g.slice(0, 4), +g.slice(5, 7) - 1, +g.slice(8, 10));
-  let t = mezzanotteUtc - scartoRoma(adesso.getTime());
-  t = mezzanotteUtc - scartoRoma(t);
-  return new Date(t);
+/**
+ * Da quando la rotta legge la coda: le ultime 24 ore, non la mezzanotte (B7 del collaudo). Servono tutte e due le regole
+ * che guardano indietro: la chiave «non due volte in 24 ore» e i tetti delle 24 ore. Alle 00:10 la sveglia delle 23:50 di
+ * ieri deve esserci; leggendo dalla mezzanotte non c'era, e la stessa chiave risvegliava dopo 20 minuti.
+ */
+export function inizioFinestraSveglia(adesso: Date): string {
+  return new Date(adesso.getTime() - Math.max(ORE_STESSA_CHIAVE, ORE_TETTO) * 3_600_000).toISOString();
 }
 
 /**
- * Da quando la rotta legge la coda: le ultime 24 ore (la dedup), o dalla mezzanotte di Piacenza se viene prima. Il giorno
- * del ritorno all'ora solare dura 25 ore: alle 23:30 la mezzanotte è 24 ore e mezza fa, e un rosso della mezzanotte
- * deve contare nel tetto del giorno.
+ * La priorità. Più basso = prima. A parità di colore il segnale della sentinella passa prima dei lavori della caccia
+ * (G1 del collaudo: il fatto di adesso batte il lavoro di ieri; prima vinceva il più vecchio, cioè il lavoro):
+ * rosso da segnale > rosso dalla caccia > giallo da segnale > promessa scaduta > passaggio > altro giallo.
  */
-export function inizioFinestraSveglia(adesso: Date): string {
-  const giorno = inizioGiornoRoma(adesso).getTime();
-  const ieri = adesso.getTime() - ORE_STESSA_CHIAVE * 3_600_000;
-  return new Date(Math.min(giorno, ieri)).toISOString();
-}
-
-/** La priorità: rosso da segnale > rosso dalla caccia > promessa scaduta > passaggio > giallo. Più basso = prima. */
 export function priorita(c: Pick<Candidato, "origine" | "colore">): number {
   if (c.colore === "rosso") return c.origine === "segnale" ? 0 : 1;
-  if (c.origine === "promessa") return 2;
-  if (c.origine === "passaggio") return 3;
-  return 4;
+  if (c.origine === "segnale") return 2;
+  if (c.origine === "promessa") return 3;
+  if (c.origine === "passaggio") return 4;
+  return 5;
 }
 
 const PERCHE_SCELTO: Record<Origine, string> = {
@@ -571,6 +621,8 @@ export const TETTI: Tetti = { ora: TETTO_ORA, giorno: TETTO_GIORNO, massimo: TET
 export function scegliSveglie(input: {
   candidati: readonly Candidato[];
   passate: readonly SvegliaPassata[];
+  /** Le sveglie rifiutate da n8n (`sveglieNonPartite`): fermano la loro chiave e il loro segnale per un'ora. */
+  nonPartite?: readonly SvegliaPassata[];
   adesso: Date;
   gruppo: readonly string[];
   /** I senior svegliati dai giri della notizia (`leggiGiriNotizia`): vuoto = nessun freno. */
@@ -588,6 +640,16 @@ export function scegliSveglie(input: {
     const t = Number.isFinite(s.ms) ? s.ms : ora;
     if (t > ora - ORE_STESSA_CHIAVE * 3_600_000) for (const k of s.chiavi) chiaviGiorno.add(k);
     if (t > ora - ORE_STESSO_SEGNALE * 3_600_000) for (const k of s.chiavi) if (k.startsWith("s:")) segnaliRecenti.add(k.slice(0, k.lastIndexOf(":")));
+  }
+  // D2: una sveglia rifiutata da n8n meno di un'ora fa ferma le sue chiavi e i suoi segnali (anche con una firma nuova).
+  const fermeDaPoco = new Set<string>();
+  for (const s of input.nonPartite ?? []) {
+    const t = Number.isFinite(s.ms) ? s.ms : ora;
+    if (t <= ora - MINUTI_DOPO_NON_PARTITA * 60_000) continue;
+    for (const k of s.chiavi) {
+      fermeDaPoco.add(k);
+      if (k.startsWith("s:")) fermeDaPoco.add(k.slice(0, k.lastIndexOf(":")));
+    }
   }
   const daNotizia = new Set((input.notizie ?? []).filter((x) => (Number.isFinite(x.ms) ? x.ms : ora) > ora - ORE_DOPO_NOTIZIA * 3_600_000).map((x) => x.senior));
   const notte = diNotte(adesso);
@@ -607,6 +669,8 @@ export function scegliSveglie(input: {
     if (!gruppo.has(k.senior)) no(MOTIVO.fuoriGruppo);
     // 2 · la stessa chiave nelle ultime 24 ore (o già in questa sveglia)
     else if (chiaviGiorno.has(k.chiave)) no(MOTIVO.stessoProblema);
+    // 2b · la sveglia per lo stesso problema (o lo stesso segnale) non è partita meno di un'ora fa
+    else if (fermeDaPoco.has(k.chiave) || (k.radice != null && fermeDaPoco.has(k.radice))) no(MOTIVO.nonPartitaDaPoco);
     // 3 · lo stesso segnale meno di 2 ore fa, anche con una firma nuova
     else if (k.radice && segnaliRecenti.has(k.radice)) no(MOTIVO.stessoSegnale);
     // 3b · svegliato da una notizia meno di 6 ore fa: passa solo il rosso
@@ -615,10 +679,10 @@ export function scegliSveglie(input: {
     else if (notte && k.colore !== "rosso") no(MOTIVO.notte);
     // 5 · il tetto dell'ora
     else if (nuovo && c.ultima_ora + svegliatiOra >= tetti.ora) no(MOTIVO.tettoOra);
-    // 6 · il tetto del giorno, per tutto quello che non è rosso
-    else if (nuovo && k.colore !== "rosso" && c.oggi + svegliatiOra >= tetti.giorno) no(MOTIVO.tettoGiorno);
-    // 7 · il tetto massimo del giorno, anche per i rossi
-    else if (nuovo && c.oggi + svegliatiOra >= tetti.massimo) no(MOTIVO.tettoMassimo);
+    // 6 · il tetto delle 24 ore, per tutto quello che non è rosso
+    else if (nuovo && k.colore !== "rosso" && c.ultime_24_ore + svegliatiOra >= tetti.giorno) no(MOTIVO.tettoGiorno);
+    // 7 · il tetto massimo delle 24 ore, anche per i rossi
+    else if (nuovo && c.ultime_24_ore + svegliatiOra >= tetti.massimo) no(MOTIVO.tettoMassimo);
     // 8 · i posti nel compito: 3 senior, 2 lavori ciascuno
     else if (nuovo ? svegliatiOra >= tetti.seniorPerCompito : (lavoriDi.get(k.senior) ?? 0) >= tetti.lavoriPerSenior) no(MOTIVO.rimandato);
     else {
@@ -659,7 +723,8 @@ export const ISTRUZIONI_SVEGLIA = [
   "3. Fa da solo analisi, bozze e proposte, e consegna il lavoro finito, non la descrizione di cosa farebbe.",
   "4. Quello che tocca clienti, negozi, soldi o legale lo prepara completo sotto «DA FIRMARE:» (testo esatto, destinatario, canale) e non lo manda.",
   "5. Il lavoro pesante si fa solo sui negozi veri: per un negozio di prova o non confermato, solo bozze neutre.",
-  "6. Ogni senior chiude con «PRESO: @nome · t-… entro AAAA-MM-GG · perché» o «CHIUSO: @nome · t-… · com'è finita» e, se vede altro da fare, «TROVATO: …».",
+  "6. Ogni senior chiude con «PRESO: @nome · t-… entro AAAA-MM-GG · perché» o «CHIUSO: @nome · t-… · com'è finita» e, se vede altro da fare, «TROVATO: …». " +
+    "Un TROVATO scritto qui non sveglia nessuno: resta nella casella, per il giro e per Nicola. Per questo un lavoro nuovo va solo nella riga TROVATO, non nel registro dei lavori trovati.",
   "7. Il tempo è poco: la risposta deve partire entro 25 minuti dall'inizio. Se un senior non ha finito, consegna quello che c'è e scrivi chi manca.",
 ].join("\n");
 
@@ -691,8 +756,9 @@ export function compitoSveglia(scelti: readonly Scelto[], registro: readonly Voc
 }
 
 /**
- * La richiesta intera che va nella coda. La testa è quella dei compiti dell'ufficio, così il Pannello la mostra come un
- * compito all'AD; in fondo le due righe che le prossime sveglie rileggono (senior e chiavi).
+ * La richiesta intera che va nella coda. La testa dice «Sveglia dei senior per «AD»»: il Pannello (compito.ts, `TESTA`)
+ * la mostra come un compito all'AD, ma non come un compito di Nicola. In fondo le due righe che le prossime sveglie
+ * rileggono (senior e chiavi).
  */
 export function preparaSveglia(scelti: readonly Scelto[], adesso: Date, registro: readonly VoceRegistro[]): string {
   const senior = seniorDeiScelti(scelti)
@@ -700,7 +766,7 @@ export function preparaSveglia(scelti: readonly Scelto[], adesso: Date, registro
     .join(", ");
   const chiavi = [...new Set(scelti.map((s) => s.chiave))].join(", ");
   return (
-    `${MARCA} Compito di Nicola per «AD» · ${SEGNO_SVEGLIA} il ${quandoRoma(adesso)}.\n\n${COME_LAVORA_AD} ${REGOLE}\n\nIl compito:\n` +
+    `${TESTA_SVEGLIA} il ${quandoRoma(adesso)}.\n\n${COME_LAVORA_AD} ${REGOLE}\n\nIl compito:\n` +
     `${compitoSveglia(scelti, registro)}\n\n${RIGA_SENIOR} ${senior}\n${RIGA_CHIAVI} ${chiavi}`
   );
 }

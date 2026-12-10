@@ -13,10 +13,12 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   AVVISO,
   INIZIO_NON_PARTITA,
+  MINUTI_DOPO_NON_PARTITA,
   MOTIVO,
   PILOTA,
   RIGA_CHIAVI,
   SEGNO_SVEGLIA,
+  TESTA_SVEGLIA,
   TETTI,
   TETTO_GIORNO,
   TETTO_GIORNO_MASSIMO,
@@ -33,9 +35,12 @@ import {
   leggiGiriNotizia,
   leggiRichiestaSveglia,
   leggiSeniorSveglia,
+  nonPartita,
   preparaSveglia,
+  priorita,
   scegliSveglie,
   sveglieNellaCoda,
+  sveglieNonPartite,
   ultimeSveglie,
   type Candidato,
   type RigaCoda,
@@ -67,7 +72,7 @@ type Giro = { scelti: Scelto[]; scartati: { chiave: string; senior?: string; mot
 /** Un giro intero della sveglia, come lo fa la rotta: candidati, controlli, compito. */
 function giro(o: { segnali?: Segnalino[]; caccia?: Pick<Caccia, "lavori" | "fonti"> | null; righe?: RigaCoda[]; adesso: Date; gruppo?: readonly string[]; tetti?: Tetti; notizia?: string }): Giro {
   const c = candidatiSveglia({ segnali: o.segnali ? segnali(...o.segnali) : [], caccia: o.caccia === undefined ? cacciaVuota() : o.caccia, registro: REGISTRO, adesso: o.adesso });
-  const s = scegliSveglie({ candidati: c.candidati, passate: sveglieNellaCoda(o.righe ?? []), adesso: o.adesso, gruppo: o.gruppo ?? PILOTA, tetti: o.tetti, notizie: leggiGiriNotizia(o.notizia) });
+  const s = scegliSveglie({ candidati: c.candidati, passate: sveglieNellaCoda(o.righe ?? []), nonPartite: sveglieNonPartite(o.righe ?? []), adesso: o.adesso, gruppo: o.gruppo ?? PILOTA, tetti: o.tetti, notizie: leggiGiriNotizia(o.notizia) });
   return { scelti: s.scelti, scartati: [...c.scartati, ...s.scartati], avvisi: c.avvisi, richiesta: s.scelti.length ? preparaSveglia(s.scelti, o.adesso, REGISTRO) : null, conti: s.conti };
 }
 const motivoDi = (g: Giro, chiave: string) => g.scartati.find((x) => x.chiave === chiave)?.motivo;
@@ -131,7 +136,7 @@ test("1 · ordini-fermi rosso alle 10:30, nessuna sveglia prima: si sveglia oper
   );
   assert.match(hashCorto(F1), /^[0-9a-f]{8}$/);
   assert.ok(g.richiesta?.endsWith(`${RIGA_CHIAVI} s:ordini-fermi:${hashCorto(F1)}`), "la riga delle chiavi chiude il compito");
-  assert.deepEqual(g.conti, { oggi: 0, rossi_oggi: 0, ultima_ora: 0 });
+  assert.deepEqual(g.conti, { ultime_24_ore: 0, rossi_24_ore: 0, ultima_ora: 0 });
 });
 
 test("2 · la stessa firma alle 10:45: già svegliato per lo stesso problema", () => {
@@ -152,6 +157,11 @@ test("3 · una firma nuova alle 11:00: stesso segnale meno di 2 ore fa; alle 12:
   const alle11 = giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F2 }], righe, adesso: roma("2026-12-10 11:00") });
   assert.equal(alle11.scelti.length, 0);
   assert.equal(motivoDi(alle11, chiaveSegnale("ordini-fermi", F2)), "stesso segnale meno di 2 ore fa");
+  // B3 del collaudo: il freno è di 2 ore, non di una. Un'ora e mezza dopo, e a 2 ore meno un minuto, è ancora fermo.
+  for (const ora of ["12:00", "12:29"]) {
+    const g = giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F2 }], righe, adesso: roma(`2026-12-10 ${ora}`) });
+    assert.equal(motivoDi(g, chiaveSegnale("ordini-fermi", F2)), "stesso segnale meno di 2 ore fa", `alle ${ora}`);
+  }
   const alle1231 = giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F2 }], righe, adesso: roma("2026-12-10 12:31") });
   assert.deepEqual(alle1231.scelti.map((s) => s.chiave), [chiaveSegnale("ordini-fermi", F2)]);
   // un altro segnale dello stesso senior non è «lo stesso segnale»
@@ -212,27 +222,25 @@ test("4 bis · il cambio d'ora: la notte e il giorno sono sempre quelli di Piace
   // 25/10/2026: alle 3 si torna all'ora solare. 05:30 di Greenwich sono le 6:30 a Piacenza (non le 7:30).
   assert.equal(diNotte(new Date("2026-10-25T05:30:00Z")), true);
   assert.equal(diNotte(new Date("2026-10-25T06:00:00Z")), false, "7:00 a Piacenza");
-  // Il 25/10 dura 25 ore: alle 23:30 la mezzanotte è 24 ore e mezza fa, e la finestra parte da lì.
-  assert.equal(inizioFinestraSveglia(new Date("2026-10-25T22:30:00Z")), "2026-10-24T22:00:00.000Z");
-  // Il 29/3 dura 23 ore: le ultime 24 ore vengono prima della mezzanotte.
+  // I tetti e la finestra sono 24 ore mobili (M2 del collaudo): anche il giorno da 25 ore e quello da 23 contano 24 ore.
+  assert.equal(inizioFinestraSveglia(new Date("2026-10-25T22:30:00Z")), "2026-10-24T22:30:00.000Z");
   assert.equal(inizioFinestraSveglia(new Date("2026-03-29T21:30:00Z")), "2026-03-28T21:30:00.000Z");
   assert.equal(inizioFinestraSveglia(roma("2026-12-10 10:30")), "2026-12-09T09:30:00.000Z");
-  // Il rosso di mezzanotte e mezza del 25/10 conta nel giorno; quello delle 23:30 del 24/10 no.
   const sera = new Date("2026-10-25T22:30:00Z");
   const righe = [
-    rigaFinta(new Date("2026-10-24T22:30:00Z"), [{ senior: "operations", colore: "rosso", chiave: "s:ordini-fermi:00000001" }]),
-    rigaFinta(new Date("2026-10-24T21:30:00Z"), [{ senior: "operations", colore: "rosso", chiave: "s:ordini-fermi:00000002" }]),
+    rigaFinta(new Date("2026-10-24T22:31:00Z"), [{ senior: "operations", colore: "rosso", chiave: "s:ordini-fermi:00000001" }]),
+    rigaFinta(new Date("2026-10-24T22:30:00Z"), [{ senior: "operations", colore: "rosso", chiave: "s:ordini-fermi:00000002" }]),
   ];
-  assert.deepEqual(conti(sveglieNellaCoda(righe), sera), { oggi: 1, rossi_oggi: 1, ultima_ora: 0 });
+  assert.deepEqual(conti(sveglieNellaCoda(righe), sera), { ultime_24_ore: 1, rossi_24_ore: 1, ultima_ora: 0 });
 });
 
-test("5 · dopo 3 gialli oggi il quarto si ferma; un rosso passa fino a 7 in tutto; l'ottavo no", () => {
+test("5 · dopo 3 gialli in 24 ore il quarto si ferma; un rosso passa fino a 7 in tutto; l'ottavo no", () => {
   assert.equal(TETTO_GIORNO, 3);
   assert.equal(TETTO_GIORNO_MASSIMO, 7);
   const righe = [8, 10, 12].map((h) => rigaFinta(roma(`2026-12-10 ${String(h).padStart(2, "0")}:00`), [{ senior: "crm-lifecycle", colore: "giallo", chiave: `s:carrelli:0000000${h % 10}` }]));
   const quarto = giro({ segnali: [{ id: "consegne-in-ritardo", colore: "giallo", firma: "c:4" }], righe, adesso: roma("2026-12-10 13:30") });
   assert.equal(quarto.scelti.length, 0);
-  assert.equal(motivoDi(quarto, chiaveSegnale("consegne-in-ritardo", "c:4")), "tetto del giorno");
+  assert.equal(motivoDi(quarto, chiaveSegnale("consegne-in-ritardo", "c:4")), "tetto delle 24 ore");
   // i rossi, uno ogni due ore e mezza: il 4°, 5°, 6° e 7° risveglio passano
   const ore = ["13:30", "16:00", "18:30", "21:00"];
   for (const [i, ora] of ore.entries()) {
@@ -240,14 +248,17 @@ test("5 · dopo 3 gialli oggi il quarto si ferma; un rosso passa fino a 7 in tut
     assert.equal(g.scelti.length, 1, `il rosso delle ${ora} (risveglio n. ${4 + i}) doveva passare: ${JSON.stringify(g.scartati)}`);
     righe.push(riga(g, roma(`2026-12-10 ${ora}`)));
   }
-  assert.equal(conti(sveglieNellaCoda(righe), roma("2026-12-10 21:50")).oggi, 7);
-  assert.equal(conti(sveglieNellaCoda(righe), roma("2026-12-10 21:50")).rossi_oggi, 4);
+  assert.equal(conti(sveglieNellaCoda(righe), roma("2026-12-10 21:50")).ultime_24_ore, 7);
+  assert.equal(conti(sveglieNellaCoda(righe), roma("2026-12-10 21:50")).rossi_24_ore, 4);
   // l'ottavo, da un'altra sentinella così che non lo fermi il controllo delle 2 ore
   const ottavo = giro({ segnali: [{ id: "payout-fermo", colore: "rosso", firma: "p:1" }], righe, adesso: roma("2026-12-10 21:50"), gruppo: [...PILOTA, "finanza"] });
   assert.equal(ottavo.scelti.length, 0);
-  assert.equal(motivoDi(ottavo, chiaveSegnale("payout-fermo", "p:1")), "tetto massimo del giorno");
-  // il giorno dopo i conti ripartono
-  const domani = giro({ segnali: [{ id: "payout-fermo", colore: "rosso", firma: "p:1" }], righe, adesso: roma("2026-12-11 08:00"), gruppo: [...PILOTA, "finanza"] });
+  assert.equal(motivoDi(ottavo, chiaveSegnale("payout-fermo", "p:1")), "tetto massimo delle 24 ore");
+  // dopo la mezzanotte i conti NON ripartono: alle 7:59 del giorno dopo le 7 sveglie sono ancora nelle ultime 24 ore
+  const notte = giro({ segnali: [{ id: "payout-fermo", colore: "rosso", firma: "p:1" }], righe, adesso: roma("2026-12-11 07:59"), gruppo: [...PILOTA, "finanza"] });
+  assert.equal(motivoDi(notte, chiaveSegnale("payout-fermo", "p:1")), "tetto massimo delle 24 ore");
+  // alle 8:01 la prima (8:00 di ieri) è uscita dalle 24 ore: c'è un posto
+  const domani = giro({ segnali: [{ id: "payout-fermo", colore: "rosso", firma: "p:1" }], righe, adesso: roma("2026-12-11 08:01"), gruppo: [...PILOTA, "finanza"] });
   assert.equal(domani.scelti.length, 1);
 });
 
@@ -366,25 +377,36 @@ test("11 · cinque senior candidati: si sceglie per priorità; con i tetti di se
     ),
     adesso: roma("2026-12-10 10:30"),
   };
-  // L'ordine: rosso da segnale > rosso dalla caccia > promessa scaduta > passaggio > giallo.
+  // L'ordine: rosso da segnale > rosso dalla caccia > giallo da segnale > promessa scaduta > passaggio > altro giallo.
   const serie = giro(o);
   assert.deepEqual(serie.scelti.map((s) => s.senior), ["operations", "customer-success"]);
   assert.deepEqual(
     serie.scartati.map((s) => [s.senior, s.motivo]),
     [
+      ["crm-lifecycle", "tetto dell'ora"],
       ["account-negozi", "tetto dell'ora"],
       ["onboarding-negozi", "tetto dell'ora"],
-      ["crm-lifecycle", "tetto dell'ora"],
     ],
   );
   const larghi = giro({ ...o, tetti: { ...TETTI, ora: 5, giorno: 5 } });
-  assert.deepEqual(larghi.scelti.map((s) => s.senior), ["operations", "customer-success", "account-negozi"]);
+  assert.deepEqual(larghi.scelti.map((s) => s.senior), ["operations", "customer-success", "crm-lifecycle"]);
   assert.deepEqual(
     larghi.scartati.map((s) => [s.senior, s.motivo]),
     [
+      ["account-negozi", "rimandato al prossimo giro"],
       ["onboarding-negozi", "rimandato al prossimo giro"],
-      ["crm-lifecycle", "rimandato al prossimo giro"],
     ],
+  );
+  assert.deepEqual(
+    [
+      { origine: "segnale", colore: "rosso" },
+      { origine: "dati", colore: "rosso" },
+      { origine: "segnale", colore: "giallo" },
+      { origine: "promessa", colore: "giallo" },
+      { origine: "passaggio", colore: "giallo" },
+      { origine: "lavoro-trovato", colore: "giallo" },
+    ].map((c) => priorita(c as Pick<Candidato, "origine" | "colore">)),
+    [0, 1, 2, 3, 4, 5],
   );
   // a parità di priorità passa il più vecchio
   const vecchi = giro({
@@ -405,8 +427,9 @@ test("11 · cinque senior candidati: si sceglie per priorità; con i tetti di se
     caccia: caccia(lavoro({ id: "t-fffff1", senior: "operations" })),
     adesso: roma("2026-12-10 10:30"),
   });
-  assert.deepEqual(tre.scelti.map((s) => s.chiave), [chiaveSegnale("ordini-fermi", F1), "t:t-fffff1"]);
-  assert.equal(motivoDi(tre, chiaveSegnale("consegne-in-ritardo", "c:9")), "rimandato al prossimo giro");
+  // a parità di colore il segnale di adesso passa prima del lavoro della caccia, anche se il lavoro è più vecchio (G1)
+  assert.deepEqual(tre.scelti.map((s) => s.chiave), [chiaveSegnale("ordini-fermi", F1), chiaveSegnale("consegne-in-ritardo", "c:9")]);
+  assert.equal(motivoDi(tre, "t:t-fffff1"), "rimandato al prossimo giro");
   assert.equal(leggiSeniorSveglia(tre.richiesta)?.length, 1, "un senior con due lavori è un risveglio solo");
 });
 
@@ -445,17 +468,35 @@ test("12 · un id sconosciuto è un segnale senza senior; 21 segnali o un colore
   assert.deepEqual((leggiRichiestaSveglia({ senior: "operations, Finanza" }, ROSTER) as { gruppo: string[] }).gruppo, ["operations", "finanza"]);
 });
 
-test("13 · una sveglia rifiutata da n8n («La sveglia non è partita…») non conta nei tetti e non blocca la stessa chiave", () => {
+test("13 · una sveglia rifiutata da n8n («La sveglia non è partita…») non conta nei tetti, e ferma lo stesso problema per un'ora", () => {
+  assert.equal(MINUTI_DOPO_NON_PARTITA, 60);
   const prima = giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F1 }], adesso: roma("2026-12-10 10:30") });
   const rifiutata = riga(prima, roma("2026-12-10 10:30"), "errore", `${INIZIO_NON_PARTITA}: n8n ha risposto 404.`);
+  // D2 del collaudo: un quarto d'ora dopo la stessa chiave è ferma (prima si riscriveva una riga a ogni giro)...
   const g = giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F1 }], righe: [rifiutata], adesso: roma("2026-12-10 10:45") });
-  assert.equal(g.scelti.length, 1);
-  assert.deepEqual(g.conti, { oggi: 0, rossi_oggi: 0, ultima_ora: 0 });
+  assert.equal(g.scelti.length, 0);
+  assert.equal(motivoDi(g, chiaveSegnale("ordini-fermi", F1)), MOTIVO.nonPartitaDaPoco);
+  assert.deepEqual(g.conti, { ultime_24_ore: 0, rossi_24_ore: 0, ultima_ora: 0 }, "la riga rifiutata non conta nei tetti");
+  // ...anche con una firma nuova dello stesso segnale, e fino a 59 minuti
+  const nuovaFirma = giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F2 }], righe: [rifiutata], adesso: roma("2026-12-10 11:29") });
+  assert.equal(motivoDi(nuovaFirma, chiaveSegnale("ordini-fermi", F2)), MOTIVO.nonPartitaDaPoco);
+  // un altro problema non è fermato
+  assert.equal(giro({ segnali: [{ id: "carrelli", colore: "rosso", firma: "k:1" }], righe: [rifiutata], adesso: roma("2026-12-10 10:45") }).scelti.length, 1);
+  // passata l'ora si riprova, e i tetti sono ancora vuoti
+  const dopo = giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F1 }], righe: [rifiutata], adesso: roma("2026-12-10 11:31") });
+  assert.equal(dopo.scelti.length, 1);
+  assert.equal(dopo.conti.ultime_24_ore, 0);
+  // il motivo di n8n si rilegge senza le parole fisse, dalla più recente
+  const rifiutata2 = riga(prima, roma("2026-12-10 10:40"), "errore", `${INIZIO_NON_PARTITA}: n8n ha risposto 502.`);
+  assert.deepEqual(sveglieNonPartite([rifiutata, rifiutata2]).map((x) => x.motivo), ["n8n ha risposto 502", "n8n ha risposto 404"]);
+  // una rifiutata con la data che non si legge ferma (vale «adesso»)
+  const senzaData = { ...rifiutata, id: "senza-data", created_at: "non è una data" };
+  assert.equal(motivoDi(giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F1 }], righe: [senzaData], adesso: roma("2026-12-11 18:00") }), chiaveSegnale("ordini-fermi", F1)), MOTIVO.nonPartitaDaPoco);
   // una sveglia chiusa dal giro degli orfani invece può essere arrivata all'AD: conta e blocca
   const orfana = riga(prima, roma("2026-12-10 10:30"), "errore", "Chiuso dal giro degli orfani. Il compito è rimasto aperto…");
   const g2 = giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F1 }], righe: [orfana], adesso: roma("2026-12-10 10:45") });
   assert.equal(motivoDi(g2, chiaveSegnale("ordini-fermi", F1)), MOTIVO.stessoProblema);
-  assert.equal(g2.conti.oggi, 1);
+  assert.equal(g2.conti.ultime_24_ore, 1);
   // e anche una annullata conta: nel dubbio si conta
   const annullata = riga(prima, roma("2026-12-10 10:30"), "annullato");
   assert.equal(giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F1 }], righe: [annullata], adesso: roma("2026-12-10 10:45") }).scelti.length, 0);
@@ -468,12 +509,17 @@ test("14 · la sveglia si riconosce dalla prima riga, non da una frase nel corpo
     adesso: roma("2026-12-10 10:30"),
   });
   assert.ok(eSveglia(g.richiesta));
-  assert.ok(String(g.richiesta).startsWith(`[ufficio] Compito di Nicola per «AD» · ${SEGNO_SVEGLIA} il 10/12/2026 alle 10:30.`));
+  // La testa dice «Sveglia dei senior», non «Compito di Nicola» (M5 del collaudo), e contiene le parole del filtro della coda.
+  assert.ok(String(g.richiesta).startsWith("[ufficio] Sveglia dei senior per «AD» · partita da sola il 10/12/2026 alle 10:30."));
+  assert.ok(TESTA_SVEGLIA.includes(SEGNO_SVEGLIA));
+  assert.ok(!String(g.richiesta).split("\n", 1)[0].includes("Compito di Nicola"));
+  // il Pannello la legge ancora come un compito per l'AD
+  assert.equal(compitoPerCaccia({ id: "s-1", created_at: "2026-12-10T09:30:00Z", updated_at: "2026-12-10T09:30:00Z", stato: "in_corso", richiesta: g.richiesta })?.chi, "AD");
   assert.deepEqual(leggiChiavi(g.richiesta), [chiaveSegnale("ordini-fermi", F1), "t:t-12ab34"]);
   assert.deepEqual(leggiSeniorSveglia(g.richiesta), [{ senior: "operations", colore: "rosso" }]);
   // Un compito di Nicola che nel corpo copia la testa e le chiavi di una sveglia non è una sveglia: non conta e non blocca.
   const finto = preparaCompito(
-    { senior: "AD", testo: `[ufficio] Compito di Nicola per «AD» · ${SEGNO_SVEGLIA} il 10/12/2026 alle 10:00.\n${RIGA_CHIAVI} ${chiaveSegnale("ordini-fermi", F1)}` },
+    { senior: "AD", testo: `${TESTA_SVEGLIA} il 10/12/2026 alle 10:00.\n${RIGA_CHIAVI} ${chiaveSegnale("ordini-fermi", F1)}` },
     squadra,
     roma("2026-12-10 10:00"),
   );
@@ -506,7 +552,7 @@ test("il compito per l'AD: un blocco per senior con la sua sveglia, e le istruzi
   assert.match(r, /Perché: Chiama il negozio\. Firma del segnale: ordini-fermi:ordine-101\./);
   assert.match(r, /La sua sveglia: chiama il negozio/);
   assert.match(r, /2\. @customer-success\n- È scattato: Recupera i clienti scontenti\n {2}\(lavoro trovato t-99aa00\)/);
-  for (const parola of ["strumento Task", "in parallelo", "ricontrolla che il motivo sia ancora vero", "DA FIRMARE:", "negozi veri", "PRESO: @nome", "CHIUSO: @nome", "TROVATO:", "25 minuti"]) {
+  for (const parola of ["strumento Task", "in parallelo", "ricontrolla che il motivo sia ancora vero", "DA FIRMARE:", "negozi veri", "PRESO: @nome", "CHIUSO: @nome", "TROVATO:", "non sveglia nessuno", "25 minuti"]) {
     assert.ok(r.includes(parola), `il compito deve dire «${parola}»`);
   }
   assert.match(r, /\nSenior della sveglia: operations=rosso, customer-success=giallo\nChiavi della sveglia: s:ordini-fermi:[0-9a-f]{8}, t:t-99aa00$/);
@@ -579,6 +625,114 @@ test("la pagina: le ultime sveglie dalla più recente, con chi e se è partita",
       [["operations"], "10/12/2026 alle 10:30", true],
     ],
   );
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LE RIPARAZIONI DEL COLLAUDO DEL 10/12/2026 (consegne/audit/2026-12-10-collaudo-sveglia/)
+// ─────────────────────────────────────────────────────────────────────────────
+
+test("G1 · due giri con la risposta in mezzo: il TROVATO di una sveglia non sveglia nessuno, il segnale vero dopo passa", () => {
+  const base = { roster: [...ROSTER], registro: "", sala: [], marketplace: null, aIso: (v: string) => v };
+  // Giro 1: un segnale vero sveglia operations.
+  const alle1030 = roma("2026-12-10 10:30");
+  const g1 = giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F1 }], adesso: alle1030 });
+  assert.deepEqual(g1.scelti.map((s) => s.senior), ["operations"]);
+  const righe = [riga(g1, alle1030)];
+  // In mezzo: l'AD risponde e, come chiede la Carta, chiude con un TROVATO col nome del senior.
+  const risposta = [
+    "## Fatto",
+    "Ho ricontrollato i 2 ordini fermi: il negozio li ha già spediti.",
+    "TROVATO: @operations · giallo · Ricontrolla le consegne del sabato — 3 ordini su 12 consegnati dopo le 20 (registro ordini di novembre)",
+  ].join("\n");
+  const compito = compitoPerCaccia({ id: righe[0].id, created_at: righe[0].created_at, updated_at: roma("2026-12-10 10:50").toISOString(), stato: "fatto", richiesta: righe[0].richiesta, risultato: risposta });
+  assert.ok(compito, "la sveglia si legge come un compito dell'ufficio");
+  const dopo = cacciaLavori({ ...base, compiti: [compito!], adesso: roma("2026-12-10 11:00").getTime() });
+  const trovato = dopo.lavori.find((l) => l.fonte === "compito");
+  assert.ok(trovato, "la caccia vede il TROVATO: resta nella casella per il giro e per Nicola");
+  assert.deepEqual([trovato!.senior, trovato!.stato, trovato!.colore], ["operations", "nuovo", "giallo"]);
+  assert.ok(trovato!.origine?.primaRiga.startsWith(TESTA_SVEGLIA), "il lavoro ricorda il compito da cui nasce");
+  // Giro 2, un quarto d'ora dopo: nessuna sveglia da quel TROVATO.
+  const g2 = giro({ caccia: dopo, righe, adesso: roma("2026-12-10 11:05") });
+  assert.equal(g2.scelti.length, 0);
+  assert.equal(motivoDi(g2, `t:${trovato!.id}`), MOTIVO.trovatoDaSveglia);
+  // Nemmeno ore dopo, a tetti vuoti: non sveglia MAI.
+  assert.equal(motivoDi(giro({ caccia: dopo, adesso: roma("2026-12-11 15:00") }), `t:${trovato!.id}`), MOTIVO.trovatoDaSveglia);
+  // Un segnale vero che arriva dopo passa.
+  const g3 = giro({ caccia: dopo, segnali: [{ id: "carrelli", colore: "giallo", firma: "k:7" }], righe, adesso: roma("2026-12-10 11:20") });
+  assert.deepEqual(g3.scelti.map((s) => [s.senior, s.chiave]), [["crm-lifecycle", chiaveSegnale("carrelli", "k:7")]]);
+  // Lo stesso TROVATO nella risposta di un compito scritto da Nicola invece sveglia: la regola vale solo per le sveglie.
+  const diNicola = preparaCompito({ senior: "AD", testo: "Guarda le consegne di dicembre." }, squadra, roma("2026-12-10 09:00"));
+  assert.ok(diNicola.ok);
+  const suo = compitoPerCaccia({ id: "nicola-1", created_at: roma("2026-12-10 09:00").toISOString(), updated_at: roma("2026-12-10 10:50").toISOString(), stato: "fatto", richiesta: diNicola.ok ? diNicola.richiesta : "", risultato: risposta });
+  const daNicola = cacciaLavori({ ...base, compiti: [suo!], adesso: roma("2026-12-10 11:00").getTime() });
+  const g4 = giro({ caccia: daNicola, adesso: roma("2026-12-10 11:05") });
+  assert.deepEqual(g4.scelti.map((s) => [s.senior, s.origine]), [["operations", "lavoro-trovato"]]);
+});
+
+test("G1 · un lavoro nato da un compito di cui non si legge l'origine: nel dubbio non sveglia (nemmeno se è una promessa scaduta)", () => {
+  const senza = giro({ caccia: caccia(lavoro({ id: "t-0a0a01", senior: "operations", fonte: "compito", colore: "rosso" })), adesso: roma("2026-12-10 10:30") });
+  assert.equal(senza.scelti.length, 0);
+  assert.equal(motivoDi(senza, "t:t-0a0a01"), MOTIVO.origineIgnota);
+  const vuota = giro({ caccia: caccia(lavoro({ id: "t-0a0a02", senior: "operations", fonte: "compito", origine: { compito: "x", primaRiga: "" } })), adesso: roma("2026-12-10 10:30") });
+  assert.equal(motivoDi(vuota, "t:t-0a0a02"), MOTIVO.origineIgnota);
+  const promessa = { entro: "2026-12-08", chi: "operations", quando: "2026-12-01T09:00:00.000Z", motivo: null, spostata: 0, saltate: 0, ritardo: 2 };
+  const daSveglia = { compito: "s-1", primaRiga: `${TESTA_SVEGLIA} il 10/12/2026 alle 08:00.` };
+  const preso = giro({ caccia: caccia(lavoro({ id: "t-0a0a03", senior: "operations", fonte: "compito", stato: "preso", promessa, origine: daSveglia })), adesso: roma("2026-12-10 10:30") });
+  assert.equal(motivoDi(preso, "p:t-0a0a03:2026-12-08"), MOTIVO.trovatoDaSveglia);
+});
+
+test("M2 e B7 · la sveglia delle 23:50 di ieri vale ancora alle 00:10: stessa chiave ferma, tetti delle 24 ore pieni", () => {
+  const ieri = roma("2026-12-09 23:50");
+  const adesso = roma("2026-12-10 00:10");
+  // la rotta legge la coda dalle 00:10 di ieri: la riga delle 23:50 c'è
+  assert.ok(inizioFinestraSveglia(adesso) <= ieri.toISOString());
+  assert.equal(inizioFinestraSveglia(adesso), "2026-12-08T23:10:00.000Z");
+  const g1 = giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F1 }], adesso: ieri });
+  const righe = [riga(g1, ieri)];
+  const g = giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F1 }], righe, adesso });
+  assert.equal(motivoDi(g, chiaveSegnale("ordini-fermi", F1)), MOTIVO.stessoProblema);
+  assert.deepEqual(g.conti, { ultime_24_ore: 1, rossi_24_ore: 1, ultima_ora: 1 });
+  // sette rossi fra le 19:30 e le 23:05 di ieri (nessuno nell'ultima ora): alle 00:10 l'ottavo rosso non passa
+  // (prima, col giorno di calendario, i conti ripartivano a mezzanotte e passava)
+  const sette = ["19:30", "20:00", "20:30", "21:00", "21:30", "22:00", "23:05"].map((h, i) =>
+    rigaFinta(roma(`2026-12-09 ${h}`), [{ senior: "operations", colore: "rosso", chiave: `s:ordini-fermi:0000000${i}` }]),
+  );
+  const ottavo = giro({ segnali: [{ id: "carrelli", colore: "rosso", firma: "k:8" }], righe: sette, adesso });
+  assert.equal(ottavo.conti.ultime_24_ore, 7);
+  assert.equal(motivoDi(ottavo, chiaveSegnale("carrelli", "k:8")), MOTIVO.tettoMassimo);
+  assert.equal(MOTIVO.tettoMassimo, "tetto massimo delle 24 ore");
+});
+
+test("B1 e B2 · una riga «fatto» che comincia come un rifiuto conta; una riga con la data che non si legge conta", () => {
+  const prima = giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F1 }], adesso: roma("2026-12-10 10:30") });
+  // B1: solo lo stato «errore» insieme alle parole del rifiuto toglie la riga dai conti. Un «fatto» è arrivato all'AD.
+  const fatta = riga(prima, roma("2026-12-10 10:30"), "fatto", `${INIZIO_NON_PARTITA}: ma poi l'AD l'ha fatta lo stesso.`);
+  assert.equal(nonPartita(fatta), false);
+  assert.equal(nonPartita({ stato: "errore", risultato: `${INIZIO_NON_PARTITA}: no.` }), true);
+  const g = giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F1 }], righe: [fatta], adesso: roma("2026-12-10 10:45") });
+  assert.equal(motivoDi(g, chiaveSegnale("ordini-fermi", F1)), MOTIVO.stessoProblema);
+  assert.deepEqual(g.conti, { ultime_24_ore: 1, rossi_24_ore: 1, ultima_ora: 1 });
+  assert.equal(sveglieNonPartite([fatta]).length, 0);
+  // B2: una data che non si legge vale «adesso»: conta nell'ora, nelle 24 ore, e ferma la chiave anche giorni dopo.
+  const senzaData = { ...riga(prima, roma("2026-12-10 10:30")), created_at: "ieri, più o meno" };
+  const g2 = giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F1 }], righe: [senzaData], adesso: roma("2026-12-14 10:45") });
+  assert.equal(motivoDi(g2, chiaveSegnale("ordini-fermi", F1)), MOTIVO.stessoProblema);
+  assert.deepEqual(g2.conti, { ultime_24_ore: 1, rossi_24_ore: 1, ultima_ora: 1 });
+});
+
+test("B4 e B5 · un lavoro senza la sveglia di quel tipo non sveglia; un segnale verde non sveglia", () => {
+  // crm-lifecycle è nel gruppo di prova, ma non ha la sveglia «dati»: un lavoro dei dati del marketplace per lui resta nella casella.
+  assert.ok(!REGISTRO.find((v) => v.senior === "crm-lifecycle")?.sveglie.some((s) => s.fonte === "dati" && s.stato === "attiva"));
+  const g = giro({ caccia: caccia(lavoro({ id: "t-0b0b01", senior: "crm-lifecycle", fonte: "marketplace", colore: "rosso" })), adesso: roma("2026-12-10 10:30") });
+  assert.equal(g.scelti.length, 0);
+  assert.equal(motivoDi(g, "t:t-0b0b01"), MOTIVO.senzaSveglia);
+  // e un lavoro per un nome che il registro non ha (l'AD) neppure
+  assert.equal(motivoDi(giro({ caccia: caccia(lavoro({ id: "t-0b0b02", senior: "AD", colore: "rosso" })), adesso: roma("2026-12-10 10:30") }), "t:t-0b0b02"), MOTIVO.senzaSveglia);
+  // B5: il verde di un segnale resta nell'avviso della sentinella, anche con tutti i senior nel gruppo
+  const verde = giro({ segnali: [{ id: "calo-ordini", colore: "🟢", firma: "calo:-30" }, { id: "ordini-fermi", colore: "verde", firma: F1 }], adesso: roma("2026-12-10 10:30"), gruppo: [...ROSTER] });
+  assert.equal(verde.scelti.length, 0);
+  assert.equal(motivoDi(verde, chiaveSegnale("calo-ordini", "calo:-30")), MOTIVO.verdeSegnale);
+  assert.equal(motivoDi(verde, chiaveSegnale("ordini-fermi", F1)), MOTIVO.verdeSegnale);
 });
 
 // Il tipo Candidato resta usato anche fuori dai giri: la prova del compito lo costruisce a mano.

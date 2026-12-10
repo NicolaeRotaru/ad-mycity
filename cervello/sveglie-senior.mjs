@@ -22,7 +22,7 @@
  *       node cervello/sveglie-senior.mjs --riassunto   → in parole: quanti senior, quante sveglie, chi ha i segnali
  *       --file=<percorso>  confronta o scrive un altro file (serve alle prove)
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { scriviTestoAtomico } from "./scrivi-json.mjs";
@@ -426,4 +426,22 @@ function main() {
   console.log(riassunto(gen));
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+/**
+ * «Sono io il programma lanciato?» (D6 del collaudo): si confrontano i percorsi veri, risolti i link. Prima si confrontava
+ * il testo: lanciato da un percorso con un link (o con spazi, che nell'URL diventano %20), il programma usciva 0 senza fare
+ * niente, e un `--check` rosso passava per verde.
+ */
+function sonoIoIlLanciato() {
+  if (!process.argv[1]) return false;
+  // Un percorso che non si risolve (non dovrebbe capitare: Node l'ha appena aperto) si confronta così com'è, risolto.
+  const vero = (p) => {
+    try {
+      return realpathSync(p);
+    } catch {
+      return resolve(p);
+    }
+  };
+  return vero(process.argv[1]) === vero(fileURLToPath(import.meta.url));
+}
+
+if (sonoIoIlLanciato()) main();

@@ -3,7 +3,7 @@
 // IL RIQUADRO DELLA SVEGLIA DEI SENIOR (Nicola, 10/12/2026: «voglio che siano proprio tutti i senior che da soli si
 // accendono, si svegliano»). Sta in un file suo, come la casella dei lavori trovati: la pagina Ufficio la rifà la sessione
 // della grafica, e lì restano solo l'import e il punto dove si monta. Sola lettura: chiede GET /api/ufficio/sveglie (con
-// il login) e mostra i conti di oggi contro i tetti e le ultime sveglie. Le regole sono in @/lib/ufficio/sveglia.
+// il login) e mostra i conti delle ultime 24 ore contro i tetti e le ultime sveglie. Le regole sono in @/lib/ufficio/sveglia.
 import { useCallback, useEffect, useState } from "react";
 
 type Ultima = { id: string; ora: string; stato: string; senior: string[]; partita: boolean };
@@ -12,7 +12,7 @@ type DatiSveglie = {
   registro: { senior: number; attive: number; scritte: number; seniorConSegnali: string[] };
   pilota: string[];
   tetti: { ora: number; giorno: number; massimo: number };
-  conti: { oggi: number; rossi_oggi: number; ultima_ora: number } | null;
+  conti: { ultime_24_ore: number; rossi_24_ore: number; ultima_ora: number } | null;
   ultime: Ultima[] | null;
 };
 
@@ -20,12 +20,17 @@ const POLL_MS = 3 * 60_000;
 const STATO: Record<string, string> = { in_attesa: "in coda", in_corso: "l'AD ci sta lavorando", fatto: "fatto", errore: "finito in errore", annullato: "annullato" };
 
 export function RiquadroSveglia() {
-  const [dati, setDati] = useState<DatiSveglie | null | undefined>(undefined);
+  // undefined = la prima lettura non è ancora tornata; null = il Pannello non ha risposto; "login" = il login è scaduto.
+  const [dati, setDati] = useState<DatiSveglie | null | "login" | undefined>(undefined);
   const ricarica = useCallback(async () => {
     try {
       const r = await fetch("/api/ufficio/sveglie", { cache: "no-store" });
-      // Login scaduto: lo dice già la riga in alto della pagina. Il riquadro resta com'era.
-      if (r.status === 401) return;
+      // Login scaduto (D7 del collaudo): prima il riquadro restava fermo su «Leggo la sveglia…», come se stesse leggendo.
+      // Ora lo dice. Anche i conti di prima spariscono: fermi e senza avviso, sembrerebbero veri.
+      if (r.status === 401) {
+        setDati("login");
+        return;
+      }
       const j = await r.json();
       setDati(r.ok && j?.registro && j?.tetti ? j : null);
     } catch {
@@ -49,14 +54,16 @@ export function RiquadroSveglia() {
       </p>
       {dati === undefined ? (
         <p className="m-0 text-sm text-[#9d9282]">Leggo la sveglia…</p>
+      ) : dati === "login" ? (
+        <p className="m-0 text-sm text-[#ef6b7d]">Il login è scaduto: entra di nuovo per vedere la sveglia.</p>
       ) : dati === null ? (
         <p className="m-0 text-sm text-[#ef6b7d]">Non riesco a leggere la sveglia: il Pannello non ha risposto. Riprovo fra 3 minuti.</p>
       ) : (
         <>
           <p className="m-0 text-sm text-[#f3ebe0]">
             {dati.conti == null
-              ? "I conti di oggi non si leggono: la coda dell'ufficio non ha risposto."
-              : `Oggi ${dati.conti.oggi === 1 ? "1 senior svegliato" : `${dati.conti.oggi} senior svegliati`} su ${dati.tetti.giorno} (i rossi fino a ${dati.tetti.massimo}), ` +
+              ? "I conti delle ultime 24 ore non si leggono: la coda dell'ufficio non ha risposto."
+              : `Nelle ultime 24 ore ${dati.conti.ultime_24_ore === 1 ? "1 senior svegliato" : `${dati.conti.ultime_24_ore} senior svegliati`} su ${dati.tetti.giorno} (i rossi fino a ${dati.tetti.massimo}), ` +
                 `${dati.conti.ultima_ora} nell'ultima ora su ${dati.tetti.ora}.`}
           </p>
           <p className="m-0 text-xs text-[#9d9282]">

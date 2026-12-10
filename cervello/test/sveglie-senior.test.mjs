@@ -8,10 +8,10 @@
 //
 // Si esegue con: node --test cervello/test/sveglie-senior.test.mjs
 
-import { test } from "node:test";
+import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,6 +32,8 @@ const REPO = join(QUI, "..", "..");
 const SCRIPT = join(REPO, "cervello", "sveglie-senior.mjs");
 const FILE = join(REPO, PERCORSO_REGISTRO);
 const TMP = mkdtempSync(join(tmpdir(), "sveglie-senior-"));
+// M8 del collaudo: la cartella temporanea si toglie alla fine.
+after(() => rmSync(TMP, { recursive: true, force: true }));
 
 const lancia = (...arg) => spawnSync(process.execPath, [SCRIPT, ...arg], { encoding: "utf8", cwd: REPO });
 
@@ -45,6 +47,18 @@ test("--check è verde sul registro del repo, e il file è quello che il generat
   const copia = join(TMP, "scritto.json");
   assert.equal(lancia("--scrivi", `--file=${copia}`).status, 0);
   assert.equal(readFileSync(copia, "utf8"), readFileSync(FILE, "utf8"));
+});
+
+test("D6 · lanciato da un percorso con un link il programma lavora lo stesso: un --check rosso resta rosso, non esce 0 muto", () => {
+  // Il link punta alla cartella cervello/ vera: Node risolve il link per import.meta.url, ma argv[1] resta quello del link.
+  const link = join(TMP, "cervello-col-link");
+  symlinkSync(join(REPO, "cervello"), link, "dir");
+  const dalLink = (...arg) => spawnSync(process.execPath, [join(link, "sveglie-senior.mjs"), ...arg], { encoding: "utf8", cwd: REPO });
+  const verde = dalLink("--check");
+  assert.equal(verde.status, 0, verde.stderr);
+  assert.match(verde.stdout, /registro delle sveglie è allineato/, "deve aver lavorato davvero, non solo essere uscito 0");
+  const rosso = dalLink("--check", `--file=${join(TMP, "non-esiste-dal-link.json")}`);
+  assert.equal(rosso.status, 1, "dal link un file che non c'è deve restare rosso");
 });
 
 test("--check diventa rosso se tolgo un senior dal JSON, se cambio una sveglia a mano o se il file non c'è", () => {

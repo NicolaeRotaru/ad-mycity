@@ -157,6 +157,15 @@ test("le esenzioni sono cinque, dichiarate e motivate: il battito e le quattro p
     "se qualcuno aggiunge un'esenzione, questo test lo dice",
   );
   for (const e of ESENTI) assert.ok(e.perche && e.perche.length > 20, `l'esenzione ${e.path} deve portare il motivo scritto`);
+  // B8 del collaudo (10/12/2026): l'esenzione vale per il percorso intero, non per chi ci comincia uguale. Senza la «/»
+  // nel confronto, «/api/ufficio/svegliax» o una rotta nuova «/api/ufficio/sveglia-stato» uscirebbero dalla serratura.
+  assert.equal(ammessa({ percorso: "/api/ufficio/svegliax" }), false, "un percorso che comincia come la sveglia non è la sveglia");
+  assert.equal(ammessa({ percorso: "/api/ufficio/sveglia-stato" }), false, "una rotta nuova accanto alla sveglia resta dietro la serratura");
+  for (const e of ESENTI) {
+    for (const accanto of [`${e.path}x`, `${e.path}-altro`, `${e.path}.json`]) {
+      assert.equal(ammessa({ percorso: accanto }), false, `${accanto} non è ${e.path}: resta dietro la serratura`);
+    }
+  }
 });
 
 // AR-227 — la porta che firmava al posto di Nicola non esiste più.
