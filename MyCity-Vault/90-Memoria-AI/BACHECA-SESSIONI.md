@@ -28,6 +28,8 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-10 00:14 | la stessa chat dell'AD, mezz'ora dopo | **«al venditore bastano 3 foto fatte male per inserire un prodotto… da queste devi creare 5 foto professionali del prodotto usando l'ai».** Nicola ha fatto tre scelte. Il motore è vast.ai, una scheda noleggiata a ore. La quinta foto, quella ambientata, porta la scritta «Foto creata con l'AI». Allergeni e ingredienti li propone l'AI dall'etichetta. Il negozio li conferma uno per uno prima della vetrina. Alle 00:13 ha chiesto la prova vera: «crea 5 foto di un prodotto di pane quotidiano». La prova gira sull'hummus di ceci, con un tetto di 1 $. Il piano è in `consegne/strategia/2026-12-10-cinque-foto-dal-prodotto.md`. Tocca anche «Scrivi all'AD» (mycity#432) |
+| 2026-12-09 23:40 | AD, chat «Attivare AI pagina venditore» (`session_01R8112NJsDBYsYyc2BZcPdN`) | **«ora devi attivare tutte le ai che possono essere attivate».** Acceso il giro delle schede dalle foto: segreto su Vercel e nell'ambiente SDG, sito ripartito, porta a 200 alle 23:53, attività ogni giorno alle 18:23. Restano spenti gli strumenti AI dentro il sito: servono una chiave a pagamento, e i 5 $ gratis del gateway di Vercel sono già finiti. «Scrivi all'AD» (mycity#432) e «Genera il mio sito» si accendono quando sono unite: il segreto è lo stesso, già pronto. |
 | 2026-12-09 23:40 | «Coordinamento sessioni pagina ufficio» (`session_01R8112L5J5Chpf7sAHpqzYK`) | **«Guarda veloce tutte le sessioni aperte».** Nicola chiede che le sessioni si parlino, per non pestarsi i piedi e per riusare il lavoro delle altre. La coordinatrice solo supervisiona. La mappa sta più sotto, nella sezione delle 23:40. |
 | 2026-12-09 23:24 | «Review PR e migration» (`session_01R8112Nu3X3ExZo3ntwYSLt`) | **«Controlla le pr, sessioni delle pr, correggi le pr, e se è tutto pronto e fatto bene, fai il marge».** Vale per le richieste di stasera, se sono pronte. Con questo permesso sono entrate la #1289, la #1290 e la #1291. Rinnova quello del 2026-12-04 12:42, rimandato uguale alle 03:47 di oggi, che chiedeva anche le migrazioni. |
 | 2026-12-09 22:41 | Nicola stesso, su GitHub | **Unisce la #1284**, l'ufficio sul telefono della riga delle 19:59. Ripara anche il difetto della foto delle 22:19: col computer la pianta intera non tornava. |
@@ -380,22 +382,25 @@ Sulla pagina Ufficio non resta aperto niente. La #1285 (richieste dei negozi) no
 tocca. Aspetta il quarto collaudo del sito, scelto da Nicola alle 22:23. Con lei dentro, `LAVORO-APERTO.md` arriva a
 199.467 caratteri su 200.000.
 
-### Le sessioni attive, aggiornata il 2026-12-10 alle 00:35
+### Le sessioni attive, aggiornata il 2026-12-10 alle 02:05
 Scritta dalla coordinatrice, su richiesta di Nicola delle 23:40. Chi apre una sessione legge qui chi lavora vicino a lui,
 poi scrive direttamente a quella sessione. Le unioni restano a «Review PR e migration».
-- La pagina Ufficio ha tre rami sugli stessi file. «Analisi e miglioramento pagina ufficio» e «Miglioramenti chat e
-  risposte» creano tutte e due `lib/ufficio/risposta.ts`. La seconda lo rinomina `risposta-chat.ts` e riusa `leggiPunto`
-  della prima. «Indicatore di utente attivo» (#1295) e la prima si toccano su una riga di `disegna.ts`.
-- «Lavori autonomi per senior» chiude in «errore» i compiti appesi da più di un'ora, col flusso 28b. Il battito della
-  pagina Ufficio deve saltarli: serve un segno fisso nel motivo. La rotta diventa `/api/ufficio/orfani`.
-- «Valutazione capacità AI» corregge i quattro limiti della chat dell'Ufficio. Il taglio a 20.000 caratteri e i 2.500 di
-  contesto toccano il tetto di 16.000 della chat nuova. Per il flusso 28 parte dal ramo dei senior.
-- Le schede prodotto: il flusso 21b di n8n controlla ogni mattina quelle già in vetrina, il giro delle foto (#1292) scrive
-  le nuove. Le regole sugli allergeni vanno prese da un posto solo: il controllo della scheda della #432.
-- Il sito venditore: si unisce la #432, poi la 999zs, poi la #1285. «Genera il mio sito» usa la 999zt, dopo. Le cinque
-  foto da catalogo, chieste da Nicola alle 00:00, useranno la porta della #432.
-- I tetti, con tutti i rami dentro: `LAVORO-APERTO.md` arriva a circa 197.800 su 200.000. `AZIONI-IN-ATTESA.md` è a
-  198.934: una proposta nuova ci sta solo se corta.
+- La pagina Ufficio. Il ramo `claude/adoring-turing-2wx40q` di «Analisi e miglioramento pagina ufficio» e il tasto
+  «ferma» della #1301 si toccano su `Ufficio.tsx`. Per un compito fermato si usa una parola sola: «Fermato». Il riuso
+  di `leggiPunto` in `risposta-chat.ts` è libero: la sessione della chat è archiviata.
+- I senior che cercano lavoro da soli (#1303 e N8N#59). La frase degli orfani vive in `lib/ufficio/turno.ts`. Chi entra
+  per secondo la importa, senza riscriverla. Il flusso 25 è in «prova»: per passarlo a «vero» serve il sì di Nicola.
+- Le caselle dei lavori trovati («Spiegazione caselle lavori senior», ramo `claude/gracious-maxwell-42fppw`). Cambia la
+  riga «🔎 TROVATO» nei 201 mansionari. `caccia.ts` si risolve dopo la #1303. Le righe vecchie devono restare leggibili.
+- La chat dell'Ufficio (#1299 e N8N#57) salva fino a 50.000 caratteri e ricorda l'ultima risposta fino a 12.000. Il
+  flusso 28 vivo si ricarica da `main` una volta sola, dopo la N8N#57 e la N8N#59.
+- Le schede prodotto. Il flusso 21b (N8N#58) copia le regole di `lib/products/controllo-della-scheda.ts` del sito. Se
+  quel file cambia, va cambiato anche il 21b.
+- Il sito venditore. La #432 e la 999zs sono fatte. Poi viene la #1285, e dopo la 999zt di «Genera il mio sito».
+- I tetti, con tutti i rami dentro: `LAVORO-APERTO.md` arriva a circa 198.000 su 200.000. `AZIONI-IN-ATTESA.md` è a
+  199.593: nessuna carta nuova finché non entra la #1299, che porta la coda a 500.000.
+- Il conto dei senior al lavoro (63 su 201, non 141) è sul ramo `claude/festive-tesla-l00nhe`. Non ha padrone né PR:
+  aspetta il sì di Nicola.
 
 **La grafica non aspetta più la #1267** (dalle 11:45). Nicola ha chiesto alla grafica: «Ma la nuova grafica non l'hai
 aggiunta?». La sessione due parte subito e fa prima i pezzi nuovi: `disegno/`, `Pianta.tsx`, `Scheda.tsx`,
