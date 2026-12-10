@@ -1,55 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 01:10",
+  "aggiornato": "2026-12-10 01:00",
   "scansioni": [
-    {
-      "quando": "2026-10-30 21:57",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/workflows/ondata-snella.js": "8c619a7655f2"
-      }
-    },
-    {
-      "quando": "2026-10-30 21:57",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "AR-1030",
-        "AR-1031"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/censimento-macchina.mjs": "598af595ad16",
-        "cervello/git-github.mjs": "3bccc34cd21b",
-        "cervello/prova-rimessa.mjs": "f45d78e8025a"
-      }
-    },
-    {
-      "quando": "2026-10-31 01:20",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/api/cron/expire-stale-orders/route.ts": "765fefb1806f",
-        "app/api/orders/cod/route.ts": "9f3e2459d35d"
-      }
-    },
     {
       "quando": "2026-10-31 01:20",
       "casa": "marketplace",
@@ -7660,7 +7612,7 @@
       }
     },
     {
-      "quando": "2026-12-10 01:10",
+      "quando": "2026-12-10 00:32",
       "casa": "pannello",
       "dimensione": "robustezza-errori",
       "repo": "ad",
@@ -7670,8 +7622,62 @@
       "schede": [],
       "nota": "",
       "file": {
-        "pannello/src/components/ufficio/Ufficio.tsx": "d80f2f2a9023",
-        "pannello/src/lib/ufficio/posti-veri.ts": "e860ae7d25a4"
+        "pannello/src/components/ufficio/RispostaChat.tsx": "de3d23c59a86",
+        "pannello/src/components/ufficio/Ufficio.tsx": "aa074a0c1c37",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "c40bc8ef4dcb",
+        "pannello/src/lib/ufficio/compito.ts": "b279c51ef48c",
+        "pannello/src/lib/ufficio/risposta-chat.ts": "154499fac171"
+      }
+    },
+    {
+      "quando": "2026-12-10 00:56",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/RispostaChat.tsx": "de3d23c59a86",
+        "pannello/src/components/ufficio/Ufficio.tsx": "2c5634e701ae",
+        "pannello/src/lib/ufficio/compito.ts": "b279c51ef48c",
+        "pannello/src/lib/ufficio/risposta-chat.ts": "154499fac171"
+      }
+    },
+    {
+      "quando": "2026-12-10 00:59",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/RispostaChat.tsx": "de3d23c59a86",
+        "pannello/src/components/ufficio/Ufficio.tsx": "2c5634e701ae",
+        "pannello/src/lib/ufficio/compito.ts": "f63281e2c472",
+        "pannello/src/lib/ufficio/risposta-chat.ts": "8f5333207bcf"
+      }
+    },
+    {
+      "quando": "2026-12-10 01:00",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/RispostaChat.tsx": "de3d23c59a86",
+        "pannello/src/components/ufficio/Ufficio.tsx": "2c5634e701ae",
+        "pannello/src/lib/ufficio/compito.ts": "9154fc161c25",
+        "pannello/src/lib/ufficio/risposta-chat.ts": "8f5333207bcf"
       }
     }
   ]
