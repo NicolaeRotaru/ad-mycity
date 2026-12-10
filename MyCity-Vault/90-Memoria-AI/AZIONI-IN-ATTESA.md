@@ -144,13 +144,13 @@ Dettagli: `consegne/prova-di-vita/2026-12-06/rspp.md`.
 
 ### 🔴 #330 — Chiedi a un commercialista se MyCity può restare senza partita IVA fino a 5.000 euro · ⏳ accodata 2026-12-06 23:58 · @commercialista
 
-**Aggiornamento 2026-12-10 14:05:** otto senior hanno letto la notizia e hanno risposto. La tua scelta fra A e B sistema anche tre voci del registro che oggi si contraddicono: il pagamento in contanti dal secondo mese (`sdg.pagamento`), il listino che dice «per ora si paga in contanti» (`pricing.abbonamento`) e il 10% tolto dal bonifico o messo nella fattura del mese (`pricing.commissione`). Con la A restano come sono, dopo aver aperto la partita IVA. Con la B si sospendono finché non la apri. I pareri: finanza e contabilita consigliano la A prima del primo incasso vero; il commercialista consiglia la B adesso, che costa 0 euro, e la A prima del primo canone vero. Restano due domande: i 5.000 euro sono all'anno, al mese o in tutto? SDG ha una partita IVA sua?
+**Aggiornamento 2026-12-10 14:05:** otto senior hanno letto la notizia e hanno risposto. La tua scelta fra A e B sistema anche tre voci del registro che oggi si contraddicono. La prima è il pagamento in contanti dal secondo mese (`sdg.pagamento`). La seconda è il listino, che dice «per ora si paga in contanti» (`pricing.abbonamento`). La terza è il 10% tolto dal bonifico o messo nella fattura del mese (`pricing.commissione`). Con la A restano come sono, dopo aver aperto la partita IVA. Con la B si sospendono finché non la apri. Finanza e contabilita consigliano la A prima del primo incasso vero. Il commercialista consiglia la B adesso, che costa 0 euro, e la A prima del primo canone vero. Restano due domande. I 5.000 euro sono all'anno, al mese o in tutto? SDG ha una partita IVA sua?
 
 **In parole semplici.** Il 10/12 hai detto due cose. Caffè di Piacenza era una prova: MyCity non incassa ancora niente. E la partita IVA la apri solo quando il fatturato arriva a 5.000 euro. Contabilita e il commercialista della squadra dicono che quella soglia vale per il lavoro occasionale, non per un'impresa come MyCity.
 
 **Cosa cambia per te.** Sai prima del primo incasso vero se puoi aspettare o se devi aprirla. Esempio: l'ordine di Pane Quotidiano del 1/12 vale 18 euro; se viene consegnato, MyCity trattiene il 10%: 1,80 euro, o 1,50 se 3 dei 18 euro sono la consegna. In tutti e due i casi è già un incasso.
 
-**Cosa devi fare tu.** Scegli fra due strade: A, apri la partita IVA prima del primo incasso vero; B, nessun incasso vero finché non la apri. Poi porta a un commercialista abilitato la domanda qui sotto.
+**Cosa devi fare tu.** Decidi fra A e B. Con la A apri la partita IVA prima del primo incasso vero. Con la B aspetti ad aprirla, e intanto i soldi veri restano fermi. Poi porta a un commercialista abilitato la domanda qui sotto.
 
 **Cosa non ho verificato.** Il parere viene da due senior, non da un professionista. Sanzioni e contributi del 2026 vengono da siti specializzati, non dalla Gazzetta Ufficiale.
 
@@ -227,7 +227,7 @@ Esempio: la titolare di una merceria arriva dal link della sua associazione e le
 **Cosa non ho verificato.** Se nei Termini la frase ha un peso legale diverso. Va chiesto al legale prima di cambiarla lì.
 
 Cosa cambia: la frase del prezzo dice «gratis, senza canone» su tutte le pagine dei negozi, invece di lasciar intendere un canone dopo il primo incasso.
-Se va bene: il reparto tecnico cambia la frase in un ramo del sito; i Termini aspettano il parere del legale; il 10% torna nella frase solo con la strada A.
+Se va bene: il reparto tecnico cambia la frase in un ramo del sito. I Termini aspettano il parere del legale. Il 10% torna nella frase solo con la strada A.
 
 Dettagli: la frase viene da `fraseCanone` in `app/seller/earnings/commissione.ts`, nel ramo con l'abbonamento spento. La usano `FRASE_PREZZO_NEGOZI` e `CANONE_NEGOZI`. Compare su home, `/sell`, FAQ, aiuto, area venditori, Termini e `/entra`. Il fatto è `pricing.mycity_gratuita` nel registro. L'ha trovata il collaudo del 4/12 sulla pagina `/entra`.
 
@@ -1330,7 +1330,7 @@ Contenuto: referto `consegne/design/2026-10-29-esperienza-cliente-vs-migliori.md
 
 ### 🟡 #188 — Dimmi dove vive il comando che ogni giorno mi chiede di controllare i negozi in calo · ⏳ accodata 2026-09-01 11:22
 
-**Aggiornamento 2026-12-10 14:05:** i clienti veri sono Pane Quotidiano e SDG; gli altri venditori sono prove e il controllo li esclude. Nel quaderno di account-negozi il compito giornaliero non compare più dal 1/9: se confermi che non arriva più, la card si archivia.
+**Aggiornamento 2026-12-10 14:05:** il controllo dei negozi in calo ora guarda due soli negozi, Pane Quotidiano e SDG. Tutti gli altri venditori erano prove. Nel quaderno di account-negozi il compito giornaliero non compare più dal 1/9: se confermi che non arriva più, la card si archivia.
 
 **In parole semplici.** Ogni giorno arriva un compito — "PLAYBOOK anti-churn negozi" — che mi chiede di
 cercare negozi con ordini in calo e preparare telefonate di richiamo. L'ho eseguito 23 volte da inizio
@@ -2356,7 +2356,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Contenuto:** il collegamento Vercel di Claude è il tuo account, ma l'app collegata legge i progetti e non può crearne (errore 403 su «crea progetto» e su «crea pubblicazione»). Due strade, ne basta una:
   1. **La chiave (consigliata):** su vercel.com/account/tokens crea un token con scadenza 7 giorni. Poi aggiungilo nelle impostazioni dell'ambiente cloud, alla voce «Network secrets», per l'host `api.vercel.com`. Da lì faccio tutto io.
   2. **A mano:** vercel.com/new → importa il repository `SDG` → Deploy; poi Settings → Git → ramo di produzione `ccr-3e25a9cc-8rdzdt`. Per il Caffè: importa `ad-mycity` con cartella principale `consegne/clienti/caffe-di-piacenza/sito`, dopo aver unito la PR della memoria.
-- **Aggiornamento 2026-12-10 14:05 (account-servizi):** Caffè di Piacenza era una prova di Nicola (`clienti.reali`). Prima di pubblicare il suo sito va rivisto con siti-clienti: non c'è un titolare vero che confermi orari e menu. La parte di SDG resta valida.
+- **Aggiornamento 2026-12-10 14:05 (account-servizi):** Caffè di Piacenza era una prova di Nicola, come dice il fatto `clienti.reali`. Prima di pubblicare il suo sito, va rivisto con siti-clienti. Non c'è un titolare vero che confermi orari e menu. La parte di SDG resta valida.
 - **Cosa cambia:** il sito del Caffè di Piacenza diventa visibile a un indirizzo suo e compare, dal vivo, nella voce «Sito web» del suo pannello MyCity. Il sito SDG va online coi prezzi nuovi.
 - **Se va bene:** il titolare del Caffè vede il suo sito in anteprima e conferma orari e menu; poi tolgo la scritta «Anteprima» e lo apro a Google.
 
