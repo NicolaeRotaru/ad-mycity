@@ -1,89 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 12:38",
+  "aggiornato": "2026-12-10 14:19",
   "scansioni": [
-    {
-      "quando": "2026-10-31 09:56",
-      "casa": "marketplace",
-      "dimensione": "dati-analytics",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "lib/analytics/posthog.tsx": "b5cae6b1dbd3"
-      }
-    },
-    {
-      "quando": "2026-10-31 09:57",
-      "casa": "marketplace",
-      "dimensione": "deploy-sre",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 5,
-      "schede": [
-        "Anche la prova mensile di ripristino della copia fallisce senza avvisare nessuno",
-        "Il ritorno indietro non sa a quale rilascio punta davvero il dominio dopo un ritorno indietro precedente",
-        "Dopo un ritorno indietro, al rilascio dopo si può tornare di nuovo al rilascio rotto già scartato, e non a quello che usano i clienti",
-        "La copia notturna che resta appesa fino al limite dei 30 minuti viene annullata e non suona l'allarme",
-        "Se la copia notturna supera i 30 minuti e il lavoro viene fermato, l'allarme probabilmente non parte"
-      ],
-      "nota": "",
-      "file": {
-        ".github/workflows/backup-db.yml": "0c54ac1c57ec",
-        ".github/workflows/deploy-dopo-ci.yml": "4c0260b610fe",
-        "scripts/prova-di-fumo.mjs": "307a82586b5a"
-      }
-    },
-    {
-      "quando": "2026-10-31 09:57",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 6,
-      "schede": [
-        "La lettura degli amministratori nel sorvegliante non guarda l'errore: se fallisce, la campanella salta in silenzio",
-        "Se fallisce la scrittura dell'attesa email dopo un invio riuscito, l'email riparte ogni 15 minuti senza nessun log",
-        "Il conteggio dei promemoria «inviati» include carrelli segnati senza nessuna email",
-        "Il tentativo fallito di Resend viene scritto senza controllare se la scrittura è riuscita",
-        "La lista dei carrelli da avvisare ne prende 100 senza un ordine: con molti candidati alcuni restano indietro",
-        "Se l'email d'allarme parte ma la campanella non si scrive, la campanella non si ritenta per 6 ore, anche se il registro dice il contrario"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/cron/abandoned-carts/route.ts": "a66d3a859879",
-        "app/api/cron/operational-alerts/route.ts": "a9bdf1183d79",
-        "app/api/cron/send-emails/route.ts": "51e85ba0df44",
-        "app/api/health/ready/route.ts": "c91650a0b904",
-        "app/api/orders/cod/route.ts": "be2a01085e4a",
-        "app/api/seller/subscription/checkout/route.ts": "302ddffc95a4",
-        "app/api/seller/subscription/portal/route.ts": "8c739ea5c7f3",
-        "app/api/sponsored/checkout/route.ts": "9afa37d9c407"
-      }
-    },
-    {
-      "quando": "2026-10-31 09:57",
-      "casa": "marketplace",
-      "dimensione": "rls-database",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "La vista nomi_pubblici non ha una prova su un database vero, solo su un database finto"
-      ],
-      "nota": "",
-      "file": {
-        "migrations/164_i_nomi_pubblici_dopo_la_161.sql": "2fdd987ee486",
-        "migrations/165_la_coda_email_ha_un_eta_massima.sql": "6689beaae693",
-        "migrations/166_il_promemoria_del_carrello_si_prende_una_volta.sql": "20ee6376733c"
-      }
-    },
     {
       "quando": "2026-10-31 09:57",
       "casa": "marketplace",
@@ -7649,6 +7567,71 @@
       "nota": "",
       "file": {
         "migrations/999zt_il_sito_dal_pulsante_del_negozio.sql": "f268ddacdfb9"
+      }
+    },
+    {
+      "quando": "2026-12-10 14:19",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/account/export/route.ts": "8e09dff5edec",
+        "app/api/cron/siti-dei-clienti/route.ts": "529ef75bf8d6",
+        "app/api/seller/sito-generato/route.ts": "ba6cf0726235"
+      }
+    },
+    {
+      "quando": "2026-12-10 14:19",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/seller/servizi/[servizio]/page.tsx": "9675070a1d6f",
+        "components/seller/GeneraIlSito.tsx": "bb92b4ddc4cf"
+      }
+    },
+    {
+      "quando": "2026-12-10 14:19",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/agenti/n8n.ts": "a7d260161a82",
+        "lib/agenzia/bozze-in-attesa.ts": "d04c7d18850e",
+        "lib/agenzia/sito-dal-pulsante-pagina.ts": "876a172cb817",
+        "lib/agenzia/sito-dal-pulsante.ts": "d7e01b9bd983",
+        "lib/agenzia/sito-dell-ordine-ad.ts": "11c030183714",
+        "lib/agenzia/sito-finito/leggi.ts": "c5561a13bb49",
+        "lib/database.types.ts": "435ee340ff46"
+      }
+    },
+    {
+      "quando": "2026-12-10 14:19",
+      "casa": "marketplace",
+      "dimensione": "rls-database",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "migrations/999zt_il_sito_dal_pulsante_del_negozio.sql": "1338fc0d2f16"
       }
     }
   ]

@@ -375,12 +375,12 @@
   "fonti_non_lette": [],
   "sintesi": "Il problema più grave trovato oggi era una chiave del database leggibile da chiunque, e Nicola l'ha già spenta. Dei difetti nuovi nessuno è bloccante, ma il rimborso di un ordine in contanti va ancora fatto a mano, fuori dal sito.",
   "meta": {
-    "findings": 4173,
+    "findings": 4174,
     "bloccanti": 37,
-    "gravi": 774,
+    "gravi": 775,
     "minori": 3362,
     "agenti": null,
-    "aggiornato": "2026-12-10 02:16"
+    "aggiornato": "2026-12-10 14:23"
   },
   "confronto_precedente": {
     "data": "2026-12-03",
@@ -117557,6 +117557,24 @@
       "stato": "aperto",
       "trovato_il": "2026-12-10 02:16",
       "trovato_da": "collaudo indipendente del pulsante «Genera il mio sito» (lente tecnica, agente tech), sessione AD del 9-10/12 notte"
+    },
+    {
+      "dimensione": "api-backend",
+      "reparto": "API e backend",
+      "severita": "grave",
+      "titolo": "Negli ordini dei servizi, se il database rifiuta il sito o l’analisi pronti, il pezzo resta «in preparazione» per sempre (aperto)",
+      "file": "lib/agenzia/pezzi-dell-ordine.ts",
+      "descrizione": "Quando l’AD ha finito (stato «pronta»), il pezzo dell’ordine prova a salvarsi come «pronto». Se il salvataggio fallisce, la funzione scrive un avviso e restituisce il pezzo com’era (pezzi-dell-ordine.ts, il blocco «if (error) … return o»). Al giro dopo l’AD risulta ancora «pronta», il salvataggio fallisce di nuovo, e il controllo dei 45 minuti non si raggiunge mai, perché sta in un ramo che si prova solo quando l’AD non ha ancora finito. Le due cause note del rifiuto (una emoji tagliata a metà, un carattere NUL) le toglie già sitoDallaRisposta dal 10/12, ma la rete sotto manca: con una causa nuova l’ordine resta fermo senza errore e senza poterlo richiedere. È lo stesso difetto trovato e riparato il 10/12 sul pulsante «Genera il mio sito».",
+      "impatto": "Un ordine pagato può restare «in preparazione» per sempre: il cliente non riceve il pezzo e il pezzo non va in errore, quindi non si può nemmeno richiedere.",
+      "fix": "Se il salvataggio di «pronto» fallisce e sono passati più di 45 minuti da aggiornato_il, chiudere il pezzo in errore («non sono riuscito a salvare il lavoro dell’AD») con lo stesso filtro su lavoro e stato. La prova va scritta come quella del pulsante: un database finto che rifiuta il salvataggio, l’orologio spostato di 46 minuti, e il pezzo deve finire in errore.",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova automatica va scritta insieme alla riparazione: oggi non esiste."
+      },
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-10 14:23",
+      "trovato_da": "costruttore del pulsante «Genera il mio sito» (backend-dev), quinto giro, sessione AD del 10/12"
     }
   ],
   "sync_scan": {
