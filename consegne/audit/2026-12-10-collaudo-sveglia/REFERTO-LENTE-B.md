@@ -1,11 +1,30 @@
 # Collaudo lente B: «nasce rotto?», la sveglia dei senior
 
 Collaudati: AD `397d72173` (con main unito) e N8N `55d9a6f`, gli stessi commit del ramo pubblicato `claude/happy-mccarthy-1pc0ak`.
-Collaudatore: QA, che non ha costruito il pezzo. Data: 2026-12-10, dalle 17:05 alle 17:55 circa (orologio della macchina).
+Collaudatore: QA, che non ha costruito il pezzo. Data: 2026-12-10, dalle 18:05 alle 18:45 circa, ora di Piacenza (l'orologio della macchina segna un'ora in meno).
 
 ## Verdetto
 
 **BOCCIATO.** Il codice regge: con la sveglia spenta il 21 e il 28 fanno esattamente quello che facevano prima, e il build passa. La bocciatura viene dalle istruzioni di montaggio. Il piano chiede di ricaricare il flusso 21, oggi in vero. Fatto con il comando scritto nel LEGGIMI, il 21 torna in prova e smette di mandare su Telegram gli avvisi degli ordini fermi. Si ripara con due righe di documentazione.
+
+## In parole semplici
+Questo è il referto di chi ha provato a rompere la sveglia dei senior montandola sul serio.
+Il codice regge: con la sveglia spenta, la sentinella e il flusso dei compiti fanno quello che facevano prima.
+Il guaio stava nelle istruzioni. Chi ricaricava la sentinella come scritto la rimetteva in prova, e gli avvisi degli ordini fermi si spegnevano.
+Un esempio: i 5 ordini di Pane Quotidiano fermi da giorni non sarebbero più arrivati su Telegram.
+
+## Cosa cambia per te
+Niente, finché non si accende. I difetti trovati qui sono stati riparati la sera stessa; il ricollaudo ha il suo referto in questa cartella.
+
+## Cosa devi fare
+Niente: questo referto serve ai costruttori e al ricollaudo.
+
+## Cosa non ho verificato
+Il collaudatore non ha chiamato n8n vero né il Pannello vero. L'elenco completo è nell'ultima sezione.
+
+---
+
+## Dettagli tecnici
 
 ## Il montaggio
 

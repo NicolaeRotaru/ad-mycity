@@ -8,9 +8,24 @@ perche: «voglio che siano proprio tutti i senior che da soli si accendono, si s
 # La sveglia dei senior — il contratto
 
 ## In parole semplici
-Un guardiano gratis guarda per tutti i 201 senior. Quando trova un lavoro di un senior che si può fare adesso,
-apre un compito «sveglia» nell'Ufficio e il senior si alza. Nessun senior resta acceso ad aspettare: si spendono
-token solo quando c'è un lavoro vero. Tutto nasce **spento e in prova**.
+Questo è il contratto della sveglia dei senior: dice cosa deve fare ogni pezzo, e le prove lo controllano.
+Un guardiano gratis, su n8n, guarda per tutti i 201 senior. Quando trova un lavoro di un senior che si può fare adesso, apre un compito «sveglia» nell'Ufficio del Pannello. Il senior allora lavora.
+Un esempio vero: un ordine di Pane Quotidiano è fermo da due ore. La sentinella dei dati lo vede, e la sveglia chiama operations. Operations prepara la telefonata al negozio.
+Nessun senior resta acceso ad aspettare: i token si spendono solo quando c'è un lavoro vero. Tutto nasce spento e in prova.
+
+## Cosa cambia per te
+Finché è in prova, niente: il Pannello dice solo chi sveglierebbe.
+Accesa davvero, al massimo 7 sveglie in 24 ore, circa 175 mila token l'una. Nessun messaggio parte verso negozi o clienti senza il tuo sì.
+
+## Cosa devi fare
+Unire le due richieste e firmare la card #338 per accenderla, prima in prova e poi davvero.
+
+## Cosa non ho verificato
+Niente è stato provato su n8n vero né sul Pannello vero, solo con prove e dati finti. Il costo per sveglia è una stima.
+
+---
+
+## Dettagli tecnici
 
 ## Chi chiama chi
 ```
