@@ -34,8 +34,9 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
 I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare adesso: un ordine fermo, un lavoro trovato, una promessa scaduta. Oggi è tutto costruito e spento. Si accende in due tempi.
-- «ok 338 prova»: unisci le due richieste, io carico il flusso nuovo su n8n in prova. Per qualche giorno il Pannello dice solo chi sveglierebbe, senza spendere niente.
-- «ok 338 vero»: la sveglia apre davvero i compiti. Al massimo 7 sveglie in 24 ore, circa 175 mila token l'una: 1,2 milioni nel giorno peggiore.
+- «ok 338 prova» si può già: unisci le due richieste, io carico il flusso nuovo su n8n in prova. Per qualche giorno il Pannello dice solo chi sveglierebbe. Non parte nessun compito e non si spende niente.
+- «ok 338 vero» non ancora. Il ricollaudo ha trovato un modo in cui la sveglia si ricaricherebbe da sola: un senior registra un lavoro durante la sveglia, e dopo l'unione viene risvegliato per quello. Prima va riparato.
+- Accesa davvero: al massimo 7 sveglie in 24 ore, circa 175 mila token l'una, cioè 1,2 milioni nel giorno peggiore.
 
 Cosa cambia: un ordine di Pane Quotidiano fermo da due ore sveglia operations, che prepara la telefonata al negozio senza aspettare il turno del lunedì.
 Se va bene: dopo una settimana di prova guardiamo chi avrebbe svegliato e perché, e decidiamo se passare al vero e se allargare il gruppo oltre i 5.

@@ -1,22 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 13:14",
+  "aggiornato": "2026-12-10 19:58",
   "scansioni": [
-    {
-      "quando": "2026-10-31 15:08",
-      "casa": "marketplace",
-      "dimensione": "rls-database",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "migrations/171_i_documenti_d_identita_scadono.sql": "eea152fe9458",
-        "migrations/183_il_registro_non_copia_i_nomi_legali.sql": "7772a4144c69"
-      }
-    },
     {
       "quando": "2026-10-31 15:08",
       "casa": "marketplace",
@@ -7557,6 +7542,20 @@
       "file": {
         "pannello/src/components/ufficio/Ufficio.tsx": "f2bf551e590f",
         "pannello/src/lib/ufficio/chat.ts": "9b777c76d347"
+      }
+    },
+    {
+      "quando": "2026-12-10 19:58",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/sveglie-senior.mjs": "3d84c850c4a4"
       }
     }
   ]
