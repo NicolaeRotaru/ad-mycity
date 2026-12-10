@@ -27,8 +27,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { costruisciSede, PHI, type Sede, type SquadraIn } from "@/lib/ufficio/sede";
 import { osservazioni, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
 import { chiSaFare, type ProfiloSenior } from "@/lib/ufficio/abilita";
-import { CHAT_LUNGA, chiSeNeOccupa, elencoChat, etichettaChat, GRUPPI_CHAT } from "@/lib/ufficio/chat";
-import { chatDelCompito, compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, rispostaOltreEsito, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
+import { compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, rispostaOltreEsito, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
 import { siPuoFermare } from "@/lib/ufficio/ferma";
 import { postiVeri } from "@/lib/ufficio/posti-veri";
 import { datiPianta, profiliDa, type Lettera, type StanzaSquadra } from "@/lib/ufficio/dal-vivo";
@@ -37,7 +36,8 @@ import Scheda, { giornoBreve, quando } from "./Scheda";
 import { compitoCaccia, rispostaPer, type LavoroTrovato } from "@/lib/ufficio/caccia";
 import { CasellaLavoriTrovati, TrovatiDelSenior, useLavoriTrovati } from "./CasellaLavoriTrovati";
 import { ScrivaniaSenior } from "./ScrivaniaSenior";
-import RispostaChat from "./RispostaChat";
+import ChatSquadra from "./ChatSquadra";
+import { nomeDi, STATO_COMPITO } from "./parole";
 import { useStrato } from "@/lib/useStrato";
 import { chiAlPosto, COL, contaStanza, DOVE_POSTO, impostaDati, inAttesa, luce, MACCHINA, MACCHINA_TESTO, NOME_ST, oraPiacenza, statoDi, statoMacchina } from "./disegno/base";
 
@@ -63,14 +63,6 @@ type Invio =
   | { stato: "ok"; richiesta: string; chi: string; via: "ad" | "coda" | "incerto" }
   | { stato: "errore"; messaggio: string };
 
-const STATO_COMPITO: Record<string, { parola: string; colore: string }> = {
-  in_attesa: { parola: "In coda", colore: "#f0b04f" },
-  in_corso: { parola: "Ci sta lavorando", colore: "#3cc0b0" },
-  fatto: { parola: "Fatto", colore: "#6cc17a" },
-  errore: { parola: "Errore", colore: "#ef6b7d" },
-  annullato: { parola: "Fermato", colore: "#9a9aa6" },
-};
-const nomeDi = (n: string) => (n === "AD" ? "AD" : n === "nicola" ? "Nicola" : n);
 const LETTERE: Lettera[] = ["L", "A", "C", "E", "S", "D", "M"];
 
 /** Le scene del menu «Prova»: chi si muove e dove. Tutte portano la scritta «Prova» e non mandano niente. */
@@ -97,10 +89,8 @@ const CSS = `
 .uf-tasto{height:40px;padding:0 13px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#f3ebe0;background:rgba(255,236,214,0.04);border:1px solid rgba(255,236,214,0.1)}
 .uf-striscia{scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}.uf-striscia::-webkit-scrollbar{display:none}.uf-striscia>button{scroll-snap-align:center}.uf-striscia>button[aria-pressed="true"]{background:#f3ebe0!important;color:#1a1410;border-color:#f3ebe0}.uf-striscia>button[aria-pressed="true"] .uf-conto{color:#5f574f}
 @media (max-width:899px){.uf-root{height:auto!important;min-height:0!important}.uf-stage{flex:none!important;height:62vh!important;min-height:377px!important}.uf-col{max-width:none!important;min-width:0!important;flex:none!important}.uf-sez{flex:none!important}.uf-dock{display:none!important}}
-.uf-chat-lista{flex:1 1 0;min-height:144px}
-@media (max-width:899px){.uf-chat-lista{flex:none;max-height:61vh}}
-.uf-grande .uf-chat-lista{flex:1 1 0!important;max-height:none!important}
-.uf-bolla{font-size:14px;line-height:1.55}.uf-grande .uf-bolla{font-size:15px;line-height:1.6}
+.uf-pannello-grande{padding:13px 21px 13px}
+@media (max-width:899px){.uf-grande{inset:0!important;border-radius:0!important;border:0!important}.uf-pannello-grande{padding:8px 8px max(8px,env(safe-area-inset-bottom))}}
 `;
 
 export default function Ufficio() {
@@ -152,13 +142,18 @@ export default function Ufficio() {
     }
   }, []);
 
+  const etagCompiti = useRef<string | null>(null);
   const caricaCompiti = useCallback(async () => {
     try {
-      const r = await fetch("/api/ufficio/compito", { cache: "no-store" });
+      const r = await fetch("/api/ufficio/compito", { cache: "no-store", headers: etagCompiti.current ? { "If-None-Match": etagCompiti.current } : undefined });
+      // Niente di nuovo (dal 10/12/2026 c'è l'impronta): la lista resta com'è e la pagina non ridisegna niente.
+      if (r.status === 304) return;
       // Login scaduto: lo dice già la riga in alto. La lista resta com'era.
       if (r.status === 401) return;
       const j = await r.json();
-      setCompiti(r.ok && Array.isArray(j?.compiti) ? j.compiti : null);
+      const ok = r.ok && Array.isArray(j?.compiti);
+      etagCompiti.current = ok ? r.headers.get("ETag") : null;
+      setCompiti(ok ? j.compiti : null);
     } catch {
       setCompiti(null);
     }
@@ -756,104 +751,35 @@ export default function Ufficio() {
       </div>
     );
 
-  // ── la chat «Chiedi alla squadra» (più conversazioni, archivio, ultimi scambi) ────────────────
-  const [chat, setChat] = useState("");
-  const chatOra = useRef(chat);
-  chatOra.current = chat;
-  const [sceltoChat, setSceltoChat] = useState<string | null>(null);
-  const [invioChat, setInvioChat] = useState<{ stato: "fermo" | "invio" | "ok" | "errore"; messaggio?: string }>({ stato: "fermo" });
-  const [chatAttiva, setChatAttiva] = useState<string | null>(null);
-  const [archiviate, setArchiviate] = useState<string[]>([]);
-  const [vediArchiviate, setVediArchiviate] = useState(false);
+  // ── la chat «Chiedi alla squadra»: sta in ChatSquadra (10/12/2026), qui solo quello che tocca la pagina ──────
+  // Sul telefono la chat apre a tutto schermo e chiuderla riporta al punto: nella colonna stretta, con la pagina che
+  // scorre sotto, si leggeva male (Nicola, 10/12/2026: «faccio fatica a leggere, a spostarmi»).
+  const [telefono, setTelefono] = useState(false);
   useEffect(() => {
-    try {
-      setChatAttiva(localStorage.getItem("ufficio.chat") || null);
-      const a = JSON.parse(localStorage.getItem("ufficio.chat.archiviate") || "[]");
-      if (Array.isArray(a)) setArchiviate(a.filter((x) => typeof x === "string"));
-    } catch {
-      /* niente memoria locale: si parte da una chat nuova */
-    }
+    const mq = window.matchMedia("(max-width: 899px)");
+    const segui = () => setTelefono(mq.matches);
+    segui();
+    mq.addEventListener("change", segui);
+    return () => mq.removeEventListener("change", segui);
   }, []);
-  const apriChat = (id: string | null) => {
-    setChatAttiva(id);
-    setSceltoChat(null);
-    setInvioChat({ stato: "fermo" });
-    try {
-      if (id) localStorage.setItem("ufficio.chat", id);
-      else localStorage.removeItem("ufficio.chat");
-    } catch {
-      /* resta solo per questa visita */
-    }
-  };
-  const archivia = (id: string, si: boolean) => {
-    const nuove = si ? [...new Set([...archiviate, id])] : archiviate.filter((x) => x !== id);
-    setArchiviate(nuove);
-    try {
-      localStorage.setItem("ufficio.chat.archiviate", JSON.stringify(nuove));
-    } catch {
-      /* resta solo per questa visita */
-    }
-    if (si) apriChat(null);
-  };
-  // Quando arriva un messaggio nuovo, o una risposta, la chat si ferma all'INIZIO dell'ultimo scambio: prima si
-  // ancorava in fondo, e di una risposta lunga si vedeva la coda («Chi ci ha lavorato») invece del punto.
-  const listaChatRef = useRef<HTMLOListElement>(null);
-  const ultimoChat = useMemo(() => {
-    const m = compiti && chatAttiva ? compiti.find((c) => chatDelCompito(c) === chatAttiva) : undefined;
-    return m ? `${chatAttiva}|${m.id}|${m.stato}` : "";
-  }, [compiti, chatAttiva]);
-  // Dove sta leggendo Nicola: il messaggio in cima alla vista e quanto ci è dentro. Serve a non perdere il punto quando
-  // ingrandisce o riduce la chat (collaudo del 10/12/2026: prima ingrandire riportava all'ultimo scambio).
-  const letturaChat = useRef<{ id: string; dentro: number } | null>(null);
-  const ancoraChat = useRef(-1);
-  const segnaLettura = (lista: HTMLOListElement) => {
-    if (Math.abs(lista.scrollTop - ancoraChat.current) <= 1) return; // l'ha spostata il programma, non Nicola
-    const li = Array.from(lista.children).find((c) => (c as HTMLElement).offsetTop + (c as HTMLElement).offsetHeight > lista.scrollTop) as HTMLElement | undefined;
-    letturaChat.current = li?.dataset.id ? { id: li.dataset.id, dentro: (lista.scrollTop - li.offsetTop) / Math.max(1, li.offsetHeight) } : null;
-  };
   useEffect(() => {
-    const lista = listaChatRef.current;
-    letturaChat.current = null;
-    if (!lista) return;
-    let messo = -1;
-    const ancora = () => {
-      const ultimo = lista.querySelector<HTMLElement>("[data-ultimo]");
-      if (!ultimo) return;
-      lista.scrollTop = Math.max(0, ultimo.offsetTop - 8);
-      messo = ancoraChat.current = lista.scrollTop;
-    };
-    ancora();
-    // Il testo formattato si scarica la prima volta un attimo dopo, e cambia l'altezza dei messaggi sopra: si
-    // riallinea quando ha finito, ma solo se Nicola non ha già scorso la lista da solo.
-    const id = [222, 666, 1332].map((ms) =>
-      setTimeout(() => {
-        if (Math.abs(lista.scrollTop - messo) <= 1) ancora();
-      }, ms),
-    );
-    return () => id.forEach(clearTimeout);
-  }, [ultimoChat, tab]);
-  // Ingrandire o ridurre: la lista torna dove Nicola stava leggendo (o sull'ultimo scambio, se non aveva scorso). Sul
-  // telefono, dopo «Riduci», la pagina torna sulla chat: senza, restava sulla pianta (collaudo del 10/12/2026).
+    if (tab === "chat" && telefono) setChatGrande(true);
+  }, [tab, telefono]);
+  // Chiusa sul telefono (la X, o il gesto indietro): si torna al punto e la pagina torna sulla colonna. Senza, restava
+  // sulla pianta (collaudo del 10/12/2026).
   const eraGrande = useRef(false);
   useEffect(() => {
     if (eraGrande.current === chatGrande) return;
     eraGrande.current = chatGrande;
-    if (!chatGrande && window.matchMedia("(max-width: 899px)").matches) {
-      const torna = () => colonnaRef.current?.scrollIntoView({ block: "start" });
-      torna();
-      // Chiudendo, lo strato ritira la sua voce dalla cronologia (useStrato fa `history.back()` un giro dopo) e il
-      // browser rimette la pagina dov'era all'apertura: senza questo secondo passo «Riduci» tornava a metà pianta.
-      const dopo = () => requestAnimationFrame(torna);
-      window.addEventListener("popstate", dopo, { once: true });
-      setTimeout(() => window.removeEventListener("popstate", dopo), 1000);
-    }
-    const lista = listaChatRef.current;
-    if (!lista) return;
-    const l = letturaChat.current;
-    const li = l ? (Array.from(lista.children).find((c) => (c as HTMLElement).dataset.id === l.id) as HTMLElement | undefined) : undefined;
-    const giu = li && l ? li.offsetTop + l.dentro * li.offsetHeight : (lista.querySelector<HTMLElement>("[data-ultimo]")?.offsetTop ?? 8) - 8;
-    lista.scrollTop = Math.max(0, giu);
-    ancoraChat.current = lista.scrollTop;
+    if (chatGrande || !window.matchMedia("(max-width: 899px)").matches) return;
+    setTab((t) => (t === "chat" ? "punto" : t));
+    const torna = () => colonnaRef.current?.scrollIntoView({ block: "start" });
+    torna();
+    // Chiudendo, lo strato ritira la sua voce dalla cronologia (useStrato fa `history.back()` un giro dopo) e il
+    // browser rimette la pagina dov'era all'apertura: senza questo secondo passo tornava a metà pianta.
+    const dopo = () => requestAnimationFrame(torna);
+    window.addEventListener("popstate", dopo, { once: true });
+    setTimeout(() => window.removeEventListener("popstate", dopo), 1000);
   }, [chatGrande]);
   // La chat ingrandita copre la pagina: quello che sta sotto non si raggiunge col tasto Tab né col dito (collaudo del
   // 10/12/2026: il Tab usciva dalla chat dopo 4 passi). Lo sfondo resta toccabile: chiude.
@@ -869,41 +795,13 @@ export default function Ufficio() {
         }
     return () => spenti.forEach((f) => f.removeAttribute("inert"));
   }, [chatGrande]);
-  const sceltaChat = useMemo(() => chiSeNeOccupa(chat, profili, sceltoChat, titoliStanze, chatAttiva !== null), [chat, profili, sceltoChat, titoliStanze, chatAttiva]);
-  const chiedi = async () => {
-    const testo = chat.trim();
-    const chi = sceltaChat?.nome;
-    if (!chi || inVolo.current.has("__chat")) return;
-    const idChat = chatAttiva ?? crypto.randomUUID();
-    inVolo.current.add("__chat");
-    setInvioChat({ stato: "invio" });
-    try {
-      const r = await fetch("/api/ufficio/compito", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ senior: chi, testo, chat: idChat }) });
-      const j = await r.json().catch(() => null);
-      if (!r.ok || !j?.ok) {
-        setInvioChat({ stato: "errore", messaggio: r.status === 401 ? "Il login è scaduto: ricarica la pagina e rimetti la password." : j?.error || `Il Pannello ha risposto ${r.status}: la richiesta non è partita.` });
-        return;
-      }
-      if (!chatAttiva) apriChat(idChat);
-      setInvioChat({
-        stato: "ok",
-        messaggio:
-          j.via === "ad"
-            ? `${nomeDi(chi)} si è messo al lavoro: la risposta arriva qui sopra.`
-            : j.via === "incerto"
-              ? "Non so se n8n l'ha ricevuta: se fra qualche minuto è ancora in attesa, riprova."
-              : `${nomeDi(chi)} l'ha in coda: parte quando i compiti hanno una strada accesa.`,
-      });
-      setChat((v) => (v.trim() === testo ? "" : v));
-      setSceltoChat(null);
-      caricaCompiti();
-      carica();
-    } catch {
-      setInvioChat({ stato: "errore", messaggio: "Non ho raggiunto il Pannello: la richiesta non è partita. Riprova." });
-    } finally {
-      inVolo.current.delete("__chat");
-    }
-  };
+  const mettiCompito = useCallback((c: CompitoUfficio) => setCompiti((v) => (v ? [c, ...v.filter((x) => x.id !== c.id)] : [c])), []);
+  const ricaricaTutto = useCallback(() => {
+    caricaCompiti();
+    carica();
+  }, [caricaCompiti, carica]);
+  const stanzaDi = useCallback((nome: string) => info.get(nome)?.stanza, [info]);
+  const chiudiChat = useCallback(() => setChatGrande(false), []);
 
   // ── la casella cerca / chiedi / affida ────────────────────────────────────────────────────────
   type Voce = { testa: string; titolo: string; sub: string; ic: string; c: string; tag: string; fai: () => void };
@@ -1238,164 +1136,23 @@ export default function Ufficio() {
     <p className="m-0 text-[14px] leading-[1.55] text-[#d9cfc2]">Tocca un senior sulla pianta, o cercalo nella casella in alto: qui compare la sua scheda, con cosa sa fare e la casella per dargli un compito.</p>
   );
 
-  const chatVista = (() => {
-    const tutte = elencoChat(compiti ?? []);
-    // La chat aperta resta nell'elenco anche se è archiviata e le archiviate sono nascoste: senza la sua riga il menu
-    // diceva «Nuova chat» sopra i messaggi di un'altra chat (collaudo del 10/12/2026).
-    const visibili = tutte.filter((c) => vediArchiviate || !archiviate.includes(c.id) || c.id === chatAttiva);
-    const quante = tutte.filter((c) => archiviate.includes(c.id)).length;
-    const messaggi = compiti && chatAttiva ? compiti.filter((c) => chatDelCompito(c) === chatAttiva) : [];
-    return (
-      <section aria-label="Chiedi alla squadra" className={`flex h-full min-h-0 flex-col gap-[13px] ${chatGrande ? "mx-auto w-full max-w-[820px]" : ""}`}>
-        <div className="flex items-start gap-[13px]">
-          <p className="m-0 flex-1 text-[13px] leading-[1.5] text-[#b5a998]">Scrivi cosa ti serve: lo prende il senior che lo sa fare, e la risposta torna qui. In una chat la squadra ricorda gli ultimi scambi.</p>
-          <button
-            type="button"
-            aria-pressed={chatGrande}
-            onClick={() => setChatGrande((v) => !v)}
-            title={chatGrande ? "Torna alla colonna (Esc)" : "La chat copre la pagina"}
-            className="uf-tasto uf-g h-[34px] flex-none"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              {chatGrande ? <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" /> : <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />}
-            </svg>
-            {chatGrande ? "Riduci" : "Ingrandisci"}
-          </button>
-        </div>
-        <div className="flex flex-wrap items-center gap-[8px] text-[13px]">
-          <select aria-label="Le tue chat" value={chatAttiva ?? ""} onChange={(ev) => apriChat(ev.target.value || null)} className="uf-campo min-w-0 max-w-full flex-1 !py-[8px]">
-            <option value="">Nuova chat</option>
-            {chatAttiva && !tutte.some((c) => c.id === chatAttiva) && <option value={chatAttiva}>Chat appena aperta</option>}
-            {/* Tre gruppi (Nicola, 10/12/2026): le sue chat in alto, e le cacce al lavoro col nome di chi caccia, non 42 righe uguali. */}
-            {GRUPPI_CHAT.map((g) => {
-              const delGruppo = visibili.filter((c) => c.genere === g.genere);
-              if (!delGruppo.length) return null;
-              return (
-                <optgroup key={g.genere} label={`${g.nome} (${delGruppo.length})`}>
-                  {delGruppo.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {archiviate.includes(c.id) ? "(archiviata) " : ""}
-                      {etichettaChat(c, quando, nomeDi)}
-                    </option>
-                  ))}
-                </optgroup>
-              );
-            })}
-          </select>
-          <button type="button" onClick={() => apriChat(null)} className="uf-tasto uf-g">
-            Nuova chat
-          </button>
-          {chatAttiva && tutte.some((c) => c.id === chatAttiva) && (
-            <button type="button" onClick={() => archivia(chatAttiva, !archiviate.includes(chatAttiva))} className="border-0 bg-transparent p-0 text-[#b5a998] underline">
-              {archiviate.includes(chatAttiva) ? "Riporta tra le chat" : "Archivia"}
-            </button>
-          )}
-          {quante > 0 && (
-            <button type="button" onClick={() => setVediArchiviate((v) => !v)} className="border-0 bg-transparent p-0 text-[#b5a998] underline">
-              {vediArchiviate ? "Nascondi le archiviate" : `Archiviate (${quante})`}
-            </button>
-          )}
-        </div>
-        {chatAttiva === null && <p className="m-0 text-[13px] text-[#9d9282]">Chat nuova: scrivi la prima domanda qui sotto.</p>}
-        {messaggi.length > 0 && (
-          // In ordine di tempo, dal più vecchio: l'ultimo scambio sta in fondo e la lista si ferma al suo inizio.
-          <ol ref={listaChatRef} onScroll={(ev) => segnaLettura(ev.currentTarget)} aria-live="polite" className="uf-chat-lista uf-scroll relative m-0 flex list-none flex-col gap-[21px] overflow-y-auto overscroll-contain p-0 pr-[5px]">
-            {messaggi
-              .slice(0, 40)
-              .reverse()
-              .map((c, i, tutti) => {
-                const st = STATO_COMPITO[c.stato] ?? { parola: c.stato, colore: "#9a9aa6" };
-                return (
-                  <li key={c.id} data-id={c.id} data-ultimo={i === tutti.length - 1 ? "" : undefined} className="uf-bolla flex flex-col gap-[8px]">
-                    <div className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-[16px_16px_4px_16px] bg-[#5b3326] px-[13px] py-[10px]">{c.testo}</div>
-                    <div className="w-full max-w-[96%] rounded-[16px_16px_16px_4px] px-[16px] py-[13px]" style={{ background: "rgba(255,236,214,0.07)" }}>
-                      <div className="mb-[8px] flex flex-wrap items-center gap-x-[8px] text-[12px]">
-                        <span className="font-bold">{c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)}</span>
-                        <span style={{ color: st.colore }}>· {st.parola}</span>
-                        <span className="text-[#9d9282]">{quando(c.creato)}</span>
-                        {tastoFerma(c, ({ errore, testo }) => {
-                          if (errore) return setInvioChat({ stato: "errore", messaggio: errore });
-                          // Il testo fermato torna nella casella, se è vuota: di solito si ferma per correggerlo e rimandarlo.
-                          // La casella si guarda com'è ADESSO (chatOra), non com'era quando il tasto è stato disegnato.
-                          const torna = Boolean(testo) && !chatOra.current.trim();
-                          if (torna) setChat((v) => (v.trim() ? v : testo));
-                          setInvioChat({
-                            stato: "ok",
-                            messaggio: `Fermato: la risposta di ${c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)} non arriverà qui.${torna ? " Il testo è tornato nella casella: correggilo e rimandalo." : ""}`,
-                          });
-                        })}
-                      </div>
-                      <div className="text-[#e6dccf]">
-                        <RispostaChat testo={c.risposta || c.esito || "Ci sta lavorando…"} />
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
-          </ol>
-        )}
-        {chatAttiva && messaggi.length >= CHAT_LUNGA && (
-          <p className="m-0 text-[13px] text-[#f0b04f]">Questa chat è lunga: ogni messaggio si porta dietro gli ultimi scambi e consuma di più. Per un argomento nuovo apri una chat nuova.</p>
-        )}
-        <form
-          className="flex flex-col gap-[8px]"
-          onSubmit={(ev) => {
-            ev.preventDefault();
-            chiedi();
-          }}
-        >
-          <textarea
-            aria-label="La tua richiesta alla squadra"
-            value={chat}
-            maxLength={MAX_TESTO}
-            rows={3}
-            placeholder="Chiedi alla squadra: lo prende chi lo sa fare"
-            className="uf-campo resize-y"
-            onChange={(ev) => {
-              setChat(ev.target.value);
-              if (invioChat.stato !== "invio") setInvioChat({ stato: "fermo" });
-            }}
-            onKeyDown={(ev) => {
-              if (ev.key === "Enter" && !ev.shiftKey && !ev.nativeEvent.isComposing) {
-                ev.preventDefault();
-                chiedi();
-              }
-              if (ev.key === "Escape") {
-                ev.stopPropagation(); // chi scrive non perde il senior scelto né la pianta
-                setChatGrande(false); // ma la chat ingrandita si chiude, come dice il suo tasto (collaudo del 10/12)
-              }
-            }}
-          />
-          {sceltaChat && (
-            <div className="text-[12px] text-[#b5a998]">
-              Se ne occupa <strong className="text-[#f3ebe0]">{nomeDi(sceltaChat.nome)}</strong>
-              {info.get(sceltaChat.nome)?.stanza ? ` (${info.get(sceltaChat.nome)?.stanza})` : ""}: «{sceltaChat.perche}»
-              {(sceltaChat.altri.length > 0 || sceltaChat.nome !== "AD") && (
-                <span className="ml-[5px]">
-                  Oppure:
-                  {[...sceltaChat.altri.map((a) => a.nome), ...(sceltaChat.nome !== "AD" ? ["AD"] : [])].map((n) => (
-                    <button key={n} type="button" className="ml-[5px] border-0 bg-transparent p-0 text-[#e9a084] underline" onClick={() => setSceltoChat(n)}>
-                      {nomeDi(n)}
-                    </button>
-                  ))}
-                </span>
-              )}
-            </div>
-          )}
-          <div className="flex flex-wrap items-center gap-[8px]">
-            <button type="submit" disabled={!sceltaChat || invioChat.stato === "invio"} className="uf-bott uf-p">
-              {invioChat.stato === "invio" ? "Lo mando…" : "Manda"}
-            </button>
-            {invioChat.messaggio && (
-              <span role="status" className={invioChat.stato === "errore" ? "text-[13px] text-[#ef6b7d]" : "text-[13px] text-[#6cc17a]"}>
-                {invioChat.messaggio}
-              </span>
-            )}
-          </div>
-        </form>
-      </section>
-    );
-  })();
+  const chatVista = (
+    <ChatSquadra
+      compiti={compiti}
+      profili={profili}
+      titoliStanze={titoliStanze}
+      stanzaDi={stanzaDi}
+      grande={chatGrande}
+      setGrande={setChatGrande}
+      telefono={telefono}
+      chiudi={chiudiChat}
+      ricaricaCompiti={caricaCompiti}
+      ricaricaTutto={ricaricaTutto}
+      metti={mettiCompito}
+      tastoFerma={tastoFerma}
+      colonnaRef={colonnaRef}
+    />
+  );
 
   // ── la pagina ─────────────────────────────────────────────────────────────────────────────────
   const tasti: [id: "punto" | "scheda" | "chat", label: string][] = [
@@ -1692,14 +1449,17 @@ export default function Ufficio() {
             boxShadow: "0 21px 55px rgba(0,0,0,0.35)",
           }}
         >
-          <div role="tablist" className="mx-[13px] mt-[13px] flex flex-none gap-[3px] rounded-[13px] p-[3px]" style={{ background: "rgba(0,0,0,0.25)" }}>
-            {tasti.map(([id, label]) => (
-              <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className="h-[34px] flex-1 rounded-[10px] border-0 text-[13px] font-semibold" style={{ background: tab === id ? "#3a302a" : "transparent", color: tab === id ? "#fff6ea" : "#b5a998" }}>
-                {label}
-              </button>
-            ))}
-          </div>
-          <div role="tabpanel" className={`uf-scroll min-h-0 flex-1 overflow-auto px-[21px] pb-[21px] pt-[16px] ${tab === "chat" ? "flex flex-col" : ""}`}>
+          {/* Con la chat ingrandita le schede spariscono: tutto lo spazio va ai messaggi (10/12/2026). */}
+          {!chatGrande && (
+            <div role="tablist" className="mx-[13px] mt-[13px] flex flex-none gap-[3px] rounded-[13px] p-[3px]" style={{ background: "rgba(0,0,0,0.25)" }}>
+              {tasti.map(([id, label]) => (
+                <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className="h-[34px] flex-1 rounded-[10px] border-0 text-[13px] font-semibold" style={{ background: tab === id ? "#3a302a" : "transparent", color: tab === id ? "#fff6ea" : "#b5a998" }}>
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+          <div role="tabpanel" className={`uf-scroll min-h-0 flex-1 overflow-auto ${chatGrande ? "uf-pannello-grande" : "px-[21px] pb-[21px] pt-[16px]"} ${tab === "chat" ? "flex flex-col" : ""}`}>
             {tab === "punto" ? ilPunto : tab === "scheda" ? scheda : chatVista}
           </div>
         </aside>
