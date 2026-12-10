@@ -366,6 +366,7 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 
 ## 3 · La macchina
 
+- **La chat dell'ufficio si ingrandisce e si legge meglio.** Chiesto il 2026-12-09 alle 23:44, consegnato il 2026-12-10 alle 00:20 in ad-mycity#1296. Tocca a te: l'unione.
 - **Le caselle dei lavori trovati hanno il tasto «Rispondi».** Chiesto il 2026-12-09 alle 23:21. ad-mycity#1291 unita il 2026-12-10 alle 00:00, Pannello in produzione alle 00:01. Da archiviare.
 - **Nella pianta, la voce scelta in «Il punto» fa risaltare i suoi: manca la tua unione.** L'hai chiesto il 2026-12-09 alle 23:55. L'ho consegnato il 2026-12-10 alle 00:05 in una richiesta di unione. Chi è della voce scelta ha il segnalino nel suo colore. Il resto della pianta si scurisce. Tocca a te: provarla e unire.
 - **Nella pianta dell'ufficio chi lavora ha un segnalino: è nel Pannello.** L'hai chiesto il 2026-12-09 alle 22:49. È stato unito il 2026-12-09 alle 23:33, e il Pannello è uscito subito dopo. Sopra la testa di chi lavora c'è una goccia color acqua. Toccarla apre la scheda.
