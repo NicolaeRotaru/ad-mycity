@@ -1,7 +1,7 @@
 ---
 tipo: archivio-lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-10 01:18
+aggiornato: 2026-12-10 02:54
 ---
 
 # 🗄️ Archivio — le voci chiuse del lavoro aperto
@@ -100,3 +100,11 @@ Qui vanno sei lavori chiusi della sezione sulla macchina: la pagina viva era qua
 - **Il Pannello non ha più la chat del Worker.** L'hai chiesto il 2026-12-09 alle 03:20 e l'ho consegnato alle 04:35. Sono spariti la voce del menù, il bottone in basso a destra e la finestra a schermo intero: mandavano lavori al server spento. Restano la chat dentro le caselle, l'area Lavori e l'Ufficio. Il collaudo su computer e telefono è verde. È entrato nel ramo principale il 2026-12-09 alle 05:24. Resta un difetto vecchio e minore: se il Pannello si apre su un'area diversa dalla Home, il primo tasto indietro non fa niente (AR-1438).
 
 - **Ogni senior dice il suo modello, e il manuale che tutti rileggono pesa la metà** (5/11, su tua firma: «consumare il meno possibile, fare il lavoro migliore e corretto»). 47 senior sul modello grande, 73 sul piccolo; prima giravano tutti sul grande. `CLAUDE.md` è sceso da 30.415 a circa 16.800 byte: le parti solo dell'AD stanno in `cervello/MANUALE-AD.md`, che i prompt del server ora nominano. Il guardiano del registro agenti diventa rosso se un senior perde il modello. Collaudo indipendente fatto: 3 difetti medi trovati e chiusi nello stesso lavoro. Nella richiesta NicolaeRotaru/ad-mycity#930, da unire.
+
+## Spostata il 2026-12-10 alle 02:36
+
+- **Nella chat dell'Ufficio c'è il tasto «Ferma» per un messaggio già mandato.** Consegnato il 2026-12-10 alle 01:06 in ad-mycity#1301, unito il 2026-12-10 alle 02:34 (commit 8d718d4). Il messaggio fermato resta nella chat con la scritta «Fermato», e una risposta che arriva dopo non compare. Resta aperta una scelta tua, non urgente: fermare anche il lavoro già partito sull'abbonamento Max, cambiando i flussi n8n 28 e 90b.
+
+## Spostata il 2026-12-10 alle 02:54
+
+- **Le caselle dei lavori trovati si spiegano da sole.** Chiesto il 2026-12-10 verso le 00:55, consegnato alle 02:08 in ad-mycity#1306, unito il 2026-12-10 alle 02:52 (commit 3ebc80f). Ogni casella dice cosa propone il senior, cosa ha visto, cosa cambia se si fa, il colore detto in parole e cosa succede se la affidi; le fonti e i percorsi dei file scendono in una riga a parte. Il collaudo indipendente aveva trovato 13 difetti, 3 gravi, tutti corretti prima dell'unione. Resta aperta la parte dei mansionari, che aspetta la tua firma (voce nel lavoro aperto).
