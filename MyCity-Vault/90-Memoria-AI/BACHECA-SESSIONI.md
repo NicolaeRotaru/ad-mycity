@@ -380,16 +380,22 @@ Sulla pagina Ufficio non resta aperto niente. La #1285 (richieste dei negozi) no
 tocca. Aspetta il quarto collaudo del sito, scelto da Nicola alle 22:23. Con lei dentro, `LAVORO-APERTO.md` arriva a
 199.467 caratteri su 200.000.
 
-### Le sessioni attive, dal 2026-12-09 alle 23:40
-Scritta dalla coordinatrice, su richiesta di Nicola delle 23:40. A ogni sessione ha mandato chi lavora vicino a lei e cosa
-può riusare. Le unioni restano a «Review PR e migration».
-- La pagina Ufficio: il tasto «Rispondi» sulle caselle è entrato alle 00:00 (#1291). «Analisi e miglioramento pagina
-  ufficio» entra per seconda e si adatta.
-- Il sito venditore: la migrazione 999zs è della #432, le richieste dei negozi. Il pulsante «Genera il mio sito» usa la
-  999zt, da applicare dopo. L'ordine delle unioni è la #432, poi la 999zs, poi la #1285.
-- La chat dell'Ufficio: «Valutazione capacità AI» ha trovato quattro limiti del canale. Le correzioni aspettano la firma
-  di Nicola.
-- Il tetto: la #1290 ha archiviato quattro voci finite. Alle 00:05 `LAVORO-APERTO.md` è a 197.477 su 200.000.
+### Le sessioni attive, aggiornata il 2026-12-10 alle 00:35
+Scritta dalla coordinatrice, su richiesta di Nicola delle 23:40. Chi apre una sessione legge qui chi lavora vicino a lui,
+poi scrive direttamente a quella sessione. Le unioni restano a «Review PR e migration».
+- La pagina Ufficio ha tre rami sugli stessi file. «Analisi e miglioramento pagina ufficio» e «Miglioramenti chat e
+  risposte» creano tutte e due `lib/ufficio/risposta.ts`. La seconda lo rinomina `risposta-chat.ts` e riusa `leggiPunto`
+  della prima. «Indicatore di utente attivo» (#1295) e la prima si toccano su una riga di `disegna.ts`.
+- «Lavori autonomi per senior» chiude in «errore» i compiti appesi da più di un'ora, col flusso 28b. Il battito della
+  pagina Ufficio deve saltarli: serve un segno fisso nel motivo. La rotta diventa `/api/ufficio/orfani`.
+- «Valutazione capacità AI» corregge i quattro limiti della chat dell'Ufficio. Il taglio a 20.000 caratteri e i 2.500 di
+  contesto toccano il tetto di 16.000 della chat nuova. Per il flusso 28 parte dal ramo dei senior.
+- Le schede prodotto: il flusso 21b di n8n controlla ogni mattina quelle già in vetrina, il giro delle foto (#1292) scrive
+  le nuove. Le regole sugli allergeni vanno prese da un posto solo: il controllo della scheda della #432.
+- Il sito venditore: si unisce la #432, poi la 999zs, poi la #1285. «Genera il mio sito» usa la 999zt, dopo. Le cinque
+  foto da catalogo, chieste da Nicola alle 00:00, useranno la porta della #432.
+- I tetti, con tutti i rami dentro: `LAVORO-APERTO.md` arriva a circa 197.800 su 200.000. `AZIONI-IN-ATTESA.md` è a
+  198.934: una proposta nuova ci sta solo se corta.
 
 **La grafica non aspetta più la #1267** (dalle 11:45). Nicola ha chiesto alla grafica: «Ma la nuova grafica non l'hai
 aggiunta?». La sessione due parte subito e fa prima i pezzi nuovi: `disegno/`, `Pianta.tsx`, `Scheda.tsx`,
