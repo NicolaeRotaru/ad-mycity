@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-10 02:36
+aggiornato: 2026-12-10 02:54
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -371,8 +371,7 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 
 ## 3 · La macchina
 
-- **Le caselle dei lavori trovati si spiegano da sole: manca la tua unione.** L'hai chiesto il 2026-12-10 verso le 00:55. L'ho consegnato alle 02:08 in ad-mycity#1306, dopo un collaudo indipendente: 13 difetti trovati e corretti. Alle 02:11 l'ho divisa: nella #1306 restano solo le caselle. Tocca a te: guardare le foto e unire. Dopo l'unione della #1303 allineo io il ramo.
-- **I 201 senior non sanno ancora scrivere «Cosa cambia»: aspetta la tua firma (aperto 2026-12-10 02:11).** Sono due righe nel mansionario di ogni senior, scritte da `cervello/carta-caccia.mjs --scrivi`. Non me le avevi chieste: le ho tolte dalla #1306, e stanno nel commit d316f76 di quella richiesta. Tocca a te: dire sì o no. Al sì, appena la #1306 è unita, apro la richiesta a parte. Finché non c'è, le caselle mostrano «Cosa cambia» solo per i lavori trovati nei dati del sito e nei passaggi fra colleghi.
+- **I 201 senior non sanno ancora scrivere «Cosa cambia»: aspetta la tua firma (aperto 2026-12-10 02:11).** Sono due righe nel mansionario di ogni senior, scritte da `cervello/carta-caccia.mjs --scrivi`. Non me le avevi chieste: le ho tolte dalla #1306, e stanno nel suo commit d316f76. La #1306 è unita dal 2026-12-10 alle 02:52, quindi al tuo sì apro subito la richiesta a parte. Tocca a te: dire sì o no. Finché non c'è, le caselle mostrano «Cosa cambia» per i lavori trovati nei dati del sito, nei passaggi fra colleghi e nelle righe del turno del lunedì, che ora ricevono l'esempio giusto.
 - **65 senior nuovi: col capo del personale la squadra è a 201.** Il capo del personale è entrato in main alle 05:01. La #1264 è entrata in main alle 05:13. Tocca a te: la firma sulla riga di CLAUDE.md che dice ancora «anteprima su WhatsApp».
 - **Due soglie dei controlli sono scese con la chat del Worker: manca il tuo sì.** Togliere la chat ha tolto anche i casi che quelle soglie contavano. «Errore ingoiato» è passata da 55 a 48, «esito di scrittura buttato» da 8 a 5. Sono già in vigore dal 2026-12-09 05:24. Tocca a te: dire sì, oppure chiedere di rialzarle. Dettagli: `cervello/malattie.json`, ad-mycity#1272.
 - **La routine «Chiedi all'AD» gira ancora con Sonnet (visto il 2026-12-09 16:38).** La #1255 chiedeva di controllare che fosse Opus. Il modello si cambia solo dalla pagina della routine: la scelta tocca a te. Dettagli: `trig_01BwYC2cBXdf2TeiKuQw3zis`.
