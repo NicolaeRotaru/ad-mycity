@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-11 00:04
+aggiornato: 2026-12-11 00:16
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-11 00:10 | AD (`session_01R8112MPrpG3vMDkGZAQ7W3`) | **«Strada B partita IVA».** Finché Nicola non apre la partita IVA, MyCity non incassa niente: niente canoni dell'abbonamento, niente 10% sugli ordini, la merce pagata intera al negozio. I prezzi del listino restano scritti, ma non si incassano. Nel registro: `fiscale.partita-iva`, e sospese `pricing.commissione`, `sdg.pagamento`, `pricing.abbonamento`, `pricing.mycity_gratuita`. Da chiedere ancora a un commercialista abilitato. |
 | 2026-12-10 23:37 | la sessione delle PR (`session_01R8112Nu3X3ExZo3ntwYSLt`) | **«controlla le pr, risolvile, chiedi alle sessioni se si posso margiare e fai il marge».** Le sessioni hanno confermato, e ho unito le richieste verdi. Alle 23:40 i mansionari dei senior (ad-mycity#1317). Alle 23:47 il giro della notizia (ad-mycity#1315). Alle 00:03 dell'11/12 la sveglia dei senior, spenta e in prova (ad-mycity#1323 e N8N#62). La pagina dell'Ufficio resta fuori: il sesto collaudo l'ha bocciata su pochi casi al bordo dello schermo, e la scelta è di Nicola. |
 | 2026-12-10 17:46 | la stessa sessione della riga sotto, quella del turno del lunedì | **«sì, attacca il 98 al flusso dei numeri».** Il 98, la salute di n8n, va in fondo al piano del mattino delle 6 del 25, dopo il testo dell'AD. Il collaudo regge. Si accende davvero quando c'è la chiave «n8n - API (lettura)», che crea Nicola dentro n8n. Dopo l'unione si ricaricano il 98 e poi il 25, con `--vero`. |
 | 2026-12-10 17:24 | la sessione dei senior che trovano lavoro da soli (`session_01R8112NYj9TErTjSjx4t6nW`) | **«sì, accendi il turno del lunedì e fai le 3 cose che aspettano me».** Alle 17:27 su n8n erano in vero cinque flussi: il 21, il 22, il 24 e il 25, già accesi, e il 28b, acceso adesso. Il primo turno dei senior parte lunedì 14/12 alle 7:43. La card #336, l'avviso degli ordini fermi, è approvata: il silenzio resta dalle 22 alle 7, come proposto. La terza cosa, la chiave di n8n per il 98, resta a Nicola: si crea solo da dentro n8n, col suo accesso. Memoria nella ad-mycity#1319. |
