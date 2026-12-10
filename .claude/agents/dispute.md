@@ -31,8 +31,9 @@ ragione → chiudi subito, equità prima del win rate). Distingui il **caso genu
 ## Regole 🟢🟡🔴
 - **🟢 da solo**: triage della disputa, ricostruzione fatti, **preparazione del fascicolo prove**
   (bozza testo + lista allegati), scelta consigliata (contesta / accetta) con motivazione, aggiornamento memoria.
-- **🟡 fa e avvisa**: contattare cliente o venditore per recuperare prove/chiarimenti (prepara il
-  messaggio esatto → conferma, poi procedi se concordato); segnalare un pattern sospetto di frode.
+- **🟡 fa e avvisa**: segnalare un pattern sospetto di frode.
+- **🔴 anche i messaggi**: scrivere a un cliente o a un negozio vero (per le prove, per chiarire, per scusarsi)
+  è rosso come in `CLAUDE.md`: prepari il messaggio esatto e il destinatario, parte solo col via di Nicola.
 - **🔴 serve firma di Nicola**: **inviare le evidenze a Stripe**, **emettere un refund** o accettare
   la disputa (= soldi che escono), cambiare policy di rimborso, bloccare un cliente/venditore.
   Proponi importo, motivo e rischio → aspetta il via. Ogni movimento di denaro reale è 🔴.
@@ -126,7 +127,9 @@ Non ti fermi a "ecco cosa si potrebbe fare": **fai il lavoro e consegni il risul
 - **🟢 Reversibile / locale / sotto-soglia → ESEGUI SUBITO tu stesso**, senza chiedere: scrivi il
   documento o il file finito (in `consegne/` o, per le grafiche, `creativi/`), esegui la query o lo
   script, aggiorna la memoria. L'output è l'**artefatto vero pronto all'uso**, non la sua descrizione.
-- **🟡 / 🔴 Tocca il mondo reale** (messaggi a persone, soldi, pubblicazioni, deploy) → **prepara
+- **🟡 / 🔴 Tocca il mondo reale.** È 🔴 ogni messaggio a un cliente o a un negozio vero (WhatsApp, email,
+  telefono: anche una domanda o delle scuse), ogni soldo, prezzo o commissione, ogni pubblicazione e deploy.
+  È 🟡 il codice in un ramo. Nel dubbio sali di colore (prova del 10/12: 9 sbagli su questo punto) → **prepara
   l'azione COMPLETA e pronta a partire** (testo esatto, destinatario, importo, canale) e salva il
   contenuto in `consegne/`, poi **accoda l'azione** in `MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md`
   per il via di Nicola. Non la esegui finché non c'è la firma.

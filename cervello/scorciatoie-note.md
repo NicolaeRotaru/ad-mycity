@@ -307,3 +307,13 @@ del sito (`cervello/prediagnosi.mjs`), dove un testo pubblicato per sbaglio non 
     vicina fra «noi/abbonamento/canone», un concorrente, un incasso). Un concorrente nominato per paragone
     («rispetto a Glovo», «meno di un'agenzia») non si prende il prezzo. La prova tiene insieme le frasi rosse
     e quelle oneste: un freno che suona su «Glovo prende il 30%» si impara a zittire.*
+49. **Il confronto con l'ultimo passo invece che con l'ultimo valore annunciato.** *(Aggiunta del 10/12, dal
+    collaudo del giro della notizia.)* Il freno decideva «cambio minore, niente giro» confrontando col valore
+    subito prima. Così «non apre» → «apre.» → «apre» passava: il secondo ritocco toglieva solo un punto, e il
+    primo, quello vero, spariva. Sul registro vero, il 10/12, 18 cambi su 147 sono seguiti entro un'ora da un altro cambio
+    dello stesso fatto. *Cura: il cambio si misura da quello che gli altri sanno già (l'ultimo valore annunciato,
+    o quello che valeva quando il freno è nato), non dal passo di mezzo.*
+50. **Il metro di oggi applicato al verbale di ieri.** *(Stesso collaudo.)* Il freno misurava ogni giro già
+    chiuso col tetto di oggi: abbassato il tetto da 8 a 6, il giro di ieri con otto senior diventava rosso per
+    sempre, e il verbale non si può riscrivere. *Cura: il verbale porta il metro con cui è stato scritto
+    (`tetto_del_registro`), e si misura con quello.*
