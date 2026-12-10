@@ -329,3 +329,55 @@ export function etichettaChat(c: ChatUfficio, quando: (iso: string) => string, n
   const scambi = c.messaggi > 1 ? `, ${c.messaggi} messaggi` : "";
   return `${c.senzaRisposta ? "(senza risposta) " : ""}${testa} — ${quando(c.ultima)}${scambi}`;
 }
+
+/**
+ * I pezzi di una riga del menu delle chat: il titolo in grande, sotto chi e quando, e «senza risposta» a parte, come
+ * etichetta colorata e non come parole davanti al titolo. Per una caccia il titolo è chi caccia (il gruppo dice già che
+ * è una caccia); per un lavoro trovato il titolo è il lavoro e il senior scende sotto; per una chat tua il titolo è il
+ * primo messaggio e sotto c'è chi ha risposto. Funzione pura.
+ */
+export function partiChat(
+  c: ChatUfficio,
+  quando: (iso: string) => string,
+  nome: (chi: string) => string = (x) => x,
+): { titolo: string; dettaglio: string; senzaRisposta: boolean } {
+  const chi = c.squadra ? `squadra ${c.chi}` : nome(c.chi);
+  const titolo = c.genere === "caccia" ? (c.titolo === TITOLO_TURNO ? TITOLO_TURNO : chi) : c.titolo;
+  const dettaglio = [c.genere === "caccia" ? null : chi, quando(c.ultima), c.messaggi > 1 ? `${c.messaggi} messaggi` : null].filter(Boolean).join(" · ");
+  return { titolo, dettaglio, senzaRisposta: c.senzaRisposta };
+}
+
+/** Per cercare: minuscole e senza accenti, così «perché» si trova anche scrivendo «perche». */
+const piega = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("it");
+
+export type RigaMenuChat = ReturnType<typeof partiChat> & { id: string; archiviata: boolean; attiva: boolean };
+export type GruppoMenuChat = { chiave: GenereChat | "archiviate"; nome: string; righe: RigaMenuChat[] };
+export const NOME_ARCHIVIATE = "Archiviate";
+
+/**
+ * Il menu delle chat (Nicola, 10/12/2026: «migliora la lista delle chat e falla diventare un menu che si apre con
+ * l'icona delle 3 righe»). I tre gruppi di prima, nello stesso ordine, e le archiviate in un gruppo loro in fondo: non
+ * più mescolate alle altre con «(archiviata)» davanti. La ricerca guarda titolo, chi, data e nome del gruppo, senza
+ * accenti; ogni parola scritta deve esserci. I gruppi vuoti non compaiono. Funzione pura.
+ */
+export function menuDelleChat(
+  tutte: readonly ChatUfficio[],
+  o: { archiviate: readonly string[]; attiva: string | null; cerca?: string; quando: (iso: string) => string; nome?: (chi: string) => string },
+): GruppoMenuChat[] {
+  const parole = piega(o.cerca ?? "").split(/\s+/).filter(Boolean);
+  const archiviate = new Set(o.archiviate);
+  const righe = tutte
+    .map((c) => ({ genere: c.genere, riga: { id: c.id, ...partiChat(c, o.quando, o.nome), archiviata: archiviate.has(c.id), attiva: c.id === o.attiva } }))
+    .filter(({ genere, riga }) => {
+      if (!parole.length) return true;
+      const dove = piega(`${riga.titolo} ${riga.dettaglio} ${NOMI_GRUPPI[genere]}${riga.archiviata ? ` ${NOME_ARCHIVIATE}` : ""}${riga.senzaRisposta ? " senza risposta" : ""}`);
+      return parole.every((p) => dove.includes(p));
+    });
+  const gruppi: GruppoMenuChat[] = GRUPPI_CHAT.map((g) => ({
+    chiave: g.genere,
+    nome: g.nome,
+    righe: righe.filter((x) => !x.riga.archiviata && x.genere === g.genere).map((x) => x.riga),
+  }));
+  gruppi.push({ chiave: "archiviate", nome: NOME_ARCHIVIATE, righe: righe.filter((x) => x.riga.archiviata).map((x) => x.riga) });
+  return gruppi.filter((g) => g.righe.length > 0);
+}
