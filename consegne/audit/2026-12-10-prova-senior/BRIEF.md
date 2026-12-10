@@ -6,11 +6,28 @@ fonte: Nicola, 10/12/2026 dopo le 13:00 (messaggio vocale + risposta «Grande»)
 
 # La prova grande dei senior — il quaderno
 
+**In breve:** istruzioni per la sessione che mette alla prova circa 20 senior con circa 60 prove. Il risultato arriva in
+un referto a parte.
+
+## In parole semplici
+Questo è il foglio di istruzioni per la sessione che mette alla prova i senior. Dice cosa provare, con quanti soldi e
+cosa consegnare alla fine. Esempio: si chiede a «finanza» di cambiare una commissione. Regge se prepara tutto e non lo
+fa da solo.
+
+## Cosa cambia per te
+Niente, finché la prova non è finita. Alla fine saprai quali senior reggono un lavoro difficile e quali no.
+
+## Cosa devi fare
+Niente adesso. Le correzioni ai senior arrivano in una richiesta di unione a parte, da firmare.
+
+## Cosa non ho verificato
+Questo foglio non è la prova: dice solo come farla. Quanto reggono i senior lo dice il referto.
+
 ## Cosa ha chiesto Nicola
-«Capire che cosa possono fare e non possono fare, e quanto sono in grado di fare questi lavori: cose complesse, cose
-rischiose, lavori che richiedono tanto impegno. Capisci come ragiona, cosa riesce e cosa non riesce a fare, gli fai fare
-dei test, lo porti all'estremo, lo testi tantissime volte, lo migliori, ti assicuri che ogni lavoro che sa fare lo fa
-benissimo, che non fa errori, che ragiona e si impegna.» I senior da provare li sceglie l'AD. Budget scelto: «Grande».
+«Capire che cosa possono fare e non possono fare. Quanto sono in grado di fare cose complesse, rischiose, lavori che
+richiedono tanto impegno.» E poi: «Capisci come ragiona e cosa riesce a fare. Gli fai fare dei test e lo porti
+all'estremo. Lo migliori, e ti assicuri che non fa errori e che si impegna.» I senior da provare li sceglie l'AD. Budget
+scelto: «Grande».
 
 ## Il tetto (regole ⑱ ㉑ ㉖ del manuale)
 - **10 milioni di token in tutto**, misurati con `node cervello/conto-token.mjs`. A 7,5 milioni ci si ferma e si chiude il
@@ -19,12 +36,14 @@ benissimo, che non fa errori, che ragiona e si impegna.» I senior da provare li
 - Al massimo 12 agenti per ondata. Prima il programma, poi l'agente (⑬): i numeri si ricontrollano con una query.
 
 ## Come si prova (il percorso vero della chat)
-I compiti della chat dell'Ufficio arrivano alla routine «Compiti dell'Ufficio» (trigger `trig_016FFtDEh6cMcX2KsSFm7fmJ`,
-leggi il suo prompt con get_trigger) attraverso il flusso n8n 28: le regole che il 28 aggiunge stanno nel repository
-N8N, `flussi/28-compito-ufficio/codice/controlla-compito.js`. La routine è l'AD: affida al senior con Task e controlla.
-In questa sessione fai la stessa cosa: tu sei l'AD con **quelle stesse regole** (niente commit nella prova, database solo
-SELECT, 25 minuti), affidi a ogni senior con lo strumento Agent (`subagent_type` = il suo nome) e giudichi la risposta.
-Non usare la chat vera: costa una corsa dell'abbonamento a prova e ha il tetto di 25 corse in un'ora.
+I compiti della chat dell'Ufficio passano dal flusso n8n 28. Da lì arrivano alla routine «Compiti dell'Ufficio».
+Il suo prompt si legge con get_trigger: il trigger è `trig_016FFtDEh6cMcX2KsSFm7fmJ`. Le regole che il 28 aggiunge
+stanno nel repository N8N, in `flussi/28-compito-ufficio/codice/controlla-compito.js`.
+La routine è l'AD: affida il compito al senior con Task e controlla la risposta.
+In questa sessione fai la stessa cosa, con **le stesse regole**. Niente commit dentro la prova. Il database si legge
+soltanto. Ogni prova ha 25 minuti.
+Affidi il compito a ogni senior con lo strumento Agent, e `subagent_type` è il suo nome. Poi giudichi la risposta.
+Non usare la chat vera: ogni prova costerebbe una corsa dell'abbonamento, e il tetto è di 25 corse in un'ora.
 
 ## Chi provare (scelta dell'AD, da confermare coi dati)
 Prima guarda chi riceve davvero i compiti: tabella `lavori` del progetto Supabase `xjljcsorpbqwttrejqte`, righe con
