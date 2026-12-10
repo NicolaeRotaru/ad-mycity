@@ -103,6 +103,7 @@ export const SCAMBI_RICORDATI = 6;
  * Ora l'ultima risposta arrivata viaggia lunga (RISPOSTA_ULTIMA), le più vecchie corte (RISPOSTA_VECCHIA).
  * TETTO_RICORDO si misura in byte, come fa il flusso 28. Con la scrivania di un senior la chat ha lo spazio che
  * resta sotto TETTO_CONVERSAZIONE_BYTE (vedi corpoDelCompito).
+ * sorvegliante: ok soglia-allentata fino al 2027-01-09 — il lavoro è cresciuto davvero: piani da 41.000 caratteri, e 20.000 byte stanno sotto i 24.000 del flusso 28
  */
 export const TETTO_RICORDO = 20_000;
 export const RISPOSTA_ULTIMA = 12_000;

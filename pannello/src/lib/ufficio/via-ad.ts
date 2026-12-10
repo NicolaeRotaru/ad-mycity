@@ -34,6 +34,7 @@ export const ATTESA_INVIO_MS = 10_000;
  * (10 senior sulla prima pagina di Google) e ne sono arrivati 19.998, senza i punti 5 e 6 e senza gli avvisi.
  * Le istruzioni della routine chiedono una risposta sotto i 12.000 caratteri col lavoro intero in una PR:
  * questo tetto è la rete di sicurezza quando la routine sfora, non la misura normale.
+ * sorvegliante: ok soglia-allentata fino al 2027-01-09 — la risposta del 9/12 era di 41.826 caratteri e va salvata intera; la misura normale resta 12.000
  */
 export const MAX_RISPOSTA = 50_000;
 /** Gli avvisi dell'AD stanno in fondo e il taglio li perdeva per primi: hanno uno spazio loro, fino a un quarto del tetto. */
