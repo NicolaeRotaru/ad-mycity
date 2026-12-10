@@ -19,7 +19,7 @@
 
 import { registerHooks } from "node:module";
 import { randomUUID } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -422,9 +422,21 @@ test("se la coda non si legge gli orfani rispondono 503 e non scrivono", async (
 // Il marketplace non è collegato (nessuna MARKETPLACE_SUPABASE_*): la caccia lo dice «non letto».
 const CASA = join(mkdtempSync(join(tmpdir(), "sveglia-")), "casa");
 mkdirSync(join(CASA, "MyCity-Vault", "90-Memoria-AI"), { recursive: true });
-function casaFinta(registro = "") {
+function casaFinta(registro = "", giriNotizia = null) {
   writeFileSync(join(CASA, "MyCity-Vault", "90-Memoria-AI", "LAVORI-TROVATI.md"), registro);
+  const verbale = join(CASA, "MyCity-Vault", "90-Memoria-AI", "giri-della-notizia.json");
+  if (giriNotizia == null) rmSync(verbale, { force: true });
+  else writeFileSync(verbale, JSON.stringify(giriNotizia));
   process.chdir(CASA);
+}
+/** «AAAA-MM-GG HH:MM» all'ora di Piacenza, come lo scrive cervello/notizia.mjs. */
+function oraDiPiacenza(ms) {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date(ms))
+      .map((x) => [x.type, x.value]),
+  );
+  return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
 }
 const ROSSO_F1 = { id: "ordini-fermi", colore: "🔴", firma: "ordini-fermi:ordine-101", titolo: "1 ordine fermo da più di 3 ore" };
 
@@ -512,6 +524,22 @@ test("un lavoro rosso della caccia sveglia il suo senior una volta: col segno ne
   const due = await allaSveglia({ prova: false });
   assert.equal(due.j.niente, true, "il lavoro ora è affidato alla sveglia aperta: non si risveglia");
   assert.equal(righe.length, 1);
+});
+
+test("la giunta della notizia: un senior svegliato da una notizia un'ora fa non si risveglia per un giallo, per un rosso sì", async () => {
+  da_capo();
+  casaFinta("", { giri: [{ quando: oraDiPiacenza(Date.now() - 60 * MIN), svegliati: [{ senior: "operations" }] }] });
+  const giallo = await allaSveglia({ segnali: [{ id: "consegne-in-ritardo", colore: "🟡", firma: "consegne:1", titolo: "1 ordine oltre lo slot" }] });
+  assert.equal(giallo.j.scelti.length, 0);
+  assert.equal(giallo.j.scartati[0].motivo, "già svegliato da una notizia meno di 6 ore fa");
+  const rosso = await allaSveglia({ segnali: [ROSSO_F1] });
+  assert.deepEqual(rosso.j.scelti.map((x) => x.senior), ["operations"]);
+  // il verbale rotto non frena nessuno
+  casaFinta("", "{rotto");
+  writeFileSync(join(CASA, "MyCity-Vault", "90-Memoria-AI", "giri-della-notizia.json"), "{rotto");
+  const dopo = await allaSveglia({ segnali: [{ id: "consegne-in-ritardo", colore: "🟡", firma: "consegne:1", titolo: "1 ordine oltre lo slot" }] });
+  assert.notEqual(dopo.j.scartati[0]?.motivo, "già svegliato da una notizia meno di 6 ore fa");
+  assert.equal(scritture().length, 0, "tutto in prova");
 });
 
 test("se la coda non si legge la sveglia non parte: 503, nessuna riga, nessun invio", async () => {

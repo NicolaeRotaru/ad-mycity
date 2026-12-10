@@ -28,7 +28,9 @@ import {
   eSveglia,
   hashCorto,
   inizioFinestraSveglia,
+  istanteRoma,
   leggiChiavi,
+  leggiGiriNotizia,
   leggiRichiestaSveglia,
   leggiSeniorSveglia,
   preparaSveglia,
@@ -63,9 +65,9 @@ function segnali(...s: Segnalino[]) {
 
 type Giro = { scelti: Scelto[]; scartati: { chiave: string; senior?: string; motivo: string }[]; avvisi: string[]; richiesta: string | null; conti: ReturnType<typeof conti> };
 /** Un giro intero della sveglia, come lo fa la rotta: candidati, controlli, compito. */
-function giro(o: { segnali?: Segnalino[]; caccia?: Pick<Caccia, "lavori" | "fonti"> | null; righe?: RigaCoda[]; adesso: Date; gruppo?: readonly string[]; tetti?: Tetti }): Giro {
+function giro(o: { segnali?: Segnalino[]; caccia?: Pick<Caccia, "lavori" | "fonti"> | null; righe?: RigaCoda[]; adesso: Date; gruppo?: readonly string[]; tetti?: Tetti; notizia?: string }): Giro {
   const c = candidatiSveglia({ segnali: o.segnali ? segnali(...o.segnali) : [], caccia: o.caccia === undefined ? cacciaVuota() : o.caccia, registro: REGISTRO, adesso: o.adesso });
-  const s = scegliSveglie({ candidati: c.candidati, passate: sveglieNellaCoda(o.righe ?? []), adesso: o.adesso, gruppo: o.gruppo ?? PILOTA, tetti: o.tetti });
+  const s = scegliSveglie({ candidati: c.candidati, passate: sveglieNellaCoda(o.righe ?? []), adesso: o.adesso, gruppo: o.gruppo ?? PILOTA, tetti: o.tetti, notizie: leggiGiriNotizia(o.notizia) });
   return { scelti: s.scelti, scartati: [...c.scartati, ...s.scartati], avvisi: c.avvisi, richiesta: s.scelti.length ? preparaSveglia(s.scelti, o.adesso, REGISTRO) : null, conti: s.conti };
 }
 const motivoDi = (g: Giro, chiave: string) => g.scartati.find((x) => x.chiave === chiave)?.motivo;
@@ -155,6 +157,39 @@ test("3 · una firma nuova alle 11:00: stesso segnale meno di 2 ore fa; alle 12:
   // un altro segnale dello stesso senior non è «lo stesso segnale»
   const altro = giro({ segnali: [{ id: "consegne-in-ritardo", colore: "giallo", firma: "consegne:2" }], righe, adesso: roma("2026-12-10 11:00") });
   assert.equal(altro.scelti.length, 1);
+});
+
+test("3b · svegliato da una notizia meno di 6 ore fa: passa solo il rosso (giunta del 10/12 17:56)", () => {
+  // Il verbale come lo scrive cervello/notizia.mjs: l'ora è quella di Piacenza, non ISO. Contano solo gli «svegliati».
+  const verbale = JSON.stringify({
+    _cosa_e: "i giri della notizia",
+    giri: [
+      { quando: "2026-12-10 10:00", notizia: "n-1", svegliati: [{ senior: "operations", gruppo: "responsabile" }], mancati: [{ senior: "crm-lifecycle" }], da_chiedere_a_nicola: [{ senior: "customer-success" }] },
+    ],
+  });
+  assert.deepEqual(leggiGiriNotizia(verbale), [{ senior: "operations", ms: Date.parse("2026-12-10T09:00:00Z") }]);
+  const giallo = { id: "consegne-in-ritardo", colore: "giallo", firma: "c:n" };
+  const alle1559 = giro({ segnali: [giallo], notizia: verbale, adesso: roma("2026-12-10 15:59") });
+  assert.equal(motivoDi(alle1559, chiaveSegnale("consegne-in-ritardo", "c:n")), "già svegliato da una notizia meno di 6 ore fa");
+  assert.equal(giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F1 }], notizia: verbale, adesso: roma("2026-12-10 15:59") }).scelti.length, 1, "il rosso passa");
+  assert.equal(giro({ segnali: [giallo], notizia: verbale, adesso: roma("2026-12-10 16:01") }).scelti.length, 1, "dopo 6 ore il giallo passa");
+  // chi era fra i mancati o da chiedere a Nicola non è stato svegliato: niente freno
+  assert.equal(giro({ segnali: [{ id: "carrelli", colore: "giallo", firma: "k:n" }], notizia: verbale, adesso: roma("2026-12-10 11:00") }).scelti.length, 1);
+  // il file che non c'è, non si legge o non ha i giri non frena nessuno
+  for (const t of [null, "", "{rotto", "[]", JSON.stringify({ giri: "tanti" }), JSON.stringify({ altro: [] })]) {
+    assert.deepEqual(leggiGiriNotizia(t), [], String(t));
+    assert.equal(giro({ segnali: [giallo], notizia: t ?? undefined, adesso: roma("2026-12-10 11:00") }).scelti.length, 1);
+  }
+  // un giro con l'ora che non si legge frena: nel dubbio si sveglia di meno
+  const storto = JSON.stringify({ giri: [{ quando: "ieri sera", svegliati: [{ senior: "operations" }] }] });
+  assert.equal(motivoDi(giro({ segnali: [giallo], notizia: storto, adesso: roma("2026-12-10 11:00") }), chiaveSegnale("consegne-in-ritardo", "c:n")), "già svegliato da una notizia meno di 6 ore fa");
+  // l'ora di Piacenza, anche col cambio d'ora
+  assert.equal(new Date(istanteRoma("2026-12-10 14:01")).toISOString(), "2026-12-10T13:01:00.000Z");
+  assert.equal(new Date(istanteRoma("2026-07-10 14:01")).toISOString(), "2026-07-10T12:01:00.000Z");
+  assert.equal(new Date(istanteRoma("2026-10-25 01:30")).toISOString(), "2026-10-24T23:30:00.000Z");
+  assert.equal(new Date(istanteRoma("2026-10-25 12:00")).toISOString(), "2026-10-25T11:00:00.000Z");
+  assert.equal(new Date(istanteRoma("2026-03-29 12:00")).toISOString(), "2026-03-29T10:00:00.000Z");
+  assert.ok(Number.isNaN(istanteRoma("2026-12-10T13:01:00Z")), "un ISO non è un'ora di Piacenza: non si indovina");
 });
 
 test("4 · alle 23:10 il giallo resta in silenzio, il rosso sveglia; il silenzio va dalle 22:00 alle 6:59 di Piacenza", () => {

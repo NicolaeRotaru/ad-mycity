@@ -12,7 +12,8 @@ import { COME_LAVORA_AD, MARCA, REGOLE, quandoRoma } from "./compito";
  *      scadute. Ognuno deve avere la sua sveglia nel registro (lib/ufficio/sveglie.json, scritto da
  *      cervello/sveglie-senior.mjs);
  *   ② «si può fare adesso?»: otto controlli in fila, il primo che dice no scrive il motivo (gruppo di prova, stesso
- *      problema, stesso segnale, silenzio di notte, tetto dell'ora, tetto del giorno, tetto massimo, posti nel compito);
+ *      problema, stesso segnale, silenzio di notte, tetto dell'ora, tetto del giorno, tetto massimo, posti nel compito),
+ *      più la giunta 3b: chi è stato svegliato da una notizia meno di 6 ore fa si risveglia solo per un rosso;
  *   ③ il compito per l'AD: UN compito nella coda dell'ufficio, con un blocco per ogni senior svegliato.
  *
  * Un «risveglio» è un senior in un compito: costa circa 175 mila token. Per questo i tetti contano i senior, non i lavori.
@@ -33,6 +34,10 @@ export const PILOTA: readonly string[] = ["operations", "customer-success", "acc
 export const ORE_STESSA_CHIAVE = 24;
 /** Lo stesso segnale non sveglia due volte in 2 ore, anche se la firma è cambiata. */
 export const ORE_STESSO_SEGNALE = 2;
+/** Un senior svegliato da una notizia (cervello/notizia.mjs) non si risveglia per un giallo prima di 6 ore. */
+export const ORE_DOPO_NOTIZIA = 6;
+/** Il verbale dei giri della notizia, nel vault: chi è stato svegliato e quando (giunta del 10/12 17:56). */
+export const PERCORSO_GIRI_NOTIZIA = "90-Memoria-AI/giri-della-notizia.json";
 /** Il silenzio di notte, ora di Piacenza: dalle 22:00 alle 6:59 passa solo il rosso. */
 export const SILENZIO_DALLE = 22;
 export const SILENZIO_FINO_ALLE = 7;
@@ -213,6 +218,7 @@ export const MOTIVO = {
   fuoriGruppo: "fuori dal gruppo di prova",
   stessoProblema: "già svegliato per lo stesso problema",
   stessoSegnale: "stesso segnale meno di 2 ore fa",
+  notizia: "già svegliato da una notizia meno di 6 ore fa",
   notte: "silenzio di notte: passa solo il rosso",
   tettoOra: "tetto dell'ora",
   tettoGiorno: "tetto del giorno",
@@ -443,7 +449,53 @@ export function conti(passate: readonly SvegliaPassata[], adesso: Date): Conti {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// ④ «SI PUÒ FARE ADESSO?» — gli otto controlli
+// ③ bis I GIRI DELLA NOTIZIA (giunta del 10/12/2026 17:56, accordo con la sessione della notizia)
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** «2026-12-10 14:01», ora di Piacenza, come istante. NaN se non ha quella forma. */
+export function istanteRoma(s: string): number {
+  const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})$/.exec(String(s ?? "").trim());
+  if (!m) return NaN;
+  const comeUtc = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+  if (!Number.isFinite(comeUtc)) return NaN;
+  const prima = comeUtc - scartoRoma(comeUtc);
+  return comeUtc - scartoRoma(prima);
+}
+
+export type SvegliatoDaNotizia = { senior: string; ms: number };
+
+/**
+ * Chi hanno svegliato i giri della notizia (cervello/notizia.mjs scrive `{ giri: [{ quando, svegliati: [{ senior }] }] }`,
+ * con `quando` all'ora di Piacenza). Contano solo gli `svegliati`: non i mancati né quelli da chiedere a Nicola.
+ * Il file che non c'è, non si legge o non ha l'elenco dei giri non frena nessuno. Un giro con l'ora che non si legge
+ * invece frena: vale «adesso», come le righe della coda (nel dubbio si sveglia di meno).
+ */
+export function leggiGiriNotizia(testo: string | null | undefined): SvegliatoDaNotizia[] {
+  if (!testo) return [];
+  let j: unknown;
+  try {
+    j = JSON.parse(testo);
+  } catch {
+    return [];
+  }
+  const giri = j && typeof j === "object" && !Array.isArray(j) ? (j as { giri?: unknown }).giri : null;
+  if (!Array.isArray(giri)) return [];
+  const fuori: SvegliatoDaNotizia[] = [];
+  for (const g of giri) {
+    if (!g || typeof g !== "object") continue;
+    const { quando, svegliati } = g as { quando?: unknown; svegliati?: unknown };
+    if (!Array.isArray(svegliati)) continue;
+    const t = istanteRoma(typeof quando === "string" ? quando : "");
+    for (const x of svegliati) {
+      const senior = x && typeof x === "object" ? (x as { senior?: unknown }).senior : null;
+      if (typeof senior === "string" && senior.trim()) fuori.push({ senior: senior.trim(), ms: Number.isFinite(t) ? t : Number.POSITIVE_INFINITY });
+    }
+  }
+  return fuori;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ④ «SI PUÒ FARE ADESSO?» — gli otto controlli (e la giunta 3b della notizia)
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** L'ora di Piacenza (0-23) di un istante. */
@@ -521,6 +573,8 @@ export function scegliSveglie(input: {
   passate: readonly SvegliaPassata[];
   adesso: Date;
   gruppo: readonly string[];
+  /** I senior svegliati dai giri della notizia (`leggiGiriNotizia`): vuoto = nessun freno. */
+  notizie?: readonly SvegliatoDaNotizia[];
   tetti?: Tetti;
 }): { scelti: Scelto[]; scartati: Scartato[]; conti: Conti } {
   const { adesso } = input;
@@ -535,6 +589,7 @@ export function scegliSveglie(input: {
     if (t > ora - ORE_STESSA_CHIAVE * 3_600_000) for (const k of s.chiavi) chiaviGiorno.add(k);
     if (t > ora - ORE_STESSO_SEGNALE * 3_600_000) for (const k of s.chiavi) if (k.startsWith("s:")) segnaliRecenti.add(k.slice(0, k.lastIndexOf(":")));
   }
+  const daNotizia = new Set((input.notizie ?? []).filter((x) => (Number.isFinite(x.ms) ? x.ms : ora) > ora - ORE_DOPO_NOTIZIA * 3_600_000).map((x) => x.senior));
   const notte = diNotte(adesso);
   const ordinati = input.candidati
     .map((x, i) => ({ x, i }))
@@ -554,6 +609,8 @@ export function scegliSveglie(input: {
     else if (chiaviGiorno.has(k.chiave)) no(MOTIVO.stessoProblema);
     // 3 · lo stesso segnale meno di 2 ore fa, anche con una firma nuova
     else if (k.radice && segnaliRecenti.has(k.radice)) no(MOTIVO.stessoSegnale);
+    // 3b · svegliato da una notizia meno di 6 ore fa: passa solo il rosso
+    else if (k.colore !== "rosso" && daNotizia.has(k.senior)) no(MOTIVO.notizia);
     // 4 · il silenzio di notte
     else if (notte && k.colore !== "rosso") no(MOTIVO.notte);
     // 5 · il tetto dell'ora

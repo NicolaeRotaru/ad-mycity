@@ -2,14 +2,17 @@ import { NextRequest, NextResponse } from "next/server";
 import { difesaEsitoCompito } from "@/lib/serratura";
 import { cambiaCompitoUfficioSeStato, creaLavoroEsito, leggiCompitiUfficioColSegno } from "@/lib/store";
 import { leggiCaccia } from "@/lib/ufficio/caccia-server";
+import { readVaultFile } from "@/lib/vault";
 import squadra from "@/lib/ufficio/squadra.json";
 import sveglie from "@/lib/ufficio/sveglie.json";
 import {
   INIZIO_NON_PARTITA,
   LIMITE_RIGHE,
+  PERCORSO_GIRI_NOTIZIA,
   SEGNO_SVEGLIA,
   candidatiSveglia,
   inizioFinestraSveglia,
+  leggiGiriNotizia,
   leggiRichiestaSveglia,
   preparaSveglia,
   scegliSveglie,
@@ -21,7 +24,7 @@ import { corpoPerN8n, mandaCompito, NOTA_IN_CORSO, scegliVia } from "@/lib/uffic
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
-// La caccia si legge al massimo in 8 s, la coda scrive fino a ~8 s e l'invio a n8n aspetta fino a 10 s.
+// La caccia e i giri della notizia si leggono al massimo in 8 s, la coda scrive fino a ~8 s e l'invio a n8n aspetta fino a 10 s.
 export const maxDuration = 30;
 
 // LA SVEGLIA DEI SENIOR (Nicola, 10/12/2026: «voglio che siano proprio tutti i senior che da soli si accendono, si
@@ -35,14 +38,14 @@ const ROSTER = new Set(squadra.stanze.flatMap((s) => s.membri.map((m) => m.nome)
 const REGISTRO = sveglie.senior as VoceRegistro[];
 const ATTESA_CACCIA_MS = 8_000;
 
-/** La caccia, ma non oltre 8 secondi: una caccia lenta non deve far scadere la rotta a metà scrittura. */
-async function cacciaEntro(ms: number, adesso: number) {
+/** Una lettura, ma non oltre `ms`: una lettura lenta non deve far scadere la rotta a metà scrittura. Scaduta = null. */
+async function entro<T>(ms: number, lettura: Promise<T | null>): Promise<T | null> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const scaduta = new Promise<null>((ok) => {
     timer = setTimeout(() => ok(null), ms);
   });
   try {
-    return await Promise.race([leggiCaccia(adesso).catch(() => null), scaduta]);
+    return await Promise.race([lettura.catch(() => null), scaduta]);
   } finally {
     clearTimeout(timer);
   }
@@ -76,9 +79,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: `nella coda ci sono almeno ${LIMITE_RIGHE} sveglie dell'ultimo giorno: i conti non sono interi, nessuna sveglia` }, { status: 503 });
   }
 
-  const caccia = await cacciaEntro(ATTESA_CACCIA_MS, adesso.getTime());
+  // La caccia e i giri della notizia, insieme e al massimo in 8 secondi. Un verbale della notizia che non si legge non
+  // frena nessuno (giunta 3b del contratto, accordo con la sessione della notizia del 10/12).
+  const [caccia, giriNotizia] = await Promise.all([
+    entro(ATTESA_CACCIA_MS, leggiCaccia(adesso.getTime())),
+    entro(ATTESA_CACCIA_MS, readVaultFile(PERCORSO_GIRI_NOTIZIA)),
+  ]);
   const { candidati, scartati: primi, avvisi } = candidatiSveglia({ segnali: r.segnali, caccia, registro: REGISTRO, adesso });
-  const scelta = scegliSveglie({ candidati, passate: sveglieNellaCoda(righe), adesso, gruppo: r.gruppo });
+  const scelta = scegliSveglie({ candidati, passate: sveglieNellaCoda(righe), adesso, gruppo: r.gruppo, notizie: leggiGiriNotizia(giriNotizia) });
   const base = {
     prova: r.prova,
     gruppo: r.chi,
