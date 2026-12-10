@@ -35,7 +35,6 @@
 //
 // Uscite: 0 a posto · 1 freno rosso o giro rifiutato · 2 uso sbagliato, file illeggibile o errore inatteso.
 
-import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -871,12 +870,14 @@ export function controllo({ registro, senior, giri, inizio = INIZIO, soloFatti =
 
 /**
  * Il file com'era sulla base del ramo (di serie origin/main), letto con git. null = non si legge (niente git,
- * niente base, file che sulla base non c'era ancora): chi chiama decide cosa fare.
+ * niente base, file che sulla base non c'era ancora): chi chiama decide cosa fare. Passa dall'esecutore unico
+ * di git (`gitLetto`, malattia «git-letto-senza-tetto»): il registro pesa già centinaia di KB.
  */
-function comeSullaBase(rel, base) {
+async function comeSullaBase(rel, base) {
   try {
-    const mb = execFileSync("git", ["merge-base", "HEAD", base], { cwd: RADICE, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
-    return execFileSync("git", ["show", `${mb}:${rel}`], { cwd: RADICE, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 64 * 1024 * 1024 });
+    const { gitLetto } = await import(pathToFileURL(join(QUI, "git-github.mjs")).href);
+    const mb = gitLetto(["merge-base", "HEAD", base], RADICE, { timeout: 30_000 });
+    return mb ? gitLetto(["show", `${mb}:${rel}`], RADICE, { timeout: 30_000 }) : null;
   } catch {
     return null;
   }
@@ -907,11 +908,15 @@ export function cambiatiDalRamo(registro, giri, testoRegistroBase, testoGiriBase
   return { soloFatti, nuoviGiri: giri.filter((g) => !visti.has(JSON.stringify(g))) };
 }
 
-/** I giri lasciati a metà (la routine che finisce il tempo): fatto → file, per dire al rosso dove riprendere. */
+/**
+ * I giri lasciati a metà (la routine che finisce il tempo): fatto → file, per dire al rosso dove riprendere.
+ * Si riconosce un piano da quello che c'è dentro (un elenco «fatti»), non dal nome del file: un piano salvato
+ * con un nome diverso da quello del manuale va trovato lo stesso.
+ */
 function giriInSospeso() {
   const m = new Map();
   try {
-    for (const nome of readdirSync(P.inSospeso()).filter((n) => n.endsWith("-piano.json"))) {
+    for (const nome of readdirSync(P.inSospeso())) {
       try {
         const piano = JSON.parse(readFileSync(join(P.inSospeso(), nome), "utf8"));
         for (const f of Array.isArray(piano?.fatti) ? piano.fatti : []) if (f?.id) m.set(f.id, `MyCity-Vault/90-Memoria-AI/giri-in-sospeso/${nome}`);
@@ -925,7 +930,7 @@ function giriInSospeso() {
   return m;
 }
 
-export function comandoControlla(argv) {
+export async function comandoControlla(argv) {
   const { pos, flags } = argomenti(argv, { valori: ["base"], interruttori: ["json", "dal-ramo"] });
   if (pos.length) throw new ErroreUso(`controlla non vuole argomenti («${pos[0]}»)`);
   if (flags.base !== undefined && !flags["dal-ramo"]) throw new ErroreUso("--base serve solo con --dal-ramo");
@@ -939,7 +944,7 @@ export function comandoControlla(argv) {
     const base = flags.base || "origin/main";
     // Il nome passa a git come argomento: uno che comincia con «-» sarebbe letto come un'opzione di git.
     if (!/^[\w.@{}~^/][\w.@{}~^/-]*$/.test(base)) throw new ErroreUso(`--base vuole il nome di un ramo o di un commit, non «${base}»`);
-    const delta = cambiatiDalRamo(registro, giri, comeSullaBase(REGISTRO_REL, base), comeSullaBase(GIRI_REL, base));
+    const delta = cambiatiDalRamo(registro, giri, await comeSullaBase(REGISTRO_REL, base), await comeSullaBase(GIRI_REL, base));
     if (!delta) nota = `⚪ il registro com'era su ${base} non si legge: controllo tutti i fatti.`;
     else {
       esito = controllo({ registro, senior, giri, ...delta });
@@ -971,7 +976,7 @@ async function main(argv) {
   try {
     if (cmd === "piano") return await comandoPiano(resto);
     if (cmd === "chiudi") return await comandoChiudi(resto);
-    if (cmd === "controlla") return comandoControlla(resto);
+    if (cmd === "controlla") return await comandoControlla(resto);
     console.error("uso: node cervello/notizia.mjs piano <id…> | chiudi --piano f --esiti f | controlla");
     return 2;
   } catch (e) {

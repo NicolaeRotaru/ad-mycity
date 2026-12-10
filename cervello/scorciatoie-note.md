@@ -299,6 +299,6 @@ del sito (`cervello/prediagnosi.mjs`), dove un testo pubblicato per sbaglio non 
     dello stesso fatto. *Cura: il cambio si misura da quello che gli altri sanno già (l'ultimo valore annunciato,
     o quello che valeva quando il freno è nato), non dal passo di mezzo.*
 50. **Il metro di oggi applicato al verbale di ieri.** *(Stesso collaudo.)* Il freno misurava ogni giro già
-    chiuso col tetto di oggi: abbassato il tetto da 8 a 6, il giro di ieri con 8 senior diventava rosso per
+    chiuso col tetto di oggi: abbassato il tetto da 8 a 6, il giro di ieri con otto senior diventava rosso per
     sempre, e il verbale non si può riscrivere. *Cura: il verbale porta il metro con cui è stato scritto
     (`tetto_del_registro`), e si misura con quello.*
