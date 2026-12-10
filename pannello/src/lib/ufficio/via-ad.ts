@@ -19,6 +19,8 @@ import { RE_RIGA_CASELLA, eRigaDellaRete } from "./caccia";
  * Qui le funzioni pure (provate da lib/ufficio-via-ad.test.mts) e l'invio, che non ritenta mai da solo.
  */
 
+import type { AllegatoInviato } from "./allegati";
+
 /** La rotta da cui n8n rimette la risposta dell'AD. È esente dalla serratura, con la sua difesa (serratura.ts). */
 export const PERCORSO_ESITO = "/api/ufficio/compito/esito";
 /** L'intestazione del segreto: la stessa delle mani del Pannello (flusso 23). */
@@ -68,10 +70,25 @@ export type PerN8n = {
   ritorno: string;
   /** «turno» = il compito l'ha scritto il turno dei senior partito da n8n, non Nicola a mano (lib/ufficio/turno). */
   fonte: "pannello" | "turno";
+  /**
+   * Le foto e i file che Nicola ha allegato (lib/ufficio/allegati), già controllati. Solo se ce ne sono: un compito
+   * senza allegati parte com'era prima, campo per campo. Il flusso 28 li passa a «Chiedi all'AD», che li salva.
+   */
+  allegati?: AllegatoInviato[];
 };
 
 /** Il corpo che parte verso n8n. `origine` è l'indirizzo del Pannello che ha ricevuto il compito. */
-export function corpoPerN8n(c: { id: string; chi: string; esperto: string; squadra: boolean; richiesta: string; conversazione?: string; origine: string; fonte?: PerN8n["fonte"] }): PerN8n {
+export function corpoPerN8n(c: {
+  id: string;
+  chi: string;
+  esperto: string;
+  squadra: boolean;
+  richiesta: string;
+  conversazione?: string;
+  origine: string;
+  fonte?: PerN8n["fonte"];
+  allegati?: readonly AllegatoInviato[];
+}): PerN8n {
   return {
     lavoro_id: c.id,
     chi: c.chi,
@@ -81,16 +98,22 @@ export function corpoPerN8n(c: { id: string; chi: string; esperto: string; squad
     conversazione: (c.conversazione || "").trim(),
     ritorno: new URL(PERCORSO_ESITO, c.origine).toString(),
     fonte: c.fonte === "turno" ? "turno" : "pannello",
+    ...(c.allegati?.length ? { allegati: [...c.allegati] } : {}),
   };
 }
 
-/** preso = n8n l'ha preso · certo:false = non si sa (n8n può averlo preso lo stesso) · certo:true = di sicuro non è partito. */
-export type EsitoInvio = { preso: true } | { preso: false; certo: boolean; motivo: string };
+/**
+ * preso = n8n l'ha preso · certo:false = non si sa (n8n può averlo preso lo stesso) · certo:true = di sicuro non è partito.
+ * `allegati` = quanti allegati il flusso 28 dice di aver passato all'AD; null se non lo dice (un 28 di prima del
+ * 10/12/2026, che gli allegati li lascia cadere).
+ */
+export type EsitoInvio = { preso: true; allegati: number | null } | { preso: false; certo: boolean; motivo: string };
 
 /** Legge la risposta di n8n. Solo un 2xx con `ok: true` vale «preso»: qualunque altra cosa no. */
 export function leggiRispostaInvio(status: number, corpo: unknown): EsitoInvio {
-  const c = corpo && typeof corpo === "object" && !Array.isArray(corpo) ? (corpo as { ok?: unknown; errore?: unknown }) : null;
-  if (status >= 200 && status < 300 && c?.ok === true) return { preso: true };
+  const c = corpo && typeof corpo === "object" && !Array.isArray(corpo) ? (corpo as { ok?: unknown; errore?: unknown; allegati?: unknown }) : null;
+  if (status >= 200 && status < 300 && c?.ok === true)
+    return { preso: true, allegati: typeof c.allegati === "number" && Number.isInteger(c.allegati) && c.allegati >= 0 ? c.allegati : null };
   const detto = typeof c?.errore === "string" && c.errore.trim() ? `: ${c.errore.trim().slice(0, 200)}` : "";
   if (status >= 200 && status < 300) return { preso: false, certo: false, motivo: `n8n ha risposto senza dire «preso»${detto}` };
   // 404 = il flusso 28 non c'è o è spento; 401/403 = il segreto non combacia; 400 = compito rifiutato.

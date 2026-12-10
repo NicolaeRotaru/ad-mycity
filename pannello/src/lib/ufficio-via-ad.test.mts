@@ -20,7 +20,9 @@ test("senza segreto, o con uno corto, il compito resta nella coda: niente parte 
 });
 
 test("solo un 2xx con ok:true vale «preso»; un 4xx è certo, una risposta muta no", () => {
-  assert.deepEqual(leggiRispostaInvio(202, { ok: true }), { preso: true });
+  assert.deepEqual(leggiRispostaInvio(202, { ok: true }), { preso: true, allegati: null });
+  assert.deepEqual(leggiRispostaInvio(202, { ok: true, allegati: 2 }), { preso: true, allegati: 2 });
+  assert.deepEqual(leggiRispostaInvio(202, { ok: true, allegati: "2" }), { preso: true, allegati: null });
   const r404 = leggiRispostaInvio(404, null);
   assert.equal(r404.preso === false && r404.certo, true);
   const muto = leggiRispostaInvio(200, { stato: "boh" });
