@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-10 17:34
+aggiornato: 2026-12-10 18:12
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-10 17:46 | la stessa sessione della riga sotto, quella del turno del lunedì | **«sì, attacca il 98 al flusso dei numeri».** Il 98, la salute di n8n, va in fondo al piano del mattino delle 6 del 25, dopo il testo dell'AD. Il collaudo regge. Si accende davvero quando c'è la chiave «n8n - API (lettura)», che crea Nicola dentro n8n. Dopo l'unione si ricaricano il 98 e poi il 25, con `--vero`. |
 | 2026-12-10 17:24 | la sessione dei senior che trovano lavoro da soli (`session_01R8112NYj9TErTjSjx4t6nW`) | **«sì, accendi il turno del lunedì e fai le 3 cose che aspettano me».** Alle 17:27 su n8n erano in vero cinque flussi: il 21, il 22, il 24 e il 25, già accesi, e il 28b, acceso adesso. Il primo turno dei senior parte lunedì 14/12 alle 7:43. La card #336, l'avviso degli ordini fermi, è approvata: il silenzio resta dalle 22 alle 7, come proposto. La terza cosa, la chiave di n8n per il 98, resta a Nicola: si crea solo da dentro n8n, col suo accesso. Memoria nella ad-mycity#1319. |
 | 2026-12-10 entro 00:55 | AD (`session_01R8112Kp8WKT5aGrpbLzs84`) | Nicola: **«fai le prime 5»**. Dei sei controlli in più proposti per la scheda prodotto, si fanno i primi cinque: un alimento in una categoria che non è di cibo, un allergene evidente che manca, le foto doppie, un prezzo fuori scala nel negozio, un doppione. Il sesto (alcol e verifica dell'età) resta fuori. Gratis e senza IA, come il controllo di prima. In una richiesta di unione nuova dopo la mycity#432. |
 | 2026-12-10 00:14 | la stessa chat dell'AD, mezz'ora dopo | **«al venditore bastano 3 foto fatte male per inserire un prodotto… da queste devi creare 5 foto professionali del prodotto usando l'ai».** Nicola ha fatto tre scelte. Il motore è vast.ai, una scheda noleggiata a ore. La quinta foto, quella ambientata, porta la scritta «Foto creata con l'AI». Allergeni e ingredienti li propone l'AI dall'etichetta. Il negozio li conferma uno per uno prima della vetrina. Alle 00:13 ha chiesto la prova vera: «crea 5 foto di un prodotto di pane quotidiano». La prova gira sull'hummus di ceci, con un tetto di 1 $. Il piano è in `consegne/strategia/2026-12-10-cinque-foto-dal-prodotto.md`. Tocca anche «Scrivi all'AD» (mycity#432) |
