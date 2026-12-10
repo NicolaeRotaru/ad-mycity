@@ -1,7 +1,7 @@
 ---
 tipo: archivio-lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-09 23:46
+aggiornato: 2026-12-10 01:18
 ---
 
 # 🗄️ Archivio — le voci chiuse del lavoro aperto
@@ -84,3 +84,19 @@ Quattro voci finite, per fare posto a tre richieste in arrivo. La voce dei gravi
 Spostata qui intera per tenere la pagina sotto i 200.000 caratteri. Le tre decisioni che diceva aperte sono superate: la richiesta 1246 è unita, i compiti passano da n8n dall'8/12, il turno dei senior parte da n8n dal 10/12.
 
 **L'ufficio della squadra è nel Pannello in produzione: restano tre decisioni, e la versione coi compiti aspetta l'unione (aperto 2026-12-06 23:29, online dal 2026-12-07 00:48, compiti dal 2026-12-07 23:37).** ⑤ Nuovo, 7/12 sera: la pianta entra intera nello schermo, senza + e −. Ogni profilo dice cosa sa fare il senior. Da un profilo, da una stanza o dall'AD si dà un compito, che entra nella coda vera. Un collaudatore l'ha provata tre volte, l'ultima l'8/12 alle 01:45, e i difetti trovati sono riparati. Aspetta che Nicola unisca la richiesta #1246 su ad-mycity. Il limite: il worker che esegue la coda è spento dal 7/10, e per decisione di Nicola resta spento. Dall'8/12 (richieste «compiti dall'ufficio» su ad-mycity e N8N, aperte alle 15:55) i compiti passano da n8n e li fa l'AD sul piano Max: sono unite l'8/12, l'ultima alle 16:46. Nicola dice di aver messo il segreto su Vercel e acceso il flusso 28. Il collaudo resta rimandato per il limite settimanale. Fino ad allora la pagina fa copiare il compito per una sessione. La pagina /ufficio mostra i 131 senior al lavoro nella pianta di un ufficio. ① Fatto: Nicola ha unito la #1240 e il Pannello si è rilasciato da solo alle 00:48, con l'azione che parte quando cambia il suo codice. I 5 della prova risultano accesi. ② Vuoi far lavorare tutti i 131 una volta? La prova su 5 è costata in media 45 mila token per un senior su sonnet e 63 mila su opus: tutti i 131 sono circa 6,7 milioni di token. ③ L'autonomia vera: il worker sveglia i senior a rotazione con un compito vero e loro timbrano. Prima va riparato il worker: in 7 giorni 0 lavori finiti e 46 annullati, letti nell'anteprima il 7/12 alle 00:05. Ogni mattina alle 10 «giro» e «playbook» entrano in coda e vengono annullati nello stesso secondo. ④ Dalla prova sono nate due carte in coda. La 330 sono quattro domande da portare a un commercialista entro l'11/12. La 331 sono le protezioni e la mappa dei rischi, il giorno del primo fattorino. La richiesta è la #1240 su ad-mycity. Dettaglio nel DECISIONI di oggi. Dal 2026-12-08 16:05 in cima alla pagina c'è anche la chat «Chiedi alla squadra»: scrivi una richiesta e la prende il senior che la sa fare, o l'AD. Dal 2026-12-08 18:19 la chat ha più conversazioni, come Claude: «Nuova chat», l'elenco, l'archivio, e in ogni chat la squadra ricorda gli ultimi 6 scambi. Dal 2026-12-08 19:29, in una richiesta aperta da unire: le domande sull'ufficio stesso (dipendenti, stanze, squadra, Pannello) vanno all'AD. Il nome di una stanza non vale più come argomento: prima «soldi» in «Motori di soldi & crescita» mandava tutto a finanza. E chi lavora può chiedere un parere a 2 colleghi al massimo, una domanda ciascuno, passando dall'AD.
+
+## Spostate il 2026-12-10 alle 01:18
+
+Qui vanno sei lavori chiusi della sezione sulla macchina: la pagina viva era quasi al limite. La chat grande dell'ufficio è entrata con la #1296, il 2026-12-10 alle 01:09. La voce scelta della pianta è entrata con la #1295, il 2026-12-10 alle 00:29. La riga sul modello di ogni senior diceva ancora «da unire»: la #930 è entrata il 2026-11-05 alle 15:37. Il difetto minore del tasto indietro resta nel cantiere, come AR-1438.
+
+- **La chat dell'ufficio si ingrandisce e si legge meglio.** Chiesto il 2026-12-09 alle 23:44, consegnato il 2026-12-10 alle 00:20 in ad-mycity#1296. Tocca a te: l'unione.
+
+- **Le caselle dei lavori trovati hanno il tasto «Rispondi».** Chiesto il 2026-12-09 alle 23:21. ad-mycity#1291 unita il 2026-12-10 alle 00:00, Pannello in produzione alle 00:01. Da archiviare.
+
+- **Nella pianta, la voce scelta in «Il punto» fa risaltare i suoi: è nel Pannello.** L'hai chiesto il 2026-12-09 alle 23:55. È stato unito il 2026-12-10 alle 00:29. Chi è della voce scelta ha il segnalino nel suo colore. Il resto della pianta si scurisce.
+
+- **Nella pianta dell'ufficio chi lavora ha un segnalino: è nel Pannello.** L'hai chiesto il 2026-12-09 alle 22:49. È stato unito il 2026-12-09 alle 23:33, e il Pannello è uscito subito dopo. Sopra la testa di chi lavora c'è una goccia color acqua. Toccarla apre la scheda.
+
+- **Il Pannello non ha più la chat del Worker.** L'hai chiesto il 2026-12-09 alle 03:20 e l'ho consegnato alle 04:35. Sono spariti la voce del menù, il bottone in basso a destra e la finestra a schermo intero: mandavano lavori al server spento. Restano la chat dentro le caselle, l'area Lavori e l'Ufficio. Il collaudo su computer e telefono è verde. È entrato nel ramo principale il 2026-12-09 alle 05:24. Resta un difetto vecchio e minore: se il Pannello si apre su un'area diversa dalla Home, il primo tasto indietro non fa niente (AR-1438).
+
+- **Ogni senior dice il suo modello, e il manuale che tutti rileggono pesa la metà** (5/11, su tua firma: «consumare il meno possibile, fare il lavoro migliore e corretto»). 47 senior sul modello grande, 73 sul piccolo; prima giravano tutti sul grande. `CLAUDE.md` è sceso da 30.415 a circa 16.800 byte: le parti solo dell'AD stanno in `cervello/MANUALE-AD.md`, che i prompt del server ora nominano. Il guardiano del registro agenti diventa rosso se un senior perde il modello. Collaudo indipendente fatto: 3 difetti medi trovati e chiusi nello stesso lavoro. Nella richiesta NicolaeRotaru/ad-mycity#930, da unire.
