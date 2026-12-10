@@ -1,26 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 00:38",
+  "aggiornato": "2026-12-10 01:12",
   "scansioni": [
-    {
-      "quando": "2026-10-30 21:57",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "AR-1030",
-        "AR-1031"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/censimento-macchina.mjs": "598af595ad16",
-        "cervello/git-github.mjs": "3bccc34cd21b",
-        "cervello/prova-rimessa.mjs": "f45d78e8025a"
-      }
-    },
     {
       "quando": "2026-10-31 01:20",
       "casa": "marketplace",
@@ -7676,6 +7657,25 @@
         "pannello/src/lib/ufficio/caccia.ts": "96a088c96ca6",
         "pannello/src/lib/ufficio/compito.ts": "5514abf076bf",
         "pannello/src/lib/ufficio/turno.ts": "49c705c7fa89",
+        "pannello/src/lib/ufficio/via-ad.ts": "a5a384dde89d"
+      }
+    },
+    {
+      "quando": "2026-12-10 01:12",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/lib/serratura.ts": "7f6b475ac32d",
+        "pannello/src/lib/store.ts": "a4d115fa780e",
+        "pannello/src/lib/ufficio/caccia.ts": "96a088c96ca6",
+        "pannello/src/lib/ufficio/compito.ts": "5514abf076bf",
+        "pannello/src/lib/ufficio/turno.ts": "41f966a74c91",
         "pannello/src/lib/ufficio/via-ad.ts": "a5a384dde89d"
       }
     }
