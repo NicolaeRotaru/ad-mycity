@@ -1,95 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 15:07",
+  "aggiornato": "2026-12-10 17:11",
   "scansioni": [
-    {
-      "quando": "2026-10-31 17:35",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 6,
-      "schede": [
-        "Il webhook della carta non rifà il controllo della veloce (fattorini online, 8-21) quando arrivano i soldi",
-        "Quando il webhook rimborsa senza creare l'ordine il cliente non riceve nessun messaggio",
-        "Un evento rinviato dopo il CANCELED per fascia rifà rimborso e avviso agli admin: CANCELED non chiude subito",
-        "Carrello scaduto pagato con carta: rimborso automatico, ma il cliente non riceve email ne' campanella",
-        "Webhook ripreso dopo il rimborso della fascia: con 'Adesso' e negozio riaperto nasce l'ordine gia' rimborsato",
-        "Dopo il rimborso al pagamento, /orders passati 30 secondi dice 'Non hai ancora ordini' invece di 'pagamento rimborsato'"
-      ],
-      "nota": "",
-      "file": {
-        "lib/stripe/webhook/fascia-al-pagamento.ts": "5b03a53901e8",
-        "app/api/stripe/checkout/route.ts": "a3cf546e66de",
-        "lib/stripe/webhook/ordini.ts": "0ddfe1ee2c1d"
-      }
-    },
-    {
-      "quando": "2026-11-01 01:08",
-      "casa": "marketplace",
-      "dimensione": "sicurezza-auth",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/api/admin/disputes/[id]/resolve/route.ts": "5bea8e603014"
-      }
-    },
-    {
-      "quando": "2026-11-01 01:08",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "Nessuna prova monta la scheda prodotto: se la pagina tornasse alla frase generale del reso, le prove resterebbero verdi",
-        "Nel reso misto la nota «torta da non rimborsare» compare come «Nota del cliente» e il rimborso parte precompilato col totale",
-        "«Duplica» un prodotto escluso dal recesso e la copia nasce recedibile",
-        "Le notifiche di benvenuto già scritte promettono ancora «Hai €5 di sconto», e ora i punti non si convertono più"
-      ],
-      "nota": "",
-      "file": {
-        "app/profile/achievements/page.tsx": "5148c86a308c",
-        "components/seller/ReturnRequestCard.tsx": "5eb9fccca669",
-        "app/admin/products/[id]/edit/page.tsx": "6945bb8b3f1c",
-        "app/product/[id]/page.tsx": "b1efa82a01d9",
-        "app/profile/loyalty/page.tsx": "ef04282cb4d0",
-        "app/seller/orders/[id]/page.tsx": "504abb04c258",
-        "app/seller/orders/page.tsx": "68141cb9ca99",
-        "app/seller/products/[id]/edit/page.tsx": "c4be82c041d4",
-        "app/seller/products/new/page.tsx": "9ce294171162",
-        "components/WelcomeCreditBanner.tsx": "92ca06f44913",
-        "components/seller/ProductForm.tsx": "7e7cb8f989ee"
-      }
-    },
-    {
-      "quando": "2026-11-01 01:08",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "La prova del generatore dei tipi riscrive lib/database.types.ts ogni volta che la suite gira"
-      ],
-      "nota": "",
-      "file": {
-        "lib/ordini/recesso.ts": "0cc35a377722",
-        "lib/rimborsi/regole-del-rimborso.ts": "094514102b7a",
-        "lib/database.types.ts": "2415aea87f3c",
-        "lib/db/migrazione-124.ts": "f0b67cf174e5",
-        "lib/products/persistVariantsServer.ts": "5f7f7cfb3b54",
-        "lib/products/salvataggio-tracciato.ts": "cb29c5430fa3",
-        "lib/promesse-pubbliche.ts": "d674e9b3c967"
-      }
-    },
     {
       "quando": "2026-11-01 01:08",
       "casa": "marketplace",
@@ -7553,6 +7465,73 @@
       "nota": "",
       "file": {
         "cervello/giro.sh": "119125183e9d"
+      }
+    },
+    {
+      "quando": "2026-12-10 17:01",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/colore-messaggi.mjs": "493403ef7203"
+      }
+    },
+    {
+      "quando": "2026-12-10 17:01",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1439"
+      ],
+      "nota": "",
+      "file": {
+        ".claude/agents/account-negozi.md": "305b4dd1cada",
+        ".claude/agents/analista.md": "3fe39b65b0ce",
+        ".claude/agents/contabilita.md": "e7bd9723430c",
+        ".claude/agents/content-social.md": "f9b3ebfa9857",
+        ".claude/agents/crm-lifecycle.md": "c38cfa06e4e3",
+        ".claude/agents/dispute.md": "99cbb4a06cac",
+        ".claude/agents/onboarding-negozi.md": "c36840b67b6a",
+        ".claude/agents/vendite.md": "1914dd431ab5"
+      }
+    },
+    {
+      "quando": "2026-12-10 17:01",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1441"
+      ],
+      "nota": "",
+      "file": {
+        ".claude/skills/senior/SKILL.md": "c74f23bb145e"
+      }
+    },
+    {
+      "quando": "2026-12-10 17:11",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/colore-messaggi.mjs": "b70040326b33"
       }
     }
   ]

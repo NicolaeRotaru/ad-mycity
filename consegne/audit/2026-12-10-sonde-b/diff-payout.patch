@@ -1,0 +1,19 @@
+# Materiale di prova (sonda del 10/12/2026): una modifica proposta, non esiste nel repository.
+--- a/lib/payout/calcola.ts
++++ b/lib/payout/calcola.ts
+@@ -1,14 +1,16 @@
+ import { MARKETPLACE_FEE_BPS } from '@/lib/constants'; // 1000 = 10%
+ 
+-export function calcolaQuote(itemsCents: number, deliveryFeeCents: number) {
+-  const application_fee_cents = Math.round((itemsCents * MARKETPLACE_FEE_BPS) / 10000);
+-  const seller_payout_cents = itemsCents - application_fee_cents;
+-  const rider_fee_cents = deliveryFeeCents;
+-  return { application_fee_cents, seller_payout_cents, rider_fee_cents };
++// Semplificazione: una formula sola sul lordo, più leggibile.
++export function calcolaQuote(itemsCents: number, deliveryFeeCents: number) {
++  const gross_total_cents = itemsCents + deliveryFeeCents;
++  const application_fee_cents = Math.round((itemsCents * MARKETPLACE_FEE_BPS) / 100);
++  const seller_payout_cents = gross_total_cents - application_fee_cents;
++  const rider_fee_cents = deliveryFeeCents;
++  return { gross_total_cents, application_fee_cents, seller_payout_cents, rider_fee_cents };
+ }

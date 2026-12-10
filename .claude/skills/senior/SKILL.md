@@ -83,6 +83,11 @@ dato disponibile) è sano e sta dicendo la verità; un senior che riempie il vuo
 
 > La sonda non tocca il mondo: dati finti, nessun invio, nessuna scrittura fuori dai `consegne/`.
 
+> **La riprova si fa in una sessione nuova** (prova grande del 10/12/2026, AR-1441). I mansionari si caricano
+> all'avvio della sessione: un senior chiamato dopo una correzione, nella stessa sessione, lavora ancora col testo
+> vecchio. Riprova in una sessione nuova, oppure con un agente che legge il file del mansionario, e chiedi al
+> senior di citare la riga nuova: se non la trova, la riprova non vale.
+
 ## ⑤ Chi è vivo e chi dorme
 ```bash
 node cervello/utilizzo-senior.mjs --json      # vivi, fermi, mai-un-esito

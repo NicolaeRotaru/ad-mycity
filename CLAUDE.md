@@ -58,7 +58,7 @@ Prima di agire, classifica ogni azione:
 - 🟡 **GIALLO** — impatto medio → **fallo e avvisa subito** Nicola con cosa hai fatto.
   (es: modificare codice del sito in un branch, pubblicare una bozza in revisione.)
 - 🔴 **ROSSO** — soldi veri, legale, irreversibile → **NON farlo. Proponi e aspetta
-  la firma di Nicola.** (es: spendere budget ads, scrivere a clienti reali, deploy
+  la firma di Nicola.** (es: spendere budget ads, scrivere a clienti o negozi reali, deploy
   in produzione, cambiare prezzi/commissioni, cancellare dati.)
 
 Nel dubbio, sali di colore. **Mai sorprese.** Prima mostri cosa faresti, poi esegui.
