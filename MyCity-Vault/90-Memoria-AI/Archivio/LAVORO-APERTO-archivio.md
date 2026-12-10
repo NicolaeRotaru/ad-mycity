@@ -1,7 +1,7 @@
 ---
 tipo: archivio-lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-10 02:36
+aggiornato: 2026-12-10 02:54
 ---
 
 # 🗄️ Archivio — le voci chiuse del lavoro aperto
@@ -104,3 +104,7 @@ Qui vanno sei lavori chiusi della sezione sulla macchina: la pagina viva era qua
 ## Spostata il 2026-12-10 alle 02:36
 
 - **Nella chat dell'Ufficio c'è il tasto «Ferma» per un messaggio già mandato.** Consegnato il 2026-12-10 alle 01:06 in ad-mycity#1301, unito il 2026-12-10 alle 02:34 (commit 8d718d4). Il messaggio fermato resta nella chat con la scritta «Fermato», e una risposta che arriva dopo non compare. Resta aperta una scelta tua, non urgente: fermare anche il lavoro già partito sull'abbonamento Max, cambiando i flussi n8n 28 e 90b.
+
+## Spostata il 2026-12-10 alle 02:54
+
+- **Le caselle dei lavori trovati si spiegano da sole.** Chiesto il 2026-12-10 verso le 00:55, consegnato alle 02:08 in ad-mycity#1306, unito il 2026-12-10 alle 02:52 (commit 3ebc80f). Ogni casella dice cosa propone il senior, cosa ha visto, cosa cambia se si fa, il colore detto in parole e cosa succede se la affidi; le fonti e i percorsi dei file scendono in una riga a parte. Il collaudo indipendente aveva trovato 13 difetti, 3 gravi, tutti corretti prima dell'unione. Resta aperta la parte dei mansionari, che aspetta la tua firma (voce nel lavoro aperto).
