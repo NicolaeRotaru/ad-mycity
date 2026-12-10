@@ -260,8 +260,10 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
   if (o.hover && o.hover !== o.sel && L.p[o.hover] && !(o.via && o.via[o.hover]) && !pillola[o.hover]) { var hv: any = doveSta(L, o.hover, o), hc = statoDi(o.hover, o); tags.push([o.hover + ' · ' + (alPosto(L, o, o.hover) ? DOVE_POSTO[o.posto[o.hover]] : DOVE_ST[hc]), hv[0], hv[1] - 1.75, 0]); }
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   var cw = g.canvas.width / dpr, presi: any[] = [];
-  // Con una voce scelta, in alto a destra c'è il tasto «Vedi solo: … ✕» (Ufficio.tsx): nomi e cartellini non ci finiscono sotto.
-  if (o.filtro) presi.push([cw - 293, 8, 285, 48]);
+  // Con una voce scelta, in alto a destra c'è il tasto «Vedi solo: … ✕» (Ufficio.tsx): nomi, cartellini e fumetti non ci
+  // finiscono sotto. Il suo spazio è quello vero, misurato da Pianta.tsx; il riquadro fisso resta solo se la misura manca.
+  var tf: any = o.filtro ? (o.tastoFiltro ? [o.tastoFiltro[0] - 4, o.tastoFiltro[1] - 4, o.tastoFiltro[2] + 8, o.tastoFiltro[3] + 8] : [cw - 293, 8, 285, 48]) : null;
+  if (tf) presi.push(tf);
   L._cartellini = []; L._scelto = null;
   // La persona scelta tiene il suo nome al suo posto, colorato e sopra l'anello e i fili: si legge pulito.
   (L._nomi || []).forEach(function (n?: any) {
@@ -284,7 +286,9 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
     g.font = '700 11px Inter, sans-serif'; var tw = err ? 21 : Math.max(34, g.measureText(testo).width + 34);
     // Il posto del fumetto: accanto al segnalino di chi lavora, se la persona lo porta (nella stessa riga del suo
     // nome); se no sopra la testa; se lì copre il nome di un ufficio o della persona scelta, di fianco alla persona
-    // (destra, poi sinistra); se non c'è posto da nessuna parte, sale sopra quello che tocca.
+    // (destra, poi sinistra), poi sotto. Se non c'è posto libero da nessuna parte, resta accanto alla persona nel primo
+    // posto che non copre il nome di una stanza né il tasto «Vedi solo»: prima saliva sopra quello che toccava, e sul
+    // telefono, con una voce scelta, finiva in cima alla pianta sopra i nomi (terzo collaudo del 10/12).
     var Yc = cam.oy + (d[1] - 0.35) * cam.k, rA = Math.max(13, cam.k * 1.3), chv = g.canvas.height / dpr;
     var ost = presi.concat(L._targhe || []);
     var urta = function (x?: any, y?: any) {
@@ -301,7 +305,30 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
     var bx = posti[0][0], by = posti[0][1], trovato = false;
     var accanto = false;
     for (var pi = 0; pi < posti.length && !trovato; pi++) if (!urta(posti[pi][0], posti[pi][1])) { bx = posti[pi][0]; by = posti[pi][1]; trovato = true; accanto = !!sg && pi < 2; }
-    if (!trovato) { bx = Math.round(X - tw / 2); by = Math.round(Y); for (var j = 0; j < ost.length && by > 2; j++) { var q = ost[j]; if (bx < q[0] + q[2] + 2 && bx + tw + 2 > q[0] && by < q[1] + (q[3] || 22) && by + 32 > q[1]) { by = Math.round(q[1] - 34); j = -1; } } by = Math.max(2, by); }
+    if (!trovato) {
+      var duri = (L._targhe || []).concat(tf ? [tf] : []);
+      var copreDuro = function (x?: any, y?: any) {
+        if (x < 2 || x + tw > cw - 2 || y < 2 || y + 21 > chv - 2) return true;
+        for (var j = 0; j < duri.length; j++) { var q = duri[j]; if (x < q[0] + q[2] + 2 && x + tw + 2 > q[0] && y < q[1] + (q[3] || 22) + 2 && y + 23 > q[1]) return true; }
+        return false;
+      };
+      var sotto = posti[posti.length - 3], sx = Math.max(2, Math.min(cw - 2 - tw, sotto[0])), sy = Math.max(2, Math.min(chv - 23, sotto[1]));
+      bx = sx; by = sy;
+      var libero = false;
+      for (var pj = 0; pj < posti.length && !libero; pj++) if (!copreDuro(posti[pj][0], posti[pj][1])) { bx = posti[pj][0]; by = posti[pj][1]; accanto = !!sg && pj < 2; libero = true; }
+      // Nella prima fila del telefono, con una voce scelta, tutti i posti vicini toccano un nome di stanza o il tasto:
+      // il fumetto scende sotto la persona, un passo alla volta, finché esce dal tasto. Prima prova un posto libero da
+      // tutto (anche dagli altri fumetti), poi uno che almeno non copre nomi di stanze né il tasto. A ogni passo prova
+      // anche un po' di lato: due fumetti vicini si mettono uno accanto all'altro invece di scendere nella stanza sotto.
+      var lati = [0, 24, -24, 48, -48];
+      for (var giro = 0; giro < 2 && !libero; giro++) for (var dy = 4; dy <= 160 && !libero; dy += 4) {
+        var yy = sy + dy; if (yy > chv - 23) break;
+        for (var li = 0; li < lati.length && !libero; li++) {
+          var xx = Math.max(2, Math.min(cw - 2 - tw, sx + lati[li]));
+          if (giro === 0 ? !urta(xx, yy) : !copreDuro(xx, yy)) { bx = xx; by = yy; accanto = false; libero = true; }
+        }
+      }
+    }
     g.fillStyle = 'rgba(0,0,0,0.28)'; rr(g, bx + 1, by + 2, tw, 21, 11); g.fill();
     g.fillStyle = err ? '#ef6b7d' : lv.s === 'attesa' ? '#fff3dc' : '#e6fbf7'; rr(g, bx, by, tw, 21, 11); g.fill();
     // La coda del fumetto: due puntini dal bordo più vicino verso la testa, sopra o di fianco. Accanto al segnalino

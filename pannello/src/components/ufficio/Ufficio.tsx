@@ -2155,7 +2155,7 @@ export default function Ufficio() {
               </button>
             )}
             {filtro && (
-              <button type="button" onClick={() => setFiltro(null)} className="uf-tasto uf-g absolute right-[13px] top-[13px]" style={{ background: "rgba(30,25,21,0.85)" }}>
+              <button type="button" data-tasto-filtro="" onClick={() => setFiltro(null)} className="uf-tasto uf-g absolute right-[13px] top-[13px]" style={{ background: "rgba(30,25,21,0.85)" }}>
                 Vedi solo: <strong>{NOME_ST[filtro].toLowerCase()} ({conti[filtro]})</strong> ✕
               </button>
             )}

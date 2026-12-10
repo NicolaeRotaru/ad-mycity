@@ -801,6 +801,49 @@ test("UFFICIO · sul telefono il fumetto di un compito in coda o in errore non c
   }
 });
 
+// Terzo collaudo del 10/12: sul telefono, scelta una voce in «Il punto», il fumetto di un compito nella prima fila
+// saltava in cima alla pianta, sopra il nome di una stanza e sotto il tasto «Vedi solo». Lo spazio tenuto libero per
+// il tasto era misurato sul computer e copriva tutta la prima fila: nessun posto restava libero, e il fumetto saliva.
+// ROSSA sul codice di prima (marketing a 375 e a 360, il «!» di fraud-risk sopra «Sicu…»).
+test("UFFICIO · sul telefono, con una voce scelta, il fumetto non copre il nome di una stanza né il tasto «Vedi solo»", async () => {
+  const CONSEGNATO = ["contabilita", "designer"];
+  for (const viewport of [{ width: 375, height: 812 }, { width: 360, height: 740 }]) {
+    const compiti = [compitoFinto("ffffffff-0000-4000-8000-0000000000a1", "marketing", "in_corso", 7), compitoFinto("ffffffff-0000-4000-8000-0000000000a2", "fraud-risk", "errore", 9), compitoFinto("ffffffff-0000-4000-8000-0000000000a3", "seo", "in_attesa", 3)];
+    const { p, errori } = await apriUfficio({ ...TELEFONO_UFFICIO, viewport }, async (pg) => {
+      await pg.route("**/api/ufficio/compito", (r) => (r.request().method() === "GET" ? r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ compiti }) }) : r.fallback()));
+      await pg.route("**/api/ufficio", async (r) => {
+        const risposta = await r.fetch();
+        if (risposta.status() !== 200) return r.fulfill({ response: risposta });
+        const j = await risposta.json();
+        for (const s of j.senior) s.stato = CONSEGNATO.includes(s.nome) ? "consegnato" : "sveglio";
+        return r.fulfill({ response: risposta, json: j });
+      });
+    });
+    await p.getByRole("button", { name: /Ha consegnato/ }).first().click();
+    await p.locator("canvas").scrollIntoViewIfNeeded();
+    await p.waitForTimeout(1500);
+    const m = await p.evaluate(() => {
+      const c = document.querySelector("canvas");
+      const P = c.__pianta || {};
+      const cr = c.getBoundingClientRect();
+      const t = [...document.querySelectorAll("button")].find((b) => /Vedi solo/.test(b.textContent || ""));
+      const r = t?.getBoundingClientRect();
+      return { fumetti: P.fumetti || [], targhe: P.targhe || [], tasto: r ? [r.left - cr.left, r.top - cr.top, r.width, r.height] : null, w: cr.width, h: cr.height };
+    });
+    const dove = `${viewport.width}×${viewport.height}`;
+    assert.ok(m.tasto, `${dove}: il tasto «Vedi solo» non c'è`);
+    assert.deepEqual(m.fumetti.map((f) => f[4]).sort(), ["fraud-risk", "marketing", "seo"], `${dove}: i fumetti dei tre compiti non ci sono`);
+    for (const f of m.fumetti) {
+      const coperte = m.targhe.filter((t) => sovrapposti(f, t)).map((t) => t[4]);
+      assert.deepEqual(coperte, [], `${dove}: il fumetto di ${f[4]} (${f.slice(0, 4).map(Math.round)}) copre il nome di ${coperte.join(", ")}`);
+      assert.ok(!sovrapposti(f, m.tasto), `${dove}: il fumetto di ${f[4]} (${f.slice(0, 4).map(Math.round)}) sta sotto il tasto «Vedi solo» (${m.tasto.map(Math.round)})`);
+      assert.ok(f[0] >= 0 && f[1] >= 0 && f[0] + f[2] <= m.w && f[1] + f[3] <= m.h, `${dove}: il fumetto di ${f[4]} esce dalla pianta`);
+    }
+    assert.deepEqual(errori, []);
+    await p.close();
+  }
+});
+
 // 9/12/2026 alle 23:55 — Nicola, dopo il segnalino: «quelli che hanno consegnato faccio ancora fatica a distinguerli
 // da quelli che non c'entrano, si deve distinguere molto meglio il soggetto, nel momento in cui schiaccio sulla voce
 // specifica». Con una voce scelta: il segnalino passa a chi è di quella voce, nel suo colore; il resto della pianta

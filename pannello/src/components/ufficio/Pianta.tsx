@@ -230,7 +230,15 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
     s.walkers = s.walkers.filter((w) => tt - w.t0 < (w.resta ? lungh(w.pts) / w.v + 0.05 : (2 * lungh(w.pts)) / w.v + 0.9));
     const via: Record<string, true> = {};
     for (const w of s.walkers) via[w.nm] = true;
-    const o = { ...s.opzioni, via, walkers: s.walkers, hover: s.hover, compatto: s.compatto, fermo: s.fermo, adesso: Date.now() };
+    // Il tasto «Vedi solo: … ✕» (Ufficio.tsx) sta sopra la pianta: il disegno ne lascia libero lo spazio VERO. Prima era
+    // un riquadro fisso misurato sul computer, che sul telefono copriva tutta la prima fila (terzo collaudo del 10/12).
+    let tastoFiltro: number[] | null = null;
+    if (s.opzioni.filtro) {
+      const tb = document.querySelector<HTMLElement>("[data-tasto-filtro]")?.getBoundingClientRect();
+      const cb = cv.getBoundingClientRect();
+      if (tb && tb.width > 0) tastoFiltro = [tb.left - cb.left, tb.top - cb.top, tb.width, tb.height];
+    }
+    const o = { ...s.opzioni, via, walkers: s.walkers, hover: s.hover, compatto: s.compatto, fermo: s.fermo, adesso: Date.now(), tastoFiltro };
     const cam = camera(cw, ch);
     const z = o.zoom as unknown[] | null;
     const chiave = [
@@ -268,7 +276,7 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
     disegnaVivo(g, s.sede, o, cam, dpr, tt);
     piantina(g, cam, cw, ch, dpr);
     // Per le prove sullo schermo vero (c2-schermo): dove guarda la telecamera e dove stanno i nomi scritti.
-    (cv as unknown as { __pianta?: unknown }).__pianta = { cam, w: s.sede.w, h: s.sede.h, compatto: s.compatto, nomi: (s.sede as unknown as { _nomi?: unknown[] })._nomi || [], cartellini: (s.sede as unknown as { _cartellini?: unknown[] })._cartellini || [], segnalini: (s.sede as unknown as { _segnalini?: unknown[] })._segnalini || [], fumetti: (s.sede as unknown as { _fumetti?: unknown[] })._fumetti || [], targhe: (s.sede as unknown as { _targhe?: unknown[] })._targhe || [], posta: (s.sede as unknown as { _posta?: unknown })._posta ?? null, scelto: (s.sede as unknown as { _scelto?: string | null })._scelto ?? null, stanze: s.sede.r.map((r) => [r[0], r[1], r[2], r[3], r[4], r[5]]) };
+    (cv as unknown as { __pianta?: unknown }).__pianta = { cam, w: s.sede.w, h: s.sede.h, compatto: s.compatto, nomi: (s.sede as unknown as { _nomi?: unknown[] })._nomi || [], cartellini: (s.sede as unknown as { _cartellini?: unknown[] })._cartellini || [], segnalini: (s.sede as unknown as { _segnalini?: unknown[] })._segnalini || [], fumetti: (s.sede as unknown as { _fumetti?: unknown[] })._fumetti || [], targhe: (s.sede as unknown as { _targhe?: unknown[] })._targhe || [], posta: (s.sede as unknown as { _posta?: unknown })._posta ?? null, tasto: tastoFiltro, scelto: (s.sede as unknown as { _scelto?: string | null })._scelto ?? null, stanze: s.sede.r.map((r) => [r[0], r[1], r[2], r[3], r[4], r[5]]) };
   };
 
   /**
