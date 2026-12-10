@@ -58,6 +58,33 @@ export function disegnaFermo(cv?: any, L?: any, o?: any, cam?: any, dpr?: any): 
     var zz: any = stanzaTipo(L, 'z'); if (zz) { pool(zz[2] + zz[4] / 2 + 1.2, zz[3] + 2.6, 5.0, 'rgba(110,140,255,0.16)'); pool(zz[2] + zz[4] / 2, zz[3] + zz[5] - 4, 4.5, 'rgba(255,200,140,0.1)'); }
     g.globalCompositeOperation = 'source-over';
   }
+  // IL VELO: con una voce scelta in «Il punto», tutto il resto della pianta si scurisce e attorno a chi è di quella
+  // voce resta un cerchio di luce. Prima gli altri erano solo più trasparenti, e di notte non si distinguevano
+  // (Nicola, 9/12/2026 alle 23:55). Il velo si fa a parte e si buca: due cerchi vicini restano accesi tutti e due.
+  if (o.filtro) {
+    var vc = L._velo || (L._velo = document.createElement('canvas')); vc.width = W; vc.height = H;
+    var vg = vc.getContext('2d'), rW = Math.max(2.2, 26 * px);
+    vg.setTransform(dpr * cam.k, 0, 0, dpr * cam.k, dpr * cam.ox, dpr * cam.oy);
+    vg.fillStyle = notte ? 'rgba(6,5,12,0.55)' : 'rgba(18,13,9,0.62)'; vg.fillRect(-1, -1, L.w + 2, L.h + 5);
+    vg.globalCompositeOperation = 'destination-out';
+    Object.keys(L.p).forEach(function (nm?: any) {
+      if (statoDi(nm, o) !== o.filtro || (o.via && o.via[nm]) || (o.match && !o.match[nm])) return;
+      var d: any = doveSta(L, nm, o); if (!d) return;
+      var cy = d[1] - 0.35, gr = vg.createRadialGradient(d[0], cy, rW * 0.55, d[0], cy, rW); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      vg.fillStyle = gr; vg.fillRect(d[0] - rW, cy - rW, rW * 2, rW * 2);
+    });
+    g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(vc, 0, 0);
+    // E una luce morbida nel colore della voce, sopra ognuno di loro: risaltano anche di notte, quando i vicini spenti
+    // non fanno più luce (la prova misura il risalto: almeno una volta e mezzo quello senza voce).
+    g.setTransform(dpr * cam.k, 0, 0, dpr * cam.k, dpr * cam.ox, dpr * cam.oy); g.globalCompositeOperation = 'lighter';
+    Object.keys(L.p).forEach(function (nm?: any) {
+      if (statoDi(nm, o) !== o.filtro || (o.via && o.via[nm]) || (o.match && !o.match[nm])) return;
+      var d: any = doveSta(L, nm, o); if (!d) return;
+      var cy = d[1] - 0.35, rl = rW * 0.62, gr = g.createRadialGradient(d[0], cy, 0, d[0], cy, rl); gr.addColorStop(0, trasparente(COL[o.filtro] || COL.L, 0.42)); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gr; g.fillRect(d[0] - rl, cy - rl, rl * 2, rl * 2);
+    });
+    g.globalCompositeOperation = 'source-over';
+  }
   // le targhe, nitide in pixel veri
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   var nomi: any = { n: 'Nicola', v: 'Archivio', x: 'La macchina', b: 'Servizi', z: 'Piazza', q: 'Biblioteca', l: 'Zona relax', p: 'Cabine' };
@@ -112,21 +139,26 @@ export function disegnaFermo(cv?: any, L?: any, o?: any, cam?: any, dpr?: any): 
     });
   }
 }
-/** Fino a tanti al lavoro insieme, il segnalino porta il nome scritto (8, Fibonacci). Oltre, il nome si legge passandoci sopra. */
+/** Fino a tanti segnati insieme, il segnalino porta il nome scritto (8, Fibonacci). Oltre, il nome si legge passandoci sopra. */
 export const SEGNA_NOMI = 8;
-const ACQUA = COL.L, ACQUA_SCURA = '#06231f';
+/** Oltre tanti segnati insieme (21, Fibonacci: per esempio i 101 svegli) niente goccia: restano l'anello e la luce, e i nomi degli uffici si leggono. */
+export const SEGNA_GOCCE = 21;
+// La scritta sulla pillola: scura sui colori chiari, chiara sul grigio scuro dei «mai usati».
+const TESTO_SEGNO: any = { L: '#06231f', M: '#fff6ea' };
+function trasparente(hex?: any, a?: any): any { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
 // Il segnalino, in punti dello schermo: un anello che respira attorno alla persona e, sopra, la goccia (o la
-// pillola col nome, che indica la persona con un filo). Torna dove sta ognuno ([x, y, largo, alto, nome]):
-// il tocco e il passaggio del mouse guardano lì (Pianta.tsx), e la prova sullo schermo pure (c2-schermo).
-function segnalini(g?: any, L?: any, o?: any, cam?: any, t?: any, lav?: any, pillola?: any, presi?: any, dpr?: any): any {
-  var cw = g.canvas.width / dpr, ch = g.canvas.height / dpr, colpi: any[] = [];
+// pillola col nome, che indica la persona con un filo), nel colore del suo stato. Torna dove sta ognuno
+// ([x, y, largo, alto, nome, x persona, y persona]): il tocco e il passaggio del mouse guardano lì (Pianta.tsx),
+// e la prova sullo schermo pure (c2-schermo).
+function segnalini(g?: any, L?: any, o?: any, cam?: any, t?: any, lav?: any, pillola?: any, presi?: any, dpr?: any, lettera?: any): any {
+  var cw = g.canvas.width / dpr, ch = g.canvas.height / dpr, colpi: any[] = [], TINTA = COL[lettera] || COL.L, SCRITTA = TESTO_SEGNO[lettera] || '#1a1410', scrive = lettera === 'L';
   lav.forEach(function (nm?: any) {
     var d: any = doveSta(L, nm, o); if (!d) return;
     var X = cam.ox + d[0] * cam.k, Yc = cam.oy + (d[1] - 0.35) * cam.k;
     if (X < -40 || X > cw + 40 || Yc < -40 || Yc > ch + 60) return;
     var resp = (Math.sin(t * 1.887 + (hh(nm) % 13)) + 1) / 2, rA = Math.max(13, cam.k * 1.3), Yt = Yc - rA - 2 - 2 * resp;
-    g.fillStyle = 'rgba(60,192,176,0.16)'; g.beginPath(); g.arc(X, Yc, rA, 0, 7); g.fill();
-    g.globalAlpha = 0.55 + 0.45 * resp; g.strokeStyle = ACQUA; g.lineWidth = 2; g.beginPath(); g.arc(X, Yc, rA + 2 * resp, 0, 7); g.stroke(); g.globalAlpha = 1;
+    g.fillStyle = trasparente(TINTA, 0.16); g.beginPath(); g.arc(X, Yc, rA, 0, 7); g.fill();
+    g.globalAlpha = 0.55 + 0.45 * resp; g.strokeStyle = TINTA; g.lineWidth = 2; g.beginPath(); g.arc(X, Yc, rA + 2 * resp, 0, 7); g.stroke(); g.globalAlpha = 1;
     g.save(); g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 5; g.shadowOffsetY = 1;
     if (pillola[nm]) {
       g.font = '600 12px Inter, sans-serif';
@@ -138,19 +170,21 @@ function segnalini(g?: any, L?: any, o?: any, cam?: any, t?: any, lav?: any, pil
       if (urta(y0)) { var yg = Yc + rA + 5; if (!urta(yg) && yg + h < ch - 2) { y0 = yg; giu = true; } else while ((b = urta(y0))) y0 = b[1] - h - 3; }
       if (y0 < 2 && !giu) { giu = true; y0 = Yc + rA + 5; }
       var pb = giu ? y0 : y0 + h, px = Math.max(x0 + 11, Math.min(x0 + w - 11, X));
-      g.strokeStyle = ACQUA; g.lineWidth = 2; g.beginPath(); g.moveTo(px, pb); g.lineTo(X, giu ? Yc + rA + 1 : Yt); g.stroke();
-      g.fillStyle = ACQUA; rr(g, x0, y0, w, h, h / 2); g.fill();
+      g.strokeStyle = TINTA; g.lineWidth = 2; g.beginPath(); g.moveTo(px, pb); g.lineTo(X, giu ? Yc + rA + 1 : Yt); g.stroke();
+      g.fillStyle = TINTA; rr(g, x0, y0, w, h, h / 2); g.fill();
       g.beginPath(); g.moveTo(px - 5, pb); g.lineTo(px + 5, pb); g.lineTo(px, pb + (giu ? -5 : 5)); g.closePath(); g.fill();
       g.shadowColor = 'transparent';
-      for (var k = 0; k < 3; k++) { g.fillStyle = 'rgba(6,35,31,' + (0.35 + 0.65 * ((Math.sin(t * 5.66 - k) + 1) / 2)) + ')'; g.beginPath(); g.arc(x0 + 10 + k * 4.5, y0 + h / 2, 1.6, 0, 7); g.fill(); }
-      g.fillStyle = ACQUA_SCURA; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(nn, x0 + 26, y0 + h / 2 + 0.5);
-      presi.push([x0, y0, w]); colpi.push([x0, y0, w, h, nm]);
-    } else {
+      // Chi lavora ha tre puntini che scrivono; gli altri stati un puntino fermo.
+      if (scrive) for (var k = 0; k < 3; k++) { g.fillStyle = trasparente(SCRITTA, 0.35 + 0.65 * ((Math.sin(t * 5.66 - k) + 1) / 2)); g.beginPath(); g.arc(x0 + 10 + k * 4.5, y0 + h / 2, 1.6, 0, 7); g.fill(); }
+      else { g.fillStyle = SCRITTA; g.beginPath(); g.arc(x0 + 14.5, y0 + h / 2, 3, 0, 7); g.fill(); }
+      g.fillStyle = SCRITTA; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(nn, x0 + 26, y0 + h / 2 + 0.5);
+      presi.push([x0, y0, w]); colpi.push([x0, y0, w, h, nm, X, Yc]);
+    } else if (lav.length <= SEGNA_GOCCE) {
       var cy = Yt - 13;
-      g.fillStyle = ACQUA; g.beginPath(); g.moveTo(X, Yt); g.bezierCurveTo(X - 3, Yt - 3, X - 8, Yt - 8, X - 8, cy); g.arc(X, cy, 8, Math.PI, 0); g.bezierCurveTo(X + 8, Yt - 8, X + 3, Yt - 3, X, Yt); g.closePath(); g.fill();
+      g.fillStyle = TINTA; g.beginPath(); g.moveTo(X, Yt); g.bezierCurveTo(X - 3, Yt - 3, X - 8, Yt - 8, X - 8, cy); g.arc(X, cy, 8, Math.PI, 0); g.bezierCurveTo(X + 8, Yt - 8, X + 3, Yt - 3, X, Yt); g.closePath(); g.fill();
       g.shadowColor = 'transparent'; g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke();
       g.fillStyle = '#fff'; g.beginPath(); g.arc(X, cy, 3, 0, 7); g.fill();
-      presi.push([X - 9, Yt - 22, 18]); colpi.push([X - 9, Yt - 22, 18, 23, nm]);
+      presi.push([X - 9, Yt - 22, 18]); colpi.push([X - 9, Yt - 22, 18, 23, nm, X, Yc]);
     }
     g.restore();
   });
@@ -216,12 +250,18 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
   // cartellino del passaggio a farsi da parte, altrimenti il segnalino lampeggerebbe.
   // Chi cammina ha già il suo cartellino giallo; chi è spento da un filtro o da una ricerca non lo porta.
   // Misure di Fibonacci (8, 13, 21 punti), respiro di 30 × 111 ms (skill `armonia`).
-  var lav = Object.keys(L.p).filter(function (nm?: any) { return statoDi(nm, o) === 'L' && !(o.via && o.via[nm]) && !(o.match && !o.match[nm]) && !(o.filtro && o.filtro !== 'L'); });
+  // Con una voce scelta in «Il punto» (Nicola, 9/12/2026 alle 23:55: «quelli che hanno consegnato faccio ancora
+  // fatica a distinguerli … si deve distinguere molto meglio il soggetto») il segnalino passa a chi è di quella
+  // voce, nel suo colore: verde chi ha consegnato, rosso chi ha un errore, blu chi è sveglio, e così via.
+  var segno = o.filtro || 'L';
+  var lav = Object.keys(L.p).filter(function (nm?: any) { return statoDi(nm, o) === segno && !(o.via && o.via[nm]) && !(o.match && !o.match[nm]); });
   var conNome = o.filtro === 'L' || lav.length <= SEGNA_NOMI, pillola: any = {};
   lav.forEach(function (nm?: any) { if (conNome && !scritto[nm] && nm !== o.sel) pillola[nm] = 1; });
   if (o.hover && o.hover !== o.sel && L.p[o.hover] && !(o.via && o.via[o.hover]) && !pillola[o.hover]) { var hv: any = doveSta(L, o.hover, o), hc = statoDi(o.hover, o); tags.push([o.hover + ' · ' + (alPosto(L, o, o.hover) ? DOVE_POSTO[o.posto[o.hover]] : DOVE_ST[hc]), hv[0], hv[1] - 1.75, 0]); }
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   var cw = g.canvas.width / dpr, presi: any[] = [];
+  // Con una voce scelta, in alto a destra c'è il tasto «Vedi solo: … ✕» (Ufficio.tsx): nomi e cartellini non ci finiscono sotto.
+  if (o.filtro) presi.push([cw - 293, 8, 285, 48]);
   L._cartellini = []; L._scelto = null;
   // La persona scelta tiene il suo nome al suo posto, colorato e sopra l'anello e i fili: si legge pulito.
   (L._nomi || []).forEach(function (n?: any) {
@@ -232,7 +272,7 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
     presi.push([n[0], n[1], n[2]]); // i cartellini qui sotto lo scansano invece di coprirlo
   });
   // I segnalini, sotto ai cartellini: un cartellino (passaggio, colleghi, chi cammina) li scansa.
-  L._segnalini = segnalini(g, L, o, cam, t, lav, pillola, presi, dpr);
+  L._segnalini = segnalini(g, L, o, cam, t, lav, pillola, presi, dpr, segno);
   // I compiti in viaggio (Nicola, 9/12/2026): sopra chi ha un tuo compito, un fumetto coi puntini e i minuti da quando
   // l'hai dato; un «!» rosso se l'ultimo è andato in errore. Solo dati veri: arrivano dalla coda dei compiti.
   L._fumetti = [];

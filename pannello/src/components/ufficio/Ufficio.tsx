@@ -2032,10 +2032,14 @@ export default function Ufficio() {
                 Prova · niente di vero
               </div>
             )}
-            {/* Sul telefono la legenda copriva il fondo della pianta: lì sta sotto, fuori dal disegno. */}
-            <div className="absolute bottom-[13px] left-[13px] flex flex-wrap gap-[10px] rounded-[12px] px-[13px] py-[8px] text-[12px] text-[#d9cfc2] max-[899px]:hidden" style={{ background: "rgba(30,25,21,0.8)", border: "1px solid rgba(255,236,214,0.08)" }}>
-              {legenda}
-            </div>
+            {/* Sul telefono la legenda copriva il fondo della pianta: lì sta sotto, fuori dal disegno. Sul computer, con
+                una voce scelta («Vedi solo: …»), la legenda si toglie: copriva proprio l'ultima fila di uffici, e chi era
+                di quella voce lì sotto non si vedeva (Nicola, 9/12/2026). La voce scelta la dice già il tasto in alto. */}
+            {!filtro && (
+              <div className="absolute bottom-[13px] left-[13px] flex flex-wrap gap-[10px] rounded-[12px] px-[13px] py-[8px] text-[12px] text-[#d9cfc2] max-[899px]:hidden" style={{ background: "rgba(30,25,21,0.8)", border: "1px solid rgba(255,236,214,0.08)" }}>
+                {legenda}
+              </div>
+            )}
             {suggerimento && sede && !zoom && (
               <div role="note" className="pointer-events-none absolute bottom-[13px] left-1/2 w-max max-w-[calc(100%-26px)] -translate-x-1/2 rounded-[12px] px-[13px] py-[8px] text-center text-[13px] font-semibold leading-[1.45] text-[#1a1410] min-[900px]:hidden" style={{ background: "#f3ebe0", boxShadow: "0 8px 21px rgba(0,0,0,0.35)" }}>
                 {copre ? "Trascina di lato · due dita per ingrandire · tocca un ufficio" : "Due dita per ingrandire · tocca un ufficio"}
