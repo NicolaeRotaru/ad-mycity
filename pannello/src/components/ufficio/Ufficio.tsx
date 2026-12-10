@@ -36,6 +36,7 @@ import Pianta, { type OpzioniPianta, type PiantaHandle } from "./Pianta";
 import Scheda, { giornoBreve, quando } from "./Scheda";
 import { compitoCaccia, rispostaPer, type LavoroTrovato } from "@/lib/ufficio/caccia";
 import { CasellaLavoriTrovati, TrovatiDelSenior, useLavoriTrovati } from "./CasellaLavoriTrovati";
+import { RiquadroSveglia } from "./RiquadroSveglia";
 import { ScrivaniaSenior } from "./ScrivaniaSenior";
 import RispostaChat from "./RispostaChat";
 import { useStrato } from "@/lib/useStrato";
@@ -1153,6 +1154,7 @@ export default function Ufficio() {
           affida={affidaTrovato}
           rispondi={rispondiTrovato}
         />
+        <RiquadroSveglia />
         {frasi.length ? (
           frasi.slice(0, 5).map((f) => (
             <div key={f.titolo} className="flex gap-[13px]">

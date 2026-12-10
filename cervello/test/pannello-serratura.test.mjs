@@ -137,7 +137,7 @@ test("le chiamate macchina passano SOLO col token, e solo se è configurato", ()
   assert.equal(ammessa({ header: { authorization: "Bearer qualunque" }, token: "" }), false);
 });
 
-test("le esenzioni sono quattro, dichiarate e motivate: il battito e le tre porte di n8n verso l'ufficio", () => {
+test("le esenzioni sono cinque, dichiarate e motivate: il battito e le quattro porte di n8n verso l'ufficio", () => {
   assert.equal(ammessa({ percorso: "/api/heartbeat" }), true, "cron esterno, ha il suo CRON_SECRET");
   // 8/12/2026: n8n (flusso 28) rimette la risposta dell'AD; la difesa è difesaEsitoCompito, provata in c1 e ufficio-via-ad.
   assert.equal(ammessa({ percorso: "/api/ufficio/compito/esito" }), true, "n8n non è un browser: la difesa la esegue la rotta");
@@ -147,9 +147,13 @@ test("le esenzioni sono quattro, dichiarate e motivate: il battito e le tre port
   assert.equal(ammessa({ percorso: "/api/ufficio/turno" }), true, "n8n non è un browser: la difesa la esegue la rotta");
   assert.equal(ammessa({ percorso: "/api/ufficio/orfani" }), true, "n8n non è un browser: la difesa la esegue la rotta");
   assert.equal(ammessa({ percorso: "/api/ufficio/lavori-trovati" }), false, "la casella dei lavori trovati resta dietro la serratura");
+  // 10/12/2026: la sveglia dei senior (flussi 28c e 21). La porta di n8n è esente; la lettura per la pagina, su un
+  // percorso diverso apposta, resta dietro la serratura: l'esenzione vale per percorso.
+  assert.equal(ammessa({ percorso: "/api/ufficio/sveglia" }), true, "n8n non è un browser: la difesa la esegue la rotta");
+  assert.equal(ammessa({ percorso: "/api/ufficio/sveglie" }), false, "la lettura delle sveglie resta dietro la serratura");
   assert.deepEqual(
     ESENTI.map((e) => e.path),
-    ["/api/heartbeat", "/api/ufficio/compito/esito", "/api/ufficio/turno", "/api/ufficio/orfani"],
+    ["/api/heartbeat", "/api/ufficio/compito/esito", "/api/ufficio/turno", "/api/ufficio/sveglia", "/api/ufficio/orfani"],
     "se qualcuno aggiunge un'esenzione, questo test lo dice",
   );
   for (const e of ESENTI) assert.ok(e.perche && e.perche.length > 20, `l'esenzione ${e.path} deve portare il motivo scritto`);

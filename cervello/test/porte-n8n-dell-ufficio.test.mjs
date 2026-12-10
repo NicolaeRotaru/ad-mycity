@@ -1,10 +1,12 @@
 #!/usr/bin/env node
-// LE DUE PORTE DA CUI N8N FA DA OROLOGIO ALL'UFFICIO, MONTATE DAVVERO (collaudo del 10/12/2026).
+// LE PORTE DA CUI N8N FA DA OROLOGIO ALL'UFFICIO, MONTATE DAVVERO (collaudo del 10/12/2026).
 //
-// Il server dell'AD è spento dal 24/11. Il flusso n8n «28b · Turno dei senior» chiama due rotte del Pannello:
-//   POST /api/ufficio/turno   → una volta a settimana scrive UN compito per l'AD: il turno dei senior;
-//   POST /api/ufficio/orfani  → ogni 15 minuti chiude in «errore» i compiti dell'ufficio rimasti senza risposta.
-// Tutte e due sono senza login (n8n non è un browser) e le difende il segreto dei compiti.
+// Il server dell'AD è spento dal 24/11. I flussi n8n chiamano tre rotte del Pannello:
+//   POST /api/ufficio/turno   → una volta a settimana scrive UN compito per l'AD: il turno dei senior (28b);
+//   POST /api/ufficio/orfani  → ogni 15 minuti chiude in «errore» i compiti dell'ufficio rimasti senza risposta (28b);
+//   POST /api/ufficio/sveglia → ogni 15 minuti (28c) e quando un segnale scatta (21) sveglia i senior con un lavoro vero.
+// Sono senza login (n8n non è un browser) e le difende il segreto dei compiti. La lettura della sveglia per la pagina,
+// GET /api/ufficio/sveglie, invece chiede il login.
 //
 // Perché questa prova esiste. Il primo collaudo le aveva provate solo leggendone il testo, e otto difetti
 // rimessi a mano passavano verdi: la porta senza il rifiuto, il segreto letto dalla variabile sbagliata,
@@ -17,7 +19,8 @@
 
 import { registerHooks } from "node:module";
 import { randomUUID } from "node:crypto";
-import { existsSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { test } from "node:test";
@@ -79,7 +82,9 @@ const comeLike = (modello, s) =>
 function filtra(params) {
   let r = righe.slice();
   for (const [k, v] of params) {
-    if (["select", "order", "limit"].includes(k)) continue;
+    // «or» (le righe dei compiti con PRESO/CHIUSO/TROVATO, lette dalla caccia) non restringe: il finto dà tutte le
+    // righe, e la caccia le rilegge una per una. Un di più non cambia niente: un di meno nasconderebbe un lavoro affidato.
+    if (["select", "order", "limit", "or"].includes(k)) continue;
     const punto = v.indexOf(".");
     const op = v.slice(0, punto);
     const val = v.slice(punto + 1);
@@ -146,6 +151,10 @@ const { NextRequest } = await import(pathToFileURL(join(REPO, "pannello/node_mod
 const turno = await import(join(SRC, "app/api/ufficio/turno/route.ts"));
 const orfaniRotta = await import(join(SRC, "app/api/ufficio/orfani/route.ts"));
 const { preparaTurno, MINUTI_ORFANO, INIZIO_MOTIVO_ORFANO } = await import(join(SRC, "lib/ufficio/turno.ts"));
+const svegliaRotta = await import(join(SRC, "app/api/ufficio/sveglia/route.ts"));
+const sveglieRotta = await import(join(SRC, "app/api/ufficio/sveglie/route.ts"));
+const { SEGNO_SVEGLIA, INIZIO_NON_PARTITA, eSveglia, leggiChiavi, chiaveSegnale } = await import(join(SRC, "lib/ufficio/sveglia.ts"));
+const { rigaTrovato } = await import(join(SRC, "lib/ufficio/caccia.ts"));
 
 function da_capo() {
   righe = [];
@@ -168,6 +177,7 @@ async function chiama(rotta, percorso, corpo, header = { "x-mycity-segreto": SEG
 }
 const alTurno = (corpo, header) => chiama(turno, "/api/ufficio/turno", corpo, header);
 const agliOrfani = (corpo, header) => chiama(orfaniRotta, "/api/ufficio/orfani", corpo, header);
+const allaSveglia = (corpo, header) => chiama(svegliaRotta, "/api/ufficio/sveglia", corpo, header);
 const scritture = () => chiamate.filter((c) => c.host !== "n8n.finto.test" && c.metodo !== "GET");
 const versoN8n = () => chiamate.filter((c) => c.host === "n8n.finto.test");
 
@@ -181,6 +191,7 @@ const riga = (o) => ({ id: randomUUID(), created_at: fa(300), updated_at: fa(300
 for (const [nome, chiamaLa] of [
   ["il turno", alTurno],
   ["gli orfani", agliOrfani],
+  ["la sveglia", allaSveglia],
 ]) {
   test(`${nome}: senza il segreto giusto risponde 401 e non tocca né la coda né n8n`, async () => {
     da_capo();
@@ -403,4 +414,163 @@ test("se la coda non si legge gli orfani rispondono 503 e non scrivono", async (
   const r = await agliOrfani({ prova: false });
   assert.equal(r.status, 503);
   assert.equal(scritture().length, 0);
+});
+
+// ── La sveglia dei senior ─────────────────────────────────────────────────────────────────────────────────────────────
+// La caccia legge il registro dei lavori trovati dal disco (senza OBSIDIAN_* il vault è la cartella MyCity-Vault accanto
+// a dove gira il processo): la prova gira in una casa finta, così il registro vero del vault non cambia l'esito.
+// Il marketplace non è collegato (nessuna MARKETPLACE_SUPABASE_*): la caccia lo dice «non letto».
+const CASA = join(mkdtempSync(join(tmpdir(), "sveglia-")), "casa");
+mkdirSync(join(CASA, "MyCity-Vault", "90-Memoria-AI"), { recursive: true });
+function casaFinta(registro = "") {
+  writeFileSync(join(CASA, "MyCity-Vault", "90-Memoria-AI", "LAVORI-TROVATI.md"), registro);
+  process.chdir(CASA);
+}
+const ROSSO_F1 = { id: "ordini-fermi", colore: "🔴", firma: "ordini-fermi:ordine-101", titolo: "1 ordine fermo da più di 3 ore" };
+
+test("la sveglia in prova (corpo vuoto, prova vera, «false» scritto) non scrive e non chiama n8n, anche con un segnale", async () => {
+  for (const corpo of [undefined, "", {}, { prova: true }, { prova: "false" }, { segnali: [ROSSO_F1] }, { prova: 0, segnali: [ROSSO_F1] }]) {
+    da_capo();
+    casaFinta();
+    const r = await allaSveglia(corpo);
+    assert.equal(r.status, 200, JSON.stringify(corpo));
+    assert.equal(r.j.prova, true, `corpo ${JSON.stringify(corpo)}: doveva restare una prova`);
+    assert.equal(scritture().length, 0, "in prova non si scrive nella coda");
+    assert.equal(versoN8n().length, 0, "in prova n8n non riceve niente");
+    assert.equal(righe.length, 0);
+  }
+  da_capo();
+  casaFinta();
+  const conSegnale = await allaSveglia({ segnali: [ROSSO_F1] });
+  assert.deepEqual(conSegnale.j.scelti.map((x) => x.senior), ["operations"], "in prova dice chi sveglierebbe");
+  assert.ok(eSveglia(conSegnale.j.richiesta));
+  assert.deepEqual(conSegnale.j.conti, { oggi: 0, rossi_oggi: 0, ultima_ora: 0 });
+  assert.ok(conSegnale.j.avvisi.length === 0, "con un segnale l'avviso del marketplace non serve");
+  const vuota = await allaSveglia({});
+  assert.deepEqual(vuota.j.avvisi, ["dati del marketplace non letti"]);
+});
+
+test("la sveglia vera scrive UNA riga, la manda al 28 con la fonte «sveglia» e la segna in corso; la seconda volta niente", async () => {
+  da_capo();
+  casaFinta();
+  const r = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+  assert.equal(r.status, 200, JSON.stringify(r.j));
+  assert.equal(r.j.via, "ad");
+  assert.equal(righe.length, 1, "una sveglia, una riga");
+  const [scritta] = righe;
+  assert.equal(r.j.id, scritta.id);
+  assert.equal(scritta.stato, "in_corso");
+  assert.ok(!scritta.esperto, "è un compito per l'AD");
+  assert.ok(eSveglia(scritta.richiesta));
+  assert.ok(scritta.richiesta.startsWith(`[ufficio] Compito di Nicola per «AD» · ${SEGNO_SVEGLIA} il `));
+  assert.deepEqual(leggiChiavi(scritta.richiesta), [chiaveSegnale("ordini-fermi", ROSSO_F1.firma)]);
+  const inviati = versoN8n();
+  assert.equal(inviati.length, 1, "un solo invio");
+  assert.equal(inviati[0].corpo.fonte, "sveglia");
+  assert.equal(inviati[0].corpo.chi, "AD");
+  assert.equal(inviati[0].corpo.lavoro_id, scritta.id);
+  assert.equal(inviati[0].header["x-mycity-segreto"], SEGRETO);
+  // Lo stesso segnale un attimo dopo (n8n che riprova, o il 21 e il 28c insieme): niente, e nessuna scrittura.
+  const prima = chiamate.length;
+  const due = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+  assert.equal(due.status, 200);
+  assert.equal(due.j.niente, true);
+  assert.equal(due.j.scartati[0].motivo, "già svegliato per lo stesso problema");
+  assert.equal(due.j.conti.oggi, 1);
+  assert.equal(righe.length, 1);
+  assert.equal(chiamate.slice(prima).filter((c) => c.metodo !== "GET").length, 0, "la seconda non scrive e non chiama n8n");
+});
+
+test("la sveglia vera senza nessuno da svegliare risponde «niente» e non scrive", async () => {
+  da_capo();
+  casaFinta();
+  for (const corpo of [{ prova: false }, { prova: false, segnali: [{ ...ROSSO_F1, id: "payout-fermo" }] }, { prova: false, segnali: [{ ...ROSSO_F1, id: "segnale-inventato" }] }]) {
+    const r = await allaSveglia(corpo);
+    assert.equal(r.status, 200);
+    assert.equal(r.j.niente, true, JSON.stringify(corpo));
+  }
+  assert.equal(scritture().length, 0);
+  assert.equal(versoN8n().length, 0);
+});
+
+test("un lavoro rosso della caccia sveglia il suo senior una volta: col segno nel compito, il giro dopo è già affidato", async () => {
+  da_capo();
+  const { riga: rigaRegistro, id } = rigaTrovato({
+    senior: "customer-success",
+    titolo: "Richiama il cliente che ha lasciato una stella",
+    perche: "Una recensione da 1 stella su 5 arrivata ieri (database del sito, letto il 10/12)",
+    colore: "rosso",
+    quando: "2026-12-10 09:00",
+    roster: new Set(["customer-success"]),
+  });
+  casaFinta(`# Lavori trovati\n\n${rigaRegistro}\n`);
+  const r = await allaSveglia({ prova: false });
+  assert.equal(r.status, 200, JSON.stringify(r.j));
+  assert.deepEqual(r.j.scelti.map((x) => [x.senior, x.chiave]), [["customer-success", `t:${id}`]]);
+  assert.equal(righe.length, 1);
+  assert.ok(righe[0].richiesta.includes(`(lavoro trovato ${id})`), "il segno in chiaro: la casella lo vede affidato");
+  const due = await allaSveglia({ prova: false });
+  assert.equal(due.j.niente, true, "il lavoro ora è affidato alla sveglia aperta: non si risveglia");
+  assert.equal(righe.length, 1);
+});
+
+test("se la coda non si legge la sveglia non parte: 503, nessuna riga, nessun invio", async () => {
+  da_capo();
+  casaFinta();
+  dbGiu = true;
+  const r = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+  assert.equal(r.status, 503);
+  assert.equal(scritture().length, 0);
+  assert.equal(versoN8n().length, 0);
+});
+
+test("n8n che rifiuta: la riga va in errore «La sveglia non è partita» e non ferma la sveglia dopo; n8n muto: resta in coda e conta", async () => {
+  da_capo();
+  casaFinta();
+  n8n = { status: 404, corpo: { errore: "flusso spento" }, lancia: null };
+  const rifiutata = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+  assert.equal(rifiutata.status, 502);
+  assert.equal(righe[0].stato, "errore");
+  assert.ok(righe[0].risultato.startsWith(INIZIO_NON_PARTITA), righe[0].risultato);
+  n8n = { status: 200, corpo: { ok: true }, lancia: null };
+  const dopo = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+  assert.equal(dopo.j.via, "ad", "una sveglia mai partita non blocca la stessa chiave");
+  assert.equal(dopo.j.conti.oggi, 0, "e non conta nei tetti");
+  assert.equal(righe.length, 2);
+
+  da_capo();
+  casaFinta();
+  n8n.lancia = "fetch failed";
+  const incerta = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+  assert.equal(incerta.j.via, "incerto");
+  assert.equal(righe[0].stato, "in_attesa", "non si sa se n8n l'ha presa: non si dichiara niente");
+  n8n.lancia = null;
+  const ancora = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+  assert.equal(ancora.j.niente, true, "una sveglia forse partita conta: nel dubbio non se ne dà un'altra");
+});
+
+test("un corpo storto si rifiuta (400) senza scrivere", async () => {
+  da_capo();
+  casaFinta();
+  const tanti = Array.from({ length: 21 }, (_, i) => ({ ...ROSSO_F1, firma: `f${i}` }));
+  for (const corpo of [
+    "{non è json",
+    JSON.stringify([1, 2]),
+    JSON.stringify({ segnali: tanti, prova: false }),
+    JSON.stringify({ segnali: [{ ...ROSSO_F1, colore: "blu" }], prova: false }),
+    JSON.stringify({ senior: ["fornaio"], prova: false }),
+  ]) {
+    const r = await allaSveglia(corpo);
+    assert.equal(r.status, 400, corpo.slice(0, 80));
+  }
+  assert.equal(chiamate.length, 0, "il rifiuto arriva prima di leggere o scrivere qualcosa");
+});
+
+test("la lettura delle sveglie per la pagina chiede il login: senza, 401 e nessuna lettura", async () => {
+  da_capo();
+  const req = new NextRequest("https://pannello.finto.test/api/ufficio/sveglie", { method: "GET", headers: { "x-mycity-segreto": SEGRETO } });
+  const res = await sveglieRotta.GET(req);
+  assert.equal(res.status, 401);
+  assert.equal((await res.json()).login, true);
+  assert.equal(chiamate.length, 0, "senza login non legge nemmeno la coda");
 });
