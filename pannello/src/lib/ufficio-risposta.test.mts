@@ -69,6 +69,35 @@ test("«Tocca a te» solo quando chiede davvero qualcosa", () => {
     assert.equal(chiedeQualcosa(f), false, f);
 });
 
+test("dopo un «niente» la richiesta all'infinito resta una richiesta, e i «niente» comuni restano niente", () => {
+  // Il terzo collaudo del 10/12: 13 richieste su 30 scritte all'infinito si leggevano «Fatto», e 18 «niente» su 75
+  // diventavano «Tocca a te». L'AD scrive spesso il «Tocca a te» all'infinito («unire la #259», «decidere se…»).
+  for (const f of [
+    "Niente di urgente: unire la PR quando vuoi.",
+    "Niente, solo unire la #1297.",
+    "Niente di urgente. Mi serve il tuo sì sul testo entro domani.",
+    "Niente, solo dirmi se procedo.",
+    "Nessuna firma: basta un tuo «ok» in chat.",
+    "Niente per adesso, poi però dovrai dare l'ok.",
+    "Niente: però va accesa la chiave.",
+    "Nulla da firmare; c'è da inserire il codice nel pannello.",
+  ])
+    assert.equal(chiedeQualcosa(f), true, f);
+  for (const f of [
+    "Niente oggi.",
+    "Niente adesso.",
+    "Nessun intervento.",
+    "Nessuna decisione da prendere.",
+    "Niente da segnalare.",
+    "Niente da approvare.",
+    "Niente in sospeso.",
+    "Niente: la PR la unisco io.",
+    "Nessuna risposta richiesta.",
+    "Non ti serve fare niente.",
+  ])
+    assert.equal(chiedeQualcosa(f), false, f);
+});
+
 test("«**Tocca a te:**» da solo sulla riga, col testo dopo una riga vuota, resta una richiesta", () => {
   for (const testo of ["Il punto adesso\n\n**Tocca a te:**\n\nfirma la bozza.", "Il punto adesso\n\n- **Tocca a te:**\n\n  - firma la bozza", "**Tocca a te**:\nfirma la bozza."]) {
     const p = leggiPunto(testo);

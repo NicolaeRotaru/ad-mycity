@@ -87,10 +87,10 @@ export function leggiPunto(testo: string | null | undefined): Punto {
 // guardava solo l'inizio e ne nascondeva sei). Il confine della parola è scritto a mano con /u: `\b` non scatta dopo
 // una lettera accentata. Nel dubbio vince «chiede qualcosa»: una richiesta nascosta costa più di una vista per niente.
 const NIENTE_PER_TE =
-  /^(?:(?:per ora|per adesso|per il momento|al momento|adesso|oggi|ancora)[,:]?\s+)?(?:niente|nulla|nessuna|no|zero|n\/a|non (?:ti )?serve(?: (?:altro|niente|nulla))?|non c['’]è (?:niente|nulla)|non devi fare (?:niente|nulla)|non ti chiedo (?:niente|nulla)|non ho bisogno di (?:niente|nulla))(?:\s+(?:decisione|azione|richiesta|firma|domanda|scelta|di urgente|da fare|da firmare|da decidere|per te|per ora|per adesso|da parte tua|di nuovo))*\s*(?:[.,;:!…—–»"”)]|$)/iu;
+  /^(?:(?:per ora|per adesso|per il momento|al momento|adesso|oggi|ancora)[,:]?\s+)?(?:niente|nulla|nessun[oa]?|no|zero|n\/a|non (?:ti )?serve(?: (?:altro|niente|nulla))?|non c['’]è (?:niente|nulla)|non devi fare (?:niente|nulla)|non ti serve fare (?:niente|nulla)|non ti chiedo (?:niente|nulla)|non ho bisogno di (?:niente|nulla))(?:\s+(?:nuova|nuove|decisione|azione|richiesta|richiesto|risposta|firma|domanda|scelta|intervento|problema|altro|di urgente|di bloccante|da fare|da firmare|da decidere|da prendere|da segnalare|da approvare|da unire|in sospeso|per te|per ora|per adesso|per oggi|oggi|adesso|ora|da parte tua|di nuovo))*\s*(?:[.,;:!…—–»"”)]|$)/iu;
 // Dopo il «niente», un verbo di richiesta riapre la domanda: «oggi niente, domani firma il contratto».
 const VERBO_RICHIESTA =
-  /(?:^|[^\p{L}])(?:firm\p{L}*|approv\p{L}*|scegli\p{L}*|rispond\p{L}*|scrivi(?:mi|lo|la)?|decid\p{L}*|unisc\p{L}*|guard\p{L}*|mand\p{L}*|conferm\p{L}*|chiam\p{L}*|paga(?:lo|la)?|dimmi|dammi|controll\p{L}*|apri|clicca|incolla|metti|fammi sapere)(?=$|[^\p{L}])/iu;
+  /(?:^|[^\p{L}])(?:firm\p{L}*|approv\p{L}*|scegli\p{L}*|rispond\p{L}*|scriv(?:i|ere)(?:mi|lo|la)?|decid\p{L}*|unisci\p{L}*|unir(?:e|l[ao])|guard\p{L}*|mand\p{L}*|conferm\p{L}*|chiam\p{L}*|pag(?:a|are)(?:lo|la)?|dimmi|dirmi|dammi|darmi|controll\p{L}*|apri(?:re|rlo|rla)?|clicca(?:re)?|incolla(?:re)?|mett(?:i|ere)|inserir\p{L}*|sistem[ai]\p{L}*|entra(?:re)?|accend\p{L}*|fammi sapere|(?:il|un) (?:tuo )?[«"“]?(?:sì|si|ok|via)|dare l['’]ok|va (?:accesa|acceso))(?=$|[^\p{L}])/iu;
 export function chiedeQualcosa(toccaATe: string | null): boolean {
   if (!toccaATe) return false;
   const t = toccaATe.replace(/^[«"“(]/, "").trim();

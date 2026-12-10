@@ -8,7 +8,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { leggiCompitiConImpronta, lettoreCompiti } from "./ufficio/leggi-compiti.ts";
+import { leggiCompitiConImpronta, lettoreCompiti, type LetturaLista } from "./ufficio/leggi-compiti.ts";
 
 /** Una rotta finta che fa come quella vera: 304 se l'impronta mandata è quella dei compiti di adesso. */
 function rotta(compiti: unknown[], impronta: string) {
@@ -92,8 +92,39 @@ test("due letture sovrapposte: la vecchia che torna dopo con 304 non rimette l'i
   const nuova = await l.leggi();
   assert.deepEqual(nuova, { cambiata: true, lista: null });
   sbloccaVecchia(new Response(null, { status: 304 }));
-  assert.equal(await vecchia, null, "la lettura superata non tocca niente");
+  assert.deepEqual(await vecchia, { cambiata: false }, "un 304 arrivato tardi non tocca niente");
   assert.equal(l.impronta, null, "l'impronta resta scordata");
   assert.deepEqual(await l.leggi(), { cambiata: true, lista: [{ id: "a" }] });
   assert.deepEqual(mandate, [null, '"v1"', '"v1"', null]);
+});
+
+test("rete lenta: ogni lettura dura più del giro, e la lista nuova arriva lo stesso", async () => {
+  // Il terzo collaudo del 10/12: con il giro dei 13 secondi e letture da 14, la regola «scarta se ne è partita una più
+  // nuova» scartava tutto, e la risposta non compariva mai. Qui un giro ogni 20 ms e letture da 30.
+  const l = lettoreCompiti<{ id: string }>(
+    () => new Promise((ok) => setTimeout(() => ok(new Response(JSON.stringify({ compiti: [{ id: "a" }] }), { status: 200, headers: { ETag: '"v2"' } })), 30)),
+  );
+  const esiti: (LetturaLista<{ id: string }> | null)[] = [];
+  const giri: Promise<void>[] = [];
+  for (let i = 0; i < 6; i++) {
+    giri.push(l.leggi().then((r) => void esiti.push(r)));
+    await new Promise((r) => setTimeout(r, 20));
+  }
+  await Promise.all(giri);
+  assert.ok(esiti.filter((r) => r?.cambiata).length >= 5, `liste applicate: ${JSON.stringify(esiti)}`);
+  assert.equal(l.impronta, '"v2"');
+});
+
+test("una lista vecchia che torna dopo una più nuova si scarta", async () => {
+  let sbloccaVecchia: (r: Response) => void = () => {};
+  const coda: (() => Promise<Response>)[] = [
+    () => new Promise<Response>((r) => (sbloccaVecchia = r)),
+    async () => new Response(JSON.stringify({ compiti: [{ id: "nuovo" }] }), { status: 200, headers: { ETag: '"v2"' } }),
+  ];
+  const l = lettoreCompiti<{ id: string }>(async () => coda.shift()!());
+  const vecchia = l.leggi();
+  assert.deepEqual(await l.leggi(), { cambiata: true, lista: [{ id: "nuovo" }] });
+  sbloccaVecchia(new Response(JSON.stringify({ compiti: [{ id: "vecchio" }] }), { status: 200, headers: { ETag: '"v1"' } }));
+  assert.equal(await vecchia, null, "la lista vecchia non rimette sé stessa né la sua impronta");
+  assert.equal(l.impronta, '"v2"');
 });

@@ -101,9 +101,10 @@ before(async () => {
         out = out.filter((r) => re.test(String(r[k] ?? "")));
       }
     }
-    // Come PostgREST: `limit` taglia la lista.
+    // Come PostgREST: `limit` taglia la lista. E come Supabase: oltre 1000 righe taglia da solo, in silenzio («Max rows»),
+    // qualunque `limit` gli si chieda (terzo collaudo del 10/12: senza, il tetto del battito non aveva una prova).
     const limite = Number(u.searchParams.get("limit"));
-    if (Number.isFinite(limite) && limite > 0) out = out.slice(0, limite);
+    out = out.slice(0, Math.min(Number.isFinite(limite) && limite > 0 ? limite : Infinity, 1000));
     res.setHeader("content-type", "application/json");
     res.end(JSON.stringify(out));
   });
@@ -284,5 +285,27 @@ test("battito: un compito appeso chiuso dalla pulizia non conta come lavoro; un 
     for (const nome of ["finanza", "tech", "vendite"]) assert.ok(chi.includes(nome), `${nome} conta: ${chi.join(", ")}`);
   } finally {
     righe.splice(righe.length - nuove.length, nuove.length);
+  }
+});
+
+test("battito: se la memoria ne dà 1000, la lista è tagliata e il battito dice «non letti» invece di contare meno lavoro", async () => {
+  const { leggiLavoriFinitiDal } = await import("@/lib/store");
+  const { lavoriPerBattito } = await import("@/lib/ufficio/battito");
+  const adesso = Date.parse("2026-12-10T00:00:00Z");
+  const base = { created_at: "2026-12-09T10:00:00Z", updated_at: "2026-12-09T11:30:00Z", tipo: "chat", richiesta: "x", stato: "fatto", esperto: "analista", risultato: "Fatto." };
+  const metti = (n: number) => Array.from({ length: n }, (_, i) => ({ ...base, id: `eeeeeeee-0000-4000-8000-${String(i).padStart(12, "0")}` }));
+  const gia = (await lavoriPerBattito(leggiLavoriFinitiDal, adesso))?.length ?? 0; // le righe delle altre prove
+  for (const [quante, attese] of [
+    [999, 999],
+    [1001, null],
+  ] as const) {
+    const nuove = metti(quante - gia);
+    righe.push(...nuove);
+    try {
+      const lette = await lavoriPerBattito(leggiLavoriFinitiDal, adesso);
+      assert.equal(lette === null ? null : lette.length, attese, `${quante} righe nella memoria`);
+    } finally {
+      righe.splice(righe.length - nuove.length, nuove.length);
+    }
   }
 });
