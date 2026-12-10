@@ -341,10 +341,15 @@ export function partiChat(
   quando: (iso: string) => string,
   nome: (chi: string) => string = (x) => x,
 ): { titolo: string; dettaglio: string; senzaRisposta: boolean } {
-  const chi = c.squadra ? `squadra ${c.chi}` : nome(c.chi);
+  const chi = chiDi(c, nome);
   const titolo = c.genere === "caccia" ? (c.titolo === TITOLO_TURNO ? TITOLO_TURNO : chi) : c.titolo;
   const dettaglio = [c.genere === "caccia" ? null : chi, quando(c.ultima), c.messaggi > 1 ? `${c.messaggi} messaggi` : null].filter(Boolean).join(" · ");
   return { titolo, dettaglio, senzaRisposta: c.senzaRisposta };
+}
+
+/** Chi ha preso il primo messaggio della chat, come lo legge Nicola. */
+function chiDi(c: ChatUfficio, nome: (chi: string) => string = (x) => x): string {
+  return c.squadra ? `squadra ${c.chi}` : nome(c.chi);
 }
 
 /** Per cercare: minuscole e senza accenti, così «perché» si trova anche scrivendo «perche». */
@@ -357,8 +362,10 @@ export const NOME_ARCHIVIATE = "Archiviate";
 /**
  * Il menu delle chat (Nicola, 10/12/2026: «migliora la lista delle chat e falla diventare un menu che si apre con
  * l'icona delle 3 righe»). I tre gruppi di prima, nello stesso ordine, e le archiviate in un gruppo loro in fondo: non
- * più mescolate alle altre con «(archiviata)» davanti. La ricerca guarda titolo, chi, data e nome del gruppo, senza
- * accenti; ogni parola scritta deve esserci. I gruppi vuoti non compaiono. Funzione pura.
+ * più mescolate alle altre con «(archiviata)» davanti. La ricerca guarda solo titolo e chi, senza accenti, più le parole
+ * «senza risposta» sulle chat rimaste senza: la data e il nome del gruppo no, perché «dic» o «lavoro» trovavano tutte
+ * le chat (collaudo del 10/12/2026: «lavoro» dava 49 cacce su 49). Ogni parola scritta deve esserci. I gruppi vuoti non
+ * compaiono. Funzione pura.
  */
 export function menuDelleChat(
   tutte: readonly ChatUfficio[],
@@ -367,10 +374,10 @@ export function menuDelleChat(
   const parole = piega(o.cerca ?? "").split(/\s+/).filter(Boolean);
   const archiviate = new Set(o.archiviate);
   const righe = tutte
-    .map((c) => ({ genere: c.genere, riga: { id: c.id, ...partiChat(c, o.quando, o.nome), archiviata: archiviate.has(c.id), attiva: c.id === o.attiva } }))
-    .filter(({ genere, riga }) => {
+    .map((c) => ({ genere: c.genere, chi: chiDi(c, o.nome), riga: { id: c.id, ...partiChat(c, o.quando, o.nome), archiviata: archiviate.has(c.id), attiva: c.id === o.attiva } }))
+    .filter(({ chi, riga }) => {
       if (!parole.length) return true;
-      const dove = piega(`${riga.titolo} ${riga.dettaglio} ${NOMI_GRUPPI[genere]}${riga.archiviata ? ` ${NOME_ARCHIVIATE}` : ""}${riga.senzaRisposta ? " senza risposta" : ""}`);
+      const dove = piega(`${riga.titolo} ${chi}${riga.senzaRisposta ? " senza risposta" : ""}`);
       return parole.every((p) => dove.includes(p));
     });
   const gruppi: GruppoMenuChat[] = GRUPPI_CHAT.map((g) => ({
@@ -380,4 +387,17 @@ export function menuDelleChat(
   }));
   gruppi.push({ chiave: "archiviate", nome: NOME_ARCHIVIATE, righe: righe.filter((x) => x.riga.archiviata).map((x) => x.riga) });
   return gruppi.filter((g) => g.righe.length > 0);
+}
+
+/**
+ * Archiviare (o riportare) una chat: la lista nuova, e se la chat aperta va chiusa. Si chiude SOLO se è proprio lei a
+ * essere archiviata. Collaudo del 10/12/2026: dal menu si archivia ogni riga, e la regola vecchia chiudeva sempre la
+ * chat aperta; la risposta che Nicola stava scrivendo partiva allora in una chat nuova, a un altro senior, senza il
+ * contesto. Funzione pura.
+ */
+export function dopoArchivia(archiviate: readonly string[], id: string, si: boolean, attiva: string | null): { archiviate: string[]; chiudiAperta: boolean } {
+  return {
+    archiviate: si ? [...new Set([...archiviate, id])] : archiviate.filter((x) => x !== id),
+    chiudiAperta: si && id === attiva,
+  };
 }

@@ -28,7 +28,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { costruisciSede, PHI, type Sede, type SquadraIn } from "@/lib/ufficio/sede";
 import { osservazioni, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
 import { chiSaFare, type ProfiloSenior } from "@/lib/ufficio/abilita";
-import { CHAT_LUNGA, chiSeNeOccupa, elencoChat, menuDelleChat, partiChat, type GruppoMenuChat } from "@/lib/ufficio/chat";
+import { CHAT_LUNGA, chiSeNeOccupa, dopoArchivia, elencoChat, menuDelleChat, partiChat, type GruppoMenuChat } from "@/lib/ufficio/chat";
 import { chatDelCompito, compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, rispostaOltreEsito, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
 import { siPuoFermare } from "@/lib/ufficio/ferma";
 import { postiVeri } from "@/lib/ufficio/posti-veri";
@@ -242,6 +242,7 @@ export default function Ufficio() {
   const tastoMenuChatRef = useRef<HTMLButtonElement>(null);
   const pannelloMenuChatRef = useRef<HTMLElement>(null);
   const cercaChatRef = useRef<HTMLInputElement>(null);
+  const casellaChatRef = useRef<HTMLTextAreaElement>(null);
   const chiudiMenuChat = useCallback((torna = true) => {
     setMenuChat(false);
     setCercaChat("");
@@ -264,14 +265,17 @@ export default function Ufficio() {
     // Col mouse si scrive subito nella ricerca; sul telefono la tastiera non salta su da sola a coprire l'elenco.
     const fine = typeof window !== "undefined" && window.matchMedia?.("(pointer: fine)").matches;
     (fine ? cercaChatRef.current : pannelloMenuChatRef.current)?.focus();
-    // Un tocco fuori dal menu e dal suo tasto lo chiude, e il tocco arriva comunque dove era diretto.
-    const fuori = (e: PointerEvent) => {
-      const t = e.target as Node | null;
-      if (!t || pannelloMenuChatRef.current?.contains(t) || tastoMenuChatRef.current?.contains(t)) return;
-      chiudiMenuChat(false);
+    // Un tocco fuori dal menu e dal suo tasto lo chiude, e il tocco arriva comunque dove era diretto. Si guarda il clic,
+    // non il primo contatto: sul telefono trascinare il dito per scorrere la pagina non è un tocco (collaudo del 10/12).
+    // Il percorso del clic si legge com'era quando è partito: una riga del menu tolta dal clic stesso (archivia) conta
+    // ancora come «dentro».
+    const fuori = (e: MouseEvent) => {
+      const percorso = e.composedPath();
+      const dentro = [pannelloMenuChatRef.current, tastoMenuChatRef.current].some((el) => el && percorso.includes(el));
+      if (!dentro) chiudiMenuChat(false);
     };
-    document.addEventListener("pointerdown", fuori);
-    return () => document.removeEventListener("pointerdown", fuori);
+    document.addEventListener("click", fuori);
+    return () => document.removeEventListener("click", fuori);
   }, [menuChat, chiudiMenuChat]);
   const [zoom, setZoom] = useState<unknown[] | null>(null);
   // Il suggerimento sul telefono («scorri di lato…») resta finché il dito non ha provato una volta.
@@ -472,9 +476,16 @@ export default function Ufficio() {
   };
 
   useEffect(() => {
+    // Col menu delle chat aperto, Esc chiude solo il menu (ci pensa il suo strato). Lo stato si fotografa all'inizio del
+    // tasto, nella fase di cattura: se lo strato chiude il menu per primo, la pagina si ridisegna fra i due ascoltatori
+    // e qui si leggerebbe «chiuso», azzerando anche chat ingrandita e senior scelto (collaudo del 10/12/2026).
+    let menuApertoAlTasto = false;
+    const prima = (e: KeyboardEvent) => {
+      if (e.key === "Escape") menuApertoAlTasto = menuChatRef.current;
+    };
     const esc = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      if (menuChatRef.current) return; // col menu delle chat aperto, Esc chiude solo il menu: ci pensa il suo strato
+      if (menuApertoAlTasto) return;
       setChatGrande(false);
       setSel(null);
       setFiltro(null);
@@ -483,8 +494,12 @@ export default function Ufficio() {
       playRef.current = false;
       setPlay(false);
     };
+    window.addEventListener("keydown", prima, true);
     window.addEventListener("keydown", esc);
-    return () => window.removeEventListener("keydown", esc);
+    return () => {
+      window.removeEventListener("keydown", prima, true);
+      window.removeEventListener("keydown", esc);
+    };
   }, []);
 
   // ── i compiti (la stessa logica di prima, provata in ufficio-compito*.test) ───────────────────
@@ -828,14 +843,15 @@ export default function Ufficio() {
     }
   };
   const archivia = (id: string, si: boolean) => {
-    const nuove = si ? [...new Set([...archiviate, id])] : archiviate.filter((x) => x !== id);
+    // Dal menu si archivia ogni riga: la chat aperta si chiude solo se è lei (collaudo del 10/12/2026, il bloccante).
+    const { archiviate: nuove, chiudiAperta } = dopoArchivia(archiviate, id, si, chatAttiva);
     setArchiviate(nuove);
     try {
       localStorage.setItem("ufficio.chat.archiviate", JSON.stringify(nuove));
     } catch {
       /* resta solo per questa visita */
     }
-    if (si) apriChat(null);
+    if (chiudiAperta) apriChat(null);
   };
   // Quando arriva un messaggio nuovo, o una risposta, la chat si ferma all'INIZIO dell'ultimo scambio: prima si
   // ancorava in fondo, e di una risposta lunga si vedeva la coda («Chi ci ha lavorato») invece del punto.
@@ -1300,6 +1316,15 @@ export default function Ufficio() {
       apriChat(id);
       chiudiMenuChat();
     };
+    // «Nuova chat» toglie il tasto stesso da sotto il dito: il fuoco va nella casella, dove si scrive la prima domanda.
+    const nuovaChat = () => {
+      chiudiMenuChat(false);
+      apriChat(null);
+      requestAnimationFrame(() => casellaChatRef.current?.focus());
+    };
+    // Le chat non sono ancora arrivate (undefined) o la coda non risponde (null): il menu e la testa lo dicono, invece
+    // di «nessuna chat» o «chat appena aperta» (collaudo del 10/12/2026).
+    const statoLista = compiti === undefined ? "carico" : compiti === null ? "errore" : "pronta";
     // Le frecce scorrono le voci del menu (gruppi e chat); dalla ricerca, freccia giù porta alla prima.
     const naviga = (ev: { key: string; target: EventTarget; preventDefault: () => void }) => {
       const dallaCasella = ev.target === cercaChatRef.current;
@@ -1353,15 +1378,20 @@ export default function Ufficio() {
             {menuChat ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
           </button>
           <div className="min-w-0 flex-1 leading-[1.3]">
-            <div className="truncate text-[14px] font-semibold text-[#f3ebe0]" title={parti?.titolo}>
-              {parti ? parti.titolo : chatAttiva ? "Chat appena aperta" : "Nuova chat"}
+            {/* Due righe per il titolo: sul telefono, su una sola, se ne leggevano 15 lettere su 56 (collaudo del 10/12). */}
+            <div className="line-clamp-2 text-[14px] font-semibold text-[#f3ebe0] [overflow-wrap:anywhere]" title={parti?.titolo}>
+              {parti ? parti.titolo : !chatAttiva ? "Nuova chat" : statoLista === "pronta" ? "Chat appena aperta" : "Chat aperta"}
             </div>
             <div className="truncate text-[12px] text-[#9d9282]">
               {parti
                 ? `${parti.dettaglio}${archiviataAperta ? " · archiviata" : ""}`
-                : chatAttiva
-                  ? "entra nell'elenco appena arriva il primo scambio"
-                  : "scrivi la prima domanda qui sotto"}
+                : !chatAttiva
+                  ? "scrivi la prima domanda qui sotto"
+                  : statoLista === "carico"
+                    ? "carico le chat…"
+                    : statoLista === "errore"
+                      ? "la coda delle chat non risponde: riprovo da sola"
+                      : "entra nell'elenco appena arriva il primo scambio"}
             </div>
           </div>
           {aperta && (
@@ -1375,18 +1405,11 @@ export default function Ufficio() {
               {archiviataAperta ? <ArchiveRestore size={16} aria-hidden /> : <Archive size={16} aria-hidden />}
             </button>
           )}
-          {/* Già in una chat nuova il tasto non farebbe niente: compare quando c'è una chat da lasciare. */}
+          {/* Già in una chat nuova il tasto non farebbe niente: compare quando c'è una chat da lasciare. Solo il segno +,
+              per lasciare spazio al titolo; la scritta intera sta anche in cima al menu. */}
           {chatAttiva !== null && (
-            <button
-              type="button"
-              onClick={() => {
-                chiudiMenuChat(false);
-                apriChat(null);
-              }}
-              className="uf-tasto uf-g flex-none"
-            >
-              <Plus size={15} aria-hidden />
-              Nuova chat
+            <button type="button" onClick={nuovaChat} aria-label="Nuova chat" title="Nuova chat" className="uf-tasto uf-g w-[40px] flex-none justify-center !p-0">
+              <Plus size={18} aria-hidden />
             </button>
           )}
         </div>
@@ -1441,6 +1464,7 @@ export default function Ufficio() {
               }}
             >
               <textarea
+                ref={casellaChatRef}
                 aria-label="La tua richiesta alla squadra"
                 value={chat}
                 maxLength={MAX_TESTO}
@@ -1520,16 +1544,32 @@ export default function Ufficio() {
                     }}
                     aria-label="Svuota la ricerca"
                     title="Svuota la ricerca"
-                    className="uf-g absolute right-[5px] top-1/2 inline-flex h-[30px] w-[30px] -translate-y-1/2 items-center justify-center rounded-[9px] border-0 bg-transparent text-[#b5a998]"
+                    className="uf-g absolute right-[4px] top-1/2 inline-flex h-[32px] w-[32px] -translate-y-1/2 items-center justify-center rounded-[9px] border-0 bg-transparent text-[#b5a998]"
                   >
                     <X size={15} aria-hidden />
                   </button>
                 )}
               </div>
-              <div className="uf-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain pr-[3px]">
-                {gruppi.length === 0 ? (
+              <div className="uf-scroll min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain pr-[3px]">
+                {chatAttiva !== null && !cercando && (
+                  <button
+                    data-voce-menu=""
+                    type="button"
+                    onClick={nuovaChat}
+                    className="uf-it mb-[8px] flex w-full items-center gap-[8px] rounded-[12px] border-0 bg-transparent px-[13px] py-[10px] text-left text-[14px] font-semibold text-[#e9a084]"
+                  >
+                    <Plus size={16} aria-hidden />
+                    Nuova chat
+                  </button>
+                )}
+                {statoLista !== "pronta" && (
+                  <p role="status" className="m-0 px-[8px] py-[8px] text-[13px] text-[#9d9282]">
+                    {statoLista === "carico" ? "Carico le chat…" : "La coda delle chat non risponde: riprovo da sola fra poco. Le chat non sono sparite."}
+                  </p>
+                )}
+                {statoLista === "pronta" && gruppi.length === 0 ? (
                   <p className="m-0 px-[8px] py-[13px] text-[13px] text-[#9d9282]">
-                    {cercando ? `Nessuna chat con «${cercaChat.trim()}».` : "Ancora nessuna chat: scrivi la prima domanda nella casella."}
+                    {cercando ? `Nessuna chat con «${cercaChat.trim()}».` : "Ancora nessuna chat: chiudi il menu e scrivi la prima domanda."}
                   </p>
                 ) : (
                   gruppi.map((g) => {
@@ -1560,8 +1600,8 @@ export default function Ufficio() {
                                   className="uf-it flex w-full flex-col items-start gap-[3px] rounded-[12px] border-0 bg-transparent py-[8px] pl-[13px] pr-[46px] text-left"
                                   style={r.attiva ? { background: "rgba(233,160,132,0.14)", boxShadow: "inset 3px 0 0 #e9a084" } : undefined}
                                 >
-                                  <span className="line-clamp-2 text-[14px] leading-[1.35] text-[#f3ebe0]">{r.titolo}</span>
-                                  <span className="flex flex-wrap items-center gap-x-[6px] gap-y-[2px] text-[12px] text-[#9d9282]">
+                                  <span className="line-clamp-2 w-full text-[14px] leading-[1.35] text-[#f3ebe0] [overflow-wrap:anywhere]">{r.titolo}</span>
+                                  <span className="flex w-full flex-wrap items-center gap-x-[6px] gap-y-[2px] text-[12px] text-[#9d9282] [overflow-wrap:anywhere]">
                                     {r.senzaRisposta && (
                                       <span className="rounded-[6px] px-[6px] py-[1px] text-[11px] font-semibold text-[#f0b04f]" style={{ background: "rgba(240,176,79,0.13)" }}>
                                         senza risposta
