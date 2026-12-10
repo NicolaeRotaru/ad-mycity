@@ -1,201 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 16:20",
+  "aggiornato": "2026-12-10 20:34",
   "scansioni": [
-    {
-      "quando": "2026-10-31 10:31",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "Il primo giro a mano della cancellazione degli account cancellava davvero se il parametro del conto era scritto male",
-        "Il conto senza cancellare della cancellazione degli account può dire più account di quelli che la notte cancella davvero",
-        "Coi lavori a orario fermi il sorvegliante degli allarmi vede i battiti vecchi e suona per lavori fermi di proposito"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/cron/external-price-alerts/route.ts": "4ee1e7ec4593",
-        "app/api/cron/release-payouts/route.ts": "3473a96eccc6",
-        "app/api/cron/riquadra-casse/route.ts": "f07c06c3ba60",
-        "app/api/cron/abandoned-carts/route.ts": "69fbbbe9cc43",
-        "app/api/cron/expire-checkouts/route.ts": "306f1a0fec2a",
-        "app/api/cron/expire-stale-orders/route.ts": "c66517a07604",
-        "app/api/cron/operational-alerts/route.ts": "5c571db5e5d4",
-        "app/api/cron/process-deletions/route.ts": "5701d4aa8d0f",
-        "app/api/cron/send-emails/route.ts": "8e6535d63ba1",
-        "app/api/cron/send-push/route.ts": "f6a03a24afe3",
-        "app/api/cron/veloce-non-confermata/route.ts": "33461cf113ce"
-      }
-    },
-    {
-      "quando": "2026-10-31 10:31",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "La prova del fermo dei lavori non vede una rotta che si ferma su Stripe prima del fermo, né una cartella di lavori fuori dal calendario"
-      ],
-      "nota": "",
-      "file": {
-        "lib/cron/fermo-dei-lavori.ts": "f9dd08809ca5",
-        "lib/api/middleware.ts": "e2a68bb25443",
-        "lib/privacy/potature-ritenzione.ts": "12dd2bdb9764"
-      }
-    },
-    {
-      "quando": "2026-10-31 10:39",
-      "casa": "marketplace",
-      "dimensione": "rls-database",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "migrations/181_i_nomi_dei_clienti_che_il_negozio_vede.sql": "ea20540ab19a",
-        "migrations/154_la_chat_non_si_intesta_a_un_altro.sql": "3cca8845a91b",
-        "migrations/026_chat_messaging.sql": "6743d790d7fc",
-        "migrations/126_radiografia_22_agosto.sql": "a6643e85d20d",
-        "migrations/037_rider_sos_admin_dashboard.sql": "9c181a035a7e",
-        "migrations/127_minori_22_agosto.sql": "3545af8c61c5",
-        "migrations/014_mvp_sprint.sql": "b4ec413af06a"
-      }
-    },
-    {
-      "quando": "2026-10-31 10:40",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 14,
-      "schede": [
-        "Toccare la mappa rimandava al modulo l'indirizzo di quando la mappa si era aperta",
-        "Navbar: link della testata senza un colore loro, a rischio di sparire come il logo",
-        "L'aiuto fattorini promette consegna pagata come fatta e ban del cliente aggressivo: nessun codice lo fa",
-        "L'iscrizione obbliga il fattorino a caricare una sua polizza RC anche se va in bici",
-        "Con Trending ora vuoto il contenitore della sezione resta e lascia uno spazio bianco in home",
-        "La prova finta delle pagine messaggi registra «supabase.channel(...).on(...).on is not a function» a ogni giro",
-        "Nella testata le pillole «Ordini», «Consegne» e «Admin» hanno lo stesso colore dello sfondo: negoziante, fattorino e admin non le vedono",
-        "Se l'ordine viene annullato a GPS acceso, la posizione del fattorino continua a scriversi sull'ordine chiuso",
-        "Nella testata cuore, messaggi e campanella hanno lo stesso colore dello sfondo e non si vedono",
-        "Chi segnala un contenuto non riceve mai l'esito che il modulo gli promette",
-        "L'editor della home toglie in silenzio la sezione rotta: al primo salvataggio è persa e l'admin non lo sa",
-        "I negozi già salvati a roma restano a roma finché non riaprono il profilo",
-        "La consolle SOS non mostra da quale consegna parte l'allarme: l'order_id ora scritto non si vede da nessuna parte",
-        "La pagina d'aiuto promette ancora 'consegna annullata e pagata come fatta', ma sul rimborso il compenso del fattorino viene recuperato"
-      ],
-      "nota": "",
-      "file": {
-        "app/admin/orders/[id]/page.tsx": "0d8d62b3c98c",
-        "app/admin/segnalazioni/page.tsx": "056a788a828e",
-        "app/admin/coupons/page.tsx": "dc20dfc347a2",
-        "app/admin/orders/page.tsx": "a2ee265abb8e",
-        "app/admin/page.tsx": "da6156e44f20",
-        "app/messages/[id]/page.tsx": "786d0f68d7e3",
-        "app/messages/page.tsx": "9d98a34a47db",
-        "app/seller/customers/page.tsx": "ea88a67798ce",
-        "app/seller/reviews/page.tsx": "004edd41e870",
-        "components/Navbar.tsx": "ce179e62269c",
-        "components/ProductGrid.tsx": "c17d0cd0ac88",
-        "components/SellerApplicationForm.tsx": "bacffe1bf4ff",
-        "components/StoreLocationPicker.tsx": "1e824267e5c4",
-        "components/VendorForm.tsx": "db82109a92b8",
-        "components/home/TrendingNow.tsx": "fdb77c4ca795"
-      }
-    },
-    {
-      "quando": "2026-10-31 10:40",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "Il ripiego della lettura delle tendenze carica gli ultimi 8 prodotti, che ora non vengono mai mostrati",
-        "Se la lettura dei negozi cade, la sitemap toglie a google tutte le categorie",
-        "In home 12 riquadri di caricamento di «di tendenza» poi spariscono: la pagina salta di ~700 punti sul telefono"
-      ],
-      "nota": "",
-      "file": {
-        "app/sitemap.ts": "dfe337556d12",
-        "lib/admin/vista-delle-campagne.ts": "77f06ff59392",
-        "lib/home-site.ts": "8068a0450935",
-        "lib/queries/controparte-della-chat.ts": "738abf1dff2c",
-        "lib/queries/suggerimenti-ricerca.ts": "0a4edb7d3570"
-      }
-    },
-    {
-      "quando": "2026-10-31 13:58",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "La nuova porta della richiesta negozio legge il corpo senza tetto e il nome del negozio non ha lunghezza massima"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/seller/apply/route.ts": "e9776b8f7472"
-      }
-    },
-    {
-      "quando": "2026-10-31 13:58",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "In ferie (tutti i giorni chiusi) la scheda prodotto non dice «chiuso» e scrive «Consegna a casa, all'ora che scegli»",
-        "Con un indirizzo senza coordinate il confine dei 5 km non si controlla, e la veloce 30-60 min si vende a qualunque distanza",
-        "Chiuso per ferie: la cassa rifiuta, ma la scheda prodotto promette «Consegna a casa, all'ora che scegli»",
-        "Sabato sera al forno la scheda dice «in cassa scegli l'ora della consegna», ma la cassa non ha fasce né oggi né domani"
-      ],
-      "nota": "",
-      "file": {
-        "app/seller/earnings/commissione.ts": "5699b6361391",
-        "app/seller/help/domande.ts": "328ad2ecca06",
-        "lib/delivery.ts": "554ea74f54c6",
-        "app/auth/confirm/route.ts": "8814e8758a91",
-        "lib/constants.ts": "afa5ceefecef",
-        "lib/promessa-consegna.ts": "6944752fe424",
-        "lib/promesse-pubbliche.ts": "53681a796c3e"
-      }
-    },
-    {
-      "quando": "2026-10-31 13:58",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "PEC e codice SDI, che la scheda chiedeva, il modulo del negozio non li raccoglie ancora"
-      ],
-      "nota": "",
-      "file": {
-        "app/seller/earnings/page.tsx": "9676f72322ea",
-        "app/come-funziona/page.tsx": "addf305d53d8",
-        "app/sell/page.tsx": "218e06e88c7b",
-        "components/Footer.tsx": "0dc3352cedfb",
-        "components/SellerApplicationForm.tsx": "cbc00551ee07",
-        "components/checkout/OrderSummary.tsx": "01cc93c0778c",
-        "components/home-sections/HomeSectionRenderer.tsx": "9479de23bf58"
-      }
-    },
     {
       "quando": "2026-10-31 13:58",
       "casa": "marketplace",
@@ -7605,6 +7411,178 @@
       "nota": "",
       "file": {
         "migrations/999zt_il_sito_dal_pulsante_del_negozio.sql": "8dd333a50094"
+      }
+    },
+    {
+      "quando": "2026-12-10 17:55",
+      "casa": "marketplace",
+      "dimensione": "deploy-sre",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".github/workflows/ci.yml": "5d95f2e1e87e"
+      }
+    },
+    {
+      "quando": "2026-12-10 17:55",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/seller/servizi/[servizio]/page.tsx": "fbc1cc7a959a",
+        "components/seller/AnalisiDelBusiness.tsx": "cebb63ae1329",
+        "components/seller/AnteprimaServizio.tsx": "7772ea006245",
+        "components/seller/GeneraIlSito.tsx": "1ea902c6ae97",
+        "components/seller/RapportoImprenditore.tsx": "42724d4793f1",
+        "components/seller/usa-dodici-voci.ts": "268fe494b848"
+      }
+    },
+    {
+      "quando": "2026-12-10 17:55",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/agenti/n8n.ts": "a7d260161a82",
+        "lib/agenzia/bozze-in-attesa.ts": "d04c7d18850e",
+        "lib/agenzia/leggi-preventivo.ts": "60b8cb1460e1",
+        "lib/agenzia/offerta-su-misura.ts": "6358b0069906",
+        "lib/agenzia/preventivo.ts": "485dd34326b3",
+        "lib/agenzia/rapporto.ts": "84c0bda1f223",
+        "lib/agenzia/sito-dal-pulsante-pagina.ts": "6bc40f4e322c",
+        "lib/agenzia/sito-dal-pulsante.ts": "483cd3dbe1f5",
+        "lib/agenzia/sito-del-pulsante-conta.ts": "471bced2043c",
+        "lib/agenzia/sito-dell-ordine-ad.ts": "11c030183714",
+        "lib/agenzia/sito-finito/leggi.ts": "c5561a13bb49",
+        "lib/database.types.ts": "435ee340ff46",
+        "lib/digitalizzazione/dodici-voci.ts": "08176e064390"
+      }
+    },
+    {
+      "quando": "2026-12-10 20:21",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/account/export/route.ts": "8e09dff5edec",
+        "app/api/cron/siti-dei-clienti/route.ts": "529ef75bf8d6",
+        "app/api/seller/analisi-sito/route.ts": "94a9dfe785c7",
+        "app/api/seller/sito-generato/route.ts": "ba6cf0726235"
+      }
+    },
+    {
+      "quando": "2026-12-10 20:21",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/preventivo/[codice]/(demo)/servizi/[servizio]/page.tsx": "569441264c93",
+        "app/seller/servizi/[servizio]/page.tsx": "a416c04e75bf",
+        "components/seller/AnalisiDelBusiness.tsx": "3b492173f66d",
+        "components/seller/AnteprimaServizio.tsx": "8a99f3c9e3cd",
+        "components/seller/GeneraIlSito.tsx": "a1f566671503",
+        "components/seller/OffertaSuMisura.tsx": "ebb1bcc378c9",
+        "components/seller/RapportoImprenditore.tsx": "42724d4793f1",
+        "components/seller/usa-dodici-voci.ts": "268fe494b848"
+      }
+    },
+    {
+      "quando": "2026-12-10 20:22",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "Il sito fatto da SDG con l’ordine, scritto in «I tuoi canali», non si riconosce come nostro, o passa per «generato col pulsante» (aperto)"
+      ],
+      "nota": "",
+      "file": {
+        "lib/agenti/n8n.ts": "a7d260161a82",
+        "lib/agenzia/bozze-in-attesa.ts": "d04c7d18850e",
+        "lib/agenzia/leggi-preventivo.ts": "62374f9c06c5",
+        "lib/agenzia/offerta-su-misura.ts": "dc4c4926c0f1",
+        "lib/agenzia/preventivo.ts": "485dd34326b3",
+        "lib/agenzia/rapporto.ts": "e2338d0f4073",
+        "lib/agenzia/sito-dal-pulsante-pagina.ts": "46b6e2a31782",
+        "lib/agenzia/sito-dal-pulsante.ts": "2a1cefeba124",
+        "lib/agenzia/sito-del-pulsante-conta.ts": "78fec8123d90",
+        "lib/agenzia/sito-del-pulsante-interruttore.ts": "f566a45a053d",
+        "lib/agenzia/sito-dell-ordine-ad.ts": "11c030183714",
+        "lib/agenzia/sito-finito/leggi.ts": "995bb3a8f35b",
+        "lib/agenzia/sito-pagespeed.ts": "d84c5360f1eb",
+        "lib/database.types.ts": "435ee340ff46",
+        "lib/digitalizzazione/dodici-voci.ts": "2ebf2127ee6d"
+      }
+    },
+    {
+      "quando": "2026-12-10 20:34",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/account/export/route.ts": "fcd73727c8d7",
+        "app/api/cron/siti-dei-clienti/route.ts": "529ef75bf8d6",
+        "app/api/seller/analisi-sito/route.ts": "94a9dfe785c7",
+        "app/api/seller/sito-generato/route.ts": "ba6cf0726235"
+      }
+    },
+    {
+      "quando": "2026-12-10 20:34",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/agenti/n8n.ts": "a7d260161a82",
+        "lib/agenzia/bozze-in-attesa.ts": "d04c7d18850e",
+        "lib/agenzia/leggi-preventivo.ts": "62374f9c06c5",
+        "lib/agenzia/offerta-su-misura.ts": "dc4c4926c0f1",
+        "lib/agenzia/preventivo.ts": "485dd34326b3",
+        "lib/agenzia/rapporto.ts": "e2338d0f4073",
+        "lib/agenzia/sito-dal-pulsante-pagina.ts": "46b6e2a31782",
+        "lib/agenzia/sito-dal-pulsante.ts": "2a1cefeba124",
+        "lib/agenzia/sito-del-pulsante-conta.ts": "78fec8123d90",
+        "lib/agenzia/sito-del-pulsante-interruttore.ts": "f566a45a053d",
+        "lib/agenzia/sito-dell-ordine-ad.ts": "11c030183714",
+        "lib/agenzia/sito-finito/leggi.ts": "995bb3a8f35b",
+        "lib/agenzia/sito-pagespeed.ts": "d84c5360f1eb",
+        "lib/database.types.ts": "775e845b8a2c",
+        "lib/digitalizzazione/dodici-voci.ts": "2ebf2127ee6d"
       }
     }
   ]

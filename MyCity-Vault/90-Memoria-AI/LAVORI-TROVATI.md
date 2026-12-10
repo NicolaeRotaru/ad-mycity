@@ -23,3 +23,5 @@ Un lavoro trovato è una proposta del senior, non un fatto controllato. Prima di
 
 ## I lavori trovati
 
+- 2026-12-10 20:35 · @backend-dev · TROVATO · giallo · Insegnare all'elenco «Bozze del sito» dell'admin a riconoscere il sito del pulsante e i nostri indirizzi — lib/agenzia/bozze-in-attesa.ts e bozza-sito-ad.ts non chiamano mai eUnIndirizzoDeiNostriSiti né guardano siti_dal_pulsante (0 chiamate su 2 file, grep del 10/12): un negozio col solo sito del pulsante può risultare «senza sito» o «col sito suo» nell'elenco dell'AD · t-23fe56
+- 2026-12-10 20:35 · @backend-dev · TROVATO · giallo · Riconoscere come nostro anche l'indirizzo nome.vercel.app dei siti fatti da SDG con l'ordine — eUnIndirizzoDeiNostriSiti riconosce solo /sito/<nome>-<8 cifre>; il sito dell'ordine ha anche nome.vercel.app con le pagine dalla radice (lib/agenzia/sito-finito/dominio.ts): scritto nei canali vale come sito suo e fa proporre «Rifacciamo il tuo sito»; scheda aperta nella radiografia del 10/12 20:22 · t-91c8a3
