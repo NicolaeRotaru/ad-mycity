@@ -14,6 +14,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { leggiSala } from "./ufficio/stato.ts";
 import { compitoPerCaccia, MAX_TESTO, preparaCompito } from "./ufficio/compito.ts";
+import { motivoOrfano } from "./ufficio/turno.ts";
 import {
   cacciaLavori,
   chiusiNellaRisposta,
@@ -868,6 +869,29 @@ test("una risposta finita in errore o annullata non toglie l'affidamento ancora 
     const risposta = { ...rigaDellaCoda("seo", rispostaPer(l0, "Sbagliato, rifallo dai prodotti di oggi"), { stato, aggiornato: "2026-12-09T10:00:00Z" }), id: "r2" };
     assert.equal(cacciaLavori({ ...base, compiti: [affidato, risposta] }).lavori[0].stato, "affidato", `con la risposta «${stato}» il lavoro è tornato da affidare`);
   }
+});
+
+test("il giro degli orfani chiude in errore l'unico compito di un lavoro affidato: il lavoro torna da affidare", () => {
+  // Il giro degli orfani (turno.ts, 9/12) chiude come «errore» i compiti fermi da più di un'ora. Se era l'unico
+  // compito del lavoro, il lavoro non deve restare «affidato» senza nessuno che ci lavori.
+  const a = rigaTrovato({ senior: "seo", titolo: "Rispondi alle due recensioni di novembre", perche: "due recensioni senza risposta", colore: "giallo", quando: "2026-12-08 10:00", roster });
+  const base = { roster: ROSTER, registro: a.riga, sala: [], marketplace: null, aIso, adesso };
+  const l0 = cacciaLavori({ ...base, compiti: [] }).lavori[0];
+  const aperto = rigaDellaCoda("seo", compitoPer(l0), { stato: "in_corso" });
+  assert.equal(cacciaLavori({ ...base, compiti: [aperto] }).lavori[0].stato, "affidato");
+  const chiusoComeOrfano = rigaDellaCoda("seo", compitoPer(l0), { stato: "errore", risultato: motivoOrfano(95) });
+  assert.equal(cacciaLavori({ ...base, compiti: [chiusoComeOrfano] }).lavori[0].stato, "nuovo");
+});
+
+test("«Affidalo»: un titolo con «preso … entro» non diventa una promessa quando il senior ricopia il compito", () => {
+  // Difetto della #1267 segnalato dalla sessione «Rispondi» il 9/12: il titolo stava sulla riga del segno.
+  const a = rigaTrovato({ senior: "seo", titolo: "Conferma l'ordine preso dal fornaio entro venerdì", perche: "ordine fermo da 3 giorni nel database", colore: "giallo", quando: "2026-12-08 10:00", roster });
+  const base = { roster: ROSTER, registro: a.riga, sala: [], marketplace: null, aIso, adesso };
+  const l0 = cacciaLavori({ ...base, compiti: [] }).lavori[0];
+  const c = compitoPer(l0);
+  assert.match(c, /^\(lavoro trovato t-[a-z0-9]+\) [^\n]*\nIl lavoro: Conferma l'ordine preso dal fornaio entro venerdì\./);
+  assert.doesNotMatch(c.split("\n")[0], /preso/, "il titolo non sta sulla riga del segno");
+  assert.equal(cacciaLavori({ ...base, compiti: [rigaDellaCoda("seo", c, { stato: "fatto", risultato: c })] }).lavori[0].stato, "fatto");
 });
 
 test("un titolo con «preso … entro» non diventa una promessa quando il senior ricopia la risposta", () => {

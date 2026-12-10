@@ -1,138 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 02:11",
+  "aggiornato": "2026-12-10 02:45",
   "scansioni": [
-    {
-      "quando": "2026-10-31 01:20",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "Sabato sera, quando la veloce cade, l'avviso dice «ho messo Domani · 9:00–12:00» ma per la domenica il negozio è chiuso",
-        "Il selettore non si ridisegna col passare del tempo: aperto alle 16:55 mostra ancora «15:00–18:00» alle 17:05",
-        "Orari passati alla cassa e 409 della rotta contanti: le prove cercano parole nel sorgente, non fanno girare pagina e rotta",
-        "La tessera «Oggi» dice «Negozio chiuso» mentre il forno è ancora aperto"
-      ],
-      "nota": "",
-      "file": {
-        "app/seller/orders/[id]/page.tsx": "80fb118cd947",
-        "app/seller/orders/page.tsx": "8247187bf250",
-        "components/checkout/DeliverySlotPicker.tsx": "dff7d28691e2"
-      }
-    },
-    {
-      "quando": "2026-10-31 01:45",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/workflows/ondata-snella.js": "674fc36222f2"
-      }
-    },
-    {
-      "quando": "2026-10-31 09:56",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/api/stripe/checkout/route.ts": "23b7e4b1c5f2"
-      }
-    },
-    {
-      "quando": "2026-10-31 09:56",
-      "casa": "marketplace",
-      "dimensione": "dati-analytics",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "lib/analytics/posthog.tsx": "b5cae6b1dbd3"
-      }
-    },
-    {
-      "quando": "2026-10-31 09:57",
-      "casa": "marketplace",
-      "dimensione": "deploy-sre",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 5,
-      "schede": [
-        "Anche la prova mensile di ripristino della copia fallisce senza avvisare nessuno",
-        "Il ritorno indietro non sa a quale rilascio punta davvero il dominio dopo un ritorno indietro precedente",
-        "Dopo un ritorno indietro, al rilascio dopo si può tornare di nuovo al rilascio rotto già scartato, e non a quello che usano i clienti",
-        "La copia notturna che resta appesa fino al limite dei 30 minuti viene annullata e non suona l'allarme",
-        "Se la copia notturna supera i 30 minuti e il lavoro viene fermato, l'allarme probabilmente non parte"
-      ],
-      "nota": "",
-      "file": {
-        ".github/workflows/backup-db.yml": "0c54ac1c57ec",
-        ".github/workflows/deploy-dopo-ci.yml": "4c0260b610fe",
-        "scripts/prova-di-fumo.mjs": "307a82586b5a"
-      }
-    },
-    {
-      "quando": "2026-10-31 09:57",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 6,
-      "schede": [
-        "La lettura degli amministratori nel sorvegliante non guarda l'errore: se fallisce, la campanella salta in silenzio",
-        "Se fallisce la scrittura dell'attesa email dopo un invio riuscito, l'email riparte ogni 15 minuti senza nessun log",
-        "Il conteggio dei promemoria «inviati» include carrelli segnati senza nessuna email",
-        "Il tentativo fallito di Resend viene scritto senza controllare se la scrittura è riuscita",
-        "La lista dei carrelli da avvisare ne prende 100 senza un ordine: con molti candidati alcuni restano indietro",
-        "Se l'email d'allarme parte ma la campanella non si scrive, la campanella non si ritenta per 6 ore, anche se il registro dice il contrario"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/cron/abandoned-carts/route.ts": "a66d3a859879",
-        "app/api/cron/operational-alerts/route.ts": "a9bdf1183d79",
-        "app/api/cron/send-emails/route.ts": "51e85ba0df44",
-        "app/api/health/ready/route.ts": "c91650a0b904",
-        "app/api/orders/cod/route.ts": "be2a01085e4a",
-        "app/api/seller/subscription/checkout/route.ts": "302ddffc95a4",
-        "app/api/seller/subscription/portal/route.ts": "8c739ea5c7f3",
-        "app/api/sponsored/checkout/route.ts": "9afa37d9c407"
-      }
-    },
-    {
-      "quando": "2026-10-31 09:57",
-      "casa": "marketplace",
-      "dimensione": "rls-database",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "La vista nomi_pubblici non ha una prova su un database vero, solo su un database finto"
-      ],
-      "nota": "",
-      "file": {
-        "migrations/164_i_nomi_pubblici_dopo_la_161.sql": "2fdd987ee486",
-        "migrations/165_la_coda_email_ha_un_eta_massima.sql": "6689beaae693",
-        "migrations/166_il_promemoria_del_carrello_si_prende_una_volta.sql": "20ee6376733c"
-      }
-    },
     {
       "quando": "2026-10-31 09:57",
       "casa": "marketplace",
@@ -7625,7 +7494,7 @@
       }
     },
     {
-      "quando": "2026-12-10 02:11",
+      "quando": "2026-12-10 02:07",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
       "repo": "ad",
@@ -7635,12 +7504,134 @@
       "schede": [],
       "nota": "",
       "file": {
-        "cervello/carta-caccia.mjs": "ea8c7f475e5b",
+        "cervello/campo-visivo-memoria.mjs": "16b23454a498",
+        "cervello/cancello-lotto.mjs": "cd67a1fc6664",
+        "cervello/cancello-stop.mjs": "200a3861d5a4",
+        "cervello/housekeeping-azioni.mjs": "6ad667690a0b"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:07",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/worker.sh": "f54a0101d8ea"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:07",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/lib/obsidian.ts": "b4d688ab2c79",
+        "pannello/src/lib/ufficio/chat.ts": "43ad1450f25d",
+        "pannello/src/lib/ufficio/via-ad.ts": "b206babb99cb"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:27",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/ufficio/compito/esito/route.ts": "0bf816a1b67b",
+        "pannello/src/app/api/ufficio/compito/ferma/route.ts": "17ca4f832aed"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:27",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "0a22fbc15a42",
+        "pannello/src/lib/ufficio/chat.ts": "2b1f219b105c",
+        "pannello/src/lib/ufficio/ferma.ts": "94797187b6fb"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:35",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/ufficio/compito/esito/route.ts": "0bf816a1b67b",
+        "pannello/src/app/api/ufficio/compito/ferma/route.ts": "17ca4f832aed",
+        "pannello/src/app/api/ufficio/orfani/route.ts": "ae6cf49e46a0",
+        "pannello/src/app/api/ufficio/turno/route.ts": "0af2b1f06afe"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:35",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "0a22fbc15a42",
+        "pannello/src/lib/obsidian.ts": "b4d688ab2c79",
+        "pannello/src/lib/serratura.ts": "7f6b475ac32d",
+        "pannello/src/lib/store.ts": "a4d115fa780e",
+        "pannello/src/lib/ufficio/caccia.ts": "96a088c96ca6",
+        "pannello/src/lib/ufficio/chat.ts": "2b1f219b105c",
+        "pannello/src/lib/ufficio/compito.ts": "499709d9dca7",
+        "pannello/src/lib/ufficio/ferma.ts": "94797187b6fb",
+        "pannello/src/lib/ufficio/posti-veri.ts": "e860ae7d25a4",
+        "pannello/src/lib/ufficio/turno.ts": "41f966a74c91",
+        "pannello/src/lib/ufficio/via-ad.ts": "dcc11fd3160c"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:45",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/campo-visivo-memoria.mjs": "16b23454a498",
+        "cervello/cancello-lotto.mjs": "cd67a1fc6664",
+        "cervello/cancello-stop.mjs": "200a3861d5a4",
+        "cervello/housekeeping-azioni.mjs": "6ad667690a0b",
         "cervello/lavori-trovati.mjs": "9122793b7fa1"
       }
     },
     {
-      "quando": "2026-12-10 02:11",
+      "quando": "2026-12-10 02:45",
       "casa": "pannello",
       "dimensione": "robustezza-errori",
       "repo": "ad",
@@ -7651,9 +7642,16 @@
       "nota": "",
       "file": {
         "pannello/src/components/ufficio/CasellaLavoriTrovati.tsx": "1a1a74baf2b6",
-        "pannello/src/components/ufficio/Ufficio.tsx": "026bde0296e2",
-        "pannello/src/lib/ufficio/caccia.ts": "970d6c72befb",
-        "pannello/src/lib/ufficio/posti-veri.ts": "e860ae7d25a4"
+        "pannello/src/components/ufficio/Ufficio.tsx": "4d5fc45448b7",
+        "pannello/src/lib/obsidian.ts": "b4d688ab2c79",
+        "pannello/src/lib/serratura.ts": "7f6b475ac32d",
+        "pannello/src/lib/store.ts": "a4d115fa780e",
+        "pannello/src/lib/ufficio/caccia.ts": "caea25008e21",
+        "pannello/src/lib/ufficio/chat.ts": "2b1f219b105c",
+        "pannello/src/lib/ufficio/compito.ts": "499709d9dca7",
+        "pannello/src/lib/ufficio/ferma.ts": "94797187b6fb",
+        "pannello/src/lib/ufficio/turno.ts": "41f966a74c91",
+        "pannello/src/lib/ufficio/via-ad.ts": "dcc11fd3160c"
       }
     }
   ]

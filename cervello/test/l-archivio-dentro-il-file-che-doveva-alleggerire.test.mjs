@@ -19,7 +19,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CASE, testoDelleDueCase } from "../coda-e-archivio.mjs";
-import { TETTO_TESTO } from "../cancello-stop.mjs";
+import { TETTO_CODA } from "../cancello-stop.mjs";
 
 const RADICE = join(import.meta.dirname, "..", "..");
 const PULIZIA = join(RADICE, "cervello/housekeeping-azioni.mjs");
@@ -151,7 +151,8 @@ test("SUL REPO VERO: la coda sta dentro il campo visivo del controllo che la leg
   // È la riga che tiene viva la cura. Diventa rossa il giorno che la coda ricresce oltre quello che
   // il controllo riesce a guardare — cioè prima che il buco si riapra, non dopo averlo scoperto.
   const coda = readFileSync(CASE[0], "utf8");
-  assert.ok(coda.length <= TETTO_TESTO, `la coda fa ${coda.length} caratteri contro un campo visivo di ${TETTO_TESTO}: torna a leggersi a metà`);
+  // Dal 10/12 la coda ha il campo suo (TETTO_CODA, 500.000), per firma di Nicola.
+  assert.ok(coda.length <= TETTO_CODA, `la coda fa ${coda.length} caratteri contro un campo visivo di ${TETTO_CODA}: torna a leggersi a metà`);
 });
 
 test("SUL REPO VERO: le due case si leggono tutte e due, e le carte chiuse sono nella seconda", () => {

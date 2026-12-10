@@ -254,8 +254,11 @@ export function compitoPer(l: Pick<LavoroTrovato, "id" | "titolo" | "perche" | "
           : "da te";
   // Il segno sta IN TESTA: il lettore della coda (leggiCompito) taglia il testo a 280 lettere, e un segno in fondo
   // spariva proprio nei lavori lunghi. Collaudo del 9/12: «Affidalo» restava acceso e si affidava due volte.
+  // Il titolo sta sulla riga dopo, come in `rispostaPer`: sulla riga del segno, un titolo con «preso … entro» ricopiato
+  // dal senior nella risposta diventava una promessa, e il lavoro fatto restava «preso» (sessione «Rispondi», 9/12).
   return (
-    `(${MARCA_COMPITO} ${l.id}) Lavoro trovato ${chi}: ${l.titolo}.` +
+    `(${MARCA_COMPITO} ${l.id}) Lavoro trovato ${chi}.` +
+    `\nIl lavoro: ${l.titolo}.` +
     (l.perche ? `\nPerché: ${l.perche}` : "") +
     (l.cambia ? `\nCosa cambia se lo fai: ${l.cambia}` : "") +
     // Il colore viaggia col compito: la casella dice a Nicola cosa farà il senior per quel colore (collaudo del 10/12).
@@ -334,17 +337,18 @@ export function rispostaPer(l: Pick<LavoroTrovato, "id" | "titolo" | "perche"> &
  * niente: guarda, e risponde con una riga TROVATO per ogni lavoro. Le righe arrivano nella casella dell'ufficio.
  */
 export function compitoCaccia(senior: string): string {
-  return (
-    `Caccia al lavoro: guarda il tuo campo e trova da solo fino a 3 lavori che nessuno ti ha chiesto e che fanno crescere MyCity. ` +
-    `Parti dal numero che possiedi in OKR-Squadra, dalle tue sentinelle, dal registro della squadra e dai dati veri. ` +
-    `Non eseguirli: per ognuno scrivi una riga sola, così: «TROVATO: giallo · Chiama il fornaio per confermare l'ordine — l'ordine di sabato è fermo da 3 giorni (database del sito, letto il 9/12). Cosa cambia: il fornaio incassa e il cliente riceve la spesa». ` +
-    `Il colore è quello dei tre colori. Il titolo dice cosa fare, attacca con un verbo e sta sotto le 15 parole, senza sigle né percorsi. ` +
-    `Dopo il trattino la prova: quello che hai visto, con un numero vero, e la fonte tra parentesi; percorsi dei file e codici solo lì dentro. ` +
-    `Dopo «Cosa cambia:» quello che guadagna MyCity o il negozio se si fa, in parole semplici. ` +
-    `Se non trovi niente che valga, scrivi «TROVATO: niente» e perché.` +
-    (senior && senior !== "AD" ? "" : " Se sei l'AD, metti davanti al titolo il senior che lo deve fare: «TROVATO: @seo · verde · …».")
-  );
+  return CACCIA + (senior && senior !== "AD" ? "" : " Se sei l'AD, metti davanti al titolo il senior che lo deve fare: «TROVATO: @seo · verde · …».");
 }
+
+/** Il testo della caccia per un senior, senza la riga per l'AD: lo usa anche il turno dei senior (lib/ufficio/turno). */
+export const CACCIA =
+  `Caccia al lavoro: guarda il tuo campo e trova da solo fino a 3 lavori che nessuno ti ha chiesto e che fanno crescere MyCity. ` +
+  `Parti dal numero che possiedi in OKR-Squadra, dalle tue sentinelle, dal registro della squadra e dai dati veri. ` +
+  `Non eseguirli: per ognuno scrivi una riga sola, così: «TROVATO: giallo · Chiama il fornaio per confermare l'ordine — l'ordine di sabato è fermo da 3 giorni (database del sito, letto il 9/12). Cosa cambia: il fornaio incassa e il cliente riceve la spesa». ` +
+  `Il colore è quello dei tre colori. Il titolo dice cosa fare, attacca con un verbo e sta sotto le 15 parole, senza sigle né percorsi. ` +
+  `Dopo il trattino la prova: quello che hai visto, con un numero vero, e la fonte tra parentesi; percorsi dei file e codici solo lì dentro. ` +
+  `Dopo «Cosa cambia:» quello che guadagna MyCity o il negozio se si fa, in parole semplici. ` +
+  `Se non trovi niente che valga, scrivi «TROVATO: niente» e perché.`;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ① IL REGISTRO DEI LAVORI TROVATI — scritto dai senior

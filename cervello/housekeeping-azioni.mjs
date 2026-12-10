@@ -117,6 +117,8 @@ function main() {
   // La cura NON è alzare il tetto (provato il 22/8 e rimesso indietro: una soglia che sale nasconde i
   // problemi). La cura è il file: tolte le carte chiuse, la coda scende a ~167.000 e il guardiano la
   // legge tutta. Chi ha bisogno delle carte chiuse legge ANCHE questo file — vedi CODA_E_ARCHIVIO.
+  // Dal 10/12/2026 la coda ha un campo suo di 500.000 (`TETTO_CODA`, firmato da Nicola): l'archivio
+  // resta la cura, il campo largo è solo spazio per le card ancora aperte.
   // L'archivio si ricava dalla SUA coda (`archivioDi`), la stessa regola che usa chi assegna i numeri
   // delle card nuove. Prima era fisso nel vault: con la sola CODA_FILE spostata, la pulizia di una coda
   // finta scriveva le sue carte nell'archivio VERO, e chi cercava i numeri spesi guardava un posto
@@ -300,7 +302,7 @@ function main() {
     '# 🗄️ Archivio — le card già chiuse',
     '',
     '> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura',
-    '> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].',
+    '> del cancello (500.000 caratteri per la coda, dal 10/12/2026). La coda viva è in [[AZIONI-IN-ATTESA]].',
     `> Ultima pulizia: ${dateStr} ${timeStr} · ${allClosedBlocks.length} card totali.`,
     '> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.',
     '',
