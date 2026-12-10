@@ -1,27 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 01:38",
+  "aggiornato": "2026-12-10 02:01",
   "scansioni": [
-    {
-      "quando": "2026-10-31 01:20",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 5,
-      "schede": [
-        "La prova del carrello alle 23 a volte cade sotto carico",
-        "La bozza della cassa riceve gli orari dei negozi vuoti: il filo con la regola unica non lavora",
-        "Dopo l'ultimo ritiro la riga mescola tu e lei e dice «può partire subito» quando il negozio è chiuso",
-        "Il giro notturno legge al massimo 100 ordini in NEW, senza ordinarli: con più di 100 ordini vivi, uno scaduto può aspettare",
-        "Col telefono del negozio un po' indietro, un ordine non più ritirabile legge «entro le 12:46» invece di «ritiro non più possibile»"
-      ],
-      "nota": "",
-      "file": {
-        "app/checkout/page.tsx": "9274d7791918"
-      }
-    },
     {
       "quando": "2026-10-31 01:20",
       "casa": "marketplace",
@@ -7856,6 +7836,22 @@
       "file": {
         "cervello/carta-caccia.mjs": "3a02553c3e11",
         "cervello/lavori-trovati.mjs": "9122793b7fa1"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:01",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/CasellaLavoriTrovati.tsx": "1a1a74baf2b6",
+        "pannello/src/components/ufficio/Ufficio.tsx": "8e688e009380",
+        "pannello/src/lib/ufficio/caccia.ts": "970d6c72befb"
       }
     }
   ]

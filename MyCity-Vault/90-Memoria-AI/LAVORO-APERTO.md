@@ -364,6 +364,7 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 
 ## 3 · La macchina
 
+- **Le caselle dei lavori trovati si spiegano da sole: manca la tua unione.** L'hai chiesto il 2026-12-10 verso le 00:55. L'ho consegnato alle 02:10 in una richiesta di unione, dopo un collaudo indipendente: 13 difetti trovati e corretti. Dentro ci sono anche due righe cambiate nei 201 mansionari, perché i senior scrivano «Cosa cambia»: è una modifica della macchina che ho deciso io. Tocca a te: guardare le foto e unire. Dopo l'unione della #1303 allineo io il ramo.
 - **La chat dell'ufficio si ingrandisce e si legge meglio.** Chiesto il 2026-12-09 alle 23:44, consegnato il 2026-12-10 alle 00:20 in ad-mycity#1296. Tocca a te: l'unione.
 - **Le caselle dei lavori trovati hanno il tasto «Rispondi».** Chiesto il 2026-12-09 alle 23:21. ad-mycity#1291 unita il 2026-12-10 alle 00:00, Pannello in produzione alle 00:01. Da archiviare.
 - **Nella pianta, la voce scelta in «Il punto» fa risaltare i suoi: è nel Pannello.** L'hai chiesto il 2026-12-09 alle 23:55. È stato unito il 2026-12-10 alle 00:29. Chi è della voce scelta ha il segnalino nel suo colore. Il resto della pianta si scurisce.

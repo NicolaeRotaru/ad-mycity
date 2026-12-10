@@ -30,24 +30,26 @@ import { paroleNonValida, parolePromessa } from "@/lib/ufficio/scrivania";
 
 // I colori sono quelli della regola d'oro, scritti in parole.
 export type DatiTrovati = Caccia & { marketplace_letto?: string | null; marketplace_collegato?: boolean };
-// Il colore si legge in cima a ogni casella, in parole: la parola corta sull'etichetta, la regola intera al passaggio.
-const COLORE_TROVATO: Record<Colore, { parola: string; breve: string; colore: string }> = {
-  rosso: { parola: "Tocca soldi, clienti veri o la legge: il senior lo prepara e parte solo con la tua firma.", breve: "Rosso · aspetta la tua firma", colore: "#ef6b7d" },
-  giallo: { parola: "Impatto medio, che si può correggere: il senior lo fa e ti avvisa subito.", breve: "Giallo · lo fa e ti avvisa", colore: "#f0b04f" },
-  verde: { parola: "Si può disfare e tocca poco: il senior lo fa da solo.", breve: "Verde · lo fa da solo", colore: "#6cc17a" },
+// Il colore si legge in cima a ogni casella, in parole: sull'etichetta cosa vuol dire, al passaggio la regola intera.
+// Sull'etichetta niente promesse su cosa farà il senior: quello lo dice «Se lo affidi», con le regole vere del compito
+// (collaudo del 10/12: «Verde · lo fa da solo» stava sopra un lavoro che toccava un negozio, e quindi aspettava la firma).
+const COLORE_TROVATO: Record<Colore, { nome: string; parola: string; breve: string; colore: string }> = {
+  rosso: { nome: "Rosso", parola: "Tocca soldi, clienti veri o la legge: il senior lo prepara e parte solo con la tua firma.", breve: "Rosso · aspetta la tua firma", colore: "#ef6b7d" },
+  giallo: { nome: "Giallo", parola: "Impatto medio, che si può correggere. Quello che tocca negozi, clienti veri o soldi aspetta comunque la tua firma.", breve: "Giallo · impatto medio", colore: "#f0b04f" },
+  verde: { nome: "Verde", parola: "Si può disfare e tocca poco. Quello che tocca negozi, clienti veri o soldi aspetta comunque la tua firma.", breve: "Verde · si può disfare", colore: "#6cc17a" },
 };
 /** Come l'ha trovato, detto dopo il nome di chi l'ha trovato: «seo l'ha notato mentre faceva un compito». */
 const FONTE_TROVATO: Record<FonteTrovato, string> = {
   senior: "l'ha scritto nel registro dei lavori trovati",
   compito: "l'ha notato mentre faceva un compito",
-  passaggio: "ha ricevuto un passaggio da un collega, e non l'ha ancora raccolto",
+  passaggio: "ha ricevuto un passaggio da un collega",
   marketplace: "",
 };
 /** A che punto è, in una frase che segue quella su chi l'ha trovato. */
 const STATO_TROVATO: Record<StatoTrovato, string> = {
   nuovo: "Nessuno l'ha ancora preso.",
   preso: "L'ha preso.",
-  affidato: "Affidato: c'è un compito aperto, e com'è andata compare qui quando finisce.",
+  affidato: "Affidato: c'è un compito aperto. Quando finisce, la casella passa fra «Fatti e chiusi», con com'è andata.",
   fatto: "Fatto.",
   chiuso: "Chiuso.",
 };
@@ -55,6 +57,11 @@ const STATO_TROVATO: Record<StatoTrovato, string> = {
 const ETICHETTA = "text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#e9a084]";
 /** «Usa per l'assistenza ai negozianti — …» (la porta d'ingresso del senior) → «Si occupa di: l'assistenza ai negozianti — …». */
 const mestiere = (descrizione: string | undefined) => String(descrizione ?? "").replace(/^Usa\s+per\s+/i, "Si occupa di: ").trim();
+/** La stessa porta d'ingresso, corta e da leggere senza il mouse: «l'assistenza ai negozianti già dentro MyCity». */
+const mestiereBreve = (descrizione: string | undefined) => {
+  const d = String(descrizione ?? "").trim();
+  return /^Usa\s+per\s+/i.test(d) ? d.replace(/^Usa\s+per\s+/i, "").split(/\s+[—–]\s+/)[0].replace(/[.;,]+$/, "") : "";
+};
 const NOMI_FONTI: Record<keyof Caccia["fonti"], string> = {
   registro: "il registro dei lavori trovati",
   sala: "il registro della squadra",
@@ -220,7 +227,8 @@ export function CasellaLavoriTrovati({
   return (
     <section aria-label="Lavori trovati dai senior" className="flex flex-col gap-[13px] rounded-[13px] p-[13px]" style={{ background: "rgba(255,236,214,0.03)", border: "1px solid rgba(255,236,214,0.08)" }}>
       <div className="flex flex-wrap items-baseline gap-x-[13px] gap-y-1">
-        <h2 className="m-0 text-[15px] font-bold">Lavori trovati dai senior</h2>
+        {/* Sotto «Da guardare» (un h3 della pagina): la casella è un h4, le sue caselle h5. */}
+        <h4 className="m-0 text-[15px] font-bold">Lavori trovati dai senior</h4>
         {trovati && (
           <span className="text-sm text-[#b5a998]">
             {nuovi === 1 ? "1 da affidare" : `${nuovi} da affidare`}
@@ -232,8 +240,8 @@ export function CasellaLavoriTrovati({
       </div>
       <p className="text-sm text-[#b5a998] max-w-[754px] leading-relaxed">
         Qui ci sono i lavori che nessuno ha chiesto e che i senior hanno visto da fare: nei dati del marketplace, nei passaggi fra colleghi
-        rimasti a metà, o mentre lavoravano a un compito. Ogni casella dice cosa propone, cosa ha visto, cosa cambia e cosa succede se la
-        affidi. Non parte niente da solo: «Affidalo» prepara il compito nella scheda del senior e lo mandi tu, «Rispondi» gli manda una tua
+        rimasti a metà, o mentre lavoravano a un compito. Ogni casella dice cosa propone, cosa ha visto, cosa succede se la affidi e,
+        quando il senior l&apos;ha scritto, cosa cambia. Non parte niente da solo: «Affidalo» prepara il compito nella scheda del senior e lo mandi tu, «Rispondi» gli manda una tua
         correzione, «Archivia» la nasconde senza cancellare niente.
       </p>
       {trovati === undefined ? (
@@ -272,7 +280,13 @@ export function CasellaLavoriTrovati({
                 const sp = spiegaLavoro(l);
                 const vivo = aperto(l) && !archiviato(l);
                 const daAffidare = (l.stato === "nuovo" || l.stato === "preso") && !archiviato(l);
-                const stato = l.stato === "preso" && !l.promessa ? "L'ha preso, ma la data va riscritta." : STATO_TROVATO[l.stato];
+                const stato =
+                  l.stato === "preso" && !l.promessa
+                    ? "L'ha preso, ma la data va riscritta."
+                    : l.fonte === "passaggio" && l.stato === "nuovo"
+                      ? "Nessuno l'ha ancora raccolto."
+                      : STATO_TROVATO[l.stato];
+                const chiEBreve = nome === "AD" ? "" : mestiereBreve(chiE?.(nome));
                 const quandoTrovato = l.fonte === "marketplace" ? (trovati.marketplace_letto ? `dati letti il ${quando(trovati.marketplace_letto)}` : "") : quando(l.quando);
                 const bottoneNome = (n: string) => (
                   <button type="button" className="font-semibold text-[#f3ebe0] hover:underline" title={mestiere(chiE?.(n)) || undefined} onClick={() => vaiA(n)}>
@@ -284,18 +298,18 @@ export function CasellaLavoriTrovati({
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
                       <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: c.colore }} title={c.parola}>
                         <span aria-hidden className="inline-block w-2 h-2 rounded-full" style={{ background: c.colore }} />
-                        {c.breve}
+                        {/* A lavoro finito, il colore e basta: «aspetta la tua firma» accanto a «Chiuso» diceva il falso. */}
+                        {vivo ? c.breve : c.nome}
                       </span>
                       {quandoTrovato && <span className="ml-auto tabular-nums text-[#9d9282]">{quandoTrovato}</span>}
                     </div>
-                    <h3 className="m-0 text-[15px] font-semibold leading-snug text-[#f3ebe0]">{sp.titolo}</h3>
+                    <h5 className="m-0 text-[15px] font-semibold leading-snug text-[#f3ebe0]">{sp.titolo}</h5>
                     <p className="m-0 text-xs leading-relaxed text-[#b5a998]">
                       {l.fonte === "marketplace" ? (
                         <>Trovato nei dati del marketplace: è un lavoro per {bottoneNome(nome)}.</>
                       ) : l.fonte === "passaggio" && l.da ? (
                         <>
-                          {esiste(l.da) ? bottoneNome(l.da) : <span className="font-semibold text-[#f3ebe0]">{nomeDi(l.da)}</span>} l&apos;ha passato a {bottoneNome(nome)}, e
-                          nessuno l&apos;ha ancora raccolto.
+                          {esiste(l.da) ? bottoneNome(l.da) : <span className="font-semibold text-[#f3ebe0]">{nomeDi(l.da)}</span>} l&apos;ha passato a {bottoneNome(nome)}.
                         </>
                       ) : (
                         <>
@@ -303,6 +317,8 @@ export function CasellaLavoriTrovati({
                         </>
                       )}{" "}
                       {stato}
+                      {/* Chi è il senior, da leggere anche sul telefono e con la tastiera: il passaggio del mouse non basta. */}
+                      {chiEBreve && <span className="block text-[#9d9282]">{`${nomeDi(nome)} serve per ${chiEBreve}.`}</span>}
                     </p>
                     {sp.aspettaTe && vivo && (
                       <p className="m-0 rounded-[8px] px-[8px] py-[5px] text-xs leading-relaxed text-[#f3ebe0]" style={{ background: "rgba(240,176,79,0.12)", border: "1px solid rgba(240,176,79,0.35)" }}>
@@ -326,7 +342,8 @@ export function CasellaLavoriTrovati({
                         <p className="m-0 mt-0.5 text-sm leading-snug text-[#e6dccf] break-words">{sp.cambia}</p>
                       </div>
                     )}
-                    {daAffidare && (
+                    {/* Un lavoro che aspetta una tua parola non si sblocca affidandolo: lì basta il riquadro sopra. */}
+                    {daAffidare && !sp.aspettaTe && (
                       <div>
                         <div className={ETICHETTA}>Se lo affidi</div>
                         <p className="m-0 mt-0.5 text-sm leading-snug text-[#b5a998]">{seLoAffidi(l.colore, nomeDi(nome))}</p>

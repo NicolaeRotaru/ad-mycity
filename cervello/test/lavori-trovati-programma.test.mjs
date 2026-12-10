@@ -61,6 +61,23 @@ test("trova con --cambia: la riga porta «Cosa cambia», e l'elenco lo stampa a 
   assert.match(elenco.fuori, /^ +Cosa cambia: chi cerca un forno aperto la domenica lo trova$/m);
 });
 
+test("la riga nel formato di prima, senza «Cosa cambia», si legge ancora; e --cambia col prefisso della Carta non si perde", () => {
+  const { file, lt } = registroDiProva();
+  // La forma di prima del 10/12, come sta già nei registri e nelle risposte vere: titolo — prova · segno.
+  const vecchia = lt("trova", "seo", "Rispondi alle due recensioni di novembre", "--perche", "due recensioni senza risposta da 12 giorni (scheda Google, 9/12)", "--colore", "giallo");
+  assert.equal(vecchia.codice, 0, vecchia.errore);
+  // Il registro ha un titolo «Cosa cambia per te»: si guarda solo la riga del lavoro.
+  assert.doesNotMatch(readFileSync(file, "utf8"), /TROVATO.*Cosa cambia:/);
+  const elenco = lt();
+  assert.equal(elenco.codice, 0, elenco.errore);
+  assert.match(elenco.fuori, /Rispondi alle due recensioni di novembre/);
+  assert.doesNotMatch(elenco.fuori, /Cosa cambia:/, "una riga senza «Cosa cambia» non ne inventa uno");
+  // Collaudo del 10/12: --cambia "Cosa cambia: …", copiato dalla Carta, dava exit 0 e una riga senza «Cosa cambia».
+  const col = lt("trova", "seo", "Completa la scheda Google del forno", "--perche", "3 campi vuoti (catalogo, 9/12)", "--cambia", "Cosa cambia: chi cerca un forno lo trova", "--colore", "verde");
+  assert.equal(col.codice, 0, col.errore);
+  assert.match(readFileSync(file, "utf8"), / — 3 campi vuoti \(catalogo, 9\/12\)\. Cosa cambia: chi cerca un forno lo trova · t-[0-9a-f]{6}$/m);
+});
+
 test("trova, prendo, prendo senza motivo, prendo col motivo, chiudi: le regole sono quelle della casella", async () => {
   const { file, lt } = registroDiProva();
   const trovato = lt("trova", "seo", "Completa la scheda Google del forno", "--perche", "3 campi vuoti, visti il 9/12 nel catalogo", "--colore", "giallo");

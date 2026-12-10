@@ -166,7 +166,13 @@ export function pulisci(s: string, max: number): string {
     .replace(/·/g, "-")
     .trim();
   const lettere = Array.from(t);
-  if (lettere.length > max) t = lettere.slice(0, max - 1).join("").trimEnd() + "…";
+  if (lettere.length > max) {
+    // Il taglio cade fra due parole, se ce n'è una vicina: «…che i rider chied…» non si legge (collaudo del 10/12).
+    let corto = lettere.slice(0, max - 1).join("");
+    const spazio = corto.lastIndexOf(" ");
+    if (lettere[max - 1] !== " " && spazio > 0 && spazio >= corto.length - 30) corto = corto.slice(0, spazio);
+    t = corto.replace(/[\s,;:—–-]+$/u, "") + "…";
+  }
   return t;
 }
 
@@ -187,8 +193,19 @@ function divide(testo: string): { titolo: string; perche: string } {
 
 /** Le parole che aprono la parte «cosa guadagna MyCity» di una riga TROVATO. */
 export const PAROLA_CAMBIA = "Cosa cambia:";
-/** Dove si spezzano: «… (fonte). Cosa cambia: …», anche con un trattino o un punto e virgola davanti, maiuscole o no. */
-const RE_CAMBIA = /(?:^|\s*[.;,·]?\s+|\s+[-—–]\s+)cosa\s+cambia\s*:\s*/iu;
+/**
+ * Dove si spezzano: «… (fonte). Cosa cambia: …». Con un punto, un punto e virgola o un trattino davanti si legge anche
+ * in minuscolo; senza segni davanti solo con la C maiuscola. Così «non so cosa cambia: forse niente», dentro una frase,
+ * resta frase (collaudo del 10/12: veniva tagliata in due).
+ */
+const RE_CAMBIA_DOPO_SEGNO = /(?:^|\s*[.;,·]\s*|\s+[-—–]\s+)cosa\s+cambia\s*:\s*/iu;
+const RE_CAMBIA_MAIUSCOLA = /\s+Cosa\s+cambia\s*:\s*/u;
+function trovaCambia(t: string): RegExpExecArray | null {
+  const a = RE_CAMBIA_DOPO_SEGNO.exec(t);
+  const b = RE_CAMBIA_MAIUSCOLA.exec(t);
+  if (!a || !b) return a ?? b;
+  return a.index <= b.index ? a : b;
+}
 /** Il tetto della parte «Cosa cambia»: due frasi corte. */
 export const MAX_CAMBIA = 200;
 
@@ -199,10 +216,13 @@ export const MAX_CAMBIA = 200;
  */
 export function separaCambia(testo: string): { perche: string; cambia: string } {
   const t = String(testo ?? "");
-  const m = RE_CAMBIA.exec(t);
+  const m = trovaCambia(t);
   if (!m) return { perche: t.trim(), cambia: "" };
   const perche = t.slice(0, m.index).replace(/[\s,;·-]+$/u, "").trim();
-  const cambia = t.slice(m.index + m[0].length).replace(RE_CAMBIA, " ").trim();
+  // «Cosa cambia» scritto due volte («… Cosa cambia: Cosa cambia: …»): resta una volta sola.
+  const resto = t.slice(m.index + m[0].length);
+  const m2 = trovaCambia(resto);
+  const cambia = (m2 ? `${resto.slice(0, m2.index)} ${resto.slice(m2.index + m2[0].length)}` : resto).replace(/\s+/g, " ").trim();
   return { perche, cambia };
 }
 
@@ -215,8 +235,15 @@ function giorno(iso: string): string {
   return `${p.day}/${p.month}`;
 }
 
+/** Cosa vuol dire il colore per chi fa il lavoro: la regola d'oro, detta al senior. */
+const REGOLA_DEL_COLORE: Record<Colore, string> = {
+  verde: "cioè si può disfare e tocca poco: fallo e scrivi com'è andata",
+  giallo: "cioè un impatto medio: fallo e dillo subito nella risposta",
+  rosso: "cioè tocca soldi, clienti veri o la legge: preparalo completo e accodalo per la firma di Nicola, senza far partire niente",
+};
+
 /** Il testo pronto da affidare: il segno, cosa, perché. Il resto (colori, consulto) lo aggiunge preparaCompito. */
-export function compitoPer(l: Pick<LavoroTrovato, "id" | "titolo" | "perche" | "da" | "fonte" | "senior"> & { cambia?: string }): string {
+export function compitoPer(l: Pick<LavoroTrovato, "id" | "titolo" | "perche" | "da" | "fonte" | "senior"> & { cambia?: string; colore?: Colore }): string {
   const chi =
     l.fonte === "marketplace"
       ? "dai dati del marketplace"
@@ -231,6 +258,8 @@ export function compitoPer(l: Pick<LavoroTrovato, "id" | "titolo" | "perche" | "
     `(${MARCA_COMPITO} ${l.id}) Lavoro trovato ${chi}: ${l.titolo}.` +
     (l.perche ? `\nPerché: ${l.perche}` : "") +
     (l.cambia ? `\nCosa cambia se lo fai: ${l.cambia}` : "") +
+    // Il colore viaggia col compito: la casella dice a Nicola cosa farà il senior per quel colore (collaudo del 10/12).
+    (l.colore ? `\nColore: ${l.colore}, ${REGOLA_DEL_COLORE[l.colore]}.` : "") +
     `\nFallo come dice il tuo mansionario. Prima ricontrolla che il motivo sia ancora vero: se non lo è più, dillo e fermati.`
   );
 }
@@ -277,7 +306,7 @@ export function rispostaVuota(testo: string): boolean {
  * il compito nella risposta non fa nascere un lavoro fantasma da un «Trovato: …» di Nicola, né lo chiude con un suo
  * «CHIUSO: …» (collaudo del 9/12).
  */
-export function rispostaPer(l: Pick<LavoroTrovato, "id" | "titolo" | "perche">, testo: string): string {
+export function rispostaPer(l: Pick<LavoroTrovato, "id" | "titolo" | "perche"> & { cambia?: string }, testo: string): string {
   const righe = pulisciRisposta(testo).split("\n");
   let blocco = righe.map((r) => (r.trim() ? DICE + r : "")).join("\n");
   // Tante righe corte gonfierebbero il compito oltre il tetto: allora diventano una riga sola, divise da « / »; e se
@@ -285,18 +314,19 @@ export function rispostaPer(l: Pick<LavoroTrovato, "id" | "titolo" | "perche">, 
   const piene = righe.filter((r) => r.trim());
   if (blocco.length > MAX_RISPOSTA + 400) blocco = DICE + piene.join(" / ");
   if (blocco.length > MAX_RISPOSTA + 400) blocco = DICE + piene.join(" ");
-  const componi = (titolo: string, perche: string) =>
+  const componi = (titolo: string, perche: string, cambia: string) =>
     `(${MARCA_COMPITO} ${l.id}) Nicola risponde a un lavoro che hai trovato.` +
     `\nIl lavoro: ${titolo}.` +
     (perche ? `\nIl motivo che avevi scritto: ${perche}` : "") +
+    (cambia ? `\nCosa cambiava, secondo te: ${cambia}` : "") +
     `\nLa risposta di Nicola:\n${blocco}` +
     `\nRiparti da qui. Quello che dice Nicola corregge il lavoro trovato e vale più di quello che avevi scritto: rifallo come lo chiede lui, ` +
     `come dice il tuo mansionario. Se dopo la sua risposta il lavoro non va più fatto, chiudilo con la riga «CHIUSO: t-xxxxxx · com'è finita», ` +
     // Il segno vero non si ricopia nell'esempio: una risposta che ripete il compito chiuderebbe il lavoro da sola.
     `col segno scritto qui in testa al posto di t-xxxxxx.`;
   // I tetti sono quelli del registro (140 e 320). Se il compito passasse comunque il tetto, cede prima il motivo.
-  const pieno = componi(pulisci(l.titolo, 140), pulisci(l.perche, 320));
-  return pieno.length <= TETTO_COMPITO ? pieno : componi(pulisci(l.titolo, 140), "");
+  const pieno = componi(pulisci(l.titolo, 140), pulisci(l.perche, 320), pulisci(l.cambia ?? "", MAX_CAMBIA));
+  return pieno.length <= TETTO_COMPITO ? pieno : componi(pulisci(l.titolo, 140), "", "");
 }
 
 /**
@@ -338,7 +368,9 @@ export function rigaTrovato(i: { senior: string; titolo: string; perche: string;
   const diviso = separaCambia(String(i.perche ?? ""));
   const perche = pulisci(diviso.perche, 320);
   if (Array.from(perche).length < 12) throw new Error("manca il perché: un lavoro trovato senza prova (un numero, una fonte) non è un lavoro trovato");
-  const cambia = pulisci(separaCambia(String(i.cambia ?? "")).perche || diviso.cambia, MAX_CAMBIA);
+  // --cambia "Cosa cambia: …" (come lo mostra la Carta) vale quanto --cambia "…": il prefisso non lo svuota (collaudo del 10/12).
+  const aParte = separaCambia(String(i.cambia ?? ""));
+  const cambia = pulisci(aParte.perche || aParte.cambia || diviso.cambia, MAX_CAMBIA);
   const id = segnoDi(chi, titolo);
   const coda = cambia ? `${perche.replace(/[.;,\s]+$/u, "")}. ${PAROLA_CAMBIA} ${cambia}` : perche;
   return { riga: `- ${i.quando} · @${chi} · ${TIPO_TROVATO} · ${colore} · ${titolo} — ${coda} · ${id}`, id };
@@ -459,7 +491,12 @@ export function trovatiNellaRisposta(c: CompitoMinimo, roster: Set<string>): Scr
   const testo = c.risposta || c.esito || "";
   const fuori: Scritto[] = [];
   for (const m of testo.matchAll(RE_RIGA_TROVATO)) {
-    let resto = m[1].replace(/\*\*/g, "").trim();
+    // La coda della riga della Carta, ricopiata per sbaglio, non è parte del lavoro: finiva dentro «Cosa cambia».
+    let resto = m[1].replace(/\*\*/g, "").replace(/\s*\(una riga per lavoro, oppure «niente»\)\s*$/u, "").trim();
+    // Il segnaposto rimasto solo in «Cosa cambia»: il lavoro è vero, si perde solo quella parte (collaudo del 10/12:
+    // si scartava tutto il lavoro, senza dirlo).
+    const soloCambia = separaCambia(resto);
+    if (soloCambia.cambia && SEGNAPOSTO.test(soloCambia.cambia) && !SEGNAPOSTO.test(soloCambia.perche)) resto = soloCambia.perche;
     // «niente», «(niente)», "niente" — la forma scritta nella Carta stessa — non è un lavoro.
     if (!resto || NIENTE.test(resto.replace(/^[\s«»"'“”()\[\]]+/u, "")) || SEGNAPOSTO.test(resto)) continue;
     let senior: string | null = null;
@@ -806,8 +843,11 @@ export function cacciaLavori(input: {
   const tutti = new Map<string, Omit<LavoroTrovato, "stato" | "compito" | "esito" | "promessa" | "promessaNonValida">>();
   const metti = (l: Omit<LavoroTrovato, "stato" | "compito" | "esito" | "promessa" | "promessaNonValida">) => {
     const c = tutti.get(l.id);
-    // Lo stesso lavoro trovato due volte: resta la prima volta, che è quando è stato visto.
-    if (!c || Date.parse(l.quando) < Date.parse(c.quando)) tutti.set(l.id, l);
+    // Lo stesso lavoro trovato due volte: resta la prima volta, che è quando è stato visto. «Cosa cambia» però non si
+    // perde: se la prima volta non l'aveva e un'altra sì, lo prende da lì (collaudo del 10/12).
+    const primo = !c || Date.parse(l.quando) < Date.parse(c.quando) ? l : c;
+    const altro = primo === l ? c : l;
+    tutti.set(l.id, !primo.cambia && altro?.cambia ? { ...primo, cambia: altro.cambia } : primo);
   };
 
   const reg = input.registro == null ? null : leggiRegistro(input.registro, roster, aIso);
@@ -1010,41 +1050,71 @@ export function unisciCompiti<T extends { id: string }>(ultimi: T[] | null, vecc
 // Si spostano solo le parentesi intere: una frase non si taglia mai a metà.
 
 /** Un file di codice, una riga di codice, una sigla interna, un indirizzo, un codice esadecimale: roba per chi esegue. */
-const RE_TECNICO = new RegExp(
-  [
-    "`",
-    String.raw`[\w.\[\]-]*\/[\w.\[\]\/-]*\.(?:tsx?|jsx?|mjs|cjs|sql|sh|py|css)\b`,
-    String.raw`\b[\w-]+\.(?:tsx?|jsx?|mjs|cjs|sql|sh|py|css)\b`,
-    String.raw`\bAR-\d+`,
-    String.raw`\bt-[0-9a-f]{6}\b`,
-    String.raw`https?:\/\/`,
-    String.raw`\b[A-Z][A-Z0-9]*_[A-Z0-9_]{2,}\b`,
-    String.raw`^\s*[0-9a-f]{6,}\s*$`,
-    String.raw`^\s*righe?\s+\d+(?:\s*[-–]\s*\d+)?\s*$`,
-  ].join("|"),
-  "u",
-);
-/** Dove l'ha visto: un documento, il database, una tabella, un registro, una lettura con la sua data. */
-const RE_FONTE = new RegExp(
-  [
-    String.raw`^\s*font[ei]\s*:`,
-    String.raw`\b[\w.-]+\.(?:md|json|csv|ya?ml|txt|pdf)\b`,
-    String.raw`\b(?:database|tabell[ae]|registro|memoria|foglio|calendario|ricerch[ae]|log|conto|lettura|card\s+\d+)\b`,
-    String.raw`\bSTATO\b`,
-    String.raw`\b(?:lett[oaie]|vist[oaie]|verificat[oaie]|controllat[oaie]|misurat[oaie])\s+(?:da|dal|dall['’]|dalla|il|l['’]|alle|nel|nella|sul|sulla|oggi|ieri)\b`,
-    String.raw`\b(?:Search Console|PostHog|Stripe|GA4|Google Analytics)\b`,
-  ].join("|"),
+const PEZZI_TECNICI = [
+  "`[^`]*`",
+  "`",
+  String.raw`[\w.\[\]-]*\/[\w.\[\]\/-]*\.(?:tsx?|jsx?|mjs|cjs|sql|sh|py|css)\b`,
+  String.raw`\b[\w-]+\.(?:tsx?|jsx?|mjs|cjs|sql|sh|py|css)\b`,
+  String.raw`\bAR-\d+`,
+  String.raw`\bt-[0-9a-f]{6}\b`,
+  String.raw`https?:\/\/\S+`,
+  String.raw`\b[A-Z][A-Z0-9]*_[A-Z0-9_]{2,}\b`,
+  String.raw`^\s*[0-9a-f]{6,}\s*$`,
+  String.raw`^\s*righe?\s+\d+(?:\s*[-–]\s*\d+)?\s*$`,
+];
+const RE_TECNICO = new RegExp(PEZZI_TECNICI.join("|"), "u");
+const RE_TECNICO_TUTTI = new RegExp(PEZZI_TECNICI.join("|"), "gu");
+/** Le parole che legano due pezzi tecnici: «lib/a.ts:5 contro lib/b.ts:59», «vedi components/Pay.tsx». */
+const LEGANTI_TECNICI = /(?<![\p{L}])(?:vedi|cfr|contro|e|in|riga|righe|file|nel|nella|di|del|al|alle)(?![\p{L}])/giu;
+
+/** true se il pezzo è fatto solo di roba tecnica: percorsi, codici, sigle, e le parole che li legano. */
+function eTecnico(pezzo: string): boolean {
+  if (!RE_TECNICO.test(pezzo)) return false;
+  return !pezzo.replace(RE_TECNICO_TUTTI, " ").replace(LEGANTI_TECNICI, " ").replace(/[\s\d:,;.()\[\]\/«»"'’—–-]+/gu, "");
+}
+
+// Dove l'ha visto, per pezzi: un pezzo è una fonte se COMINCIA come una fonte («database del sito», «letto dall'AD il
+// 10/12», «STATO.md», «9/12 03:15») e non dice un fatto. Prima bastava una parola dentro la parentesi: «(il conto in
+// banca è a zero)» o «(133 caratteri, database 9/12)» finivano fra le fonti, e il fatto spariva dalla frase (collaudo
+// del 10/12).
+const DAVANTI_ALLA_FONTE =
+  /^(?:e|ed|o|font[ei]\s*:|vedi|il|lo|la|l['’]|i|gli|le|nel|nello|nella|nei|negli|nelle|sul|sullo|sulla|sui|sugli|sulle|dal|dallo|dalla|dai|dagli|dalle|da|in)(?![\p{L}])\s*/iu;
+const FONTE_DATA =
+  /^(?:(?:oggi|ieri|il|del|al|alle)\s+)*\d{1,2}\/\d{1,2}(?:\/\d{2,4})?(?:\s+(?:alle\s+)?\d{1,2}[:.]\d{2})?$|^(?:alle\s+)?\d{1,2}[:.]\d{2}$|^(?:oggi|ieri)$/iu;
+const FONTE_LETTURA = /^(?:lett[oaie]|vist[oaie]|verificat[oaie]|controllat[oaie]|misurat[oaie]|guardat[oaie]|contat[oaie])(?![\p{L}])/iu;
+const FONTE_DOCUMENTO = /^[\w.-]+\.(?:md|json|csv|ya?ml|txt|pdf)(?::\d+(?:\s*[-–]\s*\d+)?)?(?![\p{L}])/iu;
+const FONTE_PAROLA = new RegExp(
+  "^(?:" +
+    [
+      "database", "db", String.raw`tabell[ae]`, "registro", "memoria", "foglio", "calendario", String.raw`ricerch[ae]`, "log",
+      "lettura", String.raw`card\s+\d+`, String.raw`voce\s+del`, String.raw`numeri\s+chiave`,
+      String.raw`conto\s+(?:del|della|dei|di|dell['’])`, String.raw`dati\s+(?:del|della|dei|di|dal|dalla|Stripe|PostHog|GA4)`,
+      String.raw`pagina\s+(?:«|del|della|di)`, "Search Console", "PostHog", "Stripe", "GA4", "Google Analytics",
+    ].join("|") +
+    String.raw`)(?![\p{L}])`,
   "iu",
 );
-// STATO in maiuscolo è il file della memoria; «stato» minuscolo è una parola qualunque: la regola sopra è «iu», quindi
-// la parola si guarda di nuovo qui, coi caratteri come sono.
-const eFonte = (g: string) => {
-  if (!RE_FONTE.test(g)) return false;
-  const senzaStato = g.replace(/\bstato\b/giu, (m) => (m === "STATO" ? m : ""));
-  return RE_FONTE.test(senzaStato);
-};
+/** Un pezzo con un verbo dice un fatto, anche se comincia come una fonte: «il registro fiscale scade il 31/12». */
+const DICE_UN_FATTO = /(?<![\p{L}])(?:è|e'|sono|era|erano|scade|scadono|ha|hanno|non|fa|fanno|resta|restano|costa|costano|vale|manca|mancano|serve|servono|c['’]è)(?![\p{L}])/iu;
+
+function eFonte(pezzo: string): boolean {
+  let x = pezzo.trim();
+  for (let i = 0; i < 3; i++) {
+    const y = x.replace(DAVANTI_ALLA_FONTE, "").trim();
+    if (y === x) break;
+    x = y;
+  }
+  if (!x) return false;
+  if (FONTE_DATA.test(x) || FONTE_LETTURA.test(x)) return true;
+  // STATO in maiuscolo è il file della memoria; «stato» minuscolo è una parola qualunque («lo stato è «nuovo»»).
+  return (FONTE_DOCUMENTO.test(x) || FONTE_PAROLA.test(x) || /^STATO(?![\p{L}])/u.test(x)) && !DICE_UN_FATTO.test(x);
+}
+const eSoloData = (pezzo: string) => FONTE_DATA.test(pezzo.trim().replace(DAVANTI_ALLA_FONTE, "").trim());
 /** Oltre questa lunghezza una parentesi è un pezzo del ragionamento, non una fonte: resta dov'è. */
 const MAX_PARENTESI_SPOSTATA = 180;
+/** Una parentesi subito dopo una di queste parole è parte della frase: «dipende da (NEXT_PUBLIC_APP_URL)». */
+const PREPOSIZIONE_IN_CODA =
+  /(?:^|\s)(?:da|di|in|su|a|con|per|tra|fra|contro|verso|del|della|dello|dei|delle|degli|nel|nella|nello|nei|nelle|negli|dal|dalla|dallo|dai|dalle|dagli|sul|sulla|sullo|sui|sulle|sugli|al|alla|allo|ai|alle|agli)\s*$/iu;
 
 export type PerchePulito = { vista: string; fonti: string[]; tecnici: string[] };
 
@@ -1065,20 +1135,45 @@ function parentesi(t: string): { da: number; a: number; dentro: string }[] {
   return fuori;
 }
 
+/** I pezzi di una parentesi, divisi da virgole e punti e virgola, fuori da «» e da parentesi dentro. «11,95» resta intero. */
+function pezzi(g: string): string[] {
+  const fuori: string[] = [];
+  let livello = 0;
+  let da = 0;
+  for (let i = 0; i < g.length; i++) {
+    const ch = g[i];
+    if (ch === "(" || ch === "«") livello++;
+    else if ((ch === ")" || ch === "»") && livello > 0) livello--;
+    else if ((ch === "," || ch === ";") && livello === 0 && (i + 1 >= g.length || /\s/.test(g[i + 1]))) {
+      fuori.push(g.slice(da, i));
+      da = i + 1;
+    }
+  }
+  fuori.push(g.slice(da));
+  return fuori.map((x) => x.trim()).filter(Boolean);
+}
+
 /** Spazi e segni rimasti storti dopo aver tolto una parentesi: «il 09/12 ; tutti» → «il 09/12; tutti». */
 function ricuci(t: string): string {
-  return t
-    .replace(/\s+/g, " ")
-    .replace(/\s+([,;:.!?»)])/g, "$1")
-    .replace(/([(«])\s+/g, "$1")
-    .replace(/([,;:])(?=[.;,])/g, "")
-    .replace(/^[\s,;:.—–-]+/u, "")
-    .trim();
+  return (
+    t
+      .replace(/\s+/g, " ")
+      .replace(/\s+([,;:.!?»)])/g, "$1")
+      .replace(/([(«])\s+/g, "$1")
+      .replace(/«»|\(\)/g, "")
+      .replace(/\s+([,;:.!?»)])/g, "$1")
+      .replace(/([,;:])(?=[.;,])/g, "")
+      // In testa via i segni rimasti, ma il meno di un numero resta: «-40% di ordini» (collaudo del 10/12).
+      .replace(/^(?:[\s,;:.—–]|-(?!\d))+/u, "")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
 }
 
 /**
  * Il perché di un lavoro trovato, diviso fra la prova, le fonti e i dettagli tecnici. Funzione pura: la casella la
- * mostra, la prova `ufficio-caccia.test.mts` la gira sulle righe vere del 9/12.
+ * mostra, la prova `ufficio-caccia.test.mts` la gira sulle righe vere del 9/12. Una parentesi si guarda pezzo per
+ * pezzo: le fonti e i codici escono, i fatti restano nella frase, dentro la loro parentesi.
  */
 export function pulisciPerche(perche: string): PerchePulito {
   const t = String(perche ?? "");
@@ -1088,79 +1183,142 @@ export function pulisciPerche(perche: string): PerchePulito {
   let da = 0;
   for (const p of parentesi(t)) {
     const g = p.dentro.trim();
-    const sposta = g && Array.from(g).length <= MAX_PARENTESI_SPOSTATA;
-    if (sposta && RE_TECNICO.test(g) && !eFonte(g.replace(new RegExp(RE_TECNICO.source, "gu"), ""))) tecnici.push(g);
-    else if (sposta && (eFonte(g) || RE_TECNICO.test(g))) fonti.push(g.replace(/^\s*font[ei]\s*:\s*/iu, ""));
-    else continue;
-    vista += t.slice(da, p.da);
+    if (!g || Array.from(g).length > MAX_PARENTESI_SPOSTATA || PREPOSIZIONE_IN_CODA.test(t.slice(0, p.da))) continue;
+    const parti = pezzi(g).map((x) => ({ x, tipo: eTecnico(x) ? "tecnico" : eFonte(x) ? "fonte" : "fatto" }));
+    // Una data da sola è una fonte solo accanto a un'altra fonte («STATO, 9/12 03:15»). Fra i fatti è un fatto:
+    // «(16/11, 23/11 e 01/12, fermi da 8 a 23 giorni)» sono i giorni degli ordini, non dove li ha letti.
+    const fonteVera = parti.some((q) => q.tipo === "fonte" && !eSoloData(q.x));
+    const conFatti = parti.some((q) => q.tipo === "fatto");
+    for (const q of parti) if (q.tipo === "fonte" && conFatti && !fonteVera && eSoloData(q.x)) q.tipo = "fatto";
+    if (!parti.some((q) => q.tipo !== "fatto")) continue;
+    const fatti = parti.filter((q) => q.tipo === "fatto").map((q) => q.x);
+    tecnici.push(...parti.filter((q) => q.tipo === "tecnico").map((q) => q.x.replace(/^(?:vedi|cfr\.?)\s+/iu, "")));
+    const diFonte = parti.filter((q) => q.tipo === "fonte").map((q) => q.x.replace(/^\s*font[ei]\s*:\s*/iu, "").replace(/^e\s+/u, ""));
+    if (diFonte.length) fonti.push(diFonte.join(", "));
+    // Al posto della parentesi uno spazio, perché «3 ordini(database)fermi» non diventi «3 ordinifermi»; i fatti restano.
+    vista += t.slice(da, p.da) + (fatti.length ? ` (${fatti.join(", ")}) ` : " ");
     da = p.a;
   }
   vista = ricuci(vista + t.slice(da));
-  // Un percorso in coda, dopo un trattino («… da ieri — components/Footer.tsx:34»): va con gli altri dettagli.
-  const coda = vista.match(/\s+[—–-]\s+(\S+?)[.;,]?$/u);
-  if (coda && RE_TECNICO.test(coda[1])) {
+  // Un pezzo tecnico in coda, dopo l'ultimo trattino («… da ieri — components/Footer.tsx:34»): va con gli altri dettagli.
+  const coda = vista.match(/\s+[—–-]\s+(?!.*\s[—–-]\s)(.+?)[.;,]?$/u);
+  if (coda && eTecnico(coda[1])) {
     tecnici.push(coda[1]);
     vista = ricuci(vista.slice(0, coda.index));
   }
-  // Il perché fatto solo di un percorso («app/sitemap.ts:18»): è tutto per chi esegue, la prova sta nel titolo.
-  if (vista && !/\s/.test(vista.replace(/[.;,]+$/, "")) && RE_TECNICO.test(vista)) {
+  // Il perché fatto solo di roba tecnica («app/sitemap.ts:18», «lib/a.ts:5 contro lib/b.ts:59»): è tutto per chi
+  // esegue, la prova sta nel titolo.
+  if (vista && eTecnico(vista.replace(/[.;,]+$/, ""))) {
     tecnici.push(vista.replace(/[.;,]+$/, ""));
     vista = "";
   }
   return { vista, fonti, tecnici };
 }
 
+// «Nicola», ma non «Nicola Rossi»: un altro Nicola non è il proprietario. Il cognome si toglie prima, con una regola
+// senza «i»: con «i» la lettera maiuscola vale anche minuscola, e «Nicola dice» sembrava un cognome.
+const NICOLA = "Nicola";
+const UN_ALTRO_NICOLA = /Nicola(?=\s+(?!Rotaru(?![\p{L}]))\p{Lu}\p{Ll}+)/gu;
+const ASPETTA_NICOLA: RegExp[] = [
+  // «appena Nicola dice se…», «quando Nicola decide», «finché Nicola non conferma»: una parola che deve ancora arrivare.
+  new RegExp(
+    String.raw`(?<![\p{L}])(?:appena|quando|se|finché|finche|dopo\s+che|prima\s+che|aspett\p{L}*\s+che|attend\p{L}*\s+che|in\s+attesa\s+che)\s+` +
+      NICOLA +
+      String.raw`\s+(?:non\s+)?(?:dic[ea]|decid[ea]|conferm[ai]|sceglie|scelga|rispond[ea]|firm[ai]|approv[ai]|chiarisc[ea]|d[àa]|dia|ha\s+deciso)(?![\p{L}])`,
+    "iu",
+  ),
+  // «Nicola deve decidere il prezzo»
+  new RegExp(NICOLA + String.raw`\s+(?:deve|dovrebbe|dovrà)\s+(?:ancora\s+)?(?:dire|decidere|confermare|scegliere|rispondere|firmare|approvare|chiarire|dare)(?![\p{L}])`, "iu"),
+  // «Portare a Nicola…», «Sollecitare a Nicola la firma», «chiedere a Nicola»
+  new RegExp(
+    String.raw`(?<![\p{L}])(?:portare|porta|porti|segnalare|segnala|sollecitare|sollecita|chiedere|chiedi|proporre|proponi|mostrare|mostra|sottoporre|sottoponi|domandare|domanda|ricordare|ricorda)\s+a\s+` +
+      NICOLA,
+    "iu",
+  ),
+  // «serve la firma di Nicola», «aspetta l'ok di Nicola», «in attesa della firma di Nicola»
+  new RegExp(
+    String.raw`(?<![\p{L}])(?:serve|servono|manca|mancano|aspett\p{L}*|attend\p{L}*|attesa)\s+(?:(?:del(?:la|lo)?|dell['’]|la|il|l['’]|una|un)\s*)?(?:[\p{L}'’]+\s+){0,2}?(?:di|da)\s+` +
+      NICOLA,
+    "iu",
+  ),
+  // I senior danno del tu a Nicola: «serve la tua firma», «aspetta il tuo sì», «manca una tua risposta»
+  /(?<![\p{L}])(?:serve|servono|manca|mancano|aspett\p{L}*|attend\p{L}*|in\s+attesa\s+de\p{L}*)\s+(?:la\s+tua|il\s+tuo|una\s+tua|un\s+tuo|tua|tuo)\s+(?:firma|sì|si|decisione|risposta|scelta|ok|conferma|approvazione|parola|via\s+libera)(?![\p{L}])/iu,
+  /(?<![\p{L}])da\s+approvare(?![\p{L}])/iu,
+];
+
 /**
  * true se il lavoro aspetta una parola di Nicola prima di partire: «appena Nicola dice se sono prove», «Portare a
- * Nicola la contraddizione», «Sollecitare a Nicola la firma». La casella lo dice, così la risposta va con «Rispondi».
- * Solo forme che chiedono qualcosa: «Nicola ha deciso il 7/12» è storia, non una domanda.
+ * Nicola la contraddizione», «serve la tua firma», un titolo che comincia con «Decidi se…». La casella lo dice, così la
+ * risposta va con «Rispondi». Solo forme che chiedono qualcosa: «Nicola ha deciso il 7/12» o «Nicola firma le card il
+ * venerdì» sono storia, non una domanda.
  */
 export function aspettaNicola(l: Pick<LavoroTrovato, "titolo" | "perche">): boolean {
-  const t = `${l.titolo} ${l.perche}`;
-  return (
-    // «appena Nicola dice…», «quando Nicola decide…», «se Nicola conferma…»
-    /\bNicola\s+(?:dice|dica|decide|decida|conferma|confermi|sceglie|scelga|risponde|risponda|firma|firmi|approva|approvi|chiarisce|chiarisca)\b/iu.test(t) ||
-    // «Portare a Nicola…», «Sollecitare a Nicola la firma», «chiedere a Nicola»
-    /\b(?:portare|porta|porti|segnalare|segnala|sollecitare|sollecita|chiedere|chiedi|proporre|proponi|mostrare|mostra|sottoporre|sottoponi|domandare|domanda|ricordare|ricorda)\s+a\s+Nicola\b/iu.test(t) ||
-    // «serve la firma di Nicola», «aspetta l'ok di Nicola», «manca una risposta di Nicola»
-    /\b(?:serve|servono|manca|mancano|aspetta|aspettano|attende)\s+(?:la|il|l['’]|una|un)\s*(?:[\p{L}'’]+\s+){0,2}?(?:di|da)\s+Nicola\b/iu.test(t)
-  );
+  const titolo = String(l.titolo ?? "");
+  const t = `${titolo} ${String(l.perche ?? "")}`.replace(UN_ALTRO_NICOLA, "N.");
+  return /^(?:decidi|scegli\s+(?:se|tra|fra))(?![\p{L}])/iu.test(titolo.trim()) || ASPETTA_NICOLA.some((re) => re.test(t));
 }
 
-/** Chi lo fa, detto in una frase: «L'AD» per l'AD, il nome per un senior. */
-const chiFa = (nome: string) => (nome === "AD" ? "L'AD" : nome);
+/** Chi lo fa, detto dentro una frase: «l'AD» per l'AD, il nome per un senior. */
+const chiFa = (nome: string) => (nome === "AD" ? "l'AD" : nome);
 
 /**
- * Cosa succede se Nicola preme «Affidalo», per colore: la regola d'oro detta per questo lavoro. È quello che il
- * compito chiede davvero al senior (compitoPer: «prima ricontrolla che il motivo sia ancora vero»), e i colori sono
- * quelli che preparaCompito gli ricorda.
+ * Cosa succede se Nicola preme «Affidalo» e manda il compito, per colore. È quello che il compito chiede davvero al
+ * senior: compitoPer gli scrive il colore e «prima ricontrolla che il motivo sia ancora vero»; le REGOLE di
+ * preparaCompito dicono che quello che tocca soldi veri, clienti o negozi reali, o la produzione si prepara e si accoda,
+ * senza eseguirlo, di qualunque colore sia. Il collaudo del 10/12 ha visto la frase di prima promettere «lo fa da
+ * solo» su «Chiama Pane Quotidiano», che invece aspetta la firma: la frase ora lo dice.
  */
 export function seLoAffidi(colore: Colore, nome: string): string {
   const chi = chiFa(nome);
-  if (colore === "verde") return `${chi} ricontrolla che sia ancora vero e lo fa da solo, perché è verde: si può disfare e tocca poco. Poi ti scrive com'è andata.`;
-  if (colore === "giallo") return `${chi} ricontrolla che sia ancora vero, lo fa e ti avvisa subito, perché è giallo: un impatto medio, che si può ancora correggere.`;
-  return `${chi} ricontrolla che sia ancora vero e prepara tutto, ma non fa partire niente, perché è rosso: tocca soldi, clienti veri o la legge. Parte solo con la tua firma, fra le cose da approvare.`;
+  const prima = `Quando mandi il compito, ${chi} ricontrolla che sia ancora vero.`;
+  const tocca =
+    "Quello che tocca negozi, clienti veri, soldi o il sito vero lo prepara soltanto: lo trovi fra le cose da approvare, e parte con la tua firma.";
+  if (colore === "verde") return `${prima} È verde, cioè si può disfare e tocca poco: un controllo, un'analisi o una bozza li fa da solo. ${tocca}`;
+  if (colore === "giallo") return `${prima} È giallo, cioè un impatto medio che si può ancora correggere: lo fa e te lo dice nella risposta. ${tocca}`;
+  return `${prima} È rosso, cioè tocca soldi, clienti veri o la legge: prepara tutto ma non fa partire niente. Parte solo con la tua firma, fra le cose da approvare.`;
 }
 
-/** La prima lettera maiuscola: la prova sta sotto un'etichetta, e si legge come una frase intera. */
-const maiuscola = (t: string) => t.replace(/^([«"“‘'(\s]*)(\p{Ll})/u, (_, a: string, b: string) => a + b.toUpperCase());
+/**
+ * La prima lettera maiuscola: la prova sta sotto un'etichetta, e si legge come una frase intera. Non su un nome di
+ * senior («seo l'ha passato…») né su un percorso («lib/dominio-unico.ts»): lì la maiuscola sbaglia il nome.
+ */
+function maiuscola(t: string, nomi: string[] = []): string {
+  const primo = (t.trim().match(/^[«"“‘'(]*([^\s,;:]+)/u)?.[1] ?? "").toLowerCase();
+  if (!primo || /[\/_]|\.\p{L}/u.test(primo) || nomi.some((n) => n && n.toLowerCase() === primo)) return t;
+  return t.replace(/^([«"“‘'(\s]*)(\p{Ll})/u, (_, a: string, b: string) => a + b.toUpperCase());
+}
+
+/**
+ * Il perché di un passaggio è scritto per il senior che lo riceve («seo te l'ha passato… non hai scritto niente»):
+ * nella casella lo legge Nicola, quindi si dice in terza persona.
+ */
+function perNicola(vista: string, senior: string): string {
+  return vista
+    .replace(/(?<![\p{L}])te l['’]ha passato(?![\p{L}])/u, senior === "AD" ? "l'ha passato all'AD" : `l'ha passato a ${senior}`)
+    .replace(/(?<![\p{L}])non hai scritto niente(?![\p{L}])/u, `${chiFa(senior)} non ha scritto niente`);
+}
 
 /**
  * Tutto quello che la casella dice di un lavoro, in parole: il titolo, la prova, le fonti, i dettagli, cosa cambia, e
  * se aspetta una parola di Nicola. Anche il titolo e «Cosa cambia» possono portare una parentesi tecnica o una fonte
  * («il negozio di prova Raquel Cafè (ffb27af9) è nella sitemap»): vanno con le altre, la frase resta pulita.
  */
-export function spiegaLavoro(l: Pick<LavoroTrovato, "titolo" | "perche" | "cambia">): PerchePulito & { titolo: string; cambia: string; aspettaTe: boolean } {
-  const t = pulisciPerche(l.titolo);
-  const p = pulisciPerche(l.perche);
-  const c = pulisciPerche(l.cambia ?? "");
+export function spiegaLavoro(
+  l: Pick<LavoroTrovato, "titolo" | "perche" | "cambia"> & Partial<Pick<LavoroTrovato, "senior" | "da" | "fonte">>,
+): PerchePulito & { titolo: string; cambia: string; aspettaTe: boolean } {
+  const titolo = String(l.titolo ?? "");
+  const nomi = [l.senior ?? "", l.da ?? ""];
+  const t = pulisciPerche(titolo);
+  const p = pulisciPerche(String(l.perche ?? ""));
+  const c = pulisciPerche(String(l.cambia ?? ""));
+  const vista = l.fonte === "passaggio" && l.senior ? perNicola(p.vista, l.senior) : p.vista;
   return {
     // Un titolo che fosse solo un percorso resta com'era: senza titolo la casella non dice niente.
-    titolo: maiuscola(t.vista || l.titolo),
-    vista: maiuscola(p.vista),
+    titolo: maiuscola(t.vista || titolo, nomi),
+    vista: maiuscola(vista, nomi),
     fonti: [...t.fonti, ...p.fonti, ...c.fonti],
     tecnici: [...(t.vista ? t.tecnici : []), ...p.tecnici, ...c.tecnici],
-    cambia: maiuscola(c.vista),
-    aspettaTe: aspettaNicola(l),
+    cambia: maiuscola(c.vista, nomi),
+    aspettaTe: aspettaNicola({ titolo, perche: String(l.perche ?? "") }),
   };
 }
