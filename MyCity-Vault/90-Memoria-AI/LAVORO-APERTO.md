@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-10 01:15
+aggiornato: 2026-12-10 02:36
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,8 +29,6 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
-
-**Il tasto «Ferma» della chat dell'Ufficio aspetta la tua firma: ad-mycity#1301 (aperto 2026-12-10 01:06).**
 
 **Il controllo di tutte le schede prodotto è pronto e spento: card #337.** Aperto il 2026-12-10 alle 00:15, riparato dopo il secondo collaudo alle 01:15. «ok 337 accendi» accende il flusso 21b. «ok 337 schede» manda al fornaio le correzioni di Pane Quotidiano. Il resto in `consegne/audit/2026-12-09-schede-pane-quotidiano-da-correggere.md`.
 
