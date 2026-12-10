@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-10 04:10
+aggiornato: 2026-12-10 16:16
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**L'officina diventa un programma da vendere alle TV locali: aspetta le tue risposte (aperto 2026-12-10 16:16).** Nicola: venderlo a Libertà e ad altre televisioni locali, da installare sul computer. L'AD ha letto officina e montatore e ha risposto in chat con cosa ha capito, cosa manca e cinque domande: chi hai sentito a Telelibertà, Windows o Mac e con che programma montano, con o senza IA a pagamento, come venderlo, perché Python. Niente codice finché non arrivano. Il motore è in N8N `officina/` (circa 6.500 righe in JavaScript), provato finora solo su materiale sintetico.
 
 **Le richieste dei negozi: a te resta solo l'orario dell'AD** (aperto 2026-12-09 20:42, aggiornato 2026-12-10 03:21). È tutto unito: il sito, ad-mycity#1285 e mycity#433 con i cinque controlli nuovi. La migrazione 999zs è in produzione dalle 01:21. Resta da dire a che ore gira l'AD: proposte le 12:37 e le 18:37. Dettaglio nella sezione 2.
 **Quando vuoi: unire la modifica che rende leggibile l'elenco delle chat dell'Ufficio (aperto 2026-12-10 13:25, aggiornato 2026-12-10 15:32).** Dalle tue due foto delle 12:56: 42 righe uguali «Caccia al lavoro…» e i lavori trovati tagliati. Adesso le chat stanno in tre gruppi. Ogni riga dice chi, cosa e la data. Se la risposta non è arrivata, la riga comincia con «(senza risposta)». Collaudata dal senior qa. Sta in ad-mycity#1316. La chat nuova arriva in una richiesta a parte: testo più grande, tutto schermo sul telefono, foto e file allegati. Entra dopo il suo collaudo e dopo la modifica della pagina Ufficio fatta dall'altra sessione. La risposta «non c'è il repository» della tua prima foto è dell'8/12, della routine vecchia: dal 9/12 la routine ha i due repository.
