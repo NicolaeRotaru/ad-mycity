@@ -1,11 +1,11 @@
 {
-  "data": "2026-12-10 11:57",
+  "data": "2026-12-10 13:14",
   "esito": "ok",
   "copertura": 3315,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
   "fatti_totali": 107,
-  "cacce_aperte": 198,
+  "cacce_aperte": 197,
   "file_scansionati": 3315,
   "incoerenze": [],
   "cacce": [
@@ -1189,12 +1189,6 @@
       "fatto": "clienti.tropico-lunedi-feste",
       "pattern": "Tropico Latino: di solito il lunedì è chiuso, ma durante le feste di dicembre apre anche il lunedì (Nicola, 06/12/2026 verso le 21:25). Quali lunedì esattamente non è ancora detto: va chiesto prima di scrivere una data in un contenuto.",
       "dal": "2026-12-06 22:16",
-      "copie_trovate": 0
-    },
-    {
-      "fatto": "sito.pulsante-genera",
-      "pattern": "Nella pagina «Sito web» del pannello il negozio ha il pulsante «Genera il mio sito» (Nicola, 09/12/2026 verso le 23:10). La strada: il sito di MyCity manda il lavoro a n8n (flusso 14), n8n sveglia l'AD sul piano Max con «90 · Chiedi all'AD», l'AD scrive il sito e il sito di MyCity lo mette online subito all'indirizzo del negozio, e la pagina «Sito web» lo mostra. I tetti, firmati alle 23:15: un negozio lo genera al massimo 10 volte al mese nella versione gratis (20 con l'abbonamento, come nel listino); il pulsante fa partire al massimo 10 siti al giorno in tutto, contando tutti i negozi. Prima versione: solo per chi non ha già il sito dal suo ordine SDG. Stato: in costruzione dal 09/12/2026 23:20, non ancora sul sito.",
-      "dal": "2026-12-10 11:57",
       "copie_trovate": 0
     }
   ],
