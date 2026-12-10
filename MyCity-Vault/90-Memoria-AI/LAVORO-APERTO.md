@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-10 18:16
+aggiornato: 2026-12-10 19:10
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -375,6 +375,7 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 
 ## 3 · La macchina
 
+- **Otto flussi n8n tornano in prova se qualcuno li ricarica senza scrivere `--vero` (trovato 2026-12-10 19:01, difetto vecchio).** L'ha trovato il costruttore che riparava la sveglia. Sono il 16, il 21b, il 22, il 23, il 24, il 25, il 26 e il 28b. Alcuni girano in vero da oggi pomeriggio: il 22, il 24, il 25 e il 28b. Un ricarico fatto in fretta li rimetterebbe in prova, e smetterebbero di agire senza dire niente. Il 21 e il 28c ora tengono lo stato del flusso vivo; gli altri otto si possono riparare allo stesso modo, in un lavoro a parte. Dettagli: `N8N/flussi/LEGGIMI.md`, paragrafo «Ricaricare un flusso che gira in vero»; l'aiuto è `valoriDaTenere` in `N8N/flussi/comune.mjs`.
 - **La sveglia dei senior è costruita: nasce spenta e in prova, poi serve la tua firma per accenderla (aperto 2026-12-10 17:27).** L'hai chiesta tu alle 17:20: i senior che si accendono da soli quando c'è un loro lavoro da fare adesso. Un guardiano gratis guarda ogni 15 minuti. Se trova un lavoro di uno dei 5 senior di prova, apre un compito nell'Ufficio e il senior lavora. Al massimo 3 sveglie al giorno, più 4 se il motivo è rosso. Ogni sveglia costa circa 175 mila token. Stato: costruita in due depositi, collaudo in corso. Tocca a te dopo: unire le due richieste, poi la card #338 per accenderla. Dettagli: `consegne/automazioni/2026-12-10-sveglia-dei-senior/` (SPEC.md e PIANO.md).
 - **I 201 senior non sanno ancora scrivere «Cosa cambia»: aspetta la tua firma (aperto 2026-12-10 02:11).** Sono due righe nel mansionario di ogni senior, scritte da `cervello/carta-caccia.mjs --scrivi`. Non me le avevi chieste: le ho tolte dalla #1306, e stanno nel suo commit d316f76. La #1306 è unita dal 2026-12-10 alle 02:52, quindi al tuo sì apro subito la richiesta a parte. Tocca a te: dire sì o no. Finché non c'è, le caselle mostrano «Cosa cambia» solo in tre casi. Sono i lavori trovati nei dati del sito, i passaggi fra colleghi e le righe del turno del lunedì, che ora ricevono l'esempio giusto.
 - **65 senior nuovi: col capo del personale la squadra è a 201.** Il capo del personale è entrato in main alle 05:01. La #1264 è entrata in main alle 05:13. Tocca a te: la firma sulla riga di CLAUDE.md che dice ancora «anteprima su WhatsApp».
