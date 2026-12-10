@@ -112,8 +112,8 @@ Nel dubbio, sali di colore. **Mai sorprese.** Prima mostri cosa faresti, poi ese
 > lavoro** riscrivi ogni file VIVO che cita il valore vecchio (coda, STATO, piani, intenzioni,
 > calendario, consegne pendenti); ③ verifica con `node cervello/coerenza-fatti.mjs` finché passa
 > (exit 0): una copia vecchia in un file vivo è una bugia che il Pannello mostra a Nicola; ④ sveglia i
-> senior che c'entrano: `node cervello/notizia.mjs piano <id>` (Nicola, 10/12: fino a 8 da sola, oltre
-> chiedi). La storia (DECISIONI, Briefing, SALA-OPERATIVA, quaderni) NON si riscrive: è esente.
+> senior che c'entrano: `node cervello/notizia.mjs piano <id>`. La storia (DECISIONI, Briefing,
+> SALA-OPERATIVA, quaderni) NON si riscrive: è esente.
 
 > Regola: la cartella `90-Memoria-AI/` è tua. Il resto del vault è di Nicola —
 > lì proponi modifiche, non riscrivi senza chiedere (🟡).
