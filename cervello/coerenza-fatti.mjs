@@ -34,7 +34,7 @@
 //   node cervello/coerenza-fatti.mjs --sola-lettura       -> come sopra, senza toccare niente
 //   node cervello/coerenza-fatti.mjs --json               -> come sopra, stampa il report JSON
 //   node cervello/coerenza-fatti.mjs registra <id> "<valore>" [--caccia "frase1|frase2"]
-//        [--nome "..."] [--fonte "..."] [--esenzioni "path1|path2"] [--nuovo] [--dry] [--forza]
+//        [--nome "..."] [--fonte "..."] [--esenzioni "path1|path2"] [--responsabili "s1,s2"] [--nuovo] [--dry] [--forza]
 //        --nuovo: crea un fatto NUOVO. Senza --nuovo, un id sconosciuto è RIFIUTATO (anti-refuso).
 //        --dry:   anteprima di cosa cambierebbe, senza scrivere nulla.
 //   node cervello/coerenza-fatti.mjs lista                -> elenca i fatti e lo stato delle cacce
@@ -99,6 +99,10 @@ const ESENZIONI_DEFAULT = [
   "MyCity-Vault/90-Memoria-AI/Report/",
   "MyCity-Vault/90-Memoria-AI/auto-coscienza/",
   "MyCity-Vault/90-Memoria-AI/registro-fatti.json",
+  // I giri della notizia (cervello/notizia.mjs) scrivono cosa diceva il fatto PRIMA e le frasi cercate:
+  // è il verbale di chi è stato avvisato, storia come DECISIONI. Senza questa riga il primo giro chiuso il
+  // 10/12 faceva rosso questo guardiano con sei «copie vecchie» che sono la notizia stessa.
+  "MyCity-Vault/90-Memoria-AI/giri-della-notizia.json",
   "memoria-squadra/",
 ];
 
@@ -433,7 +437,7 @@ function registra(argv) {
   const { pos, flags } = parseFlags(argv);
   const [id, valore] = pos;
   if (!id || valore === undefined) {
-    console.error('Uso: registra <id> "<valore>" [--caccia "frase1|frase2"] [--nome "..."] [--fonte "..."] [--esenzioni "p1|p2"] [--nuovo] [--dry] [--forza]');
+    console.error('Uso: registra <id> "<valore>" [--caccia "frase1|frase2"] [--nome "..."] [--fonte "..."] [--esenzioni "p1|p2"] [--responsabili "s1,s2"] [--nuovo] [--dry] [--forza]');
     process.exit(1);
   }
   if (!/^[a-z0-9][a-z0-9._-]*$/i.test(id)) {
@@ -480,6 +484,28 @@ function registra(argv) {
   if (flags.esenzioni) {
     fatto.esenzioni = String(flags.esenzioni).split("|").map((s) => s.trim()).filter(Boolean);
   }
+  // 📣 Chi risponde di questo fatto (Nicola, 10/12/2026: «sveglia tutti i senior necessari»). Il giro della
+  // notizia (`cervello/notizia.mjs`) li sveglia sempre; il freno `notizia.mjs controlla` pretende che ci siano.
+  if (flags.responsabili !== undefined) {
+    const nomi = [...new Set(String(flags.responsabili).split(/[,|]/).map((x) => x.trim().replace(/^@+/, "").toLowerCase()).filter(Boolean))];
+    const storti = nomi.filter((n) => !/^[a-z0-9][a-z0-9-]*$/.test(n));
+    // `--responsabili` senza valore arriva come `true`: non deve diventare il senior «true».
+    if (flags.responsabili === true || !nomi.length || storti.length) {
+      console.error(`⛔ --responsabili non valido «${flags.responsabili}»: scrivi i nomi dei senior separati da virgola (es. "contabilita,commercialista").`);
+      process.exit(1);
+    }
+    // Un nome scritto male si ferma qui, non dopo: il freno del giro lo troverebbe solo al prossimo controllo.
+    const inesistenti = nomi.filter((n) => !existsSync(join(ROOT, ".claude", "agents", `${n}.md`)));
+    if (inesistenti.length && !forza) {
+      console.error(`⛔ --responsabili: ${inesistenti.map((n) => `«${n}»`).join(", ")} non è un senior (manca .claude/agents/<nome>.md). Elenco: ls .claude/agents`);
+      process.exit(1);
+    }
+    if (nomi.length > 3 && !forza) {
+      console.error(`⛔ --responsabili: ${nomi.length} nomi, il massimo è 3. Chi deve solo saperlo lo trova il giro della notizia da solo.`);
+      process.exit(1);
+    }
+    fatto.responsabili = nomi;
+  }
 
   // Costruisci le cacce: quelle passate con --caccia + (se distintivo) il valore vecchio stesso.
   const candidate = [];
@@ -517,6 +543,13 @@ function registra(argv) {
   console.log(`${nuovo ? "✚ Registrato" : "✓ Aggiornato"} fatto «${id}» = «${valore}»${valoreVecchio && valoreVecchio !== valore ? ` (era: «${valoreVecchio}»)` : ""} · ${ora}`);
   if (fatto.caccia.some((c) => !c.chiusa)) {
     console.log("→ Ora PROPAGA: riscrivi i file vivi che citano il valore vecchio, poi verifica con `node cervello/coerenza-fatti.mjs` finché passa.");
+  }
+  // Il dato pronto nel momento in cui serve (scorciatoia 33): chi ha appena cambiato un fatto vede subito chi
+  // va svegliato e il comando, invece di dover ricordare una regola.
+  if (nuovo || valoreVecchio !== valore) {
+    const resp = Array.isArray(fatto.responsabili) ? fatto.responsabili : [];
+    console.log(`📣 Giro della notizia: questo cambio va detto ai senior. ${resp.length ? `Responsabili: ${resp.join(", ")}.` : "⚠️ Il fatto non ha responsabili: rilancia con --responsabili \"senior\"."}`);
+    console.log(`   Piano: node cervello/notizia.mjs piano ${id} --parole "<le parole della notizia>" --salva <file>`);
   }
 }
 
@@ -583,7 +616,7 @@ if (!cmd || cmd === "check" || cmd === "--json" || cmd === "--gate" || cmd === "
 
 Comandi:
   (niente) | check [--json]      controlla la coerenza (exit 0 ok · 3 incoerenze)
-  registra <id> "<valore>" [--caccia "f1|f2"] [--nome ...] [--fonte ...] [--esenzioni "p1|p2"] [--nuovo] [--dry] [--forza]
+  registra <id> "<valore>" [--caccia "f1|f2"] [--nome ...] [--fonte ...] [--esenzioni "p1|p2"] [--responsabili "s1,s2"] [--nuovo] [--dry] [--forza]
                                  (--nuovo: crea un fatto NUOVO · senza --nuovo un id sconosciuto è RIFIUTATO · --dry: anteprima, non scrive)
   lista                          elenca fatti, cacce aperte e storia
   chiudi-caccia <id> [pattern]   archivia una caccia bonificata (0 copie trovate)

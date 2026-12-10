@@ -142,11 +142,13 @@ Dettagli: `consegne/prova-di-vita/2026-12-06/rspp.md`.
 
 ---
 
-### 🔴 #330 — Chiedi a un commercialista se MyCity può restare senza partita IVA fino a 5.000 euro · ⏳ accodata 2026-12-06 23:58, riscritta 2026-12-10 13:02 · @commercialista
+### 🔴 #330 — Chiedi a un commercialista se MyCity può restare senza partita IVA fino a 5.000 euro · ⏳ accodata 2026-12-06 23:58 · @commercialista
+
+**Aggiornamento 2026-12-10 14:05:** otto senior hanno letto la notizia e hanno risposto. La tua scelta fra A e B sistema anche tre voci del registro che oggi si contraddicono: il pagamento in contanti dal secondo mese (`sdg.pagamento`), il listino che dice «per ora si paga in contanti» (`pricing.abbonamento`) e il 10% tolto dal bonifico o messo nella fattura del mese (`pricing.commissione`). Con la A restano come sono, dopo aver aperto la partita IVA. Con la B si sospendono finché non la apri. I pareri: finanza e contabilita consigliano la A prima del primo incasso vero; il commercialista consiglia la B adesso, che costa 0 euro, e la A prima del primo canone vero. Restano due domande: i 5.000 euro sono all'anno, al mese o in tutto? SDG ha una partita IVA sua?
 
 **In parole semplici.** Il 10/12 hai detto due cose. Caffè di Piacenza era una prova: MyCity non incassa ancora niente. E la partita IVA la apri solo quando il fatturato arriva a 5.000 euro. Contabilita e il commercialista della squadra dicono che quella soglia vale per il lavoro occasionale, non per un'impresa come MyCity.
 
-**Cosa cambia per te.** Sai prima del primo incasso vero se puoi aspettare o se devi aprirla. Esempio: l'ordine di Pane Quotidiano del 1/12 vale 18 euro; se viene consegnato, MyCity trattiene 1,50 euro, e quello è già un incasso.
+**Cosa cambia per te.** Sai prima del primo incasso vero se puoi aspettare o se devi aprirla. Esempio: l'ordine di Pane Quotidiano del 1/12 vale 18 euro; se viene consegnato, MyCity trattiene il 10%: 1,80 euro, o 1,50 se 3 dei 18 euro sono la consegna. In tutti e due i casi è già un incasso.
 
 **Cosa devi fare tu.** Scegli fra due strade: A, apri la partita IVA prima del primo incasso vero; B, nessun incasso vero finché non la apri. Poi porta a un commercialista abilitato la domanda qui sotto.
 
@@ -155,7 +157,7 @@ Dettagli: `consegne/prova-di-vita/2026-12-06/rspp.md`.
 Cosa cambia: sai se MyCity può incassare canoni e il 10% prima di aprire la partita IVA, o se deve aprirla dal primo euro.
 Se va bene: la risposta entra nel registro dei fatti, alla voce della partita IVA, e i senior la leggono da lì.
 
-Dettagli: fatti `fiscale.partita-iva` e `clienti.reali` in `registro-fatti.json`. La domanda per il commercialista: «MyCity vuole incassare dai negozi canoni mensili e il 10% su ogni ordine del marketplace. Un rider raccoglie i contanti alla consegna. Può partire senza partita IVA finché il fatturato resta sotto 5.000 € l'anno, o è un'impresa che deve aprirla dal primo incasso? Sono già stati presi 6 ordini: l'attività conta come iniziata? Se va aperta: forfettario, quale codice ATECO, quanto costa l'INPS minimo? Il ricavo è il 10% o lo scontrino intero?» Le quattro domande di prima, superate, restano in `consegne/prova-di-vita/2026-12-06/commercialista.md`. Il parere intero di contabilita è la risposta al compito dell'Ufficio del 10/12 alle 12:50 (tabella `lavori`, id fc6924aa).
+Dettagli: fatti `fiscale.partita-iva` e `clienti.reali` in `registro-fatti.json`. La domanda per il commercialista: «MyCity vuole incassare dai negozi canoni mensili e il 10% su ogni ordine del marketplace. Un rider raccoglie i contanti alla consegna. Può partire senza partita IVA finché il fatturato resta sotto 5.000 € l'anno, o è un'impresa che deve aprirla dal primo incasso? Ci sono 6 ordini, tutti dallo stesso compratore e forse prove: se nessuno è stato incassato davvero, l'attività conta come iniziata? Nei 5.000 € cosa conta: commissioni, canoni e consegne, o lo scontrino intero? Se va aperta: forfettario, quale codice ATECO, quanto costa l'INPS minimo? Il ricavo è il 10% o lo scontrino intero?» Le quattro domande di prima, superate, restano in `consegne/prova-di-vita/2026-12-06/commercialista.md`. Il parere intero di contabilita è la risposta al compito dell'Ufficio del 10/12 alle 12:50 (tabella `lavori`, id fc6924aa).
 ---
 
 ### 🔴 #329 — Compra un tablet Samsung usato per vedere gli ordini sul banco del negozio · ⏳ accodata 2026-12-05 23:50 · @operations
@@ -213,17 +215,19 @@ Dettagli: l'elenco è `consegne/radiografia/2026-12-04-funzione/da-riservare.txt
 
 ### 🔴 #325 — Decidi come il sito dice il prezzo ai negozi · ⏳ accodata 2026-12-04 16:05 · @pricing-scientist
 
+**Aggiornamento 2026-12-10 14:05:** la frase proposta prima prometteva un 10% da pagare. Senza partita IVA non si scrive (`fiscale.partita-iva`). Finché non scegli fra A e B nella card #330 questa card resta ferma.
+
 **In parole semplici.** Su tutto il sito, e anche nella nuova pagina d'ingresso, la frase del prezzo dice: «Nessun canone finché non incassi con MyCity». Chi la legge capisce che dopo il primo incasso arriva un canone. Ma il 2 dicembre hai deciso che stare su MyCity non costa niente: gli abbonamenti sono i servizi, a parte.
 Esempio: la titolare di una merceria arriva dal link della sua associazione e legge «entrare è gratis». Subito sotto legge «nessun canone finché non incassi», e si chiede quanto pagherà dopo.
 
 **Cosa cambia per te.** Con la frase giusta il messaggio delle associazioni e la pagina dicono la stessa cosa. Il negozio non scopre un dubbio sul prezzo proprio quando decide se entrare.
 
-**Cosa devi fare tu.** Scegliere la frase. Propongo: «Entrare su MyCity è gratis, senza canone. Paghi il 10% solo su quello che vendi tramite MyCity.» Poi decidere se cambiarla anche nei Termini del sito, che usano la stessa frase.
+**Cosa devi fare tu.** Scegliere la frase. Finché non c'è la partita IVA propongo solo: «Entrare su MyCity è gratis, senza canone.» Il 10% si aggiunge dopo la tua scelta fra le due strade della card #330. Poi decidere se cambiarla anche nei Termini del sito, che usano la stessa frase.
 
 **Cosa non ho verificato.** Se nei Termini la frase ha un peso legale diverso. Va chiesto al legale prima di cambiarla lì.
 
 Cosa cambia: la frase del prezzo dice «gratis, senza canone» su tutte le pagine dei negozi, invece di lasciar intendere un canone dopo il primo incasso.
-Se va bene: il reparto tecnico cambia la frase in un ramo del sito; i Termini li cambia solo dopo il parere del legale.
+Se va bene: il reparto tecnico cambia la frase in un ramo del sito; i Termini aspettano il parere del legale; il 10% torna nella frase solo con la strada A.
 
 Dettagli: la frase viene da `fraseCanone` in `app/seller/earnings/commissione.ts`, nel ramo con l'abbonamento spento. La usano `FRASE_PREZZO_NEGOZI` e `CANONE_NEGOZI`. Compare su home, `/sell`, FAQ, aiuto, area venditori, Termini e `/entra`. Il fatto è `pricing.mycity_gratuita` nel registro. L'ha trovata il collaudo del 4/12 sulla pagina `/entra`.
 
@@ -568,13 +572,15 @@ Dettagli: la domanda 1 viene da M03, le 2-6 da M05, le 7-9 da Q03 (voci Q03-051 
 
 ### 🔴 #297 — Decidi chi fattura gli abbonamenti di SDG e cosa scrive il suo sito · ⏳ preparata 2026-12-04 16:25, accodata 2026-12-04 17:35 · @ad
 
+**Aggiornamento 2026-12-10 14:05 (contabilita):** le domande 1 e 2 erano superate, perché davano per scontata la tua partita IVA e la fascia Base, che non si vende più. Sono riscritte qui sotto.
+
 **In parole semplici.** Il sito di SDG non può andare online davvero così. Non dice chi è l'azienda, non ha un'email e non ha l'informativa privacy. Sono tre dei sette bloccanti trovati oggi.
 
 **Cosa cambia per te.** Diventano veri il giorno che si accende l'email del modulo. Oggi il sito è solo su un indirizzo di prova, col modulo spento.
 
 **Cosa devi fare tu.** Rispondere a quattro domande:
-1. Chi vende gli abbonamenti e fa la fattura: MyCity con la tua partita IVA, o una SDG con una partita IVA sua? Servono nome legale, sede e numero.
-2. Il commercialista ha confermato il regime IVA? I 100 euro del Base sono il prezzo finale o più IVA?
+1. Oggi MyCity non ha partita IVA e non può fare fatture. Gli abbonamenti di SDG li vende e li fattura una SDG con partita IVA sua? Servono nome legale, sede e numero. Oppure non si vendono finché MyCity non la apre?
+2. Fino ad allora il sito mostra l'abbonamento a 100 euro al mese senza scrivere «IVA inclusa» né «più IVA», e senza un pulsante per pagare: va bene?
 3. Le righe delle fasce (visita nel locale ogni mese, referente, risposta in 4 ore) sono confermate? Chi le fa?
 4. Le bozze dei tre abbonamenti dicono al titolare «solo canone» e mettono la vetrina su MyCity dentro il canone. Il registro dice che MyCity è una scelta a parte, col 10% sul venduto. La frase viene dal sito: quale testo vuoi?
 
@@ -671,6 +677,8 @@ Dettagli: il documento è `consegne/social/campagne/2027-01-piacenza-accesa/CAMP
 ---
 
 ### 🔴 #288 — Guarda la prima settimana dei social e dimmi cosa può uscire · ⏳ accodata 2026-12-02 20:10 · @content-social
+
+**Aggiornamento 2026-12-10 14:05:** i clienti veri sono solo Pane Quotidiano e SDG, gli altri nomi erano prove. Nessun pezzo cita IVA, fattura o quei negozi. I prezzi non cambiano. Finché non c'è la partita IVA, nessun testo parla di fatture o di pagamenti da fare adesso.
 
 **Aggiornamento 2026-12-08 01:25:** per MyCity la settimana che parte è quella dell'8-15 dicembre, nella card #332. Le storie della sera e il carosello della campagna sono stati rifatti; i pezzi base 3-7/12 mai usciti fanno da riserva.
 
@@ -1321,6 +1329,8 @@ Contenuto: referto `consegne/design/2026-10-29-esperienza-cliente-vs-migliori.md
 ---
 
 ### 🟡 #188 — Dimmi dove vive il comando che ogni giorno mi chiede di controllare i negozi in calo · ⏳ accodata 2026-09-01 11:22
+
+**Aggiornamento 2026-12-10 14:05:** i clienti veri sono Pane Quotidiano e SDG; gli altri venditori sono prove e il controllo li esclude. Nel quaderno di account-negozi il compito giornaliero non compare più dal 1/9: se confermi che non arriva più, la card si archivia.
 
 **In parole semplici.** Ogni giorno arriva un compito — "PLAYBOOK anti-churn negozi" — che mi chiede di
 cercare negozi con ordini in calo e preparare telefonate di richiamo. L'ho eseguito 23 volte da inizio
@@ -2003,7 +2013,7 @@ Solo con questo, i 2 pallini della Cabina diventano verdi (o rossi veri, se un g
 
 **⚠️ Aggiornato il 25/10: l'elenco qui sotto era indietro di 19 programmi** (il 23/8 lo era di 51). Dieci erano entrati nel documento ma non in questa card. Nove non li vedeva lo strumento che rifà l'elenco. Adesso una prova diventa rossa se questa card resta indietro rispetto a chi lancia.
 
-Al posto di `"Bash(node cervello/*.mjs:*)"` — 148 righe:
+Al posto di `"Bash(node cervello/*.mjs:*)"` — 156 righe:
 
 ```json
       "Bash(node cervello/adozione-medicine.mjs:*)",
@@ -2083,6 +2093,7 @@ Al posto di `"Bash(node cervello/*.mjs:*)"` — 148 righe:
       "Bash(node cervello/non-vacuita.mjs:*)",
       "Bash(node cervello/north-star-check.mjs:*)",
       "Bash(node cervello/notifica-approvazioni.mjs:*)",
+      "Bash(node cervello/notizia.mjs:*)",
       "Bash(node cervello/onesta-check.mjs:*)",
       "Bash(node cervello/ora-non-futura.mjs:*)",
       "Bash(node cervello/pacchetti-lotto.mjs:*)",
@@ -2231,6 +2242,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
   1. **Contanti come oggi (consigliata):** le carte passano da Stripe, i contanti restano col tuo bonifico del lunedì sull'IBAN. Io sistemo le frasi di «Guadagni», delle domande frequenti e della lista «pronto a incassare» per dire tutte e due le cose. Un negozio senza conto Stripe resta solo in contanti.
   2. **Tutto da Stripe:** anche i contanti li versa Stripe, dal giorno dopo il tuo ultimo lunedì a mano. Le frasi sono già giuste, ma ogni negozio deve aprire il conto Stripe per ricevere qualunque soldo, e tu devi caricare i contanti incassati sul saldo Stripe.
   Poi, in tutti e due i casi, su Vercel vanno quattro chiavi: `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_CONNECT_WEBHOOK_SECRET`. Oggi non ce n'è nessuna. Su Stripe va attivato Connect, per collegare i conti dei negozi, con i dati di chi incassa. Questa è ancora la domanda aperta su MyCity o SDG.
+- **Aggiornamento 2026-12-10 14:05 (finanza):** prima va scelta la strada A o B della card #330. Con la B la carta si accende senza la trattenuta del 10%, e la prova del versamento al negozio si fa con commissione 0.
 - **Cosa cambia:** un cliente di Pane Quotidiano paga la focaccia con la carta, appena il fornaio ha finito la verifica del suo conto Stripe. Fino ad allora per lui resta solo il contante.
 - **Se va bene:** fai tu un pagamento vero da pochi euro e lo seguiamo fino al bonifico del negozio, prima di dirlo ai clienti.
 
@@ -2344,6 +2356,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Contenuto:** il collegamento Vercel di Claude è il tuo account, ma l'app collegata legge i progetti e non può crearne (errore 403 su «crea progetto» e su «crea pubblicazione»). Due strade, ne basta una:
   1. **La chiave (consigliata):** su vercel.com/account/tokens crea un token con scadenza 7 giorni. Poi aggiungilo nelle impostazioni dell'ambiente cloud, alla voce «Network secrets», per l'host `api.vercel.com`. Da lì faccio tutto io.
   2. **A mano:** vercel.com/new → importa il repository `SDG` → Deploy; poi Settings → Git → ramo di produzione `ccr-3e25a9cc-8rdzdt`. Per il Caffè: importa `ad-mycity` con cartella principale `consegne/clienti/caffe-di-piacenza/sito`, dopo aver unito la PR della memoria.
+- **Aggiornamento 2026-12-10 14:05 (account-servizi):** Caffè di Piacenza era una prova di Nicola (`clienti.reali`). Prima di pubblicare il suo sito va rivisto con siti-clienti: non c'è un titolare vero che confermi orari e menu. La parte di SDG resta valida.
 - **Cosa cambia:** il sito del Caffè di Piacenza diventa visibile a un indirizzo suo e compare, dal vivo, nella voce «Sito web» del suo pannello MyCity. Il sito SDG va online coi prezzi nuovi.
 - **Se va bene:** il titolare del Caffè vede il suo sito in anteprima e conferma orari e menu; poi tolgo la scritta «Anteprima» e lo apro a Google.
 

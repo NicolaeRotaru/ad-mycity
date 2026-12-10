@@ -1,0 +1,603 @@
+// 📣 IL GIRO DELLA NOTIZIA: quando cambia un fatto, i senior che c'entrano si svegliano davvero.
+//
+// IL CASO VERO (10/12/2026). Alle 12:50 Nicola risponde a contabilita dalla casella dei lavori trovati:
+// «i clienti veri sono solo Pane Quotidiano e SDG», «la partita IVA la apro a 5.000 euro», «comunicalo agli
+// altri senior». Contabilita risponde bene, ma il «comunicalo» resta un testo: nessun altro senior lo sa e
+// nella memoria non entra niente. Nicola: «sveglia tutti i senior necessari, anche senza che io lo dica»,
+// «fino a 8 parti da sola, oltre chiedi».
+//
+// COSA PROVA. Le parti pure (chi svegliare, cosa è un cambio minore, il freno) e il programma vero su un repo
+// finto in una cartella temporanea (NOTIZIA_RADICE): il vault vero non si tocca mai (scorciatoia 35).
+// L'ultima prova gira sul repo vero: ogni fatto cambiato dal 10/12 13:00 deve avere il suo giro. È lei che
+// fa diventare rossa la CI se qualcuno cambia un fatto e non sveglia nessuno.
+//
+// ROSSA SUL CODICE VECCHIO: la prima versione contava come «minore» un cambio sotto il 10% del testo, e
+// «non apre la partita IVA» → «apre la partita IVA» passava senza giro (prova «una lettera può essere la
+// notizia»); le card senza reparto (48 su 100 il 10/12) sparivano in silenzio (prova «senza padrone»); lo
+// stesso giro si poteva chiudere due volte (prova «già chiuso»).
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  ErroreUso,
+  INIZIO,
+  argomenti,
+  cambioMinore,
+  compitoPer,
+  controllo,
+  coppie,
+  impronta,
+  pianoDellaNotizia,
+  puliziaParole,
+  tettoDalRegistro,
+} from "../notizia.mjs";
+
+const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const NOTIZIA = join(REPO, "cervello/notizia.mjs");
+const CF = join(REPO, "cervello/coerenza-fatti.mjs");
+
+const TETTO_FATTO = { id: "squadra.tetto-notizia", nome: "tetto", valore: "L'AD sveglia da sola fino a 8 senior per notizia.", aggiornato: "2026-01-01 10:00", responsabili: ["alfa"], storia: [] };
+const SENIOR = new Set(["alfa", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "iota", "kappa", "lambda", "mu"]);
+const vuota = () => new Map();
+
+/** Un fatto cambiato dopo l'inizio del freno, con la storia scritta come la scrive `registra`. */
+function fattoCambiato({ id = "prova.fatto", prima = "MyCity non apre la partita IVA.", dopo = "MyCity apre la partita IVA a 5.000 euro.", ora = "2026-12-10 14:00", responsabili = ["alfa"] } = {}) {
+  return { id, nome: id, valore: dopo, fonte: "prova", aggiornato: ora, responsabili, storia: [{ valore: prima, fino_a: ora }], caccia: [], esenzioni: [] };
+}
+
+function pianoBase(over = {}) {
+  return pianoDellaNotizia({ fatti: [fattoCambiato()], senior: SENIOR, parole: ["partita IVA"], kit: vuota(), quaderni: vuota(), mansionari: vuota(), carte: [], lavori: [], tetto: 8, ...over });
+}
+
+// ---------- parti pure ----------
+
+test("le parole che pescano dappertutto si scartano, e si dice perché", () => {
+  const { tenute, scartate } = puliziaParole(["IVA", "5.000", "10/12", "si", "Caffè", "caffe", "  ", "partita IVA"]);
+  assert.deepEqual(tenute, ["IVA", "Caffè", "partita IVA"], "«caffe» è la stessa parola di «Caffè»: una volta sola");
+  assert.deepEqual(scartate.map((s) => s.parola), ["5.000", "10/12", "si"]);
+  assert.ok(scartate.every((s) => s.motivo.length > 5), "ogni scarto ha il suo perché");
+});
+
+test("una lettera può essere la notizia: «non apre» → «apre» chiede il giro", () => {
+  assert.equal(cambioMinore("MyCity non apre la partita IVA.", "MyCity apre la partita IVA."), false);
+  assert.equal(cambioMinore("Il canone è 100 euro.", "Il canone è 200 euro."), false, "un numero cambiato");
+  assert.equal(cambioMinore("Soglia 5.000 euro.", "Soglia 5,000 euro."), false, "5.000 e 5,000 sono numeri diversi");
+  assert.equal(cambioMinore("Soglia 5.000 euro.", "Soglia 5000 euro."), false, "scritto diverso: si guarda");
+  assert.equal(cambioMinore("Sconto del 5% al mese.", "Sconto del 5€ al mese."), false, "% ed € cambiano il senso");
+  assert.equal(cambioMinore("Pane Quotidiano e SDG.", "Pane Quotidiano e SGD."), false, "anche un refuso in un nome passa dal giro");
+  assert.equal(cambioMinore(null, "fatto nuovo"), false, "un fatto nuovo non è mai minore");
+  assert.equal(cambioMinore("pane quotidiano, sdg", "Pane Quotidiano · SDG"), true, "maiuscole e punteggiatura: minore");
+  assert.equal(cambioMinore("due  spazi", "due spazi"), true);
+});
+
+test("ogni scelta dell'AD ha il suo perché, e un nome non si ripete", () => {
+  assert.deepEqual(coppie("beta: conti | @Gamma:rischi", "--aggiungi"), [
+    { senior: "beta", motivo: "conti" },
+    { senior: "gamma", motivo: "rischi" },
+  ]);
+  assert.throws(() => coppie("beta", "--aggiungi"), ErroreUso, "senza perché");
+  assert.throws(() => coppie("beta:", "--aggiungi"), ErroreUso, "perché vuoto");
+  assert.throws(() => coppie("beta:a|beta:b", "--aggiungi"), ErroreUso, "due volte");
+  assert.deepEqual(coppie(undefined, "x"), []);
+});
+
+test("il tetto si legge dal registro, mai inventato", () => {
+  assert.equal(tettoDalRegistro({ fatti: [TETTO_FATTO] }), 8);
+  assert.equal(tettoDalRegistro({ fatti: [] }), null, "fatto assente");
+  assert.equal(tettoDalRegistro({ fatti: [{ ...TETTO_FATTO, valore: "tanti senior" }] }), null, "numero assente");
+  assert.equal(tettoDalRegistro({ fatti: [{ ...TETTO_FATTO, valore: "fino a 0 senior" }] }), null);
+  assert.equal(tettoDalRegistro({ fatti: [{ ...TETTO_FATTO, valore: "fino a 99 senior" }] }), null, "un tetto di 99 è un refuso");
+  assert.equal(tettoDalRegistro(null), null);
+});
+
+test("un'opzione scritta male ferma tutto invece di mangiarsi l'argomento dopo", () => {
+  const spec = { valori: ["parole"], interruttori: ["json"] };
+  assert.deepEqual(argomenti(["a", "--parole", "x|y", "b", "--json"], spec), { pos: ["a", "b"], flags: { parole: "x|y", json: true } });
+  assert.throws(() => argomenti(["--dyr", "a"], spec), /sconosciuta/);
+  assert.throws(() => argomenti(["--parole"], spec), /vuole un valore/);
+  assert.throws(() => argomenti(["--parole", "--json"], spec), /vuole un valore/);
+  assert.throws(() => argomenti(["--json", "--json"], spec), /due volte/);
+});
+
+// ---------- il piano ----------
+
+test("il responsabile si sveglia sempre, e chi è in due gruppi resta uno solo col gruppo più forte", () => {
+  const p = pianoBase({ carte: [{ cartellino: "330", reparto: "alfa", azione: "Chiedi al commercialista della partita IVA", testo: "partita IVA" }] });
+  assert.equal(p.svegliare[0].senior, "alfa");
+  assert.equal(p.svegliare[0].gruppo, "responsabile");
+  assert.equal(p.svegliare.filter((c) => c.senior === "alfa").length, 1);
+  assert.equal(p.svegliare[0].motivi.length, 2, "responsabile e card: tutti e due i motivi");
+  assert.deepEqual(p.responsabili, ["alfa"]);
+});
+
+test("una card senza padrone non sparisce: la prende l'AD (il 10/12 erano 48 su 100)", () => {
+  const p = pianoBase({
+    carte: [
+      { cartellino: "1", reparto: "", azione: "Card senza reparto sulla partita IVA", testo: "partita IVA" },
+      { cartellino: "2", reparto: "ad", azione: "Card dell'AD sulla partita IVA", testo: "partita IVA" },
+      { cartellino: "3", reparto: "nicola", azione: "Card di qualcuno che non è un senior", testo: "partita IVA" },
+      { cartellino: "4", reparto: "beta", azione: "Card che parla d'altro", testo: "le foto del forno" },
+    ],
+  });
+  assert.equal(p.perAd.length, 2);
+  assert.match(p.perAd[0], /senza padrone/);
+  assert.deepEqual(p.sconosciuti.map((s) => s.senior), ["nicola"]);
+  assert.ok(!p.svegliare.some((c) => c.senior === "beta"), "la card che parla d'altro non sveglia nessuno");
+});
+
+test("oltre il tetto non si sveglia nessuno in più: si chiede a Nicola", () => {
+  const carte = ["beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "iota", "kappa"].map((s, i) => ({ cartellino: String(i), reparto: s, azione: "partita IVA", testo: "partita IVA" }));
+  const p = pianoBase({ carte, kit: new Map([["lambda", "la partita IVA"]]) });
+  assert.equal(p.svegliare.length, 8);
+  assert.equal(p.svegliare[0].senior, "alfa", "il responsabile è dentro per primo");
+  assert.equal(p.daChiedere.length, 2);
+  assert.deepEqual(p.altriPossibili.map((c) => c.senior), ["lambda"], "chi è solo nel kit aspetta");
+});
+
+test("se i responsabili da soli superano il tetto, il piano lo dice in chiaro", () => {
+  const fatti = [fattoCambiato({ id: "f1", responsabili: ["alfa", "beta", "gamma"] }), fattoCambiato({ id: "f2", responsabili: ["delta", "epsilon", "zeta"] }), fattoCambiato({ id: "f3", responsabili: ["eta", "theta", "iota"] })];
+  const p = pianoBase({ fatti });
+  assert.equal(p.svegliare.length, 8);
+  assert.equal(p.daChiedere.length, 1);
+  assert.ok(p.avvisi.some((a) => /responsabili sono più del tetto/.test(a) && /--firma/.test(a)));
+});
+
+test("sotto il tetto si riempie con chi può contribuire, nell'ordine giusto; --solo-obbligatori no", () => {
+  const kit = new Map([["beta", "partita IVA\npartita IVA"], ["gamma", "partita IVA"]]);
+  const quaderni = new Map([["delta", "partita IVA partita IVA partita IVA"]]);
+  const p = pianoBase({ kit, quaderni, aggiungi: [{ senior: "mu", motivo: "conti del fisco" }] });
+  assert.deepEqual(p.svegliare.map((c) => c.senior), ["alfa", "mu", "beta", "gamma", "delta"], "responsabile, contributo, kit (più righe prima), quaderno");
+  const s = pianoBase({ kit, quaderni, soloObbligatori: true });
+  assert.deepEqual(s.svegliare.map((c) => c.senior), ["alfa"]);
+  assert.equal(s.altriPossibili.length, 3);
+});
+
+test("l'AD esclude con un perché, ma mai un responsabile e mai un nome inventato", () => {
+  const kit = new Map([["beta", "partita IVA"]]);
+  const p = pianoBase({ kit, escludi: [{ senior: "beta", motivo: "parla d'altro" }, { senior: "gamma", motivo: "non c'entra" }] });
+  assert.ok(!p.svegliare.some((c) => c.senior === "beta"));
+  assert.deepEqual(p.esclusi.map((e) => e.senior), ["beta"]);
+  assert.ok(p.avvisi.some((a) => /«gamma» escluso, ma non era tra i candidati/.test(a)));
+  assert.throws(() => pianoBase({ escludi: [{ senior: "alfa", motivo: "x" }] }), /responsabile/);
+  assert.throws(() => pianoBase({ escludi: [{ senior: "omega", motivo: "x" }] }), /non è un senior/);
+  assert.throws(() => pianoBase({ aggiungi: [{ senior: "omega", motivo: "x" }] }), /non è un senior/);
+});
+
+test("chi non ha potuto leggere una fonte lo dice: niente «nessuno» muto", () => {
+  const p = pianoBase({ carte: null, lavori: null });
+  assert.ok(p.avvisi.some((a) => /coda delle card/.test(a)));
+  assert.ok(p.avvisi.some((a) => /lavori trovati/.test(a)));
+  const q = pianoBase({ fatti: [fattoCambiato({ responsabili: [] })] });
+  assert.ok(q.avvisi.some((a) => /non ha un responsabile/.test(a)));
+});
+
+test("le parole si cercano come testo, senza accenti e senza sorprese da caratteri strani", () => {
+  const kit = new Map([["beta", "Il CAFFE di piacenza"], ["gamma", "costo (a+b)*2 [x]"]]);
+  const p = pianoBase({ kit, parole: ["Caffè di Piacenza", "(a+b)*2 [x]"] });
+  assert.ok(p.svegliare.some((c) => c.senior === "beta"), "Caffè = CAFFE");
+  assert.ok(p.svegliare.some((c) => c.senior === "gamma"), "parentesi e asterischi non rompono niente");
+});
+
+test("i lavori trovati aperti svegliano chi li ha aperti", () => {
+  const p = pianoBase({ lavori: [{ senior: "beta", titolo: "Rifare i conti della partita IVA", perche: "" }, { senior: "gamma", titolo: "Le foto del forno", perche: "" }] });
+  const beta = p.svegliare.find((c) => c.senior === "beta");
+  assert.equal(beta?.gruppo, "lavoro-trovato");
+  assert.ok(!p.svegliare.some((c) => c.senior === "gamma"));
+});
+
+test("il compito porta la notizia intera, il perché e le regole", () => {
+  const p = pianoBase();
+  const t = compitoPer(p.svegliare[0], p);
+  assert.match(t, new RegExp(`NOTIZIA n-${p.impronta}`));
+  assert.match(t, /Prima diceva: MyCity non apre la partita IVA\./);
+  assert.match(t, /Adesso dice: MyCity apre la partita IVA a 5\.000 euro\./);
+  assert.match(t, /responsabile di «prova\.fatto»/);
+  assert.match(t, /Non cambiare il registro dei fatti/);
+  assert.match(t, /Niente messaggi a clienti o negozi, niente spese/);
+  assert.match(t, /Cosa serve da Nicola/);
+});
+
+// ---------- il freno ----------
+
+const giroPer = (f, svegliati = [{ senior: "alfa", esito: "Ho riletto il mio kit: la soglia ora è 5.000 euro." }], extra = {}) => ({
+  quando: "2026-12-10 14:30",
+  notizia: "n-prova",
+  fatti: [{ id: f.id, aggiornato: f.aggiornato, impronta: impronta([f]) }],
+  svegliati,
+  mancati: [],
+  ...extra,
+});
+const freno = (fatti, giri = []) => controllo({ registro: { fatti: [TETTO_FATTO, ...fatti] }, senior: SENIOR, giri });
+
+test("il freno: nessun cambio dal 10/12, niente da controllare", () => {
+  const vecchio = { ...fattoCambiato({ ora: "2026-11-01 10:00" }) };
+  const e = freno([vecchio]);
+  assert.deepEqual(e.rossi, []);
+  assert.equal(e.cambiati, 0);
+});
+
+test("il freno: un fatto cambiato senza giro è rosso, col comando per rimediare", () => {
+  const e = freno([fattoCambiato()]);
+  assert.equal(e.rossi.length, 1);
+  assert.match(e.rossi[0], /nessun giro della notizia lo copre: node cervello\/notizia\.mjs piano prova\.fatto/);
+});
+
+test("il freno: il giro giusto, con la risposta del responsabile, è verde", () => {
+  const f = fattoCambiato();
+  assert.deepEqual(freno([f], [giroPer(f)]).rossi, []);
+});
+
+test("il freno: due cambi nello stesso minuto non si coprono a vicenda", () => {
+  const f = fattoCambiato();
+  const giro = giroPer(f);
+  const ricambiato = { ...f, valore: "MyCity apre la partita IVA a 6.000 euro." };
+  assert.equal(freno([ricambiato], [giro]).rossi.length, 1);
+});
+
+test("il freno: un responsabile senza risposta, o con mezza riga, è rosso", () => {
+  const f = fattoCambiato({ responsabili: ["alfa", "beta"] });
+  const e = freno([f], [giroPer(f, [{ senior: "alfa", esito: "Ho riletto il mio kit: tutto a posto." }, { senior: "beta", esito: "ok" }])]);
+  assert.equal(e.rossi.length, 1);
+  assert.match(e.rossi[0], /«beta» non ha risposto/);
+});
+
+test("il freno: un cambio di sola punteggiatura passa senza giro, «non apre» → «apre» no", () => {
+  const minore = fattoCambiato({ prima: "Pane Quotidiano, SDG", dopo: "Pane Quotidiano · SDG" });
+  const e = freno([minore]);
+  assert.deepEqual(e.rossi, []);
+  assert.equal(e.minori, 1);
+  assert.equal(freno([fattoCambiato({ prima: "non apre", dopo: "apre" })]).rossi.length, 1);
+});
+
+test("il freno: responsabili mancanti, inventati o troppi sono rossi", () => {
+  const vecchio = (id, responsabili) => ({ ...fattoCambiato({ id, ora: "2026-11-01 10:00" }), responsabili });
+  const e = freno([vecchio("a", []), vecchio("b", ["omega"]), vecchio("c", ["alfa", "beta", "gamma", "delta"]), { id: "d", valore: "x", aggiornato: "2026-11-01" }]);
+  assert.ok(e.rossi.some((r) => /«a»: nessun responsabile/.test(r)));
+  assert.ok(e.rossi.some((r) => /«b»: il responsabile «omega» non è un senior/.test(r)));
+  assert.ok(e.rossi.some((r) => /«c»: 4 responsabili/.test(r)));
+  assert.ok(e.rossi.some((r) => /«d»: nessun responsabile/.test(r)));
+});
+
+test("il freno: un'ora illeggibile, o ritoccata a mano sotto la storia, è rossa", () => {
+  const storta = { ...fattoCambiato(), aggiornato: "ieri" };
+  assert.ok(freno([storta]).rossi.some((r) => /illeggibile/.test(r)));
+  const ritoccata = { ...fattoCambiato({ ora: "2026-12-10 14:00" }), aggiornato: "2026-12-01 10:00" };
+  assert.ok(freno([ritoccata]).rossi.some((r) => /ritoccata a mano/.test(r)));
+});
+
+test("il freno: tetto illeggibile, id doppio, giro oltre il tetto senza firma", () => {
+  const e = controllo({ registro: { fatti: [{ ...TETTO_FATTO, valore: "tanti" }] }, senior: SENIOR, giri: [] });
+  assert.ok(e.rossi.some((r) => /il tetto non si legge/.test(r)));
+  const vecchio = fattoCambiato({ ora: "2026-11-01 10:00" });
+  assert.ok(freno([vecchio, vecchio]).rossi.some((r) => /compare due volte/.test(r)));
+  const f = fattoCambiato();
+  const nove = [...SENIOR].slice(0, 9).map((s) => ({ senior: s, esito: "Ho letto la notizia e rifatto i conti." }));
+  assert.ok(freno([f], [giroPer(f, nove)]).rossi.some((r) => /oltre il tetto di 8, senza la firma/.test(r)));
+  assert.deepEqual(freno([f], [giroPer(f, nove, { firma: "Nicola in chat alle 14:05: sì a 9" })]).rossi, []);
+});
+
+// ---------- il programma vero, su un repo finto ----------
+
+function repoFinto({ fatti = [fattoCambiato()], conCoda = false } = {}) {
+  const dir = mkdtempSync(join(tmpdir(), "notizia-"));
+  mkdirSync(join(dir, ".claude/agents"), { recursive: true });
+  for (const s of SENIOR) writeFileSync(join(dir, ".claude/agents", `${s}.md`), `# ${s}\nMansionario di prova.\n`);
+  const mem = join(dir, "MyCity-Vault/90-Memoria-AI");
+  mkdirSync(mem, { recursive: true });
+  writeFileSync(join(mem, "registro-fatti.json"), `${JSON.stringify({ versione: 1, fatti: [TETTO_FATTO, ...fatti] }, null, 2)}\n`);
+  if (conCoda) writeFileSync(join(mem, "AZIONI-IN-ATTESA.md"), "# coda vuota\n");
+  const env = { ...process.env, NOTIZIA_RADICE: dir };
+  for (const k of ["COERENZA_FATTI_REGISTRO", "MYCITY_MEMORIA_ROOT", "MYCITY_MEMORIA_SOLA_LETTURA", "LAVORI_TROVATI_FILE"]) delete env[k];
+  const corri = (...args) => spawnSync(process.execPath, [NOTIZIA, ...args], { cwd: dir, encoding: "utf8", env, timeout: 60_000 });
+  const giri = join(mem, "giri-della-notizia.json");
+  const scrivi = (nome, dati) => {
+    const p = join(dir, nome);
+    writeFileSync(p, JSON.stringify(dati));
+    return p;
+  };
+  return { dir, mem, env, corri, giri, scrivi, pulisci: () => rmSync(dir, { recursive: true, force: true }) };
+}
+
+test("il giro intero: piano → esiti → chiudi → freno verde; lo stesso giro due volte no", () => {
+  const r = repoFinto();
+  try {
+    assert.equal(r.corri("controlla").status, 1, "prima del giro il freno è rosso");
+    const piano = join(r.dir, "piano.json");
+    const p = r.corri("piano", "prova.fatto", "--parole", "partita IVA", "--salva", piano);
+    assert.equal(p.status, 0, p.stderr);
+    const dati = JSON.parse(readFileSync(piano, "utf8"));
+    assert.deepEqual(dati.svegliare.map((c) => c.senior), ["alfa"]);
+    assert.equal(dati.compiti.length, 1);
+    assert.match(dati.compiti[0].compito, /NOTIZIA n-/);
+    assert.ok(dati.avvisi.some((a) => /coda/.test(a)), "la coda che non c'è si dice");
+    const esiti = r.scrivi("esiti.json", [{ senior: "alfa", esito: "Ho riletto il kit: la soglia della partita IVA ora è 5.000 euro." }]);
+    const c = r.corri("chiudi", "--piano", piano, "--esiti", esiti);
+    assert.equal(c.status, 0, c.stderr);
+    const giri = JSON.parse(readFileSync(r.giri, "utf8"));
+    assert.equal(giri.giri.length, 1);
+    assert.equal(giri.giri[0].svegliati[0].senior, "alfa");
+    const k = r.corri("controlla");
+    assert.equal(k.status, 0, k.stdout);
+    assert.match(k.stdout, /✅/);
+    const due = r.corri("chiudi", "--piano", piano, "--esiti", esiti);
+    assert.equal(due.status, 1);
+    assert.match(due.stderr, /già chiuso/);
+    assert.equal(JSON.parse(readFileSync(r.giri, "utf8")).giri.length, 1, "il secondo non è stato scritto");
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("chiudi rifiuta gli esiti sbagliati e non scrive niente", () => {
+  const r = repoFinto({ fatti: [fattoCambiato()] });
+  try {
+    const piano = join(r.dir, "piano.json");
+    assert.equal(r.corri("piano", "prova.fatto", "--parole", "partita IVA", "--aggiungi", "beta:conti", "--salva", piano).status, 0);
+    const casi = [
+      [[{ senior: "beta", esito: "Ho rifatto i conti con la soglia nuova." }], /manca l'esito di «alfa»/],
+      [[{ senior: "alfa", esito: "ok" }, { senior: "beta", esito: "Ho rifatto i conti con la soglia nuova." }], /troppo corto/],
+      [[{ senior: "alfa", esito: "Ho riletto il kit e i conti." }, { senior: "beta", esito: "Ho rifatto i conti con la soglia nuova." }, { senior: "gamma", esito: "Non ero nel piano ma rispondo." }], /non era nel piano/],
+      [[{ senior: "alfa", esito: "Ho riletto il kit e i conti." }, { senior: "alfa", esito: "Ho riletto il kit e i conti, due." }, { senior: "beta", esito: "Ho rifatto i conti con la soglia nuova." }], /due esiti/],
+      [{ senior: "alfa" }, /elenco/],
+    ];
+    for (const [esiti, atteso] of casi) {
+      const c = r.corri("chiudi", "--piano", piano, "--esiti", r.scrivi("e.json", esiti));
+      assert.notEqual(c.status, 0, JSON.stringify(esiti));
+      assert.match(c.stderr, atteso);
+    }
+    const resp = r.corri("chiudi", "--piano", piano, "--esiti", r.scrivi("e.json", [{ senior: "beta", esito: "Ho rifatto i conti con la soglia nuova." }]), "--mancati", "alfa:non risponde");
+    assert.match(resp.stderr, /è responsabile: il suo esito non può mancare/);
+    assert.equal(existsSync(r.giri), false, "nessun giro scritto");
+    const ok = r.corri("chiudi", "--piano", piano, "--esiti", r.scrivi("e.json", [{ senior: "alfa", esito: "Ho riletto il kit e i conti." }]), "--mancati", "beta:sessione caduta");
+    assert.equal(ok.status, 0, ok.stderr);
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("se il fatto cambia dopo il piano, i senior hanno la notizia vecchia: chiudi rifiuta", () => {
+  const r = repoFinto();
+  try {
+    const piano = join(r.dir, "piano.json");
+    assert.equal(r.corri("piano", "prova.fatto", "--parole", "partita IVA", "--salva", piano).status, 0);
+    const reg = join(r.mem, "registro-fatti.json");
+    const d = JSON.parse(readFileSync(reg, "utf8"));
+    d.fatti[1].valore = "MyCity apre la partita IVA a 6.000 euro.";
+    writeFileSync(reg, JSON.stringify(d));
+    const c = r.corri("chiudi", "--piano", piano, "--esiti", r.scrivi("e.json", [{ senior: "alfa", esito: "Ho riletto il kit e i conti." }]));
+    assert.equal(c.status, 1);
+    assert.match(c.stderr, /cambiato dopo il piano/);
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("oltre il tetto serve la firma di Nicola, scritta; con la firma il giro si chiude", () => {
+  const r = repoFinto();
+  try {
+    const kit = join(r.dir, "MyCity-Vault/07-Agenti/kit");
+    mkdirSync(kit, { recursive: true });
+    for (const s of SENIOR) writeFileSync(join(kit, `${s}-KIT.md`), "la partita IVA\n");
+    const senza = r.corri("piano", "prova.fatto", "--parole", "partita IVA", "--tetto", "10");
+    assert.equal(senza.status, 2);
+    assert.match(senza.stderr, /serve il sì di Nicola/);
+    assert.equal(r.corri("piano", "prova.fatto", "--tetto", "5", "--firma", "Nicola dice sì a cinque").status, 2, "firmare sotto il tetto non ha senso");
+    assert.equal(r.corri("piano", "prova.fatto", "--tetto", "abc").status, 2);
+    const piano = join(r.dir, "piano.json");
+    const con = r.corri("piano", "prova.fatto", "--parole", "partita IVA", "--tetto", "10", "--firma", "Nicola in chat alle 14:05: sì a 10", "--salva", piano);
+    assert.equal(con.status, 0, con.stderr);
+    const dati = JSON.parse(readFileSync(piano, "utf8"));
+    assert.equal(dati.svegliare.length, 10);
+    const esiti = dati.svegliare.map((c) => ({ senior: c.senior, esito: `Ho letto la notizia, nel mio lavoro cambia poco (${c.senior}).` }));
+    const c = r.corri("chiudi", "--piano", piano, "--esiti", r.scrivi("e.json", esiti));
+    assert.equal(c.status, 0, c.stderr);
+    assert.equal(r.corri("controlla").status, 0);
+    // Un piano toccato a mano per togliere la firma non passa.
+    const toccato = { ...dati, firma: "", impronta: dati.impronta };
+    const giri = JSON.parse(readFileSync(r.giri, "utf8"));
+    giri.giri = [];
+    writeFileSync(r.giri, JSON.stringify(giri));
+    const t = r.corri("chiudi", "--piano", r.scrivi("p2.json", toccato), "--esiti", r.scrivi("e.json", esiti));
+    assert.equal(t.status, 1);
+    assert.match(t.stderr, /senza la firma di Nicola/);
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("errori d'uso e file rotti escono 2, mai scambiati per un freno rosso", () => {
+  const r = repoFinto();
+  try {
+    assert.equal(r.corri("piano", "non.esiste").status, 2);
+    assert.equal(r.corri("piano").status, 2);
+    assert.equal(r.corri("piano", "prova.fatto", "--dyr").status, 2);
+    assert.equal(r.corri("controlla", "di-troppo").status, 2);
+    assert.equal(r.corri("boh").status, 2);
+    assert.equal(r.corri("chiudi", "--piano", join(r.dir, "manca.json"), "--esiti", join(r.dir, "manca.json")).status, 2);
+    writeFileSync(r.giri, "{ rotto");
+    const k = r.corri("controlla");
+    assert.equal(k.status, 2);
+    assert.match(k.stderr, /non è JSON valido/);
+    writeFileSync(join(r.mem, "registro-fatti.json"), "[]");
+    assert.equal(r.corri("controlla").status, 2, "registro senza «fatti»");
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("il registro senza fatti cambiati: freno bianco, non verde finto", () => {
+  const r = repoFinto({ fatti: [fattoCambiato({ ora: "2026-11-01 10:00" })], conCoda: true });
+  try {
+    const k = r.corri("controlla");
+    assert.equal(k.status, 0);
+    assert.match(k.stdout, /⚪/);
+  } finally {
+    r.pulisci();
+  }
+});
+
+// ---------- registra: i responsabili ----------
+
+test("registra: --responsabili controlla i nomi e stampa il comando del giro", () => {
+  const dir = mkdtempSync(join(tmpdir(), "notizia-registra-"));
+  try {
+    const registro = join(dir, "registro.json");
+    writeFileSync(registro, `${JSON.stringify({ versione: 1, fatti: [{ id: "prova.uno", nome: "uno", valore: "vecchio valore lungo", fonte: "p", aggiornato: "2026-01-01 10:00", storia: [], caccia: [], esenzioni: [] }] }, null, 2)}\n`);
+    const env = { ...process.env, COERENZA_FATTI_REGISTRO: registro, COERENZA_FATTI_REPORT: join(dir, "report.json") };
+    const reg = (...a) => spawnSync(process.execPath, [CF, "registra", ...a], { cwd: REPO, encoding: "utf8", env, timeout: 60_000 });
+    for (const storto of [["--responsabili"], ["--responsabili", "Non Valido!"], ["--responsabili", "senior-che-non-esiste"], ["--responsabili", "contabilita,finanza,commercialista,analista"]]) {
+      const x = reg("prova.uno", "valore nuovo", ...storto);
+      assert.equal(x.status, 1, `${storto.join(" ")} → ${x.stdout}${x.stderr}`);
+    }
+    assert.equal(JSON.parse(readFileSync(registro, "utf8")).fatti[0].valore, "vecchio valore lungo", "niente scritto");
+    const ok = reg("prova.uno", "valore nuovo", "--responsabili", "@Contabilita, finanza");
+    assert.equal(ok.status, 0, ok.stderr);
+    assert.deepEqual(JSON.parse(readFileSync(registro, "utf8")).fatti[0].responsabili, ["contabilita", "finanza"]);
+    assert.match(ok.stdout, /📣 Giro della notizia/);
+    assert.match(ok.stdout, /node cervello\/notizia\.mjs piano prova\.uno/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("il verbale dei giri è storia: il controllo dei fatti non lo scambia per una copia vecchia", async () => {
+  const { esente } = await import("../coerenza-fatti.mjs");
+  assert.equal(esente("MyCity-Vault/90-Memoria-AI/giri-della-notizia.json", []), true, "il verbale scrive apposta cosa diceva il fatto prima");
+  assert.equal(esente("MyCity-Vault/90-Memoria-AI/STATO.md", []), false, "un file vivo resta controllato");
+});
+
+// ---------- il repo vero ----------
+
+test("il repo vero: ogni fatto ha un responsabile e ogni fatto cambiato dal 10/12 13:00 ha il suo giro", () => {
+  const env = { ...process.env };
+  for (const k of ["NOTIZIA_RADICE", "COERENZA_FATTI_REGISTRO"]) delete env[k];
+  const k = spawnSync(process.execPath, [NOTIZIA, "controlla"], { cwd: REPO, encoding: "utf8", env, timeout: 60_000 });
+  assert.equal(k.status, 0, `${k.stdout}${k.stderr}\nUn fatto è cambiato e nessuno ha svegliato i senior: fai il giro della notizia (node cervello/notizia.mjs piano <id> …).`);
+});
+
+test("il repo vero: il tetto del registro si legge, e il freno è partito dopo il 10/12 13:00", () => {
+  const reg = JSON.parse(readFileSync(join(REPO, "MyCity-Vault/90-Memoria-AI/registro-fatti.json"), "utf8"));
+  assert.equal(tettoDalRegistro(reg), 8, "Nicola ha detto 8: se cambia, cambia nel registro e questa prova va aggiornata con lui");
+  assert.equal(INIZIO, "2026-12-10 13:00");
+});
+
+test("il seguito: i primi 8 svegli, Nicola dice sì agli altri; nessuno due volte, mai senza firma", () => {
+  const r = repoFinto();
+  try {
+    const altri = ["beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "iota", "kappa"];
+    const lavori = r.scrivi("lavori.json", altri.map((s) => ({ senior: s, titolo: `Rifare i conti della partita IVA (${s})`, stato: "nuovo" })));
+    const p1 = join(r.dir, "p1.json");
+    const base = ["piano", "prova.fatto", "--parole", "partita IVA", "--lavori", lavori];
+    assert.equal(r.corri("piano", "prova.fatto", "--seguito", "--firma", "Nicola dice sì agli altri").status, 2, "un seguito senza un giro prima non c'è");
+    assert.equal(r.corri(...base, "--salva", p1).status, 0);
+    const d1 = JSON.parse(readFileSync(p1, "utf8"));
+    assert.equal(d1.svegliare.length, 8);
+    assert.equal(d1.daChiedere.length, 2);
+    const esiti = (piano) => r.scrivi("e.json", piano.svegliare.map((c) => ({ senior: c.senior, esito: `Ho letto la notizia e rifatto i conti (${c.senior}).` })));
+    assert.equal(r.corri("chiudi", "--piano", p1, "--esiti", esiti(d1)).status, 0);
+    assert.equal(r.corri("controlla").status, 0);
+    const p2 = join(r.dir, "p2.json");
+    assert.match(r.corri(...base, "--seguito").stderr, /serve il sì di Nicola/);
+    assert.match(r.corri(...base, "--seguito", "--tetto", "10", "--firma", "Nicola dice sì agli altri").stderr, /niente --tetto/);
+    assert.match(r.corri(...base, "--solo", "beta").stderr, /--solo serve solo con --seguito/);
+    assert.match(r.corri(...base, "--seguito", "--solo", "alfa", "--firma", "Nicola dice sì ad alfa").stderr, /ha già avuto la notizia/);
+    assert.match(r.corri(...base, "--seguito", "--solo", "omega", "--firma", "Nicola dice sì a omega").stderr, /non è un senior/);
+    assert.match(r.corri(...base, "--seguito", "--solo", "mu", "--firma", "Nicola dice sì a mu").stderr, /non c'entra/);
+    const s = r.corri(...base, "--seguito", "--firma", "Nicola in chat alle 15:10: sì agli altri due", "--salva", p2);
+    assert.equal(s.status, 0, s.stderr);
+    const d2 = JSON.parse(readFileSync(p2, "utf8"));
+    assert.deepEqual(d2.svegliare.map((c) => c.senior).sort(), d1.daChiedere.map((c) => c.senior).sort(), "solo quelli che aspettavano il sì");
+    assert.equal(d2.seguito_di, `n-${d1.impronta}`);
+    // Un seguito toccato a mano per togliere la firma non si chiude.
+    const senzaFirma = r.scrivi("p3.json", { ...d2, firma: "" });
+    assert.match(r.corri("chiudi", "--piano", senzaFirma, "--esiti", esiti(d2)).stderr, /serve la firma di Nicola/);
+    assert.equal(r.corri("chiudi", "--piano", p2, "--esiti", esiti(d2)).status, 0);
+    assert.equal(r.corri("controlla").status, 0);
+    const giri = JSON.parse(readFileSync(r.giri, "utf8")).giri;
+    assert.equal(giri.length, 2);
+    assert.equal(giri[1].seguito_di, `n-${d1.impronta}`);
+    assert.match(r.corri("chiudi", "--piano", p2, "--esiti", esiti(d2)).stderr, /ha già avuto la notizia/, "lo stesso seguito due volte no");
+    assert.match(r.corri(...base, "--seguito", "--firma", "Nicola dice sì ancora").stderr, /ha già avuto la notizia/, "nessuno resta da svegliare");
+    // Il freno: un seguito senza firma nel registro dei giri è rosso.
+    giri[1].firma = "";
+    writeFileSync(r.giri, JSON.stringify({ giri }));
+    const k = r.corri("controlla");
+    assert.equal(k.status, 1);
+    assert.match(k.stdout, /seguito, cioè senior oltre il tetto, senza la firma/);
+  } finally {
+    r.pulisci();
+  }
+});
+
+// ---------- la panchina e la pagella (dalle risposte del capo del personale, 10/12) ----------
+
+test("la panchina: chi è in panchina non prende un posto da facoltativo, ma con una card o con --aggiungi sì", () => {
+  const kit = new Map([["beta", "partita IVA"], ["gamma", "partita IVA"], ["delta", "partita IVA"]]);
+  const carte = [{ cartellino: 7, reparto: "gamma", azione: "Rifai il conto della partita IVA", testo: "partita IVA" }];
+  const p = pianoBase({ kit, carte, panchina: new Set(["beta", "gamma", "delta"]), aggiungi: [{ senior: "delta", motivo: "lo chiama l'AD" }] });
+  const nomi = p.svegliare.map((c) => c.senior);
+  assert.ok(!nomi.includes("beta"), "beta è in panchina e ha solo il kit: non si sveglia");
+  assert.deepEqual(p.inPanchina.map((c) => c.senior), ["beta"], "e si scrive a parte, non sparisce");
+  assert.ok(nomi.includes("gamma"), "gamma è in panchina ma ha una card che aspetta: si sveglia");
+  assert.ok(nomi.includes("delta"), "delta è in panchina ma l'AD lo chiama a mano: si sveglia");
+  const senza = pianoBase({ kit });
+  assert.deepEqual(senza.inPanchina, [], "senza panchina nessuno resta fuori");
+});
+
+test("il compito chiede la riga ESITO con l'ora e il tag della notizia, che la pagella conta a parte", async () => {
+  const p = pianoBase();
+  const t = compitoPer(p.svegliare[0], p);
+  assert.ok(t.includes(`#notizia-n-${p.impronta}`), "il tag della notizia è nel compito");
+  assert.match(t, /AAAA-MM-GG HH:MM/);
+  const { esitiDi, rispostaAllaNotizia } = await import("../pagella-squadra.mjs");
+  assert.equal(rispostaAllaNotizia(`ho riletto il kit · #notizia-n-${p.impronta} #fiscale`), true);
+  assert.equal(rispostaAllaNotizia("comunicato stampa sulla notizia del giorno · #notizie #stampa"), false, "una notizia di giornale non è una risposta");
+  const [e] = esitiDi(`- 2026-12-10 13:59 · notizia · V4 C4 A4 K4 I3 M4 E4 · atteso x → reale y · #notizia-n-${p.impronta}`);
+  assert.equal(e.notizia, true);
+});
+
+test("la pagella: le risposte alle notizie stanno in una colonna a parte, non gonfiano «chi lavora»", async () => {
+  const { pagellaSquadra } = await import("../pagella-squadra.mjs");
+  const dir = mkdtempSync(join(tmpdir(), "pagella-notizia-"));
+  try {
+    mkdirSync(join(dir, ".claude/agents"), { recursive: true });
+    mkdirSync(join(dir, "memoria-squadra"), { recursive: true });
+    for (const s of ["alfa", "beta"]) writeFileSync(join(dir, ".claude/agents", `${s}.md`), `---\nname: ${s}\n---\n# ${s}\n`);
+    writeFileSync(join(dir, "memoria-squadra/alfa.md"), "# alfa\n- 2026-12-10 13:59 · notizia · V4 C4 A4 K4 I3 M4 E4 · atteso x → reale y · #notizia-n-abc1234567\n");
+    writeFileSync(join(dir, "memoria-squadra/beta.md"), "# beta\n- 2026-12-09 10:00 · lavoro vero · V4 C4 A4 K4 I3 M4 E4 · atteso 3 ordini → reale 2 · #vendite\n");
+    const p = pagellaSquadra({ radice: dir, oggi: "2026-12-10" });
+    assert.equal(p.squadra.conLavoro30, 1, "solo beta ha lavorato nel mese: la risposta di alfa sta a parte");
+    assert.equal(p.squadra.risposteNotizie30, 1);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("la panchina dal file vero del turno: una voce scaduta torna in gioco, un file rotto si dice", () => {
+  const r = repoFinto({ conCoda: true });
+  try {
+    const kitDir = join(r.dir, "MyCity-Vault/07-Agenti/kit");
+    mkdirSync(kitDir, { recursive: true });
+    for (const s of ["beta", "gamma"]) writeFileSync(join(kitDir, `${s}-KIT.md`), "Qui si parla di partita IVA.\n");
+    const banco = join(r.mem, "panchina-senior.json");
+    writeFileSync(banco, JSON.stringify({ panchina: [{ senior: "beta", rivedere_entro: "2099-01-01" }, { senior: "gamma", rivedere_entro: "2020-01-01" }] }));
+    const ok = r.corri("piano", "prova.fatto", "--parole", "partita IVA", "--json");
+    assert.equal(ok.status, 0, ok.stderr);
+    const piano = JSON.parse(ok.stdout);
+    assert.deepEqual(piano.inPanchina.map((c) => c.senior), ["beta"], "beta è in panchina fino al 2099");
+    assert.ok(piano.svegliare.some((c) => c.senior === "gamma"), "la panchina di gamma è scaduta: torna fra chi può contribuire");
+    writeFileSync(banco, "{ rotto");
+    const rotto = r.corri("piano", "prova.fatto", "--parole", "partita IVA", "--json");
+    assert.equal(rotto.status, 0, rotto.stderr);
+    const p2 = JSON.parse(rotto.stdout);
+    assert.ok(p2.avvisi.some((a) => /^panchina: non si legge/.test(a)), "il file rotto si dice nel piano");
+    assert.ok(p2.svegliare.some((c) => c.senior === "beta"), "e nessuno sparisce per un file rotto");
+  } finally {
+    r.pulisci();
+  }
+});

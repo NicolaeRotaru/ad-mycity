@@ -2,7 +2,7 @@
 tipo: kit-mestiere
 ruolo: prodotto-servizi
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti)
-stato: v1 2026-12-09 · nato con l'assunzione firmata da Nicola il 9/12 («Fai arrivare i senior a 200»)
+stato: v1.1 2026-12-10 13:59 · nato il 9/12 con l'assunzione firmata da Nicola («Fai arrivare i senior a 200») · 10/12 aggiornato per la notizia sui clienti veri e sulla partita IVA rinviata (`clienti.reali`, `fiscale.partita-iva`)
 collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · CONTESTO_BUSINESS.md · cervello/siti/standard-sito-per-abbonamento.md · kit pricing-scientist
 ---
 
@@ -25,6 +25,8 @@ questo kit ne descrive la forma, così non invecchia quando cambiano i numeri.
 - **La regola del dieci**: l'abbonamento vale dieci volte la gratis. Dove non è dieci volte (visite, pagine del sito, concorrenti, rapporti di analisi) è una scelta dell'AD firmata da Nicola, scritta nello stesso fatto.
 - **La regola della cura**: la qualità è la stessa nei due livelli, cambia solo la quantità (`social.qualita-bottega-vera`).
 - **Fuori dalla scatola**: stare su MyCity è gratis e resta il 10% sui prodotti venduti tramite MyCity (`pricing.mycity_gratuita`, `strategia.linee-ricavo`). Non è una voce dei servizi e non si progetta qui.
+- **Chi è un cliente vero**: solo le attività scritte in `clienti.reali`. Le altre nel database sono prove di Nicola, anche se hanno un abbonamento «attivo»: non contano nel conto dell'uso, non fanno da pilota, ricevono solo modelli neutri.
+- **Si può chiedere soldi?** Lo dice `fiscale.partita-iva`, non il listino. Finché la partita IVA non c'è, nessuna scheda scrive «IVA inclusa», «fattura» o un prezzo da pagare adesso. La scatola si progetta lo stesso: cambia solo quando si incassa.
 
 ## B. Proposta o decisione: scriverlo sempre
 Alcuni standard sono ancora proposte dell'AD da confermare con Nicola: lo standard del sito per versione
@@ -56,6 +58,12 @@ Un servizio nuovo si prova come un servizio fatto a mano: una persona lo consegn
 finché non si sa se serve. Le regole: un cliente vero e d'accordo; 2-4 settimane; un solo numero di cassa scelto prima di
 cominciare (per esempio: quante persone scrivono su WhatsApp per un piatto mostrato); un verdetto scritto alla fine: entra
 nello standard, si corregge e si riprova, oppure si archivia.
+- **Chi può fare il pilota**: solo un cliente di `clienti.reali`. SDG è anche chi consegna, quindi un pilota su SDG prova la
+  consegna, non la voglia del titolare: il pilota vero si fa su un'attività esterna.
+- **Il pilota è gratis per il titolare**: nessun incasso di MyCity dentro un pilota, qualunque strada scelga Nicola sulla
+  partita IVA (`fiscale.partita-iva`).
+- **Il numero di cassa è quello dell'attività**: richieste su WhatsApp, scontrini, prenotazioni contate dal titolare. Gli
+  ordini sul marketplace no, finché non si sa se sono prove (`clienti.reali`).
 
 ## F. Togliere un servizio
 Se un servizio resta sotto metà dei clienti per due mesi di fila, si scrive la proposta di archiviarlo, con il conto
@@ -69,6 +77,8 @@ archiviato resta descritto nel kit, con il perché, così nessuno lo reinventa f
 Campi in quest'ordine: nome detto come lo direbbe il titolare · a chi serve · cosa si consegna · quantità per livello (solo
 il rimando: «vedi `pricing.abbonamento`») · qualità minima, controllabile · chi lo fa (@senior) · entro quando · come si
 approva · cosa NON comprende · il numero di cassa con cui si giudica · stato (deciso da Nicola il … / proposta / in pilota).
+Il prezzo nella scheda non c'è: si rimanda a `pricing.abbonamento`. Mai «IVA inclusa», «fattura» o «da pagare subito»
+finché `fiscale.partita-iva` non lo permette.
 
 ## TOOL 2 — Il test delle cinque domande
 Una tabella di cinque righe: domanda · risposta sì o no · la prova (un fatto per id, un dato contato, una frase di un
@@ -83,11 +93,14 @@ Chiedere al titolare di fare il pilota è un messaggio a una persona vera: è �
 Titolo detto a voce: «Aggiungi il menù della settimana all'abbonamento delle gastronomie» (esempio). Cosa cambia: quale voce
 entra o esce, per quali clienti, da quando. Se va bene: @pricing-scientist aggiorna il prezzo se serve, @legale-contrattualista
 il contratto, @account-servizi lo dice ai clienti. Prima della coda passa dalla revisione di @pricing-scientist e
-@legale-contrattualista. Va in `MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md`.
+@legale-contrattualista. Va in `MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md`. Se la voce nuova si paga, la proposta
+dice da quando si incassa secondo `fiscale.partita-iva`: senza partita IVA non si promette un incasso.
 
 ## TOOL 5 — Il conto dell'uso
 Con @account-servizi, una tabella: servizio × cliente × mese, usato sì o no. Da qui escono il numero del metro (servizi usati
 da almeno metà dei clienti) e le proposte della sezione F. Il conto si legge, non si scrive sul database.
+Nelle righe entrano solo i clienti di `clienti.reali`. Con meno di 5 clienti veri il metro si scrive come conto
+(«usato da 1 su 2»), non in percentuale. Una proposta di archivio, allora, porta anche il perché detto dal titolare.
 
 ---
 # 🖼️ STRATO 5 — GALLERIA (il bersaglio del 10/10, col PERCHÉ)
@@ -106,6 +119,9 @@ da almeno metà dei clienti) e le proposte della sezione F. Il conto si legge, n
 - ❌ SPAZZATURA: la scheda che riporta a memoria le quantità del listino di novembre → il venditore promette numeri vecchi e
   il cliente si sente ingannato quando arriva la prima consegna.
 - ❌ SPAZZATURA: «analisi della concorrenza con i like dei concorrenti» → misura vanità, non cassa (`prodotto.paletti`).
+- ❌ SPAZZATURA (lezione del 10/12/2026): un conto dell'uso che mette fra i clienti Caffè di Piacenza e PROVA - Raquel Cafè
+  perché nel database hanno un abbonamento attivo → erano prove di Nicola (`clienti.reali`): il metro misurerebbe le sue
+  prove, non il mercato.
 
 ## 🏆 Pattern vincenti
 - Una voce descritta con il risultato per il titolare («ti trovano su Google con gli orari giusti») batte la descrizione del lavoro («ottimizzazione della scheda»).

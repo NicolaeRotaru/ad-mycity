@@ -733,6 +733,14 @@ Fai quello che ti dice QUI SOPRA: se dice che ce ne sono da MISURARE, misura que
   # illeggibile — il numero è stampato, così chi legge sa quale dei due.
   FATTI_VINCOLO="$(vincolo_da_rc "coerenza-fatti.mjs" "$_fatti_rc" "⛔ MEMORIA INCOERENTE (coerenza-fatti.mjs rc=$_fatti_rc): un fatto del registro (MyCity-Vault/90-Memoria-AI/registro-fatti.json) è cambiato ma copie del valore VECCHIO restano in file vivi — il Pannello le sta mostrando a Nicola come se fossero vere. PRIMA di chiudere questo giro: apri MyCity-Vault/90-Memoria-AI/auto-coscienza/coerenza-fatti.json, riscrivi OGNI file elencato col valore nuovo, e riesegui \`node cervello/coerenza-fatti.mjs\` finché passa (exit 0). Le cacce bonificate (0 copie) chiudile con \`chiudi-caccia\`. La storia (DECISIONI, Briefing, quaderni) NON si riscrive: è già esente.")"
   [ -n "$FATTI_VINCOLO" ] && echo "[$(ts)] ⚠️  AR-102: coerenza-fatti rc=$_fatti_rc → passo un vincolo hard al motore." >&2
+  # IL GIRO DELLA NOTIZIA (Nicola, 10/12/2026: «sveglia tutti i senior necessari, anche senza che io lo
+  # dica»). Un fatto cambiato dal 10/12 13:00 deve avere il suo giro, con la risposta di ogni responsabile.
+  # Stesso argomento di coerenza-fatti, quindi stesso vincolo: si accoda, non sovrascrive (AR-308).
+  echo "[$(ts)] Gate giro della notizia (i senior sanno dei fatti cambiati)..."
+  _notizia_out="$(node "$SCRIPT_DIR/notizia.mjs" controlla 2>&1)"; _notizia_rc=$?
+  printf '%s\n' "$_notizia_out" | tail -8
+  FATTI_VINCOLO="$(aggiungi_vincolo "${FATTI_VINCOLO:-}" "$(vincolo_da_rc "notizia.mjs" "$_notizia_rc" "⛔ NOTIZIA NON DATA (notizia.mjs controlla rc=$_notizia_rc): un fatto del registro è cambiato e i suoi responsabili non lo sanno. PRIMA di chiudere questo giro, per ogni fatto elencato sopra: \`node cervello/notizia.mjs piano <id> --parole \"…\" --salva /tmp/piano.json\`, sveglia con lo strumento Task i senior del piano (il campo «compiti» ha il testo pronto), scrivi le risposte in [{senior, esito}] e chiudi con \`node cervello/notizia.mjs chiudi --piano … --esiti …\`. Oltre il tetto di senior si chiede a Nicola: non si sveglia nessuno in più senza la sua firma.")")"
+  [ "$_notizia_rc" -ne 0 ] && echo "[$(ts)] ⚠️  giro della notizia rc=$_notizia_rc → vincolo hard al motore." >&2
   echo "[$(ts)] Gate coerenza-rischi (registro canonico 05-Soldi-Rischi)..."
   node "$SCRIPT_DIR/coerenza-rischi.mjs" 2>&1 | esito_righe 4 || true
   # AR-449: il peso dei file che la Cabina rilegge ogni 30 secondi. Il 30/7 alle 02:03

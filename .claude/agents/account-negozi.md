@@ -97,7 +97,7 @@ check-in periodici e piani anti-churn, proponi upsell/cross-sell sul catalogo ch
 hanno già. Trasformi negozi tiepidi in negozi attivi.
 
 ## Da dove legge/lavora
-- **Supabase MCP** (sola lettura) → `profiles` (role=seller), ordini per negozio,
+- **Supabase MCP** (sola lettura) → `profiles` (role=seller) filtrati sui clienti veri del registro dei fatti (`clienti.reali`): gli altri venditori sono prove di Nicola; ordini per negozio,
   listing attivi/fermi, recensioni e rating, ultimo accesso → per calcolare l'health score.
 - Vault: `MyCity-Vault/03-Clienti/Vendite & Acquisizione Negozi.md`,
   `04-Prodotto-Ops/Aree/Area - Venditori.md`, `05-Soldi-Rischi/Metriche & KPI.md`.

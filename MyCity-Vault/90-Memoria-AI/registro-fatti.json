@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-12-10 13:01",
+  "aggiornato": "2026-12-10 13:35",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -72,6 +72,9 @@
       "esenzioni": [
         "consegne/radiografia/",
         "consegne/audit/"
+      ],
+      "responsabili": [
+        "finops-costi-tech"
       ]
     },
     {
@@ -103,7 +106,11 @@
         }
       ],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "prodotto-servizi",
+        "analisi-clienti"
+      ]
     },
     {
       "id": "agenzia.listino",
@@ -155,7 +162,10 @@
           "dal": "2026-12-06 23:10"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "prodotto-servizi"
+      ]
     },
     {
       "id": "agenzia.nome",
@@ -217,6 +227,9 @@
         "MyCity-Vault/90-Memoria-AI/Archivio/",
         "MyCity-Vault/90-Memoria-AI/Report/",
         "MyCity-Vault/90-Memoria-AI/BACHECA-SESSIONI.md"
+      ],
+      "responsabili": [
+        "brand-identity"
       ]
     },
     {
@@ -257,7 +270,10 @@
           "dal": "2026-11-26 16:07"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "analisi-clienti"
+      ]
     },
     {
       "id": "agenzia.sito-solo-dove-vale-di-piu",
@@ -285,7 +301,10 @@
           "dal": "2026-11-25 19:16"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "siti-clienti"
+      ]
     },
     {
       "id": "agenzia.social-come-il-sito",
@@ -313,7 +332,10 @@
           "dal": "2026-12-07 00:11"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "content-social"
+      ]
     },
     {
       "id": "architettura.tre-macchine",
@@ -334,7 +356,10 @@
           "chiusa": "2026-08-03 22:22"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "platform-infra"
+      ]
     },
     {
       "id": "avvisi.negozio",
@@ -344,7 +369,10 @@
       "aggiornato": "2026-11-01 12:19",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "operations"
+      ]
     },
     {
       "id": "bandi.pi26.scadenza",
@@ -365,7 +393,10 @@
           "chiusa": "2026-07-30 06:05"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "finanza-agevolata"
+      ]
     },
     {
       "id": "bando.cittadella-casali.stato",
@@ -375,7 +406,10 @@
       "aggiornato": "2026-08-17 13:04",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "finanza-agevolata"
+      ]
     },
     {
       "id": "bando.commercio-er.scadenza",
@@ -415,6 +449,9 @@
         "MyCity-Vault/90-Memoria-AI/DECISIONI.md",
         "MyCity-Vault/90-Memoria-AI/SALA-OPERATIVA.md",
         "memoria-squadra/"
+      ],
+      "responsabili": [
+        "finanza-agevolata"
       ]
     },
     {
@@ -469,6 +506,9 @@
         "MyCity-Vault/90-Memoria-AI/Storico/",
         "memoria-squadra/",
         "consegne/"
+      ],
+      "responsabili": [
+        "finanza-agevolata"
       ]
     },
     {
@@ -479,7 +519,10 @@
       "aggiornato": "2026-10-26 09:04",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "marketing"
+      ]
     },
     {
       "id": "cantiere.scadenza-zero",
@@ -548,7 +591,10 @@
           "chiusa": "2026-08-23 11:45"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "chief-of-staff"
+      ]
     },
     {
       "id": "catalogo.categorie",
@@ -558,7 +604,10 @@
       "aggiornato": "2026-10-29 00:06",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "category-manager"
+      ]
     },
     {
       "id": "clienti.archiviazione",
@@ -568,7 +617,11 @@
       "aggiornato": "2026-11-29 15:40",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "account-negozi",
+        "custode-memoria"
+      ]
     },
     {
       "id": "consegna.capienza",
@@ -578,7 +631,11 @@
       "aggiornato": "2026-11-01 12:19",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "operations",
+        "rider-fleet"
+      ]
     },
     {
       "id": "consegna.cliente-assente",
@@ -588,7 +645,10 @@
       "aggiornato": "2026-10-31 12:23",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "operations"
+      ]
     },
     {
       "id": "consegna.fasce-orarie",
@@ -612,7 +672,10 @@
           "dal": "2026-10-30 23:10"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "operations"
+      ]
     },
     {
       "id": "consegna.fascia-fino-a-60-minuti",
@@ -622,7 +685,10 @@
       "aggiornato": "2026-10-30 22:52",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "operations"
+      ]
     },
     {
       "id": "consegna.negozio-che-rifiuta",
@@ -632,7 +698,10 @@
       "aggiornato": "2026-10-30 00:35",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "operations"
+      ]
     },
     {
       "id": "consegna.promessa",
@@ -752,6 +821,10 @@
         "consegne/audit/",
         "consegne/design/",
         "consegne/lotti/"
+      ],
+      "responsabili": [
+        "operations",
+        "pricing-scientist"
       ]
     },
     {
@@ -820,6 +893,9 @@
       "esenzioni": [
         "consegne/audit/",
         "consegne/ad/"
+      ],
+      "responsabili": [
+        "operations"
       ]
     },
     {
@@ -830,7 +906,10 @@
       "aggiornato": "2026-11-19 11:46",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "dispatch"
+      ]
     },
     {
       "id": "controllo.tre-livelli",
@@ -840,7 +919,10 @@
       "aggiornato": "2026-11-01 12:19",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "live-ops"
+      ]
     },
     {
       "id": "eventi.venerdi-piacentini",
@@ -850,7 +932,10 @@
       "aggiornato": "2026-07-07 00:29",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "eventi-attivazioni"
+      ]
     },
     {
       "id": "finanza.costi_infrastruttura",
@@ -915,6 +1000,10 @@
       ],
       "esenzioni": [
         "MyCity-Vault/90-Memoria-AI/DECISIONI.md"
+      ],
+      "responsabili": [
+        "finops-costi-tech",
+        "finanza"
       ]
     },
     {
@@ -943,7 +1032,10 @@
           "dal": "2026-12-10 13:01"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "finanza"
+      ]
     },
     {
       "id": "flusso.pr-sempre",
@@ -953,7 +1045,10 @@
       "aggiornato": "2026-08-04 03:18",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "release-manager"
+      ]
     },
     {
       "id": "identita.hulii",
@@ -963,7 +1058,10 @@
       "aggiornato": "2026-08-11 10:20",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "custode-memoria"
+      ]
     },
     {
       "id": "infrastruttura.supabase",
@@ -1011,6 +1109,9 @@
         "MyCity-Vault/90-Memoria-AI/Archivio/",
         "consegne/audit/2026-10-11-radiografia.md",
         "consegne/design/2026-10-11-radiografia-design-raw.json"
+      ],
+      "responsabili": [
+        "dba-postgres"
       ]
     },
     {
@@ -1021,7 +1122,11 @@
       "aggiornato": "2026-10-31 12:23",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "kyc-aml",
+        "dpo"
+      ]
     },
     {
       "id": "lancio.criterio",
@@ -1045,7 +1150,10 @@
           "dal": "2026-10-31 08:24"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "chief-of-staff"
+      ]
     },
     {
       "id": "lancio.data",
@@ -1055,7 +1163,10 @@
       "aggiornato": "2026-11-01 12:19",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "chief-of-staff"
+      ]
     },
     {
       "id": "legale.recesso-esclusi",
@@ -1065,7 +1176,10 @@
       "aggiornato": "2026-10-31 16:13",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "tutela-consumatori"
+      ]
     },
     {
       "id": "legale.recesso-scadenza-festivi",
@@ -1075,7 +1189,10 @@
       "aggiornato": "2026-11-19 11:46",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "tutela-consumatori"
+      ]
     },
     {
       "id": "legale.termini-riaccettazione",
@@ -1085,7 +1202,10 @@
       "aggiornato": "2026-10-31 16:13",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "legale-privacy"
+      ]
     },
     {
       "id": "legale.termini-rilettura",
@@ -1095,7 +1215,10 @@
       "aggiornato": "2026-10-31 16:13",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "legale-privacy"
+      ]
     },
     {
       "id": "logistica.bici-consegna",
@@ -1186,6 +1309,9 @@
         "consegne/audit/",
         "consegne/ad/",
         "MyCity-Vault/90-Memoria-AI/Storico/"
+      ],
+      "responsabili": [
+        "rider-fleet"
       ]
     },
     {
@@ -1196,7 +1322,11 @@
       "aggiornato": "2026-10-29 23:04",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "rider-fleet",
+        "consulente-lavoro"
+      ]
     },
     {
       "id": "logistica.consegne-e-kit",
@@ -1206,7 +1336,10 @@
       "aggiornato": "2026-08-11 02:18",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "operations"
+      ]
     },
     {
       "id": "logistica.fattorino-esterno",
@@ -1216,7 +1349,11 @@
       "aggiornato": "2026-10-29 00:06",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "courier-acquisition",
+        "consulente-lavoro"
+      ]
     },
     {
       "id": "marketplace.hosting",
@@ -1256,7 +1393,10 @@
           "chiusa": "2026-09-07 17:03"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "devops-sre"
+      ]
     },
     {
       "id": "memoria.ramo",
@@ -1266,7 +1406,10 @@
       "aggiornato": "2026-07-07 00:29",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "custode-memoria"
+      ]
     },
     {
       "id": "metriche.stella-polare",
@@ -1276,7 +1419,10 @@
       "aggiornato": "2026-08-11 02:18",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "bi-lead"
+      ]
     },
     {
       "id": "motore-principale",
@@ -1302,7 +1448,10 @@
           "chiusa": "2026-07-16 12:23"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "prompt-engineer"
+      ]
     },
     {
       "id": "negozi.attesa-concordata",
@@ -1336,7 +1485,10 @@
         }
       ],
       "esenzioni": [],
-      "scade_il": "2027-01-01"
+      "scade_il": "2027-01-01",
+      "responsabili": [
+        "account-negozi"
+      ]
     },
     {
       "id": "negozi.ingresso",
@@ -1364,7 +1516,11 @@
           "dal": "2026-11-28 02:28"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "vendite",
+        "onboarding-negozi"
+      ]
     },
     {
       "id": "negozi.modalita-demo",
@@ -1420,7 +1576,10 @@
           "dal": "2026-12-07 12:45"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "onboarding-negozi"
+      ]
     },
     {
       "id": "negozi.prima-ondata",
@@ -1430,7 +1589,10 @@
       "aggiornato": "2026-11-01 12:19",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "product-manager"
+      ]
     },
     {
       "id": "negozio.contatto-dalla-scheda",
@@ -1440,7 +1602,10 @@
       "aggiornato": "2026-10-31 12:23",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "product-manager"
+      ]
     },
     {
       "id": "negozio.faro",
@@ -1455,7 +1620,10 @@
         }
       ],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "account-negozi"
+      ]
     },
     {
       "id": "northstar.consegnati",
@@ -1465,7 +1633,10 @@
       "aggiornato": "2026-07-07 00:29",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "bi-lead"
+      ]
     },
     {
       "id": "obiettivo.ricavi",
@@ -1475,7 +1646,10 @@
       "aggiornato": "2026-08-11 02:18",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "fp-and-a"
+      ]
     },
     {
       "id": "onboarding.6-ristoranti-tattici",
@@ -1500,7 +1674,10 @@
           "dal": "2026-11-23 01:08"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "onboarding-negozi"
+      ]
     },
     {
       "id": "onboarding.botteghe-food",
@@ -1510,7 +1687,10 @@
       "aggiornato": "2026-07-06 23:55",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "onboarding-negozi"
+      ]
     },
     {
       "id": "ordine16.stato",
@@ -1520,7 +1700,10 @@
       "aggiornato": "2026-07-07 00:29",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "operations"
+      ]
     },
     {
       "id": "pagamenti.al-lancio",
@@ -1554,6 +1737,9 @@
         "consegne/audit/2026-10-31-piano-difetti-sito.json",
         "consegne/audit/2026-11-06-radiografia-12-sessioni/registro-compatto.txt",
         "consegne/audit/2026-11-06-radiografia-12-sessioni/da-ricontrollare.txt"
+      ],
+      "responsabili": [
+        "marketplace-payments"
       ]
     },
     {
@@ -1564,7 +1750,11 @@
       "aggiornato": "2026-10-31 12:23",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "finanza",
+        "marketplace-payments"
+      ]
     },
     {
       "id": "pagamenti.rimborso-contanti",
@@ -1574,7 +1764,11 @@
       "aggiornato": "2026-10-29 00:15",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "finanza",
+        "supporto"
+      ]
     },
     {
       "id": "pilot.worker-negozi",
@@ -1608,7 +1802,10 @@
           "dal": "2026-12-05 23:08"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "account-negozi"
+      ]
     },
     {
       "id": "pricing.abbonamento",
@@ -1834,6 +2031,10 @@
         "consegne/preventivi/",
         "MyCity-Vault/90-Memoria-AI/Archivio/",
         "MyCity-Vault/90-Memoria-AI/Report/"
+      ],
+      "responsabili": [
+        "prodotto-servizi",
+        "pricing-scientist"
       ]
     },
     {
@@ -1906,6 +2107,10 @@
       "esenzioni": [
         "consegne/legale/contratto-pane-quotidiano-bozza.md",
         "consegne/account-negozi/2026-07-04-anti-churn-standalone-pane-quotidiano.md"
+      ],
+      "responsabili": [
+        "pricing-scientist",
+        "finanza"
       ]
     },
     {
@@ -2006,7 +2211,10 @@
           "dal": "2026-12-07 00:11"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "prodotto-servizi"
+      ]
     },
     {
       "id": "privacy.consenso-cookie-durata",
@@ -2016,7 +2224,10 @@
       "aggiornato": "2026-10-31 16:13",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "dpo"
+      ]
     },
     {
       "id": "prodotto.non-costruire",
@@ -2026,7 +2237,10 @@
       "aggiornato": "2026-08-11 02:18",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "product-manager"
+      ]
     },
     {
       "id": "prodotto.paletti",
@@ -2046,7 +2260,10 @@
           "dal": "2026-11-01 12:18"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "product-manager"
+      ]
     },
     {
       "id": "prodotto.spente-al-lancio",
@@ -2070,7 +2287,10 @@
           "dal": "2026-12-03 01:46"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "product-manager"
+      ]
     },
     {
       "id": "ripresa.lavoro-operativo",
@@ -2117,6 +2337,9 @@
       ],
       "esenzioni": [
         "MyCity-Vault/90-Memoria-AI/Report/"
+      ],
+      "responsabili": [
+        "segreteria-ea"
       ]
     },
     {
@@ -2127,7 +2350,10 @@
       "aggiornato": "2026-11-01 12:19",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "enterprise-risk"
+      ]
     },
     {
       "id": "ritiro.in-negozio",
@@ -2137,7 +2363,10 @@
       "aggiornato": "2026-11-01 12:19",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "punti-ritiro"
+      ]
     },
     {
       "id": "sdg.abbonamenti",
@@ -2342,6 +2571,10 @@
         "consegne/preventivi/",
         "MyCity-Vault/90-Memoria-AI/Archivio/",
         "MyCity-Vault/90-Memoria-AI/Report/"
+      ],
+      "responsabili": [
+        "prodotto-servizi",
+        "account-servizi"
       ]
     },
     {
@@ -2352,7 +2585,10 @@
       "aggiornato": "2026-07-20 18:49",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "data-engineer"
+      ]
     },
     {
       "id": "sensori.posthog.regione",
@@ -2368,7 +2604,10 @@
           "chiusa": "2026-07-20 20:21"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "data-engineer"
+      ]
     },
     {
       "id": "soldi.conto-della-sera",
@@ -2378,7 +2617,10 @@
       "aggiornato": "2026-11-01 12:19",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "finanza"
+      ]
     },
     {
       "id": "strategia.cliente-core",
@@ -2445,7 +2687,10 @@
           "dal": "2026-11-23 01:08"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "corporate-strategy"
+      ]
     },
     {
       "id": "strategia.contesto-business",
@@ -2455,7 +2700,10 @@
       "aggiornato": "2026-08-11 02:18",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "corporate-strategy"
+      ]
     },
     {
       "id": "strategia.leve-ricavo-potenziali",
@@ -2465,7 +2713,10 @@
       "aggiornato": "2026-07-29 16:14",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "growth-monetizzazione"
+      ]
     },
     {
       "id": "strategia.linee-ricavo",
@@ -2502,7 +2753,11 @@
           "dal": "2026-12-06 23:10"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "corporate-strategy",
+        "fp-and-a"
+      ]
     },
     {
       "id": "strategia.segmenti-onboarding",
@@ -2538,7 +2793,10 @@
           "dal": "2026-11-23 01:08"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "vendite"
+      ]
     },
     {
       "id": "vercel.deploy",
@@ -2548,7 +2806,10 @@
       "aggiornato": "2026-07-07 00:29",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "devops-sre"
+      ]
     },
     {
       "id": "worker-negozi.stato",
@@ -2574,7 +2835,10 @@
           "chiusa": "2026-08-23 15:05"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "account-negozi"
+      ]
     },
     {
       "id": "agenzia.scheda-da-foto",
@@ -2598,7 +2862,10 @@
           "dal": "2026-11-26 16:23"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "vendite"
+      ]
     },
     {
       "id": "clienti.tropico-pagine",
@@ -2608,7 +2875,10 @@
       "aggiornato": "2026-11-26 16:22",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "content-social"
+      ]
     },
     {
       "id": "sdg.pagamento",
@@ -2648,7 +2918,10 @@
           "dal": "2026-12-05 23:46"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "abbonamenti-incassi"
+      ]
     },
     {
       "id": "sdg.premium-incluso",
@@ -2676,7 +2949,10 @@
           "dal": "2026-12-06 23:10"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "account-servizi"
+      ]
     },
     {
       "id": "clienti.tropico-premium",
@@ -2704,7 +2980,10 @@
           "dal": "2026-12-06 23:10"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "account-servizi"
+      ]
     },
     {
       "id": "agenzia.sito-venditore",
@@ -2719,7 +2998,10 @@
         }
       ],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "rete-vendita-esterna"
+      ]
     },
     {
       "id": "strategia.concetto",
@@ -2747,7 +3029,10 @@
           "dal": "2026-11-27 23:14"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "corporate-strategy"
+      ]
     },
     {
       "id": "sdg.lessico",
@@ -2767,7 +3052,10 @@
           "dal": "2026-11-27 22:18"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "copywriter-campagne"
+      ]
     },
     {
       "id": "strategia.zero-dipendenti",
@@ -2811,7 +3099,10 @@
           "dal": "2026-12-05 23:08"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "people-talent"
+      ]
     },
     {
       "id": "agenzia.lavoro-all-accettazione",
@@ -2859,7 +3150,10 @@
           "dal": "2026-11-28 15:16"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "traffic-manager"
+      ]
     },
     {
       "id": "sito.standard-per-abbonamento",
@@ -2874,7 +3168,10 @@
         }
       ],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "siti-clienti"
+      ]
     },
     {
       "id": "agenzia.social-standard",
@@ -2889,7 +3186,10 @@
         }
       ],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "content-social"
+      ]
     },
     {
       "id": "agenzia.analisi-standard",
@@ -2917,7 +3217,10 @@
           "dal": "2026-11-28 15:48"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "analisi-clienti"
+      ]
     },
     {
       "id": "pricing.mycity_gratuita",
@@ -2974,7 +3277,10 @@
           "dal": "2026-12-06 23:10"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "pricing-scientist"
+      ]
     },
     {
       "id": "avvisi.canale-nicola",
@@ -2984,7 +3290,10 @@
       "aggiornato": "2026-12-01 21:41",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "segreteria-ea"
+      ]
     },
     {
       "id": "social.ritmo",
@@ -3008,7 +3317,10 @@
           "dal": "2026-12-03 23:51"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "content-social"
+      ]
     },
     {
       "id": "social.standard-premium",
@@ -3023,7 +3335,11 @@
         }
       ],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "content-social",
+        "direttore-creativo"
+      ]
     },
     {
       "id": "social.campagna-mycity",
@@ -3046,6 +3362,10 @@
         "consegne/social/campagne/2027-01-piacenza-accesa/archivio-versione-cittadini",
         "consegne/social/collaudo-gennaio-2027.md",
         "creativi/studio-social/output"
+      ],
+      "responsabili": [
+        "marketing",
+        "content-social"
       ]
     },
     {
@@ -3056,7 +3376,11 @@
       "aggiornato": "2026-12-04 14:52",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "vendite",
+        "passaparola-negozianti"
+      ]
     },
     {
       "id": "bando.hub-urbano-2026",
@@ -3066,7 +3390,11 @@
       "aggiornato": "2026-12-04 15:45",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "finanza-agevolata",
+        "grant-writer"
+      ]
     },
     {
       "id": "clienti.tropico-lunedi-feste",
@@ -3098,7 +3426,10 @@
           "dal": "2026-12-06 22:16"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "account-servizi"
+      ]
     },
     {
       "id": "social.profili-mycity",
@@ -3108,7 +3439,10 @@
       "aggiornato": "2026-12-08 01:04",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "content-social"
+      ]
     },
     {
       "id": "social.qualita-bottega-vera",
@@ -3118,7 +3452,10 @@
       "aggiornato": "2026-12-08 13:07",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "direttore-creativo"
+      ]
     },
     {
       "id": "clienti.reali",
@@ -3141,7 +3478,11 @@
           "dal": "2026-12-10 13:01"
         }
       ],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "account-negozi",
+        "account-servizi"
+      ]
     },
     {
       "id": "fiscale.partita-iva",
@@ -3151,7 +3492,24 @@
       "aggiornato": "2026-12-10 13:01",
       "storia": [],
       "caccia": [],
-      "esenzioni": []
+      "esenzioni": [],
+      "responsabili": [
+        "commercialista",
+        "contabilita"
+      ]
+    },
+    {
+      "id": "squadra.tetto-notizia",
+      "nome": "Quanti senior si svegliano per una notizia",
+      "valore": "Quando cambia un fatto, l'AD sveglia da sola fino a 8 senior per notizia: i responsabili del fatto, chi ha una card o un lavoro in sospeso su quell'argomento, chi ci lavorerà e chi può dare un contributo. Se ne servono più di 8, chiede prima a Nicola. Il giro lo prepara cervello/notizia.mjs.",
+      "fonte": "Nicola, chat con l'AD 2026-12-10 13:30 («fino a 8 parto da sola, oltre ti chiedo prima»: sì) e 13:50 («ok, sì… dai il massimo»)",
+      "aggiornato": "2026-12-10 13:35",
+      "storia": [],
+      "caccia": [],
+      "esenzioni": [],
+      "responsabili": [
+        "capo-del-personale"
+      ]
     }
   ]
 }
