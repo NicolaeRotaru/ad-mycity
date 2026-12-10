@@ -1,37 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 19:58",
+  "aggiornato": "2026-12-10 23:42",
   "scansioni": [
-    {
-      "quando": "2026-10-31 15:08",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "Stesso carrello entro 12 ore con un'altra fascia o un altro indirizzo: la cassa risponde «fatto» con l'ordine di prima"
-      ],
-      "nota": "",
-      "file": {
-        "app/checkout/page.tsx": "c1b44164209b"
-      }
-    },
-    {
-      "quando": "2026-10-31 17:33",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/api/newsletter/route.ts": "cfa47fdbc0a4"
-      }
-    },
     {
       "quando": "2026-10-31 17:35",
       "casa": "marketplace",
@@ -7556,6 +7526,49 @@
       "nota": "",
       "file": {
         "cervello/sveglie-senior.mjs": "3d84c850c4a4"
+      }
+    },
+    {
+      "quando": "2026-12-10 23:42",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 3,
+      "schede": [
+        "AR-1439",
+        "AR-1440",
+        "AR-1441"
+      ],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/RiquadroSveglia.tsx": "a26e1c42238b",
+        "pannello/src/components/ufficio/Ufficio.tsx": "a2d1f7dd98b8",
+        "pannello/src/lib/serratura.ts": "12a9d0384871",
+        "pannello/src/lib/store.ts": "2b0a10339605",
+        "pannello/src/lib/ufficio/caccia.ts": "a7be9100f2a8",
+        "pannello/src/lib/ufficio/compito.ts": "8e416e6dad85",
+        "pannello/src/lib/ufficio/sveglia.ts": "24c293e30463",
+        "pannello/src/lib/ufficio/via-ad.ts": "f3a4a0f5b1cb"
+      }
+    },
+    {
+      "quando": "2026-12-10 23:42",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 2,
+      "schede": [
+        "AR-1442",
+        "AR-1443"
+      ],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/ufficio/sveglia/route.ts": "d985ddabd9d7",
+        "pannello/src/app/api/ufficio/sveglie/route.ts": "df28df8e7478"
       }
     }
   ]

@@ -1,6 +1,6 @@
 {
   "_cosa_e": "🚧 CANTIERE DEI DIFETTI — il backlog vivo dei difetti che la macchina trova su sé stessa, portato a ZERO nel tempo. La macchina ne chiude qualcuno a ogni giro (fix 🟡 da firmare), partendo da quelli a maggior impatto sulla crescita. Schema in cervello/auto-coscienza.md. Aggiornato dalla radiografia completa del 2026-07-02: chiuso AR-002, evoluti AR-001/AR-003, aggiunti i 3 bloccanti + i difetti gravi a impatto-crescita alto. I ~30 difetti medio/basso restanti stanno in auto-radiografia.json.",
-  "aggiornato": "2026-12-06 23:58",
+  "aggiornato": "2026-12-10 23:45",
   "_radiografia_23_07_22_20": "Auto-radiografia completa (14 senior in parallelo, sola lettura) su richiesta Nicola. Aggiunti AR-138..AR-151 (nuovi, aperti) + AR-152/AR-153 (chiusi nello stesso turno, solo memoria). Dettaglio: MyCity-Vault/90-Memoria-AI/RADIOGRAFIA-MACCHINA.md.",
   "_review_settimanale_03_07": "Review settimanale 3/7 15:00: cantiere riesaminato, invariato — 20 chiusi in codice · 2 in-corso umani (AR-004 revoca PAT, AR-006 materiale PQ) · 2 aperti (AR-024, AR-025). Radiografia completa NON ri-lanciata (ultima 07-02 12:09 <27h, architettura statica, gate AR-019/AR-025). Le 2 auto-riscritture della settimana chiudono AR-024 e AR-025.",
   "difetti": [
@@ -33014,6 +33014,111 @@
         "nota": "Con localStorage mycity_vista=numeri apri il Pannello da un'altra pagina: history.length non deve crescere di due, e il primo indietro deve tornare alla pagina di prima, non restare su Numeri."
       },
       "impatto_crescita": "nessuno diretto: fastidio di navigazione per Nicola, a ogni apertura su un'area diversa dalla Home."
+    },
+    {
+      "id": "AR-1439",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/audit/2026-12-10-collaudo-sveglia/RICOLLAUDO-LENTE-A.md",
+      "titolo": "Un senior svegliato può risvegliare sé stesso col lavoro che ha scritto durante la sveglia",
+      "gravita": "grave",
+      "stato": "aperto",
+      "nato": "2026-12-10 23:45",
+      "origine": "ricollaudo della sveglia dei senior, 10/12/2026 19:55, su f3e7eeb73 (collaudatore nuovo, banchi in scratch)",
+      "dove": "pannello/src/lib/ufficio/caccia.ts:369 e :529 (segnoDi uguale per registro e riga TROVATO) e :859 (metti: vince la riga più vecchia, quella del registro, senza origine)",
+      "descrizione": "Durante una sveglia il senior segue il suo mansionario e scrive il lavoro trovato con lavori-trovati.mjs trova. La riga del registro ha lo stesso segno della riga TROVATO della risposta ma è più vecchia, quindi in metti vince lei: fonte senior, nessuna origine. Il filtro che scarta i lavori nati da una sveglia non scatta. Unita la PR, il giro dopo sveglia di nuovo lo stesso senior. Riprodotto: «A giro 3, PR unita: SVEGLIA operations, lavoro trovato e mai preso».",
+      "impatto": "Fino a 3 sveglie gialle in 24 ore spese su lavoro generato dalla sveglia stessa, circa 525 mila token al giorno (1,2 milioni con un TROVATO rosso). Un segnale giallo vero resta fuori per il tetto delle 24 ore. Non tocca soldi né clienti: la sveglia nasce spenta e in prova, e in prova non sveglia nessuno.",
+      "causa_radice": "Il filtro guardava solo l'origine scritta sulla riga TROVATO; la stessa scoperta arriva anche dal registro, che non porta l'origine.",
+      "fix_proposto": "Regola semplice: un senior non viene mai svegliato per un lavoro trovato da lui stesso, da qualunque fonte (registro, riga TROVATO, Sala). Il lavoro resta nella casella. Riparazione in corso, collaudo nuovo dopo.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Scenario A3 del ricollaudo: sveglia aperta per operations, riga del registro scritta da operations durante la sveglia, PR unita; al giro dopo la rotta non deve svegliare operations per quel lavoro, mentre un segnale giallo vero dopo deve passare. Quando la riparazione entra, la prova diventa il comando di test che la ripete."
+      },
+      "impatto_crescita": "indiretto: token sprecati e un segnale vero che può restare fuori quando la sveglia sarà accesa davvero"
+    },
+    {
+      "id": "AR-1440",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/audit/2026-12-10-collaudo-sveglia/RICOLLAUDO-LENTE-A.md",
+      "titolo": "Un passaggio scritto nella Sala durante una sveglia sveglia il collega e consuma i posti gialli",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-10 23:45",
+      "origine": "ricollaudo della sveglia dei senior, 10/12/2026 19:55, su f3e7eeb73 (collaudatore nuovo, banchi in scratch)",
+      "dove": "pannello/src/lib/ufficio/caccia.ts:719 (passaggiNelVuoto: nessuna età minima, nessun filtro d'origine)",
+      "descrizione": "Il mansionario chiede PASSO-A @reparto. Una PASSO-A scritta durante una sveglia, unita la PR, sveglia il collega: «B giro 2: SVEGLIA customer-success, passaggio caduto nel vuoto». Il lavoro passato è vero, ma consuma gli stessi posti gialli e può fare catena.",
+      "impatto": "Sveglie a catena fra colleghi sul lavoro nato da una sveglia; nessun dato toccato.",
+      "causa_radice": "Le righe della Sala non hanno filtro d'origine né età minima.",
+      "fix_proposto": "Lo stesso passaggio sveglia chi lo riceve al massimo una volta in 24 ore, oppure dichiararlo come limite.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova della catena va aggiunta con la riparazione. Oggi le prove passano anche col difetto: non usarle per chiudere la scheda."
+      },
+      "impatto_crescita": "nessuno diretto"
+    },
+    {
+      "id": "AR-1441",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/audit/2026-12-10-collaudo-sveglia/RICOLLAUDO-LENTE-A.md",
+      "titolo": "Un rosso ancora vero resta fermo un'ora dopo un solo intoppo di n8n",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-10 23:45",
+      "origine": "ricollaudo della sveglia dei senior, 10/12/2026 19:55, su f3e7eeb73 (collaudatore nuovo, banchi in scratch)",
+      "dove": "pannello/src/lib/ufficio/sveglia.ts:673 (fermeDaPoco, MOTIVO.nonPartitaDaPoco: un'ora per tutti)",
+      "descrizione": "Dopo una sveglia non partita per un 500 di n8n la stessa chiave resta ferma 60 minuti anche se n8n torna sano subito: «min 15/30/45: 502 … riprovo_dopo; min 60: 200 SVEGLIA». Prima della riparazione si riprovava dopo 15 minuti.",
+      "impatto": "Un problema rosso aspetta fino a un'ora in più dopo un riavvio di n8n.",
+      "causa_radice": "Il blocco 2b usa la stessa ora per i rifiuti duri e per gli intoppi passeggeri.",
+      "fix_proposto": "Per il rosso, dopo un 5xx, il blocco dura un giro solo (15 minuti).",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova del rosso dopo un 5xx va aggiunta con la riparazione. Oggi le prove passano anche col difetto: non usarle per chiudere la scheda."
+      },
+      "impatto_crescita": "nessuno diretto"
+    },
+    {
+      "id": "AR-1442",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/audit/2026-12-10-collaudo-sveglia/RICOLLAUDO-LENTE-A.md",
+      "titolo": "Nessuna prova vede se la rotta della sveglia risponde guasto per 24 ore dopo un solo rifiuto",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-10 23:45",
+      "origine": "ricollaudo della sveglia dei senior, 10/12/2026 19:55, su f3e7eeb73 (collaudatore nuovo, banchi in scratch)",
+      "dove": "pannello/src/app/api/ufficio/sveglia/route.ts:132 (la condizione nonPartitaDaPoco del 502)",
+      "descrizione": "La mutazione «if (ultimo) {» al posto della condizione completa resta verde: con lei, dopo un solo rifiuto ogni giro vuoto risponderebbe 502 per 24 ore e il 28c direbbe «non riesce» con n8n sano.",
+      "impatto": "Buco nelle prove: oggi il codice è giusto, ma un cambio futuro lo romperebbe senza che nessuno se ne accorga.",
+      "causa_radice": "Manca il caso: riga rifiutata 2 ore fa, nessun candidato, risposta 200 niente.",
+      "fix_proposto": "Aggiungere quella prova alle prove della rotta.",
+      "dimensione": "coerenza-azioni",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova N30 va aggiunta con la riparazione. Oggi le prove passano anche col difetto: non usarle per chiudere la scheda."
+      },
+      "impatto_crescita": "nessuno diretto"
+    },
+    {
+      "id": "AR-1443",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/audit/2026-12-10-collaudo-sveglia/RICOLLAUDO-LENTE-B.md",
+      "titolo": "Un compito di Nicola che nomina la sveglia ruba posti al riquadro delle sveglie",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-10 23:45",
+      "origine": "ricollaudo lente B della sveglia dei senior, 10/12/2026 19:55",
+      "dove": "pannello/src/app/api/ufficio/sveglia/route.ts:104 e pannello/src/app/api/ufficio/sveglie/route.ts:35-37 (leggiCompitiUfficioColSegno con SEGNO_SVEGLIA, sveglia.ts:77: filtro like.[ufficio]*Sveglia*dei*senior*)",
+      "descrizione": "Il filtro della coda cerca solo «Sveglia dei senior»: un compito di Nicola che nomina la sveglia passa il like, poi eSveglia lo scarta, ma ha già occupato uno dei posti letti (10 nel riquadro).",
+      "impatto": "Il riquadro può mostrare meno sveglie di quelle vere; i conti dei tetti restano giusti perché eSveglia filtra.",
+      "causa_radice": "Segno di ricerca più corto della testa della sveglia.",
+      "fix_proposto": "Cercare la testa intera «Sveglia dei senior per «AD» · partita da sola».",
+      "dimensione": "coerenza-azioni",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova col compito di Nicola va aggiunta con la riparazione. Oggi le prove passano anche col difetto: non usarle per chiudere la scheda."
+      },
+      "impatto_crescita": "nessuno diretto"
     }
   ],
   "meta": {
