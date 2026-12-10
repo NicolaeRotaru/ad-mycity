@@ -292,3 +292,9 @@ del sito (`cervello/prediagnosi.mjs`), dove un testo pubblicato per sbaglio non 
     vicina fra «noi/abbonamento/canone», un concorrente, un incasso). Un concorrente nominato per paragone
     («rispetto a Glovo», «meno di un'agenzia») non si prende il prezzo. La prova tiene insieme le frasi rosse
     e quelle oneste: un freno che suona su «Glovo prende il 30%» si impara a zittire.*
+49. **Il ripiego provato solo dove guardava la cura.** *(Aggiunta del 10/12, dal quinto collaudo dei fumetti dell'Ufficio.)*
+    Sul telefono la cura del fumetto cercava un posto libero vicino alla persona. Se non lo trovava, lo stringeva
+    dentro lo schermo. Il quarto collaudo ha provato i vicini di scrivania, non chi stava fuori dallo schermo: un
+    senior su tre, 70 su 202 a 375 punti. Il loro fumetto finiva sul bordo, sopra un'altra persona o un'altra stanza.
+    *Cura: un ripiego si prova anche nei casi che la ricerca normale non vede (chi è fuori dallo schermo, un ufficio
+    aperto, il bordo). Ogni «stringi dentro i bordi» va col controllo «la cosa è ancora accanto al suo padrone?».*
