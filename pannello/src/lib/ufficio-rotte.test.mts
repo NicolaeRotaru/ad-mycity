@@ -266,9 +266,12 @@ test("meteo: login, una lettura ogni 30 minuti, un errore ricordato 5 minuti, un
 test("battito: un compito appeso chiuso dalla pulizia non conta come lavoro; un errore vero e un lavoro fatto sì", async () => {
   const { leggiLavoriFinitiDal } = await import("@/lib/store");
   const { INIZIO_MOTIVO_ORFANO } = await import("@/lib/ufficio/battito");
+  // La riga orfana è quella che scrive il giro dei senior, con la sua funzione: se un giorno la frase cambia lì e non
+  // qui, la prova diventa rossa (collaudo del 10/12: costruita con la costante, restava verde comunque).
+  const { motivoOrfano } = await import("@/lib/ufficio/turno");
   const base = { created_at: "2026-12-09T10:00:00Z", updated_at: "2026-12-09T11:30:00Z", tipo: "chat", richiesta: "[ufficio] Compito di Nicola per «seo»" };
   const nuove = [
-    { ...base, id: "cccccccc-0000-4000-8000-000000000001", stato: "errore", esperto: "seo", risultato: `${INIZIO_MOTIVO_ORFANO} Il compito è rimasto aperto per 61 minuti, oltre la mezz'ora che n8n aspetta.` },
+    { ...base, id: "cccccccc-0000-4000-8000-000000000001", stato: "errore", esperto: "seo", risultato: motivoOrfano(61) },
     { ...base, id: "cccccccc-0000-4000-8000-000000000002", stato: "errore", esperto: "finanza", risultato: "Stripe non risponde: il conto non l'ho potuto leggere." },
     { ...base, id: "cccccccc-0000-4000-8000-000000000003", stato: "errore", esperto: "tech", risultato: null },
     { ...base, id: "cccccccc-0000-4000-8000-000000000004", stato: "fatto", esperto: "vendite", risultato: `Fatto. Non è «${INIZIO_MOTIVO_ORFANO}»: è arrivata.` },

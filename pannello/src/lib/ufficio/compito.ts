@@ -66,7 +66,7 @@ export const COME_SCRIVI =
   "Tutta la risposta sotto i 12.000 caratteri, circa due pagine: se il lavoro è più lungo, tieni per intero quello che serve a decidere, riassumi il resto e scrivi che Nicola può chiederlo nel messaggio dopo. ";
 
 // Le emoji dei colori arrivavano nella coda come «Rispetta : …»: si perdevano per strada. In parole reggono.
-const REGOLE =
+export const REGOLE =
   "Rispetta i tre colori (verde lo fai, giallo lo fai e avvisi, rosso lo prepari e aspetti la firma): se il compito tocca soldi veri, clienti o negozi reali, o la produzione, si prepara completo e si accoda in AZIONI-IN-ATTESA, senza eseguirlo. " +
   COME_SCRIVI +
   // La casella «Lavori trovati» legge le righe TROVATO nella risposta: se l'AD riassume il senior, si perdono (collaudo del 9/12).

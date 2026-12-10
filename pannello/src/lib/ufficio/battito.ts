@@ -12,6 +12,7 @@
  * Funzione pura, senza import del Pannello: la prova è lib/ufficio-battito.test.mts.
  */
 import { normalizzaChi, type LavoroLeggero, type RigaSala } from "./stato";
+import { INIZIO_MOTIVO_ORFANO } from "./turno";
 
 export const GIORNI_BATTITO = 60;
 
@@ -48,11 +49,11 @@ export function ultimiGiorni(adesso: number, n = GIORNI_BATTITO): string[] {
 export const TETTO_LAVORI_BATTITO = 1000;
 
 /**
- * Le parole esatte con cui comincia il motivo di una riga chiusa in «errore» dal giro degli orfani (ramo dei senior,
- * `turno.ts`, `motivoOrfano`). Una riga così non è lavoro: il compito è rimasto appeso, il senior non ha fatto niente.
- * Copia della costante dei senior, accordata con loro il 10/12 alle 00:45: quando i due rami sono in main si importa la loro.
+ * Le parole esatte con cui comincia il motivo di una riga chiusa in «errore» dal giro degli orfani (`turno.ts`,
+ * `motivoOrfano`). Una riga così non è lavoro: il compito è rimasto appeso, il senior non ha fatto niente. La frase
+ * è una sola, quella dei senior: se la cambiano, il battito la segue da solo (accordo del 10/12 alle 00:45).
  */
-export const INIZIO_MOTIVO_ORFANO = "Chiuso dal giro degli orfani.";
+export { INIZIO_MOTIVO_ORFANO };
 
 /**
  * La domanda alla coda per il battito: i lavori finiti da `dal` in poi, senza i compiti appesi chiusi dalla pulizia.

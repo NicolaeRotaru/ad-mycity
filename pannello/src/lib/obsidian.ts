@@ -413,7 +413,8 @@ export async function esploraPath(p: string): Promise<
       return { tipo: "dir", path: clean, voci };
     }
     if (d?.content) {
-      const MAXB = 400000;
+      // Sopra la coda delle azioni (fino a 500.000 caratteri, ~510.000 byte) con margine.
+      const MAXB = 600000;
       const buf = Buffer.from(d.content, "base64");
       const troppoLungo = buf.length > MAXB;
       return { tipo: "file", path: clean, contenuto: buf.subarray(0, MAXB).toString("utf-8"), troppoLungo };
