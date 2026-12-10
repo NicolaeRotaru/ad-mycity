@@ -52,6 +52,7 @@ const righe: Record<string, unknown>[] = [
   { id: UFF, created_at: "2026-12-09T21:00:00Z", updated_at: "2026-12-09T21:30:00Z", stato: "fatto", tipo: "chat", richiesta: "[ufficio] Compito di Nicola per «tech»\n\nIl compito:\ntrova il bug", risultato: LUNGA, esperto: "tech" },
   { id: ALTRO, created_at: "2026-12-09T21:00:00Z", updated_at: "2026-12-09T21:30:00Z", stato: "fatto", tipo: "chat", richiesta: "Giro di perlustrazione: dati riservati", risultato: "SEGRETO del giro", esperto: "AD" },
 ];
+const comeLike = (modello: string) => new RegExp("^" + modello.replace(/[.*+?^${}()|[\]\\]/g, (c) => (c === "*" ? ".*" : "\\" + c)) + "$", "s");
 let memoriaGiu = false;
 const visti: string[] = [];
 let server: http.Server;
@@ -69,15 +70,40 @@ before(async () => {
     let out = righe.slice();
     for (const [k, v] of u.searchParams) {
       if (["select", "limit", "order", "offset"].includes(k)) continue;
+      if (k === "or" && v.startsWith("(") && v.endsWith(")")) {
+        // «oppure»: basta una condizione vera. Solo le forme che le rotte usano: eq., is.null, not.like. Come PostgREST,
+        // un valore con caratteri riservati (, . : ( )) va fra virgolette; uno senza virgolette che li contiene è un errore.
+        const condizioni = v.slice(1, -1).match(/(?:[^,"]|"[^"]*")+/g) ?? [];
+        out = out.filter((r) =>
+          condizioni.some((c) => {
+            const col = c.slice(0, c.indexOf("."));
+            const opGrezzo = c.slice(col.length + 1);
+            const mv = /^((?:not\.)?[a-z]+\.)(.*)$/.exec(opGrezzo);
+            if (!mv) throw new Error(`condizione illeggibile: ${c}`);
+            let valore = mv[2];
+            if (valore.startsWith('"') && valore.endsWith('"')) valore = valore.slice(1, -1);
+            else if (/[,.:()]/.test(valore)) throw new Error(`valore con caratteri riservati senza virgolette: ${c}`);
+            const op = mv[1] + valore;
+            if (op.startsWith("eq.")) return String(r[col]) === op.slice(3);
+            if (op === "is.null") return r[col] == null;
+            if (op.startsWith("not.like.")) return r[col] != null && !comeLike(op.slice(9)).test(String(r[col]));
+            throw new Error(`filtro «oppure» che la memoria finta non conosce: ${c}`);
+          }),
+        );
+        continue;
+      }
       if (v.startsWith("eq.")) out = out.filter((r) => String(r[k]) === v.slice(3));
       else if (v.startsWith("in.(")) {
         const ammessi = v.slice(4, -1).split(",");
         out = out.filter((r) => ammessi.includes(String(r[k])));
       } else if (v.startsWith("like.")) {
-        const re = new RegExp("^" + v.slice(5).replace(/[.*+?^${}()|[\]\\]/g, (c) => (c === "*" ? ".*" : "\\" + c)) + "$", "s");
+        const re = comeLike(v.slice(5));
         out = out.filter((r) => re.test(String(r[k] ?? "")));
       }
     }
+    // Come PostgREST: `limit` taglia la lista.
+    const limite = Number(u.searchParams.get("limit"));
+    if (Number.isFinite(limite) && limite > 0) out = out.slice(0, limite);
     res.setHeader("content-type", "application/json");
     res.end(JSON.stringify(out));
   });
@@ -229,5 +255,34 @@ test("meteo: login, una lettura ogni 30 minuti, un errore ricordato 5 minuti, un
   } finally {
     Date.now = veroNow;
     globalThis.fetch = veroFetch;
+  }
+});
+
+// ── I lavori che il battito conta ───────────────────────────────────────────────────────────────────
+// La pulizia dei compiti appesi (ramo dei senior) chiude in «errore» un compito rimasto aperto oltre l'ora: il senior
+// non ha fatto niente, e nel battito diventava un giorno di lavoro. La domanda alla memoria lo lascia fuori.
+
+test("battito: un compito appeso chiuso dalla pulizia non conta come lavoro; un errore vero e un lavoro fatto sì", async () => {
+  const { leggiLavoriFinitiDal } = await import("@/lib/store");
+  const { INIZIO_MOTIVO_ORFANO } = await import("@/lib/ufficio/battito");
+  const base = { created_at: "2026-12-09T10:00:00Z", updated_at: "2026-12-09T11:30:00Z", tipo: "chat", richiesta: "[ufficio] Compito di Nicola per «seo»" };
+  const nuove = [
+    { ...base, id: "cccccccc-0000-4000-8000-000000000001", stato: "errore", esperto: "seo", risultato: `${INIZIO_MOTIVO_ORFANO} Il compito è rimasto aperto per 61 minuti, oltre la mezz'ora che n8n aspetta.` },
+    { ...base, id: "cccccccc-0000-4000-8000-000000000002", stato: "errore", esperto: "finanza", risultato: "Stripe non risponde: il conto non l'ho potuto leggere." },
+    { ...base, id: "cccccccc-0000-4000-8000-000000000003", stato: "errore", esperto: "tech", risultato: null },
+    { ...base, id: "cccccccc-0000-4000-8000-000000000004", stato: "fatto", esperto: "vendite", risultato: `Fatto. Non è «${INIZIO_MOTIVO_ORFANO}»: è arrivata.` },
+  ];
+  // E quaranta lavori fatti in più: la domanda deve chiedere il tetto che le si dà, non le ultime righe.
+  for (let i = 0; i < 40; i++) nuove.push({ ...base, id: `dddddddd-0000-4000-8000-${String(i).padStart(12, "0")}`, stato: "fatto", esperto: "analista", risultato: "Fatto." });
+  righe.push(...nuove);
+  try {
+    const lette = await leggiLavoriFinitiDal("2026-12-01T00:00:00.000Z", 1000);
+    assert.ok(lette, "la memoria risponde");
+    assert.equal(lette!.filter((r) => r.esperto === "analista").length, 40, "tutti i quaranta lavori dell'analista");
+    const chi = lette!.map((r) => r.esperto).sort();
+    assert.ok(!chi.includes("seo"), `il compito appeso del seo non è lavoro: ${chi.join(", ")}`);
+    for (const nome of ["finanza", "tech", "vendite"]) assert.ok(chi.includes(nome), `${nome} conta: ${chi.join(", ")}`);
+  } finally {
+    righe.splice(righe.length - nuove.length, nuove.length);
   }
 });

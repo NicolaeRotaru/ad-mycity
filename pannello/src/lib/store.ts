@@ -5,6 +5,7 @@
 
 import { comeRitentareScrittura } from "./atto-unico";
 import { CENTRO, negozioPerLaCoda, siPuoRipiegareSenzaNegozio } from "./lavoro-negozio";
+import { domandaLavoriBattito } from "./ufficio/battito";
 
 const URL = process.env.SUPABASE_URL;
 const KEY = process.env.SUPABASE_SERVICE_KEY;
@@ -555,13 +556,7 @@ export async function leggiLavoriOppureNull(limit: number): Promise<Lavoro[] | n
  */
 export async function leggiLavoriFinitiDal(dal: string, limit: number): Promise<Pick<Lavoro, "created_at" | "updated_at" | "stato" | "tipo" | "esperto">[] | null> {
   if (!memoryConnected()) return null;
-  const params = new URLSearchParams({
-    select: "created_at,updated_at,stato,tipo,esperto",
-    stato: "in.(fatto,errore)",
-    updated_at: `gte.${dal}`,
-    order: "updated_at.desc",
-    limit: String(limit),
-  });
+  const params = domandaLavoriBattito(dal, limit);
   try {
     const res = await sbGet(`${URL}/rest/v1/lavori?${params}`, { headers: headers(), cache: "no-store" });
     if (!res.ok) return null;

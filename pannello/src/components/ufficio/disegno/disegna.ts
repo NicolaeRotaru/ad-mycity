@@ -72,7 +72,7 @@ export function disegnaFermo(cv?: any, L?: any, o?: any, cam?: any, dpr?: any): 
     var cw = cnt ? g.measureText(cnt).width + 8 : 0; if (g.measureText(lab).width + cw + 23 > maxW) { var cand = nomiCorti(L, lab); for (var ci = 0; ci < cand.length; ci++) { lab = cand[ci]; if (g.measureText(lab).width + cw + 23 <= maxW) break; } } while (g.measureText(lab).width + cw + 23 > maxW && lab.length > 4) lab = lab.slice(0, -2) + '…';
     var bw = g.measureText(lab).width + cw + 23, bh = fs + 9;
     if (o.compatto) { if (tocca(X, Y, bw, bh)) return; targhe.push([X, Y, bw, bh]); }
-    L._targhe.push([X, Y, bw, bh]); // il segnalino di chi lavora le scansa (strato vivo)
+    L._targhe.push([X, Y, bw, bh, lab]); // il segnalino, i fumetti e la busta le scansano (strato vivo); il nome serve alle prove
     g.fillStyle = 'rgba(28,22,18,0.88)'; rr(g, X, Y, bw, bh, 6); g.fill();
     g.fillStyle = lum; g.beginPath(); g.arc(X + 10, Y + bh / 2, 3.2, 0, 7); g.fill();
     g.fillStyle = '#fff6ea'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(lab, X + 17, Y + bh / 2 + 0.5);
@@ -255,6 +255,9 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
     var posti: any[] = [], sg = (L._segnalini || []).find(function (e?: any) { return e[4] === nm; });
     if (sg) posti.push([Math.round(sg[0] + sg[2] + 5), Math.round(sg[1] + (sg[3] - 21) / 2)], [Math.round(sg[0] - 5 - tw), Math.round(sg[1] + (sg[3] - 21) / 2)]);
     posti.push([Math.round(X - tw / 2), Math.round(Y)], [Math.round(X + rA + 7), Math.round(Yc - 10)], [Math.round(X - rA - 7 - tw), Math.round(Yc - 10)]);
+    // Sotto la persona: nella prima fila, sul telefono, sopra c'è l'etichetta della stanza e ai lati il bordo o i
+    // vicini; prima il fumetto si fermava in cima, sopra l'etichetta (collaudo del 10/12).
+    posti.push([Math.round(X - tw / 2), Math.round(Yc + rA * 0.6 + 6)], [Math.round(X + rA + 7), Math.round(Yc + rA * 0.6 + 6)], [Math.round(X - rA - 7 - tw), Math.round(Yc + rA * 0.6 + 6)]);
     var bx = posti[0][0], by = posti[0][1], trovato = false;
     var accanto = false;
     for (var pi = 0; pi < posti.length && !trovato; pi++) if (!urta(posti[pi][0], posti[pi][1])) { bx = posti[pi][0]; by = posti[pi][1]; trovato = true; accanto = !!sg && pi < 2; }
@@ -279,9 +282,20 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
   if (o.posta && L.n) {
     var PX = cam.ox + (L.n[0] + L.n[2] / 2) * cam.k, PY = cam.oy + (L.n[1] - 0.6) * cam.k - 40, sal = o.fermo ? 0 : Math.sin(t * 3) * 1.5;
     var ex = Math.round(PX - 14), ey = Math.round(PY + sal);
-    // Non copre il nome dell'ufficio («Nicola»): se lo tocca, si sposta alla sua destra (collaudo del 9/12).
-    var tg = L._targhe || [];
-    for (var ti = 0; ti < tg.length; ti++) { var qq = tg[ti]; if (ex - 4 < qq[0] + qq[2] + 2 && ex + 37 > qq[0] && ey - 9 < qq[1] + qq[3] + 2 && ey + 23 > qq[1]) { ex = Math.round(qq[0] + qq[2] + 10); ti = -1; } }
+    // Non copre il nome dell'ufficio («Nicola») né un fumetto, e non esce dalla pianta. Prima scivolava a destra di
+    // etichetta in etichetta e finiva fuori dalla tela su quasi ogni schermo (collaudo del 10/12): adesso prova pochi
+    // posti vicini — dov'è, sopra e sotto il nome che tocca, ai suoi lati — e prende il primo libero. Se la scrivania di
+    // Nicola è fuori dalla vista (pianta trascinata), la busta resta con lei, fuori dalla vista.
+    var chP = g.canvas.height / dpr, ostP = presi.concat(L._targhe || []);
+    var dentroP = function (x?: any, y?: any) { return x - 4 >= 2 && x + 37 <= cw - 2 && y - 9 >= 2 && y + 23 <= chP - 2; };
+    var tocca = function (x?: any, y?: any) { for (var k = 0; k < ostP.length; k++) { var q = ostP[k]; if (x - 4 < q[0] + q[2] + 2 && x + 37 > q[0] && y - 9 < q[1] + (q[3] || 22) + 2 && y + 23 > q[1]) return q; } return null; };
+    if (dentroP(ex, ey)) {
+      var q0: any = tocca(ex, ey);
+      if (q0) {
+        var qh = q0[3] || 22, provePosta = [[ex, Math.round(q0[1] - 25)], [ex, Math.round(q0[1] + qh + 11)], [Math.round(q0[0] - 39), ey], [Math.round(q0[0] + q0[2] + 6), ey], [Math.round(q0[0] - 39), Math.round(q0[1] - 25)], [Math.round(q0[0] + q0[2] + 6), Math.round(q0[1] - 25)]];
+        for (var pp = 0; pp < provePosta.length; pp++) if (dentroP(provePosta[pp][0], provePosta[pp][1]) && !tocca(provePosta[pp][0], provePosta[pp][1])) { ex = provePosta[pp][0]; ey = provePosta[pp][1]; break; }
+      }
+    }
     g.fillStyle = 'rgba(0,0,0,0.3)'; rr(g, ex + 1, ey + 3, 28, 19, 3); g.fill();
     g.fillStyle = '#fbf3e4'; rr(g, ex, ey, 28, 19, 3); g.fill();
     g.strokeStyle = '#b35e44'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(ex + 2, ey + 2); g.lineTo(ex + 14, ey + 11); g.lineTo(ex + 26, ey + 2); g.stroke();

@@ -283,7 +283,7 @@ async function apriUfficio(formato = TELEFONO_UFFICIO, prima = null) {
   await p.waitForTimeout(2000);
   const inviati = [];
   await p.route("**/api/ufficio/compito", (r) => {
-    if (r.request().method() !== "POST") return r.continue();
+    if (r.request().method() !== "POST") return r.fallback();
     inviati.push(r.request().postDataJSON());
     return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, compito: null, richiesta: "[ufficio] prova" }) });
   });
@@ -736,4 +736,67 @@ test("UFFICIO · chi lavora porta un segnalino col nome sopra la testa, solo lui
   assert.equal(await p.locator('[aria-label="La scheda di finanza"]').count(), 1, "toccato il segnalino di «finanza», ma la sua scheda non si è aperta");
   assert.deepEqual(errori, []);
   await p.close();
+});
+
+// ─── LA POSTA E I FUMETTI NON ESCONO E NON COPRONO (collaudo del 10/12/2026) ─────────────────────────────
+// Il secondo collaudo ha trovato due cose che le prove qui sopra non vedevano: la busta delle risposte da leggere,
+// spostandosi a destra di etichetta in etichetta, usciva dalla pianta su quasi ogni schermo; e sul telefono il fumetto
+// di un compito in coda, per un senior della prima fila senza segnalino, copriva il nome della stanza.
+const adesso = () => Date.now();
+const isoFa = (min) => new Date(adesso() - min * 60000).toISOString();
+const compitoFinto = (id, chi, stato, minFa) => ({ id, chi, squadra: false, stato, testo: "Un compito di prova", creato: isoFa(minFa + 5), aggiornato: isoFa(minFa), esito: stato === "fatto" ? "Fatto: provato." : stato === "errore" ? "Invalid bearer token" : null, risposta: null, chat: null });
+const sovrapposti = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + (b[3] ?? 22) && b[1] < a[1] + (a[3] ?? 22);
+
+test("UFFICIO · la busta delle risposte da leggere sta accanto a «Nicola», dentro la pianta, su ogni schermo", async () => {
+  const quattro = ["seo", "tech", "finanza", "vendite"].map((chi, i) => compitoFinto(`eeeeeeee-0000-4000-8000-00000000000${i}`, chi, "fatto", 20 + i));
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }, { width: 1024, height: 768 }]) {
+    const { p, errori } = await apriUfficio({ viewport, reducedMotion: "reduce" }, async (pg) => {
+      // Le risposte risultano da leggere: la prima visita è «vecchia», e nessuna è stata aperta.
+      await pg.addInitScript(() => localStorage.setItem("ufficio.letti.base", "2026-01-01T00:00:00.000Z"));
+      await pg.route("**/api/ufficio/compito", (r) => (r.request().method() === "GET" ? r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ compiti: quattro }) }) : r.fallback()));
+    });
+    await p.waitForTimeout(1500);
+    const m = await p.evaluate(() => {
+      const c = document.querySelector("canvas");
+      const P = c.__pianta || {};
+      return { posta: P.posta, larga: c.getBoundingClientRect().width, alta: c.getBoundingClientRect().height, targhe: P.targhe || [] };
+    });
+    const dove = `${viewport.width}×${viewport.height}`;
+    assert.ok(m.posta, `${dove}: con quattro risposte da leggere la busta non c'è`);
+    const [x, y, w, h] = m.posta;
+    assert.ok(x >= 0 && y >= 0 && x + w <= m.larga && y + h <= m.alta, `${dove}: la busta esce dalla pianta (${[x, y, w, h].map(Math.round)} su ${Math.round(m.larga)}×${Math.round(m.alta)})`);
+    const coperte = m.targhe.filter((t) => sovrapposti(m.posta, t)).map((t) => t[4]);
+    assert.deepEqual(coperte, [], `${dove}: la busta copre il nome di ${coperte.join(", ")}`);
+    const nicola = m.targhe.find((t) => t[4] === "Nicola");
+    assert.ok(nicola, `${dove}: non trovo il nome «Nicola» sulla pianta`);
+    const distanza = Math.hypot(x + w / 2 - (nicola[0] + nicola[2] / 2), y + h / 2 - (nicola[1] + nicola[3] / 2));
+    assert.ok(distanza < 120, `${dove}: la busta è a ${Math.round(distanza)} punti da «Nicola», non sulla sua scrivania`);
+    assert.deepEqual(errori, []);
+    await p.close();
+  }
+});
+
+test("UFFICIO · sul telefono il fumetto di un compito in coda o in errore non copre il nome di una stanza", async () => {
+  for (const viewport of [{ width: 375, height: 812 }, { width: 360, height: 740 }]) {
+    for (const stato of ["in_attesa", "errore"]) {
+      const compiti = ["seo", "marketing"].map((chi, i) => compitoFinto(`ffffffff-0000-4000-8000-00000000000${i}`, chi, stato, 2 + i));
+      const { p, errori } = await apriUfficio({ ...TELEFONO_UFFICIO, viewport }, (pg) =>
+        pg.route("**/api/ufficio/compito", (r) => (r.request().method() === "GET" ? r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ compiti }) }) : r.fallback())),
+      );
+      await p.locator("canvas").scrollIntoViewIfNeeded();
+      await p.waitForTimeout(1500);
+      const m = await p.evaluate(() => {
+        const P = document.querySelector("canvas").__pianta || {};
+        return { fumetti: P.fumetti || [], targhe: P.targhe || [] };
+      });
+      const dove = `${viewport.width}×${viewport.height}, ${stato}`;
+      assert.deepEqual(m.fumetti.map((f) => f[4]).sort(), ["marketing", "seo"], `${dove}: i fumetti dei due compiti non ci sono`);
+      for (const f of m.fumetti) {
+        const coperte = m.targhe.filter((t) => sovrapposti(f, t)).map((t) => t[4]);
+        assert.deepEqual(coperte, [], `${dove}: il fumetto di ${f[4]} copre il nome di ${coperte.join(", ")}`);
+      }
+      assert.deepEqual(errori, []);
+      await p.close();
+    }
+  }
 });

@@ -31,3 +31,30 @@ export async function leggiCompitiConImpronta<T>(chiedi: (etag: string | null) =
     return { cambiata: true, lista: null, etag: null };
   }
 }
+
+export type LetturaLista<T> = { cambiata: false } | { cambiata: true; lista: T[] | null };
+
+/**
+ * Il lettore della lista con la sua impronta e il numero di lettura (collaudo del 10/12). Tiene insieme le due cose che
+ * stavano dentro la pagina senza prova: ① a ogni risposta l'impronta prende il valore che `leggiCompitiConImpronta` dà;
+ * ② due letture sovrapposte (il giro di 60 secondi e quello di 13 che coincidono) non si pestano: se la più vecchia
+ * torna dopo che una più nuova è partita, si scarta, perché rimetterebbe l'impronta vecchia su una lista non letta.
+ * `leggi()` dà null quando la lettura è stata superata: la pagina non fa niente.
+ */
+export function lettoreCompiti<T>(chiedi: (etag: string | null) => Promise<Response>) {
+  let etag: string | null = null;
+  let numero = 0;
+  return {
+    async leggi(): Promise<LetturaLista<T> | null> {
+      const n = ++numero;
+      const letta = await leggiCompitiConImpronta<T>(chiedi, etag);
+      if (n !== numero) return null;
+      etag = letta.etag;
+      return letta.cambiata ? { cambiata: true, lista: letta.lista } : { cambiata: false };
+    },
+    /** L'impronta che la prossima lettura manderà. */
+    get impronta(): string | null {
+      return etag;
+    },
+  };
+}

@@ -41,7 +41,7 @@ import Microfono from "./Microfono";
 import { useMeteo, VeloMeteo } from "./Meteo";
 import MarkdownPigro from "@/components/MarkdownPigro";
 import { anteprima, appenaArrivate, daSegnareLetta, durata, esitoDi, haRisposta, nonLette } from "@/lib/ufficio/risposta";
-import { leggiCompitiConImpronta } from "@/lib/ufficio/leggi-compiti";
+import { lettoreCompiti } from "@/lib/ufficio/leggi-compiti";
 import { statiAlGiorno } from "@/lib/ufficio/battito";
 import { chiAlPosto, COL, contaStanza, DOVE_POSTO, impostaDati, inAttesa, luce, MACCHINA, MACCHINA_TESTO, NOME_ST, oraPiacenza, statoDi, statoMacchina } from "./disegno/base";
 
@@ -176,18 +176,18 @@ export default function Ufficio() {
   }, []);
 
   // I compiti con la loro impronta (ETag): rileggerli ogni 13 secondi costa una risposta vuota se niente è cambiato.
-  const etagCompiti = useRef<string | null>(null);
+  // L'impronta e l'ordine delle letture li tiene il lettore (lib/ufficio/leggi-compiti, con la sua prova).
+  const [lettoreLista] = useState(() =>
+    lettoreCompiti<CompitoUfficio>((e) => fetch("/api/ufficio/compito", { cache: "no-store", headers: e ? { "If-None-Match": e } : undefined })),
+  );
   const compitiPrima = useRef<CompitoUfficio[] | null>(null);
   /** Cosa fare quando arriva una risposta: lo aggiorna ogni disegno della pagina (ha bisogno della pianta e degli avvisi). */
   const annunciaRef = useRef<(arrivati: CompitoUfficio[]) => void>(() => {});
   const caricaCompiti = useCallback(async () => {
-    // L'impronta vale solo insieme alla lista che descrive: dopo un intoppo di rete si scorda (lib/ufficio/leggi-compiti).
-    const letta = await leggiCompitiConImpronta<CompitoUfficio>(
-      (e) => fetch("/api/ufficio/compito", { cache: "no-store", headers: e ? { "If-None-Match": e } : undefined }),
-      etagCompiti.current,
-    );
-    etagCompiti.current = letta.etag;
-    if (!letta.cambiata) return;
+    // L'impronta vale solo insieme alla lista che descrive: dopo un intoppo di rete si scorda. Una lettura superata da
+    // una più nuova torna null e non tocca niente.
+    const letta = await lettoreLista.leggi();
+    if (!letta || !letta.cambiata) return;
     const lista = letta.lista;
     setCompiti(lista);
     if (lista) {
@@ -195,7 +195,7 @@ export default function Ufficio() {
       compitiPrima.current = lista;
       if (arrivati.length) annunciaRef.current(arrivati);
     }
-  }, []);
+  }, [lettoreLista]);
 
   useEffect(() => {
     carica();
@@ -434,7 +434,10 @@ export default function Ufficio() {
   // Letta quando la risposta c'è ed è aperta nel lettore: anche se arriva mentre il lettore è già aperto su quel compito.
   useEffect(() => {
     const id = daSegnareLetta(lettore, compiti, letti);
-    if (id) segnaLette([id]);
+    if (!id) return;
+    segnaLette([id]);
+    // Letta col lettore aperto: il biglietto «ti ha risposto» non ricompare alla chiusura (collaudo del 10/12).
+    setBiglietto((b) => (b && b.id === id ? null : b));
   }, [lettore, compiti, letti]);
 
   // Il numero delle risposte nuove nel titolo della scheda del browser: si vede anche da un'altra scheda.

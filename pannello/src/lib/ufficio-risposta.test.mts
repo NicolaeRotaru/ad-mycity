@@ -54,6 +54,27 @@ test("«Tocca a te» solo quando chiede davvero qualcosa", () => {
     assert.equal(chiedeQualcosa(f), false, f);
   // e le richieste vere che cominciano come un «no» restano richieste
   for (const f of ["nota: serve la tua firma.", "nominare il commercialista entro venerdì.", "nessuno l'ha ancora firmato: firmalo tu."]) assert.equal(chiedeQualcosa(f), true, f);
+  // il collaudo del 10/12: guardare solo l'inizio nascondeva queste sei richieste, che cominciano come un «niente»
+  for (const f of [
+    "non devi fare altro che firmare la bozza",
+    "non c'è fretta, ma entro venerdì firma",
+    "oggi niente, domani firma il contratto",
+    "non ti chiedo soldi: solo un «sì»",
+    "non ho bisogno di altro che della tua firma",
+    "zero dubbi: firma tu",
+  ])
+    assert.equal(chiedeQualcosa(f), true, f);
+  // e queste restano «niente»: una spiegazione dopo il niente non è una richiesta
+  for (const f of ["niente di urgente. Se vuoi, più avanti ne parliamo.", "niente, era un saluto.", "Per ora niente: ti scrivo io quando serve.", "Nessuna firma."])
+    assert.equal(chiedeQualcosa(f), false, f);
+});
+
+test("«**Tocca a te:**» da solo sulla riga, col testo dopo una riga vuota, resta una richiesta", () => {
+  for (const testo of ["Il punto adesso\n\n**Tocca a te:**\n\nfirma la bozza.", "Il punto adesso\n\n- **Tocca a te:**\n\n  - firma la bozza", "**Tocca a te**:\nfirma la bozza."]) {
+    const p = leggiPunto(testo);
+    assert.ok(p.toccaATe && /firma la bozza/.test(p.toccaATe), `${JSON.stringify(testo)} → ${JSON.stringify(p.toccaATe)}`);
+    assert.equal(esitoDi({ stato: "fatto", risposta: testo }).parola, "Tocca a te", JSON.stringify(testo));
+  }
 });
 
 test("l'anteprima è la frase che conta, non l'intestazione", () => {

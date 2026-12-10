@@ -42,7 +42,33 @@ export function ultimiGiorni(adesso: number, n = GIORNI_BATTITO): string[] {
 }
 
 /** Quante righe della coda al massimo per il battito. Se la lettura ne porta tante quante il tetto, è tagliata. */
-export const TETTO_LAVORI_BATTITO = 2000;
+// Mille, non duemila: Supabase taglia da solo ogni lettura a 1000 righe («Max rows» di serie) e non lo dice. Con un tetto
+// di 2000 la lettura tagliata arrivava a 1000 righe, sotto il tetto, e i giorni più vecchi risultavano «letti e vuoti»
+// (collaudo del 10/12). Così una lettura piena vale «non letti». Oggi i lavori dei 60 giorni sono circa 240.
+export const TETTO_LAVORI_BATTITO = 1000;
+
+/**
+ * Le parole esatte con cui comincia il motivo di una riga chiusa in «errore» dal giro degli orfani (ramo dei senior,
+ * `turno.ts`, `motivoOrfano`). Una riga così non è lavoro: il compito è rimasto appeso, il senior non ha fatto niente.
+ * Copia della costante dei senior, accordata con loro il 10/12 alle 00:45: quando i due rami sono in main si importa la loro.
+ */
+export const INIZIO_MOTIVO_ORFANO = "Chiuso dal giro degli orfani.";
+
+/**
+ * La domanda alla coda per il battito: i lavori finiti da `dal` in poi, senza i compiti appesi chiusi dalla pulizia.
+ * Il filtro sta nella domanda e non dopo: così il testo delle risposte non viaggia (fino a 1000 righe ogni 5 minuti).
+ */
+export function domandaLavoriBattito(dal: string, limite: number): URLSearchParams {
+  return new URLSearchParams({
+    select: "created_at,updated_at,stato,tipo,esperto",
+    stato: "in.(fatto,errore)",
+    updated_at: `gte.${dal}`,
+    // Fra virgolette: il punto della frase è un carattere riservato nei filtri di PostgREST.
+    or: `(stato.eq.fatto,risultato.is.null,risultato.not.like."${INIZIO_MOTIVO_ORFANO}*")`,
+    order: "updated_at.desc",
+    limit: String(limite),
+  });
+}
 
 /**
  * I lavori della coda per il battito: TUTTI quelli finiti dei 60 giorni, non le ultime righe. Prima il battito

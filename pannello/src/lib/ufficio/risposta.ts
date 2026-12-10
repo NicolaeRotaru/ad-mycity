@@ -27,7 +27,9 @@ const ETICHETTE: [RegExp, Chiave][] = [
   [/^quando vuoi$/i, "quandoVuoi"],
 ];
 // «- **Fatto**: …», «Fatto. …», «## Tocca a te», «TOCCA A TE: …»
-const RIGA_ETICHETTA = /^(?:[-*•>]\s*)?(?:#{1,6}\s*)?(?:\*\*|__)?\s*(in breve|fatto|in corso|tocca a te|quando vuoi)\s*(?:\*\*|__)?\s*(?:[:.—–-]\s*|$)(.*)$/i;
+// «**Tocca a te:**» chiude il grassetto DOPO i due punti: senza il secondo `(?:\*\*|__)?` il «**» finiva nel testo del
+// blocco, la riga vuota dopo lo chiudeva vuoto, e la richiesta diventava «Fatto» (collaudo del 10/12).
+const RIGA_ETICHETTA = /^(?:[-*•>]\s*)?(?:#{1,6}\s*)?(?:\*\*|__)?\s*(in breve|fatto|in corso|tocca a te|quando vuoi)\s*(?:\*\*|__)?\s*(?:[:.—–-]\s*(?:\*\*|__)?\s*|$)(.*)$/i;
 const MAX_BLOCCO = 700;
 
 function pulisci(s: string): string {
@@ -59,7 +61,7 @@ export function leggiPunto(testo: string | null | undefined): Punto {
     if (chiave) {
       chiudi();
       aperto = chiave;
-      if (m![2]) pezzi.push(m![2]);
+      if (pulisci(m![2] ?? "")) pezzi.push(m![2]);
       continue;
     }
     if (!aperto) continue;
@@ -79,14 +81,23 @@ export function leggiPunto(testo: string | null | undefined): Punto {
 }
 
 /** «Tocca a te: niente.» non è una decisione per Nicola. */
-// «niente», «per ora nulla», «zero», «non devi fare niente», «non c'è niente da firmare», «—». Il confine della parola
-// è scritto a mano con /u: `\b` non scatta dopo una lettera accentata, e «non c'è» non veniva mai riconosciuto
-// (collaudo del 9/12). «nota: serve la tua firma» resta una richiesta: «no» deve essere una parola intera.
+// «niente», «per ora nulla», «zero.», «niente di urgente. Se vuoi…», «non c'è niente da firmare», «—». La parola del
+// «niente» deve chiudere la frase (punto, virgola, due punti, fine) o reggere solo un complemento come «di urgente»:
+// «non devi fare altro che firmare» e «zero dubbi: firma tu» chiedono qualcosa (collaudo del 10/12: la prima versione
+// guardava solo l'inizio e ne nascondeva sei). Il confine della parola è scritto a mano con /u: `\b` non scatta dopo
+// una lettera accentata. Nel dubbio vince «chiede qualcosa»: una richiesta nascosta costa più di una vista per niente.
 const NIENTE_PER_TE =
-  /^(?:(?:per ora|per adesso|per il momento|al momento|adesso|oggi|ancora)[,\s]+)?(?:niente|nulla|nessuna?|no|zero|n\/a|non (?:ti )?serve|non c['’]è|non devi|non ti chiedo|non ho bisogno)(?=$|[^\p{L}])|^[—–-]+\.?$/iu;
+  /^(?:(?:per ora|per adesso|per il momento|al momento|adesso|oggi|ancora)[,:]?\s+)?(?:niente|nulla|nessuna|no|zero|n\/a|non (?:ti )?serve(?: (?:altro|niente|nulla))?|non c['’]è (?:niente|nulla)|non devi fare (?:niente|nulla)|non ti chiedo (?:niente|nulla)|non ho bisogno di (?:niente|nulla))(?:\s+(?:decisione|azione|richiesta|firma|domanda|scelta|di urgente|da fare|da firmare|da decidere|per te|per ora|per adesso|da parte tua|di nuovo))*\s*(?:[.,;:!…—–»"”)]|$)/iu;
+// Dopo il «niente», un verbo di richiesta riapre la domanda: «oggi niente, domani firma il contratto».
+const VERBO_RICHIESTA =
+  /(?:^|[^\p{L}])(?:firm\p{L}*|approv\p{L}*|scegli\p{L}*|rispond\p{L}*|scrivi(?:mi|lo|la)?|decid\p{L}*|unisc\p{L}*|guard\p{L}*|mand\p{L}*|conferm\p{L}*|chiam\p{L}*|paga(?:lo|la)?|dimmi|dammi|controll\p{L}*|apri|clicca|incolla|metti|fammi sapere)(?=$|[^\p{L}])/iu;
 export function chiedeQualcosa(toccaATe: string | null): boolean {
   if (!toccaATe) return false;
-  return !NIENTE_PER_TE.test(toccaATe.replace(/^[«"“(]/, "").trim());
+  const t = toccaATe.replace(/^[«"“(]/, "").trim();
+  if (/^[—–-]+\.?$/.test(t)) return false;
+  const m = NIENTE_PER_TE.exec(t);
+  if (!m) return true;
+  return VERBO_RICHIESTA.test(t.slice(m[0].length));
 }
 
 export type EsitoParola = { parola: string; colore: string; tono: "attesa" | "lavoro" | "fatto" | "tocca" | "errore" | "spento" };

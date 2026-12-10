@@ -8,7 +8,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { leggiCompitiConImpronta } from "./ufficio/leggi-compiti.ts";
+import { leggiCompitiConImpronta, lettoreCompiti } from "./ufficio/leggi-compiti.ts";
 
 /** Una rotta finta che fa come quella vera: 304 se l'impronta mandata è quella dei compiti di adesso. */
 function rotta(compiti: unknown[], impronta: string) {
@@ -44,4 +44,56 @@ test("304 e login scaduto lasciano la lista com'era, con la sua impronta", async
   const vera = rotta([{ id: "a" }], '"v1"');
   assert.deepEqual(await leggiCompitiConImpronta(vera, '"v1"'), { cambiata: false, etag: '"v1"' });
   assert.deepEqual(await leggiCompitiConImpronta(async () => new Response(null, { status: 401 }), '"v1"'), { cambiata: false, etag: '"v1"' });
+});
+
+// ── Il lettore che usa la pagina (collaudo del 10/12: la colla dentro Ufficio.tsx non aveva prova) ─────────────────
+
+test("il lettore della pagina: lista, 304, rete giù, pagina d'errore, lista di nuovo — l'impronta segue la lista", async () => {
+  const mandate: (string | null)[] = [];
+  const risposte: (() => Promise<Response>)[] = [
+    async () => new Response(JSON.stringify({ compiti: [{ id: "a" }] }), { status: 200, headers: { ETag: '"v1"' } }),
+    async () => new Response(null, { status: 304 }),
+    async () => {
+      throw new TypeError("Failed to fetch");
+    },
+    async () => new Response("<html>504</html>", { status: 504, headers: { "content-type": "text/html" } }),
+    async () => new Response(JSON.stringify({ compiti: [{ id: "a" }, { id: "b" }] }), { status: 200, headers: { ETag: '"v2"' } }),
+  ];
+  const l = lettoreCompiti<{ id: string }>(async (e) => {
+    mandate.push(e);
+    return risposte.shift()!();
+  });
+  assert.deepEqual(await l.leggi(), { cambiata: true, lista: [{ id: "a" }] });
+  assert.deepEqual(await l.leggi(), { cambiata: false });
+  assert.deepEqual(await l.leggi(), { cambiata: true, lista: null });
+  assert.deepEqual(await l.leggi(), { cambiata: true, lista: null });
+  assert.deepEqual(await l.leggi(), { cambiata: true, lista: [{ id: "a" }, { id: "b" }] });
+  assert.deepEqual(mandate, [null, '"v1"', '"v1"', null, null], "dopo l'intoppo non si manda più l'impronta vecchia");
+  assert.equal(l.impronta, '"v2"');
+});
+
+test("due letture sovrapposte: la vecchia che torna dopo con 304 non rimette l'impronta su una lista non letta", async () => {
+  let sbloccaVecchia: (r: Response) => void = () => {};
+  const mandate: (string | null)[] = [];
+  const coda: (() => Promise<Response>)[] = [
+    async () => new Response(JSON.stringify({ compiti: [{ id: "a" }] }), { status: 200, headers: { ETag: '"v1"' } }),
+    () => new Promise<Response>((r) => (sbloccaVecchia = r)), // il giro dei 60 secondi: lento
+    async () => {
+      throw new TypeError("Failed to fetch"); // il giro dei 13 secondi, partito dopo: cade subito
+    },
+    async () => new Response(JSON.stringify({ compiti: [{ id: "a" }] }), { status: 200, headers: { ETag: '"v1"' } }),
+  ];
+  const l = lettoreCompiti<{ id: string }>(async (e) => {
+    mandate.push(e);
+    return coda.shift()!();
+  });
+  await l.leggi();
+  const vecchia = l.leggi();
+  const nuova = await l.leggi();
+  assert.deepEqual(nuova, { cambiata: true, lista: null });
+  sbloccaVecchia(new Response(null, { status: 304 }));
+  assert.equal(await vecchia, null, "la lettura superata non tocca niente");
+  assert.equal(l.impronta, null, "l'impronta resta scordata");
+  assert.deepEqual(await l.leggi(), { cambiata: true, lista: [{ id: "a" }] });
+  assert.deepEqual(mandate, [null, '"v1"', '"v1"', null]);
 });
