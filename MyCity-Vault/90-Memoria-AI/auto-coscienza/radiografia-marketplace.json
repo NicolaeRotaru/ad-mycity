@@ -118154,7 +118154,7 @@
     }
   ],
   "sync_scan": {
-    "aggiornato": "2026-12-10 01:13",
+    "aggiornato": "2026-12-10 01:36",
     "letto": true,
     "motivo": null,
     "forma": "elenco",
@@ -118167,8 +118167,8 @@
       "minore": 675,
       "altre": 0
     },
-    "dichiarati_dal_referto": 4197,
-    "divergenza_dal_dichiarato": 16,
+    "dichiarati_dal_referto": 4213,
+    "divergenza_dal_dichiarato": 0,
     "data_scan": "2026-12-04",
     "nota": "Per trovare difetti NUOVI serve un nuovo audit marketplace; i fix sul codice non riaprono da soli la lista. Gli aperti qui sono quelli del referto in archivio, aggiornati dai lotti di riparazione."
   }
