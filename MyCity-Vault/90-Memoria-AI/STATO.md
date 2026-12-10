@@ -1,8 +1,12 @@
 ---
 tipo: stato
-aggiornato: 2026-12-09 03:15
+aggiornato: 2026-12-10 03:33
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🔧 **2026-12-10 03:33 — Stanotte sono entrate quattordici modifiche fra memoria, Pannello, sito e n8n: tre aspettano un tuo sì per accendersi.**
+>
+> Nella chat dell'Ufficio adesso puoi fermare un messaggio già mandato. I compiti rimasti senza risposta si chiudono da soli. Le caselle dei lavori trovati spiegano cosa cambia. Il flusso 28 di n8n è stato ricaricato alle 02:46 con le regole nuove. Il sito ha il giro delle richieste dei negozi, e la modifica al database che serviva è stata applicata all'01:21. Tre cose restano spente fino al tuo sì. Sono il turno dei senior del lunedì, il controllo delle schede (card #337) e il flusso 25, che usa ancora i numeri di prova.
 
 > 🚨 **2026-12-09 03:15 — Cinque ordini di Pane Quotidiano fermi da 8 a 26 giorni: l'avviso su Telegram è pronto e aspetta la tua firma.**
 >
