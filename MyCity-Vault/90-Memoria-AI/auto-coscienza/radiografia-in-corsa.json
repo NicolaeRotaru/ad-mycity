@@ -1,48 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 01:23",
+  "aggiornato": "2026-12-10 02:13",
   "scansioni": [
-    {
-      "quando": "2026-10-31 01:20",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 5,
-      "schede": [
-        "La prova del carrello alle 23 a volte cade sotto carico",
-        "La bozza della cassa riceve gli orari dei negozi vuoti: il filo con la regola unica non lavora",
-        "Dopo l'ultimo ritiro la riga mescola tu e lei e dice «può partire subito» quando il negozio è chiuso",
-        "Il giro notturno legge al massimo 100 ordini in NEW, senza ordinarli: con più di 100 ordini vivi, uno scaduto può aspettare",
-        "Col telefono del negozio un po' indietro, un ordine non più ritirabile legge «entro le 12:46» invece di «ritiro non più possibile»"
-      ],
-      "nota": "",
-      "file": {
-        "app/checkout/page.tsx": "9274d7791918"
-      }
-    },
-    {
-      "quando": "2026-10-31 01:20",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "Sabato sera, quando la veloce cade, l'avviso dice «ho messo Domani · 9:00–12:00» ma per la domenica il negozio è chiuso",
-        "Il selettore non si ridisegna col passare del tempo: aperto alle 16:55 mostra ancora «15:00–18:00» alle 17:05",
-        "Orari passati alla cassa e 409 della rotta contanti: le prove cercano parole nel sorgente, non fanno girare pagina e rotta",
-        "La tessera «Oggi» dice «Negozio chiuso» mentre il forno è ancora aperto"
-      ],
-      "nota": "",
-      "file": {
-        "app/seller/orders/[id]/page.tsx": "80fb118cd947",
-        "app/seller/orders/page.tsx": "8247187bf250",
-        "components/checkout/DeliverySlotPicker.tsx": "dff7d28691e2"
-      }
-    },
     {
       "quando": "2026-10-31 01:45",
       "casa": "macchina",
@@ -7651,6 +7610,40 @@
       "nota": "",
       "file": {
         "migrations/999zt_il_sito_dal_pulsante_del_negozio.sql": "c10b38b050b7"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:13",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/seller/servizi/[servizio]/page.tsx": "ad91ced8d973",
+        "components/seller/GeneraIlSito.tsx": "6e0ea363f587"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:13",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/agenti/n8n.ts": "792162670db9",
+        "lib/agenzia/bozze-in-attesa.ts": "d04c7d18850e",
+        "lib/agenzia/sito-dal-pulsante-pagina.ts": "2a9ff2ec66fa",
+        "lib/agenzia/sito-dal-pulsante.ts": "f1b06aad0b0f",
+        "lib/agenzia/sito-finito/leggi.ts": "c5561a13bb49",
+        "lib/database.types.ts": "435ee340ff46"
       }
     }
   ]

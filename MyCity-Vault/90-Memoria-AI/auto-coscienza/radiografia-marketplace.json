@@ -375,12 +375,12 @@
   "fonti_non_lette": [],
   "sintesi": "Il problema più grave trovato oggi era una chiave del database leggibile da chiunque, e Nicola l'ha già spenta. Dei difetti nuovi nessuno è bloccante, ma il rimborso di un ordine in contanti va ancora fatto a mano, fuori dal sito.",
   "meta": {
-    "findings": 4172,
+    "findings": 4173,
     "bloccanti": 37,
-    "gravi": 773,
+    "gravi": 774,
     "minori": 3362,
     "agenti": null,
-    "aggiornato": "2026-12-09 16:46"
+    "aggiornato": "2026-12-10 02:16"
   },
   "confronto_precedente": {
     "data": "2026-12-03",
@@ -117539,6 +117539,24 @@
       "stato": "aperto",
       "trovato_il": "2026-12-09 07:00",
       "trovato_da": "revisione e collaudo indipendente delle pagine (lente frontend-ux, agenti ux-designer), sessione AD del 9/12 notte"
+    },
+    {
+      "dimensione": "api-backend",
+      "reparto": "API e backend",
+      "severita": "grave",
+      "titolo": "Negli ordini dei servizi, se n8n risponde lento il sito, l’analisi o il piano già chiesti all’AD si perdono e vengono rifatti (aperto)",
+      "file": "lib/agenzia/pezzi-dell-ordine.ts · lib/agenzia/ordine-sdg.ts",
+      "descrizione": "Quando la chiamata a n8n supera gli 8 secondi, avviaLavoro risponde ok:false. n8n però la richiesta l’ha ricevuta, quindi l’AD parte lo stesso. Il pezzo dell’ordine torna «da_collegare» e il numero del lavoro viene cancellato (pezzi-dell-ordine.ts:124-131, ordine-sdg.ts:320-327). Il risultato dell’AD non viene più letto, e il giro dopo chiede lo stesso lavoro una seconda volta. Si spreca una corsa sul tetto di 40 al giorno dell’AD, e il cliente, che ha pagato, aspetta di più. È lo stesso difetto trovato e riparato il 10/12 sul pulsante «Genera il mio sito». Da quella riparazione avviaLavoro restituisce forseArrivato:true sui guasti in cui la richiesta può essere arrivata.",
+      "impatto": "Su un ordine pagato il sito, l’analisi o il piano arrivano in ritardo e costano due corse dell’AD invece di una.",
+      "fix": "Se partito.forseArrivato è true, tenere il numero del lavoro e lo stato «in_corso», e lasciare che sia leggiLavoro a dire com’è andata; non riportare il pezzo a «da_collegare». La prova va scritta come tests/unit/agenzia/il-sito-dal-pulsante-dal-vero.test.ts: un server vero su 127.0.0.1 che risponde dopo 9 secondi, e il pezzo deve restare in_corso con lo stesso numero di lavoro.",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova automatica va scritta insieme alla riparazione: oggi non esiste."
+      },
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-10 02:16",
+      "trovato_da": "collaudo indipendente del pulsante «Genera il mio sito» (lente tecnica, agente tech), sessione AD del 9-10/12 notte"
     }
   ],
   "sync_scan": {
