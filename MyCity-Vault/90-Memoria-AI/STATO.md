@@ -1,8 +1,12 @@
 ---
 tipo: stato
-aggiornato: 2026-12-09 03:15
+aggiornato: 2026-12-10 03:34
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🧾 **2026-12-10 03:34 — Le richieste dei negozi sono tutte unite: il negozio scrive all'AD, tu approvi in «Da approvare», il lavoro va da solo in vetrina.**
+>
+> Alle 03:20 sono entrate le ultime due modifiche. Quella del sito porta i cinque controlli nuovi delle schede, quella della macchina il giro dell'AD. La tabella delle richieste è nel database vero dalle 01:21. Prima di arrivare a te, ogni scheda passa da un controllo gratuito. Per esempio chiede al negozio se nel prezzo manca una virgola, o se manca un allergene evidente. Ti resta solo da dire a che ore gira l'AD: proposte le 12:37 e le 18:37.
 
 > 🚨 **2026-12-09 03:15 — Cinque ordini di Pane Quotidiano fermi da 8 a 26 giorni: l'avviso su Telegram è pronto e aspetta la tua firma.**
 >
