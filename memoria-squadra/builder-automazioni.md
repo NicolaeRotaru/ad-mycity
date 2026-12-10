@@ -8,6 +8,7 @@ reparto: builder-automazioni
 > Formato: AAAA-MM-GG · contesto · cosa ha funzionato o no · numero · lezione · #tag
 
 ## Esiti
+- 2026-12-10 01:09 · Coda delle azioni portata a 500.000 caratteri su richiesta di Nicola, solo per AZIONI-IN-ATTESA; altri file a 200.000 · V5 C5 A5 K4 I3 M4 E5 (media 4.43) · atteso la coda si legge intera fino a 500.000 e le sessioni tornano ad accodare → reale prova nuova rossa→verde, 248/248 prove vicine verdi; da vedere se le sessioni riprendono ad accodare · #coda #tetto
 - 2026-12-08 19:30 · Smistamento chat ufficio e consulto tra colleghi · V4 C4 A4 K4 I3 M4 E4 (media 3.86) · atteso domande sull'ufficio all'AD, nome stanza non conta, consulto con tetto 2 → reale 73 prove verdi, 2 rosse togliendo la regola, tsc pulito; non provato sul Pannello vero · #ufficio #smistamento
 - 2026-12-08 18:19 · Ufficio: chat multiple come Claude, con memoria degli ultimi scambi, 8/12/2026 · V4 C5 A4 K4 I2 M3 E4 (media 3.71) · atteso più chat separate, e in ognuna «approfondisci il punto 2» si capisce → reale codice pronto con 68 prove verdi; da provare dal vivo dopo l'unione · #ufficio #chat
 - 2026-12-08 16:14 · Ufficio: compiti e chat verso l'AD sul piano Max passando da n8n (flusso 28), 8/12/2026 · V4 C5 A4 K4 I2 M3 E4 (media 3.71) · atteso le richieste dalla chat partono verso n8n e la risposta torna nell'ufficio → reale codice pronto, 64 prove verdi, segreto su Vercel; non provato dal vivo perché il flusso 28 non è ancora caricato su n8n · #ufficio #n8n #piano-max

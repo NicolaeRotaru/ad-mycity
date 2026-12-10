@@ -675,7 +675,7 @@ export function verdetto({
     // testo resti fuori lo dice `cervello/campo-visivo-memoria.mjs` a ogni lotto (AR-807).
     if (t.troncato) {
       incerte.push(
-        `⚪ ${t.file} supera i ${TETTO_TESTO} caratteri: ho potuto leggerne solo la prima parte.` +
+        `⚪ ${t.file} supera i ${tettoDi(t.file)} caratteri: ho potuto leggerne solo la prima parte.` +
           `\n   → Su un testo tagliato le due versioni coprono porzioni diverse, quindi un «hai peggiorato di ${t.nuovi}»` +
           ` sarebbe un'accusa che non ho misurato: non la faccio.` +
           `\n   → La cura vera è accorciare il file (archiviare le carte chiuse), non riscrivere righe a caso.` +
@@ -1119,8 +1119,21 @@ function testoDiBase(percorso, da = null) {
 // somma a ogni lotto sotto un tetto che scende e non risale (AR-807).
 export const TETTO_TESTO = 200_000;
 
+// 10/12/2026 — LA CODA HA UN CAMPO SUO, 500.000 CARATTERI, PER FIRMA DI NICOLA. Testuale: «aumenta lo
+// spazio della coda a 500.000». La coda era a 198.801 caratteri su 200.000: le sessioni smettevano di
+// accodare e le azioni finivano sparse nelle consegne, dove il Pannello non le mostra. La storia qui
+// sopra resta vera per tutti gli altri file, che restano a 200.000: si allarga solo la coda, e solo
+// il campo visivo — chi la legge la legge tutta fino a 500.000, quindi il ⚪ non nasconde niente.
+// La cura del file resta la stessa: le carte chiuse vanno in archivio (housekeeping-azioni.mjs).
+export const TETTO_CODA = 500_000;
+
+/** Il campo visivo di un file: la coda di Nicola ha il suo, tutti gli altri quello comune. */
+export function tettoDi(file) {
+  return String(file || "").split("/").pop() === "AZIONI-IN-ATTESA.md" ? TETTO_CODA : TETTO_TESTO;
+}
+
 /** Taglia al tetto. `null` resta `null`: «il file non c'è» non diventa «il file è vuoto». */
-const alTetto = (t) => (typeof t === "string" ? t.slice(0, TETTO_TESTO) : t);
+const alTetto = (t, tetto = TETTO_TESTO) => (typeof t === "string" ? t.slice(0, tetto) : t);
 
 /**
  * ⚠️ IL TETTO SI APPLICA A TUTTI E TRE, e la ragione è un rosso che nessuno poteva far diventare verde.
@@ -1145,17 +1158,18 @@ const alTetto = (t) => (typeof t === "string" ? t.slice(0, TETTO_TESTO) : t);
  * Qui stava dentro il guardiano.
  */
 export function testoDaMisurare(file, { ora, pubblicato, prima }) {
-  const contenuto = alTetto(ora());
-  const suMain = alTetto(pubblicato());
+  const tetto = tettoDi(file);
+  const contenuto = alTetto(ora(), tetto);
+  const suMain = alTetto(pubblicato(), tetto);
   if (contenuto === suMain) return null;
   return {
     file,
     contenuto,
-    contenutoPrima: alTetto(prima()),
+    contenutoPrima: alTetto(prima(), tetto),
     contenutoSuMain: suMain,
     // Il taglio non si nasconde: chi scrive il verdetto lo dice, perché di quel testo una parte non
     // l'ho guardata e un giudizio su una parte non è un giudizio sul tutto.
-    troncato: typeof contenuto === "string" && contenuto.length >= TETTO_TESTO,
+    troncato: typeof contenuto === "string" && contenuto.length >= tetto,
   };
 }
 

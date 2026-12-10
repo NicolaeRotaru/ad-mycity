@@ -48,7 +48,7 @@ import { AD_ROOT } from "./git-github.mjs";
 // Il campo visivo si CHIEDE a chi taglia, non si riscrive qui. Due dichiarazioni dello stesso numero
 // sono due numeri che si allontanano: è già successo in questa casa, e il commento che sta accanto a
 // `TETTO_TESTO` lo racconta.
-import { TETTO_TESTO } from "./cancello-stop.mjs";
+import { TETTO_TESTO, tettoDi } from "./cancello-stop.mjs";
 
 const JSON_MODE = process.argv.includes("--json");
 const ZERO_MODE = process.argv.includes("--zero");
@@ -89,7 +89,9 @@ export function testiVivi(dir, { elenca = readdirSync, tipo = statSync } = {}) {
  * @param misure [{nome, caratteri}]
  * @returns {{fuoriCampo: number, sopra: [], esenti: []}}
  */
-export function puntoCieco(misure = [], { campo = TETTO_TESTO, esenti = ESENTI } = {}) {
+// `campo` assente = il campo di ciascun file, come lo legge il cancello: la coda di Nicola ne ha uno suo
+// (TETTO_CODA, firma del 10/12). Un campo passato da fuori vale per tutti i file, come prima.
+export function puntoCieco(misure = [], { campo = null, esenti = ESENTI } = {}) {
   const sopra = [];
   const esentati = [];
   let fuoriCampo = 0;
@@ -97,7 +99,7 @@ export function puntoCieco(misure = [], { campo = TETTO_TESTO, esenti = ESENTI }
     const nome = String(m?.nome || "");
     const caratteri = Number(m?.caratteri);
     if (!Number.isFinite(caratteri)) continue;
-    const eccesso = Math.max(0, caratteri - campo);
+    const eccesso = Math.max(0, caratteri - (campo ?? tettoDi(nome)));
     if (eccesso === 0) continue;
     if (esenti.includes(nome)) {
       esentati.push({ nome, caratteri, eccesso });
@@ -170,7 +172,7 @@ function main() {
   } else {
     console.log("👁️  QUANTA MEMORIA VIVA NON GUARDA NESSUNO\n");
     for (const x of ciechi) console.log(`  ⚪ ${x}`);
-    console.log(`  · campo visivo del controllo: ${TETTO_TESTO} caratteri`);
+    console.log(`  · campo visivo del controllo: ${TETTO_TESTO} caratteri (la coda AZIONI-IN-ATTESA: ${tettoDi("AZIONI-IN-ATTESA.md")})`);
     console.log(`  · testi vivi guardati: ${misure.length}`);
     for (const s of c.sopra) console.log(`  · ${s.nome}: ${s.caratteri} caratteri, ne restano fuori ${s.eccesso}`);
     for (const e of c.esenti) console.log(`  · ${e.nome}: ${e.caratteri} caratteri (+${e.eccesso}) — append-only per regola di Nicola, fuori dal totale`);

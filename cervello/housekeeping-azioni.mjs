@@ -300,7 +300,7 @@ function main() {
     '# 🗄️ Archivio — le card già chiuse',
     '',
     '> Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura',
-    '> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].',
+    '> del cancello (500.000 caratteri per la coda, dal 10/12/2026). La coda viva è in [[AZIONI-IN-ATTESA]].',
     `> Ultima pulizia: ${dateStr} ${timeStr} · ${allClosedBlocks.length} card totali.`,
     '> Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.',
     '',
