@@ -1,106 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 00:53",
+  "aggiornato": "2026-12-10 01:18",
   "scansioni": [
-    {
-      "quando": "2026-10-30 21:57",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/workflows/ondata-snella.js": "8c619a7655f2"
-      }
-    },
-    {
-      "quando": "2026-10-30 21:57",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "AR-1030",
-        "AR-1031"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/censimento-macchina.mjs": "598af595ad16",
-        "cervello/git-github.mjs": "3bccc34cd21b",
-        "cervello/prova-rimessa.mjs": "f45d78e8025a"
-      }
-    },
-    {
-      "quando": "2026-10-31 01:20",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/api/cron/expire-stale-orders/route.ts": "765fefb1806f",
-        "app/api/orders/cod/route.ts": "9f3e2459d35d"
-      }
-    },
-    {
-      "quando": "2026-10-31 01:20",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 8,
-      "schede": [
-        "La regola dei 60 minuti sta in due costanti diverse, e lib/quando-arriva e lib/store-hours ora si importano a vicenda",
-        "Una fascia «Domani» inviata alle 23:59 e arrivata alla rotta dopo mezzanotte si giudica sul giorno dopo",
-        "Le prove non fissano che alle 19:30 il forno che chiude alle 19:30 è già chiuso",
-        "Le prove non fissano la regola del ritiro per le fasce di domani",
-        "Il 409 dice «domani è chiuso in quella fascia» anche quando il negozio è aperto nella fascia ma apre dopo il limite del ritiro",
-        "Per le fasce di domani non conta il ritiro di oggi: lunedì alle 17 «Domani · 7:30–9:00» non si offre",
-        "La cassa accetta un ordine che il negozio deve accettare entro lo stesso minuto",
-        "Due intervalli attaccati (9-13 e 13-19:30) non contano come aperto fino a fine fascia: scadenza piu' stretta del necessario"
-      ],
-      "nota": "",
-      "file": {
-        "lib/bozza-checkout.ts": "a165e5bf9822",
-        "lib/email/templates.ts": "01154553c324",
-        "lib/ordini/fascia-leggibile.ts": "3d73ebe593df",
-        "lib/ordini/scadenza-accettazione.ts": "a752586572fc",
-        "lib/ordini/veloce-non-confermata.ts": "813d16ab58d4",
-        "lib/promessa-consegna.ts": "f712555e7828",
-        "lib/quando-arriva.ts": "2d14ed35d814",
-        "lib/store-hours.ts": "9510f72016db"
-      }
-    },
-    {
-      "quando": "2026-10-31 01:20",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 5,
-      "schede": [
-        "Con la carta la fascia si controlla quando nasce la sessione, non quando si paga: la 13:00–16:30 pagata alle 13:01 passa",
-        "Le due rotte accettano ancora le sei fasce di prima che Nicola ha tolto",
-        "L'email «Nuovo ordine» calcola la scadenza da new Date() della rotta, non dal created_at scritto nel database",
-        "Un ordine con carta pagato dopo l'ultimo ritiro nasce scaduto: il giro lo annulla e rimborsa entro 30 minuti",
-        "Un pagamento con carta a cavallo della mezzanotte sposta «Domani» di un giorno: scadenza e annullo contano dal giorno dopo"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/stripe/checkout/route.ts": "c2753f7d92ab",
-        "lib/stripe/webhook/ordini.ts": "fdf5ed115ee2"
-      }
-    },
     {
       "quando": "2026-10-31 01:20",
       "casa": "marketplace",
@@ -7660,7 +7561,7 @@
       }
     },
     {
-      "quando": "2026-12-10 00:53",
+      "quando": "2026-12-10 00:32",
       "casa": "pannello",
       "dimensione": "robustezza-errori",
       "repo": "ad",
@@ -7670,8 +7571,97 @@
       "schede": [],
       "nota": "",
       "file": {
-        "pannello/src/lib/ufficio/chat.ts": "f4d5c03c57c6",
-        "pannello/src/lib/ufficio/via-ad.ts": "4f2ba10d1a80"
+        "pannello/src/components/ufficio/RispostaChat.tsx": "de3d23c59a86",
+        "pannello/src/components/ufficio/Ufficio.tsx": "aa074a0c1c37",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "c40bc8ef4dcb",
+        "pannello/src/lib/ufficio/compito.ts": "b279c51ef48c",
+        "pannello/src/lib/ufficio/risposta-chat.ts": "154499fac171"
+      }
+    },
+    {
+      "quando": "2026-12-10 00:56",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/RispostaChat.tsx": "de3d23c59a86",
+        "pannello/src/components/ufficio/Ufficio.tsx": "2c5634e701ae",
+        "pannello/src/lib/ufficio/compito.ts": "b279c51ef48c",
+        "pannello/src/lib/ufficio/risposta-chat.ts": "154499fac171"
+      }
+    },
+    {
+      "quando": "2026-12-10 00:59",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/RispostaChat.tsx": "de3d23c59a86",
+        "pannello/src/components/ufficio/Ufficio.tsx": "2c5634e701ae",
+        "pannello/src/lib/ufficio/compito.ts": "f63281e2c472",
+        "pannello/src/lib/ufficio/risposta-chat.ts": "8f5333207bcf"
+      }
+    },
+    {
+      "quando": "2026-12-10 01:00",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/RispostaChat.tsx": "de3d23c59a86",
+        "pannello/src/components/ufficio/Ufficio.tsx": "2c5634e701ae",
+        "pannello/src/lib/ufficio/compito.ts": "9154fc161c25",
+        "pannello/src/lib/ufficio/risposta-chat.ts": "8f5333207bcf"
+      }
+    },
+    {
+      "quando": "2026-12-10 01:18",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/RispostaChat.tsx": "de3d23c59a86",
+        "pannello/src/components/ufficio/Ufficio.tsx": "2c5634e701ae",
+        "pannello/src/lib/ufficio/chat.ts": "43ad1450f25d",
+        "pannello/src/lib/ufficio/compito.ts": "9154fc161c25",
+        "pannello/src/lib/ufficio/risposta-chat.ts": "8f5333207bcf",
+        "pannello/src/lib/ufficio/via-ad.ts": "b206babb99cb"
+      }
+    },
+    {
+      "quando": "2026-12-10 01:18",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/campo-visivo-memoria.mjs": "2f776c313b89",
+        "cervello/cancello-stop.mjs": "de488ce25158",
+        "cervello/housekeeping-azioni.mjs": "2d0a902d42b4"
       }
     }
   ]
