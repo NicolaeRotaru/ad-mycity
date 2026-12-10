@@ -117,7 +117,7 @@ const ESITI: Record<string, EsitoParola> = {
   fatto: { parola: "Fatto", colore: "#6cc17a", tono: "fatto" },
   tocca: { parola: "Tocca a te", colore: "#f4c25b", tono: "tocca" },
   errore: { parola: "Errore", colore: "#ef6b7d", tono: "errore" },
-  annullato: { parola: "Annullato", colore: "#9a9aa6", tono: "spento" },
+  annullato: { parola: "Fermato", colore: "#9a9aa6", tono: "spento" },
 };
 
 /** La parola dello stato: «Tocca a te» se la risposta chiede una decisione a Nicola, invece di un «Fatto» che la nasconde. */
