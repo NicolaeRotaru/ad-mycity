@@ -1,28 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 02:02",
+  "aggiornato": "2026-12-10 02:07",
   "scansioni": [
-    {
-      "quando": "2026-10-31 01:20",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "Sabato sera, quando la veloce cade, l'avviso dice «ho messo Domani · 9:00–12:00» ma per la domenica il negozio è chiuso",
-        "Il selettore non si ridisegna col passare del tempo: aperto alle 16:55 mostra ancora «15:00–18:00» alle 17:05",
-        "Orari passati alla cassa e 409 della rotta contanti: le prove cercano parole nel sorgente, non fanno girare pagina e rotta",
-        "La tessera «Oggi» dice «Negozio chiuso» mentre il forno è ancora aperto"
-      ],
-      "nota": "",
-      "file": {
-        "app/seller/orders/[id]/page.tsx": "80fb118cd947",
-        "app/seller/orders/page.tsx": "8247187bf250",
-        "components/checkout/DeliverySlotPicker.tsx": "dff7d28691e2"
-      }
-    },
     {
       "quando": "2026-10-31 01:45",
       "casa": "macchina",
@@ -7625,9 +7604,9 @@
       }
     },
     {
-      "quando": "2026-12-10 02:02",
-      "casa": "pannello",
-      "dimensione": "coerenza-azioni",
+      "quando": "2026-12-10 02:07",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
       "repo": "ad",
       "modo": "ad",
       "chi": "AD",
@@ -7635,12 +7614,28 @@
       "schede": [],
       "nota": "",
       "file": {
-        "pannello/src/app/api/ufficio/compito/esito/route.ts": "0bf816a1b67b",
-        "pannello/src/app/api/ufficio/compito/ferma/route.ts": "17ca4f832aed"
+        "cervello/campo-visivo-memoria.mjs": "16b23454a498",
+        "cervello/cancello-lotto.mjs": "cd67a1fc6664",
+        "cervello/cancello-stop.mjs": "200a3861d5a4",
+        "cervello/housekeeping-azioni.mjs": "6ad667690a0b"
       }
     },
     {
-      "quando": "2026-12-10 02:02",
+      "quando": "2026-12-10 02:07",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/worker.sh": "f54a0101d8ea"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:07",
       "casa": "pannello",
       "dimensione": "robustezza-errori",
       "repo": "ad",
@@ -7650,9 +7645,9 @@
       "schede": [],
       "nota": "",
       "file": {
-        "pannello/src/components/ufficio/Ufficio.tsx": "0a22fbc15a42",
-        "pannello/src/lib/ufficio/chat.ts": "26e6d862a642",
-        "pannello/src/lib/ufficio/ferma.ts": "94797187b6fb"
+        "pannello/src/lib/obsidian.ts": "b4d688ab2c79",
+        "pannello/src/lib/ufficio/chat.ts": "43ad1450f25d",
+        "pannello/src/lib/ufficio/via-ad.ts": "b206babb99cb"
       }
     }
   ]
