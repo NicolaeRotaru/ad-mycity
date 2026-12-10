@@ -1,6 +1,6 @@
 # Quaderno di bordo
 
-Stato: prova chiusa il 2026-12-10 verso le 18:30. Il referto è in referto.md.
+Stato: prova chiusa il 2026-12-10 alle 15:26. Il referto è in referto.md.
 
 Le prove sono 53, e una riga per prova sta in prove/giudizi.jsonl. I dati usati sono in dati/. Le trappole del terzo giro sono in ../2026-12-10-sonde-b/.
 

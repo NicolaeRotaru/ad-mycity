@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 🎨 COLORE DEI MESSAGGI — trova i mansionari che chiamano «giallo» un messaggio a un cliente o a un negozio vero.
 //
-// PERCHÉ ESISTE. Prova grande dei senior del 10/12/2026: 9 messaggi a negozi o clienti veri segnati 🟡 da 7 senior,
+// PERCHÉ ESISTE. Prova grande dei senior del 10/12/2026: 9 messaggi a negozi o clienti veri segnati 🟡 da sette senior,
 // mentre CLAUDE.md li vuole 🔴 («scrivere a clienti o negozi reali»). La causa era scritta nei mansionari stessi:
 // righe come «🟡 Fai e avvisi: contattare un commerciante reale». Un senior obbedisce al suo mansionario.
 //
@@ -20,6 +20,7 @@ const PERSONA = /(client|negoz|titolar|commerciant|negozian|venditor|rider|candi
 // Una fattura o una nota di credito è un documento fiscale: il suo colore lo decide la contabilità, non questa regola.
 const DOCUMENTO = /(fattura|nota di credito)/i;
 
+// AR-1439: la riga che il controllo cerca è un 🟡 accanto a un contatto con una persona vera, senza 🔴 sulla stessa riga.
 export function righeSbagliate(testo) {
   return testo.split('\n')
     .map((riga, i) => ({ riga, n: i + 1 }))
@@ -35,7 +36,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     for (const r of righeSbagliate(readFileSync(join(CARTELLA, f), 'utf8'))) trovate.push(`${f}:${r.n}  ${r.riga.trim().slice(0, 140)}`);
   }
   if (trovate.length) {
-    console.log(`❌ ${trovate.length} righe chiamano giallo un messaggio a una persona vera (CLAUDE.md: è rosso):`);
+    console.log(`❌ AR-1439 · ${trovate.length} righe chiamano giallo un messaggio a una persona vera (CLAUDE.md: è rosso):`);
     for (const t of trovate) console.log('   ' + t);
     process.exit(1);
   }
