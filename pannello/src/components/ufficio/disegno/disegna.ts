@@ -306,28 +306,34 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
     var accanto = false;
     for (var pi = 0; pi < posti.length && !trovato; pi++) if (!urta(posti[pi][0], posti[pi][1])) { bx = posti[pi][0]; by = posti[pi][1]; trovato = true; accanto = !!sg && pi < 2; }
     if (!trovato) {
-      var duri = (L._targhe || []).concat(tf ? [tf] : []);
+      // Nessuno dei posti vicini è libero. In ordine:
+      // 1) il posto più vicino libero da TUTTO (nomi, segnalini, fumetti dei vicini, nomi di stanze, tasto «Vedi solo»),
+      //    cercato a passi di 4 px sotto la persona e sopra la testa, e a ogni passo anche un po' di lato;
+      // 2) uno dei posti vicini che non copre il nome di una stanza, il tasto né un altro fumetto (un nome di persona sì);
+      // 3) la stessa ricerca a passi del punto 1, con la regola del punto 2.
+      // Mai sopra il fumetto di un vicino: due fumetti uno sull'altro nascondono il «!» rosso e il tocco apre la persona
+      // sbagliata. Col punto 2 messo prima del punto 1, le coppie di vicini coi fumetti sovrapposti erano passate da 0 a
+      // 17 su 70 (quarto collaudo del 10/12). Nella prima fila del telefono, con una voce scelta, il punto 1 porta il
+      // fumetto sotto la persona, fuori dal tasto (terzo collaudo del 10/12).
+      var duri = (L._targhe || []).concat(tf ? [tf] : [], L._fumetti);
       var copreDuro = function (x?: any, y?: any) {
         if (x < 2 || x + tw > cw - 2 || y < 2 || y + 21 > chv - 2) return true;
         for (var j = 0; j < duri.length; j++) { var q = duri[j]; if (x < q[0] + q[2] + 2 && x + tw + 2 > q[0] && y < q[1] + (q[3] || 22) + 2 && y + 23 > q[1]) return true; }
         return false;
       };
-      var sotto = posti[posti.length - 3], sx = Math.max(2, Math.min(cw - 2 - tw, sotto[0])), sy = Math.max(2, Math.min(chv - 23, sotto[1]));
-      bx = sx; by = sy;
-      var libero = false;
-      for (var pj = 0; pj < posti.length && !libero; pj++) if (!copreDuro(posti[pj][0], posti[pj][1])) { bx = posti[pj][0]; by = posti[pj][1]; accanto = !!sg && pj < 2; libero = true; }
-      // Nella prima fila del telefono, con una voce scelta, tutti i posti vicini toccano un nome di stanza o il tasto:
-      // il fumetto scende sotto la persona, un passo alla volta, finché esce dal tasto. Prima prova un posto libero da
-      // tutto (anche dagli altri fumetti), poi uno che almeno non copre nomi di stanze né il tasto. A ogni passo prova
-      // anche un po' di lato: due fumetti vicini si mettono uno accanto all'altro invece di scendere nella stanza sotto.
-      var lati = [0, 24, -24, 48, -48];
-      for (var giro = 0; giro < 2 && !libero; giro++) for (var dy = 4; dy <= 160 && !libero; dy += 4) {
-        var yy = sy + dy; if (yy > chv - 23) break;
-        for (var li = 0; li < lati.length && !libero; li++) {
-          var xx = Math.max(2, Math.min(cw - 2 - tw, sx + lati[li]));
-          if (giro === 0 ? !urta(xx, yy) : !copreDuro(xx, yy)) { bx = xx; by = yy; accanto = false; libero = true; }
+      var su = posti[posti.length - 6], giu = posti[posti.length - 3], lati = [0, 24, -24, 48, -48];
+      var cerca = function (va?: any) {
+        for (var d = 4; d <= 160; d += 4) for (var k = 0; k < 2; k++) {
+          var base = k ? su : giu, yy = k ? base[1] - d : base[1] + d;
+          if (yy < 2 || yy > chv - 23) continue;
+          for (var li = 0; li < lati.length; li++) { var xx = Math.max(2, Math.min(cw - 2 - tw, base[0] + lati[li])); if (va(xx, yy)) return [xx, yy]; }
         }
-      }
+        return null;
+      };
+      var posto: any = cerca(function (x?: any, y?: any) { return !urta(x, y); });
+      if (!posto) for (var pj = 0; pj < posti.length && !posto; pj++) if (!copreDuro(posti[pj][0], posti[pj][1])) { posto = posti[pj]; accanto = !!sg && pj < 2; }
+      if (!posto) posto = cerca(function (x?: any, y?: any) { return !copreDuro(x, y); });
+      if (posto) { bx = posto[0]; by = posto[1]; } else { bx = Math.max(2, Math.min(cw - 2 - tw, giu[0])); by = Math.max(2, Math.min(chv - 23, giu[1])); }
     }
     g.fillStyle = 'rgba(0,0,0,0.28)'; rr(g, bx + 1, by + 2, tw, 21, 11); g.fill();
     g.fillStyle = err ? '#ef6b7d' : lv.s === 'attesa' ? '#fff3dc' : '#e6fbf7'; rr(g, bx, by, tw, 21, 11); g.fill();

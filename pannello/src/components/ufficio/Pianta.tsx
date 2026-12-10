@@ -381,7 +381,10 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
       return mx >= x && mx <= x + w && my >= y && my <= y + h;
     };
     if (L._posta && dentro(L._posta)) return { tipo: "posta" };
-    for (const f of L._fumetti || []) if (dentro(f)) return { tipo: "fumetto", nome: f[4] };
+    // Dall'ultimo disegnato: se due fumetti si toccano, il tocco apre quello che si vede sopra (quarto collaudo del 10/12:
+    // partendo dal primo apriva il vicino nascosto sotto).
+    const fumetti = L._fumetti || [];
+    for (let i = fumetti.length - 1; i >= 0; i--) if (dentro(fumetti[i])) return { tipo: "fumetto", nome: fumetti[i][4] };
     const m = s.mini;
     if (m && dentro(m)) return { tipo: "mini", wx: (mx - m[0] - 5) / m[4], wy: (my - m[1] - 5) / m[4] };
     return null;
