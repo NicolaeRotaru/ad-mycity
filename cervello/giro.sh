@@ -745,9 +745,14 @@ Fai quello che ti dice QUI SOPRA: se dice che ce ne sono da MISURARE, misura que
     _notizia_out="notizia.mjs non c'è"; _notizia_rc=2
   fi
   if [ "$_notizia_rc" -eq 1 ] && ! printf '%s\n' "$_notizia_out" | grep -q "cose da sistemare"; then _notizia_rc=2; fi
+  # Ogni altro codice (127 node assente, 137 ucciso, 124 tempo scaduto) è un guasto, non un rosso (terzo collaudo).
+  case "$_notizia_rc" in 0|1|2) : ;; *) _notizia_rc=2 ;; esac
   printf '%s\n' "$_notizia_out" | tail -8
   # Il motore legge il vincolo, non il log: le righe rosse vanno DENTRO il testo (collaudo del 10/12, M2).
   _notizia_rossi="$(printf '%s\n' "$_notizia_out" | grep '^   - ' | head -12)"
+  _notizia_tutti="$(printf '%s\n' "$_notizia_out" | grep -c '^   - ')"
+  [ "$_notizia_tutti" -gt 12 ] && _notizia_rossi="$_notizia_rossi
+   … e altre $((_notizia_tutti - 12)): node cervello/notizia.mjs controlla le elenca tutte"
   FATTI_VINCOLO="$(aggiungi_vincolo "${FATTI_VINCOLO:-}" "$(vincolo_da_rc "notizia.mjs" "$_notizia_rc" "⛔ NOTIZIA NON DATA (notizia.mjs controlla rc=$_notizia_rc): un fatto del registro è cambiato e i suoi responsabili non lo sanno. Cosa manca:
 ${_notizia_rossi}
 PRIMA di chiudere questo giro, per ogni riga qui sopra (ognuna porta il suo comando): \`node cervello/notizia.mjs piano <id> --parole \"…\" --salva /tmp/piano.json\`, sveglia con lo strumento Task i senior del piano (il campo «compiti» ha il testo pronto), scrivi le risposte in [{senior, esito}] e chiudi con \`node cervello/notizia.mjs chiudi --piano … --esiti …\`. Oltre il tetto di senior si chiede a Nicola: non si sveglia nessuno in più senza la sua firma.")")"

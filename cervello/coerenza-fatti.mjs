@@ -529,6 +529,11 @@ async function registra(argv) {
       console.error(`⛔ --responsabili: ${nomi.length} nomi, il massimo è 3. Chi deve solo saperlo lo trova il giro della notizia da solo.`);
       process.exit(1);
     }
+    // Un responsabile in più su un fatto già annunciato: il giro c'è, manca solo lui (terzo collaudo, minore 9).
+    const nuoviNomi = nomi.filter((n) => !(Array.isArray(fatto.responsabili) ? fatto.responsabili : []).includes(n));
+    if (!nuovo && valoreVecchio === valore && nuoviNomi.length) {
+      console.log(`📣 Responsabili nuovi su un fatto che non cambia: se ha già avuto il suo giro, sveglia solo loro con node cervello/notizia.mjs piano ${id} --seguito --solo ${nuoviNomi.join(",")}`);
+    }
     fatto.responsabili = nomi;
   }
 

@@ -650,12 +650,17 @@ test("G1: un fatto nato dopo il freno e mai annunciato non ha un «prima»: anch
 test("G2: se Nicola abbassa il tetto, i giri chiusi col tetto di allora restano in regola", () => {
   const f = fattoCambiato();
   const otto = ["alfa", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta"].map((s) => ({ senior: s, esito: `Ho letto la notizia della partita IVA (${s}).` }));
-  const sei = { ...TETTO_FATTO, valore: "L'AD sveglia da sola fino a 6 senior per notizia." };
-  const conSei = (giri) => controllo({ registro: { fatti: [sei, f] }, senior: SENIOR, giri });
-  assert.deepEqual(conSei([giroPer(f, otto, { tetto: 8, tetto_del_registro: 8 })]).rossi, [], "chiuso col tetto di 8: in regola");
-  assert.deepEqual(conSei([giroPer(f, otto, { tetto: 8 })]).rossi, [], "un verbale vecchio senza tetto_del_registro usa il suo tetto");
-  // Ma un giro che già allora era oltre il tetto, senza firma, resta rosso.
-  assert.equal(conSei([giroPer(f, otto, { tetto: 8, tetto_del_registro: 6 })]).rossi.length, 1);
+  // Il tetto scende a 6 alle 15:00, scritto come lo scrive registra: l'8 resta nella storia.
+  const sei = { ...TETTO_FATTO, valore: "L'AD sveglia da sola fino a 6 senior per notizia.", aggiornato: "2026-12-10 15:00", storia: [{ valore: TETTO_FATTO.valore, fino_a: "2026-12-10 15:00" }] };
+  // Il cambio del tetto ha il suo giro a parte: qui contano solo i rossi del tetto dei giri.
+  const conSei = (giri) => ({ rossi: controllo({ registro: { fatti: [sei, f] }, senior: SENIOR, giri }).rossi.filter((x) => /oltre il tetto/.test(x)) });
+  assert.deepEqual(conSei([giroPer(f, otto, { tetto: 8, tetto_del_registro: 8 })]).rossi, [], "chiuso alle 14:30 col tetto di 8: in regola");
+  assert.deepEqual(conSei([giroPer(f, otto, { tetto: 8 })]).rossi, [], "un verbale vecchio senza tetto_del_registro: vale la storia");
+  // Un giro chiuso DOPO che il tetto è sceso, con otto senior e senza firma, è rosso.
+  assert.equal(conSei([giroPer(f, otto, { quando: "2026-12-10 15:30", tetto: 8, tetto_del_registro: 8 })]).rossi.length, 1);
+  // E il tetto del verbale non si crede sulla parola: scritto 40 a mano, la storia dice 8 (terzo collaudo, minore 7).
+  const dodici = [...otto, ...["iota", "kappa", "lambda", "mu"].map((s) => ({ senior: s, esito: `Ho letto la notizia della partita IVA (${s}).` }))];
+  assert.equal(conSei([giroPer(f, dodici, { tetto: 40, tetto_del_registro: 40 })]).rossi.length, 1);
 });
 
 test("m4: i simboli cambiano il senso, la punteggiatura no", () => {
@@ -664,6 +669,10 @@ test("m4: i simboli cambiano il senso, la punteggiatura no", () => {
   assert.equal(cambioMinore("Pane Quotidiano, SDG", "pane quotidiano · SDG"), true);
   assert.equal(cambioMinore("«Gratis», senza canone!", "Gratis senza canone"), true);
   assert.equal(cambioMinore("non-food", "non food"), false, "il trattino resta: può essere un segno meno");
+  // Terzo collaudo, minore 3: anche % / & # * – sono «punteggiatura» per Unicode, ma cambiano il senso.
+  assert.equal(cambioMinore("Commissione 5%", "Commissione 5"), false);
+  assert.equal(cambioMinore("dal 10/12", "dal 10:12"), false);
+  assert.equal(cambioMinore("A – B", "A B"), false);
 });
 
 test("m1: solo cambi minori dal 10/12 → bianco, non il verde che dice «ogni giro c'è»", () => {
@@ -853,7 +862,8 @@ test("un giro lasciato a metà: il freno resta rosso e dice dove riprenderlo", (
     const dir = join(r.mem, "giri-in-sospeso");
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, "n-abc-piano.json"), JSON.stringify({ fatti: [{ id: "prova.fatto" }] }));
-    writeFileSync(join(dir, "n-rotto-piano.json"), "{ non è json");
+    // Il file rotto viene PRIMA in ordine alfabetico: non deve fermare la lettura degli altri.
+    writeFileSync(join(dir, "a-rotto-piano.json"), "{ non è json");
     const k = r.corri("controlla");
     assert.equal(k.status, 1, "a metà non è chiuso");
     assert.match(k.stdout, /giro lasciato a metà in MyCity-Vault\/90-Memoria-AI\/giri-in-sospeso\/n-abc-piano\.json/);
@@ -891,5 +901,211 @@ test("giro.sh: un notizia.mjs rotto o assente è CIECO; il rosso vero porta le s
     assert.match(verde, /VINCOLO<<>>/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// ---------- il terzo collaudo del 10/12 ----------
+
+test("G1-bis: un ritocco di forma non nasconde il responsabile che non ha risposto, e il seguito lo ritrova", () => {
+  const r = repoFinto();
+  const leggi = () => JSON.parse(readFileSync(join(r.mem, "registro-fatti.json"), "utf8"));
+  const scriviReg = (reg) => writeFileSync(join(r.mem, "registro-fatti.json"), JSON.stringify(reg));
+  try {
+    const p1 = join(r.dir, "p1.json");
+    assert.equal(r.corri("piano", "prova.fatto", "--parole", "partita IVA", "--salva", p1).status, 0);
+    assert.equal(r.corri("chiudi", "--piano", p1, "--esiti", r.scrivi("e.json", [{ senior: "alfa", esito: "Ho letto la notizia della partita IVA." }])).status, 0);
+    // Il punto finale tolto alle 15:00, come lo scrive registra, e beta diventa responsabile.
+    const reg = leggi();
+    const f = reg.fatti.find((x) => x.id === "prova.fatto");
+    f.storia.push({ valore: f.valore, fino_a: "2026-12-10 15:00" });
+    f.valore = f.valore.replace(/\.$/, "");
+    f.aggiornato = "2026-12-10 15:00";
+    scriviReg(reg);
+    assert.equal(r.corri("controlla").status, 0, "solo la forma: il giro di prima basta");
+    f.responsabili = ["alfa", "beta"];
+    scriviReg(reg);
+    const rosso = r.corri("controlla");
+    assert.equal(rosso.status, 1, rosso.stdout);
+    assert.match(rosso.stdout, /«beta» non ha risposto/);
+    const p2 = join(r.dir, "p2.json");
+    const s = r.corri("piano", "prova.fatto", "--parole", "partita IVA", "--seguito", "--solo", "beta", "--salva", p2);
+    assert.equal(s.status, 0, s.stderr);
+    assert.match(s.stdout, /seguito: solo responsabili/, "senza firma il piano non dice «col sì di Nicola»");
+    const c = r.corri("chiudi", "--piano", p2, "--esiti", r.scrivi("e2.json", [{ senior: "beta", esito: "Ho letto la notizia della partita IVA." }]));
+    assert.equal(c.status, 0, c.stderr);
+    const k = r.corri("controlla");
+    assert.equal(k.status, 0, k.stdout);
+    const giri = JSON.parse(readFileSync(r.giri, "utf8")).giri;
+    assert.notEqual(giri[1].notizia, giri[0].notizia, "il seguito ha un numero suo");
+    assert.match(giri[1].notizia, /-seguito-1$/);
+    assert.equal(giri[1].seguito_di, giri[0].notizia);
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("G1: la storia fuori ordine si legge per ora, non per posizione", () => {
+  const f = fattoConStoria([["APERTO.", "2026-12-10 15:00"], ["CHIUSO.", "2026-12-10 14:00"]], "APERTO");
+  assert.equal(valoreDiPartenza(f), "CHIUSO.");
+  assert.equal(freno([{ ...f, aggiornato: "2026-12-10 15:00" }]).rossi.length, 1);
+});
+
+/** Un repo finto con git: main con quello che serve, poi il ramo «lavoro». */
+function repoConGit(fatti, giriSuMain) {
+  const r = repoFinto({ fatti });
+  r.git = (...a) => {
+    const x = spawnSync("git", ["-c", "user.email=prova@example.invalid", "-c", "user.name=prova", "-c", "commit.gpgsign=false", ...a], { cwd: r.dir, encoding: "utf8" });
+    assert.equal(x.status, 0, x.stderr);
+    return x.stdout;
+  };
+  if (giriSuMain) writeFileSync(r.giri, JSON.stringify({ giri: giriSuMain }));
+  r.git("init", "-q", "-b", "main");
+  r.git("add", "-A");
+  r.git("commit", "-q", "-m", "main");
+  return r;
+}
+
+test("G3-bis: un ramo che cancella o svuota un giro non passa; su main pulito si controlla tutto", () => {
+  const f = fattoCambiato({ responsabili: ["alfa", "beta"] });
+  const giro = { ...giroPer(f, [{ senior: "alfa", esito: "Ho letto la notizia della partita IVA." }, { senior: "beta", esito: "Ho letto la notizia della partita IVA." }]), tetto: 8, tetto_del_registro: 8 };
+  const r = repoConGit([f], [giro]);
+  try {
+    const ramo = () => r.corri("controlla", "--dal-ramo", "--base", "main");
+    // Su main stesso, cartella pulita: si controlla tutto e lo si dice.
+    const suMain = ramo();
+    assert.equal(suMain.status, 0, suMain.stdout);
+    assert.match(suMain.stdout, /main stesso, senza commit suoi: controllo tutti i fatti/);
+    r.git("checkout", "-q", "-b", "lavoro");
+    // Un commit del ramo che non tocca né fatti né giri: da qui in poi il ramo ha qualcosa di suo.
+    writeFileSync(join(r.dir, "altro.txt"), "lavoro del ramo\n");
+    r.git("add", "altro.txt");
+    r.git("commit", "-q", "-m", "ramo");
+    for (const [come, giri] of [["beta tolto dal giro", [{ ...giro, svegliati: giro.svegliati.slice(0, 1) }]], ["giro cancellato", []]]) {
+      writeFileSync(r.giri, JSON.stringify({ giri }));
+      const k = ramo();
+      assert.equal(k.status, 1, `${come}: ${k.stdout}`);
+    }
+    rmSync(r.giri);
+    assert.equal(ramo().status, 1, "file dei giri cancellato");
+    r.git("checkout", "-q", "--", ".");
+    assert.equal(ramo().status, 0);
+    // Un senior cancellato sul ramo lascia il fatto senza responsabile vero.
+    rmSync(join(r.dir, ".claude/agents/beta.md"));
+    const senza = ramo();
+    assert.equal(senza.status, 1);
+    assert.match(senza.stdout, /«beta» non è un senior/);
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("--dal-ramo: un valore cambiato a mano senza cambiare l'ora è rosso", () => {
+  const vecchio = { id: "prova.vecchio", nome: "vecchio", valore: "Due negozi.", fonte: "", aggiornato: "2026-11-01 10:00", responsabili: ["alfa"], storia: [], caccia: [], esenzioni: [] };
+  const r = repoConGit([vecchio]);
+  try {
+    r.git("checkout", "-q", "-b", "lavoro");
+    const reg = JSON.parse(readFileSync(join(r.mem, "registro-fatti.json"), "utf8"));
+    reg.fatti.find((x) => x.id === "prova.vecchio").valore = "Tre negozi.";
+    writeFileSync(join(r.mem, "registro-fatti.json"), JSON.stringify(reg));
+    const k = r.corri("controlla", "--dal-ramo", "--base", "main");
+    assert.equal(k.status, 1, k.stdout);
+    assert.match(k.stdout, /scritto a mano, senza registra/);
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("--dal-ramo: un fatto nato sul ramo senza «nato», ritoccato nella forma, chiede il giro", () => {
+  const r = repoConGit([]);
+  try {
+    r.git("checkout", "-q", "-b", "lavoro");
+    const reg = JSON.parse(readFileSync(join(r.mem, "registro-fatti.json"), "utf8"));
+    reg.fatti.push(fattoConStoria([["Nasce sul ramo.", "2026-12-10 15:00"]], "Nasce sul ramo", { id: "prova.nato" }));
+    writeFileSync(join(r.mem, "registro-fatti.json"), JSON.stringify(reg));
+    const k = r.corri("controlla", "--dal-ramo", "--base", "main");
+    assert.equal(k.status, 1, k.stdout);
+    assert.match(k.stdout, /«prova\.nato» è cambiato/);
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("--dal-ramo: un ramo che aggiunge solo un responsabile fa controllare quel fatto", () => {
+  const f = fattoCambiato();
+  const r = repoConGit([f], [{ ...giroPer(f), tetto: 8, tetto_del_registro: 8 }]);
+  try {
+    r.git("checkout", "-q", "-b", "lavoro");
+    const reg = JSON.parse(readFileSync(join(r.mem, "registro-fatti.json"), "utf8"));
+    reg.fatti.find((x) => x.id === "prova.fatto").responsabili = ["alfa", "gamma"];
+    writeFileSync(join(r.mem, "registro-fatti.json"), JSON.stringify(reg));
+    const k = r.corri("controlla", "--dal-ramo", "--base", "main");
+    assert.equal(k.status, 1, k.stdout);
+    assert.match(k.stdout, /«gamma» non ha risposto/);
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("--dal-ramo: si confronta col punto in cui il ramo è nato, non con la punta di main", () => {
+  const r = repoConGit([]);
+  const nuovo = fattoCambiato({ id: "prova.doppio", prima: "Chiuso.", dopo: "Aperto il lunedì." });
+  const conNuovo = () => {
+    const reg = JSON.parse(readFileSync(join(r.mem, "registro-fatti.json"), "utf8"));
+    reg.fatti.push(nuovo);
+    writeFileSync(join(r.mem, "registro-fatti.json"), JSON.stringify(reg));
+  };
+  try {
+    r.git("checkout", "-q", "-b", "lavoro");
+    conNuovo();
+    r.git("commit", "-q", "-am", "ramo");
+    // Lo stesso cambio arriva anche su main dopo che il ramo è nato: sulla punta di main sembrerebbe «già lì».
+    r.git("checkout", "-q", "main");
+    conNuovo();
+    r.git("commit", "-q", "-am", "main va avanti");
+    r.git("checkout", "-q", "lavoro");
+    const k = r.corri("controlla", "--dal-ramo", "--base", "main");
+    assert.equal(k.status, 1, k.stdout);
+    assert.match(k.stdout, /«prova\.doppio» è cambiato/);
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("giro.sh: un'uscita strana (127, 137) è CIECO, e oltre dodici righe si dice quante ne mancano", () => {
+  const giro = readFileSync(join(REPO, "cervello/giro.sh"), "utf8").split("\n");
+  const da = giro.findIndex((l) => l.includes("Gate giro della notizia"));
+  const a = giro.findIndex((l, i) => i > da && l.includes('[ "$_notizia_rc" -ne 0 ]'));
+  const dir = mkdtempSync(join(tmpdir(), "giro-notizia-"));
+  try {
+    const harness = join(dir, "h.sh");
+    writeFileSync(harness, ["set -uo pipefail", `source "${join(REPO, "cervello/giro-esito.sh")}"`, "ts() { date +%H:%M; }", 'SCRIPT_DIR="$1"', 'FATTI_VINCOLO=""', ...giro.slice(da, a + 1), 'printf "RC=%s\\n" "$_notizia_rc"', 'printf "VINCOLO<<%s>>\\n" "$FATTI_VINCOLO"'].join("\n"));
+    const prova = (nome, js) => {
+      const d = join(dir, nome);
+      mkdirSync(d);
+      writeFileSync(join(d, "notizia.mjs"), js);
+      return spawnSync("bash", [harness, d], { encoding: "utf8" }).stdout;
+    };
+    for (const codice of [127, 137]) {
+      const o = prova(`c${codice}`, `console.log("⛔ 1 cose da sistemare:\\n   - x"); process.exit(${codice});`);
+      assert.match(o, /RC=2/, `uscita ${codice}`);
+      assert.match(o, /GUARDIANO CIECO/);
+    }
+    const tante = Array.from({ length: 15 }, (_, i) => `   - «prova.${i}» è cambiato`).join("\\n");
+    const o = prova("tante", `console.log("⛔ 15 cose da sistemare:\\n${tante}"); process.exit(1);`);
+    assert.match(o, /e altre 3: node cervello\/notizia\.mjs controlla le elenca tutte/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("registra: un responsabile nuovo su un fatto che non cambia riceve il comando del seguito", () => {
+  const r = repoFinto({ fatti: [{ id: "prova.resp", nome: "resp", valore: "Uguale.", fonte: "", aggiornato: "2026-01-01 10:00", responsabili: ["contabilita"], storia: [], caccia: [], esenzioni: [] }] });
+  try {
+    const env = { ...r.env, COERENZA_FATTI_REGISTRO: join(r.mem, "registro-fatti.json") };
+    const x = spawnSync(process.execPath, [CF, "registra", "prova.resp", "Uguale.", "--responsabili", "contabilita,commercialista"], { cwd: r.dir, encoding: "utf8", env, timeout: 60_000 });
+    assert.equal(x.status, 0, x.stderr);
+    assert.match(x.stdout, /--seguito --solo commercialista/);
+  } finally {
+    r.pulisci();
   }
 });

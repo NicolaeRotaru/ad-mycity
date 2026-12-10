@@ -146,6 +146,15 @@ export function valorePrima(fatto) {
  * versione vale da `nato` (lo scrive `registra --nuovo`); senza quel campo il fatto è più vecchio del freno.
  */
 export function valoreDiPartenza(fatto, giri = [], inizio = INIZIO) {
+  return partenza(fatto, giri, inizio)?.valore ?? null;
+}
+
+/**
+ * Come valoreDiPartenza, ma dice anche QUALI giri hanno annunciato quel valore ([] = valeva già prima del
+ * freno). Serve al freno e al seguito: dopo un ritocco di forma i senior sanno ancora la versione annunciata,
+ * e chi doveva rispondere su quella deve averlo fatto (terzo collaudo del 10/12, G1-bis).
+ */
+export function partenza(fatto, giri = [], inizio = INIZIO) {
   const storia = (Array.isArray(fatto?.storia) ? fatto.storia : [])
     .map((s, i) => ({ s, i }))
     .filter((x) => x.s && typeof x.s.fino_a === "string")
@@ -154,10 +163,23 @@ export function valoreDiPartenza(fatto, giri = [], inizio = INIZIO) {
   for (let i = storia.length - 1; i >= 0; i--) {
     const dal = i > 0 ? storia[i - 1].fino_a : typeof fatto?.nato === "string" ? fatto.nato : null;
     const valore = String(storia[i].valore ?? "");
-    if (dal && giroCheCopre(giri, { id: fatto.id, aggiornato: dal, valore }).length) return valore;
-    if (dal == null || dal < inizio) return valore;
+    const annunciato = dal ? giroCheCopre(giri, { id: fatto.id, aggiornato: dal, valore }) : [];
+    if (annunciato.length) return { valore, giri: annunciato };
+    if (dal == null || dal < inizio) return { valore, giri: [] };
   }
   return null;
+}
+
+/**
+ * I giri che contano per un fatto, così com'è adesso: quelli sulla versione di adesso e, se da quella
+ * annunciata è cambiata solo la forma, quelli che l'hanno annunciata. `coperto` = c'è un giro sulla versione
+ * di adesso; `minore` = da quella che i senior sanno è cambiata solo la forma.
+ */
+export function giriDelFatto(giri, fatto, inizio = INIZIO) {
+  const ora = giroCheCopre(giri, fatto);
+  const p = partenza(fatto, giri, inizio);
+  const minore = p != null && cambioMinore(p.valore, fatto.valore);
+  return { giri: [...new Set([...ora, ...(minore ? p.giri : [])])], coperto: ora.length > 0, minore };
 }
 
 /** L'impronta: lega un piano (o un giro) al fatto com'era, valore compreso, quando è nato. */
@@ -172,10 +194,11 @@ export function impronta(fatti) {
 /** I numeri come sono scritti: «5.000» e «5,000» sono numeri diversi, e anche «5000». */
 const numeriScritti = (t) => (String(t ?? "").match(/[-−+]?\d+(?:[.,]\d+)*/g) || []).join("|");
 /**
- * Il testo senza maiuscole, punteggiatura e spazi doppi. Tutto il resto resta: lettere, numeri, il trattino e
- * i simboli. «✅ cliente vero» → «❌ cliente vero» e «~~SDG~~» → «SDG» cambiano il senso (collaudo del 10/12, m4).
+ * Il testo senza maiuscole, spazi e la punteggiatura che non cambia il senso: un elenco chiuso, non «tutta la
+ * punteggiatura Unicode». Tutto il resto resta: lettere, numeri, trattini, simboli. «✅» → «❌», «~~SDG~~» →
+ * «SDG» (collaudo del 10/12, m4), «5%» → «5» e «10/12» → «10:12» (terzo collaudo, minore 3) cambiano il senso.
  */
-const scheletro = (t) => String(t ?? "").toLowerCase().replace(/(?:(?![-−])[\s\p{P}])+/gu, " ").trim();
+const scheletro = (t) => String(t ?? "").toLowerCase().replace(/[\s.,;:!?…«»"'“”‘’()[\]{}·•]+/gu, " ").trim();
 
 /**
  * Un cambio minore, che non chiede il giro: cambiano solo maiuscole, punteggiatura o spazi, e i numeri sono
@@ -217,11 +240,26 @@ export function coppie(testo, cosa) {
  * chiama decide se è un freno rosso (controlla) o un errore che ferma (piano, chiudi). Mai un numero inventato.
  */
 export function tettoDalRegistro(registro) {
-  const f = (registro?.fatti || []).find((x) => x?.id === TETTO_ID);
-  const m = String(f?.valore ?? "").match(/fino a (\d+) senior/i);
+  return tettoDalTesto((registro?.fatti || []).find((x) => x?.id === TETTO_ID)?.valore);
+}
+
+function tettoDalTesto(valore) {
+  const m = String(valore ?? "").match(/fino a (\d+) senior/i);
   if (!m) return null;
   const n = Number(m[1]);
   return n >= 1 && n <= TETTO_MASSIMO ? n : null;
+}
+
+/**
+ * Il tetto che valeva a un'ora data, letto dalla storia del fatto e non dal verbale (terzo collaudo, minore 7:
+ * un `tetto_del_registro` scritto a mano non si crede sulla parola). null = la storia non lo dice.
+ */
+export function tettoAllOra(registro, quando) {
+  const f = (registro?.fatti || []).find((x) => x?.id === TETTO_ID);
+  if (!f || typeof quando !== "string") return null;
+  if (quando >= String(f.aggiornato ?? "")) return tettoDalTesto(f.valore);
+  const voce = (Array.isArray(f.storia) ? f.storia : []).filter((s) => typeof s?.fino_a === "string" && s.fino_a > quando).sort((a, b) => (a.fino_a < b.fino_a ? -1 : 1))[0];
+  return voce ? tettoDalTesto(voce.valore) : null;
 }
 
 function tettoObbligatorio(registro) {
@@ -241,8 +279,8 @@ export function giroCheCopre(giri, fatto) {
  * un giro su cinque fatti ha un id diverso da quello di uno solo dei cinque, e il seguito su uno solo
  * (il responsabile aggiunto dopo, collaudo del 10/12 m3) deve ritrovarlo. Ogni fatto deve averne almeno uno.
  */
-export function giriDelSeguito(giri, fatti) {
-  const perFatto = fatti.map((f) => giroCheCopre(giri, f));
+export function giriDelSeguito(giri, fatti, inizio = INIZIO) {
+  const perFatto = fatti.map((f) => giriDelFatto(giri, f, inizio).giri);
   if (!perFatto.length || perFatto.some((x) => !x.length)) return [];
   return [...new Set(perFatto.flat())];
 }
@@ -612,7 +650,7 @@ export async function comandoPiano(argv) {
   piano.tetto_del_registro = base;
   piano.firma = firma;
   if (seguito) {
-    sceltaDelSeguito(piano, giri, flags.solo, senior, base);
+    sceltaDelSeguito(piano, giri, flags.solo, senior, base, fatti);
     const responsabili = new Set(piano.responsabili);
     if (firma.length < 10 && piano.svegliare.some((c) => !responsabili.has(c.senior))) throw new ErroreUso('il seguito sveglia senior oltre il tetto: serve il sì di Nicola, scritto: --firma "Nicola, in chat alle 14:05: sì agli altri due". Senza firma si risvegliano solo i responsabili rimasti senza risposta');
   }
@@ -623,7 +661,7 @@ export async function comandoPiano(argv) {
   for (const s of scartate) piano.avvisi.push(`parola scartata «${s.parola}»: ${s.motivo}`);
   if (flags.parole === undefined) piano.avvisi.push('nessuna --parole: ho cercato solo l\'id del fatto e le frasi vecchie. Aggiungi le parole della notizia, per esempio --parole "partita IVA|Caffè di Piacenza"');
   for (const f of seguito ? [] : fatti) {
-    const gia = giroCheCopre(giri, f);
+    const gia = giriDelFatto(giri, f).giri;
     if (!gia.length) continue;
     const risposto = giaSvegliati(gia);
     const senza = (Array.isArray(f.responsabili) ? f.responsabili : []).map(nomeSenior).filter((s) => !risposto.has(s));
@@ -645,8 +683,8 @@ export async function comandoPiano(argv) {
  * (quelli che il giro di prima aveva «da chiedere a Nicola», o quelli scritti in --solo), mai due volte la
  * stessa persona. Cambia il piano sul posto.
  */
-export function sceltaDelSeguito(piano, giri, solo, senior, base) {
-  const prima = giriDelSeguito(giri, piano.fatti);
+export function sceltaDelSeguito(piano, giri, solo, senior, base, fatti = piano.fatti) {
+  const prima = giriDelSeguito(giri, fatti);
   if (!prima.length) throw new ErroreUso(`--seguito vuole un giro già chiuso su ${piano.fatti.map((f) => `«${f.id}»`).join(", ")} così com'è adesso: non ce n'è. Fai prima il giro normale`);
   const notizia = [...new Set(prima.map((g) => g.notizia))].join(", ");
   const gia = giaSvegliati(prima);
@@ -674,7 +712,7 @@ export function sceltaDelSeguito(piano, giri, solo, senior, base) {
 
 export function testoDelPiano(piano, salva) {
   const r = [];
-  r.push(`📣 Giro della notizia n-${piano.impronta}${piano.seguito_di ? " (seguito, col sì di Nicola)" : ""} · ${piano.fatti.map((f) => f.id).join(", ")}`);
+  r.push(`📣 Giro della notizia n-${piano.impronta}${piano.seguito_di ? (String(piano.firma ?? "").trim().length >= 10 ? " (seguito, col sì di Nicola)" : " (seguito: solo responsabili rimasti senza risposta)") : ""} · ${piano.fatti.map((f) => f.id).join(", ")}`);
   r.push(`Parole cercate: ${piano.parole.join(" · ") || "(nessuna)"}`);
   r.push(`Da svegliare adesso: ${piano.svegliare.length} su un tetto di ${piano.tetto}${piano.firma ? ` (firmato: ${piano.firma})` : ""}.`);
   for (const c of piano.svegliare) r.push(`  · ${c.senior} [${c.gruppo}] — ${c.motivi.map((m) => m.testo).join("; ")}`);
@@ -760,7 +798,9 @@ export async function comandoChiudi(argv, { adesso } = {}) {
   }
   const giro = {
     quando: adesso || ora(),
-    notizia: `n-${piano.impronta}`,
+    // Il seguito ha un numero suo (terzo collaudo, minore 5): su un fatto solo l'impronta è la stessa del giro di
+    // partenza, e due giri con lo stesso numero, uno che cita sé stesso, non si leggono.
+    notizia: seguito ? `${notizia}-seguito-${giri.giri.filter((g) => String(g?.notizia ?? "").startsWith(`${notizia}-seguito-`)).length + 1}` : notizia,
     fatti: attuali.map((f) => ({ id: f.id, aggiornato: f.aggiornato, impronta: impronta([f]) })),
     parole: Array.isArray(piano.parole) ? piano.parole : [],
     ...(seguito ? { seguito_di: piano.seguito_di } : {}),
@@ -810,7 +850,7 @@ function ora() {
  * impronta del valore (il legame è un campo apposta, confrontato per uguaglianza: scorciatoia 22), e ogni
  * suo responsabile ha risposto. Due cambi nello stesso minuto non si coprono a vicenda.
  */
-export function controllo({ registro, senior, giri, inizio = INIZIO, soloFatti = null, nuoviGiri = null }) {
+export function controllo({ registro, senior, giri, inizio = INIZIO, soloFatti = null, nuoviGiri = null, nuoviSulRamo = null }) {
   const rossi = [];
   let cambiati = 0;
   let minori = 0;
@@ -839,16 +879,18 @@ export function controllo({ registro, senior, giri, inizio = INIZIO, soloFatti =
     if (ultima && ultima > agg) rossi.push(`«${f.id}»: la storia arriva al ${ultima} ma l'aggiornamento dice ${agg}: l'ora è stata ritoccata a mano`);
     if (agg < inizio) continue;
     cambiati++;
-    const suoi = giroCheCopre(giri, f);
-    if (!suoi.length) {
-      // Il cambio si misura da quello che i senior sanno, non dal valore subito prima (G1).
-      if (cambioMinore(valoreDiPartenza(f, giri, inizio), f.valore)) {
-        minori++;
-        continue;
-      }
+    // Il cambio si misura da quello che i senior sanno, non dal valore subito prima (G1). Un fatto nato su
+    // questo ramo senza `nato` scritto si tratta come nato dopo il freno (terzo collaudo, minore 4).
+    const fm = nuoviSulRamo?.has(f.id) && typeof f.nato !== "string" ? { ...f, nato: inizio } : f;
+    const { giri: suoi, coperto, minore } = giriDelFatto(giri, fm, inizio);
+    if (!coperto && !minore) {
       rossi.push(`«${f.id}» è cambiato il ${agg} e nessun giro della notizia lo copre: node cervello/notizia.mjs piano ${f.id}`);
       continue;
     }
+    if (!coperto) minori++;
+    // Un ritocco di forma non toglie il controllo dei responsabili sulla versione annunciata (G1-bis); se il
+    // valore che i senior sanno è di prima del freno, non c'è un giro da cui pretendere risposte.
+    if (!suoi.length) continue;
     const risposto = new Set(suoi.flatMap((g) => (Array.isArray(g.svegliati) ? g.svegliati : []).filter((s) => String(s?.esito ?? "").trim().length >= ESITO_MINIMO).map((s) => nomeSenior(s?.senior))));
     for (const s of Array.isArray(r) ? r : []) {
       if (!risposto.has(nomeSenior(s))) rossi.push(`«${f.id}»: il responsabile «${s}» non ha risposto nel giro della notizia: node cervello/notizia.mjs piano ${f.id} --seguito --solo ${nomeSenior(s)}`);
@@ -859,13 +901,15 @@ export function controllo({ registro, senior, giri, inizio = INIZIO, soloFatti =
     const firmato = String(g?.firma ?? "").trim().length >= 10;
     // Un giro si misura col tetto che valeva quando è stato chiuso, scritto nel verbale (G2): se Nicola
     // abbassa il tetto domani, il giro di ieri resta in regola. Il verbale non si riscrive.
-    const limite = Number.isInteger(g?.tetto_del_registro) ? g.tetto_del_registro : Number.isInteger(g?.tetto) ? g.tetto : tetto;
+    // E non si crede sulla parola: se la storia del fatto dice il tetto di quell'ora, vale quello (minore 7).
+    const scritto = Number.isInteger(g?.tetto_del_registro) ? g.tetto_del_registro : Number.isInteger(g?.tetto) ? g.tetto : tetto;
+    const limite = tettoAllOra(registro, g?.quando) ?? scritto;
     // Un seguito che risveglia solo responsabili rimasti senza risposta non va oltre il tetto: niente firma (M3).
     const soloResponsabili = Array.isArray(g?.svegliati) && g.svegliati.length > 0 && g.svegliati.every((s) => s?.gruppo === "responsabile");
     if (g?.seguito_di && !firmato && !soloResponsabili) rossi.push(`il giro ${g?.notizia} del ${g?.quando} è un seguito, cioè senior oltre il tetto, senza la firma di Nicola`);
     else if (limite != null && quanti > limite && !firmato) rossi.push(`il giro ${g?.notizia} del ${g?.quando} ha svegliato ${quanti} senior, oltre il tetto di ${limite}, senza la firma di Nicola`);
   }
-  return { rossi, fatti: registro.fatti.length, cambiati, minori, tetto };
+  return { rossi, fatti: registro.fatti.length, cambiati, minori, tetto, soloRamo: Boolean(soloFatti) };
 }
 
 /**
@@ -873,11 +917,13 @@ export function controllo({ registro, senior, giri, inizio = INIZIO, soloFatti =
  * niente base, file che sulla base non c'era ancora): chi chiama decide cosa fare. Passa dall'esecutore unico
  * di git (`gitLetto`, malattia «git-letto-senza-tetto»): il registro pesa già centinaia di KB.
  */
-async function comeSullaBase(rel, base) {
+async function laBase(base) {
   try {
     const { gitLetto } = await import(pathToFileURL(join(QUI, "git-github.mjs")).href);
     const mb = gitLetto(["merge-base", "HEAD", base], RADICE, { timeout: 30_000 });
-    return mb ? gitLetto(["show", `${mb}:${rel}`], RADICE, { timeout: 30_000 }) : null;
+    const head = gitLetto(["rev-parse", "HEAD"], RADICE, { timeout: 30_000 });
+    if (!mb || !head) return null;
+    return { mb, head, leggi: (rel) => gitLetto(["show", `${mb}:${rel}`], RADICE, { timeout: 30_000 }) };
   } catch {
     return null;
   }
@@ -885,7 +931,10 @@ async function comeSullaBase(rel, base) {
 
 /**
  * Cosa ha cambiato questo ramo rispetto alla base: i fatti nuovi o con valore, ora o responsabili diversi,
- * e i giri che sulla base non c'erano. null = la base non si legge.
+ * i giri che sulla base non c'erano, e i fatti dei giri della base che sul ramo mancano o sono cambiati (terzo
+ * collaudo, G3-bis: un giro cancellato o svuotato è un cambio del ramo, anche se nessun fatto si muove).
+ * `nuoviSulRamo`: i fatti che sulla base non c'erano. `aMano`: valore cambiato con la stessa ora, cioè
+ * scritto a mano senza `registra` (minore 1). null = la base non si legge.
  */
 export function cambiatiDalRamo(registro, giri, testoRegistroBase, testoGiriBase) {
   let fattiBase;
@@ -905,7 +954,15 @@ export function cambiatiDalRamo(registro, giri, testoRegistroBase, testoGiriBase
     giriBase = [];
   }
   const visti = new Set(giriBase.map((g) => JSON.stringify(g)));
-  return { soloFatti, nuoviGiri: giri.filter((g) => !visti.has(JSON.stringify(g))) };
+  const sulRamo = new Set(giri.map((g) => JSON.stringify(g)));
+  for (const g of giriBase) {
+    if (sulRamo.has(JSON.stringify(g))) continue;
+    for (const x of Array.isArray(g?.fatti) ? g.fatti : []) if (typeof x?.id === "string") soloFatti.add(x.id);
+  }
+  const base = new Map(fattiBase.map((f) => [f?.id, f]));
+  const nuoviSulRamo = new Set(registro.fatti.filter((f) => !base.has(f.id)).map((f) => f.id));
+  const aMano = registro.fatti.filter((f) => base.has(f.id) && String(base.get(f.id)?.valore ?? "") !== String(f.valore ?? "") && String(base.get(f.id)?.aggiornato ?? "") === String(f.aggiornato ?? "")).map((f) => f.id);
+  return { soloFatti, nuoviGiri: giri.filter((g) => !visti.has(JSON.stringify(g))), nuoviSulRamo, aMano };
 }
 
 /**
@@ -944,17 +1001,34 @@ export async function comandoControlla(argv) {
     const base = flags.base || "origin/main";
     // Il nome passa a git come argomento: uno che comincia con «-» sarebbe letto come un'opzione di git.
     if (!/^[\w.@{}~^/][\w.@{}~^/-]*$/.test(base)) throw new ErroreUso(`--base vuole il nome di un ramo o di un commit, non «${base}»`);
-    const delta = cambiatiDalRamo(registro, giri, await comeSullaBase(REGISTRO_REL, base), await comeSullaBase(GIRI_REL, base));
-    if (!delta) nota = `⚪ il registro com'era su ${base} non si legge: controllo tutti i fatti.`;
+    const b = await laBase(base);
+    const testoBaseRegistro = b ? b.leggi(REGISTRO_REL) : null;
+    const testoBaseGiri = b ? b.leggi(GIRI_REL) : null;
+    const comeOra = (percorso) => {
+      try {
+        return readFileSync(percorso, "utf8").trim();
+      } catch {
+        return null;
+      }
+    };
+    // Sulla base stessa (il push su main, cartella pulita) il ramo non ha niente di suo: si controlla tutto,
+    // così il debito entrato in main lo vede almeno la CI di main (terzo collaudo, G3-bis).
+    const sullaBase = Boolean(b && b.mb === b.head && testoBaseRegistro === comeOra(P.registro()) && testoBaseGiri === comeOra(P.giri()));
+    const delta = b && !sullaBase ? cambiatiDalRamo(registro, giri, testoBaseRegistro, testoBaseGiri) : null;
+    if (sullaBase) nota = `⚪ questo è ${base} stesso, senza commit suoi: controllo tutti i fatti.`;
+    else if (!delta) nota = `⚪ il registro com'era su ${base} non si legge: controllo tutti i fatti.`;
     else {
-      esito = controllo({ registro, senior, giri, ...delta });
+      // Un senior cancellato sul ramo lascia un fatto senza responsabile vero: quel fatto entra nel controllo.
+      for (const f of registro.fatti) if ((Array.isArray(f.responsabili) ? f.responsabili : []).some((s) => !senior.has(nomeSenior(s)))) delta.soloFatti.add(f.id);
+      esito = controllo({ registro, senior, giri, soloFatti: delta.soloFatti, nuoviGiri: delta.nuoviGiri, nuoviSulRamo: delta.nuoviSulRamo });
+      for (const id of delta.aMano) esito.rossi.push(`«${id}»: il valore è cambiato senza cambiare l'ora: scritto a mano, senza registra. Rifallo con node cervello/coerenza-fatti.mjs registra ${id} "<valore>"`);
       const fuori = tutto.rossi.filter((r) => !esito.rossi.includes(r));
       nota = `Solo quello che questo ramo ha cambiato rispetto a ${base}: ${delta.soloFatti.size} fatti, ${delta.nuoviGiri.length} giri.${fuori.length ? ` ⚠️ Fuori da questo ramo restano ${fuori.length} cose da sistemare: le vede \`node cervello/notizia.mjs controlla\`.` : ""}`;
     }
   }
   const sospesi = giriInSospeso();
   esito.rossi = esito.rossi.map((r) => {
-    const id = (r.match(/^«([^»]+)» è cambiato/) || [])[1];
+    const id = (r.match(/^«([^»]+)»/) || [])[1];
     return id && sospesi.has(id) ? `${r} — c'è un giro lasciato a metà in ${sospesi.get(id)}: sveglia chi manca e chiudilo` : r;
   });
   if (flags.json) console.log(JSON.stringify({ ...esito, nota }, null, 2));
@@ -964,7 +1038,8 @@ export async function comandoControlla(argv) {
     if (esito.rossi.length) {
       console.log(`⛔ ${esito.rossi.length} cose da sistemare:`);
       for (const r of esito.rossi) console.log(`   - ${r}`);
-    } else if (!esito.cambiati) console.log(`⚪ Ogni fatto ha un responsabile. Nessun fatto cambiato dal ${INIZIO}: nessun giro da controllare.`);
+    } else if (!esito.cambiati && esito.soloRamo) console.log(`⚪ Questo ramo non cambia fatti dal ${INIZIO}: nessun giro da controllare.`);
+    else if (!esito.cambiati) console.log(`⚪ Ogni fatto ha un responsabile. Nessun fatto cambiato dal ${INIZIO}: nessun giro da controllare.`);
     else if (esito.cambiati === esito.minori) console.log(`⚪ Ogni fatto ha un responsabile. Dal ${INIZIO} solo cambi minori (maiuscole, punteggiatura, spazi): nessun giro da controllare.`);
     else console.log("✅ Ogni fatto ha un responsabile e ogni fatto cambiato ha il suo giro, con la risposta dei responsabili.");
   }
