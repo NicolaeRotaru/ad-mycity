@@ -545,6 +545,79 @@
         "traffic-manager"
       ],
       "in_panchina": []
+    },
+    {
+      "quando": "2026-12-11 00:41",
+      "notizia": "n-d874f17625",
+      "fatti": [
+        {
+          "id": "pricing.commissione",
+          "aggiornato": "2026-12-11 00:40",
+          "impronta": "d874f17625"
+        }
+      ],
+      "parole": [
+        "pricing.commissione",
+        "commissione,10%,strada B"
+      ],
+      "tetto": 8,
+      "tetto_del_registro": 8,
+      "firma": "",
+      "svegliati": [
+        {
+          "senior": "finanza",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «pricing.commissione»",
+            "kit: 2 righe (es. «- **Strada B: senza partita IVA MyCity non incassa niente** (`fiscale.partita-iva`, `pricing.commissione`,»)",
+            "quaderno: 1 righe (es. «- 2026-12-11 00:18 · notizia n-04e9c544a8, strada B sulla partita IVA (fatti fiscale.partita-iva + pricing.commissione + sdg.pagamento + pri»)"
+          ],
+          "esito": "Nessun conto cambia: con la strada B MyCity non trattiene niente, niente da ricalcolare. Riga ESITO nel quaderno (11/12 00:41). Nel kit, riga 102, aggiunta la mezza riga: «legge la percentuale della regola, non la prima che compare nel testo». Il test 19 su 19 non l ha rilanciato."
+        },
+        {
+          "senior": "pricing-scientist",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «pricing.commissione»",
+            "kit: 1 righe (es. «**Stato reale di MyCity (aggiornato 2026-12-11 00:26, fonte: `fiscale.partita-iva`, `pricing.commissione`,»)"
+          ],
+          "esito": "Ritocco solo di forma, la sostanza non cambia. Riga ESITO nel quaderno (11/12 00:41) con la lezione: niente numeri nella frase di stato di un fatto letto da una macchina. Test non rilanciato."
+        },
+        {
+          "senior": "commercialista",
+          "gruppo": "card",
+          "motivi": [
+            "card #330 «Chiedi a un commercialista se MyCity può lavorare senza partita IVA finché non incassa nie»"
+          ],
+          "esito": "Riga ESITO nel quaderno (11/12 00:41). Ritocco solo di forma: nessun numero fiscale cambia, la card #330 resta com è; senza partita IVA non c è commissione da fatturare né da dichiarare."
+        }
+      ],
+      "mancati": [],
+      "esclusi": [],
+      "da_chiedere_a_nicola": [],
+      "altri_possibili": [
+        "punti-ritiro",
+        "copywriter-campagne",
+        "business-case-negozio",
+        "claim-pubblicitari",
+        "controllo-gestione",
+        "gestione-obiezioni",
+        "menu-engineering",
+        "rete-vendita-esterna",
+        "vendite",
+        "brand-fondatore",
+        "correttore-bozze",
+        "prodotto-servizi",
+        "produttori-agricoli",
+        "supporto-negozi",
+        "vendite-aziende",
+        "visual-merchandiser",
+        "contabilita",
+        "growth-monetizzazione",
+        "content-social",
+        "fidelity-negozi"
+      ],
+      "in_panchina": []
     }
   ]
 }
