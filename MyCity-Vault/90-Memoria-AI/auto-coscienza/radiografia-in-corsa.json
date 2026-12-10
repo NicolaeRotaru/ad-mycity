@@ -1,43 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 02:27",
+  "aggiornato": "2026-12-10 02:35",
   "scansioni": [
-    {
-      "quando": "2026-10-31 09:56",
-      "casa": "marketplace",
-      "dimensione": "dati-analytics",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "lib/analytics/posthog.tsx": "b5cae6b1dbd3"
-      }
-    },
-    {
-      "quando": "2026-10-31 09:57",
-      "casa": "marketplace",
-      "dimensione": "deploy-sre",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 5,
-      "schede": [
-        "Anche la prova mensile di ripristino della copia fallisce senza avvisare nessuno",
-        "Il ritorno indietro non sa a quale rilascio punta davvero il dominio dopo un ritorno indietro precedente",
-        "Dopo un ritorno indietro, al rilascio dopo si può tornare di nuovo al rilascio rotto già scartato, e non a quello che usano i clienti",
-        "La copia notturna che resta appesa fino al limite dei 30 minuti viene annullata e non suona l'allarme",
-        "Se la copia notturna supera i 30 minuti e il lavoro viene fermato, l'allarme probabilmente non parte"
-      ],
-      "nota": "",
-      "file": {
-        ".github/workflows/backup-db.yml": "0c54ac1c57ec",
-        ".github/workflows/deploy-dopo-ci.yml": "4c0260b610fe",
-        "scripts/prova-di-fumo.mjs": "307a82586b5a"
-      }
-    },
     {
       "quando": "2026-10-31 09:57",
       "casa": "marketplace",
@@ -7651,6 +7615,47 @@
         "pannello/src/components/ufficio/Ufficio.tsx": "0a22fbc15a42",
         "pannello/src/lib/ufficio/chat.ts": "2b1f219b105c",
         "pannello/src/lib/ufficio/ferma.ts": "94797187b6fb"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:35",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/ufficio/compito/esito/route.ts": "0bf816a1b67b",
+        "pannello/src/app/api/ufficio/compito/ferma/route.ts": "17ca4f832aed",
+        "pannello/src/app/api/ufficio/orfani/route.ts": "ae6cf49e46a0",
+        "pannello/src/app/api/ufficio/turno/route.ts": "0af2b1f06afe"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:35",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "0a22fbc15a42",
+        "pannello/src/lib/obsidian.ts": "b4d688ab2c79",
+        "pannello/src/lib/serratura.ts": "7f6b475ac32d",
+        "pannello/src/lib/store.ts": "a4d115fa780e",
+        "pannello/src/lib/ufficio/caccia.ts": "96a088c96ca6",
+        "pannello/src/lib/ufficio/chat.ts": "2b1f219b105c",
+        "pannello/src/lib/ufficio/compito.ts": "499709d9dca7",
+        "pannello/src/lib/ufficio/ferma.ts": "94797187b6fb",
+        "pannello/src/lib/ufficio/posti-veri.ts": "e860ae7d25a4",
+        "pannello/src/lib/ufficio/turno.ts": "41f966a74c91",
+        "pannello/src/lib/ufficio/via-ad.ts": "dcc11fd3160c"
       }
     }
   ]
