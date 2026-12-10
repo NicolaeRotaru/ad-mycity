@@ -33,7 +33,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ### 🔴 #337 — Accendi il controllo delle schede e fai correggere quelle di Pane Quotidiano · ⏳ accodata 2026-12-10 00:45 · @qualita-schede
 
-Il flusso 21b guarda ogni mattina tutte le schede; ti scrive su Telegram se qualcosa cambia. È spento. Ha trovato tre alimenti di Pane Quotidiano in vendita senza allergeni né ingredienti. «ok 337 accendi» per il controllo, «ok 337 schede» per le correzioni al fornaio. Prima di accenderlo, il controllo va allineato alle regole nuove del sito, che entrano con mycity#433: finché non è fatto, «ok 337 accendi» aspetta.
+Il flusso 21b guarda ogni mattina tutte le schede; ti scrive su Telegram se qualcosa cambia. È spento. Ha trovato tre alimenti di Pane Quotidiano in vendita senza allergeni né ingredienti. «ok 337 accendi» per il controllo, «ok 337 schede» per le correzioni al fornaio. Il controllo è già allineato alle regole nuove del sito. La mycity#433 e la N8N#60 sono entrate stanotte, e il flusso è ricaricato su n8n, spento. «ok 337 accendi» si può dare adesso.
 
 Cosa cambia: una cliente allergica al latte vede «Latte» sul budino e sul pesto prima del carrello.
 Se va bene: il controllo del mattino dopo dice cosa è risolto.
