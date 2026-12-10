@@ -5,7 +5,7 @@
  *   R  la sala riunioni: due senior si sono passati un lavoro nell'ultima ora (ci vanno tutti e due);
  *   I  l'ingresso: il suo primo lavoro in assoluto (un esito solo), nelle ultime 24 ore;
  *   T  le cabine: ha un messaggio pronto per una persona vera. Si accende solo se il dato arriva:
- *      senza dato le cabine restano vuote e la legenda dice «da collegare».
+ *      senza dato le cabine restano vuote e la colonna dice «il dato è da collegare».
  *
  * Funzione pura: niente orologio, niente rete. Chi c'entra davvero lo decide poi `chiAlPosto` del disegno,
  * che conta i posti a sedere: chi non ci sta resta alla sua scrivania.
