@@ -13,7 +13,8 @@
  * Quello che NON fa: non spegne la sessione dell'AD già partita sul piano Max. Il Pannello non ha la chiave di n8n
  * né quella della routine: quel lavoro finisce da solo (al massimo 30 minuti) e la sua risposta viene scartata.
  *
- * Qui le funzioni pure, provate da lib/ufficio-ferma.test.mts; la scrittura sta nella rotta /api/ufficio/compito/ferma.
+ * Qui tutta la logica, provata da lib/ufficio-ferma.test.mts. Le due rotte (/api/ufficio/compito/ferma e la porta
+ * dell'esito) passano solo la lettura e la scrittura del database: così la prova esercita lo stesso codice delle rotte.
  */
 
 /** Gli stati da cui un messaggio si può fermare: dopo «fatto», «errore» o «annullato» non c'è più niente da fermare. */
@@ -73,6 +74,36 @@ export function rispostaFermaMancata(riga: RigaLetta): { status: number; corpo: 
   return { status: 503, corpo: { ok: false, stato: riga.stato, error: "La memoria del Pannello non ha risposto: il messaggio NON è fermato. Riprova." } };
 }
 
+/** Quando la memoria non risponde non si sa se la scrittura è passata: si dice così, non «non è fermato» (collaudo del 10/12). */
+export const FERMA_INCERTO = "La memoria del Pannello non ha risposto: non so se si è fermato. Ricarica la pagina: se il messaggio dice ancora «Ci sta lavorando», premi di nuovo Ferma.";
+
+/** Il testo intero del messaggio, a capo compresi: è quello che torna nella casella per correggerlo (collaudo del 10/12). */
+export function testoDelMessaggio(richiesta: string | null | undefined): string {
+  const r = String(richiesta ?? "");
+  const i = r.indexOf("\nIl compito:\n");
+  return i >= 0 ? r.slice(i + "\nIl compito:\n".length).trim() : "";
+}
+
+/** Le due mani sul database che servono a fermare un messaggio: la rotta passa quelle vere, la prova quelle finte. */
+export type ManiFerma = {
+  cambia: (id: string, stati: string[], patch: { stato: string; risultato: string }) => Promise<(NonNullable<RigaLetta> & { id: string }) | null | "non_collegata">;
+  leggi: (id: string) => Promise<RigaLetta>;
+  adesso: () => Date;
+};
+export type EsitoFerma = { status: number; corpo: { ok: boolean; stato?: string; gia?: boolean; error?: string; testo?: string; riga?: unknown } };
+
+/** Tutto il lavoro della rotta /api/ufficio/compito/ferma, tranne il login (che la rotta fa per prima cosa). */
+export async function fermaMessaggio(corpo: unknown, mani: ManiFerma): Promise<EsitoFerma> {
+  const id = idDaFermare(corpo);
+  if (!id) return { status: 400, corpo: { ok: false, error: "Manca il messaggio da fermare." } };
+  const riga = await mani.cambia(id, [...STATI_FERMABILI], { stato: "annullato", risultato: notaFermato(mani.adesso()) });
+  if (riga === "non_collegata") return { status: 503, corpo: { ok: false, error: FERMA_INCERTO } };
+  if (riga) return { status: 200, corpo: { ok: true, stato: "annullato", testo: testoDelMessaggio(riga.richiesta), riga } };
+  // Niente è cambiato: si rilegge la riga per dire il perché vero (già fermato, risposta appena arrivata, non c'è).
+  const ora = await mani.leggi(id).catch(() => null);
+  return rispostaFermaMancata(ora);
+}
+
 /**
  * La porta dell'esito, quando la riga non è più aperta: se è un messaggio dell'ufficio fermato da Nicola, la risposta
  * di n8n si riceve e si scarta (200), così il flusso non ritenta e non suona l'allarme. Ogni altro caso resta un 409.
@@ -81,4 +112,18 @@ export function esitoSuRigaChiusa(riga: RigaLetta): { status: number; corpo: { o
   if (riga && eDellUfficio(riga) && riga.stato === "annullato")
     return { status: 200, corpo: { ok: true, ignorato: true, motivo: "il messaggio è stato fermato da Nicola: la risposta non si mostra" } };
   return { status: 409, corpo: { ok: false, error: "nessun compito dell'ufficio aperto con questo id" } };
+}
+
+/**
+ * La porta dell'esito dopo il suo compare-and-set: `riga` è quello che ha tornato la scrittura. La rotta lo chiama con la
+ * lettura vera del database; la prova con quella finta.
+ */
+export async function rispostaEsito(
+  riga: { stato: string } | null | "non_collegata",
+  stato: string,
+  rileggi: () => Promise<RigaLetta>,
+): Promise<{ status: number; corpo: { ok: boolean; stato?: string; ignorato?: boolean; motivo?: string; error?: string } }> {
+  if (riga === "non_collegata") return { status: 503, corpo: { ok: false, error: "la memoria del Pannello non risponde: riprova" } };
+  if (riga) return { status: 200, corpo: { ok: true, stato } };
+  return esitoSuRigaChiusa(await rileggi().catch(() => null));
 }

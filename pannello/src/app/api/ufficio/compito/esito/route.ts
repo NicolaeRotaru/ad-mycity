@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { difesaEsitoCompito } from "@/lib/serratura";
 import { cambiaCompitoUfficioSeStato, getLavoroById } from "@/lib/store";
 import { leggiEsito } from "@/lib/ufficio/via-ad";
-import { esitoSuRigaChiusa } from "@/lib/ufficio/ferma";
+import { rispostaEsito } from "@/lib/ufficio/ferma";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -33,10 +33,6 @@ export async function POST(req: NextRequest) {
   if (!esito.ok) return NextResponse.json({ ok: false, error: esito.errore }, { status: 400 });
 
   const riga = await cambiaCompitoUfficioSeStato(esito.id, ["in_attesa", "in_corso"], { stato: esito.stato, risultato: esito.risultato });
-  if (riga === "non_collegata") return NextResponse.json({ ok: false, error: "la memoria del Pannello non risponde: riprova" }, { status: 503 });
-  if (!riga) {
-    const chiusa = esitoSuRigaChiusa(await getLavoroById(esito.id).catch(() => null));
-    return NextResponse.json(chiusa.corpo, { status: chiusa.status });
-  }
-  return NextResponse.json({ ok: true, stato: esito.stato });
+  const fuori = await rispostaEsito(riga, esito.stato, () => getLavoroById(esito.id));
+  return NextResponse.json(fuori.corpo, { status: fuori.status });
 }

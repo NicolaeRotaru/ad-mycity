@@ -527,18 +527,18 @@ export default function Ufficio() {
   };
 
   // Fermare un messaggio già mandato (Nicola, 10/12/2026): la riga passa ad «annullato» e la risposta che arriva dopo
-  // non compare. Le regole sono in @/lib/ufficio/ferma. Torna il motivo se non si è fermato, `null` se è fermo.
+  // non compare. Le regole sono in @/lib/ufficio/ferma. Torna `errore` se non si è fermato; `testo` è il messaggio
+  // intero, a capo compresi, quando si è fermato adesso (vuoto se era già fermo).
   const [fermando, setFermando] = useState<Record<string, true>>({});
-  const fermaCompito = async (id: string): Promise<string | null> => {
-    if (fermando[id]) return null;
+  const fermaCompito = async (id: string): Promise<{ errore: string | null; testo: string }> => {
     setFermando((f) => ({ ...f, [id]: true }));
     try {
       const r = await fetch("/api/ufficio/compito/ferma", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
       const j = await r.json().catch(() => null);
-      if (r.ok && j?.ok) return null;
-      return r.status === 401 ? "Il login è scaduto: ricarica la pagina e rimetti la password." : j?.error || `Il Pannello ha risposto ${r.status}: il messaggio NON è fermato.`;
+      if (r.ok && j?.ok) return { errore: null, testo: typeof j.testo === "string" ? j.testo : "" };
+      return { errore: r.status === 401 ? "Il login è scaduto: ricarica la pagina e rimetti la password." : j?.error || `Il Pannello ha risposto ${r.status}: il messaggio NON è fermato.`, testo: "" };
     } catch {
-      return "Non ho raggiunto il Pannello: il messaggio NON è fermato. Riprova.";
+      return { errore: "Non ho raggiunto il Pannello: non so se si è fermato. Ricarica la pagina e guarda.", testo: "" };
     } finally {
       setFermando((f) => {
         const resto = { ...f };
@@ -549,14 +549,17 @@ export default function Ufficio() {
       carica();
     }
   };
-  const tastoFerma = (c: CompitoUfficio, dopo: (errore: string | null) => void) =>
+  const tastoFerma = (c: CompitoUfficio, dopo: (esito: { errore: string | null; testo: string }) => void) =>
     siPuoFermare(c.stato) && (
       <button
         type="button"
         disabled={Boolean(fermando[c.id])}
         aria-label={`Ferma il messaggio «${c.testo.slice(0, 60)}»`}
         title="Ferma questo messaggio: la risposta non arriverà qui"
-        onClick={async () => dopo(await fermaCompito(c.id))}
+        onClick={async () => {
+          if (fermando[c.id]) return;
+          dopo(await fermaCompito(c.id));
+        }}
         className="ml-auto inline-flex items-center gap-[5px] rounded-[8px] border border-[rgba(255,236,214,0.18)] bg-transparent px-[8px] py-[2px] text-[12px] font-semibold text-[#e6dccf] disabled:opacity-50 uf-g"
       >
         <span aria-hidden className="inline-block h-[8px] w-[8px] rounded-[2px] bg-current" />
@@ -720,7 +723,7 @@ export default function Ufficio() {
                       {c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)}
                     </button>
                   )}
-                  {tastoFerma(c, (e) => e && window.alert(e))}
+                  {tastoFerma(c, ({ errore }) => errore && window.alert(errore))}
                 </div>
                 <div className="line-clamp-2 break-words text-[#e6dccf]">{c.testo}</div>
                 {c.risposta ? (
@@ -740,6 +743,8 @@ export default function Ufficio() {
 
   // ── la chat «Chiedi alla squadra» (più conversazioni, archivio, ultimi scambi) ────────────────
   const [chat, setChat] = useState("");
+  const chatOra = useRef(chat);
+  chatOra.current = chat;
   const [sceltoChat, setSceltoChat] = useState<string | null>(null);
   const [invioChat, setInvioChat] = useState<{ stato: "fermo" | "invio" | "ok" | "errore"; messaggio?: string }>({ stato: "fermo" });
   const [chatAttiva, setChatAttiva] = useState<string | null>(null);
@@ -1205,11 +1210,12 @@ export default function Ufficio() {
                       <span className="font-bold">{c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)}</span>
                       <span style={{ color: st.colore }}>· {st.parola}</span>
                       <span className="text-[#9d9282]">{quando(c.creato)}</span>
-                      {tastoFerma(c, (e) => {
-                        if (e) return setInvioChat({ stato: "errore", messaggio: e });
+                      {tastoFerma(c, ({ errore, testo }) => {
+                        if (errore) return setInvioChat({ stato: "errore", messaggio: errore });
                         // Il testo fermato torna nella casella, se è vuota: di solito si ferma per correggerlo e rimandarlo.
-                        const torna = !chat.trim() && c.testo && !c.testo.endsWith("…");
-                        if (torna) setChat(c.testo);
+                        // La casella si guarda com'è ADESSO (chatOra), non com'era quando il tasto è stato disegnato.
+                        const torna = Boolean(testo) && !chatOra.current.trim();
+                        if (torna) setChat((v) => (v.trim() ? v : testo));
                         setInvioChat({
                           stato: "ok",
                           messaggio: `Fermato: la risposta di ${c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)} non arriverà qui.${torna ? " Il testo è tornato nella casella: correggilo e rimandalo." : ""}`,

@@ -6,7 +6,8 @@
  * c'era più modo di fermarlo: il tasto «Annulla» c'era solo per «in coda», e nella chat non c'era niente. La risposta
  * arrivava comunque, fino a mezz'ora dopo.
  *
- * Questa prova gira il giro vero contro un database finto che applica i filtri del compare-and-set come Postgres:
+ * Questa prova gira il giro vero contro un database finto che applica i filtri del compare-and-set come Postgres,
+ * con le stesse funzioni che chiamano le due rotte (fermaMessaggio e rispostaEsito, collaudo del 10/12):
  * un messaggio in corso si ferma, la risposta che n8n rimanda dopo NON lo riapre, e a n8n si risponde 200 così il
  * flusso non ritenta. Prova anche che i messaggi già finiti non si «fermano» e che la conversazione lo dice all'AD.
  *
@@ -14,7 +15,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { esitoSuRigaChiusa, idDaFermare, notaFermato, oraPiacenzaBreve, rispostaFermaMancata, siPuoFermare, STATI_FERMABILI } from "./ufficio/ferma.ts";
+import { esitoSuRigaChiusa, fermaMessaggio, FERMA_INCERTO, idDaFermare, notaFermato, oraPiacenzaBreve, rispostaEsito, siPuoFermare, STATI_FERMABILI, testoDelMessaggio } from "./ufficio/ferma.ts";
 import { contestoChat } from "./ufficio/chat.ts";
 import { preparaCompito } from "./ufficio/compito.ts";
 
@@ -44,15 +45,24 @@ function databaseConUnaRiga(riga: Riga) {
   return riga;
 }
 const json = (x: unknown, status = 200) => new Response(JSON.stringify(x), { status, headers: { "Content-Type": "application/json" } });
+const CHAT = "11111111-2222-4333-8444-555555555555";
+const SQUADRA = { stanze: [{ titolo: "Engineering", membri: [{ nome: "security" }] }] };
+const TESTO = "muovi per gli uffici\n\n- solo per farmi vedere\n- che lo sai fare";
+// La richiesta vera, costruita come la costruisce la rotta che manda il compito.
+const pronto = preparaCompito({ senior: "security", testo: TESTO, chat: CHAT }, SQUADRA as never, new Date("2026-12-09T23:47:00Z"));
+if (!pronto.ok) throw new Error("prova storta: il compito non si prepara");
+const RICHIESTA = pronto.richiesta;
 const rigaUfficio = (stato: string, risultato = ""): Riga => ({
   id: ID,
   created_at: "2026-12-09T23:47:00Z",
   updated_at: "2026-12-09T23:47:00Z",
   stato,
-  richiesta: "[ufficio] Compito dato da Nicola dall'ufficio del Pannello a security.\nChat: c1\nIl compito:\nmuovi per gli uffici solo per farmi vedere che lo sai fare",
+  richiesta: RICHIESTA,
   risultato,
   esperto: "security",
 });
+/** Le mani della rotta ferma: quelle vere di store.ts, sopra il database finto. */
+const mani = (adesso = "2026-12-09T23:48:00Z") => ({ cambia: store.cambiaCompitoUfficioSeStato, leggi: store.getLavoroById, adesso: () => new Date(adesso) });
 
 test("si fermano solo i messaggi in coda o in corso", () => {
   assert.deepEqual([...STATI_FERMABILI], ["in_attesa", "in_corso"]);
@@ -75,50 +85,62 @@ test("la nota dice chi l'ha fermato e quando, con l'ora di Piacenza", () => {
 test("il giro vero: il messaggio in corso si ferma e la risposta che arriva dopo non lo riapre", async () => {
   const riga = databaseConUnaRiga(rigaUfficio("in_corso", "L'AD ci sta lavorando sul tuo piano Max, passando da n8n."));
 
-  // 1. Nicola preme «Ferma»: lo stesso compare-and-set della rotta /api/ufficio/compito/ferma.
-  const fermata = await store.cambiaCompitoUfficioSeStato(ID, [...STATI_FERMABILI], { stato: "annullato", risultato: notaFermato(new Date("2026-12-09T23:48:00Z")) });
-  assert.ok(fermata && fermata !== "non_collegata", "il messaggio in corso deve fermarsi");
+  // 1. Nicola preme «Ferma»: lo stesso lavoro della rotta /api/ufficio/compito/ferma.
+  const fermata = await fermaMessaggio({ id: ID }, mani());
+  assert.equal(fermata.status, 200, JSON.stringify(fermata.corpo));
   assert.equal(riga.stato, "annullato");
   assert.match(riga.risultato, /^Fermato da Nicola il 10\/12 alle 00:48/);
+  assert.equal(fermata.corpo.testo, TESTO, "torna il testo intero, a capo compresi, per rimetterlo nella casella");
 
-  // 2. n8n rimanda la risposta dell'AD: lo stesso compare-and-set della rotta dell'esito non trova niente da cambiare.
-  const tardiva = await store.cambiaCompitoUfficioSeStato(ID, ["in_attesa", "in_corso"], { stato: "fatto", risultato: "Ecco il giro per gli uffici…" });
-  assert.equal(tardiva, null, "la risposta tardiva non deve cambiare la riga");
-  assert.equal(riga.stato, "annullato");
+  // 2. n8n rimanda la risposta dell'AD: lo stesso lavoro della porta dell'esito.
+  const scritta = await store.cambiaCompitoUfficioSeStato(ID, ["in_attesa", "in_corso"], { stato: "fatto", risultato: "Ecco il giro per gli uffici…" });
+  const risposta = await rispostaEsito(scritta, "fatto", () => store.getLavoroById(ID));
+  assert.equal(riga.stato, "annullato", "la risposta tardiva non deve cambiare la riga");
   assert.doesNotMatch(riga.risultato, /giro per gli uffici/);
-
   // 3. A n8n si risponde 200 «ignorato»: così il flusso 28 non ritenta e non suona l'allarme di flusso rotto.
-  const risposta = esitoSuRigaChiusa(await store.getLavoroById(ID));
   assert.equal(risposta.status, 200);
   assert.equal(risposta.corpo.ignorato, true);
 
-  // 4. Un secondo «Ferma» (da un'altra scheda) non fa danni: la rotta dice «era già fermo».
-  const ancora = await store.cambiaCompitoUfficioSeStato(ID, [...STATI_FERMABILI], { stato: "annullato", risultato: "altro" });
-  assert.equal(ancora, null);
-  const mancata = rispostaFermaMancata(await store.getLavoroById(ID));
-  assert.equal(mancata.status, 200);
-  assert.equal(mancata.corpo.gia, true);
-  assert.match(riga.risultato, /^Fermato da Nicola/, "il secondo tocco non riscrive la nota");
+  // 4. Un secondo «Ferma» (da un'altra scheda) non fa danni: la rotta dice «era già fermo» e non riscrive la nota.
+  const ancora = await fermaMessaggio({ id: ID }, mani("2026-12-09T23:59:00Z"));
+  assert.equal(ancora.status, 200);
+  assert.equal(ancora.corpo.gia, true);
+  assert.match(riga.risultato, /alle 00:48/, "il secondo tocco non riscrive la nota");
+});
+
+test("la porta dell'esito, senza stop, salva la risposta come prima", async () => {
+  const riga = databaseConUnaRiga(rigaUfficio("in_corso"));
+  const scritta = await store.cambiaCompitoUfficioSeStato(ID, ["in_attesa", "in_corso"], { stato: "fatto", risultato: "Ecco la risposta." });
+  const risposta = await rispostaEsito(scritta, "fatto", () => store.getLavoroById(ID));
+  assert.deepEqual(risposta, { status: 200, corpo: { ok: true, stato: "fatto" } });
+  assert.equal(riga.stato, "fatto");
+  assert.equal((await rispostaEsito("non_collegata", "fatto", async () => null)).status, 503);
+});
+
+test("se la memoria non risponde, la rotta non dice «non è fermato»: dice che non lo sa", async () => {
+  const esito = await fermaMessaggio({ id: ID }, { cambia: async () => "non_collegata" as const, leggi: async () => null, adesso: () => new Date() });
+  assert.equal(esito.status, 503);
+  assert.equal(esito.corpo.error, FERMA_INCERTO);
+  assert.equal((await fermaMessaggio({ id: "*" }, mani())).status, 400);
 });
 
 test("un messaggio che ha già risposto non si ferma, e la rotta dice perché", async () => {
   const riga = databaseConUnaRiga(rigaUfficio("fatto", "Fatto: ecco la risposta."));
-  const fermata = await store.cambiaCompitoUfficioSeStato(ID, [...STATI_FERMABILI], { stato: "annullato", risultato: "x" });
-  assert.equal(fermata, null);
+  const r = await fermaMessaggio({ id: ID }, mani());
   assert.equal(riga.stato, "fatto");
-  const r = rispostaFermaMancata(await store.getLavoroById(ID));
   assert.equal(r.status, 409);
   assert.match(String(r.corpo.error), /risposta è arrivata/);
-  assert.equal(rispostaFermaMancata({ stato: "errore", richiesta: "[ufficio] x" }).status, 409);
+  databaseConUnaRiga(rigaUfficio("errore", "Non è partito."));
+  assert.equal((await fermaMessaggio({ id: ID }, mani())).status, 409);
 });
 
 test("si fermano solo i messaggi dell'ufficio: un altro lavoro della coda resta com'è", async () => {
-  const riga = databaseConUnaRiga({ ...rigaUfficio("in_corso"), richiesta: "Giro del mattino" });
-  const fermata = await store.cambiaCompitoUfficioSeStato(ID, [...STATI_FERMABILI], { stato: "annullato", risultato: "x" });
-  assert.equal(fermata, null);
+  const riga = databaseConUnaRiga({ ...rigaUfficio("in_corso"), richiesta: "Giro del mattino\nIl compito:\nx" });
+  const esito = await fermaMessaggio({ id: ID }, mani());
   assert.equal(riga.stato, "in_corso");
-  assert.equal(rispostaFermaMancata(await store.getLavoroById(ID)).status, 404);
-  assert.equal(rispostaFermaMancata(null).status, 404);
+  assert.equal(esito.status, 404);
+  const altro = await fermaMessaggio({ id: "00000000-0000-4000-8000-000000000000" }, mani());
+  assert.equal(altro.status, 404);
 });
 
 test("la porta dell'esito scarta in silenzio SOLO le risposte ai messaggi fermati", () => {
@@ -129,13 +151,13 @@ test("la porta dell'esito scarta in silenzio SOLO le risposte ai messaggi fermat
 });
 
 test("nella chat, il messaggio fermato si dice all'AD: non resta «ancora senza risposta»", () => {
-  const CHAT = "11111111-2222-4333-8444-555555555555";
-  const SQUADRA = { stanze: [{ titolo: "Engineering", membri: [{ nome: "security" }] }] };
-  const p = preparaCompito({ senior: "security", testo: "muovi per gli uffici solo per farmi vedere che lo sai fare", chat: CHAT }, SQUADRA as never, new Date("2026-12-09T23:47:00Z"));
-  assert.ok(p.ok, "prova storta");
-  if (!p.ok) return;
-  const r = { ...rigaUfficio("annullato", notaFermato(new Date("2026-12-09T23:48:00Z"))), richiesta: p.richiesta };
-  const testo = contestoChat([r], CHAT);
+  const testo = contestoChat([rigaUfficio("annullato", notaFermato(new Date("2026-12-09T23:48:00Z")))], CHAT);
   assert.match(testo, /fermato da Nicola prima della risposta/);
   assert.doesNotMatch(testo, /ancora senza risposta/);
+});
+
+test("il testo che torna nella casella è quello intero del messaggio", () => {
+  assert.equal(testoDelMessaggio(RICHIESTA), TESTO);
+  assert.equal(testoDelMessaggio("senza la riga del compito"), "");
+  assert.equal(testoDelMessaggio(null), "");
 });
