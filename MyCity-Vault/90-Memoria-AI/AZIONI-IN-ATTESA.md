@@ -42,7 +42,9 @@ Dettagli: `consegne/audit/2026-12-09-schede-pane-quotidiano-da-correggere.md`.
 
 ---
 
-### 🟡 #336 — Accendi l'avviso su Telegram per gli ordini fermi da più di due ore · ⏳ accodata 2026-12-09 03:15 · @builder-automazioni
+### ✅ #336 — Accendi l'avviso su Telegram per gli ordini fermi da più di due ore · ⏳ accodata 2026-12-09 03:15 · @builder-automazioni
+
+**Stato:** ✅ APPROVATA 2026-12-10 17:24. In chat Nicola ha scritto «sì, accendi il turno del lunedì e fai le 3 cose che aspettano me». Questa era la prima delle tre, ed è in DECISIONI alla stessa ora. Il silenzio resta dalle 22 alle 7, come proposto. Alle 17:27 il flusso 21 è ricaricato in vero ed è acceso. La card si può archiviare.
 
 Il 9/12 cinque ordini di Pane Quotidiano erano fermi da 8 a 26 giorni, e nessuno l'aveva visto. Il flusso 21 di n8n adesso riconosce un ordine fermo da più di 2 ore. Lo scrive su Telegram una volta sola, e dalle 22 alle 7 tace.
 - Le due richieste sono unite dal 9/12 alle 04:49.
