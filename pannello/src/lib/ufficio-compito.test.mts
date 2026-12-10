@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { COME_LAVORA_AD, MARCA, MAX_TESTO, PAUSA_TOCCHI_MS, compitoDaFinire, ideePronte, leggiCompito, preparaCompito, quandoRoma, testoPerSessione, toccoInPausa } from "./ufficio/compito.ts";
+import { COME_LAVORA_AD, MARCA, MAX_TESTO, NOTA_TAGLIO, PAUSA_TOCCHI_MS, TETTO_RISPOSTA, compitoDaFinire, ideePronte, leggiCompito, preparaCompito, quandoRoma, testoPerSessione, toccoInPausa } from "./ufficio/compito.ts";
 
 const SQUADRA = {
   stanze: [
@@ -111,6 +111,7 @@ test("i compiti dati si rileggono dalla coda: chi, testo, stato, esito; gli altr
     squadra: false,
     testo: "Trova la causa del bug del carrello",
     esito: "Trovata: il prezzo arrotondato. Dettagli…",
+    // Dal 10/12 anche una risposta corta arriva intera, con i suoi a capo: la chat la formatta (collaudo del 10/12).
     risposta: "Trovata: il prezzo arrotondato.\n\nDettagli…",
     chat: null,
   });
@@ -124,6 +125,16 @@ test("i compiti dati si rileggono dalla coda: chi, testo, stato, esito; gli altr
   assert.ok(lungo && lungo.testo.length <= 280 && lungo.testo.endsWith("…") && (lungo.esito ?? "").length <= 400);
   // ma la risposta intera dell'AD resta leggibile, con gli a capo
   assert.equal(lungo?.risposta, "esito ".repeat(100).trim());
+
+  // Una risposta oltre il tetto si taglia, ma lo dice: prima a 8.000 caratteri e in silenzio (9/12/2026).
+  const enorme = "parola ".repeat(3000).trim(); // 20.999 caratteri, come la risposta sul SEO del 9/12
+  const vista = leggiCompito({ ...riga, richiesta: p.richiesta, risultato: enorme })?.risposta ?? "";
+  assert.ok(vista.startsWith(enorme.slice(0, TETTO_RISPOSTA)), "la parte sotto il tetto deve arrivare intera");
+  assert.ok(vista.endsWith(NOTA_TAGLIO), "il taglio deve dirlo a Nicola");
+  assert.ok(TETTO_RISPOSTA > 12_000, "il tetto deve stare sopra la lunghezza che COME_SCRIVI chiede");
+  // Una risposta da 9.000 caratteri, che prima perdeva la coda, ora arriva intera.
+  const media = "parola ".repeat(1300).trim();
+  assert.equal(leggiCompito({ ...riga, richiesta: p.richiesta, risultato: media })?.risposta, media);
 });
 
 test("il testo per una sessione porta lo stesso compito, con chi è e dove sono le regole", () => {
