@@ -103,6 +103,8 @@ const ESENZIONI_DEFAULT = [
   // è il verbale di chi è stato avvisato, storia come DECISIONI. Senza questa riga il primo giro chiuso il
   // 10/12 faceva rosso questo guardiano con sei «copie vecchie» che sono la notizia stessa.
   "MyCity-Vault/90-Memoria-AI/giri-della-notizia.json",
+  // Un giro lasciato a metà (la routine che finisce il tempo) porta lo stesso verbale, solo non ancora chiuso.
+  "MyCity-Vault/90-Memoria-AI/giri-in-sospeso/",
   "memoria-squadra/",
 ];
 
@@ -433,7 +435,28 @@ function parseFlags(argv) {
   return { pos, flags };
 }
 
-function registra(argv) {
+/**
+ * Il cambio è solo di forma? Lo misura lo stesso metro del freno (`notizia.mjs`), così `registra` non dice
+ * «va detto ai senior» a un cambio che il freno lascia passare (collaudo del 10/12, m2). Se il giro della
+ * notizia non si legge, si dice di farlo: nel dubbio si annuncia.
+ */
+async function cambioSoloDiForma(fatto, nuovo) {
+  if (nuovo) return false;
+  try {
+    const n = await import(new URL("./notizia.mjs", import.meta.url).href);
+    let giri = [];
+    try {
+      giri = JSON.parse(readFileSync(join(dirname(REGISTRO), "giri-della-notizia.json"), "utf8")).giri || [];
+    } catch {
+      giri = [];
+    }
+    return String(fatto.aggiornato) >= n.INIZIO && n.cambioMinore(n.valoreDiPartenza(fatto, giri), fatto.valore);
+  } catch {
+    return false;
+  }
+}
+
+async function registra(argv) {
   const { pos, flags } = parseFlags(argv);
   const [id, valore] = pos;
   if (!id || valore === undefined) {
@@ -466,7 +489,9 @@ function registra(argv) {
   }
 
   if (nuovo) {
-    fatto = { id, nome: flags.nome || id, valore, fonte: flags.fonte || "", aggiornato: ora, storia: [], caccia: [], esenzioni: [] };
+    // `nato`: il giorno da cui vale la prima versione. Il giro della notizia lo usa per misurare il cambio
+    // successivo da quello che i senior sanno (un fatto nato dopo il freno e mai annunciato non ha «prima»).
+    fatto = { id, nome: flags.nome || id, valore, fonte: flags.fonte || "", aggiornato: ora, nato: ora, storia: [], caccia: [], esenzioni: [] };
     // In coda, senza riordinare: il registro vero non è in ordine alfabetico, e un `sort` qui
     // rimescolava tutto l'elenco (1/12/2026: una riga nuova = 269 righe cambiate, PR bocciata da
     // forma-json.mjs). Prova: cervello/test/registra-non-rimescola-il-registro.test.mjs.
@@ -546,7 +571,9 @@ function registra(argv) {
   }
   // Il dato pronto nel momento in cui serve (scorciatoia 33): chi ha appena cambiato un fatto vede subito chi
   // va svegliato e il comando, invece di dover ricordare una regola.
-  if (nuovo || valoreVecchio !== valore) {
+  if ((nuovo || valoreVecchio !== valore) && (await cambioSoloDiForma(fatto, nuovo))) {
+    console.log("📣 Giro della notizia: cambio minore (solo maiuscole, punteggiatura o spazi rispetto a quello che i senior sanno già). Il giro non serve.");
+  } else if (nuovo || valoreVecchio !== valore) {
     const resp = Array.isArray(fatto.responsabili) ? fatto.responsabili : [];
     console.log(`📣 Giro della notizia: questo cambio va detto ai senior. ${resp.length ? `Responsabili: ${resp.join(", ")}.` : "⚠️ Il fatto non ha responsabili: rilancia con --responsabili \"senior\"."}`);
     console.log(`   Piano: node cervello/notizia.mjs piano ${id} --parole "<le parole della notizia>" --salva <file>`);
@@ -604,7 +631,7 @@ const cmd = argv[0];
 if (!cmd || cmd === "check" || cmd === "--json" || cmd === "--gate" || cmd === "--sola-lettura") {
   await check({ json: argv.includes("--json") });
 } else if (cmd === "registra") {
-  registra(argv.slice(1));
+  await registra(argv.slice(1));
 } else if (cmd === "lista") {
   lista();
 } else if (cmd === "chiudi-caccia") {

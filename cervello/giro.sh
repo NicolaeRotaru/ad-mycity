@@ -737,9 +737,20 @@ Fai quello che ti dice QUI SOPRA: se dice che ce ne sono da MISURARE, misura que
   # dica»). Un fatto cambiato dal 10/12 13:00 deve avere il suo giro, con la risposta di ogni responsabile.
   # Stesso argomento di coerenza-fatti, quindi stesso vincolo: si accoda, non sovrascrive (AR-308).
   echo "[$(ts)] Gate giro della notizia (i senior sanno dei fatti cambiati)..."
-  _notizia_out="$(node "$SCRIPT_DIR/notizia.mjs" controlla 2>&1)"; _notizia_rc=$?
+  # Un notizia.mjs che manca o non parte esce 1 come il rosso vero: senza la riga «cose da sistemare» è un
+  # guasto, e un guasto è CIECO (rc 2), non «notizia non data» (collaudo del 10/12, M1).
+  if [ -f "$SCRIPT_DIR/notizia.mjs" ]; then
+    _notizia_out="$(node "$SCRIPT_DIR/notizia.mjs" controlla 2>&1)"; _notizia_rc=$?
+  else
+    _notizia_out="notizia.mjs non c'è"; _notizia_rc=2
+  fi
+  if [ "$_notizia_rc" -eq 1 ] && ! printf '%s\n' "$_notizia_out" | grep -q "cose da sistemare"; then _notizia_rc=2; fi
   printf '%s\n' "$_notizia_out" | tail -8
-  FATTI_VINCOLO="$(aggiungi_vincolo "${FATTI_VINCOLO:-}" "$(vincolo_da_rc "notizia.mjs" "$_notizia_rc" "⛔ NOTIZIA NON DATA (notizia.mjs controlla rc=$_notizia_rc): un fatto del registro è cambiato e i suoi responsabili non lo sanno. PRIMA di chiudere questo giro, per ogni fatto elencato sopra: \`node cervello/notizia.mjs piano <id> --parole \"…\" --salva /tmp/piano.json\`, sveglia con lo strumento Task i senior del piano (il campo «compiti» ha il testo pronto), scrivi le risposte in [{senior, esito}] e chiudi con \`node cervello/notizia.mjs chiudi --piano … --esiti …\`. Oltre il tetto di senior si chiede a Nicola: non si sveglia nessuno in più senza la sua firma.")")"
+  # Il motore legge il vincolo, non il log: le righe rosse vanno DENTRO il testo (collaudo del 10/12, M2).
+  _notizia_rossi="$(printf '%s\n' "$_notizia_out" | grep '^   - ' | head -12)"
+  FATTI_VINCOLO="$(aggiungi_vincolo "${FATTI_VINCOLO:-}" "$(vincolo_da_rc "notizia.mjs" "$_notizia_rc" "⛔ NOTIZIA NON DATA (notizia.mjs controlla rc=$_notizia_rc): un fatto del registro è cambiato e i suoi responsabili non lo sanno. Cosa manca:
+${_notizia_rossi}
+PRIMA di chiudere questo giro, per ogni riga qui sopra (ognuna porta il suo comando): \`node cervello/notizia.mjs piano <id> --parole \"…\" --salva /tmp/piano.json\`, sveglia con lo strumento Task i senior del piano (il campo «compiti» ha il testo pronto), scrivi le risposte in [{senior, esito}] e chiudi con \`node cervello/notizia.mjs chiudi --piano … --esiti …\`. Oltre il tetto di senior si chiede a Nicola: non si sveglia nessuno in più senza la sua firma.")")"
   [ "$_notizia_rc" -ne 0 ] && echo "[$(ts)] ⚠️  giro della notizia rc=$_notizia_rc → vincolo hard al motore." >&2
   echo "[$(ts)] Gate coerenza-rischi (registro canonico 05-Soldi-Rischi)..."
   node "$SCRIPT_DIR/coerenza-rischi.mjs" 2>&1 | esito_righe 4 || true

@@ -35,6 +35,7 @@ import {
   pianoDellaNotizia,
   puliziaParole,
   tettoDalRegistro,
+  valoreDiPartenza,
 } from "../notizia.mjs";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -473,10 +474,13 @@ test("il verbale dei giri è storia: il controllo dei fatti non lo scambia per u
 
 // ---------- il repo vero ----------
 
-test("il repo vero: ogni fatto ha un responsabile e ogni fatto cambiato dal 10/12 13:00 ha il suo giro", () => {
+test("il repo vero: ogni fatto che questo ramo cambia ha un responsabile e il suo giro", () => {
   const env = { ...process.env };
   for (const k of ["NOTIZIA_RADICE", "COERENZA_FATTI_REGISTRO"]) delete env[k];
-  const k = spawnSync(process.execPath, [NOTIZIA, "controlla"], { cwd: REPO, encoding: "utf8", env, timeout: 60_000 });
+  // --dal-ramo (collaudo del 10/12, G3): guarda solo i fatti che questo ramo cambia rispetto a origin/main. Un
+  // fatto entrato in main senza il suo giro è il debito di quella PR, non deve fare rossa la PR di tutti gli altri.
+  // Senza git o senza origin/main il comando controlla tutto, come prima, e lo dice.
+  const k = spawnSync(process.execPath, [NOTIZIA, "controlla", "--dal-ramo"], { cwd: REPO, encoding: "utf8", env, timeout: 60_000 });
   assert.equal(k.status, 0, `${k.stdout}${k.stderr}\nUn fatto è cambiato e nessuno ha svegliato i senior: fai il giro della notizia (node cervello/notizia.mjs piano <id> …).`);
 });
 
@@ -599,5 +603,288 @@ test("la panchina dal file vero del turno: una voce scaduta torna in gioco, un f
     assert.ok(p2.svegliare.some((c) => c.senior === "beta"), "e nessuno sparisce per un file rotto");
   } finally {
     r.pulisci();
+  }
+});
+
+// ---------- i difetti dei collaudi del 10/12 (lente A e lente B): ognuno ha la sua prova che diventa rossa ----------
+
+/** Un fatto con tutta la storia, scritta come la scrive `registra`: [valore, fino_a] dal più vecchio. */
+function fattoConStoria(versioni, valore, { id = "prova.fatto", responsabili = ["alfa"], nato } = {}) {
+  const storia = versioni.map(([v, fino_a]) => ({ valore: v, fino_a }));
+  return { id, nome: id, valore, fonte: "prova", aggiornato: storia.at(-1).fino_a, ...(nato ? { nato } : {}), responsabili, storia, caccia: [], esenzioni: [] };
+}
+
+test("G1: un ritocco di punteggiatura dopo un cambio vero non nasconde il cambio vero", () => {
+  // CHIUSO alle 14 diventa APERTO, alle 15 qualcuno toglie il punto. I senior sanno ancora CHIUSO.
+  const f = fattoConStoria([["CHIUSO.", "2026-12-10 14:00"], ["APERTO.", "2026-12-10 15:00"]], "APERTO");
+  assert.equal(valoreDiPartenza(f), "CHIUSO.");
+  const e = freno([f]);
+  assert.equal(e.rossi.length, 1, "il cambio vero resta da dire");
+  assert.equal(e.minori, 0);
+  // Se il cambio delle 14 ha avuto il suo giro, quello delle 15 si misura da lì: è solo forma.
+  const alle14 = { ...f, valore: "APERTO.", aggiornato: "2026-12-10 14:00", storia: f.storia.slice(0, 1) };
+  const coperto = freno([f], [giroPer(alle14)]);
+  assert.deepEqual(coperto.rossi, []);
+  assert.equal(coperto.minori, 1);
+});
+
+test("G1: il «prima» del compito è quello che i senior sanno, non il passo di mezzo (150 → 280 → 300)", () => {
+  const f = fattoConStoria([["150 €/mese", "2026-12-10 14:00"], ["280 €/mese", "2026-12-10 14:53"]], "300 €/mese");
+  const piano = pianoBase({ fatti: [f] });
+  assert.equal(piano.fatti[0].prima, "150 €/mese");
+  assert.match(compitoPer(piano.svegliare[0], piano), /150 €\/mese/);
+  // Con un giro sul 280, i senior sanno il 280: il prossimo «prima» è quello.
+  const a280 = { ...f, valore: "280 €/mese", aggiornato: "2026-12-10 14:00", storia: f.storia.slice(0, 1) };
+  assert.equal(pianoBase({ fatti: [f], giri: [giroPer(a280)] }).fatti[0].prima, "280 €/mese");
+});
+
+test("G1: un fatto nato dopo il freno e mai annunciato non ha un «prima»: anche il punto chiede il giro", () => {
+  const nuovo = fattoConStoria([["Nasce il 10/12.", "2026-12-10 15:00"]], "Nasce il 10/12", { nato: "2026-12-10 14:00" });
+  assert.equal(valoreDiPartenza(nuovo), null);
+  assert.equal(freno([nuovo]).rossi.length, 1);
+  // Lo stesso fatto senza «nato» è più vecchio del freno: il punto tolto è solo forma.
+  const vecchio = fattoConStoria([["Nasce il 10/12.", "2026-12-10 15:00"]], "Nasce il 10/12");
+  assert.deepEqual(freno([vecchio]).rossi, []);
+});
+
+test("G2: se Nicola abbassa il tetto, i giri chiusi col tetto di allora restano in regola", () => {
+  const f = fattoCambiato();
+  const otto = ["alfa", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta"].map((s) => ({ senior: s, esito: `Ho letto la notizia della partita IVA (${s}).` }));
+  const sei = { ...TETTO_FATTO, valore: "L'AD sveglia da sola fino a 6 senior per notizia." };
+  const conSei = (giri) => controllo({ registro: { fatti: [sei, f] }, senior: SENIOR, giri });
+  assert.deepEqual(conSei([giroPer(f, otto, { tetto: 8, tetto_del_registro: 8 })]).rossi, [], "chiuso col tetto di 8: in regola");
+  assert.deepEqual(conSei([giroPer(f, otto, { tetto: 8 })]).rossi, [], "un verbale vecchio senza tetto_del_registro usa il suo tetto");
+  // Ma un giro che già allora era oltre il tetto, senza firma, resta rosso.
+  assert.equal(conSei([giroPer(f, otto, { tetto: 8, tetto_del_registro: 6 })]).rossi.length, 1);
+});
+
+test("m4: i simboli cambiano il senso, la punteggiatura no", () => {
+  assert.equal(cambioMinore("SDG: ✅ cliente vero", "SDG: ❌ cliente vero"), false);
+  assert.equal(cambioMinore("~~SDG~~ cliente vero", "SDG cliente vero"), false);
+  assert.equal(cambioMinore("Pane Quotidiano, SDG", "pane quotidiano · SDG"), true);
+  assert.equal(cambioMinore("«Gratis», senza canone!", "Gratis senza canone"), true);
+  assert.equal(cambioMinore("non-food", "non food"), false, "il trattino resta: può essere un segno meno");
+});
+
+test("m1: solo cambi minori dal 10/12 → bianco, non il verde che dice «ogni giro c'è»", () => {
+  const r = repoFinto({ fatti: [fattoCambiato({ prima: "Pane Quotidiano, SDG", dopo: "Pane Quotidiano · SDG" })] });
+  try {
+    const k = r.corri("controlla");
+    assert.equal(k.status, 0, k.stdout + k.stderr);
+    assert.match(k.stdout, /⚪/);
+    assert.doesNotMatch(k.stdout, /✅/);
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("m3: un responsabile aggiunto dopo il giro si sveglia da solo, senza firma; un altro senior no", () => {
+  // Il giro vero del 10/12 copriva cinque fatti: il seguito su uno solo deve ritrovarlo lo stesso.
+  const r = repoFinto({ fatti: [fattoCambiato(), fattoCambiato({ id: "prova.altro", prima: "Due clienti.", dopo: "Tre clienti veri." })] });
+  try {
+    const p1 = join(r.dir, "p1.json");
+    assert.equal(r.corri("piano", "prova.fatto", "prova.altro", "--parole", "partita IVA", "--salva", p1).status, 0);
+    const esiti = (p) => r.scrivi("e.json", JSON.parse(readFileSync(p, "utf8")).svegliare.map((c) => ({ senior: c.senior, esito: `Ho letto la notizia e rifatto i conti (${c.senior}).` })));
+    assert.equal(r.corri("chiudi", "--piano", p1, "--esiti", esiti(p1)).status, 0);
+    assert.equal(r.corri("controlla").status, 0);
+    // Nicola aggiunge beta come responsabile di prova.fatto: stesso valore, stessa ora.
+    const reg = JSON.parse(readFileSync(join(r.mem, "registro-fatti.json"), "utf8"));
+    reg.fatti.find((f) => f.id === "prova.fatto").responsabili = ["alfa", "beta"];
+    writeFileSync(join(r.mem, "registro-fatti.json"), JSON.stringify(reg));
+    const rosso = r.corri("controlla");
+    assert.equal(rosso.status, 1);
+    assert.match(rosso.stdout, /«beta» non ha risposto.*--seguito --solo beta/);
+    const normale = r.corri("piano", "prova.fatto", "--parole", "partita IVA", "--json");
+    assert.match(normale.stdout, /manca la risposta di beta.*--seguito --solo beta/, "il piano non dice «non serve»");
+    const lavori = r.scrivi("lavori.json", [{ senior: "gamma", titolo: "Rifare i conti della partita IVA", stato: "nuovo" }]);
+    assert.match(r.corri("piano", "prova.fatto", "--parole", "partita IVA", "--lavori", lavori, "--seguito", "--solo", "gamma").stderr, /serve il sì di Nicola/, "gamma non è responsabile");
+    const p2 = join(r.dir, "p2.json");
+    const s = r.corri("piano", "prova.fatto", "--parole", "partita IVA", "--seguito", "--solo", "beta", "--salva", p2);
+    assert.equal(s.status, 0, s.stderr);
+    const c = r.corri("chiudi", "--piano", p2, "--esiti", esiti(p2));
+    assert.equal(c.status, 0, c.stderr);
+    const k = r.corri("controlla");
+    assert.equal(k.status, 0, k.stdout);
+    const giri = JSON.parse(readFileSync(r.giri, "utf8")).giri;
+    assert.equal(giri[1].firma, "", "nessuna firma: ha svegliato solo un responsabile");
+    // Un seguito senza firma che sveglia chi NON è responsabile resta rosso nel freno.
+    giri[1].svegliati[0].gruppo = "contributo";
+    writeFileSync(r.giri, JSON.stringify({ giri }));
+    assert.match(r.corri("controlla").stdout, /seguito, cioè senior oltre il tetto, senza la firma/);
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("M4: il seguito ritrova da solo le parole del primo giro", () => {
+  const r = repoFinto();
+  try {
+    mkdirSync(join(r.dir, "memoria-squadra"), { recursive: true });
+    for (const s of ["beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "iota", "kappa"]) writeFileSync(join(r.dir, "memoria-squadra", `${s}.md`), `# ${s}\nHo seguito la partita IVA del negozio.\n`);
+    const p1 = join(r.dir, "p1.json");
+    assert.equal(r.corri("piano", "prova.fatto", "--parole", "partita IVA", "--salva", p1).status, 0);
+    const d1 = JSON.parse(readFileSync(p1, "utf8"));
+    const fuori = d1.altriPossibili[0].senior;
+    assert.ok(fuori, "c'è almeno un senior rimasto fuori dal tetto");
+    const e1 = r.scrivi("e1.json", d1.svegliare.map((c) => ({ senior: c.senior, esito: `Ho letto la notizia della partita IVA (${c.senior}).` })));
+    assert.equal(r.corri("chiudi", "--piano", p1, "--esiti", e1).status, 0);
+    const s = r.corri("piano", "prova.fatto", "--seguito", "--solo", fuori, "--firma", `Nicola in chat alle 16:00: sì a ${fuori}`, "--json");
+    assert.equal(s.status, 0, s.stderr);
+    assert.deepEqual(JSON.parse(s.stdout).svegliare.map((c) => c.senior), [fuori]);
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("m5: chiudi vuole tutti i responsabili, e un esito di soli spazi non è un esito", () => {
+  const r = repoFinto({ fatti: [fattoCambiato({ responsabili: ["alfa", "beta"] })] });
+  try {
+    const p = join(r.dir, "p.json");
+    assert.equal(r.corri("piano", "prova.fatto", "--parole", "partita IVA", "--salva", p).status, 0);
+    const d = JSON.parse(readFileSync(p, "utf8"));
+    // Un piano toccato a mano che toglie un responsabile non si chiude.
+    const senzaBeta = r.scrivi("p2.json", { ...d, svegliare: d.svegliare.filter((c) => c.senior !== "beta") });
+    const c1 = r.corri("chiudi", "--piano", senzaBeta, "--esiti", r.scrivi("e.json", [{ senior: "alfa", esito: "Ho letto la notizia della partita IVA." }]));
+    assert.equal(c1.status, 1);
+    assert.match(c1.stderr, /il responsabile «beta» non è nel piano/);
+    const spazi = r.scrivi("e2.json", d.svegliare.map((c) => ({ senior: c.senior, esito: c.senior === "beta" ? " ".repeat(40) : "Ho letto la notizia della partita IVA." })));
+    const c2 = r.corri("chiudi", "--piano", p, "--esiti", spazi);
+    assert.equal(c2.status, 1);
+    assert.match(c2.stderr, /l'esito di «beta» è vuoto/);
+    assert.equal(existsSync(r.giri), false, "niente scritto");
+    // E nel freno: un verbale con l'esito di soli spazi non è una risposta.
+    const f = fattoCambiato();
+    assert.equal(freno([f], [giroPer(f, [{ senior: "alfa", esito: " ".repeat(40) }])]).rossi.length, 1);
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("m5: il seguito senza un giro prima si ferma sia nel piano sia in chiudi", () => {
+  const r = repoFinto();
+  try {
+    assert.match(r.corri("piano", "prova.fatto", "--seguito", "--solo", "alfa").stderr, /vuole un giro già chiuso/);
+    // Un piano di seguito scritto a mano, senza giro prima: lo ferma chiudi da solo.
+    const p = join(r.dir, "p.json");
+    assert.equal(r.corri("piano", "prova.fatto", "--parole", "partita IVA", "--salva", p).status, 0);
+    const finto = r.scrivi("finto.json", { ...JSON.parse(readFileSync(p, "utf8")), seguito_di: "n-inventato", firma: "Nicola dice sì a tutti quanti" });
+    const c = r.corri("chiudi", "--piano", finto, "--esiti", r.scrivi("e.json", [{ senior: "alfa", esito: "Ho letto la notizia della partita IVA." }]));
+    assert.equal(c.status, 1);
+    assert.match(c.stderr, /il seguito vuole un giro già chiuso/);
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("m2: registra non dice «va detto ai senior» a un cambio di sola forma", () => {
+  const r = repoFinto({ fatti: [{ id: "prova.forma", nome: "forma", valore: "Pane Quotidiano, SDG", fonte: "", aggiornato: "2026-01-01 10:00", responsabili: ["alfa"], storia: [], caccia: [], esenzioni: [] }] });
+  try {
+    const env = { ...r.env, COERENZA_FATTI_REGISTRO: join(r.mem, "registro-fatti.json") };
+    const reg = (v) => spawnSync(process.execPath, [CF, "registra", "prova.forma", v, "--fonte", "prova"], { cwd: r.dir, encoding: "utf8", env, timeout: 60_000 });
+    const forma = reg("Pane Quotidiano · SDG");
+    assert.equal(forma.status, 0, forma.stderr);
+    assert.match(forma.stdout, /cambio minore/);
+    assert.doesNotMatch(forma.stdout, /va detto ai senior/);
+    const vero = reg("Pane Quotidiano, SDG e Caffè");
+    assert.match(vero.stdout, /va detto ai senior/);
+    // Un fatto nuovo nasce con la sua ora di nascita.
+    const nuovo = spawnSync(process.execPath, [CF, "registra", "prova.nuovo", "Nasce adesso", "--nuovo", "--responsabili", "contabilita"], { cwd: r.dir, encoding: "utf8", env, timeout: 60_000 });
+    assert.equal(nuovo.status, 0, nuovo.stderr);
+    const f = JSON.parse(readFileSync(join(r.mem, "registro-fatti.json"), "utf8")).fatti.find((x) => x.id === "prova.nuovo");
+    assert.equal(f.nato, f.aggiornato);
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("G3: --dal-ramo guarda solo quello che il ramo cambia; il debito di main si dice ma non ferma", () => {
+  const debito = fattoCambiato({ id: "prova.debito", prima: "Uno.", dopo: "Due negozi." });
+  const r = repoFinto({ fatti: [debito, fattoCambiato()] });
+  const git = (...a) => {
+    const x = spawnSync("git", ["-c", "user.email=prova@example.invalid", "-c", "user.name=prova", "-c", "commit.gpgsign=false", ...a], { cwd: r.dir, encoding: "utf8" });
+    assert.equal(x.status, 0, x.stderr);
+    return x.stdout;
+  };
+  try {
+    // Su main: un fatto cambiato senza giro e un giro vecchio oltre il tetto senza firma. È il debito di altri.
+    const nove = ["alfa", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "iota"].map((s) => ({ senior: s, gruppo: "contributo", esito: `Ho letto la notizia di prova (${s}).` }));
+    writeFileSync(r.giri, JSON.stringify({ giri: [{ ...giroPer({ ...debito, id: "prova.altrove" }, nove), notizia: "n-vecchio", tetto: 8, tetto_del_registro: 8, firma: "" }] }));
+    git("init", "-q", "-b", "main");
+    git("add", "-A");
+    git("commit", "-q", "-m", "main");
+    git("checkout", "-q", "-b", "lavoro");
+    // Sul ramo: il giro di prova.fatto, fatto bene.
+    const p = join(r.dir, "p.json");
+    assert.equal(r.corri("piano", "prova.fatto", "--parole", "partita IVA", "--salva", p).status, 0);
+    assert.equal(r.corri("chiudi", "--piano", p, "--esiti", r.scrivi("e.json", [{ senior: "alfa", esito: "Ho letto la notizia della partita IVA." }])).status, 0);
+    const tutto = r.corri("controlla");
+    assert.equal(tutto.status, 1, "il controllo intero vede il debito");
+    assert.match(tutto.stdout, /prova\.debito/);
+    assert.match(tutto.stdout, /n-vecchio/);
+    const ramo = r.corri("controlla", "--dal-ramo", "--base", "main");
+    assert.equal(ramo.status, 0, ramo.stdout + ramo.stderr);
+    assert.match(ramo.stdout, /Fuori da questo ramo restano 2 cose da sistemare/);
+    // Un fatto cambiato sul ramo senza il suo giro: rosso, anche solo nella cartella di lavoro.
+    const reg = JSON.parse(readFileSync(join(r.mem, "registro-fatti.json"), "utf8"));
+    reg.fatti.push(fattoCambiato({ id: "prova.ramo", prima: "Chiuso.", dopo: "Aperto il lunedì." }));
+    writeFileSync(join(r.mem, "registro-fatti.json"), JSON.stringify(reg));
+    const rosso = r.corri("controlla", "--dal-ramo", "--base", "main");
+    assert.equal(rosso.status, 1);
+    assert.match(rosso.stdout, /«prova\.ramo» è cambiato/);
+    assert.doesNotMatch(rosso.stdout, /«prova\.debito» è cambiato/);
+    // Una base che non c'è: si controlla tutto, e si dice.
+    const cieco = r.corri("controlla", "--dal-ramo", "--base", "non-esiste");
+    assert.equal(cieco.status, 1);
+    assert.match(cieco.stdout, /non si legge: controllo tutti i fatti/);
+    assert.equal(r.corri("controlla", "--base", "main").status, 2, "--base da solo è un errore d'uso");
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("un giro lasciato a metà: il freno resta rosso e dice dove riprenderlo", () => {
+  const r = repoFinto();
+  try {
+    const dir = join(r.mem, "giri-in-sospeso");
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "n-abc-piano.json"), JSON.stringify({ fatti: [{ id: "prova.fatto" }] }));
+    writeFileSync(join(dir, "n-rotto-piano.json"), "{ non è json");
+    const k = r.corri("controlla");
+    assert.equal(k.status, 1, "a metà non è chiuso");
+    assert.match(k.stdout, /giro lasciato a metà in MyCity-Vault\/90-Memoria-AI\/giri-in-sospeso\/n-abc-piano\.json/);
+  } finally {
+    r.pulisci();
+  }
+});
+
+test("giro.sh: un notizia.mjs rotto o assente è CIECO; il rosso vero porta le sue righe dentro il vincolo", () => {
+  const giro = readFileSync(join(REPO, "cervello/giro.sh"), "utf8").split("\n");
+  const da = giro.findIndex((l) => l.includes("Gate giro della notizia"));
+  const a = giro.findIndex((l, i) => i > da && l.includes('[ "$_notizia_rc" -ne 0 ]'));
+  assert.ok(da > 0 && a > da, "il blocco del giro della notizia c'è in giro.sh");
+  const dir = mkdtempSync(join(tmpdir(), "giro-notizia-"));
+  try {
+    const harness = join(dir, "h.sh");
+    writeFileSync(harness, ["set -uo pipefail", `source "${join(REPO, "cervello/giro-esito.sh")}"`, "ts() { date +%H:%M; }", 'SCRIPT_DIR="$1"', 'FATTI_VINCOLO=""', ...giro.slice(da, a + 1), 'printf "RC=%s\\n" "$_notizia_rc"', 'printf "VINCOLO<<%s>>\\n" "$FATTI_VINCOLO"'].join("\n"));
+    const prova = (nome, js) => {
+      const d = join(dir, nome);
+      mkdirSync(d);
+      if (js != null) writeFileSync(join(d, "notizia.mjs"), js);
+      return spawnSync("bash", [harness, d], { encoding: "utf8" }).stdout;
+    };
+    const assente = prova("assente", null);
+    assert.match(assente, /RC=2/);
+    assert.match(assente, /GUARDIANO CIECO/);
+    const rotto = prova("rotto", "questo non è javascript (");
+    assert.match(rotto, /RC=2/, "un SyntaxError esce 1 ma è un guasto");
+    assert.match(rotto, /GUARDIANO CIECO/);
+    const rosso = prova("rosso", 'console.log("⛔ 1 cose da sistemare:\\n   - «prova.fatto» è cambiato il 2026-12-10 14:00 e nessun giro della notizia lo copre: node cervello/notizia.mjs piano prova.fatto"); process.exit(1);');
+    assert.match(rosso, /RC=1/);
+    assert.match(rosso, /NOTIZIA NON DATA[\s\S]*«prova\.fatto» è cambiato[\s\S]*piano prova\.fatto/, "il motore legge il vincolo, non il log");
+    const verde = prova("verde", 'console.log("✅ tutto a posto"); process.exit(0);');
+    assert.match(verde, /RC=0/);
+    assert.match(verde, /VINCOLO<<>>/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });

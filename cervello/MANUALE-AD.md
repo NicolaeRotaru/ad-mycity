@@ -213,9 +213,17 @@ due, e nessun altro senior lo sapeva.
   può contribuire con `--aggiungi "s:perché"`. Le card senza padrone vanno a te.
 - **Il tetto:** fino a 8 da sola (`squadra.tetto-notizia`). Oltre, chiedi a Nicola. Col suo sì, scritto, rifai il
   piano con `--tetto N --firma "…"`; se gli 8 sono già svegli, `--seguito --firma "…"` sveglia solo gli altri.
-- **Il freno:** `notizia.mjs controlla` gira nel giro e nella CI. È rosso se un fatto è cambiato senza il suo
-  giro, se un responsabile non ha risposto o se un fatto non ha responsabili (da 1 a 3, campo `responsabili`;
-  un fatto nuovo nasce con `--responsabili "s1,s2"`).
+- **Il freno:** `notizia.mjs controlla` gira nella CI di ogni PR, solo su quello che il ramo cambia
+  (`--dal-ramo`), e nel giro quando gira. È rosso se un fatto è cambiato senza il suo giro, se un responsabile
+  non ha risposto o se un fatto non ha responsabili (da 1 a 3, campo `responsabili`; un fatto nuovo nasce con
+  `--responsabili "s1,s2"`). Il cambio si misura da quello che i senior sanno già, non dal ritocco di prima.
+- **Responsabile aggiunto dopo il giro:** `piano <id> --seguito --solo <senior>` sveglia solo lui, senza firma:
+  la firma serve solo per chi è oltre il tetto e non è responsabile.
+- **Giro lasciato a metà** (un responsabile che non risponde in tempo): non si chiude e non si butta. Il piano e le
+  risposte arrivate vanno in `MyCity-Vault/90-Memoria-AI/giri-in-sospeso/<notizia>-piano.json` e
+  `…-esiti.json`, chi manca va in LAVORO-APERTO. Tu svegli solo chi manca, aggiungi la sua risposta al file
+  degli esiti, chiudi con quei due file e li sposti in `MyCity-Vault/90-Memoria-AI/Archivio/giri-della-notizia/`. Il freno, finché il giro
+  è aperto, ti indica il file.
 - **La panchina:** chi è in panchina non prende un posto da facoltativo. Se ha una card, un lavoro aperto o è
   responsabile si sveglia lo stesso; se serve lo chiami tu con `--aggiungi`.
 - **Dopo le risposte:** i testi di card che i senior propongono li metti tu nella coda; i fatti che propongono di

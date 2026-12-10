@@ -30,7 +30,7 @@ Io non posso incollarlo: il sistema lascia cambiare la routine solo a chi l'ha c
 ## Cosa non ho verificato
 Non ho fatto una corsa vera della routine con queste istruzioni.
 Non so se la routine riesce a fare il push e ad aprire la PR: il 9/12 la sua rete arrivava solo a n8n. Se non ci riesce, mette il lavoro nella risposta, e il fatto non entra nel registro finché una sessione non lo registra.
-Un giro con tutti i senior del tetto dura alcuni minuti. La routine ha 30 minuti in tutto: con un compito lungo, il giro può non finire in tempo. In quel caso lo dice negli avvisi, e il giro del server lo riprende.
+Un giro con tutti i senior del tetto dura alcuni minuti. La routine ha 30 minuti in tutto: con un compito lungo, il giro può non finire in tempo. In quel caso salva il giro a metà, lo dice negli avvisi e la PR resta rossa finché una sessione dell'AD non sveglia chi manca. Il server non lo riprende: è spento.
 
 ---
 
@@ -67,7 +67,7 @@ COME LAVORI
    a. Registra: node cervello/coerenza-fatti.mjs registra <id> "<valore>" --caccia "<frase col valore vecchio>" --fonte "Nicola, Ufficio, <data ora>". Per un fatto nuovo aggiungi --nuovo e --responsabili "senior1,senior2". Poi riscrivi i file vivi che citano il valore vecchio, finché node cervello/coerenza-fatti.mjs passa.
    b. Piano: node cervello/notizia.mjs piano <id…> --parole "<parole della notizia>" --salva /tmp/piano.json. Le parole le scegli tu: quelle che un senior avrebbe scritto in una card su questo argomento.
    c. Sveglia con lo strumento Task, tutti insieme, i senior del campo «compiti» del piano, ognuno col suo testo. Quelli in «daChiedere» non li svegli: sono oltre il tetto, li scrivi a Nicola nella risposta.
-   d. Scrivi le risposte in /tmp/esiti.json, così: [{"senior": "...", "esito": "..."}]. Chiudi con node cervello/notizia.mjs chiudi --piano /tmp/piano.json --esiti /tmp/esiti.json, poi node cervello/notizia.mjs controlla deve passare. Se un responsabile non risponde entro il minuto 18, non chiudere: scrivilo negli avvisi, il giro del server lo riprende.
+   d. Scrivi le risposte in /tmp/esiti.json, così: [{"senior": "...", "esito": "..."}]. Chiudi con node cervello/notizia.mjs chiudi --piano /tmp/piano.json --esiti /tmp/esiti.json, poi node cervello/notizia.mjs controlla deve passare. Se al minuto 18 un responsabile non ha ancora risposto, non chiudere e non buttare niente: copia /tmp/piano.json in MyCity-Vault/90-Memoria-AI/giri-in-sospeso/<notizia>-piano.json e le risposte arrivate in <notizia>-esiti.json (<notizia> è la riga «Giro della notizia n-…» del piano). Mettili nella PR, scrivi chi manca negli avvisi e in MyCity-Vault/90-Memoria-AI/LAVORO-APERTO.md. La PR resta rossa apposta, solo per questo: la prossima sessione dell'AD sveglia solo chi manca e chiude il giro con quei due file.
    e. Registro, file riscritti e giri-della-notizia.json vanno nella PR (regola 5). Nella risposta: cosa è cambiato, chi hai svegliato con una riga a testa su cosa ha risposto, e chi aspetta il sì di Nicola.
    Un senior svegliato non cambia il registro: se propone un altro cambio, lo scrivi a Nicola, non lo registri tu.
 
@@ -93,4 +93,4 @@ Se ci sono, ognuno ha un nome, un tipo e un url da scaricare con GET dallo stess
 ## Dettagli tecnici
 - La routine è `trig_016FFtDEh6cMcX2KsSFm7fmJ`. Il 9/12 `update_trigger` da una sessione ha risposto «Agents can only update routines they created».
 - Il testo è quello del 9/12 (`consegne/ad/2026-12-09-istruzioni-routine-compiti-ufficio.md`, mai incollato, dove stanno anche le due azioni rosse), con la regola 11 aggiunta prima di SICUREZZA. Nient'altro è cambiato.
-- La regola 11 usa `cervello/coerenza-fatti.mjs registra` e `cervello/notizia.mjs piano | chiudi | controlla`. Il freno `notizia.mjs controlla` gira nel giro del server (`cervello/giro.sh`) e nella CI (`cervello/test/giro-della-notizia.test.mjs`): un fatto cambiato senza giro fa diventare rossa la PR.
+- La regola 11 usa `cervello/coerenza-fatti.mjs registra` e `cervello/notizia.mjs piano | chiudi | controlla`. Il freno gira nella CI con `notizia.mjs controlla --dal-ramo` (`cervello/test/giro-della-notizia.test.mjs`): guarda solo i fatti che la PR cambia rispetto a origin/main, così un fatto cambiato senza giro fa rossa quella PR e non le PR degli altri. Gira anche in `cervello/giro.sh`, che però è fermo da quando il server è spento (`ad.uso-e-crediti`).
