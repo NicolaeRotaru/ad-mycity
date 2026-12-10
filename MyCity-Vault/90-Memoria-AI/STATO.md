@@ -1,8 +1,12 @@
 ---
 tipo: stato
-aggiornato: 2026-12-10 18:34
+aggiornato: 2026-12-11 00:04
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🟢 **2026-12-11 00:04 — Stanotte sono entrate tre modifiche della macchina: due aspettano un tuo passo per lavorare davvero.**
+>
+> Alle 23:37 hai scritto di unire le richieste pronte, dopo aver chiesto alle sessioni. Le sessioni hanno detto sì. Alle 23:40 sono entrati i mansionari dei senior, con la regola nuova su quando si scrive a clienti o negozi reali. Alle 23:47 è entrato il giro della notizia: quando cambi un fatto, i senior che lo usano ci lavorano. Lavora solo dopo che incolli il testo nuovo nella routine «Compiti dell'Ufficio». Alle 00:03 è entrata la sveglia dei senior, nel Pannello e su n8n. Nasce spenta e in prova, e la prova la accendi tu con la card #338. L'accensione vera aspetta una riparazione: oggi un senior potrebbe risvegliarsi da solo per un lavoro scritto da lui. Il Pannello è online col giro della notizia, senza errori. La pagina dell'Ufficio resta fuori: il sesto collaudo l'ha bocciata su pochi casi al bordo dello schermo.
 
 > 🟢 **2026-12-10 18:34 — Da stasera n8n fa davvero i lavori del vecchio server.**
 >
