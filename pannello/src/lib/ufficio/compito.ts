@@ -192,6 +192,8 @@ const RIGA_TAGLIO_SALVATAGGIO = /^\[Risposta tagliata:/;
 const TESTA_AVVISI = /(?:^|\n)Avvisi dell'AD:[ \t]*(?=\n|$)/g;
 /** Lo spazio sempre tenuto per gli avvisi in una risposta tagliata: un quarto del tetto, di più se il resto è corto. */
 export const TETTO_AVVISI = 4_000;
+/** L'ultima riga del blocco avvisi quando via-ad.ts non li ha potuti tenere tutti. */
+const RIGA_ALTRI_AVVISI = /^\[altri \d+ avvisi tagliati/;
 function inizioAvvisi(s: string): number {
   let i = -1;
   for (const m of s.matchAll(TESTA_AVVISI)) i = m.index + (m[0].startsWith("\n") ? 1 : 0);
@@ -211,7 +213,12 @@ export function tagliaRisposta(intero: string): string {
   let avvisi = i >= 0 ? intero.slice(i).trim() : "";
   const tettoAvvisi = Math.max(TETTO_AVVISI, TETTO_RISPOSTA - corpo.length - 2);
   const avvisiTagliati = avvisi.length > tettoAvvisi;
-  if (avvisiTagliati) avvisi = `${avvisi.slice(0, tettoAvvisi - 1)}…`;
+  if (avvisiTagliati) {
+    // Se via-ad.ts ne ha già tolti, l'ultima riga lo dice («[altri N avvisi tagliati: …]»): resta anche qui, dopo i «…».
+    const conto = avvisi.split("\n").pop() ?? "";
+    const tieni = RIGA_ALTRI_AVVISI.test(conto) ? `\n${conto}` : "";
+    avvisi = `${avvisi.slice(0, tettoAvvisi - 1 - tieni.length)}…${tieni}`;
+  }
   const coda = avvisi ? `\n\n${avvisi}` : "";
   const spazio = TETTO_RISPOSTA - coda.length;
   if (corpo.length <= spazio) return `${corpo}${coda}${avvisiTagliati ? NOTA_TAGLIO : ""}`;

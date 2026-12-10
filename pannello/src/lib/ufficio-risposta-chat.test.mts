@@ -199,4 +199,11 @@ test("gli «Avvisi dell'AD» in fondo restano a schermo: anche quando la rispost
   assert.ok(tt.endsWith(NOTA_TAGLIO));
   assert.ok(tt.length <= TETTO_RISPOSTA + NOTA_TAGLIO.length, `troppo lunga: ${tt.length}`);
   assert.ok((tt.match(/- avviso \d+:/g) ?? []).length >= 16, "quasi tutti gli avvisi restano");
+
+  // via-ad.ts ne ha già tolti e lo dice in fondo al blocco: quella riga resta anche dopo il taglio della chat.
+  const conto = "[altri 6 avvisi tagliati: non ci stavano]";
+  const giaTagliati = `${"y".repeat(15_000)}\n\nAvvisi dell'AD:\n${Array.from({ length: 14 }, (_, i) => `- avviso ${i + 1}: ${"b".repeat(850)}`).join("\n")}\n${conto}`;
+  const tg = tagliaRisposta(giaTagliati);
+  assert.ok(tg.endsWith(`…\n${conto}${NOTA_TAGLIO}`), "il conto degli avvisi tolti resta, dopo i puntini");
+  assert.ok(tg.length <= TETTO_RISPOSTA + NOTA_TAGLIO.length + 2, `troppo lunga: ${tg.length}`);
 });
