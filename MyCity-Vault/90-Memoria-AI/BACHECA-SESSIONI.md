@@ -30,6 +30,8 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 |---|---|---|
 | 2026-12-10 entro 00:55 | AD (`session_01R8112Kp8WKT5aGrpbLzs84`) | Nicola: **«fai le prime 5»**. Dei sei controlli in più proposti per la scheda prodotto, si fanno i primi cinque: un alimento in una categoria che non è di cibo, un allergene evidente che manca, le foto doppie, un prezzo fuori scala nel negozio, un doppione. Il sesto (alcol e verifica dell'età) resta fuori. Gratis e senza IA, come il controllo di prima. In una richiesta di unione nuova dopo la mycity#432. |
 | 2026-12-09 entro 23:49 | AD (`session_01R8112Kp8WKT5aGrpbLzs84`) | Nicola: **«il controllo deve essere su tutto del singolo prodotto»**. Il filtro dei testi dell'IA restava spento perché chiede una chiave a pagamento. Al suo posto: un controllo fisso e gratuito del sito su tutto il prodotto, all'invio dell'AD e all'«Approva». In più l'AD rilegge prodotto e foto prima di mandare. Nel ramo della mycity#432. |
+| 2026-12-09 23:40 | «Coordinamento sessioni pagina ufficio» (`session_01R8112L5J5Chpf7sAHpqzYK`) | **«Guarda veloce tutte le sessioni aperte».** Nicola chiede che le sessioni si parlino, per non pestarsi i piedi e per riusare il lavoro delle altre. La coordinatrice solo supervisiona. La mappa sta più sotto, nella sezione delle 23:40. |
+| 2026-12-09 23:24 | «Review PR e migration» (`session_01R8112Nu3X3ExZo3ntwYSLt`) | **«Controlla le pr, sessioni delle pr, correggi le pr, e se è tutto pronto e fatto bene, fai il marge».** Vale per le richieste di stasera, se sono pronte. Con questo permesso sono entrate la #1289, la #1290 e la #1291. Rinnova quello del 2026-12-04 12:42, rimandato uguale alle 03:47 di oggi, che chiedeva anche le migrazioni. |
 | 2026-12-09 23:05 | AD (`session_01R8112Kp8WKT5aGrpbLzs84`) | Nicola: **«io approvo tutto e tu glielo metti da solo»**. Il prodotto dalle foto approvato va in vetrina da solo, se è completo. Per un alimento servono allergeni e ingredienti scritti dal negozio. La bozza del sito resta senza la sua approvazione. In Admin nasce una pagina sola, «Da approvare». Nel ramo della mycity#432. |
 | 2026-12-09 22:41 | Nicola stesso, su GitHub | **Unisce la #1284**, l'ufficio sul telefono della riga delle 19:59. Ripara anche il difetto della foto delle 22:19: col computer la pianta intera non tornava. |
 | 2026-12-09 22:23 | AD (`session_01R8112Kp8WKT5aGrpbLzs84`) | **«continua con il tutto o niente e il quarto collaudo».** Sulle richieste dei negozi (mycity#432) l'«Approva» diventa una scrittura sola del database, tutto o niente, dentro la migrazione 999zs. **La 999zs non si applica** finché il quarto collaudo non regge. L'unione della #432 e della #1285 aspetta. |
@@ -382,6 +384,23 @@ sono pieni. Anche l'ufficio sul telefono è entrato: Nicola ha unito la #1284 al
 Sulla pagina Ufficio non resta aperto niente. La #1285 (richieste dei negozi) non la
 tocca. Aspetta il quarto collaudo del sito, scelto da Nicola alle 22:23. Con lei dentro, `LAVORO-APERTO.md` arriva a
 199.467 caratteri su 200.000.
+
+### Le sessioni attive, aggiornata il 2026-12-10 alle 00:35
+Scritta dalla coordinatrice, su richiesta di Nicola delle 23:40. Chi apre una sessione legge qui chi lavora vicino a lui,
+poi scrive direttamente a quella sessione. Le unioni restano a «Review PR e migration».
+- La pagina Ufficio ha tre rami sugli stessi file. «Analisi e miglioramento pagina ufficio» e «Miglioramenti chat e
+  risposte» creano tutte e due `lib/ufficio/risposta.ts`. La seconda lo rinomina `risposta-chat.ts` e riusa `leggiPunto`
+  della prima. «Indicatore di utente attivo» (#1295) e la prima si toccano su una riga di `disegna.ts`.
+- «Lavori autonomi per senior» chiude in «errore» i compiti appesi da più di un'ora, col flusso 28b. Il battito della
+  pagina Ufficio deve saltarli: serve un segno fisso nel motivo. La rotta diventa `/api/ufficio/orfani`.
+- «Valutazione capacità AI» corregge i quattro limiti della chat dell'Ufficio. Il taglio a 20.000 caratteri e i 2.500 di
+  contesto toccano il tetto di 16.000 della chat nuova. Per il flusso 28 parte dal ramo dei senior.
+- Le schede prodotto: il flusso 21b di n8n controlla ogni mattina quelle già in vetrina, il giro delle foto (#1292) scrive
+  le nuove. Le regole sugli allergeni vanno prese da un posto solo: il controllo della scheda della #432.
+- Il sito venditore: si unisce la #432, poi la 999zs, poi la #1285. «Genera il mio sito» usa la 999zt, dopo. Le cinque
+  foto da catalogo, chieste da Nicola alle 00:00, useranno la porta della #432.
+- I tetti, con tutti i rami dentro: `LAVORO-APERTO.md` arriva a circa 197.800 su 200.000. `AZIONI-IN-ATTESA.md` è a
+  198.934: una proposta nuova ci sta solo se corta.
 
 **La grafica non aspetta più la #1267** (dalle 11:45). Nicola ha chiesto alla grafica: «Ma la nuova grafica non l'hai
 aggiunta?». La sessione due parte subito e fa prima i pezzi nuovi: `disegno/`, `Pianta.tsx`, `Scheda.tsx`,
