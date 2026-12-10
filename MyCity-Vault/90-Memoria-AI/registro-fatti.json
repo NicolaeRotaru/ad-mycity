@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-12-09 23:20",
+  "aggiornato": "2026-12-10 11:57",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -3086,11 +3086,22 @@
     {
       "id": "sito.pulsante-genera",
       "nome": "Il pulsante Genera il mio sito",
-      "valore": "Nella pagina «Sito web» del pannello il negozio ha il pulsante «Genera il mio sito» (Nicola, 09/12/2026 verso le 23:10). La strada: il sito di MyCity manda il lavoro a n8n (flusso 14), n8n sveglia l'AD sul piano Max con «90 · Chiedi all'AD», l'AD scrive il sito e il sito di MyCity lo mette online subito all'indirizzo del negozio, e la pagina «Sito web» lo mostra. I tetti, firmati alle 23:15: un negozio lo genera al massimo 10 volte al mese nella versione gratis (20 con l'abbonamento, come nel listino); il pulsante fa partire al massimo 10 siti al giorno in tutto, contando tutti i negozi. Prima versione: solo per chi non ha già il sito dal suo ordine SDG. Stato: in costruzione dal 09/12/2026 23:20, non ancora sul sito.",
-      "fonte": "Nicola in chat, 09/12/2026 23:10 e 23:15 (risposte alle due domande dell'AD)",
-      "aggiornato": "2026-12-09 23:20",
-      "storia": [],
-      "caccia": [],
+      "valore": "Nella pagina «Sito web» del pannello il negozio ha il pulsante «Genera il mio sito» (Nicola, 09/12/2026 verso le 23:10). La strada: il sito di MyCity manda il lavoro a n8n (flusso 14), n8n sveglia l'AD sul piano Max con «90 · Chiedi all'AD», l'AD scrive il sito e il sito di MyCity lo mette online subito all'indirizzo del negozio, e la pagina «Sito web» lo mostra. I tetti, firmati alle 23:15: un negozio lo genera al massimo 10 volte al mese nella versione gratis (20 con l'abbonamento, come nel listino); il pulsante fa partire al massimo 10 siti al giorno in tutto, contando tutti i negozi. Come si conta, firmato il 10/12/2026 alle 11:57: una pressione conta solo se il sito arriva; se entro 45 minuti il sito non arriva, per qualunque motivo (n8n, la rete o l'AD), la pressione torna da sola al negozio, mentre il posto nel tetto del giorno resta usato. Prima versione: solo per chi non ha già il sito dal suo ordine SDG. Stato: in costruzione dal 09/12/2026 23:20, non ancora sul sito.",
+      "fonte": "Nicola in chat, 09/12/2026 23:10 e 23:15; 10/12/2026 11:57 sceglie «Semplifica» dopo la terza bocciatura del collaudo",
+      "aggiornato": "2026-12-10 11:57",
+      "storia": [
+        {
+          "valore": "Nella pagina «Sito web» del pannello il negozio ha il pulsante «Genera il mio sito» (Nicola, 09/12/2026 verso le 23:10). La strada: il sito di MyCity manda il lavoro a n8n (flusso 14), n8n sveglia l'AD sul piano Max con «90 · Chiedi all'AD», l'AD scrive il sito e il sito di MyCity lo mette online subito all'indirizzo del negozio, e la pagina «Sito web» lo mostra. I tetti, firmati alle 23:15: un negozio lo genera al massimo 10 volte al mese nella versione gratis (20 con l'abbonamento, come nel listino); il pulsante fa partire al massimo 10 siti al giorno in tutto, contando tutti i negozi. Prima versione: solo per chi non ha già il sito dal suo ordine SDG. Stato: in costruzione dal 09/12/2026 23:20, non ancora sul sito.",
+          "fino_a": "2026-12-10 11:57"
+        }
+      ],
+      "caccia": [
+        {
+          "pattern": "Nella pagina «Sito web» del pannello il negozio ha il pulsante «Genera il mio sito» (Nicola, 09/12/2026 verso le 23:10). La strada: il sito di MyCity manda il lavoro a n8n (flusso 14), n8n sveglia l'AD sul piano Max con «90 · Chiedi all'AD», l'AD scrive il sito e il sito di MyCity lo mette online subito all'indirizzo del negozio, e la pagina «Sito web» lo mostra. I tetti, firmati alle 23:15: un negozio lo genera al massimo 10 volte al mese nella versione gratis (20 con l'abbonamento, come nel listino); il pulsante fa partire al massimo 10 siti al giorno in tutto, contando tutti i negozi. Prima versione: solo per chi non ha già il sito dal suo ordine SDG. Stato: in costruzione dal 09/12/2026 23:20, non ancora sul sito.",
+          "dal": "2026-12-10 11:57",
+          "chiusa": "2026-12-10 11:57"
+        }
+      ],
       "esenzioni": []
     }
   ]
