@@ -911,58 +911,80 @@ test("UFFICIO · sul telefono i fumetti di vicini con un compito a testa non si 
   }
 });
 
-// 10/12/2026 — quinto collaudo del fumetto: sul telefono la pianta non entra tutta nello schermo (a 375 punti restano
-// fuori 70 senior su 202) e il fumetto di chi sta fuori veniva tirato dentro, posato sul bordo sopra un'altra persona o
-// un'altra stanza; con un ufficio aperto entravano i fumetti delle persone delle altre stanze. Chi è fuori tiene il
-// fumetto con sé: può spuntare dal bordo accanto a lui, ma non stare tutto dentro la pianta.
-// ROSSA sul codice del commit 648994386: lì i fumetti di cfo, vendite e legale-privacy stavano dentro, sul bordo destro.
-test("UFFICIO · sul telefono il fumetto di chi è fuori dallo schermo resta con lui, anche con un ufficio aperto", async () => {
+// 10/12/2026 — quinto e sesto collaudo del fumetto: sul telefono la pianta non entra tutta nello schermo (a 375 punti
+// restano fuori 70 senior su 202) e il fumetto di chi sta fuori veniva tirato dentro, posato sul bordo sopra un'altra
+// persona o un'altra stanza; con un ufficio aperto entravano i fumetti delle altre stanze. Il sesto collaudo ha trovato
+// la fascia appena oltre il bordo (fino a 13 punti): lì la persona non si vede già più, ma la cura la contava «a cavallo»
+// e la prova di allora la saltava, perché decideva chi è invisibile con la stessa regola del codice. Qui la prova decide
+// da sola: invisibile è chi ha il centro più di 3 punti oltre il bordo (sul telefono la persona è larga pochi punti).
+// Chi è invisibile non lascia dentro la pianta nessun pezzo del suo fumetto.
+// ROSSA sul commit 648994386 (cfo a 396,24 col fumetto dentro a 296,42) e sul 22d667ae8 (vendite a 360: centro a 345,
+// tela larga 332, il «!» dentro Prodotto & Design a 304,225).
+test("UFFICIO · sul telefono il fumetto di chi è fuori dallo schermo resta fuori con lui, anche appena oltre il bordo e con un ufficio aperto", async () => {
   const CONSEGNATO = ["frontend-dev", "qa"];
+  const T375 = { width: 375, height: 812 }, T360 = { width: 360, height: 740 };
+  const TRE = [["cfo", "in_corso"], ["vendite", "errore"], ["legale-privacy", "in_corso"]];
+  const SICUREZZA = [["marketing", "in_corso"], ["seo", "errore"], ["dpo", "in_corso"], ["commercialista", "in_corso"]];
   const casi = [
-    { compiti: [["cfo", "in_corso"], ["vendite", "errore"], ["legale-privacy", "in_corso"]] },
-    { compiti: [["marketing", "in_corso"], ["seo", "errore"], ["dpo", "in_corso"], ["commercialista", "in_corso"]], ufficio: /Sicurezza/ },
+    { vp: T375, compiti: TRE },
+    { vp: T360, compiti: TRE },
+    { vp: T375, compiti: [["segreteria-ea", "in_corso"]] },
+    // al lavoro porta il cartellino col nome, che resta dentro il bordo: il fumetto non gli si attacca accanto
+    { vp: T375, compiti: [["segreteria-ea", "in_corso"]], lavora: true },
+    // il dito porta la pianta al suo inizio a sinistra, come suggerisce la pianta stessa
+    { vp: T375, compiti: [["marketing", "in_corso"]], trascina: true },
+    { vp: T375, compiti: SICUREZZA, ufficio: /Sicurezza/ },
+    { vp: T360, compiti: SICUREZZA, ufficio: /Sicurezza/ },
   ];
-  for (const viewport of [{ width: 375, height: 812 }, { width: 360, height: 740 }]) {
-    for (const caso of casi) {
-      const compiti = caso.compiti.map(([chi, stato], i) => compitoFinto(`ffffffff-2000-4000-8000-00000000000${i}`, chi, stato, 7 + i));
-      const { p, errori } = await apriUfficio({ ...TELEFONO_UFFICIO, viewport }, async (pg) => {
-        await pg.route("**/api/ufficio/compito", (r) => (r.request().method() === "GET" ? r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ compiti }) }) : r.fallback()));
-        await pg.route("**/api/ufficio", async (r) => {
-          const risposta = await r.fetch();
-          if (risposta.status() !== 200) return r.fulfill({ response: risposta });
-          const j = await risposta.json();
-          for (const s of j.senior) s.stato = CONSEGNATO.includes(s.nome) ? "consegnato" : "sveglio";
-          return r.fulfill({ response: risposta, json: j });
-        });
+  for (const caso of casi) {
+    const compiti = caso.compiti.map(([chi, stato], i) => compitoFinto(`ffffffff-2000-4000-8000-00000000000${i}`, chi, stato, 7 + i));
+    const chi = new Set(caso.compiti.map((c) => c[0]));
+    const { p, errori } = await apriUfficio({ ...TELEFONO_UFFICIO, viewport: caso.vp }, async (pg) => {
+      await pg.route("**/api/ufficio/compito", (r) => (r.request().method() === "GET" ? r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ compiti }) }) : r.fallback()));
+      await pg.route("**/api/ufficio", async (r) => {
+        const risposta = await r.fetch();
+        if (risposta.status() !== 200) return r.fulfill({ response: risposta });
+        const j = await risposta.json();
+        for (const s of j.senior) s.stato = caso.lavora && chi.has(s.nome) ? "lavora" : CONSEGNATO.includes(s.nome) ? "consegnato" : "sveglio";
+        return r.fulfill({ response: risposta, json: j });
       });
-      const dove = `${viewport.width}×${viewport.height}, ${caso.compiti.map((c) => c[0]).join(" + ")}${caso.ufficio ? " con Sicurezza aperta" : ""}`;
-      if (caso.ufficio) {
-        const tasto = p.locator('nav[aria-label="Gli uffici"] button').filter({ hasText: caso.ufficio }).first();
-        await tasto.click();
-        await p.waitForTimeout(1200);
-        assert.equal(await tasto.getAttribute("aria-pressed"), "true", `${dove}: l'ufficio non si è aperto`);
-      }
-      await p.locator(".uf-stage canvas").scrollIntoViewIfNeeded();
-      await p.waitForTimeout(1500);
-      const m = await p.evaluate(() => {
-        const c = document.querySelector(".uf-stage canvas");
-        const r = c.getBoundingClientRect();
-        const P = c.__pianta || {};
-        return { fumetti: P.fumetti || [], k: P.cam ? P.cam.k : 0, w: r.width, h: r.height };
-      });
-      assert.deepEqual(m.fumetti.map((f) => f[4]).sort(), caso.compiti.map((c) => c[0]).sort(), `${dove}: i fumetti dei compiti non ci sono tutti`);
-      // Dopo il nome, ogni fumetto porta dove sta la sua persona sullo schermo. Fuori vuol dire che non se ne vede niente:
-      // nemmeno l'anello attorno, largo almeno 13 punti (chi è a cavallo del bordo tiene il fumetto vicino, anche dentro).
-      const anello = Math.max(13, m.k * 1.3);
-      const fuori = m.fumetti.filter((f) => f[5] + anello < 0 || f[5] - anello > m.w || f[6] + anello < 0 || f[6] - anello > m.h);
-      assert.ok(fuori.length >= 1, `${dove}: nessuna di queste persone è fuori dallo schermo, la prova non guarda niente (${m.fumetti.map((f) => `${f[4]} a ${f[5]},${f[6]}`).join("; ")})`);
-      for (const f of fuori) {
-        const tuttoDentro = f[0] >= 0 && f[1] >= 0 && f[0] + f[2] <= m.w && f[1] + f[3] <= m.h;
-        assert.ok(!tuttoDentro, `${dove}: ${f[4]} sta fuori dallo schermo (${f[5]},${f[6]}), ma il suo fumetto è dentro la pianta a (${f.slice(0, 4).map(Math.round)})`);
-      }
-      assert.deepEqual(errori, []);
-      await p.close();
+    });
+    const dove = `${caso.vp.width}×${caso.vp.height}, ${[...chi].join(" + ")}${caso.lavora ? " al lavoro" : ""}${caso.trascina ? " dopo il trascinamento" : ""}${caso.ufficio ? " con Sicurezza aperta" : ""}`;
+    if (caso.ufficio) {
+      const tasto = p.locator('nav[aria-label="Gli uffici"] button').filter({ hasText: caso.ufficio }).first();
+      await tasto.click();
+      await p.waitForTimeout(1200);
+      assert.equal(await tasto.getAttribute("aria-pressed"), "true", `${dove}: l'ufficio non si è aperto`);
     }
+    await p.locator(".uf-stage canvas").scrollIntoViewIfNeeded();
+    if (caso.trascina) {
+      const box = await p.locator(".uf-stage canvas").boundingBox();
+      const cdp = await p.context().newCDPSession(p);
+      const dito = (type, x, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y, id: 1 }] });
+      for (let volta = 0; volta < 2; volta++) {
+        const y = box.y + 300;
+        await dito("touchStart", box.x + 30, y);
+        for (let i = 1; i <= 12; i++) await dito("touchMove", box.x + 30 + i * 22, y);
+        await dito("touchEnd");
+        await p.waitForTimeout(500);
+      }
+    }
+    await p.waitForTimeout(1500);
+    const m = await p.evaluate(() => {
+      const c = document.querySelector(".uf-stage canvas");
+      const r = c.getBoundingClientRect();
+      return { fumetti: (c.__pianta || {}).fumetti || [], w: r.width, h: r.height };
+    });
+    assert.deepEqual(m.fumetti.map((f) => f[4]).sort(), [...chi].sort(), `${dove}: i fumetti dei compiti non ci sono tutti`);
+    // Dopo il nome, ogni fumetto porta dove sta la sua persona sullo schermo.
+    const invisibili = m.fumetti.filter((f) => f[5] < -3 || f[5] > m.w + 3 || f[6] < -3 || f[6] > m.h + 3);
+    assert.ok(invisibili.length >= 1, `${dove}: nessuna di queste persone è fuori dallo schermo, la prova non guarda niente (${m.fumetti.map((f) => `${f[4]} a ${f[5]},${f[6]}`).join("; ")})`);
+    for (const f of invisibili) {
+      const unPezzoDentro = f[0] + f[2] > 0 && f[0] < m.w && f[1] + f[3] > 0 && f[1] < m.h;
+      assert.ok(!unPezzoDentro, `${dove}: ${f[4]} non si vede (sta a ${f[5]},${f[6]} su una pianta di ${Math.round(m.w)}×${Math.round(m.h)}), ma il suo fumetto è dentro a (${f.slice(0, 4).map(Math.round)})`);
+    }
+    assert.deepEqual(errori, []);
+    await p.close();
   }
 });
 

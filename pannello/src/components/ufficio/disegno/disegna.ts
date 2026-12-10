@@ -304,11 +304,19 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
     posti.push([Math.round(X - tw / 2), Math.round(Yc + rA * 0.6 + 6)], [Math.round(X + rA + 7), Math.round(Yc + rA * 0.6 + 6)], [Math.round(X - rA - 7 - tw), Math.round(Yc + rA * 0.6 + 6)]);
     var bx = posti[0][0], by = posti[0][1], trovato = false;
     var accanto = false;
-    // Chi sta fuori dallo schermo tiene il fumetto con sé, fuori anche lui: sopra la testa, o sotto se è oltre il bordo
-    // in basso. Al più ne spunta un pezzo dal bordo, accanto a lui. Sul telefono è fuori un senior su tre (70 su 202 a
-    // 375 punti) e, con un ufficio aperto, chiunque sia nelle altre stanze. Prima il fumetto veniva tirato dentro la
-    // tela e si posava sul bordo, sopra un'altra persona o un'altra stanza (quinto collaudo del 10/12).
-    if (X + rA < 0 || X - rA > cw || Yc + rA < 0 || Yc - rA > chv) { var nat = posti[posti.length - (Yc - rA > chv ? 3 : 6)]; bx = nat[0]; by = nat[1]; trovato = true; }
+    // Chi sta fuori dallo schermo tiene il fumetto con sé, fuori anche lui, tutto oltre il bordo che ha passato: dentro
+    // la pianta non ne resta niente, né sopra un'altra persona né sopra il nome di una stanza. Conta il centro della
+    // persona: sul telefono la persona è larga pochi punti, e chi sta 13 punti oltre il bordo non si vede già più.
+    // Sul telefono è fuori un senior su tre (70 su 202 a 375 punti) e, con un ufficio aperto, chiunque sia nelle altre
+    // stanze. Prima il fumetto veniva tirato dentro e si posava sul bordo, in un'altra stanza (quinto collaudo del 10/12);
+    // poi restava dentro per chi era appena oltre il bordo, perché contava il cerchio attorno (sesto collaudo del 10/12).
+    var fx = X < 0 ? -1 : X > cw ? 1 : 0, fy = Yc < 0 ? -1 : Yc > chv ? 1 : 0;
+    if (fx || fy) {
+      var nat = posti[posti.length - (fy > 0 ? 3 : 6)];
+      bx = fx < 0 ? Math.min(nat[0], -tw - 2) : fx > 0 ? Math.max(nat[0], cw + 2) : nat[0];
+      by = fy < 0 ? Math.min(nat[1], -23) : fy > 0 ? Math.max(nat[1], chv + 2) : nat[1];
+      trovato = true;
+    }
     for (var pi = 0; pi < posti.length && !trovato; pi++) if (!urta(posti[pi][0], posti[pi][1])) { bx = posti[pi][0]; by = posti[pi][1]; trovato = true; accanto = !!sg && pi < 2; }
     if (!trovato) {
       // Nessuno dei posti vicini è libero. In ordine:

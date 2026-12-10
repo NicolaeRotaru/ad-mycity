@@ -1,30 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 23:22",
+  "aggiornato": "2026-12-11 00:13",
   "scansioni": [
-    {
-      "quando": "2026-10-31 17:35",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 6,
-      "schede": [
-        "Il webhook della carta non rifà il controllo della veloce (fattorini online, 8-21) quando arrivano i soldi",
-        "Quando il webhook rimborsa senza creare l'ordine il cliente non riceve nessun messaggio",
-        "Un evento rinviato dopo il CANCELED per fascia rifà rimborso e avviso agli admin: CANCELED non chiude subito",
-        "Carrello scaduto pagato con carta: rimborso automatico, ma il cliente non riceve email ne' campanella",
-        "Webhook ripreso dopo il rimborso della fascia: con 'Adesso' e negozio riaperto nasce l'ordine gia' rimborsato",
-        "Dopo il rimborso al pagamento, /orders passati 30 secondi dice 'Non hai ancora ordini' invece di 'pagamento rimborsato'"
-      ],
-      "nota": "",
-      "file": {
-        "lib/stripe/webhook/fascia-al-pagamento.ts": "5b03a53901e8",
-        "app/api/stripe/checkout/route.ts": "a3cf546e66de",
-        "lib/stripe/webhook/ordini.ts": "0ddfe1ee2c1d"
-      }
-    },
     {
       "quando": "2026-11-01 01:08",
       "casa": "marketplace",
@@ -7581,6 +7558,33 @@
         "pannello/src/components/ufficio/Scheda.tsx": "4de54f862853",
         "pannello/src/components/ufficio/Ufficio.tsx": "cd56409d98d0",
         "pannello/src/components/ufficio/disegno/disegna.ts": "15cfbcf02b08",
+        "pannello/src/lib/store.ts": "89904dcd0c28",
+        "pannello/src/lib/ufficio/battito.ts": "9f53d0aa0330",
+        "pannello/src/lib/ufficio/chat.ts": "e0618ff3977a",
+        "pannello/src/lib/ufficio/compito.ts": "9d755c6ee421",
+        "pannello/src/lib/ufficio/leggi-compiti.ts": "d49bf1c696ec",
+        "pannello/src/lib/ufficio/meteo.ts": "797a5a5d7a8e",
+        "pannello/src/lib/ufficio/risposta.ts": "43d0a0bef4db"
+      }
+    },
+    {
+      "quando": "2026-12-11 00:13",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Lettore.tsx": "2ac45a0dad76",
+        "pannello/src/components/ufficio/Meteo.tsx": "bf416e683c04",
+        "pannello/src/components/ufficio/Microfono.tsx": "42ed25aa8924",
+        "pannello/src/components/ufficio/Pianta.tsx": "6ae9b002b84a",
+        "pannello/src/components/ufficio/Scheda.tsx": "4de54f862853",
+        "pannello/src/components/ufficio/Ufficio.tsx": "cd56409d98d0",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "090bd58dcf75",
         "pannello/src/lib/store.ts": "89904dcd0c28",
         "pannello/src/lib/ufficio/battito.ts": "9f53d0aa0330",
         "pannello/src/lib/ufficio/chat.ts": "e0618ff3977a",
