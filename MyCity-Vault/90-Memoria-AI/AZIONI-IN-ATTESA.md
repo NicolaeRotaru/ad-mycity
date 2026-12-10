@@ -31,6 +31,17 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #337 — Accendi il controllo delle schede e fai correggere quelle di Pane Quotidiano · ⏳ accodata 2026-12-10 00:45 · @qualita-schede
+
+Il flusso 21b guarda ogni mattina tutte le schede; ti scrive su Telegram se qualcosa cambia. È spento. Ha trovato tre alimenti di Pane Quotidiano in vendita senza allergeni né ingredienti. «ok 337 accendi» per il controllo, «ok 337 schede» per le correzioni al fornaio.
+
+Cosa cambia: una cliente allergica al latte vede «Latte» sul budino e sul pesto prima del carrello.
+Se va bene: il controllo del mattino dopo dice cosa è risolto.
+
+Dettagli: `consegne/audit/2026-12-09-schede-pane-quotidiano-da-correggere.md`.
+
+---
+
 ### 🟡 #336 — Accendi l'avviso su Telegram per gli ordini fermi da più di due ore · ⏳ accodata 2026-12-09 03:15 · @builder-automazioni
 
 Il 9/12 cinque ordini di Pane Quotidiano erano fermi da 8 a 26 giorni, e nessuno l'aveva visto. Il flusso 21 di n8n adesso riconosce un ordine fermo da più di 2 ore. Lo scrive su Telegram una volta sola, e dalle 22 alle 7 tace.
