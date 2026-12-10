@@ -173,6 +173,8 @@ nell'intestazione `x-mycity-secret`: tu non lo vedi e non lo chiedi mai.
   l'approvazione 409 e rimette la scheda in attesa) o `negozio` (l'ha scritto lui: la scheda entra ma resta
   bozza, e il negozio riceve l'avviso con la parola da guardare). Per un alimento la sola radice «Alimentari» non
   basta: serve la sottocategoria, come nel pannello del negozio.
+- I controlli dentro il negozio: `controllaNelNegozio` nello stesso file (regole `categoria`, `allergene`, `prezzo`,
+  `doppione`), sempre con colpa `negozio`; le foto doppie in `lib/products/foto-doppie.ts`.
 - Migrazione: `migrations/999zr_le_schede_dalle_foto.sql`.
 - La categoria si legge come all'approvazione (`categoriaDellaProposta` in `lib/products/aiPatch.ts`): slug della
   principale + nome della sottocategoria. Una proposta che non entrerebbe la porta la rifiuta subito (400).

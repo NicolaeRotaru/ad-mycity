@@ -1,25 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 01:14",
+  "aggiornato": "2026-12-10 02:09",
   "scansioni": [
-    {
-      "quando": "2026-10-31 10:31",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "La prova del fermo dei lavori non vede una rotta che si ferma su Stripe prima del fermo, né una cartella di lavori fuori dal calendario"
-      ],
-      "nota": "",
-      "file": {
-        "lib/cron/fermo-dei-lavori.ts": "f9dd08809ca5",
-        "lib/api/middleware.ts": "e2a68bb25443",
-        "lib/privacy/potature-ritenzione.ts": "12dd2bdb9764"
-      }
-    },
     {
       "quando": "2026-10-31 10:39",
       "casa": "marketplace",
@@ -7624,6 +7606,21 @@
       "file": {
         ".claude/skills/richieste-dei-negozi/SKILL.md": "e62d33d78645",
         ".claude/skills/schede-dalle-foto/SKILL.md": "151f778be58a"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:09",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/richieste-dei-negozi/SKILL.md": "670784661f68",
+        ".claude/skills/schede-dalle-foto/SKILL.md": "14bf50a192ea"
       }
     }
   ]
