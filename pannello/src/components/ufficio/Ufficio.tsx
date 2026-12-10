@@ -1240,7 +1240,9 @@ export default function Ufficio() {
 
   const chatVista = (() => {
     const tutte = elencoChat(compiti ?? []);
-    const visibili = tutte.filter((c) => vediArchiviate || !archiviate.includes(c.id));
+    // La chat aperta resta nell'elenco anche se è archiviata e le archiviate sono nascoste: senza la sua riga il menu
+    // diceva «Nuova chat» sopra i messaggi di un'altra chat (collaudo del 10/12/2026).
+    const visibili = tutte.filter((c) => vediArchiviate || !archiviate.includes(c.id) || c.id === chatAttiva);
     const quante = tutte.filter((c) => archiviate.includes(c.id)).length;
     const messaggi = compiti && chatAttiva ? compiti.filter((c) => chatDelCompito(c) === chatAttiva) : [];
     return (
