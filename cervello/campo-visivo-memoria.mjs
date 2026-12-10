@@ -49,6 +49,8 @@ import { AD_ROOT } from "./git-github.mjs";
 // sono due numeri che si allontanano: è già successo in questa casa, e il commento che sta accanto a
 // `TETTO_TESTO` lo racconta.
 import { TETTO_TESTO, tettoDi } from "./cancello-stop.mjs";
+// Il campo di ogni file, detto in parole: chi legge «supera i 200000» con la coda a 300.000 crede a un buco che non c'è.
+const CAMPI_IN_PAROLE = `il suo campo (${TETTO_TESTO} caratteri; la coda AZIONI-IN-ATTESA ${tettoDi("AZIONI-IN-ATTESA.md")})`;
 
 const JSON_MODE = process.argv.includes("--json");
 const ZERO_MODE = process.argv.includes("--zero");
@@ -118,9 +120,10 @@ export function puntoCieco(misure = [], { campo = null, esenti = ESENTI } = {}) 
  * Zero fuori campo è la cura, non un tetto rispettato: quando il controllo vede tutto, il tetto
  * smette di servire e il verdetto è verde senza condizioni.
  */
-export function verdettoCampoVisivo({ fuoriCampo = 0, sopra = [], tetto = null, campo = TETTO_TESTO } = {}) {
+export function verdettoCampoVisivo({ fuoriCampo = 0, sopra = [], tetto = null, campo = null } = {}) {
+  const limite = campo === null || campo === undefined ? CAMPI_IN_PAROLE : `i ${campo} caratteri`;
   if (fuoriCampo === 0) {
-    return { esito: "ok", motivo: `nessun testo vivo supera i ${campo} caratteri: il controllo dei testi peggiorati li legge tutti interi` };
+    return { esito: "ok", motivo: `nessun testo vivo supera ${limite}: il controllo dei testi peggiorati li legge tutti interi` };
   }
   const quali = sopra.map((s) => `${s.nome} (+${s.eccesso})`).join(" · ");
   if (tetto === null || tetto === undefined) {
@@ -131,7 +134,7 @@ export function verdettoCampoVisivo({ fuoriCampo = 0, sopra = [], tetto = null, 
       esito: "violazione",
       motivo:
         `il punto cieco è cresciuto da ${tetto} a ${fuoriCampo} caratteri — ${quali}. ` +
-        `Ogni carattere oltre i ${campo} è testo che consegni a Nicola e che nessun controllo legge: ` +
+        `Ogni carattere oltre ${limite} è testo che consegni a Nicola e che nessun controllo legge: ` +
         `accorcia il file (archivia il chiuso) prima di allungarlo ancora.`,
     };
   }
@@ -168,7 +171,7 @@ function main() {
   const v = verdettoCampoVisivo({ fuoriCampo: c.fuoriCampo, sopra: c.sopra, tetto });
 
   if (JSON_MODE) {
-    console.log(JSON.stringify({ ok: v.esito !== "violazione", esito: v.esito, motivo: v.motivo, campo: TETTO_TESTO, fuori_campo: c.fuoriCampo, tetto, sopra: c.sopra, esenti: c.esenti, guardati: misure.length, ciechi }, null, 2));
+    console.log(JSON.stringify({ ok: v.esito !== "violazione", esito: v.esito, motivo: v.motivo, campo: TETTO_TESTO, campo_coda: tettoDi("AZIONI-IN-ATTESA.md"), fuori_campo: c.fuoriCampo, tetto, sopra: c.sopra, esenti: c.esenti, guardati: misure.length, ciechi }, null, 2));
   } else {
     console.log("👁️  QUANTA MEMORIA VIVA NON GUARDA NESSUNO\n");
     for (const x of ciechi) console.log(`  ⚪ ${x}`);

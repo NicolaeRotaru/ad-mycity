@@ -664,7 +664,8 @@ export function verdetto({
     //
     // È successo davvero. Su AZIONI-IN-ATTESA.md (250.809 caratteri, tetto 200.000) il cancello ha
     // detto «+3 punti difficili» e poi «+2»: **nessuno dei nove punti era nel mio testo** — stavano
-    // alle righe 1, 1428 e 1445, dentro carte scritte giorni prima. Misurato sul file INTERO, il
+    // alle righe 1, 1428 e 1445, dentro carte scritte giorni prima (oggi la coda ha il suo tetto,
+    // `TETTO_CODA` = 500.000, ma il problema resta uguale per ogni file più lungo del suo). Misurato sul file INTERO, il
     // delta era ZERO. Due giri di riscrittura spesi a limare un testo che non era il problema.
     //
     // È esattamente la malattia già scritta in questo file per un altro caso: «un cancello che

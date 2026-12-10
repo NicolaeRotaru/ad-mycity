@@ -28,7 +28,7 @@
 // 🟢 Sola lettura: si costruiscono testi finti in memoria, non si tocca niente.
 
 import { misura, parolePeggioNoteAGlossario } from "../si-capisce.mjs";
-import { testiIlleggibili, TETTO_TESTO } from "../cancello-stop.mjs";
+import { testiIlleggibili, TETTO_TESTO, tettoDi } from "../cancello-stop.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { readFileSync, existsSync } from "node:fs";
@@ -111,22 +111,23 @@ prova("un file oltre il tetto NON accusa chi scrive di problemi che stanno nella
 prova("finché la coda sfora il tetto, viene marcata tagliata (così il verdetto è ⚪ e non un'accusa)", () => {
   if (!existsSync(CODA)) return; // repo parziale: non si finge una misura
   const testo = readFileSync(CODA, "utf8");
-  if (testo.length < TETTO_TESTO) return; // il giorno che sarà corta, questa prova non serve più
+  const tettoCoda = tettoDi("MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md"); // dal 10/12 la coda ha un campo suo
+  if (testo.length < tettoCoda) return; // il giorno che sarà corta, questa prova non serve più
   const g = parolePeggioNoteAGlossario(REPO);
   const fuori = testiIlleggibili(
     [{
       file: "MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md",
-      contenuto: testo.slice(0, TETTO_TESTO),
+      contenuto: testo.slice(0, tettoCoda),
       contenutoPrima: null,
       contenutoSuMain: "",              // peggiorativo per costruzione: forza il caso da esaminare
-      troncato: testo.length >= TETTO_TESTO,
+      troncato: testo.length >= tettoCoda,
     }],
     g,
   );
   assert.ok(fuori.length > 0, "il caso costruito non produce nessun verdetto: la prova non misura niente");
   assert.equal(
     fuori[0].troncato, true,
-    `la coda fa ${testo.length} caratteri contro un tetto di ${TETTO_TESTO}, ma non risulta tagliata: ` +
+    `la coda fa ${testo.length} caratteri contro un tetto di ${tettoCoda}, ma non risulta tagliata: ` +
       `il verdetto tornerebbe a essere un'accusa su un testo letto a metà`,
   );
 });
