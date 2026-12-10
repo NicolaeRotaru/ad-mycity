@@ -80,9 +80,21 @@ export type LavoroTrovato = {
    * Assente per le altre fonti.
    */
   origine?: { compito: string; primaRiga: string } | null;
+  /**
+   * Tutte le fonti che hanno trovato lo stesso lavoro (lo stesso segno), quando sono più di una; assente quando è una
+   * sola, e allora la fonte è il lavoro stesso. Il lavoro tiene i campi della prima volta, ma la sveglia dei senior
+   * deve guardarle tutte: la riga del registro e la riga TROVATO dello stesso lavoro dicono cose diverse su chi l'ha
+   * trovato (secondo ricollaudo del 10/12/2026, G1-bis).
+   */
+  provenienze?: Provenienza[];
 };
 
+/** Una delle fonti di un lavoro trovato: quale, per chi, chi l'ha passato e da quale compito nasce. */
+export type Provenienza = Pick<LavoroTrovato, "fonte" | "senior" | "da" | "origine">;
+
 export type PromessaNonValida = { chi: string; quando: string; perche: string };
+
+const provenienza = (l: Provenienza): Provenienza => ({ fonte: l.fonte, senior: l.senior, da: l.da, ...(l.origine !== undefined ? { origine: l.origine } : {}) });
 
 /** Un compito dell'ufficio, ridotto a quello che serve qui (vedi CompitoUfficio in ./compito). */
 /** `creato`: quando è partito. Le righe PRESO e CHIUSO della risposta si datano da lì: `aggiornato` può cambiare dopo. */
@@ -858,7 +870,10 @@ export function cacciaLavori(input: {
     // perde: se la prima volta non l'aveva e un'altra sì, lo prende da lì (collaudo del 10/12).
     const primo = !c || Date.parse(l.quando) < Date.parse(c.quando) ? l : c;
     const altro = primo === l ? c : l;
-    tutti.set(l.id, !primo.cambia && altro?.cambia ? { ...primo, cambia: altro.cambia } : primo);
+    const unito = !primo.cambia && altro?.cambia ? { ...primo, cambia: altro.cambia } : { ...primo };
+    // Le fonti non si perdono: la sveglia dei senior le guarda tutte per sapere chi l'ha trovato (G1-bis).
+    if (c) unito.provenienze = [...(c.provenienze ?? [provenienza(c)]), provenienza(l)];
+    tutti.set(l.id, unito);
   };
 
   const reg = input.registro == null ? null : leggiRegistro(input.registro, roster, aIso);

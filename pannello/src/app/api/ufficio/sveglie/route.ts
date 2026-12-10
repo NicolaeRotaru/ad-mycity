@@ -5,7 +5,7 @@ import sveglie from "@/lib/ufficio/sveglie.json";
 import {
   LIMITE_RIGHE,
   PILOTA,
-  SEGNO_SVEGLIA,
+  SEGNO_CODA_SVEGLIA,
   TETTI,
   conti,
   inizioFinestraSveglia,
@@ -32,9 +32,9 @@ export async function GET(req: NextRequest) {
   if (fuori) return fuori;
   const adesso = new Date();
   const [finestra, recenti] = await Promise.all([
-    leggiCompitiUfficioColSegno(SEGNO_SVEGLIA, inizioFinestraSveglia(adesso), LIMITE_RIGHE, true),
+    leggiCompitiUfficioColSegno(SEGNO_CODA_SVEGLIA, inizioFinestraSveglia(adesso), LIMITE_RIGHE, true),
     // Le ultime 10 dell'ultimo mese, col risultato: dice se la sveglia è partita davvero o se n8n l'ha rifiutata.
-    leggiCompitiUfficioColSegno(SEGNO_SVEGLIA, new Date(adesso.getTime() - GIORNI_ULTIME * 86_400_000).toISOString(), 10, true),
+    leggiCompitiUfficioColSegno(SEGNO_CODA_SVEGLIA, new Date(adesso.getTime() - GIORNI_ULTIME * 86_400_000).toISOString(), 10, true),
   ]);
   return NextResponse.json({
     ora: adesso.toISOString(),

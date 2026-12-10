@@ -1,5 +1,5 @@
-import { giornoCorto, pulisci, type Caccia, type Colore, type LavoroTrovato } from "./caccia";
-import { COME_LAVORA_AD, MARCA, REGOLE, quandoRoma } from "./compito";
+import { giornoCorto, pulisci, type Caccia, type Colore, type LavoroTrovato, type Provenienza } from "./caccia";
+import { COME_LAVORA_AD, MARCA, REGOLE, chiDellaTesta, quandoRoma } from "./compito";
 
 /**
  * LA SVEGLIA DEI SENIOR (Nicola, 10/12/2026: «voglio che siano proprio tutti i senior che da soli si accendono, si
@@ -45,6 +45,13 @@ export const ORE_TETTO = 24;
  * (collaudo del 10/12/2026, D2): col flusso 28 spento si accumula al massimo una riga all'ora per problema, non quattro.
  */
 export const MINUTI_DOPO_NON_PARTITA = 60;
+/**
+ * Un rosso fermato da un guasto di n8n (risposta 5xx: un riavvio, un intoppo) aspetta un giro solo, non un'ora (ricollaudo
+ * del 10/12/2026, m2): il problema è ancora vero, e n8n di solito torna subito. Il giro dopo arriva 15 minuti più tardi,
+ * con qualche secondo di scarto fra una chiamata e l'altra: 14 minuti lasciano passare quel giro e fermano le chiamate in
+ * mezzo (il 21 è sfasato di 7 minuti). Con un 404, 401 o 400 (il flusso spento, il segreto sbagliato) resta l'ora intera.
+ */
+export const MINUTI_ROSSO_DOPO_5XX = 14;
 /** Lo stesso segnale non sveglia due volte in 2 ore, anche se la firma è cambiata. */
 export const ORE_STESSO_SEGNALE = 2;
 /** Un senior svegliato da una notizia (cervello/notizia.mjs) non si risveglia per un giallo prima di 6 ore. */
@@ -70,13 +77,21 @@ export const MAX_SEGNALI = 20;
 export const LIMITE_RIGHE = 200;
 
 /**
- * Le parole che la rotta cerca nella coda (filtro `like`, che distingue le maiuscole): stanno nella testa di ogni sveglia.
- * Dal 10/12/2026 (collaudo, M5) la testa dice «Sveglia dei senior» e non più «Compito di Nicola»: una sveglia non l'ha
- * scritta Nicola, e le righe di una sveglia rifiutata da n8n si leggevano nella coda come compiti suoi.
+ * Le parole che la rotta cerca nella coda (filtro `like`, che distingue le maiuscole): la testa intera di ogni sveglia,
+ * senza «[ufficio]». Dal 10/12/2026 (collaudo, M5) la testa dice «Sveglia dei senior» e non più «Compito di Nicola»: una
+ * sveglia non l'ha scritta Nicola. Si cerca la testa intera e non solo «Sveglia dei senior» (ricollaudo, m2 della seconda
+ * lente): un compito di Nicola che parla della sveglia entrava nella lettura e rubava i 10 posti del riquadro.
  */
-export const SEGNO_SVEGLIA = "Sveglia dei senior";
+export const SEGNO_SVEGLIA = "Sveglia dei senior per «AD» · partita da sola";
 /** La prima riga di ogni sveglia, fino all'ora: è come si riconosce una sveglia (`eSveglia`). */
-export const TESTA_SVEGLIA = `${MARCA} ${SEGNO_SVEGLIA} per «AD» · partita da sola`;
+export const TESTA_SVEGLIA = `${MARCA} ${SEGNO_SVEGLIA}`;
+/**
+ * Le parole che vanno davvero nel filtro `like` della coda: quelle della testa, solo lettere ASCII. «, » e · non
+ * entrano nel `like` (terzo ritocco del 10/12/2026): il Supabase vero con quei caratteri non l'ha visto nessuno, e un
+ * filtro che non trovasse niente in silenzio farebbe vedere zero sveglie ai tetti. Il riconoscimento resta sulla testa
+ * intera (`eSveglia`), dopo la lettura.
+ */
+export const SEGNO_CODA_SVEGLIA = SEGNO_SVEGLIA.replace(/[^A-Za-z0-9]+/g, " ").trim();
 /** La riga, in fondo al compito, con le chiavi svegliate: la dedup delle prossime sveglie la rilegge. */
 export const RIGA_CHIAVI = "Chiavi della sveglia:";
 /** La riga con i senior svegliati e il loro colore: i tetti la rileggono. */
@@ -227,7 +242,8 @@ export type Candidato = {
   sveglia: { id: string; fonte: FonteSveglia };
 };
 
-export type Scartato = { chiave: string; senior?: string; motivo: string };
+/** `fino`: per una chiave ferma da una sveglia non partita, da quando si riprova (ISO). */
+export type Scartato = { chiave: string; senior?: string; motivo: string; fino?: string };
 
 export const MOTIVO = {
   segnaleSenzaSenior: "segnale senza senior",
@@ -236,9 +252,11 @@ export const MOTIVO = {
   senzaSveglia: "il senior non ha una sveglia attiva per questo lavoro",
   trovatoDaSveglia: "trovato nella risposta di una sveglia: non sveglia nessuno, resta nella casella per il giro e per Nicola",
   origineIgnota: "non si legge da quale compito nasce: nel dubbio non sveglia, resta nella casella",
+  trovatoDaLui: "trovato da lui stesso: un senior non si sveglia per un lavoro suo, resta nella casella",
+  trovatoreIgnoto: "non si sa chi l'ha trovato: nel dubbio non sveglia, resta nella casella",
   fuoriGruppo: "fuori dal gruppo di prova",
   stessoProblema: "già svegliato per lo stesso problema",
-  nonPartitaDaPoco: "la sveglia per questo problema non è partita meno di un'ora fa: si riprova dopo",
+  nonPartitaDaPoco: "la sveglia per questo problema non è partita da poco: si riprova dopo",
   stessoSegnale: "stesso segnale meno di 2 ore fa",
   notizia: "già svegliato da una notizia meno di 6 ore fa",
   notte: "silenzio di notte: passa solo il rosso",
@@ -286,6 +304,46 @@ function fonteDelLavoro(l: Pick<LavoroTrovato, "fonte" | "da">): string {
   if (l.fonte === "passaggio") return `un passaggio${l.da ? ` di ${l.da}` : ""} nel registro della squadra`;
   if (l.fonte === "compito") return "una riga TROVATO nella risposta di un compito dell'ufficio";
   return "il registro dei lavori trovati";
+}
+
+/** Chi trova i lavori dei dati del marketplace: la caccia stessa, mai un senior. */
+export const TROVATORE_DATI = "i dati del marketplace";
+
+/**
+ * Chi ha trovato il lavoro, per una delle sue fonti (secondo ricollaudo del 10/12/2026, G1-bis). Nessuna fonte ha un
+ * campo «trovato da» separato da «per chi è»; si usa quello che c'è:
+ *  - riga TROVATO nella risposta di un compito normale: il senior a cui è dato il compito (la testa della richiesta,
+ *    `origine.primaRiga`), non il nome dopo la @, che dice per chi è il lavoro. Un compito per una stanza intera:
+ *    sconosciuto, l'ha trovato uno dei membri. La risposta di una sveglia: `daSveglia`. Il compito che non si legge:
+ *    `origineIgnota`;
+ *  - riga del registro dei lavori trovati: sconosciuto. Ha un nome solo, quello dopo la @, e non dice chi l'ha scritta;
+ *  - passaggio della Sala: chi l'ha scritto (`da`); se manca, sconosciuto;
+ *  - dati del marketplace: la caccia stessa (`TROVATORE_DATI`).
+ */
+export function trovatoreDi(p: Provenienza): { chi: string | null; daSveglia: boolean; origineIgnota: boolean } {
+  const fuori = { chi: null as string | null, daSveglia: false, origineIgnota: false };
+  if (p.fonte === "marketplace") return { ...fuori, chi: TROVATORE_DATI };
+  if (p.fonte === "passaggio") return { ...fuori, chi: p.da || null };
+  if (p.fonte === "senior") return fuori;
+  const prima = p.origine?.primaRiga;
+  if (!prima) return { ...fuori, origineIgnota: true };
+  if (eSveglia(prima)) return { ...fuori, daSveglia: true };
+  const testa = chiDellaTesta(prima);
+  return { ...fuori, chi: testa && !testa.squadra ? testa.chi : null };
+}
+
+/**
+ * Se un lavoro nuovo può svegliare il suo senior, guardando tutte le sue fonti con lo stesso segno: sì solo se almeno
+ * una nomina un trovatore conosciuto e diverso da lui, e nessuna viene da una sveglia. Torna il motivo per cui non
+ * sveglia, o null. Nel dubbio non sveglia: una fonte di cui non si legge il compito vale come una sveglia.
+ */
+export function perChiTrovato(l: Pick<LavoroTrovato, "fonte" | "senior" | "da" | "origine" | "provenienze">, senior: string): string | null {
+  const t = (l.provenienze?.length ? l.provenienze : [l]).map(trovatoreDi);
+  if (t.some((x) => x.daSveglia)) return MOTIVO.trovatoDaSveglia;
+  if (t.some((x) => x.origineIgnota)) return MOTIVO.origineIgnota;
+  if (t.some((x) => x.chi && x.chi !== senior)) return null;
+  if (t.some((x) => x.chi === senior)) return MOTIVO.trovatoDaLui;
+  return MOTIVO.trovatoreIgnoto;
 }
 
 /**
@@ -353,19 +411,22 @@ export function candidatiSveglia(input: {
           `Hai promesso di finirlo entro il ${giornoCorto(l.promessa.entro)} e sei in ritardo di ${l.promessa.ritardo} ${l.promessa.ritardo === 1 ? "giorno" : "giorni"}.` +
           (l.perche ? ` Il motivo del lavoro: ${l.perche}` : "");
       } else continue;
-      // G1 (collaudo del 10/12/2026): la sveglia chiede di chiudere con «TROVATO: …», e la caccia fa di quella riga un
-      // lavoro nuovo dello stesso senior. Se svegliasse, la sveglia si ricaricherebbe da sola a ogni giro. Un lavoro nato
-      // dalla risposta di una sveglia resta nella casella; uno di cui non si legge il compito d'origine, nel dubbio, anche.
-      if (l.fonte === "compito") {
+      // G1 e G1-bis (collaudo e ricollaudo del 10/12/2026): la sveglia chiede di chiudere con «TROVATO: …», e il
+      // mansionario di registrarlo con `lavori-trovati.mjs trova`. Se quel lavoro svegliasse lo stesso senior, la
+      // sveglia si ricaricherebbe da sola. Un lavoro nuovo sveglia solo se un'altra persona, conosciuta, l'ha trovato.
+      // La promessa scaduta invece sveglia chi l'ha promessa, chiunque abbia trovato il lavoro: la frena lo stop di 24
+      // ore sulla stessa chiave. Per lei resta la regola del primo giro: nata nella risposta di una sveglia, o da un
+      // compito che non si legge, non sveglia.
+      let no: string | null = null;
+      if (origine !== "promessa") no = perChiTrovato(l, senior);
+      else if (l.fonte === "compito") {
         const da = l.origine?.primaRiga;
-        if (!da) {
-          scartati.push({ chiave, senior, motivo: MOTIVO.origineIgnota });
-          continue;
-        }
-        if (eSveglia(da)) {
-          scartati.push({ chiave, senior, motivo: MOTIVO.trovatoDaSveglia });
-          continue;
-        }
+        if (!da) no = MOTIVO.origineIgnota;
+        else if (eSveglia(da)) no = MOTIVO.trovatoDaSveglia;
+      }
+      if (no) {
+        scartati.push({ chiave, senior, motivo: no });
+        continue;
       }
       if (l.colore === "verde") {
         scartati.push({ chiave, senior, motivo: MOTIVO.verdeCaccia });
@@ -465,19 +526,25 @@ function passata(r: RigaCoda): SvegliaPassata {
   return { id: r.id, ms: Number.isFinite(t) ? t : Number.POSITIVE_INFINITY, chiavi: leggiChiavi(r.richiesta), senior: leggiSeniorSveglia(r.richiesta), stato: r.stato };
 }
 
-export type SvegliaNonPartita = SvegliaPassata & { motivo: string };
+export type SvegliaNonPartita = SvegliaPassata & { motivo: string; errore5xx: boolean };
+
+/**
+ * Il rifiuto di n8n è un suo guasto (5xx)? Il motivo lo scrive `leggiRispostaInvio` (via-ad.ts) come «n8n ha risposto
+ * <codice>…»: la prova `ufficio-sveglia.test.mts` lo rilegge da lì, così le due parti non si separano in silenzio.
+ */
+const GUASTO_DI_N8N = /^n8n ha risposto 5\d\d(?!\d)/;
 
 /**
  * Le sveglie che di sicuro non sono partite (n8n le ha rifiutate), dalla più recente. Non contano nei tetti, ma fermano
- * la loro chiave e il loro segnale per un'ora (D2 del collaudo): senza, col 28 spento, ogni giro riscriveva la stessa
- * sveglia. `motivo` è quello che n8n ha detto, senza le parole fisse davanti.
+ * la loro chiave e il loro segnale (D2 del collaudo): senza, col 28 spento, ogni giro riscriveva la stessa sveglia.
+ * `motivo` è quello che n8n ha detto, senza le parole fisse davanti; `errore5xx` dice se era un guasto di n8n.
  */
 export function sveglieNonPartite(righe: readonly RigaCoda[]): SvegliaNonPartita[] {
   const fuori: SvegliaNonPartita[] = [];
   for (const r of righe) {
     if (!eSveglia(r.richiesta) || !nonPartita(r)) continue;
     const motivo = String(r.risultato ?? "").slice(INIZIO_NON_PARTITA.length).replace(/^\s*:\s*/, "").replace(/\.\s*$/, "").trim();
-    fuori.push({ ...passata(r), motivo });
+    fuori.push({ ...passata(r), motivo, errore5xx: GUASTO_DI_N8N.test(motivo) });
   }
   return fuori.sort((a, b) => b.ms - a.ms);
 }
@@ -621,8 +688,8 @@ export const TETTI: Tetti = { ora: TETTO_ORA, giorno: TETTO_GIORNO, massimo: TET
 export function scegliSveglie(input: {
   candidati: readonly Candidato[];
   passate: readonly SvegliaPassata[];
-  /** Le sveglie rifiutate da n8n (`sveglieNonPartite`): fermano la loro chiave e il loro segnale per un'ora. */
-  nonPartite?: readonly SvegliaPassata[];
+  /** Le sveglie rifiutate da n8n (`sveglieNonPartite`): fermano la loro chiave e il loro segnale per un'ora (un rosso dopo un 5xx, un giro). */
+  nonPartite?: readonly (SvegliaPassata & { errore5xx?: boolean })[];
   adesso: Date;
   gruppo: readonly string[];
   /** I senior svegliati dai giri della notizia (`leggiGiriNotizia`): vuoto = nessun freno. */
@@ -641,16 +708,27 @@ export function scegliSveglie(input: {
     if (t > ora - ORE_STESSA_CHIAVE * 3_600_000) for (const k of s.chiavi) chiaviGiorno.add(k);
     if (t > ora - ORE_STESSO_SEGNALE * 3_600_000) for (const k of s.chiavi) if (k.startsWith("s:")) segnaliRecenti.add(k.slice(0, k.lastIndexOf(":")));
   }
-  // D2: una sveglia rifiutata da n8n meno di un'ora fa ferma le sue chiavi e i suoi segnali (anche con una firma nuova).
-  const fermeDaPoco = new Set<string>();
+  // D2: una sveglia rifiutata da n8n ferma le sue chiavi e i suoi segnali, anche con una firma nuova: per un'ora, e per un
+  // giro solo se il candidato è rosso e il rifiuto era un guasto di n8n (5xx, ricollaudo m2). Una data illeggibile vale «adesso».
+  const rifiuti = new Map<string, { t: number; errore5xx: boolean }[]>();
   for (const s of input.nonPartite ?? []) {
     const t = Number.isFinite(s.ms) ? s.ms : ora;
     if (t <= ora - MINUTI_DOPO_NON_PARTITA * 60_000) continue;
+    const r = { t, errore5xx: s.errore5xx === true };
     for (const k of s.chiavi) {
-      fermeDaPoco.add(k);
-      if (k.startsWith("s:")) fermeDaPoco.add(k.slice(0, k.lastIndexOf(":")));
+      const chiavi = k.startsWith("s:") ? [k, k.slice(0, k.lastIndexOf(":"))] : [k];
+      for (const x of chiavi) rifiuti.set(x, [...(rifiuti.get(x) ?? []), r]);
     }
   }
+  /** Fino a quando (ms) un candidato resta fermo per un rifiuto di n8n; 0 = non è fermo. */
+  const fermoFino = (k: Candidato): number => {
+    let fino = 0;
+    for (const r of [...(rifiuti.get(k.chiave) ?? []), ...(k.radice != null ? rifiuti.get(k.radice) ?? [] : [])]) {
+      const minuti = k.colore === "rosso" && r.errore5xx ? MINUTI_ROSSO_DOPO_5XX : MINUTI_DOPO_NON_PARTITA;
+      fino = Math.max(fino, r.t + minuti * 60_000);
+    }
+    return fino > ora ? fino : 0;
+  };
   const daNotizia = new Set((input.notizie ?? []).filter((x) => (Number.isFinite(x.ms) ? x.ms : ora) > ora - ORE_DOPO_NOTIZIA * 3_600_000).map((x) => x.senior));
   const notte = diNotte(adesso);
   const ordinati = input.candidati
@@ -662,15 +740,16 @@ export function scegliSveglie(input: {
   const scartati: Scartato[] = [];
   const lavoriDi = new Map<string, number>();
   for (const k of ordinati) {
-    const no = (motivo: string) => scartati.push({ chiave: k.chiave, senior: k.senior, motivo });
+    const no = (motivo: string, fino?: number) => scartati.push({ chiave: k.chiave, senior: k.senior, motivo, ...(fino ? { fino: new Date(fino).toISOString() } : {}) });
+    const fermo = fermoFino(k);
     const nuovo = !lavoriDi.has(k.senior);
     const svegliatiOra = lavoriDi.size;
     // 1 · il gruppo di prova
     if (!gruppo.has(k.senior)) no(MOTIVO.fuoriGruppo);
     // 2 · la stessa chiave nelle ultime 24 ore (o già in questa sveglia)
     else if (chiaviGiorno.has(k.chiave)) no(MOTIVO.stessoProblema);
-    // 2b · la sveglia per lo stesso problema (o lo stesso segnale) non è partita meno di un'ora fa
-    else if (fermeDaPoco.has(k.chiave) || (k.radice != null && fermeDaPoco.has(k.radice))) no(MOTIVO.nonPartitaDaPoco);
+    // 2b · la sveglia per lo stesso problema (o lo stesso segnale) non è partita da poco: un'ora, un giro per un rosso dopo un 5xx
+    else if (fermo) no(MOTIVO.nonPartitaDaPoco, fermo);
     // 3 · lo stesso segnale meno di 2 ore fa, anche con una firma nuova
     else if (k.radice && segnaliRecenti.has(k.radice)) no(MOTIVO.stessoSegnale);
     // 3b · svegliato da una notizia meno di 6 ore fa: passa solo il rosso

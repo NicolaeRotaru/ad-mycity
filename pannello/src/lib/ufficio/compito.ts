@@ -262,6 +262,15 @@ export const chatDelCompito = (c: { id: string; chat: string | null }): string =
 // Nicola, ma è un compito per l'AD e va mostrato e riletto come gli altri (la caccia ci trova il segno dei lavori affidati).
 const TESTA = /^\[ufficio\] (?:Compito di Nicola|Sveglia dei senior) per (la squadra )?«([^»]+)»/;
 
+/**
+ * A chi è dato un compito, dalla prima riga della sua richiesta: il senior (o l'AD), e se è una stanza intera.
+ * null se la riga non è la testa di un compito dell'ufficio. È la stessa lettura di `leggiCompito`.
+ */
+export function chiDellaTesta(primaRiga: string): { chi: string; squadra: boolean } | null {
+  const m = TESTA.exec(primaRiga);
+  return m ? { chi: m[2], squadra: Boolean(m[1]) } : null;
+}
+
 function corto(s: string, n: number): string {
   const t = s.replace(/\s+/g, " ").trim();
   return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : t;

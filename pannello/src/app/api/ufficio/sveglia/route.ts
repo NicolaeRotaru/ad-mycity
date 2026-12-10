@@ -8,10 +8,9 @@ import sveglie from "@/lib/ufficio/sveglie.json";
 import {
   INIZIO_NON_PARTITA,
   LIMITE_RIGHE,
-  MINUTI_DOPO_NON_PARTITA,
   MOTIVO,
   PERCORSO_GIRI_NOTIZIA,
-  SEGNO_SVEGLIA,
+  SEGNO_CODA_SVEGLIA,
   candidatiSveglia,
   inizioFinestraSveglia,
   leggiGiriNotizia,
@@ -101,7 +100,7 @@ async function sveglia(req: NextRequest, r: Extract<ReturnType<typeof leggiRichi
   // istantanea. Prima in mezzo c'erano gli 8 secondi della caccia, e due chiamate vicine svegliavano due volte.
   // I conti si fanno sulle sveglie già date: senza sapere quante ce ne sono state, non si sveglia nessuno.
   const adesso = new Date();
-  const righe = await leggiCompitiUfficioColSegno(SEGNO_SVEGLIA, inizioFinestraSveglia(adesso), LIMITE_RIGHE, true);
+  const righe = await leggiCompitiUfficioColSegno(SEGNO_CODA_SVEGLIA, inizioFinestraSveglia(adesso), LIMITE_RIGHE, true);
   if (righe == null) return NextResponse.json({ ok: false, error: "la coda dell'ufficio non si legge: nessuna sveglia, riprova" }, { status: 503 });
   // Più righe di quante se ne leggono vuol dire che i conti non sono interi: meglio nessuna sveglia che una di troppo.
   if (righe.length >= LIMITE_RIGHE) {
@@ -128,9 +127,11 @@ async function sveglia(req: NextRequest, r: Extract<ReturnType<typeof leggiRichi
     // Fermata da una sveglia rifiutata da n8n meno di un'ora fa: la sveglia non funziona ancora, e lo si dice con le stesse
     // parole e lo stesso codice del rifiuto. Il 28c ricorda il guasto per parole e codice: così non scrive «tornata a
     // funzionare» a Nicola a ogni giro fermo, e non ridice il guasto a ogni ora.
+    // Si riprova appena il primo dei candidati fermi torna libero (un rosso dopo un 5xx: un giro; il resto: un'ora).
     const ultimo = nonPartite[0];
-    if (ultimo && scelta.scartati.some((s) => s.motivo === MOTIVO.nonPartitaDaPoco)) {
-      const riprovo = new Date((Number.isFinite(ultimo.ms) ? ultimo.ms : adesso.getTime()) + MINUTI_DOPO_NON_PARTITA * 60_000).toISOString();
+    const fermi = scelta.scartati.filter((s) => s.motivo === MOTIVO.nonPartitaDaPoco && s.fino);
+    if (ultimo && fermi.length) {
+      const riprovo = fermi.map((s) => s.fino as string).sort()[0];
       return NextResponse.json({ ok: false, error: `la sveglia non è partita: ${ultimo.motivo}`, ...base, niente: true, riprovo_dopo: riprovo }, { status: 502 });
     }
     return NextResponse.json({ ok: true, niente: true, ...base });
