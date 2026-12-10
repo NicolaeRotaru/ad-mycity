@@ -99,7 +99,7 @@ le regole che ne seguono per i conti.
   Dall'11/12 00:22 i due fatti del conto dicono lo stesso (`soldi.conto-della-sera`: compensazioni a 0;
   `pagamenti.rimborso-contanti`: il negozio restituisce il 100%). Il conto della sera oggi non lo calcola nessun
   programma: nella repo dell'AD non c'è codice (cercato l'11/12 00:30). Chi lo costruisce legge la percentuale da
-  `pricing.commissione`, mai un 10% scritto fisso.
+  `pricing.commissione`, mai un 10% scritto fisso; legge la percentuale della regola, non la prima che compare nel testo.
 - **Unit economics con la strada B: CM1 negativo per costruzione.** Coi contanti CM1 = −costo del bonifico. Con
   la carta CM1 = −fee Stripe. Esempio del 29/10 rifatto: Maria paga 18 € (15 di pane, 3 di consegna). Al forno 15,
   al fattorino 3, a Stripe ~0,76 → MyCity −0,76 € a ordine, più ~2 €/mese per ogni conto che riceve soldi
