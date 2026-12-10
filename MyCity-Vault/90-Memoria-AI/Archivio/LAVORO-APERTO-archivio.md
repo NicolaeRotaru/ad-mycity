@@ -1,7 +1,7 @@
 ---
 tipo: archivio-lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-09 23:46
+aggiornato: 2026-12-10 01:18
 ---
 
 # 🗄️ Archivio — le voci chiuse del lavoro aperto
@@ -78,3 +78,19 @@ Quattro voci finite, per fare posto a tre richieste in arrivo. La voce dei gravi
 **La richiesta unica delle cinque sessioni è unita** (NicolaeRotaru/mycity#280, il 1/11 alle 18:17). Nel registro ho chiuso 46 difetti seri su 84, ognuno con una prova, e 1 era già a posto prima. Prima dell'unione avevo scritto 51: il ricontrollo dopo l'unione ne ha trovati alcuni chiusi solo in parte.
 
 - **Riparazione dei gravi del sito: chiusa, restano due migrazioni (aperto 2026-12-02 15:20, aggiornato 2026-12-03 22:25).** Quattro richieste del sito sono unite e chiuse nel registro: mycity#405, #411, #415 e #418. Il voto senza Google è rimasto fuori, come ha scelto Nicola. La migrazione dei debiti `999zl` e quella delle recensioni `999zo` aspettano «ok migrazioni». Quaderno: `consegne/riparazioni/2026-12-02-gravi-sito/PIANO.md`.
+
+## Spostate il 2026-12-10 alle 01:18
+
+Qui vanno sei lavori chiusi della sezione sulla macchina: la pagina viva era quasi al limite. La chat grande dell'ufficio è entrata con la #1296, il 2026-12-10 alle 01:09. La voce scelta della pianta è entrata con la #1295, il 2026-12-10 alle 00:29. La riga sul modello di ogni senior diceva ancora «da unire»: la #930 è entrata il 2026-11-05 alle 15:37. Il difetto minore del tasto indietro resta nel cantiere, come AR-1438.
+
+- **La chat dell'ufficio si ingrandisce e si legge meglio.** Chiesto il 2026-12-09 alle 23:44, consegnato il 2026-12-10 alle 00:20 in ad-mycity#1296. Tocca a te: l'unione.
+
+- **Le caselle dei lavori trovati hanno il tasto «Rispondi».** Chiesto il 2026-12-09 alle 23:21. ad-mycity#1291 unita il 2026-12-10 alle 00:00, Pannello in produzione alle 00:01. Da archiviare.
+
+- **Nella pianta, la voce scelta in «Il punto» fa risaltare i suoi: è nel Pannello.** L'hai chiesto il 2026-12-09 alle 23:55. È stato unito il 2026-12-10 alle 00:29. Chi è della voce scelta ha il segnalino nel suo colore. Il resto della pianta si scurisce.
+
+- **Nella pianta dell'ufficio chi lavora ha un segnalino: è nel Pannello.** L'hai chiesto il 2026-12-09 alle 22:49. È stato unito il 2026-12-09 alle 23:33, e il Pannello è uscito subito dopo. Sopra la testa di chi lavora c'è una goccia color acqua. Toccarla apre la scheda.
+
+- **Il Pannello non ha più la chat del Worker.** L'hai chiesto il 2026-12-09 alle 03:20 e l'ho consegnato alle 04:35. Sono spariti la voce del menù, il bottone in basso a destra e la finestra a schermo intero: mandavano lavori al server spento. Restano la chat dentro le caselle, l'area Lavori e l'Ufficio. Il collaudo su computer e telefono è verde. È entrato nel ramo principale il 2026-12-09 alle 05:24. Resta un difetto vecchio e minore: se il Pannello si apre su un'area diversa dalla Home, il primo tasto indietro non fa niente (AR-1438).
+
+- **Ogni senior dice il suo modello, e il manuale che tutti rileggono pesa la metà** (5/11, su tua firma: «consumare il meno possibile, fare il lavoro migliore e corretto»). 47 senior sul modello grande, 73 sul piccolo; prima giravano tutti sul grande. `CLAUDE.md` è sceso da 30.415 a circa 16.800 byte: le parti solo dell'AD stanno in `cervello/MANUALE-AD.md`, che i prompt del server ora nominano. Il guardiano del registro agenti diventa rosso se un senior perde il modello. Collaudo indipendente fatto: 3 difetti medi trovati e chiusi nello stesso lavoro. Nella richiesta NicolaeRotaru/ad-mycity#930, da unire.
