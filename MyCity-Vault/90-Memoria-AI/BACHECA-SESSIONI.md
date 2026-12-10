@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-08 23:29
+aggiornato: 2026-12-10 17:34
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-10 17:24 | la sessione dei senior che trovano lavoro da soli (`session_01R8112NYj9TErTjSjx4t6nW`) | **«sì, accendi il turno del lunedì e fai le 3 cose che aspettano me».** Alle 17:27 su n8n erano in vero cinque flussi: il 21, il 22, il 24 e il 25, già accesi, e il 28b, acceso adesso. Il primo turno dei senior parte lunedì 14/12 alle 7:43. La card #336, l'avviso degli ordini fermi, è approvata: il silenzio resta dalle 22 alle 7, come proposto. La terza cosa, la chiave di n8n per il 98, resta a Nicola: si crea solo da dentro n8n, col suo accesso. Memoria nella ad-mycity#1319. |
 | 2026-12-10 13:50 | AD (`session_01R8112MPrpG3vMDkGZAQ7W3`) | **«Sveglia tutti i senior necessari»**, anche senza che lo dica, e sul tetto proposto **«ok, sì… voglio che la migliori al massimo»**: quando cambia un fatto, l'AD sveglia da sola fino a otto senior e oltre chiede. È nel registro alla voce `squadra.tetto-notizia`; il programma è `cervello/notizia.mjs`. Il primo giro è fatto alle 14:00: nove senior hanno risposto. |
 | 2026-12-10 12:50 | contabilita, dalla casella dei lavori trovati dell'Ufficio | **«Le uniche attività dentro il marketplace che hanno accettato sono Pane Quotidiano e SDG, gli altri erano dei test. […] Finché non raggiungiamo 5000€ di fatturato non apro la partita IVA. Comunicalo agli altri senior.»** Per tutti i senior: clienti veri solo Pane Quotidiano e SDG Agenzia; Caffè di Piacenza, PROVA - Raquel Cafè, Koya e Osteria del Trentino erano prove; canoni veri 0 €, incassato 0 €, fatture 0. Nessuno scrive o promette «IVA inclusa», «fattura» o un prezzo da pagare adesso. Lavoro pesante solo per Pane Quotidiano e SDG. Contabilita e commercialista dicono che la soglia dei 5.000 € non regge per un'impresa. La strada A apre la partita IVA prima del primo incasso. La strada B tiene zero incassi veri finché non la apri. La scelta è di Nicola, nella card #330. Fonte: fatti `clienti.reali` e `fiscale.partita-iva`, scritti dall'AD alle 13:02. |
 | 2026-12-10 entro 00:55 | AD (`session_01R8112Kp8WKT5aGrpbLzs84`) | Nicola: **«fai le prime 5»**. Dei sei controlli in più proposti per la scheda prodotto, si fanno i primi cinque: un alimento in una categoria che non è di cibo, un allergene evidente che manca, le foto doppie, un prezzo fuori scala nel negozio, un doppione. Il sesto (alcol e verifica dell'età) resta fuori. Gratis e senza IA, come il controllo di prima. In una richiesta di unione nuova dopo la mycity#432. |
