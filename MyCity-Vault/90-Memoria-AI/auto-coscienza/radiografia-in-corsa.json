@@ -1,70 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 02:50",
+  "aggiornato": "2026-12-10 14:40",
   "scansioni": [
-    {
-      "quando": "2026-10-31 15:08",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 5,
-      "schede": [
-        "Ferie salvate prima del rilascio (domenica mai scritta): la cassa accetta ancora ordini e la scheda promette la consegna",
-        "Da controllare sui dati: un negozio che oggi ha salvato 7 giorni vuoti diventa chiuso sempre appena esce la modifica",
-        "Ferie salvate con l'editor di prima su 3 giorni o meno: il negozio resta aperto a qualunque ora",
-        "Il salvataggio delle varianti non è tutto-o-niente: cancellazioni e aggiornamenti già fatti restano se una riga dopo fallisce",
-        "I commenti rimandano a una «migrazione 169» che non esiste in nessun ramo"
-      ],
-      "nota": "",
-      "file": {
-        "lib/ordini/tentativo.ts": "e80087f661b4",
-        "lib/ritiro-in-negozio.ts": "73c995769c17",
-        "lib/constants.ts": "374a6474a75b",
-        "lib/database.types.ts": "4451738d5951",
-        "lib/legal/promessa-cliente-assente.ts": "436be212ac82",
-        "lib/ordini/annulla.ts": "4464c43411d7",
-        "lib/ordini/chiave-dopo-l-errore.ts": "971abe199d7a",
-        "lib/privacy/potature-ritenzione.ts": "3a106d917a8d",
-        "lib/products/persistVariantsServer.ts": "bc3e43cebee5",
-        "lib/products/salvataggio-tracciato.ts": "d426c76e7ec4",
-        "lib/promessa-consegna.ts": "7e922ad9f7be",
-        "lib/store-customization.ts": "90bb59224937",
-        "lib/store-hours.ts": "a4067bf90c58"
-      }
-    },
-    {
-      "quando": "2026-10-31 15:08",
-      "casa": "marketplace",
-      "dimensione": "rls-database",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "migrations/171_i_documenti_d_identita_scadono.sql": "eea152fe9458",
-        "migrations/183_il_registro_non_copia_i_nomi_legali.sql": "7772a4144c69"
-      }
-    },
-    {
-      "quando": "2026-10-31 15:08",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "Stesso carrello entro 12 ore con un'altra fascia o un altro indirizzo: la cassa risponde «fatto» con l'ordine di prima"
-      ],
-      "nota": "",
-      "file": {
-        "app/checkout/page.tsx": "c1b44164209b"
-      }
-    },
     {
       "quando": "2026-10-31 17:33",
       "casa": "marketplace",
@@ -7574,6 +7511,53 @@
       "file": {
         ".claude/skills/richieste-dei-negozi/SKILL.md": "670784661f68",
         ".claude/skills/schede-dalle-foto/SKILL.md": "f2be5e2361ce"
+      }
+    },
+    {
+      "quando": "2026-12-10 14:39",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/account-negozi.md": "7b2424f7a95d",
+        ".claude/agents/account-servizi.md": "58625af8e226",
+        ".claude/agents/prodotto-servizi.md": "cd407fb9545d"
+      }
+    },
+    {
+      "quando": "2026-12-10 14:39",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/giro.sh": "b7d22dfcd5e2"
+      }
+    },
+    {
+      "quando": "2026-12-10 14:40",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/censimento-guardiani.mjs": "1cc9c4e33835",
+        "cervello/coerenza-fatti.mjs": "02df1b629cf0",
+        "cervello/notizia.mjs": "2901596bcb89",
+        "cervello/pagella-squadra.mjs": "2e5368afb14a"
       }
     }
   ]

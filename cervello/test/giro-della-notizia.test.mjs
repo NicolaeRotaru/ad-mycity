@@ -837,6 +837,11 @@ test("G3: --dal-ramo guarda solo quello che il ramo cambia; il debito di main si
     assert.equal(cieco.status, 1);
     assert.match(cieco.stdout, /non si legge: controllo tutti i fatti/);
     assert.equal(r.corri("controlla", "--base", "main").status, 2, "--base da solo è un errore d'uso");
+    for (const storto of ["-c", "--output=/tmp/x", "main;rm"]) {
+      const x = r.corri("controlla", "--dal-ramo", "--base", storto);
+      assert.equal(x.status, 2, `«${storto}» non arriva a git: ${x.stdout}${x.stderr}`);
+      assert.match(x.stderr, /--base/);
+    }
   } finally {
     r.pulisci();
   }

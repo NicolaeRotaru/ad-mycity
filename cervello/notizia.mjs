@@ -937,6 +937,8 @@ export function comandoControlla(argv) {
   let nota = "";
   if (flags["dal-ramo"]) {
     const base = flags.base || "origin/main";
+    // Il nome passa a git come argomento: uno che comincia con «-» sarebbe letto come un'opzione di git.
+    if (!/^[\w.@{}~^/][\w.@{}~^/-]*$/.test(base)) throw new ErroreUso(`--base vuole il nome di un ramo o di un commit, non «${base}»`);
     const delta = cambiatiDalRamo(registro, giri, comeSullaBase(REGISTRO_REL, base), comeSullaBase(GIRI_REL, base));
     if (!delta) nota = `⚪ il registro com'era su ${base} non si legge: controllo tutti i fatti.`;
     else {
