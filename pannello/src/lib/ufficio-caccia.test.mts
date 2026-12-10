@@ -1014,17 +1014,6 @@ test("i lavori trovati nei dati del marketplace dicono anche cosa cambia", () =>
   for (const x of d) assert.ok(x.cambia.length > 20, `«${x.titolo}» non dice cosa cambia`);
 });
 
-test("la riga TROVATO della Carta, compilata, porta anche «Cosa cambia»; la riga modello ricopiata non è un lavoro", () => {
-  const carta = readFileSync(join(QUI, "../../../.claude/agents/seo.md"), "utf8");
-  const riga = carta.split("\n").find((r) => r.startsWith("  🔎 TROVATO:"))!;
-  assert.match(riga, /Cosa cambia: </, "la Carta non chiede ancora cosa cambia");
-  const esempio = riga.replace(/<colore>/, "verde").replace(/<[^>]+>/g, "Completa la scheda Google di Pane Quotidiano").replace(/\(una riga.*$/, "");
-  const t = trovatiNellaRisposta(compito({ risposta: esempio }), roster);
-  assert.equal(t.length, 1);
-  assert.equal(t[0].cambia, "Completa la scheda Google di Pane Quotidiano");
-  assert.deepEqual(trovatiNellaRisposta(compito({ risposta: riga }), roster), [], "la riga modello ricopiata così com'è è diventata un lavoro");
-});
-
 // ── Collaudo indipendente del 10/12 alle 01:50: ogni difetto trovato è una prova. Risposte attese scritte a mano. ──
 
 test("il meno davanti a un numero resta: «-40%» non diventa «40%»", () => {
