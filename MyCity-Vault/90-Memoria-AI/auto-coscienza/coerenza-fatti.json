@@ -1,11 +1,11 @@
 {
-  "data": "2026-12-10 13:14",
+  "data": "2026-12-10 22:14",
   "esito": "ok",
   "copertura": 3315,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
   "fatti_totali": 107,
-  "cacce_aperte": 197,
+  "cacce_aperte": 200,
   "file_scansionati": 3315,
   "incoerenze": [],
   "cacce": [
@@ -1189,6 +1189,24 @@
       "fatto": "clienti.tropico-lunedi-feste",
       "pattern": "Tropico Latino: di solito il lunedì è chiuso, ma durante le feste di dicembre apre anche il lunedì (Nicola, 06/12/2026 verso le 21:25). Quali lunedì esattamente non è ancora detto: va chiesto prima di scrivere una data in un contenuto.",
       "dal": "2026-12-06 22:16",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "sito.pulsante-genera",
+      "pattern": "al massimo 10 volte al mese nella versione gratis",
+      "dal": "2026-12-10 22:13",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "sito.pulsante-genera",
+      "pattern": "10 al mese per i negozi gratis e 20 per gli abbonati",
+      "dal": "2026-12-10 22:13",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "sito.pulsante-genera",
+      "pattern": "Nella pagina «Sito web» del pannello il negozio ha il pulsante «Genera il mio sito» (Nicola, 09/12/2026 verso le 23:10). La strada: il sito di MyCity manda il lavoro a n8n (flusso 14), n8n sveglia l'AD sul piano Max con «90 · Chiedi all'AD», l'AD scrive il sito e il sito di MyCity lo mette online subito all'indirizzo del negozio, e la pagina «Sito web» lo mostra. I tetti, firmati alle 23:15: un negozio lo genera al massimo 10 volte al mese nella versione gratis (20 con l'abbonamento, come nel listino); il pulsante fa partire al massimo 10 siti al giorno in tutto, contando tutti i negozi. Come si conta, firmato il 10/12/2026 alle 11:57: una pressione conta solo se il sito arriva; se entro 45 minuti il sito non arriva, per qualunque motivo (n8n, la rete o l'AD), la pressione torna da sola al negozio, mentre il posto nel tetto del giorno resta usato. Firmato il 10/12/2026 alle 13:14: ogni negozio può premere al massimo 3 volte al giorno, contando anche le pressioni che gli sono tornate. Prima versione: solo per chi non ha già il sito dal suo ordine SDG. Stato: in costruzione dal 09/12/2026 23:20, non ancora sul sito.",
+      "dal": "2026-12-10 22:13",
       "copie_trovate": 0
     }
   ],
