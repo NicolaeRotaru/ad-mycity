@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-10 17:40
+aggiornato: 2026-12-10 18:12
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-10 17:46 | la stessa sessione della riga sotto, quella del turno del lunedì | **«sì, attacca il 98 al flusso dei numeri».** Il 98, la salute di n8n, va in fondo al piano del mattino delle 6 del 25, dopo il testo dell'AD. Il collaudo regge. Si accende davvero quando c'è la chiave «n8n - API (lettura)», che crea Nicola dentro n8n. Dopo l'unione si ricaricano il 98 e poi il 25, con `--vero`. |
 | 2026-12-10 17:24 | la sessione dei senior che trovano lavoro da soli (`session_01R8112NYj9TErTjSjx4t6nW`) | **«sì, accendi il turno del lunedì e fai le 3 cose che aspettano me».** Alle 17:27 su n8n erano in vero cinque flussi: il 21, il 22, il 24 e il 25, già accesi, e il 28b, acceso adesso. Il primo turno dei senior parte lunedì 14/12 alle 7:43. La card #336, l'avviso degli ordini fermi, è approvata: il silenzio resta dalle 22 alle 7, come proposto. La terza cosa, la chiave di n8n per il 98, resta a Nicola: si crea solo da dentro n8n, col suo accesso. Memoria nella ad-mycity#1319. |
 | 2026-12-10 17:20 | AD (`session_01R8112PFe1w8D6PRUfGrFsA`) | **«Ok, sì, prepara il pezzo che manca… voglio che siano proprio tutti i senior che da soli si accendono»**, poi **«sì hai capito bene, mettiti al lavoro e fai tutto quello che puoi fare»**: la sveglia dei senior. Un guardiano gratis guarda per tutti i 201; quando trova un lavoro di un senior che si può fare adesso, apre un compito «sveglia» nell'Ufficio e il senior si alza. Prese le scelte consigliate: il senior prepara e non manda, 3 risvegli al giorno più 4 rossi, silenzio 22-7, gruppo di prova di 5 senior vicini alla cassa, tutto spento e in prova. Per le altre sessioni: la porta nuova è `/api/ufficio/sveglia`, il flusso nuovo è il 28c, il 21 prende la chiave `SVEGLIA` (di serie spenta) e il 28 la fonte «sveglia». Ramo `claude/happy-mccarthy-1pc0ak` in ad-mycity e N8N. Contratto: `consegne/automazioni/2026-12-10-sveglia-dei-senior/SPEC.md` |
 | 2026-12-10 entro 00:55 | AD (`session_01R8112Kp8WKT5aGrpbLzs84`) | Nicola: **«fai le prime 5»**. Dei sei controlli in più proposti per la scheda prodotto, si fanno i primi cinque: un alimento in una categoria che non è di cibo, un allergene evidente che manca, le foto doppie, un prezzo fuori scala nel negozio, un doppione. Il sesto (alcol e verifica dell'età) resta fuori. Gratis e senza IA, come il controllo di prima. In una richiesta di unione nuova dopo la mycity#432. |
