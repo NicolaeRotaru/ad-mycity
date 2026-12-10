@@ -1195,28 +1195,6 @@ fonte: AD digitale (giro, cervello/giro.md)
 
 ---
 
-> ☀️ **1/9 06:25 — Piano del mattino: il fermo del server è finito, resta il dominio sbagliato.** Richiesta tua implicita: cadenza fissa del mattino.
->
-> **In parole semplici.** Ho riverificato il business sul database vero. Ancora 0 ordini pagati su 1
-> totale. Lo stallo oggi tocca **69 giorni**. Una cosa buona: i commit automatici di stanotte e di
-> ieri sera dimostrano che il server è tornato a lavorare da solo. Il fermo era stato segnalato il 22
-> agosto, card #168. Il sito pubblico resta comunque HTTP 503, per una causa diversa e già nota da 10
-> giorni. Il dominio vero punta ancora ai vecchi server, Render, non più pagato. E mancano due chiavi
-> su Vercel.
->
-> **Le 3 priorità di oggi**, tutte già pronte in coda e in attesa solo della tua firma:
-> 1. Rimettere online il sito vero: dominio su Vercel + chiavi mancanti (#154+#155). Senza questo un
->    pagamento riuscito non diventerebbe mai un ordine, anche con tutto il resto a posto.
-> 2. Sbloccare i pagamenti con carta di Pane Quotidiano (#182).
-> 3. Applicare le quattro migrazioni ferme sul database di produzione (#184), perché non si rompa il
->    checkout al primo cliente vero.
->
-> **Cosa non ho verificato.** Da quando esattamente sia ripartito il server. Ho visto solo le tracce
-> nel repository, non una connessione diretta. E non ho riverificato lo stato reale delle quattro cose
-> della scadenza del 29 agosto (card #185), ancora senza risposta.
-
----
-
 ## I numeri chiave, come li ho misurati l'ultima volta
 
 **Questa è la base di partenza, non una misura di adesso.** I numeri qui sotto
