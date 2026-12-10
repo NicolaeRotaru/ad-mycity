@@ -1,0 +1,406 @@
+#!/usr/bin/env node
+// LE DUE PORTE DA CUI N8N FA DA OROLOGIO ALL'UFFICIO, MONTATE DAVVERO (collaudo del 10/12/2026).
+//
+// Il server dell'AD è spento dal 24/11. Il flusso n8n «28b · Turno dei senior» chiama due rotte del Pannello:
+//   POST /api/ufficio/turno   → una volta a settimana scrive UN compito per l'AD: il turno dei senior;
+//   POST /api/ufficio/orfani  → ogni 15 minuti chiude in «errore» i compiti dell'ufficio rimasti senza risposta.
+// Tutte e due sono senza login (n8n non è un browser) e le difende il segreto dei compiti.
+//
+// Perché questa prova esiste. Il primo collaudo le aveva provate solo leggendone il testo, e otto difetti
+// rimessi a mano passavano verdi: la porta senza il rifiuto, il segreto letto dalla variabile sbagliata,
+// la coda illeggibile che faceva partire il turno lo stesso, la prova che scriveva davvero, la soglia dell'ora
+// cambiata, la scrittura che ignorava l'ultimo cambio della riga. Qui le rotte VERE girano con il vero
+// `store.ts`, un database finto che capisce i filtri dell'indirizzo come Supabase, e un n8n finto.
+//
+// Si esegue con: node cervello/test/porte-n8n-dell-ufficio.test.mjs
+// Serve `npm --prefix pannello ci` (le rotte importano `next`): il cancello e test-cervello lo fanno prima.
+
+import { registerHooks } from "node:module";
+import { randomUUID } from "node:crypto";
+import { existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { test } from "node:test";
+import assert from "node:assert/strict";
+
+const QUI = dirname(fileURLToPath(import.meta.url));
+const REPO = join(QUI, "..", "..");
+const SRC = join(REPO, "pannello/src");
+
+// Il caricatore: le due regole del bundler di Next (l'alias `@/` e le estensioni sottintese), e il JSON della
+// squadra importato come lo importa Next. Come in c1-atto-una-volta-sola.
+registerHooks({
+  resolve(spec, ctx, next) {
+    if (spec.startsWith("@/")) {
+      const base = join(SRC, spec.slice(2));
+      for (const e of [".ts", ".tsx", "/index.ts", ""]) {
+        const p = base + e;
+        if (!existsSync(p)) continue;
+        const url = pathToFileURL(p).href;
+        if (p.endsWith(".json")) return { url, format: "json", importAttributes: { type: "json" }, shortCircuit: true };
+        return { url, shortCircuit: true };
+      }
+    }
+    try {
+      return next(spec, ctx);
+    } catch (errore) {
+      const code = errore?.code;
+      if (code !== "ERR_MODULE_NOT_FOUND" && code !== "ERR_UNSUPPORTED_DIR_IMPORT") throw errore;
+      const codini = spec.startsWith(".") ? [".ts", ".tsx", "/index.ts"] : [".js", ".mjs"];
+      for (const x of codini) {
+        try {
+          return next(spec + x, ctx);
+        } catch {
+          /* provo il prossimo */
+        }
+      }
+      throw errore;
+    }
+  },
+});
+
+const SEGRETO = "s".repeat(40);
+// L'ambiente si imposta PRIMA di importare: store.ts legge indirizzo e chiave quando si carica.
+process.env.SUPABASE_URL = "https://memoria.finta.test";
+process.env.SUPABASE_SERVICE_KEY = "chiave-finta";
+process.env.N8N_COMPITI_URL = "https://n8n.finto.test/webhook/mycity-compito-ufficio";
+process.env.N8N_COMPITI_SEGRETO = SEGRETO;
+
+// ── Il database finto: una tabella `lavori` in memoria che capisce i filtri di Supabase ─────────────────────────────
+let righe = [];
+let chiamate = [];
+let n8n = { status: 200, corpo: { ok: true }, lancia: null };
+let dbGiu = false;
+let primaDellaScrittura = null;
+
+const comeLike = (modello, s) =>
+  new RegExp("^" + modello.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$", "s").test(s);
+
+function filtra(params) {
+  let r = righe.slice();
+  for (const [k, v] of params) {
+    if (["select", "order", "limit"].includes(k)) continue;
+    const punto = v.indexOf(".");
+    const op = v.slice(0, punto);
+    const val = v.slice(punto + 1);
+    if (op === "eq") r = r.filter((x) => String(x[k]) === val);
+    else if (op === "in") {
+      const ammessi = val.replace(/^\(|\)$/g, "").split(",");
+      r = r.filter((x) => ammessi.includes(x[k]));
+    } else if (op === "like") r = r.filter((x) => comeLike(val, String(x[k] ?? "")));
+    else if (op === "lt") r = r.filter((x) => Date.parse(x[k]) < Date.parse(val));
+    else if (op === "gte") r = r.filter((x) => Date.parse(x[k]) >= Date.parse(val));
+    else throw new Error(`filtro che il finto non conosce: ${k}=${v}`);
+  }
+  const ordine = params.get("order");
+  if (ordine) {
+    const [c, verso] = ordine.split(".");
+    r.sort((a, b) => (a[c] < b[c] ? -1 : a[c] > b[c] ? 1 : 0) * (verso === "desc" ? -1 : 1));
+  }
+  const limite = params.get("limit");
+  return limite ? r.slice(0, Number(limite)) : r;
+}
+
+// Una lettura dà le colonne chieste e basta, come il PostgREST vero: una lettura «a dieta» senza `richiesta` non
+// riconosce né il turno né i compiti dell'ufficio, e la prova deve vederlo (collaudo del 10/12, minore 1).
+function soloColonne(params, r) {
+  const sel = params.get("select");
+  if (!sel || sel === "*") return r;
+  const colonne = sel.split(",");
+  return r.map((x) => Object.fromEntries(colonne.map((c) => [c, x[c] ?? null])));
+}
+
+const risposta = (status, j) => new Response(JSON.stringify(j), { status, headers: { "content-type": "application/json" } });
+
+globalThis.fetch = async (indirizzo, opts = {}) => {
+  const u = new URL(String(indirizzo));
+  const metodo = (opts.method || "GET").toUpperCase();
+  const corpo = opts.body ? JSON.parse(String(opts.body)) : null;
+  chiamate.push({ host: u.hostname, metodo, url: String(indirizzo), corpo, header: opts.headers ?? {} });
+  if (u.hostname === "n8n.finto.test") {
+    if (n8n.lancia) throw new Error(n8n.lancia);
+    return risposta(n8n.status, n8n.corpo);
+  }
+  if (dbGiu) return risposta(500, { message: "il database è giù" });
+  if (metodo === "GET") return risposta(200, soloColonne(u.searchParams, filtra(u.searchParams)));
+  if (metodo === "POST") {
+    const ora = new Date().toISOString();
+    const riga = { id: randomUUID(), created_at: ora, updated_at: ora, risultato: null, ...corpo };
+    righe.push(riga);
+    return risposta(201, [riga]);
+  }
+  if (metodo === "PATCH") {
+    if (primaDellaScrittura) {
+      const f = primaDellaScrittura;
+      primaDellaScrittura = null;
+      f();
+    }
+    const toccate = filtra(u.searchParams);
+    for (const x of toccate) Object.assign(x, corpo);
+    return risposta(200, toccate);
+  }
+  throw new Error(`metodo che il finto non conosce: ${metodo}`);
+};
+
+const { NextRequest } = await import(pathToFileURL(join(REPO, "pannello/node_modules/next/server.js")).href);
+const turno = await import(join(SRC, "app/api/ufficio/turno/route.ts"));
+const orfaniRotta = await import(join(SRC, "app/api/ufficio/orfani/route.ts"));
+const { preparaTurno, MINUTI_ORFANO, INIZIO_MOTIVO_ORFANO } = await import(join(SRC, "lib/ufficio/turno.ts"));
+
+function da_capo() {
+  righe = [];
+  chiamate = [];
+  n8n = { status: 200, corpo: { ok: true }, lancia: null };
+  dbGiu = false;
+  primaDellaScrittura = null;
+  process.env.N8N_COMPITI_SEGRETO = SEGRETO;
+  delete process.env.PANNELLO_TOKEN;
+}
+
+async function chiama(rotta, percorso, corpo, header = { "x-mycity-segreto": SEGRETO }) {
+  const req = new NextRequest(`https://pannello.finto.test${percorso}`, {
+    method: "POST",
+    headers: header,
+    body: corpo === undefined ? undefined : typeof corpo === "string" ? corpo : JSON.stringify(corpo),
+  });
+  const res = await rotta.POST(req);
+  return { status: res.status, j: await res.json() };
+}
+const alTurno = (corpo, header) => chiama(turno, "/api/ufficio/turno", corpo, header);
+const agliOrfani = (corpo, header) => chiama(orfaniRotta, "/api/ufficio/orfani", corpo, header);
+const scritture = () => chiamate.filter((c) => c.host !== "n8n.finto.test" && c.metodo !== "GET");
+const versoN8n = () => chiamate.filter((c) => c.host === "n8n.finto.test");
+
+const MIN = 60_000;
+const fa = (minuti) => new Date(Date.now() - minuti * MIN).toISOString();
+const compitoUfficio = (chi = "seo") =>
+  `[ufficio] Compito di Nicola per «${chi}» · dato dall'ufficio del Pannello il 10/12/2026 alle 06:00.\n\nIl compito:\nfai x`;
+const riga = (o) => ({ id: randomUUID(), created_at: fa(300), updated_at: fa(300), stato: "in_corso", richiesta: compitoUfficio(), risultato: null, ...o });
+
+// ── Le porte chiuse: senza il segreto giusto, nessuno tocca la coda ──────────────────────────────────────────────────
+for (const [nome, chiamaLa] of [
+  ["il turno", alTurno],
+  ["gli orfani", agliOrfani],
+]) {
+  test(`${nome}: senza il segreto giusto risponde 401 e non tocca né la coda né n8n`, async () => {
+    da_capo();
+    righe = [riga({ updated_at: fa(200) })];
+    process.env.PANNELLO_TOKEN = "p".repeat(40);
+    const casi = [
+      {},
+      { "x-mycity-segreto": "t".repeat(40) },
+      { authorization: `Bearer ${SEGRETO}` },
+      { "x-mycity-token": SEGRETO },
+      // la chiave delle altre rotte del Pannello non apre queste porte
+      { "x-mycity-segreto": "p".repeat(40) },
+    ];
+    for (const header of casi) {
+      const r = await chiamaLa({ prova: false }, header);
+      assert.equal(r.status, 401, `con ${JSON.stringify(Object.keys(header))} doveva rifiutare`);
+      assert.equal(r.j.ok, false);
+    }
+    assert.equal(chiamate.length, 0, "il rifiuto arriva prima di leggere o scrivere qualcosa");
+    assert.equal(righe[0].stato, "in_corso");
+  });
+
+  test(`${nome}: senza segreto configurato la porta non esiste (503), anche se chi chiama ne porta uno`, async () => {
+    da_capo();
+    process.env.N8N_COMPITI_SEGRETO = "";
+    const r = await chiamaLa({ prova: false }, { "x-mycity-segreto": "" });
+    assert.equal(r.status, 503);
+    process.env.N8N_COMPITI_SEGRETO = "corto";
+    assert.equal((await chiamaLa({ prova: false }, { "x-mycity-segreto": "corto" })).status, 503);
+    assert.equal(chiamate.length, 0);
+  });
+}
+
+// ── Il turno ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+test("il turno in prova (corpo vuoto, prova vera, o «false» scritto come testo) non scrive e non chiama n8n", async () => {
+  for (const corpo of [undefined, "", {}, { prova: true }, { prova: "false" }, { quanti: 2 }]) {
+    da_capo();
+    const r = await alTurno(corpo);
+    assert.equal(r.status, 200, JSON.stringify(corpo));
+    assert.equal(r.j.prova, true, `corpo ${JSON.stringify(corpo)}: doveva restare una prova`);
+    assert.match(r.j.richiesta, /^\[ufficio\] Compito di Nicola per «AD» · turno dei senior partito da solo da n8n /);
+    assert.equal(scritture().length, 0, "in prova non si scrive nella coda");
+    assert.equal(versoN8n().length, 0, "in prova n8n non riceve niente");
+    assert.equal(righe.length, 0);
+  }
+});
+
+test("il turno vero scrive UN compito per l'AD, lo manda a n8n con la fonte «turno» e lo segna in corso", async () => {
+  da_capo();
+  const r = await alTurno({ prova: false, quanti: 3, convoca: "seo" });
+  assert.equal(r.status, 200);
+  assert.equal(r.j.via, "ad");
+  assert.equal(righe.length, 1, "un turno, una riga");
+  const [scritta] = righe;
+  assert.equal(r.j.id, scritta.id);
+  assert.equal(scritta.stato, "in_corso");
+  assert.ok(!scritta.esperto, "è un compito per l'AD, non per un senior");
+  assert.match(scritta.richiesta, /node cervello\/turno-senior\.mjs --json --quanti 3 --convoca seo/);
+  const inviati = versoN8n();
+  assert.equal(inviati.length, 1, "un solo invio: un secondo sarebbe un secondo lavoro dell'AD");
+  assert.equal(inviati[0].corpo.fonte, "turno");
+  assert.equal(inviati[0].corpo.lavoro_id, scritta.id);
+  assert.equal(inviati[0].header["x-mycity-segreto"], SEGRETO);
+});
+
+test("un secondo turno nelle 20 ore risponde «già» e non scrive niente", async () => {
+  da_capo();
+  await alTurno({ prova: false });
+  const prima = chiamate.length;
+  const r = await alTurno({ prova: false });
+  assert.equal(r.status, 200);
+  assert.equal(r.j.gia, true);
+  assert.equal(r.j.id, righe[0].id);
+  assert.equal(righe.length, 1);
+  assert.equal(chiamate.slice(prima).filter((c) => c.metodo !== "GET").length, 0, "il secondo non scrive e non chiama n8n");
+});
+
+test("il turno di 10 ore fa ferma il secondo anche dietro 45 compiti dati a mano dopo (collaudo del 10/12)", async () => {
+  da_capo();
+  const vecchio = riga({ created_at: fa(600), updated_at: fa(560), stato: "fatto", richiesta: preparaTurno(4, [], new Date(Date.now() - 600 * MIN)) });
+  righe = [vecchio, ...Array.from({ length: 45 }, (_, i) => riga({ created_at: fa(500 - i), updated_at: fa(500 - i), stato: "fatto" }))];
+  const r = await alTurno({ prova: false });
+  assert.equal(r.j.gia, true, "quaranta compiti in un giorno non fanno sparire il turno di stamattina");
+  assert.equal(r.j.id, vecchio.id);
+  assert.equal(righe.length, 46);
+  assert.equal(versoN8n().length, 0);
+});
+
+test("un turno finito in errore, o più vecchio di 20 ore, non ferma quello nuovo", async () => {
+  for (const vecchio of [
+    riga({ created_at: fa(180), stato: "errore", richiesta: preparaTurno(4, [], new Date(Date.now() - 180 * MIN)) }),
+    riga({ created_at: fa(21 * 60), stato: "fatto", richiesta: preparaTurno(4, [], new Date(Date.now() - 21 * 60 * MIN)) }),
+  ]) {
+    da_capo();
+    righe = [vecchio];
+    const r = await alTurno({ prova: false });
+    assert.equal(r.j.via, "ad", `con un turno ${vecchio.stato} delle ${vecchio.created_at} doveva partire`);
+    assert.equal(righe.length, 2);
+  }
+});
+
+test("un turno in errore più recente non nasconde quello buono di stamattina", async () => {
+  da_capo();
+  const buono = riga({ created_at: fa(600), updated_at: fa(560), stato: "fatto", richiesta: preparaTurno(4, [], new Date(Date.now() - 600 * MIN)) });
+  const rotto = riga({ created_at: fa(120), updated_at: fa(119), stato: "errore", richiesta: preparaTurno(4, [], new Date(Date.now() - 120 * MIN)) });
+  righe = [buono, rotto];
+  const r = await alTurno({ prova: false });
+  assert.equal(r.j.gia, true, "il turno di stamattina è andato: quello rotto dopo non ne fa partire un terzo");
+  assert.equal(r.j.id, buono.id);
+  assert.equal(versoN8n().length, 0);
+});
+
+test("se la coda non si legge il turno non parte: 503, nessuna riga, nessun invio", async () => {
+  da_capo();
+  dbGiu = true;
+  const r = await alTurno({ prova: false });
+  assert.equal(r.status, 503);
+  assert.equal(scritture().length, 0);
+  assert.equal(versoN8n().length, 0);
+});
+
+test("n8n che non risponde: la riga resta in coda (la chiuderà il giro degli orfani); n8n che rifiuta: errore", async () => {
+  da_capo();
+  n8n.lancia = "fetch failed";
+  const incerto = await alTurno({ prova: false });
+  assert.equal(incerto.j.via, "incerto");
+  assert.equal(righe[0].stato, "in_attesa", "non si sa se n8n l'ha preso: non si dichiara niente");
+
+  da_capo();
+  n8n = { status: 404, corpo: { errore: "flusso spento" }, lancia: null };
+  const rifiutato = await alTurno({ prova: false });
+  assert.equal(rifiutato.status, 502);
+  assert.equal(righe[0].stato, "errore");
+  assert.match(righe[0].risultato, /non è partito/);
+});
+
+test("un corpo storto si rifiuta (400) senza scrivere", async () => {
+  da_capo();
+  for (const corpo of ["{non è json", JSON.stringify([1, 2]), JSON.stringify({ quanti: 9 }), JSON.stringify({ convoca: ["fornaio"] })]) {
+    const r = await alTurno(corpo);
+    assert.equal(r.status, 400, corpo);
+  }
+  assert.equal(scritture().length, 0);
+});
+
+// ── Gli orfani ────────────────────────────────────────────────────────────────────────────────────────────────────────
+// Le soglie scritte in minuti, non lette dal codice: un compito vero può restare aperto fino a circa 38 minuti (i 30 che
+// n8n aspetta la routine, più i tentativi e i 3 minuti di attesa del ritorno). L'ora è il margine scelto il 9/12.
+function codaConOrfani() {
+  assert.equal(MINUTI_ORFANO, 60, "la soglia è un'ora: se cambia, cambiano anche le righe qui sotto");
+  return [
+    riga({ id: "a-30", updated_at: fa(30) }),
+    riga({ id: "a-40", updated_at: fa(40) }),
+    riga({ id: "a-59", updated_at: fa(59) }),
+    riga({ id: "a-61", updated_at: fa(61) }),
+    riga({ id: "a-90", updated_at: fa(90), stato: "in_attesa" }),
+    riga({ id: "fatto", updated_at: fa(400), stato: "fatto" }),
+    riga({ id: "non-ufficio", updated_at: fa(400), stato: "in_attesa", richiesta: "PLAYBOOK Recensioni: rispondi alle tre di ieri" }),
+  ];
+}
+
+test("gli orfani in prova (corpo vuoto, prova vera, «false» scritto) li elencano senza chiuderli", async () => {
+  for (const corpo of [undefined, {}, { prova: true }, { prova: "false" }, { prova: 0 }, { prova: "" }, { prova: null }]) {
+    da_capo();
+    righe = codaConOrfani();
+    const r = await agliOrfani(corpo);
+    assert.equal(r.status, 200);
+    assert.equal(r.j.prova, true, `corpo ${JSON.stringify(corpo)}: doveva restare una prova`);
+    assert.deepEqual(r.j.orfani.map((o) => o.id).sort(), ["a-61", "a-90"]);
+    assert.equal(scritture().length, 0, "in prova non si chiude niente");
+  }
+});
+
+test("gli orfani veri chiudono solo i compiti dell'ufficio fermi da più di un'ora, col motivo", async () => {
+  da_capo();
+  righe = codaConOrfani();
+  const r = await agliOrfani({ prova: false });
+  assert.equal(r.status, 200);
+  assert.equal(r.j.ok, true);
+  assert.deepEqual(r.j.chiusi.map((o) => o.id).sort(), ["a-61", "a-90"]);
+  const stato = Object.fromEntries(righe.map((x) => [x.id, x.stato]));
+  assert.deepEqual(stato, { "a-30": "in_corso", "a-40": "in_corso", "a-59": "in_corso", "a-61": "errore", "a-90": "errore", fatto: "fatto", "non-ufficio": "in_attesa" });
+  const chiuso = righe.find((x) => x.id === "a-61");
+  assert.match(chiuso.risultato, /ridallo dall'ufficio/);
+  assert.ok(chiuso.risultato.startsWith(INIZIO_MOTIVO_ORFANO + " "), "il battito dell'Ufficio riconosce l'orfano da queste parole");
+});
+
+test("una risposta arrivata fra la lettura e la scrittura non viene coperta dall'errore", async () => {
+  // L'AD risponde proprio adesso, o pochi minuti prima che la riga si scriva: il flusso 28 la cambia, e resta sua.
+  // Con «fa(5)» la soglia della scrittura deve essere un'ora fa, non «adesso» (collaudo del 10/12, minore 2).
+  for (const quando of [() => new Date().toISOString(), () => fa(5)]) {
+    da_capo();
+    righe = [riga({ id: "in-arrivo", updated_at: fa(75) })];
+    primaDellaScrittura = () => {
+      righe[0].updated_at = quando();
+      righe[0].risultato = "La risposta vera dell'AD";
+    };
+    const r = await agliOrfani({ prova: false });
+    assert.equal(r.j.chiusi.length, 0);
+    assert.equal(righe[0].stato, "in_corso");
+    assert.equal(righe[0].risultato, "La risposta vera dell'AD");
+  }
+});
+
+test("un compito chiuso dalla risposta dell'AD prima della scrittura resta com'è", async () => {
+  da_capo();
+  righe = [riga({ id: "appena-fatto", updated_at: fa(75) })];
+  primaDellaScrittura = () => {
+    righe[0].stato = "fatto";
+  };
+  const r = await agliOrfani({ prova: false });
+  assert.equal(r.j.chiusi.length, 0);
+  assert.equal(righe[0].stato, "fatto");
+});
+
+test("se la coda non si legge gli orfani rispondono 503 e non scrivono", async () => {
+  da_capo();
+  righe = codaConOrfani();
+  dbGiu = true;
+  const r = await agliOrfani({ prova: false });
+  assert.equal(r.status, 503);
+  assert.equal(scritture().length, 0);
+});

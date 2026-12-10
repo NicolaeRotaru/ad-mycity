@@ -136,12 +136,27 @@ test("la password: entra solo quella giusta", async () => {
 test("anche dentro le rotte dell'ufficio ogni GET e POST chiede il login per prima cosa", () => {
   // Il secondo battente: se il middleware un giorno non guardasse più queste rotte, il login resta.
   // Guarda TUTTE le rotte sotto /api/ufficio, anche quelle che nasceranno dopo: una rotta nuova
-  // senza il login fa diventare rossa questa prova. Fa eccezione solo l'esito, che ha il suo segreto.
+  // senza il login fa diventare rossa questa prova. Fanno eccezione solo le porte di n8n elencate fra le rotte esenti
+  // della serratura (l'esito, il turno e gli orfani): per quelle la prima cosa è la loro difesa, il segreto dei compiti.
   const radice = new URL("../app/api/ufficio/", import.meta.url);
-  const rotte = (readdirSync(radice, { recursive: true }) as string[])
+  const esenti = new Map(
+    serratura.ESENTI.filter((e) => e.path.startsWith("/api/ufficio/")).map((e) => [`${e.path.slice("/api/ufficio/".length)}/route.ts`, e.difesa.name]),
+  );
+  assert.ok(esenti.has("compito/esito/route.ts"), "l'esito dei compiti deve restare fra le porte esenti");
+  const tutte = (readdirSync(radice, { recursive: true }) as string[])
     .map((f) => f.split("\\").join("/"))
-    .filter((f) => f === "route.ts" || f.endsWith("/route.ts"))
-    .filter((f) => f !== "compito/esito/route.ts");
+    .filter((f) => f === "route.ts" || f.endsWith("/route.ts"));
+  for (const [file, difesa] of esenti) {
+    assert.ok(tutte.includes(file), `${file}: la porta esente non ha la sua rotta`);
+    const testo = readFileSync(new URL(file, radice), "utf8");
+    const handler = [...testo.matchAll(/export async function (GET|POST|PUT|PATCH|DELETE)\(([^)]*)\)\s*\{([\s\S]*?)\n\}/g)];
+    assert.ok(handler.length > 0, `${file}: nessun handler trovato`);
+    for (const [, metodo, , corpo] of handler) {
+      const prima = corpo.split("\n").filter((r) => r.trim() && !r.trim().startsWith("//"))[0] ?? "";
+      assert.match(prima, new RegExp(`=\\s*${difesa}\\(`), `${file} ${metodo}: la sua difesa (${difesa}) non è la prima cosa`);
+    }
+  }
+  const rotte = tutte.filter((f) => !esenti.has(f));
   assert.ok(rotte.includes("route.ts") && rotte.includes("compito/route.ts"), `rotte trovate: ${rotte.join(", ")}`);
   for (const file of rotte) {
     const testo = readFileSync(new URL(file, radice), "utf8");

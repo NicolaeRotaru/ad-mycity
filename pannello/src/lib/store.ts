@@ -487,6 +487,8 @@ export async function cambiaCompitoUfficioSeStato(
   id: string,
   statiAmmessi: string[],
   patch: { stato: string; risultato: string },
+  /** Solo se la riga non è cambiata da questo istante in poi (gli orfani: una risposta arrivata adesso non si copre). */
+  fermaDa?: string,
 ): Promise<Lavoro | null | "non_collegata"> {
   if (!memoryConnected()) return "non_collegata";
   const params = new URLSearchParams({
@@ -494,6 +496,7 @@ export async function cambiaCompitoUfficioSeStato(
     stato: `in.(${statiAmmessi.join(",")})`,
     richiesta: "like.[ufficio]*",
   });
+  if (fermaDa) params.set("updated_at", `lt.${fermaDa}`);
   try {
     const res = await sbFetch(`${URL}/rest/v1/lavori?${params}`, {
       method: "PATCH",
@@ -541,6 +544,53 @@ export async function leggiLavoriOppureNull(limit: number): Promise<Lavoro[] | n
       headers: headers(),
       cache: "no-store",
     });
+    if (!res.ok) return null;
+    const j = await res.json();
+    return Array.isArray(j) ? (j as Lavoro[]) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** I compiti dell'ufficio ancora aperti («in coda» o «in corso»), i più vecchi per primi: li guarda il giro degli orfani. */
+export async function leggiCompitiUfficioAperti(limit: number): Promise<Lavoro[] | null> {
+  if (!memoryConnected()) return null;
+  const params = new URLSearchParams({
+    select: "id,created_at,updated_at,stato,richiesta",
+    richiesta: "like.[ufficio]*",
+    stato: "in.(in_attesa,in_corso)",
+    order: "updated_at.asc",
+    limit: String(limit),
+  });
+  try {
+    const res = await sbGet(`${URL}/rest/v1/lavori?${params}`, { headers: headers(), cache: "no-store" });
+    if (!res.ok) return null;
+    const j = await res.json();
+    return Array.isArray(j) ? (j as Lavoro[]) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * I compiti dell'ufficio scritti da `dal` in poi che portano un segno nella richiesta: oggi il turno dei senior
+ * (Nicola, 9/12/2026), che guarda qui prima di partire. Le ultime righe qualunque non bastano: quaranta compiti dati a
+ * mano in un giorno farebbero sparire il turno di ieri (collaudo del 10/12). La prima riga la ricontrolla chi legge.
+ * Niente spazi nel filtro: nell'indirizzo uno spazio diventa «+» (quarto collaudo del 9/12, m6), quindi le parole del
+ * segno si legano con «*». `null` se la lettura non riesce: senza sapere se un turno c'è già, il turno non parte.
+ */
+export async function leggiCompitiUfficioColSegno(segno: string, dal: string, limit: number): Promise<Lavoro[] | null> {
+  if (!memoryConnected()) return null;
+  const parole = segno.split(/\s+/).filter(Boolean).join("*");
+  const params = new URLSearchParams({
+    select: "id,created_at,updated_at,stato,richiesta",
+    richiesta: `like.[ufficio]*${parole}*`,
+    created_at: `gte.${dal}`,
+    order: "created_at.desc",
+    limit: String(limit),
+  });
+  try {
+    const res = await sbGet(`${URL}/rest/v1/lavori?${params}`, { headers: headers(), cache: "no-store" });
     if (!res.ok) return null;
     const j = await res.json();
     return Array.isArray(j) ? (j as Lavoro[]) : null;
