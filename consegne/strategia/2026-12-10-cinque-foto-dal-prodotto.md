@@ -32,6 +32,19 @@ Regola d'onestà (ONESTA-RULES, tutela consumatori): il prodotto resta identico 
 misura. L'AD confronta ogni foto generata con le originali e scarta quella che cambia il prodotto. Mai inventare un
 lato non fotografato. Le foto originali non si cancellano mai: si archiviano.
 
+**Cosa ha insegnato la prima prova vera (2026-12-10 00:56, hummus di Pane Quotidiano, 0,35 $ in tutto).**
+- Il modello che modifica le foto tiene identici logo, titolo e scritte grandi. Va bene per la principale e per
+  l'ambientata: tutte e due sono uscite con l'etichetta uguale all'originale.
+- Il testo piccolo invece lo cambia: lettere sbagliate sul retro, numeri della tabella nutrizionale alterati sul fianco
+  (18 g invece di 19 g). Quindi i lati con testo fitto non si fanno con l'AI: si usano i pixel veri della foto.
+- Per i pixel veri serve un vero programma che scontorna (toglie lo sfondo seguendo il bordo del prodotto). Il taglio
+  semplice fatto in locale lascia bordi sfumati e mangia le parti bianche: la foto si legge ma non è da catalogo.
+- Prima di consegnare, un programma legge il testo dell'etichetta (OCR) sull'originale e sulla foto nuova e li
+  confronta. Se una parola o un numero cambia, la foto si scarta da sola.
+- Per la regola d'onestà, la principale e il dettaglio sono foto ridisegnate dall'AI: vanno dichiarate anche loro,
+  con una scritta più leggera («Foto ritoccata con l'AI»). Nicola può dire diversamente.
+- Costo misurato su una scheda: circa 2-3 minuti per prodotto, cioè circa 0,05 $; per 10 prodotti al giorno circa 0,40-0,55 $.
+
 ## Cosa costruire
 
 A. **Lato AD (ad-mycity)** — nella skill `schede-dalle-foto` un passo nuovo: un noleggio vast.ai per giro, con tutte
