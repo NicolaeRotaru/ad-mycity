@@ -911,6 +911,61 @@ test("UFFICIO · sul telefono i fumetti di vicini con un compito a testa non si 
   }
 });
 
+// 10/12/2026 — quinto collaudo del fumetto: sul telefono la pianta non entra tutta nello schermo (a 375 punti restano
+// fuori 70 senior su 202) e il fumetto di chi sta fuori veniva tirato dentro, posato sul bordo sopra un'altra persona o
+// un'altra stanza; con un ufficio aperto entravano i fumetti delle persone delle altre stanze. Chi è fuori tiene il
+// fumetto con sé: può spuntare dal bordo accanto a lui, ma non stare tutto dentro la pianta.
+// ROSSA sul codice del commit 648994386: lì i fumetti di cfo, vendite e legale-privacy stavano dentro, sul bordo destro.
+test("UFFICIO · sul telefono il fumetto di chi è fuori dallo schermo resta con lui, anche con un ufficio aperto", async () => {
+  const CONSEGNATO = ["frontend-dev", "qa"];
+  const casi = [
+    { compiti: [["cfo", "in_corso"], ["vendite", "errore"], ["legale-privacy", "in_corso"]] },
+    { compiti: [["marketing", "in_corso"], ["seo", "errore"], ["dpo", "in_corso"], ["commercialista", "in_corso"]], ufficio: /Sicurezza/ },
+  ];
+  for (const viewport of [{ width: 375, height: 812 }, { width: 360, height: 740 }]) {
+    for (const caso of casi) {
+      const compiti = caso.compiti.map(([chi, stato], i) => compitoFinto(`ffffffff-2000-4000-8000-00000000000${i}`, chi, stato, 7 + i));
+      const { p, errori } = await apriUfficio({ ...TELEFONO_UFFICIO, viewport }, async (pg) => {
+        await pg.route("**/api/ufficio/compito", (r) => (r.request().method() === "GET" ? r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ compiti }) }) : r.fallback()));
+        await pg.route("**/api/ufficio", async (r) => {
+          const risposta = await r.fetch();
+          if (risposta.status() !== 200) return r.fulfill({ response: risposta });
+          const j = await risposta.json();
+          for (const s of j.senior) s.stato = CONSEGNATO.includes(s.nome) ? "consegnato" : "sveglio";
+          return r.fulfill({ response: risposta, json: j });
+        });
+      });
+      const dove = `${viewport.width}×${viewport.height}, ${caso.compiti.map((c) => c[0]).join(" + ")}${caso.ufficio ? " con Sicurezza aperta" : ""}`;
+      if (caso.ufficio) {
+        const tasto = p.locator('nav[aria-label="Gli uffici"] button').filter({ hasText: caso.ufficio }).first();
+        await tasto.click();
+        await p.waitForTimeout(1200);
+        assert.equal(await tasto.getAttribute("aria-pressed"), "true", `${dove}: l'ufficio non si è aperto`);
+      }
+      await p.locator(".uf-stage canvas").scrollIntoViewIfNeeded();
+      await p.waitForTimeout(1500);
+      const m = await p.evaluate(() => {
+        const c = document.querySelector(".uf-stage canvas");
+        const r = c.getBoundingClientRect();
+        const P = c.__pianta || {};
+        return { fumetti: P.fumetti || [], k: P.cam ? P.cam.k : 0, w: r.width, h: r.height };
+      });
+      assert.deepEqual(m.fumetti.map((f) => f[4]).sort(), caso.compiti.map((c) => c[0]).sort(), `${dove}: i fumetti dei compiti non ci sono tutti`);
+      // Dopo il nome, ogni fumetto porta dove sta la sua persona sullo schermo. Fuori vuol dire che non se ne vede niente:
+      // nemmeno l'anello attorno, largo almeno 13 punti (chi è a cavallo del bordo tiene il fumetto vicino, anche dentro).
+      const anello = Math.max(13, m.k * 1.3);
+      const fuori = m.fumetti.filter((f) => f[5] + anello < 0 || f[5] - anello > m.w || f[6] + anello < 0 || f[6] - anello > m.h);
+      assert.ok(fuori.length >= 1, `${dove}: nessuna di queste persone è fuori dallo schermo, la prova non guarda niente (${m.fumetti.map((f) => `${f[4]} a ${f[5]},${f[6]}`).join("; ")})`);
+      for (const f of fuori) {
+        const tuttoDentro = f[0] >= 0 && f[1] >= 0 && f[0] + f[2] <= m.w && f[1] + f[3] <= m.h;
+        assert.ok(!tuttoDentro, `${dove}: ${f[4]} sta fuori dallo schermo (${f[5]},${f[6]}), ma il suo fumetto è dentro la pianta a (${f.slice(0, 4).map(Math.round)})`);
+      }
+      assert.deepEqual(errori, []);
+      await p.close();
+    }
+  }
+});
+
 // 9/12/2026 alle 23:55 — Nicola, dopo il segnalino: «quelli che hanno consegnato faccio ancora fatica a distinguerli
 // da quelli che non c'entrano, si deve distinguere molto meglio il soggetto, nel momento in cui schiaccio sulla voce
 // specifica». Con una voce scelta: il segnalino passa a chi è di quella voce, nel suo colore; il resto della pianta

@@ -375,7 +375,7 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
 
   /** Quello che sta sopra la pianta e si tocca: la busta di Nicola, un fumetto, la piantina. */
   const sopra = (mx: number, my: number): { tipo: "posta" } | { tipo: "fumetto"; nome: string } | { tipo: "mini"; wx: number; wy: number } | null => {
-    const L = s.sede as unknown as { _posta?: number[] | null; _fumetti?: [number, number, number, number, string][] };
+    const L = s.sede as unknown as { _posta?: number[] | null; _fumetti?: [number, number, number, number, string, number, number][] };
     const dentro = (b: readonly (number | string)[]) => {
       const [x, y, w, h] = b as number[];
       return mx >= x && mx <= x + w && my >= y && my <= y + h;

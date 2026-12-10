@@ -304,6 +304,11 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
     posti.push([Math.round(X - tw / 2), Math.round(Yc + rA * 0.6 + 6)], [Math.round(X + rA + 7), Math.round(Yc + rA * 0.6 + 6)], [Math.round(X - rA - 7 - tw), Math.round(Yc + rA * 0.6 + 6)]);
     var bx = posti[0][0], by = posti[0][1], trovato = false;
     var accanto = false;
+    // Chi sta fuori dallo schermo tiene il fumetto con sé, fuori anche lui: sopra la testa, o sotto se è oltre il bordo
+    // in basso. Al più ne spunta un pezzo dal bordo, accanto a lui. Sul telefono è fuori un senior su tre (70 su 202 a
+    // 375 punti) e, con un ufficio aperto, chiunque sia nelle altre stanze. Prima il fumetto veniva tirato dentro la
+    // tela e si posava sul bordo, sopra un'altra persona o un'altra stanza (quinto collaudo del 10/12).
+    if (X + rA < 0 || X - rA > cw || Yc + rA < 0 || Yc - rA > chv) { var nat = posti[posti.length - (Yc - rA > chv ? 3 : 6)]; bx = nat[0]; by = nat[1]; trovato = true; }
     for (var pi = 0; pi < posti.length && !trovato; pi++) if (!urta(posti[pi][0], posti[pi][1])) { bx = posti[pi][0]; by = posti[pi][1]; trovato = true; accanto = !!sg && pi < 2; }
     if (!trovato) {
       // Nessuno dei posti vicini è libero. In ordine:
@@ -347,7 +352,8 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
       for (var i = 0; i < 3; i++) { var a = o.fermo ? 0.75 : 0.3 + 0.7 * ((Math.sin(t * 6 - i * 0.9) + 1) / 2); g.fillStyle = lv.s === 'attesa' ? 'rgba(176,118,32,' + a + ')' : 'rgba(31,138,124,' + a + ')'; g.beginPath(); g.arc(bx + 9 + i * 6, by + 10.5, 2.1, 0, 7); g.fill(); }
       g.fillStyle = '#3a2f26'; g.textAlign = 'left'; g.fillText(testo, bx + 27, by + 11.5);
     }
-    L._fumetti.push([bx, by, tw, 21, nm]);
+    // Dopo il nome, dove sta la persona sullo schermo: le prove guardano che il fumetto resti con lei.
+    L._fumetti.push([bx, by, tw, 21, nm, Math.round(X), Math.round(Yc)]);
     presi.push([bx, by, tw]);
   });
   // La posta sulla scrivania di Nicola: le risposte arrivate e non ancora aperte. Si tocca per leggerle.
