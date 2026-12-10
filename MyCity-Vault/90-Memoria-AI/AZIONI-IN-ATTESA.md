@@ -142,21 +142,20 @@ Dettagli: `consegne/prova-di-vita/2026-12-06/rspp.md`.
 
 ---
 
-### 🔴 #330 — Porta a un commercialista le quattro domande sui soldi che MyCity incassa già · ⏳ accodata 2026-12-06 23:58 · @commercialista
+### 🔴 #330 — Chiedi a un commercialista se MyCity può restare senza partita IVA fino a 5.000 euro · ⏳ accodata 2026-12-06 23:58, riscritta 2026-12-10 13:02 · @commercialista
 
-**In parole semplici.** Caffè di Piacenza paga 200 euro al mese, e da gennaio 100. Ogni incasso vuole una fattura e un regime fiscale, cioè il modo in cui si calcolano le tasse. Nessun commercialista l'ha ancora confermato.
+**In parole semplici.** Il 10/12 hai detto due cose. Caffè di Piacenza era una prova: MyCity non incassa ancora niente. E la partita IVA la apri solo quando il fatturato arriva a 5.000 euro. Contabilita e il commercialista della squadra dicono che quella soglia vale per il lavoro occasionale, non per un'impresa come MyCity.
 
-**Cosa cambia per te.** Il pagamento di gennaio parte in regola. Esempio: 1.200 euro l'anno sono poco più dell'1% della soglia del regime semplice, 85.000 euro.
+**Cosa cambia per te.** Sai prima del primo incasso vero se puoi aspettare o se devi aprirla. Esempio: l'ordine di Pane Quotidiano del 1/12 vale 18 euro; se viene consegnato, MyCity trattiene 1,50 euro, e quello è già un incasso.
 
-**Cosa devi fare tu.** Il senior prepara la scheda entro mercoledì 9/12. Tu scrivi «ok 330» e la porti a un commercialista entro venerdì 11/12.
+**Cosa devi fare tu.** Scegli fra due strade: A, apri la partita IVA prima del primo incasso vero; B, nessun incasso vero finché non la apri. Poi porta a un commercialista abilitato la domanda qui sotto.
 
-**Cosa non ho verificato.** Se la partita IVA è aperta, e se MyCity è tua o di una società.
+**Cosa non ho verificato.** Il parere viene da due senior, non da un professionista. Sanzioni e contributi del 2026 vengono da siti specializzati, non dalla Gazzetta Ufficiale.
 
-Cosa cambia: gli incassi hanno un regime fiscale confermato e una fattura, prima di gennaio.
-Se va bene: le quattro risposte entrano nel registro dei fatti.
+Cosa cambia: sai se MyCity può incassare canoni e il 10% prima di aprire la partita IVA, o se deve aprirla dal primo euro.
+Se va bene: la risposta entra nel registro dei fatti, alla voce della partita IVA, e i senior la leggono da lì.
 
-Dettagli: le quattro domande in `consegne/prova-di-vita/2026-12-06/commercialista.md`.
-
+Dettagli: fatti `fiscale.partita-iva` e `clienti.reali` in `registro-fatti.json`. La domanda per il commercialista: «MyCity vuole incassare dai negozi canoni mensili e il 10% su ogni ordine del marketplace. Un rider raccoglie i contanti alla consegna. Può partire senza partita IVA finché il fatturato resta sotto 5.000 € l'anno, o è un'impresa che deve aprirla dal primo incasso? Sono già stati presi 6 ordini: l'attività conta come iniziata? Se va aperta: forfettario, quale codice ATECO, quanto costa l'INPS minimo? Il ricavo è il 10% o lo scontrino intero?» Le quattro domande di prima, superate, restano in `consegne/prova-di-vita/2026-12-06/commercialista.md`. Il parere intero di contabilita è la risposta al compito dell'Ufficio del 10/12 alle 12:50 (tabella `lavori`, id fc6924aa).
 ---
 
 ### 🔴 #329 — Compra un tablet Samsung usato per vedere gli ordini sul banco del negozio · ⏳ accodata 2026-12-05 23:50 · @operations
