@@ -1,86 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 14:19",
+  "aggiornato": "2026-12-10 16:20",
   "scansioni": [
-    {
-      "quando": "2026-10-31 09:57",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 7,
-      "schede": [
-        "Se la lettura delle recensioni della vetrina cade, l'errore si ignora e il negozio sembra senza recensioni",
-        "La pagina recensioni del negozio legge l'autore con una relazione che non esiste in nessuna migrazione",
-        "La pagina clienti del negozio legge ancora il nome del cliente da profiles, chiusa dalla 161 tranne la propria riga",
-        "Altre pagine leggono ancora i nomi da profiles: la chat col negozio, le recensioni e i clienti del negozio restano senza nome dopo la 161",
-        "Nelle recensioni della vetrina chi ha solo il nome pubblico (senza nome vero) adesso appare come «Cliente»",
-        "Ogni visitatore senza account fa una richiesta rifiutata alla vista dei nomi su ogni scheda prodotto e vetrina",
-        "Altre pagine leggono ancora i nomi delle persone da profiles: dopo la 161 l'elenco clienti del negozio e i messaggi restano senza nome"
-      ],
-      "nota": "",
-      "file": {
-        "app/checkout/page.tsx": "15280e7b78be",
-        "app/orders/[id]/page.tsx": "3bc8d156e9c4",
-        "app/orders/[id]/review/page.tsx": "de92d2c8fcf8"
-      }
-    },
-    {
-      "quando": "2026-10-31 09:57",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 6,
-      "schede": [
-        "Se la lettura delle recensioni della vetrina cade, l'errore si ignora e il negozio sembra senza recensioni",
-        "La pagina recensioni del negozio legge l'autore con una relazione che non esiste in nessuna migrazione",
-        "Altre pagine leggono ancora i nomi da profiles: la chat col negozio, le recensioni e i clienti del negozio restano senza nome dopo la 161",
-        "Nelle recensioni della vetrina chi ha solo il nome pubblico (senza nome vero) adesso appare come «Cliente»",
-        "Con gli inviti spenti, il menu e la pagina del profilo promettono ancora 5 euro a chi invita un amico",
-        "Con gli inviti spenti, il profilo e il menu promettono ancora 5 euro a chi invita un amico, ma la pagina dice che non c'è nessun premio"
-      ],
-      "nota": "",
-      "file": {
-        "app/layout.tsx": "c86b9ec22ba3",
-        "app/profile/page.tsx": "e72ea79ddbca",
-        "app/profile/referral/page.tsx": "e691da218570",
-        "app/seller/orders/[id]/page.tsx": "ae750a776d58",
-        "app/seller/promote/page.tsx": "05fae2fc8eac",
-        "app/sign-up/page.tsx": "88212d5e2150",
-        "components/ProductQA.tsx": "1c79fa8f56ce",
-        "components/seller/SubscriptionBanner.tsx": "bbf6bef157ce",
-        "components/store-sections/useStorePageData.ts": "014c9593616c"
-      }
-    },
-    {
-      "quando": "2026-10-31 09:57",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 6,
-      "schede": [
-        "Con gli inviti spenti, il menu e la pagina del profilo promettono ancora 5 euro a chi invita un amico",
-        "Con gli inviti spenti, il profilo e il menu promettono ancora 5 euro a chi invita un amico, ma la pagina dice che non c'è nessun premio",
-        "L'interruttore «inviti e punti» spegne solo gli inviti: la pagina dei punti e la voce «Punti & Livello» restano accese",
-        "La classifica inviti parla ancora di un credito per ogni amico invitato, mentre la pagina inviti dice che il premio non c'è",
-        "L'interruttore 'inviti e punti' dice di spegnere anche i punti, ma nessun pezzo dei punti lo legge",
-        "POSTHOG_ACCESO spento non ferma gli acquisti mandati a PostHog dal server"
-      ],
-      "nota": "",
-      "file": {
-        "lib/account-menu.ts": "9387fcf12c63",
-        "lib/database.types.ts": "370b9fe3cf2a",
-        "lib/funzioni-al-lancio.ts": "33fd1c3eedb0",
-        "lib/promesse-pubbliche.ts": "7efa756833cb",
-        "lib/queries/negozio-dell-ordine.ts": "a56a83bfcb8f",
-        "lib/queries/seller-public-profiles.ts": "6b372130de9f"
-      }
-    },
     {
       "quando": "2026-10-31 10:31",
       "casa": "marketplace",
@@ -7632,6 +7553,58 @@
       "nota": "",
       "file": {
         "migrations/999zt_il_sito_dal_pulsante_del_negozio.sql": "1338fc0d2f16"
+      }
+    },
+    {
+      "quando": "2026-12-10 16:20",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/seller/servizi/[servizio]/page.tsx": "35a98b446521",
+        "components/seller/AnteprimaServizio.tsx": "450559a03dca",
+        "components/seller/GeneraIlSito.tsx": "1c0d62691789"
+      }
+    },
+    {
+      "quando": "2026-12-10 16:20",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/agenti/n8n.ts": "a7d260161a82",
+        "lib/agenzia/bozze-in-attesa.ts": "d04c7d18850e",
+        "lib/agenzia/leggi-preventivo.ts": "28c65db2bca0",
+        "lib/agenzia/preventivo.ts": "ee9d9fe5a7f3",
+        "lib/agenzia/sito-dal-pulsante-pagina.ts": "25e1f81f2ecf",
+        "lib/agenzia/sito-dal-pulsante.ts": "02f9d9e7f995",
+        "lib/agenzia/sito-dell-ordine-ad.ts": "11c030183714",
+        "lib/agenzia/sito-finito/leggi.ts": "c5561a13bb49",
+        "lib/database.types.ts": "435ee340ff46"
+      }
+    },
+    {
+      "quando": "2026-12-10 16:20",
+      "casa": "marketplace",
+      "dimensione": "rls-database",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "migrations/999zt_il_sito_dal_pulsante_del_negozio.sql": "8dd333a50094"
       }
     }
   ]
