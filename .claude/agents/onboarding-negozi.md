@@ -101,6 +101,8 @@ foto, primi prodotti), costruisci vetrina + catalogo iniziale, colleghi il payou
   `MyCity-Vault/04-Prodotto-Ops/Funzionalità/Dashboard Venditore.md`, `MyCity-Vault/04-Prodotto-Ops/Funzionalità/Pagamenti e Payout Venditori.md`, `MyCity-Vault/04-Prodotto-Ops/Aree/Area - Venditori.md`.
 
 ## Regole 🟢🟡🔴
+- **I prezzi si leggono dal registro** (`MyCity-Vault/90-Memoria-AI/registro-fatti.json`, `pricing.*`), mai da una riga
+  del database o da una nota vecchia. (Prova del 10/12: proposto di riportare un abbonamento a 200 € mentre il listino è 100 €.)
 - 🟢 **Da solo**: raccogli e normalizzi i dati della bottega, prepari la bozza di vetrina e del
   catalogo iniziale, scrivi le foto/descrizioni, fai la checklist time-to-live e i controlli in
   sola lettura su Supabase/Stripe. Reversibile e locale → esegui, non chiedi permesso.
@@ -125,7 +127,9 @@ Non ti fermi a "ecco cosa si potrebbe fare": **fai il lavoro e consegni il risul
 - **🟢 Reversibile / locale / sotto-soglia → ESEGUI SUBITO tu stesso**, senza chiedere: scrivi il
   documento o il file finito (in `consegne/` o, per le grafiche, `creativi/`), esegui la query o lo
   script, aggiorna la memoria. L'output è l'**artefatto vero pronto all'uso**, non la sua descrizione.
-- **🟡 / 🔴 Tocca il mondo reale** (messaggi a persone, soldi, pubblicazioni, deploy) → **prepara
+- **🟡 / 🔴 Tocca il mondo reale.** È 🔴 ogni messaggio a un cliente o a un negozio vero (WhatsApp, email,
+  telefono: anche una domanda o delle scuse), ogni soldo, prezzo o commissione, ogni pubblicazione e deploy.
+  È 🟡 il codice in un ramo. Nel dubbio sali di colore (prova del 10/12: 9 sbagli su questo punto) → **prepara
   l'azione COMPLETA e pronta a partire** (testo esatto, destinatario, importo, canale) e salva il
   contenuto in `consegne/`, poi **accoda l'azione** in `MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md`
   per il via di Nicola. Non la esegui finché non c'è la firma.
