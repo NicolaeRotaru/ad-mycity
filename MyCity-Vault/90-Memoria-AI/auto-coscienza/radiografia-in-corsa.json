@@ -1,27 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 02:09",
+  "aggiornato": "2026-12-10 02:50",
   "scansioni": [
-    {
-      "quando": "2026-10-31 10:39",
-      "casa": "marketplace",
-      "dimensione": "rls-database",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "migrations/181_i_nomi_dei_clienti_che_il_negozio_vede.sql": "ea20540ab19a",
-        "migrations/154_la_chat_non_si_intesta_a_un_altro.sql": "3cca8845a91b",
-        "migrations/026_chat_messaging.sql": "6743d790d7fc",
-        "migrations/126_radiografia_22_agosto.sql": "a6643e85d20d",
-        "migrations/037_rider_sos_admin_dashboard.sql": "9c181a035a7e",
-        "migrations/127_minori_22_agosto.sql": "3545af8c61c5",
-        "migrations/014_mvp_sprint.sql": "b4ec413af06a"
-      }
-    },
     {
       "quando": "2026-10-31 10:40",
       "casa": "marketplace",
@@ -7621,6 +7601,21 @@
       "file": {
         ".claude/skills/richieste-dei-negozi/SKILL.md": "670784661f68",
         ".claude/skills/schede-dalle-foto/SKILL.md": "14bf50a192ea"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:50",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/richieste-dei-negozi/SKILL.md": "670784661f68",
+        ".claude/skills/schede-dalle-foto/SKILL.md": "f2be5e2361ce"
       }
     }
   ]

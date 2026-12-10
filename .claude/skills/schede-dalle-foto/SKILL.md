@@ -53,7 +53,8 @@ guardare. Sono quattro:
    ingredienti non verrebbero chiesti. Questo dipende da te: scegli la categoria di cibo giusta;
 2. un **allergene che di solito c'è** e che il negozio non ha scritto, come il kefir senza il latte;
 3. un **prezzo dieci volte lontano** da almeno tre prodotti simili del negozio. Simili vuol dire stessa categoria,
-   stessa unità e stessa prima parola nel nome: tre «Tagliere…» a 45 euro e il tuo a 3,50;
+   stessa unità e stessa prima parola nel nome: tre «Tagliere…» a 45 euro e il tuo a 3,50. Senza tre simili il sito
+   guarda tutta la categoria, ma solo per i salti di trenta volte: «1.250 €» al posto di 12,50;
 4. un **altro prodotto del negozio con lo stesso nome**, fra quelli che i clienti vedono o hanno visto (in
    vendita, esaurito, venduto, in attesa). Le bozze non contano.
 
