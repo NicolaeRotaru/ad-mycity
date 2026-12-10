@@ -1,35 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 02:07",
+  "aggiornato": "2026-12-10 02:27",
   "scansioni": [
-    {
-      "quando": "2026-10-31 01:45",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/workflows/ondata-snella.js": "674fc36222f2"
-      }
-    },
-    {
-      "quando": "2026-10-31 09:56",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/api/stripe/checkout/route.ts": "23b7e4b1c5f2"
-      }
-    },
     {
       "quando": "2026-10-31 09:56",
       "casa": "marketplace",
@@ -7648,6 +7620,37 @@
         "pannello/src/lib/obsidian.ts": "b4d688ab2c79",
         "pannello/src/lib/ufficio/chat.ts": "43ad1450f25d",
         "pannello/src/lib/ufficio/via-ad.ts": "b206babb99cb"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:27",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/ufficio/compito/esito/route.ts": "0bf816a1b67b",
+        "pannello/src/app/api/ufficio/compito/ferma/route.ts": "17ca4f832aed"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:27",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "0a22fbc15a42",
+        "pannello/src/lib/ufficio/chat.ts": "2b1f219b105c",
+        "pannello/src/lib/ufficio/ferma.ts": "94797187b6fb"
       }
     }
   ]
