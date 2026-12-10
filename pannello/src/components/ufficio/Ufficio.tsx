@@ -1910,7 +1910,19 @@ export default function Ufficio() {
           </div>
         </section>
 
-        {chatGrande && <div aria-hidden data-sfondo-chat="" className="fixed inset-0 z-[59]" style={{ background: "rgba(10,8,6,0.62)", backdropFilter: "blur(3px)" }} onClick={() => setChatGrande(false)} />}
+        {chatGrande && (
+          <div
+            aria-hidden
+            data-sfondo-chat=""
+            className="fixed inset-0 z-[59]"
+            style={{ background: "rgba(10,8,6,0.62)", backdropFilter: "blur(3px)" }}
+            onClick={() => {
+              // Col menu delle chat aperto, il tocco sullo sfondo chiude solo il menu (lo fa il suo ascoltatore): un livello
+              // per volta, come Esc e il gesto indietro. Chiusi insieme, restava in cronologia un passo vuoto (collaudo del 10/12).
+              if (!menuChatRef.current) setChatGrande(false);
+            }}
+          />
+        )}
         <aside
           ref={colonnaRef}
           // La scheda è appena arrivata sotto il dito: il tocco era per la pianta, non per lei.
