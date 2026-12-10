@@ -1,79 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 20:34",
+  "aggiornato": "2026-12-11 00:07",
   "scansioni": [
-    {
-      "quando": "2026-10-31 13:58",
-      "casa": "marketplace",
-      "dimensione": "privacy-legale",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "Due caricamenti ravvicinati dello stesso documento lasciano una copia della carta d'identità nel secchio, senza puntatore",
-        "Documento ricaricato: due caricamenti insieme lasciano un orfano, e il documento verificato si cancella senza riaprire la verifica",
-        "Un vecchio valore salvato come link firmato lascia nel secchio la copia di prima quando il documento si ricarica"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/kyc/upload-document/route.ts": "89ae046560a5"
-      }
-    },
-    {
-      "quando": "2026-10-31 13:58",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "lib/stripe/client.ts": "28810df8052e"
-      }
-    },
-    {
-      "quando": "2026-10-31 15:08",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "Il modulo prodotto dell'amministrazione dopo «la scorta è cambiata» ridà lo stesso errore finché non lo si riapre"
-      ],
-      "nota": "",
-      "file": {
-        "app/admin/products/[id]/edit/page.tsx": "b7991a1cf6ac",
-        "components/SupportChatModal.tsx": "f7fbce1ff939",
-        "components/seller/StoreHoursEditor.tsx": "d0749c706163",
-        "app/rider/orders/[id]/page.tsx": "9b227727859d",
-        "app/seller/dashboard/page.tsx": "6448d843046e",
-        "app/seller/products/[id]/edit/page.tsx": "8c5e54c5dc64",
-        "app/seller/products/page.tsx": "0ec906fc6d0d",
-        "components/checkout/DeliverySlotPicker.tsx": "5438a638f97f",
-        "components/seller/ProductForm.tsx": "3122c76b78bb",
-        "components/seller/QuickAiTools.tsx": "82ee500b9122",
-        "components/seller/SellerShell.tsx": "803ddeef0c41"
-      }
-    },
-    {
-      "quando": "2026-10-31 15:08",
-      "casa": "marketplace",
-      "dimensione": "sicurezza-auth",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/api/admin/products/route.ts": "3d1e5fb84b01"
-      }
-    },
     {
       "quando": "2026-10-31 15:08",
       "casa": "marketplace",
@@ -7583,6 +7511,88 @@
         "lib/agenzia/sito-pagespeed.ts": "d84c5360f1eb",
         "lib/database.types.ts": "775e845b8a2c",
         "lib/digitalizzazione/dodici-voci.ts": "2ebf2127ee6d"
+      }
+    },
+    {
+      "quando": "2026-12-11 00:07",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/agenti/n8n.ts": "a7d260161a82",
+        "lib/agenzia/bozze-in-attesa.ts": "d04c7d18850e",
+        "lib/agenzia/contenuti-servizi.ts": "e0375eb9b94f",
+        "lib/agenzia/indirizzi-nostri.ts": "2e59002e7f2f",
+        "lib/agenzia/leggi-preventivo.ts": "3d370fce8ffd",
+        "lib/agenzia/offerta-su-misura.ts": "d164de780385",
+        "lib/agenzia/preventivo.ts": "bbf538b7f386",
+        "lib/agenzia/rapporto.ts": "e2338d0f4073",
+        "lib/agenzia/sito-dal-pulsante-pagina.ts": "32b6cfb55fe1",
+        "lib/agenzia/sito-dal-pulsante.ts": "368d61abc2e3",
+        "lib/agenzia/sito-del-pulsante-conta.ts": "00f245631d92",
+        "lib/agenzia/sito-dell-ordine-ad.ts": "11c030183714",
+        "lib/agenzia/sito-finito/dominio.ts": "09b4d223b684",
+        "lib/agenzia/sito-finito/leggi.ts": "995bb3a8f35b",
+        "lib/agenzia/sito-pagespeed.ts": "e86505d87fc8",
+        "lib/database.types.ts": "775e845b8a2c",
+        "lib/digitalizzazione/dodici-voci.ts": "146d3c54ab73"
+      }
+    },
+    {
+      "quando": "2026-12-11 00:07",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/account/export/route.ts": "fcd73727c8d7",
+        "app/api/cron/siti-dei-clienti/route.ts": "529ef75bf8d6",
+        "app/api/seller/analisi-sito/route.ts": "4b8494b4c6e4",
+        "app/api/seller/sito-generato/route.ts": "5b9cfdaea8b6"
+      }
+    },
+    {
+      "quando": "2026-12-11 00:07",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/preventivo/[codice]/(demo)/servizi/[servizio]/page.tsx": "569441264c93",
+        "app/seller/servizi/[servizio]/page.tsx": "d81c3547f49b",
+        "components/seller/AnalisiDelBusiness.tsx": "b56a04aa012f",
+        "components/seller/AnteprimaServizio.tsx": "8a99f3c9e3cd",
+        "components/seller/GeneraIlSito.tsx": "a1f566671503",
+        "components/seller/OffertaSuMisura.tsx": "ebb1bcc378c9",
+        "components/seller/RapportoImprenditore.tsx": "42724d4793f1",
+        "components/seller/usa-dodici-voci.ts": "268fe494b848"
+      }
+    },
+    {
+      "quando": "2026-12-11 00:07",
+      "casa": "marketplace",
+      "dimensione": "rls-database",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "migrations/999zt_il_sito_dal_pulsante_del_negozio.sql": "eaa8aaf1d89d"
       }
     }
   ]
