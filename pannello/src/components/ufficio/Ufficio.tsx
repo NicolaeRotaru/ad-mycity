@@ -1335,29 +1335,6 @@ export default function Ufficio() {
   const totB = B.reduce((a, b) => a + b, 0);
   const iMax = B.indexOf(Math.max(...B, 0));
   const zoomSquadra = zoom && zoom[1] === "s" ? String(zoom[0]) : null;
-  const legenda = (
-    <>
-      {(["S", "L", "A", "D"] as Lettera[]).map((k) => (
-        <span key={k} className="inline-flex items-center gap-[5px]">
-          {k === "L" ? (
-            // La stessa goccia che chi lavora porta sopra la testa nella pianta (Nicola, 9/12/2026).
-            <svg aria-hidden width="8" height="13" viewBox="-9 -22 18 23">
-              <path d="M0 0C-3-3-8-8-8-13A8 8 0 0 1 8-13C8-8 3-3 0 0Z" fill={COL.L} stroke="#fff" strokeWidth="1.5" />
-              <circle cx="0" cy="-13" r="3" fill="#fff" />
-            </svg>
-          ) : (
-            <span aria-hidden className="h-[6px] w-[10px] rounded-full" style={{ background: COL[k] }} />
-          )}
-          {k === "D" ? "Dorme: scrivania vuota" : NOME_ST[k]}
-        </span>
-      ))}
-      <span className="inline-flex items-center gap-[5px]">
-        <span aria-hidden className="h-[10px] w-[10px] rounded-[3px] border border-dashed border-[#b5a998]" />
-        Mai usato: scrivania imballata
-      </span>
-      <span className="inline-flex items-center gap-[5px] text-[#9d9282]">Cabine: da collegare</span>
-    </>
-  );
 
   // ── sul telefono: la striscia degli uffici sopra la pianta e «Chi c'è» sotto ──────────────────
   // L'ordine è quello della pianta, riga per riga da sinistra a destra: in alto i servizi, poi le squadre.
@@ -2138,14 +2115,8 @@ export default function Ufficio() {
                 Prova · niente di vero
               </div>
             )}
-            {/* Sul telefono la legenda copriva il fondo della pianta: lì sta sotto, fuori dal disegno. Sul computer, con
-                una voce scelta («Vedi solo: …»), la legenda si toglie: copriva proprio l'ultima fila di uffici, e chi era
-                di quella voce lì sotto non si vedeva (Nicola, 9/12/2026). La voce scelta la dice già il tasto in alto. */}
-            {!filtro && (
-              <div className="absolute bottom-[13px] left-[13px] flex flex-wrap gap-[10px] rounded-[12px] px-[13px] py-[8px] text-[12px] text-[#d9cfc2] max-[899px]:hidden" style={{ background: "rgba(30,25,21,0.8)", border: "1px solid rgba(255,236,214,0.08)" }}>
-                {legenda}
-              </div>
-            )}
+            {/* La legenda («Sveglio, Al lavoro, Aspetta te…») è stata tolta dalla pianta, sul computer e sul telefono:
+                Nicola, 10/12/2026. I colori li spiega già «Il punto» nella colonna accanto. */}
             {suggerimento && sede && !zoom && (
               <div role="note" className="pointer-events-none absolute bottom-[13px] left-1/2 w-max max-w-[calc(100%-26px)] -translate-x-1/2 rounded-[12px] px-[13px] py-[8px] text-center text-[13px] font-semibold leading-[1.45] text-[#1a1410] min-[900px]:hidden" style={{ background: "#f3ebe0", boxShadow: "0 8px 21px rgba(0,0,0,0.35)" }}>
                 {copre ? "Trascina di lato · due dita per ingrandire · tocca un ufficio" : "Due dita per ingrandire · tocca un ufficio"}
@@ -2186,11 +2157,6 @@ export default function Ufficio() {
                   );
                 })}
               </div>
-            </div>
-          )}
-          {sede && (
-            <div className="flex flex-wrap gap-x-[13px] gap-y-[5px] px-[3px] text-[12px] text-[#d9cfc2] min-[900px]:hidden">
-              {legenda}
             </div>
           )}
           <div className="uf-dock flex flex-none items-center gap-[8px] rounded-[21px] px-[13px] py-[10px]" style={{ background: "rgba(34,28,24,0.82)", border: "1px solid rgba(255,236,214,0.07)" }}>

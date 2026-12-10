@@ -864,8 +864,9 @@ test("UFFICIO · scelta una voce in «Il punto», chi è di quella voce ha il se
     const prima = senza.vicino[i] / senza.tutta, dopo = v / conVoce.tutta;
     assert.ok(dopo > prima * 1.5, `«${segnati[i].nome}» deve risaltare almeno una volta e mezzo di più: risalto ${dopo.toFixed(2)} con la voce, ${prima.toFixed(2)} senza (luce ${v.toFixed(1)} su ${conVoce.tutta.toFixed(1)}, prima ${senza.vicino[i].toFixed(1)} su ${senza.tutta.toFixed(1)})`);
   });
-  assert.equal(conVoce.legenda, 0, "con una voce scelta la legenda deve togliersi: copriva l'ultima fila di uffici");
-  assert.equal(senza.legenda, 1, "senza voce scelta la legenda deve tornare");
+  // Dal 10/12/2026 alle 00:50 la legenda non c'è più nemmeno senza voce scelta: Nicola l'ha fatta togliere dalla pianta.
+  assert.equal(conVoce.legenda, 0, "con una voce scelta la legenda non deve esserci: copriva l'ultima fila di uffici");
+  assert.equal(senza.legenda, 0, "la legenda è stata tolta dalla pianta (Nicola, 10/12/2026): non deve tornare");
   assert.deepEqual(errori, []);
   await p.close();
 });
