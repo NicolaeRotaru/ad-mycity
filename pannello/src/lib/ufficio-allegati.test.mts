@@ -18,6 +18,7 @@ import {
   MAX_NOME,
   MAX_TESTO_ALLEGATO,
   nomePulito,
+  pesoLeggibile,
   rigaAllegati,
 } from "./ufficio/allegati.ts";
 import { aggiungiInTesta, chatDi, leggiCompito, preparaCompito } from "./ufficio/compito.ts";
@@ -90,12 +91,27 @@ test("i tetti: quanti file, quanto pesa ognuno, quanto pesano insieme", () => {
   const pdfMedio = Buffer.concat([Buffer.from("%PDF-"), Buffer.alloc(1_300 * 1024, 32)]).toString("base64");
   const tre = [1, 2, 3].map((i) => ({ nome: `p${i}.pdf`, tipo: "documento", mime: "application/pdf", base64: pdfMedio }));
   assert.equal(controllaAllegati(tre.slice(0, 2)).ok, true);
-  assert.match(errore(tre), /insieme sono troppo grandi/);
+  assert.match(errore(tre), /insieme pesano troppo per partire \(3,8 MB\): ne passano circa 2,6 MB/);
+  // Il collaudo del 10/12: quattro testi di caratteri di controllo stavano sotto il tetto contando i caratteri, ma nel
+  // JSON ognuno pesa sei volte: il corpo arrivava a 4,66 MB e Vercel l'avrebbe rifiutato. Si misura il JSON.
+  const controllo = Array.from({ length: 4 }, (_, i) => ({ nome: `c${i}.txt`, tipo: "testo", contenuto: "x" + String.fromCharCode(1).repeat(190 * 1024) }));
+  assert.match(errore(controllo), /insieme pesano troppo/);
+  // I pesi con la virgola; e un PDF appena oltre il tetto non dice «2,4 MB: il massimo è 2,4 MB».
+  assert.equal(pesoLeggibile(2_500 * 1024), "2,4 MB");
+  assert.equal(pesoLeggibile(850 * 1024), "850 KB");
+  const pdfAppena = Buffer.concat([Buffer.from("%PDF-"), Buffer.alloc(MAX_DOCUMENTO + 3 * 1024, 32)]).toString("base64");
+  const msg = errore([{ nome: "c.pdf", tipo: "documento", mime: "application/pdf", base64: pdfAppena }]);
+  const [, pesa, tetto] = /\(([^)]+)\): il massimo per un PDF è (.+)\./.exec(msg) ?? [];
+  assert.ok(pesa && tetto && pesa !== tetto && !pesa.includes("."), msg);
 });
 
 test("i nomi: una riga sola, senza i segni della riga dei nomi, corti ma con l'estensione; due uguali si distinguono", () => {
   assert.equal(nomePulito("foto\ndel\tbanco.jpg"), "foto del banco.jpg");
   assert.equal(nomePulito("a · b «c».pdf"), "a - b -c-.pdf");
+  // i segni invisibili che girano la scrittura e i controlli «C1» non passano: «gpj.exe» non si legge al contrario
+  for (const cp of [0x202e, 0x202d, 0x2066, 0x2069, 0x200f, 0x200b, 0x85, 0x9b, 0xfeff]) {
+    assert.equal(nomePulito(`a${String.fromCodePoint(cp)}gpj.exe`), "a gpj.exe", `U+${cp.toString(16)}`);
+  }
   assert.equal(nomePulito("riga nuova.txt"), "riga nuova.txt");
   const lungo = nomePulito(`${"x".repeat(200)}.jpeg`);
   assert.ok(Array.from(lungo).length <= MAX_NOME && lungo.endsWith("….jpeg"), lungo);
@@ -162,4 +178,18 @@ test("la lettura leggera degli stati chiede solo id, stato e ora dei compiti del
   assert.equal(q.get("richiesta"), "like.[ufficio]*");
   globalThis.fetch = (async () => new Response("no", { status: 500 })) as typeof fetch;
   assert.equal(await store.leggiStatiCompitiUfficio(["11111111-1111-4111-8111-111111111111"]), null);
+});
+
+test("nella conversazione per l'AD gli scambi passati portano i nomi dei file allegati allora", async () => {
+  const { contestoChat } = await import("./ufficio/chat.ts");
+  const SQUADRA = { stanze: [{ titolo: "Engineering", membri: [{ nome: "tech" }] }] };
+  const CHAT = "aaaaaaaa-1111-4111-8111-111111111111";
+  const p = preparaCompito({ senior: "tech", testo: "Cosa cambieresti in questo banco?", chat: CHAT }, SQUADRA, new Date("2026-12-10T12:00:00Z"));
+  assert.ok(p.ok);
+  if (!p.ok) return;
+  const richiesta = aggiungiInTesta(p.richiesta, rigaAllegati(["banco.jpg", "listino.pdf"]));
+  const righe = [{ id: "a", created_at: "2026-12-10T12:00:00Z", stato: "fatto", richiesta, risultato: "Sposterei il pane a sinistra." }];
+  const c = contestoChat(righe, CHAT);
+  assert.match(c, /Nicola: Cosa cambieresti in questo banco\?\n\s+\(allegati allora, non più disponibili: banco\.jpg, listino\.pdf\)/);
+  assert.ok(!c.includes(JPEG), "solo i nomi, mai il contenuto");
 });

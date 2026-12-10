@@ -7,7 +7,7 @@
  * - Il file di testo (txt, csv, md, json, tsv) si legge come testo.
  * Gira solo nel browser: usa canvas e FileReader. I controlli veri li rifà il server (controllaAllegati).
  */
-import { MAX_DOCUMENTO, MAX_IMMAGINE, MAX_TESTO_ALLEGATO, nomePulito, type AllegatoInviato } from "./allegati";
+import { controllaAllegati, MAX_DOCUMENTO, MAX_IMMAGINE, MAX_TESTO_ALLEGATO, nomePulito, pesoLeggibile, type AllegatoInviato } from "./allegati";
 
 export type FilePronto = { ok: true; allegato: AllegatoInviato; anteprima: string | null; byte: number } | { ok: false; errore: string };
 
@@ -87,17 +87,28 @@ async function preparaFoto(file: File, nome: string): Promise<FilePronto> {
   }
 }
 
-/** Prepara un file per la chat. Non lancia mai: ogni problema torna come frase per Nicola. */
+/**
+ * Prepara un file per la chat. Non lancia mai: ogni problema torna come frase per Nicola. Il file pronto passa subito
+ * dagli stessi controlli della rotta: un PNG rinominato «.pdf» si ferma quando lo alleghi, non quando premi Manda
+ * (collaudo del 10/12/2026: prima il messaggio intero non partiva).
+ */
 export async function preparaFile(file: File): Promise<FilePronto> {
   const nome = nomePulito(file.name) || (file.type.startsWith("image/") ? "foto.jpg" : "file");
+  const p = await prepara(file, nome);
+  if (!p.ok) return p;
+  const c = controllaAllegati([p.allegato]);
+  return c.ok ? p : { ok: false, errore: c.errore };
+}
+
+async function prepara(file: File, nome: string): Promise<FilePronto> {
   try {
     if (file.type.startsWith("image/") || /\.(heic|heif)$/i.test(file.name)) return await preparaFoto(file, nome);
     if (file.type === "application/pdf" || /\.pdf$/i.test(file.name)) {
-      if (file.size > MAX_DOCUMENTO) return { ok: false, errore: `«${nome}» è troppo grande (${(file.size / 1024 / 1024).toFixed(1)} MB): il massimo per un PDF è ${(MAX_DOCUMENTO / 1024 / 1024).toFixed(1)} MB.` };
+      if (file.size > MAX_DOCUMENTO) return { ok: false, errore: `«${nome}» è troppo grande (${pesoLeggibile(file.size)}): il massimo per un PDF è ${pesoLeggibile(MAX_DOCUMENTO)}.` };
       return { ok: true, allegato: { nome, tipo: "documento", mime: "application/pdf", base64: base64Da(await file.arrayBuffer()) }, anteprima: null, byte: file.size };
     }
     if (file.type.startsWith("text/") || file.type === "application/json" || ESTENSIONI_TESTO.test(file.name)) {
-      if (file.size > MAX_TESTO_ALLEGATO) return { ok: false, errore: `«${nome}» è troppo lungo (${Math.ceil(file.size / 1024)} KB): il massimo per un file di testo è ${MAX_TESTO_ALLEGATO / 1024} KB.` };
+      if (file.size > MAX_TESTO_ALLEGATO) return { ok: false, errore: `«${nome}» è troppo lungo (${pesoLeggibile(file.size)}): il massimo per un file di testo è ${pesoLeggibile(MAX_TESTO_ALLEGATO)}.` };
       const contenuto = await file.text();
       if (!contenuto.trim()) return { ok: false, errore: `«${nome}» è vuoto.` };
       return { ok: true, allegato: { nome, tipo: "testo", contenuto }, anteprima: null, byte: file.size };

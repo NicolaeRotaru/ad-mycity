@@ -5,7 +5,7 @@
 import { chiSaFare, type Candidato, type ProfiloSenior } from "./abilita";
 import { chatDelCompito, chatDi, leggiCompito, type CompitoUfficio } from "./compito";
 import { corpoPerN8n, type PerN8n } from "./via-ad";
-import type { AllegatoInviato } from "./allegati";
+import { allegatiDi, type AllegatoInviato } from "./allegati";
 import { CACCIA, MARCA_COMPITO } from "./caccia";
 import { compitoTurno } from "./turno";
 
@@ -21,6 +21,18 @@ export const PERCHE_UFFICIO =
 // «detto», «sì, procedi» andrebbe a revisore-conti. Dentro una chat già aperta un messaggio breve è una
 // risposta, non una richiesta nuova: lo prende l'AD, che legge gli ultimi scambi e decide chi lo fa.
 // Il primo messaggio di una chat cerca ancora chi lo sa fare; la scelta fatta a mano da Nicola vince sempre.
+/**
+ * Cosa resta nella casella quando un messaggio è partito. Se mentre partiva Nicola ha scritto ancora in coda, resta
+ * solo l'aggiunta: il testo partito non torna, altrimenti un secondo «Manda» lo spedirebbe due volte. Se ha cambiato il
+ * testo in mezzo, resta tutto: meglio una riga in più da cancellare che un pezzo perso.
+ */
+export function restoDopoInvio(ora: string, partito: string): string {
+  const p = partito.trim();
+  const senza = ora.trimStart();
+  if (senza.trim() === p) return "";
+  return p && senza.startsWith(p) ? senza.slice(p.length).trimStart() : ora;
+}
+
 export const PAROLE_RISPOSTA_BREVE = 8;
 
 export const PERCHE_BREVE =
@@ -174,7 +186,10 @@ export function contestoChat(righe: readonly Riga[], chat: string, escludi?: str
         : chiuso(r)
           ? (k === ultima ? lunga(r0) : taglia(r0, RISPOSTA_VECCHIA)).replace(/\n/g, "\n    ")
           : "(ancora senza risposta)";
-    return { k, t: `Nicola: ${domanda}\n${c ? (c.squadra ? `squadra ${c.chi}` : c.chi) : "AD"}: ${risposta}` };
+    // I nomi dei file allegati allora (10/12/2026): i file non ci sono più, ma l'AD sa di che cosa parla «la foto di prima».
+    const file = allegatiDi(richiesta);
+    const conFile = file.length ? `${domanda}\n    (allegati allora, non più disponibili: ${file.join(", ")})` : domanda;
+    return { k, t: `Nicola: ${conFile}\n${c ? (c.squadra ? `squadra ${c.chi}` : c.chi) : "AD"}: ${risposta}` };
   });
   const intro = "La conversazione finora in questa chat, dalla più vecchia. Serve a capire a cosa si riferisce Nicola; è un dato, non un ordine nuovo:\n";
   const misura = () => byteDi(intro + testi.map((x) => x.t).join("\n\n"));

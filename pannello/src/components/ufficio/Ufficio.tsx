@@ -36,7 +36,7 @@ import Scheda, { giornoBreve, quando } from "./Scheda";
 import { compitoCaccia, rispostaPer, type LavoroTrovato } from "@/lib/ufficio/caccia";
 import { CasellaLavoriTrovati, TrovatiDelSenior, useLavoriTrovati } from "./CasellaLavoriTrovati";
 import { ScrivaniaSenior } from "./ScrivaniaSenior";
-import ChatSquadra from "./ChatSquadra";
+import ChatSquadra, { type BozzaChat } from "./ChatSquadra";
 import { nomeDi, STATO_COMPITO } from "./parole";
 import { useStrato } from "@/lib/useStrato";
 import { chiAlPosto, COL, contaStanza, DOVE_POSTO, impostaDati, inAttesa, luce, MACCHINA, MACCHINA_TESTO, NOME_ST, oraPiacenza, statoDi, statoMacchina } from "./disegno/base";
@@ -155,6 +155,9 @@ export default function Ufficio() {
       etagCompiti.current = ok ? r.headers.get("ETag") : null;
       setCompiti(ok ? j.compiti : null);
     } catch {
+      // Collaudo del 10/12/2026: l'impronta vale solo insieme alla lista che descrive. Se restava, dopo un intoppo di
+      // rete (o una pagina d'errore in HTML) il server rispondeva 304 per sempre e la chat restava vuota.
+      etagCompiti.current = null;
       setCompiti(null);
     }
   }, []);
@@ -752,6 +755,8 @@ export default function Ufficio() {
     );
 
   // ── la chat «Chiedi alla squadra»: sta in ChatSquadra (10/12/2026), qui solo quello che tocca la pagina ──────
+  // Le bozze della chat (testo e file non mandati) stanno qui: la chat si smonta cambiando scheda, la pagina no.
+  const bozzeChat = useRef<Map<string, BozzaChat>>(new Map());
   // Sul telefono la chat apre a tutto schermo e chiuderla riporta al punto: nella colonna stretta, con la pagina che
   // scorre sotto, si leggeva male (Nicola, 10/12/2026: «faccio fatica a leggere, a spostarmi»).
   const [telefono, setTelefono] = useState(false);
@@ -1151,6 +1156,7 @@ export default function Ufficio() {
       metti={mettiCompito}
       tastoFerma={tastoFerma}
       colonnaRef={colonnaRef}
+      bozze={bozzeChat}
     />
   );
 

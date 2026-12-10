@@ -24,8 +24,14 @@ export const MAX_IMMAGINE = 1_500 * 1024;
 export const MAX_DOCUMENTO = 2_500 * 1024;
 /** byte di un file di testo: n8n ne accetta fino a 512 KB */
 export const MAX_TESTO_ALLEGATO = 200 * 1024;
-/** caratteri di tutti gli allegati insieme (base64 e testo): resta spazio per il compito sotto i 4,5 MB di Vercel */
+/**
+ * byte degli allegati come viaggiano nel corpo della richiesta (JSON, quindi base64 e caratteri «escapati»): resta
+ * spazio per il compito sotto i 4,5 MB di Vercel. Si misura il JSON e non il file: un testo pieno di caratteri di
+ * controllo pesa sei volte tanto nel JSON (collaudo del 10/12/2026), e un carattere accentato pesa due byte.
+ */
 export const MAX_TOTALE = 3_600 * 1024;
+/** quanti byte di file veri stanno, all'incirca, sotto MAX_TOTALE: il base64 pesa 4/3 del file */
+export const MAX_TOTALE_FILE = Math.floor((MAX_TOTALE * 3) / 4);
 export const MAX_NOME = 80;
 
 /** La riga, prima del compito, che dice quali file ha allegato Nicola. Solo i nomi. */
@@ -44,6 +50,25 @@ const BASE64 = /^[A-Za-z0-9+/]+={0,2}$/;
 
 const byteUtf8 = (s: string) => new TextEncoder().encode(s).length;
 const byteDaBase64 = (b: string) => Math.floor((b.length * 3) / 4) - (b.endsWith("==") ? 2 : b.endsWith("=") ? 1 : 0);
+
+/** Il peso di un file come lo legge Nicola: «850 KB», «2,4 MB» (con la virgola, come in Italia). */
+export function pesoLeggibile(byte: number): string {
+  if (byte < 1024 * 1024) return `${Math.max(1, Math.round(byte / 1024)).toLocaleString("it-IT")} KB`;
+  return `${(byte / 1024 / 1024).toLocaleString("it-IT", { maximumFractionDigits: 1 })} MB`;
+}
+/** Due pesi da confrontare in un messaggio: se arrotondati sembrano uguali («2,4 MB su 2,4 MB»), una cifra in più. */
+function duePesi(byte: number, tetto: number): [string, string] {
+  for (const cifre of [1, 2, 3]) {
+    const f = (b: number) => (b < 1024 * 1024 ? `${Math.round(b / 1024).toLocaleString("it-IT")} KB` : `${(b / 1024 / 1024).toLocaleString("it-IT", { maximumFractionDigits: cifre })} MB`);
+    if (f(byte) !== f(tetto)) return [f(byte), f(tetto)];
+  }
+  return [`${byte.toLocaleString("it-IT")} byte`, `${tetto.toLocaleString("it-IT")} byte`];
+}
+
+/** Il peso di un file vero (non del suo base64). */
+export const pesoFile = (a: AllegatoInviato): number => (a.tipo === "testo" ? byteUtf8(a.contenuto) : byteDaBase64(a.base64));
+/** Quanto pesano gli allegati nel corpo della richiesta: è questo che si confronta con MAX_TOTALE. */
+export const pesoInViaggio = (allegati: readonly AllegatoInviato[]): number => byteUtf8(JSON.stringify(allegati));
 
 function primiByte(b64: string): number[] {
   const pezzo = b64.slice(0, 24);
@@ -64,7 +89,9 @@ function eDelTipo(b64: string, mime: string): boolean {
  */
 export function nomePulito(grezzo: unknown): string {
   const s = String(grezzo ?? "")
-    .replace(/[\u0000-\u001f\u007f\u2028\u2029]/g, " ")
+    // Caratteri di controllo (anche quelli «C1»), a capo speciali e i segni invisibili che girano la scrittura: con
+    // il segno che gira la scrittura, «gpj.exe» si leggerebbe al contrario (collaudo del 10/12/2026).
+    .replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, " ")
     .replace(/[·«»]/g, "-")
     .replace(/\s+/g, " ")
     .trim();
@@ -85,7 +112,6 @@ export function controllaAllegati(grezzi: unknown): ControlloAllegati {
   if (!Array.isArray(grezzi)) return { ok: false, errore: "Gli allegati non sono leggibili: riprova ad allegarli." };
   if (grezzi.length > MAX_ALLEGATI) return { ok: false, errore: `Puoi allegare al massimo ${MAX_ALLEGATI} file per messaggio: ne hai messi ${grezzi.length}.` };
   const allegati: AllegatoInviato[] = [];
-  let totale = 0;
   const nomi = new Set<string>();
   for (const g of grezzi) {
     const a = (g && typeof g === "object" ? g : {}) as Record<string, unknown>;
@@ -100,8 +126,10 @@ export function controllaAllegati(grezzi: unknown): ControlloAllegati {
       const contenuto = typeof a.contenuto === "string" ? a.contenuto : "";
       if (!contenuto.trim()) return { ok: false, errore: `«${nome}» è vuoto.` };
       const byte = byteUtf8(contenuto);
-      if (byte > MAX_TESTO_ALLEGATO) return { ok: false, errore: `«${nome}» è troppo lungo (${Math.ceil(byte / 1024)} KB): il massimo per un file di testo è ${MAX_TESTO_ALLEGATO / 1024} KB.` };
-      totale += contenuto.length;
+      if (byte > MAX_TESTO_ALLEGATO) {
+        const [p, t] = duePesi(byte, MAX_TESTO_ALLEGATO);
+        return { ok: false, errore: `«${nome}» è troppo lungo (${p}): il massimo per un file di testo è ${t}.` };
+      }
       allegati.push({ nome, tipo: "testo", contenuto });
       continue;
     }
@@ -112,17 +140,28 @@ export function controllaAllegati(grezzi: unknown): ControlloAllegati {
     const byte = byteDaBase64(base64);
     if (a.tipo === "immagine") {
       if (!(MIME_IMMAGINE as readonly string[]).includes(mime)) return { ok: false, errore: `«${nome}»: le foto passano in JPEG, PNG o WebP.` };
-      if (byte > MAX_IMMAGINE) return { ok: false, errore: `«${nome}» è troppo grande (${Math.ceil(byte / 1024)} KB): il massimo per una foto è ${MAX_IMMAGINE / 1024} KB.` };
+      if (byte > MAX_IMMAGINE) {
+        const [p, t] = duePesi(byte, MAX_IMMAGINE);
+        return { ok: false, errore: `«${nome}» è troppo grande (${p}): il massimo per una foto è ${t}.` };
+      }
     } else {
       if (mime !== "application/pdf") return { ok: false, errore: `«${nome}»: dei documenti passano solo i PDF.` };
-      if (byte > MAX_DOCUMENTO) return { ok: false, errore: `«${nome}» è troppo grande (${(byte / 1024 / 1024).toFixed(1)} MB): il massimo per un PDF è ${(MAX_DOCUMENTO / 1024 / 1024).toFixed(1)} MB.` };
+      if (byte > MAX_DOCUMENTO) {
+        const [p, t] = duePesi(byte, MAX_DOCUMENTO);
+        return { ok: false, errore: `«${nome}» è troppo grande (${p}): il massimo per un PDF è ${t}.` };
+      }
     }
     if (!eDelTipo(base64, mime)) return { ok: false, errore: `«${nome}» non è davvero ${a.tipo === "immagine" ? "una foto" : "un PDF"}: riprova con un altro file.` };
-    totale += base64.length;
     allegati.push(a.tipo === "immagine" ? { nome, tipo: "immagine", mime: mime as (typeof MIME_IMMAGINE)[number], base64 } : { nome, tipo: "documento", mime: "application/pdf", base64 });
   }
-  if (totale > MAX_TOTALE) return { ok: false, errore: `Gli allegati insieme sono troppo grandi (${(totale / 1024 / 1024).toFixed(1)} MB): il massimo è ${(MAX_TOTALE / 1024 / 1024).toFixed(1)} MB. Togline uno.` };
+  if (pesoInViaggio(allegati) > MAX_TOTALE) return { ok: false, errore: troppoInsieme(allegati) };
   return { ok: true, allegati };
+}
+
+/** Il messaggio quando gli allegati, uno per uno giusti, insieme pesano troppo. Pesi dei file veri, come nei riquadri. */
+export function troppoInsieme(allegati: readonly AllegatoInviato[]): string {
+  const veri = allegati.reduce((s, a) => s + pesoFile(a), 0);
+  return `Gli allegati insieme pesano troppo per partire (${pesoLeggibile(veri)}): ne passano circa ${pesoLeggibile(MAX_TOTALE_FILE)} in tutto. Togline uno.`;
 }
 
 /** La riga dei nomi, da mettere nella testa della richiesta (prima di «Il compito:»). */
@@ -143,6 +182,6 @@ export function allegatiDi(richiesta: string): string[] {
 export function avvisoAllegatiPersi(mandati: number, confermati: number | null): string {
   if (mandati <= 0 || confermati === mandati) return "";
   return confermati == null || confermati === 0
-    ? "Gli allegati non sono arrivati all'AD: il flusso di n8n non è ancora aggiornato. Lavora solo sul testo."
+    ? "Gli allegati non sono arrivati all'AD, perché il flusso di n8n non è ancora aggiornato. L'AD risponde solo al testo."
     : `All'AD sono arrivati ${confermati} allegati su ${mandati}: il flusso di n8n ne ha lasciato cadere qualcuno.`;
 }

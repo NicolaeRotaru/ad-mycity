@@ -373,3 +373,16 @@ test("collaudo del 10/12: con la scrivania di un senior, un errore dopo il piano
   const lunghissima = [riga("L", "2026-12-09T21:00:00Z", "piano enorme", "parole".repeat(4000) + "x".repeat(4000))];
   assert.match(contestoChat(lunghissima, CHAT, "n"), /La risposta continuava: 28\.000 caratteri in tutto/);
 });
+
+import { restoDopoInvio } from "./ufficio/chat.ts";
+test("dopo l'invio nella casella resta solo quello scritto mentre partiva, mai il testo già spedito", () => {
+  const partito = "Prova del collaudo: prima foto";
+  // ricontrollo del 10/12/2026: si scriveva mentre il messaggio partiva e la casella teneva anche il pezzo spedito
+  assert.equal(restoDopoInvio("Prova del collaudo: prima foto e poi questo testo nuovo", partito), "e poi questo testo nuovo");
+  assert.equal(restoDopoInvio("Prova del collaudo: prima foto", partito), "");
+  assert.equal(restoDopoInvio("  Prova del collaudo: prima foto  ", partito), "");
+  assert.equal(restoDopoInvio("Prova del collaudo: prima foto\nseconda riga", partito), "seconda riga");
+  // testo cambiato in mezzo: resta tutto, niente si perde
+  assert.equal(restoDopoInvio("Prova del collaudo: seconda foto", partito), "Prova del collaudo: seconda foto");
+  assert.equal(restoDopoInvio("", partito), "");
+});
