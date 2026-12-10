@@ -3,224 +3,6 @@
   "aggiornato": "2026-12-10 02:50",
   "scansioni": [
     {
-      "quando": "2026-10-31 10:40",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 14,
-      "schede": [
-        "Toccare la mappa rimandava al modulo l'indirizzo di quando la mappa si era aperta",
-        "Navbar: link della testata senza un colore loro, a rischio di sparire come il logo",
-        "L'aiuto fattorini promette consegna pagata come fatta e ban del cliente aggressivo: nessun codice lo fa",
-        "L'iscrizione obbliga il fattorino a caricare una sua polizza RC anche se va in bici",
-        "Con Trending ora vuoto il contenitore della sezione resta e lascia uno spazio bianco in home",
-        "La prova finta delle pagine messaggi registra «supabase.channel(...).on(...).on is not a function» a ogni giro",
-        "Nella testata le pillole «Ordini», «Consegne» e «Admin» hanno lo stesso colore dello sfondo: negoziante, fattorino e admin non le vedono",
-        "Se l'ordine viene annullato a GPS acceso, la posizione del fattorino continua a scriversi sull'ordine chiuso",
-        "Nella testata cuore, messaggi e campanella hanno lo stesso colore dello sfondo e non si vedono",
-        "Chi segnala un contenuto non riceve mai l'esito che il modulo gli promette",
-        "L'editor della home toglie in silenzio la sezione rotta: al primo salvataggio è persa e l'admin non lo sa",
-        "I negozi già salvati a roma restano a roma finché non riaprono il profilo",
-        "La consolle SOS non mostra da quale consegna parte l'allarme: l'order_id ora scritto non si vede da nessuna parte",
-        "La pagina d'aiuto promette ancora 'consegna annullata e pagata come fatta', ma sul rimborso il compenso del fattorino viene recuperato"
-      ],
-      "nota": "",
-      "file": {
-        "app/admin/orders/[id]/page.tsx": "0d8d62b3c98c",
-        "app/admin/segnalazioni/page.tsx": "056a788a828e",
-        "app/admin/coupons/page.tsx": "dc20dfc347a2",
-        "app/admin/orders/page.tsx": "a2ee265abb8e",
-        "app/admin/page.tsx": "da6156e44f20",
-        "app/messages/[id]/page.tsx": "786d0f68d7e3",
-        "app/messages/page.tsx": "9d98a34a47db",
-        "app/seller/customers/page.tsx": "ea88a67798ce",
-        "app/seller/reviews/page.tsx": "004edd41e870",
-        "components/Navbar.tsx": "ce179e62269c",
-        "components/ProductGrid.tsx": "c17d0cd0ac88",
-        "components/SellerApplicationForm.tsx": "bacffe1bf4ff",
-        "components/StoreLocationPicker.tsx": "1e824267e5c4",
-        "components/VendorForm.tsx": "db82109a92b8",
-        "components/home/TrendingNow.tsx": "fdb77c4ca795"
-      }
-    },
-    {
-      "quando": "2026-10-31 10:40",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "Il ripiego della lettura delle tendenze carica gli ultimi 8 prodotti, che ora non vengono mai mostrati",
-        "Se la lettura dei negozi cade, la sitemap toglie a google tutte le categorie",
-        "In home 12 riquadri di caricamento di «di tendenza» poi spariscono: la pagina salta di ~700 punti sul telefono"
-      ],
-      "nota": "",
-      "file": {
-        "app/sitemap.ts": "dfe337556d12",
-        "lib/admin/vista-delle-campagne.ts": "77f06ff59392",
-        "lib/home-site.ts": "8068a0450935",
-        "lib/queries/controparte-della-chat.ts": "738abf1dff2c",
-        "lib/queries/suggerimenti-ricerca.ts": "0a4edb7d3570"
-      }
-    },
-    {
-      "quando": "2026-10-31 13:58",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "La nuova porta della richiesta negozio legge il corpo senza tetto e il nome del negozio non ha lunghezza massima"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/seller/apply/route.ts": "e9776b8f7472"
-      }
-    },
-    {
-      "quando": "2026-10-31 13:58",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "In ferie (tutti i giorni chiusi) la scheda prodotto non dice «chiuso» e scrive «Consegna a casa, all'ora che scegli»",
-        "Con un indirizzo senza coordinate il confine dei 5 km non si controlla, e la veloce 30-60 min si vende a qualunque distanza",
-        "Chiuso per ferie: la cassa rifiuta, ma la scheda prodotto promette «Consegna a casa, all'ora che scegli»",
-        "Sabato sera al forno la scheda dice «in cassa scegli l'ora della consegna», ma la cassa non ha fasce né oggi né domani"
-      ],
-      "nota": "",
-      "file": {
-        "app/seller/earnings/commissione.ts": "5699b6361391",
-        "app/seller/help/domande.ts": "328ad2ecca06",
-        "lib/delivery.ts": "554ea74f54c6",
-        "app/auth/confirm/route.ts": "8814e8758a91",
-        "lib/constants.ts": "afa5ceefecef",
-        "lib/promessa-consegna.ts": "6944752fe424",
-        "lib/promesse-pubbliche.ts": "53681a796c3e"
-      }
-    },
-    {
-      "quando": "2026-10-31 13:58",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "PEC e codice SDI, che la scheda chiedeva, il modulo del negozio non li raccoglie ancora"
-      ],
-      "nota": "",
-      "file": {
-        "app/seller/earnings/page.tsx": "9676f72322ea",
-        "app/come-funziona/page.tsx": "addf305d53d8",
-        "app/sell/page.tsx": "218e06e88c7b",
-        "components/Footer.tsx": "0dc3352cedfb",
-        "components/SellerApplicationForm.tsx": "cbc00551ee07",
-        "components/checkout/OrderSummary.tsx": "01cc93c0778c",
-        "components/home-sections/HomeSectionRenderer.tsx": "9479de23bf58"
-      }
-    },
-    {
-      "quando": "2026-10-31 13:58",
-      "casa": "marketplace",
-      "dimensione": "privacy-legale",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "Due caricamenti ravvicinati dello stesso documento lasciano una copia della carta d'identità nel secchio, senza puntatore",
-        "Documento ricaricato: due caricamenti insieme lasciano un orfano, e il documento verificato si cancella senza riaprire la verifica",
-        "Un vecchio valore salvato come link firmato lascia nel secchio la copia di prima quando il documento si ricarica"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/kyc/upload-document/route.ts": "89ae046560a5"
-      }
-    },
-    {
-      "quando": "2026-10-31 13:58",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "lib/stripe/client.ts": "28810df8052e"
-      }
-    },
-    {
-      "quando": "2026-10-31 15:08",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "Il modulo prodotto dell'amministrazione dopo «la scorta è cambiata» ridà lo stesso errore finché non lo si riapre"
-      ],
-      "nota": "",
-      "file": {
-        "app/admin/products/[id]/edit/page.tsx": "b7991a1cf6ac",
-        "components/SupportChatModal.tsx": "f7fbce1ff939",
-        "components/seller/StoreHoursEditor.tsx": "d0749c706163",
-        "app/rider/orders/[id]/page.tsx": "9b227727859d",
-        "app/seller/dashboard/page.tsx": "6448d843046e",
-        "app/seller/products/[id]/edit/page.tsx": "8c5e54c5dc64",
-        "app/seller/products/page.tsx": "0ec906fc6d0d",
-        "components/checkout/DeliverySlotPicker.tsx": "5438a638f97f",
-        "components/seller/ProductForm.tsx": "3122c76b78bb",
-        "components/seller/QuickAiTools.tsx": "82ee500b9122",
-        "components/seller/SellerShell.tsx": "803ddeef0c41"
-      }
-    },
-    {
-      "quando": "2026-10-31 15:08",
-      "casa": "marketplace",
-      "dimensione": "sicurezza-auth",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/api/admin/products/route.ts": "3d1e5fb84b01"
-      }
-    },
-    {
-      "quando": "2026-10-31 15:08",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "La funzione che muore fra l'ordine e gli articoli lascia la merce riservata senza nessuno che la liberi",
-        "Ordine rimasto a metà: la cassa dice «ti aiutiamo noi» ma avvisa solo il registro, e il cliente resta fermo 12 ore su quel carrello"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/rider/orders/[id]/cliente-assente/route.ts": "71d3c3ae0852",
-        "app/api/orders/cod/route.ts": "e67e08ae12ef"
-      }
-    },
-    {
       "quando": "2026-10-31 15:08",
       "casa": "marketplace",
       "dimensione": "architettura",
@@ -7164,74 +6946,6 @@
       }
     },
     {
-      "quando": "2026-12-09 22:31",
-      "casa": "pannello",
-      "dimensione": "robustezza-errori",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "riguardati dopo il fix del ricollaudo: presi col nome arancio e cartellini dei colleghi; nessun accesso nuovo a dati che possono mancare",
-      "file": {
-        "pannello/src/components/ufficio/Pianta.tsx": "645d34f699df",
-        "pannello/src/components/ufficio/Scheda.tsx": "ea643d7d9e0d",
-        "pannello/src/components/ufficio/Ufficio.tsx": "9e99704ed962",
-        "pannello/src/components/ufficio/disegno/camera.ts": "d4cd481db542",
-        "pannello/src/components/ufficio/disegno/disegna.ts": "a6193661a381"
-      }
-    },
-    {
-      "quando": "2026-12-09 23:04",
-      "casa": "pannello",
-      "dimensione": "robustezza-errori",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "spariti": [
-        "pannello/src/components/BarraScritturaChat.tsx"
-      ],
-      "nota": "",
-      "file": {
-        "pannello/src/app/page.tsx": "d4e488d4563f",
-        "pannello/src/app/ufficio/page.tsx": "e88bb880bbf9",
-        "pannello/src/components/Accesso.tsx": "6a50d58fcbaf",
-        "pannello/src/components/Bussola.tsx": "41c3e0a0f456",
-        "pannello/src/components/ParlaCasella.tsx": "1d3806f937ed",
-        "pannello/src/components/aree/Storico.tsx": "7a87c18f972b",
-        "pannello/src/components/ufficio/CasellaLavoriTrovati.tsx": "0bd8757467b6",
-        "pannello/src/components/ufficio/Pianta.tsx": "c12a06404603",
-        "pannello/src/components/ufficio/Scheda.tsx": "ea643d7d9e0d",
-        "pannello/src/components/ufficio/ScrivaniaSenior.tsx": "fa497878b4ee",
-        "pannello/src/components/ufficio/Ufficio.tsx": "679de5de9ea5",
-        "pannello/src/components/ufficio/disegno/base.ts": "6eed8de0ce74",
-        "pannello/src/components/ufficio/disegno/camera.ts": "d4cd481db542",
-        "pannello/src/components/ufficio/disegno/disegna.ts": "5d3178b42ea8",
-        "pannello/src/components/ufficio/disegno/edificio.ts": "e87527b4cf94",
-        "pannello/src/components/ufficio/disegno/persone.ts": "0aea57005d92",
-        "pannello/src/components/ufficio/disegno/stanze.ts": "9b0b133e85ff",
-        "pannello/src/lib/accesso-rotta.ts": "f4431d52ea73",
-        "pannello/src/lib/accesso.ts": "fef9b5cb8c35",
-        "pannello/src/lib/chat-unificata.ts": "d7e0adb541b5",
-        "pannello/src/lib/serratura.ts": "84fd5e1ee5a2",
-        "pannello/src/lib/store.ts": "1327f687c97d",
-        "pannello/src/lib/ufficio/caccia-server.ts": "3668592858f9",
-        "pannello/src/lib/ufficio/caccia.ts": "799e6a5d38ae",
-        "pannello/src/lib/ufficio/chat.ts": "d66a08950f14",
-        "pannello/src/lib/ufficio/compito.ts": "8838f8729794",
-        "pannello/src/lib/ufficio/dal-vivo.ts": "97973abbf116",
-        "pannello/src/lib/ufficio/etag.ts": "84cda067e226",
-        "pannello/src/lib/ufficio/posti-veri.ts": "b6d16b7fb440",
-        "pannello/src/lib/ufficio/scrivania.ts": "1d4ab202657c",
-        "pannello/src/lib/ufficio/sede.ts": "95137886bbfa",
-        "pannello/src/lib/ufficio/via-ad.ts": "75817fa3f73e",
-        "pannello/src/lib/useStrato.ts": "22e032e3603f",
-        "pannello/src/middleware.ts": "f5e1ed9bcb77"
-      }
-    },
-    {
       "quando": "2026-12-09 22:08",
       "casa": "marketplace",
       "dimensione": "rls-database",
@@ -7359,6 +7073,74 @@
       "nota": "",
       "file": {
         "cervello/censimento-macchina.mjs": "467705a3adc9"
+      }
+    },
+    {
+      "quando": "2026-12-09 22:31",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "riguardati dopo il fix del ricollaudo: presi col nome arancio e cartellini dei colleghi; nessun accesso nuovo a dati che possono mancare",
+      "file": {
+        "pannello/src/components/ufficio/Pianta.tsx": "645d34f699df",
+        "pannello/src/components/ufficio/Scheda.tsx": "ea643d7d9e0d",
+        "pannello/src/components/ufficio/Ufficio.tsx": "9e99704ed962",
+        "pannello/src/components/ufficio/disegno/camera.ts": "d4cd481db542",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "a6193661a381"
+      }
+    },
+    {
+      "quando": "2026-12-09 23:04",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "spariti": [
+        "pannello/src/components/BarraScritturaChat.tsx"
+      ],
+      "nota": "",
+      "file": {
+        "pannello/src/app/page.tsx": "d4e488d4563f",
+        "pannello/src/app/ufficio/page.tsx": "e88bb880bbf9",
+        "pannello/src/components/Accesso.tsx": "6a50d58fcbaf",
+        "pannello/src/components/Bussola.tsx": "41c3e0a0f456",
+        "pannello/src/components/ParlaCasella.tsx": "1d3806f937ed",
+        "pannello/src/components/aree/Storico.tsx": "7a87c18f972b",
+        "pannello/src/components/ufficio/CasellaLavoriTrovati.tsx": "0bd8757467b6",
+        "pannello/src/components/ufficio/Pianta.tsx": "c12a06404603",
+        "pannello/src/components/ufficio/Scheda.tsx": "ea643d7d9e0d",
+        "pannello/src/components/ufficio/ScrivaniaSenior.tsx": "fa497878b4ee",
+        "pannello/src/components/ufficio/Ufficio.tsx": "679de5de9ea5",
+        "pannello/src/components/ufficio/disegno/base.ts": "6eed8de0ce74",
+        "pannello/src/components/ufficio/disegno/camera.ts": "d4cd481db542",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "5d3178b42ea8",
+        "pannello/src/components/ufficio/disegno/edificio.ts": "e87527b4cf94",
+        "pannello/src/components/ufficio/disegno/persone.ts": "0aea57005d92",
+        "pannello/src/components/ufficio/disegno/stanze.ts": "9b0b133e85ff",
+        "pannello/src/lib/accesso-rotta.ts": "f4431d52ea73",
+        "pannello/src/lib/accesso.ts": "fef9b5cb8c35",
+        "pannello/src/lib/chat-unificata.ts": "d7e0adb541b5",
+        "pannello/src/lib/serratura.ts": "84fd5e1ee5a2",
+        "pannello/src/lib/store.ts": "1327f687c97d",
+        "pannello/src/lib/ufficio/caccia-server.ts": "3668592858f9",
+        "pannello/src/lib/ufficio/caccia.ts": "799e6a5d38ae",
+        "pannello/src/lib/ufficio/chat.ts": "d66a08950f14",
+        "pannello/src/lib/ufficio/compito.ts": "8838f8729794",
+        "pannello/src/lib/ufficio/dal-vivo.ts": "97973abbf116",
+        "pannello/src/lib/ufficio/etag.ts": "84cda067e226",
+        "pannello/src/lib/ufficio/posti-veri.ts": "b6d16b7fb440",
+        "pannello/src/lib/ufficio/scrivania.ts": "1d4ab202657c",
+        "pannello/src/lib/ufficio/sede.ts": "95137886bbfa",
+        "pannello/src/lib/ufficio/via-ad.ts": "75817fa3f73e",
+        "pannello/src/lib/useStrato.ts": "22e032e3603f",
+        "pannello/src/middleware.ts": "f5e1ed9bcb77"
       }
     },
     {
@@ -7589,6 +7371,68 @@
       }
     },
     {
+      "quando": "2026-12-10 01:18",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "184ad37c22ab",
+        "pannello/src/lib/ufficio/posti-veri.ts": "e860ae7d25a4"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:07",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/campo-visivo-memoria.mjs": "16b23454a498",
+        "cervello/cancello-lotto.mjs": "cd67a1fc6664",
+        "cervello/cancello-stop.mjs": "200a3861d5a4",
+        "cervello/housekeeping-azioni.mjs": "6ad667690a0b"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:07",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/worker.sh": "f54a0101d8ea"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:07",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/lib/obsidian.ts": "b4d688ab2c79",
+        "pannello/src/lib/ufficio/chat.ts": "43ad1450f25d",
+        "pannello/src/lib/ufficio/via-ad.ts": "b206babb99cb"
+      }
+    },
+    {
       "quando": "2026-12-10 02:09",
       "casa": "macchina",
       "dimensione": "cadenza-esecuzione",
@@ -7601,6 +7445,120 @@
       "file": {
         ".claude/skills/richieste-dei-negozi/SKILL.md": "670784661f68",
         ".claude/skills/schede-dalle-foto/SKILL.md": "14bf50a192ea"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:27",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/ufficio/compito/esito/route.ts": "0bf816a1b67b",
+        "pannello/src/app/api/ufficio/compito/ferma/route.ts": "17ca4f832aed"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:27",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "0a22fbc15a42",
+        "pannello/src/lib/ufficio/chat.ts": "2b1f219b105c",
+        "pannello/src/lib/ufficio/ferma.ts": "94797187b6fb"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:35",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/ufficio/compito/esito/route.ts": "0bf816a1b67b",
+        "pannello/src/app/api/ufficio/compito/ferma/route.ts": "17ca4f832aed",
+        "pannello/src/app/api/ufficio/orfani/route.ts": "ae6cf49e46a0",
+        "pannello/src/app/api/ufficio/turno/route.ts": "0af2b1f06afe"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:35",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "0a22fbc15a42",
+        "pannello/src/lib/obsidian.ts": "b4d688ab2c79",
+        "pannello/src/lib/serratura.ts": "7f6b475ac32d",
+        "pannello/src/lib/store.ts": "a4d115fa780e",
+        "pannello/src/lib/ufficio/caccia.ts": "96a088c96ca6",
+        "pannello/src/lib/ufficio/chat.ts": "2b1f219b105c",
+        "pannello/src/lib/ufficio/compito.ts": "499709d9dca7",
+        "pannello/src/lib/ufficio/ferma.ts": "94797187b6fb",
+        "pannello/src/lib/ufficio/posti-veri.ts": "e860ae7d25a4",
+        "pannello/src/lib/ufficio/turno.ts": "41f966a74c91",
+        "pannello/src/lib/ufficio/via-ad.ts": "dcc11fd3160c"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:45",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/campo-visivo-memoria.mjs": "16b23454a498",
+        "cervello/cancello-lotto.mjs": "cd67a1fc6664",
+        "cervello/cancello-stop.mjs": "200a3861d5a4",
+        "cervello/housekeeping-azioni.mjs": "6ad667690a0b",
+        "cervello/lavori-trovati.mjs": "9122793b7fa1"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:45",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/CasellaLavoriTrovati.tsx": "1a1a74baf2b6",
+        "pannello/src/components/ufficio/Ufficio.tsx": "4d5fc45448b7",
+        "pannello/src/lib/obsidian.ts": "b4d688ab2c79",
+        "pannello/src/lib/serratura.ts": "7f6b475ac32d",
+        "pannello/src/lib/store.ts": "a4d115fa780e",
+        "pannello/src/lib/ufficio/caccia.ts": "caea25008e21",
+        "pannello/src/lib/ufficio/chat.ts": "2b1f219b105c",
+        "pannello/src/lib/ufficio/compito.ts": "499709d9dca7",
+        "pannello/src/lib/ufficio/ferma.ts": "94797187b6fb",
+        "pannello/src/lib/ufficio/turno.ts": "41f966a74c91",
+        "pannello/src/lib/ufficio/via-ad.ts": "dcc11fd3160c"
       }
     },
     {

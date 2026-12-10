@@ -29,8 +29,16 @@ export const URL_DI_SERIE = "https://n8n-shdy.sliplane.app/webhook/mycity-compit
 export const SEGRETO_MINIMO = 24;
 /** Quanto si aspetta la conferma di n8n: la rotta ha 30 secondi in tutto, e la coda ne usa fino a 8. */
 export const ATTESA_INVIO_MS = 10_000;
-/** Il testo più lungo che si salva come risposta. */
-export const MAX_RISPOSTA = 20_000;
+/**
+ * Il testo più lungo che si salva come risposta. Era 20.000: il 9/12 alle 22:47 l'AD ha consegnato 41.826 caratteri
+ * (10 senior sulla prima pagina di Google) e ne sono arrivati 19.998, senza i punti 5 e 6 e senza gli avvisi.
+ * Le istruzioni della routine chiedono una risposta sotto i 12.000 caratteri col lavoro intero in una PR:
+ * questo tetto è la rete di sicurezza quando la routine sfora, non la misura normale.
+ * sorvegliante: ok soglia-allentata fino al 2027-01-09 — la risposta del 9/12 era di 41.826 caratteri e va salvata intera; la misura normale resta 12.000
+ */
+export const MAX_RISPOSTA = 50_000;
+/** Gli avvisi dell'AD stanno in fondo e il taglio li perdeva per primi: hanno uno spazio loro, fino a un quarto del tetto. */
+export const MAX_AVVISI = Math.floor(MAX_RISPOSTA / 4);
 
 export type Via = { via: "ad"; url: string; segreto: string } | { via: "coda"; motivo: string };
 
@@ -58,11 +66,12 @@ export type PerN8n = {
    */
   conversazione: string;
   ritorno: string;
-  fonte: "pannello";
+  /** «turno» = il compito l'ha scritto il turno dei senior partito da n8n, non Nicola a mano (lib/ufficio/turno). */
+  fonte: "pannello" | "turno";
 };
 
 /** Il corpo che parte verso n8n. `origine` è l'indirizzo del Pannello che ha ricevuto il compito. */
-export function corpoPerN8n(c: { id: string; chi: string; esperto: string; squadra: boolean; richiesta: string; conversazione?: string; origine: string }): PerN8n {
+export function corpoPerN8n(c: { id: string; chi: string; esperto: string; squadra: boolean; richiesta: string; conversazione?: string; origine: string; fonte?: PerN8n["fonte"] }): PerN8n {
   return {
     lavoro_id: c.id,
     chi: c.chi,
@@ -71,7 +80,7 @@ export function corpoPerN8n(c: { id: string; chi: string; esperto: string; squad
     compito: c.richiesta,
     conversazione: (c.conversazione || "").trim(),
     ritorno: new URL(PERCORSO_ESITO, c.origine).toString(),
-    fonte: "pannello",
+    fonte: c.fonte === "turno" ? "turno" : "pannello",
   };
 }
 
@@ -130,11 +139,30 @@ export function leggiEsito(corpo: unknown): EsitoLetto {
   if (!UUID.test(id)) return { ok: false, errore: "lavoro_id mancante o storto" };
   if (typeof b.ok !== "boolean") return { ok: false, errore: "manca «ok»: non so se l'AD l'ha fatto" };
   const avvisi = (Array.isArray(b.avvisi) ? b.avvisi : []).map(comeTesto).map((s) => s.trim()).filter(Boolean);
-  const coda = avvisi.length ? `\n\nAvvisi dell'AD:\n${avvisi.map((a) => `- ${a}`).join("\n")}` : "";
+  // Gli avvisi si tengono fuori dal taglio: prima si tagliava «risposta + avvisi» e gli avvisi, in fondo, sparivano
+  // per primi (9/12, 7 avvisi persi su 7). Ora la risposta si taglia nello spazio che gli avvisi lasciano.
+  const coda = bloccoAvvisi(avvisi);
   const risultato = comeTesto(b.risultato).trim();
-  if (b.ok && risultato) return { ok: true, id, stato: "fatto", risultato: taglia(risultato + coda) };
+  if (b.ok && risultato) return { ok: true, id, stato: "fatto", risultato: taglia(risultato, MAX_RISPOSTA - coda.length) + coda };
   const perche = comeTesto(b.errore).trim() || (b.ok ? "la risposta dell'AD è arrivata vuota" : "nessun motivo indicato");
-  return { ok: true, id, stato: "errore", risultato: taglia(`L'AD non ha consegnato il compito: ${perche}.${coda}`) };
+  return { ok: true, id, stato: "errore", risultato: taglia(`L'AD non ha consegnato il compito: ${perche}.`, MAX_RISPOSTA - coda.length) + coda };
+}
+
+/**
+ * Il blocco degli avvisi, entro MAX_AVVISI. Se non ci stanno tutti si tengono i primi e si dice quanti mancano:
+ * il collaudo del 10/12 ne ha mandati 20 da 900 caratteri e ne arrivavano 14, senza una riga che lo dicesse.
+ */
+function bloccoAvvisi(avvisi: string[]): string {
+  if (!avvisi.length) return "";
+  const testa = "\n\nAvvisi dell'AD:";
+  const righe = avvisi.map((a) => `\n- ${a}`);
+  const nota = (n: number) => `\n[altri ${n} avvisi tagliati: non ci stavano]`;
+  let fuori = 0;
+  while (fuori < righe.length && (testa + righe.slice(0, righe.length - fuori).join("") + (fuori ? nota(fuori) : "")).length > MAX_AVVISI) fuori++;
+  const tenute = righe.slice(0, righe.length - fuori);
+  // Un avviso solo, più lungo di tutto lo spazio: si taglia lui, non si perde.
+  if (!tenute.length) return spezzaSicuro(testa + righe[0], MAX_AVVISI - nota(righe.length - 1).length) + (righe.length > 1 ? nota(righe.length - 1) : "");
+  return testa + tenute.join("") + (fuori ? nota(fuori) : "");
 }
 
 /** Le righe che la casella «Lavori trovati» rilegge dalla risposta: la stessa forma che legge la caccia. */
@@ -147,22 +175,37 @@ export const RIGHE_RICOPIATE = "Righe per la casella «Lavori trovati», ricopia
  * spazio; una riga che c'era già prima del taglio non fa danno, perché la caccia tiene l'ultima per segno. Si ricopiano
  * anche le promesse scritte in una forma che il lettore non sa leggere (`eRigaDellaRete`): senza, il taglio le perdeva.
  */
-export function taglia(s: string): string {
-  if (s.length <= MAX_RISPOSTA) return s;
+export function taglia(s: string, max: number = MAX_RISPOSTA): string {
+  if (s.length <= max) return s;
   const righe = s.split("\n").filter((r) => RE_RIGA_CASELLA.test(r) || eRigaDellaRete(r)).map((r) => (r.length > 600 ? r.slice(0, 600) : r));
   const tenute: string[] = [];
-  let spazio = Math.floor(MAX_RISPOSTA / 4);
+  let spazio = Math.floor(max / 4);
   for (const r of righe.reverse()) {
     if (r.length + 1 > spazio) break;
     tenute.unshift(r);
     spazio -= r.length + 1;
   }
-  const coda = tenute.length ? `\n\n${RIGHE_RICOPIATE}\n${tenute.join("\n")}` : "";
-  // Il taglio non spezza un'emoji a metà: mezzo carattere diventa un punto di domanda sulla pagina.
-  let fine = MAX_RISPOSTA - 1 - coda.length;
+  // Il taglio si dice: il 9/12 mezza risposta è sparita e nella pagina non c'era un segno che mancasse qualcosa.
+  const avviso = `\n\n${notaTaglio(s.length, max)}`;
+  const coda = avviso + (tenute.length ? `\n\n${RIGHE_RICOPIATE}\n${tenute.join("\n")}` : "");
+  // Con un tetto piccolo la nota non ci sta: allora solo il testo tagliato, ma mai oltre il tetto.
+  if (coda.length >= max) return spezzaSicuro(s, max);
+  return spezzaSicuro(s, max - coda.length) + coda;
+}
+
+/** La riga che dice a Nicola che la risposta è stata tagliata, e di quanto. */
+export function notaTaglio(lunga: number, tenuti: number = MAX_RISPOSTA): string {
+  return `[Risposta tagliata: l'AD ha scritto ${lunga.toLocaleString("it-IT")} caratteri, qui ne restano al massimo ${tenuti.toLocaleString("it-IT")}. Il resto non è stato salvato: chiedi all'AD di mandarlo in una PR.]`;
+}
+
+/** Taglia a `max` caratteri (puntini compresi) senza spezzare un'emoji a metà: mezzo carattere diventa un punto di domanda sulla pagina. */
+function spezzaSicuro(s: string, max: number): string {
+  if (max <= 0) return "";
+  if (s.length <= max) return s;
+  let fine = Math.max(0, max - 1);
   const ultimo = s.charCodeAt(fine - 1);
   if (ultimo >= 0xd800 && ultimo <= 0xdbff) fine -= 1;
-  return s.slice(0, fine) + "…" + coda;
+  return s.slice(0, fine) + "…";
 }
 
 /** La nota che sta nella riga mentre l'AD lavora: la pagina la mostra sotto il compito. */

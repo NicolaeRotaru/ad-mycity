@@ -1221,7 +1221,7 @@ function main() {
     // la mutazione davvero.
     passi.push(esegui("prove a runtime mai rotte apposta (tetto)", "node", ["cervello/prove-runtime-senza-mutazione.mjs"]));
     // AR-807 ② — e quanta memoria viva sta OLTRE quello che il controllo dei testi peggiorati riesce
-    // a leggere. Quel controllo taglia a 200.000 caratteri e sul tagliato dice ⚪, che è la cosa
+    // a leggere. Quel controllo taglia a 200.000 caratteri (la coda a 500.000) e sul tagliato dice ⚪, che è la cosa
     // giusta; ma il ⚪ esce solo quando qualcuno tocca quel file, a lotto finito. Qui il punto cieco
     // è un numero letto a ogni lotto, con un tetto che scende e non risale.
     passi.push(esegui("memoria fuori dal campo visivo (tetto)", "node", ["cervello/campo-visivo-memoria.mjs"]));
