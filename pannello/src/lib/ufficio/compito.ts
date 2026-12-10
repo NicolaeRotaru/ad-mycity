@@ -12,8 +12,6 @@
  * risultato e lo riporta in parole semplici. È la stessa strada di ogni altro lavoro della coda.
  */
 
-import { allegatiDi } from "./allegati";
-
 /** Il segno all'inizio di ogni compito dato dall'ufficio: serve a ritrovarli nella coda. */
 export const MARCA = "[ufficio]";
 export const MIN_TESTO = 3;
@@ -115,16 +113,6 @@ export function preparaCompito(
   const i = pronto.richiesta.indexOf(SEPARA);
   if (i < 0) return { ...pronto, chat: null };
   return { ...pronto, chat, richiesta: `${pronto.richiesta.slice(0, i)}\n\n${RIGA_CHAT}${chat}${pronto.richiesta.slice(i)}` };
-}
-
-/**
- * Una riga in più nella testa della richiesta, prima di «Il compito:» (come la riga della chat). Serve agli allegati
- * (lib/ufficio/allegati): la coda tiene i loro nomi, l'AD li legge nel compito. Riga vuota: la richiesta resta com'era.
- */
-export function aggiungiInTesta(richiesta: string, riga: string): string {
-  const i = richiesta.indexOf(SEPARA);
-  if (!riga || i < 0) return richiesta;
-  return `${richiesta.slice(0, i)}\n\n${riga}${richiesta.slice(i)}`;
 }
 
 /** La chat scritta in una richiesta (solo prima del compito: il testo di Nicola non conta). */
@@ -255,10 +243,6 @@ export type CompitoUfficio = {
   chi: string;
   squadra: boolean;
   testo: string;
-  /** il messaggio di Nicola intero, con i suoi a capo (`testo` è schiacciato in una riga e tagliato a 280 lettere) */
-  testoIntero: string;
-  /** i nomi dei file che Nicola ha allegato al messaggio (il contenuto non sta nella coda) */
-  allegati: string[];
   /** l'inizio del risultato, quando c'è */
   esito: string | null;
   /** il risultato intero, con gli a capo (fino a TETTO_RISPOSTA, poi tagliato con l'avviso): dal 10/12 anche quando è corto */
@@ -311,8 +295,6 @@ export function leggiCompito(r: {
     chi: m[2],
     squadra: Boolean(m[1]),
     testo: corto(testo, 280),
-    testoIntero: testo.trim(),
-    allegati: allegatiDi(richiesta),
     esito,
     risposta,
     chat: chatDi(richiesta),

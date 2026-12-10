@@ -5,7 +5,6 @@
 import { chiSaFare, type Candidato, type ProfiloSenior } from "./abilita";
 import { chatDelCompito, chatDi, leggiCompito, type CompitoUfficio } from "./compito";
 import { corpoPerN8n, type PerN8n } from "./via-ad";
-import type { AllegatoInviato } from "./allegati";
 import { CACCIA, MARCA_COMPITO } from "./caccia";
 import { compitoTurno } from "./turno";
 
@@ -210,14 +209,12 @@ export function corpoDelCompito(c: {
    * colleghi). È materiale come la conversazione, quindi viaggia con lei, dopo la chat, e mai nel compito.
    */
   scrivania?: string;
-  /** le foto e i file allegati da Nicola, già controllati (lib/ufficio/allegati) */
-  allegati?: readonly AllegatoInviato[];
 }): PerN8n {
   // Chat e scrivania insieme stanno nei 24.000 byte del flusso 28: la scrivania fino a TETTO_SCRIVANIA_BYTE, la chat nel resto.
   const scrivania = tagliaByte((c.scrivania || "").trim(), TETTO_SCRIVANIA_BYTE);
   const spazioChat = Math.min(TETTO_RICORDO, TETTO_CONVERSAZIONE_BYTE - (scrivania ? byteDi(scrivania) + 2 : 0));
   const conversazione = [c.chat ? contestoChat(c.righe, c.chat, c.id, spazioChat) : "", scrivania].filter(Boolean).join("\n\n");
-  return corpoPerN8n({ id: c.id, chi: c.chi, esperto: c.esperto, squadra: c.squadra, richiesta: c.richiesta, conversazione, origine: c.origine, allegati: c.allegati });
+  return corpoPerN8n({ id: c.id, chi: c.chi, esperto: c.esperto, squadra: c.squadra, richiesta: c.richiesta, conversazione, origine: c.origine });
 }
 
 /**

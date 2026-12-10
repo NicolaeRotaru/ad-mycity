@@ -78,7 +78,7 @@ export default function RispostaChat({ testo }: { testo: string }) {
             <section
               key={i}
               className={punto ? "my-[8px] rounded-[10px] px-[13px] py-[10px] first:mt-0" : "mt-[13px] first:mt-0"}
-              style={punto ? { background: "rgba(233,160,132,0.06)", borderLeft: "2px solid #e9a084" } : undefined}
+              style={punto ? { background: "rgba(233,160,132,0.08)", borderLeft: "3px solid #e9a084" } : undefined}
             >
               <h3 className="m-0 mb-[5px] text-[1.02em] font-extrabold leading-[1.35] text-[#fff6ea]">{s.titolo}</h3>
               {s.corpo && <Testo>{s.corpo}</Testo>}

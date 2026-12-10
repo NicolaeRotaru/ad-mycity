@@ -104,9 +104,6 @@ test("i compiti dati si rileggono dalla coda: chi, testo, stato, esito; gli altr
     chi: "tech",
     squadra: false,
     testo: "Trova la causa del bug del carrello",
-    // Dal 10/12 la chat mostra il messaggio intero, coi suoi a capo, e i nomi dei file allegati (qui nessuno).
-    testoIntero: "Trova la causa del bug del carrello",
-    allegati: [],
     esito: "Trovata: il prezzo arrotondato. Dettagli…",
     // Dal 10/12 anche una risposta corta arriva intera, con i suoi a capo: la chat la formatta (collaudo del 10/12).
     risposta: "Trovata: il prezzo arrotondato.\n\nDettagli…",
@@ -120,8 +117,6 @@ test("i compiti dati si rileggono dalla coda: chi, testo, stato, esito; gli altr
   // testo ed esito lunghi si accorciano
   const lungo = leggiCompito({ ...riga, richiesta: p.richiesta.replace(/Trova la causa.*$/, "parola ".repeat(80)), risultato: "esito ".repeat(100) });
   assert.ok(lungo && lungo.testo.length <= 280 && lungo.testo.endsWith("…") && (lungo.esito ?? "").length <= 400);
-  // il messaggio intero no: è quello che la chat mostra nella bolla di Nicola
-  assert.equal(lungo?.testoIntero, "parola ".repeat(80).trim());
   // ma la risposta intera dell'AD resta leggibile, con gli a capo
   assert.equal(lungo?.risposta, "esito ".repeat(100).trim());
 

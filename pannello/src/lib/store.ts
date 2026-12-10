@@ -623,26 +623,6 @@ export async function leggiRigheCompitiUfficio(limit: number): Promise<Lavoro[] 
 }
 
 /**
- * Solo lo stato di pochi compiti dell'ufficio (Nicola, 10/12/2026: «abbia le migliori performance»). Mentre una
- * risposta è in arrivo la chat chiede ogni 15 secondi «è cambiato qualcosa?»: rileggere 120 compiti con le risposte
- * intere (circa 450 KB) per saperlo era troppo. Qui tornano id, stato e ora dell'ultima modifica, poche centinaia di
- * byte. `null` = la coda non si legge.
- */
-export async function leggiStatiCompitiUfficio(ids: readonly string[]): Promise<{ id: string; stato: string; updated_at: string }[] | null> {
-  if (!memoryConnected()) return null;
-  if (!ids.length) return [];
-  const params = new URLSearchParams({ select: "id,stato,updated_at", id: `in.(${ids.join(",")})`, richiesta: "like.[ufficio]*" });
-  try {
-    const res = await sbGet(`${URL}/rest/v1/lavori?${params}`, { headers: headers(), cache: "no-store" });
-    if (!res.ok) return null;
-    const j = await res.json();
-    return Array.isArray(j) ? (j as { id: string; stato: string; updated_at: string }[]) : null;
-  } catch {
-    return null;
-  }
-}
-
-/**
  * I compiti dell'ufficio dal giorno `dal` che portano una riga per la casella «Lavori trovati» (TROVATO, PRESO, CHIUSO)
  * o il segno di un lavoro affidato. Una promessa vale fino a 60 giorni, e il suo compito usciva dagli ultimi 120 letti
  * da leggiRigheCompitiUfficio (collaudo del 9/12). `ilike` non guarda le maiuscole, come la caccia: «Preso:» e «📌 PRESO»
