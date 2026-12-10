@@ -1,31 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 17:11",
+  "aggiornato": "2026-12-10 23:40",
   "scansioni": [
-    {
-      "quando": "2026-11-01 01:08",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 6,
-      "schede": [
-        "Gli ordini già fermati dal trigger della 063 restano con dispute_status OPEN: la 184 vale solo per i reclami nuovi",
-        "Il commento del webhook dice ancora che il reclamo scrive OPEN sulla colonna della banca",
-        "Gli ordini già bloccati dal vecchio trigger restano senza bonifico dopo la 184",
-        "Con la 184 un ordine con reclamo aperto resta fuori dalla pausa del carrello per un rimborso fatto dal cruscotto",
-        "Gli ordini gia' bloccati dal vecchio trigger con dispute_status OPEN restano senza bonifico",
-        "Gli ordini che hanno già dispute_status='OPEN' dal trigger vecchio restano senza bonifico anche a reclamo chiuso"
-      ],
-      "nota": "",
-      "file": {
-        "lib/stripe/webhook/giftcard.ts": "037a4effd227",
-        "lib/stripe/payout.ts": "c3f4194466b6",
-        "lib/stripe/webhook/dispute.ts": "5b2e5a5c8dfb",
-        "lib/stripe/webhook/rimborsi.ts": "9339a44510ba"
-      }
-    },
     {
       "quando": "2026-11-01 01:08",
       "casa": "marketplace",
@@ -7532,6 +7508,22 @@
       "nota": "",
       "file": {
         "cervello/colore-messaggi.mjs": "b70040326b33"
+      }
+    },
+    {
+      "quando": "2026-12-10 23:40",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/account-negozi.md": "6aacda0f03f6",
+        ".claude/agents/account-servizi.md": "58625af8e226",
+        ".claude/agents/prodotto-servizi.md": "cd407fb9545d"
       }
     }
   ]
