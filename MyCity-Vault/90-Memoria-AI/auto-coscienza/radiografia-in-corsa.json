@@ -5,27 +5,6 @@
     {
       "quando": "2026-10-31 17:35",
       "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "Il commento degli interruttori dice «due eccezioni» senza rotta, ma sono di più: inviti e punti, app installabile, posthog",
-        "«AI per i negozi» spenta ferma anche l'AI dei clienti (riassunto recensioni, risposte, ordine da foto)"
-      ],
-      "nota": "",
-      "file": {
-        "lib/ai/client.ts": "a38d09292cc1",
-        "lib/funzioni-al-lancio.ts": "4a4ee600c987",
-        "lib/ordini/fascia-leggibile.ts": "dc49f5428c39",
-        "lib/ordini/scadenza-accettazione.ts": "ace8aff8e8e3",
-        "lib/ordini/veloce-non-confermata.ts": "04520de11a24"
-      }
-    },
-    {
-      "quando": "2026-10-31 17:35",
-      "casa": "marketplace",
       "dimensione": "pagamenti-stripe",
       "repo": "marketplace",
       "modo": "ad",
@@ -7481,6 +7460,21 @@
       "file": {
         ".claude/skills/richieste-dei-negozi/SKILL.md": "670784661f68",
         ".claude/skills/schede-dalle-foto/SKILL.md": "f2be5e2361ce"
+      }
+    },
+    {
+      "quando": "2026-12-10 13:14",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "f2bf551e590f",
+        "pannello/src/lib/ufficio/chat.ts": "9b777c76d347"
       }
     },
     {
