@@ -1137,7 +1137,15 @@ export default function Ufficio() {
 
       <div className="flex flex-col gap-[13px]">
         <h3 className="m-0 text-[14px] font-bold">Da guardare</h3>
-        <CasellaLavoriTrovati lt={lt} nomeDi={nomeDi} esiste={(nome) => info.has(nome)} vaiA={vaiA} affida={affidaTrovato} rispondi={rispondiTrovato} />
+        <CasellaLavoriTrovati
+          lt={lt}
+          nomeDi={nomeDi}
+          esiste={(nome) => info.has(nome)}
+          chiE={(nome) => info.get(nome)?.descrizione}
+          vaiA={vaiA}
+          affida={affidaTrovato}
+          rispondi={rispondiTrovato}
+        />
         {frasi.length ? (
           frasi.slice(0, 5).map((f) => (
             <div key={f.titolo} className="flex gap-[13px]">

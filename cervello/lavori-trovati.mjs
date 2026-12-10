@@ -17,7 +17,7 @@
  *   node cervello/lavori-trovati.mjs --senior seo          # solo quelli di un senior (il suo rituale d'inizio)
  *   node cervello/lavori-trovati.mjs --tutti               # anche quelli fatti e chiusi
  *   node cervello/lavori-trovati.mjs --json
- *   node cervello/lavori-trovati.mjs trova <senior> "<titolo con un verbo>" --perche "<prova: numero e fonte>" [--colore verde|giallo|rosso]
+ *   node cervello/lavori-trovati.mjs trova <senior> "<titolo con un verbo>" --perche "<prova: numero e fonte>" [--cambia "<cosa guadagna MyCity se si fa>"] [--colore verde|giallo|rosso]
  *   node cervello/lavori-trovati.mjs chiudi <t-xxxxxx> "<fatto: …, oppure perché non va più fatto>" [--senior <chi chiude>] [--dal-compito]
  *   node cervello/lavori-trovati.mjs prendo <t-xxxxxx> --entro 2026-12-12|+3 [--motivo "<perché la data cambia>"] [--senior <chi>]
  *
@@ -118,7 +118,7 @@ export function opzioni(argv) {
       continue;
     }
     if (m[2] !== undefined) opz[m[1]] = m[2];
-    else if (["perche", "colore", "senior", "entro", "motivo"].includes(m[1]) && i + 1 < argv.length) opz[m[1]] = argv[++i];
+    else if (["perche", "cambia", "colore", "senior", "entro", "motivo"].includes(m[1]) && i + 1 < argv.length) opz[m[1]] = argv[++i];
     else opz[m[1]] = true;
   }
   return { opz, resto };
@@ -161,6 +161,7 @@ function stampa(r, { senior, tutti, c }) {
     for (const l of lista) {
       console.log(`  [${l.colore}] ${l.titolo}  — @${l.senior} · ${PAROLA_STATO[l.stato]} · ${l.id}`);
       if (l.perche) console.log(`        ${l.perche}`);
+      if (l.cambia) console.log(`        Cosa cambia: ${l.cambia}`);
       if (l.promessa) console.log(`        ${c.parolePromessa(l)}`);
       if (l.esito) console.log(`        esito: ${l.esito}`);
     }
@@ -181,6 +182,7 @@ async function main(argv) {
       senior,
       titolo: titolo.join(" "),
       perche: String(opz.perche ?? ""),
+      cambia: String(opz.cambia ?? ""),
       colore: String(opz.colore ?? "giallo"),
       quando: oraPiacenza(),
       roster,

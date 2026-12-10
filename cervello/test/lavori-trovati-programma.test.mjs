@@ -50,6 +50,17 @@ test("un lavoro preso in un compito si chiude da riga di comando solo dicendo ch
   assert.match(ok.fuori, /CHIUSO: @seo · t-abc123 · fatto, scheda completata/);
 });
 
+test("trova con --cambia: la riga porta «Cosa cambia», e l'elenco lo stampa a parte", () => {
+  const { file, lt } = registroDiProva();
+  const r = lt("trova", "seo", "Completa la scheda Google del forno", "--perche", "3 campi vuoti (catalogo, 9/12)", "--cambia", "chi cerca un forno aperto la domenica lo trova", "--colore", "verde");
+  assert.equal(r.codice, 0, r.errore);
+  assert.match(readFileSync(file, "utf8"), / — 3 campi vuoti \(catalogo, 9\/12\)\. Cosa cambia: chi cerca un forno aperto la domenica lo trova · t-[0-9a-f]{6}$/m);
+  const elenco = lt();
+  assert.equal(elenco.codice, 0, elenco.errore);
+  assert.match(elenco.fuori, /^ +3 campi vuoti \(catalogo, 9\/12\)$/m, "la prova si stampa senza «Cosa cambia» attaccato");
+  assert.match(elenco.fuori, /^ +Cosa cambia: chi cerca un forno aperto la domenica lo trova$/m);
+});
+
 test("trova, prendo, prendo senza motivo, prendo col motivo, chiudi: le regole sono quelle della casella", async () => {
   const { file, lt } = registroDiProva();
   const trovato = lt("trova", "seo", "Completa la scheda Google del forno", "--perche", "3 campi vuoti, visti il 9/12 nel catalogo", "--colore", "giallo");
