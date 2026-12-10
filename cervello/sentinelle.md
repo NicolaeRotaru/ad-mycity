@@ -5,6 +5,18 @@
 > gli ordini. Il lavoro della sentinella dei dati è pronto nel flusso 21 di n8n, «Sentinella dei dati»
 > (`N8N/flussi/21-sentinella-dati/`), con gli ordini fermi da più di 2 ore: resta spento finché Nicola
 > non firma la card #336. Fino ad allora queste soglie valgono come checklist da scorrere a mano.
+> *Aggiornamento 2026-12-10 18:15:* il flusso 21 gira in vero dalle 17:27 del 10/12 (richiesta #1319, unita da
+> Nicola). Manda solo avvisi su Telegram: da solo non sveglia nessun senior.
+
+> ⏰ **La sveglia dei senior (costruita il 2026-12-10, nasce spenta e in prova).** È il pezzo che fa
+> lavorare un senior quando scatta una riga di questa tabella, senza aspettare il giro. Il flusso 21 passa
+> i suoi segnali, e il flusso 28c bussa ogni 15 minuti, alla porta del Pannello `POST /api/ufficio/sveglia`.
+> La porta apre al massimo un compito nella coda dell'Ufficio, per al massimo 3 senior. Il compito va alla
+> routine dell'AD come ogni compito dell'Ufficio. I freni: 2 sveglie l'ora, 3 al giorno più 4 rosse
+> (massimo 7), silenzio dalle 22 alle 7 salvo il rosso. Chi si sveglia per quale riga lo scrive il
+> generatore `node cervello/sveglie-senior.mjs --scrivi`, che legge proprio la tabella qui sotto: se
+> cambi una riga, rilancialo (gira anche prima di ogni build del Pannello). Il contratto completo è in
+> `consegne/automazioni/2026-12-10-sveglia-dei-senior/SPEC.md`.
 
 > Le sentinelle fanno muovere i senior **da soli** (Carta, regola #2). Ogni senior controlla le sue:
 > quando un segnale supera la soglia, AGISCE nei 🟢 e ALLERTA sui 🟡/🔴.
@@ -68,6 +80,11 @@
 > istituzioni…) sta nel **radar**: `cervello/radar.json` — i 50 fattori con senior, peso e fonti live.
 > Si completano: alcuni fattori del radar, quando hanno una soglia (es. "cambio prezzo concorrente"),
 > sono già sentinelle qui sotto. Il giro (`giro.md`) controlla **prima le sentinelle, poi il radar**.
+
+> ✏️ **Se cambi questa tabella** (una riga, un reparto, un colore), lancia subito
+> `node cervello/sveglie-senior.mjs --scrivi` e committa anche `pannello/src/lib/ufficio/sveglie.json`:
+> la prova `cervello/test/sveglie-senior.test.mjs` resta rossa per tutti finché il registro non è rifatto.
+> Le colonne devono restare cinque, e dentro una cella non va il carattere `|`.
 
 | Segnale | Soglia | Reparto | Azione | Colore |
 |---|---|---|---|---|
