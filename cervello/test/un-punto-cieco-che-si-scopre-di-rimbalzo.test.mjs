@@ -168,8 +168,8 @@ test("SUL REPO VERO: il campo visivo è quello di chi taglia, non un numero risc
   // Due dichiarazioni dello stesso numero sono due numeri che si allontanano — è già successo in
   // questa casa, e sta scritto accanto a TETTO_TESTO. Questa riga muore se qualcuno lo ricopia.
   const sorgente = readFileSync(join(RADICE, "cervello/campo-visivo-memoria.mjs"), "utf8");
-  assert.match(sorgente, /import \{ TETTO_TESTO \} from "\.\/cancello-stop\.mjs"/, "il campo visivo si chiede, non si ridichiara");
-  assert.doesNotMatch(sorgente.replace(/^\/\/[^\n]*$/gm, ""), /200_000|200000/, "nessuna copia del numero nel codice");
+  assert.match(sorgente, /import \{ TETTO_TESTO, tettoDi \} from "\.\/cancello-stop\.mjs"/, "il campo visivo si chiede, non si ridichiara (anche quello della coda, dal 10/12)");
+  assert.doesNotMatch(sorgente.replace(/^\/\/[^\n]*$/gm, ""), /[25]00_000|[25]00000/, "nessuna copia dei numeri nel codice");
 });
 
 test("SUL REPO VERO: il cancello del lotto fa girare questo guardiano", () => {

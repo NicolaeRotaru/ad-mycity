@@ -23,6 +23,7 @@ import {
   testiIlleggibili,
   testoDaMisurare,
   TETTO_TESTO,
+  TETTO_CODA,
   messaggioIlleggibile,
   ultimoTestoAssistente,
   testiAssistente,
@@ -761,24 +762,24 @@ test("un file OLTRE IL TETTO identico alla copia pubblicata non è lavoro di que
 });
 
 test("oltre il tetto si confrontano due testi tagliati allo stesso modo, non uno tagliato e uno intero", () => {
-  const quasi = "x".repeat(TETTO_TESTO - 100); // la differenza sta DENTRO il tetto, la lunghezza lo supera
+  const quasi = "x".repeat(TETTO_CODA - 100); // la differenza sta DENTRO il tetto, la lunghezza lo supera
   const t = testoDaMisurare("MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md", {
     ora: () => `${quasi}\n\nUna riga mia, corta e chiara.${"y".repeat(5000)}`,
     pubblicato: () => `${quasi}\n\nUna riga di un altro, corta.${"y".repeat(5000)}`,
     prima: () => `${quasi}\n\nCom'era prima di tutto questo.${"y".repeat(5000)}`,
   });
   assert.ok(t, "i due testi differiscono dentro il tetto, quindi il file va misurato");
-  assert.equal(t.contenuto.length, TETTO_TESTO, "il testo di adesso arriva al tetto");
-  assert.equal(t.contenutoSuMain.length, TETTO_TESTO, "e anche quello pubblicato: stesso metro");
-  assert.equal(t.contenutoPrima.length, TETTO_TESTO, "e anche quello di partenza");
+  assert.equal(t.contenuto.length, TETTO_CODA, "il testo di adesso arriva al tetto");
+  assert.equal(t.contenutoSuMain.length, TETTO_CODA, "e anche quello pubblicato: stesso metro");
+  assert.equal(t.contenutoPrima.length, TETTO_CODA, "e anche quello di partenza");
   assert.equal(t.troncato, true, "e il taglio si dichiara: di quel testo una parte non l'ho guardata");
 });
 
 test("una differenza che vive OLTRE il tetto non la vedo, e non fingo il contrario", () => {
-  // Il prezzo del tetto, scritto qui perché non torni a sorpresa: quello che sta dopo i 200.000
-  // caratteri non lo guardo. Prima il prezzo era peggiore e nascosto — quella stessa differenza
+  // Il prezzo del tetto, scritto qui perché non torni a sorpresa: quello che sta dopo il campo
+  // (500.000 caratteri per la coda, dal 10/12) non lo guardo. Prima il prezzo era peggiore e nascosto — quella stessa differenza
   // usciva come «+1 punto difficile» su un file identico, e nessuno poteva farla sparire.
-  const base = "x".repeat(TETTO_TESTO);
+  const base = "x".repeat(TETTO_CODA);
   const t = testoDaMisurare("MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md", {
     ora: () => `${base}\n\nuna riga che sta tutta oltre il tetto`,
     pubblicato: () => base,

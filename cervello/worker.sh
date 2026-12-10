@@ -819,6 +819,13 @@ contesto_macchina_chat() {
     | sed 's/^### //' \
     | cut -c1-120 \
     || true)"
+  # Al massimo 80 titoli: dal 10/12 la coda può arrivare a 500.000 caratteri, e tutti i titoli
+  # insieme (~27.000 byte) mangerebbero il contesto del lavoro. Il resto si dice con un numero.
+  _aa_n="$(printf '%s\n' "$azioni_aperte" | grep -c . || true)"
+  if [ "${_aa_n:-0}" -gt 80 ]; then
+    azioni_aperte="$(printf '%s\n' "$azioni_aperte" | head -80)
+…e altre $((_aa_n - 80)) azioni in attesa (le trovi in AZIONI-IN-ATTESA.md)"
+  fi
   # Il numero per una card NUOVA, contando anche l'archivio (collaudo del 25/10). La maggior parte
   # delle card la scrive l'AD a mano, e dall'elenco qui sopra la più alta può essere più bassa di una
   # card già archiviata: archiviata la #211, la coda finiva a #210 e «il più alto + 1» era un doppione.

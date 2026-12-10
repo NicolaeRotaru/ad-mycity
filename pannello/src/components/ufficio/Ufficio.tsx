@@ -29,6 +29,7 @@ import { osservazioni, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
 import { chiSaFare, type ProfiloSenior } from "@/lib/ufficio/abilita";
 import { CHAT_LUNGA, chiSeNeOccupa, elencoChat } from "@/lib/ufficio/chat";
 import { chatDelCompito, compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, rispostaOltreEsito, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
+import { siPuoFermare } from "@/lib/ufficio/ferma";
 import { postiVeri } from "@/lib/ufficio/posti-veri";
 import { datiPianta, profiliDa, type Lettera, type StanzaSquadra } from "@/lib/ufficio/dal-vivo";
 import Pianta, { type OpzioniPianta, type PiantaHandle } from "./Pianta";
@@ -67,7 +68,7 @@ const STATO_COMPITO: Record<string, { parola: string; colore: string }> = {
   in_corso: { parola: "Ci sta lavorando", colore: "#3cc0b0" },
   fatto: { parola: "Fatto", colore: "#6cc17a" },
   errore: { parola: "Errore", colore: "#ef6b7d" },
-  annullato: { parola: "Annullato", colore: "#9a9aa6" },
+  annullato: { parola: "Fermato", colore: "#9a9aa6" },
 };
 const nomeDi = (n: string) => (n === "AD" ? "AD" : n === "nicola" ? "Nicola" : n);
 const LETTERE: Lettera[] = ["L", "A", "C", "E", "S", "D", "M"];
@@ -540,15 +541,46 @@ export default function Ufficio() {
     }
   };
 
-  const annullaCompito = async (id: string) => {
+  // Fermare un messaggio già mandato (Nicola, 10/12/2026): la riga passa ad «annullato» e la risposta che arriva dopo
+  // non compare. Le regole sono in @/lib/ufficio/ferma. Torna `errore` se non si è fermato; `testo` è il messaggio
+  // intero, a capo compresi, quando si è fermato adesso (vuoto se era già fermo).
+  const [fermando, setFermando] = useState<Record<string, true>>({});
+  const fermaCompito = async (id: string): Promise<{ errore: string | null; testo: string }> => {
+    setFermando((f) => ({ ...f, [id]: true }));
     try {
-      const r = await fetch("/api/lavori/annulla", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
+      const r = await fetch("/api/ufficio/compito/ferma", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
       const j = await r.json().catch(() => null);
-      if (!r.ok || !j?.ok) window.alert(j?.error || "Non sono riuscito ad annullarlo.");
+      if (r.ok && j?.ok) return { errore: null, testo: typeof j.testo === "string" ? j.testo : "" };
+      return { errore: r.status === 401 ? "Il login è scaduto: ricarica la pagina e rimetti la password." : j?.error || `Il Pannello ha risposto ${r.status}: il messaggio NON è fermato.`, testo: "" };
+    } catch {
+      return { errore: "Non ho raggiunto il Pannello: non so se si è fermato. Ricarica la pagina e guarda.", testo: "" };
     } finally {
+      setFermando((f) => {
+        const resto = { ...f };
+        delete resto[id];
+        return resto;
+      });
       caricaCompiti();
+      carica();
     }
   };
+  const tastoFerma = (c: CompitoUfficio, dopo: (esito: { errore: string | null; testo: string }) => void) =>
+    siPuoFermare(c.stato) && (
+      <button
+        type="button"
+        disabled={Boolean(fermando[c.id])}
+        aria-label={`Ferma il messaggio «${c.testo.slice(0, 60)}»`}
+        title="Ferma questo messaggio: la risposta non arriverà qui"
+        onClick={async () => {
+          if (fermando[c.id]) return;
+          dopo(await fermaCompito(c.id));
+        }}
+        className="ml-auto inline-flex items-center gap-[5px] rounded-[8px] border border-[rgba(255,236,214,0.18)] bg-transparent px-[8px] py-[2px] text-[12px] font-semibold text-[#e6dccf] disabled:opacity-50 uf-g"
+      >
+        <span aria-hidden className="inline-block h-[8px] w-[8px] rounded-[2px] bg-current" />
+        {fermando[c.id] ? "Lo fermo…" : "Ferma"}
+      </button>
+    );
 
   const worker = dati?.worker;
   const viaAD = dati?.compiti_via === "ad";
@@ -706,11 +738,7 @@ export default function Ufficio() {
                       {c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)}
                     </button>
                   )}
-                  {c.stato === "in_attesa" && (
-                    <button type="button" onClick={() => annullaCompito(c.id)} className="ml-auto border-0 bg-transparent p-0 text-[#b5a998] underline">
-                      Annulla
-                    </button>
-                  )}
+                  {tastoFerma(c, ({ errore }) => errore && window.alert(errore))}
                 </div>
                 <div className="line-clamp-2 break-words text-[#e6dccf]">{c.testo}</div>
                 {rispostaOltreEsito(c) ? (
@@ -730,6 +758,8 @@ export default function Ufficio() {
 
   // ── la chat «Chiedi alla squadra» (più conversazioni, archivio, ultimi scambi) ────────────────
   const [chat, setChat] = useState("");
+  const chatOra = useRef(chat);
+  chatOra.current = chat;
   const [sceltoChat, setSceltoChat] = useState<string | null>(null);
   const [invioChat, setInvioChat] = useState<{ stato: "fermo" | "invio" | "ok" | "errore"; messaggio?: string }>({ stato: "fermo" });
   const [chatAttiva, setChatAttiva] = useState<string | null>(null);
@@ -991,29 +1021,6 @@ export default function Ufficio() {
   const totB = B.reduce((a, b) => a + b, 0);
   const iMax = B.indexOf(Math.max(...B, 0));
   const zoomSquadra = zoom && zoom[1] === "s" ? String(zoom[0]) : null;
-  const legenda = (
-    <>
-      {(["S", "L", "A", "D"] as Lettera[]).map((k) => (
-        <span key={k} className="inline-flex items-center gap-[5px]">
-          {k === "L" ? (
-            // La stessa goccia che chi lavora porta sopra la testa nella pianta (Nicola, 9/12/2026).
-            <svg aria-hidden width="8" height="13" viewBox="-9 -22 18 23">
-              <path d="M0 0C-3-3-8-8-8-13A8 8 0 0 1 8-13C8-8 3-3 0 0Z" fill={COL.L} stroke="#fff" strokeWidth="1.5" />
-              <circle cx="0" cy="-13" r="3" fill="#fff" />
-            </svg>
-          ) : (
-            <span aria-hidden className="h-[6px] w-[10px] rounded-full" style={{ background: COL[k] }} />
-          )}
-          {k === "D" ? "Dorme: scrivania vuota" : NOME_ST[k]}
-        </span>
-      ))}
-      <span className="inline-flex items-center gap-[5px]">
-        <span aria-hidden className="h-[10px] w-[10px] rounded-[3px] border border-dashed border-[#b5a998]" />
-        Mai usato: scrivania imballata
-      </span>
-      <span className="inline-flex items-center gap-[5px] text-[#9d9282]">Cabine: da collegare</span>
-    </>
-  );
 
   // ── sul telefono: la striscia degli uffici sopra la pianta e «Chi c'è» sotto ──────────────────
   // L'ordine è quello della pianta, riga per riga da sinistra a destra: in alto i servizi, poi le squadre.
@@ -1287,6 +1294,17 @@ export default function Ufficio() {
                         <span className="font-bold">{c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)}</span>
                         <span style={{ color: st.colore }}>· {st.parola}</span>
                         <span className="text-[#9d9282]">{quando(c.creato)}</span>
+                        {tastoFerma(c, ({ errore, testo }) => {
+                          if (errore) return setInvioChat({ stato: "errore", messaggio: errore });
+                          // Il testo fermato torna nella casella, se è vuota: di solito si ferma per correggerlo e rimandarlo.
+                          // La casella si guarda com'è ADESSO (chatOra), non com'era quando il tasto è stato disegnato.
+                          const torna = Boolean(testo) && !chatOra.current.trim();
+                          if (torna) setChat((v) => (v.trim() ? v : testo));
+                          setInvioChat({
+                            stato: "ok",
+                            messaggio: `Fermato: la risposta di ${c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)} non arriverà qui.${torna ? " Il testo è tornato nella casella: correggilo e rimandalo." : ""}`,
+                          });
+                        })}
                       </div>
                       <div className="text-[#e6dccf]">
                         <RispostaChat testo={c.risposta || c.esito || "Ci sta lavorando…"} />
@@ -1570,14 +1588,8 @@ export default function Ufficio() {
                 Prova · niente di vero
               </div>
             )}
-            {/* Sul telefono la legenda copriva il fondo della pianta: lì sta sotto, fuori dal disegno. Sul computer, con
-                una voce scelta («Vedi solo: …»), la legenda si toglie: copriva proprio l'ultima fila di uffici, e chi era
-                di quella voce lì sotto non si vedeva (Nicola, 9/12/2026). La voce scelta la dice già il tasto in alto. */}
-            {!filtro && (
-              <div className="absolute bottom-[13px] left-[13px] flex flex-wrap gap-[10px] rounded-[12px] px-[13px] py-[8px] text-[12px] text-[#d9cfc2] max-[899px]:hidden" style={{ background: "rgba(30,25,21,0.8)", border: "1px solid rgba(255,236,214,0.08)" }}>
-                {legenda}
-              </div>
-            )}
+            {/* La legenda («Sveglio, Al lavoro, Aspetta te…») è stata tolta dalla pianta, sul computer e sul telefono:
+                Nicola, 10/12/2026. I colori li spiega già «Il punto» nella colonna accanto. */}
             {suggerimento && sede && !zoom && (
               <div role="note" className="pointer-events-none absolute bottom-[13px] left-1/2 w-max max-w-[calc(100%-26px)] -translate-x-1/2 rounded-[12px] px-[13px] py-[8px] text-center text-[13px] font-semibold leading-[1.45] text-[#1a1410] min-[900px]:hidden" style={{ background: "#f3ebe0", boxShadow: "0 8px 21px rgba(0,0,0,0.35)" }}>
                 {copre ? "Trascina di lato · due dita per ingrandire · tocca un ufficio" : "Due dita per ingrandire · tocca un ufficio"}
@@ -1618,11 +1630,6 @@ export default function Ufficio() {
                   );
                 })}
               </div>
-            </div>
-          )}
-          {sede && (
-            <div className="flex flex-wrap gap-x-[13px] gap-y-[5px] px-[3px] text-[12px] text-[#d9cfc2] min-[900px]:hidden">
-              {legenda}
             </div>
           )}
           <div className="uf-dock flex flex-none items-center gap-[8px] rounded-[21px] px-[13px] py-[10px]" style={{ background: "rgba(34,28,24,0.82)", border: "1px solid rgba(255,236,214,0.07)" }}>
