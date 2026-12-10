@@ -5,6 +5,8 @@
 import { chiSaFare, type Candidato, type ProfiloSenior } from "./abilita";
 import { chatDelCompito, chatDi, leggiCompito, type CompitoUfficio } from "./compito";
 import { corpoPerN8n, type PerN8n } from "./via-ad";
+import { CACCIA, MARCA_COMPITO } from "./caccia";
+import { compitoTurno } from "./turno";
 
 export type SceltaChat = { nome: string; perche: string; altri: Candidato[] };
 
@@ -215,9 +217,70 @@ export function corpoDelCompito(c: {
   return corpoPerN8n({ id: c.id, chi: c.chi, esperto: c.esperto, squadra: c.squadra, richiesta: c.richiesta, conversazione, origine: c.origine });
 }
 
-export type ChatUfficio = { id: string; titolo: string; ultima: string; messaggi: number };
+/**
+ * Che chat è (Nicola, 10/12/2026, con due foto dell'elenco: 42 voci uguali «Caccia al lavoro: guarda il tuo campo e
+ * trova d…» e tante «(lavoro trovato t-592b39) Nicola risponde a un …», dove il nome del senior e il lavoro restavano
+ * fuori dal taglio). «tua» è una chat scritta da Nicola. «lavoro» è un lavoro trovato, affidato col tasto «Affidalo» o
+ * ripreso col tasto «Rispondi»: conta QUALE lavoro. «caccia» è la caccia al lavoro di un senior, o il turno dei senior:
+ * il testo è sempre lo stesso, conta solo CHI caccia.
+ */
+export type GenereChat = "tua" | "lavoro" | "caccia";
 
-/** Le chat che hanno almeno un messaggio, la più recente per prima. Il titolo è il primo messaggio. Anche un compito
+export type ChatUfficio = {
+  id: string;
+  titolo: string;
+  ultima: string;
+  messaggi: number;
+  genere: GenereChat;
+  /** a chi è andato il primo messaggio: il nome del senior, «AD», o il titolo della stanza */
+  chi: string;
+  squadra: boolean;
+  /** l'ultimo messaggio è finito in errore: la risposta non è arrivata (per esempio il tetto delle corse in un'ora) */
+  senzaRisposta: boolean;
+};
+
+const TITOLO_CHAT = 60;
+export const TITOLO_TURNO = "Turno dei senior";
+const schiaccia = (s: string) => s.replace(/\s+/g, " ").trim();
+/**
+ * L'inizio fisso del compito della caccia: 120 lettere, non le 17 di «Caccia al lavoro:», così un messaggio scritto a
+ * mano che comincia con quelle parole resta una chat di Nicola (collaudo del 10/12). Il taglio a 280 non lo tocca.
+ */
+const INIZIO_CACCIA = schiaccia(CACCIA).slice(0, 120);
+/** «Il turno dei senior:», l'inizio del compito che n8n manda a orario (`compitoTurno`). */
+const INIZIO_TURNO = (() => {
+  const t = schiaccia(compitoTurno(1, []));
+  return t.slice(0, t.indexOf(":") + 1);
+})();
+/** Il segno che `compitoPer` («Affidalo») e `rispostaPer` («Rispondi») mettono in testa, poi la riga del lavoro. */
+const RE_LAVORO = new RegExp(`^\\(${MARCA_COMPITO.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} t-[0-9a-f]{6}\\) .*?\\bIl lavoro:\\s*(.*)$`, "u");
+/** Dove finisce il titolo del lavoro: le righe che `compitoPer` e `rispostaPer` scrivono dopo. */
+const FINE_LAVORO = /\.?\s+(?:(?:Il motivo che avevi scritto|Cosa cambiava, secondo te|La risposta di Nicola|Perché|Cosa cambia se lo fai|Colore):|Fallo come dice il tuo mansionario)/u;
+
+/** Taglia a `n` lettere vere (un'emoji non si spezza) e alla fine di una parola, se ce n'è una nell'ultimo terzo. */
+function tagliaTitolo(s: string, n: number): string {
+  const l = Array.from(s);
+  if (l.length <= n) return s;
+  const t = l.slice(0, n - 1).join("");
+  const spazio = t.lastIndexOf(" ");
+  return (spazio >= Math.floor(t.length * 0.66) ? t.slice(0, spazio) : t).replace(/[\s,.;:—-]+$/u, "") + "…";
+}
+
+/** Il genere e il titolo di una chat, dal testo del suo primo messaggio. Funzione pura. */
+export function titoloChat(testo: string): { genere: GenereChat; titolo: string } {
+  const t = schiaccia(testo);
+  if (t.startsWith(INIZIO_CACCIA)) return { genere: "caccia", titolo: "Caccia al lavoro" };
+  if (t.startsWith(INIZIO_TURNO)) return { genere: "caccia", titolo: TITOLO_TURNO };
+  const m = RE_LAVORO.exec(t);
+  if (m) {
+    const f = FINE_LAVORO.exec(m[1]);
+    const lavoro = (f ? m[1].slice(0, f.index) : m[1]).replace(/\.+$/, "").trim();
+    return { genere: "lavoro", titolo: tagliaTitolo(lavoro, TITOLO_CHAT) || "Un lavoro trovato" };
+  }
+  return { genere: "tua", titolo: tagliaTitolo(t, TITOLO_CHAT) || "Chat" };
+}
+
+/** Le chat che hanno almeno un messaggio, la più recente per prima. Il titolo viene dal primo messaggio. Anche un compito
  * dato dalla scheda di un senior o di una stanza è una chat: la sua (`chatDelCompito`). */
 export function elencoChat(compiti: readonly CompitoUfficio[]): ChatUfficio[] {
   const per = new Map<string, CompitoUfficio[]>();
@@ -228,9 +291,41 @@ export function elencoChat(compiti: readonly CompitoUfficio[]): ChatUfficio[] {
   return [...per.entries()]
     .map(([id, l]) => {
       const ordinati = [...l].sort((a, b) => a.creato.localeCompare(b.creato));
-      const primo = ordinati[0].testo.replace(/\s+/g, " ").trim();
-      return { id, titolo: taglia(primo, 48) || "Chat", ultima: ordinati[ordinati.length - 1].creato, messaggi: l.length };
+      const primo = ordinati[0];
+      const ultimo = ordinati[ordinati.length - 1];
+      return {
+        id,
+        ...titoloChat(primo.testo),
+        ultima: ultimo.creato,
+        messaggi: l.length,
+        chi: primo.chi,
+        squadra: primo.squadra,
+        senzaRisposta: ultimo.stato === "errore",
+      };
     })
     .sort((a, b) => b.ultima.localeCompare(a.ultima));
 }
 
+/** I nomi dei gruppi dell'elenco delle chat. Il tipo li pretende tutti: un genere nuovo senza gruppo non compila. */
+const NOMI_GRUPPI: Record<GenereChat, string> = {
+  tua: "Le tue chat",
+  lavoro: "Lavori trovati",
+  caccia: "Cacce al lavoro",
+};
+/** I gruppi, in quest'ordine: prima le chat scritte da Nicola. */
+export const GRUPPI_CHAT: readonly { genere: GenereChat; nome: string }[] = (Object.keys(NOMI_GRUPPI) as GenereChat[]).map((genere) => ({
+  genere,
+  nome: NOMI_GRUPPI[genere],
+}));
+
+/**
+ * La riga di una chat nell'elenco. `quando` scrive la data (quella della pagina: «10 dic · 12:35»), `nome` il nome del
+ * senior. Per una caccia conta chi caccia, per un lavoro trovato il senior e il lavoro, per una chat tua il primo
+ * messaggio. «senza risposta» sta davanti: sul telefono il riquadro chiuso mostra solo l'inizio della riga.
+ */
+export function etichettaChat(c: ChatUfficio, quando: (iso: string) => string, nome: (chi: string) => string = (x) => x): string {
+  const chi = c.squadra ? `squadra ${c.chi}` : nome(c.chi);
+  const testa = c.genere === "caccia" ? (c.titolo === TITOLO_TURNO ? TITOLO_TURNO : chi) : c.genere === "lavoro" ? `${chi}: ${c.titolo}` : c.titolo;
+  const scambi = c.messaggi > 1 ? `, ${c.messaggi} messaggi` : "";
+  return `${c.senzaRisposta ? "(senza risposta) " : ""}${testa} — ${quando(c.ultima)}${scambi}`;
+}

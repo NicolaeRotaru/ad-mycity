@@ -27,7 +27,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { costruisciSede, PHI, type Sede, type SquadraIn } from "@/lib/ufficio/sede";
 import { osservazioni, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
 import { chiSaFare, type ProfiloSenior } from "@/lib/ufficio/abilita";
-import { CHAT_LUNGA, chiSeNeOccupa, elencoChat } from "@/lib/ufficio/chat";
+import { CHAT_LUNGA, chiSeNeOccupa, elencoChat, etichettaChat, GRUPPI_CHAT } from "@/lib/ufficio/chat";
 import { chatDelCompito, compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, rispostaOltreEsito, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
 import { siPuoFermare } from "@/lib/ufficio/ferma";
 import { postiVeri } from "@/lib/ufficio/posti-veri";
@@ -1242,7 +1242,9 @@ export default function Ufficio() {
 
   const chatVista = (() => {
     const tutte = elencoChat(compiti ?? []);
-    const visibili = tutte.filter((c) => vediArchiviate || !archiviate.includes(c.id));
+    // La chat aperta resta nell'elenco anche se è archiviata e le archiviate sono nascoste: senza la sua riga il menu
+    // diceva «Nuova chat» sopra i messaggi di un'altra chat (collaudo del 10/12/2026).
+    const visibili = tutte.filter((c) => vediArchiviate || !archiviate.includes(c.id) || c.id === chatAttiva);
     const quante = tutte.filter((c) => archiviate.includes(c.id)).length;
     const messaggi = compiti && chatAttiva ? compiti.filter((c) => chatDelCompito(c) === chatAttiva) : [];
     return (
@@ -1266,12 +1268,21 @@ export default function Ufficio() {
           <select aria-label="Le tue chat" value={chatAttiva ?? ""} onChange={(ev) => apriChat(ev.target.value || null)} className="uf-campo min-w-0 max-w-full flex-1 !py-[8px]">
             <option value="">Nuova chat</option>
             {chatAttiva && !tutte.some((c) => c.id === chatAttiva) && <option value={chatAttiva}>Chat appena aperta</option>}
-            {visibili.map((c) => (
-              <option key={c.id} value={c.id}>
-                {archiviate.includes(c.id) ? "(archiviata) " : ""}
-                {c.titolo} · {c.messaggi}
-              </option>
-            ))}
+            {/* Tre gruppi (Nicola, 10/12/2026): le sue chat in alto, e le cacce al lavoro col nome di chi caccia, non 42 righe uguali. */}
+            {GRUPPI_CHAT.map((g) => {
+              const delGruppo = visibili.filter((c) => c.genere === g.genere);
+              if (!delGruppo.length) return null;
+              return (
+                <optgroup key={g.genere} label={`${g.nome} (${delGruppo.length})`}>
+                  {delGruppo.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {archiviate.includes(c.id) ? "(archiviata) " : ""}
+                      {etichettaChat(c, quando, nomeDi)}
+                    </option>
+                  ))}
+                </optgroup>
+              );
+            })}
           </select>
           <button type="button" onClick={() => apriChat(null)} className="uf-tasto uf-g">
             Nuova chat
