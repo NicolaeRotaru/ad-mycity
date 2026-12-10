@@ -41,7 +41,7 @@ I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare ades
 Cosa cambia: un ordine di Pane Quotidiano fermo da due ore sveglia operations, che prepara la telefonata al negozio senza aspettare il turno del lunedì.
 Se va bene: dopo una settimana di prova guardiamo chi avrebbe svegliato e perché, e decidiamo se passare al vero e se allargare il gruppo oltre i 5.
 
-Dettagli: le due richieste del ramo `claude/happy-mccarthy-1pc0ak`, in ad-mycity e in N8N. L'ordine conta. Primo, il flusso 28 ricaricato da main, perché conosca la fonte «sveglia». Secondo, il Pannello con la porta nuova. Terzo, il 28c caricato spento e in prova, poi acceso. Quarto, il 21 ricaricato con `--manda`: tiene la MODALITA vera del flusso vivo, e la SVEGLIA resta spenta. Dopo la prova: `MODALITA=vero` nel 28c, e se vuoi `SVEGLIA=accesa` nel 21. Contratto: `consegne/automazioni/2026-12-10-sveglia-dei-senior/SPEC.md`; collaudi: `consegne/audit/2026-12-10-collaudo-sveglia/`.
+Dettagli: le due richieste del ramo `claude/happy-mccarthy-1pc0ak`, NicolaeRotaru/ad-mycity#1323 e NicolaeRotaru/N8N#62. L'ordine conta. Primo, il flusso 28 ricaricato da main, perché conosca la fonte «sveglia». Secondo, il Pannello con la porta nuova. Terzo, il 28c caricato spento e in prova, poi acceso. Quarto, il 21 ricaricato con `--manda`: tiene la MODALITA vera del flusso vivo, e la SVEGLIA resta spenta. Dopo la prova: `MODALITA=vero` nel 28c, e se vuoi `SVEGLIA=accesa` nel 21. Contratto: `consegne/automazioni/2026-12-10-sveglia-dei-senior/SPEC.md`; collaudi: `consegne/audit/2026-12-10-collaudo-sveglia/`.
 
 ---
 
