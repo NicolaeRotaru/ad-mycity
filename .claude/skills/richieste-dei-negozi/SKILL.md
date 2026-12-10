@@ -95,8 +95,8 @@ schede dalle foto.
      non conosce («il top di Piacenza») e, nel dubbio, togli la parola.
    - **Cosa ferma e cosa no** (con i controlli del 10/12, da quando Nicola li unisce al sito). Una parola scritta da te ferma sempre. Una scritta dal negozio ferma
      solo se alla fine il prodotto è in vendita. Nella descrizione del negozio non ferma mai: «Bar Tabacchi» è il
-     suo nome. Se metti in vendita un prodotto, il sito guarda anche categoria e allergeni. Un alimento in una
-     categoria che non è di cibo ferma il lavoro. Lo ferma anche un allergene evidente che manca fra quelli
+     suo nome. Se metti in vendita un prodotto o gli cambi categoria, un alimento in una categoria che non è di
+     cibo ferma il lavoro. Se lo metti in vendita, lo ferma anche un allergene evidente che manca fra quelli
      dichiarati. Una bozza con zero pezzi non si mette in vendita: manda anche `stock`.
    - Il prezzo si sposta al massimo del 30% dal prezzo di adesso. Per un cambio più grande non mettere il prezzo:
      scrivi nel messaggio che lo cambia lui dal pannello, in un minuto.

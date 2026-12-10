@@ -45,14 +45,19 @@ preme «Approva». Ferma la scheda se dentro c'è una di queste cinque cose:
 - un **numero** che sembra un errore: prezzo sotto 10 centesimi o sopra 10.000 euro, più di 10.000 pezzi.
 
 Con i cinque controlli nuovi del 10/12 il controllo guarda anche il prodotto dentro il suo negozio. Valgono da
-quando Nicola unisce al sito la loro richiesta di unione. Alla porta ti ferma una cosa in più: un
-**alimento in una categoria che non è di cibo**. Per esempio «Biscotti al burro» in «Casa»: lì allergeni e
-ingredienti non verrebbero chiesti. Scegli la categoria di cibo giusta e rimanda.
+quando Nicola unisce al sito la loro richiesta di unione. Alla porta non ti fermano: li guarda il sito al «sì» di
+Nicola. Se ne trova uno, la scheda entra lo stesso, il prodotto resta bozza e l'avviso dice al negozio cosa
+guardare. Sono quattro:
 
-Altre tre cose non ti fermano: le guarda il sito al «sì» di Nicola, e le chiede al negozio. La prima è un
-allergene che di solito c'è e che il negozio non ha scritto, come il kefir senza il latte. La seconda è un prezzo
-molto lontano dai prodotti simili del negozio. La terza è un altro prodotto del negozio con lo stesso nome. Se ne
-vedi una, scrivila nella `nota` per Nicola.
+1. un **alimento in una categoria che non è di cibo**, come «Biscotti al burro» in «Casa»: lì allergeni e
+   ingredienti non verrebbero chiesti. Questo dipende da te: scegli la categoria di cibo giusta;
+2. un **allergene che di solito c'è** e che il negozio non ha scritto, come il kefir senza il latte;
+3. un **prezzo dieci volte lontano** da almeno tre prodotti simili del negozio. Simili vuol dire stessa categoria,
+   stessa unità e stessa prima parola nel nome: tre «Tagliere…» a 45 euro e il tuo a 3,50;
+4. un **altro prodotto del negozio con lo stesso nome**, fra quelli che i clienti vedono o hanno visto (in
+   vendita, esaurito, venduto, in attesa). Le bozze non contano.
+
+Se ne vedi uno, scrivilo nella `nota` per Nicola.
 
 Una parola che il negozio ha scritto lui (nel nome che ha mandato o nella scheda che c'era già) non è colpa tua e
 non ferma la proposta: la decide Nicola. Il controllo cerca parole, e una parola si può sempre scrivere in un modo
