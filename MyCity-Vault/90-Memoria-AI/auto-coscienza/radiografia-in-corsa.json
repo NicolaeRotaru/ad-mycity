@@ -1,68 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 13:14",
+  "aggiornato": "2026-12-10 17:11",
   "scansioni": [
-    {
-      "quando": "2026-10-31 15:08",
-      "casa": "marketplace",
-      "dimensione": "rls-database",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "migrations/171_i_documenti_d_identita_scadono.sql": "eea152fe9458",
-        "migrations/183_il_registro_non_copia_i_nomi_legali.sql": "7772a4144c69"
-      }
-    },
-    {
-      "quando": "2026-10-31 15:08",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "Stesso carrello entro 12 ore con un'altra fascia o un altro indirizzo: la cassa risponde «fatto» con l'ordine di prima"
-      ],
-      "nota": "",
-      "file": {
-        "app/checkout/page.tsx": "c1b44164209b"
-      }
-    },
-    {
-      "quando": "2026-10-31 17:33",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/api/newsletter/route.ts": "cfa47fdbc0a4"
-      }
-    },
-    {
-      "quando": "2026-10-31 17:35",
-      "casa": "marketplace",
-      "dimensione": "ai-endpoints",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/api/ai/catalog-batch/start/route.ts": "3b6d24fcaadf",
-        "app/api/ai/translate/route.ts": "f8a2a272487a",
-        "app/api/ai/catalog-batch/apply/route.ts": "3b827b3fec3c"
-      }
-    },
     {
       "quando": "2026-10-31 17:35",
       "casa": "marketplace",
@@ -7557,6 +7496,73 @@
       "file": {
         "pannello/src/components/ufficio/Ufficio.tsx": "f2bf551e590f",
         "pannello/src/lib/ufficio/chat.ts": "9b777c76d347"
+      }
+    },
+    {
+      "quando": "2026-12-10 17:01",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/colore-messaggi.mjs": "493403ef7203"
+      }
+    },
+    {
+      "quando": "2026-12-10 17:01",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1439"
+      ],
+      "nota": "",
+      "file": {
+        ".claude/agents/account-negozi.md": "305b4dd1cada",
+        ".claude/agents/analista.md": "3fe39b65b0ce",
+        ".claude/agents/contabilita.md": "e7bd9723430c",
+        ".claude/agents/content-social.md": "f9b3ebfa9857",
+        ".claude/agents/crm-lifecycle.md": "c38cfa06e4e3",
+        ".claude/agents/dispute.md": "99cbb4a06cac",
+        ".claude/agents/onboarding-negozi.md": "c36840b67b6a",
+        ".claude/agents/vendite.md": "1914dd431ab5"
+      }
+    },
+    {
+      "quando": "2026-12-10 17:01",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1441"
+      ],
+      "nota": "",
+      "file": {
+        ".claude/skills/senior/SKILL.md": "c74f23bb145e"
+      }
+    },
+    {
+      "quando": "2026-12-10 17:11",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/colore-messaggi.mjs": "b70040326b33"
       }
     }
   ]
