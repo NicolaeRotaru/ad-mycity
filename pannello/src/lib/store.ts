@@ -579,12 +579,14 @@ export async function leggiCompitiUfficioAperti(limit: number): Promise<Lavoro[]
  * mano in un giorno farebbero sparire il turno di ieri (collaudo del 10/12). La prima riga la ricontrolla chi legge.
  * Niente spazi nel filtro: nell'indirizzo uno spazio diventa «+» (quarto collaudo del 9/12, m6), quindi le parole del
  * segno si legano con «*». `null` se la lettura non riesce: senza sapere se un turno c'è già, il turno non parte.
+ * `conRisultato`: anche il risultato. Serve alla sveglia dei senior (10/12/2026), che non conta nei tetti una sveglia
+ * rifiutata da n8n («La sveglia non è partita…»); il turno non lo chiede e resta leggero.
  */
-export async function leggiCompitiUfficioColSegno(segno: string, dal: string, limit: number): Promise<Lavoro[] | null> {
+export async function leggiCompitiUfficioColSegno(segno: string, dal: string, limit: number, conRisultato = false): Promise<Lavoro[] | null> {
   if (!memoryConnected()) return null;
   const parole = segno.split(/\s+/).filter(Boolean).join("*");
   const params = new URLSearchParams({
-    select: "id,created_at,updated_at,stato,richiesta",
+    select: `id,created_at,updated_at,stato,richiesta${conRisultato ? ",risultato" : ""}`,
     richiesta: `like.[ufficio]*${parole}*`,
     created_at: `gte.${dal}`,
     order: "created_at.desc",

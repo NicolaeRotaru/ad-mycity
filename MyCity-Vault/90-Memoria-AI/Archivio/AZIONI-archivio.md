@@ -4785,3 +4785,20 @@ Chiusa dall'AD: Nicola ha scritto «risolvi tutti le undici le cose che oggi non
   4. **2026-12-09 02:40 — il guasto si vede già.** Nicola ha aperto il Copilota del catalogo dal pannello di Pane Quotidiano: ha scritto «ciao» due volte e in alto a destra è uscito «Servizio AI non configurato.». Su Vercel, progetto `mycity`, `ANTHROPIC_API_KEY` ancora non c'è (letti i soli nomi delle 30 variabili). Una variabile nuova vale dalla pubblicazione successiva: se la chiave entra prima di unire la richiesta del sito numero 430 (il menu), quella pubblicazione accende anche l'IA. Altrimenti su Vercel serve «Redeploy» sull'ultima pubblicazione.
 - **Cosa cambia:** il fornaio di Pane Quotidiano, nella pagina «Nuovo prodotto», fa una foto alla focaccia e la scheda si compila da sola: nome, descrizione, categoria e caratteristiche. Lui controlla il prezzo e pubblica. Tornano anche «AI sul catalogo», la dettatura a voce e il codice a barre. Lo sfondo bianco delle foto resta spento: usa un altro servizio a pagamento, che su Vercel non c'è, e ha un interruttore suo.
 - **Se va bene:** provi tu un prodotto dalla foto dal pannello di Pane Quotidiano; se la scheda esce giusta, lo dici ai negozi alla prossima visita.
+
+---
+
+### ✅ #336 — Accendi l'avviso su Telegram per gli ordini fermi da più di due ore · ⏳ accodata 2026-12-09 03:15 · @builder-automazioni · archiviata 2026-12-10 17:35
+
+**Stato:** ✅ APPROVATA 2026-12-10 17:24. In chat Nicola ha scritto «sì, accendi il turno del lunedì e fai le 3 cose che aspettano me». Questa era la prima delle tre, ed è in DECISIONI alla stessa ora. Il silenzio resta dalle 22 alle 7, come proposto. Alle 17:27 il flusso 21 è ricaricato in vero ed è acceso. Archiviata il 2026-12-10 alle 17:35.
+
+Il 9/12 cinque ordini di Pane Quotidiano erano fermi da 8 a 26 giorni, e nessuno l'aveva visto. Il flusso 21 di n8n adesso riconosce un ordine fermo da più di 2 ore. Lo scrive su Telegram una volta sola, e dalle 22 alle 7 tace.
+- Le due richieste sono unite dal 9/12 alle 04:49.
+- Conferma l'orario di silenzio, poi scrivi «ok 336».
+
+Non ho verificato il flusso vero su n8n, né la chiave del database dentro n8n: l'ultima volta buona è il 25/11.
+
+Cosa cambia: un ordine che nessuno muove ti arriva su Telegram entro 2 ore e un quarto, non dopo 26 giorni.
+Se va bene: lo ricarico su n8n con gli avvisi veri e lo accendo; al primo messaggio controlliamo insieme che i 5 ordini di oggi ci siano tutti.
+
+Dettagli: `N8N/flussi/21-sentinella-dati/` (n8n `TAaW258Swe9Df02q`), poi `node flussi/21-sentinella-dati/costruisci.mjs --manda --vero` e accensione. Consegna: `consegne/audit/2026-12-09-avviso-ordini-fermi.md`.

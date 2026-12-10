@@ -104,7 +104,8 @@ export function difesaBattito(a: AmbienteDifesa): EsitoDifesa {
  * Una strada sola: l'intestazione `x-mycity-segreto` uguale a N8N_COMPITI_SEGRETO. Senza segreto
  * configurato, o con uno più corto di 24 caratteri, la porta non esiste (503, e il motivo lo dice).
  * Dal 9/12/2026 lo stesso segreto apre anche le due porte da cui n8n fa da orologio all'ufficio (il turno dei
- * senior e i compiti orfani, lib/ufficio/turno): sono le porte di n8n verso l'ufficio, e nessun'altra.
+ * senior e i compiti orfani, lib/ufficio/turno), e dal 10/12 la sveglia dei senior (lib/ufficio/sveglia): sono le
+ * porte di n8n verso l'ufficio, e nessun'altra.
  * Non vale come PANNELLO_TOKEN per le altre rotte.
  */
 export function difesaEsitoCompito(a: AmbienteDifesa): EsitoDifesa {
@@ -147,6 +148,12 @@ export const ESENTI: { path: string; perche: string; difesa: (a: AmbienteDifesa)
     path: "/api/ufficio/turno",
     perche:
       "la chiama il flusso n8n «28b · Turno dei senior» a orario (nessun browser) per dare all'AD il turno dei senior: passa solo con N8N_COMPITI_SEGRETO giusto in x-mycity-segreto, e senza quel segreto configurato la porta non esiste",
+    difesa: difesaEsitoCompito,
+  },
+  {
+    path: "/api/ufficio/sveglia",
+    perche:
+      "la chiamano i flussi n8n «28c · Sveglia dei senior» ogni 15 minuti e «21 · Sentinella dei dati» quando un segnale scatta (nessun browser) per svegliare i senior che hanno un lavoro vero: passa solo con N8N_COMPITI_SEGRETO giusto in x-mycity-segreto, e senza quel segreto configurato la porta non esiste. La lettura per la pagina sta su /api/ufficio/sveglie, che resta dietro il login",
     difesa: difesaEsitoCompito,
   },
   {

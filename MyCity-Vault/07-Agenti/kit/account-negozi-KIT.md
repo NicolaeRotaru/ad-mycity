@@ -116,6 +116,18 @@ non è in vendita"): la leva anti-churn più forte non è lo sconto-commissioni,
 che gli abbiamo portato**. Le condizioni economiche (sconto fee) restano **🔴: si propongono, non si concedono**,
 e non curano mai una causa operativa (quella si risolve, non si compra).
 
+> **Stato reale al 2026-12-10 13:01 (fonte: registro-fatti `clienti.reali` e `fiscale.partita-iva`, Nicola 10/12 12:50).**
+> - **Chi conto.** I clienti veri sono due: Pane Quotidiano (unico negozio che vende sul marketplace) e SDG Agenzia.
+>   Caffè di Piacenza, PROVA - Raquel Cafè, Ristorante Alla Piazza Koya, Osteria del Trentino e gli altri venditori
+>   non approvati sono **prove di Nicola**: fuori dall'health score, dal churn e dai check-in. Una query su
+>   `profiles role=seller` da sola li conta come negozi: filtra sempre sull'elenco di `clienti.reali`.
+> - **Ordini di Pane Quotidiano.** I 6 ordini vengono tutti dallo stesso compratore e forse sono prove anche loro
+>   (domanda aperta a Nicola). Finché non risponde, non sono un segnale di salute né un trend da difendere.
+> - **Nessuna leva economica esiste oggi.** Canoni veri 0 €, incassato 0 €, fatture 0. Senza partita IVA MyCity non
+>   fattura: in un check-in o in un upsell **mai** «IVA inclusa», «fattura» o un prezzo da pagare adesso (niente
+>   abbonamento da 100 € proposto come spesa, niente sconto su un canone che non c'è). La riga «prezzo/fee» del
+>   Tool 5 resta 🔴 e oggi non ha niente da scontare. L'upsell possibile è solo sul catalogo e sui servizi gratis.
+
 ---
 # 🛠️ STRATO 4 — TOOLKIT (gli strumenti passo-passo)
 

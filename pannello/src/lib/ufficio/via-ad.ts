@@ -66,8 +66,11 @@ export type PerN8n = {
    */
   conversazione: string;
   ritorno: string;
-  /** «turno» = il compito l'ha scritto il turno dei senior partito da n8n, non Nicola a mano (lib/ufficio/turno). */
-  fonte: "pannello" | "turno";
+  /**
+   * «turno» = il compito l'ha scritto il turno dei senior partito da n8n, non Nicola a mano (lib/ufficio/turno).
+   * «sveglia» = l'ha scritto la sveglia dei senior, perché un segnale vero è scattato (lib/ufficio/sveglia).
+   */
+  fonte: "pannello" | "turno" | "sveglia";
 };
 
 /** Il corpo che parte verso n8n. `origine` è l'indirizzo del Pannello che ha ricevuto il compito. */
@@ -80,7 +83,8 @@ export function corpoPerN8n(c: { id: string; chi: string; esperto: string; squad
     compito: c.richiesta,
     conversazione: (c.conversazione || "").trim(),
     ritorno: new URL(PERCORSO_ESITO, c.origine).toString(),
-    fonte: c.fonte === "turno" ? "turno" : "pannello",
+    // Una fonte che non si conosce vale «pannello»: è quella che il flusso 28 tratta come un ordine scritto a mano.
+    fonte: c.fonte === "turno" || c.fonte === "sveglia" ? c.fonte : "pannello",
   };
 }
 

@@ -80,6 +80,27 @@ Tre lati che **devono quadrare al centesimo**; ogni scostamento è un'anomalia d
 - **Visione cross-silo:** una promo che gonfia GMV ma porta CM1 sotto zero va **fermata e segnalata all'AD** —
   il margine dell'azienda batte il KPI-ordini di un altro reparto. (Vettore in `AD-VETTORI-SISTEMA.md`.)
 
+## F. MyCity oggi: le regole di calcolo che vengono dal registro dei fatti (2026-12-10 14:00)
+I valori non si copiano qui: si leggono in `MyCity-Vault/90-Memoria-AI/registro-fatti.json`. Qui stanno solo
+le regole che ne seguono per i conti.
+- **Le prove non entrano nei conti** (`clienti.reali`). Ogni report ha due colonne, «reale» e «prova». Un canone
+  di prova pagato in contanti è un movimento di prova, non un ricavo ricorrente. Se tutti gli ordini di un
+  negozio vero vengono dallo stesso compratore, vanno in una terza colonna, «da confermare», finché Nicola non
+  dice se sono prove.
+- **Senza partita IVA il ricavo di oggi è zero per definizione** (`fiscale.partita-iva`): niente fatture, niente
+  IVA da scorporare, nessun prezzo «da pagare adesso» nei modelli. I conti con l'IVA, ordinaria o forfettaria,
+  sono uno scenario «dal giorno dell'apertura», mai il conto di oggi.
+- **Il commercialista torna fra i costi sospesi** (`finanza.soglia-costi-extra`). Il conto fisso di oggi è solo
+  l'infrastruttura (`finanza.costi_infrastruttura`). Commercialista, contributi INPS e PEC stanno in una colonna a
+  parte, «con partita IVA», pronta per il giorno in cui si apre.
+- **Due soglie da 5.000 € diverse, da non confondere mai.** Quella dei costi sospesi guarda l'utile netto di un
+  mese. Quella della partita IVA guarda il fatturato, e il periodo è ancora da chiarire con Nicola. Il fatturato
+  arriva molto prima dell'utile. Quando la partita IVA si apre, PEC e commercialista diventano obbligatori ed
+  entrano nei conti per la clausola «evento che li rende obbligatori», anche sotto la soglia dell'utile.
+- **Il contatore dei 5.000 € si definisce prima di misurarlo.** Bisogna dire cosa conta: commissioni, canoni,
+  consegne, non il GMV. Senza definizione non lo calcolo. Con la strada B di contabilita, zero incassi veri, il
+  contatore resta a 0 per costruzione e la soglia non arriva mai.
+
 ---
 # 🛠️ STRATO 4 — TOOLKIT (gli strumenti passo-passo)
 

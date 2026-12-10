@@ -83,6 +83,7 @@ export const DESCRIZIONI = {
   "sentinella-fonti": { famiglia: "numeri-veri", cosa: "Prova le fonti web da cui la macchina si informa: una fonte morta smette di portare notizie senza dirlo." },
   "onesta-check": { famiglia: "numeri-veri", cosa: "Cerca i numeri orfani: una cifra scritta in memoria senza una fonte accanto non deve uscire." },
   "coerenza-fatti": { famiglia: "numeri-veri", cosa: "Un fatto cambia in un posto solo. Se una copia vecchia resta in giro, la trova e ferma la pubblicazione." },
+  notizia: { famiglia: "numeri-veri", cosa: "Quando cambia un fatto, i senior che c'entrano vanno svegliati. Se un fatto è cambiato e nessuno l'ha detto ai suoi responsabili, lo trova e ferma il giro." },
   "coerenza-rischi": { famiglia: "numeri-veri", cosa: "Lo stesso per i rischi: il registro è la casa, gli altri file lo citano invece di ricopiarlo." },
   "peso-file-cabina": { famiglia: "numeri-veri", cosa: "Pesa i file che la Cabina rilegge di continuo: quando uno cresce troppo GitHub smette di servirlo e la schermata si svuota fingendo che vada tutto bene." },
   "valida-contratti": { famiglia: "numeri-veri", cosa: "Verifica che i file di memoria abbiano la forma che il Pannello si aspetta — un campo rinominato spegne una schermata in silenzio." },

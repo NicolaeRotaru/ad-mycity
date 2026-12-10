@@ -69,6 +69,7 @@ export function esitiDi(testo) {
       ora: m[2] || "",
       contesto,
       nascita: rigaDiNascita(contesto),
+      notizia: rispostaAllaNotizia(corpo),
       voto: leggiScorecard(pezzoVoto),
       atteso,
       impatto: impattoDichiarato(atteso),
@@ -84,6 +85,15 @@ export function esitiDi(testo) {
  */
 export function rigaDiNascita(contesto) {
   return /^(nascita|nasce|nato|nata)\b/i.test(String(contesto || "").trim()) || /riga di nascita/i.test(String(contesto || ""));
+}
+
+/**
+ * La risposta a una notizia (cervello/notizia.mjs) prova che il senior si accende quando lo chiamano, non
+ * che ha lavorato nel mese: il capo del personale, 10/12, la vuole in una colonna a parte, se no il numero
+ * «chi lavora» sale senza che nessuno lavori di più. La riconosce dal tag #notizia (o #notizia-n-…).
+ */
+export function rispostaAllaNotizia(corpo) {
+  return /(^|\s)#notizia(-n-[0-9a-f]+)?(?=\s|$)/i.test(String(corpo || ""));
 }
 
 /** Quaderno + tutti i suoi archivi: la storia intera, per contare senza perdere la parte potata. */
@@ -194,7 +204,8 @@ export function pagellaSquadra(opz = {}) {
       giorniFermo: ultimo ? giorniDa(ultimo, oggi) : null,
       esiti: esiti.length,
       esiti30: esiti.filter((e) => e.data >= limite).length,
-      lavori30: esiti.filter((e) => e.data >= limite && !e.nascita).length,
+      lavori30: esiti.filter((e) => e.data >= limite && !e.nascita && !e.notizia).length,
+      notizie30: esiti.filter((e) => e.data >= limite && e.notizia).length,
       voto: mediaDi(tipizzati.map((e) => e.voto.media)),
       impattoI: mediaDi(tipizzati.map((e) => e.voto.voti.I)),
       conImpatto: recenti.filter((e) => e.impatto).length,
@@ -231,6 +242,7 @@ export function pagellaSquadra(opz = {}) {
       inPanchina: panchina.attivi.size,
       conEsito30: schede.filter((s) => s.esiti30 > 0).length,
       conLavoro30: schede.filter((s) => s.lavori30 > 0).length,
+      risposteNotizie30: schede.reduce((n, s) => n + s.notizie30, 0),
       maiUnEsito: schede.filter((s) => !s.ultimo && !s.panchina).length,
       motoriFermi: schede.filter((s) => s.problemi.includes("motore di soldi fermo")).map((s) => ({ key: s.key, giorni: s.giorniFermo })),
       quotaAD: { esitiAd30, esitiSenior30, percento: tot30 ? Math.round((esitiAd30 / tot30) * 100) : null },
@@ -256,7 +268,7 @@ if (process.argv[1] && process.argv[1].endsWith("pagella-squadra.mjs")) {
   const righe = [
     `🧑‍💼 PAGELLA DELLA SQUADRA — ${p.oggi}`,
     "",
-    `① Hanno lavorato nell'ultimo mese ${q.conLavoro30} senior su ${q.senior}, senza contare le righe di nascita (con quelle ${q.conEsito30}). In panchina ${q.inPanchina}, mai un esito ${q.maiUnEsito}.`,
+    `① Hanno lavorato nell'ultimo mese ${q.conLavoro30} senior su ${q.senior}, senza contare le righe di nascita e le risposte alle notizie (con quelle ${q.conEsito30}; risposte alle notizie nel mese: ${q.risposteNotizie30}). In panchina ${q.inPanchina}, mai un esito ${q.maiUnEsito}.`,
     `② Motori di soldi fermi da più di ${GIORNI_MOTORE_FERMO} giorni: ${q.motoriFermi.length ? q.motoriFermi.map((m) => `${m.key} (${m.giorni} giorni)`).join(", ") : "nessuno"}.`,
     `③ Esiti dell'ultimo mese scritti dall'AD: ${q.quotaAD.esitiAd30} su ${q.quotaAD.esitiAd30 + q.quotaAD.esitiSenior30}${q.quotaAD.percento !== null ? `, il ${q.quotaAD.percento}%` : ""}.`,
     `④ Voti rifatti dal capo del personale: ${q.voti.rivisti}${q.voti.scartoMedio !== null ? `, scarto medio ${q.voti.scartoMedio} punti (positivo = il senior si dà di più)` : ""}.`,

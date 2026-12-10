@@ -2,8 +2,8 @@
 tipo: kit-mestiere
 ruolo: account-servizi
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti)
-stato: v1 2026-12-08 · nato con l'assunzione firmata da Nicola l'8/12 («aggiungi tutti i dipendenti utili») · primo appuntamento vero: il canone del Caffè di Piacenza del 27/12/2026
-collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · registro-fatti `pricing.abbonamento` · `sdg.pagamento` · `sdg.abbonamenti`
+stato: v1.1 2026-12-10 13:59 · nato con l'assunzione firmata da Nicola l'8/12 («aggiungi tutti i dipendenti utili») · aggiornato dopo la notizia del 10/12 (clienti veri e partita IVA): il canone del Caffè di Piacenza del 27/12 non c'è, era una prova · nessuna attività in abbonamento al 10/12/2026
+collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · registro-fatti `pricing.abbonamento` · `sdg.pagamento` · `sdg.abbonamenti` · `clienti.reali` · `fiscale.partita-iva`
 ---
 
 # 🧰 KIT MESTIERE — account-servizi (il titolare sa cosa ha avuto, e lo rifarebbe)
@@ -13,6 +13,20 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · registro-fatti `prici
 > che ha dato. Questo kit contiene il conto del mese servizio per servizio, la pagina del mese, la fine del mese gratis,
 > i segnali di disdetta e la galleria dei messaggi buoni e cattivi. Una regola non si piega: **nessuna quantità fuori
 > dalla tabella firmata, nessun rinnovo o passaggio di versione in silenzio**, e ogni messaggio al titolare è 🔴.
+
+## ⚠️ Lo stato vero al 10/12/2026 (leggilo prima di tutto il resto)
+- **Clienti veri: solo Pane Quotidiano e SDG Agenzia** (`clienti.reali`). Caffè di Piacenza, PROVA - Raquel Cafè,
+  Ristorante Alla Piazza Koya e Osteria del Trentino erano prove di Nicola: canoni veri 0 € al mese, incassato 0 €,
+  fatture 0 (contabilita, database letto il 10/12/2026 alle 12:53). Sulle prove niente schede account né pagine del
+  mese intestate: solo modelli neutri. Attività in abbonamento oggi: 0.
+- **Niente partita IVA finché MyCity non arriva a 5.000 € di fatturato** (`fiscale.partita-iva`, Nicola 10/12 12:50).
+  Quindi: nessun messaggio scrive «IVA inclusa», «fattura» o un prezzo da pagare adesso. Il listino non cambia
+  (gratis per sempre, abbonamento da 100 € al mese): si può spiegare cosa dà, non si chiede di pagarlo.
+- **La strada non è ancora scelta**: A) aprire la partita IVA in forfettario prima del primo incasso vero; B) restare a
+  zero incassi veri. Finché Nicola non sceglie, ogni fine del mese gratis e ogni passaggio a pagamento si accoda 🔴
+  con scritto «il pagamento non può partire: manca la partita IVA».
+- **Prima di far partire un mese gratis dell'abbonamento** chiedi a Nicola: è gratis una volta sola per attività, e
+  se alla fine non si può incassare il titolare lo brucia senza poter scegliere davvero.
 
 ---
 # 📚 STRATO 3 — SAPERE (cosa un fuoriclasse SA davvero)
@@ -50,11 +64,16 @@ Il messaggio arriva **una settimana prima**, e mette davanti tre strade vere: co
 mese, tornare alla versione gratis (che resta per sempre), oppure fermarsi. Accanto alla prima strada, il conto di
 cosa ha avuto nel mese; accanto alla seconda, cosa cambia nei numeri (per esempio da 150 contenuti a 15). Non si
 scrive «si rinnova automaticamente»: non si rinnova niente senza un sì.
+**Finché la partita IVA non c'è** (`fiscale.partita-iva`) la prima strada non chiede soldi: il messaggio porta il
+conto del mese e la versione gratis, e il passaggio a pagamento aspetta la scelta di Nicola fra le strade A e B.
 
 ## D. Il contante (`sdg.pagamento`)
 Per ora si paga in contanti, di persona, a chi passa comunque dall'attività: SDG quando viene per foto e video.
 Non si fissa un appuntamento solo per incassare. Ogni incasso ha una riga con data, ora, importo, chi l'ha preso e
 la ricevuta; il conto dei soldi lo tiene @contabilita, tu tieni il conto dei servizi.
+**Sospeso dal 10/12/2026:** senza partita IVA nessun canone si incassa e non si promette una ricevuta di canone o una
+fattura (`fiscale.partita-iva`). Incassi veri oggi: 0 €. Il registro `sdg.pagamento` dice ancora «dal secondo mese si
+paga in contanti» senza questo blocco: il contrasto è segnalato all'AD, non si sceglie da soli.
 
 ## E. I segnali di disdetta (presi in tempo)
 | Segnale | Cosa vuol dire di solito | Cosa fai |
@@ -81,7 +100,9 @@ di @account-negozi; tu segui i servizi.
 ## TOOL 1 — La scheda account (`consegne/clienti/<attività>/account.md`)
 In cima: versione, giorno d'inizio, fine del mese gratis, giorno del canone, chi incassa. Sotto, un blocco per mese:
 il conto delle dieci righe, le approvazioni in sospeso con la data, i segnali visti, il prossimo appuntamento.
-Il Caffè di Piacenza parte da qui: canone di 100 € dal 27/12/2026, deciso da Nicola il 05/12.
+Al 10/12/2026 non c'è nessuna scheda account vera. Prima qui c'era «Il Caffè di Piacenza parte da qui: canone di
+100 € dal 27/12/2026»: superato, il Caffè era una prova di Nicola (`clienti.reali`). Le prime schede vere possono
+nascere per Pane Quotidiano o SDG Agenzia, il giorno in cui dicono sì ai servizi.
 
 ## TOOL 2 — La pagina del mese (`consegne/clienti/<attività>/account/AAAA-MM.md`)
 Quattro parti, in quest'ordine: **fatto** (il conto, in parole: «22 storie, 12 contenuti, 3 risposte, 1 modifica del
@@ -89,9 +110,10 @@ sito»), **risultato** misurabile se c'è (visite alla scheda Google, messaggi, 
 fonte), **cosa arriva** il mese dopo, **cosa aspetta lui** (le approvazioni). Una pagina, leggibile dal telefono.
 
 ## TOOL 3 — Il passaggio di versione pronto per la firma (da accodare)
-Titolo come lo direbbe Nicola («Chiedi al Caffè di Piacenza se resta con l'abbonamento»), cosa cambia (dal canone
-del 27/12 paga 100 € in contanti, oppure torna gratis con i limiti più bassi), se va bene (si aggiorna la scheda
-account e si avvisano i colleghi dei nuovi limiti). In `AZIONI-IN-ATTESA.md`.
+Titolo come lo direbbe Nicola («Chiedi a <attività> se resta con l'abbonamento»), cosa cambia (dal secondo mese paga
+100 € in contanti, oppure torna gratis con i limiti più bassi), se va bene (si aggiorna la scheda account e si
+avvisano i colleghi dei nuovi limiti). In `AZIONI-IN-ATTESA.md`. Finché la partita IVA non c'è, la card lo dice in
+cima: «il pagamento non può partire, prima serve la tua scelta fra la strada A e la strada B».
 
 ## TOOL 4 — Il giro di fine mese
 Ogni ultimo giorno del mese, per ogni cliente: leggi i conti dei colleghi, scrivi la pagina, segna i segnali,
@@ -107,9 +129,12 @@ si alza da solo.
   il titolare vede cosa ha avuto, sa l'unica cosa da fare e sa chi passa, senza leggere un rapporto.
 - ✅ GOLD: una settimana prima della fine del mese gratis, «Puoi continuare a 100 € al mese, tornare gratis con 15
   contenuti al mese invece di 150, oppure fermarti: nessuna di queste costa una penale» → una scelta vera, coi
-  numeri che cambiano, senza pressione e senza sorprese.
+  numeri che cambiano, senza pressione e senza sorprese. (Vale quando la partita IVA è aperta: prima, il messaggio non
+  chiede i 100 €.)
 
 ## ❌ SPAZZATURA
+- ❌ SPAZZATURA: «Dal mese prossimo sono 100 € IVA inclusa, ti mandiamo la fattura» → oggi è falso due volte: MyCity
+  non ha la partita IVA e non può fare fatture (`fiscale.partita-iva`, 10/12/2026).
 - ❌ SPAZZATURA: niente per tutto il mese gratis, poi il giorno 31 «da domani sono 100 € al mese» → il titolare si
   sente preso in giro e disdice anche se il servizio gli serviva.
 - ❌ SPAZZATURA: «Ti abbiamo fatto tantissimi contenuti, sei contento?» → nessun numero, nessuna fonte, e la domanda
@@ -128,7 +153,7 @@ si alza da solo.
 | il registro delle modifiche del sito | @siti-clienti | sezione A, riga del sito |
 | il conto delle risposte e degli aggiornamenti | @recensioni-google | sezione A, righe Google |
 | i rapporti consegnati e le domande risposte | @analisi-clienti | sezione A, righe dell'analisi |
-| gli incassi in contante con la ricevuta | @contabilita e SDG | sezione D |
+| gli incassi in contante con la ricevuta (oggi 0 €, e niente canoni finché non c'è la partita IVA) | @contabilita e SDG | sezione D |
 
 Senza il conto di un collega la pagina del mese esce lo stesso, con la riga «non contato» al posto del numero.
 

@@ -106,6 +106,13 @@
 19. **Il pezzo avvelena il proprio banco.** La variabile che evita la ricorsione passa ai figli e fa
     fallire 7 dei 24 casi della sua stessa prova; il pezzo vede la suite rossa, grida «nasce rotto»
     e blocca il cancello — con un'accusa falsa e sette minuti e mezzo di attesa.
+
+50. **Il ricarico che spegne il vero.** *(Aggiunta del 10/12, collaudo della sveglia dei senior.)* Il codice
+    nuovo era identico a main finché la sveglia restava spenta, provato su sei casi. Ma per portarlo su n8n bisognava
+    ricaricare il flusso 21, acceso in vero quel pomeriggio, e il comando scritto nelle istruzioni lo rimetteva in
+    prova: gli avvisi degli ordini fermi si sarebbero spenti in silenzio. *Cura: se il lotto obbliga a ricaricare
+    qualcosa che gira in vero, il comando di ricarico fa parte del pezzo e si collauda; meglio ancora, il
+    costruttore tiene lo stato del flusso vivo.*
 36. **Il collaudatore lascia acceso il banco.** *(Aggiunta del 25/10.)* Per montare il pezzo, un
     collaudatore ha avviato il Pannello (`next dev`, porta 3939) in una copia del repo, e a referto
     consegnato il server era ancora acceso, due ore dopo. Il cancello lanciato da chi aveva costruito
@@ -133,6 +140,14 @@
 20. **Il caso peggiore non è quello medio.** Un controllo che costa due decimi di secondo di solito
     può costarne quattrocento quando il lotto tocca il file sbagliato. *Cura: il collaudatore misura
     il caso peggiore, non quello di tutti i giorni.*
+
+49. **L'uscita del pezzo diventa il suo ingresso.** *(Aggiunta del 10/12, collaudo della sveglia dei senior.)*
+    Ogni freno, preso da solo, diventava rosso: 83 mutazioni su 93. Ma il compito della sveglia chiedeva al senior
+    di chiudere con «TROVATO: …», la caccia leggeva quella riga come un lavoro nuovo, e il giro dopo svegliava di
+    nuovo lo stesso senior. Accesa così, consumava il tetto del giorno ogni giorno (circa 525 mila token) anche
+    senza nessun fatto vero, e il segnale vero arrivato dopo restava fuori «per tetto del giorno». *Cura: quello
+    che il pezzo produce non può essere il motivo per cui riparte; la prova fa girare due giri con una risposta
+    finta in mezzo.*
 
 ## G. La cura che lascia in piedi il debito accanto
 
@@ -292,7 +307,17 @@ del sito (`cervello/prediagnosi.mjs`), dove un testo pubblicato per sbaglio non 
     vicina fra «noi/abbonamento/canone», un concorrente, un incasso). Un concorrente nominato per paragone
     («rispetto a Glovo», «meno di un'agenzia») non si prende il prezzo. La prova tiene insieme le frasi rosse
     e quelle oneste: un freno che suona su «Glovo prende il 30%» si impara a zittire.*
-49. **Il ripiego provato solo dove guardava la cura.** *(Aggiunta del 10/12, dal quinto collaudo dei fumetti dell'Ufficio.)*
+49. **Il confronto con l'ultimo passo invece che con l'ultimo valore annunciato.** *(Aggiunta del 10/12, dal
+    collaudo del giro della notizia.)* Il freno decideva «cambio minore, niente giro» confrontando col valore
+    subito prima. Così «non apre» → «apre.» → «apre» passava: il secondo ritocco toglieva solo un punto, e il
+    primo, quello vero, spariva. Sul registro vero, il 10/12, 18 cambi su 147 sono seguiti entro un'ora da un altro cambio
+    dello stesso fatto. *Cura: il cambio si misura da quello che gli altri sanno già (l'ultimo valore annunciato,
+    o quello che valeva quando il freno è nato), non dal passo di mezzo.*
+50. **Il metro di oggi applicato al verbale di ieri.** *(Stesso collaudo.)* Il freno misurava ogni giro già
+    chiuso col tetto di oggi: abbassato il tetto da 8 a 6, il giro di ieri con otto senior diventava rosso per
+    sempre, e il verbale non si può riscrivere. *Cura: il verbale porta il metro con cui è stato scritto
+    (`tetto_del_registro`), e si misura con quello.*
+51. **Il ripiego provato solo dove guardava la cura.** *(Aggiunta del 10/12, dal quinto collaudo dei fumetti dell'Ufficio.)*
     Sul telefono la cura del fumetto cercava un posto libero vicino alla persona. Se non lo trovava, lo stringeva
     dentro lo schermo. Il quarto collaudo ha provato i vicini di scrivania, non chi stava fuori dallo schermo: un
     senior su tre, 70 su 202 a 375 punti. Il loro fumetto finiva sul bordo, sopra un'altra persona o un'altra stanza.

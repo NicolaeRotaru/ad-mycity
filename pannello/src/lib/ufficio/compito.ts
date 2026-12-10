@@ -266,7 +266,9 @@ export type CompitoUfficio = {
  */
 export const chatDelCompito = (c: { id: string; chat: string | null }): string => c.chat ?? c.id;
 
-const TESTA = /^\[ufficio\] Compito di Nicola per (la squadra )?«([^»]+)»/;
+// Dal 10/12/2026 anche «Sveglia dei senior per «AD»»: la sveglia (lib/ufficio/sveglia.ts) non è un compito scritto da
+// Nicola, ma è un compito per l'AD e va mostrato e riletto come gli altri (la caccia ci trova il segno dei lavori affidati).
+const TESTA = /^\[ufficio\] (?:Compito di Nicola|Sveglia dei senior) per (la squadra )?«([^»]+)»/;
 
 function corto(s: string, n: number): string {
   const t = s.replace(/\s+/g, " ").trim();
