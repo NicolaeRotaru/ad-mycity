@@ -135,9 +135,15 @@ export function orfani(righe: readonly RigaCoda[], adesso: Date, minuti = MINUTI
 }
 
 /** Il motivo scritto sulla riga chiusa come orfana: dice cosa è successo e cosa fare, in parole semplici. */
+// Le prime parole del motivo sono fisse: il battito della pagina Ufficio (lib/ufficio/battito.ts, ramo dell'Ufficio)
+// le usa per non contare un compito orfano come un giorno di lavoro del senior. Accordo del 10/12/2026 00:58 con
+// quella sessione: non cambiarle senza dirlo anche lì. Nei filtri «or»/«and» di PostgREST il punto va fra virgolette.
+export const INIZIO_MOTIVO_ORFANO = "Chiuso dal giro degli orfani.";
+
 export function motivoOrfano(minuti: number): string {
   const tempo = minuti >= 120 ? `${Math.floor(minuti / 60)} ore` : `${minuti} minuti`;
   return (
+    `${INIZIO_MOTIVO_ORFANO} ` +
     `Il compito è rimasto aperto per ${tempo} senza che una risposta arrivasse al Pannello, e chi lo porta all'AD aspetta al massimo mezz'ora. ` +
     `O il compito non è arrivato all'AD, o l'AD non ha risposto, o la risposta si è persa per strada. ` +
     `Il risultato qui non c'è: se serve ancora, ridallo dall'ufficio.`

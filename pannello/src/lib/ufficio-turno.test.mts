@@ -20,6 +20,7 @@ import {
   inizioFinestraTurno,
   leggiRichiestaTurno,
   motivoOrfano,
+  INIZIO_MOTIVO_ORFANO,
   orfani,
   preparaTurno,
   turnoRecente,
@@ -178,6 +179,9 @@ test("il motivo dice cosa è successo e cosa fare, con le ore quando sono tante"
   assert.match(motivoOrfano(61), /si è persa per strada/);
   assert.doesNotMatch(motivoOrfano(61), /L'AD non ha mai risposto|9\/12|guasto di rete/);
   assert.match(motivoOrfano(240), /4 ore/);
+  // Il segno che il battito dell'Ufficio cerca: parole esatte, all'inizio, seguite da uno spazio.
+  assert.equal(INIZIO_MOTIVO_ORFANO, "Chiuso dal giro degli orfani.");
+  for (const m of [61, 90, 240]) assert.ok(motivoOrfano(m).startsWith(INIZIO_MOTIVO_ORFANO + " Il compito"), `${m} minuti`);
   assert.doesNotMatch(motivoOrfano(240), /AR-|n8n\/|`/);
 });
 

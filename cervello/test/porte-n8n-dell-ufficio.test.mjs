@@ -101,6 +101,15 @@ function filtra(params) {
   return limite ? r.slice(0, Number(limite)) : r;
 }
 
+// Una lettura dà le colonne chieste e basta, come il PostgREST vero: una lettura «a dieta» senza `richiesta` non
+// riconosce né il turno né i compiti dell'ufficio, e la prova deve vederlo (collaudo del 10/12, minore 1).
+function soloColonne(params, r) {
+  const sel = params.get("select");
+  if (!sel || sel === "*") return r;
+  const colonne = sel.split(",");
+  return r.map((x) => Object.fromEntries(colonne.map((c) => [c, x[c] ?? null])));
+}
+
 const risposta = (status, j) => new Response(JSON.stringify(j), { status, headers: { "content-type": "application/json" } });
 
 globalThis.fetch = async (indirizzo, opts = {}) => {
@@ -113,7 +122,7 @@ globalThis.fetch = async (indirizzo, opts = {}) => {
     return risposta(n8n.status, n8n.corpo);
   }
   if (dbGiu) return risposta(500, { message: "il database è giù" });
-  if (metodo === "GET") return risposta(200, filtra(u.searchParams));
+  if (metodo === "GET") return risposta(200, soloColonne(u.searchParams, filtra(u.searchParams)));
   if (metodo === "POST") {
     const ora = new Date().toISOString();
     const riga = { id: randomUUID(), created_at: ora, updated_at: ora, risultato: null, ...corpo };
@@ -136,7 +145,7 @@ globalThis.fetch = async (indirizzo, opts = {}) => {
 const { NextRequest } = await import(pathToFileURL(join(REPO, "pannello/node_modules/next/server.js")).href);
 const turno = await import(join(SRC, "app/api/ufficio/turno/route.ts"));
 const orfaniRotta = await import(join(SRC, "app/api/ufficio/orfani/route.ts"));
-const { preparaTurno, MINUTI_ORFANO } = await import(join(SRC, "lib/ufficio/turno.ts"));
+const { preparaTurno, MINUTI_ORFANO, INIZIO_MOTIVO_ORFANO } = await import(join(SRC, "lib/ufficio/turno.ts"));
 
 function da_capo() {
   righe = [];
@@ -273,6 +282,17 @@ test("un turno finito in errore, o più vecchio di 20 ore, non ferma quello nuov
   }
 });
 
+test("un turno in errore più recente non nasconde quello buono di stamattina", async () => {
+  da_capo();
+  const buono = riga({ created_at: fa(600), updated_at: fa(560), stato: "fatto", richiesta: preparaTurno(4, [], new Date(Date.now() - 600 * MIN)) });
+  const rotto = riga({ created_at: fa(120), updated_at: fa(119), stato: "errore", richiesta: preparaTurno(4, [], new Date(Date.now() - 120 * MIN)) });
+  righe = [buono, rotto];
+  const r = await alTurno({ prova: false });
+  assert.equal(r.j.gia, true, "il turno di stamattina è andato: quello rotto dopo non ne fa partire un terzo");
+  assert.equal(r.j.id, buono.id);
+  assert.equal(versoN8n().length, 0);
+});
+
 test("se la coda non si legge il turno non parte: 503, nessuna riga, nessun invio", async () => {
   da_capo();
   dbGiu = true;
@@ -323,7 +343,7 @@ function codaConOrfani() {
 }
 
 test("gli orfani in prova (corpo vuoto, prova vera, «false» scritto) li elencano senza chiuderli", async () => {
-  for (const corpo of [undefined, {}, { prova: true }, { prova: "false" }]) {
+  for (const corpo of [undefined, {}, { prova: true }, { prova: "false" }, { prova: 0 }, { prova: "" }, { prova: null }]) {
     da_capo();
     righe = codaConOrfani();
     const r = await agliOrfani(corpo);
@@ -345,20 +365,24 @@ test("gli orfani veri chiudono solo i compiti dell'ufficio fermi da più di un'o
   assert.deepEqual(stato, { "a-30": "in_corso", "a-40": "in_corso", "a-59": "in_corso", "a-61": "errore", "a-90": "errore", fatto: "fatto", "non-ufficio": "in_attesa" });
   const chiuso = righe.find((x) => x.id === "a-61");
   assert.match(chiuso.risultato, /ridallo dall'ufficio/);
+  assert.ok(chiuso.risultato.startsWith(INIZIO_MOTIVO_ORFANO + " "), "il battito dell'Ufficio riconosce l'orfano da queste parole");
 });
 
 test("una risposta arrivata fra la lettura e la scrittura non viene coperta dall'errore", async () => {
-  da_capo();
-  righe = [riga({ id: "in-arrivo", updated_at: fa(75) })];
-  // L'AD risponde proprio adesso: il flusso 28 cambia la riga un attimo prima che gli orfani la scrivano.
-  primaDellaScrittura = () => {
-    righe[0].updated_at = new Date().toISOString();
-    righe[0].risultato = "La risposta vera dell'AD";
-  };
-  const r = await agliOrfani({ prova: false });
-  assert.equal(r.j.chiusi.length, 0);
-  assert.equal(righe[0].stato, "in_corso");
-  assert.equal(righe[0].risultato, "La risposta vera dell'AD");
+  // L'AD risponde proprio adesso, o pochi minuti prima che la riga si scriva: il flusso 28 la cambia, e resta sua.
+  // Con «fa(5)» la soglia della scrittura deve essere un'ora fa, non «adesso» (collaudo del 10/12, minore 2).
+  for (const quando of [() => new Date().toISOString(), () => fa(5)]) {
+    da_capo();
+    righe = [riga({ id: "in-arrivo", updated_at: fa(75) })];
+    primaDellaScrittura = () => {
+      righe[0].updated_at = quando();
+      righe[0].risultato = "La risposta vera dell'AD";
+    };
+    const r = await agliOrfani({ prova: false });
+    assert.equal(r.j.chiusi.length, 0);
+    assert.equal(righe[0].stato, "in_corso");
+    assert.equal(righe[0].risultato, "La risposta vera dell'AD");
+  }
 });
 
 test("un compito chiuso dalla risposta dell'AD prima della scrittura resta com'è", async () => {
