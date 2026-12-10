@@ -1,96 +1,153 @@
 ---
 data: 2026-12-10 00:15
+aggiornato: 2026-12-10 01:20
 tipo: quaderno di bordo (brief della sessione che costruisce)
 stato: da costruire
 ---
 
 # Tre foto brutte del negozio, cinque foto professionali e la scheda completa
 
+**In breve.** Da 3 foto fatte male nascono la scheda, 5 foto da catalogo e gli allergeni proposti.
+La prima prova è fatta e ha funzionato a metà; manca la costruzione nel sito.
+
 ## In parole semplici
 
-Il negozio fa 3 foto del prodotto, anche fatte male, da «Manda le foto». Al giro dopo l'AD scrive la scheda (già lo
-fa, giro delle schede dalle foto acceso il 2026-12-09 23:55) e in più prepara 5 foto professionali, stile Amazon, e
-propone allergeni e ingredienti letti dall'etichetta. Nicola approva o scarta ogni foto in Admin; il negozio
-conferma allergeni e ingredienti uno per uno prima della vetrina.
+Questo è il piano per un lavoro nuovo sulle schede prodotto. Serve alla sessione che lo costruirà.
+
+Oggi il negozio manda le foto di un prodotto da «Manda le foto». Al giro dopo, l'AD scrive la scheda. Questo giro è acceso dal 2026-12-09 alle 23:55.
+
+Con il lavoro nuovo, nascono anche 5 foto come su Amazon. In più l'AD legge l'etichetta e prepara la lista di allergeni e ingredienti.
+
+## Cosa cambia per te
+
+Nicola approva o scarta ogni foto in Admin, una per una. Il negozio controlla la lista di allergeni e ingredienti voce per voce. Solo dopo il prodotto va in vetrina.
+
+## Cosa devi fare
+
+Nicola guarda le foto della prima prova e dice se il livello va bene. Poi decide se far partire la sessione che costruisce.
+
+## Cosa non ho verificato
+
+La licenza del modello non è stata letta sulla sua pagina. Il confronto delle foto con le originali è stato fatto a occhio. Il costo di 10 prodotti al giorno viene da una corsa sola.
 
 ## Le parole e le scelte di Nicola
 
-- 2026-12-10 00:00: «al venditore bastano 3 foto fatte male per inserire un prodotto, perché l'AI oltre a compilare
-  tutto crea 4 o 5 versioni della foto del prodotto fatte in modo professionale tipo Amazon».
-- 2026-12-10 00:08, tre scelte: ① motore delle foto **vast.ai** (non Gemini, non solo-gratis) · ② la foto ambientata
-  **sì, con la scritta «Foto creata con l'AI»** · ③ allergeni e ingredienti: **l'IA li propone dall'etichetta, il
-  negozio li conferma uno per uno** prima della vetrina (cambia la regola «l'AD non scrive mai allergeni o ingredienti»).
+- 2026-12-10 00:00: «al venditore bastano 3 foto fatte male per inserire un prodotto». E poi: «crea 4 o 5 versioni della foto del prodotto fatte in modo professionale tipo Amazon».
+- 2026-12-10 00:08, la prima scelta: il motore delle foto è **vast.ai**.
+- La seconda scelta: la foto ambientata si fa, **con la scritta «Foto creata con l'AI»**.
+- La terza scelta: **l'AI propone allergeni e ingredienti dall'etichetta**. Il negozio li conferma uno per uno prima della vetrina.
+- La terza scelta cambia una regola vecchia. Prima l'AD non scriveva mai allergeni o ingredienti.
+- 2026-12-10 00:13: «crea 5 foto di un prodotto di pane quotidiano». È il sì alla prima prova, con un tetto di 1 $.
+- 2026-12-10 00:50: Nicola ha firmato anche il quarto noleggio della prova, entro 0,80 $.
 
-## Le cinque foto (1:1, almeno 1600 px)
+## Le cinque foto
 
-1. Principale: sfondo bianco puro, prodotto al centro, ombra morbida, dalla foto migliore delle tre.
-2. e 3. Le altre due angolazioni, stesse regole, dalle altre due foto.
-4. Dettaglio: un primo piano (crosta, consistenza, etichetta) dalla foto più nitida.
-5. Ambientata: il prodotto in una scena (tagliere, bancone, tavola), segnata «Foto creata con l'AI» sulla scheda.
+Tutte quadrate, di almeno 1600 pixel per lato.
 
-Regola d'onestà (ONESTA-RULES, tutela consumatori): il prodotto resta identico — forma, colore, etichetta, quantità,
-misura. L'AD confronta ogni foto generata con le originali e scarta quella che cambia il prodotto. Mai inventare un
-lato non fotografato. Le foto originali non si cancellano mai: si archiviano.
+1. La principale: sfondo bianco puro, prodotto al centro, ombra morbida. Parte dalla foto migliore delle tre.
+2. Il secondo lato, con le stesse regole.
+3. Il terzo lato, con le stesse regole.
+4. Il dettaglio: un primo piano dell'etichetta o della consistenza. Parte dalla foto più nitida.
+5. L'ambientata: il prodotto in una scena, per esempio un tavolo di cucina. Sulla scheda porta la scritta «Foto creata con l'AI».
 
-**Cosa ha insegnato la prima prova vera (2026-12-10 00:56, hummus di Pane Quotidiano, 0,35 $ in tutto).**
-- Il modello che modifica le foto tiene identici logo, titolo e scritte grandi. Va bene per la principale e per
-  l'ambientata: tutte e due sono uscite con l'etichetta uguale all'originale.
-- Il testo piccolo invece lo cambia: lettere sbagliate sul retro, numeri della tabella nutrizionale alterati sul fianco
-  (18 g invece di 19 g). Quindi i lati con testo fitto non si fanno con l'AI: si usano i pixel veri della foto.
-- Per i pixel veri serve un vero programma che scontorna (toglie lo sfondo seguendo il bordo del prodotto). Il taglio
-  semplice fatto in locale lascia bordi sfumati e mangia le parti bianche: la foto si legge ma non è da catalogo.
-- Prima di consegnare, un programma legge il testo dell'etichetta (OCR) sull'originale e sulla foto nuova e li
-  confronta. Se una parola o un numero cambia, la foto si scarta da sola.
-- Per la regola d'onestà, la principale e il dettaglio sono foto ridisegnate dall'AI: vanno dichiarate anche loro,
-  con una scritta più leggera («Foto ritoccata con l'AI»). Nicola può dire diversamente.
-- Costo misurato su una scheda: circa 2-3 minuti per prodotto, cioè circa 0,05 $; per 10 prodotti al giorno circa 0,40-0,55 $.
+La regola d'onestà viene da ONESTA-RULES e dalla tutela dei consumatori. Il prodotto resta identico: forma, colore, etichetta, quantità e misura.
+
+L'AD confronta ogni foto nuova con le originali. Scarta quella che cambia il prodotto. Non inventa mai un lato che nessuno ha fotografato.
+
+Le foto originali non si cancellano mai. Si archiviano.
+
+## Cosa ha insegnato la prima prova vera
+
+La prova è del 2026-12-10, sull'hummus di Pane Quotidiano. È costata 0,35 $ in tutto.
+
+- Il modello che modifica le foto tiene identici il logo, il titolo e le scritte grandi.
+- Va bene per la principale e per l'ambientata. Tutte e due sono uscite con l'etichetta uguale all'originale.
+- Il testo piccolo invece lo cambia. Sul retro ha sbagliato delle lettere.
+- Sul fianco ha alterato i numeri della tabella nutrizionale: 18 g al posto di 19 g.
+- Quindi i lati con testo fitto non si fanno con l'AI. Si usano i pixel veri della foto.
+- Per i pixel veri serve un programma che scontorna, cioè toglie lo sfondo seguendo il bordo del prodotto.
+- Il taglio semplice fatto nella prova lascia bordi sfumati. La foto si legge, ma non è da catalogo.
+- Prima di consegnare, un programma legge il testo dell'etichetta con l'OCR. Lo legge sull'originale e sulla foto nuova.
+- Se una parola o un numero cambia, la foto si scarta da sola.
+- Anche la principale e il dettaglio sono ridisegnati dall'AI. Per la regola d'onestà vanno dichiarati con «Foto ritoccata con l'AI». Nicola può decidere diversamente.
+- Il costo misurato è circa 0,05 $ per prodotto, cioè 2 o 3 minuti di scheda.
+- Per 10 prodotti al giorno servono circa 0,40-0,55 $.
 
 ## Cosa costruire
 
-A. **Lato AD (ad-mycity)** — nella skill `schede-dalle-foto` un passo nuovo: un noleggio vast.ai per giro, con tutte
-   le schede del giro in fila, poi la macchina si distrugge. Modello di modifica foto con licenza commerciale (es.
-   Qwen-Image-Edit, Apache 2.0: verificare la licenza della versione esatta). Riusare `creativi/generatore/`
-   (`lancia.mjs`, tetto di spesa, guardiano che spegne, `registro-spese.jsonl`). Misurato su Qwen-Image: ~1,4 centesimi
-   a foto (skill `video-virali`).
-B. **Allergeni e ingredienti dall'etichetta** — l'AD li legge solo se l'etichetta è leggibile, altrimenti vuoto; mai
-   inventati. Arrivano come proposta «da confermare dal negozio»; un alimento va in vetrina solo dopo la conferma voce
-   per voce. Lente legale del senior `etichettatura-alimentare` nel collaudo.
-C. **Lato sito (mycity)** — la porta delle schede accetta fino a 5 foto per proposta (caricamento con tetto di
-   dimensione); Admin le mostra con approva/scarta per foto; all'approvazione entrano fra le immagini del prodotto;
-   la scheda pubblica mostra «Foto creata con l'AI» sulla foto 5; il negozio vede gli allergeni proposti da
-   confermare. Skill `armonia` per ciò che si vede.
+**A. Il lato dell'AD, nel repository ad-mycity.**
+
+- La skill `schede-dalle-foto` riceve un passo nuovo.
+- Ogni giro noleggia una sola scheda su vast.ai e mette in fila tutte le schede del giro.
+- Alla fine la macchina si distrugge.
+- Il modello deve avere una licenza commerciale. Quello provato è Qwen-Image-Edit-2509, Apache 2.0.
+- La licenza della versione esatta va verificata sulla sua pagina.
+- Si riusa il programma della prova: `creativi/generatore/foto-prodotto/lancia-foto.mjs`.
+- Si riusano anche il tetto di spesa, il guardiano che spegne la scheda e il registro delle spese di `creativi/generatore/`.
+
+**B. La lista letta dall'etichetta.**
+
+- L'AD li legge solo se l'etichetta si legge bene. Altrimenti lascia il campo vuoto.
+- Non li inventa mai.
+- Arrivano come proposta «da confermare dal negozio».
+- Un alimento va in vetrina solo dopo la conferma, voce per voce.
+- Nel collaudo guarda anche il senior `etichettatura-alimentare`, con la lente della legge.
+
+**C. Il lato del sito, nel repository mycity.**
+
+- La porta delle schede accetta fino a 5 foto per proposta, con un tetto di dimensione.
+- Admin mostra ogni foto accanto all'originale, con «Approva» e «Scarta» per ognuna.
+- Le foto approvate entrano fra le immagini del prodotto.
+- La scheda pubblica mostra la scritta sull'AI sulle foto che la richiedono.
+- Il negozio vede gli allergeni proposti e li conferma.
+- Per tutto quello che si vede vale la skill `armonia`.
 
 ## Con chi ci si incrocia
 
-- «AI seller panel integration» (`session_01R8112Kp8WKT5aGrpbLzs84`), mycity#432 + ad-mycity#1285: tocca gli stessi
-  file (schede dalle foto, Admin «Da approvare», vetrina automatica). Il lato sito si costruisce **sopra la #432 unita**,
-  o d'accordo con lei; migrazione dopo la 999zt.
-- **Nota della #432 (2026-12-10 00:22, via la coordinatrice): leggila prima di disegnare.** La scheda compilata dalle
-  foto c'è già nella #432. Il percorso è «Manda le foto» → porta dell'AD → «Da approvare» → in vendita da sola se è
-  completa. Lì passa anche il controllo fisso della scheda: `lib/products/controllo-della-scheda.ts`, funzione
-  `controllaLaScheda`. **Aggiornamento delle 00:55, verificato dall'AD su GitHub:** il controllo c'è sul ramo della #432
-  (`claude/optimistic-sagan-rprqvt`, testa 0826ff06). Ha cinque regole: vietato, contatti, promessa, allergeni,
-  numeri. La regola «allergeni» va letta prima di costruire la parte B: gli allergeni proposti dall'AI e confermati
-  dal negozio devono passare da lì senza essere bloccati e senza saltarla. Se il lavoro nuovo scrive i testi di un prodotto, usa la stessa porta e lo stesso controllo:
-  niente secondo percorso. Le foto generate invece non le guarda nessun controllo. Lì l'unico filtro è l'«Approva» di
-  Nicola, quindi la parte C deve mostrargli ogni foto accanto all'originale. Le domande sulla porta vanno alla
-  sessione della #432.
-- Coordinamento sessioni: `session_01R8112L5J5Chpf7sAHpqzYK`. Unioni: «Review PR e migration».
+- La sessione «AI seller panel integration» lavora su mycity#432 e ad-mycity#1285. Il suo indirizzo è `session_01R8112Kp8WKT5aGrpbLzs84`.
+- Tocca gli stessi file: le schede dalle foto, la pagina «Da approvare» e la vetrina automatica.
+- Il lato del sito si costruisce sopra la #432 unita, oppure d'accordo con quella sessione.
+- La migrazione viene dopo la 999zt.
+
+**La nota della #432, da leggere prima di disegnare.**
+
+- La scheda compilata dalle foto c'è già nella #432.
+- Il percorso è «Manda le foto», poi la porta dell'AD, poi «Da approvare». Se la scheda è completa, va in vendita da sola.
+- Su quel percorso passa il controllo fisso della scheda: la funzione `controllaLaScheda`.
+- Il controllo sta in `lib/products/controllo-della-scheda.ts`.
+- L'AD ha verificato su GitHub alle 00:55 che c'è, sul ramo `claude/optimistic-sagan-rprqvt` della #432.
+- Ha cinque regole: vietato, contatti, promessa, allergeni, numeri.
+- La regola «allergeni» va letta prima di costruire la parte B.
+- Gli allergeni confermati dal negozio devono passare quel controllo. Non devono essere bloccati e non devono saltarlo.
+- Se il lavoro nuovo scrive i testi di un prodotto, usa la stessa porta e lo stesso controllo. Niente secondo percorso.
+- Le foto generate invece non le guarda nessun controllo. L'unico filtro è l'«Approva» di Nicola.
+- Per questo Admin deve mostrargli ogni foto accanto all'originale.
+- Le domande sulla porta vanno alla sessione della #432.
+
+**Gli altri.** La coordinatrice delle sessioni è `session_01R8112L5J5Chpf7sAHpqzYK`. Le unioni le fa la sessione «Review PR e migration».
 
 ## Freni
 
-- Ogni noleggio vast.ai è 🔴: la prima prova su 1 prodotto vero (tetto 1 $) parte solo col sì scritto di Nicola; il giro
-  automatico solo con una sua firma permanente con tetto al mese, scritta in DECISIONI.
-- Niente deploy, niente migrazioni senza il suo ok; ogni modifica in una PR. Chi costruisce non collauda (skill
-  `collaudo`): lenti soldi, legge, dati.
-- Preventivo: al massimo 2 ondate, 12 sottoagenti, 2 milioni di token. Oltre, si chiede.
+- Ogni noleggio su vast.ai spende soldi veri.
+- La prima prova è partita solo col sì scritto di Nicola, del 2026-12-10 alle 00:13.
+- Il giro automatico di ogni giorno parte solo con una sua firma permanente, con un tetto al mese, scritta in DECISIONI.
+- Niente rilascio del sito e niente migrazioni senza il suo ok.
+- Ogni modifica va in una richiesta di unione.
+- Chi costruisce non collauda: vale la skill `collaudo`, con le lenti di soldi, legge e dati.
+- Il preventivo massimo è di 2 ondate, 12 sottoagenti e 2 milioni di token. Oltre, si chiede.
 
 ## Fatto vuol dire
 
-Un negozio manda 3 foto → al giro dopo in Admin ci sono la scheda, 5 foto e gli allergeni proposti → «Approva» → il
-prodotto ha le foto, e il negozio conferma gli allergeni. Provato una volta su un prodotto vero, col sì di Nicola.
+Un negozio manda 3 foto. Al giro dopo, in Admin ci sono la scheda, 5 foto e gli allergeni proposti.
+
+Nicola preme «Approva» e il prodotto ha le foto. Dopo il sì del negozio sulla lista, va in vetrina.
+
+Tutto questo provato una volta su un prodotto vero, col sì di Nicola.
 
 ## Prossimo passo
 
-Leggere `creativi/generatore/LEGGIMI.md`, la skill `schede-dalle-foto`, `lib/products/schede-dalle-foto.ts` nel sito;
-scrivere i casi da provare (dato → atteso); chiedere a Nicola il sì alla prova da 1 $.
+1. Leggere `creativi/generatore/LEGGIMI.md`.
+2. Leggere la skill `schede-dalle-foto`.
+3. Leggere nel sito `lib/products/schede-dalle-foto.ts`.
+4. Scrivere i casi da provare, ognuno con il dato e il risultato atteso.
+5. Aspettare il giudizio di Nicola sulle foto della prima prova.
