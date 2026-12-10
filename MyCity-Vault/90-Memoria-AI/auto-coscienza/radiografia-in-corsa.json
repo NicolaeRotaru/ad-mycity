@@ -1,67 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 23:40",
+  "aggiornato": "2026-12-10 23:51",
   "scansioni": [
-    {
-      "quando": "2026-11-01 01:08",
-      "casa": "marketplace",
-      "dimensione": "rls-database",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "migrations/168_niente_regali_in_euro_e_punti_spenti.sql": "df5012c8383b",
-        "migrations/178_falla_r83.sql": "e1d145a60705",
-        "migrations/179_l_interruttore_sull_ordine_non_si_accende_da_fuori.sql": "afab29fb831e",
-        "migrations/180_i_prodotti_non_recedibili.sql": "b6411f818529",
-        "migrations/184_il_reclamo_chiuso_libera_il_bonifico.sql": "85f245b2c6e5"
-      }
-    },
-    {
-      "quando": "2026-11-01 01:08",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "La rotta decide rimborsa un recesso con 1 centesimo già all'approvazione",
-        "Il recesso si chiude con 1 centesimo se il negozio lo approva con un importo",
-        "Dopo la 184 il compenso del fattorino parte anche con un reclamo interno aperto: è un cambio non dichiarato nella migrazione",
-        "Se il cliente ritira il reso mentre il negozio lo approva con rimborso, il reso resta Annullato coi soldi gia' usciti"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/cron/release-payouts/route.ts": "4dc8ab81689c",
-        "app/api/returns/[id]/avanza/route.ts": "f7c09274b6ba",
-        "app/api/returns/[id]/decide/route.ts": "f1277c8de9f4",
-        "app/api/returns/create/route.ts": "b29c48609d92"
-      }
-    },
-    {
-      "quando": "2026-11-01 01:08",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "Per il recesso su una riga, l'importo intero e' prezzo per quantita', non quanto il cliente ha pagato con sconto o credito",
-        "Il pulsante per ritirare il reso si raggiunge solo dal link «Richiedi reso», anche quando un reso e' gia' aperto",
-        "Il carrello dice «Reso entro 14 giorni» anche quando dentro c'è solo la torta esclusa"
-      ],
-      "nota": "",
-      "file": {
-        "app/cart/page.tsx": "831fa69a311b",
-        "app/orders/[id]/return/page.tsx": "b858261537ba",
-        "app/orders/page.tsx": "dc300a6d246d"
-      }
-    },
     {
       "quando": "2026-11-01 10:24",
       "casa": "macchina",
@@ -7524,6 +7464,63 @@
         ".claude/agents/account-negozi.md": "6aacda0f03f6",
         ".claude/agents/account-servizi.md": "58625af8e226",
         ".claude/agents/prodotto-servizi.md": "cd407fb9545d"
+      }
+    },
+    {
+      "quando": "2026-12-10 23:50",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 3,
+      "schede": [
+        "AR-1443",
+        "AR-1444",
+        "AR-1445"
+      ],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/RiquadroSveglia.tsx": "a26e1c42238b",
+        "pannello/src/components/ufficio/Ufficio.tsx": "a2d1f7dd98b8",
+        "pannello/src/lib/serratura.ts": "12a9d0384871",
+        "pannello/src/lib/store.ts": "2b0a10339605",
+        "pannello/src/lib/ufficio/caccia.ts": "a7be9100f2a8",
+        "pannello/src/lib/ufficio/compito.ts": "8e416e6dad85",
+        "pannello/src/lib/ufficio/sveglia.ts": "24c293e30463",
+        "pannello/src/lib/ufficio/via-ad.ts": "f3a4a0f5b1cb"
+      }
+    },
+    {
+      "quando": "2026-12-10 23:50",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 2,
+      "schede": [
+        "AR-1446",
+        "AR-1447"
+      ],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/ufficio/sveglia/route.ts": "d985ddabd9d7",
+        "pannello/src/app/api/ufficio/sveglie/route.ts": "df28df8e7478"
+      }
+    },
+    {
+      "quando": "2026-12-10 23:51",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/sveglie-senior.mjs": "3d84c850c4a4"
       }
     }
   ]
