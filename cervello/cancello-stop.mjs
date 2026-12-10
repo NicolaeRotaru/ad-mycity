@@ -1119,8 +1119,8 @@ function testoDiBase(percorso, da = null) {
 // somma a ogni lotto sotto un tetto che scende e non risale (AR-807).
 export const TETTO_TESTO = 200_000;
 
-// 10/12/2026 — LA CODA HA UN CAMPO SUO, 500.000 CARATTERI, PER FIRMA DI NICOLA. Testuale: «aumenta lo
-// spazio della coda a 500.000». La coda era a 198.801 caratteri su 200.000: le sessioni smettevano di
+// 10/12/2026 — LA CODA HA UN CAMPO SUO, 500.000 CARATTERI, PER FIRMA DI NICOLA. Testuale, alle 01:04: «aumenta lo
+// spazione della coda a 500.000». La coda era a 198.801 caratteri su 200.000: le sessioni smettevano di
 // accodare e le azioni finivano sparse nelle consegne, dove il Pannello non le mostra. La storia qui
 // sopra resta vera per tutti gli altri file, che restano a 200.000: si allarga solo la coda, e solo
 // il campo visivo — chi la legge la legge tutta fino a 500.000, quindi il ⚪ non nasconde niente.

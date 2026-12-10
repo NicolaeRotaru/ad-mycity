@@ -1,4 +1,4 @@
-// 10/12/2026 — Nicola: «aumenta lo spazio della coda a 500.000». La coda era a 198.801 caratteri su
+// 10/12/2026 — Nicola, alle 01:04: «aumenta lo spazione della coda a 500.000». La coda era a 198.801 caratteri su
 // 200.000 e le sessioni avevano smesso di accodare. Questa prova tiene la firma: la coda si legge
 // intera fino a 500.000, e tutti gli altri file restano al campo comune di 200.000.
 import { test } from "node:test";
