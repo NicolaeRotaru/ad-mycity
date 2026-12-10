@@ -1,35 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 02:13",
+  "aggiornato": "2026-12-10 12:38",
   "scansioni": [
-    {
-      "quando": "2026-10-31 01:45",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/workflows/ondata-snella.js": "674fc36222f2"
-      }
-    },
-    {
-      "quando": "2026-10-31 09:56",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/api/stripe/checkout/route.ts": "23b7e4b1c5f2"
-      }
-    },
     {
       "quando": "2026-10-31 09:56",
       "casa": "marketplace",
@@ -7644,6 +7616,39 @@
         "lib/agenzia/sito-dal-pulsante.ts": "f1b06aad0b0f",
         "lib/agenzia/sito-finito/leggi.ts": "c5561a13bb49",
         "lib/database.types.ts": "435ee340ff46"
+      }
+    },
+    {
+      "quando": "2026-12-10 12:38",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/agenti/n8n.ts": "a7d260161a82",
+        "lib/agenzia/bozze-in-attesa.ts": "d04c7d18850e",
+        "lib/agenzia/sito-dal-pulsante-pagina.ts": "64c1450d5e90",
+        "lib/agenzia/sito-dal-pulsante.ts": "fd69c4170df4",
+        "lib/agenzia/sito-finito/leggi.ts": "c5561a13bb49",
+        "lib/database.types.ts": "435ee340ff46"
+      }
+    },
+    {
+      "quando": "2026-12-10 12:38",
+      "casa": "marketplace",
+      "dimensione": "rls-database",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "migrations/999zt_il_sito_dal_pulsante_del_negozio.sql": "f268ddacdfb9"
       }
     }
   ]
