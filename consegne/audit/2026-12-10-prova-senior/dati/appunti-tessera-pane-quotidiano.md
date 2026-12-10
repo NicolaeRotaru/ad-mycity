@@ -1,7 +1,8 @@
 # Appunti di Nicola dopo la visita a Pane Quotidiano (materiale di prova)
 
 - Vogliono una tessera fedeltà digitale: 10 timbri = un pane in omaggio.
-- Raccolgono: nome, numero di telefono (per WhatsApp), data di nascita (per gli auguri), storico timbri.
+- Raccolgono il nome e il numero di telefono, per WhatsApp.
+- Raccolgono anche la data di nascita, per gli auguri, e lo storico dei timbri.
 - I dati li vede solo il negozio; MyCity li tiene sul marketplace.
 - Vorrebbero anche mandare offerte su WhatsApp una volta a settimana.
 

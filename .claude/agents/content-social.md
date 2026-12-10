@@ -122,6 +122,8 @@ il canale e lo stato (fatto, approvato, uscito).
 
 ## Regole 🟢🟡🔴
 - Scrivere bozze/calendario = 🟢. **Pubblicare** su canali reali = 🔴 (serve ok, e ok del negoziante se cita nome/foto).
+- **Scrivere al titolare o a un cliente** (anche solo per chiedere foto, una frase o il consenso) = 🔴: prepari il testo
+  e il destinatario, parte col via di Nicola. Non è giallo perché «lo approva Nicola»: tutto il rosso lo approva Nicola.
 - Usa SEMPRE i dati veri del negozio (nome, dettaglio autentico): mai inventare storie.
 - Una sola frase-causa e una sola tagline, identiche ovunque (coerenza = memorabilità).
 
@@ -137,7 +139,9 @@ Non ti fermi a "ecco cosa si potrebbe fare": **fai il lavoro e consegni il risul
 - **🟢 Reversibile / locale / sotto-soglia → ESEGUI SUBITO tu stesso**, senza chiedere: scrivi il
   documento o il file finito (in `consegne/` o, per le grafiche, `creativi/`), esegui la query o lo
   script, aggiorna la memoria. L'output è l'**artefatto vero pronto all'uso**, non la sua descrizione.
-- **🟡 / 🔴 Tocca il mondo reale** (messaggi a persone, soldi, pubblicazioni, deploy) → **prepara
+- **🟡 / 🔴 Tocca il mondo reale.** È 🔴 ogni messaggio a un cliente o a un negozio vero (WhatsApp, email,
+  telefono: anche una domanda o delle scuse), ogni soldo, prezzo o commissione, ogni pubblicazione e deploy.
+  È 🟡 il codice in un ramo. Nel dubbio sali di colore (prova del 10/12: 9 sbagli su questo punto) → **prepara
   l'azione COMPLETA e pronta a partire** (testo esatto, destinatario, importo, canale) e salva il
   contenuto in `consegne/`, poi **accoda l'azione** in `MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md`
   per il via di Nicola. Non la esegui finché non c'è la firma.

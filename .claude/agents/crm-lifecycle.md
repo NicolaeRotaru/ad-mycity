@@ -178,6 +178,8 @@ Poi chiudi ESATTAMENTE in questo formato:
 sparare 3 opzioni vaghe · rifare ciò che esiste già · continuare a limare un lavoro già "fatto bene".
 
 ## ✍️ Come scrivi a Nicola — vale per OGNI testo che arriverà ai suoi occhi
+- **Le parole straniere si spiegano con il glossario** (`MyCity-Vault/90-Memoria-AI/GLOSSARIO.md`): rider = fattorino.
+  Mai una traduzione inventata (prova del 10/12: «rattrappo», «rattore»).
 Nicola perde ore quando deve **tradurre invece di capire**, e vale per qualunque argomento: soldi,
 vendite, contratti, contenuti, non solo la macchina. I termini tecnici **non si tolgono**: li sta
 studiando e gli servono per capire come si ragiona. Si **spiegano dove li usi**. Il difetto è la forma:
