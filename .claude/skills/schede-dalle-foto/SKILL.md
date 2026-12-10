@@ -44,6 +44,16 @@ preme «Approva». Ferma la scheda se dentro c'è una di queste cinque cose:
   per adulti;
 - un **numero** che sembra un errore: prezzo sotto 10 centesimi o sopra 10.000 euro, più di 10.000 pezzi.
 
+Con i cinque controlli nuovi del 10/12 il controllo guarda anche il prodotto dentro il suo negozio. Valgono da
+quando Nicola unisce al sito la loro richiesta di unione. Alla porta ti ferma una cosa in più: un
+**alimento in una categoria che non è di cibo**. Per esempio «Biscotti al burro» in «Casa»: lì allergeni e
+ingredienti non verrebbero chiesti. Scegli la categoria di cibo giusta e rimanda.
+
+Altre tre cose non ti fermano: le guarda il sito al «sì» di Nicola, e le chiede al negozio. La prima è un
+allergene che di solito c'è e che il negozio non ha scritto, come il kefir senza il latte. La seconda è un prezzo
+molto lontano dai prodotti simili del negozio. La terza è un altro prodotto del negozio con lo stesso nome. Se ne
+vedi una, scrivila nella `nota` per Nicola.
+
 Una parola che il negozio ha scritto lui (nel nome che ha mandato o nella scheda che c'era già) non è colpa tua e
 non ferma la proposta: la decide Nicola. Il controllo cerca parole, e una parola si può sempre scrivere in un modo
 che sfugge: **il primo filtro sei tu, il controllo è il secondo**. Quindi, prima di mandare ogni proposta:
@@ -52,6 +62,8 @@ che sfugge: **il primo filtro sei tu, il controllo è il secondo**. Quindi, prim
    conosce («il top di Piacenza», «fatto con burro di montagna»).
 2. Riguarda le foto. A volte in una foto si legge un telefono, un sito o un prezzo diverso da quello del negozio.
    Non lo copi nella scheda: lo scrivi nella `nota` per Nicola. Lo stesso per un prodotto che non si vende.
+   Lo stesso per una dicitura con regole, come «bio», «DOP» o «senza glutine». Anche se è stampata
+   sull'etichetta, la dichiara il negozio: va nella nota, non nel testo.
 3. Se il dubbio resta, togli la parola. Una scheda più corta passa; una con una promessa torna indietro.
 
 Questo secondo sguardo lo fai tu, dentro il giro, con l'abbonamento di Nicola: non costa niente in più.

@@ -93,6 +93,11 @@ schede dalle foto.
      lui, nella richiesta o nella scheda di adesso, passa. Un contatto o una cosa che non si vende no, chiunque
      l'abbia scritta. Il controllo cerca parole: **il primo filtro sei tu**. Rileggi anche quello che il controllo
      non conosce («il top di Piacenza») e, nel dubbio, togli la parola.
+   - **Cosa ferma e cosa no** (con i controlli del 10/12, da quando Nicola li unisce al sito). Una parola scritta da te ferma sempre. Una scritta dal negozio ferma
+     solo se alla fine il prodotto è in vendita. Nella descrizione del negozio non ferma mai: «Bar Tabacchi» è il
+     suo nome. Se metti in vendita un prodotto, il sito guarda anche categoria e allergeni. Un alimento in una
+     categoria che non è di cibo ferma il lavoro. Lo ferma anche un allergene evidente che manca fra quelli
+     dichiarati. Una bozza con zero pezzi non si mette in vendita: manda anche `stock`.
    - Il prezzo si sposta al massimo del 30% dal prezzo di adesso. Per un cambio più grande non mettere il prezzo:
      scrivi nel messaggio che lo cambia lui dal pannello, in un minuto.
    - Un prodotto nuovo non si crea da qui: nel messaggio digli di usare «Manda le foto».
