@@ -143,13 +143,15 @@ Dettagli: `consegne/prova-di-vita/2026-12-06/rspp.md`.
 
 ### 🔴 #330 — Chiedi a un commercialista se MyCity può restare senza partita IVA fino a 5.000 euro · ⏳ accodata 2026-12-06 23:58 · @commercialista
 
+**Aggiornamento 2026-12-11 00:15:** hai scelto la strada B. Finché non apri la partita IVA, MyCity non incassa niente: niente canoni, niente 10%, contanti interi al negozio. È scritto nel registro, e le tre voci qui sotto sono sospese. Resta da fare la domanda a un commercialista abilitato.
+
 **Aggiornamento 2026-12-10 14:05:** otto senior hanno letto la notizia e hanno risposto. La tua scelta fra A e B sistema anche tre voci del registro che oggi si contraddicono. La prima è il pagamento in contanti dal secondo mese (`sdg.pagamento`). La seconda è il listino, che dice «per ora si paga in contanti» (`pricing.abbonamento`). La terza è il 10% tolto dal bonifico o messo nella fattura del mese (`pricing.commissione`). Con la A restano come sono, dopo aver aperto la partita IVA. Con la B si sospendono finché non la apri. Finanza e contabilita consigliano la A prima del primo incasso vero. Il commercialista consiglia la B adesso, che costa 0 euro, e la A prima del primo canone vero. Restano due domande. I 5.000 euro sono all'anno, al mese o in tutto? SDG ha una partita IVA sua?
 
 **In parole semplici.** Il 10/12 hai detto due cose. Caffè di Piacenza era una prova: MyCity non incassa ancora niente. E la partita IVA la apri solo quando il fatturato arriva a 5.000 euro. Contabilita e il commercialista della squadra dicono che quella soglia vale per il lavoro occasionale, non per un'impresa come MyCity.
 
 **Cosa cambia per te.** Sai prima del primo incasso vero se puoi aspettare o se devi aprirla. Esempio: l'ordine di Pane Quotidiano del 1/12 vale 18 euro; se viene consegnato, MyCity trattiene il 10%: 1,80 euro, o 1,50 se 3 dei 18 euro sono la consegna. In tutti e due i casi è già un incasso.
 
-**Cosa devi fare tu.** Decidi fra A e B. Con la A apri la partita IVA prima del primo incasso vero. Con la B aspetti ad aprirla, e intanto i soldi veri restano fermi. Poi porta a un commercialista abilitato la domanda qui sotto.
+**Cosa devi fare tu.** La scelta è fatta: strada B, l'11/12. Adesso porta a un commercialista abilitato la domanda qui sotto.
 
 **Cosa non ho verificato.** Il parere viene da due senior, non da un professionista. Sanzioni e contributi del 2026 vengono da siti specializzati, non dalla Gazzetta Ufficiale.
 
@@ -214,6 +216,8 @@ Dettagli: l'elenco è `consegne/radiografia/2026-12-04-funzione/da-riservare.txt
 
 ### 🔴 #325 — Decidi come il sito dice il prezzo ai negozi · ⏳ accodata 2026-12-04 16:05 · @pricing-scientist
 
+**Aggiornamento 2026-12-11 00:15:** con la strada B la card si sblocca. La frase resta senza il 10%, che oggi MyCity non trattiene.
+
 **Aggiornamento 2026-12-10 14:05:** la frase proposta prima prometteva un 10% da pagare. Senza partita IVA non si scrive (`fiscale.partita-iva`). Finché non scegli fra A e B nella card #330 questa card resta ferma.
 
 **In parole semplici.** Su tutto il sito, e anche nella nuova pagina d'ingresso, la frase del prezzo dice: «Nessun canone finché non incassi con MyCity». Chi la legge capisce che dopo il primo incasso arriva un canone. Ma il 2 dicembre hai deciso che stare su MyCity non costa niente: gli abbonamenti sono i servizi, a parte.
@@ -221,12 +225,12 @@ Esempio: la titolare di una merceria arriva dal link della sua associazione e le
 
 **Cosa cambia per te.** Con la frase giusta il messaggio delle associazioni e la pagina dicono la stessa cosa. Il negozio non scopre un dubbio sul prezzo proprio quando decide se entrare.
 
-**Cosa devi fare tu.** Scegliere la frase. Finché non c'è la partita IVA propongo solo: «Entrare su MyCity è gratis, senza canone.» Il 10% si aggiunge dopo la tua scelta fra le due strade della card #330. Poi decidere se cambiarla anche nei Termini del sito, che usano la stessa frase.
+**Cosa devi fare tu.** Scegliere la frase. Finché non c'è la partita IVA propongo solo: «Entrare su MyCity è gratis, senza canone.» Il 10% torna nella frase il giorno in cui apri la partita IVA. Poi decidere se cambiarla anche nei Termini del sito, che usano la stessa frase.
 
 **Cosa non ho verificato.** Se nei Termini la frase ha un peso legale diverso. Va chiesto al legale prima di cambiarla lì.
 
 Cosa cambia: la frase del prezzo dice «gratis, senza canone» su tutte le pagine dei negozi, invece di lasciar intendere un canone dopo il primo incasso.
-Se va bene: il reparto tecnico cambia la frase in un ramo del sito. I Termini aspettano il parere del legale. Il 10% torna nella frase solo con la strada A.
+Se va bene: il reparto tecnico cambia la frase in un ramo del sito. I Termini aspettano il parere del legale. Il 10% torna nella frase solo dopo l'apertura della partita IVA.
 
 Dettagli: la frase viene da `fraseCanone` in `app/seller/earnings/commissione.ts`, nel ramo con l'abbonamento spento. La usano `FRASE_PREZZO_NEGOZI` e `CANONE_NEGOZI`. Compare su home, `/sell`, FAQ, aiuto, area venditori, Termini e `/entra`. Il fatto è `pricing.mycity_gratuita` nel registro. L'ha trovata il collaudo del 4/12 sulla pagina `/entra`.
 
@@ -2241,6 +2245,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
   1. **Contanti come oggi (consigliata):** le carte passano da Stripe, i contanti restano col tuo bonifico del lunedì sull'IBAN. Io sistemo le frasi di «Guadagni», delle domande frequenti e della lista «pronto a incassare» per dire tutte e due le cose. Un negozio senza conto Stripe resta solo in contanti.
   2. **Tutto da Stripe:** anche i contanti li versa Stripe, dal giorno dopo il tuo ultimo lunedì a mano. Le frasi sono già giuste, ma ogni negozio deve aprire il conto Stripe per ricevere qualunque soldo, e tu devi caricare i contanti incassati sul saldo Stripe.
   Poi, in tutti e due i casi, su Vercel vanno quattro chiavi: `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_CONNECT_WEBHOOK_SECRET`. Oggi non ce n'è nessuna. Su Stripe va attivato Connect, per collegare i conti dei negozi, con i dati di chi incassa. Questa è ancora la domanda aperta su MyCity o SDG.
+- **Aggiornamento 2026-12-11 00:15:** hai scelto la B. Quando accendi la carta, il negozio riceve tutto, senza trattenuta.
 - **Aggiornamento 2026-12-10 14:05 (finanza):** prima va scelta la strada A o B della card #330. Con la B la carta si accende senza la trattenuta del 10%, e la prova del versamento al negozio si fa con commissione 0.
 - **Cosa cambia:** un cliente di Pane Quotidiano paga la focaccia con la carta, appena il fornaio ha finito la verifica del suo conto Stripe. Fino ad allora per lui resta solo il contante.
 - **Se va bene:** fai tu un pagamento vero da pochi euro e lo seguiamo fino al bonifico del negozio, prima di dirlo ai clienti.

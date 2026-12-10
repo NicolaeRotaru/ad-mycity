@@ -1,12 +1,12 @@
 {
-  "data": "2026-12-10 13:05",
+  "data": "2026-12-11 00:14",
   "esito": "ok",
-  "copertura": 3329,
+  "copertura": 3349,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
-  "fatti_totali": 108,
-  "cacce_aperte": 206,
-  "file_scansionati": 3329,
+  "fatti_totali": 109,
+  "cacce_aperte": 210,
+  "file_scansionati": 3349,
   "incoerenze": [],
   "cacce": [
     {
@@ -628,6 +628,12 @@
       "copie_trovate": 0
     },
     {
+      "fatto": "pricing.abbonamento",
+      "pattern": "Dal 06/12/2026 alle 23:05 (tabella dei limiti firmata da Nicola) il listino di MyCity ha due livelli, con limiti al mese. ① GRATIS, per sempre: SDG passa 1 volta e fa 30 foto e 10 video; 30 storie, una al giorno; 15 contenuti (post, caroselli, reel) su Instagram e Facebook; Google con risposte a 10 recensioni e 1 aggiornamento della scheda; sito web fino a 5 pagine con 2 modifiche; analisi di mercato e di business con 1 rapporto, 6 concorrenti e 1 domanda. ② L'ABBONAMENTO, uno solo: 100 euro al mese, 10 volte la versione gratis (Nicola, 06/12/2026: «10x di performance»): SDG passa 2 volte e fa 300 foto e 100 video; 300 storie, fino a 10 al giorno; 150 contenuti su Instagram, Facebook, TikTok e Google; Google con risposte a 100 recensioni e 10 aggiornamenti; sito fino a 7 pagine con 20 modifiche; analisi con 1 rapporto a settimana, 8 concorrenti e 10 domande. Dove non c'è il 10 volte è scelta dell'AD firmata da Nicola: le visite di SDG (una squadra fa circa 70 visite al mese), le pagine del sito, i concorrenti e i rapporti di analisi. Il primo mese dell'abbonamento è gratis, una volta sola per attività e non all'indietro; si può disdire anche nel mese gratis. Le tre fasce di prima (Base, Business, Premium) non si vendono più: Business e Premium già venduti diventano abbonamento, Base diventa gratis, chi non ha abbonamento è nella versione gratis. Caffè di Piacenza era una prova di Nicola, non un cliente: non c'è un canone vero da abbassare (clienti.reali, 10/12/2026). Restano come prima: stare su MyCity è gratis col 10% sui prodotti venduti tramite MyCity (pricing.mycity_gratuita, pricing.commissione); nessun vincolo, disdetta con 30 giorni di preavviso; per ora si paga in contanti (sdg.pagamento). Sono servizi di MyCity realizzati da SDG (sdg.abbonamenti). Pane Quotidiano resta com'è finché Nicola non dice altro.",
+      "dal": "2026-12-11 00:14",
+      "copie_trovate": 0
+    },
+    {
       "fatto": "pricing.commissione",
       "pattern": "10% sul venduto tramite la piattaforma, scritto «IVA inclusa» (scelta 13 della carta #209, firmata il 2026-10-26; l'IVA la conferma il commercialista), e serve a pagare la consegna: non è un margine sullo scontrino che il negozio faceva già. Nicola, 11/8/2026. Regge insieme al paletto «zero commissioni» proprio per questo — la percentuale sta solo sugli ordini portati da MyCity, cioè su denaro nuovo, e copre il costo di portarli. In un pitch va detta così, mai la sola frase «zero commissioni».",
       "dal": "2026-11-01 12:18",
@@ -1180,6 +1186,12 @@
       "copie_trovate": 0
     },
     {
+      "fatto": "pricing.mycity_gratuita",
+      "pattern": "MyCity è gratuita per i negozi: entrare e stare su MyCity non costa niente. Si pagano solo i servizi (la versione gratis con un limite al mese, oppure l'abbonamento unico da 100 euro al mese, che vale 10 volte la versione gratis: vedi pricing.abbonamento, listino del 05/12/2026). La consegna non ci fa guadagnare: quello che paga il cliente va ai corrieri. Il 10% sul venduto (pricing.commissione) ripaga tutto il resto, quindi quello che avanza sono spiccioli: MyCity in pratica guadagna solo sull'abbonamento ai servizi. Per questo MyCity vuole dentro tutte le attività di Piacenza: essendo gratuita, è più facile farle entrare. Per ora però entrano solo le attività di alimentari (Nicola, 7/12/2026; vedi negozi.ingresso), anche solo col negozio e senza servizi. Un negozio entrato gratis ha il titolare dentro e vende (Nicola, 2026-12-01 verso le 17:40: «Sì, entra e vende»): il venditore segna «Sì, su MyCity» e nessun abbonamento, il titolare conferma dal link ed entra nella sua pagina, Nicola lo approva e da lì si vede sul marketplace anche senza abbonamento e vende col 10%. Stare su MyCity e l'abbonamento ai servizi sono due scelte separate (Nicola, 02/12/2026: «uno non esclude l'altro»): chi vuole solo i servizi può non stare sul marketplace. Quello che il venditore ha scelto, il titolare dal link lo vede e non lo cambia; quello che il venditore ha lasciato vuoto, lo sceglie il titolare.",
+      "dal": "2026-12-11 00:14",
+      "copie_trovate": 0
+    },
+    {
       "fatto": "social.ritmo",
       "pattern": "Nessuna campagna a pagamento: solo crescita organica",
       "dal": "2026-12-03 23:51",
@@ -1244,6 +1256,18 @@
       "pattern": "Abbassare a 100 euro il canone di Caffè di Piacenza",
       "dal": "2026-12-10 13:01",
       "copie_trovate": 0
+    },
+    {
+      "fatto": "fiscale.partita-iva",
+      "pattern": "La scelta fra A e B è di Nicola e non è ancora fatta",
+      "dal": "2026-12-11 00:14",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "fiscale.partita-iva",
+      "pattern": "Nicola, 10/12/2026 12:50: partita IVA e regime fiscale (il forfettario) li rinvia. Non apre la partita IVA finché MyCity non arriva a 5.000 € di fatturato. Da chiarire con lui se i 5.000 € sono all'anno, al mese o in tutto. Finché la partita IVA non c'è, MyCity non può emettere fatture: nessun senior scrive o promette «IVA inclusa», «fattura» o un prezzo da pagare adesso. Parere contrario di contabilita e commercialista (due senior, non un professionista abilitato), 10/12/2026 12:53: i 5.000 € sono il tetto dei contributi per il lavoro occasionale, non un permesso per un'impresa con sito sempre aperto e incassi ricorrenti, che apre la partita IVA entro 30 giorni dall'inizio. Le due strade proposte: A) aprirla in forfettario prima del primo incasso vero; B) restare a zero incassi veri (niente canoni, niente trattenuta del 10%, contanti della consegna interi al negozio) finché non la apre. La scelta fra A e B è di Nicola e non è ancora fatta; la conferma va chiesta a un commercialista abilitato.",
+      "dal": "2026-12-11 00:14",
+      "copie_trovate": 0
     }
   ],
   "esenzioni_default": [
@@ -1254,6 +1278,8 @@
     "MyCity-Vault/90-Memoria-AI/Report/",
     "MyCity-Vault/90-Memoria-AI/auto-coscienza/",
     "MyCity-Vault/90-Memoria-AI/registro-fatti.json",
+    "MyCity-Vault/90-Memoria-AI/giri-della-notizia.json",
+    "MyCity-Vault/90-Memoria-AI/giri-in-sospeso/",
     "memoria-squadra/"
   ],
   "istruzioni": "Memoria coerente: nessuna copia vecchia nei file vivi."
