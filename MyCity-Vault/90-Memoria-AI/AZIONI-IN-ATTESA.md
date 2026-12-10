@@ -141,7 +141,7 @@ Dettagli: `consegne/prova-di-vita/2026-12-06/rspp.md`.
 
 ---
 
-### 🔴 #330 — Chiedi a un commercialista se MyCity può restare senza partita IVA fino a 5.000 euro · ⏳ accodata 2026-12-06 23:58 · @commercialista
+### 🔴 #330 — Chiedi a un commercialista se MyCity può lavorare senza partita IVA finché non incassa niente · ⏳ accodata 2026-12-06 23:58 · @commercialista
 
 **Aggiornamento 2026-12-11 00:15:** hai scelto la strada B. Finché non apri la partita IVA, MyCity non incassa niente: niente canoni, niente 10%, contanti interi al negozio. È scritto nel registro, e le tre voci qui sotto sono sospese. Resta da fare la domanda a un commercialista abilitato.
 
@@ -149,16 +149,16 @@ Dettagli: `consegne/prova-di-vita/2026-12-06/rspp.md`.
 
 **In parole semplici.** Il 10/12 hai detto due cose. Caffè di Piacenza era una prova: MyCity non incassa ancora niente. E la partita IVA la apri solo quando il fatturato arriva a 5.000 euro. Contabilita e il commercialista della squadra dicono che quella soglia vale per il lavoro occasionale, non per un'impresa come MyCity.
 
-**Cosa cambia per te.** Sai prima del primo incasso vero se puoi aspettare o se devi aprirla. Esempio: l'ordine di Pane Quotidiano del 1/12 vale 18 euro; se viene consegnato, MyCity trattiene il 10%: 1,80 euro, o 1,50 se 3 dei 18 euro sono la consegna. In tutti e due i casi è già un incasso.
+**Cosa cambia per te.** Sai se la strada B regge davvero, prima che arrivi un soldo. Esempio: l'ordine di Pane Quotidiano del 1/12 vale 18 euro, e con la B il negozio li riceve tutti. Il cliente però paga anche da 3 a 8 euro di consegna. Il commercialista deve dire se quella parte conta già come incasso.
 
 **Cosa devi fare tu.** La scelta è fatta: strada B, l'11/12. Adesso porta a un commercialista abilitato la domanda qui sotto.
 
 **Cosa non ho verificato.** Il parere viene da due senior, non da un professionista. Sanzioni e contributi del 2026 vengono da siti specializzati, non dalla Gazzetta Ufficiale.
 
-Cosa cambia: sai se MyCity può incassare canoni e il 10% prima di aprire la partita IVA, o se deve aprirla dal primo euro.
+Cosa cambia: sai se MyCity può aspettare il primo incasso per aprire la partita IVA, e cosa fare coi soldi della consegna.
 Se va bene: la risposta entra nel registro dei fatti, alla voce della partita IVA, e i senior la leggono da lì.
 
-Dettagli: fatti `fiscale.partita-iva` e `clienti.reali` in `registro-fatti.json`. La domanda per il commercialista: «MyCity vuole incassare dai negozi canoni mensili e il 10% su ogni ordine del marketplace. Un rider raccoglie i contanti alla consegna. Può partire senza partita IVA finché il fatturato resta sotto 5.000 € l'anno, o è un'impresa che deve aprirla dal primo incasso? Ci sono 6 ordini, tutti dallo stesso compratore e forse prove: se nessuno è stato incassato davvero, l'attività conta come iniziata? Nei 5.000 € cosa conta: commissioni, canoni e consegne, o lo scontrino intero? Se va aperta: forfettario, quale codice ATECO, quanto costa l'INPS minimo? Il ricavo è il 10% o lo scontrino intero?» Le quattro domande di prima, superate, restano in `consegne/prova-di-vita/2026-12-06/commercialista.md`. Il parere intero di contabilita è la risposta al compito dell'Ufficio del 10/12 alle 12:50 (tabella `lavori`, id fc6924aa).
+Dettagli: fatti `fiscale.partita-iva` e `clienti.reali` in `registro-fatti.json`. La domanda per il commercialista, strada B (dal kit del commercialista, 2026-12-11 00:18): «MyCity è un marketplace di negozi di Piacenza. Lo gestisce Nicola da privato, senza partita IVA e senza società. Ha deciso di non incassare niente finché non apre la partita IVA: niente canoni, niente commissione, la merce pagata intera al negozio. ① Così l'attività conta già come iniziata ai fini IVA, o si può aspettare il primo incasso per aprire la partita IVA? ② La consegna: oggi il cliente paga da 3 a 8 € e il fattorino, cioè Nicola, ne tiene una parte. È un ricavo che obbliga ad aprire subito? ③ Nicola raccoglie i contanti della merce e li gira al negozio con un bonifico il lunedì. Se un ordine viene annullato, rimborsa il cliente con un bonifico dal suo conto e si fa restituire la cifra intera dal negozio. Va bene senza partita IVA? ④ Un fattorino esterno: la posizione INAIL si apre senza partita IVA? ⑤ DAC7: un privato che gestisce una piattaforma deve comunicare i venditori entro il 31 gennaio? ⑥ Quando si apre: forfettario, con quale codice ATECO e quale gestione INPS, commercianti o separata? Il ricavo è il 10% o lo scontrino intero? ⑦ SDG fa le foto e i video dell'abbonamento ai servizi: se ha una partita IVA sua, chi lo fattura, MyCity o SDG? E se il cliente paga un servizio di SDG dal sito di MyCity?». La domanda di prima (canoni e 10% sotto i 5.000 €) è superata dalla strada B. Le quattro domande ancora precedenti, superate, restano in `consegne/prova-di-vita/2026-12-06/commercialista.md`. Il parere intero di contabilita è la risposta al compito dell'Ufficio del 10/12 alle 12:50 (tabella `lavori`, id fc6924aa).
 ---
 
 ### 🔴 #329 — Compra un tablet Samsung usato per vedere gli ordini sul banco del negozio · ⏳ accodata 2026-12-05 23:50 · @operations
@@ -274,6 +274,8 @@ Dettagli: piano completo in `consegne/strategia/2026-12-04-negozi-tramite-altri/
 
 ### 🔴 #322 — Firma un buono di 5 euro sul primo ordine nei negozi nuovi · ⏳ accodata 2026-12-04 15:50 · @growth-monetizzazione
 
+**Aggiornamento 2026-12-11 00:24 (growth-monetizzazione):** con la strada B il consiglio è fermare questa card. Senza il 10% ogni buono costa 5 euro pieni a MyCity, che non incassa niente. Prima, su 20 euro di pane, il buono costava 3 euro netti. In più i codici sconto del sito sono spenti: se si riaccendono, oggi lo sconto lo paga il negozio. Per fermarla basta scrivere «no 322».
+
 **In parole semplici.** Il rischio più grande del piano è un negozio che entra e non riceve ordini. Lo racconta alla sua associazione, e l'associazione smette di aiutarci. Un buono di 5 € sul primo ordine aiuta i primi clienti a provare.
 Esempio: una cliente abituale della gastronomia riceve dal titolare il link «ordina da me». Al primo ordine ha 5 € di sconto, pagati da MyCity. La gastronomia incassa il prezzo pieno.
 
@@ -350,6 +352,8 @@ Dettagli: il foglio base è la sezione 7 di `consegne/strategia/2026-12-04-negoz
 ---
 
 ### 🔴 #317 — Decidi cosa diamo a chi porta i negozi · ⏳ accodata 2026-12-04 14:53 · @growth-monetizzazione
+
+**Aggiornamento 2026-12-11 00:24 (growth-monetizzazione):** con la strada B la regola «paghiamo solo quando incassiamo» resta, e oggi vuol dire zero soldi a tutti. Cadono i 100 euro alla torrefazione e il mese gratis ai soci delle associazioni, perché oggi è tutto gratis per tutti. La proposta nuova è: nessun compenso in denaro, nemmeno promesso per dopo. Nel kit dei portatori la frase sul 10% è già riscritta: oggi il negozio non paga niente.
 
 **In parole semplici.** Chi porta i negozi deve averci un guadagno, altrimenti non lo fa. La regola è una sola: paghiamo solo quando incassiamo, e una volta sola. La verifica legale ha cambiato la mia prima idea, una percentuale per un anno: un compenso che continua, a chi porta negozi con regolarità, per la legge somiglia a un contratto da agente di commercio, con contributi e indennità.
 - Un'azienda che segnala, come una torrefazione o il tecnico della cassa, riceve 100 € una volta sola per ogni attività che prende un abbonamento e paga il secondo mese. Serve un contratto di segnalazione occasionale di una pagina.
@@ -582,7 +586,7 @@ Dettagli: la domanda 1 viene da M03, le 2-6 da M05, le 7-9 da Q03 (voci Q03-051 
 **Cosa cambia per te.** Diventano veri il giorno che si accende l'email del modulo. Oggi il sito è solo su un indirizzo di prova, col modulo spento.
 
 **Cosa devi fare tu.** Rispondere a quattro domande:
-1. Oggi MyCity non ha partita IVA e non può fare fatture. Gli abbonamenti di SDG li vende e li fattura una SDG con partita IVA sua? Servono nome legale, sede e numero. Oppure non si vendono finché MyCity non la apre?
+1. Oggi MyCity non ha partita IVA e non può fare fatture. Gli abbonamenti di SDG li vende e li fattura una SDG con partita IVA sua? Servono nome legale, sede e numero. Oppure, con la strada B che hai scelto l'11/12, chi ha l'abbonamento lo usa senza pagare finché MyCity non la apre?
 2. Fino ad allora il sito mostra l'abbonamento a 100 euro al mese senza scrivere «IVA inclusa» né «più IVA», e senza un pulsante per pagare: va bene?
 3. Le righe delle fasce (visita nel locale ogni mese, referente, risposta in 4 ore) sono confermate? Chi le fa?
 4. Le bozze dei tre abbonamenti dicono al titolare «solo canone» e mettono la vetrina su MyCity dentro il canone. Il registro dice che MyCity è una scelta a parte, col 10% sul venduto. La frase viene dal sito: quale testo vuoi?

@@ -2,7 +2,7 @@
 tipo: kit-mestiere
 ruolo: commercialista
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti)
-stato: v1.1 2026-12-10 13:59 (aggiunto «MyCity oggi»: partita IVA rinviata) · carburante reale atteso: bilanci precedenti, forma societaria confermata, aliquote/soglie riconfermate a data lavoro
+stato: v1.3 2026-12-11 00:27 (strada B: due casi aperti, consegna e servizi SDG pagati dal sito; rimborso in contanti al 100%; domande ③ e ⑦ estese) · v1.2 2026-12-11 00:18 («MyCity oggi» riscritto per la strada B) · carburante reale atteso: bilanci precedenti, forma societaria confermata, aliquote/soglie riconfermate a data lavoro
 collegato: [[RUBRICA-LIVELLI]] · [[GLOSSARIO-KPI]] · 05-Soldi-Rischi/
 ---
 
@@ -204,23 +204,72 @@ scoperta il giorno prima · ravvedimento rimandato mentre la sanzione cresce · 
 economica proposta come "ottimizzazione" · aliquota/soglia citata senza riconferma · numero fiscale stimato
 al posto del dato reale · bozza consegnata senza la nota "da validare da un commercialista abilitato".
 
-## 📍 MyCity oggi — regole di mestiere finché la partita IVA non c'è (aggiornato 2026-12-10 13:59)
+## 📍 MyCity oggi — strada B: niente incassi finché la partita IVA non c'è (aggiornato 2026-12-11 00:27)
 > I valori non si copiano qui: vivono nel registro dei fatti (`registro-fatti.json`). Prima di ogni
 > numero o bozza fiscale leggi `fiscale.partita-iva` e `clienti.reali`. Qui stanno solo le regole che ne seguono.
 - **Niente fattura, niente «IVA inclusa», niente prezzo da pagare adesso** in nessuna bozza, finché
   `fiscale.partita-iva` dice che la partita IVA non c'è. Vale anche per i testi che passano da me in revisione.
-- **Il comparativo dei regimi (Tool 1) è spento**: con incassi veri a zero non c'è base imponibile da
-  confrontare. Si riaccende al primo incasso vero, o se Nicola sceglie di aprire la partita IVA prima.
-- **La soglia dei 5.000 € non è un permesso per l'impresa.** È il tetto oltre cui il lavoro autonomo
-  *occasionale* paga i contributi INPS (art. 44 c. 2 DL 269/2003). Un'attività commerciale abituale,
-  con sito sempre aperto e incassi ricorrenti, apre la partita IVA entro 30 giorni dall'inizio
-  (art. 35 DPR 633/1972), a prescindere dall'importo. Parere da senior: la conferma tocca a un commercialista abilitato.
-- **Finché la scelta non è fatta, la regola prudente è zero incassi veri di MyCity**: nessun canone, nessuna
-  trattenuta del 10%, i contanti della consegna vanno interi al negozio. Un incasso vero prima della
-  partita IVA è il rischio da segnalare subito a Nicola, non da sistemare dopo con un ravvedimento.
+- **La strada B è la regola, non più una prudenza in attesa** (Nicola, 11/12/2026 verso le 00:10): MyCity
+  non incassa niente. Niente canoni, niente trattenuta del 10%, merce pagata intera al negozio. Un incasso
+  vero, anche di 1 €, prima della partita IVA è un rischio da segnalare subito a Nicola, non da sanare dopo
+  con un ravvedimento.
+- **Su ogni regola di prezzo faccio una domanda: «chi tiene quell'euro?».** Se lo tiene MyCity o Nicola, è
+  un ricavo, e con la B non si incassa. Il margine zero non conta: l'euro che entra per pagare il fattorino
+  è comunque un ricavo lordo. **Due casi aperti**, la decisione è di Nicola (rosso).
+  ① La consegna. Oggi il cliente paga da 3 a 8 € (`consegna.promessa`). Il fattorino, cioè Nicola, ne tiene
+  3 più 1 per ogni negozio in più (`logistica.compenso-fattorino`). L'euro della veloce e della spesa sotto
+  10 € «resta a MyCity». Dall'11/12 00:22 `fiscale.partita-iva` lo scrive «ancora da decidere con Nicola».
+  ② I servizi di SDG prenotati e pagati dal sito: `sdg.abbonamenti` li dà «ancora aperti». Se quei soldi
+  passano da MyCity, sono un ricavo.
+- **Rimborso in contanti con la B: il negozio ha ricevuto il 100% e restituisce il 100%**
+  (`pagamenti.rimborso-contanti`). Nicola fa il bonifico al cliente dal suo conto. Per me sono soldi di
+  passaggio, non un ricavo (fiducia 70%: è la domanda ③ per l'abilitato). Vanno tracciati ordine per ordine,
+  perché in un controllo vanno spiegati. Nel conto della sera le compensazioni del 10% restano a zero
+  (`soldi.conto-della-sera`).
+- **La soglia dei 5.000 € non decide più niente.** Con la B il fatturato resta a 0 €, quindi la soglia non
+  arriva mai. Il grilletto è il giorno in cui Nicola decide di incassare. Il mio consiglio resta: forfettario,
+  aperta prima del primo cliente pronto a pagare. La dichiarazione di inizio attività va fatta entro 30 giorni
+  dall'inizio (art. 35 DPR 633/1972). Quella soglia resta il tetto dei contributi INPS del lavoro
+  *occasionale* (art. 44 c. 2 DL 269/2003), non un permesso per un'impresa. Parere da senior: la conferma tocca
+  a un commercialista abilitato.
+- **Cosa costa la B al fisco: niente.** Le spese di oggi (server, dominio) restano spese private di Nicola.
+  Aspettare non fa perdere deduzioni: nel forfettario i costi non si deducono comunque, si applica il
+  coefficiente di redditività. Il risparmio vero è un altro: niente contributi INPS fissi finché non si apre.
+- **Il comparativo dei regimi (Tool 1) resta spento** finché Nicola non fissa la data del primo incasso. Quel
+  giorno si accende con tre scelte da riconfermare sulle norme del momento. ① Il codice ATECO: l'intermediazione
+  porta probabilmente alla gestione INPS commercianti, che ha un minimo fisso all'anno; i servizi di marketing
+  e foto forse alla gestione separata, senza minimo. ② Il ricavo è il 10% o lo scontrino intero? ③ L'aliquota
+  ridotta del 5% dei primi 5 anni, se ci sono i requisiti (L. 190/2014, c. 65).
+- **Fattorino esterno:** la posizione INAIL prima della prima consegna (`logistica.fattorino-esterno`) senza
+  partita IVA forse non si apre. Fiducia 50%: è una domanda per l'abilitato e per @legale-privacy. Finché la
+  risposta manca, consegna solo Nicola.
+- **Scadenza da controllare entro gennaio 2027: DAC7** (D.Lgs. 32/2023). Il gestore di una piattaforma comunica
+  all'Agenzia delle Entrate i dati dei venditori entro il 31 gennaio dell'anno dopo. Sono esclusi i venditori
+  di merce sotto le 30 vendite e sotto i 2.000 € nell'anno: Pane Quotidiano, con 6 ordini, ci sta dentro. Non
+  verificato: se un privato senza società conta come gestore («Entità» nella norma), e la scadenza per il 2026.
+  Fonti specializzate del 2023-24, non la Gazzetta Ufficiale.
 - **Un incasso letto in un riassunto non è un incasso.** Prima di un dossier fiscale verifico con
   @contabilita che il cliente e il pagamento siano veri (database e fatture). Lezione del 6/12: una scheda
   costruita su un canone che era una prova di Nicola.
+
+### Domanda per l'abilitato, strada B (testo per la card #330, 2026-12-11 00:18 · rivista 2026-12-11 00:27: ③ rimborsi, ⑦ servizi pagati dal sito)
+Sostituisce la domanda di prima, che chiedeva se MyCity poteva incassare canoni e il 10% sotto i 5.000 €:
+con la B quella domanda è superata.
+
+> «MyCity è un marketplace di negozi di Piacenza. Lo gestisce Nicola da privato, senza partita IVA e senza
+> società. Ha deciso di non incassare niente finché non apre la partita IVA: niente canoni, niente
+> commissione, la merce pagata intera al negozio. ① Così l'attività conta già come iniziata ai fini IVA, o si
+> può aspettare il primo incasso per aprire la partita IVA? ② La consegna: oggi il cliente paga da 3 a 8 € e
+> il fattorino, cioè Nicola, ne tiene una parte. È un ricavo che obbliga ad aprire subito? ③ Nicola raccoglie i
+> contanti della merce e li gira al negozio con un bonifico il lunedì. Se un ordine viene annullato, rimborsa
+> il cliente con un bonifico dal suo conto e si fa restituire la cifra intera dal negozio. Va bene senza
+> partita IVA? ④ Un
+> fattorino esterno: la posizione INAIL si apre senza partita IVA? ⑤ DAC7: un privato che gestisce una
+> piattaforma deve comunicare i venditori entro il 31 gennaio? ⑥ Quando si apre: forfettario, con quale codice
+> ATECO e quale gestione INPS, commercianti o separata? Il ricavo è il 10% o lo scontrino intero? ⑦ SDG fa le
+> foto e i video dell'abbonamento ai servizi: se ha una partita IVA sua, chi lo fattura, MyCity o SDG? E se il cliente paga un servizio di SDG dal sito di MyCity?»
+
+Bozza istruttoria: firma e responsabilità fiscale di un commercialista abilitato.
 
 ---
 # ⛽ STRATO 6 — CARBURANTE (cosa serve, pronto per lunedì)

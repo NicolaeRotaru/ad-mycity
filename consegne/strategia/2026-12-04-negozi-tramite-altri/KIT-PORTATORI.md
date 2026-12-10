@@ -59,7 +59,7 @@ Nicola — MyCity
 ```text
 Ciao [nome]! Sono Nicola di MyCity. Grazie per essere entrati.
 
-Ti chiamo per una proposta. Voi portate il caffè a tanti bar di Piacenza: se a qualcuno dei vostri bar interessa entrare su MyCity, ci date una mano a farglielo sapere? Per il bar entrare è gratis. Paga il 10% solo su quello che vende tramite MyCity, e la pagina la prepariamo noi.
+Ti chiamo per una proposta. Voi portate il caffè a tanti bar di Piacenza: se a qualcuno dei vostri bar interessa entrare su MyCity, ci date una mano a farglielo sapere? Per il bar entrare è gratis. Per ora non paga niente: l'incasso resta tutto suo. Il 10% su quello che vende tramite MyCity partirà solo quando MyCity aprirà la partita IVA. La pagina la prepariamo noi.
 
 In cambio, per ogni bar che entra, prende uno dei nostri servizi e paga il secondo mese, vi riconosciamo [100 € una volta sola — solo se approvi la carta #317]. Lo mettiamo per iscritto in un foglio semplice. E al bar lo dite: è giusto che lo sappia.
 
@@ -89,7 +89,7 @@ come le dicevo al telefono, sono Nicola, di MyCity. MyCity è il marketplace dei
 
 Le scrivo perché Vita in Centro è la voce dei negozi del centro, e credo che MyCity possa essere un servizio utile ai vostri soci. Soprattutto a gennaio, quando le luci di Natale si spengono.
 
-Per il negozio entrare su MyCity non costa niente. Paga il 10% solo su quello che vende tramite MyCity. La pagina la prepariamo noi, e i clienti restano del negozio. [Per i soci di Vita in Centro: il primo mese dei servizi è gratis — solo se approvi la carta #317.]
+Per il negozio entrare su MyCity non costa niente. Per ora non paga niente: l'incasso resta tutto suo. Il 10% su quello che vende tramite MyCity partirà solo quando MyCity aprirà la partita IVA. La pagina la prepariamo noi, e i clienti restano del negozio. [Per i soci di Vita in Centro: il primo mese dei servizi è gratis — solo se approvi la carta #317.]
 
 Non chiediamo esclusive e non vogliamo sostituire niente di quello che fate già. Le chiedo 20 minuti, quando le è comodo, per mostrarle come funziona e capire se può servire ai vostri soci.
 
@@ -117,7 +117,7 @@ Buongiorno Presidente, buongiorno Direttore,
 
 come dicevo alla vostra segreteria, sono Nicola, di MyCity, il marketplace dei negozi di Piacenza. I clienti ordinano dal telefono anche quando il negozio è chiuso, e la consegna la organizziamo noi.
 
-Ho letto che Confesercenti cerca progetti per il commercio di vicinato. MyCity può essere uno strumento in più per i vostri soci, senza costi né per voi né per loro. Entrare è gratis: il negozio paga il 10% solo su quello che vende tramite MyCity. La pagina la prepariamo noi, e i clienti restano del negozio.
+Ho letto che Confesercenti cerca progetti per il commercio di vicinato. MyCity può essere uno strumento in più per i vostri soci, senza costi né per voi né per loro. Entrare è gratis, e per ora il negozio non paga niente. Il 10% su quello che vende tramite MyCity partirà solo quando MyCity aprirà la partita IVA. La pagina la prepariamo noi, e i clienti restano del negozio.
 
 Non chiediamo esclusive. Le chiedo 20 minuti per mostrarle come funziona e sentire cosa serve davvero ai vostri soci.
 
@@ -152,7 +152,7 @@ MyCity, il marketplace dei negozi di Piacenza.
 
 **Retro:**
 ```text
-Entrare è gratis. Paghi il 10% solo su quello che vendi tramite MyCity.
+Entrare è gratis, e per ora non paghi niente: l'incasso resta tutto tuo. Il 10% su quello che vendi tramite MyCity partirà solo quando MyCity aprirà la partita IVA.
 La pagina la facciamo noi. I clienti restano tuoi.
 [QR col link del portatore]
 ```

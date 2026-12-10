@@ -1,11 +1,11 @@
 {
-  "data": "2026-12-11 00:14",
+  "data": "2026-12-11 00:22",
   "esito": "ok",
   "copertura": 3349,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
   "fatti_totali": 109,
-  "cacce_aperte": 210,
+  "cacce_aperte": 214,
   "file_scansionati": 3349,
   "incoerenze": [],
   "cacce": [
@@ -415,6 +415,12 @@
       "fatto": "pagamenti.al-lancio",
       "pattern": "Al lancio si paga solo in contanti alla consegna, come oggi; la carta si accende dopo, con la sua lista. Quando un pagamento va storto il sito si ferma e avvisa Nicola con la cifra. Il negozio, per i contanti, lo paga Nicola con un bonifico a mano dopo la rimessa registrata. Eccezione temporanea al paletto 7 («la piattaforma non tocca mai i fondi») accettata da Nicola per il lancio, in attesa del parere del legale. Scelte 3 e 4 della carta #209, firmate il 2026-10-26.",
       "dal": "2026-10-31 08:24",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "pagamenti.rimborso-contanti",
+      "pattern": "Rimborso di un ordine in contanti già pagato e poi annullato: passa sempre dal reclamo, mezzo automatico. Il sito apre da solo il reclamo con la cifra, manda a Nicola un avviso con nome, IBAN, cifra e causale, e la sera toglie al negozio il 90% della merce rimborsata. Il bonifico al cliente lo fa Nicola dall'app della banca, poi tocca «fatto». Mai rimborsi fuori dal sito. Il rimborso diventa automatico con la carta, via Stripe; il credito MyCity solo se il cliente lo sceglie.",
+      "dal": "2026-12-11 00:22",
       "copie_trovate": 0
     },
     {
@@ -940,6 +946,18 @@
       "copie_trovate": 0
     },
     {
+      "fatto": "sdg.abbonamenti",
+      "pattern": "I servizi di MyCity realizzati da SDG hanno due livelli dal 05/12/2026 (Nicola): la versione GRATIS, per sempre, con un limite al mese (una storia al giorno, 15 contenuti al mese, 30 foto e 10 video al mese fatti da SDG sul posto con l'AI accanto, il sito web fatto bene, l'analisi di mercato e di business, tutti gli altri servizi) e l'ABBONAMENTO unico da 100 euro al mese, con 10 volte i limiti della versione gratis (tabella firmata il 06/12/2026), col primo mese gratis. Dettagli e regole in pricing.abbonamento. SDG non lavora solo coi negozi: lavora con tutte le attività locali che hanno bisogno di digitalizzarsi, e gestisce tutta la loro infrastruttura online (sito, social, scheda Google, foto e video, analisi, vetrina MyCity). Sono servizi di MyCity realizzati da SDG, il partner di MyCity (Nicola, 24/11: «sono servizi che offre mycity, ma tramite SDG»); dal 05/12/2026 foto e video li fa SDG, che prima si chiamava scattiDG (agenzia.nome). Oltre al canone resta il 10% sui prodotti venduti tramite MyCity, perché la consegna va pagata (pricing.commissione); sui servizi prenotati e pagati dal sito è ancora aperto. Condizioni: nessun vincolo di durata, disdetta con 30 giorni di preavviso. Il titolare vede la proposta; finché il sito non passa al listino del 05/12/2026 il link del preventivo per i servizi non si manda, perché mostra ancora le tre fasce di prima: il titolare dice sì a chi gli ha portato la proposta, e la sessione lo scrive a Nicola. Per ora si paga in contanti, di persona (sdg.pagamento): il pagamento con carta dentro il sito è spento finché la piattaforma dei pagamenti non è pronta. Abbonamenti nel database il 10/12/2026: 2 attivi (Caffè di Piacenza e PROVA - Raquel Cafè) e 2 annullati, tutti prove di Nicola: canoni veri 0 € al mese (clienti.reali).",
+      "dal": "2026-12-11 00:22",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "soldi.conto-della-sera",
+      "pattern": "Ogni sera alle 21:30 un programma senza IA, quindi a zero crediti, legge gli ordini veri e fa il conto della giornata: venduto, contanti incassati, bonifici da fare ai negozi, compensazioni del 10% sui ritiri pagati al banco. Il senior della contabilità entra solo se i numeri non tornano. Nicola lo legge nel Pannello, con una notifica sul telefono.",
+      "dal": "2026-12-11 00:22",
+      "copie_trovate": 0
+    },
+    {
       "fatto": "strategia.cliente-core",
       "pattern": "MyCity lavora solo con botteghe",
       "dal": "2026-11-23 01:08",
@@ -1267,6 +1285,12 @@
       "fatto": "fiscale.partita-iva",
       "pattern": "Nicola, 10/12/2026 12:50: partita IVA e regime fiscale (il forfettario) li rinvia. Non apre la partita IVA finché MyCity non arriva a 5.000 € di fatturato. Da chiarire con lui se i 5.000 € sono all'anno, al mese o in tutto. Finché la partita IVA non c'è, MyCity non può emettere fatture: nessun senior scrive o promette «IVA inclusa», «fattura» o un prezzo da pagare adesso. Parere contrario di contabilita e commercialista (due senior, non un professionista abilitato), 10/12/2026 12:53: i 5.000 € sono il tetto dei contributi per il lavoro occasionale, non un permesso per un'impresa con sito sempre aperto e incassi ricorrenti, che apre la partita IVA entro 30 giorni dall'inizio. Le due strade proposte: A) aprirla in forfettario prima del primo incasso vero; B) restare a zero incassi veri (niente canoni, niente trattenuta del 10%, contanti della consegna interi al negozio) finché non la apre. La scelta fra A e B è di Nicola e non è ancora fatta; la conferma va chiesta a un commercialista abilitato.",
       "dal": "2026-12-11 00:14",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "fiscale.partita-iva",
+      "pattern": "Nicola, 11/12/2026 verso le 00:10, in chat con l'AD: «Strada B partita IVA». Finché non apre la partita IVA, MyCity non prende soldi veri: niente canoni dell'abbonamento, niente trattenuta del 10% sugli ordini, i contanti della consegna vanno interi al negozio. I prezzi del listino restano scritti come riferimento (pricing.abbonamento), ma non si incassano. Il 10/12/2026 alle 12:50 Nicola aveva detto che la apre quando MyCity arriva a 5.000 € di fatturato: con la strada B il fatturato resta a zero, quindi la soglia da sola non arriva mai. La partita IVA si apre quando Nicola decide di cominciare a incassare; il commercialista della squadra consiglia di aprirla, in forfettario, prima del primo cliente pronto a pagare. Finché la partita IVA non c'è, MyCity non può emettere fatture: nessun senior scrive o promette «IVA inclusa», «fattura» o un prezzo da pagare adesso. Ancora da chiarire con Nicola: se i 5.000 € sono all'anno, al mese o in tutto, e se SDG ha una partita IVA sua. La conferma della strada B va chiesta a un commercialista abilitato: il parere del 10/12/2026 è di due senior (contabilita e commercialista), non di un professionista.",
+      "dal": "2026-12-11 00:22",
       "copie_trovate": 0
     }
   ],
