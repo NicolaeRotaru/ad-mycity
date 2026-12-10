@@ -25,10 +25,16 @@ import {
   leggiRegistro,
   passaggiNelVuoto,
   presiNellaRisposta,
+  pulisci,
   promesseDellaRisposta,
   rigaChiuso,
   rigaPreso,
   rigaTrovato,
+  aspettaNicola,
+  pulisciPerche,
+  separaCambia,
+  seLoAffidi,
+  spiegaLavoro,
   rispostaPer,
   rispostaVuota,
   MAX_RISPOSTA,
@@ -894,4 +900,248 @@ test("un titolo con «preso … entro» non diventa una promessa quando il senio
   const l0 = cacciaLavori({ ...base, compiti: [] }).lavori[0];
   const r = rispostaPer(l0, "Non è il fornaio, è la macelleria: ricontrolla.");
   assert.equal(cacciaLavori({ ...base, compiti: [rigaDellaCoda("seo", r, { stato: "fatto", risultato: r })] }).lavori[0].stato, "fatto");
+});
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LA SPIEGAZIONE DELLA CASELLA (Nicola, 10/12/2026: «migliora il modo in cui si spiegano le caselle dei lavori trovati»).
+// Le righe sono quelle vere, lette dai compiti dell'ufficio il 10/12 alle 01:30 (tabella lavori, solo lettura). Le
+// risposte attese sono scritte a mano: mai calcolate con le funzioni sotto esame.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const VERA_SUPPORTO =
+  "rosso · Chiama Pane Quotidiano per mostrargli i tre ordini nuovi che aspettano nel pannello, appena Nicola dice se sono prove — 3 ordini «nuovo» mai accettati (16/11, 23/11 e 01/12, fermi da 8 a 23 giorni) e 4 avvisi «Nuovo ordine!» mai letti, con l'account del negozio attivo il 09/12 (fonte: tabelle orders e notifications, lette dall'AD il 09/12 alle 23:50); tutti e 6 gli ordini vengono dallo stesso cliente, forse un account di prova.";
+const VERA_SEO =
+  "@seo · rosso · Aggiorna la descrizione di Pane Quotidiano sul marketplace, pronta dal 20/7 e mai messa online — quella online (133 caratteri, database 9/12) cita pane e miele, mentre i 5 prodotti in vendita sono kefir, pesto, hummus e pudding, e da quel campo nascono titolo e descrizione che Google mostra (app/store/[id]/layout.tsx:89-95)";
+const VERA_TECH = "@tech · giallo · il negozio di prova Raquel Cafè (ffb27af9) è nella sitemap e indicizzabile, perché l'esclusione punta a un id che non esiste più — app/sitemap.ts:18";
+const VERA_FLOTTA =
+  "@seo · verde · Confronta quanto chiedono per una consegna tre aziende di consegne di Piacenza — oggi la consegna incassa 3 euro e ne dà 3 al fattorino (database del sito). Su un ordine da 11,95 euro, il massimo da pagare senza perdere è circa 3,20 euro in contanti (conto della finanza del 29/10).";
+const leggiUna = (riga: string, chi = "seo") => {
+  const t = trovatiNellaRisposta(compito({ chi, risposta: `TROVATO: ${riga}` }), new Set([...ROSTER, "supporto-negozi"]));
+  assert.equal(t.length, 1, `la riga vera non si legge: «${riga.slice(0, 60)}…»`);
+  return t[0];
+};
+
+test("la prova si legge pulita: la fonte va in fondo, la parentesi coi numeri resta nella frase", () => {
+  const s = spiegaLavoro({ ...leggiUna(VERA_SUPPORTO, "supporto-negozi"), cambia: "" });
+  assert.equal(
+    s.vista,
+    "3 ordini «nuovo» mai accettati (16/11, 23/11 e 01/12, fermi da 8 a 23 giorni) e 4 avvisi «Nuovo ordine!» mai letti, con l'account del negozio attivo il 09/12; tutti e 6 gli ordini vengono dallo stesso cliente, forse un account di prova.",
+  );
+  assert.deepEqual(s.fonti, ["tabelle orders e notifications, lette dall'AD il 09/12 alle 23:50"], "la fonte si dice, senza ripetere «fonte:»");
+  assert.deepEqual(s.tecnici, []);
+  assert.equal(s.aspettaTe, true, "«appena Nicola dice se sono prove» aspetta una sua parola");
+});
+
+test("il percorso del codice esce dalla frase e va fra i dettagli tecnici; la fonte coi numeri resta visibile", () => {
+  const s = spiegaLavoro(leggiUna(VERA_SEO));
+  // Il fatto («133 caratteri») resta nella frase, dentro la sua parentesi; esce solo la fonte (collaudo del 10/12).
+  assert.equal(s.vista, "Quella online (133 caratteri) cita pane e miele, mentre i 5 prodotti in vendita sono kefir, pesto, hummus e pudding, e da quel campo nascono titolo e descrizione che Google mostra");
+  assert.deepEqual(s.fonti, ["database 9/12"], "la fonte va in fondo");
+  assert.deepEqual(s.tecnici, ["app/store/[id]/layout.tsx:89-95"]);
+  assert.equal(s.aspettaTe, false);
+});
+
+test("un perché fatto solo di un percorso e un codice nel titolo vanno fra i dettagli; il titolo comincia maiuscolo", () => {
+  const s = spiegaLavoro(leggiUna(VERA_TECH, "tech"));
+  assert.equal(s.titolo, "Il negozio di prova Raquel Cafè è nella sitemap e indicizzabile, perché l'esclusione punta a un id che non esiste più");
+  assert.equal(s.vista, "");
+  assert.deepEqual(s.tecnici, ["ffb27af9", "app/sitemap.ts:18"]);
+});
+
+test("due fonti nella stessa prova restano due, e la frase si ricuce senza spazi storti", () => {
+  const s = pulisciPerche(leggiUna(VERA_FLOTTA).perche);
+  assert.equal(s.vista, "oggi la consegna incassa 3 euro e ne dà 3 al fattorino. Su un ordine da 11,95 euro, il massimo da pagare senza perdere è circa 3,20 euro in contanti.");
+  assert.deepEqual(s.fonti, ["database del sito", "conto della finanza del 29/10"]);
+  // Una parentesi che non è una fonte né codice resta dov'è, anche lunga; una parentesi lasciata aperta resta testo.
+  assert.equal(pulisciPerche("i forni (Pane Quotidiano e La forneria) chiudono alle 13").vista, "i forni (Pane Quotidiano e La forneria) chiudono alle 13");
+  assert.equal(pulisciPerche("fermo da 3 giorni (database").vista, "fermo da 3 giorni (database");
+  assert.equal(pulisciPerche("il negozio non ha letto l'avviso (lo stato è «nuovo»)").vista, "il negozio non ha letto l'avviso (lo stato è «nuovo»)", "«stato» minuscolo non è il file STATO");
+});
+
+test("«Cosa cambia» si legge dalla risposta di un compito, anche dopo un perché lungo che passa il tetto", () => {
+  const lungo = "5 ordini aperti e nessuno consegnato, il più vecchio pronto dal 13/11, cioè da 26 giorni " + "(STATO.md, 9/12 03:15) ".repeat(12);
+  const l = leggiUna(`@account-negozi · giallo · Chiama Pane Quotidiano per far consegnare i 5 ordini fermi — ${lungo}. Cosa cambia: il fornaio incassa 5 ordini e i clienti ricevono la spesa.`);
+  assert.equal(l.cambia, "il fornaio incassa 5 ordini e i clienti ricevono la spesa.");
+  assert.ok(Array.from(l.perche).length <= 320, "la prova resta sotto il suo tetto");
+  assert.ok(!/cosa cambia/i.test(l.perche), "«Cosa cambia» non resta attaccato alla prova");
+  // La forma di prima del 10/12, senza «Cosa cambia», resta valida e non inventa niente.
+  assert.equal(leggiUna(VERA_SEO).cambia, "");
+  // Maiuscole, trattino o punto e virgola davanti: si legge lo stesso.
+  assert.deepEqual(separaCambia("fermo da 3 giorni (database) - cosa cambia: il fornaio incassa"), { perche: "fermo da 3 giorni (database)", cambia: "il fornaio incassa" });
+  assert.deepEqual(separaCambia("fermo da 3 giorni; COSA CAMBIA: il fornaio incassa"), { perche: "fermo da 3 giorni", cambia: "il fornaio incassa" });
+});
+
+test("«Cosa cambia» passa dal registro, dal comando e arriva nel compito affidato al senior", () => {
+  const a = rigaTrovato({ senior: "seo", titolo: "Completa la scheda Google del forno", perche: "mancano orari e foto (vista il 9/12 alle 10:40).", cambia: "chi cerca un forno aperto la domenica lo trova", colore: "verde", quando: "2026-12-09 10:41", roster });
+  assert.match(a.riga, / — mancano orari e foto \(vista il 9\/12 alle 10:40\)\. Cosa cambia: chi cerca un forno aperto la domenica lo trova · t-[0-9a-f]{6}$/);
+  // Scritto già dentro il perché, con --perche soltanto: lo stesso risultato, una volta sola.
+  const b = rigaTrovato({ senior: "seo", titolo: "Completa la scheda Google del forno", perche: "mancano orari e foto. Cosa cambia: chi cerca un forno aperto la domenica lo trova", colore: "verde", quando: "2026-12-09 10:41", roster });
+  assert.equal((b.riga.match(/Cosa cambia:/g) ?? []).length, 1);
+  assert.equal(a.id, b.id, "il segno dipende dal titolo, non da cosa cambia");
+  const { trovati } = leggiRegistro(a.riga, roster, aIso);
+  assert.equal(trovati[0].perche, "mancano orari e foto (vista il 9/12 alle 10:40)");
+  assert.equal(trovati[0].cambia, "chi cerca un forno aperto la domenica lo trova");
+  const l = cacciaLavori({ roster: ROSTER, registro: a.riga, sala: [], compiti: [], marketplace: null, aIso, adesso }).lavori[0];
+  assert.equal(l.cambia, "chi cerca un forno aperto la domenica lo trova");
+  assert.match(l.compito, /\nCosa cambia se lo fai: chi cerca un forno aperto la domenica lo trova\n/);
+  // «Cosa cambia» senza la prova non è un lavoro trovato.
+  assert.throws(() => rigaTrovato({ senior: "seo", titolo: "Completa la scheda Google del forno", perche: "Cosa cambia: più clienti", colore: "verde", quando: "2026-12-09 10:41", roster }), /perché/);
+});
+
+test("la casella dice se il lavoro aspetta una parola di Nicola, solo quando la chiede davvero", () => {
+  for (const titolo of [
+    "Chiama Pane Quotidiano appena Nicola dice se sono prove",
+    "Sollecitare a Nicola la firma della card 267, ferma dal 27/11",
+    "Portare a Nicola la contraddizione su Frolla Couture",
+    "Prepara il volantino: serve la firma di Nicola sul testo",
+  ])
+    assert.equal(aspettaNicola({ titolo, perche: "" }), true, titolo);
+  for (const titolo of ["Riscrivi l'obiettivo della flotta, deciso da Nicola il 28/11", "Nicola ha scelto il 7/12 di non assumere: aggiorna il registro", "Chiama il fornaio per confermare l'ordine"])
+    assert.equal(aspettaNicola({ titolo, perche: "" }), false, titolo);
+});
+
+test("«Se lo affidi» dice per ogni colore cosa farà il senior, e quello che tocca negozi o clienti aspetta la firma", () => {
+  assert.equal(
+    seLoAffidi("rosso", "supporto-negozi"),
+    "Quando mandi il compito, supporto-negozi ricontrolla che sia ancora vero. È rosso, cioè tocca soldi, clienti veri o la legge: prepara tutto ma non fa partire niente. Parte solo con la tua firma, fra le cose da approvare.",
+  );
+  // Collaudo del 10/12: «Chiama Pane Quotidiano» era giallo e la casella diceva «lo fa e ti avvisa», ma le regole del
+  // compito fanno preparare e accodare tutto quello che tocca negozi o clienti veri. La frase deve dirlo, per ogni colore.
+  for (const colore of ["verde", "giallo"] as const) {
+    const f = seLoAffidi(colore, "seo");
+    assert.match(f, /^Quando mandi il compito, seo ricontrolla che sia ancora vero\./);
+    assert.match(f, /Quello che tocca negozi, clienti veri, soldi o il sito vero lo prepara soltanto: lo trovi fra le cose da approvare, e parte con la tua firma\.$/);
+    assert.doesNotMatch(f, /lo fa da solo|ti avvisa subito/, "nessuna promessa più larga delle regole");
+  }
+  assert.match(seLoAffidi("verde", "seo"), /un controllo, un'analisi o una bozza li fa da solo/);
+  assert.match(seLoAffidi("giallo", "seo"), /lo fa e te lo dice nella risposta/);
+  assert.match(seLoAffidi("verde", "AD"), /^Quando mandi il compito, l'AD ricontrolla/);
+  // Il colore arriva anche al senior, dentro il compito: la casella promette quello che il compito chiede.
+  const c = compitoPer({ id: "t-abcdef", titolo: "Chiama Pane Quotidiano per gli ordini fermi", perche: "5 ordini fermi (STATO.md)", da: null, fonte: "senior", senior: "seo", colore: "rosso" });
+  assert.match(c, /\nColore: rosso, cioè tocca soldi, clienti veri o la legge: preparalo completo e accodalo per la firma di Nicola, senza far partire niente\.\n/);
+  assert.match(compitoPer({ id: "t-abcdef", titolo: "Fai X", perche: "Y", da: null, fonte: "senior", senior: "seo", colore: "verde" }), /\nColore: verde, cioè si può disfare e tocca poco/);
+});
+
+test("i lavori trovati nei dati del marketplace dicono anche cosa cambia", () => {
+  const n = (x: Partial<NegozioSalute>): NegozioSalute => ({ nome: "Pane Quotidiano", stato: "verde", motivo: "", ultimo_ordine_giorni: 1, ordini_30g: 5, trend_pct: 0, recensione_media: 4.5, ...x });
+  const d = trovatiNeiDati({
+    negozi: [
+      n({ nome: "Forno A", stato: "rosso", motivo: "fermo da 20 giorni", ultimo_ordine_giorni: 20 }),
+      n({ nome: "Forno B", motivo: "mai un ordine", ultimo_ordine_giorni: null }),
+      n({ nome: "Forno C", stato: "giallo", motivo: "ordini in calo", trend_pct: -50 }),
+      n({ nome: "Forno D", recensione_media: 3 }),
+    ],
+    scorteZero: [{ nome: "Tortelli" }],
+  });
+  assert.equal(d.length, 5);
+  for (const x of d) assert.ok(x.cambia.length > 20, `«${x.titolo}» non dice cosa cambia`);
+});
+
+// ── Collaudo indipendente del 10/12 alle 01:50: ogni difetto trovato è una prova. Risposte attese scritte a mano. ──
+
+test("il meno davanti a un numero resta: «-40%» non diventa «40%»", () => {
+  const s = spiegaLavoro({ titolo: "Capire perché gli ordini calano", perche: "-40% di ordini sul mese prima (dati Stripe)", cambia: "-30% di resi in un mese" });
+  assert.equal(s.vista, "-40% di ordini sul mese prima");
+  assert.deepEqual(s.fonti, ["dati Stripe"]);
+  assert.equal(s.cambia, "-30% di resi in un mese");
+  // Il trattino che separa davvero, in testa, si toglie ancora.
+  assert.equal(pulisciPerche("- fermo da 3 giorni (database)").vista, "fermo da 3 giorni");
+});
+
+test("--cambia scritto col prefisso «Cosa cambia:», come lo mostra la Carta, non si perde", () => {
+  const a = rigaTrovato({ senior: "seo", titolo: "Completa la scheda Google del forno", perche: "3 campi vuoti (catalogo, 9/12)", cambia: "Cosa cambia: chi cerca un forno lo trova", colore: "verde", quando: "2026-12-10 01:00", roster });
+  assert.match(a.riga, / — 3 campi vuoti \(catalogo, 9\/12\)\. Cosa cambia: chi cerca un forno lo trova · t-[0-9a-f]{6}$/);
+});
+
+test("le parentesi coi fatti restano nella frase: escono solo le fonti e i codici", () => {
+  assert.deepEqual(pulisciPerche("il pagamento non parte (il bottone «Paga» non fa niente su iPhone, vedi components/Pay.tsx) da ieri"), {
+    vista: "il pagamento non parte (il bottone «Paga» non fa niente su iPhone) da ieri",
+    fonti: [],
+    tecnici: ["components/Pay.tsx"],
+  });
+  assert.deepEqual(pulisciPerche("i pagamenti ai negozi sono fermi (il conto in banca è a zero)"), { vista: "i pagamenti ai negozi sono fermi (il conto in banca è a zero)", fonti: [], tecnici: [] });
+  assert.deepEqual(pulisciPerche("manca la dichiarazione (il registro fiscale scade il 31/12)"), { vista: "manca la dichiarazione (il registro fiscale scade il 31/12)", fonti: [], tecnici: [] });
+  assert.deepEqual(pulisciPerche("gli ordini calano (-40% sul mese prima, dati Stripe)"), { vista: "gli ordini calano (-40% sul mese prima)", fonti: ["dati Stripe"], tecnici: [] });
+  // La riga vera del seo delle 23:50 del 9/12: «nessun dato collegato» è il fatto, il resto è dove l'ha controllato.
+  assert.deepEqual(pulisciPerche("le letture su cosa Google ha indicizzato sono zero (nessun dato collegato, verificato sul database e nel registro)"), {
+    vista: "le letture su cosa Google ha indicizzato sono zero (nessun dato collegato)",
+    fonti: ["verificato sul database e nel registro"],
+    tecnici: [],
+  });
+});
+
+test("un perché fatto solo di percorsi va tutto fra i dettagli, e un percorso non prende la maiuscola", () => {
+  const s = spiegaLavoro(leggiUna("@tech · verde · da verificare se il dominio vero ha il www: canonical e sitemap dipendono da NEXT_PUBLIC_APP_URL — lib/dominio-unico.ts:5 contro lib/contatti-pubblici.ts:59", "tech"));
+  assert.equal(s.vista, "");
+  assert.deepEqual(s.tecnici, ["lib/dominio-unico.ts:5 contro lib/contatti-pubblici.ts:59"]);
+  assert.equal(spiegaLavoro({ titolo: "app/sitemap.ts:18", perche: "", cambia: "" }).titolo, "app/sitemap.ts:18");
+  // Un percorso in coda dopo un trattino esce; la frase resta.
+  assert.deepEqual(pulisciPerche("il piè di pagina è rotto da ieri — components/Footer.tsx:34"), { vista: "il piè di pagina è rotto da ieri", fonti: [], tecnici: ["components/Footer.tsx:34"] });
+});
+
+test("«cosa cambia» minuscolo dentro una frase resta frase", () => {
+  const frase = "fermo da 3 giorni (database) e non so cosa cambia: forse niente";
+  assert.deepEqual(separaCambia(frase), { perche: frase, cambia: "" });
+  const a = rigaTrovato({ senior: "seo", titolo: "Chiama il fornaio per l'ordine fermo", perche: frase, colore: "giallo", quando: "2026-12-10 01:00", roster });
+  assert.doesNotMatch(a.riga, /Cosa cambia:/);
+});
+
+test("lo stesso lavoro trovato due volte tiene «Cosa cambia», anche se la prima volta non l'aveva", () => {
+  const reg = rigaTrovato({ senior: "seo", titolo: "Completa la scheda Google del forno", perche: "mancano orari e foto (vista il 9/12)", cambia: "chi cerca un forno aperto la domenica lo trova", colore: "verde", quando: "2026-12-09 10:00", roster });
+  const prima = compito({ chi: "seo", risposta: "TROVATO: verde · Completa la scheda Google del forno — mancano orari e foto (vista il 9/12)", aggiornato: "2026-12-09T07:00:00Z" });
+  const l = cacciaLavori({ roster: ROSTER, registro: reg.riga, sala: [], compiti: [prima], marketplace: null, aIso, adesso }).lavori;
+  assert.equal(l.length, 1);
+  assert.equal(l[0].cambia, "chi cerca un forno aperto la domenica lo trova");
+});
+
+test("la riga della Carta compilata a metà: il lavoro vero resta, il segnaposto e la coda no", () => {
+  const base = "TROVATO: verde · Completa la scheda Google del forno — mancano orari e foto (vista il 9/12). Cosa cambia: ";
+  const conSegnaposto = trovatiNellaRisposta(compito({ chi: "seo", risposta: base + "<cosa guadagna MyCity o il negozio se si fa>" }), roster);
+  assert.equal(conSegnaposto.length, 1, "il lavoro vero non si scarta per un segnaposto rimasto in «Cosa cambia»");
+  assert.equal(conSegnaposto[0].cambia, "");
+  const conCoda = trovatiNellaRisposta(compito({ chi: "seo", risposta: base + "chi cerca un forno lo trova (una riga per lavoro, oppure «niente»)" }), roster);
+  assert.equal(conCoda[0].cambia, "chi cerca un forno lo trova");
+});
+
+test("«Aspetta una tua parola»: le frasi dei senior, che danno del tu a Nicola, e la storia che non chiede niente", () => {
+  for (const perche of ["Prepara il testo: serve la tua firma sul volantino", "il prezzo della consegna: Nicola deve decidere il prezzo", "la card è in attesa della firma di Nicola", "la card 267 è da approvare"])
+    assert.equal(aspettaNicola({ titolo: "Prepara il volantino di dicembre", perche }), true, perche);
+  assert.equal(aspettaNicola({ titolo: "Decidi se tenere la consegna a 3 euro", perche: "3 ordini su 6 a domicilio" }), true);
+  for (const perche of ["Nicola dice da settimane che i volantini funzionano", "Nicola firma le card il venerdì", "chiedi a Nicola Rossi se conferma la consegna"])
+    assert.equal(aspettaNicola({ titolo: "Prepara il volantino di dicembre", perche }), false, perche);
+});
+
+test("il passaggio si legge in terza persona, e il nome del senior non prende la maiuscola", () => {
+  const s = spiegaLavoro({
+    titolo: "Raccogli il lavoro che ti ha passato seo",
+    perche: "seo te l'ha passato il 9/12: «controlla le foto». Da allora nel registro della squadra non hai scritto niente.",
+    cambia: "",
+    senior: "account-negozi",
+    da: "seo",
+    fonte: "passaggio",
+  });
+  assert.equal(s.vista, "seo l'ha passato a account-negozi il 9/12: «controlla le foto». Da allora nel registro della squadra account-negozi non ha scritto niente.");
+});
+
+test("spiegaLavoro regge i campi mancanti, e la frase si ricuce dopo una parentesi tolta", () => {
+  const vuoto = undefined as unknown as string;
+  assert.deepEqual(spiegaLavoro({ titolo: vuoto, perche: vuoto, cambia: vuoto }), { titolo: "", vista: "", fonti: [], tecnici: [], cambia: "", aspettaTe: false });
+  assert.equal(pulisciPerche("3 ordini(database)fermi").vista, "3 ordini fermi");
+  assert.equal(pulisciPerche("«(database)» chiusi").vista, "chiusi");
+  assert.equal(pulisciPerche("fermo da 3 giorni (database del sito);. Il resto").vista, "fermo da 3 giorni. Il resto");
+  // Una parentesi dopo una preposizione è parte della frase: resta, anche se è tecnica.
+  assert.equal(pulisciPerche("il dominio dipende da (NEXT_PUBLIC_APP_URL)").vista, "il dominio dipende da (NEXT_PUBLIC_APP_URL)");
+  // Le fonti scritte nel titolo non si perdono.
+  assert.deepEqual(spiegaLavoro({ titolo: "Chiama il fornaio (database del sito)", perche: "5 ordini fermi da 3 giorni", cambia: "" }).fonti, ["database del sito"]);
+});
+
+test("un testo troppo lungo si taglia fra due parole", () => {
+  assert.equal(pulisci("uno due trequattro", 12), "uno due…");
+  assert.equal(pulisci("uno due tre quattro", 12), "uno due tre…");
+});
+
+test("«Rispondi» porta al senior anche cosa cambia", () => {
+  const r = rispostaPer({ id: "t-abcdef", titolo: "Completa la scheda Google del forno", perche: "mancano orari e foto", cambia: "chi cerca un forno lo trova" }, "Fallo dopo Natale");
+  assert.match(r, /\nCosa cambiava, secondo te: chi cerca un forno lo trova\n/);
 });
