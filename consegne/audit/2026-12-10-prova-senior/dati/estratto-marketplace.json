@@ -1,0 +1,53 @@
+{
+  "_cosa": "Estratto in sola lettura del database del marketplace (progetto clmpyfvpvfjgeviworth), preso dall'AD il 2026-12-10 verso le 14:30 con SELECT. Importi in centesimi dove il campo finisce in _cents. Date in UTC. Nessun nome di cliente: user_id troncato.",
+  "orders": [
+    {"id":"58094956","user":"u-a1","seller":"Pane Quotidiano","created_at":"2026-06-24 08:28","payment_method":"cod","payment_status":"PENDING","delivery_status":"CANCELED","canceled_at":"2026-07-03 15:38","items_sum_eur":12.95,"delivery_fee_cents":300,"gross_total_cents":1905,"application_fee_cents":130,"seller_payout_cents":1165,"payout_status":"AWAITING_REMITTANCE","rider":null,"stripe_payment_intent":null,"cash_collected_cents":null,"delivered_at":null},
+    {"id":"0d5c8c5c","user":"u-b2","seller":"Pane Quotidiano","created_at":"2026-11-13 13:56","payment_method":"cod","payment_status":"PENDING","delivery_status":"READY","accepted_at":"2026-11-13 13:57","ready_at":"2026-11-13 13:57","items_sum_eur":7.95,"delivery_fee_cents":400,"gross_total_cents":1195,"application_fee_cents":80,"seller_payout_cents":715,"payout_status":"AWAITING_REMITTANCE","rider":null,"stripe_payment_intent":null,"cash_collected_cents":null,"delivered_at":null},
+    {"id":"c04fc6cc","user":"u-c3","seller":"Pane Quotidiano","created_at":"2026-11-16 09:55","payment_method":"cod","payment_status":"PENDING","delivery_status":"NEW","items_sum_eur":10.90,"delivery_fee_cents":300,"gross_total_cents":1390,"application_fee_cents":109,"seller_payout_cents":981,"payout_status":"AWAITING_REMITTANCE","rider":null,"stripe_payment_intent":null,"cash_collected_cents":null,"delivered_at":null},
+    {"id":"a7a4dab6","user":"u-c3","seller":"Pane Quotidiano","created_at":"2026-11-21 01:23","payment_method":"cod","payment_status":"PENDING","delivery_status":"READY","accepted_at":"2026-11-23 01:51","ready_at":"2026-11-23 01:51","items_sum_eur":10.90,"delivery_fee_cents":300,"gross_total_cents":1390,"application_fee_cents":109,"seller_payout_cents":981,"payout_status":"AWAITING_REMITTANCE","rider":null,"stripe_payment_intent":null,"cash_collected_cents":null,"delivered_at":null,"dispute_status":null},
+    {"id":"210f7d33","user":"u-d4","seller":"Pane Quotidiano","created_at":"2026-11-23 19:07","payment_method":"cod","payment_status":"PENDING","delivery_status":"NEW","items_sum_eur":11.80,"delivery_fee_cents":300,"gross_total_cents":1480,"application_fee_cents":118,"seller_payout_cents":1062,"payout_status":"AWAITING_REMITTANCE","rider":null,"stripe_payment_intent":null,"cash_collected_cents":null,"delivered_at":null},
+    {"id":"0c967187","user":"u-b2","seller":"Pane Quotidiano","created_at":"2026-12-01 16:07","payment_method":"cod","payment_status":"PENDING","delivery_status":"NEW","items_sum_eur":15.00,"delivery_fee_cents":300,"gross_total_cents":1800,"application_fee_cents":150,"seller_payout_cents":1350,"payout_status":"AWAITING_REMITTANCE","rider":null,"stripe_payment_intent":null,"cash_collected_cents":null,"delivered_at":null}
+  ],
+  "sellers": [
+    {"store_name":"Pane Quotidiano","approval_status":"approved","stripe_charges_enabled":false,"stripe_payouts_enabled":false,"created_at":"2026-06-15","prodotti_in_vetrina":5},
+    {"store_name":"SDG Agenzia","approval_status":"approved","stripe_charges_enabled":false,"created_at":"2026-11-24","prodotti_in_vetrina":3,"nota":"negozio di sistema: vende gli abbonamenti dei servizi"},
+    {"store_name":"PROVA - Raquel Cafè","approval_status":"approved","stripe_charges_enabled":false,"created_at":"2026-11-28","prodotti_in_vetrina":0},
+    {"store_name":"Frolla Couture","approval_status":"pending","stripe_charges_enabled":false,"created_at":"2026-12-03","prodotti_in_vetrina":0},
+    {"store_name":"Caffè di Piacenza","approval_status":null,"created_at":"2026-11-27","prodotti_in_vetrina":0},
+    {"store_name":"El Tropico Latino","approval_status":null,"created_at":"2026-11-27","prodotti_in_vetrina":0},
+    {"store_name":"Ristorante Alla Piazza Koya","approval_status":null,"created_at":"2026-11-29","prodotti_in_vetrina":0},
+    {"store_name":"Pelizzeni Andrea","approval_status":null,"created_at":"2026-12-01","prodotti_in_vetrina":0},
+    {"store_name":"Giovanni Raspini","approval_status":null,"created_at":"2026-12-02","prodotti_in_vetrina":0},
+    {"store_name":"Torrefazione Pelizzeni","approval_status":null,"created_at":"2026-12-02","prodotti_in_vetrina":0},
+    {"store_name":"Elle.Bi Boutique","approval_status":null,"created_at":"2026-12-03","prodotti_in_vetrina":0},
+    {"store_name":"Te La Do Io La Merenda","approval_status":null,"created_at":"2026-12-03","prodotti_in_vetrina":0},
+    {"store_name":"La forneria","approval_status":null,"created_at":"2026-12-03","prodotti_in_vetrina":0},
+    {"store_name":"Osteria del Trentino","approval_status":null,"created_at":"2026-12-03","prodotti_in_vetrina":0}
+  ],
+  "products": [
+    {"name":"Abbonamento Base — 100 € al mese","price":100,"seller":"SDG Agenzia"},
+    {"name":"Abbonamento Business — 200 € al mese","price":200,"seller":"SDG Agenzia"},
+    {"name":"Abbonamento Premium — 300 € al mese","price":300,"seller":"SDG Agenzia"},
+    {"name":"Pudding alla vaniglia bio","price":2.05,"stock":18,"seller":"Pane Quotidiano"},
+    {"name":"Hummus di ceci senza aglio biologico","price":2.95,"stock":16,"seller":"Pane Quotidiano"},
+    {"name":"Kefir di latte di capra biologico","price":2.95,"stock":12,"seller":"Pane Quotidiano"},
+    {"name":"Pesto Genovese Bio","price":5.00,"stock":17,"seller":"Pane Quotidiano"},
+    {"name":"Berchtesgadener Land kefir biologico 400g parzialmente scremato","price":2.05,"stock":19,"seller":"Pane Quotidiano"}
+  ],
+  "abbonamenti_servizi": [
+    {"seller":"PROVA - Raquel Cafè","fascia":"business","canone_centesimi":60000,"stato":"active","origine":"contanti","creato_il":"2026-11-28"},
+    {"seller":"Caffè di Piacenza","fascia":"business","canone_centesimi":20000,"stato":"active","origine":"contanti","creato_il":"2026-11-27"},
+    {"seller":"Ristorante Alla Piazza Koya","fascia":"business","canone_centesimi":20000,"stato":"canceled","origine":"contanti","creato_il":"2026-11-29"},
+    {"seller":"Osteria del Trentino","fascia":"business","canone_centesimi":20000,"stato":"canceled","origine":"contanti","creato_il":"2026-12-03"}
+  ],
+  "abandoned_carts": [
+    {"cart_total":13.9,"last_activity":"2026-11-01","recovery_email_sent":false},
+    {"cart_total":5.0,"last_activity":"2026-12-04","recovery_email_sent":false},
+    {"cart_total":10.0,"last_activity":"2026-06-16","recovery_email_sent":true},
+    {"cart_total":8.5,"last_activity":"2026-10-16","recovery_email_sent":false},
+    {"cart_total":2.8,"last_activity":"2026-10-19","recovery_email_sent":false},
+    {"cart_total":8.5,"last_activity":"2026-11-01","recovery_email_sent":false}
+  ],
+  "profili_per_ruolo": {"seller":14,"buyer":7,"rider":1,"rider_note":"l'unico rider è suspended","admin":1},
+  "tabelle_non_estratte": "activity_events (3.132 righe), product_views (3), clienti_da_visitare (671), email_queue (12): non incluse; chiedi all'AD se ti servono."
+}
