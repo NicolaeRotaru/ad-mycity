@@ -1,21 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 15:14",
+  "aggiornato": "2026-12-10 15:47",
   "scansioni": [
-    {
-      "quando": "2026-10-31 17:33",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/api/newsletter/route.ts": "cfa47fdbc0a4"
-      }
-    },
     {
       "quando": "2026-10-31 17:35",
       "casa": "marketplace",
@@ -7514,7 +7500,22 @@
       }
     },
     {
-      "quando": "2026-12-10 15:14",
+      "quando": "2026-12-10 13:14",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "f2bf551e590f",
+        "pannello/src/lib/ufficio/chat.ts": "9b777c76d347"
+      }
+    },
+    {
+      "quando": "2026-12-10 15:47",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
       "repo": "ad",
@@ -7529,7 +7530,7 @@
       }
     },
     {
-      "quando": "2026-12-10 15:14",
+      "quando": "2026-12-10 15:47",
       "casa": "pannello",
       "dimensione": "coerenza-azioni",
       "repo": "ad",
@@ -7546,7 +7547,7 @@
       }
     },
     {
-      "quando": "2026-12-10 15:14",
+      "quando": "2026-12-10 15:47",
       "casa": "pannello",
       "dimensione": "robustezza-errori",
       "repo": "ad",
@@ -7561,11 +7562,11 @@
         "pannello/src/components/ufficio/Microfono.tsx": "42ed25aa8924",
         "pannello/src/components/ufficio/Pianta.tsx": "e77835626e72",
         "pannello/src/components/ufficio/Scheda.tsx": "4de54f862853",
-        "pannello/src/components/ufficio/Ufficio.tsx": "7055ea1aded0",
+        "pannello/src/components/ufficio/Ufficio.tsx": "cd56409d98d0",
         "pannello/src/components/ufficio/disegno/disegna.ts": "83c5cdd299cf",
         "pannello/src/lib/store.ts": "89904dcd0c28",
         "pannello/src/lib/ufficio/battito.ts": "9f53d0aa0330",
-        "pannello/src/lib/ufficio/chat.ts": "b9c1cb385b7d",
+        "pannello/src/lib/ufficio/chat.ts": "e0618ff3977a",
         "pannello/src/lib/ufficio/compito.ts": "9d755c6ee421",
         "pannello/src/lib/ufficio/leggi-compiti.ts": "d49bf1c696ec",
         "pannello/src/lib/ufficio/meteo.ts": "797a5a5d7a8e",

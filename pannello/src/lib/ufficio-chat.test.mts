@@ -137,6 +137,68 @@ test("l'elenco delle chat: titolo dal primo messaggio, la più recente in cima, 
   assert.equal(l[0].id, "4", "la chat di un compito dato dalla scheda è il compito stesso");
 });
 
+// Nicola, 10/12/2026, due foto dell'elenco delle chat: 42 righe «Caccia al lavoro: guarda il tuo campo e trova d… · 1»
+// tutte uguali, e «(lavoro trovato t-592b39) Nicola risponde a un …» col lavoro tagliato fuori. Ogni riga ora dice chi e cosa.
+import { compitoCaccia, compitoPer, rispostaPer } from "./ufficio/caccia.ts";
+import { compitoTurno } from "./ufficio/turno.ts";
+import { etichettaChat, GRUPPI_CHAT, titoloChat } from "./ufficio/chat.ts";
+
+const rigaCoda = (id: string, testo: string, creato: string, stato = "fatto", chat?: string) => {
+  const p = preparaCompito({ senior: "finanza", testo, ...(chat ? { chat } : {}) }, SQUADRA as never, ora);
+  assert.ok(p.ok, "il compito vero passa dalla porta");
+  if (!p.ok) throw new Error("rifiutato");
+  return leggiCompito({ id, created_at: creato, updated_at: creato, stato, richiesta: p.richiesta, risultato: "x" })!;
+};
+const q = (iso: string) => iso.slice(5, 16);
+
+test("l'elenco delle chat: la caccia dice chi caccia, il lavoro trovato dice quale lavoro, l'errore si vede", () => {
+  const lavoro = { id: "t-592b39", titolo: "Chiedi al Caffè di Piacenza il regime fiscale. Poi il canone", perche: "Senza il regime non si fa la fattura (registro, letto il 10/12)." };
+  const l = elencoChat([
+    rigaCoda("a", compitoCaccia("finanza"), "2026-12-10T00:36:00Z", "errore"),
+    rigaCoda("b", rispostaPer(lavoro, "È un negozio di prova, non serve."), "2026-12-10T11:50:00Z"),
+    rigaCoda("c", "Cosa potresti fare adesso", "2026-12-08T16:23:00Z"),
+    // Il tasto «Affidalo» della stessa card (collaudo del 10/12): stesso segno in testa, frase diversa.
+    rigaCoda("d", compitoPer({ ...lavoro, id: "t-d1705b", da: null, fonte: "senior", senior: "finanza", cambia: "Si fa la fattura giusta", colore: "giallo" }), "2026-12-10T11:40:00Z"),
+    rigaCoda("e", compitoPer({ ...lavoro, id: "t-aaaaaa", da: null, fonte: "marketplace", senior: "finanza" }), "2026-12-10T11:30:00Z"),
+    rigaCoda("f", compitoTurno(4, []), "2026-12-07T06:43:00Z"),
+    rigaCoda("g", "Caccia al lavoro: com'è andata quella di ieri?", "2026-12-10T09:00:00Z"),
+  ]);
+  const per = Object.fromEntries(l.map((c) => [c.id, c]));
+  assert.deepEqual([per.a.genere, per.a.chi, per.a.senzaRisposta], ["caccia", "finanza", true], "una caccia fermata dal tetto delle corse non sembra fatta");
+  for (const k of ["b", "d", "e"]) {
+    assert.equal(per[k].genere, "lavoro", `${k}: un lavoro trovato, da «Rispondi» o da «Affidalo»`);
+    assert.equal(per[k].titolo, "Chiedi al Caffè di Piacenza il regime fiscale. Poi il canone", `${k}: il titolo del lavoro, non la testa uguale per tutti`);
+  }
+  assert.equal(per.c.genere, "tua");
+  assert.equal(per.f.genere, "caccia", "il turno di n8n non è una chat di Nicola");
+  assert.equal(per.g.genere, "tua", "un messaggio scritto a mano che comincia come la caccia resta di Nicola");
+  assert.equal(etichettaChat(per.a, q), "(senza risposta) finanza — 12-10T00:36");
+  assert.equal(etichettaChat(per.b, q), "finanza: Chiedi al Caffè di Piacenza il regime fiscale. Poi il canone — 12-10T11:50");
+  assert.equal(etichettaChat(per.c, q), "Cosa potresti fare adesso — 12-08T16:23");
+  assert.equal(etichettaChat(per.f, q), "Turno dei senior — 12-07T06:43");
+  for (const c of l) assert.doesNotMatch(etichettaChat(c, q), /lavoro trovato t-|guarda il tuo campo|Lavoro trovato (da|dai)/, `${c.id}: le parole uguali per tutti non entrano nella riga`);
+  assert.deepEqual(GRUPPI_CHAT.map((g) => g.genere), ["tua", "lavoro", "caccia"], "le chat di Nicola stanno in alto");
+});
+
+test("«senza risposta» guarda l'ultimo messaggio della chat, non il primo", () => {
+  const ko = elencoChat([rigaCoda(C1, "Controlla gli incassi", "2026-12-10T10:00:00Z"), rigaCoda("x2", "E dicembre?", "2026-12-10T10:05:00Z", "errore", C1)]);
+  assert.deepEqual(ko.map((c) => [c.messaggi, c.senzaRisposta]), [[2, true]]);
+  assert.equal(etichettaChat(ko[0], q), "(senza risposta) Controlla gli incassi — 12-10T10:05, 2 messaggi");
+  const ok = elencoChat([rigaCoda(C1, "Controlla gli incassi", "2026-12-10T10:00:00Z", "errore"), rigaCoda("x2", "riprova", "2026-12-10T10:05:00Z", "fatto", C1)]);
+  assert.equal(ok[0].senzaRisposta, false, "ridato e arrivato: non è più senza risposta");
+});
+
+test("il titolo regge al taglio a 280 lettere, non spezza parole né emoji", () => {
+  const lungo = "Metti in vetrina " + "il pane di segale ".repeat(20);
+  const t = titoloChat(`(lavoro trovato t-72591d) Nicola risponde a un lavoro che hai trovato. Il lavoro: ${lungo.slice(0, 180)}…`);
+  assert.equal(t.genere, "lavoro");
+  assert.match(t.titolo, /^Metti in vetrina il pane di segale .*\b(il|pane|di|segale)…$/u, "si taglia alla fine di una parola");
+  assert.ok(Array.from(t.titolo).length <= 60);
+  const emoji = titoloChat("🥖".repeat(70));
+  assert.doesNotMatch(emoji.titolo, /\uFFFD|[\uD800-\uDBFF](?![\uDC00-\uDFFF])/u, "nessuna emoji spezzata a metà");
+  assert.equal(titoloChat("Nicola risponde a un lavoro che hai trovato").genere, "tua", "senza il segno in testa è una chat di Nicola");
+});
+
 test("si può continuare la chat di un compito dato dalla scheda: il seguito si attacca e l'AD rilegge la domanda di prima", () => {
   const S = "22222222-3333-4444-8555-666666666666"; // l'id del compito dato dalla scheda del seo
   const primo = preparaCompito({ senior: "finanza", testo: "Hai mai analizzato la seo del marketplace?" }, SQUADRA as never, ora);
