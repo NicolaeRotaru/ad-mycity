@@ -5,8 +5,8 @@ description: >-
   di «scrivere le schede dalle foto», «fare il giro delle schede», «guardare le foto mandate dai negozi», o quando
   il messaggio dice «GIRO SCHEDE DALLE FOTO». La sessione legge dal sito le foto che i negozi hanno mandato da
   «Manda le foto», le guarda una per una e manda al sito una PROPOSTA di scheda per ogni prodotto (nome, descrizione,
-  categoria, parole chiave). Le proposte aspettano Nicola in Admin → «Schede dalle foto»: nessuna arriva al
-  negozio senza la sua approvazione. NON scrive mai prezzo, unità del prezzo, stato, allergeni o ingredienti, NON
+  categoria, parole chiave). Le proposte aspettano Nicola in Admin → «Da approvare»: nessuna arriva al
+  negozio senza la sua approvazione, e dopo il suo sì il prodotto completo va in vetrina da solo. NON scrive mai prezzo, unità del prezzo, stato, allergeni o ingredienti, NON
   scrive ai negozi e NON tocca il database: parla solo con la porta del sito. NON è la scheda di un'attività nuova
   da una foto della vetrina (quella è `scheda-da-foto`).
 ---
@@ -15,10 +15,64 @@ description: >-
 
 ## In parole semplici
 
-Il negozio fotografa un prodotto, scrive il nome in una parola e il prezzo, e preme «Manda le foto» sul sito.
+Il negozio fotografa un prodotto, scrive il nome in una parola, il prezzo e quanti pezzi ha, e preme «Manda le
+foto» sul sito.
 Nasce una bozza che i clienti non vedono. Tu guardi le foto e scrivi la scheda: un nome curato, una descrizione
 vera, la categoria giusta. La scheda non va al negozio: va a Nicola, che in Admin la approva o la scarta. Solo
-dopo il suo «Approva» entra nella bozza, e il negozio riceve un avviso per controllarla e pubblicarla.
+dopo il suo «Approva» entra nella bozza. Se il prodotto è completo per la vendita (foto, nome, descrizione, prezzo,
+pezzi, categoria e, per un alimento, la sottocategoria e gli allergeni e ingredienti scritti dal negozio) va in
+vendita da solo; se manca qualcosa resta bozza. I clienti lo vedono quando il negozio è online: un negozio ancora
+in prova vende solo dopo, e il suo avviso lo dice. In tutti e due i casi il negozio riceve un avviso che dice cosa è successo (Nicola, 9/12/2026 sera:
+«io approvo tutto e tu glielo metti da solo»).
+
+Una conseguenza per te: quello che scrivi va davanti ai clienti appena Nicola dice sì. Scrivi solo quello che si
+vede nelle foto o che il negozio ha scritto, mai una promessa che non puoi controllare («il più buono di
+Piacenza», «senza conservanti»).
+
+## Prima di mandare: rileggi tutto il prodotto
+
+Sul sito c'è un controllo fisso, senza AI e gratis, che guarda tutto il prodotto: nome, descrizione, parole
+chiave, caratteristiche, categoria, prezzo e pezzi. Gira due volte: quando mandi la proposta e quando Nicola
+preme «Approva». Ferma la scheda se dentro c'è una di queste cinque cose:
+
+- una **promessa** che solo il negozio può fare. Per esempio «il migliore», «garantito», «senza glutine», «bio»,
+  «DOP», «km 0», «senza conservanti», «vegano»;
+- su un alimento, un **allergene o un ingrediente** scritto da te: «latte», «uova», «nocciole», «glutine»,
+  «tracce di»;
+- un **contatto** che porta fuori da MyCity: telefono, mail, sito, profilo social, IBAN;
+- una cosa che su MyCity **non si vende**: armi, farmaci, tabacco e sigarette elettroniche, droghe, falsi, articoli
+  per adulti;
+- un **numero** che sembra un errore: prezzo sotto 10 centesimi o sopra 10.000 euro, più di 10.000 pezzi.
+
+Con i cinque controlli nuovi del 10/12 il controllo guarda anche il prodotto dentro il suo negozio. Valgono da
+quando Nicola unisce al sito la loro richiesta di unione. Alla porta non ti fermano: li guarda il sito al «sì» di
+Nicola. Se ne trova uno, la scheda entra lo stesso, il prodotto resta bozza e l'avviso dice al negozio cosa
+guardare. Sono quattro:
+
+1. un **alimento in una categoria che non è di cibo**, come «Biscotti al burro» in «Casa»: lì allergeni e
+   ingredienti non verrebbero chiesti. Questo dipende da te: scegli la categoria di cibo giusta;
+2. un **allergene che di solito c'è** e che il negozio non ha scritto, come il kefir senza il latte;
+3. un **prezzo dieci volte lontano** da almeno tre prodotti simili del negozio. Simili vuol dire stessa categoria,
+   stessa unità e stessa prima parola nel nome: tre «Tagliere…» a 45 euro e il tuo a 3,50. Senza tre simili il sito
+   guarda tutta la categoria, ma solo per i salti di trenta volte: «1.250 €» al posto di 12,50;
+4. un **altro prodotto del negozio con lo stesso nome**, fra quelli che i clienti vedono o hanno visto (in
+   vendita, esaurito, venduto, in attesa). Le bozze non contano.
+
+Se ne vedi uno, scrivilo nella `nota` per Nicola.
+
+Una parola che il negozio ha scritto lui (nel nome che ha mandato o nella scheda che c'era già) non è colpa tua e
+non ferma la proposta: la decide Nicola. Il controllo cerca parole, e una parola si può sempre scrivere in un modo
+che sfugge: **il primo filtro sei tu, il controllo è il secondo**. Quindi, prima di mandare ogni proposta:
+
+1. Rileggi la scheda intera, campo per campo, contro l'elenco qui sopra, anche le parole che il controllo non
+   conosce («il top di Piacenza», «fatto con burro di montagna»).
+2. Riguarda le foto. A volte in una foto si legge un telefono, un sito o un prezzo diverso da quello del negozio.
+   Non lo copi nella scheda: lo scrivi nella `nota` per Nicola. Lo stesso per un prodotto che non si vende.
+   Lo stesso per una dicitura con regole, come «bio», «DOP» o «senza glutine». Anche se è stampata
+   sull'etichetta, la dichiara il negozio: va nella nota, non nel testo.
+3. Se il dubbio resta, togli la parola. Una scheda più corta passa; una con una promessa torna indietro.
+
+Questo secondo sguardo lo fai tu, dentro il giro, con l'abbonamento di Nicola: non costa niente in più.
 
 ## Perché il giro è fatto così (non si cambia per fare prima)
 
@@ -83,9 +137,12 @@ nell'intestazione `x-mycity-secret`: tu non lo vedi e non lo chiedi mai.
    - 200 → la scheda è «in attesa» di Nicola.
    - 400 → la porta dice cosa non va (categoria, sottocategoria, lunghezze): correggi e rimanda, al massimo due
      volte; poi lasciala e scrivila nel resoconto.
+   - 400 «Il controllo della scheda l'ha fermata» → nei `dettagli` c'è ogni campo con la parola trovata e il
+     perché. Riscrivi solo quei campi senza quella cosa (e senza girarci intorno con un sinonimo) e rimanda. Due
+     tentativi al massimo; poi lasciala e scrivi nel resoconto quale parola il controllo non accetta.
    - 409 → già scritta o già decisa: vai avanti.
 5. **Il resoconto**, alla fine, in tre righe semplici: quante schede hai scritto, quante con un dubbio (e quali
-   negozi), quante non sei riuscito a mandare e perché. Chiudi con «Le trovi in Admin → Schede dalle foto». È il
+   negozi), quante non sei riuscito a mandare e perché. Chiudi con «Le trovi in Admin → Da approvare». È il
    testo che arriva a Nicola sul telefono: niente codici, niente percorsi.
 
 ## Cosa non fai mai
@@ -107,9 +164,18 @@ nell'intestazione `x-mycity-secret`: tu non lo vedi e non lo chiedi mai.
 
 ## Dettagli tecnici
 
-- Codice del sito: `lib/products/schede-dalle-foto.ts` (regole, forma della proposta), porta dell'AD
-  `app/api/agenzia/schede-dalle-foto/route.ts`, approvazione `app/api/admin/schede-dalle-foto/route.ts`, pagina
-  di Nicola `app/admin/schede-dalle-foto/page.tsx`, pagina del negozio `app/seller/products/dalle-foto/page.tsx`.
+- Codice del sito: `lib/products/schede-dalle-foto.ts` (regole, forma della proposta, `mancaPerLaVetrina`),
+  porta dell'AD `app/api/agenzia/schede-dalle-foto/route.ts`, approvazione `app/api/admin/schede-dalle-foto/route.ts`,
+  pagina di Nicola `app/admin/da-approvare/page.tsx` (le schede sono in `components/admin/SchedeDalleFoto.tsx`;
+  `app/admin/schede-dalle-foto/page.tsx` è rimasta solo per i vecchi collegamenti), pagina del negozio
+  `app/seller/products/dalle-foto/page.tsx`.
+- Il controllo della scheda: `lib/products/controllo-della-scheda.ts` (`controllaLaScheda`, gli elenchi `VIETATI`,
+  `PROMESSE`, `ALLERGENI`). Ogni problema ha una colpa: `ad` (l'hai scritto tu: la porta risponde 400,
+  l'approvazione 409 e rimette la scheda in attesa) o `negozio` (l'ha scritto lui: la scheda entra ma resta
+  bozza, e il negozio riceve l'avviso con la parola da guardare). Per un alimento la sola radice «Alimentari» non
+  basta: serve la sottocategoria, come nel pannello del negozio.
+- I controlli dentro il negozio: `controllaNelNegozio` nello stesso file (regole `categoria`, `allergene`, `prezzo`,
+  `doppione`), sempre con colpa `negozio`; le foto doppie in `lib/products/foto-doppie.ts`.
 - Migrazione: `migrations/999zr_le_schede_dalle_foto.sql`.
 - La categoria si legge come all'approvazione (`categoriaDellaProposta` in `lib/products/aiPatch.ts`): slug della
   principale + nome della sottocategoria. Una proposta che non entrerebbe la porta la rifiuta subito (400).
