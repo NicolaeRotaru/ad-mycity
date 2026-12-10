@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-09 04:45
+aggiornato: 2026-12-10 01:15
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**Il controllo di tutte le schede prodotto è pronto e spento: card #337.** Aperto il 2026-12-10 alle 00:15, riparato dopo il secondo collaudo alle 01:15. «ok 337 accendi» accende il flusso 21b. «ok 337 schede» manda al fornaio le correzioni di Pane Quotidiano. Il resto in `consegne/audit/2026-12-09-schede-pane-quotidiano-da-correggere.md`.
 
 **L'Ufficio col login: la chat risponde di nuovo, con la routine nuova. Manca il connettore in sola lettura (aperto 2026-12-09 03:10, aggiornato 17:45).** `PANNELLO_PASSWORD` è su Vercel dal 2026-12-09 03:47. ad-mycity#1262 e N8N#55 sono unite dal 2026-12-09 04:16. I compiti delle 02:24 e delle 11:39 erano tornati con il codice 401. La causa: la routine vecchia `trig_01JaWv9yNYLpHcuTL1rW7tEa` e il suo ambiente non si vedono dall'account SDG. Sono stati creati da un altro account, oppure cancellati. Alle 16:33 la sessione «Lavori pagina ufficio» aveva rimesso il 28 sul 90, come ripiego. Alle 17:09 Nicola ha creato nell'account SDG la routine nuova «Compiti dell'Ufficio», `trig_016FFtDEh6cMcX2KsSFm7fmJ`, con Opus, e ha incollato la chiave nella credenziale `8vNpwb1xTH3tiUWR`. Gira sull'ambiente `env_01HqFGQQYsQdd5f6oLk73bZx`, creato dall'AD alle 17:04 col sì di Nicola: in rete raggiunge solo n8n. Alle 17:10 l'AD ha messo il codice nuovo nel 90b e l'ha riacceso. Alle 17:11 ha ricostruito il 28, che chiama di nuovo il 90b. Il webhook del 28 senza segreto risponde 403. Le corse dalle 17:21 alle 17:38 giravano sull'ambiente di serie, che blocca n8n: restano appese e finiscono in errore entro le 18:09, da ignorare. Alle 17:40 Nicola ha messo la routine sull'ambiente giusto. Alle 17:41 la prova è passata: il suo «ciao» ha avuto risposta in un minuto, e il 28 l'ha consegnata al Pannello senza errori. **Mancano due cose:** ① il connettore Supabase in sola lettura: la routine nuova ha ancora quello normale. ② da decidere: il login sul resto del Pannello. I passi sono in `consegne/ad/2026-12-08-routine-compiti-ufficio.md` e `consegne/ad/2026-12-09-ufficio-login-e-sola-lettura.md`.
 
