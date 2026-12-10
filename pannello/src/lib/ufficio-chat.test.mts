@@ -137,6 +137,48 @@ test("l'elenco delle chat: titolo dal primo messaggio, la più recente in cima, 
   assert.equal(l[0].id, "4", "la chat di un compito dato dalla scheda è il compito stesso");
 });
 
+// Nicola, 10/12/2026, due foto dell'elenco delle chat: 42 righe «Caccia al lavoro: guarda il tuo campo e trova d… · 1»
+// tutte uguali, e «(lavoro trovato t-592b39) Nicola risponde a un …» col lavoro tagliato fuori. Ogni riga ora dice chi e cosa.
+import { compitoCaccia, rispostaPer } from "./ufficio/caccia.ts";
+import { etichettaChat, GRUPPI_CHAT, titoloChat } from "./ufficio/chat.ts";
+
+test("l'elenco delle chat: la caccia dice chi caccia, la risposta dice quale lavoro, l'errore si vede", () => {
+  const riga = (id: string, testo: string, creato: string, stato = "fatto") => {
+    const p = preparaCompito({ senior: "finanza", testo }, SQUADRA as never, ora);
+    assert.ok(p.ok, "il compito vero passa dalla porta");
+    if (!p.ok) throw new Error("rifiutato");
+    return leggiCompito({ id, created_at: creato, updated_at: creato, stato, richiesta: p.richiesta, risultato: "x" })!;
+  };
+  const lavoro = { id: "t-592b39", titolo: "Chiedi al Caffè di Piacenza il regime fiscale. Poi il canone", perche: "Senza il regime non si fa la fattura (registro, letto il 10/12)." };
+  const l = elencoChat([
+    riga("a", compitoCaccia("finanza"), "2026-12-10T00:36:00Z", "errore"),
+    riga("b", rispostaPer(lavoro, "È un negozio di prova, non serve."), "2026-12-10T11:50:00Z"),
+    riga("c", "Cosa potresti fare adesso", "2026-12-08T16:23:00Z"),
+  ]);
+  const per = Object.fromEntries(l.map((c) => [c.id, c]));
+  assert.equal(per.a.genere, "caccia");
+  assert.equal(per.a.chi, "finanza");
+  assert.equal(per.a.senzaRisposta, true, "una caccia fermata dal tetto delle corse non sembra fatta");
+  assert.equal(per.b.genere, "risposta");
+  assert.equal(per.b.titolo, "Chiedi al Caffè di Piacenza il regime fiscale. Poi il canone", "il titolo del lavoro, non la testa uguale per tutti");
+  assert.equal(per.c.genere, "tua");
+  const q = (iso: string) => iso.slice(5, 16);
+  assert.equal(etichettaChat(per.a, q), "finanza — 12-10T00:36 · senza risposta");
+  assert.equal(etichettaChat(per.b, q), "finanza: Chiedi al Caffè di Piacenza il regime fiscale. Poi il canone — 12-10T11:50");
+  assert.equal(etichettaChat(per.c, q), "Cosa potresti fare adesso — 12-08T16:23");
+  for (const c of l) assert.doesNotMatch(etichettaChat(c, q), /lavoro trovato t-|guarda il tuo campo/, "le parole uguali per tutti non entrano nella riga");
+  assert.deepEqual(GRUPPI_CHAT.map((g) => g.genere), ["tua", "risposta", "caccia"], "le chat di Nicola stanno in alto");
+});
+
+test("il titolo di una risposta regge anche quando il compito è tagliato a 280 lettere", () => {
+  const lungo = "Metti in vetrina " + "il pane di segale ".repeat(20);
+  const t = titoloChat(`(lavoro trovato t-72591d) Nicola risponde a un lavoro che hai trovato. Il lavoro: ${lungo.slice(0, 180)}…`);
+  assert.equal(t.genere, "risposta");
+  assert.ok(t.titolo.startsWith("Metti in vetrina il pane di segale"));
+  assert.ok(t.titolo.length <= 60);
+  assert.equal(titoloChat("Nicola risponde a un lavoro che hai trovato").genere, "tua", "senza il segno in testa è una chat di Nicola");
+});
+
 test("si può continuare la chat di un compito dato dalla scheda: il seguito si attacca e l'AD rilegge la domanda di prima", () => {
   const S = "22222222-3333-4444-8555-666666666666"; // l'id del compito dato dalla scheda del seo
   const primo = preparaCompito({ senior: "finanza", testo: "Hai mai analizzato la seo del marketplace?" }, SQUADRA as never, ora);
