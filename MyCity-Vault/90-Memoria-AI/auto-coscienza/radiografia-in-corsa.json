@@ -1,370 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 02:45",
+  "aggiornato": "2026-12-10 02:50",
   "scansioni": [
-    {
-      "quando": "2026-10-31 09:57",
-      "casa": "marketplace",
-      "dimensione": "qa-flussi",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 7,
-      "schede": [
-        "Se la lettura delle recensioni della vetrina cade, l'errore si ignora e il negozio sembra senza recensioni",
-        "La pagina recensioni del negozio legge l'autore con una relazione che non esiste in nessuna migrazione",
-        "La pagina clienti del negozio legge ancora il nome del cliente da profiles, chiusa dalla 161 tranne la propria riga",
-        "Altre pagine leggono ancora i nomi da profiles: la chat col negozio, le recensioni e i clienti del negozio restano senza nome dopo la 161",
-        "Nelle recensioni della vetrina chi ha solo il nome pubblico (senza nome vero) adesso appare come «Cliente»",
-        "Ogni visitatore senza account fa una richiesta rifiutata alla vista dei nomi su ogni scheda prodotto e vetrina",
-        "Altre pagine leggono ancora i nomi delle persone da profiles: dopo la 161 l'elenco clienti del negozio e i messaggi restano senza nome"
-      ],
-      "nota": "",
-      "file": {
-        "app/checkout/page.tsx": "15280e7b78be",
-        "app/orders/[id]/page.tsx": "3bc8d156e9c4",
-        "app/orders/[id]/review/page.tsx": "de92d2c8fcf8"
-      }
-    },
-    {
-      "quando": "2026-10-31 09:57",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 6,
-      "schede": [
-        "Se la lettura delle recensioni della vetrina cade, l'errore si ignora e il negozio sembra senza recensioni",
-        "La pagina recensioni del negozio legge l'autore con una relazione che non esiste in nessuna migrazione",
-        "Altre pagine leggono ancora i nomi da profiles: la chat col negozio, le recensioni e i clienti del negozio restano senza nome dopo la 161",
-        "Nelle recensioni della vetrina chi ha solo il nome pubblico (senza nome vero) adesso appare come «Cliente»",
-        "Con gli inviti spenti, il menu e la pagina del profilo promettono ancora 5 euro a chi invita un amico",
-        "Con gli inviti spenti, il profilo e il menu promettono ancora 5 euro a chi invita un amico, ma la pagina dice che non c'è nessun premio"
-      ],
-      "nota": "",
-      "file": {
-        "app/layout.tsx": "c86b9ec22ba3",
-        "app/profile/page.tsx": "e72ea79ddbca",
-        "app/profile/referral/page.tsx": "e691da218570",
-        "app/seller/orders/[id]/page.tsx": "ae750a776d58",
-        "app/seller/promote/page.tsx": "05fae2fc8eac",
-        "app/sign-up/page.tsx": "88212d5e2150",
-        "components/ProductQA.tsx": "1c79fa8f56ce",
-        "components/seller/SubscriptionBanner.tsx": "bbf6bef157ce",
-        "components/store-sections/useStorePageData.ts": "014c9593616c"
-      }
-    },
-    {
-      "quando": "2026-10-31 09:57",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 6,
-      "schede": [
-        "Con gli inviti spenti, il menu e la pagina del profilo promettono ancora 5 euro a chi invita un amico",
-        "Con gli inviti spenti, il profilo e il menu promettono ancora 5 euro a chi invita un amico, ma la pagina dice che non c'è nessun premio",
-        "L'interruttore «inviti e punti» spegne solo gli inviti: la pagina dei punti e la voce «Punti & Livello» restano accese",
-        "La classifica inviti parla ancora di un credito per ogni amico invitato, mentre la pagina inviti dice che il premio non c'è",
-        "L'interruttore 'inviti e punti' dice di spegnere anche i punti, ma nessun pezzo dei punti lo legge",
-        "POSTHOG_ACCESO spento non ferma gli acquisti mandati a PostHog dal server"
-      ],
-      "nota": "",
-      "file": {
-        "lib/account-menu.ts": "9387fcf12c63",
-        "lib/database.types.ts": "370b9fe3cf2a",
-        "lib/funzioni-al-lancio.ts": "33fd1c3eedb0",
-        "lib/promesse-pubbliche.ts": "7efa756833cb",
-        "lib/queries/negozio-dell-ordine.ts": "a56a83bfcb8f",
-        "lib/queries/seller-public-profiles.ts": "6b372130de9f"
-      }
-    },
-    {
-      "quando": "2026-10-31 10:31",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "Il primo giro a mano della cancellazione degli account cancellava davvero se il parametro del conto era scritto male",
-        "Il conto senza cancellare della cancellazione degli account può dire più account di quelli che la notte cancella davvero",
-        "Coi lavori a orario fermi il sorvegliante degli allarmi vede i battiti vecchi e suona per lavori fermi di proposito"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/cron/external-price-alerts/route.ts": "4ee1e7ec4593",
-        "app/api/cron/release-payouts/route.ts": "3473a96eccc6",
-        "app/api/cron/riquadra-casse/route.ts": "f07c06c3ba60",
-        "app/api/cron/abandoned-carts/route.ts": "69fbbbe9cc43",
-        "app/api/cron/expire-checkouts/route.ts": "306f1a0fec2a",
-        "app/api/cron/expire-stale-orders/route.ts": "c66517a07604",
-        "app/api/cron/operational-alerts/route.ts": "5c571db5e5d4",
-        "app/api/cron/process-deletions/route.ts": "5701d4aa8d0f",
-        "app/api/cron/send-emails/route.ts": "8e6535d63ba1",
-        "app/api/cron/send-push/route.ts": "f6a03a24afe3",
-        "app/api/cron/veloce-non-confermata/route.ts": "33461cf113ce"
-      }
-    },
-    {
-      "quando": "2026-10-31 10:31",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "La prova del fermo dei lavori non vede una rotta che si ferma su Stripe prima del fermo, né una cartella di lavori fuori dal calendario"
-      ],
-      "nota": "",
-      "file": {
-        "lib/cron/fermo-dei-lavori.ts": "f9dd08809ca5",
-        "lib/api/middleware.ts": "e2a68bb25443",
-        "lib/privacy/potature-ritenzione.ts": "12dd2bdb9764"
-      }
-    },
-    {
-      "quando": "2026-10-31 10:39",
-      "casa": "marketplace",
-      "dimensione": "rls-database",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "migrations/181_i_nomi_dei_clienti_che_il_negozio_vede.sql": "ea20540ab19a",
-        "migrations/154_la_chat_non_si_intesta_a_un_altro.sql": "3cca8845a91b",
-        "migrations/026_chat_messaging.sql": "6743d790d7fc",
-        "migrations/126_radiografia_22_agosto.sql": "a6643e85d20d",
-        "migrations/037_rider_sos_admin_dashboard.sql": "9c181a035a7e",
-        "migrations/127_minori_22_agosto.sql": "3545af8c61c5",
-        "migrations/014_mvp_sprint.sql": "b4ec413af06a"
-      }
-    },
-    {
-      "quando": "2026-10-31 10:40",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 14,
-      "schede": [
-        "Toccare la mappa rimandava al modulo l'indirizzo di quando la mappa si era aperta",
-        "Navbar: link della testata senza un colore loro, a rischio di sparire come il logo",
-        "L'aiuto fattorini promette consegna pagata come fatta e ban del cliente aggressivo: nessun codice lo fa",
-        "L'iscrizione obbliga il fattorino a caricare una sua polizza RC anche se va in bici",
-        "Con Trending ora vuoto il contenitore della sezione resta e lascia uno spazio bianco in home",
-        "La prova finta delle pagine messaggi registra «supabase.channel(...).on(...).on is not a function» a ogni giro",
-        "Nella testata le pillole «Ordini», «Consegne» e «Admin» hanno lo stesso colore dello sfondo: negoziante, fattorino e admin non le vedono",
-        "Se l'ordine viene annullato a GPS acceso, la posizione del fattorino continua a scriversi sull'ordine chiuso",
-        "Nella testata cuore, messaggi e campanella hanno lo stesso colore dello sfondo e non si vedono",
-        "Chi segnala un contenuto non riceve mai l'esito che il modulo gli promette",
-        "L'editor della home toglie in silenzio la sezione rotta: al primo salvataggio è persa e l'admin non lo sa",
-        "I negozi già salvati a roma restano a roma finché non riaprono il profilo",
-        "La consolle SOS non mostra da quale consegna parte l'allarme: l'order_id ora scritto non si vede da nessuna parte",
-        "La pagina d'aiuto promette ancora 'consegna annullata e pagata come fatta', ma sul rimborso il compenso del fattorino viene recuperato"
-      ],
-      "nota": "",
-      "file": {
-        "app/admin/orders/[id]/page.tsx": "0d8d62b3c98c",
-        "app/admin/segnalazioni/page.tsx": "056a788a828e",
-        "app/admin/coupons/page.tsx": "dc20dfc347a2",
-        "app/admin/orders/page.tsx": "a2ee265abb8e",
-        "app/admin/page.tsx": "da6156e44f20",
-        "app/messages/[id]/page.tsx": "786d0f68d7e3",
-        "app/messages/page.tsx": "9d98a34a47db",
-        "app/seller/customers/page.tsx": "ea88a67798ce",
-        "app/seller/reviews/page.tsx": "004edd41e870",
-        "components/Navbar.tsx": "ce179e62269c",
-        "components/ProductGrid.tsx": "c17d0cd0ac88",
-        "components/SellerApplicationForm.tsx": "bacffe1bf4ff",
-        "components/StoreLocationPicker.tsx": "1e824267e5c4",
-        "components/VendorForm.tsx": "db82109a92b8",
-        "components/home/TrendingNow.tsx": "fdb77c4ca795"
-      }
-    },
-    {
-      "quando": "2026-10-31 10:40",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "Il ripiego della lettura delle tendenze carica gli ultimi 8 prodotti, che ora non vengono mai mostrati",
-        "Se la lettura dei negozi cade, la sitemap toglie a google tutte le categorie",
-        "In home 12 riquadri di caricamento di «di tendenza» poi spariscono: la pagina salta di ~700 punti sul telefono"
-      ],
-      "nota": "",
-      "file": {
-        "app/sitemap.ts": "dfe337556d12",
-        "lib/admin/vista-delle-campagne.ts": "77f06ff59392",
-        "lib/home-site.ts": "8068a0450935",
-        "lib/queries/controparte-della-chat.ts": "738abf1dff2c",
-        "lib/queries/suggerimenti-ricerca.ts": "0a4edb7d3570"
-      }
-    },
-    {
-      "quando": "2026-10-31 13:58",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "La nuova porta della richiesta negozio legge il corpo senza tetto e il nome del negozio non ha lunghezza massima"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/seller/apply/route.ts": "e9776b8f7472"
-      }
-    },
-    {
-      "quando": "2026-10-31 13:58",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 4,
-      "schede": [
-        "In ferie (tutti i giorni chiusi) la scheda prodotto non dice «chiuso» e scrive «Consegna a casa, all'ora che scegli»",
-        "Con un indirizzo senza coordinate il confine dei 5 km non si controlla, e la veloce 30-60 min si vende a qualunque distanza",
-        "Chiuso per ferie: la cassa rifiuta, ma la scheda prodotto promette «Consegna a casa, all'ora che scegli»",
-        "Sabato sera al forno la scheda dice «in cassa scegli l'ora della consegna», ma la cassa non ha fasce né oggi né domani"
-      ],
-      "nota": "",
-      "file": {
-        "app/seller/earnings/commissione.ts": "5699b6361391",
-        "app/seller/help/domande.ts": "328ad2ecca06",
-        "lib/delivery.ts": "554ea74f54c6",
-        "app/auth/confirm/route.ts": "8814e8758a91",
-        "lib/constants.ts": "afa5ceefecef",
-        "lib/promessa-consegna.ts": "6944752fe424",
-        "lib/promesse-pubbliche.ts": "53681a796c3e"
-      }
-    },
-    {
-      "quando": "2026-10-31 13:58",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "PEC e codice SDI, che la scheda chiedeva, il modulo del negozio non li raccoglie ancora"
-      ],
-      "nota": "",
-      "file": {
-        "app/seller/earnings/page.tsx": "9676f72322ea",
-        "app/come-funziona/page.tsx": "addf305d53d8",
-        "app/sell/page.tsx": "218e06e88c7b",
-        "components/Footer.tsx": "0dc3352cedfb",
-        "components/SellerApplicationForm.tsx": "cbc00551ee07",
-        "components/checkout/OrderSummary.tsx": "01cc93c0778c",
-        "components/home-sections/HomeSectionRenderer.tsx": "9479de23bf58"
-      }
-    },
-    {
-      "quando": "2026-10-31 13:58",
-      "casa": "marketplace",
-      "dimensione": "privacy-legale",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "Due caricamenti ravvicinati dello stesso documento lasciano una copia della carta d'identità nel secchio, senza puntatore",
-        "Documento ricaricato: due caricamenti insieme lasciano un orfano, e il documento verificato si cancella senza riaprire la verifica",
-        "Un vecchio valore salvato come link firmato lascia nel secchio la copia di prima quando il documento si ricarica"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/kyc/upload-document/route.ts": "89ae046560a5"
-      }
-    },
-    {
-      "quando": "2026-10-31 13:58",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "lib/stripe/client.ts": "28810df8052e"
-      }
-    },
-    {
-      "quando": "2026-10-31 15:08",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "Il modulo prodotto dell'amministrazione dopo «la scorta è cambiata» ridà lo stesso errore finché non lo si riapre"
-      ],
-      "nota": "",
-      "file": {
-        "app/admin/products/[id]/edit/page.tsx": "b7991a1cf6ac",
-        "components/SupportChatModal.tsx": "f7fbce1ff939",
-        "components/seller/StoreHoursEditor.tsx": "d0749c706163",
-        "app/rider/orders/[id]/page.tsx": "9b227727859d",
-        "app/seller/dashboard/page.tsx": "6448d843046e",
-        "app/seller/products/[id]/edit/page.tsx": "8c5e54c5dc64",
-        "app/seller/products/page.tsx": "0ec906fc6d0d",
-        "components/checkout/DeliverySlotPicker.tsx": "5438a638f97f",
-        "components/seller/ProductForm.tsx": "3122c76b78bb",
-        "components/seller/QuickAiTools.tsx": "82ee500b9122",
-        "components/seller/SellerShell.tsx": "803ddeef0c41"
-      }
-    },
-    {
-      "quando": "2026-10-31 15:08",
-      "casa": "marketplace",
-      "dimensione": "sicurezza-auth",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/api/admin/products/route.ts": "3d1e5fb84b01"
-      }
-    },
-    {
-      "quando": "2026-10-31 15:08",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "La funzione che muore fra l'ordine e gli articoli lascia la merce riservata senza nessuno che la liberi",
-        "Ordine rimasto a metà: la cassa dice «ti aiutiamo noi» ma avvisa solo il registro, e il cliente resta fermo 12 ore su quel carrello"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/rider/orders/[id]/cliente-assente/route.ts": "71d3c3ae0852",
-        "app/api/orders/cod/route.ts": "e67e08ae12ef"
-      }
-    },
     {
       "quando": "2026-10-31 15:08",
       "casa": "marketplace",
@@ -7309,6 +6946,136 @@
       }
     },
     {
+      "quando": "2026-12-09 22:08",
+      "casa": "marketplace",
+      "dimensione": "rls-database",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "migrations/999zs_le_richieste_dei_negozi.sql": "92fbeba6cf4e"
+      }
+    },
+    {
+      "quando": "2026-12-09 22:08",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 4,
+      "schede": [
+        "Il pulsante «Scrivi all'AD» copriva «Salva modifiche» della modifica in blocco e «Salva sito» dell'editor (corretto in e347651)",
+        "Tre prove vecchie diventavano rosse: i tipi del database scritti a mano e la prova del pulsante del Copilot (corretto in e347651)",
+        "L'esempio «Oggi è finito» prometteva una cosa urgente su un canale che passa poche volte al giorno (corretto in 96c4435)",
+        "Le pagine «Richieste dei negozi» e «Scrivi all'AD» non hanno una prova automatica della pagina (aperto)"
+      ],
+      "nota": "",
+      "file": {
+        "app/admin/richieste-negozi/page.tsx": "c83b91fbe49e",
+        "app/seller/products/page.tsx": "a941e1349209",
+        "app/seller/scrivi-all-ad/page.tsx": "d5fa7fcf241f",
+        "components/admin/AdminSidebar.tsx": "68fe48745802",
+        "components/seller/ScriviAllAd.tsx": "e04c0f3048c3",
+        "components/seller/SellerShell.tsx": "40a5b394eb5c",
+        "components/seller/site/SiteEditor.tsx": "b1f47c17fb69"
+      }
+    },
+    {
+      "quando": "2026-12-09 22:08",
+      "casa": "marketplace",
+      "dimensione": "sicurezza-auth",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 3,
+      "schede": [
+        "L'avviso «cambiato nel frattempo» dava la colpa al negozio anche quando era stato un ordine o un'altra richiesta (corretto in 8d1b47b)",
+        "L'«Approva» delle richieste scrive prodotto per prodotto, senza una transazione: un rifiuto del database a metà lascia il lavoro entrato in parte (aperto)",
+        "La guardia della scrittura dell'«Approva» mette i testi letti nell'indirizzo e non copre le parole chiave (aperto)"
+      ],
+      "nota": "",
+      "file": {
+        "app/api/admin/richieste-negozi/route.ts": "4086866a71b7"
+      }
+    },
+    {
+      "quando": "2026-12-09 22:08",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 2,
+      "schede": [
+        "I numeri dei 30 giorni dati all'AD contavano anche i pagamenti falliti, a differenza della pagella (corretto in 8d1b47b)",
+        "Il freno di «Scrivi all'AD» conta anche gli invii rifiutati (aperto)"
+      ],
+      "nota": "",
+      "file": {
+        "app/api/account/export/route.ts": "9ee662fb612f",
+        "app/api/agenzia/richieste-negozi/route.ts": "58e3939b07c9",
+        "app/api/seller/scrivi-all-ad/route.ts": "eba86a661971"
+      }
+    },
+    {
+      "quando": "2026-12-09 22:08",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 9,
+      "schede": [
+        "Su un prodotto a varianti la disponibilità chiesta dall'AD spariva in silenzio, e il negozio leggeva «fatto» (corretto in 8d1b47b)",
+        "Su un prodotto senza categoria una sottocategoria che non c'è spariva in silenzio: entrava solo la principale (corretto in afd2c8e)",
+        "La sola radice «Alimentari» passava dalle richieste dei negozi, contro la regola del recesso (corretto in afd2c8e)",
+        "Un prodotto tolto dallo staff passava la porta con «in vetrina» e all'«Approva» entrava metà lavoro (corretto in df8a688)",
+        "Un prezzo sopra il prezzo pieno barrato passava la porta e cadeva all'«Approva» con un errore generico (corretto in 96c4435)",
+        "Un prezzo con tre decimali o parole chiave che si svuotano davano un lavoro finto o cancellavano le parole del negozio (corretto in afd2c8e e df8a688)",
+        "Un servizio prendeva una disponibilità dalle richieste dei negozi (corretto in df8a688)",
+        "Su un prodotto senza prezzo l'AD può proporre qualsiasi prezzo fino a 100.000 € (aperto)",
+        "Una richiesta «da fare» non si può scartare dall'Admin: se il giro dell'AD non la manda, resta ferma (aperto)"
+      ],
+      "nota": "",
+      "file": {
+        "lib/ad/richieste-dei-negozi-server.ts": "d4689c3fcb92",
+        "lib/ad/richieste-dei-negozi.ts": "33630f211ec8",
+        "lib/database.types.ts": "c8918537b02e"
+      }
+    },
+    {
+      "quando": "2026-12-09 22:08",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/richieste-dei-negozi/SKILL.md": "4c7b4434e3f2"
+      }
+    },
+    {
+      "quando": "2026-12-09 22:08",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/censimento-macchina.mjs": "467705a3adc9"
+      }
+    },
+    {
       "quando": "2026-12-09 22:31",
       "casa": "pannello",
       "dimensione": "robustezza-errori",
@@ -7377,6 +7144,21 @@
       }
     },
     {
+      "quando": "2026-12-09 23:25",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/richieste-dei-negozi/SKILL.md": "a43ab578aa2b",
+        ".claude/skills/schede-dalle-foto/SKILL.md": "61a8757abac7"
+      }
+    },
+    {
       "quando": "2026-12-09 23:46",
       "casa": "pannello",
       "dimensione": "robustezza-errori",
@@ -7392,6 +7174,21 @@
         "pannello/src/components/ufficio/Ufficio.tsx": "b83009b62b58",
         "pannello/src/components/ufficio/disegno/disegna.ts": "5d3178b42ea8",
         "pannello/src/lib/ufficio/caccia.ts": "352cc374522c"
+      }
+    },
+    {
+      "quando": "2026-12-09 23:54",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/richieste-dei-negozi/SKILL.md": "d2993f734c4d",
+        ".claude/skills/schede-dalle-foto/SKILL.md": "49bc1a33eb09"
       }
     },
     {
@@ -7425,6 +7222,86 @@
         "pannello/src/components/ufficio/disegno/disegna.ts": "c40bc8ef4dcb",
         "pannello/src/lib/ufficio/compito.ts": "b279c51ef48c",
         "pannello/src/lib/ufficio/risposta-chat.ts": "154499fac171"
+      }
+    },
+    {
+      "quando": "2026-12-10 00:39",
+      "casa": "marketplace",
+      "dimensione": "sicurezza-auth",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/admin/richieste-negozi/route.ts": "9b689213614b",
+        "app/api/admin/schede-dalle-foto/route.ts": "06a8c6ba3883"
+      }
+    },
+    {
+      "quando": "2026-12-10 00:39",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 3,
+      "schede": [
+        "La card di Admin diceva «va in vetrina» per un prodotto tolto dallo staff (corretto in 9d674ee)",
+        "La pagina del negozio prometteva il contrario: «resta bozza, la pubblichi tu» e «Pubblicato da te» (corretto in 9d674ee)",
+        "Le regole dell'AD dicono «e pubblica lui» e ammettono le diciture viste in foto (DOP, bio) che il controllo poi ferma; la card senza vetrina promette «va in vetrina da solo» (aperto)"
+      ],
+      "nota": "",
+      "file": {
+        "app/admin/da-approvare/page.tsx": "2940cfd6027f",
+        "app/admin/richieste-negozi/page.tsx": "7a9c602934c2",
+        "app/admin/schede-dalle-foto/page.tsx": "0ffe76c08047",
+        "app/seller/products/dalle-foto/page.tsx": "e645f9e5b9e3",
+        "app/seller/products/new/page.tsx": "2240af5e822c",
+        "components/admin/AdminSidebar.tsx": "6f7f1218cd59",
+        "components/admin/RichiesteDeiNegozi.tsx": "b64cdfea43f6",
+        "components/admin/SchedeDalleFoto.tsx": "cdf30244fa57"
+      }
+    },
+    {
+      "quando": "2026-12-10 00:39",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 3,
+      "schede": [
+        "Ogni prodotto dalle foto andava in vetrina «esaurito»: il modulo non chiedeva i pezzi e la bozza nasceva con zero (corretto in 9d674ee)",
+        "I pezzi del modulo «Manda le foto» passano vuoti o scritti a parole («tre»), e il prodotto nasce con zero; il modulo accetta fino a 100.000 mentre il controllo ferma sopra 10.000 (aperto)",
+        "Nelle richieste ogni problema del controllo blocca, anche quelli scritti dal negozio: la descrizione di un «Bar Tabacchi» non si può mai riscrivere (aperto)"
+      ],
+      "nota": "",
+      "file": {
+        "app/api/agenzia/richieste-negozi/route.ts": "6ed66230a32f",
+        "app/api/agenzia/schede-dalle-foto/route.ts": "163a4041035f",
+        "app/api/seller/schede-dalle-foto/route.ts": "708a73e9ade1"
+      }
+    },
+    {
+      "quando": "2026-12-10 00:39",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 2,
+      "schede": [
+        "Il controllo della scheda ferma testi normali come vietati o promesse: «pistola per silicone», «arance tarocco», «pelle ecologica», «noce moscata» (aperto)",
+        "Il controllo della scheda non vede varianti comuni: «gluten-free», «km0», «D.O.P.», «il miglior», «privo di conservanti», un telefono con la barra, «olio CBD» (aperto)"
+      ],
+      "nota": "",
+      "file": {
+        "lib/ad/richieste-dei-negozi-server.ts": "8569d873ff76",
+        "lib/products/controllo-della-scheda.ts": "8f9aa197b8f4",
+        "lib/products/prontoPerLaVendita.ts": "0f18a4fc6dfe",
+        "lib/products/schede-dalle-foto.ts": "24b0edc46c79"
       }
     },
     {
@@ -7476,6 +7353,21 @@
         "pannello/src/components/ufficio/Ufficio.tsx": "2c5634e701ae",
         "pannello/src/lib/ufficio/compito.ts": "9154fc161c25",
         "pannello/src/lib/ufficio/risposta-chat.ts": "8f5333207bcf"
+      }
+    },
+    {
+      "quando": "2026-12-10 01:14",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/richieste-dei-negozi/SKILL.md": "e62d33d78645",
+        ".claude/skills/schede-dalle-foto/SKILL.md": "151f778be58a"
       }
     },
     {
@@ -7538,6 +7430,21 @@
         "pannello/src/lib/obsidian.ts": "b4d688ab2c79",
         "pannello/src/lib/ufficio/chat.ts": "43ad1450f25d",
         "pannello/src/lib/ufficio/via-ad.ts": "b206babb99cb"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:09",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/richieste-dei-negozi/SKILL.md": "670784661f68",
+        ".claude/skills/schede-dalle-foto/SKILL.md": "14bf50a192ea"
       }
     },
     {
@@ -7652,6 +7559,21 @@
         "pannello/src/lib/ufficio/ferma.ts": "94797187b6fb",
         "pannello/src/lib/ufficio/turno.ts": "41f966a74c91",
         "pannello/src/lib/ufficio/via-ad.ts": "dcc11fd3160c"
+      }
+    },
+    {
+      "quando": "2026-12-10 02:50",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/richieste-dei-negozi/SKILL.md": "670784661f68",
+        ".claude/skills/schede-dalle-foto/SKILL.md": "f2be5e2361ce"
       }
     }
   ]

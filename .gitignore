@@ -77,6 +77,7 @@ _debug_*
 !.claude/skills/armonia
 !.claude/skills/video-virali
 !.claude/skills/schede-dalle-foto
+!.claude/skills/richieste-dei-negozi
 
 # Backup di lavoro (es. apprendimento.json.bak scritto da cristallizza-apprendimento.mjs prima di
 # riscrivere l'archivio). Servono al rollback immediato locale, ma NON vanno in git: il perimetro-
