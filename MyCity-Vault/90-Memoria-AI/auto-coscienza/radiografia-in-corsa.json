@@ -1,92 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 00:23",
+  "aggiornato": "2026-12-10 01:23",
   "scansioni": [
-    {
-      "quando": "2026-10-30 21:57",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "AR-1030",
-        "AR-1031"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/censimento-macchina.mjs": "598af595ad16",
-        "cervello/git-github.mjs": "3bccc34cd21b",
-        "cervello/prova-rimessa.mjs": "f45d78e8025a"
-      }
-    },
-    {
-      "quando": "2026-10-31 01:20",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/api/cron/expire-stale-orders/route.ts": "765fefb1806f",
-        "app/api/orders/cod/route.ts": "9f3e2459d35d"
-      }
-    },
-    {
-      "quando": "2026-10-31 01:20",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 8,
-      "schede": [
-        "La regola dei 60 minuti sta in due costanti diverse, e lib/quando-arriva e lib/store-hours ora si importano a vicenda",
-        "Una fascia «Domani» inviata alle 23:59 e arrivata alla rotta dopo mezzanotte si giudica sul giorno dopo",
-        "Le prove non fissano che alle 19:30 il forno che chiude alle 19:30 è già chiuso",
-        "Le prove non fissano la regola del ritiro per le fasce di domani",
-        "Il 409 dice «domani è chiuso in quella fascia» anche quando il negozio è aperto nella fascia ma apre dopo il limite del ritiro",
-        "Per le fasce di domani non conta il ritiro di oggi: lunedì alle 17 «Domani · 7:30–9:00» non si offre",
-        "La cassa accetta un ordine che il negozio deve accettare entro lo stesso minuto",
-        "Due intervalli attaccati (9-13 e 13-19:30) non contano come aperto fino a fine fascia: scadenza piu' stretta del necessario"
-      ],
-      "nota": "",
-      "file": {
-        "lib/bozza-checkout.ts": "a165e5bf9822",
-        "lib/email/templates.ts": "01154553c324",
-        "lib/ordini/fascia-leggibile.ts": "3d73ebe593df",
-        "lib/ordini/scadenza-accettazione.ts": "a752586572fc",
-        "lib/ordini/veloce-non-confermata.ts": "813d16ab58d4",
-        "lib/promessa-consegna.ts": "f712555e7828",
-        "lib/quando-arriva.ts": "2d14ed35d814",
-        "lib/store-hours.ts": "9510f72016db"
-      }
-    },
-    {
-      "quando": "2026-10-31 01:20",
-      "casa": "marketplace",
-      "dimensione": "pagamenti-stripe",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 5,
-      "schede": [
-        "Con la carta la fascia si controlla quando nasce la sessione, non quando si paga: la 13:00–16:30 pagata alle 13:01 passa",
-        "Le due rotte accettano ancora le sei fasce di prima che Nicola ha tolto",
-        "L'email «Nuovo ordine» calcola la scadenza da new Date() della rotta, non dal created_at scritto nel database",
-        "Un ordine con carta pagato dopo l'ultimo ritiro nasce scaduto: il giro lo annulla e rimborsa entro 30 minuti",
-        "Un pagamento con carta a cavallo della mezzanotte sposta «Domani» di un giorno: scadenza e annullo contano dal giorno dopo"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/stripe/checkout/route.ts": "c2753f7d92ab",
-        "lib/stripe/webhook/ordini.ts": "fdf5ed115ee2"
-      }
-    },
     {
       "quando": "2026-10-31 01:20",
       "casa": "marketplace",
@@ -7672,6 +7587,70 @@
       "file": {
         "app/api/account/export/route.ts": "07b1ba71136a",
         "app/api/seller/sito-generato/route.ts": "8ef1a3af7ca3"
+      }
+    },
+    {
+      "quando": "2026-12-10 01:23",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/account/export/route.ts": "8e09dff5edec",
+        "app/api/cron/siti-dei-clienti/route.ts": "7a2a953eed3a",
+        "app/api/seller/sito-generato/route.ts": "f3b6c83bc8fe"
+      }
+    },
+    {
+      "quando": "2026-12-10 01:23",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/seller/servizi/[servizio]/page.tsx": "ba58d663d28a",
+        "components/seller/GeneraIlSito.tsx": "ab321a7b2ae1"
+      }
+    },
+    {
+      "quando": "2026-12-10 01:23",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/agenti/n8n.ts": "a77758d70c44",
+        "lib/agenzia/bozze-in-attesa.ts": "d04c7d18850e",
+        "lib/agenzia/sito-dal-pulsante-pagina.ts": "62a1955d02f5",
+        "lib/agenzia/sito-dal-pulsante.ts": "6f14cf58891f",
+        "lib/agenzia/sito-finito/leggi.ts": "c5561a13bb49",
+        "lib/database.types.ts": "435ee340ff46"
+      }
+    },
+    {
+      "quando": "2026-12-10 01:23",
+      "casa": "marketplace",
+      "dimensione": "rls-database",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "migrations/999zt_il_sito_dal_pulsante_del_negozio.sql": "c10b38b050b7"
       }
     }
   ]
