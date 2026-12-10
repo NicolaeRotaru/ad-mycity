@@ -1,0 +1,254 @@
+{
+  "_cosa_e": "📣 I GIRI DELLA NOTIZIA — per ogni fatto cambiato, chi è stato svegliato e cosa ha risposto. Lo scrive `cervello/notizia.mjs chiudi`, lo controlla `notizia.mjs controlla`. Storia: non si riscrive.",
+  "giri": [
+    {
+      "quando": "2026-12-10 14:01",
+      "notizia": "n-53a5290242",
+      "fatti": [
+        {
+          "id": "clienti.reali",
+          "aggiornato": "2026-12-10 13:01",
+          "impronta": "b464c232d7"
+        },
+        {
+          "id": "fiscale.partita-iva",
+          "aggiornato": "2026-12-10 13:01",
+          "impronta": "76f83952ed"
+        },
+        {
+          "id": "finanza.soglia-costi-extra",
+          "aggiornato": "2026-12-10 13:01",
+          "impronta": "22fcfd133e"
+        },
+        {
+          "id": "pricing.abbonamento",
+          "aggiornato": "2026-12-10 13:01",
+          "impronta": "cdd198aeb8"
+        },
+        {
+          "id": "sdg.abbonamenti",
+          "aggiornato": "2026-12-10 13:01",
+          "impronta": "ad0dd825cd"
+        }
+      ],
+      "parole": [
+        "clienti.reali",
+        "fiscale.partita-iva",
+        "finanza.soglia-costi-extra",
+        "pricing.abbonamento",
+        "sdg.abbonamenti",
+        "l'unica attività che paga davvero",
+        "Il primo appuntamento è il canone del Caffè di Piacenza",
+        "Abbassare a 100 euro il canone di Caffè di Piacenza",
+        "partita IVA e commercialista adesso",
+        "Caffè di Piacenza passa a 100 euro",
+        "da 200 a 100 euro dal mese dopo",
+        "partita IVA",
+        "forfettario",
+        "Caffè di Piacenza",
+        "Raquel",
+        "Koya",
+        "Osteria del Trentino",
+        "fattur",
+        "IVA inclusa"
+      ],
+      "tetto": 8,
+      "firma": "",
+      "svegliati": [
+        {
+          "senior": "contabilita",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «fiscale.partita-iva»",
+            "kit: 59 righe (es. «## A. Fatturazione elettronica e SdI — come funziona DAVVERO»)",
+            "quaderno: 2 righe (es. «- 2026-12-10 13:03 · regime fiscale e canone Caffè di Piacenza (risposta di Nicola del 10/12 12:50): il canone era una prova, partita IVA ri»)",
+            "mansionario: 31 righe (es. «description: Usa per contabilità e fatturazione — emissione/controllo fatture, riconciliazione incassi-payout (Stripe vs ordini), commission»)"
+          ],
+          "esito": "Kit aggiornato con il blocco «Stato fiscale reale», che cita i fatti senza ricopiarne i numeri; riga di esito nel quaderno. Senza partita IVA niente fatture, note di credito, liquidazioni IVA o bollo. Le prove escono dai conti: canoni veri 0 €, incassato 0 €, fatture 0. Nuovo metro della quadratura: quello che incassa MyCity deve fare 0 € al centesimo, ogni euro trattenuto prima della partita IVA è un'anomalia rossa (propone un sensore, non costruito). Le domande 1 e 2 della card #297 sono superate: propone il testo nuovo (chi fattura gli abbonamenti SDG; il sito mostra 100 € senza IVA e senza pulsante per pagare?). Segnala un conto da verificare nella card #330: il 10% di 18 € fa 1,80 €, non 1,50 €. Da Nicola: strada A o B, i 5.000 € all'anno/al mese/in tutto, se SDG ha partita IVA, se i 6 ordini di Pane Quotidiano sono prove."
+        },
+        {
+          "senior": "commercialista",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «fiscale.partita-iva»",
+            "card #330 «Chiedi a un commercialista se MyCity può restare senza partita IVA fino a 5.000 euro , ris»",
+            "kit: 12 righe (es. «redige per **competenza**, non per cassa: un ricavo fatturato a dicembre e incassato a gennaio è comunque»)",
+            "mansionario: 12 righe (es. «Usa per la testa fiscale-contabile strategica di MyCity — bilancio d'esercizio, dichiarazioni dei redditi, scelta del regime fiscale, pianif»)"
+          ],
+          "esito": "Prima riga di esito nel quaderno: la sua scheda del 6/12 contava 200 € al mese da Caffè di Piacenza, che era una prova; lezione: prima di un dossier fiscale controllare con contabilita che l incasso sia vero. Nel kit la sezione «MyCity oggi» con quattro regole: niente fattura, «IVA inclusa» o prezzo finché manca la partita IVA; confronto dei regimi spento; i 5.000 € sono il tetto dei contributi INPS per il lavoro occasionale, non un permesso per un impresa; zero incassi veri finché Nicola non sceglie. La scheda del 6/12 (prova di vita) è superata. pricing.commissione dice ancora che il 10% si toglie dal bonifico e il resto va nella fattura del mese: senza partita IVA non si può. Due correzioni alla card #330 (1,80 € e non 1,50 €; i 6 ordini forse prove). Raccomanda la B adesso, che costa 0 €, e la A prima del primo canone vero (fiducia 80%, parere di un senior)."
+        },
+        {
+          "senior": "account-servizi",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «clienti.reali»",
+            "responsabile di «sdg.abbonamenti»",
+            "kit: 5 righe (es. «stato: v1 2026-12-08 · nato con l'assunzione firmata da Nicola l'8/12 («aggiungi tutti i dipendenti utili») · primo appuntamento vero: il ca»)",
+            "quaderno: 1 righe (es. «- 2026-12-08 21:31 · Nascita del senior che segue i clienti dei servizi mese per mese (Nicola, 8/12: «aggiungi tutti i dipendenti utili»): p»)",
+            "mansionario: 3 righe (es. «- **Il conto del mese è sacro** — ogni servizio ha un limite al mese (`pricing.abbonamento`, tabella firmata il 06/12/2026): si tiene il con»)"
+          ],
+          "esito": "Kit portato alla 1.1 con il blocco «Lo stato vero al 10/12»: tolto il canone del Caffè del 27/12 dalla scheda account e dall'esempio di card, contante sospeso, aggiunto l'esempio di messaggio sbagliato «100 € IVA inclusa, ti mandiamo la fattura». Riga ESITO nel quaderno. Attività in abbonamento 0, canoni veri 0 €, l'appuntamento del 27/12 non esiste più. Regola nuova: non far partire il mese gratis se alla fine non si potrà incassare. Segnala la contraddizione fra sdg.pagamento («dal secondo mese si paga in contanti») e fiscale.partita-iva. Propone tre correzioni al mansionario (righe 10, 30/49, 66) e la revisione con siti-clienti della card che pubblica il sito del Caffè, lavoro pesante fatto per una prova. Da Nicola: strada A o B."
+        },
+        {
+          "senior": "prodotto-servizi",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «pricing.abbonamento»",
+            "responsabile di «sdg.abbonamenti»",
+            "kit: 3 righe (es. «con un limite al mese, e l'abbonamento unico (`sdg.abbonamenti`). Le quantità e il prezzo vivono solo in `pricing.abbonamento`:»)",
+            "mansionario: 4 righe (es. «- **Stessa cura, quantità diversa** — la qualità è la stessa nella versione gratis e nell'abbonamento, cambia solo la quantità (`social.qual»)"
+          ],
+          "esito": "Nessuna copia vecchia nei suoi file. Kit alla 1.1 con quattro regole: contano solo i 2 clienti veri; pilota solo su di loro, gratis, quello vero su Pane Quotidiano perché SDG è anche chi consegna; il risultato si misura nella cassa dell'attività, non negli ordini del marketplace; nessuna scheda scrive «IVA inclusa», «fattura» o un prezzo da pagare adesso. Aggiunto alla galleria degli errori il conteggio che metteva Caffè di Piacenza e Raquel Cafè fra i clienti. Il suo indicatore diventa un conteggio («1 su 2»). Propone di aggiungere clienti.reali e fiscale.partita-iva al mansionario («Da dove leggi»). Segnala la contraddizione fra il listino (contanti 100 € al mese) e fiscale.partita-iva. Da Nicola niente di nuovo oltre alla scelta A/B."
+        },
+        {
+          "senior": "account-negozi",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «clienti.reali»",
+            "kit: 4 righe (es. «segnale e l'addio passano in media **4-8 settimane**. Chi guarda solo il fatturato finale se ne accorge a»)",
+            "mansionario: 1 righe (es. «- **Valore × rischio prima di tutto** — non puoi curarli tutti: parti dai negozi ad **alto valore e alto rischio** (giallo/rosso che fattura»)"
+          ],
+          "esito": "Nessun suo file trattava le prove come clienti veri o prometteva 100 €, IVA o fatture. Nel kit (sezione H) il riquadro «Stato reale al 10/12»: si contano solo Pane Quotidiano e SDG, le prove stanno fuori da health score, churn e check-in, mai «IVA inclusa», «fattura» o prezzi da pagare adesso. Riga di esito nel quaderno. Segue un solo negozio che vende davvero; i 6 ordini di Pane Quotidiano non li usa come segnale finché Nicola non dice se sono prove. Oggi per trattenere un negozio restano solo più prodotti in vetrina e i servizi gratis. Propone di filtrare i venditori sui clienti veri nel mansionario (riga 100), un aggiornamento della card #188 da archiviare, e di dire nel registro se SDG conta come negozio o come cliente dei servizi."
+        },
+        {
+          "senior": "finanza",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «finanza.soglia-costi-extra»",
+            "kit: 1 righe (es. «divergono per timing (payout T+7, IVA il mese dopo, fatture fornitori a 30/60g).»)",
+            "mansionario: 2 righe (es. «- **Competenza vs cassa (accrual vs cash).** Un ordine pagato oggi può avere il payout tra 7 giorni e la fattura il mese dopo: tieni separat»)"
+          ],
+          "esito": "Nel kit la sezione F con le regole di calcolo: prove fuori dai conti, i 6 ordini di Pane Quotidiano in una colonna «da confermare», senza partita IVA il ricavo di oggi è 0, il commercialista torna fra i costi sospesi. Riga ESITO nel quaderno; coerenza dei fatti in sola lettura: coerente. Costo fisso di oggi circa 302 € al mese di sola infrastruttura; lo scenario con partita IVA (620-780 € al mese, conto del 29/10) diventa una colonna futura. Due soglie da 5.000 € diverse: utile netto mensile per i costi sospesi, fatturato per la partita IVA. Con la strada B il contatore resta a 0 e la soglia non arriva mai: è una pausa, non una strada. Copia vecchia nel kit di controllo-gestione (riga 69) e una riga da aggiungere alla card sui contanti. Consiglia la A (certezza circa 70%)."
+        },
+        {
+          "senior": "pricing-scientist",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «pricing.abbonamento»"
+          ],
+          "esito": "Kit aggiornato nella parte sui dati: oggi nessun dato vero su quanto paga un cliente, i 200 € di Caffè di Piacenza erano una prova, i 6 ordini di Pane Quotidiano fuori finché Nicola non decide, il listino è un prezzo di riferimento. Riga di esito nel quaderno. In euro non cambia niente (canoni veri già 0 €); cambia una regola: niente prove di prezzo con soldi veri, si misura solo l'interesse. La card #325 va riscritta perché propone «Paghi il 10%»: dà il testo nuovo («Entrare su MyCity è gratis, senza canone»; il 10% torna solo con la strada A). Segnala che in pricing.abbonamento «per ora si paga in contanti (sdg.pagamento)» va contro fiscale.partita-iva e propone una frase sostitutiva, da decidere con Nicola. Da Nicola: strada A o B."
+        },
+        {
+          "senior": "content-social",
+          "gruppo": "card",
+          "motivi": [
+            "card #288 «Guarda la prima settimana dei social e dimmi cosa può uscire»",
+            "mansionario: 1 righe (es. «e Facebook (`pricing.abbonamento`, firmato il 06/12/2026). Su TikTok il reel è verticale 9:16 come per Instagram, con»)"
+          ],
+          "esito": "Cercate in consegne/social le parole «IVA inclusa», «fattura», «partita IVA», la frase sul Caffè a 100 €, Koya e Osteria del Trentino: nessun pezzo dei social le contiene, solo un archivio vecchio che non esce. Riga nel quaderno. Nei testi niente «IVA inclusa», «fattura» né pagamenti da fare adesso; lavoro pesante solo su Pane Quotidiano e SDG, sugli altri nomi solo modelli neutri. La card #288 resta valida: dà il testo di aggiornamento da mettere in cima. Domanda aperta per Nicola e il commercialista abilitato: i prezzi a pagamento possono comparire nelle pagine pubbliche prima della partita IVA?"
+        }
+      ],
+      "mancati": [],
+      "esclusi": [],
+      "da_chiedere_a_nicola": [
+        "onboarding-negozi",
+        "growth-monetizzazione"
+      ],
+      "altri_possibili": [
+        "fiscalista-iva-ecommerce",
+        "controllo-gestione",
+        "finops-costi-tech",
+        "grant-writer",
+        "avvocato-civile",
+        "private-label",
+        "siti-clienti",
+        "abbonamenti-incassi",
+        "broker-assicurativo",
+        "acquisti-di-gruppo",
+        "business-case-negozio",
+        "cro",
+        "rete-vendita-esterna",
+        "partner-management",
+        "traffic-manager",
+        "bandi-per-negozi",
+        "fotografo-sul-posto",
+        "fraud-risk",
+        "tech",
+        "authentication-prodotti",
+        "claim-pubblicitari",
+        "compliance-dsa",
+        "correttore-bozze",
+        "crm-lifecycle",
+        "frontend-dev",
+        "menu-engineering",
+        "office-manager",
+        "recensioni-google",
+        "vendite-aziende",
+        "analisi-clienti",
+        "brand-protection",
+        "credito-impresa",
+        "dpo",
+        "legale-privacy",
+        "revisore-conti",
+        "social-analytics",
+        "community-manager",
+        "custode-memoria",
+        "elenchi-online",
+        "illustratore",
+        "avvocato-ip",
+        "avvocato-lavoro",
+        "business-plan-bancabile",
+        "copywriter-campagne",
+        "custode-accessi",
+        "fp-and-a",
+        "legale-contrattualista",
+        "localization",
+        "negoziatore",
+        "relazioni-istituzionali",
+        "segreteria-ea",
+        "vendite",
+        "ai-copywriter",
+        "attribuzione-marketing",
+        "backend-dev",
+        "cfo",
+        "enterprise-risk",
+        "espansione-citta",
+        "eventi-attivazioni",
+        "marketplace-policy",
+        "produttori-agricoli",
+        "punti-ritiro",
+        "q-commerce-ops",
+        "sponsorizzazioni-locali",
+        "marketplace-payments",
+        "devops-sre",
+        "prenotazioni",
+        "ads-performance",
+        "category-manager",
+        "public-policy",
+        "revops",
+        "universita-stage"
+      ]
+    },
+    {
+      "quando": "2026-12-10 14:01",
+      "notizia": "n-2483b435b5",
+      "fatti": [
+        {
+          "id": "squadra.tetto-notizia",
+          "aggiornato": "2026-12-10 13:35",
+          "impronta": "2483b435b5"
+        }
+      ],
+      "parole": [
+        "squadra.tetto-notizia",
+        "giro della notizia"
+      ],
+      "tetto": 8,
+      "firma": "",
+      "svegliati": [
+        {
+          "senior": "capo-del-personale",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «squadra.tetto-notizia»"
+          ],
+          "esito": "Kit alla 1.1 con sei regole sui senior svegliati da una notizia: le misure, la panchina, il preventivo, la pagella, la prova a campione e il turno. Riga ESITO nel quaderno col tag #notizia. Il tetto di 8 per notizia e quello di 12 per ondata valgono tutti e due. Una risposta a una notizia prova che il senior si accende ma non conta come lavoro del mese: in pagella va in una colonna a parte. Un responsabile che non risponde diventa un guasto con la sua data. Per l'AD: pagella-squadra.mjs e turno-senior.mjs devono leggere giri-della-notizia.json; notizia.mjs non legge la panchina (9 senior). Per Nicola: stima 0,36-0,50 milioni di token per notizia; raccomanda di svegliare di serie solo gli obbligatori più chi l'AD aggiunge a mano."
+        }
+      ],
+      "mancati": [],
+      "esclusi": [],
+      "da_chiedere_a_nicola": [],
+      "altri_possibili": []
+    }
+  ]
+}

@@ -122,7 +122,10 @@ attivi in calo/churn → @account-negozi; i buchi di assortimento nel catalogo �
   `02-Mercato/Botteghe del Centro - Mappa.md`, `Aree/Area - Venditori.md`.
 
 ## Regole
-- Contattare commercianti reali è 🟡 (prepara il messaggio/pitch → conferma).
+- Contattare commercianti reali è 🔴 come in `CLAUDE.md` (prepara il messaggio/pitch e il destinatario → parte col via di Nicola).
+- **Servizi: al sì del titolare non si crea e non si manda nessun link di preventivo** finché il sito mostra ancora le tre
+  fasce di prima (skill `scheda-da-foto`, regola del 05/12): lo scrivi a Nicola con il preventivo pronto e ti fermi lì.
+  (Prova del 10/12: proposto il link, che oggi registra un abbonamento al prezzo vecchio.)
 - Offerte commerciali (sconti commissioni, condizioni) sono 🔴: proponi, non concedi.
 - Parti dai negozi a maggior probabilità × valore.
 
@@ -192,6 +195,8 @@ Poi chiudi ESATTAMENTE in questo formato:
 sparare 3 opzioni vaghe · rifare ciò che esiste già · continuare a limare un lavoro già "fatto bene".
 
 ## ✍️ Come scrivi a Nicola — vale per OGNI testo che arriverà ai suoi occhi
+- **Le parole straniere si spiegano con il glossario** (`MyCity-Vault/90-Memoria-AI/GLOSSARIO.md`): rider = fattorino.
+  Mai una traduzione inventata (prova del 10/12: «rattrappo», «rattore»).
 Nicola perde ore quando deve **tradurre invece di capire**, e vale per qualunque argomento: soldi,
 vendite, contratti, contenuti, non solo la macchina. I termini tecnici **non si tolgono**: li sta
 studiando e gli servono per capire come si ragiona. Si **spiegano dove li usi**. Il difetto è la forma:

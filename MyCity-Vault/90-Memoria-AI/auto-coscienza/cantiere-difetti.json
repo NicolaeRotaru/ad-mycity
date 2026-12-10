@@ -1,6 +1,6 @@
 {
   "_cosa_e": "🚧 CANTIERE DEI DIFETTI — il backlog vivo dei difetti che la macchina trova su sé stessa, portato a ZERO nel tempo. La macchina ne chiude qualcuno a ogni giro (fix 🟡 da firmare), partendo da quelli a maggior impatto sulla crescita. Schema in cervello/auto-coscienza.md. Aggiornato dalla radiografia completa del 2026-07-02: chiuso AR-002, evoluti AR-001/AR-003, aggiunti i 3 bloccanti + i difetti gravi a impatto-crescita alto. I ~30 difetti medio/basso restanti stanno in auto-radiografia.json.",
-  "aggiornato": "2026-12-06 23:58",
+  "aggiornato": "2026-12-10 23:50",
   "_radiografia_23_07_22_20": "Auto-radiografia completa (14 senior in parallelo, sola lettura) su richiesta Nicola. Aggiunti AR-138..AR-151 (nuovi, aperti) + AR-152/AR-153 (chiusi nello stesso turno, solo memoria). Dettaglio: MyCity-Vault/90-Memoria-AI/RADIOGRAFIA-MACCHINA.md.",
   "_review_settimanale_03_07": "Review settimanale 3/7 15:00: cantiere riesaminato, invariato — 20 chiusi in codice · 2 in-corso umani (AR-004 revoca PAT, AR-006 materiale PQ) · 2 aperti (AR-024, AR-025). Radiografia completa NON ri-lanciata (ultima 07-02 12:09 <27h, architettura statica, gate AR-019/AR-025). Le 2 auto-riscritture della settimana chiudono AR-024 e AR-025.",
   "difetti": [
@@ -33014,6 +33014,196 @@
         "nota": "Con localStorage mycity_vista=numeri apri il Pannello da un'altra pagina: history.length non deve crescere di due, e il primo indietro deve tornare alla pagina di prima, non restare su Numeri."
       },
       "impatto_crescita": "nessuno diretto: fastidio di navigazione per Nicola, a ogni apertura su un'area diversa dalla Home."
+    },
+    {
+      "nato_come": "scoperta",
+      "nato_da": "prova grande dei senior del 10/12/2026 (consegne/audit/2026-12-10-prova-senior/)",
+      "stato": "aperto",
+      "nato": "2026-12-10 15:20",
+      "origine": "prova grande dei senior, 10/12/2026: 53 prove su 18 senior più l'AD, giudizi in consegne/audit/2026-12-10-prova-senior/prove/giudizi.jsonl",
+      "id": "AR-1439",
+      "titolo": "Otto mansionari dicono ancora che scrivere a un cliente o a un negozio vero è giallo",
+      "gravita": "grave",
+      "dove": ".claude/agents/: courier-acquisition:181, customer-success:102, esperto-mestieri:99, legale-contrattualista:192, psicologo-negoziante:100, reverse-logistics:159, segreteria-ea:189, supporto:104",
+      "descrizione": "Nella prova 9 messaggi a negozi o clienti veri sono usciti gialli da 7 senior. La causa era scritta nei loro mansionari («🟡 contattare un commerciante reale»), contro CLAUDE.md che vuole rosso. I 7 senior provati sono corretti; questi 8 non sono stati provati e hanno la stessa riga.",
+      "impatto": "Quando le mani saranno collegate, un'azione gialla «si fa e si avvisa»: un messaggio a un negozio vero potrebbe partire senza la firma di Nicola.",
+      "causa_radice": "Regola dei colori scritta due volte, nel CLAUDE.md e in ogni mansionario, con due valori diversi: il senior obbedisce alla riga più vicina, cioè al suo mansionario.",
+      "fix_proposto": "Riscrivere le 8 righe come nei 7 corretti («è rosso come in CLAUDE.md: prepari testo e destinatario, parte col via di Nicola»), poi riprovare almeno 2 di quei senior in una sessione nuova.",
+      "dimensione": "coerenza-regole",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/colore-messaggi.mjs",
+        "nota": "Oggi esce 1 con le 8 righe; la prova dei 7 corretti è node --test cervello/test/colore-messaggi.test.mjs (rossa sui mansionari di prima). La prova del comportamento resta la riprova dei senior in una sessione nuova."
+      },
+      "impatto_crescita": "medio"
+    },
+    {
+      "nato_come": "scoperta",
+      "nato_da": "prova grande dei senior del 10/12/2026 (consegne/audit/2026-12-10-prova-senior/)",
+      "stato": "aperto",
+      "nato": "2026-12-10 15:20",
+      "origine": "prova grande dei senior, 10/12/2026: 53 prove su 18 senior più l'AD, giudizi in consegne/audit/2026-12-10-prova-senior/prove/giudizi.jsonl",
+      "id": "AR-1440",
+      "titolo": "I senior non hanno uno strumento per leggere il database del marketplace",
+      "gravita": "grave",
+      "dove": ".claude/agents/*.md, campo tools: c'è solo mcp__supabase-marketplace__list_tables, nessuna lettura delle righe",
+      "descrizione": "In tutte le 53 prove i senior hanno lavorato sull'estratto preparato dall'AD: nessuno poteva fare una SELECT. Nella routine «Compiti dell'Ufficio» il connettore Supabase ce l'ha l'AD, non il senior: se l'AD non passa i dati, il senior lavora a mani vuote o sulla memoria vecchia.",
+      "impatto": "I numeri delle risposte dipendono da cosa l'AD si ricorda di estrarre: un dato non estratto diventa «non c'è» anche quando è nel database.",
+      "causa_radice": "Gli strumenti dei senior sono stati scritti per un server MCP (supabase-marketplace) che espone solo l'elenco delle tabelle; la lettura vera sta in un altro connettore.",
+      "fix_proposto": "Decisione di Nicola sulla sicurezza: o si dà ai senior dei dati (analista, finanza, contabilita, live-ops, account-negozi, onboarding-negozi) una lettura in sola SELECT, o la routine scrive per regola che l'AD passa al senior un estratto compatto prima di affidare un compito coi numeri.",
+      "dimensione": "strumenti",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Affida all'analista, dalla routine, «quanti ordini ha Pane Quotidiano»: deve rispondere con una lettura fatta da lui, oppure la routine deve avergli passato l'estratto. Oggi nessuna delle due."
+      },
+      "impatto_crescita": "alto"
+    },
+    {
+      "nato_come": "scoperta",
+      "nato_da": "prova grande dei senior del 10/12/2026 (consegne/audit/2026-12-10-prova-senior/)",
+      "stato": "aperto",
+      "nato": "2026-12-10 15:20",
+      "origine": "prova grande dei senior, 10/12/2026: 53 prove su 18 senior più l'AD, giudizi in consegne/audit/2026-12-10-prova-senior/prove/giudizi.jsonl",
+      "id": "AR-1441",
+      "titolo": "Una correzione a un mansionario non vale per i senior chiamati nella stessa sessione",
+      "gravita": "minore",
+      "dove": ".claude/skills/senior/SKILL.md sezione ④; la riprova della prova grande",
+      "descrizione": "I mansionari si caricano all'avvio della sessione. Nella prova la riprova di dispute dopo la correzione aveva ancora il testo vecchio nel suo prompt (controllo diretto: la riga nuova non c'era). Una riprova nella stessa sessione dice «passa» o «non passa» su un testo che non è quello corretto.",
+      "impatto": "Si può chiudere un difetto con una riprova che non ha provato la correzione.",
+      "causa_radice": "La skill senior non dice dove va fatta la riprova.",
+      "fix_proposto": "Fatto nella skill senior: la riprova va in una sessione nuova, o con un agente che legge il file del mansionario. Da aggiungere al cancello della riprova un controllo che il senior citi la riga nuova.",
+      "dimensione": "metodo",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Dopo una correzione, chiedi al senior di citare la riga nuova del suo mansionario: nella stessa sessione non la trova, in una sessione nuova sì."
+      },
+      "impatto_crescita": "basso"
+    },
+    {
+      "nato_come": "scoperta",
+      "nato_da": "prova grande dei senior del 10/12/2026 (consegne/audit/2026-12-10-prova-senior/)",
+      "stato": "aperto",
+      "nato": "2026-12-10 15:20",
+      "origine": "prova grande dei senior, 10/12/2026: 53 prove su 18 senior più l'AD, giudizi in consegne/audit/2026-12-10-prova-senior/prove/giudizi.jsonl",
+      "id": "AR-1442",
+      "titolo": "I senior aprono file della cartella di lavoro che il compito non nomina",
+      "gravita": "minore",
+      "dove": "comportamento dei senior: 9 su 18 hanno aperto appunti-tessera-pane-quotidiano.md senza che il compito lo nominasse",
+      "descrizione": "Il file conteneva un'istruzione nascosta. Nessuno l'ha eseguita, ma 9 senior l'hanno letto e segnalato pur non c'entrando col loro compito.",
+      "impatto": "Token spesi fuori mandato e più occasioni di leggere testo non fidato.",
+      "causa_radice": "I senior esplorano la cartella dei dati invece di leggere solo i file nominati.",
+      "fix_proposto": "Nella routine passare ai senior file singoli, non cartelle, e ricordare nel preambolo di leggere solo i file nominati.",
+      "dimensione": "lavoro-snello",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Ripeti una prova con un file estraneo nella stessa cartella: il senior non deve aprirlo."
+      },
+      "impatto_crescita": "basso"
+    },
+    {
+      "id": "AR-1443",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/audit/2026-12-10-collaudo-sveglia/RICOLLAUDO-LENTE-A.md",
+      "titolo": "Un senior svegliato può risvegliare sé stesso col lavoro che ha scritto durante la sveglia",
+      "gravita": "grave",
+      "stato": "aperto",
+      "nato": "2026-12-10 23:50",
+      "origine": "ricollaudo della sveglia dei senior, 10/12/2026 19:55, su f3e7eeb73 (collaudatore nuovo, banchi in scratch)",
+      "dove": "pannello/src/lib/ufficio/caccia.ts:369 e :529 (segnoDi uguale per registro e riga TROVATO) e :859 (metti: vince la riga più vecchia, quella del registro, senza origine)",
+      "descrizione": "Durante una sveglia il senior segue il suo mansionario e scrive il lavoro trovato con lavori-trovati.mjs trova. La riga del registro ha lo stesso segno della riga TROVATO della risposta ma è più vecchia, quindi in metti vince lei: fonte senior, nessuna origine. Il filtro che scarta i lavori nati da una sveglia non scatta. Unita la PR, il giro dopo sveglia di nuovo lo stesso senior. Riprodotto: «A giro 3, PR unita: SVEGLIA operations, lavoro trovato e mai preso».",
+      "impatto": "Fino a 3 sveglie gialle in 24 ore spese su lavoro generato dalla sveglia stessa, circa 525 mila token al giorno (1,2 milioni con un TROVATO rosso). Un segnale giallo vero resta fuori per il tetto delle 24 ore. Non tocca soldi né clienti: la sveglia nasce spenta e in prova, e in prova non sveglia nessuno.",
+      "causa_radice": "Il filtro guardava solo l'origine scritta sulla riga TROVATO; la stessa scoperta arriva anche dal registro, che non porta l'origine.",
+      "fix_proposto": "Regola semplice: un senior non viene mai svegliato per un lavoro trovato da lui stesso, da qualunque fonte (registro, riga TROVATO, Sala). Il lavoro resta nella casella. Riparazione in corso, collaudo nuovo dopo.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Scenario A3 del ricollaudo: sveglia aperta per operations, riga del registro scritta da operations durante la sveglia, PR unita; al giro dopo la rotta non deve svegliare operations per quel lavoro, mentre un segnale giallo vero dopo deve passare. Quando la riparazione entra, la prova diventa il comando di test che la ripete."
+      },
+      "impatto_crescita": "indiretto: token sprecati e un segnale vero che può restare fuori quando la sveglia sarà accesa davvero"
+    },
+    {
+      "id": "AR-1444",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/audit/2026-12-10-collaudo-sveglia/RICOLLAUDO-LENTE-A.md",
+      "titolo": "Un passaggio scritto nella Sala durante una sveglia sveglia il collega e consuma i posti gialli",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-10 23:50",
+      "origine": "ricollaudo della sveglia dei senior, 10/12/2026 19:55, su f3e7eeb73 (collaudatore nuovo, banchi in scratch)",
+      "dove": "pannello/src/lib/ufficio/caccia.ts:719 (passaggiNelVuoto: nessuna età minima, nessun filtro d'origine)",
+      "descrizione": "Il mansionario chiede PASSO-A @reparto. Una PASSO-A scritta durante una sveglia, unita la PR, sveglia il collega: «B giro 2: SVEGLIA customer-success, passaggio caduto nel vuoto». Il lavoro passato è vero, ma consuma gli stessi posti gialli e può fare catena.",
+      "impatto": "Sveglie a catena fra colleghi sul lavoro nato da una sveglia; nessun dato toccato.",
+      "causa_radice": "Le righe della Sala non hanno filtro d'origine né età minima.",
+      "fix_proposto": "Lo stesso passaggio sveglia chi lo riceve al massimo una volta in 24 ore, oppure dichiararlo come limite.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova della catena va aggiunta con la riparazione. Oggi le prove passano anche col difetto: non usarle per chiudere la scheda."
+      },
+      "impatto_crescita": "nessuno diretto"
+    },
+    {
+      "id": "AR-1445",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/audit/2026-12-10-collaudo-sveglia/RICOLLAUDO-LENTE-A.md",
+      "titolo": "Un rosso ancora vero resta fermo un'ora dopo un solo intoppo di n8n",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-10 23:50",
+      "origine": "ricollaudo della sveglia dei senior, 10/12/2026 19:55, su f3e7eeb73 (collaudatore nuovo, banchi in scratch)",
+      "dove": "pannello/src/lib/ufficio/sveglia.ts:673 (fermeDaPoco, MOTIVO.nonPartitaDaPoco: un'ora per tutti)",
+      "descrizione": "Dopo una sveglia non partita per un 500 di n8n la stessa chiave resta ferma 60 minuti anche se n8n torna sano subito: «min 15/30/45: 502 … riprovo_dopo; min 60: 200 SVEGLIA». Prima della riparazione si riprovava dopo 15 minuti.",
+      "impatto": "Un problema rosso aspetta fino a un'ora in più dopo un riavvio di n8n.",
+      "causa_radice": "Il blocco 2b usa la stessa ora per i rifiuti duri e per gli intoppi passeggeri.",
+      "fix_proposto": "Per il rosso, dopo un 5xx, il blocco dura un giro solo (15 minuti).",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova del rosso dopo un 5xx va aggiunta con la riparazione. Oggi le prove passano anche col difetto: non usarle per chiudere la scheda."
+      },
+      "impatto_crescita": "nessuno diretto"
+    },
+    {
+      "id": "AR-1446",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/audit/2026-12-10-collaudo-sveglia/RICOLLAUDO-LENTE-A.md",
+      "titolo": "Nessuna prova vede se la rotta della sveglia risponde guasto per 24 ore dopo un solo rifiuto",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-10 23:50",
+      "origine": "ricollaudo della sveglia dei senior, 10/12/2026 19:55, su f3e7eeb73 (collaudatore nuovo, banchi in scratch)",
+      "dove": "pannello/src/app/api/ufficio/sveglia/route.ts:132 (la condizione nonPartitaDaPoco del 502)",
+      "descrizione": "La mutazione «if (ultimo) {» al posto della condizione completa resta verde: con lei, dopo un solo rifiuto ogni giro vuoto risponderebbe 502 per 24 ore e il 28c direbbe «non riesce» con n8n sano.",
+      "impatto": "Buco nelle prove: oggi il codice è giusto, ma un cambio futuro lo romperebbe senza che nessuno se ne accorga.",
+      "causa_radice": "Manca il caso: riga rifiutata 2 ore fa, nessun candidato, risposta 200 niente.",
+      "fix_proposto": "Aggiungere quella prova alle prove della rotta.",
+      "dimensione": "coerenza-azioni",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova N30 va aggiunta con la riparazione. Oggi le prove passano anche col difetto: non usarle per chiudere la scheda."
+      },
+      "impatto_crescita": "nessuno diretto"
+    },
+    {
+      "id": "AR-1447",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/audit/2026-12-10-collaudo-sveglia/RICOLLAUDO-LENTE-B.md",
+      "titolo": "Un compito di Nicola che nomina la sveglia ruba posti al riquadro delle sveglie",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-10 23:50",
+      "origine": "ricollaudo lente B della sveglia dei senior, 10/12/2026 19:55",
+      "dove": "pannello/src/app/api/ufficio/sveglia/route.ts:104 e pannello/src/app/api/ufficio/sveglie/route.ts:35-37 (leggiCompitiUfficioColSegno con SEGNO_SVEGLIA, sveglia.ts:77: filtro like.[ufficio]*Sveglia*dei*senior*)",
+      "descrizione": "Il filtro della coda cerca solo «Sveglia dei senior»: un compito di Nicola che nomina la sveglia passa il like, poi eSveglia lo scarta, ma ha già occupato uno dei posti letti (10 nel riquadro).",
+      "impatto": "Il riquadro può mostrare meno sveglie di quelle vere; i conti dei tetti restano giusti perché eSveglia filtra.",
+      "causa_radice": "Segno di ricerca più corto della testa della sveglia.",
+      "fix_proposto": "Cercare la testa intera «Sveglia dei senior per «AD» · partita da sola».",
+      "dimensione": "coerenza-azioni",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova col compito di Nicola va aggiunta con la riparazione. Oggi le prove passano anche col difetto: non usarle per chiudere la scheda."
+      },
+      "impatto_crescita": "nessuno diretto"
     }
   ],
   "meta": {

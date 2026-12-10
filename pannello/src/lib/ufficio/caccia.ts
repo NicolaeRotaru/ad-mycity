@@ -73,6 +73,13 @@ export type LavoroTrovato = {
    * dire perché). Il lavoro resta preso: chi l'ha scritta l'ha preso davvero. Si mostra, così la data si riscrive.
    */
   promessaNonValida: PromessaNonValida | null;
+  /**
+   * Per un lavoro nato da una riga TROVATO nella risposta di un compito (fonte «compito»): quale compito, e la prima riga
+   * della sua richiesta, che dice chi l'ha dato. La sveglia dei senior la guarda: un lavoro trovato nella risposta di una
+   * sveglia non sveglia nessuno, altrimenti la sveglia si ricaricherebbe da sola (collaudo del 10/12/2026, G1).
+   * Assente per le altre fonti.
+   */
+  origine?: { compito: string; primaRiga: string } | null;
 };
 
 export type PromessaNonValida = { chi: string; quando: string; perche: string };
@@ -856,7 +863,11 @@ export function cacciaLavori(input: {
 
   const reg = input.registro == null ? null : leggiRegistro(input.registro, roster, aIso);
   for (const s of reg?.trovati ?? []) metti({ ...s, da: null, fonte: "senior" });
-  for (const c of input.compiti ?? []) for (const s of trovatiNellaRisposta(c, roster)) metti({ ...s, da: null, fonte: "compito" });
+  for (const c of input.compiti ?? []) {
+    // Il compito da cui nasce il lavoro viaggia col lavoro: la prima riga dice chi l'ha dato (Nicola, il turno, la sveglia).
+    const origine = { compito: c.id, primaRiga: String(c.testo ?? "").split("\n", 1)[0].slice(0, 300) };
+    for (const s of trovatiNellaRisposta(c, roster)) metti({ ...s, da: null, fonte: "compito", origine });
+  }
   for (const p of input.sala ? passaggiNelVuoto(input.sala, roster, aIso, adesso) : []) {
     const corto = pulisci(p.testo, 160);
     metti({

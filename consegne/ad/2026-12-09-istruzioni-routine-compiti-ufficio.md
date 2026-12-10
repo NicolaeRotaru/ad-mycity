@@ -6,6 +6,8 @@ per: Nicola
 
 # Le istruzioni nuove della routine «Compiti dell'Ufficio», da incollare
 
+> **Superata il 10/12/2026 alle 14:20** da `consegne/ad/2026-12-10-istruzioni-routine-compiti-ufficio.md`: stesso testo più la regola 11, il giro della notizia. Incolla quella.
+
 ## In parole semplici
 La routine che esegue i compiti della chat dell'Ufficio ha delle istruzioni fisse, scritte da te quando l'hai creata.
 Lì dentro c'è scritto «niente commit, niente push» e «i file non restano»: per questo stasera il lavoro dei 10 senior non è stato salvato da nessuna parte, e mezza risposta è andata persa.

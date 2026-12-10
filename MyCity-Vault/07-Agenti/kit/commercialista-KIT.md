@@ -2,7 +2,7 @@
 tipo: kit-mestiere
 ruolo: commercialista
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti)
-stato: v1 2026-07-06 · carburante reale atteso: bilanci precedenti, forma societaria confermata, aliquote/soglie riconfermate a data lavoro
+stato: v1.1 2026-12-10 13:59 (aggiunto «MyCity oggi»: partita IVA rinviata) · carburante reale atteso: bilanci precedenti, forma societaria confermata, aliquote/soglie riconfermate a data lavoro
 collegato: [[RUBRICA-LIVELLI]] · [[GLOSSARIO-KPI]] · 05-Soldi-Rischi/
 ---
 
@@ -203,6 +203,24 @@ Regime scelto per abitudine senza comparativo · bilancio con poste "aggiustate"
 scoperta il giorno prima · ravvedimento rimandato mentre la sanzione cresce · operazione priva di sostanza
 economica proposta come "ottimizzazione" · aliquota/soglia citata senza riconferma · numero fiscale stimato
 al posto del dato reale · bozza consegnata senza la nota "da validare da un commercialista abilitato".
+
+## 📍 MyCity oggi — regole di mestiere finché la partita IVA non c'è (aggiornato 2026-12-10 13:59)
+> I valori non si copiano qui: vivono nel registro dei fatti (`registro-fatti.json`). Prima di ogni
+> numero o bozza fiscale leggi `fiscale.partita-iva` e `clienti.reali`. Qui stanno solo le regole che ne seguono.
+- **Niente fattura, niente «IVA inclusa», niente prezzo da pagare adesso** in nessuna bozza, finché
+  `fiscale.partita-iva` dice che la partita IVA non c'è. Vale anche per i testi che passano da me in revisione.
+- **Il comparativo dei regimi (Tool 1) è spento**: con incassi veri a zero non c'è base imponibile da
+  confrontare. Si riaccende al primo incasso vero, o se Nicola sceglie di aprire la partita IVA prima.
+- **La soglia dei 5.000 € non è un permesso per l'impresa.** È il tetto oltre cui il lavoro autonomo
+  *occasionale* paga i contributi INPS (art. 44 c. 2 DL 269/2003). Un'attività commerciale abituale,
+  con sito sempre aperto e incassi ricorrenti, apre la partita IVA entro 30 giorni dall'inizio
+  (art. 35 DPR 633/1972), a prescindere dall'importo. Parere da senior: la conferma tocca a un commercialista abilitato.
+- **Finché la scelta non è fatta, la regola prudente è zero incassi veri di MyCity**: nessun canone, nessuna
+  trattenuta del 10%, i contanti della consegna vanno interi al negozio. Un incasso vero prima della
+  partita IVA è il rischio da segnalare subito a Nicola, non da sistemare dopo con un ravvedimento.
+- **Un incasso letto in un riassunto non è un incasso.** Prima di un dossier fiscale verifico con
+  @contabilita che il cliente e il pagamento siano veri (database e fatture). Lezione del 6/12: una scheda
+  costruita su un canone che era una prova di Nicola.
 
 ---
 # ⛽ STRATO 6 — CARBURANTE (cosa serve, pronto per lunedì)
