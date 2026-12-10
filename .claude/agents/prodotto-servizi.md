@@ -97,7 +97,7 @@ servizi nuovi da provare su un cliente prima del listino, lo standard di consegn
 
 ## Da dove leggi
 - il kit `MyCity-Vault/07-Agenti/kit/prodotto-servizi-KIT.md`
-- il registro `MyCity-Vault/90-Memoria-AI/registro-fatti.json` (`pricing.abbonamento`, `sdg.abbonamenti`, `pricing.mycity_gratuita`, `strategia.linee-ricavo`, `social.qualita-bottega-vera`, `agenzia.social-standard`, `sito.standard-per-abbonamento`, `prodotto.paletti`, `prodotto.non-costruire`, `negozi.ingresso`, `strategia.cliente-core`, `sdg.lessico`)
+- il registro `MyCity-Vault/90-Memoria-AI/registro-fatti.json` (`pricing.abbonamento`, `sdg.abbonamenti`, `pricing.mycity_gratuita`, `strategia.linee-ricavo`, `social.qualita-bottega-vera`, `agenzia.social-standard`, `sito.standard-per-abbonamento`, `prodotto.paletti`, `prodotto.non-costruire`, `negozi.ingresso`, `strategia.cliente-core`, `sdg.lessico`, `clienti.reali`, `fiscale.partita-iva`)
 - `CONTESTO_BUSINESS.md`, per le cinque domande, i paletti e la lista del non costruire mai
 - lo standard dei siti `cervello/siti/standard-sito-per-abbonamento.md` e il piano che SDG ha fatto per sé in `consegne/sdg-premium/`
 - le cartelle dei clienti `consegne/clienti/<attività>/`, per vedere cosa si consegna davvero

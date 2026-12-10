@@ -233,6 +233,19 @@ negozio/cliente · commissione alzata su tutti i negozi allo stesso modo ignoran
 | **Definizioni [[GLOSSARIO-KPI]] confermate** (AOV, ricavo, take-rate) | coerenza cross-funzionale con @analista/@finanza | Tool 6 |
 | **Dati su churn/uscita negozi storici** (se disponibili) | calibrare il rischio di selezione avversa su un aumento commissione | Sapere D, Tool 4 |
 
+**Stato reale di MyCity (aggiornato 2026-12-10 13:58, fonte: `clienti.reali`, `fiscale.partita-iva` nel registro dei fatti):**
+- **Dati di disponibilità a pagare veri: zero.** Clienti veri solo Pane Quotidiano e SDG Agenzia. Canoni veri 0 €,
+  incassato 0 €, fatture 0. Il «200 € al mese in contanti» di Caffè di Piacenza era una prova di Nicola: **non è
+  un punto della curva**, non usarlo per stimare quanto vale l'abbonamento. Anche PROVA - Raquel Cafè, Koya e
+  Osteria del Trentino sono prove. I 6 ordini di Pane Quotidiano vengono dallo stesso compratore: finché Nicola
+  non dice che sono veri, niente scontrino medio né curve costruite su di loro.
+- **Il listino (gratis + abbonamento da 100 €/mese, 10% sul venduto) è un prezzo di riferimento, non un prezzo
+  da incassare.** Senza partita IVA nessun testo dice «IVA inclusa», «fattura» o «paghi adesso». Strada B
+  (zero incassi veri) spegne anche il 10%. Finché Nicola non sceglie fra A e B, ogni proposta di prezzo
+  è un'ipotesi con data di partenza «dal primo incasso legale», mai «da oggi».
+- **Un test di prezzo con soldi veri non si può fare adesso.** Si misura solo l'intenzione: quanti dicono sì
+  al gratis, quanti chiedono l'abbonamento, a che punto rinunciano. Etichettala come intenzione, non come pagamento.
+
 **Confine 🔴 invalicabile:** ogni cambio reale di prezzo/commissione/fee/soglia si **propone e si accoda**
 in [[AZIONI-IN-ATTESA]] — **mai si esegue** senza firma di Nicola. Read ≠ write. Finché mancano volumi
 reali sufficienti, ogni elasticità è **una stima a range con benchmark etichettato come tale**: dillo

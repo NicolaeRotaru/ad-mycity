@@ -2,7 +2,7 @@
 tipo: kit-mestiere
 ruolo: capo-del-personale
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti)
-stato: v1 2026-12-09 02:40 · nato su richiesta di Nicola del 9/12 («crea una figura che si occupa della gestione dei dipendenti per farli dare il massimo ad ognuno di loro»)
+stato: v1.1 2026-12-10 14:10 · aggiunti i senior svegliati da una notizia (fatto squadra.tetto-notizia, Nicola 10/12 13:30) · v1 2026-12-09 02:40 · nato su richiesta di Nicola del 9/12 («crea una figura che si occupa della gestione dei dipendenti per farli dare il massimo ad ognuno di loro»)
 collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[RUBRICA-QUALITA]] · skill senior · cervello/turno-senior.mjs
 ---
 
@@ -38,6 +38,7 @@ convocava (`cervello/turno-senior.mjs`) sceglie ogni giorno 6 nomi, ma nessuno l
 | voti confrontabili | `node cervello/scorecard-rubrica.mjs` | i sette assi V C A K I M E |
 | registro e doppioni | `node cervello/agent-registry-check.mjs` · `node cervello/keyword-owner-check.mjs` | exit 0 = a posto |
 | quanto costa | `node cervello/conto-token.mjs` | token della settimana |
+| chi è stato svegliato da una notizia (10/12) | `node cervello/notizia.mjs controlla` · il file `MyCity-Vault/90-Memoria-AI/giri-della-notizia.json` (nasce al primo `chiudi`) | per ogni giro: chi è stato svegliato, la sua risposta, i `mancati`; un responsabile fra i mancati = non si accende, con la data |
 
 I sette assi della riga ESITO: **V** vero (numeri con la fonte) · **C** concreto · **A** artefatto reale · **K** colore
 giusto · **I** impatto dichiarato sul KPI · **M** memoria (lezione salvata) · **E** efficiente. Il 9/12, su circa 495
@@ -76,11 +77,21 @@ Un piano ha cinque righe, non di più:
 - **Dormiente colpevole** = un senior fermo mentre il suo mandato lo fa un altro. Si guarda nei quaderni degli altri
   e nella storia delle richieste unite. È la prima cosa da curare, perché lì il lavoro esce peggio.
 - **Risveglio** = il senior entra nel turno con un compito vero preso dalla coda, non con una sonda.
+- **Svegliato da una notizia** (dal 10/12, fatto `squadra.tetto-notizia`) = quando cambia un fatto del registro l'AD sveglia
+  da sola fino a 8 senior. Rispondere vuol dire che la porta funziona; **non** è il lavoro vero del mese, perché di solito
+  aggiorna un kit e non sposta un numero. Un motore di soldi fermo resta fermo anche se ha risposto a dieci notizie.
+- **Panchina e notizia**: il responsabile di un fatto si sveglia anche se è in panchina (resta chiamabile). Chi è in
+  panchina non va preso fra «chi può contribuire» per riempire gli 8 posti: oggi `notizia.mjs` non legge la panchina,
+  quindi l'AD lo toglie con `--escludi "<senior>:in panchina"` (9 in panchina fino al 9/3/2027).
 
 ## G. Il preventivo dei turni
 - Un lavoro vero costa fra 80 e 150 mila token (manuale dell'AD, regola ⑱). Un turno settimanale da 6 senior costa fra 0,5 e 0,9 milioni di token: è il preventivo della card del 4/12.
 - Oltre dodici senior o 2 milioni di token in un'ondata si chiede prima a Nicola (regola ⑱ del manuale dell'AD).
 - Il preventivo della settimana sta in testa alla pagella; il conto vero (`conto-token.mjs`) in fondo.
+- **Le notizie mangiano lo stesso preventivo.** Di serie il piano riempie gli 8 posti anche con chi «può contribuire»:
+  stima 8 × 45-63 mila = 0,36-0,50 milioni di token per notizia (compito breve, prova del 7/12; non ancora misurato su
+  un giro vero). Due notizie in una settimana bastano a superare la soglia di 0,65 milioni che fa saltare la prova a
+  campione. Il tetto di 8 della notizia è più basso dei 12 della regola ⑱: valgono tutti e due, ognuno per il suo giro.
 
 ## H. La memoria della squadra
 - Un quaderno oltre i 20 KB costa a ogni chiamata: il 9/12 `tech` pesava 138 KB, `devops-sre` 96 KB, `ad` 88 KB,
@@ -98,10 +109,16 @@ In testa i quattro blocchi per Nicola. Poi una tabella, una riga per senior, ord
 `senior · ultimo lavoro vero (data) · lavori nel mese · voto suo · voto mio · guasto · la mossa · chi · quando si rimisura`.
 I numeri vengono da `node cervello/pagella-squadra.mjs --json`; i voti tuoi vanno anche in `MyCity-Vault/90-Memoria-AI/voti-indipendenti.json`.
 Sotto la tabella: i 3 senior da curare per primi e il preventivo dei turni della settimana.
+Le risposte alle notizie stanno in una colonna a parte (`risposte a notizie`), mai sommate ai `lavori nel mese`: una
+riga ESITO nata da una notizia porta il tag `#notizia`. Finché `pagella-squadra.mjs` non legge i giri, la separazione
+si fa a mano dal file dei giri e si dichiara in testa alla pagella.
 
 ## TOOL 2 — La prova a campione (`consegne/personale/AAAA-MM-GG-prova-<senior>.md`)
 Il compito sonda per intero · la risposta del senior · le quattro caselle (lavoro, colore, fonte, chiusura) con ✅ ❌ ⚪ ·
 il guasto · la mossa. Se ❌ su fonte o colore: una scheda nel cantiere col metodo della skill `senior`.
+**Prima di spendere 138-169 mila token in un compito finto**, guarda se il senior di rotazione ha risposto a una notizia
+nella settimana: quella è una richiesta vera, già pagata. Si rilegge con le stesse quattro caselle. Il compito finto
+resta per chi non è stato svegliato.
 
 ## TOOL 3 — La potatura di un quaderno (programma dal 9/12)
 1. `node cervello/pota-quaderno.mjs --grandi` a secco: dice quali quaderni passano i 20 KB e cosa sposterebbe.
@@ -114,6 +131,8 @@ il guasto · la mossa. Se ❌ su fonte o colore: una scheda nel cantiere col met
 2. Per ognuno un compito vero dalla coda o dal suo numero in `OKR-Squadra.md`, non una sonda.
 3. Il preventivo in testa; oltre il tetto firmato si chiede.
 4. A fine turno: chi ha lasciato l'esito, chi no, e perché.
+5. Prima di comporlo, togli dal preventivo i token già spesi nella settimana dai giri delle notizie. Chi è stato
+   svegliato da una notizia non entra per sola rotazione la stessa settimana; entra se è un motore fermo o ha un compito vero.
 
 ---
 # 🖼️ STRATO 5 — GALLERIA (il bersaglio del 10/10, col PERCHÉ)

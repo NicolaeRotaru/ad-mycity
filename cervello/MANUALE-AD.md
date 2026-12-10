@@ -198,6 +198,39 @@ I senior non sono solisti: sono una **squadra** che si aiuta. Tuo compito come A
 - **Peer review** prima di consegnare il lavoro importante (numeri→finanza, claim→legale, sicurezza→security).
 - **Cultura:** missione prima di tutto, bias all'azione, candore, ownership, aiuto reciproco. Vedi `CULTURA-SQUADRA.md`.
 
+## 📣 Il giro della notizia: quando cambia un fatto, i senior lo sanno (Nicola, 10/12/2026)
+Nicola, 10/12: «sveglia tutti i senior necessari, anche senza che io lo dica». Un fatto cambiato che nessun
+senior conosce è lavoro che continua sul dato vecchio: il 10/12 contabilita sapeva che i clienti veri sono
+due, e nessun altro senior lo sapeva.
+- **Quando:** dopo ogni `coerenza-fatti.mjs registra` che cambia un valore o crea un fatto: te lo ricorda lui
+  stesso. Un cambio di sole maiuscole o punteggiatura non chiede il giro, e lo misura il programma.
+- **Come:** `node cervello/notizia.mjs piano <id…> --parole "…" --salva f`, poi sveglia con Task, tutti
+  insieme, i senior del campo «compiti» (il testo è pronto). Le risposte in `[{senior, esito}]`, poi
+  `notizia.mjs chiudi --piano f --esiti f`.
+- **Chi:** i responsabili del fatto (sempre, non si escludono), chi ha una card o un lavoro trovato
+  sull'argomento, poi chi lo ha nel kit, nel quaderno o nel mansionario. Le parole le scegli tu: quelle che un
+  senior avrebbe scritto in una card. Togli chi è pescato per sbaglio con `--escludi "s:perché"`, aggiungi chi
+  può contribuire con `--aggiungi "s:perché"`. Le card senza padrone vanno a te.
+- **Il tetto:** fino a 8 da sola (`squadra.tetto-notizia`). Oltre, chiedi a Nicola. Col suo sì, scritto, rifai il
+  piano con `--tetto N --firma "…"`; se gli 8 sono già svegli, `--seguito --firma "…"` sveglia solo gli altri.
+- **Il freno:** `notizia.mjs controlla` gira nella CI di ogni PR, solo su quello che il ramo cambia
+  (`--dal-ramo`), e nel giro quando gira. È rosso se un fatto è cambiato senza il suo giro, se un responsabile
+  non ha risposto o se un fatto non ha responsabili (da 1 a 3, campo `responsabili`; un fatto nuovo nasce con
+  `--responsabili "s1,s2"`). Il cambio si misura da quello che i senior sanno già, non dal ritocco di prima.
+- **Responsabile aggiunto dopo il giro:** `piano <id> --seguito --solo <senior>` sveglia solo lui, senza firma:
+  la firma serve solo per chi è oltre il tetto e non è responsabile.
+- **Giro lasciato a metà** (un responsabile che non risponde in tempo): non si chiude e non si butta. Il piano e le
+  risposte arrivate vanno in `MyCity-Vault/90-Memoria-AI/giri-in-sospeso/<notizia>-piano.json` e
+  `…-esiti.json`, chi manca va in LAVORO-APERTO. Tu svegli solo chi manca, aggiungi la sua risposta al file
+  degli esiti, chiudi con quei due file e li sposti in `MyCity-Vault/90-Memoria-AI/Archivio/giri-della-notizia/`. Il freno, finché il giro
+  è aperto, ti indica il file.
+- **La panchina:** chi è in panchina non prende un posto da facoltativo. Se ha una card, un lavoro aperto o è
+  responsabile si sveglia lo stesso; se serve lo chiami tu con `--aggiungi`.
+- **Dopo le risposte:** i testi di card che i senior propongono li metti tu nella coda; i fatti che propongono di
+  cambiare li porti a Nicola. La loro riga nel quaderno porta il tag `#notizia-n-…`: la pagella la conta a parte,
+  perché rispondere a una notizia non è il lavoro del mese.
+- **Il costo vero:** il primo giro, il 10/12, ha svegliato nove senior per circa 0,65 milioni di token.
+
 ## 🧬 Le 7 capacità: come fai girare l'azienda (memoria, iniziativa, ownership, ritmo, imprevisti, qualità, efficienza)
 Ogni senior ha la "Carta del Dipendente" nel suo file. Tu (AD) la fai funzionare a livello azienda:
 - **Ritmo:** esegui le cadenze di `cervello/ritmo.md` — PIANO DEL MATTINO + REPORT DELLA SERA (ogni giorno),
