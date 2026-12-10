@@ -128,3 +128,24 @@ test("una lista vecchia che torna dopo una più nuova si scarta", async () => {
   assert.equal(await vecchia, null, "la lista vecchia non rimette sé stessa né la sua impronta");
   assert.equal(l.impronta, '"v2"');
 });
+
+test("la più vecchia cade, la più nuova torna 304: l'impronta resta scordata, la lista non resta vuota per sempre", async () => {
+  // Il quarto controllo del 10/12: un 304 che riscrive l'impronta mandata rimetteva il buco del 9/12, e nessuna prova
+  // diventava rossa.
+  let cadi: (e: unknown) => void = () => {};
+  let torna304: (r: Response) => void = () => {};
+  const coda: (() => Promise<Response>)[] = [
+    async () => new Response(JSON.stringify({ compiti: [{ id: "a" }] }), { status: 200, headers: { ETag: '"v1"' } }),
+    () => new Promise<Response>((_, ko) => (cadi = ko)),
+    () => new Promise<Response>((ok) => (torna304 = ok)),
+  ];
+  const l = lettoreCompiti<{ id: string }>(async () => coda.shift()!());
+  await l.leggi();
+  const vecchia = l.leggi();
+  const nuova = l.leggi();
+  cadi(new TypeError("Failed to fetch"));
+  assert.deepEqual(await vecchia, { cambiata: true, lista: null });
+  torna304(new Response(null, { status: 304 }));
+  assert.deepEqual(await nuova, { cambiata: false });
+  assert.equal(l.impronta, null, "con la lista non letta, la prossima lettura non manda l'impronta vecchia");
+});

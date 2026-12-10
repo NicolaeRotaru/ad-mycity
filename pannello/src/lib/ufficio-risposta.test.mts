@@ -186,3 +186,30 @@ test("un compito aperto mentre è in viaggio non è letto: lo diventa quando la 
   if (id) letti.add(id);
   assert.equal(nonLette([{ id: "a", stato: "fatto", aggiornato: "2026-12-09T22:00:00Z" }], letti, "2026-12-09T20:00:00Z").length, 1);
 });
+
+test("un «niente» largo vale solo se la frase finisce lì; dopo, chi chiede con un verbo resta «Tocca a te»", () => {
+  // Il quarto controllo del 10/12, su frasi nuove: allargare le forme del «niente» («nessun problema», «niente oggi»)
+  // aveva fatto passare a «Fatto» 13 richieste che prima si vedevano. Nel dubbio vince «chiede qualcosa».
+  for (const f of [
+    "Niente oggi, domani carica le foto del pane.",
+    "Nessun problema: carica tu le foto entro venerdì.",
+    "Niente adesso; più tardi serve la tua password.",
+    "Niente per oggi. Domani attiva la chiave Stripe.",
+    "Nessuno: devi solo leggere la bozza.",
+    "Niente di bloccante: quando puoi leggi la sezione 3.",
+    "Niente di urgente: prova il nuovo tasto dal telefono.",
+    "Nessuna decisione: verifica solo che il link funzioni.",
+    "Niente di urgente: mettila online quando vuoi.",
+    "Niente, ma la chiave va attivata.",
+    "Niente da firmare: serve solo il tuo via.",
+    "Niente di urgente: sistemare la scheda quando puoi.",
+    "Niente di urgente: entra in Netsons e cambia le due righe.",
+    "Niente di urgente: accendila quando torni.",
+    "Niente, solo pagare la fattura di Netsons.",
+    "Niente da firmare: carica solo le foto.",
+  ])
+    assert.equal(chiedeQualcosa(f), true, f);
+  // e i verbi nuovi non scattano quando raccontano cosa fa la squadra
+  for (const f of ["Niente, ho già sistemato tutto io.", "Niente: n8n la accende da solo ogni mattina.", "Niente: lo inserirò io domani.", "Niente: il tuo ok di ieri basta.", "Niente: il sistema lo fa da solo."])
+    assert.equal(chiedeQualcosa(f), false, f);
+});

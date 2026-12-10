@@ -88,14 +88,23 @@ export function leggiPunto(testo: string | null | undefined): Punto {
 // una lettera accentata. Nel dubbio vince «chiede qualcosa»: una richiesta nascosta costa più di una vista per niente.
 const NIENTE_PER_TE =
   /^(?:(?:per ora|per adesso|per il momento|al momento|adesso|oggi|ancora)[,:]?\s+)?(?:niente|nulla|nessun[oa]?|no|zero|n\/a|non (?:ti )?serve(?: (?:altro|niente|nulla))?|non c['’]è (?:niente|nulla)|non devi fare (?:niente|nulla)|non ti serve fare (?:niente|nulla)|non ti chiedo (?:niente|nulla)|non ho bisogno di (?:niente|nulla))(?:\s+(?:nuova|nuove|decisione|azione|richiesta|richiesto|risposta|firma|domanda|scelta|intervento|problema|altro|di urgente|di bloccante|da fare|da firmare|da decidere|da prendere|da segnalare|da approvare|da unire|in sospeso|per te|per ora|per adesso|per oggi|oggi|adesso|ora|da parte tua|di nuovo))*\s*(?:[.,;:!…—–»"”)]|$)/iu;
+// Due misure del «niente» (quarto controllo del 10/12). Quella larga («nessun problema», «niente oggi», «niente di
+// bloccante») vale solo se la frase finisce lì. Se dopo c'è altro, vale quella stretta, e il resto si guarda coi verbi:
+// allargata a tutto, faceva passare a «Fatto» richieste come «Niente oggi, domani carica le foto».
+const NIENTE_STRETTO =
+  /^(?:(?:per ora|per adesso|per il momento|al momento|adesso|oggi|ancora)[,:]?\s+)?(?:niente|nulla|nessuna|no|zero|n\/a|non (?:ti )?serve(?: (?:altro|niente|nulla))?|non c['’]è (?:niente|nulla)|non devi fare (?:niente|nulla)|non ti chiedo (?:niente|nulla)|non ho bisogno di (?:niente|nulla))(?:\s+(?:decisione|azione|richiesta|firma|domanda|scelta|di urgente|da fare|da firmare|da decidere|per te|per ora|per adesso|da parte tua|di nuovo))*\s*(?:[.,;:!…—–»"”)]|$)/iu;
 // Dopo il «niente», un verbo di richiesta riapre la domanda: «oggi niente, domani firma il contratto».
+// I verbi di chi chiede, nelle forme che chiedono: imperativo, infinito, col pronome («firmala», «sistemarla»). Non le
+// forme che raccontano («ho sistemato», «n8n la accende», «lo inserirò io»): misurato sulle frasi del collaudo.
 const VERBO_RICHIESTA =
-  /(?:^|[^\p{L}])(?:firm\p{L}*|approv\p{L}*|scegli\p{L}*|rispond\p{L}*|scriv(?:i|ere)(?:mi|lo|la)?|decid\p{L}*|unisci\p{L}*|unir(?:e|l[ao])|guard\p{L}*|mand\p{L}*|conferm\p{L}*|chiam\p{L}*|pag(?:a|are)(?:lo|la)?|dimmi|dirmi|dammi|darmi|controll\p{L}*|apri(?:re|rlo|rla)?|clicca(?:re)?|incolla(?:re)?|mett(?:i|ere)|inserir\p{L}*|sistem[ai]\p{L}*|entra(?:re)?|accend\p{L}*|fammi sapere|(?:il|un) (?:tuo )?[«"“]?(?:sì|si|ok|via)|dare l['’]ok|va (?:accesa|acceso))(?=$|[^\p{L}])/iu;
+  /(?:^|[^\p{L}])(?:firm\p{L}*|approv\p{L}*|scegli\p{L}*|rispond\p{L}*|scriv(?:i|ere)(?:mi|lo|la)?|decid\p{L}*|unisci\p{L}*|unir(?:e|l[ao])|guard\p{L}*|mand\p{L}*|conferm\p{L}*|chiam\p{L}*|pag(?:a|are)(?:lo|la)?|dimmi|dirmi|dammi|darmi|controll\p{L}*|apri(?:re|rlo|rla)?|clicca(?:re)?|incolla(?:re)?|mett(?:i|ere|il[aoei]|erl[aoei])|prova(?:re|l[aoei])?|carica(?:re|l[aoei])?|verifica(?:re|l[aoei])?|attiva(?:re|l[aoei])?|telefona(?:re|gli)?|rinnova(?:re|l[aoei])?|leggi(?:l[aoei])?|invia(?:re|l[aoei])?|inseris(?:ci|cil[aoei])|inserir(?:e|l[aoei])|sistemar(?:e|l[aoei])|sistemal[aoei]|entra(?:re)?|accendi(?:l[aoei])?|accender(?:e|l[aoei])|fammi sapere|un (?:tuo )?[«"“]?(?:sì|si|ok|via)|serve (?:solo |soltanto )?il tuo|dare l['’]ok|va (?:accesa|acceso|attivata|attivato))(?=$|[^\p{L}])/iu;
 export function chiedeQualcosa(toccaATe: string | null): boolean {
   if (!toccaATe) return false;
   const t = toccaATe.replace(/^[«"“(]/, "").trim();
   if (/^[—–-]+\.?$/.test(t)) return false;
-  const m = NIENTE_PER_TE.exec(t);
+  const largo = NIENTE_PER_TE.exec(t);
+  if (largo && !t.slice(largo[0].length).trim()) return false; // «Niente oggi.», «Nessun intervento.»: finisce lì
+  const m = NIENTE_STRETTO.exec(t);
   if (!m) return true;
   return VERBO_RICHIESTA.test(t.slice(m[0].length));
 }
