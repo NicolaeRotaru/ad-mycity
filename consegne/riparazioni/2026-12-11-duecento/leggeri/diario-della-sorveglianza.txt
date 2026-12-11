@@ -1,0 +1,13 @@
+2026-12-12 00:16 · R01 · in lavoro FINITA · guardia ✅ · referto 🔴 12 voci · unione (sotto) · nessuna
+2026-12-12 00:16 · R02 · in lavoro FINITA · guardia ✅ · referto 🔴 16 voci · unione (sotto) · nessuna
+2026-12-12 00:16 · R03 · in lavoro FINITA · guardia ✅ · referto 🔴 16 voci · unione (sotto) · nessuna
+2026-12-12 00:16 · R04 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-12 00:16 · R05 · in lavoro · guardia ✅ · referto ⏳ 11 voci · unione (sotto) · nessuna
+2026-12-12 00:16 · R06 · in lavoro FINITA · guardia 🔴 · referto 🔴 16 voci · unione (sotto) · nessuna
+2026-12-12 00:16 · R07 · in lavoro FINITA · guardia ✅ · referto 🔴 12 voci · unione (sotto) · nessuna
+2026-12-12 00:16 · R08 · in lavoro · guardia ✅ · referto ⏳ 10 voci · unione (sotto) · nessuna
+2026-12-12 00:16 · R09 · in lavoro FINITA · guardia ✅ · referto 🔴 15 voci · unione (sotto) · nessuna
+2026-12-12 00:16 · R10 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-12 00:16 · R11 · in lavoro FINITA · guardia ✅ · referto 🔴 16 voci · unione (sotto) · nessuna
+2026-12-12 00:16 · onda 1 · prova-unione ⏳
+2026-12-12 00:16 · onda 3 · R01-R11 · 4 rami spinti col referto vecchio dei normali, R04 e R10 non spinti · guardia 🔴 solo R06 (prova altrui, revert d'accordo) · referti 🔴 per nome uguale · azione: avvisati tutti
