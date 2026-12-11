@@ -43,11 +43,11 @@
    "onda": 1,
    "titolo": "N04",
    "partenza": "2026-12-11 10:12",
-   "punta": "92cc703c10b2522d745313ba9aff5e7ea1176f40",
-   "testa": "739e9cdad8076596268c78a33c60c7a971b7c7ae",
+   "punta": "8310b14752fdb00488d73d27e325b069bbf5d9dd",
+   "testa": "83f5e578108ab4e85de1d288c95739b70496c853",
    "finita": true,
-   "costo_usd": 20.36,
-   "giro_correzione": "dato 12:11 su 007"
+   "costo_usd": 22.21,
+   "giro_correzione": "chiuso 12:28 su 007, scritto da R04 senza subagente (fuori dalla regola del capo squadra); ricollaudo a K03 2.0"
   },
   "R05": {
    "id": "session_015BmpnYVi7mamHF8hZYzF9f",
