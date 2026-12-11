@@ -375,12 +375,12 @@
   "fonti_non_lette": [],
   "sintesi": "Il problema più grave trovato oggi era una chiave del database leggibile da chiunque, e Nicola l'ha già spenta. Dei difetti nuovi nessuno è bloccante, ma il rimborso di un ordine in contanti va ancora fatto a mano, fuori dal sito.",
   "meta": {
-    "findings": 4238,
+    "findings": 4241,
     "bloccanti": 37,
-    "gravi": 786,
-    "minori": 3415,
+    "gravi": 788,
+    "minori": 3416,
     "agenti": null,
-    "aggiornato": "2026-12-10 03:05"
+    "aggiornato": "2026-12-11 03:19"
   },
   "confronto_precedente": {
     "data": "2026-12-03",
@@ -118501,6 +118501,60 @@
       "stato": "aperto",
       "trovato_il": "2026-12-10 01:40",
       "trovato_da": "ricollaudo dei cinque controlli della scheda (70c04dd): lente A (agente tech, 67 mutazioni) e lente B (agente qa, suite intera, build, cataloghi), sessione AD del 10/12 notte"
+    },
+    {
+      "dimensione": "api-backend",
+      "reparto": "API e backend",
+      "severita": "grave",
+      "titolo": "Negli ordini dei servizi, se n8n risponde lento il sito, l’analisi o il piano già chiesti all’AD si perdono e vengono rifatti (aperto)",
+      "file": "lib/agenzia/pezzi-dell-ordine.ts · lib/agenzia/ordine-sdg.ts",
+      "descrizione": "Quando la chiamata a n8n supera gli 8 secondi, avviaLavoro risponde ok:false. n8n però la richiesta l’ha ricevuta, quindi l’AD parte lo stesso. Il pezzo dell’ordine torna «da_collegare» e il numero del lavoro viene cancellato (pezzi-dell-ordine.ts:124-131, ordine-sdg.ts:320-327). Il risultato dell’AD non viene più letto, e il giro dopo chiede lo stesso lavoro una seconda volta. Si spreca una corsa sul tetto di 40 al giorno dell’AD, e il cliente, che ha pagato, aspetta di più. È lo stesso difetto trovato e riparato il 10/12 sul pulsante «Genera il mio sito». Da quella riparazione avviaLavoro restituisce forseArrivato:true sui guasti in cui la richiesta può essere arrivata.",
+      "impatto": "Su un ordine pagato il sito, l’analisi o il piano arrivano in ritardo e costano due corse dell’AD invece di una.",
+      "fix": "Se partito.forseArrivato è true, tenere il numero del lavoro e lo stato «in_corso», e lasciare che sia leggiLavoro a dire com’è andata; non riportare il pezzo a «da_collegare». La prova va scritta come tests/unit/agenzia/il-sito-dal-pulsante-dal-vero.test.ts: un server vero su 127.0.0.1 che risponde dopo 9 secondi, e il pezzo deve restare in_corso con lo stesso numero di lavoro.",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova automatica va scritta insieme alla riparazione: oggi non esiste."
+      },
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-10 02:16",
+      "trovato_da": "collaudo indipendente del pulsante «Genera il mio sito» (lente tecnica, agente tech), sessione AD del 9-10/12 notte"
+    },
+    {
+      "dimensione": "api-backend",
+      "reparto": "API e backend",
+      "severita": "grave",
+      "titolo": "Negli ordini dei servizi, se il database rifiuta il sito o l’analisi pronti, il pezzo resta «in preparazione» per sempre (aperto)",
+      "file": "lib/agenzia/pezzi-dell-ordine.ts",
+      "descrizione": "Quando l’AD ha finito (stato «pronta»), il pezzo dell’ordine prova a salvarsi come «pronto». Se il salvataggio fallisce, la funzione scrive un avviso e restituisce il pezzo com’era (pezzi-dell-ordine.ts, il blocco «if (error) … return o»). Al giro dopo l’AD risulta ancora «pronta», il salvataggio fallisce di nuovo, e il controllo dei 45 minuti non si raggiunge mai, perché sta in un ramo che si prova solo quando l’AD non ha ancora finito. Le due cause note del rifiuto (una emoji tagliata a metà, un carattere NUL) le toglie già sitoDallaRisposta dal 10/12, ma la rete sotto manca: con una causa nuova l’ordine resta fermo senza errore e senza poterlo richiedere. È lo stesso difetto trovato e riparato il 10/12 sul pulsante «Genera il mio sito».",
+      "impatto": "Un ordine pagato può restare «in preparazione» per sempre: il cliente non riceve il pezzo e il pezzo non va in errore, quindi non si può nemmeno richiedere.",
+      "fix": "Se il salvataggio di «pronto» fallisce e sono passati più di 45 minuti da aggiornato_il, chiudere il pezzo in errore («non sono riuscito a salvare il lavoro dell’AD») con lo stesso filtro su lavoro e stato. La prova va scritta come quella del pulsante: un database finto che rifiuta il salvataggio, l’orologio spostato di 46 minuti, e il pezzo deve finire in errore.",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova automatica va scritta insieme alla riparazione: oggi non esiste."
+      },
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-10 14:23",
+      "trovato_da": "costruttore del pulsante «Genera il mio sito» (backend-dev), quinto giro, sessione AD del 10/12"
+    },
+    {
+      "dimensione": "architettura",
+      "reparto": "Architettura",
+      "severita": "minore",
+      "titolo": "Il sito fatto da SDG con l’ordine, scritto in «I tuoi canali», non si riconosce come nostro, o passa per «generato col pulsante» (aperto)",
+      "file": "lib/agenzia/sito-del-pulsante-conta.ts",
+      "descrizione": "eUnIndirizzoDeiNostriSiti riconosce solo gli indirizzi /sito/<nome>-<8 cifre> sui nostri domini. Il sito nato con l’ordine di SDG ha anche un indirizzo tutto suo, nome.vercel.app, con le pagine dalla radice (dominio.ts): quello non si riconosce, e conta come sito suo fatto da altri. Al contrario, l’indirizzo /sito/… di un sito dell’ordine si riconosce, e con l’interruttore acceso e senza riga del pulsante il negozio legge «Il sito che hai generato col pulsante», anche se il sito l’ha fatto SDG.",
+      "impatto": "Un negozio abbonato col sito di SDG che scrive nome.vercel.app nei canali si vede proporre «Rifacciamo il tuo sito» su un sito che abbiamo fatto noi. Caso raro: riguarda solo chi ha l’ordine di SDG col sito pronto.",
+      "fix": "Riconoscere anche gli host dei siti cliente (eUnHostDiUnSitoCliente di dominio.ts) e tenere distinti «sito del pulsante» e «sito dell’ordine» nelle frasi. La prova: un indirizzo nome.vercel.app di un ordine pronto non vale come sito suo.",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova automatica va scritta insieme alla riparazione: oggi non esiste."
+      },
+      "fonte": "marketplace",
+      "stato": "aperto",
+      "trovato_il": "2026-12-10 20:22",
+      "trovato_da": "costruttore del pulsante «Genera il mio sito» (backend-dev), ottavo giro, sessione AD del 10/12"
     }
   ],
   "sync_scan": {

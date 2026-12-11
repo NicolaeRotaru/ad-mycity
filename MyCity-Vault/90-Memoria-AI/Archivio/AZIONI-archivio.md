@@ -1,14 +1,14 @@
 ---
 tipo: archivio-azioni
-aggiornato: 2026-12-09 04:14
+aggiornato: 2026-12-11 10:23
 fonte: cervello/housekeeping-azioni.mjs
 ---
 
 # 🗄️ Archivio — le card già chiuse
 
 > Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
-> del cancello (200.000 caratteri). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-12-09 04:14 · 182 card totali.
+> del cancello (500.000 caratteri per la coda, dal 10/12/2026). La coda viva è in [[AZIONI-IN-ATTESA]].
+> Ultima pulizia: 2026-12-11 10:23 · 184 card totali.
 > Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
 
 ### ✅ #152 — Applica al database vero le riparazioni dei due buchi piu' grossi · ⏳ accodata 2026-08-21 20:11 · fatta 2026-08-21 21:20
@@ -4802,3 +4802,23 @@ Cosa cambia: un ordine che nessuno muove ti arriva su Telegram entro 2 ore e un 
 Se va bene: lo ricarico su n8n con gli avvisi veri e lo accendo; al primo messaggio controlliamo insieme che i 5 ordini di oggi ci siano tutti.
 
 Dettagli: `N8N/flussi/21-sentinella-dati/` (n8n `TAaW258Swe9Df02q`), poi `node flussi/21-sentinella-dati/costruisci.mjs --manda --vero` e accensione. Consegna: `consegne/audit/2026-12-09-avviso-ordini-fermi.md`.
+
+---
+
+### ✅ #339 — Premi «Migrazioni a mano» per accendere il pulsante «Genera il mio sito» · ⏳ accodata 2026-12-11 03:19 · fatta 2026-12-11 10:15
+
+**Stato:** ✅ FATTO 2026-12-11 10:15 — col «margia» di Nicola la richiesta del sito è unita alle 09:57. Col suo «fai anche le migrazioni», detto alla sessione delle richieste, «Migrazioni a mano» ha applicato la 999zt: 1 applicata, 301 già presenti, e il controllo dopo dice 302 su 302. Il sito è online su Vercel. Resta da provare il primo sito vero di un negozio.
+
+Aggiornata il 2026-12-11 09:57: Nicola ha detto «margia», e la richiesta del sito è unita. Resta solo «Migrazioni a mano».
+
+Il pulsante che fa nascere il sito del negozio è pronto. Il collaudo del decimo giro è promosso, senza difetti gravi né medi. Per funzionare gli servono tre tabelle nuove sul database vero, dove tiene il conto.
+- Premi «Migrazioni a mano» su GitHub: il primo lavoro conta le migrazioni che mancano e te le mostra.
+- Finché non lo premi, il negozio non vede il pulsante: legge «Il pulsante per generare il sito si accende a breve.»
+- Scrivi «ok 339» e controllo con te il conto delle migrazioni.
+
+Non ho verificato il percorso vero n8n → AD → sito, né il database vero: le prove girano su una copia locale.
+
+Cosa cambia: i negozi si fanno il sito da soli dalla pagina «Sito web». Un negozio gratis ne genera fino a 10 al mese, un abbonato senza tetto al mese, e ognuno al massimo 3 volte al giorno.
+Se va bene: con le tabelle create il pulsante si accende da solo; proviamo insieme il primo sito di un negozio vero e guardiamo che arrivi entro 45 minuti.
+
+Dettagli: PR NicolaeRotaru/mycity#434, migrazione `migrations/999zt_il_sito_dal_pulsante_del_negozio.sql` (dopo la 999zs, NicolaeRotaru/mycity#432), fatto `sito.pulsante-genera`. Difetti vecchi trovati dal collaudo, da aprire a parte: E-1 il preventivo tratta l'abbonato come gratis se la lettura dell'abbonamento cade; E-2 le 12 voci dicono al negozio gratis «Il sito arriva con l'abbonamento Base».
