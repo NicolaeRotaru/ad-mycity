@@ -79,6 +79,12 @@ test("il ritiro in negozio non aspetta nessun bonifico, nemmeno prima del ritiro
   assert.equal(casellaPayout({ payout_status: "CASH_IN_STORE", delivery_status: "DELIVERED" }), "al_banco");
   assert.equal(casellaPayout(cod("READY", 100, { pickup_in_store: true })), "al_banco");
   assert.equal(riepilogoPayout([cod("READY", 500, { pickup_in_store: true })]).riepilogo.euro_non_ancora_dovuti, 0);
+  // Il ritiro pagato con la carta non è al banco: il negozio aspetta il bonifico come per una consegna.
+  const carta = { payment_status: "PAID", payment_method: "card", payout_status: "PENDING_SELLER_ONBOARDING", delivery_status: "DELIVERED", pickup_in_store: true, seller_payout_cents: 1800 };
+  assert.equal(casellaPayout(carta), "dovuto");
+  const r = riepilogoPayout([carta]).riepilogo;
+  assert.equal(r.euro_in_attesa, 18);
+  assert.equal(r.al_banco, 0);
 });
 
 test("ripreso dal negozio è un rimborso; lo storno non riuscito è un bonifico partito da recuperare", () => {

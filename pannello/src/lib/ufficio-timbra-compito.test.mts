@@ -59,6 +59,34 @@ test("con la chiocciola valgono solo i nomi con la chiocciola", () => {
   assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: @contabilita, @finanza — il marketing lo leggerà dopo", ROSTER), ["contabilita", "finanza"]);
 });
 
+test("dopo i due punti o il trattino c'è il lavoro fatto, non le persone (secondo collaudo dell'11/12)", () => {
+  const casi: [string, string[]][] = [
+    ["Chi ci ha lavorato: supporto: risposte ai clienti e dispute", ["supporto"]],
+    ["Chi ci ha lavorato: contabilita — scadenze e dispute", ["contabilita"]],
+    ["Chi ci ha lavorato: seo: titoli e marketing", ["seo"]],
+    ["Chi ci ha lavorato: tech - diagnosi e analista di turno", ["tech"]],
+    ["Chi ci ha lavorato: l'AD: lettura del database e operations", []],
+    ["Chi ci ha lavorato: tech — diagnosi e fix; qa — collaudo", ["tech", "qa"]],
+    ["Chi ci ha lavorato: tech: diagnosi, qa: verifica", ["tech", "qa"]],
+    ["Chi ci ha lavorato: tech e qa: verifica", ["tech", "qa"]],
+    ["Chi ci ha lavorato: qa-designer e ux-designer", ["qa-designer", "ux-designer"]],
+    ["Chi ci ha lavorato:\n1. tech: diagnosi e seo\n2. qa — collaudo e dispute", ["tech", "qa"]],
+  ];
+  for (const [riga, attesi] of casi) assert.deepEqual(chiHaLavorato(riga, ROSTER), attesi, riga);
+});
+
+test("i modi normali di scrivere un nome: fine frase, riga vuota sotto il titolo, codice e virgolette, «solo», «sentita»", () => {
+  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: tech e qa. Nessun altro.", ROSTER), ["tech", "qa"]);
+  assert.deepEqual(chiHaLavorato("## Chi ci ha lavorato\n\n- tech\n- qa", ROSTER), ["tech", "qa"]);
+  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: `tech`, *qa*, «seo»", ROSTER), ["tech", "qa", "seo"]);
+  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: solo contabilita, sentita finanza", ROSTER), ["contabilita", "finanza"]);
+});
+
+test("la chiocciola vale anche fra parentesi, e allora contano solo i nomi con la chiocciola", () => {
+  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: @contabilita (sentito @finanza)", ROSTER), ["contabilita", "finanza"]);
+  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: @tech, seo e marketing per i titoli", ROSTER), ["tech"]);
+});
+
 test("la forma con l'elenco sotto", () => {
   assert.deepEqual(chiHaLavorato("Chi ci ha lavorato:\n- seo\n- tech\n\nAltro testo con finanza", ROSTER), ["seo", "tech"]);
 });

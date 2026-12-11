@@ -62,10 +62,15 @@ async function timbraCartellino(id: string, esperto: string | null, risultato: s
     const nuove = timbratureCompito({ id, esperto, risultato, quando: new Date(), roster: ROSTER });
     if (!nuove.length) return;
     const vecchio = await leggiImpostazione(CHIAVE_CARTELLINO_COMPITI);
-    if (!vecchio.letto) return;
-    await setImpostazione(CHIAVE_CARTELLINO_COMPITI, unisciTimbrature(vecchio.valore, nuove));
-  })().catch(() => {
+    if (!vecchio.letto) throw new Error("memoria non letta, timbrature vecchie lasciate come sono");
+    if (!(await setImpostazione(CHIAVE_CARTELLINO_COMPITI, unisciTimbrature(vecchio.valore, nuove))))
+      throw new Error("la memoria ha rifiutato la scrittura");
+  })().catch((e) => {
     // La risposta di Nicola conta più della timbratura: niente errore verso n8n, che altrimenti ritenterebbe.
+    // Resta la riga nei registri di Vercel, così una timbratura persa si vede.
+    console.error(`[ufficio] cartellino del compito ${id} non timbrato: ${e instanceof Error ? e.message : String(e)}`);
   });
-  await Promise.race([lavoro, new Promise<void>((ok) => setTimeout(ok, TETTO_TIMBRO_MS))]);
+  let tetto: ReturnType<typeof setTimeout> | undefined;
+  await Promise.race([lavoro, new Promise<void>((ok) => (tetto = setTimeout(ok, TETTO_TIMBRO_MS)))]);
+  clearTimeout(tetto);
 }

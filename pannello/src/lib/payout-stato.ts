@@ -10,7 +10,9 @@
  * - ripresa fallita: REVERSAL_FAILED, il bonifico era partito e lo storno non è riuscito: soldi da recuperare a mano;
  * - fallito: FAILED;
  * - rimborsato: REFUNDED o REVERSED, cioè ripreso dal negozio — non è un bonifico da fare;
- * - al banco: CASH_IN_STORE o ritiro in negozio (`pickup_in_store`), il negozio incassa al banco — nessun bonifico;
+ * - al banco: CASH_IN_STORE, o ritiro in negozio pagato in contanti (`pickup_in_store` con `cod`): il negozio incassa
+ *   al banco, nessun bonifico. Il ritiro pagato con la carta passa dal bonifico normale, come nel sito
+ *   (`contaNelFatturato` guarda il banco solo sui contanti, secondo collaudo dell'11/12);
  * - non ancora dovuto: l'ordine non è consegnato, quindi il negozio non ha ancora niente da ricevere;
  * - dovuto: consegnato e senza bonifico (HELD, PROCESSING, PENDING, AWAITING_REMITTANCE…).
  * Un ordine annullato esce dal conto. Gli euro sono il netto dopo gli storni, come nel sito (`nettoDopoStorni`).
@@ -48,7 +50,8 @@ export function casellaPayout(o: OrdinePayout): CasellaPayout {
   // ritiro regolata, migrazione 916) non è un bonifico al negozio.
   if (!stato && o.payout_at) return "versato";
   if (String(o.delivery_status ?? "").toUpperCase() === "CANCELED" || o.canceled_at) return "annullato";
-  if (stato === "CASH_IN_STORE" || o.pickup_in_store === true) return "al_banco";
+  const contanti = String(o.payment_method ?? "").toLowerCase() === "cod";
+  if (stato === "CASH_IN_STORE" || (o.pickup_in_store === true && contanti)) return "al_banco";
   if (String(o.delivery_status ?? "").toUpperCase() !== "DELIVERED") return "non_ancora_dovuto";
   return "dovuto";
 }

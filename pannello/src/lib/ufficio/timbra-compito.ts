@@ -32,7 +32,10 @@ const VOCE = /^\s*(?:>\s*)?(?:[-*]|\d+[.)])\s+(.+)$/;
  * spazio dopo («con» non si toglie da «contabilita»); solo «l'» si attacca al nome. Niente articoli plurali: «le
  * prenotazioni» è una cosa, non il senior «prenotazioni».
  */
-const DAVANTI = /^(?:(?:e|ed|anche|con|il|lo|la|di|del|della|dello|parere|un|una|senior|collega|reparto)\s+|l['’]\s*)+/i;
+const DAVANTI =
+  /^(?:(?:e|ed|anche|con|il|lo|la|di|del|della|dello|parere|un|una|senior|collega|reparto|solo|più|piu|sentit[oaie]|consultat[oaie])\s+|l['’]\s*)+/i;
+/** Dove finisce il nome e comincia la descrizione: i due punti, o un trattino fra due spazi («tech — diagnosi»). */
+const DESCRIZIONE = /:|\s[-–—]\s/;
 const senzaAccenti = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 /**
@@ -41,8 +44,11 @@ const senzaAccenti = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/
  * Una parola della squadra dentro una frase non è un nome: «il marketing non è stato coinvolto», «senza il supporto
  * di altri», «per le operations di cassa» non timbrano nessuno (collaudo dell'11/12). Per questo:
  * - se la riga porta nomi con la chiocciola («@finanza»), valgono solo quelli;
- * - altrimenti la riga si divide in voci (virgole, punto e virgola, «e»), si toglie quello che sta fra parentesi e
- *   dopo i due punti, e una voce vale solo se, tolte le parole di raccordo davanti, è esattamente un nome della squadra.
+ * - altrimenti la riga si divide in voci (virgole, punto e virgola, fine frase) e si toglie quello che sta fra
+ *   parentesi; in ogni voce conta solo quello che sta prima dei due punti o del trattino, perché dopo c'è il lavoro
+ *   fatto e non le persone («supporto: risposte ai clienti e dispute» è solo supporto, secondo collaudo dell'11/12);
+ *   quel pezzo si divide ancora sulla «e», e un nome vale solo se, tolte le parole di raccordo davanti, è
+ *   esattamente un nome della squadra.
  * Vale anche la forma con l'elenco sotto («Chi ci ha lavorato:» e poi «- seo», «1. tech»). «contabilità» con
  * l'accento vale «contabilita». Un nome che non è nella squadra non timbra: un dipendente inventato non compare.
  */
@@ -56,9 +62,11 @@ export function chiHaLavorato(risultato: string, roster: readonly string[]): str
     else
       for (let j = i + 1; j < righe.length; j++) {
         const v = VOCE.exec(righe[j]);
+        // Una riga vuota fra il titolo e l'elenco non chiude l'elenco: capita sempre sotto un «## Chi ci ha lavorato».
+        if (!v && !righe[j].trim() && !testi.length) continue;
         if (!v) break;
-        // Nell'elenco conta quello che sta prima dei due punti: «- seo: titoli per il marketing» è seo.
-        testi.push(v[1].split(":")[0]);
+        // Nell'elenco conta quello che sta prima dei due punti o del trattino: «- seo: titoli per il marketing» è seo.
+        testi.push(v[1].split(DESCRIZIONE)[0]);
       }
   }
   if (!testi.length) return [];
@@ -68,21 +76,27 @@ export function chiHaLavorato(risultato: string, roster: readonly string[]): str
     const n = perNome.get(senzaAccenti(grezzo).toLowerCase());
     if (n && !trovati.includes(n)) trovati.push(n);
   };
-  // Le parentesi anche annidate: «contabilita (la caccia (tre righe))» lascia solo «contabilita».
-  let testo = testi.join(" , ");
-  for (let prima = ""; prima !== testo; ) {
-    prima = testo;
-    testo = testo.replace(/\([^()]*\)/g, " ");
-  }
-  testo = testo.replace(/\*\*/g, "");
-  const conChiocciola = [...testo.matchAll(/@([\p{L}\p{N}_-]+)/gu)].map((m) => m[1]);
+  // La chiocciola si cerca prima di togliere le parentesi: «@contabilita (sentito @finanza)» sono due persone.
+  const grezzo = testi.join(" , ");
+  const conChiocciola = [...grezzo.matchAll(/@([\p{L}\p{N}_-]+)/gu)].map((m) => m[1]);
   if (conChiocciola.some((x) => perNome.has(senzaAccenti(x).toLowerCase()))) {
     conChiocciola.forEach(aggiungi);
     return trovati;
   }
-  for (const pezzo of testo.split(/[,;]|\s+(?:e|ed)\s+/i)) {
-    const voce = pezzo.split(":")[0].trim().replace(/[.!]+$/, "").replace(DAVANTI, "").trim();
-    if (voce) aggiungi(voce);
+  // Le parentesi anche annidate: «contabilita (la caccia (tre righe))» lascia solo «contabilita».
+  let testo = grezzo;
+  for (let prima = ""; prima !== testo; ) {
+    prima = testo;
+    testo = testo.replace(/\([^()]*\)/g, " ");
+  }
+  // Grassetto, corsivo, codice e virgolette intorno a un nome non lo cambiano: «`tech`», «*qa*», «"seo"».
+  testo = testo.replace(/[*_`«»"“”]/g, " ");
+  for (const voce of testo.split(/[,;·]|\.(?:\s|$)/)) {
+    const nomi = voce.split(DESCRIZIONE)[0];
+    for (const pezzo of nomi.split(/\s+(?:e|ed)\s+/i)) {
+      const nome = pezzo.trim().replace(/[.!?]+$/, "").replace(DAVANTI, "").trim();
+      if (nome) aggiungi(nome);
+    }
   }
   return trovati;
 }
