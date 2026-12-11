@@ -1,8 +1,11 @@
 ---
 tipo: stato
-aggiornato: 2026-12-12 00:15
+aggiornato: 2026-12-12 01:00
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🔧 **2026-12-12 01:00 — I collaudi della notte sono finiti: quattro reggono, tre bocciati.**
+> Regge anche il sito finito con il pulsante «Rifai», al terzo collaudo. Bocciati consegna e reso nella scheda prodotto e la pagina privacy delle attività. Le migrazioni sono bocciate per la quarta volta, con due rossi piccoli: decide Nicola come andare avanti. La campagna dei difetti del sito è di nuovo unita con main, e il limite di lettura della memoria torna a reggere.
 
 > 🔧 **2026-12-12 00:15 — Ieri sono stati risolti 113 difetti fra sito e macchina.**
 >

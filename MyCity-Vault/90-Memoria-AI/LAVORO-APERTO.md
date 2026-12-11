@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-12 00:40
+aggiornato: 2026-12-12 01:00
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -29,6 +29,8 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 ---
 
 ## 1 · Cose che toccano a te
+
+**I collaudi della notte dell'11/12: quattro reggono, tre bocciati (aperto 2026-12-12 00:06, aggiornato 2026-12-12 01:00).** Nicola ha chiesto di fare tutti i collaudi possibili. Regge l'ingresso unico dei senior, già unito. Regge il giro della notizia. Regge il tetto di «Chiedi all'AD». Regge il nome del sito su Google. Regge anche il sito finito con il pulsante «Rifai», al terzo collaudo. Il suo minore è già corretto: si può unire. È bocciata la consegna e reso nella scheda prodotto. È bocciata la pagina privacy delle attività. Per ripararle serve un sì di Nicola, perché chi le ha costruite non è in una sessione che l'AD vede. Sono bocciate anche le migrazioni, per la quarta volta. Il comportamento regge. Il cancello trova due rossi piccoli: un'etichetta di lezione sbagliata e una data letta col fuso del server. Tocca a Nicola dire come andare avanti. L'AD consiglia di correggere i due punti e rifare un collaudo stretto. Il costruttore è fermo e aspetta. Targhe, nello stesso ordine: ad-mycity#1384, ad-mycity#1315, N8N#64, mycity#443, mycity#448 (testa 3231133), mycity#444, mycity#447, ad-mycity#1364.
 
 **Le richieste aperte dell'11/12: unite la sera, restano quattro scelte tue (aperto 2026-12-11 12:00, unite il 2026-12-11: la macchina alle 21:10, il sito alle 20:45).** Alle 19:50 hai detto di controllarle, sentire le sessioni e unirle. Della macchina stasera ne entrano 39: 37 in una richiesta sola, più le prove dell'Ufficio (unite da sole alle 20:01) e la riparazione di 50 difetti della macchina. Altre 8 erano doppioni: chiuse senza unirle. Del sito sono online 5 richieste: il nome del negozio obbligatorio, «Compila in automatico», le migrazioni dopo la 999zz, l'email del carrello e l'indirizzo del profilo pubblico. La sesta è la mappa del sito per Google senza il negozio di prova, i negozi vuoti e la pagina della ricerca: unita alle 20:45 e online dalle 20:50. Provata alle 20:51: la mappa vera ha 31 indirizzi, nessun negozio di prova e nessuna pagina della ricerca; i negozi dentro sono 2, Pane Quotidiano e SDG Agenzia. Restano a te quattro scelte. Prima, l'esenzione scaduta di round2-applica.mjs, che tiene rosso un controllo su ogni richiesta. Seconda, il nome del sito, per la #443 del sito (card #351). Terza, le card della privacy delle 671 attività, da decidere insieme: la #447 del sito aspetta loro. Quarta, la ad-mycity#1364. Resta da correggere la #444 del sito: rilegge il prodotto due volte a ogni visita.
 
