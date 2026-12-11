@@ -31,6 +31,57 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #345 — Scegli il nome della scheda Google di MyCity e dai l'indirizzo per la verifica · ⏳ accodata 2026-12-11 11:20 · @seo
+
+**In parole semplici.** La scheda Google di MyCity è il riquadro che compare su Google e su Maps quando qualcuno cerca MyCity. Il testo è pronto da incollare: categorie, descrizione di 555 caratteri su 750, servizi, zona, primo post. Mancano due cose che puoi dare solo tu: il nome e un indirizzo per la verifica.
+
+**Cosa cambia per te.** Con la scheda aperta, MyCity può comparire su Maps a Piacenza. Poi arrivano Bing, Apple e Pagine Gialle, con gli stessi dati.
+
+**Cosa devi fare tu.** Tre scelte. Il nome: il senior seo consiglia «MyCity», perché Google vieta la città nel nome se non fa parte del marchio; il registro dei fatti e il senior degli elenchi dicono «MyCity Piacenza». L'indirizzo per la verifica: Google lo chiede, ma resta nascosto. Quando aprirla: il senior consiglia dopo la prima consegna vera, perché Google sospende le schede di consegna che non lavorano.
+
+**Cosa non ho verificato.** I nomi italiani delle categorie Google sono scritti a memoria. Non so se Apple accetta un'attività senza sede aperta al pubblico. Il telefono aziendale non c'è nel codice del sito.
+
+Cosa cambia: MyCity ha la sua scheda su Google Maps, e gli elenchi online partono tutti con gli stessi dati.
+Se va bene: si apre la scheda, poi Bing Places si importa da Google con un clic, dopo la card 340.
+
+Dettagli: testo in `consegne/seo/2026-12-11-scheda-google-mycity-e-parole.md` (parte 1); dati per gli elenchi e ordine (Bing Places, Apple Business Connect, Pagine Gialle base) in `consegne/elenchi-online/2026-12-11-scheda-dati-mycity-per-elenchi.md`. Nome nel codice: `app/layout.tsx:140` «MyCity Piacenza», `:171` siteName «MyCity». Registro: `social.profili-mycity`. Chiude t-seo-gbp (la pubblicazione aspetta Nicola).
+
+---
+
+### 🟡 #344 — Correggi i link social in fondo al sito: oggi portano a profili che non sono di MyCity · ⏳ accodata 2026-12-11 11:20 · @elenchi-online
+
+**In parole semplici.** In fondo a ogni pagina del sito ci sono 6 link ai social, tutti col nome «mycitypiacenza». I profili veri di MyCity, aperti da te l'8/12, sono altri: Instagram mycity.pc, TikTok @mycity054, la pagina Facebook «mycity». Se il nome «mycitypiacenza» è libero, chiunque può prenderlo e ricevere i clic di chi arriva dal nostro sito.
+
+**Cosa cambia per te.** Chi clicca Instagram, TikTok o Facebook in fondo al sito arriva ai profili veri. X, LinkedIn e YouTube, che non abbiamo, spariscono. Anche Google legge quei link per capire quali profili sono di MyCity.
+
+**Cosa devi fare tu.** Dai l'indirizzo esatto della pagina Facebook «mycity» e dì se va bene nascondere i tre profili che non abbiamo. Poi una sessione fa la correzione in un ramo del sito, con la sua prova, e la unisci tu.
+
+**Cosa non ho verificato.** Non so di chi sono oggi i profili «mycitypiacenza». La ricerca web di questa sessione non li trova; non è Google.
+
+Cosa cambia: i link del sito portano ai profili veri di MyCity, e nessun estraneo riceve i suoi clic.
+Se va bene: lo stesso nome compare nel sito, nella scheda Google e negli elenchi.
+
+Dettagli: `components/Footer.tsx` righe 34-84 (href con «mycitypiacenza»); profili veri nel registro, `social.profili-mycity` (fonte: tre schermate di Nicola, 2026-12-08 00:23). Testo completo in `consegne/elenchi-online/2026-12-11-scheda-dati-mycity-per-elenchi.md`.
+
+---
+
+### 🔴 #343 — Chiedi al titolare di Pane Quotidiano il sì sui nomi nuovi dei suoi 5 prodotti e sulla sua scheda Google · ⏳ accodata 2026-12-11 11:20 · @qualita-schede
+
+**In parole semplici.** Le pagine dei 5 prodotti di Pane Quotidiano sono quelle che Google legge già oggi. Alcuni nomi non contengono la parola che la gente cerca. Esempio: il prodotto si chiama «Pudding alla vaniglia bio», ma la sua descrizione dice «Budino». I due kefir stanno in due categorie diverse. I testi nuovi sono pronti e usano solo quello che c'è già nei dati.
+
+**Cosa cambia per te.** Le pagine dei prodotti diventano più facili da trovare per chi cerca kefir, hummus, pesto o budino a Piacenza. Sono cose del negozio: senza il sì del titolare non si tocca niente.
+
+**Cosa devi fare tu.** Falle tutte nella stessa visita, insieme alla card 341 (la descrizione del negozio) e alla card 337 (allergeni e ingredienti). Chiedi al titolare il sì sui nomi e sulle descrizioni nuove. Chiedigli se il pesto è in vasetto o in carta: i dati dicono tutte e due. Chiedigli anche se vuole prendere in mano la sua scheda Google: il messaggio è pronto.
+
+**Cosa non ho verificato.** Due senior hanno proposto nomi un po' diversi per gli stessi prodotti. Consiglio la versione di qualita-schede: toglie anche due frasi sulla salute («benessere della flora intestinale», «ricca di probiotici»), che potrebbero essere vietate sulle etichette. Che lo siano è un'ipotesi: lo deve dire il senior dell'etichettatura. Le ricerche indicate per ogni prodotto sono ipotesi: i numeri veri arrivano solo da Search Console. Non so se Pane Quotidiano ha già una scheda Google rivendicata.
+
+Cosa cambia: i 5 prodotti di Pane Quotidiano su Google hanno nomi e descrizioni con le parole che la gente cerca, e le due card del titolare si chiudono in una visita.
+Se va bene: si incollano i testi; dopo 2-4 settimane Search Console dice per quali ricerche compaiono le schede.
+
+Dettagli: nomi e descrizioni in `consegne/copy/2026-12-11-schede-pane-quotidiano-per-google.md`; categorie, foto doppie e abbonamenti senza categoria in `consegne/qualita-schede/2026-12-11-schede-per-google.md`; messaggio per la scheda Google in `consegne/seo/2026-12-11-scheda-google-mycity-e-parole.md` (parte 4). Prodotti: 418b20af-…, faa5f3ac-…, 90386a8f-…, 034d599d-…, e6ba0473-… del negozio c0b240c0-2a86-4218-9d0f-5154f08ff929. Scrittura con `node cervello/marketplace.mjs` dopo il sì, backup della riga prima.
+
+---
+
 ### 🟡 #342 — Firma le correzioni piccole del codice che aiutano Google a leggere il sito · ⏳ accodata 2026-12-11 10:28 · @seo
 
 **In parole semplici.** Le correzioni sono pronte in un file, controllate ma non ancora provate coi test. Nella mappa del sito c'è ancora il negozio finto, perché il codice lo cerca con un numero che non è il suo. La mappa dà a Google anche la ricerca interna e i negozi senza prodotti. Le regole per i motori non chiudono tre pagine private, per esempio i preferiti.
