@@ -1,21 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 17:38",
+  "aggiornato": "2026-12-11 18:05",
   "scansioni": [
-    {
-      "quando": "2026-11-14 10:40",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "240ba3a809a7"
-      }
-    },
     {
       "quando": "2026-11-14 17:16",
       "casa": "macchina",
@@ -7531,6 +7517,21 @@
       "nota": "",
       "file": {
         "pannello/src/components/ufficio/Ufficio.tsx": "1c51ccb7b38c"
+      }
+    },
+    {
+      "quando": "2026-12-11 18:05",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/ufficio/page.tsx": "332e6385832f",
+        "pannello/src/components/ufficio/Ufficio.tsx": "cccb29580429"
       }
     }
   ]

@@ -67,6 +67,8 @@
     17:04, con le pagine giuste, e la colpa data all'ora. *Cura: quello che la pagina legge dal mondo (meteo, ora,
     servizi esterni) lo decide la prova, e c'è una prova che gira apposta col mondo cattivo; l'elemento si cerca per
     quello che è (`canvas[role="img"]`), mai come «il primo del suo tipo».*
+    *Il collaudo di una cura così:* il mondo cattivo si fa arrivare dalla strada vera (la rotta del Pannello e un finto
+    servizio esterno dietro), non intercettando la pagina: solo così si vede la prova vecchia cadere come cadeva davvero.
 
 ## C. Il numero mente
 
