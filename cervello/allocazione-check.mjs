@@ -157,6 +157,25 @@ const DESTINAZIONE = [
   ["consegne/security/", "business"],
   ["consegne/marketplace/", "business"],
   ["consegne/video/", "business"],
+  // 2026-12-11 12:55 — tredici reparti hanno consegnato per la prima volta nello stesso giorno: la SEO del
+  // sito che vende, i vecchi ordini di Pane Quotidiano (dispatch), la riservatezza della fila per gli
+  // agenti di vendita (dpo). Tutto lavoro sul sito e sui negozi, quindi business. Senza queste righe la
+  // zona cieca passava da 3 a 23 file contro il tetto di 13 (si mappa, il tetto non si alza).
+  // devops-sre, frontend e platform-infra qui sono il dominio, le pagine e la velocità del sito:
+  // il lavoro sul server della macchina resta in consegne/devops/, più sopra.
+  ["consegne/accessibility/", "business"],
+  ["consegne/attribuzione-marketing/", "business"],
+  ["consegne/copy/", "business"],
+  ["consegne/cro/", "business"],
+  ["consegne/devops-sre/", "business"],
+  ["consegne/dispatch/", "business"],
+  ["consegne/dpo/", "business"],
+  ["consegne/elenchi-online/", "business"],
+  ["consegne/frontend/", "business"],
+  ["consegne/guide-e-aiuto/", "business"],
+  ["consegne/platform-infra/", "business"],
+  ["consegne/pr-stampa/", "business"],
+  ["consegne/qualita-schede/", "business"],
   ["creativi/", "business"],
   // 4/12/2026 — le ricerche grezze sul business: i due studi di agosto che reggono CONTESTO_BUSINESS e
   // le note sugli enti di Piacenza della #1211. Sono materiale di partenza della strategia, non della macchina.

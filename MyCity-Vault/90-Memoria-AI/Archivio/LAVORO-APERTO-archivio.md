@@ -1,12 +1,26 @@
 ---
 tipo: archivio-lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-10 18:46
+aggiornato: 2026-12-11 12:48
 ---
 
 # 🗄️ Archivio — le voci chiuse del lavoro aperto
 
 > Qui finiscono le voci di `LAVORO-APERTO.md` segnate FATTO, così la pagina viva resta sotto i 200.000 caratteri che il cancello legge interi. Non si butta niente: si sposta.
+
+## Accorciate il 2026-12-11 12:48
+
+Durante l'unione delle richieste della mattina dell'11/12 la pagina viva avrebbe superato i 200.000 caratteri. Qui il testo intero delle quattro voci SEO, riunite in una sola nella pagina viva, e una voce chiusa.
+
+- **La SEO del marketplace: ogni pezzo ha un nome e un giorno (aperto 2026-12-11 10:28).** Nicola il 10/12 alle 23:47: «perché nessuno si è ancora occupato della seo del marketplace?». Dal 24/6 quattro piani, sul sito vero un pezzo solo. Ora: Search Console tocca a Nicola entro il 16/12 (card #340); il sì del titolare sulla descrizione di Pane Quotidiano entro il 19/12 (card #341); le correzioni piccole del codice sono una patch provata, che si applica in un ramo al «vai» di Nicola, da unire entro il 18/12 (card #342); il negozio di prova resta la card #282. Ancora senza data: la stima di frontend-dev per i prodotti preparati dal server (domanda da passare entro il 12/12), e il pulsante SEO del Pannello che scrive in AZIONI-PRONTE invece che nella coda (builder-automazioni, entro il 19/12, poi firma di Nicola). La lettura settimanale di Search Console parte solo con una chiave di sola lettura. Piano: `consegne/seo/2026-12-11-seo-chi-fa-cosa-e-quando.md`; patch: `consegne/seo/2026-12-11-correzioni-seo-piccole.patch`.
+
+- **La SEO del marketplace: dieci senior al lavoro (aperto 2026-12-11 11:05).** Nicola, Ufficio 11:05: «metti a lavoro tutti i senior che c'entrano». Fatto l'11/12 tra le 11:06 e le 11:25: le correzioni piccole del codice sono nella PR mycity#437 (card #342: la unisce Nicola dopo i controlli verdi di GitHub); il pulsante SEO e gli altri 13 pulsanti playbook del Pannello accodano in AZIONI-IN-ATTESA (prova rossa→verde, PR della macchina da firmare); il lettore di Search Console `cervello/sensore-search-console.mjs` aspetta la chiave di sola lettura (decisione di Nicola). Aperti: frontend-dev scrive i prodotti preparati dal server, prima la pagina di Pane Quotidiano, PRESO entro il 2026-12-19 (stima 13-18 ore in tutto); card #343 (titolare di Pane Quotidiano: nomi dei 5 prodotti e scheda Google, insieme a #341 e #337), #344 (link social del piè di pagina), #345 (nome e indirizzo della scheda Google di MyCity); patch pronte non ancora nel sito: `consegne/accessibility/2026-12-11-alt-e-titoli-per-google.patch`, `consegne/platform-infra/2026-12-11-pagine-piu-veloci-per-google.patch`; la frase falsa «Alimentari tipici piacentini» della categoria (`app/category/[slug]/layout.tsx:26`); i link da siti di Piacenza (`consegne/pr-stampa/2026-12-11-link-da-siti-di-piacenza.md`) da accodare solo dopo aver aperto le pagine, oggi bloccate dalla rete.
+
+- **La SEO del marketplace: motori di ricerca, non Maps (aperto 2026-12-11 11:55).** Nicola, Ufficio 11:55: per «Google» intendeva il motore di ricerca in generale, non la mappa (fatto `seo.ambito`). Fatto alle 12:10: giro della notizia chiuso con seo, elenchi-online e qualita-schede; note sulle card #340, #343, #344, #345. Aperti: il sì di Nicola sulla #345 ferma; il primo cruscotto con Google **e** Bing (seo, lunedì 2026-12-28, dopo la #340); l'avviso automatico a Bing (IndexNow), disegnato e non accodato, entro il 2027-01-15 dopo la #342 (tocca `vercel.json`: da Nicola). Piano: `consegne/seo/2026-12-11-seo-motori-di-ricerca-non-maps.md`.
+
+- **La SEO del marketplace: secondo giro, otto senior (aperto 2026-12-11 12:07).** Nicola, Ufficio 12:07. Fatto alle 12:20: otto consegne nuove (riepilogo `consegne/seo/2026-12-11-secondo-giro-otto-senior.md`) e la card #347. Aperto: ① Nicola controlla Vercel (`NEXT_PUBLIC_APP_URL` col www) e dice «vai» sulla #347; ② una sessione con `npm ci` funzionante mette nel ramo del sito la patch frontend coi testi di ai-copywriter, le tre etichette di seo, le patch del mattino corrette da qa, e fa girare le prove (rosse senza, verdi con); ③ le 7 risposte di guide-e-aiuto entrano dopo la #325; ④ la vista degli ordini dai motori si riapre quando Search Console mostra clic veri.
+
+**La mappa dei clienti per i venditori: FATTO, piena dal 2026-12-01 17:55 (aperto 2026-11-29 15:43).** Nicola alle 17:48: «fai il giro». Il giro a mano del flusso 16 è riuscito. Sul sito ci sono 616 attività, tutte con la posizione sulla mappa. Di queste, 88 hanno l'analisi e 527 sono la fila. Questa voce e altre due di questa sezione sono state accorciate stasera: il testo intero è nell'archivio, sotto «Accorciate il 2026-12-10 alle 18:46».
 
 ## Spostate il 2026-12-07 alle 13:45
 
