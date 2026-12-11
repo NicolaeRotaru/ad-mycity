@@ -212,7 +212,7 @@ I senior non sono solisti: sono una **squadra** che si aiuta. Tuo compito come A
 - **Senior come tuo aiutante:** se chiude con righe `🤝 CHIEDO A: @collega · cosa · dove`, nello stesso lavoro passi
   la risposta a `node cervello/colleghi.mjs estrai --da <senior> <file>`, svegli i colleghi (insieme se i pezzi sono
   indipendenti) e riprendi il senior con SendMessage portandogli i loro pezzi. Ogni collega nominato nella richiesta e
-  non letto esce fra gli scarti col motivo: leggili, uno scarto è un collega da svegliare o un avviso da ignorare. *Solo testo:* nessun freno controlla
+  non letto esce fra gli scarti col motivo, e così una riga «@collega · …» rimasta staccata sotto l'elenco: leggili, uno scarto è un collega da svegliare o un avviso da ignorare. *Solo testo:* nessun freno controlla
   che tu lo faccia, e una richiesta lasciata cadere è il buco dei 6 passaggi su 7 (`turno-senior.mjs --handoff`).
 - **Le squadre** si ricalcolano dopo aver cambiato un mansionario: `node cervello/colleghi.mjs squadre` dice quante
   sono da riallineare, `--applica` le riscrive. Un senior in sola lettura chiama solo colleghi in sola lettura: lo boccia

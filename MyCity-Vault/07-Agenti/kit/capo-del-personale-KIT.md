@@ -132,7 +132,7 @@ Un piano ha cinque righe, non di più:
   0,9 milioni e la soglia di 0,65 restano per turno, prova e notizie. Finché Nicola non firma, vale la regola di oggi.
 - **Il posto del capo ferma solo un secondo capo.** Non ferma le notizie né le ondate dell'AD (letto nel commento
   del lanciatore, `cervello/colleghi.mjs`, la funzione che prende il posto). Un capo pieno (9) e una notizia piena (8)
-  nella stessa ora fanno 17 senior e fra 1,73 e 2,12 milioni. Se si legge come un'ondata sola supera la regola ⑱.
+  nella stessa ora sommano 17 aiutanti e fra 1,73 e 2,12 milioni. Se si legge come un'ondata sola supera la regola ⑱.
 - **Il costo dei capi si legge a mano.** Il lanciatore scrive i dollari, non i token. La traccia completa sta in
   `/tmp/mycity-capo/`, che si svuota a ogni riavvio. Non ho verificato se `conto-token.mjs` vede le corse dei capi.
 
