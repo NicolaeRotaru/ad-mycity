@@ -5,7 +5,7 @@
     "R08",
     "R02"
   ],
-  "aggiornato": "2026-12-11 13:05",
+  "aggiornato": "2026-12-11 13:30",
   "finita": true,
   "voci": [
     {
@@ -292,28 +292,6 @@
     {
       "id": "R08-011",
       "chiave": "stati-ui|«vicino a te» prende 200 negozi qualsiasi prima di ordinarli per distanza, e ignora gli errori di recensioni e schede",
-      "verdetto": "rompe_altro",
-      "giudizio": "pieno",
-      "lenti": [
-        "chiude_tutta",
-        "nata_rotta"
-      ],
-      "rimessa": {
-        "uscita": 0,
-        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-b --base db1f9a04d0267c7f0a6539a96d6f3b526aaeeee4^ --file app/near/page.tsx --prove tests/unit/riparazione-r08-vicino-a-te-riquadro.test.ts --json"
-      },
-      "nota": "Rimessa uscita 0; la prova comune onda3-r19-001 (una frase in più nella lista, expect 8=8) da sola diventa rossa senza la correzione, quindi la prova comune va bene. Il riquadro è giusto: la longitudine scala con cos(lat), il raggio è il massimo del cursore (5 km), e il tetto di 1000 basta. Però rompe una cosa accanto: con la posizione data il filtro gte/lte su store_lat/store_lng esclude i negozi senza coordinate, quindi senzaPosizione (app/near/page.tsx:257) vale sempre 0 e l'avviso «N negozi non hanno ancora la posizione sulla mappa» non compare più. Le prove restano verdi perché il finto database non applica gte/lte. In più, senza posizione resta .limit(200) senza ordine (page.tsx:70-72), mentre la voce chiedeva anche un ordine per id stabile.",
-      "rimesse_in_piu": [
-        {
-          "etichetta": "R08-011-comune",
-          "uscita": 0,
-          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-b --base db1f9a04d0267c7f0a6539a96d6f3b526aaeeee4^ --file app/near/page.tsx --prove tests/unit/onda3-r19-001-le-frasi-pubbliche-tenute-ferme.test.tsx --json"
-        }
-      ]
-    },
-    {
-      "id": "R08-012",
-      "chiave": "stati-ui|se il negoziante continua a scrivere mentre il sito si salva, quello che ha aggiunto sparisce senza avviso",
       "verdetto": "parziale",
       "giudizio": "pieno",
       "lenti": [
@@ -322,9 +300,38 @@
       ],
       "rimessa": {
         "uscita": 0,
-        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-b --base 17aaedcccc1aa4bad8fa7182a03e4794d1cc3035^ --file components/seller/site/SiteEditor.tsx --prove tests/unit/riparazione-r08-sito-scrittura-durante-salvataggio.test.tsx --json"
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base db1f9a04d0267c7f0a6539a96d6f3b526aaeeee4^ --file app/near/page.tsx --prove tests/unit/riparazione-r08-vicino-a-te-riquadro.test.ts --json"
       },
-      "nota": "Rimessa dalla base del primo commit (17aaedc^) a 117d4f4: uscita 0. La bozza tenuta in ref regge su salvataggio fallito, salvataggio ripetuto e bozza nulla (SiteEditor.tsx:82-88, 141-155). Parziale perché il fix del registro chiede anche AbortSignal.timeout(20000) sulla richiesta («la richiesta di salvataggio non ha tempo massimo»), e la fetch di SiteEditor.tsx:128 non ha nessun signal."
+      "nota": "Ricollaudo alla testa 72052fb (rimessa sulla voce intera e sul solo giro 72052fb: uscita 0 tutte e due). Il rompe_altro del primo collaudo è chiuso: col .or i negozi senza coordinate arrivano ancora e l'avviso «N negozi non hanno ancora la posizione» torna giusto; il finto della prova ora applica gte/lte/or/is. La stringa .or è PostgREST valida (il qa l'ha generata offline con postgrest-js, anche con longitudini negative; and() annidato già in operational-alerts/route.ts:246). Parziale perché senza posizione resta .limit(200) senza .order (app/near/page.tsx:68 e 77): la voce dice «.limit(200) senza .order: oltre i 200 negozi il taglio è arbitrario» e il fix dà come strada anche «ordinare per id stabile»; già notato al primo collaudo, non toccato e non dichiarato. Con la posizione il tetto di 1000 resta senza ordine: oggi teorico. Un piccolo difetto del riquadro è nei difetti nuovi.",
+      "rimesse_in_piu": [
+        {
+          "etichetta": "R08-011-giro",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base 72052fb8d1f3390f7f6f1d404fc84fb1a7329ad9^ --file app/near/page.tsx --prove tests/unit/riparazione-r08-vicino-a-te-riquadro.test.ts --json"
+        }
+      ]
+    },
+    {
+      "id": "R08-012",
+      "chiave": "stati-ui|se il negoziante continua a scrivere mentre il sito si salva, quello che ha aggiunto sparisce senza avviso",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base 17aaedcccc1aa4bad8fa7182a03e4794d1cc3035^ --file components/seller/site/SiteEditor.tsx --prove tests/unit/riparazione-r08-sito-scrittura-durante-salvataggio.test.tsx --json"
+      },
+      "nota": "Ricollaudo alla testa 72052fb (rimessa sulla voce intera e sul solo giro fcf1fea: uscita 0 tutte e due). Al primo collaudo mancava il tempo massimo chiesto dal fix; ora c'è, 20 s (components/seller/site/SiteEditor.tsx:135-155), il timer si pulisce nel finally con successo ed errore, e dopo l'interruzione nessuna risposta scrive più lo stato. Il testo scritto durante l'attesa resta e l'editor resta «da salvare». Caso marginale non bloccante: se lo scadere cade mentre il corpo della risposta si sta leggendo, il .catch(()=>null) della riga 148 fa uscire «Errore di salvataggio» invece della frase sul tempo, mentre il server ha già salvato.",
+      "rimesse_in_piu": [
+        {
+          "etichetta": "R08-012-giro",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base fcf1fea138e36325af723f29199523c204582f52^ --file components/seller/site/SiteEditor.tsx --prove tests/unit/riparazione-r08-sito-scrittura-durante-salvataggio.test.tsx --json"
+        }
+      ]
     },
     {
       "id": "R08-015",
@@ -344,7 +351,7 @@
     {
       "id": "R08-005",
       "chiave": "frontend-ux|senza la chiave dell'ia, il fumetto delle foto dice «riprova con scatti più nitidi» e quello della chat «ops, qualcosa è andato storto»: il negoziante rifà le foto per niente",
-      "verdetto": "rompe_altro",
+      "verdetto": "regge",
       "giudizio": "pieno",
       "lenti": [
         "chiude_tutta",
@@ -352,9 +359,16 @@
       ],
       "rimessa": {
         "uscita": 0,
-        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-a --base 768efef6457dcea26a3f406f10b000cf2129479c^ --file components/SupportProductAssistant.tsx,components/seller/ProductChatAssistant.tsx --prove tests/unit/riparazione-r08-chat-ia-spenta.test.ts --json"
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base 768efef6457dcea26a3f406f10b000cf2129479c^ --file components/SupportProductAssistant.tsx,components/seller/ProductChatAssistant.tsx --prove tests/unit/riparazione-r08-chat-ia-spenta.test.ts --json"
       },
-      "nota": "Rimessa uscita 0. La voce è chiusa: senza la chiave, chat e foto dicono «non disponibile» in tutti e due i componenti, e il corpo del 503 (lib/api/responses.ts:76) si legge bene. Però la correzione copre anche il messaggio del server nel toast (SupportProductAssistant.tsx:298 e :396, ProductChatAssistant.tsx:163). Con il budget finito il server dice «Budget AI giornaliero esaurito. Riprova domani.» (lib/ai/run.ts:537): prima passava com'era, ora la sonda del qa mostra «riprova più tardi». Torna così il difetto chiuso il 6/9 in app/api/vision/extract-product/route.ts:325-330, cioè invitare a ritentare una cosa che fino a domani non può riuscire. Lo stesso vale per «Gli strumenti AI per i negozi non sono ancora attivi.»."
+      "nota": "Ricollaudo alla testa 72052fb (rimessa sulla voce intera e sul solo giro 0c23dca: uscita 0 tutte e due). Il rompe_altro del primo collaudo è chiuso: le tre rotte (catalog-chat, extract-product, product-chat) rispondono con ApiErrors.unavailable, il testo sta in error.message e apiErrorMessage lo legge; con il budget finito toast e fumetto mostrano «Budget AI giornaliero esaurito. Riprova domani.», senza testo compare la frase generica, in tutti e due i componenti, per chat e foto. mapAiError non passa mai l'errore grezzo del fornitore. Resta che qualunque 503 passa com'è: con il server configurato male «Auth non configurato» di withSellerAuth arriva nel fumetto. Il fumetto delle foto su 429, 502 e tempo scaduto resta il difetto nuovo già scritto al primo collaudo.",
+      "rimesse_in_piu": [
+        {
+          "etichetta": "R08-005-giro",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base 0c23dca8e9f328c4ba9ca26cc2800bc3bfdad130^ --file components/SupportProductAssistant.tsx,components/seller/ProductChatAssistant.tsx --prove tests/unit/riparazione-r08-chat-ia-spenta.test.ts --json"
+        }
+      ]
     },
     {
       "id": "R08-013",
@@ -367,9 +381,16 @@
       ],
       "rimessa": {
         "uscita": 0,
-        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-b --base 6a29537602bbdb0b102201576adc7c7aa40e6410^ --file components/SupportProductAssistant.tsx --prove tests/unit/riparazione-r08-chat-tempo-e-risposta.test.ts --json"
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base 6a29537602bbdb0b102201576adc7c7aa40e6410^ --file components/SupportProductAssistant.tsx --prove tests/unit/riparazione-r08-chat-tempo-e-risposta.test.ts --json"
       },
-      "nota": "Rimessa uscita 0. Il tempo massimo, la pagina HTML e il JSON rotto funzionano: le frasi sono chiare e il timer si pulisce nel finally (riga 201). Resta aperta la terza frase della voce: «se il componente si smonta, le risposte arrivano comunque e aggiornano lo stato». Allo smontaggio non c'è nessun abort. Sonda del qa: chat smontata a metà richiesta, e 100 s dopo compare il toast «Il server non risponde» su una chat già chiusa. Anche supabase.auth.getSession() resta fuori dal tempo massimo (righe 267, 372, 418)."
+      "nota": "Ricollaudo alla testa 72052fb (rimessa sulla voce intera e sul solo giro dbc297e: uscita 0 tutte e due). Le quattro chiamate passano da chiama() e si interrompono allo smontaggio; tempo massimo e pagina HTML vanno. Parziale per due motivi. ① supabase.auth.getSession() (components/SupportProductAssistant.tsx:294, 347, 401, 447) resta fuori da tempo massimo e interruzione: col gettone scaduto rinnova in rete senza limite, cioè proprio il «sta scrivendo senza fine» della voce. ② Sonda del qa: chat chiusa mentre getSession aspetta, e la richiesta a catalog-create parte dopo lo smontaggio; il suo controller entra nel Set già svuotato (riga 243) e nessuno lo interrompe, e la risposta mostra il toast «Bozza prodotto creata» (riga 488) su una chat chiusa. Lo smontaggio si guarda solo nei catch (324, 372, 424, 490), non nel ramo del successo; lo stesso per applica (365) e per toast.error('Sessione scaduta'). In più interrompere crea/applica alla chiusura non ferma il server, che crea la bozza lo stesso senza che il negoziante lo sappia.",
+      "rimesse_in_piu": [
+        {
+          "etichetta": "R08-013-giro",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base dbc297e3e9072cd73e538d15e747ff3ab7571d43^ --file components/SupportProductAssistant.tsx --prove tests/unit/riparazione-r08-chat-tempo-e-risposta.test.ts --json"
+        }
+      ]
     },
     {
       "id": "R08-014",
@@ -382,9 +403,16 @@
       ],
       "rimessa": {
         "uscita": 0,
-        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-c --base 9fcb48fa7142c1fd725311dfd108abf11499b879^ --file components/SupportProductAssistant.tsx --prove tests/unit/riparazione-r08-chat-doppio-tocco.test.ts --json"
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base 9fcb48fa7142c1fd725311dfd108abf11499b879^ --file components/SupportProductAssistant.tsx --prove tests/unit/riparazione-r08-chat-doppio-tocco.test.ts --json"
       },
-      "nota": "Rimessa sulla voce intera (da 9fcb48f^ a 33c5f16): uscita 0; esce 0 anche ciascun commit da solo. I quattro blocchi useRef tornano liberi nel finally anche dopo un errore, un 503, il tempo scaduto o un JSON rotto (sonde del qa): nessuna chat bloccata. Parziale perché il fix del registro chiede «in più, una chiave di idempotenza per catalog-create», e alla riga 425 non c'è. Con il tempo massimo di R08-013, chi riprova dopo «Il server non risponde» può far nascere una seconda bozza, se il server finisce dopo i 100 s."
+      "nota": "Ricollaudo alla testa 72052fb (rimessa sulla voce intera e sul solo giro 11319be: uscita 0 tutte e due). I blocchi con ref reggono il doppio tocco su invio, applica, foto e crea; la chiave resta la stessa per la stessa proposta dopo un errore e cambia per una proposta diversa e dopo un successo (riga 473). Il BodySchema della rotta (app/api/ai/catalog-create/route.ts:68) non è strict, quindi il campo in più è scartato senza 400, e la chiamata è sulla stessa origine. Parziale, come dichiara il riparatore: la rotta non legge né l'intestazione né il campo, quindi «tempo scaduto sul client, bozza creata sul server, nuovo tentativo» fa ancora un doppione (il resto è in serve_file_altrui). Limite del client: il ref ricorda solo l'ultima proposta, quindi riprovare la A dopo aver confermato la B dà alla A una chiave nuova.",
+      "rimesse_in_piu": [
+        {
+          "etichetta": "R08-014-giro",
+          "uscita": 0,
+          "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R08 --base 11319bed7b6cdc6f258a7beae9639d743c8a8e15^ --file components/SupportProductAssistant.tsx --prove tests/unit/riparazione-r08-chat-doppio-tocco.test.ts --json"
+        }
+      ]
     },
     {
       "id": "R02-005",
@@ -620,13 +648,6 @@
       "descrizione": "Con riportata null resta fasciaDellOrdine = fasciaScelta («Oggi · …») su un ordine creato anche il giorno dopo; chi legge l'ordine conta «Oggi» dalla data dell'ordine e legge il giorno sbagliato. Solo letto nel codice dal qa, non riprodotto (il finto non modella più negozi già nati): confidenza 60%, da verificare prima di ripararlo."
     },
     {
-      "titolo": "In «Vicino a te» l'avviso «N negozi non hanno ancora la posizione sulla mappa» non compare più",
-      "dimensione": "frontend-ux",
-      "severita": "minore",
-      "file": "app/near/page.tsx:63-79 · app/near/page.tsx:257",
-      "descrizione": "Nato con la correzione di R08-011: con la posizione data la lettura filtra con gte/lte su store_lat/store_lng, i negozi senza coordinate non arrivano più e senzaPosizione è sempre 0. Le prove restano verdi perché il finto database non applica gte/lte. Letto nel codice alla testa di R08 (35417c6)."
-    },
-    {
       "titolo": "Anche l'avviso del webhook dice «Carrello scaduto con ordini gia creati» quando nessun ordine è nato",
       "dimensione": "qa-flussi",
       "severita": "minore",
@@ -645,7 +666,7 @@
       "dimensione": "frontend-ux",
       "severita": "minore",
       "file": "components/SupportProductAssistant.tsx:404",
-      "descrizione": "Con 429, 502 in JSON, 503 in HTML e tempo scaduto il fumetto dice «Riprova con scatti più nitidi», mentre il toast dice «Troppe richieste», «Errore nel servizio AI» o «Il server non risponde». Il caso del tempo scaduto nasce con R08-013 (prima la chiamata restava appesa). Il 503 in HTML sfugge al controllo di R08-005, perché chiamaIlServer lancia prima. Visto con sonde del qa sul componente vero, fetch finta."
+      "descrizione": "Con 429, 502 in JSON, 503 in HTML e tempo scaduto il fumetto dice «Riprova con scatti più nitidi», mentre il toast dice «Troppe richieste», «Errore nel servizio AI» o «Il server non risponde». Il caso del tempo scaduto nasce con R08-013 (prima la chiamata restava appesa). Il 503 in HTML sfugge al controllo di R08-005, perché chiamaIlServer lancia prima. Visto con sonde del qa sul componente vero, fetch finta. Ricontrollato alla testa 72052fb (ora SupportProductAssistant.tsx:433): con un 429 il toast dice «Troppe richieste. Riprova tra 62s.», con un 502 «Errore nel servizio AI. Riprova.», e il fumetto dice ancora «Riprova con scatti più nitidi»; lo stesso con il tempo scaduto e la pagina HTML (sonda del qa)."
     },
     {
       "titolo": "Dopo un errore nel «crea da foto» le foto allegate spariscono e vanno ricaricate",
@@ -716,6 +737,27 @@
       "severita": "minore",
       "file": "lib/agenti/scheda.ts:292",
       "descrizione": "Il testo si spezza su [.;:!?], quindi «Ogni settimana: 4 post.» o «Business: 3 video a settimana» separano frequenza e numero e la promessa passa. C'era già alla base; un'IA scrive spesso così. Provato dal qa sulla funzione."
+    },
+    {
+      "titolo": "La chat prodotti del modulo si rompe su una pagina d'errore e non ha tempo massimo",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "components/seller/ProductChatAssistant.tsx:148",
+      "descrizione": "Qui c'è un await res.json() senza difesa e senza tempo massimo: lo stesso difetto che R08-013 ha riparato in SupportProductAssistant.tsx, rimasto in questo componente. Letto nel codice dal qa, non provato."
+    },
+    {
+      "titolo": "Lasciando l'editor del sito mentre salva, si viene riportati sull'editor",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "components/seller/site/SiteEditor.tsx:173",
+      "descrizione": "Le callback di useMutation partono anche a componente smontato: se il negoziante conferma l'uscita mentre il sito si salva, al ritorno della risposta router.push(pathname) lo riporta sull'editor. C'era già prima di questo giro. Letto nel codice dal qa, confidenza 70%."
+    },
+    {
+      "titolo": "In «Vicino a te» un negozio appena dentro i 5 km verso sud può restare fuori dall'elenco",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "app/near/page.tsx:222",
+      "descrizione": "Nato con la correzione di R08-011. Il riquadro parte dal punto arrotondato a 3 decimali e in longitudine è più stretto dello 0,11%: un negozio a 4,974 km a sud del telefono resta fuori dal riquadro, mentre col cursore al massimo (5 km) prima compariva. Riguarda una fascia di circa 25-40 m al confine. Calcolato dal qa sul codice."
     }
   ],
   "fuori_collaudo": {
