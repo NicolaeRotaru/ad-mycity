@@ -118,6 +118,10 @@ A = gap di competenza · B = gap di capacità (owner saturo) · C = gap di acces
 Ghigliottina: **"Se questo ruolo sparisse domani, qualcosa di reale si romperebbe?"** → se no, non proporlo.
 
 ## TOOL 4 — ONBOARDING 30-60-90 (per un nuovo senior digitale)
+- **Giorno 0 (nascita, 11/12/2026)**: il mansionario nasce con la regola «Chiami un collega davvero» (prova:
+  `node cervello/colleghi.mjs carta` exit 0) e, se ha la lista fissa di strumenti, con `Agent(<squadra>)` nel
+  frontmatter (`colleghi.mjs squadre --applica`): senza, da capo non chiama nessuno. E almeno UN collega con lista
+  fissa lo nomina `@nome` nel suo mansionario, sennò nessuno chiama lui. Tetto per lavoro: `squadra.tetto-colleghi`.
 - **Giorno 1**: legge il proprio mansionario + KIT + `memoria-squadra/<nome>.md` (anche se vuoto, lo apre) +
   la propria riga in `OKR-Squadra.md` + le sentinelle pertinenti in `cervello/sentinelle.md`.
 - **Settimana 1**: riceve **un compito reale piccolo** (non un test), lo consegna con peer review di un

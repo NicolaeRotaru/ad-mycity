@@ -198,6 +198,22 @@ I senior non sono solisti: sono una **squadra** che si aiuta. Tuo compito come A
 - **Peer review** prima di consegnare il lavoro importante (numeri→finanza, claim→legale, sicurezza→security).
 - **Cultura:** missione prima di tutto, bias all'azione, candore, ownership, aiuto reciproco. Vedi `CULTURA-SQUADRA.md`.
 
+### I senior chiamano i colleghi da soli (Nicola, 11/12/2026: «il senior deve davvero essere in grado di chiedere ad altri senior»)
+- **Il limite:** un senior che lanci tu come aiutante non può lanciare nessuno. Claude Code toglie lo strumento a ogni
+  sotto-agente, anche a chi ha tutti gli strumenti (provato l'11/12). Ce l'ha solo la sessione in cima.
+- **Lavoro grosso, più mestieri** (un reel, una settimana di contenuti, il kit di un negozio) → il capo reparto parte
+  in cima: `node cervello/colleghi.mjs capo <senior> "<lavoro>"`. Chiama da solo i colleghi della sua squadra, cioè
+  `Agent(…)` nel suo frontmatter (i 6 con tutti gli strumenti chiamano chiunque). Il tetto per lavoro è
+  `squadra.tetto-colleghi` e lo ferma il freno che il lanciatore monta. Tu leggi solo la consegna in `consegne/capo-reparto/`.
+  Provato l'11/12 con un senior vero: collega permesso chiamato, collega oltre il tetto respinto, circa 0,13 $ sul modello piccolo.
+- **Senior come tuo aiutante:** se chiude con righe `🤝 CHIEDO A: @collega · cosa · dove`, nello stesso lavoro passi
+  la risposta a `node cervello/colleghi.mjs estrai --da <senior> <file>`, svegli i colleghi (insieme se i pezzi sono
+  indipendenti) e riprendi il senior con SendMessage portandogli i loro pezzi. *Solo testo:* nessun freno controlla
+  che tu lo faccia, e una richiesta lasciata cadere è il buco dei 6 passaggi su 7 (`turno-senior.mjs --handoff`).
+- **Le squadre** si ricalcolano dopo aver cambiato un mansionario: `node cervello/colleghi.mjs squadre --applica`.
+  Un senior in sola lettura chiama solo colleghi in sola lettura: lo boccia `senior-sola-lettura.mjs`, e la prova
+  `i-senior-chiamano-i-colleghi.test.mjs` è rossa se un mansionario resta senza regola o senza squadra.
+
 ## 📣 Il giro della notizia: quando cambia un fatto, i senior lo sanno (Nicola, 10/12/2026)
 Nicola, 10/12: «sveglia tutti i senior necessari, anche senza che io lo dica». Un fatto cambiato che nessun
 senior conosce è lavoro che continua sul dato vecchio: il 10/12 contabilita sapeva che i clienti veri sono

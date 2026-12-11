@@ -15,7 +15,14 @@
 //   ① il campo `tools:` non c'è → la promessa non ha nessun attuatore;
 //   ② fra gli strumenti ce n'è uno che SCRIVE su un sistema esterno (classificato dal nome, non da
 //      una lista nera: `permessi-strumenti.mjs`, AR-273) → la promessa è contraddetta;
-//   ③ c'è `Task` → un senior che può lanciare un altro senior esce dai propri limiti dal giro dopo.
+//   ③ c'è `Task` o `Agent` senza squadra → un senior che può lanciare QUALSIASI senior esce dai propri
+//      limiti dal giro dopo. `Task` è il nome vecchio di `Agent` (Claude Code li accetta tutti e due): fino
+//      all'11/12/2026 qui si guardava solo `Task`, e `Agent` passava muto;
+//   ④ c'è `Agent(a, b)` — la squadra che il senior può chiamare quando parte in cima
+//      (`node cervello/colleghi.mjs capo`) — ma dentro c'è un collega che NON è dentro i limiti (niente
+//      campo `tools:`, uno strumento che scrive fuori, o `Agent` senza squadra). Chiamarlo sarebbe
+//      la stessa uscita del ③ fatta da un'altra porta. Nicola, 11/12/2026: «il senior deve davvero essere
+//      in grado di chiedere ad altri senior» — sì, ma solo a colleghi che restano nei suoi limiti.
 //
 // ── COSA NON FA, E VA DETTO ─────────────────────────────────────────────────
 // Il kit qui sotto tiene `Bash`, `Write` e `Edit`: i senior DEVONO poter consegnare in `consegne/`
@@ -33,6 +40,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { classificaStrumento, eStrumentoCollegato } from "./permessi-strumenti.mjs";
+import { leggiPerimetro } from "./perimetro.mjs";
 
 const QUI = fileURLToPath(new URL(".", import.meta.url));
 export const CARTELLA_AGENTI = process.env.AGENTI_DIR || join(QUI, "..", ".claude", "agents");
@@ -62,8 +70,16 @@ export const KIT_SOLA_LETTURA = [
   "mcp__github__actions_list",
 ];
 
-/** Gli strumenti che un senior non può avere, qualunque sia il suo mandato. */
-export const MAI = new Set(["Task"]);
+/** Gli strumenti che un senior non può avere, qualunque sia il suo mandato: lanciare un senior QUALSIASI.
+ *  `Task` è il nome vecchio di `Agent`: Claude Code li accetta tutti e due, quindi qui si vietano tutti e due. */
+export const MAI = new Set(["Task", "Agent"]);
+
+/** `Agent(a, b)` o `Task(a, b)`: lo strumento ristretto a una squadra. `null` se lo strumento non ha quella forma. */
+export function squadraDichiarata(t) {
+  const m = /^(?:Agent|Task)\s*\(([^()]*)\)$/.exec(String(t ?? "").trim());
+  if (!m) return null;
+  return m[1].split(",").map((s) => s.trim()).filter(Boolean);
+}
 
 /** Spezza un mansionario in frontmatter e corpo. `fm: null` = nessun frontmatter. */
 export function separaFrontmatter(testo) {
@@ -77,10 +93,65 @@ export function strumentiDichiarati(fm) {
   if (fm == null) return null;
   const m = /^tools:\s*(.*)$/m.exec(fm);
   if (!m) return null;
-  return m[1]
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
+  // Le virgole DENTRO le parentesi non separano: `Agent(a, b), Read` sono due strumenti, non tre.
+  const voci = [];
+  let prof = 0;
+  let pezzo = "";
+  for (const ch of m[1]) {
+    if (ch === "(") prof++;
+    if (ch === ")") prof = Math.max(0, prof - 1);
+    if (ch === "," && prof === 0) {
+      voci.push(pezzo);
+      pezzo = "";
+    } else pezzo += ch;
+  }
+  voci.push(pezzo);
+  return voci.map((s) => s.trim()).filter(Boolean);
+}
+
+/**
+ * Un collega è «dentro i limiti» se chiamarlo non allarga quello che può fare chi lo chiama: ha il campo
+ * `tools:`, nessuno strumento collegato che scrive fuori o che non si sa classificare, e nessun `Agent`
+ * senza squadra. Il suo `Agent(…)` non conta: un senior chiamato da un altro non può lanciare nessuno.
+ */
+export function dentroILimiti(testo) {
+  const tools = strumentiDichiarati(separaFrontmatter(testo).fm);
+  if (tools == null) return { ok: false, motivo: "non ha il campo tools: (ha tutti gli strumenti, anche quelli che scrivono fuori)" };
+  for (const t of tools) {
+    if (MAI.has(t)) return { ok: false, motivo: `ha «${t}» senza squadra` };
+    if (!eStrumentoCollegato(t)) continue;
+    const c = classificaStrumento(t);
+    if (c.tipo === "scrittura" || c.tipo === "sconosciuto") return { ok: false, motivo: `ha «${t}» (${c.motivo})` };
+  }
+  return { ok: true, motivo: "" };
+}
+
+/** Il nome con cui Claude Code chiama un senior: il `name:` del frontmatter, altrimenti il nome del file. */
+export function nomeDelSenior(file, testo) {
+  const m = /^name:\s*(\S+)\s*$/m.exec(separaFrontmatter(testo).fm || "");
+  return m ? m[1] : String(file).split("/").pop().replace(/\.md$/, "");
+}
+
+/**
+ * Il parco dei senior come lo vede Claude Code: ogni `.md` sotto la cartella, sottocartelle comprese
+ * (perimetro misurato con `perimetro.mjs`, non dedotto dai file di oggi). nome → { file, testo }.
+ * `null` se la cartella non si legge: «non ho potuto guardare» non è «non c'è nessuno».
+ */
+export function parcoSenior(dir = CARTELLA_AGENTI) {
+  const voci = leggiPerimetro(dir, { estensioni: [".md"] });
+  if (voci == null) return null;
+  const mappa = new Map();
+  for (const { file, testo } of voci) mappa.set(nomeDelSenior(file, testo), { file: join(dir, file), testo });
+  return mappa;
+}
+
+let _colleghiDalDisco = null;
+/** nome → testo di ogni mansionario. Letto una volta sola. */
+export function colleghiDalDisco(dir = CARTELLA_AGENTI) {
+  if (_colleghiDalDisco && _colleghiDalDisco.dir === dir) return _colleghiDalDisco.mappa;
+  const mappa = new Map([...(parcoSenior(dir) || new Map())].map(([n, v]) => [n, v.testo]));
+  _colleghiDalDisco = { dir, mappa };
+  return mappa;
 }
 
 /** Il mansionario promette di lavorare in sola lettura da qualche parte? */
@@ -89,10 +160,11 @@ export function prometteSolaLettura(testo) {
 }
 
 /**
- * Il verdetto su UN mansionario. Pura: riceve il testo, non apre niente.
+ * Il verdetto su UN mansionario. Pura quando riceve `colleghi` (nome → testo); senza, per controllare una
+ * squadra `Agent(…)` legge una volta la cartella vera dei mansionari.
  * @returns {{nome:string, promette:boolean, tools:string[]|null, ok:boolean, guai:string[]}}
  */
-export function verdettoAgente(nome, testo) {
+export function verdettoAgente(nome, testo, colleghi = null) {
   const { fm } = separaFrontmatter(testo);
   const tools = strumentiDichiarati(fm);
   const promette = prometteSolaLettura(testo);
@@ -104,7 +176,21 @@ export function verdettoAgente(nome, testo) {
   }
   for (const t of tools) {
     if (MAI.has(t)) {
-      guai.push(`ha «${t}»: può lanciare un altro senior, e da lì i suoi limiti non valgono più`);
+      guai.push(`ha «${t}» senza squadra: può lanciare qualsiasi senior, e da lì i suoi limiti non valgono più`);
+      continue;
+    }
+    const squadra = squadraDichiarata(t);
+    if (squadra) {
+      const io = String(nome).replace(/\.md$/, "");
+      const mappa = colleghi ?? colleghiDalDisco();
+      if (!squadra.length) guai.push(`ha «${t}»: la squadra è vuota, scrivi i colleghi o togli lo strumento`);
+      for (const c of squadra) {
+        if (c === io) { guai.push(`«${t}» chiama se stesso`); continue; }
+        const testoC = mappa.get(c);
+        if (testoC == null) { guai.push(`«${t}» nomina «${c}», che non è un senior (manca .claude/agents/${c}.md)`); continue; }
+        const d = dentroILimiti(testoC);
+        if (!d.ok) guai.push(`può chiamare «${c}», che ${d.motivo}: da lì i suoi limiti non valgono più`);
+      }
       continue;
     }
     if (!eStrumentoCollegato(t)) continue;
