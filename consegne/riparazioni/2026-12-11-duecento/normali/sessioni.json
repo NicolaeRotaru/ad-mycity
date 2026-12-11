@@ -1,5 +1,5 @@
 {
- "regista": "session_015BmpnWhEMyvKqnzMuUKM6y",
+ "regista": "session_015BmpnZcYfABA6mDDCMAE8c",
  "sha_regista": "35efb780351f850002b0f20ef32017cbad3fc15e",
  "sessioni": {
   "R01": {
@@ -87,9 +87,11 @@
    "onda": 1,
    "titolo": "N08",
    "partenza": "2026-12-11 10:12",
-   "punta": "c874d2e7824fe9f909e7a06d8a6b6b226b2e4c91",
-   "testa": "35417c6b8f0ab3b7e43d1116960c8b4ad5cd27b3",
-   "finita": true
+   "punta": "2ab7dc69b4aa5f02d142f495c7aed4b8173c7a70",
+   "testa": "72052fb8d1f3390f7f6f1d404fc84fb1a7329ad9",
+   "finita": true,
+   "giro_correzione": "chiuso 12:15, ricollaudo a K02 secondo",
+   "costo_referto_usd": 13.87
   },
   "R09": {
    "id": "session_015BmpnWduRzpqhsUjRxf1Vz",
@@ -106,7 +108,10 @@
    "ramo": "claude/gallant-babbage-b7k53y-duecento-m10",
    "onda": 1,
    "titolo": "N10",
-   "partenza": "2026-12-11 10:12"
+   "partenza": "2026-12-11 10:12",
+   "punta": "b0fe93aafb08a0c6781e799d4cc88573c355787c",
+   "testa": "665cd4bcf57ca2bbf0f751e191d052284b11d004",
+   "finita": true
   }
  },
  "collaudatori": {
@@ -173,8 +178,20 @@
     "R10"
    ],
    "titolo": "K04"
+  },
+  "K03 2.0": {
+   "id": "session_015BmpnZRtTQZ5hbs7PM4YsE",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-k03",
+   "partenza": "5d4f4c7ea3cd2eac441b25112354953dc64a4128",
+   "riparatori": [
+    "R03",
+    "R04"
+   ],
+   "titolo": "K03 2.0",
+   "nota": "aperto da K03 per il ricollaudo dei giri di R03 e R04, riparte da collaudi/K03.json"
   }
  },
  "regista_prima": "session_015BmpnWcFiA5P1NKPp9d4Ft",
- "regista_prima_costo_usd": 47.11
+ "regista_prima_costo_usd": 47.11,
+ "regista_secondo": "session_015BmpnWhEMyvKqnzMuUKM6y"
 }
