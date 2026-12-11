@@ -42,5 +42,5 @@ export async function pubblica(voce, ctx) {
     : await postJSON(`${base}/sendMessage`, { "Content-Type": "application/json" }, { chat_id: CHAT, text: testo });
 
   logRiga(true, "telegram", r.ok ? "inviato" : `errore ${r.status}`);
-  return esito("telegram", r.ok ? "inviato" : "errore", r.ok ? "" : `${r.status} ${r.text}`);
+  return esito("telegram", r.ok ? "inviato" : "errore", r.ok ? "" : `${r.status} ${r.text}`, r);
 }

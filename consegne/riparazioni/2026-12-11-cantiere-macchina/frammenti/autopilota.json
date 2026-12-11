@@ -1,0 +1,226 @@
+{
+  "corsia": "autopilota",
+  "file_toccati": [
+    "cervello/autopilot.mjs",
+    "cervello/publishers/_comune.mjs",
+    "cervello/publishers/index.mjs",
+    "cervello/publishers/email.mjs",
+    "cervello/publishers/facebook.mjs",
+    "cervello/publishers/gbp.mjs",
+    "cervello/publishers/instagram.mjs",
+    "cervello/publishers/telegram.mjs",
+    "cervello/glossario-kpi-check.mjs",
+    "cervello/test/autopilota-onesta-porte.test.mjs",
+    "cervello/test/autopilota-accoda-in-prova.test.mjs",
+    "cervello/test/autopilota-interruzione.test.mjs",
+    "cervello/test/kpi-fonte-del-dato.test.mjs"
+  ],
+  "difetti": [
+    {
+      "id": "AR-210",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/autopilota-onesta-porte.test.mjs",
+        "nota": "Esegue lo scheduler vero con porte finte: un numero inventato su un canale verde in LIVE non arriva alla mano e finisce in coda «da correggere» col motivo; ogni porta dei publisher ha le sue guardie misurate eseguendole, e una porta nuda non si usa."
+      },
+      "nota_fix": "Cosa era rotto: l'autopilota pubblicava senza passare dal controllo d'onestà, e nessuno teneva l'elenco delle porte verso il pubblico con le loro guardie. La scheda è esatta sul codice: nessun richiamo all'onestà in autopilot.mjs né nei publisher. Cosa ho cambiato. (a) Il freno è una funzione sola, decidiVoce in autopilot.mjs, e l'onestà viene PRIMA del colore: se il testo viola, la voce non va alla mano (nemmeno in prova) e si accoda come «Correggere» col motivo e il pezzo di testo che viola. La stessa guardia sta anche sulla porta: PUBLISHERS in publishers/index.mjs avvolge ogni mano, così chi importa le porte senza passare dall'autopilota viene fermato lo stesso. (b) In publishers/index.mjs c'è l'elenco delle guardie che ogni porta deve avere (colore minimo, destinatario, onestà) e portePriveDiGuardie le misura eseguendole su una sonda disonesta in prova a secco; l'autopilota non usa una porta a cui ne manca una, e il comando di stato le stampa. Cosa resta fuori: l'elenco copre le porte dei publisher, non tutte le porte della macchina. cervello/esegui-azione.mjs (l'esecutore delle azioni firmate) NON chiama il controllo d'onestà, e l'elenco di tutte le uscite vive in cervello/uscite-reali.json + uscite-check.mjs, che oggi non ha un campo «guardie»: serve quel file, territorio di altri. Per questo «parziale». Limite noto: il metro dei post è «contenuto» (ogni numero vuole la fonte), quindi un post con «sconto del 10%» o un link con cifre viene fermato e accodato: fail-closed, si vede in coda, non esce. Le sei voci del calendario vero passano il controllo. onesta-check.mjs non è stato toccato: giudica era già esportata e pura.",
+      "mutanti": [
+        {
+          "file": "cervello/autopilot.mjs",
+          "cerca": "  if (!o?.ok) return { azione: \"correggi\", effettivo, motivo: o?.motivo || \"il controllo d'onestà non ha dato un verdetto\" };",
+          "sostituisci": "",
+          "test": "cervello/test/autopilota-onesta-porte.test.mjs",
+          "nome": "il freno d'onestà dello scheduler viene tolto: il testo disonesto esce dalla porta dell'autopilota",
+          "perche_conta": "toglie il freno d'onestà dallo scheduler: un numero inventato su un canale verde arriva alla mano, e su un giallo diventa una card «Pubblicare» invece di «Correggere»"
+        },
+        {
+          "file": "cervello/publishers/index.mjs",
+          "cerca": "[k, conGuardiaOnesta(k, mano)]",
+          "sostituisci": "[k, mano]",
+          "test": "cervello/test/autopilota-onesta-porte.test.mjs",
+          "nome": "la guardia d'onestà sparisce dalla porta dei publisher",
+          "perche_conta": "toglie la guardia dalla PORTA: chi importa PUBLISHERS senza passare dall'autopilota pubblica un testo che il controllo boccia, e l'elenco delle porte deve vederla priva"
+        },
+        {
+          "file": "cervello/autopilot.mjs",
+          "cerca": "guardieMancanti: prive.get(k) || [],",
+          "sostituisci": "guardieMancanti: [],",
+          "test": "cervello/test/autopilota-onesta-porte.test.mjs",
+          "nome": "lo scheduler usa anche le porte prive di guardie",
+          "perche_conta": "lo scheduler smette di guardare l'elenco delle porte: una porta nuova senza guardia viene usata lo stesso"
+        }
+      ],
+      "non_vacuita": "Provate a mano tre mutazioni, tutte rosse: tolto il freno d'onestà dallo scheduler (4 prove fallite), tolta la guardia dalla porta in index.mjs (2 fallite), lo scheduler che ignora l'elenco delle porte (1 fallita). Rimesse a posto, la prova torna verde."
+    },
+    {
+      "id": "AR-386",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/autopilota-accoda-in-prova.test.mjs",
+        "nota": "Sul calendario vero, in prova a vuoto, le sei voci non verdi arrivano in coda e portano il segno «accodata»; al giro dopo la stessa card non si riscrive (anche in LIVE); il riepilogo dice «da accodare: nessuna» oppure «accodate ora: 0 su 1, coda non scrivibile: 1»."
+      },
+      "nota_fix": "Cosa era rotto: l'accodamento stava dentro il ramo LIVE, quindi in prova a vuoto (la condizione normale finché le chiavi non ci sono) le voci gialle e rosse andavano al publisher che stampava una riga, e il riepilogo diceva «accodate: 0». In LIVE invece la stessa card si riscriveva a ogni giro. La scheda è esatta. Cosa ho cambiato: l'accodamento non dipende più da LIVE (proporre è verde); la voce accodata riceve il campo «accodata» con l'impronta di quello che è stato proposto (canale, data, testo, oggetto, media, destinatario, motivo), e al giro dopo non si riscrive; se il testo cambia, l'impronta cambia e la proposta si rifà. Una card che non si riesce a scrivere non marca la voce, così si riprova. Il riepilogo distingue «da accodare: nessuna» da «accodate ora: X su Y», con già in coda, da correggere e coda non scrivibile. Le card ora portano anche le righe «Cosa cambia» e «Se va bene» che il Pannello legge. Nota per la regista: in prova a vuoto il calendario viene scritto (solo il segno «accodata»): è un file locale, e nessun processo ricorrente lancia autopilot.mjs.",
+      "mutanti": [
+        {
+          "file": "cervello/autopilot.mjs",
+          "cerca": "        if (d.azione === \"correggi\" || d.azione === \"firma\") {",
+          "sostituisci": "        if (live && (d.azione === \"correggi\" || d.azione === \"firma\")) {",
+          "test": "cervello/test/autopilota-accoda-in-prova.test.mjs",
+          "nome": "l'accodamento torna dentro il ramo LIVE: in prova a vuoto le proposte spariscono",
+          "perche_conta": "rimette l'accodamento dentro LIVE (la forma esatta di AR-386): in prova a vuoto le sei voci del calendario vero non arrivano più in coda"
+        },
+        {
+          "file": "cervello/autopilot.mjs",
+          "cerca": "          if (giaAccodata(voce, impronta)) {",
+          "sostituisci": "          if (false) {",
+          "test": "cervello/test/autopilota-accoda-in-prova.test.mjs",
+          "nome": "la voce accodata non porta più il segno: la card si riscrive a ogni giro",
+          "perche_conta": "toglie il segno «accodata»: la stessa card si riscrive a ogni giro e la coda si riempie di doppioni"
+        }
+      ],
+      "non_vacuita": "Rimesso l'accodamento dentro LIVE (la forma esatta del difetto): 3 prove rosse. Tolto il controllo del segno «accodata»: 1 rossa (la coda si riempie di doppioni). Rimesse a posto: verde."
+    },
+    {
+      "id": "AR-398",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/autopilota-interruzione.test.mjs",
+        "nota": "Un figlio vero viene ucciso (SIGKILL) durante il secondo invio: la prima voce risulta pubblicata sul disco col suo riferimento, il lock del morto si sostituisce, e il giro dopo manda solo la seconda e la terza; più l'errore della mano, la chiamata senza risposta, due giri insieme e il tempo massimo del fetch."
+      },
+      "nota_fix": "Cosa era rotto: lo stato «pubblicato» viveva in memoria fino alla fine del giro e si salvava solo in LIVE e solo alla fine; il fetch condiviso non aveva tempo massimo né gestione degli errori; nessun lock. La scheda è esatta. Cosa ho cambiato, clausola per clausola: (1) salvaCalendario rilegge il file fresco, aggiorna solo i campi dello scheduler sulle voci toccate, scrive su un file temporaneo e lo sostituisce con un rename; si chiama dopo OGNI invio riuscito, e se non riesce a salvare il giro si ferma invece di rischiare un doppio invio. (2) La chiamata al publisher è in try/catch: un'eccezione diventa un esito «errore» registrato nel log e sulla voce, e il giro va avanti. (3) postJSON in publishers/_comune.mjs ha un tempo massimo (15 secondi; AUTOPILOT_FETCH_TIMEOUT_MS serve solo alle prove) e non lancia più: un server muto o un errore di rete diventano un esito con «incerto: true». In più, una cosa che la scheda non chiedeva ma che serve allo scopo: una chiamata incerta può essere arrivata, quindi la voce va in stato «da-verificare» e NON si rimanda da sola; un rifiuto netto del canale (per esempio 400) resta «programmato» e si riprova. Lo stato «da-verificare» è nuovo: oggi lo leggono solo autopilot.mjs e glossario-kpi-check.mjs, che lo ignorano entrambi come non pubblicato. (4) Lock di file accanto al calendario, creato in modo esclusivo; un lock lasciato da un processo morto si riconosce dal pid e si sostituisce. Nessuna chiamata di rete nelle prove: porte finte e fetch sostituito nel figlio.",
+      "mutanti": [
+        {
+          "file": "cervello/autopilot.mjs",
+          "cerca": "          if (!salva(voce)) {",
+          "sostituisci": "          if (false) {",
+          "test": "cervello/test/autopilota-interruzione.test.mjs",
+          "nome": "il calendario non si salva più dopo ogni invio: un'interruzione fa ripubblicare",
+          "perche_conta": "toglie il salvataggio dopo ogni invio: il processo ucciso a metà lascia «programmato» una voce già uscita, e il giro dopo la rimanda"
+        },
+        {
+          "file": "cervello/autopilot.mjs",
+          "cerca": "          r = { canale: voce.canale, stato: \"errore\", dettaglio: `il publisher è andato in errore: ${e?.message || e}` };",
+          "sostituisci": "          throw e;",
+          "test": "cervello/test/autopilota-interruzione.test.mjs",
+          "nome": "un errore della mano uccide di nuovo il giro",
+          "perche_conta": "un'eccezione della mano torna a uccidere il giro invece di diventare un esito «errore»"
+        },
+        {
+          "file": "cervello/autopilot.mjs",
+          "cerca": "  if (!lock.ok) {",
+          "sostituisci": "  if (false) {",
+          "test": "cervello/test/autopilota-interruzione.test.mjs",
+          "nome": "il lock sparisce: due giri insieme pubblicano due volte",
+          "perche_conta": "toglie il lock: due giri insieme pubblicano due volte le stesse voci"
+        },
+        {
+          "file": "cervello/publishers/_comune.mjs",
+          "cerca": ", signal: AbortSignal.timeout(ms) });",
+          "sostituisci": " });",
+          "test": "cervello/test/autopilota-interruzione.test.mjs",
+          "nome": "il fetch condiviso perde il tempo massimo",
+          "perche_conta": "toglie il tempo massimo dal fetch condiviso: un server muto tiene lo scheduler appeso per sempre"
+        }
+      ],
+      "non_vacuita": "Provate a mano quattro mutazioni, tutte rosse: tolto il salvataggio dopo l'invio (il giro dopo rimanda v1), l'eccezione rilanciata, il lock disattivato (due giri pubblicano due volte), il tempo massimo tolto dal fetch (il figlio resta appeso fino al timeout della prova)."
+    },
+    {
+      "id": "AR-193",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/kpi-fonte-del-dato.test.mjs",
+        "nota": "Esegue la regola della fonte e il guardiano vero: un KPI nuovo o rinominato senza fonte è rosso, una fonte dichiarata si misura sulla rotta vera del Pannello («orders» sì, una tabella inventata no), il tetto del debito scende; e lo scheduler vero salva il riferimento del post e chiude il ritorno con un lettore finto."
+      },
+      "nota_fix": "Com'era: il guardiano dei KPI controllava che ogni KPI avesse una riga nel glossario, non che qualcosa lo alimentasse. La parte sul ritorno dei contenuti (voce pubblicata senza riferimento o senza letture) c'era già dal 29/11; mancava la fonte del dato. Cosa ho cambiato in glossario-kpi-check.mjs: ogni KPI del registro può portare «fonte: { tipo, dove }» (o un elenco); i tipi ammessi sono in TIPI_DI_FONTE; una fonte che non si legge è rossa; una fonte misurabile (tabella del marketplace o della memoria, PostHog) si confronta con quello che la vetrina del cruscotto legge davvero dal database finto, e se la vetrina non l'ha letta è rossa. Rosso secco o tetto? Ho misurato: 42 KPI su 42 sono senza fonte. Un rosso secco avrebbe tenuto il guardiano rosso a ogni giro per un debito che il codice non può pagare da solo, e un guardiano sempre rosso si spegne. Ho scelto il tetto che scende: i 42 sono un elenco fisso nel codice (KPI_SENZA_FONTE_EREDITATI); un KPI nuovo senza fonte è rosso subito (anche se nasce da una rinomina); un KPI dell'elenco che riceve la fonte o esce dal registro è rosso finché non lo si toglie dall'elenco. Il debito si stampa a ogni giro col suo numero. Parte (b): il post uscito ora porta il riferimento che il canale restituisce (Meta, Resend, Google, Telegram), lo scheduler lo salva, e a ogni giro chiama il lettore dei risultati quando la regola del guardiano dice che è ora (24 ore, 7 giorni), scrivendo la lettura in «risultati». Il punto d'aggancio dei lettori è lettorePer in publishers/index.mjs, vuoto. Cosa resta aperto: i lettori veri per canale chiedono le chiavi dei canali social (decisione e collegamento di Nicola); e la fonte dei 42 KPI va scritta in cervello/kpi-registro.json, che è fuori dal mio territorio (le formule nel glossario dicono già da dove arriva ognuno). Avviso: il guardiano oggi esce rosso per cinque campi nuovi della vetrina della cassa (burn_stimato e simili, da cervello/sensore-cassa.mjs, toccato da un'altra corsia): non c'entra con la fonte, e la mia prova è scritta per non dipenderne.",
+      "mutanti": [
+        {
+          "file": "cervello/glossario-kpi-check.mjs",
+          "cerca": "      else no(\"senza-fonte\", id,",
+          "sostituisci": "      else if (false) no(\"senza-fonte\", id,",
+          "test": "cervello/test/kpi-fonte-del-dato.test.mjs",
+          "nome": "un KPI nuovo senza fonte del dato passa",
+          "perche_conta": "un KPI nuovo senza fonte del dato torna a passare: il debito si allarga senza che nessuno lo veda"
+        },
+        {
+          "file": "cervello/glossario-kpi-check.mjs",
+          "cerca": "  const fonti = fontiDeiKpi({ registro, fontiLette: esposti.cruscotto?.ok ? [...FONTI_LETTE] : null });",
+          "sostituisci": "  const fonti = { problemi: [], debito: [], tetto: 0 };",
+          "test": "cervello/test/kpi-fonte-del-dato.test.mjs",
+          "nome": "la regola della fonte non gira più nel guardiano vero",
+          "perche_conta": "la riga di comando non esegue più la regola della fonte: il guardiano vero torna a controllare solo la presenza dei numeri"
+        },
+        {
+          "file": "cervello/glossario-kpi-check.mjs",
+          "cerca": "      FONTI_LETTE.add(`${u.origin === HOST_MEMORIA ? \"supabase-memoria\" : \"supabase-marketplace\"}:${tabella}`);",
+          "sostituisci": "",
+          "test": "cervello/test/kpi-fonte-del-dato.test.mjs",
+          "nome": "la vetrina non registra più le fonti lette",
+          "perche_conta": "la vetrina non registra più cosa legge: la fonte dichiarata non si misura più, e una tabella vera risulta «mai letta»"
+        },
+        {
+          "file": "cervello/glossario-kpi-check.mjs",
+          "cerca": "    if (leggibile && eredi.has(id)) {",
+          "sostituisci": "    if (false) {",
+          "test": "cervello/test/kpi-fonte-del-dato.test.mjs",
+          "nome": "il tetto dei KPI senza fonte smette di scendere",
+          "perche_conta": "il tetto non scende più: un KPI del debito che riceve la fonte resta nell'elenco, e potrà perderla di nuovo senza rosso"
+        },
+        {
+          "file": "cervello/autopilot.mjs",
+          "cerca": "          if (r.riferimento) voce.riferimento = String(r.riferimento);",
+          "sostituisci": "",
+          "test": "cervello/test/kpi-fonte-del-dato.test.mjs",
+          "nome": "il riferimento del post uscito non si salva più",
+          "perche_conta": "il post uscito non porta più il suo riferimento: il suo risultato non si potrà mai leggere"
+        }
+      ],
+      "non_vacuita": "Provate a mano cinque mutazioni, tutte rosse: il KPI nuovo senza fonte che passa, la regola non eseguita dalla riga di comando, la vetrina che non registra le fonti lette, il tetto che non scende, il riferimento del post non salvato."
+    }
+  ],
+  "mutanti_da_aggiornare": [
+    {
+      "difetto": "AR-072",
+      "cerca_vecchio": "    if (LIVE && effettivo !== \"🟢\") {",
+      "cerca_nuovo": "  if (effettivo !== \"🟢\") return { azione: \"firma\", effettivo, motivo: `colore ${effettivo}` };",
+      "sostituisci_nuovo": "  if (effettivo === \"🔴\") return { azione: \"firma\", effettivo, motivo: `colore ${effettivo}` };",
+      "test": "cervello/test/il-semaforo-che-lascia-passare.test.mjs",
+      "prova_a_mano": "rosso: 3 prove fallite (i gialli in LIVE non vengono più accodati). La difesa esiste ancora: il non-verde si ferma in decidiVoce, che ora vale anche fuori da LIVE."
+    },
+    {
+      "difetto": "AR-076",
+      "cerca_vecchio": "      const ok = accoda(voce);",
+      "cerca_nuovo": "          const ok = accoda(voce, { perche: d.azione, motivo: perche });",
+      "sostituisci_nuovo": "          const ok = true;",
+      "test": "cervello/test/il-semaforo-che-lascia-passare.test.mjs",
+      "prova_a_mano": "rosso: 2 prove fallite (nessuna card in coda). La difesa esiste ancora: la card porta il motivo, e ora anche quello dell'onestà."
+    }
+  ],
+  "nati": [
+    {
+      "titolo": "L'esecutore delle azioni firmate manda testi senza passare dal controllo d'onestà",
+      "gravita": "medio",
+      "dove": "cervello/esegui-azione.mjs",
+      "causa_radice": "È la stessa malattia di AR-210 su un'altra porta: la guardia d'onestà sta nel Pannello (mani.ts) e ora nei publisher, ma esegui-azione.mjs non la chiama; l'elenco di tutte le uscite (uscite-reali.json) non ha un campo per le guardie richieste, quindi nessun controllo può vedere la porta priva.",
+      "fix_proposto": "Dare a cervello/uscite-reali.json un campo «guardie» per ogni uscita che tocca il pubblico e far fallire cervello/uscite-check.mjs quando una porta ne è priva, misurando la guardia come fa portePriveDiGuardie (una sonda disonesta in prova a secco). In esegui-azione.mjs, chiamare esaminaTestoPubblico (publishers/index.mjs) o giudica (onesta-check.mjs) prima di ogni invio."
+    },
+    {
+      "titolo": "La card dell'autopilota promette che con la firma il contenuto parte, ma una voce non verde non parte mai",
+      "gravita": "minore",
+      "dove": "cervello/autopilot.mjs (scriviInCoda, riga «Come far partire») · decidiVoce",
+      "causa_radice": "Il percorso della firma (azioneId → consensoInvio) è agganciato solo alle voci verdi: una voce gialla o rossa, anche firmata in coda, al giro dopo viene solo riconosciuta «già in coda». La riga «Come far partire» della card dice il contrario. Esisteva già prima di questo lotto.",
+      "fix_proposto": "Decidere con Nicola come una firma in coda arriva allo scheduler: per esempio, una voce con azioneId di una card firmata passa da consensoInvio anche se non è verde; oppure la card dice in chiaro che la pubblicazione si fa a mano. Poi una prova che giri una voce gialla firmata dall'inizio alla fine."
+    },
+    {
+      "titolo": "Il metro d'onestà dei post pubblici è quello severo dei documenti: un prezzo o uno sconto nel post lo fa fermare",
+      "gravita": "minore",
+      "dove": "cervello/publishers/index.mjs (METRO_ONESTA) · cervello/onesta-check.mjs (regolePer)",
+      "causa_radice": "I profili del metro sono «contenuto», «lettera» e «audit»; un post social non ha un profilo suo, e «contenuto» vuole una fonte per ogni numero. È fail-closed (il post si ferma e si accoda), ma a lungo andare spinge a staccare la guardia, come già successo con AR-433.",
+      "fix_proposto": "Quando Nicola avrà visto le otto mail di prova di AR-791 (decisione del 28/8 ancora aperta), valutare il profilo «solo-claim» anche per i post, con le stesse prove del banco mail."
+    }
+  ],
+  "malattie": "La forma curata qui è «la registrazione di un atto irreversibile protetta meno dell'atto», più «una guardia su una porta sola». Si ripresenta ovunque un esecutore manda qualcosa fuori e scrive lo stato solo alla fine, oppure dove la guardia sta nel chiamante e non sulla porta. La cura che ha funzionato: il freno in una funzione sola esportata e chiamata prima di ogni mano; la guardia anche sulla porta; l'elenco delle porte misurato eseguendo le guardie su una sonda, non dichiarato; lo stato salvato subito dopo l'atto in modo atomico; la chiamata senza risposta trattata come «incerta» e non rimandata da sola. Candidato a malattia censita: «guardia-su-una-porta-sola»."
+}

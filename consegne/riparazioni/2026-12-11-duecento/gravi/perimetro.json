@@ -1,0 +1,685 @@
+{
+  "casa": "sito",
+  "profilo": "scelta",
+  "creato": "2026-12-11 10:06",
+  "registro": "MyCity-Vault/90-Memoria-AI/auto-coscienza/radiografia-marketplace.json",
+  "deposito": "NicolaeRotaru/mycity",
+  "base": "4234c206f52c35f69dc2019a417e34c5bde74b3a",
+  "filtri": {
+    "gravita": null,
+    "dimensioni": null,
+    "chiavi": 57,
+    "nati_dal": null,
+    "diff": null,
+    "anche_umani": false,
+    "anche_rimandati": false,
+    "anche_ritentate": false
+  },
+  "conti": {
+    "aperti": 781,
+    "nel_filtro": 57,
+    "lavorabili": 57,
+    "riservate": 0,
+    "domande": 0,
+    "rimandati": 0,
+    "umani": 0,
+    "gia_tentate": 0,
+    "sospese": 0,
+    "senza_percorso": 0
+  },
+  "lavorabili": [
+    {
+      "chiave": "microcopy|il tasto per contattare il negozio dalla scheda di un prodotto apre la chat del sito, non whatsapp o il telefono",
+      "titolo": "Il tasto per contattare il negozio dalla scheda di un prodotto apre la chat del sito, non WhatsApp o il telefono",
+      "gravita": "grave",
+      "dimensione": "microcopy",
+      "file": [
+        "components/ContactSellerButton.tsx",
+        "app/product/[id]/page.tsx"
+      ]
+    },
+    {
+      "chiave": "pagamenti-stripe|l'eco di stripe di un rimborso pieno cancella il segno «bonifico stornato», e se poi la banca respinge il rimborso il negozio non viene più pagato",
+      "titolo": "L'eco di Stripe di un rimborso pieno cancella il segno «bonifico stornato», e se poi la banca respinge il rimborso il negozio non viene più pagato",
+      "gravita": "grave",
+      "dimensione": "pagamenti-stripe",
+      "file": [
+        "lib/stripe/webhook/rimborsi.ts",
+        "lib/stripe/payout.ts",
+        "lib/stripe/rimborso-respinto.ts",
+        "lib/stripe/webhook/trasferimenti.ts"
+      ]
+    },
+    {
+      "chiave": "pagamenti-stripe|il negozio che scrive «1.234,50» nel rimborso immediato di un reso rimborsa 1,23 euro, non 1.234,50",
+      "titolo": "Il negozio che scrive «1.234,50» nel rimborso immediato di un reso rimborsa 1,23 euro, non 1.234,50",
+      "gravita": "grave",
+      "dimensione": "pagamenti-stripe",
+      "file": [
+        "components/seller/ReturnRequestCard.tsx"
+      ]
+    },
+    {
+      "chiave": "privacy-legale|chi ha scritto una recensione nascosta dallo staff legge solo «non si vede più»: niente motivo e niente modo di contestare",
+      "titolo": "Chi ha scritto una recensione nascosta dallo staff legge solo «non si vede più»: niente motivo e niente modo di contestare",
+      "gravita": "grave",
+      "dimensione": "privacy-legale",
+      "file": [
+        "app/api/admin/segnalazioni/accogli/route.ts",
+        "app/api/segnalazioni/esito/comunica.ts",
+        "app/admin/segnalazioni/page.tsx",
+        "lib/admin/segnalazioni-testi.ts",
+        "app/terms/page.tsx"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|se il negoziante chiede alla chat di spostare il pane in una sottocategoria scritta in modo appena diverso, il prodotto finisce sulla sola radice «alimentari», esce da «panificio» e torna rimborsabile per ripensamento, mentre la scheda prometteva «alimentari / pane»",
+      "titolo": "Se il negoziante chiede alla chat di spostare il pane in una sottocategoria scritta in modo appena diverso, il prodotto finisce sulla sola radice «Alimentari», esce da «Panificio» e torna rimborsabile per ripensamento, mentre la scheda prometteva «Alimentari / Pane»",
+      "gravita": "grave",
+      "dimensione": "qa-flussi",
+      "file": [
+        "lib/products/aiPatch.ts",
+        "lib/products/prontoPerLaVendita.ts",
+        "app/api/ai/catalog-chat/route.ts",
+        "lib/ai/catalogBatch.ts",
+        "app/api/ai/catalog-apply/route.ts",
+        "lib/products/salvataggio-tracciato.ts",
+        "lib/ordini/recesso-per-categoria.ts"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|chi sceglie il ritiro in negozio e lascia vuota la via non riesce a ordinare: la cassa lo lascia premere, il server risponde «dati ordine non validi»",
+      "titolo": "Chi sceglie il ritiro in negozio e lascia vuota la via non riesce a ordinare: la cassa lo lascia premere, il server risponde «Dati ordine non validi»",
+      "gravita": "grave",
+      "dimensione": "qa-flussi",
+      "file": [
+        "app/checkout/page.tsx",
+        "app/api/orders/cod/route.ts",
+        "components/checkout/ShippingAddressForm.tsx",
+        "lib/ritiro-in-negozio.ts"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|il divieto che impedisce a un negozio di regalarsi dal browser l'abbonamento in contanti lo controlla solo uno script che la ci non lancia mai",
+      "titolo": "Il divieto che impedisce a un negozio di regalarsi dal browser l'abbonamento in contanti lo controlla solo uno script che la CI non lancia mai",
+      "gravita": "grave",
+      "dimensione": "qa-flussi",
+      "file": [
+        "tests/sql/harness/999-l-abbonamento-in-contanti.sh",
+        ".github/workflows/ci.yml",
+        "migrations/706_gli_abbonamenti_dei_servizi.sql"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|la prova che dice che un negozio non legge i venduti di un altro non può mai diventare rossa: il negozio rivale non ha nessuna vendita",
+      "titolo": "La prova che dice che un negozio non legge i venduti di un altro non può mai diventare rossa: il negozio rivale non ha nessuna vendita",
+      "gravita": "grave",
+      "dimensione": "qa-flussi",
+      "file": [
+        "tests/sql/rls/22-i-conti-del-venditore-non-si-fermano-a-mille.test.sql",
+        "migrations/215_minori_s04_database.sql"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|si può nascondere il riquadro d'acquisto sul computer e tutte le 54 prove della scheda prodotto restano verdi",
+      "titolo": "Si può nascondere il riquadro d'acquisto sul computer e tutte le 54 prove della scheda prodotto restano verdi",
+      "gravita": "grave",
+      "dimensione": "qa-flussi",
+      "file": [
+        "tests/unit/da-ogni-larghezza-si-riesce-a-comprare.test.ts",
+        "app/product/[id]/page.tsx",
+        "components/StickyAddToCart.tsx",
+        "tests/unit/i-bersagli-del-percorso-d-acquisto-si-toccano.test.ts",
+        "components/checkout/CouponInput.tsx"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|una contestazione in banca su un carrello di due negozi può fermare solo il primo ordine, e nessuna prova se ne accorge",
+      "titolo": "Una contestazione in banca su un carrello di due negozi può fermare solo il primo ordine, e nessuna prova se ne accorge",
+      "gravita": "grave",
+      "dimensione": "qa-flussi",
+      "file": [
+        "lib/stripe/webhook/dispute.ts",
+        "tests/unit/se-il-database-sbaglia-stripe-riprova.test.ts",
+        "tests/unit/un-avviso-ripetuto-non-rifa-il-lavoro.test.ts",
+        "app/api/cron/release-payouts/route.ts"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|il pannello dei bonifici del lunedì può mostrare una cifra sbagliata sui ritiri pagati col credito, e le sedici prove del pannello restano verdi",
+      "titolo": "Il pannello dei bonifici del lunedì può mostrare una cifra sbagliata sui ritiri pagati col credito, e le sedici prove del pannello restano verdi",
+      "gravita": "grave",
+      "dimensione": "qa-flussi",
+      "file": [
+        "app/admin/payouts/page.tsx",
+        "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "tests/unit/riparazione-r22-commissione-ritiri.test.tsx"
+      ]
+    },
+    {
+      "chiave": "ai-endpoints|il filtro che toglie dalla scheda le promesse oltre l'abbonamento è spento sul premium e non capisce «a settimana»",
+      "titolo": "Il filtro che toglie dalla scheda le promesse oltre l'abbonamento è spento sul Premium e non capisce «a settimana»",
+      "gravita": "grave",
+      "dimensione": "ai-endpoints",
+      "file": [
+        "lib/agenti/scheda.ts",
+        "lib/agenzia/ordine-sdg.ts",
+        "lib/agenti/attivita.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|se nicola archivia un negozio che ha ordini pagati ancora aperti, il sito risponde «fatto» e nessuno prepara più quegli ordini: il negozio non può più entrare per accettarli o prepararli",
+      "titolo": "Se Nicola archivia un negozio che ha ordini pagati ancora aperti, il sito risponde «fatto» e nessuno prepara più quegli ordini: il negozio non può più entrare per accettarli o prepararli",
+      "gravita": "grave",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/admin/users/[id]/archivia/route.ts",
+        "lib/account/archiviazione.ts",
+        "app/api/admin/users/[id]/delete/route.ts",
+        "migrations/572_la_cancellazione_aspetta_gli_ordini_aperti_del_negozio.sql",
+        "app/api/cron/operational-alerts/route.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|un ordine pagato con la carta, annullato e mai rimborsato, non fa suonare nessun allarme: il sorvegliante risponde «nessuna anomalia» mentre il cliente ha pagato per niente",
+      "titolo": "Un ordine pagato con la carta, annullato e mai rimborsato, non fa suonare nessun allarme: il sorvegliante risponde «nessuna anomalia» mentre il cliente ha pagato per niente",
+      "gravita": "grave",
+      "dimensione": "api-backend",
+      "file": [
+        "app/api/cron/operational-alerts/route.ts",
+        "app/api/cron/expire-stale-orders/route.ts",
+        "lib/stripe/webhook/comune.ts",
+        "lib/stripe/payout.ts"
+      ]
+    },
+    {
+      "chiave": "api-backend|una pagina o una rotta che va in errore non entra nel conto degli errori: con sentry spento l'allarme degli errori del sito non suona, e la pagina di salute dice che li conta",
+      "titolo": "Una pagina o una rotta che va in errore non entra nel conto degli errori: con Sentry spento l'allarme degli errori del sito non suona, e la pagina di salute dice che li conta",
+      "gravita": "grave",
+      "dimensione": "api-backend",
+      "file": [
+        "instrumentation.ts",
+        "lib/logger.ts",
+        "app/api/health/route.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|il titolare conferma dal link un prezzo, ma l'ordine a sdg e la pagina dell'agente gli fanno ritirare quello vecchio",
+      "titolo": "Il titolare conferma dal link un prezzo, ma l'ordine a SDG e la pagina dell'agente gli fanno ritirare quello vecchio",
+      "gravita": "grave",
+      "dimensione": "architettura",
+      "file": [
+        "lib/agenzia/abbonamento-contanti.ts",
+        "lib/agenzia/ordine-sdg.ts",
+        "app/preventivo/[codice]/page.tsx",
+        "lib/agenti/passi-di-sdg.ts",
+        "lib/agenzia/preventivo-col-codice.ts",
+        "tests/unit/agenzia/l-ordine-di-servizio-arriva-a-sdg.test.ts"
+      ]
+    },
+    {
+      "chiave": "flussi-conversione|il negozio che si iscrive da solo dal sito ed è approvato resta nascosto ai clienti finché non paga un abbonamento, contro la regola che mycity è gratis, e il cruscotto lo chiama «negozio attivo»",
+      "titolo": "Il negozio che si iscrive da solo dal sito ed è approvato resta nascosto ai clienti finché non paga un abbonamento, contro la regola che MyCity è gratis, e il cruscotto lo chiama «Negozio attivo»",
+      "gravita": "grave",
+      "dimensione": "flussi-conversione",
+      "file": [
+        "migrations/709_i_negozi_nuovi_entrano_in_modalita_demo.sql",
+        "lib/agenzia/solo-mycity.ts",
+        "migrations/999zi_l_attivita_si_archivia_e_non_si_cancella.sql",
+        "lib/agenzia/riquadro-abbonamento.ts",
+        "app/seller/dashboard/page.tsx"
+      ]
+    },
+    {
+      "chiave": "flussi-conversione|nella pagina dove il negozio sceglie l'abbonamento da 100, 200 o 300 euro non c'è scritto che resta il 10% sul venduto, anzi sembra tutto compreso",
+      "titolo": "Nella pagina dove il negozio sceglie l'abbonamento da 100, 200 o 300 euro non c'è scritto che resta il 10% sul venduto, anzi sembra tutto compreso",
+      "gravita": "grave",
+      "dimensione": "flussi-conversione",
+      "file": [
+        "app/seller/abbonamento/page.tsx",
+        "lib/agenzia/preventivo.ts"
+      ]
+    },
+    {
+      "chiave": "flussi-conversione|l'ospite che sceglie il ritiro in negozio e passa dall'accesso torna in cassa col ritiro tolto e 3 euro di consegna in più",
+      "titolo": "L'ospite che sceglie il ritiro in negozio e passa dall'accesso torna in cassa col ritiro tolto e 3 euro di consegna in più",
+      "gravita": "grave",
+      "dimensione": "flussi-conversione",
+      "file": [
+        "lib/bozza-checkout.ts",
+        "app/checkout/page.tsx"
+      ]
+    },
+    {
+      "chiave": "flussi-conversione|il pulsante «categoria» del banner porta i clienti del negozio fra i prodotti di tutti gli altri negozi",
+      "titolo": "Il pulsante «Categoria» del banner porta i clienti del negozio fra i prodotti di tutti gli altri negozi",
+      "gravita": "grave",
+      "dimensione": "flussi-conversione",
+      "file": [
+        "components/seller/site/BannerFields.tsx",
+        "lib/store-site.ts",
+        "components/store-sections/BannerSection.tsx"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|sulla scheda prodotto compare il bollino dop, doc o igp appena la sigla è scritta da qualche parte nel testo: anche se parla del vino da abbinare, o se dice «non dop»",
+      "titolo": "Sulla scheda prodotto compare il bollino DOP, DOC o IGP appena la sigla è scritta da qualche parte nel testo: anche se parla del vino da abbinare, o se dice «non DOP»",
+      "gravita": "grave",
+      "dimensione": "frontend-ux",
+      "file": [
+        "lib/products/qualityMarks.ts",
+        "app/product/[id]/page.tsx",
+        "lib/queries/catalogo.ts"
+      ]
+    },
+    {
+      "chiave": "layout-responsive|sul telefono, quando apri la chat con un negozio, il campo per scrivere e il tasto invia restano sotto il bordo dello schermo",
+      "titolo": "Sul telefono, quando apri la chat con un negozio, il campo per scrivere e il tasto Invia restano sotto il bordo dello schermo",
+      "gravita": "grave",
+      "dimensione": "layout-responsive",
+      "file": [
+        "app/messages/[id]/page.tsx",
+        "app/messages/layout.tsx",
+        "components/MobileTabBar.tsx"
+      ]
+    },
+    {
+      "chiave": "microcopy|su sette pagine, termini compresi, diciamo ai negozi «nessun canone finché non incassi», come se un canone arrivasse dopo il primo incasso, ma dal 2 dicembre stare su mycity è gratis",
+      "titolo": "Su sette pagine, Termini compresi, diciamo ai negozi «nessun canone finché non incassi», come se un canone arrivasse dopo il primo incasso, ma dal 2 dicembre stare su MyCity è gratis",
+      "gravita": "grave",
+      "dimensione": "microcopy",
+      "file": [
+        "app/seller/earnings/commissione.ts",
+        "app/come-funziona/page.tsx",
+        "app/terms/page.tsx",
+        "app/sell/layout.tsx",
+        "components/SellerApplicationForm.tsx"
+      ]
+    },
+    {
+      "chiave": "microcopy|chi sceglie il ritiro in negozio legge sul pulsante finale «paga alla consegna» e «paghi al fattorino quando arriva»",
+      "titolo": "Chi sceglie il ritiro in negozio legge sul pulsante finale «paga alla consegna» e «paghi al fattorino quando arriva»",
+      "gravita": "grave",
+      "dimensione": "microcopy",
+      "file": [
+        "components/checkout/OrderSummary.tsx",
+        "app/checkout/page.tsx"
+      ]
+    },
+    {
+      "chiave": "microcopy|il profilo dice al negozio in modalità demo che i suoi prodotti sono visibili, mentre la dashboard gli dice di no",
+      "titolo": "Il profilo dice al negozio in modalità demo che i suoi prodotti sono visibili, mentre la dashboard gli dice di no",
+      "gravita": "grave",
+      "dimensione": "microcopy",
+      "file": [
+        "app/seller/profile/page.tsx",
+        "app/seller/dashboard/page.tsx",
+        "components/seller/RiquadroAbbonamento.tsx",
+        "lib/agenzia/riquadro-abbonamento.ts"
+      ]
+    },
+    {
+      "chiave": "microcopy|prima del sì il sito promette «niente va online senza il tuo sì», ma il sito va online da solo appena è pronto",
+      "titolo": "Prima del sì il sito promette «niente va online senza il tuo sì», ma il sito va online da solo appena è pronto",
+      "gravita": "grave",
+      "dimensione": "microcopy",
+      "file": [
+        "components/seller/lavoro-consegnato/SitoPronto.tsx",
+        "components/seller/AnteprimaServizio.tsx",
+        "components/seller/lavoro-consegnato/LavoroDellOrdine.tsx"
+      ]
+    },
+    {
+      "chiave": "microcopy|il preventivo degli abbonamenti non dice mai che il 10% sul venduto resta: lo dice solo per chi sceglie «solo mycity»",
+      "titolo": "Il preventivo degli abbonamenti non dice mai che il 10% sul venduto resta: lo dice solo per chi sceglie «Solo MyCity»",
+      "gravita": "grave",
+      "dimensione": "microcopy",
+      "file": [
+        "components/seller/AbbonamentiInBreve.tsx",
+        "lib/agenzia/preventivo.ts",
+        "app/seller/abbonamento/page.tsx",
+        "app/preventivo/[codice]/ConfermaAbbonamento.tsx"
+      ]
+    },
+    {
+      "chiave": "microcopy|la bozza del sito mostra un indirizzo «.it» col nome del negozio e promette di comprarlo, ma il sito consegnato sta su un indirizzo di mycity o di vercel",
+      "titolo": "La bozza del sito mostra un indirizzo «.it» col nome del negozio e promette di comprarlo, ma il sito consegnato sta su un indirizzo di MyCity o di Vercel",
+      "gravita": "grave",
+      "dimensione": "microcopy",
+      "file": [
+        "components/seller/AnteprimaServizio.tsx",
+        "lib/agenzia/contenuti-servizi.ts",
+        "lib/agenzia/sito-finito/indirizzo.ts",
+        "lib/agenzia/sito-finito/dominio.ts"
+      ]
+    },
+    {
+      "chiave": "pagamenti-stripe|accendendo le sponsorizzate si accende anche l'abbonamento della vetrina da 50 euro al mese, che il negozio paga in più sopra al base già pagato in contanti",
+      "titolo": "Accendendo le sponsorizzate si accende anche l'abbonamento della vetrina da 50 euro al mese, che il negozio paga in più sopra al Base già pagato in contanti",
+      "gravita": "grave",
+      "dimensione": "pagamenti-stripe",
+      "file": [
+        "lib/funzioni-al-lancio.ts",
+        "app/api/seller/subscription/checkout/route.ts",
+        "app/seller/earnings/commissione.ts",
+        "app/api/sponsored/checkout/route.ts",
+        "app/seller/promote/page.tsx",
+        "components/seller/SubscriptionBanner.tsx"
+      ]
+    },
+    {
+      "chiave": "pagamenti-stripe|in un carrello di due negozi, se uno è già stato rimborsato e il cliente contesta in banca il resto, all'altro negozio si riprende meno della metà del dovuto, e se la contestazione si perde nessuno lo sa",
+      "titolo": "In un carrello di due negozi, se uno è già stato rimborsato e il cliente contesta in banca il resto, all'altro negozio si riprende meno della metà del dovuto, e se la contestazione si perde nessuno lo sa",
+      "gravita": "grave",
+      "dimensione": "pagamenti-stripe",
+      "file": [
+        "lib/stripe/webhook/dispute.ts",
+        "lib/stripe/webhook/quanto-restituire.ts"
+      ]
+    },
+    {
+      "chiave": "pagamenti-stripe|se dopo un rimborso parziale non si riesce a scrivere la quota del negozio, il negozio viene pagato per intero e nessuno lo sa; sui contanti l'avviso a nicola dice pure che la quota è già tolta",
+      "titolo": "Se dopo un rimborso parziale non si riesce a scrivere la quota del negozio, il negozio viene pagato per intero e nessuno lo sa; sui contanti l'avviso a Nicola dice pure che la quota è già tolta",
+      "gravita": "grave",
+      "dimensione": "pagamenti-stripe",
+      "file": [
+        "lib/stripe/payout.ts"
+      ]
+    },
+    {
+      "chiave": "pagamenti-stripe|storno parziale di un bonifico al negozio: se il sito lo prende per totale nessuna prova se ne accorge, e il resto non si riprende più",
+      "titolo": "Storno parziale di un bonifico al negozio: se il sito lo prende per totale nessuna prova se ne accorge, e il resto non si riprende più",
+      "gravita": "grave",
+      "dimensione": "pagamenti-stripe",
+      "file": [
+        "lib/stripe/webhook/trasferimenti.ts",
+        "lib/stripe/payout.ts",
+        "tests/unit/se-il-database-sbaglia-stripe-riprova.test.ts"
+      ]
+    },
+    {
+      "chiave": "privacy-legale|la scheda di un prodotto che nomina soltanto un ingrediente dop o un vino doc prende il bollino «dop» o «doc»: il cliente crede di comprare un prodotto a denominazione protetta, e il negozio rischia una sanzione per un marchio che non ha mai dichiarato",
+      "titolo": "La scheda di un prodotto che nomina soltanto un ingrediente DOP o un vino DOC prende il bollino «DOP» o «DOC»: il cliente crede di comprare un prodotto a denominazione protetta, e il negozio rischia una sanzione per un marchio che non ha mai dichiarato",
+      "gravita": "grave",
+      "dimensione": "privacy-legale",
+      "file": [
+        "lib/products/qualityMarks.ts",
+        "app/product/[id]/page.tsx"
+      ]
+    },
+    {
+      "chiave": "privacy-legale|la pulizia notturna cancella le foto della consegna e dei contanti dopo 90 giorni anche se c'è un reclamo ancora aperto, mentre l'informativa promette di tenerle fino alla chiusura della contestazione",
+      "titolo": "La pulizia notturna cancella le foto della consegna e dei contanti dopo 90 giorni anche se c'è un reclamo ancora aperto, mentre l'informativa promette di tenerle fino alla chiusura della contestazione",
+      "gravita": "grave",
+      "dimensione": "privacy-legale",
+      "file": [
+        "lib/privacy/potature-ritenzione.ts",
+        "migrations/999zd_il_turno_della_cancellazione_e_la_quarta_prova.sql",
+        "app/privacy/page.tsx",
+        "app/api/disputes/route.ts"
+      ]
+    },
+    {
+      "chiave": "privacy-legale|chi ha scritto una domanda sotto un prodotto se la vede togliere dopo una segnalazione senza ricevere né il motivo né come contestare",
+      "titolo": "Chi ha scritto una domanda sotto un prodotto se la vede togliere dopo una segnalazione senza ricevere né il motivo né come contestare",
+      "gravita": "grave",
+      "dimensione": "privacy-legale",
+      "file": [
+        "app/api/segnalazioni/esito/comunica.ts",
+        "app/admin/segnalazioni/page.tsx",
+        "app/api/segnalazioni/route.ts"
+      ]
+    },
+    {
+      "chiave": "privacy-legale|chi esercita il recesso dal sito non riceve nessuna conferma: l'email parte solo al negozio",
+      "titolo": "Chi esercita il recesso dal sito non riceve nessuna conferma: l'email parte solo al negozio",
+      "gravita": "grave",
+      "dimensione": "privacy-legale",
+      "file": [
+        "app/api/returns/create/route.ts",
+        "app/returns/page.tsx",
+        "app/orders/[id]/page.tsx",
+        "app/orders/[id]/return/page.tsx",
+        "app/terms/page.tsx"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|un ritiro pagato in contanti al banco e poi rimborsato lascia i soldi al negozio: nicola paga il cliente e nessuno riprende al negozio né la merce né la commissione",
+      "titolo": "Un ritiro pagato in contanti al banco e poi rimborsato lascia i soldi al negozio: Nicola paga il cliente e nessuno riprende al negozio né la merce né la commissione",
+      "gravita": "grave",
+      "dimensione": "qa-flussi",
+      "file": [
+        "lib/stripe/payout.ts",
+        "migrations/916_il_bonifico_fatto_ai_negozi_resta_scritto.sql",
+        "app/admin/payouts/page.tsx",
+        "lib/rimborsi/regole-del-rimborso.ts",
+        "app/api/returns/[id]/decide/route.ts",
+        "app/api/returns/[id]/avanza/route.ts",
+        "lib/guadagni/negozio.ts",
+        "lib/ritiro-in-negozio.ts"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|se il pagamento con carta arriva negli ultimi secondi della riserva, il giro dei carrelli scaduti rimette il pezzo in vendita mentre l'ordine pagato sta nascendo, e l'ultimo pezzo si vende due volte",
+      "titolo": "Se il pagamento con carta arriva negli ultimi secondi della riserva, il giro dei carrelli scaduti rimette il pezzo in vendita mentre l'ordine pagato sta nascendo, e l'ultimo pezzo si vende due volte",
+      "gravita": "grave",
+      "dimensione": "qa-flussi",
+      "file": [
+        "lib/stripe/webhook/ordini.ts",
+        "app/api/cron/expire-checkouts/route.ts"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|al telefono la barra d'acquisto in fondo scrive «esaurito» su un prodotto con le taglie tutte disponibili, finché il cliente non sceglie la taglia",
+      "titolo": "Al telefono la barra d'acquisto in fondo scrive «Esaurito» su un prodotto con le taglie tutte disponibili, finché il cliente non sceglie la taglia",
+      "gravita": "grave",
+      "dimensione": "qa-flussi",
+      "file": [
+        "components/StickyAddToCart.tsx",
+        "app/product/[id]/page.tsx"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|se il cliente ha chiesto di cancellare l'account e ha ancora un ordine da consegnare, la cancellazione toglie indirizzo e telefono anche da quell'ordine, e il fattorino non sa più dove andare",
+      "titolo": "Se il cliente ha chiesto di cancellare l'account e ha ancora un ordine da consegnare, la cancellazione toglie indirizzo e telefono anche da quell'ordine, e il fattorino non sa più dove andare",
+      "gravita": "grave",
+      "dimensione": "qa-flussi",
+      "file": [
+        "lib/account/cancellazione.ts",
+        "migrations/572_la_cancellazione_aspetta_gli_ordini_aperti_del_negozio.sql",
+        "app/api/admin/users/[id]/delete/route.ts"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|il negozio non vede quale taglia o formato ha scelto il cliente: nella scheda ordine due magliette s e l sembrano la stessa cosa, e prepara quella sbagliata",
+      "titolo": "Il negozio non vede quale taglia o formato ha scelto il cliente: nella scheda ordine due magliette S e L sembrano la stessa cosa, e prepara quella sbagliata",
+      "gravita": "grave",
+      "dimensione": "qa-flussi",
+      "file": [
+        "app/seller/orders/[id]/page.tsx",
+        "lib/ordini/riga-ordine.ts",
+        "app/api/orders/cod/route.ts",
+        "app/orders/[id]/page.tsx"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|chi ritira in negozio e paga in contanti al banco legge sulla pagina dell'ordine «paghi al fattorino alla consegna», anche quando l'ordine è pronto in negozio",
+      "titolo": "Chi ritira in negozio e paga in contanti al banco legge sulla pagina dell'ordine «paghi al fattorino alla consegna», anche quando l'ordine è pronto in negozio",
+      "gravita": "grave",
+      "dimensione": "qa-flussi",
+      "file": [
+        "lib/ordini/riepilogo-ordine.ts",
+        "app/orders/[id]/page.tsx"
+      ]
+    },
+    {
+      "chiave": "rls-database|rilanciare le semine 005 e 007, che si dicono rieseguibili, stacca dal negozio mycity i suoi prodotti e i suoi ordini e cancella le quadrature dei contanti del fattorino",
+      "titolo": "Rilanciare le semine 005 e 007, che si dicono rieseguibili, stacca dal negozio MyCity i suoi prodotti e i suoi ordini e cancella le quadrature dei contanti del fattorino",
+      "gravita": "grave",
+      "dimensione": "rls-database",
+      "file": [
+        "seeds/007_mycity_seller.sql",
+        "seeds/005_admin_and_rider.sql",
+        "tests/sql/harness/riparazione-r12-le-semine-girano.sh",
+        "app/admin/products/new/page.tsx"
+      ]
+    },
+    {
+      "chiave": "rls-database|la migrazione 320 si blocca su un database con anche un solo negozio o fattorino respinto, e con lei restano fuori tutte le migrazioni che vengono dopo",
+      "titolo": "La migrazione 320 si blocca su un database con anche un solo negozio o fattorino respinto, e con lei restano fuori tutte le migrazioni che vengono dopo",
+      "gravita": "grave",
+      "dimensione": "rls-database",
+      "file": [
+        "migrations/320_il_rifiuto_ha_la_sua_ora.sql",
+        "migrations/119_radiografia_18_agosto.sql",
+        "scripts/applica-migrazioni-mancanti.sh",
+        "app/api/admin/users/[id]/moderate/route.ts"
+      ]
+    },
+    {
+      "chiave": "stati-ui|un banner senza foto si salva e si vede nell'anteprima, ma sulla vetrina vera non compare niente",
+      "titolo": "Un banner senza foto si salva e si vede nell'anteprima, ma sulla vetrina vera non compare niente",
+      "gravita": "grave",
+      "dimensione": "stati-ui",
+      "file": [
+        "components/store-sections/BannerSection.tsx",
+        "components/seller/site/SitePreview.tsx",
+        "components/seller/site/BannerFields.tsx",
+        "lib/store-site.ts"
+      ]
+    },
+    {
+      "chiave": "stati-ui|nel giorno in cui il negozio ha scritto «chiuso», la copertina della vetrina e le schede dei negozi dicono comunque «aperto ora»",
+      "titolo": "Nel giorno in cui il negozio ha scritto «chiuso», la copertina della vetrina e le schede dei negozi dicono comunque «Aperto ora»",
+      "gravita": "grave",
+      "dimensione": "stati-ui",
+      "file": [
+        "components/store-sections/HeroSection.tsx",
+        "components/StorePreviewCard.tsx",
+        "components/StoreListRow.tsx",
+        "components/store-sections/HoursSection.tsx",
+        "lib/store-hours.ts",
+        "app/stores/page.tsx"
+      ]
+    },
+    {
+      "chiave": "qa-flussi|chi chiede di cancellare l'account resta col profilo svuotato e l'account ancora vivo",
+      "titolo": "Chi chiede di cancellare l'account resta col profilo svuotato e l'account ancora vivo",
+      "gravita": "grave",
+      "dimensione": "qa-flussi",
+      "file": [
+        "lib/account/cancellazione.ts",
+        "app/api/cron/process-deletions/route.ts",
+        "migrations/114_hardening_radiografia.sql",
+        "migrations/040_account_deletion_cooldown.sql"
+      ]
+    },
+    {
+      "chiave": "dati-analytics|il recupero carrelli non è misurabile: la colonna «recuperato» non la scrive nessuno e la riga sparisce all'acquisto",
+      "titolo": "Il recupero carrelli non è misurabile: la colonna «recuperato» non la scrive nessuno e la riga sparisce all'acquisto",
+      "gravita": "grave",
+      "dimensione": "dati-analytics",
+      "file": [
+        "migrations/027_growth_engagement_foundations.sql",
+        "migrations/029_welcome_credit_search_fts_price_alert.sql",
+        "lib/cart.ts",
+        "app/api/cron/abandoned-carts/route.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|il calendario della visita di sdg proponeva i giorni di festa",
+      "titolo": "Il calendario della visita di SDG proponeva i giorni di festa",
+      "gravita": "grave",
+      "dimensione": "architettura",
+      "file": [
+        "lib/agenzia/visita-sdg.ts"
+      ]
+    },
+    {
+      "chiave": "architettura|un voto detto senza la parola «google» passa il controllo comune delle frasi",
+      "titolo": "Un voto detto senza la parola «Google» passa il controllo comune delle frasi",
+      "gravita": "grave",
+      "dimensione": "architettura",
+      "file": [
+        "lib/agenzia/rapporto.ts"
+      ]
+    },
+    {
+      "chiave": "microcopy|la pagina dei tre abbonamenti di sdg mostra le condizioni senza dire che sul venduto resta il 10%",
+      "titolo": "la pagina dei tre abbonamenti di SDG mostra le condizioni senza dire che sul venduto resta il 10%",
+      "gravita": "grave",
+      "dimensione": "microcopy",
+      "file": [
+        "components/products/AttivaAbbonamento.tsx"
+      ]
+    },
+    {
+      "chiave": "layout-responsive|quando arriva o parte un messaggio la pagina della chat salta giù e la chat sparisce sopra il bordo",
+      "titolo": "Quando arriva o parte un messaggio la pagina della chat salta giù e la chat sparisce sopra il bordo",
+      "gravita": "grave",
+      "dimensione": "layout-responsive",
+      "file": [
+        "app/messages/[id]/page.tsx"
+      ]
+    },
+    {
+      "chiave": "pagamenti-stripe|vinta una contestazione parziale, la fetta tolta al fattorino non torna mai",
+      "titolo": "Vinta una contestazione parziale, la fetta tolta al fattorino non torna mai",
+      "gravita": "grave",
+      "dimensione": "pagamenti-stripe",
+      "file": [
+        "lib/stripe/webhook/contestazione-parziale-vinta.ts"
+      ]
+    },
+    {
+      "chiave": "pagamenti-stripe|contestazione persa per intero: l'ordine pagato tutto col credito viene segnato perso e rimborsato o annullato anche se la banca non l'ha toccato",
+      "titolo": "Contestazione persa per intero: l'ordine pagato tutto col credito viene segnato perso e rimborsato o annullato anche se la banca non l'ha toccato",
+      "gravita": "grave",
+      "dimensione": "pagamenti-stripe",
+      "file": [
+        "lib/stripe/webhook/dispute.ts"
+      ]
+    },
+    {
+      "chiave": "frontend-ux|all'apertura della chat il filo resta in cima: l'ultimo messaggio si vede 0 px su 60 in tutte e 7 le viste misurate, perché i messaggi arrivano mentre la pagina…",
+      "titolo": "All'apertura della chat il filo resta in cima: l'ultimo messaggio si vede 0 px su 60 in tutte e 7 le viste misurate, perché i messaggi arrivano mentre la pagina…",
+      "gravita": "grave",
+      "dimensione": "frontend-ux",
+      "file": [
+        "app/messages/[id]/page.tsx"
+      ]
+    },
+    {
+      "chiave": "pagamenti-stripe|in una contestazione carta parziale vinta il fattorino non riprende la sua fetta: alla vittoria si rimettono in coda solo i compensi in stato reversed…",
+      "titolo": "In una contestazione carta PARZIALE vinta il fattorino non riprende la sua fetta: alla vittoria si rimettono in coda solo i compensi in stato REVERSED…",
+      "gravita": "grave",
+      "dimensione": "pagamenti-stripe",
+      "file": [
+        "lib/stripe/webhook/dispute.ts",
+        "lib/stripe/webhook/contestazione-parziale-vinta.ts"
+      ]
+    },
+    {
+      "chiave": "pagamenti-stripe|chi cancella l'account mentre sta pagando con la carta viene addebitato, ma l'ordine non nasce",
+      "titolo": "Chi cancella l'account mentre sta pagando con la carta viene addebitato, ma l'ordine non nasce",
+      "gravita": "grave",
+      "dimensione": "pagamenti-stripe",
+      "file": [
+        "app/api/stripe/checkout/route.ts",
+        "lib/stripe/webhook/ordini.ts",
+        "lib/account/cancellazione.ts"
+      ]
+    }
+  ],
+  "fuori": {
+    "riservate": [],
+    "domande": [],
+    "rimandati": [],
+    "umani": [],
+    "gia_tentate": [],
+    "sospese": [],
+    "senza_percorso": []
+  },
+  "perche_gia_tentate": {},
+  "percorsi_spariti": []
+}

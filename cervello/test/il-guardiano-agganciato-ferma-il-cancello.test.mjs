@@ -26,7 +26,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, cpSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, cpSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -198,41 +198,21 @@ test("⑤ agganciato nel cancello e NESSUNA voce che dica il contrario: le due c
   assert.equal(r.status, 0, `guardia-viva deve restare verde con l'aggancio montato, uscito ${r.status}:\n${(r.stdout || "").slice(0, 600)}`);
 });
 
-// ── ⑥ NEL CANCELLO NON ENTRA UN PASSO CHE NON PUÒ DIVENTARE VERDE ───────────────────────────────
+// ── ⑥ DUE-CASE È UN PASSO DEL CANCELLO VERO, E SU UN ALBERO SANO ESCE 0 ─────────────────────────
 //
-// La regola generale che questa corsia ha imparato, scritta come freno invece che come frase.
-// `cervello/due-case.mjs` è stato COSTRUITO e non agganciato apposta: montato oggi esce 2 in ogni
-// ambiente raggiungibile (il censimento non sa leggere il passo «prove del Pannello») e 1 se quel
-// buco si chiude (quel passo diventa il quinto «mai provabile» contro un tetto di 4). Se domani
-// qualcuno aggiunge la riga senza fare prima i due gesti, questo caso diventa rosso e glieli dice.
+// ⚠️ RISCRITTO L'11/12 (AR-797). Prima questo caso leggeva il SORGENTE del cancello e, se non trovava
+// la riga, ripiegava su «c'è una voce nel registro dei motivi»: togliendo l'aggancio restava verde.
+// Era un freno che accettava la propria assenza. Adesso si chiede al cancello VERO, come i casi ①-④:
+// il passo deve comparire fra quelli che il cancello esegue, e su un albero sano deve uscire 0.
+// Il comportamento sul passo che nasce rotto (uscita 1, cancello fermo) è in
+// cervello/test/due-case-agganciato.test.mjs.
 
-test("⑥ due-case NON è nel cancello finché non può uscire 0, e il perché è scritto dove si aggancia", async () => {
-  const { passiDelCancello } = await import(join(REPO, "cervello/due-case.mjs"));
-  const passi = passiDelCancello(readFileSync(join(REPO, "cervello/cancello-lotto.mjs"), "utf8"));
-  const montato = passi.some((p) => String(p.script || "").includes("due-case.mjs"));
-  if (!montato) {
-    // Lo stato dichiarato: non agganciato, ma nemmeno orfano — la sua voce sta nel registro dei motivi.
-    const r = spawnSync(process.execPath, [join(REPO, "cervello/guardia-viva-check.mjs"), "--json"], { cwd: REPO, encoding: "utf8", timeout: 120_000, maxBuffer: 32 * 1024 * 1024 });
-    const j = JSON.parse(r.stdout);
-    assert.equal(
-      (j.senza_guardia || []).includes("due-case.mjs"),
-      false,
-      "non agganciato è una scelta solo se è DICHIARATA: senza la sua voce in cervello/guardiani-motivi.json è solo un freno dimenticato",
-    );
-    return;
-  }
-  // Montato: allora deve poter uscire 0 su un albero sano, o è un cancello che non diventa verde mai.
-  const dir = repoFinto({ ancorata: true, tetto: 0 });
-  try {
-    const r = spawnSync(process.execPath, [join(dir, "cervello/due-case.mjs")], { cwd: dir, encoding: "utf8", timeout: 600_000, maxBuffer: 32 * 1024 * 1024 });
-    assert.equal(
-      r.status,
-      0,
-      "due-case è stato agganciato al cancello ma su un albero sano non esce 0: prima servono i due gesti scritti " +
-        "accanto alla riga in cervello/cancello-lotto.mjs — ① riscrivere il passo «prove del Pannello» in forma " +
-        `leggibile, ② alzare a mano tetto_mai_provabili in cervello/due-case.json. Uscito ${r.status}:\n${((r.stdout || "") + (r.stderr || "")).slice(0, 900)}`,
-    );
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
+test("⑥ due-case è fra i passi che il cancello VERO esegue, e su un albero sano esce 0", () => {
+  conRepo({ ancorata: true, tetto: 0 }, (dir) => {
+    const { verdetto } = cancello(dir);
+    const passo = (verdetto.passi || []).find((p) => String(p.comando).includes("due-case.mjs"));
+    assert.ok(passo, "il cancello non esegue cervello/due-case.mjs: un controllo nuovo può tornare a nascere rotto sul runner senza che nessuno lo veda (AR-797)");
+    assert.equal(passo.codice, 0, `su un albero sano due-case deve uscire 0, uscito ${passo.codice}:\n${(passo.uscita || "").slice(0, 900)}`);
+    assert.equal(passo.cieco, false, "e non ⚪: un verde agganciato che non guarda niente è il guardiano assente con un nome");
+  });
 });

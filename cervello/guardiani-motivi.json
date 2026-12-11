@@ -117,6 +117,10 @@
   "durata-copione.mjs": {
    "motivo": "decisione",
    "perche": "Nato il 2026-12-05 (lezione L-2026-1205-09): stima la durata di un copione prima di pagare la voce. Il freno vive dentro il programma che spende: consegne/social/campagne/2027-01-piacenza-accesa/video-sponsorizzato/prove-voce/prova-voce.sh lo lancia prima di chiedere il credito e si ferma se è rosso, e cervello/test/durata-copione.test.mjs prova con un curl finto che con un copione rosso la voce non parte. Un processo automatico sul repo non ha un copione da giudicare: un copione in lavorazione rosso è uno stato normale, non un difetto, e farebbe rossa la CI per costruzione."
+  },
+  "sensore-search-console.mjs": {
+   "motivo": "decisione",
+   "perche": "Nato il 2026-12-11 dal compito SEO dell'Ufficio. Legge Search Console solo con la chiave di sola lettura GSC_SERVICE_ACCOUNT_JSON, che crea Nicola: è una sua decisione a parte (card 340 e piano SEO dell'11/12). Finché la chiave non c'è, lanciarlo nel giro darebbe solo «non_configurato» a ogni passaggio. Si lancia a mano il lunedì dal senior seo; si cabla nel giro solo con la firma di Nicola, quando la chiave esiste."
   }
  },
  "verdetti_morti_dichiarati": {},

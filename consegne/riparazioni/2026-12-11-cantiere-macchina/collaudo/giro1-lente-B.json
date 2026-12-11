@@ -1,0 +1,235 @@
+{
+  "lente": "B",
+  "data": "2026-12-11 11:55",
+  "commit_collaudato": "8bb464b133e500877577f54dd8c1523a0c05559f (base 0f56c8d092758de55fcc97bfd31c034344cb0496)",
+  "nota_montaggio": "Il worktree del collaudatore era su 2740d4679 (origin/main), non sul ramo: è stato portato a 8bb464b13 in detached prima di ogni prova. Tutti i lanci sono avvenuti lì; i file tracciati sporcati dal cancello e dai lanci sono stati rimessi com'erano (git checkout), i temporanei creati sono stati tolti. Il referto non si è potuto scrivere nella copia condivisa (/home/user/ad-mycity/consegne/...): la protezione del worktree lo rifiuta, quindi sta nella copia del worktree e nello scratchpad.",
+  "verdetti": [
+    {
+      "id": "AR-560",
+      "verdetto": "boccia",
+      "perche": "Curato solo nella variante «ramo riportato» (reset o rebase). Nella variante che qui capita da sola, main FUSO dentro il ramo (294 fusioni «origin/main into claude/…» dal 2026-10-01 in questo repo), l'antenato comune con origin/main è la punta di main e la base memorizzata sta sul ramo: non ne è antenata, quindi la base resta vecchia. Montato su un deposito finto col codice vero: con il ramo riportato il collaudo conta 1 file e dichiara «la base si è mossa»; con la fusione conta 6 file (5 sono di main) e non dichiara niente. La scheda chiedeva di ancorare il diff al merge-base: per le fusioni non succede. In più la cura collaterale (collaudo.mjs passa da gitEsegui) abbassa la malattia git-letto-senza-tetto da 14 a 13 senza che malattie.json sia ricucito: il cancello nasce rosso (vedi cancello).",
+      "comando": "deposito finto: main M; ramo con C1; cervello/_tmp_collaudo.json = {esito:'chiesto',giro:1,da:C1}; main avanza di 5 commit su altri file; `git fetch && git merge origin/main`; modifica un file proprio; poi `collaudoAlloStop({cwd})` da cervello/collaudo.mjs → «giro 2, 6 file toccati», nessuna nota. Copione pronto: node /tmp/claude-0/s/530517610204/scratchpad/b560/prova.mjs <radice-del-ramo>",
+      "gravita_se_boccia": "grave"
+    },
+    {
+      "id": "AR-1018",
+      "verdetto": "boccia",
+      "perche": "Il tetto spegne il collaudo del lavoro NUOVO. Un «giro rosso» si conta a ogni turno in cui l'impronta è cambiata mentre il registro è «chiesto», e la base memorizzata resta ferma per tutta la sessione: quindi quattro richieste diverse di Nicola, in cui ogni collaudo corregge qualcosa, bastano. Alla quarta richiesta (lavoro mai ricontrollato) il cancello non chiede il collaudo: scrive TETTO e «NON rifare il collaudo». Alla quinta e alla sesta non dice più niente: il registro «tetto» ha la stessa base finché HEAD non si muove. Prima il principio del file era «un ricontrollo in più, mai uno in meno»; adesso, in una sessione lunga normale, è uno in meno, in silenzio.",
+      "comando": "node /tmp/claude-0/s/530517610204/scratchpad/b560/tetto.mjs <radice-del-ramo> → turno 4 «TETTO RAGGIUNTO», turni 5 e 6 «(niente)» con registro tetto giro 3 rossi 3",
+      "gravita_se_boccia": "grave"
+    },
+    {
+      "id": "AR-128",
+      "verdetto": "boccia",
+      "perche": "Dichiarato «riparato», ma l'occhio sulle contestazioni non gira da nessuna parte. sentinella-dati.mjs lo lancia solo il timer del server (cervello/vps/mycity-sentinella-dati.service), spento per sempre dal 24/11; nessun workflow GitHub, nessun copione la chiama. Lanciata a mano senza le chiavi della memoria esce «no-op» alla riga 990, PRIMA della lettura di Stripe (riga 296). dispute-stripe.mjs lanciato da solo non stampa niente. Il comportamento nel mondo non è cambiato: nessuna contestazione verrà mai vista. È la stessa forma della scheda da cui nasce l'asticella (il sensore esiste sulla carta, non in campo). Va dichiarato parziale finché un esecutore vero (n8n o un'Action) non lo lancia. In più la scheda è ricucita a metà nel cantiere (prova-comando con stato «aperto»): fa cadere due-porte-due-altezze.test.mjs.",
+      "comando": "node cervello/sentinella-dati.mjs → «SUPABASE_URL/SERVICE_KEY (memoria) assenti: sentinella-dati no-op.»; node cervello/dispute-stripe.mjs → nessuna uscita; grep -rln sentinella-dati .github cervello/*.sh → solo cervello/vps/; node cervello/test/due-porte-due-altezze.test.mjs → «AR-128 si chiude di nuovo scrivendo chargeback»",
+      "gravita_se_boccia": "grave"
+    },
+    {
+      "id": "AR-190 / AR-748 (sensore-cassa.mjs)",
+      "verdetto": "boccia",
+      "perche": "Il comportamento è buono (stima 302 euro su 5 voci, uguale a finanza.costi_infrastruttura; senza chiave Stripe la cassa non si scrive; la card del burn è ben fatta e al secondo lancio resta «invariata»). Ma la riga nuova `import { testoArchivioDi } from \"./coda-e-archivio.mjs\"` carica git-github.mjs, che appena caricato legge cervello/vps/.env e mette le chiavi del server nel processo. sensore-cassa lo caricava apposta in modo pigro (righe 27-33, AR-962): la cura rimette la malattia. glossario-kpi.test.mjs caso 20 diventa rosso (verde sulla base): il guardiano dei KPI, caricando sensore-cassa, carica le chiavi.",
+      "comando": "node --test cervello/test/glossario-kpi.test.mjs → not ok 20 «il guardiano ha caricato git-github.mjs»; grep -n '^import' cervello/coda-e-archivio.mjs → riga 21 import { AD_ROOT } from ./git-github.mjs",
+      "gravita_se_boccia": "grave"
+    },
+    {
+      "id": "AR-745",
+      "verdetto": "boccia",
+      "perche": "Il guardiano funziona sui dati veri ed è onesto: la Sala è davvero ferma dal 16/11 (523 righe riconosciute, 0 negli ultimi 7 giorni → «campione magro», uscita 0, simbolo ⚪). Ma nasce rosso per tutti: è agganciato al giro senza descrizione in cervello/censimento-guardiani.mjs (guardiani-check esce 1, «1 senza descrizione: sala-voce-check») e senza voce nell'elenco dei permessi che Nicola applica (l-elenco-dei-permessi-che-invecchia: actual ['sala-voce-check.mjs']). Due test del cervello rossi. Minore anche: se sala-voce-check crasha (node esce 1 senza riga ⛔) il tratto di giro.sh dà vincolo vuoto: né vincolo né «cieco».",
+      "comando": "node cervello/guardiani-check.mjs (rc=1); node --test cervello/test/l-elenco-dei-permessi-che-invecchia.test.mjs; tratto di giro.sh estratto ed eseguito con guardiano finto rc=1 e uscita senza ⛔ → SALA_VINCOLO vuoto",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-737",
+      "verdetto": "boccia",
+      "perche": "Il comportamento regge: bash -n pulito; i tre banchi con git vero passano (abort che fallisce → nessun push a metà, uscita 5; push finale riuscito → uscita 0 e commit su main); sorgere gate-pubblicazione.sh non ha collisioni di nomi né codice al primo livello, e sotto set -euo pipefail funziona; se il file manca il push resta fermo. Boccia per la ricucitura, che lascia il cancello rosso: il caso AR-737 è stato ritirato da prove-a-due-versi.test.mjs, ma il mutante del lotto 44 su cervello/prove-difetti.mjs punta ancora lì e adesso resta vivo (ucciso sulla base); il frammento non lo dichiara fra i mutanti da aggiornare. E perimetro-applicato.test.mjs (AR-382) vede 7 porte di push nella cartella del server invece di 8, perché il push finale ora passa da pubblica_memoria.",
+      "comando": "mutazione `.filter(({ r }) => /\\brebase\\b/…` → `.filter(() => false);` in cervello/prove-difetti.mjs, poi node cervello/test/prove-a-due-versi.test.mjs: ramo rc=0 (vivo), base rc=1 (ucciso); node cervello/test/perimetro-applicato.test.mjs → «solo 7 porte viste»",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-588",
+      "verdetto": "regge",
+      "perche": "Il guardiano è onesto sul registro vero (sito_uptime cieco da 219 giri senza card → uscita 1). Il rosso di una-card-una-volta-sola.test.mjs viene dalla ricucitura: il frammento chiedeva alla regista di lanciare `sensori-spenti-check.mjs --accoda`, non è stato fatto. Attenzione prima di farlo: quella card nasce da un registro fermo al 16/11 (nato medio già dichiarato), quindi direbbe a Nicola «il sito non risponde» su una misura vecchia.",
+      "comando": "node cervello/sensori-spenti-check.mjs → rc=1, «1 guasti da troppi giri e nessuna card»",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-561 (cancello-stop.mjs, hook Stop)",
+      "verdetto": "regge",
+      "perche": "Lanciato come lo lancia Claude Code (stdin JSON, trascrizione finta) in 8 casi: sessione nuova senza registro né ancora, albero sporco, registro illeggibile, registro vecchio senza il campo rossi, stdin vuoto, secondo Stop senza trascrizione. Nessun crash, da 0,34 a 3,0 secondi (tetto 20). Il confronto per firma funziona. Minore: il messaggio dice «era X, adesso Y, aggiunti N» con N che non è Y−X quando un punto cambia faccia; e lo Stop ora carica git-github.mjs (via collaudo.mjs → gitEsegui), che legge cervello/vps/.env se c'è: nelle sessioni non c'è.",
+      "comando": "echo '{\"transcript_path\":\"<jsonl>\",\"stop_hook_active\":false}' | node cervello/cancello-stop.mjs --hook ; con cervello/_tmp_collaudo.json assente, '{rotto', o {esito:'chiesto',giro:7} senza rossi",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-738",
+      "verdetto": "regge",
+      "perche": "Push finale rifiutato dal remoto → uscita 5, nessun «completato», causa scritta; watch_azione legge 5 come «rimanda» (non segna lo SHA). Come root il genitore ignora l'uscita del figlio e riavvia lo stesso: comportamento invariato.",
+      "comando": "node cervello/test/allineamento-push-finale-che-fallisce.test.mjs (2/2) ; grep -n watch_azione cervello/allineamento-esito.sh",
+      "gravita_se_boccia": "grave"
+    },
+    {
+      "id": "AR-396",
+      "verdetto": "regge",
+      "perche": "HEAD staccato dopo il rebase → zero push, main fermo; ramo giusto → la memoria arriva su main.",
+      "comando": "node cervello/test/ramo-staccato-prima-del-push.test.mjs (3/3)",
+      "gravita_se_boccia": "grave"
+    },
+    {
+      "id": "AR-518",
+      "verdetto": "regge",
+      "perche": "Non-codice; i due fatti citati sono veri: ultimo commit dell'autore «AD MyCity VPS» su origin/main 2026-09-01 12:14; un solo ramo del server vps/salvataggio-* (origin/vps/salvataggio-16-8).",
+      "comando": "git log origin/main --author='AD MyCity VPS' -1 --date=format-local:'%Y-%m-%d %H:%M' --format=%ad ; git branch -r | grep salvataggio",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-386",
+      "verdetto": "regge",
+      "perche": "Giro in prova sul calendario vero: niente pubblicato; scritti solo cervello/calendario-editoriale.json, AZIONI-IN-ATTESA.md e il log escluso da git (creativi/output/autopilot-log.jsonl); nessun lock lasciato; il secondo giro non riscrive niente (md5 uguali). Nota (nato minore): il calendario vero contiene 6 post-modello di giugno 2026 con link finti mycity.example, quindi il primo giro in prova mette 6 card stantie nella coda di Nicola; il titolo della card dice 🔴 e il corpo «(colore 🟡)».",
+      "comando": "node cervello/autopilot.mjs giro (due volte) ; find . -newer <segnaposto> ; git diff --stat",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-398",
+      "verdetto": "regge",
+      "perche": "Lock di un processo morto: sostituito, il giro parte e lo toglie. Lock di un processo vivo: il giro non parte e lo dice. Il tempo massimo della rete copre anche la lettura del corpo. Minore: un lock col PROPRIO pid (pid riusato in un container appena riavviato) viene rifiutato come «altro giro in corso», senza limite di età; il file .lock non è escluso da git; il comando esce 0 anche quando il lock lo ferma.",
+      "comando": "prendiLock su un file con {pid: process.pid} → rifiutato; git check-ignore cervello/calendario-editoriale.json.lock → non ignorato",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-598",
+      "verdetto": "regge",
+      "perche": "Il freno non ferma una radiografia per un errore di lettura: cantiere assente o illeggibile → tasso-chiusura esce 2 → «cieco», fermo:false. Sui dati veri oggi è tirato (chiude 29, ne apre 251). I 9 workflow compilano come li compila il motore. Minore: ogni radiografia paga un agente internal-audit su modello opus per eseguire un comando; un crash non gestito di tasso-chiusura (uscita 1) verrebbe letto come «fermo».",
+      "comando": "node cervello/freno-ricerca.mjs --porta radiografia --json ; compilazione con AsyncFunction di .claude/workflows/*.js ; node cervello/workflow-partono.mjs",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-133",
+      "verdetto": "regge",
+      "perche": "auto-radiografia.js compila (sulla base no: «missing ) after argument list»); la dimensione nuova c'è.",
+      "comando": "compilazione AsyncFunction del file su ramo e su base-wt",
+      "gravita_se_boccia": "grave"
+    },
+    {
+      "id": "AR-158",
+      "verdetto": "regge",
+      "perche": "Il tratto nuovo di giro.sh, estratto parola per parola ed eseguito con giro-esito.sh vero: rc=1 con l'uscita vera di north-star-check → vincolo con la fase dal registro dei fatti e quota 📊; rc=2 → «GUARDIANO CIECO»; rc=1 senza ⛔ → frase di ripiego; rc=0 → solo la quota.",
+      "comando": "bash /tmp/claude-0/s/530517610204/scratchpad/prova-tratti.sh <radice> <scratchpad>",
+      "gravita_se_boccia": "grave"
+    },
+    {
+      "id": "AR-184",
+      "verdetto": "regge",
+      "perche": "--vincolo sull'archivio vero: rc=1 e tre problemi misurati adesso, ognuno col comando che lo chiude; stderr fuori dal vincolo.",
+      "comando": "node cervello/apprendimento-guardiano.mjs --vincolo",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-726",
+      "verdetto": "regge",
+      "perche": "La sonda conta dalla lista: 76 aperti + 1 in attesa + 528 bloccanti = 605, uguale ai «difetti aperti nel cantiere: 605» del cancello. Scrive due file di auto-coscienza a ogni lancio (comportamento di prima).",
+      "comando": "node cervello/sonda-volano.mjs",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-283",
+      "verdetto": "regge",
+      "perche": "Senza rete non riscrive fonti-salute.json e non conta più le fonti saltate fra le vive (la base diceva «4/18 vive»). Minore: stampa comunque «✅ 18 fonti: 0 verificate vive», un verde che non ha guardato niente.",
+      "comando": "node cervello/sentinella-fonti.mjs (ramo e base)",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-192, AR-576, AR-728, AR-742, AR-210, AR-193, AR-797, AR-798, AR-832",
+      "verdetto": "regge",
+      "perche": "Le prove dichiarate esistono e sono passate dentro il cancello. Sensori lanciati senza chiavi (sentinella-dati, sensore-cassa, dispute-stripe, salute, sensori-spenti-check): nessun crash, nessun numero inventato. Il passo del cancello che porta le due case (AR-797/832) passa e costa 6,9 s invece di 0,2. Su questi non ho fatto prove mie oltre al montaggio.",
+      "comando": "elenco del cancello (test del cervello) ; node cervello/<sensore>.mjs senza variabili di ambiente",
+      "gravita_se_boccia": "minore"
+    }
+  ],
+  "cancello": {
+    "comando": "node cervello/cancello-lotto.mjs --veloce (ramo: EXIT=1, 14m55s; base: EXIT=1). Stessi passi su base e ramo: nessun controllo sparito.",
+    "rossi_nuovi": [
+      "spazzata dei fratelli — TETTO GONFIATO su git-letto-senza-tetto: dichiara 14, ne restano 13. Causa: collaudo.mjs ora usa gitEsegui (il frammento guardiani lo dice: «collaudo.mjs esce da file_noti»), malattie.json non ricucito. Trascina 3 test: errore-ingoiato, esenzione-con-un-motivo-vero, freni-senza-fonte (provato: col tetto a 13 tornano verdi; malattie.json rimesso com'era).",
+      "test del cervello — 12 rossi contro 2 della base. Causati dal diff, oltre ai 3 della spazzata: glossario-kpi (caso 20, AR-962: sensore-cassa → coda-e-archivio → git-github carica le chiavi); due-porte-due-altezze (AR-128 ricucita con prova-comando ma stato aperto); guardiani-in-bacheca (sala-voce-check senza descrizione); l-elenco-dei-permessi-che-invecchia (sala-voce-check.mjs non è nell'elenco dei permessi); perimetro-applicato (AR-382: 7 porte del server invece di 8, il push finale ora passa da pubblica_memoria); una-card-una-volta-sola (guardiano dei sensori rosso sul mondo vero, istruzione --accoda del frammento non eseguita). Non attribuibile: freno-subagenti (verde da solo su ramo e base: corsa fra prove parallele).",
+      "prove non vacue (mutazioni del lotto) — verde sulla base, rosso sul ramo. AR-737 (lotto 44, cervello/prove-difetti.mjs): ucciso sulla base, vivo sul ramo, perché il caso è stato ritirato da prove-a-due-versi.test.mjs senza aggiornare il mutante. AR-059 (systemctl daemon-reload): vivo ANCHE sulla base, quindi vacuità vecchia; diventa rossa adesso solo perché il lotto tocca cervello/vps/aggiorna-cervello.sh."
+    ],
+    "rossi_preesistenti": [
+      "le porte gemelle di ogni atto — stessa causa su base e ramo: esenzione-morta di cervello/round2-applica.mjs scaduta il 2026-12-10",
+      "la radiografia del perimetro toccato — rossa su entrambi (base: 1 file; ramo: 27 mai riguardati e 9 riguardati prima dell'ultima modifica)",
+      "verdetti senza lettore — rossa su entrambi per AR-154 (base: 2 file; ramo: 71 file). La riga aggiunta in memoria-squadra/builder-automazioni.md non ha «atteso → reale». La differenza sui testi difficili fra base e ramo dipende dall'ancora presente o no al lancio, non dal diff",
+      "test del cervello: il-numero-di-una-card-archiviata-resta-speso, porte-n8n-dell-ufficio (manca pannello/node_modules)"
+    ]
+  },
+  "affermazioni_false": [
+    "frammenti/sensori.json, AR-128 nota_fix: «La sentinella dei dati lo chiama a ogni giro» — non esiste più nessun giro che la lanci: solo il timer systemd del server spento (cervello/vps/mycity-sentinella-dati.service).",
+    "frammenti/sensori.json, AR-128 nota_fix: «oggi la sentinella dice non configurato» — senza le chiavi della memoria esce «no-op» alla riga 990, prima di leggiStatoReale (riga 296) dove chiama Stripe: non dice niente sulle contestazioni.",
+    "frammenti/sensori.json, AR-128 esito «riparato» — il comportamento nel mondo è lo stesso di prima: nessun occhio sulle contestazioni gira da nessuna parte.",
+    "frammenti/guardiani.json, AR-560 esito «riparato» — la variante con main fuso nel ramo resta aperta (6 file contati invece di 1, nessuna nota).",
+    "commento in cervello/test/prove-a-due-versi.test.mjs: «la difesa si sposta su un banco con git vero» — vero per il copione, ma il rilevatore `prove-difetti.mjs --ar-737` resta senza nessuna prova che lo sorvegli: esce 0 anche rotto, e il suo mutante del lotto 44 è vivo."
+  ],
+  "nati": [
+    {
+      "titolo": "Dopo tre turni in cui il collaudo corregge qualcosa, il lavoro delle richieste successive non viene più ricontrollato",
+      "gravita": "grave",
+      "dove": "cervello/collaudo.mjs: verdettoCollaudo (rossi = rossiGiaContati + (stessa ? 0 : 1); fermo = esito «tetto» && registro.da === base)",
+      "causa_radice": "Il «pezzo» è identificato dalla base memorizzata, che resta ferma per tutta la sessione finché il registro è «chiesto». Ogni richiesta nuova cambia l'impronta e conta come giro rosso; dopo il tetto, ogni lavoro con la stessa base tace.",
+      "fix_proposto": "Contare un rosso solo quando il giro di collaudo stesso ha cambiato il lavoro (ramo «rimanda», con giaBloccato), non a ogni turno nuovo; dopo il tetto tacere solo su `stessa` impronta, e far ripartire dal giro 1 il lavoro con impronta nuova."
+    },
+    {
+      "titolo": "Il collaudo conta come mio il lavoro di main quando main è stato fuso dentro il ramo",
+      "gravita": "grave",
+      "dove": "cervello/collaudo.mjs: baseDelCollaudo / ancoraAllaBaseVera",
+      "causa_radice": "La base sale all'antenato comune solo se la base memorizzata ne è antenata; con una fusione l'antenato comune è la punta di main e la base memorizzata sta sul ramo.",
+      "fix_proposto": "Quando l'antenato comune non è antenato della base scelta e viceversa (le due linee si sono unite), contare come miei solo i file cambiati sia rispetto alla base scelta sia rispetto all'antenato comune, e mostrare `git diff <comune> -- <quei file>`; prova sul deposito finto con `git merge origin/main`."
+    },
+    {
+      "titolo": "Il sensore della cassa torna a caricare le chiavi del server appena lo si importa",
+      "gravita": "grave",
+      "dove": "cervello/sensore-cassa.mjs:25 (import di coda-e-archivio.mjs) → cervello/coda-e-archivio.mjs:21 (import { AD_ROOT } from ./git-github.mjs)",
+      "causa_radice": "La cura di AR-190/748 aggiunge un import statico che passa da git-github.mjs, il cui loadVpsEnv() gira al caricamento; sensore-cassa lo evitava apposta con un import pigro (AR-962).",
+      "fix_proposto": "In coda-e-archivio.mjs calcolare AD_ROOT da import.meta.url come fa sensore-cassa (riga 31) invece di importarlo da git-github.mjs; rilanciare glossario-kpi.test.mjs."
+    },
+    {
+      "titolo": "Lo Stop di ogni sessione ora carica il file delle chiavi del server, se c'è",
+      "gravita": "minore",
+      "dove": "cervello/collaudo.mjs: import { gitEsegui } from ./git-github.mjs (importato da cervello/cancello-stop.mjs)",
+      "causa_radice": "gitEsegui vive in un modulo con un effetto al caricamento (loadVpsEnv). Nelle sessioni il file non c'è, quindi oggi non succede niente.",
+      "fix_proposto": "Spostare gitEsegui in un modulo senza effetti al caricamento, o rendere la lettura del .env esplicita."
+    },
+    {
+      "titolo": "Il guardiano nuovo della Sala nasce senza descrizione e senza permesso, e se si rompe il suo vincolo sparisce",
+      "gravita": "minore",
+      "dove": "cervello/censimento-guardiani.mjs (DESCRIZIONI), elenco dei permessi della card per Nicola, cervello/giro.sh (SALA_VINCOLO)",
+      "causa_radice": "Aggancio al giro fatto senza le due voci di censimento; il tratto prende solo le righe ⛔ e non ha la frase di ripiego che ha north-star.",
+      "fix_proposto": "Aggiungere la descrizione e la voce di permesso nello stesso commit; in giro.sh, se rc=1 e non c'è nessuna riga ⛔, dare una frase di ripiego come per north-star."
+    },
+    {
+      "titolo": "La ricucitura lascia tre registri indietro: tetto della malattia, mutante orfano, scheda chiusa a metà",
+      "gravita": "minore",
+      "dove": "cervello/malattie.json (git-letto-senza-tetto baseline 14), cervello/mutanti.json (AR-737 lotto 44 → prove-a-due-versi.test.mjs), cantiere-difetti.json (AR-128 prova-comando con stato aperto), cervello/test/perimetro-applicato.test.mjs (soglia 8 porte)",
+      "causa_radice": "I frammenti dichiarano i cambi (o li rendono necessari), la ricucitura non li porta tutti nei registri condivisi; il cancello si blocca per tutti (scorciatoia 15, «nasce rosso»).",
+      "fix_proposto": "Baseline 13 e collaudo.mjs fuori da file_noti; ritirare o ripuntare il mutante del lotto 44 su una prova che lo uccida; chiudere AR-128 solo quando un esecutore vero esiste, altrimenti rimettere la prova di prima; soglia porte del server a 7 con il perché."
+    },
+    {
+      "titolo": "Il primo giro in prova dell'autopilota mette nella coda 6 post di giugno con link finti",
+      "gravita": "minore",
+      "dove": "cervello/calendario-editoriale.json (post-001..006, link mycity.example) + cervello/autopilot.mjs (scriviInCoda)",
+      "causa_radice": "AR-386 fa accodare in prova; il calendario vero è ancora quello d'esempio e le voci scadute da mesi contano come «in scadenza». Il titolo della card mostra 🔴 e il corpo «(colore 🟡)».",
+      "fix_proposto": "Non accodare voci scadute da più di N giorni (dirlo nel riepilogo) e svuotare o archiviare il calendario d'esempio; un colore solo nella card."
+    },
+    {
+      "titolo": "Il lock dell'autopilota rifiuta un lock col proprio pid, non scade mai e non è escluso da git",
+      "gravita": "minore",
+      "dove": "cervello/autopilot.mjs: processoVivo / prendiLock; .gitignore",
+      "causa_radice": "Il morto si riconosce solo da kill(pid,0); in un container appena riavviato il pid può coincidere.",
+      "fix_proposto": "Trattare `chi.pid === process.pid` come lock morto, aggiungere un'età massima, mettere *.json.lock in .gitignore, uscire con codice diverso da 0 quando il lock ferma il giro."
+    },
+    {
+      "titolo": "La sentinella delle fonti stampa un verde senza aver verificato nessuna fonte",
+      "gravita": "minore",
+      "dove": "cervello/sentinella-fonti.mjs (riga di riepilogo)",
+      "causa_radice": "Il simbolo segue «nessuna fonte importante morta» e non quante fonti sono state guardate.",
+      "fix_proposto": "Con 0 fonti verificate stampare ⚪, mai ✅."
+    }
+  ],
+  "non_guardato": "Le porte vere verso il mondo (Stripe con chiave, Meta, Resend, Telegram in LIVE) e il lato n8n; il server e watch-main veri (spenti: ho letto solo come watch_azione interpreta l'uscita 5); il cancello intero (solo --veloce); le mutazioni dichiarate dai riparatori, una per una (lente A); i controlli d'onestà dei publisher (AR-210) e la fonte dei KPI (AR-193) oltre al passaggio delle loro prove; il comportamento di puntatori-scollegati (AR-798); il perimetro di cancello-stop dopo un reset (già dichiarato fra i nati dei guardiani); il Pannello che legge le card nuove (manca pannello/node_modules); shellcheck non è installato. Il caso «ramo riportato su main» l'ho montato sul collaudo con un deposito finto, non sull'hook intero."
+}

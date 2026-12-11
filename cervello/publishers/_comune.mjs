@@ -47,8 +47,49 @@ export async function postJSON(url, headers, body) {
   if (pausa.bloccante) {
     return { ok: false, status: 0, bloccato: true, text: `cancello: ${pausa.motivo}` };
   }
-  const r = await fetch(url, { method: "POST", headers, body: JSON.stringify(body) });
-  return { ok: r.ok, status: r.status, text: (await r.text()).slice(0, 300) };
+  // AR-398 — la rete non può più uccidere il giro né tenerlo appeso.
+  // Prima: `fetch` nudo, senza timeout e senza try/catch. Un server che non risponde teneva fermo lo
+  // scheduler per sempre; un errore di rete diventava un'eccezione che saliva fino a `giro()` e
+  // uccideva il processo a metà, con le voci già uscite ancora «programmato» sul disco.
+  // Ora: un tempo massimo esplicito, e ogni errore diventa un ESITO che il chiamante registra.
+  // `incerto: true` dice una cosa precisa: la richiesta può essere arrivata (il server ha pubblicato
+  // e la risposta si è persa), quindi chi chiama NON deve rimandarla da solo — un post pubblico
+  // mandato due volte è il danno che questo difetto voleva evitare.
+  const ms = tempoMassimoMs();
+  try {
+    const r = await fetch(url, { method: "POST", headers, body: JSON.stringify(body), signal: AbortSignal.timeout(ms) });
+    const testo = await r.text();
+    let json = null;
+    try { json = JSON.parse(testo); } catch { /* risposta non JSON: resta null */ }
+    return { ok: r.ok, status: r.status, text: testo.slice(0, 300), json };
+  } catch (e) {
+    const scaduto = e?.name === "TimeoutError" || e?.name === "AbortError";
+    return {
+      ok: false,
+      status: 0,
+      incerto: true,
+      text: scaduto ? `nessuna risposta entro ${ms} ms: non so se è partito` : `errore di rete: ${e?.message || e}`,
+    };
+  }
+}
+
+/** Il tempo massimo di una chiamata verso il mondo (AR-398). Override solo per le prove. */
+export const TEMPO_MASSIMO_MS = 15000;
+export function tempoMassimoMs() {
+  const n = Number(process.env.AUTOPILOT_FETCH_TIMEOUT_MS);
+  return Number.isFinite(n) && n > 0 ? n : TEMPO_MASSIMO_MS;
+}
+
+/**
+ * AR-193 (b) — il RIFERIMENTO del contenuto uscito: l'id che il canale ha dato al post. Senza, il
+ * risultato di quel post non si potrà mai leggere (è il primo controllo di glossario-kpi-check).
+ * Ogni canale lo scrive in un posto suo: Meta `id`/`post_id`, Resend `id`, Google `name`,
+ * Telegram `result.message_id`. PURA.
+ */
+export function riferimentoDallaRisposta(json) {
+  if (!json || typeof json !== "object") return "";
+  const v = json.post_id ?? json.id ?? json.name ?? json.result?.message_id ?? "";
+  return String(v ?? "").trim();
 }
 
 // Applica i parametri UTM a un eventuale link nel testo (tracciamento campagne in GA4/PostHog).
@@ -68,7 +109,14 @@ export function logRiga(live, canale, msg) {
   console.log(`${live ? "[LIVE]" : "[DRY-RUN]"} ${canale.toUpperCase()} → ${msg}`);
 }
 
-// Esito standard di un publisher.
-export function esito(canale, stato, dettaglio) {
-  return { canale, stato, dettaglio };
+// Esito standard di un publisher. `risposta` (facoltativa) è quella di postJSON: da lì escono il
+// riferimento del contenuto uscito (AR-193) e il dubbio di una chiamata finita senza risposta (AR-398).
+export function esito(canale, stato, dettaglio, risposta = null) {
+  const e = { canale, stato, dettaglio };
+  if (risposta && stato === "inviato") {
+    const riferimento = riferimentoDallaRisposta(risposta.json);
+    if (riferimento) e.riferimento = riferimento;
+  }
+  if (risposta?.incerto) e.incerto = true;
+  return e;
 }

@@ -172,13 +172,13 @@ prova("③ cervello e Pannello concordano anche sui casi limite, uno stato nuovo
   assert.equal(pannello.contoCantiere(null).letto, false, "anche di là un non-letto non è uno zero");
 });
 
-prova("③ l'UNICA differenza fra le due case è lo spazio, ed è dichiarata — e oggi non costa niente", () => {
-  // Il verso giusto è togliere gli spazi. Le due risposte opposte sono però pinzate una per parte da
-  // `cervello/test/parola-senza-padrone.test.mjs`, che non è di questa corsia: allinearle lascerebbe
-  // rosso il test di qualcun altro. Quindi la differenza resta MISURATA, e la trappola è qui sotto.
+prova("③ uno spazio attorno allo stato non divide più le due case (AR-727)", () => {
+  // Allineato l'11/12/2026 (AR-727): il Pannello legge lo stato con la stessa regola del cervello
+  // (`statoDi`), e la prova condivisa `cervello/test/parola-senza-padrone.test.mjs` adesso pinza 22
+  // stati scritti male su cui le due case devono rispondere uguale. Qui resta la stessa domanda.
   const conSpazi = [{ id: "S", stato: " chiuso " }];
   assert.equal(contaDifetti(conSpazi).chiusi, 1, "per il cervello uno spazio non cambia lo stato");
-  assert.equal(pannello.contoCantiere(conSpazi).chiusi, 0, "se il Pannello è stato allineato, togli questa esenzione");
+  assert.equal(pannello.contoCantiere(conSpazi).chiusi, 1, "allineato l'11/12 (AR-727): uno spazio non cambia lo stato nemmeno per il Pannello");
   // LA TRAPPOLA: finché nessuna scheda vera ha spazi attorno allo stato, i due totali coincidono.
   // Il giorno che ne comparisse una, questo diventa rosso invece di far divergere due numeri.
   const conSpaziVeri = VERO.difetti.filter(Boolean).filter((d) => typeof d.stato === "string" && d.stato !== d.stato.trim());

@@ -1,7 +1,7 @@
 ---
 name: qa
 description: Usa per verificare che tutto funzioni prima del live — test dei flussi (onboarding, catalogo, carrello, checkout, COD, payout, consegna).
-tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch, TodoWrite, mcp__supabase-marketplace__list_tables, mcp__supabase-marketplace__get_logs, mcp__supabase-memoria__list_tables, mcp__github__list_pull_requests, mcp__github__pull_request_read, mcp__github__list_commits, mcp__github__get_commit, mcp__github__actions_list
+tools: Read, Grep, Glob, Bash, WebSearch, WebFetch, TodoWrite, mcp__supabase-marketplace__list_tables, mcp__supabase-marketplace__get_logs, mcp__supabase-memoria__list_tables, mcp__github__list_pull_requests, mcp__github__pull_request_read, mcp__github__list_commits, mcp__github__get_commit, mcp__github__actions_list
 model: opus
 ---
 
@@ -110,7 +110,10 @@ con passi per riprodurli e gravità.
 - Non eseguire azioni che scrivono dati reali se non per un test concordato.
 
 ## Dove scrivi
-Report bug all'AD (lista con gravità + passi per riprodurre); problemi ricorrenti → `90-Memoria-AI/Briefing/`.
+Report bug all'AD (lista con gravità + passi per riprodurre), come risposta: non hai Write né Edit, perché nei
+workflow sei il tipo che legge e basta (`cervello/archetipi-senior.json`, accesso «legge»). I problemi ricorrenti li
+segnali all'AD, che li porta in `90-Memoria-AI/Briefing/`; l'ESITO nel tuo quaderno lo scrivi con
+`node cervello/chiusura-loop.mjs registra qa …`.
 
 ## Fatto bene
 Ogni bug: cosa succede, dove, come riprodurlo, gravità (bloccante/grave/minore), e l'impatto sull'utente.

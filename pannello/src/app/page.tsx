@@ -112,7 +112,7 @@ import { emitSyncDaLavoriFiniti, usePanelSync } from "@/lib/panel-sync";
 import { messaggioGuasto } from "@/lib/stato-card";
 import { leggiDettagliLavori } from "@/lib/parla";
 import { fondiDettagli } from "@/lib/recupero-thread";
-import { idsDaPrecaricareInElenco } from "@/lib/testi-elenco";
+import { idsDaPrecaricareInElenco, idsDaRimettereInCoda } from "@/lib/testi-elenco";
 
 // Velocità (perf home, 25/11/2026): le aree che NON sono la home arrivano in pezzi separati, scaricati
 // solo quando le apri. Prima stavano tutte nel pezzo della home (page-*.js, 552 KB prima della
@@ -1007,13 +1007,12 @@ export default function Dashboard() {
     const ids = idsDaPrecaricareInElenco(lista, mappa, testiChiestiRef.current);
     if (ids.length === 0) return;
     ids.forEach((id) => testiChiestiRef.current.add(id));
-    const dettagli = await leggiDettagliLavori(ids);
-    if (dettagli.length === 0) {
-      // Non è «questi lavori non hanno testo»: è «non sono riuscito a leggere». Tolgo il segno di
-      // «già chiesto» e ci riprovo al giro dopo, invece di restare muto fino al ricaricamento.
-      ids.forEach((id) => testiChiestiRef.current.delete(id));
-      return;
-    }
+    // Una lettura che salta (rete giù) è «non sono tornati», non un errore che lascia i segni per sempre.
+    const dettagli = await leggiDettagliLavori(ids).catch(() => []);
+    // AR-736 — chi non è tornato affatto perde il segno di «già chiesto» e si riprova al giro dopo,
+    // anche quando ne torna solo una parte. Chi è tornato vuoto lo tiene: non ha testo, non si richiede.
+    idsDaRimettereInCoda(ids, dettagli).forEach((id) => testiChiestiRef.current.delete(id));
+    if (dettagli.length === 0) return;
     const prima = lavoriRef.current;
     const dopo = fondiDettagli(prima, dettagli);
     if (!lavoriUguali(prima, dopo)) setLavori(dopo);

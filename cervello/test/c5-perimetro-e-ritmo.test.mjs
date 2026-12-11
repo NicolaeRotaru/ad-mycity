@@ -63,15 +63,16 @@ test("AR-425: un file dentro il contesto e senza tetto è SCOPERTO, e si vede", 
 test("AR-425 (comando vero): il guardiano pesa più file di quanti tetti ha, e resta CIECO senza fonti", () => {
   const r = esegui([join(CERVELLO, "peso-contesto.mjs"), "--json"]);
   const j = JSON.parse(r.out);
-  const conTetto = Object.keys(j.tetti).length;
-  const misurati = Object.keys(j.misure).length;
-  assert.ok(misurati > conTetto, `misurati ${misurati} file con ${conTetto} tetti: il perimetro non coincide più con la configurazione`);
-  assert.ok(j.perimetro.scoperti.length > 0, "i file che entrano nel contesto senza tetto vanno DETTI, non taciuti");
-  assert.ok(j.perimetro.fonti.length >= 1, "il perimetro deve dichiarare da dove viene");
+  // 11/12/2026 — il cantiere della macchina ha dato un tetto ai file che ne erano senza (AR-747): sui
+  // dati veri non ci sono più «scoperti», ed era giusto che le asserzioni che li pretendevano cadessero.
+  // La stessa domanda («un file nuovo citato dal giro viene pesato e, senza tetto, si vede?») ora la fa
+  // un banco finto: cervello/test/la-memoria-che-ruota-da-sola.test.mjs, caso 9, che è anche il test
+  // della mutazione AR-425 in cervello/mutanti.json. Qui resta il caso della scheda sul mondo vero.
   assert.ok(
-    j.perimetro.scoperti.includes("MyCity-Vault/90-Memoria-AI/registro-fatti.json"),
-    "il caso della scheda: un file grosso che il giro rilegge a ogni passata e che nessuno pesava"
+    j.misure["MyCity-Vault/90-Memoria-AI/registro-fatti.json"] != null,
+    "il caso della scheda: il file che il giro rilegge a ogni passata deve essere pesato"
   );
+  assert.ok(j.perimetro.fonti.length >= 1, "il perimetro deve dichiarare da dove viene");
 
   // Senza le fonti del perimetro il guardiano NON deve tornare verde: sarebbe la malattia rimessa in piedi.
   const vuoto = mkdtempSync(join(tmpdir(), "c5-peso-"));

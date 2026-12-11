@@ -672,6 +672,146 @@
       "in_panchina": []
     },
     {
+      "quando": "2026-12-11 10:57",
+      "notizia": "n-4d964cc5b9",
+      "fatti": [
+        {
+          "id": "negozi.modalita-demo",
+          "aggiornato": "2026-12-11 10:26",
+          "impronta": "4d964cc5b9"
+        }
+      ],
+      "parole": [
+        "negozi.modalita-demo",
+        "partita IVA, nome, posizione e telefono non sono più obbligatori",
+        "solo email e password"
+      ],
+      "tetto": 8,
+      "tetto_del_registro": 8,
+      "firma": "",
+      "svegliati": [
+        {
+          "senior": "onboarding-negozi",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «negozi.modalita-demo»"
+          ],
+          "esito": "Kit aggiornato in 4 punti citando il registro (regole d'ingresso, soglia «live» dopo l'uscita dalla demo, abbandono «fermo in demo», frase dell'iscrizione da 1 minuto). Nuovo numero da seguire: iscritti che escono dalla demo entro 7 giorni. Proposta riga card Ora del Gusto (messa dall'AD). Chiede a Nicola un sì o un no sulla partita IVA per farsi vedere."
+        },
+        {
+          "senior": "supporto-negozi",
+          "gruppo": "kit",
+          "motivi": [
+            "kit: 1 righe (es. «| «Il mio negozio non si vede» | è in modalità demo; manca l'approvazione; manca l'abbonamento o il segno «solo MyCity» | `negozi.modalita-d»)",
+            "mansionario: 2 righe (es. «- **Due fatti in contrasto non si risolvono da soli** — su «perché il mio negozio non si vede?» il registro ha due strade (`negozi.modalita-»)"
+          ],
+          "esito": "Kit: riscritta la riga «il mio negozio non si vede» e aggiunta una nota sui punti aperti (partita IVA proposta, versione gratis da verificare col codice, nome dei negozi iscritti dal 07/12 all'11/12). Propone un testo nuovo per la riga 32 del mansionario. Chiede a Nicola la decisione sulla partita IVA."
+        },
+        {
+          "senior": "processi-lean",
+          "gruppo": "kit",
+          "motivi": [
+            "kit: 1 righe (es. «| ingresso di un negozio | `negozi.modalita-demo`, `negozi.ingresso` | i passaggi dopo l'iscrizione, che è già solo email e password |»)",
+            "mansionario: 1 righe (es. «- il registro `MyCity-Vault/90-Memoria-AI/registro-fatti.json` (`strategia.zero-dipendenti`, `negozi.modalita-demo`, `agenzia.lavoro-all-acc»)"
+          ],
+          "esito": "Kit: riga dell'ingresso di un negozio riscritta citando negozi.modalita-demo invece di copiare il valore. I tempi del 07/12-11/12 vanno tenuti come versione a parte del processo; nessun tempo vero misurato ancora. Niente da Nicola."
+        },
+        {
+          "senior": "sponsorizzazioni-locali",
+          "gruppo": "kit",
+          "motivi": [
+            "kit: 1 righe (es. «- Al banco si mostra quanto è semplice iscriversi: solo email e password, più le spunte di legge (`negozi.modalita-demo`).»)"
+          ],
+          "esito": "Kit: riga del banco riscritta («email, password e nome del negozio, più le spunte di legge»), con la frase onesta che la vetrina si vede solo dopo abbonamento e approvazione. Niente da Nicola."
+        }
+      ],
+      "mancati": [],
+      "esclusi": [
+        {
+          "senior": "pentester",
+          "motivo": "il nome obbligatorio non cambia cosa si vede da fuori",
+          "gruppo": "kit"
+        },
+        {
+          "senior": "qualita-schede",
+          "motivo": "non tocca le schede prodotto",
+          "gruppo": "kit"
+        },
+        {
+          "senior": "abbonamenti-incassi",
+          "motivo": "non tocca abbonamenti né addebiti",
+          "gruppo": "kit"
+        },
+        {
+          "senior": "business-case-negozio",
+          "motivo": "non cambia i conti del negozio",
+          "gruppo": "kit"
+        },
+        {
+          "senior": "negoziatore",
+          "motivo": "non segue l'iscrizione dal modulo",
+          "gruppo": "mansionario"
+        },
+        {
+          "senior": "compliance-dsa",
+          "motivo": "chi vende si mostra all'approvazione, che non cambia",
+          "gruppo": "mansionario"
+        }
+      ],
+      "da_chiedere_a_nicola": [],
+      "altri_possibili": [],
+      "in_panchina": []
+    },
+    {
+      "quando": "2026-12-11 12:02",
+      "notizia": "n-25f0098093",
+      "fatti": [
+        {
+          "id": "seo.ambito",
+          "aggiornato": "2026-12-11 11:57",
+          "impronta": "25f0098093"
+        }
+      ],
+      "parole": [
+        "seo.ambito",
+        "SEO, scheda Google, Google Maps, Search Console, Bing, motore di ricerca, Google Business, elenchi online, mappa del sito, indicizzazione, Pagine Gialle, Apple Maps"
+      ],
+      "tetto": 8,
+      "tetto_del_registro": 8,
+      "firma": "",
+      "svegliati": [
+        {
+          "senior": "elenchi-online",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «seo.ambito»"
+          ],
+          "esito": "Superati l'ordine Bing Places, Apple, Pagine Gialle e il telefono come blocco: era lavoro per le mappe, fermo con la 345. Per farsi leggere dal motore di Bing serve Bing Webmaster Tools, che è di seo. La card 344 resta valida: i link in fondo al sito dicono ai motori quali profili sono di MyCity; i dati strutturati del sito non elencano ancora i profili (manca sameAs). Sezione G nel kit, ESITO nel quaderno alle 12:00. Propone di correggere il fatto: Pagine Gialle non è un elenco di mappe ma un elenco con poco valore per i motori."
+        },
+        {
+          "senior": "seo",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «seo.ambito»"
+          ],
+          "esito": "Notizia recepita: per Nicola «Google» è il motore di ricerca. Tutti i pezzi della mattina sulla ricerca restano validi (card 340, 341, 342 con mycity#437, 343, 344, prodotti preparati dal server, link di pr-stampa); fermi la 345, le parti 1 e 4 del file sulla scheda Google, la domanda sulla scheda nella 343, Apple, Pagine Gialle e Bing Places. Codice: robots vale per tutti i motori, nessun lettore AI bloccato, nessun segno di verifica, mappa senza date di modifica, IndexNow assente. Card 340 giusta con il passo «AI Performance» di Bing Webmaster. IndexNow disegnato, dopo la 342, entro il 15/01/2027. Kit sezione A0 e ESITO nel quaderno alle 12:10."
+        },
+        {
+          "senior": "qualita-schede",
+          "gruppo": "contributo",
+          "motivi": [
+            "contributo: la card 343 chiede al titolare di Pane Quotidiano anche la sua scheda Google, che è Maps"
+          ],
+          "esito": "Nomi e descrizioni dei prodotti di Pane Quotidiano restano utili: li leggono Google e Bing allo stesso modo (titolo, prime 160 lettere, dati strutturati), Maps no. La domanda al titolare sulla sua scheda Google va tolta dalla visita della card 343, non lasciata facoltativa. Regola nel kit, ESITO nel quaderno alle 11:59. Rischio: Search Console misura solo Google, Bing va misurato con Bing Webmaster. La card 343 dice 5 prodotti ma la versione consigliata ne cambia 4."
+        }
+      ],
+      "mancati": [],
+      "esclusi": [],
+      "da_chiedere_a_nicola": [],
+      "altri_possibili": [],
+      "in_panchina": []
+    },
+    {
       "quando": "2026-12-11 21:13",
       "notizia": "n-595fcae116",
       "fatti": [

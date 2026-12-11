@@ -179,8 +179,15 @@ prova("SUL CANTIERE VERO: AR-128, la scheda da cui nasce l'asticella, non è pi�
   const c = JSON.parse(readFileSync(join(RADICE, "MyCity-Vault/90-Memoria-AI/auto-coscienza/cantiere-difetti.json"), "utf8"));
   const d = (c?.difetti ?? c).find((x) => x?.id === "AR-128");
   assert.ok(d, "AR-128 non è più nel cantiere: se è stata chiusa davvero, questo caso va riscritto, non tolto");
-  if (d.stato === "chiuso" && typeof d.verifica?.comando === "string") return; // curata sul serio: passa
-  const a = ammissibilitaProva(d, { fileEsiste: (f) => readFileSync(join(RADICE, f), "utf8").length >= 0 });
+  const leggibile = { fileEsiste: (f) => readFileSync(join(RADICE, f), "utf8").length >= 0 };
+  // 11/12/2026 — il cantiere della macchina ha dato ad AR-128 una prova che ESEGUE (il sensore delle
+  // contestazioni). Prima qui la scheda con un comando usciva dal caso e basta: il caso non mordeva più
+  // niente. Adesso resta vivo sulla scheda VERA (gravità e tutto il resto come sono oggi), rimessa con la
+  // sua vecchia prova a parola: quella deve restare rifiutata, chiunque la riscriva.
+  const comeEra = { ...d, verifica: { file: "cervello/sentinelle.md", pattern: "dispute|chargeback|contestazione carta", presente: true } };
+  assert.equal(ammissibilitaProva(comeEra, leggibile).ammessa, false, "AR-128 si chiude di nuovo scrivendo «chargeback» in un documento");
+  if (typeof d.verifica?.comando === "string") return; // la prova di oggi esegue: niente da rifiutare
+  const a = ammissibilitaProva(d, leggibile);
   assert.equal(a.ammessa, false, "AR-128 si chiude di nuovo scrivendo «chargeback» in un documento");
 });
 

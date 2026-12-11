@@ -1,6 +1,6 @@
 ---
 tipo: archivio-azioni
-aggiornato: 2026-12-11 10:23
+aggiornato: 2026-12-11 20:47
 fonte: cervello/housekeeping-azioni.mjs
 ---
 
@@ -8,8 +8,10 @@ fonte: cervello/housekeeping-azioni.mjs
 
 > Le card approvate o annullate finiscono qui, per tenere la coda viva sotto il tetto di lettura
 > del cancello (500.000 caratteri per la coda, dal 10/12/2026). La coda viva è in [[AZIONI-IN-ATTESA]].
-> Ultima pulizia: 2026-12-11 10:23 · 184 card totali.
+> Ultima pulizia: 2026-12-11 20:47 · 185 card totali.
 > Le card non si buttano: si spostano. Chi cerca una card chiusa la cerca QUI.
+
+> del cancello (500.000 caratteri per la coda, dal 10/12/2026). La coda viva è in [[AZIONI-IN-ATTESA]].
 
 ### ✅ #152 — Applica al database vero le riparazioni dei due buchi piu' grossi · ⏳ accodata 2026-08-21 20:11 · fatta 2026-08-21 21:20
 
@@ -4822,3 +4824,22 @@ Cosa cambia: i negozi si fanno il sito da soli dalla pagina «Sito web». Un neg
 Se va bene: con le tabelle create il pulsante si accende da solo; proviamo insieme il primo sito di un negozio vero e guardiamo che arrivi entro 45 minuti.
 
 Dettagli: PR NicolaeRotaru/mycity#434, migrazione `migrations/999zt_il_sito_dal_pulsante_del_negozio.sql` (dopo la 999zs, NicolaeRotaru/mycity#432), fatto `sito.pulsante-genera`. Difetti vecchi trovati dal collaudo, da aprire a parte: E-1 il preventivo tratta l'abbonato come gratis se la lettura dell'abbonamento cade; E-2 le 12 voci dicono al negozio gratis «Il sito arriva con l'abbonamento Base».
+
+---
+
+### ✅ #342 — Firma le correzioni piccole del codice che aiutano Google a leggere il sito · ⏳ accodata 2026-12-11 10:28 · @seo · fatta 2026-12-11 20:45
+
+**Fatta il 2026-12-11 alle 20:45.** Le correzioni sono entrate nel sito con la richiesta mycity#437, sul tuo via delle 19:50. Prima di unirle sono girate tutte le prove del sito, verdi. La mappa per Google non ha più il negozio di prova, i negozi vuoti e la pagina della ricerca; le pagine private restano chiuse.
+
+**In parole semplici.** Le correzioni sono pronte in un file, controllate ma non ancora provate coi test. Nella mappa del sito c'è ancora il negozio finto, perché il codice lo cerca con un numero che non è il suo. La mappa dà a Google anche la ricerca interna e i negozi senza prodotti. Le regole per i motori non chiudono tre pagine private, per esempio i preferiti.
+
+**Cosa cambia per te.** Google riceve una mappa pulita: oggi i negozi dentro sarebbero 2, Pane Quotidiano e SDG Agenzia, senza il negozio di prova. Il sito vero non cambia finché tu non unisci.
+
+**Cosa devi fare tu.** Nella chat dell'Ufficio sulla SEO basta un «vai». Una sessione mette le correzioni in un ramo del sito, esegue i test e apre la richiesta di unione. Poi la unisci tu, entro venerdì 18/12.
+
+**Cosa non ho verificato.** I test non sono stati eseguiti: qui l'installazione dei pacchetti si è rotta tre volte. Si eseguono nel ramo, prima dell'unione. Il percorso «Home › Negozio» letto da Google resta con indirizzi a metà: sistemarlo chiede un cambio più grande.
+
+Cosa cambia: la mappa del sito smette di mandare Google sul negozio di prova, sui negozi vuoti e sulla pagina di ricerca, e le pagine private restano chiuse.
+Se va bene: Search Console mostra una mappa senza errori, e il lavoro sui prodotti preparati dal server parte su una base pulita.
+
+Dettagli: patch `consegne/seo/2026-12-11-correzioni-seo-piccole.patch` (8 file, +154 −15, base mycity 4234c20, `git apply --check` OK alle 10:28), nota `consegne/seo/2026-12-11-correzioni-seo-piccole.md`. Test nuovo `tests/unit/a-google-solo-pagine-che-servono.test.ts`, atteso 3 rossi su 4 sul codice vecchio: da eseguire. Correzioni a-e fatte (elenco negozi di prova in `lib/negozi-di-prova.ts` con l'id ffb27af9-ad17-42a5-8215-a7ad3dfe0224, negozi senza prodotti fuori dalla mappa, `/search` fuori, robots su `/admin` `/seller` `/rider` `/favorites` `/shared-cart` `/accetta-condizioni`, schema prodotto con `itemCondition` e indirizzo del venditore). La f (Breadcrumb con indirizzi assoluti) non fatta: il componente gira nel browser e `env.appUrl()` lì non funziona. Da valutare nel ramo: `'@type': 'Store'` più preciso in `app/store/[id]/page.tsx:95` (resto della A22). La card 282 resta separata: archivia il negozio nel database.

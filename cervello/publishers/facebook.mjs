@@ -44,7 +44,7 @@ export async function pubblica(voce, ctx) {
   if (N8N) {
     const r = await postJSON(N8N, { "Content-Type": "application/json" }, { canale: "facebook", testo, mediaRef: voce.mediaRef, fonte: "autopilot" });
     logRiga(true, "facebook", r.ok ? "inviato a n8n" : `errore ${r.status}`);
-    return esito("facebook", r.ok ? "inviato" : "errore", r.ok ? "via n8n" : `${r.status} ${r.text}`);
+    return esito("facebook", r.ok ? "inviato" : "errore", r.ok ? "via n8n" : `${r.status} ${r.text}`, r);
   }
 
   const r = voce.mediaRef
@@ -52,5 +52,5 @@ export async function pubblica(voce, ctx) {
     : await postJSON(`${GRAPH}/${PAGE}/feed`, { "Content-Type": "application/json" }, { message: testo, access_token: TOKEN });
 
   logRiga(true, "facebook", r.ok ? "pubblicato" : `errore ${r.status}`);
-  return esito("facebook", r.ok ? "inviato" : "errore", r.ok ? "" : `${r.status} ${r.text}`);
+  return esito("facebook", r.ok ? "inviato" : "errore", r.ok ? "" : `${r.status} ${r.text}`, r);
 }

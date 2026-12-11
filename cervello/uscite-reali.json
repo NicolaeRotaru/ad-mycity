@@ -129,6 +129,12 @@
       "cosa_fa": "Interroga api.resend.com/domains per sapere se la chiave email è viva",
       "cancello": "non-serve",
       "perche": "È una LETTURA di stato (GET sui domini configurati), non un invio: nessun messaggio parte e nessun destinatario viene toccato. Compare qui solo perché la forma cercata nomina il dominio di Resend. Se un giorno questo file dovesse mandare davvero una email, la voce va riportata a cancello: consenso."
+    },
+    {
+      "file": "cervello/sensore-search-console.mjs",
+      "cosa_fa": "Chiede a Google un token di sola lettura (oauth2.googleapis.com/token) e legge clic e impressioni di Search Console (searchAnalytics.query) per sc-domain:mycity-marketplace.com",
+      "cancello": "non-serve",
+      "perche": "Sono due LETTURE anche se viaggiano in POST: lo scambio del token con scope webmasters.readonly e la query di Search Console, che per contratto di Google si manda in POST ma non cambia niente. Nessun messaggio parte, nessun dato di MyCity o di persone esce, niente viene scritto da nessuna parte. Senza la chiave GSC_SERVICE_ACCOUNT_JSON non fa nessuna chiamata. Se un giorno il file dovesse inviare una sitemap o cambiare la proprietà, la voce va riportata a cancello: consenso."
     }
   ]
 }

@@ -1,0 +1,90 @@
+{
+  "id": "prova-regia-serranda",
+  "nota": "Prova di regia del 11/12/2026 (brief di Nicola: filmato AI sulla serranda che si alza la mattina, deve spiazzare). Filmato di marchio MyCity: nessun negozio vero, nessuna persona, nessuna insegna. Si prepara e si controlla; NON si genera e NON si pubblica senza la firma di Nicola.",
+  "obiettivo": "far rivedere il video da capo e far sentire che ogni serranda che sale è un negozio di Piacenza che tiene viva la città: marchio MyCity, non un negozio",
+  "chiusura": "Teniamo su le saracinesche. Insieme.",
+  "varianti": 3,
+  "musica": "musica.mp3",
+  "regia": {
+    "meccanismo": "conto-alla-rovescia",
+    "logline": "Chi guarda conta alla rovescia dentro un negozio buio, convinto di aspettare una sola serranda, e scopre che sale insieme a tutte le altre della via.",
+    "stile": "cinematic film still, closed shop interior before opening, deep blue shadows, one thin line of pale gold light, steel grey and gold colours, floating dust, soft film grain",
+    "svolta": "strada",
+    "rima": "filo",
+    "colonna": "sospeso"
+  },
+  "scene": [
+    {
+      "id": "filo",
+      "tipo": "genera",
+      "secondi": 2.4,
+      "immagine_prompt": "a thin line of pale light on a concrete floor under a closed rolling metal door, seen from inside a dark shop, cinematic film still, closed shop interior before opening, deep blue shadows, one thin line of pale gold light, steel grey and gold colours, floating dust, soft film grain",
+      "prompt": "fine dust drifts slowly through the thin line of light",
+      "camera": "ferma",
+      "scritta": "7"
+    },
+    {
+      "id": "bilancia",
+      "tipo": "genera",
+      "secondi": 2.8,
+      "immagine_prompt": "an old brass scale on a dark wooden counter, one edge touched by pale light, cinematic film still, closed shop interior before opening, deep blue shadows, one thin line of pale gold light, steel grey and gold colours, floating dust, soft film grain",
+      "prompt": "the scale pan sways very slightly and settles",
+      "camera": "avanti-lento",
+      "scritta": "6"
+    },
+    {
+      "id": "chiave",
+      "tipo": "genera",
+      "secondi": 2.8,
+      "immagine_prompt": "a single iron key hanging from a hook on a plaster wall, a faint glow on its edge, cinematic film still, closed shop interior before opening, deep blue shadows, one thin line of pale gold light, steel grey and gold colours, floating dust, soft film grain",
+      "prompt": "the key swings slowly and catches the light",
+      "camera": "panoramica-destra",
+      "scritta": "5"
+    },
+    {
+      "id": "sgabello",
+      "tipo": "genera",
+      "secondi": 2.8,
+      "immagine_prompt": "a top-down view of a wooden stool beside an empty counter, a long thin shadow across the floor, cinematic film still, closed shop interior before opening, deep blue shadows, one thin line of pale gold light, steel grey and gold colours, floating dust, soft film grain",
+      "prompt": "the thin shadow slowly slides across the floorboards",
+      "camera": "dall-alto",
+      "scritta": "4"
+    },
+    {
+      "id": "bordo",
+      "tipo": "genera",
+      "secondi": 2.8,
+      "immagine_prompt": "the bottom edge of the closed metal door with a slightly wider line of gold light beneath it, low angle from the floor, cinematic film still, closed shop interior before opening, deep blue shadows, one thin line of pale gold light, steel grey and gold colours, floating dust, soft film grain",
+      "prompt": "the line of light slowly widens along the floor",
+      "camera": "indietro-lento",
+      "scritta": "3"
+    },
+    {
+      "id": "vetro",
+      "tipo": "genera",
+      "secondi": 2.8,
+      "immagine_prompt": "a glass jar on a shelf catching a strip of gold light, dark shop behind it, cinematic film still, closed shop interior before opening, deep blue shadows, one thin line of pale gold light, steel grey and gold colours, floating dust, soft film grain",
+      "prompt": "the strip of light slowly climbs the glass",
+      "camera": "ferma",
+      "scritta": "2"
+    },
+    {
+      "id": "soglia",
+      "tipo": "genera",
+      "secondi": 2.8,
+      "immagine_prompt": "the metal door raised a hand-span above the floor seen from inside, bright blue morning street blurred beyond, cinematic film still, closed shop interior before opening, deep blue shadows, one thin line of pale gold light, steel grey and gold colours, floating dust, soft film grain",
+      "prompt": "the door lifts slowly and bright light spills across the floor",
+      "camera": "panoramica-sinistra",
+      "scritta": "1"
+    },
+    {
+      "id": "strada",
+      "tipo": "genera",
+      "secondi": 3.2,
+      "immagine_prompt": "a cobbled arcade street outside at first light, a long row of rolling metal doors each raised to a different height, warm gold light pouring out from under every one, plain bare plaster walls and an empty quiet street, cinematic film still, closed shop interior before opening, deep blue shadows, one thin line of pale gold light, steel grey and gold colours, floating dust, soft film grain",
+      "prompt": "fine morning mist drifts and the warm light spilling from the open doors grows slowly brighter",
+      "camera": "indietro-lento",
+      "scritta": "0"
+    }
+  ]
+}

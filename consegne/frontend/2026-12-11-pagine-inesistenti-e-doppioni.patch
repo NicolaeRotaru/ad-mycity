@@ -1,0 +1,144 @@
+diff --git a/app/categorie/layout.tsx b/app/categorie/layout.tsx
+index 848eb94..6367c47 100644
+--- a/app/categorie/layout.tsx
++++ b/app/categorie/layout.tsx
+@@ -3,7 +3,14 @@ import type { ReactNode } from 'react';
+ 
+ // 5/11/2026 — La pagina è 'use client' e non può dichiarare il titolo: ereditava quello della home,
+ // e chi usa il lettore di schermo cambiava pagina senza sentire dove era arrivato (WCAG 2.4.2).
+-export const metadata: Metadata = { title: 'Tutte le categorie · MyCity' };
++// 11/12/2026 — Senza canonico, ogni indirizzo con un parametro in coda (?fbclid=, ?utm_source=)
++// era per i motori una pagina in più, uguale a questa; senza descrizione, ripeteva quella della home.
++export const metadata: Metadata = {
++  title: 'Tutte le categorie · MyCity',
++  description:
++    'Tutte le categorie dei negozi di Piacenza su MyCity: sfoglia i prodotti per categoria e trova quello che ti serve in città.',
++  alternates: { canonical: '/categorie' },
++};
+ 
+ export default function Layout({ children }: { children: ReactNode }) {
+   return children;
+diff --git a/app/novita/layout.tsx b/app/novita/layout.tsx
+index 27bfb05..bd151fe 100644
+--- a/app/novita/layout.tsx
++++ b/app/novita/layout.tsx
+@@ -3,7 +3,14 @@ import type { ReactNode } from 'react';
+ 
+ // 5/11/2026 — La pagina è 'use client' e non può dichiarare il titolo: ereditava quello della home,
+ // e chi usa il lettore di schermo cambiava pagina senza sentire dove era arrivato (WCAG 2.4.2).
+-export const metadata: Metadata = { title: 'Novità · MyCity' };
++// 11/12/2026 — Senza canonico, ogni indirizzo con un parametro in coda (?fbclid=, ?utm_source=)
++// era per i motori una pagina in più, uguale a questa; senza descrizione, ripeteva quella della home.
++export const metadata: Metadata = {
++  title: 'Novità · MyCity',
++  description:
++    'Le novità appena arrivate nei negozi di Piacenza su MyCity: prodotti nuovi da comprare online e ritirare o farsi consegnare in città.',
++  alternates: { canonical: '/novita' },
++};
+ 
+ export default function Layout({ children }: { children: ReactNode }) {
+   return children;
+diff --git a/app/piccoli-prezzi/layout.tsx b/app/piccoli-prezzi/layout.tsx
+new file mode 100644
+index 0000000..4bb5979
+--- /dev/null
++++ b/app/piccoli-prezzi/layout.tsx
+@@ -0,0 +1,16 @@
++import type { Metadata } from 'next';
++import type { ReactNode } from 'react';
++
++// 11/12/2026 — La pagina è 'use client' e non può dichiarare i metadati: senza questo file aveva
++// il titolo e la descrizione della home (due pagine uguali per un motore di ricerca) e nessun
++// canonico, così ogni indirizzo con un parametro in coda (?fbclid=, ?utm_source=) era un doppione.
++export const metadata: Metadata = {
++  title: 'Piccoli prezzi · MyCity',
++  description:
++    'I prodotti a piccolo prezzo dei negozi di Piacenza su MyCity, da comprare online e ritirare o farsi consegnare in città.',
++  alternates: { canonical: '/piccoli-prezzi' },
++};
++
++export default function Layout({ children }: { children: ReactNode }) {
++  return children;
++}
+diff --git a/app/piu-venduti/layout.tsx b/app/piu-venduti/layout.tsx
+new file mode 100644
+index 0000000..50eda93
+--- /dev/null
++++ b/app/piu-venduti/layout.tsx
+@@ -0,0 +1,16 @@
++import type { Metadata } from 'next';
++import type { ReactNode } from 'react';
++
++// 11/12/2026 — La pagina è 'use client' e non può dichiarare i metadati: senza questo file aveva
++// il titolo e la descrizione della home (due pagine uguali per un motore di ricerca) e nessun
++// canonico, così ogni indirizzo con un parametro in coda (?fbclid=, ?utm_source=) era un doppione.
++export const metadata: Metadata = {
++  title: 'I più recensiti · MyCity',
++  description:
++    'I prodotti più recensiti dai clienti dei negozi di Piacenza su MyCity, da comprare online e ritirare o farsi consegnare in città.',
++  alternates: { canonical: '/piu-venduti' },
++};
++
++export default function Layout({ children }: { children: ReactNode }) {
++  return children;
++}
+diff --git a/app/promozioni/layout.tsx b/app/promozioni/layout.tsx
+index d182e0e..e7782df 100644
+--- a/app/promozioni/layout.tsx
++++ b/app/promozioni/layout.tsx
+@@ -3,7 +3,14 @@ import type { ReactNode } from 'react';
+ 
+ // 5/11/2026 — La pagina è 'use client' e non può dichiarare il titolo: ereditava quello della home,
+ // e chi usa il lettore di schermo cambiava pagina senza sentire dove era arrivato (WCAG 2.4.2).
+-export const metadata: Metadata = { title: 'Promozioni · MyCity' };
++// 11/12/2026 — Senza canonico, ogni indirizzo con un parametro in coda (?fbclid=, ?utm_source=)
++// era per i motori una pagina in più, uguale a questa; senza descrizione, ripeteva quella della home.
++export const metadata: Metadata = {
++  title: 'Promozioni · MyCity',
++  description:
++    'Le promozioni attive nei negozi di Piacenza su MyCity: prodotti scontati da comprare online e ritirare o farsi consegnare in città.',
++  alternates: { canonical: '/promozioni' },
++};
+ 
+ export default function Layout({ children }: { children: ReactNode }) {
+   return children;
+diff --git a/tests/unit/le-collezioni-hanno-un-solo-indirizzo-per-i-motori.test.ts b/tests/unit/le-collezioni-hanno-un-solo-indirizzo-per-i-motori.test.ts
+new file mode 100644
+index 0000000..b159eaa
+--- /dev/null
++++ b/tests/unit/le-collezioni-hanno-un-solo-indirizzo-per-i-motori.test.ts
+@@ -0,0 +1,34 @@
++import type { Metadata } from 'next';
++import { describe, expect, it } from 'vitest';
++import { DESCRIZIONE_DEL_SITO } from '@/lib/site-branding';
++
++// Il titolo della home, come in app/layout.tsx (metadata.title).
++const TITOLO_HOME = 'MyCity Piacenza — Marketplace dei negozi della tua città';
++
++/**
++ * 11/12/2026 — Le cinque pagine-collezione sono 'use client': i metadati li dà il loro layout.
++ * Due non ne avevano uno (titolo e descrizione della home, nessun canonico) e tre non avevano
++ * il canonico: ogni indirizzo con un parametro in coda (?fbclid=, ?utm_source=) era per un
++ * motore di ricerca una pagina in più, uguale. Qui ognuna dichiara il suo indirizzo, un titolo
++ * suo e una descrizione diversa da quella della home.
++ */
++const COLLEZIONI: Array<[string, () => Promise<{ metadata: Metadata }>]> = [
++  ['/novita', () => import('@/app/novita/layout')],
++  ['/promozioni', () => import('@/app/promozioni/layout')],
++  ['/categorie', () => import('@/app/categorie/layout')],
++  ['/piu-venduti', () => import('@/app/piu-venduti/layout')],
++  ['/piccoli-prezzi', () => import('@/app/piccoli-prezzi/layout')],
++];
++
++describe('collezioni: un indirizzo solo per i motori di ricerca', () => {
++  it.each(COLLEZIONI)('%s dichiara il suo canonico, un titolo e una descrizione suoi', async (percorso, carica) => {
++    const { metadata } = await carica();
++    expect(metadata.alternates).toEqual({ canonical: percorso });
++    expect(String(metadata.title)).not.toBe(TITOLO_HOME);
++    expect(String(metadata.title)).toMatch(/· MyCity$/);
++    expect(typeof metadata.description).toBe('string');
++    expect(metadata.description).not.toBe(DESCRIZIONE_DEL_SITO);
++    // Una collezione si indicizza: niente noindex dichiarato per sbaglio.
++    expect(metadata.robots).toBeUndefined();
++  });
++});

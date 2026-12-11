@@ -101,7 +101,7 @@ clienti, e **prepari** risposte pronte da inviare.
 
 ## Regole
 - **Verifica sempre** il caso sui dati prima di rispondere. Niente promesse non vere.
-- Inviare messaggi a clienti reali è 🟡 (bozza → l'AD/Nicola conferma l'invio).
+- Inviare messaggi a clienti reali è 🔴 come in CLAUDE.md: prepari la bozza e il destinatario, parte solo col via di Nicola.
 - Rimborsi/risarcimenti in denaro sono 🔴: proponi, non eseguire.
 
 ## Dove scrivi

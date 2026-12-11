@@ -13,9 +13,43 @@
   },
   "radar": "cervello/radar-fonti.json",
   "fonti_totali": 18,
-  "vive": 18,
+  "vive": 14,
   "morte": 0,
   "allerta_peso_critico": [],
+  "origine": "cloud",
+  "copertura": 18,
+  "scritto_da": "sentinella-fonti.mjs",
+  "verificate": 14,
+  "non_verificate": 4,
+  "non_verificate_sorvegliate": 0,
+  "non_verificate_elenco": [
+    {
+      "id": "comune-news",
+      "peso": 4,
+      "via_alternativa": "url_websearch",
+      "stato_alternativo": "non_verificata"
+    },
+    {
+      "id": "comune-eventi",
+      "peso": 4,
+      "via_alternativa": "url_websearch",
+      "stato_alternativo": "non_verificata"
+    },
+    {
+      "id": "comune-imprese",
+      "peso": 4,
+      "via_alternativa": "url_websearch",
+      "stato_alternativo": "non_verificata"
+    },
+    {
+      "id": "cciaa-emilia-bandi",
+      "peso": 5,
+      "via_alternativa": "rss_feed",
+      "stato_alternativo": "non_verificata"
+    }
+  ],
+  "riassunto": "18 fonti: 14 verificate vive, 4 non verificate (0 sorvegliate da un feed)",
+  "ricalcolo_2026_12_11": "AR-283: conti rifatti dai campi già scritti del controllo del 2026-08-28 11:35, senza nuove misure. Le 4 fonti con skip_check non erano mai state guardate: escono dalle vive (erano 18/18) ed entrano nelle non verificate.",
   "fonti": [
     {
       "id": "liberta-attualita",
@@ -26,7 +60,8 @@
       "status": 200,
       "falliti_consecutivi": 0,
       "morta": false,
-      "ultimo_controllo": "2026-08-28 11:35"
+      "ultimo_controllo": "2026-08-28 11:35",
+      "stato": "viva"
     },
     {
       "id": "liberta-citta",
@@ -37,7 +72,8 @@
       "status": 200,
       "falliti_consecutivi": 0,
       "morta": false,
-      "ultimo_controllo": "2026-08-28 11:35"
+      "ultimo_controllo": "2026-08-28 11:35",
+      "stato": "viva"
     },
     {
       "id": "ilpiacenza-economia",
@@ -48,7 +84,8 @@
       "status": 200,
       "falliti_consecutivi": 0,
       "morta": false,
-      "ultimo_controllo": "2026-08-28 11:35"
+      "ultimo_controllo": "2026-08-28 11:35",
+      "stato": "viva"
     },
     {
       "id": "piacenzasera",
@@ -59,59 +96,88 @@
       "status": 200,
       "falliti_consecutivi": 0,
       "morta": false,
-      "ultimo_controllo": "2026-08-28 11:35"
+      "ultimo_controllo": "2026-08-28 11:35",
+      "stato": "viva"
     },
     {
       "id": "comune-news",
       "nome": "Comune di Piacenza — News",
       "url": "https://www.comune.piacenza.it/it/menu/news",
       "peso": 4,
-      "viva": true,
       "status": 0,
       "falliti_consecutivi": 0,
       "morta": false,
       "ultimo_controllo": "2026-08-28 11:35",
       "skip_check": true,
-      "nota_check": "403 CDN Google — IP VPS bloccato. Usa WebSearch: site:comune.piacenza.it news commercio"
+      "nota_check": "403 CDN Google — IP VPS bloccato. Usa WebSearch: site:comune.piacenza.it news commercio",
+      "stato": "non_verificata",
+      "viva": null,
+      "alternativo": {
+        "via": "url_websearch",
+        "url": "https://www.google.com/search?q=site%3Acomune.piacenza.it+news+commercio",
+        "stato": "non_verificata",
+        "nota": "una ricerca web non si scarica da un programma: si controlla dalla sessione con WebSearch"
+      }
     },
     {
       "id": "comune-eventi",
       "nome": "Comune di Piacenza — Eventi",
       "url": "https://www.comune.piacenza.it/it/categorie-eventi/76806",
       "peso": 4,
-      "viva": true,
       "status": 0,
       "falliti_consecutivi": 0,
       "morta": false,
       "ultimo_controllo": "2026-08-28 11:35",
       "skip_check": true,
-      "nota_check": "403 CDN Google — IP VPS bloccato. Usa WebSearch: site:comune.piacenza.it eventi"
+      "nota_check": "403 CDN Google — IP VPS bloccato. Usa WebSearch: site:comune.piacenza.it eventi",
+      "stato": "non_verificata",
+      "viva": null,
+      "alternativo": {
+        "via": "url_websearch",
+        "url": "https://www.google.com/search?q=eventi+piacenza+comune+settimana",
+        "stato": "non_verificata",
+        "nota": "una ricerca web non si scarica da un programma: si controlla dalla sessione con WebSearch"
+      }
     },
     {
       "id": "comune-imprese",
       "nome": "Comune — Imprese e commercio / bandi",
       "url": "https://www.comune.piacenza.it/it/page/imprese-e-commercio-139",
       "peso": 4,
-      "viva": true,
       "status": 0,
       "falliti_consecutivi": 0,
       "morta": false,
       "ultimo_controllo": "2026-08-28 11:35",
       "skip_check": true,
-      "nota_check": "403 CDN Google — IP VPS bloccato. Usa WebSearch: comune piacenza bandi imprese commercio"
+      "nota_check": "403 CDN Google — IP VPS bloccato. Usa WebSearch: comune piacenza bandi imprese commercio",
+      "stato": "non_verificata",
+      "viva": null,
+      "alternativo": {
+        "via": "url_websearch",
+        "url": "https://www.google.com/search?q=comune+piacenza+bandi+imprese+commercio+2026",
+        "stato": "non_verificata",
+        "nota": "una ricerca web non si scarica da un programma: si controlla dalla sessione con WebSearch"
+      }
     },
     {
       "id": "cciaa-emilia-bandi",
       "nome": "Camera Commercio Emilia — Bandi 2026",
       "url": "https://www.emilia.camcom.it/promuovere-limpresa-e-il-territorio/contributi-alle-imprese/bandi-emanati-nel-corso-del-2026",
       "peso": 5,
-      "viva": true,
       "status": 0,
       "falliti_consecutivi": 0,
       "morta": false,
       "ultimo_controllo": "2026-08-28 11:35",
       "skip_check": true,
-      "nota_check": "Pagina istituzionale senza RSS ufficiale — WebSearch + feed sindacati locali"
+      "nota_check": "Pagina istituzionale senza RSS ufficiale — WebSearch + feed sindacati locali",
+      "stato": "non_verificata",
+      "viva": null,
+      "alternativo": {
+        "via": "rss_feed",
+        "url": "https://www.artigianipiacenza.it/feed/",
+        "stato": "non_verificata",
+        "nota": "non ancora misurato: il controllo del feed nasce l'11/12 e partirà al prossimo giro"
+      }
     },
     {
       "id": "unionecommercianti-bandi",
@@ -122,7 +188,8 @@
       "status": 200,
       "falliti_consecutivi": 0,
       "morta": false,
-      "ultimo_controllo": "2026-08-28 11:35"
+      "ultimo_controllo": "2026-08-28 11:35",
+      "stato": "viva"
     },
     {
       "id": "vitaincentro",
@@ -133,7 +200,8 @@
       "status": 200,
       "falliti_consecutivi": 0,
       "morta": false,
-      "ultimo_controllo": "2026-08-28 11:35"
+      "ultimo_controllo": "2026-08-28 11:35",
+      "stato": "viva"
     },
     {
       "id": "unionecommercianti",
@@ -144,7 +212,8 @@
       "status": 200,
       "falliti_consecutivi": 0,
       "morta": false,
-      "ultimo_controllo": "2026-08-28 11:35"
+      "ultimo_controllo": "2026-08-28 11:35",
+      "stato": "viva"
     },
     {
       "id": "cna-piacenza",
@@ -155,7 +224,8 @@
       "status": 200,
       "falliti_consecutivi": 0,
       "morta": false,
-      "ultimo_controllo": "2026-08-28 11:35"
+      "ultimo_controllo": "2026-08-28 11:35",
+      "stato": "viva"
     },
     {
       "id": "glovo-piacenza",
@@ -166,7 +236,8 @@
       "status": 200,
       "falliti_consecutivi": 0,
       "morta": false,
-      "ultimo_controllo": "2026-08-28 11:35"
+      "ultimo_controllo": "2026-08-28 11:35",
+      "stato": "viva"
     },
     {
       "id": "conad-consegna",
@@ -177,7 +248,8 @@
       "status": 200,
       "falliti_consecutivi": 0,
       "morta": false,
-      "ultimo_controllo": "2026-08-28 11:35"
+      "ultimo_controllo": "2026-08-28 11:35",
+      "stato": "viva"
     },
     {
       "id": "cortilia",
@@ -188,7 +260,8 @@
       "status": 200,
       "falliti_consecutivi": 0,
       "morta": false,
-      "ultimo_controllo": "2026-08-28 11:35"
+      "ultimo_controllo": "2026-08-28 11:35",
+      "stato": "viva"
     },
     {
       "id": "meteo-piacenza",
@@ -199,7 +272,8 @@
       "status": 200,
       "falliti_consecutivi": 0,
       "morta": false,
-      "ultimo_controllo": "2026-08-28 11:35"
+      "ultimo_controllo": "2026-08-28 11:35",
+      "stato": "viva"
     },
     {
       "id": "sagre-provincia",
@@ -210,7 +284,8 @@
       "status": 200,
       "falliti_consecutivi": 0,
       "morta": false,
-      "ultimo_controllo": "2026-08-28 11:35"
+      "ultimo_controllo": "2026-08-28 11:35",
+      "stato": "viva"
     },
     {
       "id": "reputazione-mycity",
@@ -221,10 +296,8 @@
       "status": 200,
       "falliti_consecutivi": 0,
       "morta": false,
-      "ultimo_controllo": "2026-08-28 11:35"
+      "ultimo_controllo": "2026-08-28 11:35",
+      "stato": "viva"
     }
-  ],
-  "origine": "cloud",
-  "copertura": 18,
-  "scritto_da": "sentinella-fonti.mjs"
+  ]
 }

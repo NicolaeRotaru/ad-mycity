@@ -1429,7 +1429,98 @@ export function misura(testo, { noteAGlossario = null, testoGlossario = null, pr
     }
   }
 
+  // AR-329 — i comandi si guardano nel testo INTERO: di solito stanno sotto «Dettagli tecnici», cioè
+  // proprio nella parte che il resto della misura non legge come prosa. Ed è da lì che Nicola incolla.
+  for (const c of comandiCheIngannano(testo)) problemi.push(c);
+
   return { problemi, avvisi, testoLungo, parole, minuti: minutiStimati, glossarioCieco, fuoriGlossario: [...fuoriGlossario.keys()] };
+}
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// AR-329 — I COMANDI DA INCOLLARE NON CONTENGONO SEGNAPOSTI TRAVESTITI DA PERCORSI VERI.
+//
+// Il 27/7 verso le 11:20 ho scritto a Nicola «cd /percorso/di/ad-mycity && nano .claude/settings.json».
+// Lui l'ha incollato dal telefono: il `cd` è fallito senza che se ne accorgesse, la shell è rimasta
+// nella home e `nano` ha aperto ~/.claude/settings.json — la configurazione del SUO terminale, un file
+// omonimo che con MyCity non c'entra. Era a un tasto dal modificare il file sbagliato. Il percorso
+// vero esisteva ed era scritto in cervello/vps/SETUP-VPS.md: non l'avevo controllato.
+//
+// Il freno guarda i comandi (blocchi di codice, righe che iniziano con «$», pezzi fra apici inversi
+// che cominciano con un comando di shell) e ferma due cose:
+//   1) un percorso con dentro un segnaposto che ha la FORMA di un percorso vero («/percorso/di/…»,
+//      «/path/to/…», «/tuo-…», «/your-…», «/esempio/…»). Un segnaposto ammesso è impossibile da
+//      incollare per sbaglio: tutto MAIUSCOLO (TUO_PERCORSO) o fra parentesi angolari (<cartella>),
+//      che la shell rifiuta ad alta voce;
+//   2) un `cd` da solo su una riga, seguito da altri comandi su righe separate: se il `cd` fallisce, il
+//      resto parte lo stesso nella cartella sbagliata. I comandi in sequenza si legano con `&&`.
+
+const COMANDO_DI_SHELL = /^\s*(?:\$\s+)?(?:sudo\s+)?(?:cd|nano|vim?|vi|cat|less|cp|mv|rm|mkdir|ls|node|npm|npx|git|bash|sh|chmod|chown|open|code|curl|wget|source|export|systemctl|ssh|scp|python3?|pnpm|bats)\b/;
+const PERCORSO_SEGNAPOSTO = [
+  /\/(?:percorso|path)\/(?:di|del|della|dello|al|alla|to|of)(?:\/|\b)/i,
+  /\/(?:percorso|path)(?:\/|\s|$|["'`])/i,
+  /\/(?:tuo|tua|tuoi|tue|your|vostro|vostra)[-_./a-z]/i,
+  /\/(?:esempio|example|nome[-_](?:utente|cartella|repo|progetto)|user[-_]?name|cartella)(?:\/|\s|$|["'`])/i,
+];
+
+/** Le righe-comando del testo: blocchi di codice, righe «$ …», apici inversi che iniziano con un comando. */
+export function righeComando(testo) {
+  const righe = String(testo || "").split("\n");
+  const out = [];
+  let dentro = false;
+  let blocco = 0;
+  righe.forEach((r, i) => {
+    if (/^\s*```/.test(r)) {
+      dentro = !dentro;
+      if (dentro) blocco += 1;
+      return;
+    }
+    if (dentro) {
+      if (r.trim() && !/^\s*#/.test(r)) out.push({ riga: i + 1, comando: r.trim(), blocco });
+      return;
+    }
+    if (/^\s*\$\s+\S/.test(r)) out.push({ riga: i + 1, comando: r.trim().replace(/^\$\s+/, ""), blocco: -(i + 1) });
+    for (const m of r.matchAll(/`([^`\n]+)`/g)) {
+      if (COMANDO_DI_SHELL.test(m[1])) out.push({ riga: i + 1, comando: m[1].trim(), blocco: -(i + 1) });
+    }
+  });
+  return out;
+}
+
+/**
+ * I comandi da incollare che ingannano chi li incolla. Pura: il test la esegue sul testo.
+ * @param {string} testo
+ * @returns {{riga: number, tipo: "comando-segnaposto"|"cd-senza-e-e", trovato: string, dico: string}[]}
+ */
+export function comandiCheIngannano(testo) {
+  const fuori = [];
+  const cmd = righeComando(testo);
+  for (const c of cmd) {
+    const finto = PERCORSO_SEGNAPOSTO.find((re) => re.test(c.comando));
+    if (finto) {
+      fuori.push({
+        riga: c.riga,
+        tipo: "comando-segnaposto",
+        trovato: c.comando.slice(0, 90),
+        dico: "un percorso finto con la forma di uno vero: se lo incolla, il comando fallisce in silenzio o apre un file omonimo. Scrivi il percorso vero (verificato nel repo), oppure un segnaposto impossibile da incollare: TUO_PERCORSO in maiuscolo",
+      });
+    }
+  }
+  // Il `cd` da solo, seguito da altre righe di comando nello stesso blocco: se fallisce, il resto parte lo stesso.
+  for (let i = 0; i < cmd.length - 1; i++) {
+    const a = cmd[i];
+    const b = cmd[i + 1];
+    const senzaNota = a.comando.replace(/\s+#.*$/, "");
+    if (a.blocco > 0 && a.blocco === b.blocco && /^(?:sudo\s+)?cd\s+\S+\s*$/.test(senzaNota)) {
+      fuori.push({
+        riga: a.riga,
+        tipo: "cd-senza-e-e",
+        trovato: `${a.comando} ⏎ ${b.comando}`.slice(0, 90),
+        dico: "un cd da solo su una riga: se fallisce, il comando dopo parte nella cartella sbagliata. Legali con && sulla stessa riga",
+      });
+    }
+  }
+  return fuori;
 }
 
 /** Il voto di difficoltà: problemi per 100 parole. Confrontabile fra testi di lunghezza diversa. */
@@ -1795,6 +1886,8 @@ function main() {
     "parola-mia": "🗣️  parole mie, fuori dal glossario",
     incisi: "🧩 due idee dentro una frase sola",
     sottinteso: "🕳️  do per scontato quello che ha visto solo la macchina",
+    "comando-segnaposto": "🪤 un comando da incollare con dentro un percorso finto",
+    "cd-senza-e-e": "⛓️  comandi in sequenza su righe separate: legali con &&",
   };
   console.log(`❌ ${problemi.length} punti che costringono Nicola a rileggere\n`);
   for (const tipo of Object.keys(etichette)) {

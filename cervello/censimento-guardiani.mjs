@@ -113,6 +113,8 @@ export const DESCRIZIONI = {
 
   // ── La macchina impara o accumula? ────────────────────────────────────────
   "chiusura-loop": { famiglia: "apprendimento", cosa: "Un reparto che dice FATTO deve lasciare l'esito nel suo quaderno: senza, il lavoro non ha insegnato niente." },
+  "sala-voce-check": { famiglia: "apprendimento", cosa: "Se nel canale di squadra parla quasi sempre una voce sola, il giro lo dice: un canale con una voce sola è un diario, non una squadra." },
+  "consenso-azione": { famiglia: "apprendimento", cosa: "Ogni cosa da firmare tiene la sua identità anche quando il titolo cambia: una firma non può finire sulla card sbagliata." },
   "apprendimento-guardiano": { famiglia: "apprendimento", cosa: "Misura se le lezioni diventano regole o restano un archivio: accumulare non è imparare." },
   "correzione-nicola-gate": { famiglia: "apprendimento", cosa: "Conta quante correzioni di Nicola sono ancora senza un freno automatico proprio (gate): l'area più ripetuta della memoria, resa un numero che il giro non può ignorare." },
   "cristallizza-apprendimento": { famiglia: "apprendimento", cosa: "Prende le lezioni mature e le trasforma in principi scritti nei mansionari, dove valgono sempre." },
