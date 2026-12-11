@@ -65,7 +65,10 @@
    "ramo": "claude/gallant-babbage-b7k53y-duecento-m08",
    "onda": 1,
    "titolo": "N08",
-   "partenza": "2026-12-11 10:12"
+   "partenza": "2026-12-11 10:12",
+   "punta": "c874d2e7824fe9f909e7a06d8a6b6b226b2e4c91",
+   "testa": "35417c6b8f0ab3b7e43d1116960c8b4ad5cd27b3",
+   "finita": true
   },
   "R09": {
    "id": "session_015BmpnWduRzpqhsUjRxf1Vz",
@@ -102,7 +105,8 @@
    "ramo": "claude/gallant-babbage-b7k53y-duecento-k02",
    "partenza": "35efb780351f850002b0f20ef32017cbad3fc15e",
    "riparatori": [
-    "R05"
+    "R05",
+    "R08"
    ],
    "titolo": "K02"
   }

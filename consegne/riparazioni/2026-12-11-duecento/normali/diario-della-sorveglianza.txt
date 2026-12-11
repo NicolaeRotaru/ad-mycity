@@ -77,3 +77,17 @@
 2026-12-11 11:25 · R03, R06 · rami fermi 20 min, sessioni RUNNING coi revisori interni in corso · nessuna azione; R05 «blocked» = domande per Nicola a lavoro finito
 2026-12-11 11:28 · K01 · verdetto su R09: 9 reggono, 011 non regge, 005 parziale → giro di correzione a R09; K02 chiede la lettura della regola delle prove comuni (R05-004): alla lettera, non regge
 2026-12-11 11:29 · R01 · giro di correzione 011 consegnato (9,94 $) · dato a K01 per il ricollaudo
+2026-12-11 11:29 · R01 · in lavoro FINITA · guardia ✅ · referto ✅ 12 voci · unione (sotto) · nessuna
+2026-12-11 11:29 · R02 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:29 · R03 · in lavoro · guardia ✅ · referto ⏳ 15 voci · unione (sotto) · nessuna
+2026-12-11 11:29 · R04 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:29 · R05 · in lavoro FINITA · guardia ✅ · referto ✅ 12 voci · unione (sotto) · nessuna
+2026-12-11 11:29 · R06 · in lavoro · guardia ✅ · referto ⏳ 16 voci · unione (sotto) · nessuna
+2026-12-11 11:29 · R07 · in lavoro FINITA · guardia ✅ · referto ✅ 12 voci · unione (sotto) · nessuna
+2026-12-11 11:29 · R08 · in lavoro FINITA · guardia ✅ · referto ✅ 15 voci · unione (sotto) · nessuna
+2026-12-11 11:29 · R09 · in lavoro FINITA · guardia ✅ · referto ✅ 15 voci · unione (sotto) · nessuna
+2026-12-11 11:29 · R10 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:29 · K01 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-11 11:29 · K02 · ramo non ancora spinto · guardia – · collaudo – · nessuna
+2026-12-11 11:29 · onda 1 · prova-unione ✅
+2026-12-11 11:30 · R08 · finita (10,27 $) · guardia ✅ · referto 15 di 15 ✅ · unione di prova ✅ · dato a K02
