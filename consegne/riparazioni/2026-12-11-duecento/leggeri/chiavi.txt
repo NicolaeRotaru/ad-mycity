@@ -1,0 +1,165 @@
+accessibilita|nella scheda del negozio, aprendo «scrivi la partita iva» il cursore si perde, e invio non salva
+accessibilita|in prodotti da inserire il bottone che apre «quantità e orari» non dice se è aperto, e «vedi la vetrina» apre un'altra scheda senza avvisare
+accessibilita|il nuovo avviso «trascina il segnaposto sul negozio» non ha una strada da tastiera, e il lettore di schermo chiama il segnaposto «marker»
+accessibilita-visiva|le scelte non selezionate di quantità, giorni e momenti non hanno un bordo visibile: sembrano testo, non bottoni
+ai-endpoints|il riassunto delle recensioni con l'intelligenza artificiale, se il modello risponde vuoto, dà al negozio un riassunto vuoto come se fosse riuscito
+api-backend|l'indirizzo del negozio si salva com'è scritto, senza la città che «cerca» aggiunge e trova: la scheda del nuovo cliente arriva con la città vuota
+api-backend|se la lettura degli appuntamenti cade, «prodotti da inserire» dice «non fissato, chiamalo» e rimette in lista i negozi archiviati, senza avvisare nessuno
+api-backend|nei preventivi col link, se cade la lettura dei contanti sparisce il tasto «ferma l'abbonamento» e nessuno sa che la lettura è caduta
+api-backend|se il salvataggio di quantità e orari non riesce, il messaggio dà sempre la colpa a una modifica del database mancante, e l'errore resta solo nella console
+api-backend|durante l'appuntamento, il negozio dove si trova nicola scende in fondo alla lista, sotto quelli senza appuntamento
+api-backend|quando lo staff nasconde una recensione, l'autore riceve un avviso senza il motivo e senza come contestarlo
+api-backend|l'allarme sulle cancellazioni account non eseguite arriva quattro volte al giorno invece di una
+api-backend|il sorvegliante guarda sempre le stesse prime venti anomalie: oltre quelle, una nuova non suona mai
+api-backend|il giro che annulla gli ordini non accettati risponde «tutto a posto» anche quando il rimborso fallisce a ogni giro
+api-backend|se il database non risponde, chi chiede un reso legge «ordine non trovato» o «l'articolo non è di quest'ordine»
+api-backend|con la carta, se il database non risponde, la cassa dice «prodotti non trovati» o «variante non valida»
+api-backend|se il servizio di posta ha un intoppo, l'email di nuovo reso al negozio e quella di reso rifiutato al cliente si perdono, mentre le altre due email dei resi tornano in coda
+api-backend|se il database non risponde, la pagina dell'account dice che non c'è nessuna cancellazione in corso anche quando c'è
+api-backend|quando il database ha un guasto, registrare i contanti dichiarati dal fattorino risponde «ordine non trovato»
+api-backend|se il database non risponde, caricare un prodotto per un negozio vero dal pannello dice «negozio di destinazione non valido»
+api-backend|le righe del registro «chi ha cambiato cosa» scritte dall'ai partono senza essere aspettate e su vercel possono perdersi
+api-backend|la lettura del prodotto da foto e altre dieci rotte rispondono «dati non validi» a un corpo troppo grande, e la foto dice «formato sbagliato» per qualunque errore
+api-backend|l'aggiornamento dei prezzi esterni parte dopo la risposta senza la regola del progetto, e su vercel può morire a metà
+api-backend|con più di otto foto, «ordina le foto con l'ai» dice «foto riordinate» e non riordina niente
+api-backend|le due rotte delle foto chiamano «json non valido» un corpo troppo grande
+api-backend|nella ricerca utenti dell'amministratore un asterisco vale «qualunque cosa»
+api-backend|con n8n giù l'agente vede un elenco di schede vuoto, uguale a «non ne hai»
+api-backend|due rifiuti che non passano mai rispondono «riprova fra poco», così l'agente e il modulo 12 ritentano all'infinito
+api-backend|la pagina dello stato servizi smette di aspettare database e pagamenti dopo 3,5 secondi, ma le loro chiamate restano aperte
+api-backend|in sviluppo e nelle prove la partita iva salvata dal negozio risulta sempre non valida
+api-backend|nella chat assistenza la scheda da approvare mostra un prezzo nuovo che il server poi rifiuta, senza avvisare prima
+api-backend|nel cruscotto di oggi la mezzanotte dipende dall'orologio del telefono dell'amministratore
+api-backend|dopo aver riaccettato i termini, chi aveva un indirizzo lungo torna alla home invece che alla cassa o alla pagina del negozio
+architettura|la mappa dell'agente decide da sola se un negozio si vede sul marketplace, e non conosce la scelta «no, solo i servizi»
+architettura|le regole nuove che confrontano gli attributi «come fa il database» non hanno nessuna prova: tolte quattro righe una alla volta, le 243 prove restano verdi
+architettura|la riga della coda della posta si scrive in due funzioni copiate, col nome del modello ripetuto in tre file, e le due copie sono già diverse
+architettura|due azioni scritte nel registro amministrativo mancano dal catalogo: il conto stripe da chiudere di un account cancellato non si può filtrare e sparisce dopo 200 righe
+coerenza-brand|le quattro email dei resi partono nude, senza la testata mycity e senza il piede con privacy e preferenze che hanno tutte le altre email
+deploy-sre|il cancello di main conta come passate le prove nel browser col database di prova anche quando non ne ha girata nessuna
+flussi-conversione|la lista dei negozi da riempire dice «chiamalo» e «approvi il negozio» ma non dà né il telefono né il link per approvare
+flussi-conversione|nel modulo del venditore l’abbonamento parte già su «nessuno»: basta toccare «sì, su mycity» per mandare al titolare un link «solo mycity» che dal link non può cambiare
+flussi-conversione|alla focaccia in vendita mancano allergeni e ingredienti, ma la frase per salvare nomina solo gli allergeni: il negoziante viene respinto due volte
+frontend-ux|dopo l'invio, /sell dice al negozio di «continuare a comprare» e non che può già preparare vetrina e prodotti (modalità demo)
+microcopy|il campo indirizzo del negozio suggerisce «es. via roma 1, milano», una città dove il selettore rifiuta il negozio
+microcopy|la disponibilità si chiede sempre «in pezzi», anche quando il prezzo è al chilo, al litro o ogni 100 g
+microcopy|il fattorino che apre «vendi su mycity» legge un consiglio da collaudatore: «per una prova… finestra in incognito»
+microcopy|fermare l'abbonamento in contanti chiede di valutare un caso che la riga non mostra, e dopo non dice cosa è successo
+microcopy|se il salvataggio di quantità e orari non va, nicola legge «manca la migrazione 999zn nel database»
+microcopy|il titolare che ha scelto solo i servizi legge «su mycity entri gratis» e «vendere da subito», proprio sopra «il tuo negozio non compare sul marketplace»
+microcopy|al passo del codice il riepilogo dimentica mycity, chiama «solo mycity» una cosa mai vista prima e offre «cambia» su scelte che non si cambiano
+microcopy|sul link del preventivo il riquadro chiede «di quali servizi hai bisogno?» anche quando i servizi sono fermi e non si possono scegliere
+microcopy|il commento in testa al listino dice ancora «solo canone e niente percentuale», e il flusso delle bozze copia da lì
+microcopy|l'allarme sulle cancellazioni ferme è scritto senza accenti né apostrofi
+navigazione-gerarchia|inserendo i prodotti da «prodotti da inserire», il menu laterale accende «prodotti» invece della voce da cui si è arrivati
+navigazione-gerarchia|sulla mappa dei clienti può sparire pane quotidiano, il punto da cui la pagina misura tutte le distanze
+navigazione-gerarchia|in modifica la frase che dice cosa manca sta sopra la linea che chiude l'anteprima, staccata dal tasto salva dal menu «stato»
+pagamenti-stripe|con la posta spenta, l'email del rimborso partita dal webhook è in coda, ma la campanella dice «non può andare in coda, avvisa tu»
+pagamenti-stripe|se l'account del negozio non esiste più, il «nuovo ordine» va in coda e la campanella dice «è in coda», ma il giro della posta lo butta senza dirlo
+pagamenti-stripe|la campanella della posta spenta dice «è in coda» anche quando la scrittura in coda è fallita: ora c'è la prova che diventa rossa
+pagamenti-stripe|il reclamo dice al negozio e all'amministratore che il bonifico resta fermo anche quando è già partito
+pagamenti-stripe|quando si apre una contestazione e lo storno del compenso del fattorino non riesce, nessuno lo sa
+pagamenti-stripe|se fallisce il versamento di stripe sul conto di mycity, l'avviso dice che è il bonifico di un negozio sconosciuto
+performance-percepita|il modulo del prodotto aperto da «prodotti da inserire» si disegna prima nella versione generica, poi cambia
+privacy-legale|nel pannello lo staff decide se nascondere una recensione vedendo testo e voto ma non le sue foto
+privacy-legale|la pulizia dei buoni regalo mai pagati si spegne in silenzio con qualunque tabella mancante
+qa-flussi|la campanella della posta spenta riscritta il 2 dicembre non arriva mai: ne parte prima un'altra con la stessa chiave, e la prova resta verde su un testo che nessuno legge
+qa-flussi|a ogni negozio nuovo nicola riceve «approva da utenti», ma col modulo corto mancano sempre i dati di chi firma e l'approvazione fallisce
+qa-flussi|un negozio vero della provincia (fiorenzuola, castel san giovanni) si sente dire «cerca di nuovo l'indirizzo» e gira a vuoto: nessuna strada d'uscita
+qa-flussi|la riga che fa entrare gratis i negozi «solo mycity» segnati prima della migrazione nuova non ha nessuna prova: togliendola restano verdi 371 prove
+qa-flussi|il debito del negozio dopo il bonifico del lunedì ha due strade senza prova: il bonifico segnato mentre il rimborso esce, e la quota che non si riesce a scrivere sull'ordine
+qa-flussi|la prova «lo stesso rimborso ripreso scrive un debito solo» non arriva mai alla scrittura del debito: resta verde anche togliendo il controllo dei doppioni
+qa-flussi|se l'account del negozio non ha un indirizzo email, nessuna prova controlla che il «nuovo ordine» non finisca in una coda da cui non partirà mai
+qa-flussi|nelle prove sql un controllo sparisce in silenzio se la sua lettura non trova righe, e il file resta verde con un controllo in meno
+qa-flussi|due prove che leggono il sorgente invece di eseguirlo restano verdi col comportamento rotto: la registrazione dal carrello e la rotellina per chi riduce le animazioni
+qa-flussi|le prove sql danno un rosso falso a chi le lancia con un amministratore del database che non si chiama postgres
+qa-flussi|la prova della cassa controlla i nomi delle funzioni, non che la scelta «paghi alla consegna» arrivi davvero alla cassa
+qa-flussi|la guardia sulle categorie degli avvisi non guarda gli avvisi di resi, annulli e reclami: una categoria sbagliata lì resta verde ovunque
+qa-flussi|la prova che vieta di scrivere consegna gratis col carrello non letto cerca solo una frase, e resta verde anche se la cassa scrive gratis
+qa-flussi|la protezione dal doppio pagamento delle sponsorizzazioni è sorvegliata da una ricerca di parole, che resta verde anche se ogni clic crea una chiave nuova
+qa-flussi|nessuna prova preme «ordina» nella cassa: se il credito partisse anche quando il saldo non è stato letto, tutte le 76 prove della cassa restano verdi
+qa-flussi|se l'ordine in contanti da due negozi si annulla a metà, la merce del primo può non tornare a scaffale e nessuna prova se ne accorge
+qa-flussi|la prova dell'ordine con la posta spenta aspetta 60 millesimi a orologio vero e sotto carico diventa rossa a caso
+rls-database|le due regole nuove sui debiti e sulla vetrina non hanno una prova che gira su un database vero
+sicurezza-auth|nella scheda dell'agente i link delle fonti in fondo non controllano che l'indirizzo sia https
+stati-ui|se /sell non riesce a leggere il profilo, mostra il modulo vuoto come a chi non ha mai chiesto niente
+stati-ui|senza rete, la pagina prodotti da inserire resta muta: niente caricamento, niente errore, niente «vuoto»
+stati-ui|quando il modulo rifiuta il salvataggio per gli allergeni non porta al campo e non lo segna: sul telefono bisogna risalire il modulo a cercarlo
+stati-ui|la rotella di «cerca» segue la ricerca sbagliata: si spegne mentre la seconda lavora, e resta accesa quando l'avviso dice di premere cerca
+stati-ui|con la fila dei clienti vuota la mappa dell'agente non lo dice più: conta i negozi già su mycity come attività da visitare
+stati-ui|nei preventivi, se la lettura degli abbonamenti in contanti cade, la pagina mostra i negozi come se non avessero canone, senza dire niente
+stati-ui|nell'elenco ordini, se l'annullamento riceve una risposta che non è json (errore del server o della rete), il messaggio è un errore di programma e non una frase
+stati-ui|nei daily drops la tendina dei prodotti mostra al massimo 500 prodotti in ordine alfabetico e non dice che ce ne sono altri
+stati-ui|se una delle letture del carrello fallisce, scorte, prezzi e dati del reso non si caricano e nessuno lo vede
+stati-ui|nell'elenco notifiche, i gruppi spenti si tolgono dopo aver scaricato le prime 50, e le pagine possono restare quasi vuote
+stati-ui|se la sessione manca, la pagina notifiche manda all'accesso senza ricordare da dove si veniva
+stati-ui|la giornata del fattorino parte dalla mezzanotte del suo telefono, non da quella di piacenza
+stati-ui|nell'ai per il catalogo, una risposta del server che non è json mostra al negozio un errore di programmatore e non c'è tempo massimo
+stati-ui|tre pagine leggono la risposta del server senza controllare che sia json: con un errore 502 il negozio o il fattorino legge un messaggio da programmatore
+stati-ui|la lista condivisa, se cade la lettura degli sconti, mostra il prezzo pieno senza avvisare
+stati-ui|se la lettura del tipo di annuncio cade, un servizio da prenotare si può mettere nel carrello come un prodotto
+stati-ui|il modulo di reso si può inviare due volte con un doppio tocco veloce, e il cliente legge un errore dopo aver letto il successo
+stati-ui|se la lettura delle preferenze fallisce, le impostazioni mostrano notifiche accese che nel database potrebbero essere spente
+stati-ui|con aggiungi al carrello ripetuto, la scheda porta nel carrello più pezzi di quelli disponibili e dice sempre aggiunto
+stati-ui|se la lettura degli indirizzi cade, la rubrica dice che non hai nessun indirizzo salvato
+stati-ui|copiando il link di invito, se il telefono rifiuta la copia non si vede nessun messaggio
+frontend-ux|in «dati del negozio» la partita iva si chiede due volte quando manca e il modulo dei bonifici non vede quella appena salvata
+api-backend|se la partita iva entra dal modulo dei bonifici l'avviso a nicola dice «dati fiscali cambiati» e non se il negozio si può approvare
+coerenza-brand|lo stesso errore di campo è bordeaux, rosa o rosso a seconda della pagina, anche dentro il checkout
+tipografia|con un solo elemento il sito scrive «1 negozi», «1 articoli», «1 ordini», «1 giorni fa»: il plurale è fisso
+performance|le pagine che vendono si disegnano solo nel browser, e il preload della prima foto non serve a niente
+coerenza-brand|il numero d'ordine cambia forma fra un'email e l'altra: #abcdef12 alla conferma, #abcdef all'annullo e nelle righe del carrello
+api-backend|con la posta spenta l'avviso in coda perde la chiave di idempotenza: due invii dello stesso avviso diventano due email
+api-backend|il «nuovo ordine» rimesso in coda parte anche se l'ordine e' stato annullato nel frattempo
+frontend-ux|un amministratore collegato vede le recensioni nascoste nella pagina del prodotto, e anche nella media
+api-backend|con un ordinamento diverso dalla pertinenza, un errore di battitura nella ricerca dà zero risultati
+architettura|il sito fatto da noi vale come sito solo perché è scritto nell’ordine: nessuno controlla che sia davvero online
+deploy-sre|le prove unitarie della ci superano il limite di 15 minuti e rendono rosso il controllo «main» su main
+microcopy|con la carta accesa la pagina guadagni dà il calendario di stripe anche ai contanti che si versano ancora a mano il lunedì
+pagamenti-stripe|dopo la separazione, il consiglio «sponsorizza» in analisi e la frase sulle sponsorizzate nell'aiuto seguono ancora l'interruttore dell'abbonamento
+privacy-legale|chi scrive una recensione nascosta dopo una segnalazione riceve un avviso senza la motivazione e senza come contestare
+api-backend|il giro degli ordini scaduti risponde 500 con ok:true quando restano ordini da chiudere a mano o rimborsi falliti
+api-backend|con la posta spenta la campanella del rimborso scrive «l'email «email di rimborso al cliente»» e dice che non può andare in coda
+qa-flussi|sulla pagina dell'ordine di un ritiro in negozio il riquadro del negozio mostra l'indirizzo del cliente come se fosse di consegna
+rls-database|le ricostruzioni del database della ci applicano le migrazioni senza la chiave del guardiano dei profili, la produzione ora con la chiave
+microcopy|il riassunto degli abbonamenti promette il primo mese a metà anche quando lo sconto non vale
+privacy-legale|la pagina dei cookie non dice che la bozza della cassa tiene anche il ritiro e si salva nella scheda quando la sessione scade
+frontend-ux|anche la pagina abbonamento dice al negozio in verifica di scrivere dall'aiuto, che per lui è chiuso
+api-backend|«consegna troppo in ritardo» sul pane crea il reso senza l'avviso dei prodotti esclusi dal recesso
+api-backend|le pagine admin del prodotto non vedono l obbligo alimentare della radice
+performance|preconnect a stripe su ogni pagina verso un indirizzo che il sito non carica mai
+layout-responsive|nella chat le etichette per i lettori di schermo escono dal filo e allungano la pagina di centinaia di pixel vuoti
+pagamenti-stripe|col pagamento online acceso, la pagina dell'agente direbbe che lo sblocco è fallito
+microcopy|la scheda di un abbonamento di sdg promette il primo mese a metà anche a chi non ne ha diritto
+frontend-ux|un negozio approvato col pagamento fallito vede per un attimo «scrivici» verso il modulo contatti invece dell'aiuto
+privacy-legale|al negozio senza conto dei pagamenti la spiegazione della cancellazione rinviata indica una sola strada: completare il conto
+privacy-legale|due commenti dicono che l'avviso all'autore vale anche per la recensione, ma il codice la lascia fuori
+dati-analytics|nella risposta del giro di notte delle cancellazioni il negozio in attesa si conta due volte
+api-backend|sopra la griglia c'è scritto 0 prodotti mentre sotto ci sono i prodotti simili
+api-backend|le pagine prodotto dell'admin e del venditore condividono la memoria delle categorie, ma leggono colonne diverse
+api-backend|con molti ordini annullati o storni falliti l'allarme operativo rischia di rimandare tutto a ogni giro
+qa-flussi|la prova su chi paga lo sconto si accontenta di qualsiasi frase «lo paga / a carico» nei testi del negozio, senza guardare chi paga
+qa-flussi|il finto database di una prova non sa fare .is e annulla.ts lo usa: si vede solo da un log di errore
+microcopy|con il nome del negozio vuoto la bozza mostra un indirizzo diverso da quello che il sito userà
+qa-flussi|su un ritiro al banco con la quota non scritta parte anche l'avviso pensato per i contanti da versare
+api-backend|con la posta spenta la campanella della cassa in contanti dice «sono in coda» anche quando la scrittura in email_queue è fallita
+immagini-media|placehold.co resta ammesso in altri tre elenchi del sito
+immagini-media|dopo che placehold.co è stato tolto restano commenti che parlano di «quattro domini»
+frontend-ux|un commento dice che lo scheletro del negozio è tolto, ma il file c'è ancora
+privacy-legale|nelle griglie il prezzo al chilo non compare mai
+qa-flussi|le prove della «posta a metà» di cancella account passano per il motivo sbagliato
+qa-flussi|la guardia della bozza della cassa dice ancora «non scade», ora vale solo per «ordina»
+qa-flussi|il messaggio di «riordina» perde i cambi di prezzo di un centesimo
+qa-flussi|un prezzo salvato sul mezzo centesimo dà un avviso «1,01 € → 1,01 €»
+api-backend|quando la coda della posta rifiuta l'email, gli amministratori ricevono due avvisi per la stessa email persa, e uno in più a ogni ripetizione di stripe
+privacy-legale|il sorvegliante delle cancellazioni esclude solo chi ha la cassa del fattorino aperta.
+qa-flussi|la prova della guardia resta verde con partially_refunded tolto dai pagamenti aperti, con lo stato vuoto letto come delivered e con ready, assigned o picked_up messi…
+flussi-conversione|il riordino conta i prezzi cambiati con math.abs(adesso - a.prezzostorico) >= 0.01: da 1,12 a 1,13 € il toast «un prezzo è cambiato dall'ultima volta» non esce,…
+frontend-ux|nella pagina del prodotto la scheda del venditore legge store_reviews dal browser senza filtro su nascosta_il, e la regola della 999zo lascia passare is_admin().
+ai-endpoints|su un prodotto senza categoria, una sottocategoria sbagliata proposta dalla chat o dal lotto scrive la sola radice e dice «modifiche salvate», senza l'avviso che il modulo invece mostra
+ai-endpoints|nella chat assistenza un motivo lungo (prezzo fuori banda più sottocategoria che non c'è) diventa «qualcosa non ha funzionato. riprova fra un momento.»
+frontend-ux|la pagina di admin delle schede e il riquadro «hai solo le foto?» non hanno una prova automatica della pagina (aperto)
+architettura|una richiesta «da fare» non si può scartare dall'admin: se il giro dell'ad non la manda, resta ferma (aperto)
+qa-flussi|nessuna prova automatica apre le liste di admin «da approvare» (aperto)
+api-backend|il confronto del prezzo sulla categoria intera ferma prodotti onesti molto cari in una sottocategoria sola: composizione per matrimonio a 350 € fra steli da 2-4 €, barolo a 280 € fra vini da 6-11 € (10 su 95 nei cataloghi mirati) (aperto)
+api-backend|il prezzo coi simili a dieci volte non vede un ×10 sotto la mediana (candela a 99 € fra candele da 12-18 €) e dà falsi allarmi dove molti nomi cominciano con la stessa parola (penne, anelli: 5 su 108) (aperto)
