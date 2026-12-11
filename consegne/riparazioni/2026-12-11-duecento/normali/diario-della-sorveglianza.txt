@@ -61,3 +61,16 @@
 2026-12-11 11:19 · onda 1 · prova-unione ✅
 2026-12-11 11:20 · R09 · finita · guardia ✅ · referto 15 di 15 ✅ · dato a K01 (terzo); R01 referto 🔴 atteso: giro di correzione in corso
 2026-12-11 11:21 · K01 · verdetto su R07: 10 reggono, 009 parziale → scelta di Nicola (deposito n8n nella CI)
+2026-12-11 11:21 · R01 · in lavoro FINITA · guardia ✅ · referto 🔴 12 voci · unione (sotto) · nessuna
+2026-12-11 11:21 · R02 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:21 · R03 · in lavoro · guardia ✅ · referto ⏳ 15 voci · unione (sotto) · nessuna
+2026-12-11 11:21 · R04 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:21 · R05 · in lavoro FINITA · guardia ✅ · referto ✅ 12 voci · unione (sotto) · nessuna
+2026-12-11 11:21 · R06 · in lavoro · guardia ✅ · referto ⏳ 16 voci · unione (sotto) · nessuna
+2026-12-11 11:21 · R07 · in lavoro FINITA · guardia ✅ · referto ✅ 12 voci · unione (sotto) · nessuna
+2026-12-11 11:21 · R08 · in lavoro · guardia ✅ · referto ⏳ 10 voci · unione (sotto) · nessuna
+2026-12-11 11:21 · R09 · in lavoro FINITA · guardia ✅ · referto ✅ 15 voci · unione (sotto) · nessuna
+2026-12-11 11:21 · R10 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:21 · K01 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-11 11:21 · onda 1 · prova-unione ✅
+2026-12-11 11:23 · R05 · finita · guardia ✅ · referto 12 di 12 ✅ · aperto K02; R08 guardia tornata ✅

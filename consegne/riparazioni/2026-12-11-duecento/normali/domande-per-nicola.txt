@@ -6,3 +6,4 @@
 - R07: vuoi che la prova del contratto n8n giri davvero nella CI? Serve una copia del deposito di n8n, con un token se è privato.
 - Prove che cadono solo con la macchina carica (non dei riparatori): la campanella del contante (R05), il pulsante del sito dopo la pressione (R07).
 - Il cancello dello stop delle sessioni segnala che SendMessage non ha una guardia in .claude/settings.json (lo ha visto K01): solo Nicola può toccare quel file.
+- R05-005: raggruppare i bollini dei giorni chiusi anche nell'editor degli orari (ogni bollino oggi ha la sua X) è una scelta di progetto: la vetrina è già riparata.
