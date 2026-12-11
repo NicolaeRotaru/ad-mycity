@@ -31,6 +31,24 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #339 — Dimmi quanto costa una visita di SDG, poi decidi se la versione gratis tiene una visita al mese · ⏳ accodata 2026-12-11 14:35 · @controllo-gestione
+
+Il conto del milione regge o crolla su un numero che non abbiamo: quanto costa a MyCity una visita di SDG sul posto. Con 750 abbonati e un'attività gratis per ogni abbonato, le visite sono circa 27.000 l'anno.
+- A 20 euro a visita il milione lascia circa 364.000 euro prima delle tasse.
+- A 35 euro a visita si perdono circa 41.000 euro.
+- Sopra circa 33 euro a visita non si sta in piedi.
+La riga di costo più grande è la versione gratis con una visita al mese per sempre: ogni attività che non si abbona costa una visita al mese senza un euro di ricavo.
+- Primo passo, tuo: dire come è pagata SDG (a visita, a ora o a mese) e quanto. Senza questo il conto resta un'ipotesi.
+- Secondo passo, dopo la misura: scegliere se la versione gratis tiene la visita al mese, la tiene solo per i primi mesi, o la sostituisce con le foto mandate dal negoziante.
+Cambiare la versione gratis cambia il listino firmato il 06/12: per questo è rosso e lo decidi tu.
+
+Cosa cambia: sappiamo se ogni abbonato da 100 euro al mese porta un guadagno o una perdita, prima di cercarne altri cento.
+Se va bene: controllo-gestione rifà il conto con il costo vero entro il 15/01/2027 e prepara la proposta sulla versione gratis da firmare.
+
+Dettagli: conto completo in `consegne/controllo-gestione/2026-12-11-un-milione-e-autonomia.md`, sezione 2. Fatti del registro: `pricing.abbonamento`, `sdg.abbonamenti`. Non è un doppione: #330 e #297 riguardano partita IVA e fatturazione, non il costo della visita. Nessun messaggio a negozi o a SDG parte da questa card.
+
+---
+
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
 I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare adesso: un ordine fermo, un lavoro trovato, una promessa scaduta. Oggi è tutto costruito e spento. Si accende in due tempi.
