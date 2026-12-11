@@ -228,6 +228,8 @@ function main() {
   }
 
   if (argv.includes("--consegna")) {
+    // Il capo che comprime il suo contesto non scrive la consegna della madre: lei non ha compresso niente (AR-1496).
+    if (hook && dentroUnCapo()) process.exit(0);
     const b = leggiJson(BATTITO);
     const file = Object.values(b?.viste || {})
       .map((v) => v.file)

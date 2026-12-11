@@ -222,10 +222,14 @@ export function conCarta(nome, testo) {
 /**
  * Le righe `🤝 CHIEDO A: @x · cosa · dove` di una risposta. Pura.
  *
- * COME LEGGE. Una richiesta apre una ZONA: la riga «CHIEDO A» e quelle che la seguono, fino a una riga vuota, a
- * un'altra riga della chiusura (✅ 📈 🧠 ⏳ 🔎 🙋), a un titolo o a un'altra richiesta. Dentro la zona legge la
- * riga stessa (più colleghi separati da `;` o da un `·` prima di un altro @nome) e, sotto, le voci d'elenco e
- * le righe che cominciano con @nome. Legge il grassetto, l'elenco numerato e il trattino lungo al posto del punto.
+ * COME LEGGE. Una richiesta apre una ZONA: la riga «CHIEDO A» e quelle che la seguono, fino a un'altra riga della
+ * chiusura (✅ 📈 🧠 ⏳ 🔎 🙋), a un titolo, a un'altra richiesta o alla fine del testo. Una riga vuota NON chiude la
+ * zona: l'elenco «largo» del markdown, con una riga di spiegazione sotto una voce, perdeva il collega dopo il vuoto
+ * (quarto collaudo dell'11/12). Dentro la zona legge la riga stessa (più colleghi separati da `;` o da un `·`
+ * prima di un altro @nome, o da una virgola prima del nome di un senior vero seguito da «·») e, sotto, le righe che
+ * cominciano con un collega, ovunque nella zona. Le voci d'elenco senza collega le legge, per dire cosa non va, solo
+ * nel blocco stretto sotto un «CHIEDO A:» vuoto: una sotto-voce rientrata o un elenco più in basso è spiegazione.
+ * Legge il grassetto, l'elenco numerato o col pallino «•» e il trattino lungo al posto del punto.
  *
  * LA RETE (Nicola, 11/12/2026: «vedi tu qual è la scelta migliore, basta che risolvi tutti i problemi»). Il
  * lettore è stato bocciato tre volte, ogni volta per una forma nuova che perdeva un collega in silenzio. Le forme
@@ -239,10 +243,10 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
   const valide = [];
   const scartate = [];
   const righe = String(testo || "").split("\n");
-  const VOCE = /^\s*(?:[-*+]|\d+[.)])\s+(.*)$/; // una voce d'elenco: «- …», «* …», «1. …», «2) …»
+  const VOCE = /^\s*(?:[-*+•]|\d+[.)])\s+(.*)$/; // una voce d'elenco: «- …», «* …», «• …», «1. …», «2) …»
   const NOME = /(?<![\w@.\/-])@([a-z0-9][a-z0-9-]*[a-z0-9])\b/gi;
   const senzaSegni = (r) => r.replace(/\*\*|__/g, "");
-  const testa = (r) => senzaSegni(r).replace(/^\s*(?:>\s*)?(?:(?:[-*+]|\d+[.)])\s+)?/, "").trim();
+  const testa = (r) => senzaSegni(r).replace(/^\s*(?:>\s*)?(?:(?:[-*+•]|\d+[.)])\s+)?/, "").trim();
   const nessuno = (t) => /^[(«]?\s*(?:nessun[oa]?|niente)\b/i.test(t) || /^[—–-]+$/.test(t);
   const apre = (r) => {
     const p = senzaSegni(r);
@@ -254,7 +258,6 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
   // Una riga che porta un collega: comincia con @nome, oppure con il nome di un senior vero seguito da «·» o da «—».
   const INIZIO = /^@?([a-z0-9][a-z0-9-]*[a-z0-9])\s*(?:·|[—–]\s)/i;
   const portaUnCollega = (t) => t.startsWith("@") || (INIZIO.test(t) && parco.has(INIZIO.exec(t)[1].toLowerCase()));
-  const pezzoDiElenco = (r) => { const p = senzaSegni(r); const v = VOCE.exec(p); return Boolean(v) || portaUnCollega(p.trim()); };
   const nomiIn = (t) => [...String(t).matchAll(NOME)].map((m) => m[1].toLowerCase()).filter((n) => parco.has(n));
   const toccati = new Set(); // i senior che il lettore ha visto: in una richiesta valida o in una scartata col suo motivo
   const scarta = (riga, motivo, testoVisto = riga) => { scartate.push({ riga, motivo }); for (const n of nomiIn(testoVisto)) toccati.add(n); };
@@ -281,12 +284,20 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
     valide.push({ senior, cosa, consegna, prompt });
   };
   // Più colleghi sulla stessa riga: `;` fra due richieste, o un `·` / trattino lungo subito prima di un altro @nome.
-  const leggiTesto = (t, riga) => { for (const pezzo of t.split(/\s*(?:;|,|·|\s[—–])\s*(?=@[a-z0-9])/i)) if (pezzo.trim()) leggiPezzo(pezzo.trim(), riga); };
+  // Senza @, il taglio vale solo davanti al nome di un senior vero seguito da «·» o «—» («…, finanza · controlla …»).
+  const tagliaSenzaChiocciola = (t) => {
+    const tagli = [0];
+    for (const m of t.matchAll(/\s*[;,]\s*(?=([a-z0-9][a-z0-9-]*[a-z0-9])\s*(?:·|[—–]\s))/gi)) if (parco.has(m[1].toLowerCase())) tagli.push(m.index);
+    return tagli.map((da, k) => t.slice(da, tagli[k + 1] ?? t.length).replace(/^\s*[;,]\s*/, ""));
+  };
+  const leggiTesto = (t, riga) => {
+    for (const pezzo of t.split(/\s*(?:;|,|·|\s[—–])\s*(?=@[a-z0-9])/i).flatMap(tagliaSenzaChiocciola)) if (pezzo.trim()) leggiPezzo(pezzo.trim(), riga);
+  };
   const leggiZona = (zona) => {
     const prima = zona[0];
     const pulita = senzaSegni(prima);
     if (/^\s*>/.test(pulita)) return scarta(prima.trim(), "è una citazione (riga che inizia con >): se è una richiesta vera, riscrivila senza >");
-    const m = /^\s*(?:(?:[-*+]|\d+[.)])\s*)?(?:🤝\uFE0F?\s*)?CHIEDO\s+A\s*(?::|：|\s[—–])\s*(.*)$/iu.exec(pulita);
+    const m = /^\s*(?:(?:[-*+•]|\d+[.)])\s*)?(?:🤝\uFE0F?\s*)?CHIEDO\s+A\s*(?::|：|\s[—–])\s*(.*)$/iu.exec(pulita);
     if (!m) {
       // Una riga col 🤝 che non è «CHIEDO A:» conta solo se nomina un collega vero (sennò è prosa della chiusura).
       if (/CHIEDO\s+A\b/i.test(pulita) || nomiIn(pulita).length) scarta(prima.trim(), "nomina «CHIEDO A» o un collega in una forma che non so leggere: scrivila «🤝 CHIEDO A: @collega · cosa serve · dove consegnarlo»");
@@ -294,14 +305,21 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
     }
     const corpo = m[1].trim();
     if (corpo && !nessuno(corpo)) leggiTesto(corpo, prima.trim());
-    // Sotto la riga: le voci d'elenco e le righe che portano un collega. Sotto una riga già piena, solo queste ultime.
+    // Sotto la riga: le righe che portano un collega, ovunque nella zona. Le voci d'elenco senza collega si leggono
+    // (per dire cosa non va) solo nel blocco stretto sotto un «CHIEDO A:» vuoto: prima della prima riga vuota, e non
+    // più rientrate della prima voce, perché una sotto-voce rientrata o un elenco più in basso sono spiegazione.
     let voci = 0;
+    let vuoto = false;
+    let rientro = null;
     for (const r of zona.slice(1)) {
-      if (!r.trim()) continue;
+      if (!r.trim()) { vuoto = true; continue; }
       const p = senzaSegni(r);
       const v = VOCE.exec(p);
       const t = v ? v[1].trim() : p.trim();
-      if (!(v && !corpo) && !portaUnCollega(t)) continue; // prosa dentro la zona: se nomina un collega, la rete qui sotto lo trova
+      const margine = p.length - p.trimStart().length;
+      if (v && rientro === null) rientro = margine;
+      const nelBloccoStretto = Boolean(v) && !corpo && !vuoto && margine <= rientro;
+      if (!nelBloccoStretto && !portaUnCollega(t)) continue; // prosa dentro la zona: se nomina un collega, la rete qui sotto lo trova
       voci++;
       if (!nessuno(t)) leggiTesto(t, r.trim());
     }
@@ -310,18 +328,7 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
   for (let i = 0; i < righe.length; i++) {
     if (!apre(righe[i])) continue;
     let fine = i + 1;
-    while (fine < righe.length) {
-      if (!righe[fine].trim()) {
-        // Una riga vuota chiude, a meno che subito dopo continui l'elenco della richiesta (l'elenco «largo» del markdown).
-        let k = fine;
-        while (k < righe.length && !righe[k].trim()) k++;
-        const primaDelVuoto = righe[fine - 1];
-        if (k < righe.length && !chiude(righe[k]) && pezzoDiElenco(righe[k]) && (fine - 1 === i || pezzoDiElenco(primaDelVuoto))) { fine = k; continue; }
-        break;
-      }
-      if (chiude(righe[fine])) break;
-      fine++;
-    }
+    while (fine < righe.length && !chiude(righe[fine])) fine++;
     const zona = righe.slice(i, fine);
     leggiZona(zona);
     // LA RETE: nessun collega vero nominato nella zona resta fuori da entrambe le liste.
@@ -424,27 +431,53 @@ export function riassuntoCorsa(righe) {
  * insieme raddoppiano la spesa senza un tetto comune (ognuno conta solo i suoi colleghi) e scrivono negli stessi file
  * della stessa cartella. Il posto è un file creato in modo atomico: chi arriva secondo trova il nome del primo.
  * Se il capo di prima è morto senza liberare il posto (processo che non c'è più, o file illeggibile da più di un
- * minuto), il posto vecchio si mette da parte con un altro nome e si riprende. `vivo` si cambia solo nelle prove.
+ * minuto), il posto vecchio si mette da parte con un altro nome e si riprende, uno sgombero alla volta (la chiave
+ * `.sgombero`). Buco dichiarato: una chiave ferma più di 10 secondi si considera di uno morto a metà; un capo
+ * bloccato proprio lì per più di 10 secondi potrebbe far partire un secondo capo. `vivo` si cambia solo nelle prove.
  * @returns {{preso: boolean, chi?: {pid:number, senior:string, da:string}|null}}
  */
 export function prendiIlPostoDelCapo(file, senior, { vivo = processoVivo, ora = Date.now } = {}) {
-  for (let tentativo = 0; tentativo < 3; tentativo++) {
+  // Un posto lasciato da un capo morto lo sgombera UNO alla volta: chi prende la chiave dello sgombero riguarda il
+  // posto e lo mette da parte solo se è ancora quello che aveva visto morto. Senza la chiave, due capi che vedono lo
+  // stesso posto lasciato si spostavano a vicenda il posto vivo e partivano tutti e due (collaudo dell'11/12).
+  const sgombero = `${file}.sgombero`;
+  const daParte = (f) => { try { renameSync(f, `${f}.lasciato-${Math.round(ora())}-${process.pid}-${++progressivoPosto}`); } catch { /* già messo da parte */ } };
+  for (let tentativo = 0; tentativo < 50; tentativo++) {
     try {
       writeFileSync(file, JSON.stringify({ pid: process.pid, senior, da: new Date(ora()).toISOString() }), { flag: "wx" });
       return { preso: true };
     } catch (e) {
       if (e.code !== "EEXIST") throw e;
     }
+    let grezzo = null;
     let chi = null;
-    try { chi = JSON.parse(readFileSync(file, "utf8")); } catch { chi = null; }
+    try { grezzo = readFileSync(file, "utf8"); chi = JSON.parse(grezzo); } catch { chi = null; }
     let eta = 0;
     try { eta = ora() - statSync(file).mtimeMs; } catch { continue; } // sparito intanto: si riprova
     const morto = chi ? !(Number.isInteger(chi.pid) && vivo(chi.pid)) : eta > 60_000;
     if (!morto) return { preso: false, chi };
-    try { renameSync(file, `${file}.lasciato-${Math.round(ora())}`); } catch { /* l'ha già messo da parte un altro: si riprova */ }
+    const mio = `${process.pid}-${++progressivoPosto}`;
+    try {
+      writeFileSync(sgombero, mio, { flag: "wx" });
+    } catch (e) {
+      if (e.code !== "EEXIST") throw e;
+      // Sta sgomberando un altro. Una chiave ferma da più di 10 secondi è di uno morto a metà: si mette da parte.
+      try { if (Date.now() - statSync(sgombero).mtimeMs > 10_000) daParte(sgombero); } catch { /* già libera */ }
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20);
+      continue;
+    }
+    try {
+      let adesso = null;
+      try { adesso = readFileSync(file, "utf8"); } catch { adesso = null; }
+      if (adesso !== null && adesso === grezzo) daParte(file);
+    } finally {
+      try { if (readFileSync(sgombero, "utf8") === mio) rmSync(sgombero, { force: true }); } catch { /* già libera */ }
+    }
   }
   return { preso: false, chi: null };
 }
+
+let progressivoPosto = 0;
 
 function processoVivo(pid) {
   try { process.kill(pid, 0); return true; } catch (e) { return e.code === "EPERM"; }
@@ -549,7 +582,7 @@ export function partiEseguite(comando) {
     let j = i + 1;
     while (j < s.length && s[j] !== c) { if (c === '"' && s[j] === "\\") j++; j++; }
     const dentro = s.slice(i + 1, j);
-    if (/(?:\b(?:ba|z|da|k)?sh(?:\s+-[a-z]+)*\s+-[a-z]*c|\beval)\s*$/.test(out)) out += `;${partiEseguite(dentro)};`;
+    if (/(?:\b(?:(?:ba|z|da|k)?sh|script)(?:\s+-[a-z]+)*\s+-[a-z]*c|\beval)\s*$/.test(out)) out += `;${partiEseguite(dentro)};`;
     else {
       out += /\s/.test(dentro) ? " " : dentro;
       if (c === '"') for (const m of dentro.matchAll(/\$\(([^()]*)\)|`([^`]*)`/g)) out += `;${partiEseguite(m[1] ?? m[2])};`;
@@ -565,12 +598,15 @@ export function partiEseguite(comando) {
  * Guarda solo la POSIZIONE DI COMANDO delle parti eseguite: l'inizio, dopo ; & | ( $( ` o un a-capo, dopo le
  * assegnazioni FOO=x e i prefissi (env, exec, nohup, sudo, timeout N, xargs, npx…). Prima guardava la parola
  * ovunque e fermava «grep "colleghi.mjs capo"», «git log --author claude -p», un heredoc che scrive una nota
- * (collaudo dell'11/12, AR-1497). Buco dichiarato: un lancio costruito a pezzi in una variabile («$CMD») non si vede.
+ * (collaudo dell'11/12, AR-1497). Conosce le parole della shell davanti a un comando (if, then, do, else, {, !), così
+ * un lancio dentro un ciclo o una condizione su una riga sola si vede. Buchi dichiarati: un lancio costruito a pezzi in
+ * una variabile («$CMD»), e i programmi della macchina che aprono Claude da sé (`cervello/motore-ai.sh`,
+ * `cervello/prova-trigger.mjs`): il freno vede il comando, non cosa fa il programma che lancia.
  */
-const POSIZIONE = String.raw`(?:^|[;&|(\n\x60]|\$\()\s*(?:(?:[A-Za-z_]\w*=\S*|env(?:\s+-\S+)*|exec|nohup|sudo(?:\s+-\S+)*|command|time|nice(?:\s+-n\s*\S+)?|xargs(?:\s+-\S+)*|timeout(?:\s+-\S+)*\s+\S+|npx(?:\s+-\S+)*)\s+)*`;
+const POSIZIONE = String.raw`(?:^|[;&|(\n\x60]|\$\()\s*(?:(?:[A-Za-z_]\w*=\S*|if|elif|while|until|do|then|else|!|\{|env(?:\s+-\S+)*|exec|nohup|setsid|sudo(?:\s+-\S+)*|command|time|nice(?:\s+-n\s*\S+)?|ionice(?:\s+-\S+)*|chrt(?:\s+-\S+)*(?:\s+\d+)?|stdbuf(?:\s+-\S+)*|xargs(?:\s+-\S+)*|parallel(?:\s+-\S+)*|timeout(?:\s+-\S+)*\s+\S+|npx(?:\s+-\S+)*)\s+)*`;
 export const LANCIA_UN_CAPO = new RegExp(
   `${POSIZIONE}(?:(?:node|bun|deno)\\s+(?:run\\s+)?(?:--?\\S+\\s+)*)?(?:\\S*\\/)?colleghi\\.mjs\\s+capo\\b` +
-  `|${POSIZIONE}(?:\\S*\\/)?claude(?:-code)?\\s+(?:[^\\n;&|]*\\s)?(?:--agent|-p|--print)\\b`,
+  `|${POSIZIONE}(?:\\S*\\/)?claude(?:-code)?\\s+(?:[^\\n;&|]*\\s)?(?:--agent|--print|-[A-Za-z]*p[A-Za-z]*)\\b`,
 );
 /** Il comando lancerebbe un altro capo? Guarda le sole parti eseguite. Pura. */
 export function lanciaUnCapo(comando) {

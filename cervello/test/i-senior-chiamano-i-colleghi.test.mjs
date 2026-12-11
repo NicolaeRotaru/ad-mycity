@@ -24,7 +24,7 @@
 
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -436,7 +436,7 @@ await prova("il lettore legge l'elenco largo, il nome senza @ sotto la riga, il 
   assert.deepEqual(leggi("🤝\uFE0F CHIEDO A: @lettore · grafica · x.md").valide.map((v) => v.senior), ["lettore"]);
 });
 
-await prova("la rete regge su 3000 richieste scritte a caso: nessun collega vero sparisce prima della prima riga vuota", () => {
+await prova("la rete regge su 3000 richieste scritte a caso: nessun collega vero sparisce, fino alla chiusura e oltre le righe vuote", () => {
   let seme = 7;
   const caso = () => { seme = (seme * 1103515245 + 12345) % 2147483648; return seme / 2147483648; };
   const pick = (a) => a[Math.floor(caso() * a.length)];
@@ -447,16 +447,32 @@ await prova("la rete regge su 3000 richieste scritte a caso: nessun collega vero
   const NOME = /(?<![\w@.\/-])@([a-z0-9][a-z0-9-]*[a-z0-9])\b/gi;
   for (let n = 0; n < 3000; n++) {
     const righe = [`${pick(teste)} ${caso() < 0.3 ? "" : riga()}`];
-    for (let j = Math.floor(caso() * 4); j > 0; j--) righe.push(caso() < 0.15 ? "" : `${pick(["- ", "* ", "1. ", "   ", "", "  - "])}${riga()}`);
+    for (let j = Math.floor(caso() * 8); j > 0; j--) righe.push(caso() < 0.3 ? "" : `${pick(["- ", "* ", "• ", "1. ", "2) ", "   ", "", "  - ", "   Serve prima di stampare: "])}${riga()}`);
     const r = leggi(righe.join("\n"));
     const coperti = new Set([...r.valide.map((v) => v.senior), ...r.scartate.flatMap((x) => [...`${x.riga} ${x.motivo}`.matchAll(/@?([a-z0-9][a-z0-9-]*[a-z0-9])/gi)].map((m) => m[1].toLowerCase()))]);
-    const primaDelVuoto = [];
-    for (const l of righe) { if (!l.trim()) break; primaDelVuoto.push(l); }
-    for (const l of primaDelVuoto) for (const m of l.matchAll(NOME)) {
+    for (const l of righe) for (const m of l.matchAll(NOME)) {
       const x = m[1].toLowerCase();
       if (parcoFinto.has(x) && x !== "capo") assert.ok(coperti.has(x), `@${x} perso in silenzio in: ${JSON.stringify(righe.join("\n"))}`);
     }
   }
+});
+
+await prova("quarto collaudo: l'elenco largo con una riga di spiegazione sotto una voce non perde il collega dopo il vuoto", () => {
+  const chiusura = "🤝 CHIEDO A:\n1. @lettore · verifica il claim «il pane più fresco di Piacenza» · consegne/marketing/claim.md\n   Serve prima di stampare: è una promessa misurabile.\n\n2. @scrittore · controlla che lo sconto del 10% lasci margine · consegne/marketing/margine.md\n🙋 SERVE DA NICOLA: niente";
+  assert.deepEqual(leggi(chiusura).valide.map((v) => v.senior), ["lettore", "scrittore"], JSON.stringify(leggi(chiusura)));
+  const forme = {
+    E: "🤝 CHIEDO A:\n\n1. @lettore · il claim · a.md\n   Serve prima di stampare i volantini.\n\n2. @scrittore · il margine · b.md\n\n🙋 SERVE DA NICOLA: niente",
+    F: "🤝 CHIEDO A:\n1. @lettore · il claim · a.md\n   Serve prima di stampare i volantini.\n\n2. @scrittore · il margine · b.md\n\n🙋 SERVE DA NICOLA: niente",
+    G: "🤝 CHIEDO A:\n\n- @lettore · il claim · a.md\n\n  Il claim «il pane più fresco» va provato.\n\n- @scrittore · il margine · b.md",
+    H: "🤝 CHIEDO A:\n\n• @lettore · il claim · a.md\n\n• @scrittore · il margine · b.md",
+    I: "🤝 CHIEDO A: lettore · il claim · a.md, scrittore · il margine · b.md",
+    J: "🤝 CHIEDO A:\n\nDue colleghi, in quest'ordine:\n- @lettore · il claim · a.md\n- @scrittore · il margine · b.md",
+  };
+  for (const [nome, t] of Object.entries(forme)) assert.deepEqual(leggi(t).valide.map((v) => v.senior), ["lettore", "scrittore"], `${nome}: ${JSON.stringify(leggi(t))}`);
+  // e la zona più lunga non porta rumore: la sotto-voce e l'elenco più in basso sono spiegazione, il nome citato è un avviso
+  const note = leggi("🤝 CHIEDO A:\n1. @lettore · il claim · a.md\n   - serve prima di stampare\n2. @scrittore · il margine · b.md\n\nNote del lavoro:\n- il forno chiude alle 13\n- il cliente vuole @libero per la locandina");
+  assert.deepEqual(note.valide.map((v) => v.senior), ["lettore", "scrittore"]);
+  assert.deepEqual(note.scartate.map((x) => x.riga), ["- il cliente vuole @libero per la locandina"], JSON.stringify(note.scartate));
 });
 
 // ── il freno guarda solo i comandi che partono davvero (AR-1497) ──────────────
@@ -467,12 +483,16 @@ await prova("il freno ferma i lanci veri in ogni forma e lascia passare la parol
     "nohup node ./cervello/colleghi.mjs capo qa x &", "cat <<EOF > f\nciao\nEOF\nclaude -p x", "(cd x; claude -p y)", "ls | xargs claude -p",
     'echo "$(claude -p ciao)"', "bash <<EOF\nclaude -p x\nEOF", "cat <<'EOF' | bash\nclaude -p x\nEOF", 'node "cervello/colleghi.mjs" capo qa x',
     'eval "claude -p x"', "cd cervello && node colleghi.mjs capo qa x", "sudo -E claude -p x", 'MYCITY_CAPO="" node cervello/colleghi.mjs capo qa x',
+    // quarto collaudo: dentro un ciclo, una condizione, un gruppo; e i prefissi più rari
+    "for i in 1 2; do claude --agent x -p y & done", "if true; then claude -p x; fi", "{ claude -p x; }", "! claude -p x",
+    "if a; then :; else claude -p x; fi", "until false; do node cervello/colleghi.mjs capo qa x; done", "setsid claude -p x", "stdbuf -oL claude -p x",
+    "ionice -c3 claude -p x", "chrt -i 0 claude -p x", "parallel -j2 claude -p ::: a b", "script -qc 'claude -p x' /dev/null", "claude -pr x",
   ];
   const passa = [
     'grep -n "colleghi.mjs capo" cervello/*.mjs', "echo claude && mkdir -p x", "git log --author claude -p",
     "cat <<'EOF' > nota.md\nPer lanciare: claude -p \"x\"\nnode cervello/colleghi.mjs capo qa x\nEOF", 'git commit -m "fix; claude -p ora va"',
     'rg "claude --agent" .claude', 'echo "claude -p" | wc -c', "cat <<EOF > x.md\nclaude -p\nEOF\necho fatto", "claude --version", String.raw`echo \; claude -p`,
-    "node cervello/colleghi.mjs squadre", "ls ~/.claude -p",
+    "node cervello/colleghi.mjs squadre", "ls ~/.claude -p", "for f in *.md; do echo $f; done", "if grep -q claude f; then echo si; fi", "do_thing claude -p",
   ];
   for (const c of ferma) assert.equal(C.lanciaUnCapo(c), true, `deve fermare: ${JSON.stringify(c)} → ${JSON.stringify(C.partiEseguite(c))}`);
   for (const c of passa) assert.equal(C.lanciaUnCapo(c), false, `deve passare: ${JSON.stringify(c)} → ${JSON.stringify(C.partiEseguite(c))}`);
@@ -513,6 +533,19 @@ await prova("dentro un capo la fine della sessione non archivia il battito della
   } finally { rimetti(BATTITO, battito); }
 });
 
+await prova("dentro un capo la compressione del contesto non riscrive la consegna della madre", () => {
+  const CONSEGNA = "cervello/_tmp_consegna-contesto.json";
+  const prima = fotografa(CONSEGNA);
+  try {
+    writeFileSync(join(REPO, CONSEGNA), "{\"segno\":\"della madre\"}");
+    const r = spawnSync(process.execPath, [join(REPO, "cervello/memoria-guardia.mjs"), "--consegna", "--hook"], { cwd: REPO, env: dentroCapo, encoding: "utf8" });
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(fotografa(CONSEGNA), "{\"segno\":\"della madre\"}", "il capo ha riscritto la consegna della madre");
+    spawnSync(process.execPath, [join(REPO, "cervello/memoria-guardia.mjs"), "--consegna", "--hook"], { cwd: REPO, env: ENV, encoding: "utf8" });
+    assert.notEqual(fotografa(CONSEGNA), "{\"segno\":\"della madre\"}", "fuori da un capo la scrive: la prova sa diventare rossa");
+  } finally { rimetti(CONSEGNA, prima); }
+});
+
 // ── un capo alla volta (Nicola, 11/12 19:55: «vedi tu») ─────────────────────────
 await prova("il posto del capo: libero si prende, occupato da un capo vivo no, lasciato da un capo morto si riprende", () => {
   const file = join(sabbiera, "posto-1.json");
@@ -526,6 +559,24 @@ await prova("il posto del capo: libero si prende, occupato da un capo vivo no, l
   writeFileSync(file, "{rotto");
   assert.equal(C.prendiIlPostoDelCapo(file, "seo", { vivo: () => true }).preso, false, "illeggibile da poco: nel dubbio è occupato");
   assert.equal(C.prendiIlPostoDelCapo(file, "seo", { vivo: () => true, ora: () => Date.now() + 120_000 }).preso, true, "illeggibile da più di un minuto: è un posto lasciato");
+  writeFileSync(file, JSON.stringify({ pid: process.pid + 1, senior: "altro", da: "ora" }));
+  C.liberaIlPostoDelCapo(file);
+  assert.equal(JSON.parse(readFileSync(file, "utf8")).senior, "altro", "liberare toglie solo il proprio posto, mai quello di un altro capo");
+});
+
+await prova("due capi che vedono lo stesso posto lasciato: ne parte uno solo, e il posto vecchio è messo da parte, non cancellato", () => {
+  const dir = mkdtempSync(join(sabbiera, "gara-"));
+  const file = join(dir, "capo-al-lavoro.json");
+  writeFileSync(file, JSON.stringify({ pid: 999_999_9, senior: "morto", da: "ieri" }));
+  let a = null;
+  // B legge il posto morto; mentre decide, A arriva, lo sgombera e prende il suo. Poi B prova a sgomberare.
+  const b = C.prendiIlPostoDelCapo(file, "vendite", { vivo: (pid) => { if (pid === 999_999_9 && !a) a = C.prendiIlPostoDelCapo(file, "designer"); return pid !== 999_999_9; } });
+  assert.equal(a.preso, true);
+  assert.equal(b.preso, false, `B ha spostato il posto vivo di A: ${JSON.stringify(b)}`);
+  assert.equal(JSON.parse(readFileSync(file, "utf8")).senior, "designer");
+  const daParte = readdirSync(dir).filter((x) => x.includes("lasciato"));
+  assert.equal(daParte.length, 1, JSON.stringify(daParte));
+  assert.equal(JSON.parse(readFileSync(join(dir, daParte[0]), "utf8")).senior, "morto");
 });
 
 await prova("dal vero: sei capi che partono nello stesso istante, ne prende il posto uno solo", async () => {
@@ -539,6 +590,23 @@ await prova("dal vero: sei capi che partono nello stesso istante, ne prende il p
   }));
   const esiti = await Promise.all(corse);
   assert.equal(esiti.filter((e) => e === "PRESO").length, 1, JSON.stringify(esiti));
+});
+
+await prova("dal vero: sei capi che trovano un posto lasciato da un capo morto, ne riparte uno solo", async () => {
+  const morto = spawnSync(process.execPath, ["-e", "console.log(process.pid)"], { encoding: "utf8" }).stdout.trim();
+  for (let giro = 0; giro < 5; giro++) {
+    const file = join(sabbiera, `posto-lasciato-${giro}.json`);
+    writeFileSync(file, JSON.stringify({ pid: Number(morto), senior: "morto", da: "ieri" }));
+    const codice = `const C = await import(${JSON.stringify(SCRIPT)}); const r = C.prendiIlPostoDelCapo(${JSON.stringify(file)}, "s" + process.pid); console.log(r.preso ? "PRESO" : "NO"); await new Promise((ok) => setTimeout(ok, 1500));`;
+    const corse = Array.from({ length: 6 }, () => new Promise((ok) => {
+      const p = spawn(process.execPath, ["--input-type=module", "-e", codice], { env: ENV });
+      let out = "";
+      p.stdout.on("data", (d) => { out += d; });
+      p.on("close", () => ok(out.trim()));
+    }));
+    const esiti = await Promise.all(corse);
+    assert.equal(esiti.filter((e) => e === "PRESO").length, 1, `giro ${giro}: ${JSON.stringify(esiti)}`);
+  }
 });
 
 // ── il conto ────────────────────────────────────────────────────────────────
