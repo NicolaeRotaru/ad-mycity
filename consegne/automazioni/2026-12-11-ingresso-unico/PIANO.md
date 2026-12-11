@@ -1,11 +1,14 @@
 ---
 tipo: quaderno-di-bordo
-data: 2026-12-11 21:58
+data: 2026-12-11 22:36
 chi: AD
 perche: Nicola, 11/12/2026, chat con l'AD: «sì, prepara l'ingresso unico, così come hai detto… così è sicuro che ogni cosa che cambia viene subito notata». Strategia del tetto approvata: «sì, va bene la strategia che tu hai capito».
 ---
 
 # L'ingresso unico — quaderno di bordo (solo lo stato di adesso)
+
+In breve: tutti i pezzi sono fatti, e tre collaudi hanno trovato difetti che sono stati riparati.
+Manca solo la scelta di Nicola su un quarto controllo stretto, poi l'unione.
 
 ## La regola di Nicola
 Qualunque cosa cambi (registro dei fatti, dati del marketplace, n8n, il sito), l'AD la vede e mette al lavoro
@@ -21,10 +24,10 @@ Solo una parola nel kit, nel quaderno o nel mansionario, o un contributo scelto 
 | P3b | Niente risvegli a catena: lavori e passaggi scritti durante una sveglia non svegliano (AR-1443, AR-1444) | caccia.ts + sveglia.ts | fatto, mutazioni in cervello/mutanti.json |
 | P4 | n8n dalla stessa porta: il 28c legge i flussi falliti con la chiave «n8n - API (lettura)» | N8N/flussi/28c-sveglia-senior | fatto (N8N 2d0b74a) |
 | P5 | Il sito dalla stessa porta: le richieste unite su mycity diventano un segnale per release-manager | route sveglia + GitHub del Pannello | fatto |
-| P6 | Parola troppo comune: più di 5 card o lavori (soglia assoluta) → non fa legame; le parole del fatto e le sue frasi-caccia non sono mai comuni (trovato a secco da builder-automazioni: «negozio» 32 card su 100, 17 senior per un ordine fermo) | cervello/notizia.mjs `paroleDelLegame`, `paroleSicure` | fatto; quota «uno su cinque» tolta dopo il secondo collaudo |
-| G1 | La firma del segnale di n8n è l'elenco dei flussi rotti (non l'id dell'esecuzione): lo stesso guasto sveglia una volta, un flusso nuovo rotto sveglia subito; le riprese a mano non sono segnali | N8N/flussi/28c-sveglia-senior/codice/prepara-sveglia.js | fatto (N8N 3f016cc, prezzo della ricaduta in LEGGIMI 3367b0f) — AR-1501 |
-| G2 | Un giro lasciato a metà si mette da parte con `notizia.mjs sospendi`: nome dalla notizia, mai sovrascritto, risposte unite senior per senior; `controlla --dal-ramo` confronta per notizia | cervello/notizia.mjs | fatto (e97c1df, minori a5206bbd3) — AR-1500, AR-1502, AR-1503 |
-| C | Costo e istruzioni: conto dei senior prima di partire, ondate da 12, risposte con Write, `--mancati`; card 338 col costo misurato | sveglia.ts ISTRUZIONI_SVEGLIA, AZIONI-IN-ATTESA #338, SPEC | fatto; AR-1504 resta aperta finché la settimana a secco non misura il vero |
+| P6 | Parola troppo comune: se compare in più di 5 card o lavori, non fa legame. Le parole del fatto non sono mai comuni. L'ha trovato builder-automazioni a secco: «negozio» stava in 32 card su 100 e svegliava 17 senior | cervello/notizia.mjs | fatto. La quota «uno su cinque» è tolta dopo il secondo collaudo |
+| G1 | La firma del segnale di n8n è l'elenco dei flussi rotti. Lo stesso guasto sveglia una volta, un flusso nuovo rotto sveglia subito. Le riprese a mano non contano | N8N, flusso 28c | fatto (AR-1501) |
+| G2 | Un giro lasciato a metà si mette da parte con `notizia.mjs sospendi`. Il nome viene dalla notizia e non si sovrascrive mai. Il controllo sul ramo confronta per notizia | cervello/notizia.mjs | fatto (AR-1500, AR-1502, AR-1503) |
+| C | Il costo: le istruzioni chiedono il conto dei senior prima di partire e ondate da 12. La card 338 ha il costo misurato | sveglia.ts, card 338, SPEC | fatto. AR-1504 resta aperta fino alla settimana a secco |
 | T | Testo nuovo della routine «Compiti dell'Ufficio» | consegne/ad/2026-12-11-istruzioni-routine-compiti-ufficio.md | fatto, da incollare da Nicola |
 
 ## Scelte prese (non si rifanno)
@@ -50,9 +53,11 @@ Solo una parola nel kit, nel quaderno o nel mansionario, o un contributo scelto 
 - N8N: `node --test flussi/test/28c-sveglia-senior.test.mjs`
 
 ## Prossimo passo
-Collaudi: il primo (lente A tech, lente B qa su 2fd8c19 e N8N 2d0b74a) ha bocciato per G1, G2 e il costo; il secondo
-(tech, su e97c1df) ha confermato le riparazioni e bocciato solo le nove schede nuove (tre guardiani rossi); riparate in
-887d7f5 e a5206bb. Terzo collaudo stretto (qa, lente B) su a5206bb: 2026-12-11 21:51. Poi radiografia del perimetro,
-cancello intero, richieste di unione in ad-mycity e N8N. Dopo l'unione: Nicola incolla il testo della routine e crea la
-chiave «n8n - API (lettura)»; la sveglia vera resta ferma alla card 338.
-Giro n-595fcae116 chiuso il 2026-12-11 21:13 con quattro senior.
+Primo collaudo: bocciato per G1, G2 e il costo.
+Secondo collaudo: le riparazioni reggono. Bocciate solo le nove schede nuove, ora sistemate.
+Radiografia delle righe toccate: un grave nato qui, riparato (AR-1507). I nove minori sono schede.
+Terzo collaudo: bocciato per una mutazione che cercava una riga cambiata. Riparata con una riga.
+È il terzo rosso: un quarto controllo stretto parte solo se Nicola scrive «continua».
+Dopo l'unione Nicola incolla il testo della routine e crea la chiave «n8n - API (lettura)».
+La sveglia vera resta ferma alla card 338.
+Giro n-595fcae116 chiuso il 2026-12-11 alle 21:13, con quattro senior.

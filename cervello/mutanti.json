@@ -16176,7 +16176,7 @@
   "file": "pannello/src/lib/ufficio/caccia.ts",
   "cerca": "for (const s of reg?.trovati ?? []) metti({ ...s, da: null, fonte: \"senior\", ...durante(s.quando) });",
   "sostituisci": "for (const s of reg?.trovati ?? []) metti({ ...s, da: null, fonte: \"senior\" });",
-  "test": "pannello/src/lib/ufficio-sveglia.test.mts",
+  "test": "cervello/test/sveglia-scritto-in-sveglia.test.mjs",
   "perche_conta": "Verificato l'11/12/2026 verso le 21:05: col difetto messo apposta la prova AR-1443 è rossa, col codice vero è verde."
  },
  {
@@ -16186,7 +16186,7 @@
   "file": "pannello/src/lib/ufficio/caccia.ts",
   "cerca": "      quando: p.quando,\n      ...durante(p.quando),\n",
   "sostituisci": "      quando: p.quando,\n",
-  "test": "pannello/src/lib/ufficio-sveglia.test.mts",
+  "test": "cervello/test/sveglia-scritto-in-sveglia.test.mjs",
   "perche_conta": "Verificato l'11/12/2026 verso le 21:05: col difetto messo apposta la prova AR-1444 è rossa, col codice vero è verde."
  },
  {
@@ -16246,7 +16246,7 @@
   "file": "pannello/src/lib/ufficio/caccia.ts",
   "cerca": "  }\n  return fuori;\n}\n\nexport function cacciaLavori(",
   "sostituisci": "  }\n  return fuori.slice(-5);\n}\n\nexport function cacciaLavori(",
-  "test": "pannello/src/lib/ufficio-sveglia.test.mts",
+  "test": "cervello/test/sveglia-scritto-in-sveglia.test.mjs",
   "perche_conta": "Verificato l'11/12/2026 verso le 22:08: col difetto messo apposta la prova AR-1507 è rossa, col codice vero è verde."
  }
  ],
