@@ -308,7 +308,7 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 
 ### Ancora da fare
 
-- **Consegna e reso veri nell'etichetta del prodotto per Google (aperto 2026-12-11 12:21).** Compito di Nicola dall'Ufficio, lavoro t-dae794 del seo. Codice pronto nella PR https://github.com/NicolaeRotaru/mycity/pull/444, prova 7 su 7 (girata con Node: npm è bloccato dalla rete della sessione). Resta: unirla (Nicola), provarla col Rich Results Test, e la card #340 per pudding, hummus e pesto, che oggi direbbero «reso 14 giorni».
+- **Consegna e reso veri nell'etichetta del prodotto per Google (aperto 2026-12-11 12:21).** Compito di Nicola dall'Ufficio, lavoro t-dae794 del seo. Codice pronto nella PR https://github.com/NicolaeRotaru/mycity/pull/444, prova 7 su 7 (girata con Node: npm è bloccato dalla rete della sessione). Resta: unirla (Nicola), provarla col Rich Results Test, e la card #354 per pudding, hummus e pesto, che oggi direbbero «reso 14 giorni».
 
 - **Pulsante «Genera il mio sito», aperto il 2026-12-09 23:20.** Online dal 2026-12-11 09:57, con le tabelle sul database vero dalle 2026-12-11 10:15. Resta da provare il primo sito vero di un negozio, con la firma di Nicola. Da aprire a parte: E-1 ed E-2. Fatto `sito.pulsante-genera`.
 
