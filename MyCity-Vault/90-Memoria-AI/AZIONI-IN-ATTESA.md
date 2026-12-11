@@ -31,6 +31,20 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #339 — Lancia a mano la chiusura dei 3 ordini vecchi di Pane Quotidiano · ⏳ accodata 2026-12-11 12:35 · @operations
+
+Sul sito c'è un lavoro automatico che annulla gli ordini mai accettati dal negozio. È fermo dal 15 giugno, come gli altri dieci lavori a orario. Per questo 3 ordini di Pane Quotidiano sono in «nuovo» da settimane: 13,90 € del 16/11, 14,80 € del 23/11 e 18,00 € del 1/12, tutti in contanti. La proposta è far girare solo questo lavoro, una volta, a mano. Gli altri dieci restano spenti.
+- Prima: su Vercel guarda che ci sia la variabile del segreto dei lavori. La chiave del database l'hai messa il 6/11.
+- Poi: una sola chiamata, col comando scritto nella consegna. Mi incolli la risposta e io controllo i 3 ordini nel database.
+- Una parola al fornaio prima: riceverà 3 email «ordine annullato». I 5 ordini aperti vengono tutti dallo stesso account cliente, che la carta #259 pensa sia la tua prova.
+
+Cosa cambia: i 3 ordini di Pane Quotidiano, 46,70 € in tutto, passano ad annullati e la merce torna disponibile; nessun rimborso con la carta. Il negozio riceve 3 email e 3 avvisi nel suo pannello.
+Se va bene: controllo i 3 ordini e il battito del lavoro, chiudo il lavoro di operations e preparo il prossimo lavoro a orario da far girare a mano, uno alla volta.
+
+Dettagli: consegna `consegne/operations/2026-12-11-scadenza-ordini-vecchi-a-mano.md` (comando con `?a_mano=1` e `Authorization: Bearer <CRON_SECRET>`, risposta attesa `canceled:3`, piano per 401/503). Ordini `c04fc6cc…`, `210f7d33…`, `0c967187…`, cliente `9262fa38…`. Non accendere `LAVORI_A_ORARIO`. Lavoro trovato t-c1e084.
+
+---
+
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
 I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare adesso: un ordine fermo, un lavoro trovato, una promessa scaduta. Oggi è tutto costruito e spento. Si accende in due tempi.
