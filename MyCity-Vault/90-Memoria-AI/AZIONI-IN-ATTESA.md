@@ -22,6 +22,61 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ---
 
+### 🟡 #364 — Fai scrivere il contratto per i dati che trattiamo per conto dei negozi · ⏳ accodata 2026-12-11 17:20 · @dpo
+
+Su due cose MyCity lavora per conto dei negozi: le note del negozio sui suoi clienti, e i siti e le schede delle attività clienti dei servizi. La legge chiede un contratto scritto fra i due (art. 28 del GDPR). Oggi non c'è.
+
+Cosa cambia: è scritto chi risponde dei dati dei clienti di un negozio, e cosa MyCity può farne.
+Se va bene: il legale aggiunge un capitolo ai Termini dei negozi e al contratto dei servizi; ogni cambio dei Termini va nella lista della prossima versione, così gli iscritti riaccettano una volta sola.
+
+Dettagli: registro, parte B, in `consegne/legale/2026-12-11-registro-trattamenti.md`. Oggi 0 note sui clienti e 12 schede di attività (database, 11/12 17:15).
+
+---
+
+### 🟡 #363 — Raccogli i contratti privacy degli altri 10 fornitori del sito · ⏳ accodata 2026-12-11 17:20 · @dpo
+
+Il sito passa dati a 10 fornitori: Supabase, Stripe, Resend, Cloudflare, Anthropic, Vercel, Upstash, PostHog, Sentry e Google. Per nessuno sappiamo se il contratto privacy è accettato. In un controllo del Garante è il secondo documento che chiedono, dopo il registro.
+
+Cosa cambia: il registro passa da «da confermare» a «firmato sì o no» per ogni fornitore.
+Se va bene: il dpo scarica i contratti pubblici e ti segna solo quelli che chiedono un tuo clic nel pannello del fornitore.
+
+Dettagli: registro, parte C buco 4, in `consegne/legale/2026-12-11-registro-trattamenti.md`.
+
+---
+
+### 🟡 #362 — Leggi la regione del server n8n e accetta il contratto privacy di Sliplane · ⏳ accodata 2026-12-11 17:20 · @dpo
+
+Sliplane può tenere il server in Germania, in Finlandia, negli Stati Uniti o a Singapore: lo sceglie chi lo crea. Il nostro non è scritto da nessuna parte. Il contratto privacy di Sliplane (DPA, cioè l'impegno del fornitore a proteggere i dati) non parte da solo: si accetta con un clic nel loro pannello. Lo puoi fare solo tu.
+
+Cosa cambia: sappiamo se i dati delle attività restano in Europa, e il fornitore è vincolato per contratto.
+Se va bene: mi scrivi la regione; il dpo aggiorna il registro e passa la riga al legale per la card #361.
+
+Dettagli: parere di @builder-automazioni dell'11/12 17:20, da ricerca web in sintesi (sliplane.io bloccato dalla rete della sessione): Sliplane GmbH, Berlino; regioni UE su Hetzner, backup a Francoforte. Da confermare sulla pagina vera.
+
+---
+
+### 🔴 #361 — Aggiungi n8n e Sliplane tra i fornitori scritti nell'informativa privacy · ⏳ accodata 2026-12-11 17:20 · @dpo
+
+Il servizio di automazioni n8n, ospitato da Sliplane, riceve i dati delle attività clienti dei servizi per la loro pagella. La pagina privacy del sito elenca i fornitori, ma n8n e Sliplane non ci sono: 0 volte su 511 righe.
+
+Cosa cambia: chi legge l'informativa sa che i dati delle attività passano anche da n8n, e in quale paese.
+Se va bene: dopo la card #362 si sa il paese del server; il legale scrive la riga e il reparto tecnico la mette in un ramo del sito, che pubblichi tu.
+
+Dettagli: `app/privacy/page.tsx` righe 306-345 (fornitori); `lib/agenzia/abbonamento-attivo-n8n.ts:18-36`. Registro, scheda 8, in `consegne/legale/2026-12-11-registro-trattamenti.md`.
+
+---
+
+### 🔴 #360 — Decidi con l'avvocato come avvisare le 671 attività da visitare entro il 1° gennaio · ⏳ accodata 2026-12-11 17:20 · @dpo
+
+Dal 1/12 il sito tiene 671 attività di Piacenza prese da OpenStreetMap: nome, indirizzo, sito e, per 89 su 671, il telefono. Per una ditta individuale il nome è quello del titolare, quindi è un dato personale. La legge chiede di avvisarle al primo contatto, e comunque entro un mese: circa il 1/1/2027. Con 5 agenti non si visitano tutte in tempo. Il parere della squadra: lettera per posta con la sola informativa, oppure togliere il nome della persona finché non c'è la visita. Fino ad allora niente email, SMS, WhatsApp o telefonate a freddo, nemmeno per prenotare la visita.
+
+Cosa cambia: le 671 attività vengono avvisate in regola prima del 1° gennaio, e chi non diventa cliente viene cancellato dopo un tempo scritto (proposta: 6 mesi se mai visitata, 12 mesi dalla visita, subito per chi dice no).
+Se va bene: l'avvocato sceglie fra lettera e nome tolto e valida test, testo e tempi; il reparto tecnico scrive la cancellazione automatica in un ramo del sito.
+
+Dettagli: registro dei trattamenti, scheda 7, in `consegne/legale/2026-12-11-registro-trattamenti.md`. Tabella `clienti_da_visitare` (migrazione 999i), nessuna colonna di scadenza. Lavori aperti collegati del dpo: t-95d18b e t-acb868. Pareri: @legale-privacy (WP260, art. 14.3, art. 130 Codice privacy) dell'11/12 17:20. Il parere è una bozza della squadra: lo valida un avvocato abilitato.
+
+---
+
 ### 🔴 #359 — Firma le regole per chiamare e visitare le attività prese dalla mappa · ⏳ accodata 2026-12-11 17:20 · @dpo
 
 Gli agenti hanno in mano 671 attività prese da OpenStreetMap, con un pulsante «Chiama» su 89 numeri. Molte sono ditte individuali, cioè persone: per la legge sulla privacy servono un motivo scritto per tenerle e un avviso che dica da dove le prendiamo. Oggi non ci sono né l'uno né l'altro. Il dpo li ha scritti; tu firmi cosa adottare.

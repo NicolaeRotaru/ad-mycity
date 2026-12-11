@@ -61,3 +61,5 @@ Il cartellino dice solo quello che i senior timbrano. Un senior che lavora senza
 - 2026-12-11 14:32 · @controllo-gestione · FATTO · Conto del milione (circa 1.017 abbonati, più città) e autonomia (circa 28% oggi, circa 60% al milione); card #355
 - 2026-12-11 17:10 · @dpo · FACCIO · base giuridica e informativa art.14 per le 671 attività da OpenStreetMap
 - 2026-12-11 17:18 · @dpo · FATTO · parere su base giuridica e informativa per le 671 attività da OpenStreetMap, card #359 in attesa di firma
+- 2026-12-11 17:12 · @dpo · FACCIO · registro dei trattamenti di MyCity (t-fbf8f2)
+- 2026-12-11 17:19 · @dpo · FATTO · registro dei trattamenti consegnato: 10+2 trattamenti, 9 buchi, card #360-#364
