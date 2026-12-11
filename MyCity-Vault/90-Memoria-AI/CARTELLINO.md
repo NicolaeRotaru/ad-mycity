@@ -34,3 +34,4 @@ Il cartellino dice solo quello che i senior timbrano. Un senior che lavora senza
 - 2026-12-06 23:23 · @rspp · FATTO · Consegnata la soglia: servo dal 1° fattorino approvato; pacchetto sicurezza entro 11/12
 - 2026-12-06 23:23 · @commercialista · FATTO · Prima mossa: 4 domande al commercialista abilitato su P.IVA, regime e fatture; servo da 5.000 €/mese
 - 2026-12-11 12:12 · @seo · FACCIO · Avviso automatico a Bing con IndexNow quando nasce una pagina del sito (t-6e2544)
+- 2026-12-11 12:24 · @seo · FATTO · IndexNow scritto: mycity#442 in bozza, 3 agganci, 10 prove da far girare; card #348 per la chiave su Vercel
