@@ -241,3 +241,4 @@
 2026-12-11 18:49 · R13 · finita · guardia ✅ · referto 15 voci di 15 ✅ · unione ✅ · dato a K06 dopo R12; 004, 010, 007 parziali coi commit tenuti: K06 dice se rompono altro
 2026-12-11 18:55 · K06 · partito, WORKING (subagente qa su R13, rilascio e migrazioni) · nessuna figlia BLOCKED · nessuna azione
 2026-12-11 19:02 · K06 · R12 collaudato (verdetto 92cd0d3): 3 reggono (010, 011, 015), 4 parziali che non rompono altro, 0 bocciate, 13 nati minori · 51c2b37, prove comuni e revert verificati · 15,43 $ e 297 mila token · R13 in collaudo
+2026-12-11 19:05 · K06 · segnale «finita» dal verdetto di solo R12 (92cd0d3); R13 ancora in collaudo, arriva con send_message · segnale segnato
