@@ -11,7 +11,7 @@ data: 2026-12-11 14:55
 L'agente ha un conto onesto da fare in cinque minuti, senza promesse. Lo scenario prudente è zero ordini in più: tutto MyCity ha fatto 5 ordini negli ultimi 30 giorni (database, 11/12).
 
 ## Cosa devi fare
-Una sola decisione: chi sceglie oggi l'abbonamento da 100 euro, da quando lo paga? Oggi MyCity non incassa niente finché non apre la partita IVA. Finché non decidi, l'agente propone solo la versione gratis.
+Una sola decisione, più stretta di come l'avevo scritta. Il registro dice già che chi prende l'abbonamento oggi lo usa senza pagare, finché MyCity non apre la partita IVA. Resta aperto solo questo: il mese gratis conta da oggi o dal giorno della partita IVA? La domanda è nella carta che l'AD ha messo in coda. *(Correzione dell'AD, 11/12 14:45: prima diceva «finché non decidi, l'agente propone solo la versione gratis».)*
 
 ## Cosa non ho verificato
 Le percentuali delle piattaforme vengono dal riassunto di una ricerca web. L'articolo non l'ho aperto e la sua data non l'ho vista. Scontrino, margine e confezione dell'esempio sono ipotesi, non numeri di un forno vero. Non ho letto gli ordini dei negozi già dentro.
@@ -51,7 +51,7 @@ Esempio, tutto IPOTESI: scontrino 15 euro, margine lordo 50%, confezione 0,50 eu
 Il tempo risparmiato al telefono vale, ma lo teniamo a parte: non lo sommiamo agli euro.
 
 ## Azione da accodare
-Titolo: Decidi da quando paga l'abbonamento chi lo sceglie oggi. Testo: «L'abbonamento costa 100 euro al mese col primo mese gratis, ma finché non apri la partita IVA MyCity non incassa niente. Chi lo sceglie oggi: lo paga dal giorno della partita IVA, o lo rimandiamo?»
+Titolo: Decidi da quando conta il mese gratis per chi prende l'abbonamento oggi. Testo: «Finché non apri la partita IVA chi ha l'abbonamento lo usa senza pagare (registro, sdg.pagamento). Il primo mese gratis conta da oggi o dal giorno della partita IVA?» *(L'AD l'ha unita alla domanda delle obiezioni in una carta sola.)*
 Cosa cambia: l'agente può proporre l'abbonamento a Frolla Couture e La forneria con una data di pagamento vera.
 Se va bene: la regola entra nel registro e l'agente la dice al banco.
 

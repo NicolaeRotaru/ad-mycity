@@ -31,6 +31,50 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #340 — Manda agli agenti il ripasso dei quattro alimentari prima di Natale · ⏳ accodata 2026-12-11 14:52 · @negoziatore
+
+**In parole semplici.** Quattro negozi di alimentari hanno già sentito un agente e sono fermi da 8 giorni con 0 prodotti. Uno ha già detto sì. Il messaggio dà a ogni agente un giorno, un negozio e un passo piccolo da chiedere.
+Esempio: martedì 15 dicembre l'agente ripassa da Frolla Couture e mette online i 5 dolci che vende di più, con la foto. Prezzo e allergeni li conferma la titolare.
+
+**Cosa cambia per te.** Prende il posto della scadenza del 12/12 della carta #321, che resta valida per gli altri preventivi. Prima va approvata Frolla Couture (carta #320).
+
+**Cosa devi fare tu.** Scrivere «ok 340» e mandare il messaggio nel vostro canale con gli agenti. Insieme allega la pagina tascabile delle obiezioni e le frasi del Natale.
+
+**Cosa non ho verificato.** Se la visita del 5/12 a Frolla Couture c'è stata. Se Te La Do Io La Merenda vende cibo da negozio: una scheda web vecchia la dice pizzeria da asporto.
+
+Cosa cambia: fra martedì 15 e giovedì 17 dicembre Frolla Couture, Torrefazione Pelizzeni, La forneria e Te La Do Io La Merenda ricevono un ripasso di 10 minuti, con una richiesta piccola ciascuno.
+Se va bene: venerdì 18 dicembre conto preventivi accettati e negozi con prodotti online. Tu archivi a mano il profilo doppione della torrefazione che il titolare non usa, mai eliminarlo.
+
+Contenuto (messaggio agli agenti, lo manda Nicola):
+> Ciao, prima di Natale quattro negozi di alimentari aspettano un vostro ripasso di 10 minuti. Frolla Couture, martedì 15, se è già approvata: 5 dolci con la foto, prezzo e allergeni li conferma la titolare. Torrefazione Pelizzeni, martedì 15: preventivo accettato dal suo telefono al banco; chiedete con quale profilo entra, ne risultano due. La forneria, mercoledì 16: preventivo accettato al banco, poi 5 prodotti con la foto. Te La Do Io La Merenda, giovedì 17: una domanda sola, cosa vende da portare via.
+> Cosa offrite, e nient'altro: stare su MyCity non si paga; oggi il bonifico arriva senza trattenute, perché la percentuale è sospesa finché MyCity non apre la partita IVA, poi riparte; il cliente ritira in bottega senza spese. Niente sconti, prenotazioni o caparre: se le chiedono, rispondete «lo chiedo». L'ora la sceglie il titolare. Vi allego la pagina con le risposte alle obiezioni e le frasi per mestiere. Scrivetemi l'esito la sera stessa.
+
+Dettagli: `consegne/vendite/2026-12-11-conquista-negozi/` (01 chiusura, 02 Natale, 04 obiezioni). Id: Frolla Couture `f84ba26a`, Torrefazione Pelizzeni `88469da0`, doppione probabile `31bb7d25`, La forneria `3fbd9e3c`, Te La Do Io La Merenda `bdc183ed`. Database letto l'11/12 14:35-14:44: preventivi aperti 10, gli stessi del 4/12.
+
+---
+
+### 🔴 #341 — Decidi due frasi sulla partita IVA che gli agenti dicono al banco · ⏳ accodata 2026-12-11 14:52 · @gestione-obiezioni
+
+**In parole semplici.** Gli agenti diranno che oggi la percentuale è sospesa finché MyCity non apre la partita IVA. Al banco nasceranno due domande. Serve una risposta tua, uguale per tutti.
+Esempio: la titolare di La forneria chiede «ma siete in regola senza partita IVA?». Oggi l'agente improvviserebbe.
+
+**Cosa cambia per te.** Le due frasi entrano nella pagina tascabile degli agenti come obiezione numero 8. La prima domanda tocca la carta #330, quella del commercialista.
+
+**Cosa devi fare tu.** Rispondere in chat alle due domande qui sotto. La frase sulla regola la rilegge il legale prima delle visite.
+
+**Cosa non ho verificato.** Come si muove la legge su un servizio gratuito senza partita IVA: è la domanda della #330, ancora aperta.
+
+Cosa cambia: dal 15 dicembre ogni agente dà la stessa risposta vera alle due domande, invece di improvvisarla.
+Se va bene: scrivo le due frasi nella pagina delle obiezioni e, se cambia un fatto, lo registro nel registro dei fatti.
+
+Contenuto (le due domande per Nicola):
+1. «Siete in regola senza partita IVA?» Proposta da far rileggere al legale: «Oggi MyCity non le chiede soldi e non trattiene niente sui suoi ordini. Quando cominceremo a incassare, apriremo la partita IVA e glielo diremo per scritto prima.» Va bene, e promettiamo l'avviso scritto prima che il 10% riparta?
+2. Il registro dice che chi prende l'abbonamento oggi lo usa senza pagare, finché non c'è la partita IVA. Il primo mese gratis conta da oggi o dal giorno della partita IVA?
+
+Dettagli: fogli `03-conto-della-bottega.md` e `04-obiezioni-di-dicembre.md` in `consegne/vendite/2026-12-11-conquista-negozi/`. Registro: `pricing.commissione`, `sdg.pagamento`, `fiscale.partita-iva`. Carta collegata: #330.
+
+---
+
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
 I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare adesso: un ordine fermo, un lavoro trovato, una promessa scaduta. Oggi è tutto costruito e spento. Si accende in due tempi.

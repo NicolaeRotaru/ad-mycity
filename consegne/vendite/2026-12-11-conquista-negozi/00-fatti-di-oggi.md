@@ -38,3 +38,6 @@ Gli altri preventivi aperti sono di ristoranti, bar, un artigiano e una boutique
 
 ## Carte già in coda da non rifare
 #320 approva Frolla Couture · #321 messaggio agli agenti sui 10 preventivi aperti · #316 primi tre contatti con chi porta i negozi · #317 cosa diamo a chi porta i negozi · #319 chi va agli incontri · #294 il sì di Pane Quotidiano per la vetrina.
+
+## Aggiunta delle 14:44 (database)
+- I 6 ordini sono tutti di Pane Quotidiano: 24/6, 13/11, 16/11, 21/11, 23/11, 1/12. Tutti e 6 hanno lo stato del pagamento «PENDING», cioè in attesa. Non so se sono contanti o prove: per questo al banco non si dà il numero.

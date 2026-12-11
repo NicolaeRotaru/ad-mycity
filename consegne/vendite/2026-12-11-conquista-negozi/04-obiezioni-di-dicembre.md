@@ -41,7 +41,7 @@ fonte: 00-fatti-di-oggi.md (database letto dall'AD l'11/12 fra le 14:35 e le 14:
 ## 6. «Chi c'è già dentro?»
 - Paura vera: fare da cavia, entrare in un posto vuoto dove nessuno compra.
 - Risposta: «Glielo dico com'è: oggi dentro c'è un solo negozio di alimentari vero. Altri si sono iscritti a fine novembre e devono ancora mettere i prodotti. Siamo all'inizio: chi entra adesso è tra i primi.»
-- Se chiede gli ordini: 6 in tutto, l'ultimo l'1/12. Non arrotondare. Il nome del negozio dentro non dirlo: il permesso non c'è ancora.
+- Se chiede gli ordini: «Pochi, siamo all'inizio.» Non dare un numero: i 6 ordini del database sono tutti sullo stesso negozio e nessuno risulta pagato online, e non sappiamo quanti sono prove. Il nome del negozio dentro non dirlo: il permesso non c'è ancora. *(Correzione dell'AD, 11/12 14:45, dopo una lettura del database.)*
 - Passo piccolo: «Vuole essere tra i primi? Lo accettiamo adesso, dal suo telefono.»
 
 ## 7. «Ci penso»
@@ -51,11 +51,11 @@ fonte: 00-fatti-di-oggi.md (database letto dall'AD l'11/12 fra le 14:35 e le 14:
 
 ## Tre frasi da non dire mai
 1. «Zero commissioni» o «non paga mai niente». Il 10% è sospeso, non tolto: riparte.
-2. «Ci sono già tanti negozi, vedrà che vende di più.» C'è un solo negozio vero e 6 ordini in tutto; le vendite non si promettono.
+2. «Ci sono già tanti negozi, vedrà che vende di più.» C'è un solo negozio vero e gli ordini sono pochi; le vendite non si promettono.
 3. «I clienti possono prenotare e lasciare la caparra.» Oggi non esiste; lo stesso vale per ordini che si ripetono e per bandi o contributi.
 
 ## Azione da accodare
-**Decidi cosa dicono gli agenti a chi chiede «siete in regola senza partita IVA?»**
+**Decidi cosa dicono gli agenti a chi chiede «siete in regola senza partita IVA?»** *(l'AD l'ha unita alla domanda del mese gratis in una carta sola)*
 Testo esatto per Nicola: «Gli agenti dicono che il 10% è sospeso finché MyCity non apre la partita IVA. Qualche titolare chiederà se siamo in regola. Mi serve la tua frase, riletta dal legale. E mi serve sapere se promettiamo un avviso scritto prima che il 10% riparta.»
 Cosa cambia: al banco gli agenti danno una sola risposta vera alla domanda che la parola «partita IVA» farà nascere, invece di improvvisarla.
 Se va bene: la frase entra qui come obiezione numero 8 e la rilegge il legale prima delle visite.
