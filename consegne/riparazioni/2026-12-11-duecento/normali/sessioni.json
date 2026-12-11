@@ -298,7 +298,9 @@
    ],
    "titolo": "K07",
    "aperto": "2026-12-11 19:45",
-   "nota": "solo R13-001, R13-004, R13-005 (senza verdetto da K06); senza ultracode, tetto 15 $, al massimo 3 subagenti"
+   "nota": "solo R13-001, R13-004, R13-005 (senza verdetto da K06); senza ultracode, tetto 15 $, al massimo 3 subagenti; verdetto 2d5cf8b: R13-001 rompe_altro (sito aperto da un collegamento: il freno blocca ogni aiutante), R13-004 parziale (giudizio pieno, non rompe), R13-005 regge; 2 nati minori; valida-collaudo verde alle 20:36",
+   "verdetto": "2d5cf8b",
+   "finita": true
   }
  },
  "regista_prima": "session_015BmpnWcFiA5P1NKPp9d4Ft",
@@ -353,5 +355,6 @@
  "regista_ottavo": "session_015BmpnYkvAuneTYzHtE8feD",
  "regista_ottavo_costo_usd": 7.91,
  "regista_nono": "session_015BmpnWQS4xR9HDq3epqijM",
- "integrazione_onda_2": "de1deecb1d74d37da629c6ee30b686c7947773a9 (R11, R12, R13 uniti senza conflitti; revert 92b97c6a di 64dd777f e de1deecb di 31d2f562; verify verde: 3049 file, 19231 prove; spinta 20:00)"
+ "integrazione_onda_2": "de1deecb1d74d37da629c6ee30b686c7947773a9 (R11, R12, R13 uniti senza conflitti; revert 92b97c6a di 64dd777f e de1deecb di 31d2f562; verify verde: 3049 file, 19231 prove; spinta 20:00)",
+ "regista_decimo": "session_015BmpnYfF74SoW4a1XXTvTv (aperta 20:05, add_repo del sito fermo su un permesso: non ha unito niente; la regia nono riaperta alle 20:31)"
 }

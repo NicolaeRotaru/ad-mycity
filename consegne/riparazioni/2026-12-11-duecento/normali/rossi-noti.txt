@@ -64,3 +64,4 @@ ramo K06 claude/gallant-babbage-b7k53y-duecento-k06
 finita R13
 finita K06
 ramo K07 claude/gallant-babbage-b7k53y-duecento-k07
+finita K07
