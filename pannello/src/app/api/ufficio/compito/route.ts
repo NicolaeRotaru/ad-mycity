@@ -7,6 +7,7 @@ import { corpoDelCompito } from "@/lib/ufficio/chat";
 import { senzaLogin } from "@/lib/accesso-rotta";
 import { leggiScrivania } from "@/lib/ufficio/caccia-server";
 import { contestoScrivania } from "@/lib/ufficio/scrivania";
+import { CACHE_UFFICIO, giaVisto, impronta } from "@/lib/ufficio/etag";
 
 /** La scrivania non deve far perdere il compito: se non arriva in 4 secondi, il compito parte senza. */
 const ATTESA_SCRIVANIA_MS = 4_000;
@@ -38,7 +39,12 @@ export async function GET(req: NextRequest) {
   if (fuori) return fuori;
   const righe = await leggiRigheCompitiUfficio(120); // le chat dell'ufficio hanno bisogno della loro storia
   const compiti = righe == null ? null : righe.map(leggiCompito).filter((c): c is CompitoUfficio => c != null);
-  return NextResponse.json({ compiti });
+  // Dal 9/12/2026 con l'impronta (ETag), come /api/ufficio: 120 compiti con le risposte pesano fino a un mega, e la
+  // pagina li rilegge ogni minuto (ogni 13 secondi mentre un compito è in viaggio). Se niente è cambiato: 304, niente corpo.
+  const etag = impronta({ compiti });
+  const intestazioni = { ETag: etag, "Cache-Control": CACHE_UFFICIO };
+  if (giaVisto(req.headers.get("if-none-match"), etag)) return new NextResponse(null, { status: 304, headers: intestazioni });
+  return NextResponse.json({ compiti }, { headers: intestazioni });
 }
 
 /** POST {senior | stanza, testo}: mette il compito in coda. Solo col login: il middleware lo chiede, e lo richiede la rotta. */

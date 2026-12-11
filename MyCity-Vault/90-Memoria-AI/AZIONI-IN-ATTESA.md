@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-09 04:14** — Automatico: **100 aperte · 182 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-11 10:23** — Automatico: **103 aperte · 184 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -175,6 +175,7 @@ Cosa cambia: sai se MyCity può aspettare il primo incasso per aprire la partita
 Se va bene: la risposta entra nel registro dei fatti, alla voce della partita IVA, e i senior la leggono da lì.
 
 Dettagli: fatti `fiscale.partita-iva` e `clienti.reali` in `registro-fatti.json`. La domanda per il commercialista, strada B (dal kit del commercialista, 2026-12-11 00:18): «MyCity è un marketplace di negozi di Piacenza. Lo gestisce Nicola da privato, senza partita IVA e senza società. Ha deciso di non incassare niente finché non apre la partita IVA: niente canoni, niente commissione, la merce pagata intera al negozio. ① Così l'attività conta già come iniziata ai fini IVA, o si può aspettare il primo incasso per aprire la partita IVA? ② La consegna: oggi il cliente paga da 3 a 8 € e il fattorino, cioè Nicola, ne tiene una parte. È un ricavo che obbliga ad aprire subito? ③ Nicola raccoglie i contanti della merce e li gira al negozio con un bonifico il lunedì. Se un ordine viene annullato, rimborsa il cliente con un bonifico dal suo conto e si fa restituire la cifra intera dal negozio. Va bene senza partita IVA? ④ Un fattorino esterno: la posizione INAIL si apre senza partita IVA? ⑤ DAC7: un privato che gestisce una piattaforma deve comunicare i venditori entro il 31 gennaio? ⑥ Quando si apre: forfettario, con quale codice ATECO e quale gestione INPS, commercianti o separata? Il ricavo è il 10% o lo scontrino intero? ⑦ SDG fa le foto e i video dell'abbonamento ai servizi: se ha una partita IVA sua, chi lo fattura, MyCity o SDG? E se il cliente paga un servizio di SDG dal sito di MyCity?». La domanda di prima (canoni e 10% sotto i 5.000 €) è superata dalla strada B. Le quattro domande ancora precedenti, superate, restano in `consegne/prova-di-vita/2026-12-06/commercialista.md`. Il parere intero di contabilita è la risposta al compito dell'Ufficio del 10/12 alle 12:50 (tabella `lavori`, id fc6924aa).
+
 ---
 
 ### 🔴 #329 — Compra un tablet Samsung usato per vedere gli ordini sul banco del negozio · ⏳ accodata 2026-12-05 23:50 · @operations
@@ -2398,5 +2399,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 182.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 184.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.

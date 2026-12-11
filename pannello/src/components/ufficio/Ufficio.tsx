@@ -23,12 +23,13 @@
  * tempi multipli di 111 ms. Con «riduci movimento» non si muove niente.
  */
 import Link from "next/link";
+import { Archive, ArchiveRestore, ChevronRight, Menu, Plus, Search, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { costruisciSede, PHI, type Sede, type SquadraIn } from "@/lib/ufficio/sede";
 import { osservazioni, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
 import { chiSaFare, type ProfiloSenior } from "@/lib/ufficio/abilita";
-import { CHAT_LUNGA, chiSeNeOccupa, elencoChat, etichettaChat, GRUPPI_CHAT } from "@/lib/ufficio/chat";
-import { chatDelCompito, compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, rispostaOltreEsito, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
+import { CHAT_LUNGA, chiSeNeOccupa, dopoArchivia, elencoChat, menuDelleChat, partiChat, type GruppoMenuChat } from "@/lib/ufficio/chat";
+import { chatDelCompito, compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
 import { siPuoFermare } from "@/lib/ufficio/ferma";
 import { postiVeri } from "@/lib/ufficio/posti-veri";
 import { datiPianta, profiliDa, type Lettera, type StanzaSquadra } from "@/lib/ufficio/dal-vivo";
@@ -38,11 +39,30 @@ import { compitoCaccia, rispostaPer, type LavoroTrovato } from "@/lib/ufficio/ca
 import { CasellaLavoriTrovati, TrovatiDelSenior, useLavoriTrovati } from "./CasellaLavoriTrovati";
 import { RiquadroSveglia } from "./RiquadroSveglia";
 import { ScrivaniaSenior } from "./ScrivaniaSenior";
+import Lettore from "./Lettore";
+import Microfono from "./Microfono";
+import { useMeteo, VeloMeteo } from "./Meteo";
+import { anteprima, appenaArrivate, daSegnareLetta, durata, esitoDi, haRisposta, nonLette } from "@/lib/ufficio/risposta";
+import { lettoreCompiti } from "@/lib/ufficio/leggi-compiti";
+import { statiAlGiorno } from "@/lib/ufficio/battito";
 import RispostaChat from "./RispostaChat";
 import { useStrato } from "@/lib/useStrato";
 import { chiAlPosto, COL, contaStanza, DOVE_POSTO, impostaDati, inAttesa, luce, MACCHINA, MACCHINA_TESTO, NOME_ST, oraPiacenza, statoDi, statoMacchina } from "./disegno/base";
 
 const POLL_MS = 60_000; // una lettura al minuto
+/** Mentre un compito è in viaggio i compiti si rileggono ogni 13 secondi (117 × 111 ms): la risposta arriva da sola. */
+const POLL_VELOCE_MS = 12_987;
+/** Il biglietto «ti ha risposto» resta 13 secondi. */
+const BIGLIETTO_MS = 12_987;
+const CHIAVE_LETTI = "ufficio.letti";
+const CHIAVE_BASE = "ufficio.letti.base";
+const CHIAVE_AVVISI = "ufficio.avvisi";
+/** Lo sfondo della pagina segue il cielo vero di Piacenza: resta scuro (i testi sono chiari), cambia la luce. */
+const SFONDO: Record<"giorno" | "tramonto" | "notte", string> = {
+  giorno: "radial-gradient(1200px 700px at 38% 45%, #312a24 0%, #1c1815 60%, #13110e 100%)",
+  tramonto: "radial-gradient(1200px 700px at 38% 45%, #3a2620 0%, #1f1612 60%, #140e0b 100%)",
+  notte: "radial-gradient(1200px 700px at 38% 45%, #241f1d 0%, #13110f 60%, #0b0a09 100%)",
+};
 const AVVISO_MS = 5_550; // 50 × 111 ms
 const CHIAVE_SUGGERIMENTO = "ufficio-suggerimento-telefono";
 
@@ -64,13 +84,6 @@ type Invio =
   | { stato: "ok"; richiesta: string; chi: string; via: "ad" | "coda" | "incerto" }
   | { stato: "errore"; messaggio: string };
 
-const STATO_COMPITO: Record<string, { parola: string; colore: string }> = {
-  in_attesa: { parola: "In coda", colore: "#f0b04f" },
-  in_corso: { parola: "Ci sta lavorando", colore: "#3cc0b0" },
-  fatto: { parola: "Fatto", colore: "#6cc17a" },
-  errore: { parola: "Errore", colore: "#ef6b7d" },
-  annullato: { parola: "Fermato", colore: "#9a9aa6" },
-};
 const nomeDi = (n: string) => (n === "AD" ? "AD" : n === "nicola" ? "Nicola" : n);
 const LETTERE: Lettera[] = ["L", "A", "C", "E", "S", "D", "M"];
 
@@ -97,11 +110,33 @@ const CSS = `
 .uf-bott:disabled{opacity:.5}
 .uf-tasto{height:40px;padding:0 13px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#f3ebe0;background:rgba(255,236,214,0.04);border:1px solid rgba(255,236,214,0.1)}
 .uf-striscia{scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}.uf-striscia::-webkit-scrollbar{display:none}.uf-striscia>button{scroll-snap-align:center}.uf-striscia>button[aria-pressed="true"]{background:#f3ebe0!important;color:#1a1410;border-color:#f3ebe0}.uf-striscia>button[aria-pressed="true"] .uf-conto{color:#5f574f}
+.uf-md{font-size:15px;line-height:1.65;color:#e9dfd2;overflow-wrap:anywhere}
+.uf-md h1,.uf-md h2,.uf-md h3,.uf-md h4{color:#fff6ea;font-weight:750;line-height:1.25;margin:34px 0 13px;scroll-margin-top:89px}
+.uf-md h1{font-size:23px}.uf-md h2{font-size:20px}.uf-md h3{font-size:17px}.uf-md h4{font-size:15px}
+.uf-md p{margin:0 0 13px}
+.uf-md ul,.uf-md ol{margin:0 0 13px;padding-left:21px}.uf-md ul{list-style:disc}.uf-md ol{list-style:decimal}.uf-md li::marker{color:#e9a084}
+.uf-md li{margin:3px 0}
+.uf-md a{color:#e9a084;text-decoration:underline}
+.uf-md strong{color:#fff6ea}
+.uf-md code{font-size:13px;background:rgba(255,236,214,0.08);border-radius:5px;padding:1px 5px}
+.uf-md pre{background:rgba(0,0,0,0.3);border-radius:8px;padding:13px;overflow:auto;font-size:13px}
+.uf-md pre code{background:none;padding:0}
+.uf-md blockquote{margin:0 0 13px;padding:3px 13px;border-left:3px solid rgba(233,160,132,0.5);color:#cfc4b6}
+.uf-md hr{border:0;border-top:1px solid rgba(255,236,214,0.1);margin:21px 0}
+.uf-md table{border-collapse:collapse;margin:0 0 13px;font-size:13px;display:block;overflow-x:auto;max-width:100%}
+.uf-md th,.uf-md td{border:1px solid rgba(255,236,214,0.12);padding:5px 8px;text-align:left;vertical-align:top}
+.uf-md th{background:rgba(255,236,214,0.06);color:#fff6ea}
+.uf-md-chat{font-size:14px;line-height:1.55}.uf-md-chat h1,.uf-md-chat h2,.uf-md-chat h3,.uf-md-chat h4{font-size:14px;margin:13px 0 5px}.uf-md-chat p,.uf-md-chat ul,.uf-md-chat ol{margin-bottom:8px}.uf-md-chat>*:last-child{margin-bottom:0}
 @media (max-width:899px){.uf-root{height:auto!important;min-height:0!important}.uf-stage{flex:none!important;height:62vh!important;min-height:377px!important}.uf-col{max-width:none!important;min-width:0!important;flex:none!important}.uf-sez{flex:none!important}.uf-dock{display:none!important}}
 .uf-chat-lista{flex:1 1 0;min-height:144px}
 @media (max-width:899px){.uf-chat-lista{flex:none;max-height:61vh}}
 .uf-grande .uf-chat-lista{flex:1 1 0!important;max-height:none!important}
 .uf-bolla{font-size:14px;line-height:1.55}.uf-grande .uf-bolla{font-size:15px;line-height:1.6}
+.uf-menu-chat{min-height:288px}
+.uf-menu-chat input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+@media (max-width:899px){.uf-menu-chat{min-height:min(70vh,560px)}}
+.uf-riga-chat>button:first-child:focus-visible,.uf-menu-chat button:focus-visible{outline:2px solid rgba(233,160,132,0.7);outline-offset:-2px}
+@media (hover:hover){.uf-riga-chat .uf-archivia{opacity:0}.uf-riga-chat:hover .uf-archivia,.uf-riga-chat:focus-within .uf-archivia,.uf-riga-chat[data-attiva] .uf-archivia{opacity:1}}
 `;
 
 export default function Ufficio() {
@@ -153,17 +188,27 @@ export default function Ufficio() {
     }
   }, []);
 
+  // I compiti con la loro impronta (ETag): rileggerli ogni 13 secondi costa una risposta vuota se niente è cambiato.
+  // L'impronta e l'ordine delle letture li tiene il lettore (lib/ufficio/leggi-compiti, con la sua prova).
+  const [lettoreLista] = useState(() =>
+    lettoreCompiti<CompitoUfficio>((e) => fetch("/api/ufficio/compito", { cache: "no-store", headers: e ? { "If-None-Match": e } : undefined })),
+  );
+  const compitiPrima = useRef<CompitoUfficio[] | null>(null);
+  /** Cosa fare quando arriva una risposta: lo aggiorna ogni disegno della pagina (ha bisogno della pianta e degli avvisi). */
+  const annunciaRef = useRef<(arrivati: CompitoUfficio[]) => void>(() => {});
   const caricaCompiti = useCallback(async () => {
-    try {
-      const r = await fetch("/api/ufficio/compito", { cache: "no-store" });
-      // Login scaduto: lo dice già la riga in alto. La lista resta com'era.
-      if (r.status === 401) return;
-      const j = await r.json();
-      setCompiti(r.ok && Array.isArray(j?.compiti) ? j.compiti : null);
-    } catch {
-      setCompiti(null);
+    // L'impronta vale solo insieme alla lista che descrive: dopo un intoppo di rete si scorda. Una lettura superata da
+    // una più nuova torna null e non tocca niente.
+    const letta = await lettoreLista.leggi();
+    if (!letta || !letta.cambiata) return;
+    const lista = letta.lista;
+    setCompiti(lista);
+    if (lista) {
+      const arrivati = appenaArrivate(compitiPrima.current, lista);
+      compitiPrima.current = lista;
+      if (arrivati.length) annunciaRef.current(arrivati);
     }
-  }, []);
+  }, [lettoreLista]);
 
   useEffect(() => {
     carica();
@@ -174,8 +219,36 @@ export default function Ufficio() {
       carica();
       caricaCompiti();
     }, POLL_MS);
-    return () => clearInterval(id);
+    // Tornando sulla scheda del browser dopo un po', la pagina si rimette in pari subito, senza aspettare il minuto.
+    let via = 0;
+    const torna = () => {
+      if (document.visibilityState !== "visible") {
+        via = Date.now();
+        return;
+      }
+      if (via && Date.now() - via > 12_987) {
+        carica();
+        caricaCompiti();
+      }
+    };
+    document.addEventListener("visibilitychange", torna);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", torna);
+    };
   }, [carica, caricaCompiti]);
+
+  // Un compito in viaggio (dato nelle ultime due ore e non ancora finito): i compiti si rileggono ogni 13 secondi.
+  // `minuto` fra le dipendenze: un compito rimasto appeso oltre le due ore spegne il ritmo veloce da solo, anche se la
+  // lista non cambia più (le risposte 304 non toccano `compiti`).
+  const inViaggio = useMemo(() => (compiti ?? []).some((c) => (c.stato === "in_attesa" || c.stato === "in_corso") && Date.now() - Date.parse(c.creato) < 7_200_000), [compiti, minuto]);
+  useEffect(() => {
+    if (!inViaggio) return;
+    const id = setInterval(() => {
+      if (document.visibilityState === "visible") caricaCompiti();
+    }, POLL_VELOCE_MS);
+    return () => clearInterval(id);
+  }, [inViaggio, caricaCompiti]);
 
   const [fermo, setFermo] = useState(false);
   useEffect(() => {
@@ -223,15 +296,55 @@ export default function Ufficio() {
 
   // ── la scelta, la ricerca e le prove ──────────────────────────────────────────────────────────
   const [sel, setSel] = useState<string | null>(null);
-  const [tab, setTab] = useState<"punto" | "scheda" | "chat">("punto");
+  const [tab, setTab] = useState<"punto" | "posta" | "scheda" | "chat">("punto");
   // La chat ingrandita (Nicola, 9/12/2026: «vorrei che si potesse ingrandire la chat»): la colonna copre la pagina.
   const [chatGrande, setChatGrande] = useState(false);
+  // Il menu delle chat (Nicola, 10/12/2026 23:33: «falla diventare un menu che si apre con l'icona delle 3 righe»): al
+  // posto della tendina del browser, un pannello che copre la conversazione, con la ricerca, i gruppi e le archiviate.
+  const [menuChat, setMenuChat] = useState(false);
+  const [cercaChat, setCercaChat] = useState("");
+  // Le cacce sono decine di righe automatiche e le archiviate sono messe via: partono chiuse. Il resto parte aperto.
+  const [gruppiChiusi, setGruppiChiusi] = useState<string[]>(["caccia", "archiviate"]);
+  const menuChatRef = useRef(false);
+  menuChatRef.current = menuChat;
+  const tastoMenuChatRef = useRef<HTMLButtonElement>(null);
+  const pannelloMenuChatRef = useRef<HTMLElement>(null);
+  const cercaChatRef = useRef<HTMLInputElement>(null);
+  const casellaChatRef = useRef<HTMLTextAreaElement>(null);
+  const chiudiMenuChat = useCallback((torna = true) => {
+    setMenuChat(false);
+    setCercaChat("");
+    // Chi ha aperto col tasto ci ritorna: la tastiera non si perde in fondo alla pagina.
+    if (torna) requestAnimationFrame(() => tastoMenuChatRef.current?.focus());
+  }, []);
   useEffect(() => {
-    if (tab !== "chat") setChatGrande(false);
+    if (tab !== "chat") {
+      setChatGrande(false);
+      setMenuChat(false);
+    }
   }, [tab]);
   // La chat ingrandita copre la pagina: sul telefono il gesto indietro la deve chiudere, come ogni riquadro a schermo
   // intero (c3-strati-censimento). Esc la chiudeva già: chiudere due volte non fa danni.
   useStrato("chat-ufficio-grande", chatGrande, () => setChatGrande(false));
+  // Il menu è uno strato sopra la chat: il gesto indietro e Esc chiudono lui, non la chat ingrandita sotto.
+  useStrato("chat-ufficio-menu", menuChat, () => chiudiMenuChat());
+  useEffect(() => {
+    if (!menuChat) return;
+    // Col mouse si scrive subito nella ricerca; sul telefono la tastiera non salta su da sola a coprire l'elenco.
+    const fine = typeof window !== "undefined" && window.matchMedia?.("(pointer: fine)").matches;
+    (fine ? cercaChatRef.current : pannelloMenuChatRef.current)?.focus();
+    // Un tocco fuori dal menu e dal suo tasto lo chiude, e il tocco arriva comunque dove era diretto. Si guarda il clic,
+    // non il primo contatto: sul telefono trascinare il dito per scorrere la pagina non è un tocco (collaudo del 10/12).
+    // Il percorso del clic si legge com'era quando è partito: una riga del menu tolta dal clic stesso (archivia) conta
+    // ancora come «dentro».
+    const fuori = (e: MouseEvent) => {
+      const percorso = e.composedPath();
+      const dentro = [pannelloMenuChatRef.current, tastoMenuChatRef.current].some((el) => el && percorso.includes(el));
+      if (!dentro) chiudiMenuChat(false);
+    };
+    document.addEventListener("click", fuori);
+    return () => document.removeEventListener("click", fuori);
+  }, [menuChat, chiudiMenuChat]);
   const [zoom, setZoom] = useState<unknown[] | null>(null);
   // Il suggerimento sul telefono («scorri di lato…») resta finché il dito non ha provato una volta.
   const [suggerimento, setSuggerimento] = useState(false);
@@ -312,8 +425,240 @@ export default function Ufficio() {
     return m;
   }, [candidati]);
 
+  // ── la posta: le risposte arrivate, quelle da leggere, il lettore, gli avvisi ─────────────────
+  // «Letta» vuol dire aperta nel lettore, su questo browser. Alla prima visita conta solo quello che arriva da lì in poi:
+  // le risposte di prima non diventano 120 lettere da leggere.
+  const [letti, setLetti] = useState<Set<string>>(() => new Set());
+  const [baseLetti, setBaseLetti] = useState<string | null>(null);
+  const [lettore, setLettore] = useState<string | null>(null);
+  const [avvisi, setAvvisi] = useState(false);
+  const [biglietto, setBiglietto] = useState<CompitoUfficio | null>(null);
+  const [filtroPosta, setFiltroPosta] = useState<"tutte" | "nuove" | "tocca">("tutte");
+  const bigliettoT = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    try {
+      const l = JSON.parse(localStorage.getItem(CHIAVE_LETTI) || "[]");
+      if (Array.isArray(l)) setLetti(new Set(l.filter((x) => typeof x === "string")));
+      let b = localStorage.getItem(CHIAVE_BASE);
+      if (!b) {
+        b = new Date().toISOString();
+        localStorage.setItem(CHIAVE_BASE, b);
+      }
+      setBaseLetti(b);
+      setAvvisi(localStorage.getItem(CHIAVE_AVVISI) === "1");
+    } catch {
+      setBaseLetti(new Date().toISOString()); // senza memoria del browser: nuove solo quelle di questa visita
+    }
+    return () => {
+      if (bigliettoT.current) clearTimeout(bigliettoT.current);
+    };
+  }, []);
+  const segnaLette = (ids: string[]) => {
+    setLetti((prima) => {
+      const nuovo = new Set(prima);
+      for (const id of ids) nuovo.add(id);
+      return nuovo;
+    });
+  };
+  // Le lette si salvano nella memoria del browser qui, dopo l'aggiornamento e non dentro (AR-605). Finché la base
+  // non è letta (primo giro), non si scrive niente: l'elenco vuoto di partenza non cancella quello salvato.
+  useEffect(() => {
+    if (!baseLetti) return;
+    try {
+      localStorage.setItem(CHIAVE_LETTI, JSON.stringify([...letti].slice(-400)));
+    } catch {
+      /* resta solo per questa visita */
+    }
+  }, [letti, baseLetti]);
+  const risposte = useMemo(() => (compiti ?? []).filter(haRisposta).sort((a, b) => Date.parse(b.aggiornato) - Date.parse(a.aggiornato)), [compiti]);
+  const nuove = useMemo(() => (baseLetti ? nonLette(risposte, letti, baseLetti) : []), [risposte, letti, baseLetti]);
+  const nuoveIds = useMemo(() => new Set(nuove.map((c) => c.id)), [nuove]);
+  const toccaATe = useMemo(() => risposte.filter((c) => esitoDi(c).tono === "tocca"), [risposte]);
+  const inViaggioLista = useMemo(() => (compiti ?? []).filter((c) => c.stato === "in_attesa" || c.stato === "in_corso"), [compiti]);
+  // I fumetti sulla pianta: per ogni senior il compito in viaggio più nuovo (dato nelle ultime 24 ore), oppure un «!»
+  // se il suo ultimo compito è andato in errore nelle ultime due ore. Le squadre non hanno una scrivania sola: niente fumetto.
+  const lavoriInViaggio = useMemo(() => {
+    void minuto;
+    const ora = Date.now();
+    const m: Record<string, { s: "attesa" | "corso" | "errore"; da: number }> = {};
+    const visto = new Set<string>();
+    for (const c of compiti ?? []) {
+      if (c.squadra) continue;
+      const primo = !visto.has(c.chi);
+      visto.add(c.chi);
+      const da = Date.parse(c.creato);
+      if ((c.stato === "in_attesa" || c.stato === "in_corso") && ora - da < 86_400_000) {
+        if (!m[c.chi] || m[c.chi].s === "errore") m[c.chi] = { s: c.stato === "in_corso" ? "corso" : "attesa", da };
+      } else if (primo && c.stato === "errore" && ora - Date.parse(c.aggiornato) < 7_200_000) m[c.chi] = { s: "errore", da };
+    }
+    return m;
+  }, [compiti, minuto]);
+  const apriLettore = (id: string) => {
+    setLettore(id);
+    setBiglietto(null);
+  };
+  // Letta quando la risposta c'è ed è aperta nel lettore: anche se arriva mentre il lettore è già aperto su quel compito.
+  useEffect(() => {
+    const id = daSegnareLetta(lettore, compiti, letti);
+    if (!id) return;
+    segnaLette([id]);
+    // Letta col lettore aperto: il biglietto «ti ha risposto» non ricompare alla chiusura (collaudo del 10/12).
+    setBiglietto((b) => (b && b.id === id ? null : b));
+  }, [lettore, compiti, letti]);
+
+  // Il numero delle risposte nuove nel titolo della scheda del browser: si vede anche da un'altra scheda.
+  const titoloBase = useRef<string | null>(null);
+  useEffect(() => {
+    if (titoloBase.current == null) titoloBase.current = document.title;
+    document.title = nuove.length ? `(${nuove.length}) ${titoloBase.current}` : titoloBase.current;
+  }, [nuove.length]);
+  useEffect(
+    () => () => {
+      if (titoloBase.current != null) document.title = titoloBase.current;
+    },
+    [],
+  );
+
+  /** Due note piano, solo con gli avvisi accesi: arriva una risposta. */
+  const suona = () => {
+    try {
+      const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      [659.25, 880].forEach((f, k) => {
+        const osc = ctx.createOscillator();
+        const vol = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = f;
+        const t0 = ctx.currentTime + k * 0.111;
+        vol.gain.setValueAtTime(0.0001, t0);
+        vol.gain.exponentialRampToValueAtTime(0.08, t0 + 0.02);
+        vol.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.444);
+        osc.connect(vol).connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.5);
+      });
+      window.setTimeout(() => ctx.close(), 999);
+    } catch {
+      /* niente suono: resta il biglietto */
+    }
+  };
+  const cambiaAvvisi = async () => {
+    const si = !avvisi;
+    if (si && "Notification" in window && Notification.permission === "default") {
+      try {
+        await Notification.requestPermission();
+      } catch {
+        /* il browser non chiede: restano suono e biglietto */
+      }
+    }
+    setAvvisi(si);
+    try {
+      localStorage.setItem(CHIAVE_AVVISI, si ? "1" : "0");
+    } catch {
+      /* resta solo per questa visita */
+    }
+    if (si) suona();
+  };
+  // Arriva una risposta: il senior si alza e porta il foglio alla scrivania di Nicola (succede davvero: la risposta
+  // c'è), un biglietto in basso, e con gli avvisi accesi due note e una notifica del sistema se la scheda è nascosta.
+  annunciaRef.current = (arrivati) => {
+    const primo = arrivati[0];
+    if (!primo) return;
+    arrivati.slice(0, 3).forEach((c) => {
+      if (!c.squadra && sede?.p[c.chi]) piantaRef.current?.cammina(c.chi, "__nicola", true);
+    });
+    if (bigliettoT.current) clearTimeout(bigliettoT.current);
+    setBiglietto(primo);
+    bigliettoT.current = setTimeout(() => setBiglietto(null), BIGLIETTO_MS);
+    if (!avvisi) return;
+    suona();
+    if ("Notification" in window && Notification.permission === "granted" && document.visibilityState !== "visible") {
+      try {
+        const n = new Notification(`${primo.squadra ? `La squadra ${primo.chi}` : nomeDi(primo.chi)} ti ha risposto`, { body: anteprima(primo, 140), tag: primo.id });
+        n.onclick = () => {
+          window.focus();
+          apriLettore(primo.id);
+          n.close();
+        };
+      } catch {
+        /* alcuni telefoni vogliono il service worker per le notifiche: restano suono e biglietto */
+      }
+    }
+  };
+
+  /** La risposta scritta nel lettore: parte nella chat del compito, allo stesso senior o alla stessa squadra. */
+  const rispondiDalLettore = async (c: CompitoUfficio, testo: string): Promise<{ ok: boolean; messaggio: string }> => {
+    try {
+      const a = c.squadra ? { stanza: c.chi } : { senior: c.chi };
+      const r = await fetch("/api/ufficio/compito", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...a, testo, chat: chatDelCompito(c) }) });
+      const j = await r.json().catch(() => null);
+      if (!r.ok || !j?.ok) return { ok: false, messaggio: r.status === 401 ? "Il login è scaduto: ricarica la pagina e rimetti la password." : j?.error || `Il Pannello ha risposto ${r.status}: la risposta non è partita.` };
+      if (!c.squadra && c.chi !== "AD" && sede?.p[c.chi]) piantaRef.current?.cammina("AD", c.chi, true);
+      caricaCompiti();
+      return {
+        ok: true,
+        messaggio:
+          j.via === "ad"
+            ? `Mandata. ${c.squadra ? "La squadra" : nomeDi(c.chi)} ci lavora e la risposta arriva nella chat: te lo dico io quando c'è.`
+            : j.via === "incerto"
+              ? "n8n non ha confermato in tempo: forse è partita lo stesso. Se fra mezz'ora non vedi la risposta, rimandala."
+              : "È in coda: parte quando i compiti hanno una strada accesa.",
+      };
+    } catch {
+      return { ok: false, messaggio: "Non ho raggiunto il Pannello: la risposta non è partita. Riprova." };
+    }
+  };
+
+  // ── la macchina del tempo: com'era l'ufficio un giorno dei 60, ricostruito dalle tracce del battito ──
+  const [giorno, setGiorno] = useState<number | null>(null);
+  const [viaggia, setViaggia] = useState(false);
+  const statiTempo = useMemo(() => (giorno == null || !dp.G.length ? null : statiAlGiorno(dp.H, Object.keys(dp.S), giorno)), [giorno, dp]);
+  useEffect(() => {
+    if (!viaggia) return;
+    if (giorno == null || giorno >= dp.G.length - 1) {
+      // All'ultimo giorno il film resta un attimo su oggi, poi l'ufficio torna dal vivo da solo (collaudo del 9/12:
+      // restava su «Com'era 9 dic», col velo seppia e senza posta, finché Nicola non premeva Esc).
+      const fine = setTimeout(() => {
+        setViaggia(false);
+        setGiorno(null);
+      }, 1332);
+      return () => clearTimeout(fine);
+    }
+    const id = setTimeout(() => setGiorno((g) => (g == null ? 0 : Math.min(dp.G.length - 1, g + 1))), 333);
+    return () => clearTimeout(id);
+  }, [viaggia, giorno, dp.G.length]);
+  // Entrando nella macchina del tempo la pianta si porta sullo schermo: sul telefono il battito sta sotto, e il banner
+  // «Com'era …» restava fuori, più in alto (collaudo del 9/12). Sul computer la pianta è già lì e non si muove niente.
+  const eraNelTempo = useRef(false);
+  useEffect(() => {
+    const ora = giorno != null;
+    if (ora && !eraNelTempo.current) {
+      const el = stageRef.current;
+      const r = el?.getBoundingClientRect();
+      if (el && r && (r.top < 0 || r.top > window.innerHeight * 0.618)) el.scrollIntoView({ block: "start", behavior: fermo ? "auto" : "smooth" });
+    }
+    eraNelTempo.current = ora;
+  }, [giorno, fermo]);
+  const tornaAOggi = () => {
+    setViaggia(false);
+    setGiorno(null);
+  };
+  const rivivi = () => {
+    setZoom(null);
+    setFiltro(null);
+    setGiorno(0);
+    setViaggia(true);
+  };
+  const quantiTempo = useMemo(() => {
+    const c = { C: 0, S: 0, D: 0, M: 0 };
+    if (statiTempo) for (const v of Object.values(statiTempo)) c[v]++;
+    return c;
+  }, [statiTempo]);
+
   const P = sel ? dp.P[sel] ?? null : null;
   const cielo = cieloScelto ?? (luce(oraPiacenza()) as "giorno" | "tramonto" | "notte");
+  const tempo = useMeteo();
   void minuto;
   const opzioni: OpzioniPianta = {
     sel,
@@ -323,10 +668,13 @@ export default function Ufficio() {
     heat,
     cielo,
     zoom,
-    extra,
-    posto: { ...posto, ...prova },
+    // Nella macchina del tempo comandano gli stati di quel giorno; i posti veri, i fumetti e la posta sono di adesso.
+    extra: statiTempo ?? extra,
+    posto: statiTempo ? {} : { ...posto, ...prova },
     wk: wkProva,
     codaPiu: 0,
+    lavori: statiTempo ? {} : lavoriInViaggio,
+    posta: statiTempo ? 0 : nuove.length,
   };
   const o = { ...opzioni, via: {} };
 
@@ -430,9 +778,35 @@ export default function Ufficio() {
     passo(evIdx >= 0 && evIdx < dp.E.length - 1 ? evIdx + 1 : 0);
   };
 
+  // «/» o Ctrl+K (⌘K sul Mac): si scrive nella casella in alto, da qualunque punto della pagina.
   useEffect(() => {
+    const tasto = (e: KeyboardEvent) => {
+      const scrive = (e.target as HTMLElement | null)?.closest?.("textarea, input, select, [contenteditable='true']");
+      const ck = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k";
+      // Mentre si scrive in un campo nessuna scorciatoia: sul Mac Ctrl+K lì cancella fino a fine riga (collaudo del 9/12).
+      if (scrive || (!ck && (e.key !== "/" || e.altKey || e.ctrlKey || e.metaKey))) return;
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+      e.preventDefault();
+      inputCmd.current?.focus();
+      inputCmd.current?.select();
+    };
+    window.addEventListener("keydown", tasto);
+    return () => window.removeEventListener("keydown", tasto);
+  }, []);
+
+  useEffect(() => {
+    // Col menu delle chat aperto, Esc chiude solo il menu (ci pensa il suo strato). Lo stato si fotografa all'inizio del
+    // tasto, nella fase di cattura: se lo strato chiude il menu per primo, la pagina si ridisegna fra i due ascoltatori
+    // e qui si leggerebbe «chiuso», azzerando anche chat ingrandita e senior scelto (collaudo del 10/12/2026).
+    let menuApertoAlTasto = false;
+    const prima = (e: KeyboardEvent) => {
+      if (e.key === "Escape") menuApertoAlTasto = menuChatRef.current;
+    };
     const esc = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
+      if (menuApertoAlTasto) return;
+      setGiorno(null);
+      setViaggia(false);
       setChatGrande(false);
       setSel(null);
       setFiltro(null);
@@ -441,8 +815,12 @@ export default function Ufficio() {
       playRef.current = false;
       setPlay(false);
     };
+    window.addEventListener("keydown", prima, true);
     window.addEventListener("keydown", esc);
-    return () => window.removeEventListener("keydown", esc);
+    return () => {
+      window.removeEventListener("keydown", prima, true);
+      window.removeEventListener("keydown", esc);
+    };
   }, []);
 
   // ── i compiti (la stessa logica di prima, provata in ufficio-compito*.test) ───────────────────
@@ -676,6 +1054,7 @@ export default function Ufficio() {
           <button type="submit" disabled={bozza.trim().length < 3 || daFinire || inPausa || invio.stato === "invio"} className="uf-bott uf-p">
             {invio.stato === "invio" ? "Lo mando…" : "Affida"}
           </button>
+          <Microfono per={"stanza" in a ? `il compito per la squadra ${nome}` : `il compito per ${nome}`} valore={bozza} onCambia={scriviAMano} onErrore={avvisa} />
           <span className="text-[12px] text-[#9d9282]">{daFinire ? "Finisci la frase, poi mandalo" : "Ctrl+Invio per mandarlo"}</span>
         </div>
         {invio.stato === "errore" && <p className="m-0 text-[13px] text-[#ef6b7d]">{invio.messaggio}</p>}
@@ -725,10 +1104,12 @@ export default function Ufficio() {
         <h3 className="m-0 text-[13px] font-bold">{titolo}</h3>
         <ul className="m-0 flex list-none flex-col gap-[8px] p-0 text-[13px]">
           {lista.map((c) => {
-            const st = STATO_COMPITO[c.stato] ?? { parola: c.stato, colore: "#9a9aa6" };
+            const st = esitoDi(c);
+            const nuova = nuoveIds.has(c.id);
             return (
               <li key={c.id} className="leading-snug">
                 <div className="flex flex-wrap items-center gap-x-[8px] text-[12px] text-[#9d9282]">
+                  {nuova && <span className="rounded-full bg-[#ef6b7d] px-[6px] text-[10px] font-extrabold uppercase text-white">nuova</span>}
                   <span className="inline-flex items-center gap-[5px] font-semibold" style={{ color: st.colore }}>
                     <span aria-hidden className="inline-block h-[8px] w-[8px] rounded-full" style={{ background: st.colore }} />
                     {st.parola}
@@ -742,11 +1123,13 @@ export default function Ufficio() {
                   {tastoFerma(c, ({ errore }) => errore && window.alert(errore))}
                 </div>
                 <div className="line-clamp-2 break-words text-[#e6dccf]">{c.testo}</div>
-                {rispostaOltreEsito(c) ? (
-                  <details className="mt-[3px] text-[#b5a998]">
-                    <summary className="line-clamp-3 cursor-pointer break-words">{c.esito}</summary>
-                    <div className="mt-[5px] whitespace-pre-wrap break-words text-[#d9cfc2]">{c.risposta}</div>
-                  </details>
+                {haRisposta(c) && (c.risposta || c.esito) ? (
+                  <button type="button" onClick={() => apriLettore(c.id)} className="uf-g mt-[3px] w-full rounded-[8px] border-0 bg-transparent p-0 text-left text-[#b5a998]">
+                    <span className="line-clamp-3 break-words" style={st.tono === "tocca" ? { color: "#f4c25b" } : undefined}>
+                      {anteprima(c, 260)}
+                    </span>
+                    <span className="mt-[2px] inline-block text-[12px] font-bold text-[#e9a084]">Leggi la risposta →</span>
+                  </button>
                 ) : (
                   c.esito && <div className="mt-[3px] line-clamp-3 break-words text-[#b5a998]">{c.esito}</div>
                 )}
@@ -765,7 +1148,6 @@ export default function Ufficio() {
   const [invioChat, setInvioChat] = useState<{ stato: "fermo" | "invio" | "ok" | "errore"; messaggio?: string }>({ stato: "fermo" });
   const [chatAttiva, setChatAttiva] = useState<string | null>(null);
   const [archiviate, setArchiviate] = useState<string[]>([]);
-  const [vediArchiviate, setVediArchiviate] = useState(false);
   useEffect(() => {
     try {
       setChatAttiva(localStorage.getItem("ufficio.chat") || null);
@@ -787,14 +1169,15 @@ export default function Ufficio() {
     }
   };
   const archivia = (id: string, si: boolean) => {
-    const nuove = si ? [...new Set([...archiviate, id])] : archiviate.filter((x) => x !== id);
+    // Dal menu si archivia ogni riga: la chat aperta si chiude solo se è lei (collaudo del 10/12/2026, il bloccante).
+    const { archiviate: nuove, chiudiAperta } = dopoArchivia(archiviate, id, si, chatAttiva);
     setArchiviate(nuove);
     try {
       localStorage.setItem("ufficio.chat.archiviate", JSON.stringify(nuove));
     } catch {
       /* resta solo per questa visita */
     }
-    if (si) apriChat(null);
+    if (chiudiAperta) apriChat(null);
   };
   // Quando arriva un messaggio nuovo, o una risposta, la chat si ferma all'INIZIO dell'ultimo scambio: prima si
   // ancorava in fondo, e di una risposta lunga si vedeva la coda («Chi ci ha lavorato») invece del punto.
@@ -912,9 +1295,25 @@ export default function Ufficio() {
     const q = query.trim();
     const ql = q.toLowerCase();
     const voci: Voce[] = [];
-    const m = q.match(/^(?:dai a |affida a |chiedi a )?([a-zA-Z0-9-]+)\s*:\s*(.+)$/);
-    if (m && info.has(m[1])) {
-      const [, nome, testo] = m;
+    // «seo: …», «dai a seo: …», e a voce, senza i due punti: «dai a content social le idee per Natale».
+    const nomeDa = (grezzo: string) => {
+      const k = grezzo.trim().toLowerCase().replace(/\s+/g, "-");
+      for (const n of info.keys()) if (n.toLowerCase() === k) return n;
+      return null;
+    };
+    let m: [string, string] | null = null;
+    const conDuePunti = q.match(/^(?:dai a |affida a |chiedi a )?([a-zA-Z0-9 -]+?)\s*:\s*(.+)$/i);
+    if (conDuePunti && nomeDa(conDuePunti[1])) m = [nomeDa(conDuePunti[1])!, conDuePunti[2]];
+    const aVoce = !m ? q.match(/^(?:dai a|affida a|chiedi a|chiedi all'|di' a|dì a|dici a)\s*(.+)$/i) : null;
+    if (aVoce) {
+      const parole = aVoce[1].split(/\s+/);
+      for (let n = Math.min(3, parole.length - 1); n >= 1 && !m; n--) {
+        const nome = nomeDa(parole.slice(0, n).join(" "));
+        if (nome) m = [nome, parole.slice(n).join(" ")];
+      }
+    }
+    if (m) {
+      const [nome, testo] = m;
       // Non parte da solo: il testo entra nella sua casella, e il compito lo mandi tu con «Affida».
       voci.push({ testa: "Affida", titolo: `Affida a ${nome}`, sub: `«${testo}» · lo controlli e premi Affida`, ic: "→", c: "#f4c25b", tag: "Invio", fai: () => {
         const k = chiaveDi({ senior: nome });
@@ -943,7 +1342,9 @@ export default function Ufficio() {
         );
     const nMai = Object.values(dp.S).filter((x) => x === "M").length;
     const az = [
+      { k: "risposte posta leggi nuove", titolo: nuove.length ? `Leggi ${nuove.length === 1 ? "la risposta nuova" : `le ${nuove.length} risposte nuove`}` : "Apri le risposte", sub: nuove.length ? "si apre la più nuova, a tutta pagina" : "tutte le risposte della squadra", ic: "✉", fai: () => (nuove[0] ? apriLettore(nuove[0].id) : setTab("posta")) },
       { k: "rivedi mosse replay", titolo: `Rivedi le ultime ${dp.E.length} mosse`, sub: "gli omini camminano dove sono andati davvero", ic: "▶", fai: avviaPlay },
+      ...(dp.G.length ? [{ k: "tempo giorni passato rivivi macchina", titolo: `Rivivi gli ultimi ${dp.G.length} giorni`, sub: "la pianta com'era, giorno per giorno, dalle tracce vere", ic: "◷", fai: rivivi }] : []),
       { k: "mai usati fermi", titolo: `Mostra i ${nMai} mai usati`, sub: "sbiaditi, nel tratteggio", ic: "○", fai: () => setFiltro("M") },
       { k: "dove calore lavora", titolo: "Dove si lavora", sub: "le stanze calde e quelle fredde", ic: "≈", fai: () => setHeat((h) => !h) },
       { k: "giro ad cosa resta", titolo: "Chiedi all'AD un giro", sub: "«fai un giro e dimmi cosa resta da fare»", ic: "A", fai: () => {
@@ -1018,6 +1419,12 @@ export default function Ufficio() {
   })();
 
   const B = dp.B;
+  const battitoFonti = (() => {
+    const f = (dati?.battito as { fonti?: { sala?: unknown; quaderni?: unknown; lavori?: unknown } } | undefined)?.fonti;
+    if (!f) return null;
+    const n = (x: unknown) => (typeof x === "number" ? String(x) : "non letti");
+    return { sala: n(f.sala), quaderni: n(f.quaderni), lavori: n(f.lavori) };
+  })();
   const maxB = B.length ? Math.max(1, ...B) : 1;
   const totB = B.reduce((a, b) => a + b, 0);
   const iMax = B.indexOf(Math.max(...B, 0));
@@ -1055,8 +1462,28 @@ export default function Ufficio() {
       <div className="flex flex-col gap-[8px]">
         <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#e9a084]">Il punto adesso</div>
         <h2 className="m-0 text-[26px] font-extrabold leading-[1.15] tracking-tight">
-          {!dati ? "Leggo l'ufficio…" : conti.A ? `${conti.A === 1 ? "Un senior ti aspetta" : `${conti.A} senior ti aspettano`}.` : "Nessuno ti aspetta."}
+          {!dati
+            ? "Leggo l'ufficio…"
+            : nuove.length
+              ? `${nuove.length === 1 ? "Una risposta nuova" : `${nuove.length} risposte nuove`} da leggere.`
+              : conti.A
+                ? `${conti.A === 1 ? "Un senior ti aspetta" : `${conti.A} senior ti aspettano`}.`
+                : inViaggioLista.length
+                  ? `${inViaggioLista.length === 1 ? "Un compito" : `${inViaggioLista.length} compiti`} in viaggio.`
+                  : "Nessuno ti aspetta."}
         </h2>
+        {nuove.length > 0 && (
+          <div className="flex flex-wrap items-center gap-[8px]">
+            <button type="button" onClick={() => apriLettore(nuove[0].id)} className="uf-bott uf-p !h-[36px] !px-[16px] !text-[13px]">
+              Leggi {nuove.length === 1 ? "la risposta" : "la più nuova"}
+            </button>
+            {nuove.filter((c) => esitoDi(c).tono === "tocca").length > 0 && (
+              <span className="text-[13px] font-semibold text-[#f4c25b]">
+                {nuove.filter((c) => esitoDi(c).tono === "tocca").length === 1 ? "Una ti chiede qualcosa" : `${nuove.filter((c) => esitoDi(c).tono === "tocca").length} ti chiedono qualcosa`}
+              </span>
+            )}
+          </div>
+        )}
         {dati && (
           <p className="m-0 text-[14px] leading-[1.55] text-[#d9cfc2]">
             Al lavoro adesso: {conti.L} su {totale}. Lavori fermi in coda: {dati.fonti.lavori && dati.coda.in_attesa != null ? dati.coda.in_attesa : "non letti"}.
@@ -1104,18 +1531,58 @@ export default function Ufficio() {
       <div className="flex flex-col gap-[8px]">
         <div className="flex items-baseline justify-between gap-[8px]">
           <h3 className="m-0 text-[14px] font-bold">Il battito · ultimi 60 giorni</h3>
-          <span className="text-[12px] text-[#b5a998]">{B.length ? `${totB} esiti` : "da collegare"}</span>
+          <span className="text-[12px] text-[#b5a998]">{B.length ? `${totB} tracce di lavoro` : "da collegare"}</span>
         </div>
         {B.length ? (
           <>
-            <div role="img" aria-label={`${totB} esiti in ${B.length} giorni`} className="flex h-[72px] items-end gap-[2px] border-b pb-[1px]" style={{ borderColor: "rgba(255,236,214,0.14)" }}>
+            <div
+              role="img"
+              aria-label={`${totB} tracce di lavoro in ${B.length} giorni. Tocca un giorno per vedere com'era l'ufficio.`}
+              className="flex h-[72px] cursor-pointer items-end gap-[2px] border-b pb-[1px]"
+              style={{ borderColor: "rgba(255,236,214,0.14)" }}
+              onClick={(ev) => {
+                const r = ev.currentTarget.getBoundingClientRect();
+                const i = Math.max(0, Math.min(B.length - 1, Math.floor(((ev.clientX - r.left) / r.width) * B.length)));
+                setViaggia(false);
+                setZoom(null);
+                setGiorno(i === B.length - 1 ? null : i);
+              }}
+            >
               {B.map((v, i) => (
-                <span key={i} title={dp.G[i] ? `${giornoBreve(dp.G[i])}: ${v} esiti` : undefined} className="min-h-[2px] flex-1 rounded-t-[2px]" style={{ height: `${Math.round((v / maxB) * 100)}%`, background: i >= B.length - 7 ? "#e9a084" : "rgba(123,149,255,0.75)" }} />
+                <span
+                  key={i}
+                  title={dp.G[i] ? `${giornoBreve(dp.G[i])}: ${v} ${v === 1 ? "traccia" : "tracce"} · tocca per vedere com'era` : undefined}
+                  className="min-h-[2px] flex-1 rounded-t-[2px]"
+                  style={{ height: `${Math.round((v / maxB) * 100)}%`, background: giorno === i ? "#f4c25b" : i >= B.length - 7 ? "#e9a084" : "rgba(123,149,255,0.75)", outline: giorno === i ? "2px solid rgba(244,194,91,0.5)" : undefined }}
+                />
               ))}
+            </div>
+            <div className="flex flex-wrap items-center gap-[8px]">
+              <button type="button" onClick={viaggia ? () => setViaggia(false) : rivivi} className="uf-tasto uf-g !h-[34px]">
+                {viaggia ? "❚❚ Ferma il viaggio" : "▶ Rivivi i 60 giorni in 20 secondi"}
+              </button>
+              <label className="flex min-w-[144px] flex-1 items-center gap-[8px] text-[12px] text-[#b5a998]">
+                <span className="flex-none">Un giorno:</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={B.length - 1}
+                  value={giorno ?? B.length - 1}
+                  onChange={(ev) => {
+                    const i = Number(ev.target.value);
+                    setViaggia(false);
+                    setGiorno(i >= B.length - 1 ? null : i);
+                  }}
+                  aria-label="Macchina del tempo: scegli un giorno degli ultimi 60"
+                  aria-valuetext={giorno == null ? "oggi" : dp.G[giorno] ? giornoBreve(dp.G[giorno]) : ""}
+                  className="min-w-0 flex-1 accent-[#e9a084]"
+                />
+              </label>
             </div>
             {iMax >= 0 && dp.G[iMax] && (
               <div className="text-[12px] leading-[1.5] text-[#b5a998]">
-                Il giorno più pieno: {giornoBreve(dp.G[iMax])}, con {B[iMax]} esiti. Ultimi 7 giorni: {B.slice(-7).reduce((a, b) => a + b, 0)}, contro {B.slice(-14, -7).reduce((a, b) => a + b, 0)} dei 7 prima.
+                Il giorno più pieno: {giornoBreve(dp.G[iMax])}, con {B[iMax]} tracce. Ultimi 7 giorni: {B.slice(-7).reduce((a, b) => a + b, 0)}, contro {B.slice(-14, -7).reduce((a, b) => a + b, 0)} dei 7 prima.
+                {battitoFonti ? ` Contate dal registro delle mosse (${battitoFonti.sala}), dai quaderni dei reparti (${battitoFonti.quaderni}) e dai lavori finiti della coda (${battitoFonti.lavori}).` : ""}
               </div>
             )}
           </>
@@ -1242,13 +1709,56 @@ export default function Ufficio() {
 
   const chatVista = (() => {
     const tutte = elencoChat(compiti ?? []);
-    // La chat aperta resta nell'elenco anche se è archiviata e le archiviate sono nascoste: senza la sua riga il menu
-    // diceva «Nuova chat» sopra i messaggi di un'altra chat (collaudo del 10/12/2026).
-    const visibili = tutte.filter((c) => vediArchiviate || !archiviate.includes(c.id) || c.id === chatAttiva);
-    const quante = tutte.filter((c) => archiviate.includes(c.id)).length;
     const messaggi = compiti && chatAttiva ? compiti.filter((c) => chatDelCompito(c) === chatAttiva) : [];
+    // La chat aperta ha il suo titolo in testa, sempre: prima la tendina diceva «Nuova chat» sopra i messaggi di
+    // un'altra chat quando quella era archiviata e nascosta (collaudo del 10/12/2026).
+    const aperta = chatAttiva ? (tutte.find((c) => c.id === chatAttiva) ?? null) : null;
+    const parti = aperta ? partiChat(aperta, quando, nomeDi) : null;
+    const archiviataAperta = Boolean(aperta && archiviate.includes(aperta.id));
+    const gruppi: GruppoMenuChat[] = menuChat ? menuDelleChat(tutte, { archiviate, attiva: chatAttiva, cerca: cercaChat, quando, nome: nomeDi }) : [];
+    const cercando = cercaChat.trim() !== "";
+    const apriMenu = () => {
+      // Il gruppo della chat aperta si apre da solo: la sua riga evidenziata deve vedersi subito.
+      const suo = aperta ? (archiviataAperta ? "archiviate" : aperta.genere) : null;
+      if (suo) setGruppiChiusi((l) => l.filter((x) => x !== suo));
+      setMenuChat(true);
+    };
+    const scegliChat = (id: string) => {
+      apriChat(id);
+      chiudiMenuChat();
+    };
+    // «Nuova chat» toglie il tasto stesso da sotto il dito: il fuoco va nella casella, dove si scrive la prima domanda.
+    const nuovaChat = () => {
+      chiudiMenuChat(false);
+      apriChat(null);
+      requestAnimationFrame(() => casellaChatRef.current?.focus());
+    };
+    // Le chat non sono ancora arrivate (undefined) o la coda non risponde (null): il menu e la testa lo dicono, invece
+    // di «nessuna chat» o «chat appena aperta» (collaudo del 10/12/2026).
+    const statoLista = compiti === undefined ? "carico" : compiti === null ? "errore" : "pronta";
+    // Le frecce scorrono le voci del menu (gruppi e chat); dalla ricerca, freccia giù porta alla prima.
+    const naviga = (ev: { key: string; target: EventTarget; preventDefault: () => void }) => {
+      const dallaCasella = ev.target === cercaChatRef.current;
+      if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(ev.key) || (dallaCasella && ev.key !== "ArrowDown")) return;
+      const voci = Array.from(pannelloMenuChatRef.current?.querySelectorAll<HTMLElement>("[data-voce-menu]:not(:disabled)") ?? []);
+      if (!voci.length) return;
+      ev.preventDefault();
+      const i = voci.indexOf(document.activeElement as HTMLElement);
+      if (ev.key === "ArrowUp" && i <= 0) return cercaChatRef.current?.focus();
+      const j = ev.key === "Home" ? 0 : ev.key === "End" ? voci.length - 1 : ev.key === "ArrowDown" ? Math.min(i + 1, voci.length - 1) : i - 1;
+      voci[j]?.focus();
+    };
     return (
-      <section aria-label="Chiedi alla squadra" className={`flex h-full min-h-0 flex-col gap-[13px] ${chatGrande ? "mx-auto w-full max-w-[820px]" : ""}`}>
+      <section
+        aria-label="Chiedi alla squadra"
+        className={`flex h-full min-h-0 flex-col gap-[13px] ${chatGrande ? "mx-auto w-full max-w-[820px]" : ""}`}
+        onKeyDown={(ev) => {
+          // Col menu aperto Esc chiude solo il menu: la chat ingrandita, il senior scelto e la pianta restano.
+          if (ev.key !== "Escape" || !menuChatRef.current) return;
+          ev.stopPropagation();
+          chiudiMenuChat();
+        }}
+      >
         <div className="flex items-start gap-[13px]">
           <p className="m-0 flex-1 text-[13px] leading-[1.5] text-[#b5a998]">Scrivi cosa ti serve: lo prende il senior che lo sa fare, e la risposta torna qui. In una chat la squadra ricorda gli ultimi scambi.</p>
           <button
@@ -1264,144 +1774,386 @@ export default function Ufficio() {
             {chatGrande ? "Riduci" : "Ingrandisci"}
           </button>
         </div>
-        <div className="flex flex-wrap items-center gap-[8px] text-[13px]">
-          <select aria-label="Le tue chat" value={chatAttiva ?? ""} onChange={(ev) => apriChat(ev.target.value || null)} className="uf-campo min-w-0 max-w-full flex-1 !py-[8px]">
-            <option value="">Nuova chat</option>
-            {chatAttiva && !tutte.some((c) => c.id === chatAttiva) && <option value={chatAttiva}>Chat appena aperta</option>}
-            {/* Tre gruppi (Nicola, 10/12/2026): le sue chat in alto, e le cacce al lavoro col nome di chi caccia, non 42 righe uguali. */}
-            {GRUPPI_CHAT.map((g) => {
-              const delGruppo = visibili.filter((c) => c.genere === g.genere);
-              if (!delGruppo.length) return null;
-              return (
-                <optgroup key={g.genere} label={`${g.nome} (${delGruppo.length})`}>
-                  {delGruppo.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {archiviate.includes(c.id) ? "(archiviata) " : ""}
-                      {etichettaChat(c, quando, nomeDi)}
-                    </option>
-                  ))}
-                </optgroup>
-              );
-            })}
-          </select>
-          <button type="button" onClick={() => apriChat(null)} className="uf-tasto uf-g">
-            Nuova chat
+        <div className="flex items-center gap-[8px]">
+          <button
+            ref={tastoMenuChatRef}
+            type="button"
+            aria-expanded={menuChat}
+            aria-controls="menu-chat-ufficio"
+            aria-label={menuChat ? "Chiudi l'elenco delle chat" : "Apri l'elenco delle chat"}
+            title={menuChat ? "Chiudi l'elenco delle chat (Esc)" : `Le tue chat (${tutte.length})`}
+            onClick={() => (menuChat ? chiudiMenuChat() : apriMenu())}
+            className="uf-tasto uf-g w-[40px] flex-none justify-center !p-0"
+            style={menuChat ? { background: "rgba(233,160,132,0.16)", borderColor: "rgba(233,160,132,0.45)" } : undefined}
+          >
+            {menuChat ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
           </button>
-          {chatAttiva && tutte.some((c) => c.id === chatAttiva) && (
-            <button type="button" onClick={() => archivia(chatAttiva, !archiviate.includes(chatAttiva))} className="border-0 bg-transparent p-0 text-[#b5a998] underline">
-              {archiviate.includes(chatAttiva) ? "Riporta tra le chat" : "Archivia"}
+          <div className="min-w-0 flex-1 leading-[1.3]">
+            {/* Due righe per il titolo: sul telefono, su una sola, se ne leggevano 15 lettere su 56 (collaudo del 10/12). */}
+            <div className="line-clamp-2 text-[14px] font-semibold text-[#f3ebe0] [overflow-wrap:anywhere]" title={parti?.titolo}>
+              {parti ? parti.titolo : !chatAttiva ? "Nuova chat" : statoLista === "pronta" ? "Chat appena aperta" : "Chat aperta"}
+            </div>
+            <div className="truncate text-[12px] text-[#9d9282]">
+              {parti
+                ? `${parti.dettaglio}${archiviataAperta ? " · archiviata" : ""}`
+                : !chatAttiva
+                  ? "scrivi la prima domanda qui sotto"
+                  : statoLista === "carico"
+                    ? "carico le chat…"
+                    : statoLista === "errore"
+                      ? "la coda delle chat non risponde: riprovo da sola"
+                      : "entra nell'elenco appena arriva il primo scambio"}
+            </div>
+          </div>
+          {aperta && (
+            <button
+              type="button"
+              onClick={() => archivia(aperta.id, !archiviataAperta)}
+              aria-label={archiviataAperta ? "Riporta questa chat tra le chat" : "Archivia questa chat"}
+              title={archiviataAperta ? "Riporta tra le chat" : "Archivia questa chat: resta tra le archiviate, non si cancella"}
+              className="uf-tasto uf-g w-[40px] flex-none justify-center !p-0 text-[#b5a998]"
+            >
+              {archiviataAperta ? <ArchiveRestore size={16} aria-hidden /> : <Archive size={16} aria-hidden />}
             </button>
           )}
-          {quante > 0 && (
-            <button type="button" onClick={() => setVediArchiviate((v) => !v)} className="border-0 bg-transparent p-0 text-[#b5a998] underline">
-              {vediArchiviate ? "Nascondi le archiviate" : `Archiviate (${quante})`}
+          {/* Già in una chat nuova il tasto non farebbe niente: compare quando c'è una chat da lasciare. Solo il segno +,
+              per lasciare spazio al titolo; la scritta intera sta anche in cima al menu. */}
+          {chatAttiva !== null && (
+            <button type="button" onClick={nuovaChat} aria-label="Nuova chat" title="Nuova chat" className="uf-tasto uf-g w-[40px] flex-none justify-center !p-0">
+              <Plus size={18} aria-hidden />
             </button>
           )}
         </div>
-        {chatAttiva === null && <p className="m-0 text-[13px] text-[#9d9282]">Chat nuova: scrivi la prima domanda qui sotto.</p>}
-        {messaggi.length > 0 && (
-          // In ordine di tempo, dal più vecchio: l'ultimo scambio sta in fondo e la lista si ferma al suo inizio.
-          <ol ref={listaChatRef} onScroll={(ev) => segnaLettura(ev.currentTarget)} aria-live="polite" className="uf-chat-lista uf-scroll relative m-0 flex list-none flex-col gap-[21px] overflow-y-auto overscroll-contain p-0 pr-[5px]">
-            {messaggi
-              .slice(0, 40)
-              .reverse()
-              .map((c, i, tutti) => {
-                const st = STATO_COMPITO[c.stato] ?? { parola: c.stato, colore: "#9a9aa6" };
-                return (
-                  <li key={c.id} data-id={c.id} data-ultimo={i === tutti.length - 1 ? "" : undefined} className="uf-bolla flex flex-col gap-[8px]">
-                    <div className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-[16px_16px_4px_16px] bg-[#5b3326] px-[13px] py-[10px]">{c.testo}</div>
-                    <div className="w-full max-w-[96%] rounded-[16px_16px_16px_4px] px-[16px] py-[13px]" style={{ background: "rgba(255,236,214,0.07)" }}>
-                      <div className="mb-[8px] flex flex-wrap items-center gap-x-[8px] text-[12px]">
-                        <span className="font-bold">{c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)}</span>
-                        <span style={{ color: st.colore }}>· {st.parola}</span>
-                        <span className="text-[#9d9282]">{quando(c.creato)}</span>
-                        {tastoFerma(c, ({ errore, testo }) => {
-                          if (errore) return setInvioChat({ stato: "errore", messaggio: errore });
-                          // Il testo fermato torna nella casella, se è vuota: di solito si ferma per correggerlo e rimandarlo.
-                          // La casella si guarda com'è ADESSO (chatOra), non com'era quando il tasto è stato disegnato.
-                          const torna = Boolean(testo) && !chatOra.current.trim();
-                          if (torna) setChat((v) => (v.trim() ? v : testo));
-                          setInvioChat({
-                            stato: "ok",
-                            messaggio: `Fermato: la risposta di ${c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)} non arriverà qui.${torna ? " Il testo è tornato nella casella: correggilo e rimandalo." : ""}`,
-                          });
-                        })}
-                      </div>
-                      <div className="text-[#e6dccf]">
-                        <RispostaChat testo={c.risposta || c.esito || "Ci sta lavorando…"} />
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
-          </ol>
-        )}
-        {chatAttiva && messaggi.length >= CHAT_LUNGA && (
-          <p className="m-0 text-[13px] text-[#f0b04f]">Questa chat è lunga: ogni messaggio si porta dietro gli ultimi scambi e consuma di più. Per un argomento nuovo apri una chat nuova.</p>
-        )}
-        <form
-          className="flex flex-col gap-[8px]"
-          onSubmit={(ev) => {
-            ev.preventDefault();
-            chiedi();
-          }}
-        >
-          <textarea
-            aria-label="La tua richiesta alla squadra"
-            value={chat}
-            maxLength={MAX_TESTO}
-            rows={3}
-            placeholder="Chiedi alla squadra: lo prende chi lo sa fare"
-            className="uf-campo resize-y"
-            onChange={(ev) => {
-              setChat(ev.target.value);
-              if (invioChat.stato !== "invio") setInvioChat({ stato: "fermo" });
-            }}
-            onKeyDown={(ev) => {
-              if (ev.key === "Enter" && !ev.shiftKey && !ev.nativeEvent.isComposing) {
+        <div className={`relative flex min-h-0 flex-1 flex-col ${menuChat ? "uf-menu-chat" : ""}`}>
+          {/* Sotto il menu la conversazione resta com'era, solo nascosta: chiudendolo si ritrova lo stesso punto. */}
+          <div className={`flex min-h-0 flex-1 flex-col gap-[13px] ${menuChat ? "invisible" : ""}`}>
+            {messaggi.length > 0 && (
+              // In ordine di tempo, dal più vecchio: l'ultimo scambio sta in fondo e la lista si ferma al suo inizio.
+              <ol ref={listaChatRef} onScroll={(ev) => segnaLettura(ev.currentTarget)} aria-live="polite" className="uf-chat-lista uf-scroll relative m-0 flex list-none flex-col gap-[21px] overflow-y-auto overscroll-contain p-0 pr-[5px]">
+                {messaggi
+                  .slice(0, 40)
+                  .reverse()
+                  .map((c, i, tutti) => {
+                    const st = esitoDi(c);
+                    return (
+                      <li key={c.id} data-id={c.id} data-ultimo={i === tutti.length - 1 ? "" : undefined} className="uf-bolla flex flex-col gap-[8px]">
+                        <div className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-[16px_16px_4px_16px] bg-[#5b3326] px-[13px] py-[10px]">{c.testo}</div>
+                        <div className="w-full max-w-[96%] rounded-[16px_16px_16px_4px] px-[16px] py-[13px]" style={{ background: "rgba(255,236,214,0.07)" }}>
+                          <div className="mb-[8px] flex flex-wrap items-center gap-x-[8px] text-[12px]">
+                            <span className="font-bold">{c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)}</span>
+                            <span style={{ color: st.colore }}>· {st.parola}</span>
+                            <span className="text-[#9d9282]">{quando(c.creato)}</span>
+                            {tastoFerma(c, ({ errore, testo }) => {
+                              if (errore) return setInvioChat({ stato: "errore", messaggio: errore });
+                              // Il testo fermato torna nella casella, se è vuota: di solito si ferma per correggerlo e rimandarlo.
+                              // La casella si guarda com'è ADESSO (chatOra), non com'era quando il tasto è stato disegnato.
+                              const torna = Boolean(testo) && !chatOra.current.trim();
+                              if (torna) setChat((v) => (v.trim() ? v : testo));
+                              setInvioChat({
+                                stato: "ok",
+                                messaggio: `Fermato: la risposta di ${c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)} non arriverà qui.${torna ? " Il testo è tornato nella casella: correggilo e rimandalo." : ""}`,
+                              });
+                            })}
+                          </div>
+                          {c.stato === "errore" ? (
+                            <>
+                              <div className="break-words text-[#f3c3ca]">{anteprima(c, 400)}</div>
+                              <button type="button" onClick={() => apriLettore(c.id)} className="mt-[5px] border-0 bg-transparent p-0 text-[12px] font-bold text-[#e9a084]">
+                                Apri nel lettore →
+                              </button>
+                            </>
+                          ) : (
+                            <div className="text-[#e6dccf]">
+                              <RispostaChat testo={c.risposta || c.esito || (c.stato === "in_attesa" ? "In coda: non l'ha ancora preso…" : "Ci sta lavorando…")} />
+                            </div>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+              </ol>
+            )}
+            {chatAttiva && messaggi.length >= CHAT_LUNGA && (
+              <p className="m-0 text-[13px] text-[#f0b04f]">Questa chat è lunga: ogni messaggio si porta dietro gli ultimi scambi e consuma di più. Per un argomento nuovo apri una chat nuova.</p>
+            )}
+            <form
+              className="flex flex-col gap-[8px]"
+              onSubmit={(ev) => {
                 ev.preventDefault();
                 chiedi();
-              }
-              if (ev.key === "Escape") {
-                ev.stopPropagation(); // chi scrive non perde il senior scelto né la pianta
-                setChatGrande(false); // ma la chat ingrandita si chiude, come dice il suo tasto (collaudo del 10/12)
-              }
-            }}
-          />
-          {sceltaChat && (
-            <div className="text-[12px] text-[#b5a998]">
-              Se ne occupa <strong className="text-[#f3ebe0]">{nomeDi(sceltaChat.nome)}</strong>
-              {info.get(sceltaChat.nome)?.stanza ? ` (${info.get(sceltaChat.nome)?.stanza})` : ""}: «{sceltaChat.perche}»
-              {(sceltaChat.altri.length > 0 || sceltaChat.nome !== "AD") && (
-                <span className="ml-[5px]">
-                  Oppure:
-                  {[...sceltaChat.altri.map((a) => a.nome), ...(sceltaChat.nome !== "AD" ? ["AD"] : [])].map((n) => (
-                    <button key={n} type="button" className="ml-[5px] border-0 bg-transparent p-0 text-[#e9a084] underline" onClick={() => setSceltoChat(n)}>
-                      {nomeDi(n)}
-                    </button>
-                  ))}
-                </span>
+              }}
+            >
+              <textarea
+                ref={casellaChatRef}
+                aria-label="La tua richiesta alla squadra"
+                value={chat}
+                maxLength={MAX_TESTO}
+                rows={3}
+                placeholder="Chiedi alla squadra: lo prende chi lo sa fare"
+                className="uf-campo resize-y"
+                onChange={(ev) => {
+                  setChat(ev.target.value);
+                  if (invioChat.stato !== "invio") setInvioChat({ stato: "fermo" });
+                }}
+                onKeyDown={(ev) => {
+                  if (ev.key === "Enter" && !ev.shiftKey && !ev.nativeEvent.isComposing) {
+                    ev.preventDefault();
+                    chiedi();
+                  }
+                  if (ev.key === "Escape") {
+                    ev.stopPropagation(); // chi scrive non perde il senior scelto né la pianta
+                    setChatGrande(false); // ma la chat ingrandita si chiude, come dice il suo tasto (collaudo del 10/12)
+                  }
+                }}
+              />
+              {sceltaChat && (
+                <div className="text-[12px] text-[#b5a998]">
+                  Se ne occupa <strong className="text-[#f3ebe0]">{nomeDi(sceltaChat.nome)}</strong>
+                  {info.get(sceltaChat.nome)?.stanza ? ` (${info.get(sceltaChat.nome)?.stanza})` : ""}: «{sceltaChat.perche}»
+                  {(sceltaChat.altri.length > 0 || sceltaChat.nome !== "AD") && (
+                    <span className="ml-[5px]">
+                      Oppure:
+                      {[...sceltaChat.altri.map((a) => a.nome), ...(sceltaChat.nome !== "AD" ? ["AD"] : [])].map((n) => (
+                        <button key={n} type="button" className="ml-[5px] border-0 bg-transparent p-0 text-[#e9a084] underline" onClick={() => setSceltoChat(n)}>
+                          {nomeDi(n)}
+                        </button>
+                      ))}
+                    </span>
+                  )}
+                </div>
               )}
-            </div>
-          )}
-          <div className="flex flex-wrap items-center gap-[8px]">
-            <button type="submit" disabled={!sceltaChat || invioChat.stato === "invio"} className="uf-bott uf-p">
-              {invioChat.stato === "invio" ? "Lo mando…" : "Manda"}
-            </button>
-            {invioChat.messaggio && (
-              <span role="status" className={invioChat.stato === "errore" ? "text-[13px] text-[#ef6b7d]" : "text-[13px] text-[#6cc17a]"}>
-                {invioChat.messaggio}
-              </span>
-            )}
+              <div className="flex flex-wrap items-center gap-[8px]">
+                <button type="submit" disabled={!sceltaChat || invioChat.stato === "invio"} className="uf-bott uf-p">
+                  {invioChat.stato === "invio" ? "Lo mando…" : "Manda"}
+                </button>
+                <Microfono
+                  per="la richiesta alla squadra"
+                  valore={chat}
+                  onCambia={(t) => {
+                    setChat(t);
+                    if (invioChat.stato !== "invio") setInvioChat({ stato: "fermo" });
+                  }}
+                  onErrore={avvisa}
+                />
+                {invioChat.messaggio && (
+                  <span role="status" className={invioChat.stato === "errore" ? "text-[13px] text-[#ef6b7d]" : "text-[13px] text-[#6cc17a]"}>
+                    {invioChat.messaggio}
+                  </span>
+                )}
+              </div>
+            </form>
           </div>
-        </form>
+          {menuChat && (
+            <nav
+              id="menu-chat-ufficio"
+              ref={pannelloMenuChatRef}
+              aria-label="Le tue chat"
+              tabIndex={-1}
+              onKeyDown={naviga}
+              className="absolute inset-0 z-[5] flex flex-col gap-[8px] rounded-[16px] p-[8px] outline-none"
+              style={{ background: "#2b231e", border: "1px solid rgba(255,236,214,0.1)", boxShadow: "0 13px 34px rgba(0,0,0,0.45)" }}
+            >
+              <div className="relative flex-none">
+                <Search size={15} aria-hidden className="pointer-events-none absolute left-[12px] top-1/2 -translate-y-1/2 text-[#9d9282]" />
+                <input
+                  ref={cercaChatRef}
+                  type="search"
+                  value={cercaChat}
+                  onChange={(ev) => setCercaChat(ev.target.value)}
+                  placeholder="Cerca tra le chat"
+                  aria-label="Cerca tra le chat"
+                  className="uf-campo !py-[8px] !pl-[34px] !pr-[40px]"
+                />
+                {cercando && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCercaChat("");
+                      cercaChatRef.current?.focus();
+                    }}
+                    aria-label="Svuota la ricerca"
+                    title="Svuota la ricerca"
+                    className="uf-g absolute right-[4px] top-1/2 inline-flex h-[32px] w-[32px] -translate-y-1/2 items-center justify-center rounded-[9px] border-0 bg-transparent text-[#b5a998]"
+                  >
+                    <X size={15} aria-hidden />
+                  </button>
+                )}
+              </div>
+              <div className="uf-scroll min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain pr-[3px]">
+                {chatAttiva !== null && !cercando && (
+                  <button
+                    data-voce-menu=""
+                    type="button"
+                    onClick={nuovaChat}
+                    className="uf-it mb-[8px] flex w-full items-center gap-[8px] rounded-[12px] border-0 bg-transparent px-[13px] py-[10px] text-left text-[14px] font-semibold text-[#e9a084]"
+                  >
+                    <Plus size={16} aria-hidden />
+                    Nuova chat
+                  </button>
+                )}
+                {statoLista !== "pronta" && (
+                  <p role="status" className="m-0 px-[8px] py-[8px] text-[13px] text-[#9d9282]">
+                    {statoLista === "carico" ? "Carico le chat…" : "La coda delle chat non risponde: riprovo da sola fra poco. Le chat non sono sparite."}
+                  </p>
+                )}
+                {statoLista === "pronta" && gruppi.length === 0 ? (
+                  <p className="m-0 px-[8px] py-[13px] text-[13px] text-[#9d9282]">
+                    {cercando ? `Nessuna chat con «${cercaChat.trim()}».` : "Ancora nessuna chat: chiudi il menu e scrivi la prima domanda."}
+                  </p>
+                ) : (
+                  gruppi.map((g) => {
+                    const gruppoAperto = cercando || !gruppiChiusi.includes(g.chiave);
+                    return (
+                      <div key={g.chiave} role="group" aria-label={g.nome} className="mb-[8px]">
+                        <button
+                          data-voce-menu=""
+                          type="button"
+                          aria-expanded={gruppoAperto}
+                          disabled={cercando}
+                          onClick={() => setGruppiChiusi((l) => (l.includes(g.chiave) ? l.filter((x) => x !== g.chiave) : [...l, g.chiave]))}
+                          className="uf-it flex w-full items-center gap-[6px] rounded-[10px] border-0 bg-transparent px-[8px] py-[6px] text-left text-[13px] font-semibold text-[#d9cfc2]"
+                        >
+                          <ChevronRight size={14} aria-hidden className="flex-none text-[#9d9282]" style={{ transform: gruppoAperto ? "rotate(90deg)" : undefined, transition: "transform .15s" }} />
+                          <span>{g.nome}</span>
+                          <span className="font-normal text-[#9d9282]">{g.righe.length}</span>
+                        </button>
+                        {gruppoAperto && (
+                          <ul className="m-0 flex list-none flex-col gap-[2px] p-0">
+                            {g.righe.map((r) => (
+                              <li key={r.id} className="uf-riga-chat relative" data-attiva={r.attiva ? "" : undefined}>
+                                <button
+                                  data-voce-menu=""
+                                  type="button"
+                                  aria-current={r.attiva ? "true" : undefined}
+                                  onClick={() => scegliChat(r.id)}
+                                  className="uf-it flex w-full flex-col items-start gap-[3px] rounded-[12px] border-0 bg-transparent py-[8px] pl-[13px] pr-[46px] text-left"
+                                  style={r.attiva ? { background: "rgba(233,160,132,0.14)", boxShadow: "inset 3px 0 0 #e9a084" } : undefined}
+                                >
+                                  <span className="line-clamp-2 w-full text-[14px] leading-[1.35] text-[#f3ebe0] [overflow-wrap:anywhere]">{r.titolo}</span>
+                                  <span className="flex w-full flex-wrap items-center gap-x-[6px] gap-y-[2px] text-[12px] text-[#9d9282] [overflow-wrap:anywhere]">
+                                    {r.senzaRisposta && (
+                                      <span className="rounded-[6px] px-[6px] py-[1px] text-[11px] font-semibold text-[#f0b04f]" style={{ background: "rgba(240,176,79,0.13)" }}>
+                                        senza risposta
+                                      </span>
+                                    )}
+                                    <span>{r.dettaglio}</span>
+                                  </span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    archivia(r.id, !r.archiviata);
+                                    pannelloMenuChatRef.current?.focus();
+                                  }}
+                                  aria-label={r.archiviata ? `Riporta tra le chat: ${r.titolo}` : `Archivia: ${r.titolo}`}
+                                  title={r.archiviata ? "Riporta tra le chat" : "Archivia: resta tra le archiviate, non si cancella"}
+                                  className="uf-archivia uf-g absolute right-[6px] top-[6px] inline-flex h-[32px] w-[32px] items-center justify-center rounded-[10px] border-0 bg-transparent text-[#b5a998]"
+                                >
+                                  {r.archiviata ? <ArchiveRestore size={16} aria-hidden /> : <Archive size={16} aria-hidden />}
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            </nav>
+          )}
+        </div>
       </section>
     );
   })();
 
+  // ── la posta: tutte le risposte, dalla più nuova ──────────────────────────────────────────────
+  const elencoPosta = filtroPosta === "nuove" ? nuove : filtroPosta === "tocca" ? toccaATe : risposte;
+  const postaVista = (
+    <section aria-label="Le risposte della squadra" className="flex flex-col gap-[13px]">
+      <div className="flex flex-wrap items-center gap-[5px]">
+        {(
+          [
+            // Con la coda non letta niente numeri: «0» direbbe «letta e vuota» (collaudo del 9/12).
+            ["tutte", compiti == null ? "Tutte" : `Tutte · ${risposte.length}`],
+            ["nuove", compiti == null ? "Da leggere" : `Da leggere · ${nuove.length}`],
+            ["tocca", compiti == null ? "Chiedono a te" : `Chiedono a te · ${toccaATe.length}`],
+          ] as const
+        ).map(([k, etichetta]) => (
+          <button key={k} type="button" aria-pressed={filtroPosta === k} onClick={() => setFiltroPosta(k)} className="uf-g h-[32px] rounded-full border px-[13px] text-[12px] font-semibold" style={{ borderColor: "rgba(255,236,214,0.12)", background: filtroPosta === k ? "#f3ebe0" : "transparent", color: filtroPosta === k ? "#1a1410" : "#e6dccf" }}>
+            {etichetta}
+          </button>
+        ))}
+        {nuove.length > 0 && (
+          <button type="button" onClick={() => segnaLette(nuove.map((c) => c.id))} className="ml-auto border-0 bg-transparent p-0 text-[12px] text-[#b5a998] underline">
+            Segna tutte come lette
+          </button>
+        )}
+      </div>
+      {inViaggioLista.length > 0 && (
+        <div className="flex flex-col gap-[5px] rounded-[13px] px-[13px] py-[10px]" style={{ background: "rgba(60,192,176,0.08)", border: "1px solid rgba(60,192,176,0.25)" }}>
+          <div className="text-[12px] font-bold text-[#3cc0b0]">In viaggio adesso · la pagina controlla ogni 13 secondi</div>
+          {inViaggioLista.slice(0, 5).map((c) => (
+            <button key={c.id} type="button" onClick={() => apriLettore(c.id)} className="uf-g flex items-center gap-[8px] rounded-[8px] border-0 bg-transparent px-0 py-[2px] text-left text-[13px] text-[#e6dccf]">
+              <span aria-hidden className="h-[8px] w-[8px] flex-none rounded-full" style={{ background: c.stato === "in_corso" ? "#3cc0b0" : "#f0b04f" }} />
+              <strong className="flex-none">{c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)}</strong>
+              <span className="min-w-0 flex-1 truncate text-[#b5a998]">{c.testo}</span>
+              <span className="flex-none text-[12px] tabular-nums text-[#9d9282]">{quando(c.creato)}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {compiti === null ? (
+        <p className="m-0 text-[13px] text-[#9d9282]">Non riesco a leggere le risposte: la coda non risponde.</p>
+      ) : compiti === undefined ? (
+        <p className="m-0 text-[13px] text-[#9d9282]">Carico le risposte…</p>
+      ) : elencoPosta.length === 0 ? (
+        <p className="m-0 text-[13px] leading-[1.5] text-[#9d9282]">
+          {filtroPosta === "nuove" ? "Niente di nuovo da leggere: le hai aperte tutte." : filtroPosta === "tocca" ? "Nessuna risposta ti chiede qualcosa." : "Ancora nessuna risposta. Dai un compito a un senior: la sua risposta arriva qui."}
+        </p>
+      ) : (
+        <ul className="m-0 flex list-none flex-col gap-[3px] p-0">
+          {elencoPosta.slice(0, 55).map((c) => {
+            const st = esitoDi(c);
+            const nuova = nuoveIds.has(c.id);
+            const col = c.squadra ? "#b5a998" : COL[statoDi(c.chi, o)] ?? "#b5a998";
+            const tempo = durata(c.creato, c.aggiornato);
+            return (
+              <li key={c.id}>
+                <button type="button" onClick={() => apriLettore(c.id)} className="uf-g flex w-full gap-[10px] rounded-[13px] border-0 px-[10px] py-[10px] text-left text-[#f3ebe0]" style={{ background: nuova ? "rgba(233,160,132,0.09)" : "transparent" }}>
+                  <span className="relative mt-[2px] inline-flex h-[34px] w-[34px] flex-none items-center justify-center rounded-full text-[13px] font-extrabold text-[#1a1410]" style={{ background: col }}>
+                    {(c.squadra ? c.chi : nomeDi(c.chi)).charAt(0).toUpperCase()}
+                    {nuova && <span aria-label="nuova" className="absolute -right-[2px] -top-[2px] h-[10px] w-[10px] rounded-full border-2 border-[#221c18] bg-[#ef6b7d]" />}
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col gap-[2px]">
+                    <span className="flex min-w-0 items-center gap-[8px] text-[13px]">
+                      <strong className={`truncate ${nuova ? "text-[#fff6ea]" : ""}`}>{c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)}</strong>
+                      <span className="flex-none text-[11px] font-bold" style={{ color: st.colore }}>
+                        {st.parola}
+                      </span>
+                      <span className="ml-auto flex-none text-[11px] tabular-nums text-[#9d9282]">{quando(c.aggiornato)}</span>
+                    </span>
+                    <span className="truncate text-[12px] text-[#9d9282]">{c.testo}</span>
+                    <span className="line-clamp-2 text-[13px] leading-[1.45]" style={{ color: st.tono === "tocca" ? "#f4c25b" : st.tono === "errore" ? "#f3c3ca" : "#d9cfc2" }}>
+                      {anteprima(c, 200)}
+                    </span>
+                    {tempo && <span className="text-[11px] text-[#7d7368]">{c.stato === "errore" ? `si è fermato ${tempo.replace(/^in /, "dopo ")}` : `ha risposto ${tempo}`}</span>}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+  const compitoLettore = lettore ? (compiti ?? []).find((c) => c.id === lettore) ?? null : null;
+  const listaLettore = compitoLettore && haRisposta(compitoLettore) ? (elencoPosta.some((c) => c.id === compitoLettore.id) ? elencoPosta : risposte) : compitoLettore ? [compitoLettore] : [];
+
   // ── la pagina ─────────────────────────────────────────────────────────────────────────────────
-  const tasti: [id: "punto" | "scheda" | "chat", label: string][] = [
+  const tasti: [id: "punto" | "posta" | "scheda" | "chat", label: string][] = [
     ["punto", "Il punto"],
+    ["posta", "Risposte"],
     ["scheda", "Scheda"],
     ["chat", "Chat"],
   ];
@@ -1409,7 +2161,7 @@ export default function Ufficio() {
   return (
     <div
       className="uf-root flex h-[100dvh] min-h-[610px] flex-col gap-[13px] px-[13px] py-[13px] sm:px-[21px]"
-      style={{ background: "radial-gradient(1200px 700px at 38% 45%, #2a221c 0%, #17130f 60%, #100d0a 100%)", boxSizing: "border-box" }}
+      style={{ background: SFONDO[cielo], boxSizing: "border-box" }}
     >
       <style>{CSS}</style>
       <header className="relative z-[5] flex min-h-[52px] flex-wrap items-center gap-[13px]">
@@ -1422,7 +2174,11 @@ export default function Ufficio() {
           <h1 className="m-0 text-[21px] font-extrabold leading-[1.1] tracking-tight">L&apos;ufficio della squadra</h1>
           <div className="flex items-center gap-[8px] text-[12px] text-[#b5a998]" aria-live="polite">
             <span aria-hidden className="h-[7px] w-[7px] rounded-full" style={{ background: errore ? "#ef6b7d" : dati ? "#6cc17a" : "#f0b04f", boxShadow: `0 0 0 3px ${errore ? "rgba(239,107,125,0.18)" : "rgba(108,193,122,0.18)"}` }} />
-            {errore ? `Non leggo i dati: ${errore}` : dati ? `dal vivo · dati delle ${oraDati} · ${cielo === "notte" ? "a Piacenza è notte" : cielo === "tramonto" ? "a Piacenza è il tramonto" : "a Piacenza è giorno"}` : "leggo i dati…"}
+            {errore
+              ? `Non leggo i dati: ${errore}`
+              : dati
+                ? `dal vivo · dati delle ${oraDati} · ${cielo === "notte" ? "a Piacenza è notte" : cielo === "tramonto" ? "a Piacenza è il tramonto" : "a Piacenza è giorno"}${tempo ? `, ${tempo.gradi != null ? `${tempo.gradi}° e ` : ""}${tempo.parola}` : ""}`
+                : "leggo i dati…"}
             {fontiSpente.length > 0 && !errore && <span className="text-[#f0b04f]"> · non leggo: {fontiSpente.join(", ")}</span>}
           </div>
         </div>
@@ -1470,6 +2226,23 @@ export default function Ufficio() {
                 role="combobox"
                 className="min-w-0 flex-1 border-0 bg-transparent text-[14px] text-[#f3ebe0] outline-none"
               />
+              {!query && !cmdOpen && (
+                <kbd className="hidden flex-none rounded-[5px] border px-[6px] py-[1px] font-sans text-[11px] text-[#9d9282] min-[900px]:inline-block" style={{ borderColor: "rgba(255,236,214,0.15)" }} title="Premi / (oppure Ctrl+K) per scrivere qui">
+                  /
+                </kbd>
+              )}
+              <Microfono
+                per="la ricerca"
+                valore={query}
+                piccolo
+                onCambia={(t) => {
+                  setQuery(t);
+                  setCmdOpen(true);
+                  setCmdIdx(0);
+                  inputCmd.current?.focus();
+                }}
+                onErrore={avvisa}
+              />
             </label>
             {cmdOpen && voci.length > 0 && (
               <div id="uf-voci" role="listbox" className="absolute left-0 right-0 top-[52px] z-[9] flex flex-col gap-[2px] rounded-[16px] p-[8px]" style={{ background: "rgba(30,25,21,0.97)", border: "1px solid rgba(255,236,214,0.1)", boxShadow: "0 21px 55px rgba(0,0,0,0.5)" }}>
@@ -1509,6 +2282,21 @@ export default function Ufficio() {
           </div>
         </div>
         <div className="flex flex-wrap gap-[8px]">
+          <button
+            type="button"
+            onClick={cambiaAvvisi}
+            aria-pressed={avvisi}
+            title={avvisi ? "Avvisi accesi: due note e una notifica quando arriva una risposta" : "Accendi gli avvisi: due note e una notifica quando arriva una risposta"}
+            className="uf-tasto uf-g"
+            style={avvisi ? { color: "#f4c25b", background: "rgba(240,176,79,0.18)" } : undefined}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+              {!avvisi && <path d="M3 3l18 18" />}
+            </svg>
+            Avvisi
+          </button>
           <div className="relative">
             <button type="button" onClick={() => setProvaAperta((v) => !v)} aria-expanded={provaAperta} aria-haspopup="menu" className="uf-tasto uf-g">
               Prova ▾
@@ -1574,7 +2362,7 @@ export default function Ufficio() {
               </div>
             </nav>
           )}
-          <div ref={stageRef} className="uf-stage relative min-h-[377px] flex-1 overflow-hidden rounded-[21px]" style={{ background: "#1a1511", border: "1px solid rgba(255,236,214,0.07)", boxShadow: "inset 0 0 89px rgba(0,0,0,0.45)" }}>
+          <div ref={stageRef} className="uf-stage relative min-h-[377px] flex-1 overflow-hidden rounded-[21px]" style={{ background: "#1a1511", border: `1px solid ${statiTempo ? "rgba(244,194,91,0.4)" : "rgba(255,236,214,0.07)"}`, boxShadow: "inset 0 0 89px rgba(0,0,0,0.45)" }}>
             {sede ? (
               <Pianta
                 ref={piantaRef}
@@ -1590,9 +2378,35 @@ export default function Ufficio() {
                 }}
                 onMossa={suggerimentoVisto}
                 onCopre={setCopre}
+                onPosta={() => {
+                  setTab("posta");
+                  setFiltroPosta(nuove.length ? "nuove" : "tutte");
+                }}
               />
             ) : (
               <div className="flex h-full items-center justify-center text-[13px] text-[#9d9282]">Disegno la pianta…</div>
+            )}
+            {!statiTempo && <VeloMeteo tempo={tempo} fermo={fermo} />}
+            {statiTempo && <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[21px]" style={{ background: "rgba(120,84,40,0.16)", mixBlendMode: "multiply", boxShadow: "inset 0 0 144px rgba(60,40,20,0.55)" }} />}
+            {statiTempo && giorno != null && (
+              <div role="status" className="absolute left-1/2 top-[13px] z-[3] flex w-max max-w-[calc(100%-26px)] -translate-x-1/2 items-center gap-[8px] rounded-[16px] px-[13px] py-[8px] text-[13px]" style={{ background: "rgba(36,29,24,0.93)", border: "1px solid rgba(244,194,91,0.45)", boxShadow: "0 13px 34px rgba(0,0,0,0.45)" }}>
+                <button type="button" aria-label="Il giorno prima" disabled={giorno <= 0} onClick={() => (setViaggia(false), setGiorno(Math.max(0, giorno - 1)))} className="h-[32px] w-[32px] flex-none rounded-[8px] border-0 bg-transparent text-[18px] text-[#f3ebe0] disabled:opacity-30">
+                  ‹
+                </button>
+                <span className="flex min-w-0 flex-col leading-tight">
+                  <strong className="text-[15px] text-[#f4c25b]">Com&apos;era {dp.G[giorno] ? giornoBreve(dp.G[giorno]) : ""}</strong>
+                  <span className="text-[12px] text-[#e6dccf]">
+                    ha lavorato {quantiTempo.C} · sveglio {quantiTempo.S} · dormiva {quantiTempo.D}
+                  </span>
+                  <span className="text-[11px] text-[#9d9282]">ricostruito dalle tracce: prima dei 60 giorni non si sa</span>
+                </span>
+                <button type="button" aria-label="Il giorno dopo" onClick={() => (setViaggia(false), giorno + 1 >= dp.G.length - 1 ? tornaAOggi() : setGiorno(giorno + 1))} className="h-[32px] w-[32px] flex-none rounded-[8px] border-0 bg-transparent text-[18px] text-[#f3ebe0]">
+                  ›
+                </button>
+                <button type="button" onClick={tornaAOggi} className="uf-bott uf-p !h-[32px] flex-none !px-[13px] !text-[12px]">
+                  Torna a oggi
+                </button>
+              </div>
             )}
             {zoom && (
               <button type="button" onClick={() => setZoom(null)} className="uf-tasto uf-g absolute left-[13px] top-[13px]" style={{ background: "rgba(30,25,21,0.85)", backdropFilter: "blur(13px)" }}>
@@ -1600,7 +2414,7 @@ export default function Ufficio() {
               </button>
             )}
             {filtro && (
-              <button type="button" onClick={() => setFiltro(null)} className="uf-tasto uf-g absolute right-[13px] top-[13px]" style={{ background: "rgba(30,25,21,0.85)" }}>
+              <button type="button" data-tasto-filtro="" onClick={() => setFiltro(null)} className="uf-tasto uf-g absolute right-[13px] top-[13px]" style={{ background: "rgba(30,25,21,0.85)" }}>
                 Vedi solo: <strong>{NOME_ST[filtro].toLowerCase()} ({conti[filtro]})</strong> ✕
               </button>
             )}
@@ -1671,7 +2485,19 @@ export default function Ufficio() {
           </div>
         </section>
 
-        {chatGrande && <div aria-hidden data-sfondo-chat="" className="fixed inset-0 z-[59]" style={{ background: "rgba(10,8,6,0.62)", backdropFilter: "blur(3px)" }} onClick={() => setChatGrande(false)} />}
+        {chatGrande && (
+          <div
+            aria-hidden
+            data-sfondo-chat=""
+            className="fixed inset-0 z-[59]"
+            style={{ background: "rgba(10,8,6,0.62)", backdropFilter: "blur(3px)" }}
+            onClick={() => {
+              // Col menu delle chat aperto, il tocco sullo sfondo chiude solo il menu (lo fa il suo ascoltatore): un livello
+              // per volta, come Esc e il gesto indietro. Chiusi insieme, restava in cronologia un passo vuoto (collaudo del 10/12).
+              if (!menuChatRef.current) setChatGrande(false);
+            }}
+          />
+        )}
         <aside
           ref={colonnaRef}
           // La scheda è appena arrivata sotto il dito: il tocco era per la pianta, non per lei.
@@ -1696,16 +2522,64 @@ export default function Ufficio() {
         >
           <div role="tablist" className="mx-[13px] mt-[13px] flex flex-none gap-[3px] rounded-[13px] p-[3px]" style={{ background: "rgba(0,0,0,0.25)" }}>
             {tasti.map(([id, label]) => (
-              <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className="h-[34px] flex-1 rounded-[10px] border-0 text-[13px] font-semibold" style={{ background: tab === id ? "#3a302a" : "transparent", color: tab === id ? "#fff6ea" : "#b5a998" }}>
+              <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className="inline-flex h-[34px] flex-1 items-center justify-center gap-[5px] rounded-[10px] border-0 text-[13px] font-semibold" style={{ background: tab === id ? "#3a302a" : "transparent", color: tab === id ? "#fff6ea" : "#b5a998" }}>
                 {label}
+                {id === "posta" && nuove.length > 0 && (
+                  <span aria-label={`${nuove.length} da leggere`} className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#ef6b7d] px-[5px] text-[11px] font-extrabold text-white">
+                    {nuove.length > 99 ? "99+" : nuove.length}
+                  </span>
+                )}
               </button>
             ))}
           </div>
           <div role="tabpanel" className={`uf-scroll min-h-0 flex-1 overflow-auto px-[21px] pb-[21px] pt-[16px] ${tab === "chat" ? "flex flex-col" : ""}`}>
-            {tab === "punto" ? ilPunto : tab === "scheda" ? scheda : chatVista}
+            {tab === "punto" ? ilPunto : tab === "posta" ? postaVista : tab === "scheda" ? scheda : chatVista}
           </div>
         </aside>
       </div>
+      {biglietto && !lettore && (
+        <div role="status" className="fixed bottom-[21px] left-1/2 z-[50] flex w-[min(520px,calc(100vw-26px))] -translate-x-1/2 items-center gap-[13px] rounded-[16px] px-[16px] py-[13px]" style={{ background: "rgba(36,29,24,0.97)", border: "1px solid rgba(233,160,132,0.35)", boxShadow: "0 21px 55px rgba(0,0,0,0.55)" }}>
+          <span aria-hidden className="inline-flex h-[34px] w-[34px] flex-none items-center justify-center rounded-full text-[15px]" style={{ background: "#fbf3e4", color: "#b35e44" }}>
+            ✉
+          </span>
+          <span className="flex min-w-0 flex-1 flex-col">
+            <strong className="truncate text-[14px]">
+              {biglietto.squadra ? `La squadra ${biglietto.chi}` : nomeDi(biglietto.chi)} ti ha risposto
+              <span className="ml-[8px] text-[12px] font-bold" style={{ color: esitoDi(biglietto).colore }}>
+                {esitoDi(biglietto).parola}
+              </span>
+            </strong>
+            <span className="truncate text-[12px] text-[#b5a998]">{anteprima(biglietto, 120)}</span>
+          </span>
+          <button type="button" onClick={() => apriLettore(biglietto.id)} className="uf-bott uf-p !h-[36px] flex-none !px-[16px] !text-[13px]">
+            Leggi
+          </button>
+          <button type="button" onClick={() => setBiglietto(null)} aria-label="Chiudi l'avviso" className="flex-none border-0 bg-transparent p-[5px] text-[#9d9282]">
+            ✕
+          </button>
+        </div>
+      )}
+      {compitoLettore && (
+        <Lettore
+          compito={compitoLettore}
+          lista={listaLettore}
+          nomeDi={nomeDi}
+          colore={compitoLettore.squadra ? "#b5a998" : COL[statoDi(compitoLettore.chi, o)] ?? "#b5a998"}
+          fermo={fermo}
+          onChiudi={() => setLettore(null)}
+          onVai={(id) => apriLettore(id)}
+          onRispondi={rispondiDalLettore}
+          onApriChat={(c) => {
+            setLettore(null);
+            apriChat(chatDelCompito(c));
+            setTab("chat");
+          }}
+          onApriSenior={(nome) => {
+            setLettore(null);
+            if (info.has(nome)) scegli(nome);
+          }}
+        />
+      )}
     </div>
   );
 }
