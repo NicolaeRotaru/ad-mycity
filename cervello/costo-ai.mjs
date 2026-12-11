@@ -8,14 +8,16 @@
 // Uso:
 //   node cervello/costo-ai.mjs --tipo=giro --durata-sec=123 [--token=45000] [--modello=claude-opus]
 //   node cervello/costo-ai.mjs --json     -> stato attuale senza aggiungere nulla
+//   node cervello/costo-ai.mjs --tetto-misura [--aggiorna] -> AR-746: quota di run stimati contro il suo tetto
 //
-// Exit: 0 sempre (1 solo su errore interno).
+// Exit: 0 sempre (1 solo su errore interno). Con --tetto-misura: 0 sotto il tetto · 1 sopra · 2 cieco.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { AD_ROOT, nowPiacenza, stampSegnale } from "./git-github.mjs";
 import { tokenPerGate } from "./fonte-numero.mjs";
 import { msDaTimbro } from "./ora-piacenza.mjs";
+import { coperturaMisura } from "./conto-motore.mjs";
 
 const JSON_MODE = process.argv.includes("--json");
 // Dove vive il registro. L'override esiste perche' una prova possa far girare il comando VERO su un
@@ -123,6 +125,88 @@ export function tokenSessioneRolling(voci, oraMs, minuti = SESSIONE_ROLLING_MIN)
   };
 }
 
+
+// ─────────────────────────────────────────────────────────────────────────────
+// AR-746 — UNA MISURA NON È UN PAVIMENTO, E NESSUNO CONTROLLAVA CHE LA MISURA ARRIVASSE.
+//
+// Questo file tiene due contatori, reali e stimati, e il freno guarda il più alto. Ma la quota di run
+// MISURATI è zero da sempre (13 run stimati su 13 l'ultimo giorno registrato, il 2026-09-01), e lo
+// diceva solo `metabolismo.mjs` stampandolo: stampare non è frenare. Il giorno che la misura vera
+// arriva e poi si scollega, nessuno se ne accorgerebbe.
+//
+// La cura ha la forma del tetto delle attese senza fine (cervello/attese-senza-fine.json): un numero
+// in un JSON che scende e non risale. Qui il numero è la QUOTA DI RUN STIMATI (in percentuale, sui
+// run che hanno un numero di token). Oggi è 100 e il tetto è 100: verde. Quando un run misurato
+// abbassa la quota, `--tetto-misura --aggiorna` abbassa il tetto; se la quota risale, è rosso.
+
+export const TETTO_MISURA_FILE = process.env.COSTO_MISURA_TETTO_FILE || join(AD_ROOT, "cervello/costo-stime-tetto.json");
+
+/**
+ * La quota di run stimati sui run che hanno un numero di token (percentuale intera), o null se
+ * nessun run ha un numero: zero cose esaminate non è un verde.
+ * @param {Array} voci le voci del giorno (costo-ai.json → oggi.voci)
+ * @returns {{quota_pct: number|null, misurati: number, stimati: number}}
+ */
+export function quotaStimata(voci) {
+  const c = coperturaMisura(voci);
+  const conNumero = c.misurati + c.stimati;
+  return { quota_pct: conNumero ? Math.round((c.stimati / conNumero) * 100) : null, misurati: c.misurati, stimati: c.stimati };
+}
+
+/**
+ * Il verdetto del tetto, puro.
+ * @param {{quota_pct: number|null, tetto_pct: any}} i
+ * @returns {{esito: "ok"|"rosso"|"cieco", motivo: string}}
+ */
+export function verdettoQuotaStimata({ quota_pct, tetto_pct }) {
+  const tetto = typeof tetto_pct === "number" && Number.isFinite(tetto_pct) ? tetto_pct : null;
+  if (tetto == null) return { esito: "cieco", motivo: "nessun tetto leggibile sulla quota di run stimati: un debito senza massimo non è un verde" };
+  if (quota_pct == null) return { esito: "cieco", motivo: "nessun run con un numero di token oggi: non posso dire quanti sono misurati" };
+  if (quota_pct > tetto) {
+    return { esito: "rosso", motivo: `run stimati al ${quota_pct}% contro un tetto del ${tetto}%: la misura vera si è scollegata, o un run nuovo registra solo stime` };
+  }
+  return { esito: "ok", motivo: quota_pct < tetto ? `run stimati al ${quota_pct}%, sotto il tetto del ${tetto}%: è scesa — abbassa il tetto con --tetto-misura --aggiorna` : `run stimati al ${quota_pct}%, esattamente al tetto` };
+}
+
+/**
+ * Il tetto nuovo: scende e non risale. Senza un tetto leggibile non ne inventa uno (null = rifiuto).
+ * @returns {number|null}
+ */
+export function abbassaTetto(tetto_pct, quota_pct) {
+  if (typeof tetto_pct !== "number" || !Number.isFinite(tetto_pct)) return null;
+  if (typeof quota_pct !== "number" || !Number.isFinite(quota_pct)) return tetto_pct;
+  return Math.min(tetto_pct, quota_pct);
+}
+
+function cliTettoMisura(stato) {
+  let conf;
+  try {
+    conf = JSON.parse(readFileSync(TETTO_MISURA_FILE, "utf8"));
+  } catch (e) {
+    console.error(`⚪ CIECO — il tetto della quota stimata non si legge (${TETTO_MISURA_FILE}: ${e?.code || e?.message}): non è un verde.`);
+    return 2;
+  }
+  const q = quotaStimata(stato.oggi?.voci || []);
+  const v = verdettoQuotaStimata({ quota_pct: q.quota_pct, tetto_pct: conf.tetto_quota_stimata_pct });
+  if (process.argv.includes("--aggiorna")) {
+    const nuovo = abbassaTetto(conf.tetto_quota_stimata_pct, q.quota_pct);
+    if (nuovo == null) {
+      console.error("⚪ Il file del tetto non ha un `tetto_quota_stimata_pct` numerico: non ne scrivo uno da zero (un tetto che si ricrea si può alzare).");
+      return 2;
+    }
+    if (nuovo < conf.tetto_quota_stimata_pct) {
+      writeFileSync(TETTO_MISURA_FILE, JSON.stringify({ ...conf, tetto_quota_stimata_pct: nuovo, aggiornato: nowPiacenza().slice(0, 10) }, null, 2) + "\n");
+      console.log(`📉 Tetto dei run stimati sceso da ${conf.tetto_quota_stimata_pct}% a ${nuovo}%. Scende e non risale.`);
+    } else {
+      console.log(`Il tetto resta ${conf.tetto_quota_stimata_pct}%: oggi i run stimati sono al ${q.quota_pct ?? "?"}%, e un tetto non si alza.`);
+    }
+    return 0;
+  }
+  const segno = v.esito === "ok" ? "✅" : v.esito === "rosso" ? "❌" : "⚪";
+  console.log(`${segno} quota di run stimati: ${v.motivo} (${q.misurati} misurati, ${q.stimati} stimati)`);
+  return v.esito === "ok" ? 0 : v.esito === "rosso" ? 1 : 2;
+}
+
 function getFlag(name) {
   const pref = `--${name}=`;
   const arg = process.argv.find((a) => a.startsWith(pref));
@@ -165,6 +249,10 @@ function main() {
 
   // AR-838 — SOLO LEGGERE: quanto ha speso ogni negozio dentro la finestra che scorre. Esce e basta,
   // senza toccare il file: chi chiede un numero non deve poterlo cambiare chiedendolo.
+  // AR-746 — SOLO LEGGERE (o abbassare il tetto): la quota di run stimati contro il suo tetto.
+  if (process.argv.includes("--tetto-misura")) {
+    process.exit(cliTettoMisura(stato));
+  }
   if (process.argv.includes("--spesa-negozi")) {
     const spesa = spesaPerNegozio(stato.voci_recenti || stato.oggi?.voci || [], msDaTimbro(quando));
     process.stdout.write(JSON.stringify(spesoDaFrenare(spesa)) + "\n");

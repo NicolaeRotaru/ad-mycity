@@ -276,6 +276,35 @@ gate_pubblicazione() {
   return 0
 }
 
+# rebase_ancora_pubblicabile <rc-rebase> <rc-abort>
+# Il rebase è fallito e il chiamante ha già tentato l'abort: l'albero è tornato pulito, o è rimasto a
+# metà? 0 = abortito pulito, si può ancora tentare il push · 1 = albero sporco, NON pubblicare.
+#
+# AR-396 — la catena `rebase || rebase --abort || true` aveva TRE esiti e ne leggeva zero: ingoiava
+# anche il caso in cui l'abort stesso fallisce, e si arrivava al push con l'albero A METÀ REBASE —
+# HEAD staccato su un avanzamento PARZIALE che dal remoto risulta fast-forward. Il push riusciva e su
+# main finiva metà lavoro: verde da tutte le parti. L'esito lo classifica `decidiRebase()`
+# (cervello/esito-scrittura.mjs): riuscito / abortito pulito / albero sporco.
+#
+# AR-737 — questa funzione esiste perché la stessa catena viveva ANCHE nei due cicli di push di
+# aggiorna-cervello.sh, che `pubblica_memoria` non la usavano. Curare una copia sola è come le altre
+# due sono rimaste malate: ora chi ha un suo ciclo chiama questa, e la cura è una sola.
+rebase_ancora_pubblicabile() {
+  local rb_rc="${1:-1}" rb_abort="${2:-}" in_corso=0 dec coda="" ts
+  ts="$(date '+%Y-%m-%d %H:%M')"
+  rebase_in_corso && in_corso=1
+  dec="$(node "${SCRIPT_DIR:-cervello}/esito-scrittura.mjs" rebase \
+    --rc="$rb_rc" --rc-abort="$rb_abort" --in-corso="$in_corso" 2>/dev/null)"
+  # Nessuna risposta dalla testa = non ho potuto classificare l'albero. Fail-closed come tutto il
+  # cancello (AR-322): meglio memoria vecchia sul Pannello che metà lavoro su main.
+  if [ -n "$dec" ] && printf '%s' "$dec" | grep -q '"puoiPushare":true'; then
+    return 0
+  fi
+  [ "$in_corso" = 1 ] && coda=", rebase ancora in corso"
+  echo "[$ts] ⛔ PUSH ANNULLATO (AR-396): rebase rc=$rb_rc, abort rc=${rb_abort:-?}$coda — non pubblico un avanzamento parziale." >&2
+  return 1
+}
+
 # pubblica_memoria <url> <branch> [tentativi] [timeout-rete-secondi]
 # L'UNICO loop fetch→rebase→push della memoria (AR-297 nella sua forma piena, AR-299).
 #
@@ -310,28 +339,14 @@ pubblica_memoria() {
     # che il chiamante cattura. Il "Current branch main is up to date" del rebase finiva dentro quel
     # valore — trovato dal test che pubblica sul serio, non lo avrebbe visto nessun grep.
     if "${T[@]}" git fetch "$url" "$branch" >/dev/null 2>&1; then
-      # AR-396 — il rebase aveva TRE esiti possibili e ne veniva letto zero: la catena
-      # `rebase || rebase --abort || true` ingoiava anche il caso in cui l'abort stesso fallisce, e
-      # si arrivava al push con l'albero A METÀ REBASE — HEAD staccato su un avanzamento PARZIALE che
-      # dal remoto risulta fast-forward. Il push riusciva e su main finiva metà lavoro: verde da
-      # tutte le parti. Ora l'esito lo classifica `decidiRebase()` (cervello/esito-scrittura.mjs):
-      # riuscito / abortito pulito / albero sporco. Sul terzo si smette, non si pubblica.
-      local _rb_rc=0 _rb_abort="" _rb_in_corso=0 _rb_dec
+      # AR-396/AR-737 — tre esiti del rebase, letti tutti: li classifica `rebase_ancora_pubblicabile`
+      # (qui sopra), la stessa funzione che usa il ciclo dei commit pendenti di aggiorna-cervello.sh.
+      local _rb_rc=0 _rb_abort=""
       git ${GIT_ID[@]+"${GIT_ID[@]}"} rebase FETCH_HEAD >/dev/null 2>&1 || _rb_rc=$?
       if [ "$_rb_rc" -ne 0 ]; then
         _rb_abort=0
         git rebase --abort >/dev/null 2>&1 || _rb_abort=$?
-        rebase_in_corso && _rb_in_corso=1
-        _rb_dec="$(node "${SCRIPT_DIR:-cervello}/esito-scrittura.mjs" rebase \
-          --rc="$_rb_rc" --rc-abort="$_rb_abort" --in-corso="$_rb_in_corso" 2>/dev/null)"
-        # Nessuna risposta dalla testa = non ho potuto classificare l'albero. Fail-closed come tutto
-        # il cancello (AR-322): meglio memoria vecchia sul Pannello che metà lavoro su main.
-        if [ -z "$_rb_dec" ] || ! printf '%s' "$_rb_dec" | grep -q '"puoiPushare":true'; then
-          local _rb_coda=""
-          [ "$_rb_in_corso" = 1 ] && _rb_coda=", rebase ancora in corso"
-          echo "[$_ts] ⛔ PUSH ANNULLATO (AR-396): rebase rc=$_rb_rc, abort rc=$_rb_abort$_rb_coda — non pubblico un avanzamento parziale." >&2
-          return 1
-        fi
+        rebase_ancora_pubblicabile "$_rb_rc" "$_rb_abort" || return 1
       fi
     else
       echo "[$_ts] WARN: fetch non riuscito o oltre ${gt}s (tentativo $i) — provo comunque il push." >&2

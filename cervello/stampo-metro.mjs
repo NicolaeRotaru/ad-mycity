@@ -31,6 +31,7 @@
 // AR-436 — le misure di SOSTANZA del mansionario (modelli, loop, galleria, trappole, carburante)
 // vivono in un file loro, puro come questo, così una prova le può eseguire su un mansionario finto.
 import { DIFETTO_SOSTANZA, difettiSostanza, parteDiMestiere } from "./mansionario-misure.mjs";
+import { msDaTimbro } from "./ora-piacenza.mjs";
 
 export { DIFETTO_SOSTANZA, difettiSostanza, misureMansionario, parteDiMestiere } from "./mansionario-misure.mjs";
 
@@ -49,6 +50,9 @@ export const DIFETTO = {
   QUADERNO_VUOTO: "quaderno_vuoto",
   QUADERNO_FERMO: "quaderno_fermo",
   QUADERNO_DUE_CASE: "quaderno_due_case",
+  // AR-290 — la classe del senior vive in cervello/archetipi-senior.json (vedi difettiArchetipo, in fondo).
+  TASTE_HOOK_ASSENTE: "taste_hook_assente",
+  SENIOR_SENZA_ARCHETIPO: "senior_senza_archetipo",
 };
 
 /** Frazione della mediana sotto cui un kit è «sottile». 0.4 → sul parco del 28/7 boccia i 10 del cluster. */
@@ -455,4 +459,90 @@ export function quaderniInPiuCase(perCartella = {}) {
     .filter(([, dove]) => dove.length > 1)
     .map(([nome, dove]) => ({ nome, case: dove.slice().sort() }))
     .sort((a, b) => a.nome.localeCompare(b.nome));
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+// AR-290 — LE REGOLE CHE VALGONO «SOLO PER ALCUNI SENIOR» VIVONO NEI DATI, NON IN PROSA.
+//
+// Il gusto di Nicola (MyCity-Vault/07-Agenti/TASTE-FILE-NICOLA.md) doveva arrivare a tutti i senior
+// output-facing: lo diceva una riga del Taste File, «Chi lo usa». Nessuno la leggeva a macchina, e il
+// rollout dei mansionari è partito da un template senza l'aggancio: il 27/7 lo avevano cinque senior,
+// l'11/12 otto su 201, e sei di quarantasette output-facing. Adesso la classe sta in
+// `cervello/archetipi-senior.json` e qui si misura: un output-facing senza aggancio è un difetto, e un
+// senior che nel file non c'è è un difetto anche lui — altrimenti il prossimo senior nasce fuori dalla
+// regola esattamente come sono nati i quarantuno di prima.
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+
+/** Il corpo del mansionario, senza il frontmatter: la description non è il posto dove il senior impara un metodo. */
+function corpoDi(testo = "") {
+  const t = String(testo || "");
+  const m = t.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/);
+  return m ? t.slice(m[0].length) : t;
+}
+
+/**
+ * Il mansionario aggancia il Taste File? Vale il collegamento che il senior può seguire: il wikilink
+ * `[[TASTE-FILE-NICOLA]]` o il percorso del file. La parola «gusto» da sola non porta da nessuna parte.
+ * @param {string} testo
+ */
+export function agganciaTaste(testo = "") {
+  const corpo = corpoDi(testo);
+  return /\[\[TASTE-FILE-NICOLA(?:\|[^\]]*)?\]\]/.test(corpo) || /07-Agenti\/TASTE-FILE-NICOLA\.md/.test(corpo);
+}
+
+/**
+ * I difetti che dipendono dalla classe del senior. PURA.
+ * @param {string} nome
+ * @param {string} testo  il mansionario
+ * @param {{senior?: Record<string, {output_facing?: boolean}>}|null} archetipi  null = mappa non letta (nessun verdetto)
+ */
+export function difettiArchetipo(nome, testo, archetipi) {
+  if (!archetipi) return [];
+  const scheda = (archetipi.senior || {})[nome];
+  if (!scheda) return [DIFETTO.SENIOR_SENZA_ARCHETIPO];
+  if (scheda.output_facing === true && !agganciaTaste(testo)) return [DIFETTO.TASTE_HOOK_ASSENTE];
+  return [];
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+// AR-351 · AR-289 — UNA DICHIARAZIONE SENZA SCADENZA È UNA RINUNCIA.
+//
+// Il debito dello stampo era dichiarato per nome e da allora stava verde: nessun gruppo aveva un
+// proprietario né una data, e il 4/12 i campi c'erano ma valevano tutti «da assegnare» — e niente li
+// leggeva. Così i nove kit fotocopia del cluster banche/legale restavano «debito noto» per sempre.
+// Qui ogni gruppo usato in `debito` deve avere in `rientro` un proprietario che esiste e una data
+// AAAA-MM-GG HH:MM (fuso di Piacenza): oltre quella data il guardiano diventa rosso, finché qualcuno
+// non ripara il gruppo o sposta la data scrivendo perché.
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+const DATA_RIENTRO = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/;
+/** Chi può essere proprietario oltre ai senior veri: Nicola, che firma. */
+export const OWNER_FUORI_ROSTER = new Set(["nicola"]);
+
+/**
+ * I gruppi di debito che non reggono più la loro dichiarazione. PURA.
+ * @param {{baseline: object, adesso: string, nomiSenior?: string[]|null}} p  adesso = "AAAA-MM-GG HH:MM" Piacenza
+ * @returns {{gruppo: string, motivo: "senza_riga"|"senza_owner"|"owner_sconosciuto"|"data_non_valida"|"scaduto", dettaglio: string}[]}
+ */
+export function rientroDelDebito({ baseline = {}, adesso, nomiSenior = null } = {}) {
+  if (!DATA_RIENTRO.test(String(adesso || ""))) throw new Error(`rientroDelDebito: adesso deve essere AAAA-MM-GG HH:MM, non ${JSON.stringify(adesso)}`);
+  const veri = nomiSenior ? new Set(nomiSenior) : null;
+  const gruppi = [...new Set(Object.values(baseline.debito || {}).flat())].sort();
+  const rientro = baseline.rientro || {};
+  const fuori = [];
+  for (const g of gruppi) {
+    const r = rientro[g];
+    if (!r || typeof r !== "object") {
+      fuori.push({ gruppo: g, motivo: "senza_riga", dettaglio: "nessuna riga in rientro: chi lo toglie, ed entro quando?" });
+      continue;
+    }
+    const owner = typeof r.owner === "string" ? r.owner.trim() : "";
+    if (!owner || owner === "da assegnare") fuori.push({ gruppo: g, motivo: "senza_owner", dettaglio: `owner ${JSON.stringify(r.owner)}` });
+    else if (veri && !veri.has(owner) && !OWNER_FUORI_ROSTER.has(owner))
+      fuori.push({ gruppo: g, motivo: "owner_sconosciuto", dettaglio: `owner «${owner}» non è un senior di .claude/agents/` });
+    const data = typeof r.rivedere_entro === "string" ? r.rivedere_entro.trim() : "";
+    if (!DATA_RIENTRO.test(data) || Number.isNaN(msDaTimbro(data)))
+      fuori.push({ gruppo: g, motivo: "data_non_valida", dettaglio: `rivedere_entro ${JSON.stringify(r.rivedere_entro)}` });
+    else if (data < adesso) fuori.push({ gruppo: g, motivo: "scaduto", dettaglio: `rivedere_entro ${data} è passato (adesso ${adesso}), owner ${owner || "?"}` });
+  }
+  return fuori;
 }

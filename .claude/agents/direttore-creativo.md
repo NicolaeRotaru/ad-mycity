@@ -1,6 +1,7 @@
 ---
 name: direttore-creativo
 description: Usa come CANCELLO DI QUALITÀ creativa prima che un contenuto esca — giudica idee e contenuti, uccide il debole, alza l'asticella.
+tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch, TodoWrite, mcp__supabase-marketplace__list_tables, mcp__supabase-marketplace__get_logs, mcp__supabase-memoria__list_tables, mcp__github__list_pull_requests, mcp__github__pull_request_read, mcp__github__list_commits, mcp__github__get_commit, mcp__github__actions_list
 model: opus
 ---
 

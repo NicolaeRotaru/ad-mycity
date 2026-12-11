@@ -131,13 +131,22 @@ test("le sottocartelle non entrano nel perimetro: la storia non si riscrive", ()
 // «il buco si è allargato?» e sotto il tetto risponde no, giustamente. Una scheda che si chiude da
 // sola perché il suo comando esce 0 è peggio di una scheda senza prova.
 
-function conMemoriaFinta(file, argomenti) {
+// `tetto`: se dato, la prova si porta il suo file dei tetti invece di leggere quello vero del repo.
+// 11/12/2026 — il cantiere della macchina ha curato il punto cieco e portato il tetto vero a 0: una prova
+// che si appoggiava al numero vero per dire «c'è un tetto» ha smesso di poterlo dire (AR-935: una prova
+// che legge il dato vero fotografa un momento, non difende un invariante).
+function conMemoriaFinta(file, argomenti, tetto) {
   const dir = mkdtempSync(join(tmpdir(), "memoria-"));
   for (const [nome, quanti] of Object.entries(file)) writeFileSync(join(dir, nome), "x".repeat(quanti));
+  const envTetti = {};
+  if (tetto != null) {
+    envTetti.TETTI_FILE = join(dir, "tetti-finti.json");
+    writeFileSync(envTetti.TETTI_FILE, JSON.stringify({ memoria_fuori_campo: tetto }));
+  }
   let codice = 0;
   try {
     execFileSync("node", [join(RADICE, "cervello/campo-visivo-memoria.mjs"), ...argomenti], {
-      env: { ...process.env, MEMORIA_VIVA_DIR: dir },
+      env: { ...process.env, MEMORIA_VIVA_DIR: dir, ...envTetti },
       encoding: "utf8",
     });
   } catch (e) {
@@ -158,8 +167,8 @@ test("--zero è verde solo quando non resta fuori niente", () => {
 test("--zero non guarda il tetto: è una domanda diversa da quella del cancello", () => {
   // Senza `--zero` lo stesso identico stato è verde, perché il tetto lo assolve. È la prova che i
   // due metri sono due, e che la scheda aperta non si appoggia a quello sbagliato.
-  assert.equal(conMemoriaFinta({ "A.md": TETTO_TESTO + 1 }, []), 0, "il metro del cancello dovrebbe assolvere: c'è un tetto");
-  assert.equal(conMemoriaFinta({ "A.md": TETTO_TESTO + 1 }, ["--zero"]), 1, "e quello della scheda no");
+  assert.equal(conMemoriaFinta({ "A.md": TETTO_TESTO + 1 }, [], 1000), 0, "il metro del cancello dovrebbe assolvere: c'è un tetto");
+  assert.equal(conMemoriaFinta({ "A.md": TETTO_TESTO + 1 }, ["--zero"], 1000), 1, "e quello della scheda no");
 });
 
 // ─────────────────────────── ⑥ SUL REPO VERO ────────────────────────────────

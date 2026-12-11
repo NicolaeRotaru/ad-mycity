@@ -21,7 +21,8 @@
         "guardrail-semaforo",
         "allineamento-northstar",
         "efficienza-costo",
-        "rischio-sicurezza-se"
+        "rischio-sicurezza-se",
+        "superficie-decisionale"
       ]
     },
     "pannello": {
@@ -75,6 +76,7 @@
     }
   },
   "senza_perimetro": {
+    "macchina/superficie-decisionale": "lente trasversale: confronta i numeri e i colori che il Pannello mostra con la loro fonte in memoria; i file del Pannello hanno già la casa pannello, e questa lente non ha un perimetro di file suo",
     "macchina/vettori-installati": "guarda gli stessi file di coerenza-agenti (.claude/agents/) ma dal di dentro: la lente primaria su quella cartella è una sola, questa resta consigliata",
     "macchina/salute-sensori-dati": "giudica se i sensori RISPONDONO, non un file: si misura lanciando verifica-sensori, non rileggendo codice",
     "macchina/integrita-memoria": "il suo perimetro è MyCity-Vault/, che sta fuori perimetro apposta: la memoria ha già i suoi guardiani (coerenza-fatti, campo-visivo, forma-json)",

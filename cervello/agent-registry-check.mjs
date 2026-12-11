@@ -21,9 +21,10 @@
 // Exit: 0 = nessun drift · 1 = drift presente (così può fare da gate in CI o nel giro)
 
 import { portaDi } from "./porta-senior.mjs";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { join, basename } from "node:path";
+import { join, basename, dirname, isAbsolute, resolve } from "node:path";
+import { homedir } from "node:os";
 import { AD_ROOT, gitEsegui, nowPiacenza, stampSegnale } from "./git-github.mjs";
 import {
   percorsiMorti,
@@ -42,6 +43,20 @@ const JSON_MODE = process.argv.includes("--json");
 // La radice si può spostare per le prove (`AGENT_REGISTRY_ROOT`): così il guardiano VERO gira su un
 // repo finto, e una prova vede il rosso arrivare fino al codice d'uscita, non solo dentro una funzione.
 const RADICE = process.env.AGENT_REGISTRY_ROOT || AD_ROOT;
+
+/**
+ * AR-1024 — LA RADICE FINTA NON PARLA ALLA CABINA VERA. Le prove spostano la radice su un repo finto
+ * (`AGENT_REGISTRY_ROOT`) per vedere il rosso arrivare fino al codice d'uscita; ma il segnale andava
+ * comunque nella tabella `impostazioni` della memoria vera, e il Pannello mostrava a Nicola il drift di
+ * un repo inventato. Si pubblica solo quando la radice misurata è quella vera. PURA.
+ * @param {Record<string,string|undefined>} env
+ * @param {string} radiceVera
+ */
+export function segnalePubblicabile(env = process.env, radiceVera = AD_ROOT) {
+  const sovrascritta = env.AGENT_REGISTRY_ROOT;
+  if (!sovrascritta) return true;
+  return resolve(sovrascritta) === resolve(radiceVera);
+}
 const AGENTS_DIR = join(RADICE, ".claude/agents");
 
 /**
@@ -187,6 +202,169 @@ export const TETTO_MANUALE_BYTE = 18000;
 export function pesoManuale(testoClaudeMd = "", tetto = TETTO_MANUALE_BYTE) {
   const byte = Buffer.byteLength(String(testoClaudeMd), "utf8");
   return { byte, tetto, oltre: byte > tetto };
+}
+
+/**
+ * AR-200 — IL MANUALE SI PESA COME LO CARICA IL MOTORE, NON COME FILE.
+ *
+ * La bilancia leggeva i byte di CLAUDE.md. Il motore però carica anche i file che CLAUDE.md importa con
+ * «@percorso» (fino a cinque salti), più `.claude/CLAUDE.md` e `CLAUDE.local.md` se ci sono. Il
+ * verificatore del 4/12 ha aggiunto in coda a CLAUDE.md una riga sola, «@MyCity-Vault/07-Agenti/
+ * ORGANIGRAMMA.md»: 48.592 byte in più a ogni turno di ogni agente, e il guardiano restava verde a
+ * 17.925 su 18.000. Qui si ricostruisce il testo caricato: un «@» dentro un blocco di codice o fra apici
+ * inversi non è un import (così fa il motore), e un percorso che non esiste non pesa niente. PURA: legge
+ * solo attraverso `leggi`, che torna il testo del file o null.
+ * @param {string} testo
+ * @param {{leggi: (assoluto: string) => string|null, dir: string, profondita?: number, visti?: Set<string>, home?: string}} o
+ * @returns {{testo: string, importati: string[]}}
+ */
+export const IMPORT_MAX_SALTI = 5;
+export function espandiImport(testo = "", { leggi, dir, profondita = 0, visti = new Set(), home = homedir() } = {}) {
+  const importati = [];
+  const pezzi = [String(testo)];
+  if (profondita >= IMPORT_MAX_SALTI) return { testo: String(testo), importati };
+  let inBlocco = false;
+  for (const riga of String(testo).split("\n")) {
+    if (/^\s*(```|~~~)/.test(riga)) {
+      inBlocco = !inBlocco;
+      continue;
+    }
+    if (inBlocco) continue;
+    const senzaCodice = riga.replace(/`[^`]*`/g, (m) => " ".repeat(m.length));
+    for (const m of senzaCodice.matchAll(/(?:^|\s)@([^\s]+)/g)) {
+      const grezzo = m[1];
+      for (const candidato of new Set([grezzo, grezzo.replace(/[.,;:!?)\]»"']+$/, "")])) {
+        if (!candidato) continue;
+        const assoluto = candidato.startsWith("~/")
+          ? join(home, candidato.slice(2))
+          : isAbsolute(candidato)
+            ? candidato
+            : resolve(dir, candidato);
+        if (visti.has(assoluto)) break;
+        const contenuto = leggi(assoluto);
+        if (typeof contenuto !== "string") continue;
+        visti.add(assoluto);
+        importati.push(assoluto);
+        const dentro = espandiImport(contenuto, { leggi, dir: dirname(assoluto), profondita: profondita + 1, visti, home });
+        pezzi.push(dentro.testo);
+        importati.push(...dentro.importati);
+        break;
+      }
+    }
+  }
+  return { testo: pezzi.join("\n"), importati };
+}
+
+/** I file di memoria del progetto che il motore carica da sé, in quest'ordine. */
+export const FILE_MEMORIA_PROGETTO = ["CLAUDE.md", ".claude/CLAUDE.md", "CLAUDE.local.md"];
+
+/**
+ * Il testo che il motore carica davvero per questo progetto: i file di memoria con i loro import.
+ * @param {string} radice
+ * @returns {{testo: string, file: string[], importati: string[]}}
+ */
+export function testoCaricatoDalMotore(radice) {
+  const leggi = (assoluto) => {
+    try {
+      return existsSync(assoluto) && statSync(assoluto).isFile() ? readFileSync(assoluto, "utf8") : null;
+    } catch {
+      return null;
+    }
+  };
+  const visti = new Set();
+  const parti = [];
+  const file = [];
+  const importati = [];
+  for (const rel of FILE_MEMORIA_PROGETTO) {
+    const assoluto = join(radice, rel);
+    const testo = leggi(assoluto);
+    if (testo == null) continue;
+    visti.add(resolve(assoluto));
+    file.push(rel);
+    const e = espandiImport(testo, { leggi, dir: dirname(assoluto), visti });
+    parti.push(e.testo);
+    importati.push(...e.importati);
+  }
+  return { testo: parti.join("\n"), file, importati };
+}
+
+/** La `description:` del frontmatter: è il testo che il motore inietta da sé come elenco dei senior. */
+export function descrizioneDelFrontmatter(testo = "") {
+  const m = String(testo).match(/^---\s*[\r\n]([\s\S]*?)[\r\n]---/);
+  if (!m) return "";
+  const d = m[1].match(/^description:\s*([\s\S]*?)(?:[\r\n]\w[\w-]*:\s|$)/m);
+  return d ? d[1].replace(/^["']|["']$/g, "").replace(/\s+/g, " ").trim() : "";
+}
+
+/** Sotto questa lunghezza un pezzo di descrizione è troppo generico per chiamarlo copia. */
+export const COPIA_MIN_CAR = 120;
+export const COPIA_PASSO = 20;
+
+/**
+ * AR-200 — LA DESCRIZIONE COPIATA PAROLA PER PAROLA. Il fix lo chiedeva e non c'era: se una description
+ * di un senior compare nel testo caricato dal motore, quel testo lo paga due volte ogni agente a ogni
+ * turno, e le due copie divergono. Un pezzo di `COPIA_MIN_CAR` caratteri basta (spazi normalizzati):
+ * chi ricopia la description «accorciata» la ricopia comunque. Le description più corte si cercano
+ * intere. PURA.
+ * @param {string} testoCaricato
+ * @param {Map<string,string>|Record<string,string>} descrizioni  nome → description del frontmatter
+ * @returns {{nome: string, frammento: string}[]}
+ */
+export function descrizioniCopiate(testoCaricato = "", descrizioni = {}) {
+  const norm = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const pagina = norm(testoCaricato);
+  const voci = descrizioni instanceof Map ? [...descrizioni.entries()] : Object.entries(descrizioni);
+  const copiate = [];
+  for (const [nome, d] of voci) {
+    const desc = norm(d);
+    if (desc.length < 60) continue;
+    const lung = Math.min(COPIA_MIN_CAR, desc.length);
+    const inizi = [];
+    for (let i = 0; i + lung <= desc.length; i += COPIA_PASSO) inizi.push(i);
+    if (inizi[inizi.length - 1] !== desc.length - lung) inizi.push(desc.length - lung); // l'ultima finestra arriva in fondo
+    const pezzo = inizi.map((i) => desc.slice(i, i + lung)).find((s) => pagina.includes(s));
+    if (pezzo) copiate.push({ nome, frammento: pezzo.slice(0, 80) });
+  }
+  return copiate.sort((a, b) => a.nome.localeCompare(b.nome));
+}
+
+/**
+ * AR-584 — GLI STRUMENTI SEGUONO IL CONTRATTO, E IL CONTRATTO STA NEI DATI.
+ *
+ * Il frontmatter `tools:` è l'unica parte del mansionario che la piattaforma esegue: senza quella riga il
+ * senior eredita ogni strumento della sessione, compresi quelli collegati che scrivono su database,
+ * GitHub e rilasci. Il 4/12 sei senior non l'avevano. E il senior che i workflow usano come «quello che
+ * legge e basta» (`qa`: tipo_controlla di ondata-sito.js, skill collaudo e cantiere) aveva Write ed Edit.
+ * La classe vive in `cervello/archetipi-senior.json` (campo `accesso`): qui si verifica che il frontmatter
+ * la rispetti. PURA.
+ * @param {{file: string, testo: string}[]} schede
+ * @param {Record<string, {accesso?: string}>|null} contratti  null = mappa non letta: resta il controllo su `tools:`
+ * @returns {{file: string, motivo: "senza_tools"|"legge_ma_scrive"|"accesso_sconosciuto", strumenti?: string[]}[]}
+ */
+export const STRUMENTI_CHE_SCRIVONO_FILE = ["Write", "Edit", "MultiEdit", "NotebookEdit"];
+export const ACCESSI = new Set(["scrive", "legge"]);
+export function strumentiFuoriContratto(schede = [], contratti = null) {
+  const fuori = [];
+  for (const { file, testo } of schede) {
+    const fm = (String(testo || "").match(/^---\s*[\r\n]([\s\S]*?)[\r\n]---/) || [, ""])[1];
+    const riga = fm.match(/^tools:\s*(.*)$/m);
+    if (!riga || !riga[1].trim()) {
+      fuori.push({ file, motivo: "senza_tools" });
+      continue;
+    }
+    const strumenti = riga[1].split(",").map((s) => s.trim()).filter(Boolean);
+    const contratto = contratti ? contratti[file] : null;
+    if (!contratto) continue;
+    if (!ACCESSI.has(contratto.accesso)) {
+      fuori.push({ file, motivo: "accesso_sconosciuto", strumenti: [String(contratto.accesso)] });
+      continue;
+    }
+    if (contratto.accesso === "legge") {
+      const scrivono = strumenti.filter((s) => STRUMENTI_CHE_SCRIVONO_FILE.includes(s) || /^all tools$/i.test(s));
+      if (scrivono.length) fuori.push({ file, motivo: "legge_ma_scrive", strumenti: scrivono });
+    }
+  }
+  return fuori;
 }
 
 /**
@@ -466,8 +644,11 @@ async function main() {
   //    Il riconoscitore guarda il SOGGETTO della riga (un senior vero), non la punteggiatura; e sopra
   //    di lui c'è la bilancia, perché nessun riconoscitore di righe vede il roster scritto in prosa.
   const testoManuale = leggiTesto("CLAUDE.md");
-  const rosterInManuale = rosterNelManuale(testoManuale, agentiReali);
-  const peso = pesoManuale(testoManuale);
+  // AR-200 — roster e bilancia guardano quello che il motore CARICA (CLAUDE.md con i suoi «@import»,
+  // .claude/CLAUDE.md, CLAUDE.local.md), non il solo file: una riga d'import non deve passare sotto.
+  const caricato = testoCaricatoDalMotore(RADICE);
+  const rosterInManuale = rosterNelManuale(caricato.testo, agentiReali);
+  const peso = { ...pesoManuale(caricato.testo), file: caricato.file, importati: caricato.importati.map((a) => a.startsWith(RADICE) ? a.slice(RADICE.length + 1) : a) };
 
   // 4. Assenti da AGENTI.md = agenti reali non citati nella mappa-organigramma leggibile del vault.
   const assentiDaAgentiMd = agentiReali.filter((n) => !agentiMd.includes(n));
@@ -492,6 +673,22 @@ async function main() {
     schedePerNome.push({ file: nome, testo });
   }
   const { collisioniCoppie, deferralMancante } = analizzaCollisioniDescription(descriptions);
+  // AR-200 — una description del frontmatter ricopiata nel testo che il motore carica: costo doppio.
+  const copiate = descrizioniCopiate(
+    caricato.testo,
+    new Map(schedePerNome.map((s) => [s.file, descrizioneDelFrontmatter(s.testo)]))
+  );
+  // AR-584 — il frontmatter tools: rispetta l'accesso dichiarato in cervello/archetipi-senior.json.
+  // Sulla radice vera la mappa è obbligatoria: toglierla non deve spegnere la regola.
+  let contratti = null;
+  try {
+    contratti = JSON.parse(readFileSync(join(RADICE, "cervello/archetipi-senior.json"), "utf8")).senior || null;
+  } catch {
+    contratti = null;
+  }
+  // Una radice finta delle prove può non avere la mappa (allora si guarda solo tools:); quella vera no.
+  const contrattiLetti = contratti !== null || !segnalePubblicabile();
+  const strumentiFuori = strumentiFuoriContratto(schedePerNome, contratti);
   const nomi = analizzaNomi(schedePerNome); // AR-619: name ≠ filename, name mancante, name doppio
   const modelli = analizzaModelli(schedePerNome); // 5/11: ogni senior dichiara il suo modello
   const nCollisioni = collisioniCoppie.length + deferralMancante.length;
@@ -607,13 +804,19 @@ async function main() {
     generalistiMuti.length + // AR-130
     rosterInManuale.length + // il roster è tornato in CLAUDE.md
     (peso.oltre ? 1 : 0) + // il manuale ha passato il tetto in byte, in qualunque forma
+    copiate.length + // AR-200: description di un senior ricopiata in ciò che il motore carica
+    strumentiFuori.length + // AR-584: strumenti che non rispettano l'accesso dichiarato
+    (contrattiLetti ? 0 : 1) + // AR-584: la mappa dei senior non si legge sulla radice vera
     rimandiVecchi.length; // un'istruzione manda ancora a cercare il roster nel manuale
 
-  await stampSegnale(
-    "agent-registry",
-    driftTotale > 0 ? "warn" : "ok",
-    `${orfani.length} orfani · ${senzaKpi.length} senza KPI OKR · ${nCollisioni} collisioni · ${quando}`
-  );
+  // AR-1024 — una radice finta non scrive nella Cabina vera.
+  if (segnalePubblicabile()) {
+    await stampSegnale(
+      "agent-registry",
+      driftTotale > 0 ? "warn" : "ok",
+      `${orfani.length} orfani · ${senzaKpi.length} senza KPI OKR · ${nCollisioni} collisioni · ${quando}`
+    );
+  }
 
   if (JSON_MODE) {
     console.log(
@@ -636,6 +839,9 @@ async function main() {
           generalisti_muti: generalistiMuti, // AR-130
           roster_nel_manuale: rosterInManuale,
           peso_manuale: peso,
+          descrizioni_copiate: copiate, // AR-200
+          strumenti_fuori_contratto: strumentiFuori, // AR-584
+          mappa_senior_letta: contrattiLetti, // AR-584
           rimandi_al_vecchio_roster: { orfani_con_quel_metro: orfaniColVecchioMetro.length, righe: rimandiVecchi },
           drift_totale: driftTotale,
         },
@@ -733,6 +939,15 @@ async function main() {
         for (const c of canaliOrfani) console.log(`  • ${c.canale} (nessuna description nomina "${c.chiave}")`);
       }
 
+      if (copiate.length) {
+        console.log(`\n📎 ${copiate.length} description di senior ricopiate in ciò che il motore carica (${peso.file.join(", ")}${peso.importati.length ? " + " + peso.importati.join(", ") : ""}):`);
+        for (const c of copiate) console.log(`  • ${c.nome}: «${c.frammento}…»`);
+      }
+      if (strumentiFuori.length || !contrattiLetti) {
+        console.log(`\n🔧 ${strumentiFuori.length} senior con strumenti fuori contratto (cervello/archetipi-senior.json, campo accesso):`);
+        if (!contrattiLetti) console.log(`  • la mappa cervello/archetipi-senior.json non si legge: la regola sugli strumenti è cieca`);
+        for (const s of strumentiFuori) console.log(`  • ${s.file}.md: ${s.motivo}${s.strumenti ? " (" + s.strumenti.join(", ") + ")" : ""}`);
+      }
       if (generalistiMuti.length) {
         // AR-130: il capofila che non dichiara il confine si tiene lavoro che è di uno specialista.
         console.log(`\n🔇 ${generalistiMuti.length} capifila senza un solo deferral nella propria description:`);
@@ -767,7 +982,7 @@ async function main() {
 if (import.meta.url === `file://${process.argv[1]}`) {
   main().catch(async (e) => {
     console.error("ERRORE agent-registry-check:", e.message || e);
-    await stampSegnale(
+    if (segnalePubblicabile()) await stampSegnale(
       "agent-registry",
       "errore",
       `crash: ${(e.message || e).toString().slice(0, 200)}`

@@ -1,0 +1,325 @@
+{
+ "collaudatore": "sdet, giro 2, lenti A+B, commit 362fbfa29",
+ "verdetti": [
+  {
+   "id": "AR-411",
+   "verdetto": "boccia",
+   "perche": "L'identità C<numero> non dipende più da niente della card: due card DIVERSE con lo stesso numero prendono la stessa identità appena non stanno nella coda insieme. cartelliniDoppi guarda solo AZIONI-IN-ATTESA.md, non l'archivio, e la foto del guardiano tiene solo le card in coda (scrive carte = attuali). Riprodotto: coda con «#340 — Manda il messaggio WhatsApp al fornaio» → C340; la card va in archivio e arriva una «#340 — Pubblica il post sponsorizzato da 50 euro» → C340 di nuovo, guardiano «✅ identità stabili», rc 0. La firma `azione:C340:firma = nicola …` non si revoca mai all'archiviazione (revocaFirma solo su rifiuto/annulla) e la decisione `azione:C340` (fatta/approvata) idem: la card nuova nasce già firmata e già decisa, cioè torna BUG #6 che l'impronta del titolo chiudeva. Non è un caso costruito: due sessioni parallele che scelgono lo stesso numero è successo OGGI con questo lotto — origin/main ha «#339 — Premi «Migrazioni a mano»…» (03:19) e il lotto ha scritto un'altra «#339 — Controlla se il sito dei negozi risponde…» (11:13) con prossimoNumero sul ramo vecchio. Oltre il ponte, quando la prima delle due viene firmata e archiviata prima che l'altra arrivi, la firma passa alla seconda. Il ponte invece regge: ricalcolato con il codice VECCHIO (8bb464b13) su ognuna delle card di oggi, 105/105 lato esecutore e 101/101 lato Pannello hanno lo stesso id, e Pannello ed esecutore coincidono su tutte. In più il guardiano nuovo scrive la foto con un writeFileSync crudo: con MYCITY_MEMORIA_SOLA_LETTURA=1 la riscrive lo stesso (provato), ed è il nuovo «scrittore crudo del vault» che fa rossa misura-che-non-sporca (50 contro il tetto di 49).",
+   "comando": "S=$(mktemp -d); printf '# Coda\\n\\n### 🔴 #340 — Manda il messaggio WhatsApp al fornaio · ⏳ accodata 2026-12-12 03:00 · @account-negozi\\n' > $S/c1.md; printf '# Coda\\n\\n### 🔴 #340 — Pubblica il post sponsorizzato da 50 euro · ⏳ accodata 2026-12-12 11:00 · @ads-performance\\n' > $S/c2.md; for c in c1 c2; do AZIONI_CODA_FILE=$S/$c.md IDENTITA_CARD_FILE=$S/foto.json node cervello/consenso-azione.mjs identita; node -e \"import('./cervello/consenso-azione.mjs').then(m=>console.log(m.blocchiCoda(require('fs').readFileSync(process.argv[1],'utf8'))[0].id))\" $S/$c.md; done   # due card diverse: C340 e C340, guardiano «✅ identità stabili»",
+   "gravita_se_boccia": "grave"
+  },
+  {
+   "id": "AR-1439",
+   "verdetto": "boccia",
+   "perche": "La prova si chiama «tutto il parco» e il comando stampa «nessun mansionario chiama giallo un messaggio a un cliente o a un negozio vero», ma live-ops.md:73-76 nel suo esempio GOLD dice al senior: negozio Pane Quotidiano silenzioso → «chiamata diretta pronta (🟡, testo scritto)». È una chiamata a un negozio vero marcata gialla, cioè la malattia della scheda, e il controllo non la vede per due motivi: legge riga per riga (il negozio è due righe sopra) e salta OGNI riga che contiene un 🔴 anche se il 🔴 è di un'altra azione. Unendo il punto in una riga sola resta verde lo stesso, perché nella stessa frase c'è «rimborso (🔴…)». Il nato dichiarato «minore» sul riga-per-riga nasconde quindi un caso vero di oggi. Fuori dal perimetro stretto ma della stessa famiglia restano gialli anche office-manager.md:178 (PEC a fornitori/enti e «confermare un rinnovo con un costo»), influencer-partnership.md:117 (proposta a un creator/partner), broker-assicurativo.md:193.",
+   "comando": "node cervello/colore-messaggi.mjs   # ✅ verde; poi: sed -n 72,77p .claude/agents/live-ops.md",
+   "gravita_se_boccia": "grave"
+  },
+  {
+   "id": "AR-174",
+   "verdetto": "boccia",
+   "perche": "Montato sui dati veri: ho fatto giudicare a giudicaAutoAnalisi tutte le 113 auto-analisi distinte della storia di auto-analisi.json. 45 escono «timbro-cieco» e tutte e 45 contengono una sfida vera scritta nella forma che la casa ha usato da agosto a ottobre: «Tentata la demolizione di «la causa è la pausa dei database»: se il sito fosse giù per altro, /api/health direbbe altro…» (b4345b775, 10/10), «Refutazione vera… ho messo alla prova…». La lista SFIDA conosce solo «ho provato a smontare/demolire», cioè la forma dell'ultima auto-analisi (16/11): è la variante comoda. Il gate --gate esce 1 e il giro mette al motore il vincolo «TIMBRO CIECO» su una refutazione vera: un allarme che sulla storia suona 40 volte su 100 si impara a zittire. Il verso opposto passa: «nessuna contraddizione», «nessun numero senza fonte», «non vedo un punto debole» con voto 92 e zero errori sono contati come sfida (contraddi / senza fonte / punto debole) ed escono «vera».",
+   "comando": "node -e \"import('./cervello/verifica-avversariale.mjs').then(m=>console.log(m.giudicaAutoAnalisi({voto_fiducia:92,errori_giro:[],refutazione:'Ho riletto il giro con attenzione: i numeri vengono tutti dalle fonti dichiarate, nessuna contraddizione con lo STATO precedente e nessun numero senza fonte. Il giro è solido.'}).esito))\"   # «vera»;  git show b4345b775:MyCity-Vault/90-Memoria-AI/auto-coscienza/auto-analisi.json > /tmp/aa.json && node -e \"import('./cervello/verifica-avversariale.mjs').then(m=>console.log(m.giudicaAutoAnalisi(require('/tmp/aa.json')).esito))\"   # «timbro-cieco» su una demolizione vera",
+   "gravita_se_boccia": "grave"
+  },
+  {
+   "id": "AR-741",
+   "verdetto": "regge",
+   "perche": "La regola dello stop sul budget dei reparti vive solo in cervello/tetto-budget.mjs: gli unici due lettori di budget-reparti.json sono sentinella-budget.mjs e consenso-azione.mjs, e tutti e due passano da lì (grep soglia_stop: nessun'altra copia). L'unica porta che manda nel mondo (consensoInvio) chiama repartoInStop dopo la firma. ai-budget.ts e il freno di vast.ai sono altri tetti, non copie di questa regola. MINORE: con una soglia scritta come testo («0.8») il cancello prima fermava all'80%, adesso al 100%: la regola unica ha preso il verso più largo della sentinella.",
+   "comando": "node cervello/test/tetto-budget-una-regola.test.mjs",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-584",
+   "verdetto": "regge",
+   "perche": "Tutti i 201 file in .claude/agents/ hanno una frontmatter YAML leggibile con name e description (parsata con PyYAML, 0 rotte). I sei senior che ereditavano tutto ora hanno il kit degli altri 195; nessuno dei sei nomina strumenti fuori dal kit, e nessun workflow li usa con strumenti che non hanno più. qa perde Write/Edit ed è usato nei workflow solo come lettore (ondata-sito/ondata-snella tipo_controlla, prediagnosi lente A senza scritture). MINORE: il mansionario di qa dice ancora, nel blocco comune «Come AGISCI» e nella Carta, di scrivere il file finito in consegne/, accodare in AZIONI-IN-ATTESA e salvare la lezione in memoria-squadra: contraddice la riga nuova «non hai Write né Edit», e con Bash lo farà comunque.",
+   "comando": "python3 -c \"import yaml,glob,re;print([f for f in glob.glob('.claude/agents/*.md') if not yaml.safe_load(re.match(r'^---\\n(.*?)\\n---\\n',open(f).read(),re.S).group(1)).get('name')])\"",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-734",
+   "verdetto": "regge",
+   "perche": "Lanciato come lo lancia l'hook (node cervello/sorvegliante.mjs --hook, stdin chiuso, stesso cwd) su un albero pulito e su un albero con una modifica vera a cervello/giro.sh, otto volte di fila: rc 0 sempre, JSON valido, 1,2 s. Dalla sesta vista la voce grave non si ristampa più e sale a «insistente» nella riga di riassunto in cima, col comando per risolverla. INSISTENZA è definita prima di RIASSUNTO_DA (nessun errore di caricamento). Il cancello dello Stop legge ancora vociInsistenti, non toccato.",
+   "comando": "for i in 1 2 3 4 5 6 7; do node cervello/sorvegliante.mjs --hook </dev/null; echo rc=$?; done",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-199",
+   "verdetto": "regge",
+   "perche": "Riga per riga: delle 1.302 righe non vuote tolte da STATO, 414 da SALA-OPERATIVA e 524 da RITMO, non ne manca nessuna nel rispettivo Storico/*-2026-12.md (conteggio a multiinsieme). RADIOGRAFIA-MACCHINA di prima è identica byte per byte a consegne/audit/2026-07-30-auto-radiografia.md (308.937 caratteri), quindi le 548 righe tolte ci sono tutte. Seconda rotazione provata in una copia isolata dopo aver fatto ricrescere i tre file sopra 100.000 byte: lo storico vecchio resta prefisso intatto, nessuna riga persa, un solo rimando nel file vivo, la terza passata non sposta niente. «Parziale» è onesto: AZIONI-IN-ATTESA resta sopra il tetto con card tutte aperte.",
+   "comando": "python3 confronto righe tolte vs Storico (vedi numeri_ricalcolati); PESO_REPO=<copia> PESO_MESE=2026-12 node cervello/peso-contesto.mjs --ruota (due volte)",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-561",
+   "verdetto": "regge",
+   "perche": "Seconda metà: la rotazione conosce le due forme (note in cima per STATO, diario in fondo per SALA e RITMO), non tocca «I numeri chiave», si ferma se integro() trova righe perse, ed è agganciata in giro.sh con l'uscita letta. MINORE: la guardia di avvio di peso-contesto.mjs confronta `file://${argv[1]}` con import.meta.url senza realpath; lanciata da un percorso con un collegamento simbolico la rotazione non parte, esce 0 senza una riga, e il giro (che guarda solo rc≠0) non se ne accorge. La guardia c'era già prima del lotto, ma --ruota la eredita.",
+   "comando": "ln -s $PWD /tmp/link && node /tmp/link/cervello/peso-contesto.mjs --ruota; echo rc=$?   # rc=0, zero righe",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-808",
+   "verdetto": "regge",
+   "perche": "La Sala è ruotata con la richiesta di revisione aperta trattenuta; RADIOGRAFIA-MACCHINA tiene sintesi e liste e rimanda alla copia intera, verificata identica al file di prima. campo-visivo-memoria --zero esce 0.",
+   "comando": "node cervello/campo-visivo-memoria.mjs --zero",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-747",
+   "verdetto": "regge",
+   "perche": "Parziale onesto: tetti col margine, nessuno sale; --scoperti esiste ma non è agganciato (dichiarato). MINORE: un tetto tolto dal file (o un file rinominato) rinasce al peso di oggi + 25% con --aggiorna: il «non sale mai» vale solo finché la chiave c'è.",
+   "comando": "node cervello/peso-contesto.mjs --scoperti",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-736",
+   "verdetto": "regge",
+   "perche": "Si rimettono in coda solo gli id non tornati; un lavoro tornato vuoto resta segnato. L'errore di rete rimette tutto in coda come prima. getLavoriByIds taglia a 50: le eccedenze tornano in coda e convergono al giro dopo.",
+   "comando": "node --test cervello/test/precarico-che-non-torna.test.mjs",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-622",
+   "verdetto": "regge",
+   "perche": "Non-codice dichiarato. La rotazione trattiene il blocco con la RIVEDI del 29/7 senza risposta: il contatore resta 1 richiesta / 0 risposte.",
+   "comando": "node cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-735",
+   "verdetto": "regge",
+   "perche": "Non-codice: il pallino viveva nella chat del Worker, tolta con 4a5a09a58.",
+   "comando": "git show --stat 4a5a09a58",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-727",
+   "verdetto": "regge",
+   "perche": "eChiuso del Pannello passa da statoDi come eChiusa nel cervello; le due statoDi sono scritte uguali (trim, poi STATO_ASSENTE).",
+   "comando": "node cervello/test/parola-senza-padrone.test.mjs",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-733",
+   "verdetto": "regge",
+   "perche": "numeroDiId stretta su cifre ASCII e interi esatti; formaId usa lo stesso prefisso che legge coniaId, quindi la dimostrazione «il ciclo non può girare» tiene anche con lo zero davanti.",
+   "comando": "node cervello/test/numero-di-un-id.test.mjs",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-722",
+   "verdetto": "regge",
+   "perche": "Il ciclo tolto non poteva girare tranne oltre 2^53, dove girava per sempre; ora c'è un rifiuto esplicito.",
+   "comando": "node cervello/test/numero-di-un-id.test.mjs",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-729",
+   "verdetto": "regge",
+   "perche": "Parziale onesto: il referto dice le skill sul disco e quelle fuori dal repo; il verdetto resta su git.",
+   "comando": "node cervello/test/skill-fuori-dal-repo-dichiarate.test.mjs",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-732",
+   "verdetto": "regge",
+   "perche": "Dichiarato aperto, nessuna chiusura chiesta: niente da collaudare.",
+   "comando": "-",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-289",
+   "verdetto": "regge",
+   "perche": "Parziale onesto: il debito dei kit ha proprietario e scadenza (2027-01-29 18:00), oltre la quale stampo-check esce 1.",
+   "comando": "node cervello/test/debito-stampo-con-scadenza.test.mjs",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-351",
+   "verdetto": "regge",
+   "perche": "Ogni gruppo del debito vuole riga, proprietario vero e data futura; nessuna data è oggi, non nasce rosso.",
+   "comando": "node cervello/test/debito-stampo-con-scadenza.test.mjs",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-290",
+   "verdetto": "regge",
+   "perche": "Ricontato: 201 senior nella mappa, tutti con un file e nessun file fuori mappa; 47 output-facing, 47 su 47 portano al TASTE-FILE.",
+   "comando": "node cervello/test/gusto-di-nicola-nei-dati.test.mjs",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-200",
+   "verdetto": "regge",
+   "perche": "CLAUDE.md 17.921 byte su 18.000, nessun import; la bilancia segue gli @percorso fuori dai blocchi di codice.",
+   "comando": "node cervello/test/manuale-pesato-come-lo-carica-il-motore.test.mjs",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-1024",
+   "verdetto": "regge",
+   "perche": "Con radice finta nessuna pubblicazione nella memoria vera.",
+   "comando": "node cervello/test/radice-finta-non-parla-alla-cabina.test.mjs",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-181",
+   "verdetto": "regge",
+   "perche": "Le porte che scrivono un esito (esito, da-loop, classifica, la chiusura dei traguardi) passano dallo stesso controllo; chiusura-loop usa calibrazione.mjs e legge soltanto il registro. valida sul registro vero è verde.",
+   "comando": "node cervello/test/mancata-senza-causa-da-ogni-porta.test.mjs",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-161",
+   "verdetto": "regge",
+   "perche": "Parziale onesto: i 12 traguardi sono nel registro e si chiudono dai fatti; northstar.consegnati fermo al 7/7 è dichiarato. Il debito di misura era già rosso alla base (rc 1 sia qui sia su 0f56c8d09).",
+   "comando": "node cervello/test/piano-contro-reale.test.mjs",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-746",
+   "verdetto": "regge",
+   "perche": "Il tetto scende e non risale; l'aggancio --tetto-misura --aggiorna è nel giro e oggi esce 0 («resta 100%»). MINORE, vedi nati: il tetto scende sul conto di UN giorno solo.",
+   "comando": "node cervello/costo-ai.mjs --tetto-misura --aggiorna",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-160",
+   "verdetto": "regge",
+   "perche": "OKR-Squadra: 204 righe prima e 204 dopo, nessun reparto sparito, nessuna metrica cambiata, il target vecchio citato in «prima era» (tranne dove era «—»).",
+   "comando": "node cervello/test/okr-attivi-e-dormienti.test.mjs",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-329",
+   "verdetto": "regge",
+   "perche": "Il freno ferma il comando del 27/7 e le forme del percorso finto. MINORE: «$ cd /root/ad-mycity» seguito da «$ git pull» nello stesso blocco non viene fermato (le righe col prompt, che la nota dice di guardare), e «/home/TUO_UTENTE/…» viene fermato anche se il MAIUSCOLO è proprio il segnaposto che la regola ammette. Nessun documento vero oggi usa la forma col prompt.",
+   "comando": "node -e \"import('./cervello/si-capisce.mjs').then(m=>console.log(m.comandiCheIngannano('```\\n$ cd /root/ad-mycity\\n$ git pull\\n```')))\"   # []",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-742",
+   "verdetto": "regge",
+   "perche": "In una copia nuova (questo worktree: il registro sta in .git/worktrees/<nome>, non c'è) il controllo è ⚪ e non scrive numeri. MINORE: lo specchio impara una forzatura solo se la copia che l'ha fatta lancia la visita della salute e pubblica la memoria; il bypass di 57a2855fc sta in /home/user/ad-mycity/.git/registro-cancelli.log di una sessione cloud e, se quella sessione non fa la visita, le altre copie diranno verde con «contati da lo specchio in memoria».",
+   "comando": "cat .git/registro-cancelli.log; node cervello/test/forzature-nel-referto.test.mjs",
+   "gravita_se_boccia": "minore"
+  },
+  {
+   "id": "AR-588",
+   "verdetto": "regge",
+   "perche": "Il guardiano è rosso sul sensore cieco senza card, il titolo della card ora dice che il controllo è fermo dal 16/11. Ma la card l'ha scritta il lotto col numero #339, già usato su origin/main da un'altra card: vedi nati (doppione al merge).",
+   "comando": "git merge-tree --write-tree origin/main 362fbfa29; grep -n '#339 ' sulla coda unita",
+   "gravita_se_boccia": "minore"
+  }
+ ],
+ "cancello": {
+  "rossi_nuovi": [
+   "spazzata dei fratelli (exit 1): 2 fratelli nuovi di fonte-troncata-letta-per-intera in cervello/consenso-azione.mjs:588 e cervello/verifica-avversariale.mjs:134 — di QUESTO lotto. Il «TETTO GONFIATO 14→13» di git-letto-senza-tetto c'era già su 8bb464b13 (primo giro).",
+   "test del cervello: 13 rossi contro i 2 della base 0f56c8d09. Rilanciati uno per uno, in fila, sia su 362fbfa29 sia su 8bb464b13: nuovi di QUESTO lotto sono misura-che-non-sporca (consenso-azione.mjs scrittore crudo, 50>49), ora-scritta-a-mano-nel-cervello (stampo-metro.mjs:542), un-punto-cieco-che-si-scopre-di-rimbalzo (tetto memoria_fuori_campo a 0), e l-elenco-dei-permessi-che-invecchia peggiora da 1 a 2 script scoperti (consenso-azione.mjs). Gli altri 8 (due-porte-due-altezze su AR-128, errore-ingoiato, esenzione-con-un-motivo-vero, freni-senza-fonte, glossario-kpi AR-962, guardiani-in-bacheca, perimetro-applicato, e l-elenco già a 1) sono rossi identici su 8bb464b13: vengono dal primo giro, non da questo.",
+   "prove non vacue: AR-737 (mutante del lotto 44 su prove-difetti.mjs) e AR-059 restano verdi col fix rotto, identici su 8bb464b13: non di questo lotto. Tutti i mutanti dei difetti di questo giro sono rossi.",
+   "prove oneste ⚪ (exit 2): «impossibile ricostruire cervello/MANUALE-AD.md alla data di nascita» — limite della storia di questa copia, non un difetto del lotto.",
+   "Restano i rossi della base: le porte gemelle di ogni atto, la radiografia del perimetro toccato, verdetti senza lettore. Typecheck del Pannello non eseguito (--veloce)."
+  ]
+ },
+ "affermazioni_false": [
+  "AR-411 nota_fix e prova: «due card con lo stesso numero non prendono mai lo stesso id» — vero solo se stanno nella coda nello stesso momento; con una nell'archivio prendono lo stesso C<numero> e il guardiano dice «✅ identità stabili».",
+  "AR-1439 comando colore-messaggi: «✅ nessun mansionario chiama giallo un messaggio a un cliente o a un negozio vero» — live-ops.md:75 chiama gialla la chiamata al negozio Pane Quotidiano.",
+  "AR-174: «senza [le due forme aggiunte] il freno sarebbe nato rosso su una refutazione vera» — è nato rosso lo stesso sulla forma «Tentata la demolizione», 45 auto-analisi su 113 della storia.",
+  "AR-411 commento in identita-card.mjs: il numero «lo assegna prossima-card.mjs guardando coda E archivio, non si riusa» — il lotto stesso ha riusato il #339 di origin/main."
+ ],
+ "nati": [
+  {
+   "titolo": "Due card diverse con lo stesso numero prendono la stessa identità se una delle due è già in archivio, e ereditano firma e decisione",
+   "gravita": "grave",
+   "dove": "pannello/src/lib/identita-card.mjs (idCard, cartelliniDoppi) · cervello/consenso-azione.mjs (cliIdentita: la foto tiene solo le card in coda)",
+   "causa_radice": "L'id C<n> dipende solo dal numero, e l'unicità del numero è garantita solo dentro un ramo aggiornato: due sessioni parallele scelgono lo stesso numero (successo l'11/12 con #339). La firma `azione:<id>:firma` non si revoca all'archiviazione.",
+   "fix_proposto": "Legare l'identità alla nascita della card, non solo al numero: id = C<n>-<impronta della data «accodata»> (che la macchina non ritocca), oppure contare i doppi su coda+archivio e tenere nella foto ogni numero mai visto con la sua data di nascita, rosso se ritorna con un'altra. Prova: card #340 archiviata + nuova #340 diversa → id diversi e guardiano rosso."
+  },
+  {
+   "titolo": "Al merge la coda ha due card #339 diverse: il lotto ha preso un numero già speso su main",
+   "gravita": "medio",
+   "dove": "MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md (#339 «Controlla se il sito dei negozi risponde» del lotto contro #339 «Premi «Migrazioni a mano»» di origin/main)",
+   "causa_radice": "sensori-spenti-check --accoda ha chiesto il numero a prossimoNumero sul ramo del lotto, che non vedeva la #339 nata su main alle 03:19. Unito, il guardiano dell'identità esce 1 a ogni giro («il numero #339 compare su più card»), «ok 339» non apre niente, e il rimedio stampato («riporta il titolo o --accetta») non è quello giusto per un doppione.",
+   "fix_proposto": "Al merge rinumerare la card del lotto col numero che dà node cervello/prossima-card.mjs sull'albero unito (oggi 340); nel messaggio del guardiano, per un numero doppio, dire «rinumera la card più recente con prossima-card.mjs»."
+  },
+  {
+   "titolo": "Il freno del timbro cieco riconosce una sfida solo nelle parole dell'ultima auto-analisi",
+   "gravita": "grave",
+   "dove": "cervello/verifica-avversariale.mjs:37 (SFIDA) · giudicaAutoAnalisi",
+   "causa_radice": "Il lessico è stato tarato sulla refutazione del 16/11; non è stato montato sulla storia vera, dove la forma più usata è «Tentata la demolizione di …». E le negazioni («nessuna contraddizione», «nessun numero senza fonte», «non vedo un punto debole») contengono le stesse parole della sfida.",
+   "fix_proposto": "Provare il freno su tutte le auto-analisi della storia (git log del file) e pretendere zero falsi rossi sulle demolizioni vere; riconoscere la sfida dalla struttura (un'affermazione citata + un controllo + un esito «regge/cade»), e scartare le negazioni prima di cercare le parole."
+  },
+  {
+   "titolo": "Il controllo dei colori salta ogni riga che contiene un 🔴, anche quando il 🔴 è di un'altra azione",
+   "gravita": "medio",
+   "dove": "cervello/colore-messaggi.mjs:24 (!riga.includes('🔴'))",
+   "causa_radice": "L'esenzione pensata per «è rosso come in CLAUDE.md» vale per tutta la riga; nei mansionari una riga spesso mette in fila due azioni con due colori («chiamata (🟡…) poi rimborso (🔴…)»).",
+   "fix_proposto": "Giudicare il colore più vicino al verbo di contatto (o il punto d'elenco intero diviso per azioni), e aggiungere live-ops:75 come caso di prova; riscrivere live-ops:75 in 🔴."
+  },
+  {
+   "titolo": "Il tetto della quota di run stimati scende sul conto di un giorno solo",
+   "gravita": "minore",
+   "dove": "cervello/costo-ai.mjs (cliTettoMisura: quotaStimata(stato.oggi.voci)) · giro.sh (--tetto-misura --aggiorna a ogni giro)",
+   "causa_radice": "Il cricchetto prende il minimo di una serie giornaliera rumorosa senza un minimo di run: un giorno con un solo run misurato porta il tetto a 0 per sempre, e da lì ogni giorno con una stima fa rosso metabolismo (l'allarme che suona sempre).",
+   "fix_proposto": "Abbassare il tetto sulla quota di una finestra (7 giorni) e solo con almeno N run con un numero."
+  },
+  {
+   "titolo": "La rotazione della memoria resta muta se il giro la lancia da un percorso con un collegamento simbolico",
+   "gravita": "minore",
+   "dove": "cervello/peso-contesto.mjs (ultima riga: import.meta.url === `file://${process.argv[1]}`)",
+   "causa_radice": "Confronto di stringhe senza realpath, la stessa trappola già curata in prossima-card.mjs e consenso-azione.mjs.",
+   "fix_proposto": "Usare realpathSync su argv[1] come in consenso-azione.mjs; prova: lancio via collegamento simbolico deve stampare la riga della rotazione."
+  },
+  {
+   "titolo": "Il mansionario di qa dice ancora di scrivere file e lezioni, ma qa non ha più Write né Edit",
+   "gravita": "minore",
+   "dove": ".claude/agents/qa.md:123-141 e Carta (righe 151-167)",
+   "causa_radice": "Il blocco comune «Come AGISCI» e la Definition of Done sono rimasti uguali agli altri 200.",
+   "fix_proposto": "Nel mansionario di qa sostituire il blocco con la versione «consegni come risposta, l'esito lo scrive chiusura-loop.mjs»."
+  },
+  {
+   "titolo": "Il guardiano dell'identità delle card scrive nel vault anche in sola lettura",
+   "gravita": "medio",
+   "dove": "cervello/consenso-azione.mjs (cliIdentita: fs.writeFileSync su auto-coscienza/identita-card.json e in --accetta)",
+   "causa_radice": "Il file era di sola lettura; il pezzo nuovo scrive con la penna cruda invece che con scriviJsonAtomico, quindi salta il freno MYCITY_MEMORIA_SOLA_LETTURA. Lo misura già cervello/test/misura-che-non-sporca.test.mjs caso ⑲: 50 scrittori crudi contro il tetto di 49.",
+   "fix_proposto": "Scrivere la foto con scriviJsonAtomico (e dire «sola lettura: non riscrivo la foto»); il caso ⑲ torna verde senza toccare il tetto."
+  },
+  {
+   "titolo": "Il giro lancia un programma nuovo che l'elenco dei permessi in mano a Nicola non copre",
+   "gravita": "medio",
+   "dove": "cervello/giro.sh (node \"$SCRIPT_DIR/consenso-azione.mjs\" identita) · consegna dei permessi e card #42",
+   "causa_radice": "Aggancio nuovo nel giro senza rigenerare l'elenco con permessi-elenco.mjs: cervello/test/l-elenco-dei-permessi-che-invecchia.test.mjs passa da «indietro di 1 script» a «indietro di 2» (consenso-azione.mjs). Applicata così, la consegna spegnerebbe il guardiano nuovo.",
+   "fix_proposto": "Rigenerare i due blocchi con node cervello/permessi-elenco.mjs nello stesso commit dell'aggancio."
+  },
+  {
+   "titolo": "Il controllo della data di rientro dello stampo legge l'ora a mano",
+   "gravita": "minore",
+   "dove": "cervello/stampo-metro.mjs:542 (Date.parse(data.replace(\" \", \"T\")))",
+   "causa_radice": "Una data senza fuso letta col fuso della macchina: la regola di casa la vieta e cervello/test/ora-scritta-a-mano-nel-cervello.test.mjs diventa rosso (con TZ=UTC e con TZ=Europe/Rome).",
+   "fix_proposto": "Validare con la regex e msDaTimbro di cervello/ora-piacenza.mjs."
+  },
+  {
+   "titolo": "Una prova del campo visivo usa il tetto vero del registro, e il lotto l'ha portato a 0",
+   "gravita": "minore",
+   "dove": "cervello/test/un-punto-cieco-che-si-scopre-di-rimbalzo.test.mjs:161 · cervello/tetti-lotto.json (memoria_fuori_campo)",
+   "causa_radice": "La memoria finta della prova non porta il suo tetto: abbassato il tetto vero (AR-808), «il metro del cancello dovrebbe assolvere» diventa rosso.",
+   "fix_proposto": "Dare alla memoria finta il suo tetto (o leggere il tetto dalla sabbiera), non quello del repo."
+  },
+  {
+   "titolo": "Due fratelli nuovi della malattia «fonte troncata» non dichiarati",
+   "gravita": "minore",
+   "dove": "cervello/consenso-azione.mjs:588 · cervello/verifica-avversariale.mjs:134",
+   "causa_radice": "La guardia «sono il programma lanciato?» scrive catch { return false }: innocua, ma la spazzata dei fratelli la conta e diventa rossa.",
+   "fix_proposto": "Dichiararle esenti in cervello/malattie.json col perché (false = «non sono lanciato», non una fonte letta a metà)."
+  }
+ ],
+ "numeri_ricalcolati": [
+  "AR-411 ponte: card nella coda di oggi 105 lato esecutore, 101 lato Pannello; id calcolati col codice di 8bb464b13 uguali al nuovo su 105/105 e 101/101; card numerate 88 (come la foto); max numero 339 (= NUMERO_PONTE). Storia coda+archivio: 315 numeri, 0 doppi; il doppione nasce solo al merge con origin/main.",
+  "AR-199/AR-808 byte prima→dopo: STATO 201.941→59.982, SALA 182.272→59.050, RITMO 150.631→59.461, RADIOGRAFIA 315.492→12.687 (309.275 caratteri, 109.275 oltre i 200.000): tutti come dichiarato.",
+  "AR-199 righe non vuote tolte e ritrovate: STATO 1.302/1.302, SALA 414/414, RITMO 524/524, RADIOGRAFIA 548/548 nella copia in consegne/audit.",
+  "AR-584/AR-290: 201 agenti, 201 frontmatter leggibili, mappa 200 «scrive» + 1 «legge», 47 output-facing con 47 agganci al TASTE-FILE.",
+  "AR-160: righe tabella OKR 204 prima, 204 dopo; 198 occorrenze di «nessuno finché» (dichiarati 197 dormienti).",
+  "AR-174: 113 auto-analisi distinte nella storia → 14 «vera», 54 «vuota», 45 «timbro-cieco», di cui 45 con una demolizione vera nel testo."
+ ],
+ "non_guardato": "Typecheck e rendering del Pannello (fiducia-contrappeso.ts, MacchinaHomeCard.tsx, page.tsx): --veloce lo salta e non ho avviato next. Le firme vere in Supabase (nessuna chiave in questa sessione): il ponte l'ho verificato ricalcolando gli id col codice vecchio, non leggendo le firme registrate. La risoluzione reale del conflitto su AZIONI-IN-ATTESA.md e LAVORO-APERTO.md al merge (simulata con git merge-tree). La riprova del comportamento dei senior (AR-1439, AR-290): costa un senior vero. Il giro intero su VPS/n8n: i tre agganci li ho eseguiti a mano come li scrive giro.sh, non dentro un giro vero. I 133 mutanti uno per uno: mi fido della passata --difetti del cancello più le mie mutazioni. Le voci del primo giro non rifatte (AR-128, AR-190, AR-192… tranne AR-742 e AR-588)."
+}

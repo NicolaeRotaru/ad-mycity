@@ -79,7 +79,9 @@ test("AR-058 · il budget interno è DERIVATO da quello esterno, non scelto a ca
 
 test("AR-059 · l'aggiornamento del server ripropaga le unit e ricarica systemd", () => {
   const agg = leggi("cervello/vps/aggiorna-cervello.sh");
-  assert.match(agg, /daemon-reload/, "senza questo un timer nuovo resta inerte sul server");
+  // 11/12/2026: la riga che ESEGUE, non la parola. La parola compare anche nel commento in cima alla
+  // funzione, quindi togliere il comando lasciava la prova verde (la mutazione di AR-059 non mordeva).
+  assert.match(agg, /^\s*systemctl daemon-reload\s*$/m, "senza questo un timer nuovo resta inerte sul server");
 });
 
 // ── AR-060 · lo stato del battito è dichiarato una volta sola ────────────────────────────────────

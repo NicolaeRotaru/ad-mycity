@@ -1,0 +1,1342 @@
+{
+ "_cosa_e": "La mappa leggibile a macchina dei senior: archetipo, se il suo lavoro esce verso clienti/negozi/pubblico (output_facing) e cosa può fare con gli strumenti (accesso). Nata l'11/12/2026 dai difetti AR-290 e AR-584: una regola che vale «solo per alcuni senior» non resta in prosa, nasce qui insieme al guardiano che la verifica.",
+ "_chi_la_legge": {
+  "output_facing": "cervello/stampo-check.mjs → difetto `taste_hook_assente` se un output-facing non aggancia MyCity-Vault/07-Agenti/TASTE-FILE-NICOLA.md; `senior_senza_archetipo` se un senior nuovo non è in questo file.",
+  "accesso": "cervello/agent-registry-check.mjs → drift `strumenti_fuori_contratto` se un senior non dichiara `tools:` (eredita tutto) o se un senior `legge` ha Write/Edit."
+ },
+ "_come_si_aggiorna": "A mano, con il perché, nello stesso lavoro che aggiunge o cambia un senior. Nessun comando lo riscrive da solo: un guardiano che firma da sé la carta che controlla non è un guardiano (cervello/scorciatoie-note.md, voce 3).",
+ "_regola_output_facing": "true se il senior produce testi, immagini, video, pagine o messaggi che escono col nome MyCity o del negozio verso clienti, negozi o pubblico, e che Nicola giudica col gusto (TASTE-FILE-NICOLA, «Chi lo usa»: content, designer, copywriter, crm, pr, vendite, marketing; in più siti/video/pannello, categorie che hanno verdetti nel log). false dove il metro è la correttezza (numeri, legge, sicurezza, codice di base, assistenza).",
+ "_regola_accesso": "`scrive` = doer mode: consegna file in consegne/ o creativi/ e scrive il suo quaderno. `legge` = per contratto legge e basta: niente Write/Edit/NotebookEdit/MultiEdit nel frontmatter. Bash resta dove il contratto lo chiede (qa lancia le prove: ondata-sito.js, skill collaudo e cantiere, «la lente B legge il delta e lancia le prove senza scrivere»). Bash può comunque scrivere un file: è il limite dichiarato di questa regola, si chiude solo coi permessi di sessione.",
+ "_fonte_archetipo": "`mansionario` = l'archetipo che il mansionario dichiara («i riflessi del tuo archetipo X»). `assegnato` = il mansionario non lo dice: scelto l'11/12/2026 dalla description, con la colonna della matrice più vicina al mestiere.",
+ "_colonne": "colonna_matrice = la colonna della matrice archetipo→vettori di MyCity-Vault/07-Agenti/STAMPO-SENIOR-PRO.md (AD · Soldi · Analitici · Tech · Fondamenta). Gli archetipi più fini scritti nei mansionari (CLIENTE, CONTROLLO, GATE…) si appoggiano a una colonna; vettori_primari = i ● di quella colonna.",
+ "archetipi": {
+  "AMMINISTRAZIONE": {
+   "colonna_matrice": "Fondamenta",
+   "vettori_primari": [
+    "metacognizione",
+    "learning_agility",
+    "documentazione",
+    "attenzione_contesto",
+    "compliance_audit"
+   ]
+  },
+  "ANALITICI": {
+   "colonna_matrice": "Analitici",
+   "vettori_primari": [
+    "metacognizione",
+    "learning_agility",
+    "documentazione",
+    "attenzione_contesto",
+    "coerenza_cross_funzionale",
+    "compliance_audit"
+   ]
+  },
+  "CLIENTE": {
+   "colonna_matrice": "Fondamenta",
+   "vettori_primari": [
+    "metacognizione",
+    "learning_agility",
+    "documentazione",
+    "attenzione_contesto",
+    "compliance_audit"
+   ]
+  },
+  "CONTROLLO": {
+   "colonna_matrice": "Fondamenta",
+   "vettori_primari": [
+    "metacognizione",
+    "learning_agility",
+    "documentazione",
+    "attenzione_contesto",
+    "compliance_audit"
+   ]
+  },
+  "DATI": {
+   "colonna_matrice": "Analitici",
+   "vettori_primari": [
+    "metacognizione",
+    "learning_agility",
+    "documentazione",
+    "attenzione_contesto",
+    "coerenza_cross_funzionale",
+    "compliance_audit"
+   ]
+  },
+  "FONDAMENTA": {
+   "colonna_matrice": "Fondamenta",
+   "vettori_primari": [
+    "metacognizione",
+    "learning_agility",
+    "documentazione",
+    "attenzione_contesto",
+    "compliance_audit"
+   ]
+  },
+  "GATE": {
+   "colonna_matrice": "Tech",
+   "vettori_primari": [
+    "metacognizione",
+    "learning_agility",
+    "documentazione",
+    "attenzione_contesto",
+    "gestione_programma"
+   ]
+  },
+  "IBRIDO": {
+   "colonna_matrice": "Soldi",
+   "vettori_primari": [
+    "metacognizione",
+    "learning_agility",
+    "documentazione",
+    "resilienza",
+    "attenzione_contesto",
+    "foresight",
+    "visione_cross_silo",
+    "stakeholder_prewiring",
+    "capitale_relazionale"
+   ]
+  },
+  "PRODOTTO": {
+   "colonna_matrice": "Tech",
+   "vettori_primari": [
+    "metacognizione",
+    "learning_agility",
+    "documentazione",
+    "attenzione_contesto",
+    "gestione_programma"
+   ]
+  },
+  "SOLDI": {
+   "colonna_matrice": "Soldi",
+   "vettori_primari": [
+    "metacognizione",
+    "learning_agility",
+    "documentazione",
+    "resilienza",
+    "attenzione_contesto",
+    "foresight",
+    "visione_cross_silo",
+    "stakeholder_prewiring",
+    "capitale_relazionale"
+   ]
+  },
+  "TECH": {
+   "colonna_matrice": "Tech",
+   "vettori_primari": [
+    "metacognizione",
+    "learning_agility",
+    "documentazione",
+    "attenzione_contesto",
+    "gestione_programma"
+   ]
+  }
+ },
+ "senior": {
+  "abbonamenti-incassi": {
+   "archetipo": "AMMINISTRAZIONE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "accessibility": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "account-negozi": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "account-security": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "account-servizi": {
+   "archetipo": "CLIENTE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "acquisti-di-gruppo": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "ads-performance": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "assegnato",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "ai-act": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "ai-copywriter": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "ai-designer": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "ai-video": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "allenatore-vendita": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "anagrafe-attivita": {
+   "archetipo": "DATI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "analisi-clienti": {
+   "archetipo": "DATI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "analista": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "analytics-engineering": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "attribuzione-marketing": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "authentication-prodotti": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "avvocato-civile": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "avvocato-del-diavolo": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "avvocato-ip": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "avvocato-lavoro": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "backend-dev": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "bandi-per-negozi": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "bi-lead": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "brand-fondatore": {
+   "archetipo": "IBRIDO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "brand-identity": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "brand-protection": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "broker-assicurativo": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "builder-automazioni": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "business-case-negozio": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "business-plan-bancabile": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "capacity-planning": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "capo-del-personale": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "category-manager": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "cfo": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "chief-of-staff": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "city-manager": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "claim-pubblicitari": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "commercialista": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "community-manager": {
+   "archetipo": "CLIENTE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "compliance-dsa": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "computer-vision": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "comunicazione-crisi": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "consulente-bancario": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "consulente-lavoro": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "contabilita": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "content-social": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "assegnato",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "controllo-gestione": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "conversational-design": {
+   "archetipo": "PRODOTTO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "copywriter-campagne": {
+   "archetipo": "PRODOTTO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "corporate-strategy": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "correttore-bozze": {
+   "archetipo": "GATE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "courier-acquisition": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "credito-impresa": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "crm-lifecycle": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "cro": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "custode-accessi": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "custode-memoria": {
+   "archetipo": "AMMINISTRAZIONE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "customer-success": {
+   "archetipo": "CLIENTE",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "data-engineer": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "dba-postgres": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "demand-forecasting": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "designer": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "developer-platform": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "devops-sre": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "direttore-creativo": {
+   "archetipo": "GATE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "diritti-e-liberatorie": {
+   "archetipo": "GATE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "dispatch": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "dispute": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "dpo": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "elenchi-online": {
+   "archetipo": "DATI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "enterprise-risk": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "espansione-citta": {
+   "archetipo": "GATE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "esperto-mestieri": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "etichettatura-alimentare": {
+   "archetipo": "GATE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "eventi-attivazioni": {
+   "archetipo": "IBRIDO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "fidelity-negozi": {
+   "archetipo": "PRODOTTO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "finanza": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "finanza-agevolata": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "finops-costi-tech": {
+   "archetipo": "IBRIDO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "fiscalista-iva-ecommerce": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "fondo-garanzia-pmi": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "food-safety": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "formazione-negozianti": {
+   "archetipo": "CLIENTE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "fotografo-sul-posto": {
+   "archetipo": "CLIENTE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "fp-and-a": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "fraud-risk": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "frontend-dev": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "fundraising-equity": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "geomarketing": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "gestione-obiezioni": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "grant-writer": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "growth-monetizzazione": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "guide-e-aiuto": {
+   "archetipo": "PRODOTTO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "illustratore": {
+   "archetipo": "IBRIDO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "inclusione-digitale": {
+   "archetipo": "CLIENTE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "influencer-partnership": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "infosec-soc": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "innovation-lab": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "intelligence": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "internal-audit": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "investor-relations": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "kyc-aml": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "legale-contrattualista": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "legale-privacy": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "live-ops": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "localization": {
+   "archetipo": "PRODOTTO",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "loyalty-membership": {
+   "archetipo": "PRODOTTO",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "marketing": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "marketplace-payments": {
+   "archetipo": "PRODOTTO",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "marketplace-policy": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "media-locali": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "mediatore-creditizio": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "medico-competente": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "menu-engineering": {
+   "archetipo": "IBRIDO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "ml-engineer": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "mobile-app": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "montatore-video": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "motion-designer": {
+   "archetipo": "PRODOTTO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "mystery-shopper": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "naming-marchi": {
+   "archetipo": "IBRIDO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "negoziatore": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "new-verticals": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "notaio": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "office-manager": {
+   "archetipo": "AMMINISTRAZIONE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "onboarding-negozi": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "operations": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "operatore-automazioni": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "partner-management": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "passaparola-negozianti": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "pentester": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "people-talent": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "permessi-comunali": {
+   "archetipo": "AMMINISTRAZIONE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "personalization": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "platform-infra": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "pr-stampa": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "prenotazioni": {
+   "archetipo": "PRODOTTO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "prestampa-tipografia": {
+   "archetipo": "GATE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "pricing-scientist": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "private-label": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "processi-lean": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "procurement": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "prodotto-servizi": {
+   "archetipo": "PRODOTTO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "product-manager": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "produttori-agricoli": {
+   "archetipo": "GATE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "prompt-engineer": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "prova-sociale": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "psicologo-negoziante": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "public-policy": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "punti-ritiro": {
+   "archetipo": "CLIENTE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "q-commerce-ops": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "qa": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "legge"
+  },
+  "qa-designer": {
+   "archetipo": "GATE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "qualita-schede": {
+   "archetipo": "DATI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "rating-centrale-rischi": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "recensioni-google": {
+   "archetipo": "CLIENTE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "regista-virale": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "registro-imprese": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "relazioni-istituzionali": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "release-manager": {
+   "archetipo": "GATE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "retail-media": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "rete-vendita-esterna": {
+   "archetipo": "CLIENTE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "reverse-logistics": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "revisore-conti": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "revops": {
+   "archetipo": "IBRIDO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "ricerca-utenti": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "rider-fleet": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "rspp": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "sales-ops": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "scadenzario": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "sdet": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "search-reco-scientist": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "search-relevance": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "security": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "segreteria-ea": {
+   "archetipo": "AMMINISTRAZIONE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "seller-financing": {
+   "archetipo": "PRODOTTO",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "seller-standards": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "seo": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "sicurezza-prodotti": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "siti-clienti": {
+   "archetipo": "PRODOTTO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "social-analytics": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "sponsorizzazioni-locali": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "statistico": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "storyteller-botteghe": {
+   "archetipo": "CLIENTE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "supporto": {
+   "archetipo": "CLIENTE",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "supporto-negozi": {
+   "archetipo": "CLIENTE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "sustainability-esg": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "tech": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "tecnico-video-ai": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "terzo-settore": {
+   "archetipo": "IBRIDO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "traffic-manager": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "trust-safety": {
+   "archetipo": "CONTROLLO",
+   "fonte_archetipo": "assegnato",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "turismo-territorio": {
+   "archetipo": "ANALITICI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "tutela-consumatori": {
+   "archetipo": "CLIENTE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "universita-stage": {
+   "archetipo": "FONDAMENTA",
+   "fonte_archetipo": "mansionario",
+   "output_facing": false,
+   "accesso": "scrive"
+  },
+  "ux-designer": {
+   "archetipo": "TECH",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "vendite": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "vendite-aziende": {
+   "archetipo": "SOLDI",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "visual-merchandiser": {
+   "archetipo": "CLIENTE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  },
+  "whatsapp-business": {
+   "archetipo": "CLIENTE",
+   "fonte_archetipo": "mansionario",
+   "output_facing": true,
+   "accesso": "scrive"
+  }
+ }
+}
