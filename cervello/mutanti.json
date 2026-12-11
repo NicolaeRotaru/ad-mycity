@@ -14738,6 +14738,26 @@
   "sostituisci": "    var fx = X < 0 ? -1 : X > cw ? 1 : 0, fy = Yc < 0 ? -1 : Yc > chv ? 1 : 0;",
   "test": "cervello/test/c2-schermo-bordo.test.mjs",
   "perche_conta": "Verificato l'11/12/2026 alle 11:27: col difetto messo apposta la prova è rossa, col codice vero è verde."
+ },
+ {
+  "lotto": "2026-12-11 l'Ufficio e l'ora",
+  "difetto": "Ufficio-cielo-del-server",
+  "nome": "il cielo torna a calcolarsi durante il disegno, anche sul server: con l'ora del browser su un'altra luce lo sfondo resta quello del server",
+  "file": "pannello/src/components/ufficio/Ufficio.tsx",
+  "cerca": "  const cielo = cieloScelto ?? cieloVero ?? \"notte\";",
+  "sostituisci": "  const cielo = cieloScelto ?? (luce(oraPiacenza()) as \"giorno\" | \"tramonto\" | \"notte\");",
+  "test": "cervello/test/c2-schermo-sera.test.mjs",
+  "perche_conta": "Verificato l'11/12/2026 verso le 17:30: col difetto messo apposta la prova è rossa (a mezzogiorno nel browser lo sfondo restava quello del tramonto del server), col codice vero è verde."
+ },
+ {
+  "lotto": "2026-12-11 l'Ufficio e l'ora",
+  "difetto": "Ufficio-velo-del-meteo",
+  "nome": "il velo del brutto tempo smette di lasciar passare i tocchi: toccare un fumetto con la nebbia non apre più la scheda",
+  "file": "pannello/src/components/ufficio/Meteo.tsx",
+  "cerca": "className=\"pointer-events-none absolute inset-0 h-full w-full rounded-[21px]\"",
+  "sostituisci": "className=\"absolute inset-0 h-full w-full rounded-[21px]\"",
+  "test": "cervello/test/c2-schermo-sera.test.mjs",
+  "perche_conta": "Verificato l'11/12/2026 verso le 17:35: col difetto messo apposta la prova è rossa, col codice vero è verde."
  }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",

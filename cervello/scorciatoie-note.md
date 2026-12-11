@@ -61,6 +61,13 @@
     compilato, la pagina nel browser, il colore calcolato), non la ricetta; e in `addBase` le classi delle utilità si
     scrivono come attributi `[class~="…"]`.*
 
+41. **La prova che guarda il tempo che fa.** *(Aggiunta dell'11/12, l'Ufficio e l'ora.)* Le prove dello schermo
+    lasciavano alla pagina il meteo vero di Piacenza. Con la nebbia l'Ufficio stende un velo, cioè una seconda tela
+    sopra la pianta, e `locator("canvas")` trovava due tele e si fermava: cinque prove rosse su ogni richiesta dalle
+    17:04, con le pagine giuste, e la colpa data all'ora. *Cura: quello che la pagina legge dal mondo (meteo, ora,
+    servizi esterni) lo decide la prova, e c'è una prova che gira apposta col mondo cattivo; l'elemento si cerca per
+    quello che è (`canvas[role="img"]`), mai come «il primo del suo tipo».*
+
 ## C. Il numero mente
 
 8. **Il numero dichiarato dalla parte comoda.** Il pezzo dichiara «sono cieco sul 40%»: ricontato,

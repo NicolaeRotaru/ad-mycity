@@ -6,7 +6,7 @@
 
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { saltaSeNonSiPuo, accendi, spegni, TELEFONO_UFFICIO, apriUfficio, compitoFinto, sovrapposti } from "./schermo-comune.mjs";
+import { saltaSeNonSiPuo, accendi, spegni, PIANTA, TELEFONO_UFFICIO, apriUfficio, compitoFinto, sovrapposti } from "./schermo-comune.mjs";
 
 saltaSeNonSiPuo([]);
 
@@ -31,7 +31,7 @@ test("UFFICIO · sul telefono i fumetti di vicini con un compito a testa non si 
     { casi: [["fraud-risk", "in_corso"], ["brand-protection", "errore"], ["account-security", "in_corso"]], voce: /Ha consegnato/ },
   ];
   const leggi = (pg) => pg.evaluate(() => {
-    const c = document.querySelector(".uf-stage canvas");
+    const c = document.querySelector('.uf-stage canvas[role="img"]');
     const P = c.__pianta || {};
     const cr = c.getBoundingClientRect();
     const t = document.querySelector("[data-tasto-filtro]")?.getBoundingClientRect();
@@ -51,7 +51,7 @@ test("UFFICIO · sul telefono i fumetti di vicini con un compito a testa non si 
         });
       });
       if (gr.voce) await p.getByRole("button", { name: gr.voce }).first().click();
-      await p.locator(".uf-stage canvas").scrollIntoViewIfNeeded();
+      await p.locator(PIANTA).scrollIntoViewIfNeeded();
       await p.waitForTimeout(1500);
       const dove = `${viewport.width}×${viewport.height}, ${gr.casi.map((c) => c[0]).join(" + ")}${gr.voce ? " con la voce scelta" : ""}`;
       const m = await leggi(p);
@@ -70,10 +70,10 @@ test("UFFICIO · sul telefono i fumetti di vicini con un compito a testa non si 
       // Il tocco al centro di ogni fumetto apre la scheda di chi lo porta. La pianta si rilegge a ogni tocco: la persona
       // scelta cambia i posti liberi.
       for (const [chi] of gr.casi) {
-        await p.locator(".uf-stage canvas").scrollIntoViewIfNeeded();
+        await p.locator(PIANTA).scrollIntoViewIfNeeded();
         await p.waitForTimeout(400);
         const f = (await leggi(p)).fumetti.find((x) => x[4] === chi);
-        const box = await p.locator(".uf-stage canvas").boundingBox();
+        const box = await p.locator(PIANTA).boundingBox();
         await p.mouse.click(box.x + f[0] + f[2] / 2, box.y + f[1] + f[3] / 2);
         await p.waitForTimeout(600);
         assert.equal(await p.locator(`[aria-label="La scheda di ${chi}"]`).count(), 1, `${dove}: toccato il fumetto di ${chi} (${f.slice(0, 4).map(Math.round)}), ma la sua scheda non si è aperta`);
