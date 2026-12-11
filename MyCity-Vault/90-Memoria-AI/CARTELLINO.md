@@ -63,3 +63,5 @@ Il cartellino dice solo quello che i senior timbrano. Un senior che lavora senza
 - 2026-12-11 17:18 · @dpo · FATTO · parere su base giuridica e informativa per le 671 attività da OpenStreetMap, card #359 in attesa di firma
 - 2026-12-11 17:12 · @dpo · FACCIO · registro dei trattamenti di MyCity (t-fbf8f2)
 - 2026-12-11 17:19 · @dpo · FATTO · registro dei trattamenti consegnato: 10+2 trattamenti, 9 buchi, card #360-#364
+- 2026-12-11 17:11 · @dpo · FACCIO · Informativa privacy: chi riceve la fila delle attività (agenti) e da dove la prendiamo (OpenStreetMap)
+- 2026-12-11 17:19 · @dpo · FATTO · Sezione 10 della pagina privacy (fonte OpenStreetMap, agenti e fornitori che ricevono la fila) con prova, consegna e card #365
