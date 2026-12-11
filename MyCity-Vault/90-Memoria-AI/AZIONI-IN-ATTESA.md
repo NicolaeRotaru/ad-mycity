@@ -31,6 +31,20 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🟡 #340 — Collega Search Console così la macchina vede come ci trova Google · ⏳ accodata 2026-12-11 12:20 · @seo
+
+Oggi la macchina non sa se Google ha messo in archivio le nostre pagine. Pane Quotidiano è online dal 15/6, e nessuno ha mai letto un numero di Google su di lui. Il programma che legge Search Console adesso c'è, ed è già chiamato a ogni giro. Resta spento finché mancano due chiavi, che può creare solo Nicola: sono circa 20 minuti e non costano niente.
+- Passi 1-3: in Google Cloud crei un account di servizio, scarichi la sua chiave e accendi la «Search Console API». Poi in Search Console aggiungi la mail di quell'account come utente «Limitato».
+- Passo 4, solo se serve: se il sito non c'è in Search Console, crei la proprietà di tipo Dominio e la verifichi col record TXT.
+- Passi 5-6: metti le due chiavi nel file delle chiavi del server e lanci il comando di prova.
+
+Cosa cambia: a ogni giro la macchina legge da Google quante volte il sito compare nelle ricerche, quanti clic prende e se la pagina di Pane Quotidiano è in archivio. Il numero è «pagine faro indicizzate: N su 3»: la home, l'elenco dei negozi e la pagina di Pane Quotidiano.
+Se va bene: col primo numero vero la SEO decide la mossa sui dati. Per esempio, se la pagina di Pane Quotidiano risulta fuori archivio, prepara la richiesta a Google di leggerla.
+
+Dettagli: il programma è `cervello/sensore-search-console.mjs`, la prova `cervello/test/sensore-search-console.test.mjs` (5 su 5 verdi). Le chiavi vanno in `cervello/vps/.env`: `GSC_SERVICE_ACCOUNT_JSON` (il file JSON della chiave, o il suo percorso) e `GSC_SITE_URL` (consigliato `sc-domain:mycity-marketplace.com`). Prova finale: `node cervello/sensore-search-console.mjs`. I sei passi per esteso: `consegne/seo/2026-12-11-search-console-sensore.md`. Lavoro t-9f887a.
+
+---
+
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
 I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare adesso: un ordine fermo, un lavoro trovato, una promessa scaduta. Oggi è tutto costruito e spento. Si accende in due tempi.

@@ -108,6 +108,7 @@ export const SCRITTORI_STATO_SENSORI = [
   "sensore-cassa.mjs",
   "delta-gate.mjs",
   "sentinella-fonti.mjs",
+  "sensore-search-console.mjs",
 ];
 
 /** @returns {{ok: boolean, fuori: string[]}} chi scrive stato-sensore senza passare da qui. */

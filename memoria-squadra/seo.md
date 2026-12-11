@@ -7,6 +7,7 @@ reparto: seo
 > Cosa ho imparato. Leggi all'inizio, aggiungi un ESITO alla fine di ogni lavoro.
 
 ## Esiti
+- 2026-12-11 12:18 · 2026-12-11 12:22 · t-9f887a sensore Search Console costruito, spento in attesa delle chiavi GSC · V5 C4 A5 K5 I3 M4 E4 (media 4.29) · atteso a chiavi collegate: numero vero «pagine faro indicizzate: N su 3» a ogni giro → reale sensore pronto, 5 prove su 5 verdi, rossa rompendo il conto; senza chiavi stato non_configurato exit 0; mai provato contro Google vero · #seo #search-console
 - 2026-07-27 11:06 · playbook SEO locale 20/7 riverificato 27/7 11:xx · catalogo PQ identico (5 SKU), store_description ancora stale · atteso conferma se ancora valido prima di rifare → reale confermato invariato, azione A21 gia pronta in coda · #seo-locale #loop-a-vuoto-evitato
 - 2026-07-20 11:12 · playbook SEO locale 20/7 · 5 keyword refresh REST PQ · atteso vetrina+AZIONI-PRONTE aggiornati → reale playbook consegne/seo/2026-07-20-playbook-seo-locale.md · #seo-locale
 - 2026-06-24 · pacchetto SEO lancio · campo aperto su "botteghe del centro a domicilio": GDO (Conad/Easycoop/Cicalia) e Deliveroo presidiano spesa generica/ristoranti, NESSUNO l'intento botteghe → nicchia vincibile · Garetti reale = Bottega Storica Comune, P.za Duomo 44 dal 1938 · Piacenza unica provincia IT con 3 salumi DOP (Coppa/Salame/Pancetta) = cluster keyword ad alto valore · lezione: niente tool a pagamento, volumi reali si misurano gratis in Search Console post-lancio; Cluster D (pagine [categoria]+[zona]) = quick win a difficoltà quasi nulla · #seo #gbp #lancio #dop #garetti
