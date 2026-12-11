@@ -21,3 +21,15 @@
 2026-12-11 10:31 · R10 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
 2026-12-11 10:31 · onda 1 · prova-unione ⏳
 2026-12-11 10:58 · R03 · ramo fermo 20 min, turno chiuso alle 10:40 con un subagente del lotto B in corso · 10,41 $ · nessuna azione, riguardo al prossimo segnale
+2026-12-11 11:00 · R01 · in lavoro FINITA · guardia ✅ · referto ✅ 12 voci · unione (sotto) · nessuna
+2026-12-11 11:00 · R02 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:00 · R03 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:00 · R04 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:00 · R05 · in lavoro · guardia 🔴 · referto – · unione (sotto) · nessuna
+2026-12-11 11:00 · R06 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:00 · R07 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:00 · R08 · in lavoro · guardia 🔴 · referto ⏳ 10 voci · unione (sotto) · nessuna
+2026-12-11 11:00 · R09 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:00 · R10 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 11:00 · onda 1 · prova-unione ⏳
+2026-12-11 11:02 · R01 · finita · guardia ✅ · referto 12 di 12 ✅ · unione ⏳ · aperto K01; R05 e R08 guardia 🔴 su prove comuni, corretti con messaggio

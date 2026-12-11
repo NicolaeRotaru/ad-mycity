@@ -1,5 +1,5 @@
 # Prove comuni (o esistenti fuori da «I miei file») date a una sessione nell'onda 1. Una prova, un ramo.
-tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts · R08 · comune (file di R03 e R04) · avvisato R04 · 2026-12-11 10:25
+tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts · RITIRATA a R08 alle 11:02 (non importa file di R08: guardia rossa) · R08-010 serve_file_altrui
 tests/unit/riparazione-r18-recensioni-nascoste-nella-scheda.test.tsx · R01 · non comune (importa solo la pagina di R01)
 # Negate (prova di nessuno, guardia rossa): verso la cucitura con la diff nella voce
 tests/unit/il-rilascio-che-non-ha-provato-niente-non-esce-verde.test.ts · R01-010 · serve_file_altrui
