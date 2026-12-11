@@ -205,13 +205,19 @@ test("scegliendo un senior, la pianta non disegna fili verso i colleghi a cui pa
   const sede: Record<string, unknown> = { w: 60, h: 40, p: posti, r: [] };
   const o = { sel: "dpo", colleghi: ["security", "legale-privacy"], walkers: [], via: {}, posto: {}, extra: {} };
   disegnaVivo(g, sede, o, { k: 13, ox: 0, oy: 0 }, 1, 0);
-  const vicino = (x: number, y: number, [px, py]: [number, number]) => Math.abs(x - px) < 0.01 && Math.abs(y - py) < 1;
+  // Qualunque segno, in qualunque forma (curva, linea dritta, anello, filo che finisce sopra la testa), che tocchi il
+  // posto di un collega: il collaudo dell'11/12 ha visto passare il filo dritto e quello alto con una prova più stretta.
+  const vicino = (x: number, y: number, [px, py]: [number, number], r = 2.5) => Math.hypot(x - px, y - py) < r;
+  const tocca = (c: { k: string; a: number[] }, posto: [number, number]) => {
+    for (let i = 0; i + 1 < c.a.length; i++) if (typeof c.a[i] === "number" && typeof c.a[i + 1] === "number" && vicino(c.a[i], c.a[i + 1], posto)) return true;
+    return false;
+  };
   for (const nome of ["security", "legale-privacy"]) {
-    const verso = chiamate.filter(
-      (c) => (c.k === "quadraticCurveTo" && vicino(c.a[2], c.a[3], posti[nome])) || (c.k === "arc" && vicino(c.a[0], c.a[1], posti[nome])),
-    );
-    assert.equal(verso.length, 0, `la pianta disegna ancora un filo o un anello su ${nome}`);
+    const verso = chiamate.filter((c) => c.k !== "fillRect" && tocca(c, posti[nome]));
+    assert.equal(verso.length, 0, `la pianta disegna ancora qualcosa su ${nome}: ${verso.map((c) => c.k).join(", ")}`);
+    const cartellini = JSON.stringify(sede._cartellini ?? []);
+    assert.ok(!cartellini.includes(`"${nome}"`), `la pianta mette ancora il cartellino a ${nome}`);
   }
   // La persona scelta resta segnata: l'anello attorno al dpo c'è ancora.
-  assert.ok(chiamate.some((c) => c.k === "arc" && vicino(c.a[0], c.a[1], posti.dpo)), "manca l'anello attorno al senior scelto");
+  assert.ok(chiamate.some((c) => c.k === "arc" && vicino(c.a[0], c.a[1], posti.dpo, 1)), "manca l'anello attorno al senior scelto");
 });
