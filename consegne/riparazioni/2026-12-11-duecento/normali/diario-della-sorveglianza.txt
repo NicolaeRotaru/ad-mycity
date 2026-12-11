@@ -218,3 +218,4 @@
 2026-12-11 17:16 · R12 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
 2026-12-11 17:16 · R13 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
 2026-12-11 17:16 · onda 2 · prova-unione ⏳
+2026-12-11 17:22 · onda 2 · regia sesto (session_015BmpnXCWEgaTY7N9YPGNwN) prende la mano · R11 R12 R13 avvisati · piano R13 approvato (17:20 dalla quinta, confermato) con la sola prova comune onda3-r01-002 · --attendi in sottofondo, send_later alle 18:04 · nessuna
