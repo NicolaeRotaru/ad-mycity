@@ -91,3 +91,4 @@
 2026-12-11 11:29 · K02 · ramo non ancora spinto · guardia – · collaudo – · nessuna
 2026-12-11 11:29 · onda 1 · prova-unione ✅
 2026-12-11 11:30 · R08 · finita (10,27 $) · guardia ✅ · referto 15 di 15 ✅ · unione di prova ✅ · dato a K02
+2026-12-11 11:31 · K01 · finito: R01 8/8, R07 10/11, R09 9/11 · 12,77 $ · 409 mila token · controllo database vero in corso prima dell'archivio

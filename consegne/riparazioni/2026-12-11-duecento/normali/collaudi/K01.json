@@ -5,7 +5,7 @@
     "R07",
     "R09"
   ],
-  "aggiornato": "2026-12-11 11:26",
+  "aggiornato": "2026-12-11 11:29",
   "finita": true,
   "voci": [
     {
@@ -101,7 +101,7 @@
     {
       "id": "R01-011",
       "chiave": "stati-ui|nella pagina attività la ricerca guarda solo gli ultimi 300 eventi e, se non trova, dice «nessun evento»",
-      "verdetto": "parziale",
+      "verdetto": "regge",
       "giudizio": "pieno",
       "lenti": [
         "chiude_tutta",
@@ -111,7 +111,7 @@
         "uscita": 0,
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R01-011 --base 8cfac7d^ --file app/admin/activity/page.tsx --prove tests/unit/riparazione-r01-attivita-ricerca-300.test.tsx --json"
       },
-      "nota": "Chiude solo metà della voce. Il pezzo «se non trova dice Nessun evento» è chiuso: con una ricerca senza risultati dice che ha guardato solo gli ultimi 300. Il pezzo «la ricerca guarda solo gli ultimi 300 eventi» resta: la lettura è ancora .limit(300) (app/admin/activity/page.tsx:103) e la ricerca filtra solo quelle righe (261-271). Quando la ricerca trova qualcosa fra i 300, la pagina non dice che quelli più vecchi non sono stati guardati: il campo «Cerca IP, utente, pagina…» (388-393) non avvisa di niente. In più l'avviso dei 300 esce anche quando le righe lette sono meno di 300, cioè quando la ricerca ha guardato tutto (411-415, nessun controllo su rows.length). Mutante «ramo senza ricerca che dice ultimi 300» sopravvive."
+      "nota": "Ricollaudo del giro 771306d. Prima era parziale: l'avviso dei 300 usciva solo quando la ricerca non trovava, e anche con meno di 300 righe lette. Ora l'avviso esce se e solo se c'è un testo cercato e la lettura ha toccato il tetto (rows.length >= LIMITE_FEED, la stessa costante del .limit): sopra l'elenco quando trova, dentro «Nessun evento trovato» quando non trova. Con meno righe del tetto la ricerca ha guardato tutto e non dice niente; senza ricerca resta «Nessun evento». Così la pagina dice il vero in ogni caso sul limite della ricerca: la voce come è scritta è chiusa. La ricerca nel database non c'è, scelta dichiarata da R01 perché la ricerca guarda anche l'utente, che sta in una relazione. Prova rimessa alla testa 771306d con base 771306d^ uscita 0 e con base 8cfac7d^ (tutta la voce) uscita 0. Quattro mutanti miei, tutti rossi: avviso sempre acceso con la ricerca, soglia > invece di >=, avviso sopra l'elenco spento, avviso nel vuoto spento. La prova è passata da 3 a 5 casi (300 e 299 righe, trova e non trova): nessun controllo tolto che conti."
     },
     {
       "id": "R01-012",
