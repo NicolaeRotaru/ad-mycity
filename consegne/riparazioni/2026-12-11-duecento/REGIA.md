@@ -1,7 +1,7 @@
 ---
 tipo: quaderno-di-bordo
 campagna: 2026-12-11-duecento
-aggiornato: 2026-12-11 19:40
+aggiornato: 2026-12-11 20:05
 ad: session_015BmpnUrZdc8y6gYFW9ACsd (Nicola parla lì: fermate ed esiti con send_message, nei quattro blocchi)
 ---
 
@@ -69,16 +69,12 @@ Valgono sopra la skill, dove la stringono.
 - mycity: integrazione `claude/gallant-babbage-b7k53y-duecento`, riparatori `…-mNN`. Titoli N.. normali, D.. delicati, G.. gravi; tag `riparazione-2026-12-11-duecento` e `onda-N-<ruolo>`.
 
 ## Il prossimo passo (della regista nuova)
-Leggi `normali/passaggio-regia-8.md`: R12 e R13 finiti e collaudati da K06 (verdetto 726a241). Su R13 due voci
-rompono altro (010, 007: revert o un giro solo) e due sono senza verdetto (001, 005). Poi unione, controllore C02 e
-fermata 3. Circa 132 $ sui 190 dell'onda 2. Restano fuori fino alle risposte di Nicola: le tre firme (prove comuni
-con un finto, rimessa a mano, contratto n8n), le domande 5, 9, 11, 12, 20, 21, e le migrazioni (mycity#446, ad-mycity#1364).
-Passaggi di mano: regia 1 a 626 mila token, secondo a 272 mila, terzo a 377 mila, quarto a 412 mila, quinto a 324 mila, sesto a 268 mila, settimo a 265 mila, ottavo a 278 mila.
+Leggi `normali/passaggio-regia-9.md`: onda 2 unita nel sito (de1deecb), verify verde, R13-010 (seconda parte) e R13-007 annullate. Aspettano K07 (R13-001, 004, 005) e il controllore C02; poi `applica`, archivi e fermata 3. Circa 140 $ sui 190 dell'onda 2, più K07 e C02.
+Fuori fino alle risposte di Nicola: tre firme (prove comuni con un finto, rimessa a mano, contratto n8n), domande 5, 9, 11, 12, 20, 21, migrazioni (mycity#446, ad-mycity#1364).
+Passaggi di mano: regia 1 a 626 mila token, secondo a 272 mila, terzo a 377 mila, quarto a 412 mila, quinto a 324 mila, sesto a 268 mila, settimo a 265 mila, ottavo a 278 mila, nono a 283 mila.
 
 ## Fatto finora
 - 2026-12-11 10:15-12:55 onda 1: schede, R01-R10, collaudi K01-K04, voci che rompevano annullate. Rilettura dei delicati: 113 veri, 165 leggeri.
 - 13:02-14:00 regia quarto: unione dei dieci rami senza conflitti, verify verde, controllore C01 sul sito unito: 3 voci rosse annullate col revert. Onda 1: 80 reggono su 142 (75 chiuse + 5 già a posto), 62 aperte, 99 nati minori, 374,02 $ (4,68 $ per voce che regge). Fermata 2 all'AD, passaggio 4.
-- 17:00-17:20 regia quinto: tetto scritto, rosso della scheda R10 tolto, onda 2 divisa e aperta, passaggio 5.
-- 17:20-18:08 regia sesto: piano di R13 confermato, cinque prove comuni dell'onda 2 date, due voci di R12 già cadute nell'onda 1 tolte col revert (ceeab34, 126cb57 sul ramo m12), guardie e unione di prova verdi, passaggio 6.
-- 18:08-18:48 regia settimo: R11 finito e collaudato da K05 (5 reggono, 4 parziali), K05 archiviato, sì condizionato a R13-004, main unito nel ramo, passaggio 7.
-- 18:38-19:40 regia ottavo: R12 e R13 finiti con guardie verdi, K06 aperto e collaudo chiuso (R12: 3 reggono, 4 parziali; R13: 4 reggono, 2 rompono altro, 2 senza verdetto), K06 sbloccato da un permesso, passaggio 8.
+- 17:00-19:40 regie quinto-ottavo: onda 2 divisa e aperta (R11-R13), revert delle voci già cadute, R11 collaudato da K05 (5 reggono, 4 parziali), R12 e R13 da K06 (R12: 3 reggono, 4 parziali; R13: 4 reggono, 2 rompono altro, 2 senza verdetto), passaggi 5-8.
+- 19:40-20:05 regia nono: K06 copiato e archiviato, K07 aperto per tre voci di R13, R11-R13 uniti senza conflitti con due revert (R13-010 seconda parte, R13-007), verify verde (19231 prove), C02 aperto, passaggio 9.
