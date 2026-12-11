@@ -1,0 +1,77 @@
+{
+ "regista": "session_015BmpnWcFiA5P1NKPp9d4Ft",
+ "sha_regista": "35efb780351f850002b0f20ef32017cbad3fc15e",
+ "sessioni": {
+  "R01": {
+   "id": "session_015BmpnW2FKggmtQCVi4mSPv",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-m01",
+   "onda": 1,
+   "titolo": "N01",
+   "partenza": "2026-12-11 10:12"
+  },
+  "R02": {
+   "id": "session_015BmpnW1fqg69gVy18FufJi",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-m02",
+   "onda": 1,
+   "titolo": "N02",
+   "partenza": "2026-12-11 10:12"
+  },
+  "R03": {
+   "id": "session_015BmpnYNotgF7HoEPvm4hcY",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-m03",
+   "onda": 1,
+   "titolo": "N03",
+   "partenza": "2026-12-11 10:12"
+  },
+  "R04": {
+   "id": "session_015BmpnYqcC7VTxCH4ZT1JF1",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-m04",
+   "onda": 1,
+   "titolo": "N04",
+   "partenza": "2026-12-11 10:12"
+  },
+  "R05": {
+   "id": "session_015BmpnYVi7mamHF8hZYzF9f",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-m05",
+   "onda": 1,
+   "titolo": "N05",
+   "partenza": "2026-12-11 10:12"
+  },
+  "R06": {
+   "id": "session_015BmpnVuRo7rFvgv18LsuvS",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-m06",
+   "onda": 1,
+   "titolo": "N06",
+   "partenza": "2026-12-11 10:12"
+  },
+  "R07": {
+   "id": "session_015BmpnZA8v3NZDsixMnSsCZ",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-m07",
+   "onda": 1,
+   "titolo": "N07",
+   "partenza": "2026-12-11 10:12"
+  },
+  "R08": {
+   "id": "session_015BmpnZ16wuCBMcAYgcrLZb",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-m08",
+   "onda": 1,
+   "titolo": "N08",
+   "partenza": "2026-12-11 10:12"
+  },
+  "R09": {
+   "id": "session_015BmpnWduRzpqhsUjRxf1Vz",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-m09",
+   "onda": 1,
+   "titolo": "N09",
+   "partenza": "2026-12-11 10:12"
+  },
+  "R10": {
+   "id": "session_015BmpnZKuJ4HS6tYqd2DmhV",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-m10",
+   "onda": 1,
+   "titolo": "N10",
+   "partenza": "2026-12-11 10:12"
+  }
+ },
+ "collaudatori": {}
+}
