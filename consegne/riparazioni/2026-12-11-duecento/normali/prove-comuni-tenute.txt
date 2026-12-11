@@ -7,3 +7,6 @@ tests/unit/onda3-r18-006-il-conto-solo-sulle-righe-ordinabili.test.ts · R05-010
 # Comune segnalata, non ancora chiesta: tests/unit/agenti/fasce-inviti-contratto.test.ts (R07-009; file di R02 e R04)
 tests/unit/riparazione-r16-storie-doppio-clic.test.tsx · R09-010 · serve_file_altrui (prova della pagina di R05)
 tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql · R09-009 · serve_file_altrui (non nomina file di R09)
+tests/unit/riparazione-r16-scala-testo.test.ts · R10 · comune (file di R01, R02, R05, R08, R09, R10) · 2026-12-11 10:28
+tests/unit/i-documenti-dell-iscrizione-a-meta-scadono.test.ts, il-copilot-dice-cosa-non-e-entrato.test.ts, i-nomi-si-leggono-anche-coi-profili-chiusi.test.ts · R10-009 · serve_file_altrui
+.github/workflows/deriva-migrazioni-produzione.yml (non è una prova, di nessuno) · R10-004 · serve_file_altrui
