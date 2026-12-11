@@ -23,3 +23,6 @@ Un lavoro trovato è una proposta del senior, non un fatto controllato. Prima di
 
 ## I lavori trovati
 
+- 2026-12-10 20:35 · @backend-dev · TROVATO · giallo · Insegnare all'elenco «Bozze del sito» dell'admin a riconoscere il sito del pulsante e i nostri indirizzi — I due file dell'elenco non chiamano mai il riconoscitore dei nostri indirizzi: 0 chiamate su 2 file, ricerca del 10/12. Non guardano nemmeno la tabella del pulsante. Così un negozio col solo sito del pulsante può comparire «senza sito». I file sono lib/agenzia/bozze-in-attesa.ts e bozza-sito-ad.ts. · t-23fe56
+- 2026-12-10 20:35 · @backend-dev · TROVATO · giallo · Riconoscere come nostro anche l'indirizzo nome.vercel.app dei siti fatti da SDG con l'ordine — Il riconoscitore conosce solo /sito/<nome>-<8 cifre>. Il sito dell'ordine ha anche un indirizzo nome.vercel.app. Se il negozio lo scrive nei canali, vale come sito suo. Allora la pagina gli propone «Rifacciamo il tuo sito». La scheda è nella radiografia del 10/12 20:22. · t-91c8a3
+- 2026-12-11 00:07 · @backend-dev · TROVATO · giallo · Riordinare le copie di lavoro ferme nel repository del sito — Sono 11 cartelle. Le ricerche nel codice le leggono, e vanno escluse a mano. Stanno in /home/user/mycity/.claude/worktrees. · t-d228f7
