@@ -34,3 +34,16 @@
 2026-12-11 11:00 · onda 1 · prova-unione ⏳
 2026-12-11 11:02 · R01 · finita · guardia ✅ · referto 12 di 12 ✅ · unione ⏳ · aperto K01; R05 e R08 guardia 🔴 su prove comuni, corretti con messaggio
 2026-12-11 11:12 · K01 · verdetto su R01: 7 reggono, 011 parziale → giro di correzione a R01 (209k token, 9,04 $)
+2026-12-11 11:13 · R01 · in lavoro FINITA · guardia ✅ · referto ✅ 12 voci · unione (sotto) · nessuna
+2026-12-11 11:13 · R02 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:13 · R03 · in lavoro · guardia ✅ · referto ⏳ 15 voci · unione (sotto) · nessuna
+2026-12-11 11:13 · R04 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:13 · R05 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:13 · R06 · in lavoro · guardia ✅ · referto ⏳ 16 voci · unione (sotto) · nessuna
+2026-12-11 11:13 · R07 · in lavoro FINITA · guardia ✅ · referto ✅ 12 voci · unione (sotto) · nessuna
+2026-12-11 11:13 · R08 · in lavoro · guardia 🔴 · referto ⏳ 10 voci · unione (sotto) · nessuna
+2026-12-11 11:13 · R09 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:13 · R10 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:13 · K01 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-11 11:13 · onda 1 · prova-unione ✅
+2026-12-11 11:14 · R07 · finita · guardia ✅ · referto 12 di 12 ✅ · dato a K01; R08 guardia 🔴 (prova ondata2 ancora da rimettere, già detto); R04 fermo 20 min sul lotto 3 (modello grande)

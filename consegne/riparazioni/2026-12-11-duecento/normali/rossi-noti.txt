@@ -10,3 +10,7 @@ ramo R09 claude/gallant-babbage-b7k53y-duecento-m09
 ramo R10 claude/gallant-babbage-b7k53y-duecento-m10
 ferma R03 73c5b89
 finita R01
+ferma R04 a1398e7
+finita R07
+ramo K01 claude/gallant-babbage-b7k53y-duecento-k01
+finita K01
