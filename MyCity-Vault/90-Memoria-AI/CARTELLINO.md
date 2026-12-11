@@ -39,3 +39,5 @@ Il cartellino dice solo quello che i senior timbrano. Un senior che lavora senza
 - 2026-12-11 12:18 · @seo · FATTO · controllo a mano 3 schede Google: 0 su 3 lette (google.com bloccato), CAP sbagliato di Pane Quotidiano trovato, card 350
 - 2026-12-11 12:03 · @cro · FACCIO · Richiamo dei 5 carrelli abbandonati mai avvisati (t-cbc3e8)
 - 2026-12-11 12:06 · @cro · FATTO · Ricontrollo t-cbc3e8: motivo non più vero, nessun richiamo, regola di conteggio proposta
+- 2026-12-11 12:06 · @cro · FACCIO · carrelli salvati: prodotti che non esistono più
+- 2026-12-11 12:14 · @cro · FATTO · correzione del promemoria carrelli + prova, PR su mycity
