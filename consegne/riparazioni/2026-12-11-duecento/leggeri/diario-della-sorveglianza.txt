@@ -35,3 +35,4 @@
 2026-12-12 00:49 · R06 · FINITA punta 7556cd3b (codice 5079a9c2) · guardia ✅ · referto ✅ 10 voci: 7 riparati, 1 parziale (R06-007 sole prove), 1 serve_file_altrui (R06-008, revert), 1 scelta di Nicola (R06-002: cosa vuol dire «online», revert) · verify verde 19228 prove · 21,06 $
 2026-12-12 00:49 · K10 · aperto (session_015BmpnVUwPpzoWCqwNFaddk) per R06; il primo tentativo con lo sha abbreviato non è partito ed è archiviato
 2026-12-12 00:51 · G01 · FINITA punta 792c85b1 (codice 2efd55f) · 1 riparato su 1, tocca solo i 3 file della scheda + la sua prova · verify verde · 21,40 $ · domanda per Nicola sui testi leciti rari, 1 grave nuovo (controllo-della-scheda.ts:164) · K11 aperto (session_015BmpnYQjUkyQXAyLQX9PSc) con due lenti
+2026-12-12 00:55 · K10 · R06 collaudato, verdetto 0d87bac8, valida-collaudo ✅ · 7 reggono, 1 parziale (007 sole prove), revert puliti · K10 resta aperto per R05 e R09

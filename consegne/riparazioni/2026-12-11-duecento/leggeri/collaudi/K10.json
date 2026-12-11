@@ -1,0 +1,146 @@
+{
+ "collaudatore": "K10",
+ "riparatori": [
+  "R06"
+ ],
+ "aggiornato": "2026-12-12 01:20",
+ "finita": true,
+ "voci": [
+  {
+   "id": "R06-001",
+   "chiave": "architettura|una richiesta «da fare» non si può scartare dall'admin: se il giro dell'ad non la manda, resta ferma (aperto)",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R06 checkout --quiet --detach f609d6b1945073343ee356ddb33974ebde061758 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base a982b3ea1b3d3ac1c5d3df10028dc30a61edca4a^ --file app/api/admin/richieste-negozi/route.ts,app/admin/richieste-negozi/page.tsx --prove tests/unit/riparazione-r06-scarta-richiesta-da-fare.test.ts,tests/unit/riparazione-r06-scarta-richiesta-da-fare-pagina.test.ts --json"
+   },
+   "nota": "Rimessa 0. Provato a rompere: GET ?da_fare=1 sta dietro withAdminAuth (401/403 nelle prove); «scarta» è un update condizionato su stato in (in_attesa, da_fare): doppio clic o richiesta chiusa → 409; corsa col lavoro dell'AD (che scrive solo su stato da_fare) senza perdite. Appunto minore: scartando una da_fare senza nota si azzera la nota di un vecchio «rimanda» (route.ts:251), nessun danno visibile."
+  },
+  {
+   "id": "R06-003",
+   "chiave": "architettura|due azioni scritte nel registro amministrativo mancano dal catalogo: il conto stripe da chiudere di un account cancellato non si può filtrare e sparisce dopo 200 righe",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R06 checkout --quiet --detach e97159530ecbe6c04065d98b3a72496d3131ccaa && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base e97159530ecbe6c04065d98b3a72496d3131ccaa^ --file lib/audit-azioni.ts --prove tests/unit/riparazione-r06-azioni-registro-nel-catalogo.test.ts --json"
+   },
+   "nota": "Rimessa 0. Le due stringhe sono identiche a quelle scritte (potature-ritenzione.ts:81 usata da cancellazione.ts:1237, comunica.ts:141); il filtro di app/admin/audit nasce dal catalogo e filtra con .eq('action') sotto il limite di 200, quindi anche la parte «sparisce dopo 200 righe» è chiusa. La prova legge i sorgenti: accettabile per un catalogo."
+  },
+  {
+   "id": "R06-004",
+   "chiave": "microcopy|il riassunto degli abbonamenti promette il primo mese a metà anche quando lo sconto non vale",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R06 checkout --quiet --detach 340d46a88f4b1d7fa1caa650cd9577593be4d64e && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base ad0a1811c4f32a872c5aa2d193719009109800bd^ --file components/seller/AbbonamentiInBreve.tsx --prove tests/unit/riparazione-r06-abbonamenti-primo-mese.test.ts,tests/unit/riparazione-r07-abbonamento-condizioni.test.ts --json"
+   },
+   "nota": "Rimessa 0 anche con la sola prova comune r07 (adattata sotto l'eccezione): rossa con AbbonamentiInBreve.tsx preso da ad0a1811^. r07 non è più debole: cambia solo il punto che pretendeva il difetto, più un not.toContain('Il primo mese costa la metà'); non è più tautologica (DISDETTA ricavata dalla costante FRASE_CONDIZIONI, non dall'uscita della funzione). Unico chiamante passa già primoMeseScontato."
+  },
+  {
+   "id": "R06-005",
+   "chiave": "pagamenti-stripe|quando si apre una contestazione e lo storno del compenso del fattorino non riesce, nessuno lo sa",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R06 checkout --quiet --detach 331a97a84c7adb8573f78f547ec951bc7a7af695 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 331a97a84c7adb8573f78f547ec951bc7a7af695^ --file lib/stripe/webhook/dispute.ts --prove tests/unit/riparazione-r06-contestazione-fattorino-avviso.test.ts --json"
+   },
+   "nota": "Rimessa 0. Tocca soldi: importi, chiave anti-doppione reversal_rider_<id>_tot_<n>, fattorinoGiaStornato e risposta del webhook invariati (dispute.ts:254, 292-294). notifyAdmins in quel ramo non lancia (errori solo nel log), quindi l'avviso non fa ripetere l'evento né lo storno; al più un avviso doppio su un retry di Stripe, innocuo."
+  },
+  {
+   "id": "R06-006",
+   "chiave": "privacy-legale|la pulizia dei buoni regalo mai pagati si spegne in silenzio con qualunque tabella mancante",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R06 checkout --quiet --detach 480cef623b2f47dccf26bc21533324e0547a4cc3 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 9ccb83ec37ca82d6455c790c4bb3b8b898ac9275^ --file lib/privacy/potature-ritenzione.ts --prove tests/unit/riparazione-r06-buoni-non-pagati-potatura.test.ts --json"
+   },
+   "nota": "Rimessa 0. La regex \\bgift_card_in_attesa\\b riconosce il nome con e senza schema e virgolette (42P01 e PGRST205) e rifiuta nomi che lo contengono; un'altra relazione mancante o un 42501 lanciano, e il try/catch per passo di eseguiPotature (924-936) lascia andare avanti le altre potature."
+  },
+  {
+   "id": "R06-007",
+   "chiave": "qa-flussi|la prova della guardia resta verde con partially_refunded tolto dai pagamenti aperti, con lo stato vuoto letto come delivered e con ready, assigned o picked_up messi…",
+   "verdetto": "parziale",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 2,
+    "comando": "git -C ../wt-R06 checkout --quiet --detach c59decbac583577b0bcbb90b3938728a9458ca88 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base c59decbac583577b0bcbb90b3938728a9458ca88^ --file tests/unit/riparazione-r15-cancellazione-ordine-aperto.test.ts --prove tests/unit/riparazione-r15-cancellazione-ordine-aperto.test.ts --json"
+   },
+   "nota": "Resta parziale per regola (deroga rimessa_a_mano non firmata; prova-rimessa esce 2: correzione e prova sono lo stesso file). La prova comune regge: c59decba aggiunge solo un it.each di 6 casi (20 righe, nessuna tolta). Rifatti i 5 mutanti in lib/account/cancellazione.ts (M1 ['PAID'] riga 1311, M2 ?? 'DELIVERED' riga 1321, M3-M5 READY/ASSIGNED/PICKED_UP tra le chiuse riga 1310): prova vecchia uscita 0, nuova uscita 1 per ciascuno; senza mutante 0. Il testo intero della chiave (perimetro.json) è coperto tutto."
+  },
+  {
+   "id": "R06-009",
+   "chiave": "stati-ui|nell'elenco notifiche, i gruppi spenti si tolgono dopo aver scaricato le prime 50, e le pagine possono restare quasi vuote",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R06 checkout --quiet --detach 5079a9c229ba71af879be304fc33d52c2088684e && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base fb2890b0c8bd663379e6d91c5cbd55dbb59cb3a4^ --file app/notifications/page.tsx --prove tests/unit/riparazione-r06-notifiche-gruppi-spenti-nella-domanda.test.tsx --json"
+   },
+   "nota": "Rimessa 0. Il filtro .or('category.is.null,category.not.in.(…)') sta prima di .limit e tiene le notifiche senza categoria; preferenze illeggibili diventano quelle di serie, niente caricamento infinito. Le 6 prove comuni adattate non sono più deboli: una riga per file (or identità), nessuna asserzione toccata; passano sia alla testa sia con page.tsx da fb2890b0^ (com'erano), mentre la prova nuova diventa rossa con fb2890b0^. r14 continua a provare il filtro lato pagina, che resta come rete. Rischio non provato: se la lettura del profilo resta appesa sulla rete l'elenco resta in caricamento (prima partiva subito)."
+  },
+  {
+   "id": "R06-010",
+   "chiave": "stati-ui|se la sessione manca, la pagina notifiche manda all'accesso senza ricordare da dove si veniva",
+   "verdetto": "regge",
+   "giudizio": "pieno",
+   "lenti": [
+    "chiude_tutta",
+    "nata_rotta"
+   ],
+   "rimessa": {
+    "uscita": 0,
+    "comando": "git -C ../wt-R06 checkout --quiet --detach 5cf3a9240e954719fc12fdb939a326ed46afede6 && timeout 540 node cervello/prova-rimessa.mjs --repo ../wt-R06 --base 5cf3a9240e954719fc12fdb939a326ed46afede6^ --file app/notifications/page.tsx --prove tests/unit/riparazione-r06-notifiche-senza-sessione-ritorno.test.tsx --json"
+   },
+   "nota": "Rimessa 0. La pagina manda a /sign-in?returnTo=/notifications; app/sign-in/page.tsx:133 lo legge con safeInternalPath (lib/safe-redirect.ts:45) e lo passa anche a sign-up. Prova rossa senza correzione (returnTo null)."
+  }
+ ],
+ "campione": {
+  "R06": {
+   "accettato": true,
+   "nota": "7 minori nel campione su 5 richiesti, tutti con giudizio pieno, hub compresi (app/notifications/page.tsx, lib/privacy/potature-ritenzione.ts)"
+  }
+ },
+ "nuovi_difetti_visti": [
+  {
+   "titolo": "La promessa «il primo mese costa la metà» resta fissa in altre quattro pagine, anche quando lo sconto non vale",
+   "dimensione": "microcopy",
+   "severita": "minore",
+   "file": "app/product/[id]/page.tsx:1200",
+   "descrizione": "Stessa classe di R06-004: FRASE_CONDIZIONI fissa in app/product/[id]/page.tsx:1200 e components/products/AttivaAbbonamento.tsx:17, testo uguale in lib/agenti/fasce.ts:60 e lib/agenti/scheda.ts:137; components/seller/AbbonamentoUnico.tsx:14 dice invece che col listino nuovo il primo mese è gratis. Andrebbero allineati a condizioniAbbonamento(). Letto nel codice."
+  }
+ ],
+ "nota": "R06-002 (scelta_di_nicola) e R06-008 (serve_file_altrui): revert puliti. 8034c721 è l'inverso esatto di 2212003d (usa-dodici-voci.ts come prima, prova tolta, nessun altro commit li tocca); 57730f40 è l'inverso esatto di 811c0960 (il file di prova alla testa ha lo stesso contenuto di 1ec81c9b). La modifica proposta per R06-008, applicata a mano, fa passare la prova senza la riga «is is not a function» e diventa rossa togliendo 'is' dal finto. La domanda di R06-002 è ben posta: il controllo annullato era superfluo (lavoro-dell-ordine.ts:115-129) e il difetto resta (sito 'pronto' con pagine vuote → dodici voci dicono online)."
+}

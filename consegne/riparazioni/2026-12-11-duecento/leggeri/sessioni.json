@@ -128,7 +128,9 @@
    ],
    "titolo": "K10",
    "aperta": "2026-12-12 00:49",
-   "nota": "un primo K10 (session_015BmpnXPrczpY975bR1BDBE) non è partito: sha abbreviato, archiviato"
+   "nota": "un primo K10 (session_015BmpnXPrczpY975bR1BDBE) non è partito: sha abbreviato, archiviato",
+   "verdetto_R06": "0d87bac8e",
+   "nota_R06": "7 reggono, 1 parziale (007, sole prove), revert 002 e 008 puliti"
   }
  }
 }
