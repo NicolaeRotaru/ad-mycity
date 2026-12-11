@@ -171,10 +171,13 @@
     "R08"
    ],
    "titolo": "K02 secondo",
-   "nota": "ricollaudo dei giri di correzione, riparte da collaudi/K02.json",
+   "nota": "ricollaudo di R05, R02 e R08 chiuso; verdetto in collaudi/K02.json; archiviato 12:26",
    "verdetto_R05": "964218566cd2858adfa4f1de67fe0981ce4cf042",
-   "costo_usd": 4.47,
-   "verdetto_R02": "6fbd26ac52e656887a0ae4691ed8715e0c33d71c"
+   "costo_usd": 13.46,
+   "verdetto_R02": "6fbd26ac52e656887a0ae4691ed8715e0c33d71c",
+   "verdetto": "361f90867f9fbb08ea2731ab9c4883fbbccb4785",
+   "token": 310089,
+   "finita": true
   },
   "K04": {
    "id": "session_015BmpnXUqFXD3peSBQarFZY",
