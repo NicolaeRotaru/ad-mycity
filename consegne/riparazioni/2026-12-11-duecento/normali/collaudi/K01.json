@@ -2,9 +2,10 @@
   "collaudatore": "K01",
   "riparatori": [
     "R01",
-    "R07"
+    "R07",
+    "R09"
   ],
-  "aggiornato": "2026-12-11 11:20",
+  "aggiornato": "2026-12-11 11:26",
   "finita": true,
   "voci": [
     {
@@ -287,6 +288,171 @@
         "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R07-012 --base 6ab19c9^ --file app/shop-of-month/page.tsx --prove tests/unit/riparazione-r07-negozio-del-mese-voto-non-letto.test.tsx --json"
       },
       "nota": "Rimessa sul commit 6ab19c9 uscita 0, e su 088315d con base 6ab19c9^ uscita 0. Se la lettura del proprio voto cade compare l'avviso con «Riprova» e i pulsanti «Vota» restano fermi. Il non connesso esce prima e non vede né errore né pulsanti fermi; un errore della classifica ha il suo avviso. Mutanti uccisi: tolto votoNonLetto dal disabled, tolto il throw dell'errore. Sopravvive un «Riprova» che sblocca senza rileggere, ma il codice rilegge davvero (contatore rilettura nell'effetto). Il caso della lettura lenta, non caduta, è un'altra condizione: lo scrivo come difetto nuovo."
+    },
+    {
+      "id": "R09-001",
+      "chiave": "dati-analytics|da «prodotti da inserire», «salva come bozza» dice «prodotto inserito nella vetrina» e lo conta fra gli inseriti",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R09-001 --base 0e4c57b^ --file app/admin/products/new/page.tsx --prove tests/unit/riparazione-r09-bozza-non-inserita.test.tsx --json"
+      },
+      "nota": "Da «Prodotti da inserire», «Salva come bozza» dice «Bozza salvata, non ancora in vetrina» e non conta fra gli inseriti. Nel modulo vero l'intento arriva in tutte le vie: Invio (primaryIntent), «Salva come bozza» (makeSubmit('draft')) e modifica. Mutante «ProductForm manda sempre publish»: sopravvive, perché la prova monta un modulo finto. È un buco della prova su un altro file, non un difetto di oggi. Un intento mancante vale «Pubblica», ma oggi il modulo lo manda sempre."
+    },
+    {
+      "id": "R09-013",
+      "chiave": "stati-ui|la frase rossa «per salvare aggiungi gli allergeni» resta a video anche dopo averli scritti, o dopo aver scelto «esaurito», che invece si salva",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R09-013 --base 95a6449^ --file components/seller/ProductForm.tsx --prove tests/unit/riparazione-r09-frase-per-salvare-sparisce.test.tsx --json"
+      },
+      "nota": "La frase sparisce scrivendo gli allergeni e scegliendo «Esaurito»; l'effetto parte solo se cambiano le dipendenze, quindi non cancella la frase nel render del rifiuto. Il blocco vero non si nasconde: il salvataggio ricalcola cosa manca e rimette frase e avviso. Mutanti uccisi: tolto attributes o status dalle dipendenze. Il cambio di categoria non ha un mutante suo."
+    },
+    {
+      "id": "R09-012",
+      "chiave": "stati-ui|cercando il prodotto dal codice a barre, se la rete cade il negoziante non vede nessun avviso",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R09-012 --base ac7aac4^ --file components/seller/ProductForm.tsx --prove tests/unit/riparazione-r09-codice-a-barre-senza-rete.test.tsx --json"
+      },
+      "nota": "Con la rete caduta il catch chiude «Cerco il prodotto…» con l'avviso «Il codice EAN è salvato, ma la ricerca online non è riuscita» sullo stesso id (ProductForm.tsx:851). Il 500 passa da !res.ok con lo stesso id (:833), e il 404 dà «non ho trovato». Mutante «avviso senza id» sopravvive, perché la prova finge sonner senza guardare l'id: buco della prova, il codice è giusto. Con la sessione assente la ricerca si chiude senza nessun avviso (:821): è un'altra condizione, la scrivo come difetto nuovo."
+    },
+    {
+      "id": "R09-003",
+      "chiave": "frontend-ux|il titolo della pagina dice «profilo negozio» mentre la voce del menu in verifica dice «dati del negozio»",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R09-003 --base 126f824^ --file app/seller/profile/page.tsx --prove tests/unit/riparazione-r09-titolo-dati-del-negozio.test.ts --json"
+      },
+      "nota": "Il titolo dice «Dati del negozio» come la voce del menu in verifica; la pagina non ha metadata né briciole da allineare. Mutante «Dati del negozio e orari» ucciso. Il menu del negozio approvato («Profilo») e la tessera della dashboard («Profilo negozio») restano: R09 li ha già scritti come difetti nuovi, e la voce parla del menu in verifica. Il cambio text-2xl → text-aurea-1 è il passo di armonia permesso dalla regola 6."
+    },
+    {
+      "id": "R09-004",
+      "chiave": "frontend-ux|«finito per oggi» e «chiuso fino al» usano il giorno in cui la pagina è stata disegnata",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R09-004 --base f039262^ --file components/seller/StoreHoursEditor.tsx --prove tests/unit/riparazione-r09-orari-giorno-del-clic.test.tsx --json"
+      },
+      "nota": "Rimessa sul giro 5400295 con base f039262^ uscita 0, e sul primo commit f039262 uscita 0. «Finito per oggi» e «Chiuso fino al» leggono giornoPiacenza() al clic, col fuso di Piacenza preso da Intl, non dal browser. Sopravvivono tre mutanti, perché nessuna prova li guarda: stato vecchio nel filtro di conChiusure, pulizia dei timer tolta, controllo di aggiungiChiusura su oggi. Il codice di oggi li fa giusti: buchi della prova, non della voce. Ora legale non provata."
+    },
+    {
+      "id": "R09-011",
+      "chiave": "stati-ui|la pagina aiuto del fattorino promette il whatsapp rider dalle 7 alle 23 tutti i giorni, un presidio che nessuna fonte registra",
+      "verdetto": "non_regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R09-011 --base ffbcd2b^ --file app/rider/help/page.tsx --prove tests/unit/riparazione-r09-aiuto-rider-senza-orari-inventati.test.ts --json"
+      },
+      "nota": "L'orario inventato «Lun-Dom 7-23» è sparito, ma la riga nuova promette un altro presidio che nessuna fonte registra. «Scrivi al gruppo dei rider» (app/rider/help/page.tsx:176) sta sotto un tasto che apre linkWhatsApp(NEXT_PUBLIC_WHATSAPP_NUMBER, 'Ciao MyCity, ho una domanda') (:100), cioè una chat col numero di MyCity, non un gruppo. Nel codice «gruppo dei rider» non compare da nessun'altra parte. La prova cerca solo orari scritti con cifre e alcune parole, e lascia passare questa frase."
+    },
+    {
+      "id": "R09-015",
+      "chiave": "stati-ui|se a essere scartata è la home del sito del negozio, la prima pagina personalizzata diventa la home",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R09-015 --base 4fa796e^ --file lib/store-site.ts --prove tests/unit/riparazione-r09-home-scartata.test.ts --json"
+      },
+      "nota": "Rimessa sul giro d051764 con base 4fa796e^ uscita 0, e sul primo commit 4fa796e uscita 0. Con la home salvata non valida resta la home di partenza, e il limite delle pagine non taglia la home valida. homePage() e PageListEditor cercano la home per slug, quindi una home non al primo posto va bene. store-site.test.ts e le altre prove della home sono verdi (29). Sopravvivono due mutanti sui casi limite (home doppia a pagine piene, sito senza home mai salvata): la prova non li copre. Il commento in testa al file («La HOME è pages[0]») è vecchio."
+    },
+    {
+      "id": "R09-006",
+      "chiave": "microcopy|dopo «no, solo i servizi» il modulo dell'agente scrive «bar sport duomo è aggiunta», al femminile qualunque sia il nome",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R09-006 --base 57182a4^ --file components/agenti/AggiungiAttivita.tsx --prove tests/unit/riparazione-r09-titolo-solo-servizi.test.tsx --json"
+      },
+      "nota": "Il titolo si accorda con «attività», quindi va bene con qualunque nome. Nel modulo nessun altro titolo o avviso accorda col nome. Mutante «è aggiunto, solo coi servizi» ucciso. Piccola incoerenza di parole: «solo coi servizi» nel ramo nuovo e «solo i servizi» in «già aggiunta»."
+    },
+    {
+      "id": "R09-007",
+      "chiave": "microcopy|dopo il sì il sito di esempio del caffè promette ancora un'anteprima da approvare",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R09-007 --base 4cc34e4^ --file lib/agenzia/lavoro-consegnato/caffe-di-piacenza/sito.json --prove tests/unit/riparazione-r09-sito-caffe-dopo-il-si.test.ts --json"
+      },
+      "nota": "Il passo «quando dici sì togliamo la scritta Anteprima» non c'è più: ora è un controllo di testi, orari e menu con SDG. «Si apre a Google» c'era già prima e non è la promessa della voce. Il JSON è valido, lo legge SitoConsegnato.tsx, e le prove comuni sul lavoro consegnato sono verdi (21 file, 313 prove). Mutante «approvare la versione di prova» ucciso."
+    },
+    {
+      "id": "R09-008",
+      "chiave": "microcopy|la pagina del sito consegnato del caffè promette un dominio col nome del bar «da scegliere insieme», ma nessun codice compra o collega un dominio",
+      "verdetto": "regge",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R09-008 --base 8799e41^ --file lib/agenzia/lavoro-consegnato/caffe-di-piacenza/sito.json --prove tests/unit/riparazione-r09-sito-caffe-dominio.test.ts --json"
+      },
+      "nota": "Rimessa sul giro 60ee702 con base 8799e41^ uscita 0, e sul primo commit 8799e41 uscita 0. Tolte la voce «Dominio» e il passo «scegliere il dominio»; «Pubblicare il sito: appena è online lo apri da qui» corrisponde a SitoConsegnato.tsx. Nelle altre cartelle del caffè non resta promessa di dominio; il «Dominio» di sdg/sito.json è un dominio vero. Mutante «registrare l'indirizzo col nome del bar» ucciso da due prove."
+    },
+    {
+      "id": "R09-005",
+      "chiave": "frontend-ux|il riquadro della dashboard promette la vetrina a chi ha scelto solo i servizi",
+      "verdetto": "parziale",
+      "giudizio": "pieno",
+      "lenti": [
+        "chiude_tutta",
+        "nata_rotta"
+      ],
+      "rimessa": {
+        "uscita": 0,
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R09-005 --base 40efeb5^ --file lib/agenzia/riquadro-abbonamento.ts --prove tests/unit/riparazione-r09-riquadro-solo-servizi.test.ts --json"
+      },
+      "nota": "Chiude solo metà della voce. I due testi sotto il riquadro ora offrono la vetrina «se vuoi», invece di prometterla. Ma i titoli restano: «La tua vetrina non è ancora visibile sul marketplace» (lib/agenzia/riquadro-abbonamento.ts:36) e «Approvato, non ancora visibile sul marketplace» (:93), con «I clienti non vedono ancora la tua vetrina» (:94). Quell'«ancora» dice a chi ha scelto solo i servizi che la vetrina arriverà. R09 stesso lo ammette per i titoli. In più statoRiquadro (:29) non distingue chi ha scelto solo i servizi da chi aspetta la vetrina: il testo cambiato vale per tutti."
     }
   ],
   "campione": {
@@ -297,6 +463,10 @@
     "R07": {
       "accettato": false,
       "nota": "lotto sotto 40 voci: il campione non esiste, tutte le 10 voci riparate e la voce già riparata prima hanno il giudizio pieno"
+    },
+    "R09": {
+      "accettato": false,
+      "nota": "lotto sotto 40 voci: il campione non esiste, tutte le 11 voci riparate hanno il giudizio pieno"
     }
   },
   "nuovi_difetti_visti": [
@@ -334,6 +504,20 @@
       "severita": "minore",
       "file": "tests/unit/riparazione-r07-ci.test.ts",
       "descrizione": "La prova controlla che il passo esista e stia nel lavoro rls-locale, ma non guarda continue-on-error né «|| true». Con l'uno o l'altro aggiunto in .github/workflows/ci.yml la prova resta verde (provato con due mutanti nella copia di collaudo), e una semina rotta tornerebbe a non dare allarme."
+    },
+    {
+      "titolo": "Nell'aiuto del fattorino, «Scrivi al supporto» promette una risposta entro 24 ore lavorative che nessuna fonte registra",
+      "dimensione": "microcopy",
+      "severita": "minore",
+      "file": "app/rider/help/page.tsx:190",
+      "descrizione": "Sotto «Scrivi al supporto» la pagina dice «Risposta entro 24 ore lavorative», ma il link porta solo a /contact e nessun turno o tempo di risposta è registrato da qualche parte. È la stessa famiglia dell'orario del WhatsApp rider tolto dalla riparazione. Letto nel codice."
+    },
+    {
+      "titolo": "Cercando il prodotto dal codice a barre a sessione scaduta, la ricerca si chiude senza nessun avviso",
+      "dimensione": "stati-ui",
+      "severita": "minore",
+      "file": "components/seller/ProductForm.tsx:821",
+      "descrizione": "Se getSession non dà un access_token, la ricerca EAN fa solo toast.dismiss e torna: il negoziante vede sparire «Cerco il prodotto…» e non sa perché. Lo stesso succede per le varianti (:868) e per l'ordine delle foto (:907). Letto nel codice, non provato su una pagina aperta."
     }
   ]
 }
