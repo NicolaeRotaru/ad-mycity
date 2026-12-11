@@ -20,3 +20,5 @@ ferma R03 225d4c7
 ferma R06 0b99659
 finita R08
 finita R02
+ramo K02 claude/gallant-babbage-b7k53y-duecento-k02
+finita K02
