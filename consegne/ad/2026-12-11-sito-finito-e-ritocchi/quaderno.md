@@ -1,0 +1,49 @@
+---
+tipo: quaderno di bordo
+data: 2026-12-11 23:10
+fonte: richiesta di Nicola in chat, 2026-12-11 21:12, con lo schermo della pagina «Sito web» di Pane Quotidiano
+---
+
+# Il sito del pulsante: finito davvero, e «Rifai» che cambia solo un pezzo
+
+Questo quaderno segue un lavoro sul sito che il negozio si fa da solo col pulsante. Serve a ripartire senza rileggere la chat.
+
+## In parole semplici
+Il sito di Pane Quotidiano sembra ancora una bozza. Al posto delle foto ci sono quattro riquadri disegnati. Il lavoro lo rende finito. Poi fa scegliere al negozio il solo pezzo da rifare, con una chat su quel pezzo.
+
+## Cosa cambia per te
+Quando premi «Rifai», scegli un pezzo, per esempio «Cosa offriamo». La pagina ti chiede subito cosa cambiare. Tu scrivi «manca il pane di segale». L'AD cambia solo quella pagina. Il resto del sito resta com'è.
+
+## Cosa devi fare
+Dire se vanno bene le quattro scelte qui sotto. Poi unire la richiesta sul sito e premere la migrazione, quando arrivano.
+
+## Cosa non ho verificato
+Il sito nuovo delle 21:32 non l'ho riaperto. Che abbia ancora i disegni lo deduco dal programma, che non è cambiato.
+
+## La richiesta di Nicola (11/12 21:12, a voce)
+1. «Il sito deve essere fatto e finito, non solo una bozza. Fatto bene, ragionato.»
+2. «Quando schiaccio su Rifai voglio selezionare solo la cosa da rifare. Il resto non deve rifarlo da capo.»
+3. «Deve chiedere cosa cambiare, in una chat dove anche lui può chiedere. La chat è sul compito, non su tutto.»
+
+## Cosa ho visto sul sito vivo
+Il sito è `/sito/pane-quotidiano-c0b240c0`. L'ho guardato l'11/12 alle 21:15.
+- La striscia di immagini vuole 4 foto. Il negozio ne ha 1 sua. Così escono 4 riquadri disegnati.
+- I suoi 5 prodotti hanno tutti la foto. Il costruttore non le usa.
+- In fondo a «Contatti» c'è un riquadro vuoto con una borsa disegnata.
+- «Il locale» non ha la galleria. I testi del locale e della città sono generici.
+- I nomi dei prodotti sono copiati crudi, per esempio «Berchtesgadener Land kefir biologico 400g».
+
+## Le quattro scelte dell'AD
+L'AD le ha prese per non fermare il lavoro. Nicola può cambiarle con una parola.
+1. **Niente spese nuove.** Le prime domande le fa la pagina, subito. L'AD risponde passando da n8n, in pochi minuti.
+2. **Un ritocco conta come un «Rifai».** Sono 10 al mese gratis, senza tetto con l'abbonamento. La domanda dell'AD non conta a parte.
+3. **Le foto.** Prima quelle del negozio, poi quelle dei suoi prodotti. I disegni solo se le foto non bastano.
+4. **«Tutto il sito, da capo»** resta come ultima voce della scelta.
+
+## A che punto siamo
+- Fatto, 2026-12-11 23:10: il lavoro è affidato a una sessione a parte.
+- Da fare: costruisce backend-dev. Collaudano qa e security. Poi la richiesta sul sito.
+- Dopo l'unione: la migrazione a mano, con la firma di Nicola. Poi la prova vera su Pane Quotidiano.
+
+---
+Dettagli tecnici: sessione del lavoro `session_015BmpnY56mf8sn4n43cv9ZF` · costruttore `lib/agenzia/sito-finito/costruisci.ts` (striscia con almeno 4 foto, `latoDisegnato` su foto[2]) · foto da `store_media` in `leggi.ts`.
