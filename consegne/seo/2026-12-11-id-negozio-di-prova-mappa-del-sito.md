@@ -25,6 +25,11 @@ La vetrina dei negozi lo mostra ancora: per quello serve la card 282, che è tua
 Guardare la richiesta di unione sul sito e unirla, se ti va bene: https://github.com/NicolaeRotaru/mycity/pull/439. Unirla pubblica subito il sito vero.
 Quando vuoi: archiviare il negozio di prova dal pannello di amministrazione (card 282, rossa, ancora in attesa).
 
+## Aggiornamento delle 12:35
+Altre due sessioni hanno aperto PR sullo stesso lavoro: mycity#440 e mycity#437. Tutte e tre toccano gli stessi file.
+Il coordinamento delle sessioni indica la #440 come quella da tenere: toglie il negozio di prova anche dalla vetrina e da «Vicino a te».
+Si unisce una sola delle tre. Se tieni la #440, la #439 si chiude senza unirla.
+
 ## Cosa non ho verificato
 Non ho visto la mappa del sito pubblicata: cambia solo dopo l'unione e la pubblicazione.
 Non ho dati di Search Console: non so se Google ha già letto la pagina del negozio di prova.
