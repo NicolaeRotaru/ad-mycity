@@ -31,7 +31,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #339 — Decidi se i cinque ordini fermi del fornaio sono prove da annullare · ⏳ accodata 2026-12-11 12:07 · @dispatch
+### 🔴 #348 — Decidi se i cinque ordini fermi del fornaio sono prove da annullare · ⏳ accodata 2026-12-11 12:07 · @dispatch
 
 **In parole semplici.** Questa carta serve a chiudere in una volta sola i 5 ordini aperti del fornaio Pane Quotidiano. Sono fermi da 10 a 28 giorni e valgono 72,55 € in contanti, mai incassati. Vengono tutti dallo stesso account cliente, che ha fatto 6 ordini su 6 nella storia del sito. Consegne riuscite: 0. Un ordine è entrato alle 02:23 di notte, un altro è stato accettato alle 02:51. L'unico fattorino iscritto è sospeso. Sono indizi di ordini di prova, non prove: solo tu sai di chi è quell'account. Dati letti dal database l'11/12 alle 12:02. Questa carta sostituisce e assorbe la #259, che copriva solo l'ordine del 13/11.
 
@@ -1071,7 +1071,7 @@ Dettagli: quaderno `consegne/riparazioni/2026-11-12-sito-tutto/REGIA-ONDA-5.md`,
 
 ### 🟡 #259 — Dimmi cosa fare dell'ordine del 13 novembre, fermo nel negozio da venerdì · ⏳ accodata 2026-11-16 01:41 · @operations
 
-**Aggiornamento 2026-12-11 12:07:** questo ordine adesso sta nella carta #339, insieme agli altri 4 ordini aperti dello stesso account. Rispondi lì: una risposta decide tutti e 5.
+**Aggiornamento 2026-12-11 12:07:** questo ordine adesso sta nella carta #348, insieme agli altri 4 ordini aperti dello stesso account. Rispondi lì: una risposta decide tutti e 5.
 
 **Numero cambiato il 17/11:** nella richiesta del giro del 16/11 (#974) questa carta era la #256. Quel numero era già della carta dell'onda 3, accodata il 15/11 alle 11:35, e la 257 e la 258 sono nate dopo. Il primo numero libero è 259.
 
