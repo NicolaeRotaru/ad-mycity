@@ -14,11 +14,11 @@ Il conto: 61 senior svegliati, 61 file consegnati fra le 17:16 e le 17:26. In tu
 
 Il fatto che torna più spesso: la strada B di stanotte (niente partita IVA, niente incassi) rende muti una decina di senior dei soldi. Credito, garanzia, rating, revisore, investitori, banca: tutti dicono «oggi niente, ecco quando riaprire», col numero.
 
-Il secondo fatto: sei senior, ognuno dal suo campo, sono arrivati allo stesso punto sui fattorini. Il sito li paga a consegna, li segue col GPS e li fa votare: per un fattorino esterno è vietato o rischioso. È la card #342.
+Il secondo fatto: sei senior, ognuno dal suo campo, sono arrivati allo stesso punto sui fattorini. Il sito li paga a consegna, li segue col GPS e li fa votare: per un fattorino esterno è vietato o rischioso. È la card #369.
 
 ## Cosa cambia per te
 
-Cinque card nuove in coda, dalla #339 alla #343. Le più urgenti: il bonifico di lunedì 14/12 al fornaio (#339) e il pane che risulta esaurito dopo il primo ordine (#341).
+Cinque card nuove in coda, dalla #366 alla #370. Le più urgenti: il bonifico di lunedì 14/12 al fornaio (#366) e il pane che risulta esaurito dopo il primo ordine (#368).
 
 ## Cosa devi fare
 
