@@ -31,7 +31,7 @@ Sul credito vast.ai oggi ci sono 16,73 $: bastano per il pilota e per la strada 
 ## Cosa non ho verificato
 - **Un lavoro così grande non l'abbiamo mai fatto.** Sui tre noleggi del 6-7/12 la formula ha sbagliato al massimo del 3%. Ma quei lavori avevano 15-18 clip, e qui le clip sono da 300 a 900.
 - **L'ingrandimento a 1080p non è mai stato misurato da noi**: il tempo viene da misure di altri. Pesa circa un terzo del conto della strada A.
-- **Quante scene si buttano** l'ho stimato al 50% in più. Il 5/12 il giudice automatico ne ha promosse 1 su 8. Nel Tropico ne abbiamo tenute 3 su 5, e una l'abbiamo tolta dopo.
+- **Quante scene si buttano** l'ho stimato al 50% in più. Il 5/12 il giudice automatico ne ha promosse 1 su 8. Nel reel del Tropico due scene sono tornate foto ferme per i difetti. Nello spot una scena su tre è stata tolta dopo il montaggio.
 - Le parole al minuto della voce sono una stima: 145 al minuto. La licenza della musica per usi commerciali va controllata prima di pubblicare.
 - Non ho scritto il testo né la scaletta: senza sapere a cosa serve il video sarebbe lavoro buttato.
 

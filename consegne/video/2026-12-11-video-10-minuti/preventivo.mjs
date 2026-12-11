@@ -27,7 +27,7 @@ const VARIANTI = 3;                // tre tentativi per scena, il giudice scegli
 const QUOTA_EROE = 0.10;           // una scena su dieci rifatta col passaggio pieno, quello lento che rende di più
 const CAPITOLI = arg('capitoli', 5); // un lavoro per capitolo da 2 minuti, ognuno sulla sua scheda: girano insieme
 const PROVA_CORTA = 0.44;          // la prova corta obbligatoria prima di ogni lancio lungo (misurata: 0,36-0,44 $)
-const MARGINE_RIFARE_CLIP = 0.5;   // scene da rifare: il 5/12 il giudice ne ha promosse 1 su 8; nel Tropico ne sono rimaste 3 su 5
+const MARGINE_RIFARE_CLIP = 0.5;   // scene da rifare: il 5/12 il giudice ne ha promosse 1 su 8; nel reel del Tropico 2 scene tornate foto ferme, nello spot 1 su 3 tolta
 const MARGINE_RIFARE_FOTO = 0.2;
 
 // --- Voce e musica (AI Gateway, prezzi letti l'11/12/2026 15:10) ---
