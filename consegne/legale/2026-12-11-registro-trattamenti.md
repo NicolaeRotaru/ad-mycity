@@ -2,7 +2,7 @@
 data: 2026-12-11 17:30
 autore: dpo
 lavoro: t-fbf8f2
-tipo: registro dei trattamenti (art. 30 GDPR) — bozza tecnica
+tipo: registro dei trattamenti (art. 30 GDPR), bozza tecnica
 stato: bozza, validita finale da DPO/legale abilitato umano
 ---
 
@@ -22,10 +22,10 @@ Gli indirizzi IP tenuti da 6 mesi **non** sono un buco. Il sito dichiara 12 mesi
 I buchi veri sono altri tre: le attività da visitare, il servizio n8n che non compare nell'informativa, e chi è legalmente il titolare.
 
 ## Cosa devi fare
-1. Decidi chi è il titolare legale insieme alla card sulla partita IVA già in coda. Senza questo il registro ha la prima riga vuota.
-2. Decidi con l'avvocato come avvisare le 671 attività da visitare entro circa il 1/1/2027 (card 1 qui sotto). Fino ad allora nessuno telefona a quei numeri.
-3. Apri il pannello di Sliplane: leggi in che paese gira n8n e accetta il contratto privacy (card 6).
-4. Approva la raccolta dei contratti con i fornitori (card 4): è lavoro d'ufficio, non costa niente.
+- Decidi chi è il titolare legale insieme alla card sulla partita IVA già in coda. Senza questo il registro ha la prima riga vuota.
+- Decidi con l'avvocato come avvisare le 671 attività da visitare entro circa il 1/1/2027 (card 1 qui sotto). Fino ad allora nessuno telefona a quei numeri.
+- Apri il pannello di Sliplane: leggi in che paese gira n8n e accetta il contratto privacy (card 6).
+- Approva la raccolta dei contratti con i fornitori (card 4): è lavoro d'ufficio, non costa niente.
 
 ## Cosa non ho verificato
 - Non ho visto nessun contratto con i fornitori (DPA, cioè il contratto che obbliga il fornitore a proteggere i dati). Su tutti scrivo «DA CONFERMARE».
@@ -33,83 +33,83 @@ I buchi veri sono altri tre: le attività da visitare, il servizio n8n che non c
 - Non so se le variabili del titolare (P.IVA, sede) sono impostate sul sito in produzione.
 - Non so se la cancellazione notturna gira davvero ogni notte: è in calendario, ma non ho letto i suoi esiti.
 - I numeri sono quelli letti dall'AD oggi alle 17:15; io non ho interrogato il database.
-- Confidenza: alta sulle basi giuridiche dove il sito le dichiara già (circa 80%); media sulle schede nuove (attività da visitare, servizi SDG, circa 60%).
+- Confidenza alta, circa 80%, sulle basi giuridiche che il sito dichiara già. Confidenza media, circa 60%, sulle schede nuove: attività da visitare e servizi SDG.
 
 ---
 
-## Parte A — MyCity come titolare (decide perché e come si usano i dati)
+## Parte A: MyCity come titolare, cioè decide perché e come si usano i dati
 
 **Titolare del trattamento:** DA CONFERMARE (ragione sociale o ditta, P.IVA, sede, PEC). Lo conferma Nicola.
 Nota dell'AD (11/12 17:40): Nicola ha scelto di non aprire ancora la partita IVA (fatto `fiscale.partita-iva` nel registro dei fatti, card #330 della coda). Un titolare del trattamento serve lo stesso: chi gestisce MyCity oggi. Quale forma scrivere senza partita IVA lo dice il legale, insieme alla card #330.
 Oggi il sito legge questi dati da impostazioni di configurazione: se mancano, mostra solo il marchio.
-**Responsabile della protezione dei dati (DPO) designato:** DA CONFERMARE se è obbligatorio (dipende dalla scala del monitoraggio). Lo valuta il legale.
+**Responsabile della protezione dei dati, o DPO, designato:** DA CONFERMARE se è obbligatorio. Dipende dalla scala del monitoraggio. Lo valuta il legale.
 **Ultimo aggiornamento del registro:** 2026-12-11 17:30.
 
-### Scheda 1 — Clienti e ordini
+### Scheda 1: Clienti e ordini
 - **Finalità:** creare l'account, eseguire l'ordine, consegnarlo, gestire pagamento, rimborsi e reclami.
-- **Base giuridica:** contratto (art. 6.1.b) per ordine e consegna; obbligo di legge (art. 6.1.c) per fatture e contabilità; legittimo interesse (art. 6.1.f) per la prova di consegna e i reclami.
+- **Base giuridica:** contratto (art. 6.1.b) per ordine e consegna. Obbligo di legge (art. 6.1.c) per fatture e contabilità. Legittimo interesse (art. 6.1.f) per la prova di consegna e i reclami.
 - **Interessati:** clienti (buyer). Oggi 7 account cliente su 23 profili.
 - **Dati:** nome, telefono, indirizzo di consegna, email, storico ordini; posizione del rider durante la consegna; foto e firma alla consegna in contanti; IBAN solo per un rimborso con bonifico.
-- **Numeri veri:** 6 ordini dal 24/6/2026; 10 carrelli salvati; 6 carrelli abbandonati; 0 indirizzi salvati in rubrica.
-- **Destinatari:** il negozio che vende (titolare autonomo sui dati dell'ordine); il rider; Stripe (pagamenti); Supabase (database); Vercel (sito); Resend (email).
+- **Numeri veri:** 6 ordini dal 24/6/2026. 10 carrelli salvati. 6 carrelli abbandonati. 0 indirizzi salvati in rubrica.
+- **Destinatari:** il negozio che vende, titolare autonomo sui dati dell'ordine. Il rider. Stripe per i pagamenti, Supabase per il database, Vercel per il sito, Resend per le email.
 - **Fuori UE:** database a Parigi (UE). Stripe Payments Europe in Irlanda (UE). Vercel e Resend negli Stati Uniti, con clausole contrattuali standard (SCC, cioè il contratto-tipo della Commissione europea). DPA firmati: DA CONFERMARE.
-- **Conservazione:** 10 anni per ordini e fatture (obbligo fiscale, art. 2220 codice civile); posizione del rider cancellata alla chiusura dell'ordine; foto e firma 90 giorni dalla consegna o fino alla chiusura della contestazione; reclami fino alla prescrizione (10 anni).
-- **Sicurezza:** accesso per ruolo nel database (RLS), da verificare con @security; pagamenti con carta gestiti da Stripe, il sito non vede il numero della carta.
+- **Conservazione:** ordini e fatture 10 anni, per obbligo fiscale: art. 2220 codice civile. La posizione del rider è cancellata alla chiusura dell'ordine. Foto e firma restano 90 giorni dalla consegna, o fino alla chiusura della contestazione. I reclami restano fino alla prescrizione, cioè 10 anni.
+- **Sicurezza:** accesso per ruolo nel database (RLS), da verificare con @security. I pagamenti con carta li gestisce Stripe: il sito non vede il numero della carta.
 
-### Scheda 2 — Negozi: iscrizione e verifica d'identità (KYC)
+### Scheda 2: Negozi, iscrizione e verifica d'identità (KYC)
 - **Finalità:** iscrivere il negozio, verificare chi lo gestisce, pagargli gli incassi, rispettare gli obblighi fiscali.
-- **Base giuridica:** contratto (6.1.b); obbligo di legge (6.1.c) per dati fiscali; legittimo interesse alla sicurezza della piattaforma (6.1.f) per la verifica dell'identità.
+- **Base giuridica:** contratto (6.1.b). Obbligo di legge (6.1.c) per dati fiscali. Legittimo interesse alla sicurezza della piattaforma (6.1.f) per la verifica dell'identità.
 - **Interessati:** titolari e gestori dei negozi. Oggi 14 account negozio su 23 profili.
 - **Dati:** nome, data di nascita, codice fiscale, residenza, partita IVA, PEC, codice SDI, IBAN; documento d'identità e selfie.
 - **Numeri veri:** oggi 0 profili con codice fiscale, 0 con IBAN, 0 con documento caricato. I campi esistono ma sono vuoti.
-- **Destinatari:** Supabase; Stripe (conto collegato del negozio per i pagamenti); Commissione europea, servizio VIES (controlla la partita IVA: è un ente pubblico, non un nostro fornitore). L'esame dei documenti lo fa MyCity, nessun fornitore esterno.
+- **Destinatari:** Supabase. Stripe, con il conto collegato del negozio per i pagamenti. Commissione europea, servizio VIES: controlla la partita IVA. È un ente pubblico, non un nostro fornitore. L'esame dei documenti lo fa MyCity, nessun fornitore esterno.
 - **Fuori UE:** no per i dati KYC (database a Parigi). Stripe: UE.
-- **Conservazione:** documenti e selfie cancellati alla chiusura dell'account; domanda respinta 90 giorni; iscrizione lasciata a metà 30 giorni.
-- **Sicurezza:** archivio documenti con «misure rafforzate» secondo l'informativa: DA CONFERMARE con @security (cifratura, chi può aprire i file).
+- **Conservazione:** documenti e selfie cancellati alla chiusura dell'account. Domanda respinta: 90 giorni. Iscrizione lasciata a metà: 30 giorni.
+- **Sicurezza:** archivio documenti con «misure rafforzate» secondo l'informativa. DA CONFERMARE con @security: cifratura, chi può aprire i file.
 - **DPIA (valutazione d'impatto):** il confronto tra selfie e documento può diventare un dato biometrico, se fatto da una macchina. Va valutata **prima** del primo documento caricato. Oggi i documenti sono 0, quindi siamo in tempo.
 
-### Scheda 3 — Rider (fattorini)
+### Scheda 3: Rider (fattorini)
 - **Finalità:** iscrivere il rider, verificarne i requisiti, assegnargli le consegne, seguirle.
-- **Base giuridica:** contratto (6.1.b); legittimo interesse alla sicurezza (6.1.f) per i documenti.
+- **Base giuridica:** contratto (6.1.b). Legittimo interesse alla sicurezza (6.1.f) per i documenti.
 - **Interessati:** rider. Oggi 1 account rider.
 - **Dati:** nome, data di nascita, codice fiscale, tipo di mezzo, targa, scadenze di patente e assicurazione, certificato HACCP; posizione durante la consegna.
-- **Destinatari:** Supabase; Stripe (conto collegato per i pagamenti); Google Maps quando il rider tocca «Naviga» (Google è titolare autonomo).
+- **Destinatari:** Supabase. Stripe, con il conto collegato per i pagamenti. Google Maps quando il rider tocca «Naviga»: Google è titolare autonomo.
 - **Fuori UE:** no per il database. Google: DA CONFERMARE.
 - **Conservazione:** posizione cancellata alla chiusura dell'ordine; documenti come la scheda 2.
 - **Punto aperto:** il ruolo del rider non è deciso. I Termini lo chiamano «titolare autonomo», un altro testo dice «per conto di MyCity». Lo decide Nicola con il legale.
 
-### Scheda 4 — Tracciamento delle visite e analytics
+### Scheda 4: Tracciamento delle visite e analytics
 - **Finalità:** capire come si usa il sito, trovare errori, proteggere gli accessi.
-- **Base giuridica:** consenso (6.1.a, cookie analitici) per statistiche e registrazione delle sessioni; legittimo interesse (6.1.f) per sicurezza ed errori.
+- **Base giuridica:** consenso (6.1.a, cookie analitici) per statistiche e registrazione delle sessioni. Legittimo interesse (6.1.f) per sicurezza ed errori.
 - **Interessati:** visitatori anonimi e utenti registrati.
 - **Dati:** eventi di navigazione, percorso visitato, indirizzo IP, user agent (il nome del browser e del dispositivo), città, paese.
-- **Numeri veri:** 3.134 eventi dal 9/6/2026; 28 visitatori anonimi e 12 utenti registrati distinti; 1.261 eventi con IP, il più vecchio del 9/6/2026 (6 mesi).
-- **Destinatari:** Supabase; PostHog (statistiche e filmato delle sessioni, solo con consenso, testo oscurato); Sentry (errori); Google Analytics (solo se configurato e con consenso); Vercel (registri del server); Upstash (contatori anti-abuso, da 1 minuto a 24 ore).
+- **Numeri veri:** 3.134 eventi dal 9/6/2026. 28 visitatori anonimi e 12 utenti registrati distinti. 1.261 eventi con IP: il più vecchio è del 9/6/2026, cioè di 6 mesi fa.
+- **Destinatari:** Supabase. PostHog per statistiche e filmato delle sessioni, solo con consenso e con il testo oscurato. Sentry per gli errori. Google Analytics solo se configurato e con consenso. Vercel per i registri del server. Upstash per i contatori anti-abuso, da 1 minuto a 24 ore.
 - **Fuori UE:** PostHog, Sentry, Vercel, Upstash negli Stati Uniti con SCC. DPA firmati: DA CONFERMARE.
-- **Conservazione:** IP e user agent azzerati dopo 12 mesi; eventi di navigazione cancellati dopo 14 mesi; eventi di accesso cancellati dopo 12 mesi. Lo fa il lavoro notturno delle 5:00 di Piacenza (4:00 UTC).
+- **Conservazione:** IP e user agent azzerati dopo 12 mesi. Eventi di navigazione cancellati dopo 14 mesi. Eventi di accesso cancellati dopo 12 mesi. Lo fa il lavoro notturno delle 5:00 di Piacenza (4:00 UTC).
 - **Verdetto sugli IP:** 6 mesi sono dentro i 12 dichiarati. Non è un buco.
 
-### Scheda 5 — Consensi
-- **Finalità:** dimostrare che la persona ha dato (o tolto) il consenso a cookie, marketing e termini.
+### Scheda 5: Consensi
+- **Finalità:** dimostrare che la persona ha dato o tolto il consenso a cookie, marketing e termini.
 - **Base giuridica:** obbligo di dimostrare il consenso (art. 7.1, collegato al 6.1.c).
 - **Dati:** categoria del consenso (analytics, functional, marketing, privacy_terms), data, IP, user agent.
 - **Numeri veri:** 126 registrazioni di consenso.
 - **Destinatari:** Supabase.
 - **Conservazione:** la prova resta; IP e user agent azzerati dopo 24 mesi.
 
-### Scheda 6 — Email e notifiche
+### Scheda 6: Email e notifiche
 - **Finalità:** mandare email di servizio (ordine, account), notifiche nel sito e notifiche push.
-- **Base giuridica:** contratto (6.1.b) per le email di servizio; consenso (6.1.a) per newsletter e push.
-- **Numeri veri:** 12 email in coda; 47 notifiche; 0 iscrizioni push; 0 iscritti alla newsletter.
-- **Destinatari:** Resend (email, Stati Uniti con SCC); servizi push del browser (Apple, Google, Mozilla).
+- **Base giuridica:** contratto (6.1.b) per le email di servizio. Consenso (6.1.a) per newsletter e push.
+- **Numeri veri:** 12 email in coda. 47 notifiche. 0 iscrizioni push. 0 iscritti alla newsletter.
+- **Destinatari:** Resend per le email, negli Stati Uniti con SCC. Servizi push del browser: Apple, Google, Mozilla.
 - **Conservazione:** iscrizioni push cancellate quando la persona le spegne. Coda email e notifiche: DA CONFERMARE (non ho trovato una scadenza scritta). Lo conferma @tech.
 
-### Scheda 7 — Attività da visitare e agenti
+### Scheda 7: Attività da visitare e agenti
 - **Finalità:** trovare attività di Piacenza a cui proporre i servizi di MyCity, e organizzare le visite degli agenti.
 - **Base giuridica:** NON SCRITTA. Proposta (da validare da un avvocato abilitato): legittimo interesse (6.1.f), **solo per la visita di persona**. Servono tre cose: un test di bilanciamento scritto, i dati ridotti al necessario, e chi dice no tolto subito.
-- **Interessati:** titolari di attività (per una ditta individuale nome e telefono sono dati personali); agenti commerciali.
+- **Interessati:** titolari di attività: per una ditta individuale nome e telefono sono dati personali. Poi gli agenti commerciali.
 - **Dati:** nome dell'attività, indirizzo, telefono, sito, coordinate, punteggio, stato della visita; per gli agenti, account e prenotazioni.
-- **Numeri veri:** 671 attività prese da OpenStreetMap dal 1/12/2026; 89 su 671 hanno un telefono; 1 prenotata da un agente; 5 account agente; 34 inviti agente.
+- **Numeri veri:** 671 attività prese da OpenStreetMap dal 1/12/2026. 89 su 671 hanno un telefono. 1 è prenotata da un agente. 5 account agente. 34 inviti agente.
 - **Fonte dei dati:** OpenStreetMap, non la persona. Quindi serve l'informativa dell'art. 14 (dati non raccolti dall'interessato).
 - **Scadenza dell'informativa:** va data al primo contatto, e comunque entro un mese dall'arrivo dei dati. Vale la prima delle due. Le attività sono arrivate dal 1/12/2026: per le ditte col nome del titolare la scadenza è **circa il 1/1/2027**, visitate o no. Da oggi restano circa 21 giorni.
 - **Il problema dei numeri:** 5 agenti non fanno 671 visite in un mese. Due strade proposte: ① una lettera per posta con la sola informativa, senza promozione; ② togliere il nome della persona dalla scheda fino alla visita. Lo «sforzo sproporzionato» (art. 14.5.b, l'eccezione che esonera dall'informativa) è debole per un uso commerciale.
@@ -118,34 +118,34 @@ Oggi il sito legge questi dati da impostazioni di configurazione: se mancano, mo
 - **Punteggio:** il punteggio che decide l'ordine delle visite va scritto nell'informativa.
 - **Licenza OpenStreetMap (ODbL):** se i dati si mostrano fuori da MyCity serve la scritta «© OpenStreetMap contributors». È un obbligo di licenza, non una base giuridica privacy.
 - **Destinatari:** Supabase; gli agenti.
-- **Conservazione:** NON SCRITTA. Nessuna cancellazione automatica nel codice. Proposta (da validare): attività mai visitate cancellate 6 mesi dopo l'arrivo; visitate senza risposta, 12 mesi dopo la visita; chi dice no, subito. Di chi dice no restano solo nome e indirizzo in una lista «non ripassare».
-- **Lavori aperti collegati:** t-95d18b (base giuridica e informativa per le 671 attività) e t-acb868 (dire nell'informativa chi riceve la fila delle attività). Restano aperti.
+- **Conservazione:** NON SCRITTA. Nessuna cancellazione automatica nel codice. Proposta, da validare: attività mai visitate cancellate 6 mesi dopo l'arrivo. Visitate senza risposta: 12 mesi dopo la visita. Chi dice no: subito. Di chi dice no restano solo nome e indirizzo in una lista «non ripassare».
+- **Lavori aperti collegati:** t-95d18b, per base giuridica e informativa delle 671 attività. t-acb868, per dire nell'informativa chi riceve la fila delle attività. Restano aperti.
 
-### Scheda 8 — Servizi alle attività (SDG) e abbonamenti
-- **Finalità:** vendere e fornire alle attività i servizi digitali (sito, scheda, analisi, preventivo) e incassare l'abbonamento.
-- **Base giuridica:** contratto (6.1.b); obbligo di legge (6.1.c) per le fatture.
-- **Numeri veri:** 4 abbonamenti (con il codice cliente Stripe); 12 schede cliente; 12 analisi di negozi; 12 preventivi con codice.
-- **Destinatari:** Supabase; Stripe; n8n (automazioni, ospitato su Sliplane) che riceve i dati dell'attività per la «pagella»; Google PageSpeed (riceve l'indirizzo del sito, non dati di persone).
+### Scheda 8: Servizi SDG alle attività e abbonamenti
+- **Finalità:** vendere e fornire alle attività i servizi digitali, e incassare l'abbonamento. I servizi sono sito, scheda, analisi e preventivo.
+- **Base giuridica:** contratto (6.1.b). Obbligo di legge (6.1.c) per le fatture.
+- **Numeri veri:** 4 abbonamenti, con il codice cliente Stripe. 12 schede cliente. 12 analisi di negozi. 12 preventivi con codice.
+- **Destinatari:** Supabase. Stripe. n8n, il servizio di automazioni ospitato su Sliplane: riceve i dati dell'attività per la «pagella». Google PageSpeed, che riceve l'indirizzo del sito e non dati di persone.
 - **Fuori UE:** Sliplane GmbH ha sede a Berlino. La regione del server la sceglie chi lo crea. Ci sono Germania e Finlandia, ma anche Stati Uniti e Singapore. La regione del nostro server n8n non è scritta da nessuna parte: si legge solo nel pannello di Sliplane. Germania è un'ipotesi. Il DPA di Sliplane non è incluso in automatico: si accetta con un clic dal pannello. Nei file non c'è traccia che sia stato accettato. n8n non compare nell'informativa.
 - **Conservazione:** fatture 10 anni; schede e analisi DA CONFERMARE.
 
-### Scheda 9 — Sicurezza e registro delle azioni
+### Scheda 9: Sicurezza e registro delle azioni
 - **Finalità:** sapere chi ha fatto cosa (approvazioni, sospensioni, rimborsi), fermare abusi e frodi.
 - **Base giuridica:** legittimo interesse (6.1.f).
 - **Numeri veri:** 38 righe nel registro delle azioni, con IP.
-- **Destinatari:** Supabase; Upstash; Cloudflare (protezione e CAPTCHA, Stati Uniti con SCC).
+- **Destinatari:** Supabase. Upstash. Cloudflare per protezione e CAPTCHA, negli Stati Uniti con SCC.
 - **Conservazione:** chi, cosa e quando restano; IP, user agent e dettagli azzerati dopo 12 mesi.
 
-### Scheda 10 — Assistenza e messaggi
+### Scheda 10: Assistenza e messaggi
 - **Finalità:** rispondere alle richieste, gestire i messaggi tra cliente e negozio, ricevere segnalazioni di contenuti illeciti.
-- **Base giuridica:** legittimo interesse (6.1.f) per l'assistenza; obbligo di legge (6.1.c, regolamento europeo sui servizi digitali) per le segnalazioni.
+- **Base giuridica:** legittimo interesse (6.1.f) per l'assistenza. Per le segnalazioni, obbligo di legge (6.1.c, regolamento europeo sui servizi digitali).
 - **Numeri veri:** 1 messaggio; 0 richieste di cancellazione dell'account.
-- **Destinatari:** Supabase; Resend; Anthropic solo se il testo passa da una funzione AI (Stati Uniti con SCC).
+- **Destinatari:** Supabase. Resend. Anthropic solo se il testo passa da una funzione AI, negli Stati Uniti con SCC.
 - **Conservazione:** messaggi del modulo contatti 24 mesi; segnalazioni 12 mesi dalla decisione.
 
 ---
 
-## Parte B — MyCity come responsabile (tratta dati per conto dei negozi)
+## Parte B: MyCity come responsabile, cioè tratta dati per conto dei negozi
 Qui il negozio decide, MyCity esegue. La legge chiede un contratto scritto tra i due (art. 28 GDPR).
 
 | Trattamento per conto di | Dati | Numeri veri | Contratto art. 28 |
