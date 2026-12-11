@@ -1,7 +1,7 @@
 ---
 tipo: passaggio-di-regia
 campagna: 2026-12-11-duecento (normali, fine onda 1)
-da: session_015BmpnX2PnTTKufPCsLYxRo (regia quarto, passa la mano a circa 380 mila token)
+da: session_015BmpnX2PnTTKufPCsLYxRo (regia quarto, passa la mano a 412 mila token, 14,31 $)
 data: 2026-12-11 14:00
 ---
 
@@ -34,13 +34,13 @@ Sito: clone in `/home/user/mycity` (se manca: add_repo con push, `git clone --de
 
 ### Lo stato alle 14:00
 - Integrazione del sito `claude/gallant-babbage-b7k53y-duecento`: unione dei dieci rami da72c34 (zero conflitti), poi
-  tre revert dopo il controllore: 6dae05d (R04-014), f1ca186 (R04-016), 6fee797 (R10-001). Il verify dopo i revert e
-  la punta spinta sono scritti nel diario.
+  tre revert dopo il controllore: 6dae05d (R04-014), f1ca186 (R04-016), 6fee797 (R10-001). Verify dopo i revert verde (3027 file,
+  19092 prove); punta spinta 6fee797. Fermata 2 mandata all'AD alle 14:05.
 - `applica` a vuoto con C01: 142 voci, 75 si chiudono, 5 già riparate, 62 aperte, 99 nati (tutti minori: 44 dei
   riparatori, 51 dei collaudi, 4 del controllo). Prove SQL: 169 file verdi su 170; l'unico rosso è
   onda3-r10-salva-prodotto-colonne-nuove, uguale alla base (la voce aperta R09-009, che diceva «verde sulla base»).
-- Costi dell'onda 1 (listino, get_session): riparatori 189,73 $, collaudatori 90,22 $, controllori 10,52 $, regie
-  80,22 $ (la quarta 11,53 $ alle 13:53). Totale 370,69 $ su 500 $ di tetto: 4,63 $ per voce che regge.
+- Costi dell'onda 1 (listino, get_session): riparatori 189,73 $, collaudatori 90,22 $, controllori 11,07 $, regie
+  83,00 $ (la quarta 14,31 $). Totale 374,02 $ su 500 $ di tetto: 4,68 $ per voce che regge.
 - Riparatori R01-R10: vivi e fermi. Si archiviano quando Nicola unisce, o prima se la regista nuova lo decide (il loro
   lavoro è nell'integrazione e nei referti copiati).
 - La sorveglianza in sottofondo della regia quarto muore con la sua sessione: la regista nuova la rilancia all'onda 2.

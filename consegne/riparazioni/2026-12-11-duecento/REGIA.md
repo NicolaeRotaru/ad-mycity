@@ -73,10 +73,10 @@ Valgono sopra la skill, dove la stringono.
 - mycity: integrazione `claude/gallant-babbage-b7k53y-duecento`, riparatori `…-mNN`. Titoli N.. normali, D.. delicati, G.. gravi; tag `riparazione-2026-12-11-duecento` e `onda-N-<ruolo>`.
 
 ## Il prossimo passo (della regista nuova)
-Leggi `normali/passaggio-regia-4.md`: onda 1 unita e controllata, fermata 2 mandata all'AD. Si riparte dalla sua risposta e dal tetto di campagna, poi l'onda 2 (45 voci in bozza). Regia 1 ha passato la mano a 626 mila token, regia secondo a 272 mila, regia terzo a 377 mila, regia quarto a circa 380 mila.
+Leggi `normali/passaggio-regia-4.md`: onda 1 unita e controllata, fermata 2 mandata all'AD. Si riparte dalla sua risposta e dal tetto di campagna, poi l'onda 2 (45 voci in bozza). Regia 1 ha passato la mano a 626 mila token, regia secondo a 272 mila, regia terzo a 377 mila, regia quarto a 412 mila.
 
 ## Fatto finora
 - 2026-12-11 10:15-10:28 schede, N01-N10 aperte, piani approvati. Rilettura dei delicati: 113 veri, 165 leggeri.
 - 11:52 sei riparatori finiti, tre in giro di correzione, K01 e K02 archiviati (stima_usd onda 1: 500). Alle 12:14 la regia secondo passa la mano. R03 e R06 hanno consegnato, e così i giri di R02 e R05. K03 ha finito. Sono aperti K02 secondo e K04.
 - 12:55 tutti i collaudi nella cartella (K01-K04), R03 R06 R10 hanno annullato le voci che rompevano, R02 sta annullando la sua. La regia terzo passa la mano (passaggio 3).
-- 13:02-14:00 regia quarto: unione dei dieci rami senza conflitti, verify verde, controllore C01 sul sito unito: 3 voci rosse annullate col revert. Onda 1: 80 reggono su 142 (75 chiuse + 5 già a posto), 62 aperte, 99 nati minori, 370,69 $ (4,63 $ per voce che regge). Fermata 2 all'AD, passaggio 4.
+- 13:02-14:00 regia quarto: unione dei dieci rami senza conflitti, verify verde, controllore C01 sul sito unito: 3 voci rosse annullate col revert. Onda 1: 80 reggono su 142 (75 chiuse + 5 già a posto), 62 aperte, 99 nati minori, 374,02 $ (4,68 $ per voce che regge). Fermata 2 all'AD, passaggio 4.

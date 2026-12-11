@@ -239,10 +239,13 @@
    "onda": 1,
    "integrazione": "da72c34805e73a52564f633d2bf60900a3223767",
    "aperto": "2026-12-11 13:31",
-   "costo_usd": 10.14,
-   "referto": "controlli/C01.json (ricevuto con send_message, 13:52)"
+   "costo_usd": 10.69,
+   "referto": "controlli/C01.json (ricevuto con send_message, 13:52)",
+   "archiviato": "2026-12-11 13:58"
   }
  },
  "integrazione_onda_1": "da72c34805e73a52564f633d2bf60900a3223767",
- "integrazione_onda_1_dopo_i_revert": "6fee797 (da spingere dopo il verify)"
+ "integrazione_onda_1_dopo_i_revert": "6fee797022bc (spinta 14:03, verify verde: 3027 file, 19092 prove)",
+ "regista_quarto": "session_015BmpnX2PnTTKufPCsLYxRo",
+ "regista_quarto_costo_usd": 14.31
 }
