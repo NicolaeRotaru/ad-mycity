@@ -5,7 +5,7 @@
     "R08",
     "R02"
   ],
-  "aggiornato": "2026-12-11 12:40",
+  "aggiornato": "2026-12-11 13:05",
   "finita": true,
   "voci": [
     {
@@ -427,9 +427,9 @@
       ],
       "rimessa": {
         "uscita": 0,
-        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-d --base c7baba66b4d6551c04087382e34a1497237d77e3^ --file app/api/ai/catalog-apply/route.ts,app/api/ai/catalog-apply-bulk/route.ts,app/api/ai/catalog-batch/apply/route.ts,app/api/ai/catalog-chat/route.ts --prove tests/unit/riparazione-r02-regola-gastronomia-assistente.test.ts --json"
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R02 --base c7baba66b4d6551c04087382e34a1497237d77e3^ --file app/api/ai/catalog-apply/route.ts,app/api/ai/catalog-apply-bulk/route.ts,app/api/ai/catalog-batch/apply/route.ts,app/api/ai/catalog-chat/route.ts,app/api/ai/copilot/route.ts,app/api/ai/catalog-batch/start/route.ts --prove tests/unit/riparazione-r02-regola-gastronomia-assistente.test.ts,tests/unit/riparazione-r02-copilot-lotto-obbligo-radice.test.ts --json"
       },
-      "nota": "Stesso commit e stessa rimessa di R02-006: uscita 0. Le quattro rotte della prima parte sono coperte. Ma la voce nomina anche app/api/ai/copilot/route.ts:210 e app/api/ai/catalog-batch/start/route.ts:176, rimaste con select('id, name, slug, parent_id'). Il riparatore le dichiara innocue: lì non si scrive, ed è vero. Però il fix del registro dice select('*') anche lì, e in lib/ai/catalogBatch.ts:209 (file non di R02) il flag viene comunque scartato: il modello non vede i campi alimentari di una radice con l'obbligo. «Dichiarato innocuo» è una scelta del riparatore, non il fix scritto."
+      "nota": "Ricollaudo alla testa 7778fe1 (rimessa sulla voce intera: uscita 0; ognuna delle sei rotte, tolta da sola, fa diventare rossa la prova). Tutte e sei le rotte della voce leggono select('*') (catalog-apply:69, catalog-chat:342, apply-bulk:141, batch/apply:143, copilot:213, batch/start:176); quattro usano davvero la colonna. Le colonne di categories sono tutte pubbliche (regola «Anyone can view») e nessuna rotta le rimanda grezze; tsc pulito. Parziale, come dichiara il riparatore: nell'avvio del lotto il cambio oggi non ha effetto sul sito perché lib/ai/catalogBatch.ts:209 (file di un'altra sessione) toglie la colonna, e la prova nuova finge buildCatalogBatchRequests, quindi mostra che la colonna arriva lì, non che venga usata. Nel copilota la colonna non ha utilizzatori: il cambio non fa male. La stessa classe di difetto fuori dai file della voce è nei difetti nuovi (bozza da foto e creazione dalla chat)."
     },
     {
       "id": "R02-008",
@@ -464,7 +464,7 @@
     {
       "id": "R02-001",
       "chiave": "ai-endpoints|il filtro delle promesse non capisce le frasi coordinate né «n volte a settimana»",
-      "verdetto": "parziale",
+      "verdetto": "rompe_altro",
       "giudizio": "pieno",
       "lenti": [
         "chiude_tutta",
@@ -472,9 +472,9 @@
       ],
       "rimessa": {
         "uscita": 0,
-        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-c --base af556f27e2c2c907b4c177ca0d141e552a46ba7d^ --file lib/agenti/scheda.ts --prove tests/unit/riparazione-r02-promesse-fascia.test.ts --json"
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R02 --base af556f27e2c2c907b4c177ca0d141e552a46ba7d^ --file lib/agenti/scheda.ts --prove tests/unit/riparazione-r02-promesse-fascia.test.ts --json"
       },
-      "nota": "Rimessa sulla voce intera (da af556f2^ a d7b7bd3): uscita 0. Le frasi della voce ora sono prese («3 post e 2 video a settimana», «ogni settimana N post», «una volta a settimana un post», «2 volte a settimana per i video del mese» in Business). Il qa ha provato altre 40 frasi, e in lib/agenti/scheda.ts:300-326 restano due promesse settimanali che passano. «Ogni settimana pubblichiamo 3 post» passa in Base: «ogni settimana» conta solo a 3 parole dal numero (r.308). «Ti chiamiamo 3 volte a settimana per i post» passa anche lei: il post sta oltre le due parole guardate (r.322). C'è anche uno scarto falso nato con la correzione: «Ogni mese 8 post, ogni settimana un controllo» è scartata, perché il «settimana» dopo la virgola moltiplica per 4 gli 8 post (r.304)."
+      "nota": "Ricollaudo alla testa 7778fe1 (rimessa sulla voce intera: uscita 0, 7 prove). Chiusi i casi del primo collaudo «Ogni settimana pubblichiamo 3 post» (ora presa) e «Ogni mese 8 post, ogni settimana un controllo» (ora passa). Rompe altro: la ricerca in avanti fino a 8 parole dopo il numero (lib/agenti/scheda.ts:313-315) moltiplica per 4 qualunque «settimana» o «settimanale» che segue. Sonda mia, funzione della base 4234c20 contro quella di oggi, false alla base e vere oggi: «8 post e un controllo settimanale dei commenti.» nel Base, cioè il listino esatto; «8 post, e vi sentiamo una volta a settimana.» nel Base; «12 post pronti entro la prima settimana.» e «2 video brevi e una telefonata a settimana per decidere i temi.» nel Business. Uno scarto toglie un campo del su misura con «Scartato: …» fra gli avvisi (scheda.ts:464), e in pezzi-dell-ordine.ts:75 lo stesso testo sparisce in silenzio prima dell'ordine a SDG. Restano anche promesse non prese (qa, 64 frasi): «Pubblichiamo 3 volte a settimana sui vostri profili.» e «Postiamo 3 volte a settimana.» nel Base, perché vicino() cerca post o video solo nella finestra della riga 331; «Ti chiamiamo 3 volte a settimana per i post» del primo collaudo resta non presa e non è dichiarata; «Ogni settimana prepariamo e pubblichiamo 3 post.» (la «e» ferma la ricerca all'indietro, riga 309); «Ogni settimana un post e un video.» nel Business perde il video."
     },
     {
       "id": "R02-003",
@@ -487,9 +487,9 @@
       ],
       "rimessa": {
         "uscita": 0,
-        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-c --base 787bc534fe9b37b97a743c6e352127a4bdf4cead^ --file lib/agenzia/bozza-sito-ad.ts --prove tests/unit/riparazione-r02-bozza-sito-voti.test.ts --json"
+        "comando": "timeout 540 node cervello/prova-rimessa.mjs --repo /home/user/wt-R02 --base 787bc534fe9b37b97a743c6e352127a4bdf4cead^ --file lib/agenzia/bozza-sito-ad.ts --prove tests/unit/riparazione-r02-bozza-sito-voti.test.ts --json"
       },
-      "nota": "Rimessa sulla voce intera (da 787bc53^ a d0695e9): uscita 0. La rotta usa BozzaSitoInArrivo (route.ts:51); una bozza salvata si rilegge con lo schema senza filtro; «5 giorni su 7», «a 1,5 km» e le ore passano, i prezzi restano fermati. Il filtro però prende solo i voti in cifre: «4,6 su 5», «120 recensioni», ★★★★. Passano ancora «4/5 su Google», «quattro stelle», «cento recensioni su Google», «centoventi recensioni», «9 su 10 su Google» (UN_VOTO, bozza-sito-ad.ts:~49-60). La voce parla di «un voto letto su Google», in qualunque forma. Scarti falsi rari: «Siete 4 su 5 clienti fedeli»."
+      "nota": "Ricollaudo alla testa 7778fe1 (rimessa sulla voce intera: uscita 0, 22 prove). Ora prese «4/5 su Google», «quattro stelle», «cento recensioni», «centoventi recensioni», ★, «voto 4,8», «recensioni a 5 stelle», «4.9/5». La rotta usa BozzaSitoInArrivo su sottotitolo e sezioni, cioè tutto quello che il titolare vede; un no dà 400 con percorso e motivo come per i prezzi, e il negozio resta nell'elenco per rifarla. Parziale: passa ancora «9 su 10 su Google», che era nel primo collaudo (lib/agenzia/bozza-sito-ad.ts:47 accetta solo «su 5|cinque», 55-56 vogliono un decimale), e con lui «5/5 su TheFork», «voto 5», «un voto di 4 e mezzo su 5», «Centinaia di recensioni positive su Google». Scarti falsi: «Siete 4 su 5 clienti fedeli» (riga 47, dichiarato) e uno nuovo, «Un hotel a quattro stelle a due passi…» (riga 52). Da guardare, non verificato sui dati: il GET passa all'AD campi_della_scheda e punti_di_forza filtrati solo sui prezzi (lib/agenzia/bozze-in-attesa.ts:203-220), quindi un «120 recensioni» entra e poi viene rifiutato in uscita, forse a ogni giro."
     },
     {
       "id": "R02-004",
@@ -676,11 +676,11 @@
       "descrizione": "Nato con la correzione di R02-015: la deduplica è per stringa intera, quindi i motivi «X; Y» e «X» danno «X; Y; X»; con un solo prodotto il testo dice «1 prodotti». Visto dal qa con una prova temporanea."
     },
     {
-      "titolo": "Nel filtro delle promesse «Ogni mese 8 post, ogni settimana un controllo» viene scartata come promessa oltre il listino",
+      "titolo": "Il filtro delle promesse scarta frasi che stanno nel listino quando dopo il numero compare «settimana» o «settimanale»",
       "dimensione": "ai-endpoints",
       "severita": "minore",
-      "file": "lib/agenti/scheda.ts:304",
-      "descrizione": "Nato con la correzione di R02-001: il «settimana» dopo la virgola moltiplica per 4 anche gli 8 post del mese, e una frase giusta della scheda viene tolta. Visto dal qa provando 40 frasi alla testa di R02 (d0695e9)."
+      "file": "lib/agenti/scheda.ts:313-315",
+      "descrizione": "Nato con la correzione di R02-001. Il caso «Ogni mese 8 post, ogni settimana un controllo» del primo collaudo ora passa, ma è stato chiuso solo quell'ordine delle parole: la ricerca in avanti fino a 8 parole moltiplica per 4 qualunque «settimana» che segue il numero. Sonda alla testa 7778fe1 contro la base 4234c20, false alla base e vere oggi: «8 post e un controllo settimanale dei commenti.» (Base, il listino esatto), «8 post, e vi sentiamo una volta a settimana.» (Base), «12 post pronti entro la prima settimana.» e «2 video brevi e una telefonata a settimana per decidere i temi.» (Business). Lo scarto toglie un campo del su misura (scheda.ts:464) e in pezzi-dell-ordine.ts:75 fa sparire in silenzio il testo prima dell'ordine a SDG."
     },
     {
       "titolo": "Se la storia si salva ma la risposta si perde in rete, la foto si sposta in archivio e la storia mostra un'immagine rotta per 24 ore",
@@ -695,6 +695,27 @@
       "severita": "minore",
       "file": "lib/stripe/webhook/ordini.ts:180 · lib/stripe/webhook/fascia-al-pagamento.ts:66",
       "descrizione": "Nato con la correzione di R05-009. La fascia si giudica da adesso, non da quando sono nati gli ordini. Se il primo passaggio del webhook ha creato tutti gli ordini (con la fascia ancora buona) ed è caduto prima di chiudere il carrello, la riconsegna del giorno dopo trova la fascia passata e gli ordini già nati, e dice agli amministratori «va guardato a mano» anche se non c'è niente da guardare: magari sono ordini già consegnati. Letto nel codice dal qa, non riprodotto."
+    },
+    {
+      "titolo": "La bozza da foto e la creazione dalla chat non vedono l'obbligo degli alimenti della radice e buttano gli attributi",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "lib/products/draftFromVision.ts:147 · app/api/ai/catalog-create/route.ts:131 · app/api/ai/catalog-create-bulk/route.ts:114",
+      "descrizione": "Stessa classe di R02-007, fuori dai file della voce: draftFromVision toglie richiede_dichiarazioni_alimentari, e le due rotte di creazione leggono ancora 'id, name, slug, parent_id'. Una bozza da foto sotto una radice con l'obbligo e uno slug diverso da «alimentari» valida gli attributi su un elenco vuoto e li butta (nasce come bozza, quindi nessun rifiuto del database). Letto nel codice dal qa, non riprodotto."
+    },
+    {
+      "titolo": "Le schede prodotto dell'amministratore non mostrano Allergeni e Ingredienti sotto una radice con l'obbligo degli alimenti",
+      "dimensione": "api-backend",
+      "severita": "minore",
+      "file": "app/admin/products/new/page.tsx:47 · app/admin/products/[id]/edit/page.tsx:80 · app/seller/products/import/page.tsx:90",
+      "descrizione": "Leggono le categorie con la select stretta, senza richiede_dichiarazioni_alimentari: sotto una radice come «Gastronomia» i campi alimentari non compaiono e poi il database rifiuta la pubblicazione (migrazione 363). Letto nel codice dal qa, confidenza 60%; per l'importazione va visto anche righe-dal-file.ts:45."
+    },
+    {
+      "titolo": "Il filtro delle promesse non vede la frequenza separata dal numero da due punti",
+      "dimensione": "ai-endpoints",
+      "severita": "minore",
+      "file": "lib/agenti/scheda.ts:292",
+      "descrizione": "Il testo si spezza su [.;:!?], quindi «Ogni settimana: 4 post.» o «Business: 3 video a settimana» separano frequenza e numero e la promessa passa. C'era già alla base; un'IA scrive spesso così. Provato dal qa sulla funzione."
     }
   ],
   "fuori_collaudo": {
