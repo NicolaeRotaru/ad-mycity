@@ -56,8 +56,8 @@ colonna nuova, uscirebbe `non_fatto` con «serve migrazione: alter table …» n
 9. **Clona `ad-mycity` accanto al sito, in `../ad-mycity`.** Il freno dei subagenti del sito si spegne in silenzio
    se non trova quella cartella. Il comando è `git clone --depth 1 https://github.com/NicolaeRotaru/ad-mycity ../ad-mycity`.
    Se è rifiutato, vale la regola 8.
-10. **Una voce già tentata una volta torna con una condizione nuova.** La scheda riporta, sotto la voce, cosa ha
-    detto il collaudo o il controllore la volta prima. Quella nota è la tua prima prova: scrivila come prova che
+10. **Una voce già tentata una volta torna con una condizione nuova.** Il tuo primo messaggio, dopo la scheda, riporta
+    cosa ha detto il collaudo o il controllore la volta prima. Quella nota è la tua prima prova: scrivila come prova che
     diventa rossa sul sito di oggi, poi ripari. Una seconda caduta manda la voce a Nicola.
     Una prova comune adattata con un solo finto in più, senza attese nuove, di solito non torna rossa togliendo
     la correzione. In quel caso scrivi una prova tua, dedicata alla correzione, e lascia la prova comune com'è.
