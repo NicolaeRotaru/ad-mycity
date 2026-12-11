@@ -50,3 +50,4 @@ ferma R08 2ab7dc6
 ferma R09 6ef6dad
 ferma R10 0fa1b6b
 ferma R06 2dd805c
+ferma R02 0d1daef

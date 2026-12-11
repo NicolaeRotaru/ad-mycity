@@ -194,6 +194,7 @@
 2026-12-11 12:48 · regia · segnale «ramo fermo» di K02 secondo atteso (archiviato) · aggiunti ai noti i rami fermi dei finiti; R02 R06 R10 avvisano per messaggio
 2026-12-11 12:51 · R10 · 003 annullata (870a8bc, 014abdd, c6a7c1a) · guardia ✅ · referto ✅ · applica-migrazioni-mancanti.sh uguale alla base · 24,96 $ · pronto per l'unione
 2026-12-11 12:53 · R06 · annullate 005 008 009 011 012 014 (rompe_altro) e 010 (non_regge, stessa funzione di 008) con 18 revert · guardia ✅ · referto ✅ · rapporto, analisi, piano e sito dell'ordine uguali alla base · 26,92 $ · pronto per l'unione
+2026-12-11 12:57 · R02 · 001 annullata (3 revert) · guardia ✅ · referto ✅ · scheda.ts uguale alla base · la prova di 004 cambiata dopo il collaudo (e3b1cfb, solo la frase d'esempio, rimessa 0 dichiarata) · 16,63 $ · pronto per l'unione: tutti e dieci i rami pronti
 2026-12-11 12:58 · regia quarto · presa la mano (session_015BmpnX2PnTTKufPCsLYxRo) · scritto il mio id a R01-R10, all'AD e alla regia terzo (le chiedo i messaggi arrivati nel frattempo, poi la archivio)
 2026-12-11 13:00 · R02 · 001 annullata (e55105e, bbf56fe, 891b8d7) e prova di 004 riscritta senza il filtro tolto (e3b1cfb) · punta 0d1daef · guardia ✅ · referto ✅ · la prova di 004 cambiata dopo il collaudo: la guarda il controllore C01
 2026-12-11 13:01 · regia · referti R01-R10 copiati · applica a vuoto ✅: 142 voci, 78 si chiudono, 5 già riparate, 59 aperte, 95 nati · prova-unione ✅

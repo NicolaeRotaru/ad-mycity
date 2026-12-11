@@ -35,7 +35,7 @@ Sito: clone in `/home/user/mycity` (se manca: add_repo con push, `git clone --de
 | Ripar. | Punta (referto) | Costo | Esito per l'unione |
 |---|---|---|---|
 | R01 | 0500de5 | 9,94 $ | pronto |
-| R02 | ae5d667 | 15,25 $ + revert | **aspetta**: annulla i commit di 001 (rompe_altro al secondo collaudo). Chiesto 12:37 |
+| R02 | 0d1daef | 16,63 $ | pronto (001 annullata alle 12:53; la prova di 004 cambiata dopo il collaudo in e3b1cfb, solo la frase d'esempio: falla guardare al controllore) |
 | R03 | 4e4e101 | 25,37 $ | pronto (001 e 002 annullate, ricollaudo K03 2.0 verde) |
 | R04 | 8310b14 | 22,21 $ | pronto (007 regge al ricollaudo) |
 | R05 | 241966a | 17,24 $ | pronto |
@@ -61,7 +61,7 @@ I riparatori sono vivi e fermi: si archiviano dopo l'unione (regola dell'elenco 
 - La PR ad-mycity#1331 resta aperta (detto alla sessione «Revisione e merge PR»). Il ramo della regia ha main dentro (5ac95f6).
 
 ### Il prossimo passo (F3, in ordine)
-1. Scrivi il tuo id a R01-R10 (vivi) e all'AD. Aspetta R02: guardia-ramo e valida-referto sulla punta nuova.
+1. Scrivi il tuo id a R01-R10 (vivi) e all'AD. Tutti e dieci i rami sono pronti (R02 verificato alle 12:57).
 2. Copia i referti nella cartella: `for R in R01 … R10; do git -C /home/user/mycity show origin/<ramo>-m${R#R}:.riparazione/referto-$R.json > normali/referti/$R.json; done`.
 3. `applica --cartella normali --git /home/user/mycity` a vuoto: legge i quattro collaudi e dice chi si chiude.
 4. Unisci i dieci rami nell'integrazione `claude/gallant-babbage-b7k53y-duecento` del sito, partendo dalla base 4234c20, in ordine di numero.
@@ -73,7 +73,7 @@ I riparatori sono vivi e fermi: si archiviano dopo l'unione (regola dell'elenco 
    I rami fermi dei finiti sono già in `rossi-noti.txt`.
 
 ### Costi alle 12:55 (listino, da get_session)
-Regie 66,45 $ (47,11 + 8,43 + 10,91). Riparatori 175,37 $ (manca il revert di R02). Collaudatori 89,23 $
-(K01 12,77 · K02 15,41 · K03 23,38 · K02 secondo 14,41 · K04 21,17 · K03 2.0 2,09). Totale circa 331 $, sotto il tetto
+Regie 66,45 $ (47,11 + 8,43 + 10,91). Riparatori 176,75 $. Collaudatori 89,23 $
+(K01 12,77 · K02 15,41 · K03 23,38 · K02 secondo 14,41 · K04 21,17 · K03 2.0 2,09). Totale circa 332 $, sotto il tetto
 dell'onda di 500 $. Quota allowed, nessun uso extra. Reggono, contando i verdetti dei collaudi: circa 84 voci
 (numero vero da `applica`).
