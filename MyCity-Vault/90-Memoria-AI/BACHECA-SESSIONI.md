@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-11 00:16
+aggiornato: 2026-12-11 11:50
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-11 11:50 | AD (`session_015BmpnUrZdc8y6gYFW9ACsd`) | **Le prime 20 domande sui difetti del sito.** Risposte: 1 A (la pagina «Vendi su MyCity» aperta a tutti); 2 no, ma «Storie» in basso nel menu hamburger, «Sponsorizza» più in alto, «Analisi» e Copilot fra i servizi; 3 A; 4 A; 6 togliere consegna e prezzo del cliente dall'email al negozio; 7 A; 8 B; 9 no; 10 30 giorni; 11 B; 12 no; 13 sì; 15 A; 16 A; 18 B; 19 A; 20 B; 23 delegata all'AD («chiedi all'AD»), che sceglie B. La 5 e la 21 aspettano una spiegazione. La 9, la 11, la 12 e la 20 aspettano conferma dopo l'avviso legale. Elenco: `consegne/riparazioni/2026-12-11-duecento/risposte-domande.tsv` |
 | 2026-12-11 09:57 | AD (`session_01R8112MSzpvGPJSXcVvYVoo`) | **«se hai fatto tutto ed è tutto giusto, margia».** La richiesta del sito del pulsante è unita alle 09:57. Il pulsante resta spento finché qualcuno non preme «Migrazioni a mano». |
 | 2026-12-11 00:10 | AD (`session_01R8112MPrpG3vMDkGZAQ7W3`) | **«Strada B partita IVA».** Finché Nicola non apre la partita IVA, MyCity non incassa niente: niente canoni dell'abbonamento, niente 10% sugli ordini, la merce pagata intera al negozio. I prezzi del listino restano scritti, ma non si incassano. Nel registro: `fiscale.partita-iva`, e sospese `pricing.commissione`, `sdg.pagamento`, `pricing.abbonamento`, `pricing.mycity_gratuita`. Da chiedere ancora a un commercialista abilitato. |
 | 2026-12-10 23:37 | la sessione delle PR (`session_01R8112Nu3X3ExZo3ntwYSLt`) | **«controlla le pr, risolvile, chiedi alle sessioni se si posso margiare e fai il marge».** Le sessioni hanno confermato, e ho unito le richieste verdi. Alle 23:40 i mansionari dei senior (ad-mycity#1317). Alle 23:47 il giro della notizia (ad-mycity#1315). Alle 00:03 dell'11/12 la sveglia dei senior, spenta e in prova (ad-mycity#1323 e N8N#62). La pagina dell'Ufficio resta fuori: il sesto collaudo l'ha bocciata su pochi casi al bordo dello schermo, e la scelta è di Nicola. |
