@@ -16,7 +16,7 @@ fonti:
 
 # Come MyCity arriva a un milione l'anno, e quanto può lavorare da sola
 
-> **In due righe.** Per un milione di ricavi l'anno servono circa 834 attività abbonate, ma Piacenza ne ha 671 in lista: servono altre città.
+> **In due righe.** Per un milione di ricavi l'anno servono circa 1.017 attività abbonate, ma Piacenza ne ha 671 in lista: servono altre città.
 > La macchina fa da sola circa un quarto del lavoro oggi e circa il 60% al milione; le visite sul posto restano il collo di bottiglia.
 
 ## In parole semplici
@@ -24,16 +24,18 @@ fonti:
 Questo conto risponde a due domande: come si arriva a un milione, e quanto lavoro fa la macchina senza persone.
 Prendo «un milione» come **ricavi in un anno**, cioè i soldi che entrano, non l'utile che resta.
 
-Con il solo abbonamento da 100 euro al mese servono **834 attività che pagano**.
+Con il solo abbonamento da 100 euro al mese servono **1.017 attività che pagano**. È il conto prudente, coi 100 euro IVA compresa.
+Se il prezzo diventa «100 euro più IVA», ne bastano 834.
 Piacenza da sola non basta: nella lista da visitare ci sono 671 attività in tutto.
 Servono la provincia e altre 3-5 città come Piacenza: questa è un'ipotesi, non una decisione presa.
 
 Il punto debole non sono i ricavi, sono i costi delle visite sul posto.
-Oggi una squadra di SDG fa circa 70 visite al mese. Al milione ne servono almeno 22, con solo le visite degli abbonati.
+Oggi una squadra di SDG fa circa 70 visite al mese. Al milione ne servono almeno 26, con solo le visite degli abbonati.
 Se la versione gratis continua ad avere una visita al mese per sempre, le squadre diventano molte di più.
 
 Quanto utile resta? Dipende da un numero che non abbiamo: **quanto costa una visita di SDG**.
-Se costa 20 euro, al milione restano circa 360.000 euro. Se costa 35 euro, si va in perdita.
+Se costa 20 euro, al milione restano circa 123.000 euro. Se costa 25 euro, si va già in perdita.
+Il secondo costo che cresce è l'AI: al milione vale almeno 3.000-5.700 euro al mese, ed è un'ipotesi.
 
 La macchina oggi fa da sola circa **un quarto del lavoro** (stima tra 24% e 28%).
 Al milione può arrivare a **circa 60%** di tutta la catena, e a circa 80% della parte che si fa al computer.
@@ -44,7 +46,7 @@ Oggi però entrano **zero euro**. Non si incassa niente finché MyCity non apre 
 ## Cosa cambia per te
 
 Il milione è un problema di **capacità sul posto**, non di vendita.
-Ogni abbonato chiede 2 visite al mese. 834 abbonati chiedono circa 1.670 visite al mese.
+Ogni abbonato chiede 2 visite al mese. 1.017 abbonati chiedono circa 2.030 visite al mese.
 Prima di vendere oltre i primi 35 abbonati serve una seconda squadra di riprese.
 35 abbonati per 2 visite sono già le 70 visite di una squadra.
 
@@ -61,8 +63,8 @@ La versione gratis con una visita al mese per sempre è la riga di costo più gr
 - Il costo di una visita di SDG: **manca la fonte**. Le cifre da 20 e 35 euro sono ipotesi per mostrare il conto.
 - Le ore di lavoro per ogni passo della catena sono stime mie. Nessuno le ha misurate.
 - I tassi di conversione e di abbandono sono **ipotesi**: non c'è una sola misura vera nel database.
-- Se i 100 euro sono IVA compresa. Se sì, con l'IVA ordinaria al 22% restano circa 82 euro netti, e servono 1.017 abbonati.
-- Quanti contenuti al mese regge un solo piano Max dell'AI. Nessuno l'ha misurato.
+- **IVA: non deciso.** Nessuno ha deciso se i 100 euro sono IVA compresa, né chi li fattura. Uso 1.017 abbonati, l'ipotesi prudente. Lo chiude la tua risposta sulla partita IVA.
+- **Token dell'AI: manca la misura.** Il costo dell'AI a contenuto è un'ipotesi. Lo chiude una prova su 10 contenuti veri in un giro solo, misurati.
 - Il numero di attività della provincia viene da una ricerca web: è indicativo, e l'ambito del dato sul commercio non è chiaro.
 
 ---
@@ -80,11 +82,13 @@ La versione gratis con una visita al mese per sempre è la riga di costo più gr
 ### Fonte 1: l'abbonamento da solo
 
 Formula: 100 euro al mese × 12 mesi = 1.200 euro l'anno per ogni attività.
-1.000.000 ÷ 1.200 = 833,3. Quindi servono **834 attività che pagano tutto l'anno**.
+1.000.000 ÷ 1.200 = 833,3. Se il prezzo è «100 euro più IVA», servono **834 attività che pagano tutto l'anno**.
 
 Il primo mese è gratis una volta sola per attività (registro, listino). A regime pesa poco, ma nel primo anno ogni nuovo abbonato paga 11 mesi su 12.
 
-Se i 100 euro sono IVA compresa e MyCity versa l'IVA al 22%: 100 ÷ 1,22 = 82 euro netti. Allora servono 1.000.000 ÷ (82 × 12) = **1.017 attività**. Lo decide il regime fiscale, che è ancora aperto.
+Se i 100 euro sono IVA compresa: 100 ÷ 1,22 = 81,97 euro netti al mese, cioè 983,61 euro l'anno.
+Allora servono 1.000.000 ÷ 983,61 = **1.017 attività**. È il numero che uso nel conto, come consiglia @finanza.
+A un milione l'IVA ordinaria è obbligata: il regime forfettario vale fino a 85.000 euro di ricavi l'anno (norma generale, da confermare col commercialista).
 
 ### Fonte 2: la commissione del 10% sul marketplace, quando riparte
 
@@ -102,41 +106,43 @@ La consegna non fa guadagnare: quello che paga il cliente va al fattorino (regis
 
 Il registro conta **46 leve di ricavo mappate, nessuna aperta**: «nessun prezzo pubblicato finché non lo apre Nicola» (registro, leve potenziali).
 Il documento sul perché di MyCity indica welfare aziendale, carte regalo cittadine e buoni comunali come il vero vantaggio. Nessuna ha un prezzo deciso.
-Per questo nel conto valgono **zero**. Ogni 100.000 euro l'anno da queste fonti tolgono 83 abbonati dal fabbisogno (100.000 ÷ 1.200).
+Per questo nel conto valgono **zero**. Ogni 100.000 euro netti l'anno da queste fonti tolgono 102 abbonati dal fabbisogno (100.000 ÷ 983,61).
 
 ### Il mix che propongo come bersaglio
 
+Tutte le cifre sono **nette di IVA**, divise per 1,22.
+
 | Fonte | Quanto, con la formula | Ricavi l'anno |
 |---|---|---|
-| Abbonamento | 750 attività × 100 € × 12 mesi | 900.000 € |
-| Commissione 10% | 10% di 1.000.000 € di venduto l'anno | 100.000 € |
+| Abbonamento | 900 attività × 983,61 € l'anno | 885.250 € |
+| Commissione 10% | 10% di 1.400.000 € di venduto = 140.000 € lordi | 114.750 € |
 | Altre fonti | nessuna aperta oggi | 0 € |
 | **Totale** | | **1.000.000 €** |
 
-Cosa vuol dire il milione di venduto sul marketplace: 83.333 euro al mese, circa 5.460 ordini al mese a 15,27 euro, cioè circa 180 al giorno.
-Se vendono 400 negozi, fanno in media 208 euro al mese a testa tramite MyCity. Il numero 400 è un'ipotesi.
+Cosa vuol dire 1.400.000 euro di venduto sul marketplace: 116.667 euro al mese, circa 7.640 ordini al mese a 15,27 euro, cioè circa 255 al giorno.
+Se vendono 400 negozi, fanno in media 292 euro al mese a testa tramite MyCity. Il numero 400 è un'ipotesi.
 
 ### Piacenza basta? No.
 
 - **Bacino misurato:** 671 attività nella lista da visitare a Piacenza, di cui 657 da visitare e 14 escluse (database).
 - **Bacino della provincia:** 25.649 imprese attive al 30/9/2025 (Camera di commercio dell'Emilia, ricerca web, indicativo).
 - Nel commercio sono circa 5.464 attive. Il dato è del 2024 e l'ambito non è chiaro.
-- Anche convertendo il 100% della lista, 671 è meno di 750.
+- Anche convertendo il 100% della lista, 671 è meno di 900.
 - **Conversione da visita a pagante: ipotesi tra 10% e 20%.** Nel database non c'è una misura: non sappiamo quante delle 671 sono state visitate.
-- Al 15%, per 750 abbonati vanno visitate 750 ÷ 0,15 = **5.000 attività**. È più di sette volte la lista di Piacenza.
+- Al 15%, per 900 abbonati vanno visitate 900 ÷ 0,15 = **6.000 attività**. È quasi nove volte la lista di Piacenza.
 - Quindi serve la provincia intera più **3-5 città della stessa taglia**. È un'ipotesi: aprire altre città è una scelta tua, e il documento sul perché di MyCity parla di Piacenza.
 
 ### Le tappe, con un ordine di grandezza dei tempi
 
 1. **Oggi: 0 euro incassati al mese.** Bloccato dalla partita IVA.
 2. **Tappa 1: 10.000 euro al mese** = 100 attività × 100 euro (registro, obiettivo ricavi). Al 15% di conversione servono circa 670 attività visitate: tutta la lista di Piacenza.
-3. **Tappa 2: 83.333 euro al mese** = 1.000.000 ÷ 12. Sono circa 750 abbonati più 1.000.000 di venduto l'anno.
+3. **Tappa 2: 83.333 euro al mese** = 1.000.000 ÷ 12. Sono circa 900 abbonati più 1.400.000 euro di venduto l'anno. I 10.000 euro della tappa 1 sono lordi: netti sono 8.197.
 
 Quanto ci vuole, con tre ipotesi senza misura:
-- abbandono mensile degli abbonati: **ipotesi 3-5% al mese**. A 750 abbonati e 4% se ne vanno 30 al mese, da rimpiazzare solo per restare fermi.
+- abbandono mensile degli abbonati: **ipotesi 3-5% al mese**. A 900 abbonati e 4% se ne vanno 36 al mese, da rimpiazzare solo per restare fermi.
 - nuovi abbonati netti: **ipotesi 15 al mese** a Piacenza, **40 al mese** con più città.
 - Tappa 1: 100 ÷ 15 = circa **7 mesi dalla partita IVA aperta**.
-- Tappa 2: (750 − 100) ÷ 40 = circa 16 mesi in più. In tutto **circa 2 anni, più verosimilmente 2-3**, dalla partita IVA aperta.
+- Tappa 2: (900 − 100) ÷ 40 = circa 20 mesi in più. In tutto **circa 2 anni, più verosimilmente 2-3**, dalla partita IVA aperta.
 
 ## 2. I costi che crescono col milione
 
@@ -148,6 +154,7 @@ Quanto ci vuole, con tre ipotesi senza misura:
 | Ore per visita | manca la misura | ipotesi 2-3 ore |
 | Foto, video, storie, contenuti | fino a 300 foto, 100 video, 300 storie, 150 contenuti per abbonato (registro, listino) | l'AI è un canone, non un costo a pezzo (registro, uso dell'AI) |
 | Piano Max dell'AI | uno solo oggi | circa 218 € al mese (costi del 29/10, prezzo di listino) |
+| AI come costo a pezzo, al milione | ipotesi 30.000 contenuti al mese | ipotesi 0,10-0,20 € a contenuto: 3.000-5.700 € al mese (parere di @finops-costi-tech) |
 | Strumenti informatici | Vercel, Supabase, server, dominio | circa 300 € al mese oggi (costi del 29/10) |
 | Commercialista e INPS | con la partita IVA | circa 620-780 € al mese, stima da confermare (costi del 29/10) |
 | Stampa del kit del negozio | QR, vetrofania | **manca la fonte**: serve la fattura della copisteria |
@@ -157,42 +164,46 @@ PEC, firma digitale, notaio, assicurazioni e app store restano fuori dal conto p
 
 ### Il margine di un abbonato, con la formula
 
-Margine al mese = 100 € − 2 visite × costo della visita − quota di AI e strumenti.
-Se una visita costa 20 euro: 100 − 40 = circa **60 euro** prima della quota fissa.
-Se una visita costa 50 euro: 100 − 100 = **zero**.
-Il costo massimo di una visita per non perdere, senza versione gratis, è circa **50 euro**.
+Margine al mese, netto di IVA = 81,97 € − 2 visite × costo della visita − quota di AI e strumenti.
+Se una visita costa 20 euro: 81,97 − 40 = circa **42 euro** prima della quota fissa.
+Se una visita costa 41 euro: 81,97 − 82 = **zero**.
+Il costo massimo di una visita per non perdere, senza versione gratis, è circa **41 euro**.
 
 ### L'utile al milione: dipende da due numeri che non abbiamo
 
-Conto base: 900.000 € di abbonamenti, più 49.000 € che restano della commissione (49% di 100.000).
+Conto base: 885.250 € netti di abbonamenti. Dalla commissione conto zero margine.
+Il motivo: con l'IVA ordinaria il margine di un ordine da 15 euro va sotto zero (costi del 29/10).
 Strumenti al milione: **ipotesi 3.000 € al mese**, cioè 36.000 € l'anno. Oggi sono circa 300 € al mese.
+AI al milione: **ipotesi 5.700 € al mese**, il tetto alto dei 3.000-5.700 €, cioè 68.400 € l'anno.
 Commercialista e INPS: circa 9.400 € l'anno (780 × 12, stima).
-Visite degli abbonati: 750 × 2 × 12 = **18.000 visite l'anno**.
+Visite degli abbonati: 900 × 2 × 12 = **21.600 visite l'anno**.
 
 | Ipotesi | Visite l'anno | Utile prima delle tasse |
 |---|---|---|
-| visita a 20 €, versione gratis senza visite mensili | 18.000 | circa +544.000 € |
-| visita a 20 €, una attività gratis per ogni abbonato | 27.000 | circa +364.000 € |
-| visita a 35 €, una attività gratis per ogni abbonato | 27.000 | circa −41.000 € |
-| visita a 20 €, al 15% di conversione e tutte le altre restano gratis | 69.000 | circa −476.000 € |
+| visita a 20 €, versione gratis senza visite mensili | 21.600 | circa +339.000 € |
+| visita a 20 €, una attività gratis per ogni abbonato | 32.400 | circa +123.000 € |
+| visita a 35 €, una attività gratis per ogni abbonato | 32.400 | circa −363.000 € |
+| visita a 20 €, al 15% di conversione e tutte le altre restano gratis | 82.800 | circa −885.000 € |
 
-Come leggere l'ultima riga: con 5.000 attività visitate, 4.250 restano nella versione gratis.
-Se tutte tengono la visita al mese, sono 4.250 visite in più al mese senza un euro di ricavo.
-Con una attività gratis per abbonato, il costo massimo della visita per non perdere è circa **33 euro**.
+Come leggere l'ultima riga: con 6.000 attività visitate, 5.100 restano nella versione gratis.
+Se tutte tengono la visita al mese, sono 5.100 visite in più al mese senza un euro di ricavo.
+Con una attività gratis per abbonato, il costo massimo della visita per non perdere è circa **24 euro**.
 
 La versione gratis è un investimento: si giudica da quanti abbonati porta. Ma va misurata, non lasciata aperta.
 
 ### Il collo di bottiglia: chi va sul posto
 
 - Capacità di partenza: **70 visite al mese per squadra** (registro, listino).
-- 834 abbonati × 2 visite = 1.668 visite al mese ÷ 70 = **24 squadre**. Con 750 abbonati: 1.500 ÷ 70 = **22 squadre**.
-- Con una attività gratis per ogni abbonato: 2.250 visite al mese, cioè **33 squadre**.
+- 1.017 abbonati × 2 visite = 2.034 visite al mese ÷ 70 = **30 squadre**. Con 900 abbonati: 1.800 ÷ 70 = **26 squadre**.
+- Con una attività gratis per ogni abbonato: 2.700 visite al mese, cioè **39 squadre**.
 - MyCity non avrà mai dipendenti: il lavoro sul posto lo fanno partner come SDG (registro, zero dipendenti).
 - Oggi c'è **una squadra**. Già la tappa da 10.000 euro al mese chiede 200 visite al mese, cioè **3 squadre**.
 - Gli agenti che visitano per vendere sono 4 attivi e 1 sospeso (database). Fanno un altro lavoro: trovano e firmano, non riprendono.
 
-Secondo collo di bottiglia, più piccolo: l'AI. 750 abbonati possono chiedere fino a 112.500 contenuti e 225.000 storie al mese.
-Il registro dice: piano Max, mai pagare un'API. Se un piano non basta, servono più piani. **Manca la misura** del consumo per negozio.
+**Il secondo collo di bottiglia è l'AI, dopo le visite.** 900 abbonati possono chiedere fino a 135.000 contenuti al mese, più le storie.
+Un solo piano Max regge circa 1.150-2.150 contenuti al mese: è un'ipotesi di @finops-costi-tech.
+Al limite pieno, a 0,10-0,20 € a contenuto, sono 13.500-27.000 € al mese. Anche questa è un'ipotesi.
+Il registro dice: piano Max, mai pagare un'API. Comprare più piani è una scelta di Nicola.
 
 ## 3. Quanto MyCity si gestisce da sola, da 1 a 100%
 
@@ -298,7 +309,7 @@ Tutto il resto, comprese le ore di ogni passo, è una **stima ragionata, non una
 - **Chi:** la misura la faccio io con la risposta di Nicola. La proposta sul listino la preparano @pricing-scientist e @prodotto-servizi. Firma Nicola.
 - **Quanto:** zero euro per misurare.
 - **Quando:** misura entro il 15/01/2027, proposta subito dopo.
-- **Effetto:** decide se al milione restano circa 360.000 euro o si perde. È la leva più grande del conto.
+- **Effetto:** decide se al milione restano circa 123.000 euro o si perde. È la leva più grande del conto.
 
 ### Mossa 3 — Riempire la prima squadra con abbonati veri a Piacenza. Colore: giallo, rosso per ogni messaggio ai negozi.
 
@@ -309,10 +320,25 @@ Tutto il resto, comprese le ore di ogni passo, è una **stima ragionata, non una
 - **Quando:** primi 10 abbonati firmati entro il 15/01/2027, con la partita IVA aperta.
 - **Effetto:** 35 × 100 = 3.500 euro al mese, un terzo della tappa da 10.000.
 
-## Domande per i colleghi
+## I pareri dei colleghi
 
-- **Per @finanza:** i 100 euro del listino sono IVA compresa? Con quale regime fiscale? Cambia il numero di abbonati da 834 a 1.017.
-- **Per @finops-costi-tech:** quanti contenuti al mese regge un solo piano Max, prima di toccare il tetto?
+**@finanza.** Non è deciso se i 100 euro sono IVA compresa, né chi li fattura.
+MyCity senza partita IVA non può emettere fatture. Se SDG ne abbia una sua è ancora aperto.
+Per il conto consiglia 1.017 abbonati, coi 100 euro trattati come IVA compresa.
+Il numero 834 vale solo se Nicola fissa «100 euro più IVA».
+Se a fatturare è SDG, il ricavo di MyCity è solo la sua quota: il conto va rifatto.
+Fonti: registro dei fatti, voci del listino, della partita IVA e del pagamento SDG; card 297.
+
+**@finops-costi-tech.** Manca la misura dei token per contenuto.
+L'unico tetto misurato: il piano Max ha toccato il limite settimanale a circa 40 milioni di token, il 7-8/11.
+Due file non concordano su quanti giorni ci sono voluti: 4 oppure 2.
+Ipotesi: circa 173 milioni di token al mese per piano, 80-150 mila token a contenuto.
+Così un piano regge 1.150-2.150 contenuti al mese, cioè circa 0,10-0,20 euro a contenuto.
+Per 30.000 contenuti al mese servono 14-26 piani, circa 3.000-5.700 euro al mese.
+Il costo può scendere molto con tutti i negozi in un giro solo e il modello piccolo: non è misurato.
+Da verificare: se più piani Max si possono usare per i clienti, secondo le condizioni d'uso. Lo guarda @legale-privacy.
+Il passo che chiude il dubbio è quello scritto sopra, fra le cose non verificate.
+Fonti: audit dei token del 12/11, manuale dell'AD, costi del 29/10.
 
 ---
 
@@ -326,5 +352,6 @@ Tutto il resto, comprese le ore di ogni passo, è una **stima ragionata, non una
 - n8n: `MyCity-Vault/90-Memoria-AI/STATO.md` voce 2026-12-10 18:34 (flussi 21, 22, 24, 25 passati in vero; flusso 21 trova gli ordini fermi oltre 2 ore). Il catalogo `consegne/automazioni/n8n/workflows/` ha 50 file numerati in modo diverso dai flussi accesi: non l'ho usato come prova.
 - Bacino provinciale: Camera di commercio dell'Emilia, imprese attive in provincia di Piacenza 25.649 al 30/9/2025; commercio 5.464 attive (dato 2024). Fonti: https://www.emilia.camcom.it/promuovere-limpresa-e-il-territorio/informazione-economica/la-demografia-delle-imprese/le-imprese-a-piacenza e comunicati su https://tavolodigitale.camcom.it. Dato indicativo.
 - Pesi delle ore per abbonato al mese (stima): trovare 0,2; visita e firma 1,0; riprese 5,0; contenuti 8,0; approvazione 0,5; pubblicazione 1,0; incasso 0,2; assistenza 1,0; conti 0,3; decisioni 0,3. Totale 17,5. Autonomia oggi: 0,18 + 0,20 + 0 + 3,20 + 0,15 + 0,70 + 0 + 0,30 + 0,09 + 0 = 4,82 (27,5%). Al milione: 0,19 + 0,40 + 0,50 + 7,20 + 0,15 + 0,95 + 0,18 + 0,60 + 0,27 + 0,03 = 10,47 (59,8%).
-- Utile, formula: 900.000 + 49.000 − visite × costo visita − 36.000 − 9.360. Pareggio della visita: (949.000 − 45.360) ÷ 18.000 = 50,2 €; ÷ 27.000 = 33,5 €.
+- Utile, formula (netto di IVA): 885.250 + 0 di margine della commissione − visite × costo visita − 36.000 strumenti − 68.400 AI − 9.360 commercialista e INPS. Restano 771.490 prima delle visite. Pareggio della visita: 771.490 ÷ 21.600 = 35,7 €; ÷ 32.400 = 23,8 €.
+- Pareri: finanza (registro `pricing.abbonamento`, `fiscale.partita-iva`, `sdg.pagamento`, `sdg.abbonamenti`; card #297). finops-costi-tech (`consegne/audit/2026-11-12-conto-token-palestra.md` righe 11 e 31; `cervello/MANUALE-AD.md` righe 80-81; `consegne/finanza/2026-10-29-costi-e-commissioni.md` riga 76). Prova sui token: `node cervello/conto-token.mjs` su 10 contenuti.
 - Metodo dei costi a tempo: `MyCity-Vault/07-Agenti/kit/controllo-gestione-KIT.md` sezioni B e C.

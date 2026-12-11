@@ -34,3 +34,4 @@ Il cartellino dice solo quello che i senior timbrano. Un senior che lavora senza
 - 2026-12-06 23:23 · @rspp · FATTO · Consegnata la soglia: servo dal 1° fattorino approvato; pacchetto sicurezza entro 11/12
 - 2026-12-06 23:23 · @commercialista · FATTO · Prima mossa: 4 domande al commercialista abilitato su P.IVA, regime e fatture; servo da 5.000 €/mese
 - 2026-12-11 14:22 · @controllo-gestione · FACCIO · Come MyCity arriva a 1.000.000 euro e quanto si gestisce da sola (1-100%)
+- 2026-12-11 14:32 · @controllo-gestione · FATTO · Conto del milione (circa 1.017 abbonati, più città) e autonomia (circa 28% oggi, circa 60% al milione); card #339

@@ -33,10 +33,10 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ### 🔴 #339 — Dimmi quanto costa una visita di SDG, poi decidi se la versione gratis tiene una visita al mese · ⏳ accodata 2026-12-11 14:35 · @controllo-gestione
 
-Il conto del milione regge o crolla su un numero che non abbiamo: quanto costa a MyCity una visita di SDG sul posto. Con 750 abbonati e un'attività gratis per ogni abbonato, le visite sono circa 27.000 l'anno.
-- A 20 euro a visita il milione lascia circa 364.000 euro prima delle tasse.
-- A 35 euro a visita si perdono circa 41.000 euro.
-- Sopra circa 33 euro a visita non si sta in piedi.
+Il conto del milione regge o crolla su un numero che non abbiamo: quanto costa a MyCity una visita di SDG sul posto. Con 900 abbonati e un'attività gratis per ogni abbonato, le visite sono circa 32.400 l'anno.
+- A 20 euro a visita il milione lascia circa 123.000 euro prima delle tasse.
+- A 35 euro a visita si perdono circa 363.000 euro.
+- Sopra circa 24 euro a visita non si sta in piedi. Senza la visita mensile della versione gratis il limite sale a circa 36 euro.
 La riga di costo più grande è la versione gratis con una visita al mese per sempre: ogni attività che non si abbona costa una visita al mese senza un euro di ricavo.
 - Primo passo, tuo: dire come è pagata SDG (a visita, a ora o a mese) e quanto. Senza questo il conto resta un'ipotesi.
 - Secondo passo, dopo la misura: scegliere se la versione gratis tiene la visita al mese, la tiene solo per i primi mesi, o la sostituisce con le foto mandate dal negoziante.
