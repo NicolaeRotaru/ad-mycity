@@ -120,6 +120,8 @@
 | Drift registro agenti (`agent-registry-check.mjs`) | drift > 0 (orfani/conteggio) | AD | riallinea ORGANIGRAMMA.md/AGENTI.md/COMANDI ai 201 file reali | 🟡 |
 | Senior che lavorano (`utilizzo-senior.mjs --json`, `chiusura-loop.mjs --sonda`) | i senior con un esito negli ultimi 30 giorni calano rispetto alla pagella prima, o un motore di soldi è fermo da più di 30 giorni | capo-del-personale | pagella del senior + proposta di turno col preventivo di token | 🟢 pagella · 🟡 turno |
 | Mandato di un senior fatto da altri | l'AD o un collega ha fatto un lavoro del mandato di un senior (quaderni, richieste unite) | capo-del-personale | segnala all'AD chi è il proprietario e lo propone per il turno | 🟢 |
+| Flusso n8n finito in errore | un'esecuzione nuova in errore | operatore-automazioni | diagnosi, ripresa sicura o riparazione pronta | 🟡 |
+| Cambio entrato nel sito vero | cambi nuovi su main di mycity, una volta al giorno | release-manager | note di versione + giro della notizia ai senior dell'area | 🟡 |
 | Quaderno di un senior troppo pesante | > 20 KB | capo-del-personale | `node cervello/pota-quaderno.mjs --grandi --scrivi`: la storia va in `memoria-squadra/archivio/` parola per parola, in cima restano gli esiti dell'ultimo mese (mai cancellare) | 🟢 |
 | Lista d'attesa ferma (motore di soldi, 9/12) | 0 iscritti nuovi in 14 giorni (lista d'attesa via REST) | marketing | una mossa di acquisizione a costo zero, pronta da firmare (controllo del lunedì del capo del personale) | 🟡 |
 | Scontrino medio in calo (motore di soldi, 9/12) | −20% in 4 settimane (ordini via REST) | growth-monetizzazione | un esperimento di bundle o di soglia, pronto da firmare (controllo del lunedì) | 🟡 |
