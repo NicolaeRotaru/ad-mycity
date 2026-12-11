@@ -18,7 +18,8 @@ import { symlinkSync } from "node:fs";
 import {
   fileDaCampoSito, fileDaSchedaMacchina, assegnaOnda, controllaOnda, giudicaPercorso, importDi, percorsiNominati,
   regoleReferto, regoleCollaudo, campioneDi, decidi, chiaviDoppie, classifica, CONDIVISI_MACCHINA, RE_SPENTA, contaAsserzioni,
-  eccezioneFirmata, restringeIlSalto,
+  eccezioneFirmata, restringeIlSalto, primoNomeDopo, fasceDiNomi, nomiDellaFascia, ultimaMigrazioneFra, fileCheDecidono,
+  RISERVA_A_MANO, FASCIA_NOMI,
 } from "../riparazione-sessioni.mjs";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
@@ -1303,4 +1304,204 @@ test("onda 9 giro 5m (21/11) · un salto che si stringe soltanto non è una prov
     r = lancia("guardia-ramo", "r01", "R01", "--cartella", c, "--git", dir);
     assert.match(r.stdout, /prova spenta/, "una riga tolta vale per una sola riga aggiunta");
   } finally { rmSync(c, { recursive: true, force: true }); rmSync(dir, { recursive: true, force: true }); }
+});
+
+// ── Le migrazioni con il nome (11/12/2026, Nicola: «sì migrazioni») ─────────────────────────────────────
+// Il sito accetta solo NNN, NNN più una lettera, o NNN più una fila di «z» e una lettera, e le applica in
+// ordine di byte (LC_ALL=C sort). Le fasce di prima (1000-1009…) erano numeri a quattro cifre che il sito
+// rifiuta. La regola del sito è ricopiata qui A MANO, apposta: la prova non la chiede al programma (#34).
+const NOME_DEL_SITO = /^(\d{3}(?:z*[a-z])?)_[a-z0-9]+(?:_[a-z0-9]+)*\.sql$/;
+const ordineC = (nomi) => spawnSync("sort", [], { input: nomi.join("\n"), encoding: "utf8", env: { ...process.env, LC_ALL: "C" } }).stdout.trim().split("\n");
+
+test("migrazioni col nome · primoNomeDopo segue la fila che il sito accetta, nell'ordine di LC_ALL=C, senza saltarne", () => {
+  // Il metro indipendente: tutti i nomi del blocco 999 fino a quattro «z» più una lettera, messi in fila da `sort`.
+  const tutti = ["999"];
+  for (let k = 0; k <= 4; k++) for (const l of "abcdefghijklmnopqrstuvwxyz") tutti.push(`999${"z".repeat(k)}${l}`);
+  const inFila = ordineC([...new Set(tutti)].map((n) => `${n}_x.sql`).reverse()).map((f) => f.slice(0, f.indexOf("_")));
+  const catena = ["999"];
+  while (catena.length < inFila.length) catena.push(primoNomeDopo(catena.at(-1)));
+  assert.deepEqual(catena, inFila);
+  for (const n of catena) assert.match(`${n}_una_migrazione.sql`, NOME_DEL_SITO, n);
+  assert.equal(primoNomeDopo("999zt"), "999zu");
+  assert.equal(primoNomeDopo("999zz"), "999zza");
+  assert.equal(primoNomeDopo("999zzy"), "999zzz");
+  assert.equal(primoNomeDopo("999zzz"), "999zzza");
+});
+
+test("migrazioni col nome · dopo un nome che il sito rifiuta si va comunque oltre, e l'ultima conta ogni file .sql", () => {
+  // «999zz9_» il sito lo rifiuta, ma lo applica lo stesso (applica ogni .sql): la fascia nuova va dopo anche lui.
+  const ultima = ultimaMigrazioneFra(["migrations/245_x.sql", "migrations/999zt_y.sql", "migrations/999zz9_strano.sql", "migrations/sotto/999zzz_no.sql", "lib/999zzz_no.sql"]);
+  assert.equal(ultima, "999zz9");
+  assert.equal(primoNomeDopo(ultima), "999zza");
+  assert.equal(ultimaMigrazioneFra(["lib/a.ts"]), "");
+  assert.equal(primoNomeDopo("999zz~"), null, "oltre la «z» il blocco 999 è finito, e non c'è un blocco dopo");
+  // Ogni nome nuovo viene dopo l'ultimo file VERO nell'ordine di `sort`, anche se quel file ha un nome storto.
+  for (const strano of ["999zt9", "999zz9", "999zzab", "1000"]) {
+    const nuovo = primoNomeDopo(strano);
+    assert.deepEqual(ordineC([`${nuovo}_nuova.sql`, `${strano}_vecchia.sql`]), [`${strano}_vecchia.sql`, `${nuovo}_nuova.sql`], strano);
+  }
+});
+
+test("migrazioni col nome · le fasce di nomi sono strette, una dopo l'altra, e non si toccano", () => {
+  const fasce = fasceDiNomi(12, "999zz");
+  assert.equal(fasce.length, 12);
+  assert.deepEqual(fasce[0], ["999zza", "999zzc"]);
+  assert.deepEqual(fasce[1], ["999zzd", "999zzf"]);
+  for (let i = 0; i < fasce.length; i++) {
+    assert.equal(nomiDellaFascia(fasce[i]).length, FASCIA_NOMI, String(fasce[i]));
+    if (i) assert.equal(primoNomeDopo(fasce[i - 1][1]), fasce[i][0], "nessun nome perso fra due fasce");
+  }
+  assert.deepEqual(nomiDellaFascia(["999zzy", "999zzza"]), ["999zzy", "999zzz", "999zzza"]);
+});
+
+test("migrazioni col nome · una migrazione vecchia con la lettera non decide di chi è la voce", () => {
+  assert.deepEqual(fileCheDecidono(["lib/a.ts", "migrations/999zl_il_debito.sql", "migrations/100_x.sql"]), ["lib/a.ts"]);
+  const r = assegnaOnda([voce("a", "grave", ["lib/a.ts", "migrations/999zl_il_debito.sql"], "x"), voce("b", "grave", ["lib/b.ts", "migrations/999zl_il_debito.sql"], "y")], { sessioni: 2 });
+  assert.deepEqual(r.rimandate, [], "due voci che citano la stessa migrazione vecchia non si scontrano");
+});
+
+// Un deposito finto «come il sito»: le migrazioni di oggi finiscono a 999zt, più una vecchia a cifre.
+function depositoDelSito() {
+  const d = depositoFinto();
+  d.scrivi("migrations/999zs_le_richieste.sql", "select 1;\n");
+  d.scrivi("migrations/999zt_il_sito_dal_pulsante.sql", "select 1;\n");
+  d.g("add", "-A"); d.g("commit", "-qm", "le migrazioni di oggi");
+  return { ...d, base: d.g("rev-parse", "HEAD") };
+}
+
+test("migrazioni col nome · dividi dà a ogni sessione del sito una fascia di nomi dopo 999zz, la scheda la dice, la copertura la controlla", () => {
+  const { dir, base } = depositoDelSito();
+  const c = mkdtempSync(join(tmpdir(), "riparazione-nomi-"));
+  try {
+    writeFileSync(join(c, "perimetro.json"), JSON.stringify({ casa: "sito", profilo: "tutto", lavorabili: [
+      { chiave: "x|a", gravita: "minore", dimensione: "x", titolo: "a", file: ["lib/a.ts"] },
+      { chiave: "y|b", gravita: "minore", dimensione: "y", titolo: "b", file: ["lib/b.ts"] },
+    ] }));
+    let r = lancia("dividi", "--cartella", c, "--repo", dir, "--base", base, "--sessioni", "2");
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    const piano = JSON.parse(readFileSync(join(c, "piano.json"), "utf8"));
+    const fasce = Object.values(piano.onde[0].sessioni).map((s) => s.migrazioni);
+    // Con l'ultima a 999zt restano liberi i sei nomi dopo (999zu…999zz) per chi scrive a mano: si parte da 999zza.
+    assert.equal(RISERVA_A_MANO, 6);
+    assert.deepEqual(fasce, [["999zza", "999zzc"], ["999zzd", "999zzf"]]);
+    for (const [a, b] of fasce) for (const n of [a, b]) assert.match(`${n}_x.sql`, NOME_DEL_SITO);
+    r = lancia("schede", "--cartella", c, "--repo", dir, "--onda", "1");
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    const scheda = readFileSync(join(c, "schede", "R01.md"), "utf8");
+    assert.match(scheda, /999zza, 999zzb, 999zzc/);
+    assert.match(scheda, /migrations\/999zza_la_regola_nuova\.sql/);
+    assert.doesNotMatch(scheda, /da 1000/);
+    // La copertura: fasce giuste → nessun rosso sulle migrazioni (il registro finto non c'è: resta «in attesa»).
+    r = lancia("copertura-prima", "--cartella", c, "--repo", dir, "--onda", "1", "--registro", join(c, "nessun-registro.json"));
+    assert.equal(r.status, 3, r.stdout);
+    assert.doesNotMatch(r.stdout, /fascia/);
+    // Una fascia che non parte sopra l'ultima migrazione alla base è rossa.
+    piano.onde[0].sessioni.R01.migrazioni = ["999zs", "999zu"];
+    writeFileSync(join(c, "piano.json"), JSON.stringify(piano));
+    r = lancia("copertura-prima", "--cartella", c, "--repo", dir, "--onda", "1", "--registro", join(c, "nessun-registro.json"));
+    assert.equal(r.status, 1, r.stdout);
+    assert.match(r.stdout, /R01: la fascia 999zs-999zu non parte sopra l'ultima migrazione esistente \(999zt\)/);
+  } finally { rmSync(dir, { recursive: true, force: true }); rmSync(c, { recursive: true, force: true }); }
+});
+
+test("migrazioni col nome · dividi all'onda 2 parte dopo le fasce dell'onda 1, anche quelle non usate", () => {
+  const { dir, base } = depositoDelSito();
+  const c = mkdtempSync(join(tmpdir(), "riparazione-nomi-onda2-"));
+  try {
+    writeFileSync(join(c, "perimetro.json"), JSON.stringify({ casa: "sito", profilo: "tutto", lavorabili: [
+      { chiave: "x|a", gravita: "grave", dimensione: "x", titolo: "a", file: ["lib/a.ts"] },
+      { chiave: "y|b", gravita: "grave", dimensione: "y", titolo: "b", file: ["lib/b.ts"] },
+      { chiave: "z|ponte", gravita: "minore", dimensione: "z", titolo: "ponte", file: ["lib/a.ts", "lib/b.ts"] },
+    ] }));
+    let r = lancia("dividi", "--cartella", c, "--repo", dir, "--base", base, "--sessioni", "2");
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    r = lancia("dividi", "--cartella", c, "--repo", dir, "--base", base, "--onda", "2", "--sessioni", "1");
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    const piano = JSON.parse(readFileSync(join(c, "piano.json"), "utf8"));
+    assert.deepEqual(piano.onde.map((o) => Object.values(o.sessioni).map((s) => s.migrazioni)), [[["999zza", "999zzc"], ["999zzd", "999zzf"]], [["999zzg", "999zzi"]]]);
+  } finally { rmSync(dir, { recursive: true, force: true }); rmSync(c, { recursive: true, force: true }); }
+});
+
+const ctxNomi = (extra = {}) => ctxBase({
+  fascia: ["999zza", "999zzc"],
+  esisteAllaBase: (p) => ["lib/a.ts", "migrations/999zt_il_sito.sql", "migrations/100_vecchia.sql"].includes(p),
+  ...extra,
+});
+
+test("migrazioni col nome · la guardia vuole un nome della fascia, che il sito accetti, e mai una migrazione già esistente", () => {
+  const ctx = ctxNomi();
+  for (const p of ["migrations/999zza_la_regola.sql", "migrations/999zzb_i_permessi.sql", "migrations/999zzc_i_dati_2.sql"]) assert.equal(giudicaPercorso(p, ctx), null, p);
+  const casi = {
+    "migrations/999zzd_della_sessione_dopo.sql": /il nome 999zzd è fuori dalla fascia 999zza-999zzc/,
+    "migrations/999zu_nel_posto_lasciato_a_mano.sql": /il nome 999zu è fuori dalla fascia/,
+    "migrations/1000_a_quattro_cifre.sql": /il sito non accetta questo nome/,
+    "migrations/999zza_Con_Le_Maiuscole.sql": /il sito non accetta questo nome/,
+    "migrations/999zzab_due_lettere.sql": /il sito non accetta questo nome/,
+    "migrations/999zt_il_sito.sql": /già esistente non si modifica/,
+    "migrations/100_vecchia.sql": /già esistente non si modifica/,
+  };
+  for (const [p, re] of Object.entries(casi)) assert.match(String(giudicaPercorso(p, ctx)), re, p);
+  assert.match(String(giudicaPercorso("migrations/999zza_x.sql", ctxNomi({ fascia: null }))), /non ha una fascia/);
+  assert.match(String(giudicaPercorso("migrations/999zza_x.sql", ctxNomi({ fascia: ["999zza", 7] }))), /non si legge/);
+});
+
+test("migrazioni col nome · un piano vecchio con la fascia a numeri si giudica come prima", () => {
+  // La campagna del 11/12 (consegne/riparazioni/2026-12-11-duecento) ha 1000-1099 ed è in corso: non cambia niente,
+  // tranne che una migrazione già esistente con la lettera non si modifica più.
+  const ctx = ctxNomi({ fascia: [1000, 1009] });
+  assert.equal(giudicaPercorso("migrations/1003_nella_fascia.sql", ctx), null);
+  assert.match(String(giudicaPercorso("migrations/1010_fuori.sql", ctx)), /il numero 1010 è fuori dalla fascia 1000-1009/);
+  assert.equal(giudicaPercorso("migrations/999zu_nuova_con_la_lettera.sql", ctx), null, "come prima: la fascia a numeri non guarda i nomi con la lettera");
+  assert.match(String(giudicaPercorso("migrations/999zt_il_sito.sql", ctx)), /già esistente non si modifica/);
+});
+
+test("migrazioni col nome · la copertura controlla le fasce di nomi: sovrapposte, sotto l'ultima, mescolate, storte", () => {
+  const sess = (migrazioni, n) => ({ voci: [{ id: `${n}-001`, chiave: `k${n}`, file: [`lib/${n}.ts`] }], file: [`lib/${n}.ts`], migrazioni });
+  const onda = (a, b) => ({ onda: 1, candidate: ["kR01", "kR02"], sessioni: { R01: sess(a, "R01"), R02: sess(b, "R02") }, rimandate: [], regia: [] });
+  const rossi = (o, ultima = "999zt") => controllaOnda(o, { candidate: o.candidate, casa: "sito", maxMigrazione: 999, ultimaMigrazione: ultima }).join("\n");
+  assert.equal(rossi(onda(["999zza", "999zzc"], ["999zzd", "999zzf"])), "");
+  assert.match(rossi(onda(["999zza", "999zzc"], ["999zzc", "999zze"])), /R02: la fascia 999zzc-999zze si sovrappone a quella di R01/);
+  assert.match(rossi(onda(["999zr", "999zt"], ["999zzd", "999zzf"])), /R01: la fascia 999zr-999zt non parte sopra l'ultima migrazione esistente \(999zt\)/);
+  assert.match(rossi(onda(["999zzc", "999zza"], ["999zzd", "999zzf"])), /R01: fascia di migrazioni rovesciata 999zzc-999zza/);
+  assert.match(rossi(onda([1000, 1009], ["999zzd", "999zzf"])), /le fasce mescolano numeri \(R01\) e nomi \(R02\)/);
+  assert.match(rossi(onda(["999zza", "1000"], ["999zzd", "999zzf"])), /R01: la fascia \["999zza","1000"\] non è fatta di nomi/);
+  // Il piano vecchio a numeri: gli stessi rossi di prima, misurati sul numero più alto.
+  assert.equal(rossi(onda([1000, 1009], [1010, 1019])), "");
+  assert.match(rossi(onda([990, 999], [1010, 1019])), /R01: la fascia 990-999 non parte sopra l'ultima migrazione esistente \(999\)/);
+});
+
+test("migrazioni col nome · guardia-ramo su un ramo vero: la migrazione nella fascia passa, quella della sessione dopo no", () => {
+  const { dir, g, scrivi, base } = depositoDelSito();
+  const c = cartellaCampagna(base);
+  try {
+    const piano = JSON.parse(readFileSync(join(c, "piano.json"), "utf8"));
+    piano.onde[0].sessioni.R01.migrazioni = ["999zza", "999zzc"];
+    piano.onde[0].sessioni.R02.migrazioni = ["999zzd", "999zzf"];
+    writeFileSync(join(c, "piano.json"), JSON.stringify(piano));
+    g("checkout", "-q", "-b", "r01", base);
+    scrivi("lib/a.ts", "export const a = 2;\n");
+    scrivi("migrations/999zza_la_regola_nuova.sql", "select 2;\n");
+    g("add", "-A"); g("commit", "-qm", "R01-001 la riparazione con la sua migrazione");
+    scrivi(".riparazione/referto-R01.json", "{}\n"); g("add", "-A"); g("commit", "-qm", "il referto");
+    let r = lancia("guardia-ramo", "r01", "R01", "--cartella", c, "--git", dir);
+    assert.equal(r.status, 0, r.stdout);
+    scrivi("migrations/999zzd_ruba_il_nome_di_r02.sql", "select 3;\n");
+    g("add", "-A"); g("commit", "-qm", "R01-001 una seconda migrazione");
+    r = lancia("guardia-ramo", "r01", "R01", "--cartella", c, "--git", dir);
+    assert.equal(r.status, 1, r.stdout);
+    assert.match(r.stdout, /999zzd_ruba_il_nome_di_r02\.sql: il nome 999zzd è fuori dalla fascia 999zza-999zzc/);
+  } finally { rmSync(dir, { recursive: true, force: true }); rmSync(c, { recursive: true, force: true }); }
+});
+
+test("migrazioni col nome · copertura-prima su un piano vecchio a numeri: il numero più alto si legge anche se ci sono nomi con la lettera", () => {
+  const { dir, base } = depositoDelSito();
+  const c = cartellaCampagna(base);
+  try {
+    const piano = JSON.parse(readFileSync(join(c, "piano.json"), "utf8"));
+    piano.onde[0].sessioni.R01.migrazioni = [240, 249]; // sotto la 245_x.sql del deposito
+    writeFileSync(join(c, "piano.json"), JSON.stringify(piano));
+    const r = lancia("copertura-prima", "--cartella", c, "--repo", dir, "--onda", "1", "--registro", join(c, "nessun-registro.json"));
+    assert.equal(r.status, 1, r.stdout);
+    assert.match(r.stdout, /R01: la fascia 240-249 non parte sopra l'ultima migrazione esistente \(245\)/);
+  } finally { rmSync(dir, { recursive: true, force: true }); rmSync(c, { recursive: true, force: true }); }
 });

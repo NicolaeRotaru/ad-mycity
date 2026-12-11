@@ -165,8 +165,9 @@ andati in rilettura, non in lavoro. Quindi:
   `serve_file_altrui`. Mai spegnerla, saltarla (`.skip`) o indebolirla per farla passare.
 - La guardia guarda **il risultato del ramo**: un file toccato per sbaglio e rimesso com'era non ti fa rosso,
   te lo elenca e basta. Un file altrui cambiato davvero resta rosso.
-- **Le migrazioni:** mai modificare una migrazione esistente. Se serve, una nuova nella tua fascia
-  (`migrations/<numero>_<nome>.sql`). Non si applicano: lo decide Nicola.
+- **Le migrazioni:** mai modificare una migrazione esistente. Se serve, una nuova nella tua fascia, col primo
+  nome libero che la scheda ti elenca (`migrations/999zza_cosa_fa.sql`: minuscole, cifre e «_»). Un numero a
+  quattro cifre («1000_») il sito lo rifiuta. Non si applicano: lo decide Nicola.
 - **Macchina:** mai scrivere nei registri condivisi (`cantiere-difetti.json`, `mutanti.json`,
   `malattie.json`, `tetti-lotto.json`) né in `MANUALE-AD.md`, `COMANDI.md`, `CLAUDE.md`. Quello che ci
   andrebbe lo scrivi nel referto: lo riporta la regista.
