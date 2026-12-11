@@ -33,7 +33,7 @@ const PERCORSO_SQUADRA = "pannello/src/lib/ufficio/squadra.json";
 const PERCORSO_SENTINELLE = "cervello/sentinelle.md";
 
 /** Il gruppo di prova: lo stesso di PILOTA in pannello/src/lib/ufficio/sveglia.ts (la prova controlla che coincidano). */
-export const PILOTA = ["operations", "customer-success", "account-negozi", "onboarding-negozi", "crm-lifecycle"];
+export const PILOTA = ["operations", "customer-success", "account-negozi", "onboarding-negozi", "crm-lifecycle", "operatore-automazioni", "release-manager"];
 
 const TESTI_COLORE = {
   verde: { da_solo: "lo fa e scrive com'è andata.", per_firma: "niente, finché resta un lavoro che si può disfare." },
@@ -159,6 +159,28 @@ export const DAI_SEGNALI = [
     fa: "prepara una mossa a costo zero per arrivare al primo ordine pagato.",
     da_solo: "analisi e bozze della mossa.",
     per_firma: "ogni spesa e ogni messaggio pubblico.",
+  },
+  // L'INGRESSO UNICO (Nicola, 11/12/2026: «così è sicuro che ogni cosa che cambia viene subito notata»): due cambiamenti
+  // che prima non guardava nessuno. Il primo lo manda il 28c, il secondo lo costruisce la rotta della sveglia.
+  {
+    id: "flusso-in-errore",
+    senior: "operatore-automazioni",
+    colore: "giallo",
+    copre: "Flusso n8n finito in errore",
+    segnale: "un flusso n8n ha un'esecuzione nuova finita in errore (28c, che legge le esecuzioni con la chiave di lettura)",
+    fa: "guarda l'errore, dice cosa si è fermato e se si può riprendere senza rischi, e prepara la riparazione.",
+    da_solo: "legge le esecuzioni e i flussi, scrive la diagnosi e la riparazione in un ramo.",
+    per_firma: "ogni ricarica o riaccensione di un flusso vero, e ogni ripresa che rimanda messaggi o soldi.",
+  },
+  {
+    id: "sito-cambiato",
+    senior: "release-manager",
+    colore: "giallo",
+    copre: "Cambio entrato nel sito vero",
+    segnale: "sono entrati nel sito vero dei cambi nuovi, una volta al giorno (la rotta della sveglia legge il ramo main di mycity su GitHub)",
+    fa: "scrive le note di versione dei cambi entrati e controlla che si possa tornare indietro; il giro della notizia lo dice ai senior che c'entrano.",
+    da_solo: "legge i cambi su GitHub, scrive le note e il piano per tornare indietro.",
+    per_firma: "ogni ritorno indietro o pubblicazione: li fa Nicola.",
   },
 ];
 

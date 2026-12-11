@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-12-11 11:57",
+  "aggiornato": "2026-12-11 20:33",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -3597,12 +3597,26 @@
     {
       "id": "squadra.tetto-notizia",
       "nome": "Quanti senior si svegliano per una notizia",
-      "valore": "Quando cambia un fatto, l'AD sveglia da sola fino a 8 senior per notizia: i responsabili del fatto, chi ha una card o un lavoro in sospeso su quell'argomento, chi ci lavorerà e chi può dare un contributo. Se ne servono più di 8, chiede prima a Nicola. Il giro lo prepara cervello/notizia.mjs.",
-      "fonte": "Nicola, chat con l'AD 2026-12-10 13:30 («fino a 8 parto da sola, oltre ti chiedo prima»: sì) e 13:50 («ok, sì… dai il massimo»)",
-      "aggiornato": "2026-12-10 13:35",
+      "valore": "Quando cambia qualcosa, l'AD sveglia sempre, senza limite, chi ha un legame vero con il dato: i responsabili e chi ha una card o un lavoro in sospeso sull'argomento. Chi è pescato solo da una parola nel kit, nel quaderno o nel mansionario, o aggiunto come contributo, si sveglia fino a 8 senior per notizia; oltre, l'AD chiede prima a Nicola. Il giro lo prepara cervello/notizia.mjs.",
+      "fonte": "Nicola, chat con l'AD 2026-12-11 (risposta alla proposta dell'ingresso unico: «sì, va bene la strategia che tu hai capito… dai il massimo di te»): il legame vero sveglia sempre, il tetto di 8 resta solo per chi è pescato da una parola",
+      "aggiornato": "2026-12-11 20:33",
       "nato": "2026-12-10 13:35",
-      "storia": [],
-      "caccia": [],
+      "storia": [
+        {
+          "valore": "Quando cambia un fatto, l'AD sveglia da sola fino a 8 senior per notizia: i responsabili del fatto, chi ha una card o un lavoro in sospeso su quell'argomento, chi ci lavorerà e chi può dare un contributo. Se ne servono più di 8, chiede prima a Nicola. Il giro lo prepara cervello/notizia.mjs.",
+          "fino_a": "2026-12-11 20:33"
+        }
+      ],
+      "caccia": [
+        {
+          "pattern": "da sola fino a 8 senior",
+          "dal": "2026-12-11 20:33"
+        },
+        {
+          "pattern": "Quando cambia un fatto, l'AD sveglia da sola fino a 8 senior per notizia: i responsabili del fatto, chi ha una card o un lavoro in sospeso su quell'argomento, chi ci lavorerà e chi può dare un contributo. Se ne servono più di 8, chiede prima a Nicola. Il giro lo prepara cervello/notizia.mjs.",
+          "dal": "2026-12-11 20:33"
+        }
+      ],
       "esenzioni": [],
       "responsabili": [
         "capo-del-personale"

@@ -80,6 +80,13 @@ export type LavoroTrovato = {
    * Assente per le altre fonti.
    */
   origine?: { compito: string; primaRiga: string } | null;
+  /**
+   * Per un lavoro del registro dei lavori trovati o della Sala (fonte «senior» e «passaggio»): i compiti dell'ufficio che
+   * erano in corso quando la riga è stata scritta, con la loro prima riga. La sveglia dei senior la guarda: un lavoro
+   * scritto durante una sveglia, da chi è stato svegliato o da un collega svegliato dal giro della notizia, non sveglia
+   * nessuno (ricollaudo del 10/12/2026, AR-1443 e AR-1444). Assente per le altre fonti, o se nessun compito era in corso.
+   */
+  durante?: { compito: string; primaRiga: string }[];
 };
 
 export type PromessaNonValida = { chi: string; quando: string; perche: string };
@@ -835,6 +842,41 @@ export function trovatiNeiDati(m: Marketplace): DaiDati[] {
 export const aperto = (l: Pick<LavoroTrovato, "stato">) => l.stato === "nuovo" || l.stato === "preso" || l.stato === "affidato";
 // ─────────────────────────────────────────────────────────────────────────────
 
+/** Quanto dura al massimo un compito dell'ufficio: la routine ha 30 minuti, n8n aspetta la risposta fino a un'ora e mezza. */
+export const MINUTI_MASSIMI_COMPITO = 90;
+/** Il margine dopo la fine: una riga scritta col tempo di Piacenza al minuto, e il push dopo la risposta. */
+export const MINUTI_MARGINE_COMPITO = 5;
+
+/**
+ * La finestra in cui un compito era in corso: dalla partenza (un minuto prima, per gli orologi) alla risposta, ma non oltre
+ * un'ora e mezza; un compito ancora in corso arriva fino all'ora e mezza. Senza la partenza si conta dall'ultimo
+ * aggiornamento all'indietro: nel dubbio la finestra è più larga (si sveglia di meno).
+ */
+export function finestraDelCompito(c: Pick<CompitoMinimo, "creato" | "aggiornato" | "stato">): { da: number; a: number } | null {
+  const creato = c.creato ? Date.parse(c.creato) : NaN;
+  const aggiornato = Date.parse(c.aggiornato);
+  const massimo = MINUTI_MASSIMI_COMPITO * 60_000;
+  const da = Number.isFinite(creato) ? creato : aggiornato - massimo;
+  if (!Number.isFinite(da)) return null;
+  const finito = c.stato !== "in_corso" && c.stato !== "in_attesa";
+  const fine = finito && Number.isFinite(aggiornato) ? Math.min(Math.max(aggiornato, da), da + massimo) : da + massimo;
+  return { da: da - 60_000, a: fine + MINUTI_MARGINE_COMPITO * 60_000 };
+}
+
+/** I compiti in corso a un istante (ISO), con la loro prima riga. Tutti, senza taglio: i compiti arrivano dal più nuovo
+ * al più vecchio, e un taglio a cinque scartava proprio la sveglia, che è la più nuova (AR-1507). La finestra di un
+ * compito dura al massimo un'ora e mezza, quindi l'elenco resta corto. */
+export function compitiInCorsoA(quando: string, compiti: readonly CompitoMinimo[]): { compito: string; primaRiga: string }[] {
+  const t = Date.parse(quando);
+  if (!Number.isFinite(t)) return [];
+  const fuori: { compito: string; primaRiga: string }[] = [];
+  for (const c of compiti) {
+    const f = finestraDelCompito(c);
+    if (f && t >= f.da && t <= f.a) fuori.push({ compito: c.id, primaRiga: String(c.testo ?? "").split("\n", 1)[0].slice(0, 300) });
+  }
+  return fuori;
+}
+
 export function cacciaLavori(input: {
   roster: string[];
   /** Il registro dei lavori trovati: null = non letto. */
@@ -862,7 +904,12 @@ export function cacciaLavori(input: {
   };
 
   const reg = input.registro == null ? null : leggiRegistro(input.registro, roster, aIso);
-  for (const s of reg?.trovati ?? []) metti({ ...s, da: null, fonte: "senior" });
+  // I compiti in corso quando la riga è stata scritta (AR-1443, AR-1444): la sveglia decide da lì se è nata da una sveglia.
+  const durante = (quando: string) => {
+    const d = input.compiti ? compitiInCorsoA(quando, input.compiti) : [];
+    return d.length ? { durante: d } : {};
+  };
+  for (const s of reg?.trovati ?? []) metti({ ...s, da: null, fonte: "senior", ...durante(s.quando) });
   for (const c of input.compiti ?? []) {
     // Il compito da cui nasce il lavoro viaggia col lavoro: la prima riga dice chi l'ha dato (Nicola, il turno, la sveglia).
     const origine = { compito: c.id, primaRiga: String(c.testo ?? "").split("\n", 1)[0].slice(0, 300) };
@@ -880,6 +927,7 @@ export function cacciaLavori(input: {
       colore: "giallo",
       fonte: "passaggio",
       quando: p.quando,
+      ...durante(p.quando),
     });
   }
   if (input.marketplace) for (const d of trovatiNeiDati(input.marketplace)) metti({ ...d, quando: ora });
@@ -945,7 +993,9 @@ export function cacciaLavori(input: {
       // Il perché e il colore sono quelli di quando è ricomparso: il motivo vecchio è già stato chiuso.
       if (riviste.length) {
         const r = riviste[0].t;
-        l = { ...l, perche: r.perche, cambia: r.cambia, colore: r.colore, quando: new Date(riviste[0].ms).toISOString() };
+        const quando = new Date(riviste[0].ms).toISOString();
+        // Riaperto durante una sveglia: conta la riga che l'ha riaperto, non la prima volta (AR-1443).
+        l = { ...l, perche: r.perche, cambia: r.cambia, colore: r.colore, quando, durante: durante(quando).durante };
       }
       // Il compito che l'ha preso porta il segno: il più recente decide.
       const presi = (input.compiti ?? [])
