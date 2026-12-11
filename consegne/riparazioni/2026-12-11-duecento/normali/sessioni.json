@@ -198,7 +198,8 @@
     "R04"
    ],
    "titolo": "K03 2.0",
-   "nota": "aperto da K03 per il ricollaudo dei giri di R03 e R04, riparte da collaudi/K03.json"
+   "nota": "aperto da K03 per il ricollaudo dei giri di R03 e R04, riparte da collaudi/K03.json",
+   "verdetto_R04": "9d4de2cd503165845b5e751cc4471405e2a84233"
   }
  },
  "regista_prima": "session_015BmpnWcFiA5P1NKPp9d4Ft",
