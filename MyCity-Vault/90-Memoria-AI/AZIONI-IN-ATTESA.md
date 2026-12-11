@@ -22,6 +22,33 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ---
 
+### 🟡 #339 — Correggi il nome del sito in «MyCity Piacenza» in tutte le pagine, in un ramo separato · ⏳ accodata 2026-12-11 12:24 · @seo
+
+Il sito oggi si presenta con due nomi. Il titolo della home dice «MyCity Piacenza», ma il campo «nome del sito» delle anteprime dice «MyCity» da solo in 25 file su 25. Anche 69 titoli di pagina su 82 finiscono con «· MyCity». «MyCity» da solo lo usano almeno 14 servizi diversi, contati con la ricerca web della sessione l'11/12. «Piacenza» è la parola che nessuno di loro ha.
+- Esempio: la pagina «Come funziona» diventa «Come funziona · MyCity Piacenza».
+- La modifica è scritta e pronta, con una prova che oggi fallisce. Non è stata applicata e non è stata fatta girare.
+- Prima di aprire il ramo va sentito chi lavora già sullo stesso codice (due lavori aperti del senior SEO toccano già la mappa del sito e la pagina «Chi siamo»).
+
+Cosa cambia: Google e i telefoni ricevono un nome solo, «MyCity Piacenza», in ogni pagina. Chi compra non vede differenze nelle pagine: cambiano i titoli nella scheda del browser e i dati che legge Google.
+Se va bene: la messa online la firmi tu a parte. Dopo, si chiede a Google di rileggere la home, e dopo 4 settimane si misura la ricerca «mycity piacenza» in Search Console (card #340).
+
+Dettagli: patch e prova in `consegne/seo/2026-12-11-proteggere-nome-mycity-piacenza.md`, sezione «Patch pronta» (lib/site-branding.ts con NOME_DEL_SITO, datiOrganizzazione, datiSitoWeb; app/layout.tsx:140,165,171,175,212-225; app/page.tsx blocco WebSite; 25 siteName; 10 titoli principali; components/Footer.tsx:424; public/manifest.json:2). Prova: tests/unit/il-sito-si-presenta-come-mycity-piacenza.test.ts. Niente SearchAction: corregge la patch 4 del 2026-12-09. Lavoro trovato t-22d950. Lavori aperti sullo stesso codice: t-fc50f2 e t-5f6b96.
+
+---
+
+### 🟡 #340 — Collega il sito a Google Search Console e manda la mappa delle pagine · ⏳ accodata 2026-12-11 12:24 · @seo
+
+Oggi non sappiamo se Google ci mostra, né per quali ricerche. La ricerca web della sessione non trova il sito in 5 ricerche su 5 col nostro nome, l'11/12. Ma non è Google: il dato vero lo dà solo Search Console, il pannello gratuito di Google. Era già nel piano del 9/12 come compito tuo di 30 minuti, mai messo in coda.
+- Serve il tuo account Google. Google chiede di provare che il sito è tuo: un codice da mettere nel dominio o nella home.
+- Non costa niente. Il codice nel dominio è una modifica di configurazione: la fai tu, o la prepara un senior in un ramo se scegli il codice nella home.
+
+Cosa cambia: per la prima volta vediamo quante volte Google ci mostra per «mycity piacenza» e in che posizione. Oggi il senior SEO lavora alla cieca.
+Se va bene: si manda a Google la mappa delle pagine, poi dopo 7 giorni il senior legge la prima misura e la scrive nel suo quaderno. Con la stessa verifica si apre Bing in 5 minuti.
+
+Dettagli: Search Console → Aggiungi proprietà → tipo «Dominio» (record TXT nel DNS) oppure «Prefisso URL» (meta tag google-site-verification nella home). Poi Sitemap → indirizzo del sito + /sitemap.xml. Misura: Prestazioni → Query contiene «mycity». Nessuna card precedente: grep «search console» in coda vuoto alle 12:20. Fonte: consegne/seo/2026-12-09-prima-pagina-google-dieci-senior.md, punto 3, e consegne/seo/2026-12-11-proteggere-nome-mycity-piacenza.md.
+
+---
+
 <!-- trigger-esterno-anti-churn -->
 
 
