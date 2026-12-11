@@ -321,7 +321,7 @@ if command -v node >/dev/null 2>&1; then
   echo "[$(ts)] Sensore cassa/runway (AR-016)..."
   node "$SCRIPT_DIR/sensore-cassa.mjs" --json 2>&1 | esito_righe 4 || true
   echo "[$(ts)] Sensore Search Console (t-9f887a)..."
-  node "$SCRIPT_DIR/sensore-search-console.mjs" --json 2>&1 | esito_righe 4 || true
+  node "$SCRIPT_DIR/sensore-search-console.mjs" 2>&1 | esito_righe 4 || true
   echo "[$(ts)] Sentinella fonti web (AR-036)..."
   sensore "sentinella-fonti.mjs" 4 || true   # AR-859: il suo ⚪ non finisce piu' nella pipe
   echo "[$(ts)] Agenda intelligence (fonti dovute oggi)..."

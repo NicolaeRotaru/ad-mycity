@@ -1,54 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 02:22",
+  "aggiornato": "2026-12-11 12:22",
   "scansioni": [
-    {
-      "quando": "2026-11-13 03:02",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-1173"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/banco-a-corsie.mjs": "0bbba01d73f1",
-        "cervello/cancello-lotto.mjs": "1e1a4d4fec77",
-        "cervello/fette-ci.mjs": "bd7ceeaca057",
-        "cervello/test-cervello.mjs": "e3e26d72287a"
-      }
-    },
-    {
-      "quando": "2026-11-13 03:09",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/test-cervello.mjs": "91bbe58fff71"
-      }
-    },
-    {
-      "quando": "2026-11-13 03:32",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/cancello-lotto.mjs": "232bca7adcb2"
-      }
-    },
     {
       "quando": "2026-11-13 06:07",
       "casa": "macchina",
@@ -7506,6 +7459,48 @@
         "lib/agenzia/sito-pagespeed.ts": "e86505d87fc8",
         "lib/database.types.ts": "775e845b8a2c",
         "lib/digitalizzazione/dodici-voci.ts": "3b88ab3d4e4f"
+      }
+    },
+    {
+      "quando": "2026-12-11 12:22",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/stato-sensori.mjs": "af20b7e6c88e"
+      }
+    },
+    {
+      "quando": "2026-12-11 12:22",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/giro.sh": "803c3bc9d7a6"
+      }
+    },
+    {
+      "quando": "2026-12-11 12:22",
+      "casa": "macchina",
+      "dimensione": "salute-sensori-dati",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/sensore-search-console.mjs": "57b5ebb7d05e"
       }
     }
   ]

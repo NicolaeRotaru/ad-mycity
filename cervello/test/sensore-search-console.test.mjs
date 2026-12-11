@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { generateKeyPairSync, createVerify } from "node:crypto";
 import {
   leggiCredenziali, costruisciJwt, eIndicizzata, contaPagineFaro, pagineFaro, statoComplessivo, riassumiAnalytics, ID_PANE_QUOTIDIANO,
+  leggiSearchConsole, TOKEN_URL,
 } from "../sensore-search-console.mjs";
 
 test("① senza chiavi lo stato è non_configurato, con un motivo in parole semplici", () => {
@@ -82,4 +83,45 @@ test("⑤ pagine faro, stato complessivo e analytics vuote senza numeri inventat
   assert.equal(vuoto.posizione_media, null);
   assert.equal(vuoto.prime_pagine, null);
   assert.equal(riassumiAnalytics({}).clic, null);
+});
+
+// Finto Google: il token passa, ogni altra chiamata risponde come vuole `risposta(url)`. Nessuna rete.
+function fintoGoogle(risposta) {
+  const chiamate = [];
+  const fetchFn = async (url, opts = {}) => {
+    chiamate.push(String(url));
+    if (url === TOKEN_URL) return { ok: true, status: 200, json: async () => ({ access_token: "token-finto" }), text: async () => "" };
+    const { status, corpo } = risposta(String(url), opts);
+    return { ok: status >= 200 && status < 300, status, text: async () => JSON.stringify(corpo), json: async () => corpo };
+  };
+  return { fetchFn, chiamate };
+}
+const chiaveFinta = () => {
+  const { privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
+  return { client_email: "robot@progetto.iam.gserviceaccount.com", private_key: privateKey.export({ type: "pkcs8", format: "pem" }) };
+};
+const PROPRIETA = "sc-domain:mycity-marketplace.com";
+
+test("⑥ token ok ma Google risponde 403 a tutto: pagine faro null, stato cieco, «non lette», proprietà codificata", async () => {
+  const { fetchFn, chiamate } = fintoGoogle(() => ({ status: 403, corpo: { error: { message: "User does not have sufficient permission" } } }));
+  const { parti, doc } = await leggiSearchConsole({ chiave: chiaveFinta(), siteUrl: PROPRIETA, fetchFn, oggi: new Date("2026-12-11T12:00:00Z") });
+  assert.equal(doc.pagine_faro.length, 3);
+  for (const p of doc.pagine_faro) assert.equal(p.indicizzata, null, `${p.url} doveva essere «non letta»`);
+  assert.equal(statoComplessivo(parti), "cieco");
+  const conto = contaPagineFaro(doc.pagine_faro);
+  assert.equal(conto.indicizzate, null);
+  assert.match(conto.testo, /non lette/);
+  assert.equal(doc.ricerca.clic, null);
+  assert.equal(doc.sitemap, null);
+  const versoWebmasters = chiamate.filter((u) => u.includes("/webmasters/v3/sites/"));
+  assert.ok(versoWebmasters.length >= 4, "deve chiedere analytics e sitemap");
+  for (const u of versoWebmasters) assert.ok(u.includes("sc-domain%3Amycity-marketplace.com"), `proprietà non codificata in ${u}`);
+});
+
+test("⑦ risposta 200 vuota da urlInspection = non letta (null), non «letta e non indicizzata»", async () => {
+  const { fetchFn } = fintoGoogle((url) =>
+    url.includes("urlInspection") ? { status: 200, corpo: {} } : { status: 200, corpo: { rows: [] } });
+  const { doc } = await leggiSearchConsole({ chiave: chiaveFinta(), siteUrl: PROPRIETA, fetchFn, soloFaro: true });
+  for (const p of doc.pagine_faro) assert.equal(p.indicizzata, null);
+  assert.match(contaPagineFaro(doc.pagine_faro).testo, /non lette/);
 });

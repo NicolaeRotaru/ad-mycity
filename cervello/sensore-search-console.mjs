@@ -244,7 +244,9 @@ export async function leggiSearchConsole({ chiave, siteUrl, soloFaro = false, fe
   const esiti = [];
   for (const url of pagineFaro(siteUrl)) {
     const r = await tenta(() => chiamaGoogle(API_INSPECT, { token, metodo: "POST", corpo: { inspectionUrl: url, siteUrl, languageCode: "it-IT" }, fetchFn }));
-    const s = r.ok ? r.dati?.inspectionResult?.indexStatusResult || {} : {};
+    // Una risposta 200 vuota o senza inspectionResult NON è «letta, non indicizzata»: è «non letta».
+    if (r.ok && !r.dati?.inspectionResult) Object.assign(r, { ok: false, errore: "risposta di Google senza inspectionResult" });
+    const s = r.ok ? r.dati.inspectionResult.indexStatusResult || {} : {};
     esiti.push({
       url,
       indicizzata: r.ok ? eIndicizzata(r.dati) : null,
@@ -314,7 +316,8 @@ async function main() {
   if (JSON_MODE) {
     console.log(JSON.stringify(doc, null, 2));
   } else {
-    console.log(`\nSENSORE SEARCH CONSOLE — ${quando}\n`);
+    // Prima e ultima riga portano il verdetto: nel giro `esito_righe` tiene la prima e la coda.
+    console.log(`SENSORE SEARCH CONSOLE — ${quando} · stato ${stato}`);
     console.log(`Stato: ${stato}`);
     if (motivo) console.log(`Perché: ${motivo}`);
     console.log(doc.numero_chiave);
@@ -323,6 +326,7 @@ async function main() {
     for (const p of doc.pagine_faro || []) console.log(`  ${p.indicizzata === true ? "indicizzata    " : p.indicizzata === false ? "NON indicizzata" : "non letta      "} ${p.url}  ${p.copertura || p.errore || ""}`);
     for (const u of doc.pagine_faro_previste || []) console.log(`  da controllare: ${u}`);
     console.log(`\n${esito.spiegazione}`);
+    console.log(`Esito: ${stato} · ${doc.numero_chiave}${motivo ? ` · ${String(motivo).slice(0, 160)}` : ""}`);
   }
   process.exit(0);
 }
