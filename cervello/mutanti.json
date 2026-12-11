@@ -16224,7 +16224,7 @@
   "difetto": "AR-1502",
   "nome": "«non … senza limite» torna a essere letto come legame vero",
   "file": "cervello/notizia.mjs",
-  "cerca": "  if (/\\bnon\\b[^.;:]*senza limit[ei]/i.test(t)) return REGOLA.totale;\n",
+  "cerca": "  if (/\\b(non|nessuno|nessun)\\b[^.;:]*senza limit[ei]/i.test(t)) return REGOLA.totale;\n",
   "sostituisci": "",
   "test": "cervello/test/giro-della-notizia.test.mjs",
   "perche_conta": "Verificato l'11/12/2026 verso le 21:10: col difetto messo apposta una prova nuova è rossa, col codice vero è verde."

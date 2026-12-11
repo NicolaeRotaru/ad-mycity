@@ -34768,7 +34768,7 @@
         "comando": "node --test cervello/test/giro-della-notizia.test.mjs"
       },
       "impatto_crescita": "basso",
-      "nota_fix": "Riparato l'11/12/2026 21:10 con pianoInSospeso: un piano rotto dice perché ed è rosso; con --dal-ramo lo stesso file rotto già sulla base resta una nota. Prova nella «--dal-ramo confronta i giri in sospeso per notizia…»."
+      "nota_fix": "Riparato l'11/12/2026 21:10 con pianoInSospeso: un piano rotto dice perché ed è rosso; con --dal-ramo lo stesso file rotto già sulla base resta una nota. Prova nella «--dal-ramo confronta i giri in sospeso per notizia…». Resta, minore (terzo collaudo, 11/12 22:13): il messaggio propone git restore anche per un piano mai salvato in git, dove git risponde con un errore; l'altra strada del messaggio (rifare il piano e sospendi) resta valida."
     },
     {
       "id": "AR-1504",
@@ -34957,6 +34957,23 @@
       "causa_radice": "L'evento passa da un file, le parole ancora no.",
       "fix_proposto": "Le parole entrano nel file dell'evento; i file temporanei portano l'id del compito.",
       "dimensione": "rischio-sicurezza-se",
+      "impatto_crescita": "basso"
+    },
+    {
+      "id": "AR-1514",
+      "nato_come": "scoperta",
+      "nato_da": "terzo collaudo dell'ingresso unico, referto dell'11/12/2026 22:13 (qa, lente B)",
+      "titolo": "«Nessuna sveglia è senza limite», «mai più» e «niente» passano ancora per legame vero",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 22:17",
+      "origine": "terzo collaudo lente B dell'ingresso unico, 11/12/2026 22:13, su a5206bbd3 (qa, eseguito)",
+      "dove": "cervello/notizia.mjs regolaDalTesto",
+      "descrizione": "La regola riconosce la negazione solo con «non», «nessuno» e «nessun». «Nessuna sveglia è senza limite», «Mai più sveglie senza limite» e «Niente sveglie senza limite» danno ancora la regola del legame vero, cioè la meno severa.",
+      "impatto": "Solo se un giorno il fatto del tetto si riscrive con una di quelle forme: il tetto resterebbe aperto. Il fatto vero oggi si legge giusto.",
+      "causa_radice": "La negazione è un elenco di parole, non una lettura della frase.",
+      "fix_proposto": "Nel dubbio la regola severa: «senza limite» vale legame vero solo nella frase affermativa esatta del fatto firmato; ogni altra forma dà il tetto sul totale.",
+      "dimensione": "robustezza-errori",
       "impatto_crescita": "basso"
     }
   ],
