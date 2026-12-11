@@ -38,6 +38,8 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 **Numero cambiato l'11/12 alle 20:43:** nella richiesta dei difetti della macchina questa card era la #340. Quel numero era già della card di Search Console, accodata alle 10:28: questa prende il primo numero libero.
 
+**Provato alle 20:51 dell'11/12, da una sessione nel cloud:** il sito risponde. L'indirizzo senza «www» rimanda a quello con «www», e quello con «www» si apre (codice 200). Quindi il controllo vede un errore che da fuori non c'è: la causa sta nel controllo o nella rete del server da cui parte, non nel sito.
+
 **Cosa cambia:** il controllo `sito_uptime` guarda se il sito dei negozi risponde. Ha ricevuto un errore per 219 giri di fila: HTTP 503 su https://mycity-marketplace.com, dopo 3 tentativi. L'ultima volta che ha risposto bene è stata il 2026-07-30 08:20. L'ultima misura è del 2026-11-16 01:35: da allora nessuno l'ha rifatta, quindi oggi potrebbe anche essere tornato a posto. Finché è così, chi segue un link verso quel servizio trova un errore, e nessun guardiano te lo stava dicendo.
 
 **Se va bene:** controlla tu con un clic (per il sito: apri mycity-marketplace.com dal telefono). Se funziona, dimmelo e rimetto in moto il controllo; se non funziona, il senior devops-sre cerca la causa e ti porta la riparazione da firmare.
