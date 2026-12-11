@@ -1,24 +1,24 @@
 {
   "_cosa_e": "Guardiano stampo senior: legge il CONTENUTO di mansionario, kit e quaderno di ogni agente e lo confronta col debito dichiarato in cervello/stampo-baseline.json.",
   "_cosa_NON_prova": "Non prova che un kit sia BUONO né che un ESITO sia vero: misura spessore relativo, fotocopie, struttura e presenza di righe ESITO datate. Un kit lungo e originale può essere sbagliato, e una riga ESITO può contenere un numero inventato — quella parte la giudicano il direttore-creativo e la calibrazione, non questo controllo.",
-  "aggiornato": "2026-12-11 21:20",
+  "aggiornato": "2026-12-10 13:04",
   "origine": "cloud",
   "copertura": 201,
   "scritto_da": "stampo-check.mjs",
   "totale_agenti": 201,
-  "soglia_sottile_byte": 6056,
+  "soglia_sottile_byte": 6051,
   "quaderni": {
-    "vivi": 117,
-    "vuoti": 61,
-    "fermi": 23,
+    "vivi": 113,
+    "vuoti": 62,
+    "fermi": 26,
     "assenti": 0
   },
-  "con_difetti": 103,
-  "senza_difetti": 98,
+  "con_difetti": 105,
+  "senza_difetti": 96,
   "per_tipo": {
     "loop_senza_varianti": 82,
-    "quaderno_vuoto": 61,
-    "quaderno_fermo": 23,
+    "quaderno_vuoto": 62,
+    "quaderno_fermo": 26,
     "kit_fotocopia": 10,
     "kit_struttura_rotta": 9,
     "galleria_senza_perche": 4,
@@ -28,6 +28,10 @@
   "_come_si_leggono_i_nuovi": "AR-472 — `nuovi_rispetto_al_debito` è la somma: tutto ciò che non era nel debito dichiarato. Non è il verdetto. Il verdetto sono le `regressioni` (qualcuno ha peggiorato il suo pezzo: righe di esito sparite, kit rimpicciolito → il guardiano esce 1) separate dagli `invecchiati` (il pezzo è intatto, si è mosso il metro attorno: i 30 giorni del calendario, la mediana del parco → si contano e non bloccano). Chi conta la lista intera per decidere legge 12 difetti nuovi dove non c'è nessun autore.",
   "debito_dichiarato_il": "2026-08-22 20:30",
   "nuovi_rispetto_al_debito": [
+    {
+      "nome": "account-negozi",
+      "difetto": "quaderno_fermo"
+    },
     {
       "nome": "ads-performance",
       "difetto": "quaderno_fermo"
@@ -69,7 +73,15 @@
       "difetto": "quaderno_fermo"
     },
     {
+      "nome": "finanza",
+      "difetto": "quaderno_fermo"
+    },
+    {
       "nome": "finanza-agevolata",
+      "difetto": "quaderno_fermo"
+    },
+    {
+      "nome": "growth-monetizzazione",
       "difetto": "quaderno_fermo"
     },
     {
@@ -124,6 +136,11 @@
   "regressioni": [],
   "invecchiati": [
     {
+      "nome": "account-negozi",
+      "difetto": "quaderno_fermo",
+      "perche": "nessun esito è sparito (ultimo 2026-09-01, era 2026-07-31): a muoversi è stato il calendario"
+    },
+    {
       "nome": "ads-performance",
       "difetto": "quaderno_fermo",
       "perche": "nessun esito è sparito (ultimo 2026-07-01, era 2026-07-01): a muoversi è stato il calendario"
@@ -174,9 +191,19 @@
       "perche": "nessun esito è sparito (ultimo 2026-09-06, era 2026-09-06): a muoversi è stato il calendario"
     },
     {
+      "nome": "finanza",
+      "difetto": "quaderno_fermo",
+      "perche": "nessun esito è sparito (ultimo 2026-07-23, era 2026-07-23): a muoversi è stato il calendario"
+    },
+    {
       "nome": "finanza-agevolata",
       "difetto": "quaderno_fermo",
       "perche": "nessun esito è sparito (ultimo 2026-07-21, era 2026-07-21): a muoversi è stato il calendario"
+    },
+    {
+      "nome": "growth-monetizzazione",
+      "difetto": "quaderno_fermo",
+      "perche": "nessun esito è sparito (ultimo 2026-08-24, era 2026-07-27): a muoversi è stato il calendario"
     },
     {
       "nome": "influencer-partnership",
@@ -249,10 +276,6 @@
       "difetto": "kit_sottile"
     },
     {
-      "nome": "commercialista",
-      "difetto": "quaderno_vuoto"
-    },
-    {
       "nome": "computer-vision",
       "difetto": "quaderno_vuoto"
     },
@@ -299,12 +322,6 @@
       "testo": ""
     },
     {
-      "nome": "commercialista",
-      "difetto": "quaderno_vuoto",
-      "azione": "togli-e-scrivi-data",
-      "testo": "e scrivi in ultimo_esito \"commercialista\": \"2026-12-11\""
-    },
-    {
       "nome": "computer-vision",
       "difetto": "quaderno_vuoto",
       "azione": "togli-e-scrivi-data",
@@ -338,7 +355,7 @@
       "nome": "pricing-scientist",
       "difetto": "quaderno_vuoto",
       "azione": "togli-e-scrivi-data",
-      "testo": "e scrivi in ultimo_esito \"pricing-scientist\": \"2026-12-11\""
+      "testo": "e scrivi in ultimo_esito \"pricing-scientist\": \"2026-12-07\""
     },
     {
       "nome": "qa-designer",

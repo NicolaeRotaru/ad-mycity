@@ -1,13 +1,13 @@
 {
   "_cosa_e": "🔁 CHIUSURA-LOOP (AR-009): stato di copertura e freschezza dei quaderni memoria-squadra (roster da .claude/agents/). La sonda flagga mancanti/fermi/vuoti così il loop di apprendimento non resta decorativo. Scritto da cervello/chiusura-loop.mjs.",
   "_cosa_NON_prova": "Non prova che un ESITO sia VERO. Conta righe e date: se un reparto scrive «atteso 10 → reale 12» senza aver misurato niente, qui risulta vivo e puntuale. La verità del numero la giudica la calibrazione (che pretende una fonte esterna al quaderno), non questo conteggio.",
-  "aggiornato": "2026-12-11 21:19",
+  "aggiornato": "2026-12-11 10:31",
   "soglia_giorni": 7,
   "totale": 203,
   "mancanti": 0,
   "vuoti": 61,
-  "fermi": 106,
-  "vivi": 97,
+  "fermi": 102,
+  "vivi": 101,
   "reparti_fermi": [
     "accessibility",
     "account-security",
@@ -15,7 +15,6 @@
     "ai-copywriter",
     "ai-designer",
     "allenatore-vendita",
-    "analista",
     "analytics-engineering",
     "authentication-prodotti",
     "avvocato-civile",
@@ -31,7 +30,6 @@
     "cfo",
     "chief-of-staff",
     "city-manager",
-    "computer-vision",
     "consulente-bancario",
     "consulente-lavoro",
     "corporate-strategy",
@@ -65,7 +63,6 @@
     "internal-audit",
     "investor-relations",
     "kyc-aml",
-    "legale-contrattualista",
     "legale-privacy",
     "localization",
     "loyalty-membership",
@@ -95,7 +92,6 @@
     "q-commerce-ops",
     "rating-centrale-rischi",
     "registro-imprese",
-    "relazioni-istituzionali",
     "retail-media",
     "reverse-logistics",
     "revisore-conti",
@@ -145,6 +141,7 @@
       "ai-video",
       "anagrafe-attivita",
       "analisi-clienti",
+      "analista",
       "attribuzione-marketing",
       "avvocato-del-diavolo",
       "backend-dev",
@@ -157,6 +154,7 @@
       "commercialista",
       "community-manager",
       "compliance-dsa",
+      "computer-vision",
       "comunicazione-crisi",
       "contabilita",
       "content-social",
@@ -185,6 +183,7 @@
       "guide-e-aiuto",
       "illustratore",
       "inclusione-digitale",
+      "legale-contrattualista",
       "live-ops",
       "media-locali",
       "menu-engineering",
@@ -210,6 +209,7 @@
       "qualita-schede",
       "recensioni-google",
       "regista-virale",
+      "relazioni-istituzionali",
       "release-manager",
       "rete-vendita-esterna",
       "ricerca-utenti",
@@ -234,7 +234,7 @@
       "visual-merchandiser",
       "whatsapp-business"
     ],
-    "reparti_muti_conteggio": 96,
+    "reparti_muti_conteggio": 100,
     "peer_review": {
       "richieste": 1,
       "con_risposta": 0,
@@ -258,7 +258,7 @@
         "2026-12-09": 1,
         "2026-12-11": 1
       },
-      "giorni_fa": 1,
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
@@ -316,7 +316,7 @@
         "2026-12-10": 1,
         "2026-12-11": 1
       },
-      "giorni_fa": 1,
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
@@ -331,7 +331,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -359,7 +359,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -418,7 +418,7 @@
       "esiti_giorni": {
         "2026-12-03": 1
       },
-      "giorni_fa": 8,
+      "giorni_fa": 7,
       "vuoto": false,
       "fermo": true
     },
@@ -433,7 +433,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -466,7 +466,7 @@
       },
       "giorni_fa": 7,
       "vuoto": false,
-      "fermo": true
+      "fermo": false
     },
     {
       "reparto": "analytics-engineering",
@@ -492,7 +492,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -533,7 +533,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -576,7 +576,7 @@
         "2026-12-10": 9,
         "2026-12-11": 5
       },
-      "giorni_fa": 1,
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
@@ -591,7 +591,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -619,7 +619,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -634,7 +634,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -669,9 +669,9 @@
       "deroga": false,
       "esiste": true,
       "mancante": false,
-      "righe_esito": 133,
+      "righe_esito": 132,
       "righe_archivio": 82,
-      "ultimo_esito": "2026-12-11 20:37",
+      "ultimo_esito": "2026-12-10 19:59",
       "esiti_giorni": {
         "2026-11-13": 1,
         "2026-11-15": 4,
@@ -687,10 +687,9 @@
         "2026-12-05": 1,
         "2026-12-06": 8,
         "2026-12-08": 4,
-        "2026-12-10": 10,
-        "2026-12-11": 1
+        "2026-12-10": 10
       },
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -705,7 +704,7 @@
       "esiti_giorni": {
         "2026-12-03": 1
       },
-      "giorni_fa": 8,
+      "giorni_fa": 7,
       "vuoto": false,
       "fermo": true
     },
@@ -740,15 +739,14 @@
       "deroga": false,
       "esiste": true,
       "mancante": false,
-      "righe_esito": 6,
+      "righe_esito": 5,
       "righe_archivio": 0,
-      "ultimo_esito": "2026-12-11 20:37",
+      "ultimo_esito": "2026-12-10 15:15",
       "esiti_giorni": {
         "2026-12-09": 3,
-        "2026-12-10": 2,
-        "2026-12-11": 1
+        "2026-12-10": 2
       },
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -824,7 +822,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -840,7 +838,7 @@
         "2026-12-10": 1,
         "2026-12-11": 2
       },
-      "giorni_fa": 1,
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
@@ -855,7 +853,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -870,7 +868,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -887,7 +885,7 @@
       },
       "giorni_fa": 7,
       "vuoto": false,
-      "fermo": true
+      "fermo": false
     },
     {
       "reparto": "comunicazione-crisi",
@@ -900,7 +898,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -942,7 +940,7 @@
         "2026-12-10": 2,
         "2026-12-11": 2
       },
-      "giorni_fa": 1,
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
@@ -982,7 +980,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -997,7 +995,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1012,7 +1010,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1027,7 +1025,7 @@
       "esiti_giorni": {
         "2026-11-27": 2
       },
-      "giorni_fa": 14,
+      "giorni_fa": 13,
       "vuoto": false,
       "fermo": true
     },
@@ -1042,7 +1040,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1109,7 +1107,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1124,7 +1122,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1165,7 +1163,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1194,7 +1192,7 @@
         "2026-11-26": 1,
         "2026-12-04": 1
       },
-      "giorni_fa": 8,
+      "giorni_fa": 7,
       "vuoto": false,
       "fermo": true
     },
@@ -1226,7 +1224,7 @@
         "2026-11-28": 1,
         "2026-12-02": 1
       },
-      "giorni_fa": 10,
+      "giorni_fa": 9,
       "vuoto": false,
       "fermo": true
     },
@@ -1244,7 +1242,7 @@
         "2026-12-05": 4,
         "2026-12-08": 1
       },
-      "giorni_fa": 4,
+      "giorni_fa": 3,
       "vuoto": false,
       "fermo": false
     },
@@ -1259,7 +1257,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1313,7 +1311,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1341,7 +1339,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1356,7 +1354,7 @@
       "esiti_giorni": {
         "2026-12-03": 1
       },
-      "giorni_fa": 8,
+      "giorni_fa": 7,
       "vuoto": false,
       "fermo": true
     },
@@ -1371,7 +1369,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1386,7 +1384,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1401,7 +1399,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1417,7 +1415,7 @@
         "2026-12-10": 1,
         "2026-12-11": 3
       },
-      "giorni_fa": 1,
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
@@ -1430,7 +1428,7 @@
       "righe_archivio": 0,
       "ultimo_esito": "2026-07-21 00:57",
       "esiti_giorni": {},
-      "giorni_fa": 144,
+      "giorni_fa": 143,
       "vuoto": false,
       "fermo": true
     },
@@ -1445,7 +1443,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1499,7 +1497,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1514,7 +1512,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1594,7 +1592,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1638,7 +1636,7 @@
       "esiti_giorni": {
         "2026-12-11": 1
       },
-      "giorni_fa": 1,
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
@@ -1653,7 +1651,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1668,7 +1666,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1683,7 +1681,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1795,7 +1793,7 @@
       },
       "giorni_fa": 7,
       "vuoto": false,
-      "fermo": true
+      "fermo": false
     },
     {
       "reparto": "legale-privacy",
@@ -1823,7 +1821,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1862,7 +1860,7 @@
       "righe_archivio": 0,
       "ultimo_esito": "2026-07-20 04:05",
       "esiti_giorni": {},
-      "giorni_fa": 145,
+      "giorni_fa": 144,
       "vuoto": false,
       "fermo": true
     },
@@ -1903,7 +1901,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -1944,7 +1942,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2001,7 +1999,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2016,7 +2014,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2031,7 +2029,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2046,7 +2044,7 @@
       "esiti_giorni": {
         "2026-12-03": 1
       },
-      "giorni_fa": 8,
+      "giorni_fa": 7,
       "vuoto": false,
       "fermo": true
     },
@@ -2115,7 +2113,7 @@
       "esiti_giorni": {
         "2026-11-16": 1
       },
-      "giorni_fa": 26,
+      "giorni_fa": 25,
       "vuoto": false,
       "fermo": true
     },
@@ -2130,7 +2128,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2143,7 +2141,7 @@
       "righe_archivio": 0,
       "ultimo_esito": "2026-07-20 03:26",
       "esiti_giorni": {},
-      "giorni_fa": 145,
+      "giorni_fa": 144,
       "vuoto": false,
       "fermo": true
     },
@@ -2158,7 +2156,7 @@
       "esiti_giorni": {
         "2026-12-03": 1
       },
-      "giorni_fa": 8,
+      "giorni_fa": 7,
       "vuoto": false,
       "fermo": true
     },
@@ -2173,7 +2171,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2189,7 +2187,7 @@
         "2026-11-28": 1,
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2204,7 +2202,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2232,7 +2230,7 @@
       "esiti_giorni": {
         "2026-11-13": 1
       },
-      "giorni_fa": 29,
+      "giorni_fa": 28,
       "vuoto": false,
       "fermo": true
     },
@@ -2260,7 +2258,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2275,7 +2273,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2292,7 +2290,7 @@
         "2026-12-10": 1,
         "2026-12-11": 3
       },
-      "giorni_fa": 1,
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
@@ -2320,7 +2318,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2350,7 +2348,7 @@
         "2026-12-10": 1,
         "2026-12-11": 3
       },
-      "giorni_fa": 1,
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
@@ -2367,7 +2365,7 @@
         "2026-12-04": 1,
         "2026-12-05": 1
       },
-      "giorni_fa": 7,
+      "giorni_fa": 6,
       "vuoto": false,
       "fermo": false
     },
@@ -2382,7 +2380,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2415,7 +2413,7 @@
       "esiti_giorni": {
         "2026-12-03": 1
       },
-      "giorni_fa": 8,
+      "giorni_fa": 7,
       "vuoto": false,
       "fermo": true
     },
@@ -2459,7 +2457,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2481,9 +2479,9 @@
       "deroga": false,
       "esiste": true,
       "mancante": false,
-      "righe_esito": 95,
+      "righe_esito": 93,
       "righe_archivio": 29,
-      "ultimo_esito": "2026-12-11 20:56",
+      "ultimo_esito": "2026-12-11 10:31",
       "esiti_giorni": {
         "2026-11-12": 1,
         "2026-11-23": 1,
@@ -2500,7 +2498,7 @@
         "2026-12-06": 7,
         "2026-12-09": 8,
         "2026-12-10": 7,
-        "2026-12-11": 5
+        "2026-12-11": 3
       },
       "giorni_fa": 0,
       "vuoto": false,
@@ -2532,7 +2530,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2606,7 +2604,7 @@
       },
       "giorni_fa": 7,
       "vuoto": false,
-      "fermo": true
+      "fermo": false
     },
     {
       "reparto": "release-manager",
@@ -2619,7 +2617,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2647,7 +2645,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2701,7 +2699,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2755,7 +2753,7 @@
       "esiti_giorni": {
         "2026-11-16": 1
       },
-      "giorni_fa": 26,
+      "giorni_fa": 25,
       "vuoto": false,
       "fermo": true
     },
@@ -2814,7 +2812,7 @@
         "2026-11-27": 1,
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2881,7 +2879,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2897,7 +2895,7 @@
         "2026-12-08": 1,
         "2026-12-11": 1
       },
-      "giorni_fa": 1,
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
@@ -2912,7 +2910,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2927,7 +2925,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2942,7 +2940,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2957,7 +2955,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -2985,7 +2983,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -3007,9 +3005,9 @@
       "deroga": false,
       "esiste": true,
       "mancante": false,
-      "righe_esito": 316,
+      "righe_esito": 313,
       "righe_archivio": 248,
-      "ultimo_esito": "2026-12-11 20:58",
+      "ultimo_esito": "2026-12-10 20:05",
       "esiti_giorni": {
         "2026-11-12": 2,
         "2026-11-13": 3,
@@ -3029,10 +3027,9 @@
         "2026-12-04": 2,
         "2026-12-05": 3,
         "2026-12-09": 5,
-        "2026-12-10": 6,
-        "2026-12-11": 3
+        "2026-12-10": 6
       },
-      "giorni_fa": 0,
+      "giorni_fa": 1,
       "vuoto": false,
       "fermo": false
     },
@@ -3050,7 +3047,7 @@
         "2026-12-06": 1,
         "2026-12-07": 1
       },
-      "giorni_fa": 5,
+      "giorni_fa": 4,
       "vuoto": false,
       "fermo": false
     },
@@ -3065,7 +3062,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -3080,7 +3077,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -3108,7 +3105,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -3123,7 +3120,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -3138,7 +3135,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -3153,7 +3150,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -3186,7 +3183,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -3201,7 +3198,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -3216,7 +3213,7 @@
       "esiti_giorni": {
         "2026-12-09": 1
       },
-      "giorni_fa": 3,
+      "giorni_fa": 2,
       "vuoto": false,
       "fermo": false
     },
@@ -3248,7 +3245,7 @@
         "2026-12-10": 1,
         "2026-12-11": 1
       },
-      "giorni_fa": 1,
+      "giorni_fa": 0,
       "vuoto": false,
       "fermo": false
     },
