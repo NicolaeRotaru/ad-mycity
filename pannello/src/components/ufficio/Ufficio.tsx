@@ -139,7 +139,8 @@ const CSS = `
 @media (hover:hover){.uf-riga-chat .uf-archivia{opacity:0}.uf-riga-chat:hover .uf-archivia,.uf-riga-chat:focus-within .uf-archivia,.uf-riga-chat[data-attiva] .uf-archivia{opacity:1}}
 `;
 
-export default function Ufficio() {
+/** `cieloIniziale`: la luce che il server ha letto con la sua ora, la stessa nel primo disegno di server e browser. */
+export default function Ufficio({ cieloIniziale = "notte" }: { cieloIniziale?: "giorno" | "tramonto" | "notte" } = {}) {
   // ── i dati ────────────────────────────────────────────────────────────────────────────────────
   const [dati, setDati] = useState<DatiApi | null>(null);
   const [errore, setErrore] = useState<string | null>(null);
@@ -378,6 +379,13 @@ export default function Ufficio() {
   const [filtro, setFiltro] = useState<Lettera | null>(null);
   const [heat, setHeat] = useState(false);
   const [cieloScelto, setCieloScelto] = useState<"giorno" | "notte" | null>(null);
+  // La luce vera di Piacenza si legge dall'orologio del browser, dopo il primo disegno, mai dal server (11/12/2026).
+  // Calcolata durante il disegno, il server la scriveva con la sua ora e il browser con la sua: quando le due ore davano
+  // luci diverse (il minuto delle 17:00, un telefono con l'ora avanti o indietro) React segnalava l'errore di idratazione
+  // e lo sfondo restava quello del server. Adesso il primo disegno usa la luce che il server passa (`cieloIniziale`),
+  // uguale per tutti e due, e subito dopo il browser la corregge con la sua ora.
+  const [cieloVero, setCieloVero] = useState<"giorno" | "tramonto" | "notte">(cieloIniziale);
+  useEffect(() => setCieloVero(luce(oraPiacenza()) as "giorno" | "tramonto" | "notte"), [minuto]);
   const [query, setQuery] = useState("");
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdIdx, setCmdIdx] = useState(0);
@@ -657,7 +665,7 @@ export default function Ufficio() {
   }, [statiTempo]);
 
   const P = sel ? dp.P[sel] ?? null : null;
-  const cielo = cieloScelto ?? (luce(oraPiacenza()) as "giorno" | "tramonto" | "notte");
+  const cielo = cieloScelto ?? cieloVero;
   const tempo = useMeteo();
   void minuto;
   const opzioni: OpzioniPianta = {
