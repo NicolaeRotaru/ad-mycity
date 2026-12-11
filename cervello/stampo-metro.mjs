@@ -31,6 +31,7 @@
 // AR-436 — le misure di SOSTANZA del mansionario (modelli, loop, galleria, trappole, carburante)
 // vivono in un file loro, puro come questo, così una prova le può eseguire su un mansionario finto.
 import { DIFETTO_SOSTANZA, difettiSostanza, parteDiMestiere } from "./mansionario-misure.mjs";
+import { msDaTimbro } from "./ora-piacenza.mjs";
 
 export { DIFETTO_SOSTANZA, difettiSostanza, misureMansionario, parteDiMestiere } from "./mansionario-misure.mjs";
 
@@ -539,7 +540,7 @@ export function rientroDelDebito({ baseline = {}, adesso, nomiSenior = null } = 
     else if (veri && !veri.has(owner) && !OWNER_FUORI_ROSTER.has(owner))
       fuori.push({ gruppo: g, motivo: "owner_sconosciuto", dettaglio: `owner «${owner}» non è un senior di .claude/agents/` });
     const data = typeof r.rivedere_entro === "string" ? r.rivedere_entro.trim() : "";
-    if (!DATA_RIENTRO.test(data) || Number.isNaN(Date.parse(data.replace(" ", "T"))))
+    if (!DATA_RIENTRO.test(data) || Number.isNaN(msDaTimbro(data)))
       fuori.push({ gruppo: g, motivo: "data_non_valida", dettaglio: `rivedere_entro ${JSON.stringify(r.rivedere_entro)}` });
     else if (data < adesso) fuori.push({ gruppo: g, motivo: "scaduto", dettaglio: `rivedere_entro ${data} è passato (adesso ${adesso}), owner ${owner || "?"}` });
   }

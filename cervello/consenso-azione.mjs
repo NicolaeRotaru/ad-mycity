@@ -50,6 +50,9 @@ import {
 } from "../pannello/src/lib/identita-card.mjs";
 
 import { repartoInStop } from "./tetto-budget.mjs";
+// La foto delle identità è memoria: passa dalla penna condivisa, che rispetta la sola lettura e la
+// sabbiera dei test (AR-639 — chi misura non sporca la memoria vera).
+import { scriviJsonAtomico } from "./scrivi-json.mjs";
 
 export { codiceAzione, idCard, cartelliniDoppi };
 export const idSezione = hashTitolo;
@@ -554,7 +557,10 @@ function cliIdentita(argv) {
     }
     const nuova = { ...(foto || {}), carte: { ...(foto?.carte || {}), [n]: v.attuali[n] } };
     nuova.accettate = { ...(foto?.accettate || {}), [n]: { id: v.attuali[n], da: foto?.carte?.[n] || "", perche: motivo, quando: oraPiacenza() } };
-    fs.writeFileSync(FOTO_IDENTITA, JSON.stringify(nuova, null, 2) + "\n");
+    if (!scriviJsonAtomico(FOTO_IDENTITA, nuova)) {
+      console.error(`⏭️  card #${n}: cambio NON registrato — la memoria è in sola lettura (o la scrittura è stata fermata).`);
+      return 2;
+    }
     console.log(`✅ card #${n}: nuova identità ${v.attuali[n]} accettata, con il motivo a verbale.`);
     return 0;
   }
@@ -576,7 +582,7 @@ function cliIdentita(argv) {
   const uguale = foto?.carte && JSON.stringify(foto.carte) === JSON.stringify(carte);
   if (!uguale) {
     const accettate = Object.fromEntries(Object.entries(foto?.accettate || {}).filter(([n]) => n in carte));
-    fs.writeFileSync(FOTO_IDENTITA, JSON.stringify({ _cosa_e: "AR-411: numero della card → identità, per accorgersi quando una card in coda cambia id. La scrive cervello/consenso-azione.mjs identita.", aggiornata: oraPiacenza(), carte, accettate }, null, 2) + "\n");
+    scriviJsonAtomico(FOTO_IDENTITA, { _cosa_e: "AR-411: numero della card → identità, per accorgersi quando una card in coda cambia id. La scrive cervello/consenso-azione.mjs identita.", aggiornata: oraPiacenza(), carte, accettate });
   }
   console.log(`${v.prima ? "⚪ prima foto" : "✅ identità stabili"}: ${v.numerate} card numerate in coda, nessuna ha cambiato id, nessun id condiviso.`);
   return 0;
