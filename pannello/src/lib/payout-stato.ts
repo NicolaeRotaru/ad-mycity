@@ -23,7 +23,10 @@ export const STATI_INCASSATO_IN_NEGOZIO: readonly string[] = ["CASH_IN_STORE"];
 export const STATI_FALLITO: readonly string[] = ["FAILED", "REVERSAL_FAILED"];
 /** Il negozio non deve ricevere niente (soldi tornati al cliente o ripresi). */
 export const STATI_NON_DOVUTO: readonly string[] = ["REFUNDED", "REVERSED"];
-/** Soldi ancora da mandare al negozio. */
+/**
+ * Soldi da mandare al negozio. Sono DOVUTI solo a ordine consegnato (`delivery_status`
+ * DELIVERED): prima sono «previsti», non ancora dovuti (regola della contabilità, 11/12/2026).
+ */
 export const STATI_IN_ATTESA: readonly string[] = [
   "PENDING",
   "HELD",
@@ -32,7 +35,7 @@ export const STATI_IN_ATTESA: readonly string[] = [
   "AWAITING_REMITTANCE",
 ];
 
-export type ClassePayout = "pagato" | "incassato_in_negozio" | "fallito" | "in_attesa" | "non_dovuto";
+export type ClassePayout = "pagato" | "incassato_in_negozio" | "fallito" | "in_attesa" | "previsto" | "non_dovuto";
 
 /** I soli campi dell'ordine che servono qui (come arrivano dal REST di Supabase). */
 export type OrdinePayout = {
@@ -55,7 +58,10 @@ export type RiepilogoPayout = {
   rimborsi_euro: number;
   incassati_in_negozio: number;
   euro_incassati_in_negozio: number;
+  previsti: number;
+  euro_previsti: number;
   non_dovuti: number;
+  euro_non_dovuti: number;
 };
 
 function stato(s: unknown): string {
@@ -73,7 +79,10 @@ function centesimi(v: unknown): number {
  *    l'ordine poi è stato annullato (contarli «non dovuti» nasconderebbe un'uscita vera);
  * ② ripresa fallita: soldi da recuperare a mano, qualunque sia la consegna;
  * ③ non dovuto: rimborsato, ripreso, o ordine annullato (non deve niente al negozio);
- * ④ fallito; ⑤ incassato in negozio; ⑥ tutto il resto è in attesa, compreso lo sconosciuto.
+ * ④ fallito; ⑤ incassato in negozio (partita chiusa: né bonifico né attesa);
+ * ⑥ stati di attesa (o vuoto con importo): DOVUTO solo se l'ordine è DELIVERED, altrimenti
+ *    «previsto»; ⑦ uno stato sconosciuto va in attesa, dove qualcuno lo guarda: mai tra i pagati.
+ * `payout_at` non conta: lo stato vale prima (un REFUNDED con payout_at non è pagato).
  */
 export function classificaPayout(o: OrdinePayout): ClassePayout {
   const s = stato(o.payout_status);
@@ -82,8 +91,11 @@ export function classificaPayout(o: OrdinePayout): ClassePayout {
   if (STATI_NON_DOVUTO.includes(s) || stato(o.delivery_status) === "CANCELED") return "non_dovuto";
   if (STATI_FALLITO.includes(s)) return "fallito";
   if (STATI_INCASSATO_IN_NEGOZIO.includes(s)) return "incassato_in_negozio";
-  if (s === "") return centesimi(o.seller_payout_cents) > 0 ? "in_attesa" : "non_dovuto";
-  // Stati in attesa noti E stati sconosciuti: mai tra i pagati.
+  if (s === "" && centesimi(o.seller_payout_cents) <= 0) return "non_dovuto";
+  if (s === "" || STATI_IN_ATTESA.includes(s)) {
+    return stato(o.delivery_status) === "DELIVERED" ? "in_attesa" : "previsto";
+  }
+  // Stato sconosciuto: mai tra i pagati.
   return "in_attesa";
 }
 
@@ -104,7 +116,10 @@ export function riepilogaPayout(ordini: OrdinePayout[]): RiepilogoPayout {
     inAttesa = 0,
     falliti = 0,
     inNegozio = 0,
+    previsti = 0,
     nonDovuti = 0,
+    centPrevisti = 0,
+    centNonDovuti = 0,
     centCompletati = 0,
     centInAttesa = 0,
     centInNegozio = 0;
@@ -122,8 +137,13 @@ export function riepilogaPayout(ordini: OrdinePayout[]): RiepilogoPayout {
       case "fallito":
         falliti++;
         break;
+      case "previsto":
+        previsti++;
+        centPrevisti += c;
+        break;
       case "non_dovuto":
         nonDovuti++;
+        centNonDovuti += c;
         break;
       default:
         inAttesa++;
@@ -143,6 +163,9 @@ export function riepilogaPayout(ordini: OrdinePayout[]): RiepilogoPayout {
     rimborsi_euro: centRimborsi / 100,
     incassati_in_negozio: inNegozio,
     euro_incassati_in_negozio: centInNegozio / 100,
+    previsti,
+    euro_previsti: centPrevisti / 100,
     non_dovuti: nonDovuti,
+    euro_non_dovuti: centNonDovuti / 100,
   };
 }

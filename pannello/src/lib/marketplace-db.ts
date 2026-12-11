@@ -694,6 +694,7 @@ export async function getRiconciliazionePayout(): Promise<{ connected: boolean; 
     const anomalie: { livello: "rosso" | "giallo"; testo: string }[] = [];
     if (riepilogo.falliti > 0) anomalie.push({ livello: "rosso", testo: `${riepilogo.falliti} payout FALLITI da rilavorare` });
     if (riepilogo.in_attesa > 0) anomalie.push({ livello: "giallo", testo: `${riepilogo.in_attesa} payout in attesa — €${riepilogo.euro_in_attesa} dovuti ai negozi` });
+    if (riepilogo.previsti > 0) anomalie.push({ livello: "giallo", testo: `${riepilogo.previsti} ordini non ancora consegnati — €${riepilogo.euro_previsti} previsti, da pagare quando gli ordini saranno consegnati` });
     if (riepilogo.rimborsi > 0) anomalie.push({ livello: "giallo", testo: `${riepilogo.rimborsi} ordini con rimborso (€${riepilogo.rimborsi_euro})` });
 
     righe.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getTime());

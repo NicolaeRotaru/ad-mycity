@@ -23,6 +23,8 @@ Gli 11,65 € dell'ordine annullato del 24/6 spariscono dal conto: non sono dovu
 Niente adesso. Il codice lo cambia il senior tech in un ramo; l'AD ti porterà la modifica da approvare.
 Una sola cosa da decidere più avanti (non urgente): se sugli incassi fatti direttamente in negozio MyCity prende una commissione. Serve per sapere se lì nasce un credito verso il negozio.
 
+> Nota dell'AD (11/12 23:34): questa domanda ha già una risposta nel codice del sito. Sul ritiro in negozio MyCity prende comunque la sua commissione, e la toglie dal bonifico del lunedì; il resto va in fattura (`lib/ritiro-in-negozio.ts` del marketplace, righe 10-20, letto in sola lettura). Quindi non c'è niente da decidere: il credito verso il negozio esiste e si compensa nel bonifico.
+
 ## Cosa non ho verificato
 - I numeri degli ordini li ha letti l'AD dal database alle 22:27 UTC dell'11/12. Io non ho accesso al database da qui: li ho ricontati a mano, la somma torna (6.254 centesimi = 62,54 €).
 - Stripe non l'ho guardato: da qui non è collegato. Lo zero dei bonifici poggia sul fatto che nessuno dei 6 ordini ha un codice di bonifico Stripe (stripe_transfer_id vuoto, cioè nessun trasferimento registrato).
@@ -66,7 +68,7 @@ Quindi lo stato AWAITING_REMITTANCE da solo non basta: va letto insieme allo sta
 **(b) Incassato in negozio (CASH_IN_STORE).**
 Raccomandazione: **sì, fuori dai bonifici, e anche fuori da «in attesa»**.
 Il cliente ha pagato direttamente il negozio: i soldi non sono mai passati da MyCity, quindi MyCity non deve bonificare niente. Per il payout la partita è chiusa.
-Se su quegli ordini MyCity ha diritto a una commissione, il verso si rovescia: è il negozio che deve quella commissione a MyCity, da fatturare. Questo va deciso (vedi «Cosa devi fare»): con un paletto di MyCity (niente percentuale su ciò che il negozio già vendeva) potrebbe anche essere zero.
+Se su quegli ordini MyCity ha diritto a una commissione, il verso si rovescia: è il negozio che deve quella commissione a MyCity, da fatturare. Questo va deciso (vedi «Cosa devi fare»): con un paletto di MyCity (niente percentuale su ciò che il negozio già vendeva) potrebbe anche essere zero. *(Nota dell'AD: già deciso nel codice del sito, vedi la nota sotto «Cosa devi fare»: la commissione c'è e si toglie dal bonifico del lunedì.)*
 
 ## La regola stato per stato
 
