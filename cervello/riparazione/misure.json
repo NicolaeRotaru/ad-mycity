@@ -1,6 +1,6 @@
 {
   "_cosa_e": "I tassi misurati delle campagne di riparazione. Il preventivo di un'onda si fa SOLO da qui (lezione 3 del 15/11), mai da un rimedio sperato. Si aggiunge una riga a ogni fase misurata; le righe vecchie non si riscrivono.",
-  "_aggiornato": "2026-12-05 23:05",
+  "_aggiornato": "2026-12-11 11:05",
   "calibrazione_limite": {
     "usd_per_punto": 30.5,
     "fonte": "Nicola 12/11 sera: onda 1 (610 $) = 20% del limite settimanale",
@@ -338,6 +338,12 @@
       "percentuale_usata": 12,
       "fonte": "Nicola in chat all'AD «Ondata 3», risposta 1 della carta #256",
       "nota": "Con la calibrazione di 30,5 $ a punto il 12% varrebbe circa 366 $, ma dal 12/11 alle 10:00 le sessioni hanno dichiarato circa 2.500 $ di listino. Quindi o un punto vale circa 200 $, o la percentuale conta un'altra cosa. Da rimisurare con una seconda lettura dopo questo pezzo: costo misurato diviso i punti saliti."
+    },
+    {
+      "quando": "2026-12-11 10:45",
+      "percentuale_usata": 1,
+      "fonte": "Nicola in chat all'AD («Analisi 200 difetti»): «il limite settimanale è 1%»",
+      "nota": "Lettura prima della campagna del 2026-12-11. A fine onda 1 serve la seconda lettura: costo misurato diviso i punti saliti dà il valore vero di un punto."
     }
   ],
   "tariffe_misurate_usd_per_milione": {
