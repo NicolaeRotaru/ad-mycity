@@ -41,6 +41,8 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 **Cosa non ho verificato.** I nomi italiani delle categorie Google sono scritti a memoria. Non so se Apple accetta un'attività senza sede aperta al pubblico. Il telefono aziendale non c'è nel codice del sito.
 
+**Aggiornamento 2026-12-11 12:02 — ferma.** Nicola ha chiarito nell'Ufficio che per la SEO «Google» vuol dire il motore di ricerca, non Maps. Questa card si ferma e non si cancella: il testo della scheda resta pronto e riparte solo quando lo chiedi tu. Oggi non serve nessuna firma. Bing Webmaster non c'entra con Bing Places: resta nella card 340.
+
 Cosa cambia: MyCity ha la sua scheda su Google Maps, e gli elenchi online partono tutti con gli stessi dati.
 Se va bene: si apre la scheda, poi Bing Places si importa da Google con un clic, dopo la card 340.
 
@@ -74,6 +76,8 @@ Dettagli: `components/Footer.tsx` righe 34-84 (href con «mycitypiacenza»); pro
 **Cosa devi fare tu.** Falle tutte nella stessa visita, insieme alla card 341 (la descrizione del negozio) e alla card 337 (allergeni e ingredienti). Chiedi al titolare il sì sui nomi e sulle descrizioni nuove. Chiedigli se il pesto è in vasetto o in carta: i dati dicono tutte e due. Chiedigli anche se vuole prendere in mano la sua scheda Google: il messaggio è pronto.
 
 **Cosa non ho verificato.** Due senior hanno proposto nomi un po' diversi per gli stessi prodotti. Consiglio la versione di qualita-schede: toglie anche due frasi sulla salute («benessere della flora intestinale», «ricca di probiotici»), che potrebbero essere vietate sulle etichette. Che lo siano è un'ipotesi: lo deve dire il senior dell'etichettatura. Le ricerche indicate per ogni prodotto sono ipotesi: i numeri veri arrivano solo da Search Console. Non so se Pane Quotidiano ha già una scheda Google rivendicata.
+
+**Aggiornamento 2026-12-11 12:02.** Dopo la correzione di Nicola su «Google», nella visita del 19/12 al titolare restano solo i nomi e le descrizioni dei 5 prodotti, con le domande sul pesto e sul kefir. La domanda sulla sua scheda Google si ferma: il messaggio resta pronto, ma non si usa finché non lo chiedi tu.
 
 Cosa cambia: i 5 prodotti di Pane Quotidiano su Google hanno nomi e descrizioni con le parole che la gente cerca, e le due card del titolare si chiudono in una visita.
 Se va bene: si incollano i testi; dopo 2-4 settimane Search Console dice per quali ricerche compaiono le schede.

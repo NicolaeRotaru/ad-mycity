@@ -670,6 +670,63 @@
       "da_chiedere_a_nicola": [],
       "altri_possibili": [],
       "in_panchina": []
+    },
+    {
+      "quando": "2026-12-11 12:02",
+      "notizia": "n-3b44117d83",
+      "fatti": [
+        {
+          "id": "seo.ambito",
+          "aggiornato": "2026-12-11 11:57",
+          "impronta": "3b44117d83"
+        }
+      ],
+      "parole": [
+        "seo.ambito",
+        "scheda Google,Google Maps,Maps,Bing Places,Apple Business,Pagine Gialle,elenchi,Search Console,Bing Webmaster,SEO"
+      ],
+      "tetto": 8,
+      "tetto_del_registro": 8,
+      "firma": "",
+      "svegliati": [
+        {
+          "senior": "elenchi-online",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «seo.ambito»"
+          ],
+          "esito": "Si fermano le tre iscrizioni agli elenchi tipo mappa (Bing Places, Apple, Pagine Gialle) e la decisione sul telefono, che serviva solo a loro; restano la card 344 (link social in fondo al sito, li leggono anche i motori) e il blocco dati. Riga nei Confini del kit: elenchi di MyCity fermi per scelta di Nicola, non per i clienti. Trovato: manca un sameAs per MyCity coi 3 profili veri (0 su 3), da fare con la 344."
+        },
+        {
+          "senior": "search-reco-scientist",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «seo.ambito»"
+          ],
+          "esito": "Scritto il nuovo ordine della SEO per la ricerca web in consegne/seo/2026-12-11-motori-di-ricerca-non-maps.md (113 righe). Si fermano la card 345, gli elenchi tipo mappa e la domanda sulla scheda Google nella 343; resta il resto, Search Console misura solo la ricerca web. Si aggiungono: pagina della ricerca interna fuori dai risultati (app/search/layout.tsx senza noindex, giallo, entro 17/12), controllo di cosa vede Bing il 22/12, IndexNow solo dal 15/1 come azione. Trovati: registrare in modo anonimo le ricerche interne (oggi 0 eventi), capire perché non ci sono pagine viste dopo il 3/12."
+        },
+        {
+          "senior": "seo",
+          "gruppo": "responsabile",
+          "motivi": [
+            "responsabile di «seo.ambito»"
+          ],
+          "esito": "La card 345 (scheda Google di MyCity) si ferma: testo pronto, nessuna firma oggi. Parti Maps: parte 1 e 4 del file della scheda, ultima riga della tabella del 15/1, domanda sulla scheda nella 343. Restano 340 (prima cosa, con Bing Webmaster), 341, 342, i nomi della 343, la mappa ricerche-pagine e il tipo GroceryStore. Blocco AMBITO in cima al kit. Trovato: il mansionario seo mette Maps al centro, va riallineato (giallo)."
+        },
+        {
+          "senior": "qualita-schede",
+          "gruppo": "contributo",
+          "motivi": [
+            "contributo: la card 343 chiede al titolare di Pane Quotidiano anche la sua scheda Google"
+          ],
+          "esito": "Nomi e descrizioni nuove dei 5 prodotti restano utili: erano già scritti per i risultati di ricerca. La domanda sulla scheda Google del titolare esce dalla visita (da 6 a 5 domande). Pesano di più: parola cercata in testa al nome, taglio a metà parola del testo grigio (2 schede su 5), kefir fuori dalla pagina Latticini, 3 abbonamenti SDG presentati ai motori come prodotti. Sezione G nel kit. Trovato: usare tagliaAParola nella scheda prodotto (giallo)."
+        }
+      ],
+      "mancati": [],
+      "esclusi": [],
+      "da_chiedere_a_nicola": [],
+      "altri_possibili": [],
+      "in_panchina": []
     }
   ]
 }
