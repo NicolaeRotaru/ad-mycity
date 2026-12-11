@@ -1,24 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 17:01",
+  "aggiornato": "2026-12-11 17:24",
   "scansioni": [
-    {
-      "quando": "2026-11-15 04:01",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "spariti": [
-        "cervello/round2-applica.mjs"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/sorvegliante.mjs": "e2f32dad2a5c"
-      }
-    },
     {
       "quando": "2026-11-15 04:31",
       "casa": "macchina",
@@ -7549,6 +7532,21 @@
         "cervello/battito-giorni.mjs": "3af09a9f5513",
         "cervello/censimento-macchina.mjs": "f6e1c4a169df",
         "cervello/chiusura-loop.mjs": "867a57e884d9"
+      }
+    },
+    {
+      "quando": "2026-12-11 17:24",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/regia-ai/SKILL.md": "8f2c798ac890",
+        ".claude/skills/video-virali/SKILL.md": "f56327c005e3"
       }
     }
   ]
