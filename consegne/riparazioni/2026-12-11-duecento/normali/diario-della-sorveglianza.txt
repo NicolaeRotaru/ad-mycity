@@ -214,3 +214,7 @@
 2026-12-11 14:00 · regia quarto · oltre 250 mila token: passaggio 4, riga in misure.json, REGIA.md aggiornato · C01 secondo da archiviare dopo l'applica (letto)
 2026-12-11 14:05 · regia · verify dopo i revert ✅ (3027 file, 19092 prove) · integrazione spinta 6fee797 · C01 secondo archiviato (10,69 $) · FERMATA 2 all'AD (passata da si-capisce): 80 reggono su 142, 374,02 $, 4,68 $ a voce, 99 nati minori, onda 2 da 45 voci in attesa del tetto di campagna · regia quarto passa la mano (412 mila token, 14,31 $)
 2026-12-11 17:15 · onda 2 · regia quinto: R11 R12 R13 aperti dalla punta unita 6fee797 col testo intero (47846, 45694, 62397 caratteri) · piani di R11 e R12 approvati · prove esistenti altrui (R11-013, R11-014, R12-013, R12-014) escono serve_file_altrui finché Nicola non firma · nessuna
+2026-12-11 17:16 · R11 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 17:16 · R12 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 17:16 · R13 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 17:16 · onda 2 · prova-unione ⏳
