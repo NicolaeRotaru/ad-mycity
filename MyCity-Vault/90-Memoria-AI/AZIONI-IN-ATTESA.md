@@ -440,6 +440,7 @@ Dettagli: `components/Footer.tsx` righe 34-84, gli href con «mycitypiacenza». 
 
 
 Nota dell'AD: 2026-12-11 12:05. Resta valida anche dopo la correzione di Nicola delle 11:55 (la SEO è il motore di ricerca, non Maps). I link in fondo al sito dicono a Google e a Bing quali profili sono di MyCity. Se va bene, gli stessi tre profili entrano anche nei dati strutturati di tutto il sito (il campo sameAs, oggi presente solo nella pagina di un negozio, `app/store/[id]/page.tsx:113`, e assente in `app/layout.tsx`).
+
 ---
 
 ### 🔴 #343 — Chiedi al titolare di Pane Quotidiano il sì sui nomi nuovi dei suoi 5 prodotti e sulla sua scheda Google · ⏳ accodata 2026-12-11 11:20 · @qualita-schede
