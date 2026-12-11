@@ -31,12 +31,12 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🟡 #340 — Decidi se tenere in sospeso o archiviare due idee ferme per Pane Quotidiano · ⏳ accodata 2026-12-11 12:22 · @builder-automazioni
+### 🟡 #352 — Decidi se tenere in sospeso o archiviare due idee ferme per Pane Quotidiano · ⏳ accodata 2026-12-11 12:22 · @builder-automazioni
 
 Ho smistato un file di mosse che il Pannello non mostrava: 39 voci scritte fra l'1 luglio e il 24 agosto. 36 su 39 erano superate o già passate da te. Restano due idee, mai arrivate su una tua card, tutte e due per Pane Quotidiano:
 - A. Il kit per la vetrina: QR in cassa, adesivo sul vetro, sacchetti col marchio. I file sono pronti. Manca il preventivo della tipografia: la spesa la firmi tu, dopo.
 - B. Il bollino «Negozio verificato»: cinque criteri scritti a luglio. Sono identità vera, negozio attivo, pagamenti sicuri, consegna provata, regole rispettate. Pane Quotidiano non li passa ancora: oggi alle 12:23 carta e versamenti sono spenti, e gli ordini consegnati sono 0 su 6 (letti dal database).
-Tutte e due aspettano la stessa cosa: il primo ordine vero consegnato. «ok 340 A,B» le tiene in sospeso fino a quel giorno. «no 340» le archivia. Si può scegliere una lettera sola.
+Tutte e due aspettano la stessa cosa: il primo ordine vero consegnato. «ok 352 A,B» le tiene in sospeso fino a quel giorno. «no 352» le archivia. Si può scegliere una lettera sola.
 
 Cosa cambia: con il sì, il giorno del primo ordine consegnato di Pane Quotidiano ti arrivano subito le card della stampa e del bollino, senza ripartire da zero.
 Se va bene: quel giorno chiedo un preventivo a una tipografia di Piacenza e ricontrollo i cinque criteri del bollino sui dati veri.

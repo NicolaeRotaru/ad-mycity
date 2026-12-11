@@ -7,7 +7,7 @@ colore: 🟡
 
 # Le 39 mosse ferme in un file che il Pannello non mostrava
 
-**In due righe:** 36 mosse su 39 erano superate o già viste; le altre 3 sono tornate in coda come una card sola, la #340.
+**In due righe:** 36 mosse su 39 erano superate o già viste; le altre 3 sono tornate in coda come una card sola, la #352.
 Il file sbagliato è chiuso, e i 14 compiti su 14 che ci scrivevano ora scrivono nella coda vera.
 
 ## In parole semplici
@@ -20,7 +20,7 @@ Da oggi quel file è chiuso. In testa c'è un riquadro che lo dice. Anche la cau
 
 ## Cosa devi fare
 
-Una sola risposta, sulla card numero 340: «ok 340 A,B» tiene in sospeso le due idee fino al primo ordine consegnato. «no 340» le archivia.
+Una sola risposta, sulla card numero 352: «ok 352 A,B» tiene in sospeso le due idee fino al primo ordine consegnato. «no 352» le archivia.
 
 ## Cosa non ho verificato
 
@@ -35,7 +35,7 @@ Dettagli tecnici
 
 File smistato: `MyCity-Vault/90-Memoria-AI/AZIONI-PRONTE.md` (39 blocchi «## », due si chiamano A4). Coda: `MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md`. Archivio: `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.
 
-Il conto: 10 su 39 già in coda o in archivio (gruppo a). 26 su 39 superate (gruppo b). 3 su 39 ancora vive (gruppo c), cioè due idee nella card #340.
+Il conto: 10 su 39 già in coda o in archivio (gruppo a). 26 su 39 superate (gruppo b). 3 su 39 ancora vive (gruppo c), cioè due idee nella card #352.
 
 ### Gruppo a — già in coda, in archivio o nel lavoro aperto (10)
 
@@ -81,9 +81,9 @@ Il conto: 10 su 39 già in coda o in archivio (gruppo a). 26 su 39 superate (gru
 
 ### Gruppo c — ancora vive, mai arrivate su una card (3 blocchi, 2 idee)
 
-- A35 · kit per la vetrina di Pane Quotidiano · c · file pronti, stampa mai firmata; i rimandi «#48» e «#49» usano numeri di luglio riusati. Ora è la lettera A della card #340.
-- A24 · bollino «Negozio verificato» · c · standard scritto, mai assegnato; il rimando «#38» oggi è un'altra card. Lettera B della #340.
-- A39 · sequenza del primo bollino · c · stessa idea di A24, lettera B della #340.
+- A35 · kit per la vetrina di Pane Quotidiano · c · file pronti, stampa mai firmata; i rimandi «#48» e «#49» usano numeri di luglio riusati. Ora è la lettera A della card #352.
+- A24 · bollino «Negozio verificato» · c · standard scritto, mai assegnato; il rimando «#38» oggi è un'altra card. Lettera B della #352.
+- A39 · sequenza del primo bollino · c · stessa idea di A24, lettera B della #352.
 
 ### La causa, riparata
 
