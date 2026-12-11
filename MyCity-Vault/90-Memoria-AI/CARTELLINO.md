@@ -33,3 +33,5 @@ Il cartellino dice solo quello che i senior timbrano. Un senior che lavora senza
 - 2026-12-06 23:22 · @category-manager · FATTO · Consegnata prova di vita: categoria troppo presto, soglie per servire
 - 2026-12-06 23:23 · @rspp · FATTO · Consegnata la soglia: servo dal 1° fattorino approvato; pacchetto sicurezza entro 11/12
 - 2026-12-06 23:23 · @commercialista · FATTO · Prima mossa: 4 domande al commercialista abilitato su P.IVA, regime e fatture; servo da 5.000 €/mese
+- 2026-12-11 12:03 · @cro · FACCIO · Richiamo dei 5 carrelli abbandonati mai avvisati (t-cbc3e8)
+- 2026-12-11 12:06 · @cro · FATTO · Ricontrollo t-cbc3e8: motivo non più vero, nessun richiamo, regola di conteggio proposta
