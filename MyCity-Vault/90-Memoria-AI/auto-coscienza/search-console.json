@@ -1,0 +1,16 @@
+{
+  "sensore": "search-console",
+  "letto_il": "2026-12-11 12:17",
+  "proprieta": null,
+  "stato": "non_configurato",
+  "motivo": "Manca la chiave dell'account di servizio Google (GSC_SERVICE_ACCOUNT_JSON) e l'indirizzo della proprietà in Search Console (GSC_SITE_URL): la macchina non può leggere Search Console. Passi per collegarla: consegne/seo/2026-12-11-search-console-sensore.md",
+  "numero_chiave": "pagine faro indicizzate: non lette",
+  "pagine_faro_previste": [
+    "https://mycity-marketplace.com/",
+    "https://mycity-marketplace.com/stores",
+    "https://mycity-marketplace.com/store/c0b240c0-2a86-4218-9d0f-5154f08ff929"
+  ],
+  "origine": "cloud",
+  "copertura": 0,
+  "scritto_da": "sensore-search-console.mjs"
+}
