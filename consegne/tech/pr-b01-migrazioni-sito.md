@@ -20,10 +20,18 @@ I nomi con due lettere dopo la fila di «z» (999zab) restano vietati: finirebbe
 
 Unire questa richiesta **prima** di quella della macchina (la macchina comincerà a dare nomi come 999zza alle sessioni, e il sito deve già accettarli).
 
+## Come si vede che funziona
+
+Ho rimesso apposta la regola vecchia, quella che si fermava a 999zz, e cinque prove sono diventate rosse:
+- due nella prova d'integrità (`migrations-integrity.test.ts`). La prima controlla che 999zza, 999zzz e 999zzza passino e stiano in fila come li mette `sort`. La seconda guarda il controllo notturno: deve vedere ogni nome accettato dalla regola;
+- una nel controllo notturno (`check-migration-drift.mjs`): su una cartella finta con 999zza non applicata, deve dire «manca» invece di «tutto applicato»;
+- una nella guardia delle migrazioni che tolgono colonne o tabelle: deve guardare anche 999zt e 999zza;
+- una nel conto di «Migrazioni a mano»: con ultima 999zza deve andare avanti.
+
 ## Cosa non ho verificato
 
 - Non ho applicato nessuna migrazione a un database, né vero né di prova: le prove usano cartelle finte e un database finto.
-- Non ho lanciato i lavori su GitHub: ho lanciato in locale lo stesso controllo della CI (`npm run verify`: tipi, lint e 18.683 prove verdi).
+- Non ho lanciato i lavori su GitHub: ho lanciato in locale lo stesso controllo della CI (`npm run verify`: tipi, lint e 18.683 prove verdi), ma prima della correzione del conto a mano; dopo, solo le prove di quel conto.
 - Quattro prove cercano «l'ultima versione» di una funzione del database guardando solo i nomi a sole cifre: non vedono 999b…999zt e non vedranno i nomi nuovi. Non le ho cambiate, perché cambierebbero cosa controllano: le segnalo all'AD come lavoro a parte.
 
 ---
@@ -37,7 +45,6 @@ Unire questa richiesta **prima** di quella della macchina (la macchina comincer�
 - `scripts/conta-migrazioni-mancanti.sh` (il conto di «Migrazioni a mano»): la casella `ultima` passa da un `case` con una «z» sola a `[[ "$ULTIMA" =~ ^[0-9]{3}(z*[a-z])?$ ]]`. Prova nuova in `le-migrazioni-a-mano…`: con ultima 999zz, 999zza, 999zzz e 999zzza il conto va avanti; 999zab, 999zzA, 999aa e 999zz1 si fermano prima del database. L'aveva trovato il collaudo.
 - Stessa regola in `riparazione-onda2-r11-005…`, `il-rilascio-non-riallinea…`, `le-migrazioni-a-mano…`, `riparazione-r30…`, `onda3-r05-008…` (alcune si fermavano ancora a `[a-z]?`, una lettera sola).
 - `minori-s03-migrazioni-distruttive.test.ts`: il filtro accetta i nomi con la lettera e confronta il numero con `parseInt`; prova nuova con 999zt e 999zza che tolgono qualcosa.
-- Controprova: con la regola vecchia diventano rosse la prova dell'ordine (integrità), la prova «la deriva vede ogni nome» (integrità), la prova della cartella finta (deriva), la prova con la lettera (distruttive) e la prova del conto con ultima 999zza (migrazioni a mano).
 - Le prove ancora a sole cifre, non toccate: `al-lancio-nessun-euro…`, `al-lancio-niente-regali…`, `il-carrello-conta-il-primo-ordine…`, `il-giro-dei-bonifici…` (filtro `/^\d+_.*\.sql$/`).
 - Richiesta di unione gemella sulla macchina: NicolaeRotaru/ad-mycity, ramo `claude/gallant-babbage-b7k53y-migrazioni` (difetto AR-1194).
 
