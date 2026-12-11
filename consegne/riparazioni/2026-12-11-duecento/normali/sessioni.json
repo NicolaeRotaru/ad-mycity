@@ -1,5 +1,5 @@
 {
- "regista": "session_015BmpnZcYfABA6mDDCMAE8c",
+ "regista": "session_015BmpnX2PnTTKufPCsLYxRo",
  "sha_regista": "35efb780351f850002b0f20ef32017cbad3fc15e",
  "sessioni": {
   "R01": {
@@ -18,8 +18,8 @@
    "onda": 1,
    "titolo": "N02",
    "partenza": "2026-12-11 10:12",
-   "punta": "ae5d667fe0a705321c62c3e649f1f8c44917503c",
-   "testa": "7778fe1e3298be18a2e6d9066f895be47ee42034",
+   "punta": "0d1daef6bd2d8dd0c0fc5121a215dfcfc1ca3413",
+   "testa": "e3b1cfb1b793fa7b0126c67d73bef86dcb1fd14e",
    "finita": true,
    "costo_usd": 15.25,
    "giro_correzione": "chiuso 12:05, ricollaudo a K02 secondo",
@@ -215,5 +215,7 @@
  "regista_prima": "session_015BmpnWcFiA5P1NKPp9d4Ft",
  "regista_prima_costo_usd": 47.11,
  "regista_secondo": "session_015BmpnWhEMyvKqnzMuUKM6y",
- "regista_secondo_costo_usd": 8.43
+ "regista_secondo_costo_usd": 8.43,
+ "regista_terzo": "session_015BmpnZcYfABA6mDDCMAE8c",
+ "regista_terzo_costo_usd": 10.91
 }
