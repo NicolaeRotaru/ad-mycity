@@ -166,6 +166,20 @@ Cosa cambia: i 4 agenti attivi, al primo accesso dopo la modifica, firmano prima
 Se va bene: con le tue 4 risposte preparo la richiesta di unione del sito con le sue prove; tu applichi la modifica al database e unisci.
 
 Dettagli: `consegne/dpo/2026-12-11-impegno-riservatezza-agenti.md` (testo dell'impegno in sezione 2, specifica e prove in sezione 3, domande in sezione 5). Codice letto: `app/invito-agente/InvitoAgente.tsx` 121-122, `app/api/invito-agente/attiva/route.ts`, `lib/agenti/rotta.ts` (`conAgente`, 6 rotte), `lib/agenti/clienti.ts` 64 e 79 (il telefono arriva a ogni agente anche sulle attività prese da altri). Vincolo `consent_log_categoria_check` in `migrations/127_minori_22_agosto.sql` 695-699: serve una migrazione per `riservatezza_agenti` (rossa). Numeri: database letto 2026-12-11 11:11 (Piacenza). Lavoro trovato t-103b31. Collegati, non doppi: t-acb868 (informativa: chi riceve la fila e da dove viene) e t-fbf8f2 (registro dei trattamenti).
+### 🔴 #348 — Decidi se i cinque ordini fermi del fornaio sono prove da annullare · ⏳ accodata 2026-12-11 12:07 · @dispatch
+
+**In parole semplici.** Questa carta serve a chiudere in una volta sola i 5 ordini aperti del fornaio Pane Quotidiano. Sono fermi da 10 a 28 giorni e valgono 72,55 € in contanti, mai incassati. Vengono tutti dallo stesso account cliente, che ha fatto 6 ordini su 6 nella storia del sito. Consegne riuscite: 0. Un ordine è entrato alle 02:23 di notte, un altro è stato accettato alle 02:51. L'unico fattorino iscritto è sospeso. Sono indizi di ordini di prova, non prove: solo tu sai di chi è quell'account. Dati letti dal database l'11/12 alle 12:02. Questa carta sostituisce e assorbe la #259, che copriva solo l'ordine del 13/11.
+
+**Cosa cambia per te.** Una risposta chiude tutti e 5. Attenzione: un annullo non è silenzioso. Per esempio, 5 annulli mandano al fornaio 5 email «ordine annullato», più un avviso nel sito. Anche il cliente riceve 5 email. Il fornaio è un negozio vero.
+
+**Cosa devi fare tu.** Rispondi con una riga: «tutti prova» (la mia raccomandazione), «tutti veri» oppure «misto: veri #…». Se «tutti prova»: avvisi il fornaio a voce, poi nella pagina Ordini dell'amministratore premi «Annulla» su ognuno e confermi. I prodotti tornano in vendita e non si muovono soldi. Se «tutti veri»: dal pannello oggi non si possono segnare consegnati. Il bottone «Chiudi la consegna» compare solo con un fattorino assegnato, quindi si passa dalla carta del giorno della chiave (#210). Lì approvi il fattorino, lui porta gli ordini e i contanti vanno interi al fornaio.
+
+**Cosa non ho verificato.** Non so se le email partono davvero in produzione: dipende dalla chiave del servizio email, che non ho letto. Non ho visto chi c'è dietro l'account. Il sito ha un controllo che annullerebbe da solo gli ordini mai accettati e scaduti, ma oggi è spento apposta, come tutti i lavori a orario del sito. Se lo accendi prima di decidere, i 3 ordini mai accettati si annullano da soli, con le stesse email.
+
+Cosa cambia: i 5 ordini del fornaio, 72,55 € in contanti mai incassati, escono dal sospeso; con «tutti prova» il fornaio e il cliente ricevono 5 email di annullo ciascuno.
+Se va bene: annulli i 5 ordini dalla pagina Ordini, gli ordini aperti tornano a 0 e i giri ripartono puliti dal primo ordine vero.
+
+Dettagli: file `consegne/dispatch/2026-12-11-cinque-ordini-aperti.md` · ordini 0d5c8c5c, c04fc6cc, a7a4dab6, 210f7d33, 0c967187 · seller c0b240c0 · user_id 9262fa38 · rotta `app/api/admin/orders/[id]/cancel/route.ts` → `lib/ordini/annulla.ts` · lavori a orario fermi finché `LAVORI_A_ORARIO` non vale `accesi` (`lib/cron/fermo-dei-lavori.ts`) · assorbe #259 · collegate #210, #330 · lavoro t-97e8c3, collegato t-b5a994.
 
 ---
 
@@ -1191,6 +1205,8 @@ Dettagli: quaderno `consegne/riparazioni/2026-11-12-sito-tutto/REGIA-ONDA-5.md`,
 ---
 
 ### 🟡 #259 — Dimmi cosa fare dell'ordine del 13 novembre, fermo nel negozio da venerdì · ⏳ accodata 2026-11-16 01:41 · @operations
+
+**Aggiornamento 2026-12-11 12:07:** questo ordine adesso sta nella carta #348, insieme agli altri 4 ordini aperti dello stesso account. Rispondi lì: una risposta decide tutti e 5.
 
 **Numero cambiato il 17/11:** nella richiesta del giro del 16/11 (#974) questa carta era la #256. Quel numero era già della carta dell'onda 3, accodata il 15/11 alle 11:35, e la 257 e la 258 sono nate dopo. Il primo numero libero è 259.
 
