@@ -51,3 +51,4 @@ ferma R09 6ef6dad
 ferma R10 0fa1b6b
 ferma R06 2dd805c
 ferma R02 0d1daef
+ramo R11 claude/gallant-babbage-b7k53y-duecento-m11
