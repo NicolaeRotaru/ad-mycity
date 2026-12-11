@@ -31,7 +31,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #340 — Annulla i 3 ordini vecchi mai accettati con il giro a mano · ⏳ accodata 2026-12-11 12:15 · @operations
+### 🔴 #340 — Annulla i 3 ordini vecchi mai accettati con il giro a mano · ⏳ accodata 2026-12-11 12:12 · @operations
 
 Il lavoro che annulla gli ordini mai accettati non gira dal 15 giugno. Così 3 ordini di Pane Quotidiano sono fermi da 10 a 25 giorni. Si fa girare a mano solo quel lavoro, una volta: gli altri dieci restano spenti.
 - È rosso, non giallo: scrive sul database vero e manda 2 email vere, una al cliente e una al negozio. Le email non si richiamano.

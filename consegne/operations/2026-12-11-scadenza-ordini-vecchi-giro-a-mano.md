@@ -1,5 +1,5 @@
 ---
-data: 2026-12-11 12:14
+data: 2026-12-11 12:12
 autore: operations
 lavoro: t-c1e084
 colore: rosso (era giallo)
