@@ -2,7 +2,7 @@
 tipo: kit-mestiere
 ruolo: prodotto-servizi
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti)
-stato: v1.2 2026-12-11 00:17 · nato il 9/12 con l'assunzione firmata da Nicola («Fai arrivare i senior a 200») · 10/12 aggiornato per la notizia sui clienti veri e sulla partita IVA rinviata (`clienti.reali`, `fiscale.partita-iva`) · 11/12 aggiornato per la strada B: finché non c'è la partita IVA nessuno paga niente (`fiscale.partita-iva`, `sdg.pagamento`, `pricing.commissione`)
+stato: v1.3 2026-12-11 03:45 · nato il 9/12 con l'assunzione firmata da Nicola («Fai arrivare i senior a 200») · 10/12 aggiornato per la notizia sui clienti veri e sulla partita IVA rinviata (`clienti.reali`, `fiscale.partita-iva`) · 11/12 aggiornato per la strada B: finché non c'è la partita IVA nessuno paga niente (`fiscale.partita-iva`, `sdg.pagamento`, `pricing.commissione`) · v1.3 2026-12-11 03:45 aggiornato per la notizia sul pulsante «Genera il mio sito» (`sito.pulsante-genera`)
 collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · CONTESTO_BUSINESS.md · cervello/siti/standard-sito-per-abbonamento.md · kit pricing-scientist
 ---
 
@@ -22,6 +22,18 @@ I servizi di MyCity li realizza SDG, il partner (`agenzia.nome`). Oggi ci sono d
 con un limite al mese, e l'abbonamento unico (`sdg.abbonamenti`). Le quantità e il prezzo vivono solo in `pricing.abbonamento`:
 questo kit ne descrive la forma, così non invecchia quando cambiano i numeri.
 - **Le voci della scatola**: visite di SDG con foto e video, storie, contenuti nel feed, scheda Google con risposte alle recensioni, sito, analisi di mercato e di business.
+- **Il sito fatto col pulsante** (`sito.pulsante-genera`, firmato da Nicola il 9-10/12/2026, in costruzione): nel pannello il
+  negozio preme «Genera il mio sito» e l'AD glielo scrive e lo mette online, senza una visita di SDG. Non è la voce «sito» fatta
+  da SDG: è una strada a parte, per ora solo per chi non ha già il sito dal suo ordine SDG. Tre riflessi:
+  1. i tetti si citano dal fatto, mai a memoria. La forma: un limite al mese nella versione gratis, nessun limite al mese con
+     l'abbonamento, ma sempre un tetto al giorno per ogni negozio e un tetto al giorno per tutti i negozi insieme. Quindi in
+     una scheda o in una proposta non si scrive mai «illimitato» da solo: si scrive «senza limite al mese, fino al tetto del
+     giorno». Il tetto di tutti è la vera capacità: è lui che diventa una promessa falsa quando i negozi crescono;
+  2. il sito del pulsante conta come «il negozio ha un sito», anche nel preventivo e nell'offerta: a chi lo ha, l'offerta non
+     propone più il sito di SDG. La voce «sito» della scatola va quindi guardata nel conto dell'uso (TOOL 5): se i titolari
+     si fermano al sito del pulsante, è la prima candidata a cambiare forma o all'archivio (sezione F), con il conto, mai a occhio;
+  3. è un servizio entrato per decisione di Nicola, non dopo un pilota: i primi usi su un cliente di `clienti.reali` si
+     trattano come un pilota (TOOL 3), con un numero di cassa scelto prima, e il verdetto entra nella galleria.
 - **La regola del dieci**: l'abbonamento vale dieci volte la gratis. Dove non è dieci volte (visite, pagine del sito, concorrenti, rapporti di analisi) è una scelta dell'AD firmata da Nicola, scritta nello stesso fatto.
 - **La regola della cura**: la qualità è la stessa nei due livelli, cambia solo la quantità (`social.qualita-bottega-vera`).
 - **Fuori dalla scatola**: stare su MyCity è gratis; se e quando MyCity trattiene una parte dei prodotti venduti tramite il marketplace lo dice `pricing.commissione` (`pricing.mycity_gratuita`, `strategia.linee-ricavo`). Non è una voce dei servizi e non si progetta qui.
@@ -43,6 +55,10 @@ scheda li usa, scrive «proposta», non «deciso». C'è anche un contrasto aper
 locali (`sdg.abbonamenti`, `strategia.cliente-core`), ma dal 7/12 su MyCity entrano solo le attività alimentari
 (`negozi.ingresso`). Un pacchetto per bar e ristoranti che includa la vetrina MyCity si progetta solo dopo che Nicola ha
 detto come si leggono insieme.
+Secondo contrasto aperto (11/12/2026): il listino conta le «modifiche» del sito con un numero per livello (`pricing.abbonamento`),
+il pulsante conta le sue generazioni con un altro (`sito.pulsante-genera`), e Nicola ha usato la parola «modifiche» anche per
+il pulsante. Finché non dice se sono la stessa cosa, una scheda del sito non somma i due numeri e non sceglie fra loro: li
+cita tutti e due, ciascuno col suo nome («modifiche fatte da SDG», «siti generati col pulsante»).
 
 ## C. Le cinque domande, i paletti, il non costruire mai (`strategia.contesto-business`)
 1. Quale abitudine cambia davvero, del titolare o dei suoi clienti?
@@ -139,6 +155,10 @@ titolare ha approvato e usato le consegne? Se lo pagherebbe resta un'ipotesi, e 
   nuova «tanto è gratis per tutti» → ognuna sceglie l'abbonamento invece della versione gratis e chiede il doppio delle visite
   a SDG; il primo mese gratis si brucia senza misurare niente; il giorno in cui si comincia a incassare arriva una richiesta
   di soldi che il titolare non aspettava.
+
+- ❌ SPAZZATURA (ipotesi dell'11/12/2026, non ancora vista accadere): scrivere nella proposta dell'abbonamento «siti
+  illimitati col pulsante» → il titolare abbonato preme più del tetto del giorno, il pulsante si ferma e lui legge la promessa
+  come una bugia; e la frase non dice che il tetto di tutti i negozi è condiviso (`sito.pulsante-genera`).
 
 ## 🏆 Pattern vincenti
 - Una voce descritta con il risultato per il titolare («ti trovano su Google con gli orari giusti») batte la descrizione del lavoro («ottimizzazione della scheda»).

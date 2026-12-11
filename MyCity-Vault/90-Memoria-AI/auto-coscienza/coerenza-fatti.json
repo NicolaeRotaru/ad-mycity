@@ -1,11 +1,11 @@
 {
-  "data": "2026-12-11 00:22",
+  "data": "2026-12-11 03:24",
   "esito": "ok",
   "copertura": 3349,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
-  "fatti_totali": 109,
-  "cacce_aperte": 214,
+  "fatti_totali": 110,
+  "cacce_aperte": 222,
   "file_scansionati": 3349,
   "incoerenze": [],
   "cacce": [
@@ -658,6 +658,12 @@
       "copie_trovate": 0
     },
     {
+      "fatto": "pricing.commissione",
+      "pattern": "SOSPESO dall'11/12/2026 verso le 00:10 (Nicola, strada B: fiscale.partita-iva). Finché MyCity non apre la partita IVA non trattiene il 10%: il bonifico del lunedì al negozio è intero, e i ritiri pagati in contanti restano tutti al negozio. Le regole qui sotto ripartono il giorno in cui la partita IVA è aperta. 10% sul venduto tramite la piattaforma, su TUTTI gli ordini: anche quelli dei clienti che il negozio aveva già (arrivati dal suo cartello col QR, dal link «ordina da me» o che prima ordinavano per telefono) e anche sul ritiro in negozio. Copre tutto il servizio — sito, cassa, consegna, strumenti, clienti nuovi — non solo la consegna. Nicola, 1/11/2026: «il 10% non serve a ripagare solo la consegna, ma anche tutto quello che c'è dietro» e, alla domanda sui clienti già suoi, «10% su tutto». È una scelta firmata che cambia il paletto 1 nella forma di agosto. La dicitura «IVA inclusa» resta sospesa finché il commercialista non conferma il regime: col forfettario la commissione non ha IVA. Sui ritiri pagati in contanti al banco il 10% si toglie dal bonifico del lunedì al negozio; se non basta, va nella fattura del mese insieme all'abbonamento. Vale anche per chi ha l'abbonamento ai servizi (dal 05/12/2026 la versione gratis o l'abbonamento unico da 100 euro: pricing.abbonamento): il canone non toglie il 10% sui prodotti venduti tramite MyCity, perché la consegna va pagata (Nicola, 26/11/2026 verso le 14:15: «il 10% resta, ma resta solamente sui prodotti venduti tramite il sito»; la regola del 24/11, abbonati senza percentuale, è superata). APERTO: i servizi prenotati e pagati dal sito. Nicola preferirebbe il 10% anche su quelli, se si riesce.",
+      "dal": "2026-12-11 00:40",
+      "copie_trovate": 0
+    },
+    {
       "fatto": "pricing.worker-negozi",
       "pattern": "abbonamento marketplace da 50 euro",
       "dal": "2026-11-24 02:15",
@@ -1291,6 +1297,48 @@
       "fatto": "fiscale.partita-iva",
       "pattern": "Nicola, 11/12/2026 verso le 00:10, in chat con l'AD: «Strada B partita IVA». Finché non apre la partita IVA, MyCity non prende soldi veri: niente canoni dell'abbonamento, niente trattenuta del 10% sugli ordini, i contanti della consegna vanno interi al negozio. I prezzi del listino restano scritti come riferimento (pricing.abbonamento), ma non si incassano. Il 10/12/2026 alle 12:50 Nicola aveva detto che la apre quando MyCity arriva a 5.000 € di fatturato: con la strada B il fatturato resta a zero, quindi la soglia da sola non arriva mai. La partita IVA si apre quando Nicola decide di cominciare a incassare; il commercialista della squadra consiglia di aprirla, in forfettario, prima del primo cliente pronto a pagare. Finché la partita IVA non c'è, MyCity non può emettere fatture: nessun senior scrive o promette «IVA inclusa», «fattura» o un prezzo da pagare adesso. Ancora da chiarire con Nicola: se i 5.000 € sono all'anno, al mese o in tutto, e se SDG ha una partita IVA sua. La conferma della strada B va chiesta a un commercialista abilitato: il parere del 10/12/2026 è di due senior (contabilita e commercialista), non di un professionista.",
       "dal": "2026-12-11 00:22",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "sito.pulsante-genera",
+      "pattern": "al massimo 10 volte al mese nella versione gratis",
+      "dal": "2026-12-10 22:13",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "sito.pulsante-genera",
+      "pattern": "10 al mese per i negozi gratis e 20 per gli abbonati",
+      "dal": "2026-12-10 22:13",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "sito.pulsante-genera",
+      "pattern": "Nella pagina «Sito web» del pannello il negozio ha il pulsante «Genera il mio sito» (Nicola, 09/12/2026 verso le 23:10). La strada: il sito di MyCity manda il lavoro a n8n (flusso 14), n8n sveglia l'AD sul piano Max con «90 · Chiedi all'AD», l'AD scrive il sito e il sito di MyCity lo mette online subito all'indirizzo del negozio, e la pagina «Sito web» lo mostra. I tetti, firmati alle 23:15: un negozio lo genera al massimo 10 volte al mese nella versione gratis (20 con l'abbonamento, come nel listino); il pulsante fa partire al massimo 10 siti al giorno in tutto, contando tutti i negozi. Come si conta, firmato il 10/12/2026 alle 11:57: una pressione conta solo se il sito arriva; se entro 45 minuti il sito non arriva, per qualunque motivo (n8n, la rete o l'AD), la pressione torna da sola al negozio, mentre il posto nel tetto del giorno resta usato. Firmato il 10/12/2026 alle 13:14: ogni negozio può premere al massimo 3 volte al giorno, contando anche le pressioni che gli sono tornate. Prima versione: solo per chi non ha già il sito dal suo ordine SDG. Stato: in costruzione dal 09/12/2026 23:20, non ancora sul sito.",
+      "dal": "2026-12-10 22:13",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "sito.pulsante-genera",
+      "pattern": "3 volte al mese nella versione gratis e 30 con l'abbonamento",
+      "dal": "2026-12-10 23:10",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "sito.pulsante-genera",
+      "pattern": "3 siti al mese per i negozi gratis e 30 con l'abbonamento",
+      "dal": "2026-12-10 23:10",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "sito.pulsante-genera",
+      "pattern": "tetti 3 al mese gratis e 30 con l'abbonamento",
+      "dal": "2026-12-10 23:10",
+      "copie_trovate": 0
+    },
+    {
+      "fatto": "sito.pulsante-genera",
+      "pattern": "Nella pagina «Sito web» del pannello il negozio ha il pulsante «Genera il mio sito» (Nicola, 09/12/2026 verso le 23:10). La strada: il sito di MyCity manda il lavoro a n8n (flusso 14), n8n sveglia l'AD sul piano Max con «90 · Chiedi all'AD», l'AD scrive il sito e il sito di MyCity lo mette online subito all'indirizzo del negozio, e la pagina «Sito web» lo mostra. I tetti: un negozio lo genera al massimo 3 volte al mese nella versione gratis e 30 con l'abbonamento (firmato il 10/12/2026 alle 22:10; prima erano 10 e 20); il pulsante fa partire al massimo 10 siti al giorno in tutto, contando tutti i negozi (firmato il 09/12/2026 alle 23:15). Come si conta, firmato il 10/12/2026 alle 11:57: una pressione conta solo se il sito arriva; se entro 45 minuti il sito non arriva, per qualunque motivo (n8n, la rete o l'AD), la pressione torna da sola al negozio, mentre il posto nel tetto del giorno resta usato. Firmato il 10/12/2026 alle 13:14: ogni negozio può premere al massimo 3 volte al giorno, contando anche le pressioni che gli sono tornate; firmato il 10/12/2026 alle 22:10: una pressione che non parte perché n8n è spento non conta fra le 3 del giorno. Firmato il 10/12/2026 alle 22:10: il sito fatto col pulsante conta come «il negozio ha un sito» in tutte le schermate, preventivo e offerta compresi, anche se così l'offerta non propone niente sul sito e il consiglio può scendere dal Business al Base. Prima versione: solo per chi non ha già il sito dal suo ordine SDG. Stato: in costruzione dal 09/12/2026 23:20, non ancora sul sito.",
+      "dal": "2026-12-10 23:10",
       "copie_trovate": 0
     }
   ],
