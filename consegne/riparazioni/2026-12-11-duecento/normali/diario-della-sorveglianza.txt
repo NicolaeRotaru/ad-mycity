@@ -239,3 +239,4 @@
 2026-12-11 18:39 · regia ottavo · presa la mano · R12 26,35 $ al lavoro, R13 26,32 $ verify su b295fb7 (correzione di R13-004) · sorveglianza muta riaccesa · avvisati R12 e R13
 2026-12-11 18:43 · R12 · finita · guardia ✅ · referto 15 voci di 15 ✅ · unione ✅ · dato a K06 (da aprire), R13 lo segue
 2026-12-11 18:49 · R13 · finita · guardia ✅ · referto 15 voci di 15 ✅ · unione ✅ · dato a K06 dopo R12; 004, 010, 007 parziali coi commit tenuti: K06 dice se rompono altro
+2026-12-11 18:55 · K06 · partito, WORKING (subagente qa su R13, rilascio e migrazioni) · nessuna figlia BLOCKED · nessuna azione
