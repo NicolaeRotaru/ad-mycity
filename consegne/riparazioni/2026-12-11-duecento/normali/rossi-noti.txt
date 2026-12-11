@@ -25,3 +25,4 @@ finita K02
 ferma R10 f88d4e8
 finita R04
 finita R03
+ramo K02 secondo claude/gallant-babbage-b7k53y-duecento-k02
