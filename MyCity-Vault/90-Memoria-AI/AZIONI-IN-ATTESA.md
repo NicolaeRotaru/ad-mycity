@@ -31,7 +31,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #340 — Firma le regole per chiamare e visitare le attività prese dalla mappa · ⏳ accodata 2026-12-11 17:20 · @dpo
+### 🔴 #359 — Firma le regole per chiamare e visitare le attività prese dalla mappa · ⏳ accodata 2026-12-11 17:20 · @dpo
 
 Gli agenti hanno in mano 671 attività prese da OpenStreetMap, con un pulsante «Chiama» su 89 numeri. Molte sono ditte individuali, cioè persone: per la legge sulla privacy servono un motivo scritto per tenerle e un avviso che dica da dove le prendiamo. Oggi non ci sono né l'uno né l'altro. Il dpo li ha scritti; tu firmi cosa adottare.
 - Il motivo legale (il bilanciamento del legittimo interesse) diventa un documento di MyCity.
