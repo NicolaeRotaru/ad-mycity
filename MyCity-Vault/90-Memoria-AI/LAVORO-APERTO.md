@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-11 09:57
+aggiornato: 2026-12-11 10:15
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -310,7 +310,7 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 
 - **Il nome del negozio torna obbligatorio all'iscrizione (aperto 2026-12-11 10:26).** Nicola alle 10:10: «da oggi un venditore si inscrive solo con email e password, tutte le altre cose sono facoltative, invece il nome del negozio è obbligatoria». Fatto nel ramo `claude/bold-allen-pk3g88` di mycity: il nome sta sopra le spunte, senza nome il modulo non parte e il server risponde 400. **Resta aperta la seconda metà:** Nicola pensa che col nome l'AD si metta a riempire la vetrina dopo la sua approvazione. Oggi non succede: all'approvazione partono solo l'avviso e l'email al negozio. All'iscrizione invece parte il flusso n8n 26 (scheda Clienti, analisi, bozze dell'abbonamento), prima della sua approvazione; la scheda che riempie la vetrina si apre solo dopo l'abbonamento (scelta del 25/11). Serve la sua scelta su cosa far partire al suo «Approva».
 
-- **Pulsante «Genera il mio sito», aperto il 2026-12-09 23:20.** Il codice è unito il 2026-12-11 09:57 con mycity#434, col sì di Nicola. Resta «Migrazioni a mano» per le tabelle nuove: è la carta #339. Da aprire a parte: E-1 ed E-2. Fatto `sito.pulsante-genera`.
+- **Pulsante «Genera il mio sito», aperto il 2026-12-09 23:20.** Online dal 2026-12-11 09:57, con le tabelle sul database vero dalle 2026-12-11 10:15. Resta da provare il primo sito vero di un negozio, con la firma di Nicola. Da aprire a parte: E-1 ed E-2. Fatto `sito.pulsante-genera`.
 
 - **Richieste dei negozi: il negozio scrive all'AD, l'AD prepara, Nicola approva in Admin (aperto 2026-12-09 20:42, aggiornato 2026-12-10 03:21).** PR https://github.com/NicolaeRotaru/mycity/pull/432 e https://github.com/NicolaeRotaru/ad-mycity/pull/1285. L'«Approva» scrive tutto o niente (funzione del database nella 999zs). Dalle 23:05 (Nicola): il prodotto dalle foto approvato va in vetrina da solo se è completo, e in Admin c'è una pagina sola «Da approvare». Dalle 23:49: un controllo fisso e gratuito guarda tutto il prodotto prima di Nicola. Due collaudi reggono su 0826ff0 (suite intera verde). Al rilascio basta la 999zs: le altre due che le rotte leggono, 999g e 999k, sono già in produzione. Registro del sito: 10 voci aperte, tutte minori, quasi tutte falsi allarmi del controllo. mycity#432 unita (2af88e0). I cinque controlli nuovi chiesti da Nicola («fai le prime 5», 2026-12-10 00:10) sono nella https://github.com/NicolaeRotaru/mycity/pull/433: tre giri di collaudo, l'ultimo regge; nel registro del sito 25 voci nuove, 12 aperte e tutte minori. Alle 03:20 sono entrate la #433 e la ad-mycity#1285. Resta a Nicola l'orario dell'AD. Attività pianificata: `consegne/2026-12-09-richieste-dei-negozi-attivita-pianificata.md`.
 
