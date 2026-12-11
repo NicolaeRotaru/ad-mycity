@@ -457,14 +457,19 @@ export default function Ufficio() {
     setLetti((prima) => {
       const nuovo = new Set(prima);
       for (const id of ids) nuovo.add(id);
-      try {
-        localStorage.setItem(CHIAVE_LETTI, JSON.stringify([...nuovo].slice(-400)));
-      } catch {
-        /* resta solo per questa visita */
-      }
       return nuovo;
     });
   };
+  // Le lette si salvano nella memoria del browser qui, dopo l'aggiornamento e non dentro (AR-605). Finché la base
+  // non è letta (primo giro), non si scrive niente: l'elenco vuoto di partenza non cancella quello salvato.
+  useEffect(() => {
+    if (!baseLetti) return;
+    try {
+      localStorage.setItem(CHIAVE_LETTI, JSON.stringify([...letti].slice(-400)));
+    } catch {
+      /* resta solo per questa visita */
+    }
+  }, [letti, baseLetti]);
   const risposte = useMemo(() => (compiti ?? []).filter(haRisposta).sort((a, b) => Date.parse(b.aggiornato) - Date.parse(a.aggiornato)), [compiti]);
   const nuove = useMemo(() => (baseLetti ? nonLette(risposte, letti, baseLetti) : []), [risposte, letti, baseLetti]);
   const nuoveIds = useMemo(() => new Set(nuove.map((c) => c.id)), [nuove]);
