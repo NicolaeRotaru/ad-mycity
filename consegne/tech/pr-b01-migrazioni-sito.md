@@ -24,7 +24,7 @@ Unire questa richiesta **prima** di quella della macchina (la macchina comincer�
 
 - Non ho applicato nessuna migrazione a un database, né vero né di prova: le prove usano cartelle finte e un database finto.
 - Non ho lanciato i lavori su GitHub: ho lanciato in locale lo stesso controllo della CI (`npm run verify`: tipi, lint e 18.683 prove verdi).
-- Cinque prove cercano «l'ultima versione» di una funzione del database guardando solo i nomi a sole cifre: non vedono 999b…999zt e non vedranno i nomi nuovi. Non le ho cambiate, perché cambierebbero cosa controllano: le segnalo all'AD come lavoro a parte.
+- Quattro prove cercano «l'ultima versione» di una funzione del database guardando solo i nomi a sole cifre: non vedono 999b…999zt e non vedranno i nomi nuovi. Non le ho cambiate, perché cambierebbero cosa controllano: le segnalo all'AD come lavoro a parte.
 
 ---
 
