@@ -128,7 +128,13 @@
    "titolo": "N11",
    "partenza": "2026-12-11 17:05",
    "base": "6fee797022bca92fb77e5642afdc0ebcdf23d6f4",
-   "piano_approvato": "2026-12-11 17:12"
+   "piano_approvato": "2026-12-11 17:12",
+   "punta": "34d6ad82febc3ea6896d8a90a47149c2de92159e",
+   "testa": "6384d877d865591f8650b948dd114f839596528e",
+   "finita": true,
+   "costo_usd": 18.01,
+   "fine": "2026-12-11 18:14",
+   "nota": "5 riparati, 4 parziali, 4 serve_file_altrui, 2 non_fatto (005, 006: seconda caduta, a Nicola), 004 scelta di Nicola; guardia, referto e prova-unione verdi alle 18:16"
   },
   "R12": {
    "id": "session_015BmpnVD3giJ3PyWMciyp77",
