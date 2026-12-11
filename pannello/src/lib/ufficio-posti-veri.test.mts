@@ -120,3 +120,18 @@ test("dal vivo: gli stati diventano lettere, chi manca nella risposta è «mai»
   assert.deepEqual(conBattito.B, [2, 5]);
   assert.deepEqual(conBattito.H, { AD: [1, 2] });
 });
+
+test("la scheda ha tutta la rubrica di chi passa il lavoro a chi, col motivo intero", () => {
+  // Nicola, 11/12/2026: i fili sono stati tolti dalla pianta, e la scheda è rimasta l'unico posto dove leggere a chi
+  // passa il lavoro un senior. Prima il guscio ne teneva solo 4 (la scheda ne mostrava 3, con 462 motivi tagliati).
+  const stanze = (squadra as { stanze: StanzaSquadra[] }).stanze;
+  const profili = profiliDa(stanze);
+  let voci = 0;
+  for (const s of stanze)
+    for (const m of s.membri) {
+      const attese = (m.rimanda || []).filter((r) => r.a).map((r) => [r.per || "", r.a]);
+      assert.deepEqual(profili[m.nome].ri, attese, `la rubrica di ${m.nome} non è intera`);
+      voci += attese.length;
+    }
+  assert.ok(voci > 700, `solo ${voci} passaggi nella squadra: il file della squadra sembra vuoto`);
+});

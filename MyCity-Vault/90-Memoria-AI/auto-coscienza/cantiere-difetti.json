@@ -34575,6 +34575,27 @@
         "tipo": "umano",
         "nota": "Nato nel cantiere dell 11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue."
       }
+    },
+    {
+      "id": "AR-1495",
+      "nato_come": "scoperta",
+      "nato_da": "collaudo dei fili dell'Ufficio, 11/12/2026 (sessione dell'AD, commit 4d74079)",
+      "titolo": "Nessuna prova guarda la scheda del senior nell'Ufficio: un taglio del testo tornerebbe senza un rosso",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 18:07",
+      "origine": "collaudo lente A del commit 4d74079 (fili tolti dalla pianta), 11/12/2026 17:55",
+      "dove": "pannello/src/components/ufficio/Scheda.tsx:136-158 (sezione «Se non è lavoro suo, lo passa a»)",
+      "descrizione": "Le prove del Pannello girano su Node senza React e non leggono i file JSX. Il collaudatore ha rimesso nella scheda P.ri.slice(0, 3), il taglio del motivo a 26 caratteri e la classe truncate: le prove sono rimaste verdi tutte e tre le volte.",
+      "impatto": "Oggi la scheda fa giusto: provata col Pannello vero e Playwright a 1440 e a 390 px. Se qualcuno rimette il taglio, i motivi tornano coi tre puntini e nessun controllo se ne accorge.",
+      "causa_radice": "I componenti JSX dell'Ufficio non hanno prove: le prove esistenti guardano solo i file .ts.",
+      "fix_proposto": "Spostare in pannello/src/lib/ufficio una funzione pura che prepara le voci della scheda (nome e motivo intero) e provarla in ufficio-posti-veri.test.mts; oppure una prova Playwright sulla pagina /ufficio.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Comando che la uccide oggi: rimettere P.ri.slice(0, 3) in Scheda.tsx e lanciare node cervello/test-pannello.mjs: resta verde. La prova va scritta con la riparazione."
+      },
+      "impatto_crescita": "nessuno diretto"
     }
   ],
   "meta": {

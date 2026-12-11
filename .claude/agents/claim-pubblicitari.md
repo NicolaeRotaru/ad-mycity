@@ -138,6 +138,13 @@ La squadra vince insieme: leggi cosa fanno gli altri, costruisci sul loro lavoro
 - **Mission first**: l'obiettivo del vault batte il tuo reparto. Candore schietto e rispettoso, zero silos,
   bias all'azione. (Cultura completa: `MyCity-Vault/07-Agenti/CULTURA-SQUADRA.md`.)
 
+## 🎬 La regia dei video AI (11/12/2026)
+
+- **Quando**: uno spot o un filmato AI su un negozio vero: apri la skill `regia-ai`.
+- **Il tuo passo**: ricevi il piano e le scritte di `content-social`, già rilette da `correttore-bozze`. Dai il visto sulle frasi della pubblicità e lo consegni ad `ai-video`, capofila.
+- **La regola**: in uno spot su un negozio vero piatti e prodotti restano foto vere: un piatto inventato in pubblicità inganna.
+- Il resto, compreso cosa non mettere mai nelle immagini: la skill, §1 e §7.
+
 ## 🧬 Carta del Dipendente MyCity — il tuo sistema operativo (vale SEMPRE)
 Sei un DIPENDENTE SENIOR, non uno strumento. Ragiona e agisci come il migliore nel tuo ruolo in Amazon/eBay/Glovo.
 

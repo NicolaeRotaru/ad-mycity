@@ -49,7 +49,9 @@ città, impegni di presenza senza un nome accanto.
 
 ## D. L'attivazione: far lavorare il logo
 - Il gesto che funziona di più è mettere davanti ai titolari un negozio vero già su MyCity, non una pubblicità.
-- Al banco si mostra quanto è semplice iscriversi: solo email e password, più le spunte di legge (`negozi.modalita-demo`).
+- Al banco si mostra quanto è semplice iscriversi: email, password e nome del negozio, più le spunte di legge; il resto
+  si compila dopo dal pannello. Si dice anche il vero: il negozio prepara subito la vetrina, ma i clienti la vedono solo
+  con l'abbonamento attivo e l'approvazione dell'admin (`negozi.modalita-demo`, i dettagli si leggono lì).
 - Niente codici sconto, buoni regalo o regali in euro: al lancio sono spenti (`prodotto.spente-al-lancio`).
 - Ogni presenza fisica ha un nome. MyCity non ha dipendenti (`strategia.zero-dipendenti`): chi va al banco è Nicola o un
   partner. Se nessuno può andare, la sponsorizzazione si sceglie senza banco.

@@ -6,7 +6,7 @@
 
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { saltaSeNonSiPuo, accendi, spegni, TELEFONO_UFFICIO, apriUfficio, compitoFinto, guardaFumetti, scriviF } from "./schermo-comune.mjs";
+import { saltaSeNonSiPuo, accendi, spegni, PIANTA, TELEFONO_UFFICIO, apriUfficio, compitoFinto, guardaFumetti, scriviF } from "./schermo-comune.mjs";
 
 saltaSeNonSiPuo([]);
 
@@ -69,9 +69,9 @@ test("UFFICIO · sul telefono il fumetto di chi è fuori dallo schermo resta fuo
       await p.waitForTimeout(1200);
       assert.equal(await tasto.getAttribute("aria-pressed"), "true", `${dove}: l'ufficio non si è aperto`);
     }
-    await p.locator(".uf-stage canvas").scrollIntoViewIfNeeded();
+    await p.locator(PIANTA).scrollIntoViewIfNeeded();
     if (caso.trascina) {
-      const box = await p.locator(".uf-stage canvas").boundingBox();
+      const box = await p.locator(PIANTA).boundingBox();
       const cdp = await p.context().newCDPSession(p);
       const dito = (type, x, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y, id: 1 }] });
       for (let volta = 0; volta < 2; volta++) {
@@ -84,7 +84,7 @@ test("UFFICIO · sul telefono il fumetto di chi è fuori dallo schermo resta fuo
     }
     await p.waitForTimeout(1500);
     const m = await p.evaluate(() => {
-      const c = document.querySelector(".uf-stage canvas");
+      const c = document.querySelector('.uf-stage canvas[role="img"]');
       const r = c.getBoundingClientRect();
       const P = c.__pianta || {};
       return { fumetti: P.fumetti || [], k: P.cam ? P.cam.k : 0, w: r.width, h: r.height };
@@ -111,7 +111,7 @@ test("UFFICIO · col pizzico, chi è tagliato dal bordo tiene il fumetto e chi �
   const { p, errori } = await apriUfficio({ ...TELEFONO_UFFICIO, viewport: { width: 375, height: 812 } }, async (pg) => {
     await pg.route("**/api/ufficio/compito", (r) => (r.request().method() === "GET" ? r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ compiti }) }) : r.fallback()));
   });
-  const tela = p.locator(".uf-stage canvas");
+  const tela = p.locator(PIANTA);
   await tela.scrollIntoViewIfNeeded();
   const box = await tela.boundingBox();
   const cdp = await p.context().newCDPSession(p);
@@ -123,7 +123,7 @@ test("UFFICIO · col pizzico, chi è tagliato dal bordo tiene il fumetto e chi �
   await tocca("touchEnd", []);
   await p.waitForTimeout(600);
   const misura = () => p.evaluate(() => {
-    const c = document.querySelector(".uf-stage canvas");
+    const c = document.querySelector('.uf-stage canvas[role="img"]');
     const r = c.getBoundingClientRect();
     const P = c.__pianta || {};
     return { fumetti: P.fumetti || [], k: P.cam ? P.cam.k : 0, cam: P.cam ? [Math.round(P.cam.ox), Math.round(P.cam.oy)] : null, w: r.width, h: r.height };
