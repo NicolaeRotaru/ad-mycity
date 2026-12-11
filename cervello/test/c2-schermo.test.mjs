@@ -915,11 +915,33 @@ test("UFFICIO · sul telefono i fumetti di vicini con un compito a testa non si 
 // restano fuori 70 senior su 202) e il fumetto di chi sta fuori veniva tirato dentro, posato sul bordo sopra un'altra
 // persona o un'altra stanza; con un ufficio aperto entravano i fumetti delle altre stanze. Il sesto collaudo ha trovato
 // la fascia appena oltre il bordo (fino a 13 punti): lì la persona non si vede già più, ma la cura la contava «a cavallo»
-// e la prova di allora la saltava, perché decideva chi è invisibile con la stessa regola del codice. Qui la prova decide
-// da sola: invisibile è chi ha il centro più di 3 punti oltre il bordo (sul telefono la persona è larga pochi punti).
-// Chi è invisibile non lascia dentro la pianta nessun pezzo del suo fumetto.
-// ROSSA sul commit 648994386 (cfo a 396,24 col fumetto dentro a 296,42) e sul 22d667ae8 (vendite a 360: centro a 345,
-// tela larga 332, il «!» dentro Prodotto & Design a 304,225).
+// e la prova di allora la saltava, perché decideva chi è invisibile con la stessa regola del codice.
+// 11/12/2026 — settimo collaudo: col pizzico la persona è larga 35 punti, e chi aveva il centro appena oltre il bordo
+// ne mostrava ancora metà, ma il fumetto spariva. Qui la prova decide da sola guardando il corpo intero alla scala di
+// adesso (seduta, da 1,1 caselle sopra il centro a 1,03 sotto, 0,53 per lato), con un margine che non è quello del codice:
+// invisibile è chi ha tutto il corpo più di 1 punto oltre il bordo, e allora nessun pezzo del suo fumetto resta dentro;
+// visibile è chi mostra almeno 3 punti per 3 di corpo, e allora almeno 4 punti per 4 del suo fumetto stanno dentro.
+// ROSSA sul commit 648994386 (cfo a 396,24 col fumetto dentro a 296,42), sul 22d667ae8 (vendite a 360: centro a 345,
+// tela larga 332, il «!» dentro Prodotto & Design a 304,225) e sul 6063bdf65 (col pizzico, chi è tagliato dal bordo
+// resta senza fumetto).
+const CORPO = { lato: 0.53, sopra: 1.1, sotto: 1.03 };
+function guardaFumetti(fumetti, k, w, h) {
+  const fuori = [], visti = [], tagliati = [];
+  for (const f of fumetti) {
+    const [x0, x1, y0, y1] = [f[5] - CORPO.lato * k, f[5] + CORPO.lato * k, f[6] - CORPO.sopra * k, f[6] + CORPO.sotto * k];
+    const oltre = Math.max(-x1, x0 - w, -y1, y0 - h);
+    const vede = Math.min(x1, w) - Math.max(x0, 0) >= 3 && Math.min(y1, h) - Math.max(y0, 0) >= 3;
+    const pezzo = [Math.min(f[0] + f[2], w) - Math.max(f[0], 0), Math.min(f[1] + f[3], h) - Math.max(f[1], 0)];
+    if (oltre > 1) fuori.push({ f, oltre, dentro: pezzo[0] > 0 && pezzo[1] > 0 });
+    else if (vede) {
+      visti.push({ f, dentro: pezzo[0] >= 4 && pezzo[1] >= 4 });
+      if (f[5] < 0 || f[5] > w || f[6] < 0 || f[6] > h) tagliati.push(f[4]);
+    }
+  }
+  return { fuori, visti, tagliati };
+}
+const scriviF = (f) => `${f[4]} a ${f[5]},${f[6]} col fumetto a (${f.slice(0, 4).map(Math.round)})`;
+
 test("UFFICIO · sul telefono il fumetto di chi è fuori dallo schermo resta fuori con lui, anche appena oltre il bordo e con un ufficio aperto", async () => {
   const CONSEGNATO = ["frontend-dev", "qa"];
   const T375 = { width: 375, height: 812 }, T360 = { width: 360, height: 740 };
@@ -935,6 +957,8 @@ test("UFFICIO · sul telefono il fumetto di chi è fuori dallo schermo resta fuo
     { vp: T375, compiti: [["marketing", "in_corso"]], trascina: true },
     { vp: T375, compiti: SICUREZZA, ufficio: /Sicurezza/ },
     { vp: T360, compiti: SICUREZZA, ufficio: /Sicurezza/ },
+    // la fascia appena oltre il bordo: a 375 punti questi tre hanno il centro da 4 a 8 punti oltre il bordo sinistro
+    { vp: T375, compiti: [["search-reco-scientist", "in_corso"], ["q-commerce-ops", "errore"], ["account-servizi", "in_corso"]], banda: true },
   ];
   for (const caso of casi) {
     const compiti = caso.compiti.map(([chi, stato], i) => compitoFinto(`ffffffff-2000-4000-8000-00000000000${i}`, chi, stato, 7 + i));
@@ -973,19 +997,76 @@ test("UFFICIO · sul telefono il fumetto di chi è fuori dallo schermo resta fuo
     const m = await p.evaluate(() => {
       const c = document.querySelector(".uf-stage canvas");
       const r = c.getBoundingClientRect();
-      return { fumetti: (c.__pianta || {}).fumetti || [], w: r.width, h: r.height };
+      const P = c.__pianta || {};
+      return { fumetti: P.fumetti || [], k: P.cam ? P.cam.k : 0, w: r.width, h: r.height };
     });
     assert.deepEqual(m.fumetti.map((f) => f[4]).sort(), [...chi].sort(), `${dove}: i fumetti dei compiti non ci sono tutti`);
+    assert.ok(m.k > 0, `${dove}: la pianta non dice a che scala è disegnata`);
     // Dopo il nome, ogni fumetto porta dove sta la sua persona sullo schermo.
-    const invisibili = m.fumetti.filter((f) => f[5] < -3 || f[5] > m.w + 3 || f[6] < -3 || f[6] > m.h + 3);
-    assert.ok(invisibili.length >= 1, `${dove}: nessuna di queste persone è fuori dallo schermo, la prova non guarda niente (${m.fumetti.map((f) => `${f[4]} a ${f[5]},${f[6]}`).join("; ")})`);
-    for (const f of invisibili) {
-      const unPezzoDentro = f[0] + f[2] > 0 && f[0] < m.w && f[1] + f[3] > 0 && f[1] < m.h;
-      assert.ok(!unPezzoDentro, `${dove}: ${f[4]} non si vede (sta a ${f[5]},${f[6]} su una pianta di ${Math.round(m.w)}×${Math.round(m.h)}), ma il suo fumetto è dentro a (${f.slice(0, 4).map(Math.round)})`);
-    }
+    const { fuori, visti } = guardaFumetti(m.fumetti, m.k, m.w, m.h);
+    assert.ok(fuori.length >= 1, `${dove}: nessuna di queste persone è fuori dallo schermo, la prova non guarda niente (${m.fumetti.map(scriviF).join("; ")})`);
+    if (caso.banda) assert.ok(fuori.some((x) => x.oltre <= 6), `${dove}: nessuno sta appena oltre il bordo, la fascia non è guardata (${fuori.map((x) => `${x.f[4]} oltre di ${x.oltre.toFixed(1)}`).join("; ")})`);
+    for (const x of fuori) assert.ok(!x.dentro, `${dove}: ${x.f[4]} non si vede (il corpo è ${x.oltre.toFixed(1)} punti oltre il bordo di una pianta ${Math.round(m.w)}×${Math.round(m.h)}), ma il fumetto è dentro: ${scriviF(x.f)}`);
+    for (const x of visti) assert.ok(x.dentro, `${dove}: ${x.f[4]} si vede, ma il fumetto non è sullo schermo: ${scriviF(x.f)}`);
     assert.deepEqual(errori, []);
     await p.close();
   }
+});
+
+// 11/12/2026 — settimo collaudo: ingrandita col pizzico, la pianta passa sotto il dito a passi di 40 punti. A ogni passo
+// chi è tagliato a metà dal bordo tiene il fumetto sullo schermo, e chi è sparito oltre il bordo lo porta via con sé.
+test("UFFICIO · col pizzico, chi è tagliato dal bordo tiene il fumetto e chi è sparito lo porta fuori con sé", async () => {
+  const VENTIQUATTRO = "marketing:in_corso,ux-designer:in_corso,ai-designer:errore,backend-dev:in_corso,qa:in_corso,influencer-partnership:errore,traffic-manager:in_corso,copywriter-campagne:in_corso,formazione-negozianti:errore,bandi-per-negozi:in_corso,rete-vendita-esterna:in_corso,punti-ritiro:errore,geomarketing:in_corso,release-manager:in_corso,qualita-schede:errore,fraud-risk:in_corso,authentication-prodotti:in_corso,enterprise-risk:errore,corporate-strategy:in_corso,people-talent:in_corso,search-relevance:errore,courier-acquisition:in_corso,consulente-lavoro:in_corso,avvocato-lavoro:errore"
+    .split(",").map((x) => x.split(":"));
+  const compiti = VENTIQUATTRO.map(([chi, stato], i) => compitoFinto(`ffffffff-3000-4000-8000-${String(i).padStart(12, "0")}`, chi, stato, 7 + i));
+  const { p, errori } = await apriUfficio({ ...TELEFONO_UFFICIO, viewport: { width: 375, height: 812 } }, async (pg) => {
+    await pg.route("**/api/ufficio/compito", (r) => (r.request().method() === "GET" ? r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ compiti }) }) : r.fallback()));
+  });
+  const tela = p.locator(".uf-stage canvas");
+  await tela.scrollIntoViewIfNeeded();
+  const box = await tela.boundingBox();
+  const cdp = await p.context().newCDPSession(p);
+  const tocca = (type, punti) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: punti });
+  // il pizzico: due dita che si allargano da 30 a 180 punti attorno a 170,250
+  const cx = box.x + 170, cy = box.y + 250, due = (d) => [{ x: cx - d / 2, y: cy, id: 1 }, { x: cx + d / 2, y: cy, id: 2 }];
+  await tocca("touchStart", due(30));
+  for (let i = 1; i <= 12; i++) { await tocca("touchMove", due(30 + (150 * i) / 12)); await p.waitForTimeout(16); }
+  await tocca("touchEnd", []);
+  await p.waitForTimeout(600);
+  const misura = () => p.evaluate(() => {
+    const c = document.querySelector(".uf-stage canvas");
+    const r = c.getBoundingClientRect();
+    const P = c.__pianta || {};
+    return { fumetti: P.fumetti || [], k: P.cam ? P.cam.k : 0, cam: P.cam ? [Math.round(P.cam.ox), Math.round(P.cam.oy)] : null, w: r.width, h: r.height };
+  });
+  const primo = await misura();
+  assert.ok(primo.k >= 20, `il pizzico non ha ingrandito la pianta (scala ${primo.k})`);
+  const sbagli = [], tagliati = new Set();
+  let fuoriVisti = 0, ultimo = primo;
+  // Passi di 23 e 29 punti, non tondi: le scrivanie stanno a distanze regolari, e con un passo tondo le persone
+  // arriverebbero al bordo sempre nello stesso punto, mai a metà. Il dito in verticale fa scorrere la pagina, quindi la
+  // pianta si sposta col mouse, che la trascina in tutte e due le direzioni.
+  const passi = [...Array(26).fill([-23, 0]), ...Array(14).fill([0, -29]), ...Array(17).fill([23, 0])];
+  for (let n = 0; n < passi.length; n++) {
+    const [dx, dy] = passi[n], x0 = box.x + box.width / 2, y0 = box.y + Math.min(box.height / 2, 300);
+    await p.mouse.move(x0, y0);
+    await p.mouse.down();
+    for (let j = 1; j <= 4; j++) await p.mouse.move(x0 + (dx * j) / 4, y0 + (dy * j) / 4);
+    await p.mouse.up();
+    await p.waitForTimeout(250);
+    const m = await misura();
+    ultimo = m;
+    const g = guardaFumetti(m.fumetti, m.k, m.w, m.h);
+    fuoriVisti += g.fuori.length;
+    for (const t of g.tagliati) tagliati.add(t);
+    for (const x of g.fuori) if (x.dentro) sbagli.push(`passo ${n + 1}: ${x.f[4]} non si vede (corpo ${x.oltre.toFixed(1)} punti oltre il bordo), ma il fumetto è dentro: ${scriviF(x.f)}`);
+    for (const x of g.visti) if (!x.dentro) sbagli.push(`passo ${n + 1}: ${x.f[4]} si vede, ma il fumetto non è sullo schermo: ${scriviF(x.f)}`);
+  }
+  assert.ok(tagliati.size >= 1, `in ${passi.length} passi nessuno è rimasto tagliato a metà dal bordo: la prova non guarda il caso del settimo collaudo (la pianta è passata da ${primo.cam} a ${ultimo.cam}, scala ${primo.k}; alla fine: ${ultimo.fumetti.map(scriviF).join("; ")})`);
+  assert.ok(fuoriVisti >= 1, `in ${passi.length} passi nessuno è sparito oltre il bordo: la prova non guarda niente`);
+  assert.deepEqual(sbagli, [], `su una pianta ingrandita (scala ${primo.k.toFixed(1)}), ${sbagli.length} fumetti al posto sbagliato`);
+  assert.deepEqual(errori, []);
+  await p.close();
 });
 
 // 9/12/2026 alle 23:55 — Nicola, dopo il segnalino: «quelli che hanno consegnato faccio ancora fatica a distinguerli

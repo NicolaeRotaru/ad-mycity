@@ -305,12 +305,16 @@ export function disegnaVivo(g?: any, L?: any, o?: any, cam?: any, dpr?: any, t?:
     var bx = posti[0][0], by = posti[0][1], trovato = false;
     var accanto = false;
     // Chi sta fuori dallo schermo tiene il fumetto con sé, fuori anche lui, tutto oltre il bordo che ha passato: dentro
-    // la pianta non ne resta niente, né sopra un'altra persona né sopra il nome di una stanza. Conta il centro della
-    // persona: sul telefono la persona è larga pochi punti, e chi sta 13 punti oltre il bordo non si vede già più.
+    // la pianta non ne resta niente, né sopra un'altra persona né sopra il nome di una stanza. Conta il corpo intero alla
+    // scala di adesso: seduta, la persona va da 1,1 caselle sopra il suo centro a 1,03 sotto, e 0,53 per lato. Sul
+    // telefono senza ingrandire è larga pochi punti, e chi sta 4 punti oltre il bordo non si vede già più; ingrandita col
+    // pizzico è larga 35 punti, e chi ha il centro oltre il bordo ne mostra ancora metà, che tiene il suo fumetto.
     // Sul telefono è fuori un senior su tre (70 su 202 a 375 punti) e, con un ufficio aperto, chiunque sia nelle altre
     // stanze. Prima il fumetto veniva tirato dentro e si posava sul bordo, in un'altra stanza (quinto collaudo del 10/12);
-    // poi restava dentro per chi era appena oltre il bordo, perché contava il cerchio attorno (sesto collaudo del 10/12).
-    var fx = X < 0 ? -1 : X > cw ? 1 : 0, fy = Yc < 0 ? -1 : Yc > chv ? 1 : 0;
+    // poi restava dentro per chi era appena oltre il bordo, perché contava il cerchio attorno (sesto collaudo del 10/12);
+    // poi, contando il centro, spariva a chi col pizzico restava tagliato a metà dal bordo (settimo collaudo dell'11/12).
+    var mezzo = 0.55 * cam.k;
+    var fx = X + mezzo < 0 ? -1 : X - mezzo > cw ? 1 : 0, fy = Yc + 1.05 * cam.k < 0 ? -1 : Yc - 1.1 * cam.k > chv ? 1 : 0;
     if (fx || fy) {
       var nat = posti[posti.length - (fy > 0 ? 3 : 6)];
       bx = fx < 0 ? Math.min(nat[0], -tw - 2) : fx > 0 ? Math.max(nat[0], cw + 2) : nat[0];
