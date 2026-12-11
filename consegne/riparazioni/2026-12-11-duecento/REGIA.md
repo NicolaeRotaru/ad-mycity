@@ -58,7 +58,7 @@ Valgono sopra la skill, dove la stringono.
   partire la seconda onda». Spesi finora circa 374 $.
 - **Onda 2 dei normali: tetto 190 $** (stima della fermata 2: attesi circa 135 $, al massimo 190 $). Oltre, la regia
   si ferma e lo dice all'AD. Le voci sono 46 su 48 (le 45 della bozza più le 3 tolte da C01): circa 10 $ in più attesi.
-- **Onda 3 (strada A, Nicola 23:18): tetto 430 $.** 165 delicati leggeri, mai tentati: 126 nell'onda (D01-D11), 39 all'onda dopo, più il difetto legale (G01). Preventivo a regola 2 del 5/12: 126 × 0,25 = circa 32 chiusi; costo atteso circa 355 $ (2,63 $ a voce data come l'onda 1, più G01) → circa 11 $ a chiuso, sotto 12 $. Col tasso vero dell'onda 1 (75 su 142) circa 5 $.
+- **Onda 3 (strada A, Nicola 23:18): tetto 430 $.** Sono 165 delicati leggeri, nessuno già tentato. Nell'onda ne entrano 126, divisi fra D01 e D11. Gli altri 39 vanno all'onda dopo. A parte c'è il difetto legale, che ripara G01. Il preventivo segue la regola 2 del 5/12: si chiude circa una voce su quattro, cioè circa 32. Il costo atteso è circa 355 $: 2,63 $ a voce data come nell'onda 1, più G01. Fa circa 11 $ a chiuso, sotto i 12 $. Col tasso vero dell'onda 1 (75 chiuse su 142) fa circa 5 $.
 - Per figlia: riparatore 35 $, collaudatore 30 $, controllore 20 $, regia 60 $ per onda.
 - Fra un'onda e l'altra si va avanti **senza aspettare un «via»**. Nicola ha detto: «risolvine tantissime».
   Tre condizioni: costo per chiuso sotto 12 $, quota `allowed` senza overage, nessuna fermata della skill; se no, all'AD.

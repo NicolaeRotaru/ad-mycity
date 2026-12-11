@@ -2,13 +2,6 @@
   "_cosa_e": "La memoria lunga del sorvegliante: una riga per sessione archiviata, con le voci che sono rimaste aperte. Il battito vive fuori da git e muore con la copia; questo no.",
   "sessioni": [
     {
-      "quando": "2026-11-13T02:51:46.862Z",
-      "scatti": 38,
-      "voci": 0,
-      "per_classe": {},
-      "mai_risolte": []
-    },
-    {
       "quando": "2026-11-13T02:53:49.092Z",
       "scatti": 107,
       "voci": 0,
@@ -1419,7 +1412,24 @@
       "voci": 0,
       "per_classe": {},
       "mai_risolte": []
+    },
+    {
+      "quando": "2026-12-11T22:29:11.236Z",
+      "scatti": 22,
+      "voci": 2,
+      "per_classe": {
+        "riparazione-parziale": 1,
+        "soglia-allentata": 1
+      },
+      "mai_risolte": [
+        {
+          "classe": "soglia-allentata",
+          "file": "creativi/generatore/prova-corta-ok.json",
+          "cosa": "«fotogrammi_max» passa da 57 a 69: il metro si è spostato, non il codice",
+          "ripetuta": 14
+        }
+      ]
     }
   ],
-  "aggiornato": "2026-12-10T12:54:42.708Z"
+  "aggiornato": "2026-12-11T22:29:11.236Z"
 }
