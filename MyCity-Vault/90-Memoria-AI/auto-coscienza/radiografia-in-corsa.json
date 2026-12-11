@@ -1,49 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 18:06",
+  "aggiornato": "2026-12-11 20:32",
   "scansioni": [
-    {
-      "quando": "2026-11-16 00:11",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "50cede2ad4a0"
-      }
-    },
-    {
-      "quando": "2026-11-16 00:11",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/riparazione-sessioni.mjs": "81c13657efba"
-      }
-    },
-    {
-      "quando": "2026-11-16 00:24",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "73de5c91281c"
-      }
-    },
     {
       "quando": "2026-11-17 08:35",
       "casa": "macchina",
@@ -7554,6 +7512,55 @@
         "pannello/src/lib/ufficio/leggi-compiti.ts": "d49bf1c696ec",
         "pannello/src/lib/ufficio/meteo.ts": "797a5a5d7a8e",
         "pannello/src/lib/ufficio/risposta.ts": "43d0a0bef4db"
+      }
+    },
+    {
+      "quando": "2026-12-11 20:15",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD (Revisione e merge PR)",
+      "trovati": 0,
+      "schede": [],
+      "nota": "Unione delle richieste 1379 e 1380 sullo stesso punto di Ufficio.tsx: resta il cielo calcolato dall'ora del browser (cieloVero, da 1380) e via la variabile del senior scelto, che 1379 non usava più dopo aver tolto i fili. Typecheck del Pannello pulito; prove a schermo sera, vicini e bordo verdi una alla volta; pianta 11/11 e posti veri 7/7.",
+      "file": {
+        "pannello/src/components/ufficio/Pianta.tsx": "1e4049f1ad0b",
+        "pannello/src/components/ufficio/Scheda.tsx": "6b39720c8018",
+        "pannello/src/components/ufficio/Ufficio.tsx": "ca73064ae1ab",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "89e6dccf4592",
+        "pannello/src/lib/playbook-catalogo.ts": "93f3226c2be7",
+        "pannello/src/lib/ufficio/dal-vivo.ts": "52b3e48d4204"
+      }
+    },
+    {
+      "quando": "2026-12-11 20:15",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD (Revisione e merge PR)",
+      "trovati": 0,
+      "schede": [],
+      "nota": "Aggiunte solo 62 righe alla tabella DESTINAZIONE (cartelle dei senior della caccia del personale, come business). Nessuna lettura o scrittura nuova, nessuna rete, nessun segreto; codice d'uscita invariato. Prove allocazione-macchina 6/6 e allocazione-attribuzione 1/1 verdi; il controllo passa con 3 non classificati su un tetto di 13.",
+      "file": {
+        "cervello/allocazione-check.mjs": "d3a11b9213b4",
+        "cervello/censimento-macchina.mjs": "f6e1c4a169df"
+      }
+    },
+    {
+      "quando": "2026-12-11 20:32",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD (Revisione e merge PR)",
+      "trovati": 0,
+      "schede": [],
+      "nota": "Ritoccato solo l'orario del commento (20:20 diventa 20:14, l'ora vera della modifica). Le 62 righe di DESTINAZIONE sono invariate; allocazione-check esce 0 con 3 non classificati su 13.",
+      "file": {
+        "cervello/allocazione-check.mjs": "823679a4112a",
+        "cervello/censimento-macchina.mjs": "f6e1c4a169df"
       }
     }
   ]

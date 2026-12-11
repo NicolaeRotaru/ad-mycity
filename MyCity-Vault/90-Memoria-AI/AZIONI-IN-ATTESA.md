@@ -25,9 +25,9 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 ### 🟡 #370 — Fai bloccare il ritiro degli ordini di cibo fresco rimasti pronti da settimane · ⏳ accodata 2026-12-11 17:27 · @food-safety
 
 L'audit del 9/12 ha contato 2 ordini di Pane Quotidiano segnati «pronti» e mai ritirati: uno dal 13/11 e uno dal 23/11. Il sito non ha nessun limite di tempo fra «pronto» e ritiro: il giorno in cui un fattorino viene approvato, potrebbe consegnare pane di un mese.
-- La regola: prodotti da frigo al massimo 2 ore; pane, verdura e dolci entro la chiusura dello stesso giorno; dispensa senza limite nuovo. Oltre la soglia l'ordine sparisce dalla bacheca dei fattorini e arriva a te.
+- La regola: prodotti da frigo al massimo 2 ore. Pane, verdura e dolci entro la chiusura dello stesso giorno. Dispensa senza limite nuovo. Oltre la soglia l'ordine sparisce dalla bacheca dei fattorini e arriva a te.
 - Per i 2 ordini vecchi decidi tu se annullarli: sono in contanti, quindi nessun rimborso. È la stessa domanda della card #259.
-- Dettagli: `app/api/cron/expire-stale-orders/route.ts:207` (guarda solo NEW), `app/api/cron/operational-alerts/route.ts:365-386`, `lib/ordini/recesso-per-categoria.ts:18-25`; file `consegne/food-safety/2026-12-11-primo-lavoro-trovato.md`.
+- Dettagli: `app/api/cron/expire-stale-orders/route.ts:207` (guarda solo NEW), `app/api/cron/operational-alerts/route.ts:365-386`, `lib/ordini/recesso-per-categoria.ts:18-25`. File `consegne/food-safety/2026-12-11-primo-lavoro-trovato.md`.
 - **Cosa cambia:** nessun cliente riceve pane o fresco preparato settimane prima.
 - **Se va bene:** il reparto tecnico scrive la regola in un ramo, il collaudo la prova, tu unisci.
 
@@ -40,7 +40,7 @@ Sei senior, ognuno dal suo campo, sono arrivati allo stesso punto. Oggi i fattor
 - A Natale le consegne restano tue (con INAIL) o il ritiro in negozio, che è già acceso. Le card #210 e #259 restano quelle per sbloccare te come fattorino e l'ordine fermo dal 13/11.
 - Dettagli: `lib/constants.ts:110`, `lib/stripe/payout.ts:243`, `app/rider/orders/[id]/page.tsx:316-328`, `app/rider/help/page.tsx:86`, `lib/admin/regole-approvazione.ts:37-70`; art. 47-quater e 47-septies D.Lgs. 81/2015; i file di oggi in `consegne/consulente-lavoro/`, `consegne/avvocato-lavoro/`, `consegne/medico-competente/`, `consegne/capacity-planning/`.
 - **Cosa cambia:** nessuno viene approvato come fattorino con un contratto che la legge vieta, e MyCity non rischia una causa di lavoro alla prima consegna esterna.
-- **Se va bene:** il reparto tecnico aggiorna in un ramo le pagine «fattorini» e «lavora con noi», e il consulente-lavoro prepara la scheda per il contratto col partner entro il 18/12.
+- **Se va bene:** il reparto tecnico aggiorna in un ramo le pagine «fattorini» e «lavora con noi». Il consulente-lavoro prepara la scheda per il contratto col partner entro il 18/12.
 
 ---
 
@@ -79,18 +79,18 @@ Da stanotte alle 00:10 vale la strada B: la merce va intera al negozio, la commi
 
 ### 🔴 #365 — Decidi come trattiamo i dati delle attività che gli agenti vanno a trovare · ⏳ accodata 2026-12-11 17:18 · @dpo
 
-La pagina privacy del sito ha una parte nuova. Dice alle attività mai iscritte da dove prendiamo i loro dati (la mappa libera OpenStreetMap) e chi li vede (gli agenti sul telefono, l'amministratore, tre fornitori tecnici). Per essere vera fino in fondo servono tre tue decisioni e un controllo prima delle telefonate.
+La pagina privacy del sito ha una parte nuova. Dice alle attività mai iscritte da dove prendiamo i loro dati: la mappa libera OpenStreetMap. E dice chi li vede: gli agenti sul telefono, l'amministratore, tre fornitori tecnici. Per essere vera fino in fondo servono tre tue decisioni e un controllo prima delle telefonate.
 - **Avvisarle una per una: il dpo raccomanda di no.** Sono 671, e 582 non hanno nemmeno un telefono. Basta la pagina pubblica più una frase detta a voce dall'agente al primo contatto (testo pronto nella consegna).
 - **Per quanto teniamo le attività uscite dalla lista: il dpo propone 12 mesi, poi si cancellano.** Oggi non si cancella niente e la pagina lo dice. Dopo il tuo sì serve una piccola modifica tecnica.
 - **Una lettera di riservatezza firmata dai 4 agenti attivi.** La pagina dice che sono «tenuti alla riservatezza»: senza lettera è vero a metà. Si manda solo col tuo via.
 - **Il controllo del Registro pubblico delle opposizioni prima di chiamare gli 89 numeri presi dalla mappa.** Telefonare per proporre il servizio è pubblicità con operatore. Il dpo chiede il parere di legale-privacy prima di partire.
 
-**Da decidere insieme: card #346, #359, #360 e #365.** Parlano tutte delle stesse 671 attività della fila degli agenti, e vengono da tre lavori diversi dell'11/12. Su due punti dicono cose diverse. Il primo è per quanto tenerle: la #360 propone 6 mesi se mai visitate e 12 dalla visita, la #365 dice 12 mesi. Il secondo è se avvisarle una per una: la #360 lo lascia scegliere all'avvocato, la #365 dice di no. Basta una risposta sola per tutte e quattro.
+**Collegata alla #346, alla #359 e alla #360.** Una risposta sola le chiude tutte: i dettagli sono nella card #346.
 
 Cosa cambia: una ditta individuale che riceve la telefonata di un agente trova online chi l'ha cercata e come dire di no. Così evitiamo che quella telefonata diventi un reclamo al Garante.
 Se va bene: il dpo scrive la frase finale per gli agenti e la lettera da firmare, e tech mette la cancellazione dopo 12 mesi nella pulizia notturna del sito.
 
-Dettagli: consegna `consegne/dpo/2026-12-11-informativa-fila-attivita.md`; sezione 10 di `app/privacy/page.tsx` nella richiesta di unione NicolaeRotaru/mycity#447; tabella `clienti_da_visitare` letta l'11/12 alle 17:12 (671 righe, 89 telefoni). Lavori t-acb868 (chiuso) e t-fbf8f2 (registro dei trattamenti, preso dal dpo entro il 15/1/2027). Da verificare anche chi ospita n8n (il server di n8n risponde da sliplane.app) e se la lista che arriva su Telegram contiene telefoni: oggi la pagina non nomina né l'uno né l'altro.
+Dettagli: consegna `consegne/dpo/2026-12-11-informativa-fila-attivita.md`. Sezione 10 di `app/privacy/page.tsx` nella richiesta di unione NicolaeRotaru/mycity#447. Tabella `clienti_da_visitare` letta l'11/12 alle 17:12 (671 righe, 89 telefoni). Lavoro t-acb868: chiuso. Lavoro t-fbf8f2: registro dei trattamenti, preso dal dpo entro il 15/1/2027. Da verificare anche chi ospita n8n (il server di n8n risponde da sliplane.app) e se la lista che arriva su Telegram contiene telefoni: oggi la pagina non nomina né l'uno né l'altro.
 
 ---
 
@@ -99,7 +99,7 @@ Dettagli: consegna `consegne/dpo/2026-12-11-informativa-fila-attivita.md`; sezio
 Su due cose MyCity lavora per conto dei negozi: le note del negozio sui suoi clienti, e i siti e le schede delle attività clienti dei servizi. La legge chiede un contratto scritto fra i due (art. 28 del GDPR). Oggi non c'è.
 
 Cosa cambia: è scritto chi risponde dei dati dei clienti di un negozio, e cosa MyCity può farne.
-Se va bene: il legale aggiunge un capitolo ai Termini dei negozi e al contratto dei servizi; ogni cambio dei Termini va nella lista della prossima versione, così gli iscritti riaccettano una volta sola.
+Se va bene: il legale aggiunge un capitolo ai Termini dei negozi e al contratto dei servizi. Ogni cambio dei Termini va nella lista della prossima versione, così gli iscritti riaccettano una volta sola.
 
 Dettagli: registro, parte B, in `consegne/legale/2026-12-11-registro-trattamenti.md`. Oggi 0 note sui clienti e 12 schede di attività (database, 11/12 17:15).
 
@@ -134,7 +134,7 @@ Il servizio di automazioni n8n, ospitato da Sliplane, riceve i dati delle attivi
 Cosa cambia: chi legge l'informativa sa che i dati delle attività passano anche da n8n, e in quale paese.
 Se va bene: dopo la card #362 si sa il paese del server; il legale scrive la riga e il reparto tecnico la mette in un ramo del sito, che pubblichi tu.
 
-Dettagli: `app/privacy/page.tsx` righe 306-345 (fornitori); `lib/agenzia/abbonamento-attivo-n8n.ts:18-36`. Registro, scheda 8, in `consegne/legale/2026-12-11-registro-trattamenti.md`.
+Dettagli: `app/privacy/page.tsx` righe 306-345 (fornitori) e `lib/agenzia/abbonamento-attivo-n8n.ts:18-36`. Registro, scheda 8, in `consegne/legale/2026-12-11-registro-trattamenti.md`.
 
 ---
 
@@ -142,7 +142,7 @@ Dettagli: `app/privacy/page.tsx` righe 306-345 (fornitori); `lib/agenzia/abbonam
 
 Dal 1/12 il sito tiene 671 attività di Piacenza prese da OpenStreetMap: nome, indirizzo, sito e, per 89 su 671, il telefono. Per una ditta individuale il nome è quello del titolare, quindi è un dato personale. La legge chiede di avvisarle al primo contatto, e comunque entro un mese: circa il 1/1/2027. Con 5 agenti non si visitano tutte in tempo. Il parere della squadra: lettera per posta con la sola informativa, oppure togliere il nome della persona finché non c'è la visita. Fino ad allora niente email, SMS, WhatsApp o telefonate a freddo, nemmeno per prenotare la visita.
 
-**Da decidere insieme: card #346, #359, #360 e #365.** Parlano tutte delle stesse 671 attività della fila degli agenti, e vengono da tre lavori diversi dell'11/12. Su due punti dicono cose diverse. Il primo è per quanto tenerle: la #360 propone 6 mesi se mai visitate e 12 dalla visita, la #365 dice 12 mesi. Il secondo è se avvisarle una per una: la #360 lo lascia scegliere all'avvocato, la #365 dice di no. Basta una risposta sola per tutte e quattro.
+**Va decisa con la #346, la #359 e la #365.** Nella card #346 trovi su cosa non sono d'accordo.
 
 Cosa cambia: le 671 attività vengono avvisate in regola prima del 1° gennaio, e chi non diventa cliente viene cancellato dopo un tempo scritto (proposta: 6 mesi se mai visitata, 12 mesi dalla visita, subito per chi dice no).
 Se va bene: l'avvocato sceglie fra lettera e nome tolto e valida test, testo e tempi; il reparto tecnico scrive la cancellazione automatica in un ramo del sito.
@@ -163,7 +163,7 @@ Gli agenti hanno in mano 671 attività prese da OpenStreetMap, con un pulsante �
 - I 4 agenti attivi ricevono lo script di 6 righe, il biglietto con il diritto di opporsi e 11 istruzioni scritte da firmare.
 - Un avvocato o un DPO abilitato rilegge tutto prima della pubblicazione: il testo è un parere tecnico in bozza.
 
-**Da decidere insieme: card #346, #359, #360 e #365.** Parlano tutte delle stesse 671 attività della fila degli agenti, e vengono da tre lavori diversi dell'11/12. Su due punti dicono cose diverse. Il primo è per quanto tenerle: la #360 propone 6 mesi se mai visitate e 12 dalla visita, la #365 dice 12 mesi. Il secondo è se avvisarle una per una: la #360 lo lascia scegliere all'avvocato, la #365 dice di no. Basta una risposta sola per tutte e quattro.
+**Da decidere insieme alla #346, alla #360 e alla #365.** Il perché è scritto nella card #346.
 
 Cosa cambia: le 671 attività della fila degli agenti hanno una base legale scritta e, entro il 28/12, un avviso pubblico. Una telefonata a freddo parte solo verso un numero controllato; chi dice «non chiamatemi più» non viene più cercato.
 Se va bene: il tecnico aggiunge alla fila lo stato «opposta», che non torna mai in fila, e spegne «Chiama» sui numeri non controllati. Poi si pubblica la sezione privacy e gli agenti ricevono script e istruzioni.
@@ -181,12 +181,12 @@ Hai chiesto di conquistare i negozi «senza che io e nessuno debba fare niente»
 - **Scadenza della firma:** 31/12/2026 alle 23:59.
 - **Testi:** quelli della consegna, sezione 2, parola per parola.
 
-Cosa NON autorizza: scrivere ad altri negozi (fuori Te La Do Io La Merenda, il profilo doppione e Pane Quotidiano); cambiare i testi; WhatsApp o telefono; sconti o promesse fuori listino; approvare un negozio (Frolla resta sulla #320); mettere online una scheda senza il sì del titolare su prezzo e allergeni e il tuo in Admin.
+Cosa NON autorizza: scrivere ad altri negozi. Restano fuori Te La Do Io La Merenda, il profilo doppione e Pane Quotidiano. Non autorizza nemmeno a cambiare i testi, a usare WhatsApp o telefono, a fare sconti o promesse fuori listino. Non autorizza ad approvare un negozio: Frolla resta sulla #320. E non autorizza a mettere online una scheda senza il sì del titolare su prezzo e allergeni e il tuo in Admin.
 
 Cosa cambia: entro un giorno dalla firma 3 alimentari che oggi hanno 0 prodotti ricevono una mail con un solo gesto da fare. Frolla Couture manda le foto, torrefazione e forneria confermano il preventivo. Tu e gli agenti non fate niente; la visita degli agenti della #340 diventa il piano di riserva.
 Se va bene: arrivano le foto e la macchina scrive le schede da sola. Il titolare conferma prezzo e allergeni, tu approvi la #320 e le schede in Admin. Venerdì 18/12 la macchina conta chi ha risposto e chi ha prodotti in vetrina.
 
-Dettagli: consegne/vendite/2026-12-11-conquista-da-sola/02-una-firma-sola.md (sezione 2 i testi, sezione 3 la carta, sezione 4 la decisione su bdc183ed). Negozi: f84ba26a (mail A), 88469da0 e 3fbd9e3c (mail B). Esclusi: bdc183ed (decisione a parte), 31bb7d25 (probabile doppione della torrefazione, da archiviare e mai eliminare), c0b240c0 (attesa concordata fino all'1/1/2027). Controllato nel database alle 17:06 (sola lettura): solo f84ba26a ha approval_requested_at; gli altri hanno il preventivo «aperto». Codice: app/seller/layout.tsx:294 e lib/auth/decisione-portiere.ts:263 (le foto si aprono a chi è in verifica con la richiesta mandata); app/api/preventivo/[codice]/accetta/route.ts:175. Prima dell'invio: legale-privacy rilegge i testi; builder-automazioni prepara l'invio e il promemoria dal canale email del sito (non ho verificato che oggi esista un comando pronto per mandarla). Chi esegue al via: l'AD, dal canale email del marketplace.
+Dettagli: consegne/vendite/2026-12-11-conquista-da-sola/02-una-firma-sola.md (sezione 2 i testi, sezione 3 la carta, sezione 4 la decisione su bdc183ed). Negozi della mail A: f84ba26a. Negozi della mail B: 88469da0 e 3fbd9e3c. Esclusi tre negozi. bdc183ed ha una decisione a parte. 31bb7d25 è il probabile doppione della torrefazione, da archiviare e mai eliminare. c0b240c0 è in attesa concordata fino all'1/1/2027. Controllato nel database alle 17:06 (sola lettura): solo f84ba26a ha approval_requested_at; gli altri hanno il preventivo «aperto». Codice: app/seller/layout.tsx:294 e lib/auth/decisione-portiere.ts:263 (le foto si aprono a chi è in verifica con la richiesta mandata). Il preventivo: app/api/preventivo/[codice]/accetta/route.ts:175. Prima dell'invio: legale-privacy rilegge i testi. Builder-automazioni prepara l'invio e il promemoria dal canale email del sito. Non ho verificato che oggi esista un comando pronto per mandarla. Chi esegue al via: l'AD, dal canale email del marketplace.
 
 ---
 
@@ -223,12 +223,12 @@ Esempio: martedì 15 dicembre l'agente ripassa da Frolla Couture e mette online 
 
 **Cosa non ho verificato.** Se la visita del 5/12 a Frolla Couture c'è stata. Se Te La Do Io La Merenda vende cibo da negozio: una scheda web vecchia la dice pizzeria da asporto.
 
-Cosa cambia: fra martedì 15 e giovedì 17 dicembre Frolla Couture, Torrefazione Pelizzeni, La forneria e Te La Do Io La Merenda ricevono un ripasso di 10 minuti, con una richiesta piccola ciascuno.
+Cosa cambia: fra martedì 15 e giovedì 17 dicembre quattro negozi ricevono un ripasso di 10 minuti, con una richiesta piccola ciascuno. Sono Frolla Couture, Torrefazione Pelizzeni, La forneria e Te La Do Io La Merenda.
 Se va bene: venerdì 18 dicembre conto preventivi accettati e negozi con prodotti online. Tu archivi a mano il profilo doppione della torrefazione che il titolare non usa, mai eliminarlo.
 
-Contenuto (messaggio agli agenti, lo manda Nicola):
+Contenuto (testo che Nicola manda agli agenti):
 > Ciao, prima di Natale quattro negozi di alimentari aspettano un vostro ripasso di 10 minuti. Frolla Couture, martedì 15, se è già approvata: 5 dolci con la foto, prezzo e allergeni li conferma la titolare. Torrefazione Pelizzeni, martedì 15: preventivo accettato dal suo telefono al banco; chiedete con quale profilo entra, ne risultano due. La forneria, mercoledì 16: preventivo accettato al banco, poi 5 prodotti con la foto. Te La Do Io La Merenda, giovedì 17: una domanda sola, cosa vende da portare via.
-> Cosa offrite, e nient'altro: stare su MyCity non si paga; oggi il bonifico arriva senza trattenute, perché la percentuale è sospesa finché MyCity non apre la partita IVA, poi riparte; il cliente ritira in bottega senza spese. Niente sconti, prenotazioni o caparre: se le chiedono, rispondete «lo chiedo». L'ora la sceglie il titolare. Vi allego la pagina con le risposte alle obiezioni e le frasi per mestiere. Scrivetemi l'esito la sera stessa.
+> Cosa offrite, e nient'altro: stare su MyCity non si paga. Oggi il bonifico arriva senza trattenute, perché la percentuale è sospesa finché MyCity non apre la partita IVA. Poi la percentuale riparte. Il cliente ritira in bottega senza spese. Niente sconti, prenotazioni o caparre: se le chiedono, rispondete «lo chiedo». L'ora la sceglie il titolare. Vi allego la pagina con le risposte alle obiezioni e le frasi per mestiere. Scrivetemi l'esito la sera stessa.
 
 Dettagli: `consegne/vendite/2026-12-11-conquista-negozi/` (01 chiusura, 02 Natale, 04 obiezioni). Id: Frolla Couture `f84ba26a`, Torrefazione Pelizzeni `88469da0`, doppione probabile `31bb7d25`, La forneria `3fbd9e3c`, Te La Do Io La Merenda `bdc183ed`. Database letto l'11/12 14:35-14:44: preventivi aperti 10, gli stessi del 4/12.
 
@@ -254,7 +254,7 @@ Dettagli: conto completo in `consegne/controllo-gestione/2026-12-11-un-milione-e
 
 ### 🔴 #354 — Chiedi al fornaio se pudding, hummus e pesto vanno in frigo, e segnali come freschi · ⏳ accodata 2026-12-11 12:40 · @seo
 
-Da oggi la scheda di ogni prodotto dice a Google se si può restituire. Lo decide la stessa regola della pagina: spunta «non si restituisce», categoria di freschi o conservazione «Frigorifero». I due kefir di Pane Quotidiano sono già esclusi, perché hanno «Frigorifero». Pudding alla vaniglia, hummus e pesto no: stanno nella categoria generica «Alimentari», senza conservazione. Quindi direbbero a Google «reso entro 14 giorni». Se vanno in frigo, è falso: il sito scrive che i freschi sono esclusi.
+Da oggi la scheda di ogni prodotto dice a Google se si può restituire. Lo decide la stessa regola della pagina: spunta «non si restituisce», categoria di freschi o conservazione «Frigorifero». I due kefir di Pane Quotidiano sono già esclusi, perché hanno «Frigorifero». Gli altri tre prodotti no: pudding alla vaniglia, hummus e pesto stanno nella categoria generica «Alimentari», senza conservazione. Quindi direbbero a Google «reso entro 14 giorni». Se vanno in frigo, è falso: il sito scrive che i freschi sono esclusi.
 - Che vadano in frigo è un'ipotesi: lo sa solo il fornaio. Il pesto in vasetto potrebbe anche essere da dispensa.
 - Va chiesto insieme alle correzioni della #337: stesso messaggio, stessa visita. Non è una seconda richiesta.
 - Testo da mandare (WhatsApp, dopo il tuo sì): «Ciao! Il pudding alla vaniglia, l'hummus e il pesto vanno tenuti in frigo? Se sì, nella pagina di modifica del prodotto scegli "Frigorifero" alla voce Conservazione (o la sottocategoria giusta): così il sito sa che non hanno i 14 giorni di recesso, come dice la legge per i freschi.»
@@ -270,7 +270,7 @@ Dettagli: letto dal database alle 12:3x dell'11/12: 8 prodotti in vendita, 3 ser
 ### 🔴 #353 — Metti su Vercel la chiave che fa avvisare Bing delle pagine nuove · ⏳ accodata 2026-12-11 12:24 · @seo
 
 Oggi Bing scopre un prodotto nuovo di MyCity solo quando ripassa la mappa del sito, e la mappa non dice quando una pagina è cambiata. Il codice che avvisa Bing appena nasce una pagina è pronto nella richiesta mycity#442, in bozza. Per accenderlo servono due cose, in quest'ordine.
-- Primo: guarda che i controlli di GitHub sulla mycity#442 siano verdi. Le prove non hanno potuto girare nella sessione che l'ha scritta. Se sono verdi, togli la bozza e unisci: finché manca la chiave non cambia niente.
+- Primo: guarda che i controlli di GitHub sulla mycity#442 siano verdi. Le prove non hanno potuto girare nella sessione che l'ha scritta. Se sono verdi, togli la bozza e unisci. Senza la chiave il codice unito resta spento.
 - Secondo: su Vercel, progetto mycity, Settings → Environment Variables, aggiungi `INDEXNOW_KEY`, solo Production. Il valore lo inventi tu: da 8 a 128 caratteri, solo lettere, cifre e trattino. Per esempio un codice lungo generato da un generatore di password, senza simboli. Poi rifai il deploy.
 - La chiave non è segreta come una password: la pagina `/indexnow-key.txt` la mostra a tutti apposta. Non va comunque scritta in chat.
 
@@ -306,7 +306,7 @@ Il sito oggi si presenta con due nomi. Il titolo della home dice «MyCity Piacen
 Cosa cambia: Google e i telefoni ricevono un nome solo, «MyCity Piacenza», in ogni pagina. Chi compra non vede differenze nelle pagine: cambiano i titoli nella scheda del browser e i dati che legge Google.
 Se va bene: la messa online la firmi tu a parte. Dopo, si chiede a Google di rileggere la home, e dopo 4 settimane si misura la ricerca «mycity piacenza» in Search Console (card #340).
 
-Dettagli: patch e prova in `consegne/seo/2026-12-11-proteggere-nome-mycity-piacenza.md`, sezione «Patch pronta» (lib/site-branding.ts con NOME_DEL_SITO, datiOrganizzazione, datiSitoWeb; app/layout.tsx:140,165,171,175,212-225; app/page.tsx blocco WebSite; 25 siteName; 10 titoli principali; components/Footer.tsx:424; public/manifest.json:2). Prova: tests/unit/il-sito-si-presenta-come-mycity-piacenza.test.ts. Niente SearchAction: corregge la patch 4 del 2026-12-09. Lavoro trovato t-22d950. Lavori aperti sullo stesso codice: t-fc50f2 e t-5f6b96. Da decidere prima: NicolaeRotaru/mycity#443 (aperta da un'altra sessione) fa la scelta opposta, nome «MyCity» e nome alternativo «MyCity Piacenza», in lib/seo/nome-del-sito.ts, e tocca gli stessi app/layout.tsx e app/page.tsx. Se vince questa card, la patch si scrive sopra lib/seo/nome-del-sito.ts e non accanto.
+Dettagli: patch e prova in `consegne/seo/2026-12-11-proteggere-nome-mycity-piacenza.md`, sezione «Patch pronta» (lib/site-branding.ts con NOME_DEL_SITO, datiOrganizzazione, datiSitoWeb; app/layout.tsx:140,165,171,175,212-225; app/page.tsx blocco WebSite; 25 siteName; 10 titoli principali; components/Footer.tsx:424; public/manifest.json:2). Prova: tests/unit/il-sito-si-presenta-come-mycity-piacenza.test.ts. Niente SearchAction: corregge la patch 4 del 2026-12-09. Lavoro trovato t-22d950. Lavori aperti che toccano gli stessi file: t-fc50f2 e t-5f6b96. Da decidere prima: NicolaeRotaru/mycity#443 (aperta da un'altra sessione) fa la scelta opposta, nome «MyCity» e nome alternativo «MyCity Piacenza», in lib/seo/nome-del-sito.ts, e tocca gli stessi app/layout.tsx e app/page.tsx. Se vince questa card, la patch si scrive sopra lib/seo/nome-del-sito.ts e non accanto.
 
 ---
 
@@ -373,9 +373,9 @@ Dettagli: file `consegne/dispatch/2026-12-11-cinque-ordini-aperti.md` · ordini 
 
 ### 🟡 #347 — Controlla su Vercel che il sito viva a un indirizzo solo, poi fai mettere nel sito i ritocchi per i motori di ricerca · ⏳ accodata 2026-12-11 12:20 · @seo con @frontend-dev
 
-**In parole semplici.** Otto senior hanno riletto il sito come lo legge un motore di ricerca: Google, Bing e gli assistenti con l'AI. Il sito è già in buono stato: niente stelle finte, prezzi giusti, link veri. Restano ritocchi piccoli. Cinque pagine-raccolta (Novità, Promozioni, Tutte le categorie, I più recensiti, Piccoli prezzi) non dichiarano un indirizzo ufficiale; due hanno lo stesso titolo della home. Preferiti, liste e carrello condiviso sono aperti ai motori. E il codice, se manca una variabile su Vercel, ripiega sul dominio senza «www», mentre il dominio vero è con il «www».
+**In parole semplici.** Otto senior hanno riletto il sito come lo legge un motore di ricerca: Google, Bing e gli assistenti con l'AI. Il sito è già in buono stato: niente stelle finte, prezzi giusti, link veri. Restano ritocchi piccoli. Cinque pagine-raccolta non dichiarano un indirizzo ufficiale: Novità, Promozioni, Tutte le categorie, I più recensiti, Piccoli prezzi. Due hanno lo stesso titolo della home. Preferiti, liste e carrello condiviso sono aperti ai motori. E il codice, se manca una variabile su Vercel, ripiega sul dominio senza «www», mentre il dominio vero è con il «www».
 
-**Cosa cambia per te.** I motori smettono di vedere copie della home e pagine private. Esempio: oggi «Piccoli prezzi» si presenta sui motori col titolo della home; dopo, col suo titolo. Il sito vero non cambia finché non unisci.
+**Cosa cambia per te.** I motori smettono di vedere copie della home e pagine private. Esempio: oggi «Piccoli prezzi» si presenta sui motori col titolo della home; dopo, col suo titolo. Finché non unisci, online resta tutto com'è.
 
 **Cosa devi fare tu.** Due passi. ① Su Vercel, 2 minuti: nelle variabili di Produzione `NEXT_PUBLIC_APP_URL` deve valere `https://www.mycity-marketplace.com`; nei domini, quello senza «www» deve rimandare al «www». Solo tu puoi entrare. ② Scrivi «vai» nella chat dell'Ufficio sulla SEO: una sessione con i pacchetti installati mette i ritocchi in un ramo del sito, fa girare le prove e apre la richiesta di unione. La unisci tu, entro venerdì 18/12, insieme alla 342.
 
@@ -384,7 +384,7 @@ Dettagli: file `consegne/dispatch/2026-12-11-cinque-ordini-aperti.md` · ordini 
 Cosa cambia: cinque pagine del sito smettono di sembrare copie della home ai motori, e le pagine private escono dai risultati.
 Se va bene: dopo l'unione, in 2-4 settimane Search Console e Bing Webmaster mostrano meno pagine doppie e meno «falsi 404».
 
-Dettagli: base mycity main 4234c20. ① `lib/env.ts:124` usa `DOMINIO_MYCITY` = `mycity-marketplace.com` senza www (`lib/contatti-pubblici.ts:59`); il dominio vero è col www (`lib/dominio-unico.ts:5`); nessun rimando www in `next.config.js`/`vercel.json` (consegne/devops-sre/2026-12-11-indirizzo-unico-e-intestazioni.md, con le card rosse su `next.config.js`, non accodate). ② Patch `consegne/frontend/2026-12-11-pagine-inesistenti-e-doppioni.patch` (6 file, +90 −3, `git apply --check` OK alle 12:17; prova vitest non eseguita): usare i testi di `consegne/copy/2026-12-11-titoli-e-descrizioni-pagine-fisse.md` al posto di quelli della patch. Poi, nello stesso ramo: noindex su /favorites, /lists, /shared-cart e su /search con parametri (frontend §2-4); le tre etichette di `consegne/seo/2026-12-11-dati-strutturati-e-canonical.md` (briciole delle categorie nel layout del server, stelle del negozio solo se la sezione recensioni è accesa `app/store/[id]/page.tsx:117`, niente `image: []`); le patch del mattino accessibility e platform-infra con le correzioni di `consegne/qa/2026-12-11-collaudo-patch-seo.md` (manca la prova che fallisce senza la patch). Il 404 vero (togliere `app/loading.tsx`) è una scelta tua, non entra. Le 7 risposte pronte di `consegne/guide-e-aiuto/2026-12-11-domande-che-la-gente-fa-ai-motori.md` entrano solo dopo la card #325 (la frase del prezzo ai negozi dice ancora il 10%). Non tocca `app/sitemap.ts`, `app/robots.ts`, `lib/negozi-di-prova.ts` (sono nella 437).
+Dettagli: base mycity main 4234c20. ① `lib/env.ts:124` usa `DOMINIO_MYCITY` = `mycity-marketplace.com` senza www (`lib/contatti-pubblici.ts:59`). Il dominio vero è col www (`lib/dominio-unico.ts:5`). Nessun rimando www in `next.config.js`/`vercel.json`. Lo dice consegne/devops-sre/2026-12-11-indirizzo-unico-e-intestazioni.md, con le card rosse su `next.config.js`, non accodate. ② Patch `consegne/frontend/2026-12-11-pagine-inesistenti-e-doppioni.patch` (6 file, +90 −3, `git apply --check` OK alle 12:17, prova vitest non eseguita): usare i testi di `consegne/copy/2026-12-11-titoli-e-descrizioni-pagine-fisse.md` al posto di quelli della patch. Poi, nello stesso ramo, tre cose. Il noindex su /favorites, /lists, /shared-cart e su /search con parametri (frontend §2-4). Le tre etichette di `consegne/seo/2026-12-11-dati-strutturati-e-canonical.md`: briciole delle categorie nel layout del server, stelle del negozio solo se la sezione recensioni è accesa `app/store/[id]/page.tsx:117`, niente `image: []`. Le patch del mattino accessibility e platform-infra, con le correzioni di `consegne/qa/2026-12-11-collaudo-patch-seo.md`: manca la prova che fallisce senza la patch. Il 404 vero (togliere `app/loading.tsx`) è una scelta tua, non entra. Le 7 risposte pronte di `consegne/guide-e-aiuto/2026-12-11-domande-che-la-gente-fa-ai-motori.md` entrano solo dopo la card #325. Il motivo: la frase del prezzo ai negozi dice ancora il 10%. Non tocca `app/sitemap.ts`, `app/robots.ts`, `lib/negozi-di-prova.ts` (sono nella 437).
 
 ---
 
@@ -406,7 +406,7 @@ Dettagli: `consegne/dpo/2026-12-11-impegno-riservatezza-agenti.md` (testo dell'i
 
 ### 🔴 #345 — Scegli il nome della scheda Google di MyCity e dai l'indirizzo per la verifica · ⏳ accodata 2026-12-11 11:20 · @seo
 
-**In parole semplici.** La scheda Google di MyCity è il riquadro che compare su Google e su Maps quando qualcuno cerca MyCity. Il testo è pronto da incollare: categorie, descrizione di 555 caratteri su 750, servizi, zona, primo post. Mancano due cose che puoi dare solo tu: il nome e un indirizzo per la verifica.
+**In parole semplici.** Il riquadro che vede chi cerca MyCity su Google o su Maps si chiama scheda Google. Il testo è pronto da incollare: categorie, descrizione di 555 caratteri su 750, servizi, zona, primo post. Mancano due cose che puoi dare solo tu: il nome e un indirizzo per la verifica.
 
 **Cosa cambia per te.** Con la scheda aperta, MyCity può comparire su Maps a Piacenza. Poi arrivano Bing, Apple e Pagine Gialle, con gli stessi dati.
 
@@ -417,29 +417,29 @@ Dettagli: `consegne/dpo/2026-12-11-impegno-riservatezza-agenti.md` (testo dell'i
 Cosa cambia: MyCity ha la sua scheda su Google Maps, e gli elenchi online partono tutti con gli stessi dati.
 Se va bene: si apre la scheda, poi Bing Places si importa da Google con un clic, dopo la card 340.
 
-Dettagli: testo in `consegne/seo/2026-12-11-scheda-google-mycity-e-parole.md` (parte 1); dati per gli elenchi e ordine (Bing Places, Apple Business Connect, Pagine Gialle base) in `consegne/elenchi-online/2026-12-11-scheda-dati-mycity-per-elenchi.md`. Nome nel codice: `app/layout.tsx:140` «MyCity Piacenza», `:171` siteName «MyCity». Registro: `social.profili-mycity`. Chiude t-seo-gbp (la pubblicazione aspetta Nicola).
+Dettagli: testo in `consegne/seo/2026-12-11-scheda-google-mycity-e-parole.md`, parte 1. Dati per gli elenchi e ordine (Bing Places, Apple Business Connect, Pagine Gialle base) in `consegne/elenchi-online/2026-12-11-scheda-dati-mycity-per-elenchi.md`. Nome nel codice: `app/layout.tsx:140` «MyCity Piacenza», `:171` siteName «MyCity». Registro: `social.profili-mycity`. Chiude t-seo-gbp (la pubblicazione aspetta Nicola).
 
-Nota dell'AD, 2026-12-11 12:05. Nicola nell'Ufficio alle 11:55: «quando dicevo google mi riferivo al motore di ricerca in generale e non alla maps». Questa card riguarda solo Maps: la propongo ferma finché non la chiedi tu di nuovo. Non serve firmarla adesso. Se vuoi toglierla dalla vista, archiviala dal Pannello: niente si cancella.
+Nota dell'AD: 2026-12-11 12:05. Nicola nell'Ufficio alle 11:55: «quando dicevo google mi riferivo al motore di ricerca in generale e non alla maps». Questa card riguarda solo Maps: la propongo ferma finché non la chiedi tu di nuovo. Non serve firmarla adesso. Se vuoi toglierla dalla vista, archiviala dal Pannello: niente si cancella.
 
 ---
 
 ### 🟡 #344 — Correggi i link social in fondo al sito: oggi portano a profili che non sono di MyCity · ⏳ accodata 2026-12-11 11:20 · @elenchi-online
 
-**In parole semplici.** In fondo a ogni pagina del sito ci sono 6 link ai social, tutti col nome «mycitypiacenza». I profili veri di MyCity, aperti da te l'8/12, sono altri: Instagram mycity.pc, TikTok @mycity054, la pagina Facebook «mycity». Se il nome «mycitypiacenza» è libero, chiunque può prenderlo e ricevere i clic di chi arriva dal nostro sito.
+**In parole semplici.** In fondo a ogni pagina del sito ci sono 6 link ai social, tutti col nome «mycitypiacenza». I profili veri di MyCity, aperti da te l'8/12, sono altri: si chiamano mycity.pc su Instagram e @mycity054 su TikTok. Su Facebook la pagina di MyCity si chiama «mycity». Se il nome «mycitypiacenza» è libero, chiunque può prenderlo e ricevere i clic di chi arriva dal nostro sito.
 
 **Cosa cambia per te.** Chi clicca Instagram, TikTok o Facebook in fondo al sito arriva ai profili veri. X, LinkedIn e YouTube, che non abbiamo, spariscono. Anche Google legge quei link per capire quali profili sono di MyCity.
 
 **Cosa devi fare tu.** Dai l'indirizzo esatto della pagina Facebook «mycity» e dì se va bene nascondere i tre profili che non abbiamo. Poi una sessione fa la correzione in un ramo del sito, con la sua prova, e la unisci tu.
 
-**Cosa non ho verificato.** Non so di chi sono oggi i profili «mycitypiacenza». La ricerca web di questa sessione non li trova; non è Google.
+**Cosa non ho verificato.** Non so di chi sono oggi i profili «mycitypiacenza». Li ho cercati sul web da qui senza trovarli, ma questa ricerca non è Google.
 
 Cosa cambia: i link del sito portano ai profili veri di MyCity, e nessun estraneo riceve i suoi clic.
 Se va bene: lo stesso nome compare nel sito, nella scheda Google e negli elenchi.
 
-Dettagli: `components/Footer.tsx` righe 34-84 (href con «mycitypiacenza»); profili veri nel registro, `social.profili-mycity` (fonte: tre schermate di Nicola, 2026-12-08 00:23). Testo completo in `consegne/elenchi-online/2026-12-11-scheda-dati-mycity-per-elenchi.md`.
+Dettagli: `components/Footer.tsx` righe 34-84, gli href con «mycitypiacenza». Profili veri nel registro, `social.profili-mycity` (fonte: tre schermate di Nicola, 2026-12-08 00:23). Testo completo in `consegne/elenchi-online/2026-12-11-scheda-dati-mycity-per-elenchi.md`.
 
 
-Nota dell'AD, 2026-12-11 12:05. Resta valida anche dopo la correzione di Nicola delle 11:55 (la SEO è il motore di ricerca, non Maps): i link in fondo al sito dicono a Google e a Bing quali profili sono di MyCity. Se va bene, gli stessi tre profili entrano anche nei dati strutturati di tutto il sito (il campo sameAs, oggi presente solo nella pagina di un negozio, `app/store/[id]/page.tsx:113`, e assente in `app/layout.tsx`).
+Nota dell'AD: 2026-12-11 12:05. Resta valida anche dopo la correzione di Nicola delle 11:55 (la SEO è il motore di ricerca, non Maps). I link in fondo al sito dicono a Google e a Bing quali profili sono di MyCity. Se va bene, gli stessi tre profili entrano anche nei dati strutturati di tutto il sito (il campo sameAs, oggi presente solo nella pagina di un negozio, `app/store/[id]/page.tsx:113`, e assente in `app/layout.tsx`).
 ---
 
 ### 🔴 #343 — Chiedi al titolare di Pane Quotidiano il sì sui nomi nuovi dei suoi 5 prodotti e sulla sua scheda Google · ⏳ accodata 2026-12-11 11:20 · @qualita-schede
@@ -448,16 +448,16 @@ Nota dell'AD, 2026-12-11 12:05. Resta valida anche dopo la correzione di Nicola 
 
 **Cosa cambia per te.** Le pagine dei prodotti diventano più facili da trovare per chi cerca kefir, hummus, pesto o budino a Piacenza. Sono cose del negozio: senza il sì del titolare non si tocca niente.
 
-**Cosa devi fare tu.** Falle tutte nella stessa visita, insieme alla card 341 (la descrizione del negozio) e alla card 337 (allergeni e ingredienti). Chiedi al titolare il sì sui nomi e sulle descrizioni nuove. Chiedigli se il pesto è in vasetto o in carta: i dati dicono tutte e due. Chiedigli anche se vuole prendere in mano la sua scheda Google: il messaggio è pronto.
+**Cosa devi fare tu.** Falle tutte nella stessa visita, insieme alla card 341 e alla card 337. La 341 è la descrizione del negozio, la 337 sono allergeni e ingredienti. Chiedi al titolare il sì sui nomi e sulle descrizioni nuove. Chiedigli se il pesto è in vasetto o in carta: i dati dicono tutte e due. Chiedigli anche se vuole prendere in mano la sua scheda Google: il messaggio è pronto.
 
 **Cosa non ho verificato.** Due senior hanno proposto nomi un po' diversi per gli stessi prodotti. Consiglio la versione di qualita-schede: toglie anche due frasi sulla salute («benessere della flora intestinale», «ricca di probiotici»), che potrebbero essere vietate sulle etichette. Che lo siano è un'ipotesi: lo deve dire il senior dell'etichettatura. Le ricerche indicate per ogni prodotto sono ipotesi: i numeri veri arrivano solo da Search Console. Non so se Pane Quotidiano ha già una scheda Google rivendicata.
 
 Cosa cambia: i 5 prodotti di Pane Quotidiano su Google hanno nomi e descrizioni con le parole che la gente cerca, e le due card del titolare si chiudono in una visita.
 Se va bene: si incollano i testi; dopo 2-4 settimane Search Console dice per quali ricerche compaiono le schede.
 
-Dettagli: nomi e descrizioni in `consegne/copy/2026-12-11-schede-pane-quotidiano-per-google.md`; categorie, foto doppie e abbonamenti senza categoria in `consegne/qualita-schede/2026-12-11-schede-per-google.md`; messaggio per la scheda Google in `consegne/seo/2026-12-11-scheda-google-mycity-e-parole.md` (parte 4). Prodotti: 418b20af-…, faa5f3ac-…, 90386a8f-…, 034d599d-…, e6ba0473-… del negozio c0b240c0-2a86-4218-9d0f-5154f08ff929. Scrittura con `node cervello/marketplace.mjs` dopo il sì, backup della riga prima.
+Dettagli: nomi e descrizioni in `consegne/copy/2026-12-11-schede-pane-quotidiano-per-google.md`. Categorie, foto doppie e abbonamenti senza categoria in `consegne/qualita-schede/2026-12-11-schede-per-google.md`. Messaggio per la scheda Google in `consegne/seo/2026-12-11-scheda-google-mycity-e-parole.md`, parte 4. Prodotti: 418b20af-…, faa5f3ac-…, 90386a8f-…, 034d599d-…, e6ba0473-… del negozio c0b240c0-2a86-4218-9d0f-5154f08ff929. Scrittura con `node cervello/marketplace.mjs` dopo il sì, backup della riga prima.
 
-Nota dell'AD, 2026-12-11 12:05. Dopo la correzione di Nicola delle 11:55 (la SEO è il motore di ricerca, non Maps), nella visita la domanda sulla scheda Google del titolare non si fa. Al posto di «Chiedigli anche se vuole prendere in mano la sua scheda Google: il messaggio è pronto.» vale: «La scheda di Pane Quotidiano su Google Maps non si chiede in questa visita: resta ferma finché Nicola decide sulla card 345.» Nomi e descrizioni dei prodotti restano utili: li leggono Google e Bing allo stesso modo. Secondo qualita-schede, nella versione consigliata i prodotti che cambiano nome sono 4 su 5, perché l'hummus resta com'è.
+Nota dell'AD: 2026-12-11 12:05. Nicola alle 11:55 ha precisato che la SEO guarda Google come motore di ricerca e non Maps. Quindi nella visita la domanda sulla scheda Google del titolare non si fa. Al posto dell'ultima frase di «Cosa devi fare tu» (quella sulla scheda Google del titolare) vale: «La scheda di Pane Quotidiano su Google Maps non si chiede in questa visita: resta ferma finché Nicola decide sulla card 345.» Nomi e descrizioni dei prodotti restano utili: li leggono Google e Bing allo stesso modo. Secondo qualita-schede, nella versione consigliata i prodotti che cambiano nome sono 4 su 5, perché l'hummus resta com'è.
 
 ---
 
@@ -465,9 +465,9 @@ Nota dell'AD, 2026-12-11 12:05. Dopo la correzione di Nicola delle 11:55 (la SEO
 
 **In parole semplici.** Le correzioni sono pronte in un file, controllate ma non ancora provate coi test. Nella mappa del sito c'è ancora il negozio finto, perché il codice lo cerca con un numero che non è il suo. La mappa dà a Google anche la ricerca interna e i negozi senza prodotti. Le regole per i motori non chiudono tre pagine private, per esempio i preferiti.
 
-**Cosa cambia per te.** Google riceve una mappa pulita: oggi i negozi dentro sarebbero Pane Quotidiano e SDG Agenzia, senza il negozio di prova. Il sito vero non cambia finché tu non unisci.
+**Cosa cambia per te.** Google riceve una mappa pulita: oggi i negozi dentro sarebbero 2, Pane Quotidiano e SDG Agenzia, senza il negozio di prova. Il sito vero non cambia finché tu non unisci.
 
-**Cosa devi fare tu.** Scrivi «vai» nella chat dell'Ufficio sulla SEO. Una sessione mette le correzioni in un ramo del sito, esegue i test e apre la richiesta di unione. Poi la unisci tu, entro venerdì 18/12.
+**Cosa devi fare tu.** Nella chat dell'Ufficio sulla SEO basta un «vai». Una sessione mette le correzioni in un ramo del sito, esegue i test e apre la richiesta di unione. Poi la unisci tu, entro venerdì 18/12.
 
 **Cosa non ho verificato.** I test non sono stati eseguiti: qui l'installazione dei pacchetti si è rotta tre volte. Si eseguono nel ramo, prima dell'unione. Il percorso «Home › Negozio» letto da Google resta con indirizzi a metà: sistemarlo chiede un cambio più grande.
 
@@ -486,7 +486,7 @@ Oggi la vetrina di Pane Quotidiano dice che vende pane e miele. I suoi 5 prodott
 
 È la vetrina del negozio: prima serve il suo sì al testo. Conviene chiederlo nello stesso messaggio delle correzioni delle schede (card #337), così il fornaio riceve un messaggio solo. Poi il negozio incolla il testo nel suo Profilo. Se preferisce che lo faccia MyCity, scrive da «Scrivi all'AD» e tu premi «Approva» in Admin. «ok 341» vale per il messaggio al negozio; il resto lo fa lui.
 
-Cosa cambia: chi apre la vetrina di Pane Quotidiano, da Google o da un link su WhatsApp, legge nome, Via Calzolai 25, centro di Piacenza e consegna a casa, invece di pane e miele che online non ci sono.
+Cosa cambia: chi apre la vetrina di Pane Quotidiano legge nome, Via Calzolai 25, centro di Piacenza e consegna a casa. Vale da Google e da un link su WhatsApp. Oggi invece legge pane e miele, che online non ci sono.
 Se va bene: si apre la vetrina e si controlla il testo parola per parola; fra 2-4 settimane Search Console dice quante volte esce e quanti la cliccano.
 
 Dettagli: `consegne/seo/2026-12-11-descrizione-pane-quotidiano.md` (testo vecchio di 133 caratteri come backup, conti fatti sulla funzione `descrizioneDelNegozio` in `lib/queries/metadati-vetrina.ts:88`, titolo in `app/store/[id]/layout.tsx:93-95`). Negozio `c0b240c0-2a86-4218-9d0f-5154f08ff929`, campo `store_description`. Tolti «dal 1976» e «dietetici» della proposta del 20/7: nessuna fonte affidabile. Il comando `marketplace.mjs aggiorna profiles` del 20/7 scrive sul database: non va usato. Lavoro t-040deb.
@@ -508,7 +508,7 @@ Se va bene: lunedì 28/12 il primo cruscotto, e sapremo se Google conosce la pag
 
 Dettagli: passi completi in `consegne/seo/2026-12-11-seo-chi-fa-cosa-e-quando.md` §«I passi di Search Console». Proprietà di tipo Dominio (copre www e senza www). Nessuna chiave API: quella resta una decisione separata. Origine: piano del 9/12 punto 4.8, `consegne/seo/2026-12-09-prima-pagina-google-dieci-senior.md`.
 
-Nota dell'AD, 2026-12-11 12:05. Dopo la correzione di Nicola delle 11:55 (la SEO è il motore di ricerca in generale, non Maps), questa card resta la prima mossa e vale per Google e per Bing insieme. Il senior seo aggiunge un passo: dopo l'importazione su Bing Webmaster, apri il riquadro «AI Performance». Dice quando Copilot e le risposte AI di Bing citano le nostre pagine. Piano: `consegne/seo/2026-12-11-seo-motori-di-ricerca-non-maps.md`, punto 2.d.
+Nota dell'AD: 2026-12-11 12:05. Nicola alle 11:55 ha chiarito che per SEO intende tutti i motori di ricerca, non Maps. Per questo la card resta la prima mossa e vale per Google e per Bing insieme. Il senior seo aggiunge un passo: dopo l'importazione su Bing Webmaster, apri il riquadro «AI Performance». Dice quando Copilot e le risposte AI di Bing citano le nostre pagine. Piano: `consegne/seo/2026-12-11-seo-motori-di-ricerca-non-maps.md`, punto 2.d.
 
 ---
 

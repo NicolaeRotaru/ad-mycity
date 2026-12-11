@@ -8,7 +8,7 @@ aggiornato: 2026-12-11 13:05
 
 > Qui finiscono le voci di `LAVORO-APERTO.md` segnate FATTO, così la pagina viva resta sotto i 200.000 caratteri che il cancello legge interi. Non si butta niente: si sposta.
 
-## Accorciate il 2026-12-11 20:15
+## Accorciate il 2026-12-11 20:12
 
 Unendo le richieste della sera dell'11/12 la pagina viva era salita a 209.034 caratteri, oltre il limite di 200.000. Qui il testo intero di nove voci vecchie. Cinque sono chiuse del tutto. Quattro restano nella pagina viva con una riga corta e quello che resta da fare.
 
