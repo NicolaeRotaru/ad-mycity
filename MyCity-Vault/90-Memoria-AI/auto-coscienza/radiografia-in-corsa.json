@@ -3,20 +3,6 @@
   "aggiornato": "2026-12-11 12:54",
   "scansioni": [
     {
-      "quando": "2026-11-15 06:24",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "ff2eb0b8b9a2"
-      }
-    },
-    {
       "quando": "2026-11-15 06:59",
       "casa": "macchina",
       "dimensione": "rischio-sicurezza-se",
@@ -7470,6 +7456,20 @@
       "nota": "",
       "file": {
         ".github/workflows/ci.yml": "616e16b4252f"
+      }
+    },
+    {
+      "quando": "2026-12-11 12:27",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/riparazione/SKILL.md": "2624d10ae09e"
       }
     },
     {

@@ -1,0 +1,156 @@
+accessibilita-visiva|nella legenda della mappa «sì / iscritta» e «già su mycity» hanno lo stesso pallino verde, senza la spunta che li distingue
+api-backend|la regola del 3/12 per «gastronomia» non scatta mai sulle rotte dell'assistente: leggono le categorie senza la colonna dell'obbligo, e lo spostamento arriva al database che lo rifiuta
+api-backend|il riassunto ia delle recensioni (oggi spento) scarta le recensioni con le sole stelle: «nessuna recensione» su un prodotto che ne ha venti
+api-backend|se l'avviso all'autore della recensione nascosta non parte, lo staff legge solo «decisione registrata»
+api-backend|la decisione sulla segnalazione e lo stato vero della recensione possono dire due cose diverse
+api-backend|se la lettura delle categorie cade, la modifica di un prodotto dalla chat salta il controllo dei campi obbligatori invece di fermarsi
+api-backend|se n8n è giù per un momento, la pagina dell'agente smette di seguire la scheda come se non esistesse
+api-backend|il controllo di salute del sito resta appeso se il database risponde alla prima domanda e si blocca sulla seconda
+api-backend|se la lettura del catalogo fallisce, il copilota e la chat assistenza dicono al negozio che non ha prodotti
+api-backend|nei suggerimenti di varianti ogni voce dell'elenco entra intera nel prompt, e un elenco scritto male fa cadere la rotta
+api-backend|il suggerimento seo e la traduzione propongono tag doppi, uno con lo spazio in fondo, che il server poi non salva così
+api-backend|il copilota e la chat assistenza non hanno l'interruttore dell'ai in testa, e con l'ai spenta il copilota dice «servizio non configurato»
+api-backend|aprendo una conversazione col primo messaggio si aggira il limite dei messaggi della chat
+api-backend|un caricamento di documento interrotto a metà fa cadere la rotta con un errore del server invece di dire riprova
+api-backend|se la lettura delle categorie cade, la lettura di più prodotti da foto le lascia tutte vuote senza lasciare traccia
+api-backend|«riattiva» rimette in servizio un fattorino in scooter senza polizza, mentre con la polizza scaduta lo ferma
+api-backend|«analizza» va in errore se il sito incollato è un linktr.ee o un google sites con una lettera codificata male
+api-backend|agente, fascia e servizi sul preventivo risultano scritti anche quando non è cambiato niente
+api-backend|il tempo massimo di 45 minuti per piano, sito e analisi dell'ordine riparte da capo ogni volta che un altro pezzo scrive sulla stessa riga
+api-backend|oltre mille negozi l'elenco delle bozze del sito perde le bozze già fatte e le richiede all'ad
+api-backend|il preventivo dice che manca il sito a chi un sito ce l'ha già
+api-backend|il nome del contatore degli errori è scritto due volte, e se uno cambia l'allarme tace
+api-backend|il caricamento da file accetta nomi e descrizioni più lunghi di quelli che il database tiene, e allora rifiuta il file intero senza dire quale riga
+api-backend|se la lettura dei servizi cade su un blocco di prodotti, quei servizi compaiono nelle griglie come prodotti da mettere nel carrello
+api-backend|le fasce di prodotti spariscono in silenzio quando la lettura dal database non riesce
+api-backend|nella vetrina dei negozi una lettura caduta diventa «nessuna recensione»
+api-backend|le categorie con prodotti si calcolano su un massimo di 5000 prodotti e 2000 negozi, e oltre spariscono senza avviso
+api-backend|i termini dicono «14 giorni dalla consegna» e non dicono che se l'ultimo giorno cade di sabato, domenica o festivo la scadenza slitta
+architettura|la vecchia regola «almeno un servizio» per il modulo dell'agente è rimasta nel codice, ma non la usa più nessuno
+architettura|il controllo «manca la colonna» per la scelta su mycity è riscritto a parte, e rifà una svista già corretta nel controllo comune
+architettura|un canale scritto troppo lungo dà l'errore sotto il campo del sito, non sotto il canale sbagliato
+coerenza-brand|il pallino verde «aperto ora» e l'icona dell'allarme nel pannello crescono e svaniscono, perché due animazioni diverse hanno lo stesso nome
+dati-analytics|da «prodotti da inserire», «salva come bozza» dice «prodotto inserito nella vetrina» e lo conta fra gli inseriti
+deploy-sre|il lavoro del rilascio finisce rosso a ogni unione su main anche quando è spento apposta: un rosso fisso insegna a non guardarlo
+deploy-sre|il readme insegna a chi arriva cose false: migrazioni «tutte ripetibili senza paura», solo fino alla 037, next 14, node 20 e lavori a orario da fuori
+deploy-sre|il freno che limita gli aiutanti delle sessioni di riparazione si spegne in silenzio se la sessione non sta proprio accanto alla cartella dell'ad
+deploy-sre|lo script del rilascio registra la migrazione per ultima: un intoppo la lascia fatta ma non segnata, e due lanci insieme la applicano due volte
+frontend-ux|su un alimento vecchio senza allergeni, la scheda della chat spegne applica su proposte che il server accetterebbe, e tace su una che il server poi rifiuta
+frontend-ux|nel lavoro massivo, su un alimento vecchio, gli attributi nuovi vengono scartati con la nota «categoria non cambiata» anche quando la categoria non si stava cambiando
+frontend-ux|una posizione salvata fuori da piacenza si riapre come «confermata» e senza avviso: il negozio lo scopre solo al momento dell'invio
+layout-responsive|sul computer i riquadri di mycity e dell'abbonamento fermo sono larghi quasi il doppio di quelli sotto, e la casella di mycity finisce a 673 px dal suo titolo
+microcopy|/sell promette «ti contatteremo entro 48 ore lavorative» proprio sopra «per approvare ci manca…», che dopo il modulo corto vale sempre
+microcopy|il modulo «diventa venditore» invita anche i negozi di abbigliamento, che al lancio non sono previsti
+microcopy|in modalità demo il modulo prodotto dice «pubblica prodotto» e «come la vede il cliente», ma i clienti non vedono niente
+microcopy|nello stesso riquadro la posizione si chiama «pin» in cinque frasi e «segnaposto» nella frase nuova
+microcopy|dopo «no, solo i servizi» il modulo dell'agente scrive «bar sport duomo è aggiunta», al femminile qualunque sia il nome
+microcopy|nelle pagine degli abbonamenti di sdg si dice ancora «il tuo negozio» invece di «la tua attività»
+microcopy|la campanella scrive «1 ore fa»
+performance|il testo ricco della vetrina non c'è nell'html che leggono google e chi non ha javascript
+qa-flussi|rimettere «in vendita» un prodotto esaurito sulla sola categoria «alimentari»: il modulo dice «sottocategoria (opzionale)», poi il server rifiuta
+qa-flussi|lo stesso negozio scritto con «interno 3» o «1° piano» dopo il civico viene rifiutato come se fosse un altro negozio con lo stesso nome
+qa-flussi|la prova che i dati demo si caricano ancora esiste, ma la ci non la lancia: si erano già rotti una volta senza allarme
+qa-flussi|la prova del contratto fra mycity e il flusso n8n degli inviti si salta sempre in ci, senza che nessuno lo dichiari
+qa-flussi|due prove diventano rosse quando il computer è carico, perché sforano il tempo massimo, e da sole passano
+qa-flussi|tre file di prove passano solo se i casi girano nell'ordine in cui sono scritti
+qa-flussi|la prova del doppio clic sulle storie diventa rossa quando la macchina è carica, perché aspetta trenta millesimi di secondo invece di aspettare la pagina
+stati-ui|se il campo «disponibilità» resta vuoto, il prodotto si pubblica con 0 pezzi e in vetrina è «esaurito», senza nessun avviso
+stati-ui|dopo «rimetti visibile» la segnalazione resta «accolta», e il bottone parte senza conferma pur avvisando l'autore
+stati-ui|la pagina del resoconto per un negozio entrato gratis si apre col titolo «adesso tocca a sdg», poi cambia in «iscrizione su mycity»
+stati-ui|la frase rossa «per salvare aggiungi gli allergeni» resta a video anche dopo averli scritti, o dopo aver scelto «esaurito», che invece si salva
+stati-ui|nella pagina attività la ricerca guarda solo gli ultimi 300 eventi e, se non trova, dice «nessun evento»
+stati-ui|in una chat con più di 500 messaggi, riaprendola si vedono i primi 500 e i più recenti non compaiono
+stati-ui|la pagina dell'agente continua a chiedere lo stato dell'analisi ogni 3 secondi anche dopo che si è usciti dalla pagina
+stati-ui|«vicino a te» prende 200 negozi qualsiasi prima di ordinarli per distanza, e ignora gli errori di recensioni e schede
+stati-ui|il cruscotto del negozio legge gli ordini di trenta giorni senza tetto: oltre mille ordini i totali si fermano in silenzio
+stati-ui|nel caricamento da file, se l'elenco categorie non si legge, ogni riga risulta «categoria inesistente»; e a sessione scaduta la pagina resta in caricamento
+stati-ui|il nuovo prodotto si scrive dal browser dritto nel database: i controlli del server (bozza se mancano foto o descrizione) non si applicano
+stati-ui|«negozio del mese»: se la lettura del proprio voto cade, la pagina mostra come se non avessi votato
+stati-ui|storie: se il salvataggio della storia fallisce, la foto già caricata resta nel magazzino senza storia
+stati-ui|la pagina aiuto del fattorino promette il whatsapp rider dalle 7 alle 23 tutti i giorni, un presidio che nessuna fonte registra
+stati-ui|nella chat dell'assistente prodotti un doppio tocco veloce può mandare due volte lo stesso messaggio, o applicare o creare due volte la stessa modifica
+stati-ui|le chiamate della chat prodotti non hanno tempo massimo e si rompono se il server risponde con una pagina d'errore invece di dati
+stati-ui|cercando il prodotto dal codice a barre, se la rete cade il negoziante non vede nessun avviso
+stati-ui|se il negoziante continua a scrivere mentre il sito si salva, quello che ha aggiunto sparisce senza avviso
+frontend-ux|il titolo della pagina dice «profilo negozio» mentre la voce del menu in verifica dice «dati del negozio»
+qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito
+architettura|il nome del locale si toglie anche dentro altre parole prima del controllo dei nomi di persona
+architettura|il campo «canali e tono» scritto dall'ad non è confrontato col listino
+frontend-ux|il riquadro della dashboard promette la vetrina a chi ha scelto solo i servizi
+qa-flussi|l'allarme sul fattorino che non ritira conta da quando l'ordine è pronto, non da quando lui l'ha preso
+api-backend|un messaggio segnalato non si può accogliere né togliere dal pannello
+microcopy|la campanella della posta spenta dice ancora «avvisa tu il negozio», ma ora l'email arriva fino a 3 giorni dopo
+qa-flussi|la prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma in (...)
+api-backend|sotto una radice con l'obbligo diversa da alimentari il modulo non vede l'obbligo: niente allergeni/ingredienti, la 363 rifiuta
+api-backend|la pagella del negozio conta le recensioni nascoste: legge col client di servizio senza filtro
+api-backend|il riassunto delle recensioni prende le ultime n righe prima di togliere le nascoste: ne usa meno del previsto
+frontend-ux|chi ha la recensione nascosta rivede il modulo per recensire e poi riceve «hai già recensito»
+frontend-ux|se le note sui clienti non si leggono, il file per excel esce senza note e non lo dice
+architettura|npm audit trova tre avvisi nuovi nelle librerie del sito (cross-spawn critico, dompurify alto, ws alto) che si chiudono senza aggiornamenti che rompono
+qa-flussi|la prova del rilascio che non ha provato niente pretende «da solo» senza guardare vercel.json, e diventa rossa il giorno che si spegne il rilascio automatico
+qa-flussi|i tipi di react nelle prove sono ancora alla 18 mentre il sito gira col 19
+microcopy|gli avvisi e la ricevuta di una domanda segnalata dicono «segnalato domanda» e «cosa hai segnalato: domanda», senza articolo
+architettura|il portale dell'abbonamento dice ancora che il suo interruttore sospende anche le sponsorizzate
+frontend-ux|senza la 999zm il link di un'iscrizione senza venditore (modulo 12) offre ancora il «no» a mycity, che il server rifiuta con 409
+ai-endpoints|il su misura delle schede già salvate arriva all'ordine di sdg senza ripassare dal filtro delle promesse
+ai-endpoints|il motivo dello scarto, nel premium, nomina storie e visite che il premium dà
+ai-endpoints|il filtro delle promesse non capisce le frasi coordinate né «n volte a settimana»
+architettura|il readme dice di applicare le migrazioni dal sql editor di supabase e che sono idempotenti
+architettura|il nome del locale si toglie anche dentro altre parole nella bozza del sito dell'ad
+architettura|il nome del locale si toglie anche dentro altre parole nel piano dell'ad
+architettura|una sola frase scartata fa cadere l'analisi, la bozza del sito o il piano interi
+architettura|le librerie di produzione hanno una falla critica e due alte che si chiudono senza salti maggiori
+qa-flussi|una prova sql sul salvataggio dei prodotti è rossa su un database appena ricostruito
+microcopy|col ritiro in negozio il riepilogo mostra ancora «consegna mycity · gratis»
+flussi-conversione|sulla pagina di un abbonamento sdg «contatta il venditore» scrive a un utente che non entra mai
+microcopy|sulla pagina di un abbonamento sdg si promettono recensioni che nessuno potrà mai lasciare
+architettura|commenti superati che descrivono la vetrina come «abbonamento o segno»
+flussi-conversione|il filtro per categoria della vetrina del negozio non legge ?categoria
+stati-ui|se a essere scartata è la home del sito del negozio, la prima pagina personalizzata diventa la home
+architettura|la vetrina scrive un avviso nel log a ogni disegno quando un pezzo del sito è scartato
+stati-ui|il blocco scartato dalla lettura tollerante non viene detto al negoziante e il primo «salva sito» lo cancella
+architettura|il commento del guscio del negozio dice che lo scheletro del negozio è tolto, ma c'è
+frontend-ux|con «chiuso fino al…» la scheda orari elenca un giorno alla volta
+frontend-ux|anche la pagina di un servizio manda all'aiuto chiuso il negozio in verifica
+frontend-ux|una proposta della chat con la sola categoria radice toglie la sottocategoria a un alimento, mentre la scheda tiene acceso «applica»
+api-backend|le rotte dell assistente controllano le schede senza l obbligo della radice
+layout-responsive|il cerchio «tu» del venditore tiene il posto per la cuffietta dell assistenza, che non c è più
+microcopy|la pagina del sito consegnato del caffè promette un dominio col nome del bar «da scegliere insieme», ma nessun codice compra o collega un dominio
+api-backend|il freno delle iscrizioni dentro app/sign-up/azioni.ts non lo chiama più nessuno
+qa-flussi|l'avviso del giro dei carrelli scaduti si intitola «carrello scaduto con ordini gia creati» anche quando nessun ordine è nato
+qa-flussi|la fascia persa con l'ordine già nato non avvisa gli amministratori, il carrello scaduto sì
+flussi-conversione|una vetrina con un blocco non valido si riapre senza quel blocco, e il primo «salva» lo cancella senza dirlo
+frontend-ux|«finito per oggi» e «chiuso fino al» usano il giorno in cui la pagina è stata disegnata
+deploy-sre|il commento di sendemail dice di sorvegliare una frase che sul sito vero non esce più
+architettura|i voti detti senza stelle né conteggio passano ancora il controllo comune delle frasi
+architettura|un obiettivo del piano come «raccogliere 30 recensioni entro marzo» viene scartato dal controllo comune delle frasi
+microcopy|dopo il sì il sito di esempio del caffè promette ancora un'anteprima da approvare
+api-backend|lo staff accoglie un messaggio segnalato senza poterne leggere il testo nel pannello
+deploy-sre|un commento dice che il giro degli allarmi corre ogni 15 minuti, ma corre ogni 5
+frontend-ux|chi ha già una recensione visibile rivede il modulo a ogni apertura e sa di aver già recensito solo dopo l'invio
+qa-flussi|gli allarmi del fattorino fermo in consegna e della merce pronta senza fattorino tengono i posti ai casi più vecchi
+architettura|il piano dell'ad toglie in silenzio frasi lecite come «rispondiamo ai commenti su instagram ogni giorno» da «canali e tono»
+frontend-ux|un amministratore con la propria recensione nascosta legge ancora «resta pubblicata la recensione di prima»
+tipografia|la sostituzione automatica delle misure del testo ha cambiato tre commenti, che ora dicono una cosa senza senso o il contrario
+tipografia|la prova della scala del testo non vede le misure con la virgola, e sei restano a mano nei file appena ripuliti
+deploy-sre|il controllo della deriva (e la sentinella notturna deriva-migrazioni-produzione.yml:122) dice di applicare le migrazioni mancanti dal sql editor, dalla cli o con…
+api-backend|con un esito skipped senza incoda (niente tentato: email non transazionale o fuori dal sito vero) segnalacodaselapostaespenta scrive lo stesso incoda:true, e la…
+api-backend|giaincoda non filtra su sent_at: per un avviso già spedito dalla coda risponde «già in coda» e l'avviso agli amministratori dice «è in coda» per un messaggio già partito.
+ai-endpoints|la catena della bozza del sito del 24/11 controlla i testi solo con senzaprezzo: nessun filtro sui voti, né quello vecchio né quello nuovo di frasemostrabile.
+qa-flussi|il mutante «if (error)» al posto di colonnanontrovata lascia la prova verde.
+ai-endpoints|la sola «alimentari» proposta su un prodotto che sta già in «panificio» non scrive niente, e la chat risponde «nessuna modifica valida» invece di dire che il prodotto resta dov'è
+frontend-ux|la pagina del lotto non mostra il motivo degli esiti «applicato»: la categoria proposta e non spostata, o «categoria non cambiata, mancano…», non si vedono
+frontend-ux|senza la chiave dell'ia, il fumetto delle foto dice «riprova con scatti più nitidi» e quello della chat «ops, qualcosa è andato storto»: il negoziante rifà le foto per niente
+api-backend|il freno di «scrivi all'ad» conta anche gli invii rifiutati (aperto)
+frontend-ux|le pagine «richieste dei negozi» e «scrivi all'ad» non hanno una prova automatica della pagina (aperto)
+api-backend|nessuna prova a due sessioni sul lucchetto dell'«approva»: togliere il for update lascia tutto verde (aperto)
+api-backend|il taglio dei consigli d'uso arriva fino al punto e salta gli ingredienti scritti dopo nella stessa frase senza una parola di ricetta («perfetta con lo yogurt, con avena, nocciole») (migliorato in f2d818e: visti 7 ingredienti su 16, prima 2; aperto)
+api-backend|un consiglio d'uso con dentro «ripieni», «fatti», «contiene» o «ingredienti» fa scattare un allergene falso: ricotta «ideale per ripieni di tortelli» → glutine (aperto)
+frontend-ux|le foto doppie si fermano solo nella stessa sessione del modulo: chi riapre la bozza più tardi può ricaricare la stessa foto (aperto)
+api-backend|nelle richieste dei negozi un nome che sembra cibo ferma un lavoro normale: spostare il libro «la pasta fresca della nonna» in libri, mettere in vendita «uovo di dinosauro» (aperto)
+api-backend|il controllo «sembra un alimento» perde ancora parte del cibo: «x alla y» (11 su 12), «barrette proteiche cioccolato», «pastiera»; 20 alimenti su 80 non riconosciuti (aperto)
+microcopy|avviso al negozio: un vietato scritto nel nome e nella descrizione compare due volte; con un vietato l'avviso apre con «per metterla in vetrina manca…»; per un falso allarme del cibo non dice di cambiare categoria (aperto)
+architettura|la card di «da approvare» legge al massimo 5.000 prodotti per tutti i negozi in coda insieme, l'«approva» 5.000 per negozio, senza ordine: possono confrontare liste diverse (aperto)
+frontend-ux|un doppione fra due schede in attesa insieme non si vede nella card di nicola; lo vede solo il secondo «approva» (aperto)
+api-backend|«grappa di gutturnio» descritta come «distillato delle vinacce del gutturnio» fa scattare la domanda sui solfiti (aperto)
+qa-flussi|la prova del carrello «il conto solo sulle righe ordinabili» è instabile quando la macchina è carica: aspetta 12 giri del ciclo degli eventi (aperto)

@@ -1,0 +1,57 @@
+microcopy|il tasto per contattare il negozio dalla scheda di un prodotto apre la chat del sito, non whatsapp o il telefono
+pagamenti-stripe|l'eco di stripe di un rimborso pieno cancella il segno «bonifico stornato», e se poi la banca respinge il rimborso il negozio non viene più pagato
+pagamenti-stripe|il negozio che scrive «1.234,50» nel rimborso immediato di un reso rimborsa 1,23 euro, non 1.234,50
+privacy-legale|chi ha scritto una recensione nascosta dallo staff legge solo «non si vede più»: niente motivo e niente modo di contestare
+qa-flussi|se il negoziante chiede alla chat di spostare il pane in una sottocategoria scritta in modo appena diverso, il prodotto finisce sulla sola radice «alimentari», esce da «panificio» e torna rimborsabile per ripensamento, mentre la scheda prometteva «alimentari / pane»
+qa-flussi|chi sceglie il ritiro in negozio e lascia vuota la via non riesce a ordinare: la cassa lo lascia premere, il server risponde «dati ordine non validi»
+qa-flussi|il divieto che impedisce a un negozio di regalarsi dal browser l'abbonamento in contanti lo controlla solo uno script che la ci non lancia mai
+qa-flussi|la prova che dice che un negozio non legge i venduti di un altro non può mai diventare rossa: il negozio rivale non ha nessuna vendita
+qa-flussi|si può nascondere il riquadro d'acquisto sul computer e tutte le 54 prove della scheda prodotto restano verdi
+qa-flussi|una contestazione in banca su un carrello di due negozi può fermare solo il primo ordine, e nessuna prova se ne accorge
+qa-flussi|il pannello dei bonifici del lunedì può mostrare una cifra sbagliata sui ritiri pagati col credito, e le sedici prove del pannello restano verdi
+ai-endpoints|il filtro che toglie dalla scheda le promesse oltre l'abbonamento è spento sul premium e non capisce «a settimana»
+api-backend|se nicola archivia un negozio che ha ordini pagati ancora aperti, il sito risponde «fatto» e nessuno prepara più quegli ordini: il negozio non può più entrare per accettarli o prepararli
+api-backend|un ordine pagato con la carta, annullato e mai rimborsato, non fa suonare nessun allarme: il sorvegliante risponde «nessuna anomalia» mentre il cliente ha pagato per niente
+api-backend|una pagina o una rotta che va in errore non entra nel conto degli errori: con sentry spento l'allarme degli errori del sito non suona, e la pagina di salute dice che li conta
+architettura|il titolare conferma dal link un prezzo, ma l'ordine a sdg e la pagina dell'agente gli fanno ritirare quello vecchio
+flussi-conversione|il negozio che si iscrive da solo dal sito ed è approvato resta nascosto ai clienti finché non paga un abbonamento, contro la regola che mycity è gratis, e il cruscotto lo chiama «negozio attivo»
+flussi-conversione|nella pagina dove il negozio sceglie l'abbonamento da 100, 200 o 300 euro non c'è scritto che resta il 10% sul venduto, anzi sembra tutto compreso
+flussi-conversione|l'ospite che sceglie il ritiro in negozio e passa dall'accesso torna in cassa col ritiro tolto e 3 euro di consegna in più
+flussi-conversione|il pulsante «categoria» del banner porta i clienti del negozio fra i prodotti di tutti gli altri negozi
+frontend-ux|sulla scheda prodotto compare il bollino dop, doc o igp appena la sigla è scritta da qualche parte nel testo: anche se parla del vino da abbinare, o se dice «non dop»
+layout-responsive|sul telefono, quando apri la chat con un negozio, il campo per scrivere e il tasto invia restano sotto il bordo dello schermo
+microcopy|su sette pagine, termini compresi, diciamo ai negozi «nessun canone finché non incassi», come se un canone arrivasse dopo il primo incasso, ma dal 2 dicembre stare su mycity è gratis
+microcopy|chi sceglie il ritiro in negozio legge sul pulsante finale «paga alla consegna» e «paghi al fattorino quando arriva»
+microcopy|il profilo dice al negozio in modalità demo che i suoi prodotti sono visibili, mentre la dashboard gli dice di no
+microcopy|prima del sì il sito promette «niente va online senza il tuo sì», ma il sito va online da solo appena è pronto
+microcopy|il preventivo degli abbonamenti non dice mai che il 10% sul venduto resta: lo dice solo per chi sceglie «solo mycity»
+microcopy|la bozza del sito mostra un indirizzo «.it» col nome del negozio e promette di comprarlo, ma il sito consegnato sta su un indirizzo di mycity o di vercel
+pagamenti-stripe|accendendo le sponsorizzate si accende anche l'abbonamento della vetrina da 50 euro al mese, che il negozio paga in più sopra al base già pagato in contanti
+pagamenti-stripe|in un carrello di due negozi, se uno è già stato rimborsato e il cliente contesta in banca il resto, all'altro negozio si riprende meno della metà del dovuto, e se la contestazione si perde nessuno lo sa
+pagamenti-stripe|se dopo un rimborso parziale non si riesce a scrivere la quota del negozio, il negozio viene pagato per intero e nessuno lo sa; sui contanti l'avviso a nicola dice pure che la quota è già tolta
+pagamenti-stripe|storno parziale di un bonifico al negozio: se il sito lo prende per totale nessuna prova se ne accorge, e il resto non si riprende più
+privacy-legale|la scheda di un prodotto che nomina soltanto un ingrediente dop o un vino doc prende il bollino «dop» o «doc»: il cliente crede di comprare un prodotto a denominazione protetta, e il negozio rischia una sanzione per un marchio che non ha mai dichiarato
+privacy-legale|la pulizia notturna cancella le foto della consegna e dei contanti dopo 90 giorni anche se c'è un reclamo ancora aperto, mentre l'informativa promette di tenerle fino alla chiusura della contestazione
+privacy-legale|chi ha scritto una domanda sotto un prodotto se la vede togliere dopo una segnalazione senza ricevere né il motivo né come contestare
+privacy-legale|chi esercita il recesso dal sito non riceve nessuna conferma: l'email parte solo al negozio
+qa-flussi|un ritiro pagato in contanti al banco e poi rimborsato lascia i soldi al negozio: nicola paga il cliente e nessuno riprende al negozio né la merce né la commissione
+qa-flussi|se il pagamento con carta arriva negli ultimi secondi della riserva, il giro dei carrelli scaduti rimette il pezzo in vendita mentre l'ordine pagato sta nascendo, e l'ultimo pezzo si vende due volte
+qa-flussi|al telefono la barra d'acquisto in fondo scrive «esaurito» su un prodotto con le taglie tutte disponibili, finché il cliente non sceglie la taglia
+qa-flussi|se il cliente ha chiesto di cancellare l'account e ha ancora un ordine da consegnare, la cancellazione toglie indirizzo e telefono anche da quell'ordine, e il fattorino non sa più dove andare
+qa-flussi|il negozio non vede quale taglia o formato ha scelto il cliente: nella scheda ordine due magliette s e l sembrano la stessa cosa, e prepara quella sbagliata
+qa-flussi|chi ritira in negozio e paga in contanti al banco legge sulla pagina dell'ordine «paghi al fattorino alla consegna», anche quando l'ordine è pronto in negozio
+rls-database|rilanciare le semine 005 e 007, che si dicono rieseguibili, stacca dal negozio mycity i suoi prodotti e i suoi ordini e cancella le quadrature dei contanti del fattorino
+rls-database|la migrazione 320 si blocca su un database con anche un solo negozio o fattorino respinto, e con lei restano fuori tutte le migrazioni che vengono dopo
+stati-ui|un banner senza foto si salva e si vede nell'anteprima, ma sulla vetrina vera non compare niente
+stati-ui|nel giorno in cui il negozio ha scritto «chiuso», la copertina della vetrina e le schede dei negozi dicono comunque «aperto ora»
+qa-flussi|chi chiede di cancellare l'account resta col profilo svuotato e l'account ancora vivo
+dati-analytics|il recupero carrelli non è misurabile: la colonna «recuperato» non la scrive nessuno e la riga sparisce all'acquisto
+architettura|il calendario della visita di sdg proponeva i giorni di festa
+architettura|un voto detto senza la parola «google» passa il controllo comune delle frasi
+microcopy|la pagina dei tre abbonamenti di sdg mostra le condizioni senza dire che sul venduto resta il 10%
+layout-responsive|quando arriva o parte un messaggio la pagina della chat salta giù e la chat sparisce sopra il bordo
+pagamenti-stripe|vinta una contestazione parziale, la fetta tolta al fattorino non torna mai
+pagamenti-stripe|contestazione persa per intero: l'ordine pagato tutto col credito viene segnato perso e rimborsato o annullato anche se la banca non l'ha toccato
+frontend-ux|all'apertura della chat il filo resta in cima: l'ultimo messaggio si vede 0 px su 60 in tutte e 7 le viste misurate, perché i messaggi arrivano mentre la pagina…
+pagamenti-stripe|in una contestazione carta parziale vinta il fattorino non riprende la sua fetta: alla vittoria si rimettono in coda solo i compensi in stato reversed…
+pagamenti-stripe|chi cancella l'account mentre sta pagando con la carta viene addebitato, ma l'ordine non nasce
