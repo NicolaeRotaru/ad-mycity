@@ -179,3 +179,5 @@
 2026-12-11 12:24 · R03 · fermo al tetto dei 6 agenti · deciso C: 001 tolta con due revert (non_fatto), 004 parziale, 009 parziale con serve_file_altrui · niente tetto alzato, niente correzione a mano
 2026-12-11 12:24 · R10 · 21,79 $ · le modifiche di 002 004 009 (senza commit) salvate in serve-file-altrui/R10.md · chiesta la prova nuova intera di 002
 2026-12-11 12:24 · K04 · R06 a metà: 14 prove rimesse a 0, quattro revisori qa sulle 15 voci
+2026-12-11 12:23 · K02 secondo · ricollaudo di R02 (6fbd26a, valida-collaudo ✅): 001 rompe_altro al secondo collaudo, 003 parziale, 007 parziale (file altrui) · tre difetti nuovi minori · all'unione: revert dei commit di R02-001 · R08 in corso
+2026-12-11 12:24 · R10 · mandata la prova nuova di 002 (168 righe, md5 uguale) · salvata in serve-file-altrui/

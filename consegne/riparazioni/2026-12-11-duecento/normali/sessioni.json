@@ -22,7 +22,8 @@
    "testa": "7778fe1e3298be18a2e6d9066f895be47ee42034",
    "finita": true,
    "costo_usd": 15.25,
-   "giro_correzione": "chiuso 12:05, ricollaudo a K02 secondo"
+   "giro_correzione": "chiuso 12:05, ricollaudo a K02 secondo",
+   "all_unione": "togliere col revert i commit di R02-001 (rompe_altro al secondo collaudo); 003 e 007 parziali restano aperte con la nota"
   },
   "R03": {
    "id": "session_015BmpnYNotgF7HoEPvm4hcY",
@@ -172,7 +173,8 @@
    "titolo": "K02 secondo",
    "nota": "ricollaudo dei giri di correzione, riparte da collaudi/K02.json",
    "verdetto_R05": "964218566cd2858adfa4f1de67fe0981ce4cf042",
-   "costo_usd": 4.47
+   "costo_usd": 4.47,
+   "verdetto_R02": "6fbd26ac52e656887a0ae4691ed8715e0c33d71c"
   },
   "K04": {
    "id": "session_015BmpnXUqFXD3peSBQarFZY",
