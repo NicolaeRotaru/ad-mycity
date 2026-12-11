@@ -1,5 +1,5 @@
 {
- "regista": "session_015BmpnVPMoCxFPnatx3SnvW",
+ "regista": "session_015BmpnYkvAuneTYzHtE8feD",
  "sha_regista": "35efb780351f850002b0f20ef32017cbad3fc15e",
  "sessioni": {
   "R01": {
@@ -143,7 +143,9 @@
    "titolo": "N12",
    "partenza": "2026-12-11 17:05",
    "base": "6fee797022bca92fb77e5642afdc0ebcdf23d6f4",
-   "piano_approvato": "2026-12-11 17:12"
+   "piano_approvato": "2026-12-11 17:12",
+   "costo_usd": 26.35,
+   "nota": "18:40 al lavoro, 303 mila token; chiude il referto entro 30 $ (regia ottavo)"
   },
   "R13": {
    "id": "session_015BmpnVTNeUcFuZR8RgqEfE",
@@ -152,7 +154,9 @@
    "titolo": "N13",
    "partenza": "2026-12-11 17:05",
    "base": "6fee797022bca92fb77e5642afdc0ebcdf23d6f4",
-   "piano_approvato": "2026-12-11 17:20"
+   "piano_approvato": "2026-12-11 17:20",
+   "costo_usd": 26.32,
+   "nota": "18:40 correzione di R13-004 in b295fb7, verify in corso; referto entro 30 $ (regia ottavo)"
   }
  },
  "collaudatori": {
@@ -297,5 +301,10 @@
  "regista_quarto": "session_015BmpnX2PnTTKufPCsLYxRo",
  "regista_quarto_costo_usd": 14.31,
  "regista_quinto": "session_015BmpnWaYmKPJbPndb8rtRq",
- "sha_regista_onda_2": "3d4907d0914fbefc7211900f78a0d40e737d7a71"
+ "sha_regista_onda_2": "3d4907d0914fbefc7211900f78a0d40e737d7a71",
+ "regista_quinto_costo_usd": 11.0,
+ "regista_sesto": "session_015BmpnXCWEgaTY7N9YPGNwN",
+ "regista_sesto_costo_usd": 5.91,
+ "regista_settimo": "session_015BmpnVPMoCxFPnatx3SnvW",
+ "regista_settimo_costo_usd": 5.06
 }
