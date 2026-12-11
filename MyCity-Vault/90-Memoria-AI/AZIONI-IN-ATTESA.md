@@ -31,13 +31,13 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #340 — Chiedi a Pane Quotidiano il sì alla sua descrizione nuova e mettila online · ⏳ accodata 2026-12-11 12:19 · @seo
+### 🔴 #347 — Chiedi a Pane Quotidiano il sì alla sua descrizione nuova e mettila online · ⏳ accodata 2026-12-11 12:19 · @seo
 
 Oggi la vetrina di Pane Quotidiano dice che vende pane e miele. I suoi 5 prodotti su 5 sono kefir, hummus, pesto e pudding biologici (database, 11/12 alle 12:13). Quel testo è anche la descrizione che Google mostra e l'anteprima del link su WhatsApp. Il testo nuovo ha 152 caratteri su 160, esce intero e dice solo fatti controllati:
 
 > Pane Quotidiano è la bottega di alimenti biologici di Via Calzolai 25, nel centro di Piacenza. Su MyCity ordini i suoi prodotti bio con consegna a casa.
 
-È la vetrina del negozio: prima serve il suo sì al testo. Conviene chiederlo nello stesso messaggio delle correzioni delle schede (card #337), così il fornaio riceve un messaggio solo. Poi il negozio incolla il testo nel suo Profilo. Se preferisce che lo faccia MyCity, scrive da «Scrivi all'AD» e tu premi «Approva» in Admin. «ok 340» vale per il messaggio al negozio; il resto lo fa lui.
+È la vetrina del negozio: prima serve il suo sì al testo. Conviene chiederlo nello stesso messaggio delle correzioni delle schede (card #337), così il fornaio riceve un messaggio solo. Poi il negozio incolla il testo nel suo Profilo. Se preferisce che lo faccia MyCity, scrive da «Scrivi all'AD» e tu premi «Approva» in Admin. «ok 347» vale per il messaggio al negozio; il resto lo fa lui.
 
 Cosa cambia: chi apre la vetrina di Pane Quotidiano, da Google o da un link su WhatsApp, legge nome, Via Calzolai 25, centro di Piacenza e consegna a casa, invece di pane e miele che online non ci sono.
 Se va bene: si apre la vetrina e si controlla il testo parola per parola; fra 2-4 settimane Search Console dice quante volte esce e quanti la cliccano.
