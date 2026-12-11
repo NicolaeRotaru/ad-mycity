@@ -23,9 +23,9 @@ Unire questa richiesta **prima** di quella della macchina (la macchina comincer�
 ## Come si vede che funziona
 
 Ho rimesso apposta la regola vecchia, quella che si fermava a 999zz, e cinque prove sono diventate rosse:
-- due nella prova d'integrità (`migrations-integrity.test.ts`). La prima controlla che 999zza, 999zzz e 999zzza passino e stiano in fila come li mette `sort`. La seconda guarda il controllo notturno: deve vedere ogni nome accettato dalla regola;
-- una nel controllo notturno (`check-migration-drift.mjs`): su una cartella finta con 999zza non applicata, deve dire «manca» invece di «tutto applicato»;
-- una nella guardia delle migrazioni che tolgono colonne o tabelle: deve guardare anche 999zt e 999zza;
+- due nella prova d'integrità (`migrations-integrity.test.ts`). La prima controlla che 999zza, 999zzz e 999zzza passino e stiano in fila come li mette `sort`. La seconda guarda il controllo notturno: deve vedere ogni nome accettato dalla regola.
+- una nel controllo notturno (`check-migration-drift.mjs`): su una cartella finta con 999zza non applicata, deve dire «manca» invece di «tutto applicato».
+- una nella guardia delle migrazioni che tolgono colonne o tabelle: deve guardare anche 999zt e 999zza.
 - una nel conto di «Migrazioni a mano»: con ultima 999zza deve andare avanti.
 
 ## Cosa non ho verificato
