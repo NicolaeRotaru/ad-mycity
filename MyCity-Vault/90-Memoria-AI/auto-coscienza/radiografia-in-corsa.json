@@ -1,24 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 21:32",
+  "aggiornato": "2026-12-11 22:27",
   "scansioni": [
-    {
-      "quando": "2026-11-15 04:31",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "AR-962: riguardati rete (fetch finto su indirizzi .invalid, rifiuta il resto), segreti (il figlio del sensore della cassa gira con il solo PATH), scritture (nessuna) e codice d'uscita. Trovato e curato nello stesso lavoro: un errore imprevisto usciva 1 invece di 2 (cieco); ora esce 2, con prova e mutazione.",
-      "file": {
-        "cervello/glossario-kpi-check.mjs": "1876e678acd2",
-        "cervello/glossario-kpi.mjs": "e822923af6ae",
-        "cervello/censimento-guardiani.mjs": "20a36f384737",
-        "cervello/documenti-di-governo.mjs": "8ce386f34c38"
-      }
-    },
     {
       "quando": "2026-11-15 04:31",
       "casa": "macchina",
@@ -7745,6 +7728,28 @@
         "cervello/coerenza-fatti.mjs": "8fb7cdd47f40",
         "cervello/colleghi-testo-capo.mjs": "5a13d7ff6b11",
         "cervello/colleghi.mjs": "f2f392e71172",
+        "cervello/dentro-un-capo.mjs": "b41f7317148b",
+        "cervello/intento-turno.mjs": "c04aebcdd8a3",
+        "cervello/memoria-guardia.mjs": "a7ac823f9dee",
+        "cervello/senior-sola-lettura.mjs": "cad2935dee4a",
+        "cervello/test-cervello.mjs": "0e9f0a165ba0"
+      }
+    },
+    {
+      "quando": "2026-12-11 22:27",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/cancello-stop.mjs": "bce6f0553ddd",
+        "cervello/coerenza-fatti.mjs": "8fb7cdd47f40",
+        "cervello/colleghi-testo-capo.mjs": "5a13d7ff6b11",
+        "cervello/colleghi.mjs": "8b07be2d9ea0",
         "cervello/dentro-un-capo.mjs": "b41f7317148b",
         "cervello/intento-turno.mjs": "c04aebcdd8a3",
         "cervello/memoria-guardia.mjs": "a7ac823f9dee",
