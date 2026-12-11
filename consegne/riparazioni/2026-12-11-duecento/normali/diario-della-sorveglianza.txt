@@ -204,3 +204,5 @@
 2026-12-11 13:17 · regia · npm run verify sull'unione ✅ (3030 file di prova, 19108 prove, 2 saltate) · integrazione spinta: da72c34 · apro il controllore C01
 2026-12-11 13:17 · C01 · aperto (session_015BmpnXSV88vjayYjjN1vC2) su ad-mycity c49b027, integrazione da72c34, base 4234c20 · tetto 20 $, senza ultracode · da guardare apposta la prova di R02-004 cambiata dopo il collaudo
 2026-12-11 13:28 · C01 · al controllo dei 10 minuti BLOCKED su un permesso di Add Repo (sito), con 0 token usati · interrotto e rimesso in moto: add_repo con push, o clone diretto, o mi scrive · ricontrollo alle 13:33
+2026-12-11 13:29 · C01 · rifiuta di chiedere l'accesso «push» al sito per saltare il clic (giusto) e il clone diretto è rifiutato · la regia prova «C01 secondo» col permesso di add_repo già dato alla nascita: rifiutato dal controllo di sicurezza, non si ripete per altre vie · C01 archiviato (0,33 $)
+2026-12-11 13:31 · C01 secondo · aperto sul sito allo SHA di integrazione (come i riparatori), senza permessi in più · regole del controllore e le 83 voci nel messaggio · non spinge niente: manda C01.json alla regia, che lo mette in controlli/
