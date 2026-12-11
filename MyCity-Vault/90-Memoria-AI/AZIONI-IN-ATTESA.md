@@ -31,6 +31,133 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🟡 #347 — Controlla su Vercel che il sito viva a un indirizzo solo, poi fai mettere nel sito i ritocchi per i motori di ricerca · ⏳ accodata 2026-12-11 12:20 · @seo con @frontend-dev
+
+**In parole semplici.** Otto senior hanno riletto il sito come lo legge un motore di ricerca: Google, Bing e gli assistenti con l'AI. Il sito è già in buono stato: niente stelle finte, prezzi giusti, link veri. Restano ritocchi piccoli. Cinque pagine-raccolta (Novità, Promozioni, Tutte le categorie, I più recensiti, Piccoli prezzi) non dichiarano un indirizzo ufficiale; due hanno lo stesso titolo della home. Preferiti, liste e carrello condiviso sono aperti ai motori. E il codice, se manca una variabile su Vercel, ripiega sul dominio senza «www», mentre il dominio vero è con il «www».
+
+**Cosa cambia per te.** I motori smettono di vedere copie della home e pagine private. Esempio: oggi «Piccoli prezzi» si presenta sui motori col titolo della home; dopo, col suo titolo. Il sito vero non cambia finché non unisci.
+
+**Cosa devi fare tu.** Due passi. ① Su Vercel, 2 minuti: nelle variabili di Produzione `NEXT_PUBLIC_APP_URL` deve valere `https://www.mycity-marketplace.com`; nei domini, quello senza «www» deve rimandare al «www». Solo tu puoi entrare. ② Scrivi «vai» nella chat dell'Ufficio sulla SEO: una sessione con i pacchetti installati mette i ritocchi in un ramo del sito, fa girare le prove e apre la richiesta di unione. La unisci tu, entro venerdì 18/12, insieme alla 342.
+
+**Cosa non ho verificato.** Nessuna prova è girata: qui i pacchetti del sito non sono installati. Il sito vivo non si apre da questa sessione. Il valore della variabile su Vercel non lo vedo. Il «falso 404» (pagina inesistente che risponde 200) l'ho letto nel codice, non misurato: lo dirà Search Console.
+
+Cosa cambia: cinque pagine del sito smettono di sembrare copie della home ai motori, e le pagine private escono dai risultati.
+Se va bene: dopo l'unione, in 2-4 settimane Search Console e Bing Webmaster mostrano meno pagine doppie e meno «falsi 404».
+
+Dettagli: base mycity main 4234c20. ① `lib/env.ts:124` usa `DOMINIO_MYCITY` = `mycity-marketplace.com` senza www (`lib/contatti-pubblici.ts:59`); il dominio vero è col www (`lib/dominio-unico.ts:5`); nessun rimando www in `next.config.js`/`vercel.json` (consegne/devops-sre/2026-12-11-indirizzo-unico-e-intestazioni.md, con le card rosse su `next.config.js`, non accodate). ② Patch `consegne/frontend/2026-12-11-pagine-inesistenti-e-doppioni.patch` (6 file, +90 −3, `git apply --check` OK alle 12:17; prova vitest non eseguita): usare i testi di `consegne/copy/2026-12-11-titoli-e-descrizioni-pagine-fisse.md` al posto di quelli della patch. Poi, nello stesso ramo: noindex su /favorites, /lists, /shared-cart e su /search con parametri (frontend §2-4); le tre etichette di `consegne/seo/2026-12-11-dati-strutturati-e-canonical.md` (briciole delle categorie nel layout del server, stelle del negozio solo se la sezione recensioni è accesa `app/store/[id]/page.tsx:117`, niente `image: []`); le patch del mattino accessibility e platform-infra con le correzioni di `consegne/qa/2026-12-11-collaudo-patch-seo.md` (manca la prova che fallisce senza la patch). Il 404 vero (togliere `app/loading.tsx`) è una scelta tua, non entra. Le 7 risposte pronte di `consegne/guide-e-aiuto/2026-12-11-domande-che-la-gente-fa-ai-motori.md` entrano solo dopo la card #325 (la frase del prezzo ai negozi dice ancora il 10%). Non tocca `app/sitemap.ts`, `app/robots.ts`, `lib/negozi-di-prova.ts` (sono nella 437).
+
+---
+
+### 🔴 #345 — Scegli il nome della scheda Google di MyCity e dai l'indirizzo per la verifica · ⏳ accodata 2026-12-11 11:20 · @seo
+
+**In parole semplici.** La scheda Google di MyCity è il riquadro che compare su Google e su Maps quando qualcuno cerca MyCity. Il testo è pronto da incollare: categorie, descrizione di 555 caratteri su 750, servizi, zona, primo post. Mancano due cose che puoi dare solo tu: il nome e un indirizzo per la verifica.
+
+**Cosa cambia per te.** Con la scheda aperta, MyCity può comparire su Maps a Piacenza. Poi arrivano Bing, Apple e Pagine Gialle, con gli stessi dati.
+
+**Cosa devi fare tu.** Tre scelte. Il nome: il senior seo consiglia «MyCity», perché Google vieta la città nel nome se non fa parte del marchio; il registro dei fatti e il senior degli elenchi dicono «MyCity Piacenza». L'indirizzo per la verifica: Google lo chiede, ma resta nascosto. Quando aprirla: il senior consiglia dopo la prima consegna vera, perché Google sospende le schede di consegna che non lavorano.
+
+**Cosa non ho verificato.** I nomi italiani delle categorie Google sono scritti a memoria. Non so se Apple accetta un'attività senza sede aperta al pubblico. Il telefono aziendale non c'è nel codice del sito.
+
+Cosa cambia: MyCity ha la sua scheda su Google Maps, e gli elenchi online partono tutti con gli stessi dati.
+Se va bene: si apre la scheda, poi Bing Places si importa da Google con un clic, dopo la card 340.
+
+Dettagli: testo in `consegne/seo/2026-12-11-scheda-google-mycity-e-parole.md` (parte 1); dati per gli elenchi e ordine (Bing Places, Apple Business Connect, Pagine Gialle base) in `consegne/elenchi-online/2026-12-11-scheda-dati-mycity-per-elenchi.md`. Nome nel codice: `app/layout.tsx:140` «MyCity Piacenza», `:171` siteName «MyCity». Registro: `social.profili-mycity`. Chiude t-seo-gbp (la pubblicazione aspetta Nicola).
+
+Nota dell'AD, 2026-12-11 12:05. Nicola nell'Ufficio alle 11:55: «quando dicevo google mi riferivo al motore di ricerca in generale e non alla maps». Questa card riguarda solo Maps: la propongo ferma finché non la chiedi tu di nuovo. Non serve firmarla adesso. Se vuoi toglierla dalla vista, archiviala dal Pannello: niente si cancella.
+
+---
+
+### 🟡 #344 — Correggi i link social in fondo al sito: oggi portano a profili che non sono di MyCity · ⏳ accodata 2026-12-11 11:20 · @elenchi-online
+
+**In parole semplici.** In fondo a ogni pagina del sito ci sono 6 link ai social, tutti col nome «mycitypiacenza». I profili veri di MyCity, aperti da te l'8/12, sono altri: Instagram mycity.pc, TikTok @mycity054, la pagina Facebook «mycity». Se il nome «mycitypiacenza» è libero, chiunque può prenderlo e ricevere i clic di chi arriva dal nostro sito.
+
+**Cosa cambia per te.** Chi clicca Instagram, TikTok o Facebook in fondo al sito arriva ai profili veri. X, LinkedIn e YouTube, che non abbiamo, spariscono. Anche Google legge quei link per capire quali profili sono di MyCity.
+
+**Cosa devi fare tu.** Dai l'indirizzo esatto della pagina Facebook «mycity» e dì se va bene nascondere i tre profili che non abbiamo. Poi una sessione fa la correzione in un ramo del sito, con la sua prova, e la unisci tu.
+
+**Cosa non ho verificato.** Non so di chi sono oggi i profili «mycitypiacenza». La ricerca web di questa sessione non li trova; non è Google.
+
+Cosa cambia: i link del sito portano ai profili veri di MyCity, e nessun estraneo riceve i suoi clic.
+Se va bene: lo stesso nome compare nel sito, nella scheda Google e negli elenchi.
+
+Dettagli: `components/Footer.tsx` righe 34-84 (href con «mycitypiacenza»); profili veri nel registro, `social.profili-mycity` (fonte: tre schermate di Nicola, 2026-12-08 00:23). Testo completo in `consegne/elenchi-online/2026-12-11-scheda-dati-mycity-per-elenchi.md`.
+
+
+Nota dell'AD, 2026-12-11 12:05. Resta valida anche dopo la correzione di Nicola delle 11:55 (la SEO è il motore di ricerca, non Maps): i link in fondo al sito dicono a Google e a Bing quali profili sono di MyCity. Se va bene, gli stessi tre profili entrano anche nei dati strutturati di tutto il sito (il campo sameAs, oggi presente solo nella pagina di un negozio, `app/store/[id]/page.tsx:113`, e assente in `app/layout.tsx`).
+---
+
+### 🔴 #343 — Chiedi al titolare di Pane Quotidiano il sì sui nomi nuovi dei suoi 5 prodotti e sulla sua scheda Google · ⏳ accodata 2026-12-11 11:20 · @qualita-schede
+
+**In parole semplici.** Le pagine dei 5 prodotti di Pane Quotidiano sono quelle che Google legge già oggi. Alcuni nomi non contengono la parola che la gente cerca. Esempio: il prodotto si chiama «Pudding alla vaniglia bio», ma la sua descrizione dice «Budino». I due kefir stanno in due categorie diverse. I testi nuovi sono pronti e usano solo quello che c'è già nei dati.
+
+**Cosa cambia per te.** Le pagine dei prodotti diventano più facili da trovare per chi cerca kefir, hummus, pesto o budino a Piacenza. Sono cose del negozio: senza il sì del titolare non si tocca niente.
+
+**Cosa devi fare tu.** Falle tutte nella stessa visita, insieme alla card 341 (la descrizione del negozio) e alla card 337 (allergeni e ingredienti). Chiedi al titolare il sì sui nomi e sulle descrizioni nuove. Chiedigli se il pesto è in vasetto o in carta: i dati dicono tutte e due. Chiedigli anche se vuole prendere in mano la sua scheda Google: il messaggio è pronto.
+
+**Cosa non ho verificato.** Due senior hanno proposto nomi un po' diversi per gli stessi prodotti. Consiglio la versione di qualita-schede: toglie anche due frasi sulla salute («benessere della flora intestinale», «ricca di probiotici»), che potrebbero essere vietate sulle etichette. Che lo siano è un'ipotesi: lo deve dire il senior dell'etichettatura. Le ricerche indicate per ogni prodotto sono ipotesi: i numeri veri arrivano solo da Search Console. Non so se Pane Quotidiano ha già una scheda Google rivendicata.
+
+Cosa cambia: i 5 prodotti di Pane Quotidiano su Google hanno nomi e descrizioni con le parole che la gente cerca, e le due card del titolare si chiudono in una visita.
+Se va bene: si incollano i testi; dopo 2-4 settimane Search Console dice per quali ricerche compaiono le schede.
+
+Dettagli: nomi e descrizioni in `consegne/copy/2026-12-11-schede-pane-quotidiano-per-google.md`; categorie, foto doppie e abbonamenti senza categoria in `consegne/qualita-schede/2026-12-11-schede-per-google.md`; messaggio per la scheda Google in `consegne/seo/2026-12-11-scheda-google-mycity-e-parole.md` (parte 4). Prodotti: 418b20af-…, faa5f3ac-…, 90386a8f-…, 034d599d-…, e6ba0473-… del negozio c0b240c0-2a86-4218-9d0f-5154f08ff929. Scrittura con `node cervello/marketplace.mjs` dopo il sì, backup della riga prima.
+
+Nota dell'AD, 2026-12-11 12:05. Dopo la correzione di Nicola delle 11:55 (la SEO è il motore di ricerca, non Maps), nella visita la domanda sulla scheda Google del titolare non si fa. Al posto di «Chiedigli anche se vuole prendere in mano la sua scheda Google: il messaggio è pronto.» vale: «La scheda di Pane Quotidiano su Google Maps non si chiede in questa visita: resta ferma finché Nicola decide sulla card 345.» Nomi e descrizioni dei prodotti restano utili: li leggono Google e Bing allo stesso modo. Secondo qualita-schede, nella versione consigliata i prodotti che cambiano nome sono 4 su 5, perché l'hummus resta com'è.
+
+---
+
+### 🟡 #342 — Firma le correzioni piccole del codice che aiutano Google a leggere il sito · ⏳ accodata 2026-12-11 10:28 · @seo
+
+**In parole semplici.** Le correzioni sono pronte in un file, controllate ma non ancora provate coi test. Nella mappa del sito c'è ancora il negozio finto, perché il codice lo cerca con un numero che non è il suo. La mappa dà a Google anche la ricerca interna e i negozi senza prodotti. Le regole per i motori non chiudono tre pagine private, per esempio i preferiti.
+
+**Cosa cambia per te.** Google riceve una mappa pulita: oggi i negozi dentro sarebbero Pane Quotidiano e SDG Agenzia, senza il negozio di prova. Il sito vero non cambia finché tu non unisci.
+
+**Cosa devi fare tu.** Scrivi «vai» nella chat dell'Ufficio sulla SEO. Una sessione mette le correzioni in un ramo del sito, esegue i test e apre la richiesta di unione. Poi la unisci tu, entro venerdì 18/12.
+
+**Cosa non ho verificato.** I test non sono stati eseguiti: qui l'installazione dei pacchetti si è rotta tre volte. Si eseguono nel ramo, prima dell'unione. Il percorso «Home › Negozio» letto da Google resta con indirizzi a metà: sistemarlo chiede un cambio più grande.
+
+Cosa cambia: la mappa del sito smette di mandare Google sul negozio di prova, sui negozi vuoti e sulla pagina di ricerca, e le pagine private restano chiuse.
+Se va bene: Search Console mostra una mappa senza errori, e il lavoro sui prodotti preparati dal server parte su una base pulita.
+
+Dettagli: patch `consegne/seo/2026-12-11-correzioni-seo-piccole.patch` (8 file, +154 −15, base mycity 4234c20, `git apply --check` OK alle 10:28), nota `consegne/seo/2026-12-11-correzioni-seo-piccole.md`. Test nuovo `tests/unit/a-google-solo-pagine-che-servono.test.ts`, atteso 3 rossi su 4 sul codice vecchio: da eseguire. Correzioni a-e fatte (elenco negozi di prova in `lib/negozi-di-prova.ts` con l'id ffb27af9-ad17-42a5-8215-a7ad3dfe0224, negozi senza prodotti fuori dalla mappa, `/search` fuori, robots su `/admin` `/seller` `/rider` `/favorites` `/shared-cart` `/accetta-condizioni`, schema prodotto con `itemCondition` e indirizzo del venditore). La f (Breadcrumb con indirizzi assoluti) non fatta: il componente gira nel browser e `env.appUrl()` lì non funziona. Da valutare nel ramo: `'@type': 'Store'` più preciso in `app/store/[id]/page.tsx:95` (resto della A22). La card 282 resta separata: archivia il negozio nel database.
+
+---
+
+### 🔴 #341 — Chiedi al titolare di Pane Quotidiano il sì sulla descrizione nuova del negozio · ⏳ accodata 2026-12-11 10:28 · @seo
+
+**In parole semplici.** La vetrina di Pane Quotidiano dice che vende pane e miele biologico. Nel catalogo online invece non c'è né pane né miele: ci sono cinque prodotti biologici da frigo, a partire dal kefir. Il testo nuovo racconta quello che c'è davvero. Lo avevi approvato il 6/7, ma non è mai stato scritto.
+
+**Cosa cambia per te.** Chi cerca kefir o prodotti bio in centro a Piacenza legge su Google un testo che corrisponde alla vetrina. È la pagina pubblica di un negozio vero: per questo serve prima il sì del titolare.
+
+**Cosa devi fare tu.** Entro sabato 19/12 fai leggere il testo al titolare e chiedigli tre conferme: l'anno 1976, la consegna a domicilio, che i cinque prodotti siano tutti biologici. Poi scrivi qui «ok» con le sue correzioni, e lo scrivo io nella vetrina.
+
+**Cosa non ho verificato.** La data di apertura e il servizio di consegna vengono dai piani di luglio: nessuno li ha controllati col negozio. Per il bio mi fido di una lettura delle etichette fatta un mese fa.
+
+Cosa cambia: il testo sotto il titolo di Pane Quotidiano su Google smette di promettere pane e miele che non ci sono.
+Se va bene: Search Console misura le prime volte che compariamo per kefir e bio a Piacenza, entro 90 giorni.
+
+Dettagli: testo in `consegne/seo/2026-12-11-seo-chi-fa-cosa-e-quando.md` §«La descrizione nuova». Campo `store_description` del profilo c0b240c0-2a86-4218-9d0f-5154f08ff929, scrittura con `node cervello/marketplace.mjs` (prima `leggi`, backup della riga). I primi 160 caratteri diventano la meta description (`lib/queries/metadati-vetrina.ts:88`). Sostituisce la A21 di `AZIONI-PRONTE.md`.
+
+---
+
+### 🟡 #340 — Collega il sito a Search Console e manda a Google la mappa del sito · ⏳ accodata 2026-12-11 10:28 · @seo
+
+**In parole semplici.** Search Console è lo strumento gratuito di Google che dice quante pagine di MyCity conosce e quante volte le mostra. Non è mai stato collegato. Senza, nessuno sa se Google ci ha visti.
+
+**Cosa cambia per te.** Google riceve la lista delle pagine del sito e noi vediamo numeri veri. Bing arriva insieme, con un'importazione sola. Per la lettura automatica ogni lunedì serve poi una chiave di sola lettura, che crei tu: è una decisione a parte.
+
+**Cosa devi fare tu.** Circa 10 minuti, entro mercoledì 16/12. Aggiungi la proprietà «Dominio» per mycity-marketplace.com, metti il record TXT su Vercel, premi «Verifica», invia sitemap.xml, poi importa su Bing Webmaster. Scrivi «fatto» qui e parto io con la lettura.
+
+**Cosa non ho verificato.** Non so se il sito è già verificato in un altro modo: nella home non c'è il segno di verifica, ma un record TXT da qui non si vede. Non so se il dominio è gestito da Vercel o da chi l'ha venduto.
+
+Cosa cambia: Google riceve la mappa del sito e MyCity ha il primo numero SEO vero, dopo sei mesi senza.
+Se va bene: lunedì 28/12 il primo cruscotto, e sapremo se Google conosce la pagina di Pane Quotidiano.
+
+Dettagli: passi completi in `consegne/seo/2026-12-11-seo-chi-fa-cosa-e-quando.md` §«I passi di Search Console». Proprietà di tipo Dominio (copre www e senza www). Nessuna chiave API: quella resta una decisione separata. Origine: piano del 9/12 punto 4.8, `consegne/seo/2026-12-09-prima-pagina-google-dieci-senior.md`.
+
+Nota dell'AD, 2026-12-11 12:05. Dopo la correzione di Nicola delle 11:55 (la SEO è il motore di ricerca in generale, non Maps), questa card resta la prima mossa e vale per Google e per Bing insieme. Il senior seo aggiunge un passo: dopo l'importazione su Bing Webmaster, apri il riquadro «AI Performance». Dice quando Copilot e le risposte AI di Bing citano le nostre pagine. Piano: `consegne/seo/2026-12-11-seo-motori-di-ricerca-non-maps.md`, punto 2.d.
+
+---
+
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
 I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare adesso: un ordine fermo, un lavoro trovato, una promessa scaduta. Oggi è tutto costruito e spento. Si accende in due tempi.

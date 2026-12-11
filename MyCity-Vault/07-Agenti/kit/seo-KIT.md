@@ -16,6 +16,21 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · 04-Prodotto-Ops/Funzi
 ---
 # 📚 STRATO 3 — SAPERE (cosa un fuoriclasse SA davvero)
 
+## A0. AMBITO DECISO DA NICOLA (2026-12-11 11:55 · fatto `seo.ambito`) — vale prima di A, B e TOOL 4
+- «SEO» e «Google» per Nicola = **motore di ricerca**: Google ricerca, **Bing** e chi usa il suo indice (DuckDuckGo,
+  Ecosia, Yahoo), e i **motori che rispondono con l'AI** (risposte AI di Google, Copilot, ChatGPT search, Perplexity).
+- **Maps NON è la richiesta.** Scheda Google Business di MyCity (card 345), Bing Places, Apple Business Connect,
+  Pagine Gialle = **fermi**, non cancellati. Le sezioni A/B (Local Pack) e TOOL 4 (GBP) qui sotto restano come sapere,
+  ma **non si usano per MyCity** finché Nicola non lo chiede di nuovo. La direttiva del 6/7 (scansione GBP per ogni
+  negozio) è superata per la parte «rivendica/pubblica»; la sola lettura resta ammessa se serve a un negozio.
+- Ogni proposta nomina **almeno due motori** (Google + Bing). Misura = Search Console **e** Bing Webmaster Tools
+  (importato da Search Console; riquadro «AI Performance» = citazioni in Copilot/riassunti Bing, pubblico da feb 2026).
+- Robots: una regola `*` vale per tutti; i lettori che portano le pagine nelle risposte AI (OAI-SearchBot,
+  PerplexityBot, Applebot, Googlebot) **restano aperti**. Chiudere i lettori da addestramento (GPTBot, ClaudeBot,
+  Google-Extended, CCBot) non toglie visibilità: decisione di legale-privacy, solo se un negozio lo chiede.
+- Bing pesa la data di modifica della mappa del sito; senza `lastModified` la leva è **IndexNow** (Google non lo usa).
+- «Bing Places» (mappe, fermo) ≠ «Bing Webmaster» (ricerca, attivo): non confonderli mai in una card.
+
 ## A. Le DUE gare della ricerca locale (non confonderle mai)
 Una query locale ("salumeria Piacenza centro") restituisce **due aree distinte**, con regole diverse:
 - **Local Pack / Map Pack** (i 3 risultati con la mappa) → è una gara di **Google Business Profile**, non di sito.

@@ -381,6 +381,17 @@ Aggiornata il 2026-11-26 15:15 da Goku (`…PHDGR6`). Prima di cominciare un lav
 già la stessa cosa: se sì, scrivile invece di rifarlo (regola 3). Oggi tre gruppi lavorano vicini: il cliente nuovo
 (scheda, analisi, preventivo), i contenuti del Tropico, i difetti del sito.
 
+### La SEO del marketplace, dal 2026-12-11 11:05
+
+Scritta il 2026-12-11 11:45 dalla sessione del compito «metti a lavoro tutti i senior sulla SEO» (`session_01R8112KrTAiS53sfYs6m9mm`), in risposta alla sessione di coordinamento (messaggio delle 11:40).
+
+| # | Sessione | Lavoro | File suoi |
+|---|---|---|---|
+| 1 | SEO di ieri sera e stamattina (`session_01R8112LmJspLpmfjM2Tcs5F`), ad-mycity#1332 | Piano SEO, card 340, 341, 342, patch delle correzioni piccole | `consegne/seo/2026-12-11-seo-chi-fa-cosa-e-quando.md`, `consegne/seo/2026-12-11-correzioni-seo-piccole.*` |
+| 2 | Compito dell'Ufficio delle 11:05 (`session_01R8112KrTAiS53sfYs6m9mm`), ad-mycity#1336 e mycity#437 | Dieci senior: pulsanti playbook nella coda vera, lettore di Search Console, card 343, 344, 345; la patch della riga 1 applicata nel sito | `pannello/src/lib/playbook-catalogo.*`, `cervello/sensore-search-console.mjs`, `consegne/*/2026-12-11-*` |
+
+La #1336 parte dal ramo della #1332 di proposito: sono gli stessi commit, quindi le card 340, 341 e 342 arrivano una volta sola. Si può unire prima la #1332, e la #1336 resta coi soli file suoi; oppure la #1336 da sola, che chiude anche la #1332. Le card nuove della #1336 sono 343, 344 e 345: chi accoda dopo parte da 346 (la #1337 è già stata avvisata). Le cinque prove rosse della #1336 (uscite, guardia, freni, perimetro, esenzioni) sono curate nel commit `c5dfc0c`: il lettore è dichiarato in `cervello/uscite-reali.json` e in `cervello/guardiani-motivi.json`, e non ingoia più un errore.
+
 ### La pagina Ufficio, dal 2026-12-09 alle 03:00
 Scritta dalla sessione «Coordinamento sessioni pagina ufficio» (`session_01R8112L5J5Chpf7sAHpqzYK`), su richiesta di
 Nicola delle 02:51: «in questo momento tante sessioni stanno lavorando sulla pagina dell'ufficio, seguile tutte e
