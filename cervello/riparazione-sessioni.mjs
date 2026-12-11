@@ -753,20 +753,32 @@ export function radiceCampagna(cartella) {
   for (const d of [assoluta, dirname(assoluta)]) if (existsSync(join(d, "REGIA.md"))) return d;
   return assoluta;
 }
-// Quanto resta viva la fascia di un altro piano: le campagne durano da uno a pochi giorni. Senza un limite, le fasce
+// Quanto resta viva la fascia di un altro piano: le campagne durano da uno a nove giorni. Senza un limite, le fasce
 // prenotate e mai usate dalle campagne finite spingerebbero in alto i nomi di tutte quelle dopo, una «z» ogni 26.
+// Il limite guarda la data, non se i rami sono ancora aperti: una campagna ferma da più di 14 giorni con rami non
+// uniti non si vede più, e un nome doppio lo ferma la CI del sito all'unione (ultimo collaudo dell'11/12).
 export const FINESTRA_FRATELLI_GIORNI = 14;
 const istanteDi = (s) => { const t = Date.parse(String(s ?? "").replace(" ", "T")); return Number.isFinite(t) ? t : null; };
-/** Le cartelle dove possono stare i piani fratelli: tutte quelle di consegne/riparazioni (anche una sotto), o la campagna con REGIA.md. */
-function pianiVicini(cartella) {
+/**
+ * Dove possono stare i piani fratelli: OGNI piano.json sotto consegne/riparazioni, a qualunque profondità (la regia
+ * li ha messi a uno, due e tre livelli: <C>/, <C>/normali/, <C>/onda9/giro5m/), oppure sotto la campagna con
+ * REGIA.md. Le 148 cartelle di oggi si leggono in un attimo, quindi nessun limite di profondità: un limite lascerebbe
+ * fuori in silenzio i piani più in basso. I collegamenti simbolici non si seguono. `leggi` serve alle prove.
+ */
+export function pianiVicini(cartella, leggi = (d) => readdirSync(d, { withFileTypes: true })) {
   const assoluta = resolve(cartella);
   const m = assoluta.match(/^(.*\/consegne\/riparazioni)\/[^/]+(?:\/|$)/);
   const base = m ? m[1] : radiceCampagna(cartella);
   // Una cartella che non si legge non vuol dire «nessun fratello»: finisce fra le illeggibili, e chi divide si ferma.
-  const nonLette = [];
-  const sotto = (d) => { if (!existsSync(d)) return []; try { return readdirSync(d, { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => join(d, x.name)); } catch { nonLette.push(d); return []; } };
-  const cartelle = m ? sotto(base).flatMap((d) => [d, ...sotto(d)]) : [base, ...sotto(base)];
-  return { base, candidati: cartelle.map((d) => join(d, "piano.json")), nonLette };
+  const candidati = [], nonLette = [];
+  const giro = (d) => {
+    if (existsSync(join(d, "piano.json"))) candidati.push(join(d, "piano.json"));
+    let voci;
+    try { voci = leggi(d); } catch { nonLette.push(d); return; }
+    for (const x of voci) if (x.isDirectory()) giro(join(d, x.name));
+  };
+  if (existsSync(base)) giro(base);
+  return { base, candidati, nonLette };
 }
 /**
  * Le fasce di NOMI già date dagli altri piani del sito: la stessa campagna in sottocartelle (normali/, delicati/,
@@ -775,8 +787,8 @@ function pianiVicini(cartella) {
  * FINESTRA_FRATELLI_GIORNI da `riferimento` («AAAA-MM-GG HH:MM»; senza data si contano tutti).
  * Torna { fasce: [{ dove, fascia }], illeggibili: [percorso] }.
  */
-export function fasceDeiFratelli(cartella, riferimento = null) {
-  const { base, candidati, nonLette } = pianiVicini(cartella);
+export function fasceDeiFratelli(cartella, riferimento = null, leggi = undefined) {
+  const { base, candidati, nonLette } = pianiVicini(cartella, leggi);
   const vero = (q) => { try { return realpathSync(q); } catch { return resolve(q); } };
   const io = vero(join(resolve(cartella), "piano.json"));
   const quando = istanteDi(riferimento);

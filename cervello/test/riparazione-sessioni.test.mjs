@@ -9,7 +9,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, writeFileSync, mkdirSync, rmSync, readFileSync, existsSync, realpathSync } from "node:fs";
+import { mkdtempSync, writeFileSync, mkdirSync, rmSync, readFileSync, existsSync, realpathSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
@@ -1611,4 +1611,57 @@ test("migrazioni col nome · contano solo i fratelli del sito e recenti: la fasc
     // Senza una data di riferimento si contano tutte quelle del sito, anche le vecchie: meglio largo che doppio.
     assert.deepEqual(fasceDeiFratelli(join(riparazioni, "io")).fasce.map((x) => x.dove).sort(), ["finita, onda 1, R01", "vicina, onda 1, R01"]);
   } finally { rmSync(casa, { recursive: true, force: true }); }
+});
+
+test("migrazioni col nome · i piani fratelli si trovano a ogni profondità, come giro5m e giro5d del 21/11", () => {
+  // 2026-11-12-sito-tutto/onda9/giro5m e giro5d: stessa base, stesso minuto, stessa fascia. Un livello più in basso.
+  const { dir, base } = depositoDelSito();
+  const casa = mkdtempSync(join(tmpdir(), "riparazione-profondi-"));
+  const onda9 = join(casa, "consegne", "riparazioni", "2026-12-11-b", "onda9");
+  try {
+    for (const g of ["giro5m", "giro5d"]) {
+      mkdirSync(join(onda9, g), { recursive: true });
+      writeFileSync(join(onda9, g, "perimetro.json"), JSON.stringify({ casa: "sito", profilo: "tutto", lavorabili: [{ chiave: `${g}|a`, gravita: "minore", dimensione: "x", titolo: "a", file: [`lib/${g}.ts`] }] }));
+      const r = lancia("dividi", "--cartella", join(onda9, g), "--repo", dir, "--base", base);
+      assert.equal(r.status, 0, r.stdout + r.stderr);
+    }
+    const fascia = (g) => JSON.parse(readFileSync(join(onda9, g, "piano.json"), "utf8")).onde[0].sessioni.R01.migrazioni;
+    assert.deepEqual([fascia("giro5m"), fascia("giro5d")], [["999zza", "999zzc"], ["999zzd", "999zzf"]]);
+  } finally { rmSync(dir, { recursive: true, force: true }); rmSync(casa, { recursive: true, force: true }); }
+});
+
+test("migrazioni col nome · un fratello senza data conta, una cartella che non si legge non vale «nessun fratello»", () => {
+  const casa = mkdtempSync(join(tmpdir(), "riparazione-fratelli-dubbi-"));
+  const riparazioni = join(casa, "consegne", "riparazioni");
+  try {
+    mkdirSync(join(riparazioni, "io"), { recursive: true });
+    mkdirSync(join(riparazioni, "senza-data"), { recursive: true });
+    writeFileSync(join(riparazioni, "senza-data", "piano.json"), JSON.stringify({ casa: "sito", onde: [{ onda: 1, sessioni: { R01: { migrazioni: ["999zza", "999zzc"] } } }] }));
+    mkdirSync(join(riparazioni, "chiusa", "dentro"), { recursive: true });
+    assert.deepEqual(fasceDeiFratelli(join(riparazioni, "io"), "2026-12-11 10:00").fasce.map((x) => x.dove), ["senza-data, onda 1, R01"], "senza data non si sa se è vivo: si conta");
+    const leggiMa = (d) => { if (d.endsWith("chiusa")) throw new Error("EACCES"); return readdirSync(d, { withFileTypes: true }); };
+    const r = fasceDeiFratelli(join(riparazioni, "io"), "2026-12-11 10:00", leggiMa);
+    assert.deepEqual(r.illeggibili, [join(riparazioni, "chiusa")]);
+  } finally { rmSync(casa, { recursive: true, force: true }); }
+});
+
+test("migrazioni col nome · copertura-prima misura i 14 giorni dalla data dell'onda, non da oggi", () => {
+  // Una copertura rilanciata settimane dopo deve vedere ancora il fratello diviso accanto a lei.
+  const { dir, base } = depositoDelSito();
+  const casa = mkdtempSync(join(tmpdir(), "riparazione-copertura-vecchia-"));
+  const riparazioni = join(casa, "consegne", "riparazioni");
+  try {
+    for (const c of ["2026-09-01-a", "2026-09-01-b"]) {
+      mkdirSync(join(riparazioni, c), { recursive: true });
+      writeFileSync(join(riparazioni, c, "perimetro.json"), JSON.stringify({ casa: "sito", profilo: "tutto", lavorabili: [{ chiave: `${c}|a`, gravita: "minore", dimensione: "x", titolo: "a", file: [`lib/${c}.ts`] }] }));
+      assert.equal(lancia("dividi", "--cartella", join(riparazioni, c), "--repo", dir, "--base", base, "--quando", "2026-09-01 10:00").status, 0);
+    }
+    const p = join(riparazioni, "2026-09-01-b", "piano.json");
+    const piano = JSON.parse(readFileSync(p, "utf8"));
+    piano.onde[0].sessioni.R01.migrazioni = ["999zzb", "999zzd"];
+    writeFileSync(p, JSON.stringify(piano));
+    const r = lancia("copertura-prima", "--cartella", join(riparazioni, "2026-09-01-b"), "--repo", dir, "--onda", "1", "--registro", join(casa, "nessun-registro.json"));
+    assert.equal(r.status, 1, r.stdout);
+    assert.match(r.stdout, /si sovrappone a quella di 2026-09-01-a, onda 1, R01/);
+  } finally { rmSync(dir, { recursive: true, force: true }); rmSync(casa, { recursive: true, force: true }); }
 });

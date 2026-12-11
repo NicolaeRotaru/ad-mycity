@@ -15049,6 +15049,50 @@
   "sostituisci": "",
   "test": "cervello/test/riparazione-sessioni.test.mjs",
   "perche_conta": "Ricollaudo dell'11/12, mutazione sopravvissuta: la macchina non ha migrazioni del sito, una sua fascia non deve spostare quelle del sito."
+ },
+ {
+  "lotto": "2026-12-11 migrazioni con il nome",
+  "difetto": "AR-1194",
+  "lezione": "AR-1163",
+  "nome": "i piani fratelli si cercano solo un livello sotto",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "    for (const x of voci) if (x.isDirectory()) giro(join(d, x.name));",
+  "sostituisci": "    for (const x of voci) if (x.isDirectory()) candidati.push(join(d, x.name, \"piano.json\"));",
+  "test": "cervello/test/riparazione-sessioni.test.mjs",
+  "perche_conta": "Ultimo collaudo dell'11/12: giro5m e giro5d del 21/11 stavano al terzo livello, con stessa base e stessa fascia."
+ },
+ {
+  "lotto": "2026-12-11 migrazioni con il nome",
+  "difetto": "AR-1194",
+  "lezione": "AR-1163",
+  "nome": "una cartella che non si legge torna a valere «nessun fratello»",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "    try { voci = leggi(d); } catch { nonLette.push(d); return; }",
+  "sostituisci": "    try { voci = leggi(d); } catch { return; }",
+  "test": "cervello/test/riparazione-sessioni.test.mjs",
+  "perche_conta": "Una fonte letta a metà dà un verdetto intero: la divisione direbbe «nessun fratello» senza aver guardato."
+ },
+ {
+  "lotto": "2026-12-11 migrazioni con il nome",
+  "difetto": "AR-1194",
+  "lezione": "AR-1163",
+  "nome": "un fratello senza data viene escluso in silenzio",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "if (quando !== null && date.length && !date.some(",
+  "sostituisci": "if (quando !== null && !date.some(",
+  "test": "cervello/test/riparazione-sessioni.test.mjs",
+  "perche_conta": "Senza data non si sa se il piano è vivo: escluderlo ridà i suoi nomi a un'altra sessione."
+ },
+ {
+  "lotto": "2026-12-11 migrazioni con il nome",
+  "difetto": "AR-1194",
+  "lezione": "AR-1163",
+  "nome": "copertura-prima misura i 14 giorni da oggi invece che dalla data dell'onda",
+  "file": "cervello/riparazione-sessioni.mjs",
+  "cerca": "fasceDeiFratelli(serveCartella(opz), o.creata)",
+  "sostituisci": "fasceDeiFratelli(serveCartella(opz), timbroOra())",
+  "test": "cervello/test/riparazione-sessioni.test.mjs",
+  "perche_conta": "Una copertura rilanciata settimane dopo la divisione non vedrebbe più il fratello diviso accanto."
  }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",
