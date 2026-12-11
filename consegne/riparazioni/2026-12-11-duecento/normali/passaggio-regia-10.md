@@ -31,7 +31,7 @@ La CI del sito sul ramo spinto non l'ho guardata. I 13 file di prova nuovi che C
 - `applica` a vuoto: 188 voci, 82 si chiudono (75 dell'onda 1 e 7 dell'onda 2), 5 già a posto, 101 aperte, 140 nati.
   Onda 2: si chiudono R11-003, R11-010, R11-016, R12-010, R12-011, R13-005, R13-009.
 - Archiviati: R11, R12, R13, K07, C02. Nessuna chiamata a strumenti del database vero in K07 e C02.
-- Costo onda 2: circa 163 $ sul tetto di 190 $ (riga in `cervello/riparazione/misure.json`). Campagna: circa 537 $
+- Costo onda 2: circa 166 $ sul tetto di 190 $ (riga in `cervello/riparazione/misure.json`). Campagna: circa 540 $
   su 2.400 $. Quota `allowed`, niente extra.
 - Le correzioni annullate restano nei rami `…-m11`, `…-m12`, `…-m13` del sito: si possono riprendere da lì.
 

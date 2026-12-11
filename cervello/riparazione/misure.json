@@ -340,11 +340,11 @@
       "voci_lavorate": 46,
       "voci_che_reggono": 7,
       "voci_chiuse": 7,
-      "usd": 163.36,
-      "usd_per_voce_lavorata": 3.55,
-      "usd_per_voce_chiusa": 23.34,
+      "usd": 166.2,
+      "usd_per_voce_lavorata": 3.61,
+      "usd_per_voce_chiusa": 23.74,
       "nati": 41,
-      "nota": "Scritta il 2026-12-11 20:50 dalla regia nono. usage.cost_usd con get_session: riparatori 75,01 $ (R11 19,19 · R12 28,27 · R13 27,55), collaudatori 38,43 $ (K05 11,09 · K06 22,26 · K07 5,08), controllore C02 10,88 $, regie circa 39,04 $ (quinto 11,00 · sesto 7,70 · settimo 5,06 · ottavo 7,91 · nono circa 7 · decimo 0,37, ferma senza il sito). Esito da applica con K07 e C02: 7 si chiudono (R11-003, R11-010, R11-016, R12-010, R12-011, R13-005, R13-009), 39 aperte. Annullate col revert sul ramo del sito: R13-007 e la seconda parte di R13-010 dopo K06, R13-001 dopo K07, sette voci rosse di C02 (R11-001, R11-012, R12-015, R13-003, R13-006, R13-015; R13-010 tiene 4c374142). Nati 41, tutti minori (140 contati da applica meno i 99 dell'onda 1). Verify verde su 1ec81c9b (3042 file, 19191 prove). Lezione: voci già tentate e avanzi chiudono a circa 23 $ l'una, come diceva la regola 2 del 5/12; il controllore ha fatto cadere 7 voci su 46 che il collaudo aveva lasciato passare."
+      "nota": "Scritta il 2026-12-11 20:50 dalla regia nono. usage.cost_usd con get_session: riparatori 75,01 $ (R11 19,19 · R12 28,27 · R13 27,55), collaudatori 38,43 $ (K05 11,09 · K06 22,26 · K07 5,08), controllore C02 10,88 $, regie 41,88 $ (quinto 11,00 · sesto 7,70 · settimo 5,06 · ottavo 7,91 · nono 9,84 · decimo 0,37, ferma senza il sito). Esito da applica con K07 e C02: 7 si chiudono (R11-003, R11-010, R11-016, R12-010, R12-011, R13-005, R13-009), 39 aperte. Annullate col revert sul ramo del sito: R13-007 e la seconda parte di R13-010 dopo K06, R13-001 dopo K07, sette voci rosse di C02 (R11-001, R11-012, R12-015, R13-003, R13-006, R13-015; R13-010 tiene 4c374142). Nati 41, tutti minori (140 contati da applica meno i 99 dell'onda 1). Verify verde su 1ec81c9b (3042 file, 19191 prove). Lezione: voci già tentate e avanzi chiudono a circa 23 $ l'una, come diceva la regola 2 del 5/12; il controllore ha fatto cadere 7 voci su 46 che il collaudo aveva lasciato passare."
     }
   ],
   "casi_base_per_il_preventivo": {
