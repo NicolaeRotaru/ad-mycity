@@ -192,6 +192,22 @@ Cosa cambia: dopo una settimana sai quante volte si apre la vetrina di Pane Quot
 Se va bene: con il totale delle visite e gli ordini veri si calcola il tasso di conversione, cioè quanti visitatori su cento comprano. È il numero di cro, oggi impossibile da misurare.
 
 Dettagli: consegna `consegne/cro/2026-12-11-registro-visite.md` (prove, parere del legale con le condizioni). Il codice del filtro consenso: `app/api/track/route.ts:154`, `components/ActivityTracker.tsx:65`. Nessuna modifica al sito in questa corsa.
+### 🔴 #350 — Chiedi a Pane Quotidiano l'accesso alla sua scheda Google e la conferma del codice postale · ⏳ accodata 2026-12-11 12:21 · @seo
+
+**In parole semplici.** La scheda Google è il riquadro che compare su Google Maps quando qualcuno cerca un negozio. Quella di Pane Quotidiano non l'ha mai letta nessuno. Il flusso automatico non può: aspetta la tua decisione sui costi di Google (card 265). Il controllo a mano dell'11/12 non è riuscito: questa sessione non può aprire google.com. Nel frattempo è emerso un errore vero: nel marketplace Pane Quotidiano ha il codice postale 29100. Via Calzolai sta nel 29121, come un'altra attività registrata al civico 24.
+
+**Cosa devi fare tu.** Prima, se puoi, due minuti su Google Maps dal telefono: cerca «Pane Quotidiano Via Calzolai Piacenza» e guarda se c'è la scheda, con che nome, indirizzo, categoria e orari. Poi scrivi «ok 350» e il messaggio qui sotto parte al negozio su WhatsApp.
+
+Testo per il negozio (WhatsApp): «Buongiorno! Per aiutarvi a farvi trovare su Google Maps da chi cerca i vostri prodotti in centro, ci servirebbe un'occhiata alla vostra scheda Google. Se ce l'avete già, potete aggiungerci come gestori? Se non ce l'avete, la prepariamo noi e voi la confermate. Non cambiamo niente senza farvi vedere prima l'anteprima. Un'ultima cosa: il vostro codice postale è 29121? Sul nostro sito risulta 29100 e lo vorremmo correggere.»
+
+**Cosa non ho verificato.** Se la scheda esiste: la ricerca web di questa sessione non la trova, ma non è Google. La categoria giusta: i 5 prodotti nel marketplace sono tutti alimentari bio (kefir, hummus, pesto, pudding), quindi «Negozio di alimenti biologici» è un'ipotesi da confermare col negozio.
+
+Cosa cambia: Pane Quotidiano, l'unico negozio vero che vende sul marketplace, ha un indirizzo identico su MyCity e su Google, e possiamo sistemargli categoria, orari di Natale e foto della scheda.
+Se va bene: il negozio ci aggiunge come gestori; l'AD prepara la scheda completa in anteprima e gliela manda da approvare; il codice postale si corregge nel marketplace dopo il suo sì.
+
+- **Colore:** 🔴 (messaggio a un negozio reale; la modifica della scheda Google vera e del suo indirizzo passa dal suo sì)
+- **Reparto:** seo
+- **Dettagli tecnici:** negozio `c0b240c0-2a86-4218-9d0f-5154f08ff929`, assente da `analisi_negozi`. Campo `profiles.store_address` = «Via Calzolai, 25, 29100 Piacenza PC» (SELECT dell'AD, 2026-12-11 12:18). Causa del canale Google vuoto: `mycity/lib/agenzia/analisi.ts:63-65`. Non duplica la card 265 (chiavi Google Places e DataForSEO): questa è il lavoro a mano sul solo negozio faro. Consegna: `consegne/seo/2026-12-11-schede-google-controllo-a-mano.md`. Lavoro trovato t-b2a5a7.
 
 ---
 
