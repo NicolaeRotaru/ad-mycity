@@ -105,7 +105,14 @@ export const SOGLIA_CAMPIONE = 0.9;
 export const QUOTA_CAMPIONE = 0.3;
 export const MINIMO_CAMPIONE = 5;
 export const SOGLIA_HUB = 3; // un file citato da almeno tre voci del perimetro è un file che lega
-export const FASCIA_MIGRAZIONI = 10;
+// Quanti nomi di migrazione nuovi riceve ogni sessione del sito (11/12/2026, Nicola: «sì migrazioni»). Pochi
+// apposta: i nomi dopo 999zz crescono di una «z» ogni 26 (999zza…999zzy, 999zzz, 999zzza…) e una fascia larga
+// allunga i nomi di tutte le campagne dopo. Tre bastano per schema, permessi e dati in file separati.
+export const FASCIA_NOMI = 3;
+// I nomi lasciati liberi dopo l'ultima migrazione, per chi ne scrive una a mano fuori dalla campagna (la regola
+// di tutti i giorni è «la lettera dopo l'ultima»). Con l'ultima a 999zt la campagna parte da 999zza: 999zu…999zz
+// restano a chi lavora sul sito nel frattempo, e la campagna non gli ruba il nome.
+export const RISERVA_A_MANO = 6;
 export const TETTO_RIGHE = 40;
 export const PRIVATO = "(nel referto privato)";
 export const REFERTO_DIR = ".riparazione";
@@ -333,8 +340,55 @@ export function fileDaSchedaMacchina(d, radice = "", radiceNoti = null) {
   return [...fuori];
 }
 export const eProva = (p) => /(^|\/)(tests?|__tests__)\//.test(p) || /\.(test|spec)\.[cm]?[jt]sx?$/.test(p) || p.endsWith(".bats");
-export const eMigrazione = (p) => /^(supabase\/)?migrations\/\d+_[^/]+\.sql$/.test(p);
+// ── I nomi delle migrazioni ──
+// Il sito applica OGNI file .sql che sta direttamente in migrations/, in ordine di byte (LC_ALL=C sort), e la
+// sua CI accetta solo i nomi NNN, NNN più una lettera, o NNN più una fila di «z» e una lettera: 999, 999a…999z,
+// 999za…999zz, 999zza…999zzz, 999zzza… (scripts/check-migration-drift.mjs e tests/unit/migrations-integrity
+// .test.ts del sito). Un numero a quattro cifre («1000_») va PRIMA di «999_» in quell'ordine, e il sito lo
+// rifiuta. Fino all'11/12 qui si leggevano solo le cifre: le fasce date alle sessioni (1000-1009…) erano nomi
+// che il sito non accetta, e una migrazione «999zu_» non era nemmeno vista come migrazione.
+export const RE_NOME_MIGRAZIONE = /^(\d{3}(?:z*[a-z])?)_[a-z0-9]+(?:_[a-z0-9]+)*\.sql$/;
+export const RE_PREFISSO_MIGRAZIONE = /^\d{3}(?:z*[a-z])?$/;
+/** Ogni file .sql direttamente in migrations/: il sito li applica tutti, qualunque nome abbiano. PURA. */
+export const eMigrazione = (p) => /^(supabase\/)?migrations\/[^/]+\.sql$/i.test(p);
+/** Solo i nomi a cifre: come si leggevano le fasce numeriche dei piani vecchi (1000-1099…). PURA. */
+export const eMigrazioneNumerata = (p) => /^(supabase\/)?migrations\/\d+_[^/]+\.sql$/.test(p);
 export const numeroMigrazione = (p) => Number((p.match(/migrations\/(\d+)_/) || [])[1] ?? NaN);
+/** Il nome davanti al primo «_» (999zza per migrations/999zza_x.sql). PURA. */
+export const prefissoMigrazione = (p) => { const b = basename(String(p)).replace(/\.sql$/, ""); const i = b.indexOf("_"); return i > 0 ? b.slice(0, i) : b; };
+export const eFasciaDiNomi = (f) => Array.isArray(f) && f.length === 2 && f.every((x) => typeof x === "string" && RE_PREFISSO_MIGRAZIONE.test(x));
+export const eFasciaNumerica = (f) => Array.isArray(f) && f.length === 2 && f.every((x) => Number.isInteger(x));
+/** Un nome della fascia [a, b]: valido per il sito e fra a e b nell'ordine dei byte (quello di LC_ALL=C). PURA. */
+export const dentroLaFascia = (prefisso, f) => eFasciaDiNomi(f) && RE_PREFISSO_MIGRAZIONE.test(prefisso) && prefisso >= f[0] && prefisso <= f[1];
+/**
+ * Il primo nome che il sito accetta e che viene DOPO `m` nell'ordine dei byte, null se non ce n'è. `m` è un nome
+ * qualsiasi, anche uno che il sito non accetta (l'ultimo file della cartella, com'è). PURA.
+ * Dentro un blocco di tre cifre D i nomi validi vanno D, Da…Dy, Dz, Dza…Dzy, Dzz, Dzza…: dopo una fila di «z»
+ * più una lettera viene la lettera dopo, e dopo la «y» la fila si allunga.
+ */
+export function primoNomeDopo(m) {
+  const s = String(m ?? "");
+  const blocco = s.slice(0, 3);
+  if (/^\d{3}$/.test(blocco)) {
+    const t = s.slice(3);
+    const zeta = t.length - t.replace(/^z+/, "").length;
+    const c = t[zeta];
+    if (t === "" || c === undefined || c < "a") return `${blocco}${"z".repeat(zeta)}a`;
+    if (c < "z") return `${blocco}${"z".repeat(zeta)}${String.fromCharCode(c.charCodeAt(0) + 1)}`;
+    const dopo = Number(blocco) + 1; // il blocco è finito (un carattere oltre la «z»): il primo del blocco dopo
+    return dopo <= 999 ? String(dopo).padStart(3, "0") : null;
+  }
+  // Non comincia con tre cifre: il primo blocco di tre cifre che viene dopo, se c'è.
+  for (let n = 0; n <= 999; n++) { const d = String(n).padStart(3, "0"); if (d > s) return d; }
+  return null;
+}
+/** I nomi della fascia di nomi `f`, in ordine (al massimo `tetto`). PURA. */
+export function nomiDellaFascia(f, tetto = 50) {
+  if (!eFasciaDiNomi(f) || f[0] > f[1]) return [];
+  const nomi = [];
+  for (let n = f[0]; n !== null && n <= f[1] && nomi.length < tetto; n = primoNomeDopo(n)) nomi.push(n);
+  return nomi;
+}
 /** Una forma sola per un percorso: «./lib/a.ts», «marketplace/lib/a.ts» e «lib/x/../a.ts» sono lo stesso file. PURA. */
 export const normPerc = (p) => posix.normalize(String(p)).replace(/^(\.\/)+/, "").replace(/^marketplace\//, "");
 /** I file di una voce che decidono di chi è il lavoro: le migrazioni vecchie e le prove non decidono. PURA. */
@@ -654,8 +708,104 @@ function massimaMigrazione(repo, base) {
   const out = gitOk(repo, ["ls-tree", "-r", "--name-only", base]);
   if (out === null) return null;
   let max = 0;
-  for (const p of out.split("\n")) if (eMigrazione(p)) max = Math.max(max, numeroMigrazione(p));
+  for (const p of out.split("\n")) if (eMigrazioneNumerata(p)) max = Math.max(max, numeroMigrazione(p));
   return max;
+}
+/**
+ * Il nome più alto fra i file di migrazione alla base, nell'ordine dei byte: "" se non ce n'è nessuno, null se
+ * git non risponde. Conta anche i nomi che il sito rifiuta: una fascia nuova deve venire dopo TUTTI i file,
+ * perché il sito li applica tutti in quell'ordine.
+ */
+export function ultimaMigrazioneFra(percorsi) {
+  let max = "";
+  for (const p of percorsi) if (eMigrazione(p)) { const n = prefissoMigrazione(p); if (n > max) max = n; }
+  return max;
+}
+function ultimaMigrazione(repo, base) {
+  const out = gitOk(repo, ["ls-tree", "-r", "--name-only", base]);
+  return out === null ? null : ultimaMigrazioneFra(out.split("\n"));
+}
+/**
+ * Le fasce di nomi per le sessioni di un'onda, una dopo l'altra, sopra `dopo` (l'ultima migrazione alla base
+ * o la fine delle fasce delle onde prima, quella più alta). Torna null se i nomi finiscono. PURA.
+ */
+export function fasceDiNomi(quante, dopo, larghezza = FASCIA_NOMI) {
+  const fasce = [];
+  let ultimo = dopo;
+  for (let i = 0; i < quante; i++) {
+    const a = primoNomeDopo(ultimo);
+    let b = a;
+    for (let k = 1; k < larghezza && b !== null; k++) b = primoNomeDopo(b);
+    if (a === null || b === null) return null;
+    fasce.push([a, b]);
+    ultimo = b;
+  }
+  return fasce;
+}
+/**
+ * La cartella della campagna: quella sotto consegne/riparazioni/, o quella con REGIA.md (la cartella del piano o
+ * la sua madre), altrimenti la cartella del piano. PURA a meno del disco.
+ */
+export function radiceCampagna(cartella) {
+  const assoluta = resolve(cartella);
+  const m = assoluta.match(/^(.*\/consegne\/riparazioni\/[^/]+)(?:\/|$)/);
+  if (m) return m[1];
+  for (const d of [assoluta, dirname(assoluta)]) if (existsSync(join(d, "REGIA.md"))) return d;
+  return assoluta;
+}
+// Quanto resta viva la fascia di un altro piano: le campagne durano da uno a nove giorni. Senza un limite, le fasce
+// prenotate e mai usate dalle campagne finite spingerebbero in alto i nomi di tutte quelle dopo, una «z» ogni 26.
+// Il limite guarda la data, non se i rami sono ancora aperti: una campagna ferma da più di 14 giorni con rami non
+// uniti non si vede più, e un nome doppio lo ferma la CI del sito all'unione (ultimo collaudo dell'11/12).
+export const FINESTRA_FRATELLI_GIORNI = 14;
+const istanteDi = (s) => { const t = Date.parse(String(s ?? "").replace(" ", "T")); return Number.isFinite(t) ? t : null; };
+/**
+ * Dove possono stare i piani fratelli: OGNI piano.json sotto consegne/riparazioni, a qualunque profondità (la regia
+ * li ha messi a uno, due e tre livelli: <C>/, <C>/normali/, <C>/onda9/giro5m/), oppure sotto la campagna con
+ * REGIA.md. Le 148 cartelle di oggi si leggono in un attimo, quindi nessun limite di profondità: un limite lascerebbe
+ * fuori in silenzio i piani più in basso. I collegamenti simbolici non si seguono. `leggi` serve alle prove.
+ */
+export function pianiVicini(cartella, leggi = (d) => readdirSync(d, { withFileTypes: true })) {
+  const assoluta = resolve(cartella);
+  const m = assoluta.match(/^(.*\/consegne\/riparazioni)\/[^/]+(?:\/|$)/);
+  const base = m ? m[1] : radiceCampagna(cartella);
+  // Una cartella che non si legge non vuol dire «nessun fratello»: finisce fra le illeggibili, e chi divide si ferma.
+  const candidati = [], nonLette = [];
+  const giro = (d) => {
+    if (existsSync(join(d, "piano.json"))) candidati.push(join(d, "piano.json"));
+    let voci;
+    try { voci = leggi(d); } catch { nonLette.push(d); return; }
+    for (const x of voci) if (x.isDirectory()) giro(join(d, x.name));
+  };
+  if (existsSync(base)) giro(base);
+  return { base, candidati, nonLette };
+}
+/**
+ * Le fasce di NOMI già date dagli altri piani del sito: la stessa campagna in sottocartelle (normali/, delicati/,
+ * gravi/) o in cartelle sorelle (2026-11-26-tutti-onda1/, -onda2/, «ogni onda ha la sua cartella»). Divisi sulla
+ * stessa base, prima prendevano gli stessi nomi (collaudi dell'11/12). Contano i piani con un'onda divisa entro
+ * FINESTRA_FRATELLI_GIORNI da `riferimento` («AAAA-MM-GG HH:MM»; senza data si contano tutti).
+ * Torna { fasce: [{ dove, fascia }], illeggibili: [percorso] }.
+ */
+export function fasceDeiFratelli(cartella, riferimento = null, leggi = undefined) {
+  const { base, candidati, nonLette } = pianiVicini(cartella, leggi);
+  const vero = (q) => { try { return realpathSync(q); } catch { return resolve(q); } };
+  const io = vero(join(resolve(cartella), "piano.json"));
+  const quando = istanteDi(riferimento);
+  const fasce = [], illeggibili = [...nonLette];
+  for (const q of candidati) {
+    if (!existsSync(q) || vero(q) === io) continue;
+    let piano;
+    try { piano = leggiJson(q); } catch { illeggibili.push(q); continue; }
+    if (piano?.casa !== "sito") continue;
+    const date = (piano.onde ?? []).map((o) => istanteDi(o.creata)).filter((t) => t !== null);
+    if (quando !== null && date.length && !date.some((t) => Math.abs(t - quando) <= FINESTRA_FRATELLI_GIORNI * 86400000)) continue;
+    const nome = q.slice(base.length + 1).replace(/\/?piano\.json$/, "") || basename(base);
+    for (const o of piano.onde ?? []) for (const [n, sess] of Object.entries(o.sessioni ?? {})) {
+      if (eFasciaDiNomi(sess?.migrazioni)) fasce.push({ dove: `${nome}, onda ${o.onda}, ${n}`, fascia: sess.migrazioni });
+    }
+  }
+  return { fasce, illeggibili };
 }
 function dividi(opz) {
   let per, piano;
@@ -689,11 +839,20 @@ function dividi(opz) {
   const vietati = new Set(casa === "macchina" ? CONDIVISI_MACCHINA : []);
   const r = assegnaOnda(candidate, { sessioni: k, perSessione, primoNumero: primo, vietati });
   if (casa === "sito") {
-    const max = massimaMigrazione(repo, base);
-    if (max === null) return cieco("dividi", `non leggo le migrazioni a ${base}`, opz);
-    const finePrima = Math.max(0, ...piano.onde.flatMap((o) => Object.values(o.sessioni).map((s) => s.migrazioni?.[1] ?? 0)));
-    let da = Math.ceil((Math.max(max, finePrima) + 1) / FASCIA_MIGRAZIONI) * FASCIA_MIGRAZIONI;
-    for (const s of Object.values(r.sessioni)) { s.migrazioni = [da, da + FASCIA_MIGRAZIONI - 1]; da += FASCIA_MIGRAZIONI; }
+    // Fasce di NOMI che il sito accetta (999zu…, 999zza…), sopra l'ultimo file alla base e sopra le fasce di
+    // nomi delle onde prima. Le fasce numeriche dei piani vecchi (1000-1099) qui non contano: nessun file del
+    // sito può portare quei numeri.
+    const ultima = ultimaMigrazione(repo, base);
+    if (ultima === null) return cieco("dividi", `non leggo le migrazioni a ${base}`, opz);
+    // E sopra le fasce già date dagli altri piani della campagna (delicati/ diviso accanto a normali/).
+    const fratelli = fasceDeiFratelli(serveCartella(opz), opz.quando ?? timbroOra());
+    if (fratelli.illeggibili.length) return cieco("dividi", `non leggo il piano ${fratelli.illeggibili[0]} della stessa campagna: le sue fasce di migrazioni potrebbero scontrarsi`, opz);
+    const finePrima = [...piano.onde.flatMap((o) => Object.values(o.sessioni).map((s) => s.migrazioni)), ...fratelli.fasce.map((x) => x.fascia)].filter(eFasciaDiNomi).map((f) => f[1]).reduce((a, b) => (b > a ? b : a), "");
+    let dopo = ultima;
+    for (let i = 0; i < RISERVA_A_MANO && dopo !== null; i++) dopo = primoNomeDopo(dopo);
+    const fasce = dopo === null ? null : fasceDiNomi(Object.keys(r.sessioni).length, finePrima > dopo ? finePrima : dopo);
+    if (fasce === null) return cieco("dividi", `dopo l'ultima migrazione (${ultima}) non restano nomi che il sito accetta`, opz);
+    Object.values(r.sessioni).forEach((s, i) => { s.migrazioni = fasce[i]; });
   }
   piano.onde.push({ onda, base, creata: opz.quando ?? timbroOra(), per_sessione: perSessione, candidate: candidate.map((v) => v.chiave), sessioni: r.sessioni, rimandate: r.rimandate, regia: r.regia });
   if (opz.ultima) {
@@ -741,7 +900,11 @@ export function testoScheda({ nome, onda, casa, deposito, base, ramo, regista, c
     "### I miei file", "",
     ...sessione.file.map((f) => `- \`${f}\``), "",
     "### Le mie migrazioni", "",
-    sessione.migrazioni ? `- da ${sessione.migrazioni[0]} a ${sessione.migrazioni[1]}` : "- nessuna (questa casa non ha migrazioni)", "",
+    ...(eFasciaDiNomi(sessione.migrazioni)
+      ? [`- i nomi da ${sessione.migrazioni[0]} a ${sessione.migrazioni[1]}, in quest'ordine: ${nomiDellaFascia(sessione.migrazioni).join(", ")};`,
+        `- il file si chiama \`migrations/<nome>_<cosa_fa>.sql\`, minuscole, cifre e «_» (per esempio \`migrations/${sessione.migrazioni[0]}_la_regola_nuova.sql\`): un nome per file, il primo libero;`,
+        "- un numero a quattro cifre («1000_») il sito lo rifiuta: va prima di «999_» nell'ordine in cui le applica."]
+      : [sessione.migrazioni ? `- da ${sessione.migrazioni[0]} a ${sessione.migrazioni[1]}` : "- nessuna (questa casa non ha migrazioni)"]), "",
     "### Cosa NON tocco", "",
     "- tutti gli altri file del deposito: per un file che non è mio scrivo `serve_file_altrui` con la modifica esatta;",
     "- le migrazioni già esistenti: se serve, ne scrivo una nuova nella mia fascia;",
@@ -789,7 +952,7 @@ export function vociDellaScheda(testo) {
 }
 
 // ── copertura-prima ──────────────────────────────────────────────────────────────────────────────
-export function controllaOnda(o, { candidate, casa, maxMigrazione = null, vietati = new Set(), apertiNelRegistro = null }) {
+export function controllaOnda(o, { candidate, casa, maxMigrazione = null, ultimaMigrazione = null, fasceAltrui = [], vietati = new Set(), apertiNelRegistro = null }) {
   const rossi = [];
   const dove = new Map();
   const segna = (c, posto) => { if (!dove.has(c)) dove.set(c, []); dove.get(c).push(posto); };
@@ -830,12 +993,25 @@ export function controllaOnda(o, { candidate, casa, maxMigrazione = null, vietat
   if (casa === "sito") {
     const fasce = Object.entries(o.sessioni ?? {}).map(([n, s]) => [n, s.migrazioni]).filter(([, f]) => f);
     if (fasce.length !== nomi.length) rossi.push("sul sito ogni sessione deve avere la sua fascia di migrazioni");
-    fasce.sort((a, b) => a[1][0] - b[1][0]);
-    for (let i = 0; i < fasce.length; i++) {
-      const [n, [a, b]] = fasce[i];
+    // Due forme: i nomi (999zza-999zzc, dall'11/12) e i numeri dei piani vecchi (1000-1009), giudicati come prima.
+    const numeriche = fasce.filter(([, f]) => eFasciaNumerica(f));
+    const diNomi = fasce.filter(([, f]) => eFasciaDiNomi(f));
+    for (const [n, f] of fasce) if (!eFasciaNumerica(f) && !eFasciaDiNomi(f)) rossi.push(`${n}: la fascia ${JSON.stringify(f)} non è fatta di nomi che il sito accetta (999zza, 999zzb…) né di numeri`);
+    if (numeriche.length && diNomi.length) rossi.push(`onda ${o.onda}: le fasce mescolano numeri (${numeriche.map(([n]) => n).join(", ")}) e nomi (${diNomi.map(([n]) => n).join(", ")})`);
+    numeriche.sort((a, b) => a[1][0] - b[1][0]);
+    for (let i = 0; i < numeriche.length; i++) {
+      const [n, [a, b]] = numeriche[i];
       if (!(a <= b)) rossi.push(`${n}: fascia di migrazioni rovesciata ${a}-${b}`);
       if (maxMigrazione !== null && a <= maxMigrazione) rossi.push(`${n}: la fascia ${a}-${b} non parte sopra l'ultima migrazione esistente (${maxMigrazione})`);
-      if (i > 0 && a <= fasce[i - 1][1][1]) rossi.push(`${n}: la fascia ${a}-${b} si sovrappone a quella di ${fasce[i - 1][0]}`);
+      if (i > 0 && a <= numeriche[i - 1][1][1]) rossi.push(`${n}: la fascia ${a}-${b} si sovrappone a quella di ${numeriche[i - 1][0]}`);
+    }
+    diNomi.sort((a, b) => (a[1][0] < b[1][0] ? -1 : a[1][0] > b[1][0] ? 1 : 0));
+    for (let i = 0; i < diNomi.length; i++) {
+      const [n, [a, b]] = diNomi[i];
+      if (!(a <= b)) rossi.push(`${n}: fascia di migrazioni rovesciata ${a}-${b}`);
+      if (ultimaMigrazione !== null && a <= ultimaMigrazione) rossi.push(`${n}: la fascia ${a}-${b} non parte sopra l'ultima migrazione esistente (${ultimaMigrazione || "nessuna"})`);
+      if (i > 0 && a <= diNomi[i - 1][1][1]) rossi.push(`${n}: la fascia ${a}-${b} si sovrappone a quella di ${diNomi[i - 1][0]}`);
+      for (const { dove: chi, fascia: [c, d] } of fasceAltrui) if (eFasciaDiNomi([c, d]) && !(b < c || d < a)) rossi.push(`${n}: la fascia ${a}-${b} si sovrappone a quella di ${chi} (${c}-${d})`);
     }
   }
   return rossi;
@@ -859,15 +1035,18 @@ function coperturaPrima(opz) {
   }
   const repo = repoDi(per.casa, opz);
   const maxMig = per.casa === "sito" ? massimaMigrazione(repo, o.base) : null;
+  const ultimaMig = per.casa === "sito" ? ultimaMigrazione(repo, o.base) : null;
+  const fratelli = per.casa === "sito" ? fasceDeiFratelli(serveCartella(opz), o.creata) : { fasce: [], illeggibili: [] };
   let aperti = null;
   try {
     const reg = leggiRegistro(per.casa, opz);
     aperti = new Set(reg.elenco.filter((d) => statoDi(d) === "aperto").map((d) => chiaveDi(per.casa, d)));
   } catch { /* senza registro il controllo della freschezza resta fuori: lo si dice */ }
-  const rossi = [...rossiPerimetro, ...controllaOnda(o, { candidate, casa: per.casa, maxMigrazione: maxMig, vietati: new Set(per.casa === "macchina" ? CONDIVISI_MACCHINA : []), apertiNelRegistro: aperti })];
+  const rossi = [...rossiPerimetro, ...controllaOnda(o, { candidate, casa: per.casa, maxMigrazione: maxMig, ultimaMigrazione: ultimaMig, fasceAltrui: fratelli.fasce, vietati: new Set(per.casa === "macchina" ? CONDIVISI_MACCHINA : []), apertiNelRegistro: aperti })];
   const attese = [];
   if (aperti === null) attese.push("il registro non si legge: non ho controllato che le voci siano ancora aperte");
-  if (per.casa === "sito" && maxMig === null) attese.push(`non leggo le migrazioni a ${o.base}`);
+  if (per.casa === "sito" && (maxMig === null || ultimaMig === null)) attese.push(`non leggo le migrazioni a ${o.base}`);
+  for (const q of fratelli.illeggibili) attese.push(`non leggo il piano ${q} della stessa campagna: le fasce di migrazioni non sono confrontate con le sue`);
   for (const nome of Object.keys(o.sessioni)) {
     const p = join(serveCartella(opz), "schede", `${nome}.md`);
     if (!existsSync(p)) { attese.push(`manca la scheda ${nome}: prima \`schede\``); continue; }
@@ -999,12 +1178,24 @@ export function giudicaPercorso(p, ctx) {
   // Solo un file NUOVO può essere un temporaneo: un file col punto che c'era già (`.husky/…`, `.github/…`)
   // segue le regole di chi lo possiede. Le cartelle col punto del 5/11 (`.montati/`) erano tutte nuove.
   if (!allaBase && TEMPORANEI.some((re) => re.test(p))) return `${p}: sembra un file temporaneo o di lavoro, non va nel ramo`;
-  if (eMigrazione(p)) {
-    if (allaBase) return `${p}: una migrazione già esistente non si modifica, se ne scrive una nuova`;
-    const n = numeroMigrazione(p);
+  if (eMigrazione(p) && allaBase) return `${p}: una migrazione già esistente non si modifica, se ne scrive una nuova`;
+  // Una fascia numerica (piani vecchi, 1000-1099) giudica i nomi a cifre come prima dell'11/12. Un nome con la
+  // lettera, lì, non è della sessione: il sito rifiuta 1000_, e chi ripiega da solo su 999zza si scontra con le
+  // fasce di nomi delle onde dopo (secondo collaudo dell'11/12). Una fascia di nomi guarda ogni .sql di migrations/.
+  const numerica = eFasciaNumerica(ctx.fascia);
+  if (numerica && eMigrazione(p) && !eMigrazioneNumerata(p)) return `${p}: la fascia di questa sessione è a numeri (${ctx.fascia[0]}-${ctx.fascia[1]}), e un nome con la lettera non è suo: la regia divide un'onda nuova con le fasce di nomi`;
+  if (numerica ? eMigrazioneNumerata(p) : eMigrazione(p)) {
     if (!ctx.fascia) return `${p}: questa sessione non ha una fascia di migrazioni`;
-    if (!(n >= ctx.fascia[0] && n <= ctx.fascia[1])) return `${p}: il numero ${n} è fuori dalla fascia ${ctx.fascia[0]}-${ctx.fascia[1]}`;
-    return null;
+    if (numerica) {
+      const n = numeroMigrazione(p);
+      return n >= ctx.fascia[0] && n <= ctx.fascia[1] ? null : `${p}: il numero ${n} è fuori dalla fascia ${ctx.fascia[0]}-${ctx.fascia[1]}`;
+    }
+    if (!eFasciaDiNomi(ctx.fascia)) return `${p}: la fascia di migrazioni di questa sessione non si legge (${JSON.stringify(ctx.fascia)})`;
+    const [a, b] = ctx.fascia;
+    if (!p.startsWith("migrations/")) return `${p}: il sito applica solo i file di migrations/, una migrazione altrove non la applica nessuno`;
+    if (!RE_NOME_MIGRAZIONE.test(basename(p))) return `${p}: il sito non accetta questo nome: si chiama <nome>_<cosa_fa>.sql, con un nome della fascia ${a}-${b} e la descrizione in minuscole, cifre e «_»`;
+    const nome = prefissoMigrazione(p);
+    return dentroLaFascia(nome, ctx.fascia) ? null : `${p}: il nome ${nome} è fuori dalla fascia ${a}-${b}`;
   }
   if (ctx.suoi.has(p)) return null;
   if (eProva(p)) {
