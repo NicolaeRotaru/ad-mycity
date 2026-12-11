@@ -1,8 +1,12 @@
 ---
 tipo: stato
-aggiornato: 2026-12-11 00:04
+aggiornato: 2026-12-12 00:31
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🔧 **2026-12-12 00:31 — Il cancello delle richieste torna a misurare. La correzione aspetta la tua firma.**
+>
+> Dalle 21:22 di ieri il controllo prima dell'unione diceva «non ho potuto misurare» su ogni richiesta, anche su quelle di sola memoria. La storia tagliata non c'entrava: l'ultima prova da controllare punta al manuale dell'AD, nato il 5 novembre, mentre la sua scheda è nata il 29 luglio. Adesso il guardiano misura dove stava il testo quel giorno, cioè CLAUDE.md. Nella corsa della richiesta il guardiano è verde. Resta una scelta tua: cosa deve dire quando non avrà più prove di quel tipo da controllare. Il dettaglio è in LAVORO-APERTO, voce «Il cancello torna a misurare». Richiesta NicolaeRotaru/ad-mycity#1389.
 
 > 🟢 **2026-12-11 00:04 — Stanotte sono entrate tre modifiche della macchina: due aspettano un tuo passo per lavorare davvero.**
 >

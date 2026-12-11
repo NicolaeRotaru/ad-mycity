@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-11 20:49
+aggiornato: 2026-12-12 00:31
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -404,6 +404,7 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 
 ## 3 · La macchina
 
+- **Il cancello torna a misurare: aspetta la tua firma (aperto 2026-12-12 00:31, richiesta NicolaeRotaru/ad-mycity#1389).** Dalle 21:22 dell'11/12 il controllo «prove, guardiani e typecheck» usciva 2 su ogni richiesta. L'ultima prova da controllare, quella della scheda AR-352, punta al manuale dell'AD. Il manuale è nato il 5/11, dopo la scheda. La cura misura la prova sul file dove stava il testo alla nascita, cioè CLAUDE.md. La scheda della cura è AR-1515. Tocca a te, dopo l'unione, una scelta. Un giorno AR-352 avrà la sua prova che gira. Allora al guardiano resteranno zero prove da controllare, e il cancello tornerà a dire «non ho potuto misurare» su ogni richiesta. Prima strada: il guardiano dice verde se ha letto tutto il registro, e scrive quante schede ha letto. Seconda strada: il guardiano esce dal cancello. Fino alla scelta, AR-352 resta com'è.
 - **La regia dei video AI è unita (aperto 2026-12-11 17:06, unita il 2026-12-11 alle 21:10 con la richiesta d'insieme).** L'hai chiesta tu alle 16:32: tutti i senior del video sanno fare il filmato AI pensato come un regista. Skill `regia-ai`, programma `creativi/generatore/regia.mjs`, colonna `creativi/generatore/suono/colonna-regia.py`, 16 mansionari. Quando vuoi: il filmato di prova del reparto in `creativi/generatore/piani/prova-regia-serranda/` costa circa 2,7 $ e 3 ore, e serve la tua firma; la frase finale «Teniamo su le saracinesche. Insieme.» non è decisa. Tocca a te anche una scelta (2026-12-11 17:08): il filtro delle scene con più persone è al terzo collaudo rosso. Le strade sono restringere, semplificare o contare le persone sull'immagine chiave; io raccomando restringere. Referto del collaudo: `consegne/video/2026-12-11-regia-ai/collaudo.md`.
 - **I fili arancioni dell'Ufficio sono tolti: unito il 2026-12-11 alle 21:10 con la richiesta d'insieme.** La richiesta è NicolaeRotaru/ad-mycity#1379, aperta il 2026-12-11 alle 18:09 ed entrata con la richiesta d'insieme della sera. Quando scegli un senior, la pianta non disegna più i fili verso i colleghi. La scheda dice per intero a chi passa il lavoro, e perché. Un collaudatore separato l'ha provata col Pannello vero: regge. Su un telefono vero non l'ha provata nessuno. Resta un difetto minore: nessuna prova guarda la scheda (AR-1495).
 - **Da oggi all'01:00 ogni richiesta di unione ha un controllo rosso (trovato 2026-12-11 12:10).** È scaduta l'esenzione di `cervello/round2-applica.mjs`, che finora hai sempre rinnovato tu. Tocca a te: rinnovarla con un perché nuovo, o far partire la cura AR-969 che permette di togliere il file.
