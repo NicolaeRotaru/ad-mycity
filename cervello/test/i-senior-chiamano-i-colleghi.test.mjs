@@ -703,8 +703,11 @@ await prova("ottavo collaudo: la @ scritta male non fa crollare il lettore, l'es
     assert.ok(r.scartate.some((x) => x.riga === riga && /scrittore/.test(x.motivo)), `${riga}: ${JSON.stringify(r.scartate)}`);
   }
   // fuori dalla chiusura: «@collega:» e il nome senza @ col punto del modello sono avvisi; il trattino lungo è un'etichetta
-  const fuori = leggi("🤝 CHIEDO A: @lettore · il claim · a.md\n\n**Dettagli tecnici**\n- per lo sconto serve anche @scrittore: controlla il margine\n- scrittore · ricontrolla il margine · m.md\n- libero — il volantino va in stampa lunedì");
-  assert.deepEqual(fuori.scartate.map((x) => x.riga), ["- per lo sconto serve anche @scrittore: controlla il margine", "- scrittore · ricontrolla il margine · m.md"], JSON.stringify(fuori));
+  const fuori = leggi("🤝 CHIEDO A: @lettore · il claim · a.md\n\n**Dettagli tecnici**\n- per lo sconto serve anche @scrittore: controlla il margine\n- scrittore · ricontrolla il margine · m.md\n- libero — il volantino va in stampa lunedì\n⏳ @scrittore ricontrolla il margine dopo lo sconto\n- ✅ scrittore · il margine va rifatto");
+  assert.deepEqual(fuori.scartate.map((x) => x.riga), ["- per lo sconto serve anche @scrittore: controlla il margine", "- scrittore · ricontrolla il margine · m.md", "⏳ @scrittore ricontrolla il margine dopo lo sconto", "- ✅ scrittore · il margine va rifatto"], JSON.stringify(fuori));
+  // la virgola davanti alla @ chiude il lavoro del primo anche senza il punto del modello dopo il secondo nome
+  const virgola = leggi("🤝 CHIEDO A: @lettore · copertina, @scrittore il margine");
+  assert.deepEqual(virgola.valide.map((v) => [v.senior, v.cosa]), [["lettore", "copertina"]], JSON.stringify(virgola));
   // «nessuno» dentro il lavoro chiesto non è un «nessuno»
   assert.equal(leggi("🤝 CHIEDO A: inventato — nessuno sconto oltre il 10%").scartate.length, 1, "la richiesta storta col nome che non è un senior ha il suo avviso");
   for (const nessuno of ["nessuno", "(nessuno)", "per ora nessuno", "Nessuno, grazie", "non serve nessuno, ho già sentito", "niente"]) assert.deepEqual(leggi(`🤝 CHIEDO A: ${nessuno}`), { valide: [], scartate: [], tetto: 5 }, nessuno);
@@ -751,7 +754,7 @@ await prova("il freno ferma i lanci veri in ogni forma e lascia passare la parol
     'screen -ls; grep -rn "claude -p" cervello/', 'flock -n /tmp/l.lock node cervello/giro.mjs && echo "claude -p finito"',
     'flock /tmp/l -c "npm test"; echo "claude -p"', 'flock /tmp/mycity.lock git commit -m "claude --agent: rimosso il flag vecchio"',
     'watch -n 5 pgrep -af "claude -p"', "cat > nota.md <<'FINE-NOTA'\nclaude -p x\nFINE-NOTA", String.raw`find . -name "*.md" -exec grep -l claude {} \;`,
-    "taskset -c 0 make", "doas ls", "git log --exec x",
+    "taskset -c 0 make", "doas ls", "git log --exec x", 'flock /tmp/l make; grep -c "claude -p" log.txt', 'su - nicola; grep -c "claude -p" f',
   ];
   for (const c of ferma) assert.equal(C.lanciaUnCapo(c), true, `deve fermare: ${JSON.stringify(c)} → ${JSON.stringify(C.partiEseguite(c))}`);
   for (const c of passa) assert.equal(C.lanciaUnCapo(c), false, `deve passare: ${JSON.stringify(c)} → ${JSON.stringify(C.partiEseguite(c))}`);
