@@ -222,6 +222,17 @@ Se va bene: il negozio ci aggiunge come gestori; l'AD prepara la scheda completa
 - **Colore:** 🔴 (messaggio a un negozio reale; la modifica della scheda Google vera e del suo indirizzo passa dal suo sì)
 - **Reparto:** seo
 - **Dettagli tecnici:** negozio `c0b240c0-2a86-4218-9d0f-5154f08ff929`, assente da `analisi_negozi`. Campo `profiles.store_address` = «Via Calzolai, 25, 29100 Piacenza PC» (SELECT dell'AD, 2026-12-11 12:18). Causa del canale Google vuoto: `mycity/lib/agenzia/analisi.ts:63-65`. Non duplica la card 265 (chiavi Google Places e DataForSEO): questa è il lavoro a mano sul solo negozio faro. Consegna: `consegne/seo/2026-12-11-schede-google-controllo-a-mano.md`. Lavoro trovato t-b2a5a7.
+### 🟡 #352 — Decidi se tenere in sospeso o archiviare due idee ferme per Pane Quotidiano · ⏳ accodata 2026-12-11 12:22 · @builder-automazioni
+
+Ho smistato un file di mosse che il Pannello non mostrava: 39 voci scritte fra l'1 luglio e il 24 agosto. 36 su 39 erano superate o già passate da te. Restano due idee, mai arrivate su una tua card, tutte e due per Pane Quotidiano:
+- A. Il kit per la vetrina: QR in cassa, adesivo sul vetro, sacchetti col marchio. I file sono pronti. Manca il preventivo della tipografia: la spesa la firmi tu, dopo.
+- B. Il bollino «Negozio verificato»: cinque criteri scritti a luglio. Sono identità vera, negozio attivo, pagamenti sicuri, consegna provata, regole rispettate. Pane Quotidiano non li passa ancora: oggi alle 12:23 carta e versamenti sono spenti, e gli ordini consegnati sono 0 su 6 (letti dal database).
+Tutte e due aspettano la stessa cosa: il primo ordine vero consegnato. «ok 352 A,B» le tiene in sospeso fino a quel giorno. «no 352» le archivia. Si può scegliere una lettera sola.
+
+Cosa cambia: con il sì, il giorno del primo ordine consegnato di Pane Quotidiano ti arrivano subito le card della stampa e del bollino, senza ripartire da zero.
+Se va bene: quel giorno chiedo un preventivo a una tipografia di Piacenza e ricontrollo i cinque criteri del bollino sui dati veri.
+
+Dettagli: erano A35 (kit) e A24 + A39 (bollino) in `MyCity-Vault/90-Memoria-AI/AZIONI-PRONTE.md`. I rimandi «#38», «#48», «#49», «#51» dentro quei blocchi usano la numerazione di luglio, oggi riusata da altre card. File pronti: `consegne/vendite/2026-07-20-playbook-capillarita.md`, `consegne/trust-safety/2026-07-20-playbook-badge-negozio-verificato.md`. Non ricontrollato oggi: se il sito mostra ancora «Verificato» a tutti i negozi (difetto scritto in A39 a luglio). Ricontrollato dall'AD l'11/12 alle 12:23 sul database del marketplace: `stripe_charges_enabled` e `stripe_payouts_enabled` false, 0 ordini `DELIVERED` su 6 del venditore. Smistamento intero: `consegne/builder-automazioni/2026-12-11-voci-ferme-azioni-pronte.md`.
 
 ---
 
