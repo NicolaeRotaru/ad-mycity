@@ -43,3 +43,5 @@ Il cartellino dice solo quello che i senior timbrano. Un senior che lavora senza
 - 2026-12-11 12:14 · @cro · FATTO · correzione del promemoria carrelli + prova, PR su mycity
 - 2026-12-11 12:16 · @seo · FACCIO · chiudere il lavoro t-seo-gbp (scheda Google di MyCity, card 345) dopo il fatto seo.ambito
 - 2026-12-11 12:18 · @seo · FATTO · t-seo-gbp fermato (non fatto): nota in consegne/seo/2026-12-11-chiusura-scheda-google-mycity.md
+- 2026-12-11 12:13 · @seo · FACCIO · prodotti del negozio scritti dal server nella pagina negozio (t-7cfd9d)
+- 2026-12-11 12:20 · @seo · FATTO · bozza mycity#441: prodotti della pagina negozio precaricati dal server, prova scritta ma non eseguita
