@@ -186,7 +186,10 @@ export async function leggiSearchConsole(cred, proprieta = PROPRIETA_DEFAULT, ad
 async function main() {
   // Come gli altri sensori: lanciato a mano, prende le chiavi da cervello/vps/.env (se c'è).
   // Le variabili già nell'ambiente vincono, quindi `GSC_SERVICE_ACCOUNT_JSON= node …` resta spento.
-  await import("./git-github.mjs").catch(() => {});
+  await import("./git-github.mjs").catch((e) => {
+    // Senza il caricatore delle chiavi si va avanti con l'ambiente: lo si dice, non lo si ingoia.
+    console.error(`⚠️  chiavi di cervello/vps/.env non caricate: ${e?.message || e}`);
+  });
   const proprieta = (process.env.GSC_PROPRIETA || "").trim() || PROPRIETA_DEFAULT;
   const base = { sensore: "search-console", quando: oraPiacenza(), proprieta };
   const chiave = leggiChiave();
