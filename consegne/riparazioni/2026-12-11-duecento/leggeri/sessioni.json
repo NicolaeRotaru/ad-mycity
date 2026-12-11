@@ -91,5 +91,18 @@
    "aperta": "2026-12-11 23:44"
   }
  },
- "collaudatori": {}
+ "collaudatori": {
+  "K08": {
+   "id": "session_015BmpnW5cj2TY2NjWfzi9vF",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-k08",
+   "partenza": "b391847693723e5aa90705445cda5617758b1b1f",
+   "riparatori": [
+    "R02",
+    "R10",
+    "R11"
+   ],
+   "titolo": "K08",
+   "aperta": "2026-12-12 00:31"
+  }
+ }
 }
