@@ -25,3 +25,4 @@ tests/unit/riparazione-r01-primo-messaggio-avvisa-senza-perdersi.test.ts · R03 
 tests/unit/il-rilascio-non-riallinea-da-solo-un-database-rimasto-indietro.test.ts · R10 · sua (nomina lo script di R10) · 11:08
 tests/unit/il-rilascio-pubblica-solo-l-ultimo-commit-di-main.test.ts + onda3-r01-002-rilascio-dietro-interruttore.test.ts · R10-002 · serve_file_altrui (la prima è altrui per la guardia)
 # Per Nicola all'unione: R10-001 rende il freno del sito «fallisce chiuso»: senza ad-mycity accanto una sessione del sito ha Agent, Task e Workflow bloccati.
+tests/unit/riparazione-r09-pulsante-tu-sopra-la-cassa.test.ts · R10 · comune (globals.css di R08) · 11:18
