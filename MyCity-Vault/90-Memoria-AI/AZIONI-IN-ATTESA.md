@@ -31,7 +31,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #339 — Decidi come trattiamo i dati delle attività che gli agenti vanno a trovare · ⏳ accodata 2026-12-11 17:18 · @dpo
+### 🔴 #365 — Decidi come trattiamo i dati delle attività che gli agenti vanno a trovare · ⏳ accodata 2026-12-11 17:18 · @dpo
 
 La pagina privacy del sito ha una parte nuova. Dice alle attività mai iscritte da dove prendiamo i loro dati (la mappa libera OpenStreetMap) e chi li vede (gli agenti sul telefono, l'amministratore, tre fornitori tecnici). Per essere vera fino in fondo servono tre tue decisioni e un controllo prima delle telefonate.
 - **Avvisarle una per una: il dpo raccomanda di no.** Sono 671, e 582 non hanno nemmeno un telefono. Basta la pagina pubblica più una frase detta a voce dall'agente al primo contatto (testo pronto nella consegna).
