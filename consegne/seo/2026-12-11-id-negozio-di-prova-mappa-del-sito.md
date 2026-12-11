@@ -22,12 +22,15 @@ La pagina «Chi siamo» conta i negozi veri: 2 invece di 3, letti dalla vista pu
 La vetrina dei negozi lo mostra ancora: per quello serve la card 282, che è tua.
 
 ## Cosa devi fare
-Guardare la richiesta di unione sul sito e unirla, se ti va bene. Unirla pubblica subito il sito vero.
+Guardare la richiesta di unione sul sito e unirla, se ti va bene: https://github.com/NicolaeRotaru/mycity/pull/439. Unirla pubblica subito il sito vero.
 Quando vuoi: archiviare il negozio di prova dal pannello di amministrazione (card 282, rossa, ancora in attesa).
 
 ## Cosa non ho verificato
 Non ho visto la mappa del sito pubblicata: cambia solo dopo l'unione e la pubblicazione.
 Non ho dati di Search Console: non so se Google ha già letto la pagina del negozio di prova.
+La suite di prove del sito non è girata: in questa sessione il registro dei pacchetti npm è bloccato dalla rete.
+La mappa del sito l'ho provata con un banco fatto a mano: rossa senza la correzione, verde con la correzione.
+La pagina «Chi siamo» non l'ho fatta girare: il banco a mano non legge i file .tsx.
 
 ## Il controllo nel database (sola lettura, 11/12/2026 12:15 ora di Piacenza)
 La vista pubblica dei negozi ha 3 righe:
