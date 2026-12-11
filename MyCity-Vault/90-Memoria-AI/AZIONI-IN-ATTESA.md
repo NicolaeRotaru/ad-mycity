@@ -31,6 +31,21 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #339 — Decidi come trattiamo i dati delle attività che gli agenti vanno a trovare · ⏳ accodata 2026-12-11 17:18 · @dpo
+
+La pagina privacy del sito ha una parte nuova. Dice alle attività mai iscritte da dove prendiamo i loro dati (la mappa libera OpenStreetMap) e chi li vede (gli agenti sul telefono, l'amministratore, tre fornitori tecnici). Per essere vera fino in fondo servono tre tue decisioni e un controllo prima delle telefonate.
+- **Avvisarle una per una: il dpo raccomanda di no.** Sono 671, e 582 non hanno nemmeno un telefono. Basta la pagina pubblica più una frase detta a voce dall'agente al primo contatto (testo pronto nella consegna).
+- **Per quanto teniamo le attività uscite dalla lista: il dpo propone 12 mesi, poi si cancellano.** Oggi non si cancella niente e la pagina lo dice. Dopo il tuo sì serve una piccola modifica tecnica.
+- **Una lettera di riservatezza firmata dai 4 agenti attivi.** La pagina dice che sono «tenuti alla riservatezza»: senza lettera è vero a metà. Si manda solo col tuo via.
+- **Il controllo del Registro pubblico delle opposizioni prima di chiamare gli 89 numeri presi dalla mappa.** Telefonare per proporre il servizio è pubblicità con operatore. Il dpo chiede il parere di legale-privacy prima di partire.
+
+Cosa cambia: una ditta individuale che riceve la telefonata di un agente trova online chi l'ha cercata e come dire di no. Così evitiamo che quella telefonata diventi un reclamo al Garante.
+Se va bene: il dpo scrive la frase finale per gli agenti e la lettera da firmare, e tech mette la cancellazione dopo 12 mesi nella pulizia notturna del sito.
+
+Dettagli: consegna `consegne/dpo/2026-12-11-informativa-fila-attivita.md`; sezione 10 di `app/privacy/page.tsx` nella richiesta di unione NicolaeRotaru/mycity#447; tabella `clienti_da_visitare` letta l'11/12 alle 17:12 (671 righe, 89 telefoni). Lavori t-acb868 (chiuso) e t-fbf8f2 (registro dei trattamenti, preso dal dpo entro il 15/1/2027). Da verificare anche chi ospita n8n (il server di n8n risponde da sliplane.app) e se la lista che arriva su Telegram contiene telefoni: oggi la pagina non nomina né l'uno né l'altro.
+
+---
+
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
 I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare adesso: un ordine fermo, un lavoro trovato, una promessa scaduta. Oggi è tutto costruito e spento. Si accende in due tempi.
