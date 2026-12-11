@@ -1,8 +1,12 @@
 ---
 tipo: stato
-aggiornato: 2026-12-11 00:04
+aggiornato: 2026-12-12 00:15
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🔧 **2026-12-12 00:15 — Ieri sono stati risolti 113 difetti fra sito e macchina.**
+>
+> Sul sito sono 82. La campagna ne aveva dati 188 ai riparatori, e altri 5 erano già a posto. Sono passati dal collaudo e dal controllo finale. Vanno online solo quando unisci la richiesta della campagna. Mentre riparavano, le sessioni hanno trovato 140 difetti nuovi, quasi tutti minori. La campagna è costata circa 540 $, circa il 18% della settimana. Alle 23:18 hai scelto la terza onda: 126 dei 165 difetti delicati leggeri sono al lavoro, e se ne attendono fra 32 e 67. Sulla macchina, alle 21:22 è entrata la riparazione di 50 difetti: 31 per intero e 19 a metà. Alle 00:03 hai fatto partire tutti i collaudi in sospeso, in sei sessioni nuove. Il primo verdetto è arrivato: il tetto tolto a «Chiedi all'AD» regge.
 
 > 🟢 **2026-12-11 00:04 — Stanotte sono entrate tre modifiche della macchina: due aspettano un tuo passo per lavorare davvero.**
 >
