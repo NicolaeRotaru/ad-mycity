@@ -244,3 +244,4 @@
 2026-12-11 19:05 · K06 · segnale «finita» dal verdetto di solo R12 (92cd0d3); R13 ancora in collaudo, arriva con send_message · segnale segnato
 2026-12-11 19:32 · K06 · BLOCKED dalle 19:10 su un permesso Bash (un revisore di R13), 21,34 $ e 324 mila token · interrotto, detto di non rilanciare il comando e di consegnare R13 adesso (oltre il 70% del tetto)
 2026-12-11 19:37 · K06 · verdetto finale 726a241 (R12 e R13): R13-010 e R13-007 rompe_altro, 001 e 005 senza verdetto · 22,26 $ · regia ottavo passa la mano (passaggio 8)
+2026-12-11 19:45 · regia nono · presa la mano · K06 verdetto copiato, valida-collaudo ✅, K06 e regia ottavo archiviati · K07 aperto (session_015BmpnVvUYtLzqvZX46TRed) solo per R13-001, 004, 005 · R13-010 (64dd777f) e R13-007 (31d2f562) da annullare all'unione

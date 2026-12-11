@@ -1,5 +1,5 @@
 {
- "regista": "session_015BmpnYkvAuneTYzHtE8feD",
+ "regista": "session_015BmpnWQS4xR9HDq3epqijM",
  "sha_regista": "35efb780351f850002b0f20ef32017cbad3fc15e",
  "sessioni": {
   "R01": {
@@ -284,10 +284,21 @@
    ],
    "titolo": "K06",
    "aperto": "2026-12-11 18:44",
-   "nota": "R12 (92cd0d3): 3 reggono, 4 parziali. R13 (726a241): 4 reggono, 010 e 007 rompe_altro, 004 parziale, 001 e 005 senza verdetto (revisore fermo su un permesso, interrotto alle 19:32). 20 nati minori. Senza ultracode, tetto 30 $. Copie ../wt-k06* da togliere, poi archiviare",
+   "nota": "R12 (92cd0d3): 3 reggono, 4 parziali. R13 (726a241): 4 reggono, 010 e 007 rompe_altro, 004 parziale, 001 e 005 senza verdetto (revisore fermo su un permesso, interrotto alle 19:32). 20 nati minori. Senza ultracode, tetto 30 $. Copie ../wt-k06* da togliere, poi archiviare; archiviato 19:45 dalla regia nono (costo finale 22,26 $)",
    "costo_usd": 22.26,
    "verdetto": "726a2418eb8ab3490872c964ffd3a815e9278e71",
    "finita": true
+  },
+  "K07": {
+   "id": "session_015BmpnVvUYtLzqvZX46TRed",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-k07",
+   "partenza": "887e81b2a1fa18e85673b018344f8d86f0c420c6",
+   "riparatori": [
+    "R13"
+   ],
+   "titolo": "K07",
+   "aperto": "2026-12-11 19:45",
+   "nota": "solo R13-001, R13-004, R13-005 (senza verdetto da K06); senza ultracode, tetto 15 $, al massimo 3 subagenti"
   }
  },
  "regista_prima": "session_015BmpnWcFiA5P1NKPp9d4Ft",
@@ -327,9 +338,10 @@
  "sha_regista_onda_2": "3d4907d0914fbefc7211900f78a0d40e737d7a71",
  "regista_quinto_costo_usd": 11.0,
  "regista_sesto": "session_015BmpnXCWEgaTY7N9YPGNwN",
- "regista_sesto_costo_usd": 5.91,
+ "regista_sesto_costo_usd": 7.7,
  "regista_settimo": "session_015BmpnVPMoCxFPnatx3SnvW",
  "regista_settimo_costo_usd": 5.06,
  "regista_ottavo": "session_015BmpnYkvAuneTYzHtE8feD",
- "regista_ottavo_costo_usd": 6.0
+ "regista_ottavo_costo_usd": 7.91,
+ "regista_nono": "session_015BmpnWQS4xR9HDq3epqijM"
 }
