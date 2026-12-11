@@ -71,6 +71,7 @@ import { fileURLToPath } from "node:url";
 import { verdettoDelDelta } from "./sorvegliante.mjs";
 import { percorsiDaGit } from "./percorsi-git.mjs";
 import { gitEsegui } from "./git-github.mjs";
+import { CARTELLINO_REL } from "./timbra.mjs";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 const REPO = dirname(QUI);
@@ -293,6 +294,16 @@ export function righeTetto({ giro = TETTO_GIRI_ROSSI, rossi = TETTO_GIRI_ROSSI, 
 const git = (args, cwd = REPO) => gitEsegui(args, cwd, {}, { grezzo: true }).toString("utf8");
 
 /**
+ * I file che non sono lavoro da collaudare. Il cartellino: ci scrive da sola la guardia di prima della mossa a ogni
+ * chiamata di un senior (dall'11/12/2026), e ci timbrano i senior. Contato come lavoro, ogni turno in cui l'AD
+ * consulta un senior che non scrive niente chiedeva un collaudo, e la chiamata del collaudatore cambiava l'impronta:
+ * il collaudo non risultava mai superato (collaudo dell'11/12/2026, lente B).
+ */
+export const FUORI_DAL_LAVORO = [CARTELLINO_REL];
+const ESCLUSI = [":(top)", ...FUORI_DAL_LAVORO.map((p) => `:(top,exclude)${p}`)];
+const dentroIlLavoro = (f) => !FUORI_DAL_LAVORO.includes(String(f).replace(/\\/g, "/"));
+
+/**
  * Lo stato del lavoro rispetto a un punto di partenza. `null` = git non risponde: cieco, non verde.
  */
 export function statoDelLavoro(da = null, cwd = REPO) {
@@ -300,13 +311,14 @@ export function statoDelLavoro(da = null, cwd = REPO) {
   let nonCommittato;
   try {
     testa = git(["rev-parse", "HEAD"], cwd).trim();
-    nonCommittato = git(["diff", "HEAD"], cwd);
+    // Senza file esclusi cambiati, l'uscita è identica a `git diff HEAD`: le impronte già scritte restano valide.
+    nonCommittato = git(["diff", "HEAD", "--", ...ESCLUSI], cwd);
   } catch {
     return null;
   }
   let nomi = [];
   try {
-    nomi = percorsiDaGit(["diff", da || "HEAD", "--name-only"], { cwd });
+    nomi = percorsiDaGit(["diff", da || "HEAD", "--name-only"], { cwd }).filter(dentroIlLavoro);
   } catch {
     // Il punto di partenza può non esistere più (rebase): il lavoro lo raccontano comunque il
     // diff non committato e i file nuovi — un perimetro più stretto dichiarato, non un errore.
@@ -314,7 +326,7 @@ export function statoDelLavoro(da = null, cwd = REPO) {
   }
   let nuovi = [];
   try {
-    nuovi = percorsiDaGit(["ls-files", "--others", "--exclude-standard"], { cwd }).map((f) => {
+    nuovi = percorsiDaGit(["ls-files", "--others", "--exclude-standard"], { cwd }).filter(dentroIlLavoro).map((f) => {
       try {
         const s = statSync(join(cwd, f));
         return { file: f, dim: s.size, quando: Math.round(s.mtimeMs) };

@@ -178,11 +178,15 @@ test("l'affido nasce solo quando parte un senior della squadra, e chi chiede è 
   // Se a chiamare è un senior della squadra, il filo parte da lui; un nome fuori squadra resta all'AD.
   assert.equal(affidoDa(ev({ subagent_type: "montatore-video", description: "Monta" }, { agent_type: "ai-video" }), nomi).senior, "ai-video");
   assert.equal(affidoDa(ev({ subagent_type: "tech", description: "x" }, { agent_type: "Explore" }), nomi).senior, "AD");
+  // Un senior che chiama se stesso non è una chiamata a un collega, e non va messa in conto all'AD (collaudo lente A).
+  assert.equal(affidoDa(ev({ subagent_type: "tech", description: "x" }, { agent_type: "tech" }), nomi), null);
+  // Una descrizione di soli segni invisibili: la riga nasce lo stesso e dice a chi.
+  assert.equal(affidoDa(ev({ subagent_type: "dpo", description: "\u200B\u2060\uFEFF<!-- -->" }), nomi).cosa, "un lavoro per dpo");
 });
 
-test("la guardia scrive l'affido nel cartellino, e lo scrive fuori dal vault vero quando la memoria è deviata", async () => {
+test("la guardia scrive l'affido nel cartellino, e lo scrive fuori dal vault vero quando la memoria è deviata", async (t) => {
   const { spawnSync } = await import("node:child_process");
-  const { mkdtempSync, readFileSync, existsSync } = await import("node:fs");
+  const { mkdtempSync, readFileSync, existsSync, rmSync } = await import("node:fs");
   const { tmpdir } = await import("node:os");
   const { join, dirname } = await import("node:path");
   const { fileURLToPath } = await import("node:url");
@@ -192,6 +196,9 @@ test("la guardia scrive l'affido nel cartellino, e lo scrive fuori dal vault ver
   const prima = existsSync(vero) ? readFileSync(vero, "utf8") : null;
   // La sabbiera della memoria (casa-memoria.mjs): anche una guardia rotta che puntasse al file vero scriverebbe qui.
   const sabbia = mkdtempSync(join(tmpdir(), "affido-"));
+  const sabbia2 = mkdtempSync(join(tmpdir(), "affido-"));
+  // Le sabbiere si tolgono a fine prova: prima ne restavano due in /tmp a ogni giro (collaudo lente A).
+  t.after(() => [sabbia, sabbia2].forEach((d) => rmSync(d, { recursive: true, force: true })));
   const env = { ...process.env, MYCITY_MEMORIA_ROOT: sabbia };
   delete env.CARTELLINO_FILE;
   delete env.MYCITY_MEMORIA_SOLA_LETTURA;
@@ -210,7 +217,6 @@ test("la guardia scrive l'affido nel cartellino, e lo scrive fuori dal vault ver
   assert.match(righe[0], /^- \d{4}-\d{2}-\d{2} \d{2}:\d{2} · @AD · AFFIDA-A · @tech · Collaudo dei fili$/);
   assert.equal(existsSync(vero) ? readFileSync(vero, "utf8") : null, prima, "la prova ha scritto nel cartellino vero");
   // In sola lettura la guardia non scrive, e il senior parte lo stesso.
-  const sabbia2 = mkdtempSync(join(tmpdir(), "affido-"));
   const r = spawnSync(process.execPath, [guardia, "--hook"], {
     input: JSON.stringify({ hook_event_name: "PreToolUse", tool_name: "Agent", tool_input: { subagent_type: "tech", description: "x" } }),
     env: { ...env, MYCITY_MEMORIA_ROOT: sabbia2, MYCITY_MEMORIA_SOLA_LETTURA: "1" },

@@ -14,7 +14,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { COL, NOME_ST } from "./disegno/base";
 import { disegnaInPiedi } from "./disegno/persone";
 import type { Lettera, ProfiloCorto } from "@/lib/ufficio/dal-vivo";
-import type { Filo } from "@/lib/ufficio/stato";
+import { fraseSenzaFili, periodoFili, type Filo, type FiliDi } from "@/lib/ufficio/stato";
 
 const MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
 export function giornoBreve(g: string): string {
@@ -60,7 +60,7 @@ type Props = {
   dove: string | null;
   onCollega: (nome: string) => void;
   /** A chi ha chiesto lavoro e chi l'ha chiesto a lui negli ultimi 30 giorni (stato.ts, `filiDi`). null = dato che non arriva. */
-  fili?: { chiesti: Filo[]; daChi: Filo[] } | null;
+  fili?: FiliDi | null;
   onChiudi: () => void;
   compito: ReactNode;
   /** Il posto per la scrivania del senior e i lavori che ha trovato da solo (#1267). */
@@ -155,11 +155,14 @@ export default function Scheda({ nome, profilo, lettera, serie, giorni, dove, on
       </div>
 
       {/* I fili della pianta, scritti (Nicola, 11/12/2026): a chi ha chiesto lavoro davvero, non la rubrica qui sotto. */}
-      {fili && fili.chiesti.length > 0 && <ElencoFili titolo="Ha chiesto lavoro a · ultimi 30 giorni" lista={fili.chiesti} onCollega={onCollega} />}
-      {fili && fili.chiesti.length === 0 && (
-        <p className="m-0 text-[13px] leading-[1.5] text-[#b5a998]">Negli ultimi 30 giorni non ha chiesto lavoro a nessun collega: per questo sulla pianta non ha fili.</p>
+      {/* Un elenco vuoto non vuol dire «nessuno»: la frase dice cosa è annotato e da quando (collaudo lente A, 11/12). */}
+      {fili && fili.chiesti.length > 0 && (
+        <ElencoFili titolo={`Ha chiesto lavoro a · ${periodoFili(fili.dal, Date.now())}`} lista={fili.chiesti} onCollega={onCollega} />
       )}
-      {fili && fili.daChi.length > 0 && <ElencoFili titolo="Gli hanno chiesto lavoro · ultimi 30 giorni" lista={fili.daChi} onCollega={onCollega} />}
+      {fili && fili.chiesti.length === 0 && <p className="m-0 text-[13px] leading-[1.5] text-[#b5a998]">{fraseSenzaFili(fili.dal, Date.now())}</p>}
+      {fili && fili.daChi.length > 0 && (
+        <ElencoFili titolo={`Gli hanno chiesto lavoro · ${periodoFili(fili.dal, Date.now())}`} lista={fili.daChi} onCollega={onCollega} />
+      )}
 
       {!!P?.sa.length && (
         <div className="flex flex-col gap-[8px]">

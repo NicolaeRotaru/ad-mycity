@@ -135,3 +135,19 @@ test("la scheda ha tutta la rubrica di chi passa il lavoro a chi, col motivo int
     }
   assert.ok(voci > 700, `solo ${voci} passaggi nella squadra: il file della squadra sembra vuoto`);
 });
+
+test("un affido dell'AD non porta nessuno in sala riunioni: i fili collegano due scrivanie", () => {
+  // Collaudo dell'11/12: letto come passaggio, l'AD e i senior chiamati finivano tutti in sala, e i fili collegavano
+  // sedie a pochi pixel. Un passaggio vero accanto ci va ancora: la prova guarda il tipo, non tace su tutto.
+  const pv = postiVeri({
+    eventi: [
+      { quando: fa(0.2 * UN_ORA), chi: "AD", tipo: "affida", verso: "analista" },
+      { quando: fa(0.3 * UN_ORA), chi: "AD", tipo: "affida", verso: "finanza" },
+      { quando: fa(0.4 * UN_ORA), chi: "seo", tipo: "passa", verso: "vendite" },
+    ],
+    profili: {},
+    haPosto,
+    adesso: ADESSO,
+  });
+  assert.deepEqual(pv, { seo: "R", vendite: "R" });
+});

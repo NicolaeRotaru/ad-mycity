@@ -48,7 +48,14 @@ export type SchedaSenior = {
   verso?: string | null; // a chi ha passato il lavoro (nome del collega o «nicola»)
 };
 
-export type TipoEvento = "inizia" | "consegna" | "passa" | "chiede" | "errore" | "annullato" | "in-coda" | "nota";
+export type TipoEvento = "inizia" | "consegna" | "passa" | "affida" | "chiede" | "errore" | "annullato" | "in-coda" | "nota";
+
+/**
+ * Una riga AFFIDA-A: la scrive da sola la guardia di prima della mossa quando l'AD chiama un senior (dall'11/12/2026).
+ * Conta per i fili e per le ultime mosse. NON conta come riga scritta a mano nel registro, né come traccia nel battito:
+ * chi conta tutte le righe la scambierebbe per lavoro segnato dall'AD (collaudo dell'11/12, catalogo I-36).
+ */
+export const eAffido = (tipo: string) => /^AFFIDA/i.test(String(tipo ?? "").trim());
 export type Evento = { quando: string; chi: string; tipo: TipoEvento; verso: string | null; testo: string; fonte: "sala" | "cartellino" | "lavori" };
 
 export type Coda = {
@@ -78,6 +85,12 @@ export type Ufficio = {
    * le richieste a lui stanno nella coda delle firme.
    */
   fili: Record<string, Filo[]>;
+  /**
+   * La prima riga AFFIDA-A del cartellino (ISO), null se non ce n'è nessuna. Prima di quel giorno le chiamate non si
+   * annotavano: un elenco vuoto non vuol dire «nessuno» (collaudo lente A dell'11/12: la scheda dell'AD lo affermava
+   * con 21 lavori di 9 senior nella stessa finestra).
+   */
+  filiDal: string | null;
   fonti: { sala: boolean; lavori: boolean; quaderni: boolean };
 };
 
@@ -198,6 +211,7 @@ export function calcolaUfficio(input: {
   const perChi: Record<string, number> = {};
   let ultimaSala: { t: number; iso: string } | null = null;
   const fili = new Map<string, Map<string, { volte: number; t: number; iso: string }>>();
+  let primoAffido: { t: number; iso: string } | null = null;
   const aggiungi = (chi: string, s: Omit<Segnale, "n">) => {
     if (chi === "nicola") return;
     if (!segnali.has(chi)) segnali.set(chi, []);
@@ -215,12 +229,13 @@ export function calcolaUfficio(input: {
     let testo = r.msg;
     if (r.tipo.startsWith("FACCIO")) tipo = "inizia";
     else if (r.tipo.startsWith("FATTO")) tipo = "consegna";
-    else if (r.tipo.startsWith("PASSO") || r.tipo.startsWith("AFFIDA")) {
-      // AFFIDA-A (dall'11/12/2026) si legge come un passaggio: chi chiama un collega gli passa un lavoro.
+    else if (r.tipo.startsWith("PASSO") || eAffido(r.tipo)) {
       const [primo, ...resto] = r.msg.split("·");
       verso = normalizzaChi(primo, rosterSet);
       // «PASSO-A @collega» che non è nella squadra: resta un passaggio all'AD, non un omino inventato.
-      tipo = verso === "nicola" ? "chiede" : "passa";
+      // Un affido non è un passaggio: il collega lavora subito, nessuno dei due va in sala riunioni, chi chiama
+      // non «ha consegnato» (collaudo dell'11/12: con «passa» tutti finivano in sala e i fili sparivano).
+      tipo = eAffido(r.tipo) ? "affida" : verso === "nicola" ? "chiede" : "passa";
       testo = resto.join("·").trim() || r.msg;
       // Per i fili vale solo un AD scritto davvero: un nome fuori squadra non diventa un filo verso l'AD.
       if (verso === "AD" && !/^\s*@?ad\s*$/i.test(primo)) versoFilo = null;
@@ -232,6 +247,7 @@ export function calcolaUfficio(input: {
       versoFilo = verso;
     }
     const fonte = r.fonte ?? "sala";
+    if (eAffido(r.tipo) && (!primoAffido || t < primoAffido.t)) primoAffido = { t, iso };
     if (versoFilo && versoFilo !== "nicola" && versoFilo !== chi && t >= adesso - GIORNI_FILI * GIORNO && t <= adesso + 10 * 60_000) {
       const miei = fili.get(chi) ?? new Map<string, { volte: number; t: number; iso: string }>();
       const f = miei.get(versoFilo);
@@ -243,8 +259,11 @@ export function calcolaUfficio(input: {
       fili.set(chi, miei);
     }
     aggiungi(chi, { t, quando: iso, cosa: testo, fonte, tipo, verso });
-    perChi[chi] = (perChi[chi] ?? 0) + 1;
-    if (!ultimaSala || t > ultimaSala.t) ultimaSala = { t, iso };
+    if (!eAffido(r.tipo)) {
+      // Chi scrive nel registro: solo le righe scritte da qualcuno, non quelle della guardia.
+      perChi[chi] = (perChi[chi] ?? 0) + 1;
+      if (!ultimaSala || t > ultimaSala.t) ultimaSala = { t, iso };
+    }
     eventi.push({ t, n: n++, quando: iso, chi, tipo, verso, testo, fonte });
   }
 
@@ -333,7 +352,7 @@ export function calcolaUfficio(input: {
     ora: new Date(adesso).toISOString(),
     senior: ["AD", ...roster].map(scheda),
     coda,
-    registro: { righe: (input.sala ?? []).length, perChi, ultima: ultimaSala?.iso ?? null },
+    registro: { righe: (input.sala ?? []).filter((r) => !eAffido(r.tipo)).length, perChi, ultima: ultimaSala?.iso ?? null },
     eventi: mosse,
     fili: Object.fromEntries(
       [...fili].map(([chi, miei]) => [
@@ -343,6 +362,7 @@ export function calcolaUfficio(input: {
           .map(([a, f]) => ({ a, volte: f.volte, ultima: f.iso })),
       ]),
     ),
+    filiDal: primoAffido?.iso ?? null,
     fonti: { sala: input.sala != null, lavori: input.lavori != null, quaderni: input.quaderni != null },
   };
 }
@@ -350,17 +370,49 @@ export function calcolaUfficio(input: {
 /** Quanti fili disegna la pianta: oltre, il quadro diventa un groviglio. L'elenco intero sta nella scheda. */
 export const FILI_IN_PIANTA = 8;
 
+/** I fili di un senior come li legge la scheda; `dal` è `Ufficio.filiDal`. */
+export type FiliDi = { chiesti: Filo[]; daChi: Filo[]; dal: string | null };
+
 /**
  * I fili di un senior, nei due versi: a chi ha chiesto lavoro (`chiesti`, sono i fili della pianta) e chi l'ha chiesto
  * a lui (`daChi`, dove `a` è chi chiedeva). Dal più recente. Senza dati (porta vecchia, registro illeggibile) torna
- * null: la scheda tace invece di dire «nessuno», che sarebbe un dato inventato.
+ * null: la scheda tace invece di dire «nessuno», che sarebbe un dato inventato. Anche con i dati, un elenco vuoto
+ * non dice «nessuno»: dice «nessuna chiamata annotata», e da quando (`dal`, vedi `fraseSenzaFili`).
  */
-export function filiDi(fili: Record<string, Filo[]> | null | undefined, nome: string): { chiesti: Filo[]; daChi: Filo[] } | null {
+export function filiDi(fili: Record<string, Filo[]> | null | undefined, nome: string, dal: string | null = null): FiliDi | null {
   if (!fili) return null;
   const daChi = Object.entries(fili)
     .flatMap(([da, lista]) => (da === nome ? [] : lista.filter((f) => f.a === nome).map((f) => ({ a: da, volte: f.volte, ultima: f.ultima }))))
     .sort((x, y) => Date.parse(y.ultima) - Date.parse(x.ultima) || y.volte - x.volte);
-  return { chiesti: (fili[nome] ?? []).filter((f) => f.a !== nome), daChi };
+  return { chiesti: (fili[nome] ?? []).filter((f) => f.a !== nome), daChi, dal };
+}
+
+const giornoDiPiacenza = (iso: string) =>
+  new Date(iso).toLocaleDateString("it-IT", { day: "numeric", month: "long", timeZone: "Europe/Rome" });
+
+/** Le chiamate si annotano da meno di GIORNI_FILI giorni? Allora la finestra comincia da lì, non 30 giorni fa. */
+const annotateDaPoco = (dal: string | null | undefined, adesso: number) => {
+  const t = dal ? Date.parse(dal) : NaN;
+  return Number.isFinite(t) && t > adesso - GIORNI_FILI * GIORNO;
+};
+
+/** Il periodo che i fili coprono davvero, per i titoli della scheda: «ultimi 30 giorni» o «dall'11 dicembre». */
+export function periodoFili(dal: string | null | undefined, adesso: number): string {
+  if (!annotateDaPoco(dal, adesso)) return `ultimi ${GIORNI_FILI} giorni`;
+  const g = giornoDiPiacenza(dal as string);
+  return /^(1|8|11) /.test(g) ? `dall'${g}` : `dal ${g}`;
+}
+
+/**
+ * La frase della scheda quando un senior non ha fili. Non afferma mai «non ha chiesto lavoro a nessuno»: dice cosa è
+ * stato annotato e da quando. Le chiamate si annotano da sole (la guardia pre-scrittura), ma non in tutte le sessioni:
+ * dove la guardia non è montata non resta traccia (collaudo lente A dell'11/12: 3 chiamate su 3, 0 righe).
+ */
+export function fraseSenzaFili(dal: string | null | undefined, adesso: number): string {
+  const nonTutte = "Non tutte le sessioni le annotano ancora.";
+  if (!dal || !Number.isFinite(Date.parse(dal))) return `Nessuna chiamata a un collega annotata finora: la macchina le annota da sola quando chiama un senior. ${nonTutte}`;
+  if (annotateDaPoco(dal, adesso)) return `Nessuna chiamata a un collega annotata ${periodoFili(dal, adesso)}, il giorno da cui la macchina le annota. ${nonTutte}`;
+  return `Nessuna chiamata a un collega annotata negli ultimi ${GIORNI_FILI} giorni. ${nonTutte}`;
 }
 
 /** I colleghi che la pianta collega a chi è scelto: i più recenti, al massimo FILI_IN_PIANTA. */

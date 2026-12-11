@@ -60,7 +60,8 @@
 // Uscita: 0 sempre in forma hook (la decisione viaggia nel JSON, non nel codice d'uscita)
 //
 // 🟢 Sola lettura sul repo, con due scritture: l'ancora del senior, fuori da git (`_tmp_*`), e la riga dell'affido
-// nel cartellino (MyCity-Vault/90-Memoria-AI/CARTELLINO.md), dal freno della memoria come ogni timbratura.
+// nel cartellino della squadra (CARTELLINO.md, nella memoria), passando da timbra.mjs e dal freno della memoria come
+// ogni timbratura: questo file non scrive mai la memoria da solo.
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -251,8 +252,13 @@ export function affidoDa(ev, nomi) {
   const a = String(ti.subagent_type || "").trim();
   if (!a || a === "AD" || !nomi?.has(a)) return null;
   const chiama = String(ev?.agent_type || "").trim();
-  const da = chiama && chiama !== a && nomi.has(chiama) ? chiama : "AD";
-  const cosa = String(ti.description || "").trim() || `un lavoro per ${a}`;
+  // Un senior che chiama se stesso non chiama un collega: nessun filo, e soprattutto non un filo «dell'AD».
+  if (chiama === a) return null;
+  const da = chiama && nomi.has(chiama) ? chiama : "AD";
+  // Una descrizione fatta solo di segni invisibili timbra.mjs la svuota e rifiuta la riga: meglio dire almeno a chi.
+  const desc = String(ti.description || "").trim();
+  const visibile = desc.replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]|<!--|-->/g, "").trim();
+  const cosa = visibile ? desc : `un lavoro per ${a}`;
   return { senior: da, tipo: "AFFIDA-A", verso: a, cosa };
 }
 

@@ -11,7 +11,7 @@
  *
  * Funzione pura, senza import del Pannello: la prova è lib/ufficio-battito.test.mts.
  */
-import { normalizzaChi, type LavoroLeggero, type RigaSala } from "./stato";
+import { eAffido, normalizzaChi, type LavoroLeggero, type RigaSala } from "./stato";
 import { INIZIO_MOTIVO_ORFANO } from "./turno";
 
 export const GIORNI_BATTITO = 60;
@@ -122,6 +122,8 @@ export function calcolaBattito(input: {
   for (const r of input.sala ?? []) {
     const t = Date.parse(input.aIso(r.ts));
     if (!Number.isFinite(t) || t > input.adesso + 10 * 60_000) continue;
+    // Le righe AFFIDA-A le scrive la guardia, non il senior: non sono una sua traccia di lavoro (stato.ts, eAffido).
+    if (eAffido(r.tipo)) continue;
     segna(normalizzaChi(r.reparto, roster), giornoPiacenza(t), 1, "sala");
   }
   for (const q of quaderni ?? []) {

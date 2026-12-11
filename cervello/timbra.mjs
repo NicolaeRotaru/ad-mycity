@@ -28,7 +28,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const RADICE = join(dirname(fileURLToPath(import.meta.url)), "..");
-const FILE = process.env.CARTELLINO_FILE || join(RADICE, "MyCity-Vault", "90-Memoria-AI", "CARTELLINO.md");
+/** Il cartellino, dalla radice del repo: lo usa anche il collaudo dello Stop per non contarlo come lavoro. */
+export const CARTELLINO_REL = "MyCity-Vault/90-Memoria-AI/CARTELLINO.md";
+const FILE = process.env.CARTELLINO_FILE || join(RADICE, CARTELLINO_REL);
 const TIPI = new Set(["FACCIO", "FATTO", "SERVE", "RIVEDI", "PASSO-A", "AFFIDA-A"]);
 /** Una chiamata dice a chi e cosa in poche parole: il resto sta nel lavoro del senior, non nel cartellino. */
 export const MAX_AFFIDO = 100;
@@ -123,7 +125,7 @@ export function riga({ senior, tipo, verso, cosa, quando = new Date(), nomi = sq
  */
 export function timbra(campi, env = process.env) {
   const r = riga(campi);
-  const file = env.CARTELLINO_FILE || join(RADICE, "MyCity-Vault", "90-Memoria-AI", "CARTELLINO.md");
+  const file = env.CARTELLINO_FILE || join(RADICE, CARTELLINO_REL);
   return aggiungiRiga(file, r, env, { intestazione: INTESTAZIONE }) == null ? null : r;
 }
 
