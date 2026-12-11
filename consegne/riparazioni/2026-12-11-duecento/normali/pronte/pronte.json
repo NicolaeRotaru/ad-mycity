@@ -1,0 +1,347 @@
+{
+  "creato": "2026-12-11 13:04",
+  "conti": {
+    "A": 0,
+    "B": 12,
+    "C": 2,
+    "D": 5
+  },
+  "righe_B": 12,
+  "precedenti": {
+    "qa-flussi|la prova del rilascio che non ha provato niente pretende «da solo» senza guardare vercel.json, e diventa rossa il giorno che si spegne il rilascio automatico": {
+      "id": "R01-010",
+      "elenco": "B",
+      "esito": "serve_file_altrui",
+      "cosa_resta": null,
+      "modifiche": [
+        {
+          "file": "tests/unit/il-rilascio-che-non-ha-provato-niente-non-esce-verde.test.ts",
+          "modifica": "diff --git a/tests/unit/il-rilascio-che-non-ha-provato-niente-non-esce-verde.test.ts b/tests/unit/il-rilascio-che-non-ha-provato-niente-non-esce-verde.test.ts\nindex a08601e..e974a43 100644\n--- a/tests/unit/il-rilascio-che-non-ha-provato-niente-non-esce-verde.test.ts\n+++ b/tests/unit/il-rilascio-che-non-ha-provato-niente-non-esce-verde.test.ts\n@@ -1,3 +1,4 @@\n+import { readFileSync } from 'node:fs';\n import { describe, it, expect } from 'vitest';\n import { passiDelLavoro, passo, esegui } from '@/tests/unit/_lavoro-di-rilascio';\n \n@@ -81,9 +82,15 @@ describe('un rilascio che non ha provato niente non puo finire verde', () => {\n       env: { PRONTO: 'true', INDIRIZZO: 'https://mycity-abc.vercel.app', CODICE_FUMO: '0', TORNATO: '' },\n     });\n \n-    // vercel.json tiene ancora acceso il rilascio automatico su main: finche' e'\n+    // Lo dice solo se vercel.json tiene acceso il rilascio automatico su main: finche' e'\n     // cosi', questo lavoro non e' l'unica porta verso la produzione, e dirlo e'\n     // l'unico modo perche' il verde non venga letto per piu' di quello che vale.\n-    expect(esito.riepilogo, 'Se Vercel pubblica ancora da solo a ogni unione, un verde qui non copre la strada da cui la produzione esce davvero').toMatch(/da solo/i);\n+    // Il giorno che quel rilascio si spegne (`\"main\": false`) l'avviso non ci deve piu' essere.\n+    const vercelDaSolo = (JSON.parse(readFileSync('vercel.json', 'utf8')) as { git?: { deploymentEnabled?: { main?: unknown } } }).git?.deploymentEnabled?.main === true;\n+    if (vercelDaSolo) {\n+      expect(esito.riepilogo, 'Se Vercel pubblica ancora da solo a ogni unione, un verde qui non copre la strada da cui la produzione esce davvero').toMatch(/da solo/i);\n+    } else {\n+      expect(esito.riepilogo, 'Con il rilascio automatico spento in vercel.json il riepilogo non deve dire che Vercel pubblica da solo').not.toMatch(/da solo/i);\n+    }\n   });\n });\n"
+        }
+      ],
+      "file_che_servono": [
+        "tests/unit/il-rilascio-che-non-ha-provato-niente-non-esce-verde.test.ts"
+      ]
+    },
+    "ai-endpoints|il motivo dello scarto, nel premium, nomina storie e visite che il premium dà": {
+      "id": "R02-002",
+      "elenco": "D",
+      "esito": "scelta_di_nicola",
+      "cosa_resta": null,
+      "modifiche": [],
+      "file_che_servono": []
+    },
+    "api-backend|il caricamento da file accetta nomi e descrizioni più lunghi di quelli che il database tiene, e allora rifiuta il file intero senza dire quale riga": {
+      "id": "R02-013",
+      "elenco": "C",
+      "esito": "parziale",
+      "cosa_resta": "La pagina app/seller/products/import/page.tsx (non della scheda R02) lascia ancora passare nomi fino a 200 caratteri, non guarda la descrizione e manda solo le righe valide senza il loro numero nel file: il «Riga N» della rotta è la posizione nell'elenco inviato, non la riga del file.",
+      "modifiche": [
+        {
+          "file": "app/seller/products/import/page.tsx",
+          "modifica": "Importare NOME_PRODOTTO_MAX, DESCRIZIONE_PRODOTTO_MAX e lunghezzaNomeProdotto da '@/lib/products/schema'. Nei controlli per riga: `lunghezzaNomeProdotto(row.name) > NOME_PRODOTTO_MAX` con messaggio «Nome troppo lungo (max ${NOME_PRODOTTO_MAX} caratteri)» al posto di `row.name.length > 200`; stesso controllo sulla descrizione con DESCRIZIONE_PRODOTTO_MAX; aggiornare il testo «2-200 char» con il tetto vero. Nel payload mandare per ogni riga il suo numero nel file (indice in parsed + 2, con l'intestazione) e far scrivere alla rotta quel numero in «Riga N» al posto dell'indice nell'elenco inviato."
+        }
+      ],
+      "file_che_servono": [
+        "app/seller/products/import/page.tsx"
+      ]
+    },
+    "api-backend|nelle richieste dei negozi un nome che sembra cibo ferma un lavoro normale: spostare il libro «la pasta fresca della nonna» in libri, mettere in vendita «uovo di dinosauro» (aperto)": {
+      "id": "R04-002",
+      "elenco": "D",
+      "esito": "scelta_di_nicola",
+      "cosa_resta": null,
+      "modifiche": [],
+      "file_che_servono": []
+    },
+    "api-backend|il taglio dei consigli d'uso arriva fino al punto e salta gli ingredienti scritti dopo nella stessa frase senza una parola di ricetta («perfetta con lo yogurt, con avena, nocciole») (migliorato in f2d818e: visti 7 ingredienti su 16, prima 2; aperto)": {
+      "id": "R04-012",
+      "elenco": "D",
+      "esito": "scelta_di_nicola",
+      "cosa_resta": null,
+      "modifiche": [],
+      "file_che_servono": []
+    },
+    "frontend-ux|con «chiuso fino al…» la scheda orari elenca un giorno alla volta": {
+      "id": "R05-005",
+      "elenco": "C",
+      "esito": "parziale",
+      "cosa_resta": "la voce dice anche «lo stesso per i bollini dell'editor»: components/seller/StoreHoursEditor.tsx non è un mio file e lì ogni bollino ha la sua X per togliere un giorno, quindi raggrupparli è una scelta di progetto (domanda per Nicola). La vetrina (HoursSection) è riparata e provata.",
+      "modifiche": [],
+      "file_che_servono": []
+    },
+    "qa-flussi|la prova del carrello «il conto solo sulle righe ordinabili» è instabile quando la macchina è carica: aspetta 12 giri del ciclo degli eventi (aperto)": {
+      "id": "R05-010",
+      "elenco": "B",
+      "esito": "serve_file_altrui",
+      "cosa_resta": null,
+      "modifiche": [
+        {
+          "file": "tests/unit/onda3-r18-006-il-conto-solo-sulle-righe-ordinabili.test.ts",
+          "modifica": "diff --git a/tests/unit/onda3-r18-006-il-conto-solo-sulle-righe-ordinabili.test.ts b/tests/unit/onda3-r18-006-il-conto-solo-sulle-righe-ordinabili.test.ts\nindex 9fbf4c1..9c173df 100644\n--- a/tests/unit/onda3-r18-006-il-conto-solo-sulle-righe-ordinabili.test.ts\n+++ b/tests/unit/onda3-r18-006-il-conto-solo-sulle-righe-ordinabili.test.ts\n@@ -61,8 +61,18 @@ async function carrelloDellaPalestra() {\n     { id: 'tazza', name: 'Tazza', price: 5, quantity: 1, sellerId: 'q6m-forno', storeName: 'Forno' },\n   ]));\n   schermo = accendi(CartPage);\n-  for (let i = 0; i < 12; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); });\n   const s = schermo;\n+  // Si aspetta la condizione (le righe non ordinabili segnate e escluse dal conto), non un numero\n+  // fisso di giri del ciclo degli eventi: con la macchina carica i giri non bastavano. Un giro alla\n+  // volta dentro `act`, perché gli aggiornamenti si applicano solo all'uscita da `act`.\n+  const scadenza = Date.now() + 10_000;\n+  const pronto = () => {\n+    const testo = s.radice.textContent ?? '';\n+    return testo.includes('Non più disponibile') && testo.includes('Esclusi 2 articoli non disponibili');\n+  };\n+  while (!pronto() && Date.now() < scadenza) {\n+    await act(async () => { await new Promise((r) => setTimeout(r, 5)); });\n+  }\n   const cifreAccantoA = (etichetta: string) =>\n     [...s.radice.querySelectorAll('span, div')]\n       .filter((el) => (el.textContent ?? '').trim() === etichetta)\n"
+        }
+      ],
+      "file_che_servono": [
+        "tests/unit/onda3-r18-006-il-conto-solo-sulle-righe-ordinabili.test.ts"
+      ]
+    },
+    "architettura|una sola frase scartata fa cadere l'analisi, la bozza del sito o il piano interi": {
+      "id": "R06-006",
+      "elenco": "D",
+      "esito": "scelta_di_nicola",
+      "cosa_resta": null,
+      "modifiche": [],
+      "file_che_servono": []
+    },
+    "qa-flussi|la prova del contratto fra mycity e il flusso n8n degli inviti si salta sempre in ci, senza che nessuno lo dichiari": {
+      "id": "R07-009",
+      "elenco": "D",
+      "esito": "scelta_di_nicola",
+      "cosa_resta": null,
+      "modifiche": [],
+      "file_che_servono": []
+    },
+    "qa-flussi|faccine nei titoli delle notifiche scritte dal codice del sito": {
+      "id": "R07-010",
+      "elenco": "B",
+      "esito": "serve_file_altrui",
+      "cosa_resta": null,
+      "modifiche": [
+        {
+          "file": "lib/stripe/webhook/fascia-al-pagamento.ts",
+          "modifica": "riga 129: «'⚠️ Pagamento rimborsato: fascia non più possibile'» → «'Pagamento rimborsato: fascia non più possibile'»"
+        },
+        {
+          "file": "lib/stripe/webhook/fascia-al-pagamento.ts",
+          "modifica": "riga 173: «const titolo = '💶 Pagamento rimborsato: nessun ordine creato';» → «const titolo = 'Pagamento rimborsato: nessun ordine creato';» (title della notifica al cliente)"
+        },
+        {
+          "file": "lib/stripe/webhook/ordini.ts",
+          "modifica": "riga 326: «'⚠️ Ordine fantasma da ripulire a mano'» → «'Ordine fantasma da ripulire a mano'»"
+        },
+        {
+          "file": "tests/unit/riparazione-r12-ordine-gia-nato-non-si-rimborsa.test.ts",
+          "modifica": "riga 116 (prova comune che legge il titolo): «expect(stato.avvisiAdmin).toEqual(['⚠️ Pagamento rimborsato: fascia non più possibile'])» → «expect(stato.avvisiAdmin).toEqual(['Pagamento rimborsato: fascia non più possibile'])», insieme alla riga 129 qui sopra"
+        },
+        {
+          "file": "app/api/returns/create/route.ts",
+          "modifica": "riga 335: «title: '↩️ Nuova richiesta di reso',» → «title: 'Nuova richiesta di reso',»"
+        },
+        {
+          "file": "app/api/returns/create/route.ts",
+          "modifica": "riga 343: «titolo: '↩️ Nuova richiesta di reso (avviso al negozio non scritto)',» → «titolo: 'Nuova richiesta di reso (avviso al negozio non scritto)',»"
+        },
+        {
+          "file": "app/api/returns/create/route.ts",
+          "modifica": "riga 364: «'↩️ Nuova richiesta di reso',» (titolo di notifyAdmins) → «'Nuova richiesta di reso',»"
+        }
+      ],
+      "file_che_servono": [
+        "lib/stripe/webhook/fascia-al-pagamento.ts",
+        "lib/stripe/webhook/ordini.ts",
+        "tests/unit/riparazione-r12-ordine-gia-nato-non-si-rimborsa.test.ts",
+        "app/api/returns/create/route.ts"
+      ]
+    },
+    "qa-flussi|i tipi di react nelle prove sono ancora alla 18 mentre il sito gira col 19": {
+      "id": "R08-009",
+      "elenco": "B",
+      "esito": "serve_file_altrui",
+      "cosa_resta": null,
+      "modifiche": [
+        {
+          "file": "package.json",
+          "modifica": "devDependencies: \"@types/react\": \"^18.2.0\" -> \"^19.0.0\" e \"@types/react-dom\": \"^18.2.0\" -> \"^19.0.0\" (righe 73-74). Nessun overrides/resolutions su React."
+        },
+        {
+          "file": "package-lock.json",
+          "modifica": "rigenerare con npm 11 dopo il cambio di package.json: npm install --package-lock-only --ignore-scripts (con npm 10.9.9 fallisce: «Cannot read properties of null (reading edgesOut)», per il peer ^18 di @types/react-dom@18 sotto storybook). Diff di 1360 righe, che npm 11 allarga anche a pacchetti non legati ai tipi."
+        },
+        {
+          "file": "components/account/CampanellaConTendina.tsx",
+          "modifica": "riga 329, TS2322 con @types/react 19: RefObject<HTMLButtonElement|null> non assegnabile a RefObject<HTMLButtonElement>; allargare il tipo del ref atteso a RefObject<HTMLButtonElement | null>"
+        },
+        {
+          "file": "lib/hooks/index.ts",
+          "modifica": "riga 133, TS2554 con @types/react 19: useRef senza argomento; scrivere useRef<…>(undefined) (o null col tipo che lo ammette)"
+        },
+        {
+          "file": "tests/unit/entro-quando-accettare-si-rilegge-quando-il-telefono-si-riapre.test.tsx, tests/unit/le-pagine-ordini-del-negozio-leggono-gli-orari.test.tsx, tests/unit/minori-s05-consegne-admin.test.tsx, tests/unit/minori-s10-accessi-alternativi.test.tsx",
+          "modifica": "TS2503 «Cannot find namespace JSX» (righe 68, 103, 16, 27): usare React.JSX.Element (import type React) al posto di JSX.Element"
+        }
+      ],
+      "file_che_servono": [
+        "package.json",
+        "package-lock.json",
+        "components/account/CampanellaConTendina.tsx",
+        "lib/hooks/index.ts",
+        "tests/unit/entro-quando-accettare-si-rilegge-quando-il-telefono-si-riapre.test.tsx, tests/unit/le-pagine-ordini-del-negozio-leggono-gli-orari.test.tsx, tests/unit/minori-s05-consegne-admin.test.tsx, tests/unit/minori-s10-accessi-alternativi.test.tsx"
+      ]
+    },
+    "qa-flussi|la prova «ogni stato non finale ha un allarme» legge il vincolo solo nella forma in (...)": {
+      "id": "R08-010",
+      "elenco": "B",
+      "esito": "serve_file_altrui",
+      "cosa_resta": null,
+      "modifiche": [
+        {
+          "file": "tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts",
+          "modifica": "statiDiConsegnaDelDatabase legge il corpo del CHECK con parentesi bilanciate (IN (...) e = ANY (ARRAY['a'::text, ...])), prende l'ULTIMA migrazione che definisce orders_delivery_status_check, lancia un errore se non ne trova nessuna, e legge la cartella da MIGRAZIONI_DI_PROVA (default migrations/). Diff esatta:\ndiff --git a/tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts b/tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts\nindex bbeffcb..5401a5b 100644\n--- a/tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts\n+++ b/tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts\n@@ -156,14 +156,39 @@ describe('① expire-stale-orders non tocca mai un ordine ACCEPTED né PICKED_UP\n   });\n });\n \n-/** Gli stati del vincolo orders_delivery_status_check, dall'ultima migrazione che lo definisce. */\n+/**\n+ * Gli stati del vincolo orders_delivery_status_check, dall'ULTIMA migrazione che lo definisce.\n+ *\n+ * R08-010 — Il lettore capisce le due forme con cui il vincolo si scrive: `delivery_status IN ('a', ...)`\n+ * (come nelle nostre migrazioni) e `delivery_status = ANY (ARRAY['a'::text, ...])` (come lo scrive pg_dump).\n+ * Prima leggeva solo la prima: con la seconda non trovava niente e la prova passava a vuoto. Adesso,\n+ * se in nessuna migrazione c'è il vincolo, la prova fallisce invece di passare a vuoto.\n+ * La cartella è `migrations/`; `MIGRAZIONI_DI_PROVA` la sposta (serve alla prova che controlla il lettore).\n+ */\n function statiDiConsegnaDelDatabase(): string[] {\n-  const cartella = join(process.cwd(), 'migrations');\n-  let ultimo: string[] = [];\n+  const cartella = process.env.MIGRAZIONI_DI_PROVA ?? join(process.cwd(), 'migrations');\n+  let ultimo: string[] | null = null;\n   for (const f of readdirSync(cartella).filter((n) => n.endsWith('.sql')).sort()) {\n     const sql = readFileSync(join(cartella, f), 'utf8').replace(/--[^\\n]*/g, '');\n-    const m = sql.match(/ADD\\s+CONSTRAINT\\s+orders_delivery_status_check\\s+CHECK\\s*\\(\\s*delivery_status\\s+IN\\s*\\(([^)]*)\\)/i);\n-    if (m) ultimo = [...m[1].matchAll(/'([A-Z_]+)'/g)].map((x) => x[1]);\n+    const inizio = /CONSTRAINT\\s+orders_delivery_status_check\\s+CHECK\\s*\\(/gi;\n+    let m: RegExpExecArray | null;\n+    while ((m = inizio.exec(sql))) {\n+      // Il corpo del CHECK, fino alla parentesi che chiude quella aperta qui (le parentesi di IN (...),\n+      // ANY (ARRAY[...]) e ((...)::text[]) stanno dentro).\n+      let profondita = 1;\n+      let i = m.index + m[0].length;\n+      const da = i;\n+      for (; i < sql.length && profondita > 0; i++) {\n+        if (sql[i] === '(') profondita++;\n+        else if (sql[i] === ')') profondita--;\n+      }\n+      const corpo = sql.slice(da, i - 1);\n+      if (!/delivery_status/i.test(corpo)) continue;\n+      ultimo = [...corpo.matchAll(/'([A-Z_]+)'/g)].map((x) => x[1]);\n+    }\n+  }\n+  if (!ultimo || ultimo.length === 0) {\n+    throw new Error(`Nessun vincolo orders_delivery_status_check con degli stati trovato in ${cartella}: la prova non può dire niente.`);\n   }\n   return ultimo;\n }\n"
+        },
+        {
+          "file": "tests/unit/riparazione-r08-vincolo-stati.test.ts (nuovo, da far nascere con il nome di chi tiene la prova)",
+          "modifica": "la prova che lancia vitest sul file adattato con tre cartelle finte (ANY con uno stato senza allarme → deve fallire; ANY con gli stati veri → passa; nessun vincolo → deve fallire). Contenuto esatto: git show 38e8df5c56c415416dca3c01f190aebd0e9535c5:tests/unit/riparazione-r08-vincolo-stati.test.ts sul ramo claude/gallant-babbage-b7k53y-duecento-m08"
+        }
+      ],
+      "file_che_servono": [
+        "tests/unit/ondata2-accettato-mai-pronto-passa-a-nicola.test.ts",
+        "tests/unit/riparazione-r08-vincolo-stati.test.ts (nuovo, da far nascere con il nome di chi tiene la prova)"
+      ]
+    },
+    "flussi-conversione|una vetrina con un blocco non valido si riapre senza quel blocco, e il primo «salva» lo cancella senza dirlo": {
+      "id": "R09-002",
+      "elenco": "B",
+      "esito": "serve_file_altrui",
+      "cosa_resta": null,
+      "modifiche": [
+        {
+          "file": "components/seller/site/SiteEditor.tsx",
+          "modifica": "In SiteEditor.tsx: importare leggiSito al posto di normalizeSite; lettura = useMemo(() => profile ? leggiSito(profile.store_site) : null), initial = lettura?.site, scartate = lettura?.scartate ?? []. Un solo pezzo const avvisoScartate (<div role=\"alert\">: quale parte è stata tolta e perché, e «Se premi «Salva sito» adesso, il sito pubblico resterà senza»), mostrato sia nella panoramica dopo SellerPageTitle sia nella schermata di pagina (if (editing)) subito prima di {saveBar}. Diff esatta:\ndiff --git a/components/seller/site/SiteEditor.tsx b/components/seller/site/SiteEditor.tsx\nindex c961029..7b4e623 100644\n--- a/components/seller/site/SiteEditor.tsx\n+++ b/components/seller/site/SiteEditor.tsx\n@@ -11,7 +11,7 @@ import { friendlyError } from '@/lib/errors';\n import { queryKeys } from '@/lib/queries/keys';\n import { LoadingState } from '@/components/ui/LoadingState';\n import SellerPageTitle from '@/components/seller/SellerPageTitle';\n-import { normalizeSite, storeSiteSchema, type StoreSite, type SitePage } from '@/lib/store-site';\n+import { leggiSito, storeSiteSchema, type StoreSite, type SitePage } from '@/lib/store-site';\n import { sanitizeRichText } from '@/lib/sanitize-html';\n import { normalizeCustomization, accentHex } from '@/lib/store-customization';\n import ThemePicker from './ThemePicker';\n@@ -72,7 +72,14 @@ export default function SiteEditor() {\n     },\n   });\n \n-  const initial = useMemo(() => (profile ? normalizeSite(profile.store_site) : null), [profile]);\n+  // Lettura tollerante: oltre al sito, dice cosa ha dovuto lasciare fuori (un blocco non valido, una pagina,\n+  // un link). Il primo «Salva sito» le toglie davvero dal database, quindi si dicono prima di salvare.\n+  const lettura = useMemo(() => {\n+    if (!profile) return null;\n+    return leggiSito(profile.store_site);\n+  }, [profile]);\n+  const initial = lettura?.site ?? null;\n+  const scartate = lettura?.scartate ?? [];\n   const [draft, setDraft] = useState<StoreSite | null>(null);\n   // dirty = bozza modificata ma non ancora salvata (guida l'avviso \"uscire senza salvare?\").\n   const [dirty, setDirty] = useState(false);\n@@ -201,6 +208,14 @@ export default function SiteEditor() {\n     </div>\n   );\n \n+  // L'avviso sta ovunque c'è «Salva sito»: la panoramica e l'editor di pagina (si arriva anche con `?page=`).\n+  const avvisoScartate = scartate.length > 0 ? (\n+    <div role=\"alert\" className=\"rounded-xl border border-secondary-200 bg-secondary-50 px-4 py-3 text-sm text-secondary-800\">\n+      <strong>{scartate.length === 1 ? 'Una parte del sito salvato non era valida ed è stata tolta' : `${scartate.length} parti del sito salvato non erano valide e sono state tolte`}</strong>\n+      {' '}({scartate.map((x) => `${x.dove}: ${x.motivo}`).join('; ')}). Se premi «Salva sito» adesso, il sito pubblico resterà senza: ricontrolla le pagine prima di salvare.\n+    </div>\n+  ) : null;\n+\n   // ---- Schermata: dettagli negozio (logo, nome, contatti, orari, aspetto) ----\n   // Ha un proprio salvataggio (VendorForm), quindi niente saveBar del sito.\n   if (showDetails && profile) {\n@@ -225,6 +240,7 @@ export default function SiteEditor() {\n           storeName={storeName}\n           storeSlug={storeSlug}\n         />\n+        {avvisoScartate}\n         {saveBar}\n       </div>\n     );\n@@ -253,6 +269,8 @@ export default function SiteEditor() {\n         action={previewBtn}\n       />\n \n+      {avvisoScartate}\n+\n       {/* Dettagli negozio (navigabile) */}\n       <button\n         type=\"button\"\n\nProva nuova, da mettere in tests/unit/riparazione-r09-avviso-blocco-scartato.test.tsx (verde con la diff; rossa senza; rossa nel caso ?page=chi se manca l'avviso della schermata di pagina):\nimport { describe, it, expect, vi, beforeEach } from 'vitest';\nimport { renderToStaticMarkup } from 'react-dom/server';\nimport { defaultSite } from '@/lib/store-site';\n\n/**\n * «SITO SALVATO!» E IL SITO TORNAVA QUELLO DI PARTENZA.\n *\n * Un testo incollato da un documento ha a-capo e spazi non separabili (U+00A0). Il negoziante lo\n * scrive a 3.836 caratteri, sotto il tetto di 4.000: il browser e il server lo accettavano. Poi il\n * server lo pulisce, ogni spazio non separabile diventa «&nbsp;» (cinque caratteri in più), e\n * salvava 4.036 caratteri senza ricontrollare. Alla rilettura un solo blocco fuori regola buttava\n * via TUTTO il sito: pagine in «non trovata», menu spento, tema «classico».\n */\n\nconst stato = vi.hoisted(() => ({\n  aggiorna: vi.fn(),\n  // Tutte le mutazioni del montaggio: la prima è il «Salva sito» di SiteEditor (il genitore si\n  // disegna prima dei figli, che hanno le loro).\n  mutazioni: [] as { mutationFn: (s: unknown) => Promise<unknown> }[],\n  profilo: null as null | Record<string, unknown>,\n  pagina: null as null | string,\n}));\n\nvi.mock('@/lib/api/middleware', () => ({\n  withSellerAuth: (h: (ctx: { user: { id: string }; req: Request }) => unknown) => (req: Request) =>\n    h({ user: { id: 'negozio-1' }, req }),\n}));\nvi.mock('@/lib/supabase/server', () => ({\n  getAdminSupabase: () => ({\n    from: () => ({ update: (v: unknown) => ({ eq: async () => { stato.aggiorna(v); return { error: null }; } }) }),\n  }),\n}));\nvi.mock('@/lib/supabase/client', () => ({\n  supabase: { auth: { getSession: async () => ({ data: { session: null } }) } },\n}));\nvi.mock('next/navigation', () => ({\n  useRouter: () => ({ push: vi.fn() }), usePathname: () => '/seller/site', useSearchParams: () => new URLSearchParams(stato.pagina ? { page: stato.pagina } : {}),\n}));\nvi.mock('@tanstack/react-query', () => ({\n  useQueryClient: () => ({ invalidateQueries: vi.fn() }),\n  useMutation: (opzioni: { mutationFn: (s: unknown) => Promise<unknown> }) => {\n    stato.mutazioni.push(opzioni);\n    return { mutate: vi.fn(), isPending: false };\n  },\n  useQuery: () => ({ data: stato.profilo, isLoading: false, isError: false, refetch: vi.fn() }),\n}));\n\nconst { default: SiteEditor } = await import('@/components/seller/site/SiteEditor');\n\n// 40 righe da 92 caratteri, ognuna con uno spazio non separabile, unite da «<br>» (l'a-capo salvato).\n\nconst sitoConBloccoRotto = () => {\n  const base = defaultSite();\n  return {\n    ...base,\n    pages: [\n      base.pages[0],\n      { id: 'chi', slug: 'chi-siamo', title: 'Chi siamo', visibility: 'public', seo: { noindex: false },\n        sections: [\n          { id: 't1', type: 'richText', enabled: true, config: { heading: 'Storia', body: 'x'.repeat(5000) } },\n          { id: 'f1', type: 'faq', enabled: true, config: { heading: 'Domande', items: [{ q: 'Aprite?', a: 'Sì.' }] } },\n        ] },\n    ],\n  };\n};\n\nbeforeEach(() => { stato.mutazioni = []; stato.profilo = null; stato.pagina = null; });\n\ndescribe('la vetrina con un blocco non valido lo dice prima del «Salva sito»', () => {\n  it('con un blocco scartato l\\'editor avvisa, dice dove e che salvando resta fuori', () => {\n    stato.profilo = { id: 'negozio-1', store_name: 'Forno', store_site: sitoConBloccoRotto() };\n    const html = renderToStaticMarkup(<SiteEditor />);\n    expect(html).toContain('role=\"alert\"');\n    expect(html).toContain('Una parte del sito salvato non era valida ed è stata tolta');\n    expect(html).toContain('Chi siamo');\n    expect(html).toContain('blocco 1');\n  });\n  it('lo stesso avviso c\\'è nell\\'editor di pagina (?page=), dove sta anche «Salva sito»', () => {\n    stato.profilo = { id: 'negozio-1', store_name: 'Forno', store_site: sitoConBloccoRotto() };\n    stato.pagina = 'chi';\n    const html = renderToStaticMarkup(<SiteEditor />);\n    expect(html, 'controprova: è la schermata di pagina, col bottone').toContain('Salva sito');\n    expect(html).not.toContain('La tua vetrina');\n    expect(html).toContain('role=\"alert\"');\n    expect(html).toContain('Una parte del sito salvato non era valida ed è stata tolta');\n    expect(html).toContain('blocco 1');\n  });\n  it('nell\\'editor di pagina, con un sito tutto valido, nessun avviso', () => {\n    stato.profilo = { id: 'negozio-1', store_name: 'Forno', store_site: defaultSite() };\n    stato.pagina = defaultSite().pages[0].id;\n    const html = renderToStaticMarkup(<SiteEditor />);\n    expect(html).toContain('Salva sito');\n    expect(html).not.toContain('non era valida');\n  });\n  it('con un sito tutto valido non c\\'è nessun avviso', () => {\n    const base = defaultSite();\n    stato.profilo = { id: 'negozio-1', store_name: 'Forno', store_site: base };\n    expect(renderToStaticMarkup(<SiteEditor />)).not.toContain('non era valida');\n  });\n});\n\nConsiglio dal collaudo: dopo un salvataggio riuscito l'avviso resta finché il profilo non si rilegge (scartate deriva da profile). Si può nascondere con uno stato salvato messo in onSuccess (~righe 143-147)."
+        },
+        {
+          "file": "lib/store-site.ts",
+          "modifica": "Nessuna modifica: leggiSito esporta già scartate. Il blocco non valido non si può conservare fino al salvataggio, perché storeSiteSchema lo rifiuta nell'editor (SiteEditor.tsx:124) e nella rotta PUT (app/api/seller/site/route.ts:48): la voce si chiude solo con l'avviso nell'editor."
+        }
+      ],
+      "file_che_servono": [
+        "components/seller/site/SiteEditor.tsx",
+        "lib/store-site.ts"
+      ]
+    },
+    "qa-flussi|una prova sql sul salvataggio dei prodotti è rossa su un database appena ricostruito": {
+      "id": "R09-009",
+      "elenco": "B",
+      "esito": "serve_file_altrui",
+      "cosa_resta": null,
+      "modifiche": [
+        {
+          "file": "tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql",
+          "modifica": "La riga 37 (UPDATE products SET tolto_dallo_staff_at …) usa una colonna aggiunta solo dalla 999k, mentre la prova controlla la funzione della 999z: con apply.sh e SALTA_MIGRAZIONI che salta la 999k, come fa .github/workflows/deriva-migrazioni-produzione.yml, la prova è rossa a riga 37. Cura: una tabella temporanea segno(presente) letta da information_schema.columns; l'UPDATE della riga 37 e quello di ④ vanno in DO $$ … IF presente THEN EXECUTE …; le patch di ① e ② aggiungono tolto_dallo_staff_at:null solo se la colonna c'è; si saltano solo i controlli sul segno (i due di ② e «④ e il segno è ancora lì»). Tutti gli altri controlli sulla funzione della 999z restano uguali. Va lanciata come utente postgres (il trigger della 999k lascia passare solo postgres, service_role e supabase_admin). Verificato su Postgres 16 locale: verde con tutte le migrazioni (9 ok); saltando la 999k verde con la modifica (6 ok) e rossa senza (riga 37); saltando la 999z la prova modificata è rossa (6 controlli rossi), quindi non è indebolita. Diff esatta:\ndiff --git a/tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql b/tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql\nindex a1f65da..5e3eeb2 100644\n--- a/tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql\n+++ b/tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql\n@@ -13,6 +13,14 @@\n --   ⑤ il negozio non cambia il proprietario del prodotto, come prima.\n -- Senza la sezione R10-009 di migrations/999z_minori_r10_database.sql\n -- ①, ② e ③ sono rossi. Tutto in transazione, ROLLBACK.\n+--\n+-- COLONNA DELLA 999k ASSENTE (database ricostruito come la produzione, con\n+-- SALTA_MIGRAZIONI: .github/workflows/deriva-migrazioni-produzione.yml): la colonna\n+-- tolto_dallo_staff_at esiste solo se c'è la 999k, mentre la funzione provata sta nella 999z. Dove\n+-- la colonna non c'è, le sole righe che la nominano si saltano: il «tolto dallo staff» di\n+-- partenza, il suo svuotamento in ① e ④, e i due controlli ② e ④-«ancora lì», che parlano\n+-- proprio di quel segno. Tutti gli altri controlli (① il salvataggio con le varianti, ③ le\n+-- colonne del servizio, ④ il rifiuto al negozio, ⑤ il proprietario) girano uguali in tutti e due i casi.\n -- =============================================================================\n \n BEGIN;\n@@ -22,6 +30,13 @@ SET LOCAL mycity.allow_profile_write = '1';\n CREATE TEMP TABLE esiti (nome text, ok boolean, dettaglio text) ON COMMIT DROP;\n GRANT ALL ON esiti TO anon, authenticated, service_role;\n \n+-- La colonna della 999k c'è? (vedi l'intestazione.)\n+CREATE TEMP TABLE segno (presente boolean) ON COMMIT DROP;\n+INSERT INTO segno SELECT EXISTS (\n+  SELECT 1 FROM information_schema.columns\n+   WHERE table_schema = 'public' AND table_name = 'products' AND column_name = 'tolto_dallo_staff_at');\n+GRANT ALL ON segno TO anon, authenticated, service_role;\n+\n INSERT INTO auth.users (id, email, raw_user_meta_data, email_confirmed_at) VALUES\n   ('e1090000-0000-0000-0000-000000000001', 'negozio-salva@test.it', '{\"role\":\"seller\"}', now());\n UPDATE public.profiles\n@@ -33,8 +48,13 @@ INSERT INTO public.products (id, seller_id, name, price, stock, status) VALUES\n   ('e1090000-0000-0000-0000-0000000000a2', 'e1090000-0000-0000-0000-000000000001', 'Sciarpa', 15, 5, 'draft'),\n   ('e1090000-0000-0000-0000-0000000000a3', 'e1090000-0000-0000-0000-000000000001', 'Taglio', 20, 5, 'available');\n -- La sciarpa è stata tolta dallo staff dopo una segnalazione accolta.\n-UPDATE public.products SET tolto_dallo_staff_at = now() - interval '1 day'\n- WHERE id = 'e1090000-0000-0000-0000-0000000000a2';\n+DO $$\n+BEGIN\n+  IF (SELECT presente FROM segno) THEN\n+    EXECUTE $q$UPDATE public.products SET tolto_dallo_staff_at = now() - interval '1 day'\n+                 WHERE id = 'e1090000-0000-0000-0000-0000000000a2'$q$;\n+  END IF;\n+END $$;\n \n CREATE FUNCTION pg_temp.salva(p_ruolo text, p_id uuid, p_patch jsonb) RETURNS text\n LANGUAGE plpgsql AS $$\n@@ -60,10 +80,12 @@ END $$;\n \n CREATE TEMP TABLE risposte ON COMMIT DROP AS\n SELECT 1 AS n, pg_temp.salva('servizio', 'e1090000-0000-0000-0000-0000000000a1',\n-         '{\"name\":\"Felpa blu\",\"status\":\"available\",\"tolto_dallo_staff_at\":null}') AS r\n+         ('{\"name\":\"Felpa blu\",\"status\":\"available\"}'::jsonb\n+          || CASE WHEN (SELECT presente FROM segno) THEN '{\"tolto_dallo_staff_at\":null}'::jsonb ELSE '{}'::jsonb END)) AS r\n UNION ALL\n SELECT 2, pg_temp.salva('servizio', 'e1090000-0000-0000-0000-0000000000a2',\n-         '{\"status\":\"available\",\"tolto_dallo_staff_at\":null}')\n+         ('{\"status\":\"available\"}'::jsonb\n+          || CASE WHEN (SELECT presente FROM segno) THEN '{\"tolto_dallo_staff_at\":null}'::jsonb ELSE '{}'::jsonb END))\n UNION ALL\n SELECT 3, pg_temp.salva('negozio', 'e1090000-0000-0000-0000-0000000000a3',\n          '{\"tipo\":\"servizio\",\"durata_minuti\":45,\"dove_servizio\":\"in_negozio\"}');\n@@ -75,11 +97,12 @@ INSERT INTO esiti SELECT '① e il nome nuovo è scritto, con la variante', p.na\n        p.name || ' · varianti ' || (SELECT count(*) FROM public.product_variants v WHERE v.product_id = p.id)\n   FROM public.products p WHERE p.id = 'e1090000-0000-0000-0000-0000000000a1';\n \n-INSERT INTO esiti SELECT '② lo staff rimette in vendita il prodotto tolto', r = 'salvato', r FROM risposte WHERE n = 2;\n+INSERT INTO esiti SELECT '② lo staff rimette in vendita il prodotto tolto', r = 'salvato', r\n+  FROM risposte WHERE n = 2 AND (SELECT presente FROM segno);\n INSERT INTO esiti SELECT '② il segno è svuotato e il prodotto è in vendita',\n-       p.status = 'available' AND p.tolto_dallo_staff_at IS NULL,\n-       p.status || ' · segno ' || coalesce(p.tolto_dallo_staff_at::text, 'vuoto')\n-  FROM public.products p WHERE p.id = 'e1090000-0000-0000-0000-0000000000a2';\n+       p.status = 'available' AND to_jsonb(p) ->> 'tolto_dallo_staff_at' IS NULL,\n+       p.status || ' · segno ' || coalesce(to_jsonb(p) ->> 'tolto_dallo_staff_at', 'vuoto')\n+  FROM public.products p WHERE p.id = 'e1090000-0000-0000-0000-0000000000a2' AND (SELECT presente FROM segno);\n \n INSERT INTO esiti SELECT '③ il negozio salva un servizio con le varianti', r = 'salvato', r FROM risposte WHERE n = 3;\n INSERT INTO esiti SELECT '③ tipo, durata e luogo sono scritti',\n@@ -88,15 +111,22 @@ INSERT INTO esiti SELECT '③ tipo, durata e luogo sono scritti',\n   FROM public.products p WHERE p.id = 'e1090000-0000-0000-0000-0000000000a3';\n \n -- ④ ⑤ dopo: il negozio prova a fare quello che non può.\n-UPDATE public.products SET tolto_dallo_staff_at = now(), status = 'draft'\n- WHERE id = 'e1090000-0000-0000-0000-0000000000a2';\n+DO $$\n+BEGIN\n+  IF (SELECT presente FROM segno) THEN\n+    EXECUTE $q$UPDATE public.products SET tolto_dallo_staff_at = now(), status = 'draft'\n+                 WHERE id = 'e1090000-0000-0000-0000-0000000000a2'$q$;\n+  ELSE\n+    UPDATE public.products SET status = 'draft' WHERE id = 'e1090000-0000-0000-0000-0000000000a2';\n+  END IF;\n+END $$;\n INSERT INTO esiti\n SELECT '④ il negozio non svuota il segno dello staff', r LIKE 'colonna_non_ammessa%', r\n   FROM (SELECT pg_temp.salva('negozio', 'e1090000-0000-0000-0000-0000000000a2',\n                              '{\"tolto_dallo_staff_at\":null}') AS r) t;\n INSERT INTO esiti\n-SELECT '④ e il segno è ancora lì', tolto_dallo_staff_at IS NOT NULL, coalesce(tolto_dallo_staff_at::text, 'vuoto')\n-  FROM public.products WHERE id = 'e1090000-0000-0000-0000-0000000000a2';\n+SELECT '④ e il segno è ancora lì', to_jsonb(p) ->> 'tolto_dallo_staff_at' IS NOT NULL, coalesce(to_jsonb(p) ->> 'tolto_dallo_staff_at', 'vuoto')\n+  FROM public.products p WHERE p.id = 'e1090000-0000-0000-0000-0000000000a2' AND (SELECT presente FROM segno);\n INSERT INTO esiti\n SELECT '⑤ il negozio non cambia il proprietario del prodotto', r LIKE 'colonna_non_ammessa%', r\n   FROM (SELECT pg_temp.salva('negozio', 'e1090000-0000-0000-0000-0000000000a3',\n"
+        }
+      ],
+      "file_che_servono": [
+        "tests/sql/rls/onda3-r10-salva-prodotto-colonne-nuove.test.sql"
+      ]
+    },
+    "qa-flussi|la prova del doppio clic sulle storie diventa rossa quando la macchina è carica, perché aspetta trenta millesimi di secondo invece di aspettare la pagina": {
+      "id": "R09-010",
+      "elenco": "B",
+      "esito": "serve_file_altrui",
+      "cosa_resta": null,
+      "modifiche": [
+        {
+          "file": "tests/unit/riparazione-r16-storie-doppio-clic.test.tsx",
+          "modifica": "Importare waitFor da @testing-library/dom e sostituire l'helper aspetta(ms) con fino = (cond) => act(async () => { await waitFor(cond, { timeout: 5000 }) }). Dopo il render, al posto dei 30 ms: await screen.findByRole('button', { name: /Nuova storia/ }). Al posto dei 50 ms, nelle tre prove, aspettare stato.toastOk chiamato 1 volta (la terza prova aspetta prima toastErr, poi toastOk), poi controllare carica e insert. Nessun controllo tolto, niente .skip. Provata 5 volte di fila e 4 in parallelo: sempre 3 su 3 verdi. Diff esatta:\ndiff --git a/tests/unit/riparazione-r16-storie-doppio-clic.test.tsx b/tests/unit/riparazione-r16-storie-doppio-clic.test.tsx\nindex 83d22a8..c328250 100644\n--- a/tests/unit/riparazione-r16-storie-doppio-clic.test.tsx\n+++ b/tests/unit/riparazione-r16-storie-doppio-clic.test.tsx\n@@ -12,7 +12,7 @@\n import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';\n import { act, createElement } from 'react';\n import { createRoot, type Root } from 'react-dom/client';\n-import { screen, within, fireEvent } from '@testing-library/dom';\n+import { screen, within, fireEvent, waitFor } from '@testing-library/dom';\n import { QueryClient, QueryClientProvider } from '@tanstack/react-query';\n \n const stato = vi.hoisted(() => ({\n@@ -48,7 +48,8 @@ vi.mock('next/image', async () => {\n import SellerStoriesPage from '@/app/seller/stories/page';\n \n const accesi: Root[] = [];\n-const aspetta = (ms: number) => act(async () => { await new Promise((r) => setTimeout(r, ms)); });\n+// Si aspetta la pagina (la condizione), non un numero di millisecondi: a macchina carica i tempi si allungano.\n+const fino = (condizione: () => void) => act(async () => { await waitFor(condizione, { timeout: 5000 }); });\n \n beforeEach(() => {\n   stato.insert.mockResolvedValue({ error: null });\n@@ -69,8 +70,8 @@ async function apriConUnaFoto() {\n   accesi.push(root);\n   const qc = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });\n   await act(async () => { root.render(createElement(QueryClientProvider, { client: qc }, createElement(SellerStoriesPage))); });\n-  await aspetta(30);\n-  await act(async () => { screen.getByRole('button', { name: /Nuova storia/ }).click(); });\n+  const nuova = await screen.findByRole('button', { name: /Nuova storia/ });\n+  await act(async () => { nuova.click(); });\n   const dialogo = screen.getByRole('dialog');\n   const foto = dialogo.querySelector('input[type=\"file\"]') as HTMLInputElement;\n   const file = new File([new Uint8Array([1, 2, 3])], 'fragole.jpg', { type: 'image/jpeg' });\n@@ -85,10 +86,9 @@ describe('R16-012 · un doppio clic su «Pubblica (24h)» pubblica una storia so\n       pubblica.click();\n       pubblica.click();\n     });\n-    await aspetta(50);\n+    await fino(() => expect(stato.toastOk).toHaveBeenCalledTimes(1));\n     expect(stato.carica).toHaveBeenCalledTimes(1);\n     expect(stato.insert).toHaveBeenCalledTimes(1);\n-    expect(stato.toastOk).toHaveBeenCalledTimes(1);\n   });\n \n   it('mentre carica il bottone è spento, e il secondo tocco non fa niente', async () => {\n@@ -96,7 +96,7 @@ describe('R16-012 · un doppio clic su «Pubblica (24h)» pubblica una storia so\n     await act(async () => { pubblica.click(); });\n     expect(pubblica.disabled).toBe(true);\n     await act(async () => { pubblica.click(); });\n-    await aspetta(50);\n+    await fino(() => expect(stato.toastOk).toHaveBeenCalledTimes(1));\n     expect(stato.insert).toHaveBeenCalledTimes(1);\n   });\n \n@@ -104,11 +104,9 @@ describe('R16-012 · un doppio clic su «Pubblica (24h)» pubblica una storia so\n     stato.insert.mockResolvedValueOnce({ error: { message: 'guasto' } });\n     const pubblica = await apriConUnaFoto();\n     await act(async () => { pubblica.click(); });\n-    await aspetta(50);\n-    expect(stato.toastErr).toHaveBeenCalledTimes(1);\n+    await fino(() => expect(stato.toastErr).toHaveBeenCalledTimes(1));\n     await act(async () => { pubblica.click(); });\n-    await aspetta(50);\n+    await fino(() => expect(stato.toastOk).toHaveBeenCalledTimes(1));\n     expect(stato.insert).toHaveBeenCalledTimes(2);\n-    expect(stato.toastOk).toHaveBeenCalledTimes(1);\n   });\n });\n"
+        }
+      ],
+      "file_che_servono": [
+        "tests/unit/riparazione-r16-storie-doppio-clic.test.tsx"
+      ]
+    },
+    "stati-ui|il blocco scartato dalla lettura tollerante non viene detto al negoziante e il primo «salva sito» lo cancella": {
+      "id": "R09-014",
+      "elenco": "B",
+      "esito": "serve_file_altrui",
+      "cosa_resta": null,
+      "modifiche": [
+        {
+          "file": "components/seller/site/SiteEditor.tsx",
+          "modifica": "In SiteEditor.tsx: importare leggiSito al posto di normalizeSite; lettura = useMemo(() => profile ? leggiSito(profile.store_site) : null), initial = lettura?.site, scartate = lettura?.scartate ?? []. Un solo pezzo const avvisoScartate (<div role=\"alert\">: quale parte è stata tolta e perché, e «Se premi «Salva sito» adesso, il sito pubblico resterà senza»), mostrato sia nella panoramica dopo SellerPageTitle sia nella schermata di pagina (if (editing)) subito prima di {saveBar}. Diff esatta:\ndiff --git a/components/seller/site/SiteEditor.tsx b/components/seller/site/SiteEditor.tsx\nindex c961029..7b4e623 100644\n--- a/components/seller/site/SiteEditor.tsx\n+++ b/components/seller/site/SiteEditor.tsx\n@@ -11,7 +11,7 @@ import { friendlyError } from '@/lib/errors';\n import { queryKeys } from '@/lib/queries/keys';\n import { LoadingState } from '@/components/ui/LoadingState';\n import SellerPageTitle from '@/components/seller/SellerPageTitle';\n-import { normalizeSite, storeSiteSchema, type StoreSite, type SitePage } from '@/lib/store-site';\n+import { leggiSito, storeSiteSchema, type StoreSite, type SitePage } from '@/lib/store-site';\n import { sanitizeRichText } from '@/lib/sanitize-html';\n import { normalizeCustomization, accentHex } from '@/lib/store-customization';\n import ThemePicker from './ThemePicker';\n@@ -72,7 +72,14 @@ export default function SiteEditor() {\n     },\n   });\n \n-  const initial = useMemo(() => (profile ? normalizeSite(profile.store_site) : null), [profile]);\n+  // Lettura tollerante: oltre al sito, dice cosa ha dovuto lasciare fuori (un blocco non valido, una pagina,\n+  // un link). Il primo «Salva sito» le toglie davvero dal database, quindi si dicono prima di salvare.\n+  const lettura = useMemo(() => {\n+    if (!profile) return null;\n+    return leggiSito(profile.store_site);\n+  }, [profile]);\n+  const initial = lettura?.site ?? null;\n+  const scartate = lettura?.scartate ?? [];\n   const [draft, setDraft] = useState<StoreSite | null>(null);\n   // dirty = bozza modificata ma non ancora salvata (guida l'avviso \"uscire senza salvare?\").\n   const [dirty, setDirty] = useState(false);\n@@ -201,6 +208,14 @@ export default function SiteEditor() {\n     </div>\n   );\n \n+  // L'avviso sta ovunque c'è «Salva sito»: la panoramica e l'editor di pagina (si arriva anche con `?page=`).\n+  const avvisoScartate = scartate.length > 0 ? (\n+    <div role=\"alert\" className=\"rounded-xl border border-secondary-200 bg-secondary-50 px-4 py-3 text-sm text-secondary-800\">\n+      <strong>{scartate.length === 1 ? 'Una parte del sito salvato non era valida ed è stata tolta' : `${scartate.length} parti del sito salvato non erano valide e sono state tolte`}</strong>\n+      {' '}({scartate.map((x) => `${x.dove}: ${x.motivo}`).join('; ')}). Se premi «Salva sito» adesso, il sito pubblico resterà senza: ricontrolla le pagine prima di salvare.\n+    </div>\n+  ) : null;\n+\n   // ---- Schermata: dettagli negozio (logo, nome, contatti, orari, aspetto) ----\n   // Ha un proprio salvataggio (VendorForm), quindi niente saveBar del sito.\n   if (showDetails && profile) {\n@@ -225,6 +240,7 @@ export default function SiteEditor() {\n           storeName={storeName}\n           storeSlug={storeSlug}\n         />\n+        {avvisoScartate}\n         {saveBar}\n       </div>\n     );\n@@ -253,6 +269,8 @@ export default function SiteEditor() {\n         action={previewBtn}\n       />\n \n+      {avvisoScartate}\n+\n       {/* Dettagli negozio (navigabile) */}\n       <button\n         type=\"button\"\n\nProva nuova, da mettere in tests/unit/riparazione-r09-avviso-blocco-scartato.test.tsx (verde con la diff; rossa senza; rossa nel caso ?page=chi se manca l'avviso della schermata di pagina):\nimport { describe, it, expect, vi, beforeEach } from 'vitest';\nimport { renderToStaticMarkup } from 'react-dom/server';\nimport { defaultSite } from '@/lib/store-site';\n\n/**\n * «SITO SALVATO!» E IL SITO TORNAVA QUELLO DI PARTENZA.\n *\n * Un testo incollato da un documento ha a-capo e spazi non separabili (U+00A0). Il negoziante lo\n * scrive a 3.836 caratteri, sotto il tetto di 4.000: il browser e il server lo accettavano. Poi il\n * server lo pulisce, ogni spazio non separabile diventa «&nbsp;» (cinque caratteri in più), e\n * salvava 4.036 caratteri senza ricontrollare. Alla rilettura un solo blocco fuori regola buttava\n * via TUTTO il sito: pagine in «non trovata», menu spento, tema «classico».\n */\n\nconst stato = vi.hoisted(() => ({\n  aggiorna: vi.fn(),\n  // Tutte le mutazioni del montaggio: la prima è il «Salva sito» di SiteEditor (il genitore si\n  // disegna prima dei figli, che hanno le loro).\n  mutazioni: [] as { mutationFn: (s: unknown) => Promise<unknown> }[],\n  profilo: null as null | Record<string, unknown>,\n  pagina: null as null | string,\n}));\n\nvi.mock('@/lib/api/middleware', () => ({\n  withSellerAuth: (h: (ctx: { user: { id: string }; req: Request }) => unknown) => (req: Request) =>\n    h({ user: { id: 'negozio-1' }, req }),\n}));\nvi.mock('@/lib/supabase/server', () => ({\n  getAdminSupabase: () => ({\n    from: () => ({ update: (v: unknown) => ({ eq: async () => { stato.aggiorna(v); return { error: null }; } }) }),\n  }),\n}));\nvi.mock('@/lib/supabase/client', () => ({\n  supabase: { auth: { getSession: async () => ({ data: { session: null } }) } },\n}));\nvi.mock('next/navigation', () => ({\n  useRouter: () => ({ push: vi.fn() }), usePathname: () => '/seller/site', useSearchParams: () => new URLSearchParams(stato.pagina ? { page: stato.pagina } : {}),\n}));\nvi.mock('@tanstack/react-query', () => ({\n  useQueryClient: () => ({ invalidateQueries: vi.fn() }),\n  useMutation: (opzioni: { mutationFn: (s: unknown) => Promise<unknown> }) => {\n    stato.mutazioni.push(opzioni);\n    return { mutate: vi.fn(), isPending: false };\n  },\n  useQuery: () => ({ data: stato.profilo, isLoading: false, isError: false, refetch: vi.fn() }),\n}));\n\nconst { default: SiteEditor } = await import('@/components/seller/site/SiteEditor');\n\n// 40 righe da 92 caratteri, ognuna con uno spazio non separabile, unite da «<br>» (l'a-capo salvato).\n\nconst sitoConBloccoRotto = () => {\n  const base = defaultSite();\n  return {\n    ...base,\n    pages: [\n      base.pages[0],\n      { id: 'chi', slug: 'chi-siamo', title: 'Chi siamo', visibility: 'public', seo: { noindex: false },\n        sections: [\n          { id: 't1', type: 'richText', enabled: true, config: { heading: 'Storia', body: 'x'.repeat(5000) } },\n          { id: 'f1', type: 'faq', enabled: true, config: { heading: 'Domande', items: [{ q: 'Aprite?', a: 'Sì.' }] } },\n        ] },\n    ],\n  };\n};\n\nbeforeEach(() => { stato.mutazioni = []; stato.profilo = null; stato.pagina = null; });\n\ndescribe('la vetrina con un blocco non valido lo dice prima del «Salva sito»', () => {\n  it('con un blocco scartato l\\'editor avvisa, dice dove e che salvando resta fuori', () => {\n    stato.profilo = { id: 'negozio-1', store_name: 'Forno', store_site: sitoConBloccoRotto() };\n    const html = renderToStaticMarkup(<SiteEditor />);\n    expect(html).toContain('role=\"alert\"');\n    expect(html).toContain('Una parte del sito salvato non era valida ed è stata tolta');\n    expect(html).toContain('Chi siamo');\n    expect(html).toContain('blocco 1');\n  });\n  it('lo stesso avviso c\\'è nell\\'editor di pagina (?page=), dove sta anche «Salva sito»', () => {\n    stato.profilo = { id: 'negozio-1', store_name: 'Forno', store_site: sitoConBloccoRotto() };\n    stato.pagina = 'chi';\n    const html = renderToStaticMarkup(<SiteEditor />);\n    expect(html, 'controprova: è la schermata di pagina, col bottone').toContain('Salva sito');\n    expect(html).not.toContain('La tua vetrina');\n    expect(html).toContain('role=\"alert\"');\n    expect(html).toContain('Una parte del sito salvato non era valida ed è stata tolta');\n    expect(html).toContain('blocco 1');\n  });\n  it('nell\\'editor di pagina, con un sito tutto valido, nessun avviso', () => {\n    stato.profilo = { id: 'negozio-1', store_name: 'Forno', store_site: defaultSite() };\n    stato.pagina = defaultSite().pages[0].id;\n    const html = renderToStaticMarkup(<SiteEditor />);\n    expect(html).toContain('Salva sito');\n    expect(html).not.toContain('non era valida');\n  });\n  it('con un sito tutto valido non c\\'è nessun avviso', () => {\n    const base = defaultSite();\n    stato.profilo = { id: 'negozio-1', store_name: 'Forno', store_site: base };\n    expect(renderToStaticMarkup(<SiteEditor />)).not.toContain('non era valida');\n  });\n});\n\nConsiglio dal collaudo: dopo un salvataggio riuscito l'avviso resta finché il profilo non si rilegge (scartate deriva da profile). Si può nascondere con uno stato salvato messo in onSuccess (~righe 143-147)."
+        },
+        {
+          "file": "lib/store-site.ts",
+          "modifica": "Nessuna modifica: leggiSito esporta già scartate. Il blocco non valido non si può conservare fino al salvataggio, perché storeSiteSchema lo rifiuta nell'editor (SiteEditor.tsx:124) e nella rotta PUT (app/api/seller/site/route.ts:48): la voce si chiude solo con l'avviso nell'editor."
+        }
+      ],
+      "file_che_servono": [
+        "components/seller/site/SiteEditor.tsx",
+        "lib/store-site.ts"
+      ]
+    },
+    "deploy-sre|il lavoro del rilascio finisce rosso a ogni unione su main anche quando è spento apposta: un rosso fisso insegna a non guardarlo": {
+      "id": "R10-002",
+      "elenco": "B",
+      "esito": "serve_file_altrui",
+      "cosa_resta": null,
+      "modifiche": [
+        {
+          "file": ".github/workflows/deploy-dopo-ci.yml",
+          "modifica": "diff pronta: con l'interruttore spento apposta e vercel.json main:true il passo esce 0 con ::warning:: SPENTO APPOSTA; il rosso resta con main:false, vercel.json illeggibile, chiavi mancanti"
+        },
+        {
+          "file": "tests/unit/onda3-r01-002-rilascio-dietro-interruttore.test.ts",
+          "modifica": "righe 179-181: titolo '...e resta rosso' -> '...e non finisce rosso ma avvisa'; expect(r.uscita).not.toBe(0) -> toBe(0) + expect(r.log).toMatch(/::warning::Rilascio dopo la CI SPENTO APPOSTA/)"
+        },
+        {
+          "file": "tests/unit/il-rilascio-pubblica-solo-l-ultimo-commit-di-main.test.ts",
+          "modifica": "riga 486: not.toBe(0) -> toBe(0); riga 492: toBe(1) -> toBe(0) + expect(verdetto.log).toContain('SPENTO APPOSTA')"
+        },
+        {
+          "file": "tests/unit/riparazione-r10-rilascio-spento-apposta.test.ts",
+          "modifica": "prova nuova (6 casi, 3 rossi senza la correzione) da unire con la diff del yml"
+        }
+      ],
+      "file_che_servono": [
+        ".github/workflows/deploy-dopo-ci.yml",
+        "tests/unit/onda3-r01-002-rilascio-dietro-interruttore.test.ts",
+        "tests/unit/il-rilascio-pubblica-solo-l-ultimo-commit-di-main.test.ts",
+        "tests/unit/riparazione-r10-rilascio-spento-apposta.test.ts"
+      ]
+    },
+    "deploy-sre|il controllo della deriva (e la sentinella notturna deriva-migrazioni-produzione.yml:122) dice di applicare le migrazioni mancanti dal sql editor, dalla cli o con…": {
+      "id": "R10-004",
+      "elenco": "B",
+      "esito": "serve_file_altrui",
+      "cosa_resta": null,
+      "modifiche": [
+        {
+          "file": "scripts/check-migration-drift.mjs",
+          "modifica": "riga 336: 'Applicale (Supabase SQL editor / CLI / MCP apply_migration) e rilancia.' diventa: si applicano col lavoro «Migrazioni a mano (produzione)» su GitHub, che usa scripts/applica-migrazioni-mancanti.sh (conta, tetto, conferma, registro con l'impronta), poi si rilancia; non dal SQL editor, dalla CLI o con apply_migration"
+        },
+        {
+          "file": ".github/workflows/deriva-migrazioni-produzione.yml",
+          "modifica": "riga 126 (la voce dice 122): in coda al messaggio ::error:: 'Mancano migrazioni...' aggiungere ' Si applicano col lavoro «Migrazioni a mano (produzione)» (scripts/applica-migrazioni-mancanti.sh), non dal SQL editor, dalla CLI o con apply_migration.'"
+        }
+      ],
+      "file_che_servono": [
+        "scripts/check-migration-drift.mjs",
+        ".github/workflows/deriva-migrazioni-produzione.yml"
+      ]
+    },
+    "qa-flussi|tre file di prove passano solo se i casi girano nell'ordine in cui sono scritti": {
+      "id": "R10-009",
+      "elenco": "B",
+      "esito": "serve_file_altrui",
+      "cosa_resta": null,
+      "modifiche": [
+        {
+          "file": "tests/unit/i-documenti-dell-iscrizione-a-meta-scadono.test.ts",
+          "modifica": "schema e migrazione 171 restano in beforeAll; gli INSERT dei dati in un beforeEach; un afterEach fa TRUNCATE di profiles e storage.objects e svuota kyc_file_da_togliere; il caso 'rigirata' fa da sé il primo giro (DELETE=2, prendi=2) prima dei suoi controlli"
+        },
+        {
+          "file": "tests/unit/il-copilot-dice-cosa-non-e-entrato.test.ts",
+          "modifica": "righe 320-331: i due cicli di 12 attendi() diventano finche(condizione, 10 s): dopo Invia si aspetta il pulsante 'Applica tutte', dopo 'Applica tutte' un toast (success, warning o error) e poi attendi()"
+        },
+        {
+          "file": "tests/unit/i-nomi-si-leggono-anche-coi-profili-chiusi.test.ts",
+          "modifica": "un beforeEach azzera __CLIENT_SUPABASE__, __UTENTE__, __PROFILO__, __DATI_QUERY__, __ESITO_QUERY__; in autori() globale.__UTENTE__ = chi ? { id: chi } : null, come aSchermo"
+        }
+      ],
+      "file_che_servono": [
+        "tests/unit/i-documenti-dell-iscrizione-a-meta-scadono.test.ts",
+        "tests/unit/il-copilot-dice-cosa-non-e-entrato.test.ts",
+        "tests/unit/i-nomi-si-leggono-anche-coi-profili-chiusi.test.ts"
+      ]
+    }
+  }
+}

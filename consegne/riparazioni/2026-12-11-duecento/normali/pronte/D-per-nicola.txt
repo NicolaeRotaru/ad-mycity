@@ -1,0 +1,6 @@
+# elenco D di pronte (2026-12-11 13:04): 5 voci uniche, una chiave per riga
+ai-endpoints|il motivo dello scarto, nel premium, nomina storie e visite che il premium dà
+api-backend|nelle richieste dei negozi un nome che sembra cibo ferma un lavoro normale: spostare il libro «la pasta fresca della nonna» in libri, mettere in vendita «uovo di dinosauro» (aperto)
+api-backend|il taglio dei consigli d'uso arriva fino al punto e salta gli ingredienti scritti dopo nella stessa frase senza una parola di ricetta («perfetta con lo yogurt, con avena, nocciole») (migliorato in f2d818e: visti 7 ingredienti su 16, prima 2; aperto)
+architettura|una sola frase scartata fa cadere l'analisi, la bozza del sito o il piano interi
+qa-flussi|la prova del contratto fra mycity e il flusso n8n degli inviti si salta sempre in ci, senza che nessuno lo dichiari
