@@ -110,3 +110,70 @@ test("la catena vera: leggiStatoReale legge la chiave e porta lo stato delle dis
     else process.env.STRIPE_SECRET_KEY = prima.chiave;
   }
 });
+
+// ── IL PUNTO VIVO (collaudo dell'11/12, lente B) ─────────────────────────────────────────────────
+// La sentinella dei dati gira solo col timer del server, spento per sempre: il sensore non lo
+// eseguiva nessuno. Adesso lo esegue la visita della salute, e il comando ha un'uscita onesta anche
+// da solo. Qui si lancia il comando VERO; la rete del processo figlio è sostituita da un modulo
+// caricato con --import, quindi nessuna richiesta esce davvero.
+
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync as leggiFile, writeFileSync as scriviFile } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { CONTROLLI } from "../salute.mjs";
+
+const REPO = join(import.meta.dirname, "..", "..");
+
+function banco({ chiave = "", dispute = DISPUTE } = {}) {
+  const dir = mkdtempSync(join(tmpdir(), "mycity-dispute-"));
+  const finto = join(dir, "rete-finta.mjs");
+  scriviFile(finto, `globalThis.fetch = async (url) => String(url).startsWith("https://api.stripe.com/v1/disputes")
+    ? new Response(${JSON.stringify(JSON.stringify({ object: "list", data: dispute, has_more: false }))}, { status: 200, headers: { "content-type": "application/json" } })
+    : new Response("rete finta: niente esce dal test", { status: 599 });\n`);
+  const coda = join(dir, "coda.md");
+  scriviFile(coda, "# coda finta\n\n### 🟡 #1 — Un'altra card\n\ntesto\n");
+  const env = { ...process.env, STRIPE_SECRET_KEY: chiave, DISPUTE_CODA_FILE: coda };
+  const esegui = (file, args) => {
+    const r = spawnSync(process.execPath, ["--import", finto, join(REPO, "cervello", file), ...args], { cwd: REPO, encoding: "utf8", env, timeout: 60_000 });
+    return { partito: true, code: r.status, out: `${r.stdout || ""}${r.stderr || ""}`, ms: 1 };
+  };
+  return { esegui, coda };
+}
+
+test("il comando da solo, senza chiave: dice «non configurato» ad alta voce ed esce 2, mai 0", () => {
+  const { esegui } = banco({ chiave: "" });
+  const r = esegui("dispute-stripe.mjs", []);
+  assert.equal(r.code, 2, `senza chiave doveva uscire 2 (non ho potuto guardare): ${r.out}`);
+  assert.match(r.out, /non configurato/);
+  assert.match(r.out, /nessuno ha guardato/);
+});
+
+test("la visita della salute esegue il sensore: senza chiave è ⚪, mai verde", async () => {
+  const c = CONTROLLI.find((x) => x.id === "sensori.contestazioni");
+  assert.ok(c, "la visita non esegue il sensore delle contestazioni: non lo esegue nessuno");
+  const e = await c.prova({ esegui: banco({ chiave: "" }).esegui });
+  assert.equal(e.esito, "nonvisto");
+  assert.notEqual(e.esito, "ok");
+});
+
+test("la visita con la chiave e una contestazione aperta: rosso, e UNA card in coda per il senior dispute", async () => {
+  const c = CONTROLLI.find((x) => x.id === "sensori.contestazioni");
+  const { esegui, coda } = banco({ chiave: "sk_test_finta" });
+  const e = await c.prova({ esegui });
+  assert.equal(e.esito, "rotto", e.detto);
+  assert.match(e.detto, /card per il senior dispute è in coda/);
+  const testo = leggiFile(coda, "utf8");
+  assert.match(testo, /### 🔴 #\d+ — Un cliente contesta un pagamento con carta/);
+  assert.match(testo, /- \*\*Reparto:\*\* dispute/);
+  assert.match(testo, /Nessuna risposta parte verso Stripe senza la tua firma/);
+  assert.ok(testo.includes("### 🟡 #1 — Un'altra card"), "le card che c'erano restano");
+  await c.prova({ esegui });
+  assert.equal(leggiFile(coda, "utf8").split("<!-- contestazione-carta:").length - 1, 1, "la stessa contestazione non si riaccoda a ogni visita");
+});
+
+test("con la chiave e nessuna contestazione aperta: verde, perché questa volta ha guardato davvero", async () => {
+  const c = CONTROLLI.find((x) => x.id === "sensori.contestazioni");
+  const e = await c.prova({ esegui: banco({ chiave: "sk_test_finta", dispute: [DISPUTE[1]] }).esegui });
+  assert.equal(e.esito, "ok", e.detto);
+});

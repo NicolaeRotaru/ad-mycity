@@ -1,11 +1,11 @@
 # PIANO DI CRESCITA 12 MESI — MyCity Piacenza
 
-> **⚠️ SUPERATO — non citarlo come fonte (riga aggiunta l'11/12/2026 10:15).**
-> Questo piano prometteva 80 ordini a luglio 2026: al 7/7/2026 gli ordini consegnati erano 0
-> (fatto `northstar.consegnati` in `MyCity-Vault/90-Memoria-AI/registro-fatti.json`), e luglio
-> si è chiuso senza nessun ordine. Le date e gli obiettivi di oggi vivono in quel registro, non
-> qui: il sito doveva essere pronto entro il 15/11/2026 (fatto `lancio.data`) e dal 4/12/2026
-> il lavoro ha un obiettivo solo, far entrare negozi (fatto `strategia.negozi-tramite-altri`).
+> **⚠️ Questo piano è superato: non citarlo come fonte.** Riga aggiunta l'11/12/2026 10:15.
+> Il piano prometteva 80 ordini a luglio 2026. Al 7/7/2026 gli ordini consegnati erano 0, e luglio
+> si è chiuso senza nessun ordine (fatto `northstar.consegnati` in `MyCity-Vault/90-Memoria-AI/registro-fatti.json`).
+> Le date e gli obiettivi di oggi vivono in quel registro, non qui. Un esempio: il sito doveva essere
+> pronto entro il 15/11/2026 (fatto `lancio.data`). Un altro: dal 4/12/2026 il lavoro ha un obiettivo
+> solo, far entrare negozi (fatto `strategia.negozi-tramite-altri`).
 > I dodici traguardi mensili qui sotto sono entrati nel registro della calibrazione come
 > previsioni (`CAL-PIANO-AAAAMM-ordini` in `auto-coscienza/calibrazione.json`): si chiudono da
 > sole a fine mese contro i fatti, e il confronto piano–reale si legge con

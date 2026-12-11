@@ -17,20 +17,20 @@
       "verifica": {
         "tipo": "comando",
         "comando": "node --test cervello/test/collaudo-base-che-si-sposta.test.mjs",
-        "nota": "Deposito finto vero: un commit mio, tre commit di main che vanno avanti, il ramo riportato sulla base nuova. Il collaudo deve contare 1 file (il mio), non 4, e dire «la base si è mossa»."
+        "nota": "Deposito finto vero, due varianti: il ramo riportato su un main più nuovo (rebase) e main FUSO dentro il ramo (git merge origin/main, il caso normale). In tutte e due il collaudo deve contare 1 file, il mio, non i file di main, e dire «la base si è mossa»."
       },
-      "nota_fix": "Cosa era rotto: il collaudo misurava il diff dal commit memorizzato al primo giro. Se il ramo veniva riportato su un main più nuovo, quel commit restava un antenato e il lavoro di main entrava come mio. Cosa ho cambiato: ogni strada verso la base del collaudo (punto memorizzato, ancora del turno, HEAD) passa da una funzione pura, ancoraAllaBaseVera. Se la base sta più indietro dell'antenato comune fra HEAD e origin/main, sale lì e il referto lo dice. Se sta più avanti (l'ancora di un turno), resta lei. Due differenze dalla scheda, volute. Primo: non ancoro SEMPRE all'antenato comune, perché rimetterebbe nel collaudo il lavoro dei turni passati dello stesso ramo (la malattia di AR-507). Lo uso come pavimento, ed è esattamente l'antenato comune nel caso del difetto. Secondo: niente fetch dentro l'hook, che ha 20 secondi e può non avere rete. L'antenato comune dipende da cosa contiene HEAD, e chi riporta il ramo su main ha appena aggiornato origin/main per farlo. Senza origin/main né main la base resta quella scelta, ma il limite si dichiara nel referto. Di passaggio, il git del collaudo ora passa dall'esecutore unico gitEsegui (malattia git-letto-senza-tetto, collaudo.mjs esce da file_noti). Resta fuori: lo stesso difetto sul perimetro di cancello-stop (vedi nati).",
+      "nota_fix": "Cosa era rotto: il collaudo misurava il diff dal commit memorizzato al primo giro. Se il ramo veniva riportato su un main più nuovo, quel commit restava un antenato e il lavoro di main entrava come mio. Cosa ho cambiato: ogni strada verso la base del collaudo (punto memorizzato, ancora del turno, HEAD) passa da una funzione pura, ancoraAllaBaseVera. Se la base sta più indietro dell'antenato comune fra HEAD e origin/main, sale lì e il referto lo dice. Se sta più avanti (l'ancora di un turno), resta lei. Due differenze dalla scheda, volute. Primo: non ancoro SEMPRE all'antenato comune, perché rimetterebbe nel collaudo il lavoro dei turni passati dello stesso ramo (la malattia di AR-507). Lo uso come pavimento, ed è esattamente l'antenato comune nel caso del difetto. Secondo: niente fetch dentro l'hook, che ha 20 secondi e può non avere rete. L'antenato comune dipende da cosa contiene HEAD, e chi riporta il ramo su main ha appena aggiornato origin/main per farlo. Senza origin/main né main la base resta quella scelta, ma il limite si dichiara nel referto. Di passaggio, il git del collaudo ora passa dall'esecutore unico gitEsegui (malattia git-letto-senza-tetto, collaudo.mjs esce da file_noti). Resta fuori: lo stesso difetto sul perimetro di cancello-stop (vedi nati). — SECONDO GIRO (11/12, bocciato dal collaudo indipendente, lente B): la cura copriva solo il ramo riportato (reset o rebase), dove il punto memorizzato sta PRIMA dell antenato comune. Il caso normale qui è la FUSIONE: 294 fusioni di origin/main nei rami da ottobre. Lì il punto memorizzato e l antenato comune stanno su due linee diverse, nessuno contiene l altro, e il primo giro teneva il punto memorizzato: 6 file di cui 5 di main, senza nota. Adesso la domanda è rovesciata: «l antenato comune è DENTRO la scelta?». Se sì (ancora di un turno più avanti) resta la scelta. Se no, main è entrato nel ramo dopo (fusione, reset o rebase) e la base diventa l antenato comune, dichiarata. Prezzo dichiarato nella nota stessa: dopo una fusione nel diff può comparire anche lavoro mio di turni passati sullo stesso ramo, mai lavoro di main.",
       "mutanti": [
         {
           "file": "cervello/collaudo.mjs",
-          "cerca": "  if (scelta === comune || !sceltaPrimaDelComune) return { base: scelta, nota: null };",
+          "cerca": "  if (scelta === comune || comuneDentroLaScelta) return { base: scelta, nota: null };",
           "sostituisci": "  return { base: scelta, nota: null };",
           "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
-          "nome": "la base congelata torna: il collaudo misura dal punto memorizzato anche dopo che il ramo è stato riportato su un main più nuovo",
-          "perche_conta": "è la riga che fa salire la base all'antenato comune: senza, sei giorni di commit del server tornano a essere «lavoro mio da ricontrollare»"
+          "nome": "la base congelata torna: il collaudo misura dal punto memorizzato anche dopo che main è entrato nel ramo (fusione, reset, rebase)",
+          "perche_conta": "è la riga che sposta la base sull antenato comune: senza, il lavoro arrivato da main torna «lavoro mio da ricontrollare»"
         }
       ],
-      "non_vacuita": "Mutazione qui sopra applicata a mano: «not ok 1 - AR-560 — ramo riportato su un main più nuovo…» (exit 1). Anche `const comune = null;` fa rossi i casi 1, 2 e 3. Rimesso: 8/8 verdi."
+      "non_vacuita": "Col codice del primo giro (git show HEAD:cervello/collaudo.mjs messo al posto del file): «not ok 5 - AR-560 — main FUSO dentro il ramo…» insieme a quattro casi di AR-1018. Mutazione qui sopra: rossi i casi 1 (riportato) e 5 (fusione), exit 1. Rimesso: 11/11 verdi, collaudo.test.mjs 22/22."
     },
     {
       "id": "AR-1018",
@@ -38,28 +38,36 @@
       "verifica": {
         "tipo": "comando",
         "comando": "node --test cervello/test/collaudo-base-che-si-sposta.test.mjs",
-        "nota": "Catena vera giro per giro fino al tetto. Dopo il tetto lo stesso pezzo tace e un pezzo nuovo riparte dal giro 1. Un giro interrotto non conta come rosso. Nel deposito vero il tetto ferma UNA volta con il messaggio per Nicola, poi tace."
+        "nota": "Tre correzioni sullo STESSO lavoro portano al tetto, che ferma una volta e poi tace. Sei richieste nuove di fila, ognuna corretta dal suo collaudo, non portano mai al tetto né al silenzio (il copione del collaudo indipendente, dentro il banco). Lavoro nuovo dopo il tetto riparte dal giro 1. Un giro interrotto e un blocco per altri motivi non contano come rossi."
       },
-      "nota_fix": "Cosa era rotto: l'hook ripeteva il collaudo finché un giro usciva a mani vuote, senza tetto. Cosa ho cambiato: il registro conta i ROSSI, cioè i giri che hanno cambiato il lavoro. Un giro interrotto, con l'impronta uguale, non conta. Al terzo rosso (TETTO_GIRI_ROSSI = 3, come la skill cantiere) non parte un quarto giro. Il cancello ferma UNA volta con un ❌ breve: «la scelta passa a Nicola», cosa hanno corretto i giri, le voci gravi che il sorvegliante vede ancora. Poi tace su quel pezzo (registro «tetto»). Un pezzo nuovo, cioè con una base nuova, riparte dal giro 1. Il ❌ serve perché una nota a uscita 0 dell'hook non la legge nessuno. I registri scritti prima del tetto ripartono da zero rossi: il numero del giro non dice se un giro aveva corretto o era stato interrotto. Il prezzo è al massimo tre giri in più, una volta sola. PARZIALE perché la differenza grave/minore della skill («un minore nato non riapre il giro») l'hook non la può applicare: vede solo che il lavoro è cambiato, non la gravità di cosa ha trovato il giro. Oggi la gravità entra solo come informazione nel messaggio del tetto (le voci gravi del sorvegliante). Per farla diventare regola il giro dovrebbe lasciare una traccia misurata di cosa ha corretto, per esempio il sorvegliante lanciato sul solo delta del giro. Da progettare, non un'aggiunta da due righe.",
+      "nota_fix": "Cosa era rotto: l'hook ripeteva il collaudo finché un giro usciva a mani vuote, senza tetto. Cosa ho cambiato: il registro conta i ROSSI, cioè i giri che hanno cambiato il lavoro. Un giro interrotto, con l'impronta uguale, non conta. Al terzo rosso (TETTO_GIRI_ROSSI = 3, come la skill cantiere) non parte un quarto giro. Il cancello ferma UNA volta con un ❌ breve: «la scelta passa a Nicola», cosa hanno corretto i giri, le voci gravi che il sorvegliante vede ancora. Poi tace su quel pezzo (registro «tetto»). Un pezzo nuovo, cioè con una base nuova, riparte dal giro 1. Il ❌ serve perché una nota a uscita 0 dell'hook non la legge nessuno. I registri scritti prima del tetto ripartono da zero rossi: il numero del giro non dice se un giro aveva corretto o era stato interrotto. Il prezzo è al massimo tre giri in più, una volta sola. PARZIALE perché la differenza grave/minore della skill («un minore nato non riapre il giro») l'hook non la può applicare: vede solo che il lavoro è cambiato, non la gravità di cosa ha trovato il giro. Oggi la gravità entra solo come informazione nel messaggio del tetto (le voci gravi del sorvegliante). Per farla diventare regola il giro dovrebbe lasciare una traccia misurata di cosa ha corretto, per esempio il sorvegliante lanciato sul solo delta del giro. Da progettare, non un'aggiunta da due righe. — SECONDO GIRO (11/12, bocciato dal collaudo indipendente, lente B): il primo giro contava un rosso a ogni «fatto» con l impronta cambiata. Ma con la base ferma (lavoro non committato) una richiesta nuova di Nicola cambia l impronta come una correzione: alla quarta richiesta, lavoro mai ricontrollato, il cancello diceva «tetto», alla quinta e alla sesta taceva, perché il registro «tetto» valeva per tutta la base. Adesso il rosso si conta in un momento solo, quando il giro CHIESTO torna col lavoro cambiato (stop con giaBloccato e registro in attesa), e il registro prende l impronta corretta. Al «fatto» dopo: lavoro identico a quello corretto, stesso pezzo, il conto continua; lavoro diverso, richiesta nuova, pezzo nuovo, giro 1 e conto a zero. Il tetto tace solo finché il lavoro resta identico: al primo cambiamento riparte dal giro 1. Un blocco del cancello per altri motivi non conta come rosso (campo attesa). Un registro scritto prima del campo attesa vale «in attesa», com era prima. Resta PARZIALE per la stessa ragione di prima: la regola «un minore non riapre il giro» l hook non la può applicare, perché non vede quanto era grave quello che il giro ha corretto.",
       "mutanti": [
         {
           "file": "cervello/collaudo.mjs",
-          "cerca": "  if (rossi >= TETTO_GIRI_ROSSI) return { azione: \"tetto\", giro: registro.giro || rossi, rossi };",
-          "sostituisci": "  if (false) return { azione: \"tetto\", giro: registro.giro || rossi, rossi };",
+          "cerca": "    if (inAttesa) return { azione: \"rimanda\", rosso: true, rossi: rossiGiaContati(registro) + 1 };",
+          "sostituisci": "    if (inAttesa) return { azione: \"rimanda\" };",
           "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
-          "nome": "il tetto del terzo rosso sparisce: il collaudo torna a ripetersi senza fine",
-          "perche_conta": "è il tetto stesso: senza, il quarto, quinto, sesto giro ripartono da soli"
+          "nome": "il giro che corregge non lascia più il rosso: il tetto non arriva mai",
+          "perche_conta": "è l unico punto in cui il rosso si misura: senza, il conto resta a zero e il giro si ripete senza fine"
         },
         {
           "file": "cervello/collaudo.mjs",
-          "cerca": "  if (fermo) return { azione: \"niente\" };",
-          "sostituisci": "  if (false) return { azione: \"niente\" };",
+          "cerca": "  const pezzoNuovo = pendente && !inAttesa && !stessa;",
+          "sostituisci": "  const pezzoNuovo = false;",
           "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
-          "nome": "dopo il tetto lo stesso pezzo riparte dal giro 1: il tetto diventa una pausa, non un tetto",
-          "perche_conta": "senza questa riga il registro «tetto» non ferma niente e il ciclo ricomincia al «fatto» dopo"
+          "nome": "la richiesta nuova torna a essere il giro dopo dello stesso pezzo",
+          "perche_conta": "senza, ogni richiesta nuova continua la catena e il tetto torna a scattare su lavoro mai ricontrollato"
+        },
+        {
+          "file": "cervello/collaudo.mjs",
+          "cerca": "  const fermo = registro?.esito === \"tetto\" && !headUgualeABase && stessa;",
+          "sostituisci": "  const fermo = registro?.esito === \"tetto\" && !headUgualeABase;",
+          "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
+          "nome": "dopo il tetto il cancello tace anche sul lavoro nuovo",
+          "perche_conta": "è la seconda metà della bocciatura: il tetto spegneva il collaudo di ogni richiesta dopo"
         }
       ],
-      "non_vacuita": "Prima mutazione: «not ok 5» e «not ok 8» (exit 1). Seconda: «not ok 6» e «not ok 8» (exit 1). Rimesse: 8/8 verdi, e collaudo.test.mjs 22/22 (30/30 coi due file insieme)."
+      "non_vacuita": "Col codice del primo giro: rossi i casi 6, 7, 10 e 11 (fra cui il copione delle sei richieste). Ognuna delle tre mutazioni qui sopra è rossa da sola (exit 1): «rosso al ritorno» rende rossi 6, 10, 11; «pezzo nuovo» rende rossi 7, 10; «fermo» rende rossi 8, 11. Le due mutazioni già registrate per AR-1018 (tetto, if (fermo)) trovano ancora la loro riga e mordono (rossi 6 e 11; 8 e 11). Rimesso: 11/11 verdi."
     },
     {
       "id": "AR-561",
@@ -172,6 +180,15 @@
       "difesa": "il testo arrivato da main non è contato come mio: la difesa esiste ancora. La base di main ora entra nel confronto per firma invece che nel Math.max dei totali.",
       "provato": "a mano: exit 1, «not ok 94 - il livello già pubblicato è il PEGGIORE fra inizio turno e main»",
       "perche_non_nel_codice": "Tenere identica la riga vecchia vorrebbe dire lasciare un Math.max dei totali che non decide più niente: la mutazione morderebbe solo il numero stampato, non la difesa (scorciatoia B5). Per questo resta da aggiornare in mutanti.json."
+    },
+    {
+      "difetto": "AR-560",
+      "cerca_vecchio": "  if (scelta === comune || !sceltaPrimaDelComune) return { base: scelta, nota: null };",
+      "cerca_nuovo": "  if (scelta === comune || comuneDentroLaScelta) return { base: scelta, nota: null };",
+      "sostituisci_nuovo": "  return { base: scelta, nota: null };",
+      "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
+      "difesa": "il lavoro arrivato da main non entra nel collaudo: la difesa esiste ancora e copre anche la fusione",
+      "provato": "a mano: exit 1, rossi i casi 1 e 5 di collaudo-base-che-si-sposta.test.mjs"
     }
   ],
   "nati": [
@@ -213,5 +230,35 @@
       "difetto": "AR-832",
       "nota": "le due mutazioni registrate su «  if (spoglia === 2 && chiedeIlPassato === true) {» trovano la riga identica e mordono ancora (cecita-curabile «not ok 30» e «not ok 31»)."
     }
-  ]
+  ],
+  "mutanti_nuovi_da_registrare": [
+    {
+      "difetto": "AR-1018",
+      "file": "cervello/collaudo.mjs",
+      "cerca": "    if (inAttesa) return { azione: \"rimanda\", rosso: true, rossi: rossiGiaContati(registro) + 1 };",
+      "sostituisci": "    if (inAttesa) return { azione: \"rimanda\" };",
+      "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
+      "nome": "il giro che corregge non lascia più il rosso: il tetto non arriva mai",
+      "perche_conta": "è l unico punto in cui il rosso si misura: senza, il conto resta a zero e il giro si ripete senza fine"
+    },
+    {
+      "difetto": "AR-1018",
+      "file": "cervello/collaudo.mjs",
+      "cerca": "  const pezzoNuovo = pendente && !inAttesa && !stessa;",
+      "sostituisci": "  const pezzoNuovo = false;",
+      "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
+      "nome": "la richiesta nuova torna a essere il giro dopo dello stesso pezzo",
+      "perche_conta": "senza, ogni richiesta nuova continua la catena e il tetto torna a scattare su lavoro mai ricontrollato"
+    },
+    {
+      "difetto": "AR-1018",
+      "file": "cervello/collaudo.mjs",
+      "cerca": "  const fermo = registro?.esito === \"tetto\" && !headUgualeABase && stessa;",
+      "sostituisci": "  const fermo = registro?.esito === \"tetto\" && !headUgualeABase;",
+      "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
+      "nome": "dopo il tetto il cancello tace anche sul lavoro nuovo",
+      "perche_conta": "è la seconda metà della bocciatura: il tetto spegneva il collaudo di ogni richiesta dopo"
+    }
+  ],
+  "secondo_giro": "11/12: due voci bocciate dal collaudo indipendente (lente B) e rifatte: AR-560 (variante fusione) e AR-1018 (il tetto contava il lavoro nuovo). È il secondo giro sullo stesso pezzo. Converge: i due copioni del collaudo (/tmp/claude-0/s/530517610204/scratchpad/b560/prova.mjs e tetto.mjs) col codice di adesso danno 1 file con la nota nel caso della fusione, e nessun tetto né silenzio sulle sei richieste. Non ho toccato i registri condivisi."
 }

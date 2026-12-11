@@ -329,16 +329,18 @@ test("AR-730 — la penna cruda nella porta dei sensori: RIPARATO, e la prova se
   });
 });
 
-// AR-737 — IL CASO È STATO RITIRATO L'11/12/2026, per la stessa ragione di AR-743: il difetto è curato.
-//
-// Il caso pretendeva che il rebase del secondo giro ingoiasse i suoi esiti OGGI. Nel cantiere
-// dell'11/12 il push finale passa da `pubblica_memoria` e il ciclo dei commit pendenti legge l'esito
-// di rebase e abort, con un freno (`pronto_per_il_push`) subito prima del push: il primo verso è
-// diventato falso per costruzione, e tenerlo vorrebbe dire chiedere alla macchina di restare rotta.
-//
-// La difesa si sposta su un banco con git vero e remoto vero:
-// `cervello/test/allineamento-push-a-meta-rebase.test.mjs` (tre mutazioni AR-737 in cervello/mutanti.json).
-// `node cervello/prove-difetti.mjs --ar-737` continua a girare e adesso esce 0.
+test("AR-737 — il rebase che ingoia i suoi tre esiti: verde oggi, rossa se il push finale torna alla catena rebase || abort || true", () => {
+  // 11/12/2026 — GIRATA, come AR-158: il difetto è curato (il push finale di aggiorna-cervello.sh
+  // passa da `pubblica_memoria`, e il ciclo dei commit pendenti legge l'esito di rebase e abort).
+  // La prova pretende il verso giusto: verde oggi, rossa se la catena malata ritorna. Il banco con git
+  // vero e remoto vero è `cervello/test/allineamento-push-a-meta-rebase.test.mjs`.
+  siRibaltaAlContrario({
+    flag: "--ar-737",
+    file: "cervello/vps/aggiorna-cervello.sh",
+    cerca: "  if _tentativo=\"$(SCRIPT_DIR=\"$REPO/cervello\" pubblica_memoria \"$url\" \"$branch\" 3)\"; then",
+    sostituisci: "  if git fetch \"$url\" \"$branch\" 2>/dev/null && { git \"${GIT_ID[@]}\" rebase FETCH_HEAD 2>/dev/null || git rebase --abort 2>/dev/null || true; } && git push \"$url\" \"HEAD:${branch}\" 2>/dev/null; then",
+  });
+});
 
 // AR-743 — IL CASO È STATO RITIRATO IL 22/8, e non perché desse fastidio: perché il difetto è curato.
 //

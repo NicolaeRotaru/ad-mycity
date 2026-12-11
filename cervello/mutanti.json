@@ -14904,7 +14904,7 @@
   "difetto": "AR-560",
   "nome": "la base congelata torna: il collaudo misura dal punto memorizzato anche dopo che il ramo è stato riportato su un main più nuovo",
   "file": "cervello/collaudo.mjs",
-  "cerca": "  if (scelta === comune || !sceltaPrimaDelComune) return { base: scelta, nota: null };",
+  "cerca": "  if (scelta === comune || comuneDentroLaScelta) return { base: scelta, nota: null };",
   "sostituisci": "  return { base: scelta, nota: null };",
   "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
   "perche_conta": "è la riga che fa salire la base all'antenato comune: senza, sei giorni di commit del server tornano a essere «lavoro mio da ricontrollare»"
@@ -16038,6 +16038,86 @@
   "sostituisci": "    if (false) {",
   "test": "cervello/test/comandi-che-ingannano.test.mjs",
   "perche_conta": "senza && il secondo comando parte nella cartella sbagliata se il cd fallisce"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-1018",
+  "nome": "il giro che corregge non lascia più il rosso: il tetto non arriva mai",
+  "file": "cervello/collaudo.mjs",
+  "cerca": "    if (inAttesa) return { azione: \"rimanda\", rosso: true, rossi: rossiGiaContati(registro) + 1 };",
+  "sostituisci": "    if (inAttesa) return { azione: \"rimanda\" };",
+  "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
+  "perche_conta": "è l unico punto in cui il rosso si misura: senza, il conto resta a zero e il giro si ripete senza fine"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-1018",
+  "nome": "la richiesta nuova torna a essere il giro dopo dello stesso pezzo",
+  "file": "cervello/collaudo.mjs",
+  "cerca": "  const pezzoNuovo = pendente && !inAttesa && !stessa;",
+  "sostituisci": "  const pezzoNuovo = false;",
+  "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
+  "perche_conta": "senza, ogni richiesta nuova continua la catena e il tetto torna a scattare su lavoro mai ricontrollato"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-1018",
+  "nome": "dopo il tetto il cancello tace anche sul lavoro nuovo",
+  "file": "cervello/collaudo.mjs",
+  "cerca": "  const fermo = registro?.esito === \"tetto\" && !headUgualeABase && stessa;",
+  "sostituisci": "  const fermo = registro?.esito === \"tetto\" && !headUgualeABase;",
+  "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
+  "perche_conta": "è la seconda metà della bocciatura: il tetto spegneva il collaudo di ogni richiesta dopo"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-128",
+  "nome": "la visita torna a dire verde le contestazioni senza la chiave di Stripe",
+  "file": "cervello/salute.mjs",
+  "cerca": "  if (j.stato === \"non_configurato\") return nonVisto(",
+  "sostituisci": "  if (j.stato === \"non_configurato\") return ok(",
+  "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
+  "perche_conta": "è la malattia del lotto: «nessuno ha guardato» letto come «nessuna contestazione»"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-128",
+  "nome": "la visita vede la contestazione ma non la mette in coda",
+  "file": "cervello/salute.mjs",
+  "cerca": "esegui(\"dispute-stripe.mjs\", [\"--json\", \"--accoda\"], 60_000)",
+  "sostituisci": "esegui(\"dispute-stripe.mjs\", [\"--json\"], 60_000)",
+  "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
+  "perche_conta": "il rosso resterebbe nel referto e il senior dispute non lo riceverebbe mai"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-128",
+  "nome": "il comando senza chiave torna a uscire 0",
+  "file": "cervello/dispute-stripe.mjs",
+  "cerca": "  if (stato?.stato === STATO_DISPUTE.ALLERTA) return 1;\n  return 2;",
+  "sostituisci": "  if (stato?.stato === STATO_DISPUTE.ALLERTA) return 1;\n  return 0;",
+  "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
+  "perche_conta": "un guardiano che non ha guardato uscirebbe verde per chiunque legga il codice d'uscita"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-128",
+  "nome": "la stessa contestazione si riaccoda a ogni visita",
+  "file": "cervello/dispute-stripe.mjs",
+  "cerca": "  if (coda.includes(marca)) return { testo: coda, azione: \"invariata\" };",
+  "sostituisci": "",
+  "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
+  "perche_conta": "una card che si ripete a ogni visita è una card che si impara a ignorare"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-190",
+  "nome": "l'import di coda-e-archivio.mjs torna in cima al sensore della cassa",
+  "file": "cervello/sensore-cassa.mjs",
+  "cerca": "// ⚠️ coda-e-archivio.mjs NON si importa qui in cima:",
+  "sostituisci": "import \"./coda-e-archivio.mjs\"; // ⚠️ coda-e-archivio.mjs NON si importa qui in cima:",
+  "test": "cervello/test/burn-stimato-con-fonte.test.mjs",
+  "perche_conta": "è AR-962 ricaduto: chi importa il sensore per le funzioni pure si trascina le chiavi del server"
  }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",

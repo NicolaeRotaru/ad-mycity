@@ -143,59 +143,128 @@ test("AR-560 — senza origin/main né main la base resta la scelta, ma il limit
   assert.match(v.nota, /non ho potuto calcolare l'antenato comune/, "una base non controllata non si spaccia per controllata");
 });
 
-// ── AR-1018 · il tetto del terzo rosso ───────────────────────────────────────────────────────────
-
-test("AR-1018 — il terzo giro che cambia ancora lo stesso lavoro non chiede un quarto giro: passa a Nicola", () => {
-  // La catena vera, giro per giro: chiedi → (corregge) → chiedi → (corregge) → chiedi → (corregge) → TETTO.
-  let registro = null;
-  let v = verdettoCollaudo({ lavoro: true, impronta: "i1", registro, base: "B" });
-  assert.deepEqual([v.azione, v.giro], ["chiedi", 1]);
-  registro = { impronta: "i1", esito: "chiesto", giro: 1, da: "B" };
-  v = verdettoCollaudo({ lavoro: true, impronta: "i2", registro, base: "B" });
-  assert.deepEqual([v.azione, v.giro, v.rossi], ["chiedi", 2, 1], "il primo giro ha corretto: un rosso");
-  registro = { impronta: "i2", esito: "chiesto", giro: 2, rossi: 1, da: "B" };
-  v = verdettoCollaudo({ lavoro: true, impronta: "i3", registro, base: "B" });
-  assert.deepEqual([v.azione, v.giro, v.rossi], ["chiedi", 3, 2], "il secondo giro ha corretto: due rossi");
-  registro = { impronta: "i3", esito: "chiesto", giro: 3, rossi: 2, da: "B" };
-  v = verdettoCollaudo({ lavoro: true, impronta: "i4", registro, base: "B" });
-  assert.equal(v.azione, "tetto", `al terzo rosso il giro non riparte da solo (tetto ${TETTO_GIRI_ROSSI}); uscito ${JSON.stringify(v)}`);
-  assert.equal(v.rossi, 3);
-});
-
-test("AR-1018 — dopo il tetto lo stesso pezzo tace; un pezzo NUOVO riparte dal giro 1", () => {
-  const registro = { impronta: "i4", esito: "tetto", giro: 3, rossi: 3, da: "B" };
-  assert.equal(verdettoCollaudo({ lavoro: true, impronta: "i4", registro, base: "B" }).azione, "niente", "stesso stato: già passato a Nicola");
-  assert.equal(verdettoCollaudo({ lavoro: true, impronta: "i5", registro, base: "B" }).azione, "niente", "stesso pezzo (stessa base), ritoccato ancora: non si richiede");
-  const nuovo = verdettoCollaudo({ lavoro: true, impronta: "i9", registro, base: "C" });
-  assert.deepEqual([nuovo.azione, nuovo.giro], ["chiedi", 1], "base nuova = lavoro nuovo: il suo collaudo parte da capo");
-});
-
-test("AR-1018 — un giro interrotto (impronta uguale) si richiede ma NON conta come rosso", () => {
-  const registro = { impronta: "i3", esito: "chiesto", giro: 3, rossi: 2, da: "B" };
-  const v = verdettoCollaudo({ lavoro: true, impronta: "i3", registro, base: "B" });
-  assert.equal(v.azione, "chiedi", "il terzo giro non è mai tornato: si richiede, non si salta al tetto");
-  assert.equal(v.rossi, 2);
-});
-
-test("AR-1018 — nel deposito vero: il tetto ferma UNA volta con il messaggio per Nicola, poi tace", () => {
+test("AR-560 — main FUSO dentro il ramo (il caso normale qui): il collaudo conta SOLO il mio lavoro e dice che la base si è mossa", () => {
+  // La variante che il primo giro non copriva, trovata dal collaudo indipendente dell'11/12: dopo una
+  // fusione il punto memorizzato e l'antenato comune stanno su due linee diverse, nessuno contiene
+  // l'altro. Il primo giro guardava solo «il punto è PRIMA del comune», e qui contava 6 file di cui 5
+  // di main, senza una parola.
   const d = deposito();
   try {
     d.g("checkout", "-q", "-b", "lavoro");
     d.scrivi("cervello/mio.mjs", "export const mio = 1;\n");
-    d.commit("il mio lavoro");
-    // Tre giri chiesti, due già rossi, e il terzo ha appena cambiato il lavoro (impronta diversa).
-    d.registro({ impronta: "prima-della-correzione", esito: "chiesto", giro: 3, rossi: 2, da: d.A });
-    const voci = [{ gravita: "grave", classe: "prova-accecata", file: "cervello/mio.mjs", riga: 1, cosa: "una voce grave rimasta" }];
-    const r = collaudoAlloStop({ da: d.A, turno: true, cwd: d.dir, delta: () => ({ esito: { voci } }) });
-    const testo = r.righe.join("\n");
-    assert.match(testo, /^❌ COLLAUDO — TETTO RAGGIUNTO/, `deve fermare con ❌, o nessuno lo legge. Uscito:\n${testo}`);
-    assert.match(testo, /la scelta passa a Nicola/);
-    assert.match(testo, /1 voci gravi/, "le voci gravi rimaste vanno a Nicola insieme alla scelta");
-    assert.doesNotMatch(testo, /rileggi il lavoro INTERO/, "non è un quarto giro travestito");
-    assert.equal(d.leggiRegistro().esito, "tetto");
+    const mio = d.commit("il mio lavoro");
+    d.registro({ impronta: "vecchia", esito: "chiesto", giro: 1, da: mio });
+    d.g("checkout", "-q", "main");
+    for (const n of [1, 2, 3, 4, 5]) {
+      d.scrivi(`MyCity-Vault/90-Memoria-AI/server-${n}.md`, `giro del server ${n}\n`);
+      d.commit(`server ${n}`);
+    }
+    const nuovoMain = d.g("rev-parse", "HEAD");
+    d.g("update-ref", "refs/remotes/origin/main", nuovoMain);
+    d.g("checkout", "-q", "lavoro");
+    d.g("merge", "-q", "--no-edit", "--no-ff", "origin/main");
+    d.scrivi("cervello/mio.mjs", "export const mio = 2; // il lavoro di questo turno\n");
 
-    const dopo = collaudoAlloStop({ da: d.A, turno: true, cwd: d.dir, delta: senzaSorvegliante });
-    assert.deepEqual(dopo.righe, [], "sullo stesso pezzo il cancello non ripete né il tetto né il giro");
+    const { base, nota } = baseDelCollaudo(d.leggiRegistro(), null, false, false, d.dir);
+    assert.equal(base, nuovoMain, "dopo la fusione la base è l'antenato comune con origin/main, non il punto memorizzato");
+    assert.match(nota || "", /la base si è mossa/, "e il referto lo dice");
+    const r = collaudoAlloStop({ cwd: d.dir, delta: senzaSorvegliante });
+    const testo = r.righe.join("\n");
+    assert.match(testo, /1 file toccati/, `un file solo è mio; i cinque arrivati con la fusione no. Referto:\n${testo.slice(0, 300)}`);
+    assert.match(testo, /la base si è mossa/);
+  } finally {
+    d.via();
+  }
+});
+
+// ── AR-1018 · il tetto del terzo rosso ───────────────────────────────────────────────────────────
+//
+// Il rosso si conta quando il giro CHIESTO torna col lavoro cambiato (lo stop con `giaBloccato`),
+// mai al «fatto» dopo. Il secondo collaudo indipendente dell'11/12 ha bocciato il primo giro: contando
+// al «fatto», ogni richiesta nuova di Nicola diventava un rosso, alla quarta richiesta il cancello
+// diceva «tetto» su lavoro mai ricontrollato, e dalla quinta taceva.
+
+/** Lo stato del registro dopo un giro chiesto che ha corretto: impronta corretta, un rosso in più. */
+const dopoUnaCorrezione = (impronta, giro, rossi) => ({ impronta, esito: "chiesto", giro, rossi, attesa: false, da: "B" });
+
+test("AR-1018 — tre giri che correggono lo STESSO lavoro: il quarto non parte, la scelta passa a Nicola", () => {
+  let v = verdettoCollaudo({ lavoro: true, impronta: "i1", registro: null });
+  assert.deepEqual([v.azione, v.giro], ["chiedi", 1]);
+  // Il giro 1 torna col lavoro cambiato: il rosso si misura qui.
+  v = verdettoCollaudo({ lavoro: true, impronta: "i1c", registro: { impronta: "i1", esito: "chiesto", giro: 1, attesa: true, da: "B" }, giaBloccato: true });
+  assert.deepEqual([v.azione, v.rosso, v.rossi], ["rimanda", true, 1]);
+  // «Fatto» dopo, lavoro identico a quello corretto: stesso pezzo, giro 2.
+  v = verdettoCollaudo({ lavoro: true, impronta: "i1c", registro: dopoUnaCorrezione("i1c", 1, 1) });
+  assert.deepEqual([v.azione, v.giro, v.rossi], ["chiedi", 2, 1]);
+  v = verdettoCollaudo({ lavoro: true, impronta: "i2c", registro: dopoUnaCorrezione("i2c", 2, 2) });
+  assert.deepEqual([v.azione, v.giro, v.rossi], ["chiedi", 3, 2]);
+  v = verdettoCollaudo({ lavoro: true, impronta: "i3c", registro: dopoUnaCorrezione("i3c", 3, 3) });
+  assert.equal(v.azione, "tetto", `al terzo rosso sullo stesso pezzo il giro non riparte da solo (tetto ${TETTO_GIRI_ROSSI}); uscito ${JSON.stringify(v)}`);
+});
+
+test("AR-1018 — lavoro NUOVO dopo un giro che ha corretto è un altro pezzo: il conto dei rossi riparte", () => {
+  const v = verdettoCollaudo({ lavoro: true, impronta: "richiesta-nuova", registro: dopoUnaCorrezione("i2c", 2, 2) });
+  assert.deepEqual([v.azione, v.giro, v.rossi], ["chiedi", 1, undefined], "una richiesta nuova non è il terzo giro sullo stesso lavoro");
+});
+
+test("AR-1018 — dopo il tetto tace finché il lavoro è quello; al primo cambiamento riparte dal giro 1", () => {
+  const registro = { impronta: "i4", esito: "tetto", giro: 3, rossi: 3, da: "B" };
+  assert.equal(verdettoCollaudo({ lavoro: true, impronta: "i4", registro }).azione, "niente", "stesso stato: già passato a Nicola");
+  const nuovo = verdettoCollaudo({ lavoro: true, impronta: "i5", registro });
+  assert.deepEqual([nuovo.azione, nuovo.giro], ["chiedi", 1], "lavoro cambiato: il tetto non spegne il collaudo del lavoro dopo");
+});
+
+test("AR-1018 — un giro interrotto non conta come rosso, e un blocco per altri motivi nemmeno", () => {
+  const chiesto = { impronta: "i3", esito: "chiesto", giro: 3, rossi: 2, attesa: true, da: "B" };
+  const v = verdettoCollaudo({ lavoro: true, impronta: "i3", registro: chiesto });
+  assert.deepEqual([v.azione, v.rossi], ["chiedi", 2], "il giro non è mai tornato: si richiede, il conto resta");
+  const altro = verdettoCollaudo({ lavoro: true, impronta: "cambiata", registro: dopoUnaCorrezione("i2c", 2, 2), giaBloccato: true });
+  assert.equal(altro.rosso, undefined, "il cancello è stato fermato da altro, non dal collaudo: non è un giro che ha corretto");
+});
+
+/** Il copione del collaudo indipendente, sul deposito vero: un «fatto» per stop, `giaBloccato` dopo un blocco. */
+function stopper(d) {
+  return (giaBloccato) => {
+    const o = collaudoAlloStop({ cwd: d.dir, giaBloccato, delta: senzaSorvegliante });
+    return { testo: (o.righe[0] || o.note[0] || ""), registro: d.leggiRegistro() };
+  };
+}
+
+test("AR-1018 — sei richieste nuove di fila, ognuna corretta dal suo collaudo: mai il tetto, mai il silenzio", () => {
+  const d = deposito();
+  try {
+    const stop = stopper(d);
+    for (const compito of ["A", "B", "C", "D", "E", "F"]) {
+      d.scrivi(`compito-${compito}.txt`, `lavoro ${compito}\n`);
+      const fatto = stop(false);
+      assert.match(fatto.testo, /^❌ COLLAUDO DEL LAVORO FINITO — giro 1,/, `la richiesta ${compito} è lavoro mai ricontrollato: va chiesto il giro 1. Uscito: ${fatto.testo.slice(0, 90)}`);
+      d.scrivi(`compito-${compito}.txt`, `lavoro ${compito} corretto dal collaudo\n`);
+      const ritorno = stop(true);
+      assert.equal(ritorno.registro.rossi, 1, `il giro sulla richiesta ${compito} ha corretto: un rosso, non ${ritorno.registro.rossi}`);
+    }
+  } finally {
+    d.via();
+  }
+});
+
+test("AR-1018 — nel deposito vero: tre correzioni sullo stesso lavoro, il tetto ferma UNA volta, poi il lavoro nuovo riparte", () => {
+  const d = deposito();
+  try {
+    const stop = stopper(d);
+    d.scrivi("cervello/mio.mjs", "export const v = 0;\n");
+    for (const giro of [1, 2, 3]) {
+      const fatto = stop(false);
+      assert.match(fatto.testo, new RegExp(`giro ${giro},`), `giro ${giro} atteso. Uscito: ${fatto.testo.slice(0, 90)}`);
+      d.scrivi("cervello/mio.mjs", `export const v = ${giro}; // corretto dal giro ${giro}\n`);
+      stop(true);
+    }
+    const tetto = stop(false);
+    assert.match(tetto.testo, /^❌ COLLAUDO — TETTO RAGGIUNTO/, `al quarto «fatto» sullo stesso lavoro: tetto. Uscito: ${tetto.testo.slice(0, 90)}`);
+    assert.match(tetto.testo, /la scelta passa a Nicola/);
+    assert.doesNotMatch(tetto.testo, /rileggi il lavoro INTERO/, "non è un quarto giro travestito");
+    assert.equal(stop(false).testo, "", "sullo stesso lavoro il cancello non ripete né il tetto né il giro");
+    d.scrivi("cervello/altro.mjs", "export const nuovo = 1;\n");
+    assert.match(stop(false).testo, /giro 1,/, "il lavoro nuovo dopo il tetto ha il suo collaudo");
   } finally {
     d.via();
   }

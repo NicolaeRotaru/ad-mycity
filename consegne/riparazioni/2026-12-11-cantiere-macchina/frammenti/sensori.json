@@ -31,9 +31,9 @@
       "verifica": {
         "tipo": "comando",
         "comando": "node cervello/test/contestazioni-carta-sentinella.test.mjs",
-        "nota": "esegue la sentinella delle contestazioni su risposte Stripe finte: senza chiave dice «non configurato» e non chiama nessuno, con la chiave accoda all'agente dispute un lavoro di analisi (mai una risposta a Stripe), con Stripe muto dice «cieco»; e la catena da leggiStatoReale a valutaRegole, con fetch finto"
+        "nota": "lancia il comando VERO (rete del processo figlio sostituita con --import, niente esce): senza chiave dice «non configurato» ed esce 2; la visita della salute lo esegue (controllo sensori.contestazioni) ed è ⚪ senza chiave, rossa con una contestazione aperta e UNA card in coda per il senior dispute, verde solo se ha letto Stripe davvero; più le regole pure e la catena della sentinella dei dati con fetch finto"
       },
-      "nota_fix": "Cosa era rotto: le contestazioni carta avevano l'agente che sa rispondere ma nessun occhio che lo svegliasse. La scheda chiedeva una riga in sentinelle.md, che non prova niente. Cosa ho cambiato: un modulo nuovo, cervello/dispute-stripe.mjs, legge da Stripe le contestazioni che aspettano una risposta (needs_response e warning_needs_response, con la data di scadenza). La sentinella dei dati lo chiama a ogni giro e accoda all'agente dispute un lavoro di analisi: dossier delle prove e bozza di risposta. Lo stesso evento scrive anche la card in coda, perché la coda dei lavori senza esecutore non arriva a Nicola. Senza chiave lo stato è «non configurato», mai «sano». Con la chiave ma Stripe muto lo stato è «cieco», ed è un evento. Quando mancano 3 giorni o meno l'avviso torna una volta. Cosa resta fuori: Stripe non è collegato, quindi oggi la sentinella dice «non configurato». E la sentinella dei dati gira solo se qualcuno la lancia con le chiavi della memoria: il server è spento (vedi `nati`). La riga della documentazione sta nella tabella delle sentinelle vive di sentinelle.md, non nella tabella principale, perché quella genera le sveglie dei senior (pannello/src/lib/ufficio/sveglie.json, territorio di altri).",
+      "nota_fix": "Cosa era rotto: le contestazioni carta avevano l'agente che sa rispondere ma nessun occhio che lo svegliasse. La scheda chiedeva una riga in sentinelle.md, che non prova niente. Cosa ho cambiato. Il modulo nuovo cervello/dispute-stripe.mjs legge da Stripe le contestazioni che aspettano una risposta (needs_response e warning_needs_response, con la scadenza). Senza chiave lo stato è «non configurato», mai «sano». Con la chiave ma Stripe muto lo stato è «cieco». GIRO 3, dopo la bocciatura della lente B. Due frasi della nota di prima erano false. «La sentinella lo chiama a ogni giro»: la sentinella dei dati la lancia solo il timer del server, spento per sempre dal 24/11, e senza le chiavi della memoria esce prima di guardare Stripe. «Oggi dice non configurato»: non lo diceva nessuno, perché non lo eseguiva nessuno e il comando da solo non stampava niente. Adesso c'è un punto vivo. La visita della salute (cervello/salute.mjs, che oggi gira nelle sessioni) ha il controllo nuovo «sensori.contestazioni». Lancia `node cervello/dispute-stripe.mjs --json --accoda`: senza chiave il controllo è ⚪, con una contestazione aperta è rosso. Nel secondo caso il comando scrive UNA card in coda con «Reparto: dispute», cioè dossier delle prove e bozza da firmare, mai una risposta a Stripe. La card torna solo quando mancano 3 giorni o meno. Il comando ha anche un'uscita sua: lanciato da solo, oggi stampa «non configurato» ed esce 2, il «non ho potuto guardare» di casa. Cosa resta vero e scritto. La sentinella dei dati porta ancora la regola, ma gira solo se qualcuno la lancia con le chiavi della memoria (vedi `nati`). Il punto vivo è la visita, che a sua volta parte quando una sessione la lancia: non c'è un orologio che la fa partire da sola. Stripe non è collegato, quindi oggi la visita dice ⚪ «manca la chiave di Stripe». La riga in sentinelle.md adesso dice chi la esegue davvero.",
       "mutanti": [
         {
           "file": "cervello/dispute-stripe.mjs",
@@ -58,9 +58,41 @@
           "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
           "nome": "le contestazioni da rispondere non vengono più riconosciute",
           "perche_conta": "la scadenza passerebbe con la sentinella verde"
+        },
+        {
+          "file": "cervello/salute.mjs",
+          "cerca": "  if (j.stato === \"non_configurato\") return nonVisto(",
+          "sostituisci": "  if (j.stato === \"non_configurato\") return ok(",
+          "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
+          "nome": "la visita torna a dire verde le contestazioni senza la chiave di Stripe",
+          "perche_conta": "è la malattia del lotto: «nessuno ha guardato» letto come «nessuna contestazione»"
+        },
+        {
+          "file": "cervello/salute.mjs",
+          "cerca": "esegui(\"dispute-stripe.mjs\", [\"--json\", \"--accoda\"], 60_000)",
+          "sostituisci": "esegui(\"dispute-stripe.mjs\", [\"--json\"], 60_000)",
+          "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
+          "nome": "la visita vede la contestazione ma non la mette in coda",
+          "perche_conta": "il rosso resterebbe nel referto e il senior dispute non lo riceverebbe mai"
+        },
+        {
+          "file": "cervello/dispute-stripe.mjs",
+          "cerca": "  if (stato?.stato === STATO_DISPUTE.ALLERTA) return 1;\n  return 2;",
+          "sostituisci": "  if (stato?.stato === STATO_DISPUTE.ALLERTA) return 1;\n  return 0;",
+          "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
+          "nome": "il comando senza chiave torna a uscire 0",
+          "perche_conta": "un guardiano che non ha guardato uscirebbe verde per chiunque legga il codice d'uscita"
+        },
+        {
+          "file": "cervello/dispute-stripe.mjs",
+          "cerca": "  if (coda.includes(marca)) return { testo: coda, azione: \"invariata\" };",
+          "sostituisci": "",
+          "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
+          "nome": "la stessa contestazione si riaccoda a ogni visita",
+          "perche_conta": "una card che si ripete a ogni visita è una card che si impara a ignorare"
         }
       ],
-      "non_vacuita": "provate a mano tutte e tre: (1) lo stato senza chiave rimesso a «sano»; (2) la riga che porta eventiDispute dentro valutaRegole tolta; (3) il filtro sulle dispute da rispondere spento. Ogni volta il test è uscito 1, rimesso il codice è tornato 0."
+      "non_vacuita": "provate a mano tutte e tre: (1) lo stato senza chiave rimesso a «sano»; (2) la riga che porta eventiDispute dentro valutaRegole tolta; (3) il filtro sulle dispute da rispondere spento. Ogni volta il test è uscito 1, rimesso il codice è tornato 0. Giro 3: provate a mano le quattro mutazioni del punto vivo. Senza chiave la visita dice verde. La visita non passa --accoda. Il comando senza chiave esce 0. La stessa contestazione si riaccoda. Il test è uscito 1 tutte e quattro le volte, 0 a codice rimesso."
     },
     {
       "id": "AR-192",
@@ -187,9 +219,9 @@
       "verifica": {
         "tipo": "comando",
         "comando": "node cervello/test/burn-stimato-con-fonte.test.mjs",
-        "nota": "sui file veri: la stima somma solo le voci che il registro dei fatti conferma (302 euro, 5 voci), una voce esce da sola se il fatto cambia, nessuna cifra per token o senza fonte; dichiarato e stimato escono separati e la stima non entra mai nel runway; la domanda parte dopo 7 giorni; il sensore vero, lanciato senza chiavi in una sabbiera, mette in coda UNA domanda con la stima"
+        "nota": "sui file veri: la stima somma solo le voci che il registro dei fatti conferma (302 euro, 5 voci), una voce esce da sola se il fatto cambia, nessuna cifra per token o senza fonte; dichiarato e stimato escono separati e la stima non entra mai nel runway; la domanda parte dopo 7 giorni; il sensore vero, lanciato senza chiavi in una sabbiera, mette in coda UNA domanda con la stima ; e una spia sul caricamento dei moduli (gancio di Node nel processo figlio, con controprova su coda-e-archivio.mjs) prova che importare sensore-cassa.mjs NON carica git-github.mjs"
       },
-      "nota_fix": "Cosa era rotto: il runway era «sconosciuto» da 436 giri perché il burn era un numero da scrivere a mano nel .env del server, mai arrivato. Il sensore sapeva solo «leggo il numero o mi taccio». Cosa ho cambiato in sensore-cassa.mjs, campo per campo. burn_mensile_eur resta il DICHIARATO, letto dalla variabile o dalla risposta di Nicola scritta in cervello/abbonamenti.json. burn_stimato_eur è la STIMA, con etichetta, voci e scartate, e non entra mai nel runway. burn_mancante_dal dice da quando manca il dichiarato, senza inventare una data più vecchia di quella provabile. domanda_burn dice se va fatta la domanda. Oltre 7 giorni senza dichiarato, il sensore stesso mette in coda la card «Dimmi se le spese fisse del mese sono circa 302 euro», anche dal giro, che lo lancia già con --json. L'elenco nuovo cervello/abbonamenti.json ha 5 voci: Claude 200, Vercel 30, Supabase 50, server 20, dominio 2, cioè 302 euro. Ogni voce cita il fatto finanza.costi_infrastruttura del registro dei fatti, e la voce esce da sola se il fatto non dice più la sua frase. La spesa per l'IA non ha una cifra a parte: costo-ai.json conta token e non euro, col piano Max c'è solo l'abbonamento. PERCHÉ PARZIALE: i 5 campi nuovi del documento della cassa rendono rosso glossario-kpi-check, con «fuori-registro», e cervello/test/glossario-kpi.test.mjs. Serve una voce in cervello/kpi-registro.json e una riga in MyCity-Vault/07-Agenti/GLOSSARIO-KPI.md, tutti e due territorio di altri: il testo esatto è in `serve_alla_regista`. Il numero vero del burn resta una risposta di Nicola. Il server è spento dal 24/11 ma il registro conta ancora 20 euro al mese per lui: la card glielo chiede.",
+      "nota_fix": "Cosa era rotto: il runway era «sconosciuto» da 436 giri perché il burn era un numero da scrivere a mano nel .env del server, mai arrivato. Il sensore sapeva solo «leggo il numero o mi taccio». Cosa ho cambiato in sensore-cassa.mjs, campo per campo. burn_mensile_eur resta il DICHIARATO, letto dalla variabile o dalla risposta di Nicola scritta in cervello/abbonamenti.json. burn_stimato_eur è la STIMA, con etichetta, voci e scartate, e non entra mai nel runway. burn_mancante_dal dice da quando manca il dichiarato, senza inventare una data più vecchia di quella provabile. domanda_burn dice se va fatta la domanda. Oltre 7 giorni senza dichiarato, il sensore stesso mette in coda la card «Dimmi se le spese fisse del mese sono circa 302 euro», anche dal giro, che lo lancia già con --json. L'elenco nuovo cervello/abbonamenti.json ha 5 voci: Claude 200, Vercel 30, Supabase 50, server 20, dominio 2, cioè 302 euro. Ogni voce cita il fatto finanza.costi_infrastruttura del registro dei fatti, e la voce esce da sola se il fatto non dice più la sua frase. La spesa per l'IA non ha una cifra a parte: costo-ai.json conta token e non euro, col piano Max c'è solo l'abbonamento. PERCHÉ PARZIALE: i 5 campi nuovi del documento della cassa rendono rosso glossario-kpi-check, con «fuori-registro», e cervello/test/glossario-kpi.test.mjs. Serve una voce in cervello/kpi-registro.json e una riga in MyCity-Vault/07-Agenti/GLOSSARIO-KPI.md, tutti e due territorio di altri: il testo esatto è in `serve_alla_regista`. Il numero vero del burn resta una risposta di Nicola. Il server è spento dal 24/11 ma il registro conta ancora 20 euro al mese per lui: la card glielo chiede. GIRO 3, dopo la bocciatura della lente B. Il comportamento era giusto, ma per la domanda sul burn avevo messo in cima a sensore-cassa.mjs un import di coda-e-archivio.mjs. Quel file importa git-github.mjs, che appena caricato legge le chiavi del server: era AR-962 ricaduto, e il caso 20 di cervello/test/glossario-kpi.test.mjs era rosso. Adesso coda-e-archivio.mjs si carica pigro, dentro accodaDomandaBurn, solo quando il sensore gira davvero. La prova lo misura col caricamento vero dei moduli: un gancio di Node, nel processo figlio, registra ogni modulo risolto. Se l'import torna in cima, la prova diventa rossa. cervello/test/glossario-kpi.test.mjs adesso passa: 25 su 25, con le voci del registro dei KPI che la regista ha già aggiunto.",
       "mutanti": [
         {
           "file": "cervello/sensore-cassa.mjs",
@@ -222,9 +254,17 @@
           "test": "cervello/test/burn-stimato-con-fonte.test.mjs",
           "nome": "la domanda a Nicola non parte più dopo 7 giorni",
           "perche_conta": "la macchina tornerebbe a ripetere «non calcolabile» invece di chiedere con la stima in mano"
+        },
+        {
+          "file": "cervello/sensore-cassa.mjs",
+          "cerca": "// ⚠️ coda-e-archivio.mjs NON si importa qui in cima:",
+          "sostituisci": "import \"./coda-e-archivio.mjs\"; // ⚠️ coda-e-archivio.mjs NON si importa qui in cima:",
+          "test": "cervello/test/burn-stimato-con-fonte.test.mjs",
+          "nome": "l'import di coda-e-archivio.mjs torna in cima al sensore della cassa",
+          "perche_conta": "è AR-962 ricaduto: chi importa il sensore per le funzioni pure si trascina le chiavi del server"
         }
       ],
-      "non_vacuita": "provate a mano tutte e quattro: burn_stimato_eur azzerato, la verifica della frase citata spenta, la stima infilata nel runway al posto del dichiarato, la soglia dei 7 giorni spenta. Test 1 ogni volta. Il test ha anche trovato un difetto vero mentre lo scrivevo: rinfrescando la card mangiava la card successiva della coda; corretto (la card si taglia alla sua riga «---»)."
+      "non_vacuita": "provate a mano tutte e quattro: burn_stimato_eur azzerato, la verifica della frase citata spenta, la stima infilata nel runway al posto del dichiarato, la soglia dei 7 giorni spenta. Test 1 ogni volta. Il test ha anche trovato un difetto vero mentre lo scrivevo: rinfrescando la card mangiava la card successiva della coda; corretto (la card si taglia alla sua riga «---»). Giro 3: rimesso l'import di coda-e-archivio.mjs in cima al file, il test esce 1 sul caso della spia; la controprova (la spia vede git-github.mjs quando lo si importa davvero) resta verde."
     },
     {
       "id": "AR-748",
@@ -441,7 +481,8 @@
     "AR-190 — MyCity-Vault/07-Agenti/GLOSSARIO-KPI.md (territorio di altri), riga da mettere dopo «burn mensile (sensore del giro)»": "| **burn mensile stimato (sensore del giro)** | la somma delle voci di `cervello/abbonamenti.json` che il registro dei fatti conferma ancora (la frase citata, con il suo importo, deve comparire nel fatto); più la spesa per l'IA in euro solo se `costo-ai.json` la porta. Non entra mai nel runway (`cervello/sensore-cassa.mjs` → `burnStimato`) | una stima con fonte, non una dichiarazione: serve a fare la domanda a Nicola | aggiunta il 2026-12-11, da confermare da Nicola |",
     "AR-588 — dopo aver ricucito": "la card #339 è già in coda (corretta a mano dalla regista): con la sua marca il guardiano non ne scrive un'altra. Le prossime card di un controllo fermo nascono già col titolo giusto.",
     "rossi visti nei test esistenti che NON sono di questa corsia": "freni-senza-fonte, guardiani-in-bacheca (giro.sh modificato da un'altra corsia), guardiano-mai-messo-di-guardia (freno-ricerca.mjs, file nuovo di un'altra corsia), prove-a-due-versi caso AR-158 (riparato da un'altra corsia: la prova «a due versi» si aspetta ancora il difetto). Giro 2: misura-che-non-sporca caso ⑲ (scrittori crudi del vault 50 > tetto 49). I miei file non hanno nessun writeFileSync nuovo: sonda-volano, sensore-cassa e sentinella-fonti ne avevano già quanti ne hanno ora. I modificati della lista sono consenso-azione, costo-ai, peso-contesto, sentinella-budget e sorvegliante, di altre corsie.",
-    "AR-742 — dopo aver ricucito": "niente da lanciare: lo specchio MyCity-Vault/90-Memoria-AI/auto-coscienza/cancelli-commit.json lo crea la prima visita vera (node cervello/salute.mjs). Va committato con la memoria, perché è il suo scopo."
+    "AR-742 — dopo aver ricucito": "niente da lanciare: lo specchio MyCity-Vault/90-Memoria-AI/auto-coscienza/cancelli-commit.json lo crea la prima visita vera (node cervello/salute.mjs). Va committato con la memoria, perché è il suo scopo.",
+    "convergenza della corsia": "Questo è il terzo giro su AR-128 (punto vivo) e il secondo su AR-742/AR-588. Le cose bocciate hanno tutte la stessa radice: ho provato la logica pura e non chi la lancia davvero nel mondo di oggi, cioè server spento, copie nuove, sessioni senza chiavi. Da questo giro ogni difetto ha una prova che lancia il comando vero nella condizione di oggi: il comando dispute senza chiave, la copia nuova senza registro, il registro dei sensori fermo dal 16/11, l'import vero dei moduli. Resta un limite che non posso chiudere da qui. Il «punto vivo» è la visita della salute, che parte solo quando una sessione la lancia. Se nessuna la lancia, il sensore delle contestazioni non gira. Farla partire da un orologio (n8n, GitHub Actions) è una scelta di Nicola e territorio di altri."
   },
   "nati": [
     {

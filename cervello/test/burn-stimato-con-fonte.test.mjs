@@ -10,7 +10,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, statSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -122,4 +122,35 @@ test("il sensore vero, lanciato senza chiavi: mette in coda UNA domanda con la s
   assert.equal(JSON.parse(r2.stdout).domanda_burn.coda, "invariata", "al giro dopo, stessa soglia: la card non si riscrive");
   assert.equal(readFileSync(join(sab, rel), "utf8").split(MARCA_CARD_BURN).length - 1, 1, "una card sola");
   if (primaVera !== null) assert.equal(statSync(vera).mtimeMs, primaVera, "la coda vera di Nicola è stata toccata");
+});
+
+// ── AR-962 RICADUTO (collaudo dell'11/12, lente B) ───────────────────────────────────────────────
+// La domanda sul burn aveva portato in cima a sensore-cassa.mjs un import di coda-e-archivio.mjs,
+// che importa git-github.mjs: e git-github.mjs, appena caricato, legge le chiavi del server. Chi
+// importava il sensore solo per le funzioni pure (il guardiano del glossario) se le trovava addosso.
+// Si misura il CARICAMENTO VERO: un gancio di Node registra ogni modulo risolto nel processo figlio.
+
+function moduliCaricati(daImportare) {
+  const dir = mkdtempSync(join(tmpdir(), "mycity-spia-"));
+  const log = join(dir, "caricati.log");
+  const gancio = join(dir, "gancio.mjs");
+  const registra = join(dir, "registra.mjs");
+  writeFileSync(gancio, `import { appendFileSync } from "node:fs";\nexport async function resolve(s, c, n) { const r = await n(s, c); appendFileSync(${JSON.stringify(log)}, r.url + "\\n"); return r; }\n`);
+  writeFileSync(registra, `import { register } from "node:module";\nimport { pathToFileURL } from "node:url";\nregister(pathToFileURL(${JSON.stringify(gancio)}));\n`);
+  writeFileSync(log, "");
+  const r = spawnSync(process.execPath, ["--import", registra, "--input-type=module", "-e", `await import(${JSON.stringify(daImportare)});`], { cwd: REPO, encoding: "utf8", timeout: 30_000 });
+  assert.equal(r.status, 0, `import fallito: ${r.stderr}`);
+  return readFileSync(log, "utf8").split("\n").filter(Boolean);
+}
+
+test("la spia vede davvero git-github.mjs quando qualcuno lo carica (controprova)", () => {
+  const caricati = moduliCaricati(join(REPO, "cervello/coda-e-archivio.mjs"));
+  assert.ok(caricati.some((u) => u.endsWith("/cervello/git-github.mjs")), "la spia non vede niente: la prova sotto non misurerebbe");
+});
+
+test("importare il sensore della cassa per le sue funzioni pure NON carica git-github.mjs (né le chiavi del server)", () => {
+  const caricati = moduliCaricati(join(REPO, "cervello/sensore-cassa.mjs"));
+  assert.ok(caricati.some((u) => u.endsWith("/cervello/sensore-cassa.mjs")), "il sensore non è stato caricato: la prova non misura");
+  const colpevole = caricati.find((u) => u.endsWith("/cervello/git-github.mjs"));
+  assert.equal(colpevole, undefined, "importare sensore-cassa.mjs carica git-github.mjs, che legge le chiavi del server (AR-962)");
 });

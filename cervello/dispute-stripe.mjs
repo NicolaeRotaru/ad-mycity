@@ -157,3 +157,121 @@ export function eventiDispute(stato) {
   }
   return [];
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IL PUNTO VIVO (collaudo dell'11/12, lente B). La sentinella dei dati la lanciava solo il timer del
+// server, spento per sempre dal 24/11, e senza le chiavi della memoria esce prima di guardare Stripe:
+// il sensore esisteva come codice ma non girava da nessuna parte. Adesso si lancia da solo, con
+// un'uscita onesta anche senza chiavi, e lo esegue la visita della salute (cervello/salute.mjs,
+// controllo «sensori.contestazioni»), che oggi gira nelle sessioni.
+//
+//   node cervello/dispute-stripe.mjs            → rapporto a voce
+//   node cervello/dispute-stripe.mjs --json     → lo stato in JSON
+//   node cervello/dispute-stripe.mjs --accoda   → se ci sono contestazioni aperte, la card in coda
+//
+// Uscita (AR-322): 0 = letto, nessuna aperta · 1 = contestazioni da rispondere · 2 = non ho potuto
+// guardare (chiave assente o Stripe muto). Il 2 non è mai un verde.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** La marca che dice «questa card parla di queste contestazioni». */
+export const marcaContestazioni = (firma) => `<!-- contestazione-carta:${String(firma).replace(/[^a-z0-9_,|-]/gi, "")} -->`;
+
+/** Il codice d'uscita del comando, dallo stato. PURA. */
+export function codiceDispute(stato) {
+  if (stato?.stato === STATO_DISPUTE.SANO) return 0;
+  if (stato?.stato === STATO_DISPUTE.ALLERTA) return 1;
+  return 2;
+}
+
+/**
+ * La coda con la card delle contestazioni. PURA: entra il testo della coda, esce il testo nuovo.
+ * Una card per insieme di contestazioni (la firma dell'evento): se c'è già, non se ne scrive un'altra.
+ * @returns {{ testo: string, azione: "nuova"|"invariata"|"niente" }}
+ */
+export function codaConContestazioni(testoCoda, stato, { numero, adesso = "" } = {}) {
+  const coda = String(testoCoda || "");
+  const [ev] = eventiDispute(stato).filter((e) => e.chiave === "contestazione_carta");
+  if (!ev) return { testo: coda, azione: "niente" };
+  const marca = marcaContestazioni(ev.firma);
+  if (coda.includes(marca)) return { testo: coda, azione: "invariata" };
+  const elenco = stato.aperte
+    .map((d) => `- ${d.importo_eur ?? "?"} ${d.valuta}, motivo «${d.motivo}», da rispondere entro il ${d.scade || "?"} (${giorniAVoce(d.giorni_alla_scadenza)}). Riferimento Stripe: ${d.id}.`)
+    .join("\n");
+  const card = [
+    marca,
+    "",
+    `### 🔴 #${numero} — ${ev.titolo} · ⏳ accodata ${adesso}`,
+    "",
+    `**Cosa cambia:** un cliente ha contestato il pagamento con la banca. Se non si risponde entro la data scritta sotto, i soldi tornano al cliente da soli, anche quando il negozio aveva ragione.`,
+    "",
+    elenco,
+    "",
+    `**Se va bene:** il senior dispute prepara per ognuna le prove (ordine, consegna, messaggi col cliente, ricevuta) e la bozza della risposta, e te le porta qui da firmare prima della scadenza. Nessuna risposta parte verso Stripe senza la tua firma.`,
+    "",
+    "**Nota tecnica:** difetto AR-128. La scrive `node cervello/dispute-stripe.mjs --accoda`, lanciato dalla visita della salute. Una card per gruppo di contestazioni: torna una seconda volta solo quando mancano 3 giorni o meno.",
+    "- **Colore:** 🔴 (soldi con una scadenza)",
+    "- **Reparto:** dispute",
+    "- **Origine:** `{origine:dispute-stripe, difetti:AR-128}`",
+    "",
+    "---",
+    "",
+  ].join("\n");
+  const punto = coda.indexOf("\n### ");
+  const testo = punto < 0 ? `${coda}\n${card}` : `${coda.slice(0, punto)}\n${card}${coda.slice(punto)}`;
+  return { testo, azione: "nuova" };
+}
+
+async function main(argv = process.argv.slice(2)) {
+  const JSON_MODE = argv.includes("--json");
+  // La chiave si legge dall'ambiente; sul server la porta cervello/vps/.env, che git-github.mjs carica.
+  // Pigro apposta (AR-962): chi importa questo file per le funzioni pure non si trascina le chiavi.
+  let chiaviServer = null;
+  if (!process.env.STRIPE_SECRET_KEY) {
+    try {
+      await import("./git-github.mjs");
+    } catch (e) {
+      // Non è un verde: si dice, e lo stato resta quello che la chiave (assente) permette.
+      chiaviServer = `il file delle chiavi del server non si è potuto caricare (${e?.message || e})`;
+    }
+  }
+  const stato = statoDispute(await leggiDisputeStripe({ chiave: process.env.STRIPE_SECRET_KEY }));
+  const out = { ...stato, coda: null, ...(chiaviServer ? { chiavi_server: chiaviServer } : {}) };
+  if (chiaviServer) console.error(`⚠️  ${chiaviServer}`);
+
+  if (argv.includes("--accoda") && stato.stato === STATO_DISPUTE.ALLERTA) {
+    const { existsSync, readFileSync } = await import("node:fs");
+    const { fileMemoria, fileMemoriaDaLeggere } = await import("./casa-memoria.mjs");
+    const { scriviTestoAtomico } = await import("./scrivi-json.mjs");
+    const { prossimoNumero } = await import("./pausa-coda.mjs");
+    const { testoArchivioDi } = await import("./coda-e-archivio.mjs");
+    const rel = process.env.DISPUTE_CODA_FILE || "MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md";
+    const daLeggere = fileMemoriaDaLeggere(rel, { env: process.env, esiste: existsSync });
+    const testoCoda = existsSync(daLeggere) ? readFileSync(daLeggere, "utf8") : "";
+    let archivio;
+    try {
+      archivio = testoArchivioDi(daLeggere);
+    } catch (e) {
+      out.coda = `non scritta: l'archivio delle card non si legge (${e?.code ?? e?.message})`;
+    }
+    if (archivio !== undefined) {
+      const adesso = new Date().toLocaleString("sv-SE", { timeZone: "Europe/Rome" }).slice(0, 16);
+      const { testo, azione } = codaConContestazioni(testoCoda, stato, { numero: prossimoNumero(testoCoda, archivio), adesso });
+      out.coda = azione === "nuova" ? (scriviTestoAtomico(fileMemoria(rel, { env: process.env }), testo) ? "nuova" : "non scritta: memoria in sola lettura") : azione;
+    }
+  }
+
+  if (JSON_MODE) console.log(JSON.stringify(out, null, 2));
+  else {
+    const segno = { sano: "✅", allerta: "🔴", cieco: "⚪", non_configurato: "⚪" }[stato.stato] || "⚪";
+    console.log(`${segno} contestazioni carta: ${stato.stato.replace("_", " ")} — ${stato.perche}`);
+    for (const d of stato.aperte) console.log(`   · ${d.id}: ${d.importo_eur} ${d.valuta}, ${d.motivo}, entro il ${d.scade} (${giorniAVoce(d.giorni_alla_scadenza)})`);
+    if (out.coda) console.log(`   card in coda: ${out.coda}`);
+  }
+  return codiceDispute(stato);
+}
+
+const lanciato = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href;
+if (lanciato) main().then((c) => process.exit(c)).catch((e) => {
+  console.error(`⚪ contestazioni carta: il controllo non è partito (${e?.message || e})`);
+  process.exit(2);
+});

@@ -74,7 +74,7 @@
 > | Recensione ≤2★ | nuova dall'ultimo giro (`reviews`+`store_reviews`) | 🟡 | accoda: bozza risposta + recupero cliente |
 > | Negozio LIVE fermo | seller approvato >14g, 0 ordini in 14g | 🟡 | accoda: check-in anti-churn |
 > | Carrello abbandonato | `recovered=false`, email non inviata, fermo >4h | 🟡 | accoda: prepara email di recupero |
-> | Contestazione carta (AR-128, 11/12) | una dispute Stripe in `needs_response` o `warning_needs_response` (si rilegge quando mancano ≤ 3 giorni) | 🔴 | accoda all'agente **dispute**: dossier prove + bozza di risposta, e card in coda per la firma. **Mai** risposta a Stripe da sola. Senza `STRIPE_SECRET_KEY` lo stato è «non configurato», mai «sano» (`cervello/dispute-stripe.mjs`) |
+> | Contestazione carta (AR-128, 11/12) | una dispute Stripe in `needs_response` o `warning_needs_response` (si rilegge quando mancano ≤ 3 giorni) | 🔴 | accoda all'agente **dispute**: dossier prove + bozza di risposta, e card in coda per la firma. **Mai** risposta a Stripe da sola. Senza `STRIPE_SECRET_KEY` lo stato è «non configurato», mai «sano». Chi lo esegue davvero oggi: la visita della salute (`node cervello/salute.mjs`, controllo «sensori.contestazioni»), che lancia `node cervello/dispute-stripe.mjs --json --accoda`; questa sentinella solo se qualcuno la lancia con le chiavi |
 >
 > Le altre righe della tabella qui sotto restano checklist del giro finché il sensore/mano non è
 > collegato. La **coda-falliti/orfani** è coperta dalla sentinella gemella `sentinella-lavori.mjs` (3 min).

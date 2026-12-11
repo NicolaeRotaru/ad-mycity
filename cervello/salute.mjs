@@ -300,6 +300,27 @@ export function giudicaForzature(r, { specchio = null, adessoMs = Date.now(), fi
   return ok(`nessun commit degli ultimi ${finestraGiorni} giorni ha saltato i controlli. In tutto i forzati sono ${dati.forzati}, contati da ${fonte}.`, dati);
 }
 
+/**
+ * AR-128 — LE CONTESTAZIONI CARTA HANNO CHI LE GUARDA. PURA.
+ *
+ * Il sensore delle contestazioni (cervello/dispute-stripe.mjs) la sentinella dei dati lo chiamava
+ * solo dal timer del server, spento per sempre: come codice esisteva, come occhio no. La visita
+ * della salute gira nelle sessioni, quindi è lei il punto vivo che lo esegue. Entra l'uscita del
+ * comando, esce l'esito: senza chiave è ⚪ (nessuno ha guardato), mai verde.
+ */
+export function giudicaContestazioni(r) {
+  if (!r?.partito) return guasto(r?.motivo || "il sensore delle contestazioni non è partito");
+  const j = jsonDentro(r.out);
+  if (!j || typeof j.stato !== "string") return nonVisto(`il sensore delle contestazioni non ha detto cosa ha visto: ${motivoDelGuasto(r.out) || "uscita vuota"}`);
+  if (j.stato === "non_configurato") return nonVisto("manca la chiave di Stripe in questo ambiente: le contestazioni carta da qui non le guarda nessuno", { stato: j.stato });
+  if (j.stato === "cieco") return rotto(`la chiave di Stripe c'è ma le contestazioni non si leggono (${j.perche}): una può scadere senza che nessuno la veda`, { stato: j.stato });
+  if (j.stato === "sano") return ok(j.perche, { stato: j.stato });
+  const aperte = Array.isArray(j.aperte) ? j.aperte : [];
+  const prima = aperte[0] || {};
+  const coda = j.coda === "nuova" || j.coda === "invariata" ? "La card per il senior dispute è in coda." : `La card in coda non c'è: ${j.coda || "non scritta"}.`;
+  return rotto(`${aperte.length} contestazioni carta aspettano una risposta. La prima scade il ${prima.scade || "?"}. ${coda}`, { stato: j.stato, aperte: aperte.length });
+}
+
 /** Lo specchio letto dal disco: null se non c'è o non si legge (null non è uno specchio vuoto). */
 function leggiSpecchio(percorso) {
   if (!existsSync(percorso)) return null;
@@ -1463,6 +1484,18 @@ export const CONTROLLI = [
   },
 
   // ══ SENSORI — gli occhi. Ciechi senza saperlo è la condizione peggiore di tutte.
+  {
+    // AR-128 — il punto vivo del sensore delle contestazioni carta: la visita lo esegue, e con
+    // --accoda le contestazioni aperte diventano una card per il senior dispute. `esegui` si inietta:
+    // senza, la prova dovrebbe aspettare una contestazione vera.
+    id: "sensori.contestazioni",
+    organo: "sensori",
+    titolo: "Le contestazioni carta hanno chi le guarda",
+    impatto: 2,
+    async prova({ esegui = eseguiNode } = {}) {
+      return { ...giudicaContestazioni(esegui("dispute-stripe.mjs", ["--json", "--accoda"], 60_000)), prova: "node cervello/dispute-stripe.mjs --json" };
+    },
+  },
   {
     id: "sensori.vista",
     organo: "sensori",

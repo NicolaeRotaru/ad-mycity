@@ -12,7 +12,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { GLOSSARIO, misura, parolePeggioNoteAGlossario } from "../si-capisce.mjs";
-import { dettiDelReferto, giudicaForzature, misuraDetti } from "../salute.mjs";
+import { dettiDelReferto, giudicaContestazioni, giudicaForzature, misuraDetti } from "../salute.mjs";
 
 const REPO = join(import.meta.dirname, "..", "..");
 const OPZIONI = { noteAGlossario: parolePeggioNoteAGlossario(REPO), testoGlossario: readFileSync(join(REPO, GLOSSARIO), "utf8") };
@@ -50,8 +50,12 @@ test("i controlli nati in questo lotto nascono senza debito", () => {
     giudicaForzature(out({ letto: true, totale: 40, bypass: 0, tutti_bypass: [] }), { adessoMs: adesso }),
     giudicaForzature(out({ letto: false }), { adessoMs: adesso }),
     giudicaForzature(out({ letto: true, totale: 0, bypass: 0, tutti_bypass: [] }), { adessoMs: adesso }),
-  ].map((e, i) => ({ id: `forzature-${i}`, detto: e.detto }));
+    giudicaContestazioni(out({ stato: "non_configurato", aperte: [] })),
+    giudicaContestazioni(out({ stato: "cieco", aperte: [], perche: "HTTP 401" })),
+    giudicaContestazioni(out({ stato: "sano", aperte: [], perche: "12 contestazioni lette su Stripe, nessuna aspetta una risposta" })),
+    giudicaContestazioni(out({ stato: "allerta", aperte: [{ id: "dp_1", scade: "2026-12-17 09:00" }], coda: "nuova" })),
+  ].map((e, i) => ({ id: `nati-${i}`, detto: e.detto }));
   const r = misuraDetti(casi, { misura, opzioni: OPZIONI });
-  assert.equal(r.misurati, 4);
+  assert.equal(r.misurati, 8);
   assert.deepEqual(r.problemi, [], `i detti nuovi portano debito: ${JSON.stringify(r.problemi)}`);
 });

@@ -22,7 +22,8 @@ import { ripetizioni } from "./regole-sensori.mjs"; // AR-748: il testo della do
 import { scriviTestoAtomico } from "./scrivi-json.mjs"; // la card passa dalla penna condivisa (freno della sola lettura)
 import { fileMemoria, fileMemoriaDaLeggere } from "./casa-memoria.mjs";
 import { prossimoNumero } from "./pausa-coda.mjs";
-import { testoArchivioDi } from "./coda-e-archivio.mjs";
+// ⚠️ coda-e-archivio.mjs NON si importa qui in cima: importa git-github.mjs, che appena caricato legge
+// le chiavi del server (AR-962). Si carica pigro dentro accodaDomandaBurn, solo quando il sensore gira.
 
 // AR-962 — git-github.mjs, appena caricato, legge cervello/vps/.env e mette nel processo le chiavi
 // del server (Stripe, database). Importato qui in cima, le portava dentro chiunque importasse questo
@@ -533,7 +534,7 @@ async function main() {
   // burn lo dichiara lui, non Stripe. Una card sola; il testo cambia solo quando le ripetizioni
   // passano una soglia. `--senza-coda` per chi vuole solo leggere.
   if (domanda.serve && !process.argv.includes("--senza-coda")) {
-    const esito = accodaDomandaBurn({ stima, giri: giriSconosciuto, mancanteDal, giorniSenza: domanda.giorni_senza, adesso: quando });
+    const esito = await accodaDomandaBurn({ stima, giri: giriSconosciuto, mancanteDal, giorniSenza: domanda.giorni_senza, adesso: quando });
     doc.domanda_burn.coda = esito;
     if (!JSON_MODE) console.log(`📝 Domanda sul burn a Nicola: ${esito}`);
   }
@@ -588,9 +589,12 @@ function leggiJson(path) {
  * prova la devia in una sabbiera con MYCITY_MEMORIA_ROOT, e la memoria in sola lettura la ferma.
  * Torna «nuova» | «rinfrescata» | «invariata» | «non scritta: …».
  */
-function accodaDomandaBurn(dati) {
+async function accodaDomandaBurn(dati) {
   const daLeggere = fileMemoriaDaLeggere(CODA_REL, { env: process.env, esiste: existsSync });
   const testoCoda = existsSync(daLeggere) ? readFileSync(daLeggere, "utf8") : "";
+  // Pigro apposta (AR-962): chi importa questo file per le sue funzioni pure non deve trascinarsi
+  // dietro git-github.mjs e le chiavi del server.
+  const { testoArchivioDi } = await import("./coda-e-archivio.mjs");
   let testoArchivio = "";
   try {
     testoArchivio = testoArchivioDi(daLeggere);

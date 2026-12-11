@@ -33,10 +33,12 @@
 //   ④ E HA UN TETTO (AR-1018): al TERZO giro che cambia ancora lo stesso lavoro non ne parte un
 //      quarto. Il cancello ferma una volta sola per dire «la scelta passa a Nicola», poi tace su
 //      quel pezzo. È la regola «Quando fermarsi» della skill cantiere, che prima stava solo scritta.
+//      Il rosso si conta quando il giro chiesto TORNA col lavoro cambiato, mai al «fatto» dopo: lì
+//      il cambiamento può essere una richiesta nuova, e una richiesta nuova è un altro pezzo.
 //
-// LA BASE (AR-560): il diff si misura dal punto memorizzato, ma MAI da più indietro dell'antenato
-// comune con origin/main. Se il ramo viene riportato su un main più nuovo, il lavoro arrivato da main
-// non entra come mio: la base sale all'antenato comune, e il referto lo dice.
+// LA BASE (AR-560): il diff si misura dal punto memorizzato, ma solo se l'antenato comune con
+// origin/main ci sta dentro. Se main è entrato nel ramo dopo quel punto (fusione, reset, rebase), il
+// lavoro arrivato da main non entra come mio: la base diventa l'antenato comune, e il referto lo dice.
 //
 // L'IMPRONTA. Il lavoro è «lo stesso» quando niente si è mosso: il commit in testa, il contenuto
 // delle modifiche non committate, i file nuovi (nome, dimensione, ora). Una qualunque di queste
@@ -134,7 +136,7 @@ export function rossiGiaContati(registro = null) {
   return Number.isInteger(registro.rossi) && registro.rossi >= 0 ? registro.rossi : 0;
 }
 
-export function verdettoCollaudo({ lavoro = false, impronta = "", registro = null, giaBloccato = false, headUgualeABase = false, base = null } = {}) {
+export function verdettoCollaudo({ lavoro = false, impronta = "", registro = null, giaBloccato = false, headUgualeABase = false } = {}) {
   // 🔁 IL GEMELLO DEL CICLO DI `scegliPerimetro` (AR-819), sull'altra metà del sistema.
   //
   // Un registro rimasto «chiesto» sul disco da una sessione passata non muore da solo: il suo `da`
@@ -158,21 +160,32 @@ export function verdettoCollaudo({ lavoro = false, impronta = "", registro = nul
   // rompendola) e l'ho tolta: è la domanda ④ del collaudo, «il codice aggiunto è davvero usato?».
   const pendente = registro?.esito === "chiesto" && !headUgualeABase;
   const stessa = Boolean(registro) && registro.impronta === impronta;
-  // 🧱 AR-1018 — IL PEZZO GIÀ PASSATO A NICOLA NON SI RICHIEDE. Un registro «tetto» vale per lo
-  // stesso pezzo: stessa impronta, oppure stessa base di partenza. Lavoro nuovo con una base nuova
-  // (il turno dopo si è chiuso e l'ancora si è spostata) è un pezzo nuovo, e riparte dal giro 1.
-  const fermo = registro?.esito === "tetto" && !headUgualeABase && (stessa || (Boolean(base) && registro.da === base));
+  // 🧱 AR-1018 — IL PEZZO GIÀ PASSATO A NICOLA NON SI RICHIEDE, MA SOLO LUI. Il registro «tetto»
+  // tace finché il lavoro è quello (stessa impronta). Qualunque cambiamento dopo è lavoro nuovo, e
+  // riparte dal giro 1. Al primo giro c'era anche «stessa base»: con il lavoro non committato la base
+  // non si muove mai, e il tetto spegneva il collaudo di ogni richiesta successiva (collaudo B, 11/12).
+  const fermo = registro?.esito === "tetto" && !headUgualeABase && stessa;
   if (fermo) return { azione: "niente" };
   if (!lavoro && !pendente) return { azione: "niente" };
   if (stessa && registro.esito === "pulito") return { azione: "niente" };
+  // `attesa` = il cancello ha appena chiesto un giro e aspetta che torni. Un registro scritto prima
+  // di questo campo vale «in attesa», che era il comportamento di prima.
+  const inAttesa = pendente && registro.attesa !== false;
   if (giaBloccato) {
-    if (stessa && pendente) return { azione: "promuovi", giro: registro.giro || 1 };
+    if (stessa && inAttesa) return { azione: "promuovi", giro: registro.giro || 1 };
+    // IL ROSSO SI MISURA QUI, E SOLO QUI: è l'unico momento in cui il cambiamento è sicuramente del
+    // giro di collaudo (il cancello l'ha chiesto e il turno torna con il lavoro diverso). Contarlo al
+    // «fatto» dopo, come al primo giro, metteva nel conto anche il lavoro di una richiesta nuova.
+    if (inAttesa) return { azione: "rimanda", rosso: true, rossi: rossiGiaContati(registro) + 1 };
     return { azione: "rimanda" };
   }
-  // Il giro precedente è un ROSSO se ha cambiato il lavoro (impronta diversa). Con l'impronta uguale
-  // il giro non è mai tornato (turno interrotto): si richiede, ma non conta come rosso.
-  const rossi = pendente ? rossiGiaContati(registro) + (stessa ? 0 : 1) : 0;
+  // Dopo un giro che ha corretto, il registro tiene l'impronta CORRETTA. Se al «fatto» dopo il lavoro
+  // è ancora quello, il giro nuovo è sullo stesso pezzo e il conto dei rossi continua. Se è cambiato,
+  // è arrivato lavoro nuovo (una richiesta nuova): è un altro pezzo, e il conto riparte da zero.
+  const pezzoNuovo = pendente && !inAttesa && !stessa;
+  const rossi = pendente && !pezzoNuovo ? rossiGiaContati(registro) : 0;
   if (rossi >= TETTO_GIRI_ROSSI) return { azione: "tetto", giro: registro.giro || rossi, rossi };
+  if (pezzoNuovo) return { azione: "chiedi", giro: 1 };
   if (rossi) return { azione: "chiedi", giro: (registro.giro || 0) + 1, rossi };
   return { azione: "chiedi", giro: pendente ? (registro.giro || 0) + 1 : 1 };
 }
@@ -181,22 +194,25 @@ export function verdettoCollaudo({ lavoro = false, impronta = "", registro = nul
  * 🧭 AR-560 — LA BASE CHE SI SPOSTA SOTTO I PIEDI. Pura: la decisione, senza git.
  *
  * Il punto di partenza memorizzato al primo giro va bene finché il ramo resta fermo. Ma quando il
- * ramo viene riportato su un main più nuovo (reset dopo un'unione, rebase), il punto vecchio resta un
- * antenato di HEAD, e `git diff <punto vecchio>` mette dentro tutto quello che main ha fatto nel
- * frattempo. Successo davvero: base del 4/8, main del 10/8, sei giorni di commit del server
- * presentati come lavoro mio da ricontrollare.
+ * lavoro di main ENTRA nel ramo dopo quel punto, `git diff <punto>` lo mette dentro come lavoro mio.
+ * Succede in due modi, e il primo giro ne curava uno solo:
+ *   · il ramo riportato su un main più nuovo (reset, rebase): il punto vecchio sta PRIMA del comune;
+ *   · main FUSO dentro il ramo (`git merge origin/main`), il caso normale qui: 294 fusioni da
+ *     ottobre. Il punto vecchio e il comune stanno su due linee diverse, nessuno contiene l'altro.
+ * Successo davvero: base del 4/8, main del 10/8, sei giorni di commit del server presentati come
+ * lavoro mio da ricontrollare.
  *
- * La domanda giusta è «cosa ho scritto io rispetto alla base ATTUALE del ramo». Quindi la base non può
- * stare più indietro dell'antenato comune con origin/main: se ci sta, sale lì e si dichiara.
- * Se invece sta più avanti (l'ancora di un turno dentro il ramo), resta lei: è più stretta e giusta.
+ * La domanda giusta è «il comune è dentro la scelta?». Se sì (l'ancora di un turno sta più avanti
+ * del comune), la scelta è più stretta e giusta, e resta lei. Se no, dopo la scelta nel ramo è entrato
+ * main, per una strada o per l'altra: la base diventa il comune, e si dichiara.
  *
  * @param scelta la base che il collaudo avrebbe usato (memorizzata, ancora del turno, o HEAD)
  * @param comune l'antenato comune fra HEAD e origin/main, o `null` se git non l'ha saputo dire
- * @param sceltaPrimaDelComune `true` se `scelta` è un antenato STRETTO di `comune`
+ * @param comuneDentroLaScelta `true` se `comune` è un antenato di `scelta`
  * @param rif il nome del ramo pubblicato da cui viene `comune` (solo per il testo)
  * @returns {{base: string|null, nota: string|null}}
  */
-export function ancoraAllaBaseVera({ scelta = null, comune = null, sceltaPrimaDelComune = false, rif = "origin/main" } = {}) {
+export function ancoraAllaBaseVera({ scelta = null, comune = null, comuneDentroLaScelta = true, rif = "origin/main" } = {}) {
   if (!scelta) return { base: scelta, nota: null };
   if (!comune) {
     return {
@@ -204,10 +220,10 @@ export function ancoraAllaBaseVera({ scelta = null, comune = null, sceltaPrimaDe
       nota: `non ho potuto calcolare l'antenato comune con ${rif}: misuro dal punto di partenza memorizzato, e se il ramo è stato riportato su un main più nuovo qui dentro può esserci lavoro di main (AR-560).`,
     };
   }
-  if (scelta === comune || !sceltaPrimaDelComune) return { base: scelta, nota: null };
+  if (scelta === comune || comuneDentroLaScelta) return { base: scelta, nota: null };
   return {
     base: comune,
-    nota: `la base si è mossa: il punto di partenza memorizzato (${String(scelta).slice(0, 9)}) è più vecchio dell'antenato comune con ${rif}, quindi il ramo è stato riportato su un main più nuovo. Misuro da ${String(comune).slice(0, 9)}: il lavoro arrivato da main non è tuo e non entra nel collaudo (AR-560).`,
+    nota: `la base si è mossa: dopo il punto di partenza memorizzato (${String(scelta).slice(0, 9)}) nel ramo è entrato lavoro di ${rif} (un'unione, o il ramo riportato su un main più nuovo). Misuro dall'antenato comune ${String(comune).slice(0, 9)}: il lavoro arrivato da main non è tuo e non entra nel collaudo. Dopo un'unione nel diff può comparire anche lavoro tuo di turni passati su questo ramo (AR-560).`,
   };
 }
 
@@ -391,16 +407,18 @@ function antenatoComune(cwd) {
 export function baseDelCollaudo(registro, da, turno, headUgualeABase = false, cwd = REPO) {
   const scelta = sceltaDellaBase(registro, da, turno, headUgualeABase, cwd);
   const comune = antenatoComune(cwd);
-  let sceltaPrimaDelComune = false;
+  let comuneDentroLaScelta = true;
   if (scelta && comune && scelta !== comune.sha) {
     try {
-      git(["merge-base", "--is-ancestor", scelta, comune.sha], cwd);
-      sceltaPrimaDelComune = true;
+      git(["merge-base", "--is-ancestor", comune.sha, scelta], cwd);
+      comuneDentroLaScelta = true; // l'ancora sta più avanti del comune: è più stretta, resta lei
     } catch {
-      sceltaPrimaDelComune = false; // la scelta sta più avanti del comune (o fuori linea): resta lei
+      // Il comune NON è dentro la scelta: main è entrato nel ramo dopo (fusione, reset, rebase).
+      // Anche un errore di git cade qui, e sceglie il comune: misurare da lì non accusa nessuno.
+      comuneDentroLaScelta = false;
     }
   }
-  return ancoraAllaBaseVera({ scelta, comune: comune?.sha || null, sceltaPrimaDelComune, rif: comune?.rif || "origin/main" });
+  return ancoraAllaBaseVera({ scelta, comune: comune?.sha || null, comuneDentroLaScelta, rif: comune?.rif || "origin/main" });
 }
 
 /**
@@ -414,7 +432,7 @@ export function collaudoAlloStop({ da = null, turno = false, giaBloccato = false
   if (!stato) {
     return { righe: [], note: [], ciechi: ["il collaudo non ha potuto leggere git: non so se il lavoro finito sia stato ricontrollato."] };
   }
-  const v = verdettoCollaudo({ lavoro: stato.lavoro, impronta: stato.impronta, registro, giaBloccato, headUgualeABase, base });
+  const v = verdettoCollaudo({ lavoro: stato.lavoro, impronta: stato.impronta, registro, giaBloccato, headUgualeABase });
   // Il registro avvelenato si PULISCE, non si scavalca soltanto (AR-819): senza questa riga il
   // prossimo turno che trova il ramo davvero sporco leggerebbe ancora un `registro.da` vecchio di
   // giorni, e il ciclo ripartirebbe dal primo turno con del lavoro vero.
@@ -426,6 +444,9 @@ export function collaudoAlloStop({ da = null, turno = false, giaBloccato = false
     return { righe: [], note: [`collaudo superato al giro ${v.giro}: lavoro ricontrollato per intero, niente da cambiare — confermato.`], ciechi: [] };
   }
   if (v.azione === "rimanda") {
+    // AR-1018: il giro chiesto è tornato col lavoro cambiato. Il rosso si scrive ADESSO, con
+    // l'impronta corretta: al «fatto» dopo, lo stesso lavoro continua il conto, un lavoro nuovo no.
+    if (v.rosso) scriviRegistro({ impronta: stato.impronta, esito: "chiesto", giro: registro.giro || 1, rossi: v.rossi, attesa: false, da: base }, cwd);
     return { righe: [], note: ["il giro di collaudo ha cambiato il lavoro: al prossimo «fatto» il ricontrollo riparte sull'impronta nuova."], ciechi: [] };
   }
   if (v.azione !== "chiedi" && v.azione !== "tetto") return { righe: [], note: [], ciechi: [] };
@@ -438,12 +459,12 @@ export function collaudoAlloStop({ da = null, turno = false, giaBloccato = false
     voci = []; // il giro meccanico non è riuscito: restano i passi del ricontrollo, che sono la parte che conta
   }
   if (v.azione === "tetto") {
-    // AR-1018: il pezzo passa a Nicola. Il registro lo ricorda con la sua base, così il prossimo
-    // «fatto» sullo stesso pezzo tace invece di ripartire dal giro 1.
+    // AR-1018: il pezzo passa a Nicola. Il registro ricorda la sua impronta: finché il lavoro è
+    // quello il cancello tace, al primo cambiamento riparte dal giro 1.
     scriviRegistro({ impronta: stato.impronta, esito: "tetto", giro: v.giro, rossi: v.rossi, da: base }, cwd);
     return { righe: righeTetto({ giro: v.giro, rossi: v.rossi, voci }), note: notaBase ? [notaBase] : [], ciechi: [] };
   }
-  scriviRegistro({ impronta: stato.impronta, esito: "chiesto", giro: v.giro, rossi: v.rossi, da: base }, cwd);
+  scriviRegistro({ impronta: stato.impronta, esito: "chiesto", giro: v.giro, rossi: v.rossi, attesa: true, da: base }, cwd);
   return { righe: righeCollaudo({ giro: v.giro, nFile: stato.nFile, da: base, voci, notaBase }), note: [], ciechi: [] };
 }
 
@@ -462,7 +483,7 @@ function main() {
     process.exit(2);
   }
   if (nota) console.log(`ℹ️ ${nota}`);
-  const v = verdettoCollaudo({ lavoro: stato.lavoro, impronta: stato.impronta, registro, giaBloccato: false, base });
+  const v = verdettoCollaudo({ lavoro: stato.lavoro, impronta: stato.impronta, registro, giaBloccato: false });
   if (v.azione === "chiedi") {
     console.log(`🔎 un collaudo è dovuto (giro ${v.giro}, ${stato.nFile} file): al prossimo «fatto» il cancello dello Stop lo chiederà.`);
     process.exit(1);
