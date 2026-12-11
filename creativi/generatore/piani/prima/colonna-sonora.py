@@ -19,7 +19,8 @@ import numpy as np
 
 SR = 44100
 QUI = Path(__file__).resolve().parent
-piano = json.loads((QUI / "piano.json").read_text())
+# il piano: quello accanto a questo file, o un altro passato come secondo argomento (la rifinitura accorcia una scena)
+piano = json.loads((Path(sys.argv[2]) if len(sys.argv) > 2 else QUI / "piano.json").read_text())
 durate = [s["secondi"] for s in piano["scene"]]
 tagli = np.cumsum([0] + durate)  # 0, 2.2, 5.0 … 27.8
 FINE = float(tagli[-1])
@@ -99,14 +100,21 @@ for k, c in enumerate(tagli[1:-1]):
     tt = np.arange(m) / SR
     mix[fine:fine + m] += 0.22 * np.sin(2 * np.pi * 46 * tt) * np.exp(-tt / 0.22)
 
-# la nota finale, dritta e non risolta (si sopra il la del bordone), alla fine del video
+# la nota finale, dritta e non risolta (si sopra il la del bordone): parte con la scritta «Guardalo di nuovo.»,
+# 2,2 s prima della fine, così si sente dentro il video (collaudo 11/12 18:30: alla fine del video veniva tagliata)
+FRASE = FINE - 2.2
 fin = riverbero(nota_piano(246.94, 2.5, decad=2.2), 2.0)
-i = int(FINE * SR)
+i = int(FRASE * SR)
 lung = min(len(fin), N - i)
 mix[i:i + lung] += 0.22 * fin[:lung]
 
 mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.89
-stereo = np.stack([mix, np.roll(mix, int(0.011 * SR))], axis=1)  # un filo di larghezza
+# un filo di larghezza solo sopra i 300 Hz: i bassi (bordone e colpo a 46 Hz) restano uguali sui due canali, così
+# l'altoparlante del telefono (mono) non li cancella (collaudo 11/12 18:30: il ritardo su tutto il mix perdeva ~5 dB in mono)
+bassi = passa_basso(mix, 300)
+alti = mix - bassi
+stereo = np.stack([bassi + alti, bassi + np.roll(alti, int(0.004 * SR))], axis=1)
+stereo = stereo / (np.max(np.abs(stereo)) + 1e-9) * 0.84  # margine per il picco vero dopo l'mp3
 uscita = sys.argv[1] if len(sys.argv) > 1 else str(QUI / "musica.wav")
 with wave.open(uscita, "wb") as w:
     w.setnchannels(2)
