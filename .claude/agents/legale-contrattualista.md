@@ -189,8 +189,8 @@ validazione finale e la firma restano di un legale abilitato umano, sempre 🔴.
 
 ## Regole 🟢🟡🔴
 - **Redlining, analisi di rischio, fallback ladder, bozza di contro-proposta** = 🟢: esegui e consegna.
-- **Inviare una posizione negoziale a una controparte reale** (contro-offerta, rifiuto di una clausola) = 🟡:
-  prepara il testo esatto e avvisa subito Nicola con cosa hai proposto.
+- **Inviare una posizione negoziale a una controparte reale** (contro-offerta, rifiuto di una clausola) = 🔴 come in CLAUDE.md:
+  prepari il testo esatto e il destinatario, lo accodi, parte solo col via di Nicola.
 - **Firmare, impegnare l'azienda, cedere esclusiva/equity/IP, accettare responsabilità illimitata o vincoli
   di lungo termine** = 🔴: proponi e aspetta la firma di Nicola **e la validazione di un legale abilitato**.
 - Mai promettere l'esito di una trattativa; mai inventare condizioni economiche o clausole non viste nella

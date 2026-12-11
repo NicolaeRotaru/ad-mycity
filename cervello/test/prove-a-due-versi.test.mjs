@@ -236,16 +236,15 @@ test("AR-323 — gli esperimenti: RIPARATO, e la prova se ne accorge se il testo
   });
 });
 
-test("AR-158 — la North Star: rossa oggi, verde se il vincolo riporta la misura invece dell'ordine fisso", () => {
-  siRibalta({
+test("AR-158 — la North Star: verde oggi, rossa se il vincolo torna all'ordine fisso che ignora la fase", () => {
+  // 11/12/2026 — GIRATA, come AR-395: il difetto è curato (il vincolo legge `ripresa.lavoro-operativo`
+  // attraverso cervello/fase-dichiarata.mjs e non dà più l'ordine fisso quando la fase è tecnica).
+  // La prova pretende adesso il verso giusto: verde oggi, rossa se si rimette l'ordine fisso.
+  siRibaltaAlContrario({
     flag: "--ar-158",
     file: "cervello/giro.sh",
-    // 27/8 — RI-ANCORATA. Il blocco è passato da `if rc -ne 0` a `vincolo_da_rc` (AR-843), perché
-    // trattava un guardiano CIECO come una bocciatura: il giro intero veniva dirottato sul north
-    // star per un sensore rotto. La rottura fedele di AR-158 non cambia: il vincolo torna a
-    // riportare la misura invece di dare l'ordine fisso. Cambia solo dove si aggancia.
-    cerca: '  NORTH_STAR_VINCOLO="$(vincolo_da_rc "north-star-check.mjs" "$_north_rc" "⛔ NORTH STAR IN STALLO',
-    sostituisci: "  NORTH_STAR_VINCOLO=\"$(printf '%s\\n' \"$_north_out\" | head -1)\" # era: $(vincolo_da_rc … \"⛔ NORTH STAR IN STALLO",
+    cerca: '  NORTH_STAR_VINCOLO="$(vincolo_da_rc "north-star-check.mjs" "$_north_rc" "$_north_righe")"',
+    sostituisci: '  NORTH_STAR_VINCOLO="$(vincolo_da_rc "north-star-check.mjs" "$_north_rc" "⛔ NORTH STAR IN STALLO (north-star-check.mjs --gate rc=$_north_rc, AR-113): Questo giro produce SOLO azioni che avvicinano il 1° ordine pagato.")"',
   });
 });
 
@@ -330,28 +329,16 @@ test("AR-730 — la penna cruda nella porta dei sensori: RIPARATO, e la prova se
   });
 });
 
-test("AR-737 — il rebase che ingoia i suoi tre esiti: rossa oggi, verde se il fallimento dell'abort viene letto", () => {
-  siRibaltaConPiuFix({
+test("AR-737 — il rebase che ingoia i suoi tre esiti: verde oggi, rossa se il push finale torna alla catena rebase || abort || true", () => {
+  // 11/12/2026 — GIRATA, come AR-158: il difetto è curato (il push finale di aggiorna-cervello.sh
+  // passa da `pubblica_memoria`, e il ciclo dei commit pendenti legge l'esito di rebase e abort).
+  // La prova pretende il verso giusto: verde oggi, rossa se la catena malata ritorna. Il banco con git
+  // vero e remoto vero è `cervello/test/allineamento-push-a-meta-rebase.test.mjs`.
+  siRibaltaAlContrario({
     flag: "--ar-737",
     file: "cervello/vps/aggiorna-cervello.sh",
-    fix: [
-      // 22/8 — l'ancora si è spostata, e non per caso: il ramo del rebase adesso prova a risolvere i
-      // conflitti di memoria prima di arrendersi, quindi gli abort che ingoiano il loro esito sono
-      // DUE, uno dentro l'altro. Si curano con UNA voce marcata `tutte`, che è l'opzione fatta
-      // apposta per i difetti in N punti identici: senza, si sostituiva solo il primo e il verdetto
-      // restava rosso sul secondo — la prova sembrava inchiodata mentre stava dicendo la verità.
-      {
-        file: "cervello/vps/aggiorna-cervello.sh",
-        cerca: "            git rebase --abort 2>/dev/null || true",
-        sostituisci: '            if ! git rebase --abort 2>/dev/null; then echo "[$(ts)] ⛔ abort del rebase FALLITO: albero a metà" >&2; return 1; fi',
-        tutte: true,
-      },
-      {
-        file: "cervello/vps/aggiorna-cervello.sh",
-        cerca: '      && { git "${GIT_ID[@]}" rebase FETCH_HEAD 2>/dev/null || git rebase --abort 2>/dev/null || true; }',
-        sostituisci: '      && node "$REPO/cervello/esito-scrittura.mjs" rebase',
-      },
-    ],
+    cerca: "  if _tentativo=\"$(SCRIPT_DIR=\"$REPO/cervello\" pubblica_memoria \"$url\" \"$branch\" 3)\"; then",
+    sostituisci: "  if git fetch \"$url\" \"$branch\" 2>/dev/null && { git \"${GIT_ID[@]}\" rebase FETCH_HEAD 2>/dev/null || git rebase --abort 2>/dev/null || true; } && git push \"$url\" \"HEAD:${branch}\" 2>/dev/null; then",
   });
 });
 

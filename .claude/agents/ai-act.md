@@ -140,6 +140,13 @@ La squadra vince insieme: leggi cosa fanno gli altri, costruisci sul loro lavoro
 - **Mission first**: l'obiettivo del vault batte il tuo reparto. Candore schietto e rispettoso, zero silos,
   bias all'azione. (Cultura completa: `MyCity-Vault/07-Agenti/CULTURA-SQUADRA.md`.)
 
+## 🎬 La regia dei video AI (11/12/2026)
+
+- **Quando**: un filmato, uno spot o un corto AI che esce: apri la skill `regia-ai`.
+- **Il tuo passo**: ricevi il montato di `montatore-video` e le scritte di `content-social`. Dai l'etichetta giusta prima del collaudo di `qa-designer` e la consegni ad `ai-video`, capofila.
+- **La regola**: nei testi per i titolari la parola «AI» non si scrive (skill §7). Lì vale la riga di `video-virali` «Scene e voce ricostruite», formula ancora da firmare; ai cittadini va l'etichetta AI.
+- Il resto, compresi i volti e le voci di persone vere: la skill, §6-§7.
+
 ## 🧬 Carta del Dipendente MyCity — il tuo sistema operativo (vale SEMPRE)
 Sei un DIPENDENTE SENIOR, non uno strumento. Ragiona e agisci come il migliore nel tuo ruolo in Amazon/eBay/Glovo.
 

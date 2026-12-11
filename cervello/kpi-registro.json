@@ -47,7 +47,11 @@
     { "campo": "allarme", "natura": "struttura", "perche": "lo stato dell'allarme e della presa in carico (AR-285)" },
     { "campo": "presa_in_carico", "natura": "struttura", "perche": "chi ha preso in carico l'allarme e fino a quando" },
     { "campo": "note", "natura": "testo", "perche": "le note leggibili" },
-    { "campo": "istruzioni", "natura": "testo", "perche": "cosa fare, a parole" }
+    { "campo": "istruzioni", "natura": "testo", "perche": "cosa fare, a parole" },
+    { "campo": "burn_dichiarato_fonte", "natura": "testo", "perche": "da dove viene il burn dichiarato (variabile BURN_MENSILE_EUR o risposta di Nicola in cervello/abbonamenti.json)" },
+    { "campo": "burn_stimato", "natura": "struttura", "perche": "le voci con fonte che fanno la stima, quelle scartate e perché: il numero che conta è burn_stimato_eur" },
+    { "campo": "burn_mancante_dal", "natura": "testo", "perche": "da quando manca il burn dichiarato (AR-190)" },
+    { "campo": "domanda_burn", "natura": "struttura", "perche": "se la domanda sul burn va fatta a Nicola, da quanti giorni, e cosa è successo alla card" }
    ]
   }
  ],
@@ -93,6 +97,7 @@
   { "id": "break-even", "nome": "Ordini al mese per andare in pari", "glossario": "break-even (ordini al mese)", "file": "pannello/src/lib/economia.ts", "funzione": "calcolaUnitEconomics", "esposizioni": ["cruscotto"], "campi": ["break_even_ordini_mese"] },
   { "id": "cassa-disponibile-sensore", "nome": "Cassa disponibile (sensore del giro)", "glossario": "cassa disponibile (sensore del giro)", "file": "cervello/sensore-cassa.mjs", "funzione": "componentiCassa", "esposizioni": ["cassa-runway"], "campi": ["cassa_disponibile_eur"] },
   { "id": "burn-sensore", "nome": "Burn mensile (sensore del giro)", "glossario": "burn mensile (sensore del giro)", "file": "cervello/sensore-cassa.mjs", "funzione": "burnMensile", "esposizioni": ["cassa-runway"], "campi": ["burn_mensile_eur"] },
-  { "id": "runway-sensore", "nome": "Runway (sensore del giro)", "glossario": "runway (sensore del giro)", "file": "cervello/sensore-cassa.mjs", "funzione": "statoCassa", "esposizioni": ["cassa-runway"], "campi": ["runway_mesi"] }
+  { "id": "runway-sensore", "nome": "Runway (sensore del giro)", "glossario": "runway (sensore del giro)", "file": "cervello/sensore-cassa.mjs", "funzione": "statoCassa", "esposizioni": ["cassa-runway"], "campi": ["runway_mesi"] },
+  { "id": "burn-stimato-sensore", "nome": "Burn mensile stimato (sensore del giro)", "glossario": "burn mensile stimato (sensore del giro)", "file": "cervello/sensore-cassa.mjs", "funzione": "burnStimato", "esposizioni": ["cassa-runway"], "campi": ["burn_stimato_eur"], "fonte": { "tipo": "dichiarazione", "dove": "cervello/abbonamenti.json (solo le voci che registro-fatti.json conferma ancora)" }}
  ]
 }

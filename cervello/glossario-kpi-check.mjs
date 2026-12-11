@@ -68,6 +68,22 @@
 // Oggi nessuna voce è uscita davvero, quindi non c'è niente da leggere e il controllo tace: diventa
 // rosso al primo contenuto che esce senza ritorno, non prima.
 //
+// ─────────────────────────────────────────────────────────────────────────────
+// LA FONTE DEL DATO (AR-193 (a), 11/12/2026)
+// ─────────────────────────────────────────────────────────────────────────────
+// Il controllo verificava che ogni KPI AVESSE una definizione, non che qualcosa lo ALIMENTASSE: la
+// macchina controllava la presenza dei numeri, non la loro alimentazione. Ora ogni KPI del registro
+// porta il campo `fonte` — da dove arriva il dato: `{ tipo, dove }`, o un elenco di questi — e il
+// guardiano lo legge. I tipi ammessi sono in TIPI_DI_FONTE. Una fonte che il guardiano può MISURARE
+// (una tabella del marketplace o della memoria, PostHog) si confronta con quello che la vetrina del
+// cruscotto legge davvero dal database finto: dichiarare una tabella che il codice non legge è rosso.
+// Il debito ereditato: il 2026-12-11 nessuno dei 42 KPI aveva la fonte. Un rosso secco su 42 righe
+// avrebbe tenuto il guardiano rosso a ogni giro per un debito che nessun lotto di codice può pagare
+// da solo (la fonte giusta la conferma chi conosce il dato) — e un guardiano sempre rosso si spegne.
+// Allora: i 42 sono un elenco fisso (KPI_SENZA_FONTE_EREDITATI) che può solo scendere. Un KPI NUOVO
+// senza fonte è rosso subito; un KPI dell'elenco che riceve la fonte, o che esce dal registro, è
+// rosso finché non lo si toglie dall'elenco: così il tetto scende e non risale.
+//
 // Uso:  node cervello/glossario-kpi-check.mjs          · rapporto leggibile
 //       node cervello/glossario-kpi-check.mjs --json   · lo stesso, in JSON
 // Per le prove: KPI_REGISTRO_FILE, GLOSSARIO_KPI_FILE, KPI_PANNELLO_SRC (una copia di pannello/src),
@@ -228,6 +244,9 @@ const CASSA_FINTA = () => ({ quando: "1970-01-01 00:00", stripe: { eur: null, no
 
 const IMPOSTAZIONI_FINTE = { cassa_attuale: "10000", burn_mensile: "2000", commissione: "12", costo_fisso: "1500", fee_consegna_cliente: "2", costo_consegna: "3" };
 
+/** Le fonti che le vetrine hanno letto davvero dal fetch finto (AR-193): «tipo:dove». */
+const FONTI_LETTE = new Set();
+
 /** Il fetch finto: risponde solo ai tre indirizzi finti, e solo in lettura dove si legge. */
 function fetchFinto(db, impostazioni) {
   return async (input, init = {}) => {
@@ -237,6 +256,7 @@ function fetchFinto(db, impostazioni) {
     if (u.origin === HOST_MARKETPLACE || u.origin === HOST_MEMORIA) {
       if (metodo !== "GET") return json({ message: "il guardiano legge soltanto" }, 405);
       const tabella = u.pathname.split("/").pop();
+      FONTI_LETTE.add(`${u.origin === HOST_MEMORIA ? "supabase-memoria" : "supabase-marketplace"}:${tabella}`);
       if (u.origin === HOST_MEMORIA) {
         if (tabella !== "impostazioni") return json([]);
         const chiave = String(u.searchParams.get("chiave") || "").replace(/^eq\./, "");
@@ -245,7 +265,10 @@ function fetchFinto(db, impostazioni) {
       const colonne = String(u.searchParams.get("select") || "").split(",").filter(Boolean);
       return json((db[tabella] || []).map((r) => Object.fromEntries(colonne.map((c) => [c, r[c] ?? null]))));
     }
-    if (u.origin === HOST_POSTHOG) return json({ results: [[42]] });
+    if (u.origin === HOST_POSTHOG) {
+      FONTI_LETTE.add("posthog");
+      return json({ results: [[42]] });
+    }
     throw new Error(`rete vietata nel guardiano del glossario: ${u.origin}`);
   };
 }
@@ -364,6 +387,104 @@ export function pubblicazioniSenzaRitorno({ voci = [], adessoMs = Date.now(), or
   return { pubblicate, problemi };
 }
 
+// ═════════════════════════════════════════════════════════════════════════════
+// LA FONTE DEL DATO (AR-193 (a)) — la regola, pura.
+// ═════════════════════════════════════════════════════════════════════════════
+
+/** I tipi di fonte che il guardiano sa leggere, e cosa vuole in `dove`. */
+export const TIPI_DI_FONTE = Object.freeze({
+  "supabase-marketplace": "una tabella del database del marketplace (dove = la tabella, es. orders)",
+  "supabase-memoria": "una tabella della memoria del Pannello (dove = la tabella, es. impostazioni)",
+  posthog: "le visite misurate da PostHog (dove = l'evento, es. $pageview)",
+  stripe: "un dato letto da Stripe (dove = l'oggetto, es. balance)",
+  dichiarazione: "un valore scritto a mano da Nicola (dove = la variabile o l'impostazione, es. CASSA_BANCA_EUR)",
+  derivato: "calcolato da altri KPI del registro (dove = i loro id, separati da virgola)",
+  "calendario-editoriale": "un campo del calendario editoriale (dove = il campo, es. risultati)",
+  "metriche-canale": "le metriche lette da un canale social dopo la pubblicazione (dove = il canale)",
+});
+
+/** Le fonti che il guardiano può confrontare con le letture vere della vetrina del cruscotto. */
+const CHIAVE_MISURABILE = {
+  "supabase-marketplace": (dove) => `supabase-marketplace:${dove}`,
+  "supabase-memoria": (dove) => `supabase-memoria:${dove}`,
+  posthog: () => "posthog",
+};
+
+/**
+ * Il debito ereditato: i KPI che il 2026-12-11 erano nel registro senza fonte. L'elenco SCENDE e non
+ * risale: un id si toglie quando il KPI riceve la sua fonte o esce dal registro (il guardiano lo
+ * pretende), e non se ne aggiungono — un KPI nuovo nasce con la fonte.
+ */
+export const KPI_SENZA_FONTE_EREDITATI = Object.freeze([
+  "ordini", "incasso", "scontrino-medio", "nuovi-clienti", "clienti-totali", "clienti-attivi",
+  "clienti-dormienti", "carrelli", "carrelli-finestra", "carrelli-recuperati", "negozi", "nuovi-negozi",
+  "consegne-in-corso", "consegne-completate", "tempo-consegna", "problemi", "ordini-annullati",
+  "recensione-media", "recensioni-totali", "visite", "conversione", "tasso-riordino", "ltv",
+  "ordini-per-cliente", "giorni-secondo-ordine", "clienti-paganti", "salute-negozi", "catalogo",
+  "payout-negozi", "rimborsi", "nuovi-clienti-acquisizione", "referral", "ricavo-commissioni",
+  "margine-per-ordine", "picco-ordini", "cassa-pannello", "burn-pannello", "runway-pannello", "break-even",
+  "cassa-disponibile-sensore", "burn-sensore", "runway-sensore"
+]);
+
+/**
+ * Ogni KPI del registro ha una fonte del dato leggibile? PURA.
+ *   · senza `fonte`: se è nel debito ereditato conta nel debito, se no è rosso («senza-fonte»);
+ *   · `fonte` che non si legge (tipo sconosciuto, `dove` vuoto, un derivato che rinvia a un KPI che
+ *     non c'è) → rosso («fonte-illeggibile»), anche se ereditato: una fonte finta è peggio di nessuna;
+ *   · una fonte misurabile che la vetrina del cruscotto non ha letto → rosso («fonte-mai-letta»).
+ *     Il confronto si fa solo se `fontiLette` c'è (la vetrina è stata eseguita);
+ *   · un id del debito che ha la fonte, o che non è più nel registro → rosso («tetto-da-abbassare»).
+ * @returns {{problemi: Array<{tipo: string, kpi: string, messaggio: string}>, debito: string[], tetto: number}}
+ */
+export function fontiDeiKpi({ registro, fontiLette = null, ereditati = KPI_SENZA_FONTE_EREDITATI } = {}) {
+  const problemi = [];
+  const debito = [];
+  const kpi = Array.isArray(registro?.kpi) ? registro.kpi : [];
+  const ids = new Set(kpi.map((k) => String(k?.id ?? "")));
+  const eredi = new Set(ereditati);
+  const lette = fontiLette ? new Set(fontiLette) : null;
+  const no = (tipo, id, messaggio) => problemi.push({ tipo, kpi: id, messaggio });
+  for (const k of kpi) {
+    const id = String(k?.id ?? "").trim() || "(senza id)";
+    const f = k?.fonte;
+    if (f === undefined || f === null || f === "" || (Array.isArray(f) && f.length === 0)) {
+      if (eredi.has(id)) debito.push(id);
+      else no("senza-fonte", id, `il KPI «${id}» non dice da dove arriva il suo dato (campo \`fonte\`): un numero senza alimentazione è un numero di facciata`);
+      continue;
+    }
+    const fonti = Array.isArray(f) ? f : [f];
+    let leggibile = true;
+    for (const x of fonti) {
+      const tipo = String(x?.tipo ?? "").trim();
+      const dove = String(x?.dove ?? "").trim();
+      if (!Object.hasOwn(TIPI_DI_FONTE, tipo) || !dove) {
+        leggibile = false;
+        no("fonte-illeggibile", id, `la fonte del KPI «${id}» non si legge (${JSON.stringify(x)}): vuole { tipo, dove }, con tipo fra ${Object.keys(TIPI_DI_FONTE).join(", ")}`);
+        continue;
+      }
+      if (tipo === "derivato") {
+        const fuori = dove.split(",").map((s) => s.trim()).filter((s) => s && !ids.has(s));
+        if (fuori.length || !dove.split(",").some((s) => s.trim())) {
+          leggibile = false;
+          no("fonte-illeggibile", id, `il KPI «${id}» si dice calcolato da KPI che il registro non ha: ${fuori.join(", ") || "(nessuno)"}`);
+        }
+        continue;
+      }
+      const misura = CHIAVE_MISURABILE[tipo];
+      if (misura && lette && (k.esposizioni || []).includes("cruscotto") && !lette.has(misura(dove))) {
+        no("fonte-mai-letta", id, `il KPI «${id}» dichiara come fonte ${tipo} «${dove}», ma la vetrina del cruscotto non l'ha mai letta: la dichiarazione non corrisponde al codice`);
+      }
+    }
+    if (leggibile && eredi.has(id)) {
+      no("tetto-da-abbassare", id, `il KPI «${id}» ha adesso la sua fonte: toglilo da KPI_SENZA_FONTE_EREDITATI in cervello/glossario-kpi-check.mjs, così il debito scende e non può risalire`);
+    }
+  }
+  for (const id of eredi) {
+    if (!ids.has(id)) no("tetto-da-abbassare", id, `il KPI «${id}» non è più nel registro: toglilo da KPI_SENZA_FONTE_EREDITATI, o un KPI nuovo con quel nome nascerebbe senza fonte senza che nessuno lo veda`);
+  }
+  return { problemi, debito, tetto: eredi.size };
+}
+
 /** Il calendario editoriale letto dal disco, giudicato con la regola qui sopra. Un calendario che non si legge è cieco. */
 function misuraRitorno(fileCalendario, adessoMs) {
   let dati;
@@ -450,6 +571,9 @@ function stampa(r, file) {
   console.log(testa);
   const uscite = r.conti.pubblicazioni == null ? "" : ` · ${r.conti.pubblicazioni} contenuti usciti dal calendario`;
   console.log(`   registro ${file.registro} · glossario ${file.glossario} · ${r.conti.kpi} KPI · ${r.conti.vetrine_misurate} vetrine su ${r.conti.vetrine} · ${r.conti.campi_esposti} campi consegnati · ${r.conti.termini_glossario} righe nel glossario${uscite}`);
+  if (r.conti.tetto_senza_fonte != null) {
+    console.log(`   fonte del dato (AR-193): ${r.conti.kpi_senza_fonte} KPI su ${r.conti.kpi} senza fonte — debito ereditato, tetto ${r.conti.tetto_senza_fonte}: scende e non risale, e un KPI nuovo nasce con la fonte`);
+  }
   for (const p of r.problemi) console.log(`   🔴 [${p.tipo}] ${p.messaggio}`);
   // Lo stesso perché in più punti si dice una volta. Da cieco, col Pannello che non si monta, erano 43
   // righe e 40 dicevano la stessa cosa: nel log del giro le ultime coprivano il verdetto.
@@ -462,6 +586,10 @@ function stampa(r, file) {
   if (r.esito === 1 && r.problemi.some((p) => p.tipo !== "senza-ritorno")) {
     console.log("   Cosa fare: ogni numero che esce va nel registro (cervello/kpi-registro.json) con la sua riga nel glossario;");
     console.log("   la riga nuova del glossario la conferma Nicola. Un campo che non è un numero va fra i non_kpi, col perché.");
+  }
+  if (r.problemi.some((p) => ["senza-fonte", "fonte-illeggibile", "fonte-mai-letta", "tetto-da-abbassare"].includes(p.tipo))) {
+    console.log("   Cosa fare per la fonte del dato: nel registro ogni KPI vuole `fonte: { tipo, dove }` (i tipi sono in TIPI_DI_FONTE);");
+    console.log("   quando un KPI del debito riceve la fonte, il suo id esce da KPI_SENZA_FONTE_EREDITATI nello stesso lavoro.");
   }
   if (r.problemi.some((p) => p.tipo === "senza-ritorno")) {
     console.log("   Cosa fare per i contenuti usciti: la voce del calendario vuole il suo `riferimento` e le letture del risultato in `risultati` (AR-193).");
@@ -502,6 +630,14 @@ async function main() {
 
   const { esposti, puntatori } = await misura({ registro, src });
   const r = verificaGlossarioKpi({ registro, termini: terminiDelGlossario(testoGlossario), esposti, puntatori, vetrineNote: Object.keys(ESECUTORI) });
+
+  // AR-193 (a): ogni KPI dice da dove arriva il suo dato, e le fonti misurabili si confrontano con
+  // quello che la vetrina del cruscotto ha letto davvero.
+  const fonti = fontiDeiKpi({ registro, fontiLette: esposti.cruscotto?.ok ? [...FONTI_LETTE] : null });
+  for (const p of fonti.problemi) r.problemi.push(p);
+  r.conti.kpi_senza_fonte = fonti.debito.length;
+  r.conti.tetto_senza_fonte = fonti.tetto;
+  r.fonti = { debito: fonti.debito, tetto: fonti.tetto };
 
   // AR-193: un contenuto uscito senza ritorno è un KPI che nessuno alimenta.
   const ritorno = misuraRitorno(fileCalendario, Date.now());

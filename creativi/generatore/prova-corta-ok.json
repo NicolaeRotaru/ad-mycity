@@ -1,10 +1,10 @@
 {
  "versione": 1,
- "quando": "2026-12-07 00:35",
- "lancio": "202612070007-349",
- "lavoro": "tropico-spot-corta",
- "cartella": "/home/user/ad-mycity/creativi/generatore/lavori/tropico-spot-corta",
- "impronta": "165312b287187fe9",
+ "quando": "2026-12-11 15:55",
+ "lancio": "202612111535-504",
+ "lavoro": "prima-corta",
+ "cartella": "/home/user/ad-mycity/creativi/generatore/lavori/prima-corta",
+ "impronta": "e54668d9e140e225",
  "configurazione": {
   "immagine": "pytorch/pytorch:2.7.1-cuda12.8-cudnn9-runtime",
   "porta": 8080,
@@ -26,7 +26,7 @@
    720,
    1280
   ],
-  "fotogrammi_max": 57,
+  "fotogrammi_max": 69,
   "ingrandimento": {
    "programma": "seedvr2",
    "modello": "seedvr2_ema_3b_fp8_e4m3fn.safetensors",
@@ -73,9 +73,7 @@
    "CreateVideo{fps=32}",
    "EmptySD3LatentImage{batch_size=1,height=1280,width=720}",
    "KSamplerAdvanced{add_noise=\"disable\",cfg=1,end_at_step=10000,return_with_leftover_noise=\"disable\",sampler_name=\"euler\",scheduler=\"simple\",start_at_step=2,steps=4}",
-   "KSamplerAdvanced{add_noise=\"disable\",cfg=4,end_at_step=10000,return_with_leftover_noise=\"disable\",sampler_name=\"euler\",scheduler=\"simple\",start_at_step=10,steps=20}",
    "KSamplerAdvanced{add_noise=\"enable\",cfg=1,end_at_step=2,return_with_leftover_noise=\"enable\",sampler_name=\"euler\",scheduler=\"simple\",start_at_step=0,steps=4}",
-   "KSamplerAdvanced{add_noise=\"enable\",cfg=4,end_at_step=10,return_with_leftover_noise=\"enable\",sampler_name=\"euler\",scheduler=\"simple\",start_at_step=0,steps=20}",
    "KSampler{cfg=1,denoise=1,sampler_name=\"euler\",scheduler=\"simple\",steps=8}",
    "LoadImage{}",
    "LoraLoaderModelOnly{lora_name=\"Qwen-Image-Lightning-8steps-V1.0.safetensors\",strength_model=1}",
@@ -83,7 +81,6 @@
    "LoraLoaderModelOnly{lora_name=\"wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors\",strength_model=1}",
    "ModelSamplingAuraFlow{shift=3.1}",
    "ModelSamplingSD3{shift=5}",
-   "ModelSamplingSD3{shift=8}",
    "RIFE VFI{batch_size=1,ckpt_name=\"rife49.pth\",clear_cache_after_n_frames=10,dtype=\"float32\",ensemble=false,fast_mode=true,multiplier=2,scale_factor=1,torch_compile=false}",
    "SaveImage{}",
    "SaveVideo{codec=\"auto\",format=\"auto\"}",
@@ -97,10 +94,10 @@
   ]
  },
  "scheda": {
-  "gpu": "RTX PRO 5000",
-  "gpu_ram_mb": 48935,
-  "macchina": 155386,
-  "istanza": 64474281
+  "gpu": "RTX 6000Ada",
+  "gpu_ram_mb": 49140,
+  "macchina": 157018,
+  "istanza": 65293109
  },
  "esito": {
   "uscita": 0,

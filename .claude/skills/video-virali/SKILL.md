@@ -9,6 +9,7 @@ description: >-
   una storia video o una clip AI: «fai un reel», «video virale», «i video non vanno bene», «sembrano robotici», «poco
   umani», «il muro che si sposta», «effetti sonori», «come i video virali», «guarda i video virali», «clip su vast.ai»,
   «migliora i video», «reel di [negozio]», «montaggio», «voce del reel». Vale per MyCity, per SDG e per i clienti.
+  Rimanda a `regia-ai` per il filmato pensato come un film (spot, corto, «che mi spiazzi»).
   Rimanda a `contenuti-premium` per la settimana intera (calendario, storie, pacchetto) e a `contenuti-cliente` per
   i colori del cliente. NON pubblica e NON spende senza la firma di Nicola.
 ---

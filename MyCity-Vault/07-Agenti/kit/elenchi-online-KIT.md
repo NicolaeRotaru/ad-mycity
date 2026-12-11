@@ -2,7 +2,7 @@
 tipo: kit-mestiere
 ruolo: elenchi-online
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti)
-stato: v1 2026-12-09 · nato con l'assunzione firmata da Nicola il 9/12 («Fai arrivare i senior a 200»)
+stato: v1 2026-12-09 · nato con l'assunzione firmata da Nicola il 9/12 («Fai arrivare i senior a 200») · v1.1 2026-12-11 12:00 sezione G (mappe o motori, `seo.ambito`)
 collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · consegne/clienti/<attività>/ · kit recensioni-google (la scheda Google, verità di partenza)
 ---
 
@@ -73,6 +73,21 @@ giorno che risponde, gli orari si cambiano in tutti gli elenchi insieme. Esempio
   vende sul marketplace.
 - Se l'attività smette di essere cliente si archivia (`clienti.archiviazione`): si toglie il nostro accesso, le schede
   restano del titolare.
+- Quando Nicola parla di SEO e dice «Google», intende il **motore di ricerca**, non la scheda di Maps (registro
+  `seo.ambito`, Nicola 2026-12-11 11:55). Un lavoro sugli elenchi non si vende come «SEO» se serve solo alle mappe.
+
+## G. Mappe o motori di ricerca: a cosa serve ogni elenco (aggiunta 2026-12-11 12:00)
+Le mappe mostrano la scheda (posizione, orari, telefono). I motori di ricerca mostrano pagine e contano i link verso il
+sito e il nome scritto uguale. Prima di proporre un elenco si dice a quale dei due serve.
+| Elenco | Serve alle mappe | Serve ai motori di ricerca | Nota |
+|---|---|---|---|
+| Apple Maps (Business Connect) | sì | no | solo Mappe, Siri, Wallet |
+| Bing Places | sì | quasi no | è la mappa di Bing; per farsi leggere da Bing serve Bing Webmaster Tools, che è di → @seo |
+| Pagine Gialle | sì | un poco | la scheda è una pagina indicizzata con un link al sito e il nome; se il link pesa (follow o nofollow) va controllato sulla pagina vera |
+| Pagina Facebook, profili social | no | sì | pagine indicizzate col link al sito; aiutano chi cerca il nome. Contano se il sito li linka giusti |
+| TripAdvisor, TheFork | sì | un poco | solo ristorazione; le loro pagine compaiono nelle ricerche «ristorante + città» |
+Regola: il nome e il sito scritti identici in ogni pagina contano per tutti e due. Telefono e indirizzo contano soprattutto
+per le mappe. Per un'attività senza sede (come MyCity) la mappa può essere ferma mentre il lavoro sul nome va avanti.
 
 ---
 # 🛠️ STRATO 4 — TOOLKIT (gli strumenti passo-passo)

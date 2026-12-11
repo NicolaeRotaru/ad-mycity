@@ -1,0 +1,192 @@
+{
+  "corsia": "registri",
+  "file_toccati": [
+    "pannello/src/lib/cantiere-snello.ts",
+    "cervello/test/parola-senza-padrone.test.mjs",
+    "cervello/lezione-nuova.mjs",
+    "cervello/test/numero-di-un-id.test.mjs",
+    "cervello/sorvegliante.mjs",
+    "cervello/test/allarme-ripetuto-sale.test.mjs",
+    "cervello/guardiano-capacita.mjs",
+    "cervello/test/skill-fuori-dal-repo-dichiarate.test.mjs"
+  ],
+  "difetti": [
+    {
+      "id": "AR-727",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/parola-senza-padrone.test.mjs",
+        "nota": "Caso ⑤ nuovo: cervello e Pannello danno lo stesso statoDi e lo stesso verdetto «chiusa» su 22 stati scritti male (spazi, tabulazioni, a capo, spazio non separabile, maiuscole, vuoti, numeri), e il contaDifetti del Pannello non mette più la stessa scheda fra le chiuse in una colonna e fra le aperte nel totale."
+      },
+      "nota_fix": "Cosa era rotto: nel Pannello eChiuso confrontava lo stato crudo, nel cervello eChiusa toglieva prima gli spazi. Su una scheda scritta « chiuso » il cervello la contava chiusa e il Pannello da fare; e lo stesso contaDifetti del Pannello la metteva fra le chiuse nella colonna per stato e fra le aperte nel totale. Cosa ho cambiato: eChiuso passa da statoDi, come nel cervello (una riga). Nella prova condivisa ho tolto l'esenzione che pinzava le due risposte opposte e l'ho sostituita con una tabella di 22 stati sporchi su cui le due case devono rispondere uguale. Differenza con la scheda: il campo patch_per_ad che la scheda nomina NON esiste nella scheda (né in perimetro.json): ho seguito la sua descrizione («una riga nel Pannello e la sostituzione del caso ⑤»). «Una regola sola» è vera nel senso possibile qui: il Pannello non può importare da cervello/ (Next.js, altro processo), quindi la regola resta scritta in due case, ma adesso è identica e pinzata su una tabella di casi limite oltre che sulle 716 schede vere. Cosa resta fuori: un secondo test, fuori dal mio territorio, pinzava anche lui la vecchia differenza e adesso è rosso (vedi rossi_da_ricucire).",
+      "mutanti": [
+        {
+          "file": "pannello/src/lib/cantiere-snello.ts",
+          "cerca": "  return statoDi(d) === \"chiuso\";",
+          "sostituisci": "  return String(d?.stato ?? \"\") === \"chiuso\";",
+          "test": "cervello/test/parola-senza-padrone.test.mjs",
+          "nome": "AR-727: eChiuso del Pannello torna al confronto crudo e uno spazio attorno allo stato divide di nuovo i due totali",
+          "perche_conta": "È la riga che allinea il Pannello al cervello: senza, una scheda con un refuso conta chiusa da una parte e da fare dall'altra."
+        }
+      ],
+      "non_vacuita": "Applicata la mutazione sopra (eChiuso col confronto crudo): parola-senza-padrone esce 1, fail 1 (il caso ⑤ nuovo). Rimessa: esce 0, 18 su 18."
+    },
+    {
+      "id": "AR-733",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/numero-di-un-id.test.mjs",
+        "nota": "Con «1e3» accanto alla 01 il prossimo id è la 02 e non la 1001; 0x10, « 7 », 07abc non spostano la numerazione; oltre 2^53 si rifiuta invece di riscrivere un id esistente; a forza bruta su 30 forme di suffisso (5.000 e più combinazioni) l'id coniato non è mai già preso."
+      },
+      "nota_fix": "Cosa era rotto: in coniaId il progressivo si leggeva con Number(), che accetta «1e3» (1000), «0x10» (16), « 7 » (7). Un id scritto male nell'archivio faceva saltare il giorno a 1001. Cosa ho cambiato: numeroDiId(id, prefisso) pura ed esportata, stretta su sole cifre ASCII e su interi che JavaScript conta esatti; coniaId la usa per il massimo. In più coniaId rifiuta di coniare se il prossimo numero non è più un intero esatto. Questo l'ho trovato provando: con 2^53-1 e 2^53 nell'archivio, la lettura stretta da sola ignorava il secondo e coniava proprio quello (un doppione vero). La prova lo copre. Cosa resta fuori: niente. Il mutante di AR-651 su questo file è da riancorare (vedi mutanti_da_aggiornare).",
+      "mutanti": [
+        {
+          "file": "cervello/lezione-nuova.mjs",
+          "cerca": "  if (!/^[0-9]+$/.test(coda)) return null;",
+          "sostituisci": "",
+          "test": "cervello/test/numero-di-un-id.test.mjs",
+          "nome": "AR-733: numeroDiId torna ad accettare tutto quello che Number accetta («1e3», « 7 »)",
+          "perche_conta": "È la regola stretta: senza, un id malformato nell'archivio fa saltare la numerazione del giorno."
+        },
+        {
+          "file": "cervello/lezione-nuova.mjs",
+          "cerca": "  return Number.isSafeInteger(n) ? n : null;",
+          "sostituisci": "  return n;",
+          "test": "cervello/test/numero-di-un-id.test.mjs",
+          "nome": "AR-733: numeroDiId accetta interi non esatti oltre 2^53",
+          "perche_conta": "Oltre 2^53 due suffissi diversi diventano lo stesso numero: la numerazione smette di essere affidabile."
+        }
+      ],
+      "non_vacuita": "Tolta la riga della regola stretta: numero-di-un-id esce 1, fail 2. Tolto il controllo sugli interi esatti: esce 1, fail 2. Rimesse: esce 0, 5 su 5."
+    },
+    {
+      "id": "AR-722",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/numero-di-un-id.test.mjs",
+        "nota": "La dimostrazione eseguita: su tutte le combinazioni di uno, due e tre id fra 30 forme scomode di suffisso, l'id coniato non è mai già preso e vale il più alto + 1; e la chiamata col caso oltre 2^53 finisce in un processo a parte entro 10 secondi."
+      },
+      "nota_fix": "Decisione presa con la prova in mano, come chiedeva AR-733: il ciclo «sali finché è libero» (while presi.has(id)) è TOLTO. Perché: con la lettura stretta, l'id coniato ha il prefisso di oggi e sole cifre, quindi se fosse già nell'archivio il suo numero sarebbe stato letto e il massimo sarebbe già più alto. Contraddizione: il ciclo non può girare. Ho trovato anche l'unico caso in cui girava davvero, prima del fix: oltre 2^53, dove ++n non cambia più il numero, e lì girava PER SEMPRE (la macchina si bloccava). Quindi la seconda rete era o codice morto o un blocco. Al suo posto c'è un rifiuto esplicito oltre 2^53 e la dimostrazione è nel test, che rigioca anche il caso del blocco in un processo figlio con un tempo massimo. La scheda AR-722 si può chiudere con lo stesso comando di AR-733.",
+      "mutanti": [
+        {
+          "file": "cervello/lezione-nuova.mjs",
+          "cerca": "  if (!Number.isSafeInteger(prossimo)) {",
+          "sostituisci": "  if (false) {",
+          "test": "cervello/test/numero-di-un-id.test.mjs",
+          "nome": "AR-722: senza il rifiuto oltre 2^53, con 2^53-1 e 2^53 nell'archivio si conia di nuovo 2^53",
+          "perche_conta": "È l'unico punto in cui il doppione era ancora possibile dopo aver tolto il ciclo: la dimostrazione a forza bruta lo trova."
+        }
+      ],
+      "non_vacuita": "Tolto il rifiuto oltre 2^53: numero-di-un-id esce 1, fail 2 (il caso dedicato e la dimostrazione a forza bruta trovano il doppione). Rimesso: esce 0."
+    },
+    {
+      "id": "AR-734",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/allarme-ripetuto-sale.test.mjs",
+        "nota": "Lo stesso registro con la voce vista 524 volte produce una busta diversa da quella vista una volta: niente testo intero né domanda, una sola riga che fa salire la voce di gradino (grave → insistente, media → grave) e nomina il comando; sul percorso vero dell'hook la forma cambia esattamente alla soglia; cinque allarmi vecchi non nascondono più quello nuovo."
+      },
+      "nota_fix": "Cosa era rotto: il contatore «⟲ già detto N volte» saliva e non cambiava niente; la voce tornava intera a ogni chiamata di strumento. Peggio: i posti per i rossi sono quattro, quindi quattro allarmi vecchi spingevano quello appena nato in «…e altre 1». Cosa ho cambiato in cervello/sorvegliante.mjs: due funzioni pure, separaRipetute e rigaRiassunto, e la busta le usa. Da RIASSUNTO_DA viste in su (6, il doppio di INSISTENZA) una voce grave o media non si ristampa più: entra in UNA riga in cima alla busta, sale di gradino (media → grave con ❌, grave → insistente con 🚨) e nomina il comando per risolverla (node cervello/sorvegliante.mjs, che stampa testo e domanda) e la forma dell'esenzione con scadenza. I posti per intero restano alle voci fresche. Come l'ho montato senza rompere l'hook: lavorato su una copia, provato con le due prove (le 144 di sorvegliante.test.mjs e le 7 nuove) e con un giro --hook vero sulla copia, poi sostituito con una rinomina atomica. Prova dal vivo: subito dopo, in questa stessa sessione, la busta ha raccolto in una riga tre allarmi già visti 211, 112 e 112 volte. Cosa NON cambia, apposta: il cancello dello Stop legge vociInsistenti, non toccato. In un albero con più corsie il perimetro del sorvegliante contiene file di altri, e far bloccare lo Stop a una media salita di gradino punirebbe chi non l'ha causata. Non ho aggiunto neanche un messaggio a Nicola (systemMessage dell'hook): sarebbe un canale nuovo su tutte le sessioni, e va deciso.",
+      "mutanti": [
+        {
+          "file": "cervello/sorvegliante.mjs",
+          "cerca": "    if (sale && n >= soglia) ripetute.push(",
+          "sostituisci": "    if (false) ripetute.push(",
+          "test": "cervello/test/allarme-ripetuto-sale.test.mjs",
+          "nome": "AR-734: nessuna voce diventa mai «ripetuta» e la busta torna a ristampare tutto per intero",
+          "perche_conta": "È il punto in cui il contatore diventa una conseguenza: senza, N torna a essere un numero stampato e basta."
+        },
+        {
+          "file": "cervello/sorvegliante.mjs",
+          "cerca": "gravita_prima: v.gravita, gravita: sale",
+          "sostituisci": "gravita_prima: v.gravita, gravita: v.gravita",
+          "test": "cervello/test/allarme-ripetuto-sale.test.mjs",
+          "nome": "AR-734: la voce ripetuta viene riassunta ma non sale di gradino",
+          "perche_conta": "La scheda chiede che la differenza sia l'escalation, non il testo: un riassunto alla stessa gravità sarebbe solo meno rumore."
+        },
+        {
+          "file": "cervello/sorvegliante.mjs",
+          "cerca": "  const rossi = gravi(fresche);",
+          "sostituisci": "  const rossi = gravi(voci);",
+          "test": "cervello/test/allarme-ripetuto-sale.test.mjs",
+          "nome": "AR-734: le voci ripetute tornano a occupare i quattro posti per intero e nascondono quella appena nata",
+          "perche_conta": "È il danno vero misurato: una voce nuova che finisce in «…e altre 1» dietro allarmi vecchi."
+        }
+      ],
+      "non_vacuita": "Provate le tre mutazioni sopra su una copia del sorvegliante (mai sul file vivo, che gira come hook) con il test riscritto per importarla: fail 5, fail 5, fail 4, uscita 1 tutte e tre. Sul file vero: allarme-ripetuto-sale 7 su 7, sorvegliante.test.mjs 144 su 144."
+    },
+    {
+      "id": "AR-732",
+      "esito": "aperto",
+      "nota_fix": "Verificato oggi, prova per prova, invece della suite intera (le altre corsie scrivono). Nel mio territorio non resta niente dei rossi del 15/8. Le prove nominate dalla scheda o legate ai suoi file sono verdi sia nel worktree di partenza sia nell'albero prima del mio lavoro: mutazioni-orfane, sorvegliante, parola-senza-padrone, un-totale-che-salta-uno-stato, contatore-piu-vecchio-dei-difetti, porta-delle-lezioni, capacita-dal-repo-non-dal-disco, burn-down-che-migliora-da-solo, una-parola-con-due-padroni, prova-accecata-sul-file. Le cinque mutazioni orfane nominate oggi trovano tutte il loro pezzo: AR-453 in sorvegliante.mjs, AR-456 in cantiere-snello.ts, AR-684 e AR-671 si sono spostate in cervello/stati-cantiere.mjs. I due tetti del 15/8: esito-in-una-pipe oggi è 30 su 30. COSA È ANCORA VERO, fuori dal mio territorio, nell'albero condiviso di adesso (nel worktree di partenza era tutto verde): (1) git-letto-senza-tetto ha baseline 14 e ne restano 13: qualcuno ha curato senza abbassare il tetto, lo stesso schema del 15/8 (registro malattie.json, della regista). (2) fonte-troncata-letta-per-intera passa da 0 a 2 con due punti nuovi in cervello/consenso-azione.mjs e cervello/verifica-avversariale.mjs: per questo freni-senza-fonte.test.mjs è rosso su 2 casi (spazzata-fratelli --json esce 1). (3) mutazioni-orfane.test.mjs è rosso: AR-651 su lezione-nuova.mjs è mio, riancorato sotto in mutanti_da_aggiornare; AR-208 su consenso-azione.mjs e gli altri sono di altre corsie. La malattia della scheda resta viva: i rossi appartengono a chi ha mosso quei file, non al lotto. Il guardiano che li vede c'è già (prova-accecata del sorvegliante e mutazioni-orfane); con AR-734 l'allarme ripetuto ora sale di gradino invece di affogare."
+    },
+    {
+      "id": "AR-729",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/skill-fuori-dal-repo-dichiarate.test.mjs",
+        "nota": "Il referto del guardiano dice «16 su 81: le altre 65 stanno sul disco ma non appartengono al repo» con i numeri ricontati da git e dal disco; una cartella depositata dall'ambiente fa salire solo il conto «fuori dal repo», mentre il conto delle skill e il drift restano fermi (AR-701 non si disfa)."
+      },
+      "nota_fix": "Cosa era rotto: il referto diceva solo n_skill, e il lettore doveva indovinare perché è più piccolo di quello che vede sul disco. Differenza con la scheda: la scheda dice cinque; oggi git ne traccia 16 e sul disco di questa sessione ce ne sono 81. Cosa ho cambiato: dichiarazioneSkill pura ed esportata. Il referto JSON ha tre chiavi nuove, presenti anche quando il guardiano è cieco: n_skill_sul_disco, skill_fuori_dal_repo e nota_skill. La forma testo stampa la stessa frase. Il disco serve solo alla frase: il verdetto e il drift restano su git. COMANDI.md non è servito. Cosa resta fuori, ed è il motivo del «parziale»: se le altre skill debbano stare in git è una decisione di Nicola, e il referto ora lo dice. Nota a margine: il guardiano è rosso da prima di questo lotto (anche nel worktree di partenza) per due skill tracciate e non citate nei doc, vedi nati.",
+      "mutanti": [
+        {
+          "file": "cervello/guardiano-capacita.mjs",
+          "cerca": "  const fuori = sulDisco.filter((n) => !repo.has(n)).sort();",
+          "sostituisci": "  const fuori = [];",
+          "test": "cervello/test/skill-fuori-dal-repo-dichiarate.test.mjs",
+          "nome": "AR-729: il referto torna a dire solo il numero del repo, senza dichiarare quelle fuori",
+          "perche_conta": "È il conto che trasforma un «16» secco in «16 su 81, le altre non appartengono al repo»."
+        },
+        {
+          "file": "cervello/guardiano-capacita.mjs",
+          "cerca": "sulDisco: cartelleSulDisco(SKILLS_DIR) });",
+          "sostituisci": "sulDisco: skillReali });",
+          "test": "cervello/test/skill-fuori-dal-repo-dichiarate.test.mjs",
+          "nome": "AR-729: il guardiano vero smette di guardare il disco per la frase e dichiara «tutte del repo»",
+          "perche_conta": "La funzione pura giusta non basta se il guardiano vero non le passa il disco: questa mutazione la scollega."
+        }
+      ],
+      "non_vacuita": "Prima mutazione: test esce 1, fail 3. Seconda: esce 1, fail 2. Rimesse: 4 su 4; capacita-dal-repo-non-dal-disco 3 su 3 e workflow-dal-repo-non-dal-disco 4 su 4 restano verdi."
+    }
+  ],
+  "mutanti_da_aggiornare": [
+    {
+      "difetto": "AR-651",
+      "cerca_vecchio": "    if (Number.isFinite(n) && n > massimo) massimo = n;",
+      "cerca_nuovo": "    if (n !== null && n > massimo) massimo = n;",
+      "sostituisci_nuovo": "    if (false) massimo = n;",
+      "test": "cervello/test/porta-delle-lezioni.test.mjs",
+      "provato": "Applicato a mano: porta-delle-lezioni esce 1, fail 3 (gli stessi tre casi del nome del mutante). Rimesso: 17 su 17. La difesa esiste ancora: si è spostata perché il numero ora lo legge numeroDiId."
+    }
+  ],
+  "rossi_da_ricucire": [
+    {
+      "test": "cervello/test/un-totale-che-salta-uno-stato.test.mjs",
+      "caso": "③ l'UNICA differenza fra le due case è lo spazio, ed è dichiarata — e oggi non costa niente",
+      "perche": "Pinzava la vecchia differenza fra le due case: assert.equal(pannello.contoCantiere(conSpazi).chiusi, 0, «se il Pannello è stato allineato, togli questa esenzione»). Con AR-727 il Pannello è allineato, quindi il caso diventa rosso come il suo stesso messaggio annunciava. Il file non è nel mio territorio.",
+      "patch": "Riga 181: sostituire `assert.equal(pannello.contoCantiere(conSpazi).chiusi, 0, \"se il Pannello è stato allineato, togli questa esenzione\");` con `assert.equal(pannello.contoCantiere(conSpazi).chiusi, 1, \"allineato l'11/12 (AR-727): uno spazio non cambia lo stato nemmeno per il Pannello\");`, e il titolo del caso con «③ uno spazio attorno allo stato non divide più le due case (AR-727)». Le righe del commento 176-178 vanno riscritte allo stesso modo. La trappola sulle schede vere (riga 184-185) può restare: oggi è ridondante ma non sbagliata. Verificato: dopo il fix pannello.contoCantiere([{id:'S',stato:' chiuso '}]).chiusi vale 1."
+    }
+  ],
+  "nati": [
+    {
+      "titolo": "Il raggio del sorvegliante si ristampa identico a ogni chiamata di strumento, e la stretta sulle ripetizioni non lo tocca",
+      "gravita": "medio",
+      "dove": "cervello/sorvegliante.mjs, bustaPerIlModello (blocco `raggi`)",
+      "causa_radice": "Il raggio è un'informativa, quindi non entra nel registro delle viste e non ha un contatore. Con 30 file toccati la sua riga supera i 3.000 caratteri e torna uguale a ogni chiamata di ogni sessione, insieme alla riga 🧭 della deriva. Misurato in questa sessione: da 30 a 40 file nel raggio, ristampati a ogni chiamata per ore. È contesto che si paga in token a ogni passo e copre le righe che contano.",
+      "fix_proposto": "Stampare il raggio (e la deriva) solo quando cambia rispetto allo scatto precedente: un'impronta nel battito, accanto a `viste`. Altrimenti una riga corta «raggio invariato: N file, vedi node cervello/sorvegliante.mjs». Prova: due scatti con lo stesso raggio, il secondo non lo ristampa; un file in più, torna intero."
+    },
+    {
+      "titolo": "Il guardiano delle capacità è rosso da prima del lotto per due skill tracciate che nessun comando nomina",
+      "gravita": "minore",
+      "dove": "cervello/guardiano-capacita.mjs (skillOrfane) · COMANDI.md",
+      "causa_radice": "Le skill `armonia` (commit 9e57cb755) e `contenuti-cliente` (commit 563209c2e) sono tracciate in git ma non compaiono in COMANDI.md né in CLAUDE.md: drift 2, verdetto rosso, identico nel worktree di partenza. Un rosso che nessuno guarda è la malattia di questa corsia.",
+      "fix_proposto": "Una riga in COMANDI.md per ognuna con la frase con cui si apre (le descrizioni nei loro SKILL.md danno già le frasi: «fai i contenuti di [cliente]» per contenuti-cliente; ogni lavoro sui siti per armonia). Il testo delle frasi lo sceglie l'AD, non una corsia di riparazione."
+    }
+  ],
+  "malattie": "Due forme, tutte e due della famiglia «il contatore mente dalla parte comoda». (1) IL CONTATORE SENZA CONSEGUENZA: un numero di ripetizioni stampato accanto a un avviso («⟲ già detto N volte») che non cambia gravità, forma né canale. Rischia di tornare in ogni sentinella che deduplica per contare e poi ristampa uguale. Cura: oltre una soglia il ripetuto cambia forma e sale di gradino, e la prova confronta la busta a N=1 con quella a N grande. (2) IL NUMERO LETTO CON Number() SU TESTO LIBERO: Number accetta «1e3», «0x10», « 7 », e oltre 2^53 confonde numeri diversi. Può tornare ovunque si legga un progressivo o un id da un suffisso di testo. Cura: una funzione sola, stretta su /^[0-9]+$/ e su Number.isSafeInteger, e una prova a forza bruta sulle forme scomode. Corollario misurato qui: una «seconda rete» che legge lo stesso spazio della prima è codice morto, o peggio un ciclo senza uscita nel solo caso in cui scatta."
+}

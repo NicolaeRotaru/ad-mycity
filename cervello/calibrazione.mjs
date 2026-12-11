@@ -189,7 +189,12 @@ function aggiornaNota(data) {
   }
 }
 
-const STATI_VALIDI = new Set(["aperta", "scaduta", "azzeccata", "mancata"]);
+// AR-181 — «da-classificare»: una previsione chiusa FUORI misura da una porta che non sa dire perché
+// (il ponte da-loop, la chiusura automatica dei traguardi del piano). Non è una mancata: è una mancata
+// a cui manca la causa, e `valida` (gate del giro) la ferma finché qualcuno non la classifica con
+// `calibrazione.mjs classifica`. Così nessuna porta scrive una «mancata» senza perché.
+export const DA_CLASSIFICARE = "da-classificare";
+const STATI_VALIDI = new Set(["aperta", "scaduta", "azzeccata", "mancata", DA_CLASSIFICARE]);
 
 // AR-040: il registro attivo accetta SOLO voci strutturate (id + stato valido). Le voci prosa vanno in registro_legacy.
 function assertRegistroStrutturato(data) {
@@ -515,6 +520,14 @@ function cmdEsito(data) {
   e.chiuso_il = nowPiacenza();
   const notaEsito = arg("nota");
   if (notaEsito) e.nota = e.nota ? `${e.nota} · esito: ${notaEsito}` : notaEsito;
+  // AR-181 (c) — la porta e il guardiano usano la STESSA lista dei campi obbligatori: prima di
+  // scrivere, la voce appena chiusa passa dal controllo che `valida` farà al giro. Se un giorno qui si
+  // aggiunge un obbligo, lo si aggiunge in CAMPI_OBBLIGATORI e vale per tutte le porte insieme.
+  const rotte = problemiVoce(e);
+  if (rotte.length) {
+    console.error(`❌ la voce ${id} non passerebbe il guardiano: ${rotte.join(", ")} — non la scrivo.`);
+    process.exit(2);
+  }
   ricalcolaReparti(data);
   write(data);
   const rep = data.per_reparto.find((r) => r.reparto === e.reparto);
@@ -525,9 +538,185 @@ function cmdEsito(data) {
   console.log("   → Lezione: registra in apprendimento.json cosa ha funzionato/no (fonte: calibrazione).");
 }
 
+
+// ─────────────────────────────────────────────────────────────────────────────
+// AR-161 — I TRAGUARDI DEL PIANO DI CRESCITA DIVENTANO PREVISIONI CHE SI CHIUDONO DA SOLE.
+//
+// Il piano a 12 mesi (consegne/strategia/PIANO-CRESCITA-12-MESI.md, scritto l'11/7/2026) prometteva
+// 80 ordini a luglio e 3.500 a dicembre. A luglio ne sono arrivati 0, e nessuno ha mai confrontato
+// piano e realtà: la macchina misurava con severità le previsioni su sé stessa e mai quelle sul
+// business, che sono le uniche che pagano le bollette. Qui i dodici traguardi mensili entrano nel
+// registro come previsioni datate, con la stessa struttura delle altre:
+//   · `piano` le registra (una volta, per id: rilanciarlo non le duplica) e stampa piano contro reale;
+//   · `scadute`, che il giro lancia a ogni passata, prova a chiuderle DA SOLE a fine mese leggendo la
+//     casa unica dei fatti (registro-fatti.json). Un mancato traguardo nasce «da-classificare»: la
+//     causa (modello, dato, mondo) la deve dire qualcuno, e `valida` ferma il giro finché non la dice.
+//   · se il fatto non basta a misurare il mese (vecchio, o un totale da sempre maggiore di zero),
+//     la voce NON si chiude con un numero inventato: diventa «scaduta» e pesa nel debito di misura.
+
+const PIANO_PATH = join(AD_ROOT, "consegne/strategia/PIANO-CRESCITA-12-MESI.md");
+const PIANO_SCRITTO_IL = "2026-07-11"; // la riga «Data: 2026-07-11» in testa al piano
+const MESI_IT = { Gen: "01", Feb: "02", Mar: "03", Apr: "04", Mag: "05", Giu: "06", Lug: "07", Ago: "08", Set: "09", Ott: "10", Nov: "11", Dic: "12" };
+
+/**
+ * I traguardi mensili dalla tabella «DASHBOARD DEL PIANO» (| Lug 2026 | 1 | 80 | 2.500€ | …).
+ * @param {string} md
+ * @returns {{mese: string, negozi: number, ordini: number}[]}
+ */
+export function traguardiDalPiano(md) {
+  const out = [];
+  for (const riga of String(md || "").split("\n")) {
+    const m = riga.match(/^\|\s*(Gen|Feb|Mar|Apr|Mag|Giu|Lug|Ago|Set|Ott|Nov|Dic)\s+(\d{4})\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|/);
+    if (!m) continue;
+    out.push({ mese: `${m[2]}-${MESI_IT[m[1]]}`, negozi: Number(m[3].replace(/\./g, "")), ordini: Number(m[4].replace(/\./g, "")) });
+  }
+  return out;
+}
+
+/** L'ultimo giorno del mese «AAAA-MM», come data «AAAA-MM-GG». */
+export function ultimoGiornoDelMese(mese) {
+  const [y, m] = String(mese).split("-").map(Number);
+  return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+}
+
+/**
+ * La voce del registro per un traguardo del piano. `creato` è il momento in cui entra nel registro
+ * (dopo la data-ponte: gli obblighi valgono tutti); `previsto_il` dice quando il piano l'ha promessa.
+ */
+export function voceDalTraguardo(t, creato) {
+  return {
+    id: `CAL-PIANO-${t.mese.replace("-", "")}-ordini`,
+    reparto: "@ad",
+    azione: `Piano di crescita 12 mesi: ${t.ordini} ordini consegnati nel mese ${t.mese} (con ${t.negozi} negozi)`,
+    metrica: "ordini_consegnati_nel_mese",
+    atteso: t.ordini,
+    baseline: null,
+    reale: null,
+    entro: ultimoGiornoDelMese(t.mese),
+    tolleranza: TOLLERANZA_DEFAULT,
+    stato: "aperta",
+    scarto_pct: null,
+    nota: "AR-161: traguardo del piano di crescita, registrato come previsione. Si chiude da solo a fine mese (calibrazione.mjs scadute) se registro-fatti dice quanti ordini ci sono stati.",
+    creato,
+    chiuso_il: "",
+    previsto_il: PIANO_SCRITTO_IL,
+    fonte_previsione: "consegne/strategia/PIANO-CRESCITA-12-MESI.md",
+    misura_automatica: { mese: t.mese, fatto_mese: `ordini.mese.${t.mese}`, fatto_cumulato: "northstar.consegnati" },
+  };
+}
+
+/**
+ * Aggiunge al registro i traguardi che mancano (per id). Pura sul registro passato.
+ * @returns {any[]} le voci aggiunte
+ */
+export function aggiungiTraguardi(registro, traguardi, creato) {
+  const ci = new Set((registro || []).map((e) => e.id));
+  const nuove = traguardi.map((t) => voceDalTraguardo(t, creato)).filter((v) => !ci.has(v.id));
+  registro.push(...nuove);
+  return nuove;
+}
+
+const dataDelFatto = (f) => String(f?.aggiornato || f?.data || "").slice(0, 10);
+
+/**
+ * Il numero reale del mese, letto dai fatti — oppure il motivo per cui non si può.
+ * Non stima mai: un fatto che non copre la fine del mese non dice niente di quel mese.
+ * @param {any} voce
+ * @param {any[]} fatti le voci di registro-fatti.json
+ * @returns {{reale: number, fonte: string} | {reale: null, motivo: string}}
+ */
+export function misuraAutomatica(voce, fatti = []) {
+  const m = voce?.misura_automatica;
+  if (!m) return { reale: null, motivo: "nessuna misura automatica dichiarata" };
+  const fine = String(voce.entro || "").slice(0, 10);
+  const trova = (id) => (fatti || []).find((f) => f?.id === id);
+  const delMese = trova(m.fatto_mese);
+  if (delMese && Number.isFinite(Number(String(delMese.valore).trim())) && dataDelFatto(delMese) > fine) {
+    return { reale: Number(String(delMese.valore).trim()), fonte: `registro-fatti ${m.fatto_mese} (aggiornato ${delMese.aggiornato || delMese.data})` };
+  }
+  const tot = trova(m.fatto_cumulato);
+  if (!tot) return { reale: null, motivo: `manca il fatto ${m.fatto_cumulato} in registro-fatti` };
+  const n = Number(String(tot.valore ?? "").trim());
+  if (!Number.isFinite(n)) return { reale: null, motivo: `il fatto ${m.fatto_cumulato} non è un numero («${tot.valore}»)` };
+  if (!(dataDelFatto(tot) > fine)) {
+    return { reale: null, motivo: `il fatto ${m.fatto_cumulato} è del ${dataDelFatto(tot) || "?"}: non copre la fine del mese (${fine}), quindi non dice quanti ordini ci sono stati` };
+  }
+  if (n === 0) {
+    return { reale: 0, fonte: `registro-fatti ${m.fatto_cumulato} = 0 al ${dataDelFatto(tot)}: nessun ordine consegnato da sempre, quindi nemmeno nel mese` };
+  }
+  return { reale: null, motivo: `il totale da sempre è ${n}: per dire quanti nel mese ${m.mese} serve il fatto ${m.fatto_mese}` };
+}
+
+/**
+ * Chiude da sola una voce a misura automatica, se il mese è finito e il fatto basta.
+ * Un traguardo mancato nasce «da-classificare»: la causa non la decide una formula.
+ * @returns {any|null} la voce chiusa, o null se resta com'è
+ */
+export function chiudiDaSola(voce, fatti, adesso) {
+  if (!voce?.misura_automatica || (voce.stato !== "aperta" && voce.stato !== "scaduta")) return null;
+  const oggi = String(adesso || "").slice(0, 10);
+  if (!voce.entro || !(voce.entro < oggi)) return null;
+  const mis = misuraAutomatica(voce, fatti);
+  if (mis.reale == null) return null;
+  const { azzeccata, scarto_pct } = valuta(voce.atteso, mis.reale, voce.tolleranza || TOLLERANZA_DEFAULT);
+  return {
+    ...voce,
+    reale: mis.reale,
+    scarto_pct,
+    stato: azzeccata ? "azzeccata" : DA_CLASSIFICARE,
+    fonte: mis.fonte,
+    // Leggere la propria memoria non è misurare la realtà (AR-279): la voce resta fuori dal punteggio.
+    sensore_stato: "sconosciuto",
+    chiuso_il: adesso,
+    chiusa_da: "misura automatica dai fatti (AR-161)",
+  };
+}
+
+function leggiFatti() {
+  const reg = readJsonSafe(join(AD_ROOT, "MyCity-Vault/90-Memoria-AI/registro-fatti.json"), {});
+  return Array.isArray(reg?.fatti) ? reg.fatti : [];
+}
+
+function cmdPiano(data) {
+  let md = "";
+  try {
+    md = readFileSync(PIANO_PATH, "utf8");
+  } catch (e) {
+    console.error(`⚪ CIECO — il piano non si legge (${e?.code || e?.message}): non registro traguardi al buio.`);
+    process.exit(2);
+  }
+  const traguardi = traguardiDalPiano(md);
+  if (traguardi.length !== 12) {
+    console.error(`⚪ CIECO — nella tabella del piano ho letto ${traguardi.length} mesi invece di 12: non registro un piano a metà.`);
+    process.exit(2);
+  }
+  const nuove = aggiungiTraguardi(data.registro, traguardi, nowPiacenza());
+  if (nuove.length) {
+    ricalcolaReparti(data);
+    write(data);
+  }
+  const fatti = leggiFatti();
+  console.log(`📈 PIANO contro REALE — ${traguardi.length} traguardi del piano di crescita (${nuove.length} registrati adesso)\n`);
+  for (const t of traguardi) {
+    const v = data.registro.find((e) => e.id === `CAL-PIANO-${t.mese.replace("-", "")}-ordini`);
+    const reale = v?.reale != null ? String(v.reale) : "—";
+    const perche = v?.reale == null && v?.entro < nowPiacenza().slice(0, 10) ? `  (${misuraAutomatica(v, fatti).motivo})` : "";
+    console.log(`   ${t.mese}: piano ${t.ordini} ordini · reale ${reale} · ${v?.stato || "?"}${perche}`);
+  }
+}
+
 function cmdScadute(data) {
   const oggi = nowPiacenza().slice(0, 10);
   let n = 0;
+  // AR-161: prima di dichiarare «scaduta» una voce a misura automatica, prova a misurarla dai fatti.
+  const fatti = leggiFatti();
+  let chiuse = 0;
+  data.registro = data.registro.map((e) => {
+    const c = chiudiDaSola(e, fatti, nowPiacenza());
+    if (c) chiuse += 1;
+    return c || e;
+  });
+  if (chiuse) console.log(`📏 ${chiuse} traguardi del piano chiusi da soli dai fatti (i mancati restano «${DA_CLASSIFICARE}»: serve la causa).`);
   for (const e of data.registro) {
     if (e.stato === "aperta" && e.entro && e.entro < oggi) {
       e.stato = "scaduta";
@@ -697,6 +886,11 @@ function cmdDaLoop(data) {
   // Chi vuole una previsione vera la apre PRIMA del lavoro:
   //   node cervello/chiusura-loop.mjs prevedi <reparto> "<azione>" <metrica> <atteso> <baseline> <entro>
   data.osservazioni = Array.isArray(data.osservazioni) ? data.osservazioni : [];
+  // AR-181 (b) — il ponte non chiude più direttamente come «mancata»: senza una causa dichiarata
+  // (--causa=modello|dato|mondo) l'esito fuori linea nasce «da-classificare», e `valida` ferma il giro
+  // finché qualcuno non dice perché. Prima nascevano mancate senza perché: 30 su 34 venivano da qui.
+  const causaLoop = arg("causa");
+  const causaValida = CAUSE_AMMESSE.includes(String(causaLoop || ""));
   data.osservazioni.push({
     id,
     reparto,
@@ -706,7 +900,8 @@ function cmdDaLoop(data) {
     reale,
     entro: quando.slice(0, 10),
     tolleranza: TOLLERANZA_DEFAULT,
-    stato: azzeccata ? "azzeccata" : "mancata",
+    stato: azzeccata ? "azzeccata" : causaValida ? "mancata" : DA_CLASSIFICARE,
+    ...(!azzeccata && causaValida ? { causa: causaLoop, ...(arg("causa-nota") ? { causa_nota: arg("causa-nota") } : {}) } : {}),
     scarto_pct,
     fonte,
     sensore_stato: sensoreStatoPerFonte(fonte),
@@ -718,6 +913,10 @@ function cmdDaLoop(data) {
   ricalcolaReparti(data);
   write(data);
   console.log(`🔗 da-loop [${id}] ${reparto}: atteso ${atteso} → reale ${reale} (${azzeccata ? "in linea" : "fuori"}) — registrata come OSSERVAZIONE, non fa punteggio.`);
+  if (!azzeccata && !causaValida) {
+    console.log(`   ⚠️  fuori linea senza causa: nasce «${DA_CLASSIFICARE}». Classificala in questo giro, o \`valida\` si ferma:`);
+    console.log(`   node cervello/calibrazione.mjs classifica --id=${id} --causa=modello|dato|mondo --causa-nota="1 riga sul perché"`);
+  }
   console.log("   Per una previsione che conta, aprila PRIMA del lavoro:");
   console.log(`   node cervello/chiusura-loop.mjs prevedi ${reparto} "${azione}" <metrica> <atteso> <baseline> <entro>`);
 }
@@ -871,39 +1070,83 @@ function cmdRipara(data) {
 // prende la prima voce che sporca — invece di nascere rosso su 34 e venire spento entro la settimana.
 const INVARIANTE_DAL = "2026-07-28";
 
-function cmdValida(data) {
-  const problemi = [];
-  const esenti = [];
-  for (const e of data.registro) {
-    if (!e.id || !STATI_VALIDI.has(e.stato)) {
-      problemi.push(`voce legacy attiva (${e.reparto || "?"}): esegui archivia-legacy`);
-      continue;
-    }
-    if (e.stato === "azzeccata" || e.stato === "mancata") {
-      if (!e.fonte) problemi.push(`${e.id}: chiusa senza fonte`);
-      if (!e.sensore_stato) problemi.push(`${e.id}: chiusa senza sensore_stato`);
-      // AR-061: azzeccata con sensore cieco = over-confidence (come il "confermato" prosa al buio).
-      if (e.stato === "azzeccata" && e.sensore_stato === "cieco") {
-        problemi.push(`${e.id}: azzeccata con sensore-fonte cieco — ricalibra o usa fonte umana`);
+/**
+ * AR-181 (c) — I CAMPI OBBLIGATORI, IN UNA LISTA SOLA.
+ *
+ * Prima l'obbligo della causa viveva solo nella porta (`cmdEsito`) e il guardiano (`valida`) non la
+ * chiedeva: bastava una seconda porta — il ponte da-loop, una passata di recupero, una mano sul JSON —
+ * e il vincolo evaporava. Adesso la lista è qui, la legge il guardiano e la legge la porta prima di
+ * scrivere: un campo che il comando pretende e il guardiano non controlla non può più esistere.
+ */
+export const CAMPI_OBBLIGATORI = {
+  // ogni voce chiusa (azzeccata o mancata): da dove viene il numero, e com'era il sensore
+  chiusa: ["fonte", "sensore_stato"],
+  // ogni mancata (dopo la data-ponte): perché — una delle tre cause ammesse
+  mancata: ["causa"],
+};
+
+/**
+ * I problemi di UNA voce del registro, contro la lista dei campi obbligatori e l'invariante datato.
+ * @param {any} e la voce
+ * @param {string|null} [dal] la data-ponte: le voci create prima sono esenti dagli obblighi datati
+ * @returns {string[]}
+ */
+export function problemiVoce(e, dal = INVARIANTE_DAL) {
+  const rotte = [];
+  if (!e?.id || !STATI_VALIDI.has(e.stato)) return [`voce legacy attiva (${e?.reparto || "?"}): esegui archivia-legacy`];
+  if (e.stato === "azzeccata" || e.stato === "mancata") {
+    for (const c of CAMPI_OBBLIGATORI.chiusa) if (!e[c]) rotte.push(`chiusa senza ${c}`);
+    // AR-061: azzeccata con sensore cieco = over-confidence (come il "confermato" prosa al buio).
+    if (e.stato === "azzeccata" && e.sensore_stato === "cieco") rotte.push("azzeccata con sensore-fonte cieco — ricalibra o usa fonte umana");
+  }
+  const esente = dal && String(e.creato || "").slice(0, 10) && String(e.creato || "").slice(0, 10) < String(dal).slice(0, 10);
+  if (!esente) {
+    if (e.stato === "mancata") {
+      for (const c of CAMPI_OBBLIGATORI.mancata) {
+        if (c === "causa" ? !CAUSE_AMMESSE.includes(String(e.causa || "")) : !e[c]) rotte.push(`mancata senza ${c} (${CAUSE_AMMESSE.join("|")})`);
       }
     }
-    // AR-169/AR-170 — l'obbligo passa dalla PORTA all'INVARIANTE.
-    //
-    // `cmdEsito` questi cancelli li ha già: pretende la fonte, il sensore, e da PZ-011 la causa su
-    // ogni mancata. Eppure nel registro non c'è UNA SOLA causa, su 42 voci. Il motivo è che
-    // `cmdEsito` non è l'unica porta: il ponte `da-loop` scrive diretto (30 delle 34 mancate senza
-    // causa vengono da lì) e il 26/7 una passata di recupero ne ha chiuse cinque in blocco. Finché
-    // il controllo vive nella porta, basta una porta nuova per aggirarlo — e una porta nuova si
-    // aggiunge sempre. Stessa forma di AR-272: il cancello al confine, non dentro ogni esecutore.
-    const rotte = invarianteRotta(e, INVARIANTE_DAL);
-    if (rotte.length) problemi.push(`${e.id}: ${rotte.join(", ")}`);
-    else if (invarianteRotta(e).length) esenti.push(e.id);
+    if (e.stato === DA_CLASSIFICARE) rotte.push(`da classificare: serve la causa (node cervello/calibrazione.mjs classifica --id=${e.id} --causa=${CAUSE_AMMESSE.join("|")})`);
+    // AR-170: una fonte umana senza riferimento (l'invariante condiviso, che ha anche la causa: non la ripeto).
+    for (const r of invarianteRotta(e)) if (r !== "mancata-senza-causa") rotte.push(r);
   }
+  return rotte;
+}
+
+/**
+ * Il verdetto del guardiano su tutto il registro, puro: niente disco, niente uscita.
+ * Le osservazioni del ponte non fanno punteggio, ma una «da-classificare» lì ferma il giro lo stesso:
+ * è il pezzo (b) del fix, e senza questo controllo resterebbe una promessa.
+ * @param {{registro?: any[], osservazioni?: any[]}} data
+ * @param {string|null} [dal]
+ * @returns {{problemi: string[], esenti: string[]}}
+ */
+export function problemiRegistro(data, dal = INVARIANTE_DAL) {
+  const problemi = [];
+  const esenti = [];
+  for (const e of data?.registro || []) {
+    const rotte = problemiVoce(e, dal);
+    if (rotte.length) problemi.push(`${e?.id || "?"}: ${rotte.join(", ")}`);
+    else if (problemiVoce(e, null).length) esenti.push(e.id);
+  }
+  for (const o of data?.osservazioni || []) {
+    if (o?.stato !== DA_CLASSIFICARE) continue;
+    const creato = String(o.creato || "").slice(0, 10);
+    if (dal && creato && creato < String(dal).slice(0, 10)) continue;
+    problemi.push(`${o.id}: osservazione da classificare (node cervello/calibrazione.mjs classifica --id=${o.id} --causa=${CAUSE_AMMESSE.join("|")})`);
+  }
+  return { problemi, esenti };
+}
+
+function cmdValida(data) {
+  // AR-169/AR-170/AR-181 — l'obbligo passa dalla PORTA all'INVARIANTE: chiunque abbia scritto la
+  // voce (cmdEsito, il ponte, la chiusura del piano, una mano sul JSON), la regola è la stessa.
+  const { problemi, esenti } = problemiRegistro(data, INVARIANTE_DAL);
   if (problemi.length) {
     console.error(`❌ valida calibrazione: ${problemi.join(" · ")}`);
     process.exit(1);
   }
-  console.log("✅ valida: registro conforme (fonte+sensore_stato su chiuse, nessuna voce legacy attiva).");
+  console.log("✅ valida: registro conforme (fonte+sensore_stato su chiuse, causa sulle mancate, nessuna voce da classificare).");
   // Le esenzioni si DICHIARANO. Un verde che tace su 34 voci esentate è lo stesso silenzio che ha
   // permesso a questo difetto di vivere un mese.
   if (esenti.length) {
@@ -912,6 +1155,36 @@ function cmdValida(data) {
         "      lo storico non si riscrive, ma non conta nemmeno come conforme. Le nuove sono legate."
     );
   }
+}
+
+/**
+ * AR-181 — la porta per dare la causa a una voce «da-classificare» (o a una mancata senza perché).
+ * Funziona sul registro e sulle osservazioni del ponte.
+ */
+function cmdClassifica(data) {
+  const id = arg("id");
+  const causa = arg("causa");
+  if (!id || !CAUSE_AMMESSE.includes(String(causa || ""))) {
+    console.error(`❌ Servono --id e --causa=${CAUSE_AMMESSE.join("|")} (+ --causa-nota="1 riga sul perché").`);
+    process.exit(2);
+  }
+  const e = (data.registro || []).find((x) => x.id === id) || (data.osservazioni || []).find((x) => x.id === id);
+  if (!e) {
+    console.error(`❌ Voce non trovata: ${id}`);
+    process.exit(2);
+  }
+  if (e.stato !== DA_CLASSIFICARE && !(e.stato === "mancata" && !CAUSE_AMMESSE.includes(String(e.causa || "")))) {
+    console.error(`❌ ${id} è «${e.stato}»: si classificano solo le voci da classificare o le mancate senza causa.`);
+    process.exit(2);
+  }
+  e.stato = "mancata";
+  e.causa = causa;
+  const nota = arg("causa-nota");
+  if (nota) e.causa_nota = nota;
+  e.classificata_il = nowPiacenza();
+  ricalcolaReparti(data);
+  write(data);
+  console.log(`🏷️  ${id} classificata: mancata per causa «${causa}».`);
 }
 
 async function main() {
@@ -939,6 +1212,12 @@ async function main() {
     case "valida":
       cmdValida(data);
       break;
+    case "classifica":
+      cmdClassifica(data);
+      break;
+    case "piano":
+      cmdPiano(data);
+      break;
     case "ripara":
       cmdRipara(data);
       break;
@@ -953,7 +1232,7 @@ async function main() {
       cmdReport(data);
       break;
     default:
-      console.error(`Comando sconosciuto: ${cmd}. Usa: prevedi | esito | scadute | debito | promozioni | archivia-legacy | autoprevedi | valida | ripara | da-loop | report`);
+      console.error(`Comando sconosciuto: ${cmd}. Usa: prevedi | esito | scadute | debito | promozioni | archivia-legacy | autoprevedi | valida | classifica | ripara | da-loop | piano | report`);
       process.exit(2);
   }
   const chiuse = data.registro.filter((e) => e.stato === "azzeccata" || e.stato === "mancata").length;

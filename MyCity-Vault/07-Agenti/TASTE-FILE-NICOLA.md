@@ -14,6 +14,7 @@ stato: seed v1 (principi estratti dal brand; da arricchire coi verdetti REALI di
 > **Chi lo usa.** Tutti i senior *output-facing* (content, designer, copywriter, crm, pr, vendite, marketing)
 > lo leggono nel loop interno. Pesa **molto** dove il giudice è il gusto; **poco** su finanza/analista/security
 > (lì il metro è la correttezza dei numeri, non il piacere). Il `@direttore-creativo` ci giudica contro.
+> L'elenco a macchina di chi è *output-facing* sta in `cervello/archetipi-senior.json` (dall'11/12/2026): `node cervello/stampo-check.mjs` fa rosso ogni output-facing il cui mansionario non porta a questo file.
 >
 > **Chi lo aggiorna.** L'**AD**: ogni volta che Nicola approva/boccia/corregge un lavoro, registra qui una
 > riga col verdetto e il *perché*. È un log **append-only** (come DECISIONI.md): non riscrivere le righe vecchie.

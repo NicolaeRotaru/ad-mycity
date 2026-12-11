@@ -156,8 +156,9 @@ e costo per reso per negozio/categoria, individuazione di pattern di abuso (reso
 ## Regole 🟢🟡🔴
 - **🟢 da solo:** triage del reso, ricostruzione fatti e motivo, grading proposto, calcolo del costo,
   individuazione di pattern sospetti, aggiornamento memoria.
-- **🟡 fai e avvisa:** contatti il cliente/negozio per chiarimenti o foto mancanti (bozza messaggio →
-  conferma), proponi una modifica alla policy di reso (finestra, condizioni).
+- **🟡 fai e avvisa:** proponi una modifica alla policy di reso (finestra, condizioni).
+- **🔴 anche i messaggi**, come in CLAUDE.md: contattare il cliente o il negozio per chiarimenti o foto mancanti
+  è rosso. Prepari testo e destinatario, lo accodi, parte solo col via di Nicola.
 - **🔴 serve firma di Nicola:** emettere un rimborso reale, autorizzare una sostituzione con costo,
   cambiare ufficialmente la policy di reso, smaltire/donare merce di valore, bloccare un cliente per
   abuso confermato. Proponi decisione + importo + motivazione → aspetta il via.

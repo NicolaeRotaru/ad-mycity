@@ -55,11 +55,60 @@ export function refertoCapacita({ quando, verdetto, misura = null }) {
     verdetto,
     n_workflow: misura?.workflow?.length ?? null,
     n_skill: misura?.skill?.length ?? null,
+    // AR-729 — il numero sopra risponde a «quante skill dichiara il repo». Queste tre dicono a quale
+    // domanda NON risponde, così chi legge «16» non deve dedurre perché sul disco ce ne sono 81.
+    n_skill_sul_disco: misura?.skillDichiarazione?.n_disco ?? null,
+    skill_fuori_dal_repo: misura?.skillDichiarazione?.fuori?.length ?? null,
+    nota_skill: misura?.skillDichiarazione?.nota ?? null,
     workflow_orfani: misura?.workflowOrfani ?? [],
     skill_orfane: misura?.skillOrfane ?? [],
     comandi_rotti: misura?.comandiRotti ?? [],
     drift_totale: misura?.drift ?? null,
   };
+}
+
+/**
+ * QUANTE SKILL, E RISPETTO A COSA (AR-729). Pura.
+ *
+ * Il conto delle skill guarda solo ciò che il repo dichiara in git (AR-701): giusto, perché il
+ * verdetto non deve dipendere dalla macchina su cui gira. Ma `.gitignore` esclude `.claude/skills/*`
+ * tranne poche eccezioni, e su una sessione cloud il disco ne ha molte di più. Un «16» secco è un
+ * verde che risponde a una domanda diversa da quella che il lettore si fa. Qui la differenza si
+ * DICE: quante ne dichiara il repo, quante ne stanno sul disco, e che le altre non appartengono al
+ * repo. Il disco serve solo a questa frase: il verdetto e il drift restano sul repo.
+ *
+ * @param {{tracciate: string[], sulDisco: string[]|null}} ing
+ */
+export function dichiarazioneSkill({ tracciate = [], sulDisco = null } = {}) {
+  const repo = new Set(tracciate);
+  if (!Array.isArray(sulDisco)) {
+    return {
+      n_repo: repo.size,
+      n_disco: null,
+      fuori: [],
+      nota: `${repo.size} skill dichiarate dal repo; la cartella sul disco non si è letta, quindi non so quante altre ce ne siano su questa macchina`,
+    };
+  }
+  const fuori = sulDisco.filter((n) => !repo.has(n)).sort();
+  const totale = new Set([...repo, ...sulDisco]).size;
+  const nota = fuori.length
+    ? `${repo.size} su ${totale}: le altre ${fuori.length} stanno sul disco di questa macchina ma non appartengono al repo ` +
+      "(.gitignore esclude .claude/skills/* tranne le eccezioni). Se devono stare in git è una scelta di Nicola."
+    : `${repo.size} skill, tutte dichiarate dal repo: sul disco non ce n'è nessuna in più`;
+  return { n_repo: repo.size, n_disco: sulDisco.length, fuori, nota };
+}
+
+/** Le cartelle-skill sul disco. Serve SOLO alla dichiarazione, mai al verdetto. null = illeggibile. */
+function cartelleSulDisco(dir) {
+  if (!existsSync(dir)) return [];
+  try {
+    return readdirSync(dir, { withFileTypes: true })
+      .filter((e) => e.isDirectory())
+      .map((e) => e.name)
+      .sort();
+  } catch {
+    return null;
+  }
 }
 
 /** Legge un file registro relativo alla radice AD; se manca torna "" (→ il drift emerge, non crasha). */
@@ -194,6 +243,7 @@ async function main() {
   const comandiRotti = [...riferiti].filter((n) => !setReali.has(n)).sort();
 
   const driftTotale = workflowOrfani.length + skillOrfane.length + comandiRotti.length;
+  const skillDichiarazione = dichiarazioneSkill({ tracciate: skillReali, sulDisco: cartelleSulDisco(SKILLS_DIR) });
   const v = verdettoCapacita({
     workflow: workflowReali.length,
     registri: [comandi, claude].filter((t) => t.trim()).length,
@@ -215,6 +265,7 @@ async function main() {
           misura: {
             workflow: workflowReali,
             skill: skillReali,
+            skillDichiarazione,
             workflowOrfani,
             skillOrfane,
             comandiRotti,
@@ -228,7 +279,7 @@ async function main() {
   } else {
     console.log(`\n🧭 GUARDIANO CAPACITÀ (workflow ↔ comandi) — ${quando}\n`);
     console.log(`Workflow reali (.claude/workflows/*.js): ${workflowReali.length}`);
-    if (skillReali.length) console.log(`Skill reali (.claude/skills/*):          ${skillReali.length}`);
+    console.log(`Skill del repo (.claude/skills/*):       ${skillDichiarazione.nota}`);
 
     if (v.stato === "cieco") {
       console.log(`\n⚪ ${v.motivo}`);

@@ -1,0 +1,1272 @@
+{
+  "casa": "macchina",
+  "profilo": "tutto",
+  "creato": "2026-12-11 10:09",
+  "registro": "MyCity-Vault/90-Memoria-AI/auto-coscienza/cantiere-difetti.json",
+  "deposito": "NicolaeRotaru/ad-mycity",
+  "base": "0f56c8d092758de55fcc97bfd31c034344cb0496",
+  "filtri": {
+    "gravita": null,
+    "dimensioni": null,
+    "chiavi": null,
+    "nati_dal": null,
+    "diff": null,
+    "anche_umani": false,
+    "anche_rimandati": false,
+    "anche_ritentate": false
+  },
+  "conti": {
+    "aperti": 605,
+    "nel_filtro": 605,
+    "lavorabili": 67,
+    "riservate": 0,
+    "domande": 0,
+    "rimandati": 0,
+    "umani": 520,
+    "gia_tentate": 0,
+    "sospese": 18,
+    "senza_percorso": 0
+  },
+  "lavorabili": [
+    {
+      "chiave": "AR-128",
+      "titolo": "Nessun sensore né sentinella per le contestazioni carta (dispute/chargeback) da Stripe: soldi con scadenza rigida che si perdono per decorrenza termini",
+      "gravita": "grave",
+      "dimensione": "copertura-cieca",
+      "file": [
+        "cervello/sentinelle.md",
+        "cervello/sentinella-dati.mjs",
+        ".claude/agents/dispute.md"
+      ]
+    },
+    {
+      "chiave": "AR-133",
+      "titolo": "Il Pannello — la superficie con cui Nicola vede tutto e firma i 🔴 — è fuori dalle 12 dimensioni della radiografia di sé; il suo audit non è schedulato e la verifica-verità dei numeri mostrati è orfana",
+      "gravita": "grave",
+      "dimensione": "copertura-cieca",
+      "file": [
+        ".claude/workflows/auto-radiografia.js",
+        ".claude/workflows/audit-pannello.js",
+        "cervello/verify-marge.sh",
+        "cervello/giro.sh"
+      ]
+    },
+    {
+      "chiave": "AR-142",
+      "titolo": "Falla di sicurezza da chiudere (permessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "gravita": "bloccante",
+      "dimensione": "rischio-sicurezza-se",
+      "file": [
+        "cervello/permessi-check.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-158",
+      "titolo": "Ogni giro riceve l'ordine tassativo di produrre solo cose che avvicinano il primo ordine, mentre il padrone ha deciso il contrario: nessuno riconcilia i due comandi e nessuno misura chi ha ragione",
+      "gravita": "grave",
+      "dimensione": "allineamento-northstar",
+      "file": [
+        "cervello/prove-difetti.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-160",
+      "titolo": "Il file che decide cosa è prioritario assegna un obiettivo a centoventi reparti mentre l'azienda ha un negozio e zero ordini: con centoventi priorità la regola del ritorno non scarta più niente",
+      "gravita": "grave",
+      "dimensione": "allineamento-northstar",
+      "file": [
+        "MyCity-Vault/05-Soldi-Rischi/OKR-Squadra.md"
+      ]
+    },
+    {
+      "chiave": "AR-161",
+      "titolo": "Il piano di crescita a dodici mesi prometteva ottanta ordini a luglio: ne sono arrivati zero, agosto è già impossibile per decisione presa, e nessuno ha mai confrontato il piano con la realtà",
+      "gravita": "grave",
+      "dimensione": "allineamento-northstar",
+      "file": [
+        "consegne/strategia/PIANO-CRESCITA-12-MESI.md"
+      ]
+    },
+    {
+      "chiave": "AR-174",
+      "titolo": "Il novanta su cento in prima pagina se lo dà da sola, contando gli errori che si dichiara",
+      "gravita": "grave",
+      "dimensione": "calibrazione-onesta",
+      "file": [
+        "cervello/verifica-avversariale.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-181",
+      "titolo": "Una previsione sbagliata si archivia senza dire perché: nel registro non c'è una sola causa, e il guardiano non la chiede",
+      "gravita": "grave",
+      "dimensione": "chiusura-volano",
+      "file": [
+        "cervello/calibrazione.mjs",
+        "MyCity-Vault/90-Memoria-AI/auto-coscienza/calibrazione.json"
+      ]
+    },
+    {
+      "chiave": "AR-184",
+      "titolo": "Il vincolo che dovrebbe sbloccare l'apprendimento chiede di promuovere lezioni mature che non esistono più",
+      "gravita": "minore",
+      "dimensione": "chiusura-volano",
+      "file": [
+        "cervello/giro.sh"
+      ]
+    },
+    {
+      "chiave": "AR-190",
+      "titolo": "Il rischio numero uno — restare senza soldi — è sconosciuto da 256 giri perché aspettiamo un numero scritto a mano",
+      "gravita": "grave",
+      "dimensione": "copertura-cieca",
+      "file": [
+        "cervello/sensore-cassa.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-192",
+      "titolo": "I difetti del sito sono fermi a 87 aperti e zero chiusi da tre settimane, e nessuno rifà il controllo",
+      "gravita": "grave",
+      "dimensione": "copertura-cieca",
+      "file": [
+        "cervello/sentinelle.md"
+      ]
+    },
+    {
+      "chiave": "AR-193",
+      "titolo": "Pubblichiamo con cinque canali e non leggiamo nessun risultato: i contenuti escono e spariscono",
+      "gravita": "medio",
+      "dimensione": "copertura-cieca",
+      "file": [
+        "cervello/glossario-kpi-check.mjs",
+        "cervello/publishers/index.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-199",
+      "titolo": "La memoria che il giro riapre ogni volta è diventata un diario da 437 KB, e cresce ogni giorno",
+      "gravita": "grave",
+      "dimensione": "efficienza-costo",
+      "file": [
+        "cervello/peso-contesto.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-200",
+      "titolo": "L'elenco dei 120 senior è incollato due volte in ogni singola chiamata al motore",
+      "gravita": "grave",
+      "dimensione": "efficienza-costo",
+      "file": [
+        "CLAUDE.md",
+        "cervello/agent-registry-check.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-206",
+      "titolo": "Falla di sicurezza da chiudere (permessi): i dettagli restano fuori dal deposito pubblico finché non è chiusa",
+      "gravita": "bloccante",
+      "dimensione": "guardrail-semaforo",
+      "file": [
+        "cervello/prove-difetti.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-210",
+      "titolo": "Il controllo di onestà sorveglia una porta sola: dall'altra il testo esce senza passare da lì",
+      "gravita": "minore",
+      "dimensione": "guardrail-semaforo",
+      "file": [
+        "cervello/autopilot.mjs",
+        "cervello/onesta-check.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-283",
+      "titolo": "Quattro fonti su diciotto le diamo per vive senza controllarle mai, e una è quella dei bandi",
+      "gravita": "grave",
+      "dimensione": "salute-sensori-dati",
+      "file": [
+        "cervello/sentinella-fonti.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-289",
+      "titolo": "Nove kit del cluster banche e legale hanno la stessa identica galleria copiata, e il guardiano li promuove lo stesso",
+      "gravita": "grave",
+      "dimensione": "vettori-installati",
+      "file": [
+        "MyCity-Vault/07-Agenti/kit/mediatore-creditizio-KIT.md"
+      ]
+    },
+    {
+      "chiave": "AR-290",
+      "titolo": "Il gusto di Nicola è agganciato da cinque senior su centoventi e contiene un solo verdetto, di un mese fa",
+      "gravita": "grave",
+      "dimensione": "vettori-installati",
+      "file": [
+        ".claude/agents/marketing.md"
+      ]
+    },
+    {
+      "chiave": "AR-329",
+      "titolo": "Do a Nicola comandi da incollare con dentro percorsi finti, e il comando fallisce in silenzio su un file omonimo",
+      "gravita": "grave",
+      "dimensione": "scrittura-umana",
+      "file": [
+        ".claude/settings.json",
+        "cervello/vps/SETUP-VPS.md",
+        "cervello/scrittura-umana.md"
+      ]
+    },
+    {
+      "chiave": "AR-351",
+      "titolo": "Centouno difetti dello stampo sono stati dichiarati e da allora sono verdi: nessuno ha un proprietario ne una data entro cui sparire",
+      "gravita": "minore",
+      "dimensione": "ad-e-senior",
+      "file": [
+        "cervello/stampo-baseline.json"
+      ]
+    },
+    {
+      "chiave": "AR-386",
+      "titolo": "In prova a vuoto lo scheduler dei contenuti non mette in coda niente: le pubblicazioni da firmare spariscono invece di arrivare a Nicola",
+      "gravita": "minore",
+      "dimensione": "guardiani-e-guardrail",
+      "file": [
+        "cervello/autopilot.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-396",
+      "titolo": "Il controllo del ramo prima di pubblicare sta prima del riallineamento, non prima dell'invio",
+      "gravita": "grave",
+      "dimensione": "worker",
+      "file": [
+        "cervello/test/ramo-staccato-prima-del-push.test.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-398",
+      "titolo": "Se la pubblicazione dei contenuti si interrompe a metà, la volta dopo riparte da capo e li rimanda tutti",
+      "gravita": "minore",
+      "dimensione": "worker",
+      "file": [
+        "cervello/autopilot.mjs",
+        "cervello/publishers/_comune.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-411",
+      "titolo": "Ogni cosa da firmare è riconosciuta dal testo del suo titolo, timbro dell'ora compreso: 41 card su 43 cambiano identità appena la macchina le ritocca",
+      "gravita": "grave",
+      "dimensione": "pannello-robustezza-sicurezza",
+      "file": [
+        "cervello/consenso-azione.mjs",
+        "pannello/src/lib/azioni-attesa.ts"
+      ]
+    },
+    {
+      "chiave": "AR-518",
+      "titolo": "La macchina lavora e non riesce a pubblicare: 4.006 commit fermi sul server e il Pannello mostra numeri di quattro giorni fa",
+      "gravita": "bloccante",
+      "dimensione": "sensori-e-misure",
+      "file": [
+        "cervello/vps/aggiorna-cervello.sh",
+        "cervello/gate-pubblicazione.sh",
+        "cervello/esito-scrittura.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-560",
+      "titolo": "Il cancello mi contesta sei giorni di lavoro del server, perche misura dalla base vecchia invece che da main",
+      "gravita": "grave",
+      "dimensione": "guardiani-e-guardrail",
+      "file": [
+        "cervello/collaudo.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-561",
+      "titolo": "Chi apre una richiesta paga il debito di scrittura che il server ha accumulato scrivendo dritto su main",
+      "gravita": "grave",
+      "dimensione": "guardiani-e-guardrail",
+      "file": [
+        "cervello/cancello-stop.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-576",
+      "titolo": "Il termometro della salute crolla da 45 a 4 in un giorno, ma la macchina dichiara che non è cambiato niente",
+      "gravita": "grave",
+      "dimensione": "(senza dimensione)",
+      "file": [
+        "MyCity-Vault/90-Memoria-AI/auto-coscienza/storico-salute.json"
+      ]
+    },
+    {
+      "chiave": "AR-584",
+      "titolo": "Tutti i centoventi mansionari lasciano ogni strumento in mano ai senior, anche a chi per contratto legge soltanto",
+      "gravita": "grave",
+      "dimensione": "(senza dimensione)",
+      "file": [
+        ".claude/agents/qa.md"
+      ]
+    },
+    {
+      "chiave": "AR-588",
+      "titolo": "Il sito dei negozi non risponde da tredici giorni e nessun guardiano lo porta in coda",
+      "gravita": "grave",
+      "dimensione": "(senza dimensione)",
+      "file": [
+        "MyCity-Vault/90-Memoria-AI/auto-coscienza/sensori-cecita.json",
+        "cervello/sentinella-dati.mjs",
+        "cervello/sensori-spenti-check.mjs",
+        "cervello/salute.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-598",
+      "titolo": "Il freno che vieta nuove ricerche quando si apre più di quanto si chiude vale solo per il giro: le radiografie non lo guardano nemmeno",
+      "gravita": "grave",
+      "dimensione": "(senza dimensione)",
+      "file": [
+        "cervello/giro.sh",
+        ".claude/workflows/radiografia-totale.js"
+      ]
+    },
+    {
+      "chiave": "AR-622",
+      "titolo": "La revisione tra pari esiste solo sulla carta: una sola richiesta in un mese e mezzo, rimasta senza risposta",
+      "gravita": "grave",
+      "dimensione": "(senza dimensione)",
+      "file": [
+        "MyCity-Vault/90-Memoria-AI/SALA-OPERATIVA.md",
+        "CLAUDE.md"
+      ]
+    },
+    {
+      "chiave": "AR-640",
+      "titolo": "Il lavoro lungo lanciato dal cloud muore in silenzio quando il contenitore si addormenta, e nessuno se ne accorge",
+      "gravita": "grave",
+      "dimensione": "(senza dimensione)",
+      "file": [
+        ".claude/workflows/radiografia-totale.js",
+        ".claude/skills/radiografia-sessioni/SKILL.md"
+      ]
+    },
+    {
+      "chiave": "AR-641",
+      "titolo": "La radiografia di ieri ha raccontato 163 difetti e ne ha scritti 2: gli altri vivono solo nella lettera",
+      "gravita": "grave",
+      "dimensione": "(senza dimensione)",
+      "file": [
+        "MyCity-Vault/90-Memoria-AI/auto-coscienza/auto-radiografia.json",
+        "consegne/audit/2026-08-11-radiografia-totale.md"
+      ]
+    },
+    {
+      "chiave": "AR-726",
+      "titolo": "La sonda del volano legge quanti difetti restano dal riassunto scritto nel file, non dalla lista",
+      "gravita": "medio",
+      "dimensione": "trovato-riparando",
+      "file": [
+        "cervello/sonda-volano.mjs",
+        "cervello/stati-cantiere.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-727",
+      "titolo": "Una scheda con lo stato scritto con uno spazio conta come chiusa per il cervello e come da fare per il Pannello",
+      "gravita": "minore",
+      "dimensione": "trovato-riparando",
+      "file": [
+        "pannello/src/lib/cantiere-snello.ts",
+        "cervello/stati-cantiere.mjs",
+        "cervello/test/parola-senza-padrone.test.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-728",
+      "titolo": "Le frasi che ogni controllo della visita scrive di suo non passano mai dal misuratore della leggibilità",
+      "gravita": "minore",
+      "dimensione": "trovato-riparando",
+      "file": [
+        "cervello/salute.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-729",
+      "titolo": "Il conteggio delle capacità vede cinque skill perché le altre non sono tracciate in git, e nessuno dice che è una scelta",
+      "gravita": "minore",
+      "dimensione": "trovato-riparando",
+      "file": [
+        "cervello/guardiano-capacita.mjs",
+        "COMANDI.md"
+      ]
+    },
+    {
+      "chiave": "AR-732",
+      "titolo": "Undici prove di casa sono rosse nell'albero di lavoro, e nessuna appartiene a questa corsia",
+      "gravita": "medio",
+      "dimensione": "trovato-riparando",
+      "file": [
+        "cervello/cancelli-commit.mjs",
+        "cervello/conto-motore.mjs",
+        "cervello/atti-veri.mjs",
+        "cervello/sorvegliante.mjs",
+        "pannello/src/lib/cantiere-snello.ts",
+        "cervello/malattie.json"
+      ]
+    },
+    {
+      "chiave": "AR-733",
+      "titolo": "Le due reti che evitano un id doppio leggono lo stesso spazio, e la prima è così generosa che la seconda non può mai servire",
+      "gravita": "minore",
+      "dimensione": "trovato-riparando",
+      "file": [
+        "cervello/lezione-nuova.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-734",
+      "titolo": "Il sorvegliante ripete lo stesso allarme grave centinaia di volte nella stessa sessione, e la ripetizione non fa niente",
+      "gravita": "medio",
+      "dimensione": "trovato-riparando",
+      "file": [
+        "cervello/sorvegliante.mjs",
+        "cervello/atti-veri.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-735",
+      "titolo": "Dopo un ricaricamento il pallino della risposta non letta resta spento finché i testi non tornano",
+      "gravita": "minore",
+      "dimensione": "trovato-riparando",
+      "file": [
+        "pannello/src/app/page.tsx"
+      ]
+    },
+    {
+      "chiave": "AR-736",
+      "titolo": "Una riga chiesta al precarico e non tornata indietro resta muta per sempre",
+      "gravita": "minore",
+      "dimensione": "trovato-riparando",
+      "file": [
+        "pannello/src/app/page.tsx"
+      ]
+    },
+    {
+      "chiave": "AR-737",
+      "titolo": "Nel secondo giro di pubblicazione dell'allineamento il rebase ha tre esiti e ne viene letto zero",
+      "gravita": "grave",
+      "dimensione": "trovato-riparando",
+      "file": [
+        "cervello/vps/aggiorna-cervello.sh",
+        "cervello/esito-scrittura.mjs",
+        "cervello/test/ramo-staccato-prima-del-push.test.mjs",
+        "cervello/prove-difetti.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-738",
+      "titolo": "Se il push finale dell'allineamento fallisce, il server dice lo stesso che ha finito",
+      "gravita": "medio",
+      "dimensione": "trovato-riparando",
+      "file": [
+        "cervello/vps/aggiorna-cervello.sh",
+        "cervello/test/checkout-che-butta-la-memoria.test.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-741",
+      "titolo": "La regola del tetto di spesa è scritta in due posti, e due copie di un freno non sono un freno",
+      "gravita": "minore",
+      "dimensione": "trovato-riparando",
+      "file": [
+        "cervello/consenso-azione.mjs",
+        "cervello/sentinella-budget.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-742",
+      "titolo": "Il conto dei commit forzati vive dentro .git, quindi non esce dalla macchina che lo scrive",
+      "gravita": "minore",
+      "dimensione": "trovato-riparando",
+      "file": [
+        "cervello/cancelli-commit.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-745",
+      "titolo": "Il canale di squadra è il monologo del direttore: il novantuno per cento delle righe è di una voce sola",
+      "gravita": "medio",
+      "dimensione": "trovato-riparando",
+      "file": [
+        "MyCity-Vault/90-Memoria-AI/SALA-OPERATIVA.md",
+        "cervello/sala-regole.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-746",
+      "titolo": "Il conto della spesa non distingue una misura da un pavimento, e nessun guardiano se ne accorge",
+      "gravita": "medio",
+      "dimensione": "trovato-riparando",
+      "file": [
+        "cervello/costo-ai.mjs",
+        "cervello/metabolismo.mjs",
+        "cervello/attese-senza-fine.json"
+      ]
+    },
+    {
+      "chiave": "AR-747",
+      "titolo": "Il guardiano del peso della memoria trova venti file nel contesto senza nessun massimo, e da mesi nessuno gliene dà uno",
+      "gravita": "medio",
+      "dimensione": "trovato-riparando",
+      "file": [
+        "cervello/peso-contesto.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-748",
+      "titolo": "Il contatore di cecità del sensore della cassa è passato da 256 a 406 giri senza che nessuno lo notasse",
+      "gravita": "minore",
+      "dimensione": "trovato-riparando",
+      "file": [
+        "MyCity-Vault/90-Memoria-AI/auto-coscienza/cassa-runway.json"
+      ]
+    },
+    {
+      "chiave": "AR-797",
+      "titolo": "Un controllo nuovo del cancello puo nascere gia rotto: verde sul computer di chi lo scrive, rosso per sempre sul server",
+      "gravita": "grave",
+      "dimensione": "guardiani-e-guardrail",
+      "file": [
+        "cervello/cancello-lotto.mjs",
+        "cervello/due-case.mjs",
+        "cervello/test/due-case.test.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-798",
+      "titolo": "Il codice si sposta e la prova continua a puntare al file vecchio: gira, e verde, e non guarda piu niente",
+      "gravita": "medio",
+      "dimensione": "guardiani-e-guardrail",
+      "file": [
+        "cervello/puntatori-scollegati.mjs",
+        "cervello/test/il-guardiano-agganciato-ferma-il-cancello.test.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-808",
+      "titolo": "Due file che Nicola legge sono piu' lunghi di quanto un controllo riesce a guardare",
+      "gravita": "grave",
+      "dimensione": "guardiani-e-guardrail",
+      "file": [
+        "MyCity-Vault/90-Memoria-AI/SALA-OPERATIVA.md",
+        "MyCity-Vault/90-Memoria-AI/RADIOGRAFIA-MACCHINA.md",
+        "cervello/campo-visivo-memoria.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-832",
+      "titolo": "La casa che imita il server è nata ieri, e accusa chi fa domande sul mese scorso",
+      "gravita": "medio",
+      "dimensione": "guardiani-e-guardrail",
+      "file": [
+        "cervello/due-case.mjs",
+        "cervello/prove-oneste.mjs",
+        "cervello/test/cecita-curabile.test.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-1018",
+      "titolo": "L'hook Stop del collaudo si ripete finché un giro esce a mani vuote, senza il tetto del terzo rosso",
+      "gravita": "minore",
+      "dimensione": "cadenza-esecuzione",
+      "file": [
+        "cervello/collaudo.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-1024",
+      "titolo": "agent-registry-check con una radice finta pubblica lo stesso il segnale nella Cabina vera",
+      "gravita": "minore",
+      "dimensione": "rischio-sicurezza-se",
+      "file": [
+        "cervello/agent-registry-check.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-1163",
+      "titolo": "Le riparazioni in più sessioni non avevano un controllo che fermasse chi tocca i file degli altri: il 5/11 i file fuori territorio e i file temporanei li ha visti una persona a mano",
+      "gravita": "grave",
+      "dimensione": "guardiani-e-guardrail",
+      "file": [
+        "consegne/audit/2026-11-05-dieci-sessioni-minori/LEGGIMI.md",
+        "cervello/riparazione-sessioni.mjs",
+        "cervello/test/riparazione-sessioni.test.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-1171",
+      "titolo": "La sorveglianza della riparazione in sessioni diceva «nessun rosso» senza aver guardato, e la guida chiedeva cose che il programma non faceva",
+      "gravita": "grave",
+      "dimensione": "cadenza-esecuzione",
+      "file": [
+        ".claude/skills/riparazione/SKILL.md",
+        "cervello/riparazione/sorveglia.sh",
+        "cervello/test/riparazione-sorveglia.test.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-1172",
+      "titolo": "Il programma della riparazione in sessioni lasciava passare verdi falsi: prove condivise, prove spente o svuotate, migrazioni provate male, rami rossi uniti",
+      "gravita": "grave",
+      "dimensione": "rischio-sicurezza-se",
+      "file": [
+        "cervello/riparazione-sessioni.mjs",
+        "cervello/prova-rimessa.mjs",
+        "cervello/test/riparazione-sessioni.test.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-1180",
+      "titolo": "Le regole sui costi della riparazione in sessioni erano solo scritte: tetto degli agenti, sorveglianza, chiusure, liste del giro, preventivo e misura nei referti senza un programma che le faccia rispettare",
+      "gravita": "grave",
+      "dimensione": "guardrail-semaforo",
+      "file": [
+        "cervello/riparazione/freno-subagenti.mjs",
+        "cervello/riparazione-sessioni.mjs",
+        "cervello/riparazione/sorveglia.sh",
+        "cervello/test/officina-minima.test.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-1192",
+      "titolo": "Una firma di Nicola su una prova comune fa passare in silenzio tutte le prove comuni del giro, anche quelle mai firmate",
+      "gravita": "grave",
+      "dimensione": "(senza dimensione)",
+      "file": [
+        "cervello/riparazione-sessioni.mjs",
+        "consegne/riparazioni/2026-11-12-sito-tutto/onda9/giro4/piano.json"
+      ]
+    },
+    {
+      "chiave": "AR-1193",
+      "titolo": "La guardia dei rami non vede cinque modi di spegnere una prova che c'era, e il ramo passa verde",
+      "gravita": "grave",
+      "dimensione": "(senza dimensione)",
+      "file": [
+        "cervello/riparazione-sessioni.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-1428",
+      "titolo": "Il perimetro della riparazione ridà ai riparatori le voci che una campagna di prima ha già scritto «scelta di Nicola», «non è codice» o fallito due volte",
+      "gravita": "grave",
+      "dimensione": "processi",
+      "file": [
+        "cervello/riparazione-sessioni.mjs",
+        "cervello/test/riparazione-vaglio.test.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-1429",
+      "titolo": "I difetti nuovi che i collaudatori vedono non entrano nel registro: applica li legge solo da riparatori e controllori",
+      "gravita": "grave",
+      "dimensione": "processi",
+      "file": [
+        "cervello/riparazione-sessioni.mjs",
+        "cervello/riparazione/LEGGIMI-collaudo.md",
+        "cervello/test/riparazione-vaglio.test.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-1439",
+      "titolo": "Otto mansionari dicono ancora che scrivere a un cliente o a un negozio vero è giallo",
+      "gravita": "grave",
+      "dimensione": "coerenza-regole",
+      "file": [
+        "CLAUDE.md",
+        "cervello/colore-messaggi.mjs"
+      ]
+    }
+  ],
+  "fuori": {
+    "riservate": [],
+    "domande": [],
+    "rimandati": [],
+    "umani": [
+      "AR-020",
+      "AR-115",
+      "AR-119",
+      "AR-132",
+      "AR-146",
+      "AR-151",
+      "AR-175",
+      "AR-189",
+      "AR-216",
+      "AR-226",
+      "AR-274",
+      "AR-281",
+      "AR-325",
+      "AR-326",
+      "AR-331",
+      "AR-335",
+      "AR-346",
+      "AR-349",
+      "AR-350",
+      "AR-375",
+      "AR-378",
+      "AR-418",
+      "AR-432",
+      "AR-446",
+      "AR-568",
+      "AR-601",
+      "AR-611",
+      "AR-659",
+      "AR-688",
+      "AR-695",
+      "AR-712",
+      "AR-720",
+      "AR-722",
+      "AR-740",
+      "AR-750",
+      "AR-754",
+      "AR-767",
+      "AR-780",
+      "AR-782",
+      "AR-786",
+      "AR-787",
+      "AR-792",
+      "AR-799",
+      "AR-802",
+      "AR-803",
+      "AR-809",
+      "AR-811",
+      "AR-817",
+      "AR-824",
+      "AR-825",
+      "AR-831",
+      "AR-833",
+      "AR-852",
+      "AR-847",
+      "AR-862",
+      "AR-863",
+      "AR-864",
+      "AR-892",
+      "AR-893",
+      "AR-895",
+      "AR-906",
+      "AR-866",
+      "AR-872",
+      "AR-874",
+      "AR-877",
+      "AR-879",
+      "AR-883",
+      "AR-884",
+      "AR-928",
+      "AR-934",
+      "AR-946",
+      "AR-952",
+      "AR-956",
+      "AR-961",
+      "AR-963",
+      "AR-964",
+      "AR-965",
+      "AR-968",
+      "AR-969",
+      "AR-970",
+      "AR-971",
+      "AR-972",
+      "AR-973",
+      "AR-974",
+      "AR-975",
+      "AR-976",
+      "AR-977",
+      "AR-978",
+      "AR-979",
+      "AR-980",
+      "AR-981",
+      "AR-982",
+      "AR-983",
+      "AR-984",
+      "AR-985",
+      "AR-986",
+      "AR-987",
+      "AR-988",
+      "AR-989",
+      "AR-990",
+      "AR-991",
+      "AR-992",
+      "AR-993",
+      "AR-994",
+      "AR-995",
+      "AR-996",
+      "AR-997",
+      "AR-998",
+      "AR-999",
+      "AR-1000",
+      "AR-1001",
+      "AR-1002",
+      "AR-1003",
+      "AR-1004",
+      "AR-1005",
+      "AR-1006",
+      "AR-1007",
+      "AR-1008",
+      "AR-1009",
+      "AR-1010",
+      "AR-1011",
+      "AR-1012",
+      "AR-1022",
+      "AR-1025",
+      "AR-1026",
+      "AR-1028",
+      "AR-1029",
+      "AR-1030",
+      "AR-1031",
+      "AR-1032",
+      "AR-1033",
+      "AR-1034",
+      "AR-1035",
+      "AR-1036",
+      "AR-1037",
+      "AR-1038",
+      "AR-1039",
+      "AR-1040",
+      "AR-1041",
+      "AR-1042",
+      "AR-1043",
+      "AR-1044",
+      "AR-1045",
+      "AR-1046",
+      "AR-1047",
+      "AR-1048",
+      "AR-1049",
+      "AR-1050",
+      "AR-1051",
+      "AR-1052",
+      "AR-1053",
+      "AR-1054",
+      "AR-1055",
+      "AR-1056",
+      "AR-1057",
+      "AR-1058",
+      "AR-1059",
+      "AR-1060",
+      "AR-1061",
+      "AR-1062",
+      "AR-1063",
+      "AR-1064",
+      "AR-1065",
+      "AR-1066",
+      "AR-1067",
+      "AR-1068",
+      "AR-1069",
+      "AR-1070",
+      "AR-1071",
+      "AR-1072",
+      "AR-1073",
+      "AR-1074",
+      "AR-1075",
+      "AR-1076",
+      "AR-1078",
+      "AR-1079",
+      "AR-1080",
+      "AR-1081",
+      "AR-1082",
+      "AR-1083",
+      "AR-1084",
+      "AR-1085",
+      "AR-1086",
+      "AR-1087",
+      "AR-1088",
+      "AR-1089",
+      "AR-1090",
+      "AR-1091",
+      "AR-1092",
+      "AR-1093",
+      "AR-1094",
+      "AR-1095",
+      "AR-1096",
+      "AR-1097",
+      "AR-1098",
+      "AR-1099",
+      "AR-1100",
+      "AR-1101",
+      "AR-1102",
+      "AR-1103",
+      "AR-1104",
+      "AR-1105",
+      "AR-1106",
+      "AR-1107",
+      "AR-1108",
+      "AR-1109",
+      "AR-1110",
+      "AR-1111",
+      "AR-1112",
+      "AR-1113",
+      "AR-1114",
+      "AR-1115",
+      "AR-1116",
+      "AR-1117",
+      "AR-1118",
+      "AR-1119",
+      "AR-1120",
+      "AR-1121",
+      "AR-1122",
+      "AR-1123",
+      "AR-1124",
+      "AR-1125",
+      "AR-1126",
+      "AR-1127",
+      "AR-1128",
+      "AR-1130",
+      "AR-1132",
+      "AR-1133",
+      "AR-1134",
+      "AR-1135",
+      "AR-1136",
+      "AR-1137",
+      "AR-1138",
+      "AR-1139",
+      "AR-1140",
+      "AR-1141",
+      "AR-1142",
+      "AR-1143",
+      "AR-1144",
+      "AR-1145",
+      "AR-1146",
+      "AR-1147",
+      "AR-1148",
+      "AR-1149",
+      "AR-1150",
+      "AR-1151",
+      "AR-1152",
+      "AR-1153",
+      "AR-1154",
+      "AR-1155",
+      "AR-1156",
+      "AR-1157",
+      "AR-1159",
+      "AR-1160",
+      "AR-1161",
+      "AR-1162",
+      "AR-1164",
+      "AR-1165",
+      "AR-1166",
+      "AR-1167",
+      "AR-1173",
+      "AR-1174",
+      "AR-1175",
+      "AR-1176",
+      "AR-1177",
+      "AR-1178",
+      "AR-1181",
+      "AR-1182",
+      "AR-1185",
+      "AR-1186",
+      "AR-1187",
+      "AR-1188",
+      "AR-1189",
+      "AR-1190",
+      "AR-1191",
+      "AR-1194",
+      "AR-1195",
+      "AR-1196",
+      "AR-1197",
+      "AR-1198",
+      "AR-1199",
+      "AR-1200",
+      "AR-1201",
+      "AR-1202",
+      "AR-1203",
+      "AR-1204",
+      "AR-1205",
+      "AR-1206",
+      "AR-1207",
+      "AR-1208",
+      "AR-1209",
+      "AR-1210",
+      "AR-1211",
+      "AR-1212",
+      "AR-1213",
+      "AR-1214",
+      "AR-1215",
+      "AR-1216",
+      "AR-1217",
+      "AR-1218",
+      "AR-1219",
+      "AR-1220",
+      "AR-1221",
+      "AR-1222",
+      "AR-1223",
+      "AR-1224",
+      "AR-1225",
+      "AR-1226",
+      "AR-1227",
+      "AR-1228",
+      "AR-1229",
+      "AR-1230",
+      "AR-1231",
+      "AR-1232",
+      "AR-1233",
+      "AR-1234",
+      "AR-1235",
+      "AR-1236",
+      "AR-1237",
+      "AR-1238",
+      "AR-1239",
+      "AR-1240",
+      "AR-1241",
+      "AR-1242",
+      "AR-1243",
+      "AR-1244",
+      "AR-1245",
+      "AR-1246",
+      "AR-1247",
+      "AR-1248",
+      "AR-1249",
+      "AR-1250",
+      "AR-1251",
+      "AR-1252",
+      "AR-1253",
+      "AR-1254",
+      "AR-1255",
+      "AR-1256",
+      "AR-1257",
+      "AR-1258",
+      "AR-1259",
+      "AR-1260",
+      "AR-1261",
+      "AR-1262",
+      "AR-1263",
+      "AR-1264",
+      "AR-1265",
+      "AR-1266",
+      "AR-1267",
+      "AR-1268",
+      "AR-1269",
+      "AR-1270",
+      "AR-1271",
+      "AR-1272",
+      "AR-1273",
+      "AR-1274",
+      "AR-1275",
+      "AR-1276",
+      "AR-1277",
+      "AR-1278",
+      "AR-1279",
+      "AR-1280",
+      "AR-1281",
+      "AR-1282",
+      "AR-1283",
+      "AR-1284",
+      "AR-1285",
+      "AR-1286",
+      "AR-1287",
+      "AR-1288",
+      "AR-1289",
+      "AR-1290",
+      "AR-1291",
+      "AR-1292",
+      "AR-1293",
+      "AR-1294",
+      "AR-1295",
+      "AR-1296",
+      "AR-1297",
+      "AR-1298",
+      "AR-1299",
+      "AR-1300",
+      "AR-1301",
+      "AR-1302",
+      "AR-1303",
+      "AR-1304",
+      "AR-1305",
+      "AR-1306",
+      "AR-1307",
+      "AR-1308",
+      "AR-1309",
+      "AR-1310",
+      "AR-1311",
+      "AR-1312",
+      "AR-1313",
+      "AR-1314",
+      "AR-1315",
+      "AR-1316",
+      "AR-1317",
+      "AR-1318",
+      "AR-1319",
+      "AR-1320",
+      "AR-1321",
+      "AR-1322",
+      "AR-1323",
+      "AR-1324",
+      "AR-1325",
+      "AR-1326",
+      "AR-1327",
+      "AR-1328",
+      "AR-1329",
+      "AR-1330",
+      "AR-1331",
+      "AR-1332",
+      "AR-1333",
+      "AR-1334",
+      "AR-1335",
+      "AR-1336",
+      "AR-1337",
+      "AR-1338",
+      "AR-1339",
+      "AR-1340",
+      "AR-1341",
+      "AR-1342",
+      "AR-1343",
+      "AR-1344",
+      "AR-1345",
+      "AR-1346",
+      "AR-1347",
+      "AR-1348",
+      "AR-1349",
+      "AR-1350",
+      "AR-1351",
+      "AR-1352",
+      "AR-1353",
+      "AR-1354",
+      "AR-1355",
+      "AR-1356",
+      "AR-1357",
+      "AR-1358",
+      "AR-1359",
+      "AR-1360",
+      "AR-1361",
+      "AR-1362",
+      "AR-1363",
+      "AR-1364",
+      "AR-1365",
+      "AR-1366",
+      "AR-1367",
+      "AR-1368",
+      "AR-1369",
+      "AR-1370",
+      "AR-1371",
+      "AR-1372",
+      "AR-1373",
+      "AR-1374",
+      "AR-1375",
+      "AR-1376",
+      "AR-1377",
+      "AR-1378",
+      "AR-1379",
+      "AR-1380",
+      "AR-1381",
+      "AR-1382",
+      "AR-1383",
+      "AR-1384",
+      "AR-1385",
+      "AR-1386",
+      "AR-1387",
+      "AR-1388",
+      "AR-1389",
+      "AR-1390",
+      "AR-1391",
+      "AR-1392",
+      "AR-1393",
+      "AR-1394",
+      "AR-1395",
+      "AR-1396",
+      "AR-1397",
+      "AR-1398",
+      "AR-1399",
+      "AR-1400",
+      "AR-1401",
+      "AR-1402",
+      "AR-1403",
+      "AR-1404",
+      "AR-1405",
+      "AR-1406",
+      "AR-1407",
+      "AR-1408",
+      "AR-1409",
+      "AR-1410",
+      "AR-1411",
+      "AR-1412",
+      "AR-1413",
+      "AR-1414",
+      "AR-1415",
+      "AR-1416",
+      "AR-1417",
+      "AR-1418",
+      "AR-1419",
+      "AR-1420",
+      "AR-1421",
+      "AR-1422",
+      "AR-1423",
+      "AR-1424",
+      "AR-1425",
+      "AR-1426",
+      "AR-1430",
+      "AR-1431",
+      "AR-1434",
+      "AR-1438",
+      "AR-1440",
+      "AR-1441",
+      "AR-1442",
+      "AR-1443",
+      "AR-1444",
+      "AR-1445",
+      "AR-1446",
+      "AR-1447"
+    ],
+    "gia_tentate": [],
+    "sospese": [
+      "AR-352",
+      "AR-045",
+      "AR-049",
+      "AR-070",
+      "AR-090",
+      "AR-731",
+      "AR-739",
+      "AR-801",
+      "AR-907",
+      "AR-908",
+      "AR-909",
+      "AR-912",
+      "AR-881",
+      "AR-882",
+      "AR-1016",
+      "AR-1017",
+      "AR-1129",
+      "AR-1131"
+    ],
+    "senza_percorso": []
+  },
+  "perche_gia_tentate": {},
+  "percorsi_spariti": [
+    {
+      "chiave": "AR-199",
+      "file": [
+        "MyCity-Vault/90-Memoria-AI/Storico/STATO-AAAA-MM.md"
+      ]
+    },
+    {
+      "chiave": "AR-735",
+      "file": [
+        "lib/testi-elenco.ts"
+      ]
+    },
+    {
+      "chiave": "AR-741",
+      "file": [
+        "cervello/tetto-budget.mjs"
+      ]
+    },
+    {
+      "chiave": "AR-808",
+      "file": [
+        "Storico/SALA-OPERATIVA-2026-07.md"
+      ]
+    }
+  ]
+}

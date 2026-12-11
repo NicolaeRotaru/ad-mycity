@@ -18,6 +18,12 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { scriviStatoSensore } from "./stato-sensori.mjs";
 import { STATO_ALLARME, firmaCausa, verdettoAllarme } from "./presa-in-carico.mjs";
+import { ripetizioni } from "./regole-sensori.mjs"; // AR-748: il testo della domanda cambia con le ripetizioni
+import { scriviTestoAtomico } from "./scrivi-json.mjs"; // la card passa dalla penna condivisa (freno della sola lettura)
+import { fileMemoria, fileMemoriaDaLeggere } from "./casa-memoria.mjs";
+import { prossimoNumero } from "./pausa-coda.mjs";
+// ⚠️ coda-e-archivio.mjs NON si importa qui in cima: importa git-github.mjs, che appena caricato legge
+// le chiavi del server (AR-962). Si carica pigro dentro accodaDomandaBurn, solo quando il sensore gira.
 
 // AR-962 — git-github.mjs, appena caricato, legge cervello/vps/.env e mette nel processo le chiavi
 // del server (Stripe, database). Importato qui in cima, le portava dentro chiunque importasse questo
@@ -33,6 +39,13 @@ const RETRY_MS = 2000;
 const SOGLIA_ALLERTA_MESI = 3;
 
 const OUT_PATH = join(AD_ROOT, "MyCity-Vault/90-Memoria-AI/auto-coscienza/cassa-runway.json");
+// AR-190 — le fonti della STIMA del burn. Puntabili altrove per la prova, mai per cambiare i numeri.
+const ABBONAMENTI_PATH = process.env.SENSORE_CASSA_ABBONAMENTI || join(AD_ROOT, "cervello/abbonamenti.json");
+const REGISTRO_FATTI_PATH = process.env.SENSORE_CASSA_REGISTRO_FATTI || join(AD_ROOT, "MyCity-Vault/90-Memoria-AI/registro-fatti.json");
+const COSTO_AI_PATH = process.env.SENSORE_CASSA_COSTO_AI || join(AD_ROOT, "MyCity-Vault/90-Memoria-AI/auto-coscienza/costo-ai.json");
+const CODA_REL = process.env.SENSORE_CASSA_CODA_FILE || "MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md";
+/** Dopo quanti giorni senza burn dichiarato la domanda va in coda a Nicola, con la stima pronta. */
+export const GIORNI_PRIMA_DELLA_DOMANDA = 7;
 
 // ═════════════════════════════════════════════════════════════
 // 💶 AR-282 — LA CASSA NON È «IL SALDO CHE SO LEGGERE»
@@ -116,6 +129,186 @@ export function burnMensile(valore) {
   return burnRaw && !Number.isNaN(Number(burnRaw)) ? Number(burnRaw) : null;
 }
 
+// ═════════════════════════════════════════════════════════════
+// 🔥 AR-190 — IL BURN NON SI ASPETTA PER SEMPRE: SI STIMA, E SI CHIEDE CON LA STIMA IN MANO
+//
+// Il runway è rimasto «sconosciuto» per centinaia di giri perché il burn era un numero da scrivere
+// a mano in una variabile del server, e quel numero non è mai arrivato. La regola «nessun numero
+// senza fonte» era stata letta come «nessun numero stimato»: ma una stima che dichiara le sue fonti
+// è legittima. Quindi due campi, sempre separati:
+//   · burn_mensile_eur — il DICHIARATO da Nicola (variabile BURN_MENSILE_EUR, o il campo
+//     `burn_dichiarato` di cervello/abbonamenti.json). È l'unico che entra nel runway;
+//   · burn_stimato_eur — la STIMA, somma delle sole voci con una fonte ricontrollabile. Non entra mai
+//     nel runway e non può far suonare nessun rosso: serve a fare la domanda giusta.
+// E se il dichiarato manca da più di GIORNI_PRIMA_DELLA_DOMANDA giorni, il sensore mette in coda la
+// domanda a Nicola con la stima già pronta («è circa 302 euro al mese?»), invece di ripetere
+// «non calcolabile».
+// ═════════════════════════════════════════════════════════════
+
+/** I fatti del registro come mappa id → valore (il registro è una lista, o un oggetto con `fatti`). */
+function fattiPerId(registroFatti) {
+  const lista = Array.isArray(registroFatti) ? registroFatti : Array.isArray(registroFatti?.fatti) ? registroFatti.fatti : [];
+  const m = new Map();
+  for (const f of lista) if (f && f.id) m.set(String(f.id), String(f.valore ?? ""));
+  return m;
+}
+
+/**
+ * La spesa per l'IA in euro, SE costo-ai.json la porta. Oggi conta token e non euro: col piano Max
+ * la spesa per l'IA è l'abbonamento fisso, già fra le voci. Un numero di token non diventa euro qui:
+ * sarebbe una cifra inventata con un cambio inventato.
+ */
+export function spesaAiEuro(costoAi) {
+  const giorni = Array.isArray(costoAi?.storico_giorni) ? costoAi.storico_giorni : [];
+  const conEuro = [costoAi?.oggi, ...giorni].filter((g) => g && Number.isFinite(Number(g.costo_eur)));
+  if (!conEuro.length) {
+    return { eur_mese: null, perche: "costo-ai.json conta token, non euro: con il piano Max la spesa per l'IA è l'abbonamento fisso, già fra le voci" };
+  }
+  const ultimi30 = conEuro.slice(0, 30);
+  const somma = ultimi30.reduce((t, g) => t + Number(g.costo_eur), 0);
+  return { eur_mese: Math.round(somma * 100) / 100, perche: `somma di costo_eur degli ultimi ${ultimi30.length} giorni in costo-ai.json` };
+}
+
+/**
+ * LA STIMA DEL BURN. PURA: entrano i documenti già letti, esce la somma delle voci verificate.
+ *
+ * Una voce entra solo se la sua fonte la conferma ADESSO: il fatto citato esiste nel registro, la
+ * frase `cita` compare nel suo valore, e la frase contiene l'importo. Così la stima non può
+ * sopravvivere al fatto che la regge: cambia il registro, la voce esce da sola.
+ */
+export function burnStimato({ abbonamenti = null, registroFatti = null, costoAi = null } = {}) {
+  const fatti = fattiPerId(registroFatti);
+  const contate = [];
+  const scartate = [];
+  for (const v of Array.isArray(abbonamenti?.voci) ? abbonamenti.voci : []) {
+    const eur = num(v?.eur_mese);
+    const f = v?.fonte || {};
+    const id = String(v?.id || "(senza id)");
+    let perche = null;
+    if (eur === null || eur <= 0) perche = "importo mancante o non positivo";
+    else if (!f.fatto || !f.cita) perche = "senza una fonte ricontrollabile (fatto + frase citata)";
+    else if (!String(f.file || "").endsWith("registro-fatti.json")) perche = `fonte ${f.file || "?"}: si ricontrollano solo i fatti del registro`;
+    else if (!fatti.has(String(f.fatto))) perche = `il fatto ${f.fatto} non c'è più nel registro`;
+    else if (!fatti.get(String(f.fatto)).includes(String(f.cita))) perche = `il fatto ${f.fatto} non dice più «${f.cita}»`;
+    else if (!new RegExp(`(^|[^0-9])${String(eur).replace(".", "[.,]")}([^0-9]|$)`).test(String(f.cita))) perche = `la frase citata «${f.cita}» non contiene l'importo ${eur}`;
+    if (perche) scartate.push({ id, perche });
+    else contate.push({ id, nome: v.nome || id, eur_mese: eur, fonte: `${f.file}#${f.fatto}` });
+  }
+  const ai = spesaAiEuro(costoAi);
+  const voci = ai.eur_mese !== null ? [...contate, { id: "spesa-ai", nome: "Spesa IA a consumo", eur_mese: ai.eur_mese, fonte: "costo-ai.json" }] : contate;
+  const eur = voci.length ? Math.round(voci.reduce((t, x) => t + x.eur_mese, 0) * 100) / 100 : null;
+  return {
+    eur_mese: eur,
+    etichetta: "STIMA dalle voci con fonte: non è il burn dichiarato da Nicola e non entra nel runway",
+    voci,
+    scartate,
+    spesa_ai: ai,
+  };
+}
+
+/** Il burn DICHIARATO: la variabile d'ambiente vince, poi il campo scritto dopo la risposta di Nicola. */
+export function burnDichiarato({ env = {}, abbonamenti = null } = {}) {
+  const daEnv = burnMensile(env.BURN_MENSILE_EUR);
+  if (daEnv !== null) return { eur: daEnv, fonte: "variabile BURN_MENSILE_EUR" };
+  const d = abbonamenti?.burn_dichiarato;
+  const daFile = num(d?.eur_mese);
+  if (daFile !== null && daFile > 0) return { eur: daFile, fonte: `cervello/abbonamenti.json (${d.fonte || "fonte non scritta"}, ${d.quando || "data non scritta"})` };
+  return { eur: null, fonte: null };
+}
+
+/**
+ * Da quando manca il burn dichiarato. Se il documento di prima lo diceva, si tiene quella data; se
+ * il documento di prima esisteva già senza burn, il burn mancava ALMENO da lì (è il dato più vecchio
+ * che si può provare); altrimenti da adesso. Mai una data più vecchia di quella che si può provare.
+ */
+export function burnMancanteDal({ dichiaratoEur = null, precedente = null, quando = null } = {}) {
+  if (dichiaratoEur !== null) return null;
+  if (precedente?.burn_mancante_dal) return String(precedente.burn_mancante_dal);
+  if (precedente && precedente.burn_mensile_eur == null && precedente.data) return String(precedente.data);
+  return quando;
+}
+
+const msDa = (t) => {
+  const m = String(t || "").match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);
+  return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 12), +(m[5] || 0)) : NaN;
+};
+
+/** Serve la domanda a Nicola? PURA. Solo se il dichiarato manca e manca da abbastanza giorni. */
+export function domandaBurn({ dichiaratoEur = null, mancanteDal = null, adessoMs = Date.now(), giorni = GIORNI_PRIMA_DELLA_DOMANDA } = {}) {
+  if (dichiaratoEur !== null) return { serve: false, giorni_senza: 0, perche: "il burn è dichiarato" };
+  const da = msDa(mancanteDal);
+  if (!Number.isFinite(da)) return { serve: false, giorni_senza: null, perche: "non so da quando manca il burn: non chiedo su una data che non leggo" };
+  const g = Math.floor((adessoMs - da) / 86_400_000);
+  return g >= giorni
+    ? { serve: true, giorni_senza: g, perche: `il burn dichiarato manca da ${g} giorni (soglia ${giorni})` }
+    : { serve: false, giorni_senza: g, perche: `il burn manca da ${g} giorni, sotto la soglia di ${giorni}` };
+}
+
+export const MARCA_CARD_BURN = "<!-- burn-dichiarato-mancante -->";
+const marcaSoglia = (n) => `<!-- burn-soglia:${n} -->`;
+
+/**
+ * Il testo della card. PURA. Cambia con le ripetizioni (AR-748): fra due soglie è identico, passata
+ * una soglia cambia parole — «manca da 5 giri» e «manca da 400 giri» non sono la stessa domanda.
+ */
+export function cardBurn({ numero, stima, giri = 0, mancanteDal = null, giorniSenza = null, adesso = "" } = {}) {
+  const rip = ripetizioni(giri);
+  const eur = stima?.eur_mese;
+  const cifra = eur !== null && eur !== undefined ? `${eur} euro` : null;
+  const titolo = cifra ? `Dimmi se le spese fisse del mese sono circa ${cifra}` : "Dimmi quanto spende MyCity ogni mese per restare accesa";
+  const elenco = (stima?.voci || []).map((v) => `${v.nome} ${v.eur_mese} euro`).join(", ");
+  const quanto = giorniSenza !== null ? `da ${giorniSenza} giorni (almeno dal ${String(mancanteDal || "?").slice(0, 10)})` : "da tempo";
+  const scorciatoia = rip.tono === "cronica" && cifra
+    ? ` La scorciatoia: rispondi «sì» e scrivo ${cifra} come tuo dato; da quel giorno il conto dei mesi di cassa riparte da solo.`
+    : "";
+  return [
+    MARCA_CARD_BURN,
+    marcaSoglia(rip.soglia),
+    "",
+    `### 🟡 #${numero} — ${titolo} · ⏳ accodata ${adesso}`,
+    "",
+    `**Cosa cambia:** per sapere quanti mesi di soldi restano serve una cifra: quanto spende MyCity ogni mese. Quella cifra la può dare solo tu, e manca ${quanto}. ${rip.frase || ""} ${cifra ? `Intanto l'ho stimata dalle voci che hanno una fonte scritta: ${elenco}, in tutto ${cifra} al mese. È una stima, non un tuo dato: finché non la confermi non entra nel conto.` : "Non ho voci con una fonte scritta per stimarla: mi serve la tua cifra."}${scorciatoia}`,
+    "",
+    `**Se va bene:** mi rispondi «sì» oppure la cifra giusta. La scrivo come tuo dato in cervello/abbonamenti.json e il conto dei mesi di cassa torna calcolabile al giro dopo. Se una voce non la paghi più (per esempio il server spento dal 24/11), dimmelo e la tolgo.`,
+    "",
+    "**Nota tecnica:** difetti AR-190 e AR-748. La stima è il campo burn_stimato_eur di cassa-runway.json, separato dal burn dichiarato (burn_mensile_eur). La card la scrive `node cervello/sensore-cassa.mjs`: una sola, e il testo cambia solo quando le ripetizioni passano una soglia.",
+    "- **Colore:** 🟡 (una domanda: non muove soldi e non scrive a nessuno)",
+    "- **Reparto:** finanza",
+    "- **Origine:** `{origine:sensore-cassa, difetti:AR-190+AR-748}`",
+    "",
+    "---",
+    "",
+  ].join("\n");
+}
+
+/**
+ * La coda con la domanda dentro. PURA: entra il testo della coda, esce il testo nuovo e cosa è
+ * successo. Una card sola: se c'è già e la soglia è la stessa, non si tocca niente; se la soglia è
+ * cambiata, si riscrive DENTRO la stessa card, con lo stesso numero.
+ *
+ * @returns {{ testo: string, azione: "nuova"|"rinfrescata"|"invariata" }}
+ */
+export function codaConDomandaBurn(testoCoda, { numeroNuovo, ...dati } = {}) {
+  const coda = String(testoCoda || "");
+  const dove = coda.indexOf(MARCA_CARD_BURN);
+  const soglia = ripetizioni(dati.giri).soglia;
+  if (dove < 0) {
+    const card = cardBurn({ numero: numeroNuovo, ...dati });
+    const punto = coda.indexOf("\n### ");
+    const testo = punto < 0 ? `${coda}\n${card}` : `${coda.slice(0, punto)}\n${card}${coda.slice(punto)}`;
+    return { testo, azione: "nuova" };
+  }
+  // La card finisce con la sua riga «---»: tagliare alla marca della card dopo mangerebbe le card
+  // che una marca non ce l'hanno.
+  const chiusa = coda.indexOf("\n---\n", dove);
+  const fine = chiusa < 0 ? coda.length : chiusa + "\n---\n".length;
+  const blocco = coda.slice(dove, fine);
+  if (blocco.includes(marcaSoglia(soglia))) return { testo: coda, azione: "invariata" };
+  const numero = (blocco.match(/^### \S+ #(\d+)/m) || [])[1] || numeroNuovo;
+  const nuovo = cardBurn({ numero, ...dati }).replace(/(### .*?)$/m, `$1 · 🔄 refresh ${dati.adesso || ""}`.trimEnd());
+  return { testo: coda.slice(0, dove) + nuovo + coda.slice(fine), azione: "rinfrescata" };
+}
+
 /**
  * IL DOCUMENTO che il sensore scrive in cassa-runway.json, costruito da valori già letti.
  * PURA: niente rete, niente disco, niente chiavi. `main` legge Stripe, l'ambiente e il documento di
@@ -124,7 +317,7 @@ export function burnMensile(valore) {
  * server e, con le chiavi, scrive la memoria e manda un segnale al database. Un campo nuovo
  * aggiunto qui compare da solo nella vetrina della cassa.
  */
-export function documentoCassa({ quando = null, stripe = { eur: null, nota: "" }, bancaEur = null, payoutDovutiEur = null, burnRaw = null, giriPrecedenti = 0, presa = null, adessoMs = Date.now() } = {}) {
+export function documentoCassa({ quando = null, stripe = { eur: null, nota: "" }, bancaEur = null, payoutDovutiEur = null, burnRaw = null, burnFonte = null, stima = null, precedente = null, giriPrecedenti = 0, presa = null, adessoMs = Date.now() } = {}) {
   // AR-282 — le tre componenti, ognuna con la sua fonte. Nessuna scrittura: sola lettura, sempre.
   const cassa = componentiCassa({
     stripeEur: stripe.eur,
@@ -134,6 +327,9 @@ export function documentoCassa({ quando = null, stripe = { eur: null, nota: "" }
   const cassaEur = cassa.totale_eur;
 
   const burnEur = burnMensile(burnRaw);
+  // AR-190 — la stima viaggia accanto al dichiarato, mai al suo posto: il runway la ignora.
+  const mancanteDal = burnMancanteDal({ dichiaratoEur: burnEur, precedente, quando });
+  const domanda = domandaBurn({ dichiaratoEur: burnEur, mancanteDal, adessoMs });
 
   const verdetto = statoCassa({ cassa, burnEur, soglia: SOGLIA_ALLERTA_MESI });
   const runwayMesi = verdetto.runway_mesi;
@@ -173,7 +369,7 @@ export function documentoCassa({ quando = null, stripe = { eur: null, nota: "" }
       ? "RUNWAY CRITICO: allerta finanza/Nicola. Priorità assoluta a incasso/riduzione burn."
       : stato === "sconosciuto"
         ? stripeOk && !burnOk
-          ? `Runway non calcolabile da ${giriSconosciuto} giri (AR-039): Stripe ok (cassa ${cassaEur}€), manca solo BURN_MENSILE_EUR nel .env del VPS — Nicola deve indicare il burn mensile netto (€/mese).`
+          ? `Runway non calcolabile da ${giriSconosciuto} giri (AR-039): Stripe ok (cassa ${cassaEur}€), manca solo il burn mensile dichiarato da Nicola${stima?.eur_mese != null ? ` — stima pronta da confermare: ${stima.eur_mese}€/mese (burn_stimato_eur)` : ""}.`
           : !stripeOk && burnOk
             ? `Runway non calcolabile da ${giriSconosciuto} giri (AR-039): collega STRIPE_SECRET_KEY nel .env del VPS (burn già impostato: ${burnEur}€/mese).`
             : `Runway non calcolabile da ${giriSconosciuto} giri (AR-039): collega STRIPE_SECRET_KEY e imposta BURN_MENSILE_EUR nel .env del VPS.`
@@ -192,6 +388,12 @@ export function documentoCassa({ quando = null, stripe = { eur: null, nota: "" }
     misura_completa: cassa.completa,
     fonte_cassa: cassa.componenti.filter((c) => c.incluso).map((c) => c.nome).join(" + ") || "non disponibile",
     burn_mensile_eur: burnEur,
+    // AR-190 — dichiarato e stimato, separati. La stima ha la sua etichetta e le sue voci con fonte.
+    burn_dichiarato_fonte: burnEur !== null ? burnFonte || "variabile BURN_MENSILE_EUR" : null,
+    burn_stimato_eur: stima?.eur_mese ?? null,
+    burn_stimato: stima ? { etichetta: stima.etichetta, voci: stima.voci, scartate: stima.scartate, spesa_ai: stima.spesa_ai } : null,
+    burn_mancante_dal: mancanteDal,
+    domanda_burn: { serve: domanda.serve, giorni_senza: domanda.giorni_senza, perche: domanda.perche },
     runway_mesi: runwayMesi,
     soglia_allerta_mesi: SOGLIA_ALLERTA_MESI,
     stato,
@@ -203,7 +405,7 @@ export function documentoCassa({ quando = null, stripe = { eur: null, nota: "" }
     note,
     istruzioni,
   };
-  return { doc, cassa, burnEur, verdetto, allarme, giriSconosciuto, note, istruzioni };
+  return { doc, cassa, burnEur, verdetto, allarme, giriSconosciuto, note, istruzioni, domanda, mancanteDal };
 }
 
 function num(x) {
@@ -259,14 +461,21 @@ async function main() {
 
   // AR-039: il contatore di cecità persiste fra un giro e l'altro, nel documento di prima.
   let giriPrecedenti = 0;
+  let precedente = null;
   if (existsSync(OUT_PATH)) {
     try {
-      const prev = JSON.parse(readFileSync(OUT_PATH, "utf8"));
-      giriPrecedenti = Number(prev.giri_sconosciuto) || 0;
+      precedente = JSON.parse(readFileSync(OUT_PATH, "utf8"));
+      giriPrecedenti = Number(precedente.giri_sconosciuto) || 0;
     } catch {
       giriPrecedenti = 0;
     }
   }
+
+  // AR-190 — il burn dichiarato (variabile o risposta di Nicola scritta nel file) e la STIMA dalle
+  // voci con fonte. Un file che manca o non si legge dà una stima vuota, mai una cifra di ripiego.
+  const abbonamenti = leggiJson(ABBONAMENTI_PATH);
+  const dichiarato = burnDichiarato({ env: process.env, abbonamenti });
+  const stima = burnStimato({ abbonamenti, registroFatti: leggiJson(REGISTRO_FATTI_PATH), costoAi: leggiJson(COSTO_AI_PATH) });
 
   // ── AR-285 — LA PRESA IN CARICO ────────────────────────────────────────────────────────────────
   // Questa sentinella suona da 256 giri sulla stessa identica cosa. Adesso c'è un modo dichiarato
@@ -278,12 +487,15 @@ async function main() {
 
   // AR-962: il documento lo costruisce una funzione pura, la stessa che il guardiano del glossario
   // esegue con valori finti. Qui le si passano i valori veri.
-  const { doc, cassa, burnEur, verdetto, allarme, giriSconosciuto, note, istruzioni } = documentoCassa({
+  const { doc, cassa, burnEur, verdetto, allarme, giriSconosciuto, note, istruzioni, domanda, mancanteDal } = documentoCassa({
     quando,
     stripe,
     bancaEur: process.env.CASSA_BANCA_EUR,
     payoutDovutiEur: process.env.PAYOUT_DOVUTI_EUR,
-    burnRaw: process.env.BURN_MENSILE_EUR,
+    burnRaw: dichiarato.eur,
+    burnFonte: dichiarato.fonte,
+    stima,
+    precedente,
     giriPrecedenti,
     presa,
     adessoMs: Date.now(),
@@ -318,6 +530,15 @@ async function main() {
     ).catch(() => {});
   }
 
+  // AR-190 + AR-748 — la domanda a Nicola, con la stima pronta. Non dipende dalla chiave Stripe: il
+  // burn lo dichiara lui, non Stripe. Una card sola; il testo cambia solo quando le ripetizioni
+  // passano una soglia. `--senza-coda` per chi vuole solo leggere.
+  if (domanda.serve && !process.argv.includes("--senza-coda")) {
+    const esito = await accodaDomandaBurn({ stima, giri: giriSconosciuto, mancanteDal, giorniSenza: domanda.giorni_senza, adesso: quando });
+    doc.domanda_burn.coda = esito;
+    if (!JSON_MODE) console.log(`📝 Domanda sul burn a Nicola: ${esito}`);
+  }
+
   if (JSON_MODE) {
     console.log(JSON.stringify(doc, null, 2));
   } else {
@@ -325,7 +546,8 @@ async function main() {
     console.log(`Cassa disponibile: ${cassaEur != null ? cassaEur + " €" : "— (non leggibile)"}`);
     console.log(`  formula:         ${doc.formula}`);
     for (const c of cassa.componenti) console.log(`   ${c.incluso ? "✅" : "⚪"} ${c.nome.padEnd(14)} ${c.incluso ? c.eur + " €" : "— manca"}  (${c.perche})`);
-    console.log(`Burn mensile:      ${burnEur != null ? burnEur + " €" : "— (non impostato)"}`);
+    console.log(`Burn mensile:      ${burnEur != null ? burnEur + " € (dichiarato: " + doc.burn_dichiarato_fonte + ")" : "— (non dichiarato)"}`);
+    console.log(`Burn STIMATO:      ${stima.eur_mese != null ? stima.eur_mese + " €/mese da " + stima.voci.length + " voci con fonte" : "— nessuna voce con fonte"}${stima.scartate.length ? ` · scartate: ${stima.scartate.map((x) => x.id).join(", ")}` : ""} (non entra nel runway)`);
     console.log(`Runway:            ${runwayMesi != null ? runwayMesi + " mesi" : "— (sconosciuto)"}  [${stato}] — ${verdetto.motivo}`);
     console.log(`Allarme:           ${allarme.suona ? "🔔 suona" : "🤫 zitto"} [${allarme.stato}] — ${allarme.motivo}`);
     console.log(`\n${istruzioni}`);
@@ -349,6 +571,40 @@ function presaInCaricoDaArgv(argv = process.argv.slice(2)) {
   const j = argv.indexOf("--fino");
   const fino = j !== -1 ? argv[j + 1] : "";
   return { da: gitGithub.nowPiacenza().slice(0, 10), motivo: argv[i + 1] || "", fino: fino || "" };
+}
+
+/** Un JSON letto o null: null vuol dire «non l'ho potuto leggere», mai «vuoto». */
+function leggiJson(path) {
+  if (!existsSync(path)) return null;
+  try {
+    return JSON.parse(readFileSync(path, "utf8"));
+  } catch (e) {
+    console.error(`⚠️  ${path} illeggibile (${e?.message || e}): la stima del burn lo ignora.`);
+    return null;
+  }
+}
+
+/**
+ * Scrive (o rinfresca) la domanda sul burn nella coda di Nicola. La penna è quella condivisa: una
+ * prova la devia in una sabbiera con MYCITY_MEMORIA_ROOT, e la memoria in sola lettura la ferma.
+ * Torna «nuova» | «rinfrescata» | «invariata» | «non scritta: …».
+ */
+async function accodaDomandaBurn(dati) {
+  const daLeggere = fileMemoriaDaLeggere(CODA_REL, { env: process.env, esiste: existsSync });
+  const testoCoda = existsSync(daLeggere) ? readFileSync(daLeggere, "utf8") : "";
+  // Pigro apposta (AR-962): chi importa questo file per le sue funzioni pure non deve trascinarsi
+  // dietro git-github.mjs e le chiavi del server.
+  const { testoArchivioDi } = await import("./coda-e-archivio.mjs");
+  let testoArchivio = "";
+  try {
+    testoArchivio = testoArchivioDi(daLeggere);
+  } catch (e) {
+    return `non scritta: l'archivio delle card non si legge (${e?.code ?? e?.message}), non scelgo un numero già speso`;
+  }
+  const { testo, azione } = codaConDomandaBurn(testoCoda, { numeroNuovo: prossimoNumero(testoCoda, testoArchivio), ...dati });
+  if (azione === "invariata") return azione;
+  const scritto = scriviTestoAtomico(fileMemoria(CODA_REL, { env: process.env }), testo);
+  return scritto ? azione : "non scritta: la memoria è in sola lettura";
 }
 
 function presaInCaricoDaFile(path) {

@@ -1,0 +1,272 @@
+{
+  "corsia": "memoria-pannello",
+  "file_toccati": [
+    "cervello/peso-contesto.mjs",
+    "cervello/peso-contesto.json",
+    "cervello/campo-visivo-memoria.mjs",
+    "MyCity-Vault/90-Memoria-AI/STATO.md",
+    "MyCity-Vault/90-Memoria-AI/SALA-OPERATIVA.md",
+    "MyCity-Vault/90-Memoria-AI/RITMO.md",
+    "MyCity-Vault/90-Memoria-AI/RADIOGRAFIA-MACCHINA.md",
+    "MyCity-Vault/90-Memoria-AI/Storico/STATO-2026-12.md",
+    "MyCity-Vault/90-Memoria-AI/Storico/SALA-OPERATIVA-2026-12.md",
+    "MyCity-Vault/90-Memoria-AI/Storico/RITMO-2026-12.md",
+    "pannello/src/lib/testi-elenco.ts",
+    "pannello/src/app/page.tsx",
+    "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+    "cervello/test/precarico-che-non-torna.test.mjs"
+  ],
+  "effetti_collaterali": "Ho lanciato `node cervello/coerenza-fatti.mjs` come chiedeva il mandato: è uscito 0, e come fa sempre ha riscritto MyCity-Vault/90-Memoria-AI/auto-coscienza/coerenza-fatti.json (era già modificato prima che cominciassi). `npm ci --prefix pannello` ha creato pannello/node_modules, che git ignora. AZIONI-IN-ATTESA.md e housekeeping-azioni.mjs NON li ho toccati: housekeeping in prova dice 0 card chiuse da spostare su 103.",
+  "pubblicazione": "La PR tocca il Pannello (pannello/src/app/page.tsx, pannello/src/lib/testi-elenco.ts): unire vuol dire pubblicare il Pannello. Il typecheck (`npx tsc --noEmit -p pannello`) esce 0.",
+  "difetti": [
+    {
+      "id": "AR-199",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+        "nota": "Prova la rotazione su banchi con la forma vera di STATO e della Sala, e il comando vero su una copia: il vecchio esce in Storico/, non si perde una riga, il file vivo torna sotto i 60.000 byte. La prova della scheda, `node cervello/peso-contesto.mjs`, resta rossa per la sola coda delle azioni."
+      },
+      "nota_fix": "Cosa era rotto: STATO, Sala e coda erano di nuovo il doppio del loro tetto, perché la potatura del 28/7 era un comando a mano che nessuno rilanciava. Lo spostamento automatico di STATO (housekeeping-stato.mjs) guardava solo «Passaggi precedenti», mentre le note nuove si scrivono in cima. Cosa ho fatto: `node cervello/peso-contesto.mjs --ruota` sposta i blocchi più vecchi in Storico/ quando un file passa 100.000 byte, finché torna a 60.000, con un rimando nel file vivo che si rigenera e non si accumula. Lo usa la funzione pura `ruota()`, protetta da `integro()`: se una riga si perderebbe, non scrive. Applicato oggi: STATO 201.941 → 59.982 byte (prima ho spostato a mano, con lo stesso controllo, le note di fine agosto rimaste sotto la tabella dei numeri: 594 righe), SALA 182.272 → 59.050, RITMO 150.631 → 59.461. Tutto è in MyCity-Vault/90-Memoria-AI/Storico/*-2026-12.md. DECISIONI: oggi è verde (289.284 byte contro il tetto, ora 361.605). Qualcuno l'aveva già diviso per mese in Archivio/DECISIONI/. Non ho spostato nessuna sua riga, e il campo visivo lo esenta come prima. Cosa resta fuori: AZIONI-IN-ATTESA è a 209.908 byte contro 74.111, con 103 card tutte aperte e 0 chiuse. Le card aperte le chiude solo Nicola, e il tetto non si alza. Per questo il difetto è parziale. La scheda diceva «DECISIONI sopra il tetto»: oggi non lo è più.",
+      "mutanti": [
+        {
+          "file": "cervello/peso-contesto.mjs",
+          "cerca": "    if (stima <= bersaglio) break;",
+          "sostituisci": "    if (stima <= 0) break;",
+          "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+          "nome": "la rotazione non si ferma al bersaglio e svuota il file fino al minimo",
+          "perche_conta": "È la misura di quanto vecchio esce: sbagliata, toglie dagli occhi di Nicola il lavoro di ieri."
+        },
+        {
+          "file": "cervello/peso-contesto.mjs",
+          "cerca": "    if (n - esce.size <= minimo) break;",
+          "sostituisci": "    if (n - esce.size <= 0) break;",
+          "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+          "nome": "il minimo di blocchi sparisce",
+          "perche_conta": "Un file di stato senza nessun passaggio recente ha perso il suo contenuto, non è pulito."
+        }
+      ],
+      "non_vacuita": "Applicate a mano tutte e due le mutazioni: il test diventa rosso (casi 1 e 2 per la prima, caso 4 per la seconda), poi ho rimesso il codice."
+    },
+    {
+      "id": "AR-747",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/peso-contesto.mjs --scoperti",
+        "nota": "Esce 0 solo se ogni file che entra nel contesto ha un tetto. Oggi sono 32 su 32. Diventa rosso il giorno in cui il giro comincia a citare un file nuovo senza tetto."
+      },
+      "nota_fix": "Cosa era rotto: 28 file entravano nel contesto senza tetto, e il vecchio `--aggiorna` metteva il tetto ESATTO al peso del momento, cioè rosso alla prima scrittura successiva. Cosa ho fatto: prima la potatura, poi `--aggiorna`, che adesso usa la funzione pura `tettiAggiornati()`. Il tetto è il peso più il 25% (il margine scritto in peso-contesto.json). Per i file che ruotano il tetto non scende sotto 125.000 byte, cioè la soglia di rotazione più il margine. Nessun tetto sale mai: lo controlla la prova. Risultato: 28 tetti nati, 2 scesi (SALA 138.535 → 125.000, DECISIONI 636.194 → 361.605), 0 saliti. Ho aggiunto `--scoperti`, che esce 1 solo per un file senza tetto: un cancello lo può agganciare senza fermarsi per la coda. Cosa resta fuori: nessun processo lancia `--scoperti`. Va agganciato in cervello/cancello-lotto.mjs o in giro.sh, che sono territorio di altri. Finché non è agganciato, un file nuovo può tornare scoperto: per questo il difetto è parziale.",
+      "mutanti": [
+        {
+          "file": "cervello/peso-contesto.mjs",
+          "cerca": "    else if (obiettivo < vecchio) { nuovi[f] = obiettivo; scesi.push(f); }",
+          "sostituisci": "    else { nuovi[f] = obiettivo; scesi.push(f); }",
+          "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+          "nome": "--aggiorna può alzare un tetto",
+          "perche_conta": "Il tetto che risale è la scorciatoia 9: un file cresciuto si legittima da solo."
+        },
+        {
+          "file": "cervello/peso-contesto.mjs",
+          "cerca": "    const obiettivo = Math.ceil(base * (1 + margine));",
+          "sostituisci": "    const obiettivo = b;",
+          "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+          "nome": "il tetto nasce esatto, senza margine",
+          "perche_conta": "Senza respiro il guardiano suona alla prima scrittura legittima e si impara a spegnerlo."
+        },
+        {
+          "file": "cervello/peso-contesto.mjs",
+          "cerca": "    process.exit(senza.length ? 1 : 0);",
+          "sostituisci": "    process.exit(0);",
+          "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+          "nome": "--scoperti esce sempre verde",
+          "perche_conta": "È il freno che un cancello può agganciare: se non sa dire di no, il file nuovo resta scoperto in silenzio."
+        }
+      ],
+      "non_vacuita": "Applicate a mano le tre mutazioni: rosso il caso 5 per le prime due e il caso 9 per la terza. Poi ho rimesso il codice."
+    },
+    {
+      "id": "AR-808",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/campo-visivo-memoria.mjs --zero",
+        "nota": "Prima usciva 1 con 109.275 caratteri fuori campo (RADIOGRAFIA-MACCHINA). Oggi esce 0: nessun testo vivo supera il campo. Il freno sui file che ruotano è provato dal caso 6 di la-memoria-che-ruota-da-sola."
+      },
+      "nota_fix": "(a) La Sala: le voci vecchie sono andate in Storico/SALA-OPERATIVA-2026-12.md con la rotazione: 182.272 → 59.050 byte. Una voce vecchia è rimasta apposta, come aveva già deciso chi archiviò a mano il 1/9: è la richiesta di revisione del 29/7 a @finanza, ancora senza risposta (vedi AR-622). (b) RADIOGRAFIA-MACCHINA: la scheda diceva che il file ripeteva radiografie vecchie. Non era così: conteneva una radiografia sola, quella del 30/7, identica byte per byte a consegne/audit/2026-07-30-auto-radiografia.md (verificato con `cmp` prima di toccarlo). Ho tenuto la sintesi e le due liste (12.414 caratteri) e ho messo un rimando al referto intero e al cantiere. La prova controlla che ogni riga rimasta stia nella copia e che la copia abbia ancora bloccanti, gravi e minori. Il freno che resta: in `verdettoCampoVisivo` un file che ha una rotazione sua (STATO, SALA, RITMO) e che esce dal campo è una violazione anche sotto il tetto del lotto. Il messaggio dice il comando, `node cervello/peso-contesto.mjs --ruota`, e il cancello si ferma finché il vecchio non è uscito. Per un referto come RADIOGRAFIA vale il tetto del lotto, e quel tetto adesso deve scendere a 0: è una riga del registro condiviso (vedi `richieste_alla_regista`).",
+      "mutanti": [
+        {
+          "file": "cervello/campo-visivo-memoria.mjs",
+          "cerca": "  if (daRuotare.length) {",
+          "sostituisci": "  if (false) {",
+          "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+          "nome": "il freno del cancello sui file che ruotano si spegne",
+          "perche_conta": "Senza, un file che sa ruotare torna fuori dal campo come «debito» contato sotto il tetto, e nessuno lo ruota."
+        }
+      ],
+      "non_vacuita": "Mutazione applicata a mano: rosso il caso 6. Poi ho rimesso il codice."
+    },
+    {
+      "id": "AR-561",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node --test cervello/test/cancello-stop-solo-il-testo-aggiunto.test.mjs",
+        "nota": "vedi la corsia guardiani: la prova della scheda resta quella della prima metà"
+      },
+      "nota_fix": "Solo la seconda metà, come da mandato. Cosa ho fatto: la rotazione (`--ruota`) conosce la forma di ognuno dei tre file. In STATO le note nuove stanno in cima: escono le ultime, anche oltre i `---` che ci sono fra le note, e la tabella dei numeri non si tocca. Nella Sala e nel RITMO il nuovo sta in fondo: escono i primi blocchi. L'ho fatta girare sui tre file veri. STATO passa da 31.905 parole a circa un terzo, la Sala da 182 a 59 KB, il RITMO da 150 a 59 KB. Cosa resta fuori: «periodica» vuol dire che qualcuno la lancia a ogni giro. Serve una riga in cervello/giro.sh accanto a housekeeping-azioni (`node \"$SCRIPT_DIR/peso-contesto.mjs\" --ruota`, con l'uscita catturata come fa la riga di housekeeping-stato), ed è territorio di altri. Nel frattempo il cancello ferma un file che ruota se esce dal campo (AR-808). La coda passa già da housekeeping-azioni a ogni giro, ma tutte le sue 103 card sono aperte: alleggerirla è una scelta di Nicola, non un codice.",
+      "mutanti": [
+        {
+          "file": "cervello/peso-contesto.mjs",
+          "cerca": "  const vecchiPrima = forma === \"note-in-cima\" ? [...Array(n).keys()].reverse() : [...Array(n).keys()];",
+          "sostituisci": "  const vecchiPrima = [...Array(n).keys()];",
+          "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+          "nome": "STATO ruota le note nuove invece delle vecchie",
+          "perche_conta": "Su STATO il vecchio sta in fondo: sbagliare verso archivia proprio le note che Nicola legge oggi."
+        },
+        {
+          "file": "cervello/peso-contesto.mjs",
+          "cerca": "  const pulito = originale.split(\"\\n\").filter((r) => !r.includes(MARCA_RIMANDO)).join(\"\\n\");",
+          "sostituisci": "  const pulito = originale;",
+          "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+          "nome": "il rimando di prima non si toglie",
+          "perche_conta": "È la malattia di AR-850: un rimando in più a ogni passata, e alla seconda rotazione il controllo di integrità ferma tutto."
+        }
+      ],
+      "non_vacuita": "Mutazioni applicate a mano: rosso il caso 3 per la prima e il caso 2 per la seconda. Poi ho rimesso il codice.",
+      "verifica_propria": {
+        "tipo": "comando",
+        "comando": "node cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+        "nota": "La seconda metà della scheda: la potatura dei file che si accumulano diventa una regola. La provano due rotazioni di fila con voci nuove in mezzo, e le note di STATO divise dai `---`."
+      }
+    },
+    {
+      "id": "AR-622",
+      "esito": "non-codice",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+        "nota": "Non prova che la squadra rivede: prova che archiviare la Sala non cancella il segnale della richiesta senza risposta."
+      },
+      "nota_fix": "La scheda è vera: in tutta la Sala c'è una sola richiesta di revisione (RIVEDI), del 29/7 alle 01:20, da @ad a @finanza, e nessuna risposta. Che la squadra non chieda e non risponda è un comportamento, non un programma rotto. Il segnale misurato esiste già: `revisioniTraPari` in sala-regole.mjs lo pubblica in chiusura-loop.json, e oggi dice 1 richiesta e 0 risposte. Il punto del mio territorio dove il mancato rispondere poteva SPARIRE era l'archivio. Potando la Sala, la richiesta del 29/7 sarebbe finita in Storico/ e il contatore avrebbe detto 0 richieste: il difetto chiuso archiviando. Adesso la rotazione tiene nel file vivo, al suo posto, ogni blocco con una RIVEDI senza risposta. Le domande chiuse vanno in archivio. Dopo la potatura il contatore dice ancora 1 richiesta e 0 risposte. Il resto (età della richiesta più vecchia senza risposta, un avviso al reparto chiamato) starebbe in sala-regole.mjs o chiusura-loop.mjs, che sono di altre corsie.",
+      "mutanti": [
+        {
+          "file": "cervello/peso-contesto.mjs",
+          "cerca": "    if (trattieni(p.blocchi[i].join(\"\\n\"))) continue;\n",
+          "sostituisci": "",
+          "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+          "nome": "la richiesta di revisione senza risposta va in archivio",
+          "perche_conta": "Il segnale di AR-622 sparirebbe dal contatore nel momento in cui la Sala viene potata."
+        },
+        {
+          "file": "cervello/peso-contesto.mjs",
+          "cerca": "      trattieni = (blocco) => rivediAperta(righeSala(blocco), aperte);",
+          "sostituisci": "      trattieni = () => false;",
+          "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+          "nome": "il comando vero non trattiene la richiesta aperta",
+          "perche_conta": "La funzione pura protegge, ma il comando che gira davvero deve passarle la Sala."
+        }
+      ],
+      "non_vacuita": "Mutazioni applicate a mano: rossi i casi 1 e 7 per la prima, il caso 7 per la seconda. Poi ho rimesso il codice."
+    },
+    {
+      "id": "AR-735",
+      "esito": "non-codice",
+      "nota_fix": "Il codice malato non c'è più. Il pallino della risposta non letta, con fpUltimaRisposta e haRispostaNonLetta, viveva nella chat del Worker. La chat è stata tolta dal Pannello il 9/12 col commit 4a5a09a58 («Il Pannello non ha più la chat del Worker», #1272), e quelle funzioni con lei. In pannello/src nessun componente chiama più threadDiLista. Costruire la funzione a tre esiti che la scheda chiedeva vorrebbe dire scrivere codice che nessuno chiama, e una prova che prova solo quello. Va chiuso come superato dal commit 4a5a09a58. Se un giorno torna un pallino «non letto», la regola è la stessa: tre esiti (letta, non letta, non lo so) e l'incompleto passato dentro."
+    },
+    {
+      "id": "AR-736",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/precarico-che-non-torna.test.mjs",
+        "nota": "Con 10 righe chieste e 8 tornate, le 2 mancanti tornano in coda e vengono richieste al giro dopo. Una riga tornata vuota no."
+      },
+      "nota_fix": "Cosa era rotto: precaricaTestiDelleChat (page.tsx) toglieva il segno «già chiesto» solo se non tornava niente. Le righe mancanti di una risposta a metà restavano mute fino al ricaricamento della pagina. Cosa ho fatto: la decisione è in `idsDaRimettereInCoda(chiesti, tornati)` in pannello/src/lib/testi-elenco.ts. Torna in coda solo chi non è arrivato affatto: chi è arrivato vuoto no, così un lavoro senza testo non si richiede ogni otto secondi. page.tsx la chiama dopo ogni lettura. Ho trovato anche una variante che la scheda non diceva: se la rete cadeva, `leggiDettagliLavori` lanciava un errore. I segni restavano messi per sempre e l'errore restava senza gestione. Adesso un errore vale «non è tornato niente», e tutte le righe tornano in coda. Il typecheck del Pannello esce 0. Il comportamento a schermo non l'ho provato col browser: la decisione sta nel modulo puro.",
+      "mutanti": [
+        {
+          "file": "pannello/src/lib/testi-elenco.ts",
+          "cerca": "    if (r && typeof r.id === \"string\" && r.id) arrivati.add(r.id);",
+          "sostituisci": "    if (r && typeof r.id === \"string\" && r.id && (r as { risultato?: unknown }).risultato) arrivati.add(r.id);",
+          "test": "cervello/test/precarico-che-non-torna.test.mjs",
+          "nome": "la riga tornata vuota torna in coda",
+          "perche_conta": "È il rovescio scritto nella scheda: un lavoro senza testo richiesto ogni otto secondi."
+        },
+        {
+          "file": "pannello/src/lib/testi-elenco.ts",
+          "cerca": "    if (typeof id !== \"string\" || !id || arrivati.has(id) || fuori.includes(id)) continue;",
+          "sostituisci": "    if (typeof id !== \"string\" || !id || fuori.includes(id)) continue;",
+          "test": "cervello/test/precarico-che-non-torna.test.mjs",
+          "nome": "anche le righe arrivate tornano in coda",
+          "perche_conta": "Senza il confronto con le arrivate, ogni riga si richiederebbe a ogni giro: il difetto opposto."
+        }
+      ],
+      "non_vacuita": "Mutazioni applicate a mano: la prima fa diventare rossi i casi 2 e 4. Ho provato anche «nessuna riga conta come tornata» (rossi 1, 2 e 4) e «doppioni in coda» (rosso il 3). Poi ho rimesso il codice."
+    }
+  ],
+  "mutanti_da_aggiornare": [
+    {
+      "difetto": "AR-425",
+      "cerca_vecchio": "  const tutti = [...new Set([...perimetro, ...daTetti])].sort();",
+      "cerca_nuovo": "  const tutti = [...new Set([...perimetro, ...daTetti])].sort();",
+      "sostituisci_nuovo": "  const tutti = [...daTetti].sort();",
+      "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+      "perche": "Il `cerca` c'è ancora, ma il suo test (c5-perimetro-e-ritmo) adesso è rosso per un'altra ragione (vedi rossi_da_ricucire). Provato a mano: con questa mutazione il caso 9 del mio test diventa rosso, perché il file nuovo citato dal giro non viene più pesato."
+    }
+  ],
+  "rossi_da_ricucire": [
+    {
+      "test": "cervello/test/c5-perimetro-e-ritmo.test.mjs",
+      "caso": "AR-425 (comando vero): il guardiano pesa più file di quanti tetti ha, e resta CIECO senza fonti",
+      "perche": "Il caso pretende, sui dati VERI, che esistano file senza tetto e che registro-fatti.json sia fra questi. È il difetto AR-747 scritto come requisito. Dopo la cura i file sono 32 su 32 con un tetto, e il caso diventa rosso. La proposta: togliere le tre asserzioni sui dati veri (misurati > tetti, scoperti non vuoto, registro-fatti fra gli scoperti) e tenere la parte «senza fonti non è verde». La stessa domanda la fa, su un banco, il caso 9 di la-memoria-che-ruota-da-sola. Il test non è nel mio territorio."
+    },
+    {
+      "test": "cervello/test/freni-senza-fonte.test.mjs",
+      "caso": "la spazzata gira davvero · la funzione guardiano() restituisce l'rc VERO",
+      "perche": "Non è mio. La spazzata trova istanze nuove in cervello/consenso-azione.mjs e in cervello/_tmp_sorvegliante-ar734.mjs, e l'altro caso riguarda giro.sh. Nessuno dei due file è della mia corsia: lo segnalo perché l'ho visto girando i test vicini."
+    }
+  ],
+  "richieste_alla_regista": [
+    "tetti-lotto.json: `memoria_fuori_campo` da 109275 a 0 (oggi la memoria fuori campo è 0: `node cervello/campo-visivo-memoria.mjs --json` → fuori_campo 0). Senza questa riga, una radiografia nuova che riscrive RADIOGRAFIA-MACCHINA intero passerebbe come «debito» fino a +109.275 caratteri.",
+    "giro.sh: una riga che lancia `node \"$SCRIPT_DIR/peso-contesto.mjs\" --ruota` a ogni giro, con l'uscita catturata come quella di housekeeping-stato (uscita 2 = un file non riconosciuto o fermato dal controllo di integrità). È la parte «periodica» di AR-561.",
+    "cancello-lotto.mjs: agganciare `node cervello/peso-contesto.mjs --scoperti` come passo (esce 1 solo per un file del contesto senza tetto). È la parte di AR-747 che impedisce al difetto di tornare."
+  ],
+  "nati": [
+    {
+      "titolo": "Lo spostamento automatico di STATO dice «fatto» senza aver spostato niente",
+      "gravita": "medio",
+      "dove": "cervello/housekeeping-stato.mjs: vociDaSpostare e main (righe ~110-125 e ~190)",
+      "causa_radice": "Guarda solo le voci sotto «## Passaggi precedenti», mentre da settembre le note nuove si scrivono in cima. Prima della mia potatura, con STATO a 199.497 caratteri (sopra la sua soglia di 160.000), stampava «✅ … sposto 0 voci» ed usciva 0: un verde muto, che giro.sh legge come fatto.",
+      "fix_proposto": "Sopra soglia con 0 voci spostabili esce 2 (⚪ «non riesco a scendere sotto la soglia»), oppure si ritira e lascia il lavoro a `peso-contesto.mjs --ruota`, che conosce le note in cima. Due strumenti che potano lo stesso file in due archivi diversi (Archivio/STATO-archivio.md e Storico/) vanno ridotti a uno."
+    },
+    {
+      "titolo": "La potatura vecchia spezza le note di STATO a metà",
+      "gravita": "minore",
+      "dove": "cervello/archivio-memoria.mjs: dividiInNote e APRE_NOTA (usata da pota-memoria.mjs)",
+      "causa_radice": "Ogni riga citata in grassetto («> **Cosa cambia per te.**») apre una nota nuova: su STATO contava 740 note dove ce n'erano 119. Con NOTE_TENUTE=12 avrebbe tenuto 12 pezzi (circa 10 KB), forse tagliando una nota a metà, e lasciato nel file vivo centinaia di righe vuote fra una nota e l'altra.",
+      "fix_proposto": "Una nota si apre solo con emoji e data in grassetto, come in peso-contesto.mjs (APRE «note-in-cima»), oppure pota-memoria si ritira per STATO e Sala a favore di `--ruota`."
+    },
+    {
+      "titolo": "Il lavoro aperto è al 97% di quello che il controllo dei testi riesce a leggere",
+      "gravita": "medio",
+      "dove": "MyCity-Vault/90-Memoria-AI/LAVORO-APERTO.md (194.864 caratteri su un campo di 200.000)",
+      "causa_radice": "Non è un diario e non ha nessuna pulizia: le voci chiuse restano dentro. Fra poche aggiunte uscirà dal campo visivo, e col tetto del lotto a 0 fermerà il cancello di tutti.",
+      "fix_proposto": "Le voci chiuse vanno in Archivio/LAVORO-APERTO-archivio.md, che esiste già, con una regola che giri da sola (non una rotazione per data: qui si sposta solo il chiuso)."
+    },
+    {
+      "titolo": "La radiografia della macchina riscriverà intero il file vivo",
+      "gravita": "medio",
+      "dove": "cervello/auto-radiografia.md:120 (punto 3 di «Cosa scrivi»)",
+      "causa_radice": "L'istruzione dice di scrivere il referto umano in RADIOGRAFIA-MACCHINA.md e l'archivio in consegne/audit/. Così la prossima radiografia rimette nel file vivo 300 KB e più, fuori dal campo visivo.",
+      "fix_proposto": "Nel file vivo solo la sintesi e le due liste, con il rimando al referto intero in consegne/audit/AAAA-MM-GG-auto-radiografia.md (la forma che ho lasciato oggi nel file)."
+    },
+    {
+      "titolo": "La lettura dei dettagli dei lavori lancia un errore quando cade la rete",
+      "gravita": "minore",
+      "dove": "pannello/src/lib/parla.ts:196 (leggiDettagliLavori)",
+      "causa_radice": "La fetch non ha try/catch: se la rete salta, chi la chiama riceve un errore invece di una lista vuota. In precaricaTestiDelleChat l'ho gestito, ma arricchisciPerThread (parla.ts:239) la usa allo stesso modo.",
+      "fix_proposto": "leggiDettagliLavori torna [] su errore di rete, come già fa quando il JSON non si legge, così ogni chiamante tratta «non è tornato niente» allo stesso modo."
+    }
+  ],
+  "malattie": "Due forme che possono ripresentarsi altrove. ① «La cura che è un comando a mano»: un file che si accumula viene potato una volta, e dopo nessuno rilancia la potatura. Il 28/7 STATO era stato portato a 97 KB, l'11/12 era di nuovo a 202 KB. La cura vera è una regola che gira dove si scrive, o un cancello che si ferma: la rotazione più il freno di campo-visivo. Il comando a mano no. Altri candidati con la stessa forma: LAVORO-APERTO, BACHECA (105 KB), i JSON di auto-coscienza che crescono. ② «La prova che pretende il difetto sui dati veri»: un test che, per dimostrare che il metro vede, chiede che il difetto esista oggi nel repo vero (c5-perimetro-e-ritmo: «registro-fatti deve essere scoperto»). Diventa rosso il giorno della cura, e insegna a non curare. La cura: la stessa domanda su un banco che mette in scena il difetto."
+}

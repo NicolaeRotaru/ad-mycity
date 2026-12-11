@@ -1,0 +1,90 @@
+{
+  "id": "esempio-forno-al-contrario",
+  "nota": "Esempio di scuola della skill regia-ai (11/12/2026): un filmato al contrario in una bottega senza nome. Gli orari sono di fantasia e NON sono quelli di un negozio vero: per un negozio vero si chiedono al titolare. Solo oggetti, nessuna persona. Non si genera e non si pubblica.",
+  "obiettivo": "far rivedere il video da capo e far venire voglia di pane appena fatto: esempio, non si pubblica",
+  "chiusura": "Domattina, passa prima tu.",
+  "varianti": 3,
+  "musica": "musica.mp3",
+  "regia": {
+    "meccanismo": "al-contrario",
+    "logline": "Chi guarda vede il pane già pronto e risale le ore all'indietro, finché scopre la serranda chiusa e la via ancora buia alle quattro.",
+    "stile": "cinematic film still, small bakery at dawn, warm brick walls, worn wooden counter, one warm tungsten bulb, amber and deep blue colours, soft long shadows, soft film grain",
+    "svolta": "serranda",
+    "rima": "sacchetto",
+    "colonna": "sospeso"
+  },
+  "scene": [
+    {
+      "id": "sacchetto",
+      "tipo": "genera",
+      "secondi": 2.2,
+      "immagine_prompt": "a paper bag of fresh bread resting on a worn wooden counter, cinematic film still, small bakery at dawn, warm brick walls, worn wooden counter, one warm tungsten bulb, amber and deep blue colours, soft long shadows, soft film grain",
+      "prompt": "a thin wisp of steam rises slowly from the open paper bag",
+      "camera": "ferma",
+      "scritta": "07:30"
+    },
+    {
+      "id": "scaffale",
+      "tipo": "genera",
+      "secondi": 2.8,
+      "immagine_prompt": "rows of golden round loaves on a wooden shelf behind a glass display case, cinematic film still, small bakery at dawn, warm brick walls, worn wooden counter, one warm tungsten bulb, amber and deep blue colours, soft long shadows, soft film grain",
+      "prompt": "warm light glows softly across the golden crusts",
+      "camera": "avanti-lento",
+      "scritta": "07:02"
+    },
+    {
+      "id": "teglia",
+      "tipo": "genera",
+      "secondi": 2.8,
+      "immagine_prompt": "a top-down view of a dark baking tray with round loaves cooling on a wooden table, cinematic film still, small bakery at dawn, warm brick walls, worn wooden counter, one warm tungsten bulb, amber and deep blue colours, soft long shadows, soft film grain",
+      "prompt": "faint steam drifts slowly up from the cooling loaves",
+      "camera": "dall-alto",
+      "scritta": "06:20"
+    },
+    {
+      "id": "forno",
+      "tipo": "genera",
+      "secondi": 2.8,
+      "immagine_prompt": "an old iron bakery oven door with a warm orange glow behind its small round window, cinematic film still, small bakery at dawn, warm brick walls, worn wooden counter, one warm tungsten bulb, amber and deep blue colours, soft long shadows, soft film grain",
+      "prompt": "the orange glow behind the oven window flickers gently",
+      "camera": "ferma",
+      "scritta": "05:45"
+    },
+    {
+      "id": "impasto",
+      "tipo": "genera",
+      "secondi": 2.8,
+      "immagine_prompt": "a round ball of dough resting in a floured wooden bowl on a workbench, cinematic film still, small bakery at dawn, warm brick walls, worn wooden counter, one warm tungsten bulb, amber and deep blue colours, soft long shadows, soft film grain",
+      "prompt": "the dough slowly swells and rises in the bowl",
+      "camera": "avanti-lento",
+      "scritta": "05:10"
+    },
+    {
+      "id": "farina",
+      "tipo": "genera",
+      "secondi": 2.8,
+      "immagine_prompt": "a top-down view of a heap of white flour on a wooden workbench, fine dust floating in the lamp light, cinematic film still, small bakery at dawn, warm brick walls, worn wooden counter, one warm tungsten bulb, amber and deep blue colours, soft long shadows, soft film grain",
+      "prompt": "fine flour dust floats slowly through the warm beam of light",
+      "camera": "dall-alto",
+      "scritta": "04:40"
+    },
+    {
+      "id": "lampadina",
+      "tipo": "genera",
+      "secondi": 2.8,
+      "immagine_prompt": "a single bare tungsten bulb hanging from a cord in a dark bakery, the brick wall barely visible, cinematic film still, small bakery at dawn, warm brick walls, worn wooden counter, one warm tungsten bulb, amber and deep blue colours, soft long shadows, soft film grain",
+      "prompt": "the bulb flickers softly and slowly fills the room with warm light",
+      "camera": "ferma",
+      "scritta": "04:12"
+    },
+    {
+      "id": "serranda",
+      "tipo": "genera",
+      "secondi": 3.2,
+      "immagine_prompt": "the closed rolling metal door of a small bakery on an empty cobbled street at night, one frosted window above it glowing warm, cinematic film still, small bakery at dawn, warm brick walls, worn wooden counter, one warm tungsten bulb, amber and deep blue colours, soft long shadows, soft film grain",
+      "prompt": "the warm glow in the frosted window slowly grows brighter",
+      "camera": "indietro-lento",
+      "scritta": "04:00"
+    }
+  ]
+}

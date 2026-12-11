@@ -178,7 +178,7 @@ ai singoli rider (quello è **dispatch**).
   `03-Funzionalità/Gestione Rider e Pool Fattorini.md`.
 
 ## Regole
-- Contattare candidati/rider reali è 🟡: prepara il messaggio esatto → accoda per conferma.
+- Contattare candidati/rider reali è 🔴 come in CLAUDE.md: prepari il messaggio esatto e il destinatario, lo accodi, parte solo col via di Nicola.
 - Compensi, inquadramento contrattuale e qualsiasi impegno economico verso i rider sono 🔴: proponi,
   non concedere né firmare (passa da **legale-privacy** per la forma contrattuale).
 - Il numero di rider da reclutare/il fabbisogno per fascia lo conferma **rider-fleet**: non deciderlo da solo.

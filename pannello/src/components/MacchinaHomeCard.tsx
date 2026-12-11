@@ -8,6 +8,7 @@ import { etaTesto } from "@/lib/memoria-ferma";
 import { vaiArea } from "@/lib/nav";
 import { usePanelSync } from "@/lib/panel-sync";
 import { listaSicura } from "@/lib/memoria-json";
+import { contrappesoFiducia, repartiConAutonomia } from "@/lib/fiducia-contrappeso";
 
 type Cuore = {
   collegato: boolean;
@@ -67,7 +68,9 @@ export default function MacchinaHomeCard() {
       jsonCondiviso<any>("/api/memoria/auto-radiografia").catch(() => null),
       fetch("/api/memoria/auto-coscienza", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
       fetch("/api/memoria/radiografia-marketplace", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
-    ]).then(([rad, ac, sito]) => {
+      // AR-174: il voto di salute ONESTO, il numero misurato che può smentire la fiducia dichiarata.
+      fetch("/api/memoria/salute-onesta", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
+    ]).then(([rad, ac, sito, onesta]) => {
       // AR-256: qui sotto si legge dentro tre risposte che possono arrivare malformate. Se una riga
       // lancia, l'eccezione avviene DENTRO il .then() e `setLinks` non viene mai chiamato: dalla home
       // spariscono in silenzio i tre collegamenti alla salute. Non un errore — proprio il vuoto, come
@@ -77,6 +80,15 @@ export default function MacchinaHomeCard() {
       const difetti = rad?.collegato ? listaSicura<any>(rad.cantiere?.difetti).filter((x) => x.stato !== "chiuso").length : 0;
       const votoRad = Number(rad?.live?.voto ?? rad?.radiografia?.voto_salute_architettura);
       const fiducia = Number(ac?.analisi?.voto_fiducia);
+      // AR-174 — accanto al voto che la macchina si dà da sola, i numeri misurati che lo possono
+      // smentire. La decisione (testo + semaforo) è in `contrappesoFiducia`, pura e provata.
+      const autonomia = repartiConAutonomia(ac?.calibrazione?.per_reparto);
+      const contrappeso = contrappesoFiducia({
+        fiducia: Number.isFinite(fiducia) ? fiducia : null,
+        votoOnesto: onesta?.voto_onesto_ultimo ?? null,
+        repartiAutonomi: autonomia?.autonomi ?? null,
+        repartiTotali: autonomia?.totali ?? null,
+      });
       // 🏪 SALUTE SITO — il numero è quello che RESTA, non quello che l'audit aveva trovato.
       // Qui si leggeva `sito.meta.bloccanti`, cioè la fotografia del giorno del referto: il 20/8
       // diceva «12 bloccanti» in rosso mentre i bloccanti ancora aperti erano 1, e 216 dei 245
@@ -96,8 +108,8 @@ export default function MacchinaHomeCard() {
         {
           label: "Auto-coscienza",
           vista: "auto-coscienza",
-          stat: Number.isFinite(fiducia) ? `fiducia ${fiducia}/100` : "analisi giro",
-          semaforo: Number.isFinite(fiducia) && fiducia < 70 ? "giallo" : "verde",
+          stat: Number.isFinite(fiducia) ? contrappeso.stat : "analisi giro",
+          semaforo: Number.isFinite(fiducia) ? contrappeso.semaforo : "giallo",
         },
         {
           label: "Salute sito",
