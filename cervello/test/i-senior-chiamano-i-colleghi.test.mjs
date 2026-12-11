@@ -564,6 +564,26 @@ await prova("il posto del capo: libero si prende, occupato da un capo vivo no, l
   assert.equal(JSON.parse(readFileSync(file, "utf8")).senior, "altro", "liberare toglie solo il proprio posto, mai quello di un altro capo");
 });
 
+await prova("un capo orfano tiene il posto: il lanciatore è morto ma la sessione del capo lavora ancora", () => {
+  const file = join(sabbiera, "posto-orfano.json");
+  writeFileSync(file, JSON.stringify({ pid: process.pid, senior: "designer", da: "ora" }));
+  C.segnaIlCapoSulPosto(file, 424242);
+  assert.equal(JSON.parse(readFileSync(file, "utf8")).figlio, 424242);
+  const vivoSoloIlFiglio = (pid) => pid === 424242;
+  assert.equal(C.prendiIlPostoDelCapo(file, "vendite", { vivo: vivoSoloIlFiglio }).preso, false, "il capo orfano lavora ancora: un secondo capo non parte");
+  assert.equal(C.prendiIlPostoDelCapo(file, "vendite", { vivo: () => false }).preso, true, "morti tutti e due: il posto si riprende");
+  writeFileSync(file, JSON.stringify({ pid: process.pid + 1, senior: "altro", da: "ora" }));
+  C.segnaIlCapoSulPosto(file, 99);
+  assert.equal(JSON.parse(readFileSync(file, "utf8")).figlio, undefined, "sul posto di un altro capo non si scrive");
+});
+
+await prova("dentro un capo il banco delle prove le lancia come fuori: niente rossi finti dai controlli di sessione", () => {
+  const D = mkdtempSync(join(sabbiera, "banco-"));
+  writeFileSync(join(D, "ambiente.test.mjs"), 'import { test } from "node:test";\nimport assert from "node:assert/strict";\ntest("niente segni del capo", () => { for (const k of ["MYCITY_CAPO", "MYCITY_CORSA", "MYCITY_TETTO_COLLEGHI"]) assert.equal(process.env[k], undefined, k); });\n');
+  const r = spawnSync(process.execPath, [join(REPO, "cervello/test-cervello.mjs")], { cwd: REPO, env: { ...dentroCapo, MYCITY_CORSA: "c", MYCITY_TETTO_COLLEGHI: "8", TEST_CERVELLO_DIR: D }, encoding: "utf8", timeout: 240_000 });
+  assert.equal(r.status, 0, `il banco passa i segni del capo alle prove:\n${r.stdout.slice(-600)}`);
+});
+
 await prova("due capi che vedono lo stesso posto lasciato: ne parte uno solo, e il posto vecchio è messo da parte, non cancellato", () => {
   const dir = mkdtempSync(join(sabbiera, "gara-"));
   const file = join(dir, "capo-al-lavoro.json");

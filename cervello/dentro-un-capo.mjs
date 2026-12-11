@@ -22,3 +22,17 @@ export function dentroUnCapo(env = process.env) {
   const capo = String(env?.MYCITY_CAPO ?? "").trim();
   return capo || null;
 }
+
+/** I segni che solo il lanciatore mette nell'ambiente di un capo. */
+export const SEGNI_DEL_CAPO = ["MYCITY_CAPO", "MYCITY_CORSA", "MYCITY_TETTO_COLLEGHI"];
+
+/**
+ * L'ambiente senza i segni del capo: per chi lancia PROVE da dentro un capo. Una prova che fa girare un controllo
+ * di sessione deve vederlo come fuori da un capo, sennò il controllo si fa da parte e la prova diventa rossa per
+ * finta (collaudo dell'11/12: dentro un capo campo-commit-e-turno segnava 6 rossi invece di 5). Pura: una copia.
+ */
+export function fuoriDaUnCapo(env = process.env) {
+  const pulito = { ...env };
+  for (const k of SEGNI_DEL_CAPO) delete pulito[k];
+  return pulito;
+}

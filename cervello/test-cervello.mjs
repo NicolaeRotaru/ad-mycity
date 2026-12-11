@@ -56,6 +56,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { cpus, tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
 import { AD_ROOT, nowPiacenza } from "./git-github.mjs";
+import { fuoriDaUnCapo } from "./dentro-un-capo.mjs";
 import { verdettoCecita } from "./cecita-curabile.mjs";
 
 /** La chiave con cui «manca un pacchetto del Pannello» è registrata fra le cecità curabili. */
@@ -598,7 +599,8 @@ function eseguiTest(dir, f) {
     // tutto quello che toccava, e sembrava un difetto del codice sotto misura.
     // Si toglie QUI e non nella singola prova, perché vale per chiunque lanci il banco da dentro un
     // test — la stessa lezione di sempre: il freno va sul dato, non dentro il comando che ha bruciato.
-    const ambiente = { ...process.env };
+    // Dentro un capo i controlli di sessione si fanno da parte: le prove li devono vedere come fuori (AR-1496).
+    const ambiente = fuoriDaUnCapo(process.env);
     delete ambiente.NODE_TEST_CONTEXT;
     // 🔒 E IL FRENO CHE VA CON LA CURA, perché senza è una bomba. Togliere `NODE_TEST_CONTEXT` era
     // giusto (i nipoti tornano a parlare TAP), ma quella variabile faceva anche da freno per caso:
@@ -715,7 +717,7 @@ export async function confermaIRossi(righe = [], rilancia) {
 function eseguiBats(bin, dir, f) {
   return new Promise((risolvi) => {
     const partito = Date.now();
-    const p = spawn(bin, ["--tap", join(dir, f)], { cwd: AD_ROOT, env: { ...process.env, TMPDIR: SABBIERA } });
+    const p = spawn(bin, ["--tap", join(dir, f)], { cwd: AD_ROOT, env: { ...fuoriDaUnCapo(process.env), TMPDIR: SABBIERA } });
     let uscita = "";
     p.stdout.on("data", (d) => (uscita += d));
     p.stderr.on("data", (d) => (uscita += d));

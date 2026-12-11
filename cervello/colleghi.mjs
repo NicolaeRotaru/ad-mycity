@@ -43,6 +43,7 @@
  *       o cieco (registro senza il tetto: mai un numero inventato).
  */
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -454,7 +455,8 @@ export function prendiIlPostoDelCapo(file, senior, { vivo = processoVivo, ora = 
     try { grezzo = readFileSync(file, "utf8"); chi = JSON.parse(grezzo); } catch { chi = null; }
     let eta = 0;
     try { eta = ora() - statSync(file).mtimeMs; } catch { continue; } // sparito intanto: si riprova
-    const morto = chi ? !(Number.isInteger(chi.pid) && vivo(chi.pid)) : eta > 60_000;
+    // Vivo se è vivo il lanciatore O la sessione del capo che ha lanciato: un lanciatore ucciso lascia il capo orfano al lavoro.
+    const morto = chi ? ![chi.pid, chi.figlio].some((x) => Number.isInteger(x) && vivo(x)) : eta > 60_000;
     if (!morto) return { preso: false, chi };
     const mio = `${process.pid}-${++progressivoPosto}`;
     try {
@@ -483,6 +485,17 @@ function processoVivo(pid) {
   try { process.kill(pid, 0); return true; } catch (e) { return e.code === "EPERM"; }
 }
 
+/** Scrive sul posto (solo se è il nostro) il processo del capo lanciato, così un capo orfano tiene il posto. */
+export function segnaIlCapoSulPosto(file, figlio) {
+  try {
+    const chi = JSON.parse(readFileSync(file, "utf8"));
+    if (chi.pid !== process.pid || !Number.isInteger(figlio)) return;
+    const via = `${file}.nuovo-${process.pid}`;
+    writeFileSync(via, JSON.stringify({ ...chi, figlio }));
+    renameSync(via, file);
+  } catch { /* posto già perso: niente da segnare */ }
+}
+
 /** Libera il posto, ma solo se è ancora il nostro. È un segnaposto della macchina in una cartella temporanea, non un dato. */
 export function liberaIlPostoDelCapo(file) {
   try { if (JSON.parse(readFileSync(file, "utf8")).pid === process.pid) rmSync(file, { force: true }); } catch { /* già libero */ }
@@ -503,7 +516,8 @@ async function corriCapo({ senior, lavoro, modello, tetto, minuti, stampa }) {
   const prompt = testoDelCapo({ senior, lavoro, tetto, squadra });
   const cartella = join(tmpdir(), "mycity-capo");
   mkdirSync(cartella, { recursive: true });
-  const fileImpostazioni = join(cartella, "impostazioni-freno.json");
+  // Un file per copia del repo: col nome unico, una seconda copia lo riscriveva e il freno puntava al suo script (collaudo dell'11/12).
+  const fileImpostazioni = join(cartella, `impostazioni-freno-${createHash("sha1").update(RADICE).digest("hex").slice(0, 10)}.json`);
   writeFileSync(fileImpostazioni, JSON.stringify(impostazioniFreno()));
   const { cmd, argv } = comandoDelCapo({ senior, prompt, modello, impostazioni: fileImpostazioni });
   if (stampa) {
@@ -518,18 +532,22 @@ async function corriCapo({ senior, lavoro, modello, tetto, minuti, stampa }) {
   const p = prendiIlPostoDelCapo(posto, senior);
   if (!p.preso) throw new ErroreUso(`c'è già un capo al lavoro su questa macchina${p.chi ? `: @${p.chi.senior}, partito ${p.chi.da}` : ""}. Lavora un capo alla volta: riprova quando ha finito.`);
   try {
-    return await corriCapoAlPosto({ senior, lavoro, tetto, minuti, cmd, argv, timbro, nomeFile, log, squadra });
+    return await corriCapoAlPosto({ senior, lavoro, tetto, minuti, cmd, argv, timbro, nomeFile, log, squadra, posto });
   } finally {
     liberaIlPostoDelCapo(posto);
   }
 }
 
-async function corriCapoAlPosto({ senior, lavoro, tetto, minuti, cmd, argv, timbro, nomeFile, log, squadra }) {
+async function corriCapoAlPosto({ senior, lavoro, tetto, minuti, cmd, argv, timbro, nomeFile, log, squadra, posto }) {
   console.log(`▶ parte @${senior} da capo reparto · tetto ${tetto} colleghi · squadra: ${squadra.tutti ? "tutti" : squadra.squadra.join(", ")}`);
   const righe = await new Promise((ok, ko) => {
     const p = spawn(cmd, argv, { cwd: RADICE, env: { ...process.env, MYCITY_CAPO: senior, MYCITY_TETTO_COLLEGHI: String(tetto), MYCITY_CORSA: `${nomeFile}-${process.pid}` }, stdio: ["ignore", "pipe", "pipe"] });
     let buf = "";
     const tutte = [];
+    segnaIlCapoSulPosto(posto, p.pid);
+    // Se il lanciatore viene fermato (Ctrl-C, il Bash che scade), ferma anche il capo invece di lasciarlo orfano.
+    const fermaAnche = (segnale) => { try { p.kill("SIGTERM"); } catch { /* già finito */ } liberaIlPostoDelCapo(posto); process.exit(segnale === "SIGINT" ? 130 : 143); };
+    for (const s of ["SIGINT", "SIGTERM", "SIGHUP"]) process.once(s, fermaAnche);
     const orologio = setTimeout(() => p.kill("SIGTERM"), minuti * 60_000);
     p.stdout.on("data", (d) => {
       buf += d;
@@ -541,6 +559,7 @@ async function corriCapoAlPosto({ senior, lavoro, tetto, minuti, cmd, argv, timb
     p.on("error", ko);
     p.on("close", () => {
       clearTimeout(orologio);
+      for (const s of ["SIGINT", "SIGTERM", "SIGHUP"]) process.off(s, fermaAnche);
       if (buf.trim()) tutte.push(buf);
       ok(tutte);
     });
