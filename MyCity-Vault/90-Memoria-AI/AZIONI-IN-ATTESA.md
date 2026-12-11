@@ -22,6 +22,20 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ---
 
+### 🟡 #352 — Decidi se tenere in sospeso o archiviare due idee ferme per Pane Quotidiano · ⏳ accodata 2026-12-11 12:22 · @builder-automazioni
+
+Ho smistato un file di mosse che il Pannello non mostrava: 39 voci scritte fra l'1 luglio e il 24 agosto. 36 su 39 erano superate o già passate da te. Restano due idee, mai arrivate su una tua card, tutte e due per Pane Quotidiano:
+- A. Il kit per la vetrina: QR in cassa, adesivo sul vetro, sacchetti col marchio. I file sono pronti. Manca il preventivo della tipografia: la spesa la firmi tu, dopo.
+- B. Il bollino «Negozio verificato»: cinque criteri scritti a luglio. Sono identità vera, negozio attivo, pagamenti sicuri, consegna provata, regole rispettate. Pane Quotidiano non li passa ancora: oggi alle 12:23 carta e versamenti sono spenti, e gli ordini consegnati sono 0 su 6 (letti dal database).
+Tutte e due aspettano la stessa cosa: il primo ordine vero consegnato. «ok 352 A,B» le tiene in sospeso fino a quel giorno. «no 352» le archivia. Si può scegliere una lettera sola.
+
+Cosa cambia: con il sì, il giorno del primo ordine consegnato di Pane Quotidiano ti arrivano subito le card della stampa e del bollino, senza ripartire da zero.
+Se va bene: quel giorno chiedo un preventivo a una tipografia di Piacenza e ricontrollo i cinque criteri del bollino sui dati veri.
+
+Dettagli: erano A35 (kit) e A24 + A39 (bollino) in `MyCity-Vault/90-Memoria-AI/AZIONI-PRONTE.md`. I rimandi «#38», «#48», «#49», «#51» dentro quei blocchi usano la numerazione di luglio, oggi riusata da altre card. File pronti: `consegne/vendite/2026-07-20-playbook-capillarita.md`, `consegne/trust-safety/2026-07-20-playbook-badge-negozio-verificato.md`. Non ricontrollato oggi: se il sito mostra ancora «Verificato» a tutti i negozi (difetto scritto in A39 a luglio). Ricontrollato dall'AD l'11/12 alle 12:23 sul database del marketplace: `stripe_charges_enabled` e `stripe_payouts_enabled` false, 0 ordini `DELIVERED` su 6 del venditore. Smistamento intero: `consegne/builder-automazioni/2026-12-11-voci-ferme-azioni-pronte.md`.
+
+---
+
 ### 🟡 #351 — Correggi il nome del sito in «MyCity Piacenza» in tutte le pagine, in un ramo separato · ⏳ accodata 2026-12-11 12:24 · @seo
 
 Il sito oggi si presenta con due nomi. Il titolo della home dice «MyCity Piacenza», ma il campo «nome del sito» delle anteprime dice «MyCity» da solo in 25 file su 25. Anche 69 titoli di pagina su 82 finiscono con «· MyCity». «MyCity» da solo lo usano almeno 14 servizi diversi, contati con la ricerca web della sessione l'11/12. «Piacenza» è la parola che nessuno di loro ha.
@@ -33,6 +47,57 @@ Cosa cambia: Google e i telefoni ricevono un nome solo, «MyCity Piacenza», in 
 Se va bene: la messa online la firmi tu a parte. Dopo, si chiede a Google di rileggere la home, e dopo 4 settimane si misura la ricerca «mycity piacenza» in Search Console (card #340).
 
 Dettagli: patch e prova in `consegne/seo/2026-12-11-proteggere-nome-mycity-piacenza.md`, sezione «Patch pronta» (lib/site-branding.ts con NOME_DEL_SITO, datiOrganizzazione, datiSitoWeb; app/layout.tsx:140,165,171,175,212-225; app/page.tsx blocco WebSite; 25 siteName; 10 titoli principali; components/Footer.tsx:424; public/manifest.json:2). Prova: tests/unit/il-sito-si-presenta-come-mycity-piacenza.test.ts. Niente SearchAction: corregge la patch 4 del 2026-12-09. Lavoro trovato t-22d950. Lavori aperti sullo stesso codice: t-fc50f2 e t-5f6b96.
+
+---
+
+### 🔴 #350 — Chiedi a Pane Quotidiano l'accesso alla sua scheda Google e la conferma del codice postale · ⏳ accodata 2026-12-11 12:21 · @seo
+
+**In parole semplici.** La scheda Google è il riquadro che compare su Google Maps quando qualcuno cerca un negozio. Quella di Pane Quotidiano non l'ha mai letta nessuno. Il flusso automatico non può: aspetta la tua decisione sui costi di Google (card 265). Il controllo a mano dell'11/12 non è riuscito: questa sessione non può aprire google.com. Nel frattempo è emerso un errore vero: nel marketplace Pane Quotidiano ha il codice postale 29100. Via Calzolai sta nel 29121, come un'altra attività registrata al civico 24.
+
+**Cosa devi fare tu.** Prima, se puoi, due minuti su Google Maps dal telefono: cerca «Pane Quotidiano Via Calzolai Piacenza» e guarda se c'è la scheda, con che nome, indirizzo, categoria e orari. Poi scrivi «ok 350» e il messaggio qui sotto parte al negozio su WhatsApp.
+
+Testo per il negozio (WhatsApp): «Buongiorno! Per aiutarvi a farvi trovare su Google Maps da chi cerca i vostri prodotti in centro, ci servirebbe un'occhiata alla vostra scheda Google. Se ce l'avete già, potete aggiungerci come gestori? Se non ce l'avete, la prepariamo noi e voi la confermate. Non cambiamo niente senza farvi vedere prima l'anteprima. Un'ultima cosa: il vostro codice postale è 29121? Sul nostro sito risulta 29100 e lo vorremmo correggere.»
+
+**Cosa non ho verificato.** Se la scheda esiste: la ricerca web di questa sessione non la trova, ma non è Google. La categoria giusta: i 5 prodotti nel marketplace sono tutti alimentari bio (kefir, hummus, pesto, pudding), quindi «Negozio di alimenti biologici» è un'ipotesi da confermare col negozio.
+
+Cosa cambia: Pane Quotidiano, l'unico negozio vero che vende sul marketplace, ha un indirizzo identico su MyCity e su Google, e possiamo sistemargli categoria, orari di Natale e foto della scheda.
+Se va bene: il negozio ci aggiunge come gestori; l'AD prepara la scheda completa in anteprima e gliela manda da approvare; il codice postale si corregge nel marketplace dopo il suo sì.
+
+- **Colore:** 🔴 (messaggio a un negozio reale; la modifica della scheda Google vera e del suo indirizzo passa dal suo sì)
+- **Reparto:** seo
+- **Dettagli tecnici:** negozio `c0b240c0-2a86-4218-9d0f-5154f08ff929`, assente da `analisi_negozi`. Campo `profiles.store_address` = «Via Calzolai, 25, 29100 Piacenza PC» (SELECT dell'AD, 2026-12-11 12:18). Causa del canale Google vuoto: `mycity/lib/agenzia/analisi.ts:63-65`. Non duplica la card 265 (chiavi Google Places e DataForSEO): questa è il lavoro a mano sul solo negozio faro. Consegna: `consegne/seo/2026-12-11-schede-google-controllo-a-mano.md`. Lavoro trovato t-b2a5a7.
+
+---
+
+### 🔴 #349 — Decidi se contare le visite del sito senza cookie · ⏳ accodata 2026-12-11 12:10 · @cro
+
+Oggi MyCity non sa quante persone aprono il sito. Il registro delle visite conta solo chi dice sì alle statistiche, e dal 3 dicembre nessuno l'ha detto: 6 no, 0 sì.
+La proposta è un contatore che fa +1 per ogni pagina aperta, per giorno. Niente cookie, niente IP, niente codice del visitatore.
+Il legale dice che si può fare senza chiedere il consenso, con cinque condizioni, ed è sicuro all'80%. Serve una frase nuova nella cookie policy, da far validare a un legale abilitato.
+- «ok 349» vuol dire: cro e tech costruiscono il contatore in una richiesta sul sito, con la sua prova, più la frase per la cookie policy. Niente va online finché non unisci tu.
+- «no 349» vuol dire: si resta così, e il numero delle visite resta sconosciuto.
+
+Cosa cambia: dopo una settimana sai quante volte si apre la vetrina di Pane Quotidiano o la pagina di un prodotto, anche da chi rifiuta le statistiche.
+Se va bene: con il totale delle visite e gli ordini veri si calcola il tasso di conversione, cioè quanti visitatori su cento comprano. È il numero di cro, oggi impossibile da misurare.
+
+Dettagli: consegna `consegne/cro/2026-12-11-registro-visite.md` (prove, parere del legale con le condizioni). Il codice del filtro consenso: `app/api/track/route.ts:154`, `components/ActivityTracker.tsx:65`. Nessuna modifica al sito in questa corsa.
+
+---
+
+### 🔴 #348 — Decidi se i cinque ordini fermi del fornaio sono prove da annullare · ⏳ accodata 2026-12-11 12:07 · @dispatch
+
+**In parole semplici.** Questa carta serve a chiudere in una volta sola i 5 ordini aperti del fornaio Pane Quotidiano. Sono fermi da 10 a 28 giorni e valgono 72,55 € in contanti, mai incassati. Vengono tutti dallo stesso account cliente, che ha fatto 6 ordini su 6 nella storia del sito. Consegne riuscite: 0. Un ordine è entrato alle 02:23 di notte, un altro è stato accettato alle 02:51. L'unico fattorino iscritto è sospeso. Sono indizi di ordini di prova, non prove: solo tu sai di chi è quell'account. Dati letti dal database l'11/12 alle 12:02. Questa carta sostituisce e assorbe la #259, che copriva solo l'ordine del 13/11.
+
+**Cosa cambia per te.** Una risposta chiude tutti e 5. Attenzione: un annullo non è silenzioso. Per esempio, 5 annulli mandano al fornaio 5 email «ordine annullato», più un avviso nel sito. Anche il cliente riceve 5 email. Il fornaio è un negozio vero.
+
+**Cosa devi fare tu.** Rispondi con una riga: «tutti prova» (la mia raccomandazione), «tutti veri» oppure «misto: veri #…». Se «tutti prova»: avvisi il fornaio a voce, poi nella pagina Ordini dell'amministratore premi «Annulla» su ognuno e confermi. I prodotti tornano in vendita e non si muovono soldi. Se «tutti veri»: dal pannello oggi non si possono segnare consegnati. Il bottone «Chiudi la consegna» compare solo con un fattorino assegnato, quindi si passa dalla carta del giorno della chiave (#210). Lì approvi il fattorino, lui porta gli ordini e i contanti vanno interi al fornaio.
+
+**Cosa non ho verificato.** Non so se le email partono davvero in produzione: dipende dalla chiave del servizio email, che non ho letto. Non ho visto chi c'è dietro l'account. Il sito ha un controllo che annullerebbe da solo gli ordini mai accettati e scaduti, ma oggi è spento apposta, come tutti i lavori a orario del sito. Se lo accendi prima di decidere, i 3 ordini mai accettati si annullano da soli, con le stesse email.
+
+Cosa cambia: i 5 ordini del fornaio, 72,55 € in contanti mai incassati, escono dal sospeso; con «tutti prova» il fornaio e il cliente ricevono 5 email di annullo ciascuno.
+Se va bene: annulli i 5 ordini dalla pagina Ordini, gli ordini aperti tornano a 0 e i giri ripartono puliti dal primo ordine vero.
+
+Dettagli: file `consegne/dispatch/2026-12-11-cinque-ordini-aperti.md` · ordini 0d5c8c5c, c04fc6cc, a7a4dab6, 210f7d33, 0c967187 · seller c0b240c0 · user_id 9262fa38 · rotta `app/api/admin/orders/[id]/cancel/route.ts` → `lib/ordini/annulla.ts` · lavori a orario fermi finché `LAVORI_A_ORARIO` non vale `accesi` (`lib/cron/fermo-dei-lavori.ts`) · assorbe #259 · collegate #210, #330 · lavoro t-97e8c3, collegato t-b5a994.
 
 ---
 
@@ -59,6 +124,20 @@ Cosa cambia: cinque pagine del sito smettono di sembrare copie della home ai mot
 Se va bene: dopo l'unione, in 2-4 settimane Search Console e Bing Webmaster mostrano meno pagine doppie e meno «falsi 404».
 
 Dettagli: base mycity main 4234c20. ① `lib/env.ts:124` usa `DOMINIO_MYCITY` = `mycity-marketplace.com` senza www (`lib/contatti-pubblici.ts:59`); il dominio vero è col www (`lib/dominio-unico.ts:5`); nessun rimando www in `next.config.js`/`vercel.json` (consegne/devops-sre/2026-12-11-indirizzo-unico-e-intestazioni.md, con le card rosse su `next.config.js`, non accodate). ② Patch `consegne/frontend/2026-12-11-pagine-inesistenti-e-doppioni.patch` (6 file, +90 −3, `git apply --check` OK alle 12:17; prova vitest non eseguita): usare i testi di `consegne/copy/2026-12-11-titoli-e-descrizioni-pagine-fisse.md` al posto di quelli della patch. Poi, nello stesso ramo: noindex su /favorites, /lists, /shared-cart e su /search con parametri (frontend §2-4); le tre etichette di `consegne/seo/2026-12-11-dati-strutturati-e-canonical.md` (briciole delle categorie nel layout del server, stelle del negozio solo se la sezione recensioni è accesa `app/store/[id]/page.tsx:117`, niente `image: []`); le patch del mattino accessibility e platform-infra con le correzioni di `consegne/qa/2026-12-11-collaudo-patch-seo.md` (manca la prova che fallisce senza la patch). Il 404 vero (togliere `app/loading.tsx`) è una scelta tua, non entra. Le 7 risposte pronte di `consegne/guide-e-aiuto/2026-12-11-domande-che-la-gente-fa-ai-motori.md` entrano solo dopo la card #325 (la frase del prezzo ai negozi dice ancora il 10%). Non tocca `app/sitemap.ts`, `app/robots.ts`, `lib/negozi-di-prova.ts` (sono nella 437).
+
+---
+
+### 🔴 #346 — Fai firmare agli agenti un impegno di riservatezza prima della fila delle attività · ⏳ accodata 2026-12-11 11:25 · @dpo
+
+Ogni agente ha sul telefono la fila dei posti da visitare: 671 attività, di cui 89 col numero di telefono. Molte sono ditte di una persona sola, quindi quel numero è un dato personale del titolare. Oggi l'agente entra spuntando solo condizioni e privacy: nessun foglio gli dice cosa può fare con quei numeri. Il testo dell'impegno è pronto, si legge in un minuto. Prima servono 4 tue risposte, una parola ciascuna: lavorano da soli sotto le tue istruzioni? vuoi una penale? la firma chiude tutte le 6 pagine dell'agente o solo la fila? il telefono si vede solo dopo «Ci vado io»?
+- «ok 346» con le 4 risposte: il reparto tecnico costruisce la seconda spunta e la porta chiusa su un ramo di prova del sito. Niente va online.
+- La modifica al database (la categoria nuova nel registro dei consensi) la applichi tu, prima del codice. Al contrario la fila si chiude per tutti.
+- Prima dell'uso vero, il testo va riletto da un avvocato o da un DPO abilitato: l'hanno scritto due senior, non un professionista.
+
+Cosa cambia: i 4 agenti attivi, al primo accesso dopo la modifica, firmano prima di rivedere le 671 attività. Ogni firma resta a verbale con giorno, ora e versione del testo: è la prova da mostrare al Garante.
+Se va bene: con le tue 4 risposte preparo la richiesta di unione del sito con le sue prove; tu applichi la modifica al database e unisci.
+
+Dettagli: `consegne/dpo/2026-12-11-impegno-riservatezza-agenti.md` (testo dell'impegno in sezione 2, specifica e prove in sezione 3, domande in sezione 5). Codice letto: `app/invito-agente/InvitoAgente.tsx` 121-122, `app/api/invito-agente/attiva/route.ts`, `lib/agenti/rotta.ts` (`conAgente`, 6 rotte), `lib/agenti/clienti.ts` 64 e 79 (il telefono arriva a ogni agente anche sulle attività prese da altri). Vincolo `consent_log_categoria_check` in `migrations/127_minori_22_agosto.sql` 695-699: serve una migrazione per `riservatezza_agenti` (rossa). Numeri: database letto 2026-12-11 11:11 (Piacenza). Lavoro trovato t-103b31. Collegati, non doppi: t-acb868 (informativa: chi riceve la fila e da dove viene) e t-fbf8f2 (registro dei trattamenti).
 
 ---
 
@@ -169,70 +248,6 @@ Se va bene: lunedì 28/12 il primo cruscotto, e sapremo se Google conosce la pag
 Dettagli: passi completi in `consegne/seo/2026-12-11-seo-chi-fa-cosa-e-quando.md` §«I passi di Search Console». Proprietà di tipo Dominio (copre www e senza www). Nessuna chiave API: quella resta una decisione separata. Origine: piano del 9/12 punto 4.8, `consegne/seo/2026-12-09-prima-pagina-google-dieci-senior.md`.
 
 Nota dell'AD, 2026-12-11 12:05. Dopo la correzione di Nicola delle 11:55 (la SEO è il motore di ricerca in generale, non Maps), questa card resta la prima mossa e vale per Google e per Bing insieme. Il senior seo aggiunge un passo: dopo l'importazione su Bing Webmaster, apri il riquadro «AI Performance». Dice quando Copilot e le risposte AI di Bing citano le nostre pagine. Piano: `consegne/seo/2026-12-11-seo-motori-di-ricerca-non-maps.md`, punto 2.d.
-### 🔴 #346 — Fai firmare agli agenti un impegno di riservatezza prima della fila delle attività · ⏳ accodata 2026-12-11 11:25 · @dpo
-
-Ogni agente ha sul telefono la fila dei posti da visitare: 671 attività, di cui 89 col numero di telefono. Molte sono ditte di una persona sola, quindi quel numero è un dato personale del titolare. Oggi l'agente entra spuntando solo condizioni e privacy: nessun foglio gli dice cosa può fare con quei numeri. Il testo dell'impegno è pronto, si legge in un minuto. Prima servono 4 tue risposte, una parola ciascuna: lavorano da soli sotto le tue istruzioni? vuoi una penale? la firma chiude tutte le 6 pagine dell'agente o solo la fila? il telefono si vede solo dopo «Ci vado io»?
-- «ok 346» con le 4 risposte: il reparto tecnico costruisce la seconda spunta e la porta chiusa su un ramo di prova del sito. Niente va online.
-- La modifica al database (la categoria nuova nel registro dei consensi) la applichi tu, prima del codice. Al contrario la fila si chiude per tutti.
-- Prima dell'uso vero, il testo va riletto da un avvocato o da un DPO abilitato: l'hanno scritto due senior, non un professionista.
-
-Cosa cambia: i 4 agenti attivi, al primo accesso dopo la modifica, firmano prima di rivedere le 671 attività. Ogni firma resta a verbale con giorno, ora e versione del testo: è la prova da mostrare al Garante.
-Se va bene: con le tue 4 risposte preparo la richiesta di unione del sito con le sue prove; tu applichi la modifica al database e unisci.
-
-Dettagli: `consegne/dpo/2026-12-11-impegno-riservatezza-agenti.md` (testo dell'impegno in sezione 2, specifica e prove in sezione 3, domande in sezione 5). Codice letto: `app/invito-agente/InvitoAgente.tsx` 121-122, `app/api/invito-agente/attiva/route.ts`, `lib/agenti/rotta.ts` (`conAgente`, 6 rotte), `lib/agenti/clienti.ts` 64 e 79 (il telefono arriva a ogni agente anche sulle attività prese da altri). Vincolo `consent_log_categoria_check` in `migrations/127_minori_22_agosto.sql` 695-699: serve una migrazione per `riservatezza_agenti` (rossa). Numeri: database letto 2026-12-11 11:11 (Piacenza). Lavoro trovato t-103b31. Collegati, non doppi: t-acb868 (informativa: chi riceve la fila e da dove viene) e t-fbf8f2 (registro dei trattamenti).
-### 🔴 #348 — Decidi se i cinque ordini fermi del fornaio sono prove da annullare · ⏳ accodata 2026-12-11 12:07 · @dispatch
-
-**In parole semplici.** Questa carta serve a chiudere in una volta sola i 5 ordini aperti del fornaio Pane Quotidiano. Sono fermi da 10 a 28 giorni e valgono 72,55 € in contanti, mai incassati. Vengono tutti dallo stesso account cliente, che ha fatto 6 ordini su 6 nella storia del sito. Consegne riuscite: 0. Un ordine è entrato alle 02:23 di notte, un altro è stato accettato alle 02:51. L'unico fattorino iscritto è sospeso. Sono indizi di ordini di prova, non prove: solo tu sai di chi è quell'account. Dati letti dal database l'11/12 alle 12:02. Questa carta sostituisce e assorbe la #259, che copriva solo l'ordine del 13/11.
-
-**Cosa cambia per te.** Una risposta chiude tutti e 5. Attenzione: un annullo non è silenzioso. Per esempio, 5 annulli mandano al fornaio 5 email «ordine annullato», più un avviso nel sito. Anche il cliente riceve 5 email. Il fornaio è un negozio vero.
-
-**Cosa devi fare tu.** Rispondi con una riga: «tutti prova» (la mia raccomandazione), «tutti veri» oppure «misto: veri #…». Se «tutti prova»: avvisi il fornaio a voce, poi nella pagina Ordini dell'amministratore premi «Annulla» su ognuno e confermi. I prodotti tornano in vendita e non si muovono soldi. Se «tutti veri»: dal pannello oggi non si possono segnare consegnati. Il bottone «Chiudi la consegna» compare solo con un fattorino assegnato, quindi si passa dalla carta del giorno della chiave (#210). Lì approvi il fattorino, lui porta gli ordini e i contanti vanno interi al fornaio.
-
-**Cosa non ho verificato.** Non so se le email partono davvero in produzione: dipende dalla chiave del servizio email, che non ho letto. Non ho visto chi c'è dietro l'account. Il sito ha un controllo che annullerebbe da solo gli ordini mai accettati e scaduti, ma oggi è spento apposta, come tutti i lavori a orario del sito. Se lo accendi prima di decidere, i 3 ordini mai accettati si annullano da soli, con le stesse email.
-
-Cosa cambia: i 5 ordini del fornaio, 72,55 € in contanti mai incassati, escono dal sospeso; con «tutti prova» il fornaio e il cliente ricevono 5 email di annullo ciascuno.
-Se va bene: annulli i 5 ordini dalla pagina Ordini, gli ordini aperti tornano a 0 e i giri ripartono puliti dal primo ordine vero.
-
-Dettagli: file `consegne/dispatch/2026-12-11-cinque-ordini-aperti.md` · ordini 0d5c8c5c, c04fc6cc, a7a4dab6, 210f7d33, 0c967187 · seller c0b240c0 · user_id 9262fa38 · rotta `app/api/admin/orders/[id]/cancel/route.ts` → `lib/ordini/annulla.ts` · lavori a orario fermi finché `LAVORI_A_ORARIO` non vale `accesi` (`lib/cron/fermo-dei-lavori.ts`) · assorbe #259 · collegate #210, #330 · lavoro t-97e8c3, collegato t-b5a994.
-### 🔴 #349 — Decidi se contare le visite del sito senza cookie · ⏳ accodata 2026-12-11 12:10 · @cro
-
-Oggi MyCity non sa quante persone aprono il sito. Il registro delle visite conta solo chi dice sì alle statistiche, e dal 3 dicembre nessuno l'ha detto: 6 no, 0 sì.
-La proposta è un contatore che fa +1 per ogni pagina aperta, per giorno. Niente cookie, niente IP, niente codice del visitatore.
-Il legale dice che si può fare senza chiedere il consenso, con cinque condizioni, ed è sicuro all'80%. Serve una frase nuova nella cookie policy, da far validare a un legale abilitato.
-- «ok 349» vuol dire: cro e tech costruiscono il contatore in una richiesta sul sito, con la sua prova, più la frase per la cookie policy. Niente va online finché non unisci tu.
-- «no 349» vuol dire: si resta così, e il numero delle visite resta sconosciuto.
-
-Cosa cambia: dopo una settimana sai quante volte si apre la vetrina di Pane Quotidiano o la pagina di un prodotto, anche da chi rifiuta le statistiche.
-Se va bene: con il totale delle visite e gli ordini veri si calcola il tasso di conversione, cioè quanti visitatori su cento comprano. È il numero di cro, oggi impossibile da misurare.
-
-Dettagli: consegna `consegne/cro/2026-12-11-registro-visite.md` (prove, parere del legale con le condizioni). Il codice del filtro consenso: `app/api/track/route.ts:154`, `components/ActivityTracker.tsx:65`. Nessuna modifica al sito in questa corsa.
-### 🔴 #350 — Chiedi a Pane Quotidiano l'accesso alla sua scheda Google e la conferma del codice postale · ⏳ accodata 2026-12-11 12:21 · @seo
-
-**In parole semplici.** La scheda Google è il riquadro che compare su Google Maps quando qualcuno cerca un negozio. Quella di Pane Quotidiano non l'ha mai letta nessuno. Il flusso automatico non può: aspetta la tua decisione sui costi di Google (card 265). Il controllo a mano dell'11/12 non è riuscito: questa sessione non può aprire google.com. Nel frattempo è emerso un errore vero: nel marketplace Pane Quotidiano ha il codice postale 29100. Via Calzolai sta nel 29121, come un'altra attività registrata al civico 24.
-
-**Cosa devi fare tu.** Prima, se puoi, due minuti su Google Maps dal telefono: cerca «Pane Quotidiano Via Calzolai Piacenza» e guarda se c'è la scheda, con che nome, indirizzo, categoria e orari. Poi scrivi «ok 350» e il messaggio qui sotto parte al negozio su WhatsApp.
-
-Testo per il negozio (WhatsApp): «Buongiorno! Per aiutarvi a farvi trovare su Google Maps da chi cerca i vostri prodotti in centro, ci servirebbe un'occhiata alla vostra scheda Google. Se ce l'avete già, potete aggiungerci come gestori? Se non ce l'avete, la prepariamo noi e voi la confermate. Non cambiamo niente senza farvi vedere prima l'anteprima. Un'ultima cosa: il vostro codice postale è 29121? Sul nostro sito risulta 29100 e lo vorremmo correggere.»
-
-**Cosa non ho verificato.** Se la scheda esiste: la ricerca web di questa sessione non la trova, ma non è Google. La categoria giusta: i 5 prodotti nel marketplace sono tutti alimentari bio (kefir, hummus, pesto, pudding), quindi «Negozio di alimenti biologici» è un'ipotesi da confermare col negozio.
-
-Cosa cambia: Pane Quotidiano, l'unico negozio vero che vende sul marketplace, ha un indirizzo identico su MyCity e su Google, e possiamo sistemargli categoria, orari di Natale e foto della scheda.
-Se va bene: il negozio ci aggiunge come gestori; l'AD prepara la scheda completa in anteprima e gliela manda da approvare; il codice postale si corregge nel marketplace dopo il suo sì.
-
-- **Colore:** 🔴 (messaggio a un negozio reale; la modifica della scheda Google vera e del suo indirizzo passa dal suo sì)
-- **Reparto:** seo
-- **Dettagli tecnici:** negozio `c0b240c0-2a86-4218-9d0f-5154f08ff929`, assente da `analisi_negozi`. Campo `profiles.store_address` = «Via Calzolai, 25, 29100 Piacenza PC» (SELECT dell'AD, 2026-12-11 12:18). Causa del canale Google vuoto: `mycity/lib/agenzia/analisi.ts:63-65`. Non duplica la card 265 (chiavi Google Places e DataForSEO): questa è il lavoro a mano sul solo negozio faro. Consegna: `consegne/seo/2026-12-11-schede-google-controllo-a-mano.md`. Lavoro trovato t-b2a5a7.
-### 🟡 #352 — Decidi se tenere in sospeso o archiviare due idee ferme per Pane Quotidiano · ⏳ accodata 2026-12-11 12:22 · @builder-automazioni
-
-Ho smistato un file di mosse che il Pannello non mostrava: 39 voci scritte fra l'1 luglio e il 24 agosto. 36 su 39 erano superate o già passate da te. Restano due idee, mai arrivate su una tua card, tutte e due per Pane Quotidiano:
-- A. Il kit per la vetrina: QR in cassa, adesivo sul vetro, sacchetti col marchio. I file sono pronti. Manca il preventivo della tipografia: la spesa la firmi tu, dopo.
-- B. Il bollino «Negozio verificato»: cinque criteri scritti a luglio. Sono identità vera, negozio attivo, pagamenti sicuri, consegna provata, regole rispettate. Pane Quotidiano non li passa ancora: oggi alle 12:23 carta e versamenti sono spenti, e gli ordini consegnati sono 0 su 6 (letti dal database).
-Tutte e due aspettano la stessa cosa: il primo ordine vero consegnato. «ok 352 A,B» le tiene in sospeso fino a quel giorno. «no 352» le archivia. Si può scegliere una lettera sola.
-
-Cosa cambia: con il sì, il giorno del primo ordine consegnato di Pane Quotidiano ti arrivano subito le card della stampa e del bollino, senza ripartire da zero.
-Se va bene: quel giorno chiedo un preventivo a una tipografia di Piacenza e ricontrollo i cinque criteri del bollino sui dati veri.
-
-Dettagli: erano A35 (kit) e A24 + A39 (bollino) in `MyCity-Vault/90-Memoria-AI/AZIONI-PRONTE.md`. I rimandi «#38», «#48», «#49», «#51» dentro quei blocchi usano la numerazione di luglio, oggi riusata da altre card. File pronti: `consegne/vendite/2026-07-20-playbook-capillarita.md`, `consegne/trust-safety/2026-07-20-playbook-badge-negozio-verificato.md`. Non ricontrollato oggi: se il sito mostra ancora «Verificato» a tutti i negozi (difetto scritto in A39 a luglio). Ricontrollato dall'AD l'11/12 alle 12:23 sul database del marketplace: `stripe_charges_enabled` e `stripe_payouts_enabled` false, 0 ordini `DELIVERED` su 6 del venditore. Smistamento intero: `consegne/builder-automazioni/2026-12-11-voci-ferme-azioni-pronte.md`.
 
 ---
 
