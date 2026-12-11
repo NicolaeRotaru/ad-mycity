@@ -1,7 +1,7 @@
 ---
 tipo: lavoro-aperto
 fonte: AD digitale
-aggiornato: 2026-12-11 10:35
+aggiornato: 2026-12-11 16:55
 regola: si legge PRIMA di cercare cosa manca; si aggiorna a ogni lavoro che si apre o si chiude
 ---
 
@@ -30,7 +30,9 @@ La pagina dice com'era il lavoro il 31 ottobre alle 01:45. Ogni voce va riletta 
 
 ## 1 · Cose che toccano a te
 
-**Difetti del sito: la campagna parte a sessioni separate.** Aperta il 2026-12-11 alle 10:35, aggiornata alle 11:40. Fra le 10:40 e le 11:00 hai firmato le prove comuni e le migrazioni. Hai scelto le sessioni separate. Hai chiesto di lavorare tutte le voci che non aspettano la tua firma. L'onda 1 dà 142 difetti minori a 10 riparatori, con un tetto di 500 $. L'atteso è circa 175 chiusi in tutto, fra 121 e 249. Tocca a te: confermare il tetto di campagna di 2.400 $. Poi rispondere alle 138 voci che aspettano te, 20 alla volta in questa chat. Quaderno della regia: `consegne/riparazioni/2026-12-11-duecento/REGIA.md`. Analisi: `analisi-prima.md`; domande: `per-nicola.md` e `risposte-domande.tsv`, nella stessa cartella.
+**Difetti del sito: l'onda 1 è finita, parte l'onda 2.** Aperta il 2026-12-11 alle 10:35, aggiornata alle 16:55. L'onda 1 ha dato 142 difetti a 10 riparatori: ne reggono 80, per circa 374 $. Lavorando sono nati 99 difetti nuovi, tutti minori. Alle 16:54 hai confermato il tetto di campagna di 2.400 $. L'onda 2 ha 45 difetti e un tetto di 190 $, e la guida la regia quinto. Le migrazioni restano ferme finché non unisci prima mycity#446 e poi ad-mycity#1364. Tocca a te: le tre firme, le domande 5, 9, 11, 12, 20 e 21, il quarto collaudo sui nomi delle migrazioni (circa 5 $) e l'esenzione scaduta. Quaderno della regia: `consegne/riparazioni/2026-12-11-duecento/REGIA.md`; domande: `per-nicola.md` e `risposte-domande.tsv`, nella stessa cartella.
+
+**Difetti della macchina: 50 riparati, aspettano che tu unisca ad-mycity#1365** (aperto 2026-12-11 14:05). Sono 31 riparati per intero e 19 a metà. Riparando ne sono nati 47, 4 gravi, registrati aperti. Unire vuol dire anche pubblicare il Pannello. Le decisioni che restano a te sono nella chat dell'AD dell'11/12 alle 14:05, dalle chiavi di Stripe alle card vecchie da archiviare.
 
 **Partita IVA: niente incassi finché non la apri (aperto 2026-12-10 13:02, scelta fatta 2026-12-11 00:10).** Il 10/12 alle 12:50 hai risposto a contabilita: clienti veri solo Pane Quotidiano e SDG, il resto prove; partita IVA solo a 5.000 € di fatturato. Contabilita e il commercialista della squadra dicono che quella soglia vale per il lavoro occasionale, non per un'impresa. L'11/12 verso le 00:10 hai scelto la strada B: niente canoni, niente 10%, contanti interi al negozio. È nel registro dei fatti, e i senior che c'entrano sono stati svegliati. Tocca a te: portare a un commercialista abilitato la domanda della card #330, e rispondere a tre domande. ① I 5.000 € sono all'anno, al mese o in tutto? ② SDG ha già una partita IVA sua? ③ I 6 ordini di Pane Quotidiano, tutti dallo stesso compratore, sono prove? Aggiornato alle 14:10: otto senior hanno letto la notizia e i loro testi sono entrati nelle card #330, #325, #297, #288 e #188. Con la B le tre voci del registro che si contraddicevano sono sospese: il contante dal secondo mese, il listino che faceva pagare in contanti e il 10% tolto dal bonifico. Aggiornato l'11/12 alle 00:30: hanno risposto tutti e 8 i senior della strada B, e altri quattro fatti sono allineati al «niente 10%», col secondo giro. Restano tre cose aperte. Primo: il codice del sito trattiene ancora il 10%, e va messo a zero in un ramo prima di accendere la carta. Secondo: cosa paga il cliente per la consegna con la B, e a chi va l'euro della veloce. Terzo: le card #322 e #317, dove growth consiglia di fermare il buono da 5 euro e di non promettere compensi.
 
