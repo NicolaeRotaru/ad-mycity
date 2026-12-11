@@ -2230,7 +2230,7 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 - **Colore:** 🔴. Il noleggio della scheda su vast.ai spende soldi veri.
 - **Contenuto:** il preventivo con tre strade e il programma che rifà il conto, in consegne/video/2026-12-11-video-10-minuti/PREVENTIVO.md e preventivo.mjs. Tutto in movimento costa circa 58 $, metà movimento e metà foto circa 34 $, solo foto mosse circa 9 $. La prova consigliata dura 30 secondi: 5 scene in movimento e 5 foto, circa 1,85 $ e circa 1 ora e 45 di scheda, col generatore di oggi. Sul credito vast.ai ci sono 16,73 $ (11/12 15:05).
 - **Cosa cambia:** la prova misura due cose che oggi sono stime: quanto dura portare una clip a 1080p e quante scene AI vanno buttate. Con quelle misure il prezzo dei 10 minuti diventa un numero vero, prima di spendere i 30-60 $ del video intero.
-- **Se va bene:** rispondi con tre cose: a cosa serve il video (chi lo guarda, dove esce), la strada (A, B o C) e «ok prova video 2 $». Faccio scrivere testo e scaletta del primo capitolo dai senior, lancio la prova e ti mando la clip con il costo letto dal credito. Poi propongo le modifiche al generatore per il video lungo, in una PR.
+- **Se va bene:** rispondi con tre cose. La prima: a cosa serve il video, cioè chi lo guarda e dove esce. La seconda: la strada scelta, A, B o C. La terza: «ok prova video 2 $». Faccio scrivere testo e scaletta del primo capitolo dai senior, lancio la prova e ti mando la clip con il costo letto dal credito. Poi propongo le modifiche al generatore per il video lungo, in una PR.
 
 ---
 
