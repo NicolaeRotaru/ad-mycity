@@ -1,21 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 20:32",
+  "aggiornato": "2026-12-11 20:44",
   "scansioni": [
-    {
-      "quando": "2026-11-17 08:35",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "Riletto dopo l'unione delle richieste #953, #974 e #955 (17/11): la sezione «L'elenco delle sessioni» del 14/11 diceva «/effort ultracode per chi scrive codice», scavalcata dalla regola 5 del 15/11 (ultracode solo con grave, bloccante o tocco a soldi, dati o permessi). Corretta nello stesso lotto. Il punto «il prompt porta dentro per intero» di F1 regge: la sezione Ultra Code Extra dice che quel testo va nel primo send_message.",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "1a572d6b2dc7"
-      }
-    },
     {
       "quando": "2026-11-17 16:30",
       "casa": "macchina",
@@ -7560,6 +7546,21 @@
       "nota": "Ritoccato solo l'orario del commento (20:20 diventa 20:14, l'ora vera della modifica). Le 62 righe di DESTINAZIONE sono invariate; allocazione-check esce 0 con 3 non classificati su 13.",
       "file": {
         "cervello/allocazione-check.mjs": "823679a4112a",
+        "cervello/censimento-macchina.mjs": "f6e1c4a169df"
+      }
+    },
+    {
+      "quando": "2026-12-11 20:44",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "58f647d59a66",
         "cervello/censimento-macchina.mjs": "f6e1c4a169df"
       }
     }
