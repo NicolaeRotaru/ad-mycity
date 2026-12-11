@@ -46,7 +46,6 @@ type Walker = { nm: string; pts: { x: number; y: number }[]; t0: number; v: numb
 /** Quello che il disegno legge, oltre alla pianta e ai dati vivi (gli stessi campi di `opzioni()` del prototipo). */
 export type OpzioniPianta = {
   sel: string | null;
-  colleghi: string[];
   match: Record<string, true> | null;
   filtro: string | null;
   heat: boolean;
@@ -410,7 +409,6 @@ const Pianta = forwardRef<PiantaHandle, Props>(function Pianta({ sede, opzioni, 
           s.vista ? `${s.vista.k},${s.vista.ox},${s.vista.oy}` : "",
           s.hover,
           o.sel,
-          o.colleghi.join(),
           o.match ? Object.keys(o.match).join() : "",
           o.filtro,
           o.heat,
