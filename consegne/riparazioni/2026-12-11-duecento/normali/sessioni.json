@@ -31,11 +31,11 @@
    "onda": 1,
    "titolo": "N03",
    "partenza": "2026-12-11 10:12",
-   "punta": "54e4b1be661ff41ffdb2ca03e16144c93449d8ec",
-   "testa": "300541fc8267a017f77f6992a99bc6335c9c8efe",
+   "punta": "4e4e1012994fb8887ada662af8a77f15eb3a4154",
+   "testa": "8dba2b70cafff3af961c62388584210d04ba3d7a",
    "finita": true,
-   "costo_usd": 23.34,
-   "giro_correzione": "12:24 strada C: 001 tolta con due revert (non_fatto), 004 parziale, 009 parziale con serve_file_altrui; ricollaudo dei revert a K03 2.0"
+   "costo_usd": 25.37,
+   "giro_correzione": "chiuso 12:36 (strada C): 001 e 002 tolte col revert, 004 e 009 parziali; ricollaudo a K03 2.0"
   },
   "R04": {
    "id": "session_015BmpnYqcC7VTxCH4ZT1JF1",
