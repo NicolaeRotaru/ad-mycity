@@ -1,7 +1,7 @@
 ---
 tipo: consegna
 reparto: cro
-data: 2026-12-11 12:20
+data: 2026-12-11 12:15
 lavoro: t-8e1252
 colore: giallo
 ---
@@ -25,7 +25,10 @@ I dati dei clienti non si cancellano: si smette solo di mostrarli e di mandarli 
 Guardare la richiesta di unione sul sito e decidere se unirla. Unirla pubblica subito il sito vero.
 
 ## Cosa non ho verificato
-Vedi il fondo: l'esito delle prove automatiche è scritto lì così com'è uscito.
+Le prove automatiche non sono girate in questa sessione.
+La rete di questa sessione blocca il registro dei pacchetti (registry.npmjs.org): le dipendenze del sito non si installano.
+Le prove girano nel controllo automatico della richiesta di unione: va unita solo se quel controllo è verde.
+Non ho visto la prova diventare rossa togliendo la correzione: lo dice la lettura del codice, non un comando.
 
 ## Il motivo, ricontrollato
 Letto dal database l'11/12 alle 12:05 (ora di Piacenza), solo lettura.
@@ -44,3 +47,13 @@ Letto dal database l'11/12 alle 12:05 (ora di Piacenza), solo lettura.
 La regola di casa è «non si cancella mai niente, si archivia». Il carrello è del cliente.
 Una pulizia diretta sul database sarebbe una scrittura su dati non nostri: non la fa questa corsa.
 La correzione filtra al momento della lettura: il dato resta, l'errore sparisce.
+
+## Dettagli tecnici
+- Rotta corretta: `app/api/cron/abandoned-carts/route.ts` (repo mycity, ramo `claude/vibrant-planck-9zvqfb`).
+  Una sola lettura `products (id, status)` per tutti i candidati; in email restano le righe con prodotto `available`;
+  carrello senza righe vive → `chiudiSenzaEmail` (stesso segno dei carrelli senza consenso); lettura fallita → nessuna email, `errors+1`.
+- Prova: `tests/unit/il-promemoria-del-carrello-non-elenca-prodotti-tolti.test.ts` (4 casi).
+- Comando: `npx vitest run tests/unit/il-promemoria-del-carrello-non-elenca-prodotti-tolti.test.ts tests/unit/minori-s03-carrelli-abbandonati.test.ts tests/unit/riparazione-r30-carrelli-chiusi-senza-email.test.ts tests/unit/il-promemoria-del-carrello-parte-una-volta-e-in-tempo.test.ts tests/unit/riparazione-r03-rilascio-segno-carrello.test.ts`
+- Controprova da fare: `git stash push app/api/cron/abandoned-carts/route.ts`, rilanciare la prova nuova (attesi rossi i casi 1, 2 e 4), `git stash pop`.
+- Righe di `cart_data` senza `id` escono dall'email: oggi nel database tutte le righe hanno `id` (letto alle 12:05).
+
