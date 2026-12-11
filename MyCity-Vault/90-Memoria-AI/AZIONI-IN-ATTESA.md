@@ -31,6 +31,27 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #340 — Annulla i 5 ordini fermi di Pane Quotidiano dopo aver confermato che sono prove · ⏳ accodata 2026-12-11 12:13 · @operations
+
+Nel sito ci sono 5 ordini mai chiusi, tutti di Pane Quotidiano e tutti dello stesso account compratore. Valgono 72,55 € in contanti, nessun euro incassato. Il più vecchio è fermo dal 13/11, cioè da 27 giorni. Il più nuovo è fermo dall'1/12, da 9 giorni. Questa carta assorbe la #259, che riguardava solo quello del 13/11.
+
+Gli indizi dicono che sono prove. L'account è nato il 24/05, prima che il negozio entrasse. L'ordine del 21/11 è stato accettato il 23/11 alle 02:51, di notte. Quello del 13/11 è stato accettato e segnato pronto a 9 secondi di distanza. Il primo ordine è già annullato da luglio. Consegnati: 0 su 6. Sono indizi, non prove: solo tu sai se l'account è tuo.
+
+Attenzione a un punto: annullare non è muto. Pane Quotidiano, che è un negozio vero, riceve per ognuno dei 5 ordini una notifica nel sito e un'email «Ordine annullato». Nel sito non c'è un modo per spegnerle. Anche l'account compratore riceve gli stessi avvisi. Per questo ti suggerisco di avvisare tu il titolare prima, a voce.
+
+Cosa devi fare, in quattro passi. Primo: conferma che l'account è tuo e che sono prove. Secondo: avvisa il negozio. Terzo: entra come amministratore in Ordini e clicca «Annulla» sulla riga di ogni ordine, uno alla volta, 5 volte. Quarto: controlla che gli annullati siano 6 e che i pezzi siano tornati in magazzino. I passi completi sono nel file indicato sotto.
+
+Se uno è un cliente vero, non annullarlo: l'annullo non si disfa e il cliente leggerebbe solo «Ordine annullato».
+
+Di quanto fidarti: gli ordini li ho letti dal database oggi alle 12:10. Che l'annullo avvisi il negozio l'ho visto nel codice del sito aggiornato a stamattina, non provato. Non so se i pezzi in magazzino erano già stati corretti a mano.
+
+Cosa cambia: i 5 ordini da 72,55 € diventano annullati, il pannello Ordini si pulisce, la merce torna in magazzino e Pane Quotidiano riceve 5 avvisi. Nessun soldo si muove.
+Se va bene: chiudo anche la #259 e verifico perché la scadenza automatica degli ordini mai accettati non li ha chiusi da sola.
+
+Dettagli: consegne/operations/2026-12-11-annullare-ordini-prova-pane-quotidiano.md · profilo compratore 9262fa38 · ordini 0d5c8c5c, c04fc6cc, a7a4dab6, 210f7d33, 0c967187 · rotta `POST /api/admin/orders/[id]/cancel`, avviso al negozio in `lib/ordini/annulla.ts` (avvisaIlNegozioDellAnnullo) · lavoro t-85f9a0 · lavoro collegato t-c1e084 (scadenza automatica).
+
+---
+
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
 I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare adesso: un ordine fermo, un lavoro trovato, una promessa scaduta. Oggi è tutto costruito e spento. Si accende in due tempi.
@@ -1053,6 +1074,8 @@ Dettagli: quaderno `consegne/riparazioni/2026-11-12-sito-tutto/REGIA-ONDA-5.md`,
 ---
 
 ### 🟡 #259 — Dimmi cosa fare dell'ordine del 13 novembre, fermo nel negozio da venerdì · ⏳ accodata 2026-11-16 01:41 · @operations
+
+**Aggiornamento 2026-12-11 12:13:** l'ordine del 13/11 è ancora fermo a «pronto», e accanto ce ne sono altri 4 dello stesso account. La strada (a) ora sta nella carta #340, che li prende tutti e 5 insieme.
 
 **Numero cambiato il 17/11:** nella richiesta del giro del 16/11 (#974) questa carta era la #256. Quel numero era già della carta dell'onda 3, accodata il 15/11 alle 11:35, e la 257 e la 258 sono nate dopo. Il primo numero libero è 259.
 
