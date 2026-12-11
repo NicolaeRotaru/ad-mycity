@@ -27,7 +27,7 @@ Detto in un altro modo: invece di un piano in più, hai una lista corta di cose 
 Tre cose, in quest'ordine.
 Prima: collegare il sito a Search Console entro mercoledì 16/12, circa 10 minuti, i passi sono più sotto.
 Seconda: chiedere al titolare di Pane Quotidiano il sì sulla descrizione nuova, entro sabato 19/12.
-Terza: firmare le correzioni piccole del codice quando il senior tech apre il ramo, entro venerdì 18/12.
+Terza: scrivere «vai» per le correzioni piccole del codice, già pronte in una patch, e unire il ramo entro venerdì 18/12.
 
 ## Cosa non ho verificato
 Il sito vero non l'ho aperto: la rete di questa sessione lo blocca. Quello che dico sul sito viene dal codice.
@@ -97,7 +97,7 @@ Senza il sì del titolare, la descrizione non si pubblica.
 
 ## Card pronte per la coda
 
-### 🟡 #NNN — Collega il sito a Search Console e manda a Google la mappa del sito · ⏳ accodata 2026-12-11 10:28 · @seo
+### 🟡 #340 — Collega il sito a Search Console e manda a Google la mappa del sito · ⏳ accodata 2026-12-11 10:28 · @seo
 
 **In parole semplici.** Search Console è lo strumento gratuito di Google che dice quante pagine di MyCity conosce e quante volte le mostra. Non è mai stato collegato. Senza, nessuno sa se Google ci ha visti.
 
@@ -114,7 +114,7 @@ Dettagli: passi completi in `consegne/seo/2026-12-11-seo-chi-fa-cosa-e-quando.md
 
 ---
 
-### 🔴 #NNN — Chiedi al titolare di Pane Quotidiano il sì sulla descrizione nuova del negozio · ⏳ accodata 2026-12-11 10:28 · @seo
+### 🔴 #341 — Chiedi al titolare di Pane Quotidiano il sì sulla descrizione nuova del negozio · ⏳ accodata 2026-12-11 10:28 · @seo
 
 **In parole semplici.** La vetrina di Pane Quotidiano dice che vende pane e miele biologico. Nel catalogo online invece non c'è né pane né miele: ci sono cinque prodotti biologici da frigo, a partire dal kefir. Il testo nuovo racconta quello che c'è davvero. Lo avevi approvato il 6/7, ma non è mai stato scritto.
 
@@ -131,20 +131,20 @@ Dettagli: testo in `consegne/seo/2026-12-11-seo-chi-fa-cosa-e-quando.md` §«La 
 
 ---
 
-### 🟡 #NNN — Firma le correzioni piccole del codice che aiutano Google a leggere il sito · ⏳ accodata 2026-12-11 10:28 · @seo
+### 🟡 #342 — Firma le correzioni piccole del codice che aiutano Google a leggere il sito · ⏳ accodata 2026-12-11 10:28 · @seo
 
-**In parole semplici.** Il senior tech sta preparando correzioni piccole al codice. Nella mappa del sito c'è ancora il negozio finto, perché il codice lo cerca con un numero che non è il suo. Le regole per i motori non chiudono tre pagine private, per esempio i preferiti.
+**In parole semplici.** Le correzioni sono pronte in un file, controllate ma non ancora provate coi test. Nella mappa del sito c'è ancora il negozio finto, perché il codice lo cerca con un numero che non è il suo. La mappa dà a Google anche la ricerca interna e i negozi senza prodotti. Le regole per i motori non chiudono tre pagine private, per esempio i preferiti.
 
-**Cosa cambia per te.** Google riceve una mappa pulita e non perde tempo su pagine che non devono comparire. Il sito vero non cambia finché tu non unisci il ramo.
+**Cosa cambia per te.** Google riceve una mappa pulita: oggi i negozi dentro sarebbero Pane Quotidiano e SDG Agenzia, senza il negozio di prova. Il sito vero non cambia finché tu non unisci.
 
-**Cosa devi fare tu.** Quando il senior tech apre il ramo, guarda l'anteprima e unisci entro venerdì 18/12. Se qualcosa non ti torna, scrivilo nella richiesta e non unire.
+**Cosa devi fare tu.** Scrivi «vai» nella chat dell'Ufficio sulla SEO. Una sessione mette le correzioni in un ramo del sito, esegue i test e apre la richiesta di unione. Poi la unisci tu, entro venerdì 18/12.
 
-**Cosa non ho verificato.** Il ramo non l'ho visto: lo prepara il senior tech in parallelo. Non ho controllato il sito vero, solo il codice.
+**Cosa non ho verificato.** I test non sono stati eseguiti: qui l'installazione dei pacchetti si è rotta tre volte. Si eseguono nel ramo, prima dell'unione. Il percorso «Home › Negozio» letto da Google resta con indirizzi a metà: sistemarlo chiede un cambio più grande.
 
-Cosa cambia: la mappa del sito smette di mandare Google sul negozio di prova e sulla pagina di ricerca, e le pagine private restano chiuse.
+Cosa cambia: la mappa del sito smette di mandare Google sul negozio di prova, sui negozi vuoti e sulla pagina di ricerca, e le pagine private restano chiuse.
 Se va bene: Search Console mostra una mappa senza errori, e il lavoro sui prodotti preparati dal server parte su una base pulita.
 
-Dettagli: `app/sitemap.ts:18` esclude l'id `44444444-4444-4444-4444-aaaaaaaa0001`. Quello giusto è `ffb27af9-ad17-42a5-8215-a7ad3dfe0224`. `app/sitemap.ts:24` mette `/search` nella mappa. `app/robots.ts:27-46` non chiude `/favorites`, `/shared-cart` e `/accetta-condizioni`. Con `'/admin/'` resta aperto `/admin`. Da aggiungere se il ramo è ancora aperto: `'@type': 'Store'` in `app/store/[id]/page.tsx:95` → tipo alimentari (resto della A22). La card 282 resta separata: archivia il negozio nel database.
+Dettagli: patch `consegne/seo/2026-12-11-correzioni-seo-piccole.patch` (8 file, +154 −15, base mycity 4234c20, `git apply --check` OK alle 10:28), nota `consegne/seo/2026-12-11-correzioni-seo-piccole.md`. Test nuovo `tests/unit/a-google-solo-pagine-che-servono.test.ts`, atteso 3 rossi su 4 sul codice vecchio: da eseguire. Correzioni a-e fatte (elenco negozi di prova in `lib/negozi-di-prova.ts` con l'id ffb27af9-ad17-42a5-8215-a7ad3dfe0224, negozi senza prodotti fuori dalla mappa, `/search` fuori, robots su `/admin` `/seller` `/rider` `/favorites` `/shared-cart` `/accetta-condizioni`, schema prodotto con `itemCondition` e indirizzo del venditore). La f (Breadcrumb con indirizzi assoluti) non fatta: il componente gira nel browser e `env.appUrl()` lì non funziona. Da valutare nel ramo: `'@type': 'Store'` più preciso in `app/store/[id]/page.tsx:95` (resto della A22). La card 282 resta separata: archivia il negozio nel database.
 
 ## Dettagli tecnici
 

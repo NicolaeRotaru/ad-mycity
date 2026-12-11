@@ -31,6 +31,57 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🟡 #340 — Collega il sito a Search Console e manda a Google la mappa del sito · ⏳ accodata 2026-12-11 10:28 · @seo
+
+**In parole semplici.** Search Console è lo strumento gratuito di Google che dice quante pagine di MyCity conosce e quante volte le mostra. Non è mai stato collegato. Senza, nessuno sa se Google ci ha visti.
+
+**Cosa cambia per te.** Google riceve la lista delle pagine del sito e noi vediamo numeri veri. Bing arriva insieme, con un'importazione sola. Per la lettura automatica ogni lunedì serve poi una chiave di sola lettura, che crei tu: è una decisione a parte.
+
+**Cosa devi fare tu.** Circa 10 minuti, entro mercoledì 16/12. Aggiungi la proprietà «Dominio» per mycity-marketplace.com, metti il record TXT su Vercel, premi «Verifica», invia sitemap.xml, poi importa su Bing Webmaster. Scrivi «fatto» qui e parto io con la lettura.
+
+**Cosa non ho verificato.** Non so se il sito è già verificato in un altro modo: nella home non c'è il segno di verifica, ma un record TXT da qui non si vede. Non so se il dominio è gestito da Vercel o da chi l'ha venduto.
+
+Cosa cambia: Google riceve la mappa del sito e MyCity ha il primo numero SEO vero, dopo sei mesi senza.
+Se va bene: lunedì 28/12 il primo cruscotto, e sapremo se Google conosce la pagina di Pane Quotidiano.
+
+Dettagli: passi completi in `consegne/seo/2026-12-11-seo-chi-fa-cosa-e-quando.md` §«I passi di Search Console». Proprietà di tipo Dominio (copre www e senza www). Nessuna chiave API: quella resta una decisione separata. Origine: piano del 9/12 punto 4.8, `consegne/seo/2026-12-09-prima-pagina-google-dieci-senior.md`.
+
+---
+
+### 🔴 #341 — Chiedi al titolare di Pane Quotidiano il sì sulla descrizione nuova del negozio · ⏳ accodata 2026-12-11 10:28 · @seo
+
+**In parole semplici.** La vetrina di Pane Quotidiano dice che vende pane e miele biologico. Nel catalogo online invece non c'è né pane né miele: ci sono cinque prodotti biologici da frigo, a partire dal kefir. Il testo nuovo racconta quello che c'è davvero. Lo avevi approvato il 6/7, ma non è mai stato scritto.
+
+**Cosa cambia per te.** Chi cerca kefir o prodotti bio in centro a Piacenza legge su Google un testo che corrisponde alla vetrina. È la pagina pubblica di un negozio vero: per questo serve prima il sì del titolare.
+
+**Cosa devi fare tu.** Entro sabato 19/12 fai leggere il testo al titolare e chiedigli tre conferme: l'anno 1976, la consegna a domicilio, che i cinque prodotti siano tutti biologici. Poi scrivi qui «ok» con le sue correzioni, e lo scrivo io nella vetrina.
+
+**Cosa non ho verificato.** La data di apertura e il servizio di consegna vengono dai piani di luglio: nessuno li ha controllati col negozio. Per il bio mi fido di una lettura delle etichette fatta un mese fa.
+
+Cosa cambia: il testo sotto il titolo di Pane Quotidiano su Google smette di promettere pane e miele che non ci sono.
+Se va bene: Search Console misura le prime volte che compariamo per kefir e bio a Piacenza, entro 90 giorni.
+
+Dettagli: testo in `consegne/seo/2026-12-11-seo-chi-fa-cosa-e-quando.md` §«La descrizione nuova». Campo `store_description` del profilo c0b240c0-2a86-4218-9d0f-5154f08ff929, scrittura con `node cervello/marketplace.mjs` (prima `leggi`, backup della riga). I primi 160 caratteri diventano la meta description (`lib/queries/metadati-vetrina.ts:88`). Sostituisce la A21 di `AZIONI-PRONTE.md`.
+
+---
+
+### 🟡 #342 — Firma le correzioni piccole del codice che aiutano Google a leggere il sito · ⏳ accodata 2026-12-11 10:28 · @seo
+
+**In parole semplici.** Le correzioni sono pronte in un file, controllate ma non ancora provate coi test. Nella mappa del sito c'è ancora il negozio finto, perché il codice lo cerca con un numero che non è il suo. La mappa dà a Google anche la ricerca interna e i negozi senza prodotti. Le regole per i motori non chiudono tre pagine private, per esempio i preferiti.
+
+**Cosa cambia per te.** Google riceve una mappa pulita: oggi i negozi dentro sarebbero Pane Quotidiano e SDG Agenzia, senza il negozio di prova. Il sito vero non cambia finché tu non unisci.
+
+**Cosa devi fare tu.** Scrivi «vai» nella chat dell'Ufficio sulla SEO. Una sessione mette le correzioni in un ramo del sito, esegue i test e apre la richiesta di unione. Poi la unisci tu, entro venerdì 18/12.
+
+**Cosa non ho verificato.** I test non sono stati eseguiti: qui l'installazione dei pacchetti si è rotta tre volte. Si eseguono nel ramo, prima dell'unione. Il percorso «Home › Negozio» letto da Google resta con indirizzi a metà: sistemarlo chiede un cambio più grande.
+
+Cosa cambia: la mappa del sito smette di mandare Google sul negozio di prova, sui negozi vuoti e sulla pagina di ricerca, e le pagine private restano chiuse.
+Se va bene: Search Console mostra una mappa senza errori, e il lavoro sui prodotti preparati dal server parte su una base pulita.
+
+Dettagli: patch `consegne/seo/2026-12-11-correzioni-seo-piccole.patch` (8 file, +154 −15, base mycity 4234c20, `git apply --check` OK alle 10:28), nota `consegne/seo/2026-12-11-correzioni-seo-piccole.md`. Test nuovo `tests/unit/a-google-solo-pagine-che-servono.test.ts`, atteso 3 rossi su 4 sul codice vecchio: da eseguire. Correzioni a-e fatte (elenco negozi di prova in `lib/negozi-di-prova.ts` con l'id ffb27af9-ad17-42a5-8215-a7ad3dfe0224, negozi senza prodotti fuori dalla mappa, `/search` fuori, robots su `/admin` `/seller` `/rider` `/favorites` `/shared-cart` `/accetta-condizioni`, schema prodotto con `itemCondition` e indirizzo del venditore). La f (Breadcrumb con indirizzi assoluti) non fatta: il componente gira nel browser e `env.appUrl()` lì non funziona. Da valutare nel ramo: `'@type': 'Store'` più preciso in `app/store/[id]/page.tsx:95` (resto della A22). La card 282 resta separata: archivia il negozio nel database.
+
+---
+
 ### 🔴 #339 — Premi «Migrazioni a mano» per accendere il pulsante «Genera il mio sito» · ⏳ accodata 2026-12-11 03:19 · @backend-dev
 
 Aggiornata il 2026-12-11 09:57: Nicola ha detto «margia», e la richiesta del sito è unita. Resta solo «Migrazioni a mano».
