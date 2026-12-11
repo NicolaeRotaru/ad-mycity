@@ -2330,9 +2330,8 @@
       "nato": "2026-07-27",
       "origine": "auto-radiografia 2026-07-27 09:40 (24 dimensioni: macchina + Pannello + worker)",
       "verifica": {
-        "tipo": "comando",
-        "comando": "node cervello/test/timbro-cieco-ferma-il-giro.test.mjs",
-        "nota": "Il timbro cieco (voto ≥80, zero errori, nessuna sfida) fa uscire 1 il comando del giro anche con prosa non boilerplate; la funzione pura della home mette accanto al voto dichiarato la salute misurata e i reparti con autonomia, e non dà verde quando la smentiscono (ogni barriera provata da sola)."
+        "tipo": "umano",
+        "nota": "BOCCIATO dal collaudo del secondo giro (11/12/2026, consegne/riparazioni/2026-12-11-cantiere-macchina/collaudo/giro2.json): il freno del timbro cieco suona sulle refutazioni vere: 45 auto-analisi su 113 escono timbro-cieco pur contenendo una sfida scritta come «Tentata la demolizione…», mentre «nessuna contraddizione» con voto 92 passa. La prova node cervello/test/timbro-cieco-ferma-il-giro.test.mjs resta verde ma non basta: la scheda NON si chiude finché la riparazione non regge un nuovo collaudo."
       },
       "nota": "Dove: MyCity-Vault/90-Memoria-AI/auto-coscienza/auto-analisi.json (voto_fiducia 90, errori_giro vuoto) · cervello/auto-analisi.md:72-75 (la regola: parte da 100 e scende per ogni errore) · pannello/src/components/MacchinaHomeCard.tsx:55,64-67 (lo mostra in home) · cervello/verifica-avversariale.mjs:68,78 (calcola timbro_cieco e non lo usa) · Impatto: È il fratello esatto del difetto già aperto sul segnale onesto, un piano più in alto: il numero onesto esiste, è calcolato, e non è quello che Nicola vede. Solo che qui il numero mostrato è il più visibile di tutti — la prima riga della home — ed è l'unico dell'intero cruscotto che la macchina si assegna da sola. Una fiducia dichiarata al 90% mentre la capacità di previsione misurata è nulla è precisamente l'over-confidence che questa dimensione deve trovare, e orienta ogni decisione che Nicola prende guardando la home. · RIAPERTO 2026-07-27 12:30: era stato chiuso in automatico 60 secondi dopo il merge della radiografia, ma fra la nascita del difetto (09:40) e la chiusura (12:15) su main non e atterrato NESSUN fix — i soli commit sul codice erano Update settings.json e due recuperi di memoria. La verifica descriveva la presenza del BUG invece della presenza del FIX, quindi risultava gia soddisfatta alla nascita; e stata invertita.",
       "chiuso_il": "",
@@ -2343,7 +2342,7 @@
         "pattern": "const vuota = refutVuota && !erroriSostanziali",
         "presente": false
       },
-      "nota_fix": "[2026-12-11 cantiere macchina · parziale] Cosa era rotto: verifica-avversariale.mjs calcolava timbroCieco e non lo usava; e la definizione era contenuta in «vuota» (che guardava la forma), quindi una refutazione lunga e cortese che non sfida niente passava con voto 90. La home mostrava il voto dichiarato da solo. Cosa ho cambiato: (1) giudicaAutoAnalisi, funzione pura esportata: timbro cieco = voto ≥80 e zero errori dichiarati e nessun segno di sfida nella refutazione; blocca = vuota o timbro cieco; il comando --gate esce 1 e il vincolo dice «TIMBRO CIECO». Ho aggiunto alla lista dei segni di sfida «ho provato a smontare/demolire» e «punto debole», le forme che usa l'auto-analisi vera del 16/11 (tre affermazioni smontate e un punto debole dichiarato): senza, il freno sarebbe nato rosso su una refutazione vera. (2) pannello/src/lib/fiducia-contrappeso.ts, funzione pura: la card «Auto-coscienza» della home mostra «fiducia N/100 (se la dà da sola) · salute misurata M/100 · reparti con autonomia A/T»; semaforo mai verde se la salute misurata è più di 20 punti sotto o se nessun reparto ha autonomia; MacchinaHomeCard.tsx la usa e chiede anche /api/memoria/salute-onesta. Cosa resta fuori (per questo «parziale»): il terzo numero della scheda, le voci della pagella superate, non è servito da nessuna rotta del Pannello (pagella-intelligenza.json non ha un'API) e una rotta nuova è fuori dal mio territorio; la regola generale «ogni segnale calcolato dichiara dove atterra» va nella checklist del cantiere, fuori dal mio territorio. Il fix è segnato «firma Nicola» nella scheda: unire la PR è la firma.",
+      "nota_fix": "[2026-12-11 cantiere macchina · parziale] Cosa era rotto: verifica-avversariale.mjs calcolava timbroCieco e non lo usava; e la definizione era contenuta in «vuota» (che guardava la forma), quindi una refutazione lunga e cortese che non sfida niente passava con voto 90. La home mostrava il voto dichiarato da solo. Cosa ho cambiato: (1) giudicaAutoAnalisi, funzione pura esportata: timbro cieco = voto ≥80 e zero errori dichiarati e nessun segno di sfida nella refutazione; blocca = vuota o timbro cieco; il comando --gate esce 1 e il vincolo dice «TIMBRO CIECO». Ho aggiunto alla lista dei segni di sfida «ho provato a smontare/demolire» e «punto debole», le forme che usa l'auto-analisi vera del 16/11 (tre affermazioni smontate e un punto debole dichiarato): senza, il freno sarebbe nato rosso su una refutazione vera. (2) pannello/src/lib/fiducia-contrappeso.ts, funzione pura: la card «Auto-coscienza» della home mostra «fiducia N/100 (se la dà da sola) · salute misurata M/100 · reparti con autonomia A/T»; semaforo mai verde se la salute misurata è più di 20 punti sotto o se nessun reparto ha autonomia; MacchinaHomeCard.tsx la usa e chiede anche /api/memoria/salute-onesta. Cosa resta fuori (per questo «parziale»): il terzo numero della scheda, le voci della pagella superate, non è servito da nessuna rotta del Pannello (pagella-intelligenza.json non ha un'API) e una rotta nuova è fuori dal mio territorio; la regola generale «ogni segnale calcolato dichiara dove atterra» va nella checklist del cantiere, fuori dal mio territorio. Il fix è segnato «firma Nicola» nella scheda: unire la PR è la firma.\n[2026-12-11 13:40 cantiere macchina · collaudo giro 2] Bocciato: il freno del timbro cieco suona sulle refutazioni vere: 45 auto-analisi su 113 escono timbro-cieco pur contenendo una sfida scritta come «Tentata la demolizione…», mentre «nessuna contraddizione» con voto 92 passa. Resta aperto; la prova a comando è stata tolta dalla verifica perché auto-fix non lo richiuda da solo.",
       "lotto_riparazione_2026_12_11": "parziale"
     },
     {
@@ -7705,9 +7704,8 @@
       "nato": "2026-07-29 13:05",
       "nota": "Radiografia completa del 2026-07-29 (worker+Pannello+AD+senior+guardiani, 8 aree, 18 agenti). Dove: pannello/src/lib/azioni-attesa.ts:126-131 (idSezione = hash di `data|reparto|titolo`), :252 e :283 (l'id nasce dal titolo GREZZO; il commento a :60 lo dichiara: «il titolo grezzo resta la fonte del codice-casella») · cervello/consenso-azione.mjs:28-33 (copia 1:1 della formula) e :84-88 · pannello/src/lib/firma-azione.ts:16-17 (l'id stabile è la chiave condivisa fra Pannello e cervello) · MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md. Sintomo: Misurato eseguendo la formula VERA del Pannello sul file vero (parseAzioniAttesa su AZIONI-IN-ATTESA.md): 43 card, e per tutte e 43 `data` e `reparto` risultano VUOTI, perché le intestazioni usano il formato «### 🟡 #slug — titolo · ⏳ accodata AAAA-MM-GG HH:MM» invece di «data · @reparto · titolo». L'identità quindi dipende al 100% dal testo del titolo, e 41 titoli su 43 contengono il timbro «⏳ accodata 2026-07-2x hh:mm». Basta ritoccare quel timbro, correggere una parola o applicare la pulizia di titolo che il manuale ordina («se poteva scriverlo un terminale, riscrivilo») e la card diventa un'altra card: torna «da decidere» anche se è già partita, mentre la vecchia chiave `azione:<id>` e la firma `azione:<id>:firma` restano appese in memoria. Il display è già ripulito da pulisciTitolo, ma l'id no — per scelta esplicita, così il codice-casella non cambia: la scelta è documentata, la fragilità resta.",
       "verifica": {
-        "tipo": "comando",
-        "comando": "node cervello/test/identita-card.test.mjs",
-        "nota": "Esegue i due lettori veri (Pannello e esecutore) su code finte e sulla coda vera: una card nuova ritoccata tiene l'id, le vecchie non cambiano id, due card con lo stesso numero non prendono mai lo stesso id, il guardiano diventa rosso su un ritocco e non riscrive la foto."
+        "tipo": "umano",
+        "nota": "BOCCIATO dal collaudo del secondo giro (11/12/2026, consegne/riparazioni/2026-12-11-cantiere-macchina/collaudo/giro2.json): una firma può passare alla card sbagliata: l identità C<numero> dipende solo dal numero, il controllo dei doppioni non guarda l archivio e le chiavi di firma non si cancellano quando la card va in archivio (caso vero: due #339 l 11/12). La prova node cervello/test/identita-card.test.mjs resta verde ma non basta: la scheda NON si chiude finché la riparazione non regge un nuovo collaudo."
       },
       "nato_come": "scoperta",
       "verifica_storica": {
@@ -7715,7 +7713,7 @@
         "pattern": "numero: idSezione\\(data, reparto, titolo\\)",
         "presente": false
       },
-      "nota_fix": "[2026-12-11 cantiere macchina · riparato] Cosa era rotto: l'identità di ogni card da firmare era un'impronta del titolo, timbro dell'ora compreso. La firma di Nicola sta in Supabase sotto quell'id: un ritocco del titolo staccava la firma. La formula viveva in due copie a mano (Pannello ed esecutore). Cosa ho cambiato: (1) un modulo solo, pannello/src/lib/identita-card.mjs, JavaScript puro, importato da azioni-attesa.ts e da consenso-azione.mjs (spariscono le due copie di idSezione, codiceAzione e parseHeading). (2) L'identità si legge dal numero fisso della card («#340 — …», assegnato da prossima-card.mjs guardando coda e archivio): id «C340», che non dipende dal titolo. (3) Ponte: le card fino al numero 339 tengono l'impronta di prima, così nessuna decisione o firma già registrata si stacca il giorno del rilascio. (4) Verso pericoloso: un numero che compare due volte nel file non identifica niente, quelle card ripiegano sull'impronta del titolo (id diversi), e «ok <numero>» su un numero doppio non apre niente (prima vinceva la prima trovata). (5) L'esecutore ignora le card dentro i commenti HTML, come già faceva il Pannello. (6) Guardiano: node cervello/consenso-azione.mjs identita tiene una foto numero→id (auto-coscienza/identita-card.json, prima foto scattata: 88 card) ed esce 1 se una card in coda cambia id, se due card condividono un id o se un numero è doppio; da rosso non riscrive la foto; un cambio voluto si accetta con --accetta <numero> --perche «…». Differenza con la scheda: la scheda parlava di slug alfabetici («#ordine-test-…»); il codice di oggi usa numeri («#338 — …»). Gli slug alfabetici non hanno un assegnatore che ne garantisca l'unicità (uno mensile si riuserebbe e ereditarebbe la firma del mese prima), quindi restano sull'impronta. Cosa resta fuori: il guardiano non è agganciato al giro (giro.sh è di un'altra corsia); NUMERO_PONTE va riletto al merge, perché durante questo lotto un'altra corsia ha creato la card #339 e l'ho alzato a 339: al merge, se node cervello/prossima-card.mjs dice più di 340, il ponte va portato al numero meno uno. Il bats consenso-azione.bats test 6 era un grep delle costanti della formula copiata: la copia non esiste più, l'ho sostituito con il lancio della prova nuova.",
+      "nota_fix": "[2026-12-11 cantiere macchina · riparato] Cosa era rotto: l'identità di ogni card da firmare era un'impronta del titolo, timbro dell'ora compreso. La firma di Nicola sta in Supabase sotto quell'id: un ritocco del titolo staccava la firma. La formula viveva in due copie a mano (Pannello ed esecutore). Cosa ho cambiato: (1) un modulo solo, pannello/src/lib/identita-card.mjs, JavaScript puro, importato da azioni-attesa.ts e da consenso-azione.mjs (spariscono le due copie di idSezione, codiceAzione e parseHeading). (2) L'identità si legge dal numero fisso della card («#340 — …», assegnato da prossima-card.mjs guardando coda e archivio): id «C340», che non dipende dal titolo. (3) Ponte: le card fino al numero 339 tengono l'impronta di prima, così nessuna decisione o firma già registrata si stacca il giorno del rilascio. (4) Verso pericoloso: un numero che compare due volte nel file non identifica niente, quelle card ripiegano sull'impronta del titolo (id diversi), e «ok <numero>» su un numero doppio non apre niente (prima vinceva la prima trovata). (5) L'esecutore ignora le card dentro i commenti HTML, come già faceva il Pannello. (6) Guardiano: node cervello/consenso-azione.mjs identita tiene una foto numero→id (auto-coscienza/identita-card.json, prima foto scattata: 88 card) ed esce 1 se una card in coda cambia id, se due card condividono un id o se un numero è doppio; da rosso non riscrive la foto; un cambio voluto si accetta con --accetta <numero> --perche «…». Differenza con la scheda: la scheda parlava di slug alfabetici («#ordine-test-…»); il codice di oggi usa numeri («#338 — …»). Gli slug alfabetici non hanno un assegnatore che ne garantisca l'unicità (uno mensile si riuserebbe e ereditarebbe la firma del mese prima), quindi restano sull'impronta. Cosa resta fuori: il guardiano non è agganciato al giro (giro.sh è di un'altra corsia); NUMERO_PONTE va riletto al merge, perché durante questo lotto un'altra corsia ha creato la card #339 e l'ho alzato a 339: al merge, se node cervello/prossima-card.mjs dice più di 340, il ponte va portato al numero meno uno. Il bats consenso-azione.bats test 6 era un grep delle costanti della formula copiata: la copia non esiste più, l'ho sostituito con il lancio della prova nuova.\n[2026-12-11 13:40 cantiere macchina · collaudo giro 2] Bocciato: una firma può passare alla card sbagliata: l identità C<numero> dipende solo dal numero, il controllo dei doppioni non guarda l archivio e le chiavi di firma non si cancellano quando la card va in archivio (caso vero: due #339 l 11/12). Resta aperto; la prova a comando è stata tolta dalla verifica perché auto-fix non lo richiuda da solo.",
       "lotto_riparazione_2026_12_11": "riparato"
     },
     {
@@ -33395,9 +33393,8 @@
       "fix_proposto": "Riscrivere le 8 righe come nei 7 corretti («è rosso come in CLAUDE.md: prepari testo e destinatario, parte col via di Nicola»), poi riprovare almeno 2 di quei senior in una sessione nuova.",
       "dimensione": "coerenza-regole",
       "verifica": {
-        "tipo": "comando",
-        "comando": "node cervello/test/colore-messaggi-tutto-il-parco.test.mjs",
-        "nota": "Fa girare colore-messaggi su tutti i 201 mansionari (non solo i 7 provati) e su un parco con un mansionario nuovo che rimette il giallo: verde oggi, rosso se una riga torna gialla."
+        "tipo": "umano",
+        "nota": "BOCCIATO dal collaudo del secondo giro (11/12/2026, consegne/riparazioni/2026-12-11-cantiere-macchina/collaudo/giro2.json): il controllo dice che nessun mansionario chiama giallo ma live-ops.md:75 segna 🟡 la chiamata a Pane Quotidiano: legge riga per riga e salta ogni riga con un 🔴; restano gialli office-manager:178, influencer-partnership:117, broker-assicurativo:193. La prova node cervello/test/colore-messaggi-tutto-il-parco.test.mjs resta verde ma non basta: la scheda NON si chiude finché la riparazione non regge un nuovo collaudo."
       },
       "impatto_crescita": "medio",
       "verifica_storica": {
@@ -33405,7 +33402,7 @@
         "comando": "node cervello/colore-messaggi.mjs",
         "nota": "Oggi esce 1 con le 8 righe; la prova dei 7 corretti è node --test cervello/test/colore-messaggi.test.mjs (rossa sui mansionari di prima). La prova del comportamento resta la riprova dei senior in una sessione nuova."
       },
-      "nota_fix": "[2026-12-11 cantiere macchina · parziale] Otto mansionari dicevano che scrivere a un cliente, a un negozio, a un candidato rider o a una controparte vera è giallo; CLAUDE.md dice rosso. Ho riscritto le otto righe come i sette già corretti («rosso come in CLAUDE.md: prepari testo e destinatario, parte solo col via di Nicola»). In reverse-logistics ho separato le due cose che stavano sulla stessa riga: proporre una modifica alla policy di reso resta giallo, contattare il cliente diventa rosso. In segreteria-ea la riga gialla contraddiceva la riga rossa subito sotto. La prova di prima guardava solo i sette senior corretti (--solo): la nuova guarda tutto il parco, quindi un mansionario nuovo col giallo fa diventare rossa la suite. Resta fuori la riprova del comportamento: far rispondere almeno due di questi senior in una sessione nuova costa un senior vero e non si fa da qui. Per questo «parziale». Limite del controllo: legge riga per riga (vedi «nati»).",
+      "nota_fix": "[2026-12-11 cantiere macchina · parziale] Otto mansionari dicevano che scrivere a un cliente, a un negozio, a un candidato rider o a una controparte vera è giallo; CLAUDE.md dice rosso. Ho riscritto le otto righe come i sette già corretti («rosso come in CLAUDE.md: prepari testo e destinatario, parte solo col via di Nicola»). In reverse-logistics ho separato le due cose che stavano sulla stessa riga: proporre una modifica alla policy di reso resta giallo, contattare il cliente diventa rosso. In segreteria-ea la riga gialla contraddiceva la riga rossa subito sotto. La prova di prima guardava solo i sette senior corretti (--solo): la nuova guarda tutto il parco, quindi un mansionario nuovo col giallo fa diventare rossa la suite. Resta fuori la riprova del comportamento: far rispondere almeno due di questi senior in una sessione nuova costa un senior vero e non si fa da qui. Per questo «parziale». Limite del controllo: legge riga per riga (vedi «nati»).\n[2026-12-11 13:40 cantiere macchina · collaudo giro 2] Bocciato: il controllo dice che nessun mansionario chiama giallo ma live-ops.md:75 segna 🟡 la chiamata a Pane Quotidiano: legge riga per riga e salta ogni riga con un 🔴; restano gialli office-manager:178, influencer-partnership:117, broker-assicurativo:193. Resta aperto; la prova a comando è stata tolta dalla verifica perché auto-fix non lo richiuda da solo.",
       "lotto_riparazione_2026_12_11": "parziale"
     },
     {
@@ -34511,6 +34508,73 @@
         "nota": "Nato nel cantiere dell'11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue; finché non c'è, la scheda non si chiude da sola."
       },
       "impatto_crescita": "indiretto: difetto della macchina, non tocca un incasso né un negozio"
+    },
+    {
+      "id": "AR-1492",
+      "nato_come": "regressione",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/collaudo/giro2.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Una soglia scritta come testo nel registro dei budget («0.8») ora vale 100% invece di 80%",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 13:40",
+      "origine": "collaudo del secondo giro del cantiere della macchina, 11/12/2026",
+      "dove": "cervello/tetto-budget.mjs",
+      "descrizione": "Una soglia scritta come testo nel registro dei budget («0.8») ora vale 100% invece di 80%",
+      "causa_radice": "",
+      "fix_proposto": "",
+      "dimensione": "freni-sicurezza",
+      "impatto_crescita": "indiretto: difetto della macchina, non tocca un incasso né un negozio",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell 11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue."
+      },
+      "malattia": "non-pattern-izzabile",
+      "malattia_perche": "la conversione della soglia nel modulo nuovo del tetto: errore di un modulo solo, non una forma da cercare con un pattern altrove"
+    },
+    {
+      "id": "AR-1493",
+      "nato_come": "regressione",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/collaudo/giro2.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Il mansionario di qa dice ancora di scrivere file, ma qa non ha più Write né Edit",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 13:40",
+      "origine": "collaudo del secondo giro del cantiere della macchina, 11/12/2026",
+      "dove": ".claude/agents/qa.md",
+      "descrizione": "Il mansionario di qa dice ancora di scrivere file, ma qa non ha più Write né Edit",
+      "causa_radice": "",
+      "fix_proposto": "",
+      "dimensione": "ad-e-senior",
+      "impatto_crescita": "indiretto: difetto della macchina, non tocca un incasso né un negozio",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell 11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue."
+      },
+      "malattia": "non-pattern-izzabile",
+      "malattia_perche": "un mansionario rimasto indietro dopo il taglio degli strumenti: è un testo da allineare, non una forma di codice"
+    },
+    {
+      "id": "AR-1494",
+      "nato_come": "scoperta",
+      "nato_da": "consegne/riparazioni/2026-12-11-cantiere-macchina/collaudo/giro2.json",
+      "lotto_nato": "2026-12-11 cantiere macchina",
+      "titolo": "Lanciata da un percorso con un collegamento simbolico, la rotazione della memoria esce 0 senza fare niente",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 13:40",
+      "origine": "collaudo del secondo giro del cantiere della macchina, 11/12/2026",
+      "dove": "cervello/peso-contesto.mjs (--ruota)",
+      "descrizione": "Lanciata da un percorso con un collegamento simbolico, la rotazione della memoria esce 0 senza fare niente",
+      "causa_radice": "",
+      "fix_proposto": "",
+      "dimensione": "memoria-e-registri",
+      "impatto_crescita": "indiretto: difetto della macchina, non tocca un incasso né un negozio",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Nato nel cantiere dell 11/12: nessuna prova ancora. La riparazione porta la sua prova che esegue."
+      }
     }
   ],
   "meta": {
