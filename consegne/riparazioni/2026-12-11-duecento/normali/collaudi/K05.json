@@ -188,5 +188,5 @@
       "descrizione": "Dopo R11-010 la funzione restituisce l'esito com'è, senza inventare inCoda:true su uno skipped; il commento d'intestazione (righe 82-92) dice ancora che lo aggiunge. Chi legge il commento per capire la campanella «È in coda» viene portato fuori strada. Visto alla testa 6384d87 dal revisore del riparatore (nit) e dal revisore qa del collaudo K05."
     }
   ],
-  "costo": "letto da get_session senza id: usage.cost_usd non compare nella risposta (vedi messaggio alla regista)"
+  "costo": "9,59 $ di listino alle 18:35 (usage.cost_usd di get_session senza id), per R11: 2 subagenti qa"
 }
