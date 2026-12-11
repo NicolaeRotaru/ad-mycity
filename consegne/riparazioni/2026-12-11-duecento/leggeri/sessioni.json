@@ -102,7 +102,10 @@
     "R11"
    ],
    "titolo": "K08",
-   "aperta": "2026-12-12 00:31"
+   "aperta": "2026-12-12 00:31",
+   "finita": true,
+   "verdetto": "2d16a0817",
+   "nota": "R02: 2 reggono, 5 parziali, 1 rompe_altro (003); R10: 6 reggono, 1 parziale; R11: 9 reggono, 2 parziali, 1 non_regge (004, firma Nicola)"
   },
   "K09": {
    "id": "session_015BmpnZSip9Juj72RkCieFi",
