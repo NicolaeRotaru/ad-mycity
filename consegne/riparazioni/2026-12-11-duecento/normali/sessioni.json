@@ -67,11 +67,11 @@
    "onda": 1,
    "titolo": "N06",
    "partenza": "2026-12-11 10:12",
-   "punta": "6a2821e325755ffd137eb8363afb5c67c1ba736b",
-   "testa": "dfdc072fbd60bfc57574a85e518f34eb1ad8ecb3",
+   "punta": "2dd805c174e3263044e71c7789e559bcd2b421f6",
+   "testa": "f44f73f343b01e45c677d3aed89025135e5700b3",
    "finita": true,
-   "costo_usd": 25.25,
-   "dopo_collaudo": "12:37 annulla 005 008 009 011 012 014 (rompe_altro, a 6 agenti: niente giro, vanno all onda dopo)"
+   "costo_usd": 26.92,
+   "dopo_collaudo": "12:52 annullate 005 008 009 011 012 014 e anche 010 (stessa funzione di 008); i quattro file di agenzia uguali alla base"
   },
   "R07": {
    "id": "session_015BmpnZA8v3NZDsixMnSsCZ",
