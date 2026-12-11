@@ -269,6 +269,18 @@
    "verdetto": "6296fae736abaad7bfdef02f87a3f77e57cfef48",
    "finita": true,
    "token": 311816
+  },
+  "K06": {
+   "id": "session_015BmpnUrkHr92P5TTZWeoTd",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-k06",
+   "partenza": "903122a8b2a4495449c0fce55da1fd15d4b68eb3",
+   "riparatori": [
+    "R12",
+    "R13"
+   ],
+   "titolo": "K06",
+   "aperto": "2026-12-11 18:44",
+   "nota": "aperto su R12; R13 arriva con send_message quando ha finito. Senza ultracode (soli minori), tetto 30 $"
   }
  },
  "regista_prima": "session_015BmpnWcFiA5P1NKPp9d4Ft",
