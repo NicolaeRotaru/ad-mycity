@@ -2538,6 +2538,25 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
+## Dimmi a cosa serve il video da 10 minuti e firma la prova da 2 dollari (aggiunta 2026-12-11 15:08)
+- **Stato:** firmata da Nicola l'11/12 alle 15:35. Ha scelto la strada A con 10 scene sole, circa 28 secondi, e un tetto di 3,50 $. Fatto l'11/12 alle 19:00: il video è montato e sono stati spesi 1,97 $. Il seguito è nella scheda qui sotto.
+- **Reparto:** @ai-video.
+- **Colore:** 🔴. Il noleggio della scheda su vast.ai spende soldi veri.
+- **Contenuto:** il preventivo con tre strade e il programma che rifà il conto, in consegne/video/2026-12-11-video-10-minuti/PREVENTIVO.md e preventivo.mjs. Tutto in movimento costa circa 58 $, metà movimento e metà foto circa 34 $, solo foto mosse circa 9 $. La prova consigliata dura 30 secondi: 5 scene in movimento e 5 foto, circa 1,85 $ e circa 1 ora e 45 di scheda, col generatore di oggi. Sul credito vast.ai ci sono 16,73 $ (11/12 15:05).
+- **Cosa cambia:** la prova misura due cose che oggi sono stime: quanto dura portare una clip a 1080p e quante scene AI vanno buttate. Con quelle misure il prezzo dei 10 minuti diventa un numero vero, prima di spendere i 30-60 $ del video intero.
+- **Se va bene:** rispondi con tre cose. La prima: a cosa serve il video, cioè chi lo guarda e dove esce. La seconda: la strada scelta, A, B o C. La terza: «ok prova video 2 $». Faccio scrivere testo e scaletta del primo capitolo dai senior, lancio la prova e ti mando la clip con il costo letto dal credito. Poi propongo le modifiche al generatore per il video lungo, in una PR.
+
+---
+
+## Firma 1 dollaro per rifare due scene del video Memento (aggiunta 2026-12-11 19:00)
+- **Reparto:** @ai-video.
+- **Colore:** 🔴. Si paga la scheda noleggiata su vast.ai. L'ultimo giro si è fermato a metà, quindi il freno chiede una firma nuova.
+- **Contenuto:** il video corretto è consegne/video/2026-12-11-video-10-minuti/prima-memento-v2.mp4. Il collaudo è COLLAUDO.md accanto. Due scene su dieci sono bocciate. Nella prima la cornetta del telefono vola da sola. Nell'ultima telefono, cappotto e disco hanno colori diversi dalle scene prima. Si rifanno con le foto di partenza descritte meglio, insieme al bicchiere senza i cerchi d'acqua: circa 0,92 $ e circa 70 minuti di scheda. Della firma restano 1,47 $.
+- **Cosa cambia:** il video apre senza l'oggetto che vola e chiude con la stessa stanza vista prima, tutta intatta. Così la frase «Guardalo di nuovo.» ha senso.
+- **Se va bene:** rispondi «ok rifai 1 $». Lancio la prova corta e poi il giro. Rimonto e ti mando il video finale con il costo letto dal credito. Se rispondi «tienilo così», chiudo il lavoro con la v2.
+
+---
+
 ## Fai partire la pubblicità del Tropico sui lunedì delle feste (aggiunta 2026-12-07 02:16)
 - **Reparto:** @ads-performance.
 - **Colore:** 🔴. Soldi veri del titolare (circa 80 euro a Meta) e una pubblicità che esce a nome del locale.
