@@ -16,131 +16,23 @@
 //
 // ⚠️ Se il Pannello non parte, questo test è ROSSO — non verde con una scusa. «Non l'ho potuto
 // vedere da qui» non è una prova che il difetto è chiuso.
+//
+// Dall'11/12/2026 la parte comune (avvio, browser, login dell'Ufficio, compiti finti) sta in `schermo-comune.mjs`,
+// e le prove dei fumetti dell'Ufficio in `c2-schermo-fumetti`, `c2-schermo-vicini` e `c2-schermo-bordo`: tutte in
+// un file solo superavano il tetto di 280 secondi che il banco concede a ogni file.
 
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
-import { existsSync } from "node:fs";
-import { avviaPannello, spegniPannello } from "./aiuto-pannello.mjs";
-import { possoGuidareIlPannello, rigaSalto } from "../ambiente-prova.mjs";
+import { saltaSeNonSiPuo, accendi, spegni, PASSWORD_PROVA, apri, SCRIVANIA, attiva, apriUfficio, apriEFai } from "./schermo-comune.mjs";
 
-// Il percorso era scritto a mano — `/opt/node22/lib/node_modules/` — cioè la cartella di UNA
-// macchina sola: la mia. In CI non esiste, quindi Playwright non si trovava e la prova moriva
-// dicendo «rotto» quando il vero problema era «non ho potuto guardare». È la stessa forma di AR-329,
-// il percorso finto dato per buono. Adesso si parte da questo file e si lascia decidere a Node.
-const require = createRequire(import.meta.url);
-const QUI = dirname(fileURLToPath(import.meta.url));
-const RADICE = join(QUI, "..", "..");
-const PORTA = Number(process.env.PANNELLO_PORT || 3939);
-const URL_BASE = (process.env.PANNELLO_URL || `http://127.0.0.1:${PORTA}`).replace(/\/+$/, "");
-// La password del login dell'Ufficio per il Pannello di prova: quella dell'ambiente se c'è (un Pannello già
-// acceso la usa), altrimenti una finta lunga abbastanza (almeno 16 caratteri, come vuole il login vero).
-const PASSWORD_PROVA = process.env.PANNELLO_PASSWORD || "prova-schermo-ufficio-2026-12-09";
-// Telefono: è lì che questi tre difetti si vedono (safe-area, colonna fuori schermo, link ricevuto).
-const TELEFONO = { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true };
+saltaSeNonSiPuo(["AR-225", "AR-417", "AR-244"]);
 
-let server = null;
-let browser = null;
-
-/**
- * C'è un browser da guidare, qui? In CI no: non c'è Playwright e non c'è il Pannello acceso.
- *
- * Lì la risposta onesta non è «rotto» — manderebbe a cercare un bug che non c'è — e nemmeno «a
- * posto», che dichiarerebbe provato ciò che nessuno ha guardato. È **⚪ non l'ho potuto vedere**, e
- * si dichiara uscendo con `1..0 # SKIP <perché>`, che il banco conta a parte e non come verde.
- * Dove il browser c'è (questa macchina, il VPS) il test gira per intero e un fallimento resta ROSSO.
- */
-function browserDisponibile() {
-  return Boolean(risolviPlaywright());
-}
-
-/**
- * Playwright può stare in tre case diverse: accanto al repo, dentro il Pannello, o installato per
- * tutta la macchina. Il percorso scritto a mano ne conosceva UNA — la terza, su questo contenitore —
- * e cercare solo lì o solo nelle prime due dà lo stesso errore da lati opposti. Le si prova tutte.
- */
-function risolviPlaywright() {
-  const case_ = [
-    import.meta.url,
-    join(RADICE, "pannello", "package.json"),
-    join(RADICE, "package.json"),
-    process.env.NODE_PATH || "",
-    "/opt/node22/lib/node_modules/",
-  ].filter(Boolean);
-  for (const dove of case_) {
-    try {
-      return createRequire(dove)("playwright");
-    } catch {
-      /* la casa dopo */
-    }
-  }
-  return null;
-}
-
-async function raggiungibile() {
-  try {
-    const r = await fetch(URL_BASE + "/", { signal: AbortSignal.timeout(4000) });
-    return r.status === 200;
-  } catch {
-    return false;
-  }
-}
-
-// Prima di qualunque cosa: se non c'è niente da guidare, si dichiara e si esce. Va fatto QUI, prima
-// che `node:test` registri i casi — altrimenti il TAP contiene già dei test e il salto non si legge.
-// Prima di qualunque cosa: gli strumenti per guardare ci sono, su questa macchina?
-//
-// La domanda era UNA SOLA — «c'è Playwright?» — e le cose da avere sono DUE: il browser da guidare
-// e `pannello/node_modules`, senza cui `npm run dev` esce subito con `next: not found`. Chi non
-// aveva il browser saltava in un secondo dichiarando ⚪; chi aveva il browser ma non il Pannello
-// installabile aspettava che il server morisse e usciva ROSSO — stessa cecità, due colori diversi,
-// e il secondo bloccava il cancello di tutti (AR-437). Adesso la domanda è una e sta in
-// `cervello/ambiente-prova.mjs`, dove la leggono anche il cancello e il banco.
-const possibile = possoGuidareIlPannello({
-  esisteInPannello: (f) => existsSync(join(RADICE, "pannello", f)),
-  playwright: browserDisponibile(),
-});
-if (!possibile.puoi) {
-  console.log("TAP version 13");
-  console.log(rigaSalto({ motivo: possibile.motivo, comando: possibile.comando, difetti: ["AR-225", "AR-417", "AR-244"] }));
-  process.exit(0);
-}
-
+// L'avvio del Pannello sta in `aiuto-pannello.mjs` e il resto in `schermo-comune.mjs`; il browser lo lancia questo file.
 before(async () => {
-  // L'avvio sta in `aiuto-pannello.mjs`, in un posto solo: prima questo blocco era copiato identico
-  // anche in `c4-schermo-coda`, e nessuna delle due copie si accorgeva se «npm run dev» moriva
-  // subito — aspettavano tre minuti a testa un server già morto, e da sole sfondavano il tetto di
-  // tempo dell'intera suite del cervello.
-  // Dal 9/12/2026 l'Ufficio si apre solo col login (pannello/src/lib/accesso.ts): il Pannello di prova parte
-  // con una password finta, e le prove dell'Ufficio entrano dalla porta vera (apriUfficio, sotto).
-  process.env.PANNELLO_PASSWORD = PASSWORD_PROVA;
-  ({ server } = await avviaPannello({ radice: RADICE, porta: PORTA, urlBase: URL_BASE }));
-  const { chromium } = risolviPlaywright();
-  browser = await chromium.launch({ headless: true });
+  await accendi(({ chromium }) => chromium.launch({ headless: true }));
 });
 
-after(async () => {
-  if (browser) await browser.close();
-  spegniPannello(server);
-});
-
-/** Apre una pagina e restituisce {p, errori} — un errore in console È un risultato. */
-async function apri(percorso, formato = TELEFONO) {
-  const p = await browser.newPage(formato);
-  const errori = [];
-  p.on("pageerror", (e) => errori.push("PAGEERROR: " + e.message));
-  p.on("console", (m) => { if (m.type() === "error") errori.push("CONSOLE: " + m.text().slice(0, 160)); });
-  await p.goto(URL_BASE + percorso, { waitUntil: "networkidle", timeout: 90000 });
-  await p.waitForTimeout(2000);
-  return { p, errori };
-}
-
-/** Il tocco della barra laterale ha bisogno di spazio: sul telefono è dietro il menù a panino. */
-const SCRIVANIA = { viewport: { width: 1280, height: 900 } };
-/** La scheda accesa si riconosce dal fondo colorato del marchio. */
-const attiva = (p, nome) => p.locator(`button.bg-brand:has-text("${nome}")`);
+after(spegni);
 
 test("AR-417 · la pagina servita dichiara viewport-fit=cover (senza, la safe-area vale zero)", async () => {
   const { p } = await apri("/");
@@ -260,60 +152,12 @@ test("AR-225 · su un telefono da 375 punti nessun numero resta fuori dallo sche
   await p.close();
 });
 
+
 // ─── L'UFFICIO (terzo collaudo, 8/12/2026) ───────────────────────────────────────────────────────────────
 // Sul telefono, toccando un omino la pagina salta al suo profilo e sotto il dito arriva un compito pronto.
 // Tre tocchi veloci sullo stesso punto mettevano in coda un compito che Nicola non aveva né scritto né letto.
 // Qui si fa la stessa cosa nella pagina vera. I compiti mandati si contano e NON partono: la richiesta alla
 // coda la intercetta il browser e risponde lui, quindi nessun database viene toccato.
-const TELEFONO_UFFICIO = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" };
-
-async function apriUfficio(formato = TELEFONO_UFFICIO, prima = null) {
-  const { p, errori } = await apri("/ufficio", formato);
-  // La porta (9/12/2026): senza login la pagina mostra la scheda della password, non l'ufficio.
-  assert.equal(await p.locator("canvas").count(), 0, "senza login l'ufficio non deve vedersi");
-  assert.equal(await p.locator('input[type="password"]').count(), 1, "senza login deve esserci la scheda della password");
-  // Si entra come entra Nicola: la password va a /api/accesso dalla pagina stessa, e il server mette il cookie.
-  const entrato = await p.evaluate(async (password) => {
-    const r = await fetch("/api/accesso", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password }) });
-    return r.status;
-  }, PASSWORD_PROVA);
-  assert.equal(entrato, 200, `il login di prova non è entrato (risposta ${entrato}): il Pannello acceso ha un'altra PANNELLO_PASSWORD?`);
-  if (prima) await prima(p); // per le prove che cambiano i dati che l'ufficio legge (chi lavora, chi dorme)
-  await p.reload({ waitUntil: "networkidle", timeout: 90000 });
-  await p.waitForTimeout(2000);
-  const inviati = [];
-  await p.route("**/api/ufficio/compito", (r) => {
-    if (r.request().method() !== "POST") return r.continue();
-    inviati.push(r.request().postDataJSON());
-    return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, compito: null, richiesta: "[ufficio] prova" }) });
-  });
-  await p.waitForSelector("canvas", { timeout: 60000 });
-  return { p, errori, inviati };
-}
-
-/** Apre il profilo come lo apre Nicola (la pagina salta lì) e, subito dopo, fa qualcosa sul profilo. */
-async function apriEFai(p, nome, dopo) {
-  return p.evaluate(
-    async ([nome, dopo]) => {
-      const raf = () => new Promise((r) => requestAnimationFrame(() => r()));
-      const cerca = document.querySelector('input[type="search"]');
-      const imposta = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
-      imposta.call(cerca, nome);
-      cerca.dispatchEvent(new Event("input", { bubbles: true }));
-      await raf();
-      cerca.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
-      for (let i = 0; i < 4; i++) await raf();
-      const chip = document.querySelector('[aria-label^="Compiti pronti"] button');
-      const casella = document.querySelector("#ufficio-compito");
-      if (!chip || !casella) return { errore: `il profilo di ${nome} non si è aperto` };
-      const prima = casella.value;
-      if (dopo === "tocca-pronto") chip.click();
-      for (let i = 0; i < 2; i++) await raf();
-      return { prima, dopo: casella.value, pronto: chip.textContent };
-    },
-    [nome, dopo],
-  );
-}
 
 test("UFFICIO · sul telefono, il tocco che arriva sul profilo appena aperto non scrive un compito", async () => {
   const { p, errori, inviati } = await apriUfficio();
@@ -737,6 +581,7 @@ test("UFFICIO · chi lavora porta un segnalino col nome sopra la testa, solo lui
   assert.deepEqual(errori, []);
   await p.close();
 });
+
 
 // 9/12/2026 alle 23:55 — Nicola, dopo il segnalino: «quelli che hanno consegnato faccio ancora fatica a distinguerli
 // da quelli che non c'entrano, si deve distinguere molto meglio il soggetto, nel momento in cui schiaccio sulla voce
