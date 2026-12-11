@@ -22,9 +22,10 @@ Gli indirizzi IP tenuti da 6 mesi **non** sono un buco. Il sito dichiara 12 mesi
 I buchi veri sono altri tre: le attività da visitare, il servizio n8n che non compare nell'informativa, e chi è legalmente il titolare.
 
 ## Cosa devi fare
-1. Dimmi chi è il titolare legale: ragione sociale o ditta, partita IVA, sede. Senza questo il registro ha la prima riga vuota.
-2. Decidi con il legale la base giuridica per le 671 attività da visitare (card 1 qui sotto).
-3. Approva la raccolta dei contratti con i fornitori (card 4): è lavoro d'ufficio, non costa niente.
+1. Decidi chi è il titolare legale insieme alla card sulla partita IVA già in coda. Senza questo il registro ha la prima riga vuota.
+2. Decidi con l'avvocato come avvisare le 671 attività da visitare entro circa il 1/1/2027 (card 1 qui sotto). Fino ad allora nessuno telefona a quei numeri.
+3. Apri il pannello di Sliplane: leggi in che paese gira n8n e accetta il contratto privacy (card 6).
+4. Approva la raccolta dei contratti con i fornitori (card 4): è lavoro d'ufficio, non costa niente.
 
 ## Cosa non ho verificato
 - Non ho visto nessun contratto con i fornitori (DPA, cioè il contratto che obbliga il fornitore a proteggere i dati). Su tutti scrivo «DA CONFERMARE».
@@ -105,13 +106,19 @@ Oggi il sito legge questi dati da impostazioni di configurazione: se mancano, mo
 
 ### Scheda 7 — Attività da visitare e agenti
 - **Finalità:** trovare attività di Piacenza a cui proporre i servizi di MyCity, e organizzare le visite degli agenti.
-- **Base giuridica:** NON SCRITTA. Proposta tecnica: legittimo interesse (6.1.f) con test di bilanciamento scritto. Da decidere con il legale.
+- **Base giuridica:** NON SCRITTA. Proposta (da validare da un avvocato abilitato): legittimo interesse (6.1.f), **solo per la visita di persona**. Servono tre cose: un test di bilanciamento scritto, i dati ridotti al necessario, e chi dice no tolto subito.
 - **Interessati:** titolari di attività (per una ditta individuale nome e telefono sono dati personali); agenti commerciali.
 - **Dati:** nome dell'attività, indirizzo, telefono, sito, coordinate, punteggio, stato della visita; per gli agenti, account e prenotazioni.
 - **Numeri veri:** 671 attività prese da OpenStreetMap dal 1/12/2026; 89 su 671 hanno un telefono; 1 prenotata da un agente; 5 account agente; 34 inviti agente.
 - **Fonte dei dati:** OpenStreetMap, non la persona. Quindi serve l'informativa dell'art. 14 (dati non raccolti dall'interessato).
+- **Scadenza dell'informativa:** va data al primo contatto, e comunque entro un mese dall'arrivo dei dati. Vale la prima delle due. Le attività sono arrivate dal 1/12/2026: per le ditte col nome del titolare la scadenza è **circa il 1/1/2027**, visitate o no. Da oggi restano circa 21 giorni.
+- **Il problema dei numeri:** 5 agenti non fanno 671 visite in un mese. Due strade proposte: ① una lettera per posta con la sola informativa, senza promozione; ② togliere il nome della persona dalla scheda fino alla visita. Lo «sforzo sproporzionato» (art. 14.5.b, l'eccezione che esonera dall'informativa) è debole per un uso commerciale.
+- **Vietato:** email, SMS e WhatsApp a freddo senza consenso. Vietate anche le telefonate agli 89 numeri presi da OpenStreetMap: non è un elenco telefonico pubblico (art. 130 Codice privacy).
+- **Trappola:** l'agente non deve «prenotare» la visita telefonando al negozio. Anche quella è una telefonata a freddo.
+- **Punteggio:** il punteggio che decide l'ordine delle visite va scritto nell'informativa.
+- **Licenza OpenStreetMap (ODbL):** se i dati si mostrano fuori da MyCity serve la scritta «© OpenStreetMap contributors». È un obbligo di licenza, non una base giuridica privacy.
 - **Destinatari:** Supabase; gli agenti.
-- **Conservazione:** NON SCRITTA. Nessuna cancellazione automatica nel codice.
+- **Conservazione:** NON SCRITTA. Nessuna cancellazione automatica nel codice. Proposta (da validare): attività mai visitate cancellate 6 mesi dopo l'arrivo; visitate senza risposta, 12 mesi dopo la visita; chi dice no, subito. Di chi dice no restano solo nome e indirizzo in una lista «non ripassare».
 - **Lavori aperti collegati:** t-95d18b (base giuridica e informativa per le 671 attività) e t-acb868 (dire nell'informativa chi riceve la fila delle attività). Restano aperti.
 
 ### Scheda 8 — Servizi alle attività (SDG) e abbonamenti
@@ -119,7 +126,7 @@ Oggi il sito legge questi dati da impostazioni di configurazione: se mancano, mo
 - **Base giuridica:** contratto (6.1.b); obbligo di legge (6.1.c) per le fatture.
 - **Numeri veri:** 4 abbonamenti (con il codice cliente Stripe); 12 schede cliente; 12 analisi di negozi; 12 preventivi con codice.
 - **Destinatari:** Supabase; Stripe; n8n (automazioni, ospitato su Sliplane) che riceve i dati dell'attività per la «pagella»; Google PageSpeed (riceve l'indirizzo del sito, non dati di persone).
-- **Fuori UE:** n8n/Sliplane: DA CONFERMARE la sede dei server. n8n non compare nell'informativa.
+- **Fuori UE:** Sliplane GmbH ha sede a Berlino. La regione del server la sceglie chi lo crea. Ci sono Germania e Finlandia, ma anche Stati Uniti e Singapore. La regione del nostro server n8n non è scritta da nessuna parte: si legge solo nel pannello di Sliplane. Germania è un'ipotesi. Il DPA di Sliplane non è incluso in automatico: si accetta con un clic dal pannello. Nei file non c'è traccia che sia stato accettato. n8n non compare nell'informativa.
 - **Conservazione:** fatture 10 anni; schede e analisi DA CONFERMARE.
 
 ### Scheda 9 — Sicurezza e registro delle azioni
@@ -150,10 +157,10 @@ Qui il negozio decide, MyCity esegue. La legge chiede un contratto scritto tra i
 
 ## Parte C — I buchi, in ordine di rischio
 
-1. 🔴 **Attività da visitare senza base giuridica, informativa e scadenza.** 671 attività, 89 con telefono. Chi: Nicola con il legale; io preparo il test di bilanciamento.
-2. 🔴 **n8n riceve dati delle attività e non è nell'informativa.** Chi: @legale-privacy scrive la riga; @builder-automazioni conferma dove stanno i server.
-3. 🟡 **Titolare legale non confermato.** Chi: Nicola.
-4. 🟡 **DPA dei fornitori: nessuno verificato.** 11 fornitori (Supabase, Stripe, Resend, Cloudflare, Anthropic, Vercel, Upstash, PostHog, Sentry, Google, Sliplane per n8n). Chi: io raccolgo, Nicola accetta dove serve un clic.
+1. 🔴 **Attività da visitare senza base giuridica, informativa e scadenza.** 671 attività, 89 con telefono. L'informativa scade circa il 1/1/2027. Chi: Nicola con l'avvocato; io preparo il test di bilanciamento.
+2. 🔴 **n8n riceve dati delle attività e non è nell'informativa.** La regione del server e il DPA di Sliplane non sono verificati. Chi: Nicola legge la regione e accetta il DPA nel pannello (card 6). Poi @legale-privacy scrive la riga.
+3. 🟡 **Titolare legale non confermato.** Chi: Nicola con il legale. Non è una card nuova: dipende dalla card #330 sulla partita IVA, già in coda.
+4. 🟡 **DPA dei fornitori: nessuno verificato.** 10 fornitori (Supabase, Stripe, Resend, Cloudflare, Anthropic, Vercel, Upstash, PostHog, Sentry, Google). Sliplane sta nella card 6. Chi: io raccolgo, Nicola accetta dove serve un clic.
 5. 🟡 **Contratto art. 28 con i negozi e le attività SDG mancante.** Chi: @legale-privacy.
 6. 🟡 **Ruolo del rider non deciso.** Chi: Nicola con il legale.
 7. 🟢 **DPIA sulla verifica d'identità prima del primo documento.** Chi: io, bozza.
@@ -162,19 +169,21 @@ Qui il negozio decide, MyCity esegue. La legge chiede un contratto scritto tra i
 
 ### Card pronte (le accoda l'AD)
 
-**Card 1 — 🔴 Decidi con l'avvocato come possiamo tenere le 671 attività da visitare**
-Cosa cambia: oggi teniamo nome, indirizzo e telefono (89 su 671) di attività di Piacenza senza dirglielo e senza una data di cancellazione. Se il Garante controlla, è la prima contestazione.
-Se va bene: preparo il test di bilanciamento. Preparo anche la frase da dire alla prima visita. @legale-privacy scrive l'informativa. Chi non risponde si cancella dopo un tempo deciso: la mia proposta è 12 mesi.
+**Card 1 — 🔴 Decidi con l'avvocato come avvisare le 671 attività da visitare entro il 1° gennaio**
+Cosa cambia: teniamo nome, indirizzo e telefono (89 su 671) di attività di Piacenza senza averglielo detto. La legge dà un mese dall'arrivo dei dati: la scadenza è circa il 1/1/2027. Con 5 agenti le visite non bastano. Fino ad allora: niente telefonate, email, SMS o WhatsApp a quei numeri, nemmeno per prenotare la visita.
+Se va bene: l'avvocato sceglie tra la lettera per posta con la sola informativa e togliere il nome della persona fino alla visita. Poi valida il test, il testo e i tempi: mai visitate 6 mesi, senza risposta 12 mesi, chi dice no subito. @tech scrive la cancellazione automatica.
 
-**Card 2 — 🔴 Aggiungi n8n tra i fornitori dichiarati nell'informativa**
-Cosa cambia: il servizio di automazioni riceve i dati delle attività clienti, ma la pagina privacy non lo nomina. Chi legge pensa che i dati non escano.
-Se va bene: @builder-automazioni conferma dove stanno i server, @legale-privacy scrive la riga, il sito la pubblica con la prossima modifica.
+**Card 2 — 🔴 Aggiungi n8n e Sliplane tra i fornitori dichiarati nell'informativa**
+Cosa cambia: il servizio di automazioni n8n, ospitato da Sliplane GmbH di Berlino, riceve i dati delle attività clienti. La pagina privacy non lo nomina: chi legge pensa che i dati non escano.
+Se va bene: dopo la card 6 sappiamo il paese del server. @legale-privacy scrive la riga, e il sito la pubblica con la prossima modifica.
 
-**Card 3 — 🟡 Dimmi chi è legalmente il titolare di MyCity**
-Cosa cambia: senza ragione sociale e partita IVA il registro e l'informativa hanno la prima riga vuota.
-Se va bene: completo il registro e chiedo a @tech di controllare che il sito mostri gli stessi dati.
+**Card 3 — non si accoda.** Il titolare legale dipende dalla card #330 sulla partita IVA, già in coda. Quando quella è decisa, completo il registro.
 
-**Card 4 — 🟡 Raccogli i contratti privacy degli 11 fornitori**
+**Card 6 — 🟡 Leggi la regione del server n8n e accetta il contratto privacy di Sliplane**
+Cosa cambia: solo tu puoi entrare nel pannello di Sliplane. Lì c'è scritto in che paese gira n8n: Germania è solo un'ipotesi, potrebbe essere Stati Uniti. Il contratto privacy (DPA) non è accettato in automatico: serve un tuo clic.
+Se va bene: mi scrivi la regione. Scrivo nel registro «UE, sì» oppure apro il trasferimento fuori UE. Passo la riga a @legale-privacy per la card 2.
+
+**Card 4 — 🟡 Raccogli i contratti privacy degli altri 10 fornitori**
 Cosa cambia: oggi non sappiamo se i contratti con Supabase, Stripe, Resend e gli altri sono accettati. In un controllo è il secondo documento che chiedono.
 Se va bene: scarico i PDF dove sono pubblici, ti segno solo quelli che chiedono un tuo clic, e aggiorno il registro con «firmato sì/no».
 
@@ -183,6 +192,10 @@ Cosa cambia: le note sui clienti e i siti delle attività SDG sono dati dei nego
 Se va bene: @legale-privacy aggiunge un capitolo ai Termini dei negozi e al contratto SDG.
 
 ---
+
+**Colleghi sentiti (2026-12-11):**
+- @legale-privacy: il legittimo interesse regge solo per la visita di persona. L'informativa va data entro circa il 1/1/2027. Sono vietati i contatti a freddo e le telefonate agli 89 numeri. Fiducia alta sui divieti e media sul resto. Tutto va validato da un avvocato abilitato.
+- @builder-automazioni: Sliplane GmbH ha sede a Berlino. La regione del server si legge solo nel pannello: Germania è un'ipotesi. Il DPA si accetta con un clic. La fonte è una ricerca web in sintesi: il sito di Sliplane non era raggiungibile.
 
 > Bozza tecnica. La validità legale finale è di un DPO o di un legale abilitato umano.
 
