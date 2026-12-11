@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { difesaEsitoCompito } from "@/lib/serratura";
-import { cambiaCompitoUfficioSeStato, getImpostazione, getLavoroById, setImpostazione } from "@/lib/store";
+import { cambiaCompitoUfficioSeStato, getLavoroById, leggiImpostazione, setImpostazione } from "@/lib/store";
 import { leggiEsito } from "@/lib/ufficio/via-ad";
 import { rispostaEsito } from "@/lib/ufficio/ferma";
 import { CHIAVE_CARTELLINO_COMPITI, timbratureCompito, unisciTimbrature } from "@/lib/ufficio/timbra-compito";
@@ -48,14 +48,24 @@ export async function POST(req: NextRequest) {
 
 const ROSTER = squadra.stanze.flatMap((s) => s.membri.map((m) => m.nome));
 
-/** Scrive le timbrature nella memoria. Se la memoria non risponde il compito resta fatto lo stesso: si perde solo la timbratura. */
+/** Quanto può durare la timbratura: la rotta ha 20 secondi in tutto, e la riga del compito ne usa fino a 8. */
+const TETTO_TIMBRO_MS = 6_000;
+
+/**
+ * Scrive le timbrature nella memoria. Se la memoria non risponde, o non risponde in tempo, il compito resta fatto lo
+ * stesso: si perde solo la timbratura. Una lettura fallita non vale «vuoto»: riscriverebbe la chiave con le sole
+ * timbrature nuove e cancellerebbe le vecchie (collaudo dell'11/12), quindi in quel caso non si scrive niente.
+ * Due risposte nello stesso istante possono ancora perdere una timbratura: leggi e scrivi sono due passi.
+ */
 async function timbraCartellino(id: string, esperto: string | null, risultato: string): Promise<void> {
-  try {
+  const lavoro = (async () => {
     const nuove = timbratureCompito({ id, esperto, risultato, quando: new Date(), roster: ROSTER });
     if (!nuove.length) return;
-    const vecchio = await getImpostazione(CHIAVE_CARTELLINO_COMPITI);
-    await setImpostazione(CHIAVE_CARTELLINO_COMPITI, unisciTimbrature(vecchio, nuove));
-  } catch {
+    const vecchio = await leggiImpostazione(CHIAVE_CARTELLINO_COMPITI);
+    if (!vecchio.letto) return;
+    await setImpostazione(CHIAVE_CARTELLINO_COMPITI, unisciTimbrature(vecchio.valore, nuove));
+  })().catch(() => {
     // La risposta di Nicola conta più della timbratura: niente errore verso n8n, che altrimenti ritenterebbe.
-  }
+  });
+  await Promise.race([lavoro, new Promise<void>((ok) => setTimeout(ok, TETTO_TIMBRO_MS))]);
 }

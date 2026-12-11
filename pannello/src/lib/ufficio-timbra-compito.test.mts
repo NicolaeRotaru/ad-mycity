@@ -4,7 +4,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { chiHaLavorato, timbratureCompito, unisciTimbrature, righeCartellinoCompiti, MAX_TIMBRATURE } from "./ufficio/timbra-compito.ts";
 
-const ROSTER = ["contabilita", "finanza", "commercialista", "marketing", "qa", "qa-designer", "seo", "tech"];
+const ROSTER = [
+  "contabilita", "finanza", "commercialista", "marketing", "attribuzione-marketing", "designer", "ux-designer",
+  "qa", "qa-designer", "seo", "tech", "supporto", "operations", "dispute", "prenotazioni", "analista",
+];
 
 const RISPOSTA_10_12 = [
   "## Il punto adesso",
@@ -28,6 +31,32 @@ test("quello che sta fra parentesi è la descrizione, non un nome", () => {
 test("un nome intero: «qa» non vale dentro «qa-designer», e la chiocciola va bene", () => {
   assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: @qa-designer", ROSTER), ["qa-designer"]);
   assert.deepEqual(chiHaLavorato("**Chi ci ha lavorato:** @qa e @seo", ROSTER), ["qa", "seo"]);
+});
+
+test("una parola della squadra dentro una frase non timbra (collaudo dell'11/12)", () => {
+  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: tech e qa; il marketing non è stato coinvolto", ROSTER), ["tech", "qa"]);
+  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: solo l'AD, senza il supporto di altri senior", ROSTER), []);
+  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: tech, per le operations di cassa", ROSTER), ["tech"]);
+  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: l'AD, sulle dispute e le prenotazioni", ROSTER), []);
+  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: seo, con l'analista di turno", ROSTER), ["seo"]);
+  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato:\n- seo: titoli scritti per il marketing\n- tech", ROSTER), ["seo", "tech"]);
+});
+
+test("un nome che contiene un altro nome vale intero", () => {
+  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: ux-designer, attribuzione-marketing", ROSTER), ["ux-designer", "attribuzione-marketing"]);
+  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: @ux-designer e @attribuzione-marketing", ROSTER), ["ux-designer", "attribuzione-marketing"]);
+});
+
+test("maiuscole, accenti, titoli, elenchi numerati e citazioni", () => {
+  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: Contabilità, Finanza", ROSTER), ["contabilita", "finanza"]);
+  assert.deepEqual(chiHaLavorato("## Chi ci ha lavorato\n1. seo\n2. tech", ROSTER), ["seo", "tech"]);
+  assert.deepEqual(chiHaLavorato("## Chi ci ha lavorato:\n- seo", ROSTER), ["seo"]);
+  assert.deepEqual(chiHaLavorato("> Chi ci ha lavorato: seo, tech", ROSTER), ["seo", "tech"]);
+  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: contabilita, con il parere di finanza.", ROSTER), ["contabilita", "finanza"]);
+});
+
+test("con la chiocciola valgono solo i nomi con la chiocciola", () => {
+  assert.deepEqual(chiHaLavorato("Chi ci ha lavorato: @contabilita, @finanza — il marketing lo leggerà dopo", ROSTER), ["contabilita", "finanza"]);
 });
 
 test("la forma con l'elenco sotto", () => {

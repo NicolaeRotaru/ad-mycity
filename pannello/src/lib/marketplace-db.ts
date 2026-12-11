@@ -3,7 +3,7 @@
 
 import { demoAttivo, metricheDemo } from "@/lib/demo";
 import { esitoErroreLettura, ultimoOrdinePerCliente, raggruppaPerCliente, ordiniConOraLeggibile, letturaTroncata, limiteDaQs, richiestaCarrelli, creaMemoriaRipiego, totaleDaContentRange } from "@/lib/metriche-cabina";
-import { casellaPayout } from "@/lib/payout-stato";
+import { riepilogoPayout } from "@/lib/payout-stato";
 
 const URL = process.env.MARKETPLACE_SUPABASE_URL;
 const KEY = process.env.MARKETPLACE_SUPABASE_KEY;
@@ -673,92 +673,9 @@ export async function getRiconciliazionePayout(): Promise<{ connected: boolean; 
   try {
     const orders = await selectRows(
       "orders",
-      "select=payment_status,payment_method,seller_payout_cents,payout_status,payout_at,delivery_status,canceled_at,refunded_amount_cents,cash_collected_cents,total_price,created_at&limit=10000"
+      "select=payment_status,payment_method,seller_payout_cents,seller_payout_reversed_cents,payout_status,payout_at,delivery_status,canceled_at,pickup_in_store,refunded_amount_cents,cash_collected_cents,total_price,created_at&limit=10000"
     );
-    // Ordini che toccano un payout del negozio: pagati a carta, o COD incassato, o con payout già tracciato.
-    const conIncasso = orders.filter(
-      (o) => o.payment_status === "PAID" || (Number(o.cash_collected_cents) || 0) > 0 || o.payout_status != null || (Number(o.seller_payout_cents) || 0) > 0
-    );
-
-    let completati = 0,
-      falliti = 0,
-      inAttesa = 0,
-      nonAncoraDovuti = 0,
-      alBanco = 0,
-      annullati = 0,
-      euroInAttesa = 0,
-      euroCompletati = 0,
-      euroNonAncoraDovuti = 0;
-    const righe: any[] = [];
-    for (const o of conIncasso) {
-      const payout = (Number(o.seller_payout_cents) || 0) / 100;
-      const casella = casellaPayout(o);
-      if (casella === "versato") {
-        completati++;
-        euroCompletati += payout;
-        continue;
-      }
-      // Rimborsi e annullati non sono bonifici da fare: i rimborsi hanno il loro conto qui sotto.
-      if (casella === "rimborsato") continue;
-      if (casella === "annullato") {
-        annullati++;
-        continue;
-      }
-      if (casella === "al_banco") {
-        alBanco++;
-        continue;
-      }
-      let stato: "fallito" | "in_attesa" | "non_ancora_dovuto";
-      if (casella === "fallito") {
-        stato = "fallito";
-        falliti++;
-      } else if (casella === "non_ancora_dovuto") {
-        stato = "non_ancora_dovuto";
-        nonAncoraDovuti++;
-        euroNonAncoraDovuti += payout;
-      } else {
-        stato = "in_attesa";
-        inAttesa++;
-        euroInAttesa += payout;
-      }
-      righe.push({
-        data: o.created_at,
-        payout_eur: Math.round(payout * 100) / 100,
-        stato,
-        payout_status: o.payout_status || "(vuoto)",
-        metodo: o.payment_method || "—",
-      });
-    }
-
-    const rimborsiArr = orders.filter((o) => (Number(o.refunded_amount_cents) || 0) > 0);
-    const rimborsiEuro = rimborsiArr.reduce((s, o) => s + (Number(o.refunded_amount_cents) || 0), 0) / 100;
-
-    const anomalie: { livello: "rosso" | "giallo"; testo: string }[] = [];
-    if (falliti > 0) anomalie.push({ livello: "rosso", testo: `${falliti} payout FALLITI da rilavorare` });
-    if (inAttesa > 0) anomalie.push({ livello: "giallo", testo: `${inAttesa} payout in attesa — €${Math.round(euroInAttesa * 100) / 100} dovuti ai negozi` });
-    if (rimborsiArr.length > 0) anomalie.push({ livello: "giallo", testo: `${rimborsiArr.length} ordini con rimborso (€${Math.round(rimborsiEuro * 100) / 100})` });
-
-    righe.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getTime());
-
-    return {
-      connected: true,
-      riepilogo: {
-        ordini_con_incasso: conIncasso.length,
-        completati,
-        in_attesa: inAttesa,
-        falliti,
-        euro_in_attesa: Math.round(euroInAttesa * 100) / 100,
-        euro_completati: Math.round(euroCompletati * 100) / 100,
-        non_ancora_dovuti: nonAncoraDovuti,
-        euro_non_ancora_dovuti: Math.round(euroNonAncoraDovuti * 100) / 100,
-        al_banco: alBanco,
-        annullati_esclusi: annullati,
-        rimborsi: rimborsiArr.length,
-        rimborsi_euro: Math.round(rimborsiEuro * 100) / 100,
-      },
-      anomalie,
-      righe: righe.slice(0, 20),
-    };
+    return { connected: true, ...riepilogoPayout(orders) };
   } catch (e: any) {
     return { connected: false, error: e.message };
   }

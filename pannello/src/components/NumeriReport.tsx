@@ -613,7 +613,7 @@ export default function NumeriReport() {
                     {payout.righe.map((r: any, i: number) => (
                       <div key={i} className="text-[12px] flex items-center gap-2">
                         <span className="font-mono text-black/45 shrink-0">{dataVault(r.data)}</span>
-                        <span className={r.stato === "fallito" ? "text-red-600" : r.stato === "non_ancora_dovuto" ? "text-black/55" : "text-amber-700"}>{r.stato.replace(/_/g, " ")}</span>
+                        <span className={r.stato === "fallito" || r.stato === "ripresa_fallita" ? "text-red-600" : r.stato === "non_ancora_dovuto" ? "text-black/55" : "text-amber-700"}>{r.stato.replace(/_/g, " ")}</span>
                         <span className="text-black/45">{r.payout_status}</span>
                         <span className="ml-auto shrink-0 font-medium">{eur(r.payout_eur)}</span>
                       </div>

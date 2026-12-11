@@ -8,8 +8,8 @@
  * salvo l'esperto scritto sulla riga della coda.
  *
  * Adesso timbra il Pannello, quando la risposta arriva (rotta /api/ufficio/compito/esito). Legge in fondo alla
- * risposta la riga «Chi ci ha lavorato: …», toglie quello che sta fra parentesi, tiene solo i nomi della squadra e
- * scrive una timbratura FATTO per ognuno. «Colleghi sentiti» no: lì dopo il nome c'è il parere a parole, e una parola
+ * risposta la riga «Chi ci ha lavorato: …» (il testo del compito chiede i nomi con la chiocciola), tiene solo i nomi
+ * della squadra scritti come voce dell'elenco e scrive una timbratura FATTO per ognuno. «Colleghi sentiti» no: lì dopo il nome c'è il parere a parole, e una parola
  * come «marketing» dentro il parere timbrerebbe chi non ha lavorato. L'esperto della riga è escluso: la sua consegna la mostra già la coda (stato.ts).
  * Le timbrature vivono nella memoria del Pannello, chiave `cartellino_compiti`, come il registro delle azioni:
  * un elenco con un tetto, letto dall'Ufficio insieme a CARTELLINO.md.
@@ -24,16 +24,27 @@ export const MAX_TIMBRATURE = 300;
 
 export type Timbratura = { ts: string; senior: string; cosa: string; lavoro: string };
 
-const PIEDE = /^\s*(?:[-*]\s+)?\**\s*(chi ci ha lavorato)\s*\**\s*:\s*\**\s*(.*?)\s*$/i;
-const SOLO_PIEDE = /^\s*(?:[-*]\s+)?\**\s*(chi ci ha lavorato)\s*\**\s*:\s*\**\s*$/i;
-const VOCE = /^\s*[-*]\s+(.+)$/;
-const escapa = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// La riga anche come titolo («## Chi ci ha lavorato»), in citazione («> …»), in un elenco, in grassetto.
+const PIEDE = /^\s*(?:>\s*)?(?:#{1,6}\s+)?(?:[-*]\s+|\d+[.)]\s+)?\**\s*(chi ci ha lavorato)\s*\**\s*:?\s*\**\s*(.*?)\s*$/i;
+const VOCE = /^\s*(?:>\s*)?(?:[-*]|\d+[.)])\s+(.+)$/;
+/**
+ * Le parole che possono stare davanti a un nome senza cambiarlo: «l'», «il», «con il parere di»… Ogni parola vuole uno
+ * spazio dopo («con» non si toglie da «contabilita»); solo «l'» si attacca al nome. Niente articoli plurali: «le
+ * prenotazioni» è una cosa, non il senior «prenotazioni».
+ */
+const DAVANTI = /^(?:(?:e|ed|anche|con|il|lo|la|di|del|della|dello|parere|un|una|senior|collega|reparto)\s+|l['’]\s*)+/i;
+const senzaAccenti = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 /**
- * I senior nominati nella riga «Chi ci ha lavorato», in ordine di comparsa, senza doppioni. Quello che sta fra
- * parentesi è la descrizione del lavoro, non un nome: si toglie prima di cercare.
- * Vale anche la forma con l'elenco sotto («Chi ci ha lavorato:» da sola e poi «- seo»). Un nome che non è nella
- * squadra non timbra: un dipendente inventato non compare.
+ * I senior nominati nella riga «Chi ci ha lavorato», in ordine, senza doppioni.
+ *
+ * Una parola della squadra dentro una frase non è un nome: «il marketing non è stato coinvolto», «senza il supporto
+ * di altri», «per le operations di cassa» non timbrano nessuno (collaudo dell'11/12). Per questo:
+ * - se la riga porta nomi con la chiocciola («@finanza»), valgono solo quelli;
+ * - altrimenti la riga si divide in voci (virgole, punto e virgola, «e»), si toglie quello che sta fra parentesi e
+ *   dopo i due punti, e una voce vale solo se, tolte le parole di raccordo davanti, è esattamente un nome della squadra.
+ * Vale anche la forma con l'elenco sotto («Chi ci ha lavorato:» e poi «- seo», «1. tech»). «contabilità» con
+ * l'accento vale «contabilita». Un nome che non è nella squadra non timbra: un dipendente inventato non compare.
  */
 export function chiHaLavorato(risultato: string, roster: readonly string[]): string[] {
   const righe = String(risultato || "").split("\n");
@@ -42,30 +53,38 @@ export function chiHaLavorato(risultato: string, roster: readonly string[]): str
     const m = PIEDE.exec(righe[i]);
     if (!m) continue;
     if (m[2]) testi.push(m[2]);
-    if (SOLO_PIEDE.test(righe[i])) {
+    else
       for (let j = i + 1; j < righe.length; j++) {
         const v = VOCE.exec(righe[j]);
         if (!v) break;
-        testi.push(v[1]);
+        // Nell'elenco conta quello che sta prima dei due punti: «- seo: titoli per il marketing» è seo.
+        testi.push(v[1].split(":")[0]);
       }
-    }
   }
   if (!testi.length) return [];
+  const perNome = new Map(roster.filter(Boolean).map((n) => [senzaAccenti(n).toLowerCase(), n]));
+  const trovati: string[] = [];
+  const aggiungi = (grezzo: string) => {
+    const n = perNome.get(senzaAccenti(grezzo).toLowerCase());
+    if (n && !trovati.includes(n)) trovati.push(n);
+  };
   // Le parentesi anche annidate: «contabilita (la caccia (tre righe))» lascia solo «contabilita».
-  let testo = testi.join(" \n ");
+  let testo = testi.join(" , ");
   for (let prima = ""; prima !== testo; ) {
     prima = testo;
     testo = testo.replace(/\([^()]*\)/g, " ");
   }
-  const trovati: { nome: string; pos: number }[] = [];
-  for (const nome of roster) {
-    if (!nome) continue;
-    // Il nome intero, non un pezzo: «qa» non vale dentro «qa-designer», «seo» non dentro «seolocale».
-    const re = new RegExp(`(?<![\\p{L}\\p{N}_-])@?${escapa(nome)}(?![\\p{L}\\p{N}_-])`, "iu");
-    const m = re.exec(testo);
-    if (m) trovati.push({ nome, pos: m.index });
+  testo = testo.replace(/\*\*/g, "");
+  const conChiocciola = [...testo.matchAll(/@([\p{L}\p{N}_-]+)/gu)].map((m) => m[1]);
+  if (conChiocciola.some((x) => perNome.has(senzaAccenti(x).toLowerCase()))) {
+    conChiocciola.forEach(aggiungi);
+    return trovati;
   }
-  return trovati.sort((a, b) => a.pos - b.pos).map((t) => t.nome);
+  for (const pezzo of testo.split(/[,;]|\s+(?:e|ed)\s+/i)) {
+    const voce = pezzo.split(":")[0].trim().replace(/[.!]+$/, "").replace(DAVANTI, "").trim();
+    if (voce) aggiungi(voce);
+  }
+  return trovati;
 }
 
 /** Le timbrature di un compito finito: una per senior nominato, esperto escluso. */

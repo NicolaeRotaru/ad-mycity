@@ -105,12 +105,17 @@ export const COME_LAVORA_AD =
 /**
  * Il cartellino dei compiti dell'Ufficio (11/12/2026). Prima il testo chiedeva di lanciare cervello/timbra.mjs, ma la
  * routine che esegue non conserva file: ogni risposta tornava con l'avviso «Cartellino non timbrato e nessun file
- * salvato». Adesso timbra il Pannello, dalla riga «Chi ci ha lavorato», e la risposta la salva lui nella coda.
+ * salvato». Adesso timbra il Pannello, dalla riga «Chi ci ha lavorato». L'avviso sui file persi invece resta: un file
+ * citato e non salvato è un percorso che Nicola non troverebbe (collaudo dell'11/12). Una sessione che pubblica i suoi
+ * file (il compito incollato a mano, la coda) timbra ancora con timbra.mjs: lì la rotta dell'esito non passa.
  */
 export const TIMBRO =
-  `Il cartellino lo timbra il Pannello quando arriva la risposta: legge la riga «Chi ci ha lavorato», quindi scrivici il nome esatto ` +
-  `di ogni senior che ha lavorato, colleghi sentiti compresi. Non lanciare cervello/timbra.mjs. La risposta la salva il Pannello: ` +
-  `negli avvisi non scrivere che il cartellino o i file di questa sessione non restano.`;
+  `Il cartellino: se questa sessione non può salvare e pubblicare file (la routine che parte da n8n), non lanciare cervello/timbra.mjs ` +
+  `e non avvisare che il cartellino non è timbrato: lo timbra il Pannello quando arriva la risposta, dalla riga «Chi ci ha lavorato». ` +
+  `Scrivici il nome esatto di ogni senior che ha lavorato, colleghi sentiti compresi, con la chiocciola davanti ` +
+  `(per esempio «Chi ci ha lavorato: @contabilita, @finanza»). Se invece la sessione pubblica i suoi file, timbra anche con ` +
+  `node cervello/timbra.mjs <nome> FATTO "<cosa ha consegnato>". I file di una sessione che non li salva si perdono: ` +
+  `metti nella risposta il contenuto che serve a Nicola, e se un file citato non resta, scrivilo negli avvisi.`;
 const UUID_CHAT = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SEPARA = "\n\nIl compito:\n";
 
