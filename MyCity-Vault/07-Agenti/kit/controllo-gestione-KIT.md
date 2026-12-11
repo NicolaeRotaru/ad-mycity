@@ -66,7 +66,7 @@ piccola restano a MyCity. Finché Nicola non dice quale vale, la tabella mostra 
 ## E. I costi fissi e la regola della soglia
 I costi fissi dichiarati sono in `finanza.costi_infrastruttura` (circa 302 euro al mese; confermate solo le cifre di
 Nicola, il resto è stima). Alcuni costi non entrano nei conti finché l'utile netto non arriva a circa 5.000 euro al
-mese (`finanza.soglia-costi-extra`): amministrazione, assicurazioni, app store. Partita IVA e commercialista invece sì.
+mese (`finanza.soglia-costi-extra`): amministrazione, assicurazioni, app store. Anche il commercialista resta sospeso: la partita IVA è rinviata (`fiscale.partita-iva`).
 Il conto li elenca a parte, sotto «sospesi per regola», così nessuno li dimentica e nessuno li conta due volte.
 Attenzione alla spirale della ripartizione: se togli un cliente perché la quota di fissi lo mette in rosso, i fissi
 restano e ricadono sugli altri, che a loro volta sembrano in perdita. Si decide sulla contribuzione.

@@ -226,6 +226,11 @@
    "nota_onesta": "5 istanze restano, e NON sono tutte difetti: keyword-owner-check legge `.claude/agents/` e verifica-automazione legge la cartella dei timer del VPS — due posti piatti per costruzione, e il registro degli agenti ha già un guardiano suo che ne conta i file. content-factory/reel.mjs legge la propria cartella di output. Le due da guardare davvero sono `lucchetto-git.mjs`, che scandisce gli script del cervello a un livello solo — stesso mestiere dei tre curati qui sopra — e `valida-contratti.mjs`. Il tetto è 5 e scende: non si alza mai.",
    "esenti": [
     {
+     "file": "cervello/colore-messaggi.mjs",
+     "quale": "riga 31, readdirSync(CARTELLA).filter(… endsWith('.md'))",
+     "perche": "Legge .claude/agents/, una cartella piatta per costruzione: Claude Code carica solo i .md al primo livello, come per keyword-owner-check. Il perimetro coincide col bene protetto, i mansionari che il motore carica davvero, non è dedotto da esempi. Prova grande dei senior, 10/12/2026."
+    },
+    {
      "file": "cervello/marketplace.mjs",
      "quale": "riga 73, readdirSync(BACKUP_DIR).filter(… endsWith('.json'))",
      "perche": "Non è il perimetro di un CONTROLLO: è una cartella che questo script si è scritto da solo e rilegge. La malattia curata dal lotto 33 è «il recinto entro cui un guardiano cerca i difetti è dedotto invece che misurato»; qui non si cerca nessun difetto e non c'è nessun bene da proteggere che possa stare fuori dal recinto. Allargare la scansione non troverebbe niente di più, e contarla come istanza gonfierebbe il numero — un metro che accusa gli innocenti si impara a ignorare. Qui si elencano i backup per riga che marketplace.mjs stesso crea prima di ogni scrittura, per poterle annullare: la cartella è piatta perché la scrive lui."
@@ -274,6 +279,11 @@
     "cervello/content-factory/reel.mjs"
    ],
    "esenti": [
+    {
+     "file": "cervello/coerenza-fatti.mjs",
+     "quale": "cambioSoloDiForma(), notizia.mjs illeggibile -> false",
+     "perche": "false vuol dire «il cambio NON è solo di forma»: registra stampa «questo cambio va detto ai senior» e il comando del giro. Se il metro del giro della notizia non si legge, si annuncia: si fa di più, mai un verde. Il verdetto vero lo dà comunque il freno notizia.mjs controlla, che fallisce chiuso (exit 2 su un guasto)."
+    },
     {
      "file": "cervello/mano-fermata.mjs",
      "quale": "leggiMalattie(), registro illeggibile -> []",

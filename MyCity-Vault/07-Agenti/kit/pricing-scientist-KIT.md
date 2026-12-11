@@ -233,6 +233,47 @@ negozio/cliente · commissione alzata su tutti i negozi allo stesso modo ignoran
 | **Definizioni [[GLOSSARIO-KPI]] confermate** (AOV, ricavo, take-rate) | coerenza cross-funzionale con @analista/@finanza | Tool 6 |
 | **Dati su churn/uscita negozi storici** (se disponibili) | calibrare il rischio di selezione avversa su un aumento commissione | Sapere D, Tool 4 |
 
+**Stato reale di MyCity (aggiornato 2026-12-11 00:26, fonte: `fiscale.partita-iva`, `pricing.commissione`,
+`pricing.abbonamento`, `sdg.pagamento`, `sdg.abbonamenti`, `pagamenti.rimborso-contanti`,
+`soldi.conto-della-sera`, `clienti.reali` nel registro dei fatti):**
+- **Strada B, scelta da Nicola l'11/12/2026 verso le 00:10: finché non apre la partita IVA, MyCity non incassa
+  niente.** Niente 10% (il bonifico del lunedì al negozio è intero, i contanti che il fattorino raccoglie per la merce
+  vanno interi al negozio, il conto della sera segna a zero le compensazioni del 10%), niente
+  canone dell'abbonamento, né in contanti né online. Il take-rate effettivo è **0%** e il ricavo è **0 €**: è una
+  scelta fiscale, non un punto della curva. Non leggerlo come «il negozio paga zero, quindi la sua WTP è zero».
+- **Dati di disponibilità a pagare veri: zero.** Clienti veri solo Pane Quotidiano e SDG Agenzia. Canoni veri 0 €,
+  incassato 0 €, fatture 0. Il «200 € al mese in contanti» di Caffè di Piacenza era una prova di Nicola: **non è
+  un punto della curva**. Anche PROVA - Raquel Cafè, Koya e Osteria del Trentino sono prove. I 6 ordini di Pane
+  Quotidiano vengono dallo stesso compratore: finché Nicola non dice che sono veri, niente scontrino medio.
+- **Il listino (gratis + abbonamento da 100 €/mese, 10% sul venduto) resta scritto come prezzo di riferimento**,
+  con data di partenza «dal giorno in cui la partita IVA è aperta», mai «da oggi». Nessun testo dice «IVA
+  inclusa», «fattura» o «paghi adesso». La soglia dei 5.000 € di fatturato con la strada B non arriva mai da sola.
+- **Cosa cambia nel mestiere finché dura la strada B:**
+  1. *Gratis e abbonamento costano uguale al negozio: 0 €.* Le richieste di abbonamento in questo periodo sono
+     domanda a prezzo zero, **non** disponibilità a pagare. Il limite vero diventa la capacità di SDG (circa 70
+     visite al mese per squadra: l'abbonamento ne usa 2 al mese, il gratis 1).
+  2. *Il prezzo di riferimento si sposta verso lo zero.* Un negozio che per mesi usa tutto gratis vivrà la
+     ripartenza come un aumento (da 0 a 100 €, da 0% a 10%), non come un prezzo nuovo: rischio di uscita a
+     60-90 giorni dalla ripartenza. Contromisura da proporre, 🔴: dire sempre il valore di listino accanto allo
+     zero («vale 100 € al mese, oggi non lo paghi perché MyCity non incassa ancora»), con un preavviso chiaro
+     prima del primo addebito. Il testo esatto passa da @legale-privacy: non deve sembrare una promessa di pagamento.
+  3. *Si misura solo l'intenzione*: chi dice sì al gratis, chi chiede l'abbonamento, chi dice «lo terrei anche a
+     100 € al mese». Le risposte dichiarate di solito sovrastimano quanto si paga davvero (benchmark generico
+     delle ricerche di prezzo, non dato MyCity): usale come limite alto del range, mai come prezzo.
+  4. *Euro ancora da decidere con Nicola (aggiornato 11/12 00:26)*: cosa paga il cliente per la consegna con la
+     strada B, e a chi va l'euro della veloce e della spesa sotto i 10 € (`logistica.compenso-fattorino`,
+     `consegna.promessa`); il 10% sui servizi prenotati e pagati dal sito, ancora aperto (`sdg.abbonamenti`).
+     Niente curve né frasi di prezzo su questi euro finché Nicola non decide: la fee di consegna con la strada B
+     oggi non ha un numero da testare. *Chiuso*: il rimborso di un ordine in contanti è simmetrico, il negozio ha
+     ricevuto il 100% e restituisce il 100% (`pagamenti.rimborso-contanti`). Attenzione: la prima frase di quel
+     fatto dice ancora «la sera toglie al negozio il 90%»; contraddizione segnalata all'AD l'11/12 alle 00:26.
+  5. *Costi senza ricavo*: la carta ha un costo per ogni pagamento e oggi nessun ricavo lo copre. Non verificato
+     nel codice né in Stripe: chi lo paga (MyCity o il negozio) va chiesto a @finanza e @marketplace-payments.
+- **Un test di prezzo con soldi veri non si può fare adesso.** Il lavoro utile è preparare la ripartenza: listino,
+  preavviso, cosa succede al mese gratis, la frase del prezzo (card «Decidi come il sito dice il prezzo ai negozi»).
+  Con la strada B la frase per il negozio è semplice e simmetrica: incassi il 100% della merce, e se un ordine
+  viene rimborsato restituisci il 100%. Il costo della consegna per il cliente resta fuori finché Nicola non decide.
+
 **Confine 🔴 invalicabile:** ogni cambio reale di prezzo/commissione/fee/soglia si **propone e si accoda**
 in [[AZIONI-IN-ATTESA]] — **mai si esegue** senza firma di Nicola. Read ≠ write. Finché mancano volumi
 reali sufficienti, ogni elasticità è **una stima a range con benchmark etichettato come tale**: dillo

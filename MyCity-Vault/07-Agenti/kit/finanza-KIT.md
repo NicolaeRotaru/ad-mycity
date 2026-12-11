@@ -80,6 +80,50 @@ Tre lati che **devono quadrare al centesimo**; ogni scostamento è un'anomalia d
 - **Visione cross-silo:** una promo che gonfia GMV ma porta CM1 sotto zero va **fermata e segnalata all'AD** —
   il margine dell'azienda batte il KPI-ordini di un altro reparto. (Vettore in `AD-VETTORI-SISTEMA.md`.)
 
+## F. MyCity oggi: le regole di calcolo che vengono dal registro dei fatti (2026-12-11 00:18, strada B)
+I valori non si copiano qui: si leggono in `MyCity-Vault/90-Memoria-AI/registro-fatti.json`. Qui stanno solo
+le regole che ne seguono per i conti.
+- **Le prove non entrano nei conti** (`clienti.reali`). Ogni report ha due colonne, «reale» e «prova». Un canone
+  di prova pagato in contanti è un movimento di prova, non un ricavo ricorrente. Se tutti gli ordini di un
+  negozio vero vengono dallo stesso compratore, vanno in una terza colonna, «da confermare», finché Nicola non
+  dice se sono prove.
+- **Strada B: senza partita IVA MyCity non incassa niente** (`fiscale.partita-iva`, `pricing.commissione`,
+  `sdg.pagamento`, Nicola 11/12 00:10). Il ricavo è zero **per costruzione**, non per mancanza di ordini:
+  take-rate 0%, canoni 0, niente fatture, niente IVA da scorporare. Il listino (`pricing.abbonamento`) resta un
+  riferimento, mai un incasso previsto. Il 10% e i canoni stanno solo nella colonna «dal giorno dell'apertura».
+- **Riconciliazione con la strada B.** Bonifico dovuto al negozio = 100% della merce, coi contanti e con la carta.
+  Compensazioni del 10% sui ritiri al banco = 0. Rimborso tolto al negozio = 100% della merce rimborsata.
+  **Un bonifico al 90% è un'anomalia 🔴**: il negozio riceve meno del dovuto. Attenzione: il codice del sito ha
+  ancora `MARKETPLACE_FEE_BPS = 1000` (10%, `lib/constants.ts:156`, copia locale del 10/12 02:20). Finché non
+  cambia, il bonifico calcolato dal sito, la pagina «Guadagni» e le domande frequenti sbagliano del 10%.
+  Dall'11/12 00:22 i due fatti del conto dicono lo stesso (`soldi.conto-della-sera`: compensazioni a 0;
+  `pagamenti.rimborso-contanti`: il negozio restituisce il 100%). Il conto della sera oggi non lo calcola nessun
+  programma: nella repo dell'AD non c'è codice (cercato l'11/12 00:30). Chi lo costruisce legge la percentuale da
+  `pricing.commissione`, mai un 10% scritto fisso; legge la percentuale della regola, non la prima che compare nel testo.
+- **Unit economics con la strada B: CM1 negativo per costruzione.** Coi contanti CM1 = −costo del bonifico. Con
+  la carta CM1 = −fee Stripe. Esempio del 29/10 rifatto: Maria paga 18 € (15 di pane, 3 di consegna). Al forno 15,
+  al fattorino 3, a Stripe ~0,76 → MyCity −0,76 € a ordine, più ~2 €/mese per ogni conto che riceve soldi
+  (tariffe Stripe stimate, non lette dal pannello). **Accendere la carta con la strada B è un costo, non un ricavo.**
+- **Gli euro della consegna «che restano a MyCity» non hanno casa.** La veloce e la spesa sotto i 10 € danno 1 €
+  a MyCity (`consegna.promessa`, `logistica.compenso-fattorino`, `lib/constants.ts:136`). Con la strada B sono un
+  incasso vietato. Finché AD e Nicola non decidono, nel conto vanno nella colonna «sospesi, da assegnare».
+- **Pareggio e runway con la strada B.** Con ricavo 0 il pareggio non esiste: il burn (`finanza.costi_infrastruttura`)
+  è tutto scoperto e lo paga Nicola. La soglia dei 5.000 € di fatturato non scatta mai, perché il contatore resta a
+  0. La domanda da CFO quindi non è «quando arriviamo a 5.000 €», ma «quale evento fa aprire la partita IVA».
+- **Superati nelle mie consegne** (sono storia, non si riscrivono): `proiezione-ricavi-primo-mese-2026-07-26.md`
+  (10% più canone) oggi vale 0; `2026-10-29-costi-e-commissioni.md` (90% al negozio, +0,74 €/ordine) oggi vale
+  100% e −0,76 €; `payout-faro.md` (Garetti, giugno) era già superato dal faro.
+- **Il commercialista torna fra i costi sospesi** (`finanza.soglia-costi-extra`). Il conto fisso di oggi è solo
+  l'infrastruttura (`finanza.costi_infrastruttura`). Commercialista, contributi INPS e PEC stanno in una colonna a
+  parte, «con partita IVA», pronta per il giorno in cui si apre.
+- **Due soglie da 5.000 € diverse, da non confondere mai.** Quella dei costi sospesi guarda l'utile netto di un
+  mese. Quella della partita IVA guarda il fatturato, e il periodo è ancora da chiarire con Nicola. Il fatturato
+  arriva molto prima dell'utile. Quando la partita IVA si apre, PEC e commercialista diventano obbligatori ed
+  entrano nei conti per la clausola «evento che li rende obbligatori», anche sotto la soglia dell'utile.
+- **Il contatore dei 5.000 € si definisce prima di misurarlo.** Bisogna dire cosa conta: commissioni, canoni,
+  consegne, non il GMV. Senza definizione non lo calcolo. Dall'11/12 la strada B è la regola, non più un'ipotesi:
+  il contatore resta a 0 e la partita IVA si apre per una decisione di Nicola, non per la soglia.
+
 ---
 # 🛠️ STRATO 4 — TOOLKIT (gli strumenti passo-passo)
 

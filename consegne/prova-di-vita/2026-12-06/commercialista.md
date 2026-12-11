@@ -3,6 +3,8 @@ data: 2026-12-06 23:27
 autore: commercialista
 colore: 🟢 la scheda, 🔴 la scelta del regime
 ---
+> ⚠️ **Superata il 10/12/2026 alle 14:05.** Caffè di Piacenza era una prova di Nicola, non un incasso: MyCity oggi non incassa niente (registro dei fatti, `clienti.reali` e `fiscale.partita-iva`). Le domande per il commercialista abilitato stanno adesso nella card #330.
+
 # Mettere in regola i soldi che MyCity incassa già
 
 **In parole semplici.** MyCity incassa poco, ma incassa già: Caffè di Piacenza paga 200 euro al mese, in contanti, e da gennaio paga 100. Ogni incasso vero vuole una fattura e un regime fiscale scelto. Il regime fiscale è il modo in cui il Fisco calcola le tasse. Nessun commercialista lo ha ancora confermato: il registro dei fatti lo dice due volte.

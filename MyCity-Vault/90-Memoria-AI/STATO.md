@@ -1,8 +1,24 @@
 ---
 tipo: stato
-aggiornato: 2026-12-09 03:15
+aggiornato: 2026-12-11 00:04
 fonte: AD digitale (giro, cervello/giro.md)
 ---
+
+> 🟢 **2026-12-11 00:04 — Stanotte sono entrate tre modifiche della macchina: due aspettano un tuo passo per lavorare davvero.**
+>
+> Alle 23:37 hai scritto di unire le richieste pronte, dopo aver chiesto alle sessioni. Le sessioni hanno detto sì. Alle 23:40 sono entrati i mansionari dei senior, con la regola nuova su quando si scrive a clienti o negozi reali. Alle 23:47 è entrato il giro della notizia: quando cambi un fatto, i senior che lo usano ci lavorano. Lavora solo dopo che incolli il testo nuovo nella routine «Compiti dell'Ufficio». Alle 00:03 è entrata la sveglia dei senior, nel Pannello e su n8n. Nasce spenta e in prova, e la prova la accendi tu con la card #338. L'accensione vera aspetta una riparazione: oggi un senior potrebbe risvegliarsi da solo per un lavoro scritto da lui. Il Pannello è online col giro della notizia, senza errori. La pagina dell'Ufficio resta fuori: il sesto collaudo l'ha bocciata su pochi casi al bordo dello schermo.
+
+> 🟢 **2026-12-10 18:34 — Da stasera n8n fa davvero i lavori del vecchio server.**
+>
+> Alle 17:24 hai detto sì al turno dei senior: il primo parte lunedì alle 7:43. Alle 17:27 sono passati in vero cinque flussi di n8n: il 21, il 22, il 24, il 25 e il turno dei senior. Il 21 ti scrive su Telegram gli ordini fermi da più di due ore, e di notte tace. Il primo giro ha trovato i 5 ordini fermi di Pane Quotidiano. Alle 17:46 hai detto sì anche al flusso 98, la salute di n8n. Andrà in fondo ai numeri delle 6, ma solo quando crei la sua chiave dentro n8n. Nel Pannello l'elenco delle chat dell'Ufficio è in tre gruppi dalle 15:40. Restano spenti il controllo delle schede (card #337) e la chiave del 98.
+
+> 🧾 **2026-12-10 03:34 — Le richieste dei negozi sono tutte unite: il negozio scrive all'AD, tu approvi in «Da approvare», il lavoro va da solo in vetrina.**
+>
+> Alle 03:20 sono entrate le ultime due modifiche. Quella del sito porta i cinque controlli nuovi delle schede, quella della macchina il giro dell'AD. Prima di arrivare a te, ogni scheda passa da un controllo gratuito. Per esempio chiede al negozio se nel prezzo manca una virgola, o se manca un allergene evidente. Ti resta solo da dire a che ore gira l'AD: proposte le 12:37 e le 18:37.
+
+> 🔧 **2026-12-10 03:33 — Stanotte sono entrate quattordici modifiche fra memoria, Pannello, sito e n8n: tre aspettano un tuo sì per accendersi.**
+>
+> Nella chat dell'Ufficio adesso puoi fermare un messaggio già mandato. I compiti rimasti senza risposta si chiudono da soli. Le caselle dei lavori trovati spiegano cosa cambia. Il flusso 28 di n8n è stato ricaricato alle 02:46 con le regole nuove. Il sito ha il giro delle richieste dei negozi, e la modifica al database che serviva è stata applicata all'01:21. Tre cose restavano spente fino al tuo sì. Alle 17:27 si sono accesi il turno dei senior e il flusso 25. Resta spento il controllo delle schede (card #337).
 
 > 🚨 **2026-12-09 03:15 — Cinque ordini di Pane Quotidiano fermi da 8 a 26 giorni: l'avviso su Telegram è pronto e aspetta la tua firma.**
 >
@@ -26,7 +42,7 @@ fonte: AD digitale (giro, cervello/giro.md)
 
 > 💶 **2026-12-05 23:30 — I servizi diventano gratis con un limite al mese, e resta un abbonamento solo: 100 euro al mese. Dal 2026-12-06 23:05 l'abbonamento vale 10 volte la versione gratis.**
 >
-> Nicola l'ha deciso stasera verso le 23:00. Gratis, per sempre: una storia al giorno, 15 contenuti al mese, 30 foto e 10 video al mese che SDG va a fare sul posto, il sito fatto bene, l'analisi di mercato e di business. L'abbonamento costa 100 euro al mese e il primo mese è gratis. Il 2026-12-06 alle 23:05 Nicola ha firmato i limiti: anche l'abbonamento ne ha uno, e vale 10 volte la versione gratis. Per esempio, SDG fa 300 foto e 100 video al mese invece di 30 e 10. I contenuti sono 150 invece di 15. La tabella sta in `consegne/sessioni/2026-12-06-le-12-scelte-spiegate.md`. Le tre fasce di prima non si vendono più. Caffè di Piacenza, l'unica attività che paga davvero, passa da 200 a 100 euro dal mese prossimo. scattiDG adesso si chiama SDG. Il registro dei fatti dice già tutto questo. Il sito MyCity, il sito di SDG e i flussi n8n hanno ancora le tre fasce: lì il cambio è un lavoro a parte, che aspetta il via di Nicola (brief in `consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md`).
+> Nicola l'ha deciso stasera verso le 23:00. Gratis, per sempre: una storia al giorno, 15 contenuti al mese, 30 foto e 10 video al mese che SDG va a fare sul posto, il sito fatto bene, l'analisi di mercato e di business. L'abbonamento costa 100 euro al mese e il primo mese è gratis. Il 2026-12-06 alle 23:05 Nicola ha firmato i limiti: anche l'abbonamento ne ha uno, e vale 10 volte la versione gratis. Per esempio, SDG fa 300 foto e 100 video al mese invece di 30 e 10. I contenuti sono 150 invece di 15. La tabella sta in `consegne/sessioni/2026-12-06-le-12-scelte-spiegate.md`. Le tre fasce di prima non si vendono più. Caffè di Piacenza era una prova di Nicola: nessuna attività paga ancora un canone vero (Nicola, 10/12/2026 12:50, `clienti.reali`). scattiDG adesso si chiama SDG. Il registro dei fatti dice già tutto questo. Il sito MyCity, il sito di SDG e i flussi n8n hanno ancora le tre fasce: lì il cambio è un lavoro a parte, che aspetta il via di Nicola (brief in `consegne/sessioni/2026-12-05-listino-gratis-e-abbonamento.md`).
 
 > 🔧 **2026-12-05 12:50 — Riparazione del sito del 4/12: l'onda 2 è online, 8 difetti chiusi nel registro.**
 >
@@ -1176,28 +1192,6 @@ fonte: AD digitale (giro, cervello/giro.md)
 > radar l'ho solo riletto, non condotto io in prima persona in questo passaggio.
 >
 > Briefing completo: [[Briefing/2026-09-01]].
-
----
-
-> ☀️ **1/9 06:25 — Piano del mattino: il fermo del server è finito, resta il dominio sbagliato.** Richiesta tua implicita: cadenza fissa del mattino.
->
-> **In parole semplici.** Ho riverificato il business sul database vero. Ancora 0 ordini pagati su 1
-> totale. Lo stallo oggi tocca **69 giorni**. Una cosa buona: i commit automatici di stanotte e di
-> ieri sera dimostrano che il server è tornato a lavorare da solo. Il fermo era stato segnalato il 22
-> agosto, card #168. Il sito pubblico resta comunque HTTP 503, per una causa diversa e già nota da 10
-> giorni. Il dominio vero punta ancora ai vecchi server, Render, non più pagato. E mancano due chiavi
-> su Vercel.
->
-> **Le 3 priorità di oggi**, tutte già pronte in coda e in attesa solo della tua firma:
-> 1. Rimettere online il sito vero: dominio su Vercel + chiavi mancanti (#154+#155). Senza questo un
->    pagamento riuscito non diventerebbe mai un ordine, anche con tutto il resto a posto.
-> 2. Sbloccare i pagamenti con carta di Pane Quotidiano (#182).
-> 3. Applicare le quattro migrazioni ferme sul database di produzione (#184), perché non si rompa il
->    checkout al primo cliente vero.
->
-> **Cosa non ho verificato.** Da quando esattamente sia ripartito il server. Ho visto solo le tracce
-> nel repository, non una connessione diretta. E non ho riverificato lo stato reale delle quattro cose
-> della scadenza del 29 agosto (card #185), ancora senza risposta.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 data: 2026-12-09 04:10
 tipo: attività pianificata da accendere
-stato: pronta, aspetta il via di Nicola
+stato: accesa il 2026-12-09 23:55 (trig_01Sgp6Snc5KQ1bmp7QoMsLww)
 ---
 
 # L'attività pianificata delle schede dalle foto

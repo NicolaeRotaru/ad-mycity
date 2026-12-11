@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node ../cervello/genera-grafo.mjs || true; node ../cervello/genera-squadra-ufficio.mjs || true",
+    "prebuild": "node ../cervello/genera-grafo.mjs || true; node ../cervello/genera-squadra-ufficio.mjs || true; node ../cervello/sveglie-senior.mjs --scrivi || true",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

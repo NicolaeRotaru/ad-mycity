@@ -137,17 +137,35 @@ test("le chiamate macchina passano SOLO col token, e solo se è configurato", ()
   assert.equal(ammessa({ header: { authorization: "Bearer qualunque" }, token: "" }), false);
 });
 
-test("le esenzioni sono due, dichiarate e motivate: il battito e la risposta dell'AD ai compiti dell'ufficio", () => {
+test("le esenzioni sono cinque, dichiarate e motivate: il battito e le quattro porte di n8n verso l'ufficio", () => {
   assert.equal(ammessa({ percorso: "/api/heartbeat" }), true, "cron esterno, ha il suo CRON_SECRET");
   // 8/12/2026: n8n (flusso 28) rimette la risposta dell'AD; la difesa è difesaEsitoCompito, provata in c1 e ufficio-via-ad.
   assert.equal(ammessa({ percorso: "/api/ufficio/compito/esito" }), true, "n8n non è un browser: la difesa la esegue la rotta");
   assert.equal(ammessa({ percorso: "/api/ufficio/compito" }), false, "la rotta che crea i compiti resta dietro la serratura");
+  // 10/12/2026: n8n (flusso 28b) fa da orologio all'ufficio. Il turno dei senior e i compiti orfani hanno la difesa
+  // dell'esito, montata davvero in porte-n8n-dell-ufficio: senza il segreto rifiutano prima di toccare la coda.
+  assert.equal(ammessa({ percorso: "/api/ufficio/turno" }), true, "n8n non è un browser: la difesa la esegue la rotta");
+  assert.equal(ammessa({ percorso: "/api/ufficio/orfani" }), true, "n8n non è un browser: la difesa la esegue la rotta");
+  assert.equal(ammessa({ percorso: "/api/ufficio/lavori-trovati" }), false, "la casella dei lavori trovati resta dietro la serratura");
+  // 10/12/2026: la sveglia dei senior (flussi 28c e 21). La porta di n8n è esente; la lettura per la pagina, su un
+  // percorso diverso apposta, resta dietro la serratura: l'esenzione vale per percorso.
+  assert.equal(ammessa({ percorso: "/api/ufficio/sveglia" }), true, "n8n non è un browser: la difesa la esegue la rotta");
+  assert.equal(ammessa({ percorso: "/api/ufficio/sveglie" }), false, "la lettura delle sveglie resta dietro la serratura");
   assert.deepEqual(
     ESENTI.map((e) => e.path),
-    ["/api/heartbeat", "/api/ufficio/compito/esito"],
+    ["/api/heartbeat", "/api/ufficio/compito/esito", "/api/ufficio/turno", "/api/ufficio/sveglia", "/api/ufficio/orfani"],
     "se qualcuno aggiunge un'esenzione, questo test lo dice",
   );
   for (const e of ESENTI) assert.ok(e.perche && e.perche.length > 20, `l'esenzione ${e.path} deve portare il motivo scritto`);
+  // B8 del collaudo (10/12/2026): l'esenzione vale per il percorso intero, non per chi ci comincia uguale. Senza la «/»
+  // nel confronto, «/api/ufficio/svegliax» o una rotta nuova «/api/ufficio/sveglia-stato» uscirebbero dalla serratura.
+  assert.equal(ammessa({ percorso: "/api/ufficio/svegliax" }), false, "un percorso che comincia come la sveglia non è la sveglia");
+  assert.equal(ammessa({ percorso: "/api/ufficio/sveglia-stato" }), false, "una rotta nuova accanto alla sveglia resta dietro la serratura");
+  for (const e of ESENTI) {
+    for (const accanto of [`${e.path}x`, `${e.path}-altro`, `${e.path}.json`]) {
+      assert.equal(ammessa({ percorso: accanto }), false, `${accanto} non è ${e.path}: resta dietro la serratura`);
+    }
+  }
 });
 
 // AR-227 — la porta che firmava al posto di Nicola non esiste più.

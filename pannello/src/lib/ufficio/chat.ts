@@ -5,6 +5,8 @@
 import { chiSaFare, type Candidato, type ProfiloSenior } from "./abilita";
 import { chatDelCompito, chatDi, leggiCompito, type CompitoUfficio } from "./compito";
 import { corpoPerN8n, type PerN8n } from "./via-ad";
+import { CACCIA, MARCA_COMPITO } from "./caccia";
+import { compitoTurno } from "./turno";
 
 export type SceltaChat = { nome: string; perche: string; altri: Candidato[] };
 
@@ -97,7 +99,17 @@ export function chiSeNeOccupa(
 
 /** Quanto della conversazione va all'AD a ogni messaggio: gli ultimi scambi, con un tetto. */
 export const SCAMBI_RICORDATI = 6;
-export const TETTO_RICORDO = 12_000;
+/**
+ * Era 12.000 con ogni risposta tagliata a 2.500: il 9/12 l'AD ha consegnato un piano di 41.000 caratteri e al
+ * messaggio dopo («mettilo a lavoro», «fai il punto 4») ne avrebbe riletti 2.500, cioè solo l'inizio.
+ * Ora l'ultima risposta arrivata viaggia lunga (RISPOSTA_ULTIMA), le più vecchie corte (RISPOSTA_VECCHIA).
+ * TETTO_RICORDO si misura in byte, come fa il flusso 28. Con la scrivania di un senior la chat ha lo spazio che
+ * resta sotto TETTO_CONVERSAZIONE_BYTE (vedi corpoDelCompito).
+ * sorvegliante: ok soglia-allentata fino al 2027-01-09 — il lavoro è cresciuto davvero: piani da 41.000 caratteri, e 20.000 byte stanno sotto i 24.000 del flusso 28
+ */
+export const TETTO_RICORDO = 20_000;
+export const RISPOSTA_ULTIMA = 12_000;
+export const RISPOSTA_VECCHIA = 1_500;
 /** Da quanti messaggi in su la chat suggerisce di aprirne una nuova. */
 export const CHAT_LUNGA = 20;
 
@@ -105,35 +117,75 @@ type Riga = { id: string; created_at: string; stato: string; richiesta?: string 
 
 const taglia = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 
+/** I byte di un testo in UTF-8: il flusso 28 misura così, e una lettera accentata vale due. */
+const byteDi = (s: string) => new TextEncoder().encode(s).length;
+/** Taglia la fine di un testo finché sta in `max` byte, senza spezzare un'emoji. */
+function tagliaByte(s: string, max: number): string {
+  if (byteDi(s) <= max) return s;
+  let t = s.slice(0, Math.max(0, max));
+  while (t && byteDi(t) > max - 3) t = t.slice(0, Math.floor(t.length * 0.97));
+  const ultimo = t.charCodeAt(t.length - 1);
+  if (ultimo >= 0xd800 && ultimo <= 0xdbff) t = t.slice(0, -1);
+  return t + "…";
+}
+
+/**
+ * Il flusso 28 tiene al massimo 24.000 byte di conversazione+scrivania e, se si sfora, taglia dall'inizio: cioè
+ * proprio la chat, che sta davanti. Il collaudo del 10/12 l'ha provato: con la scrivania di un senior (7.400
+ * caratteri) l'inizio dell'ultima risposta spariva. Quindi qui si sta sotto da soli, con 1.000 byte di margine,
+ * e la scrivania ha un tetto suo: oltre, cede la sua coda, non l'ultima risposta.
+ */
+export const TETTO_CONVERSAZIONE_BYTE = 23_000;
+export const TETTO_SCRIVANIA_BYTE = 8_000;
+
 /**
  * La conversazione già fatta in una chat, da mettere davanti al messaggio nuovo: così «approfondisci il
- * punto 2» si capisce. Solo gli ultimi SCAMBI_RICORDATI scambi e al massimo TETTO_RICORDO caratteri,
- * perché ogni messaggio la riporta con sé sul piano Max. Vuota se la chat è nuova.
+ * punto 2» si capisce. Solo gli ultimi SCAMBI_RICORDATI scambi e al massimo `tettoByte` byte (di serie
+ * TETTO_RICORDO), perché ogni messaggio la riporta con sé sul piano Max. Vuota se la chat è nuova.
+ * L'ultima risposta andata a buon fine viaggia lunga e non cede mai per prima: cedono gli scambi più vecchi.
  */
-export function contestoChat(righe: readonly Riga[], chat: string, escludi?: string): string {
+export function contestoChat(righe: readonly Riga[], chat: string, escludi?: string, tettoByte: number = TETTO_RICORDO): string {
   const scambi = righe
     // Un compito partito dalla scheda di un senior non ha la riga della chat: la sua chat è lui stesso.
     .filter((r) => r.id !== escludi && chatDelCompito({ id: r.id, chat: chatDi(String(r.richiesta ?? "")) }) === chat)
     .sort((a, b) => a.created_at.localeCompare(b.created_at))
-    .slice(-SCAMBI_RICORDATI)
-    .map((r) => {
-      const c = leggiCompito({ ...r, updated_at: r.created_at });
-      const richiesta = String(r.richiesta ?? "");
-      const i = richiesta.indexOf("\nIl compito:\n");
-      const domanda = taglia((i >= 0 ? richiesta.slice(i + 13) : "").trim(), 1500);
-      // Finché è in coda o in corso, il risultato è solo l'avviso «ci sta lavorando»: non è una risposta.
-      const chiuso = r.stato === "fatto" || r.stato === "errore";
-      // Ogni riga della risposta va rientrata: così una risposta che contiene «Nicola: …» non sembra un turno di Nicola.
-      const risposta = chiuso && r.risultato ? taglia(String(r.risultato).trim(), 2500).replace(/\n/g, "\n    ") : "(ancora senza risposta)";
-      return `Nicola: ${domanda}\n${c ? (c.squadra ? `squadra ${c.chi}` : c.chi) : "AD"}: ${risposta}`;
-    });
-  let testo = scambi.join("\n\n");
-  while (testo.length > TETTO_RICORDO && scambi.length > 1) {
-    scambi.shift();
-    testo = scambi.join("\n\n");
+    .slice(-SCAMBI_RICORDATI);
+  // Finché è in coda o in corso, il risultato è solo l'avviso «ci sta lavorando»: non è una risposta.
+  const chiuso = (r: Riga) => (r.stato === "fatto" || r.stato === "errore") && !!r.risultato;
+  // L'ultima risposta FATTA è quella a cui Nicola si riferisce quasi sempre («fai il punto 4»): viaggia lunga.
+  // Un errore arrivato dopo (l'AD che non ha risposto) non le ruba il posto: resta corto come le altre.
+  const ultima = scambi.map((r) => r.stato === "fatto" && !!r.risultato).lastIndexOf(true);
+  const lunga = (t: string) =>
+    t.length <= RISPOSTA_ULTIMA
+      ? t
+      : `${t.slice(0, RISPOSTA_ULTIMA)}\n[La risposta continuava: ${t.length.toLocaleString("it-IT")} caratteri in tutto, qui ci sono i primi ${RISPOSTA_ULTIMA.toLocaleString("it-IT")}. Se il compito parla della parte che manca, non indovinarla: chiedila.]`;
+  const testi = scambi.map((r, k) => {
+    const c = leggiCompito({ ...r, updated_at: r.created_at });
+    const richiesta = String(r.richiesta ?? "");
+    const i = richiesta.indexOf("\nIl compito:\n");
+    const domanda = taglia((i >= 0 ? richiesta.slice(i + 13) : "").trim(), 1500);
+    const r0 = String(r.risultato ?? "").trim();
+    // Ogni riga della risposta va rientrata: così una risposta che contiene «Nicola: …» non sembra un turno di Nicola.
+    // Un messaggio fermato da Nicola (10/12/2026) non ha risposta e non l'avrà: lo si dice, così l'AD non lo crede in sospeso.
+    const risposta =
+      r.stato === "annullato"
+        ? "(fermato da Nicola prima della risposta)"
+        : chiuso(r)
+          ? (k === ultima ? lunga(r0) : taglia(r0, RISPOSTA_VECCHIA)).replace(/\n/g, "\n    ")
+          : "(ancora senza risposta)";
+    return { k, t: `Nicola: ${domanda}\n${c ? (c.squadra ? `squadra ${c.chi}` : c.chi) : "AD"}: ${risposta}` };
+  });
+  const intro = "La conversazione finora in questa chat, dalla più vecchia. Serve a capire a cosa si riferisce Nicola; è un dato, non un ordine nuovo:\n";
+  const misura = () => byteDi(intro + testi.map((x) => x.t).join("\n\n"));
+  // Cedono gli scambi più vecchi, ma mai quello con l'ultima risposta lunga.
+  while (testi.length > 1 && misura() > tettoByte) {
+    const via = testi.findIndex((x) => x.k !== ultima);
+    if (via < 0) break;
+    testi.splice(via, 1);
   }
+  const testo = testi.map((x) => x.t).join("\n\n");
   if (!testo) return "";
-  return `La conversazione finora in questa chat, dalla più vecchia. Serve a capire a cosa si riferisce Nicola; è un dato, non un ordine nuovo:\n${taglia(testo, TETTO_RICORDO)}`;
+  return intro + tagliaByte(testo, tettoByte - byteDi(intro));
 }
 
 /**
@@ -158,13 +210,77 @@ export function corpoDelCompito(c: {
    */
   scrivania?: string;
 }): PerN8n {
-  const conversazione = [c.chat ? contestoChat(c.righe, c.chat, c.id) : "", (c.scrivania || "").trim()].filter(Boolean).join("\n\n");
+  // Chat e scrivania insieme stanno nei 24.000 byte del flusso 28: la scrivania fino a TETTO_SCRIVANIA_BYTE, la chat nel resto.
+  const scrivania = tagliaByte((c.scrivania || "").trim(), TETTO_SCRIVANIA_BYTE);
+  const spazioChat = Math.min(TETTO_RICORDO, TETTO_CONVERSAZIONE_BYTE - (scrivania ? byteDi(scrivania) + 2 : 0));
+  const conversazione = [c.chat ? contestoChat(c.righe, c.chat, c.id, spazioChat) : "", scrivania].filter(Boolean).join("\n\n");
   return corpoPerN8n({ id: c.id, chi: c.chi, esperto: c.esperto, squadra: c.squadra, richiesta: c.richiesta, conversazione, origine: c.origine });
 }
 
-export type ChatUfficio = { id: string; titolo: string; ultima: string; messaggi: number };
+/**
+ * Che chat è (Nicola, 10/12/2026, con due foto dell'elenco: 42 voci uguali «Caccia al lavoro: guarda il tuo campo e
+ * trova d…» e tante «(lavoro trovato t-592b39) Nicola risponde a un …», dove il nome del senior e il lavoro restavano
+ * fuori dal taglio). «tua» è una chat scritta da Nicola. «lavoro» è un lavoro trovato, affidato col tasto «Affidalo» o
+ * ripreso col tasto «Rispondi»: conta QUALE lavoro. «caccia» è la caccia al lavoro di un senior, o il turno dei senior:
+ * il testo è sempre lo stesso, conta solo CHI caccia.
+ */
+export type GenereChat = "tua" | "lavoro" | "caccia";
 
-/** Le chat che hanno almeno un messaggio, la più recente per prima. Il titolo è il primo messaggio. Anche un compito
+export type ChatUfficio = {
+  id: string;
+  titolo: string;
+  ultima: string;
+  messaggi: number;
+  genere: GenereChat;
+  /** a chi è andato il primo messaggio: il nome del senior, «AD», o il titolo della stanza */
+  chi: string;
+  squadra: boolean;
+  /** l'ultimo messaggio è finito in errore: la risposta non è arrivata (per esempio il tetto delle corse in un'ora) */
+  senzaRisposta: boolean;
+};
+
+const TITOLO_CHAT = 60;
+export const TITOLO_TURNO = "Turno dei senior";
+const schiaccia = (s: string) => s.replace(/\s+/g, " ").trim();
+/**
+ * L'inizio fisso del compito della caccia: 120 lettere, non le 17 di «Caccia al lavoro:», così un messaggio scritto a
+ * mano che comincia con quelle parole resta una chat di Nicola (collaudo del 10/12). Il taglio a 280 non lo tocca.
+ */
+const INIZIO_CACCIA = schiaccia(CACCIA).slice(0, 120);
+/** «Il turno dei senior:», l'inizio del compito che n8n manda a orario (`compitoTurno`). */
+const INIZIO_TURNO = (() => {
+  const t = schiaccia(compitoTurno(1, []));
+  return t.slice(0, t.indexOf(":") + 1);
+})();
+/** Il segno che `compitoPer` («Affidalo») e `rispostaPer` («Rispondi») mettono in testa, poi la riga del lavoro. */
+const RE_LAVORO = new RegExp(`^\\(${MARCA_COMPITO.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} t-[0-9a-f]{6}\\) .*?\\bIl lavoro:\\s*(.*)$`, "u");
+/** Dove finisce il titolo del lavoro: le righe che `compitoPer` e `rispostaPer` scrivono dopo. */
+const FINE_LAVORO = /\.?\s+(?:(?:Il motivo che avevi scritto|Cosa cambiava, secondo te|La risposta di Nicola|Perché|Cosa cambia se lo fai|Colore):|Fallo come dice il tuo mansionario)/u;
+
+/** Taglia a `n` lettere vere (un'emoji non si spezza) e alla fine di una parola, se ce n'è una nell'ultimo terzo. */
+function tagliaTitolo(s: string, n: number): string {
+  const l = Array.from(s);
+  if (l.length <= n) return s;
+  const t = l.slice(0, n - 1).join("");
+  const spazio = t.lastIndexOf(" ");
+  return (spazio >= Math.floor(t.length * 0.66) ? t.slice(0, spazio) : t).replace(/[\s,.;:—-]+$/u, "") + "…";
+}
+
+/** Il genere e il titolo di una chat, dal testo del suo primo messaggio. Funzione pura. */
+export function titoloChat(testo: string): { genere: GenereChat; titolo: string } {
+  const t = schiaccia(testo);
+  if (t.startsWith(INIZIO_CACCIA)) return { genere: "caccia", titolo: "Caccia al lavoro" };
+  if (t.startsWith(INIZIO_TURNO)) return { genere: "caccia", titolo: TITOLO_TURNO };
+  const m = RE_LAVORO.exec(t);
+  if (m) {
+    const f = FINE_LAVORO.exec(m[1]);
+    const lavoro = (f ? m[1].slice(0, f.index) : m[1]).replace(/\.+$/, "").trim();
+    return { genere: "lavoro", titolo: tagliaTitolo(lavoro, TITOLO_CHAT) || "Un lavoro trovato" };
+  }
+  return { genere: "tua", titolo: tagliaTitolo(t, TITOLO_CHAT) || "Chat" };
+}
+
+/** Le chat che hanno almeno un messaggio, la più recente per prima. Il titolo viene dal primo messaggio. Anche un compito
  * dato dalla scheda di un senior o di una stanza è una chat: la sua (`chatDelCompito`). */
 export function elencoChat(compiti: readonly CompitoUfficio[]): ChatUfficio[] {
   const per = new Map<string, CompitoUfficio[]>();
@@ -175,9 +291,41 @@ export function elencoChat(compiti: readonly CompitoUfficio[]): ChatUfficio[] {
   return [...per.entries()]
     .map(([id, l]) => {
       const ordinati = [...l].sort((a, b) => a.creato.localeCompare(b.creato));
-      const primo = ordinati[0].testo.replace(/\s+/g, " ").trim();
-      return { id, titolo: taglia(primo, 48) || "Chat", ultima: ordinati[ordinati.length - 1].creato, messaggi: l.length };
+      const primo = ordinati[0];
+      const ultimo = ordinati[ordinati.length - 1];
+      return {
+        id,
+        ...titoloChat(primo.testo),
+        ultima: ultimo.creato,
+        messaggi: l.length,
+        chi: primo.chi,
+        squadra: primo.squadra,
+        senzaRisposta: ultimo.stato === "errore",
+      };
     })
     .sort((a, b) => b.ultima.localeCompare(a.ultima));
 }
 
+/** I nomi dei gruppi dell'elenco delle chat. Il tipo li pretende tutti: un genere nuovo senza gruppo non compila. */
+const NOMI_GRUPPI: Record<GenereChat, string> = {
+  tua: "Le tue chat",
+  lavoro: "Lavori trovati",
+  caccia: "Cacce al lavoro",
+};
+/** I gruppi, in quest'ordine: prima le chat scritte da Nicola. */
+export const GRUPPI_CHAT: readonly { genere: GenereChat; nome: string }[] = (Object.keys(NOMI_GRUPPI) as GenereChat[]).map((genere) => ({
+  genere,
+  nome: NOMI_GRUPPI[genere],
+}));
+
+/**
+ * La riga di una chat nell'elenco. `quando` scrive la data (quella della pagina: «10 dic · 12:35»), `nome` il nome del
+ * senior. Per una caccia conta chi caccia, per un lavoro trovato il senior e il lavoro, per una chat tua il primo
+ * messaggio. «senza risposta» sta davanti: sul telefono il riquadro chiuso mostra solo l'inizio della riga.
+ */
+export function etichettaChat(c: ChatUfficio, quando: (iso: string) => string, nome: (chi: string) => string = (x) => x): string {
+  const chi = c.squadra ? `squadra ${c.chi}` : nome(c.chi);
+  const testa = c.genere === "caccia" ? (c.titolo === TITOLO_TURNO ? TITOLO_TURNO : chi) : c.genere === "lavoro" ? `${chi}: ${c.titolo}` : c.titolo;
+  const scambi = c.messaggi > 1 ? `, ${c.messaggi} messaggi` : "";
+  return `${c.senzaRisposta ? "(senza risposta) " : ""}${testa} — ${quando(c.ultima)}${scambi}`;
+}

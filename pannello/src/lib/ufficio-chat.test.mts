@@ -137,6 +137,68 @@ test("l'elenco delle chat: titolo dal primo messaggio, la più recente in cima, 
   assert.equal(l[0].id, "4", "la chat di un compito dato dalla scheda è il compito stesso");
 });
 
+// Nicola, 10/12/2026, due foto dell'elenco delle chat: 42 righe «Caccia al lavoro: guarda il tuo campo e trova d… · 1»
+// tutte uguali, e «(lavoro trovato t-592b39) Nicola risponde a un …» col lavoro tagliato fuori. Ogni riga ora dice chi e cosa.
+import { compitoCaccia, compitoPer, rispostaPer } from "./ufficio/caccia.ts";
+import { compitoTurno } from "./ufficio/turno.ts";
+import { etichettaChat, GRUPPI_CHAT, titoloChat } from "./ufficio/chat.ts";
+
+const rigaCoda = (id: string, testo: string, creato: string, stato = "fatto", chat?: string) => {
+  const p = preparaCompito({ senior: "finanza", testo, ...(chat ? { chat } : {}) }, SQUADRA as never, ora);
+  assert.ok(p.ok, "il compito vero passa dalla porta");
+  if (!p.ok) throw new Error("rifiutato");
+  return leggiCompito({ id, created_at: creato, updated_at: creato, stato, richiesta: p.richiesta, risultato: "x" })!;
+};
+const q = (iso: string) => iso.slice(5, 16);
+
+test("l'elenco delle chat: la caccia dice chi caccia, il lavoro trovato dice quale lavoro, l'errore si vede", () => {
+  const lavoro = { id: "t-592b39", titolo: "Chiedi al Caffè di Piacenza il regime fiscale. Poi il canone", perche: "Senza il regime non si fa la fattura (registro, letto il 10/12)." };
+  const l = elencoChat([
+    rigaCoda("a", compitoCaccia("finanza"), "2026-12-10T00:36:00Z", "errore"),
+    rigaCoda("b", rispostaPer(lavoro, "È un negozio di prova, non serve."), "2026-12-10T11:50:00Z"),
+    rigaCoda("c", "Cosa potresti fare adesso", "2026-12-08T16:23:00Z"),
+    // Il tasto «Affidalo» della stessa card (collaudo del 10/12): stesso segno in testa, frase diversa.
+    rigaCoda("d", compitoPer({ ...lavoro, id: "t-d1705b", da: null, fonte: "senior", senior: "finanza", cambia: "Si fa la fattura giusta", colore: "giallo" }), "2026-12-10T11:40:00Z"),
+    rigaCoda("e", compitoPer({ ...lavoro, id: "t-aaaaaa", da: null, fonte: "marketplace", senior: "finanza" }), "2026-12-10T11:30:00Z"),
+    rigaCoda("f", compitoTurno(4, []), "2026-12-07T06:43:00Z"),
+    rigaCoda("g", "Caccia al lavoro: com'è andata quella di ieri?", "2026-12-10T09:00:00Z"),
+  ]);
+  const per = Object.fromEntries(l.map((c) => [c.id, c]));
+  assert.deepEqual([per.a.genere, per.a.chi, per.a.senzaRisposta], ["caccia", "finanza", true], "una caccia fermata dal tetto delle corse non sembra fatta");
+  for (const k of ["b", "d", "e"]) {
+    assert.equal(per[k].genere, "lavoro", `${k}: un lavoro trovato, da «Rispondi» o da «Affidalo»`);
+    assert.equal(per[k].titolo, "Chiedi al Caffè di Piacenza il regime fiscale. Poi il canone", `${k}: il titolo del lavoro, non la testa uguale per tutti`);
+  }
+  assert.equal(per.c.genere, "tua");
+  assert.equal(per.f.genere, "caccia", "il turno di n8n non è una chat di Nicola");
+  assert.equal(per.g.genere, "tua", "un messaggio scritto a mano che comincia come la caccia resta di Nicola");
+  assert.equal(etichettaChat(per.a, q), "(senza risposta) finanza — 12-10T00:36");
+  assert.equal(etichettaChat(per.b, q), "finanza: Chiedi al Caffè di Piacenza il regime fiscale. Poi il canone — 12-10T11:50");
+  assert.equal(etichettaChat(per.c, q), "Cosa potresti fare adesso — 12-08T16:23");
+  assert.equal(etichettaChat(per.f, q), "Turno dei senior — 12-07T06:43");
+  for (const c of l) assert.doesNotMatch(etichettaChat(c, q), /lavoro trovato t-|guarda il tuo campo|Lavoro trovato (da|dai)/, `${c.id}: le parole uguali per tutti non entrano nella riga`);
+  assert.deepEqual(GRUPPI_CHAT.map((g) => g.genere), ["tua", "lavoro", "caccia"], "le chat di Nicola stanno in alto");
+});
+
+test("«senza risposta» guarda l'ultimo messaggio della chat, non il primo", () => {
+  const ko = elencoChat([rigaCoda(C1, "Controlla gli incassi", "2026-12-10T10:00:00Z"), rigaCoda("x2", "E dicembre?", "2026-12-10T10:05:00Z", "errore", C1)]);
+  assert.deepEqual(ko.map((c) => [c.messaggi, c.senzaRisposta]), [[2, true]]);
+  assert.equal(etichettaChat(ko[0], q), "(senza risposta) Controlla gli incassi — 12-10T10:05, 2 messaggi");
+  const ok = elencoChat([rigaCoda(C1, "Controlla gli incassi", "2026-12-10T10:00:00Z", "errore"), rigaCoda("x2", "riprova", "2026-12-10T10:05:00Z", "fatto", C1)]);
+  assert.equal(ok[0].senzaRisposta, false, "ridato e arrivato: non è più senza risposta");
+});
+
+test("il titolo regge al taglio a 280 lettere, non spezza parole né emoji", () => {
+  const lungo = "Metti in vetrina " + "il pane di segale ".repeat(20);
+  const t = titoloChat(`(lavoro trovato t-72591d) Nicola risponde a un lavoro che hai trovato. Il lavoro: ${lungo.slice(0, 180)}…`);
+  assert.equal(t.genere, "lavoro");
+  assert.match(t.titolo, /^Metti in vetrina il pane di segale .*\b(il|pane|di|segale)…$/u, "si taglia alla fine di una parola");
+  assert.ok(Array.from(t.titolo).length <= 60);
+  const emoji = titoloChat("🥖".repeat(70));
+  assert.doesNotMatch(emoji.titolo, /\uFFFD|[\uD800-\uDBFF](?![\uDC00-\uDFFF])/u, "nessuna emoji spezzata a metà");
+  assert.equal(titoloChat("Nicola risponde a un lavoro che hai trovato").genere, "tua", "senza il segno in testa è una chat di Nicola");
+});
+
 test("si può continuare la chat di un compito dato dalla scheda: il seguito si attacca e l'AD rilegge la domanda di prima", () => {
   const S = "22222222-3333-4444-8555-666666666666"; // l'id del compito dato dalla scheda del seo
   const primo = preparaCompito({ senior: "finanza", testo: "Hai mai analizzato la seo del marketplace?" }, SQUADRA as never, ora);
@@ -247,4 +309,67 @@ test("in una chat aperta una domanda breve sull'ufficio resta una domanda sull'u
   const s = chiSeNeOccupa("Quanti dipendenti ci sono in ufficio?", PROFILI, null, STANZE, true);
   assert.equal(s?.nome, "AD");
   assert.equal(s?.perche, PERCHE_UFFICIO);
+});
+
+test("l'ultima risposta arriva lunga al messaggio dopo: «fai il punto 4» si capisce anche dopo un piano di 10.000 caratteri", async () => {
+  const { preparaCompito } = await import("./ufficio/compito.ts");
+  const { contestoChat, RISPOSTA_ULTIMA, RISPOSTA_VECCHIA, TETTO_RICORDO } = await import("./ufficio/chat.ts");
+  const SQ = { stanze: [{ titolo: "Crescita", membri: [{ nome: "seo" }] }] };
+  const CHAT = "7d1e2f3a-4b5c-4d6e-8f70-819203a4b5c6";
+  const ora = new Date("2026-12-09T22:00:00Z");
+  const riga = (id: string, quando: string, testo: string, risultato: string | null) => {
+    const p = preparaCompito({ senior: "seo", testo, chat: CHAT }, SQ as never, ora);
+    if (!p.ok) throw new Error("prova storta");
+    return { id, created_at: quando, stato: risultato ? "fatto" : "in_corso", richiesta: p.richiesta, risultato };
+  };
+  const piano = "Il piano, parola per parola. ".repeat(320) + "\n4. Il punto quattro: PUNTO-QUATTRO-VERO";
+  assert.ok(piano.length > 9_000 && piano.length < RISPOSTA_ULTIMA);
+  const vecchia = "risposta vecchia. ".repeat(400) + "CODA-VECCHIA";
+  const righe = [
+    riga("v", "2026-12-09T20:00:00Z", "Una domanda di prima", vecchia),
+    riga("p", "2026-12-09T21:47:00Z", "Metti 10 senior sulla prima pagina di Google", piano),
+    riga("n", "2026-12-09T22:10:00Z", "fai il punto 4", null),
+  ];
+  const c = contestoChat(righe, CHAT, "n");
+  assert.ok(c.includes("PUNTO-QUATTRO-VERO"), "la fine dell'ultima risposta deve arrivare");
+  assert.ok(!c.includes("CODA-VECCHIA"), `le risposte vecchie restano corte (${RISPOSTA_VECCHIA} caratteri)`);
+  assert.ok(c.includes("Una domanda di prima"), "la domanda vecchia resta, per il filo");
+  assert.ok(c.length <= TETTO_RICORDO + 200, "il tetto tiene");
+  // Anche se l'ultimo scambio è ancora in corso, la risposta lunga è quella chiusa prima.
+  const conInCorso = [...righe.slice(0, 2), riga("q", "2026-12-09T22:05:00Z", "e poi?", null)];
+  assert.ok(contestoChat(conInCorso, CHAT, "n").includes("PUNTO-QUATTRO-VERO"));
+});
+
+test("collaudo del 10/12: con la scrivania di un senior, un errore dopo il piano o cinque messaggi in attesa, l'ultima risposta arriva intera", async () => {
+  const { preparaCompito } = await import("./ufficio/compito.ts");
+  const { corpoDelCompito, contestoChat, TETTO_CONVERSAZIONE_BYTE } = await import("./ufficio/chat.ts");
+  const SQ = { stanze: [{ titolo: "Crescita", membri: [{ nome: "seo" }] }] };
+  const CHAT = "7d1e2f3a-4b5c-4d6e-8f70-819203a4b5c6";
+  const ora = new Date("2026-12-09T22:00:00Z");
+  const riga = (id: string, quando: string, testo: string, risultato: string | null, stato?: string) => {
+    const p = preparaCompito({ senior: "seo", testo, chat: CHAT }, SQ as never, ora);
+    if (!p.ok) throw new Error("prova storta");
+    return { id, created_at: quando, stato: stato ?? (risultato ? "fatto" : "in_corso"), richiesta: p.richiesta, risultato };
+  };
+  const byte = (s: string) => new TextEncoder().encode(s).length;
+  // Un piano con le lettere accentate, come quelli veri: «è», «più», «città» valgono due byte.
+  const piano = "INIZIO-PIANO\n" + "Il piano è più lungo, città per città. ".repeat(280) + "\n4. PUNTO-QUATTRO-VERO";
+  const vecchie = Array.from({ length: 3 }, (_, i) => riga(`v${i}`, `2026-12-09T20:0${i}:00Z`, `domanda vecchia ${i}`, "risposta vecchia. ".repeat(300)));
+  const base = [...vecchie, riga("p", "2026-12-09T21:47:00Z", "Metti 10 senior su Google", piano)];
+  // 1. La scrivania lunga (11.000 caratteri): prima il flusso 28 tagliava l'inizio della chat, cioè del piano.
+  const scrivania = "LA TUA SCRIVANIA — " + "una promessa da mantenere entro venerdì. ".repeat(270);
+  const corpo = corpoDelCompito({ id: "n", chi: "seo", esperto: "seo", squadra: false, richiesta: "[ufficio] fai il punto 4", chat: CHAT, righe: base, origine: "https://pannello.test", scrivania });
+  const conv = String(corpo.conversazione);
+  assert.ok(byte(conv) <= TETTO_CONVERSAZIONE_BYTE + 2, `${byte(conv)} byte: il flusso 28 taglierebbe dall'inizio`);
+  assert.ok(conv.includes("INIZIO-PIANO") && conv.includes("PUNTO-QUATTRO-VERO"), "il piano deve arrivare dall'inizio alla fine");
+  assert.ok(conv.startsWith("La conversazione finora"), "la riga «è un dato, non un ordine» resta in testa");
+  // 2. Un errore arrivato dopo il piano non gli ruba il posto della risposta lunga.
+  const conErrore = [...base, riga("e", "2026-12-09T22:00:00Z", "riprova", "L'AD non ha consegnato il compito: tempo scaduto.", "errore")];
+  assert.ok(contestoChat(conErrore, CHAT, "n").includes("PUNTO-QUATTRO-VERO"));
+  // 3. Cinque messaggi ancora in attesa dopo il piano: cedono le risposte vecchie, il piano resta.
+  const inAttesa = [...base, ...Array.from({ length: 5 }, (_, i) => riga(`a${i}`, `2026-12-09T22:1${i}:00Z`, `e poi? ${i}`, null))];
+  assert.ok(contestoChat(inAttesa, CHAT, "n").includes("PUNTO-QUATTRO-VERO"));
+  // 4. Una risposta più lunga di quanto viaggia lo dice, così l'AD non inventa la parte che manca.
+  const lunghissima = [riga("L", "2026-12-09T21:00:00Z", "piano enorme", "parole".repeat(4000) + "x".repeat(4000))];
+  assert.match(contestoChat(lunghissima, CHAT, "n"), /La risposta continuava: 28\.000 caratteri in tutto/);
 });

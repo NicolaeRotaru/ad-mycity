@@ -5227,7 +5227,7 @@
    "difetto": "AR-776 stesso-metro-per-tutti",
    "nome": "torna il taglio su un lato solo: ogni file oltre i 200.000 caratteri riprende il suo +1 fisso",
    "file": "cervello/cancello-stop.mjs",
-   "cerca": "  const suMain = alTetto(pubblicato());",
+   "cerca": "  const suMain = alTetto(pubblicato(), tetto);",
    "sostituisci": "  const suMain = pubblicato();",
    "test": "cervello/test/cancello-stop.test.mjs"
   },
@@ -5235,7 +5235,7 @@
    "difetto": "AR-776 taglio-dichiarato",
    "nome": "il testo arriva tagliato e il verdetto non lo dice: un giudizio su una parte torna a sembrare un giudizio sul tutto",
    "file": "cervello/cancello-stop.mjs",
-   "cerca": "    troncato: typeof contenuto === \"string\" && contenuto.length >= TETTO_TESTO,",
+   "cerca": "    troncato: typeof contenuto === \"string\" && contenuto.length >= tetto,",
    "sostituisci": "    troncato: false,",
    "test": "cervello/test/cancello-stop.test.mjs"
   },
@@ -6839,8 +6839,8 @@
    "difetto": "AR-807",
    "nome": "il campo visivo torna a essere un numero riscritto a mano",
    "file": "cervello/campo-visivo-memoria.mjs",
-   "cerca": "import { TETTO_TESTO } from \"./cancello-stop.mjs\";",
-   "sostituisci": "const TETTO_TESTO = 200000;",
+   "cerca": "import { TETTO_TESTO, tettoDi } from \"./cancello-stop.mjs\";",
+   "sostituisci": "const TETTO_TESTO = 200000; const tettoDi = () => TETTO_TESTO;",
    "test": "cervello/test/un-punto-cieco-che-si-scopre-di-rimbalzo.test.mjs"
   },
   {
@@ -14698,6 +14698,16 @@
   "sostituisci": "<CheckCircle2 size={12} /> salvata in Conversazioni</span>",
   "test": "cervello/test/pannello-senza-chat-worker.test.mjs",
   "perche_conta": "Dopo l'invio la spunta diceva «salvata in Conversazioni»: l'unico elenco con quel nome era nella chat del Worker, tolta il 9/12 (collaudo indipendente)."
+ },
+ {
+  "lotto": "2026-12-10 prova grande dei senior",
+  "difetto": "AR-1439",
+  "nome": "il mansionario di vendite torna a dire che contattare i commercianti è giallo",
+  "file": ".claude/agents/vendite.md",
+  "cerca": "- Contattare commercianti reali è 🔴 come in `CLAUDE.md`",
+  "sostituisci": "- Contattare commercianti reali è 🟡",
+  "test": "cervello/test/colore-messaggi.test.mjs",
+  "perche_conta": "Nella prova del 10/12 i senior chiamavano giallo un messaggio a un negozio perché lo diceva il loro mansionario: la prova deve vedere la riga vecchia se torna."
  }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",
