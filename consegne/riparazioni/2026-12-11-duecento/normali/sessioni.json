@@ -256,9 +256,11 @@
    ],
    "titolo": "K05",
    "aperto": "2026-12-11 18:16",
-   "nota": "R11 collaudato 18:32: 5 regge, 4 parziali, 0 bocciate, 2 nati minori; valida-collaudo e guardia verdi 18:37. R12 e R13 da aggiungere (sopra 300 mila token: K06 nuovo)",
-   "verdetto_r11": "6296fae",
-   "costo_usd": 9.59
+   "nota": "R11 collaudato 18:32: 5 regge, 4 parziali (002 senza commit), 0 bocciate, 2 nati minori; valida-collaudo e guardia verdi; nessuno strumento del database vero (list_events, 18:45); verdetto in collaudi/K05.json; archiviato 18:46. R12 e R13 a un collaudatore nuovo (storia a 282 mila)",
+   "costo_usd": 11.09,
+   "verdetto": "6296fae736abaad7bfdef02f87a3f77e57cfef48",
+   "finita": true,
+   "token": 282000
   }
  },
  "regista_prima": "session_015BmpnWcFiA5P1NKPp9d4Ft",
