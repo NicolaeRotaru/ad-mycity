@@ -32,14 +32,15 @@ Io non posso farlo da qui: il sistema lascia cambiare la routine solo a chi l'ha
 ## Cosa non ho verificato
 Non ho fatto una corsa vera della routine con questo testo: l'ho provato solo con i programmi che usa, su una copia.
 Un giro con molti senior costa: ogni senior in più costa circa 45-72 mila token, e con il legame vero non c'è più un tetto fisso.
-La routine ha 30 minuti in tutto. Con un compito lungo e tanti senior, il giro può restare a metà: in quel caso lo salva, lo dice negli avvisi e la PR resta rossa finché una sessione dell'AD non sveglia chi manca.
+La routine ha 30 minuti in tutto. Con un compito lungo e tanti senior, il giro può restare a metà: in quel caso lo mette da parte con un comando apposta, che non cancella mai il giro di un'altra sveglia. Lo dice negli avvisi, e la PR resta rossa finché una sessione dell'AD non sveglia chi manca.
 
 ---
 
 ## Dettagli tecnici
-- Il testo nasce da quello del 10/12 (`consegne/ad/2026-12-10-istruzioni-routine-compiti-ufficio.md`, il riquadro con la regola 11). Cambiano tre punti:
+- Il testo nasce da quello del 10/12 (`consegne/ad/2026-12-10-istruzioni-routine-compiti-ufficio.md`, il riquadro con la regola 11). Cambiano quattro punti:
   - regola 11, titolo: «o qualcosa di MyCity»; punto c: legame vero senza limite, tetto di 8 solo per i facoltativi, ondate di 12;
   - regola 11, punto f nuovo: il cambiamento che non è un fatto, con `node cervello/notizia.mjs piano --evento /tmp/evento.json`. Il file si scrive con lo strumento Write, perché dentro ci sono testi che vengono dai dati;
+  - regola 11, punto d: le risposte si scrivono con lo strumento Write; chi non è responsabile si chiude con `--mancati`; il giro a metà si mette da parte con `node cervello/notizia.mjs sospendi` (nome `n-<impronta>`, non sovrascrive: collaudo dell'11/12);
   - regola 12 nuova: il compito della sveglia dei senior (`fonte: "sveglia"`, prima riga messa dal flusso 28) si esegue coi passi di `ISTRUZIONI_SVEGLIA` in `pannello/src/lib/ufficio/sveglia.ts`.
 - La regola sul tetto viene dal fatto `squadra.tetto-notizia`, cambiato l'11/12 alle 20:33: il testo contiene «senza limite» e «fino a 8 senior». `notizia.mjs` sceglie la regola dal testo del fatto (`regolaDalTesto`) e misura ogni giro con la regola del suo giorno (`regolaAllOra`).
 - La routine è `trig_016FFtDEh6cMcX2KsSFm7fmJ`; da una sessione `get_trigger` risponde «not found» e `update_trigger` è riservato a chi l'ha creata.
