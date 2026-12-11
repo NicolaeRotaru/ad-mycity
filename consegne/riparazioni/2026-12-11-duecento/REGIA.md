@@ -1,7 +1,7 @@
 ---
 tipo: quaderno-di-bordo
 campagna: 2026-12-11-duecento
-aggiornato: 2026-12-11 12:14
+aggiornato: 2026-12-11 12:55
 ad: session_015BmpnUrZdc8y6gYFW9ACsd (Nicola parla lì: fermate ed esiti con send_message, nei quattro blocchi)
 ---
 
@@ -73,8 +73,9 @@ Valgono sopra la skill, dove la stringono.
 - mycity: integrazione `claude/gallant-babbage-b7k53y-duecento`, riparatori `…-mNN`. Titoli N.. normali, D.. delicati, G.. gravi; tag `riparazione-2026-12-11-duecento` e `onda-N-<ruolo>`.
 
 ## Il prossimo passo (della regista nuova)
-Leggi `normali/passaggio-regia-2.md`: stato di ogni sessione, decisioni prese, passi in ordine. Regia 1 ha passato la mano a 626 mila token, regia secondo a 272 mila.
+Leggi `normali/passaggio-regia-3.md`: stato di ogni sessione, decisioni prese, passi in ordine (si riparte dall'unione, F3). Regia 1 ha passato la mano a 626 mila token, regia secondo a 272 mila, regia terzo a 377 mila.
 
 ## Fatto finora
 - 2026-12-11 10:15-10:28 schede, N01-N10 aperte, piani approvati. Rilettura dei delicati: 113 veri, 165 leggeri.
 - 11:52 sei riparatori finiti, tre in giro di correzione, K01 e K02 archiviati (stima_usd onda 1: 500). Alle 12:14 la regia secondo passa la mano. R03 e R06 hanno consegnato, e così i giri di R02 e R05. K03 ha finito. Sono aperti K02 secondo e K04.
+- 12:55 tutti i collaudi nella cartella (K01-K04), R03 R06 R10 hanno annullato le voci che rompevano, R02 sta annullando la sua. La regia terzo passa la mano (passaggio 3).
