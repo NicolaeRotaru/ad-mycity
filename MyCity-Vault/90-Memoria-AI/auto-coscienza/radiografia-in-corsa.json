@@ -1,82 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 22:05",
+  "aggiornato": "2026-12-11 23:55",
   "scansioni": [
-    {
-      "quando": "2026-11-23 01:27",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "Due negozi con le stesse prime sei cifre si scambiavano l'avviso del preventivo",
-        "Un guasto nel leggere le impostazioni dell'agenzia rimetteva un prezzo tolto",
-        "Il preventivo accettato due volte nello stesso giorno con scelte diverse lascia avvisi che si contraddicono"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/seller/preventivo/route.ts": "39ffceebc43c",
-        "app/api/seller/apply/route.ts": "9a57eda18d10"
-      }
-    },
-    {
-      "quando": "2026-11-23 01:27",
-      "casa": "marketplace",
-      "dimensione": "rls-database",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "Il commento della colonna dei prezzi dell'agenzia insegnava prezzi a zero"
-      ],
-      "nota": "",
-      "file": {
-        "migrations/703_ogni_attivita_puo_iscriversi_e_ha_il_suo_preventivo.sql": "2e8bf53baa06"
-      }
-    },
-    {
-      "quando": "2026-11-23 01:27",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "lib/agenzia/flusso-n8n.ts": "733aeab04960",
-        "lib/agenzia/preventivo.ts": "993fc671b175",
-        "lib/agenzia/tipi-attivita.ts": "16609202469c",
-        "lib/database.types.ts": "8a35b0539648"
-      }
-    },
-    {
-      "quando": "2026-11-23 01:27",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 2,
-      "schede": [
-        "La nota su foto e video compariva anche senza la voce foto e video",
-        "Il riquadro del preventivo in dashboard non sparisce mai, nemmeno dopo l'accettazione"
-      ],
-      "nota": "",
-      "file": {
-        "app/sell/page.tsx": "a4d12d7937b1",
-        "app/seller/dashboard/page.tsx": "1958a1edc6bc",
-        "app/seller/preventivo/page.tsx": "d38128e16bb0",
-        "components/SellerApplicationForm.tsx": "ec47209368a0",
-        "components/seller/PreventivoAgenziaCard.tsx": "c450e8996559",
-        "components/seller/SellerShell.tsx": "78c986003d0f",
-        "components/seller/preventivo-agenzia.ts": "1843ad6b6d25"
-      }
-    },
     {
       "quando": "2026-11-23 01:42",
       "casa": "marketplace",
@@ -7859,6 +7784,73 @@
         "pannello/src/lib/fiducia-contrappeso.ts": "ae06fd73cb10",
         "pannello/src/lib/testi-elenco.ts": "fa8a2d12ccbf",
         "pannello/src/lib/ufficio/caccia.ts": "775aa45a7cb1"
+      }
+    },
+    {
+      "quando": "2026-12-11 23:54",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/account/export/route.ts": "275b07a493b8",
+        "app/api/seller/sito-generato/ritocco/route.ts": "39929f9f5855"
+      }
+    },
+    {
+      "quando": "2026-12-11 23:54",
+      "casa": "marketplace",
+      "dimensione": "rls-database",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "migrations/999zu_il_ritocco_di_un_pezzo_del_sito.sql": "ea609b623960"
+      }
+    },
+    {
+      "quando": "2026-12-11 23:55",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "components/seller/GeneraIlSito.tsx": "1dc01761a3c3",
+        "components/seller/RitoccoDelSito.tsx": "a5a061b899ff"
+      }
+    },
+    {
+      "quando": "2026-12-11 23:55",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 2,
+      "schede": [
+        "Il sito accetta un solo momento e cambia di nascosto una tavolozza sconosciuta (aperto)",
+        "Un ritocco del sito può restare in corso per sempre se la sua lettura cade per più di 45 minuti (aperto)"
+      ],
+      "nota": "",
+      "file": {
+        "lib/agenzia/ritocco-del-sito-pagina.ts": "3618f53d9237",
+        "lib/agenzia/ritocco-del-sito.ts": "f2e53b22ac1e",
+        "lib/agenzia/sito-dal-pulsante-pagina.ts": "039bd3504dd4",
+        "lib/agenzia/sito-dal-pulsante.ts": "ef9072da0bee",
+        "lib/agenzia/sito-finito/costruisci.ts": "5b7aae23d03c",
+        "lib/agenzia/sito-finito/leggi.ts": "b933f36747ba",
+        "lib/database.types.ts": "531f8d92795e"
       }
     }
   ]

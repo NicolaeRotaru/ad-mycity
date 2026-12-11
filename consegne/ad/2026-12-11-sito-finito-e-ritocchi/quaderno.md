@@ -42,8 +42,11 @@ L'AD le ha prese per non fermare il lavoro. Nicola può cambiarle con una parola
 
 ## A che punto siamo
 - Fatto, 2026-12-11 23:10: il lavoro è affidato a una sessione a parte.
-- Da fare: costruisce backend-dev. Collaudano qa e security. Poi la richiesta sul sito.
-- Dopo l'unione: la migrazione a mano, con la firma di Nicola. Poi la prova vera su Pane Quotidiano.
+- Fatto, 2026-12-11 23:56: backend-dev ha costruito tutto, in due ondate. Il collaudo l'hanno fatto qa e security, che non hanno costruito niente. Security non ha trovato difetti. QA ne ha trovati 1 grave e 3 minori: sono corretti, e la prova del grave è rossa sul codice vecchio e verde sul nuovo.
+- Le prove passano tutte: 2935 file di prove, e i 45 controlli SQL del ritocco su un Postgres locale.
+- Ramo `claude/sito-finito-e-ritocchi` del sito, commit `afd65eb` e `8d62b5c`. Il testo della PR è pronto. La PR non è aperta: l'apertura l'ha fermata il controllo dei permessi della sessione, e serve un tuo sì.
+- Dopo l'unione: la migrazione `999zu` a mano, con la firma di Nicola. Poi un «Rifai» vero su Pane Quotidiano, per vedere le foto vere nella striscia.
+- Nel registro, fuori da questo lavoro: tavolozza e momenti ripuliti in silenzio (ereditato); un ritocco che può restare «in corso» per sempre; una prova SQL già rossa su main.
 
 ---
 Dettagli tecnici: sessione del lavoro `session_015BmpnY56mf8sn4n43cv9ZF` · costruttore `lib/agenzia/sito-finito/costruisci.ts` (striscia con almeno 4 foto, `latoDisegnato` su foto[2]) · foto da `store_media` in `leggi.ts`.
