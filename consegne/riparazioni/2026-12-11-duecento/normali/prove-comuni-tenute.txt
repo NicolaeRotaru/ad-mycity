@@ -28,3 +28,7 @@ tests/unit/il-rilascio-pubblica-solo-l-ultimo-commit-di-main.test.ts + onda3-r01
 tests/unit/riparazione-r09-pulsante-tu-sopra-la-cassa.test.ts · R10 · comune (globals.css di R08) · 11:18
 tests/unit/i-servizi-sono-tre-e-l-abbonamento-sta-in-dashboard.test.tsx · R09 · comune · 11:29
 tests/unit/riparazione-r07-demo-vetrina-gratis.test.ts · R09 · comune · 11:29
+# onda 2
+tests/unit/riparazione-r12-ordine-gia-nato-non-si-rimborsa.test.ts · R12 (onda 2) · comune (finge lib/email/client.ts di R11) · 17:12 regia quinto
+tests/unit/onda3-r01-002-rilascio-dietro-interruttore.test.ts · R13 (onda 2) · comune · 17:20 regia quinto
+tests/unit/riparazione-r05-fascia-persa-avvisa-admin.test.ts · R12 (onda 2) · comune (importa fascia-al-pagamento.ts e webhook/ordini.ts, finge lib/email/client.ts di R11) · 17:30 regia sesto
