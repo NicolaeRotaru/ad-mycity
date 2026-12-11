@@ -1,0 +1,5 @@
+{
+  "_cosa_e": "🪙 AR-746 — il tetto della QUOTA DI RUN STIMATI nel conto della spesa (auto-coscienza/costo-ai.json): su 100 run con un numero di token, quanti sono una stima (--stima) e non una misura. Scende e non risale: quando la misura vera arriva e la quota scende, `node cervello/costo-ai.mjs --tetto-misura --aggiorna` abbassa il tetto; se poi la misura si scollega e la quota risale sopra il tetto, `costo-ai.mjs --tetto-misura` e `metabolismo.mjs` diventano rossi. Oggi il tetto è 100: tutti i run sono stimati (13 su 13 il 2026-09-01, ultimo giorno registrato), quindi nasce verde e scende al primo run misurato.",
+  "tetto_quota_stimata_pct": 100,
+  "aggiornato": "2026-12-11"
+}

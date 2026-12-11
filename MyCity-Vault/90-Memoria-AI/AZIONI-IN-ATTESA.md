@@ -22,6 +22,35 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 ---
 
+<!-- trigger-esterno-anti-churn -->
+
+
+<!-- pausa-scaduta-risveglio -->
+
+<!-- radiografia-totale-sito-3-9 -->
+
+<!-- fasce-nuove-della-cassa -->
+
+
+<!-- sensore-cieco:sito_uptime -->
+
+### 🔴 #371 — Controlla se il sito dei negozi risponde: il controllo è fermo dal 16/11 · ⏳ accodata 2026-12-11 11:13
+
+**Numero cambiato l'11/12 alle 20:43:** nella richiesta dei difetti della macchina questa card era la #340. Quel numero era già della card di Search Console, accodata alle 10:28: questa prende il primo numero libero.
+
+**Provato alle 20:51 dell'11/12, da una sessione nel cloud:** il sito risponde. L'indirizzo senza «www» rimanda a quello con «www», e quello con «www» si apre (codice 200). Quindi il controllo vede un errore che da fuori non c'è: la causa sta nel controllo o nella rete del server da cui parte, non nel sito.
+
+**Cosa cambia:** il controllo `sito_uptime` guarda se il sito dei negozi risponde. Ha ricevuto un errore per 219 giri di fila: HTTP 503 su https://mycity-marketplace.com, dopo 3 tentativi. L'ultima volta che ha risposto bene è stata il 2026-07-30 08:20. L'ultima misura è del 2026-11-16 01:35: da allora nessuno l'ha rifatta, quindi oggi potrebbe anche essere tornato a posto. Finché è così, chi segue un link verso quel servizio trova un errore, e nessun guardiano te lo stava dicendo.
+
+**Se va bene:** controlla tu con un clic (per il sito: apri mycity-marketplace.com dal telefono). Se funziona, dimmelo e rimetto in moto il controllo; se non funziona, il senior devops-sre cerca la causa e ti porta la riparazione da firmare.
+
+**Nota tecnica:** difetto AR-588. Questa card la scrive `node cervello/sensori-spenti-check.mjs --accoda`. Lo fa quando un sensore è cieco da almeno 10 giri e nessuna card lo nomina. Il dato viene da `MyCity-Vault/90-Memoria-AI/auto-coscienza/sensori-cecita.json`. Non si ripete: la marca in testa alla card dice che il guasto ha già un padrone.
+- **Colore:** 🔴 (un servizio che deve incassare non risponde)
+- **Reparto:** devops-sre
+- **Origine:** `{origine:sensori-spenti-check, difetti:AR-588}`
+
+---
+
 ### 🟡 #370 — Fai bloccare il ritiro degli ordini di cibo fresco rimasti pronti da settimane · ⏳ accodata 2026-12-11 17:27 · @food-safety
 
 L'audit del 9/12 ha contato 2 ordini di Pane Quotidiano segnati «pronti» e mai ritirati: uno dal 13/11 e uno dal 23/11. Il sito non ha nessun limite di tempo fra «pronto» e ritiro: il giorno in cui un fattorino viene approvato, potrebbe consegnare pane di un mese.
@@ -361,15 +390,6 @@ Se va bene: annulli i 5 ordini dalla pagina Ordini, gli ordini aperti tornano a 
 Dettagli: file `consegne/dispatch/2026-12-11-cinque-ordini-aperti.md` · ordini 0d5c8c5c, c04fc6cc, a7a4dab6, 210f7d33, 0c967187 · seller c0b240c0 · user_id 9262fa38 · rotta `app/api/admin/orders/[id]/cancel/route.ts` → `lib/ordini/annulla.ts` · lavori a orario fermi finché `LAVORI_A_ORARIO` non vale `accesi` (`lib/cron/fermo-dei-lavori.ts`) · assorbe #259 · collegate #210, #330 · lavoro t-97e8c3, collegato t-b5a994.
 
 ---
-
-<!-- trigger-esterno-anti-churn -->
-
-
-<!-- pausa-scaduta-risveglio -->
-
-<!-- radiografia-totale-sito-3-9 -->
-
-<!-- fasce-nuove-della-cassa -->
 
 ### 🟡 #347 — Controlla su Vercel che il sito viva a un indirizzo solo, poi fai mettere nel sito i ritocchi per i motori di ricerca · ⏳ accodata 2026-12-11 12:20 · @seo con @frontend-dev
 
@@ -2515,6 +2535,7 @@ Al posto di `"Bash(node cervello/*.mjs:*)"` — 156 righe:
       "Bash(node cervello/coerenza-rischi.mjs:*)",
       "Bash(node cervello/collega-marketplace.mjs:*)",
       "Bash(node cervello/conflitti-memoria.mjs:*)",
+      "Bash(node cervello/consenso-azione.mjs:*)",
       "Bash(node cervello/contesto-lezioni.mjs:*)",
       "Bash(node cervello/conto-motore.mjs:*)",
       "Bash(node cervello/conto-token.mjs:*)",
@@ -2601,6 +2622,7 @@ Al posto di `"Bash(node cervello/*.mjs:*)"` — 156 righe:
       "Bash(node cervello/riconcilia-perimetro.mjs:*)",
       "Bash(node cervello/riparazione-sessioni.mjs:*)",
       "Bash(node cervello/rotte-scriventi-check.mjs:*)",
+      "Bash(node cervello/sala-voce-check.mjs:*)",
       "Bash(node cervello/salute.mjs:*)",
       "Bash(node cervello/sblocco-capacita.mjs:*)",
       "Bash(node cervello/scadenzario-check.mjs:*)",

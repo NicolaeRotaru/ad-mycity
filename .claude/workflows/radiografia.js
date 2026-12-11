@@ -69,6 +69,26 @@ const DIMS = [
 ]
 
 phase('Radiografia')
+// AR-598 — IL FRENO DELLA RICERCA, PRIMA DI OGNI ALTRA COSA. Regola firmata da Nicola il 10/8: finché
+// si apre più di quanto si chiude, niente radiografie. Il freno valeva solo per il giro; le radiografie,
+// che producono più difetti nuovi di tutti, non lo guardavano. Il verdetto lo decide UNA funzione,
+// in cervello/freno-ricerca.mjs: qui non si importa e il disco non si legge, quindi lo lancia un agente
+// e questo file si ferma se dice «fermo» — o se il passo non ha risposto, perché senza verdetto non si parte.
+const FRENO = await agent(
+  `Primo passo, prima di qualunque analisi: controlla il freno della ricerca.
+
+Esegui ESATTAMENTE questo comando, in sola lettura, e restituisci il JSON che stampa, campo per campo, senza interpretarlo né correggerlo:
+
+timeout 90 node cervello/freno-ricerca.mjs --porta radiografia --json
+
+Il verdetto è nel campo «fermo» del JSON, anche quando dice true: riportalo com'è. Nessun altro comando, nessuna lettura di file.`,
+  { label: 'freno-ricerca', phase: 'Radiografia', agentType: 'internal-audit', schema: { type: 'object', properties: { porta: { type: 'string' }, stato: { type: 'string', enum: ['libero', 'fermo', 'cieco'] }, fermo: { type: 'boolean' }, detto: { type: 'string' } }, required: ['stato', 'fermo', 'detto'] } }
+)
+if (!FRENO || FRENO.fermo !== false) {
+  log(`🛑 freno della ricerca: ${FRENO?.detto || 'il passo del freno non ha risposto: non parto alla cieca'}`)
+  return { fermato_dal_freno: true, porta: 'radiografia', freno: FRENO || { stato: 'muto', fermo: true, detto: 'il passo del freno non ha risposto' } }
+}
+log(`freno della ricerca: ${FRENO.stato} — ${FRENO.detto}`)
 const reviewed = await pipeline(
   DIMS,
   (d) => agent(

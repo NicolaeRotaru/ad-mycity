@@ -15,9 +15,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { AD_ROOT, nowPiacenza } from "./git-github.mjs";
 import { cardFirmate, coperturaMisura, resa } from "./conto-motore.mjs";
+import { TETTO_MISURA_FILE, quotaStimata, verdettoQuotaStimata } from "./costo-ai.mjs";
 
 const JSON_MODE = process.argv.includes("--json");
-const FILE = join(AD_ROOT, "MyCity-Vault/90-Memoria-AI/auto-coscienza/costo-ai.json");
+// Lo stesso override di costo-ai.mjs: una prova fa girare il comando VERO su un registro suo.
+const FILE = process.env.COSTO_AI_FILE || join(AD_ROOT, "MyCity-Vault/90-Memoria-AI/auto-coscienza/costo-ai.json");
 const CODA = join(AD_ROOT, "MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md");
 const FATTI = join(AD_ROOT, "MyCity-Vault/90-Memoria-AI/registro-fatti.json");
 const FINESTRA_RESA_GIORNI = Number(process.env.RESA_FINESTRA_GIORNI || 30);
@@ -89,6 +91,17 @@ function main() {
   // conto dichiara la propria qualità, e le STIME GEMELLE (due corsie diverse con lo stesso identico
   // numero) vengono nominate una per una: è il sintomo del pavimento, reso visibile.
   const misura = coperturaMisura(voci);
+  // AR-746 — e la quota di run STIMATI contro il suo tetto, che scende e non risale. Prima questo
+  // file la stampava e basta: stampare non è frenare. Adesso, se la quota risale sopra il tetto (la
+  // misura vera si è scollegata), l'uscita è rossa e il giro la vede come sensore.
+  let tettoMisura = null;
+  try {
+    tettoMisura = JSON.parse(readFileSync(TETTO_MISURA_FILE, "utf8")).tetto_quota_stimata_pct;
+  } catch {
+    tettoMisura = null;
+  }
+  const quota = quotaStimata(voci);
+  const verdettoQuota = verdettoQuotaStimata({ quota_pct: quota.quota_pct, tetto_pct: tettoMisura });
 
   // ── AR-202 — il valore, contato ───────────────────────────────────────────────────────────────
   // Il risultato di un giro non è un'opinione: è una card che Nicola ha firmato, con la data della
@@ -109,7 +122,8 @@ function main() {
   });
 
   const out = {
-    ok: !sopraSoglia,
+    ok: !sopraSoglia && verdettoQuota.esito !== "rosso",
+    quota_stimata: { ...quota, tetto_pct: tettoMisura, esito: verdettoQuota.esito, motivo: verdettoQuota.motivo }, // AR-746
     quando,
     fonte: "auto-coscienza/costo-ai.json (consumo reale dei giri)",
     qualita_misura: misura, // AR-203
@@ -149,6 +163,7 @@ function main() {
   console.log(`   Run con un numero accanto: ${coperturaToken}% (gli altri hanno solo la durata)\n`);
   // AR-203 — la qualità del conto, detta prima dei numeri che ci poggiano sopra.
   console.log(`   Di questi run: ${misura.misurati} col numero VERO della CLI · ${misura.stimati} stimati · ${misura.al_pavimento} fermi al pavimento (${50000} token secchi)`);
+  console.log(`   ${verdettoQuota.esito === "ok" ? "✅" : verdettoQuota.esito === "rosso" ? "❌" : "⚪"} Quota di run stimati: ${verdettoQuota.motivo}`);
   if (misura.gemelle.length) {
     console.log(`   ⚠️  ${misura.gemelle.length} numero/i identico/i su corsie DIVERSE — quel numero non sta misurando il lavoro, sta misurando il pavimento:`);
     for (const g of misura.gemelle.slice(0, 4)) console.log(`      • ${g.token} token uguali per: ${g.tipi.join(", ")} (${g.quante} run)${g.e_il_pavimento ? " ← è esattamente il pavimento" : ""}`);

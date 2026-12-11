@@ -1,0 +1,45 @@
+{
+  "_cosa_e": "Le spese fisse del mese che la macchina conosce, una riga per voce. Serve a cervello/sensore-cassa.mjs per la STIMA del burn (campo burn_stimato_eur di cassa-runway.json), che non prende mai il posto del burn dichiarato da Nicola. Regole (AR-190): una voce entra solo con una fonte che si possa ricontrollare; la fonte è un fatto del registro dei fatti, e la frase in `cita` deve comparire così com'è nel valore di quel fatto e contenere l'importo. Se il fatto cambia e la frase non c'è più, la voce esce dalla stima da sola. Nessuna cifra senza fonte.",
+  "aggiornato": "2026-12-11 10:29",
+  "burn_dichiarato": {
+    "_come_si_usa": "Quando Nicola conferma o corregge il burn mensile (la card «Dimmi se le spese fisse del mese sono circa … euro»), l'AD scrive qui eur_mese, quando e fonte (la sua risposta). Da quel momento il sensore lo usa come burn DICHIARATO e il runway torna calcolabile. La variabile d'ambiente BURN_MENSILE_EUR, se c'è, vince su questo campo.",
+    "eur_mese": null,
+    "quando": null,
+    "fonte": null
+  },
+  "voci": [
+    {
+      "id": "claude-max",
+      "nome": "Claude, piano Max (l'AD e i senior)",
+      "eur_mese": 200,
+      "fonte": { "file": "MyCity-Vault/90-Memoria-AI/registro-fatti.json", "fatto": "finanza.costi_infrastruttura", "cita": "Claude 200" },
+      "nota": "La spesa per l'intelligenza artificiale è questo abbonamento fisso: il fatto ad.uso-e-crediti dice che non si paga mai un'API di IA, quindi i token contati in costo-ai.json non hanno un costo in euro a parte."
+    },
+    {
+      "id": "vercel",
+      "nome": "Vercel, piano Pro (sito e Pannello)",
+      "eur_mese": 30,
+      "fonte": { "file": "MyCity-Vault/90-Memoria-AI/registro-fatti.json", "fatto": "finanza.costi_infrastruttura", "cita": "Vercel 30" },
+      "nota": "Il fatto stesso chiede di confermare se i 30 euro coprono tutti e due i progetti."
+    },
+    {
+      "id": "supabase",
+      "nome": "Supabase, piano Pro (i due database)",
+      "eur_mese": 50,
+      "fonte": { "file": "MyCity-Vault/90-Memoria-AI/registro-fatti.json", "fatto": "finanza.costi_infrastruttura", "cita": "Supabase 50" }
+    },
+    {
+      "id": "vps",
+      "nome": "Server dell'AD (VPS)",
+      "eur_mese": 20,
+      "fonte": { "file": "MyCity-Vault/90-Memoria-AI/registro-fatti.json", "fatto": "finanza.costi_infrastruttura", "cita": "VPS 20" },
+      "nota": "Il server è spento per sempre dal 24/11 (fatto ad.uso-e-crediti), ma il registro dei costi lo conta ancora: se non lo paghi più, questa riga esce."
+    },
+    {
+      "id": "dominio",
+      "nome": "Dominio (20 euro l'anno)",
+      "eur_mese": 2,
+      "fonte": { "file": "MyCity-Vault/90-Memoria-AI/registro-fatti.json", "fatto": "finanza.costi_infrastruttura", "cita": "dominio ~2" }
+    }
+  ]
+}

@@ -247,10 +247,12 @@ CAL_VINCOLO=""        # AR-042: vincolo calibrazione senza voci strutturate (sch
 AGENTI_VINCOLO=""     # AR-007/008: guardiano registro agenti (promosso a gate hard da || true)
 ESP_VINCOLO=""        # AR-041/106: guardiano esperimenti (promosso a gate hard da || true)
 NORTH_STAR_VINCOLO="" # AR-113: north-star → vincolo HARD di allocazione (non blocca il giro)
+NORTH_STAR_QUOTA=""   # AR-158 (c): la quota di sforzo macchina/business, da scrivere in ogni briefing (informativa, non un vincolo)
 KEYWORD_VINCOLO=""    # AR-009/027: guardiano owner-keyword (promosso a gate hard da || true)
 APPRENDIMENTO_VINCOLO="" # Lever 1: guardiano apprendimento (archivio malato / errori ricorrenti non cristallizzati)
 CORREZIONE_NICOLA_VINCOLO="" # AR-apprendimento (12/8): correzioni di Nicola senza gate proprio (numero, non promessa)
 CHIUSURA_VINCOLO=""   # AR-566: si aprono più difetti di quanti se ne chiudono → questo giro chiude, non cerca
+SALA_VINCOLO=""       # AR-745: la Sala Operativa è il monologo di una voce sola (soglia in sala-regole.mjs)
 VERIFICA_VINCOLO=""      # Lever 2: verificatore avversariale (auto-analisi vuota) + validatore contratti come gate
 PROVE_VINCOLO=""         # AR-330: prove del cantiere già soddisfatte alla nascita (difetti che si chiudono da soli)
 COSTO_VINCOLO=""         # AR-196: il freno sui costi non sa quanto abbiamo speso (campo assente ≠ zero speso)
@@ -537,6 +539,21 @@ if command -v node >/dev/null 2>&1; then
   _hks_out="$(node "$SCRIPT_DIR/housekeeping-stato.mjs" 2>&1)"; _hks_rc=$?
   printf '%s\n' "$_hks_out" | esito_righe 2
   [ "$_hks_rc" -eq 2 ] && echo "[$(ts)] ⚠️  AR-847: lo spostamento di STATO.md non ha riconosciuto la forma del file (rc=2) — il file cresce e nessuno lo alleggerisce piu'." >&2
+  # AR-561 (seconda metà, cantiere dell'11/12/2026): STATO, SALA-OPERATIVA e RITMO ruotano da soli.
+  # I blocchi più vecchi vanno in Storico/ con un rimando nel file vivo: niente si cancella. L'esito si
+  # legge invece di seppellirlo: rc diverso da zero vuol dire che la rotazione non è riuscita.
+  _ruota_out="$(node "$SCRIPT_DIR/peso-contesto.mjs" --ruota 2>&1)"; _ruota_rc=$?
+  printf '%s\n' "$_ruota_out" | esito_righe 3
+  [ "$_ruota_rc" -ne 0 ] && echo "[$(ts)] ⚠️  AR-561: la rotazione dei file di memoria non è riuscita (rc=$_ruota_rc) — STATO, SALA o RITMO tornano a crescere senza che nessuno li alleggerisca." >&2
+  # AR-411 (cantiere dell'11/12/2026): una card aperta che cambia identità senza essere stata decisa
+  # stacca la firma di Nicola dalla card giusta. Il guardiano confronta le identità con la foto di prima.
+  _ident_out="$(node "$SCRIPT_DIR/consenso-azione.mjs" identita 2>&1)"; _ident_rc=$?
+  printf '%s\n' "$_ident_out" | esito_righe 3
+  [ "$_ident_rc" -ne 0 ] && echo "[$(ts)] ⚠️  AR-411: una card in coda ha cambiato identità senza essere stata decisa (rc=$_ident_rc) — una firma rischia di valere per la card sbagliata." >&2
+  # AR-746: quando arriva una misura vera della spesa, il tetto sulla quota di giri stimati scende.
+  _tetto_out="$(node "$SCRIPT_DIR/costo-ai.mjs" --tetto-misura --aggiorna 2>&1)"; _tetto_rc=$?
+  printf '%s\n' "$_tetto_out" | esito_righe 2
+  [ "$_tetto_rc" -ne 0 ] && echo "[$(ts)] ⚠️  AR-746: la quota dei giri con la spesa solo stimata ha superato il suo tetto (rc=$_tetto_rc)." >&2
   echo "[$(ts)] Sonda chiusura-loop quaderni (AR-009)..."
   node "$SCRIPT_DIR/chiusura-loop.mjs" --sonda 2>&1 | esito_righe 4 || true
   # PZ-008 (piano "chiudi i loop"): GATE chiusura-loop — chi ha scritto FATTO in Sala OGGI deve avere
@@ -913,7 +930,17 @@ PRIMA di chiudere questo giro, per ogni riga qui sopra (ognuna porta il suo coma
   # AR-843 — il guardiano lo dice da solo nel suo codice, «un guardiano che esplode è CIECO, non
   # bocciato», e qui la distinzione si perdeva: il giro intero veniva dirottato sul north star per
   # un sensore rotto. È il vincolo più caro di tutti da sbagliare, perché riscrive il giro.
-  NORTH_STAR_VINCOLO="$(vincolo_da_rc "north-star-check.mjs" "$_north_rc" "⛔ NORTH STAR IN STALLO (north-star-check.mjs --gate rc=$_north_rc, AR-113): 0 ordini pagati da ≥${NORTH_STAR_GIORNI_GATE:-3} giorni. Questo giro produce SOLO azioni che avvicinano il 1° ordine pagato; lavoro sulla macchina ammesso solo se sblocca direttamente una card business in coda (es. ordine test PQ, payout, contatto negozio).")"
+  # AR-158 — IL TESTO NON SI SCRIVE PIÙ QUI. Era una frase fissa, «SOLO azioni che avvicinano il 1°
+  # ordine», data al motore anche quando Nicola aveva dichiarato la fase tecnica (registro-fatti →
+  # ripresa.lavoro-operativo): due comandi opposti, e il giro disattendeva un vincolo hard a ogni giro.
+  # Ora la frase la compone il guardiano, che legge la fase (cervello/fase-dichiarata.mjs), e qui si
+  # riportano le sue righe ⛔ parola per parola. Solo quelle: una traccia d'errore nel vincolo si
+  # travestirebbe da regola (AR-309). Se il guardiano dice no senza dire perché, lo si dice così.
+  _north_righe="$(printf '%s\n' "$_north_out" | grep '^⛔' || true)"
+  [ -z "$_north_righe" ] && _north_righe="⛔ NORTH STAR (north-star-check.mjs --gate rc=$_north_rc, AR-113): il guardiano ha detto no senza scrivere il vincolo. Prima di decidere dove va lo sforzo leggi node cervello/north-star-check.mjs — non scegliere a memoria fra business e macchina."
+  NORTH_STAR_VINCOLO="$(vincolo_da_rc "north-star-check.mjs" "$_north_rc" "$_north_righe")"
+  # AR-158 (c) — la quota macchina/business va in OGNI briefing, non solo quando c'è lo stallo.
+  NORTH_STAR_QUOTA="$(printf '%s\n' "$_north_out" | grep '^📊' | head -1 || true)"
   [ -n "$NORTH_STAR_VINCOLO" ] && echo "[$(ts)] ⚠️  AR-113: north-star-check non è passato (rc=$_north_rc) → vincolo hard allocazione al motore." >&2
   echo "[$(ts)] Guardiano owner-keyword (AR-009/AR-027 — ora gate hard)..."
   _keyword_out="$(node "$SCRIPT_DIR/keyword-owner-check.mjs" 2>&1)"; _keyword_rc=$?
@@ -937,13 +964,18 @@ PRIMA di chiudere questo giro, per ogni riga qui sopra (ognuna porta il suo coma
   fi
   # ── Lever 1 — Guardiano apprendimento (impara o solo accumula?) → vincolo hard «cristallizza». ──
   echo "[$(ts)] Guardiano apprendimento (Lever 1: impara o accumula?)..."
-  _appr_out="$(node "$SCRIPT_DIR/apprendimento-guardiano.mjs" --gate 2>&1)"; _appr_rc=$?
+  # AR-184 — il vincolo era una frase fissa scritta a luglio («promuovi 2-3 lezioni mature»), quando le
+  # mature erano 75. Le mature sono finite e la frase è rimasta: un vincolo hard rosso per sempre con un
+  # rimedio ineseguibile, che insegna al motore che i vincoli si possono ignorare. Adesso il testo lo
+  # compone il guardiano dai `problemi` che misura in QUESTO giro, ognuno col comando che lo chiude
+  # (`--vincolo`), e qui lo si riporta. stderr fuori dal vincolo (AR-309); rc=2 è cieco (AR-322).
+  _appr_out="$(node "$SCRIPT_DIR/apprendimento-guardiano.mjs" --vincolo 2>/dev/null)"; _appr_rc=$?
   printf '%s\n' "$_appr_out" | tail -6
   if [ "$_appr_rc" -ne 0 ]; then
-    _appr_ric="$(node "$SCRIPT_DIR/apprendimento-guardiano.mjs" --memoria 2>&1 || true)"
-    APPRENDIMENTO_VINCOLO="⛔ APPRENDIMENTO FERMO (apprendimento-guardiano.mjs rc=$_appr_rc): promuovi a \`principio\` 2-3 lezioni mature con più evidenze (scrivi la regola in un mansionario/sentinella) e rendi la 1ª area ricorrente qui sotto un GATE; NON loggare l'ennesima lezione uguale. Una lezione nuova si scrive SOLO dalla porta (AR-651), mai aprendo il file a mano: \`node cervello/lezione-nuova.mjs --fonte \"…\" --testo \"…\" --regola \"…\" [--gate \"…\"]\` — il numero lo conia lei, ed è così che smettono di nascere due lezioni con lo stesso id.
-$_appr_ric"
-    echo "[$(ts)] ⚠️  Lever 1: apprendimento malato → vincolo hard al motore." >&2
+    _appr_ric="$(node "$SCRIPT_DIR/apprendimento-guardiano.mjs" --memoria 2>/dev/null || true)"
+    APPRENDIMENTO_VINCOLO="$(vincolo_da_rc "apprendimento-guardiano.mjs" "$_appr_rc" "$_appr_out
+$_appr_ric")"
+    echo "[$(ts)] ⚠️  Lever 1: apprendimento malato (rc=$_appr_rc) → vincolo hard al motore, coi problemi misurati." >&2
   fi
   # ── AR-apprendimento — Correzione-Nicola-gate: l'area più ripetuta (18/26 lezioni) diventa un ──
   # numero verificabile invece di restare "farò più attenzione". Nasce dal vincolo HARD del giro
@@ -956,6 +988,15 @@ $_appr_ric"
     CORREZIONE_NICOLA_VINCOLO="⛔ CORREZIONI DI NICOLA SENZA FRENO (correzione-nicola-gate.mjs rc=$_cngate_rc): l'area 'correzione-nicola' ha lezioni senza un gate proprio (comando/test che scatta), sopra soglia o peggiorata dal giro scorso. In QUESTO giro prendi 1-2 lezioni di quest'area con un 'gate:' scrivibile e verificale con node cervello/gate-veri.mjs — non limitarti a rileggerle.
 $_cngate_out"
     echo "[$(ts)] ⚠️  Correzione-Nicola senza freno → vincolo al motore." >&2
+  fi
+  # ── AR-745 — Sala Operativa: canale di squadra o diario di una voce sola? ──
+  # Il numero c'era già (quota_voce_dominante in chiusura-loop.json) e non aveva conseguenza: il 15/8
+  # 174 righe su 191 erano del direttore. Sopra la soglia (sala-regole.mjs) diventa un vincolo, con le
+  # parole del guardiano. Campione magro = nessun vincolo; Sala illeggibile = cieco (AR-322).
+  echo "[$(ts)] Sala Operativa (AR-745: una voce sola o una squadra?)..."
+  if ! guardiano sala-voce-check.mjs; then
+    SALA_VINCOLO="$(vincolo_da_rc "sala-voce-check.mjs" "$GUARDIANO_RC" "$(printf '%s\n' "$GUARDIANO_OUT" | grep '^⛔' || true)")"
+    echo "[$(ts)] ⚠️  AR-745: sala-voce-check rc=$GUARDIANO_RC → vincolo al motore." >&2
   fi
   # ── AR-566 — Tasso di chiusura: si chiude almeno quanto si apre? → vincolo hard «chiudi, non cercare». ──
   # Approvato da Nicola il 10/8 («ok tasso di chiusura»). È il voto della macchina su sé stessa: finché
@@ -1384,6 +1425,12 @@ if [ -n "${NORTH_STAR_VINCOLO:-}" ]; then
 ## Vincolo north-star (HARD allocazione — AR-113: stallo ≥ soglia sul 1° ordine pagato)
 $NORTH_STAR_VINCOLO"
 fi
+if [ -n "${NORTH_STAR_QUOTA:-}" ]; then
+  PROMPT="$PROMPT
+
+## Quota di sforzo (AR-158 — scrivila nel briefing di questo giro, con il suo numero)
+$NORTH_STAR_QUOTA"
+fi
 if [ -n "${KEYWORD_VINCOLO:-}" ]; then
   PROMPT="$PROMPT
 
@@ -1407,6 +1454,12 @@ if [ -n "${CHIUSURA_VINCOLO:-}" ]; then
 
 ## Vincolo tasso di chiusura (HARD — AR-566: chiudere viene prima di cercare)
 $CHIUSURA_VINCOLO"
+fi
+if [ -n "${SALA_VINCOLO:-}" ]; then
+  PROMPT="$PROMPT
+
+## Vincolo Sala Operativa (AR-745: il canale di squadra non è il diario di una voce sola)
+$SALA_VINCOLO"
 fi
 if [ -n "${VERIFICA_VINCOLO:-}" ]; then
   PROMPT="$PROMPT

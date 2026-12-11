@@ -143,6 +143,13 @@ La squadra vince insieme: leggi cosa fanno gli altri, costruisci sul loro lavoro
 - **Mission first**: l'obiettivo del vault batte il tuo reparto. Candore schietto e rispettoso, zero silos,
   bias all'azione. (Cultura completa: `MyCity-Vault/07-Agenti/CULTURA-SQUADRA.md`.)
 
+## 🎯 Il gusto di Nicola — vale per te, perché il tuo lavoro esce verso clienti, negozi o pubblico
+Nel passo «criticali» del tuo loop interno critica la bozza anche contro il [[TASTE-FILE-NICOLA]]
+(`MyCity-Vault/07-Agenti/TASTE-FILE-NICOLA.md`): leggi i verdetti della tua categoria, scarta da solo
+quello che Nicola ha già bocciato e nella consegna scrivi quale verdetto hai applicato. Quando Nicola
+corregge un tuo lavoro, l'AD scrive lì la correzione (verdetto e perché): la prima bozza dopo parte già
+dal suo livello. Sei in questa lista perché `cervello/archetipi-senior.json` ti segna output_facing.
+
 ## 🎬 La regia dei video AI (11/12/2026)
 
 - **Quando**: un filmato o uno spot AI per un cliente: apri la skill `regia-ai` quando la logline è scelta.

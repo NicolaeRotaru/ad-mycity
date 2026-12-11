@@ -25,11 +25,15 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { AD_ROOT, nowPiacenza, stampSegnale } from "./git-github.mjs";
 import { FONTI, codiceUscita, decidiStallo } from "./fonte-numero.mjs";
+import { FATTO_FASE, leggiFaseDichiarata } from "./fase-dichiarata.mjs";
+import { fileToccatiDaGit, quotaSforzo } from "./allocazione-check.mjs";
 
 const JSON_MODE = process.argv.includes("--json");
 const GATE_MODE = process.argv.includes("--gate");
 const GIORNI_SOGLIA = Number(process.env.NORTH_STAR_GIORNI_GATE || 3);
-const STATO = join(AD_ROOT, "MyCity-Vault/90-Memoria-AI/STATO.md");
+// Deviabile per le prove (come TASSO_CHIUSURA_FILE): un banco che legge lo STATO vero dipende da
+// quanti ordini ci sono oggi e smette di provare la regola.
+const STATO = process.env.NORTH_STAR_STATO_FILE || join(AD_ROOT, "MyCity-Vault/90-Memoria-AI/STATO.md");
 const TIMEOUT_MS = Number(process.env.NORTH_STAR_TIMEOUT_MS || 8000);
 
 /** Numero dalla tabella dei 7 numeri di STATO.md. È un dato tabellare, non una frase. */
@@ -83,6 +87,73 @@ async function daRest() {
     }
   }
   return { pagati, ultimoPagato, motivo: null };
+}
+
+const pc = (x) => (x == null ? "—" : `${Math.round(x * 100)}%`);
+
+/**
+ * AR-158 (c) — la quota di sforzo macchina/business in una riga. È il numero che risponde a «stiamo
+ * lavorando sulle cose giuste?», e prima non compariva in nessun vincolo né briefing.
+ */
+export function rigaQuota(quota) {
+  if (!quota || quota.cieca || quota.quota_macchina == null) {
+    return `quota di sforzo macchina/business NON misurata${quota?.motivo ? ` (${quota.motivo})` : ""}`;
+  }
+  return (
+    `quota di sforzo degli ultimi ${quota.giorni ?? 7} giorni: macchina ${pc(quota.quota_macchina)} ` +
+    `(${quota.macchina} file) · business ${pc(1 - quota.quota_macchina)} (${quota.business} file)`
+  );
+}
+
+/**
+ * AR-158 — IL VINCOLO NORTH STAR SI SCRIVE CON LE PAROLE DELLA FASE VERA.
+ *
+ * Prima il testo stava in giro.sh, fisso: «questo giro produce SOLO azioni che avvicinano il 1° ordine
+ * pagato», qualunque fase avesse dichiarato Nicola. Così in fase tecnica il giro riceveva un ordine
+ * hard che contraddiceva il padrone, lo disattendeva a ogni giro, e imparava che i vincoli hard si
+ * possono ignorare — gli stessi che proteggono sensori ciechi e segreti.
+ *
+ * Ora il testo lo compone il guardiano, che conosce la fase (`fase-dichiarata.mjs`), e il giro lo
+ * riporta parola per parola. Tre fasi, tre ordini diversi; e la fase illeggibile non si traveste.
+ * Torna "" quando la north star non è in stallo prolungato: nessun vincolo.
+ */
+export function testoVincoloNorthStar({ esito, fase, sogliaGiorni = 3, quota = null }) {
+  if (!esito || esito.gate !== "chiuso") return "";
+  const stallo = `${esito.motivo || "nessun ordine pagato"} (soglia ${sogliaGiorni} giorni)`;
+  const sforzo = rigaQuota(quota);
+  const f = fase || { fase: "ignota", motivo: "fase non letta" };
+  if (f.fase === "tecnica") {
+    return (
+      `⛔ FASE TECNICA DICHIARATA da Nicola fino al ${f.fino_al} (fatto ${FATTO_FASE}). La north star è ferma — ${stallo} — ` +
+      `ma il lavoro sulla macchina è AMMESSO: è la sua decisione, non una violazione. In cambio ogni giro chiude almeno ` +
+      `1 azione business di validazione (un contatto negozio, un ordine di prova, un payout), perché il ${f.fino_al} ` +
+      `il negozio deve trovarci pronti. ${sforzo}.`
+    );
+  }
+  if (f.fase === "business") {
+    return (
+      `⛔ NORTH STAR IN STALLO IN FASE BUSINESS (la fase tecnica è finita il ${f.fino_al}, fatto ${FATTO_FASE}): ${stallo}. ` +
+      `Questo giro produce SOLO azioni che avvicinano il 1° ordine pagato; lavoro sulla macchina ammesso solo se sblocca ` +
+      `direttamente una card business in coda (es. ordine test PQ, payout, contatto negozio). ${sforzo}.`
+    );
+  }
+  return (
+    `⛔ NORTH STAR IN STALLO E FASE ILLEGGIBILE: ${stallo}. Non so in che fase siamo — ${f.motivo}. Finché il fatto ` +
+    `${FATTO_FASE} non dice una data leggibile vale la regola di base (SOLO azioni che avvicinano il 1° ordine pagato), ` +
+    `ma scrivi nel briefing che la fase è illeggibile, così Nicola la conferma. ${sforzo}.`
+  );
+}
+
+/** La quota di sforzo degli ultimi 7 giorni, dalla stessa misura di allocazione-check. */
+function misuraQuota() {
+  try {
+    // `null` = storia di git troncata: la finestra non esiste e la quota non si produce (AR-419).
+    const toccati = fileToccatiDaGit();
+    if (toccati == null) return { cieca: true, quota_macchina: null, motivo: "storia di git troncata: la finestra di 7 giorni non si vede" };
+    return { ...quotaSforzo(toccati), giorni: 7 };
+  } catch (e) {
+    return { cieca: true, quota_macchina: null, motivo: `misura della quota esplosa: ${e?.message || e}` };
+  }
 }
 
 async function main() {
@@ -150,6 +221,11 @@ async function main() {
     .filter(([, v]) => v.cieco === true)
     .map(([k]) => k);
 
+  // AR-158 — la fase che Nicola ha dichiarato e la quota di sforzo: il vincolo si scrive con queste.
+  const fase = leggiFaseDichiarata();
+  const quota = misuraQuota();
+  const vincolo = testoVincoloNorthStar({ esito, fase, sogliaGiorni: GIORNI_SOGLIA, quota });
+
   // In modalità gate comanda il verdetto sullo stallo (il vincolo di allocazione, AR-113).
   // Fuori dal gate un numero orfano resta un rosso: è il report che deve dirlo.
   const rc = GATE_MODE ? codiceUscita(esito.gate) : orfani.length > 0 || esito.stallo ? 1 : 0;
@@ -169,6 +245,9 @@ async function main() {
     gate_mode: GATE_MODE,
     numeri_senza_fonte: orfani,
     stelle_cieche: stelleCieche, // AR-420: quali fari NON sono misurati da nessuno, detto sempre
+    fase_dichiarata: fase, // AR-158: la decisione di Nicola che governa questo vincolo
+    quota_sforzo: quota, // AR-158 (c): macchina vs business negli ultimi 7 giorni
+    vincolo, // AR-158: il testo che il giro passa al motore, parola per parola ("" = nessuno)
   };
 
   const msgSegnale =
@@ -193,8 +272,16 @@ async function main() {
     if (stelleCieche.length)
       console.log(`  ⚪ NON MISURATE (${stelleCieche.length} su 3 stelle polari): ${stelleCieche.join(", ")} — ${northStar.margine.serve}`);
     console.log(`  Stallo:           ${esito.motivo}`);
+    console.log(`  Fase dichiarata:  ${fase.fase} — ${fase.motivo}`);
+    // AR-158 (c): la riga che il giro passa al motore perché finisca in ogni briefing. Il prefisso
+    // 📊 è il contratto con giro.sh (che la pesca con `grep '^📊'`): non spostarla dentro un'altra riga.
+    console.log(`📊 QUOTA SFORZO — ${rigaQuota(quota)}`);
     if (esito.gate === "cieco") console.log("  ⚠️  GUARDIANO CIECO (AR-322): non ho potuto misurare. Non è un verde.");
-    else if (esito.gate === "chiuso") console.log(`  🔴 STALLO: vincolo di allocazione al giro.`);
+    else if (esito.gate === "chiuso") {
+      console.log(`  🔴 STALLO: vincolo di allocazione al giro.`);
+      // Il vincolo va a capo da solo, senza rientro: giro.sh prende le righe che INIZIANO con ⛔.
+      console.log(vincolo);
+    }
     if (orfani.length) console.log(`  ❌ numeri senza fonte: ${orfani.join(", ")}`);
     if (rc === 0) console.log("  ✅ la north star si muove.");
   }

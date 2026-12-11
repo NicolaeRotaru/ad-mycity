@@ -226,6 +226,144 @@ export function daGuardiano(r, { comando, rossoSe, dettoOk, dettoRotto, ciecoSe 
 // e perché la prova si possa rompere apposta per vedere che diventa rossa.
 // L'orario si passa da fuori (`adesso`): una decisione che legge l'orologio da sé non è provabile.
 
+/**
+ * AR-742 — IL CONTO DEI COMMIT FORZATI ESCE DA .git.
+ *
+ * Il registro delle forzature vive in `.git/registro-cancelli.log`: giusto (non è contenuto del
+ * progetto), ma così il numero non usciva dalla macchina che lo scrive e ripartiva da zero a ogni
+ * clone. Qui entra nel referto della visita, che viaggia con la memoria: una riga che Nicola vede.
+ *
+ * PURA: entra l'uscita di `cancelli-commit.mjs rapporto --json`, esce l'esito. Rosso solo per le
+ * forzature RECENTI: una forzatura di tre mesi fa resterebbe accesa per sempre e si imparerebbe a
+ * ignorarla. Il totale è sempre detto. Un registro che non si legge è ⚪: il conto non è zero, non c'è.
+ */
+export const FORZATURE_FINESTRA_GIORNI = 7;
+/** Lo specchio del conto, fuori da .git e dentro la memoria: viaggia col repository (AR-742). */
+export const SPECCHIO_CANCELLI = "MyCity-Vault/90-Memoria-AI/auto-coscienza/cancelli-commit.json";
+
+/** Il JSON dentro un'uscita che può portare anche righe di avviso (eseguiNode unisce stdout e stderr). */
+function jsonDentro(out) {
+  const t = String(out || "");
+  const a = t.indexOf("{");
+  const b = t.lastIndexOf("}");
+  if (a < 0 || b < a) return null;
+  try {
+    return JSON.parse(t.slice(a, b + 1));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Il verdetto sui commit forzati. PURA: entra l'uscita del rapporto locale e lo specchio letto dalla
+ * memoria, esce l'esito.
+ *
+ * Collaudo dell'11/12: in una copia nuova (worktree, sessione cloud: oggi il caso normale) il
+ * registro in .git non esiste, il rapporto risponde «0 commit visti» e la prima versione diceva
+ * VERDE — mentre nella storia c'era un commit forzato quella mattina. Zero commit visti non è zero
+ * commit forzati: senza registro locale e senza uno specchio che abbia visto qualcosa, è ⚪.
+ */
+export function giudicaForzature(r, { specchio = null, adessoMs = Date.now(), finestraGiorni = FORZATURE_FINESTRA_GIORNI } = {}) {
+  if (!r?.partito) return guasto(r?.motivo || "il rapporto dei cancelli non è partito");
+  const c = jsonDentro(r.out);
+  const locale = c && c.letto === true ? c : null;
+  const macchine = specchio && specchio.macchine && typeof specchio.macchine === "object" ? Object.values(specchio.macchine) : [];
+  const vistiSpecchio = macchine.reduce((n, m) => n + (Number(m?.registro_locale?.totale) || 0), 0);
+  const forzatiSpecchio = macchine.flatMap((m) => (Array.isArray(m?.bypass_visti) ? m.bypass_visti : []));
+  const vistiLocale = locale ? Number(locale.totale) || 0 : 0;
+  if (vistiLocale === 0 && vistiSpecchio === 0 && forzatiSpecchio.length === 0) {
+    return nonVisto(
+      locale
+        ? "questa copia non ha visto passare nessun commit: il registro dei controlli non c'è, è una copia nuova. Nella memoria non c'è uno specchio del conto, quindi zero commit visti non vuol dire zero commit forzati."
+        : "il registro dei commit forzati non si legge e nella memoria non c'è uno specchio del conto: il numero non è zero, semplicemente non c'è.",
+      { letto: false, visti: 0 },
+    );
+  }
+  // Le forzature viste qui e quelle viste da altre copie, una volta sola (stessa ora e stesso commit).
+  const tutte = new Map();
+  for (const b of [...(Array.isArray(locale?.tutti_bypass) ? locale.tutti_bypass : []), ...forzatiSpecchio]) {
+    if (b && (b.quando || b.sha)) tutte.set(`${b.quando ?? ""}\t${b.sha ?? ""}`, b);
+  }
+  const forzati = [...tutte.values()];
+  const limite = adessoMs - finestraGiorni * 86_400_000;
+  const quandoMs = (b) => Date.parse(`${String(b?.quando || "").replace(" ", "T")}:00Z`);
+  const recenti = forzati.filter((b) => quandoMs(b) >= limite).sort((x, y) => quandoMs(x) - quandoMs(y));
+  const ultimo = recenti[recenti.length - 1] || null;
+  const fonte = vistiLocale > 0 && macchine.length ? "questa copia e lo specchio in memoria" : vistiLocale > 0 ? "questa copia" : "lo specchio in memoria";
+  const dati = { letto: true, visti: Math.max(vistiLocale, vistiSpecchio), forzati: forzati.length, recenti: recenti.length, fonte };
+  if (recenti.length) {
+    return rotto(
+      `${recenti.length} commit degli ultimi ${finestraGiorni} giorni hanno saltato i controlli prima di entrare. L'ultimo è ${ultimo.sha} del ${ultimo.quando}. In tutto i forzati sono ${dati.forzati}, contati da ${fonte}.`,
+      dati,
+    );
+  }
+  return ok(`nessun commit degli ultimi ${finestraGiorni} giorni ha saltato i controlli. In tutto i forzati sono ${dati.forzati}, contati da ${fonte}.`, dati);
+}
+
+/**
+ * AR-128 — LE CONTESTAZIONI CARTA HANNO CHI LE GUARDA. PURA.
+ *
+ * Il sensore delle contestazioni (cervello/dispute-stripe.mjs) la sentinella dei dati lo chiamava
+ * solo dal timer del server, spento per sempre: come codice esisteva, come occhio no. La visita
+ * della salute gira nelle sessioni, quindi è lei il punto vivo che lo esegue. Entra l'uscita del
+ * comando, esce l'esito: senza chiave è ⚪ (nessuno ha guardato), mai verde.
+ */
+export function giudicaContestazioni(r) {
+  if (!r?.partito) return guasto(r?.motivo || "il sensore delle contestazioni non è partito");
+  const j = jsonDentro(r.out);
+  if (!j || typeof j.stato !== "string") return nonVisto(`il sensore delle contestazioni non ha detto cosa ha visto: ${motivoDelGuasto(r.out) || "uscita vuota"}`);
+  if (j.stato === "non_configurato") return nonVisto("manca la chiave di Stripe in questo ambiente: le contestazioni carta da qui non le guarda nessuno", { stato: j.stato });
+  if (j.stato === "cieco") return rotto(`la chiave di Stripe c'è ma le contestazioni non si leggono (${j.perche}): una può scadere senza che nessuno la veda`, { stato: j.stato });
+  if (j.stato === "sano") return ok(j.perche, { stato: j.stato });
+  const aperte = Array.isArray(j.aperte) ? j.aperte : [];
+  const prima = aperte[0] || {};
+  const coda = j.coda === "nuova" || j.coda === "invariata" ? "La card per il senior dispute è in coda." : `La card in coda non c'è: ${j.coda || "non scritta"}.`;
+  return rotto(`${aperte.length} contestazioni carta aspettano una risposta. La prima scade il ${prima.scade || "?"}. ${coda}`, { stato: j.stato, aperte: aperte.length });
+}
+
+/** Lo specchio letto dal disco: null se non c'è o non si legge (null non è uno specchio vuoto). */
+function leggiSpecchio(percorso) {
+  if (!existsSync(percorso)) return null;
+  try {
+    return JSON.parse(readFileSync(percorso, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * AR-728 — LE FRASI DEI CONTROLLI PASSANO DAL MISURATORE.
+ *
+ * Il referto è fatto per metà del testo del generatore (misurato da AR-504) e per metà del campo
+ * `detto` che ogni controllo scrive per conto suo. Quelle frasi non le misurava nessuno: ogni
+ * controllo nuovo poteva rimettere debito nel file che legge Nicola. PURA: il misuratore si passa
+ * da fuori (`misura` di si-capisce.mjs), così la prova lo esegue sui detti veri del referto.
+ *
+ * @param {Array<{id?: string, detto?: string}>} controlli
+ * @returns {{ misurati: number, problemi: Array<{id: string, tipo: string, trovato: string}> }}
+ */
+export function misuraDetti(controlli, { misura, opzioni = {} } = {}) {
+  if (typeof misura !== "function") throw new Error("misuraDetti: serve il misuratore (misura di si-capisce.mjs)");
+  const problemi = [];
+  let misurati = 0;
+  for (const c of Array.isArray(controlli) ? controlli : []) {
+    const detto = String(c?.detto ?? "").trim();
+    if (!detto) continue;
+    misurati++;
+    for (const p of misura(detto, opzioni).problemi || []) problemi.push({ id: String(c?.id || "?"), tipo: p.tipo, trovato: String(p.trovato ?? "") });
+  }
+  return { misurati, problemi };
+}
+
+/** Tutti i detti di un documento della salute, da ogni casa che l'ha scritto. */
+export function dettiDelReferto(doc) {
+  const voci = [];
+  for (const [casa, v] of Object.entries(doc?.ultime || {})) {
+    for (const c of Array.isArray(v?.controlli) ? v.controlli : []) voci.push({ id: `${casa}:${c.id}`, detto: c.detto });
+  }
+  return voci;
+}
+
 /** Il referto del VPS letto da Claude: fresco, scaduto, o mai arrivato. */
 export function giudicaPonte(precedenteVps, adesso = Date.now(), soglie = SOGLIE) {
   if (!precedenteVps) return nonVisto("il VPS non ha mai pubblicato un referto: il ponte non è ancora attivo");
@@ -1327,7 +1465,37 @@ export const CONTROLLI = [
     },
   },
 
+  {
+    // AR-742 — il conto dei commit forzati esce da .git e arriva nel referto. `esegui` si inietta:
+    // senza, la prova dovrebbe forzare un commit vero per vedere il rosso.
+    id: "cervello.forzature",
+    organo: "cervello",
+    titolo: "Nessun commit salta i controlli prima di entrare",
+    impatto: 4,
+    // Il rapporto copia il conto di questa copia nello specchio in memoria (--specchio), poi la visita
+    // legge lo specchio: così una copia nuova vede anche le forzature viste dalle altre.
+    async prova({ esegui = eseguiNode, adessoMs = Date.now(), specchio = join(AD_ROOT, SPECCHIO_CANCELLI), leggi = leggiSpecchio } = {}) {
+      const r = esegui("cancelli-commit.mjs", ["rapporto", "--json", "--specchio", specchio, "--macchina", CASA], 30_000);
+      return {
+        ...giudicaForzature(r, { specchio: leggi(specchio), adessoMs }),
+        prova: `node cervello/cancelli-commit.mjs rapporto --json --specchio ${SPECCHIO_CANCELLI}`,
+      };
+    },
+  },
+
   // ══ SENSORI — gli occhi. Ciechi senza saperlo è la condizione peggiore di tutte.
+  {
+    // AR-128 — il punto vivo del sensore delle contestazioni carta: la visita lo esegue, e con
+    // --accoda le contestazioni aperte diventano una card per il senior dispute. `esegui` si inietta:
+    // senza, la prova dovrebbe aspettare una contestazione vera.
+    id: "sensori.contestazioni",
+    organo: "sensori",
+    titolo: "Le contestazioni carta hanno chi le guarda",
+    impatto: 2,
+    async prova({ esegui = eseguiNode } = {}) {
+      return { ...giudicaContestazioni(esegui("dispute-stripe.mjs", ["--json", "--accoda"], 60_000)), prova: "node cervello/dispute-stripe.mjs --json" };
+    },
+  },
   {
     id: "sensori.vista",
     organo: "sensori",
@@ -1358,8 +1526,10 @@ export const CONTROLLI = [
       const r = eseguiNode("sensori-spenti-check.mjs", [], 60_000);
       return daGuardiano(r, {
         comando: "node cervello/sensori-spenti-check.mjs",
-        dettoOk: "ogni sensore spento dice perché è spento",
-        dettoRotto: "un sensore è spento e nessuno sa perché (buco, non decisione)",
+        dettoOk: "ogni sensore spento dice perché è spento, e nessun guasto vecchio è senza card",
+        // AR-588: lo stesso guardiano adesso è rosso anche per un occhio GUASTO da troppi giri senza
+        // una card in coda (il sito in 503 da 103 giri, che prima qui risultava verde).
+        dettoRotto: "un sensore è spento senza un perché, o è guasto da troppi giri e nessuna card lo dice",
       });
     },
   },
@@ -1746,6 +1916,13 @@ export function documentoSalute(v, { casa = CASA, modo = MODO, quando = ts(), is
     nonvisti: v.nonVisti.length,
     copertura: Number(v.copertura.toFixed(2)),
   };
+  // AR-742 — il numero dei commit forzati entra nel riassunto (e quindi nello storico): non resta
+  // una frase dentro un controllo, è un numero che si confronta da una visita all'altra.
+  const forzature = v.risultati.find((r) => r.id === "cervello.forzature");
+  // Solo un conto MISURATO entra nel numero: un ⚪ scriverebbe «0 forzati», la bugia di prima.
+  if (forzature?.esito === "ok" || forzature?.esito === "rotto") {
+    riassunto.commit_forzati = { recenti: forzature.dati.recenti, totale: forzature.dati.forzati, visti: forzature.dati.visti };
+  }
   const doc = {
     aggiornato: quando,
     timbro: timbraReferto({

@@ -122,6 +122,11 @@ function fileVivi(leggiDir = readdirSync, statta = statSync) {
     }
     for (const v of voci) {
       if (v === "node_modules" || v === ".git") continue;
+      // Le copie isolate degli aiutanti (Agent isolation: worktree) vivono in .claude/worktrees/: sono
+      // doppioni del repo, non file suoi. Contarle moltiplica le righe per ogni copia aperta (11/12/2026:
+      // 311 righe «chiuso» trovate, quasi tutte dentro le copie dei collaudatori). Stessa lezione di
+      // L-2026-0815-002 su guardia-viva-check.
+      if (v === "worktrees" && abs.endsWith(".claude")) continue;
       const p = join(abs, v);
       let st;
       try {

@@ -1,0 +1,304 @@
+{
+  "lente": "A",
+  "collaudatore": "sdet (lente A: sa diventare rosso davvero?)",
+  "quando": "2026-12-11 11:20",
+  "commit_collaudato": "8bb464b13 (diff 0f56c8d09..8bb464b13, 79 file)",
+  "nota_banco": "Il worktree era su main (2740d4679), non sul ramo del cantiere: l'ho staccato su 8bb464b13 per collaudare il lavoro vero. Le 65 mutazioni del lotto con node cervello/non-vacuita.mjs --lotto \"2026-12-11 cantiere macchina\": 65 su 65 rosse, uscita 0. Le 27 prove nuove o toccate: tutte verdi su HEAD. In piu' 17 mutazioni mie, diverse da quelle registrate: 14 rosse, 3 verdi (elenco in mutazioni_mie). File rimessi com'erano dopo ogni mutazione, albero pulito, nessun commit.",
+  "verdetti": [
+    {
+      "id": "AR-737",
+      "verdetto": "regge",
+      "perche": "Un abort che fallisce non pubblica: ne' nel ciclo finale (pubblica_memoria) ne' in quello dei commit pendenti (pronto_per_il_push). Rifatto il conto di tutte le chiamate a git push in cervello/*.sh e cervello/vps: quella di pubblica_memoria; quella dei pendenti, ora frenata; quella del ramo di salvataggio (non va su main); monitora.sh:62, che non fa rebase ed e' gia' dietro la guardia del ramo; worker.sh:382, che su un rebase fallito esce con return 1 senza spingere. Nessuna strada verso main con la catena rebase || abort || true. Il sourcing di gate-pubblicazione.sh non collide: nessun nome di funzione doppio, nessuna assegnazione al livello piu' alto del file. Se il file manca, le funzioni mancano e ogni push resta fermo. MINORE (prova migliorabile, il codice e' giusto): nel freno dei pendenti ci sono due barriere, e la prova non distingue quale lavora. Tolta da sola la verifica del ramo: 3 prove su 3 verdi. Tolto da solo _rb_rc=1: verde, perche' un rebase a meta' stacca sempre HEAD e la verifica del ramo lo prende (scorciatoia 39). Il caso «rebase riuscito, poi HEAD staccato», gia' provato per pubblica_memoria, non e' provato per il ciclo dei pendenti.",
+      "comando": "Togli la verifica del ramo da pronto_per_il_push in cervello/vps/aggiorna-cervello.sh, cioe' metti `if false; then` al posto di `if ! ramo_ammesso \"$ramo_ora\" \"$branch\"; then`, poi lancia node cervello/test/allineamento-push-a-meta-rebase.test.mjs, ...-push-finale-che-fallisce e ramo-staccato-prima-del-push: escono tutte e tre 0.",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-738",
+      "verdetto": "regge",
+      "perche": "Se il push finale fallisce, il copione esce 5 e non scrive «completato»: provato con un remoto vero che rifiuta (gancio pre-receive). Se manca pubblica_memoria, il comando non c'e' (codice 127), si entra nel ramo dell'errore ed esce 5 lo stesso. La mutazione registrata e' rossa.",
+      "comando": "node cervello/test/allineamento-push-finale-che-fallisce.test.mjs (verde); rimettendo `: \"$_rc_finale\"` al posto di `exit \"$_rc_finale\"` diventa rosso.",
+      "gravita_se_boccia": "grave"
+    },
+    {
+      "id": "AR-396",
+      "verdetto": "regge",
+      "perche": "La prova e' rifatta su git vero e remoto vero. Spostando il ricontrollo del ramo in testa al ciclo diventa rossa (mutazione registrata, confermata da non-vacuita).",
+      "comando": "node cervello/non-vacuita.mjs --difetti AR-396",
+      "gravita_se_boccia": "grave"
+    },
+    {
+      "id": "AR-518",
+      "verdetto": "regge",
+      "perche": "Dichiarato non-codice. Le tre parti reggono: (a) e' una decisione sul disco del server; (b) il battito oggi chiede di riavviare un server spento per decisione di Nicola, e portarlo in coda creerebbe un falso allarme; (c) i committenti non girano piu'. Ricontrollato: su GitHub c'e' un solo ramo vps/salvataggio, origin/vps/salvataggio-16-8.",
+      "comando": "git branch -r | grep salvatagg",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-210",
+      "verdetto": "regge",
+      "perche": "Il freno d'onesta' viene prima del colore: invertendo l'ordine in decidiVoce, la prova diventa rossa con 2 casi. Tutte le porte sono avvolte: autopilot.mjs e' l'unico file che importa publishers/, e le mani non si esportano piu'. Chiamarlo parziale e' onesto: esegui-azione.mjs resta fuori ed e' dichiarato. BUCO VERO, aperto come nato: esaminaTestoPubblico guarda subject e testo, ma l'email usa come oggetto `voce.subject || voce.titolo`. Una voce email senza subject, con il titolo «Già 500 famiglie ordinano ogni settimana. [NOME]», passa (ok:true) e arriva alla mano con quell'oggetto. Nel calendario vero tutte e 6 le voci hanno il titolo, e 5 su 6 hanno subject null. Non boccio perche' oggi non succede da solo: una email verso un destinatario vero e' rossa, e la strada della firma per le voci non verdi non c'e'. L'unica email verde va al solo TEST_TO, cioe' a noi stessi.",
+      "comando": "node -e 'import(\"./cervello/publishers/index.mjs\").then(async m=>{const v={id:\"x\",canale:\"email\",titolo:\"Già 500 famiglie ordinano ogni settimana. [NOME]\",subject:null,testo:\"Ciao, ecco le novità.\",utm:{}};console.log(m.esaminaTestoPubblico(v));console.log(await m.PUBLISHERS.email(v,{live:false,log:()=>{}}))})' → ok:true, la porta passa alla mano e il log stampa l'oggetto con [NOME]",
+      "gravita_se_boccia": "grave"
+    },
+    {
+      "id": "AR-386",
+      "verdetto": "regge",
+      "perche": "L'accodamento non dipende piu' da LIVE, e il segno «accodata» con l'impronta evita le card doppie: mutazioni registrate rosse. MINORE, aperto come nato: «già in coda» si legge solo dal segno sulla voce, non dalla coda. Se Nicola archivia la card, la voce resta «già in coda» per sempre e non viene piu' riproposta.",
+      "comando": "node cervello/non-vacuita.mjs --difetti AR-386",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-398",
+      "verdetto": "regge",
+      "perche": "Fatto clausola per clausola: il salvataggio subito dopo ogni invio, l'errore che non uccide il giro, il lock e il tempo massimo. Mie mutazioni rosse: senza il ramo incerto, e con incerto:false nel fetch. RESTA FUORI, aperto come nato: una risposta 5xx (502/504 del gateway) vale come rifiuto netto. La voce resta «programmato» e si rimanda al giro dopo, anche se il canale potrebbe averla pubblicata. Oggi non agisce: niente LIVE, niente chiavi.",
+      "comando": "Mutazione mia in cervello/autopilot.mjs: `if (r.incerto) {` diventa `if (false) {`, poi node --test cervello/test/autopilota-interruzione.test.mjs → rosso (1 caso).",
+      "gravita_se_boccia": "grave"
+    },
+    {
+      "id": "AR-193",
+      "verdetto": "regge",
+      "perche": "Il tetto 42 e' giusto: 43 KPI, 42 senza fonte, e l'elenco puo' solo scendere. Un KPI nuovo senza fonte e' rosso. Mutazioni registrate rosse. Chiamarlo parziale e' onesto: mancano dati (le fonti dei 42) e chiavi (i lettori per canale), non codice. DEBOLEZZA, aperta come nato: solo 3 tipi di fonte su 8 vengono confrontati con una misura (supabase x2, posthog, e solo per la vetrina cruscotto). «dichiarazione», «stripe» e «metriche-canale» passano con un tipo valido e un `dove` qualsiasi. Il primo KPI nato con la regola nuova lo dimostra: burn-stimato-sensore e' calcolato da abbonamenti.json, ma si dichiara «dichiarazione», che vuol dire valore scritto a mano da Nicola. Il guardiano e' verde.",
+      "comando": "node cervello/glossario-kpi-check.mjs → «42 KPI su 43 senza fonte, tetto 42», uscita 0; jq '.kpi[]|select(.fonte!=null)' cervello/kpi-registro.json → tipo dichiarazione su un valore calcolato",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-158",
+      "verdetto": "regge",
+      "perche": "Il vincolo cambia con la fase letta dal fatto, e nel giro l'unico punto che lo scrive e' giro.sh:926. Le mutazioni registrate sono rosse, e anche la mia: prendere la prima data invece dell'ultima fa rosso. Chiamarlo parziale e' onesto: la clausola (b) e' codice non fatto, ma il giro non gira. TROVATO, aperto come nato: dateNelTesto da' a una data senza anno l'anno della prima data CON anno che la segue. Un intervallo a cavallo d'anno si legge quindi male: «dal 11 dicembre al 10 gennaio 2027» diventa fase tecnica fino al 2027-12-11, cioe' 11 mesi in piu'. Ed e' la frase naturale per dichiarare oggi una fase tecnica. Non boccio: il vincolo nasce solo quando parte un giro. MINORE: giro-operativo.js:91 da' al motore una preferenza fissa sulla north star, che non segue la fase. E' una preferenza, non un SOLO.",
+      "comando": "node -e 'import(\"./cervello/fase-dichiarata.mjs\").then(m=>console.log(m.faseDaFatto({valore:\"dal 11 dicembre al 10 gennaio 2027\"},Date.parse(\"2026-12-11T10:00:00Z\"))))' → fase tecnica, fino_al 2027-12-11",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-184",
+      "verdetto": "regge",
+      "perche": "Il vincolo nasce dai problemi misurati adesso, ognuno con il suo comando. Ricalcolato: 3 problemi, tasso 11% su soglia 30%, 509 lezioni vive, 0 decadute in 14 giorni. rc=1 col guardiano rosso; giro.sh tiene fuori stderr. Chiamarlo parziale e' onesto: la clausola (b) e' dichiarata e coperta in parte da AR-687.",
+      "comando": "node cervello/apprendimento-guardiano.mjs --vincolo",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-133",
+      "verdetto": "regge",
+      "perche": "Confermato che auto-radiografia.js alla base NON compilava («missing ) after argument list») e su HEAD compila. Ho compilato in un corpo async tutti e 9 i workflow: tutti a posto. La lente 13 c'e', e la riga nel registro delle dimensioni l'ha aggiunta la regista. Chiamarlo parziale e' onesto: archiviare verify-marge.sh e decidere la cadenza non sono codice di questa corsia.",
+      "comando": "git show 0f56c8d09:.claude/workflows/auto-radiografia.js, poi compilarlo con new AsyncFunction(...) → errore di sintassi; su HEAD compila",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-598",
+      "verdetto": "regge",
+      "perche": "I cinque workflow di ricerca chiedono il freno come primo passo. Se il passo non risponde, o se fermo non e' false, si fermano. Una porta non censita da' «cieco» e fermo:true. Ricalcolo indipendente sul cantiere: dicembre ha 251 nati e 29 chiusi, cioe' 0,12. Limite di progetto, dichiarato: il verdetto passa per un agente che riporta il JSON, perche' il workflow non legge il disco. Chiamarlo parziale e' onesto: radiografia-sessioni.mjs non passa dal freno, ed e' dichiarato.",
+      "comando": "for p in radiografia auto-radiografia radiografia-totale audit-design audit-pannello sconosciuta; do node cervello/freno-ricerca.mjs --porta $p --json; done",
+      "gravita_se_boccia": "grave"
+    },
+    {
+      "id": "AR-745",
+      "verdetto": "regge",
+      "perche": "Sopra la soglia nasce un vincolo, e la Sala illeggibile vale cieco. Oggi esce ⚪ «0 righe» con uscita 0: e' vero, l'ultima riga della Sala e' del 2026-11-16 01:41. Mutazioni registrate rosse.",
+      "comando": "node cervello/sala-voce-check.mjs",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-726",
+      "verdetto": "regge",
+      "perche": "I conti vengono dalla lista, via contaDifetti, non piu' dal meta. Una lista illeggibile da' null. Mutazioni registrate rosse.",
+      "comando": "node cervello/non-vacuita.mjs --difetti AR-726",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-128",
+      "verdetto": "regge",
+      "perche": "Le contestazioni da rispondere svegliano l'agente dispute (esiste in .claude/agents) con una card. Senza chiave dice non_configurato, mai sano. Una lettura incompleta da' cieco. Mie mutazioni rosse: HTTP non-ok trattato come «nessuna», lettura incompleta ignorata. DUE COSE: (1) aperta come nato: l'evento CIECO ha firma fissa «cieco» e dedupPersistente (dispute-stripe.mjs:151-153), quindi suona una volta e poi tace per sempre. E' la malattia che AR-748 cura nello stesso lotto. Una chiave limitata senza permesso sulle dispute avvisa una volta sola, mentre una contestazione puo' scadere. (2) minore: togliendo warning_needs_response dagli stati da rispondere la prova resta verde.",
+      "comando": "In cervello/dispute-stripe.mjs sostituisci [\"needs_response\", \"warning_needs_response\"] con [\"needs_response\"], poi node --test cervello/test/contestazioni-carta-sentinella.test.mjs → verde (0 fail)",
+      "gravita_se_boccia": "grave"
+    },
+    {
+      "id": "AR-192",
+      "verdetto": "regge",
+      "perche": "L'eta' si legge dal campo top-level `data` (2026-12-04). chiudi-sito.mjs scrive solo meta.aggiornato, quindi una chiusura riga per riga non ringiovanisce il referto. Mutazioni registrate rosse.",
+      "comando": "node cervello/test/referto-sito-scade.test.mjs",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-283",
+      "verdetto": "regge",
+      "perche": "Ricontato sul file: 18 fonti, viva:true 14, viva:null 4 (le 4 con skip_check), viva:false 0. Riassunto giusto. www e barra finale non contano come spostamento; il salto altrove si'. Mia mutazione (stessaPagina sempre vera): rossa. Il solo consumatore che legge viva (intelligence-agenda, viva !== false) continua a mandare a guardare le non verificate, ed e' giusto. MINORE: fonti-salute.json porta ancora copertura: 18, mentre col codice nuovo sarebbe 14 (status>0). E' un numero vecchio rimasto nel ricalcolo fatto a mano, e il primo giro della sentinella lo corregge.",
+      "comando": "jq '.fonti|{t:length,vive:map(select(.viva==true))|length,nv:map(select(.viva==null))|length}, .copertura' cervello/fonti-salute.json",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-588",
+      "verdetto": "regge",
+      "perche": "Un sensore cieco da almeno 10 giri, senza la marca in coda, fa rosso il guardiano. Sul mondo vero: sito_uptime, 219 giri (ricontato in sensori-cecita.json), uscita 1. Le card archiviate escono dal file, quindi la marca non resta appesa. Mia mutazione (solo la classe dati): rossa con 4 casi. Dichiarato e confermato: una-card-una-volta-sola.test.mjs resta rosso finche' qualcuno non lancia --accoda sulla coda vera; la lente B dica se questo blocca il cancello. TROVATO, aperto come nato: il conteggio e' fermo dal 16/11 (non_misurato_qui: «MARKETPLACE_SITE_URL assente»). Il 16/11 la Sala diceva che /api/health/ready rispondeva 200. Eppure la card nasce col titolo 🔴 «Il sito dei negozi non risponde da 219 giri»: la misura vecchia sta solo nel corpo.",
+      "comando": "node cervello/sensori-spenti-check.mjs (rc=1, «sito_uptime — cieco da 219 giri»), poi jq '.sensori.sito_uptime' MyCity-Vault/90-Memoria-AI/auto-coscienza/sensori-cecita.json",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-190",
+      "verdetto": "regge",
+      "perche": "302 = 200+30+50+20+2, cinque voci, ognuna legata al fatto finanza.costi_infrastruttura. La stima non entra nel runway (mutazione registrata). Mia mutazione (togliere il controllo che la frase contenga l'importo): rossa. La riga che mancava al registro KPI e al glossario l'ha messa la regista, e glossario-kpi-check esce 0. MINORE: il legame voce-fatto e' una ricerca di sottostringa (scorciatoia 22). «VPS 20 spento dal 24/11» oppure «Vercel 300» tengono la voce dentro col valore vecchio. La frase «Render DISMESSO» dentro lo stesso fatto mostra che e' cosi' che si scrive una dismissione.",
+      "comando": "jq '.voci|map(.eur_mese)|add' cervello/abbonamenti.json → 302",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-748",
+      "verdetto": "regge",
+      "perche": "Soglie a 5, 10, 25, 50, 100 e poi ogni 100. Il dedup confronta solo l'ultima firma per chiave, quindi un episodio nuovo dopo un ritorno a posto risuona. Mia mutazione (niente soglie oltre 100): rossa con 2 casi. Il contatore 436 corrisponde a cassa-runway.json.",
+      "comando": "Nel file cervello/regole-sensori.mjs sostituisci `if (n >= 2 * PASSO_DOPO_CENTO) {` con `if (false) {`, poi node --test cervello/test/domanda-che-cambia-parole.test.mjs → rosso",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-576",
+      "verdetto": "regge",
+      "perche": "Il trend si calcola sulla serie col punto di oggi, e due scale diverse non si confrontano: 4 mutazioni registrate rosse. Il file del Pannello resta «=» finche' la sonda non gira: dichiarato.",
+      "comando": "node cervello/non-vacuita.mjs --difetti AR-576",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-728",
+      "verdetto": "regge",
+      "perche": "Ricontati 51 detti nel salute.json vero (case claude del 27/11 e vps dell'1/9) e 7 punti difficili: la prova non stampa «sotto il tetto». MINORE: misuraDetti la chiama solo la prova, sul referto gia' scritto. Un detto difficile nuovo nel codice resta invisibile finche' non riparte una visita e il referto viene committato: i dettoOk/dettoRotto nuovi di sensori.spenti, aggiunti in questo lotto, oggi non li misura nessuno.",
+      "comando": "jq '[.ultime|to_entries[]|.value.controlli[]?|select((.detto//\"\")|length>0)]|length' MyCity-Vault/90-Memoria-AI/auto-coscienza/salute.json → 51",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-742",
+      "verdetto": "boccia",
+      "perche": "Il difetto nella scheda e' che il conto «ripartiva da zero a ogni clone». Questa cura lo lascia identico e ci mette sopra un verde. Il controllo cervello.forzature legge .git/registro-cancelli.log della copia dove gira. In una copia nuova il file non c'e': leggiRegistro da' \"\" e il rapporto dice letto:true, totale 0. giudicaForzature risponde allora esito «ok»: «nessun commit degli ultimi 7 giorni ha saltato i controlli. In tutto i forzati sono 0 su 0 commit visti». E' un verde muto, zero cose esaminate (scorciatoia 10). Misurato qui: il mio worktree e' sullo stesso commit 8bb464b13, che ha nella storia 57a2855fc, forzato oggi alle 09:15. Il registro della copia principale lo segna «bypass». Il controllo nel mio worktree dice «ok». Succede da solo nel lavoro normale: col server spento, la visita la fanno le sessioni cloud, cioe' copie nuove. In piu' riassunto.commit_forzati={recenti:0,totale:0,visti:0} entra in salute.json e nel suo storico, e copre il numero vero scritto dalla copia che lo aveva. La prova forzature-nel-referto mette in scena sempre totale 41, mai la copia nuova (variante comoda, scorciatoia 6).",
+      "comando": "Da una copia nuova del commit (es. git worktree add /tmp/w 8bb464b13 && cd /tmp/w): node -e 'import(\"./cervello/salute.mjs\").then(async m=>console.log(JSON.stringify(await m.CONTROLLI.find(c=>c.id===\"cervello.forzature\").prova())))' → {\"esito\":\"ok\",...\"0 su 0 commit visti\"...}, mentre tail /home/user/ad-mycity/.git/registro-cancelli.log mostra «2026-12-11 09:15 57a2855fc bypass» e git log lo mostra nella storia di HEAD",
+      "gravita_se_boccia": "grave"
+    },
+    {
+      "id": "AR-560",
+      "verdetto": "regge",
+      "perche": "La base sale all'antenato comune solo se sta piu' indietro. Mia mutazione (antenato comune sempre, anche quando l'ancora del turno sta piu' avanti, cioe' la malattia di AR-507): rossa. Il caso del rebase su un main piu' nuovo l'ho ragionato: il punto memorizzato resta antenato del main nuovo, quindi sale bene.",
+      "comando": "Nel file cervello/collaudo.mjs sostituisci `if (scelta === comune || !sceltaPrimaDelComune)` con `if (scelta === comune)`, poi node --test cervello/test/collaudo-base-che-si-sposta.test.mjs → rosso",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-1018",
+      "verdetto": "regge",
+      "perche": "Al terzo rosso il collaudo si ferma, e lo stesso pezzo non riparte dal giro 1 (mutazioni registrate rosse). Chiamarlo parziale e' onesto: quello che manca e' codice da progettare, dichiarato. MINORE, nella direzione prudente: dopo il tetto un merge di main sposta la base (AR-560). Il registro «tetto» confronta registro.da con la base nuova, non e' piu' fermo, e il pezzo riparte dal giro 1. Un quarto giro in piu', non un controllo in meno.",
+      "comando": "Ragionato su verdettoCollaudo (fermo vuole stessa impronta oppure registro.da === base) e baseDelCollaudo (dopo il merge la base = merge-base con origin/main); non montato su git vero",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-561",
+      "verdetto": "regge",
+      "perche": "Si contano solo i punti nati: una riga difficile non si compensa piu' con un punto vecchio che sparisce. Mie mutazioni rosse: il numero di riga dentro la firma, e le cifre non tolte da `trovato`. Chiamarlo parziale e' onesto: potare i file e' un'altra corsia.",
+      "comando": "Nel file cervello/cancello-stop.mjs metti `return `${p.tipo}|${dove}|${p.riga ?? \"\"}`;` dentro firmaDelPunto, poi node --test cervello/test/cancello-stop-solo-il-testo-aggiunto.test.mjs → rosso",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-797",
+      "verdetto": "regge",
+      "perche": "La prova fa girare il cancello vero, e togliendo l'aggancio a due-case diventa rossa (non-vacuita). Il commento che citava un file inesistente ora dice il vero.",
+      "comando": "node cervello/non-vacuita.mjs --difetti AR-797",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-798",
+      "verdetto": "regge",
+      "perche": "Il guardiano e' agganciato e la mutazione dello sgancio e' rossa. Rimisurato oggi: 46 scollegati su 755 controllati, tetto 46, uscita 0. La consegna diceva 733: la popolazione e' cresciuta con le schede del lotto, e il 46 tiene. Chiamarlo parziale e' onesto: i 46 si riparano sul registro, scheda per scheda.",
+      "comando": "node cervello/puntatori-scollegati.mjs --json",
+      "gravita_se_boccia": "minore"
+    },
+    {
+      "id": "AR-832",
+      "verdetto": "regge",
+      "perche": "La casa spoglia ha la storia vera, e il tampone vale solo con una storia ricopiata a meta' o sconosciuta. Le due mutazioni registrate sono rosse.",
+      "comando": "node cervello/non-vacuita.mjs --difetti AR-832",
+      "gravita_se_boccia": "minore"
+    }
+  ],
+  "nati": [
+    {
+      "titolo": "In una copia nuova, il controllo dei commit forzati dice «nessuno» avendo guardato zero commit",
+      "gravita": "grave",
+      "dove": "cervello/salute.mjs (giudicaForzature) · cervello/cancelli-commit.mjs:259 (leggiRegistro: file assente = \"\")",
+      "causa_radice": "Il registro dei bypass sta nella cartella .git di ogni copia, e il controllo prende «file assente» per «zero forzature». Visti 0 da' esito ok invece di ⚪. La prova non mette mai in scena la copia nuova, che col server spento e' il caso di tutti i giorni.",
+      "fix_proposto": "In giudicaForzature: visti === 0 da' nonVisto («questa copia non ha ancora un registro: il conto non c'e'»), mai ok; e commit_forzati non entra nel riassunto quando visti e' 0. Per la cura vera, far viaggiare il conto con la memoria, per esempio con lo specchio gia' esistente (rapporto --specchio) in un file versionato, unito e non sovrascritto. Prova: un worktree nuovo dello stesso commit deve dare ⚪, non ✅."
+    },
+    {
+      "titolo": "L'oggetto di una email presa dal titolo della voce esce senza il controllo d'onesta'",
+      "gravita": "medio",
+      "dove": "cervello/publishers/index.mjs (esaminaTestoPubblico guarda subject e testo) · cervello/publishers/email.mjs:39 (subject = voce.subject || voce.titolo || ...)",
+      "causa_radice": "Il controllo guarda i campi che si aspetta, non quello che la mano manda davvero. L'email ripiega su titolo, che nel calendario c'e' sempre (6 voci su 6), mentre subject e' null in 5 su 6.",
+      "fix_proposto": "Giudicare l'oggetto effettivo: la stessa regola di email.mjs, in una funzione esportata e usata da tutti e due. Prova: una voce email senza subject, con [NOME] nel titolo, deve uscire bloccato-onesta."
+    },
+    {
+      "titolo": "Un intervallo a cavallo d'anno allunga la fase tecnica di quasi un anno",
+      "gravita": "medio",
+      "dove": "cervello/fase-dichiarata.mjs (dateNelTesto: anno della prima data con anno che segue)",
+      "causa_radice": "La data senza anno prende l'anno della data che la segue. In «dal 11 dicembre al 10 gennaio 2027» l'11 dicembre diventa 2027-12-11, e si prende la data piu' alta.",
+      "fix_proposto": "In un intervallo, se la data senza anno cade dopo quella con anno nello stesso anno, darle l'anno prima; oppure pretendere scade_il nel fatto quando ci sono date senza anno. Prova col caso a cavallo d'anno, letto il 2026-12-11."
+    },
+    {
+      "titolo": "Se le contestazioni carta diventano illeggibili, l'avviso suona una volta sola e poi tace per sempre",
+      "gravita": "medio",
+      "dove": "cervello/dispute-stripe.mjs:147-155 (evento dispute_cieco: firma \"cieco\", dedupPersistente)",
+      "causa_radice": "E' lo schema che AR-748 cura nello stesso lotto per la cassa: firma fissa piu' dedup persistente vuol dire che il silenzio dopo il primo avviso e' scritto nel codice.",
+      "fix_proposto": "Firma a soglie, con ripetizioni() di regole-sensori.mjs sui giri ciechi delle dispute, oppure firma col giorno: una contestazione ha una scadenza di giorni. Prova: tre giri ciechi di fila devono produrre di nuovo l'evento passata la soglia."
+    },
+    {
+      "titolo": "La card del sito «non risponde da 219 giri» mostra come stato di oggi una misura ferma dal 16/11",
+      "gravita": "medio",
+      "dove": "cervello/sensori-spenti-check.mjs (titolo della card 🔴 = guastoAVoce + giri) · cervello/regole-sensori.mjs (eventoCecitaOrfana)",
+      "causa_radice": "Quando c'e' misura_vecchia (non_misurato_qui), il contatore e' congelato perche' manca MARKETPLACE_SITE_URL: il sensore non misura, non e' guasto. La card la dice vecchia solo nel corpo. Il titolo e il colore, cioe' quello che Nicola legge, la danno per attuale.",
+      "fix_proposto": "Con misura_vecchia il titolo diventa «Non so se il sito risponde: l'ultima misura e' del 16/11» e il colore 🟡, oppure la cecita' non misurata si separa dal guasto. Prova sul dato vero di sensori-cecita.json."
+    },
+    {
+      "titolo": "Un errore 5xx del canale vale come rifiuto netto, e un post forse pubblicato si rimanda al giro dopo",
+      "gravita": "medio",
+      "dove": "cervello/publishers/_comune.mjs (postJSON: incerto solo su timeout o errore di rete) · cervello/autopilot.mjs (ramo errore)",
+      "causa_radice": "Un 502 o 504 di un gateway e un 500 di Meta possono arrivare dopo che il post e' stato pubblicato. La classe «puo' essere arrivato» copre solo le eccezioni di fetch.",
+      "fix_proposto": "Marcare incerto anche status >= 500 (e 408/429 dove serve), cosi' la voce va in da-verificare. Prova: un fetch finto che risponde 504 deve lasciare la voce da-verificare, non programmato."
+    },
+    {
+      "titolo": "Il tipo di fonte «dichiarazione» fa passare un KPI senza misurare niente",
+      "gravita": "minore",
+      "dove": "cervello/glossario-kpi-check.mjs (fontiDeiKpi: si misurano solo supabase e posthog) · cervello/kpi-registro.json (burn-stimato-sensore)",
+      "causa_radice": "Per 5 tipi su 8 basta un tipo valido e un `dove` qualsiasi (scorciatoia A1). Il primo KPI nato con la regola nuova ha scelto proprio il tipo che non si controlla, e per un valore calcolato.",
+      "fix_proposto": "Per «dichiarazione», pretendere che il file del KPI legga davvero `dove` (process.env[dove] o una chiave di impostazioni); per un valore calcolato, introdurre un tipo «file» che il guardiano apre. Correggere burn-stimato-sensore."
+    },
+    {
+      "titolo": "«Già in coda» si legge dal segno sulla voce, non dalla coda",
+      "gravita": "minore",
+      "dove": "cervello/autopilot.mjs (giaAccodata)",
+      "causa_radice": "Il segno «accodata» sulla voce resta anche quando la card e' stata archiviata. La voce non si ripropone piu', e il riepilogo dice «già in coda».",
+      "fix_proposto": "Verificare anche che in AZIONI-IN-ATTESA.md ci sia la card con la marca della voce; se manca, dirlo (archiviata o rifiutata) invece di «già in coda»."
+    }
+  ],
+  "numeri_ricalcolati": [
+    { "cosa": "AR-283 fonti vive / non verificate", "dichiarato": "18 fonti: 14 vive, 4 non verificate", "misurato": "18 fonti: viva:true 14, viva:null 4 (le 4 con skip_check), viva:false 0. Ma nel file copertura vale 18, mentre col codice nuovo sarebbe 14" },
+    { "cosa": "AR-190 burn stimato", "dichiarato": "302 euro al mese da 5 voci", "misurato": "200+30+50+20+2 = 302, 5 voci, tutte citate nel fatto finanza.costi_infrastruttura (che dice anche lui «~302»)" },
+    { "cosa": "AR-193 KPI senza fonte", "dichiarato": "42 su 42, tetto 42", "misurato": "43 KPI nel registro, 42 senza fonte (il 43esimo, burn-stimato-sensore, aggiunto dalla regista con tipo dichiarazione); tetto 42" },
+    { "cosa": "AR-798 puntatori scollegati", "dichiarato": "46 su 733, pari al tetto; 687 ancorate, 35 viste, al massimo 188, 499 cieche", "misurato": "46 su 755, tetto 46, uscita 0; 709 ancorate, 35 viste, al massimo 185, 524 cieche (popolazione cresciuta con le schede del lotto; il 46 tiene)" },
+    { "cosa": "AR-728 detti della visita", "dichiarato": "51 frasi, 7 punti difficili", "misurato": "51 detti nel salute.json vero; la prova passa a 7 senza dire «sotto il tetto», quindi 7" },
+    { "cosa": "AR-598 tasso di chiusura di dicembre", "dichiarato": "251 aperti contro 29 chiusi, 0,12", "misurato": "251 nati e 29 chiusi a dicembre nel cantiere (jq indipendente), 0,1155" },
+    { "cosa": "AR-588 giri ciechi del sito", "dichiarato": "219 giri", "misurato": "219 in sensori-cecita.json, ma fermi: non_misurato_qui «2026-11-16 01:35: MARKETPLACE_SITE_URL assente»" },
+    { "cosa": "AR-748 giri della cassa cieca", "dichiarato": "436 giri", "misurato": "giri_sconosciuto 436 in cassa-runway.json" },
+    { "cosa": "AR-158 quota di sforzo", "dichiarato": "macchina 54%, business 46%", "misurato": "macchina 56% (1014 file), business 44% (800 file): la finestra di 7 giorni si e' spostata col lotto" },
+    { "cosa": "AR-742 commit forzati", "dichiarato": "questa copia ha 1 forzatura (57a2855fc, 09:15)", "misurato": "vero nella copia principale (.git/registro-cancelli.log); in una copia nuova dello stesso commit il controllo dice 0 su 0, esito ok" },
+    { "cosa": "AR-184 problemi di apprendimento", "dichiarato": "3 problemi, tasso 11% su 30%, decadimento fermo da 14 giorni", "misurato": "3 problemi, 11% < 30%, 509 vive, 0 decadute in 14 giorni" },
+    { "cosa": "non-vacuita del lotto", "dichiarato": "ogni mutazione rossa", "misurato": "65 su 65 rosse (node cervello/non-vacuita.mjs --lotto \"2026-12-11 cantiere macchina\", uscita 0)" }
+  ],
+  "mutazioni_mie": [
+    { "dove": "aggiorna-cervello.sh pronto_per_il_push: verifica del ramo tolta", "esito": "VERDE (3 prove su 3)", "lettura": "barriera doppia, minore su AR-737" },
+    { "dove": "aggiorna-cervello.sh: _rb_rc=1 tolto", "esito": "VERDE", "lettura": "coperto dalla verifica del ramo, minore su AR-737" },
+    { "dove": "dispute-stripe.mjs: warning_needs_response tolto", "esito": "VERDE", "lettura": "minore su AR-128" },
+    { "dove": "sentinella-fonti stessaPagina sempre vera", "esito": "rosso" },
+    { "dove": "dispute-stripe lettura incompleta ignorata", "esito": "rosso" },
+    { "dove": "dispute-stripe HTTP non-ok trattato come nessuna contestazione", "esito": "rosso" },
+    { "dove": "regole-sensori cecitaOrfane solo sulla classe dati", "esito": "rosso" },
+    { "dove": "fase-dichiarata: prima data invece dell'ultima", "esito": "rosso" },
+    { "dove": "regole-sensori: niente soglie oltre 100", "esito": "rosso" },
+    { "dove": "sensore-cassa: niente controllo dell'importo nella frase citata", "esito": "rosso" },
+    { "dove": "salute giudicaForzature: letto ignorato", "esito": "rosso" },
+    { "dove": "collaudo ancoraAllaBaseVera: sempre l'antenato comune", "esito": "rosso" },
+    { "dove": "cancello-stop firmaDelPunto col numero di riga", "esito": "rosso" },
+    { "dove": "cancello-stop firmaDelPunto senza togliere le cifre", "esito": "rosso" },
+    { "dove": "autopilot decidiVoce: colore prima dell'onesta'", "esito": "rosso" },
+    { "dove": "autopilot: ramo incerto spento", "esito": "rosso" },
+    { "dove": "_comune postJSON incerto:false", "esito": "rosso" }
+  ],
+  "non_guardato": "1) Stripe Connect: non so se le contestazioni del marketplace stanno sul conto della piattaforma, dove /v1/disputes le vede, o sui conti collegati, dove servirebbe l'intestazione Stripe-Account. La copia del repo del marketplace qui non c'e'. 2) Il server e la vera watch-main: le prove di aggiorna-cervello.sh sono di laboratorio (git vero, remoto vero), non sul VPS, che e' spento. 3) Il montaggio nel cancello intero (cancello-lotto.mjs) e la domanda «nasce rotto?»: e' la lente B. Segnalo solo che una-card-una-volta-sola.test.mjs e sensori-spenti-check.mjs sono rossi sul mondo vero finche' qualcuno non lancia --accoda; e' dichiarato dal costruttore. 4) AR-797, AR-832, AR-576, AR-726, AR-745: solo mutazioni registrate e prove, nessuna variante mia. 5) AR-1018 dopo un merge di main: ragionato sul codice, non montato. 6) esegui-azione.mjs e mani.ts del Pannello: fuori dal lotto, dichiarati come nato dal costruttore. 7) Nessuna chiamata di rete vera, a Stripe, Meta o Resend."
+}

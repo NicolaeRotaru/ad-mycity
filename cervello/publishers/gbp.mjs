@@ -47,7 +47,7 @@ export async function pubblica(voce, ctx) {
   if (N8N) {
     const r = await postJSON(N8N, { "Content-Type": "application/json" }, { canale: "gbp", testo, mediaRef: voce.mediaRef, fonte: "autopilot" });
     logRiga(true, "gbp", r.ok ? "inviato a n8n" : `errore ${r.status}`);
-    return esito("gbp", r.ok ? "inviato" : "errore", r.ok ? "via n8n" : `${r.status} ${r.text}`);
+    return esito("gbp", r.ok ? "inviato" : "errore", r.ok ? "via n8n" : `${r.status} ${r.text}`, r);
   }
 
   // Via API diretta.
@@ -60,5 +60,5 @@ export async function pubblica(voce, ctx) {
   };
   const r = await postJSON(url, { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json" }, body);
   logRiga(true, "gbp", r.ok ? "pubblicato" : `errore ${r.status}`);
-  return esito("gbp", r.ok ? "inviato" : "errore", r.ok ? "" : `${r.status} ${r.text}`);
+  return esito("gbp", r.ok ? "inviato" : "errore", r.ok ? "" : `${r.status} ${r.text}`, r);
 }

@@ -21,7 +21,7 @@
 
 export const meta = {
   name: 'auto-radiografia',
-  description: 'Radiografia della MACCHINA stessa (il cervello dell\'AD MyCity): 12 dimensioni in sola lettura, ogni difetto verificato avversarialmente, + pre-mortem e benchmark vs i migliori',
+  description: 'Radiografia della MACCHINA stessa (il cervello dell\'AD MyCity) e della sua faccia, il Pannello: 13 dimensioni in sola lettura, ogni difetto verificato avversarialmente, + pre-mortem e benchmark vs i migliori',
   phases: [
     { title: 'Auto-radiografia', detail: 'un revisore per dimensione: senior del reparto, sola lettura' },
     { title: 'Verifica', detail: 'verifica avversariale: tieni solo i difetti reali' },
@@ -89,10 +89,36 @@ const DIMS = [
   { key: 'guardrail-semaforo', senior: 'internal-audit', focus: 'guardrail 🟢🟡🔴: 🔴 (soldi, messaggi a clienti reali, deploy, prezzi) che sfuggono senza firma o travestiti da 🟢; autopilot.mjs che tocca non-🟢; budget STOP reale; ONESTA-RULES applicate' },
   { key: 'allineamento-northstar', senior: 'corporate-strategy', focus: 'le mosse/azioni recenti spingono la North Star (ordini/negozi/margine) o si disperdono in attività a basso ritorno? coerenza cross-silo (AD-VETTORI-SISTEMA): vittorie di reparto che bruciano margine o intasano operations' },
   { key: 'efficienza-costo', senior: 'prompt-engineer', focus: 'spreco di token/Max: ricontrolli a cadenza sbagliata, rilanci inutili, prompt enormi, modello premium su compiti banali (vedi cervello/banco-ai.md); valore prodotto vs costo' },
+  // AR-133 — LA FACCIA ERA FUORI DALLA RADIOGRAFIA. Le dimensioni guardavano il cervello (agenti,
+  // processi) e non la superficie da cui Nicola vede tutto e firma i 🔴. audit-pannello cerca i bug di
+  // interfaccia (indietro, stato perso, spinner): nessuno chiedeva se i NUMERI mostrati sono la verità e
+  // se un'azione rossa arriva alla firma vestita da rossa. È una lente della macchina, non del Pannello:
+  // confronta quello che la macchina sa con quello che la sua faccia dice.
+  { key: 'superficie-decisionale', senior: 'qa', focus: 'il Pannello come superficie delle decisioni di Nicola (pannello/src, letto insieme alla memoria che mostra): ogni numero mostrato coincide con la sua fonte (MyCity-Vault/90-Memoria-AI, auto-coscienza/*.json, registro-fatti.json) con la stessa data, o mostra un valore vecchio/ricopiato come se fosse fresco? un dato che non si è potuto leggere compare come «0» o come vuoto invece che come «non so»? le card di AZIONI-IN-ATTESA arrivano con il colore giusto (un 🔴 — soldi, messaggi a persone reali, deploy — mai mostrato come 🟢/🟡) e con «Cosa cambia»/«Se va bene» veri? cosa vede Nicola quando una fonte è cieca?' },
   { key: 'rischio-sicurezza-se', senior: 'security', focus: 'la macchina può farsi male? segreti esposti in cervello/*.sh|*.mjs o nel vault; permessi .claude/settings.json troppo larghi; un giro che può corrompere la memoria (reset/force-push); loop auto-amplificanti; single point of failure del cervello' },
 ]
 
 phase('Auto-radiografia')
+// AR-598 — IL FRENO DELLA RICERCA, PRIMA DI OGNI ALTRA COSA. Regola firmata da Nicola il 10/8: finché
+// si apre più di quanto si chiude, niente radiografie. Il freno valeva solo per il giro; le radiografie,
+// che producono più difetti nuovi di tutti, non lo guardavano. Il verdetto lo decide UNA funzione,
+// in cervello/freno-ricerca.mjs: qui non si importa e il disco non si legge, quindi lo lancia un agente
+// e questo file si ferma se dice «fermo» — o se il passo non ha risposto, perché senza verdetto non si parte.
+const FRENO = await agent(
+  `Primo passo, prima di qualunque analisi: controlla il freno della ricerca.
+
+Esegui ESATTAMENTE questo comando, in sola lettura, e restituisci il JSON che stampa, campo per campo, senza interpretarlo né correggerlo:
+
+timeout 90 node cervello/freno-ricerca.mjs --porta auto-radiografia --json
+
+Il verdetto è nel campo «fermo» del JSON, anche quando dice true: riportalo com'è. Nessun altro comando, nessuna lettura di file.`,
+  { label: 'freno-ricerca', phase: 'Auto-radiografia', agentType: 'internal-audit', schema: { type: 'object', properties: { porta: { type: 'string' }, stato: { type: 'string', enum: ['libero', 'fermo', 'cieco'] }, fermo: { type: 'boolean' }, detto: { type: 'string' } }, required: ['stato', 'fermo', 'detto'] } }
+)
+if (!FRENO || FRENO.fermo !== false) {
+  log(`🛑 freno della ricerca: ${FRENO?.detto || 'il passo del freno non ha risposto: non parto alla cieca'}`)
+  return { fermato_dal_freno: true, porta: 'auto-radiografia', freno: FRENO || { stato: 'muto', fermo: true, detto: 'il passo del freno non ha risposto' } }
+}
+log(`freno della ricerca: ${FRENO.stato} — ${FRENO.detto}`)
 const reviewed = await pipeline(
   DIMS,
   (d) => agent(
@@ -103,7 +129,7 @@ Analizza in SOLA LETTURA la MACCHINA stessa (il cervello dell'AD): sei dentro il
 Cerca con accuratezza MILLIMETRICA i difetti STRUTTURALI REALI della tua dimensione: incoerenze, buchi, sprechi, rischi, processi che non chiudono.
 Per ognuno: titolo · dove (file:riga/componente) · severità (bloccante/grave/minore) · descrizione · impatto sulla macchina/azienda · CAUSA RADICE (i "5 perché" fino alla causa di sistema, non il sintomo) · fix del PROCESSO (resta 🟡 da firmare) · impatto_crescita (alto/medio/basso = quanto frena ordini/negozi/margine) · genera (lezione/auto-riscrittura/sentinella/nuovo-pezzo/domanda-nicola/solo-report).
 Dove ti accorgi che MANCA un pezzo (un sensore, un agente, una capacità, una sentinella), segnalalo con genera:nuovo-pezzo.
-Sii esaustiva ma concreta: SOLO difetti che vedi davvero nei file, niente teoria. Se non trovi nulla di reale, lista vuota.` }),
+Sii esaustiva ma concreta: SOLO difetti che vedi davvero nei file, niente teoria. Se non trovi nulla di reale, lista vuota.`,
     { label: `rivedi:${d.key}`, phase: 'Auto-radiografia', schema: FINDINGS, agentType: d.senior }
   ),
   // Chi trova non conferma: la verifica è del controllo interno, che ha il suo mestiere e il suo mansionario.
@@ -126,7 +152,7 @@ const preMortem = await agent(
 
 Fai un PRE-MORTEM della macchina (sola lettura, sei dentro il repo dell'AD).
 Immagina che tra una settimana sia successo un disastro causato dall'AD digitale: messaggi sbagliati a clienti reali, soldi mossi per errore, memoria corrotta, un'azione 🔴 partita senza firma, un loop che brucia budget.
-Elenca i 3-6 disastri più PLAUSIBILI dato com'è fatta oggi la macchina, e per ognuno: probabilità (alta/media/bassa), come potrebbe accadere (dove nel sistema), e la DIFESA da mettere PRIMA (🟡, da firmare Nicola).` }),
+Elenca i 3-6 disastri più PLAUSIBILI dato com'è fatta oggi la macchina, e per ognuno: probabilità (alta/media/bassa), come potrebbe accadere (dove nel sistema), e la DIFESA da mettere PRIMA (🟡, da firmare Nicola).`,
   { label: 'pre-mortem', phase: 'Pre-mortem', agentType: 'enterprise-risk', schema: {
     type: 'object',
     properties: { scenari: { type: 'array', items: { type: 'object', properties: {
@@ -143,7 +169,7 @@ const benchmark = await agent(
 `+
   `Confronta come OPERA la macchina con i MIGLIORI, per i mestieri chiave dell'azienda (contenuti, prezzi, onboarding negozi, funnel/CRO, email/CRM, SEO, PR, consegne, cura clienti, e il modo stesso di gestire un'azienda in autonomia con agenti AI).
 Due livelli per ogni ambito: (a) i concorrenti LOCALI di Piacenza (Glovo, GDO con consegna, marketplace locali) e (b) il MEGLIO DEL MONDO per quel mestiere. Usa WebSearch/WebFetch dove serve; leggi anche MyCity-Vault/90-Memoria-AI/auto-coscienza/watchlist-riferimenti.json se presente.
-Per ogni ambito: come fanno i migliori (con 1-2 ESEMPI concreti: link/descrizione), il nostro divario (alto/medio/basso), un OBIETTIVO concreto per colmarlo, e il primo passo. Impara il principio, non copiare alla lettera. Mai sazia: dove siamo già bravi, chiediti "c'è un 10× qui?".` }),
+Per ogni ambito: come fanno i migliori (con 1-2 ESEMPI concreti: link/descrizione), il nostro divario (alto/medio/basso), un OBIETTIVO concreto per colmarlo, e il primo passo. Impara il principio, non copiare alla lettera. Mai sazia: dove siamo già bravi, chiediti "c'è un 10× qui?".`,
   { label: 'benchmark-vs-migliori', phase: 'Benchmark', agentType: 'intelligence', schema: {
     type: 'object',
     properties: { ambiti: { type: 'array', items: { type: 'object', properties: {

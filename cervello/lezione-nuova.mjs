@@ -60,8 +60,9 @@ export function formaId(giorno, n) {
  * Tre regole, e ognuna è un modo in cui il gesto a mano sbagliava:
  *  ① si guarda il progressivo PIÙ ALTO del giorno, non quante lezioni ci sono. Se una sessione ha
  *     scritto la 01 e la 03, «quante ce ne sono» risponde 2 e conia di nuovo la 03.
- *  ② l'id coniato si controlla contro TUTTI gli id esistenti, non solo quelli di oggi: se per
- *     qualsiasi ragione fosse già preso, si sale finché è libero invece di scriverci sopra.
+ *  ② il numero di un id si legge in UN posto solo e con una regola stretta (`numeroDiId`): sole
+ *     cifre, e un intero che il computer sa ancora contare esatto. Vedi sotto perché questo basta
+ *     a rendere impossibile il doppione, e perché il vecchio ciclo «sali finché è libero» è stato tolto.
  *  ③ se l'elenco non è una lista, NON si conia: `L-…-01` su una lettura fallita sarebbe il numero
  *     più sbagliato possibile, perché è esattamente quello che esiste già.
  */
@@ -77,14 +78,41 @@ export function coniaId(lezioni, giorno) {
   const prefisso = `L-${anno}-${mese}${dì}-`;
   let massimo = 0;
   for (const id of presi) {
-    if (!id.startsWith(prefisso)) continue;
-    const n = Number(id.slice(prefisso.length));
-    if (Number.isFinite(n) && n > massimo) massimo = n;
+    const n = numeroDiId(id, prefisso);
+    if (n !== null && n > massimo) massimo = n;
   }
-  let n = massimo + 1;
-  let id = formaId(giorno, n);
-  while (presi.has(id)) id = formaId(giorno, ++n);
-  return { id, motivo: null };
+  const prossimo = massimo + 1;
+  if (!Number.isSafeInteger(prossimo)) {
+    return { id: null, motivo: `il progressivo di oggi è arrivato a ${massimo}: oltre non so più contare esatto, non conio` };
+  }
+  // PERCHÉ NON C'È PIÙ IL CICLO «sali finché è libero» (AR-722, AR-733). L'id coniato ha il
+  // prefisso di oggi e un suffisso di sole cifre che vale `prossimo`. Se fosse già nell'archivio,
+  // `numeroDiId` lo avrebbe letto (sole cifre, intero esatto) e `massimo` sarebbe già ≥ prossimo:
+  // contraddizione. Quindi il ciclo non poteva girare MAI, tranne in un caso: oltre 2^53 dove
+  // `++n` non cambia più il numero — e lì girava per sempre. Una difesa che non può scattare non è
+  // una difesa, e una che scatta solo per bloccarsi è un guasto. La dimostrazione è eseguita da
+  // `cervello/test/numero-di-un-id.test.mjs`, a forza bruta sulle forme scomode.
+  return { id: formaId(giorno, prossimo), motivo: null };
+}
+
+/**
+ * IL NUMERO DI UN ID, letto con una regola sola e stretta (AR-733).
+ *
+ * Torna il progressivo se `id` è `prefisso` seguito da SOLE cifre ASCII, e il numero è un intero
+ * che JavaScript conta esatto. Altrimenti `null`: quell'id non sposta la numerazione.
+ *
+ * Prima si leggeva con `Number(...)`, che accetta molto più delle cifre: «1e3» diventava 1000,
+ * «0x10» 16, « 7 » 7. Un solo id scritto male nell'archivio faceva saltare la numerazione del
+ * giorno a 1001. E siccome quella lettura generosa copriva lo stesso spazio della seconda rete,
+ * la seconda rete non poteva mai servire.
+ */
+export function numeroDiId(id, prefisso) {
+  const s = String(id ?? "");
+  if (!prefisso || !s.startsWith(prefisso)) return null;
+  const coda = s.slice(prefisso.length);
+  if (!/^[0-9]+$/.test(coda)) return null;
+  const n = Number(coda);
+  return Number.isSafeInteger(n) ? n : null;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════════════════════

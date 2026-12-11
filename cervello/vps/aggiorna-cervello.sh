@@ -48,6 +48,12 @@ MEM_DIRS=(MyCity-Vault consegne creativi memoria-squadra)
 # AR-311/312 — le decisioni sull'esito dell'allineamento stanno in una funzione pura, provabile.
 # shellcheck source=cervello/allineamento-esito.sh
 . "$REPO/cervello/allineamento-esito.sh"
+# AR-737 — il freno del rebase (`rebase_ancora_pubblicabile`), il controllo del ramo (`ramo_ammesso`) e
+# il ciclo di pubblicazione (`pubblica_memoria`) sono quelli del cancello, gli stessi degli altri
+# pubblicatori: una cura sola, non una copia per file. Il file contiene solo funzioni. Se manca, le
+# funzioni mancano e ogni push di questo copione resta FERMO (fail-closed), non parte senza freno.
+# shellcheck source=cervello/gate-pubblicazione.sh
+[ -r "$REPO/cervello/gate-pubblicazione.sh" ] && . "$REPO/cervello/gate-pubblicazione.sh"
 
 if [ "$(id -un)" = "root" ]; then
   echo "[$(ts)] ▶ Fix permessi repo → $APP_USER, poi allineamento senza root."
@@ -227,6 +233,29 @@ allinea_codice_da_main() {
 # Il ramo avanza per fast-forward, mai forzato.
 ramo_di_salvataggio() { printf 'vps/salvataggio-%s' "$(date '+%Y-%m-%d')"; }
 
+# ── AR-737 — IL FRENO AL CONFINE DELL'ATTO, per il ciclo dei commit pendenti ──────────────────
+# Quel ciclo non può passare da `pubblica_memoria`: fra il rebase e il push ci sono il prestito e il
+# risolutore dei conflitti. Ma ci passava la stessa catena malata — `git rebase --abort || true` e poi
+# il push — e un abort fallito portava al push con l'albero A METÀ REBASE: HEAD staccato su un
+# avanzamento PARZIALE che dal remoto è un fast-forward. Su main finiva metà della pila, il copione
+# diceva «pubblicati», e il checkout -f più sotto si mangiava il resto.
+# Due domande, fatte ADESSO, subito prima del push (non prima del rebase):
+#   ① se il rebase è fallito, l'abort ha riportato l'albero pulito? (decidiRebase, via il cancello)
+#   ② HEAD è sul ramo?
+# 0 = si può spingere · 1 = no. Se le funzioni del cancello mancano, la risposta è no.
+pronto_per_il_push() {
+  local rb_rc="${1:-0}" rb_abort="${2:-}" ramo_ora
+  if [ "$rb_rc" != 0 ]; then
+    SCRIPT_DIR="$REPO/cervello" rebase_ancora_pubblicabile "$rb_rc" "$rb_abort" || return 1
+  fi
+  ramo_ora="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+  if ! ramo_ammesso "$ramo_ora" "$branch"; then
+    echo "[$(ts)] ⛔ PUSH ANNULLATO: subito prima del push HEAD è su «${ramo_ora:-?}», non su «$branch» (AR-737)." >&2
+    return 1
+  fi
+  return 0
+}
+
 salva_il_lavoro_intrappolato() {
   local url="$1" quanti="$2" ramo perche="" testa memo
   testa="$(git rev-parse HEAD 2>/dev/null || echo '')"
@@ -290,8 +319,12 @@ if [ "$(git rev-parse --abbrev-ref HEAD 2>/dev/null)" = "$branch" ]; then
       fi
       # AR-468 — l'uscita del rebase si TIENE. Prima finiva in /dev/null e il messaggio d'errore
       # accusava il token: 31 ore mandate a cercare dove non c'era niente.
+      # AR-737 — gli esiti del rebase e dell'abort si TENGONO: li legge il freno qui sotto, prima del push.
+      _rb_rc=0
+      _rb_abort=""
       if git fetch "$url" "$branch" 2>/dev/null; then
         if ! _perche_rebase="$(git "${GIT_ID[@]}" rebase FETCH_HEAD 2>&1)"; then
+          _rb_rc=1
           # 22/8 — I CONFLITTI CHE NESSUNO RISOLVEVA.
           # Il giorno prima avevamo tolto l'ostacolo che impediva al rebase di PARTIRE. Il mattino
           # dopo parte, e si ferma qui: «il rebase ha trovato conflitti: vanno risolti a mano». Sul
@@ -315,19 +348,27 @@ if [ "$(git rev-parse --abbrev-ref HEAD 2>/dev/null)" = "$branch" ]; then
             if _perche_rebase="$(GIT_EDITOR=true git "${GIT_ID[@]}" rebase --continue 2>&1)"; then
               echo "[$(ts)] 🧩 Conflitti di MEMORIA risolti da soli (nessuna riga persa): il rebase è andato avanti." >&2
               _perche_rebase=""
+              _rb_rc=0
             else
-              git rebase --abort 2>/dev/null || true
+              _rb_abort=0
+              git rebase --abort 2>/dev/null || _rb_abort=$?
             fi
           else
             [ -n "$_perche_conflitti" ] && echo "[$(ts)] 🧩 I conflitti NON si risolvono da soli: $(printf '%s' "$_perche_conflitti" | head -2 | tr '\n' ' ')" >&2
-            git rebase --abort 2>/dev/null || true
+            _rb_abort=0
+            git rebase --abort 2>/dev/null || _rb_abort=$?
           fi
         else
           _perche_rebase=""
         fi
       fi
       _push_ok=0
-      if git push "$url" "HEAD:${branch}" 2>&1; then
+      _freno_tirato=0
+      if ! pronto_per_il_push "$_rb_rc" "$_rb_abort"; then
+        # Albero a metà rebase o HEAD fuori dal ramo: un altro tentativo non lo ripulisce, e un push
+        # da qui pubblicherebbe metà della pila. Ci si ferma, e il ramo d'uscita qui sotto lo dice.
+        _freno_tirato=1
+      elif git push "$url" "HEAD:${branch}" 2>&1; then
         echo "[$(ts)] ✓ Commit pendenti pubblicati su GitHub."
         _push_ok=1
       fi
@@ -347,6 +388,7 @@ if [ "$(git rev-parse --abbrev-ref HEAD 2>/dev/null)" = "$branch" ]; then
         fi
       fi
       [ "$_push_ok" = 1 ] && { _ok_pre=1; break; }
+      [ "$_freno_tirato" = 1 ] && break
       sleep 3
     done
     # AR-311 — qui prima c'era solo un echo, e l'esecuzione TIRAVA DRITTO fino al `checkout -f`
@@ -548,17 +590,24 @@ git fetch "$url" "$branch" 2>/dev/null || true
 _ahead="$(git rev-list --count "FETCH_HEAD..HEAD" 2>/dev/null || echo 0)"
 if [ "${_ahead:-0}" -gt 0 ] 2>/dev/null; then
   echo "[$(ts)] ▶ Push di ${_ahead} commit su origin/${branch}..."
-  _ok=0
-  for _a in 1 2 3; do
-    git fetch "$url" "$branch" 2>/dev/null \
-      && { git "${GIT_ID[@]}" rebase FETCH_HEAD 2>/dev/null || git rebase --abort 2>/dev/null || true; }
-    if git push "$url" "HEAD:${branch}" 2>/dev/null; then
-      echo "[$(ts)] ✓ Memoria/codice pubblicati su GitHub (ramo ${branch})."
-      _ok=1; break
-    fi
-    sleep 3
-  done
-  [ "$_ok" = 1 ] || echo "[$(ts)] ✗ Push fallito — controlla GIT_PUSH_TOKEN." >&2
+  # AR-737 — qui c'era la catena `rebase || rebase --abort || true`, l'ultima copia rimasta di AR-396:
+  # se anche l'abort falliva si spingeva un albero a metà rebase, e un avanzamento PARZIALE (o nessun
+  # avanzamento: HEAD fermo su FETCH_HEAD) passava per «pubblicato». Ora questo ciclo È quello di
+  # tutti: `pubblica_memoria` — tre esiti del rebase letti, ramo ricontrollato subito prima del push,
+  # timeout di rete. Se la funzione non c'è, non si pubblica: si va nel ramo d'uscita qui sotto.
+  if _tentativo="$(SCRIPT_DIR="$REPO/cervello" pubblica_memoria "$url" "$branch" 3)"; then
+    echo "[$(ts)] ✓ Memoria/codice pubblicati su GitHub (ramo ${branch}, tentativo ${_tentativo:-?})."
+  else
+    # AR-738 — prima qui c'era solo un avviso su stderr, e l'esecuzione tirava dritto fino a
+    # «✓ Allineamento completato» ed `exit 0`: watch-main segnava lo SHA come applicato e non ci
+    # riprovava più, con la memoria rimasta sul server. È AR-311, che il ciclo di sopra ha già curato:
+    # stesso codice d'uscita (5), così lo SHA non si segna e al giro dopo il ciclo di sopra riprova.
+    _rc_finale="$(esito_allineamento 0 1 0)"
+    echo "[$(ts)] ⛔ Push finale NON riuscito: ${_ahead} commit restano qui, lo SHA non si segna (rc=${_rc_finale}, AR-738)." >&2
+    printf "push finale dell'allineamento non riuscito (%s commit fermi qui)\n" "$_ahead" \
+      > "$REPO/.git/mycity-allineamento-causa" 2>/dev/null || true
+    exit "$_rc_finale"
+  fi
 fi
 
 exec 9>&-

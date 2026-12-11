@@ -383,34 +383,41 @@
   },
   "rientro": {
     "_cosa_e": "AR-351: ogni gruppo di debito dichiarato porta un proprietario (`owner`) e una data entro cui rivederlo (`rivedere_entro`, AAAA-MM-GG HH:MM, fuso di Piacenza). Una dichiarazione senza scadenza e una rinuncia, e va chiamata cosi davanti a Nicola.",
-    "_stato": "Nessuna fonte nel registro, nelle voci o nel fix_proposto dice CHI e ENTRO QUANDO per questi gruppi: un nome o una data scritti a caso sarebbero numeri orfani. Per questo i valori sono «da assegnare» finche Nicola non li firma. Il freno vero (una data superata o un valore ancora «da assegnare» fa rosso) vive in cervello/stampo-check.mjs, non in questo file.",
+    "_stato": "Proprietari e date scelti l'11/12/2026 dalla corsia «senior e stampo» del cantiere macchina (AR-351, AR-289), ognuno col suo perché. Nicola può spostarli: si cambia la riga e si scrive il nuovo perché. Il freno vive in cervello/stampo-check.mjs (rientroDelDebito in stampo-metro.mjs): un gruppo di `debito` senza riga, con owner «da assegnare» o che non è un senior, con data non valida o passata fa uscire il guardiano 1.",
     "quaderno_vuoto": {
-      "owner": "da assegnare",
-      "rivedere_entro": "da assegnare"
+      "owner": "capo-del-personale",
+      "rivedere_entro": "2027-03-31 18:00",
+      "perche": "Un quaderno si riempie solo quando il senior lavora su un caso vero e chiude il loop (chiusura-loop.mjs registra): non lo riempie un testo. @capo-del-personale fa rendere ogni senior. Il server dell'AD è spento (24/11), quindi i senior girano solo su richiesta: sedici settimane. Se a fine marzo il gruppo è ancora qui, il rosso chiede una scelta: archiviare i senior che non servono o spostare la data dicendo perché."
     },
     "loop_senza_varianti": {
-      "owner": "da assegnare",
-      "rivedere_entro": "da assegnare"
+      "owner": "prompt-engineer",
+      "rivedere_entro": "2027-03-31 18:00",
+      "perche": "Ottantadue mansionari senza le varianti nel loop interno: è il lotto più grande di testo, va dopo i kit e le gallerie. Fine marzo lascia otto settimane dopo la scadenza delle gallerie."
     },
     "kit_sottile": {
-      "owner": "da assegnare",
-      "rivedere_entro": "da assegnare"
+      "owner": "prompt-engineer",
+      "rivedere_entro": "2027-01-29 18:00",
+      "perche": "Stessi kit del cluster banche/legale (sotto il 40% della mediana del parco): si chiude con la stessa riscrittura, quindi stessa data e stesso proprietario di kit_fotocopia."
     },
     "kit_fotocopia": {
-      "owner": "da assegnare",
-      "rivedere_entro": "da assegnare"
+      "owner": "prompt-engineer",
+      "rivedere_entro": "2027-01-29 18:00",
+      "perche": "Priorità di rientro scritta (AR-351 b): prima il cluster banche/legale, dove un consiglio sbagliato costa denaro. Sono i 10 kit di avvocato-civile, business-plan-bancabile, credito-impresa, finanza-agevolata, fondo-garanzia-pmi, fundraising-equity, investor-relations, mediatore-creditizio, rating-centrale-rischi e consulente-bancario. Si riscrivono uno alla volta con @prompt-engineer e lo specialista del mestiere (AR-289): due a settimana dal 4/1, dopo le feste, fanno dieci entro fine gennaio."
     },
     "kit_struttura_rotta": {
-      "owner": "da assegnare",
-      "rivedere_entro": "da assegnare"
+      "owner": "prompt-engineer",
+      "rivedere_entro": "2027-01-29 18:00",
+      "perche": "Stessi kit del cluster banche/legale (titolo di strato ripetuto nello stesso file): si chiude riscrivendo quei kit, quindi stessa data e stesso proprietario di kit_fotocopia."
     },
     "galleria_senza_perche": {
-      "owner": "da assegnare",
-      "rivedere_entro": "da assegnare"
+      "owner": "prompt-engineer",
+      "rivedere_entro": "2027-02-26 18:00",
+      "perche": "Quattro mansionari con la galleria senza il perché: lavoro di testo di @prompt-engineer (ottimizza i mansionari), dopo il cluster banche/legale. Un mese dopo la scadenza dei kit."
     },
     "modelli_mentali_poveri": {
-      "owner": "da assegnare",
-      "rivedere_entro": "da assegnare"
+      "owner": "prompt-engineer",
+      "rivedere_entro": "2027-02-26 18:00",
+      "perche": "Un solo mansionario: stesso proprietario e stessa data della galleria, dopo i kit."
     }
   },
   "priorita_di_rientro": "Prima i 10 kit del cluster banche-legale, perche e dove un consiglio sbagliato costa denaro. Fonte: AR-351, fix_proposto (b).",

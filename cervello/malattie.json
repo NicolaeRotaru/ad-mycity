@@ -279,6 +279,8 @@
     "cervello/content-factory/reel.mjs"
    ],
    "esenti": [
+    {"file": "cervello/consenso-azione.mjs", "quale": "eAvviatoDaCli(): realpath di process.argv[1] che non si risolve -> false", "perche": "Non legge nessuna fonte: risponde solo «questo file è il programma principale?». Se il percorso non si risolve la risposta giusta è proprio no, e il modulo resta importabile senza eseguire il comando (cantiere dell'11/12/2026, AR-411)."},
+    {"file": "cervello/verifica-avversariale.mjs", "quale": "eAvviatoDaCli(): realpath di process.argv[1] che non si risolve -> false", "perche": "Non legge nessuna fonte: risponde solo «questo file è il programma principale?». Se il percorso non si risolve la risposta giusta è proprio no, e il modulo resta importabile dalla prova senza eseguire il comando (cantiere dell'11/12/2026, AR-174)."},
     {
      "file": "cervello/coerenza-fatti.mjs",
      "quale": "cambioSoloDiForma(), notizia.mjs illeggibile -> false",
@@ -606,7 +608,7 @@
    "estensioni": [
     ".mjs"
    ],
-   "baseline": 14,
+   "baseline": 13,
    "file_noti": [
     "cervello/cancello-senior.mjs",
     "cervello/cancello-stop.mjs",

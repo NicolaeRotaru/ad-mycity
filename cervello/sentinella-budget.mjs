@@ -30,6 +30,8 @@
 import { existsSync, readFileSync, appendFileSync } from "node:fs";
 import { join } from "node:path";
 import { AD_ROOT, nowPiacenza } from "./git-github.mjs";
+// AR-741 — la regola dello STOP è una sola, ed è quella che usa anche il cancello di consenso.
+import { sogliaStop, verdettoVoce } from "./tetto-budget.mjs";
 
 const args = process.argv.slice(2);
 const DRY = args.includes("--dry");
@@ -50,7 +52,7 @@ function readJson(path, fallback = null) {
 
 function main() {
   const cfg = readJson(BUDGET_PATH);
-  const soglia = cfg && typeof cfg.soglia_stop === "number" ? cfg.soglia_stop : 1.0;
+  const soglia = sogliaStop(cfg);
   const reparti = cfg && cfg.reparti && typeof cfg.reparti === "object" ? cfg.reparti : {};
   const nomi = Object.keys(reparti);
 
@@ -60,12 +62,9 @@ function main() {
 
   const righe = nomi.map((n) => {
     const r = reparti[n];
-    const budget = Number(r.budget) || 0;
-    const speso = Number(r.speso) || 0;
     const kpi = Number(r.kpi_reso ?? r.reso ?? 0) || 0;
-    const usato = budget > 0 ? speso / budget : speso > 0 ? Infinity : 0;
-    const stop = usato >= soglia && speso > 0;
-    return { reparto: n, budget, speso, kpi_reso: kpi, percentuale: budget > 0 ? Math.round(usato * 100) : null, stop };
+    const { budget, speso, percentuale, stop } = verdettoVoce(r, soglia);
+    return { reparto: n, budget, speso, kpi_reso: kpi, percentuale, stop };
   });
 
   const inStop = righe.filter((r) => r.stop);
