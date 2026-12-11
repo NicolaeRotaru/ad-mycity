@@ -3,13 +3,15 @@ tipo: collaudo
 oggetto: consegne/video/2026-12-11-video-10-minuti/prima-memento-v3.mp4
 data: 2026-12-11 22:45
 collaudatore: qa-designer, indipendente (non ha costruito il video)
-esito: da rifare (solo il montaggio, gratis)
+esito: passa con riserve (ricollaudo 2026-12-11 22:46; prima: da rifare il montaggio)
 precedente: COLLAUDO.md (v1, 2026-12-11 18:30)
 ---
 
 # Collaudo della v3 del video «prima»
 
 Questo è il controllo finale della terza versione del video verticale «prima», prima di farlo vedere a Nicola.
+
+> **Aggiornamento 2026-12-11 22:46: dopo il rimontaggio il video PASSA CON RISERVE.** Il dettaglio è nel paragrafo «Ricollaudo», in fondo. Qui sotto resta il primo giro com'era.
 
 **In breve: verdetto DA RIFARE, ma solo il montaggio, e costa zero.** Il telefono nuovo resta fermo e la stanza nuova regge. Però a 2,20 s c'è ancora, per un fotogramma, la cornetta che vola. E a 6,80 s c'è, per un fotogramma, il tavolo con i cerchi d'acqua.
 
@@ -169,3 +171,21 @@ node creativi/studio-social/controlla-reel.mjs <reel> --json
 ```
 
 Il flusso ottico (OpenCV `calcOpticalFlowPyrLK` + `estimateAffinePartial2D`) e i rilevatori di volti sono stati eseguiti fuori dal deposito. Nessun file del deposito è stato modificato, tranne questo referto e il quaderno del qa-designer.
+
+---
+
+## Ricollaudo · 2026-12-11 22:46
+
+**Verdetto: PASSA CON RISERVE.** I due fotogrammi di troppo sono spariti. Restano le riserve già scritte sopra, che non chiedono un nuovo montaggio: la doppia cornetta, la candela e il giradischi diversi nella stanza, la pioggia a mezzanotte.
+
+Ho ricontrollato solo le giunzioni, come chiesto, sul file rimontato alle 21:44: 804 fotogrammi, 26,8 s. `finale.sh` ora taglia per numero di fotogramma: `start_frame=67:end_frame=204` e `start_frame=235:end_frame=739`.
+
+- **Giunzione 1, fotogrammi 64–69:** telefono fino al 66, candela dal 67 (2,233 s). Nessuna cornetta in aria. La cornetta resta ferma fino all'ultimo fotogramma: rispetto al fondo si sposta di 0,07 px al fotogramma 66, l'apparecchio di 0,53 px.
+- **Giunzione 2, fotogrammi 200–206:** bicchiere fino al 203, clessidra dal 204 (6,800 s). Nessun cerchio d'acqua sul tavolo. Al fotogramma 203, a piena risoluzione, c'è solo un velo d'acqua attorno alla base del bicchiere, dopo lo schizzo: si legge come acqua versata.
+- **Giunzione 3, fotogrammi 705–711:** tenda fino al 707, stanza dal 708 (23,600 s). Pulita.
+- **Nessuna scena rientra per un fotogramma**, in tutto il video. Ho contato i tagli su tutti i fotogrammi, cercando i salti di immagine (differenza media oltre 12 su 255). Ce ne sono 9, ai fotogrammi 67, 151, 204, 288, 372, 456, 540, 624 e 708. Le scene durano 67 · 84 · 53 · 84 · 84 · 84 · 84 · 84 · 84 · 96 fotogrammi: nessuna dura un fotogramma solo.
+- **Musica:** dalla clessidra in poi i tagli cadono esattamente sui colpi (6,8 · 9,6 … 23,6 s). I primi due arrivano un fotogramma dopo il colpo (2,233 e 5,033 s): 33 ms, non si percepisce.
+- **`controlla-reel.mjs`:** verde, uscita 0. Prima inquadratura 2,23 s, mediana 2,8 s, −14 LUFS. C'è sempre l'avviso sul «giro», con somiglianza 0,29.
+- **Volume:** −14,0 LUFS integrati, picco vero −1,2 dBTP, escursione 5,2 LU. In mono −17,3 LUFS: invariato.
+
+Prove in `/tmp/claude-0/s/720927124925/scratchpad/qa3b/` (`g1.png`, `g2.png`, `g3.png`, `b203base.png`). Il ricollaudo non ha rifatto i controlli su volti, scritte e stanza: le parti nuove non sono cambiate, tranne il telefono allungato di un fotogramma.
