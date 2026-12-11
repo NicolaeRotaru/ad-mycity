@@ -31,7 +31,7 @@ import { COME_LAVORA_AD, MARCA, REGOLE, quandoRoma } from "./compito";
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** Il gruppo di prova: i cinque senior più vicini alla cassa. Gli altri si svegliano solo se n8n li chiama per nome. */
-export const PILOTA: readonly string[] = ["operations", "customer-success", "account-negozi", "onboarding-negozi", "crm-lifecycle"];
+export const PILOTA: readonly string[] = ["operations", "customer-success", "account-negozi", "onboarding-negozi", "crm-lifecycle", "operatore-automazioni", "release-manager"];
 /** La stessa chiave (lo stesso problema) non sveglia due volte in 24 ore. */
 export const ORE_STESSA_CHIAVE = 24;
 /**
@@ -235,6 +235,7 @@ export const MOTIVO = {
   verdeSegnale: "il verde non sveglia: resta nell'avviso della sentinella",
   senzaSveglia: "il senior non ha una sveglia attiva per questo lavoro",
   trovatoDaSveglia: "trovato nella risposta di una sveglia: non sveglia nessuno, resta nella casella per il giro e per Nicola",
+  scrittoInSveglia: "scritto mentre una sveglia era in corso: non sveglia nessuno, resta nella casella per il giro e per Nicola",
   origineIgnota: "non si legge da quale compito nasce: nel dubbio non sveglia, resta nella casella",
   fuoriGruppo: "fuori dal gruppo di prova",
   stessoProblema: "già svegliato per lo stesso problema",
@@ -274,6 +275,20 @@ function chiAscolta(registro: readonly VoceRegistro[], id: string): { senior: st
   }
   return null;
 }
+
+/**
+ * Da dove arriva un segnale, detto in parole. I segnali del 21 guardano il database del sito; dall'ingresso unico
+ * (11/12/2026) arrivano anche i flussi n8n in errore (dal 28c) e i cambi del sito (dalla rotta, su GitHub).
+ */
+const FONTE_DEI_SEGNALI: Record<string, string> = {
+  "flusso-in-errore": "il «28c · Sveglia dei senior» di n8n, che legge le esecuzioni dei flussi finite in errore",
+  "sito-cambiato": "il Pannello, che legge su GitHub i cambi entrati nel sito vero (ramo main del repository mycity)",
+};
+/** I segnali di fondo (`priorita` 6): il sito cambiato non ruba i posti gialli ai lavori vicini alla cassa. */
+export const SEGNALI_DI_FONDO: ReadonlySet<string> = new Set([radiceSegnale("sito-cambiato")]);
+
+export const fonteDelSegnale = (id: string) =>
+  FONTE_DEI_SEGNALI[id] ?? `la «21 · Sentinella dei dati» di n8n, che guarda il database del sito ogni 15 minuti (segnale «${id}»)`;
 
 function origineDelLavoro(l: Pick<LavoroTrovato, "fonte">): Exclude<Origine, "segnale" | "promessa"> {
   if (l.fonte === "marketplace") return "dati";
@@ -323,7 +338,7 @@ export function candidatiSveglia(input: {
       quando: adesso,
       titolo: s.titolo,
       perche: [s.cosa_fare, `Firma del segnale: ${pulisci(s.firma, 200)}.`].filter(Boolean).join(" "),
-      fonte: `la «21 · Sentinella dei dati» di n8n, che guarda il database del sito ogni 15 minuti (segnale «${s.id}»)`,
+      fonte: fonteDelSegnale(s.id),
       segno: null,
       radice: radiceSegnale(s.id),
       sveglia: { id: chi.sveglia.id, fonte: "sentinella" },
@@ -356,6 +371,12 @@ export function candidatiSveglia(input: {
       // G1 (collaudo del 10/12/2026): la sveglia chiede di chiudere con «TROVATO: …», e la caccia fa di quella riga un
       // lavoro nuovo dello stesso senior. Se svegliasse, la sveglia si ricaricherebbe da sola a ogni giro. Un lavoro nato
       // dalla risposta di una sveglia resta nella casella; uno di cui non si legge il compito d'origine, nel dubbio, anche.
+      // La stessa regola per le righe del registro e della Sala (AR-1443, AR-1444): scritte mentre una sveglia era in
+      // corso, da chi è stato svegliato o da un collega svegliato dal giro della notizia, restano nella casella.
+      if (l.durante?.some((d) => eSveglia(d.primaRiga))) {
+        scartati.push({ chiave, senior, motivo: MOTIVO.scrittoInSveglia });
+        continue;
+      }
       if (l.fonte === "compito") {
         const da = l.origine?.primaRiga;
         if (!da) {
@@ -539,12 +560,17 @@ export function leggiGiriNotizia(testo: string | null | undefined): SvegliatoDaN
   const fuori: SvegliatoDaNotizia[] = [];
   for (const g of giri) {
     if (!g || typeof g !== "object") continue;
-    const { quando, svegliati } = g as { quando?: unknown; svegliati?: unknown };
+    const { quando, svegliati, evento } = g as { quando?: unknown; svegliati?: unknown; evento?: unknown };
     if (!Array.isArray(svegliati)) continue;
     const t = istanteRoma(typeof quando === "string" ? quando : "");
+    // Il padrone di un cambiamento visto da una sveglia l'ha svegliato la sveglia, non la notizia: lo contano già le righe
+    // della coda. Non lo si frena una seconda volta (ingresso unico, 11/12/2026). I colleghi del giro invece sì.
+    const ev = evento && typeof evento === "object" ? (evento as { chiave?: unknown; responsabili?: unknown }) : null;
+    const padroni = ev && typeof ev.chiave === "string" && CHIAVE_VALIDA.test(ev.chiave) && Array.isArray(ev.responsabili) ? new Set(ev.responsabili.filter((x): x is string => typeof x === "string").map((x) => x.trim())) : null;
     for (const x of svegliati) {
       const senior = x && typeof x === "object" ? (x as { senior?: unknown }).senior : null;
-      if (typeof senior === "string" && senior.trim()) fuori.push({ senior: senior.trim(), ms: Number.isFinite(t) ? t : Number.POSITIVE_INFINITY });
+      if (typeof senior !== "string" || !senior.trim() || padroni?.has(senior.trim())) continue;
+      fuori.push({ senior: senior.trim(), ms: Number.isFinite(t) ? t : Number.POSITIVE_INFINITY });
     }
   }
   return fuori;
@@ -591,8 +617,10 @@ export function inizioFinestraSveglia(adesso: Date): string {
  * (G1 del collaudo: il fatto di adesso batte il lavoro di ieri; prima vinceva il più vecchio, cioè il lavoro):
  * rosso da segnale > rosso dalla caccia > giallo da segnale > promessa scaduta > passaggio > altro giallo.
  */
-export function priorita(c: Pick<Candidato, "origine" | "colore">): number {
+export function priorita(c: Pick<Candidato, "origine" | "colore"> & { radice?: string | null }): number {
   if (c.colore === "rosso") return c.origine === "segnale" ? 0 : 1;
+  // I segnali di fondo passano per ultimi: prendono un posto giallo solo se nessun lavoro più vicino alla cassa lo vuole.
+  if (c.origine === "segnale" && c.radice != null && SEGNALI_DI_FONDO.has(c.radice)) return 6;
   if (c.origine === "segnale") return 2;
   if (c.origine === "promessa") return 3;
   if (c.origine === "passaggio") return 4;
@@ -715,17 +743,44 @@ function trovaSveglia(registro: readonly VoceRegistro[], senior: string, rif: Ca
   return registro.find((v) => v.senior === senior)?.sveglie.find((s) => s.id === rif.id && s.fonte === rif.fonte) ?? null;
 }
 
-/** Le istruzioni all'AD: affidare, ricontrollare, preparare senza mandare, chiudere con le righe della casella. */
+/**
+ * Il cambiamento di un lavoro scelto, pronto per il giro della notizia (`cervello/notizia.mjs piano --evento`). Lo stesso
+ * lavoro dà sempre lo stesso cambiamento: la chiave è quella della sveglia, il titolo è quello del lavoro. Il padrone è il
+ * senior svegliato. Testi letti dai dati: viaggiano in JSON e l'AD li scrive con lo strumento Write, mai in un comando.
+ */
+export type EventoNotizia = { chiave: string; titolo: string; da: string; responsabili: string[]; perche: string };
+export function eventoDelLavoro(k: Pick<Scelto, "chiave" | "senior" | "titolo" | "fonte" | "perche">): EventoNotizia {
+  const titolo = pulisci(k.titolo, 300);
+  const da = pulisci(k.fonte, 200);
+  return {
+    chiave: k.chiave,
+    titolo: Array.from(titolo).length >= 3 ? titolo : `Lavoro ${k.chiave}`,
+    da: Array.from(da).length >= 3 ? da : "la sveglia dei senior",
+    responsabili: [k.senior],
+    perche: pulisci(k.perche, 800),
+  };
+}
+
+/** La riga del compito che porta il cambiamento: l'AD la copia così com'è nel file del giro della notizia. */
+export const RIGA_EVENTO = "Il cambiamento per il giro della notizia:";
+
+/**
+ * Le istruzioni all'AD. Dall'ingresso unico (Nicola, 11/12/2026: «deve mettere a lavoro TUTTI i senior che hanno a che
+ * fare con quel dato») ogni lavoro scelto passa dal giro della notizia: lo fa il padrone, e lo sanno tutti quelli che
+ * c'entrano. Poi affidare, ricontrollare, preparare senza mandare, chiudere con le righe della casella e il giro.
+ */
 export const ISTRUZIONI_SVEGLIA = [
   "Come procedi:",
-  "1. Affida a ogni senior qui sopra il suo blocco con lo strumento Task (subagent_type col suo nome), tutti insieme in parallelo.",
-  "2. Ogni senior prima ricontrolla che il motivo sia ancora vero: se non lo è più, lo dice e si ferma.",
-  "3. Fa da solo analisi, bozze e proposte, e consegna il lavoro finito, non la descrizione di cosa farebbe.",
-  "4. Quello che tocca clienti, negozi, soldi o legale lo prepara completo sotto «DA FIRMARE:» (testo esatto, destinatario, canale) e non lo manda.",
-  "5. Il lavoro pesante si fa solo sui negozi veri: per un negozio di prova o non confermato, solo bozze neutre.",
-  "6. Ogni senior chiude con «PRESO: @nome · t-… entro AAAA-MM-GG · perché» o «CHIUSO: @nome · t-… · com'è finita» e, se vede altro da fare, «TROVATO: …». " +
-    "Un TROVATO scritto qui non sveglia nessuno: resta nella casella, per il giro e per Nicola. Per questo un lavoro nuovo va solo nella riga TROVATO, non nel registro dei lavori trovati.",
-  "7. Il tempo è poco: la risposta deve partire entro 25 minuti dall'inizio. Se un senior non ha finito, consegna quello che c'è e scrivi chi manca.",
+  `1. Ogni lavoro qui sopra è un cambiamento: prima di affidarlo fai il giro della notizia, così lo sanno tutti i senior che c'entrano e non solo il padrone. Per ogni riga «${RIGA_EVENTO}» scrivi il JSON di quella riga, così com'è, nel file /tmp/evento-N.json (N = 1, 2, 3…) con lo strumento Write, mai con un comando della shell: dentro ci sono testi letti dai dati. Poi lancia node cervello/notizia.mjs piano --evento /tmp/evento-N.json --parole "<da 2 a 4 parole che descrivono il cambiamento>" --salva /tmp/piano-N.json. Le parole le scegli tu: quelle che un senior avrebbe scritto in una card su questo argomento, mai il solo nome di un negozio.`,
+  "2. Affida con lo strumento Task (subagent_type col nome del senior), tutti insieme in parallelo: al padrone il suo blocco di questa sveglia; a ogni altro senior del campo «compiti» del piano il suo testo. Un senior che compare in più piani lo svegli una volta sola, con tutti i suoi testi. Se il piano dice che il cambiamento ha già il suo giro, lavora solo il padrone e il giro non si rifà.",
+  "3. Ogni senior prima ricontrolla che il motivo sia ancora vero: se non lo è più, lo dice e si ferma.",
+  "4. Fa da solo analisi, bozze e proposte, e consegna il lavoro finito, non la descrizione di cosa farebbe.",
+  "5. Quello che tocca clienti, negozi, soldi o legale lo prepara completo sotto «DA FIRMARE:» (testo esatto, destinatario, canale) e non lo manda.",
+  "6. Il lavoro pesante si fa solo sui negozi veri: per un negozio di prova o non confermato, solo bozze neutre.",
+  "7. Il padrone chiude con «PRESO: @nome · t-… entro AAAA-MM-GG · perché» o «CHIUSO: @nome · t-… · com'è finita» e, se vede altro da fare, «TROVATO: …». " +
+    "Un TROVATO scritto qui non sveglia nessuno: resta nella casella, per il giro e per Nicola. Lo stesso vale per una riga scritta adesso nel registro dei lavori trovati o una PASSO-A nella Sala: per questo un lavoro nuovo va solo nella riga TROVATO.",
+  "8. Chiudi ogni giro: le risposte in /tmp/esiti-N.json, così: [{\"senior\": \"...\", \"esito\": \"...\"}], poi node cervello/notizia.mjs chiudi --piano /tmp/piano-N.json --esiti /tmp/esiti-N.json. Senza la risposta del padrone il giro non si chiude. Il registro dei giri va nella PR, con il resto del lavoro.",
+  "9. Il tempo è poco: la risposta deve partire entro 25 minuti dall'inizio. Se al minuto 18 manca la risposta di qualcuno, non chiudere e non buttare niente: copia /tmp/piano-N.json in MyCity-Vault/90-Memoria-AI/giri-in-sospeso/ e le risposte arrivate accanto, mettili nella PR e scrivi chi manca. Consegna quello che c'è.",
 ].join("\n");
 
 /** Il testo del compito (la parte dopo «Il compito:»). */
@@ -742,12 +797,14 @@ export function compitoSveglia(scelti: readonly Scelto[], registro: readonly Voc
       righe.push(`  Fonte: ${k.fonte}.`);
       const sv = trovaSveglia(registro, k.senior, k.sveglia);
       if (sv) righe.push(`  La sua sveglia: ${sv.fa} Da solo: ${sv.da_solo} Alla firma di Nicola: ${sv.per_firma}`);
+      righe.push(`  ${RIGA_EVENTO} ${JSON.stringify(eventoDelLavoro(k))}`);
     }
     return righe.join("\n");
   });
   return [
     `La sveglia dei senior ha svegliato ${nomi}: c'è un lavoro vero che si può fare adesso. ` +
-      "L'ha voluta Nicola il 10/12/2026: i senior non restano accesi ad aspettare, si svegliano solo quando un segnale vero è scattato.",
+      "L'ha voluta Nicola il 10/12/2026: i senior non restano accesi ad aspettare, si svegliano solo quando un segnale vero è scattato. " +
+      "Dall'11/12 ogni lavoro è anche una notizia: oltre al padrone, si svegliano i senior che c'entrano.",
     "",
     ...blocchi,
     "",
@@ -807,4 +864,49 @@ export function ultimeSveglie(righe: readonly RigaCoda[], quante = 10): SvegliaD
         partita: !nonPartita(r),
       };
     });
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ⑦ IL SITO CAMBIATO (ingresso unico, 11/12/2026)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type CommitSito = { sha: string; titolo: string; quando: string };
+
+/** Quanto indietro si guarda la prima volta, o quando la sveglia di ieri è fuori dalle 24 ore della coda. */
+export const ORE_SITO = 48;
+
+/** Il giorno di Piacenza (AAAA-MM-GG) di un istante. */
+export function giornoRoma(d: Date): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+}
+
+/**
+ * Il segnale «sito-cambiato» per release-manager: i cambi entrati nel ramo main del sito dall'ultima sveglia del sito (o
+ * dalle ultime 48 ore). Uno al giorno: la firma è il giorno di Piacenza, e la stessa chiave non risveglia per 24 ore.
+ * Nessun cambio nuovo, nessun segnale. Solo il repository del sito: le unioni di ad-mycity scritte dalla macchina stessa
+ * farebbero un giro che si ricarica da solo (scorciatoia 49).
+ */
+export function segnaleDelSito(commit: readonly CommitSito[] | null, passate: readonly SvegliaPassata[], adesso: Date): Segnale | null {
+  if (!commit?.length) return null;
+  const ora = adesso.getTime();
+  const delSito = passate.filter((p) => p.chiavi.some((k) => k.startsWith(`${radiceSegnale("sito-cambiato")}:`)) && Number.isFinite(p.ms));
+  const da = delSito.length ? Math.max(...delSito.map((p) => p.ms)) : ora - ORE_SITO * 3_600_000;
+  const visti = new Set<string>();
+  const nuovi = commit.filter((c) => {
+    const t = Date.parse(c.quando);
+    if (!Number.isFinite(t) || t <= da || t > ora + 5 * 60_000 || visti.has(c.sha)) return false;
+    visti.add(c.sha);
+    return true;
+  });
+  if (!nuovi.length) return null;
+  const n = nuovi.length;
+  // Solo la prima riga del messaggio: il corpo di un commit può essere lungo, e resta un dato.
+  const titoli = nuovi.map((c) => pulisci(String(c.titolo ?? "").split("\n", 1)[0], 90)).filter(Boolean);
+  return {
+    id: "sito-cambiato",
+    colore: "giallo",
+    firma: giornoRoma(adesso),
+    titolo: `Nel sito vero ${n === 1 ? "è entrato un cambio" : `sono entrati ${n} cambi`} dall'ultima volta`,
+    cosa_fare: pulisci(`Scrivi le note di versione e controlla che si possa tornare indietro. I cambi: ${titoli.join("; ")}`, MAX_COSA_FARE),
+  };
 }

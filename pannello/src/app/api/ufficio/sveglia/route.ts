@@ -3,6 +3,7 @@ import { difesaEsitoCompito } from "@/lib/serratura";
 import { cambiaCompitoUfficioSeStato, creaLavoroEsito, leggiCompitiUfficioColSegno } from "@/lib/store";
 import { leggiCaccia } from "@/lib/ufficio/caccia-server";
 import { readVaultFile } from "@/lib/vault";
+import { cambiRecentiDelSito } from "@/lib/github";
 import squadra from "@/lib/ufficio/squadra.json";
 import sveglie from "@/lib/ufficio/sveglie.json";
 import {
@@ -10,6 +11,7 @@ import {
   LIMITE_RIGHE,
   MINUTI_DOPO_NON_PARTITA,
   MOTIVO,
+  ORE_SITO,
   PERCORSO_GIRI_NOTIZIA,
   SEGNO_SVEGLIA,
   candidatiSveglia,
@@ -18,6 +20,7 @@ import {
   leggiRichiestaSveglia,
   preparaSveglia,
   scegliSveglie,
+  segnaleDelSito,
   sveglieNellaCoda,
   sveglieNonPartite,
   type VoceRegistro,
@@ -92,9 +95,11 @@ async function sveglia(req: NextRequest, r: Extract<ReturnType<typeof leggiRichi
   // La caccia e i giri della notizia, insieme e al massimo in 8 secondi. Un verbale della notizia che non si legge non
   // frena nessuno (giunta 3b del contratto, accordo con la sessione della notizia del 10/12).
   const inizio = Date.now();
-  const [caccia, giriNotizia] = await Promise.all([
+  // I cambi del sito (ingresso unico, 11/12): GitHub che non risponde non ferma la sveglia, il segnale semplicemente non c'è.
+  const [caccia, giriNotizia, cambiSito] = await Promise.all([
     entro(ATTESA_CACCIA_MS, leggiCaccia(inizio)),
     entro(ATTESA_CACCIA_MS, readVaultFile(PERCORSO_GIRI_NOTIZIA)),
+    entro(ATTESA_CACCIA_MS, cambiRecentiDelSito(new Date(inizio - ORE_SITO * 3_600_000).toISOString())),
   ]);
 
   // La coda si legge DOPO la caccia (M1 del collaudo): fra questa lettura e la scrittura c'è solo la scelta, che è
@@ -108,9 +113,13 @@ async function sveglia(req: NextRequest, r: Extract<ReturnType<typeof leggiRichi
     return NextResponse.json({ ok: false, error: `nella coda ci sono almeno ${LIMITE_RIGHE} sveglie nelle ultime 24 ore: i conti non sono interi, nessuna sveglia` }, { status: 503 });
   }
 
-  const { candidati, scartati: primi, avvisi } = candidatiSveglia({ segnali: r.segnali, caccia, registro: REGISTRO, adesso });
+  const passate = sveglieNellaCoda(righe);
+  // Il sito cambiato va in fondo ai segnali: a parità di priorità passano prima quelli della sentinella.
+  const sito = segnaleDelSito(cambiSito, passate, adesso);
+  const segnali = sito && !r.segnali.some((x) => x.id === sito.id) ? [...r.segnali, sito] : r.segnali;
+  const { candidati, scartati: primi, avvisi } = candidatiSveglia({ segnali, caccia, registro: REGISTRO, adesso });
   const nonPartite = sveglieNonPartite(righe);
-  const scelta = scegliSveglie({ candidati, passate: sveglieNellaCoda(righe), nonPartite, adesso, gruppo: r.gruppo, notizie: leggiGiriNotizia(giriNotizia) });
+  const scelta = scegliSveglie({ candidati, passate, nonPartite, adesso, gruppo: r.gruppo, notizie: leggiGiriNotizia(giriNotizia) });
   const base = {
     prova: r.prova,
     gruppo: r.chi,

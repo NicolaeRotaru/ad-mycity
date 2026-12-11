@@ -164,3 +164,29 @@ export async function readMarketplaceFile(path: string): Promise<string> {
     ? res.contenuto + `\n\n[...troncato, file lungo ${res.lunghezza} caratteri]`
     : res.contenuto;
 }
+
+/**
+ * I cambi entrati nel ramo principale del sito da un istante (ISO), dal più nuovo: sha, prima riga del messaggio, data.
+ * Per la sveglia dei senior (segnale «sito-cambiato», ingresso unico dell'11/12/2026). null = GitHub non collegato o
+ * non risponde: la sveglia va avanti senza.
+ */
+export async function cambiRecentiDelSito(dalIso: string): Promise<{ sha: string; titolo: string; quando: string }[] | null> {
+  const cfg = getConfig();
+  if (!cfg) return null;
+  try {
+    const dati = await gh<{ sha?: unknown; commit?: { message?: unknown; committer?: { date?: unknown } } }[]>(
+      cfg.token,
+      `/repos/${cfg.owner}/${cfg.repo}/commits?sha=${encodeURIComponent(cfg.branch)}&since=${encodeURIComponent(dalIso)}&per_page=50`,
+    );
+    if (!Array.isArray(dati)) return null;
+    return dati
+      .map((c) => ({
+        sha: typeof c?.sha === "string" ? c.sha : "",
+        titolo: typeof c?.commit?.message === "string" ? c.commit.message.split("\n", 1)[0] : "",
+        quando: typeof c?.commit?.committer?.date === "string" ? c.commit.committer.date : "",
+      }))
+      .filter((c) => c.sha && c.quando);
+  } catch {
+    return null;
+  }
+}

@@ -1,13 +1,22 @@
 {
-  "data": "2026-12-11 10:32",
-  "esito": "ok",
-  "copertura": 3358,
+  "data": "2026-12-11 20:33",
+  "esito": "incoerenze",
+  "copertura": 3360,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
   "fatti_totali": 110,
-  "cacce_aperte": 222,
-  "file_scansionati": 3358,
-  "incoerenze": [],
+  "cacce_aperte": 224,
+  "file_scansionati": 3360,
+  "incoerenze": [
+    {
+      "fatto": "squadra.tetto-notizia",
+      "pattern": "da sola fino a 8 senior",
+      "valore_nuovo": "Quando cambia qualcosa, l'AD sveglia sempre, senza limite, chi ha un legame vero con il dato: i responsabili e chi ha una card o un lavoro in sospeso sull'argomento. Chi è pescato solo da una parola nel kit, nel quaderno o nel mansionario, o aggiunto come contributo, si sveglia fino a 8 senior per notizia; oltre, l'AD chiede prima a Nicola. Il giro lo prepara cervello/notizia.mjs.",
+      "file": "MyCity-Vault/07-Agenti/kit/capo-del-personale-KIT.md",
+      "riga": 81,
+      "testo": "da sola fino a 8 senior. Rispondere vuol dire che la porta funziona; **non** è il lavoro vero del mese, perché di solito"
+    }
+  ],
   "cacce": [
     {
       "fatto": "ad.uso-e-crediti",
@@ -1300,6 +1309,18 @@
       "copie_trovate": 0
     },
     {
+      "fatto": "squadra.tetto-notizia",
+      "pattern": "da sola fino a 8 senior",
+      "dal": "2026-12-11 20:33",
+      "copie_trovate": 1
+    },
+    {
+      "fatto": "squadra.tetto-notizia",
+      "pattern": "Quando cambia un fatto, l'AD sveglia da sola fino a 8 senior per notizia: i responsabili del fatto, chi ha una card o un lavoro in sospeso su quell'argomento, chi ci lavorerà e chi può dare un contributo. Se ne servono più di 8, chiede prima a Nicola. Il giro lo prepara cervello/notizia.mjs.",
+      "dal": "2026-12-11 20:33",
+      "copie_trovate": 0
+    },
+    {
       "fatto": "sito.pulsante-genera",
       "pattern": "al massimo 10 volte al mese nella versione gratis",
       "dal": "2026-12-10 22:13",
@@ -1354,5 +1375,5 @@
     "MyCity-Vault/90-Memoria-AI/giri-in-sospeso/",
     "memoria-squadra/"
   ],
-  "istruzioni": "Memoria coerente: nessuna copia vecchia nei file vivi."
+  "istruzioni": "Riscrivi ogni file elencato col valore nuovo del fatto, poi riesegui `node cervello/coerenza-fatti.mjs` finché passa. Le cacce con 0 copie sono bonificate: chiudile con `chiudi-caccia <id>`."
 }
