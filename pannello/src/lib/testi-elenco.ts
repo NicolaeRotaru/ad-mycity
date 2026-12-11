@@ -161,3 +161,31 @@ export function idsDaPrecaricareInElenco(
   const tetto = Number.isFinite(max) && max > 0 ? Math.round(max) : MAX_PRECARICO;
   return [...new Set(out)].slice(0, tetto);
 }
+
+/**
+ * AR-736 — quali righe chieste al precarico vanno RIMESSE IN CODA.
+ *
+ * Il precarico segna le righe come «già chieste» prima di leggerle, perché la lista si rilegge ogni
+ * otto secondi e senza il segno le chiederebbe a ogni giro. Il segno si toglieva solo se non tornava
+ * NIENTE: con dieci righe chieste e otto tornate, le due mancanti restavano segnate e mute fino al
+ * ricaricamento della pagina.
+ *
+ * Qui il confronto si fa riga per riga. Torna in coda solo chi non è arrivato affatto. Chi è arrivato
+ * VUOTO no: un lavoro che davvero non ha testo, richiesto ogni otto secondi, sarebbe il difetto opposto.
+ * Le righe tornate senza essere state chieste non contano, e l'ordine resta quello della domanda.
+ */
+export function idsDaRimettereInCoda(
+  chiesti: readonly string[] | null | undefined,
+  tornati: ReadonlyArray<{ id?: unknown } | null | undefined> | null | undefined,
+): string[] {
+  const arrivati = new Set<string>();
+  for (const r of Array.isArray(tornati) ? tornati : []) {
+    if (r && typeof r.id === "string" && r.id) arrivati.add(r.id);
+  }
+  const fuori: string[] = [];
+  for (const id of Array.isArray(chiesti) ? chiesti : []) {
+    if (typeof id !== "string" || !id || arrivati.has(id) || fuori.includes(id)) continue;
+    fuori.push(id);
+  }
+  return fuori;
+}

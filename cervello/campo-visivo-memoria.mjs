@@ -49,6 +49,8 @@ import { AD_ROOT } from "./git-github.mjs";
 // sono due numeri che si allontanano: è già successo in questa casa, e il commento che sta accanto a
 // `TETTO_TESTO` lo racconta.
 import { TETTO_TESTO, tettoDi } from "./cancello-stop.mjs";
+// I file che hanno una rotazione sua (`peso-contesto.mjs --ruota`): per loro un eccesso non è debito.
+import { ROTAZIONE } from "./peso-contesto.mjs";
 // Il campo di ogni file, detto in parole: chi legge «supera i 200000» con la coda a 300.000 crede a un buco che non c'è.
 const CAMPI_IN_PAROLE = `il suo campo (${TETTO_TESTO} caratteri; la coda AZIONI-IN-ATTESA ${tettoDi("AZIONI-IN-ATTESA.md")})`;
 
@@ -120,12 +122,31 @@ export function puntoCieco(misure = [], { campo = null, esenti = ESENTI } = {}) 
  * Zero fuori campo è la cura, non un tetto rispettato: quando il controllo vede tutto, il tetto
  * smette di servire e il verdetto è verde senza condizioni.
  */
-export function verdettoCampoVisivo({ fuoriCampo = 0, sopra = [], tetto = null, campo = null } = {}) {
+/** I nomi dei testi vivi che hanno una rotazione: STATO, SALA-OPERATIVA, RITMO. */
+export const RUOTABILI = Object.keys(ROTAZIONE).map((r) => r.split("/").pop());
+
+/**
+ * AR-808 — IL FRENO CHE RESTA. «Ogni blocco che entra deve far uscire il vecchio, o la scrittura non
+ * parte.» Per un file che ha la sua rotazione un eccesso non è debito ereditato da contare sotto un
+ * tetto: è una rotazione che nessuno ha fatto, e si cura con un comando. Quindi è violazione anche se
+ * il tetto del lotto è più alto — il cancello si ferma finché il vecchio non è uscito. Per gli altri
+ * testi (un referto, la coda) resta la regola di sempre: il debito si conta, la crescita si blocca.
+ */
+export function verdettoCampoVisivo({ fuoriCampo = 0, sopra = [], tetto = null, campo = null, ruotabili = RUOTABILI } = {}) {
   const limite = campo === null || campo === undefined ? CAMPI_IN_PAROLE : `i ${campo} caratteri`;
   if (fuoriCampo === 0) {
     return { esito: "ok", motivo: `nessun testo vivo supera ${limite}: il controllo dei testi peggiorati li legge tutti interi` };
   }
   const quali = sopra.map((s) => `${s.nome} (+${s.eccesso})`).join(" · ");
+  const daRuotare = sopra.filter((s) => ruotabili.includes(s.nome));
+  if (daRuotare.length) {
+    return {
+      esito: "violazione",
+      motivo:
+        `${daRuotare.map((s) => `${s.nome} (+${s.eccesso})`).join(" · ")} è oltre ${limite}, e ha una rotazione sua: ` +
+        `non è debito da contare, è vecchio che non è uscito. Prima di scrivere ancora: node cervello/peso-contesto.mjs --ruota`,
+    };
+  }
   if (tetto === null || tetto === undefined) {
     return { esito: "debito", motivo: `${fuoriCampo} caratteri di memoria viva fuori dal campo visivo — ${quali} (nessun tetto ancora fissato)` };
   }

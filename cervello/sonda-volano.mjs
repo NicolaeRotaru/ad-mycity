@@ -23,9 +23,12 @@ import { esperimentoProvaApprendimento, esperimentiNonTestati } from "./esperime
 import { provaSoddisfatta } from "./prove-regole.mjs";
 import { mediaCoperta, perLoStorico } from "./misura-parziale.mjs";
 import { msDaTimbro } from "./ora-piacenza.mjs";
+import { contaDifetti } from "./stati-cantiere.mjs"; // AR-726: il conto dei difetti ha UNA casa
 
 const JSON_MODE = process.argv.includes("--json");
-const VAULT = join(AD_ROOT, "MyCity-Vault/90-Memoria-AI/auto-coscienza");
+// Deviabile per le prove (AR-726): la sonda va eseguita intera su un registro finto, senza scrivere
+// nella radiografia vera.
+const VAULT = process.env.SONDA_VOLANO_VAULT || join(AD_ROOT, "MyCity-Vault/90-Memoria-AI/auto-coscienza");
 const RAD_PATH = join(VAULT, "auto-radiografia.json");
 const STORICO_PATH = join(VAULT, "storico-salute.json");
 const APP_PATH = join(VAULT, "apprendimento.json");
@@ -158,6 +161,72 @@ export function votoPerLoStorico(rad, serie = []) {
 }
 
 /**
+ * AR-576 — IL TREND SI CALCOLA DALLA SERIE, NON SI COPIA DA UN CAMPO SCRITTO A MANO.
+ *
+ * Il 12/8 il voto è sceso da 45 a 4 in un giorno e `auto-radiografia.json` diceva trend «=»: quel
+ * campo lo scriveva la radiografia completa una volta, e nessuno lo ricalcolava più. Il Pannello
+ * mostrava a Nicola un precipizio con sopra scritto «stabile». Qui il trend nasce dagli ultimi due
+ * GIORNI dello storico, e due voti su scale diverse (radiografia completa contro media dei pilastri)
+ * non si confrontano: si dice «scala cambiata», non un numero che mischia due metri.
+ *
+ * PURA. Il testo resta corto e senza punteggiatura, come lo vuole la riga del Pannello.
+ */
+export const TREND_SOGLIA_PUNTI = 3;
+
+const scalaDelVoto = (p) => {
+  const c = p?.voto_copertura;
+  if (c === null || c === undefined || String(c).trim() === "") return null;
+  if (String(c) === "radiografia") return "radiografia";
+  return /^\d+\/\d+$/.test(String(c)) ? "pilastri" : String(c);
+};
+
+export function trendSalute(serie, { soglia = TREND_SOGLIA_PUNTI } = {}) {
+  // Solo i punti MISURATI: un voto riportato (auto-fix che ricopia l'ultimo noto, o una sonda che non
+  // ha potuto misurare) non è un'osservazione nuova, e confrontarlo farebbe nascere un «=» finto.
+  const misurato = (p) => p.voto_riportato !== true && p.voto_misurato !== false;
+  const punti = (Array.isArray(serie) ? serie : []).filter((p) => p && p.data && misurato(p));
+  const ultimo = punti[punti.length - 1];
+  if (!ultimo) return { trend: "n/d", motivo: "nello storico non c'è nessun voto misurato" };
+  const giorno = (p) => String(p.data).slice(0, 10);
+  const prima = [...punti].reverse().find((p) => giorno(p) < giorno(ultimo));
+  if (!prima) return { trend: "n/d", motivo: "nello storico c'è un giorno solo: non c'è un prima con cui confrontare" };
+  const a = Number(prima.voto_salute);
+  const b = Number(ultimo.voto_salute);
+  const base = { da: { data: giorno(prima), voto: a }, a: { data: giorno(ultimo), voto: b } };
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return { trend: "n/d", ...base, motivo: "uno dei due voti non è un numero" };
+  const sa = scalaDelVoto(prima);
+  const sb = scalaDelVoto(ultimo);
+  const delta = Math.round(b - a);
+  if (sa === null || sb === null) {
+    return { trend: "scala non dichiarata", ...base, delta, motivo: `da ${a} a ${b}, ma uno dei due voti non dice su che scala è stato fatto: non li confronto` };
+  }
+  if (sa !== sb) {
+    return { trend: "scala cambiata", ...base, delta, motivo: `da ${a} (${sa}) a ${b} (${sb}): due scale diverse non si confrontano` };
+  }
+  if (Math.abs(delta) < soglia) return { trend: "=", ...base, delta, motivo: `da ${a} a ${b}: meno di ${soglia} punti` };
+  return { trend: delta > 0 ? `↑ +${delta}` : `↓ ${delta}`, ...base, delta, motivo: `da ${a} a ${b} sulla stessa scala (${sb})` };
+}
+
+/**
+ * Lo storico col punto nuovo e il trend ricalcolato su quello storico. PURA: `main` la chiama e poi
+ * scrive i due file. Il punto nuovo entra solo se cambia qualcosa di decidibile (stesso dedup di
+ * prima); il trend si scrive SEMPRE, perché un trend vecchio è esattamente la bugia di AR-576.
+ *
+ * @returns {{ serie: object[], scriviStorico: boolean, trend: object }}
+ */
+export function storicoETrend({ serie = [], nuovoSnap }) {
+  const ultimoSnap = serie[serie.length - 1];
+  const cambia =
+    !ultimoSnap ||
+    ultimoSnap.data !== nuovoSnap.data ||
+    ultimoSnap.nota !== nuovoSnap.nota ||
+    (ultimoSnap.firma ?? "") !== (nuovoSnap.firma ?? "") ||
+    ultimoSnap.voto_salute !== nuovoSnap.voto_salute;
+  const nuova = cambia ? [...serie, nuovoSnap].slice(-90) : serie;
+  return { serie: nuova, scriviStorico: cambia, trend: trendSalute(nuova) };
+}
+
+/**
  * Da un timbro di Piacenza all'istante vero. `null` se non si legge.
  *
  * L'offset era scritto a mano (`+02:00`): l'ora legale, vera da fine marzo a fine ottobre e falsa
@@ -180,6 +249,20 @@ export function oreFa(dataStr) {
   const d = parsePiacenza(dataStr);
   if (!d || Number.isNaN(d.getTime())) return Infinity;
   return (Date.now() - d.getTime()) / 3600000;
+}
+
+/**
+ * AR-726 — QUANTI DIFETTI RESTANO SI CONTA DALLA LISTA, NON DAL RIASSUNTO SCRITTO NEL FILE.
+ *
+ * La sonda leggeva `cantiere.meta.aperti` e `cantiere.meta.chiusi`: numeri scritti dentro il registro
+ * da chi l'ha toccato per ultimo, con la sua definizione. Il 15/8 `meta.aperti` contava solo le schede
+ * etichettate «aperto» (184) mentre il lavoro che restava era 240 — e la sonda scriveva nello storico
+ * il numero piccolo, dalla parte comoda. Qui si chiede a `contaDifetti` (stati-cantiere.mjs), come fanno
+ * gli altri scrittori: `da_fare` = tutto ciò che non è chiuso. Una lista illeggibile dà `null`, non zero.
+ */
+export function contiDelCantiere(cantiere) {
+  const c = contaDifetti(cantiere?.difetti);
+  return { aperti: c.da_fare, chiusi: c.chiusi, letto: c.letto, motivo: c.motivo };
 }
 
 function main() {
@@ -211,7 +294,8 @@ function main() {
   const finestraGg = 14; // AR-052: finestra di recency (giorni)
   const oreFinestra = finestraGg * 24;
   const tasso = Number(app.meta?.tasso_applicazione ?? 0);
-  const difettiChiusi = Number(cantiere.meta?.chiusi ?? 0); // all-time, per storico/output
+  const contiCantiere = contiDelCantiere(cantiere); // AR-726: dalla lista, mai dal meta del file
+  const difettiChiusi = contiCantiere.chiusi; // all-time, per storico/output
   const difettiCantiere = Array.isArray(cantiere.difetti) ? cantiere.difetti : [];
   const difettiChiusiRecenti = difettiCantiere.filter(
     (d) => d && d.stato === "chiuso" && oreFa(d.chiuso_il) <= oreFinestra
@@ -367,8 +451,6 @@ function main() {
   rad.sonda = sonda;
   rad.sonda_meta = { giri_tasso_basso: giriTassoBasso, aggiornato: quando };
 
-  writeJson(RAD_PATH, rad);
-
   // La SERIE storica resta sulla scala del voto completa (media dei 12 pilastri) per coerenza:
   // il voto_provvisorio (scala cantiere) viaggia come campo diagnostico a parte, non mescolato.
   // Baco 2026-07-07: la completa aveva scritto voto_salute_architettura=0 e ogni sonda ha copiato
@@ -378,8 +460,7 @@ function main() {
   // copertura fin dentro lo snapshot — un voto calcolato su 3 dimensioni di 8 non passa più per un
   // voto sull'intera macchina. Vedi votoPilastri()/votoPerLoStorico() in cima al file.
   const voto = misuraVoto.voto;
-  const difettiAperti = cantiere.meta?.aperti ?? apertiDifetti.length;
-  const ultimoSnap = storico.serie?.[storico.serie.length - 1];
+  const difettiAperti = contiCantiere.aperti; // AR-726: tutto ciò che non è chiuso, contato adesso
   const oggi = quando.slice(0, 10);
   const nuovoSnap = {
     data: oggi,
@@ -401,17 +482,14 @@ function main() {
     nota: sonda.nota,
   };
   // Dedup del punto storico: nuovo snapshot solo se cambia lo stato DECIDIBILE (firma) o il voto —
-  // non un punto identico a ogni giro su condizione invariata.
-  if (
-    !ultimoSnap ||
-    ultimoSnap.data !== oggi ||
-    ultimoSnap.nota !== sonda.nota ||
-    (ultimoSnap.firma ?? "") !== saluteFirma ||
-    ultimoSnap.voto_salute !== voto
-  ) {
-    storico.serie = storico.serie || [];
-    storico.serie.push(nuovoSnap);
-    if (storico.serie.length > 90) storico.serie = storico.serie.slice(-90);
+  // non un punto identico a ogni giro su condizione invariata. AR-576: e il trend della radiografia
+  // si ricalcola da quello storico a ogni giro, invece di restare il «=» scritto a mano l'11/8.
+  const st = storicoETrend({ serie: storico.serie || [], nuovoSnap });
+  rad.trend = st.trend.trend;
+  rad.trend_calcolato = { ...st.trend, quando, da: "storico-salute.json (cervello/sonda-volano.mjs)" };
+  writeJson(RAD_PATH, rad);
+  if (st.scriviStorico) {
+    storico.serie = st.serie;
     writeJson(STORICO_PATH, storico);
   }
 

@@ -45,6 +45,7 @@ import {
   shAttiVeri,
   sommaTorna,
 } from "../atti-veri.mjs";
+import { statoDi } from "../stati-cantiere.mjs";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const leggi = (rel) => readFileSync(join(REPO, rel), "utf8");
@@ -251,19 +252,31 @@ prova("⑤ `eChiusa` e `eChiuso` concordano su ogni stato che esiste davvero", (
   }
 });
 
-prova("⑤ l'UNICO punto in cui le due divergono è dichiarato — e il Pannello si contraddice da solo", () => {
-  // Trovato da questa prova, non ricordato. `eChiuso` del Pannello NON toglie gli spazi, ma il suo
-  // stesso `contaDifetti` li toglie per fare `per_stato`. Su una scheda scritta `" chiuso "` la
-  // stessa funzione la conta chiusa in una colonna e da fare nel totale. Qui la regola giusta è
-  // togliere gli spazi (uno spazio in un JSON è un refuso, non un altro stato), quindi le due
-  // divergono APPOSTA finché `pannello/src/lib/cantiere-snello.ts` — che non è di questa corsia —
-  // non viene allineato. Il giorno che lo sarà, questo caso diventa rosso e l'esenzione va tolta.
+prova("⑤ una regola sola anche sugli stati scritti male: cervello e Pannello non divergono più (AR-727)", () => {
+  // Fino all'11/12 qui c'era un'esenzione: `eChiuso` del Pannello non toglieva gli spazi, `eChiusa`
+  // del cervello sì, e questa prova pinzava le DUE risposte opposte. Adesso la regola è una: chiusa
+  // vuol dire `statoDi(d) === "chiuso"`, e `statoDi` toglie gli spazi in tutte e due le case.
+  // Il caso scomodo non è lo stato pulito (716 schede su 716 lo sono): è il refuso che arriva da
+  // solo, una scheda scritta a mano con uno spazio, una tabulazione, un a capo incollato.
+  const sporchi = [
+    " chiuso ", "chiuso ", " chiuso", "\tchiuso", "chiuso\n", "\r\nchiuso\r\n", "\u00a0chiuso\u00a0",
+    " aperto ", "in-corso\n", " da-riverificare", "Chiuso", " CHIUSO ", "chiuso.", "chiu so", "   ", "",
+    null, undefined, 0, 1, true, "chiusa",
+  ];
+  for (const stato of sporchi) {
+    const d = stato === undefined ? {} : { stato };
+    assert.equal(pannello.statoDi(d), statoDi(d), `statoDi diverso su ${JSON.stringify(stato)}`);
+    assert.equal(pannello.eChiuso(d), eChiusa(d), `eChiuso/eChiusa diversi su ${JSON.stringify(stato)}`);
+  }
+  // Il verso giusto, detto col caso che costava: uno spazio non cambia lo stato, da nessuna parte.
   const conSpazi = { stato: " chiuso " };
   assert.equal(eChiusa(conSpazi), true, "per il cervello uno spazio non cambia lo stato");
-  assert.equal(pannello.eChiuso(conSpazi), false, "se il Pannello è stato allineato, togli questa esenzione");
-  const c = pannello.contaDifetti([conSpazi]);
-  assert.equal(c.per_stato.chiuso, 1, "…e intanto la stessa funzione la mette fra le chiuse");
-  assert.equal(c.chiusi, 0, "…ma non la conta chiusa: è la contraddizione, misurata");
+  assert.equal(pannello.eChiuso(conSpazi), true, "e nemmeno per il Pannello");
+  // E il Pannello non si contraddice più da solo: la colonna per stato e il totale dicono lo stesso.
+  const c = pannello.contaDifetti([conSpazi, { stato: "aperto" }]);
+  assert.equal(c.per_stato.chiuso, 1, "fra le chiuse nella colonna per stato…");
+  assert.equal(c.chiusi, 1, "…e fra le chiuse nel totale: una scheda, una risposta");
+  assert.equal(c.chiusi, contaDifetti([conSpazi, { stato: "aperto" }]).chiusi, "e il conto è lo stesso del cervello");
 });
 
 prova("⑤ la scheda della Cabina non rifà più il filtro a mano sui difetti", () => {

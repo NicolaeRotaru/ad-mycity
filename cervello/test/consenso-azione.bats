@@ -45,10 +45,12 @@ ALLOW="$DIR/mani-allowlist.json"
   [ "$status" -eq 0 ]
 }
 
-@test "anti-drift codici casella: stesse costanti del Pannello (31,131,26,100)" {
-  run grep -F 'Math.imul(31, h)' "$MOD"
-  [ "$status" -eq 0 ]
-  run grep -F 'Math.imul(131, h)' "$MOD"
+# AR-411 — qui c'era un grep delle costanti della formula copiata a mano (31, 131). La copia non
+# esiste più: Pannello ed esecutore importano lo stesso modulo (pannello/src/lib/identita-card.mjs).
+# L'anti-drift adesso è una prova che ESEGUE i due lettori e pretende lo stesso id su ogni card.
+@test "anti-drift codici casella: Pannello ed esecutore danno lo stesso id a ogni card (AR-411)" {
+  if ! command -v node >/dev/null 2>&1; then skip "node non disponibile"; fi
+  run node --test "$BATS_TEST_DIRNAME/identita-card.test.mjs"
   [ "$status" -eq 0 ]
 }
 

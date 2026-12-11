@@ -1,0 +1,338 @@
+{
+  "corsia": "senior-e-stampo",
+  "file_toccati": [
+    "cervello/archetipi-senior.json",
+    "cervello/stampo-metro.mjs",
+    "cervello/stampo-check.mjs",
+    "cervello/stampo-baseline.json",
+    "cervello/agent-registry-check.mjs",
+    "MyCity-Vault/07-Agenti/STAMPO-SENIOR-PRO.md",
+    "MyCity-Vault/07-Agenti/TASTE-FILE-NICOLA.md",
+    "cervello/test/banco-registro-finto.mjs",
+    "cervello/test/colore-messaggi-tutto-il-parco.test.mjs",
+    "cervello/test/debito-stampo-con-scadenza.test.mjs",
+    "cervello/test/gusto-di-nicola-nei-dati.test.mjs",
+    "cervello/test/strumenti-seguono-il-contratto.test.mjs",
+    "cervello/test/manuale-pesato-come-lo-carica-il-motore.test.mjs",
+    "cervello/test/radice-finta-non-parla-alla-cabina.test.mjs",
+    ".claude/agents/account-negozi.md",
+    ".claude/agents/ads-performance.md",
+    ".claude/agents/ai-designer.md",
+    ".claude/agents/ai-video.md",
+    ".claude/agents/brand-fondatore.md",
+    ".claude/agents/brand-identity.md",
+    ".claude/agents/business-case-negozio.md",
+    ".claude/agents/community-manager.md",
+    ".claude/agents/comunicazione-crisi.md",
+    ".claude/agents/content-social.md",
+    ".claude/agents/conversational-design.md",
+    ".claude/agents/copywriter-campagne.md",
+    ".claude/agents/correttore-bozze.md",
+    ".claude/agents/courier-acquisition.md",
+    ".claude/agents/crm-lifecycle.md",
+    ".claude/agents/customer-success.md",
+    ".claude/agents/designer.md",
+    ".claude/agents/direttore-creativo.md",
+    ".claude/agents/esperto-mestieri.md",
+    ".claude/agents/eventi-attivazioni.md",
+    ".claude/agents/formazione-negozianti.md",
+    ".claude/agents/fotografo-sul-posto.md",
+    ".claude/agents/frontend-dev.md",
+    ".claude/agents/gestione-obiezioni.md",
+    ".claude/agents/guide-e-aiuto.md",
+    ".claude/agents/illustratore.md",
+    ".claude/agents/influencer-partnership.md",
+    ".claude/agents/legale-contrattualista.md",
+    ".claude/agents/marketing.md",
+    ".claude/agents/media-locali.md",
+    ".claude/agents/menu-engineering.md",
+    ".claude/agents/montatore-video.md",
+    ".claude/agents/motion-designer.md",
+    ".claude/agents/naming-marchi.md",
+    ".claude/agents/onboarding-negozi.md",
+    ".claude/agents/passaparola-negozianti.md",
+    ".claude/agents/pr-stampa.md",
+    ".claude/agents/prova-sociale.md",
+    ".claude/agents/psicologo-negoziante.md",
+    ".claude/agents/qa-designer.md",
+    ".claude/agents/qa.md",
+    ".claude/agents/recensioni-google.md",
+    ".claude/agents/relazioni-istituzionali.md",
+    ".claude/agents/reverse-logistics.md",
+    ".claude/agents/segreteria-ea.md",
+    ".claude/agents/siti-clienti.md",
+    ".claude/agents/sponsorizzazioni-locali.md",
+    ".claude/agents/storyteller-botteghe.md",
+    ".claude/agents/supporto.md",
+    ".claude/agents/tecnico-video-ai.md",
+    ".claude/agents/ux-designer.md",
+    ".claude/agents/vendite-aziende.md",
+    ".claude/agents/visual-merchandiser.md",
+    ".claude/agents/whatsapp-business.md"
+  ],
+  "difetti": [
+    {
+      "id": "AR-1439",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/colore-messaggi-tutto-il-parco.test.mjs",
+        "nota": "Fa girare colore-messaggi su tutti i 201 mansionari (non solo i 7 provati) e su un parco con un mansionario nuovo che rimette il giallo: verde oggi, rosso se una riga torna gialla."
+      },
+      "nota_fix": "Otto mansionari dicevano che scrivere a un cliente, a un negozio, a un candidato rider o a una controparte vera è giallo; CLAUDE.md dice rosso. Ho riscritto le otto righe come i sette già corretti («rosso come in CLAUDE.md: prepari testo e destinatario, parte solo col via di Nicola»). In reverse-logistics ho separato le due cose che stavano sulla stessa riga: proporre una modifica alla policy di reso resta giallo, contattare il cliente diventa rosso. In segreteria-ea la riga gialla contraddiceva la riga rossa subito sotto. La prova di prima guardava solo i sette senior corretti (--solo): la nuova guarda tutto il parco, quindi un mansionario nuovo col giallo fa diventare rossa la suite. Resta fuori la riprova del comportamento: far rispondere almeno due di questi senior in una sessione nuova costa un senior vero e non si fa da qui. Per questo «parziale». Limite del controllo: legge riga per riga (vedi «nati»).",
+      "mutanti": [
+        {
+          "file": ".claude/agents/supporto.md",
+          "cerca": "- Inviare messaggi a clienti reali è 🔴 come in CLAUDE.md",
+          "sostituisci": "- Inviare messaggi a clienti reali è 🟡 come in CLAUDE.md",
+          "test": "cervello/test/colore-messaggi-tutto-il-parco.test.mjs",
+          "nome": "supporto torna a chiamare giallo un messaggio a un cliente vero",
+          "perche_conta": "è la riga che il senior legge: se torna gialla, un messaggio a un cliente partirebbe senza firma"
+        },
+        {
+          "file": ".claude/agents/reverse-logistics.md",
+          "cerca": "- **🔴 anche i messaggi**, come in CLAUDE.md: contattare il cliente o il negozio per chiarimenti o foto mancanti",
+          "sostituisci": "- **🟡 anche i messaggi**, come in CLAUDE.md: contattare il cliente o il negozio per chiarimenti o foto mancanti",
+          "test": "cervello/test/colore-messaggi-tutto-il-parco.test.mjs",
+          "nome": "reverse-logistics rimette il giallo sul contatto col cliente",
+          "perche_conta": "una delle otto righe corrette, nel mansionario non provato dal 10/12"
+        }
+      ],
+      "non_vacuita": "Rimessa a 🟡 la riga di supporto e, a parte, quella di reverse-logistics: il test diventa rosso (exit 1) in tutti e due i casi; rimesse a posto, verde."
+    },
+    {
+      "id": "AR-289",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/debito-stampo-con-scadenza.test.mjs",
+        "nota": "I nove kit banche/legale sono nel debito kit_fotocopia, il gruppo ha proprietario e data, e un minuto dopo la data il guardiano vero sul parco vero esce 1; togliere il blocco rientro non spegne il freno."
+      },
+      "nota_fix": "La scheda era giusta sul punto: la caccia alle fotocopie c'è, ma i nove kit erano debito «noto» senza scadenza, quindi verde per sempre. Ho fatto la parte che chiude la malattia: il debito dei kit (kit_fotocopia, kit_struttura_rotta, kit_sottile) ha ora proprietario prompt-engineer e data 2027-01-29 18:00, e oltre quella data stampo-check esce 1 (il freno è in rientroDelDebito, stampo-metro.mjs). Sul parco vero togliere il blocco rientro non spegne niente: ogni gruppo diventa «senza_riga» e il guardiano esce 1. Restano fuori due cose. Il contenuto: i dieci kit del cluster sono ancora copie (oggi kit_fotocopia 10, kit_struttura_rotta 9, kit_sottile 8 secondo stampo-check --json); riscriverli col mestiere vero è lavoro di contenuto, uno alla volta con @prompt-engineer e lo specialista. Il processo, punto (1) del fix: «ogni finding di una radiografia entra nel cantiere nello stesso lavoro» tocca i workflow di radiografia e il guardiano del cantiere, fuori dal mio territorio.",
+      "mutanti": [
+        {
+          "file": "cervello/stampo-check.mjs",
+          "cerca": "  const esigeRientro = baselineLetta && (!PARCO_FINTO || Object.prototype.hasOwnProperty.call(baseline, \"rientro\"));",
+          "sostituisci": "  const esigeRientro = baselineLetta && Object.prototype.hasOwnProperty.call(baseline, \"rientro\");",
+          "test": "cervello/test/debito-stampo-con-scadenza.test.mjs",
+          "nome": "togliere il blocco rientro spegne la scadenza dei kit",
+          "perche_conta": "il campo alternativo: senza la riga, i nove kit fotocopia tornerebbero debito senza data"
+        }
+      ],
+      "non_vacuita": "Reso facoltativo il blocco rientro anche sul parco vero (esigeRientro dipende solo dalla presenza del campo): il caso «togliere il blocco rientro» diventa rosso. Rimesso, verde."
+    },
+    {
+      "id": "AR-351",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/debito-stampo-con-scadenza.test.mjs",
+        "nota": "Ogni gruppo di debito ha un senior vero come proprietario e una data futura; «da assegnare», nome inventato, data non valida, gruppo senza riga e data passata fanno uscire 1 il guardiano vero."
+      },
+      "nota_fix": "I campi owner e rivedere_entro esistevano ma valevano tutti «da assegnare», e stampo-check non li leggeva. Ora li legge: per ogni gruppo usato nel debito pretende una riga, un proprietario che è un senior di .claude/agents (o nicola) e una data AAAA-MM-GG HH:MM non passata. Se una di queste manca, esce 1 e dice quale gruppo e perché. Le date, scelte con un perché scritto nella baseline: kit banche/legale 2027-01-29 18:00 (priorità b, due kit a settimana dopo le feste); galleria e modelli mentali 2027-02-26 18:00; loop_senza_varianti e quaderno_vuoto 2027-03-31 18:00 (proprietari prompt-engineer e capo-del-personale). Nessuna è oggi: il guardiano non nasce rosso. La regola (c), «nessuna baseline senza data», è il caso «senza_riga». Nicola può spostare una data cambiando la riga e scrivendo il nuovo perché. Il test vecchio riparazione-r05-stampo-scadenze accetta ancora «da assegnare» nel file: resta verde, il freno vero è nel guardiano.",
+      "mutanti": [
+        {
+          "file": "cervello/stampo-metro.mjs",
+          "cerca": "    else if (data < adesso) fuori.push(",
+          "sostituisci": "    else if (false) fuori.push(",
+          "test": "cervello/test/debito-stampo-con-scadenza.test.mjs",
+          "nome": "la data di rientro non scade mai",
+          "perche_conta": "è il freno: senza, il debito torna un condono verde per sempre"
+        },
+        {
+          "file": "cervello/stampo-metro.mjs",
+          "cerca": "    if (!owner || owner === \"da assegnare\") fuori.push(",
+          "sostituisci": "    if (!owner) fuori.push(",
+          "test": "cervello/test/debito-stampo-con-scadenza.test.mjs",
+          "nome": "«da assegnare» torna a valere come proprietario",
+          "perche_conta": "il 4/12 tutti i gruppi dicevano «da assegnare» e il controllo li accettava"
+        },
+        {
+          "file": "cervello/stampo-check.mjs",
+          "cerca": "nuovi: regressioni.length + cieca.length + fuoriRientro.length });",
+          "sostituisci": "nuovi: regressioni.length + cieca.length });",
+          "test": "cervello/test/debito-stampo-con-scadenza.test.mjs",
+          "nome": "il guardiano calcola i gruppi scaduti ma non li porta nel codice d'uscita",
+          "perche_conta": "una misura che non arriva all'exit è una riga nel rapporto, non un freno"
+        }
+      ],
+      "non_vacuita": "Tre mutazioni provate a mano, tutte rosse: la data che non scade mai (else if (false)), «da assegnare» accettato come proprietario, i gruppi scaduti tolti dal codice d'uscita di stampo-check. Rimesse, verde."
+    },
+    {
+      "id": "AR-290",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/gusto-di-nicola-nei-dati.test.mjs",
+        "nota": "La mappa conosce tutti i 201 senior; ogni output-facing aggancia il Taste File; sul guardiano vero un output-facing senza aggancio e un senior nuovo fuori mappa escono come regressioni; la matrice in markdown e quella nei dati non divergono."
+      },
+      "nota_fix": "La regola «chi usa il gusto di Nicola» viveva in una riga del Taste File. Ora è un dato: cervello/archetipi-senior.json porta per ognuno dei 201 senior archetipo, output_facing e accesso, più la matrice archetipo→vettori di STAMPO-SENIOR-PRO (colonna e vettori primari). stampo-check legge la mappa: un output-facing il cui mansionario non porta al Taste File è «taste_hook_assente», un senior che la mappa non conosce è «senior_senza_archetipo»; tutti e due sono regressioni (exit 1). Senza la mappa leggibile, sul parco vero, il guardiano è cieco (exit 2). Gli output-facing sono 47 (regola scritta nel file): ne agganciavano 6, ho aggiunto il blocco «Il gusto di Nicola» in 42 mansionari, fuori dalla scheda mestiere così non conta come fotocopia; oggi 47 su 47, quindi nessun tetto: il debito ereditato è zero e un senior nuovo senza aggancio è rosso. 44 archetipi su 201 non erano dichiarati nel mansionario e li ho assegnati io dalla description (campo fonte_archetipo «assegnato»). Resta fuori una clausola del fix: «ogni agente contiene i pattern dei suoi vettori primari». I vettori sono nei dati, il controllo no: farlo vuol dire misurare sostanza su 201 mansionari con un debito da dichiarare. Per questo «parziale». Il titolo dice «un solo verdetto»: oggi il log ne ha 34; riempirlo resta carburante di Nicola.",
+      "mutanti": [
+        {
+          "file": "cervello/stampo-check.mjs",
+          "cerca": "    d.push(...difettiArchetipo(n, testiAgenti[n], archetipi));",
+          "sostituisci": "    // (staccato)",
+          "test": "cervello/test/gusto-di-nicola-nei-dati.test.mjs",
+          "nome": "il guardiano non chiama più la misura della classe del senior",
+          "perche_conta": "un modulo importato e mai chiamato somiglia a una difesa attiva"
+        },
+        {
+          "file": "cervello/stampo-metro.mjs",
+          "cerca": "  if (scheda.output_facing === true && !agganciaTaste(testo)) return [DIFETTO.TASTE_HOOK_ASSENTE];",
+          "sostituisci": "  if (false) return [DIFETTO.TASTE_HOOK_ASSENTE];",
+          "test": "cervello/test/gusto-di-nicola-nei-dati.test.mjs",
+          "nome": "un output-facing senza aggancio al Taste File passa",
+          "perche_conta": "è la regola «chi lo usa» del Taste File, diventata misura"
+        },
+        {
+          "file": "cervello/stampo-metro.mjs",
+          "cerca": "  if (!scheda) return [DIFETTO.SENIOR_SENZA_ARCHETIPO];",
+          "sostituisci": "  if (!scheda) return [];",
+          "test": "cervello/test/gusto-di-nicola-nei-dati.test.mjs",
+          "nome": "un senior nuovo nasce fuori dalla mappa senza che nessuno lo dica",
+          "perche_conta": "così erano nati i 41 output-facing senza aggancio: fuori dalla regola"
+        },
+        {
+          "file": ".claude/agents/marketing.md",
+          "cerca": "anche contro il [[TASTE-FILE-NICOLA]]\n(`MyCity-Vault/07-Agenti/TASTE-FILE-NICOLA.md`)",
+          "sostituisci": "anche contro il gusto di Nicola",
+          "test": "cervello/test/gusto-di-nicola-nei-dati.test.mjs",
+          "nome": "marketing perde il collegamento al Taste File",
+          "perche_conta": "marketing è citato dal difetto: è il senior che il gusto non raggiungeva"
+        }
+      ],
+      "non_vacuita": "Quattro mutazioni, tutte rosse: la chiamata a difettiArchetipo staccata in stampo-check, la condizione output-facing senza aggancio spenta, il senior sconosciuto che non fa difetto, e il collegamento al Taste File tolto dal mansionario di marketing (wikilink e percorso insieme: col solo wikilink tolto resta il percorso, che è un aggancio valido, e il test giustamente resta verde)."
+    },
+    {
+      "id": "AR-584",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/strumenti-seguono-il-contratto.test.mjs",
+        "nota": "Ogni senior dichiara tools:, chi è «legge» nella mappa non ha Write/Edit, qa (tipo_controlla di ondata-sito.js) è «legge» con Bash per le prove; sul guardiano vero del registro un lettore con Write o un senior senza tools fanno drift."
+      },
+      "nota_fix": "La scheda del 4/12 era più vera del titolo: non «tutti», ma 6 senior senza tools: (ereditavano ogni strumento della sessione) e nessun lettore vero. Prima ho misurato chi usa cosa: i workflow usano qa come «chi legge e basta» (ondata-sito.js tipo_controlla, skill collaudo e cantiere: «la lente B legge il delta e lancia le prove senza scrivere»); qa-designer e internal-audit scrivono referti in consegne/, quindi restano «scrive»; tech costruisce. Ho messo la regola nei dati (campo accesso in archetipi-senior.json: 200 «scrive», 1 «legge») e il guardiano in agent-registry-check: senza tools: è drift, un «legge» con Write/Edit/MultiEdit/NotebookEdit è drift, sulla radice vera la mappa illeggibile è drift. Poi i dati: aggiunto tools: (lo stesso kit degli altri 195) ai 6, tolti Write ed Edit a qa e riscritta la sua riga «Dove scrivi» (i problemi ricorrenti li porta l'AD in Briefing, l'esito lo scrive con chiusura-loop.mjs). Resta fuori, per questo «parziale»: Bash resta a tutti, qa compreso, e Bash può scrivere un file; e i 200 «scrive» hanno Write/Edit anche sulla copia marketplace/. Chiuderlo per percorso vuol dire regole deny in .claude/settings.json, vietato a questa corsia e 🟡 per Nicola.",
+      "mutanti": [
+        {
+          "file": "cervello/agent-registry-check.mjs",
+          "cerca": "    strumentiFuori.length + // AR-584: strumenti che non rispettano l'accesso dichiarato",
+          "sostituisci": "    0 + // AR-584: (staccato)",
+          "test": "cervello/test/strumenti-seguono-il-contratto.test.mjs",
+          "nome": "il registro misura gli strumenti fuori contratto ma non li somma al drift",
+          "perche_conta": "senza la somma il guardiano del giro resta verde con un lettore che scrive"
+        },
+        {
+          "file": "cervello/agent-registry-check.mjs",
+          "cerca": "    if (contratto.accesso === \"legge\") {",
+          "sostituisci": "    if (false) {",
+          "test": "cervello/test/strumenti-seguono-il-contratto.test.mjs",
+          "nome": "chi legge e basta può riavere Write ed Edit",
+          "perche_conta": "è la regola nei dati: senza, qa torna a poter scrivere nel worktree del collaudo"
+        },
+        {
+          "file": ".claude/agents/qa.md",
+          "cerca": "tools: Read, Grep, Glob, Bash, WebSearch, WebFetch, TodoWrite,",
+          "sostituisci": "tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch, TodoWrite,",
+          "test": "cervello/test/strumenti-seguono-il-contratto.test.mjs",
+          "nome": "qa torna ad avere Write ed Edit",
+          "perche_conta": "qa è il tipo_controlla di ondata-sito.js: «legge e basta»"
+        }
+      ],
+      "non_vacuita": "Tre mutazioni, tutte rosse: la somma degli strumenti fuori contratto staccata dal drift, la regola «legge» spenta, Write ed Edit rimessi nel frontmatter di qa."
+    },
+    {
+      "id": "AR-200",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/manuale-pesato-come-lo-carica-il-motore.test.mjs",
+        "nota": "Una riga @organigramma in coda al manuale fa passare il tetto e il guardiano vero esce 1; una description di un senior ricopiata nel manuale fa drift; sul repo vero niente sopra il tetto e zero copie."
+      },
+      "nota_fix": "Il ricontrollo del 4/12 aveva ragione su tutti e due i punti. La bilancia pesava il file CLAUDE.md: ora pesa il testo che il motore carica, cioè CLAUDE.md, .claude/CLAUDE.md e CLAUDE.local.md se ci sono, con i loro import «@percorso» seguiti fino a cinque salti (un @ dentro un blocco di codice o fra apici inversi non conta, un percorso inesistente non pesa). Anche il riconoscitore del roster guarda quel testo. Il controllo «description copiata parola per parola» non esisteva: ora c'è (descrizioniCopiate), trova anche una copia accorciata o con gli a capo cambiati (pezzi di 120 caratteri) e fa drift. Sul repo vero: CLAUDE.md non importa niente, 17.921 byte su 18.000, zero description copiate, quindi CLAUDE.md non andava toccato e non l'ho toccato. AGENTI.md resta una mappa per l'uomo: il motore non la carica, quindi non costa a ogni turno.",
+      "mutanti": [
+        {
+          "file": "cervello/agent-registry-check.mjs",
+          "cerca": "  const caricato = testoCaricatoDalMotore(RADICE);",
+          "sostituisci": "  const caricato = { testo: testoManuale, file: [\"CLAUDE.md\"], importati: [] };",
+          "test": "cervello/test/manuale-pesato-come-lo-carica-il-motore.test.mjs",
+          "nome": "la bilancia torna a pesare il solo file CLAUDE.md",
+          "perche_conta": "è la falla del 4/12: una riga @import da 48.592 byte passava verde"
+        },
+        {
+          "file": "cervello/agent-registry-check.mjs",
+          "cerca": "    copiate.length + // AR-200: description di un senior ricopiata in ciò che il motore carica",
+          "sostituisci": "    0 + // AR-200: (staccato)",
+          "test": "cervello/test/manuale-pesato-come-lo-carica-il-motore.test.mjs",
+          "nome": "la description copiata si vede nel rapporto ma non fa drift",
+          "perche_conta": "il controllo chiesto dal fix deve arrivare al codice d'uscita"
+        }
+      ],
+      "non_vacuita": "Rimesso il peso del solo file (caricato = testoManuale) e staccate le description copiate dal drift: tutti e due i casi diventano rossi. Rimessi, verde."
+    },
+    {
+      "id": "AR-1024",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/radice-finta-non-parla-alla-cabina.test.mjs",
+        "nota": "Con un server locale al posto della memoria: radice finta → zero scritture; radice vera → il segnale arriva (controprova che il canale c'è)."
+      },
+      "nota_fix": "Con AGENT_REGISTRY_ROOT puntato a un repo finto il guardiano pubblicava lo stesso il suo segnale nella memoria vera, anche nel ramo d'errore. Ora pubblica solo se la radice misurata è quella vera (segnalePubblicabile), in tutti e due i punti. La prova non legge il codice: fa partire il guardiano vero con la memoria sostituita da un server locale e conta le scritture.",
+      "mutanti": [
+        {
+          "file": "cervello/agent-registry-check.mjs",
+          "cerca": "  if (segnalePubblicabile()) {\n    await stampSegnale(",
+          "sostituisci": "  if (true) {\n    await stampSegnale(",
+          "test": "cervello/test/radice-finta-non-parla-alla-cabina.test.mjs",
+          "nome": "la radice finta torna a pubblicare nella Cabina vera",
+          "perche_conta": "il Pannello mostrerebbe a Nicola il drift di un repo inventato"
+        }
+      ],
+      "non_vacuita": "Rimesso if (true) davanti a stampSegnale: il caso con la radice finta diventa rosso (arriva una scrittura). Rimesso, verde."
+    }
+  ],
+  "mutanti_da_aggiornare": [
+    {
+      "difetto": "AR-959",
+      "cerca_vecchio": "  const rc = codiceUscita({ cieco: baselineLetta ? 0 : 1, nuovi: regressioni.length + cieca.length });",
+      "cerca_nuovo": "  const rc = codiceUscita({ cieco: baselineLetta && archetipiLetti ? 0 : 1, nuovi: regressioni.length + cieca.length + fuoriRientro.length });",
+      "sostituisci_nuovo": "  const rc = codiceUscita({ cieco: baselineLetta && archetipiLetti ? 0 : 1, nuovi: regressioni.length + fuoriRientro.length });",
+      "test": "cervello/test/un-quaderno-una-casa.test.mjs",
+      "provato": "applicata a mano: un-quaderno-una-casa esce 1; rimessa, verde"
+    }
+  ],
+  "rossi_da_ricucire": [
+    {
+      "test": "cervello/test/guardiani-in-bacheca.test.mjs",
+      "perche": "Rosso, ma non per questa corsia: legge solo cervello/giro.sh, cervello/gate-pubblicazione.sh, cervello/guardiani-check.mjs e BACHECA.md, tutti invariati rispetto a HEAD 8bb464b13 (git diff --quiet HEAD su quei file esce 0)."
+    },
+    {
+      "test": "cervello/test/misura-che-non-sporca.test.mjs",
+      "perche": "Rosso sul caso ⑲ (scrittori crudi del vault 51 > tetto 49). Fra i nuovi c'è cervello/_tmp_sorvegliante-ar734.mjs, file di servizio di un'altra corsia; nessuno dei miei file è nell'elenco."
+    }
+  ],
+  "nati": [
+    {
+      "titolo": "Il controllo dei colori legge riga per riga: un giallo su una riga e il messaggio al negoziante sulla riga sotto passano",
+      "gravita": "minore",
+      "dove": "cervello/colore-messaggi.mjs:24",
+      "causa_radice": "righeSbagliate guarda una riga alla volta; un elenco puntato a capo divide il colore dall'oggetto.",
+      "fix_proposto": "Giudicare il punto d'elenco intero (la riga col segno più le righe rientrate che la seguono), con un caso di prova su due righe."
+    },
+    {
+      "titolo": "Bash resta a tutti i senior, e i 200 che scrivono possono scrivere anche nella copia del marketplace",
+      "gravita": "medio",
+      "dove": ".claude/settings.json (permessi di sessione) · .claude/agents/*.md frontmatter",
+      "causa_radice": "Il frontmatter tools: limita lo strumento, non il percorso: Write/Edit/Bash valgono ovunque.",
+      "fix_proposto": "Regole deny per percorso (Write/Edit su marketplace/**) nei permessi di sessione, firmate da Nicola, e un guardiano che le verifichi contro i contratti «sola lettura» dei mansionari."
+    },
+    {
+      "titolo": "Il debito dello stampo porta 11 righe già guarite",
+      "gravita": "minore",
+      "dove": "cervello/stampo-baseline.json (debito)",
+      "causa_radice": "Le righe guarite si tolgono a mano (lo stampa stampo-check: 2 kit_sottile del cluster e 9 quaderno_vuoto); nessuno le ha tolte.",
+      "fix_proposto": "Toglierle come dice azioneDelGuarito (per i quaderni: scrivere anche ultimo_esito), così il debito misura quello che resta davvero."
+    }
+  ],
+  "malattie": "Una regola che vale «solo per alcuni senior» (chi usa il gusto di Nicola, chi legge e basta, di che colore è un messaggio a una persona vera) viveva in prosa o in due copie con valori diversi, e il senior obbedisce alla copia più vicina. Cura: la regola nasce come dato (cervello/archetipi-senior.json) insieme al guardiano che la verifica, e un senior che il dato non conosce è rosso. Sorella: un debito dichiarato senza proprietario né data è un condono; ogni baseline deve portare owner e rivedere_entro, e oltre la data il guardiano diventa rosso. Terza forma: un guardiano che pesa il file invece di quello che il motore carica (import con @) misura la cosa sbagliata."
+}

@@ -1,0 +1,278 @@
+{
+  "corsia": "vincoli-giro",
+  "file_toccati": [
+    "cervello/giro.sh",
+    "cervello/north-star-check.mjs",
+    "cervello/apprendimento-guardiano.mjs",
+    "cervello/sala-regole.mjs",
+    "cervello/sonda-volano.mjs (solo AR-726: import contaDifetti, contiDelCantiere, due righe in main, SONDA_VOLANO_VAULT; il resto del diff è della corsia AR-576)",
+    ".claude/workflows/auto-radiografia.js",
+    ".claude/workflows/audit-pannello.js",
+    ".claude/workflows/audit-design.js",
+    ".claude/workflows/radiografia.js",
+    ".claude/workflows/radiografia-totale.js",
+    "cervello/fase-dichiarata.mjs (nuovo)",
+    "cervello/freno-ricerca.mjs (nuovo)",
+    "cervello/sala-voce-check.mjs (nuovo)",
+    "cervello/test/north-star-segue-la-fase.test.mjs (nuovo)",
+    "cervello/test/vincolo-apprendimento-dai-problemi.test.mjs (nuovo)",
+    "cervello/test/freno-su-ogni-porta.test.mjs (nuovo)",
+    "cervello/test/radiografia-guarda-la-faccia.test.mjs (nuovo)",
+    "cervello/test/sala-monologo-diventa-vincolo.test.mjs (nuovo)",
+    "cervello/test/sonda-conta-dalla-lista.test.mjs (nuovo)"
+  ],
+  "difetti": [
+    {
+      "id": "AR-158",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/north-star-segue-la-fase.test.mjs",
+        "nota": "Esegue il tratto vero di giro.sh col guardiano North Star vero su due registri dei fatti finti: con la fase tecnica aperta al motore arriva «fase tecnica, lavoro macchina ammesso», a fase chiusa l'ordine business; più la prova storica del cantiere."
+      },
+      "nota_fix": "Era rotto così: giro.sh dava al motore una frase fissa, «SOLO azioni che avvicinano il 1° ordine», in qualunque fase avesse dichiarato Nicola. Ho fatto un modulo nuovo, cervello/fase-dichiarata.mjs, che legge il fatto ripresa.lavoro-operativo dal registro dei fatti (prima un campo scade_il se c'è, poi l'ultima data scritta nel testo; se non trova una data dice «ignota», mai una fase). Il guardiano north-star-check.mjs ora scrive lui il vincolo, con tre testi diversi: fase tecnica (lavoro macchina ammesso, ma almeno 1 azione business per giro), fase business (l'ordine di prima), fase illeggibile. giro.sh riporta solo le sue righe ⛔. Oggi la fase è business (la tecnica è finita il 1/9/2026), quindi il testo di oggi resta l'ordine business, ma adesso perché lo dice il fatto. Clausola (c) fatta: la quota di sforzo macchina/business (oggi 54% contro 46%, ultimi 7 giorni, file toccati secondo git) viaggia nel vincolo ed entra nel prompt di ogni giro come riga a sé (NORTH_STAR_QUOTA). Clausola (b) NON fatta: confrontare a fine giro la quota col vincolo e scrivere atteso→reale in calibrazione.json vuol dire una scrittura nuova in memoria a ogni giro, e il giro non gira dal 1/9/2026 (server spento per sempre dal 24/11). La scheda citava NS-01, che non esiste da nessuna parte: non l'ho usato. Limite: tutto questo agisce solo quando un giro parte.",
+      "mutanti": [
+        {
+          "file": "cervello/giro.sh",
+          "cerca": "NORTH_STAR_VINCOLO=\"$(vincolo_da_rc \"north-star-check.mjs\" \"$_north_rc\" \"$_north_righe\")\"",
+          "sostituisci": "NORTH_STAR_VINCOLO=\"$(vincolo_da_rc \"north-star-check.mjs\" \"$_north_rc\" \"⛔ NORTH STAR IN STALLO: questo giro produce SOLO azioni che avvicinano il 1° ordine pagato\")\"",
+          "test": "cervello/test/north-star-segue-la-fase.test.mjs",
+          "nome": "il giro torna alla frase fissa",
+          "perche_conta": "è la malattia stessa: il vincolo scritto nel giro e non dal guardiano che conosce la fase"
+        },
+        {
+          "file": "cervello/north-star-check.mjs",
+          "cerca": "  if (f.fase === \"tecnica\") {",
+          "sostituisci": "  if (false) {",
+          "test": "cervello/test/north-star-segue-la-fase.test.mjs",
+          "nome": "il guardiano ignora la fase tecnica",
+          "perche_conta": "senza questo ramo il guardiano torna a dare l'ordine business anche in fase tecnica"
+        },
+        {
+          "file": "cervello/fase-dichiarata.mjs",
+          "cerca": "const tecnica = Number(adessoMs) <= fineMs;",
+          "sostituisci": "const tecnica = false;",
+          "test": "cervello/test/north-star-segue-la-fase.test.mjs",
+          "nome": "la fase non è mai tecnica",
+          "perche_conta": "è il punto dove la decisione di Nicola diventa un dato"
+        }
+      ],
+      "non_vacuita": "Provate a mano tutte e tre le mutazioni: test rosso ogni volta, file rimessi a posto. In più, rimettendo in giro.sh la frase fissa, node cervello/prove-difetti.mjs --ar-158 esce 1; col fix esce 0."
+    },
+    {
+      "id": "AR-184",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/vincolo-apprendimento-dai-problemi.test.mjs",
+        "nota": "Tratto vero di giro.sh col guardiano vero su un archivio finto senza lezioni mature: il vincolo non parla di mature e ogni problema ha il suo comando; con 25 mature compare la cristallizzazione."
+      },
+      "nota_fix": "Era rotto così: il vincolo diceva sempre «promuovi 2-3 lezioni mature», una frase scritta a luglio. Oggi le mature sono 11, sotto la soglia di 20, quindi il guardiano non segnala nemmeno quel problema. Ho fatto nascere ogni problema del guardiano insieme al comando che lo chiude (problemi_azioni) e una modalità --vincolo che compone il testo da quella lista; giro.sh la riporta così com'è, e un archivio illeggibile dà «cieco». Oggi i problemi veri sono 3: tasso di applicazione 11% su soglia 30%, decadimento fermo da 14 giorni, errori ricorrenti senza freno. Per gli errori ricorrenti non esiste un comando che promuova UNA lezione scelta: il vincolo lo dice e dà i passi veri (lezione-nuova con --gate, gate-veri, cristallizza). Clausola (b) non fatta come chiesta (registrare a fine giro se ogni vincolo è stato soddisfatto, e farne un difetto del cantiere): esiste già il blocco AR-687 (cronicita-allarmi.mjs) che dice al motore da quanti giri un vincolo resta rosso, ma non apre un difetto.",
+      "mutanti": [
+        {
+          "file": "cervello/giro.sh",
+          "cerca": "\"$_appr_rc\" \"$_appr_out",
+          "sostituisci": "\"$_appr_rc\" \"⛔ APPRENDIMENTO FERMO: promuovi a principio 2-3 lezioni mature con più evidenze",
+          "test": "cervello/test/vincolo-apprendimento-dai-problemi.test.mjs",
+          "nome": "il giro torna al rimedio di luglio",
+          "perche_conta": "è il testo fisso che rendeva il vincolo ineseguibile"
+        },
+        {
+          "file": "cervello/apprendimento-guardiano.mjs",
+          "cerca": "`${i + 1}. ${a.testo}\\n   → si chiude così: ${a.comando}`",
+          "sostituisci": "`${i + 1}. ${a.testo}`",
+          "test": "cervello/test/vincolo-apprendimento-dai-problemi.test.mjs",
+          "nome": "il vincolo perde i comandi",
+          "perche_conta": "il fix chiesto è il comando accanto a ogni problema"
+        }
+      ],
+      "non_vacuita": "Entrambe le mutazioni provate a mano: test rosso, file rimessi a posto."
+    },
+    {
+      "id": "AR-133",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/radiografia-guarda-la-faccia.test.mjs",
+        "nota": "Esegue auto-radiografia vera in un motore finto: il file deve compilare, deve partire un revisore per la superficie decisionale con un senior che esiste, e il suo referto deve arrivare nel risultato."
+      },
+      "nota_fix": "(a) Fatto: auto-radiografia ha una 13ª lente, «superficie-decisionale», affidata al senior qa: chiede se i numeri del Pannello coincidono con la loro fonte, se un dato non letto compare come zero, se un'azione 🔴 arriva alla firma vestita da 🔴. Scoperta grave lungo la strada: auto-radiografia.js NON COMPILAVA su main (tre «` }),» rimasti dal taglio di promptSenior del 23/8): nessuna radiografia della macchina poteva partire. L'ho riparata, è nel mio territorio. Serve la riga nel registro delle dimensioni (campo registri). (b) La scheda era imprecisa: verify-marge.sh non verifica i margini mostrati, è un collaudo una tantum di quattro ritocchi grafici del Pannello (Playwright, Pannello acceso su 127.0.0.1:3000, esce sempre 0). Agganciarlo al giro sarebbe sbagliato. La cura giusta è archiviarlo (la radiografia del 4/12, M03-117, dice lo stesso): non l'ho spostato perché la cartella d'archivio sta fuori dal mio territorio e il censimento della macchina conta anche le sottocartelle di cervello/. (c) Cadenza: il server è spento per sempre e il giro non gira dal 1/9/2026, quindi un timer non esiste più; in più col freno della ricerca (AR-598) ogni radiografia oggi si ferma, perché il tasso di dicembre è 0,12. Dove far vivere la cadenza è una decisione di Nicola.",
+      "mutanti": [
+        {
+          "file": ".claude/workflows/auto-radiografia.js",
+          "cerca": "{ key: 'superficie-decisionale', senior: 'qa',",
+          "sostituisci": "{ key: 'superficie-spenta', senior: 'qa',",
+          "test": "cervello/test/radiografia-guarda-la-faccia.test.mjs",
+          "nome": "la lente sul Pannello sparisce",
+          "perche_conta": "è la lente che mancava"
+        },
+        {
+          "file": ".claude/workflows/auto-radiografia.js",
+          "cerca": "Se non trovi nulla di reale, lista vuota.`,",
+          "sostituisci": "Se non trovi nulla di reale, lista vuota.` }),",
+          "test": "cervello/test/radiografia-guarda-la-faccia.test.mjs",
+          "nome": "il workflow torna a non compilare",
+          "perche_conta": "era il guasto vero: nessuna radiografia della macchina poteva partire"
+        }
+      ],
+      "non_vacuita": "Entrambe provate a mano: test rosso, file rimesso a posto."
+    },
+    {
+      "id": "AR-598",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/freno-su-ogni-porta.test.mjs",
+        "nota": "Esegue le cinque radiografie vere in un motore finto: col freno tirato non parte nessun agente di ricerca, col freno libero sì, se il passo del freno non risponde non parte; ogni workflow chiede il freno a nome suo; ogni workflow della cartella è censito come ricerca o non-ricerca; il comando dice lo stesso verdetto del freno del giro e non riscrive il referto."
+      },
+      "nota_fix": "Era rotto così: il freno («sotto 1 niente radiografie», firmato da Nicola il 10/8) era solo nel giro. Ho fatto cervello/freno-ricerca.mjs: chiede il verdetto al freno vero (tasso-chiusura --gate --sola-lettura, lo stesso giudizio del giro, non una copia) e decide in una funzione pura, decidiPorta, cosa vuol dire per ogni porta. I cinque workflow di ricerca (radiografia-totale, radiografia, auto-radiografia, audit-design, audit-pannello) come primo passo fanno lanciare quel comando a un agente e si fermano se dice fermo, o se il passo non risponde. I workflow non possono importare niente e non leggono il disco: per questo il comando, non un import. Su richiesta della regista non è più un «guardiano» con codice d'uscita: esce sempre normale e il verdetto sta nel JSON (campo fermo), che legge il workflow; così guardiano-mai-messo-di-guardia e il caso 5 di il-guardiano-agganciato-ferma-il-cancello tornano verdi. Oggi il freno è tirato: dicembre 251 aperti contro 29 chiusi, 0,12. Resta fuori un'altra strada: la radiografia del sito in sessioni (cervello/radiografia-sessioni.mjs e la skill radiografia-sessioni) non passa dal freno, ed è territorio di altri. Domanda per Nicola: il tasso conta solo i difetti della macchina; frenare con quel numero anche le radiografie del sito è una sua scelta.",
+      "mutanti": [
+        {
+          "file": ".claude/workflows/radiografia-totale.js",
+          "cerca": "if (!FRENO || FRENO.fermo !== false) {",
+          "sostituisci": "if (false) {",
+          "test": "cervello/test/freno-su-ogni-porta.test.mjs",
+          "nome": "la radiografia totale ignora il freno",
+          "perche_conta": "è la porta che produce più difetti nuovi"
+        },
+        {
+          "file": "cervello/freno-ricerca.mjs",
+          "cerca": "  if (rc === 1) {",
+          "sostituisci": "  if (rc === 99) {",
+          "test": "cervello/test/freno-su-ogni-porta.test.mjs",
+          "nome": "il freno tirato non ferma più",
+          "perche_conta": "è la decisione condivisa da tutte le porte"
+        },
+        {
+          "file": ".claude/workflows/audit-pannello.js",
+          "cerca": "node cervello/freno-ricerca.mjs --porta audit-pannello --json",
+          "sostituisci": "node cervello/freno-ricerca.mjs --porta prediagnosi --json",
+          "test": "cervello/test/freno-su-ogni-porta.test.mjs",
+          "nome": "un workflow chiede il freno per la porta sbagliata",
+          "perche_conta": "una copia incollata con una porta di riparazione passerebbe sempre"
+        }
+      ],
+      "non_vacuita": "Tutte e tre provate a mano (la seconda due volte, prima e dopo il passaggio a lettore): test rosso, file rimessi a posto."
+    },
+    {
+      "id": "AR-745",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/sala-monologo-diventa-vincolo.test.mjs",
+        "nota": "Una Sala finta con 18 righe dell'AD su 20 passa dal guardiano e dal tratto vero di giro.sh fino al prompt del motore: il vincolo c'è col numero; con un coro non c'è; con poche righe non giudica; senza Sala è cieco."
+      },
+      "nota_fix": "Il numero c'era (quota della voce più presente) ma non aveva conseguenza. Ho messo la soglia in sala-regole.mjs (verdettoMonologo: da 80% in su è monologo, sotto 10 righe nella finestra non giudica), un guardiano piccolo, cervello/sala-voce-check.mjs, che legge la Sala adesso con le stesse funzioni che producono il numero in chiusura-loop.json, e un vincolo nel giro che arriva al motore col testo del guardiano. Il vincolo chiede di pretendere la riga in Sala firmata dal senior delegato, e di dire nel briefing se un senior non la scrive perché il mansionario non glielo chiede. Ho guardato: il mansionario che ho in mano lo chiede già («Aggiorna la Sala (FATTO / PASSO-A) quando finisci»), quindi la causa del silenzio non è lì; resta da capire. Oggi la Sala ha 0 righe negli ultimi 7 giorni: niente vincolo. Limite: scatta solo quando un giro parte.",
+      "mutanti": [
+        {
+          "file": "cervello/sala-regole.mjs",
+          "cerca": "  if (quota >= soglia) {",
+          "sostituisci": "  if (quota > 1) {",
+          "test": "cervello/test/sala-monologo-diventa-vincolo.test.mjs",
+          "nome": "la soglia non scatta mai",
+          "perche_conta": "è la conseguenza che mancava"
+        },
+        {
+          "file": "cervello/giro.sh",
+          "cerca": "$SALA_VINCOLO\"",
+          "sostituisci": "\"",
+          "test": "cervello/test/sala-monologo-diventa-vincolo.test.mjs",
+          "nome": "il vincolo si calcola ma non arriva al motore",
+          "perche_conta": "un vincolo scritto e non consegnato è la stessa malattia"
+        }
+      ],
+      "non_vacuita": "Entrambe provate a mano: test rosso, file rimessi a posto."
+    },
+    {
+      "id": "AR-726",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/sonda-conta-dalla-lista.test.mjs",
+        "nota": "Esegue la sonda del volano intera su un registro finto il cui meta mente (dice 2 aperti e 1 chiuso, la lista ne ha 5 da fare e 3 chiusi): nello storico devono finire 5 e 3."
+      },
+      "nota_fix": "Preso su richiesta della regista. La sonda leggeva aperti e chiusi da cantiere.meta, un riassunto scritto da chi aveva toccato il file per ultimo. Ora chiama contaDifetti di stati-cantiere.mjs (sola lettura) tramite una funzione esportata, contiDelCantiere: da_fare per gli aperti, chiusi per i chiusi; una lista illeggibile dà null, non zero. Ho aggiunto SONDA_VOLANO_VAULT per eseguire la sonda intera su un banco senza scrivere nella radiografia vera. Attenzione: sonda-volano.mjs lo sta toccando anche la corsia di AR-576 (trend); le mie modifiche sono quattro sostituzioni puntuali fuori dalla sua zona, ma al ricucire va controllato che nessuna delle due abbia sovrascritto l'altra.",
+      "mutanti": [
+        {
+          "file": "cervello/sonda-volano.mjs",
+          "cerca": "const difettiAperti = contiCantiere.aperti;",
+          "sostituisci": "const difettiAperti = cantiere.meta?.aperti ?? 0;",
+          "test": "cervello/test/sonda-conta-dalla-lista.test.mjs",
+          "nome": "gli aperti tornano dal meta",
+          "perche_conta": "è la riga della scheda"
+        },
+        {
+          "file": "cervello/sonda-volano.mjs",
+          "cerca": "const difettiChiusi = contiCantiere.chiusi;",
+          "sostituisci": "const difettiChiusi = Number(cantiere.meta?.chiusi ?? 0);",
+          "test": "cervello/test/sonda-conta-dalla-lista.test.mjs",
+          "nome": "i chiusi tornano dal meta",
+          "perche_conta": "seconda metà del fix"
+        }
+      ],
+      "non_vacuita": "Entrambe provate a mano: test rosso, file rimesso a posto."
+    }
+  ],
+  "registri": [
+    {
+      "file": "cervello/dimensioni-radiografia.json",
+      "cosa": "aggiungi \"superficie-decisionale\" in fondo a case.macchina.dimensioni",
+      "perche": "AR-133: la lente nuova di auto-radiografia; senza, radiografia-in-corsa dice «il workflow ha la dimensione e la mappa no» (provato: con le due righe verificaMappa torna ok)"
+    },
+    {
+      "file": "cervello/dimensioni-radiografia.json",
+      "cosa": "aggiungi in senza_perimetro la chiave \"macchina/superficie-decisionale\" col valore \"lente trasversale: confronta i numeri e i colori che il Pannello mostra con la loro fonte in memoria; i file del Pannello hanno già la casa pannello, e questa lente non ha un perimetro di file suo\"",
+      "perche": "una lente senza regola deve dire perché"
+    },
+    {
+      "file": "consegne/sicurezza/2026-07-29-permessi-senza-jolly.md",
+      "cosa": "rigenera con node cervello/permessi-elenco.mjs, oppure aggiungi nell'elenco \"Bash(node cervello/sala-voce-check.mjs:*)\",",
+      "perche": "AR-745: giro.sh lancia lo script nuovo; oggi l-elenco-dei-permessi-che-invecchia.test.mjs è rosso (casi 13, 25, 26) perché la consegna è indietro di uno script"
+    }
+  ],
+  "da_ricucire": [
+    {
+      "file": "cervello/test/prove-a-due-versi.test.mjs",
+      "cosa": "il caso «AR-158 — la North Star: rossa oggi…» va girato come AR-395: siRibaltaAlContrario({flag:\"--ar-158\", file:\"cervello/giro.sh\", cerca:'  NORTH_STAR_VINCOLO=\"$(vincolo_da_rc \"north-star-check.mjs\" \"$_north_rc\" \"$_north_righe\")\"', sostituisci:'  NORTH_STAR_VINCOLO=\"$(vincolo_da_rc \"north-star-check.mjs\" \"$_north_rc\" \"⛔ NORTH STAR IN STALLO (north-star-check.mjs --gate rc=$_north_rc, AR-113): Questo giro produce SOLO azioni che avvicinano il 1° ordine pagato.\")\"'})",
+      "perche": "oggi è rosso perché il difetto è riparato; provato a mano che con quel difetto rimesso prove-difetti --ar-158 esce 1"
+    }
+  ],
+  "mutanti_da_aggiornare": [],
+  "nati": [
+    {
+      "titolo": "Il controllo che dice se i workflow partono dava «parte» a un workflow che non compilava",
+      "gravita": "grave",
+      "dove": "cervello/workflow-partono.mjs:49",
+      "causa_radice": "partirebbe() guarda solo che la prima istruzione sia export const meta e che non ci siano nomi proibiti; non prova a compilare il file. auto-radiografia.js aveva tre «` }),» rimasti dal 23/8 ed era verde lì.",
+      "fix_proposto": "In guarda() compilare ogni script come fanno i test (new AsyncFunction con i globali del motore, sostituendo la riga che inizia con export const meta) e contare come rotto chi non compila."
+    },
+    {
+      "titolo": "Il cancello macchina-contro-business resta spento per sempre: doveva accendersi a fine fase tecnica e nessuno l'ha acceso",
+      "gravita": "medio",
+      "dove": "cervello/allocazione-check.mjs:586 e :665",
+      "causa_radice": "GATE_MACCHINA dipende solo da ALLOCAZIONE_GATE_MACCHINA=1, che nessuno ha scritto dopo il 1/9; il guardiano stampa ancora «fase tecnica dichiarata fino al 24/8-1/9» a dicembre. In più ALLOC_VINCOLO in giro.sh è un testo fisso che parla solo del silo.",
+      "fix_proposto": "GATE_MACCHINA = env \"1\" oppure (env diverso da \"0\" e faseDaFatto(...).fase === \"business\") usando cervello/fase-dichiarata.mjs; stampare la fase vera; in giro.sh riportare le righe ⛔ del guardiano. Non l'ho fatto: accenderlo cambia il verdetto di un guardiano usato da 9 test e, su una storia git troncata, lo fa uscire 2."
+    },
+    {
+      "titolo": "La radiografia del sito in sessioni non passa dal freno della ricerca",
+      "gravita": "medio",
+      "dove": "cervello/radiografia-sessioni.mjs · .claude/skills/radiografia-sessioni",
+      "causa_radice": "AR-598 parlava dei workflow; la strada nuova (COMANDI: «radiografia» → skill radiografia-sessioni) è nata dopo e non consulta il freno.",
+      "fix_proposto": "Far chiamare decidiPorta di cervello/freno-ricerca.mjs alla preparazione (aggiungendo la porta al censimento), dopo che Nicola ha deciso se il tasso della macchina deve frenare anche il sito."
+    },
+    {
+      "titolo": "COMANDI.md dice ancora che la radiografia della macchina ha 12 dimensioni",
+      "gravita": "minore",
+      "dove": "COMANDI.md:60",
+      "causa_radice": "la lente sul Pannello (AR-133) porta le dimensioni a 13.",
+      "fix_proposto": "Scrivere 13 e nominare la superficie decisionale."
+    }
+  ],
+  "malattie": "Il vincolo scritto nel giro invece che dal guardiano che conosce la fonte (AR-158, AR-184; prima AR-323, AR-392): il testo resta vero il giorno in cui è stato scritto e poi mente. La cura comune è sempre la stessa: il guardiano compone il testo dai dati che misura, il giro riporta solo le sue righe ⛔ (filtro che tiene fuori le tracce d'errore), e la prova esegue il tratto vero con due uscite diverse. Ancora con testo fisso nel giro, visti oggi: ALLOC_VINCOLO (allocazione), REGISTRO_SCELTE_VINCOLO, FRESCHEZZA_VINCOLO (Intelligence). Seconda forma, da censire: il freno che vale su una porta sola (AR-598) — ogni nuova porta di ricerca deve entrare nel censimento di cervello/freno-ricerca.mjs, e il test fallisce se un workflow nuovo non è dichiarato.",
+  "note_regista": [
+    "Il server è spento e il giro non gira dal 1/9/2026: i vincoli di AR-158, AR-184 e AR-745 agiscono solo quando qualcuno lancia un giro. I test eseguono il tratto vero di giro.sh, non una ricostruzione.",
+    "Durante la mia prima suite di controllo ho lanciato in parallelo le mutazioni: alcuni rossi di quella corsa erano contaminati. Rifatti puliti: restano rossi glossario-kpi (casi 12-15, codice del Pannello di un'altra corsia), perimetro-applicato (porte nella cartella del server), l-elenco-dei-permessi (riga sala-voce-check sopra) e prove-a-due-versi caso AR-158 (da girare, sopra). guardiano-mai-messo-di-guardia e il-guardiano-agganciato-ferma-il-cancello sono verdi.",
+    "Ho lanciato una volta tasso-chiusura senza --sola-lettura e ha riscritto il referto tasso-chiusura.json: l'ho rimesso com'era su HEAD (git show, senza checkout).",
+    "Tutte le 48 voci di cervello/mutanti.json che puntano ai miei file trovano ancora il loro cerca."
+  ]
+}

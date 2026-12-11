@@ -1497,6 +1497,71 @@ export function vociDaScatto(viste = {}, scattoDa = 0, scattoOra = 0) {
     .map(([chiave, v]) => ({ chiave, n: v.n, file: v.file, cosa: v.cosa, gravita: v.gravita }));
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// QUANDO RIPETERE SMETTE DI SERVIRE — AR-734 (il verso di AR-699 che mancava)
+//
+// PERCHÉ ESISTE. Il contatore «⟲ già detto N volte» c'era, ma N non cambiava niente: la voce
+// tornava identica a ogni chiamata di strumento, per intero, con la sua domanda. Misurato il 15/8:
+// la stessa `prova-accecata` su cervello/atti-veri.mjs è arrivata a 524 ripetizioni in poche ore,
+// e l'11/12 una `riparazione-parziale` su cervello/giro.sh ha passato le 300 in una sessione sola.
+// In mezzo a quel rumore le voci NUOVE scorrevano via: i posti per i rossi sono quattro, e se li
+// occupano quattro allarmi vecchi il quinto — quello appena nato — finisce in «…e altre 1».
+// Un avviso ripetuto trecento volte e mai agito non è un avviso, è rumore.
+//
+// COME. Da RIASSUNTO_DA viste in su una voce non si ristampa più: entra in UNA riga sola di
+// riassunto, in cima alla busta, che la fa SALIRE di un gradino (media → grave, grave → insistente)
+// e nomina il comando con cui si risolve. I posti per intero restano alle voci fresche.
+//
+// COSA NON CAMBIA, e va detto: il cancello dello Stop legge `vociInsistenti`, che non è toccato.
+// Il perimetro del sorvegliante è il diff contro la base, quindi in un albero con più corsie al
+// lavoro contiene anche file di altri: far bloccare lo Stop a una media salita di gradino
+// punirebbe chi non l'ha causata. L'escalation qui è nella busta, non nel cancello.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Da quante viste in su una voce non si ristampa più per intero. Il doppio di INSISTENZA: il testo
+ *  intero arriva alla prima, torna fino al punto in cui il cancello dello Stop poteva già fermarmi,
+ *  e ancora per altrettante volte. Da lì in poi ristamparlo copre le voci nuove e non aggiunge niente. */
+export const RIASSUNTO_DA = 2 * INSISTENZA;
+
+/** Il gradino sopra. Una media ignorata diventa grave; una grave ignorata diventa «insistente». */
+export const GRADINO_SU = Object.freeze({ media: "grave", grave: "insistente" });
+
+/** Il comando che le mostra per intero, ognuna con la sua domanda: è da lì che si risolvono. */
+export const COMANDO_PER_RISOLVERE = "node cervello/sorvegliante.mjs";
+
+/**
+ * Divide le voci di questo scatto in fresche (si stampano per intero) e ripetute (salgono di gradino
+ * e finiscono nel riassunto). Pura: entrano le voci e il registro delle viste, escono due elenchi.
+ * Le informative non salgono mai: un `raggio` non si risolve, è un quadro (vedi `aggiornaViste`).
+ */
+export function separaRipetute(voci = [], viste = {}, soglia = RIASSUNTO_DA) {
+  const fresche = [];
+  const ripetute = [];
+  for (const v of voci) {
+    const sale = GRADINO_SU[v?.gravita];
+    const n = sale ? viste?.[chiaveVoce(v)]?.n || 0 : 0;
+    if (sale && n >= soglia) ripetute.push({ ...v, n, gravita_prima: v.gravita, gravita: sale });
+    else fresche.push(v);
+  }
+  // Prima le più gravi, poi le più ripetute: in una riga sola entra solo l'inizio dell'elenco.
+  const peso = (g) => (g === "insistente" ? 2 : 1);
+  ripetute.sort((a, b) => peso(b.gravita) - peso(a.gravita) || b.n - a.n);
+  return { fresche, ripetute };
+}
+
+/** La riga sola che prende il posto delle voci ripetute. `null` se non ce n'è nessuna. */
+export function rigaRiassunto(ripetute = [], soglia = RIASSUNTO_DA) {
+  if (!ripetute.length) return null;
+  const icona = ripetute.some((v) => v.gravita === "insistente") ? "🚨" : "❌";
+  const elenco = ripetute
+    .slice(0, 3)
+    .map((v) => `${v.classe} · ${v.file} (${v.n} volte, da ${v.gravita_prima} a ${v.gravita})`)
+    .join(" · ");
+  const altre = ripetute.length > 3 ? ` · e altre ${ripetute.length - 3}` : "";
+  const quante = ripetute.length === 1 ? "1 allarme ripetuto" : `${ripetute.length} allarmi ripetuti`;
+  return `${icona} ${quante} ${soglia} volte o più senza essere risolti: salgono di un gradino e non li ristampo per intero — ${elenco}${altre}. Per risolverli: ${COMANDO_PER_RISOLVERE} (testo intero e domanda di ognuno); se sono voluti, nel file la forma \`sorvegliante: ok <classe|*> fino al AAAA-MM-GG — <perché>\`.`;
+}
+
 /**
  * La busta che ARRIVA al modello. Un hook PostToolUse che stampa testo semplice finisce nel log di
  * debug; solo `hookSpecificOutput.additionalContext` viene messo accanto al risultato dello strumento.
@@ -1504,8 +1569,13 @@ export function vociDaScatto(viste = {}, scattoDa = 0, scattoOra = 0) {
  * un avvisatore che parla a ogni modifica viene spento entro la settimana — il battito copre il resto).
  */
 export function bustaPerIlModello(voci = [], nToccati = 0, viste = {}, { motivi = [], esentate = [] } = {}) {
-  const rossi = gravi(voci);
+  // AR-734 — le voci ripetute oltre RIASSUNTO_DA salgono di gradino in una riga sola, in cima; i
+  // posti per intero (quattro rossi, due medie) restano a quelle fresche.
+  const { fresche, ripetute } = separaRipetute(voci, viste);
+  const rossi = gravi(fresche);
   const righe = [];
+  const riassunto = rigaRiassunto(ripetute);
+  if (riassunto) righe.push(riassunto);
   // «Te l'ho già detto N volte» è la sola parte che trasforma un avviso in un esito: senza, la
   // ventesima ripetizione è indistinguibile dalla prima e non succede niente né a me né al cancello.
   const ancora = (v) => {
@@ -1515,7 +1585,7 @@ export function bustaPerIlModello(voci = [], nToccati = 0, viste = {}, { motivi 
   for (const v of rossi.slice(0, 4)) {
     righe.push(`❌ ${v.classe} · ${v.file}${v.riga ? ":" + v.riga : ""} → ${v.cosa}${ancora(v)}\n   ↳ ${v.domanda}`);
   }
-  for (const v of voci.filter((v) => v.gravita === "media").slice(0, 2)) {
+  for (const v of fresche.filter((v) => v.gravita === "media").slice(0, 2)) {
     righe.push(`⚠️  ${v.classe} · ${v.file}${v.riga ? ":" + v.riga : ""} → ${v.cosa}${ancora(v)}`);
   }
   const raggi = voci.filter((v) => v.classe === "raggio");

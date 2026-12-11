@@ -42,11 +42,13 @@ import {
   codiceUscita,
   debitoRiparato,
   difettiAgente,
+  difettiArchetipo,
   difettiKit,
   fotocopie,
   fotocopieMansionari,
   nuoviRispettoAlDebito,
   quaderniInPiuCase,
+  rientroDelDebito,
   sogliaSottile,
   statoQuaderno,
 } from "./stampo-metro.mjs";
@@ -64,6 +66,11 @@ const KIT_DIR = process.env.STAMPO_KIT_DIR || join(AD_ROOT, "MyCity-Vault/07-Age
 const SQUADRA_DIR = process.env.STAMPO_SQUADRA_DIR || join(AD_ROOT, "memoria-squadra");
 const BASELINE_PATH = process.env.STAMPO_BASELINE || join(AD_ROOT, "cervello/stampo-baseline.json");
 const STATE_PATH = join(AD_ROOT, "MyCity-Vault/90-Memoria-AI/auto-coscienza/stampo-check.json");
+// AR-290 — la classe di ogni senior (archetipo, output_facing, accesso) vive in un file dati, non in prosa.
+const ARCHETIPI_PATH = process.env.STAMPO_ARCHETIPI || join(AD_ROOT, "cervello/archetipi-senior.json");
+// Sul parco vero la mappa si legge SEMPRE, e se manca il guardiano è cieco. Un parco finto delle prove
+// vecchie (due agenti inventati) non è nella mappa vera: la misura lì vale solo se la prova porta la sua.
+const ESIGE_ARCHETIPI = !PARCO_FINTO || Boolean(process.env.STAMPO_ARCHETIPI);
 
 const leggi = (p) => (existsSync(p) ? readFileSync(p, "utf8") : null);
 
@@ -116,6 +123,19 @@ async function main() {
     baselineLetta = false;
   }
 
+  // AR-290 — la mappa dei senior. Illeggibile sul parco vero = cieco (exit 2), mai «nessun difetto».
+  let archetipi = null;
+  let archetipiLetti = !ESIGE_ARCHETIPI;
+  if (ESIGE_ARCHETIPI) {
+    try {
+      archetipi = JSON.parse(readFileSync(ARCHETIPI_PATH, "utf8"));
+      archetipiLetti = Boolean(archetipi && typeof archetipi.senior === "object");
+    } catch {
+      archetipiLetti = false;
+    }
+    if (!archetipiLetti) archetipi = null;
+  }
+
   // Il parco dei kit prima di giudicare i singoli: la soglia dello spessore e la caccia alle fotocopie
   // sono misure RELATIVE — hanno senso solo guardando tutti insieme.
   const kitTesto = {};
@@ -146,6 +166,8 @@ async function main() {
   const ultimoOggi = {};
   for (const n of roster) {
     const d = [...difettiAgente(testiAgenti[n], { blocchiCopiati: copiatiAgenti[n] || 0 })];
+    // AR-290 — output-facing senza aggancio al Taste File, o senior che la mappa non conosce.
+    d.push(...difettiArchetipo(n, testiAgenti[n], archetipi));
     d.push(...difettiKit({ testo: kitTesto[n] ?? null, bytes: kitBytes[n], soglia, blocchiCopiati: copiati[n] || 0 }));
     const s = statoQuaderno(leggi(join(SQUADRA_DIR, `${n}.md`)), { adessoIso: oggiIso });
     quaderni[s.stato === "vivo" ? "vivi" : s.stato === "vuoto" ? "vuoti" : s.stato === "fermo" ? "fermi" : "assenti"]++;
@@ -171,6 +193,11 @@ async function main() {
   // AR-959 (collaudo dell'11/10) — la baseline deve saper giudicare ogni quaderno che scrive: chi
   // toglie `quaderno_vuoto` senza scrivere la data lo scopre oggi, non trenta giorni dopo.
   const cieca = baselineLetta ? baselineCieca({ ultimoOggi, baseline }) : [];
+  // AR-351 · AR-289 — ogni gruppo di debito ha un proprietario vero e una data: oltre la data è rosso.
+  // Sul parco vero vale sempre, anche se qualcuno toglie il blocco `rientro` (allora è «senza_riga»
+  // per ogni gruppo, non un controllo spento). Un parco finto vecchio senza `rientro` resta fuori.
+  const esigeRientro = baselineLetta && (!PARCO_FINTO || Object.prototype.hasOwnProperty.call(baseline, "rientro"));
+  const fuoriRientro = esigeRientro ? rientroDelDebito({ baseline, adesso: quando, nomiSenior: roster }) : [];
   const perTipo = {};
   for (const d of Object.values(quadro)) for (const x of d) perTipo[x] = (perTipo[x] || 0) + 1;
 
@@ -202,11 +229,21 @@ async function main() {
     azioni_dei_guariti: guariti.map((g) => ({ ...g, ...azioneDelGuarito(g, { ultimoOggi, baseline, quadro }) })),
     baseline_cieca: cieca,
     baseline_letta: baselineLetta,
+    // AR-351 — i gruppi di debito senza proprietario, senza data o scaduti: ognuno fa uscire 1.
+    rientro_fuori: fuoriRientro,
+    rientro_dichiarato: esigeRientro
+      ? Object.fromEntries(Object.entries(baseline.rientro || {}).filter(([k]) => !k.startsWith("_")).map(([k, v]) => [k, { owner: v?.owner ?? null, rivedere_entro: v?.rivedere_entro ?? null }]))
+      : null,
+    archetipi_letti: archetipiLetti,
   };
 
-  const rc = codiceUscita({ cieco: baselineLetta ? 0 : 1, nuovi: regressioni.length + cieca.length });
-  const sintesi = regressioni.length
+  const rc = codiceUscita({ cieco: baselineLetta && archetipiLetti ? 0 : 1, nuovi: regressioni.length + cieca.length + fuoriRientro.length });
+  const sintesi = !archetipiLetti
+    ? `cieco: non ho potuto leggere la mappa dei senior (${ARCHETIPI_PATH})`
+    : regressioni.length
     ? `${regressioni.length} regressioni oltre il debito dichiarato`
+    : fuoriRientro.length
+    ? `${fuoriRientro.length} gruppi di debito senza proprietario, senza data o scaduti`
     : cieca.length
       ? `${cieca.length} quaderni che la baseline non sa più giudicare: manca la data in ultimo_esito`
       : `nessuna regressione · ${invecchiati.length} invecchiati · debito noto: ${Object.keys(quadro).length}/${roster.length} agenti`;
@@ -236,11 +273,18 @@ async function main() {
     console.log(`\n🏗️ STAMPO-CHECK — ${quando}`);
     if (!baselineLetta) {
       console.log(`   ⛔ CIECO: non ho potuto leggere il debito dichiarato (${BASELINE_PATH}) — non è un verde.`);
+    } else if (!archetipiLetti) {
+      console.log(`   ⛔ CIECO: non ho potuto leggere la mappa dei senior (${ARCHETIPI_PATH}) — non è un verde.`);
     } else if (regressioni.length) {
       console.log(`   ⛔ ${regressioni.length} REGRESSIONI rispetto al debito dichiarato il ${baseline.dichiarato_il}:`);
       for (const n of regressioni.slice(0, 20)) console.log(`   • @${n.nome.padEnd(24)} ${n.difetto} — ${n.perche}`);
     } else {
       console.log(`   ✅ Nessuna regressione. Debito dichiarato il ${baseline.dichiarato_il}.`);
+    }
+    if (fuoriRientro.length) {
+      console.log(`\n   ⛔ ${fuoriRientro.length} gruppi di debito non reggono più la loro dichiarazione (AR-351):`);
+      for (const f of fuoriRientro) console.log(`   • ${f.gruppo.padEnd(24)} ${f.motivo} — ${f.dettaglio}`);
+      console.log(`   → Ripara il gruppo, oppure sposta rivedere_entro in cervello/stampo-baseline.json scrivendo perché.`);
     }
     if (cieca.length) {
       console.log(`\n   ⛔ ${cieca.length} quaderni scrivono, ma la baseline non sa più giudicarli: scrivi in ultimo_esito`);
