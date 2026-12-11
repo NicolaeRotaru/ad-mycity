@@ -2,7 +2,7 @@
 tipo: kit-mestiere
 ruolo: capo-del-personale
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti)
-stato: v1.2 2026-12-11 17:18 · aggiunto il capo reparto che chiama da solo fino a 5 colleghi (fatto squadra.tetto-colleghi, Nicola 11/12 17:00-17:13) · v1.1 2026-12-10 14:10 · aggiunti i senior svegliati da una notizia (fatto squadra.tetto-notizia, Nicola 10/12 13:30) · v1 2026-12-09 02:40 · nato su richiesta di Nicola del 9/12 («crea una figura che si occupa della gestione dei dipendenti per farli dare il massimo ad ognuno di loro»)
+stato: v1.3 2026-12-11 20:11 · il tetto del capo sale a 8 colleghi e lavora un capo alla volta (fatto squadra.tetto-colleghi, Nicola 11/12 19:55 «vedi tu») · v1.2 2026-12-11 17:18 · aggiunto il capo reparto che chiama da solo i colleghi (fatto squadra.tetto-colleghi, Nicola 11/12 17:00-17:13) · v1.1 2026-12-10 14:10 · aggiunti i senior svegliati da una notizia (fatto squadra.tetto-notizia, Nicola 10/12 13:30) · v1 2026-12-09 02:40 · nato su richiesta di Nicola del 9/12 («crea una figura che si occupa della gestione dei dipendenti per farli dare il massimo ad ognuno di loro»)
 collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[RUBRICA-QUALITA]] · skill senior · cervello/turno-senior.mjs
 ---
 
@@ -89,7 +89,7 @@ Un piano ha cinque righe, non di più:
   panchina non va preso fra «chi può contribuire» per riempire gli 8 posti: oggi `notizia.mjs` non legge la panchina,
   quindi l'AD lo toglie con `--escludi "<senior>:in panchina"` (9 in panchina fino al 9/3/2027).
 - **Chiamato da un capo** (dall'11/12, fatto `squadra.tetto-colleghi`): un senior partito in cima con
-  `node cervello/colleghi.mjs capo` chiama da solo fino a 5 colleghi per lavoro; oltre chiede a Nicola. Il pezzo
+  `node cervello/colleghi.mjs capo` chiama da solo fino a 8 colleghi per lavoro; oltre chiede a Nicola. Il pezzo
   del collega chiamato **è lavoro vero**, non una risposta a una notizia: conta nei suoi lavori del mese, con la data
   del file del capo, anche se il suo quaderno tace. Il quaderno muto è un guasto di memoria (asse M), non «dorme».
 - **Il capo che fa tutto da solo**: un lavoro di più mestieri con «nessuno» fra i colleghi chiamati è il caso «il lavoro
@@ -109,12 +109,12 @@ Un piano ha cinque righe, non di più:
   stima 8 × 45-63 mila = 0,36-0,50 milioni di token per notizia (compito breve, prova del 7/12; non ancora misurato su
   un giro vero). Due notizie in una settimana bastano a superare la soglia di 0,65 milioni che fa saltare la prova a
   campione. Il tetto di 8 della notizia è più basso dei 12 della regola ⑱: valgono tutti e due, ognuno per il suo giro.
-- **I tetti adesso sono tre, ognuno per il suo giro**: 5 colleghi per un lavoro da capo (`squadra.tetto-colleghi`, 11/12),
+- **I tetti adesso sono tre, ognuno per il suo giro**: 8 colleghi per un lavoro da capo (`squadra.tetto-colleghi`, 11/12),
   8 colleghi per una notizia (`squadra.tetto-notizia`, 10/12), 12 aiutanti o 2 milioni di token per un'ondata dell'AD
-  (regola ⑱). Lettura mia, da confermare con l'AD: se l'AD fa partire più capi insieme, i senior si sommano per la
-  regola ⑱. Due capi al tetto pieno fanno 12 aiutanti, cioè già il limite.
-- **Un lavoro da capo al tetto pieno costa quanto un turno intero.** Il capo più 5 colleghi fanno fra 0,95 e 1,11
-  milioni di token. Il conto: il capo 263 mila (il capo del personale alla prima pagella, 9/12), ogni collega fra 138 e
+  (regola ⑱). Sulla stessa macchina lavora un capo alla volta (dall'11/12 alle 20:11): il lanciatore non fa partire
+  il secondo finché il primo non ha finito. Così un capo al tetto pieno, 9 aiutanti col capo, resta sotto i 12.
+- **Un lavoro da capo al tetto pieno costa più di un turno intero.** Il capo più 8 colleghi fanno fra 1,37 e 1,62
+  milioni di token, sotto i 2 milioni della regola ⑱. Il conto: il capo 263 mila (il capo del personale alla prima pagella, 9/12), ogni collega fra 138 e
   169 mila (le due prove del 9/12). È una stima: nessun lavoro vero da capo è ancora misurato. Il turno da 4 senior
   più il capo sta fra 0,82 e 0,94 milioni. Quindi un solo lavoro da capo pieno nella settimana supera la soglia di 0,65
   milioni e la prova a campione salta. Con 2 o 3 colleghi si sta fra 0,54 e 0,77 milioni.

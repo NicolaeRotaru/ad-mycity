@@ -40,7 +40,7 @@
  *       o cieco (registro senza il tetto: mai un numero inventato).
  */
 import { spawn } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -218,10 +218,18 @@ export function conCarta(nome, testo) {
 
 /**
  * Le righe `🤝 CHIEDO A: @x · cosa · dove` di una risposta. Pura.
- * Legge anche le forme che un senior scrive davvero: il grassetto (`🤝 **CHIEDO A:**`, la forma della prima
- * corsa vera dell'11/12), l'elenco numerato, il trattino lungo al posto del punto, due richieste sulla stessa
- * riga separate da `;`. Una riga che nomina «CHIEDO A» e non si sa leggere finisce fra le SCARTATE con il
- * motivo: mai persa in silenzio (il collaudo dell'11/12 l'ha bocciata proprio per questo).
+ *
+ * COME LEGGE. Una richiesta apre una ZONA: la riga «CHIEDO A» e quelle che la seguono, fino a una riga vuota, a
+ * un'altra riga della chiusura (✅ 📈 🧠 ⏳ 🔎 🙋), a un titolo o a un'altra richiesta. Dentro la zona legge la
+ * riga stessa (più colleghi separati da `;` o da un `·` prima di un altro @nome) e, sotto, le voci d'elenco e
+ * le righe che cominciano con @nome. Legge il grassetto, l'elenco numerato e il trattino lungo al posto del punto.
+ *
+ * LA RETE (Nicola, 11/12/2026: «vedi tu qual è la scelta migliore, basta che risolvi tutti i problemi»). Il
+ * lettore è stato bocciato tre volte, ogni volta per una forma nuova che perdeva un collega in silenzio. Le forme
+ * non finiscono, quindi la garanzia non sta nel leggerle tutte: ogni senior vero nominato con @ dentro una zona
+ * che non diventa una richiesta valida, e non è già fra le scartate, finisce fra le SCARTATE col suo motivo.
+ * Il prezzo è dichiarato: un collega solo citato nel «cosa serve» di un altro dà un avviso in più. Un avviso
+ * di troppo si legge e si ignora; un collega perso non si vede più.
  * @returns {{valide: {senior:string, cosa:string, consegna:string, prompt:string}[], scartate: {riga:string, motivo:string}[], tetto:number}}
  */
 export function estraiRichieste(testo, { da, parco, tetto }) {
@@ -229,56 +237,100 @@ export function estraiRichieste(testo, { da, parco, tetto }) {
   const scartate = [];
   const righe = String(testo || "").split("\n");
   const VOCE = /^\s*(?:[-*+]|\d+[.)])\s+(.*)$/; // una voce d'elenco: «- …», «* …», «1. …», «2) …»
+  const NOME = /(?<![\w@.\/-])@([a-z0-9][a-z0-9-]*[a-z0-9])\b/gi;
+  const senzaSegni = (r) => r.replace(/\*\*|__/g, "");
+  const testa = (r) => senzaSegni(r).replace(/^\s*(?:>\s*)?(?:(?:[-*+]|\d+[.)])\s+)?/, "").trim();
   const nessuno = (t) => /^[(«]?\s*(?:nessun[oa]?|niente)\b/i.test(t) || /^[—–-]+$/.test(t);
+  const apre = (r) => {
+    const p = senzaSegni(r);
+    if (/@<collega>/.test(p)) return false; // la riga-modello del formato, non una richiesta
+    // La prosa («chiedo a Nicola di firmare») non apre: la apre la riga col segno 🤝, o «CHIEDO A:» / «CHIEDO A @».
+    return (/CHIEDO\s+A\b/i.test(p) && (/🤝/.test(p) || /CHIEDO\s+A\s*[:@]/i.test(p))) || /^🤝/u.test(testa(r));
+  };
+  const chiude = (r) => /^(?:✅|📈|🧠|⏳|🔎|🙋|#)/u.test(testa(r)) || apre(r);
+  // Una riga che porta un collega: comincia con @nome, oppure con il nome di un senior vero seguito da «·» o da «—».
+  const INIZIO = /^@?([a-z0-9][a-z0-9-]*[a-z0-9])\s*(?:·|[—–]\s)/i;
+  const portaUnCollega = (t) => t.startsWith("@") || (INIZIO.test(t) && parco.has(INIZIO.exec(t)[1].toLowerCase()));
+  const pezzoDiElenco = (r) => { const p = senzaSegni(r); const v = VOCE.exec(p); return Boolean(v) || portaUnCollega(p.trim()); };
+  const nomiIn = (t) => [...String(t).matchAll(NOME)].map((m) => m[1].toLowerCase()).filter((n) => parco.has(n));
+  const toccati = new Set(); // i senior che il lettore ha visto: in una richiesta valida o in una scartata col suo motivo
+  const scarta = (riga, motivo, testoVisto = riga) => { scartate.push({ riga, motivo }); for (const n of nomiIn(testoVisto)) toccati.add(n); };
   const leggiPezzo = (pezzo, riga) => {
     const sep = pezzo.includes("·") ? "·" : /\s[—–]\s/.test(pezzo) ? /\s[—–]\s/ : "·";
     const parti = pezzo.split(sep).map((x) => x.trim());
-    const chi = /^@?([a-z0-9][a-z0-9-]*[a-z0-9])$/i.exec(parti[0] || "");
-    if (!chi) return scartate.push({ riga, motivo: "manca il collega nella forma @nome" });
+    const chi = /^@?([a-z0-9][a-z0-9-]*[a-z0-9])$/i.exec((parti[0] || "").replace(/^[(\[]+|[.,:;!?)\]]+$/g, ""));
+    if (!chi) return scarta(riga, "manca il collega nella forma @nome", pezzo);
     const senior = chi[1].toLowerCase();
     const cosa = parti[1] || "";
     const consegna = parti.slice(2).join(" · ");
-    if (!parco.has(senior)) return scartate.push({ riga, motivo: `«${senior}» non è un senior (manca .claude/agents/${senior}.md)` });
-    if (senior === da) return scartate.push({ riga, motivo: "chiede a se stesso" });
-    if (!cosa) return scartate.push({ riga, motivo: "manca cosa serve" });
-    if (valide.some((v) => v.senior === senior)) return scartate.push({ riga, motivo: `«${senior}» è già chiesto in una riga sopra: una richiesta per collega` });
-    if (valide.length >= tetto) return scartate.push({ riga, motivo: `oltre il tetto di ${tetto} colleghi per lavoro: chiedi a Nicola` });
+    if (!parco.has(senior)) return scarta(riga, `«${senior}» non è un senior (manca .claude/agents/${senior}.md)`, pezzo);
+    if (senior === da) return scarta(riga, "chiede a se stesso", pezzo);
+    if (!cosa) return scarta(riga, `a @${senior} manca cosa serve: una riga per collega, «@${senior} · cosa serve · dove consegnarlo»`, pezzo);
+    if (valide.some((v) => v.senior === senior)) return scarta(riga, `«${senior}» è già chiesto in una riga sopra: una richiesta per collega`, pezzo);
+    if (valide.length >= tetto) return scarta(riga, `oltre il tetto di ${tetto} colleghi per lavoro: chiedi a Nicola`, pezzo);
     const prompt = [
       `Il collega @${da} sta facendo un lavoro e ti chiede un pezzo del tuo mestiere.`,
       `COSA SERVE: ${cosa}`,
       `DOVE CONSEGNARLO: ${consegna || "rispondi qui, l'AD lo riporta al collega"}`,
       "Fallo come dice il tuo mansionario e chiudi col suo formato.",
     ].join("\n");
+    toccati.add(senior);
     valide.push({ senior, cosa, consegna, prompt });
   };
-  for (let i = 0; i < righe.length; i++) {
-    const riga = righe[i];
-    if (!/CHIEDO\s+A\b/i.test(riga)) continue;
-    const pulita = riga.replace(/\*\*|__/g, "");
-    // La prosa («chiedo a Nicola di firmare») non è una richiesta: lo è la riga col segno 🤝, o «CHIEDO A:» / «CHIEDO A @».
-    if (!/🤝/.test(pulita) && !/CHIEDO\s+A\s*[:@]/i.test(pulita)) continue;
-    if (/@<collega>/.test(pulita)) continue; // la riga-modello del formato, non una richiesta
-    if (/^\s*>/.test(pulita)) { scartate.push({ riga: riga.trim(), motivo: "è una citazione (riga che inizia con >): se è una richiesta vera, riscrivila senza >" }); continue; }
-    const m = /^\s*(?:(?:[-*+]|\d+[.)])\s*)?(?:🤝\s*)?CHIEDO\s+A\s*:\s*(.*)$/i.exec(pulita);
-    if (!m) { scartate.push({ riga: riga.trim(), motivo: "nomina «CHIEDO A» in una forma che non so leggere: scrivila «🤝 CHIEDO A: @collega · cosa serve · dove consegnarlo»" }); continue; }
+  // Più colleghi sulla stessa riga: `;` fra due richieste, o un `·` / trattino lungo subito prima di un altro @nome.
+  const leggiTesto = (t, riga) => { for (const pezzo of t.split(/\s*(?:;|,|·|\s[—–])\s*(?=@[a-z0-9])/i)) if (pezzo.trim()) leggiPezzo(pezzo.trim(), riga); };
+  const leggiZona = (zona) => {
+    const prima = zona[0];
+    const pulita = senzaSegni(prima);
+    if (/^\s*>/.test(pulita)) return scarta(prima.trim(), "è una citazione (riga che inizia con >): se è una richiesta vera, riscrivila senza >");
+    const m = /^\s*(?:(?:[-*+]|\d+[.)])\s*)?(?:🤝\uFE0F?\s*)?CHIEDO\s+A\s*(?::|：|\s[—–])\s*(.*)$/iu.exec(pulita);
+    if (!m) {
+      // Una riga col 🤝 che non è «CHIEDO A:» conta solo se nomina un collega vero (sennò è prosa della chiusura).
+      if (/CHIEDO\s+A\b/i.test(pulita) || nomiIn(pulita).length) scarta(prima.trim(), "nomina «CHIEDO A» o un collega in una forma che non so leggere: scrivila «🤝 CHIEDO A: @collega · cosa serve · dove consegnarlo»");
+      return;
+    }
     const corpo = m[1].trim();
-    if (corpo && nessuno(corpo)) continue;
-    if (corpo) {
-      for (const pezzo of corpo.split(/;\s*(?=@)/)) leggiPezzo(pezzo, riga.trim());
-      continue;
-    }
-    // «🤝 CHIEDO A:» con l'elenco sotto: la forma di chi chiede a più colleghi (collaudo dell'11/12).
+    if (corpo && !nessuno(corpo)) leggiTesto(corpo, prima.trim());
+    // Sotto la riga: le voci d'elenco e le righe che portano un collega. Sotto una riga già piena, solo queste ultime.
     let voci = 0;
-    while (i + 1 < righe.length) {
-      const v = VOCE.exec(righe[i + 1].replace(/\*\*|__/g, ""));
-      if (!v) break;
-      i++;
+    for (const r of zona.slice(1)) {
+      if (!r.trim()) continue;
+      const p = senzaSegni(r);
+      const v = VOCE.exec(p);
+      const t = v ? v[1].trim() : p.trim();
+      if (!(v && !corpo) && !portaUnCollega(t)) continue; // prosa dentro la zona: se nomina un collega, la rete qui sotto lo trova
       voci++;
-      const t = v[1].trim();
-      if (nessuno(t)) continue;
-      for (const pezzo of t.split(/;\s*(?=@)/)) leggiPezzo(pezzo, righe[i].trim());
+      if (!nessuno(t)) leggiTesto(t, r.trim());
     }
-    if (!voci) scartate.push({ riga: riga.trim(), motivo: "«CHIEDO A:» senza nessuno dopo e senza elenco sotto: scrivi i colleghi o «nessuno»" });
+    if (!corpo && !voci) scarta(prima.trim(), "«CHIEDO A:» senza nessuno dopo e senza elenco sotto: scrivi i colleghi o «nessuno»");
+  };
+  for (let i = 0; i < righe.length; i++) {
+    if (!apre(righe[i])) continue;
+    let fine = i + 1;
+    while (fine < righe.length) {
+      if (!righe[fine].trim()) {
+        // Una riga vuota chiude, a meno che subito dopo continui l'elenco della richiesta (l'elenco «largo» del markdown).
+        let k = fine;
+        while (k < righe.length && !righe[k].trim()) k++;
+        const primaDelVuoto = righe[fine - 1];
+        if (k < righe.length && !chiude(righe[k]) && pezzoDiElenco(righe[k]) && (fine - 1 === i || pezzoDiElenco(primaDelVuoto))) { fine = k; continue; }
+        break;
+      }
+      if (chiude(righe[fine])) break;
+      fine++;
+    }
+    const zona = righe.slice(i, fine);
+    leggiZona(zona);
+    // LA RETE: nessun collega vero nominato nella zona resta fuori da entrambe le liste.
+    const visti = new Set();
+    for (const r of zona) {
+      for (const n of nomiIn(senzaSegni(r))) {
+        if (n === da || toccati.has(n) || visti.has(n)) continue;
+        visti.add(n);
+        scartate.push({ riga: r.trim(), motivo: `@${n} è nominato nella richiesta ma non in una forma che so leggere: se ti serve, dagli una riga sua «🤝 CHIEDO A: @${n} · cosa serve · dove consegnarlo»; se è solo citato, questo avviso si ignora` });
+      }
+    }
+    i = fine - 1;
   }
   return { valide, scartate, tetto };
 }
@@ -364,6 +416,42 @@ export function riassuntoCorsa(righe) {
   return { chiamate: [...chiamate.values()], turni, testo, costo: ultimo.costo, token: ultimo.token, modelli: ultimo.modelli, ok: turni.length > 0 && turni.every((t) => t.esito === "success") };
 }
 
+/**
+ * UN CAPO ALLA VOLTA su questa macchina (Nicola, 11/12/2026 19:55: «vedi tu qual è la scelta migliore»). Due capi
+ * insieme raddoppiano la spesa senza un tetto comune (ognuno conta solo i suoi colleghi) e scrivono negli stessi file
+ * della stessa cartella. Il posto è un file creato in modo atomico: chi arriva secondo trova il nome del primo.
+ * Se il capo di prima è morto senza liberare il posto (processo che non c'è più, o file illeggibile da più di un
+ * minuto), il posto vecchio si mette da parte con un altro nome e si riprende. `vivo` si cambia solo nelle prove.
+ * @returns {{preso: boolean, chi?: {pid:number, senior:string, da:string}|null}}
+ */
+export function prendiIlPostoDelCapo(file, senior, { vivo = processoVivo, ora = Date.now } = {}) {
+  for (let tentativo = 0; tentativo < 3; tentativo++) {
+    try {
+      writeFileSync(file, JSON.stringify({ pid: process.pid, senior, da: new Date(ora()).toISOString() }), { flag: "wx" });
+      return { preso: true };
+    } catch (e) {
+      if (e.code !== "EEXIST") throw e;
+    }
+    let chi = null;
+    try { chi = JSON.parse(readFileSync(file, "utf8")); } catch { chi = null; }
+    let eta = 0;
+    try { eta = ora() - statSync(file).mtimeMs; } catch { continue; } // sparito intanto: si riprova
+    const morto = chi ? !(Number.isInteger(chi.pid) && vivo(chi.pid)) : eta > 60_000;
+    if (!morto) return { preso: false, chi };
+    try { renameSync(file, `${file}.lasciato-${Math.round(ora())}`); } catch { /* l'ha già messo da parte un altro: si riprova */ }
+  }
+  return { preso: false, chi: null };
+}
+
+function processoVivo(pid) {
+  try { process.kill(pid, 0); return true; } catch (e) { return e.code === "EPERM"; }
+}
+
+/** Libera il posto, ma solo se è ancora il nostro. È un segnaposto della macchina in una cartella temporanea, non un dato. */
+export function liberaIlPostoDelCapo(file) {
+  try { if (JSON.parse(readFileSync(file, "utf8")).pid === process.pid) rmSync(file, { force: true }); } catch { /* già libero */ }
+}
+
 async function corriCapo({ senior, lavoro, modello, tetto, minuti, stampa }) {
   // Un capo lanciato da dentro un altro capo ripartirebbe con un tetto nuovo e una sessione nuova: il tetto
   // scavalcato da una porta laterale (collaudo dell'11/12). La porta qui; il freno chiude anche il Bash.
@@ -390,6 +478,17 @@ async function corriCapo({ senior, lavoro, modello, tetto, minuti, stampa }) {
   const timbro = timbroOra();
   const nomeFile = `${timbro.replace(/[ :]/g, "-")}-${senior}`;
   const log = join(cartella, `${nomeFile}.jsonl`);
+  const posto = join(cartella, "capo-al-lavoro.json");
+  const p = prendiIlPostoDelCapo(posto, senior);
+  if (!p.preso) throw new ErroreUso(`c'è già un capo al lavoro su questa macchina${p.chi ? `: @${p.chi.senior}, partito ${p.chi.da}` : ""}. Lavora un capo alla volta: riprova quando ha finito.`);
+  try {
+    return await corriCapoAlPosto({ senior, lavoro, tetto, minuti, cmd, argv, timbro, nomeFile, log, squadra });
+  } finally {
+    liberaIlPostoDelCapo(posto);
+  }
+}
+
+async function corriCapoAlPosto({ senior, lavoro, tetto, minuti, cmd, argv, timbro, nomeFile, log, squadra }) {
   console.log(`▶ parte @${senior} da capo reparto · tetto ${tetto} colleghi · squadra: ${squadra.tutti ? "tutti" : squadra.squadra.join(", ")}`);
   const righe = await new Promise((ok, ko) => {
     const p = spawn(cmd, argv, { cwd: RADICE, env: { ...process.env, MYCITY_CAPO: senior, MYCITY_TETTO_COLLEGHI: String(tetto), MYCITY_CORSA: `${nomeFile}-${process.pid}` }, stdio: ["ignore", "pipe", "pipe"] });
@@ -424,8 +523,56 @@ async function corriCapo({ senior, lavoro, modello, tetto, minuti, stampa }) {
 // IL FRENO (PreToolUse): il tetto delle chiamate per lavoro
 // ─────────────────────────────────────────────────────────────────────────────────────────────────
 
-/** Un comando Bash che lancerebbe un altro capo o un'altra sessione di Claude Code (il tetto scavalcato di lato). */
-export const LANCIA_UN_CAPO = /colleghi\.mjs["']?\s+capo\b|(?:^|[\s;&|(`$])claude\s+(?:[^\n]*\s)?(?:--agent|-p|--print)\b/;
+/**
+ * Il comando con il testo citato tolto: restano solo le parti che la shell ESEGUE. Pura.
+ * Una frase fra virgolette è testo («grep "colleghi.mjs capo"», il messaggio di un commit) e sparisce; una parola
+ * sola fra virgolette resta parola (`node "x/colleghi.mjs" capo`). Restano codice: il contenuto di «bash -c '…'» e
+ * di eval, i `$(…)` e gli apici inversi dentro le doppie virgolette, il corpo di un heredoc dato a una shell
+ * («bash <<EOF», «cat <<EOF | sh»). Il corpo di ogni altro heredoc è testo: un file che si scrive, non comandi.
+ */
+export function partiEseguite(comando) {
+  const UNA_SHELL = /(?:^|[\s;&|(])(?:(?:ba|z|da|k)?sh|eval)(?:\s+-[a-z]+)*\s*$/;
+  const senzaHeredoc = String(comando ?? "").replace(/<<-?\s*(['"]?)([A-Za-z_]\w*)\1([^\n]*)\n([\s\S]*?)(?:\n[ \t]*\2[ \t]*(?=\n|$)|$)/g, (tutto, _q, _fine, resto, corpo, pos, intero) => {
+    const prima = intero.slice(intero.lastIndexOf("\n", pos) + 1, pos);
+    const aUnaShell = UNA_SHELL.test(prima) || /\|\s*(?:(?:ba|z|da|k)?sh|eval)\b/.test(resto);
+    return `<< ${resto}${aUnaShell ? `\n${corpo}` : ""}`;
+  });
+  const s = senzaHeredoc;
+  let out = "";
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === "\\") { out += s[i + 1] === "\n" ? " " : " x"; i++; continue; } // un carattere protetto è una lettera, mai un separatore
+    if (c !== "'" && c !== '"') { out += c; continue; }
+    let j = i + 1;
+    while (j < s.length && s[j] !== c) { if (c === '"' && s[j] === "\\") j++; j++; }
+    const dentro = s.slice(i + 1, j);
+    if (/(?:\b(?:ba|z|da|k)?sh(?:\s+-[a-z]+)*\s+-[a-z]*c|\beval)\s*$/.test(out)) out += `;${partiEseguite(dentro)};`;
+    else {
+      out += /\s/.test(dentro) ? " " : dentro;
+      if (c === '"') for (const m of dentro.matchAll(/\$\(([^()]*)\)|`([^`]*)`/g)) out += `;${partiEseguite(m[1] ?? m[2])};`;
+    }
+    out += " ";
+    i = j;
+  }
+  return out;
+}
+
+/**
+ * Un comando Bash che lancerebbe un altro capo o un'altra sessione di Claude Code (il tetto scavalcato di lato).
+ * Guarda solo la POSIZIONE DI COMANDO delle parti eseguite: l'inizio, dopo ; & | ( $( ` o un a-capo, dopo le
+ * assegnazioni FOO=x e i prefissi (env, exec, nohup, sudo, timeout N, xargs, npx…). Prima guardava la parola
+ * ovunque e fermava «grep "colleghi.mjs capo"», «git log --author claude -p», un heredoc che scrive una nota
+ * (collaudo dell'11/12, AR-1497). Buco dichiarato: un lancio costruito a pezzi in una variabile («$CMD») non si vede.
+ */
+const POSIZIONE = String.raw`(?:^|[;&|(\n\x60]|\$\()\s*(?:(?:[A-Za-z_]\w*=\S*|env(?:\s+-\S+)*|exec|nohup|sudo(?:\s+-\S+)*|command|time|nice(?:\s+-n\s*\S+)?|xargs(?:\s+-\S+)*|timeout(?:\s+-\S+)*\s+\S+|npx(?:\s+-\S+)*)\s+)*`;
+export const LANCIA_UN_CAPO = new RegExp(
+  `${POSIZIONE}(?:(?:node|bun|deno)\\s+(?:run\\s+)?(?:--?\\S+\\s+)*)?(?:\\S*\\/)?colleghi\\.mjs\\s+capo\\b` +
+  `|${POSIZIONE}(?:\\S*\\/)?claude(?:-code)?\\s+(?:[^\\n;&|]*\\s)?(?:--agent|-p|--print)\\b`,
+);
+/** Il comando lancerebbe un altro capo? Guarda le sole parti eseguite. Pura. */
+export function lanciaUnCapo(comando) {
+  return LANCIA_UN_CAPO.test(partiEseguite(comando));
+}
 
 /**
  * La decisione del freno. Pura tranne `prendiPosto(tetto, chiave)`, che prende un posto libero in modo atomico
@@ -441,7 +588,7 @@ export function decisioneFreno({ env, ingresso, prendiPosto, tettoRegistro }) {
   const strumento = ingresso?.tool_name;
   if (strumento === "Bash") {
     const comando = String(ingresso?.tool_input?.command ?? "");
-    if (LANCIA_UN_CAPO.test(comando)) return { nega: true, motivo: `Sei dentro il lavoro di @${capo} da capo reparto: da qui non parte un altro capo né un'altra sessione di Claude Code (scavalcherebbe il tetto). Scrivi in «SERVE DA NICOLA» chi altro serve.` };
+    if (lanciaUnCapo(comando)) return { nega: true, motivo: `Sei dentro il lavoro di @${capo} da capo reparto: da qui non parte un altro capo né un'altra sessione di Claude Code (scavalcherebbe il tetto). Scrivi in «SERVE DA NICOLA» chi altro serve.` };
     return { nega: false };
   }
   if (strumento && strumento !== "Agent" && strumento !== "Task") return { nega: false };

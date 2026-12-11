@@ -58,6 +58,7 @@ import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BATTITO, vociInsistenti } from "./sorvegliante.mjs";
+import { dentroUnCapo } from "./dentro-un-capo.mjs";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 const REPO = dirname(QUI);
@@ -204,6 +205,9 @@ async function leggiStdin() {
 async function main() {
   const argv = process.argv.slice(2);
   const hook = argv.includes("--hook");
+  // Dentro un capo reparto il «messaggio» è il testo del lanciatore, non di Nicola: scriverlo qui cancellerebbe
+  // l'intento della sessione madre (misurato l'11/12, AR-1496). Il capo non tocca né l'intento né l'ancora.
+  if (hook && dentroUnCapo()) process.exit(0);
 
   let prompt = "";
   if (hook) {

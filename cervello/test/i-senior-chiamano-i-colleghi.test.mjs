@@ -24,7 +24,7 @@
 
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -392,6 +392,153 @@ await prova("--applica del guardiano ripara col kit ma tiene la squadra dentro i
 await prova("il capo dei video nomina chi serve per un reel: regista, parole, grafiche, didascalia, montaggio", () => {
   const s = C.squadraDi("ai-video", parco);
   for (const c of ["regista-virale", "copywriter-campagne", "designer", "content-social", "montatore-video", "tecnico-video-ai"]) assert.ok(s.squadra.includes(c), `manca ${c}`);
+});
+
+// ── la rete del lettore (Nicola, 11/12: «vedi tu qual è la scelta migliore, basta che risolvi tutti i problemi») ──
+const leggi = (testo) => C.estraiRichieste(testo, { da: "capo", parco: parcoFinto, tetto: 5 });
+const nominatiNelloScarto = (r) => new Set(r.scartate.flatMap((x) => [...`${x.riga} ${x.motivo}`.matchAll(/@([a-z0-9-]+)/g)].map((m) => m[1])));
+
+await prova("le quattro forme che il terzo collaudo perdeva in silenzio: due sono richieste, le altre sono scarti col motivo", () => {
+  const a = leggi("  🤝 CHIEDO A: @lettore · la grafica · creativi/a.png\n               @scrittore · il testo · consegne/b.md\n  🙋 SERVE DA NICOLA: niente");
+  assert.deepEqual(a.valide.map((v) => v.senior), ["lettore", "scrittore"], `A: ${JSON.stringify(a)}`);
+  const b = leggi("🤝 CHIEDO A: @lettore · la grafica · creativi/a.png\n- @scrittore · il testo · consegne/b.md");
+  assert.deepEqual(b.valide.map((v) => v.senior), ["lettore", "scrittore"], `B: ${JSON.stringify(b)}`);
+  const c = leggi("🤝 CHIEDO A: @lettore · @scrittore · grafica e testo · consegne/x.md");
+  assert.deepEqual(c.valide.map((v) => v.senior), ["scrittore"], `C: ${JSON.stringify(c)}`);
+  assert.ok(nominatiNelloScarto(c).has("lettore"), `C: @lettore non deve sparire: ${JSON.stringify(c.scartate)}`);
+  const d = leggi("🤝 CHIEDO A: @lettore · grafica · x.md · @scrittore · testo · y.md");
+  assert.deepEqual(d.valide.map((v) => v.senior), ["lettore", "scrittore"], `D: ${JSON.stringify(d)}`);
+});
+
+await prova("la rete: ogni collega vero nominato nella richiesta è letto o scartato col motivo, mai perso", () => {
+  const e = leggi("🤝 CHIEDO A: nessuno, ma servirebbe @lettore");
+  assert.equal(e.valide.length, 0);
+  assert.ok(nominatiNelloScarto(e).has("lettore"), JSON.stringify(e));
+  const f = leggi("🤝 CHIEDO A: @lettore · la grafica approvata da @scrittore · x.md");
+  assert.deepEqual(f.valide.map((v) => v.senior), ["lettore"]);
+  assert.ok(nominatiNelloScarto(f).has("scrittore"), "citato nel «cosa serve» di un altro: un avviso, non un silenzio");
+  const t = leggi("🤝 Collaborazione: ho chiesto a @lettore la grafica");
+  assert.ok(nominatiNelloScarto(t).has("lettore"), "una riga col 🤝 che nomina un collega in un'altra forma");
+  const tab = leggi("| 🤝 CHIEDO A | @lettore · grafica · x.md |");
+  assert.ok(nominatiNelloScarto(tab).has("lettore"), "una riga di tabella");
+  // fuori dalle richieste la rete non guarda: prosa, la chiusura dopo, la riga-modello
+  assert.deepEqual(leggi("Ho lavorato con @lettore ieri.\n🤝 CHIEDO A: nessuno\n🙋 SERVE DA NICOLA: niente\n- @scrittore ha fatto la grafica").scartate, []);
+  assert.deepEqual(leggi("  🤝 CHIEDO A: @<collega> · <cosa serve> · <dove consegnarlo>").scartate, []);
+  assert.deepEqual(leggi("🤝 Collaborazione: lavoro fatto da solo").scartate, []);
+});
+
+await prova("il lettore legge l'elenco largo, il nome senza @ sotto la riga, il punto dopo il nome e il trattino dopo «CHIEDO A»", () => {
+  const largo = leggi("🤝 CHIEDO A:\n\n- @lettore · grafica · x.md\n\n- @scrittore · testo · y.md\n\n🙋 SERVE DA NICOLA: niente");
+  assert.deepEqual(largo.valide.map((v) => v.senior), ["lettore", "scrittore"], JSON.stringify(largo));
+  assert.deepEqual(leggi("🤝 CHIEDO A: @lettore · grafica · x.md\n- scrittore · testo · y.md").valide.map((v) => v.senior), ["lettore", "scrittore"]);
+  assert.deepEqual(leggi("🤝 CHIEDO A: @lettore. · grafica · x.md").valide.map((v) => v.senior), ["lettore"]);
+  assert.deepEqual(leggi("🤝 CHIEDO A — @lettore — grafica — x.md").valide.map((v) => v.senior), ["lettore"]);
+  assert.deepEqual(leggi("🤝\uFE0F CHIEDO A: @lettore · grafica · x.md").valide.map((v) => v.senior), ["lettore"]);
+});
+
+await prova("la rete regge su 3000 richieste scritte a caso: nessun collega vero sparisce prima della prima riga vuota", () => {
+  let seme = 7;
+  const caso = () => { seme = (seme * 1103515245 + 12345) % 2147483648; return seme / 2147483648; };
+  const pick = (a) => a[Math.floor(caso() * a.length)];
+  const nomi = ["lettore", "scrittore", "libero", "capo", "inventato"];
+  const pezzo = () => pick(["@" + pick(nomi), pick(nomi), "·", " · ", " — ", ";", ",", "grafica", "testo e logo", "x.md", "nessuno", "(nessuno)", "—", "**", ".", ")", "("]);
+  const riga = () => Array.from({ length: 1 + Math.floor(caso() * 6) }, pezzo).join(" ");
+  const teste = ["🤝 CHIEDO A:", "  🤝 CHIEDO A:", "🤝 **CHIEDO A:**", "- 🤝 CHIEDO A:", "1. 🤝 CHIEDO A:", "🤝 CHIEDO A —", "CHIEDO A:", "🤝 chiedo a:", "> 🤝 CHIEDO A:", "🤝 Collaborazione:", "| 🤝 CHIEDO A |"];
+  const NOME = /(?<![\w@.\/-])@([a-z0-9][a-z0-9-]*[a-z0-9])\b/gi;
+  for (let n = 0; n < 3000; n++) {
+    const righe = [`${pick(teste)} ${caso() < 0.3 ? "" : riga()}`];
+    for (let j = Math.floor(caso() * 4); j > 0; j--) righe.push(caso() < 0.15 ? "" : `${pick(["- ", "* ", "1. ", "   ", "", "  - "])}${riga()}`);
+    const r = leggi(righe.join("\n"));
+    const coperti = new Set([...r.valide.map((v) => v.senior), ...r.scartate.flatMap((x) => [...`${x.riga} ${x.motivo}`.matchAll(/@?([a-z0-9][a-z0-9-]*[a-z0-9])/gi)].map((m) => m[1].toLowerCase()))]);
+    const primaDelVuoto = [];
+    for (const l of righe) { if (!l.trim()) break; primaDelVuoto.push(l); }
+    for (const l of primaDelVuoto) for (const m of l.matchAll(NOME)) {
+      const x = m[1].toLowerCase();
+      if (parcoFinto.has(x) && x !== "capo") assert.ok(coperti.has(x), `@${x} perso in silenzio in: ${JSON.stringify(righe.join("\n"))}`);
+    }
+  }
+});
+
+// ── il freno guarda solo i comandi che partono davvero (AR-1497) ──────────────
+await prova("il freno ferma i lanci veri in ogni forma e lascia passare la parola citata", () => {
+  const ferma = [
+    "FOO=1 BAR=2 claude --print x", 'bash -c "claude -p ciao"', "sh -lc 'node cervello/colleghi.mjs capo qa x'", "echo $(claude -p ciao)",
+    "x=`claude -p ciao`", "/usr/local/bin/claude --agent qa -p x", "npx @anthropic-ai/claude-code -p x", "timeout 60 claude -p x",
+    "nohup node ./cervello/colleghi.mjs capo qa x &", "cat <<EOF > f\nciao\nEOF\nclaude -p x", "(cd x; claude -p y)", "ls | xargs claude -p",
+    'echo "$(claude -p ciao)"', "bash <<EOF\nclaude -p x\nEOF", "cat <<'EOF' | bash\nclaude -p x\nEOF", 'node "cervello/colleghi.mjs" capo qa x',
+    'eval "claude -p x"', "cd cervello && node colleghi.mjs capo qa x", "sudo -E claude -p x", 'MYCITY_CAPO="" node cervello/colleghi.mjs capo qa x',
+  ];
+  const passa = [
+    'grep -n "colleghi.mjs capo" cervello/*.mjs', "echo claude && mkdir -p x", "git log --author claude -p",
+    "cat <<'EOF' > nota.md\nPer lanciare: claude -p \"x\"\nnode cervello/colleghi.mjs capo qa x\nEOF", 'git commit -m "fix; claude -p ora va"',
+    'rg "claude --agent" .claude', 'echo "claude -p" | wc -c', "cat <<EOF > x.md\nclaude -p\nEOF\necho fatto", "claude --version", String.raw`echo \; claude -p`,
+    "node cervello/colleghi.mjs squadre", "ls ~/.claude -p",
+  ];
+  for (const c of ferma) assert.equal(C.lanciaUnCapo(c), true, `deve fermare: ${JSON.stringify(c)} → ${JSON.stringify(C.partiEseguite(c))}`);
+  for (const c of passa) assert.equal(C.lanciaUnCapo(c), false, `deve passare: ${JSON.stringify(c)} → ${JSON.stringify(C.partiEseguite(c))}`);
+  const ingresso = (command) => ({ session_id: "s", tool_name: "Bash", tool_input: { command } });
+  assert.equal(C.decisioneFreno({ env: capoEnv(), ingresso: ingresso("git log --author claude -p"), prendiPosto: () => true, tettoRegistro: 5 }).nega, false);
+  assert.equal(C.decisioneFreno({ env: capoEnv(), ingresso: ingresso('bash -c "claude -p x"'), prendiPosto: () => true, tettoRegistro: 5 }).nega, true);
+});
+
+// ── dentro un capo i controlli di sessione non toccano lo stato della madre (AR-1496) ──
+const fotografa = (rel) => { try { return readFileSync(join(REPO, rel), "utf8"); } catch { return null; } };
+const rimetti = (rel, prima) => { const abs = join(REPO, rel); if (prima === null) rmSync(abs, { force: true }); else writeFileSync(abs, prima); };
+const dentroCapo = { ...ENV, MYCITY_CAPO: "designer" };
+
+await prova("dentro un capo l'intento del turno e l'ancora della madre restano com'erano (misurato l'11/12: la corsa delle 17:16 li sovrascriveva)", () => {
+  const file = ["cervello/_tmp_intento-turno.json", "cervello/_tmp_stop-ancora.json"];
+  const prima = file.map(fotografa);
+  try {
+    const r = spawnSync(process.execPath, [join(REPO, "cervello/intento-turno.mjs"), "--hook"], { cwd: REPO, env: dentroCapo, input: JSON.stringify({ prompt: "Sei @designer e per questo lavoro sei il CAPO REPARTO" }), encoding: "utf8" });
+    assert.equal(r.status, 0, r.stderr);
+    file.forEach((f, i) => assert.equal(fotografa(f), prima[i], `${f} è cambiato dentro un capo`));
+    const s = spawnSync(process.execPath, [join(REPO, "cervello/cancello-stop.mjs"), "--hook"], { cwd: REPO, env: dentroCapo, input: "{}", encoding: "utf8", timeout: 60_000 });
+    assert.equal(s.status, 0, `il controllo di fine lavoro non deve fermare il capo: ${s.stdout}${s.stderr}`);
+    assert.equal(s.stdout.trim(), "", "e non gli chiede niente");
+    file.forEach((f, i) => assert.equal(fotografa(f), prima[i], `${f} è cambiato dentro un capo`));
+  } finally { file.forEach((f, i) => rimetti(f, prima[i])); }
+});
+
+await prova("dentro un capo la fine della sessione non archivia il battito della madre (lo conterebbe due volte)", () => {
+  const BATTITO = "cervello/_tmp_sorvegliante-battito.json";
+  const battito = fotografa(BATTITO);
+  try {
+    if (battito === null) writeFileSync(join(REPO, BATTITO), JSON.stringify({ viste: {}, scatto: 0 }));
+    // In sola lettura la memoria vera non si scrive: se il capo provasse ad archiviare uscirebbe 2 («non ho archiviato»).
+    const r = spawnSync(process.execPath, [join(REPO, "cervello/memoria-guardia.mjs"), "--chiudi", "--hook"], { cwd: REPO, env: { ...dentroCapo, MYCITY_MEMORIA_SOLA_LETTURA: "1" }, encoding: "utf8" });
+    assert.equal(r.status, 0, `ha provato ad archiviare: ${r.stderr}`);
+    const fuori = spawnSync(process.execPath, [join(REPO, "cervello/memoria-guardia.mjs"), "--chiudi", "--hook"], { cwd: REPO, env: { ...ENV, MYCITY_MEMORIA_SOLA_LETTURA: "1" }, encoding: "utf8" });
+    assert.equal(fuori.status, 2, "fuori da un capo invece archivia (e la sola lettura lo ferma): la prova sa diventare rossa");
+  } finally { rimetti(BATTITO, battito); }
+});
+
+// ── un capo alla volta (Nicola, 11/12 19:55: «vedi tu») ─────────────────────────
+await prova("il posto del capo: libero si prende, occupato da un capo vivo no, lasciato da un capo morto si riprende", () => {
+  const file = join(sabbiera, "posto-1.json");
+  assert.equal(C.prendiIlPostoDelCapo(file, "designer", { vivo: () => true }).preso, true);
+  const secondo = C.prendiIlPostoDelCapo(file, "vendite", { vivo: () => true });
+  assert.equal(secondo.preso, false, "un secondo capo non parte mentre il primo lavora");
+  assert.equal(secondo.chi.senior, "designer", "e sa chi sta lavorando");
+  assert.equal(C.prendiIlPostoDelCapo(file, "vendite", { vivo: () => false }).preso, true, "il capo di prima è morto: il posto si riprende");
+  C.liberaIlPostoDelCapo(file);
+  assert.equal(C.prendiIlPostoDelCapo(file, "qa", { vivo: () => true }).preso, true, "liberato, si riprende");
+  writeFileSync(file, "{rotto");
+  assert.equal(C.prendiIlPostoDelCapo(file, "seo", { vivo: () => true }).preso, false, "illeggibile da poco: nel dubbio è occupato");
+  assert.equal(C.prendiIlPostoDelCapo(file, "seo", { vivo: () => true, ora: () => Date.now() + 120_000 }).preso, true, "illeggibile da più di un minuto: è un posto lasciato");
+});
+
+await prova("dal vero: sei capi che partono nello stesso istante, ne prende il posto uno solo", async () => {
+  const file = join(sabbiera, "posto-gara.json");
+  const codice = `const C = await import(${JSON.stringify(SCRIPT)}); const r = C.prendiIlPostoDelCapo(${JSON.stringify(file)}, "s" + process.pid); console.log(r.preso ? "PRESO" : "NO"); await new Promise((ok) => setTimeout(ok, 1500));`;
+  const corse = Array.from({ length: 6 }, () => new Promise((ok) => {
+    const p = spawn(process.execPath, ["--input-type=module", "-e", codice], { env: ENV });
+    let out = "";
+    p.stdout.on("data", (d) => { out += d; });
+    p.on("close", () => ok(out.trim()));
+  }));
+  const esiti = await Promise.all(corse);
+  assert.equal(esiti.filter((e) => e === "PRESO").length, 1, JSON.stringify(esiti));
 });
 
 // ── il conto ────────────────────────────────────────────────────────────────

@@ -70,6 +70,7 @@ import { blocchi, orfano } from "./comandi-senza-casa.mjs";
 import { collaudoAlloStop } from "./collaudo.mjs";
 import { abbina, buchi, delTurno, leggiRegistroConEsito, strumentiVisti } from "./libro-mastro.mjs";
 import { leggiFreni, mappa, righeSorveglianza, strumentiDaTrascrizione } from "./mappa-copertura.mjs";
+import { dentroUnCapo } from "./dentro-un-capo.mjs";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 const REPO = dirname(QUI);
@@ -1323,6 +1324,10 @@ async function leggiStdin() {
 async function main() {
   const argv = process.argv.slice(2);
   const hook = argv.includes("--hook");
+  // Dentro un capo reparto (AR-1496) questo controllo si fa da parte: non pianta l'ancora della sessione madre
+  // e non ferma il capo sui file che la madre ha lasciato aperti. Il lavoro del capo resta nella stessa cartella:
+  // lo misura il controllo di fine lavoro della madre, perché i file non salvati sono nel suo perimetro.
+  if (hook && dentroUnCapo()) process.exit(0);
 
   let giaBloccato = false;
   let trascrizione = null;

@@ -1,7 +1,7 @@
 {
   "_istruzioni": "FONTE UNICA DELLA VERITÀ (AR-102). Ogni fatto-chiave del business (date concordate con Nicola, negozio faro, soglie/prezzi decisi, target) vive QUI e solo qui: gli altri file lo CITANO. Quando un fatto cambia — specialmente da una risposta/correzione di Nicola — si aggiorna con `node cervello/coerenza-fatti.mjs registra <id> \"<valore>\" --caccia \"<frase col valore vecchio>\"`: il valore vecchio entra in caccia e il guardiano (a ogni giro) FALLISCE finché una copia vecchia resta in un file vivo. I log storici (DECISIONI, Briefing, SALA-OPERATIVA, quaderni, auto-coscienza) sono esenti: la storia non si riscrive. Il registro si popola SOLO con fatti fondati (dati reali o decisione firmata di Nicola), ognuno con `fonte`. Struttura di un fatto: { id, nome, valore, fonte, aggiornato, storia: [{valore, fino_a}], caccia: [{pattern, dal, chiusa?}], esenzioni: [] }.",
   "versione": 1,
-  "aggiornato": "2026-12-11 17:13",
+  "aggiornato": "2026-12-11 20:11",
   "fatti": [
     {
       "id": "ad.uso-e-crediti",
@@ -3669,12 +3669,26 @@
     {
       "id": "squadra.tetto-colleghi",
       "nome": "Quanti colleghi chiama da solo un capo reparto",
-      "valore": "Un senior che fa da capo reparto, partito in cima con cervello/colleghi.mjs capo, chiama da solo fino a 5 colleghi per lavoro. Se ne servono di più, chiede prima a Nicola. Lo fa rispettare il freno che il lanciatore monta prima di ogni chiamata.",
-      "fonte": "Nicola, chat con l'AD 2026-12-11 17:00 (proposta: capo reparto in una sessione sua, tetto 5 colleghi, colori invariati) e 2026-12-11 tra le 17:00 e le 17:13 («fai tutte le correzioni necessarie affinché ciò sia possibile»)",
-      "aggiornato": "2026-12-11 17:13",
+      "valore": "Un senior che fa da capo reparto, partito in cima con cervello/colleghi.mjs capo, chiama da solo fino a 8 colleghi per lavoro. Se ne servono di più, chiede prima a Nicola. Lo fa rispettare il freno che il lanciatore monta prima di ogni chiamata.",
+      "fonte": "Nicola, chat con l'AD 2026-12-11 19:55 («vedi tu qual è la scelta migliore, basta che risolvi tutti i problemi»): un reel secondo lo standard chiede 8 colleghi coi due cancelli di qualità (regista, parole, didascalia, copertina, clip, montaggio, direttore-creativo, qa-designer); col tetto a 5 il capo dei video doveva saltare i cancelli obbligatori",
+      "aggiornato": "2026-12-11 20:11",
       "nato": "2026-12-11 17:13",
-      "storia": [],
-      "caccia": [],
+      "storia": [
+        {
+          "valore": "Un senior che fa da capo reparto, partito in cima con cervello/colleghi.mjs capo, chiama da solo fino a 5 colleghi per lavoro. Se ne servono di più, chiede prima a Nicola. Lo fa rispettare il freno che il lanciatore monta prima di ogni chiamata.",
+          "fino_a": "2026-12-11 20:11"
+        }
+      ],
+      "caccia": [
+        {
+          "pattern": "fino a 5 colleghi",
+          "dal": "2026-12-11 20:11"
+        },
+        {
+          "pattern": "Un senior che fa da capo reparto, partito in cima con cervello/colleghi.mjs capo, chiama da solo fino a 5 colleghi per lavoro. Se ne servono di più, chiede prima a Nicola. Lo fa rispettare il freno che il lanciatore monta prima di ogni chiamata.",
+          "dal": "2026-12-11 20:11"
+        }
+      ],
       "esenzioni": [],
       "responsabili": [
         "capo-del-personale"

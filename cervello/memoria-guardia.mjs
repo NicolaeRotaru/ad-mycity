@@ -52,6 +52,7 @@ import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BATTITO, gravi } from "./sorvegliante.mjs";
 import { INTENTO, CONSEGNA } from "./intento-turno.mjs";
+import { dentroUnCapo } from "./dentro-un-capo.mjs";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 const REPO = dirname(QUI);
@@ -190,6 +191,8 @@ function main() {
   const hook = argv.includes("--hook");
 
   if (argv.includes("--chiudi")) {
+    // Il battito è della sessione madre: archiviarlo anche alla fine del capo lo conterebbe due volte (AR-1496).
+    if (hook && dentroUnCapo()) process.exit(0);
     const b = leggiJson(BATTITO);
     const sessione = riassuntoSessione(b, new Date().toISOString());
     if (!sessione) {
