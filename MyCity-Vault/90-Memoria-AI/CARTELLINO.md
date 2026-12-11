@@ -55,3 +55,5 @@ Il cartellino dice solo quello che i senior timbrano. Un senior che lavora senza
 - 2026-12-11 12:28 · @seo · FATTO · WebSite «MyCity» sulla home e nome unico, PR del sito 443
 - 2026-12-11 12:21 · @seo · FACCIO · spedizione e resi veri nell'etichetta prodotto (t-dae794)
 - 2026-12-11 12:27 · @seo · FATTO · etichetta prodotto con consegna e reso veri, prova 7/7, card #354 (t-dae794)
+- 2026-12-11 12:22 · @seo · FACCIO · indirizzo ufficiale (canonical) del profilo pubblico /u/{handle}
+- 2026-12-11 12:24 · @seo · FATTO · canonical e og:url del profilo pubblico /u/{handle} con l'handle salvato, più prova che morde
