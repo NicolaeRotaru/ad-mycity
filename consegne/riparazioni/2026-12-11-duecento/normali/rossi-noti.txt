@@ -16,3 +16,5 @@ ramo K01 claude/gallant-babbage-b7k53y-duecento-k01
 finita K01
 finita R09
 finita R05
+ferma R03 225d4c7
+ferma R06 0b99659
