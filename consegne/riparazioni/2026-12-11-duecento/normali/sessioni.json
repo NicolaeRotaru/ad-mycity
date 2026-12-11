@@ -1,5 +1,5 @@
 {
- "regista": "session_015BmpnWcFiA5P1NKPp9d4Ft",
+ "regista": "session_015BmpnWhEMyvKqnzMuUKM6y",
  "sha_regista": "35efb780351f850002b0f20ef32017cbad3fc15e",
  "sessioni": {
   "R01": {
@@ -27,7 +27,10 @@
    "ramo": "claude/gallant-babbage-b7k53y-duecento-m03",
    "onda": 1,
    "titolo": "N03",
-   "partenza": "2026-12-11 10:12"
+   "partenza": "2026-12-11 10:12",
+   "punta": "54e4b1be661ff41ffdb2ca03e16144c93449d8ec",
+   "testa": "300541fc8267a017f77f6992a99bc6335c9c8efe",
+   "finita": true
   },
   "R04": {
    "id": "session_015BmpnYqcC7VTxCH4ZT1JF1",
@@ -133,5 +136,6 @@
    ],
    "titolo": "K03"
   }
- }
+ },
+ "regista_prima": "session_015BmpnWcFiA5P1NKPp9d4Ft"
 }
