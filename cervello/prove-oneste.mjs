@@ -146,6 +146,37 @@ export function testoDaMisurare(d, run = git, storia = null, allora = null) {
   return testoAllora == null ? { testo: null, file, spostato: false } : { testo: testoAllora, file: prima.file, spostato: true };
 }
 
+/** Dove sta la scelta che manca: la si nomina, così chi legge l'uscita la trova senza cercarla. */
+const SCELTA_DI_NICOLA =
+  "Cosa debba dire il guardiano quando le prove a pattern sono finite lo sceglie Nicola: LAVORO-APERTO.md, sezione «La macchina», voce «Il cancello torna a misurare»";
+const ULTIMA_PROVA = `Chiuderla o cambiarla in un comando lascia il guardiano senza niente da misurare, e il cancello esce 2 su ogni richiesta. ${SCELTA_DI_NICOLA}.`;
+
+/**
+ * Il consiglio quando il verdetto è cieco, scelto dalla causa MISURATA (AR-1515, collaudo del 12/12).
+ *
+ * Prima il consiglio era uno solo per tutti i ciechi. Su main diceva `git fetch --unshallow` anche con la
+ * storia intera, e dopo la prima cura diceva «file nato dopo» anche con zero prove da guardare: due
+ * diagnosi mai misurate. Nel caso «zero prove» il secondo consiglio prescriveva proprio il gesto (cambiare
+ * l'ultima prova in un comando) che porta a quel caso. Qui ogni causa ha la sua frase.
+ */
+export function consiglioDelCieco({ controllate = 0, intera = false, ciechi = [] } = {}) {
+  if (controllate === 0) {
+    return `Non c'è nessuna prova a pattern aperta, quindi non c'è niente da misurare: né un fetch né una prova comportamentale cambiano questa uscita. ${SCELTA_DI_NICOLA}.`;
+  }
+  if (!intera) return "Per misurare davvero: git fetch --unshallow.";
+  const nascita = ciechi.filter((c) => c.causa === "nascita").length;
+  const file = ciechi.length - nascita;
+  const frasi = ["La storia è intera, quindi un fetch non aiuta."];
+  if (nascita) frasi.push(`${nascita} schede non hanno una nascita leggibile: il campo «nato» vuole la forma "AAAA-MM-GG HH:MM".`);
+  if (file) {
+    frasi.push(
+      `${file} prove puntano a un file che alla nascita della scheda non c'era, e la storia del cantiere non dice dove guardavano quel giorno. Si curano con una prova comportamentale, {"comando": …}.`,
+    );
+    if (file === controllate) frasi.push(`Attenzione: sono tutte le prove a pattern aperte. ${ULTIMA_PROVA}`);
+  }
+  return frasi.join(" ");
+}
+
 function main() {
   if (!existsSync(CANTIERE)) {
     console.error("prove-oneste: cantiere-difetti.json assente → non posso misurare");
@@ -186,7 +217,7 @@ function main() {
     const r = nataGiaSoddisfatta(verifica, m.testo);
     if (m.spostato && r.esito !== "cieco") spostate.push({ d, file: m.file });
     if (r.esito === "sospetta") sospette.push({ d, motivo: r.motivo });
-    else if (r.esito === "cieco") ciechi.push({ d, motivo: r.motivo });
+    else if (r.esito === "cieco") ciechi.push({ d, motivo: r.motivo, causa: istanteNascita(d.nato) ? "file" : "nascita" });
   }
 
   const soloElenco = process.argv.includes("--elenco");
@@ -246,13 +277,10 @@ function main() {
     );
   }
   if (verdetto.esito === "cieco") {
-    // Il consiglio del fetch vale solo se il passato manca davvero. Con la storia intera (il runner della
-    // CI la scarica tutta) mandava a cercare la cura nel posto sbagliato: l'11/12 ha fatto credere a un
-    // checkout poco profondo, mentre il file della prova era nato dopo la scheda.
-    const comeSiMisura = storia.intera
-      ? "la storia è intera, quindi un fetch non aiuta: queste prove puntano a un file nato dopo la scheda, e la storia del cantiere non dice dove guardavano quando sono nate. Si curano con una prova comportamentale, {\"comando\": …}"
-      : "git fetch --unshallow";
-    console.log(`\n→ Copertura ${Math.round(verdetto.copertura * 100)}%: esco 2 (cieco), non 0. Per misurare davvero: ${comeSiMisura}.`);
+    console.log(`\n→ Copertura ${Math.round(verdetto.copertura * 100)}%: esco 2 (cieco), non 0. ${consiglioDelCieco({ controllate, intera: storia.intera, ciechi })}`);
+  } else if (controllate === 1 && verdetto.esito === "ok") {
+    // AR-1515, collaudo del 12/12: la trappola va detta dove agisce chi chiude, non solo nella memoria.
+    console.log(`\n⚠️  ${daMisurare[0].id} è l'ultima prova a pattern aperta. ${ULTIMA_PROVA}`);
   }
   process.exit(verdetto.codice);
 }

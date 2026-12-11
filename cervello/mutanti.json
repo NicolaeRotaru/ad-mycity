@@ -16184,8 +16184,8 @@
   "difetto": "AR-1515",
   "nome": "torna il consiglio del fetch anche con la storia intera: manda a cercare la cura nel checkout",
   "file": "cervello/prove-oneste.mjs",
-  "cerca": "    const comeSiMisura = storia.intera",
-  "sostituisci": "    const comeSiMisura = false",
+  "cerca": "${consiglioDelCieco({ controllate, intera: storia.intera, ciechi })}",
+  "sostituisci": "${consiglioDelCieco({ controllate, intera: false, ciechi })}",
   "test": "cervello/test/prova-spostata-dopo-la-nascita.test.mjs",
   "perche_conta": "Verificato l'11/12/2026 verso le 23:50: col difetto messo apposta 1 caso su 6 è rosso, col codice vero 6 su 6 verdi. È il consiglio che l'11/12 ha fatto credere a un checkout poco profondo."
  },
@@ -16218,6 +16218,66 @@
   "sostituisci": "    const m = testoDaMisurare(d, git, storia);",
   "test": "cervello/test/prova-spostata-dopo-la-nascita.test.mjs",
   "perche_conta": "Verificato l'11/12/2026 verso le 23:55: col difetto messo apposta 1 caso su 6 è rosso (GIT_TRACE conta tre scansioni invece di una), col codice vero 6 su 6 verdi."
+ },
+ {
+  "lotto": "2026-12-12 il consiglio del cieco dalla causa misurata",
+  "difetto": "AR-1515",
+  "nome": "il file di allora si misura al commit in cui la scheda è entrata, non alla nascita: una prova già vera alle 13:05 e tolta nel pomeriggio passa per onesta",
+  "file": "cervello/prove-oneste.mjs",
+  "cerca": "  const testoAllora = testoAllaNascita(prima.file, d?.nato, run, s);",
+  "sostituisci": "  const testoAllora = run([\"show\", `${prima.sha}:${prima.file}`]);",
+  "test": "cervello/test/prova-spostata-dopo-la-nascita.test.mjs",
+  "perche_conta": "Verificato il 12/12/2026 verso l'01:00, dopo il collaudo che aveva bocciato il consiglio del cieco: col difetto messo apposta almeno un caso della prova è rosso, col codice vero 9 su 9 verdi."
+ },
+ {
+  "lotto": "2026-12-12 il consiglio del cieco dalla causa misurata",
+  "difetto": "AR-1515",
+  "nome": "la scansione del cantiere perde il perimetro: rilegge ogni file di ogni commit, 16,8 s sul repo vero contro i 20 di git()",
+  "file": "cervello/prove-oneste.mjs",
+  "cerca": "    \"--\",\n    CANTIERE_NEL_REPO,\n",
+  "sostituisci": "",
+  "test": "cervello/test/prova-spostata-dopo-la-nascita.test.mjs",
+  "perche_conta": "Verificato il 12/12/2026 verso l'01:00, dopo il collaudo che aveva bocciato il consiglio del cieco: col difetto messo apposta almeno un caso della prova è rosso, col codice vero 9 su 9 verdi."
+ },
+ {
+  "lotto": "2026-12-12 il consiglio del cieco dalla causa misurata",
+  "difetto": "AR-1515",
+  "nome": "con la storia troncata il consiglio non dice più di scaricarla",
+  "file": "cervello/prove-oneste.mjs",
+  "cerca": "  if (!intera) return \"Per misurare davvero: git fetch --unshallow.\";\n",
+  "sostituisci": "",
+  "test": "cervello/test/prova-spostata-dopo-la-nascita.test.mjs",
+  "perche_conta": "Verificato il 12/12/2026 verso l'01:00, dopo il collaudo che aveva bocciato il consiglio del cieco: col difetto messo apposta almeno un caso della prova è rosso, col codice vero 9 su 9 verdi."
+ },
+ {
+  "lotto": "2026-12-12 il consiglio del cieco dalla causa misurata",
+  "difetto": "AR-1515",
+  "nome": "con zero prove a pattern il consiglio torna a dire «file nato dopo» invece della causa vera",
+  "file": "cervello/prove-oneste.mjs",
+  "cerca": "  if (controllate === 0) {",
+  "sostituisci": "  if (false) {",
+  "test": "cervello/test/prova-spostata-dopo-la-nascita.test.mjs",
+  "perche_conta": "Verificato il 12/12/2026 verso l'01:00, dopo il collaudo che aveva bocciato il consiglio del cieco: col difetto messo apposta almeno un caso della prova è rosso, col codice vero 9 su 9 verdi."
+ },
+ {
+  "lotto": "2026-12-12 il consiglio del cieco dalla causa misurata",
+  "difetto": "AR-1515",
+  "nome": "quando tutte le prove aperte sono cieche il consiglio non avverte che convertirle porta al caso «zero prove»",
+  "file": "cervello/prove-oneste.mjs",
+  "cerca": "    if (file === controllate) frasi.push(",
+  "sostituisci": "    if (false) frasi.push(",
+  "test": "cervello/test/prova-spostata-dopo-la-nascita.test.mjs",
+  "perche_conta": "Verificato il 12/12/2026 verso l'01:00, dopo il collaudo che aveva bocciato il consiglio del cieco: col difetto messo apposta almeno un caso della prova è rosso, col codice vero 9 su 9 verdi."
+ },
+ {
+  "lotto": "2026-12-12 il consiglio del cieco dalla causa misurata",
+  "difetto": "AR-1515",
+  "nome": "col verde su una prova sola sparisce l'avviso che è l'ultima prova a pattern aperta",
+  "file": "cervello/prove-oneste.mjs",
+  "cerca": "  } else if (controllate === 1 && verdetto.esito === \"ok\") {",
+  "sostituisci": "  } else if (false) {",
+  "test": "cervello/test/prova-spostata-dopo-la-nascita.test.mjs",
+  "perche_conta": "Verificato il 12/12/2026 verso l'01:00, dopo il collaudo che aveva bocciato il consiglio del cieco: col difetto messo apposta almeno un caso della prova è rosso, col codice vero 9 su 9 verdi."
  }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",

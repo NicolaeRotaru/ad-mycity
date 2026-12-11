@@ -6415,7 +6415,8 @@
         "presente": true
       },
       "nato_come": "scoperta",
-      "ricontrollo_2026_12_04": "Il ricontrollo del 4/12 (sessione M01b) l'ha letto risolto nel codice, senza una prova che possa fallire: cervello/MANUALE-AD.md:217; cervello/giro.md:34-35 → la riga «fai un giro» rimanda solo a giro.md; MANUALE-AD.md non nomina più MCP (0 occorrenze); giro.md dice REST per primo, MCP secondo. La contraddizione non c'è più: nessuna riga del manuale manda a leggere i dati dall'MCP, e giro.md ha la stessa priorità del CLAUDE.md. La prova a pattern era solo scritta per un testo vecchio. Si chiude quando gira un comando che diventerebbe rosso col difetto."
+      "ricontrollo_2026_12_04": "Il ricontrollo del 4/12 (sessione M01b) l'ha letto risolto nel codice, senza una prova che possa fallire: cervello/MANUALE-AD.md:217; cervello/giro.md:34-35 → la riga «fai un giro» rimanda solo a giro.md; MANUALE-AD.md non nomina più MCP (0 occorrenze); giro.md dice REST per primo, MCP secondo. La contraddizione non c'è più: nessuna riga del manuale manda a leggere i dati dall'MCP, e giro.md ha la stessa priorità del CLAUDE.md. La prova a pattern era solo scritta per un testo vecchio. Si chiude quando gira un comando che diventerebbe rosso col difetto.",
+      "prima_di_chiudere": "Dal 12/12/2026 (AR-1515) è l'ultima prova a pattern aperta del cantiere. Se la chiudi o la cambi in un comando, cervello/prove-oneste.mjs resta senza niente da misurare ed esce 2: il cancello si blocca su ogni richiesta, anche su quelle di sola memoria. Prima serve la scelta di Nicola su cosa debba dire il guardiano con zero prove: LAVORO-APERTO.md, sezione «La macchina», voce «Il cancello torna a misurare». Il guardiano lo ripete in fondo alla sua uscita."
     },
     {
       "id": "AR-353",
@@ -34618,7 +34619,8 @@
       },
       "impatto_crescita": "indiretto: difetto della macchina, non tocca un incasso né un negozio",
       "malattia": "non-pattern-izzabile",
-      "malattia_perche": "La forma vive nella storia (un file rinominato dopo la nascita di una scheda), non in una riga di codice: un pattern per riga sarebbe una finzione. La difesa è il guardiano stesso, prove-oneste, con la prova cervello/test/prova-spostata-dopo-la-nascita.test.mjs."
+      "malattia_perche": "La forma vive nella storia (un file rinominato dopo la nascita di una scheda), non in una riga di codice: un pattern per riga sarebbe una finzione. La difesa è il guardiano stesso, prove-oneste, con la prova cervello/test/prova-spostata-dopo-la-nascita.test.mjs.",
+      "collaudo_2026_12_12": "Primo collaudo (agente separato, due lenti): BOCCIATO per due punti. B1: il consiglio del cieco dichiarava una causa non misurata («file nato dopo» anche con zero prove). B2: la trappola dell'ultima prova stava solo in una frase della memoria. Curati: il consiglio si sceglie dalla causa (consiglioDelCieco), l'avviso sta nell'uscita del guardiano e nella scheda AR-352; tre casi di prova e sei mutazioni in più, comprese tre mutazioni vive del collaudo (M1, M5, M11)."
     }
   ],
   "meta": {

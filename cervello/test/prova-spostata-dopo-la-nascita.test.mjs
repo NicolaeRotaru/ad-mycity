@@ -102,6 +102,8 @@ test("il caso che ha rotto: prova spostata su un file nato dopo la scheda ⇒ mi
     assert.equal(codice, 0, `doveva misurare sul CLAUDE.md di allora, non dichiararsi cieco:\n${uscita}`);
     assert.match(uscita, /1 prove misurate su 1 controllate/);
     assert.match(uscita, /AR-352: cervello-manuale\/MANUALE-AD\.md → misurata su CLAUDE\.md/);
+    // Collaudo del 12/12 (B2): la trappola dell'ultima prova si dice dove agisce chi chiude la scheda.
+    assert.match(uscita, /AR-352 è l'ultima prova a pattern aperta[\s\S]*LAVORO-APERTO\.md/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -153,7 +155,8 @@ test("scheda nata già puntando a un file che non c'era ⇒ resta cieca (2), e n
     assert.equal(codice, 2, `dove non si sa dove guardava la prova alla nascita, si resta ciechi:\n${uscita}`);
     assert.match(uscita, /ZERO misurate/);
     assert.doesNotMatch(uscita, /--unshallow/, "con la storia intera il consiglio del fetch manda a cercare la cura nel posto sbagliato");
-    assert.match(uscita, /la storia è intera/);
+    assert.match(uscita, /La storia è intera/);
+    assert.match(uscita, /Attenzione: sono tutte le prove a pattern aperte/, "chi converte l'ultima prova deve sapere dove porta");
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -187,8 +190,10 @@ test("il legame è per id esatto: AR-35 non prende il file di AR-352, e una scan
     // quante volte è stato lanciato, e una scansione per scheda farebbe mezzo minuto con 16 schede.
     const traccia = join(dir, "traccia-git.txt");
     const { codice, uscita } = guardiano(dir, { GIT_TRACE: traccia });
-    const scansioni = existsSync(traccia) ? (readFileSync(traccia, "utf8").match(/built-in: git log .*--pickaxe-regex/g) || []).length : -1;
-    assert.equal(scansioni, 1, "le due schede spostate si datano con UNA scansione del cantiere, non una per scheda");
+    const righe = existsSync(traccia) ? readFileSync(traccia, "utf8").match(/built-in: git log .*--pickaxe-regex.*/g) || [] : null;
+    assert.equal(righe?.length, 1, "le due schede spostate si datano con UNA scansione del cantiere, non una per scheda");
+    // Senza il perimetro la scansione rilegge ogni file di ogni commit: sul repo vero 16,8 s contro i 20 di git().
+    assert.match(righe[0], /-- MyCity-Vault\/90-Memoria-AI\/auto-coscienza\/cantiere-difetti\.json\s*$/, "la scansione guarda solo il cantiere");
     assert.equal(codice, 1, uscita);
     assert.match(uscita, /2 misurate sul file a cui puntavano/);
     assert.match(uscita, /AR-35: NUOVO\.md → misurata su VECCHIO-B\.md/);
@@ -214,6 +219,70 @@ test("la scheda ricopiata due volte DOPO lo spostamento (una fusione di rami) �
     const { codice, uscita } = guardiano(dir);
     assert.equal(codice, 0, `la prova è entrata su CLAUDE.md il 29/7, e lì va misurata:\n${uscita}`);
     assert.match(uscita, /→ misurata su CLAUDE\.md/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("nessuna prova a pattern aperta ⇒ esce 2, e il consiglio dice la causa vera: niente da misurare, la scelta è di Nicola", () => {
+  const dir = deposito();
+  try {
+    // Lo stato verso cui va il cantiere: AR-352 ha avuto la sua prova che gira, e di prove a pattern non ne restano.
+    scrivi(dir, "CLAUDE.md", CLAUDE_ALLA_NASCITA);
+    cantiere(dir, [{ id: "AR-352", gravita: "minore", stato: "aperto", nato: "2026-07-29 13:05", verifica: { comando: "node --test cervello/test/giro.test.mjs" } }]);
+    commit(dir, "AR-352 con un comando", "2026-07-29T16:22:00+02:00");
+    const { codice, uscita } = guardiano(dir);
+    assert.equal(codice, 2, uscita);
+    assert.match(uscita, /nessuna prova a pattern aperta/);
+    assert.match(uscita, /LAVORO-APERTO\.md/, "deve dire dove sta la scelta che manca");
+    assert.doesNotMatch(uscita, /Si curano con una prova comportamentale/, "è il gesto che ha portato qui: non lo si prescrive");
+    assert.doesNotMatch(uscita, /file che alla nascita/, "nessun file è nato dopo: non c'è nessuna prova");
+    assert.doesNotMatch(uscita, /--unshallow/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("storia troncata davvero ⇒ il consiglio è il fetch, e solo lì", () => {
+  const sorgente = deposito();
+  const dir = mkdtempSync(join(tmpdir(), "prova-spostata-corta-"));
+  try {
+    storiaDiAR352(sorgente);
+    rmSync(dir, { recursive: true, force: true });
+    git(tmpdir(), ["clone", "-q", "--depth", "1", `file://${sorgente}`, dir]);
+    // Senza «origin» il guardiano non può riprendersi la storia da solo: resta troncata, come su un clone tagliato.
+    git(dir, ["remote", "remove", "origin"]);
+    cpSync(join(sorgente, "cervello"), join(dir, "cervello"), { recursive: true });
+    const { codice, uscita } = guardiano(dir);
+    assert.equal(codice, 2, uscita);
+    assert.match(uscita, /Per misurare davvero: git fetch --unshallow\./);
+    assert.doesNotMatch(uscita, /La storia è intera/);
+  } finally {
+    rmSync(sorgente, { recursive: true, force: true });
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("il file di allora si misura alla NASCITA, non al commit in cui la scheda è entrata", () => {
+  const dir = deposito();
+  try {
+    // Alle 13:05 del 29/7 CLAUDE.md diceva già «REST» dopo il comando (prova disonesta). Alle 18:00 qualcuno
+    // l'ha tolto, e la scheda è entrata nel cantiere solo alle 19:22: al commit d'ingresso la prova sembra onesta.
+    // Le ore stanno lontane dalle 13:05 sia in UTC sia a Roma: `nato` si legge nel fuso della macchina.
+    scrivi(dir, "CLAUDE.md", '- **"fai un giro"** → leggi i dati dal REST.\n');
+    cantiere(dir, []);
+    commit(dir, "giugno", "2026-06-20T10:00:00+02:00");
+    scrivi(dir, "CLAUDE.md", CLAUDE_ALLA_NASCITA);
+    commit(dir, "tolto il REST nel pomeriggio", "2026-07-29T18:00:00+02:00");
+    const scheda = { id: "AR-352", gravita: "minore", stato: "aperto", nato: "2026-07-29 13:05" };
+    cantiere(dir, [{ ...scheda, verifica: { file: "CLAUDE.md", ...PROVA_DI_OGGI } }]);
+    commit(dir, "radiografia del 29/7", "2026-07-29T19:22:00+02:00");
+    scrivi(dir, "cervello-manuale/MANUALE-AD.md", MANUALE_DOPO);
+    cantiere(dir, [{ ...scheda, verifica: { file: "cervello-manuale/MANUALE-AD.md", ...PROVA_DI_OGGI } }]);
+    commit(dir, "il manuale in due parti", "2026-11-05T15:37:00+01:00");
+    const { codice, uscita } = guardiano(dir);
+    assert.equal(codice, 1, `alla nascita la prova era già vera su CLAUDE.md:\n${uscita}`);
+    assert.match(uscita, /\(CLAUDE\.md: \//);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
