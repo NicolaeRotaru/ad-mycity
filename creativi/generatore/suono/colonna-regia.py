@@ -81,10 +81,13 @@ def riverbero(x, secondi=2.5):
 def leggi_piano(percorso):
     piano = json.loads(Path(percorso).read_text(encoding="utf-8"))
     scene = piano.get("scene") or []
-    durate = [float(s["secondi"]) for s in scene if isinstance(s, dict) and isinstance(s.get("secondi"), (int, float))]
-    if len(durate) < 2 or len(durate) != len(scene):
-        sys.exit(f"{percorso}: servono almeno due scene, ognuna coi suoi secondi")
+    durate = [float(s["secondi"]) for s in scene
+              if isinstance(s, dict) and isinstance(s.get("secondi"), (int, float)) and not isinstance(s.get("secondi"), bool)]
+    if len(durate) < 2 or len(durate) != len(scene) or min(durate) <= 0:
+        sys.exit(f"{percorso}: servono almeno due scene, ognuna coi suoi secondi (un numero maggiore di zero)")
     regia = piano.get("regia") or {}
+    if not isinstance(regia, dict):
+        sys.exit(f"{percorso}: «regia» deve essere un blocco {{ … }}, non {type(regia).__name__}")
     ids = [s.get("id") for s in scene]
     tagli = np.cumsum([0.0] + durate)
     i_svolta = ids.index(regia["svolta"]) if regia.get("svolta") in ids else len(scene) - 1

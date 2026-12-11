@@ -20,11 +20,48 @@ export const MECCANISMI = {
 
 // Lezione del 7/12 (spot del Tropico): con quattro amici in scena il modello gira le teste e fonde le dita, in tutte
 // e tre le varianti. «Di spalle» scritto nel prompt non basta: la composizione deve rendere impossibile il volto.
-const RE_GRUPPO = new RegExp([
-  String.raw`\b(?:friends|group|crowd|people|couple|family|team|guests|customers|audience|diners|teenagers|kids|children)\b`,
-  String.raw`\b(?:two|three|four|five|several|many)\s+(?:\w+\s+)?(?:men|women|people|persons|friends|boys|girls|guys|kids)\b`,
-  String.raw`\b(?:amici|gruppo|folla|persone|coppia|famiglia|clienti|ospiti|ragazzi|bambini)\b`,
-].join('|'), 'i');
+// Collaudo dell'11/12 (G1): una lista di parole sbagliava 27 frasi su 28. Qui si CONTANO le persone:
+// rosso per un plurale di persona, per un numero davanti a una persona, per due persone diverse nominate.
+// Le parole collettive ambigue («a couple of croissants», «il forno di famiglia») sono solo un avviso.
+const PERSONA_UNA = [
+  'man', 'woman', 'person', 'boy', 'girl', 'guy', 'lady', 'gentleman', 'baker', 'apprentice', 'chef', 'cook', 'waiter',
+  'waitress', 'shopper', 'tourist', 'worker', 'owner', 'shopkeeper', 'vendor', 'butcher', 'barista', 'florist',
+  'hairdresser', 'client', 'customer', 'passer-by', 'passerby', 'pedestrian', 'cyclist', 'teenager', 'friend', 'mother',
+  'father', 'daughter', 'son', 'grandmother', 'grandfather', 'grandma', 'grandpa', 'wife', 'husband', 'student', 'child', 'kid',
+  'uomo', 'donna', 'persona', 'ragazzo', 'ragazza', 'signora', 'signore', 'fornaio', 'fornaia', 'apprendista', 'cuoco', 'cuoca',
+  'cameriere', 'cameriera', 'commesso', 'commessa', 'cliente', 'turista', 'passante', 'negoziante', 'titolare', 'macellaio',
+  'nonna', 'nonno', 'madre', 'padre', 'figlia', 'figlio', 'mamma', 'papà', 'amico', 'amica', 'bambino', 'bambina',
+];
+const PERSONE_TANTE = [
+  'men', 'women', 'people', 'persons', 'boys', 'girls', 'guys', 'ladies', 'gentlemen', 'bakers', 'apprentices', 'chefs',
+  'cooks', 'waiters', 'waitresses', 'shoppers', 'tourists', 'workers', 'owners', 'shopkeepers', 'vendors', 'butchers',
+  'baristas', 'florists', 'hairdressers', 'clients', 'passers-by', 'passersby', 'pedestrians', 'cyclists', 'teenagers',
+  'friends', 'mothers', 'fathers', 'daughters', 'sons', 'students', 'crowd', 'crowds', 'folks', 'diners', 'guests',
+  'audience', 'visitors', 'locals', 'neighbours', 'neighbors', 'residents',
+  'uomini', 'donne', 'persone', 'ragazzi', 'ragazze', 'signori', 'fornai', 'fornaie', 'cuochi', 'cuoche', 'camerieri',
+  'commessi', 'commesse', 'clienti', 'turisti', 'passanti', 'negozianti', 'nonni', 'amici', 'amiche', 'gente', 'folla',
+];
+const AMBIGUE = ['children', 'kids', 'customers', 'family', 'families', 'couple', 'couples', 'group', 'team', 'staff',
+  'bambini', 'famiglia', 'famiglie', 'coppia', 'gruppo', 'squadra'];
+const QUANTI = String.raw`(?:two|three|four|five|six|seven|eight|nine|ten|both|several|many|a few|a pair of|pairs of|dozens of|a dozen|hundreds of|\d+|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|alcuni|alcune|molti|molte|tanti|tante|un paio di|una coppia di|decine di|entrambi|entrambe)`;
+const parolaIntera = (lista) => String.raw`(?<![\p{L}'-])(?:${lista.join('|')})(?![\p{L}-]|'s\b|’s\b)`;
+const RE_UNA = new RegExp(parolaIntera(PERSONA_UNA), 'giu');
+const RE_TANTE = new RegExp(parolaIntera(PERSONE_TANTE), 'iu');
+const RE_AMBIGUA = new RegExp(parolaIntera(AMBIGUE), 'iu');
+const RE_QUANTI_PERSONA = new RegExp(String.raw`(?<![\p{L}])${QUANTI}\s+(?:[\p{L}-]+\s+){0,2}?${parolaIntera([...PERSONA_UNA, ...PERSONE_TANTE, ...AMBIGUE])}`, 'iu');
+
+/** Quante persone nomina un testo: { troppe: <il pezzo che lo dice> | null, ambigua: <parola> | null }. */
+export function contaPersone(testo) {
+  const t = String(testo || '');
+  const quanti = t.match(RE_QUANTI_PERSONA);
+  if (quanti) return { troppe: quanti[0], ambigua: null };
+  const tante = t.match(RE_TANTE);
+  if (tante) return { troppe: tante[0], ambigua: null };
+  const diverse = [...new Set([...t.matchAll(RE_UNA)].map((m) => m[0].toLowerCase()))];
+  if (diverse.length >= 2) return { troppe: diverse.join(' e '), ambigua: null };
+  const amb = t.match(RE_AMBIGUA);
+  return { troppe: null, ambigua: amb ? amb[0] : null };
+}
 
 // Lezione dell'11/12 (prova corta di «prima»): chiesto «a miniature dollhouse», il modello ha disegnato la stanza vera.
 // Una svolta concettuale non sta dentro una foto sola: la fanno il montaggio, la scritta e il suono.
@@ -41,14 +78,14 @@ export function valoreScritta(s) {
   if (typeof s !== 'string') return null;
   const t = s.trim();
   const m = t.match(ORARIO);
-  if (m) return Number(m[1]) * 60 + Number(m[2]);
+  if (m) return Number(m[2]) < 60 ? Number(m[1]) * 60 + Number(m[2]) : null; // «03:99» non è un orario (collaudo 11/12, m3)
   if (/^\d+$/.test(t)) return Number(t);
   return null;
 }
 
 /** I tagli del piano: dove comincia e finisce ogni scena, in secondi. */
 export function tagli(p) {
-  const scene = Array.isArray(p?.scene) ? p.scene : [];
+  const scene = Array.isArray(p?.scene) ? p.scene.filter((s) => s && typeof s === 'object' && !Array.isArray(s)) : [];
   let t = 0;
   const righe = scene.map((s) => {
     const d = numero(s?.secondi) && s.secondi > 0 ? s.secondi : 0;
@@ -67,7 +104,7 @@ export function controllaRegia(p) {
   if (!scene.length) return { errori: ['scene: nessuna scena'], avvisi };
   const r = p.regia;
   if (!r || typeof r !== 'object' || Array.isArray(r)) {
-    errori.push('regia: manca. Un filmato senza regia è un reel: scrivi meccanismo, logline, stile, svolta e rima (skill regia-ai, «Dal brief al piano»)');
+    errori.push('regia: manca, o non è un blocco { … }. Un filmato senza regia è un reel: scrivi meccanismo, logline, stile, svolta e rima (skill regia-ai, «Dal brief al piano»)');
     return { errori, avvisi };
   }
   const ids = scene.map((s) => s.id);
@@ -92,6 +129,7 @@ export function controllaRegia(p) {
     const stile = normalizza(r.stile);
     const senza = generate.filter((s) => typeof s.immagine_prompt === 'string' && !normalizza(s.immagine_prompt).includes(stile)).map((s) => s.id);
     if (senza.length) errori.push(`regia.stile: lo stile non è identico nell'immagine chiave di ${senza.join(', ')}. Senza la stessa frase ogni scena esce da un film diverso`);
+    if (!generate.some((s) => typeof s.immagine_prompt === 'string')) avvisi.push('stile: nessuna immagine chiave da generare, quindi lo stile non è stato controllato su niente. Con le foto vere conta il colore comune al montaggio');
     const foto = generate.filter((s) => s.immagine && !s.immagine_prompt).map((s) => s.id);
     if (foto.length) avvisi.push(`stile: ${foto.join(', ')} partono da una foto vera, che ha il suo look. Al montaggio stesso colore e stessa grana su tutte le clip`);
   }
@@ -100,7 +138,7 @@ export function controllaRegia(p) {
   const iSvolta = ids.indexOf(r.svolta);
   if (iSvolta < 0) errori.push(`regia.svolta: «${r.svolta}» non è l'id di una scena. La svolta è la scena dove chi guarda capisce`);
   else if (iSvolta === 0) errori.push('regia.svolta: la svolta è la prima scena. Chi guarda capisce subito e non ha motivo di restare');
-  else if (totale > 0 && tempi[iSvolta].inizio < 0.55 * totale) {
+  else if (totale > 0 && tempi[iSvolta].inizio < 0.55 * totale - 1e-6) { // il 55% esatto è verde (collaudo 11/12, m1)
     errori.push(`regia.svolta: «${r.svolta}» comincia a ${tempi[iSvolta].inizio.toFixed(1)} s su ${totale.toFixed(1)}. Prima del 55% chi guarda ha già capito: spostala verso la fine`);
   }
   if (iSvolta > 0) {
@@ -123,7 +161,9 @@ export function controllaRegia(p) {
     const mancano = scene.filter((s, i) => valori[i] === null).map((s) => s.id);
     if (mancano.length) errori.push(`scritte: nel racconto «${r.meccanismo}» ogni scena porta un orario o un numero («03:17», «5»). Manca o non si legge in ${mancano.join(', ')}`);
     else {
-      const sale = valori.findIndex((v, i) => i > 0 && v >= valori[i - 1]);
+      // al contrario si può passare la mezzanotte: da «00:10» a «23:50» il tempo scende di 20 minuti (collaudo 11/12, m2)
+      const mezzanotte = (i) => r.meccanismo === 'al-contrario' && ORARIO.test(String(scene[i].scritta).trim()) && ORARIO.test(String(scene[i - 1].scritta).trim()) && valori[i] - valori[i - 1] >= 720;
+      const sale = valori.findIndex((v, i) => i > 0 && v >= valori[i - 1] && !mezzanotte(i));
       if (sale > 0) errori.push(`scritte: «${scene[sale].scritta}» in ${scene[sale].id} non scende dopo «${scene[sale - 1].scritta}». Il tempo deve andare in una direzione sola`);
       if (r.meccanismo === 'conto-alla-rovescia' && valori[valori.length - 1] !== 0) avvisi.push('scritte: il conto alla rovescia non arriva a zero. Lo zero è il momento del gesto');
     }
@@ -145,8 +185,9 @@ export function controllaRegia(p) {
   // le persone: un gruppo in scena il modello non lo sa fare
   for (const s of generate) {
     const testo = [s.immagine_prompt, s.prompt].filter((x) => typeof x === 'string').join(' ');
-    const m = testo.match(RE_GRUPPO);
-    if (m) errori.push(`scena ${s.id}: «${m[0]}» mette più persone in scena. Il 7/12 il modello ha girato le teste e fuso le dita: racconta con gli oggetti, o una persona sola, di spalle e lontana`);
+    const { troppe, ambigua } = contaPersone(testo);
+    if (troppe) errori.push(`scena ${s.id}: «${troppe}» mette più persone in scena. Il 7/12 il modello ha girato le teste e fuso le dita: racconta con gli oggetti, o una persona sola, di spalle e lontana`);
+    else if (ambigua) avvisi.push(`scena ${s.id}: «${ambigua}» può voler dire più persone. Se sono persone, il modello non le sa fare: se sono oggetti, va bene`);
   }
 
   // il suono: la colonna si scrive sui tagli

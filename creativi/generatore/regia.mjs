@@ -29,6 +29,10 @@ try {
 }
 
 if (comando === 'tagli') {
+  // un piano rotto non dà tagli: prima si ripara (collaudo 11/12, m7)
+  const scene = Array.isArray(piano?.scene) ? piano.scene : [];
+  const rotte = scene.map((s, i) => (s && typeof s === 'object' && typeof s.secondi === 'number' && s.secondi > 0 ? null : (s?.id || `scena ${i + 1}`))).filter(Boolean);
+  if (!scene.length || rotte.length) esci(1, `❌ ${file}: ${scene.length ? `scene senza secondi validi: ${rotte.join(', ')}` : 'nessuna scena'}. Prima node regia.mjs controlla e genera.mjs controlla`);
   const t = tagli(piano);
   if (json) esci(0, JSON.stringify(t, null, 2));
   const righe = t.scene.map((s) => `  ${String(s.inizio.toFixed(1)).padStart(5)} → ${String(s.fine.toFixed(1)).padStart(5)} s  ${s.id}`);

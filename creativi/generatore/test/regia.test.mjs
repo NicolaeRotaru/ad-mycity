@@ -9,7 +9,7 @@ import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { controllaRegia, tagli, valoreScritta, MECCANISMI } from '../lib/regia.mjs';
+import { controllaRegia, tagli, valoreScritta, contaPersone, MECCANISMI } from '../lib/regia.mjs';
 import { controllaPiano } from '../lib/piano.mjs';
 
 const QUI = dirname(fileURLToPath(import.meta.url));
@@ -115,11 +115,57 @@ test('le camere: tutte uguali è rosso, tre di fila è un avviso', () => {
   assert.ok(ha(avvisi(fila), 'di fila la stessa camera'));
 });
 
-test('più persone in scena è rosso, anche in italiano', () => {
-  for (const frase of ['four friends laughing at the counter', 'a group at the bakery', 'two young women by the window', 'un gruppo di amici al banco']) {
+// Collaudo dell'11/12 (G1): la lista di parole sbagliava 27 frasi su 28. La tabella del collaudo, nelle due direzioni.
+const PIU_PERSONE = [
+  'due donne al banco', 'tre ragazze in vetrina', 'la gente in fila', 'women chatting', 'bakers kneading', 'shoppers browsing',
+  'tourists walking past', 'waiters carrying plates', 'a man and a woman share a loaf', 'un uomo e una donna al banco',
+  'a baker and his apprentice', 'two bakers knead dough side by side', '2 women', 'a mother and her daughter',
+  'dozens of shoppers', 'a pair of shoppers', 'passers-by', 'a woman hands a loaf to a man', 'una signora e il fornaio',
+  'four friends laughing at the counter', 'two kids running', 'a couple of friends',
+];
+const SOLO_OGGETTI = [
+  'a couple of croissants', 'a small family bakery', "a children's clothing shop window", 'a group of loaves',
+  'a box of kids shoes', 'a sign that reads customers welcome', 'una coppia di cornetti', 'il forno di famiglia',
+];
+const UNA_PERSONA = ['a baker seen from behind, far away', "the baker's hands shape the dough", 'a woman from behind, the woman walks away'];
+
+test('più persone in scena è rosso: la tabella del collaudo, in inglese e in italiano', () => {
+  for (const frase of PIU_PERSONE) {
+    assert.ok(contaPersone(frase).troppe, `dovrebbe contare più persone: «${frase}»`);
     const p = base(); p.scene[1].prompt = frase;
     assert.ok(ha(errori(p), 'più persone in scena'), frase);
   }
+});
+
+test('soli oggetti e una persona sola non sono rossi; le parole ambigue sono un avviso', () => {
+  for (const frase of [...SOLO_OGGETTI, ...UNA_PERSONA]) {
+    assert.equal(contaPersone(frase).troppe, null, `non dovrebbe contare più persone: «${frase}»`);
+    const p = base(); p.scene[1].prompt = frase;
+    assert.ok(!ha(errori(p), 'più persone in scena'), frase);
+  }
+  const p = base(); p.scene[1].prompt = 'a couple of croissants';
+  assert.ok(ha(avvisi(p), 'può voler dire più persone'));
+});
+
+test('i casi limite del collaudo (m1-m4)', () => {
+  // m1: la svolta esattamente al 55% è verde, senza dipendere dall'arrotondamento (6,05 s su 11)
+  const al55 = base();
+  al55.scene = al55.scene.slice(0, 2).concat(al55.scene.slice(-1));
+  al55.scene[0].secondi = 2.5; al55.scene[1].secondi = 3.55; al55.scene[2].secondi = 4.95; al55.regia.svolta = 'serranda';
+  assert.ok(Math.abs(0.55 * tagli(al55).totale - 6.05) < 1e-9);
+  assert.ok(!ha(errori(al55), 'regia.svolta'));
+  // m2: al contrario si passa la mezzanotte
+  const notte = base();
+  ['00:40', '00:25', '00:10', '23:50', '23:30', '23:05', '22:40', '22:15'].forEach((o, i) => { notte.scene[i].scritta = o; });
+  assert.ok(!ha(errori(notte), 'non scende'));
+  // m3: un orario impossibile non si legge
+  assert.equal(valoreScritta('03:99'), null);
+  assert.equal(valoreScritta('4:60'), null);
+  const impossibile = base(); impossibile.scene[3].scritta = '05:99';
+  assert.ok(ha(errori(impossibile), 'Manca o non si legge in forno'));
+  // m4: con zero immagini chiave lo stile non è controllato su niente, e lo dice
+  const foto = base(); foto.scene.forEach((s) => { delete s.immagine_prompt; s.immagine = `foto/${s.id}.jpg`; });
+  assert.ok(ha(avvisi(foto), 'nessuna immagine chiave da generare'));
 });
 
 test('senza musica né voce è rosso', () => {
@@ -144,6 +190,9 @@ test('il comando: 0 verde, 1 rosso, 2 file che non si apre', () => {
     assert.equal(lancia('controlla', join(dir, 'rotto.json')).status, 1);
     assert.equal(lancia('controlla', join(dir, 'non-c-e.json')).status, 2);
     assert.equal(lancia('sbagliato', ESEMPIO).status, 2);
+    const nulla = base(); nulla.scene.splice(2, 0, null);
+    writeFileSync(join(dir, 'nulla.json'), JSON.stringify(nulla));
+    assert.equal(lancia('tagli', join(dir, 'nulla.json')).status, 1, 'un piano rotto non dà tagli (m7)');
     const j = JSON.parse(lancia('tagli', ESEMPIO, '--json').stdout);
     assert.equal(j.totale, 22.2);
   } finally { rmSync(dir, { recursive: true, force: true }); }
@@ -159,7 +208,14 @@ x = np.frombuffer(w.readframes(w.getnframes()), dtype='<i2').reshape(-1, 2)[:, 0
 p = json.load(open(sys.argv[2])); c = np.cumsum([s['secondi'] for s in p['scene']])
 rms = lambda a, b: float(np.sqrt(np.mean(x[int(a * sr):int(b * sr)] ** 2)))
 med = float(np.median([rms(i * 0.2, i * 0.2 + 0.2) for i in range(int(len(x) / sr / 0.2) - 1)]))
-print(json.dumps({'durata': len(x) / sr, 'totale': float(c[-1]), 'rapporti': [rms(k - 0.05, k + 0.15) / med for k in c[:-1]]}))
+NOTE = {'sospeso': (220.0, 196.0, 261.63, 174.61, 220.0, 293.66, 246.94, 329.63, 261.63),
+        'caldo': (293.66, 369.99, 440.0, 329.63, 493.88, 440.0, 587.33, 369.99, 440.0)}[sys.argv[3]]
+def banda(a, b, fr):
+    seg = x[int(a * sr):int(b * sr)]; seg = seg * np.hanning(len(seg))
+    F = np.abs(np.fft.rfft(seg)); q = np.fft.rfftfreq(len(seg), 1 / sr)
+    return float(np.sum(F[(q > fr - 6) & (q < fr + 6)] ** 2))
+nota = [banda(k - 0.45, k - 0.02, NOTE[i % 9]) / max(banda(k + 0.15, k + 0.58, NOTE[i % 9]), 1e-12) for i, k in enumerate(c[:-1])]
+print(json.dumps({'durata': len(x) / sr, 'totale': float(c[-1]), 'rapporti': [rms(k - 0.05, k + 0.15) / med for k in c[:-1]], 'nota': nota}))
 `;
 
 function colonna(piano, umore) {
@@ -170,7 +226,7 @@ function colonna(piano, umore) {
     const a = ['-I', join(RADICE, 'suono', 'colonna-regia.py'), fp, wav, ...(umore ? ['--umore', umore] : [])];
     const r = spawnSync('python3', a, { encoding: 'utf8' });
     assert.equal(r.status, 0, r.stderr);
-    const m = spawnSync('python3', ['-I', '-c', MISURA, wav, fp], { encoding: 'utf8' });
+    const m = spawnSync('python3', ['-I', '-c', MISURA, wav, fp, umore || piano.regia?.colonna || 'sospeso'], { encoding: 'utf8' });
     assert.equal(m.status, 0, m.stderr);
     return JSON.parse(m.stdout);
   } finally { rmSync(dir, { recursive: true, force: true }); }
@@ -180,6 +236,9 @@ function sincronizzata(m) {
   assert.ok(Math.abs(m.durata - (m.totale + 4)) < 0.05, `durata ${m.durata} invece di ${m.totale + 4}`);
   const forti = m.rapporti.filter((r) => r >= 1.4).length;
   assert.ok(forti >= Math.ceil(0.8 * m.rapporti.length), `sui tagli il suono sale solo ${forti} volte su ${m.rapporti.length}: ${m.rapporti.map((r) => r.toFixed(2))}`);
+  // la nota rovesciata: nella banda della sua nota c'è energia PRIMA del taglio, non dopo (collaudo 11/12, m8)
+  const rovesciate = m.nota.filter((r) => r >= 20).length;
+  assert.equal(rovesciate, m.nota.length, `la nota rovesciata si chiude sul taglio solo ${rovesciate} volte su ${m.nota.length}: ${m.nota.map((r) => r.toFixed(1))}`);
 }
 
 test('la colonna cade sui tagli dell\'esempio, in tutti e due gli umori', () => {
@@ -192,4 +251,33 @@ test('la colonna segue i tagli di un piano diverso (niente tagli scritti a mano)
   const durate = [1.8, 3.1, 2.4, 3.4, 2.0, 2.9, 3.3, 2.6];
   p.scene.forEach((s, i) => { s.secondi = durate[i]; });
   sincronizzata(colonna(p));
+});
+
+test('i due umori sono due musiche diverse (l\'umore non si ignora)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'umori-'));
+  try {
+    const fp = join(dir, 'piano.json'); writeFileSync(fp, JSON.stringify(base()));
+    for (const u of ['sospeso', 'caldo']) assert.equal(spawnSync('python3', ['-I', join(RADICE, 'suono', 'colonna-regia.py'), fp, join(dir, `${u}.wav`), '--umore', u]).status, 0);
+    const corr = spawnSync('python3', ['-I', '-c', `
+import sys, wave
+import numpy as np
+l = lambda f: (lambda w: np.frombuffer(w.readframes(w.getnframes()), dtype='<i2').reshape(-1, 2)[:, 0] / 32767)(wave.open(f))
+print(float(np.corrcoef(l(sys.argv[1]), l(sys.argv[2]))[0, 1]))`, join(dir, 'sospeso.wav'), join(dir, 'caldo.wav')], { encoding: 'utf8' });
+    assert.equal(corr.status, 0, corr.stderr);
+    assert.ok(Number(corr.stdout) < 0.5, `sospeso e caldo si somigliano troppo: correlazione ${corr.stdout}`);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('la colonna rifiuta un piano rotto con un messaggio, non con una traccia (m5, m6)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'rotti-'));
+  try {
+    const zero = base(); zero.scene[2].secondi = 0;
+    const testo = base(); testo.regia = 'al-contrario';
+    for (const [nome, piano] of [['zero', zero], ['testo', testo]]) {
+      const fp = join(dir, `${nome}.json`); writeFileSync(fp, JSON.stringify(piano));
+      const r = spawnSync('python3', ['-I', join(RADICE, 'suono', 'colonna-regia.py'), fp, join(dir, `${nome}.wav`)], { encoding: 'utf8' });
+      assert.notEqual(r.status, 0, nome);
+      assert.ok(!r.stderr.includes('Traceback'), `${nome}: ${r.stderr}`);
+    }
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
