@@ -9,3 +9,14 @@
 2026-12-11 10:30 · R09 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
 2026-12-11 10:30 · R10 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
 2026-12-11 10:30 · onda 1 · prova-unione ⏳
+2026-12-11 10:31 · R01 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 10:31 · R02 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 10:31 · R03 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 10:31 · R04 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 10:31 · R05 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 10:31 · R06 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 10:31 · R07 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 10:31 · R08 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 10:31 · R09 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 10:31 · R10 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 10:31 · onda 1 · prova-unione ⏳

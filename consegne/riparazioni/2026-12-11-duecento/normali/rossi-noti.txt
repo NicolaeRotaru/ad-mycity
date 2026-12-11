@@ -1,2 +1,10 @@
 ramo R01 claude/gallant-babbage-b7k53y-duecento-m01
+ramo R02 claude/gallant-babbage-b7k53y-duecento-m02
+ramo R03 claude/gallant-babbage-b7k53y-duecento-m03
+ramo R04 claude/gallant-babbage-b7k53y-duecento-m04
+ramo R05 claude/gallant-babbage-b7k53y-duecento-m05
+ramo R06 claude/gallant-babbage-b7k53y-duecento-m06
 ramo R07 claude/gallant-babbage-b7k53y-duecento-m07
+ramo R08 claude/gallant-babbage-b7k53y-duecento-m08
+ramo R09 claude/gallant-babbage-b7k53y-duecento-m09
+ramo R10 claude/gallant-babbage-b7k53y-duecento-m10
