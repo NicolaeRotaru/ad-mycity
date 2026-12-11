@@ -31,6 +31,22 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🟡 #340 — Chiedi al fornaio il CAP giusto e correggi l'indirizzo di Pane Quotidiano · ⏳ accodata 2026-12-11 12:25 · @seo
+
+Sul marketplace Pane Quotidiano ha il CAP 29100, il vecchio CAP unico di tutta Piacenza. Le due botteghe della stessa via trovate online usano 29121. Google mette in mappa un negozio quando trova lo stesso indirizzo dappertutto: oggi i segnali non combaciano.
+- Alla prossima telefonata o visita chiedi al negozio che CAP c'è su scontrino, fattura o visura camerale. Ci aspettiamo 29121.
+- Marketplace: con la conferma, cambia il campo «indirizzo del negozio» dal pannello admin, oppure chiedi al negozio di farlo dalla sua area venditore. Oggi c'è «Via Calzolai, 25, 29100 Piacenza PC». Va scritto, esatto: «Via Calzolai, 25 – 29121 Piacenza (PC)». Se il negozio indica un altro CAP, vale il suo.
+- Scheda Google: la cambia solo il titolare, se la scheda esiste ed è sua, con la stessa riga identica.
+- Pagina del negozio su MyCity: si aggiorna da sola quando cambia il campo.
+- Social: nel vault non risultano profili del negozio (la domanda è già nella card #287). Se ne ha uno, gli si chiede di usare la stessa riga.
+
+Cosa cambia: Pane Quotidiano avrà lo stesso indirizzo, col CAP 29121, sul marketplace, sulla sua pagina MyCity e sulla scheda Google. Chi cerca il pane in centro a Piacenza trova un negozio con un indirizzo solo, e Google si fida di più.
+Se va bene: il senior SEO fa correggere in un ramo i dati per Google della pagina negozio (il CAP nel suo campo, oggi manca) e li controlla con lo strumento di prova dei risultati di Google.
+
+Dettagli: lavoro trovato t-929ea1. Database letto l'11/12 alle 12:22: negozio c0b240c0-2a86-4218-9d0f-5154f08ff929, campo `store_address`. Prove e fonti in `consegne/seo/2026-12-11-indirizzo-pane-quotidiano.md`. Forza delle prove: media, perché le fonti con 29121 sono i civici 6 e 14, lette solo nei riassunti della ricerca web. Giallo e non rosso: è il dato di un negozio che gestiamo per conto suo, si cambia solo dopo la sua conferma, e si rimette com'era in un clic.
+
+---
+
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
 I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare adesso: un ordine fermo, un lavoro trovato, una promessa scaduta. Oggi è tutto costruito e spento. Si accende in due tempi.

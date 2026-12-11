@@ -17,7 +17,7 @@ In breve: correggere si può, ma prima serve una conferma dal negozio, un minuto
 
 ## Cosa cambia per te
 Se l'indirizzo è uguale ovunque, Google si fida di più della scheda del negozio.
-Esempio: chi cerca «alimenti bio via Calzolai» ha più probabilità di vedere Pane Quotidiano nei tre risultati con la mappa.
+Esempio: chi cerca «pane via Calzolai Piacenza» ha più probabilità di vedere Pane Quotidiano nei tre risultati con la mappa.
 Oggi il marketplace dice 29100 e le schede vicine dicono 29121: per Google sono due segnali che non combaciano.
 
 ## Cosa devi fare
@@ -93,4 +93,4 @@ Altri due punti minori:
 - `components/LocationPill.tsx:14`: un commento cita «Piacenza 29100». È solo un commento, non va a Google; da allineare quando si tocca il file.
 
 Metrica di successo: entro 4 settimane dalla correzione, il Rich Results Test non segnala avvisi sull'indirizzo.
-La scheda Google e il marketplace dicono lo stesso CAP. La posizione nella mappa per «alimenti biologici Piacenza centro» la misura Search Console, che oggi non abbiamo.
+La scheda Google e il marketplace dicono lo stesso CAP. La posizione nella mappa per «pane Piacenza centro» (il negozio vende pane, dal registro dei fatti) la misura Search Console, che oggi non abbiamo.
