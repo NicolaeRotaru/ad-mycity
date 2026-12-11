@@ -18,9 +18,11 @@
    "onda": 1,
    "titolo": "N02",
    "partenza": "2026-12-11 10:12",
-   "punta": "811f34a64fd42afc2731c90a23b5bb2c60fb84ad",
-   "testa": "d0695e92ca832965e6eb381805ada16cbbe28198",
-   "finita": true
+   "punta": "ae5d667fe0a705321c62c3e649f1f8c44917503c",
+   "testa": "7778fe1e3298be18a2e6d9066f895be47ee42034",
+   "finita": true,
+   "costo_usd": 15.25,
+   "giro_correzione": "chiuso 12:05, ricollaudo a K02 secondo"
   },
   "R03": {
    "id": "session_015BmpnYNotgF7HoEPvm4hcY",
@@ -31,7 +33,8 @@
    "punta": "54e4b1be661ff41ffdb2ca03e16144c93449d8ec",
    "testa": "300541fc8267a017f77f6992a99bc6335c9c8efe",
    "finita": true,
-   "costo_usd": 22.68
+   "costo_usd": 23.34,
+   "giro_correzione": "dato 12:11 su 001 004 009; 002 tolta col revert (falla riservata)"
   },
   "R04": {
    "id": "session_015BmpnYqcC7VTxCH4ZT1JF1",
@@ -41,7 +44,9 @@
    "partenza": "2026-12-11 10:12",
    "punta": "92cc703c10b2522d745313ba9aff5e7ea1176f40",
    "testa": "739e9cdad8076596268c78a33c60c7a971b7c7ae",
-   "finita": true
+   "finita": true,
+   "costo_usd": 20.36,
+   "giro_correzione": "dato 12:11 su 007"
   },
   "R05": {
    "id": "session_015BmpnYVi7mamHF8hZYzF9f",
@@ -142,7 +147,10 @@
     "R09",
     "R03"
    ],
-   "titolo": "K03"
+   "titolo": "K03",
+   "verdetto": "5d4f4c7ea3cd2eac441b25112354953dc64a4128",
+   "costo_usd": 20.7,
+   "nota": "resta aperto per il ricollaudo dei giri di R03 e R04"
   },
   "K02 secondo": {
    "id": "session_015BmpnY6x9oG1BBuff8yEjY",
