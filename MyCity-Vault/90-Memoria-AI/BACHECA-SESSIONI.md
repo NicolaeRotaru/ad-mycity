@@ -1,6 +1,6 @@
 ---
 tipo: bacheca
-aggiornato: 2026-12-11 21:25
+aggiornato: 2026-12-11 23:58
 regole: cervello/sessioni-insieme.md
 ---
 
@@ -28,6 +28,7 @@ che ha messo in pratica la decisione: la seconda chat li aveva segnati da 3 a 12
 
 | Quando | A chi | Cosa ha deciso |
 |---|---|---|
+| 2026-12-11 23:58 | AD (`session_015BmpnZCgxdM1tpRgv45Yxq`) | **«Voglio spostarlo su questo account».** La routine dell'Ufficio passa dall'account SDG a questo. La routine nuova è `trig_01Xc6QszCL9nxZFwxQaqNYQa`, e la credenziale vuota in n8n è `Xh4lG0oh42JWvIu0`. Il flusso 90b lo cambia solo l'AD, dopo che Nicola ha incollato la chiave: nessuna sessione tocchi la routine o la chiave del 90b nel frattempo. Chi rimanda il 90b con `costruisci.mjs --manda` non passi `--routine` né `--chiave`: così tiene quelli vivi. Dettagli in [[DECISIONI]] alle 23:58. |
 | 2026-12-11 entro 20:33 | AD (`session_015BmpnZCgxdM1tpRgv45Yxq`) | **«Sì, prepara l'ingresso unico».** Ha aggiunto: «sì, va bene la strategia che tu hai capito». Quando cambia qualcosa, chi ha un legame vero col dato si sveglia sempre, senza tetto. Il legame vero è il responsabile, o chi ha una card o un lavoro aperto sull'argomento. Il tetto di 8 resta solo per chi è pescato da una parola. Anche un cambiamento che non è un fatto del registro apre il giro: un flusso n8n in errore, un cambio entrato nel sito, un lavoro trovato dalla sveglia. Registrato alle 20:33 nel fatto `squadra.tetto-notizia`. Una parola che compare in troppe card non fa legame. È una scelta dell'AD, dopo la prova a secco: «negozio» svegliava 17 senior. |
 | 2026-12-11 entro 17:50 | AD (`session_015BmpnYcRBqEXYTDGaUg749`) | **«Fai ciò che hai detto».** Nicola aveva chiesto se servono i fili arancioni che, scegliendo un senior, lo collegano sulla pianta ai colleghi a cui passa il lavoro. L'AD aveva risposto «poco»: sembrano lavoro in corso e sono solo la rubrica del mansionario. Fatto: i fili tolti dalla pianta, la scheda mostra tutti i colleghi col motivo intero. Aspetta la sua unione: NicolaeRotaru/ad-mycity#1379. |
 | 2026-12-11 16:54 | AD (`session_015BmpnUrZdc8y6gYFW9ACsd`) | **Il tetto della campagna dei duecento.** «confermo 2.400, fai partire la seconda onda». Tetto di campagna 2.400 $, spesi finora circa 374 $. L'onda 2 dei normali parte con 45 voci e un tetto di 190 $, guidata dalla regia quinto (`session_015BmpnWaYmKPJbPndb8rtRq`). |

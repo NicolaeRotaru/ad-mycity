@@ -24,11 +24,12 @@ Il tetto di 8 resta solo per chi è pescato perché la parola compare nei suoi a
 Se i senior da svegliare sono più di 12, li sveglia a gruppi di 12, uno dopo l'altro.
 
 ## Cosa devi fare
-Prima unisci la richiesta di unione di questo lavoro. Il testo nuovo usa due comandi che sul ramo principale ancora non ci sono: senza l'unione la routine si fermerebbe al primo cambiamento.
-Poi apri la pagina della routine: https://claude.ai/code/routines/trig_016FFtDEh6cMcX2KsSFm7fmJ
-Nel campo delle istruzioni cancella tutto il testo.
-Incolla il testo nuovo, che ti do anche in chat: va da «Sei l'AD digitale» a «scrivilo negli avvisi.». Poi salva.
-Io non posso farlo da qui: il sistema lascia cambiare la routine solo a chi l'ha creata, cioè a te.
+Aggiornato il 2026-12-11 alle 23:58: la routine passa su questo account, e il testo non lo incolli più tu.
+Stasera, poco prima di mezzanotte, hai chiesto di spostare la routine dell'Ufficio dall'altro account a questo.
+La routine nuova c'è già: «Compiti dell'Ufficio · dal flusso 90b». L'ho creata io, quindi d'ora in poi le sue istruzioni le aggiorno io.
+Oggi porta il testo del ramo principale. Dopo l'unione di questo lavoro le metto io il testo nuovo.
+Tu fai solo due cose sulla sua pagina: aggiungi il connettore Supabase e crei la chiave. I passi sono nella chat.
+Poi io cambio il flusso 90b di n8n, e tu fai una prova dall'Ufficio.
 
 ## Cosa non ho verificato
 Non ho fatto una corsa vera della routine con questo testo: l'ho provato solo con i programmi che usa, su una copia.
