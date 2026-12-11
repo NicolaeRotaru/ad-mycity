@@ -73,6 +73,11 @@ giorno che risponde, gli orari si cambiano in tutti gli elenchi insieme. Esempio
   vende sul marketplace.
 - Se l'attività smette di essere cliente si archivia (`clienti.archiviazione`): si toglie il nostro accesso, le schede
   restano del titolare.
+- **Le schede di MyCity stessa negli elenchi tipo mappa sono ferme per scelta di Nicola** (`seo.ambito`, 2026-12-11
+  11:55): Bing Places, Apple Business Connect, Pagine Gialle e la scheda Google di MyCity non si aprono finché Nicola
+  non le chiede. «Google» nella SEO vuol dire il motore di ricerca, non Maps. Restano vivi: i link social del sito
+  (card 344, li leggono anche i motori) e Bing Webmaster (card 340, è la ricerca web di Bing, non un elenco). Vale per
+  MyCity, non per le attività clienti dei servizi: per loro decide il servizio venduto (`pricing.abbonamento`).
 
 ---
 # 🛠️ STRATO 4 — TOOLKIT (gli strumenti passo-passo)

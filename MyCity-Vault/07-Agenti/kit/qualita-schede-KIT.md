@@ -61,6 +61,21 @@ Una scheda non toccata da 90 giorni (soglia di lavoro proposta da questo kit) si
 prezzo è lo stesso? I negozi in prova preparano vetrina e prodotti ma non sono visibili ai clienti
 (`negozi.modalita-demo`): stanno nell'elenco da preparare, non nel conto delle schede visibili.
 
+## G. La scheda vista dal motore di ricerca (aggiunto 2026-12-11 12:02)
+Quando Nicola dice «Google» per la SEO intende il motore di ricerca: Google, poi Bing e chi usa il suo indice. Non
+intende Maps né le schede Google dei negozi (`seo.ambito`). Una pagina prodotto non compare su Maps: conta solo nei
+risultati di ricerca. Cosa legge il motore dalla scheda (codice `app/product/[id]/layout.tsx`, letto l'11/12):
+- il **nome** diventa il titolo blu, seguito da un pezzo fisso di 38 lettere (« — negozio a Piacenza · MyCity»): la
+  parola che la gente cerca va in testa al nome, il peso subito dopo, la marca in fondo;
+- le **prime 160 lettere della descrizione** diventano il testo grigio: l'apertura deve essere una frase intera sotto le 160;
+- la **prima foto** e tutte le foto finiscono nei dati strutturati `Product`: le copie non danneggiano la ricerca, ma la
+  scheda resta brutta per chi la apre. Restano nell'elenco per il negoziante, in fondo;
+- la **categoria** non entra nei dati della scheda, ma decide in quale pagina di categoria compare il prodotto. Le pagine
+  di categoria piene sono indicizzate (`app/category/[slug]/layout.tsx`): un prodotto nella categoria sbagliata
+  manca dalla pagina che il motore mostra per «latticini a Piacenza».
+Le domande sulla scheda Google del negozio non entrano nell'elenco per il negoziante finché Nicola non le chiede
+(`seo.ambito`): una riga in meno da leggere per lui.
+
 ---
 # 🛠️ STRATO 4 — TOOLKIT (gli strumenti passo-passo)
 

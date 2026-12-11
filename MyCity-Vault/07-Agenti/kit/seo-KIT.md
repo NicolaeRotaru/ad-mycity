@@ -13,6 +13,17 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · 04-Prodotto-Ops/Funzi
 > Leggilo come la tua testa da 15 anni di local search. Bersaglio: **L7-con-giudizio** (vedi [[RUBRICA-LIVELLI]]).
 > Mestiere fratello: per il copy delle pagine intreccia col `content-social-KIT.md` (l'umano legge il copy, Google legge lo schema).
 
+> **AMBITO (2026-12-11 12:05, fatto `seo.ambito` nel registro, Nicola: «quando dicevo google mi riferivo al motore
+> di ricerca in generale e non alla maps»).** Per la SEO del marketplace «Google» = **le pagine del sito nei risultati
+> di ricerca web**: Google prima, poi Bing e i motori che usano il suo indice. La gara che giochiamo è la **SERP organica**
+> (sezione A, punto 2), non il local pack. **Fermi finché Nicola non li chiede:** scheda Google/Maps di MyCity, schede
+> Maps dei negozi, elenchi (Bing Places, Apple, Pagine Gialle). Quindi in questo kit le parti «local pack / GBP» — A punto 1,
+> B, C nella parte GBP, Tool 4, Galleria GBP, righe GBP del carburante — **non guidano le priorità**: sono sapere in
+> archivio. Restano valide: intento, una pagina = una ricerca, schema validato (anche `LocalBusiness`/`Store` sulla
+> pagina del negozio, perché lo legge il motore web), NAP coerente **sul sito e nello schema**, sitemap, robots,
+> pagine preparate dal server, Search Console + Bing Webmaster Tools (è indice web, non Bing Places).
+> Dato che lo conferma (AD, DB, 2026-12-11 12:03): 30 visite da www.google.com dal 9/6 al 14/11, 0 con «/maps».
+
 ---
 # 📚 STRATO 3 — SAPERE (cosa un fuoriclasse SA davvero)
 
