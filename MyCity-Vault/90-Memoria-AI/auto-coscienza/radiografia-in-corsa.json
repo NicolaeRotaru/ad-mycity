@@ -1,36 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 12:54",
+  "aggiornato": "2026-12-11 18:05",
   "scansioni": [
-    {
-      "quando": "2026-11-15 07:42",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/riparazione-sessioni.mjs": "ee1bf2427a3c",
-        "cervello/riparazione/freno-subagenti.mjs": "5ca09cfca18e"
-      }
-    },
-    {
-      "quando": "2026-11-15 07:49",
-      "casa": "macchina",
-      "dimensione": "salute-sensori-dati",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "costruttore della restrizione #956",
-      "trovati": 0,
-      "schede": [],
-      "nota": "AR-962 dopo l'unione con main: lanciato davvero senza chiavi (node cervello/sensore-cassa.mjs --json), risponde «cassa sconosciuta» con le tre componenti nulle, esce 0 e non cambia nessun file. Riletto il diff: git-github.mjs si carica solo da main, documentoCassa e burnMensile sono pure, AD_ROOT ha lo stesso valore di git-github.mjs, il segnale di crash non ingoia più l'errore.",
-      "file": {
-        "cervello/sensore-cassa.mjs": "f8bc41d230dc"
-      }
-    },
     {
       "quando": "2026-11-15 07:49",
       "casa": "macchina",
@@ -7524,6 +7495,35 @@
       "nota": "ritoccata solo l'ora nel commento della mappa (12:55 diventa 12:50): nessuna riga di codice cambiata",
       "file": {
         "cervello/allocazione-check.mjs": "26eae96e7189"
+      }
+    },
+    {
+      "quando": "2026-12-11 17:38",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "1c51ccb7b38c"
+      }
+    },
+    {
+      "quando": "2026-12-11 18:05",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/ufficio/page.tsx": "332e6385832f",
+        "pannello/src/components/ufficio/Ufficio.tsx": "cccb29580429"
       }
     }
   ]
