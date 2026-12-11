@@ -126,6 +126,21 @@
 2026-12-11 11:47 · R09 · giro di correzione su 011 e 005 consegnato (12,85 $) · ricollaudo a K03
 2026-12-11 11:48 · K02 · finito (14,43 $): R05 7, R08 8 (3 a metà, 2 rompono accanto), R02 8 (3 a metà, 009 non regge per la regola 2) → giri di correzione a R08 e R02
 2026-12-11 11:50 · K02 · controllo database vero: nessuna chiamata (294 eventi; l'unico «supabase.co» è un indirizzo finto dentro una prova) · archiviato
+2026-12-11 11:51 · R01 · in lavoro FINITA · guardia ✅ · referto ✅ 12 voci · unione (sotto) · nessuna
+2026-12-11 11:51 · R02 · in lavoro FINITA · guardia ✅ · referto 🔴 16 voci · unione (sotto) · nessuna
+2026-12-11 11:51 · R03 · in lavoro FINITA · guardia ✅ · referto ✅ 16 voci · unione (sotto) · nessuna
+2026-12-11 11:51 · R04 · in lavoro FINITA · guardia ✅ · referto ✅ 16 voci · unione (sotto) · nessuna
+2026-12-11 11:51 · R05 · in lavoro FINITA · guardia ✅ · referto 🔴 12 voci · unione (sotto) · nessuna
+2026-12-11 11:51 · R06 · in lavoro · guardia ✅ · referto ⏳ 16 voci · unione (sotto) · nessuna
+2026-12-11 11:51 · R07 · in lavoro FINITA · guardia ✅ · referto ✅ 12 voci · unione (sotto) · nessuna
+2026-12-11 11:51 · R08 · in lavoro FINITA · guardia ✅ · referto ✅ 15 voci · unione (sotto) · nessuna
+2026-12-11 11:51 · R09 · in lavoro FINITA · guardia ✅ · referto ✅ 15 voci · unione (sotto) · nessuna
+2026-12-11 11:51 · R10 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:51 · K01 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-11 11:51 · K02 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-11 11:51 · K03 · ramo non ancora spinto · guardia – · collaudo – · nessuna
+2026-12-11 11:51 · onda 1 · prova-unione ✅
+2026-12-11 11:56 · R03 · finita · guardia ✅ · referto 16 di 16 ✅ · dato a K03 (terzo)
 2026-12-11 11:53 · R01 · in lavoro FINITA · guardia ✅ · referto ✅ 12 voci · unione (sotto) · nessuna
 2026-12-11 11:53 · R02 · in lavoro FINITA · guardia ✅ · referto 🔴 16 voci · unione (sotto) · nessuna
 2026-12-11 11:53 · R03 · in lavoro FINITA · guardia ✅ · referto ✅ 16 voci · unione (sotto) · nessuna
