@@ -22,3 +22,4 @@ finita R08
 finita R02
 ramo K02 claude/gallant-babbage-b7k53y-duecento-k02
 finita K02
+ferma R10 f88d4e8

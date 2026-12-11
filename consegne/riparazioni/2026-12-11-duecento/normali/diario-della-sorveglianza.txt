@@ -108,3 +108,4 @@
 2026-12-11 11:32 · onda 1 · prova-unione ✅
 2026-12-11 11:33 · R02 · finita (12,57 $) · guardia ✅ · referto 16 di 16 ✅ · unione di prova ✅ · dato a K02 (terzo)
 2026-12-11 11:36 · K02 · verdetto su R05: 7 reggono, 012 non regge (cancellava invece di archiviare), 004 non regge per la regola 2 (domanda a Nicola), 005 parziale → giro di correzione a R05 su 012 e sul testo di 009
+2026-12-11 11:41 · R10 · ramo fermo 20 min (revisori e verify in corso, ultimo messaggio alle 11:18) · nessuna azione
