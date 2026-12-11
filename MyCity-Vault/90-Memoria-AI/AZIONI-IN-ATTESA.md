@@ -31,10 +31,10 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #340 — Fai firmare agli agenti un impegno di riservatezza prima della fila delle attività · ⏳ accodata 2026-12-11 11:25 · @dpo
+### 🔴 #346 — Fai firmare agli agenti un impegno di riservatezza prima della fila delle attività · ⏳ accodata 2026-12-11 11:25 · @dpo
 
 Ogni agente ha sul telefono la fila dei posti da visitare: 671 attività, di cui 89 col numero di telefono. Molte sono ditte di una persona sola, quindi quel numero è un dato personale del titolare. Oggi l'agente entra spuntando solo condizioni e privacy: nessun foglio gli dice cosa può fare con quei numeri. Il testo dell'impegno è pronto, si legge in un minuto. Prima servono 4 tue risposte, una parola ciascuna: lavorano da soli sotto le tue istruzioni? vuoi una penale? la firma chiude tutte le 6 pagine dell'agente o solo la fila? il telefono si vede solo dopo «Ci vado io»?
-- «ok 340» con le 4 risposte: il reparto tecnico costruisce la seconda spunta e la porta chiusa su un ramo di prova del sito. Niente va online.
+- «ok 346» con le 4 risposte: il reparto tecnico costruisce la seconda spunta e la porta chiusa su un ramo di prova del sito. Niente va online.
 - La modifica al database (la categoria nuova nel registro dei consensi) la applichi tu, prima del codice. Al contrario la fila si chiude per tutti.
 - Prima dell'uso vero, il testo va riletto da un avvocato o da un DPO abilitato: l'hanno scritto due senior, non un professionista.
 
