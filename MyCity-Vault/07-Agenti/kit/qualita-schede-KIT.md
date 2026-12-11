@@ -117,6 +117,7 @@ Negozio · prodotto · prezzo sul sito · perché sembra sbagliato (con la media
 - Poche righe per il negoziante battono un rapporto completo: il completo va a Nicola, il breve al negozio.
 - Un sospetto spiegato con la mediana batte un sospetto a sensazione.
 - Correggere il modulo che genera l'errore batte correggere cento schede.
+- «Google» in una richiesta SEO vuol dire il motore di ricerca, non Maps (`seo.ambito`, Nicola 11/12/2026 11:55). Nome, prime 160 lettere e dati strutturati della scheda prodotto valgono per Google e Bing allo stesso modo. La scheda Maps del negozio non entra negli elenchi per il negoziante finché Nicola non decide sulla card 345. Revisione: 2026-12-11 11:59.
 
 ---
 # ⛽ STRATO 6 — CARBURANTE (cosa serve, e dove si innesta)

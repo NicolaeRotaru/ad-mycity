@@ -46,6 +46,8 @@ Se va bene: si apre la scheda, poi Bing Places si importa da Google con un clic,
 
 Dettagli: testo in `consegne/seo/2026-12-11-scheda-google-mycity-e-parole.md` (parte 1); dati per gli elenchi e ordine (Bing Places, Apple Business Connect, Pagine Gialle base) in `consegne/elenchi-online/2026-12-11-scheda-dati-mycity-per-elenchi.md`. Nome nel codice: `app/layout.tsx:140` «MyCity Piacenza», `:171` siteName «MyCity». Registro: `social.profili-mycity`. Chiude t-seo-gbp (la pubblicazione aspetta Nicola).
 
+Nota dell'AD, 2026-12-11 12:05. Nicola nell'Ufficio alle 11:55: «quando dicevo google mi riferivo al motore di ricerca in generale e non alla maps». Questa card riguarda solo Maps: la propongo ferma finché non la chiedi tu di nuovo. Non serve firmarla adesso. Se vuoi toglierla dalla vista, archiviala dal Pannello: niente si cancella.
+
 ---
 
 ### 🟡 #344 — Correggi i link social in fondo al sito: oggi portano a profili che non sono di MyCity · ⏳ accodata 2026-12-11 11:20 · @elenchi-online
@@ -63,6 +65,8 @@ Se va bene: lo stesso nome compare nel sito, nella scheda Google e negli elenchi
 
 Dettagli: `components/Footer.tsx` righe 34-84 (href con «mycitypiacenza»); profili veri nel registro, `social.profili-mycity` (fonte: tre schermate di Nicola, 2026-12-08 00:23). Testo completo in `consegne/elenchi-online/2026-12-11-scheda-dati-mycity-per-elenchi.md`.
 
+
+Nota dell'AD, 2026-12-11 12:05. Resta valida anche dopo la correzione di Nicola delle 11:55 (la SEO è il motore di ricerca, non Maps): i link in fondo al sito dicono a Google e a Bing quali profili sono di MyCity. Se va bene, gli stessi tre profili entrano anche nei dati strutturati di tutto il sito (il campo sameAs, oggi presente solo nella pagina di un negozio, `app/store/[id]/page.tsx:113`, e assente in `app/layout.tsx`).
 ---
 
 ### 🔴 #343 — Chiedi al titolare di Pane Quotidiano il sì sui nomi nuovi dei suoi 5 prodotti e sulla sua scheda Google · ⏳ accodata 2026-12-11 11:20 · @qualita-schede
@@ -79,6 +83,8 @@ Cosa cambia: i 5 prodotti di Pane Quotidiano su Google hanno nomi e descrizioni 
 Se va bene: si incollano i testi; dopo 2-4 settimane Search Console dice per quali ricerche compaiono le schede.
 
 Dettagli: nomi e descrizioni in `consegne/copy/2026-12-11-schede-pane-quotidiano-per-google.md`; categorie, foto doppie e abbonamenti senza categoria in `consegne/qualita-schede/2026-12-11-schede-per-google.md`; messaggio per la scheda Google in `consegne/seo/2026-12-11-scheda-google-mycity-e-parole.md` (parte 4). Prodotti: 418b20af-…, faa5f3ac-…, 90386a8f-…, 034d599d-…, e6ba0473-… del negozio c0b240c0-2a86-4218-9d0f-5154f08ff929. Scrittura con `node cervello/marketplace.mjs` dopo il sì, backup della riga prima.
+
+Nota dell'AD, 2026-12-11 12:05. Dopo la correzione di Nicola delle 11:55 (la SEO è il motore di ricerca, non Maps), nella visita la domanda sulla scheda Google del titolare non si fa. Al posto di «Chiedigli anche se vuole prendere in mano la sua scheda Google: il messaggio è pronto.» vale: «La scheda di Pane Quotidiano su Google Maps non si chiede in questa visita: resta ferma finché Nicola decide sulla card 345.» Nomi e descrizioni dei prodotti restano utili: li leggono Google e Bing allo stesso modo. Secondo qualita-schede, nella versione consigliata i prodotti che cambiano nome sono 4 su 5, perché l'hummus resta com'è.
 
 ---
 
