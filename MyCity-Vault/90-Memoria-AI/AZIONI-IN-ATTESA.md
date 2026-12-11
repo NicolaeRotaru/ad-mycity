@@ -31,6 +31,51 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+<!-- prima-caccia-senior-mai-usati-2026-12-11 -->
+
+### 🔴 #339 — Controlla a mano il bonifico di lunedì 14/12 al fornaio: il sito toglie ancora il 10% · ⏳ accodata 2026-12-11 17:27 · @consulente-bancario
+
+Da stanotte alle 00:10 vale la strada B: la merce va intera al negozio, la commissione è sospesa. La pagina dell'admin che dice quanto versare al negozio toglie però ancora il 10% sui ritiri. Esempio, da verificare nel database: un ordine da 18 euro di merce darebbe 16,20 euro al fornaio invece di 18.
+- Prima del bonifico di lunedì 14/12: confronta la cifra della pagina con il totale della merce. Se è più bassa, versa il totale della merce.
+- Poi il reparto tecnico mette a zero il 10% nel sito, in un ramo, senza aspettare l'accensione della carta. È legata alla card «Scegli come arrivano al negozio i soldi dei contanti quando accendiamo la carta».
+- Dettagli: `app/admin/payouts/page.tsx` righe 156 e 196-213 (`application_fee_cents`), fatto `pricing.commissione`. La SELECT di verifica è in `consegne/consulente-bancario/2026-12-11-primo-lavoro-trovato.md`.
+- **Cosa cambia:** il fornaio riceve lunedì il 100% della merce venduta, come promesso con la strada B, e non il 90%.
+- **Se va bene:** il reparto tecnico toglie il 10% dal calcolo in un ramo, il collaudo lo prova, e dal bonifico dopo non serve più il controllo a mano.
+
+### 🟡 #340 — Fai riparare il bollino DOP che il sito accende anche sui prodotti che non lo sono · ⏳ accodata 2026-12-11 17:27 · @authentication-prodotti · @brand-protection
+
+Il sito mette da solo il bollino «DOP», «DOC» o «IGP» se trova la sigla nel nome o nella descrizione, senza leggere la frase. Due senior hanno rifatto la regola e l'hanno provata su 4 frasi: 3 bollini sbagliati su 4. «Coppa stagionata (non DOP)» riceve il bollino DOP. Così è MyCity a dichiarare un marchio protetto che il negozio non ha dichiarato.
+- La riparazione: il bollino si accende solo dal nome e dalle parole chiave, mai dalla descrizione, e salta la sigla se prima c'è «non», «senza», «tipo», «come». Con 4 prove nuove.
+- Dettagli: `lib/products/qualityMarks.ts` righe 82-90, uso in `app/product/[id]/page.tsx:1100`; testo della riparazione in `consegne/authentication-prodotti/2026-12-11-primo-lavoro-trovato.md` e `consegne/brand-protection/2026-12-11-primo-lavoro-trovato.md`.
+- **Cosa cambia:** nessuna scheda mostra più un DOP falso; prima della prima salumeria su MyCity il rischio di una contestazione di un Consorzio sparisce.
+- **Se va bene:** il reparto tecnico apre il ramo, il collaudo lo prova, tu unisci; poi si conta quante schede vere avevano il bollino sbagliato.
+
+### 🟡 #341 — Fai togliere il limite di un pezzo al pane, così non risulta esaurito dopo il primo ordine · ⏳ accodata 2026-12-11 17:27 · @demand-forecasting
+
+Ogni prodotto nuovo nasce con 1 pezzo disponibile, se il negoziante non spunta «illimitata». Ogni ordine scala il conto e, arrivato a 0, il sito rifiuta l'ordine e mostra «esaurito». Nessuno rimette il pezzo il giorno dopo. Per un forno vuol dire: il primo pane venduto chiude la vetrina di quel pane. Che oggi i prodotti di Pane Quotidiano risultino esauriti è un'ipotesi da controllare con una lettura del database.
+- Due passi. Primo: il reparto tecnico fa nascere «illimitati» i prodotti freschi, in un ramo con collaudo. Secondo, rosso, solo col tuo via: chiedere al fornaio se mettere «disponibilità illimitata» sul suo pane.
+- Dettagli: `components/seller/ProductForm.tsx:330`, `lib/products/draftFromVision.ts:205`, `migrations/062_atomic_stock_reservation.sql:38-42`, `components/ProductCard.tsx:142`. SELECT in `consegne/demand-forecasting/2026-12-11-primo-lavoro-trovato.md`.
+- **Cosa cambia:** il pane di Pane Quotidiano resta ordinabile anche dopo il primo ordine del giorno.
+- **Se va bene:** dopo l'unione, i negozi nuovi di cibo fresco non incontrano più il problema; per il fornaio serve solo il suo sì.
+
+### 🔴 #342 — Decidi che nessun fattorino esterno si approva prima di sapere come pagarlo e assicurarlo · ⏳ accodata 2026-12-11 17:27 · @consulente-lavoro · @avvocato-lavoro · @medico-competente · @capacity-planning
+
+Sei senior, ognuno dal suo campo, sono arrivati allo stesso punto. Oggi i fattorini approvati sono 0 su 1 iscritto (dato del 16/11). Il sito però paga il fattorino 3 euro a consegna, lo segue col GPS ogni 30 secondi e lo fa votare dai clienti. Per un fattorino autonomo esterno la paga a consegna è vietata, e GPS più voti lo fanno sembrare un dipendente. Il 28/11 hai scelto: niente dipendenti, consegne a un'azienda partner. La pagina d'aiuto promette anche «senza INAIL non si consegna», ma l'approvazione non lo controlla.
+- La decisione: il primo fattorino esterno arriva solo tramite un'azienda partner; prima di approvare chiunque servono documento dei rischi, INAIL e il parere di un consulente del lavoro abilitato.
+- A Natale le consegne restano tue (con INAIL) o il ritiro in negozio, che è già acceso. Le card #210 e #259 restano quelle per sbloccare te come fattorino e l'ordine fermo dal 13/11.
+- Dettagli: `lib/constants.ts:110`, `lib/stripe/payout.ts:243`, `app/rider/orders/[id]/page.tsx:316-328`, `app/rider/help/page.tsx:86`, `lib/admin/regole-approvazione.ts:37-70`; art. 47-quater e 47-septies D.Lgs. 81/2015; i file di oggi in `consegne/consulente-lavoro/`, `consegne/avvocato-lavoro/`, `consegne/medico-competente/`, `consegne/capacity-planning/`.
+- **Cosa cambia:** nessuno viene approvato come fattorino con un contratto che la legge vieta, e MyCity non rischia una causa di lavoro alla prima consegna esterna.
+- **Se va bene:** il reparto tecnico aggiorna in un ramo le pagine «fattorini» e «lavora con noi», e il consulente-lavoro prepara la scheda per il contratto col partner entro il 18/12.
+
+### 🟡 #343 — Fai bloccare il ritiro degli ordini di cibo fresco rimasti pronti da settimane · ⏳ accodata 2026-12-11 17:27 · @food-safety
+
+L'audit del 9/12 ha contato 2 ordini di Pane Quotidiano segnati «pronti» e mai ritirati: uno dal 13/11 e uno dal 23/11. Il sito non ha nessun limite di tempo fra «pronto» e ritiro: il giorno in cui un fattorino viene approvato, potrebbe consegnare pane di un mese.
+- La regola: prodotti da frigo al massimo 2 ore; pane, verdura e dolci entro la chiusura dello stesso giorno; dispensa senza limite nuovo. Oltre la soglia l'ordine sparisce dalla bacheca dei fattorini e arriva a te.
+- Per i 2 ordini vecchi decidi tu se annullarli: sono in contanti, quindi nessun rimborso. È la stessa domanda della card #259.
+- Dettagli: `app/api/cron/expire-stale-orders/route.ts:207` (guarda solo NEW), `app/api/cron/operational-alerts/route.ts:365-386`, `lib/ordini/recesso-per-categoria.ts:18-25`; file `consegne/food-safety/2026-12-11-primo-lavoro-trovato.md`.
+- **Cosa cambia:** nessun cliente riceve pane o fresco preparato settimane prima.
+- **Se va bene:** il reparto tecnico scrive la regola in un ramo, il collaudo la prova, tu unisci.
+
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
 I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare adesso: un ordine fermo, un lavoro trovato, una promessa scaduta. Oggi è tutto costruito e spento. Si accende in due tempi.

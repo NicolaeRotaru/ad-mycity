@@ -8,6 +8,20 @@ colore: giallo
 
 ## In parole semplici
 
+Questa nota parla della sicurezza degli account dei negozi sul sito. Serve a evitare che un estraneo si prenda un negozio e i suoi bonifici.
+
+In due righe: il sito chiede la password solo per cambiare la password. Per cambiare email e IBAN (il conto dove arrivano i bonifici) non la chiede.
+
+### Cosa cambia per te
+
+Oggi niente in cassa: gli ordini aperti sono tutti in contanti. Cambia dal primo bonifico pagato con carta a un negozio.
+
+### Cosa devi fare
+
+Un controllo di un minuto su Supabase, e poi un sì o un no alle tre toppe. Tutto è spiegato in «Cosa serve da Nicola».
+
+### Il racconto
+
 Ho guardato come il sito protegge l'account di un negozio. Il cambio password è fatto bene: chiede la password vecchia. Il cambio email e il cambio IBAN invece non la chiedono.
 
 Un esempio concreto. Il titolare lascia il sito aperto sul computer del bancone. Un estraneo si siede, scrive una sua email e poi il suo IBAN. Per farlo gli bastano due minuti, e nessuno gli chiede la password.
@@ -40,7 +54,7 @@ Non c'è nemmeno la verifica in due passaggi (MFA). Ho cercato nel codice e nell
 ## Cosa serve da Nicola
 
 **Titolo: Controlla che il cambio email avvisi anche la mail vecchia**
-Ti costa un minuto. Apri Supabase, poi Authentication, poi le impostazioni dell'email. Guarda se «Secure email change» è acceso. È solo una lettura, non cambia niente.
+Ti costa un minuto. Apri Supabase, poi Authentication (la parte che gestisce gli accessi), poi le impostazioni dell'email. Guarda se «Secure email change» è acceso. È solo una lettura, non cambia niente.
 Cosa cambia: se è spento, oggi un estraneo può spostare l'account di Pane Quotidiano su una sua mail, e il titolare non riceve nessun avviso.
 Se va bene: mi scrivi «acceso» o «spento». Se è spento, la toppa B diventa la prima da fare.
 
