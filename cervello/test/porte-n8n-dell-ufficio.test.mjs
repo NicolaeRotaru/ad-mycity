@@ -79,12 +79,28 @@ let primaDellaScrittura = null;
 const comeLike = (modello, s) =>
   new RegExp("^" + modello.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$", "s").test(s);
 
+/** Una condizione «colonna.operatore.valore» su una riga, come la legge PostgREST dentro and/or. */
+function vale(x, cond) {
+  const [col, op, ...resto] = cond.split(".");
+  const val = resto.join(".");
+  if (op === "eq") return String(x[col]) === val;
+  if (op === "neq") return String(x[col]) !== val;
+  if (op === "like") return comeLike(val, String(x[col] ?? ""));
+  throw new Error(`condizione che il finto non conosce: ${cond}`);
+}
+
 function filtra(params) {
   let r = righe.slice();
   for (const [k, v] of params) {
     // «or» (le righe dei compiti con PRESO/CHIUSO/TROVATO, lette dalla caccia) non restringe: il finto dà tutte le
     // righe, e la caccia le rilegge una per una. Un di più non cambia niente: un di meno nasconderebbe un lavoro affidato.
     if (["select", "order", "limit", "or"].includes(k)) continue;
+    // «not.and=(a,b)»: fuori le righe per cui valgono tutte e due (terzo collaudo, m-C: le sveglie in errore).
+    if (k === "not.and") {
+      const condizioni = v.replace(/^\(|\)$/g, "").split(",");
+      r = r.filter((x) => !condizioni.every((c) => vale(x, c)));
+      continue;
+    }
     const punto = v.indexOf(".");
     const op = v.slice(0, punto);
     const val = v.slice(punto + 1);
@@ -93,7 +109,12 @@ function filtra(params) {
       const ammessi = val.replace(/^\(|\)$/g, "").split(",");
       r = r.filter((x) => ammessi.includes(x[k]));
     } else if (op === "like") r = r.filter((x) => comeLike(val, String(x[k] ?? "")));
-    else if (op === "lt") r = r.filter((x) => Date.parse(x[k]) < Date.parse(val));
+    else if (op === "not") {
+      // «not.like.…» (le tracce della prova fuori dalle ultime mosse dell'Ufficio, 11/12/2026)
+      const [op2, ...resto] = val.split(".");
+      if (op2 !== "like") throw new Error(`filtro che il finto non conosce: ${k}=${v}`);
+      r = r.filter((x) => !comeLike(resto.join("."), String(x[k] ?? "")));
+    } else if (op === "lt") r = r.filter((x) => Date.parse(x[k]) < Date.parse(val));
     else if (op === "gte") r = r.filter((x) => Date.parse(x[k]) >= Date.parse(val));
     else throw new Error(`filtro che il finto non conosce: ${k}=${v}`);
   }
@@ -127,7 +148,16 @@ globalThis.fetch = async (indirizzo, opts = {}) => {
     return risposta(n8n.status, n8n.corpo);
   }
   if (dbGiu) return risposta(500, { message: "il database è giù" });
-  if (metodo === "GET") return risposta(200, soloColonne(u.searchParams, filtra(u.searchParams)));
+  if (metodo === "GET") {
+    // «Prefer: count=exact» (i conti dell'Ufficio): il totale senza il limite va nell'intestazione content-range.
+    if (String(opts.headers?.Prefer ?? "") === "count=exact") {
+      const senza = new URLSearchParams(u.searchParams);
+      senza.delete("limit");
+      const tutte = filtra(senza);
+      return new Response(JSON.stringify(soloColonne(u.searchParams, tutte.slice(0, 1))), { status: 200, headers: { "content-type": "application/json", "content-range": `0-0/${tutte.length}` } });
+    }
+    return risposta(200, soloColonne(u.searchParams, filtra(u.searchParams)));
+  }
   if (metodo === "POST") {
     const ora = new Date().toISOString();
     const riga = { id: randomUUID(), created_at: ora, updated_at: ora, risultato: null, ...corpo };
@@ -153,7 +183,8 @@ const orfaniRotta = await import(join(SRC, "app/api/ufficio/orfani/route.ts"));
 const { preparaTurno, MINUTI_ORFANO, INIZIO_MOTIVO_ORFANO } = await import(join(SRC, "lib/ufficio/turno.ts"));
 const svegliaRotta = await import(join(SRC, "app/api/ufficio/sveglia/route.ts"));
 const sveglieRotta = await import(join(SRC, "app/api/ufficio/sveglie/route.ts"));
-const { INIZIO_NON_PARTITA, LIMITE_RIGHE, MOTIVO, TESTA_SVEGLIA, eSveglia, leggiChiavi, chiaveSegnale } = await import(join(SRC, "lib/ufficio/sveglia.ts"));
+const ufficioRotta = await import(join(SRC, "app/api/ufficio/route.ts"));
+const { AVVISO, INIZIO_NON_PARTITA, LIMITE_RIGHE, MARCA_PROVA, MOTIVO, TESTA_SVEGLIA, eSveglia, eTracciaProva, leggiChiavi, chiaveSegnale } = await import(join(SRC, "lib/ufficio/sveglia.ts"));
 const { COOKIE_ACCESSO, creaSessione } = await import(join(SRC, "lib/accesso.ts"));
 const { rigaTrovato } = await import(join(SRC, "lib/ufficio/caccia.ts"));
 
@@ -180,6 +211,8 @@ const alTurno = (corpo, header) => chiama(turno, "/api/ufficio/turno", corpo, he
 const agliOrfani = (corpo, header) => chiama(orfaniRotta, "/api/ufficio/orfani", corpo, header);
 const allaSveglia = (corpo, header) => chiama(svegliaRotta, "/api/ufficio/sveglia", corpo, header);
 const scritture = () => chiamate.filter((c) => c.host !== "n8n.finto.test" && c.metodo !== "GET");
+/** Le scritture della prova: solo righe nate già chiuse con la testa della traccia (terzo collaudo, G1 della lente B). */
+const soloTracce = () => scritture().every((c) => c.metodo === "POST" && c.corpo?.stato === "annullato" && eTracciaProva(c.corpo?.richiesta));
 const versoN8n = () => chiamate.filter((c) => c.host === "n8n.finto.test");
 
 const MIN = 60_000;
@@ -449,16 +482,18 @@ function oraDiPiacenza(ms) {
 }
 const ROSSO_F1 = { id: "ordini-fermi", colore: "🔴", firma: "ordini-fermi:ordine-101", titolo: "1 ordine fermo da più di 3 ore" };
 
-test("la sveglia in prova (corpo vuoto, prova vera, «false» scritto) non scrive e non chiama n8n, anche con un segnale", async () => {
+test("la sveglia in prova (corpo vuoto, prova vera, «false» scritto) non fa partire niente e non chiama n8n: scrive al più la sua traccia, già chiusa", async () => {
   for (const corpo of [undefined, "", {}, { prova: true }, { prova: "false" }, { segnali: [ROSSO_F1] }, { prova: 0, segnali: [ROSSO_F1] }]) {
     da_capo();
     casaFinta();
     const r = await allaSveglia(corpo);
     assert.equal(r.status, 200, JSON.stringify(corpo));
     assert.equal(r.j.prova, true, `corpo ${JSON.stringify(corpo)}: doveva restare una prova`);
-    assert.equal(scritture().length, 0, "in prova non si scrive nella coda");
+    assert.ok(soloTracce(), "in prova si scrive solo la traccia, nata già chiusa");
     assert.equal(versoN8n().length, 0, "in prova n8n non riceve niente");
-    assert.equal(righe.length, 0);
+    const conDecisione = r.j.scelti.length > 0;
+    assert.equal(righe.length, conDecisione ? 1 : 0, "una traccia per una decisione, nessuna senza");
+    assert.ok(righe.every((x) => x.stato === "annullato" && !eSveglia(x.richiesta)), "la traccia non è una sveglia");
   }
   da_capo();
   casaFinta();
@@ -625,7 +660,7 @@ test("la giunta della notizia: un senior svegliato da una notizia un'ora fa non 
   writeFileSync(join(CASA, "MyCity-Vault", "90-Memoria-AI", "giri-della-notizia.json"), "{rotto");
   const dopo = await allaSveglia({ segnali: [{ id: "consegne-in-ritardo", colore: "🟡", firma: "consegne:1", titolo: "1 ordine oltre lo slot" }] });
   assert.notEqual(dopo.j.scartati[0]?.motivo, "già svegliato da una notizia meno di 6 ore fa");
-  assert.equal(scritture().length, 0, "tutto in prova");
+  assert.ok(soloTracce(), "tutto in prova: al più le tracce");
 });
 
 test("se la coda non si legge la sveglia non parte: 503, nessuna riga, nessun invio", async () => {
@@ -934,5 +969,216 @@ test("la lettura delle sveglie per la pagina, col login: i conti delle ultime 24
     assert.equal(j.tetti.massimo, 7);
   } finally {
     delete process.env.PANNELLO_PASSWORD;
+  }
+});
+
+// ── Terzo collaudo del 10/12/2026 ─────────────────────────────────────────────────────────────────────────────────────
+
+async function leggiRiquadro() {
+  const password = "p".repeat(24);
+  process.env.PANNELLO_PASSWORD = password;
+  try {
+    const cookie = await creaSessione(password, Date.now());
+    const req = new NextRequest("https://pannello.finto.test/api/ufficio/sveglie", { method: "GET", headers: { cookie: `${COOKIE_ACCESSO}=${cookie}` } });
+    const res = await sveglieRotta.GET(req);
+    assert.equal(res.status, 200);
+    return await res.json();
+  } finally {
+    delete process.env.PANNELLO_PASSWORD;
+  }
+}
+
+test("G1 della lente B · in prova ogni decisione diversa lascia una traccia nel riquadro, una sola in 8 giri uguali; il 28 e gli orfani del 28b non la toccano; in vero non conta", async () => {
+  da_capo();
+  mock.timers.enable({ apis: ["Date"], now: MATTINA });
+  try {
+    casaFinta();
+    for (let giro = 0; giro < 8; giro++) {
+      mock.timers.setTime(MATTINA + giro * 15 * MIN);
+      const r = await allaSveglia({ segnali: [ROSSO_F1] });
+      assert.equal(r.status, 200, JSON.stringify(r.j).slice(0, 300));
+      if (giro === 0) {
+        assert.deepEqual(r.j.scelti.map((x) => x.senior), ["operations"]);
+        assert.equal(r.j.traccia.scritta, true);
+      } else {
+        assert.equal(r.j.scelti.length, 0, `giro ${giro}: la stessa decisione non si riscrive`);
+        assert.equal(r.j.scartati[0].motivo, MOTIVO.stessoProblema);
+        assert.equal(r.j.traccia, null);
+      }
+    }
+    assert.equal(righe.length, 1, "una traccia per otto giri con la stessa decisione");
+    const [traccia] = righe;
+    assert.equal(traccia.stato, "annullato", "nata già chiusa: mai «in_attesa», nessun lavoratore la prende");
+    assert.ok(traccia.richiesta.startsWith(`${MARCA_PROVA} `) && !traccia.richiesta.startsWith("[ufficio]"));
+    assert.match(traccia.risultato, /^In prova: avrei svegliato operations \(rosso\): segnale della sentinella, «1 ordine fermo da più di 3 ore»\./);
+    assert.ok(soloTracce(), "nessuna PATCH, nessuna riga in coda");
+    assert.equal(versoN8n().length, 0, "il 28 non riceve niente");
+    // una decisione diversa, due ore dopo: un giallo di crm-lifecycle
+    mock.timers.setTime(MATTINA + 125 * MIN);
+    const giallo = await allaSveglia({ segnali: [{ id: "carrelli", colore: "🟡", firma: "carrelli:1", titolo: "3 carrelli abbandonati da ieri" }] });
+    assert.deepEqual(giallo.j.scelti.map((x) => x.senior), ["crm-lifecycle"]);
+    assert.equal(righe.length, 2);
+    // il riquadro le mostra, con l'ora, il senior e il motivo; e non le conta come sveglie vere
+    const j = await leggiRiquadro();
+    assert.equal(j.prove.length, 2);
+    assert.match(j.prove[0].righe[0], /^In prova: avrei svegliato crm-lifecycle \(giallo\): segnale della sentinella/);
+    assert.match(j.prove[1].ora, /^10\/12\/2026/);
+    assert.deepEqual([j.ultime.length, j.conti], [0, { ultime_24_ore: 0, rossi_24_ore: 0, ultima_ora: 0 }]);
+    assert.ok(!("guasto_aperto" in j), "le tracce non aprono un guasto");
+    // il giro degli orfani del 28b, in vero, con le tracce ferme da ore: non le vede e non le tocca
+    mock.timers.setTime(MATTINA + 5 * 60 * MIN);
+    const prima = JSON.stringify(righe);
+    const orfani = await agliOrfani({ prova: false });
+    assert.equal(orfani.status, 200);
+    assert.equal(orfani.j.aperti, 0);
+    assert.equal(JSON.stringify(righe), prima, "le tracce restano come sono");
+    // in vero le tracce non contano né nei tetti né nei freni: lo stesso rosso sveglia davvero operations
+    const vero = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+    assert.equal(vero.j.via, "ad", JSON.stringify(vero.j).slice(0, 300));
+    assert.deepEqual(vero.j.conti, { ultime_24_ore: 0, rossi_24_ore: 0, ultima_ora: 0 });
+  } finally {
+    mock.timers.reset();
+  }
+});
+
+test("G2 della lente B · col 28 che rifiuta e la caccia senza candidati, la risposta al 28c porta guasto_aperto { da, motivo } con le parole del 502; sparisce appena una sveglia vera parte; le tracce non lo toccano", async () => {
+  da_capo();
+  mock.timers.enable({ apis: ["Date"], now: MATTINA });
+  try {
+    casaFinta();
+    n8n = { status: 404, corpo: { message: "The requested webhook is not registered." }, lancia: null };
+    const dal21 = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+    assert.equal(dal21.status, 502);
+    const g = dal21.j.guasto_aperto;
+    assert.deepEqual(Object.keys(g).sort(), ["da", "motivo"]);
+    assert.equal(g.motivo, dal21.j.error, "le stesse parole del 502");
+    assert.match(g.motivo, /^la sveglia non è partita: n8n ha risposto 404/);
+    assert.equal(g.da, new Date(MATTINA).toISOString());
+    // il 28c, senza segnali e con la caccia vuota: 200 «niente», ma col guasto
+    mock.timers.setTime(MATTINA + 7 * MIN);
+    const dal28c = await allaSveglia({ prova: false });
+    assert.equal(dal28c.status, 200);
+    assert.equal(dal28c.j.niente, true);
+    assert.deepEqual(dal28c.j.guasto_aperto, g);
+    // una traccia della prova scritta adesso non chiude il guasto
+    const prova = await allaSveglia({ segnali: [{ id: "carrelli", colore: "🟡", firma: "carrelli:1", titolo: "3 carrelli abbandonati da ieri" }] });
+    assert.equal(prova.j.traccia.scritta, true);
+    assert.deepEqual(prova.j.guasto_aperto, g, "anche la prova lo dice");
+    assert.deepEqual((await allaSveglia({ prova: false })).j.guasto_aperto, g, "la traccia non chiude il guasto");
+    // il 21 un quarto d'ora dopo: fermo dal controllo 2b, 502 col guasto
+    mock.timers.setTime(MATTINA + 15 * MIN);
+    const fermo = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+    assert.equal(fermo.status, 502);
+    assert.deepEqual(fermo.j.guasto_aperto, g);
+    // un'ora dopo il 28 rifiuta di nuovo: il guasto resta aperto dalla prima
+    mock.timers.setTime(MATTINA + 61 * MIN);
+    const ancora = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+    assert.equal(ancora.status, 502);
+    assert.deepEqual(ancora.j.guasto_aperto, g);
+    // il riquadro dell'Ufficio dice lo stesso guasto, con le stesse parole
+    assert.deepEqual((await leggiRiquadro()).guasto_aperto, g, "il riquadro mostra il guasto aperto");
+    // il 28 torna: la sveglia vera parte, e il campo sparisce già da questa risposta
+    n8n = { status: 200, corpo: { ok: true }, lancia: null };
+    mock.timers.setTime(MATTINA + 122 * MIN);
+    const parte = await allaSveglia({ prova: false, segnali: [ROSSO_F1] });
+    assert.equal(parte.j.via, "ad", JSON.stringify(parte.j).slice(0, 300));
+    assert.ok(!("guasto_aperto" in parte.j));
+    assert.ok(!("guasto_aperto" in (await allaSveglia({ prova: false })).j));
+    assert.ok(!("guasto_aperto" in (await leggiRiquadro())));
+  } finally {
+    mock.timers.reset();
+  }
+});
+
+test("G1 della lente B · se le tracce di prima non si leggono, la traccia nuova non si scrive (non si saprebbe se c'è già) e la risposta lo dice", async () => {
+  da_capo();
+  casaFinta();
+  const fetchVero = globalThis.fetch;
+  globalThis.fetch = async (indirizzo, opts = {}) => {
+    const u = new URL(String(indirizzo));
+    const leTracce = u.hostname === "memoria.finta.test" && (opts.method || "GET") === "GET" && String(u.searchParams.get("richiesta") || "").startsWith(`like.${MARCA_PROVA}`);
+    if (leTracce) return new Response(JSON.stringify({ message: "il database è giù" }), { status: 500, headers: { "content-type": "application/json" } });
+    return fetchVero(indirizzo, opts);
+  };
+  try {
+    const a = await allaSveglia({ segnali: [ROSSO_F1] });
+    assert.equal(a.status, 200);
+    assert.ok(a.j.scelti.length > 0, "c'è una decisione");
+    assert.equal(a.j.traccia.scritta, false);
+    assert.match(a.j.traccia.motivo, /non si leggono/);
+    assert.equal(scritture().length, 0, "nessuna riga scritta");
+    assert.equal(versoN8n().length, 0);
+  } finally {
+    globalThis.fetch = fetchVero;
+  }
+});
+
+test("G1 della lente B · le tracce della prova non entrano nelle ultime mosse dell'Ufficio né nel conto degli annullati", async () => {
+  da_capo();
+  casaFinta();
+  const prova = await allaSveglia({ segnali: [ROSSO_F1] });
+  assert.equal(prova.j.traccia.scritta, true);
+  // un lavoro annullato vero accanto, perché il conto e le mosse si vedano funzionare
+  const ora = new Date().toISOString();
+  righe.push({ id: randomUUID(), created_at: ora, updated_at: ora, stato: "annullato", tipo: "annullato-a-mano", esperto: "", richiesta: "Un lavoro annullato a mano", risultato: "" });
+  const password = "p".repeat(24);
+  process.env.PANNELLO_PASSWORD = password;
+  try {
+    const cookie = await creaSessione(password, Date.now());
+    const res = await ufficioRotta.GET(new NextRequest("https://pannello.finto.test/api/ufficio", { method: "GET", headers: { cookie: `${COOKIE_ACCESSO}=${cookie}` } }));
+    assert.equal(res.status, 200);
+    const j = await res.json();
+    assert.equal(j.fonti.lavori, true);
+    assert.equal(j.coda.annullati_7g, 1, "conta l'annullato vero, non la traccia");
+    const mosse = j.eventi.filter((e) => e.fonte === "lavori").map((e) => e.testo);
+    assert.equal(mosse.length, 2, JSON.stringify(mosse));
+    assert.ok(mosse.every((t) => t.includes("annullato-a-mano")), JSON.stringify(mosse));
+  } finally {
+    delete process.env.PANNELLO_PASSWORD;
+  }
+});
+
+test("m-C · quattro giorni di sveglie non partite non spingono fuori dalla lettura della caccia la sveglia vera di prima: il passaggio già gestito resta gestito", async () => {
+  da_capo();
+  mock.timers.enable({ apis: ["Date"], now: MATTINA });
+  try {
+    casaFinta("", null, `# Sala\n\n<!-- La squadra scrive qui sotto -->\n- 2026-12-10 08:00 · @operations · PASSO-A · @customer-success — avvisa il cliente dell'ordine ripartito\n`);
+    const primo = await allaSveglia({ prova: false });
+    assert.deepEqual(primo.j.scelti.map((x) => x.senior), ["customer-success"]);
+    Object.assign(righe[0], { stato: "fatto", risultato: "Fatto: il cliente è avvisato." });
+    // poi il 28 resta rotto per 4 giorni e mezzo: 432 sveglie non partite, più nuove della sveglia vera
+    for (let i = 0; i < 432; i++) {
+      const t = new Date(MATTINA + 60 * MIN + i * 15 * MIN).toISOString();
+      righe.push(riga({ created_at: t, updated_at: t, stato: "errore", risultato: `${INIZIO_NON_PARTITA}: n8n ha risposto 500.`, richiesta: `${TESTA_SVEGLIA} il 10/12/2026 alle 11:30.\n\nIl compito:\nx\n\nSenior della sveglia: operations=rosso\nChiavi della sveglia: s:ordini-fermi:0000abcd` }));
+    }
+    mock.timers.setTime(MATTINA + 5 * 24 * 60 * MIN);
+    const dopo = await allaSveglia({ prova: false });
+    assert.equal(dopo.j.niente, true, JSON.stringify(dopo.j).slice(0, 400));
+    assert.ok(!dopo.j.scelti?.some((x) => x.senior === "customer-success"), "il passaggio gestito cinque giorni fa non torna «nuovo»");
+    const lunga = chiamate.find((c) => c.metodo === "GET" && new URL(c.url).searchParams.has("not.and"));
+    assert.equal(new URL(lunga.url).searchParams.get("not.and"), "(stato.eq.errore,richiesta.like.[ufficio]*Sveglia*dei*senior*per*AD*partita*da*sola*)");
+  } finally {
+    mock.timers.reset();
+  }
+});
+
+test("m-C · la lettura dei compiti arrivata a 400: l'avviso lo dice e il passaggio non sveglia; con 399 sì", async () => {
+  for (const quanti of [400, 399]) {
+    da_capo();
+    mock.timers.enable({ apis: ["Date"], now: MATTINA });
+    try {
+      casaFinta("", null, `# Sala\n\n<!-- La squadra scrive qui sotto -->\n- 2026-12-10 08:00 · @operations · PASSO-A · @customer-success — avvisa il cliente dell'ordine ripartito\n`);
+      for (let i = 0; i < quanti; i++) righe.push(riga({ created_at: fa(60 + i * 30), updated_at: fa(60 + i * 30), stato: "fatto", richiesta: compitoUfficio("AD") }));
+      const r = await allaSveglia({ prova: false });
+      if (quanti === 400) {
+        assert.ok(r.j.avvisi.includes(AVVISO.compitiAlLimite), JSON.stringify(r.j.avvisi));
+        assert.equal(r.j.niente, true);
+      } else {
+        assert.ok(!r.j.avvisi.includes(AVVISO.compitiAlLimite));
+        assert.deepEqual(r.j.scelti.map((x) => x.senior), ["customer-success"]);
+      }
+    } finally {
+      mock.timers.reset();
+    }
   }
 });

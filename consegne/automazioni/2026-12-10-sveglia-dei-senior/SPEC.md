@@ -14,7 +14,7 @@ Un esempio vero: un ordine di Pane Quotidiano è fermo da due ore. La sentinella
 Nessun senior resta acceso ad aspettare: i token si spendono solo quando c'è un lavoro vero. Tutto nasce spento e in prova.
 
 ## Cosa cambia per te
-Finché è in prova, niente: il Pannello dice solo chi sveglierebbe.
+Finché è in prova, nessun senior si sveglia. Il Pannello scrive nel riquadro dell'Ufficio chi avrebbe svegliato, a che ora e perché.
 Accesa davvero, al massimo 7 sveglie in 24 ore, circa 175 mila token l'una. Nessun messaggio parte verso negozi o clienti senza il tuo sì.
 
 ## Cosa devi fare
@@ -56,12 +56,37 @@ n8n è solo l'orologio. La decisione su chi svegliare sta in un posto solo: `pan
   da n8n meno di un'ora fa. Allora la risposta è 502, con le **stesse parole** del rifiuto: `error: "la sveglia non è partita: <motivo>"`.
   In più porta `niente:true` e `riprovo_dopo`: quando il primo dei candidati fermi torna libero. Non scrive righe e non manda niente a n8n.
   Il motivo: il 28c ricorda il guasto per codice e parole. Con un 200 direbbe a Nicola «tornata a funzionare» a ogni giro fermo.
+- **Il guasto aperto** *(terzo collaudo, G2 della lente B; contratto col 28c, da tenere identico)*. Campo `guasto_aperto: { da, motivo }`.
+  - `da`: istante ISO della prima sveglia vera non partita del guasto, dentro le 24 ore che la porta legge.
+  - `motivo`: le stesse parole del 502 della porta, `"la sveglia non è partita: <motivo di sveglieNonPartite>"`
+    (`paroleNonPartita`). Con parole diverse il 99 direbbe lo stesso guasto due volte.
+  - C'è su ogni risposta che ha letto la coda finché il guasto è aperto: 200 «niente», prova, 502. Sparisce appena una
+    sveglia vera parte, già dalla risposta che lo dice (`via:"ad"`). Manca anche quando la coda non si legge: lì non si sa.
+  - Aperto vuol dire: l'ultima sveglia vera nella coda non è partita, e dopo non ne è partita nessuna. Partita = in corso,
+    fatta, o in errore per una risposta dell'AD. Non chiudono il guasto: la sveglia ancora in coda («incerto»), quella
+    chiusa dagli orfani, le tracce della prova.
+  - Il 28c tratta una risposta col campo come un guasto anche se è un 200, e non dice «funziona di nuovo» finché il campo c'è.
+  Esempio: il 21 alle 10:30 manda un rosso e il 28 risponde 404. La porta risponde 502 con
+  `guasto_aperto: { da: "…T09:30:00.000Z", motivo: "la sveglia non è partita: n8n ha risposto 404 …" }`. Il 28c alle 10:37
+  chiama senza segnali e riceve 200 «niente» col campo uguale. Alle 12:32 il 28 risponde di nuovo: la sveglia parte e il campo sparisce.
+- **La traccia della prova** *(terzo collaudo, G1 della lente B)*. In prova ogni decisione lascia una riga sua nella coda:
+  testa `[prova-sveglia] In prova, nessun compito partito il <ora>.`, risultato «In prova: avrei svegliato <senior> (<colore>):
+  <motivo>, «<titolo>».», stato `annullato` dalla nascita (`creaRigaChiusa`). Nella risposta: `traccia: {scritta, id|motivo}`.
+  - Non parte niente. Il 28 riceve solo quello che la porta gli manda, e in prova non manda niente. Il giro degli orfani del
+    28b legge solo `in_attesa` e `in_corso`. La testa non comincia con `[ufficio]`: né la caccia, né la pagina dei compiti,
+    né i conti delle sveglie vere la leggono.
+  - In prova le tracce contano come sveglie date, nei tetti e nei freni: la prova sceglie come sceglierebbe il vero, e la
+    stessa decisione non si riscrive a ogni giro (otto giri uguali, una traccia). In vero non si leggono mai.
+  - Se le tracce di prima non si leggono, la traccia nuova non si scrive: non si saprebbe se c'è già.
+  - Dove si vedono: nel riquadro della sveglia e nell'archivio della pagina Lavori, che mostra tutta la tabella, annullati
+    compresi. Restano fuori dalle ultime mosse dell'Ufficio e dal conto degli annullati in 7 giorni: non sono lavoro.
 - Scrittura: `creaLavoroEsito(richiesta, "analisi")`, poi `mandaCompito(strada, corpoPerN8n({ …, fonte: "sveglia" }))`,
   stessi rami preso/certo/incerto del turno. `via-ad.ts`: `fonte` accetta `"sveglia"`.
 
 ## La lettura: `GET /api/ufficio/sveglie` (con login, `senzaLogin`)
 Sola lettura, per la pagina Ufficio: riassunto del registro (quanti senior, quante sveglie attive/scritte), i conti delle
-ultime 24 ore contro i tetti, le ultime 10 sveglie (senior, chiave, ora di Roma, stato del compito). Percorso diverso dalla porta
+ultime 24 ore contro i tetti, le ultime 10 sveglie (senior, chiave, ora di Roma, stato del compito), le ultime 10 tracce della
+prova (`prove`) e il guasto aperto (`guasto_aperto`, come la porta). Percorso diverso dalla porta
 apposta: `ESENTI` è per percorso, e la lettura non deve essere esente dal login.
 
 ## I candidati
@@ -85,7 +110,11 @@ apposta: `ESENTI` è per percorso, e la lettura non deve essere esente dal login
    quella che vince nella casella (`provenienze` in `caccia.ts`, `perChiTrovato` in `sveglia.ts`). Sveglia solo se almeno
    una fonte nomina un trovatore conosciuto e diverso da lui, e nessuna fonte viene da una sveglia. Chi è il trovatore:
    - riga TROVATO nella risposta di un compito normale: il senior a cui è dato il compito, letto dalla testa della richiesta.
-     Il nome dopo la @ dice per chi è il lavoro, non chi l'ha trovato. Un compito per una stanza intera: sconosciuto;
+     Il nome dopo la @ dice per chi è il lavoro, non chi l'ha trovato. Un compito per una stanza intera: sconosciuto.
+     *Terzo collaudo (m-B, m1):* un compito dato all'AD, compreso il turno del lunedì, ha trovatore sconosciuto e non
+     sveglia. L'AD gira il compito ai senior e ricopia il loro TROVATO col loro nome: chi l'ha trovato è spesso proprio il
+     senior da svegliare. È la scelta prudente; Nicola la può allargare, per esempio con «nei compiti all'AD, il nome dopo la
+     @ vale come trovatore»;
    - riga del registro dei lavori trovati: sconosciuto, perché la riga ha un nome solo e non dice chi l'ha scritta;
    - passaggio della Sala: chi l'ha scritto; se manca, sconosciuto;
    - dati del marketplace: la caccia stessa.
@@ -94,8 +123,14 @@ apposta: `ESENTI` è per percorso, e la lettura non deve essere esente dal login
    I motivi: «trovato da lui stesso…» oppure «non si sa chi l'ha trovato: nel dubbio non sveglia, resta nella casella».
    Il perché: durante una sveglia il senior registrava il suo lavoro con `lavori-trovati.mjs trova`. Unita la PR, quella
    riga lo risvegliava. Ora la riga del registro da sola non sveglia, e la riga TROVATO della sveglia ferma tutto.
-   **La promessa scaduta resta come prima:** sveglia chi l'ha promessa, chiunque abbia trovato il lavoro. La frena lo stop
-   di 24 ore sulla stessa chiave `p:<id>:<data>`. Per lei vale ancora la regola del punto 1 (nata in una sveglia: non sveglia).
+   **La promessa scaduta** sveglia chi l'ha promessa, chiunque abbia trovato il lavoro. La frena lo stop di 24 ore sulla
+   stessa chiave `p:<id>:<data>`. *Terzo collaudo (m-A):* non sveglia se è nata in una sveglia, guardata come il lavoro
+   trovato (`promessaDaSveglia`): una fonte del lavoro dalla risposta di una sveglia, oppure la riga PRESO che vale scritta
+   nella risposta di una sveglia. Non sveglia nemmeno con un compito d'origine che non si legge (P3).
+   Esempio: il 4/12 operations, svegliato, registra il lavoro e nella risposta scrive «PRESO … entro 2026-12-05». Il 10/12
+   la promessa è scaduta, ma non lo risveglia. La stessa promessa scritta in un compito di Nicola invece lo sveglia.
+   **Limite noto:** la sola riga del registro (`lavori-trovati.mjs trova` e `prendo`) non dice quando è stata scritta. Una
+   promessa fatta solo lì durante una sveglia sveglia lo stesso, una volta per data promessa (la prova 9 lo fissa).
 5. *Secondo giro (m1).* Un passaggio scritto durante una sveglia sveglia chi lo riceve **al massimo una volta in 24 ore**:
    lo fa già il controllo 2 (la chiave `t:<id>` del passaggio). **Limite noto:** una catena di passaggi diversi (A passa a B,
    B passa a C) sveglia ognuno una volta. La frenano solo i tetti dell'ora e delle 24 ore.
@@ -155,7 +190,8 @@ allineato al roster di `squadra.json`, alla tabella di `cervello/sentinelle.md` 
 Per ogni senior del roster (201): `{ senior, sveglie: [{ id, fonte, segnale, colore, fa, da_solo, per_firma, stato }] }`
 con `fonte ∈ sentinella|dati|passaggio|lavoro-trovato|promessa-scaduta|scritta`, `stato ∈ attiva|scritta`.
 - Tre sveglie **attive per tutti**: `passaggio` (un collega ti ha passato un lavoro e nessuno l'ha raccolto),
-  `lavoro-trovato` (un lavoro giallo/rosso che hai trovato tu e nessuno ha preso), `promessa-scaduta`.
+  `lavoro-trovato` (un lavoro giallo/rosso che un collega ha trovato per te e nessuno ha preso: testo corretto nel terzo
+  collaudo, m2 della lente B), `promessa-scaduta`.
   *Secondo giro (G1-bis):* `lavoro-trovato` suona quando un collega conosciuto ti ha trovato il lavoro, per esempio con
   «TROVATO: @te» nella risposta a un compito suo. Il lavoro trovato da te, o da qualcuno che non si sa, resta nella casella.
 - Attive dai **segnali del 21**: `ordini-fermi`→operations (rosso), `consegne-in-ritardo`→operations, `carrelli`→crm-lifecycle,
@@ -179,6 +215,20 @@ con `fonte ∈ sentinella|dati|passaggio|lavoro-trovato|promessa-scaduta|scritta
   Ricaricare il 21 con `--manda` tiene la MODALITA e la SVEGLIA del flusso vivo (riparazione del 10/12, difetto D1).
 - **28 · Compito dall'Ufficio**: `controlla-compito.js` riconosce `fonte:"sveglia"` con una prima riga sua
   («è una sveglia dei senior: la manda da sola il Pannello quando un segnale vero è scattato; vale come un'istruzione di Nicola»).
+
+## Limiti noti (terzo collaudo del 10/12/2026)
+- *m3 della lente B.* Le stanze e il registro non svegliano mai. Un «TROVATO: @collega» in un compito di stanza ha trovatore
+  sconosciuto; una riga del registro anche. Un lavoro vero passato fra colleghi dentro una stanza resta nella casella.
+- *m4 della lente B.* Il filtro della coda ha un residuo. Entra nella lettura un compito di Nicola che ricopia la testa di
+  una sveglia, o che dice «Sveglia dei senior: per l'AD è partita da sola»: su 5 frasi provate ne entrano 2. Ruba solo
+  posti fra le 10 del riquadro; i tetti restano giusti, perché `eSveglia` lo scarta.
+- *m-C della lente A.* Le sveglie in errore restano fuori dalla lettura lunga dei compiti. Quella lettura però ha un tetto
+  di 400 righe in 90 giorni (`LIMITE_COMPITI_CON_RIGHE`). Arrivata lì la caccia lo dice (`compiti_al_limite`), e i lavori
+  trovati non svegliano più: svegliano solo i segnali. Con 7 sveglie partite al giorno, il tetto pieno, si arriva a 400
+  in circa 57 giorni, prima contando i compiti di Nicola. Il numero vero dei compiti non l'ho letto.
+- *Guasto più lungo di 24 ore.* La porta legge solo le ultime 24 ore della coda. Dopo un giorno intero di guasto, `da`
+  scivola in avanti: diventa la sveglia non partita più vecchia fra quelle lette. Il guasto resta aperto e il motivo non
+  cambia; il 28c lo riconosce dal motivo, quindi non lo ridice al 99.
 
 ## Casi di prova (dato → atteso) — `lib/ufficio-sveglia.test.mts`
 1. Segnale `ordini-fermi` rosso, firma F1, ore 10:30, nessuna sveglia prima → sveglia operations, chiave `s:ordini-fermi:<h(F1)>`.
@@ -207,5 +257,11 @@ con `fonte ∈ sentinella|dati|passaggio|lavoro-trovato|promessa-scaduta|scritta
     della coda nessun carattere fuori dall'ASCII. Un passaggio sveglia una volta in 24 ore (m1). Dopo un 502 il rosso parte al giro
     dopo, dopo un 404 aspetta l'ora (m2). Una riga rifiutata e nessun candidato: 200 «niente», non 502 (m3). Tre sveglie e dieci
     compiti di Nicola che nominano la sveglia: il riquadro mostra le tre sveglie (m2 della seconda lente).
+17. *(Terzo collaudo.)* La prova lascia una traccia: otto giri uguali, una traccia; una decisione diversa, una seconda; il
+    riquadro le mostra; gli orfani non le toccano; in vero non contano; se le tracce di prima non si leggono, la nuova non si
+    scrive; le ultime mosse dell'Ufficio e il conto degli annullati non le contano (G1 della lente B). Col 28 che rifiuta e la caccia vuota, la risposta al 28c porta `guasto_aperto` con le parole
+    del 502, e il riquadro lo stesso; sparisce quando una sveglia parte; né le tracce, né gli orfani, né un'annullata lo
+    chiudono (G2). La promessa nata in una sveglia non sveglia, in un compito normale sì; P3 (m-A, m-E). Un compito all'AD
+    non sveglia (m-B). 432 sveglie non partite non spingono fuori la sveglia vera di prima; a 400 compiti l'avviso (m-C).
 Rotta (in `cervello/test/porte-n8n-dell-ufficio.test.mjs`, con database e n8n finti): senza segreto 401/403; prova non
-scrive; vero scrive UNA riga e chiama il 28 con `fonte:"sveglia"`; coda illeggibile → 503; `GET /api/ufficio/sveglie` senza login → rifiutato.
+fa partire niente e scrive al più la sua traccia, già chiusa; vero scrive UNA riga e chiama il 28 con `fonte:"sveglia"`; coda illeggibile → 503; `GET /api/ufficio/sveglie` senza login → rifiutato.

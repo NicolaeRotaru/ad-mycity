@@ -187,6 +187,8 @@ function bodyJsonLavoro(payload: Record<string, string>): string {
   // Il senior a cui l'ufficio affida il lavoro. Stessa trappola di AR-801: prima non era in questa lista,
   // e un compito dato a tech accendeva l'AD sulla mappa (collaudo del 7/12/2026).
   if (payload.esperto) body.esperto = sanitizeDbText(payload.esperto);
+  // Il risultato, solo per una riga che nasce già chiusa (la traccia della sveglia dei senior in prova).
+  if (payload.risultato) body.risultato = sanitizeDbText(payload.risultato);
   const raw = JSON.stringify(body);
   if (!richiesta.trim() || !raw || raw.length < 10) {
     throw new Error("payload-lavoro-vuoto");
@@ -350,6 +352,47 @@ export async function lavoroGemelloRecente(
 // Crea un lavoro. Lancia MemoriaNonCollegata se mancano le chiavi (config, per i
 // chiamanti storici che si aspettano l'eccezione); ritorna null se il DB non
 // accetta la scrittura. Chi vuole il MOTIVO preciso usa creaLavoroEsito().
+/**
+ * Una riga che nasce già chiusa, in stato «annullato», col risultato: la traccia della sveglia dei senior in prova
+ * (terzo collaudo del 10/12/2026, G1 della lente B). Non passa mai da «in_attesa» né da «in_corso»: nessun lavoratore la
+ * prende e il giro degli orfani non la tocca, perché legge solo quegli stati. Un tentativo solo: una traccia persa non
+ * è un danno, una doppia sì (la rilettura la conterebbe due volte).
+ */
+export async function creaRigaChiusa(richiesta: string, risultato: string, tipo = "analisi"): Promise<{ ok: true; id: string } | { ok: false; motivo: string }> {
+  if (!memoryConnected()) return { ok: false, motivo: "database di memoria non collegato" };
+  try {
+    const res = await postLavoroUnaVolta({ richiesta, risultato, tipo, stato: "annullato", negozio_id: negozioPerLaCoda(null) }, null, LAVORO_TIMEOUT_MS);
+    if (!res.ok) return { ok: false, motivo: `il database ha risposto ${res.status}` };
+    const rows = (await res.json()) as Lavoro[];
+    return rows?.[0]?.id ? { ok: true, id: rows[0].id } : { ok: false, motivo: "il database non ha restituito la riga" };
+  } catch (e) {
+    return { ok: false, motivo: e instanceof Error ? e.message : "errore di rete" };
+  }
+}
+
+/**
+ * Le righe della coda la cui richiesta comincia con `marca` (per esempio «[prova-sveglia]»), scritte da `dal` in poi,
+ * dalla più recente, col risultato. Solo caratteri ASCII nella marca: è il filtro `like`. `null` se la lettura non riesce.
+ */
+export async function leggiRigheConMarca(marca: string, dal: string, limit: number): Promise<Lavoro[] | null> {
+  if (!memoryConnected()) return null;
+  const params = new URLSearchParams({
+    select: "id,created_at,updated_at,stato,richiesta,risultato",
+    richiesta: `like.${marca}*`,
+    created_at: `gte.${dal}`,
+    order: "created_at.desc",
+    limit: String(limit),
+  });
+  try {
+    const res = await sbGet(`${URL}/rest/v1/lavori?${params}`, { headers: headers(), cache: "no-store" });
+    if (!res.ok) return null;
+    const j = await res.json();
+    return Array.isArray(j) ? (j as Lavoro[]) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function creaLavoro(richiesta: string, tipo = "analisi", gruppoId?: string | null): Promise<Lavoro | null> {
   if (!memoryConnected()) throw new MemoriaNonCollegata();
   const esito = await creaLavoroEsito(richiesta, tipo, gruppoId);
@@ -537,10 +580,13 @@ async function fetchLavoriQuery(extra: string, full = false): Promise<Lavoro[]> 
  * Le ultime righe di `lavori`, per l'ufficio (/ufficio). A differenza di getLavori torna `null` quando la
  * lettura non riesce (memoria non collegata, 401, 500, rete): un errore non deve diventare una coda vuota.
  */
-export async function leggiLavoriOppureNull(limit: number): Promise<Lavoro[] | null> {
+export async function leggiLavoriOppureNull(limit: number, fuoriMarca?: string): Promise<Lavoro[] | null> {
   if (!memoryConnected()) return null;
+  // `fuoriMarca` (terzo collaudo della sveglia, 11/12/2026): le righe con quella marca in testa restano fuori, per
+  // esempio le tracce della prova, che non sono lavoro. `richiesta` è «not null» nello schema: il filtro non perde righe.
+  const fuori = fuoriMarca ? `&richiesta=${encodeURIComponent(`not.like.${fuoriMarca}*`)}` : "";
   try {
-    const res = await sbGet(`${URL}/rest/v1/lavori?select=${LAVORI_SELECT_LIGHT}&order=created_at.desc&limit=${limit}`, {
+    const res = await sbGet(`${URL}/rest/v1/lavori?select=${LAVORI_SELECT_LIGHT}&order=created_at.desc&limit=${limit}${fuori}`, {
       headers: headers(),
       cache: "no-store",
     });
@@ -631,7 +677,7 @@ export async function leggiRigheCompitiUfficio(limit: number): Promise<Lavoro[] 
  * si leggono, e qui non devono restare fuori. Niente spazi nei filtri: nell'indirizzo uno spazio diventa «+», e il
  * database potrebbe leggerlo come un «+» vero (quarto collaudo del 9/12, m6).
  */
-export async function leggiRigheCompitiUfficioConRighe(dal: string, limit: number): Promise<Lavoro[] | null> {
+export async function leggiRigheCompitiUfficioConRighe(dal: string, limit: number, senzaErroriCol?: string): Promise<Lavoro[] | null> {
   if (!memoryConnected()) return null;
   const params = new URLSearchParams({
     select: "id,created_at,updated_at,stato,richiesta,risultato,esperto",
@@ -641,6 +687,10 @@ export async function leggiRigheCompitiUfficioConRighe(dal: string, limit: numbe
     order: "created_at.desc",
     limit: String(limit),
   });
+  // Terzo collaudo del 10/12/2026 (m-C): le righe in errore che portano questo segno (le sveglie dei senior non partite,
+  // o chiuse dagli orfani) non hanno lavorato e non portano righe per la casella. Senza questo filtro un guasto lungo del
+  // flusso 28 scriveva 96 righe al giorno, e in quattro giorni spingeva fuori dalle 400 i compiti veri. Solo parole ASCII.
+  if (senzaErroriCol) params.set("not.and", `(stato.eq.errore,richiesta.like.[ufficio]*${senzaErroriCol.split(/\s+/).filter(Boolean).join("*")}*)`);
   try {
     const res = await sbGet(`${URL}/rest/v1/lavori?${params}`, { headers: headers(), cache: "no-store" });
     if (!res.ok) return null;

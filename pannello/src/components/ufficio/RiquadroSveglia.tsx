@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 type Ultima = { id: string; ora: string; stato: string; senior: string[]; partita: boolean };
+type Prova = { id: string; ora: string; righe: string[] };
 type DatiSveglie = {
   ora: string;
   registro: { senior: number; attive: number; scritte: number; seniorConSegnali: string[] };
@@ -14,6 +15,10 @@ type DatiSveglie = {
   tetti: { ora: number; giorno: number; massimo: number };
   conti: { ultime_24_ore: number; rossi_24_ore: number; ultima_ora: number } | null;
   ultime: Ultima[] | null;
+  /** Le tracce della prova: chi avrei svegliato, senza far partire niente (terzo collaudo). null = non lette. */
+  prove?: Prova[] | null;
+  /** Il guasto aperto: c'è solo quando l'ultima sveglia vera non è partita e dopo non ne è partita nessuna. */
+  guasto_aperto?: { da: string; motivo: string };
 };
 
 const POLL_MS = 3 * 60_000;
@@ -66,6 +71,11 @@ export function RiquadroSveglia() {
               : `Nelle ultime 24 ore ${dati.conti.ultime_24_ore === 1 ? "1 senior svegliato" : `${dati.conti.ultime_24_ore} senior svegliati`} su ${dati.tetti.giorno} (i rossi fino a ${dati.tetti.massimo}), ` +
                 `${dati.conti.ultima_ora} nell'ultima ora su ${dati.tetti.ora}.`}
           </p>
+          {dati.guasto_aperto ? (
+            <p className="m-0 text-sm text-[#ef6b7d]">
+              {`Guasto aperto dal ${new Date(dati.guasto_aperto.da).toLocaleString("it-IT", { timeZone: "Europe/Rome", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}: ${dati.guasto_aperto.motivo}.`}
+            </p>
+          ) : null}
           <p className="m-0 text-xs text-[#9d9282]">
             {`Nel registro ${dati.registro.senior} senior: ${dati.registro.attive} sveglie attive e ${dati.registro.scritte} scritte, che aspettano il loro sensore. `}
             {`Per ora si svegliano solo i ${dati.pilota.length} del gruppo di prova: ${dati.pilota.join(", ")}.`}
@@ -84,6 +94,21 @@ export function RiquadroSveglia() {
                 </li>
               ))}
             </ul>
+          )}
+          {dati.prove == null ? (
+            <p className="m-0 text-sm text-[#9d9282]">Le tracce della prova non si leggono.</p>
+          ) : dati.prove.length === 0 ? null : (
+            <>
+              <p className="m-0 text-xs text-[#9d9282]">In prova la sveglia non fa partire niente: scrive solo chi avrebbe svegliato.</p>
+              <ul className="m-0 flex list-none flex-col gap-[4px] p-0">
+                {dati.prove.map((p) => (
+                  <li key={p.id} className="text-sm text-[#b5a998]">
+                    <span className="text-[#f3ebe0]">{p.ora}</span>
+                    {` · ${p.righe.length ? p.righe.join(" ") : "in prova: avrei svegliato qualcuno, ma la riga non si legge"}`}
+                  </li>
+                ))}
+              </ul>
+            </>
           )}
         </>
       )}

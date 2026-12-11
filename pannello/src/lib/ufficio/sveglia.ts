@@ -1,5 +1,6 @@
 import { giornoCorto, pulisci, type Caccia, type Colore, type LavoroTrovato, type Provenienza } from "./caccia";
 import { COME_LAVORA_AD, MARCA, REGOLE, chiDellaTesta, quandoRoma } from "./compito";
+import { INIZIO_MOTIVO_ORFANO } from "./turno";
 
 /**
  * LA SVEGLIA DEI SENIOR (Nicola, 10/12/2026: «voglio che siano proprio tutti i senior che da soli si accendono, si
@@ -270,6 +271,7 @@ export const AVVISO = {
   marketplaceNonLetto: "dati del marketplace non letti",
   cacciaNonLetta: "la caccia ai lavori non si legge: svegliano solo i segnali",
   compitiNonLetti: "la caccia non ha letto i compiti dell'ufficio: senza sapere quali lavori sono già affidati, i lavori trovati non svegliano",
+  compitiAlLimite: "la lettura dei compiti dell'ufficio è arrivata al limite: i più vecchi mancano, e senza sapere quali lavori sono già affidati o chiusi i lavori trovati non svegliano",
 } as const;
 
 const FONTE_DELLA_SVEGLIA: Record<Exclude<Origine, "segnale">, FonteSveglia> = {
@@ -314,8 +316,10 @@ export const TROVATORE_DATI = "i dati del marketplace";
  * campo «trovato da» separato da «per chi è»; si usa quello che c'è:
  *  - riga TROVATO nella risposta di un compito normale: il senior a cui è dato il compito (la testa della richiesta,
  *    `origine.primaRiga`), non il nome dopo la @, che dice per chi è il lavoro. Un compito per una stanza intera:
- *    sconosciuto, l'ha trovato uno dei membri. La risposta di una sveglia: `daSveglia`. Il compito che non si legge:
- *    `origineIgnota`;
+ *    sconosciuto, l'ha trovato uno dei membri. Un compito dato all'AD: sconosciuto anche lui (terzo collaudo, m-B e m1):
+ *    l'AD lo gira ai senior e ricopia il loro TROVATO col loro nome, quindi chi l'ha trovato è spesso proprio il senior
+ *    da svegliare. È la scelta prudente; Nicola la può allargare. La risposta di una sveglia: `daSveglia`. Il compito
+ *    che non si legge: `origineIgnota`;
  *  - riga del registro dei lavori trovati: sconosciuto. Ha un nome solo, quello dopo la @, e non dice chi l'ha scritta;
  *  - passaggio della Sala: chi l'ha scritto (`da`); se manca, sconosciuto;
  *  - dati del marketplace: la caccia stessa (`TROVATORE_DATI`).
@@ -329,7 +333,7 @@ export function trovatoreDi(p: Provenienza): { chi: string | null; daSveglia: bo
   if (!prima) return { ...fuori, origineIgnota: true };
   if (eSveglia(prima)) return { ...fuori, daSveglia: true };
   const testa = chiDellaTesta(prima);
-  return { ...fuori, chi: testa && !testa.squadra ? testa.chi : null };
+  return { ...fuori, chi: testa && !testa.squadra && testa.chi !== "AD" ? testa.chi : null };
 }
 
 /**
@@ -337,6 +341,20 @@ export function trovatoreDi(p: Provenienza): { chi: string | null; daSveglia: bo
  * una nomina un trovatore conosciuto e diverso da lui, e nessuna viene da una sveglia. Torna il motivo per cui non
  * sveglia, o null. Nel dubbio non sveglia: una fonte di cui non si legge il compito vale come una sveglia.
  */
+/**
+ * Se una promessa scaduta non deve svegliare (terzo collaudo del 10/12/2026, m-A), guardando tutte le fonti del lavoro
+ * come `perChiTrovato` e anche la riga PRESO che vale: una fonte o la promessa nate nella risposta di una sveglia, o un
+ * compito che non si legge, la fermano. Torna il motivo, o null. Il registro da solo non la ferma: non dice quando la
+ * riga è stata scritta (limite noto, nel contratto).
+ */
+export function promessaDaSveglia(l: Pick<LavoroTrovato, "fonte" | "senior" | "da" | "origine" | "provenienze" | "promessa">): string | null {
+  const t = (l.provenienze?.length ? l.provenienze : [l]).map(trovatoreDi);
+  const riga = l.promessa?.primaRiga;
+  if (t.some((x) => x.daSveglia) || (riga !== undefined && eSveglia(riga))) return MOTIVO.trovatoDaSveglia;
+  if (t.some((x) => x.origineIgnota) || riga === "") return MOTIVO.origineIgnota;
+  return null;
+}
+
 export function perChiTrovato(l: Pick<LavoroTrovato, "fonte" | "senior" | "da" | "origine" | "provenienze">, senior: string): string | null {
   const t = (l.provenienze?.length ? l.provenienze : [l]).map(trovatoreDi);
   if (t.some((x) => x.daSveglia)) return MOTIVO.trovatoDaSveglia;
@@ -355,6 +373,8 @@ export function candidatiSveglia(input: {
   caccia: Pick<Caccia, "lavori" | "fonti"> | null;
   registro: readonly VoceRegistro[];
   adesso: Date;
+  /** La lettura lunga dei compiti è arrivata al limite (caccia-server, `compiti_al_limite`). */
+  compitiAlLimite?: boolean;
 }): { candidati: Candidato[]; scartati: Scartato[]; avvisi: string[] } {
   const { segnali, caccia, registro } = input;
   const adesso = input.adesso.getTime();
@@ -393,6 +413,9 @@ export function candidatiSveglia(input: {
   } else if (caccia.fonti.compiti !== true) {
     // Senza i compiti la caccia non sa quali lavori sono già affidati: tutti sembrerebbero «nuovi».
     avvisi.push(AVVISO.compitiNonLetti);
+  } else if (input.compitiAlLimite) {
+    // Terzo collaudo (m-C): i compiti più vecchi mancano, un lavoro già gestito sembrerebbe «nuovo». Svegliano i segnali.
+    avvisi.push(AVVISO.compitiAlLimite);
   } else {
     for (const l of caccia.lavori) {
       if (l.stato === "affidato" || l.stato === "fatto" || l.stato === "chiuso") continue;
@@ -415,15 +438,8 @@ export function candidatiSveglia(input: {
       // mansionario di registrarlo con `lavori-trovati.mjs trova`. Se quel lavoro svegliasse lo stesso senior, la
       // sveglia si ricaricherebbe da sola. Un lavoro nuovo sveglia solo se un'altra persona, conosciuta, l'ha trovato.
       // La promessa scaduta invece sveglia chi l'ha promessa, chiunque abbia trovato il lavoro: la frena lo stop di 24
-      // ore sulla stessa chiave. Per lei resta la regola del primo giro: nata nella risposta di una sveglia, o da un
-      // compito che non si legge, non sveglia.
-      let no: string | null = null;
-      if (origine !== "promessa") no = perChiTrovato(l, senior);
-      else if (l.fonte === "compito") {
-        const da = l.origine?.primaRiga;
-        if (!da) no = MOTIVO.origineIgnota;
-        else if (eSveglia(da)) no = MOTIVO.trovatoDaSveglia;
-      }
+      // ore sulla stessa chiave. Ma non se è nata in una sveglia (terzo collaudo, m-A): `promessaDaSveglia`.
+      const no = origine === "promessa" ? promessaDaSveglia(l) : perChiTrovato(l, senior);
       if (no) {
         scartati.push({ chiave, senior, motivo: no });
         continue;
@@ -884,6 +900,114 @@ export function ultimeSveglie(righe: readonly RigaCoda[], quante = 10): SvegliaD
         senior: (leggiSeniorSveglia(r.richiesta) ?? []).map((s) => s.senior),
         chiavi: leggiChiavi(r.richiesta),
         partita: !nonPartita(r),
+      };
+    });
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ⑦ IL GUASTO APERTO (terzo collaudo del 10/12/2026, G2 della lente B)
+// ─────────────────────────────────────────────────────────────────────────────
+// La porta lo dice a chiunque la chiami, anche al 28c che chiama senza segnali: prima un rifiuto nato da un segnale del
+// 21 restava muto, perché il 21 non avvisa e il 28c, senza candidati, riceveva «niente».
+
+/**
+ * Il contratto col 28c (accordato col suo costruttore il 10/12/2026): `guasto_aperto: { da, motivo }` su ogni risposta
+ * della porta finché il guasto è aperto, anche sui 502; il campo sparisce appena una sveglia vera parte. Il 28c tratta
+ * una risposta col campo come un guasto anche se è un 200, e non dice «funziona di nuovo» finché il campo c'è.
+ */
+export type GuastoAperto = {
+  /** La prima sveglia vera non partita del guasto (ISO). Al massimo 24 ore fa: è la finestra della coda che si legge. */
+  da: string;
+  /** Le stesse parole del 502 della porta (`paroleNonPartita`): con parole diverse il 99 direbbe lo stesso guasto due volte. */
+  motivo: string;
+};
+
+/** Le parole di una sveglia non partita, uguali nel 502 della porta e nel guasto aperto. */
+export const paroleNonPartita = (motivo: string) => `la sveglia non è partita: ${motivo}`;
+
+/**
+ * C'è un guasto aperto se l'ultima sveglia vera nella coda non è partita e dopo non ne è partita nessuna. Partita vuol
+ * dire presa da n8n: in corso, fatta, o finita in errore per una risposta dell'AD. Non dicono niente su n8n, e si
+ * saltano: la sveglia ancora in coda (n8n non ha confermato, «incerto»), quella chiusa dagli orfani, quella annullata.
+ * Le tracce della prova non sono sveglie vere: non aprono né chiudono un guasto.
+ */
+export function guastoAperto(righe: readonly RigaCoda[]): GuastoAperto | null {
+  const quando = (r: RigaCoda) => {
+    const t = Date.parse(r.created_at);
+    return Number.isFinite(t) ? t : Number.POSITIVE_INFINITY;
+  };
+  const sveglie = righe.filter((r) => eSveglia(r.richiesta)).sort((a, b) => quando(b) - quando(a));
+  const rifiutate: RigaCoda[] = [];
+  for (const r of sveglie) {
+    if (nonPartita(r)) {
+      rifiutate.push(r);
+      continue;
+    }
+    const orfana = r.stato === "errore" && String(r.risultato ?? "").startsWith(INIZIO_MOTIVO_ORFANO);
+    if (r.stato === "in_corso" || r.stato === "fatto" || (r.stato === "errore" && !orfana)) break;
+  }
+  if (!rifiutate.length) return null;
+  const [ultima] = sveglieNonPartite([rifiutate[0]]);
+  return { da: rifiutate[rifiutate.length - 1].created_at, motivo: paroleNonPartita(ultima?.motivo ?? "") };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ⑧ LA TRACCIA DELLA PROVA (terzo collaudo del 10/12/2026, G1 della lente B)
+// ─────────────────────────────────────────────────────────────────────────────
+// In prova la porta rispondeva chi avrebbe svegliato, e la risposta si buttava: dopo una settimana di prova non c'era
+// niente da guardare. Ora ogni decisione diversa lascia una riga sua nella coda, nata già chiusa («annullato»): nessun
+// compito parte, il 28 non la riceve (gli arriva solo quello che il Pannello gli manda), il giro degli orfani del 28b non
+// la vede (legge solo «in_attesa» e «in_corso»), e la sua testa non comincia con «[ufficio]»: né la caccia né la pagina
+// dei compiti né i conti delle sveglie vere la leggono. In prova le tracce contano come sveglie date, così la prova
+// sceglie come sceglierebbe il vero e la stessa decisione non si riscrive ogni 15 minuti; in vero non si leggono.
+
+/** L'inizio della richiesta di ogni traccia: solo lettere ASCII, perché è il filtro `like` che la rilegge. */
+export const MARCA_PROVA = "[prova-sveglia]";
+/** La prima riga di ogni traccia, fino all'ora. */
+export const TESTA_PROVA = `${MARCA_PROVA} In prova, nessun compito partito`;
+/** Le righe del risultato che dicono chi avrei svegliato. */
+export const RIGA_AVREI = "In prova: avrei svegliato";
+
+/** Una riga della coda è una traccia della prova? Si guarda solo la prima riga. */
+export function eTracciaProva(richiesta: string | null | undefined): boolean {
+  return String(richiesta ?? "").split("\n", 1)[0].startsWith(`${TESTA_PROVA} `);
+}
+
+/** La traccia di una decisione presa in prova: la richiesta (che le prossime prove rileggono) e il risultato da leggere. */
+export function preparaTracciaProva(scelti: readonly Scelto[], adesso: Date): { richiesta: string; risultato: string } {
+  const senior = seniorDeiScelti(scelti)
+    .map((s) => `${s.senior}=${s.colore}`)
+    .join(", ");
+  const chiavi = [...new Set(scelti.map((s) => s.chiave))].join(", ");
+  const righe = scelti.map((s) => `${RIGA_AVREI} ${s.senior} (${s.colore}): ${s.motivo}, «${pulisci(s.titolo, 140)}».`);
+  return {
+    richiesta: `${TESTA_PROVA} il ${quandoRoma(adesso)}.\n\n${RIGA_SENIOR} ${senior}\n${RIGA_CHIAVI} ${chiavi}`,
+    risultato: `${righe.join("\n")}\nNessun compito è partito: la sveglia è in prova.`,
+  };
+}
+
+/** Le tracce della prova come sveglie date: in prova contano nei tetti e nei freni. In vero non si passano mai. */
+export function tracceProva(righe: readonly RigaCoda[]): SvegliaPassata[] {
+  return righe.filter((r) => eTracciaProva(r.richiesta)).map(passata);
+}
+
+export type ProvaDaMostrare = { id: string; quando: string; ora: string; righe: string[] };
+
+/** Le ultime tracce della prova, dalla più recente, per il riquadro: quando (ora di Piacenza) e chi avrei svegliato. */
+export function ultimeProve(righe: readonly RigaCoda[], quante = 10): ProvaDaMostrare[] {
+  return righe
+    .filter((r) => eTracciaProva(r.richiesta))
+    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
+    .slice(0, quante)
+    .map((r) => {
+      const t = Date.parse(r.created_at);
+      return {
+        id: r.id,
+        quando: r.created_at,
+        ora: Number.isFinite(t) ? quandoRoma(new Date(t)) : r.created_at,
+        righe: String(r.risultato ?? "")
+          .split("\n")
+          .filter((x) => x.startsWith(RIGA_AVREI)),
       };
     });
 }

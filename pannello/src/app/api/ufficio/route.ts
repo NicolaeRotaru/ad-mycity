@@ -7,6 +7,7 @@ import squadra from "@/lib/ufficio/squadra.json";
 import { scegliVia } from "@/lib/ufficio/via-ad";
 import { CACHE_UFFICIO, giaVisto, impronta } from "@/lib/ufficio/etag";
 import { battitoWorker, calcolaUfficio, leggiSala, type LavoroLeggero, type Quaderno } from "@/lib/ufficio/stato";
+import { MARCA_PROVA } from "@/lib/ufficio/sveglia";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -29,7 +30,9 @@ export async function GET(req: NextRequest) {
     readVaultFile("90-Memoria-AI/CARTELLINO.md").catch(() => null),
     (async (): Promise<LavoroLeggero[] | null> => {
       // 34 righe: abbastanza per le ultime mosse, leggero per un poll ogni minuto. Un errore torna null.
-      const righe = await leggiLavoriOppureNull(34);
+      // Le tracce della prova della sveglia (righe nate già chiuse, «[prova-sveglia] …») non sono lavoro: restano fuori
+      // dalle ultime mosse e dal conto degli annullati. Si leggono nel riquadro della sveglia.
+      const righe = await leggiLavoriOppureNull(34, MARCA_PROVA);
       return righe == null
         ? null
         : righe.map((l) => ({ created_at: l.created_at, updated_at: l.updated_at, stato: l.stato, tipo: l.tipo, esperto: l.esperto }));
@@ -38,7 +41,7 @@ export async function GET(req: NextRequest) {
     // Conteggi esatti sulla tabella intera: le 34 righe sopra non bastano a dire «fermo da 7 giorni».
     contaLavoriCon({ stato: "eq.in_attesa" }),
     contaLavoriCon({ stato: "eq.fatto", updated_at: `gte.${sette}` }),
-    contaLavoriCon({ stato: "eq.annullato", updated_at: `gte.${sette}` }),
+    contaLavoriCon({ stato: "eq.annullato", updated_at: `gte.${sette}`, richiesta: `not.like.${MARCA_PROVA}*` }),
     // L'ultimo battito della corsia che PRENDE i lavori (`worker:ultimo:all`), non `worker:ultimo`: quello
     // batte anche quando è viva solo la chat, e il 18-20/8 ha detto «vivo» con 16 lavori fermi (battito.ts).
     battitoWorker(leggiImpostazione, Date.now()),

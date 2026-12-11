@@ -5,7 +5,8 @@ import { vaultToIso } from "@/lib/format";
 import squadra from "@/lib/ufficio/squadra.json";
 import { leggiSala } from "@/lib/ufficio/stato";
 import { compitoPerCaccia } from "@/lib/ufficio/compito";
-import { cacciaLavori, GIORNI_PROMESSA_MAX, unisciCompiti, type Caccia, type Marketplace, type NegozioSalute } from "@/lib/ufficio/caccia";
+import { cacciaLavori, GIORNI_PROMESSA_MAX, LIMITE_COMPITI_CON_RIGHE, unisciCompiti, type Caccia, type Marketplace, type NegozioSalute } from "@/lib/ufficio/caccia";
+import { SEGNO_CODA_SVEGLIA } from "@/lib/ufficio/sveglia";
 import { leggiOkr, leggiQuaderno, scrivaniaDi, type Scrivania } from "@/lib/ufficio/scrivania";
 
 // LA LETTURA delle fonti della caccia e della scrivania, una sola per la casella, la scrivania e i compiti.
@@ -36,7 +37,7 @@ export async function leggiMarketplace(adesso: number): Promise<{ dati: Marketpl
   return { dati, letto: dati ? new Date(adesso).toISOString() : null };
 }
 
-export async function leggiCaccia(adesso = Date.now()): Promise<Caccia & { marketplace_letto: string | null; marketplace_collegato: boolean }> {
+export async function leggiCaccia(adesso = Date.now()): Promise<Caccia & { marketplace_letto: string | null; marketplace_collegato: boolean; compiti_al_limite: boolean }> {
   const [registro, salaRaw, cartellinoRaw, righeCompiti, vecchi, mercato] = await Promise.all([
     readVaultFileEsito("90-Memoria-AI/LAVORI-TROVATI.md"),
     readVaultFile("90-Memoria-AI/SALA-OPERATIVA.md").catch(() => null),
@@ -44,7 +45,8 @@ export async function leggiCaccia(adesso = Date.now()): Promise<Caccia & { marke
     leggiRigheCompitiUfficio(120),
     // Oltre gli ultimi 120, i compiti dei giorni in cui una promessa vale ancora che portano una riga per la casella:
     // senza, una promessa a 50 giorni spariva quando il suo compito usciva dalla finestra (collaudo del 9/12).
-    leggiRigheCompitiUfficioConRighe(new Date(adesso - (GIORNI_PROMESSA_MAX + 30) * 86_400_000).toISOString(), 400),
+    // Le sveglie dei senior in errore (non partite) restano fuori: un guasto lungo non spinge fuori i compiti veri (m-C).
+    leggiRigheCompitiUfficioConRighe(new Date(adesso - (GIORNI_PROMESSA_MAX + 30) * 86_400_000).toISOString(), LIMITE_COMPITI_CON_RIGHE, SEGNO_CODA_SVEGLIA),
     leggiMarketplace(adesso),
   ]);
   const uniti = unisciCompiti(righeCompiti, vecchi);
@@ -65,6 +67,9 @@ export async function leggiCaccia(adesso = Date.now()): Promise<Caccia & { marke
     fonti: { ...caccia.fonti, compiti: uniti.letti ? caccia.fonti.compiti : null },
     marketplace_letto: mercato.letto,
     marketplace_collegato: marketplaceDbConnected(),
+    // La lettura lunga è arrivata al limite: i compiti più vecchi mancano, e con loro affidamenti, promesse e chiusure.
+    // Chi legge la caccia lo deve sapere (terzo collaudo, m-C): la sveglia allora non sveglia per i lavori trovati.
+    compiti_al_limite: vecchi != null && vecchi.length >= LIMITE_COMPITI_CON_RIGHE,
   };
 }
 

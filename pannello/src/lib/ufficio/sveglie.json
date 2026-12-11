@@ -20,9 +20,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -55,9 +55,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -110,9 +110,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -145,9 +145,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -180,9 +180,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -215,9 +215,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -250,9 +250,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -295,9 +295,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -330,9 +330,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -375,9 +375,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -410,9 +410,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -445,9 +445,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -480,9 +480,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -515,9 +515,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -560,9 +560,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -595,9 +595,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -630,9 +630,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -665,9 +665,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -700,9 +700,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -735,9 +735,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -770,9 +770,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -805,9 +805,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -840,9 +840,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -875,9 +875,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -910,9 +910,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -945,9 +945,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -980,9 +980,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1015,9 +1015,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1050,9 +1050,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1085,9 +1085,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1120,9 +1120,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1155,9 +1155,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1190,9 +1190,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1225,9 +1225,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1290,9 +1290,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1325,9 +1325,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1360,9 +1360,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1395,9 +1395,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1430,9 +1430,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1465,9 +1465,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1500,9 +1500,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1535,9 +1535,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1570,9 +1570,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1605,9 +1605,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1640,9 +1640,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1675,9 +1675,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1710,9 +1710,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1745,9 +1745,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1790,9 +1790,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1825,9 +1825,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1860,9 +1860,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1895,9 +1895,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1930,9 +1930,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -1965,9 +1965,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2000,9 +2000,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2045,9 +2045,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2090,9 +2090,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2135,9 +2135,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2170,9 +2170,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2225,9 +2225,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2260,9 +2260,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2295,9 +2295,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2330,9 +2330,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2365,9 +2365,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2400,9 +2400,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2435,9 +2435,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2480,9 +2480,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2515,9 +2515,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2550,9 +2550,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2585,9 +2585,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2620,9 +2620,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2655,9 +2655,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2690,9 +2690,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2725,9 +2725,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2760,9 +2760,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2795,9 +2795,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2830,9 +2830,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2865,9 +2865,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2910,9 +2910,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -2965,9 +2965,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3000,9 +3000,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3035,9 +3035,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3070,9 +3070,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3105,9 +3105,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3140,9 +3140,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3175,9 +3175,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3210,9 +3210,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3245,9 +3245,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3280,9 +3280,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3315,9 +3315,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3350,9 +3350,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3385,9 +3385,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3420,9 +3420,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3455,9 +3455,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3500,9 +3500,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3535,9 +3535,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3570,9 +3570,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3605,9 +3605,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3640,9 +3640,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3675,9 +3675,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3710,9 +3710,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3755,9 +3755,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3790,9 +3790,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3825,9 +3825,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3860,9 +3860,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3895,9 +3895,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3950,9 +3950,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -3985,9 +3985,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4020,9 +4020,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4065,9 +4065,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4110,9 +4110,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4145,9 +4145,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4180,9 +4180,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4215,9 +4215,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4250,9 +4250,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4285,9 +4285,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4320,9 +4320,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4355,9 +4355,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4390,9 +4390,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4425,9 +4425,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4460,9 +4460,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4495,9 +4495,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4530,9 +4530,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4565,9 +4565,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4600,9 +4600,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4635,9 +4635,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4680,9 +4680,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4755,9 +4755,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4790,9 +4790,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4825,9 +4825,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4860,9 +4860,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4895,9 +4895,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4930,9 +4930,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -4965,9 +4965,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5000,9 +5000,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5035,9 +5035,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5070,9 +5070,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5115,9 +5115,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5150,9 +5150,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5185,9 +5185,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5220,9 +5220,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5255,9 +5255,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5290,9 +5290,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5325,9 +5325,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5360,9 +5360,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5395,9 +5395,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5430,9 +5430,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5485,9 +5485,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5520,9 +5520,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5555,9 +5555,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5590,9 +5590,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5625,9 +5625,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5660,9 +5660,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5705,9 +5705,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5740,9 +5740,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5775,9 +5775,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5810,9 +5810,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5845,9 +5845,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5880,9 +5880,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5915,9 +5915,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5950,9 +5950,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -5985,9 +5985,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6020,9 +6020,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6055,9 +6055,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6090,9 +6090,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6125,9 +6125,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6160,9 +6160,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6195,9 +6195,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6230,9 +6230,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6265,9 +6265,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6300,9 +6300,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6335,9 +6335,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6370,9 +6370,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6405,9 +6405,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6440,9 +6440,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6505,9 +6505,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6540,9 +6540,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6575,9 +6575,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6610,9 +6610,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6655,9 +6655,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6690,9 +6690,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6725,9 +6725,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6760,9 +6760,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6795,9 +6795,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6830,9 +6830,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6865,9 +6865,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6900,9 +6900,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6935,9 +6935,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -6970,9 +6970,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -7015,9 +7015,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -7050,9 +7050,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -7085,9 +7085,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -7120,9 +7120,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -7155,9 +7155,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -7190,9 +7190,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -7225,9 +7225,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -7260,9 +7260,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -7305,9 +7305,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -7350,9 +7350,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -7385,9 +7385,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"
@@ -7420,9 +7420,9 @@
         {
           "id": "lavoro-trovato",
           "fonte": "lavoro-trovato",
-          "segnale": "un lavoro giallo o rosso che hai trovato tu e che nessuno ha preso",
+          "segnale": "un lavoro giallo o rosso che un collega ha trovato per te e che nessuno ha preso",
           "colore": "giallo",
-          "fa": "fa il lavoro trovato, oppure dice perché non vale più.",
+          "fa": "fa il lavoro che il collega ha trovato, oppure dice perché non vale più.",
           "da_solo": "analisi, bozze e proposte, consegnate finite.",
           "per_firma": "quello che tocca clienti, negozi, soldi o legale.",
           "stato": "attiva"

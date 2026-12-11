@@ -25,6 +25,15 @@ import {
   TETTO_GIORNO_MASSIMO,
   TETTO_ORA,
   candidatiSveglia,
+  eTracciaProva,
+  guastoAperto,
+  MARCA_PROVA,
+  paroleNonPartita,
+  preparaTracciaProva,
+  promessaDaSveglia,
+  RIGA_AVREI,
+  tracceProva,
+  ultimeProve,
   perChiTrovato,
   trovatoreDi,
   TROVATORE_DATI,
@@ -675,15 +684,16 @@ test("G1 · due giri con la risposta in mezzo: il TROVATO di una sveglia non sve
   // Un segnale vero che arriva dopo passa.
   const g3 = giro({ caccia: dopo, segnali: [{ id: "carrelli", colore: "giallo", firma: "k:7" }], righe, adesso: roma("2026-12-10 11:20") });
   assert.deepEqual(g3.scelti.map((s) => [s.senior, s.chiave]), [["crm-lifecycle", chiaveSegnale("carrelli", "k:7")]]);
-  // Lo stesso TROVATO nella risposta di un compito che Nicola ha dato all'AD: l'ha trovato l'AD (il senior del compito),
-  // che è un altro e si conosce. Sveglia operations.
+  // Lo stesso TROVATO nella risposta di un compito che Nicola ha dato all'AD: dal terzo collaudo (m-B, m1) chi l'ha
+  // trovato non si sa, perché l'AD ricopia il TROVATO del senior col suo nome. Nel dubbio non sveglia.
   const diNicola = preparaCompito({ senior: "AD", testo: "Guarda le consegne di dicembre." }, squadra, roma("2026-12-10 09:00"));
   assert.ok(diNicola.ok);
   const suo = compitoPerCaccia({ id: "nicola-1", created_at: roma("2026-12-10 09:00").toISOString(), updated_at: roma("2026-12-10 10:50").toISOString(), stato: "fatto", richiesta: diNicola.ok ? diNicola.richiesta : "", risultato: risposta });
   const daNicola = cacciaLavori({ ...base, compiti: [suo!], adesso: roma("2026-12-10 11:00").getTime() });
   const g4 = giro({ caccia: daNicola, adesso: roma("2026-12-10 11:05") });
   const suoTrovato = daNicola.lavori.find((l) => l.fonte === "compito");
-  assert.deepEqual(g4.scelti.map((s) => [s.senior, s.chiave]), [["operations", `t:${suoTrovato!.id}`]]);
+  assert.equal(g4.scelti.length, 0);
+  assert.equal(motivoDi(g4, `t:${suoTrovato!.id}`), MOTIVO.trovatoreIgnoto);
 });
 
 test("G1 · un lavoro nato da un compito di cui non si legge l'origine: nel dubbio non sveglia (nemmeno se è una promessa scaduta)", () => {
@@ -762,7 +772,8 @@ const daRoma = (v: string) => new Date(istanteRoma(v)).toISOString();
 test("G1-bis · chi ha trovato il lavoro: TROVATO di un compito normale = il senior del compito; registro = sconosciuto; passaggio = chi l'ha scritto; dati = la caccia", () => {
   const per = (chi: string) => ({ compito: "c", primaRiga: `[ufficio] Compito di Nicola per «${chi}» (stanza Operazioni) · dato dall'ufficio` });
   assert.deepEqual(trovatoreDi({ fonte: "compito", senior: "crm-lifecycle", da: null, origine: per("operations") }), { chi: "operations", daSveglia: false, origineIgnota: false });
-  assert.equal(trovatoreDi({ fonte: "compito", senior: "operations", da: null, origine: { compito: "c", primaRiga: "[ufficio] Compito di Nicola per «AD» · dato" } }).chi, "AD");
+  assert.equal(trovatoreDi({ fonte: "compito", senior: "operations", da: null, origine: { compito: "c", primaRiga: "[ufficio] Compito di Nicola per «AD» · dato" } }).chi, null, "un compito all'AD: non si sa chi l'ha trovato (terzo collaudo, m-B)");
+  assert.equal(trovatoreDi({ fonte: "compito", senior: "operations", da: null, origine: { compito: "t", primaRiga: "[ufficio] Compito di Nicola per «AD» · turno dei senior partito da solo da n8n il 7/12/2026 alle 07:43." } }).chi, null, "il turno del lunedì è un compito all'AD");
   assert.equal(trovatoreDi({ fonte: "compito", senior: "operations", da: null, origine: { compito: "c", primaRiga: "[ufficio] Compito di Nicola per la squadra «Operazioni» · dato" } }).chi, null, "una stanza intera: l'ha trovato uno dei membri, non si sa chi");
   assert.equal(trovatoreDi({ fonte: "compito", senior: "operations", da: null, origine: { compito: "s", primaRiga: `${TESTA_SVEGLIA} il 10/12/2026 alle 08:00.` } }).daSveglia, true);
   assert.equal(trovatoreDi({ fonte: "compito", senior: "operations", da: null }).origineIgnota, true);
@@ -902,3 +913,106 @@ test("m2 della seconda lente · il segno della coda è la testa intera, non le p
 
 // Il tipo Candidato resta usato anche fuori dai giri: la prova del compito lo costruisce a mano.
 export type _Candidato = Candidato;
+
+test("m-A · la promessa scaduta guarda tutte le fonti e la riga PRESO: nata in una sveglia non sveglia; fatta in un compito normale sì; P3: compito illeggibile no", () => {
+  const base = { roster: [...ROSTER], sala: [], marketplace: null, aIso: daRoma };
+  const titolo = "Controlla gli altri ordini di Pane Quotidiano";
+  const perche = "2 ordini senza conferma di consegna (database del sito, letto il 4/12)";
+  const reg = rigaTrovato({ senior: "operations", titolo, perche, colore: "giallo", quando: "2026-12-04 11:05", roster: ROSTER });
+  const registro = `# Lavori trovati\n\n${reg.riga}\n`;
+  const compito = (id: string, richiesta: string, risultato: string) =>
+    compitoPerCaccia({ id, created_at: roma("2026-12-04 11:00").toISOString(), updated_at: roma("2026-12-04 11:20").toISOString(), stato: "fatto", richiesta, risultato })!;
+  const sveglia = (risultato: string) => compito("sv-1", `${TESTA_SVEGLIA} il 04/12/2026 alle 11:00.\n\nIl compito:\nx`, risultato);
+  const normale = (risultato: string) => compito("nc-1", "[ufficio] Compito di Nicola per «operations» (stanza Operazioni) · dato dall'ufficio del Pannello il 04/12/2026 alle 11:00.\n\nIl compito:\nx", risultato);
+  const preso = `PRESO: @operations · ${reg.id} entro 2026-12-05 · lo finisco domani`;
+  const adesso = roma("2026-12-10 10:30");
+  const giroCon = (compiti: NonNullable<ReturnType<typeof compitoPerCaccia>>[]) => {
+    const c = cacciaLavori({ ...base, registro, compiti, adesso: adesso.getTime() });
+    const l = c.lavori.find((x) => x.id === reg.id)!;
+    assert.equal(l.stato, "preso");
+    return { l, g: giro({ caccia: c, adesso }) };
+  };
+  const chiave = `p:${reg.id}:2026-12-05`;
+  // B: riga nel registro e PRESO nella risposta di una sveglia (la catena del referto): non sveglia
+  const b = giroCon([sveglia(`Fatto.\n${preso}`)]);
+  assert.ok(b.l.promessa?.primaRiga?.startsWith(TESTA_SVEGLIA), "la promessa ricorda il compito dove è scritta");
+  assert.equal(motivoDi(b.g, chiave), MOTIVO.trovatoDaSveglia);
+  // D: il TROVATO anche nella risposta della sveglia, il PRESO in un compito normale: lo ferma la fonte della sveglia
+  const d = giroCon([sveglia(`Fatto.\nTROVATO: @operations · giallo · ${titolo} — ${perche}`), normale(`Fatto.\n${preso}`)]);
+  assert.deepEqual(d.l.provenienze?.map((p) => p.fonte), ["senior", "compito"]);
+  assert.equal(motivoDi(d.g, chiave), MOTIVO.trovatoDaSveglia);
+  // la stessa promessa fatta in un compito normale, senza sveglie fra le fonti: sveglia chi l'ha promessa
+  const n2 = giroCon([normale(`Fatto.\n${preso}`)]);
+  assert.deepEqual(n2.g.scelti.map((s) => [s.senior, s.chiave, s.motivo]), [["operations", chiave, "promessa scaduta"]]);
+  // P3 (m-E): una promessa su un lavoro nato da un compito che non si legge, senza altre fonti: non sveglia
+  const promessa = { entro: "2026-12-08", chi: "operations", quando: "2026-12-01T09:00:00.000Z", motivo: null, spostata: 0, saltate: 0, ritardo: 2 };
+  const p3 = giro({ caccia: caccia(lavoro({ id: "t-0a0a04", senior: "operations", fonte: "compito", stato: "preso", promessa, origine: { compito: "x", primaRiga: "" } })), adesso });
+  assert.equal(p3.scelti.length, 0);
+  assert.equal(motivoDi(p3, "p:t-0a0a04:2026-12-08"), MOTIVO.origineIgnota);
+  assert.equal(promessaDaSveglia({ fonte: "senior", senior: "operations", da: null, promessa: { ...promessa, primaRiga: "" } }), MOTIVO.origineIgnota);
+  assert.equal(promessaDaSveglia({ fonte: "senior", senior: "operations", da: null, promessa }), null, "la sola riga del registro non la ferma (limite noto)");
+});
+
+test("G2 della lente B · il guasto aperto: l'ultima sveglia vera non è partita e dopo non ne è partita nessuna; da = la prima rifiutata, motivo = le parole del 502", () => {
+  const testa = (ora: string) => `${TESTA_SVEGLIA} il 10/12/2026 alle ${ora}.\n\nIl compito:\nx\n\nSenior della sveglia: operations=rosso\n${RIGA_CHIAVI} s:ordini-fermi:0000abcd`;
+  const r = (ora: string, stato: string, risultato: string | null = null): RigaCoda => ({ id: `g-${ora}`, created_at: roma(`2026-12-10 ${ora}`).toISOString(), stato, richiesta: testa(ora), risultato });
+  const no = (ora: string, codice: number) => r(ora, "errore", `${INIZIO_NON_PARTITA}: n8n ha risposto ${codice}.`);
+  assert.equal(guastoAperto([]), null);
+  assert.equal(guastoAperto([r("08:00", "fatto")]), null);
+  const aperto = [r("08:00", "fatto"), no("09:00", 404), r("09:15", "in_attesa"), no("09:30", 500)];
+  assert.deepEqual(guastoAperto(aperto), { da: roma("2026-12-10 09:00").toISOString(), motivo: paroleNonPartita("n8n ha risposto 500") });
+  assert.equal(paroleNonPartita("n8n ha risposto 500"), "la sveglia non è partita: n8n ha risposto 500", "le parole del 502 della porta");
+  // la sveglia in coda (incerto), quella chiusa dagli orfani e una traccia della prova non chiudono il guasto
+  const orfana = r("09:40", "errore", "Chiuso dal giro degli orfani. Il compito è rimasto aperto per 61 minuti");
+  const traccia: RigaCoda = { id: "p-1", created_at: roma("2026-12-10 09:50").toISOString(), stato: "annullato", richiesta: preparaTracciaProva(giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F1 }], adesso: roma("2026-12-10 09:50") }).scelti, roma("2026-12-10 09:50")).richiesta, risultato: "x" };
+  const annullata = r("09:42", "annullato", "Annullata a mano.");
+  assert.equal(guastoAperto([...aperto, orfana, annullata, traccia])?.da, roma("2026-12-10 09:00").toISOString(), "né la chiusa dagli orfani, né l'annullata, né la traccia chiudono il guasto");
+  // una sveglia partita lo chiude: in corso, fatta, o finita in errore per una risposta dell'AD
+  for (const chiusa of [r("09:45", "in_corso"), r("09:45", "fatto"), r("09:45", "errore", "L'AD ha risposto: non riesco a leggere il file.")]) {
+    assert.equal(guastoAperto([...aperto, chiusa]), null, chiusa.stato);
+  }
+  // senza nessuna partita nella finestra: aperto dalla rifiutata più vecchia
+  assert.equal(guastoAperto([no("07:00", 404), no("08:00", 404)])?.da, roma("2026-12-10 07:00").toISOString());
+});
+
+test("G1 della lente B · la traccia della prova: riga sua, mai una sveglia né un compito; contata solo in prova; il riquadro la legge", () => {
+  const adesso = roma("2026-12-10 10:30");
+  const g = giro({ segnali: [{ id: "ordini-fermi", colore: "rosso", firma: F1, titolo: "1 ordine fermo da 3 ore" }], adesso });
+  const t = preparaTracciaProva(g.scelti, adesso);
+  assert.ok(t.richiesta.startsWith(`${MARCA_PROVA} `));
+  assert.match(MARCA_PROVA, /^[\x21-\x7e]+$/, "la marca è il filtro like: solo ASCII");
+  assert.ok(eTracciaProva(t.richiesta));
+  assert.equal(eSveglia(t.richiesta), false, "non è una sveglia: non conta nei tetti veri e non apre guasti");
+  assert.equal(compitoPerCaccia({ id: "p", created_at: adesso.toISOString(), updated_at: adesso.toISOString(), stato: "annullato", richiesta: t.richiesta, risultato: t.risultato }), null, "non è un compito dell'ufficio");
+  assert.ok(!t.richiesta.startsWith("[ufficio]"), "fuori dai filtri dei compiti e delle sveglie");
+  assert.equal(t.risultato.split("\n")[0], `${RIGA_AVREI} operations (rosso): segnale della sentinella, «1 ordine fermo da 3 ore».`);
+  const riga: RigaCoda = { id: "p-1", created_at: adesso.toISOString(), stato: "annullato", richiesta: t.richiesta, risultato: t.risultato };
+  // in prova conta: la stessa decisione al giro dopo è ferma (una traccia per decisione diversa)
+  const [passata] = tracceProva([riga]);
+  assert.deepEqual([passata.chiavi, passata.senior], [[chiaveSegnale("ordini-fermi", F1)], [{ senior: "operations", colore: "rosso" }]]);
+  const dopo = scegliSveglie({ candidati: candidatiSveglia({ segnali: segnali({ id: "ordini-fermi", colore: "rosso", firma: F1 }), caccia: cacciaVuota(), registro: REGISTRO, adesso }).candidati, passate: tracceProva([riga]), nonPartite: [], adesso, gruppo: PILOTA });
+  assert.equal(dopo.scartati[0]?.motivo, MOTIVO.stessoProblema);
+  // in vero non si leggono: sveglieNellaCoda non le prende
+  assert.deepEqual(sveglieNellaCoda([riga]), []);
+  assert.deepEqual(ultimeProve([riga]).map((p) => p.righe), [[`${RIGA_AVREI} operations (rosso): segnale della sentinella, «1 ordine fermo da 3 ore».`]]);
+  assert.deepEqual(ultimeSveglie([riga]), []);
+});
+
+test("m-C · la lettura dei compiti arrivata al limite: i lavori trovati non svegliano e l'avviso lo dice; i segnali sì", () => {
+  const adesso = roma("2026-12-10 10:30");
+  const lavori = caccia(lavoro({ id: "t-3d3d01", senior: "account-negozi", fonte: "marketplace", colore: "giallo" }));
+  const pieno = candidatiSveglia({ segnali: segnali({ id: "ordini-fermi", colore: "rosso", firma: F1 }), caccia: lavori, registro: REGISTRO, adesso, compitiAlLimite: true });
+  assert.ok(pieno.avvisi.includes(AVVISO.compitiAlLimite));
+  assert.deepEqual(pieno.candidati.map((c) => c.senior), ["operations"]);
+  const normale = candidatiSveglia({ segnali: [], caccia: lavori, registro: REGISTRO, adesso });
+  assert.deepEqual(normale.candidati.map((c) => c.senior), ["account-negozi"]);
+});
+
+test("m2 della lente B · la sveglia «lavoro-trovato» del registro dice il vero: è il lavoro che un collega ha trovato per te", () => {
+  const testi = REGISTRO.flatMap((v) => v.sveglie.filter((x) => x.fonte === "lavoro-trovato").map((x) => x.segnale));
+  assert.equal(testi.length, REGISTRO.length);
+  for (const t of testi) {
+    assert.match(t, /un collega ha trovato per te/);
+    assert.doesNotMatch(t, /hai trovato tu/);
+  }
+});

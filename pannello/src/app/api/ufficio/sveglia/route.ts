@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { difesaEsitoCompito } from "@/lib/serratura";
-import { cambiaCompitoUfficioSeStato, creaLavoroEsito, leggiCompitiUfficioColSegno } from "@/lib/store";
+import { cambiaCompitoUfficioSeStato, creaLavoroEsito, creaRigaChiusa, leggiCompitiUfficioColSegno, leggiRigheConMarca } from "@/lib/store";
 import { leggiCaccia } from "@/lib/ufficio/caccia-server";
 import { readVaultFile } from "@/lib/vault";
 import squadra from "@/lib/ufficio/squadra.json";
@@ -8,17 +8,22 @@ import sveglie from "@/lib/ufficio/sveglie.json";
 import {
   INIZIO_NON_PARTITA,
   LIMITE_RIGHE,
+  MARCA_PROVA,
   MOTIVO,
   PERCORSO_GIRI_NOTIZIA,
   SEGNO_CODA_SVEGLIA,
   candidatiSveglia,
+  guastoAperto,
   inizioFinestraSveglia,
+  paroleNonPartita,
   leggiGiriNotizia,
   leggiRichiestaSveglia,
   preparaSveglia,
+  preparaTracciaProva,
   scegliSveglie,
   sveglieNellaCoda,
   sveglieNonPartite,
+  tracceProva,
   type VoceRegistro,
 } from "@/lib/ufficio/sveglia";
 import { corpoPerN8n, mandaCompito, NOTA_IN_CORSO, scegliVia } from "@/lib/ufficio/via-ad";
@@ -103,13 +108,22 @@ async function sveglia(req: NextRequest, r: Extract<ReturnType<typeof leggiRichi
   const righe = await leggiCompitiUfficioColSegno(SEGNO_CODA_SVEGLIA, inizioFinestraSveglia(adesso), LIMITE_RIGHE, true);
   if (righe == null) return NextResponse.json({ ok: false, error: "la coda dell'ufficio non si legge: nessuna sveglia, riprova" }, { status: 503 });
   // Più righe di quante se ne leggono vuol dire che i conti non sono interi: meglio nessuna sveglia che una di troppo.
+  // Il guasto aperto (terzo collaudo, G2 della lente B; contratto col 28c nel contratto della sveglia): ogni risposta che
+  // ha letto la coda lo porta finché il guasto è aperto, a chiunque chiami, anche col 200 «niente». Senza guasto il campo
+  // non c'è. Una coda che non si legge non lo dice: non si sa.
+  const guasto = guastoAperto(righe);
+  const conGuasto = (g: typeof guasto) => (g ? { guasto_aperto: g } : {});
   if (righe.length >= LIMITE_RIGHE) {
-    return NextResponse.json({ ok: false, error: `nella coda ci sono almeno ${LIMITE_RIGHE} sveglie nelle ultime 24 ore: i conti non sono interi, nessuna sveglia` }, { status: 503 });
+    return NextResponse.json({ ok: false, error: `nella coda ci sono almeno ${LIMITE_RIGHE} sveglie nelle ultime 24 ore: i conti non sono interi, nessuna sveglia`, ...conGuasto(guasto) }, { status: 503 });
   }
+  // In prova si rileggono anche le tracce delle prove di prima (G1 della lente B): contano come sveglie date, così la
+  // prova sceglie come il vero e la stessa decisione non si riscrive a ogni giro. In vero non si leggono mai.
+  const tracce = r.prova ? await leggiRigheConMarca(MARCA_PROVA, inizioFinestraSveglia(adesso), LIMITE_RIGHE) : [];
 
-  const { candidati, scartati: primi, avvisi } = candidatiSveglia({ segnali: r.segnali, caccia, registro: REGISTRO, adesso });
+  const { candidati, scartati: primi, avvisi } = candidatiSveglia({ segnali: r.segnali, caccia, registro: REGISTRO, adesso, compitiAlLimite: caccia?.compiti_al_limite === true });
   const nonPartite = sveglieNonPartite(righe);
-  const scelta = scegliSveglie({ candidati, passate: sveglieNellaCoda(righe), nonPartite, adesso, gruppo: r.gruppo, notizie: leggiGiriNotizia(giriNotizia) });
+  const passate = [...sveglieNellaCoda(righe), ...(tracce ? tracceProva(tracce) : [])];
+  const scelta = scegliSveglie({ candidati, passate, nonPartite, adesso, gruppo: r.gruppo, notizie: leggiGiriNotizia(giriNotizia) });
   const base = {
     prova: r.prova,
     gruppo: r.chi,
@@ -117,11 +131,23 @@ async function sveglia(req: NextRequest, r: Extract<ReturnType<typeof leggiRichi
     scartati: [...primi, ...scelta.scartati],
     conti: scelta.conti,
     avvisi,
+    ...conGuasto(guasto),
   };
   const strada = scegliVia({ url: process.env.N8N_COMPITI_URL, segreto: process.env.N8N_COMPITI_SEGRETO });
 
   if (r.prova) {
-    return NextResponse.json({ ok: true, ...base, strada: strada.via, richiesta: scelta.scelti.length ? preparaSveglia(scelta.scelti, adesso, REGISTRO) : null });
+    // La traccia: una riga nata già chiusa, solo se c'è una decisione. Senza le tracce di prima lette non si scrive:
+    // non si saprebbe se la stessa decisione c'è già. Una traccia che non si scrive non ferma la risposta.
+    let traccia: { scritta: true; id: string } | { scritta: false; motivo: string } | null = null;
+    if (scelta.scelti.length) {
+      if (tracce == null || tracce.length >= LIMITE_RIGHE) traccia = { scritta: false, motivo: "le tracce della prova non si leggono intere" };
+      else {
+        const t = preparaTracciaProva(scelta.scelti, adesso);
+        const esito = await creaRigaChiusa(t.richiesta, t.risultato);
+        traccia = esito.ok ? { scritta: true, id: esito.id } : { scritta: false, motivo: esito.motivo };
+      }
+    }
+    return NextResponse.json({ ok: true, ...base, strada: strada.via, traccia, richiesta: scelta.scelti.length ? preparaSveglia(scelta.scelti, adesso, REGISTRO) : null });
   }
   if (!scelta.scelti.length) {
     // Fermata da una sveglia rifiutata da n8n meno di un'ora fa: la sveglia non funziona ancora, e lo si dice con le stesse
@@ -132,7 +158,7 @@ async function sveglia(req: NextRequest, r: Extract<ReturnType<typeof leggiRichi
     const fermi = scelta.scartati.filter((s) => s.motivo === MOTIVO.nonPartitaDaPoco && s.fino);
     if (ultimo && fermi.length) {
       const riprovo = fermi.map((s) => s.fino as string).sort()[0];
-      return NextResponse.json({ ok: false, error: `la sveglia non è partita: ${ultimo.motivo}`, ...base, niente: true, riprovo_dopo: riprovo }, { status: 502 });
+      return NextResponse.json({ ok: false, error: paroleNonPartita(ultimo.motivo), ...base, niente: true, riprovo_dopo: riprovo }, { status: 502 });
     }
     return NextResponse.json({ ok: true, niente: true, ...base });
   }
@@ -149,12 +175,16 @@ async function sveglia(req: NextRequest, r: Extract<ReturnType<typeof leggiRichi
   );
   if (invio.preso) {
     await cambiaCompitoUfficioSeStato(lavoro.id, ["in_attesa"], { stato: "in_corso", risultato: NOTA_IN_CORSO });
-    return NextResponse.json({ ok: true, ...base, via: "ad", id: lavoro.id });
+    // Una sveglia vera è partita: il guasto si chiude, e il campo sparisce già da questa risposta.
+    const { guasto_aperto: _chiuso, ...partita } = base as typeof base & { guasto_aperto?: unknown };
+    return NextResponse.json({ ok: true, ...partita, via: "ad", id: lavoro.id });
   }
   if (invio.certo) {
     // Queste prime parole tolgono la riga dai tetti e dalla dedup (lib/ufficio/sveglia, `nonPartita`): non cambiarle da sole.
     await cambiaCompitoUfficioSeStato(lavoro.id, ["in_attesa"], { stato: "errore", risultato: `${INIZIO_NON_PARTITA}: ${invio.motivo}.` });
-    return NextResponse.json({ ok: false, error: `la sveglia non è partita: ${invio.motivo}`, ...base, id: lavoro.id }, { status: 502 });
+    // Il guasto è aperto da adesso, o da prima se c'era già: il motivo è quello di questo rifiuto.
+    const aperto = { da: guasto?.da ?? lavoro.created_at ?? adesso.toISOString(), motivo: paroleNonPartita(invio.motivo) };
+    return NextResponse.json({ ok: false, error: paroleNonPartita(invio.motivo), ...base, guasto_aperto: aperto, id: lavoro.id }, { status: 502 });
   }
   // Non si sa: n8n può averlo preso. La riga resta in coda e conta nei tetti; la chiude n8n con la risposta, o il giro
   // degli orfani dopo un'ora.

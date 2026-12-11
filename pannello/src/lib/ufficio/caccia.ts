@@ -39,7 +39,20 @@ export type StatoTrovato = "nuovo" | "preso" | "affidato" | "fatto" | "chiuso";
  * è in ritardo (per un lavoro finito: di quanti giorni è arrivato dopo la data; 0 = in tempo). `saltate`: quante date
  * erano già passate quando sono state spostate. Una data nuova non cancella quella mancata (collaudo del 9/12).
  */
-export type Promessa = { entro: string; chi: string; quando: string; motivo: string | null; spostata: number; saltate: number; ritardo: number };
+export type Promessa = {
+  entro: string;
+  chi: string;
+  quando: string;
+  motivo: string | null;
+  spostata: number;
+  saltate: number;
+  ritardo: number;
+  /**
+   * La prima riga del compito nella cui risposta è scritta la promessa che vale (riga «PRESO»); assente se viene dal
+   * registro. La sveglia dei senior la guarda: una promessa fatta durante una sveglia non sveglia (terzo collaudo, m-A).
+   */
+  primaRiga?: string;
+};
 
 export type LavoroTrovato = {
   /** Stabile: lo stesso lavoro trovato due volte ha lo stesso segno, e non si doppia. */
@@ -428,7 +441,7 @@ export function rigaPreso(i: { senior: string; id: string; entro: string; quando
 
 type Scritto = { id: string; senior: string; titolo: string; perche: string; cambia: string; colore: Colore; quando: string; n?: number };
 type Chiuso = { id: string; quando: string; esito: string; n: number };
-type Preso = { id: string; chi: string; entro: string; quando: string; motivo: string | null; n: number };
+type Preso = { id: string; chi: string; entro: string; quando: string; motivo: string | null; n: number; primaRiga?: string };
 
 /** Legge il registro: i lavori trovati e le chiusure. Le righe che non hanno la forma giusta si scartano. */
 export function leggiRegistro(testo: string | null, roster: Set<string>, aIso: (v: string) => string): { trovati: Scritto[]; chiusi: Chiuso[]; presi: Preso[] } {
@@ -934,7 +947,8 @@ export function cacciaLavori(input: {
   for (const c of input.compiti ?? []) {
     const { valide, rifiutate } = promesseDellaRisposta(c, roster);
     if (valide.length || rifiutate.length) presiCompito.set(c.id, new Set([...valide, ...rifiutate].map((p) => p.id)));
-    for (const p of valide) tuttePromesse.push({ ...p, n: Number.MAX_SAFE_INTEGER });
+    const primaRiga = String(c.testo ?? "").split("\n", 1)[0].slice(0, 300);
+    for (const p of valide) tuttePromesse.push({ ...p, n: Number.MAX_SAFE_INTEGER, primaRiga });
     for (const r of rifiutate) rifiuta({ ...r, n: Number.MAX_SAFE_INTEGER });
   }
   for (const p of tuttePromesse) {
@@ -1016,6 +1030,7 @@ export function cacciaLavori(input: {
           spostata: valide.length - 1,
           saltate,
           ritardo: Math.max(0, giorniTra(ultima.entro, finito ?? oggi) || 0),
+          ...(ultima.primaRiga !== undefined ? { primaRiga: ultima.primaRiga } : {}),
         }
       : null;
     if ((promessa || promessaNonValida) && stato === "nuovo") stato = "preso";
@@ -1060,6 +1075,9 @@ export function cacciaLavori(input: {
  * Letti a metà (gli ultimi sì, i vecchi no) non sono «letti»: una promessa vecchia sparirebbe e nessuno lo saprebbe.
  * Nel dubbio la fonte si dice non letta, e la scrivania non dice mai «niente in sospeso».
  */
+/** Quante righe porta al massimo la lettura lunga dei compiti con righe (caccia-server): arrivata lì, i più vecchi mancano. */
+export const LIMITE_COMPITI_CON_RIGHE = 400;
+
 export function unisciCompiti<T extends { id: string }>(ultimi: T[] | null, vecchi: T[] | null): { righe: T[] | null; letti: boolean } {
   if (ultimi == null) return { righe: null, letti: false };
   const perId = new Map(ultimi.map((r) => [r.id, r]));
