@@ -7,7 +7,7 @@ fonte: richiesta di Nicola in chat, 2026-12-11 21:12, con lo schermo della pagin
 # Il sito del pulsante: finito davvero, e «Rifai» che cambia solo un pezzo
 
 > **In due righe (2026-12-11 23:56):** il sito finito e «Rifai» su un pezzo solo sono costruiti e collaudati.
-> Manca solo il sì di Nicola: aprire la PR, unirla, applicare la migrazione.
+> La richiesta sul sito è aperta: mycity#448. Mancano l'unione e la migrazione, che firma Nicola.
 
 Questo quaderno segue un lavoro sul sito che il negozio si fa da solo col pulsante. Serve a ripartire senza rileggere la chat.
 
@@ -31,7 +31,7 @@ Il sito nuovo delle 21:32 non l'ho riaperto. Che abbia ancora i disegni lo deduc
 ## Cosa ho visto sul sito vivo
 Il sito è `/sito/pane-quotidiano-c0b240c0`. L'ho guardato l'11/12 alle 21:15.
 - La striscia di immagini vuole 4 foto. Il negozio ne ha 1 sua. Così escono 4 riquadri disegnati.
-- I suoi 5 prodotti hanno tutti la foto. Il costruttore non le usa.
+- I suoi 5 prodotti hanno tutti la foto. Il costruttore non le usa. Le foto stanno nel nostro archivio e i prodotti sono in vendita: dopo il lavoro la striscia avrà 6 foto vere.
 - In fondo a «Contatti» c'è un riquadro vuoto con una borsa disegnata.
 - «Il locale» non ha la galleria. I testi del locale e della città sono generici.
 - I nomi dei prodotti sono copiati crudi, per esempio «Berchtesgadener Land kefir biologico 400g».
@@ -47,7 +47,7 @@ L'AD le ha prese per non fermare il lavoro. Nicola può cambiarle con una parola
 - Fatto, 2026-12-11 23:10: il lavoro è affidato a una sessione a parte.
 - Fatto, 2026-12-11 23:56: backend-dev ha costruito tutto, in due ondate. Il collaudo l'hanno fatto qa e security, che non hanno costruito niente. Security non ha trovato difetti. QA ne ha trovati 1 grave e 3 minori: sono corretti, e la prova del grave è rossa sul codice vecchio e verde sul nuovo.
 - Le prove passano tutte: 2935 file di prove, e i 45 controlli SQL del ritocco su un Postgres locale.
-- Ramo `claude/sito-finito-e-ritocchi` del sito, commit `afd65eb` e `8d62b5c`. Il testo della PR è pronto. La PR non è aperta: l'apertura l'ha fermata il controllo dei permessi della sessione, e serve un tuo sì.
+- Ramo `claude/sito-finito-e-ritocchi` del sito, commit `afd65eb` e `8d62b5c`. La sessione del lavoro non poteva aprire la richiesta. L'ha aperta l'AD alle 2026-12-12 00:05: https://github.com/NicolaeRotaru/mycity/pull/448.
 - Dopo l'unione: la migrazione `999zu` a mano, con la firma di Nicola. Poi un «Rifai» vero su Pane Quotidiano, per vedere le foto vere nella striscia.
 - Nel registro ho scritto tre difetti piccoli, fuori da questo lavoro.
   - Il sito cambia una tavolozza sconosciuta senza dirlo. Era così anche prima.
