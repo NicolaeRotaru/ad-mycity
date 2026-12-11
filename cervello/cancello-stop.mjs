@@ -446,7 +446,11 @@ export const CARTELLE_DI_NICOLA = ["MyCity-Vault/90-Memoria-AI/", "consegne/"];
 // guardiano le ha lette come un testo nuovo di 115 punti difficili scritto per Nicola. Non lo è: è
 // testo già scritto mesi fa, già risposto, spostato lì proprio per toglierlo dalla lettura di tutti i
 // giorni. Riscriverlo sarebbe cambiare il passato, che è esattamente ciò che l'esenzione protegge.
-export const STORIA_ESENTE = /(Briefing\/|DECISIONI\.md|SALA-OPERATIVA\.md|[Aa]rchivio|quaderni\/)/;
+// `Storico/` è entrato l'11/12/2026 con la stessa intenzione: è la cartella dove la rotazione della
+// memoria (peso-contesto.mjs --ruota, AR-425/AR-808) sposta i mesi vecchi di STATO, RITMO, SALA e
+// RADIOGRAFIA, riga per riga e senza riscriverli. Il primo giro della rotazione ha fatto leggere al
+// guardiano 601 punti difficili «nuovi» che erano testo di luglio già letto e già risposto.
+export const STORIA_ESENTE = /(Briefing\/|DECISIONI\.md|SALA-OPERATIVA\.md|[Aa]rchivio|quaderni\/|90-Memoria-AI\/Storico\/)/;
 
 /**
  * 🖋️ AR-561 — LA FIRMA DI UN PUNTO DIFFICILE: cosa lo rende «lo stesso punto» in due versioni del file.
