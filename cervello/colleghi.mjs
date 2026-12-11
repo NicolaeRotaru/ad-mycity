@@ -299,7 +299,35 @@ export function comandoDelCapo({ senior, prompt, modello, impostazioni }) {
 
 /** Le impostazioni che montano il freno: un controllo prima di ogni Agent/Task (il tetto) e di ogni Bash (niente capo dentro un capo). */
 export function impostazioniFreno(percorsoScript = join(QUI, "colleghi.mjs")) {
-  return { hooks: { PreToolUse: [{ matcher: "Agent|Task|Bash", hooks: [{ type: "command", command: `node ${JSON.stringify(percorsoScript)} freno` }] }] } };
+  // Se il programma non parte (un modulo importato rotto, node che manca) esce diverso da 0 senza dire niente, e
+  // Claude Code lascerebbe passare la chiamata. Il «||» stampa il rifiuto al suo posto: nel dubbio si nega anche lì.
+  const rifiuto = JSON.stringify({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: "Il freno non è partito (errore nel programma): per sicurezza la chiamata non parte. Avvisa Nicola." } });
+  return { hooks: { PreToolUse: [{ matcher: "Agent|Task|Bash", hooks: [{ type: "command", command: `node ${JSON.stringify(percorsoScript)} freno || echo '${rifiuto}'` }] }] } };
+}
+
+/**
+ * Il resoconto della corsa di un capo, in `consegne/capo-reparto/`. Sopra la riga «Dettagli tecnici» sta solo
+ * il riassunto scritto dalla macchina, in parole semplici; sotto, i colleghi coi motivi del freno, i costi e la
+ * risposta del capo così come l'ha scritta (è una traccia: i lavori veri il capo li consegna nella sua cartella,
+ * e quelli passano il controllo dei testi come ogni consegna). Puro.
+ */
+export function resocontoCapo({ timbro, senior, tetto, lavoro, r, log }) {
+  const partite = r.chiamate.filter((c) => c.esito === "partita").length;
+  const fermate = r.chiamate.length - partite;
+  const euro = r.costo.toFixed(2).replace(".", ",");
+  return [
+    "---", `data: ${timbro}`, `capo: ${senior}`, `tetto: ${tetto}`, "---", "",
+    `# Il lavoro di @${senior} da capo reparto`, "",
+    `Questo è il resoconto di una corsa da capo reparto: cosa ha fatto il capo e quanto è costato.`,
+    `Il capo ha chiamato ${partite} ${partite === 1 ? "collega" : "colleghi"}, su ${tetto} permessi.${fermate ? ` Il freno ha fermato ${fermate === 1 ? "un'altra chiamata" : `altre ${fermate} chiamate`}.` : ""}`,
+    `In tutto è costato ${euro} dollari, capo e colleghi insieme.`,
+    `Esito: ${r.ok ? "chiuso" : "non chiuso, da guardare"}.`, "",
+    "---", "", "**Dettagli tecnici**", "",
+    `- Il lavoro chiesto: ${lavoro}`,
+    ...(r.chiamate.length ? r.chiamate.map((c) => `- @${c.collega} — ${c.esito}${c.cosa ? ` · ${c.cosa}` : ""}${c.motivo ? ` · ${c.motivo}` : ""}`) : ["- nessun collega chiamato"]),
+    `- ${Math.round(r.token / 1000)} mila token (modelli: ${r.modelli.join(", ") || "?"}). Traccia: ${log} (cartella temporanea: sparisce al riavvio).`,
+    "", "Risposta del capo, così come l'ha scritta:", "", "```text", r.testo || "(nessun testo finale)", "```", "",
+  ].join("\n");
 }
 
 /** Riassunto di una corsa del capo dal suo flusso stream-json. Pura. */
@@ -386,14 +414,7 @@ async function corriCapo({ senior, lavoro, modello, tetto, minuti, stampa }) {
   const r = riassuntoCorsa(righe);
   const consegna = join(RADICE, "consegne", "capo-reparto", `${nomeFile}.md`);
   mkdirSync(dirname(consegna), { recursive: true });
-  writeFileSync(consegna, [
-    "---", `data: ${timbro}`, `capo: ${senior}`, `tetto: ${tetto}`, "---", "",
-    `# @${senior} da capo reparto`, "", `**Il lavoro:** ${lavoro}`, "",
-    "## I colleghi chiamati", "",
-    ...(r.chiamate.length ? r.chiamate.map((c) => `- @${c.collega} — ${c.esito}${c.cosa ? ` · ${c.cosa}` : ""}${c.motivo ? ` · ${c.motivo}` : ""}`) : ["- nessuno"]),
-    "", `Costo: ${r.costo.toFixed(2)} $ · ${Math.round(r.token / 1000)} mila token, capo e colleghi insieme (modelli: ${r.modelli.join(", ") || "?"}). Traccia completa: ${log} (cartella temporanea: sparisce al riavvio).`,
-    "", "## La consegna del capo", "", r.testo || "(nessun testo finale)", "",
-  ].join("\n"));
+  writeFileSync(consegna, resocontoCapo({ timbro, senior, tetto, lavoro, r, log }));
   console.log(`${r.ok ? "✅" : "❌"} fine · colleghi chiamati: ${r.chiamate.map((c) => `@${c.collega} (${c.esito})`).join(", ") || "nessuno"} · ${r.costo.toFixed(2)} $ · ${Math.round(r.token / 1000)} mila token`);
   console.log(`   consegna: ${consegna}`);
   return r.ok ? 0 : 1;

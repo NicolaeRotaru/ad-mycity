@@ -33204,6 +33204,69 @@
         "nota": "La prova col compito di Nicola va aggiunta con la riparazione. Oggi le prove passano anche col difetto: non usarle per chiudere la scheda."
       },
       "impatto_crescita": "nessuno diretto"
+    },
+    {
+      "nato_come": "scoperta",
+      "stato": "aperto",
+      "nato": "2026-12-11 18:16",
+      "dimensione": "rischio-sicurezza-se",
+      "id": "AR-1495",
+      "nato_da": "terzo collaudo lente A di cervello/colleghi.mjs, 2026-12-11",
+      "titolo": "Il lettore delle richieste perde il secondo collega scritto sotto una riga «CHIEDO A» già piena",
+      "gravita": "grave",
+      "origine": "terzo collaudo lente A dei senior che chiamano i colleghi, 2026-12-11 (terzo rosso sullo stesso pezzo: decide Nicola)",
+      "dove": "cervello/colleghi.mjs, estraiRichieste (leggiPezzo e il ramo con la riga piena)",
+      "descrizione": "«🤝 CHIEDO A: @legale-privacy · …» seguita da «- @finanza · …» sotto, oppure due colleghi sulla stessa riga separati da «·»: estrai legge il primo e perde il secondo senza avvisare (exit 0, «1 da svegliare»).",
+      "impatto": "Una richiesta d'aiuto di un senior aiutante non arriva all'AD: il collega non viene svegliato e nessuno lo sa.",
+      "causa_radice": "Il lettore insegue le forme una per una (grassetto, elenco sotto la riga vuota, ora elenco sotto la riga piena): ogni giro di collaudo ne trova una nuova.",
+      "fix_proposto": "Semplifica (proposto a Nicola): una rete per cui ogni @nome di un senior vero nella zona della richiesta, non letto, esce fra le scartate col motivo. In alternativa restringi: estrai resta un aiuto a mano, dichiarato non affidabile sulle forme libere.",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Terzo rosso del collaudo: semplifica, restringi o continua lo sceglie Nicola. Dopo la scelta, la prova va in cervello/test/i-senior-chiamano-i-colleghi.test.mjs coi casi A-D del collaudo."
+      },
+      "impatto_crescita": "indiretto: è debito della macchina, nessun negozio ne risente oggi; un collega chiesto e perso fa rifare un giro a mano"
+    },
+    {
+      "nato_come": "scoperta",
+      "stato": "aperto",
+      "nato": "2026-12-11 18:16",
+      "dimensione": "rischio-sicurezza-se",
+      "id": "AR-1496",
+      "nato_da": "secondo collaudo lente B di cervello/colleghi.mjs, 2026-12-11",
+      "titolo": "Il capo reparto eredita i controlli di fine lavoro della cartella e forse sposta l'ancora dell'AD",
+      "gravita": "minore",
+      "origine": "secondo collaudo lente B dei senior che chiamano i colleghi, 2026-12-11 (confidenza 60%, non fatto girare)",
+      "dove": "cervello/colleghi.mjs corriCapo (spawn con cwd nella radice del repo) · cervello/_tmp_stop-ancora.json",
+      "descrizione": "Il capo gira nella cartella del progetto e ne eredita tutti i controlli. Nella corsa vera dell'11/12 la sua consegna è andata quasi tutta a rispondere al controllo di fine lavoro sui file toccati da altri. Condivide l'ancora del controllo di fine lavoro con la sessione che lo lancia.",
+      "impatto": "Il capo spende parte del lavoro su un controllo che non è suo; se chiude pulito potrebbe restringere il controllo di fine lavoro dell'AD.",
+      "causa_radice": "Il capo è una sessione di Claude Code nella stessa cartella, con le stesse impostazioni di progetto.",
+      "fix_proposto": "Misurare prima con una corsa vera: se l'ancora si sposta, dare al capo un'ancora sua (variabile d'ambiente) o una cartella di lavoro dedicata.",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Serve una corsa vera di un capo (costa gettoni): confrontare cervello/_tmp_stop-ancora.json prima e dopo."
+      },
+      "impatto_crescita": "indiretto: è debito della macchina, tocca solo i file di lavoro del cervello"
+    },
+    {
+      "nato_come": "scoperta",
+      "stato": "aperto",
+      "nato": "2026-12-11 18:16",
+      "dimensione": "rischio-sicurezza-se",
+      "id": "AR-1497",
+      "nato_da": "collaudi lente A e B di cervello/colleghi.mjs, 2026-12-11",
+      "titolo": "Il freno del capo ferma anche comandi innocui che contengono la parola claude e -p",
+      "gravita": "minore",
+      "origine": "secondo e terzo collaudo dei senior che chiamano i colleghi, 2026-12-11",
+      "dove": "cervello/colleghi.mjs LANCIA_UN_CAPO",
+      "descrizione": "Dentro un capo il freno rifiuta «grep \"colleghi.mjs capo\" …», «echo claude && mkdir -p x», «git log --author claude -p», un heredoc con «claude -p». Il rifiuto è a voce alta e si aggira con Write.",
+      "impatto": "Un capo può vedersi negare un comando normale; non perde niente in silenzio.",
+      "causa_radice": "L'espressione guarda la parola ovunque nel comando, non solo in posizione di comando.",
+      "fix_proposto": "Restringere LANCIA_UN_CAPO alla posizione di comando (inizio, dopo ; && || | o $( ).",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "Minore: il rifiuto è visibile. Prova da aggiungere coi comandi del collaudo."
+      },
+      "impatto_crescita": "indiretto: è debito della macchina, al massimo un comando innocuo viene fermato e il capo lo rifà"
     }
   ],
   "meta": {

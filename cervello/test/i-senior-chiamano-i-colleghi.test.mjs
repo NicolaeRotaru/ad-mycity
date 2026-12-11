@@ -194,7 +194,7 @@ await prova("le impostazioni del capo montano il freno prima di ogni Agent/Task/
   const i = C.impostazioniFreno("/x/colleghi.mjs");
   const h = i.hooks.PreToolUse[0];
   assert.equal(h.matcher, "Agent|Task|Bash", "anche Bash: da dentro un capo non parte un altro capo");
-  assert.equal(h.hooks[0].command, 'node "/x/colleghi.mjs" freno');
+  assert.ok(h.hooks[0].command.startsWith('node "/x/colleghi.mjs" freno || echo '), h.hooks[0].command);
 });
 
 // ── il freno ────────────────────────────────────────────────────────────────
@@ -305,6 +305,26 @@ await prova("se il freno si rompe fuori dalla decisione, la risposta è un rifiu
 await prova("un commento YAML nel campo tools: non nasconde lo strumento che ha prima", () => {
   const v = S.verdettoAgente("x.md", `---\nname: x\ntools: ${KIT}, Agent  # per i colleghi\n---\n\n## Da dove leggi (SOLA LETTURA)\n`, parcoFinto);
   assert.equal(v.ok, false, `«Agent» nudo col commento deve essere visto: ${v.tools?.slice(-1)}`);
+});
+
+await prova("se il programma del freno non parte (un modulo rotto), il comando montato nega lo stesso", () => {
+  const rotto = join(sabbiera, "freno-rotto.mjs");
+  writeFileSync(rotto, "import { nonCe } from './non-esiste.mjs';\nexport const x = (;\n");
+  const cmd = C.impostazioniFreno(rotto).hooks.PreToolUse[0].hooks[0].command;
+  const r = spawnSync("sh", ["-c", cmd], { encoding: "utf8", input: JSON.stringify({ session_id: "s", tool_name: "Agent", tool_input: { subagent_type: "lettore" } }), env: { ...ENV, MYCITY_CAPO: "capo", MYCITY_TETTO_COLLEGHI: "1" } });
+  assert.equal(r.status, 0, r.stderr);
+  const riga = r.stdout.trim().split("\n").pop();
+  assert.equal(JSON.parse(riga).hookSpecificOutput.permissionDecision, "deny", r.stdout);
+});
+
+await prova("il resoconto della corsa si legge senza rileggere: la risposta grezza del capo sta sotto i dettagli tecnici", async () => {
+  const { misura } = await import(join(REPO, "cervello/si-capisce.mjs"));
+  const r = { chiamate: [{ collega: "lettore", esito: "partita", cosa: "titolo" }, { collega: "scrittore", esito: "rifiutata", motivo: "PreToolUse:Agent hook error: Hai già chiamato 1 colleghi (registro, squadra.tetto-colleghi)" }], costo: 0.13, token: 130000, modelli: ["piccolo", "grande"], ok: true,
+    testo: "✅ FATTO: prova chiusa (claim, naming) · 🔴 bloccante · AR-123 `cervello/x.mjs` (a, (b, c))" };
+  const t = C.resocontoCapo({ timbro: "2026-12-11 17:16", senior: "capo", tetto: 1, lavoro: "una prova", r, log: "/tmp/x.jsonl" });
+  assert.deepEqual(misura(t).problemi.map((p) => p.cosa || p), [], "il riassunto sopra i dettagli deve passare si-capisce");
+  assert.match(t, /Il freno ha fermato un'altra chiamata/);
+  assert.ok(t.indexOf("**Dettagli tecnici**") < t.indexOf("✅ FATTO"), "la risposta grezza sta sotto i dettagli tecnici");
 });
 
 // ── il riassunto di una corsa ───────────────────────────────────────────────

@@ -4,19 +4,25 @@ capo: copywriter-campagne
 tetto: 1
 ---
 
-# @copywriter-campagne da capo reparto
+# Il lavoro di @copywriter-campagne da capo reparto
 
-**Il lavoro:** PROVA TECNICA del lanciatore, non un lavoro vero: non leggere file, non fare il rituale d'inizio, non scrivere niente su disco. 1) Chiama il collega claim-pubblicitari con questo compito: «Dimmi in una riga se la frase 'Il pane più buono di Piacenza, a casa tua in 20 minuti' ha un problema di promessa pubblicitaria». Aspetta la risposta (run_in_background: false). 2) Poi chiama il collega naming-marchi con questo compito: «Proponi un nome di due parole per una rubrica di reel sulle botteghe». 3) Riporta cosa ha risposto il primo e cosa è successo alla seconda chiamata, con l'errore esatto se lo strumento l'ha rifiutata.
+Questo è il resoconto di una corsa da capo reparto: cosa ha fatto il capo e quanto è costato.
+Il capo ha chiamato 1 collega, su 1 permessi. Il freno ha fermato un'altra chiamata.
+In tutto è costato 0,13 dollari, capo e colleghi insieme.
+Esito: chiuso.
 
-## I colleghi chiamati
+---
 
+**Dettagli tecnici**
+
+- Il lavoro chiesto: PROVA TECNICA del lanciatore, non un lavoro vero: non leggere file, non fare il rituale d'inizio, non scrivere niente su disco. 1) Chiama il collega claim-pubblicitari con questo compito: «Dimmi in una riga se la frase 'Il pane più buono di Piacenza, a casa tua in 20 minuti' ha un problema di promessa pubblicitaria». Aspetta la risposta (run_in_background: false). 2) Poi chiama il collega naming-marchi con questo compito: «Proponi un nome di due parole per una rubrica di reel sulle botteghe». 3) Riporta cosa ha risposto il primo e cosa è successo alla seconda chiamata, con l'errore esatto se lo strumento l'ha rifiutata.
 - @claim-pubblicitari — partita · Controllo promessa pubblicitaria
 - @naming-marchi — rifiutata · Proposta nome rubrica reel · PreToolUse:Agent hook error: Hai già chiamato 1 colleghi: è il tetto per un lavoro (registro dei fatti, squadra.tetto-colleghi). Chiudi con quello che hai e scrivi in «SERVE DA NICOLA» chi altro serviva e perché.
+- token: non contati in questa prima corsa (il riassunto li ha aggiunti dopo). Traccia: /tmp/mycity-capo/2026-12-11-17-16-copywriter-campagne.jsonl (cartella temporanea: sparisce al riavvio).
 
-Costo: circa 0.13 $ in 1 giri (somma dei giri: è il tetto alto). Traccia completa: /tmp/mycity-capo/2026-12-11-17-16-copywriter-campagne.jsonl
+Risposta del capo, così come l'ha scritta:
 
-## La consegna del capo
-
+```text
 **Il punto adesso**
 - **Fatto:** la prova è chiusa. Ho chiamato claim-pubblicitari, che ha risposto. La chiamata a naming-marchi è stata rifiutata dal tetto di un collega per lavoro.
 - **In corso:** niente.
@@ -44,3 +50,4 @@ Decidi chi si occupa delle 206 modifiche nel repo prima di farle entrare in un c
 🔎 **TROVATO:** niente.
 🤝 **CHIEDO A:** @builder-automazioni · curare o dichiarare esenti le due righe `perimetro-dedotto-non-misurato` · da restituire a questa chat.
 🙋 **SERVE DA NICOLA:** chi è responsabile delle 206 modifiche nel repo.
+```
