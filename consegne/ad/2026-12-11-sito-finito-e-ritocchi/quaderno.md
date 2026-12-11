@@ -46,7 +46,10 @@ L'AD le ha prese per non fermare il lavoro. Nicola può cambiarle con una parola
 - Le prove passano tutte: 2935 file di prove, e i 45 controlli SQL del ritocco su un Postgres locale.
 - Ramo `claude/sito-finito-e-ritocchi` del sito, commit `afd65eb` e `8d62b5c`. Il testo della PR è pronto. La PR non è aperta: l'apertura l'ha fermata il controllo dei permessi della sessione, e serve un tuo sì.
 - Dopo l'unione: la migrazione `999zu` a mano, con la firma di Nicola. Poi un «Rifai» vero su Pane Quotidiano, per vedere le foto vere nella striscia.
-- Nel registro, fuori da questo lavoro: tavolozza e momenti ripuliti in silenzio (ereditato); un ritocco che può restare «in corso» per sempre; una prova SQL già rossa su main.
+- Nel registro ho scritto tre difetti piccoli, fuori da questo lavoro.
+  - Il sito cambia una tavolozza sconosciuta senza dirlo. Era così anche prima.
+  - Un ritocco può restare «in corso» per sempre, se la sua lettura cade per più di 45 minuti.
+  - Una prova del database era già rossa sul codice di partenza.
 
 ---
 Dettagli tecnici: sessione del lavoro `session_015BmpnY56mf8sn4n43cv9ZF` · costruttore `lib/agenzia/sito-finito/costruisci.ts` (striscia con almeno 4 foto, `latoDisegnato` su foto[2]) · foto da `store_media` in `leggi.ts`.
