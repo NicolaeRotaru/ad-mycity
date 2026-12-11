@@ -50,7 +50,7 @@ export async function pubblica(voce, ctx) {
   if (N8N) {
     const r = await postJSON(N8N, { "Content-Type": "application/json" }, { canale: "instagram", testo, mediaRef: voce.mediaRef, fonte: "autopilot" });
     logRiga(true, "instagram", r.ok ? "inviato a n8n" : `errore ${r.status}`);
-    return esito("instagram", r.ok ? "inviato" : "errore", r.ok ? "via n8n" : `${r.status} ${r.text}`);
+    return esito("instagram", r.ok ? "inviato" : "errore", r.ok ? "via n8n" : `${r.status} ${r.text}`, r);
   }
 
   // Passo 1: crea il media container.
@@ -64,5 +64,5 @@ export async function pubblica(voce, ctx) {
   // Passo 2: pubblica il container.
   const p = await postJSON(`${GRAPH}/${IG}/media_publish`, { "Content-Type": "application/json" }, { creation_id: creationId, access_token: TOKEN });
   logRiga(true, "instagram", p.ok ? "pubblicato" : `errore publish ${p.status}`);
-  return esito("instagram", p.ok ? "inviato" : "errore", p.ok ? "" : `${p.status} ${p.text}`);
+  return esito("instagram", p.ok ? "inviato" : "errore", p.ok ? "" : `${p.status} ${p.text}`, p);
 }

@@ -3125,7 +3125,7 @@
    "file": "cervello/gate-pubblicazione.sh",
    "cerca": "      echo \"[$_ts] ⛔ PUSH ANNULLATO: dopo il rebase HEAD è su «${ramo:-?}», non su «$branch» (AR-396).\" >&2\n      return 1",
    "sostituisci": "      echo \"[$_ts] (mutante) ignoro il ramo staccato\" >&2",
-   "test": "cervello/test/ramo-staccato-dopo-il-controllo.bats"
+   "test": "cervello/test/ramo-staccato-prima-del-push.test.mjs"
   },
   {
    "lotto": 40,
@@ -3554,7 +3554,7 @@
    "file": "cervello/peso-contesto.mjs",
    "cerca": "  const tutti = [...new Set([...perimetro, ...daTetti])].sort();",
    "sostituisci": "  const tutti = [...daTetti].sort();",
-   "test": "cervello/test/c5-perimetro-e-ritmo.test.mjs"
+   "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs"
   },
   {
    "lotto": 41,
@@ -3951,7 +3951,7 @@
    "difetto": "AR-651",
    "nome": "rimettendo il calcolo che ignora il numero più alto del giorno diventano rossi tre casi (il buco nella numerazione, la lista in disordine, e le due scritture di fila sulla copia dell'archivio vero che tornano a partire da uno) — verificato applicando la mutazione, lanciando il test e rimettendo a posto",
    "file": "cervello/lezione-nuova.mjs",
-   "cerca": "    if (Number.isFinite(n) && n > massimo) massimo = n;",
+   "cerca": "    if (n !== null && n > massimo) massimo = n;",
    "sostituisci": "    if (false) massimo = n;",
    "test": "cervello/test/porta-delle-lezioni.test.mjs"
   },
@@ -4771,9 +4771,9 @@
    "lotto": 44,
    "difetto": "AR-208",
    "nome": "AR-208: il cuore del fix rimesso com'era col difetto",
-   "file": "cervello/consenso-azione.mjs",
-   "cerca": "  if (usato >= soglia && speso > 0) {",
-   "sostituisci": "  if (false) {",
+   "file": "cervello/tetto-budget.mjs",
+   "cerca": "  const stop = usato >= soglia && speso > 0;",
+   "sostituisci": "  const stop = false;",
    "test": "cervello/test/c7-freni-che-fermano-davvero.test.mjs"
   },
   {
@@ -4907,8 +4907,8 @@
    "difetto": "AR-755",
    "nome": "il conteggio torna a guardare solo l'inizio turno, e il testo arrivato da main torna a essere mio",
    "file": "cervello/cancello-stop.mjs",
-   "cerca": "  const prima = Math.max(aInizioTurno ?? 0, suMain ?? 0);",
-   "sostituisci": "  const prima = aInizioTurno ?? 0;",
+   "cerca": "    const { nati, ereditati } = puntiNati(m.problemi, puntiDi(t.contenutoPrima), puntiDi(t.contenutoSuMain));",
+   "sostituisci": "    const { nati, ereditati } = puntiNati(m.problemi, puntiDi(t.contenutoPrima));",
    "test": "cervello/test/cancello-stop.test.mjs"
   },
   {
@@ -5557,8 +5557,8 @@
    "difetto": "AR-072",
    "nome": "l autopilot torna a pubblicare da solo i gialli in LIVE: post pubblici sul brand senza firma",
    "file": "cervello/autopilot.mjs",
-   "cerca": "    if (LIVE && effettivo !== \"🟢\") {",
-   "sostituisci": "    if (LIVE && effettivo === \"🔴\") {",
+   "cerca": "  if (effettivo !== \"🟢\") return { azione: \"firma\", effettivo, motivo: `colore ${effettivo}` };",
+   "sostituisci": "  if (effettivo === \"🔴\") return { azione: \"firma\", effettivo, motivo: `colore ${effettivo}` };",
    "test": "cervello/test/il-semaforo-che-lascia-passare.test.mjs"
   },
   {
@@ -5581,8 +5581,8 @@
    "difetto": "AR-076",
    "nome": "un giallo fermato torna a sparire in silenzio: nessuna card in coda, nessun motivo",
    "file": "cervello/autopilot.mjs",
-   "cerca": "      const ok = accoda(voce);",
-   "sostituisci": "      const ok = true;",
+   "cerca": "          const ok = accoda(voce, { perche: d.azione, motivo: perche });",
+   "sostituisci": "          const ok = true;",
    "test": "cervello/test/il-semaforo-che-lascia-passare.test.mjs"
   },
   {
@@ -5605,7 +5605,7 @@
    "difetto": "AR-077",
    "nome": "la soglia di STOP del budget torna a essere prosa: nessun numero configurabile",
    "file": "cervello/sentinella-budget.mjs",
-   "cerca": "  const soglia = cfg && typeof cfg.soglia_stop === \"number\" ? cfg.soglia_stop : 1.0;",
+   "cerca": "  const soglia = sogliaStop(cfg);",
    "sostituisci": "  const soglia = 1.0; // soglia_stop non piu letta",
    "test": "cervello/test/il-semaforo-che-lascia-passare.test.mjs"
   },
@@ -9450,8 +9450,8 @@
    "difetto": "AR-959",
    "nome": "il guardiano calcola la baseline cieca ma non la porta nell'uscita: il rosso del giorno stesso resta una riga nel rapporto",
    "file": "cervello/stampo-check.mjs",
-   "cerca": "  const rc = codiceUscita({ cieco: baselineLetta ? 0 : 1, nuovi: regressioni.length + cieca.length });",
-   "sostituisci": "  const rc = codiceUscita({ cieco: baselineLetta ? 0 : 1, nuovi: regressioni.length });",
+   "cerca": "  const rc = codiceUscita({ cieco: baselineLetta && archetipiLetti ? 0 : 1, nuovi: regressioni.length + cieca.length + fuoriRientro.length });",
+   "sostituisci": "  const rc = codiceUscita({ cieco: baselineLetta && archetipiLetti ? 0 : 1, nuovi: regressioni.length + fuoriRientro.length });",
    "test": "cervello/test/un-quaderno-una-casa.test.mjs"
   },
   {
@@ -14710,6 +14710,1416 @@
   "perche_conta": "Nella prova del 10/12 i senior chiamavano giallo un messaggio a un negozio perché lo diceva il loro mansionario: la prova deve vedere la riga vecchia se torna."
  },
  {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-210",
+  "nome": "il freno d'onestà dello scheduler viene tolto: il testo disonesto esce dalla porta dell'autopilota",
+  "file": "cervello/autopilot.mjs",
+  "cerca": "  if (!o?.ok) return { azione: \"correggi\", effettivo, motivo: o?.motivo || \"il controllo d'onestà non ha dato un verdetto\" };",
+  "sostituisci": "",
+  "test": "cervello/test/autopilota-onesta-porte.test.mjs",
+  "perche_conta": "toglie il freno d'onestà dallo scheduler: un numero inventato su un canale verde arriva alla mano, e su un giallo diventa una card «Pubblicare» invece di «Correggere»"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-210",
+  "nome": "la guardia d'onestà sparisce dalla porta dei publisher",
+  "file": "cervello/publishers/index.mjs",
+  "cerca": "[k, conGuardiaOnesta(k, mano)]",
+  "sostituisci": "[k, mano]",
+  "test": "cervello/test/autopilota-onesta-porte.test.mjs",
+  "perche_conta": "toglie la guardia dalla PORTA: chi importa PUBLISHERS senza passare dall'autopilota pubblica un testo che il controllo boccia, e l'elenco delle porte deve vederla priva"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-210",
+  "nome": "lo scheduler usa anche le porte prive di guardie",
+  "file": "cervello/autopilot.mjs",
+  "cerca": "guardieMancanti: prive.get(k) || [],",
+  "sostituisci": "guardieMancanti: [],",
+  "test": "cervello/test/autopilota-onesta-porte.test.mjs",
+  "perche_conta": "lo scheduler smette di guardare l'elenco delle porte: una porta nuova senza guardia viene usata lo stesso"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-386",
+  "nome": "l'accodamento torna dentro il ramo LIVE: in prova a vuoto le proposte spariscono",
+  "file": "cervello/autopilot.mjs",
+  "cerca": "        if (d.azione === \"correggi\" || d.azione === \"firma\") {",
+  "sostituisci": "        if (live && (d.azione === \"correggi\" || d.azione === \"firma\")) {",
+  "test": "cervello/test/autopilota-accoda-in-prova.test.mjs",
+  "perche_conta": "rimette l'accodamento dentro LIVE (la forma esatta di AR-386): in prova a vuoto le sei voci del calendario vero non arrivano più in coda"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-386",
+  "nome": "la voce accodata non porta più il segno: la card si riscrive a ogni giro",
+  "file": "cervello/autopilot.mjs",
+  "cerca": "          if (giaAccodata(voce, impronta)) {",
+  "sostituisci": "          if (false) {",
+  "test": "cervello/test/autopilota-accoda-in-prova.test.mjs",
+  "perche_conta": "toglie il segno «accodata»: la stessa card si riscrive a ogni giro e la coda si riempie di doppioni"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-398",
+  "nome": "il calendario non si salva più dopo ogni invio: un'interruzione fa ripubblicare",
+  "file": "cervello/autopilot.mjs",
+  "cerca": "          if (!salva(voce)) {",
+  "sostituisci": "          if (false) {",
+  "test": "cervello/test/autopilota-interruzione.test.mjs",
+  "perche_conta": "toglie il salvataggio dopo ogni invio: il processo ucciso a metà lascia «programmato» una voce già uscita, e il giro dopo la rimanda"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-398",
+  "nome": "un errore della mano uccide di nuovo il giro",
+  "file": "cervello/autopilot.mjs",
+  "cerca": "          r = { canale: voce.canale, stato: \"errore\", dettaglio: `il publisher è andato in errore: ${e?.message || e}` };",
+  "sostituisci": "          throw e;",
+  "test": "cervello/test/autopilota-interruzione.test.mjs",
+  "perche_conta": "un'eccezione della mano torna a uccidere il giro invece di diventare un esito «errore»"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-398",
+  "nome": "il lock sparisce: due giri insieme pubblicano due volte",
+  "file": "cervello/autopilot.mjs",
+  "cerca": "  if (!lock.ok) {",
+  "sostituisci": "  if (false) {",
+  "test": "cervello/test/autopilota-interruzione.test.mjs",
+  "perche_conta": "toglie il lock: due giri insieme pubblicano due volte le stesse voci"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-398",
+  "nome": "il fetch condiviso perde il tempo massimo",
+  "file": "cervello/publishers/_comune.mjs",
+  "cerca": ", signal: AbortSignal.timeout(ms) });",
+  "sostituisci": " });",
+  "test": "cervello/test/autopilota-interruzione.test.mjs",
+  "perche_conta": "toglie il tempo massimo dal fetch condiviso: un server muto tiene lo scheduler appeso per sempre"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-193",
+  "nome": "un KPI nuovo senza fonte del dato passa",
+  "file": "cervello/glossario-kpi-check.mjs",
+  "cerca": "      else no(\"senza-fonte\", id,",
+  "sostituisci": "      else if (false) no(\"senza-fonte\", id,",
+  "test": "cervello/test/kpi-fonte-del-dato.test.mjs",
+  "perche_conta": "un KPI nuovo senza fonte del dato torna a passare: il debito si allarga senza che nessuno lo veda"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-193",
+  "nome": "la regola della fonte non gira più nel guardiano vero",
+  "file": "cervello/glossario-kpi-check.mjs",
+  "cerca": "  const fonti = fontiDeiKpi({ registro, fontiLette: esposti.cruscotto?.ok ? [...FONTI_LETTE] : null });",
+  "sostituisci": "  const fonti = { problemi: [], debito: [], tetto: 0 };",
+  "test": "cervello/test/kpi-fonte-del-dato.test.mjs",
+  "perche_conta": "la riga di comando non esegue più la regola della fonte: il guardiano vero torna a controllare solo la presenza dei numeri"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-193",
+  "nome": "la vetrina non registra più le fonti lette",
+  "file": "cervello/glossario-kpi-check.mjs",
+  "cerca": "      FONTI_LETTE.add(`${u.origin === HOST_MEMORIA ? \"supabase-memoria\" : \"supabase-marketplace\"}:${tabella}`);",
+  "sostituisci": "",
+  "test": "cervello/test/kpi-fonte-del-dato.test.mjs",
+  "perche_conta": "la vetrina non registra più cosa legge: la fonte dichiarata non si misura più, e una tabella vera risulta «mai letta»"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-193",
+  "nome": "il tetto dei KPI senza fonte smette di scendere",
+  "file": "cervello/glossario-kpi-check.mjs",
+  "cerca": "    if (leggibile && eredi.has(id)) {",
+  "sostituisci": "    if (false) {",
+  "test": "cervello/test/kpi-fonte-del-dato.test.mjs",
+  "perche_conta": "il tetto non scende più: un KPI del debito che riceve la fonte resta nell'elenco, e potrà perderla di nuovo senza rosso"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-193",
+  "nome": "il riferimento del post uscito non si salva più",
+  "file": "cervello/autopilot.mjs",
+  "cerca": "          if (r.riferimento) voce.riferimento = String(r.riferimento);",
+  "sostituisci": "",
+  "test": "cervello/test/kpi-fonte-del-dato.test.mjs",
+  "perche_conta": "il post uscito non porta più il suo riferimento: il suo risultato non si potrà mai leggere"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-737",
+  "nome": "AR-737: il push finale torna alla catena rebase || abort || true",
+  "file": "cervello/vps/aggiorna-cervello.sh",
+  "cerca": "  if _tentativo=\"$(SCRIPT_DIR=\"$REPO/cervello\" pubblica_memoria \"$url\" \"$branch\" 3)\"; then",
+  "sostituisci": "  if git fetch \"$url\" \"$branch\" 2>/dev/null && { git \"${GIT_ID[@]}\" rebase FETCH_HEAD 2>/dev/null || git rebase --abort 2>/dev/null || true; } && git push \"$url\" \"HEAD:${branch}\" 2>/dev/null; then",
+  "test": "cervello/test/allineamento-push-a-meta-rebase.test.mjs",
+  "perche_conta": "È il punto della scheda: con la catena vecchia il push parte a metà rebase e il copione scrive «pubblicati»; il caso ② diventa rosso."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-737",
+  "nome": "AR-737: il ciclo dei commit pendenti scavalca il freno al confine dell'atto",
+  "file": "cervello/vps/aggiorna-cervello.sh",
+  "cerca": "      if ! pronto_per_il_push \"$_rb_rc\" \"$_rb_abort\"; then",
+  "sostituisci": "      if false; then",
+  "test": "cervello/test/allineamento-push-a-meta-rebase.test.mjs",
+  "perche_conta": "È l'altra strada verso main: senza freno un abort fallito pubblica il primo commit della pila da solo; il caso ① diventa rosso."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-737",
+  "nome": "AR-737: la classificazione del rebase dice sempre «si può pubblicare»",
+  "file": "cervello/gate-pubblicazione.sh",
+  "cerca": "  if [ -n \"$dec\" ] && printf '%s' \"$dec\" | grep -q '\"puoiPushare\":true'; then",
+  "sostituisci": "  if true; then",
+  "test": "cervello/test/push-albero-sporco.test.mjs",
+  "perche_conta": "È la casa unica della decisione usata da tutti e due i cicli; la prova col git che risponde sempre «main» la vede da sola (8/10)."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-738",
+  "nome": "AR-738: il push finale fallito torna a non uscire",
+  "file": "cervello/vps/aggiorna-cervello.sh",
+  "cerca": "    exit \"$_rc_finale\"",
+  "sostituisci": "    : \"$_rc_finale\"",
+  "test": "cervello/test/allineamento-push-finale-che-fallisce.test.mjs",
+  "perche_conta": "È il cuore del fix: senza l'uscita con 5 il copione arriva a «completato» ed esce 0, e watch-main segna lo SHA."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-396",
+  "nome": "AR-396: il ricontrollo del ramo spostato in testa al ciclo, prima del fetch e del rebase",
+  "file": "cervello/gate-pubblicazione.sh",
+  "cerca": "    if \"${T[@]}\" git fetch \"$url\" \"$branch\" >/dev/null 2>&1; then\n      # AR-396/AR-737 — tre esiti del rebase, letti tutti: li classifica `rebase_ancora_pubblicabile`\n      # (qui sopra), la stessa funzione che usa il ciclo dei commit pendenti di aggiorna-cervello.sh.\n      local _rb_rc=0 _rb_abort=\"\"\n      git ${GIT_ID[@]+\"${GIT_ID[@]}\"} rebase FETCH_HEAD >/dev/null 2>&1 || _rb_rc=$?\n      if [ \"$_rb_rc\" -ne 0 ]; then\n        _rb_abort=0\n        git rebase --abort >/dev/null 2>&1 || _rb_abort=$?\n        rebase_ancora_pubblicabile \"$_rb_rc\" \"$_rb_abort\" || return 1\n      fi\n    else\n      echo \"[$_ts] WARN: fetch non riuscito o oltre ${gt}s (tentativo $i) — provo comunque il push.\" >&2\n    fi\n    # AR-396 — il ricontrollo del RAMO al CONFINE DELL'ATTO. Il commento di questa funzione lo\n    # dichiarava da sempre («subito prima del push, perché fra il gate e il push passano un commit e\n    # un rebase») ma la chiamata stava FUORI dal ciclo, cioè prima del fetch e del rebase: la prova\n    # che ha chiuso AR-297/AR-315 cercava la presenza del controllo, non la sua posizione.\n    ramo=\"$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)\"\n    if ! ramo_ammesso \"$ramo\" \"$branch\"; then\n      echo \"[$_ts] ⛔ PUSH ANNULLATO: dopo il rebase HEAD è su «${ramo:-?}», non su «$branch» (AR-396).\" >&2\n      return 1\n    fi\n",
+  "sostituisci": "    # AR-396 — il ricontrollo del RAMO al CONFINE DELL'ATTO. Il commento di questa funzione lo\n    # dichiarava da sempre («subito prima del push, perché fra il gate e il push passano un commit e\n    # un rebase») ma la chiamata stava FUORI dal ciclo, cioè prima del fetch e del rebase: la prova\n    # che ha chiuso AR-297/AR-315 cercava la presenza del controllo, non la sua posizione.\n    ramo=\"$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)\"\n    if ! ramo_ammesso \"$ramo\" \"$branch\"; then\n      echo \"[$_ts] ⛔ PUSH ANNULLATO: dopo il rebase HEAD è su «${ramo:-?}», non su «$branch» (AR-396).\" >&2\n      return 1\n    fi\n    if \"${T[@]}\" git fetch \"$url\" \"$branch\" >/dev/null 2>&1; then\n      # AR-396/AR-737 — tre esiti del rebase, letti tutti: li classifica `rebase_ancora_pubblicabile`\n      # (qui sopra), la stessa funzione che usa il ciclo dei commit pendenti di aggiorna-cervello.sh.\n      local _rb_rc=0 _rb_abort=\"\"\n      git ${GIT_ID[@]+\"${GIT_ID[@]}\"} rebase FETCH_HEAD >/dev/null 2>&1 || _rb_rc=$?\n      if [ \"$_rb_rc\" -ne 0 ]; then\n        _rb_abort=0\n        git rebase --abort >/dev/null 2>&1 || _rb_abort=$?\n        rebase_ancora_pubblicabile \"$_rb_rc\" \"$_rb_abort\" || return 1\n      fi\n    else\n      echo \"[$_ts] WARN: fetch non riuscito o oltre ${gt}s (tentativo $i) — provo comunque il push.\" >&2\n    fi\n",
+  "test": "cervello/test/ramo-staccato-prima-del-push.test.mjs",
+  "perche_conta": "È esattamente la mutazione con cui il verificatore del 4/12 ha smentito la chiusura: la prova vecchia restava verde, questa diventa rossa (il push parte da HEAD staccato e main avanza)."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-560",
+  "nome": "la base congelata torna: il collaudo misura dal punto memorizzato anche dopo che il ramo è stato riportato su un main più nuovo",
+  "file": "cervello/collaudo.mjs",
+  "cerca": "  if (scelta === comune || comuneDentroLaScelta) return { base: scelta, nota: null };",
+  "sostituisci": "  return { base: scelta, nota: null };",
+  "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
+  "perche_conta": "è la riga che fa salire la base all'antenato comune: senza, sei giorni di commit del server tornano a essere «lavoro mio da ricontrollare»"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-1018",
+  "nome": "il tetto del terzo rosso sparisce: il collaudo torna a ripetersi senza fine",
+  "file": "cervello/collaudo.mjs",
+  "cerca": "  if (rossi >= TETTO_GIRI_ROSSI) return { azione: \"tetto\", giro: registro.giro || rossi, rossi };",
+  "sostituisci": "  if (false) return { azione: \"tetto\", giro: registro.giro || rossi, rossi };",
+  "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
+  "perche_conta": "è il tetto stesso: senza, il quarto, quinto, sesto giro ripartono da soli"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-1018",
+  "nome": "dopo il tetto lo stesso pezzo riparte dal giro 1: il tetto diventa una pausa, non un tetto",
+  "file": "cervello/collaudo.mjs",
+  "cerca": "  if (fermo) return { azione: \"niente\" };",
+  "sostituisci": "  if (false) return { azione: \"niente\" };",
+  "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
+  "perche_conta": "senza questa riga il registro «tetto» non ferma niente e il ciclo ricomincia al «fatto» dopo"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-561",
+  "nome": "si torna al metro dei totali: una riga difficile passa se intanto sparisce un punto vecchio",
+  "file": "cervello/cancello-stop.mjs",
+  "cerca": "    if (!nati.length) continue;",
+  "sostituisci": "    if (m.problemi.length <= ereditati) continue;",
+  "test": "cervello/test/cancello-stop-solo-il-testo-aggiunto.test.mjs",
+  "perche_conta": "è esattamente il metro di prima: col saldo pari il debito nuovo torna invisibile"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-561",
+  "nome": "ogni punto del file diventa «nato adesso»: chi tocca STATO.md paga di nuovo il debito di tutti",
+  "file": "cervello/cancello-stop.mjs",
+  "cerca": "    if (n > (riferimento.get(firma) || 0)) nati.push(p);",
+  "sostituisci": "    nati.push(p);",
+  "test": "cervello/test/cancello-stop-solo-il-testo-aggiunto.test.mjs",
+  "perche_conta": "è il confronto con le basi: senza, il debito ereditato si addebita a chi tocca il file"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-797",
+  "nome": "due-case sganciato dal cancello: un passo nuovo può tornare a nascere rotto sul runner senza che nessuno lo veda",
+  "file": "cervello/cancello-lotto.mjs",
+  "cerca": "    passi.push(esegui(\"passi nuovi che nascono rotti sul runner\", \"node\", [\"cervello/due-case.mjs\"]));",
+  "sostituisci": "",
+  "test": "cervello/test/due-case-agganciato.test.mjs",
+  "perche_conta": "è l'aggancio stesso. La mutazione tocca il cancello, cioè l'atto, non lo script sorvegliato né i suoi import (scorciatoia B5)"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-798",
+  "nome": "puntatori-scollegati sganciato dal cancello: una prova che smette di guardare il suo difetto torna invisibile",
+  "file": "cervello/cancello-lotto.mjs",
+  "cerca": "    passi.push(esegui(\"prove che non nominano il difetto che dimostrano (tetto)\", \"node\", [\"cervello/puntatori-scollegati.mjs\"]));",
+  "sostituisci": "",
+  "test": "cervello/test/il-guardiano-agganciato-ferma-il-cancello.test.mjs",
+  "perche_conta": "è l'aggancio: senza, il guardiano torna indistinguibile da un guardiano assente"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-832",
+  "nome": "la casa spoglia torna a nascere ieri: il pre-lotto diventa un commit senza genitori e il passato sparisce",
+  "file": "cervello/due-case.mjs",
+  "cerca": "  const ramo = git(\"update-ref\", \"refs/heads/main\", preLotto);",
+  "sostituisci": "  preLotto = git(\"-c\", \"user.email=x@x\", \"-c\", \"user.name=x\", \"-c\", \"commit.gpgsign=false\", \"commit-tree\", `${preLotto}^{tree}`, \"-m\", \"nata ieri\").stdout.trim(); const ramo = git(\"update-ref\", \"refs/heads/main\", preLotto);",
+  "test": "cervello/test/due-case-agganciato.test.mjs",
+  "perche_conta": "è la cura: un passo che chiede di luglio torna a non trovare niente. Il caso è rosso sia col tampone vecchio (⚪) sia col nuovo (nasce rotto)"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-832",
+  "nome": "il tampone torna a valere per tutti: con la storia vera nella casa un passo cieco sul runner resta assolto",
+  "file": "cervello/due-case.mjs",
+  "cerca": "    if (!storiaVera) return {",
+  "sostituisci": "    return {",
+  "test": "cervello/test/due-case-agganciato.test.mjs",
+  "perche_conta": "senza questa condizione il ⚪ copre anche dove la cura c'è, e un 2 vero del runner non si accusa più"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-128",
+  "nome": "senza chiave la sentinella delle contestazioni torna a dirsi sana",
+  "file": "cervello/dispute-stripe.mjs",
+  "cerca": "      stato: STATO_DISPUTE.NON_CONFIGURATO,",
+  "sostituisci": "      stato: STATO_DISPUTE.SANO,",
+  "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
+  "perche_conta": "è la malattia del lotto: un sensore che non ha guardato contato come sano"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-128",
+  "nome": "la sentinella dei dati smette di accodare le contestazioni all'agente dispute",
+  "file": "cervello/sentinella-dati.mjs",
+  "cerca": "  for (const ev of eventiDispute(s.dispute)) eventi.push(ev);",
+  "sostituisci": "  void eventiDispute;",
+  "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
+  "perche_conta": "il codice delle dispute esisterebbe ma nessun evento arriverebbe all'agente: la riga in sentinelle.md tornerebbe l'unica difesa"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-128",
+  "nome": "le contestazioni da rispondere non vengono più riconosciute",
+  "file": "cervello/dispute-stripe.mjs",
+  "cerca": ".filter((d) => STATI_DA_RISPONDERE.has(String(d?.status)))",
+  "sostituisci": ".filter(() => false)",
+  "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
+  "perche_conta": "la scadenza passerebbe con la sentinella verde"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-192",
+  "nome": "il referto del sito oltre 14 giorni non accoda più il rilancio",
+  "file": "cervello/regole-sensori.mjs",
+  "cerca": "  if (verdetto.stato === STANTIO) {",
+  "sostituisci": "  if (false) {",
+  "test": "cervello/test/referto-sito-scade.test.mjs",
+  "perche_conta": "il prodotto torna una fotografia che invecchia senza limite"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-192",
+  "nome": "la sentinella dei dati smette di guardare l'età del referto del sito",
+  "file": "cervello/sentinella-dati.mjs",
+  "cerca": "    const ev = eventoRefertoSito(s.referto_sito);",
+  "sostituisci": "    const ev = null;",
+  "test": "cervello/test/referto-sito-scade.test.mjs",
+  "perche_conta": "la regola pura esisterebbe ma nessuno la chiamerebbe"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-283",
+  "nome": "le fonti non verificate tornano a contare fra le vive",
+  "file": "cervello/sentinella-fonti.mjs",
+  "cerca": "  const vive = risultati.filter((x) => x.stato === STATO_FONTE.VIVA);",
+  "sostituisci": "  const vive = risultati.filter((x) => x.stato !== STATO_FONTE.MORTA);",
+  "test": "cervello/test/fonte-saltata-non-e-viva.test.mjs",
+  "perche_conta": "è il 18/18 per definizione che il difetto denunciava"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-283",
+  "nome": "una fonte saltata torna a essere marcata viva",
+  "file": "cervello/sentinella-fonti.mjs",
+  "cerca": "      stato: STATO_FONTE.NON_VERIFICATA,\n      viva: null,",
+  "sostituisci": "      stato: STATO_FONTE.VIVA,\n      viva: true,",
+  "test": "cervello/test/fonte-saltata-non-e-viva.test.mjs",
+  "perche_conta": "la forma originale del difetto: skip_check → viva:true"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-588",
+  "nome": "basta nominare il sensore in una card qualunque per spegnere il guasto",
+  "file": "cervello/regole-sensori.mjs",
+  "cerca": "    if (String(testoCoda || \"\").includes(marcaSensoreCieco(nome))) continue;",
+  "sostituisci": "    if (String(testoCoda || \"\").includes(nome)) continue;",
+  "test": "cervello/test/occhio-guasto-senza-card.test.mjs",
+  "perche_conta": "la parola invece della card: un rosso senza padrone tornerebbe muto"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-588",
+  "nome": "il guardiano dei sensori spenti torna a scartare i guasti",
+  "file": "cervello/sensori-spenti-check.mjs",
+  "cerca": "  const orfani = cecitaOrfane(sensori, testoCoda, { aggiornato: cecita.aggiornato });",
+  "sostituisci": "  const orfani = [];",
+  "test": "cervello/test/occhio-guasto-senza-card.test.mjs",
+  "perche_conta": "è il guardiano chiamato dal giro con --accoda: senza, la card del sito giù non nasce"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-588",
+  "nome": "la sentinella dei dati torna a non vedere l'occhio guasto senza card",
+  "file": "cervello/sentinella-dati.mjs",
+  "cerca": "    const ev = eventoCecitaOrfana(s.occhi_guasti_orfani);",
+  "sostituisci": "    const ev = null;",
+  "test": "cervello/test/occhio-guasto-senza-card.test.mjs",
+  "perche_conta": "M2 guarda solo i sensori dati: l'uptime del sito tornerebbe invisibile"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-190",
+  "nome": "il burn stimato non viene più pubblicato",
+  "file": "cervello/sensore-cassa.mjs",
+  "cerca": "    burn_stimato_eur: stima?.eur_mese ?? null,",
+  "sostituisci": "    burn_stimato_eur: null,",
+  "test": "cervello/test/burn-stimato-con-fonte.test.mjs",
+  "perche_conta": "il runway torna a dipendere solo dal numero scritto a mano"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-190",
+  "nome": "una voce resta nella stima anche quando la sua fonte non la conferma più",
+  "file": "cervello/sensore-cassa.mjs",
+  "cerca": "else if (!fatti.get(String(f.fatto)).includes(String(f.cita)))",
+  "sostituisci": "else if (false)",
+  "test": "cervello/test/burn-stimato-con-fonte.test.mjs",
+  "perche_conta": "una cifra senza fonte entrerebbe nel numero mostrato a Nicola"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-190",
+  "nome": "la stima entra nel runway al posto del dichiarato",
+  "file": "cervello/sensore-cassa.mjs",
+  "cerca": "  const burnEur = burnMensile(burnRaw);",
+  "sostituisci": "  const burnEur = burnMensile(burnRaw) ?? stima?.eur_mese ?? null;",
+  "test": "cervello/test/burn-stimato-con-fonte.test.mjs",
+  "perche_conta": "un rosso di cassa potrebbe nascere da un numero mai confermato"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-190",
+  "nome": "la domanda a Nicola non parte più dopo 7 giorni",
+  "file": "cervello/sensore-cassa.mjs",
+  "cerca": "  return g >= giorni",
+  "sostituisci": "  return false",
+  "test": "cervello/test/burn-stimato-con-fonte.test.mjs",
+  "perche_conta": "la macchina tornerebbe a ripetere «non calcolabile» invece di chiedere con la stima in mano"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-748",
+  "nome": "la firma della cassa cieca torna fissa",
+  "file": "cervello/sentinella-dati.mjs",
+  "cerca": "      firma: `cieco:${rip.soglia}`,",
+  "sostituisci": "      firma: \"cieco\",",
+  "test": "cervello/test/domanda-che-cambia-parole.test.mjs",
+  "perche_conta": "il contatore passerebbe di nuovo da 256 a 406 senza un evento"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-748",
+  "nome": "la card della domanda non cambia più testo con le ripetizioni",
+  "file": "cervello/sensore-cassa.mjs",
+  "cerca": "  if (blocco.includes(marcaSoglia(soglia))) return { testo: coda, azione: \"invariata\" };",
+  "sostituisci": "  return { testo: coda, azione: \"invariata\" };",
+  "test": "cervello/test/domanda-che-cambia-parole.test.mjs",
+  "perche_conta": "«manca da 400 giri» resterebbe scritto «manca da 5 giri»"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-576",
+  "nome": "il trend torna a dire «=» qualunque sia il salto",
+  "file": "cervello/sonda-volano.mjs",
+  "cerca": "  if (Math.abs(delta) < soglia) return { trend: \"=\",",
+  "sostituisci": "  if (true) return { trend: \"=\",",
+  "test": "cervello/test/trend-salute-calcolato.test.mjs",
+  "perche_conta": "il precipizio da 45 a 4 con sopra scritto stabile"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-576",
+  "nome": "il trend si calcola sulla serie di prima, senza il punto di oggi",
+  "file": "cervello/sonda-volano.mjs",
+  "cerca": "  return { serie: nuova, scriviStorico: cambia, trend: trendSalute(nuova) };",
+  "sostituisci": "  return { serie: nuova, scriviStorico: cambia, trend: trendSalute(serie) };",
+  "test": "cervello/test/trend-salute-calcolato.test.mjs",
+  "perche_conta": "il trend arriverebbe sempre un giorno in ritardo, cioè proprio il giorno del crollo"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-576",
+  "nome": "due scale diverse tornano a confrontarsi",
+  "file": "cervello/sonda-volano.mjs",
+  "cerca": "  if (sa !== sb) {",
+  "sostituisci": "  if (false) {",
+  "test": "cervello/test/trend-salute-calcolato.test.mjs",
+  "perche_conta": "la serie che mischia due metri senza dirlo"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-576",
+  "nome": "un voto riportato da auto-fix torna a contare come osservazione",
+  "file": "cervello/sonda-volano.mjs",
+  "cerca": "  const misurato = (p) => p.voto_riportato !== true && p.voto_misurato !== false;",
+  "sostituisci": "  const misurato = () => true;",
+  "test": "cervello/test/trend-salute-calcolato.test.mjs",
+  "perche_conta": "un punto copiato coprirebbe il crollo con un «=» finto"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-728",
+  "nome": "i detti dei controlli smettono di passare dal misuratore",
+  "file": "cervello/salute.mjs",
+  "cerca": "    for (const p of misura(detto, opzioni).problemi || []) problemi.push(",
+  "sostituisci": "    for (const p of []) problemi.push(",
+  "test": "cervello/test/detti-della-visita-misurati.test.mjs",
+  "perche_conta": "il tetto resterebbe verde senza misurare niente"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-742",
+  "nome": "il numero dei commit forzati non entra più nel referto",
+  "file": "cervello/salute.mjs",
+  "cerca": "  if (forzature?.esito === \"ok\" || forzature?.esito === \"rotto\") {",
+  "sostituisci": "  if (false) {",
+  "test": "cervello/test/forzature-nel-referto.test.mjs",
+  "perche_conta": "il conto tornerebbe a vivere solo dentro .git"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-742",
+  "nome": "una forzatura recente non è più un rosso nel referto",
+  "file": "cervello/salute.mjs",
+  "cerca": "  if (recenti.length) {\n    return rotto(",
+  "sostituisci": "  if (false) {\n    return rotto(",
+  "test": "cervello/test/forzature-nel-referto.test.mjs",
+  "perche_conta": "la forzatura resterebbe una riga che nessuno nota"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-158",
+  "nome": "il giro torna alla frase fissa",
+  "file": "cervello/giro.sh",
+  "cerca": "NORTH_STAR_VINCOLO=\"$(vincolo_da_rc \"north-star-check.mjs\" \"$_north_rc\" \"$_north_righe\")\"",
+  "sostituisci": "NORTH_STAR_VINCOLO=\"$(vincolo_da_rc \"north-star-check.mjs\" \"$_north_rc\" \"⛔ NORTH STAR IN STALLO: questo giro produce SOLO azioni che avvicinano il 1° ordine pagato\")\"",
+  "test": "cervello/test/north-star-segue-la-fase.test.mjs",
+  "perche_conta": "è la malattia stessa: il vincolo scritto nel giro e non dal guardiano che conosce la fase"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-158",
+  "nome": "il guardiano ignora la fase tecnica",
+  "file": "cervello/north-star-check.mjs",
+  "cerca": "  if (f.fase === \"tecnica\") {",
+  "sostituisci": "  if (false) {",
+  "test": "cervello/test/north-star-segue-la-fase.test.mjs",
+  "perche_conta": "senza questo ramo il guardiano torna a dare l'ordine business anche in fase tecnica"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-158",
+  "nome": "la fase non è mai tecnica",
+  "file": "cervello/fase-dichiarata.mjs",
+  "cerca": "const tecnica = Number(adessoMs) <= fineMs;",
+  "sostituisci": "const tecnica = false;",
+  "test": "cervello/test/north-star-segue-la-fase.test.mjs",
+  "perche_conta": "è il punto dove la decisione di Nicola diventa un dato"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-184",
+  "nome": "il giro torna al rimedio di luglio",
+  "file": "cervello/giro.sh",
+  "cerca": "\"$_appr_rc\" \"$_appr_out",
+  "sostituisci": "\"$_appr_rc\" \"⛔ APPRENDIMENTO FERMO: promuovi a principio 2-3 lezioni mature con più evidenze",
+  "test": "cervello/test/vincolo-apprendimento-dai-problemi.test.mjs",
+  "perche_conta": "è il testo fisso che rendeva il vincolo ineseguibile"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-184",
+  "nome": "il vincolo perde i comandi",
+  "file": "cervello/apprendimento-guardiano.mjs",
+  "cerca": "`${i + 1}. ${a.testo}\\n   → si chiude così: ${a.comando}`",
+  "sostituisci": "`${i + 1}. ${a.testo}`",
+  "test": "cervello/test/vincolo-apprendimento-dai-problemi.test.mjs",
+  "perche_conta": "il fix chiesto è il comando accanto a ogni problema"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-133",
+  "nome": "la lente sul Pannello sparisce",
+  "file": ".claude/workflows/auto-radiografia.js",
+  "cerca": "{ key: 'superficie-decisionale', senior: 'qa',",
+  "sostituisci": "{ key: 'superficie-spenta', senior: 'qa',",
+  "test": "cervello/test/radiografia-guarda-la-faccia.test.mjs",
+  "perche_conta": "è la lente che mancava"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-133",
+  "nome": "il workflow torna a non compilare",
+  "file": ".claude/workflows/auto-radiografia.js",
+  "cerca": "Se non trovi nulla di reale, lista vuota.`,",
+  "sostituisci": "Se non trovi nulla di reale, lista vuota.` }),",
+  "test": "cervello/test/radiografia-guarda-la-faccia.test.mjs",
+  "perche_conta": "era il guasto vero: nessuna radiografia della macchina poteva partire"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-598",
+  "nome": "la radiografia totale ignora il freno",
+  "file": ".claude/workflows/radiografia-totale.js",
+  "cerca": "if (!FRENO || FRENO.fermo !== false) {",
+  "sostituisci": "if (false) {",
+  "test": "cervello/test/freno-su-ogni-porta.test.mjs",
+  "perche_conta": "è la porta che produce più difetti nuovi"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-598",
+  "nome": "il freno tirato non ferma più",
+  "file": "cervello/freno-ricerca.mjs",
+  "cerca": "  if (rc === 1) {",
+  "sostituisci": "  if (rc === 99) {",
+  "test": "cervello/test/freno-su-ogni-porta.test.mjs",
+  "perche_conta": "è la decisione condivisa da tutte le porte"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-598",
+  "nome": "un workflow chiede il freno per la porta sbagliata",
+  "file": ".claude/workflows/audit-pannello.js",
+  "cerca": "node cervello/freno-ricerca.mjs --porta audit-pannello --json",
+  "sostituisci": "node cervello/freno-ricerca.mjs --porta prediagnosi --json",
+  "test": "cervello/test/freno-su-ogni-porta.test.mjs",
+  "perche_conta": "una copia incollata con una porta di riparazione passerebbe sempre"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-745",
+  "nome": "la soglia non scatta mai",
+  "file": "cervello/sala-regole.mjs",
+  "cerca": "  if (quota >= soglia) {",
+  "sostituisci": "  if (quota > 1) {",
+  "test": "cervello/test/sala-monologo-diventa-vincolo.test.mjs",
+  "perche_conta": "è la conseguenza che mancava"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-745",
+  "nome": "il vincolo si calcola ma non arriva al motore",
+  "file": "cervello/giro.sh",
+  "cerca": "$SALA_VINCOLO\"",
+  "sostituisci": "\"",
+  "test": "cervello/test/sala-monologo-diventa-vincolo.test.mjs",
+  "perche_conta": "un vincolo scritto e non consegnato è la stessa malattia"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-726",
+  "nome": "gli aperti tornano dal meta",
+  "file": "cervello/sonda-volano.mjs",
+  "cerca": "const difettiAperti = contiCantiere.aperti;",
+  "sostituisci": "const difettiAperti = cantiere.meta?.aperti ?? 0;",
+  "test": "cervello/test/sonda-conta-dalla-lista.test.mjs",
+  "perche_conta": "è la riga della scheda"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-726",
+  "nome": "i chiusi tornano dal meta",
+  "file": "cervello/sonda-volano.mjs",
+  "cerca": "const difettiChiusi = contiCantiere.chiusi;",
+  "sostituisci": "const difettiChiusi = Number(cantiere.meta?.chiusi ?? 0);",
+  "test": "cervello/test/sonda-conta-dalla-lista.test.mjs",
+  "perche_conta": "seconda metà del fix"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-1439",
+  "nome": "supporto torna a chiamare giallo un messaggio a un cliente vero",
+  "file": ".claude/agents/supporto.md",
+  "cerca": "- Inviare messaggi a clienti reali è 🔴 come in CLAUDE.md",
+  "sostituisci": "- Inviare messaggi a clienti reali è 🟡 come in CLAUDE.md",
+  "test": "cervello/test/colore-messaggi-tutto-il-parco.test.mjs",
+  "perche_conta": "è la riga che il senior legge: se torna gialla, un messaggio a un cliente partirebbe senza firma"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-1439",
+  "nome": "reverse-logistics rimette il giallo sul contatto col cliente",
+  "file": ".claude/agents/reverse-logistics.md",
+  "cerca": "- **🔴 anche i messaggi**, come in CLAUDE.md: contattare il cliente o il negozio per chiarimenti o foto mancanti",
+  "sostituisci": "- **🟡 anche i messaggi**, come in CLAUDE.md: contattare il cliente o il negozio per chiarimenti o foto mancanti",
+  "test": "cervello/test/colore-messaggi-tutto-il-parco.test.mjs",
+  "perche_conta": "una delle otto righe corrette, nel mansionario non provato dal 10/12"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-289",
+  "nome": "togliere il blocco rientro spegne la scadenza dei kit",
+  "file": "cervello/stampo-check.mjs",
+  "cerca": "  const esigeRientro = baselineLetta && (!PARCO_FINTO || Object.prototype.hasOwnProperty.call(baseline, \"rientro\"));",
+  "sostituisci": "  const esigeRientro = baselineLetta && Object.prototype.hasOwnProperty.call(baseline, \"rientro\");",
+  "test": "cervello/test/debito-stampo-con-scadenza.test.mjs",
+  "perche_conta": "il campo alternativo: senza la riga, i nove kit fotocopia tornerebbero debito senza data"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-351",
+  "nome": "la data di rientro non scade mai",
+  "file": "cervello/stampo-metro.mjs",
+  "cerca": "    else if (data < adesso) fuori.push(",
+  "sostituisci": "    else if (false) fuori.push(",
+  "test": "cervello/test/debito-stampo-con-scadenza.test.mjs",
+  "perche_conta": "è il freno: senza, il debito torna un condono verde per sempre"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-351",
+  "nome": "«da assegnare» torna a valere come proprietario",
+  "file": "cervello/stampo-metro.mjs",
+  "cerca": "    if (!owner || owner === \"da assegnare\") fuori.push(",
+  "sostituisci": "    if (!owner) fuori.push(",
+  "test": "cervello/test/debito-stampo-con-scadenza.test.mjs",
+  "perche_conta": "il 4/12 tutti i gruppi dicevano «da assegnare» e il controllo li accettava"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-351",
+  "nome": "il guardiano calcola i gruppi scaduti ma non li porta nel codice d'uscita",
+  "file": "cervello/stampo-check.mjs",
+  "cerca": "nuovi: regressioni.length + cieca.length + fuoriRientro.length });",
+  "sostituisci": "nuovi: regressioni.length + cieca.length });",
+  "test": "cervello/test/debito-stampo-con-scadenza.test.mjs",
+  "perche_conta": "una misura che non arriva all'exit è una riga nel rapporto, non un freno"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-290",
+  "nome": "il guardiano non chiama più la misura della classe del senior",
+  "file": "cervello/stampo-check.mjs",
+  "cerca": "    d.push(...difettiArchetipo(n, testiAgenti[n], archetipi));",
+  "sostituisci": "    // (staccato)",
+  "test": "cervello/test/gusto-di-nicola-nei-dati.test.mjs",
+  "perche_conta": "un modulo importato e mai chiamato somiglia a una difesa attiva"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-290",
+  "nome": "un output-facing senza aggancio al Taste File passa",
+  "file": "cervello/stampo-metro.mjs",
+  "cerca": "  if (scheda.output_facing === true && !agganciaTaste(testo)) return [DIFETTO.TASTE_HOOK_ASSENTE];",
+  "sostituisci": "  if (false) return [DIFETTO.TASTE_HOOK_ASSENTE];",
+  "test": "cervello/test/gusto-di-nicola-nei-dati.test.mjs",
+  "perche_conta": "è la regola «chi lo usa» del Taste File, diventata misura"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-290",
+  "nome": "un senior nuovo nasce fuori dalla mappa senza che nessuno lo dica",
+  "file": "cervello/stampo-metro.mjs",
+  "cerca": "  if (!scheda) return [DIFETTO.SENIOR_SENZA_ARCHETIPO];",
+  "sostituisci": "  if (!scheda) return [];",
+  "test": "cervello/test/gusto-di-nicola-nei-dati.test.mjs",
+  "perche_conta": "così erano nati i 41 output-facing senza aggancio: fuori dalla regola"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-290",
+  "nome": "marketing perde il collegamento al Taste File",
+  "file": ".claude/agents/marketing.md",
+  "cerca": "anche contro il [[TASTE-FILE-NICOLA]]\n(`MyCity-Vault/07-Agenti/TASTE-FILE-NICOLA.md`)",
+  "sostituisci": "anche contro il gusto di Nicola",
+  "test": "cervello/test/gusto-di-nicola-nei-dati.test.mjs",
+  "perche_conta": "marketing è citato dal difetto: è il senior che il gusto non raggiungeva"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-584",
+  "nome": "il registro misura gli strumenti fuori contratto ma non li somma al drift",
+  "file": "cervello/agent-registry-check.mjs",
+  "cerca": "    strumentiFuori.length + // AR-584: strumenti che non rispettano l'accesso dichiarato",
+  "sostituisci": "    0 + // AR-584: (staccato)",
+  "test": "cervello/test/strumenti-seguono-il-contratto.test.mjs",
+  "perche_conta": "senza la somma il guardiano del giro resta verde con un lettore che scrive"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-584",
+  "nome": "chi legge e basta può riavere Write ed Edit",
+  "file": "cervello/agent-registry-check.mjs",
+  "cerca": "    if (contratto.accesso === \"legge\") {",
+  "sostituisci": "    if (false) {",
+  "test": "cervello/test/strumenti-seguono-il-contratto.test.mjs",
+  "perche_conta": "è la regola nei dati: senza, qa torna a poter scrivere nel worktree del collaudo"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-584",
+  "nome": "qa torna ad avere Write ed Edit",
+  "file": ".claude/agents/qa.md",
+  "cerca": "tools: Read, Grep, Glob, Bash, WebSearch, WebFetch, TodoWrite,",
+  "sostituisci": "tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch, TodoWrite,",
+  "test": "cervello/test/strumenti-seguono-il-contratto.test.mjs",
+  "perche_conta": "qa è il tipo_controlla di ondata-sito.js: «legge e basta»"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-200",
+  "nome": "la bilancia torna a pesare il solo file CLAUDE.md",
+  "file": "cervello/agent-registry-check.mjs",
+  "cerca": "  const caricato = testoCaricatoDalMotore(RADICE);",
+  "sostituisci": "  const caricato = { testo: testoManuale, file: [\"CLAUDE.md\"], importati: [] };",
+  "test": "cervello/test/manuale-pesato-come-lo-carica-il-motore.test.mjs",
+  "perche_conta": "è la falla del 4/12: una riga @import da 48.592 byte passava verde"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-200",
+  "nome": "la description copiata si vede nel rapporto ma non fa drift",
+  "file": "cervello/agent-registry-check.mjs",
+  "cerca": "    copiate.length + // AR-200: description di un senior ricopiata in ciò che il motore carica",
+  "sostituisci": "    0 + // AR-200: (staccato)",
+  "test": "cervello/test/manuale-pesato-come-lo-carica-il-motore.test.mjs",
+  "perche_conta": "il controllo chiesto dal fix deve arrivare al codice d'uscita"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-1024",
+  "nome": "la radice finta torna a pubblicare nella Cabina vera",
+  "file": "cervello/agent-registry-check.mjs",
+  "cerca": "  if (segnalePubblicabile()) {\n    await stampSegnale(",
+  "sostituisci": "  if (true) {\n    await stampSegnale(",
+  "test": "cervello/test/radice-finta-non-parla-alla-cabina.test.mjs",
+  "perche_conta": "il Pannello mostrerebbe a Nicola il drift di un repo inventato"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-199",
+  "nome": "la rotazione non si ferma al bersaglio e svuota il file fino al minimo",
+  "file": "cervello/peso-contesto.mjs",
+  "cerca": "    if (stima <= bersaglio) break;",
+  "sostituisci": "    if (stima <= 0) break;",
+  "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+  "perche_conta": "È la misura di quanto vecchio esce: sbagliata, toglie dagli occhi di Nicola il lavoro di ieri."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-199",
+  "nome": "il minimo di blocchi sparisce",
+  "file": "cervello/peso-contesto.mjs",
+  "cerca": "    if (n - esce.size <= minimo) break;",
+  "sostituisci": "    if (n - esce.size <= 0) break;",
+  "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+  "perche_conta": "Un file di stato senza nessun passaggio recente ha perso il suo contenuto, non è pulito."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-747",
+  "nome": "--aggiorna può alzare un tetto",
+  "file": "cervello/peso-contesto.mjs",
+  "cerca": "    else if (obiettivo < vecchio) { nuovi[f] = obiettivo; scesi.push(f); }",
+  "sostituisci": "    else { nuovi[f] = obiettivo; scesi.push(f); }",
+  "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+  "perche_conta": "Il tetto che risale è la scorciatoia 9: un file cresciuto si legittima da solo."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-747",
+  "nome": "il tetto nasce esatto, senza margine",
+  "file": "cervello/peso-contesto.mjs",
+  "cerca": "    const obiettivo = Math.ceil(base * (1 + margine));",
+  "sostituisci": "    const obiettivo = b;",
+  "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+  "perche_conta": "Senza respiro il guardiano suona alla prima scrittura legittima e si impara a spegnerlo."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-747",
+  "nome": "--scoperti esce sempre verde",
+  "file": "cervello/peso-contesto.mjs",
+  "cerca": "    process.exit(senza.length ? 1 : 0);",
+  "sostituisci": "    process.exit(0);",
+  "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+  "perche_conta": "È il freno che un cancello può agganciare: se non sa dire di no, il file nuovo resta scoperto in silenzio."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-808",
+  "nome": "il freno del cancello sui file che ruotano si spegne",
+  "file": "cervello/campo-visivo-memoria.mjs",
+  "cerca": "  if (daRuotare.length) {",
+  "sostituisci": "  if (false) {",
+  "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+  "perche_conta": "Senza, un file che sa ruotare torna fuori dal campo come «debito» contato sotto il tetto, e nessuno lo ruota."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-561",
+  "nome": "STATO ruota le note nuove invece delle vecchie",
+  "file": "cervello/peso-contesto.mjs",
+  "cerca": "  const vecchiPrima = forma === \"note-in-cima\" ? [...Array(n).keys()].reverse() : [...Array(n).keys()];",
+  "sostituisci": "  const vecchiPrima = [...Array(n).keys()];",
+  "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+  "perche_conta": "Su STATO il vecchio sta in fondo: sbagliare verso archivia proprio le note che Nicola legge oggi."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-561",
+  "nome": "il rimando di prima non si toglie",
+  "file": "cervello/peso-contesto.mjs",
+  "cerca": "  const pulito = originale.split(\"\\n\").filter((r) => !r.includes(MARCA_RIMANDO)).join(\"\\n\");",
+  "sostituisci": "  const pulito = originale;",
+  "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+  "perche_conta": "È la malattia di AR-850: un rimando in più a ogni passata, e alla seconda rotazione il controllo di integrità ferma tutto."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-622",
+  "nome": "la richiesta di revisione senza risposta va in archivio",
+  "file": "cervello/peso-contesto.mjs",
+  "cerca": "    if (trattieni(p.blocchi[i].join(\"\\n\"))) continue;\n",
+  "sostituisci": "",
+  "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+  "perche_conta": "Il segnale di AR-622 sparirebbe dal contatore nel momento in cui la Sala viene potata."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-622",
+  "nome": "il comando vero non trattiene la richiesta aperta",
+  "file": "cervello/peso-contesto.mjs",
+  "cerca": "      trattieni = (blocco) => rivediAperta(righeSala(blocco), aperte);",
+  "sostituisci": "      trattieni = () => false;",
+  "test": "cervello/test/la-memoria-che-ruota-da-sola.test.mjs",
+  "perche_conta": "La funzione pura protegge, ma il comando che gira davvero deve passarle la Sala."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-736",
+  "nome": "la riga tornata vuota torna in coda",
+  "file": "pannello/src/lib/testi-elenco.ts",
+  "cerca": "    if (r && typeof r.id === \"string\" && r.id) arrivati.add(r.id);",
+  "sostituisci": "    if (r && typeof r.id === \"string\" && r.id && (r as { risultato?: unknown }).risultato) arrivati.add(r.id);",
+  "test": "cervello/test/precarico-che-non-torna.test.mjs",
+  "perche_conta": "È il rovescio scritto nella scheda: un lavoro senza testo richiesto ogni otto secondi."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-736",
+  "nome": "anche le righe arrivate tornano in coda",
+  "file": "pannello/src/lib/testi-elenco.ts",
+  "cerca": "    if (typeof id !== \"string\" || !id || arrivati.has(id) || fuori.includes(id)) continue;",
+  "sostituisci": "    if (typeof id !== \"string\" || !id || fuori.includes(id)) continue;",
+  "test": "cervello/test/precarico-che-non-torna.test.mjs",
+  "perche_conta": "Senza il confronto con le arrivate, ogni riga si richiederebbe a ogni giro: il difetto opposto."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-727",
+  "nome": "AR-727: eChiuso del Pannello torna al confronto crudo e uno spazio attorno allo stato divide di nuovo i due totali",
+  "file": "pannello/src/lib/cantiere-snello.ts",
+  "cerca": "  return statoDi(d) === \"chiuso\";",
+  "sostituisci": "  return String(d?.stato ?? \"\") === \"chiuso\";",
+  "test": "cervello/test/parola-senza-padrone.test.mjs",
+  "perche_conta": "È la riga che allinea il Pannello al cervello: senza, una scheda con un refuso conta chiusa da una parte e da fare dall'altra."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-733",
+  "nome": "AR-733: numeroDiId torna ad accettare tutto quello che Number accetta («1e3», « 7 »)",
+  "file": "cervello/lezione-nuova.mjs",
+  "cerca": "  if (!/^[0-9]+$/.test(coda)) return null;",
+  "sostituisci": "",
+  "test": "cervello/test/numero-di-un-id.test.mjs",
+  "perche_conta": "È la regola stretta: senza, un id malformato nell'archivio fa saltare la numerazione del giorno."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-733",
+  "nome": "AR-733: numeroDiId accetta interi non esatti oltre 2^53",
+  "file": "cervello/lezione-nuova.mjs",
+  "cerca": "  return Number.isSafeInteger(n) ? n : null;",
+  "sostituisci": "  return n;",
+  "test": "cervello/test/numero-di-un-id.test.mjs",
+  "perche_conta": "Oltre 2^53 due suffissi diversi diventano lo stesso numero: la numerazione smette di essere affidabile."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-722",
+  "nome": "AR-722: senza il rifiuto oltre 2^53, con 2^53-1 e 2^53 nell'archivio si conia di nuovo 2^53",
+  "file": "cervello/lezione-nuova.mjs",
+  "cerca": "  if (!Number.isSafeInteger(prossimo)) {",
+  "sostituisci": "  if (false) {",
+  "test": "cervello/test/numero-di-un-id.test.mjs",
+  "perche_conta": "È l'unico punto in cui il doppione era ancora possibile dopo aver tolto il ciclo: la dimostrazione a forza bruta lo trova."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-734",
+  "nome": "AR-734: nessuna voce diventa mai «ripetuta» e la busta torna a ristampare tutto per intero",
+  "file": "cervello/sorvegliante.mjs",
+  "cerca": "    if (sale && n >= soglia) ripetute.push(",
+  "sostituisci": "    if (false) ripetute.push(",
+  "test": "cervello/test/allarme-ripetuto-sale.test.mjs",
+  "perche_conta": "È il punto in cui il contatore diventa una conseguenza: senza, N torna a essere un numero stampato e basta."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-734",
+  "nome": "AR-734: la voce ripetuta viene riassunta ma non sale di gradino",
+  "file": "cervello/sorvegliante.mjs",
+  "cerca": "gravita_prima: v.gravita, gravita: sale",
+  "sostituisci": "gravita_prima: v.gravita, gravita: v.gravita",
+  "test": "cervello/test/allarme-ripetuto-sale.test.mjs",
+  "perche_conta": "La scheda chiede che la differenza sia l'escalation, non il testo: un riassunto alla stessa gravità sarebbe solo meno rumore."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-734",
+  "nome": "AR-734: le voci ripetute tornano a occupare i quattro posti per intero e nascondono quella appena nata",
+  "file": "cervello/sorvegliante.mjs",
+  "cerca": "  const rossi = gravi(fresche);",
+  "sostituisci": "  const rossi = gravi(voci);",
+  "test": "cervello/test/allarme-ripetuto-sale.test.mjs",
+  "perche_conta": "È il danno vero misurato: una voce nuova che finisce in «…e altre 1» dietro allarmi vecchi."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-729",
+  "nome": "AR-729: il referto torna a dire solo il numero del repo, senza dichiarare quelle fuori",
+  "file": "cervello/guardiano-capacita.mjs",
+  "cerca": "  const fuori = sulDisco.filter((n) => !repo.has(n)).sort();",
+  "sostituisci": "  const fuori = [];",
+  "test": "cervello/test/skill-fuori-dal-repo-dichiarate.test.mjs",
+  "perche_conta": "È il conto che trasforma un «16» secco in «16 su 81, le altre non appartengono al repo»."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-729",
+  "nome": "AR-729: il guardiano vero smette di guardare il disco per la frase e dichiara «tutte del repo»",
+  "file": "cervello/guardiano-capacita.mjs",
+  "cerca": "sulDisco: cartelleSulDisco(SKILLS_DIR) });",
+  "sostituisci": "sulDisco: skillReali });",
+  "test": "cervello/test/skill-fuori-dal-repo-dichiarate.test.mjs",
+  "perche_conta": "La funzione pura giusta non basta se il guardiano vero non le passa il disco: questa mutazione la scollega."
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-588",
+  "nome": "il titolo torna a dire «non risponde da 219 giri» quando il controllo è fermo",
+  "file": "cervello/regole-sensori.mjs",
+  "cerca": "  if (o?.misura_vecchia) {",
+  "sostituisci": "  if (false) {",
+  "test": "cervello/test/occhio-guasto-senza-card.test.mjs",
+  "perche_conta": "il titolo è il testo grosso che Nicola legge: direbbe giù un sito che nessuno misura dal 16/11"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-588",
+  "nome": "un registro non riscritto da ore torna a passare per una misura di adesso",
+  "file": "cervello/regole-sensori.mjs",
+  "cerca": ": registroVecchio,",
+  "sostituisci": ": null,",
+  "test": "cervello/test/occhio-guasto-senza-card.test.mjs",
+  "perche_conta": "senza la nota «non misurato qui» il conto fermo tornerebbe a sembrare vivo"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-588",
+  "nome": "il generatore della card ignora che la misura è ferma",
+  "file": "cervello/sensori-spenti-check.mjs",
+  "cerca": "${titoloCardGuasto(o)} · ⏳ accodata",
+  "sostituisci": "${titoloCardGuasto({ ...o, misura_vecchia: null })} · ⏳ accodata",
+  "test": "cervello/test/occhio-guasto-senza-card.test.mjs",
+  "perche_conta": "è il punto che la regista ha dovuto correggere a mano nella card #340 (nata come #339: il numero era già stato preso da una card di main, archiviata)"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-742",
+  "nome": "la copia nuova senza registro torna a dire «zero forzature» in verde",
+  "file": "cervello/salute.mjs",
+  "cerca": "  if (vistiLocale === 0 && vistiSpecchio === 0 && forzatiSpecchio.length === 0) {",
+  "sostituisci": "  if (false) {",
+  "test": "cervello/test/forzature-nel-referto.test.mjs",
+  "perche_conta": "è il caso bocciato dal collaudo: 0 commit visti letti come 0 commit forzati, con 57a2855fc forzato quella mattina"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-742",
+  "nome": "un conto cieco scrive comunque un numero nel referto",
+  "file": "cervello/salute.mjs",
+  "cerca": "  if (forzature?.esito === \"ok\" || forzature?.esito === \"rotto\") {",
+  "sostituisci": "  if (forzature?.dati) {",
+  "test": "cervello/test/forzature-nel-referto.test.mjs",
+  "perche_conta": "il ⚪ diventerebbe «0 forzati» nel riassunto e nello storico: la stessa bugia, un piano più giù"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-742",
+  "nome": "la visita smette di leggere lo specchio in memoria",
+  "file": "cervello/salute.mjs",
+  "cerca": "        ...giudicaForzature(r, { specchio: leggi(specchio), adessoMs }),",
+  "sostituisci": "        ...giudicaForzature(r, { specchio: null, adessoMs }),",
+  "test": "cervello/test/forzature-nel-referto.test.mjs",
+  "perche_conta": "una copia nuova non vedrebbe più le forzature viste dalle altre copie"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-742",
+  "nome": "la visita smette di copiare il conto nello specchio",
+  "file": "cervello/salute.mjs",
+  "cerca": "      const r = esegui(\"cancelli-commit.mjs\", [\"rapporto\", \"--json\", \"--specchio\", specchio, \"--macchina\", CASA], 30_000);",
+  "sostituisci": "      const r = esegui(\"cancelli-commit.mjs\", [\"rapporto\", \"--json\"], 30_000);",
+  "test": "cervello/test/forzature-nel-referto.test.mjs",
+  "perche_conta": "il numero di questa copia resterebbe dentro .git e nessun'altra copia lo vedrebbe"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-411",
+  "nome": "AR-411: l'identità torna a essere solo l'impronta del titolo",
+  "file": "pannello/src/lib/identita-card.mjs",
+  "cerca": "Number(n) > NUMERO_PONTE && !doppi.has(n)) return \"C\" + String(Number(n));",
+  "sostituisci": "false) return \"C\";",
+  "test": "cervello/test/identita-card.test.mjs",
+  "perche_conta": "è il difetto intero: ritoccato il titolo, la card nuova cambia id e la firma si stacca"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-411",
+  "nome": "AR-411: due card con lo stesso numero prendono lo stesso id",
+  "file": "pannello/src/lib/identita-card.mjs",
+  "cerca": "Number(n) > NUMERO_PONTE && !doppi.has(n))",
+  "sostituisci": "Number(n) > NUMERO_PONTE)",
+  "test": "cervello/test/identita-card.test.mjs",
+  "perche_conta": "il verso pericoloso: una firma data per una card aprirebbe l'altra"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-411",
+  "nome": "AR-411: il guardiano non vede più le card che cambiano identità",
+  "file": "pannello/src/lib/identita-card.mjs",
+  "cerca": "if (!vecchio || vecchio === c.id) continue;",
+  "sostituisci": "continue;",
+  "test": "cervello/test/identita-card.test.mjs",
+  "perche_conta": "le card vecchie (sotto il ponte) restano fragili: senza guardiano un ritocco stacca la firma in silenzio"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-411",
+  "nome": "AR-411: «ok <numero>» su un numero doppio apre la prima card trovata",
+  "file": "cervello/consenso-azione.mjs",
+  "cerca": "if (conQuelNumero.length === 1) return conQuelNumero[0];",
+  "sostituisci": "if (conQuelNumero.length >= 1) return conQuelNumero[0];",
+  "test": "cervello/test/identita-card.test.mjs",
+  "perche_conta": "la firma andrebbe a una card scelta dall'ordine del file"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-411",
+  "nome": "AR-411: il Pannello torna a calcolare l'id senza il numero",
+  "file": "pannello/src/lib/azioni-attesa.ts",
+  "cerca": "        numero: idCard({ data, reparto, titolo, cartellino }, doppi),",
+  "sostituisci": "        numero: idCard({ data, reparto, titolo, cartellino: \"\" }, doppi),",
+  "test": "cervello/test/identita-card.test.mjs",
+  "perche_conta": "le due metà darebbero id diversi: la firma registrata dal Pannello non sarebbe quella che l'esecutore cerca"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-741",
+  "nome": "AR-741: la sentinella torna a leggere la soglia per conto suo",
+  "file": "cervello/sentinella-budget.mjs",
+  "cerca": "  const soglia = sogliaStop(cfg);",
+  "sostituisci": "  const soglia = Number(cfg?.soglia_stop ?? 1) || 1;",
+  "test": "cervello/test/tetto-budget-una-regola.test.mjs",
+  "perche_conta": "è la malattia: una seconda copia della regola che diverge dalla prima sul caso soglia 0"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-741",
+  "nome": "AR-741: la regola unica torna a trasformare la soglia 0 in 100%",
+  "file": "cervello/tetto-budget.mjs",
+  "cerca": "return typeof s === \"number\" && Number.isFinite(s) && s >= 0 ? s : SOGLIA_STOP_PREDEFINITA;",
+  "sostituisci": "return Number(s ?? 1) || 1;",
+  "test": "cervello/test/tetto-budget-una-regola.test.mjs",
+  "perche_conta": "con una regola sola le due porte restano uguali: la prova deve accorgersi anche quando sbagliano tutte e due insieme"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-181",
+  "nome": "AR-181: valida smette di chiamare il guardiano",
+  "file": "cervello/calibrazione.mjs",
+  "cerca": "  const { problemi, esenti } = problemiRegistro(data, INVARIANTE_DAL);",
+  "sostituisci": "  const { problemi, esenti } = { problemi: [], esenti: [] };",
+  "test": "cervello/test/mancata-senza-causa-da-ogni-porta.test.mjs",
+  "perche_conta": "è esattamente il buco del ricontrollo del 4/12: togliere il controllo da cmdValida non faceva diventare rosso niente"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-181",
+  "nome": "AR-181: il ponte da-loop torna a chiudere come mancata senza causa",
+  "file": "cervello/calibrazione.mjs",
+  "cerca": "    stato: azzeccata ? \"azzeccata\" : causaValida ? \"mancata\" : DA_CLASSIFICARE,",
+  "sostituisci": "    stato: azzeccata ? \"azzeccata\" : \"mancata\",",
+  "test": "cervello/test/mancata-senza-causa-da-ogni-porta.test.mjs",
+  "perche_conta": "30 delle 34 mancate senza perché venivano da questa porta"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-181",
+  "nome": "AR-181: il guardiano smette di chiedere la causa alle mancate",
+  "file": "cervello/calibrazione.mjs",
+  "cerca": "      for (const c of CAMPI_OBBLIGATORI.mancata) {",
+  "sostituisci": "      for (const c of []) {",
+  "test": "cervello/test/mancata-senza-causa-da-ogni-porta.test.mjs",
+  "perche_conta": "è l'obbligo che la porta dichiara e il guardiano deve controllare (clausola c)"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-174",
+  "nome": "AR-174: il timbro cieco torna a essere calcolato e non usato",
+  "file": "cervello/verifica-avversariale.mjs",
+  "cerca": "  const blocca = vuota || timbroCieco;",
+  "sostituisci": "  const blocca = vuota;",
+  "test": "cervello/test/timbro-cieco-ferma-il-giro.test.mjs",
+  "perche_conta": "è il difetto: il segnale esisteva ma non toccava il codice d'uscita"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-174",
+  "nome": "AR-174: il timbro cieco torna a guardare solo la forma della prosa",
+  "file": "cervello/verifica-avversariale.mjs",
+  "cerca": "  const timbroCieco = Number.isFinite(voto) && voto >= 80 && errori.length === 0 && !SFIDA.test(refut);",
+  "sostituisci": "  const timbroCieco = Number.isFinite(voto) && voto >= 80 && refutVuota && !erroriSostanziali;",
+  "test": "cervello/test/timbro-cieco-ferma-il-giro.test.mjs",
+  "perche_conta": "una refutazione lunga e cortese che non sfida niente tornerebbe a passare"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-174",
+  "nome": "AR-174: la salute misurata non smentisce più il voto dichiarato",
+  "file": "pannello/src/lib/fiducia-contrappeso.ts",
+  "cerca": "  if (fiducia != null && onesto != null && fiducia - onesto > SCARTO_SMENTITA) {",
+  "sostituisci": "  if (false) {",
+  "test": "cervello/test/timbro-cieco-ferma-il-giro.test.mjs",
+  "perche_conta": "è il contrappeso della home: senza, un 90 dichiarato contro un 40 misurato resta verde"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-161",
+  "nome": "AR-161: il giro smette di chiudere da soli i traguardi del piano",
+  "file": "cervello/calibrazione.mjs",
+  "cerca": "    const c = chiudiDaSola(e, fatti, nowPiacenza());",
+  "sostituisci": "    const c = null;",
+  "test": "cervello/test/piano-contro-reale.test.mjs",
+  "perche_conta": "è il «nessuno confronta piano e realtà»: le voci resterebbero ferme"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-161",
+  "nome": "AR-161: un traguardo mancato si chiude come mancata senza causa",
+  "file": "cervello/calibrazione.mjs",
+  "cerca": "    stato: azzeccata ? \"azzeccata\" : DA_CLASSIFICARE,",
+  "sostituisci": "    stato: azzeccata ? \"azzeccata\" : \"mancata\",",
+  "test": "cervello/test/piano-contro-reale.test.mjs",
+  "perche_conta": "la formula deciderebbe da sola il perché, o lo lascerebbe vuoto: è AR-181 dalla porta nuova"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-161",
+  "nome": "AR-161: un fatto vecchio chiude lo stesso il mese",
+  "file": "cervello/calibrazione.mjs",
+  "cerca": "  if (!(dataDelFatto(tot) > fine)) {",
+  "sostituisci": "  if (false) {",
+  "test": "cervello/test/piano-contro-reale.test.mjs",
+  "perche_conta": "un totale del 7 luglio non dice niente di tutto luglio: sarebbe un numero inventato"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-746",
+  "nome": "AR-746: il tetto dei run stimati risale",
+  "file": "cervello/costo-ai.mjs",
+  "cerca": "  return Math.min(tetto_pct, quota_pct);",
+  "sostituisci": "  return quota_pct;",
+  "test": "cervello/test/quota-stimata-tetto.test.mjs",
+  "perche_conta": "scorciatoia 9: un tetto che si alza con un comando non è un tetto"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-746",
+  "nome": "AR-746: la quota sopra il tetto non fa più rosso",
+  "file": "cervello/costo-ai.mjs",
+  "cerca": "  if (quota_pct > tetto) {",
+  "sostituisci": "  if (false) {",
+  "test": "cervello/test/quota-stimata-tetto.test.mjs",
+  "perche_conta": "è il caso che il difetto descrive: la misura vera arriva e poi si scollega, e nessuno se ne accorge"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-746",
+  "nome": "AR-746: il metabolismo torna a stampare senza frenare",
+  "file": "cervello/metabolismo.mjs",
+  "cerca": "    ok: !sopraSoglia && verdettoQuota.esito !== \"rosso\",",
+  "sostituisci": "    ok: !sopraSoglia,",
+  "test": "cervello/test/quota-stimata-tetto.test.mjs",
+  "perche_conta": "stampare non è frenare: è il sensore che il giro legge"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-160",
+  "nome": "AR-160: un reparto dormiente torna ad avere un obiettivo",
+  "file": "MyCity-Vault/05-Soldi-Rischi/OKR-Squadra.md",
+  "cerca": "| nessuno finché non arriva il 1° ordine pagato e consegnato · prima era: 1ª recensione verificata |",
+  "sostituisci": "| 1ª recensione verificata |",
+  "test": "cervello/test/okr-attivi-e-dormienti.test.mjs",
+  "perche_conta": "è così che le priorità tornano duecento, una riga alla volta"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-160",
+  "nome": "AR-160: la sezione degli attivi sparisce",
+  "file": "MyCity-Vault/05-Soldi-Rischi/OKR-Squadra.md",
+  "cerca": "## ✅ ATTIVI IN QUESTA FASE — i cinque numeri che contano",
+  "sostituisci": "## 🆕 KPI della squadra",
+  "test": "cervello/test/okr-attivi-e-dormienti.test.mjs",
+  "perche_conta": "senza la sezione attiva la regola del ritorno non ha più cinque numeri da guardare"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-329",
+  "nome": "AR-329: il metro smette di guardare i comandi",
+  "file": "cervello/si-capisce.mjs",
+  "cerca": "  for (const c of comandiCheIngannano(testo)) problemi.push(c);",
+  "sostituisci": "  void comandiCheIngannano;",
+  "test": "cervello/test/comandi-che-ingannano.test.mjs",
+  "perche_conta": "la regola tornerebbe solo scritta, come a luglio, e il 10/8 l'errore si è ripresentato"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-329",
+  "nome": "AR-329: il percorso finto non viene più riconosciuto",
+  "file": "cervello/si-capisce.mjs",
+  "cerca": "    const finto = PERCORSO_SEGNAPOSTO.find((re) => re.test(c.comando));",
+  "sostituisci": "    const finto = null;",
+  "test": "cervello/test/comandi-che-ingannano.test.mjs",
+  "perche_conta": "è il caso esatto del 27/7"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-329",
+  "nome": "AR-329: il cd da solo su una riga torna a passare",
+  "file": "cervello/si-capisce.mjs",
+  "cerca": "    if (a.blocco > 0 && a.blocco === b.blocco && /^(?:sudo\\s+)?cd\\s+\\S+\\s*$/.test(senzaNota)) {",
+  "sostituisci": "    if (false) {",
+  "test": "cervello/test/comandi-che-ingannano.test.mjs",
+  "perche_conta": "senza && il secondo comando parte nella cartella sbagliata se il cd fallisce"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-1018",
+  "nome": "il giro che corregge non lascia più il rosso: il tetto non arriva mai",
+  "file": "cervello/collaudo.mjs",
+  "cerca": "    if (inAttesa) return { azione: \"rimanda\", rosso: true, rossi: rossiGiaContati(registro) + 1 };",
+  "sostituisci": "    if (inAttesa) return { azione: \"rimanda\" };",
+  "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
+  "perche_conta": "è l unico punto in cui il rosso si misura: senza, il conto resta a zero e il giro si ripete senza fine"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-1018",
+  "nome": "la richiesta nuova torna a essere il giro dopo dello stesso pezzo",
+  "file": "cervello/collaudo.mjs",
+  "cerca": "  const pezzoNuovo = pendente && !inAttesa && !stessa;",
+  "sostituisci": "  const pezzoNuovo = false;",
+  "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
+  "perche_conta": "senza, ogni richiesta nuova continua la catena e il tetto torna a scattare su lavoro mai ricontrollato"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-1018",
+  "nome": "dopo il tetto il cancello tace anche sul lavoro nuovo",
+  "file": "cervello/collaudo.mjs",
+  "cerca": "  const fermo = registro?.esito === \"tetto\" && !headUgualeABase && stessa;",
+  "sostituisci": "  const fermo = registro?.esito === \"tetto\" && !headUgualeABase;",
+  "test": "cervello/test/collaudo-base-che-si-sposta.test.mjs",
+  "perche_conta": "è la seconda metà della bocciatura: il tetto spegneva il collaudo di ogni richiesta dopo"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-128",
+  "nome": "la visita torna a dire verde le contestazioni senza la chiave di Stripe",
+  "file": "cervello/salute.mjs",
+  "cerca": "  if (j.stato === \"non_configurato\") return nonVisto(",
+  "sostituisci": "  if (j.stato === \"non_configurato\") return ok(",
+  "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
+  "perche_conta": "è la malattia del lotto: «nessuno ha guardato» letto come «nessuna contestazione»"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-128",
+  "nome": "la visita vede la contestazione ma non la mette in coda",
+  "file": "cervello/salute.mjs",
+  "cerca": "esegui(\"dispute-stripe.mjs\", [\"--json\", \"--accoda\"], 60_000)",
+  "sostituisci": "esegui(\"dispute-stripe.mjs\", [\"--json\"], 60_000)",
+  "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
+  "perche_conta": "il rosso resterebbe nel referto e il senior dispute non lo riceverebbe mai"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-128",
+  "nome": "il comando senza chiave torna a uscire 0",
+  "file": "cervello/dispute-stripe.mjs",
+  "cerca": "  if (stato?.stato === STATO_DISPUTE.ALLERTA) return 1;\n  return 2;",
+  "sostituisci": "  if (stato?.stato === STATO_DISPUTE.ALLERTA) return 1;\n  return 0;",
+  "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
+  "perche_conta": "un guardiano che non ha guardato uscirebbe verde per chiunque legga il codice d'uscita"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-128",
+  "nome": "la stessa contestazione si riaccoda a ogni visita",
+  "file": "cervello/dispute-stripe.mjs",
+  "cerca": "  if (coda.includes(marca)) return { testo: coda, azione: \"invariata\" };",
+  "sostituisci": "",
+  "test": "cervello/test/contestazioni-carta-sentinella.test.mjs",
+  "perche_conta": "una card che si ripete a ogni visita è una card che si impara a ignorare"
+ },
+ {
+  "lotto": "2026-12-11 cantiere macchina",
+  "difetto": "AR-190",
+  "nome": "l'import di coda-e-archivio.mjs torna in cima al sensore della cassa",
+  "file": "cervello/sensore-cassa.mjs",
+  "cerca": "// ⚠️ coda-e-archivio.mjs NON si importa qui in cima:",
+  "sostituisci": "import \"./coda-e-archivio.mjs\"; // ⚠️ coda-e-archivio.mjs NON si importa qui in cima:",
+  "test": "cervello/test/burn-stimato-con-fonte.test.mjs",
+  "perche_conta": "è AR-962 ricaduto: chi importa il sensore per le funzioni pure si trascina le chiavi del server"
+ },
+ {
   "lotto": "2026-12-11 pagina dell'Ufficio",
   "difetto": "Ufficio-fumetti-stanze",
   "nome": "il fumetto torna a non scansare i nomi delle stanze e li copre",
@@ -14738,6 +16148,26 @@
   "sostituisci": "    var fx = X < 0 ? -1 : X > cw ? 1 : 0, fy = Yc < 0 ? -1 : Yc > chv ? 1 : 0;",
   "test": "cervello/test/c2-schermo-bordo.test.mjs",
   "perche_conta": "Verificato l'11/12/2026 alle 11:27: col difetto messo apposta la prova è rossa, col codice vero è verde."
+ },
+ {
+  "lotto": "2026-12-11 l'Ufficio e l'ora",
+  "difetto": "Ufficio-cielo-del-server",
+  "nome": "il cielo torna a calcolarsi durante il disegno, anche sul server: con l'ora del browser su un'altra luce lo sfondo resta quello del server",
+  "file": "pannello/src/components/ufficio/Ufficio.tsx",
+  "cerca": "  const cielo = cieloScelto ?? cieloVero;",
+  "sostituisci": "  const cielo = cieloScelto ?? (luce(oraPiacenza()) as \"giorno\" | \"tramonto\" | \"notte\");",
+  "test": "cervello/test/c2-schermo-sera.test.mjs",
+  "perche_conta": "Verificato l'11/12/2026 verso le 17:30: col difetto messo apposta la prova è rossa (a mezzogiorno nel browser lo sfondo restava quello del tramonto del server), col codice vero è verde."
+ },
+ {
+  "lotto": "2026-12-11 l'Ufficio e l'ora",
+  "difetto": "Ufficio-velo-del-meteo",
+  "nome": "il velo del brutto tempo smette di lasciar passare i tocchi: toccare un fumetto con la nebbia non apre più la scheda",
+  "file": "pannello/src/components/ufficio/Meteo.tsx",
+  "cerca": "className=\"pointer-events-none absolute inset-0 h-full w-full rounded-[21px]\"",
+  "sostituisci": "className=\"absolute inset-0 h-full w-full rounded-[21px]\"",
+  "test": "cervello/test/c2-schermo-sera.test.mjs",
+  "perche_conta": "Verificato l'11/12/2026 verso le 17:35: col difetto messo apposta la prova è rossa, col codice vero è verde."
  }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",

@@ -1,0 +1,33 @@
+diff --git a/app/product/[id]/page.tsx b/app/product/[id]/page.tsx
+index ca0d5ae..afcbdfb 100644
+--- a/app/product/[id]/page.tsx
++++ b/app/product/[id]/page.tsx
+@@ -4,6 +4,7 @@ import { useState, use, useRef, useEffect } from 'react';
+ import { ANELLO, classiBottoneCuore } from '@/lib/design/cuore-preferito';
+ import FotoConRipiego from '@/components/ui/FotoConRipiego';
+ import Link from 'next/link';
++import dynamic from 'next/dynamic';
+ import { useRouter } from 'next/navigation';
+ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+ import { Heart, Banknote, Bike, MessageCircle, RotateCcw, Store, ShoppingCart, Ban, Check, Flame, Package, ShieldCheck, Star, Image as ImageIcon } from 'lucide-react';
+@@ -49,7 +50,6 @@ import QuandoSiVede from '@/components/QuandoSiVede';
+ import SimilarProducts from '@/components/SimilarProducts';
+ import ActivePromoBadge from '@/components/ActivePromoBadge';
+ import AddToListButton from '@/components/AddToListButton';
+-import PhotoReviewUpload from '@/components/PhotoReviewUpload';
+ import { SellerCard } from '@/components/products/SellerCard';
+ import { VendutoDa } from '@/components/products/VendutoDa';
+ import { FRASE_CONDIZIONI } from '@/lib/agenzia/preventivo';
+@@ -74,6 +74,12 @@ import { INVITI_E_PUNTI_ACCESI } from '@/lib/funzioni-al-lancio';
+ import { creaFrenoDoppioTocco } from '@/lib/ui/freno-doppio-tocco';
+ import { colonnaNonTrovata, type ErroreDatabase } from '@/lib/db/migrazione-148';
+ 
++// 11/12/2026 — Il caricatore di foto per le recensioni serve solo a chi ha fatto l'accesso
++// e apre il modulo della recensione: chi arriva da Google non lo usa mai. Importato in
++// cima, il suo codice (e quello del caricamento immagini) viaggiava nel pacchetto JS
++// della scheda per tutti. Con `dynamic` il pezzo si scarica solo quando il modulo compare.
++const PhotoReviewUpload = dynamic(() => import('@/components/PhotoReviewUpload'));
++
+ // Chiavi attributo gestite dall'accordion "Ingredienti e allergeni": vengono
+ // escluse dalla griglia generica "Caratteristiche" per non duplicarle.
+ const ALLERGEN_ACCORDION_KEYS = ['allergeni', 'ingredienti', 'conservazione', 'valori_nutrizionali'];

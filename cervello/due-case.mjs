@@ -496,16 +496,27 @@ export function piano(passiOra = [], passiPrima = [], { seStesso = null, leggiOr
  * cancello lancia comunque quel passo e lo dice da sé, e accusare due volte la stessa cosa insegna
  * a leggere solo il primo rigo.
  */
-export function verdettoDueCase({ casa, spoglia, chiedeIlPassato = false }) {
+export function verdettoDueCase({ casa, spoglia, chiedeIlPassato = false, storiaIntera = null }) {
   if (!Number.isInteger(spoglia)) return { esito: "non-misurato", motivo: "la casa spoglia non ha restituito un codice d'uscita leggibile" };
   if (spoglia === 0) return { esito: "ok", motivo: "verde anche nella casa spoglia" };
   // 🕰️ LA CASA È NATA IERI, E UN PASSO CHE CHIEDE DEL MESE SCORSO NON SI PUÒ GIUDICARE QUI — AR-832.
   //
-  // La casa spoglia è un `git init` con DUE commit: il punto ⑤ in testa la chiama «storia intera»,
-  // e nel senso stretto è vero (non è un clone superficiale). Ma un passo che chiede a git com'era
-  // un file alla data di NASCITA di un difetto — luglio, per la maggior parte — lì non trova niente
-  // e si dichiara cieco. Il runner vero invece la storia ce l'ha: `fetch-depth: 0` in tutt'e due i
-  // workflow. Quindi quel 2 racconta la mia casa finta, non il runner.
+  // QUANDO È NATO (26/8): la casa spoglia era un `git init` con DUE commit. Un passo che chiede a
+  // git com'era un file alla data di NASCITA di un difetto — luglio, per la maggior parte — lì non
+  // trovava niente e si dichiarava cieco, mentre il runner la storia ce l'ha (`fetch-depth: 0`).
+  //
+  // 🩹→💊 LA CURA C'È, E IL TAMPONE ADESSO VALE SOLO DOVE LA CURA NON ARRIVA (11/12). Da AR-1168
+  // `costruisciCasaSpoglia` collega gli oggetti del repo (`objects/info/alternates`) e mette `main` e
+  // `origin/main` sul commit VERO di partenza: la casa ha la storia intera, con le date vere, senza
+  // copiare la storia. Misurato l'11/12 su questo repo, tre corse: da 3,4 a 4,1 s, 7.883 commit nella
+  // casa e il commit del 14/7 raggiungibile. I 2,5 s di agosto erano su 2.768 file, oggi sono 6.443:
+  // il tempo in più è la copia dei file, non la storia, che costa la scrittura di un file solo.
+  // È la strada della scheda — «aggancia il pre-lotto alla base vera» — fatta senza fetch né
+  // `commit-tree`. Quindi con `storiaIntera: true` un 2 di chi chiede del passato NON racconta più la
+  // mia casa: racconta una differenza vera col runner, e si accusa come tutti gli altri.
+  // Il ⚪ resta solo dove la storia è ricopiata a metà: da un clone superficiale (`ricopiaLaStoria`,
+  // `storiaIntera: false`) o quando non so com'è (`null`). La prova che la cura regge sta in
+  // cervello/test/due-case-agganciato.test.mjs: un passo che chiede di luglio esce 0 nella casa.
   //
   // PROVATO IL 26/8, e il verso dell'errore è quello che fa danno: bastava aggiungere una riga di
   // commento a `cervello/prove-oneste.mjs` sul ramo di partenza — senza toccarne il comportamento —
@@ -517,7 +528,8 @@ export function verdettoDueCase({ casa, spoglia, chiedeIlPassato = false }) {
   // dalla **porta della storia**, e senza toccare nessun tetto — non è un'assoluzione, è un ⚪ che
   // resta contato fra ciò che non copro. Un passo che esce **1** nella casa spoglia resta rosso
   // com'era: quelli sono AR-506 e AR-514, e su di loro non cambia niente.
-  if (spoglia === 2 && chiedeIlPassato === null) {
+  const storiaVera = storiaIntera === true;
+  if (spoglia === 2 && chiedeIlPassato === null && !storiaVera) {
     // Non ho potuto leggere lo script, quindi non so se chiede del passato. Si tiene il lato
     // prudente — l'accusa resta — ma si dice, invece di far passare un «no» che non ho misurato.
     return {
@@ -529,12 +541,14 @@ export function verdettoDueCase({ casa, spoglia, chiedeIlPassato = false }) {
     };
   }
   if (spoglia === 2 && chiedeIlPassato === true) {
-    return {
+    // Con la storia vera nella casa questo ⚪ non vale più: si scende all'accusa qui sotto (AR-832).
+    if (!storiaVera) return {
       esito: "non-misurato",
       motivo:
-        "si dichiara cieco nella casa spoglia, e quella casa è un `git init` con due commit: chiede " +
-        "a git com'era un file mesi fa e lì il passato non c'è. Sul runner vero la storia c'è " +
-        "(fetch-depth: 0), quindi questo ⚪ racconta la mia casa finta e non il runner (AR-832)",
+        "si dichiara cieco nella casa spoglia, e in questa casa la storia NON è intera (ricopiata da un " +
+        "clone superficiale, o non so com'è): chiede a git com'era un file mesi fa e lì quel passato può " +
+        "mancare. Sul runner vero la storia c'è (fetch-depth: 0), quindi questo ⚪ può raccontare la mia " +
+        "casa finta e non il runner (AR-832)",
     };
   }
   if (!Number.isInteger(casa)) return { esito: "non-misurato", motivo: "la casa spoglia dice ≠ 0 ma non ho potuto rilanciarlo qui per confronto" };
@@ -1055,6 +1069,8 @@ export function misuraIlPasso(root, voce, spec = "HEAD", scadenza = Date.now() +
       casa: intatto.codice === 0 ? 0 : inCasa,
       spoglia: intatto.codice,
       chiedeIlPassato: passaDallaPortaDellaStoria(root, passo.script),
+      // AR-832: il ⚪ di chi chiede del passato vale solo se la casa NON porta la storia vera.
+      storiaIntera: costruita.storia?.intera === true,
     });
     if (a.esito === "ok") return { passo: passo.nome, script: passo.script, stato, esito: "ok", motivo: a.motivo, rilanciatoQui };
     if (a.esito === "nasce-rotto") return { passo: passo.nome, script: passo.script, stato, esito: "nasce-rotto", motivo: a.motivo, uscita: intatto.uscita, rilanciatoQui };

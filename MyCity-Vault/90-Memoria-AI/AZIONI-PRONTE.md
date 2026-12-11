@@ -7,6 +7,8 @@ nota: "La corsia operativa. Ogni blocco è una mossa pronta a partire. Formato: 
 
 # ⚡ Azioni pronte
 
+> 🔒 **2026-12-11 12:23 — Questo file è chiuso.** Le 39 voci qui sotto, scritte dall'1/7 al 24/8/2026, sono state smistate una per una: 10 erano già in coda o in archivio, 26 erano superate, 3 (due idee) sono tornate nella coda vera come card #352. Lo smistamento intero, con il motivo di ogni voce, sta in `consegne/builder-automazioni/2026-12-11-voci-ferme-azioni-pronte.md`. Le mosse nuove vanno **solo** in `MyCity-Vault/90-Memoria-AI/AZIONI-IN-ATTESA.md`, come card numerata con «Cosa cambia:» e «Se va bene:»: questo file il Pannello non lo mostra a Nicola. Le voci sotto restano come storia: non si cancellano.
+
 > ⚠️ **CODA CANONICA = [[AZIONI-IN-ATTESA]]** (integrità-memoria): la coda che Nicola firma è **una sola**,
 > `AZIONI-IN-ATTESA.md`. Questo file resta come **dettaglio operativo** (testo esteso/anteprima di alcune
 > mosse) referenziato da lì, NON una seconda coda parallela. Quando accodi un'azione nuova, mettila in

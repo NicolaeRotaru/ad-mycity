@@ -1,434 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 12:27",
+  "aggiornato": "2026-12-11 22:05",
   "scansioni": [
-    {
-      "quando": "2026-11-14 10:40",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "240ba3a809a7"
-      }
-    },
-    {
-      "quando": "2026-11-14 17:16",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "2894310f1226"
-      }
-    },
-    {
-      "quando": "2026-11-15 04:01",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "spariti": [
-        "cervello/round2-applica.mjs"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/sorvegliante.mjs": "e2f32dad2a5c"
-      }
-    },
-    {
-      "quando": "2026-11-15 04:31",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "AR-962: riguardati rete (fetch finto su indirizzi .invalid, rifiuta il resto), segreti (il figlio del sensore della cassa gira con il solo PATH), scritture (nessuna) e codice d'uscita. Trovato e curato nello stesso lavoro: un errore imprevisto usciva 1 invece di 2 (cieco); ora esce 2, con prova e mutazione.",
-      "file": {
-        "cervello/glossario-kpi-check.mjs": "1876e678acd2",
-        "cervello/glossario-kpi.mjs": "e822923af6ae",
-        "cervello/censimento-guardiani.mjs": "20a36f384737",
-        "cervello/documenti-di-governo.mjs": "8ce386f34c38"
-      }
-    },
-    {
-      "quando": "2026-11-15 04:31",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "AR-962: il blocco del glossario gira a ogni giro accanto ai rischi, costa 0,2 secondi, prende il codice d'uscita, e il suo vincolo è contato e finisce nel prompt.",
-      "file": {
-        "cervello/giro.sh": "8df6a0f98718"
-      }
-    },
-    {
-      "quando": "2026-11-15 06:24",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/documenti-di-governo.mjs": "7694d8fc5633"
-      }
-    },
-    {
-      "quando": "2026-11-15 06:24",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "ff2eb0b8b9a2"
-      }
-    },
-    {
-      "quando": "2026-11-15 06:59",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/riparazione-sessioni.mjs": "71ddb607ef81"
-      }
-    },
-    {
-      "quando": "2026-11-15 07:42",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-1180"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/riparazione/sorveglia.sh": "ffc7f8900cac"
-      }
-    },
-    {
-      "quando": "2026-11-15 07:42",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/riparazione-sessioni.mjs": "ee1bf2427a3c",
-        "cervello/riparazione/freno-subagenti.mjs": "5ca09cfca18e"
-      }
-    },
-    {
-      "quando": "2026-11-15 07:49",
-      "casa": "macchina",
-      "dimensione": "salute-sensori-dati",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "costruttore della restrizione #956",
-      "trovati": 0,
-      "schede": [],
-      "nota": "AR-962 dopo l'unione con main: lanciato davvero senza chiavi (node cervello/sensore-cassa.mjs --json), risponde «cassa sconosciuta» con le tre componenti nulle, esce 0 e non cambia nessun file. Riletto il diff: git-github.mjs si carica solo da main, documentoCassa e burnMensile sono pure, AD_ROOT ha lo stesso valore di git-github.mjs, il segnale di crash non ingoia più l'errore.",
-      "file": {
-        "cervello/sensore-cassa.mjs": "f8bc41d230dc"
-      }
-    },
-    {
-      "quando": "2026-11-15 07:49",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "costruttore della restrizione #956",
-      "trovati": 0,
-      "schede": [],
-      "nota": "AR-962: il blocco del glossario gira a ogni giro dopo quello dei rischi. giro.sh non ha set -e, quindi un rc diverso da 0 non ferma il giro; esito_righe 6 tiene la riga del verdetto; rc=2 cambia il titolo del vincolo in «guardiano cieco»; il vincolo è consumato nel prompt. Nessun riferimento al sorvegliante uscito.",
-      "file": {
-        "cervello/giro.sh": "c5281bcb6759"
-      }
-    },
-    {
-      "quando": "2026-11-15 07:49",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "costruttore della restrizione #956",
-      "trovati": 0,
-      "schede": [],
-      "nota": "AR-962: glossario-kpi.mjs è puro, senza import. Il guardiano, prima di eseguire le vetrine, svuota l'ambiente (restano PATH, HOME, lingua e fuso) e chiude scrittura su disco (anche createWriteStream e open in scrittura), lancio di programmi, rete (http, https, http2, net, tls, dgram, dns, fetch, WebSocket) e lettura dei .env, anche via process.loadEnvFile. Limite dichiarato nel file: un modulo nativo o process.binding aggirerebbero la barriera; oggi le vetrine non ne usano. La prova distruttiva sul server finto la fa il collaudo.",
-      "file": {
-        "cervello/glossario-kpi-check.mjs": "81ae86052237",
-        "cervello/glossario-kpi.mjs": "8179525d1c94"
-      }
-    },
-    {
-      "quando": "2026-11-15 08:08",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/riparazione-sessioni.mjs": "c06067f267c4",
-        "cervello/riparazione/freno-subagenti.mjs": "5ca09cfca18e"
-      }
-    },
-    {
-      "quando": "2026-11-15 10:16",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/riparazione-sessioni.mjs": "854922c3e3c2",
-        "cervello/riparazione/freno-subagenti.mjs": "5ca09cfca18e"
-      }
-    },
-    {
-      "quando": "2026-11-15 10:30",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/riparazione-sessioni.mjs": "2b31bac005c9"
-      }
-    },
-    {
-      "quando": "2026-11-16 00:11",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "50cede2ad4a0"
-      }
-    },
-    {
-      "quando": "2026-11-16 00:11",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/riparazione-sessioni.mjs": "81c13657efba"
-      }
-    },
-    {
-      "quando": "2026-11-16 00:24",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "73de5c91281c"
-      }
-    },
-    {
-      "quando": "2026-11-17 08:35",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "Riletto dopo l'unione delle richieste #953, #974 e #955 (17/11): la sezione «L'elenco delle sessioni» del 14/11 diceva «/effort ultracode per chi scrive codice», scavalcata dalla regola 5 del 15/11 (ultracode solo con grave, bloccante o tocco a soldi, dati o permessi). Corretta nello stesso lotto. Il punto «il prompt porta dentro per intero» di F1 regge: la sezione Ultra Code Extra dice che quel testo va nel primo send_message.",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "1a572d6b2dc7"
-      }
-    },
-    {
-      "quando": "2026-11-17 16:30",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/coerenza-fatti.mjs": "b6b64c84eba5"
-      }
-    },
-    {
-      "quando": "2026-11-17 21:59",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/pre-scrittura.mjs": "294ff3b72197"
-      }
-    },
-    {
-      "quando": "2026-11-21 02:23",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "5c6fbcdf56f3"
-      }
-    },
-    {
-      "quando": "2026-11-21 02:38",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "2ece18b05d5d"
-      }
-    },
-    {
-      "quando": "2026-11-21 03:27",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "4efabbf373c5"
-      }
-    },
-    {
-      "quando": "2026-11-21 03:33",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-1192"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/coerenza-fatti.mjs": "f2f0fe981c63",
-        "cervello/riparazione-sessioni.mjs": "7343ddcfabe8"
-      }
-    },
-    {
-      "quando": "2026-11-21 05:12",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/coerenza-fatti.mjs": "acb024797bf5",
-        "cervello/riparazione-sessioni.mjs": "7343ddcfabe8"
-      }
-    },
-    {
-      "quando": "2026-11-21 13:27",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "AR-1193"
-      ],
-      "nota": "",
-      "file": {
-        "cervello/coerenza-fatti.mjs": "acb024797bf5",
-        "cervello/riparazione-sessioni.mjs": "f8695be03f9a"
-      }
-    },
-    {
-      "quando": "2026-11-21 15:35",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/allocazione-check.mjs": "53af95e6fef4",
-        "cervello/cancello-stop.mjs": "69bf6fd80ca5",
-        "cervello/coerenza-fatti.mjs": "253a6ef2f4da"
-      }
-    },
     {
       "quando": "2026-11-23 01:27",
       "casa": "marketplace",
@@ -7493,6 +7066,34 @@
       }
     },
     {
+      "quando": "2026-12-11 10:28",
+      "casa": "marketplace",
+      "dimensione": "api-backend",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "app/api/seller/apply/route.ts": "7bb98ddbc898"
+      }
+    },
+    {
+      "quando": "2026-12-11 10:28",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "components/SellerApplicationForm.tsx": "a61907ba0d0e"
+      }
+    },
+    {
       "quando": "2026-12-11 10:53",
       "casa": "pannello",
       "dimensione": "robustezza-errori",
@@ -7521,6 +7122,49 @@
     },
     {
       "quando": "2026-12-11 12:27",
+      "casa": "marketplace",
+      "dimensione": "frontend-ux",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "components/seller/CompilaInAutomatico.tsx": "1b5149b6e57e",
+        "components/seller/SellerOnboardingChecklist.tsx": "a98177640b8a"
+      }
+    },
+    {
+      "quando": "2026-12-11 12:27",
+      "casa": "marketplace",
+      "dimensione": "architettura",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "lib/seller/compila-in-automatico.ts": "7dcf8d76ba0f"
+      }
+    },
+    {
+      "quando": "2026-12-11 12:27",
+      "casa": "marketplace",
+      "dimensione": "deploy-sre",
+      "repo": "marketplace",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".github/workflows/ci.yml": "616e16b4252f"
+      }
+    },
+    {
+      "quando": "2026-12-11 12:27",
       "casa": "macchina",
       "dimensione": "cadenza-esecuzione",
       "repo": "ad",
@@ -7531,6 +7175,690 @@
       "nota": "",
       "file": {
         ".claude/skills/riparazione/SKILL.md": "2624d10ae09e"
+      }
+    },
+    {
+      "quando": "2026-12-11 12:39",
+      "casa": "macchina",
+      "dimensione": "salute-sensori-dati",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD (sessione Revisione e merge PR)",
+      "trovati": 0,
+      "schede": [],
+      "nota": "Letto con la lente: non_configurato e errore distinti, timeout, chiave mai ristampata, zero vero distinto dalla cecità; il caricatore chiavi che fallisce è detto su stderr per scelta dichiarata.",
+      "file": {
+        "cervello/sensore-search-console.mjs": "3996f7c1d539"
+      }
+    },
+    {
+      "quando": "2026-12-11 12:39",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD (sessione Revisione e merge PR)",
+      "trovati": 0,
+      "schede": [],
+      "nota": "Solo testi dei compiti e una funzione che li compone: nessun errore da gestire, nessuno stato; la prova del catalogo passa 3 su 3 e quella della #1358 2 su 2.",
+      "file": {
+        "pannello/src/lib/playbook-catalogo.ts": "93f3226c2be7"
+      }
+    },
+    {
+      "quando": "2026-12-11 12:50",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD (sessione revisione PR)",
+      "trovati": 0,
+      "schede": [],
+      "nota": "solo 13 righe di mappa: controllati i file nuovi di ogni cartella (SEO del sito, ordini Pane Quotidiano, riservatezza fila agenti di vendita), tutti lavoro sul sito e sui negozi; il tetto 13 non cambia",
+      "file": {
+        "cervello/allocazione-check.mjs": "590eabb61d7a"
+      }
+    },
+    {
+      "quando": "2026-12-11 12:54",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD (sessione revisione PR)",
+      "trovati": 0,
+      "schede": [],
+      "nota": "ritoccata solo l'ora nel commento della mappa (12:55 diventa 12:50): nessuna riga di codice cambiata",
+      "file": {
+        "cervello/allocazione-check.mjs": "26eae96e7189"
+      }
+    },
+    {
+      "quando": "2026-12-11 12:59",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 3,
+      "schede": [
+        "AR-1478",
+        "AR-1480",
+        "AR-1481"
+      ],
+      "nota": "",
+      "file": {
+        ".claude/skills/riparazione/SKILL.md": "18c8c3c108ff",
+        ".claude/workflows/audit-design.js": "9dcf6f24db97",
+        ".claude/workflows/audit-pannello.js": "349e2a6f131d",
+        ".claude/workflows/auto-radiografia.js": "0f8b62a8b8ce",
+        ".claude/workflows/radiografia-totale.js": "74b3d7020ef7",
+        ".claude/workflows/radiografia.js": "928f2c782b78",
+        "cervello/gate-pubblicazione.sh": "492e7f704467",
+        "cervello/giro.sh": "5ca9c4cc6a42",
+        "cervello/vps/aggiorna-cervello.sh": "01f84fd413b9"
+      }
+    },
+    {
+      "quando": "2026-12-11 12:59",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 2,
+      "schede": [
+        "AR-1458",
+        "AR-1476"
+      ],
+      "nota": "",
+      "file": {
+        "pannello/src/app/page.tsx": "1267f0552854",
+        "pannello/src/components/MacchinaHomeCard.tsx": "b1ce201155b8",
+        "pannello/src/lib/azioni-attesa.ts": "5177aa1b3ec8",
+        "pannello/src/lib/cantiere-snello.ts": "de04b369e66d",
+        "pannello/src/lib/fiducia-contrappeso.ts": "ae06fd73cb10",
+        "pannello/src/lib/testi-elenco.ts": "fa8a2d12ccbf"
+      }
+    },
+    {
+      "quando": "2026-12-11 12:59",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 2,
+      "schede": [
+        "AR-1467",
+        "AR-1468"
+      ],
+      "nota": "",
+      "file": {
+        ".claude/agents/account-negozi.md": "a97f76522338",
+        ".claude/agents/ads-performance.md": "6e5199b969e3",
+        ".claude/agents/ai-designer.md": "a3cec561d404",
+        ".claude/agents/ai-video.md": "cf3cc6efc46b",
+        ".claude/agents/brand-fondatore.md": "1cbbe06c8fc6",
+        ".claude/agents/brand-identity.md": "c0a34032ae80",
+        ".claude/agents/business-case-negozio.md": "6cf9e35677e1",
+        ".claude/agents/community-manager.md": "82b1435f171f",
+        ".claude/agents/comunicazione-crisi.md": "4a943c92d2a8",
+        ".claude/agents/content-social.md": "1427ee59a496",
+        ".claude/agents/conversational-design.md": "bdbc80090d8b",
+        ".claude/agents/copywriter-campagne.md": "12730c022708",
+        ".claude/agents/correttore-bozze.md": "04573f088694",
+        ".claude/agents/courier-acquisition.md": "8186db562112",
+        ".claude/agents/crm-lifecycle.md": "d780f63e0bf2",
+        ".claude/agents/customer-success.md": "bd925f5ef2cc",
+        ".claude/agents/designer.md": "659685cd2670",
+        ".claude/agents/direttore-creativo.md": "dd46b3b8ee04",
+        ".claude/agents/esperto-mestieri.md": "9476e9e50fca",
+        ".claude/agents/eventi-attivazioni.md": "eb32ac593683",
+        ".claude/agents/formazione-negozianti.md": "6da7dcbe6833",
+        ".claude/agents/fotografo-sul-posto.md": "b13851d9d47d",
+        ".claude/agents/frontend-dev.md": "cfc5e644da38",
+        ".claude/agents/gestione-obiezioni.md": "4db5f23ef13d",
+        ".claude/agents/guide-e-aiuto.md": "f49b4c741375",
+        ".claude/agents/illustratore.md": "1054960b2def",
+        ".claude/agents/influencer-partnership.md": "e1f7751aefa5",
+        ".claude/agents/legale-contrattualista.md": "6ca36e5ed9ca",
+        ".claude/agents/marketing.md": "fa54a9738f68",
+        ".claude/agents/media-locali.md": "8f8862bec32a",
+        ".claude/agents/menu-engineering.md": "1aa937e227f4",
+        ".claude/agents/montatore-video.md": "a8d32528457d",
+        ".claude/agents/motion-designer.md": "2900d3e40c98",
+        ".claude/agents/naming-marchi.md": "5d8df11eaada",
+        ".claude/agents/onboarding-negozi.md": "f5950d6febfc",
+        ".claude/agents/passaparola-negozianti.md": "753cc0bee0c3",
+        ".claude/agents/pr-stampa.md": "40a00fd0acfd",
+        ".claude/agents/prova-sociale.md": "c924f76d9bd3",
+        ".claude/agents/psicologo-negoziante.md": "f41b27420f41",
+        ".claude/agents/qa-designer.md": "ad5ad19a66ce",
+        ".claude/agents/qa.md": "b38d258b23a0",
+        ".claude/agents/recensioni-google.md": "7422ca3a91bf",
+        ".claude/agents/relazioni-istituzionali.md": "4b5f5c3a01bd",
+        ".claude/agents/reverse-logistics.md": "a740b6881fac",
+        ".claude/agents/segreteria-ea.md": "fdfa2ccccb1d",
+        ".claude/agents/siti-clienti.md": "6c141e3b93a8",
+        ".claude/agents/sponsorizzazioni-locali.md": "b50d9b098af8",
+        ".claude/agents/storyteller-botteghe.md": "6351be2f765d",
+        ".claude/agents/supporto.md": "a2cd4e2d2264",
+        ".claude/agents/tecnico-video-ai.md": "c173b073475f",
+        ".claude/agents/ux-designer.md": "7227369fd1fd",
+        ".claude/agents/vendite-aziende.md": "dcf8d2485cc8",
+        ".claude/agents/visual-merchandiser.md": "5e7dd7699a93",
+        ".claude/agents/whatsapp-business.md": "420706be2459"
+      }
+    },
+    {
+      "quando": "2026-12-11 12:59",
+      "casa": "macchina",
+      "dimensione": "salute-sensori-dati",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/sensore-cassa.mjs": "f38b34ed9e30"
+      }
+    },
+    {
+      "quando": "2026-12-11 12:59",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 31,
+      "schede": [
+        "AR-1448",
+        "AR-1449",
+        "AR-1450",
+        "AR-1451",
+        "AR-1452",
+        "AR-1453",
+        "AR-1454",
+        "AR-1455",
+        "AR-1459",
+        "AR-1460",
+        "AR-1461",
+        "AR-1462",
+        "AR-1463",
+        "AR-1464",
+        "AR-1465",
+        "AR-1466",
+        "AR-1469",
+        "AR-1471",
+        "AR-1473",
+        "AR-1474",
+        "AR-1475",
+        "AR-1479",
+        "AR-1482",
+        "AR-1483",
+        "AR-1484",
+        "AR-1485",
+        "AR-1486",
+        "AR-1487",
+        "AR-1488",
+        "AR-1490",
+        "AR-1491"
+      ],
+      "nota": "",
+      "file": {
+        "cervello/agent-registry-check.mjs": "654a1050b9ea",
+        "cervello/apprendimento-guardiano.mjs": "0dbf9bd61d79",
+        "cervello/auto-fix.mjs": "2aa97d0e4f59",
+        "cervello/autopilot.mjs": "152f24d8fd45",
+        "cervello/calibrazione.mjs": "3d3dd39a7bec",
+        "cervello/campo-visivo-memoria.mjs": "83e85ef404db",
+        "cervello/cancello-stop.mjs": "53ec39b3165b",
+        "cervello/cantiere-integrita.mjs": "eb83636450ee",
+        "cervello/censimento-guardiani.mjs": "830ae07617a6",
+        "cervello/collaudo.mjs": "843ee13c9269",
+        "cervello/consenso-azione.mjs": "369dd3f94c23",
+        "cervello/costo-ai.mjs": "04629f2c25ec",
+        "cervello/dispute-stripe.mjs": "5448147f2b1e",
+        "cervello/due-case.mjs": "9d17c53930a8",
+        "cervello/fase-dichiarata.mjs": "e7b24d76d7fe",
+        "cervello/freno-ricerca.mjs": "cdfff02fd220",
+        "cervello/glossario-kpi-check.mjs": "d802b45cc832",
+        "cervello/guardiano-capacita.mjs": "f1d08120d0b3",
+        "cervello/lezione-nuova.mjs": "61f819fc773b",
+        "cervello/metabolismo.mjs": "5bf48b4cab0b",
+        "cervello/north-star-check.mjs": "9bbb783b9560",
+        "cervello/permessi-elenco.mjs": "3c248d9fc76b",
+        "cervello/peso-contesto.mjs": "90bf505e8d10",
+        "cervello/publishers/_comune.mjs": "e4062994be12",
+        "cervello/publishers/email.mjs": "16da5557f50d",
+        "cervello/publishers/facebook.mjs": "5e226c114733",
+        "cervello/publishers/gbp.mjs": "dc162e5ac38a",
+        "cervello/publishers/index.mjs": "cea79fd57eee",
+        "cervello/publishers/instagram.mjs": "f67eb65dcba1",
+        "cervello/publishers/telegram.mjs": "e65606168bee",
+        "cervello/regole-sensori.mjs": "a68d4822c8bb",
+        "cervello/sala-regole.mjs": "029083d54e23",
+        "cervello/sala-voce-check.mjs": "0dbca56701bf",
+        "cervello/salute.mjs": "3027b0371978",
+        "cervello/sensori-spenti-check.mjs": "f93c7029c78e",
+        "cervello/sentinella-budget.mjs": "dd22bf9a9759",
+        "cervello/sentinella-dati.mjs": "525fb5a551c2",
+        "cervello/sentinella-fonti.mjs": "9c7fd337bbd9",
+        "cervello/si-capisce.mjs": "25da3c61bde8",
+        "cervello/sonda-volano.mjs": "0b34ad6ebdfa",
+        "cervello/sorvegliante.mjs": "138259cff8a4",
+        "cervello/stampo-check.mjs": "4e404c1e1b97",
+        "cervello/stampo-metro.mjs": "e768749f99d9",
+        "cervello/tetto-budget.mjs": "069a860b6b65",
+        "cervello/verifica-avversariale.mjs": "7bc09aeaeecf"
+      }
+    },
+    {
+      "quando": "2026-12-11 14:24",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/agent-registry-check.mjs": "654a1050b9ea",
+        "cervello/apprendimento-guardiano.mjs": "0dbf9bd61d79",
+        "cervello/auto-fix.mjs": "2aa97d0e4f59",
+        "cervello/autopilot.mjs": "152f24d8fd45",
+        "cervello/calibrazione.mjs": "3d3dd39a7bec",
+        "cervello/campo-visivo-memoria.mjs": "83e85ef404db",
+        "cervello/cancello-stop.mjs": "cc3f7e29086b",
+        "cervello/cantiere-integrita.mjs": "eb83636450ee",
+        "cervello/censimento-guardiani.mjs": "830ae07617a6",
+        "cervello/collaudo.mjs": "843ee13c9269",
+        "cervello/consenso-azione.mjs": "369dd3f94c23",
+        "cervello/costo-ai.mjs": "04629f2c25ec",
+        "cervello/dispute-stripe.mjs": "5448147f2b1e",
+        "cervello/due-case.mjs": "9d17c53930a8",
+        "cervello/fase-dichiarata.mjs": "e7b24d76d7fe",
+        "cervello/freno-ricerca.mjs": "cdfff02fd220",
+        "cervello/glossario-kpi-check.mjs": "d802b45cc832",
+        "cervello/guardiano-capacita.mjs": "f1d08120d0b3",
+        "cervello/lezione-nuova.mjs": "61f819fc773b",
+        "cervello/metabolismo.mjs": "5bf48b4cab0b",
+        "cervello/north-star-check.mjs": "9bbb783b9560",
+        "cervello/permessi-elenco.mjs": "3c248d9fc76b",
+        "cervello/peso-contesto.mjs": "90bf505e8d10",
+        "cervello/publishers/_comune.mjs": "e4062994be12",
+        "cervello/publishers/email.mjs": "16da5557f50d",
+        "cervello/publishers/facebook.mjs": "5e226c114733",
+        "cervello/publishers/gbp.mjs": "dc162e5ac38a",
+        "cervello/publishers/index.mjs": "cea79fd57eee",
+        "cervello/publishers/instagram.mjs": "f67eb65dcba1",
+        "cervello/publishers/telegram.mjs": "e65606168bee",
+        "cervello/regole-sensori.mjs": "a68d4822c8bb",
+        "cervello/sala-regole.mjs": "029083d54e23",
+        "cervello/sala-voce-check.mjs": "0dbca56701bf",
+        "cervello/salute.mjs": "3027b0371978",
+        "cervello/sensori-spenti-check.mjs": "f93c7029c78e",
+        "cervello/sentinella-budget.mjs": "dd22bf9a9759",
+        "cervello/sentinella-dati.mjs": "525fb5a551c2",
+        "cervello/sentinella-fonti.mjs": "9c7fd337bbd9",
+        "cervello/si-capisce.mjs": "25da3c61bde8",
+        "cervello/sonda-volano.mjs": "0b34ad6ebdfa",
+        "cervello/sorvegliante.mjs": "138259cff8a4",
+        "cervello/stampo-check.mjs": "4e404c1e1b97",
+        "cervello/stampo-metro.mjs": "e768749f99d9",
+        "cervello/tetto-budget.mjs": "069a860b6b65",
+        "cervello/verifica-avversariale.mjs": "7bc09aeaeecf"
+      }
+    },
+    {
+      "quando": "2026-12-11 17:01",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/regia-ai/SKILL.md": "14d513181766",
+        ".claude/skills/video-virali/SKILL.md": "f56327c005e3"
+      }
+    },
+    {
+      "quando": "2026-12-11 17:01",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/ai-act.md": "1e8a47b8d999",
+        ".claude/agents/ai-designer.md": "549a75f78db8",
+        ".claude/agents/ai-video.md": "17b5b54d80fa",
+        ".claude/agents/brand-identity.md": "e1e80439f35d",
+        ".claude/agents/claim-pubblicitari.md": "dc922cef8f04",
+        ".claude/agents/content-social.md": "82221ee889c5",
+        ".claude/agents/copywriter-campagne.md": "60b82f5fb84f",
+        ".claude/agents/correttore-bozze.md": "3129b6c1bfb4",
+        ".claude/agents/direttore-creativo.md": "925045369772",
+        ".claude/agents/diritti-e-liberatorie.md": "56112a5875f6",
+        ".claude/agents/montatore-video.md": "7545628079f1",
+        ".claude/agents/motion-designer.md": "4c27f0441059",
+        ".claude/agents/qa-designer.md": "338d3fc48c23",
+        ".claude/agents/regista-virale.md": "0c6ec2709c88",
+        ".claude/agents/storyteller-botteghe.md": "96f749b84fa6",
+        ".claude/agents/tecnico-video-ai.md": "227da2dcd785"
+      }
+    },
+    {
+      "quando": "2026-12-11 17:01",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/battito-giorni.mjs": "3af09a9f5513",
+        "cervello/censimento-macchina.mjs": "f6e1c4a169df",
+        "cervello/chiusura-loop.mjs": "867a57e884d9"
+      }
+    },
+    {
+      "quando": "2026-12-11 17:24",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/regia-ai/SKILL.md": "8f2c798ac890",
+        ".claude/skills/video-virali/SKILL.md": "f56327c005e3"
+      }
+    },
+    {
+      "quando": "2026-12-11 17:38",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "1c51ccb7b38c"
+      }
+    },
+    {
+      "quando": "2026-12-11 18:05",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/ufficio/page.tsx": "332e6385832f",
+        "pannello/src/components/ufficio/Ufficio.tsx": "cccb29580429"
+      }
+    },
+    {
+      "quando": "2026-12-11 18:06",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Lettore.tsx": "2ac45a0dad76",
+        "pannello/src/components/ufficio/Meteo.tsx": "bf416e683c04",
+        "pannello/src/components/ufficio/Microfono.tsx": "42ed25aa8924",
+        "pannello/src/components/ufficio/Pianta.tsx": "1e4049f1ad0b",
+        "pannello/src/components/ufficio/Scheda.tsx": "6b39720c8018",
+        "pannello/src/components/ufficio/Ufficio.tsx": "0b7bc697fb3f",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "89e6dccf4592",
+        "pannello/src/lib/store.ts": "3ada029f9f0f",
+        "pannello/src/lib/ufficio/battito.ts": "9f53d0aa0330",
+        "pannello/src/lib/ufficio/chat.ts": "e1c5ab8f513b",
+        "pannello/src/lib/ufficio/compito.ts": "c21b5c241c1b",
+        "pannello/src/lib/ufficio/dal-vivo.ts": "52b3e48d4204",
+        "pannello/src/lib/ufficio/leggi-compiti.ts": "d49bf1c696ec",
+        "pannello/src/lib/ufficio/meteo.ts": "797a5a5d7a8e",
+        "pannello/src/lib/ufficio/risposta.ts": "43d0a0bef4db"
+      }
+    },
+    {
+      "quando": "2026-12-11 20:15",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD (Revisione e merge PR)",
+      "trovati": 0,
+      "schede": [],
+      "nota": "Unione delle richieste 1379 e 1380 sullo stesso punto di Ufficio.tsx: resta il cielo calcolato dall'ora del browser (cieloVero, da 1380) e via la variabile del senior scelto, che 1379 non usava più dopo aver tolto i fili. Typecheck del Pannello pulito; prove a schermo sera, vicini e bordo verdi una alla volta; pianta 11/11 e posti veri 7/7.",
+      "file": {
+        "pannello/src/components/ufficio/Pianta.tsx": "1e4049f1ad0b",
+        "pannello/src/components/ufficio/Scheda.tsx": "6b39720c8018",
+        "pannello/src/components/ufficio/Ufficio.tsx": "ca73064ae1ab",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "89e6dccf4592",
+        "pannello/src/lib/playbook-catalogo.ts": "93f3226c2be7",
+        "pannello/src/lib/ufficio/dal-vivo.ts": "52b3e48d4204"
+      }
+    },
+    {
+      "quando": "2026-12-11 20:15",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD (Revisione e merge PR)",
+      "trovati": 0,
+      "schede": [],
+      "nota": "Aggiunte solo 62 righe alla tabella DESTINAZIONE (cartelle dei senior della caccia del personale, come business). Nessuna lettura o scrittura nuova, nessuna rete, nessun segreto; codice d'uscita invariato. Prove allocazione-macchina 6/6 e allocazione-attribuzione 1/1 verdi; il controllo passa con 3 non classificati su un tetto di 13.",
+      "file": {
+        "cervello/allocazione-check.mjs": "d3a11b9213b4",
+        "cervello/censimento-macchina.mjs": "f6e1c4a169df"
+      }
+    },
+    {
+      "quando": "2026-12-11 20:32",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD (Revisione e merge PR)",
+      "trovati": 0,
+      "schede": [],
+      "nota": "Ritoccato solo l'orario del commento (20:20 diventa 20:14, l'ora vera della modifica). Le 62 righe di DESTINAZIONE sono invariate; allocazione-check esce 0 con 3 non classificati su 13.",
+      "file": {
+        "cervello/allocazione-check.mjs": "823679a4112a",
+        "cervello/censimento-macchina.mjs": "f6e1c4a169df"
+      }
+    },
+    {
+      "quando": "2026-12-11 20:43",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/account-negozi.md": "a97f76522338",
+        ".claude/agents/ads-performance.md": "6e5199b969e3",
+        ".claude/agents/ai-act.md": "1e8a47b8d999",
+        ".claude/agents/ai-designer.md": "548f8873e3b2",
+        ".claude/agents/ai-video.md": "ffe44731aad5",
+        ".claude/agents/brand-fondatore.md": "1cbbe06c8fc6",
+        ".claude/agents/brand-identity.md": "2557502fd538",
+        ".claude/agents/business-case-negozio.md": "6cf9e35677e1",
+        ".claude/agents/claim-pubblicitari.md": "dc922cef8f04",
+        ".claude/agents/community-manager.md": "82b1435f171f",
+        ".claude/agents/comunicazione-crisi.md": "4a943c92d2a8",
+        ".claude/agents/content-social.md": "f5ed17b3d728",
+        ".claude/agents/conversational-design.md": "bdbc80090d8b",
+        ".claude/agents/copywriter-campagne.md": "8f7efea7107d",
+        ".claude/agents/correttore-bozze.md": "0930bd37c7f5",
+        ".claude/agents/courier-acquisition.md": "8186db562112",
+        ".claude/agents/crm-lifecycle.md": "d780f63e0bf2",
+        ".claude/agents/customer-success.md": "bd925f5ef2cc",
+        ".claude/agents/designer.md": "659685cd2670",
+        ".claude/agents/direttore-creativo.md": "84a4e62b8751",
+        ".claude/agents/diritti-e-liberatorie.md": "56112a5875f6",
+        ".claude/agents/esperto-mestieri.md": "9476e9e50fca",
+        ".claude/agents/eventi-attivazioni.md": "eb32ac593683",
+        ".claude/agents/formazione-negozianti.md": "6da7dcbe6833",
+        ".claude/agents/fotografo-sul-posto.md": "b13851d9d47d",
+        ".claude/agents/frontend-dev.md": "cfc5e644da38",
+        ".claude/agents/gestione-obiezioni.md": "4db5f23ef13d",
+        ".claude/agents/guide-e-aiuto.md": "f49b4c741375",
+        ".claude/agents/illustratore.md": "1054960b2def",
+        ".claude/agents/influencer-partnership.md": "e1f7751aefa5",
+        ".claude/agents/legale-contrattualista.md": "6ca36e5ed9ca",
+        ".claude/agents/marketing.md": "fa54a9738f68",
+        ".claude/agents/media-locali.md": "8f8862bec32a",
+        ".claude/agents/menu-engineering.md": "1aa937e227f4",
+        ".claude/agents/montatore-video.md": "fb46b2f05c92",
+        ".claude/agents/motion-designer.md": "23e6824448da",
+        ".claude/agents/naming-marchi.md": "5d8df11eaada",
+        ".claude/agents/onboarding-negozi.md": "f5950d6febfc",
+        ".claude/agents/passaparola-negozianti.md": "753cc0bee0c3",
+        ".claude/agents/pr-stampa.md": "40a00fd0acfd",
+        ".claude/agents/prova-sociale.md": "c924f76d9bd3",
+        ".claude/agents/psicologo-negoziante.md": "f41b27420f41",
+        ".claude/agents/qa-designer.md": "b990c05f9d77",
+        ".claude/agents/qa.md": "b38d258b23a0",
+        ".claude/agents/recensioni-google.md": "7422ca3a91bf",
+        ".claude/agents/regista-virale.md": "0c6ec2709c88",
+        ".claude/agents/relazioni-istituzionali.md": "4b5f5c3a01bd",
+        ".claude/agents/reverse-logistics.md": "a740b6881fac",
+        ".claude/agents/segreteria-ea.md": "fdfa2ccccb1d",
+        ".claude/agents/siti-clienti.md": "6c141e3b93a8",
+        ".claude/agents/sponsorizzazioni-locali.md": "b50d9b098af8",
+        ".claude/agents/storyteller-botteghe.md": "295254153b5c",
+        ".claude/agents/supporto.md": "a2cd4e2d2264",
+        ".claude/agents/tecnico-video-ai.md": "444c6afbfe62",
+        ".claude/agents/ux-designer.md": "7227369fd1fd",
+        ".claude/agents/vendite-aziende.md": "dcf8d2485cc8",
+        ".claude/agents/visual-merchandiser.md": "5e7dd7699a93",
+        ".claude/agents/whatsapp-business.md": "420706be2459"
+      }
+    },
+    {
+      "quando": "2026-12-11 20:43",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/agent-registry-check.mjs": "654a1050b9ea",
+        "cervello/allocazione-check.mjs": "58f647d59a66",
+        "cervello/apprendimento-guardiano.mjs": "0dbf9bd61d79",
+        "cervello/auto-fix.mjs": "2aa97d0e4f59",
+        "cervello/autopilot.mjs": "152f24d8fd45",
+        "cervello/calibrazione.mjs": "3d3dd39a7bec",
+        "cervello/campo-visivo-memoria.mjs": "83e85ef404db",
+        "cervello/cancello-stop.mjs": "cc3f7e29086b",
+        "cervello/cantiere-integrita.mjs": "eb83636450ee",
+        "cervello/censimento-guardiani.mjs": "830ae07617a6",
+        "cervello/censimento-macchina.mjs": "f6e1c4a169df",
+        "cervello/collaudo.mjs": "843ee13c9269",
+        "cervello/consenso-azione.mjs": "369dd3f94c23",
+        "cervello/costo-ai.mjs": "04629f2c25ec",
+        "cervello/dispute-stripe.mjs": "5448147f2b1e",
+        "cervello/due-case.mjs": "9d17c53930a8",
+        "cervello/fase-dichiarata.mjs": "e7b24d76d7fe",
+        "cervello/freno-ricerca.mjs": "cdfff02fd220",
+        "cervello/glossario-kpi-check.mjs": "d802b45cc832",
+        "cervello/guardiano-capacita.mjs": "f1d08120d0b3",
+        "cervello/lezione-nuova.mjs": "61f819fc773b",
+        "cervello/metabolismo.mjs": "5bf48b4cab0b",
+        "cervello/north-star-check.mjs": "9bbb783b9560",
+        "cervello/permessi-elenco.mjs": "3c248d9fc76b",
+        "cervello/peso-contesto.mjs": "90bf505e8d10",
+        "cervello/publishers/_comune.mjs": "e4062994be12",
+        "cervello/publishers/email.mjs": "16da5557f50d",
+        "cervello/publishers/facebook.mjs": "5e226c114733",
+        "cervello/publishers/gbp.mjs": "dc162e5ac38a",
+        "cervello/publishers/index.mjs": "cea79fd57eee",
+        "cervello/publishers/instagram.mjs": "f67eb65dcba1",
+        "cervello/publishers/telegram.mjs": "e65606168bee",
+        "cervello/regole-sensori.mjs": "a68d4822c8bb",
+        "cervello/sala-regole.mjs": "029083d54e23",
+        "cervello/sala-voce-check.mjs": "0dbca56701bf",
+        "cervello/salute.mjs": "3027b0371978",
+        "cervello/sensori-spenti-check.mjs": "f93c7029c78e",
+        "cervello/sentinella-budget.mjs": "dd22bf9a9759",
+        "cervello/sentinella-dati.mjs": "525fb5a551c2",
+        "cervello/sentinella-fonti.mjs": "9c7fd337bbd9",
+        "cervello/si-capisce.mjs": "25da3c61bde8",
+        "cervello/sonda-volano.mjs": "0b34ad6ebdfa",
+        "cervello/sorvegliante.mjs": "138259cff8a4",
+        "cervello/stampo-check.mjs": "4e404c1e1b97",
+        "cervello/stampo-metro.mjs": "e768749f99d9",
+        "cervello/tetto-budget.mjs": "069a860b6b65",
+        "cervello/verifica-avversariale.mjs": "7bc09aeaeecf"
+      }
+    },
+    {
+      "quando": "2026-12-11 20:44",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/allocazione-check.mjs": "58f647d59a66",
+        "cervello/censimento-macchina.mjs": "f6e1c4a169df"
+      }
+    },
+    {
+      "quando": "2026-12-11 22:05",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/page.tsx": "1267f0552854",
+        "pannello/src/components/MacchinaHomeCard.tsx": "b1ce201155b8",
+        "pannello/src/components/ufficio/CasellaLavoriTrovati.tsx": "89754aac0808",
+        "pannello/src/lib/azioni-attesa.ts": "5177aa1b3ec8",
+        "pannello/src/lib/cantiere-snello.ts": "de04b369e66d",
+        "pannello/src/lib/fiducia-contrappeso.ts": "ae06fd73cb10",
+        "pannello/src/lib/testi-elenco.ts": "fa8a2d12ccbf",
+        "pannello/src/lib/ufficio/caccia.ts": "775aa45a7cb1"
       }
     }
   ]

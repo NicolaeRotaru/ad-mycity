@@ -50,5 +50,5 @@ export async function pubblica(voce, ctx) {
     { from: FROM, to, subject, text: testo }
   );
   logRiga(true, "email", r.ok ? `inviata a ${to}` : `errore ${r.status}`);
-  return esito("email", r.ok ? "inviato" : "errore", r.ok ? "" : `${r.status} ${r.text}`);
+  return esito("email", r.ok ? "inviato" : "errore", r.ok ? "" : `${r.status} ${r.text}`, r);
 }

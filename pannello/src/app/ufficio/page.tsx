@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Accesso from "@/components/Accesso";
 import Ufficio from "@/components/ufficio/Ufficio";
+import { luce, oraPiacenza } from "@/components/ufficio/disegno/base";
 import { COOKIE_ACCESSO, leggiPassword, loggatoDalCookie } from "@/lib/accesso";
 
 export const metadata: Metadata = {
@@ -16,7 +17,9 @@ export const dynamic = "force-dynamic";
 // Le sue API chiedono lo stesso login, quindi la pagina da sola non mostra nessun dato.
 export default async function PaginaUfficio() {
   const valore = (await cookies()).get(COOKIE_ACCESSO)?.value;
-  if (await loggatoDalCookie(valore)) return <Ufficio />;
+  // La luce di Piacenza letta qui è solo il punto di partenza, uguale nel disegno del server e nel primo del browser:
+  // poi il browser la rilegge con la sua ora (Ufficio.tsx, `cieloVero`). Senza, il primo disegno era sempre «notte».
+  if (await loggatoDalCookie(valore)) return <Ufficio cieloIniziale={luce(oraPiacenza())} />;
   const password = leggiPassword(process.env.PANNELLO_PASSWORD);
   return <Accesso nonConfigurato={password.ok ? null : password.motivo} />;
 }

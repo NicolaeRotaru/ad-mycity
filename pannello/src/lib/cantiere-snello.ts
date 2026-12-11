@@ -92,25 +92,26 @@ export function statoDi(d: Difetto): string {
   return String(d?.stato ?? "").trim() || STATO_ASSENTE;
 }
 
-/** Un difetto è chiuso se lo dice il suo stato. Tutto il resto (aperto, in-corso, da-riverificare) è «da fare». */
+/**
+ * Un difetto è chiuso se lo dice il suo stato. Tutto il resto (aperto, in-corso, da-riverificare) è «da fare».
+ *
+ * Passa da `statoDi`, come `eChiusa` nel cervello (AR-727): uno spazio attorno allo stato è un
+ * refuso, non un sesto stato. Prima qui si confrontava il valore crudo, e su una scheda scritta
+ * `" chiuso "` il cervello la contava chiusa e il Pannello da fare — e lo stesso `contaDifetti` di
+ * questo file la metteva fra le chiuse in `per_stato` e fra le aperte nel totale.
+ */
 export function eChiuso(d: Difetto): boolean {
-  return String(d?.stato ?? "") === "chiuso";
+  return statoDi(d) === "chiuso";
 }
 
 /**
- * ⚠️ L'UNICA DIFFERENZA FRA LE DUE CASE, DICHIARATA QUI E NON NASCOSTA.
+ * LE DUE CASE DICONO LA STESSA COSA ANCHE SUGLI STATI SCRITTI MALE (AR-727, 11/12/2026).
  *
- * `eChiuso` qui sopra NON toglie gli spazi; `eChiusa` nel cervello sì. Su una scheda scritta
- * `" chiuso "` le due danno verdetti diversi. Il verso giusto è togliere gli spazi — uno spazio in
- * un JSON è un refuso, non un sesto stato — ma le DUE risposte opposte sono pinzate, una per parte,
- * da `cervello/test/parola-senza-padrone.test.mjs`, che non appartiene a questa corsia: allinearle
- * lascerebbe rosso il test di qualcun altro. Quindi la differenza resta, e resta MISURATA: la patch
- * (una riga qui, un caso lì) è in mano all'AD.
- *
- * Quanto costa oggi: **niente di misurabile**. Nessuna delle 716 schede del cantiere ha uno stato
- * con spazi attorno — verificato una per una da `cervello/test/un-totale-che-salta-uno-stato.test.mjs`,
- * che è anche la trappola: il giorno che ne comparisse una, quel test diventa rosso invece di
- * lasciare che i due totali divergano di uno senza che nessuno lo veda.
+ * Fino all'11/12 c'era una differenza dichiarata: `eChiuso` qui non toglieva gli spazi, `eChiusa`
+ * nel cervello sì. Adesso tutte e due passano dal proprio `statoDi`, scritto uguale. La prova che
+ * le tiene insieme è `cervello/test/parola-senza-padrone.test.mjs`, caso ⑤: confronta `statoDi`
+ * ed `eChiusa`/`eChiuso` su una tabella di stati sporchi (spazi, tabulazioni, a capo, maiuscole,
+ * vuoti, numeri) oltre che sulle schede vere. Se una delle due cambia regola, quel caso è rosso.
  */
 export type ContoStati = {
   letto: boolean;

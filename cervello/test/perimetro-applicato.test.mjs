@@ -77,8 +77,12 @@ prova("AR-382 — il guardiano delle porte entra nella cartella del server", () 
   assert.match(out, /vps\/aggiorna-cervello\.sh/, "vps/ deve stare NEL perimetro, non fuori");
   // Il numero è la prova che il perimetro si è allargato davvero: prima ne vedeva 5, tutte di primo
   // livello. Se qualcuno tornasse a leggere una cartella sola, questo scende e il caso si accende.
+  // 11/12/2026 (cantiere della macchina, AR-737): da 8 a 7, e non perché il perimetro si è ristretto.
+  // Il push finale di vps/aggiorna-cervello.sh non è più un `git push` scritto lì: passa da
+  // `pubblica_memoria` in gate-pubblicazione.sh, che è già una porta contata. Una porta in meno che
+  // spinge senza freno è la cura; il caso resta acceso se il guardiano smette di leggere vps/.
   const trovate = Number(out.match(/(\d+) trovate/)?.[1] || 0);
-  assert.ok(trovate >= 8, `solo ${trovate} porte viste: il perimetro si è ristretto di nuovo`);
+  assert.ok(trovate >= 7, `solo ${trovate} porte viste: il perimetro si è ristretto di nuovo`);
 });
 
 prova("AR-382 — un push scritto in JavaScript conta come porta quanto uno scritto in shell", async () => {

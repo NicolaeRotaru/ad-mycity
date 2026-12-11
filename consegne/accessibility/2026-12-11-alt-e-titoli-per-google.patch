@@ -1,0 +1,50 @@
+diff --git a/app/product/[id]/page.tsx b/app/product/[id]/page.tsx
+index ca0d5ae..84dffdd 100644
+--- a/app/product/[id]/page.tsx
++++ b/app/product/[id]/page.tsx
+@@ -1805,7 +1805,7 @@ export default function ProductPage(props: { params: Promise<{ id: string }> })
+                             seconda volta l'ottimizzatore di Vercel su una foto già ridotta. */}
+                         <FotoConRipiego
+                           src={url}
+-                          alt={`Foto ${i + 1} della recensione`}
++                          alt={`Foto ${i + 1} della recensione su ${product.name}`}
+                           fill
+                           sizes="(max-width: 768px) 25vw, 200px"
+                           loader={caricatoreFotoRemote}
+diff --git a/app/store/[id]/page.tsx b/app/store/[id]/page.tsx
+index 37393d1..8c5e544 100644
+--- a/app/store/[id]/page.tsx
++++ b/app/store/[id]/page.tsx
+@@ -162,6 +162,13 @@ export default function StorePage(props: { params: Promise<{ id: string }> }) {
+       {/* Sezioni della home, nell'ordine e con la visibilità scelti dal negozio.
+           `tabs`: l'hero resta in testa e le altre sezioni si raggruppano nelle
+           tab Prodotti / Info & orari / Recensioni (solo presentazione). */}
++      {/* 11/12/2026 (a11y/SEO) — L'unico <h1> della pagina sta nella Copertina (HeroSection).
++          Se il negozio spegne la Copertina, la pagina resta senza titolo principale:
++          lo screen reader non ha un punto d'arrivo e Google non legge il nome come titolo.
++          WCAG 1.3.1 / 2.4.6. Qui il nome resta, solo per chi non vede lo schermo. */}
++      {!sections.some((s) => s.type === 'hero') && (
++        <h1 className="sr-only">{store.store_name ?? 'Negozio'}</h1>
++      )}
+       <SectionRenderer sections={sections} ctx={ctx} tabs />
+ 
+       {/* Chi vende davvero: ragione sociale, sede, partita IVA. Il cliente ha
+diff --git a/components/home-sections/HomeSectionRenderer.tsx b/components/home-sections/HomeSectionRenderer.tsx
+index c0c17df..e04f9a7 100644
+--- a/components/home-sections/HomeSectionRenderer.tsx
++++ b/components/home-sections/HomeSectionRenderer.tsx
+@@ -568,8 +568,14 @@ export default function HomeSectionRenderer({
+     ? sections.filter((s) => s.type !== 'trustRow')
+     : sections;
+ 
++  // 11/12/2026 (a11y/SEO) — L'<h1> della home vive solo nel blocco «hero». Se l'admin lo
++  // spegne dal pannello, la home resta senza titolo principale (WCAG 1.3.1 / 2.4.6).
++  // Un titolo di riserva, letto da screen reader e motori, non cambia niente a vista.
++  const haTitoloPrincipale = daDisegnare.some((s) => s.type === 'hero');
++
+   return (
+     <>
++      {!haTitoloPrincipale && <h1 className="sr-only">MyCity Piacenza — Marketplace dei negozi della tua città</h1>}
+       {daDisegnare.map((s) => (
+         <HomeBlock key={s.id} section={s} heroVariant={heroVariant} heroDefaults={heroDefaults} />
+       ))}

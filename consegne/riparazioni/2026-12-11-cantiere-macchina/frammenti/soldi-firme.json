@@ -1,0 +1,417 @@
+{
+  "corsia": "soldi-firme",
+  "file_toccati": [
+    "pannello/src/lib/identita-card.mjs",
+    "pannello/src/lib/azioni-attesa.ts",
+    "cervello/consenso-azione.mjs",
+    "MyCity-Vault/90-Memoria-AI/auto-coscienza/identita-card.json",
+    "cervello/test/consenso-azione.bats",
+    "cervello/tetto-budget.mjs",
+    "cervello/sentinella-budget.mjs",
+    "cervello/calibrazione.mjs",
+    "MyCity-Vault/90-Memoria-AI/auto-coscienza/calibrazione.json",
+    "consegne/strategia/PIANO-CRESCITA-12-MESI.md",
+    "cervello/verifica-avversariale.mjs",
+    "pannello/src/lib/fiducia-contrappeso.ts",
+    "pannello/src/components/MacchinaHomeCard.tsx",
+    "cervello/costo-ai.mjs",
+    "cervello/metabolismo.mjs",
+    "cervello/costo-stime-tetto.json",
+    "MyCity-Vault/05-Soldi-Rischi/OKR-Squadra.md",
+    "cervello/scrittura-umana.md",
+    "cervello/si-capisce.mjs",
+    "cervello/test/identita-card.test.mjs",
+    "cervello/test/tetto-budget-una-regola.test.mjs",
+    "cervello/test/mancata-senza-causa-da-ogni-porta.test.mjs",
+    "cervello/test/piano-contro-reale.test.mjs",
+    "cervello/test/timbro-cieco-ferma-il-giro.test.mjs",
+    "cervello/test/quota-stimata-tetto.test.mjs",
+    "cervello/test/comandi-che-ingannano.test.mjs",
+    "cervello/test/okr-attivi-e-dormienti.test.mjs"
+  ],
+  "tocca_il_pannello": "Sì: pannello/src/lib/identita-card.mjs (nuovo), pannello/src/lib/azioni-attesa.ts, pannello/src/lib/fiducia-contrappeso.ts (nuovo), pannello/src/components/MacchinaHomeCard.tsx. Unire vuol dire pubblicare. Provato solo con node --test sui moduli puri (identita-card.test.mjs carica il parser vero della Cabina con Node; timbro-cieco-ferma-il-giro.test.mjs carica fiducia-contrappeso.ts). NON provato: next build e tsc (in questa copia non ci sono node_modules del Pannello). Da guardare al collaudo: l'import di un .mjs da un .ts (allowJs è acceso nel tsconfig) e la card della home con la quarta chiamata a /api/memoria/salute-onesta.",
+  "difetti": [
+    {
+      "id": "AR-411",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/identita-card.test.mjs",
+        "nota": "Esegue i due lettori veri (Pannello e esecutore) su code finte e sulla coda vera: una card nuova ritoccata tiene l'id, le vecchie non cambiano id, due card con lo stesso numero non prendono mai lo stesso id, il guardiano diventa rosso su un ritocco e non riscrive la foto."
+      },
+      "nota_fix": "Cosa era rotto: l'identità di ogni card da firmare era un'impronta del titolo, timbro dell'ora compreso. La firma di Nicola sta in Supabase sotto quell'id: un ritocco del titolo staccava la firma. La formula viveva in due copie a mano (Pannello ed esecutore). Cosa ho cambiato: (1) un modulo solo, pannello/src/lib/identita-card.mjs, JavaScript puro, importato da azioni-attesa.ts e da consenso-azione.mjs (spariscono le due copie di idSezione, codiceAzione e parseHeading). (2) L'identità si legge dal numero fisso della card («#340 — …», assegnato da prossima-card.mjs guardando coda e archivio): id «C340», che non dipende dal titolo. (3) Ponte: le card fino al numero 339 tengono l'impronta di prima, così nessuna decisione o firma già registrata si stacca il giorno del rilascio. (4) Verso pericoloso: un numero che compare due volte nel file non identifica niente, quelle card ripiegano sull'impronta del titolo (id diversi), e «ok <numero>» su un numero doppio non apre niente (prima vinceva la prima trovata). (5) L'esecutore ignora le card dentro i commenti HTML, come già faceva il Pannello. (6) Guardiano: node cervello/consenso-azione.mjs identita tiene una foto numero→id (auto-coscienza/identita-card.json, prima foto scattata: 88 card) ed esce 1 se una card in coda cambia id, se due card condividono un id o se un numero è doppio; da rosso non riscrive la foto; un cambio voluto si accetta con --accetta <numero> --perche «…». Differenza con la scheda: la scheda parlava di slug alfabetici («#ordine-test-…»); il codice di oggi usa numeri («#338 — …»). Gli slug alfabetici non hanno un assegnatore che ne garantisca l'unicità (uno mensile si riuserebbe e ereditarebbe la firma del mese prima), quindi restano sull'impronta. Cosa resta fuori: il guardiano non è agganciato al giro (giro.sh è di un'altra corsia); NUMERO_PONTE va riletto al merge, perché durante questo lotto un'altra corsia ha creato la card #339 e l'ho alzato a 339: al merge, se node cervello/prossima-card.mjs dice più di 340, il ponte va portato al numero meno uno. Il bats consenso-azione.bats test 6 era un grep delle costanti della formula copiata: la copia non esiste più, l'ho sostituito con il lancio della prova nuova.",
+      "mutanti": [
+        {
+          "file": "pannello/src/lib/identita-card.mjs",
+          "cerca": "Number(n) > NUMERO_PONTE && !doppi.has(n)) return \"C\" + String(Number(n));",
+          "sostituisci": "false) return \"C\";",
+          "test": "cervello/test/identita-card.test.mjs",
+          "nome": "AR-411: l'identità torna a essere solo l'impronta del titolo",
+          "perche_conta": "è il difetto intero: ritoccato il titolo, la card nuova cambia id e la firma si stacca"
+        },
+        {
+          "file": "pannello/src/lib/identita-card.mjs",
+          "cerca": "Number(n) > NUMERO_PONTE && !doppi.has(n))",
+          "sostituisci": "Number(n) > NUMERO_PONTE)",
+          "test": "cervello/test/identita-card.test.mjs",
+          "nome": "AR-411: due card con lo stesso numero prendono lo stesso id",
+          "perche_conta": "il verso pericoloso: una firma data per una card aprirebbe l'altra"
+        },
+        {
+          "file": "pannello/src/lib/identita-card.mjs",
+          "cerca": "if (!vecchio || vecchio === c.id) continue;",
+          "sostituisci": "continue;",
+          "test": "cervello/test/identita-card.test.mjs",
+          "nome": "AR-411: il guardiano non vede più le card che cambiano identità",
+          "perche_conta": "le card vecchie (sotto il ponte) restano fragili: senza guardiano un ritocco stacca la firma in silenzio"
+        },
+        {
+          "file": "cervello/consenso-azione.mjs",
+          "cerca": "if (conQuelNumero.length === 1) return conQuelNumero[0];",
+          "sostituisci": "if (conQuelNumero.length >= 1) return conQuelNumero[0];",
+          "test": "cervello/test/identita-card.test.mjs",
+          "nome": "AR-411: «ok <numero>» su un numero doppio apre la prima card trovata",
+          "perche_conta": "la firma andrebbe a una card scelta dall'ordine del file"
+        },
+        {
+          "file": "pannello/src/lib/azioni-attesa.ts",
+          "cerca": "        numero: idCard({ data, reparto, titolo, cartellino }, doppi),",
+          "sostituisci": "        numero: idCard({ data, reparto, titolo, cartellino: \"\" }, doppi),",
+          "test": "cervello/test/identita-card.test.mjs",
+          "nome": "AR-411: il Pannello torna a calcolare l'id senza il numero",
+          "perche_conta": "le due metà darebbero id diversi: la firma registrata dal Pannello non sarebbe quella che l'esecutore cerca"
+        }
+      ],
+      "non_vacuita": "Provate a mano tutte e cinque, più due sul guardiano e sui commenti: tolto il ramo del numero (2 rossi), tolto il controllo dei doppi (2 rossi), guardiano accecato (2 rossi), ambiguità del numero tolta (2 rossi), Pannello senza numero (2 rossi), commenti HTML non più ignorati (1 rosso), rossi del guardiano spenti (1 rosso). Rimesso il codice: 8 verdi."
+    },
+    {
+      "id": "AR-741",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/tetto-budget-una-regola.test.mjs",
+        "nota": "Lancia la sentinella vera (processo separato, --json --dry) e il cancello vero (repartoInStop) sugli stessi registri, casi di bordo compresi, e pretende lo stesso verdetto e quello giusto."
+      },
+      "nota_fix": "Cosa era rotto: la regola «speso ≥ soglia × budget, e speso > 0» era scritta due volte. E le due copie già divergevano: la sentinella leggeva «soglia_stop: 0» come 0 (ogni euro ferma il reparto), il cancello lo trasformava in 1 (cento per cento), quindi con soglia 0 la sentinella diceva STOP e il cancello lasciava partire la spesa. Cosa ho cambiato: modulo puro cervello/tetto-budget.mjs (sogliaStop, verdettoVoce, repartoInStop) importato da sentinella-budget.mjs e da consenso-azione.mjs (che riesporta repartoInStop col nome di sempre). La soglia vale se è un numero finito non negativo (0 compreso), altrimenti 100%. Cosa resta fuori: niente.",
+      "mutanti": [
+        {
+          "file": "cervello/sentinella-budget.mjs",
+          "cerca": "  const soglia = sogliaStop(cfg);",
+          "sostituisci": "  const soglia = Number(cfg?.soglia_stop ?? 1) || 1;",
+          "test": "cervello/test/tetto-budget-una-regola.test.mjs",
+          "nome": "AR-741: la sentinella torna a leggere la soglia per conto suo",
+          "perche_conta": "è la malattia: una seconda copia della regola che diverge dalla prima sul caso soglia 0"
+        },
+        {
+          "file": "cervello/tetto-budget.mjs",
+          "cerca": "return typeof s === \"number\" && Number.isFinite(s) && s >= 0 ? s : SOGLIA_STOP_PREDEFINITA;",
+          "sostituisci": "return Number(s ?? 1) || 1;",
+          "test": "cervello/test/tetto-budget-una-regola.test.mjs",
+          "nome": "AR-741: la regola unica torna a trasformare la soglia 0 in 100%",
+          "perche_conta": "con una regola sola le due porte restano uguali: la prova deve accorgersi anche quando sbagliano tutte e due insieme"
+        }
+      ],
+      "non_vacuita": "Sentinella con la sua copia della soglia: 2 rossi. Regola unica che trasforma 0 in 1: 2 rossi. Rimesso: 8 verdi."
+    },
+    {
+      "id": "AR-181",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/mancata-senza-causa-da-ogni-porta.test.mjs",
+        "nota": "Lancia calibrazione.mjs vero su una copia del registro vero (radice della memoria deviata): valida rossa su una mancata nuova senza causa, il ponte da-loop che scrive «da-classificare», classifica che sblocca, e ogni campo obbligatorio della porta controllato anche dal guardiano."
+      },
+      "nota_fix": "Cosa era rotto (com'è oggi, ricontrollo del 4/12): valida chiedeva già la causa, ma nessuna prova diventava rossa se quel controllo spariva da cmdValida, perché la prova esistente provava la funzione pura e non che valida la chiamasse. Il ponte da-loop scriveva le osservazioni fuori linea come «mancata» senza causa. Cosa ho cambiato: (a) il giudizio di valida è una funzione pura esportata (problemiRegistro / problemiVoce) e la prova lancia il comando vero, quindi togliere la chiamata fa rosso; le 34 voci storiche restano esenti con la data-ponte esplicita del 2026-07-28 e il conto viene stampato. (b) da-loop non chiude più come «mancata»: senza --causa l'esito fuori linea nasce «da-classificare», valida (che giro.sh già lancia come gate) si ferma finché qualcuno non lancia il comando nuovo «calibrazione.mjs classifica --id --causa». «da-classificare» vale anche nel registro (serve ai traguardi del piano, AR-161). (c) una lista sola, CAMPI_OBBLIGATORI, letta dal guardiano e dalla porta: cmdEsito, prima di scrivere, passa la voce dallo stesso controllo di valida. Differenza con la scheda: la scheda diceva che da-loop chiudeva nel registro; oggi scrive nelle osservazioni (cambiato da AR-168), e il controllo nuovo vale anche lì.",
+      "mutanti": [
+        {
+          "file": "cervello/calibrazione.mjs",
+          "cerca": "  const { problemi, esenti } = problemiRegistro(data, INVARIANTE_DAL);",
+          "sostituisci": "  const { problemi, esenti } = { problemi: [], esenti: [] };",
+          "test": "cervello/test/mancata-senza-causa-da-ogni-porta.test.mjs",
+          "nome": "AR-181: valida smette di chiamare il guardiano",
+          "perche_conta": "è esattamente il buco del ricontrollo del 4/12: togliere il controllo da cmdValida non faceva diventare rosso niente"
+        },
+        {
+          "file": "cervello/calibrazione.mjs",
+          "cerca": "    stato: azzeccata ? \"azzeccata\" : causaValida ? \"mancata\" : DA_CLASSIFICARE,",
+          "sostituisci": "    stato: azzeccata ? \"azzeccata\" : \"mancata\",",
+          "test": "cervello/test/mancata-senza-causa-da-ogni-porta.test.mjs",
+          "nome": "AR-181: il ponte da-loop torna a chiudere come mancata senza causa",
+          "perche_conta": "30 delle 34 mancate senza perché venivano da questa porta"
+        },
+        {
+          "file": "cervello/calibrazione.mjs",
+          "cerca": "      for (const c of CAMPI_OBBLIGATORI.mancata) {",
+          "sostituisci": "      for (const c of []) {",
+          "test": "cervello/test/mancata-senza-causa-da-ogni-porta.test.mjs",
+          "nome": "AR-181: il guardiano smette di chiedere la causa alle mancate",
+          "perche_conta": "è l'obbligo che la porta dichiara e il guardiano deve controllare (clausola c)"
+        }
+      ],
+      "non_vacuita": "valida senza guardiano: 2 rossi. da-loop che scrive mancata: 1 rosso. Osservazioni da classificare ignorate da valida: 1 rosso. Causa tolta dagli obblighi: 3 rossi. «da-classificare» del registro non più bloccante: 1 rosso. Rimesso: 6 verdi."
+    },
+    {
+      "id": "AR-174",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/timbro-cieco-ferma-il-giro.test.mjs",
+        "nota": "Il timbro cieco (voto ≥80, zero errori, nessuna sfida) fa uscire 1 il comando del giro anche con prosa non boilerplate; la funzione pura della home mette accanto al voto dichiarato la salute misurata e i reparti con autonomia, e non dà verde quando la smentiscono (ogni barriera provata da sola)."
+      },
+      "nota_fix": "Cosa era rotto: verifica-avversariale.mjs calcolava timbroCieco e non lo usava; e la definizione era contenuta in «vuota» (che guardava la forma), quindi una refutazione lunga e cortese che non sfida niente passava con voto 90. La home mostrava il voto dichiarato da solo. Cosa ho cambiato: (1) giudicaAutoAnalisi, funzione pura esportata: timbro cieco = voto ≥80 e zero errori dichiarati e nessun segno di sfida nella refutazione; blocca = vuota o timbro cieco; il comando --gate esce 1 e il vincolo dice «TIMBRO CIECO». Ho aggiunto alla lista dei segni di sfida «ho provato a smontare/demolire» e «punto debole», le forme che usa l'auto-analisi vera del 16/11 (tre affermazioni smontate e un punto debole dichiarato): senza, il freno sarebbe nato rosso su una refutazione vera. (2) pannello/src/lib/fiducia-contrappeso.ts, funzione pura: la card «Auto-coscienza» della home mostra «fiducia N/100 (se la dà da sola) · salute misurata M/100 · reparti con autonomia A/T»; semaforo mai verde se la salute misurata è più di 20 punti sotto o se nessun reparto ha autonomia; MacchinaHomeCard.tsx la usa e chiede anche /api/memoria/salute-onesta. Cosa resta fuori (per questo «parziale»): il terzo numero della scheda, le voci della pagella superate, non è servito da nessuna rotta del Pannello (pagella-intelligenza.json non ha un'API) e una rotta nuova è fuori dal mio territorio; la regola generale «ogni segnale calcolato dichiara dove atterra» va nella checklist del cantiere, fuori dal mio territorio. Il fix è segnato «firma Nicola» nella scheda: unire la PR è la firma.",
+      "mutanti": [
+        {
+          "file": "cervello/verifica-avversariale.mjs",
+          "cerca": "  const blocca = vuota || timbroCieco;",
+          "sostituisci": "  const blocca = vuota;",
+          "test": "cervello/test/timbro-cieco-ferma-il-giro.test.mjs",
+          "nome": "AR-174: il timbro cieco torna a essere calcolato e non usato",
+          "perche_conta": "è il difetto: il segnale esisteva ma non toccava il codice d'uscita"
+        },
+        {
+          "file": "cervello/verifica-avversariale.mjs",
+          "cerca": "  const timbroCieco = Number.isFinite(voto) && voto >= 80 && errori.length === 0 && !SFIDA.test(refut);",
+          "sostituisci": "  const timbroCieco = Number.isFinite(voto) && voto >= 80 && refutVuota && !erroriSostanziali;",
+          "test": "cervello/test/timbro-cieco-ferma-il-giro.test.mjs",
+          "nome": "AR-174: il timbro cieco torna a guardare solo la forma della prosa",
+          "perche_conta": "una refutazione lunga e cortese che non sfida niente tornerebbe a passare"
+        },
+        {
+          "file": "pannello/src/lib/fiducia-contrappeso.ts",
+          "cerca": "  if (fiducia != null && onesto != null && fiducia - onesto > SCARTO_SMENTITA) {",
+          "sostituisci": "  if (false) {",
+          "test": "cervello/test/timbro-cieco-ferma-il-giro.test.mjs",
+          "nome": "AR-174: la salute misurata non smentisce più il voto dichiarato",
+          "perche_conta": "è il contrappeso della home: senza, un 90 dichiarato contro un 40 misurato resta verde"
+        }
+      ],
+      "non_vacuita": "blocca senza timbro: 2 rossi. Timbro sulla sola forma: 2 rossi. Salute che non smentisce: 1 rosso (la prima versione della prova era verde perché la seconda barriera copriva la prima: aggiunto il caso con una barriera sola, scorciatoia 39). Autonomia che non smentisce: 1 rosso. Rimesso: 5 verdi."
+    },
+    {
+      "id": "AR-161",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/piano-contro-reale.test.mjs",
+        "nota": "I 12 traguardi del piano vero sono nel registro vero coi numeri del piano; il comando scadute (quello del giro) li chiude da soli dai fatti quando il fatto copre la fine del mese, un mancato nasce «da-classificare» e valida si ferma; un fatto vecchio non chiude niente."
+      },
+      "nota_fix": "Cosa era rotto: il piano a 12 mesi prometteva 80 ordini a luglio, ne sono arrivati 0, e nessuno confrontava piano e realtà. Cosa ho cambiato: (a) i 12 traguardi mensili (letti dalla tabella del piano, luglio 2026 → giugno 2027) sono entrati in auto-coscienza/calibrazione.json come previsioni CAL-PIANO-AAAAMM-ordini, reparto @ad, atteso = ordini del piano, scadenza = fine mese, creato l'11/12 (quindi sotto tutti gli obblighi, causa compresa) e previsto_il 2026-07-11. Si chiudono da sole: «calibrazione.mjs scadute», che il giro lancia a ogni passata, prima di dichiararle scadute prova a misurarle da registro-fatti (fatto ordini.mese.AAAA-MM se c'è, altrimenti northstar.consegnati = 0 a una data dopo la fine del mese). Un traguardo mancato nasce «da-classificare»: la causa la dà qualcuno, e valida ferma il giro finché non c'è (AR-181). Se il fatto non basta, la voce non si chiude con un numero inventato: diventa scaduta e pesa nel debito di misura, che il giro già ferma. «calibrazione.mjs piano» registra i traguardi (una volta, per id) e stampa piano contro reale. (c) in testa al piano c'è il blocco «SUPERATO — non citarlo come fonte», con le date prese da registro-fatti (lancio.data, strategia.negozi-tramite-altri, northstar.consegnati). Cosa resta fuori (per questo «parziale»): (b) il passaggio mensile «piano vs reale» con owner fp-and-a non l'ho scritto in nessuna cadenza (non ho trovato il file della cadenza mensile di STRATEGIA nel mio territorio); oggi il confronto è automatico ma senza un reparto che lo possiede. E oggi nessun mese si chiude da solo: il fatto northstar.consegnati è fermo al 7/7/2026, prima della fine di luglio, quindi luglio-novembre diventeranno «scadute» al prossimo giro e il giro chiederà di misurarle (serve aggiornare quel fatto leggendo il database, cosa che da qui non potevo fare). STATO.md cita ancora il piano come fonte (fuori dal mio territorio).",
+      "mutanti": [
+        {
+          "file": "cervello/calibrazione.mjs",
+          "cerca": "    const c = chiudiDaSola(e, fatti, nowPiacenza());",
+          "sostituisci": "    const c = null;",
+          "test": "cervello/test/piano-contro-reale.test.mjs",
+          "nome": "AR-161: il giro smette di chiudere da soli i traguardi del piano",
+          "perche_conta": "è il «nessuno confronta piano e realtà»: le voci resterebbero ferme"
+        },
+        {
+          "file": "cervello/calibrazione.mjs",
+          "cerca": "    stato: azzeccata ? \"azzeccata\" : DA_CLASSIFICARE,",
+          "sostituisci": "    stato: azzeccata ? \"azzeccata\" : \"mancata\",",
+          "test": "cervello/test/piano-contro-reale.test.mjs",
+          "nome": "AR-161: un traguardo mancato si chiude come mancata senza causa",
+          "perche_conta": "la formula deciderebbe da sola il perché, o lo lascerebbe vuoto: è AR-181 dalla porta nuova"
+        },
+        {
+          "file": "cervello/calibrazione.mjs",
+          "cerca": "  if (!(dataDelFatto(tot) > fine)) {",
+          "sostituisci": "  if (false) {",
+          "test": "cervello/test/piano-contro-reale.test.mjs",
+          "nome": "AR-161: un fatto vecchio chiude lo stesso il mese",
+          "perche_conta": "un totale del 7 luglio non dice niente di tutto luglio: sarebbe un numero inventato"
+        }
+      ],
+      "non_vacuita": "scadute che non chiude più: 1 rosso. Mancato chiuso come mancata: 2 rossi. Fatto vecchio accettato: 1 rosso. Rimesso: 4 verdi."
+    },
+    {
+      "id": "AR-746",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/quota-stimata-tetto.test.mjs",
+        "nota": "Fa girare costo-ai.mjs --tetto-misura e metabolismo.mjs veri su un registro finto: verde oggi (tutto stimato, tetto 100), la misura arriva e il tetto scende, la misura si scollega e diventano rossi, il tetto non risale e senza tetto leggibile il comando si rifiuta di scriverne uno."
+      },
+      "nota_fix": "Cosa era rotto: costo-ai.mjs tiene due contatori (reali e stimati) ma nessuno controllava che la quota di run misurati non restasse a zero; metabolismo.mjs la stampava e basta. Cosa ho cambiato: un tetto in cervello/costo-stime-tetto.json sulla quota di run STIMATI (in percentuale sui run con un numero di token), stessa forma di attese-senza-fine.json: scende e non risale. Funzioni pure in costo-ai.mjs (quotaStimata, che riusa coperturaMisura di conto-motore.mjs; verdettoQuotaStimata; abbassaTetto con Math.min, che rifiuta di scrivere se il tetto non si legge). Comando: node cervello/costo-ai.mjs --tetto-misura (0 sotto, 1 sopra, 2 cieco) e --aggiorna per abbassarlo; non scrive mai costo-ai.json. metabolismo.mjs, che il giro legge già come sensore, esce rosso se la quota supera il tetto. Oggi: 13 run stimati su 13 (ultimo giorno registrato, 2026-09-01) e tetto 100: nasce verde. Cosa resta fuori: chiamare --tetto-misura --aggiorna dopo ogni giro (giro.sh, altra corsia); finché nessuno lo chiama il tetto resta 100, ma metabolismo diventa rosso appena la quota risale sopra un tetto già sceso.",
+      "mutanti": [
+        {
+          "file": "cervello/costo-ai.mjs",
+          "cerca": "  return Math.min(tetto_pct, quota_pct);",
+          "sostituisci": "  return quota_pct;",
+          "test": "cervello/test/quota-stimata-tetto.test.mjs",
+          "nome": "AR-746: il tetto dei run stimati risale",
+          "perche_conta": "scorciatoia 9: un tetto che si alza con un comando non è un tetto"
+        },
+        {
+          "file": "cervello/costo-ai.mjs",
+          "cerca": "  if (quota_pct > tetto) {",
+          "sostituisci": "  if (false) {",
+          "test": "cervello/test/quota-stimata-tetto.test.mjs",
+          "nome": "AR-746: la quota sopra il tetto non fa più rosso",
+          "perche_conta": "è il caso che il difetto descrive: la misura vera arriva e poi si scollega, e nessuno se ne accorge"
+        },
+        {
+          "file": "cervello/metabolismo.mjs",
+          "cerca": "    ok: !sopraSoglia && verdettoQuota.esito !== \"rosso\",",
+          "sostituisci": "    ok: !sopraSoglia,",
+          "test": "cervello/test/quota-stimata-tetto.test.mjs",
+          "nome": "AR-746: il metabolismo torna a stampare senza frenare",
+          "perche_conta": "stampare non è frenare: è il sensore che il giro legge"
+        }
+      ],
+      "non_vacuita": "Tetto che risale: 1 rosso. Quota sopra il tetto ignorata: 2 rossi. Metabolismo che non frena: 1 rosso. Rimesso: 5 verdi."
+    },
+    {
+      "id": "AR-160",
+      "esito": "parziale",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/okr-attivi-e-dormienti.test.mjs",
+        "nota": "Legge OKR-Squadra vero: 3-5 attivi con un obiettivo vero, ogni altro reparto «nessuno finché …», nessuna riga con obiettivo fuori dalle due sezioni, la riga di cosa non facciamo con la proposta dichiarata, e ogni agente dell'ultimo commit ha ancora la sua riga (la regola del guardiano del registro)."
+      },
+      "nota_fix": "Cosa era rotto: OKR-Squadra dava un obiettivo a 203 righe; con duecento priorità la regola del ritorno non scartava niente. Cosa ho cambiato (modifica gialla nel vault di Nicola, fatta nel ramo, firmata col merge): tre parti. «Dove NON giochiamo in questa fase»: cinque no presi da fatti decisi (negozi.ingresso, CONTESTO_BUSINESS §11 su città e ristoranti, prodotto.spente-al-lancio, strategia.negozi-tramite-altri, la lista «da non costruire mai») e un sesto, niente pubblicità a pagamento e niente programma fedeltà, scritto come PROPOSTA perché non è deciso (la card dei 100 € di pubblicità aspetta la firma). «ATTIVI»: cinque numeri, AD (primo ordine), vendite, relazioni-istituzionali, tech, finanza, coi target che c'erano già; la scelta dei cinque è dichiarata PROPOSTA da firmare. Il tasso di chiusura dell'AD resta come guardrail della macchina, a parte. «DORMIENTI»: le altre 197 righe, ognuna con «nessuno finché non arriva il 1° ordine pagato e consegnato · prima era: <target di prima>», così niente si perde. La regola ROI ora dice «i cinque numeri ATTIVI». Tutte le 203 righe ci sono ancora (controllato riga per riga). Il guardiano di registro: è cervello/agent-registry-check.mjs:699-706 (copertura KPI); oggi controlla solo che il nome dell'agente compaia nel file, quindi accetta già «dormiente» senza modifiche; ma il suo messaggio dice ancora «SENZA KPI» e chiede un KPI per ogni reparto, ed è un file di un'altra corsia. Cosa resta fuori (per questo «parziale»): la scelta dei cinque attivi e il sesto «no» sono proposte da firmare; turno-senior.mjs (rotazione ④, «chi possiede un numero») fa ancora girare anche i dormienti; freschezza-okr.mjs era già rosso prima del mio cambio sulla riga capo-del-personale («da 44 su 135 il 9/12/2026»: legge la data di partenza come scadenza), resta così.",
+      "mutanti": [
+        {
+          "file": "MyCity-Vault/05-Soldi-Rischi/OKR-Squadra.md",
+          "cerca": "| nessuno finché non arriva il 1° ordine pagato e consegnato · prima era: 1ª recensione verificata |",
+          "sostituisci": "| 1ª recensione verificata |",
+          "test": "cervello/test/okr-attivi-e-dormienti.test.mjs",
+          "nome": "AR-160: un reparto dormiente torna ad avere un obiettivo",
+          "perche_conta": "è così che le priorità tornano duecento, una riga alla volta"
+        },
+        {
+          "file": "MyCity-Vault/05-Soldi-Rischi/OKR-Squadra.md",
+          "cerca": "## ✅ ATTIVI IN QUESTA FASE — i cinque numeri che contano",
+          "sostituisci": "## 🆕 KPI della squadra",
+          "test": "cervello/test/okr-attivi-e-dormienti.test.mjs",
+          "nome": "AR-160: la sezione degli attivi sparisce",
+          "perche_conta": "senza la sezione attiva la regola del ritorno non ha più cinque numeri da guardare"
+        }
+      ],
+      "non_vacuita": "Dormiente con obiettivo: 1 rosso. Sezione attivi rinominata: 2 rossi. Rimesso: 4 verdi."
+    },
+    {
+      "id": "AR-329",
+      "esito": "riparato",
+      "verifica": {
+        "tipo": "comando",
+        "comando": "node cervello/test/comandi-che-ingannano.test.mjs",
+        "nota": "Lancia si-capisce.mjs vero su bozze: ferma il comando del 27/7 e le altre forme del percorso finto (anche fra apici inversi), ferma un cd da solo seguito da un altro comando, lascia passare il percorso vero, TUO_PERCORSO e <cartella>, e vede l'errore nel documento consegnato il 10/8."
+      },
+      "nota_fix": "Cosa era rotto: il 27/7 un cd su un percorso inventato è fallito in silenzio sul telefono di Nicola e nano ha aperto un file omonimo fuori da MyCity. Cosa ho cambiato: regola in cervello/scrittura-umana.md (percorso vero e verificato; se non lo so, segnaposto impossibile da incollare: MAIUSCOLO o fra parentesi angolari; comandi in sequenza legati con && sulla stessa riga). Freno in cervello/si-capisce.mjs: comandiCheIngannano, funzione pura, guarda i blocchi di codice, le righe «$ …» e i pezzi fra apici inversi che iniziano con un comando di shell, nel testo intero (i comandi stanno sotto «Dettagli tecnici», cioè proprio dove il resto della misura non guarda), e ferma la bozza su «/percorso/di/…», «/path/to/…», «/tuo-…», «/esempio/…» e su un cd da solo seguito da un altro comando nello stesso blocco. Il freno ha trovato subito lo stesso errore in un documento già consegnato: consegne/sicurezza/2026-08-10-avvisi-permessi.md riga 32, «cd /percorso/della/repo» seguito da cp su una riga separata. Quel file non è nel mio territorio e non l'ho toccato.",
+      "mutanti": [
+        {
+          "file": "cervello/si-capisce.mjs",
+          "cerca": "  for (const c of comandiCheIngannano(testo)) problemi.push(c);",
+          "sostituisci": "  void comandiCheIngannano;",
+          "test": "cervello/test/comandi-che-ingannano.test.mjs",
+          "nome": "AR-329: il metro smette di guardare i comandi",
+          "perche_conta": "la regola tornerebbe solo scritta, come a luglio, e il 10/8 l'errore si è ripresentato"
+        },
+        {
+          "file": "cervello/si-capisce.mjs",
+          "cerca": "    const finto = PERCORSO_SEGNAPOSTO.find((re) => re.test(c.comando));",
+          "sostituisci": "    const finto = null;",
+          "test": "cervello/test/comandi-che-ingannano.test.mjs",
+          "nome": "AR-329: il percorso finto non viene più riconosciuto",
+          "perche_conta": "è il caso esatto del 27/7"
+        },
+        {
+          "file": "cervello/si-capisce.mjs",
+          "cerca": "    if (a.blocco > 0 && a.blocco === b.blocco && /^(?:sudo\\s+)?cd\\s+\\S+\\s*$/.test(senzaNota)) {",
+          "sostituisci": "    if (false) {",
+          "test": "cervello/test/comandi-che-ingannano.test.mjs",
+          "nome": "AR-329: il cd da solo su una riga torna a passare",
+          "perche_conta": "senza && il secondo comando parte nella cartella sbagliata se il cd fallisce"
+        }
+      ],
+      "non_vacuita": "Metro che non guarda i comandi: 2 rossi. Percorso finto non riconosciuto: 3 rossi. cd da solo ammesso: 2 rossi. Rimesso: 5 verdi."
+    }
+  ],
+  "mutanti_da_aggiornare": [
+    {
+      "difetto": "AR-208",
+      "file_vecchio": "cervello/consenso-azione.mjs",
+      "cerca_vecchio": "  if (usato >= soglia && speso > 0) {",
+      "file_nuovo": "cervello/tetto-budget.mjs",
+      "cerca_nuovo": "  const stop = usato >= soglia && speso > 0;",
+      "sostituisci_nuovo": "  const stop = false;",
+      "test": "cervello/test/c7-freni-che-fermano-davvero.test.mjs",
+      "provato": "rompendo il pezzo nuovo la prova c7 diventa rossa (1 fallimento); rimesso, verde"
+    },
+    {
+      "difetto": "AR-077",
+      "file_vecchio": "cervello/sentinella-budget.mjs",
+      "cerca_vecchio": "  const soglia = cfg && typeof cfg.soglia_stop === \"number\" ? cfg.soglia_stop : 1.0;",
+      "file_nuovo": "cervello/sentinella-budget.mjs",
+      "cerca_nuovo": "  const soglia = sogliaStop(cfg);",
+      "sostituisci_nuovo": "  const soglia = 1.0; // soglia_stop non piu letta",
+      "test": "cervello/test/il-semaforo-che-lascia-passare.test.mjs",
+      "provato": "rompendo il pezzo nuovo la prova diventa rossa (1 fallimento); rimesso, verde"
+    }
+  ],
+  "mutanti_preesistenti_ambigui": [
+    {
+      "difetto": "AR-478",
+      "file": "cervello/si-capisce.mjs",
+      "cerca": "    for (const blocco of BLOCCHI) {",
+      "nota": "compare 2 volte già prima del mio cambio (misurato all'inizio): non è colpa di questo lotto, ma la mutazione non è univoca"
+    }
+  ],
+  "da_agganciare_al_giro": [
+    "node cervello/consenso-azione.mjs identita  (AR-411: guardiano dell'identità delle card; exit 0 verde, 1 rosso, 2 cieco)",
+    "node cervello/costo-ai.mjs --tetto-misura --aggiorna  (AR-746: abbassa il tetto quando la misura vera arriva; il controllo rosso passa già da metabolismo.mjs, che il giro legge come sensore)"
+  ],
+  "rossi_da_ricucire": [
+    {
+      "test": "cervello/test/consenso-azione.bats (test 6)",
+      "perche": "era un grep delle costanti della formula copiata (31, 131) in consenso-azione.mjs; la copia non esiste più. L'ho sostituito io (è il test del mio file) con il lancio di identita-card.test.mjs: oggi è verde."
+    }
+  ],
+  "nati": [
+    {
+      "titolo": "Un documento consegnato ha un comando da incollare con un percorso finto e un cd separato dal comando dopo",
+      "gravita": "medio",
+      "dove": "consegne/sicurezza/2026-08-10-avvisi-permessi.md:32",
+      "causa_radice": "la regola di AR-329 era solo scritta a luglio: niente fermava la bozza, e il 10/8 lo stesso errore è uscito di nuovo",
+      "fix_proposto": "riscrivere la riga col percorso vero e && (oppure TUO_PERCORSO), poi node cervello/si-capisce.mjs sul file: ora il freno lo vede"
+    },
+    {
+      "titolo": "Il guardiano del registro chiede ancora un KPI per ogni reparto, anche quando la riga dice «dormiente»",
+      "gravita": "minore",
+      "dove": "cervello/agent-registry-check.mjs:924",
+      "causa_radice": "il messaggio «agenti SENZA KPI in OKR-Squadra (ogni reparto possiede un KPI)» è nato quando ogni riga doveva avere un numero",
+      "fix_proposto": "dire «senza una riga in OKR-Squadra (attiva o dormiente)»; il controllo vero (nome presente) è già giusto"
+    },
+    {
+      "titolo": "La rotazione dei turni fa girare anche i reparti dormienti",
+      "gravita": "minore",
+      "dove": "cervello/turno-senior.mjs:353-364",
+      "causa_radice": "la rotazione ④ prende «chi possiede un numero in OKR-Squadra» e oggi ogni riga ne ha uno",
+      "fix_proposto": "saltare le righe con target che comincia con «nessuno finché»"
+    },
+    {
+      "titolo": "freschezza-okr legge una data di partenza come scadenza",
+      "gravita": "minore",
+      "dove": "cervello/freschezza-okr.mjs:51-63",
+      "causa_radice": "prende la PRIMA data dd/mm della cella: «da 44 su 135 il 9/12/2026 a 70 entro il 31/1/2027» diventa scaduto il 10/12",
+      "fix_proposto": "leggere la data dopo «entro» quando c'è; rosso già prima di questo lotto"
+    },
+    {
+      "titolo": "Due commenti dicono ancora che l'id della card è idSezione in azioni-attesa.ts",
+      "gravita": "minore",
+      "dove": "pannello/src/lib/firma-azione.ts:17 · pannello/src/lib/azioni-pronte.ts:38",
+      "causa_radice": "documentazione rimasta alla formula di prima",
+      "fix_proposto": "puntare a idCard in pannello/src/lib/identita-card.mjs"
+    },
+    {
+      "titolo": "Il fatto northstar.consegnati è fermo al 7 luglio",
+      "gravita": "medio",
+      "dove": "MyCity-Vault/90-Memoria-AI/registro-fatti.json (northstar.consegnati)",
+      "causa_radice": "nessuno lo riaggiorna; ora i traguardi del piano non possono chiudersi da soli per questo",
+      "fix_proposto": "rileggere gli ordini consegnati dal database (REST o MCP) e registrare il fatto con coerenza-fatti.mjs registra"
+    }
+  ],
+  "malattie": "La forma comune ai miei otto: il vincolo vive sul percorso comodo (la porta, la copia, la stampa) e non sul dato. Quattro varianti viste qui. (1) La regola in due copie (formula dell'identità, tetto di spesa): le copie divergono senza errori — per il tetto divergevano già sulla soglia 0. Cura: modulo puro unico importato da tutte le porte, e una prova che esegue le porte VERE sugli stessi dati di bordo. (2) L'obbligo nella porta e non nel guardiano (causa delle mancate): basta una porta nuova. Cura: una lista unica dei campi obbligatori, letta dal guardiano e dalla porta prima di scrivere. (3) Il segnale calcolato e non usato (timbro cieco, quota misurata stampata): cura, il segnale atterra nel codice d'uscita o in una funzione pura che decide cosa vede Nicola. (4) L'identità dedotta dal testo per umani (titolo con timbro): cura, una chiave dichiarata e assegnata da un solo allocatore, con un ponte per i dati già registrati e un guardiano che confronta ieri con oggi. Da cercare altrove: ogni chiave Supabase costruita da un testo che la macchina riscrive.",
+  "lezione": "2026-12-11 · cantiere macchina, corsia soldi-firme · otto difetti, 5 riparati e 3 parziali, 34 mutazioni rosse a mano · una prova che prova la funzione pura non prova che il comando la chiami: la prova lancia il comando vero su una copia (radice deviata) · #due-copie #porta-e-guardiano"
+}

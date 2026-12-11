@@ -116,9 +116,35 @@ export async function spegni() {
   spegniPannello(server);
 }
 
+// ─── IL METEO E L'ORA DELLE PROVE (11/12/2026) ──────────────────────────────────────────────────────────
+// Dalle 17:04 dell'11/12 cinque prove dell'Ufficio erano rosse su ogni richiesta, con le pagine giuste. A Piacenza era
+// arrivato il brutto tempo vero: con nebbia, pioggia o neve l'Ufficio stende un velo, cioè una seconda tela sopra la
+// pianta, e `locator("canvas")` ne trovava due e si fermava. Le prove dipendevano dal tempo che fa a Piacenza.
+// Adesso il tempo lo decide la prova: `/api/ufficio/meteo` risponde quello che dice `tempo` (di base «nessun tempo»,
+// come quando il servizio non risponde), e `ora` porta l'orologio del browser all'ora di Piacenza scelta, oggi: da lì
+// il tempo scorre (`setSystemTime`), perché con l'orologio fermo le pause dei tocchi non finirebbero mai.
+// La pianta si cerca per quello che è, mai come «la prima tela»: dopo una scheda c'è anche la tela della faccia.
+export const PIANTA = '.uf-stage canvas[role="img"]';
+/** Quante volte la pagina ha chiesto il meteo e ha avuto la risposta della prova, per pagina aperta. */
+export const meteoRisposto = new WeakMap();
+
+/** L'istante di oggi in cui a Piacenza sono le `ora` ("HH:MM"), con l'ora legale giusta. */
+export function istanteDiPiacenza(ora, oggi = Date.now()) {
+  const data = new Date(oggi).toLocaleDateString("en-CA", { timeZone: "Europe/Rome" });
+  const prova = Date.parse(`${data}T${ora}:00Z`);
+  const muro = new Date(prova).toLocaleString("sv-SE", { timeZone: "Europe/Rome" }).replace(" ", "T") + "Z";
+  return prova - (Date.parse(muro) - prova);
+}
+
 /** Apre una pagina e restituisce {p, errori} — un errore in console È un risultato. */
-export async function apri(percorso, formato = TELEFONO) {
+export async function apri(percorso, formato = TELEFONO, { tempo = null, ora = null } = {}) {
   const p = await browser.newPage(formato);
+  if (ora) await p.clock.setSystemTime(new Date(istanteDiPiacenza(ora)));
+  meteoRisposto.set(p, 0);
+  await p.route("**/api/ufficio/meteo", (r) => {
+    meteoRisposto.set(p, meteoRisposto.get(p) + 1);
+    return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ tempo }) });
+  });
   const errori = [];
   p.on("pageerror", (e) => errori.push("PAGEERROR: " + e.message));
   p.on("console", (m) => { if (m.type() === "error") errori.push("CONSOLE: " + m.text().slice(0, 160)); });
@@ -135,8 +161,8 @@ export const attiva = (p, nome) => p.locator(`button.bg-brand:has-text("${nome}"
 // ─── L'UFFICIO ──────────────────────────────────────────────────────────────────────────────────────────
 export const TELEFONO_UFFICIO = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" };
 
-export async function apriUfficio(formato = TELEFONO_UFFICIO, prima = null) {
-  const { p, errori } = await apri("/ufficio", formato);
+export async function apriUfficio(formato = TELEFONO_UFFICIO, prima = null, cielo = {}) {
+  const { p, errori } = await apri("/ufficio", formato, cielo);
   // La porta (9/12/2026): senza login la pagina mostra la scheda della password, non l'ufficio.
   assert.equal(await p.locator("canvas").count(), 0, "senza login l'ufficio non deve vedersi");
   assert.equal(await p.locator('input[type="password"]').count(), 1, "senza login deve esserci la scheda della password");
@@ -155,7 +181,7 @@ export async function apriUfficio(formato = TELEFONO_UFFICIO, prima = null) {
     inviati.push(r.request().postDataJSON());
     return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, compito: null, richiesta: "[ufficio] prova" }) });
   });
-  await p.waitForSelector("canvas", { timeout: 60000 });
+  await p.waitForSelector(PIANTA, { timeout: 60000 });
   return { p, errori, inviati };
 }
 
@@ -188,8 +214,9 @@ export async function apriEFai(p, nome, dopo) {
 // spostandosi a destra di etichetta in etichetta, usciva dalla pianta su quasi ogni schermo; e sul telefono il fumetto
 // di un compito in coda, per un senior della prima fila senza segnalino, copriva il nome della stanza.
 export const adesso = () => Date.now();
-export const isoFa = (min) => new Date(adesso() - min * 60000).toISOString();
-export const compitoFinto = (id, chi, stato, minFa) => ({ id, chi, squadra: false, stato, testo: "Un compito di prova", creato: isoFa(minFa + 5), aggiornato: isoFa(minFa), esito: stato === "fatto" ? "Fatto: provato." : stato === "errore" ? "Invalid bearer token" : null, risposta: null, chat: null });
+// `base`: l'adesso del browser, quando la prova gli porta l'orologio a un'altra ora (vedi `apri`, opzione `ora`).
+export const isoFa = (min, base = adesso()) => new Date(base - min * 60000).toISOString();
+export const compitoFinto = (id, chi, stato, minFa, base = adesso()) => ({ id, chi, squadra: false, stato, testo: "Un compito di prova", creato: isoFa(minFa + 5, base), aggiornato: isoFa(minFa, base), esito: stato === "fatto" ? "Fatto: provato." : stato === "errore" ? "Invalid bearer token" : null, risposta: null, chat: null });
 export const sovrapposti = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + (b[3] ?? 22) && b[1] < a[1] + (a[3] ?? 22);
 
 // Il corpo di una persona seduta sulla pianta, in caselle dal suo centro: la prova del bordo e quella del pizzico

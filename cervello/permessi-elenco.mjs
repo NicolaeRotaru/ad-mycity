@@ -71,6 +71,11 @@ const CHI_LANCIA = [
   "consegne/personale/turno-del-lunedi.md",
   ".claude/agents/capo-del-personale.md",
   "MyCity-Vault/07-Agenti/kit/capo-del-personale-KIT.md",
+  // 11/12/2026 — il cantiere della macchina (AR-184) ha tolto da giro.sh il testo fisso del vincolo
+  // dell'apprendimento: adesso il vincolo lo compone questo guardiano dai problemi veri, e dentro c'è
+  // il comando che il motore deve lanciare (`lezione-nuova.mjs`). Senza questa riga la consegna lo
+  // perdeva, e con la card #42 applicata il motore si sarebbe visto negare l'unica porta delle lezioni.
+  "cervello/apprendimento-guardiano.mjs",
 ];
 
 /** Le cartelle dove stanno gli altri lanciatori: CI, avvio del VPS, skill. */
