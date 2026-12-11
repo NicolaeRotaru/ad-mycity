@@ -31,12 +31,14 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #339 — Unisci il pulsante «Genera il mio sito» e poi premi «Migrazioni a mano» · ⏳ accodata 2026-12-11 03:19 · @backend-dev
+### 🔴 #339 — Premi «Migrazioni a mano» per accendere il pulsante «Genera il mio sito» · ⏳ accodata 2026-12-11 03:19 · @backend-dev
+
+Aggiornata il 2026-12-11 09:57: Nicola ha detto «margia», e la richiesta del sito è unita. Resta solo «Migrazioni a mano».
 
 Il pulsante che fa nascere il sito del negozio è pronto. Il collaudo del decimo giro è promosso, senza difetti gravi né medi. Per funzionare gli servono tre tabelle nuove sul database vero, dove tiene il conto.
-- Prima unisci la richiesta del sito, poi premi «Migrazioni a mano» su GitHub.
-- Fra i due passi il negozio non vede il pulsante: legge «Il pulsante per generare il sito si accende a breve.»
-- Scrivi «ok 339» quando hai unito, e controllo con te il conto delle migrazioni.
+- Premi «Migrazioni a mano» su GitHub: il primo lavoro conta le migrazioni che mancano e te le mostra.
+- Finché non lo premi, il negozio non vede il pulsante: legge «Il pulsante per generare il sito si accende a breve.»
+- Scrivi «ok 339» e controllo con te il conto delle migrazioni.
 
 Non ho verificato il percorso vero n8n → AD → sito, né il database vero: le prove girano su una copia locale.
 
