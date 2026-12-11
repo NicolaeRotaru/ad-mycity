@@ -31,6 +31,20 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🟡 #340 — Decidi se tenere in sospeso o archiviare due idee ferme per Pane Quotidiano · ⏳ accodata 2026-12-11 12:22 · @builder-automazioni
+
+Ho smistato un file di mosse che il Pannello non mostrava: 39 voci scritte fra l'1 luglio e il 24 agosto. 36 su 39 erano superate o già passate da te. Restano due idee, mai arrivate su una tua card, tutte e due per Pane Quotidiano:
+- A. Il kit per la vetrina: QR in cassa, adesivo sul vetro, sacchetti col marchio. I file sono pronti. Manca il preventivo della tipografia: la spesa la firmi tu, dopo.
+- B. Il bollino «Negozio verificato»: cinque criteri scritti a luglio. Sono identità vera, negozio attivo, pagamenti sicuri, consegna provata, regole rispettate. Pane Quotidiano non li passa ancora: oggi alle 12:23 carta e versamenti sono spenti, e gli ordini consegnati sono 0 su 6 (letti dal database).
+Tutte e due aspettano la stessa cosa: il primo ordine vero consegnato. «ok 340 A,B» le tiene in sospeso fino a quel giorno. «no 340» le archivia. Si può scegliere una lettera sola.
+
+Cosa cambia: con il sì, il giorno del primo ordine consegnato di Pane Quotidiano ti arrivano subito le card della stampa e del bollino, senza ripartire da zero.
+Se va bene: quel giorno chiedo un preventivo a una tipografia di Piacenza e ricontrollo i cinque criteri del bollino sui dati veri.
+
+Dettagli: erano A35 (kit) e A24 + A39 (bollino) in `MyCity-Vault/90-Memoria-AI/AZIONI-PRONTE.md`. I rimandi «#38», «#48», «#49», «#51» dentro quei blocchi usano la numerazione di luglio, oggi riusata da altre card. File pronti: `consegne/vendite/2026-07-20-playbook-capillarita.md`, `consegne/trust-safety/2026-07-20-playbook-badge-negozio-verificato.md`. Non ricontrollato oggi: se il sito mostra ancora «Verificato» a tutti i negozi (difetto scritto in A39 a luglio). Ricontrollato dall'AD l'11/12 alle 12:23 sul database del marketplace: `stripe_charges_enabled` e `stripe_payouts_enabled` false, 0 ordini `DELIVERED` su 6 del venditore. Smistamento intero: `consegne/builder-automazioni/2026-12-11-voci-ferme-azioni-pronte.md`.
+
+---
+
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
 I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare adesso: un ordine fermo, un lavoro trovato, una promessa scaduta. Oggi è tutto costruito e spento. Si accende in due tempi.
