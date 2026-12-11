@@ -257,6 +257,18 @@ Cosa cambia: quando approvi una scheda dalle foto di Pane Quotidiano, l'indirizz
 Se va bene: apri mycity-marketplace.com/indexnow-key.txt e vedi la chiave. Dopo la prima scheda approvata, in Bing Webmaster Tools alla voce IndexNow trovi l'indirizzo arrivato.
 
 Dettagli: https://github.com/NicolaeRotaru/mycity/pull/442 (ramo `claude/vibrant-planck-u1udnz`). Consegna `consegne/seo/2026-12-11-indexnow-avviso-automatico.md`. Lavoro t-6e2544. Agganci messi: POST `app/api/admin/products`, `app/api/admin/schede-dalle-foto`, `app/api/admin/users/[id]/moderate`. Mancano: il prodotto creato dal negozio nel suo pannello (scrive dal browser, nessuna rotta server), l'import a lotti, il PATCH verso `available`. Numero 348: su main la più alta è 339, e le richieste aperte usano già 340, 346 e 347.
+### 🔴 #354 — Chiedi al fornaio se pudding, hummus e pesto vanno in frigo, e segnali come freschi · ⏳ accodata 2026-12-11 12:40 · @seo
+
+Da oggi la scheda di ogni prodotto dice a Google se si può restituire. Lo decide la stessa regola della pagina: spunta «non si restituisce», categoria di freschi o conservazione «Frigorifero». I due kefir di Pane Quotidiano sono già esclusi, perché hanno «Frigorifero». Pudding alla vaniglia, hummus e pesto no: stanno nella categoria generica «Alimentari», senza conservazione. Quindi direbbero a Google «reso entro 14 giorni». Se vanno in frigo, è falso: il sito scrive che i freschi sono esclusi.
+- Che vadano in frigo è un'ipotesi: lo sa solo il fornaio. Il pesto in vasetto potrebbe anche essere da dispensa.
+- Va chiesto insieme alle correzioni della #337: stesso messaggio, stessa visita. Non è una seconda richiesta.
+- Testo da mandare (WhatsApp, dopo il tuo sì): «Ciao! Il pudding alla vaniglia, l'hummus e il pesto vanno tenuti in frigo? Se sì, nella pagina di modifica del prodotto scegli "Frigorifero" alla voce Conservazione (o la sottocategoria giusta): così il sito sa che non hanno i 14 giorni di recesso, come dice la legge per i freschi.»
+- Nessuna scrittura nel database da parte nostra: la modifica la fa il negozio, o tu con lui.
+
+Cosa cambia: la scheda dell'hummus da 2,95 € smette di promettere a Google un reso che il negozio per legge non deve dare.
+Se va bene: le cinque schede alimentari dicono a Google la stessa cosa della pagina Resi.
+
+Dettagli: letto dal database alle 12:3x dell'11/12: 8 prodotti in vendita, 3 servizi e 5 alimenti. Kefir 418b20af… e 90386a8f… hanno `conservazione: Frigorifero`; pudding e6ba0473…, hummus faa5f3ac…, pesto 034d599d… stanno sulla radice `alimentari`, senza conservazione e con `non_recedibile = false`. Regola: `lib/ordini/recesso-per-categoria.ts`. Lavoro t-dae794, consegna `consegne/seo/2026-12-11-spedizione-e-resi-etichetta-prodotto.md`.
 
 ---
 
