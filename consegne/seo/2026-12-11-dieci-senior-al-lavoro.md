@@ -35,7 +35,7 @@ Le ricerche indicate per ogni prodotto sono ipotesi: i numeri veri arrivano solo
 
 | Senior | Cosa ha consegnato | Dove |
 |---|---|---|
-| tech | Le correzioni piccole messe nel codice del sito e riviste | richiesta di unione del sito (link nella risposta) |
+| tech | Le correzioni piccole messe nel codice del sito e riviste, prova di riserva 0 su 4 prima e 4 su 4 dopo | mycity#437 |
 | builder-automazioni | I 14 pulsanti playbook del Pannello accodano card nella coda vera, prova rossa e poi verde | `pannello/src/lib/playbook-catalogo.ts`, prova `playbook-catalogo.test.mts` |
 | data-engineer | Il lettore di Search Console, pronto per la chiave di sola lettura | `cervello/sensore-search-console.mjs`, prova `cervello/test/sensore-search-console.test.mjs` |
 | frontend-dev | Il disegno dei prodotti preparati dal server, con stima di 13-18 ore | `consegne/frontend/2026-12-11-prodotti-preparati-dal-server.md` |
