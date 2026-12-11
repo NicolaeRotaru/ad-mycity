@@ -168,3 +168,6 @@
 2026-12-11 12:11 · R04 · giro su 007 (testo che contraddice l'offerta della pagina)
 2026-12-11 12:11 · R09-005 · parziale al secondo collaudo: resta aperta con la nota (niente terzo giro senza Nicola)
 2026-12-11 12:12 · AD · mandate le due falle riservate di K03 (solo chat) e la nota sul freno di SendMessage
+2026-12-11 12:14 · K02 secondo · ricollaudo di R05 (4,47 $): 012 regge, 009 parziale al secondo collaudo, resta aperta · verdetto 9642185 sul ramo -k02
+2026-12-11 12:15 · R08 · giro chiuso (13,87 $) · guardia ✅ · referto ✅ · ricollaudo di 012 013 014 011 005 a K02 secondo
+2026-12-11 12:15 · AD · «Regia terzo» nata (session_015BmpnZcYfABA6mDDCMAE8c); la soglia dei 250 mila resta

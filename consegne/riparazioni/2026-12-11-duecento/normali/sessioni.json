@@ -87,9 +87,11 @@
    "onda": 1,
    "titolo": "N08",
    "partenza": "2026-12-11 10:12",
-   "punta": "c874d2e7824fe9f909e7a06d8a6b6b226b2e4c91",
-   "testa": "35417c6b8f0ab3b7e43d1116960c8b4ad5cd27b3",
-   "finita": true
+   "punta": "2ab7dc69b4aa5f02d142f495c7aed4b8173c7a70",
+   "testa": "72052fb8d1f3390f7f6f1d404fc84fb1a7329ad9",
+   "finita": true,
+   "costo_usd": 13.87,
+   "giro_correzione": "chiuso 12:09, ricollaudo a K02 secondo"
   },
   "R09": {
    "id": "session_015BmpnWduRzpqhsUjRxf1Vz",
@@ -162,7 +164,9 @@
     "R08"
    ],
    "titolo": "K02 secondo",
-   "nota": "ricollaudo dei giri di correzione, riparte da collaudi/K02.json"
+   "nota": "ricollaudo dei giri di correzione, riparte da collaudi/K02.json",
+   "verdetto_R05": "964218566cd2858adfa4f1de67fe0981ce4cf042",
+   "costo_usd": 4.47
   },
   "K04": {
    "id": "session_015BmpnXUqFXD3peSBQarFZY",
