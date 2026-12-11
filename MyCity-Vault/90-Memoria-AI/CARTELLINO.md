@@ -59,3 +59,5 @@ Il cartellino dice solo quello che i senior timbrano. Un senior che lavora senza
 - 2026-12-11 12:24 · @seo · FATTO · canonical e og:url del profilo pubblico /u/{handle} con l'handle salvato, più prova che morde
 - 2026-12-11 14:22 · @controllo-gestione · FACCIO · Come MyCity arriva a 1.000.000 euro e quanto si gestisce da sola (1-100%)
 - 2026-12-11 14:32 · @controllo-gestione · FATTO · Conto del milione (circa 1.017 abbonati, più città) e autonomia (circa 28% oggi, circa 60% al milione); card #355
+- 2026-12-11 17:10 · @dpo · FACCIO · base giuridica e informativa art.14 per le 671 attività da OpenStreetMap
+- 2026-12-11 17:18 · @dpo · FATTO · parere su base giuridica e informativa per le 671 attività da OpenStreetMap, card #359 in attesa di firma
