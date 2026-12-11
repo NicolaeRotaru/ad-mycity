@@ -37,7 +37,7 @@ parte-da: consegne/seo/2026-12-09-prima-pagina-google-dieci-senior.md
 - Google vero. Ho usato la ricerca web di questa sessione, che non è Google: è un segnale, non una misura.
 - Gli omonimi li ho contati dai riassunti delle ricerche. Non ho aperto le loro pagine una per una.
 - Il paese di alcuni omonimi è quello indicato nel riassunto. Dove non era indicato, lo scrivo.
-- Non so se qualcuno ha registrato il marchio «MyCity» in Italia o in Europa. Serve un avvocato: la domanda è in fondo.
+- Il marchio «MyCity» in Italia e in Europa resta da verificare. L'avvocato dei marchi non ha potuto aprire le banche dati: il suo parere è nella sezione 5, rischio medio.
 - Non so se MyCity ha diritto a una scheda Google. Google la dà solo a chi incontra i clienti di persona.
 - Un marketplace che consegna a casa è un caso dubbio per quella regola. Va verificato prima di aprirla.
 - La prova proposta per il codice è scritta, ma non l'ho fatta girare.
@@ -156,12 +156,12 @@ Una correzione al mio lavoro del 9 dicembre. Avevo proposto anche la casella di 
 
 ## 4. Le azioni da accodare
 
-Azione gialla 1. Titolo: «Correggi il nome del sito in "MyCity Piacenza" in tutte le pagine, in un ramo separato»
+Card 339. Titolo: «Correggi il nome del sito in "MyCity Piacenza" in tutte le pagine, in un ramo separato»
 - Cosa cambia: Google e i telefoni ricevono un nome solo, «MyCity Piacenza», al posto di «MyCity» in 25 file. Le pagine non cambiano aspetto per chi compra.
 - Se va bene: dopo la messa online, che firmi tu a parte, si chiede a Google di rileggere la pagina principale. Si misura «mycity piacenza» dopo 4 settimane.
 - Chi la fa: lo sviluppatore delle pagine, in un ramo. Prima va sentito chi sta già lavorando sullo stesso codice.
 
-Azione gialla 2. Titolo: «Collega il sito a Google Search Console»
+Card 340, accodate dall'AD l'11/12 alle 12:24. Titolo: «Collega il sito a Google Search Console»
 - Cosa cambia: per la prima volta vediamo quante volte Google ci mostra per «mycity piacenza», e in che posizione. Oggi lavoriamo alla cieca.
 - Se va bene: si invia a Google l'elenco delle pagine del sito. Dopo 7 giorni si legge la prima misura.
 - Serve il tuo account Google, e un codice da aggiungere al dominio o alla pagina principale. Non costa niente.
@@ -169,6 +169,36 @@ Azione gialla 2. Titolo: «Collega il sito a Google Search Console»
 
 Colleghi: una domanda sola, per l'avvocato dei marchi.
 «Esiste un marchio registrato "MyCity" in Italia o in Europa, nelle classi del commercio online o delle app? Per esempio dell'app MyCity per i Comuni del Gruppo Gaspari. Rende rischioso usare "MyCity Piacenza" per il marketplace e per la scheda Google?»
+
+## 5. Il marchio: il parere dell'avvocato
+
+Di cosa parlo: se un'altra azienda ha registrato il nome «MyCity», potrebbe chiederci di non usarlo.
+I fatti qui sotto vengono dall'avvocato dei marchi, l'11 dicembre. Io non li ho ricontrollati.
+
+Cosa si sa
+- L'app «MyCity» per i Comuni esiste. Su App Store la pubblica GaspariLab S.R.L.
+- In un registro dei servizi in cloud (CSA STAR) il servizio MyCity risulta di Grafiche E. Gaspari SRL.
+- Un marchio «MyCity» registrato a nome Gaspari non è stato trovato. Ma nessuna banca dati si è aperta, quindi non sappiamo se esiste.
+- Sono usciti solo 2 marchi degli Stati Uniti, che in Italia non contano. I dettagli sono sotto «Dettagli tecnici».
+- C'è un indizio non aperto: un marchio internazionale nel registro tedesco, di cui non si conosce il nome.
+
+Quanto è rischioso
+- Rischio medio. L'avvocato si fida del suo giudizio per circa il 55%: poco più di metà.
+- Il perché: un'azienda italiana usa lo stesso nome per un'app ai cittadini. Il settore è vicino al nostro.
+- «Piacenza» è un nome di luogo: per i marchi non ci distingue.
+- «MyCity» è un nome debole per tutti, anche per Gaspari: la loro tutela è più stretta. Il rischio però resta.
+- Detto in un altro modo: oggi non sappiamo se il nome è libero. Fino ad allora usiamolo dove si cambia senza spese.
+
+Cosa consiglia
+- Verde, adesso. Cercare «mycity» e «my city» su TMview, la banca dati europea dei marchi. È gratis e servono circa 10 minuti.
+- La ricerca va fatta da un browser normale: dalla rete di questa sessione TMview è bloccato.
+- Verde, finché non c'è l'esito. Sito e scheda Google possono usare il nome, perché si cambiano facilmente.
+- Niente insegne, vetrofanie o stampe pagate con il nome, finché la ricerca non è fatta.
+- Rosso, decide Nicola. Se la ricerca è pulita: deposito del marchio in Italia, logo più nome, con un avvocato abilitato.
+- Rosso, decide Nicola. Se Gaspari ha un marchio registrato nel nostro settore: prima il parere di un avvocato, poi si decide.
+- Nessuna lettera di diffida, in nessun caso.
+
+Cosa cambia per il kit del nome: niente. La correzione nel codice (card 339) resta verde da fare, perché il sito si cambia facilmente.
 
 ────────────────────────
 Dettagli tecnici
@@ -320,6 +350,14 @@ describe('il sito si presenta a Google con un nome solo', () => {
 ```
 Perché oggi è rossa: NOME_DEL_SITO, datiOrganizzazione e datiSitoWeb non esistono, e le 4 pagine hanno siteName 'MyCity' (near/layout.tsx:20, come-funziona/page.tsx:24, shipping/page.tsx:30, lavora-con-noi/page.tsx:18). Le 4 pagine sono scelte fra quelle che le prove già importano (tests/unit/al-lancio-si-paga-solo-la-consegna.test.tsx:18, le-promesse-della-consegna-cambiano-solo-di-proposito.test.tsx:5, riparazione-r28-lavora-con-noi-onesto.test.tsx:4). Non l'ho fatta girare. Il vi.mock di HowItWorks è copiato dalla prova R12 per come-funziona: va verificato quando si scrive.
 Seconda prova, sull'anteprima del ramo prima della messa online: Rich Results Test di Google sulla pagina principale, OnlineStore e WebSite validi con 0 errori.
+
+Parere avvocato-ip, 2026-12-11 (dati riportati, non ricontrollati da seo)
+- App: App Store, editore GaspariLab S.R.L.; registro CSA STAR: servizio MyCity di Grafiche E. Gaspari SRL.
+- Marchi USA trovati: «MY CITY» registrazione 6436596, classe 42; «MYCITY!» domanda 99368479, classi 9, 35, 41, in attesa.
+- Indizio non aperto: scheda DPMA, marchio internazionale n. 878638, nome sconosciuto.
+- Banche dati non raggiunte: TMview (tmdn.org) bloccato dalla rete della sessione; dpma.de e justia.com senza risposta; EUIPO, UIBM, WIPO non raggiunti.
+- Ricerca consigliata: TMview, territori Italia, UE, WIPO; classi 9, 35, 38, 42.
+- Deposito proposto (rosso): UIBM, logo più nome, classi 35 e 42, più la 39 se facciamo consegne.
 
 Misura dopo la messa online
 Search Console → Prestazioni → Query contiene «mycity» → impressioni e posizione media di «mycity piacenza». Esito in memoria-squadra/seo.md.
