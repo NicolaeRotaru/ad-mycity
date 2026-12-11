@@ -34,7 +34,7 @@
  *                                    --stampa: mostra comando e testo senza far partire niente
  *                                    --tetto: solo PIÙ BASSO di quello del registro, mai più alto
  *   estrai --da <senior> [file|-] [--json]
- *   freno                            lo chiama Claude Code prima di ogni Agent/Task: tace se non c'è MYCITY_CAPO
+ *   freno                            lo chiama Claude Code prima di ogni Agent/Task/Bash: tace se non c'è MYCITY_CAPO
  *
  * Exit: 0 fatto · 1 qualcosa da sistemare (carta mancante, richieste scartate, capo finito male) · 2 uso sbagliato
  *       o cieco (registro senza il tetto: mai un numero inventato).
@@ -44,7 +44,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CARTELLA_AGENTI, dentroILimiti, parcoSenior, separaFrontmatter, squadraDichiarata, strumentiDichiarati } from "./senior-sola-lettura.mjs";
+import { CARTELLA_AGENTI, campoTools, dentroILimiti, parcoSenior, separaFrontmatter, squadraDichiarata, strumentiDichiarati } from "./senior-sola-lettura.mjs";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 export const RADICE = resolve(QUI, "..");
@@ -133,12 +133,14 @@ export function squadraDi(nome, parco) {
 /** Il testo con `Agent(<squadra>)` in fondo al campo tools: (sostituisce quello di prima). Invariato se tutti gli strumenti. */
 export function conSquadra(testo, squadra) {
   const { fm, corpo } = separaFrontmatter(testo);
-  const tools = strumentiDichiarati(fm);
-  if (fm == null || tools == null) return testo;
-  const senza = tools.filter((t) => squadraDichiarata(t) == null && t !== "Agent" && t !== "Task");
+  const campo = campoTools(fm);
+  if (fm == null || campo == null) return testo;
+  const senza = campo.voci.filter((t) => squadraDichiarata(t) == null && t !== "Agent" && t !== "Task");
   const nuovi = squadra.length ? [...senza, `Agent(${squadra.join(", ")})`] : senza;
-  const nuovoFm = fm.replace(/^tools:\s*.*$/m, `tools: ${nuovi.join(", ")}`);
-  return `---\n${nuovoFm}\n---\n${corpo}`;
+  // Tutte le righe del campo, non solo la prima: un campo scritto a capo lascerebbe sotto le voci vecchie.
+  const righe = fm.split("\n");
+  righe.splice(campo.da, campo.a - campo.da + 1, `tools: ${nuovi.join(", ")}`);
+  return `---\n${righe.join("\n")}\n---\n${corpo}`;
 }
 
 /** La squadra scritta oggi nel frontmatter (null se tutti gli strumenti o niente Agent(…)). */
@@ -213,34 +215,45 @@ export function conCarta(nome, testo) {
 
 /**
  * Le righe `🤝 CHIEDO A: @x · cosa · dove` di una risposta. Pura.
+ * Legge anche le forme che un senior scrive davvero: il grassetto (`🤝 **CHIEDO A:**`, la forma della prima
+ * corsa vera dell'11/12), l'elenco numerato, il trattino lungo al posto del punto, due richieste sulla stessa
+ * riga separate da `;`. Una riga che nomina «CHIEDO A» e non si sa leggere finisce fra le SCARTATE con il
+ * motivo: mai persa in silenzio (il collaudo dell'11/12 l'ha bocciata proprio per questo).
  * @returns {{valide: {senior:string, cosa:string, consegna:string, prompt:string}[], scartate: {riga:string, motivo:string}[], tetto:number}}
  */
 export function estraiRichieste(testo, { da, parco, tetto }) {
   const valide = [];
   const scartate = [];
   for (const riga of String(testo || "").split("\n")) {
-    const m = /^\s*(?:[-*>]\s*)?(?:🤝\s*)?CHIEDO A:\s*(.*)$/i.exec(riga);
-    if (!m) continue;
+    if (!/CHIEDO\s+A\b/i.test(riga)) continue;
+    const pulita = riga.replace(/\*\*|__/g, "");
+    if (/@<collega>/.test(pulita)) continue; // la riga-modello del formato, non una richiesta
+    if (/^\s*>/.test(pulita)) { scartate.push({ riga: riga.trim(), motivo: "è una citazione (riga che inizia con >): se è una richiesta vera, riscrivila senza >" }); continue; }
+    const m = /^\s*(?:(?:[-*+]|\d+[.)])\s*)?(?:🤝\s*)?CHIEDO\s+A\s*:\s*(.*)$/i.exec(pulita);
+    if (!m) { scartate.push({ riga: riga.trim(), motivo: "nomina «CHIEDO A» in una forma che non so leggere: scrivila «🤝 CHIEDO A: @collega · cosa serve · dove consegnarlo»" }); continue; }
     const corpo = m[1].trim();
-    if (!corpo || /^(?:«)?(nessuno|niente)(?:»)?\.?$/i.test(corpo) || /^@<collega>/.test(corpo)) continue;
-    const parti = corpo.split("·").map((s) => s.trim());
-    const chi = /^@?([a-z0-9][a-z0-9-]*[a-z0-9])$/i.exec(parti[0] || "");
-    if (!chi) { scartate.push({ riga: riga.trim(), motivo: "manca il collega nella forma @nome" }); continue; }
-    const senior = chi[1].toLowerCase();
-    const cosa = parti[1] || "";
-    const consegna = parti.slice(2).join(" · ");
-    if (!parco.has(senior)) { scartate.push({ riga: riga.trim(), motivo: `«${senior}» non è un senior (manca .claude/agents/${senior}.md)` }); continue; }
-    if (senior === da) { scartate.push({ riga: riga.trim(), motivo: "chiede a se stesso" }); continue; }
-    if (!cosa) { scartate.push({ riga: riga.trim(), motivo: "manca cosa serve" }); continue; }
-    if (valide.some((v) => v.senior === senior)) { scartate.push({ riga: riga.trim(), motivo: `«${senior}» è già chiesto in una riga sopra: una richiesta per collega` }); continue; }
-    if (valide.length >= tetto) { scartate.push({ riga: riga.trim(), motivo: `oltre il tetto di ${tetto} colleghi per lavoro: chiedi a Nicola` }); continue; }
-    const prompt = [
-      `Il collega @${da} sta facendo un lavoro e ti chiede un pezzo del tuo mestiere.`,
-      `COSA SERVE: ${cosa}`,
-      `DOVE CONSEGNARLO: ${consegna || "rispondi qui, l'AD lo riporta al collega"}`,
-      "Fallo come dice il tuo mansionario e chiudi col suo formato.",
-    ].join("\n");
-    valide.push({ senior, cosa, consegna, prompt });
+    if (!corpo || /^«?\s*(nessuno|niente)\b/i.test(corpo)) continue;
+    for (const pezzo of corpo.split(/;\s*(?=@)/)) {
+      const sep = pezzo.includes("·") ? "·" : /\s[—–]\s/.test(pezzo) ? /\s[—–]\s/ : "·";
+      const parti = pezzo.split(sep).map((x) => x.trim());
+      const chi = /^@?([a-z0-9][a-z0-9-]*[a-z0-9])$/i.exec(parti[0] || "");
+      if (!chi) { scartate.push({ riga: riga.trim(), motivo: "manca il collega nella forma @nome" }); continue; }
+      const senior = chi[1].toLowerCase();
+      const cosa = parti[1] || "";
+      const consegna = parti.slice(2).join(" · ");
+      if (!parco.has(senior)) { scartate.push({ riga: riga.trim(), motivo: `«${senior}» non è un senior (manca .claude/agents/${senior}.md)` }); continue; }
+      if (senior === da) { scartate.push({ riga: riga.trim(), motivo: "chiede a se stesso" }); continue; }
+      if (!cosa) { scartate.push({ riga: riga.trim(), motivo: "manca cosa serve" }); continue; }
+      if (valide.some((v) => v.senior === senior)) { scartate.push({ riga: riga.trim(), motivo: `«${senior}» è già chiesto in una riga sopra: una richiesta per collega` }); continue; }
+      if (valide.length >= tetto) { scartate.push({ riga: riga.trim(), motivo: `oltre il tetto di ${tetto} colleghi per lavoro: chiedi a Nicola` }); continue; }
+      const prompt = [
+        `Il collega @${da} sta facendo un lavoro e ti chiede un pezzo del tuo mestiere.`,
+        `COSA SERVE: ${cosa}`,
+        `DOVE CONSEGNARLO: ${consegna || "rispondi qui, l'AD lo riporta al collega"}`,
+        "Fallo come dice il tuo mansionario e chiudi col suo formato.",
+      ].join("\n");
+      valide.push({ senior, cosa, consegna, prompt });
+    }
   }
   return { valide, scartate, tetto };
 }
@@ -275,9 +288,9 @@ export function comandoDelCapo({ senior, prompt, modello, impostazioni }) {
   return { cmd: "claude", argv };
 }
 
-/** Le impostazioni che montano il freno: un controllo prima di ogni Agent/Task. */
+/** Le impostazioni che montano il freno: un controllo prima di ogni Agent/Task (il tetto) e di ogni Bash (niente capo dentro un capo). */
 export function impostazioniFreno(percorsoScript = join(QUI, "colleghi.mjs")) {
-  return { hooks: { PreToolUse: [{ matcher: "Agent|Task", hooks: [{ type: "command", command: `node ${JSON.stringify(percorsoScript)} freno` }] }] } };
+  return { hooks: { PreToolUse: [{ matcher: "Agent|Task|Bash", hooks: [{ type: "command", command: `node ${JSON.stringify(percorsoScript)} freno` }] }] } };
 }
 
 /** Riassunto di una corsa del capo dal suo flusso stream-json. Pura. */
@@ -315,6 +328,9 @@ export function riassuntoCorsa(righe) {
 }
 
 async function corriCapo({ senior, lavoro, modello, tetto, minuti, stampa }) {
+  // Un capo lanciato da dentro un altro capo ripartirebbe con un tetto nuovo e una sessione nuova: il tetto
+  // scavalcato da una porta laterale (collaudo dell'11/12). La porta qui; il freno chiude anche il Bash.
+  if (process.env.MYCITY_CAPO) throw new ErroreUso(`sei già dentro il lavoro di @${process.env.MYCITY_CAPO} da capo reparto: un capo non ne lancia un altro (scavalcherebbe il tetto di ${process.env.MYCITY_TETTO_COLLEGHI || "?"} colleghi). Scrivi in «SERVE DA NICOLA» chi altro serve.`);
   const parco = leggiParco();
   if (!parco.has(senior)) throw new ErroreUso(`«${senior}» non è un senior (manca .claude/agents/${senior}.md)`);
   const squadra = squadraDi(senior, parco);
@@ -339,7 +355,7 @@ async function corriCapo({ senior, lavoro, modello, tetto, minuti, stampa }) {
   const log = join(cartella, `${nomeFile}.jsonl`);
   console.log(`▶ parte @${senior} da capo reparto · tetto ${tetto} colleghi · squadra: ${squadra.tutti ? "tutti" : squadra.squadra.join(", ")}`);
   const righe = await new Promise((ok, ko) => {
-    const p = spawn(cmd, argv, { cwd: RADICE, env: { ...process.env, MYCITY_CAPO: senior, MYCITY_TETTO_COLLEGHI: String(tetto) }, stdio: ["ignore", "pipe", "pipe"] });
+    const p = spawn(cmd, argv, { cwd: RADICE, env: { ...process.env, MYCITY_CAPO: senior, MYCITY_TETTO_COLLEGHI: String(tetto), MYCITY_CORSA: `${nomeFile}-${process.pid}` }, stdio: ["ignore", "pipe", "pipe"] });
     let buf = "";
     const tutte = [];
     const orologio = setTimeout(() => p.kill("SIGTERM"), minuti * 60_000);
@@ -378,46 +394,74 @@ async function corriCapo({ senior, lavoro, modello, tetto, minuti, stampa }) {
 // IL FRENO (PreToolUse): il tetto delle chiamate per lavoro
 // ─────────────────────────────────────────────────────────────────────────────────────────────────
 
+/** Un comando Bash che lancerebbe un altro capo o un'altra sessione di Claude Code (il tetto scavalcato di lato). */
+export const LANCIA_UN_CAPO = /colleghi\.mjs["']?\s+capo\b|(?:^|[\s;&|(`$])claude\s+(?:[^\n]*\s)?(?:--agent|-p|--print)\b/;
+
 /**
- * La decisione del freno. Pura tranne `prendiPosto`, che prende un posto libero in modo atomico
+ * La decisione del freno. Pura tranne `prendiPosto(tetto, chiave)`, che prende un posto libero in modo atomico
  * (le chiamate in parallelo arrivano insieme: due controlli che leggono «2» e scrivono «3» farebbero passare il quarto).
+ * Nel dubbio nega: tetto illeggibile, corsa senza nome, errore nel contare. Un freno che si apre quando si
+ * rompe non è un freno (collaudo dell'11/12: l'errore del disco usciva 1, e un hook che esce 1 lascia passare).
+ * @param {{env:object, ingresso:object, prendiPosto:Function, tettoRegistro:number|null}} a
  * @returns {{nega:boolean, motivo?:string}}
  */
-export function decisioneFreno({ env, ingresso, prendiPosto }) {
+export function decisioneFreno({ env, ingresso, prendiPosto, tettoRegistro }) {
   const capo = env.MYCITY_CAPO;
   if (!capo) return { nega: false };
-  const tetto = Number(env.MYCITY_TETTO_COLLEGHI);
-  if (!Number.isInteger(tetto) || tetto < 1) return { nega: true, motivo: "Il tetto dei colleghi non si legge (MYCITY_TETTO_COLLEGHI): per sicurezza non parte nessuna chiamata. Avvisa Nicola." };
+  const strumento = ingresso?.tool_name;
+  if (strumento === "Bash") {
+    const comando = String(ingresso?.tool_input?.command ?? "");
+    if (LANCIA_UN_CAPO.test(comando)) return { nega: true, motivo: `Sei dentro il lavoro di @${capo} da capo reparto: da qui non parte un altro capo né un'altra sessione di Claude Code (scavalcherebbe il tetto). Scrivi in «SERVE DA NICOLA» chi altro serve.` };
+    return { nega: false };
+  }
+  if (strumento && strumento !== "Agent" && strumento !== "Task") return { nega: false };
+  const chiesto = Number(env.MYCITY_TETTO_COLLEGHI);
+  if (!Number.isInteger(chiesto) || chiesto < 1 || chiesto > TETTO_MASSIMO) return { nega: true, motivo: "Il tetto dei colleghi non si legge (MYCITY_TETTO_COLLEGHI): per sicurezza non parte nessuna chiamata. Avvisa Nicola." };
+  if (!Number.isInteger(tettoRegistro) || tettoRegistro < 1) return { nega: true, motivo: `Il tetto del registro dei fatti (${TETTO_ID}) non si legge: per sicurezza non parte nessuna chiamata. Avvisa Nicola.` };
+  const tetto = Math.min(chiesto, tettoRegistro); // il tetto non risale: vale il più basso fra la corsa e il registro
   const collega = ingresso?.tool_input?.subagent_type;
   if (collega && collega === capo) return { nega: true, motivo: "Non chiami te stesso: il lavoro del tuo mestiere lo fai tu." };
-  if (!prendiPosto(tetto)) return { nega: true, motivo: `Hai già chiamato ${tetto} colleghi: è il tetto per un lavoro (registro dei fatti, ${TETTO_ID}). Chiudi con quello che hai e scrivi in «SERVE DA NICOLA» chi altro serviva e perché.` };
+  const chiave = env.MYCITY_CORSA || ingresso?.session_id;
+  if (!chiave) return { nega: true, motivo: "Il freno non sa a quale lavoro contare questa chiamata (né MYCITY_CORSA né session_id): per sicurezza non parte. Avvisa Nicola." };
+  let preso;
+  try { preso = prendiPosto(tetto, String(chiave)); }
+  catch (e) { return { nega: true, motivo: `Il freno non è riuscito a contare le chiamate (${e.code || e.message}): per sicurezza non parte. Avvisa Nicola.` }; }
+  if (!preso) return { nega: true, motivo: `Hai già chiamato ${tetto} colleghi: è il tetto per un lavoro (registro dei fatti, ${TETTO_ID}). Chiudi con quello che hai e scrivi in «SERVE DA NICOLA» chi altro serviva e perché.` };
   return { nega: false };
 }
 
-function prendiPostoSuDisco(sessione) {
-  return (tetto) => {
-    const dir = join(tmpdir(), "mycity-colleghi", String(sessione || "senza-sessione").replace(/[^a-zA-Z0-9-]/g, "_"));
-    mkdirSync(dir, { recursive: true });
-    for (let i = 1; i <= tetto; i++) {
-      try {
-        writeFileSync(join(dir, String(i)), new Date().toISOString(), { flag: "wx" });
-        return true;
-      } catch (e) {
-        if (e.code !== "EEXIST") throw e;
-      }
+function prendiPostoSuDisco(tetto, chiave) {
+  const dir = join(tmpdir(), "mycity-colleghi", chiave.replace(/[^a-zA-Z0-9-]/g, "_"));
+  mkdirSync(dir, { recursive: true });
+  for (let i = 1; i <= tetto; i++) {
+    try {
+      writeFileSync(join(dir, String(i)), new Date().toISOString(), { flag: "wx" });
+      return true;
+    } catch (e) {
+      if (e.code !== "EEXIST") throw e;
     }
-    return false;
-  };
+  }
+  return false;
 }
+
+function tettoDelRegistroONull() {
+  try { return leggiTetto(); } catch { return null; }
+}
+
+const nega = (motivo) => console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: motivo } }));
 
 async function freno() {
   if (!process.env.MYCITY_CAPO) return 0;
-  let dati = "";
-  for await (const pezzo of process.stdin) dati += pezzo;
-  let ingresso = {};
-  try { ingresso = JSON.parse(dati || "{}"); } catch { ingresso = {}; }
-  const d = decisioneFreno({ env: process.env, ingresso, prendiPosto: prendiPostoSuDisco(ingresso.session_id) });
-  if (d.nega) console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: d.motivo } }));
+  try {
+    let dati = "";
+    for await (const pezzo of process.stdin) dati += pezzo;
+    let ingresso = {};
+    try { ingresso = JSON.parse(dati || "{}"); } catch { ingresso = {}; }
+    const d = decisioneFreno({ env: process.env, ingresso, prendiPosto: prendiPostoSuDisco, tettoRegistro: tettoDelRegistroONull() });
+    if (d.nega) nega(d.motivo);
+  } catch (e) {
+    nega(`Il freno si è rotto (${e.message}): per sicurezza la chiamata non parte. Avvisa Nicola.`);
+  }
   return 0;
 }
 

@@ -117,6 +117,25 @@ await prova("estrai legge le richieste buone e scarta se stesso, nomi falsi, dop
   assert.ok(stretto.scartate.some((s) => /tetto/.test(s.motivo)), "la seconda richiesta va oltre il tetto di 1");
 });
 
+await prova("la riga «CHIEDO A» si legge nelle forme che i senior scrivono davvero, e nessuna si perde in silenzio", () => {
+  const testo = [
+    // la riga della prima corsa vera (consegne/capo-reparto/2026-12-11-17-16-copywriter-campagne.md, riga 45), col collega cambiato
+    "🤝 **CHIEDO A:** @lettore · curare o dichiarare esenti le due righe `perimetro-dedotto-non-misurato` · da restituire a questa chat.",
+    "**🤝 CHIEDO A:** @scrittore · la didascalia; @libero · il logo · consegne/logo.md",
+    "1. 🤝 CHIEDO A: @largo — i numeri — consegne/n.md",
+    "  🤝 CHIEDO A: nessuno (il resto l'ho fatto io)",
+    "> 🤝 CHIEDO A: @lettore · citato da un altro testo",
+    "🤝 CHIEDO A @scrittore senza i due punti",
+  ].join("\n");
+  const r = C.estraiRichieste(testo, { da: "capo", parco: parcoFinto, tetto: 5 });
+  assert.deepEqual(r.valide.map((v) => v.senior), ["lettore", "scrittore", "libero", "largo"], JSON.stringify(r));
+  assert.equal(r.valide[0].consegna, "da restituire a questa chat.");
+  assert.equal(r.valide[3].consegna, "consegne/n.md", "il trattino lungo separa come il punto");
+  assert.equal(r.scartate.length, 2, JSON.stringify(r.scartate));
+  assert.ok(r.scartate.some((s) => /citazione/.test(s.motivo)));
+  assert.ok(r.scartate.some((s) => /non so leggere/.test(s.motivo)), "una forma storta è scartata col motivo, non persa");
+});
+
 // ── il tetto ────────────────────────────────────────────────────────────────
 await prova("il tetto si legge solo nella forma «fino a N colleghi», fra 1 e 12", () => {
   const reg = (v) => ({ fatti: [{ id: C.TETTO_ID, valore: v }] });
@@ -150,19 +169,19 @@ await prova("il capo parte in cima col suo nome e il tetto del registro; --tetto
   assert.equal(alto.status, 2);
 });
 
-await prova("le impostazioni del capo montano il freno prima di ogni Agent/Task", () => {
+await prova("le impostazioni del capo montano il freno prima di ogni Agent/Task/Bash", () => {
   const i = C.impostazioniFreno("/x/colleghi.mjs");
   const h = i.hooks.PreToolUse[0];
-  assert.equal(h.matcher, "Agent|Task");
+  assert.equal(h.matcher, "Agent|Task|Bash", "anche Bash: da dentro un capo non parte un altro capo");
   assert.equal(h.hooks[0].command, 'node "/x/colleghi.mjs" freno');
 });
 
 // ── il freno ────────────────────────────────────────────────────────────────
 await prova("il freno tace fuori da una sessione di capo, e non lascia chiamare se stesso", () => {
   assert.equal(C.decisioneFreno({ env: {}, ingresso: {}, prendiPosto: () => false }).nega, false, "una sessione dell'AD non ha tetto da qui");
-  const io = C.decisioneFreno({ env: { MYCITY_CAPO: "capo", MYCITY_TETTO_COLLEGHI: "5" }, ingresso: { tool_input: { subagent_type: "capo" } }, prendiPosto: () => true });
+  const io = C.decisioneFreno({ env: { MYCITY_CAPO: "capo", MYCITY_TETTO_COLLEGHI: "5" }, ingresso: { session_id: "s", tool_input: { subagent_type: "capo" } }, prendiPosto: () => true, tettoRegistro: 5 });
   assert.equal(io.nega, true);
-  const cieco = C.decisioneFreno({ env: { MYCITY_CAPO: "capo" }, ingresso: {}, prendiPosto: () => true });
+  const cieco = C.decisioneFreno({ env: { MYCITY_CAPO: "capo" }, ingresso: { session_id: "s" }, prendiPosto: () => true, tettoRegistro: 5 });
   assert.equal(cieco.nega, true, "senza tetto leggibile non parte nessuna chiamata");
 });
 
@@ -180,6 +199,80 @@ await prova("il freno, con 6 chiamate che arrivano tutte insieme e un tetto di 2
   const esiti = await Promise.all(["a", "b", "c", "d", "e", "f"].map((c) => chiamaFreno(sessione, c, 2)));
   rmSync(join(tmpdir(), "mycity-colleghi", sessione), { recursive: true, force: true });
   assert.equal(esiti.filter((negata) => !negata).length, 2, `passate: ${esiti.filter((n) => !n).length}`);
+});
+
+// ── il freno nel dubbio nega (collaudo lente A, 11/12/2026) ─────────────────
+const capoEnv = (tetto = "5", extra = {}) => ({ MYCITY_CAPO: "capo", MYCITY_TETTO_COLLEGHI: tetto, ...extra });
+await prova("il freno nega quando non sa contare: errore del disco, corsa senza nome, tetto fuori misura o registro illeggibile", () => {
+  const agente = { session_id: "s", tool_name: "Agent", tool_input: { subagent_type: "lettore" } };
+  const rotto = C.decisioneFreno({ env: capoEnv(), ingresso: agente, prendiPosto: () => { const e = new Error("disco"); e.code = "EACCES"; throw e; }, tettoRegistro: 5 });
+  assert.equal(rotto.nega, true, "un errore nel contare non diventa via libera");
+  const senzaNome = C.decisioneFreno({ env: capoEnv(), ingresso: { tool_name: "Agent", tool_input: {} }, prendiPosto: () => true, tettoRegistro: 5 });
+  assert.equal(senzaNome.nega, true, "senza MYCITY_CORSA né session_id non si sa a che lavoro contare");
+  assert.equal(C.decisioneFreno({ env: capoEnv("50"), ingresso: agente, prendiPosto: () => true, tettoRegistro: 5 }).nega, true, "un tetto oltre il massimo non è un permesso");
+  assert.equal(C.decisioneFreno({ env: capoEnv(), ingresso: agente, prendiPosto: () => true, tettoRegistro: null }).nega, true, "registro illeggibile: si ferma");
+});
+
+await prova("il tetto della corsa non supera quello del registro, e la corsa conta su MYCITY_CORSA", () => {
+  const presi = [];
+  const prendi = (tetto, chiave) => { presi.push([tetto, chiave]); return presi.length <= tetto; };
+  const env = capoEnv("9", { MYCITY_CORSA: "corsa-1" });
+  for (let i = 0; i < 4; i++) C.decisioneFreno({ env, ingresso: { session_id: "altra", tool_name: "Agent", tool_input: {} }, prendiPosto: prendi, tettoRegistro: 3 });
+  assert.deepEqual(presi[0], [3, "corsa-1"], "vale il più basso fra 9 e 3, e la chiave è la corsa");
+  const quarta = C.decisioneFreno({ env, ingresso: { tool_name: "Agent", tool_input: {} }, prendiPosto: prendi, tettoRegistro: 3 });
+  assert.equal(quarta.nega, true);
+});
+
+await prova("il freno non conta gli strumenti che non lanciano un collega, e da dentro un capo non parte un altro capo", () => {
+  let contati = 0;
+  const prendi = () => { contati++; return true; };
+  assert.equal(C.decisioneFreno({ env: capoEnv(), ingresso: { session_id: "s", tool_name: "TaskOutput", tool_input: {} }, prendiPosto: prendi, tettoRegistro: 5 }).nega, false);
+  assert.equal(contati, 0, "TaskOutput non consuma un posto");
+  for (const cmd of ["node cervello/colleghi.mjs capo designer \"x\"", "MYCITY_CAPO= node cervello/colleghi.mjs capo qa x", "cd /tmp && claude --agent designer -p ciao", "claude -p 'fai tu'"]) {
+    const d = C.decisioneFreno({ env: capoEnv(), ingresso: { session_id: "s", tool_name: "Bash", tool_input: { command: cmd } }, prendiPosto: prendi, tettoRegistro: 5 });
+    assert.equal(d.nega, true, `«${cmd}» deve essere fermato`);
+  }
+  for (const cmd of ["git status", "node cervello/colleghi.mjs estrai --da qa x.md", "node cervello/claude-costi.mjs"]) {
+    assert.equal(C.decisioneFreno({ env: capoEnv(), ingresso: { session_id: "s", tool_name: "Bash", tool_input: { command: cmd } }, prendiPosto: prendi, tettoRegistro: 5 }).nega, false, `«${cmd}» deve passare`);
+  }
+  assert.equal(contati, 0, "nessun Bash consuma un posto");
+});
+
+await prova("dal vero: il freno col disco rotto nega invece di aprirsi, e un capo non parte da dentro un altro capo", () => {
+  const finto = join(sabbiera, "non-una-cartella");
+  writeFileSync(finto, "x");
+  const r = spawnSync("node", [SCRIPT, "freno"], { encoding: "utf8", input: JSON.stringify({ session_id: "s", tool_name: "Agent", tool_input: { subagent_type: "lettore" } }), env: { ...process.env, MYCITY_CAPO: "capo", MYCITY_TETTO_COLLEGHI: "2", TMPDIR: finto } });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /"deny"/, `col disco rotto deve negare: ${r.stdout}${r.stderr}`);
+  const annidato = spawnSync("node", [SCRIPT, "capo", "designer", "x", "--stampa"], { encoding: "utf8", env: { ...process.env, MYCITY_CAPO: "qa", MYCITY_TETTO_COLLEGHI: "1" } });
+  assert.equal(annidato.status, 2, annidato.stdout + annidato.stderr);
+  assert.match(annidato.stderr, /già dentro il lavoro di @qa/);
+});
+
+await prova("il guardiano legge il campo tools: anche scritto a capo, in lista o fra quadre", () => {
+  const fm = (campo) => `---\nname: x\ndescription: prova\n${campo}\nmodel: sonnet\n---\n\n## Da dove leggi (SOLA LETTURA)\n`;
+  const forme = {
+    "riga a capo": `tools: ${KIT},\n  Agent`,
+    "lista sotto": `tools:\n${S.KIT_SOLA_LETTURA.map((t) => `  - ${t}`).join("\n")}\n  - Agent`,
+    "quadre": `tools: [${KIT}, Agent]`,
+    "virgolette": `tools: "${KIT}, Agent"`,
+  };
+  for (const [nome, campo] of Object.entries(forme)) {
+    const v = S.verdettoAgente("x.md", fm(campo), parcoFinto);
+    assert.equal(v.ok, false, `${nome}: «Agent» nudo deve essere visto (voci lette: ${v.tools?.slice(-2)})`);
+  }
+  const buona = S.verdettoAgente("x.md", fm(`tools: ${KIT},\n  Agent(lettore,\n  scrittore)`), parcoFinto);
+  assert.equal(buona.ok, true, buona.guai.join(" | "));
+  const riscritta = C.conSquadra(fm(`tools:\n  - Read\n  - Agent`), ["lettore"]);
+  assert.match(riscritta, /\ntools: Read, Agent\(lettore\)\nmodel: sonnet\n/, `tutte le righe del campo riscritte: ${riscritta}`);
+});
+
+await prova("una squadra vuota, un collega con Agent nudo o con uno strumento sconosciuto non passano", () => {
+  const vuota = S.verdettoAgente("x.md", senior("x", `${KIT}, Agent()`), parcoFinto);
+  assert.ok(vuota.guai.some((g) => /vuota/.test(g)), vuota.guai.join(" | "));
+  assert.equal(S.dentroILimiti(senior("y", `${KIT}, Agent`)).ok, false, "un collega che può lanciare chiunque non è dentro i limiti");
+  assert.equal(S.dentroILimiti(senior("y", `${KIT}, mcp__ignoto__frobnica`)).ok, false, "uno strumento collegato che non si sa classificare non è dentro i limiti");
+  assert.equal(S.dentroILimiti(senior("y", KIT)).ok, true);
 });
 
 // ── il riassunto di una corsa ───────────────────────────────────────────────

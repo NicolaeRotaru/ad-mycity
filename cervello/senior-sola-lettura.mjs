@@ -90,14 +90,16 @@ export function separaFrontmatter(testo) {
 
 /** Gli strumenti dichiarati nel frontmatter. `null` = il campo non c'è (che è il difetto). */
 export function strumentiDichiarati(fm) {
-  if (fm == null) return null;
-  const m = /^tools:\s*(.*)$/m.exec(fm);
-  if (!m) return null;
-  // Le virgole DENTRO le parentesi non separano: `Agent(a, b), Read` sono due strumenti, non tre.
+  const c = campoTools(fm);
+  return c ? c.voci : null;
+}
+
+/** Spezza sulle virgole che NON stanno dentro una parentesi: `Agent(a, b), Read` sono due voci, non tre. */
+function spezzaFuoriParentesi(testo) {
   const voci = [];
   let prof = 0;
   let pezzo = "";
-  for (const ch of m[1]) {
+  for (const ch of testo) {
     if (ch === "(") prof++;
     if (ch === ")") prof = Math.max(0, prof - 1);
     if (ch === "," && prof === 0) {
@@ -106,7 +108,38 @@ export function strumentiDichiarati(fm) {
     } else pezzo += ch;
   }
   voci.push(pezzo);
-  return voci.map((s) => s.trim()).filter(Boolean);
+  return voci;
+}
+
+/**
+ * Il campo `tools:` in tutte le forme che YAML ammette, non solo la riga sola: la riga lunga mandata a capo
+ * (`Read,\n  Agent`), la lista `- Agent` sotto, le parentesi quadre `[Read, Agent]`, le virgolette.
+ * Fino al collaudo dell'11/12/2026 si leggeva solo la prima riga, e un `Agent` nudo scritto a capo passava muto.
+ * `da`/`a` sono le righe del frontmatter che il campo occupa (per chi lo deve riscrivere). null se il campo non c'è.
+ * @returns {{da:number, a:number, voci:string[]}|null}
+ */
+export function campoTools(fm) {
+  if (fm == null) return null;
+  const righe = fm.split("\n");
+  const da = righe.findIndex((r) => /^tools\s*:/.test(r));
+  if (da < 0) return null;
+  let a = da;
+  while (a + 1 < righe.length && (/^\s+\S/.test(righe[a + 1]) || /^-\s/.test(righe[a + 1]))) a++;
+  const testa = righe[da].replace(/^tools\s*:\s*/, "").trim();
+  const seguito = righe.slice(da + 1, a + 1).map((r) => r.trim());
+  let voci;
+  if (!testa && seguito.length && seguito.every((r) => r.startsWith("-"))) voci = seguito;
+  else {
+    let tutto = [testa, ...seguito].join(" ").trim();
+    const virgolette = /^(["'])(.*)\1$/.exec(tutto);
+    if (virgolette) tutto = virgolette[2];
+    if (tutto.startsWith("[")) tutto = tutto.replace(/^\[/, "").replace(/\]\s*$/, "");
+    voci = spezzaFuoriParentesi(tutto);
+  }
+  voci = voci
+    .map((v) => v.trim().replace(/^-\s*/, "").replace(/^(["'])(.*)\1$/, "$2").trim())
+    .filter(Boolean);
+  return { da, a, voci };
 }
 
 /**
