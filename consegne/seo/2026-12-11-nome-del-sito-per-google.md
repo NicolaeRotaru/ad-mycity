@@ -35,6 +35,9 @@ La prima versione del senior passava l'indirizzo come `datiStrutturatiDelNegozio
 
 Controllato anche la prova e2e «home has Organization JSON-LD»: legge il primo ld+json della pagina. Lo script del layout sta prima di `{children}`, quindi il primo resta l'OnlineStore.
 
+## Una scelta da fare prima di unire
+Un'altra sessione ha aperto la PR ad-mycity#1357, con la proposta opposta: «MyCity Piacenza» come nome unico in tutte le pagine (nome del sito, titoli, manifest). I file non si scontrano, le due scelte sì. Il nome lo decide Nicola. Se sceglie «MyCity Piacenza», nella PR del sito 443 basta scambiare le due costanti in `lib/seo/nome-del-sito.ts` e aggiornare la prova.
+
 ## Dettagli tecnici
 - Nuovo `lib/seo/nome-del-sito.ts`: `NOME_DEL_SITO`, `NOME_DEL_SITO_ESTESO`, `datiStrutturatiDelSito({ url? })`, `datiStrutturatiDelNegozioOnline({ url? })`; senza url usano `indirizzoPubblico().url` di `lib/env.ts`.
 - `app/page.tsx`: script ld+json col WebSite, solo sulla home. `app/layout.tsx`: `orgSchema` dalla funzione, `openGraph.siteName = NOME_DEL_SITO`.
