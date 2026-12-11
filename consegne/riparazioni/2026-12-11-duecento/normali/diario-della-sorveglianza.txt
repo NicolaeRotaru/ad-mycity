@@ -123,3 +123,4 @@
 2026-12-11 11:42 · K02 · collaudo · guardia ✅ · collaudo ✅ · nessuna
 2026-12-11 11:42 · onda 1 · prova-unione ✅
 2026-12-11 11:43 · R04 · finita (19,86 $) · guardia ✅ · referto 16 di 16 ✅ · aperto K03; falla riservata passata all'AD in chat; R05 e R09 referto 🔴 atteso (giri di correzione)
+2026-12-11 11:47 · R09 · giro di correzione su 011 e 005 consegnato (12,85 $) · ricollaudo a K03
