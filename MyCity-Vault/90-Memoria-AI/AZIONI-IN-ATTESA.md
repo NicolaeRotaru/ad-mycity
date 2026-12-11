@@ -31,7 +31,9 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #339 — Premi «Migrazioni a mano» per accendere il pulsante «Genera il mio sito» · ⏳ accodata 2026-12-11 03:19 · @backend-dev
+### ✅ #339 — Premi «Migrazioni a mano» per accendere il pulsante «Genera il mio sito» · ⏳ accodata 2026-12-11 03:19 · fatta 2026-12-11 10:15
+
+**Stato:** ✅ FATTO 2026-12-11 10:15 — col «margia» di Nicola la richiesta del sito è unita alle 09:57. Col suo «fai anche le migrazioni», detto alla sessione delle richieste, «Migrazioni a mano» ha applicato la 999zt: 1 applicata, 301 già presenti, e il controllo dopo dice 302 su 302. Il sito è online su Vercel. Resta da provare il primo sito vero di un negozio.
 
 Aggiornata il 2026-12-11 09:57: Nicola ha detto «margia», e la richiesta del sito è unita. Resta solo «Migrazioni a mano».
 
