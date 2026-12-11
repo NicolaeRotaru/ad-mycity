@@ -145,7 +145,11 @@
    "base": "6fee797022bca92fb77e5642afdc0ebcdf23d6f4",
    "piano_approvato": "2026-12-11 17:12",
    "costo_usd": 26.35,
-   "nota": "18:40 al lavoro, 303 mila token; chiude il referto entro 30 $ (regia ottavo)"
+   "nota": "3 riparati, 4 parziali, 3 serve_file_altrui, 5 non_fatto col revert (a Nicola); 51c2b37 scritto da R12 senza subagente dopo un verify rosso; guardia e referto verdi alle 18:45 (regia ottavo)",
+   "punta": "abc35427085711ef7f9f87809dbc7b391a68dd27",
+   "testa": "51c2b3737117b5594b9c153fc49e906653b8383b",
+   "finita": true,
+   "fine": "2026-12-11 18:43"
   },
   "R13": {
    "id": "session_015BmpnVTNeUcFuZR8RgqEfE",
