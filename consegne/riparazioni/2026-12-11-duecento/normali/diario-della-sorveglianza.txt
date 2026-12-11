@@ -76,3 +76,4 @@
 2026-12-11 11:23 · R05 · finita · guardia ✅ · referto 12 di 12 ✅ · aperto K02; R08 guardia tornata ✅
 2026-12-11 11:25 · R03, R06 · rami fermi 20 min, sessioni RUNNING coi revisori interni in corso · nessuna azione; R05 «blocked» = domande per Nicola a lavoro finito
 2026-12-11 11:28 · K01 · verdetto su R09: 9 reggono, 011 non regge, 005 parziale → giro di correzione a R09; K02 chiede la lettura della regola delle prove comuni (R05-004): alla lettera, non regge
+2026-12-11 11:29 · R01 · giro di correzione 011 consegnato (9,94 $) · dato a K01 per il ricollaudo
