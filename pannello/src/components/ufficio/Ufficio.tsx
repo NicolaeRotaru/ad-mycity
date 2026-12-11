@@ -23,11 +23,12 @@
  * tempi multipli di 111 ms. Con «riduci movimento» non si muove niente.
  */
 import Link from "next/link";
+import { Archive, ArchiveRestore, ChevronRight, Menu, Plus, Search, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { costruisciSede, PHI, type Sede, type SquadraIn } from "@/lib/ufficio/sede";
 import { osservazioni, type Ufficio as DatiUfficio } from "@/lib/ufficio/stato";
 import { chiSaFare, type ProfiloSenior } from "@/lib/ufficio/abilita";
-import { CHAT_LUNGA, chiSeNeOccupa, elencoChat, etichettaChat, GRUPPI_CHAT } from "@/lib/ufficio/chat";
+import { CHAT_LUNGA, chiSeNeOccupa, dopoArchivia, elencoChat, menuDelleChat, partiChat, type GruppoMenuChat } from "@/lib/ufficio/chat";
 import { chatDelCompito, compitoDaFinire, ideePronte, MAX_TESTO, PAUSA_TOCCHI_MS, rispostaOltreEsito, testoPerSessione, toccoInPausa, type CompitoUfficio } from "@/lib/ufficio/compito";
 import { siPuoFermare } from "@/lib/ufficio/ferma";
 import { postiVeri } from "@/lib/ufficio/posti-veri";
@@ -102,6 +103,11 @@ const CSS = `
 @media (max-width:899px){.uf-chat-lista{flex:none;max-height:61vh}}
 .uf-grande .uf-chat-lista{flex:1 1 0!important;max-height:none!important}
 .uf-bolla{font-size:14px;line-height:1.55}.uf-grande .uf-bolla{font-size:15px;line-height:1.6}
+.uf-menu-chat{min-height:288px}
+.uf-menu-chat input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+@media (max-width:899px){.uf-menu-chat{min-height:min(70vh,560px)}}
+.uf-riga-chat>button:first-child:focus-visible,.uf-menu-chat button:focus-visible{outline:2px solid rgba(233,160,132,0.7);outline-offset:-2px}
+@media (hover:hover){.uf-riga-chat .uf-archivia{opacity:0}.uf-riga-chat:hover .uf-archivia,.uf-riga-chat:focus-within .uf-archivia,.uf-riga-chat[data-attiva] .uf-archivia{opacity:1}}
 `;
 
 export default function Ufficio() {
@@ -226,12 +232,52 @@ export default function Ufficio() {
   const [tab, setTab] = useState<"punto" | "scheda" | "chat">("punto");
   // La chat ingrandita (Nicola, 9/12/2026: «vorrei che si potesse ingrandire la chat»): la colonna copre la pagina.
   const [chatGrande, setChatGrande] = useState(false);
+  // Il menu delle chat (Nicola, 10/12/2026 23:33: «falla diventare un menu che si apre con l'icona delle 3 righe»): al
+  // posto della tendina del browser, un pannello che copre la conversazione, con la ricerca, i gruppi e le archiviate.
+  const [menuChat, setMenuChat] = useState(false);
+  const [cercaChat, setCercaChat] = useState("");
+  // Le cacce sono decine di righe automatiche e le archiviate sono messe via: partono chiuse. Il resto parte aperto.
+  const [gruppiChiusi, setGruppiChiusi] = useState<string[]>(["caccia", "archiviate"]);
+  const menuChatRef = useRef(false);
+  menuChatRef.current = menuChat;
+  const tastoMenuChatRef = useRef<HTMLButtonElement>(null);
+  const pannelloMenuChatRef = useRef<HTMLElement>(null);
+  const cercaChatRef = useRef<HTMLInputElement>(null);
+  const casellaChatRef = useRef<HTMLTextAreaElement>(null);
+  const chiudiMenuChat = useCallback((torna = true) => {
+    setMenuChat(false);
+    setCercaChat("");
+    // Chi ha aperto col tasto ci ritorna: la tastiera non si perde in fondo alla pagina.
+    if (torna) requestAnimationFrame(() => tastoMenuChatRef.current?.focus());
+  }, []);
   useEffect(() => {
-    if (tab !== "chat") setChatGrande(false);
+    if (tab !== "chat") {
+      setChatGrande(false);
+      setMenuChat(false);
+    }
   }, [tab]);
   // La chat ingrandita copre la pagina: sul telefono il gesto indietro la deve chiudere, come ogni riquadro a schermo
   // intero (c3-strati-censimento). Esc la chiudeva già: chiudere due volte non fa danni.
   useStrato("chat-ufficio-grande", chatGrande, () => setChatGrande(false));
+  // Il menu è uno strato sopra la chat: il gesto indietro e Esc chiudono lui, non la chat ingrandita sotto.
+  useStrato("chat-ufficio-menu", menuChat, () => chiudiMenuChat());
+  useEffect(() => {
+    if (!menuChat) return;
+    // Col mouse si scrive subito nella ricerca; sul telefono la tastiera non salta su da sola a coprire l'elenco.
+    const fine = typeof window !== "undefined" && window.matchMedia?.("(pointer: fine)").matches;
+    (fine ? cercaChatRef.current : pannelloMenuChatRef.current)?.focus();
+    // Un tocco fuori dal menu e dal suo tasto lo chiude, e il tocco arriva comunque dove era diretto. Si guarda il clic,
+    // non il primo contatto: sul telefono trascinare il dito per scorrere la pagina non è un tocco (collaudo del 10/12).
+    // Il percorso del clic si legge com'era quando è partito: una riga del menu tolta dal clic stesso (archivia) conta
+    // ancora come «dentro».
+    const fuori = (e: MouseEvent) => {
+      const percorso = e.composedPath();
+      const dentro = [pannelloMenuChatRef.current, tastoMenuChatRef.current].some((el) => el && percorso.includes(el));
+      if (!dentro) chiudiMenuChat(false);
+    };
+    document.addEventListener("click", fuori);
+    return () => document.removeEventListener("click", fuori);
+  }, [menuChat, chiudiMenuChat]);
   const [zoom, setZoom] = useState<unknown[] | null>(null);
   // Il suggerimento sul telefono («scorri di lato…») resta finché il dito non ha provato una volta.
   const [suggerimento, setSuggerimento] = useState(false);
@@ -431,8 +477,16 @@ export default function Ufficio() {
   };
 
   useEffect(() => {
+    // Col menu delle chat aperto, Esc chiude solo il menu (ci pensa il suo strato). Lo stato si fotografa all'inizio del
+    // tasto, nella fase di cattura: se lo strato chiude il menu per primo, la pagina si ridisegna fra i due ascoltatori
+    // e qui si leggerebbe «chiuso», azzerando anche chat ingrandita e senior scelto (collaudo del 10/12/2026).
+    let menuApertoAlTasto = false;
+    const prima = (e: KeyboardEvent) => {
+      if (e.key === "Escape") menuApertoAlTasto = menuChatRef.current;
+    };
     const esc = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
+      if (menuApertoAlTasto) return;
       setChatGrande(false);
       setSel(null);
       setFiltro(null);
@@ -441,8 +495,12 @@ export default function Ufficio() {
       playRef.current = false;
       setPlay(false);
     };
+    window.addEventListener("keydown", prima, true);
     window.addEventListener("keydown", esc);
-    return () => window.removeEventListener("keydown", esc);
+    return () => {
+      window.removeEventListener("keydown", prima, true);
+      window.removeEventListener("keydown", esc);
+    };
   }, []);
 
   // ── i compiti (la stessa logica di prima, provata in ufficio-compito*.test) ───────────────────
@@ -765,7 +823,6 @@ export default function Ufficio() {
   const [invioChat, setInvioChat] = useState<{ stato: "fermo" | "invio" | "ok" | "errore"; messaggio?: string }>({ stato: "fermo" });
   const [chatAttiva, setChatAttiva] = useState<string | null>(null);
   const [archiviate, setArchiviate] = useState<string[]>([]);
-  const [vediArchiviate, setVediArchiviate] = useState(false);
   useEffect(() => {
     try {
       setChatAttiva(localStorage.getItem("ufficio.chat") || null);
@@ -787,14 +844,15 @@ export default function Ufficio() {
     }
   };
   const archivia = (id: string, si: boolean) => {
-    const nuove = si ? [...new Set([...archiviate, id])] : archiviate.filter((x) => x !== id);
+    // Dal menu si archivia ogni riga: la chat aperta si chiude solo se è lei (collaudo del 10/12/2026, il bloccante).
+    const { archiviate: nuove, chiudiAperta } = dopoArchivia(archiviate, id, si, chatAttiva);
     setArchiviate(nuove);
     try {
       localStorage.setItem("ufficio.chat.archiviate", JSON.stringify(nuove));
     } catch {
       /* resta solo per questa visita */
     }
-    if (si) apriChat(null);
+    if (chiudiAperta) apriChat(null);
   };
   // Quando arriva un messaggio nuovo, o una risposta, la chat si ferma all'INIZIO dell'ultimo scambio: prima si
   // ancorava in fondo, e di una risposta lunga si vedeva la coda («Chi ci ha lavorato») invece del punto.
@@ -1242,13 +1300,56 @@ export default function Ufficio() {
 
   const chatVista = (() => {
     const tutte = elencoChat(compiti ?? []);
-    // La chat aperta resta nell'elenco anche se è archiviata e le archiviate sono nascoste: senza la sua riga il menu
-    // diceva «Nuova chat» sopra i messaggi di un'altra chat (collaudo del 10/12/2026).
-    const visibili = tutte.filter((c) => vediArchiviate || !archiviate.includes(c.id) || c.id === chatAttiva);
-    const quante = tutte.filter((c) => archiviate.includes(c.id)).length;
     const messaggi = compiti && chatAttiva ? compiti.filter((c) => chatDelCompito(c) === chatAttiva) : [];
+    // La chat aperta ha il suo titolo in testa, sempre: prima la tendina diceva «Nuova chat» sopra i messaggi di
+    // un'altra chat quando quella era archiviata e nascosta (collaudo del 10/12/2026).
+    const aperta = chatAttiva ? (tutte.find((c) => c.id === chatAttiva) ?? null) : null;
+    const parti = aperta ? partiChat(aperta, quando, nomeDi) : null;
+    const archiviataAperta = Boolean(aperta && archiviate.includes(aperta.id));
+    const gruppi: GruppoMenuChat[] = menuChat ? menuDelleChat(tutte, { archiviate, attiva: chatAttiva, cerca: cercaChat, quando, nome: nomeDi }) : [];
+    const cercando = cercaChat.trim() !== "";
+    const apriMenu = () => {
+      // Il gruppo della chat aperta si apre da solo: la sua riga evidenziata deve vedersi subito.
+      const suo = aperta ? (archiviataAperta ? "archiviate" : aperta.genere) : null;
+      if (suo) setGruppiChiusi((l) => l.filter((x) => x !== suo));
+      setMenuChat(true);
+    };
+    const scegliChat = (id: string) => {
+      apriChat(id);
+      chiudiMenuChat();
+    };
+    // «Nuova chat» toglie il tasto stesso da sotto il dito: il fuoco va nella casella, dove si scrive la prima domanda.
+    const nuovaChat = () => {
+      chiudiMenuChat(false);
+      apriChat(null);
+      requestAnimationFrame(() => casellaChatRef.current?.focus());
+    };
+    // Le chat non sono ancora arrivate (undefined) o la coda non risponde (null): il menu e la testa lo dicono, invece
+    // di «nessuna chat» o «chat appena aperta» (collaudo del 10/12/2026).
+    const statoLista = compiti === undefined ? "carico" : compiti === null ? "errore" : "pronta";
+    // Le frecce scorrono le voci del menu (gruppi e chat); dalla ricerca, freccia giù porta alla prima.
+    const naviga = (ev: { key: string; target: EventTarget; preventDefault: () => void }) => {
+      const dallaCasella = ev.target === cercaChatRef.current;
+      if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(ev.key) || (dallaCasella && ev.key !== "ArrowDown")) return;
+      const voci = Array.from(pannelloMenuChatRef.current?.querySelectorAll<HTMLElement>("[data-voce-menu]:not(:disabled)") ?? []);
+      if (!voci.length) return;
+      ev.preventDefault();
+      const i = voci.indexOf(document.activeElement as HTMLElement);
+      if (ev.key === "ArrowUp" && i <= 0) return cercaChatRef.current?.focus();
+      const j = ev.key === "Home" ? 0 : ev.key === "End" ? voci.length - 1 : ev.key === "ArrowDown" ? Math.min(i + 1, voci.length - 1) : i - 1;
+      voci[j]?.focus();
+    };
     return (
-      <section aria-label="Chiedi alla squadra" className={`flex h-full min-h-0 flex-col gap-[13px] ${chatGrande ? "mx-auto w-full max-w-[820px]" : ""}`}>
+      <section
+        aria-label="Chiedi alla squadra"
+        className={`flex h-full min-h-0 flex-col gap-[13px] ${chatGrande ? "mx-auto w-full max-w-[820px]" : ""}`}
+        onKeyDown={(ev) => {
+          // Col menu aperto Esc chiude solo il menu: la chat ingrandita, il senior scelto e la pianta restano.
+          if (ev.key !== "Escape" || !menuChatRef.current) return;
+          ev.stopPropagation();
+          chiudiMenuChat();
+        }}
+      >
         <div className="flex items-start gap-[13px]">
           <p className="m-0 flex-1 text-[13px] leading-[1.5] text-[#b5a998]">Scrivi cosa ti serve: lo prende il senior che lo sa fare, e la risposta torna qui. In una chat la squadra ricorda gli ultimi scambi.</p>
           <button
@@ -1264,137 +1365,277 @@ export default function Ufficio() {
             {chatGrande ? "Riduci" : "Ingrandisci"}
           </button>
         </div>
-        <div className="flex flex-wrap items-center gap-[8px] text-[13px]">
-          <select aria-label="Le tue chat" value={chatAttiva ?? ""} onChange={(ev) => apriChat(ev.target.value || null)} className="uf-campo min-w-0 max-w-full flex-1 !py-[8px]">
-            <option value="">Nuova chat</option>
-            {chatAttiva && !tutte.some((c) => c.id === chatAttiva) && <option value={chatAttiva}>Chat appena aperta</option>}
-            {/* Tre gruppi (Nicola, 10/12/2026): le sue chat in alto, e le cacce al lavoro col nome di chi caccia, non 42 righe uguali. */}
-            {GRUPPI_CHAT.map((g) => {
-              const delGruppo = visibili.filter((c) => c.genere === g.genere);
-              if (!delGruppo.length) return null;
-              return (
-                <optgroup key={g.genere} label={`${g.nome} (${delGruppo.length})`}>
-                  {delGruppo.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {archiviate.includes(c.id) ? "(archiviata) " : ""}
-                      {etichettaChat(c, quando, nomeDi)}
-                    </option>
-                  ))}
-                </optgroup>
-              );
-            })}
-          </select>
-          <button type="button" onClick={() => apriChat(null)} className="uf-tasto uf-g">
-            Nuova chat
+        <div className="flex items-center gap-[8px]">
+          <button
+            ref={tastoMenuChatRef}
+            type="button"
+            aria-expanded={menuChat}
+            aria-controls="menu-chat-ufficio"
+            aria-label={menuChat ? "Chiudi l'elenco delle chat" : "Apri l'elenco delle chat"}
+            title={menuChat ? "Chiudi l'elenco delle chat (Esc)" : `Le tue chat (${tutte.length})`}
+            onClick={() => (menuChat ? chiudiMenuChat() : apriMenu())}
+            className="uf-tasto uf-g w-[40px] flex-none justify-center !p-0"
+            style={menuChat ? { background: "rgba(233,160,132,0.16)", borderColor: "rgba(233,160,132,0.45)" } : undefined}
+          >
+            {menuChat ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
           </button>
-          {chatAttiva && tutte.some((c) => c.id === chatAttiva) && (
-            <button type="button" onClick={() => archivia(chatAttiva, !archiviate.includes(chatAttiva))} className="border-0 bg-transparent p-0 text-[#b5a998] underline">
-              {archiviate.includes(chatAttiva) ? "Riporta tra le chat" : "Archivia"}
+          <div className="min-w-0 flex-1 leading-[1.3]">
+            {/* Due righe per il titolo: sul telefono, su una sola, se ne leggevano 15 lettere su 56 (collaudo del 10/12). */}
+            <div className="line-clamp-2 text-[14px] font-semibold text-[#f3ebe0] [overflow-wrap:anywhere]" title={parti?.titolo}>
+              {parti ? parti.titolo : !chatAttiva ? "Nuova chat" : statoLista === "pronta" ? "Chat appena aperta" : "Chat aperta"}
+            </div>
+            <div className="truncate text-[12px] text-[#9d9282]">
+              {parti
+                ? `${parti.dettaglio}${archiviataAperta ? " · archiviata" : ""}`
+                : !chatAttiva
+                  ? "scrivi la prima domanda qui sotto"
+                  : statoLista === "carico"
+                    ? "carico le chat…"
+                    : statoLista === "errore"
+                      ? "la coda delle chat non risponde: riprovo da sola"
+                      : "entra nell'elenco appena arriva il primo scambio"}
+            </div>
+          </div>
+          {aperta && (
+            <button
+              type="button"
+              onClick={() => archivia(aperta.id, !archiviataAperta)}
+              aria-label={archiviataAperta ? "Riporta questa chat tra le chat" : "Archivia questa chat"}
+              title={archiviataAperta ? "Riporta tra le chat" : "Archivia questa chat: resta tra le archiviate, non si cancella"}
+              className="uf-tasto uf-g w-[40px] flex-none justify-center !p-0 text-[#b5a998]"
+            >
+              {archiviataAperta ? <ArchiveRestore size={16} aria-hidden /> : <Archive size={16} aria-hidden />}
             </button>
           )}
-          {quante > 0 && (
-            <button type="button" onClick={() => setVediArchiviate((v) => !v)} className="border-0 bg-transparent p-0 text-[#b5a998] underline">
-              {vediArchiviate ? "Nascondi le archiviate" : `Archiviate (${quante})`}
+          {/* Già in una chat nuova il tasto non farebbe niente: compare quando c'è una chat da lasciare. Solo il segno +,
+              per lasciare spazio al titolo; la scritta intera sta anche in cima al menu. */}
+          {chatAttiva !== null && (
+            <button type="button" onClick={nuovaChat} aria-label="Nuova chat" title="Nuova chat" className="uf-tasto uf-g w-[40px] flex-none justify-center !p-0">
+              <Plus size={18} aria-hidden />
             </button>
           )}
         </div>
-        {chatAttiva === null && <p className="m-0 text-[13px] text-[#9d9282]">Chat nuova: scrivi la prima domanda qui sotto.</p>}
-        {messaggi.length > 0 && (
-          // In ordine di tempo, dal più vecchio: l'ultimo scambio sta in fondo e la lista si ferma al suo inizio.
-          <ol ref={listaChatRef} onScroll={(ev) => segnaLettura(ev.currentTarget)} aria-live="polite" className="uf-chat-lista uf-scroll relative m-0 flex list-none flex-col gap-[21px] overflow-y-auto overscroll-contain p-0 pr-[5px]">
-            {messaggi
-              .slice(0, 40)
-              .reverse()
-              .map((c, i, tutti) => {
-                const st = STATO_COMPITO[c.stato] ?? { parola: c.stato, colore: "#9a9aa6" };
-                return (
-                  <li key={c.id} data-id={c.id} data-ultimo={i === tutti.length - 1 ? "" : undefined} className="uf-bolla flex flex-col gap-[8px]">
-                    <div className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-[16px_16px_4px_16px] bg-[#5b3326] px-[13px] py-[10px]">{c.testo}</div>
-                    <div className="w-full max-w-[96%] rounded-[16px_16px_16px_4px] px-[16px] py-[13px]" style={{ background: "rgba(255,236,214,0.07)" }}>
-                      <div className="mb-[8px] flex flex-wrap items-center gap-x-[8px] text-[12px]">
-                        <span className="font-bold">{c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)}</span>
-                        <span style={{ color: st.colore }}>· {st.parola}</span>
-                        <span className="text-[#9d9282]">{quando(c.creato)}</span>
-                        {tastoFerma(c, ({ errore, testo }) => {
-                          if (errore) return setInvioChat({ stato: "errore", messaggio: errore });
-                          // Il testo fermato torna nella casella, se è vuota: di solito si ferma per correggerlo e rimandarlo.
-                          // La casella si guarda com'è ADESSO (chatOra), non com'era quando il tasto è stato disegnato.
-                          const torna = Boolean(testo) && !chatOra.current.trim();
-                          if (torna) setChat((v) => (v.trim() ? v : testo));
-                          setInvioChat({
-                            stato: "ok",
-                            messaggio: `Fermato: la risposta di ${c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)} non arriverà qui.${torna ? " Il testo è tornato nella casella: correggilo e rimandalo." : ""}`,
-                          });
-                        })}
-                      </div>
-                      <div className="text-[#e6dccf]">
-                        <RispostaChat testo={c.risposta || c.esito || "Ci sta lavorando…"} />
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
-          </ol>
-        )}
-        {chatAttiva && messaggi.length >= CHAT_LUNGA && (
-          <p className="m-0 text-[13px] text-[#f0b04f]">Questa chat è lunga: ogni messaggio si porta dietro gli ultimi scambi e consuma di più. Per un argomento nuovo apri una chat nuova.</p>
-        )}
-        <form
-          className="flex flex-col gap-[8px]"
-          onSubmit={(ev) => {
-            ev.preventDefault();
-            chiedi();
-          }}
-        >
-          <textarea
-            aria-label="La tua richiesta alla squadra"
-            value={chat}
-            maxLength={MAX_TESTO}
-            rows={3}
-            placeholder="Chiedi alla squadra: lo prende chi lo sa fare"
-            className="uf-campo resize-y"
-            onChange={(ev) => {
-              setChat(ev.target.value);
-              if (invioChat.stato !== "invio") setInvioChat({ stato: "fermo" });
-            }}
-            onKeyDown={(ev) => {
-              if (ev.key === "Enter" && !ev.shiftKey && !ev.nativeEvent.isComposing) {
+        <div className={`relative flex min-h-0 flex-1 flex-col ${menuChat ? "uf-menu-chat" : ""}`}>
+          {/* Sotto il menu la conversazione resta com'era, solo nascosta: chiudendolo si ritrova lo stesso punto. */}
+          <div className={`flex min-h-0 flex-1 flex-col gap-[13px] ${menuChat ? "invisible" : ""}`}>
+            {messaggi.length > 0 && (
+              // In ordine di tempo, dal più vecchio: l'ultimo scambio sta in fondo e la lista si ferma al suo inizio.
+              <ol ref={listaChatRef} onScroll={(ev) => segnaLettura(ev.currentTarget)} aria-live="polite" className="uf-chat-lista uf-scroll relative m-0 flex list-none flex-col gap-[21px] overflow-y-auto overscroll-contain p-0 pr-[5px]">
+                {messaggi
+                  .slice(0, 40)
+                  .reverse()
+                  .map((c, i, tutti) => {
+                    const st = STATO_COMPITO[c.stato] ?? { parola: c.stato, colore: "#9a9aa6" };
+                    return (
+                      <li key={c.id} data-id={c.id} data-ultimo={i === tutti.length - 1 ? "" : undefined} className="uf-bolla flex flex-col gap-[8px]">
+                        <div className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-[16px_16px_4px_16px] bg-[#5b3326] px-[13px] py-[10px]">{c.testo}</div>
+                        <div className="w-full max-w-[96%] rounded-[16px_16px_16px_4px] px-[16px] py-[13px]" style={{ background: "rgba(255,236,214,0.07)" }}>
+                          <div className="mb-[8px] flex flex-wrap items-center gap-x-[8px] text-[12px]">
+                            <span className="font-bold">{c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)}</span>
+                            <span style={{ color: st.colore }}>· {st.parola}</span>
+                            <span className="text-[#9d9282]">{quando(c.creato)}</span>
+                            {tastoFerma(c, ({ errore, testo }) => {
+                              if (errore) return setInvioChat({ stato: "errore", messaggio: errore });
+                              // Il testo fermato torna nella casella, se è vuota: di solito si ferma per correggerlo e rimandarlo.
+                              // La casella si guarda com'è ADESSO (chatOra), non com'era quando il tasto è stato disegnato.
+                              const torna = Boolean(testo) && !chatOra.current.trim();
+                              if (torna) setChat((v) => (v.trim() ? v : testo));
+                              setInvioChat({
+                                stato: "ok",
+                                messaggio: `Fermato: la risposta di ${c.squadra ? `squadra ${c.chi}` : nomeDi(c.chi)} non arriverà qui.${torna ? " Il testo è tornato nella casella: correggilo e rimandalo." : ""}`,
+                              });
+                            })}
+                          </div>
+                          <div className="text-[#e6dccf]">
+                            <RispostaChat testo={c.risposta || c.esito || "Ci sta lavorando…"} />
+                          </div>
+                        </div>
+                      </li>
+                    );
+                  })}
+              </ol>
+            )}
+            {chatAttiva && messaggi.length >= CHAT_LUNGA && (
+              <p className="m-0 text-[13px] text-[#f0b04f]">Questa chat è lunga: ogni messaggio si porta dietro gli ultimi scambi e consuma di più. Per un argomento nuovo apri una chat nuova.</p>
+            )}
+            <form
+              className="flex flex-col gap-[8px]"
+              onSubmit={(ev) => {
                 ev.preventDefault();
                 chiedi();
-              }
-              if (ev.key === "Escape") {
-                ev.stopPropagation(); // chi scrive non perde il senior scelto né la pianta
-                setChatGrande(false); // ma la chat ingrandita si chiude, come dice il suo tasto (collaudo del 10/12)
-              }
-            }}
-          />
-          {sceltaChat && (
-            <div className="text-[12px] text-[#b5a998]">
-              Se ne occupa <strong className="text-[#f3ebe0]">{nomeDi(sceltaChat.nome)}</strong>
-              {info.get(sceltaChat.nome)?.stanza ? ` (${info.get(sceltaChat.nome)?.stanza})` : ""}: «{sceltaChat.perche}»
-              {(sceltaChat.altri.length > 0 || sceltaChat.nome !== "AD") && (
-                <span className="ml-[5px]">
-                  Oppure:
-                  {[...sceltaChat.altri.map((a) => a.nome), ...(sceltaChat.nome !== "AD" ? ["AD"] : [])].map((n) => (
-                    <button key={n} type="button" className="ml-[5px] border-0 bg-transparent p-0 text-[#e9a084] underline" onClick={() => setSceltoChat(n)}>
-                      {nomeDi(n)}
-                    </button>
-                  ))}
-                </span>
+              }}
+            >
+              <textarea
+                ref={casellaChatRef}
+                aria-label="La tua richiesta alla squadra"
+                value={chat}
+                maxLength={MAX_TESTO}
+                rows={3}
+                placeholder="Chiedi alla squadra: lo prende chi lo sa fare"
+                className="uf-campo resize-y"
+                onChange={(ev) => {
+                  setChat(ev.target.value);
+                  if (invioChat.stato !== "invio") setInvioChat({ stato: "fermo" });
+                }}
+                onKeyDown={(ev) => {
+                  if (ev.key === "Enter" && !ev.shiftKey && !ev.nativeEvent.isComposing) {
+                    ev.preventDefault();
+                    chiedi();
+                  }
+                  if (ev.key === "Escape") {
+                    ev.stopPropagation(); // chi scrive non perde il senior scelto né la pianta
+                    setChatGrande(false); // ma la chat ingrandita si chiude, come dice il suo tasto (collaudo del 10/12)
+                  }
+                }}
+              />
+              {sceltaChat && (
+                <div className="text-[12px] text-[#b5a998]">
+                  Se ne occupa <strong className="text-[#f3ebe0]">{nomeDi(sceltaChat.nome)}</strong>
+                  {info.get(sceltaChat.nome)?.stanza ? ` (${info.get(sceltaChat.nome)?.stanza})` : ""}: «{sceltaChat.perche}»
+                  {(sceltaChat.altri.length > 0 || sceltaChat.nome !== "AD") && (
+                    <span className="ml-[5px]">
+                      Oppure:
+                      {[...sceltaChat.altri.map((a) => a.nome), ...(sceltaChat.nome !== "AD" ? ["AD"] : [])].map((n) => (
+                        <button key={n} type="button" className="ml-[5px] border-0 bg-transparent p-0 text-[#e9a084] underline" onClick={() => setSceltoChat(n)}>
+                          {nomeDi(n)}
+                        </button>
+                      ))}
+                    </span>
+                  )}
+                </div>
               )}
-            </div>
-          )}
-          <div className="flex flex-wrap items-center gap-[8px]">
-            <button type="submit" disabled={!sceltaChat || invioChat.stato === "invio"} className="uf-bott uf-p">
-              {invioChat.stato === "invio" ? "Lo mando…" : "Manda"}
-            </button>
-            {invioChat.messaggio && (
-              <span role="status" className={invioChat.stato === "errore" ? "text-[13px] text-[#ef6b7d]" : "text-[13px] text-[#6cc17a]"}>
-                {invioChat.messaggio}
-              </span>
-            )}
+              <div className="flex flex-wrap items-center gap-[8px]">
+                <button type="submit" disabled={!sceltaChat || invioChat.stato === "invio"} className="uf-bott uf-p">
+                  {invioChat.stato === "invio" ? "Lo mando…" : "Manda"}
+                </button>
+                {invioChat.messaggio && (
+                  <span role="status" className={invioChat.stato === "errore" ? "text-[13px] text-[#ef6b7d]" : "text-[13px] text-[#6cc17a]"}>
+                    {invioChat.messaggio}
+                  </span>
+                )}
+              </div>
+            </form>
           </div>
-        </form>
+          {menuChat && (
+            <nav
+              id="menu-chat-ufficio"
+              ref={pannelloMenuChatRef}
+              aria-label="Le tue chat"
+              tabIndex={-1}
+              onKeyDown={naviga}
+              className="absolute inset-0 z-[5] flex flex-col gap-[8px] rounded-[16px] p-[8px] outline-none"
+              style={{ background: "#2b231e", border: "1px solid rgba(255,236,214,0.1)", boxShadow: "0 13px 34px rgba(0,0,0,0.45)" }}
+            >
+              <div className="relative flex-none">
+                <Search size={15} aria-hidden className="pointer-events-none absolute left-[12px] top-1/2 -translate-y-1/2 text-[#9d9282]" />
+                <input
+                  ref={cercaChatRef}
+                  type="search"
+                  value={cercaChat}
+                  onChange={(ev) => setCercaChat(ev.target.value)}
+                  placeholder="Cerca tra le chat"
+                  aria-label="Cerca tra le chat"
+                  className="uf-campo !py-[8px] !pl-[34px] !pr-[40px]"
+                />
+                {cercando && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCercaChat("");
+                      cercaChatRef.current?.focus();
+                    }}
+                    aria-label="Svuota la ricerca"
+                    title="Svuota la ricerca"
+                    className="uf-g absolute right-[4px] top-1/2 inline-flex h-[32px] w-[32px] -translate-y-1/2 items-center justify-center rounded-[9px] border-0 bg-transparent text-[#b5a998]"
+                  >
+                    <X size={15} aria-hidden />
+                  </button>
+                )}
+              </div>
+              <div className="uf-scroll min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain pr-[3px]">
+                {chatAttiva !== null && !cercando && (
+                  <button
+                    data-voce-menu=""
+                    type="button"
+                    onClick={nuovaChat}
+                    className="uf-it mb-[8px] flex w-full items-center gap-[8px] rounded-[12px] border-0 bg-transparent px-[13px] py-[10px] text-left text-[14px] font-semibold text-[#e9a084]"
+                  >
+                    <Plus size={16} aria-hidden />
+                    Nuova chat
+                  </button>
+                )}
+                {statoLista !== "pronta" && (
+                  <p role="status" className="m-0 px-[8px] py-[8px] text-[13px] text-[#9d9282]">
+                    {statoLista === "carico" ? "Carico le chat…" : "La coda delle chat non risponde: riprovo da sola fra poco. Le chat non sono sparite."}
+                  </p>
+                )}
+                {statoLista === "pronta" && gruppi.length === 0 ? (
+                  <p className="m-0 px-[8px] py-[13px] text-[13px] text-[#9d9282]">
+                    {cercando ? `Nessuna chat con «${cercaChat.trim()}».` : "Ancora nessuna chat: chiudi il menu e scrivi la prima domanda."}
+                  </p>
+                ) : (
+                  gruppi.map((g) => {
+                    const gruppoAperto = cercando || !gruppiChiusi.includes(g.chiave);
+                    return (
+                      <div key={g.chiave} role="group" aria-label={g.nome} className="mb-[8px]">
+                        <button
+                          data-voce-menu=""
+                          type="button"
+                          aria-expanded={gruppoAperto}
+                          disabled={cercando}
+                          onClick={() => setGruppiChiusi((l) => (l.includes(g.chiave) ? l.filter((x) => x !== g.chiave) : [...l, g.chiave]))}
+                          className="uf-it flex w-full items-center gap-[6px] rounded-[10px] border-0 bg-transparent px-[8px] py-[6px] text-left text-[13px] font-semibold text-[#d9cfc2]"
+                        >
+                          <ChevronRight size={14} aria-hidden className="flex-none text-[#9d9282]" style={{ transform: gruppoAperto ? "rotate(90deg)" : undefined, transition: "transform .15s" }} />
+                          <span>{g.nome}</span>
+                          <span className="font-normal text-[#9d9282]">{g.righe.length}</span>
+                        </button>
+                        {gruppoAperto && (
+                          <ul className="m-0 flex list-none flex-col gap-[2px] p-0">
+                            {g.righe.map((r) => (
+                              <li key={r.id} className="uf-riga-chat relative" data-attiva={r.attiva ? "" : undefined}>
+                                <button
+                                  data-voce-menu=""
+                                  type="button"
+                                  aria-current={r.attiva ? "true" : undefined}
+                                  onClick={() => scegliChat(r.id)}
+                                  className="uf-it flex w-full flex-col items-start gap-[3px] rounded-[12px] border-0 bg-transparent py-[8px] pl-[13px] pr-[46px] text-left"
+                                  style={r.attiva ? { background: "rgba(233,160,132,0.14)", boxShadow: "inset 3px 0 0 #e9a084" } : undefined}
+                                >
+                                  <span className="line-clamp-2 w-full text-[14px] leading-[1.35] text-[#f3ebe0] [overflow-wrap:anywhere]">{r.titolo}</span>
+                                  <span className="flex w-full flex-wrap items-center gap-x-[6px] gap-y-[2px] text-[12px] text-[#9d9282] [overflow-wrap:anywhere]">
+                                    {r.senzaRisposta && (
+                                      <span className="rounded-[6px] px-[6px] py-[1px] text-[11px] font-semibold text-[#f0b04f]" style={{ background: "rgba(240,176,79,0.13)" }}>
+                                        senza risposta
+                                      </span>
+                                    )}
+                                    <span>{r.dettaglio}</span>
+                                  </span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    archivia(r.id, !r.archiviata);
+                                    pannelloMenuChatRef.current?.focus();
+                                  }}
+                                  aria-label={r.archiviata ? `Riporta tra le chat: ${r.titolo}` : `Archivia: ${r.titolo}`}
+                                  title={r.archiviata ? "Riporta tra le chat" : "Archivia: resta tra le archiviate, non si cancella"}
+                                  className="uf-archivia uf-g absolute right-[6px] top-[6px] inline-flex h-[32px] w-[32px] items-center justify-center rounded-[10px] border-0 bg-transparent text-[#b5a998]"
+                                >
+                                  {r.archiviata ? <ArchiveRestore size={16} aria-hidden /> : <Archive size={16} aria-hidden />}
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            </nav>
+          )}
+        </div>
       </section>
     );
   })();
@@ -1671,7 +1912,19 @@ export default function Ufficio() {
           </div>
         </section>
 
-        {chatGrande && <div aria-hidden data-sfondo-chat="" className="fixed inset-0 z-[59]" style={{ background: "rgba(10,8,6,0.62)", backdropFilter: "blur(3px)" }} onClick={() => setChatGrande(false)} />}
+        {chatGrande && (
+          <div
+            aria-hidden
+            data-sfondo-chat=""
+            className="fixed inset-0 z-[59]"
+            style={{ background: "rgba(10,8,6,0.62)", backdropFilter: "blur(3px)" }}
+            onClick={() => {
+              // Col menu delle chat aperto, il tocco sullo sfondo chiude solo il menu (lo fa il suo ascoltatore): un livello
+              // per volta, come Esc e il gesto indietro. Chiusi insieme, restava in cronologia un passo vuoto (collaudo del 10/12).
+              if (!menuChatRef.current) setChatGrande(false);
+            }}
+          />
+        )}
         <aside
           ref={colonnaRef}
           // La scheda è appena arrivata sotto il dito: il tocco era per la pianta, non per lei.

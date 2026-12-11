@@ -2,7 +2,7 @@
 tipo: kit-mestiere
 ruolo: siti-clienti
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti)
-stato: v1 2026-12-08 · nato con l'assunzione firmata da Nicola l'8/12 («aggiungi tutti i dipendenti utili»)
+stato: v2 2026-12-11 04:36 · aggiunto il sito del pulsante «Genera il mio sito» (fatto `sito.pulsante-genera`, notizia n-f36ab03d05) · v1 2026-12-08 nato con l'assunzione firmata da Nicola l'8/12 («aggiungi tutti i dipendenti utili»)
 collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · cervello/siti/standard-sito-per-abbonamento.md · skill armonia
 ---
 
@@ -29,6 +29,14 @@ La grafica non è un premio per chi paga: la cura è identica, cambia la quantit
 `sito.standard-per-abbonamento` è ancora una proposta dell'AD da confermare con Nicola: quando lo cita un preventivo,
 si scrive «proposta», non «deciso».
 
+**Due contatori diversi, da non mescolare (dal 11/12/2026 04:36).** Le «modifiche al mese» della tabella (2 e 20)
+sono le richieste del titolare che facciamo noi sul suo sito. Le volte che il negozio preme «Genera il mio sito»
+sono un altro conto, con altri tetti (sezione G). ⚠️ **Contrasto aperto, non lo sciolgo da solo:** la frase di
+Nicola che ha fissato il pulsante (10/12/2026 23:10) dice «tieni 10 modifiche al mese gratis e nell'abbonamento
+invece sono illimitate». Se per lui «modifiche» sono anche quelle del listino, `pricing.abbonamento` (2 e 20) è
+superato. Finché l'AD non lo chiede a Nicola, leggo i due fatti alla lettera: 2/20 per le modifiche, 10/illimitate
+per il pulsante.
+
 ## B. Le quattro cose sopra la piega (il primo schermo del telefono)
 Chi apre dal telefono il sito di un bar o di una bottega cerca quasi sempre quattro cose. Sono le stesse che lo
 standard del Caffè di Piacenza mette in alto e nella barra in basso (Nicola, 28/11/2026):
@@ -45,6 +53,11 @@ Se una di queste non si vede senza scorrere, il sito non è finito, anche se è 
 | sito semplice o datato (una o due pagine) | rifatto | rifatto |
 | sito medio, curato, più pagine | si tiene e si collega alla vetrina | rifatto, se si scrive cosa migliora |
 | sito di pregio, con funzioni (prenotazioni, negozio online, più lingue) | si tiene e si collega | rifatto solo se si scrive cosa migliora |
+| sito fatto col pulsante «Genera il mio sito» | conta come «ha già un sito»: l'offerta non propone il sito | uguale |
+
+Il sito del pulsante conta come sito del negozio in tutte le schermate, preventivo e offerta compresi (Nicola,
+10/12/2026 22:10). Se il sito fatto da noi su ordine, con le foto vere di SDG, varrebbe di più, lo scrivo a Nicola
+con il motivo: l'offerta automatica non lo proporrà più.
 
 Se nessuno l'ha guardato, il sito vale «medio». La misura si fa con Google PageSpeed (velocità e ricerca) e con un
 giro dal telefono. Rifare un sito di pregio senza dire cosa migliora è un danno con la fattura.
@@ -60,6 +73,8 @@ una pagina nuova. Non è una modifica: correggere un nostro errore, aggiornare i
 Il conto si tiene in `consegne/clienti/<attività>/sito-modifiche.md`, una riga per richiesta con data, ora, cosa e chi
 l'ha chiesta. Con 2 modifiche nella versione gratis, la terza richiesta del mese non si rifiuta: si dice al titolare
 che arriva il primo del mese dopo, oppure che con l'abbonamento ne avrebbe 20. Lo dice @account-servizi, non tu.
+Le pressioni del pulsante «Genera il mio sito» **non** sono modifiche e non vanno in `sito-modifiche.md`: le conta da
+solo il sito di MyCity (sezione G).
 
 ## F. Prima di pubblicare: il controllo di sistema
 1. Ogni orario, prezzo, piatto e telefono ha una fonte scritta nella scheda del sito.
@@ -68,6 +83,24 @@ che arriva il primo del mese dopo, oppure che con l'abbonamento ne avrebbe 20. L
 4. Dal telefono a 390 px: le quattro cose sopra la piega, i pulsanti grandi almeno 44 px (WCAG 2.5.5), niente testo sotto i 16 px.
 5. Dati per Google (`LocalBusiness` in schema.org) con gli stessi orari e lo stesso telefono della scheda Google.
 6. Indirizzo di prova `nome.vercel.app`; il dominio vero e la messa online sono 🔴, li firma Nicola.
+   Vale per i siti che facciamo noi. Il sito del pulsante non passa di qui: va online da solo (sezione G).
+
+## G. Il sito del pulsante «Genera il mio sito» (`sito.pulsante-genera`, letto il 11/12/2026 04:36)
+Il negozio preme il pulsante nella pagina «Sito web» del suo pannello. Il sito di MyCity manda il lavoro a n8n
+(flusso 14), n8n sveglia l'AD, l'AD scrive il sito e il sito di MyCity lo mette **online subito** all'indirizzo
+`/sito/<nome>-<8 cifre>` (esempio nel codice: `/sito/raquel-cafe-ffb27af9`). Nessuna anteprima, nessuna firma di
+Nicola: la decisione di metterlo online la prende il titolare premendo.
+- **Tetti:** versione gratis 10 siti al mese; abbonamento nessun tetto al mese; ogni negozio, anche abbonato, al
+  massimo 3 pressioni al giorno; il pulsante fa partire al massimo 10 siti al giorno contando tutti i negozi.
+- **Come si conta:** una pressione vale solo se il sito arriva. Se entro 45 minuti non arriva, la pressione torna
+  al negozio, ma resta fra le 3 del giorno e il posto nel tetto dei 10 al giorno resta usato. Se non parte perché
+  n8n è spento, non conta fra le 3.
+- **Per chi:** solo per i negozi che non hanno già il sito dal loro ordine SDG (prima versione).
+- **Stato:** per il registro è ancora in costruzione; il codice è pronto e aspetta la firma di Nicola (carta #339).
+- **Cosa resta mio:** la sezione F non ha un momento in cui fermare un errore, perché non c'è anteprima. Le regole di
+  F (ogni fatto con una fonte, niente testo finto, le quattro cose sopra la piega a 390 px) devono stare dentro
+  quello che l'AD scrive. Il mio controllo si fa dopo: apro il sito a 390 px (🟢). Se trovo un errore nostro,
+  cambiare un sito online è 🔴: preparo la correzione e la accodo. Non conta come modifica del titolare.
 
 ---
 # 🛠️ STRATO 4 — TOOLKIT (gli strumenti passo-passo)
