@@ -5,7 +5,7 @@ fonte: senior dell'AD
 
 # ⏳ AZIONI IN ATTESA — pronte a partire, aspettano il via di Nicola
 
-> 🧹 **Housekeeping 2026-12-11 10:23** — Automatico: **103 aperte · 184 chiuse in archivio**.
+> 🧹 **Housekeeping 2026-12-11 20:47** — Automatico: **135 aperte · 185 chiuse in archivio**.
 >
 > *Nota AD 11:15: questo banner era ripetuto 4 volte identiche, residuo di un giro interrotto. Unificato in uno solo.*
 
@@ -477,23 +477,6 @@ Se va bene: si incollano i testi; dopo 2-4 settimane Search Console dice per qua
 Dettagli: nomi e descrizioni in `consegne/copy/2026-12-11-schede-pane-quotidiano-per-google.md`. Categorie, foto doppie e abbonamenti senza categoria in `consegne/qualita-schede/2026-12-11-schede-per-google.md`. Messaggio per la scheda Google in `consegne/seo/2026-12-11-scheda-google-mycity-e-parole.md`, parte 4. Prodotti: 418b20af-…, faa5f3ac-…, 90386a8f-…, 034d599d-…, e6ba0473-… del negozio c0b240c0-2a86-4218-9d0f-5154f08ff929. Scrittura con `node cervello/marketplace.mjs` dopo il sì, backup della riga prima.
 
 Nota dell'AD: 2026-12-11 12:05. Nicola alle 11:55 ha precisato che la SEO guarda Google come motore di ricerca e non Maps. Quindi nella visita la domanda sulla scheda Google del titolare non si fa. Al posto dell'ultima frase di «Cosa devi fare tu» (quella sulla scheda Google del titolare) vale: «La scheda di Pane Quotidiano su Google Maps non si chiede in questa visita: resta ferma finché Nicola decide sulla card 345.» Nomi e descrizioni dei prodotti restano utili: li leggono Google e Bing allo stesso modo. Secondo qualita-schede, nella versione consigliata i prodotti che cambiano nome sono 4 su 5, perché l'hummus resta com'è.
-
----
-
-### 🟡 #342 — Firma le correzioni piccole del codice che aiutano Google a leggere il sito · ⏳ accodata 2026-12-11 10:28 · @seo
-
-**In parole semplici.** Le correzioni sono pronte in un file, controllate ma non ancora provate coi test. Nella mappa del sito c'è ancora il negozio finto, perché il codice lo cerca con un numero che non è il suo. La mappa dà a Google anche la ricerca interna e i negozi senza prodotti. Le regole per i motori non chiudono tre pagine private, per esempio i preferiti.
-
-**Cosa cambia per te.** Google riceve una mappa pulita: oggi i negozi dentro sarebbero 2, Pane Quotidiano e SDG Agenzia, senza il negozio di prova. Il sito vero non cambia finché tu non unisci.
-
-**Cosa devi fare tu.** Nella chat dell'Ufficio sulla SEO basta un «vai». Una sessione mette le correzioni in un ramo del sito, esegue i test e apre la richiesta di unione. Poi la unisci tu, entro venerdì 18/12.
-
-**Cosa non ho verificato.** I test non sono stati eseguiti: qui l'installazione dei pacchetti si è rotta tre volte. Si eseguono nel ramo, prima dell'unione. Il percorso «Home › Negozio» letto da Google resta con indirizzi a metà: sistemarlo chiede un cambio più grande.
-
-Cosa cambia: la mappa del sito smette di mandare Google sul negozio di prova, sui negozi vuoti e sulla pagina di ricerca, e le pagine private restano chiuse.
-Se va bene: Search Console mostra una mappa senza errori, e il lavoro sui prodotti preparati dal server parte su una base pulita.
-
-Dettagli: patch `consegne/seo/2026-12-11-correzioni-seo-piccole.patch` (8 file, +154 −15, base mycity 4234c20, `git apply --check` OK alle 10:28), nota `consegne/seo/2026-12-11-correzioni-seo-piccole.md`. Test nuovo `tests/unit/a-google-solo-pagine-che-servono.test.ts`, atteso 3 rossi su 4 sul codice vecchio: da eseguire. Correzioni a-e fatte (elenco negozi di prova in `lib/negozi-di-prova.ts` con l'id ffb27af9-ad17-42a5-8215-a7ad3dfe0224, negozi senza prodotti fuori dalla mappa, `/search` fuori, robots su `/admin` `/seller` `/rider` `/favorites` `/shared-cart` `/accetta-condizioni`, schema prodotto con `itemCondition` e indirizzo del venditore). La f (Breadcrumb con indirizzi assoluti) non fatta: il componente gira nel browser e `env.appUrl()` lì non funziona. Da valutare nel ramo: `'@type': 'Store'` più preciso in `app/store/[id]/page.tsx:95` (resto della A22). La card 282 resta separata: archivia il negozio nel database.
 
 ---
 
@@ -2904,5 +2887,5 @@ Nessuna proposta di riempimento automatico in questo giro. Report: [[consegne/su
 
 ---
 
-> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 184.
+> 🗄️ Le card chiuse stanno in [[AZIONI-archivio]]. Adesso sono 185.
 > Il file è `MyCity-Vault/90-Memoria-AI/Archivio/AZIONI-archivio.md`.
