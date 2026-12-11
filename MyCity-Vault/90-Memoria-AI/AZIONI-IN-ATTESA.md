@@ -137,6 +137,8 @@ Se va bene: lunedì 28/12 il primo cruscotto, e sapremo se Google conosce la pag
 
 Dettagli: passi completi in `consegne/seo/2026-12-11-seo-chi-fa-cosa-e-quando.md` §«I passi di Search Console». Proprietà di tipo Dominio (copre www e senza www). Nessuna chiave API: quella resta una decisione separata. Origine: piano del 9/12 punto 4.8, `consegne/seo/2026-12-09-prima-pagina-google-dieci-senior.md`.
 
+Nota dell'AD, 2026-12-11 12:05. Dopo la correzione di Nicola delle 11:55 (la SEO è il motore di ricerca in generale, non Maps), questa card resta la prima mossa e vale per Google e per Bing insieme. Il senior seo aggiunge un passo: dopo l'importazione su Bing Webmaster, apri il riquadro «AI Performance». Dice quando Copilot e le risposte AI di Bing citano le nostre pagine. Piano: `consegne/seo/2026-12-11-seo-motori-di-ricerca-non-maps.md`, punto 2.d.
+
 ---
 
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni

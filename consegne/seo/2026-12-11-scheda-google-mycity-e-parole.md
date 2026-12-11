@@ -5,6 +5,9 @@ compito: AD, da Nicola (Ufficio, 11/12/2026 11:05) — anticipa il PRESO t-seo-g
 colore: verde (tutto su carta); il messaggio al negozio è rosso, solo preparato
 ---
 
+> **Nota dell'AD, 2026-12-11 12:05.** Nicola, Ufficio 11:55: «quando dicevo google mi riferivo al motore di ricerca in generale e non alla maps» (fatto `seo.ambito`). Le parti 1 e 4 di questo file (la scheda Google su Maps) sono ferme con la card 345. Le parole cercate e la mappa ricerche→pagine restano valide. Il piano aggiornato: `consegne/seo/2026-12-11-seo-motori-di-ricerca-non-maps.md`.
+
+
 # Scheda Google di MyCity, parole per pagina, tipo di negozio, messaggio a Pane Quotidiano
 
 **In due righe:** la scheda Google di MyCity è scritta e pronta da incollare, ma mancano da te il nome e l'indirizzo per la verifica.

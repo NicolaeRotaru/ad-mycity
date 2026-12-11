@@ -5,6 +5,9 @@ compito: SEO del marketplace, pezzo «elenchi online» (Nicola, Ufficio, 11/12/2
 stato: pronto da leggere; nessuna scheda creata, nessuna iscrizione fatta
 ---
 
+> **Nota dell'AD, 2026-12-11 12:05.** Nicola, Ufficio 11:55: la SEO è il motore di ricerca, non Maps (fatto `seo.ambito`). La parte 2 e le azioni 2-4 di questo file (Bing Places, Apple Business Connect, Pagine Gialle) sono ferme con la card 345. Restano validi il nome unico e la card 344 sui link social. Quale elenco serve alle mappe e quale ai motori: kit di elenchi-online, sezione G.
+
+
 # La scheda dati unica di MyCity, pronta per gli elenchi online
 
 **In due righe:** il blocco dati da incollare è nella sezione 1; l'ordine è Bing, Apple, Pagine Gialle.
