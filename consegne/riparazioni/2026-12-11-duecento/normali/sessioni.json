@@ -1,5 +1,5 @@
 {
- "regista": "session_015BmpnX2PnTTKufPCsLYxRo",
+ "regista": "session_015BmpnWaYmKPJbPndb8rtRq",
  "sha_regista": "35efb780351f850002b0f20ef32017cbad3fc15e",
  "sessioni": {
   "R01": {
@@ -120,6 +120,33 @@
    "costo_usd": 26.05,
    "serve_file_altrui_diff": "normali/serve-file-altrui/R10.md",
    "dopo_collaudo": "12:50 003 annullata (3 revert), script uguale alla base"
+  },
+  "R11": {
+   "id": "session_015BmpnWTHiMjrGQrbYrXvSJ",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-m11",
+   "onda": 2,
+   "titolo": "N11",
+   "partenza": "2026-12-11 17:05",
+   "base": "6fee797022bca92fb77e5642afdc0ebcdf23d6f4",
+   "piano_approvato": "2026-12-11 17:12"
+  },
+  "R12": {
+   "id": "session_015BmpnVD3giJ3PyWMciyp77",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-m12",
+   "onda": 2,
+   "titolo": "N12",
+   "partenza": "2026-12-11 17:05",
+   "base": "6fee797022bca92fb77e5642afdc0ebcdf23d6f4",
+   "piano_approvato": "2026-12-11 17:12"
+  },
+  "R13": {
+   "id": "session_015BmpnVTNeUcFuZR8RgqEfE",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-m13",
+   "onda": 2,
+   "titolo": "N13",
+   "partenza": "2026-12-11 17:05",
+   "base": "6fee797022bca92fb77e5642afdc0ebcdf23d6f4",
+   "piano_approvato": null
   }
  },
  "collaudatori": {
@@ -247,5 +274,7 @@
  "integrazione_onda_1": "da72c34805e73a52564f633d2bf60900a3223767",
  "integrazione_onda_1_dopo_i_revert": "6fee797022bc (spinta 14:03, verify verde: 3027 file, 19092 prove)",
  "regista_quarto": "session_015BmpnX2PnTTKufPCsLYxRo",
- "regista_quarto_costo_usd": 14.31
+ "regista_quarto_costo_usd": 14.31,
+ "regista_quinto": "session_015BmpnWaYmKPJbPndb8rtRq",
+ "sha_regista_onda_2": "3d4907d0914fbefc7211900f78a0d40e737d7a71"
 }
