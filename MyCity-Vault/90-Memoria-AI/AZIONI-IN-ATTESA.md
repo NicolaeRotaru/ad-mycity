@@ -31,7 +31,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #339 — Dimmi quanto costa una visita di SDG, poi decidi se la versione gratis tiene una visita al mese · ⏳ accodata 2026-12-11 14:35 · @controllo-gestione
+### 🔴 #355 — Dimmi quanto costa una visita di SDG, poi decidi se la versione gratis tiene una visita al mese · ⏳ accodata 2026-12-11 14:35 · @controllo-gestione
 
 Il conto del milione regge o crolla su un numero che non abbiamo: quanto costa a MyCity una visita di SDG sul posto. Con 900 abbonati e un'attività gratis per ogni abbonato, le visite sono circa 32.400 l'anno.
 - A 20 euro a visita il milione lascia circa 123.000 euro prima delle tasse.
