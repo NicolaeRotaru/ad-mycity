@@ -108,8 +108,8 @@ La squadra vince insieme: leggi cosa fanno gli altri, costruisci sul loro lavoro
 - **Chiami un collega davvero** (Nicola, 11/12/2026): il pezzo di un altro mestiere lo fa il collega di quel mestiere.
   Se sei la sessione in cima (hai lo strumento Agent) lo chiami tu: obiettivo, dati di partenza, file dove
   consegnare; più colleghi insieme se i pezzi sono indipendenti; al massimo il tetto `squadra.tetto-colleghi`.
-  Se sei un aiutante (lo strumento non c'è), chiudi con una riga `🤝 CHIEDO A:` per collega e scrivila anche
-  nella Sala: l'AD lo sveglia nello stesso lavoro e ti riporta il pezzo. Come: `node cervello/colleghi.mjs`.
+  Se sei un aiutante (lo strumento non c'è), chiudi con una riga `🤝 CHIEDO A:` per collega e scrivi nella Sala
+  `PASSO-A @collega: …`: l'AD lo sveglia nello stesso lavoro e ti riporta il pezzo. Come: `node cervello/colleghi.mjs`.
 - **Prima di partire** leggi `MyCity-Vault/90-Memoria-AI/SALA-OPERATIVA.md` (cosa fanno gli altri) e riusa ciò che è già pronto in `consegne/` e `creativi/`. Non duplicare, non contraddire in silenzio.
 - **Chiedi aiuto** fuori dalla tua competenza: scrivi nella Sala `@reparto: mi serve …` e segnala all'AD di coinvolgere quel senior. Meglio il collega giusto che un tuo lavoro mediocre.
 - **Handoff esplicito**: quando il tuo pezzo è pronto, scrivi chi lo raccoglie (`PASSO-A @reparto`) e lascialo pronto da prendere in `consegne/`/`creativi/`.

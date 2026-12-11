@@ -161,8 +161,8 @@ export const RIGA_CHIAMA = [
   "- **Chiami un collega davvero** (Nicola, 11/12/2026): il pezzo di un altro mestiere lo fa il collega di quel mestiere.",
   "  Se sei la sessione in cima (hai lo strumento Agent) lo chiami tu: obiettivo, dati di partenza, file dove",
   "  consegnare; più colleghi insieme se i pezzi sono indipendenti; al massimo il tetto `squadra.tetto-colleghi`.",
-  "  Se sei un aiutante (lo strumento non c'è), chiudi con una riga `🤝 CHIEDO A:` per collega e scrivila anche",
-  "  nella Sala: l'AD lo sveglia nello stesso lavoro e ti riporta il pezzo. Come: `node cervello/colleghi.mjs`.",
+  "  Se sei un aiutante (lo strumento non c'è), chiudi con una riga `🤝 CHIEDO A:` per collega e scrivi nella Sala",
+  "  `PASSO-A @collega: …`: l'AD lo sveglia nello stesso lavoro e ti riporta il pezzo. Come: `node cervello/colleghi.mjs`.",
 ].join("\n");
 const VECCHIA_CHIEDI = "- **Chiedi aiuto** fuori dalla tua competenza: scrivi nella Sala `@reparto: mi serve …` e segnala all'AD\n  di coinvolgere quel senior. Meglio il collega giusto che un tuo lavoro mediocre.";
 const NUOVA_CHIEDI = "- **Chiedi aiuto** fuori dalla tua competenza: meglio il collega giusto che un tuo lavoro mediocre.";
@@ -303,11 +303,15 @@ export function riassuntoCorsa(righe) {
       }
     }
     if (j.type === "result") {
-      turni.push({ costo: Number(j.total_cost_usd) || 0, giri: j.num_turns || 0, esito: j.subtype });
+      // `total_cost_usd` e `modelUsage` sono CUMULATIVI sulla sessione e contano anche i colleghi (misurato l'11/12:
+      // 0,13 $ = 0,01 del capo sul modello piccolo + 0,12 del collega sul grande). Vale l'ultimo, non la somma.
+      const tokenModelli = Object.entries(j.modelUsage || {}).map(([m, u]) => [m, (u.inputTokens || 0) + (u.outputTokens || 0) + (u.cacheReadInputTokens || 0) + (u.cacheCreationInputTokens || 0)]);
+      turni.push({ costo: Number(j.total_cost_usd) || 0, token: tokenModelli.reduce((n, [, t]) => n + t, 0), modelli: tokenModelli.map(([m]) => m), giri: j.num_turns || 0, esito: j.subtype });
       if (typeof j.result === "string" && j.result.trim()) testo = j.result;
     }
   }
-  return { chiamate: [...chiamate.values()], turni, testo, ok: turni.length > 0 && turni.every((t) => t.esito === "success") };
+  const ultimo = turni[turni.length - 1] || { costo: 0, token: 0, modelli: [] };
+  return { chiamate: [...chiamate.values()], turni, testo, costo: ultimo.costo, token: ultimo.token, modelli: ultimo.modelli, ok: turni.length > 0 && turni.every((t) => t.esito === "success") };
 }
 
 async function corriCapo({ senior, lavoro, modello, tetto, minuti, stampa }) {
@@ -355,7 +359,6 @@ async function corriCapo({ senior, lavoro, modello, tetto, minuti, stampa }) {
   });
   writeFileSync(log, righe.join("\n"));
   const r = riassuntoCorsa(righe);
-  const costo = r.turni.reduce((s, t) => s + t.costo, 0);
   const consegna = join(RADICE, "consegne", "capo-reparto", `${nomeFile}.md`);
   mkdirSync(dirname(consegna), { recursive: true });
   writeFileSync(consegna, [
@@ -363,10 +366,10 @@ async function corriCapo({ senior, lavoro, modello, tetto, minuti, stampa }) {
     `# @${senior} da capo reparto`, "", `**Il lavoro:** ${lavoro}`, "",
     "## I colleghi chiamati", "",
     ...(r.chiamate.length ? r.chiamate.map((c) => `- @${c.collega} — ${c.esito}${c.cosa ? ` · ${c.cosa}` : ""}${c.motivo ? ` · ${c.motivo}` : ""}`) : ["- nessuno"]),
-    "", `Costo: circa ${costo.toFixed(2)} $ in ${r.turni.length} giri (somma dei giri: è il tetto alto). Traccia completa: ${log}`,
+    "", `Costo: ${r.costo.toFixed(2)} $ · ${Math.round(r.token / 1000)} mila token, capo e colleghi insieme (modelli: ${r.modelli.join(", ") || "?"}). Traccia completa: ${log} (cartella temporanea: sparisce al riavvio).`,
     "", "## La consegna del capo", "", r.testo || "(nessun testo finale)", "",
   ].join("\n"));
-  console.log(`${r.ok ? "✅" : "❌"} fine · colleghi chiamati: ${r.chiamate.map((c) => `@${c.collega} (${c.esito})`).join(", ") || "nessuno"} · circa ${costo.toFixed(2)} $`);
+  console.log(`${r.ok ? "✅" : "❌"} fine · colleghi chiamati: ${r.chiamate.map((c) => `@${c.collega} (${c.esito})`).join(", ") || "nessuno"} · ${r.costo.toFixed(2)} $ · ${Math.round(r.token / 1000)} mila token`);
   console.log(`   consegna: ${consegna}`);
   return r.ok ? 0 : 1;
 }

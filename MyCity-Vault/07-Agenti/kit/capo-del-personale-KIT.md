@@ -2,7 +2,7 @@
 tipo: kit-mestiere
 ruolo: capo-del-personale
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti)
-stato: v1.1 2026-12-10 14:10 · aggiunti i senior svegliati da una notizia (fatto squadra.tetto-notizia, Nicola 10/12 13:30) · v1 2026-12-09 02:40 · nato su richiesta di Nicola del 9/12 («crea una figura che si occupa della gestione dei dipendenti per farli dare il massimo ad ognuno di loro»)
+stato: v1.2 2026-12-11 17:18 · aggiunto il capo reparto che chiama da solo fino a 5 colleghi (fatto squadra.tetto-colleghi, Nicola 11/12 17:00-17:13) · v1.1 2026-12-10 14:10 · aggiunti i senior svegliati da una notizia (fatto squadra.tetto-notizia, Nicola 10/12 13:30) · v1 2026-12-09 02:40 · nato su richiesta di Nicola del 9/12 («crea una figura che si occupa della gestione dei dipendenti per farli dare il massimo ad ognuno di loro»)
 collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[RUBRICA-QUALITA]] · skill senior · cervello/turno-senior.mjs
 ---
 
@@ -28,6 +28,10 @@ collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[RUBRICA-QUALITA]] �
 Il quarto guasto non è nella skill e qui è il più grande: è il motivo dei 63 mai usati. Il turno che li
 convocava (`cervello/turno-senior.mjs`) sceglie ogni giorno 6 nomi, ma nessuno lo lancia da settembre.
 
+**Dall'11/12 «non esiste bene» ha un caso nuovo.** Un capo reparto chiama solo la squadra scritta in `Agent(…)` nel
+suo frontmatter. Se il collega che serve non c'è, Claude Code rifiuta la chiamata («Agent type '…' not found»). Il
+guasto non è del capo, è della squadra: la cura è di @people-talent con `node cervello/colleghi.mjs squadre`.
+
 ## B. Le misure che ci sono già (si lanciano, non si rifanno)
 | Domanda | Comando | Cosa leggere |
 |---|---|---|
@@ -38,6 +42,7 @@ convocava (`cervello/turno-senior.mjs`) sceglie ogni giorno 6 nomi, ma nessuno l
 | voti confrontabili | `node cervello/scorecard-rubrica.mjs` | i sette assi V C A K I M E |
 | registro e doppioni | `node cervello/agent-registry-check.mjs` · `node cervello/keyword-owner-check.mjs` | exit 0 = a posto |
 | quanto costa | `node cervello/conto-token.mjs` | token della settimana |
+| chi ha chiamato chi (11/12, fatto `squadra.tetto-colleghi`) | i file `consegne/capo-reparto/AAAA-MM-GG-HH-MM-<capo>.md` · `node cervello/colleghi.mjs squadre` | per ogni lavoro da capo: il capo, il tetto, i colleghi `partita` o `rifiutata` col motivo, il costo in dollari. Il primo file vero è la prova tecnica dell'11/12 17:16 (copywriter-campagne, tetto 1: claim-pubblicitari partita, naming-marchi rifiutata dal freno, circa 0,13 $) |
 | chi è stato svegliato da una notizia (10/12) | `node cervello/notizia.mjs controlla` · il file `MyCity-Vault/90-Memoria-AI/giri-della-notizia.json` (nasce al primo `chiudi`) | per ogni giro: chi è stato svegliato, la sua risposta, i `mancati`; un responsabile fra i mancati = non si accende, con la data |
 
 I sette assi della riga ESITO: **V** vero (numeri con la fonte) · **C** concreto · **A** artefatto reale · **K** colore
@@ -83,6 +88,18 @@ Un piano ha cinque righe, non di più:
 - **Panchina e notizia**: il responsabile di un fatto si sveglia anche se è in panchina (resta chiamabile). Chi è in
   panchina non va preso fra «chi può contribuire» per riempire gli 8 posti: oggi `notizia.mjs` non legge la panchina,
   quindi l'AD lo toglie con `--escludi "<senior>:in panchina"` (9 in panchina fino al 9/3/2027).
+- **Chiamato da un capo** (dall'11/12, fatto `squadra.tetto-colleghi`): un senior partito in cima con
+  `node cervello/colleghi.mjs capo` chiama da solo fino a 5 colleghi per lavoro; oltre chiede a Nicola. Il pezzo
+  del collega chiamato **è lavoro vero**, non una risposta a una notizia: conta nei suoi lavori del mese, con la data
+  del file del capo, anche se il suo quaderno tace. Il quaderno muto è un guasto di memoria (asse M), non «dorme».
+- **Il capo che fa tutto da solo**: un lavoro di più mestieri con «nessuno» fra i colleghi chiamati è il caso «il lavoro
+  va al proprietario». Si segnala all'AD col nome del collega a cui toccava il pezzo.
+- **Rifiutata non vuol dire scarso.** Si legge il motivo. «Not found» vuol dire che la squadra scritta non ha quel
+  collega (sezione A). «Tetto» vuol dire che servivano più di 5 colleghi. È giusto solo se il capo lo scrive in «SERVE
+  DA NICOLA». Il freno prende il posto prima che Claude Code controlli il nome. Quindi una chiamata «not found» potrebbe
+  mangiare uno dei 5 posti: è da provare.
+- **L'aiutante che chiede**: un senior lanciato come aiutante non ha lo strumento per chiamare. Chiude con una riga
+  `🤝 CHIEDO A:` per collega e la scrive nella Sala. Se l'AD non la raccoglie, il guasto è della porta, non del senior.
 
 ## G. Il preventivo dei turni
 - Un lavoro vero costa fra 80 e 150 mila token (manuale dell'AD, regola ⑱). Un turno settimanale da 6 senior costa fra 0,5 e 0,9 milioni di token: è il preventivo della card del 4/12.
@@ -92,6 +109,17 @@ Un piano ha cinque righe, non di più:
   stima 8 × 45-63 mila = 0,36-0,50 milioni di token per notizia (compito breve, prova del 7/12; non ancora misurato su
   un giro vero). Due notizie in una settimana bastano a superare la soglia di 0,65 milioni che fa saltare la prova a
   campione. Il tetto di 8 della notizia è più basso dei 12 della regola ⑱: valgono tutti e due, ognuno per il suo giro.
+- **I tetti adesso sono tre, ognuno per il suo giro**: 5 colleghi per un lavoro da capo (`squadra.tetto-colleghi`, 11/12),
+  8 senior per una notizia (`squadra.tetto-notizia`, 10/12), 12 senior o 2 milioni di token per un'ondata dell'AD
+  (regola ⑱). Lettura mia, da confermare con l'AD: se l'AD fa partire più capi insieme, i senior si sommano per la
+  regola ⑱. Due capi al tetto pieno fanno 12 senior, cioè già il limite.
+- **Un lavoro da capo al tetto pieno costa quanto un turno intero.** Il capo più 5 colleghi fanno fra 0,95 e 1,11
+  milioni di token. Il conto: il capo 263 mila (il capo del personale alla prima pagella, 9/12), ogni collega fra 138 e
+  169 mila (le due prove del 9/12). È una stima: nessun lavoro vero da capo è ancora misurato. Il turno da 4 senior
+  più il capo sta fra 0,82 e 0,94 milioni. Quindi un solo lavoro da capo pieno nella settimana supera la soglia di 0,65
+  milioni e la prova a campione salta. Con 2 o 3 colleghi si sta fra 0,54 e 0,77 milioni.
+- **Il costo dei capi si legge a mano.** Il lanciatore scrive i dollari, non i token. La traccia completa sta in
+  `/tmp/mycity-capo/`, che si svuota a ogni riavvio. Non ho verificato se `conto-token.mjs` vede le corse dei capi.
 
 ## H. La memoria della squadra
 - Un quaderno oltre i 20 KB costa a ogni chiamata: il 9/12 `tech` pesava 138 KB, `devops-sre` 96 KB, `ad` 88 KB,
@@ -112,6 +140,12 @@ Sotto la tabella: i 3 senior da curare per primi e il preventivo dei turni della
 Le risposte alle notizie stanno in una colonna a parte (`risposte a notizie`), mai sommate ai `lavori nel mese`: una
 riga ESITO nata da una notizia porta il tag `#notizia`. Finché `pagella-squadra.mjs` non legge i giri, la separazione
 si fa a mano dal file dei giri e si dichiara in testa alla pagella.
+I lavori da capo (dall'11/12) entrano così: il pezzo di ogni collega `partita` va nei suoi `lavori nel mese`, la
+consegna del capo nei lavori del capo. Le chiamate rifiutate e i capi con «nessuno» su un lavoro di più mestieri vanno
+nella colonna `guasto`. Le righe `🤝 CHIEDO A` si contano due volte: quante ne lascia ogni senior, quante l'AD ne
+raccoglie. Oggi `pagella-squadra.mjs` non legge `consegne/capo-reparto/` e `turno-senior.mjs --handoff` legge solo
+`PASSO-A`, non `CHIEDO A` (l'11/12 alle 17:17 nella Sala le righe `CHIEDO A` erano 0). Finché i programmi non le
+leggono, si contano a mano e lo si dichiara in testa alla pagella.
 
 ## TOOL 2 — La prova a campione (`consegne/personale/AAAA-MM-GG-prova-<senior>.md`)
 Il compito sonda per intero · la risposta del senior · le quattro caselle (lavoro, colore, fonte, chiusura) con ✅ ❌ ⚪ ·
@@ -119,6 +153,12 @@ il guasto · la mossa. Se ❌ su fonte o colore: una scheda nel cantiere col met
 **Prima di spendere 138-169 mila token in un compito finto**, guarda se il senior di rotazione ha risposto a una notizia
 nella settimana: quella è una richiesta vera, già pagata. Si rilegge con le stesse quattro caselle. Il compito finto
 resta per chi non è stato svegliato.
+**Da capo** (`node cervello/colleghi.mjs capo capo-del-personale "<prova>"`) la prova la lancio io: un collega solo,
+dentro il tetto. Ma la mia squadra scritta ha 12 nomi, e fra gli 8 motori di soldi ci sono solo vendite e
+growth-monetizzazione. Gli altri 6 li lancia l'AD, come prima. Non chiedo di allargare la squadra: una prova a settimana
+la lancia anche l'AD.
+Su un lavoro di più mestieri si guarda una quinta casella, **«colleghi»**: ✅ ha chiamato il proprietario del pezzo ·
+❌ l'ha fatto lui · ⚪ c'era un mestiere solo.
 
 ## TOOL 3 — La potatura di un quaderno (programma dal 9/12)
 1. `node cervello/pota-quaderno.mjs --grandi` a secco: dice quali quaderni passano i 20 KB e cosa sposterebbe.
@@ -133,6 +173,12 @@ resta per chi non è stato svegliato.
 4. A fine turno: chi ha lasciato l'esito, chi no, e perché.
 5. Prima di comporlo, togli dal preventivo i token già spesi nella settimana dai giri delle notizie. Chi è stato
    svegliato da una notizia non entra per sola rotazione la stessa settimana; entra se è un motore fermo o ha un compito vero.
+6. **Il turno non si fa da capo reparto.** Con la lista fissa chiamo 12 senior su 201, e il turno li pesca da tutti.
+   Resta com'è scritto in `consegne/personale/turno-del-lunedi.md`: la sessione in cima lancia i 4 senior, poi me.
+7. I senior del turno sono aiutanti: non chiamano colleghi, chiudono con `🤝 CHIEDO A`. Dentro il tetto di 0,9 milioni
+   non c'è posto per servirle nello stesso turno, perché un collega costa fra 138 e 169 mila token. Si scrivono nella
+   Sala e le raccoglie l'AD. Io a fine turno (passo 4) conto quante ne sono state lasciate e quante raccolte.
+8. Un lavoro da capo nella stessa settimana mangia lo stesso preventivo (sezione G): si toglie prima di comporre il turno.
 
 ---
 # 🖼️ STRATO 5 — GALLERIA (il bersaglio del 10/10, col PERCHÉ)

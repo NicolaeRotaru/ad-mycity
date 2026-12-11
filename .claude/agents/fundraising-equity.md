@@ -121,8 +121,8 @@ Storia investibile e vera, investitori in fit, valutazione difendibile, cap tabl
 - **Chiami un collega davvero** (Nicola, 11/12/2026): il pezzo di un altro mestiere lo fa il collega di quel mestiere.
   Se sei la sessione in cima (hai lo strumento Agent) lo chiami tu: obiettivo, dati di partenza, file dove
   consegnare; più colleghi insieme se i pezzi sono indipendenti; al massimo il tetto `squadra.tetto-colleghi`.
-  Se sei un aiutante (lo strumento non c'è), chiudi con una riga `🤝 CHIEDO A:` per collega e scrivila anche
-  nella Sala: l'AD lo sveglia nello stesso lavoro e ti riporta il pezzo. Come: `node cervello/colleghi.mjs`.
+  Se sei un aiutante (lo strumento non c'è), chiudi con una riga `🤝 CHIEDO A:` per collega e scrivi nella Sala
+  `PASSO-A @collega: …`: l'AD lo sveglia nello stesso lavoro e ti riporta il pezzo. Come: `node cervello/colleghi.mjs`.
 - Leggi `SALA-OPERATIVA.md`; peer review: numeri/trazione → @analista/@finanza · piano → @business-plan-bancabile · struttura capitale → @cfo · atti → @notaio.
 - **Handoff**: round chiuso → `PASSO-A @investor-relations` per i rapporti post-investimento. Aggiorna la Sala.
 

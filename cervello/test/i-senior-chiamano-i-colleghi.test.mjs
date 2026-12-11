@@ -189,12 +189,15 @@ await prova("il riassunto della corsa distingue la chiamata partita da quella ri
     { type: "user", message: { content: [{ type: "tool_result", tool_use_id: "t1", content: [{ type: "text", text: "Async agent launched successfully." }] }] } },
     { type: "assistant", message: { content: [{ type: "tool_use", id: "t2", name: "Agent", input: { subagent_type: "intruso" } }] } },
     { type: "user", message: { content: [{ type: "tool_result", tool_use_id: "t2", content: "Agent type 'intruso' not found. Available agents: lettore" }] } },
-    { type: "result", subtype: "success", total_cost_usd: 0.01, num_turns: 3, result: "fatto" },
+    { type: "result", subtype: "success", total_cost_usd: 0.01, num_turns: 3, result: "prima", modelUsage: { piccolo: { inputTokens: 1, outputTokens: 2, cacheReadInputTokens: 3, cacheCreationInputTokens: 4 } } },
+    { type: "result", subtype: "success", total_cost_usd: 0.13, num_turns: 1, result: "fatto", modelUsage: { piccolo: { inputTokens: 10, outputTokens: 20 }, grande: { cacheCreationInputTokens: 100 } } },
   ].map((x) => JSON.stringify(x));
   const r = C.riassuntoCorsa(righe);
   assert.deepEqual(r.chiamate.map((c) => [c.collega, c.esito]), [["lettore", "partita"], ["intruso", "rifiutata"]]);
   assert.equal(r.ok, true);
   assert.equal(r.testo, "fatto");
+  assert.equal(r.costo, 0.13, "il costo è cumulativo: vale l'ultimo giro, non la somma (0,14)");
+  assert.equal(r.token, 130, "token di capo e colleghi insieme, dall'ultimo giro");
 });
 
 // ── il parco vero ───────────────────────────────────────────────────────────
