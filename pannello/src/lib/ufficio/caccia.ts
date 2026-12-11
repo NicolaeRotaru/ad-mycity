@@ -863,7 +863,9 @@ export function finestraDelCompito(c: Pick<CompitoMinimo, "creato" | "aggiornato
   return { da: da - 60_000, a: fine + MINUTI_MARGINE_COMPITO * 60_000 };
 }
 
-/** I compiti in corso a un istante (ISO), con la loro prima riga. Al massimo 5: bastano per dire «durante una sveglia». */
+/** I compiti in corso a un istante (ISO), con la loro prima riga. Tutti, senza taglio: i compiti arrivano dal più nuovo
+ * al più vecchio, e un taglio a cinque scartava proprio la sveglia, che è la più nuova (AR-1507). La finestra di un
+ * compito dura al massimo un'ora e mezza, quindi l'elenco resta corto. */
 export function compitiInCorsoA(quando: string, compiti: readonly CompitoMinimo[]): { compito: string; primaRiga: string }[] {
   const t = Date.parse(quando);
   if (!Number.isFinite(t)) return [];
@@ -872,7 +874,7 @@ export function compitiInCorsoA(quando: string, compiti: readonly CompitoMinimo[
     const f = finestraDelCompito(c);
     if (f && t >= f.da && t <= f.a) fuori.push({ compito: c.id, primaRiga: String(c.testo ?? "").split("\n", 1)[0].slice(0, 300) });
   }
-  return fuori.slice(-5);
+  return fuori;
 }
 
 export function cacciaLavori(input: {

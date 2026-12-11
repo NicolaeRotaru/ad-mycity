@@ -16238,6 +16238,16 @@
   "sostituisci": "      if (letto.rotto) continue;",
   "test": "cervello/test/giro-della-notizia.test.mjs",
   "perche_conta": "Verificato l'11/12/2026 verso le 21:10: col difetto messo apposta una prova nuova è rossa, col codice vero è verde."
+ },
+ {
+  "lotto": "2026-12-11 l'ingresso unico",
+  "difetto": "AR-1507",
+  "nome": "il controllo «scritto durante una sveglia» torna a tenere solo gli ultimi cinque compiti: con sei compiti nella finestra la sveglia, che è la più nuova, cade fuori",
+  "file": "pannello/src/lib/ufficio/caccia.ts",
+  "cerca": "  }\n  return fuori;\n}\n\nexport function cacciaLavori(",
+  "sostituisci": "  }\n  return fuori.slice(-5);\n}\n\nexport function cacciaLavori(",
+  "test": "pannello/src/lib/ufficio-sveglia.test.mts",
+  "perche_conta": "Verificato l'11/12/2026 verso le 22:08: col difetto messo apposta la prova AR-1507 è rossa, col codice vero è verde."
  }
  ],
  "_tolte_27_8": "Tre mutazioni arrivate con main sono uscite nella fusione del 27/8. Erano DOPPIE — lo stesso difetto ha gia' la sua mutazione in questo file — e messe sotto esecuzione NON mordevano: il test resta verde col fix rotto. AR-081 puntava a `ALLOC_VINCOLO=\"\"`, la riga di inizializzazione sostituita da AR-843 stamattina; AR-071 cercava una parola in sentinella-dati.mjs mentre la mutazione che morde tocca la query di ordini-in-ritardo.mjs; AR-078 puntava a una riga dentro la funzione che l'altra mutazione riscrive intera. Tenerle avrebbe contato come copertura tre difese che non difendono — che e' AR-840 scritto al contrario.",

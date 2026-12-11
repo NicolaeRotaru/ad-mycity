@@ -803,6 +803,30 @@ test("AR-1444 · la PASSO-A scritta durante la sveglia non sveglia il collega; l
   assert.deepEqual(giro({ caccia: prima, adesso: roma("2026-12-10 11:05") }).scelti.map((s) => [s.senior, s.origine]), [["customer-success", "passaggio"]]);
 });
 
+// AR-1507 (radiografia del perimetro, 11/12/2026): la caccia riceve i compiti dal più nuovo al più vecchio (store.ts,
+// created_at desc). Con sei compiti nella finestra, il taglio a cinque scartava il più nuovo, cioè la sveglia, e la riga
+// scritta durante la sveglia tornava a svegliare il suo senior: AR-1443 rientrava dalla porta di servizio.
+test("AR-1507 · con sei compiti in corso, la riga scritta durante la sveglia sa ancora che è nata in una sveglia", () => {
+  const { righe, compito } = svegliaFinita();
+  const diNicola = [1, 2, 3, 4, 5].map((i) => {
+    const creato = roma(`2026-12-10 10:${String(i * 4).padStart(2, "0")}`);
+    const p = preparaCompito({ senior: "AD", testo: `Guarda le consegne di dicembre, parte ${i}.` }, squadra, creato);
+    assert.ok(p.ok);
+    const c = compitoPerCaccia({ id: `nicola-${i}`, created_at: creato.toISOString(), updated_at: roma("2026-12-10 10:55").toISOString(), stato: "fatto", richiesta: p.ok ? p.richiesta : "", risultato: null });
+    assert.ok(c);
+    return c!;
+  });
+  // L'ordine vero della coda: la sveglia, che è la più nuova, viene prima.
+  const compiti = [compito, ...diNicola.reverse()];
+  const riga = rigaTrovato({ senior: "@operations", titolo: "Ricontrolla le consegne del sabato", perche: "3 ordini su 12 consegnati dopo le 20 (registro di novembre).", colore: "giallo", quando: "2026-12-10 10:40", roster: ROSTER }).riga;
+  const caccia = cacciaLavori({ roster: [...ROSTER], registro: `intestazione\n\n${riga}\n`, sala: [], compiti, marketplace: null, aIso: aIsoRoma, adesso: roma("2026-12-10 11:00").getTime() });
+  const l = caccia.lavori.find((x) => x.fonte === "senior");
+  assert.ok(l, "la caccia vede la riga");
+  assert.equal(l!.durante?.length, 6, "tutti e sei i compiti in corso alle 10:40");
+  assert.ok(l!.durante?.some((d) => d.primaRiga.startsWith(TESTA_SVEGLIA)), "la sveglia c'è, anche se è la più nuova");
+  assert.equal(motivoDi(giro({ caccia, righe, adesso: roma("2026-12-10 11:05") }), `t:${l!.id}`), MOTIVO.scrittoInSveglia);
+});
+
 test("la finestra di un compito: dalla partenza alla risposta, mai oltre un'ora e mezza, cinque minuti di margine", () => {
   const ms = (v: string) => roma(v).getTime();
   const fatto = finestraDelCompito({ creato: roma("2026-12-10 10:30").toISOString(), aggiornato: roma("2026-12-10 10:50").toISOString(), stato: "fatto" })!;

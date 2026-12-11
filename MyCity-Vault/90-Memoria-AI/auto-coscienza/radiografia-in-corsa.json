@@ -1,58 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 20:44",
+  "aggiornato": "2026-12-11 22:12",
   "scansioni": [
-    {
-      "quando": "2026-11-21 15:35",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/allocazione-check.mjs": "53af95e6fef4",
-        "cervello/cancello-stop.mjs": "69bf6fd80ca5",
-        "cervello/coerenza-fatti.mjs": "253a6ef2f4da"
-      }
-    },
-    {
-      "quando": "2026-11-23 01:27",
-      "casa": "marketplace",
-      "dimensione": "api-backend",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 3,
-      "schede": [
-        "Due negozi con le stesse prime sei cifre si scambiavano l'avviso del preventivo",
-        "Un guasto nel leggere le impostazioni dell'agenzia rimetteva un prezzo tolto",
-        "Il preventivo accettato due volte nello stesso giorno con scelte diverse lascia avvisi che si contraddicono"
-      ],
-      "nota": "",
-      "file": {
-        "app/api/seller/preventivo/route.ts": "39ffceebc43c",
-        "app/api/seller/apply/route.ts": "9a57eda18d10"
-      }
-    },
-    {
-      "quando": "2026-11-23 01:27",
-      "casa": "marketplace",
-      "dimensione": "rls-database",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 1,
-      "schede": [
-        "Il commento della colonna dei prezzi dell'agenzia insegnava prezzi a zero"
-      ],
-      "nota": "",
-      "file": {
-        "migrations/703_ogni_attivita_puo_iscriversi_e_ha_il_suo_preventivo.sql": "2e8bf53baa06"
-      }
-    },
     {
       "quando": "2026-11-23 01:27",
       "casa": "marketplace",
@@ -7854,6 +7803,62 @@
       "file": {
         "cervello/allocazione-check.mjs": "58f647d59a66",
         "cervello/censimento-macchina.mjs": "f6e1c4a169df"
+      }
+    },
+    {
+      "quando": "2026-12-11 22:12",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1508"
+      ],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/ufficio/sveglia/route.ts": "4e300dd68374"
+      }
+    },
+    {
+      "quando": "2026-12-11 22:12",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 3,
+      "schede": [
+        "AR-1507",
+        "AR-1508",
+        "AR-1509"
+      ],
+      "nota": "",
+      "file": {
+        "pannello/src/lib/github.ts": "935ae79d0d2b",
+        "pannello/src/lib/ufficio/caccia.ts": "fd76efead053",
+        "pannello/src/lib/ufficio/sveglia.ts": "d0ff807a0d37"
+      }
+    },
+    {
+      "quando": "2026-12-11 22:12",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 4,
+      "schede": [
+        "AR-1510",
+        "AR-1511",
+        "AR-1512",
+        "AR-1513"
+      ],
+      "nota": "",
+      "file": {
+        "cervello/notizia.mjs": "cf6f366a0254",
+        "cervello/sveglie-senior.mjs": "1837c8448722"
       }
     }
   ]
