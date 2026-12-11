@@ -1,37 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-10 23:51",
+  "aggiornato": "2026-12-11 00:19",
   "scansioni": [
-    {
-      "quando": "2026-11-01 10:24",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/radiografia-marketplace-conti.mjs": "5fded05f0cb4",
-        "cervello/chiudi-sito.mjs": "7beef63448d3"
-      }
-    },
-    {
-      "quando": "2026-11-01 10:24",
-      "casa": "pannello",
-      "dimensione": "robustezza-errori",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "pannello/src/components/cervello/RadiografiaMarketplace.tsx": "247283de5438",
-        "pannello/src/lib/radiografia-marketplace-conti.ts": "17090b8cb9da"
-      }
-    },
     {
       "quando": "2026-11-04 21:05",
       "casa": "macchina",
@@ -7521,6 +7491,36 @@
       "nota": "",
       "file": {
         "cervello/sveglie-senior.mjs": "3d84c850c4a4"
+      }
+    },
+    {
+      "quando": "2026-12-11 00:16",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "0ade205c2005",
+        "pannello/src/lib/ufficio/chat.ts": "977c6d64b3c2"
+      }
+    },
+    {
+      "quando": "2026-12-11 00:19",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "riguardati di nuovo dopo l unione di main (#1323): dentro Ufficio.tsx main porta solo RiquadroSveglia, fuori dalla chat",
+      "file": {
+        "pannello/src/components/ufficio/Ufficio.tsx": "1a02a154c8d1",
+        "pannello/src/lib/ufficio/chat.ts": "977c6d64b3c2"
       }
     }
   ]
