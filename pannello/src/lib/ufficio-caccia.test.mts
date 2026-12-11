@@ -23,6 +23,7 @@ import {
   E_DI_PROVA,
   leggiEntro,
   leggiRegistro,
+  ordinePerData,
   passaggiNelVuoto,
   presiNellaRisposta,
   pulisci,
@@ -1144,4 +1145,25 @@ test("un testo troppo lungo si taglia fra due parole", () => {
 test("«Rispondi» porta al senior anche cosa cambia", () => {
   const r = rispostaPer({ id: "t-abcdef", titolo: "Completa la scheda Google del forno", perche: "mancano orari e foto", cambia: "chi cerca un forno lo trova" }, "Fallo dopo Natale");
   assert.match(r, /\nCosa cambiava, secondo te: chi cerca un forno lo trova\n/);
+});
+
+test("la casella dei lavori trovati va per data e ora, il più recente in cima; nello stesso minuto prima il rosso", () => {
+  // Il caso della foto di Nicola (11/12/2026): un giallo delle 17:21 di oggi sopra cose più vecchie, e l'ordine non si capiva.
+  const l = (id: string, quando: string, colore: "rosso" | "giallo" | "verde", fonte: "senior" | "marketplace" = "senior") => ({ id, quando, colore, fonte });
+  const lista = [
+    l("rosso-vecchio", "2026-12-09T09:00:00Z", "rosso"),
+    l("verde-oggi", "2026-12-11T16:21:10Z", "verde"),
+    l("giallo-ieri", "2026-12-10T08:00:00Z", "giallo"),
+    l("giallo-oggi", "2026-12-11T16:21:50Z", "giallo"),
+    l("rosso-oggi", "2026-12-11T16:21:30Z", "rosso"),
+    l("senza-data", "non si legge", "rosso"),
+    // Dai dati del marketplace: «quando» è l'ora del calcolo, la casella mostra l'ora della lettura dei dati.
+    l("dati", "2026-12-11T18:00:00Z", "rosso", "marketplace"),
+  ];
+  const ordine = ordinePerData(lista, "2026-12-10T12:00:00Z").map((x) => x.id);
+  assert.deepEqual(ordine, ["rosso-oggi", "giallo-oggi", "verde-oggi", "dati", "giallo-ieri", "rosso-vecchio", "senza-data"]);
+  // Senza l'ora della lettura, il lavoro dai dati tiene la sua.
+  assert.equal(ordinePerData(lista, null)[0].id, "dati");
+  // L'elenco di partenza non si tocca: la caccia tiene il suo ordine per la scrivania.
+  assert.equal(lista[0].id, "rosso-vecchio");
 });

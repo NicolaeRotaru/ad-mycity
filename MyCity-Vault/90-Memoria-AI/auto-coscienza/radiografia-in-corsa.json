@@ -1,21 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 20:44",
+  "aggiornato": "2026-12-11 21:13",
   "scansioni": [
-    {
-      "quando": "2026-11-17 16:30",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/coerenza-fatti.mjs": "b6b64c84eba5"
-      }
-    },
     {
       "quando": "2026-11-17 21:59",
       "casa": "macchina",
@@ -7562,6 +7548,38 @@
       "file": {
         "cervello/allocazione-check.mjs": "58f647d59a66",
         "cervello/censimento-macchina.mjs": "f6e1c4a169df"
+      }
+    },
+    {
+      "quando": "2026-12-11 21:13",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/ufficio/page.tsx": "332e6385832f",
+        "pannello/src/components/ufficio/CasellaLavoriTrovati.tsx": "89754aac0808",
+        "pannello/src/components/ufficio/Lettore.tsx": "2ac45a0dad76",
+        "pannello/src/components/ufficio/Meteo.tsx": "bf416e683c04",
+        "pannello/src/components/ufficio/Microfono.tsx": "42ed25aa8924",
+        "pannello/src/components/ufficio/Pianta.tsx": "1e4049f1ad0b",
+        "pannello/src/components/ufficio/Scheda.tsx": "6b39720c8018",
+        "pannello/src/components/ufficio/Ufficio.tsx": "ca73064ae1ab",
+        "pannello/src/components/ufficio/disegno/disegna.ts": "89e6dccf4592",
+        "pannello/src/lib/playbook-catalogo.ts": "93f3226c2be7",
+        "pannello/src/lib/store.ts": "3ada029f9f0f",
+        "pannello/src/lib/ufficio/battito.ts": "9f53d0aa0330",
+        "pannello/src/lib/ufficio/caccia.ts": "775aa45a7cb1",
+        "pannello/src/lib/ufficio/chat.ts": "e1c5ab8f513b",
+        "pannello/src/lib/ufficio/compito.ts": "c21b5c241c1b",
+        "pannello/src/lib/ufficio/dal-vivo.ts": "52b3e48d4204",
+        "pannello/src/lib/ufficio/leggi-compiti.ts": "d49bf1c696ec",
+        "pannello/src/lib/ufficio/meteo.ts": "797a5a5d7a8e",
+        "pannello/src/lib/ufficio/risposta.ts": "43d0a0bef4db"
       }
     }
   ]

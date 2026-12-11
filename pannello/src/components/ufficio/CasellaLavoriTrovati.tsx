@@ -16,6 +16,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   aperto,
   MAX_RISPOSTA,
+  ordinePerData,
   rispostaPer,
   rispostaVuota,
   seLoAffidi,
@@ -205,7 +206,8 @@ export function CasellaLavoriTrovati({
     }
   };
   const trovati = lt.trovati;
-  const lavori = trovati?.lavori ?? [];
+  // Per data e ora, il più recente in cima; nello stesso minuto prima il rosso (Nicola, 11/12/2026).
+  const lavori = ordinePerData(trovati?.lavori ?? [], trovati?.marketplace_letto);
   const archiviato = (l: LavoroTrovato) => lt.archiviati.includes(l.id);
   const aperti = lavori.filter((l) => aperto(l) && !archiviato(l));
   const finiti = lavori.filter((l) => (l.stato === "fatto" || l.stato === "chiuso") && !archiviato(l));
@@ -241,7 +243,7 @@ export function CasellaLavoriTrovati({
       <p className="text-sm text-[#b5a998] max-w-[754px] leading-relaxed">
         Qui ci sono i lavori che nessuno ha chiesto e che i senior hanno visto da fare: nei dati del marketplace, nei passaggi fra colleghi
         rimasti a metà, o mentre lavoravano a un compito. Ogni casella dice cosa propone, cosa ha visto, cosa succede se la affidi e,
-        quando il senior l&apos;ha scritto, cosa cambia. Non parte niente da solo: «Affidalo» prepara il compito nella scheda del senior e lo mandi tu, «Rispondi» gli manda una tua
+        quando il senior l&apos;ha scritto, cosa cambia. Sono in ordine di data e ora, il più recente in cima; nello stesso minuto viene prima il rosso. Non parte niente da solo: «Affidalo» prepara il compito nella scheda del senior e lo mandi tu, «Rispondi» gli manda una tua
         correzione, «Archivia» la nasconde senza cancellare niente.
       </p>
       {trovati === undefined ? (
@@ -526,7 +528,7 @@ function RispostaAlLavoro({
 
 /** Nel profilo di un senior: i lavori trovati per lui, da mettere nella sua casella con un tocco. */
 export function TrovatiDelSenior({ senior, lt, metti }: { senior: string; lt: LavoriTrovatiStato; metti: (testo: string) => void }) {
-  const suoi = (lt.trovati?.lavori ?? []).filter((l) => l.senior === senior && aperto(l) && !lt.archiviati.includes(l.id));
+  const suoi = ordinePerData(lt.trovati?.lavori ?? [], lt.trovati?.marketplace_letto).filter((l) => l.senior === senior && aperto(l) && !lt.archiviati.includes(l.id));
   return suoi.length > 0 ? (
     <div>
       <h3 className="text-[13px] font-semibold">Lavori che ha trovato da fare</h3>
