@@ -31,6 +31,25 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #340 — Firma le regole per chiamare e visitare le attività prese dalla mappa · ⏳ accodata 2026-12-11 17:20 · @dpo
+
+Gli agenti hanno in mano 671 attività prese da OpenStreetMap, con un pulsante «Chiama» su 89 numeri. Molte sono ditte individuali, cioè persone: per la legge sulla privacy servono un motivo scritto per tenerle e un avviso che dica da dove le prendiamo. Oggi non ci sono né l'uno né l'altro. Il dpo li ha scritti; tu firmi cosa adottare.
+- Il motivo legale (il bilanciamento del legittimo interesse) diventa un documento di MyCity.
+- I campi si stringono: i 14 cellulari restano nascosti finché non sono controllati, e il dossier scritto dall'AI parla solo del negozio, mai della persona.
+- I dati si tengono per un tempo diverso a seconda dello stato. «Archiviare» qui vuol dire tenere solo il codice della mappa e lo stato: la regola «non si cancella niente» cede alla legge sulla privacy.
+- Le telefonate: si chiama solo un numero che è anche negli elenchi pubblici e non è iscritto al Registro delle opposizioni, controllato quel mese. Oggi nessuno degli 89 numeri è controllato: fino ad allora solo visite di persona.
+- Decidi tu se pagare la consultazione del Registro delle opposizioni o restare solo sulle visite. Il dpo consiglia le sole visite finché un legale non scioglie il dubbio sui numeri presi dalla mappa.
+- L'avviso pubblico va sulla pagina privacy entro il 28/12/2026, un mese dall'accensione della fila (28/11 alle 02:00). Prima vanno completati i dati veri del titolare: è la card #165.
+- I 4 agenti attivi ricevono lo script di 6 righe, il biglietto con il diritto di opporsi e 11 istruzioni scritte da firmare.
+- Un avvocato o un DPO abilitato rilegge tutto prima della pubblicazione: il testo è un parere tecnico in bozza.
+
+Cosa cambia: le 671 attività della fila degli agenti hanno una base legale scritta e, entro il 28/12, un avviso pubblico. Una telefonata a freddo parte solo verso un numero controllato; chi dice «non chiamatemi più» non viene più cercato.
+Se va bene: il tecnico aggiunge alla fila lo stato «opposta», che non torna mai in fila, e spegne «Chiama» sui numeri non controllati. Poi si pubblica la sezione privacy e gli agenti ricevono script e istruzioni.
+
+Dettagli: tutti i testi in `consegne/dpo/2026-12-11-attivita-openstreetmap-base-giuridica-informativa.md` (bilanciamento sezione 3, telefonate sezione 4, informativa breve 5a e completa 5b, scheda del registro dei trattamenti sezione 6, istruzioni agenti sezione 7). Tabella `public.clienti_da_visitare` (migrazione `999i`), pagina `app/privacy/page.tsx`, pagina agenti `app/agente/clienti/page.tsx`. Le due modifiche al sito sono da fare in un ramo di mycity e unire con la tua firma. Lavori trovati: t-95d18b chiuso, t-acb868 chiuso (manca la pubblicazione), t-fbf8f2 preso entro 2027-01-15.
+
+---
+
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
 I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare adesso: un ordine fermo, un lavoro trovato, una promessa scaduta. Oggi è tutto costruito e spento. Si accende in due tempi.
