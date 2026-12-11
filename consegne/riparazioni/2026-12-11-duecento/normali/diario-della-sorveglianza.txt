@@ -223,3 +223,7 @@
 2026-12-11 17:28 · R12 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
 2026-12-11 17:28 · R13 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
 2026-12-11 17:28 · onda 2 · prova-unione ⏳
+2026-12-11 17:34 · R11 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 17:34 · R12 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 17:34 · R13 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 17:34 · onda 2 · prova-unione ⏳
