@@ -13,6 +13,8 @@ Google sceglie il nome da scrivere sopra il risultato leggendo un'etichetta sull
 
 Adesso la home porta l'etichetta: nome «MyCity», nome alternativo «MyCity Piacenza». Il nome ha una casa sola nel codice, e la home, il layout e l'anteprima dei link leggono da lì.
 
+Per esempio: quando qualcuno cerca «mycity piacenza», sopra il risultato Google scrive in piccolo il nome del sito, accanto all'icona. Dopo l'unione lì dovrebbe comparire «MyCity», letto dall'etichetta e non indovinato da Google.
+
 ## Cosa cambia per te
 - Dopo l'unione della PR 443, Google ha un segnale chiaro per scrivere «MyCity» sopra il risultato.
 - I titoli delle pagine restano «MyCity Piacenza — Marketplace dei negozi della tua città».

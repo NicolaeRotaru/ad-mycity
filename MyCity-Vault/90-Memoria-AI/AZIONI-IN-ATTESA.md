@@ -61,7 +61,7 @@ Tutte e due aspettano la stessa cosa: il primo ordine vero consegnato. «ok 352 
 Cosa cambia: con il sì, il giorno del primo ordine consegnato di Pane Quotidiano ti arrivano subito le card della stampa e del bollino, senza ripartire da zero.
 Se va bene: quel giorno chiedo un preventivo a una tipografia di Piacenza e ricontrollo i cinque criteri del bollino sui dati veri.
 
-Dettagli: erano A35 (kit) e A24 + A39 (bollino) in `MyCity-Vault/90-Memoria-AI/AZIONI-PRONTE.md`. I rimandi «#38», «#48», «#49», «#51» dentro quei blocchi usano la numerazione di luglio, oggi riusata da altre card. File pronti: `consegne/vendite/2026-07-20-playbook-capillarita.md`, `consegne/trust-safety/2026-07-20-playbook-badge-negozio-verificato.md`. Non ricontrollato oggi: se il sito mostra ancora «Verificato» a tutti i negozi (difetto scritto in A39 a luglio). Ricontrollato dall'AD l'11/12 alle 12:23 sul database del marketplace: `stripe_charges_enabled` e `stripe_payouts_enabled` false, 0 ordini `DELIVERED` su 6 del venditore. Smistamento intero: `consegne/builder-automazioni/2026-12-11-voci-ferme-azioni-pronte.md`.
+Dettagli: in `MyCity-Vault/90-Memoria-AI/AZIONI-PRONTE.md` erano A35, il kit. Il bollino era A24 più A39. I rimandi «#38», «#48», «#49», «#51» dentro quei blocchi usano la numerazione di luglio, oggi riusata da altre card. File pronti: `consegne/vendite/2026-07-20-playbook-capillarita.md`, `consegne/trust-safety/2026-07-20-playbook-badge-negozio-verificato.md`. Non ricontrollato oggi: se il sito mostra ancora «Verificato» a tutti i negozi (difetto scritto in A39 a luglio). Ricontrollato dall'AD l'11/12 alle 12:23 sul database del marketplace: `stripe_charges_enabled` e `stripe_payouts_enabled` false, 0 ordini `DELIVERED` su 6 del venditore. Smistamento intero: `consegne/builder-automazioni/2026-12-11-voci-ferme-azioni-pronte.md`.
 
 ---
 
@@ -91,9 +91,9 @@ Testo per il negozio (WhatsApp): «Buongiorno! Per aiutarvi a farvi trovare su G
 **Cosa non ho verificato.** Se la scheda esiste: la ricerca web di questa sessione non la trova, ma non è Google. La categoria giusta: i 5 prodotti nel marketplace sono tutti alimentari bio (kefir, hummus, pesto, pudding), quindi «Negozio di alimenti biologici» è un'ipotesi da confermare col negozio.
 
 Cosa cambia: Pane Quotidiano, l'unico negozio vero che vende sul marketplace, ha un indirizzo identico su MyCity e su Google, e possiamo sistemargli categoria, orari di Natale e foto della scheda.
-Se va bene: il negozio ci aggiunge come gestori; l'AD prepara la scheda completa in anteprima e gliela manda da approvare; il codice postale si corregge nel marketplace dopo il suo sì.
+Se va bene: il negozio ci aggiunge come gestori della scheda. L'AD prepara la scheda completa in anteprima e gliela manda da approvare. Il codice postale si corregge nel marketplace dopo il suo sì.
 
-- **Colore:** 🔴 (messaggio a un negozio reale; la modifica della scheda Google vera e del suo indirizzo passa dal suo sì)
+- **Colore:** 🔴. È un messaggio a un negozio reale. La scheda Google vera e il suo indirizzo cambiano solo col suo sì.
 - **Reparto:** seo
 - **Dettagli tecnici:** negozio `c0b240c0-2a86-4218-9d0f-5154f08ff929`, assente da `analisi_negozi`. Campo `profiles.store_address` = «Via Calzolai, 25, 29100 Piacenza PC» (SELECT dell'AD, 2026-12-11 12:18). Causa del canale Google vuoto: `mycity/lib/agenzia/analisi.ts:63-65`. Non duplica la card 265 (chiavi Google Places e DataForSEO): questa è il lavoro a mano sul solo negozio faro. Consegna: `consegne/seo/2026-12-11-schede-google-controllo-a-mano.md`. Lavoro trovato t-b2a5a7.
 - **Riga unica dell'indirizzo, dopo il sì del negozio:** «Via Calzolai, 25 – 29121 Piacenza (PC)», identica su marketplace, pagina MyCity e scheda Google. Il senior SEO l'ha preparata alle 12:25 con le fonti (due botteghe della stessa via, civici 6 e 14, usano 29121): `consegne/seo/2026-12-11-indirizzo-pane-quotidiano.md`. Era una card a parte, unita qui l'11/12 alle 12:55 perché chiedeva la stessa cosa allo stesso negozio.
