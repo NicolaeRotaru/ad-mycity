@@ -78,4 +78,4 @@ Passaggi di mano: regia 1 a 626 mila token, secondo a 272 mila, terzo a 377 mila
 - 2026-12-11 10:15-12:55 onda 1: schede, R01-R10, collaudi K01-K04, voci che rompevano annullate. Rilettura dei delicati: 113 veri, 165 leggeri.
 - 13:02-14:00 regia quarto: unione dei dieci rami senza conflitti, verify verde, controllore C01 sul sito unito: 3 voci rosse annullate col revert. Onda 1: 80 reggono su 142 (75 chiuse + 5 già a posto), 62 aperte, 99 nati minori, 374,02 $ (4,68 $ per voce che regge). Fermata 2 all'AD, passaggio 4.
 - 17:00-17:20 regia quinto: tetto scritto, rosso della scheda R10 tolto, onda 2 divisa e aperta, passaggio 5.
-- 17:20-18:06 regia sesto: piano di R13 confermato, quattro prove comuni dell'onda 2 date, due voci di R12 già cadute nell'onda 1 tolte col revert (ceeab34, 126cb57 sul ramo m12), guardie e unione di prova verdi, passaggio 6.
+- 17:20-18:08 regia sesto: piano di R13 confermato, cinque prove comuni dell'onda 2 date, due voci di R12 già cadute nell'onda 1 tolte col revert (ceeab34, 126cb57 sul ramo m12), guardie e unione di prova verdi, passaggio 6.
