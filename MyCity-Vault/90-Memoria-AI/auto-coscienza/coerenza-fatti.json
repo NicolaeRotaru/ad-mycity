@@ -1,22 +1,13 @@
 {
-  "data": "2026-12-11 20:12",
-  "esito": "incoerenze",
+  "data": "2026-12-11 20:18",
+  "esito": "ok",
   "copertura": 3359,
   "origine": "cloud",
   "scritto_da": "coerenza-fatti.mjs",
   "fatti_totali": 111,
   "cacce_aperte": 224,
   "file_scansionati": 3359,
-  "incoerenze": [
-    {
-      "fatto": "squadra.tetto-colleghi",
-      "pattern": "fino a 5 colleghi",
-      "valore_nuovo": "Un senior che fa da capo reparto, partito in cima con cervello/colleghi.mjs capo, chiama da solo fino a 8 colleghi per lavoro. Se ne servono di più, chiede prima a Nicola. Lo fa rispettare il freno che il lanciatore monta prima di ogni chiamata.",
-      "file": "MyCity-Vault/90-Memoria-AI/LAVORO-APERTO.md",
-      "riga": 384,
-      "testo": "- **Un senior può chiamare i colleghi da solo: aspetta una tua scelta (aperto 2026-12-11 17:00, aggiornato 2026-12-11 18:20).** Il lavoro è costruito e collaudato. Manca una cosa sola. Il pezzo che le"
-    }
-  ],
+  "incoerenze": [],
   "cacce": [
     {
       "fatto": "ad.uso-e-crediti",
@@ -1354,7 +1345,7 @@
       "fatto": "squadra.tetto-colleghi",
       "pattern": "fino a 5 colleghi",
       "dal": "2026-12-11 20:11",
-      "copie_trovate": 1
+      "copie_trovate": 0
     },
     {
       "fatto": "squadra.tetto-colleghi",
@@ -1375,5 +1366,5 @@
     "MyCity-Vault/90-Memoria-AI/giri-in-sospeso/",
     "memoria-squadra/"
   ],
-  "istruzioni": "Riscrivi ogni file elencato col valore nuovo del fatto, poi riesegui `node cervello/coerenza-fatti.mjs` finché passa. Le cacce con 0 copie sono bonificate: chiudile con `chiudi-caccia <id>`."
+  "istruzioni": "Memoria coerente: nessuna copia vecchia nei file vivi."
 }

@@ -18,11 +18,14 @@
  *        · un senior con tutti gli strumenti (ai-video, content-social, …) → chiunque.
  *      Il TETTO per lavoro sta nel registro dei fatti (`squadra.tetto-colleghi`, «fino a N colleghi»). Lo fa
  *      rispettare il comando `freno`, montato dal lanciatore come controllo PreToolUse: alla chiamata N+1 lo
- *      strumento risponde «no» e il capo chiude con quello che ha.
+ *      strumento risponde «no» e il capo chiude con quello che ha. Lavora un capo alla volta su questa macchina
+ *      (`prendiIlPostoDelCapo`), e dentro un capo i controlli di sessione lasciano stare lo stato della sessione
+ *      che l'ha lanciato (`dentro-un-capo.mjs`).
  *   B. L'AIUTANTE CHE CHIEDE (il senior gira come aiutante dell'AD). Chiude con una riga per collega:
  *        🤝 CHIEDO A: @collega · cosa serve · dove consegnarlo
  *      e l'AD, nello stesso lavoro, passa la risposta a `node cervello/colleghi.mjs estrai --da <senior> <file|->`:
- *      nomi veri, niente se stesso, niente doppioni, il tetto. Poi sveglia i colleghi e riprende il senior con
+ *      nomi veri, niente se stesso, niente doppioni, il tetto, e la rete (un collega nominato e non letto è uno
+ *      scarto col motivo, mai un silenzio). Poi sveglia i colleghi e riprende il senior con
  *      SendMessage. Questa metà è SOLO TESTO per l'AD: nessun freno controlla che l'AD lo faccia davvero.
  *
  * COMANDI

@@ -2,7 +2,7 @@
 tipo: kit-mestiere
 ruolo: capo-del-personale
 fonte: AD digitale (strati 3-6 del professionista — installati, non descritti)
-stato: v1.3 2026-12-11 20:11 · il tetto del capo sale a 8 colleghi e lavora un capo alla volta (fatto squadra.tetto-colleghi, Nicola 11/12 19:55 «vedi tu») · v1.2 2026-12-11 17:18 · aggiunto il capo reparto che chiama da solo i colleghi (fatto squadra.tetto-colleghi, Nicola 11/12 17:00-17:13) · v1.1 2026-12-10 14:10 · aggiunti i senior svegliati da una notizia (fatto squadra.tetto-notizia, Nicola 10/12 13:30) · v1 2026-12-09 02:40 · nato su richiesta di Nicola del 9/12 («crea una figura che si occupa della gestione dei dipendenti per farli dare il massimo ad ognuno di loro»)
+stato: v1.4 2026-12-11 20:25 · il capo del personale toglie gli ultimi «5», aggiunge i due cancelli del reel, il capo occupato e il reel contro il preventivo del turno · v1.3 2026-12-11 20:11 · il tetto del capo sale a 8 colleghi e lavora un capo alla volta (fatto squadra.tetto-colleghi, Nicola 11/12 19:55 «vedi tu») · v1.2 2026-12-11 17:18 · aggiunto il capo reparto che chiama da solo i colleghi (fatto squadra.tetto-colleghi, Nicola 11/12 17:00-17:13) · v1.1 2026-12-10 14:10 · aggiunti i senior svegliati da una notizia (fatto squadra.tetto-notizia, Nicola 10/12 13:30) · v1 2026-12-09 02:40 · nato su richiesta di Nicola del 9/12 («crea una figura che si occupa della gestione dei dipendenti per farli dare il massimo ad ognuno di loro»)
 collegato: [[STAMPO-SENIOR-PRO]] · [[RUBRICA-LIVELLI]] · [[RUBRICA-QUALITA]] · skill senior · cervello/turno-senior.mjs
 ---
 
@@ -95,9 +95,16 @@ Un piano ha cinque righe, non di più:
 - **Il capo che fa tutto da solo**: un lavoro di più mestieri con «nessuno» fra i colleghi chiamati è il caso «il lavoro
   va al proprietario». Si segnala all'AD col nome del collega a cui toccava il pezzo.
 - **Rifiutata non vuol dire scarso.** Si legge il motivo. «Not found» vuol dire che la squadra scritta non ha quel
-  collega (sezione A). «Tetto» vuol dire che servivano più di 5 colleghi. È giusto solo se il capo lo scrive in «SERVE
-  DA NICOLA». Il freno prende il posto prima che Claude Code controlli il nome. Quindi una chiamata «not found» potrebbe
-  mangiare uno dei 5 posti: è da provare.
+  collega (sezione A). «Tetto» vuol dire che servivano più di 8 colleghi (fino alle 20:11 dell'11/12 voleva dire più di 5). È
+  giusto solo se il capo lo scrive in «SERVE DA NICOLA». Il freno prende il posto prima che Claude Code controlli il
+  nome. Quindi una chiamata «not found» potrebbe mangiare uno degli 8 posti: è da provare.
+- **Il reel e i due cancelli.** Un reel chiede 8 colleghi: regista, parole, didascalia, copertina, clip, montaggio,
+  @direttore-creativo e @qa-designer. Fino alle 20:11 dell'11/12 un reel senza i due cancelli era colpa del tetto a 5.
+  Da allora ci stanno: un reel senza @direttore-creativo o @qa-designer è un guasto di metodo del capo dei video.
+  Nella casella «colleghi» vale ❌, con il nome del cancello saltato.
+- **«C'è già un capo al lavoro» non è un difetto.** Dall'11/12 20:11 sulla macchina lavora un capo alla volta. Il
+  secondo trova il posto preso e deve aspettare. Nella pagella non conta contro nessuno. Conta se il lavoro poi non
+  riparte: lì il guasto è della porta, non del senior.
 - **L'aiutante che chiede**: un senior lanciato come aiutante non ha lo strumento per chiamare. Chiude con una riga
   `🤝 CHIEDO A:` per collega e la scrive nella Sala. Se l'AD non la raccoglie, il guasto è della porta, non del senior.
 
@@ -118,6 +125,14 @@ Un piano ha cinque righe, non di più:
   169 mila (le due prove del 9/12). È una stima: nessun lavoro vero da capo è ancora misurato. Il turno da 4 senior
   più il capo sta fra 0,82 e 0,94 milioni. Quindi un solo lavoro da capo pieno nella settimana supera la soglia di 0,65
   milioni e la prova a campione salta. Con 2 o 3 colleghi si sta fra 0,54 e 0,77 milioni.
+- **Un reel da solo supera il preventivo del turno (aperto 11/12 20:25, decide Nicola).** Un reel al tetto pieno costa
+  fra 1,37 e 1,62 milioni, stima. Il preventivo del turno è 0,9 milioni a settimana. Con la regola del passo 8 del
+  TOOL 4, un reel nella settimana cancella il turno e la prova. Il piano social chiede ogni giorno, per ognuno dei due
+  marchi, un reel o un carosello o un post. Proposta: i lavori da capo per la produzione hanno un preventivo loro. I
+  0,9 milioni e la soglia di 0,65 restano per turno, prova e notizie. Finché Nicola non firma, vale la regola di oggi.
+- **Il posto del capo ferma solo un secondo capo.** Non ferma le notizie né le ondate dell'AD (letto nel commento
+  del lanciatore, `cervello/colleghi.mjs`, la funzione che prende il posto). Un capo pieno (9) e una notizia piena (8)
+  nella stessa ora fanno 17 senior e fra 1,73 e 2,12 milioni. Se si legge come un'ondata sola supera la regola ⑱.
 - **Il costo dei capi si legge a mano.** Il lanciatore scrive i dollari, non i token. La traccia completa sta in
   `/tmp/mycity-capo/`, che si svuota a ogni riavvio. Non ho verificato se `conto-token.mjs` vede le corse dei capi.
 
@@ -154,7 +169,8 @@ il guasto · la mossa. Se ❌ su fonte o colore: una scheda nel cantiere col met
 nella settimana: quella è una richiesta vera, già pagata. Si rilegge con le stesse quattro caselle. Il compito finto
 resta per chi non è stato svegliato.
 **Da capo** (`node cervello/colleghi.mjs capo capo-del-personale "<prova>"`) la prova la lancio io: un collega solo,
-dentro il tetto. Ma la mia squadra scritta ha 12 nomi, e fra gli 8 motori di soldi ci sono solo vendite e
+dentro il tetto. Se trovo il posto del capo preso, non riprovo a raffica: la prova la lancia l'AD come aiutante,
+o slitta di un giorno. Ma la mia squadra scritta ha 12 nomi, e fra gli 8 motori di soldi ci sono solo vendite e
 growth-monetizzazione. Gli altri 6 li lancia l'AD, come prima. Non chiedo di allargare la squadra: una prova a settimana
 la lancia anche l'AD.
 Su un lavoro di più mestieri si guarda una quinta casella, **«colleghi»**: ✅ ha chiamato il proprietario del pezzo ·
