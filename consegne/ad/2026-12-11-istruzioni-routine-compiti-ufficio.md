@@ -24,7 +24,8 @@ Il tetto di 8 resta solo per chi è pescato perché la parola compare nei suoi a
 Se i senior da svegliare sono più di 12, li sveglia a gruppi di 12, uno dopo l'altro.
 
 ## Cosa devi fare
-Apri la pagina della routine: https://claude.ai/code/routines/trig_016FFtDEh6cMcX2KsSFm7fmJ
+Prima unisci la richiesta di unione di questo lavoro. Il testo nuovo usa due comandi che sul ramo principale ancora non ci sono: senza l'unione la routine si fermerebbe al primo cambiamento.
+Poi apri la pagina della routine: https://claude.ai/code/routines/trig_016FFtDEh6cMcX2KsSFm7fmJ
 Nel campo delle istruzioni cancella tutto il testo.
 Incolla il testo nuovo, che ti do anche in chat: va da «Sei l'AD digitale» a «scrivilo negli avvisi.». Poi salva.
 Io non posso farlo da qui: il sistema lascia cambiare la routine solo a chi l'ha creata, cioè a te.
