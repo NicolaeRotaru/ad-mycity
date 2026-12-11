@@ -28,6 +28,7 @@ import { spawnSync } from "node:child_process";
 import { scriviJsonAtomico } from "./scrivi-json.mjs";
 import { AD_ROOT, nowPiacenza, stampSegnale } from "./git-github.mjs";
 import { msDaTimbro } from "./ora-piacenza.mjs";
+import { contaPerGiorno } from "./battito-giorni.mjs";
 // AR-348 — la normalizzazione del nome sta nel modulo puro della corsia: «due nomi che indicano la
 // stessa cosa devono cadere nello stesso secchio» è la stessa domanda che lì si fa sul tempo e sul
 // perimetro, applicata all'identità.
@@ -167,10 +168,13 @@ function analizzaQuaderno(path) {
   }
   date.sort();
   const ultimo = date.length ? date[date.length - 1] : null;
+  // Il battito dell'Ufficio (pagina /ufficio, 9/12/2026): quanti esiti per giorno negli ultimi GIORNI_BATTITO giorni,
+  // solo i giorni con almeno un esito. Lo legge pannello/src/lib/ufficio/battito.ts, senza aprire 200 quaderni.
+  const esitiGiorni = contaPerGiorno(date);
   // Gli esiti potati stanno in memoria-squadra/archivio/<reparto>-fino-al-<data>.md: contano anche loro,
   // se no il Pannello vede tech passare da 302 a 54 esiti dopo la potatura (collaudo del 9/12).
   const archiviati = righeArchiviate(path);
-  return { esiste: true, righe: date.length + archiviati, righe_archivio: archiviati, ultimo, vuoto: date.length === 0 && archiviati === 0 };
+  return { esiste: true, righe: date.length + archiviati, righe_archivio: archiviati, ultimo, vuoto: date.length === 0 && archiviati === 0, esiti_giorni: esitiGiorni };
 }
 
 /** Le righe-esito degli archivi di un quaderno (stessa regola della sonda), 0 se non ci sono. */
@@ -387,6 +391,7 @@ async function sonda() {
       righe_esito: a.righe,
       righe_archivio: a.righe_archivio || 0,
       ultimo_esito: a.ultimo,
+      esiti_giorni: a.esiti_giorni || {},
       giorni_fa: Number.isFinite(gg) ? Math.round(gg) : null,
       vuoto: a.vuoto,
       fermo,

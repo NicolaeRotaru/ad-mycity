@@ -14710,6 +14710,36 @@
   "perche_conta": "Nella prova del 10/12 i senior chiamavano giallo un messaggio a un negozio perché lo diceva il loro mansionario: la prova deve vedere la riga vecchia se torna."
  },
  {
+  "lotto": "2026-12-11 pagina dell'Ufficio",
+  "difetto": "Ufficio-fumetti-stanze",
+  "nome": "il fumetto torna a non scansare i nomi delle stanze e li copre",
+  "file": "pannello/src/components/ufficio/disegno/disegna.ts",
+  "cerca": "    var ost = presi.concat(L._targhe || []);\n    var urta = function (x?: any, y?: any) {",
+  "sostituisci": "    var ost = presi;\n    var urta = function (x?: any, y?: any) {",
+  "test": "cervello/test/c2-schermo-fumetti.test.mjs",
+  "perche_conta": "Verificato l'11/12/2026 alle 11:27: col difetto messo apposta la prova è rossa, col codice vero è verde."
+ },
+ {
+  "lotto": "2026-12-11 pagina dell'Ufficio",
+  "difetto": "Ufficio-fumetti-vicini",
+  "nome": "il fumetto appena messo non diventa un ostacolo, e quelli dei vicini tornano uno sopra l'altro",
+  "file": "pannello/src/components/ufficio/disegno/disegna.ts",
+  "cerca": "    L._fumetti.push([bx, by, tw, 21, nm, Math.round(X), Math.round(Yc)]);\n    presi.push([bx, by, tw]);",
+  "sostituisci": "    L._fumetti.push([bx, by, tw, 21, nm, Math.round(X), Math.round(Yc)]);",
+  "test": "cervello/test/c2-schermo-vicini.test.mjs",
+  "perche_conta": "Verificato l'11/12/2026 alle 11:27: col difetto messo apposta la prova è rossa, col codice vero è verde."
+ },
+ {
+  "lotto": "2026-12-11 pagina dell'Ufficio",
+  "difetto": "Ufficio-fumetti-bordo",
+  "nome": "torna a contare il centro della persona e non il corpo: col pizzico chi è tagliato dal bordo perde il fumetto",
+  "file": "pannello/src/components/ufficio/disegno/disegna.ts",
+  "cerca": "    var fx = X + mezzo < 0 ? -1 : X - mezzo > cw ? 1 : 0, fy = Yc + 1.05 * cam.k < 0 ? -1 : Yc - 1.1 * cam.k > chv ? 1 : 0;",
+  "sostituisci": "    var fx = X < 0 ? -1 : X > cw ? 1 : 0, fy = Yc < 0 ? -1 : Yc > chv ? 1 : 0;",
+  "test": "cervello/test/c2-schermo-bordo.test.mjs",
+  "perche_conta": "Verificato l'11/12/2026 alle 11:27: col difetto messo apposta la prova è rossa, col codice vero è verde."
+ },
+ {
   "lotto": "2026-12-11 migrazioni con il nome",
   "difetto": "AR-1194",
   "lezione": "AR-1163",
