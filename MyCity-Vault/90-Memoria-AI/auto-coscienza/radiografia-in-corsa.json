@@ -3,49 +3,6 @@
   "aggiornato": "2026-12-11 23:55",
   "scansioni": [
     {
-      "quando": "2026-11-23 01:42",
-      "casa": "marketplace",
-      "dimensione": "architettura",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "lib/agenzia/flusso-n8n.ts": "75e185165cf4",
-        "lib/agenzia/preventivo.ts": "331181112fd0"
-      }
-    },
-    {
-      "quando": "2026-11-23 01:42",
-      "casa": "marketplace",
-      "dimensione": "frontend-ux",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "app/seller/preventivo/page.tsx": "4b240efe553c"
-      }
-    },
-    {
-      "quando": "2026-11-23 01:42",
-      "casa": "marketplace",
-      "dimensione": "rls-database",
-      "repo": "marketplace",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "migrations/703_ogni_attivita_puo_iscriversi_e_ha_il_suo_preventivo.sql": "7118a4a28568"
-      }
-    },
-    {
       "quando": "2026-11-23 02:09",
       "casa": "marketplace",
       "dimensione": "frontend-ux",
@@ -7784,6 +7741,62 @@
         "pannello/src/lib/fiducia-contrappeso.ts": "ae06fd73cb10",
         "pannello/src/lib/testi-elenco.ts": "fa8a2d12ccbf",
         "pannello/src/lib/ufficio/caccia.ts": "775aa45a7cb1"
+      }
+    },
+    {
+      "quando": "2026-12-11 22:39",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 3,
+      "schede": [
+        "AR-1507",
+        "AR-1508",
+        "AR-1509"
+      ],
+      "nota": "",
+      "file": {
+        "pannello/src/lib/github.ts": "935ae79d0d2b",
+        "pannello/src/lib/ufficio/caccia.ts": "32f90994ea78",
+        "pannello/src/lib/ufficio/sveglia.ts": "d0ff807a0d37"
+      }
+    },
+    {
+      "quando": "2026-12-11 22:39",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 4,
+      "schede": [
+        "AR-1510",
+        "AR-1511",
+        "AR-1512",
+        "AR-1513"
+      ],
+      "nota": "",
+      "file": {
+        "cervello/notizia.mjs": "cf6f366a0254",
+        "cervello/sveglie-senior.mjs": "1837c8448722"
+      }
+    },
+    {
+      "quando": "2026-12-11 22:39",
+      "casa": "pannello",
+      "dimensione": "coerenza-azioni",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 1,
+      "schede": [
+        "AR-1508"
+      ],
+      "nota": "",
+      "file": {
+        "pannello/src/app/api/ufficio/sveglia/route.ts": "4e300dd68374"
       }
     },
     {
