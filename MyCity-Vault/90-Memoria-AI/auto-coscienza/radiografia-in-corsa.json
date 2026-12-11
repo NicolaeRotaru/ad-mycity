@@ -1,21 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 22:27",
+  "aggiornato": "2026-12-11 23:09",
   "scansioni": [
-    {
-      "quando": "2026-11-15 04:31",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "AR-962: il blocco del glossario gira a ogni giro accanto ai rischi, costa 0,2 secondi, prende il codice d'uscita, e il suo vincolo è contato e finisce nel prompt.",
-      "file": {
-        "cervello/giro.sh": "8df6a0f98718"
-      }
-    },
     {
       "quando": "2026-11-15 06:24",
       "casa": "macchina",
@@ -7750,6 +7736,28 @@
         "cervello/coerenza-fatti.mjs": "8fb7cdd47f40",
         "cervello/colleghi-testo-capo.mjs": "5a13d7ff6b11",
         "cervello/colleghi.mjs": "8b07be2d9ea0",
+        "cervello/dentro-un-capo.mjs": "b41f7317148b",
+        "cervello/intento-turno.mjs": "c04aebcdd8a3",
+        "cervello/memoria-guardia.mjs": "a7ac823f9dee",
+        "cervello/senior-sola-lettura.mjs": "cad2935dee4a",
+        "cervello/test-cervello.mjs": "0e9f0a165ba0"
+      }
+    },
+    {
+      "quando": "2026-12-11 23:09",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/cancello-stop.mjs": "bce6f0553ddd",
+        "cervello/coerenza-fatti.mjs": "8fb7cdd47f40",
+        "cervello/colleghi-testo-capo.mjs": "5a13d7ff6b11",
+        "cervello/colleghi.mjs": "98378c43825f",
         "cervello/dentro-un-capo.mjs": "b41f7317148b",
         "cervello/intento-turno.mjs": "c04aebcdd8a3",
         "cervello/memoria-guardia.mjs": "a7ac823f9dee",
