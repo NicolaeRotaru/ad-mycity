@@ -10,7 +10,7 @@ Questa richiesta ripara i difetti della macchina che non avevano bisogno di una 
 
 - **31 riparate** con la prova rossa-poi-verde.
 - **19 riparate a metà**: il pezzo che si poteva fare è fatto, il resto è scritto nella nota della scheda.
-- **3 bocciate dal secondo collaudo** e rimesse aperte, senza prova automatica, perché non si richiudano da sole: la firma che può passare a una card nuova con lo stesso numero, il controllo dei colori che salta le righe con un 🔴, il freno del «timbro cieco» che suona sulle sfide vere.
+- **3 bocciate dal secondo collaudo** e rimesse aperte. Non hanno più la prova automatica, così non si richiudono da sole. Sono tre: una firma può passare a una card nuova con lo stesso numero; il controllo dei colori salta le righe con un 🔴; il freno del «timbro cieco» suona anche sulle sfide vere.
 - **3 non sono codice** (decisioni di Nicola), **1 resta aperta**.
 - **10 non toccate**: 8 aspettano la fine della campagna del sito, perché toccano i suoi file; 2 sono riservate.
 
@@ -24,7 +24,7 @@ Il collaudo l'hanno fatto agenti che non avevano costruito niente, con due lenti
 
 ## Cosa devi fare
 
-Rileggere e, se va bene, unire. Le decisioni che restano tue sono elencate nel messaggio all'AD (i commit del server, la chiave di Stripe, il burn di circa 302 € al mese, le date del debito dello stampo, le regole di divieto sulla copia del marketplace).
+Rileggere e, se va bene, unire. Le decisioni che restano tue sono nel messaggio all'AD. Le principali: i commit del server, la chiave di Stripe, il burn di circa 302 € al mese, le date del debito dello stampo, le regole di divieto sulla copia del marketplace.
 
 ## Cosa non ho verificato
 
