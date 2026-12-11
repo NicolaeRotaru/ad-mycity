@@ -10,3 +10,5 @@
 - Regola delle prove comuni (firmata l'11/12): «torna rossa togliendo la correzione» vale anche quando la prova comune è stata solo adattata con un finto in più, senza cambiare attese? Alla lettera sì, e R05-004 cade (K02). Se no, la voce si rigiudica senza rifare il lavoro.
 - R08: quale testo per il budget dell'IA esaurito?
 - R02-002: nel Premium il filtro delle promesse oggi non scarta niente. Vuoi che scarti le promesse oltre il listino (20 post, 4 video)? Sarebbe una regola nuova. Nota: anche R02-009 (20 prove comuni con solo il finto dell'interruttore) dipende dalla domanda sulle prove comuni.
+- R04: una falla riservata (permessi) vista strada facendo: i dettagli sono passati all'AD solo in chat.
+- R04-001: alzare la versione dei termini (lib/legal/versione.ts, oggi terms-3.0) dopo il cambio del testo del recesso?

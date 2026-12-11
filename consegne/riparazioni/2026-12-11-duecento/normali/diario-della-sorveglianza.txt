@@ -109,3 +109,17 @@
 2026-12-11 11:33 · R02 · finita (12,57 $) · guardia ✅ · referto 16 di 16 ✅ · unione di prova ✅ · dato a K02 (terzo)
 2026-12-11 11:36 · K02 · verdetto su R05: 7 reggono, 012 non regge (cancellava invece di archiviare), 004 non regge per la regola 2 (domanda a Nicola), 005 parziale → giro di correzione a R05 su 012 e sul testo di 009
 2026-12-11 11:41 · R10 · ramo fermo 20 min (revisori e verify in corso, ultimo messaggio alle 11:18) · nessuna azione
+2026-12-11 11:42 · R01 · in lavoro FINITA · guardia ✅ · referto ✅ 12 voci · unione (sotto) · nessuna
+2026-12-11 11:42 · R02 · in lavoro FINITA · guardia ✅ · referto ✅ 16 voci · unione (sotto) · nessuna
+2026-12-11 11:42 · R03 · in lavoro · guardia ✅ · referto ⏳ 15 voci · unione (sotto) · nessuna
+2026-12-11 11:42 · R04 · in lavoro FINITA · guardia ✅ · referto ✅ 16 voci · unione (sotto) · nessuna
+2026-12-11 11:42 · R05 · in lavoro FINITA · guardia ✅ · referto 🔴 12 voci · unione (sotto) · nessuna
+2026-12-11 11:42 · R06 · in lavoro · guardia ✅ · referto ⏳ 16 voci · unione (sotto) · nessuna
+2026-12-11 11:42 · R07 · in lavoro FINITA · guardia ✅ · referto ✅ 12 voci · unione (sotto) · nessuna
+2026-12-11 11:42 · R08 · in lavoro FINITA · guardia ✅ · referto ✅ 15 voci · unione (sotto) · nessuna
+2026-12-11 11:42 · R09 · in lavoro FINITA · guardia ✅ · referto 🔴 15 voci · unione (sotto) · nessuna
+2026-12-11 11:42 · R10 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 11:42 · K01 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-11 11:42 · K02 · collaudo · guardia ✅ · collaudo ✅ · nessuna
+2026-12-11 11:42 · onda 1 · prova-unione ✅
+2026-12-11 11:43 · R04 · finita (19,86 $) · guardia ✅ · referto 16 di 16 ✅ · aperto K03; falla riservata passata all'AD in chat; R05 e R09 referto 🔴 atteso (giri di correzione)
