@@ -8,3 +8,4 @@ ramo R07 claude/gallant-babbage-b7k53y-duecento-m07
 ramo R08 claude/gallant-babbage-b7k53y-duecento-m08
 ramo R09 claude/gallant-babbage-b7k53y-duecento-m09
 ramo R10 claude/gallant-babbage-b7k53y-duecento-m10
+ferma R03 73c5b89
