@@ -215,20 +215,18 @@ Dettagli: patch `consegne/seo/2026-12-11-correzioni-seo-piccole.patch` (8 file, 
 
 ---
 
-### 🔴 #341 — Chiedi al titolare di Pane Quotidiano il sì sulla descrizione nuova del negozio · ⏳ accodata 2026-12-11 10:28 · @seo
+### 🔴 #341 — Chiedi a Pane Quotidiano il sì alla sua descrizione nuova e mettila online · ⏳ accodata 2026-12-11 10:28 · aggiornata 2026-12-11 12:19 · @seo
 
-**In parole semplici.** La vetrina di Pane Quotidiano dice che vende pane e miele biologico. Nel catalogo online invece non c'è né pane né miele: ci sono cinque prodotti biologici da frigo, a partire dal kefir. Il testo nuovo racconta quello che c'è davvero. Lo avevi approvato il 6/7, ma non è mai stato scritto.
+Oggi la vetrina di Pane Quotidiano dice che vende pane e miele. I suoi 5 prodotti su 5 sono kefir, hummus, pesto e pudding biologici (database, 11/12 alle 12:13). Quel testo è anche la descrizione che Google mostra e l'anteprima del link su WhatsApp. Il testo nuovo ha 152 caratteri su 160, esce intero e dice solo fatti controllati:
 
-**Cosa cambia per te.** Chi cerca kefir o prodotti bio in centro a Piacenza legge su Google un testo che corrisponde alla vetrina. È la pagina pubblica di un negozio vero: per questo serve prima il sì del titolare.
+> Pane Quotidiano è la bottega di alimenti biologici di Via Calzolai 25, nel centro di Piacenza. Su MyCity ordini i suoi prodotti bio con consegna a casa.
 
-**Cosa devi fare tu.** Entro sabato 19/12 fai leggere il testo al titolare e chiedigli tre conferme: l'anno 1976, la consegna a domicilio, che i cinque prodotti siano tutti biologici. Poi scrivi qui «ok» con le sue correzioni, e lo scrivo io nella vetrina.
+È la vetrina del negozio: prima serve il suo sì al testo. Conviene chiederlo nello stesso messaggio delle correzioni delle schede (card #337), così il fornaio riceve un messaggio solo. Poi il negozio incolla il testo nel suo Profilo. Se preferisce che lo faccia MyCity, scrive da «Scrivi all'AD» e tu premi «Approva» in Admin. «ok 341» vale per il messaggio al negozio; il resto lo fa lui.
 
-**Cosa non ho verificato.** La data di apertura e il servizio di consegna vengono dai piani di luglio: nessuno li ha controllati col negozio. Per il bio mi fido di una lettura delle etichette fatta un mese fa.
+Cosa cambia: chi apre la vetrina di Pane Quotidiano, da Google o da un link su WhatsApp, legge nome, Via Calzolai 25, centro di Piacenza e consegna a casa, invece di pane e miele che online non ci sono.
+Se va bene: si apre la vetrina e si controlla il testo parola per parola; fra 2-4 settimane Search Console dice quante volte esce e quanti la cliccano.
 
-Cosa cambia: il testo sotto il titolo di Pane Quotidiano su Google smette di promettere pane e miele che non ci sono.
-Se va bene: Search Console misura le prime volte che compariamo per kefir e bio a Piacenza, entro 90 giorni.
-
-Dettagli: testo in `consegne/seo/2026-12-11-seo-chi-fa-cosa-e-quando.md` §«La descrizione nuova». Campo `store_description` del profilo c0b240c0-2a86-4218-9d0f-5154f08ff929, scrittura con `node cervello/marketplace.mjs` (prima `leggi`, backup della riga). I primi 160 caratteri diventano la meta description (`lib/queries/metadati-vetrina.ts:88`). Sostituisce la A21 di `AZIONI-PRONTE.md`.
+Dettagli: `consegne/seo/2026-12-11-descrizione-pane-quotidiano.md` (testo vecchio di 133 caratteri come backup, conti fatti sulla funzione `descrizioneDelNegozio` in `lib/queries/metadati-vetrina.ts:88`, titolo in `app/store/[id]/layout.tsx:93-95`). Negozio `c0b240c0-2a86-4218-9d0f-5154f08ff929`, campo `store_description`. Tolti «dal 1976» e «dietetici» della proposta del 20/7: nessuna fonte affidabile. Il comando `marketplace.mjs aggiorna profiles` del 20/7 scrive sul database: non va usato. Lavoro t-040deb.
 
 ---
 
