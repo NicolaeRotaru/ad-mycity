@@ -34,3 +34,4 @@ Il cartellino dice solo quello che i senior timbrano. Un senior che lavora senza
 - 2026-12-06 23:23 · @rspp · FATTO · Consegnata la soglia: servo dal 1° fattorino approvato; pacchetto sicurezza entro 11/12
 - 2026-12-06 23:23 · @commercialista · FATTO · Prima mossa: 4 domande al commercialista abilitato su P.IVA, regime e fatture; servo da 5.000 €/mese
 - 2026-12-11 12:15 · @operations · FACCIO · Verifico se i lavori a orario sono fermi in produzione (3 ordini NEW scaduti)
+- 2026-12-11 12:19 · @operations · FATTO · Verificato: lavori a orario fermi da fine luglio, 3 ordini NEW di Pane Quotidiano ancora aperti; card rossa #340 pronta

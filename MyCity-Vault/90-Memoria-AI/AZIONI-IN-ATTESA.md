@@ -31,6 +31,20 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #340 — Annulla a mano i 3 ordini di Pane Quotidiano fermi da settimane · ⏳ accodata 2026-12-11 12:20 · @operations
+
+I lavori automatici del sito sono fermi: l'annullo degli ordini mai accettati non gira dal 15 giugno. Per questo 3 ordini in contanti di Pane Quotidiano sono ancora «nuovi» dopo 10, 18 e 25 giorni. Si annullano con un comando lanciato una volta, a mano, solo per questo lavoro.
+- Prima serve la chiave di servizio del database su Vercel: è la card #154. Senza, il comando risponde 503 e non annulla niente.
+- Poi, una volta sola, da un terminale col segreto dei lavori: `curl -X POST "https://mycity-marketplace.com/api/cron/expire-stale-orders?a_mano=1" -H "Authorization: Bearer $CRON_SECRET"`. Risposta attesa: 3 annullati, 0 rimborsi, 0 errori.
+- Il comando, i tre modi in cui può fallire e la lettura di controllo sul database sono nel referto di operations.
+
+Cosa cambia: i 3 ordini in contanti di Pane Quotidiano (13,90 + 14,80 + 18,00 = 46,70 euro, mai incassati) passano ad annullati e la merce torna disponibile. Il cliente e il negozio ricevono un avviso vero per ogni ordine: il codice lo manda sempre. Nessun rimborso, perché non è stato pagato niente.
+Se va bene: il lavoro ha il suo primo battito da giugno, cioè la prova che gira in produzione. Poi si fanno a mano gli altri lavori uno alla volta, le cancellazioni degli account per ultime e a parte, e alla fine si accende LAVORI_A_ORARIO=accesi.
+
+Dettagli: referto `consegne/operations/2026-12-11-lavori-a-orario-fermi.md` · ordini `c04fc6cc…`, `210f7d33…`, `0c967187…` · negozio `c0b240c0…` · lavoro trovato t-3243b9, promessa t-c1e084 · fermo in `lib/cron/fermo-dei-lavori.ts` del sito.
+
+---
+
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
 I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare adesso: un ordine fermo, un lavoro trovato, una promessa scaduta. Oggi è tutto costruito e spento. Si accende in due tempi.
