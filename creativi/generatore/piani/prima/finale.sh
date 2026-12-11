@@ -9,6 +9,9 @@
 #   6,8–23,6 s        · dal montato «prima», 7,8–24,6: clessidra, porta, cappotto, finestra, vinile, tenda (tenda com'era);
 #   23,6–26,8 s       · la stanza: la sua immagine chiave nuova, con la camera che indietreggia piano (da 1,10× a 1,00×).
 #                       Gli oggetti sono quelli delle altre scene: telefono nero, cappotto lungo scuro, disco col centro chiaro.
+# I tagli nel montato si fanno per numero di fotogramma, non per secondi: lì il telefono dura 67 fotogrammi (2,233 s), e ogni
+# scena dopo è spostata di uno. Tagliando a 2,2 e 7,8 s rientravano il telefono con la cornetta in aria (fotogramma 66) e il
+# bicchiere coi cerchi d'acqua (fotogramma 204): collaudo della v3, 11/12/2026 22:50. Il telefono nuovo dura anche lui 67.
 # Le parti nuove passano per lo stesso colore, la stessa grana e la stessa scritta dell'orario del montaggio del generatore.
 # Poi la musica sui tagli (colonna-sonora.py, bicchiere 1,8 s, −14 LUFS, picco −1,5 dBTP) e «Guardalo di nuovo.» negli ultimi 2,2 s.
 # Uso: bash finale.sh <master-prima.mp4> <telefono-v1.mp4> <stanza-chiave.png> <uscita.mp4>
@@ -33,12 +36,12 @@ TOT=$(python3 -c "import json; print(round(sum(s['secondi'] for s in json.load(o
 FRASE=$(python3 -c "print(round($TOT - 2.2, 2))")
 printf 'Guardalo di nuovo.' > "$TMP/frase.txt"; printf '03:17' > "$TMP/tel.txt"; printf '00:00' > "$TMP/stanza.txt"
 
-VF="[1:v]trim=start=0:duration=2.0,setpts=(PTS-STARTPTS)*1.1,$FORMA,$GRADO,trim=duration=2.2,"
+VF="[1:v]trim=start=0:duration=2.03,setpts=(PTS-STARTPTS)*1.1,$FORMA,$GRADO,trim=end_frame=67,"
 VF+="drawtext=fontfile=$FONT:expansion=none:textfile=$TMP/tel.txt:$ORA[p1];"
-VF+="[0:v]trim=start=2.2:duration=4.6,setpts=PTS-STARTPTS[p2];"
-VF+="[0:v]trim=start=7.8:duration=16.8,setpts=PTS-STARTPTS[p3];"
+VF+="[0:v]trim=start_frame=67:end_frame=204,setpts=PTS-STARTPTS[p2];"
+VF+="[0:v]trim=start_frame=235:end_frame=739,setpts=PTS-STARTPTS[p3];"
 VF+="[2:v]scale=2160:3840:flags=lanczos,zoompan=z='1.10-0.10*on/95':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,"
-VF+="$FORMA,$GRADO,trim=duration=3.2,drawtext=fontfile=$FONT:expansion=none:textfile=$TMP/stanza.txt:$ORA[p4];"
+VF+="$FORMA,$GRADO,trim=end_frame=96,drawtext=fontfile=$FONT:expansion=none:textfile=$TMP/stanza.txt:$ORA[p4];"
 VF+="[p1][p2][p3][p4]concat=n=4:v=1:a=0,"
 VF+="drawtext=fontfile=$FONT:expansion=none:textfile=$TMP/frase.txt:fontsize=72:fontcolor=white:borderw=5:bordercolor=black@0.85"
 VF+=":x=(w-text_w)/2:y=1185:alpha='if(lt(t,$FRASE),0,min(1,(t-$FRASE)/0.3))'[v]"
