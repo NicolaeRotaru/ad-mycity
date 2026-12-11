@@ -71,3 +71,9 @@ I prossimi (R03, R06, R10 e i giri di R02, R05, R08) vanno a K03 o a un K04 nuov
 ### Costi alle 11:52 (listino)
 Regia 1: 41,06 $. Riparatori finiti o quasi: circa 120 $. Collaudatori: 28,18 $ più K03.
 Totale stimato circa 195 $, sotto il tetto dell'onda di 500 $. Quota: allowed, nessun uso extra.
+
+### Arrivato alle 11:55: le prime risposte di Nicola
+Nicola ha risposto alle prime 20 domande (risposte-domande.tsv, commit 4b4d7bef7 dell'AD, già unito).
+Le chiavi che entrano nella prossima onda stanno in `chiavi-risposte-1.txt`: per `perimetro --risposte` di normali o
+delicati, secondo dove sta la voce. Non entrano ancora la 9, 11, 12, 20 (avviso legale), la 5 e la 21 (spiegazione
+chiesta) e la 22 (sospesa fino alla partita IVA). Nella scheda del riparatore si copia la risposta come «risposta di Nicola».
