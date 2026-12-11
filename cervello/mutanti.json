@@ -15757,7 +15757,7 @@
   "cerca": "${titoloCardGuasto(o)} · ⏳ accodata",
   "sostituisci": "${titoloCardGuasto({ ...o, misura_vecchia: null })} · ⏳ accodata",
   "test": "cervello/test/occhio-guasto-senza-card.test.mjs",
-  "perche_conta": "è il punto che la regista ha dovuto correggere a mano nella card #339"
+  "perche_conta": "è il punto che la regista ha dovuto correggere a mano nella card #340 (nata come #339: il numero era già stato preso da una card di main, archiviata)"
  },
  {
   "lotto": "2026-12-11 cantiere macchina",

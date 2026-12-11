@@ -32,7 +32,7 @@ export const DATA_RE = /\d{4}-\d{2}-\d{2}(?:\s+\d{2}:\d{2})?/;
  * l'impronta del titolo, così nessuna decisione già presa si stacca. Alzato a 339 perché la card #339 è nata durante il lotto, prima del rilascio. Non si abbassa: abbassarlo
  * cambierebbe l'identità di card già decise.
  */
-export const NUMERO_PONTE = 339;
+export const NUMERO_PONTE = 340;
 
 /**
  * L'impronta di sempre: hash di `data|reparto|titolo`. Resta per le card vecchie e per quelle senza

@@ -34,7 +34,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- sensore-cieco:sito_uptime -->
 
-### 🔴 #339 — Controlla se il sito dei negozi risponde: il controllo è fermo dal 16/11 · ⏳ accodata 2026-12-11 11:13
+### 🔴 #340 — Controlla se il sito dei negozi risponde: il controllo è fermo dal 16/11 · ⏳ accodata 2026-12-11 11:13
 
 **Cosa cambia:** il controllo `sito_uptime` guarda se il sito dei negozi risponde. Ha ricevuto un errore per 219 giri di fila: HTTP 503 su https://mycity-marketplace.com, dopo 3 tentativi. L'ultima volta che ha risposto bene è stata il 2026-07-30 08:20. L'ultima misura è del 2026-11-16 01:35: da allora nessuno l'ha rifatta, quindi oggi potrebbe anche essere tornato a posto. Finché è così, chi segue un link verso quel servizio trova un errore, e nessun guardiano te lo stava dicendo.
 
