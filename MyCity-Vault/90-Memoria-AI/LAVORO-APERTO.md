@@ -308,7 +308,7 @@ Tutti gli altri tuoi passi, 33 prima del primo ordine, sono in fila nella tua li
 
 ### Ancora da fare
 
-- **Avviso automatico a Bing quando nasce una pagina (IndexNow), aperto il 2026-12-11 12:12.** Codice nella mycity#442, in bozza: le prove non hanno girato in sessione. Tocca a Nicola la card #348 (controlli verdi, unione, chiave `INDEXNOW_KEY` su Vercel). Manca l'aggancio sul prodotto creato dal negozio nel suo pannello, che oggi scrive dal browser. Senior: seo, lavoro t-6e2544, promesso entro il 2026-12-12.
+- **Avviso automatico a Bing quando nasce una pagina (IndexNow), aperto il 2026-12-11 12:12.** Codice nella mycity#442, in bozza: le prove non hanno girato in sessione. Tocca a Nicola la card #353 (controlli verdi, unione, chiave `INDEXNOW_KEY` su Vercel). Manca l'aggancio sul prodotto creato dal negozio nel suo pannello, che oggi scrive dal browser. Senior: seo, lavoro t-6e2544, promesso entro il 2026-12-12.
 
 - **Pulsante «Genera il mio sito», aperto il 2026-12-09 23:20.** Online dal 2026-12-11 09:57, con le tabelle sul database vero dalle 2026-12-11 10:15. Resta da provare il primo sito vero di un negozio, con la firma di Nicola. Da aprire a parte: E-1 ed E-2. Fatto `sito.pulsante-genera`.
 

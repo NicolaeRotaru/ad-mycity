@@ -31,7 +31,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #348 — Metti su Vercel la chiave che fa avvisare Bing delle pagine nuove · ⏳ accodata 2026-12-11 12:24 · @seo
+### 🔴 #353 — Metti su Vercel la chiave che fa avvisare Bing delle pagine nuove · ⏳ accodata 2026-12-11 12:24 · @seo
 
 Oggi Bing scopre un prodotto nuovo di MyCity solo quando ripassa la mappa del sito, e la mappa non dice quando una pagina è cambiata. Il codice che avvisa Bing appena nasce una pagina è pronto nella richiesta mycity#442, in bozza. Per accenderlo servono due cose, in quest'ordine.
 - Primo: guarda che i controlli di GitHub sulla mycity#442 siano verdi. Le prove non hanno potuto girare nella sessione che l'ha scritta. Se sono verdi, togli la bozza e unisci: finché manca la chiave non cambia niente.
