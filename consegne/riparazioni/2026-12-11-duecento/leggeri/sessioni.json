@@ -1,0 +1,95 @@
+{
+ "regista": "session_015BmpnXiajzWaDorpNyMkV4",
+ "nota": "onda 3 della campagna = onda 1 di questa cartella; titoli D01-D11, nomi del programma R01-R11",
+ "sessioni": {
+  "R01": {
+   "id": "session_015BmpnWDp6n4EFXCjLcb86Q",
+   "titolo": "D01",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m01",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R02": {
+   "id": "session_015BmpnXKuz66uKKzxNEuuNW",
+   "titolo": "D02",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m02",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R03": {
+   "id": "session_015BmpnWMs38fuxbb3KcoaFE",
+   "titolo": "D03",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m03",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R04": {
+   "id": "session_015BmpnUsWRm6TDnru18H3Tv",
+   "titolo": "D04",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m04",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R05": {
+   "id": "session_015BmpnZBnPTnLYRvEex2MCp",
+   "titolo": "D05",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m05",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R06": {
+   "id": "session_015BmpnZdjbv9HjNxix6YN3Q",
+   "titolo": "D06",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m06",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R07": {
+   "id": "session_015BmpnY9b9uwCyEfhXKaYfS",
+   "titolo": "D07",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m07",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R08": {
+   "id": "session_015BmpnVT7mDDViYsi38DdCb",
+   "titolo": "D08",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m08",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R09": {
+   "id": "session_015BmpnXNZUkbJmKhaRpAjR6",
+   "titolo": "D09",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m09",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R10": {
+   "id": "session_015BmpnXNKb3n8c3nUj2Wpap",
+   "titolo": "D10",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m10",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  },
+  "R11": {
+   "id": "session_015BmpnZdumRrbo3PjVetJ9F",
+   "titolo": "D11",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-leggeri-m11",
+   "onda": 1,
+   "partenza": "aa6ec049c2629618a71ecf3e7e08e83b6da41591",
+   "aperta": "2026-12-11 23:44"
+  }
+ },
+ "collaudatori": {}
+}

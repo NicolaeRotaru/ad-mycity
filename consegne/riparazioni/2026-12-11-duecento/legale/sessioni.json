@@ -1,0 +1,15 @@
+{
+ "regista": "session_015BmpnXiajzWaDorpNyMkV4",
+ "sessioni": {
+  "G01": {
+   "id": "session_015BmpnXKYufGub7z4gFx6va",
+   "titolo": "G01",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-g01",
+   "onda": 3,
+   "partenza": "2fe60927d7ddab7af3195a7689093e20310cacb3",
+   "aperta": "2026-12-11 23:41",
+   "nota": "aperta senza ultracode: il prompt /effort ultracode non è più accettato da create_session; autorizzata dalla regia, collaudo in sessione separata"
+  }
+ },
+ "collaudatori": {}
+}

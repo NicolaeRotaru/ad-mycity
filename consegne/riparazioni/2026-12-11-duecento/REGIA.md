@@ -1,7 +1,7 @@
 ---
 tipo: quaderno-di-bordo
 campagna: 2026-12-11-duecento
-aggiornato: 2026-12-11 20:55
+aggiornato: 2026-12-11 23:50
 ad: session_015BmpnUrZdc8y6gYFW9ACsd (Nicola parla lì: fermate ed esiti con send_message, nei quattro blocchi)
 ---
 
@@ -58,6 +58,7 @@ Valgono sopra la skill, dove la stringono.
   partire la seconda onda». Spesi finora circa 374 $.
 - **Onda 2 dei normali: tetto 190 $** (stima della fermata 2: attesi circa 135 $, al massimo 190 $). Oltre, la regia
   si ferma e lo dice all'AD. Le voci sono 46 su 48 (le 45 della bozza più le 3 tolte da C01): circa 10 $ in più attesi.
+- **Onda 3 (strada A, Nicola 23:18): tetto 430 $.** 165 delicati leggeri, mai tentati: 126 nell'onda (D01-D11), 39 all'onda dopo, più il difetto legale (G01). Preventivo a regola 2 del 5/12: 126 × 0,25 = circa 32 chiusi; costo atteso circa 355 $ (2,63 $ a voce data come l'onda 1, più G01) → circa 11 $ a chiuso, sotto 12 $. Col tasso vero dell'onda 1 (75 su 142) circa 5 $.
 - Per figlia: riparatore 35 $, collaudatore 30 $, controllore 20 $, regia 60 $ per onda.
 - Fra un'onda e l'altra si va avanti **senza aspettare un «via»**. Nicola ha detto: «risolvine tantissime».
   Tre condizioni: costo per chiuso sotto 12 $, quota `allowed` senza overage, nessuna fermata della skill; se no, all'AD.
@@ -69,8 +70,9 @@ Valgono sopra la skill, dove la stringono.
 - mycity: integrazione `claude/gallant-babbage-b7k53y-duecento`, riparatori `…-mNN`. Titoli N.. normali, D.. delicati, G.. gravi; tag `riparazione-2026-12-11-duecento` e `onda-N-<ruolo>`.
 
 ## Il prossimo passo (della regista nuova)
-Leggi `normali/passaggio-regia-10.md`. L'onda 2 è chiusa: 7 voci si chiudono su 46, il sito unito è a 1ec81c9b con la verifica verde. La fermata 3 è all'AD: un chiuso è costato circa 23 $, sopra i 12 $, quindi si riparte solo con la scelta di Nicola. La regia che arriva deve avere il sito già collegato prima di partire. Fuori fino alle risposte di Nicola: tre firme, domande 5, 9, 11, 12, 20, 21, migrazioni (ad-mycity#1364).
-Passaggi di mano: regia 1 a 626 mila token, secondo a 272 mila, terzo a 377 mila, quarto a 412 mila, quinto a 324 mila, sesto a 268 mila, settimo a 265 mila, ottavo a 278 mila, nono a 283 mila (riaperta alle 20:31 per la fermata 3), decimo ferma senza il sito.
+Onda 3 aperta alle 23:44: G01 (il difetto legale, cartella `legale/`) e D01-D11 (i leggeri, cartella `leggeri/`, nomi del programma R01-R11, rami `…-duecento-leggeri-mNN`, partenza aa6ec049). I piani arrivano alla regia: approvarli contro la scheda. Sorveglianza ogni 30 minuti con `sorveglia.sh consegne/riparazioni/2026-12-11-duecento/leggeri 1`. Poi collaudi a catena (un collaudatore per 2-3 riparatori, senza ultracode; G01 con un collaudatore suo), unione nell'integrazione, verify, controllore. G01 e D01-D11 sono nati senza ultracode: `create_session` non accetta più un prompt che apre con «/». I riparatori leggono LEGGIMI e scheda dal clone di ad-mycity (prompt corti), non incollati nel primo messaggio: se uno non riesce a clonare, va mandato il testo.
+Fuori fino alle risposte di Nicola: tre firme, domande 5, 9, 11, 12, 20, 21, migrazioni (ad-mycity#1364).
+Passaggi di mano: regia 1 a 626 mila token, secondo a 272 mila, terzo a 377 mila, quarto a 412 mila, quinto a 324 mila, sesto a 268 mila, settimo a 265 mila, ottavo a 278 mila, nono a 283 mila (riaperta alle 20:31 per la fermata 3), decimo ferma senza il sito, undicesimo (questa) aperta alle 23:18.
 
 ## Fatto finora
 - 2026-12-11 10:15-12:55 onda 1: schede, R01-R10, collaudi K01-K04, voci che rompevano annullate. Rilettura dei delicati: 113 veri, 165 leggeri.
@@ -78,3 +80,4 @@ Passaggi di mano: regia 1 a 626 mila token, secondo a 272 mila, terzo a 377 mila
 - 17:00-19:40 regie quinto-ottavo: onda 2 divisa e aperta (R11-R13), revert delle voci già cadute, R11 collaudato da K05 (5 reggono, 4 parziali), R12 e R13 da K06 (R12: 3 reggono, 4 parziali; R13: 4 reggono, 2 rompono altro, 2 senza verdetto), passaggi 5-8.
 - 19:40-20:05 regia nono: K06 copiato e archiviato, K07 aperto per tre voci di R13, R11-R13 uniti senza conflitti con due revert (R13-010 seconda parte, R13-007), verify verde (19231 prove), C02 aperto, passaggio 9.
 - 20:31-20:55 regia nono riaperta: K07 e C02 letti, otto voci annullate col revert, verify verde su 1ec81c9b, onda 2: 7 chiuse su 46 per circa 166 $, fermata 3 all'AD, passaggio 10.
+- 23:18-23:50 regia undicesimo: sito collegato, main unito nel ramo della campagna (7 conflitti, tenute le due parti), perimetro dei 165 leggeri verde (nessuno già tentato), preventivo sotto 12 $ a chiuso, G01 aperta per il difetto legale, 126 leggeri divisi e D01-D11 aperti.
