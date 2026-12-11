@@ -181,4 +181,4 @@
 2026-12-11 12:24 · K04 · R06 a metà: 14 prove rimesse a 0, quattro revisori qa sulle 15 voci
 2026-12-11 12:23 · K02 secondo · ricollaudo di R02 (6fbd26a, valida-collaudo ✅): 001 rompe_altro al secondo collaudo, 003 parziale, 007 parziale (file altrui) · tre difetti nuovi minori · all'unione: revert dei commit di R02-001 · R08 in corso
 2026-12-11 12:24 · R10 · mandata la prova nuova di 002 (168 righe, md5 uguale) · salvata in serve-file-altrui/
-2026-12-11 12:26 · K02 secondo · ricollaudo di R08 (361f908, guardia ✅, valida-collaudo ✅): 012 e 005 reggono; 013, 014, 011 parziali (al secondo collaudo, restano aperte) · tre difetti nuovi minori · 13,46 $ · copiato in collaudi/K02.json · archiviato
+2026-12-11 12:26 · K02 secondo · ricollaudo di R08 (361f908, guardia ✅, valida-collaudo ✅): 012 e 005 reggono; 013, 014, 011 parziali (al secondo collaudo, restano aperte) · tre difetti nuovi minori · 14,41 $ a turno chiuso · copiato in collaudi/K02.json · archiviato
