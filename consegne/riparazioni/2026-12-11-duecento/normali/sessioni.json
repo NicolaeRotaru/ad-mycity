@@ -132,9 +132,10 @@
    "punta": "34d6ad82febc3ea6896d8a90a47149c2de92159e",
    "testa": "6384d877d865591f8650b948dd114f839596528e",
    "finita": true,
-   "costo_usd": 18.01,
+   "costo_usd": 19.19,
    "fine": "2026-12-11 18:14",
-   "nota": "5 riparati, 4 parziali, 4 serve_file_altrui, 2 non_fatto (005, 006: seconda caduta, a Nicola), 004 scelta di Nicola; guardia, referto e prova-unione verdi alle 18:16"
+   "nota": "5 riparati, 4 parziali, 4 serve_file_altrui, 2 non_fatto (005, 006: seconda caduta, a Nicola), 004 scelta di Nicola; guardia, referto e prova-unione verdi alle 18:16",
+   "archiviato": "2026-12-11 20:45"
   },
   "R12": {
    "id": "session_015BmpnVD3giJ3PyWMciyp77",
@@ -144,12 +145,13 @@
    "partenza": "2026-12-11 17:05",
    "base": "6fee797022bca92fb77e5642afdc0ebcdf23d6f4",
    "piano_approvato": "2026-12-11 17:12",
-   "costo_usd": 26.35,
+   "costo_usd": 28.27,
    "nota": "3 riparati, 4 parziali, 3 serve_file_altrui, 5 non_fatto col revert (a Nicola); 51c2b37 scritto da R12 senza subagente dopo un verify rosso; guardia e referto verdi alle 18:43 (regia ottavo)",
    "punta": "abc35427085711ef7f9f87809dbc7b391a68dd27",
    "testa": "51c2b3737117b5594b9c153fc49e906653b8383b",
    "finita": true,
-   "fine": "2026-12-11 18:43"
+   "fine": "2026-12-11 18:43",
+   "archiviato": "2026-12-11 20:45"
   },
   "R13": {
    "id": "session_015BmpnVTNeUcFuZR8RgqEfE",
@@ -159,12 +161,13 @@
    "partenza": "2026-12-11 17:05",
    "base": "6fee797022bca92fb77e5642afdc0ebcdf23d6f4",
    "piano_approvato": "2026-12-11 17:20",
-   "costo_usd": 26.53,
+   "costo_usd": 27.55,
    "nota": "6 riparati, 3 parziali che tengono i commit (004, 010, 007), 4 serve_file_altrui, 1 non_fatto, 1 scelta di Nicola; verify verde su b295fb7; guardia, referto e prova-unione verdi alle 18:49 (regia ottavo); dato a K06",
    "punta": "6cc8820c05029003a2129c384750ca8df3e37297",
    "testa": "b295fb726bbf534455887f8f00ee0767f7a6e79b",
    "finita": true,
-   "fine": "2026-12-11 18:49"
+   "fine": "2026-12-11 18:49",
+   "archiviato": "2026-12-11 20:45"
   }
  },
  "collaudatori": {
@@ -301,7 +304,8 @@
    "nota": "solo R13-001, R13-004, R13-005 (senza verdetto da K06); senza ultracode, tetto 15 $, al massimo 3 subagenti; verdetto 2d5cf8b: R13-001 rompe_altro (sito aperto da un collegamento: il freno blocca ogni aiutante), R13-004 parziale (giudizio pieno, non rompe), R13-005 regge; 2 nati minori; valida-collaudo verde alle 20:36",
    "verdetto": "2d5cf8b",
    "finita": true,
-   "costo_usd": 5.08
+   "costo_usd": 5.08,
+   "archiviato": "2026-12-11 20:45"
   }
  },
  "regista_prima": "session_015BmpnWcFiA5P1NKPp9d4Ft",
@@ -342,7 +346,8 @@
    "nota": "senza ultracode, tetto 20 $, al massimo 4 subagenti; verify della regia non rilanciato",
    "costo_usd": 10.88,
    "referto": "controlli/C02.json (ricevuto con send_message, 20:32)",
-   "esito": "7 voci rosse (R11-001, R11-012, R12-015, R13-003, R13-010 solo referto, R13-006 e R13-015 stesso commit), 3 nati minori, 41 file guardati su 54"
+   "esito": "7 voci rosse (R11-001, R11-012, R12-015, R13-003, R13-010 solo referto, R13-006 e R13-015 stesso commit), 3 nati minori, 41 file guardati su 54",
+   "archiviato": "2026-12-11 20:45"
   }
  },
  "integrazione_onda_1": "da72c34805e73a52564f633d2bf60900a3223767",
@@ -362,5 +367,5 @@
  "integrazione_onda_2": "de1deecb1d74d37da629c6ee30b686c7947773a9 (R11, R12, R13 uniti senza conflitti; revert 92b97c6a di 64dd777f e de1deecb di 31d2f562; verify verde: 3049 file, 19231 prove; spinta 20:00)",
  "regista_decimo": "session_015BmpnYfF74SoW4a1XXTvTv (aperta 20:05, add_repo del sito fermo su un permesso: non ha unito niente; la regia nono riaperta alle 20:31)",
  "regista_decimo_costo_usd": 0.37,
- "integrazione_onda_2_dopo_i_revert": "1ec81c9b (revert 318cf56c R13-001; b4595539 R13-006 e R13-015; 637ec253 R13-003; de5e5dee R12-015; 8b0c9aaa R11-012; 1ec81c9b R11-001; R13-010 tiene 4c374142 perché C02 dice che il codice regge). Verify in corso"
+ "integrazione_onda_2_dopo_i_revert": "1ec81c9b (revert 318cf56c R13-001; b4595539 R13-006 e R13-015; 637ec253 R13-003; de5e5dee R12-015; 8b0c9aaa R11-012; 1ec81c9b R11-001; R13-010 tiene 4c374142 perché C02 dice che il codice regge). verify verde: 3042 file, 19191 prove; spinta 20:50"
 }

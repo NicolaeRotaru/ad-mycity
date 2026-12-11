@@ -1,7 +1,7 @@
 ---
 tipo: quaderno-di-bordo
 campagna: 2026-12-11-duecento
-aggiornato: 2026-12-11 20:05
+aggiornato: 2026-12-11 20:55
 ad: session_015BmpnUrZdc8y6gYFW9ACsd (Nicola parla lì: fermate ed esiti con send_message, nei quattro blocchi)
 ---
 
@@ -69,12 +69,12 @@ Valgono sopra la skill, dove la stringono.
 - mycity: integrazione `claude/gallant-babbage-b7k53y-duecento`, riparatori `…-mNN`. Titoli N.. normali, D.. delicati, G.. gravi; tag `riparazione-2026-12-11-duecento` e `onda-N-<ruolo>`.
 
 ## Il prossimo passo (della regista nuova)
-Leggi `normali/passaggio-regia-9.md`. L'onda 2 è unita nel sito, al commit de1deecb, e la verifica completa è verde. Due voci di R13 sono annullate col revert: la seconda parte di R13-010 e R13-007. Mancano due verdetti: K07 giudica R13-001, 004 e 005, il controllore C02 guarda i 54 file dell'onda. Dopo vengono `applica`, gli archivi e la fermata 3. L'onda 2 è a circa 140 $ sui 190 del tetto, senza contare K07 e C02.
-Fuori fino alle risposte di Nicola: tre firme (prove comuni con un finto, rimessa a mano, contratto n8n), domande 5, 9, 11, 12, 20, 21, migrazioni (mycity#446, ad-mycity#1364).
-Passaggi di mano: regia 1 a 626 mila token, secondo a 272 mila, terzo a 377 mila, quarto a 412 mila, quinto a 324 mila, sesto a 268 mila, settimo a 265 mila, ottavo a 278 mila, nono a 283 mila.
+Leggi `normali/passaggio-regia-10.md`. L'onda 2 è chiusa: 7 voci si chiudono su 46, il sito unito è a 1ec81c9b con la verifica verde. La fermata 3 è all'AD: un chiuso è costato circa 23 $, sopra i 12 $, quindi si riparte solo con la scelta di Nicola. La regia che arriva deve avere il sito già collegato prima di partire. Fuori fino alle risposte di Nicola: tre firme, domande 5, 9, 11, 12, 20, 21, migrazioni (ad-mycity#1364).
+Passaggi di mano: regia 1 a 626 mila token, secondo a 272 mila, terzo a 377 mila, quarto a 412 mila, quinto a 324 mila, sesto a 268 mila, settimo a 265 mila, ottavo a 278 mila, nono a 283 mila (riaperta alle 20:31 per la fermata 3), decimo ferma senza il sito.
 
 ## Fatto finora
 - 2026-12-11 10:15-12:55 onda 1: schede, R01-R10, collaudi K01-K04, voci che rompevano annullate. Rilettura dei delicati: 113 veri, 165 leggeri.
 - 13:02-14:00 regia quarto: unione dei dieci rami senza conflitti, verify verde, controllore C01 sul sito unito: 3 voci rosse annullate col revert. Onda 1: 80 reggono su 142 (75 chiuse + 5 già a posto), 62 aperte, 99 nati minori, 374,02 $ (4,68 $ per voce che regge). Fermata 2 all'AD, passaggio 4.
 - 17:00-19:40 regie quinto-ottavo: onda 2 divisa e aperta (R11-R13), revert delle voci già cadute, R11 collaudato da K05 (5 reggono, 4 parziali), R12 e R13 da K06 (R12: 3 reggono, 4 parziali; R13: 4 reggono, 2 rompono altro, 2 senza verdetto), passaggi 5-8.
 - 19:40-20:05 regia nono: K06 copiato e archiviato, K07 aperto per tre voci di R13, R11-R13 uniti senza conflitti con due revert (R13-010 seconda parte, R13-007), verify verde (19231 prove), C02 aperto, passaggio 9.
+- 20:31-20:55 regia nono riaperta: K07 e C02 letti, otto voci annullate col revert, verify verde su 1ec81c9b, onda 2: 7 chiuse su 46 per circa 163 $, fermata 3 all'AD, passaggio 10.
