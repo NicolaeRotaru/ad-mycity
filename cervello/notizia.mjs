@@ -299,7 +299,7 @@ function tettoObbligatorio(registro) {
 export function regolaDalTesto(valore) {
   const t = String(valore ?? "");
   // «non sveglia più senza limite» dice il contrario (collaudo dell'11/12, m1): nel dubbio la regola più severa.
-  if (/\bnon\b[^.;:]*senza limit[ei]/i.test(t)) return REGOLA.totale;
+  if (/\b(non|nessuno|nessun)\b[^.;:]*senza limit[ei]/i.test(t)) return REGOLA.totale;
   return /senza limit[ei]/i.test(t) ? REGOLA.legame : REGOLA.totale;
 }
 
@@ -1397,7 +1397,7 @@ export async function comandoControlla(argv) {
       rottiFuori += 1;
       continue;
     }
-    esito.rossi.push(`il giro in sospeso ${x.rel} è rotto (${x.motivo}): un piano che non si legge non tiene rosso il suo giro. Rimettilo com'era con node cervello/notizia.mjs sospendi`);
+    esito.rossi.push(`il giro in sospeso ${x.rel} è rotto (${x.motivo}): un piano che non si legge non tiene rosso il suo giro. Rimettilo com'era (git restore ${x.rel}), oppure rifai il piano e mettilo da parte con node cervello/notizia.mjs sospendi`);
   }
   if (rottiFuori) nota += ` ⚠️ Fuori da questo ramo restano ${rottiFuori} giri in sospeso rotti: li vede \`node cervello/notizia.mjs controlla\`.`;
   if (flags.json) console.log(JSON.stringify({ ...esito, nota }, null, 2));
@@ -1455,8 +1455,16 @@ export async function comandoSospendi(argv) {
     if (!Array.isArray(vecchi)) throw new ErroreUso(`${rel(fileEsiti)} non è un elenco [{senior, esito}]: sistemalo a mano prima di aggiungere risposte`);
   }
   // Le risposte si uniscono: quelle già messe da parte restano, quella più nuova dello stesso senior vince.
+  // Una risposta nuova vuota non cancella quella buona di prima (ricollaudo dell'11/12).
+  const vuota = (e) => typeof e?.esito !== "string" || !e.esito.trim();
   const perSenior = new Map();
-  for (const e of [...vecchi, ...nuovi]) if (e && typeof e.senior === "string") perSenior.set(nomeSenior(e.senior), e);
+  for (const e of vecchi) if (e && typeof e.senior === "string") perSenior.set(nomeSenior(e.senior), e);
+  for (const e of nuovi) {
+    if (!e || typeof e.senior !== "string") continue;
+    const k = nomeSenior(e.senior);
+    if (vuota(e) && perSenior.has(k)) continue;
+    perSenior.set(k, e);
+  }
   const esiti = [...perSenior.values()];
   if (!(await scriviCondiviso(filePiano, piano)) || !(await scriviCondiviso(fileEsiti, esiti))) throw new ErroreUso("il giro in sospeso non è stato scritto (memoria in sola lettura o scrittura rifiutata)");
   const mancano = [...new Set(piano.svegliare.map((c) => nomeSenior(c?.senior ?? "")).filter(Boolean))].filter((s) => !perSenior.has(s));

@@ -195,6 +195,8 @@ scrive; vero scrive UNA riga e chiama il 28 con `fonte:"sveglia"`; coda illeggib
   la firma è il giorno di Roma, quindi al massimo una sveglia al giorno. Senza chiave o senza token nessun segnale.
 - **Pilota:** il gruppo di prova passa da 5 a 7 (più operatore-automazioni e release-manager).
 - **Costo:** il conto di 7 sveglie al giorno contava solo i padroni. Col giro della notizia ogni sveglia può svegliare
-  da 2 a 10 senior (prova a secco dell'11/12, con la parola comune esclusa). Il conto vero si rifà prima del «vero».
+  da 2 a 10 senior per lavoro (prova a secco dell'11/12, con la parola comune esclusa). Il ricollaudo dell'11/12 ha
+  misurato 9-10 senior con un lavoro, 19 con due lavori nella stessa sveglia, 36 con quattro: il giorno peggiore sta
+  fra 5,7 milioni (misurato) e circa 10 milioni di token (stima, non misurata). Il conto vero si rifà prima del «vero».
 - **Prove:** `pannello/src/lib/ufficio-sveglia.test.mts` (AR-1443, AR-1444, finestra, riga dell'evento letta da
   `leggiEvento`, padrone non frenato due volte, sito cambiato, flusso in errore); N8N `flussi/test/28c-sveglia-senior.test.mjs`.

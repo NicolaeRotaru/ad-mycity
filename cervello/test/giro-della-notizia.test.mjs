@@ -1155,6 +1155,7 @@ test("la regola si legge dal testo del fatto: «senza limite» vuol dire legame 
   // AR-1454 (collaudo dell'11/12, m1): un testo che dice il contrario non deve passare per legame vero.
   assert.equal(regolaDalTesto("L'AD non sveglia più senza limite: tetto di 8 su tutti."), REGOLA.totale);
   assert.equal(regolaDalTesto("Da oggi non si sveglia nessuno senza limiti, mai."), REGOLA.totale);
+  assert.equal(regolaDalTesto("Nessuno si sveglia senza limite."), REGOLA.totale);
   assert.equal(regolaDalTesto(TETTO_FATTO.valore), REGOLA.totale);
   assert.equal(regolaDalTesto(undefined), REGOLA.totale, "nel dubbio la regola più severa");
   assert.equal(tettoDalRegistro({ fatti: [tettoLegame()] }), 8, "il testo nuovo dice ancora il tetto");
@@ -1467,6 +1468,9 @@ test("AR-1452 · sospendi: il giro a metà prende il nome della notizia, non sov
     assert.equal(r.corri("sospendi", "--piano", join(dir, `n-${a.impronta}-piano.json`), "--esiti", r.scrivi("eA2.json", [{ senior: "gamma", esito: "Ho scritto al negozio dell'ordine 42." }])).status, 0);
     const esiti = JSON.parse(readFileSync(join(dir, `n-${a.impronta}-esiti.json`), "utf8"));
     assert.deepEqual(esiti.map((e) => e.senior).sort(), ["beta", "gamma"]);
+    // Una risposta nuova vuota non cancella quella buona di prima.
+    assert.equal(r.corri("sospendi", "--piano", join(dir, `n-${a.impronta}-piano.json`), "--esiti", r.scrivi("eA3.json", [{ senior: "beta", esito: "  " }])).status, 0);
+    assert.match(JSON.parse(readFileSync(join(dir, `n-${a.impronta}-esiti.json`), "utf8")).find((e) => e.senior === "beta").esito, /ordine 42/);
     // E con quei due file il giro si chiude: il freno torna verde.
     assert.equal(r.corri("chiudi", "--piano", join(dir, `n-${a.impronta}-piano.json`), "--esiti", join(dir, `n-${a.impronta}-esiti.json`)).status, 0);
     assert.equal(r.corri("controlla").status, 0);
@@ -1513,7 +1517,7 @@ test("AR-1452 e AR-1455 · --dal-ramo confronta i giri in sospeso per notizia: u
     assert.match(ancora.stdout, /«ordine-fermo:42» era in sospeso sulla base/);
     // Un piano rotto nella cartella è rosso; lo stesso piano rotto già sulla base resta una nota.
     writeFileSync(join(dir, "n-rotto-piano.json"), "{ non è json");
-    assert.match(r.corri("controlla", "--dal-ramo", "--base", "main").stdout, /n-rotto-piano\.json è rotto \(non è JSON\)/);
+    assert.match(r.corri("controlla", "--dal-ramo", "--base", "main").stdout, /n-rotto-piano\.json è rotto \(non è JSON\).*git restore/);
     writeFileSync(join(dir, "n-evento-senza-impronta-piano.json"), JSON.stringify({ fatti: [], svegliare: [], evento: { chiave: "x" } }));
     assert.match(r.corri("controlla").stdout, /n-evento-senza-impronta-piano\.json è rotto \(il cambiamento non ha l'impronta della sua notizia\)/);
   } finally {

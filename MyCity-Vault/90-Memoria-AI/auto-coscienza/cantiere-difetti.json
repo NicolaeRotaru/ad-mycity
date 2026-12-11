@@ -33224,7 +33224,7 @@
         "tipo": "umano",
         "nota": "La prova va scritta con la riparazione: una card spostata in archivio fra piano e chiudi, e il giro che si chiude con la risposta."
       },
-      "impatto_crescita": "nessuno diretto"
+      "impatto_crescita": "basso"
     },
     {
       "id": "AR-1449",
@@ -33245,7 +33245,7 @@
         "tipo": "umano",
         "nota": "La prova va scritta con la riparazione: sveglia del sito di 30 ore fa e commit vecchi che non devono tornare."
       },
-      "impatto_crescita": "nessuno diretto"
+      "impatto_crescita": "basso"
     },
     {
       "id": "AR-1450",
@@ -33257,7 +33257,7 @@
       "nato": "2026-12-11 21:05",
       "origine": "collaudo lente A dell'ingresso unico, 11/12/2026 21:00, su 2fd8c19 (tech, mutazioni in un worktree)",
       "dove": "cervello/test/giro-della-notizia.test.mjs, pannello/src/lib/ufficio-sveglia.test.mts, N8N flussi/test/28c-sveglia-senior.test.mjs",
-      "descrizione": "Il collaudo ha rotto il codice in 47 punti: 32 diventano rossi. Restano verdi, cioè senza prova, N1 (varianti di «senza limite»), N4 (storia muta senza regola severa), N6 e N7 (legame card o lavoro su un altro argomento), N17 (chiudi con più di 8 obbligatori), N18 (seguito coi mancati facoltativi), P6 (lavoro riaperto durante una sveglia), P9 (in_attesa trattato come finito), X2 (il 28c che esclude sé stesso: il banco non ha $workflow), X4 (spazi in ESCLUDI_FLUSSI), X5 (ORE_FALLITI), X7 (stato 200), X8 (workflowId numerico). Il codice di oggi fa giusto in tutti i casi: provati a mano.",
+      "descrizione": "Il collaudo ha rotto il codice in 47 punti: 32 diventano rossi. Restano verdi, cioè senza prova, N1 (varianti di «senza limite»), N4 (storia muta senza regola severa), N6 e N7 (legame card o lavoro su un altro argomento), N17 (chiudi con più di 8 obbligatori), N18 (seguito coi mancati facoltativi), P6 (lavoro riaperto durante una sveglia), P9 (in_attesa trattato come finito), X2 (il 28c che esclude sé stesso: il banco non ha $workflow), X4 (spazi in ESCLUDI_FLUSSI), X5 (ORE_FALLITI), X7 (stato 200), X8 (workflowId numerico). Il codice di oggi fa giusto in tutti i casi: provati a mano. Il ricollaudo dell'11/12 ne ha aggiunti due: legamiNonVeri senza le parole sicure (dà al massimo un rifiuto falso al chiudi) e il seguito sospeso senza il suffisso «-seguito».",
       "impatto": "Se uno di quei punti si rompe domani, nessuna prova se ne accorge.",
       "causa_radice": "Le prove coprono i casi principali e non le varianti.",
       "fix_proposto": "Una prova per ognuno dei tredici casi, ognuna rotta apposta prima di consegnarla.",
@@ -33266,7 +33266,7 @@
         "tipo": "umano",
         "nota": "Si chiude quando le tredici mutazioni del referto diventano rosse."
       },
-      "impatto_crescita": "nessuno diretto"
+      "impatto_crescita": "basso"
     },
     {
       "id": "AR-1451",
@@ -33287,7 +33287,7 @@
         "tipo": "umano",
         "nota": "La prova va scritta con la riparazione: un esito di soli U+200B rifiutato."
       },
-      "impatto_crescita": "nessuno diretto"
+      "impatto_crescita": "basso"
     },
     {
       "id": "AR-1452",
@@ -33309,7 +33309,7 @@
       "verifica": {
         "comando": "node --test cervello/test/giro-della-notizia.test.mjs"
       },
-      "impatto_crescita": "nessuno diretto",
+      "impatto_crescita": "indiretto: un cambiamento notato e mai chiuso lascia senza notizia i senior che lavorano sui negozi",
       "nota_fix": "Riparato l'11/12/2026 21:10 nello stesso lotto, prima del merge: nuovo comando notizia.mjs sospendi (nome n-<impronta>, rifiuta un piano diverso, unisce le risposte per senior, rifiuta un giro già chiuso o un piano toccato a mano); controlla --dal-ramo legge i giri in sospeso della base con git ls-tree e li confronta per impronta, e una cartella con un piano non committato non passa più per «main stesso». Passo 9 della sveglia, punto 11d della routine e MANUALE ora usano sospendi. Le prove «sospendi: …» e «--dal-ramo confronta i giri in sospeso per notizia…» sono rosse col codice di prima (rifatto il caso del collaudo: B copiato sopra A)."
     },
     {
@@ -33333,7 +33333,7 @@
         "tipo": "umano",
         "nota": "La prova sta nel repo N8N: node --test flussi/test/28c-sveglia-senior.test.mjs (rossa col codice di prima: 2 prove con la firma vecchia, 1 senza l'esclusione di retry). Rifatta la simulazione di 48 ore del collaudo con la firma nuova: 1 sveglia al giorno per lo stesso guasto, il passaggio a operations parte alle 12:07."
       },
-      "impatto_crescita": "nessuno diretto",
+      "impatto_crescita": "indiretto: un guasto solo ferma gli altri lavori del giorno, compresi quelli vicini alla cassa",
       "nota_fix": "Riparato l'11/12/2026 20:55 nel ramo claude/adoring-carson-1mads0 del repo N8N, prima del merge."
     },
     {
@@ -33354,7 +33354,7 @@
       "verifica": {
         "comando": "node --test cervello/test/giro-della-notizia.test.mjs"
       },
-      "impatto_crescita": "nessuno diretto",
+      "impatto_crescita": "basso",
       "nota_fix": "Riparato l'11/12/2026 21:10: con un «non» prima di «senza limite» nella stessa frase la regola è quella severa (sul totale). Prova nella «la regola si legge dal testo del fatto…», rossa togliendo la riga."
     },
     {
@@ -33375,7 +33375,7 @@
       "verifica": {
         "comando": "node --test cervello/test/giro-della-notizia.test.mjs"
       },
-      "impatto_crescita": "nessuno diretto",
+      "impatto_crescita": "basso",
       "nota_fix": "Riparato l'11/12/2026 21:10 con pianoInSospeso: un piano rotto dice perché ed è rosso; con --dal-ramo lo stesso file rotto già sulla base resta una nota. Prova nella «--dal-ramo confronta i giri in sospeso per notizia…»."
     },
     {
@@ -33397,8 +33397,50 @@
         "tipo": "umano",
         "nota": "Nicola legge il costo rifatto nella card 338 prima di «ok 338 vero». Le parole delle istruzioni le controlla la prova «le istruzioni della sveglia…» di pannello/src/lib/ufficio-sveglia.test.mts."
       },
-      "impatto_crescita": "nessuno diretto",
+      "impatto_crescita": "indiretto: decide se Nicola firma la sveglia vera su un costo giusto",
       "nota_fix": "Riparato l'11/12/2026 21:10: card 338 e SPEC col costo misurato (circa 10 senior a sveglia, fino a 5,7 milioni di token nel giorno peggiore); passi 2, 8 e 9 riscritti; il motivo del tetto di 3 senior per compito ora dice che conta i padroni, non il costo."
+    },
+    {
+      "id": "AR-1457",
+      "nato_come": "scoperta",
+      "nato_da": "referto del ricollaudo dell'11/12/2026 (riassunto nella PR dell'ingresso unico)",
+      "titolo": "Una parola usata da un solo reparto può far scendere il suo legame vero fra i facoltativi",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 21:50",
+      "origine": "ricollaudo dell'ingresso unico (lenti A e B), 11/12/2026, su e97c1df (tech, collaudatore nuovo)",
+      "dove": "cervello/notizia.mjs paroleDelLegame (SOGLIA_LEGAME assoluta)",
+      "descrizione": "La parola è comune se compare in più di 5 card o lavori, di chiunque siano. «errore» sta in 7 card della coda vera, e tutte quelle con un padrone sono di builder-automazioni: per lui è un legame vero, ma la soglia la tratta come parola comune, e builder-automazioni scende fra i facoltativi, dentro il tetto di 8.",
+      "impatto": "Un senior col legame vero potrebbe restare fuori se i facoltativi sono già 8; nei casi veri provati si è svegliato lo stesso.",
+      "causa_radice": "La soglia conta le card, non i reparti che le hanno.",
+      "fix_proposto": "Comune = compare nelle card di più di N reparti diversi, non in più di 5 card.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova va scritta con la riparazione: sette card di un solo reparto su una parola, e quel reparto resta legame vero."
+      },
+      "impatto_crescita": "basso"
+    },
+    {
+      "id": "AR-1458",
+      "nato_come": "scoperta",
+      "nato_da": "referto del ricollaudo dell'11/12/2026 (riassunto nella PR dell'ingresso unico)",
+      "titolo": "Il piano della notizia stampato in una pipe si tronca dopo 64 KB",
+      "gravita": "minore",
+      "stato": "aperto",
+      "nato": "2026-12-11 21:50",
+      "origine": "ricollaudo dell'ingresso unico (lenti A e B), 11/12/2026, su e97c1df (tech, collaudatore nuovo)",
+      "dove": "cervello/notizia.mjs, ultima riga: main(...).then((c) => process.exit(c))",
+      "descrizione": "Con piano --json dentro una pipe l'uscita si ferma a 65.536 byte: process.exit chiude il processo prima che lo stdout finisca di scrivere. C'era già prima di questo lotto (su 5912c88). Il piano salvato con --salva non ha il problema.",
+      "impatto": "Chi legge il piano da una pipe riceve un JSON tagliato; le istruzioni usano --salva, quindi oggi non capita nel lavoro normale.",
+      "causa_radice": "process.exit subito dopo una scrittura grande su una pipe.",
+      "fix_proposto": "Usare process.exitCode = c invece di process.exit(c), o aspettare lo svuotamento dello stdout.",
+      "dimensione": "robustezza-errori",
+      "verifica": {
+        "tipo": "umano",
+        "nota": "La prova va scritta con la riparazione: piano --json di più di 64 KB letto da una pipe e analizzato come JSON."
+      },
+      "impatto_crescita": "basso"
     }
   ],
   "meta": {
