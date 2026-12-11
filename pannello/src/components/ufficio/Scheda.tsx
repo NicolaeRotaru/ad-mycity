@@ -70,7 +70,7 @@ export default function Scheda({ nome, profilo, lettera, serie, giorni, dove, on
   const H = serie.slice(-30);
   const G = giorni.slice(-30);
   const nAtt = H.reduce((a, b) => a + b, 0);
-  const testoAtt = !H.length ? "dato da collegare" : nAtt ? `${nAtt} esiti in 30 giorni` : "nessun esito in 30 giorni";
+  const testoAtt = !H.length ? "dato da collegare" : nAtt ? `${nAtt} ${nAtt === 1 ? "traccia" : "tracce"} di lavoro in 30 giorni` : "nessuna traccia in 30 giorni";
   return (
     <div className="flex flex-col gap-[16px]" aria-label={`La scheda di ${nome}`}>
       {/* Il nome ha tutta la riga accanto alla faccia: lo stato scende sotto, così un nome lungo non si spezza
