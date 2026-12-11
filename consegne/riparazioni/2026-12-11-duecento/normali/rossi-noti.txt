@@ -57,3 +57,5 @@ ramo R13 claude/gallant-babbage-b7k53y-duecento-m13
 ferma R12 e42d7d1
 finita R11
 ferma R13 68984c9
+ramo K05 claude/gallant-babbage-b7k53y-duecento-k05
+finita K05
