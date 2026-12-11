@@ -168,7 +168,9 @@
 2026-12-11 12:11 · R04 · giro su 007 (testo che contraddice l'offerta della pagina)
 2026-12-11 12:11 · R09-005 · parziale al secondo collaudo: resta aperta con la nota (niente terzo giro senza Nicola)
 2026-12-11 12:12 · AD · mandate le due falle riservate di K03 (solo chat) e la nota sul freno di SendMessage
+2026-12-11 12:14 · K02 secondo · ricollaudo di R05 (4,47 $): 012 regge, 009 parziale al secondo collaudo, resta aperta · verdetto 9642185 sul ramo -k02
+2026-12-11 12:15 · R08 · giro chiuso (13,87 $) · guardia ✅ · referto ✅ · ricollaudo di 012 013 014 011 005 a K02 secondo
+2026-12-11 12:15 · AD · «Regia terzo» nata (session_015BmpnZcYfABA6mDDCMAE8c); la soglia dei 250 mila resta
 2026-12-11 12:17 · regia · passa a session_015BmpnZcYfABA6mDDCMAE8c (Regia terzo) · avvisati Regia secondo, R03 R04 R08 R10 K02 secondo K03 K04
-2026-12-11 12:19 · R08 · giro chiuso · guardia ✅ · referto ✅ 15 voci (12 riparate, 1 parziale, 2 file altrui) · ricollaudo a K02 secondo
 2026-12-11 12:19 · R10 · finita · guardia ✅ · referto ✅ 12 voci (9 riparate, 3 file altrui) · dato a K04 dopo R06
 2026-12-11 12:19 · K03 · ha aperto K03 2.0 (session_015BmpnZRtTQZ5hbs7PM4YsE) per i ricollaudi di R03 e R04

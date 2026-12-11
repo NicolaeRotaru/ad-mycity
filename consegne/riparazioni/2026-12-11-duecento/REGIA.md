@@ -77,4 +77,4 @@ Leggi `normali/passaggio-regia-2.md`: stato di ogni sessione, decisioni prese, p
 
 ## Fatto finora
 - 2026-12-11 10:15-10:28 schede, N01-N10 aperte, piani approvati. Rilettura dei delicati: 113 veri, 165 leggeri.
-- 11:52 sei riparatori finiti, tre in giro di correzione, K01 e K02 archiviati (stima_usd onda 1: 500). 12:14 regia secondo: R03, R06 e i giri di R02 e R05 consegnati; K03 finito; K02 secondo e K04 aperti; passaggio 2 scritto.
+- 11:52 sei riparatori finiti, tre in giro di correzione, K01 e K02 archiviati (stima_usd onda 1: 500). Alle 12:14 la regia secondo passa la mano. R03 e R06 hanno consegnato, e così i giri di R02 e R05. K03 ha finito. Sono aperti K02 secondo e K04.

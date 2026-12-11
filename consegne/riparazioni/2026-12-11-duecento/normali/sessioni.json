@@ -90,8 +90,8 @@
    "punta": "2ab7dc69b4aa5f02d142f495c7aed4b8173c7a70",
    "testa": "72052fb8d1f3390f7f6f1d404fc84fb1a7329ad9",
    "finita": true,
-   "giro_correzione": "chiuso 12:15, ricollaudo a K02 secondo",
-   "costo_referto_usd": 13.87
+   "costo_usd": 13.87,
+   "giro_correzione": "chiuso 12:09, ricollaudo a K02 secondo"
   },
   "R09": {
    "id": "session_015BmpnWduRzpqhsUjRxf1Vz",
@@ -167,7 +167,9 @@
     "R08"
    ],
    "titolo": "K02 secondo",
-   "nota": "ricollaudo dei giri di correzione, riparte da collaudi/K02.json"
+   "nota": "ricollaudo dei giri di correzione, riparte da collaudi/K02.json",
+   "verdetto_R05": "964218566cd2858adfa4f1de67fe0981ce4cf042",
+   "costo_usd": 4.47
   },
   "K04": {
    "id": "session_015BmpnXUqFXD3peSBQarFZY",
