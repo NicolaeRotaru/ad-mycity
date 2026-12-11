@@ -213,8 +213,9 @@ I senior non sono solisti: sono una **squadra** che si aiuta. Tuo compito come A
   la risposta a `node cervello/colleghi.mjs estrai --da <senior> <file>`, svegli i colleghi (insieme se i pezzi sono
   indipendenti) e riprendi il senior con SendMessage portandogli i loro pezzi. **Si legge solo la riga del modello,
   una riga per collega:** `🤝 CHIEDO A: @collega · cosa serve · dove consegnarlo` (o col trattino lungo). Sotto la riga non
-  si legge niente: un elenco, un nome senza @, i due punti, un secondo collega sulla stessa riga non svegliano nessuno ed
-  escono fra gli scarti col motivo, uno per riga. Leggili: uno scarto è un collega
+  si legge niente: un elenco, un nome senza @, la @ staccata o fra parentesi, i due punti, un secondo collega sulla stessa
+  riga, un esempio dentro un blocco di codice non svegliano nessuno ed escono fra gli scarti col motivo, uno per riga.
+  Fuori dalla chiusura una citazione in prosa («ne ho parlato con @finanza») non dà avviso. Leggili: uno scarto è un collega
   da svegliare (riscrivi la riga e rilancia `estrai`) o un avviso da ignorare. *Solo testo:* nessun freno controlla
   che tu lo faccia, e una richiesta lasciata cadere è il buco dei 6 passaggi su 7 (`turno-senior.mjs --handoff`).
 - **Le squadre** si ricalcolano dopo aver cambiato un mansionario: `node cervello/colleghi.mjs squadre` dice quante

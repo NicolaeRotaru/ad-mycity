@@ -24,7 +24,7 @@
 
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
-import { mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -449,9 +449,10 @@ await prova("l'elenco sotto la riga è un avviso per riga; il punto dopo il nome
   assert.deepEqual(leggi("🤝\uFE0F CHIEDO A: @lettore · grafica · x.md").valide.map((v) => v.senior), ["lettore"]);
 });
 
-await prova("il fuzz che sa cosa ha scritto: su 3000 testi a caso si sveglia esattamente chi è chiesto nella forma del modello, e ogni riga con un collega non letta ha il suo avviso", () => {
-  // Il generatore tiene l'intento di ogni riga: le regole non usano le espressioni del lettore (settimo collaudo:
-  // il fuzz di prima copiava le regole del codice e contava la copertura per nome, non per riga).
+await prova("il fuzz che sa cosa ha scritto: su 3000 testi a caso si sveglia esattamente chi è chiesto nella forma del modello, e ogni riga che deve avere un avviso lo ha", () => {
+  // Gli avvisi attesi vengono da quello che il generatore SA di aver scritto, riga per riga, non dalle espressioni
+  // del lettore (settimo e ottavo collaudo: il fuzz di prima copiava FORMA e la regola della @ in testa, e non
+  // pretendeva mai l'avviso sotto la riga «CHIEDO A»).
   const parco = parcoFinto;
   const TETTO = 5;
   let seme = 7;
@@ -462,61 +463,89 @@ await prova("il fuzz che sa cosa ha scritto: su 3000 testi a caso si sveglia esa
   const veri = new Set(["lettore", "scrittore", "libero", "largo"]); // capo è chi chiede
   const cose = ["grafica", "il claim", "testo e logo", "nessuno sconto oltre il 10%"];
   const teste = ["🤝 CHIEDO A:", "  🤝 CHIEDO A:", "🤝 **CHIEDO A:**", "- 🤝 CHIEDO A:", "1. 🤝 CHIEDO A:", "🤝 CHIEDO A —", "CHIEDO A:", "🤝 chiedo a:", "**🤝 CHIEDO A:**"];
-  const testeStorte = ["> 🤝 CHIEDO A:", "| 🤝 CHIEDO A |", "🤝 Collaborazione:", "🤝 CHIEDO A"];
-  const giuste = (n, c) => [`@${n} · ${c} · x.md`, `@${n} · ${c}`, `@${n} — ${c}`, `**@${n}** · ${c}`, `_@${n}_ · ${c}`, `@${n}. · ${c}`, `@${n}) — ${c} — y.md`];
-  const storte = (n, c) => [`${n} · ${c}`, `@${n}: ${c}`, `@${n} - ${c}`, `@${n}, ${c}`, `${n}: ${c}`, `@${n}`, `@${n} ${c}`, `${n} — ${c}`, `@${n} ·`, "nessuno", "(nessuno)", "per ora nessuno", `nessuno (ho sentito @${n})`, `non serve nessuno, ho già sentito @${n}:`, "", `la grafica la fa @${n} · x.md`];
+  // le teste storte che dicono «CHIEDO A» hanno sempre il loro avviso; «🤝 Collaborazione:» solo se nomina un collega
+  const testeStorte = [["> 🤝 CHIEDO A:", true], ["| 🤝 CHIEDO A |", true], ["🤝 Collaborazione:", false], ["🤝 CHIEDO A", true]];
+  const giuste = (n, c) => [`@${n} · ${c} · x.md`, `@${n} · ${c}`, `@${n} — ${c}`, `**@${n}** · ${c}`, `_@${n}_ · ${c}`, `@${n}. · ${c}`, `@${n}) — ${c} — y.md`, `(@${n} · ${c})`];
+  // le forme storte, ognuna col suo intento: «nessuno» (avviso solo se cita un collega vero) o una richiesta storta
+  // (avviso sempre, sotto una testa giusta); «at» dice se il generatore ha scritto il collega con la @, anche storpiata
+  const storte = (n, c) => [
+    ...[`${n} · ${c}`, `${n}: ${c}`, `${n} — ${c}`].map((t) => ({ t, at: false })),
+    ...[`@${n}: ${c}`, `@${n} - ${c}`, `@${n}, ${c}`, `@${n}`, `@${n} ${c}`, `@${n} ·`, `la grafica la fa @${n} · x.md`, `@<${n}> · ${c}`, `@ ${n} · ${c}`, `@[${n}] · ${c}`].map((t) => ({ t, at: true })),
+    { t: "", at: false }, { t: `@ · ${c}`, at: false }, { t: "@", at: false },
+    ...["nessuno", "(nessuno)", "per ora nessuno"].map((t) => ({ t, nessuno: true, at: false })),
+    ...[`nessuno (ho sentito @${n})`, `non serve nessuno, ho già sentito @${n}:`].map((t) => ({ t, nessuno: true, at: true })),
+  ].map((x) => ({ ...x, n }));
   const pezzo = () => pick(["@" + pick(nomi), pick(nomi), "_@" + pick(nomi) + "_", "**@" + pick(nomi) + "**", "·", " · ", " — ", " - ", ":", ";", ",", "grafica", "x.md", "nessuno", "—", "**", ".", ")", "(", "#Piacenza", "⏳", "✅", "→"]);
-  const sparsa = () => caso() < 0.5 ? pick([...giuste(pick(nomi), pick(cose)), ...storte(pick(nomi), pick(cose))]) : Array.from({ length: 1 + Math.floor(caso() * 6) }, pezzo).join(" ");
   const inMezzo = ["   #Piacenza #NataleAPiacenza", "  ⏳ entro venerdì", "⏳ entro venerdì", "✅ FATTO: bozza", "**Dettagli tecnici**", "## Note", "Già consultati:", "Se avanza tempo:", "---", "   Serve prima di stampare.", "🙋 SERVE DA NICOLA: niente", "SERVE DA NICOLA: niente", "  - Prenotazioni: 12", "Nota: la grafica l'ha fatta @lettore"];
-  const segni = (l) => l.replace(/\*\*|__/g, "").replace(/(^|[\s(|])_(?=@)/g, "$1").replace(/(@[a-z0-9-]+)_/g, "$1");
-  const inTesta = (l) => /^\s*(?:>\s*)?(?:(?:[-*+•]|\d+[.)])\s+)?(?:[✅📈🧠⏳🔎🙋🤝]️?\s*)?@([a-z0-9][a-z0-9-]*[a-z0-9])(?![a-z0-9-])/iu.exec(segni(l))?.[1]?.toLowerCase();
-  const forme = (l) => [...segni(l).matchAll(/(?<![\w@.\/-])@([a-z0-9][a-z0-9-]*[a-z0-9])(?![a-z0-9-])[.,;!?)\]]*\s*(?:·|[—–](?=\s))/gi)].map((m) => m[1].toLowerCase());
-  const nominati = (l) => [...segni(l).matchAll(/(?<![\w@.\/-])@([a-z0-9][a-z0-9-]*[a-z0-9])(?![a-z0-9-])/gi)].map((m) => m[1].toLowerCase());
-  let sveglie = 0, avvisiAttesi = 0;
+  const elenchi = ["- ", "* ", "• ", "1. ", "2) ", "   ", "", "  - "];
+  // le righe subito sotto una riga «CHIEDO A», rientrate, che nominano un collega in prosa: il loro avviso è dovuto
+  const sottoA = ["per il margine sentirei", "la foto la fa", "ho già sentito", "se serve, anche", "e poi"];
+  const sottoB = ["domani", "", "(per conoscenza)", "a parte"];
+  const conti = { sveglie: 0, nonLette: 0, secondo: 0, storte: 0, fuori: 0, sotto: 0 };
   for (let n = 0; n < 3000; n++) {
     const righe = [];
-    const intento = []; // per ogni riga: {giusta, senior} se è una riga «CHIEDO A» nella forma giusta
-    const storta = new Map(); // righe «CHIEDO A» storte: {testaGiusta, corpo}
+    const deve = []; // per ogni riga: la categoria se il generatore sa che deve avere il suo avviso
+    const intento = []; // per ogni riga «CHIEDO A» giusta: il collega chiesto
+    let primaEraChiedo = false;
     for (let j = 1 + Math.floor(caso() * 10); j > 0; j--) {
       const x = caso();
-      if (x < 0.3) { const s = pick(nomi), c = pick(cose); let r = `${pick(teste)} ${pick(giuste(s, c))}`; if (caso() < 0.15) r += ` ; @${pick(nomi)} · altro`; intento[righe.length] = s; righe.push(r); }
-      else if (x < 0.45) { const giusta = caso() < 0.5, testa = pick(giusta ? teste : testeStorte), corpo = pick(storte(pick(nomi), pick(cose))); storta.set(righe.length, { giusta, testa, corpo }); righe.push(`${testa} ${corpo}`.trimEnd()); }
-      else if (x < 0.55) righe.push("");
+      const k = righe.length;
+      const eraChiedo = primaEraChiedo;
+      primaEraChiedo = false;
+      if (eraChiedo && x < 0.3) {
+        const s = pick(nomi);
+        righe.push(`   ${pick(sottoA)} @${s} ${pick(sottoB)}`.trimEnd());
+        if (veri.has(s)) deve[k] = "sotto";
+      } else if (x < 0.3) {
+        const s = pick(nomi), c = pick(cose);
+        let r = `${pick(teste)} ${pick(giuste(s, c))}`;
+        let altro = null;
+        if (caso() < 0.15) { altro = pick(nomi); r += ` ; @${altro} · altro`; }
+        intento[k] = { s, altro };
+        righe.push(r);
+        primaEraChiedo = true;
+      } else if (x < 0.45) {
+        const st = pick(storte(pick(nomi), pick(cose)));
+        if (caso() < 0.5) {
+          righe.push(`${pick(teste)} ${st.t}`.trimEnd());
+          if (st.nessuno ? st.at && veri.has(st.n) : true) deve[k] = "storte";
+        } else {
+          const [testa, diceChiedo] = pick(testeStorte);
+          righe.push(`${testa} ${st.t}`.trimEnd());
+          if (diceChiedo || (st.at && veri.has(st.n))) deve[k] = "storte";
+        }
+        primaEraChiedo = true;
+      } else if (x < 0.55) righe.push("");
       else if (x < 0.7) righe.push(pick(inMezzo));
-      else righe.push(`${pick(["- ", "* ", "• ", "1. ", "2) ", "   ", "", "  - "])}${sparsa()}`);
+      else if (x < 0.82) {
+        // una richiesta nella forma del modello fuori dalla riga «CHIEDO A»: non si legge, ha sempre il suo avviso
+        const s = pick(nomi);
+        righe.push(`${pick(elenchi)}${pick(giuste(s, pick(cose)))}`);
+        if (veri.has(s)) deve[k] = "fuori";
+      } else righe.push(`${pick(elenchi)}${Array.from({ length: 1 + Math.floor(caso() * 6) }, pezzo).join(" ")}`);
     }
     const testo = righe.join("\n");
     const r = leggi(testo);
-    // ③ chi deve svegliarsi, calcolato dal generatore: in ordine, senior vero, non doppione, dentro il tetto
+    // chi deve svegliarsi, calcolato dal generatore: in ordine, senior vero, non doppione, dentro il tetto
     const attesi = [];
-    for (let k = 0; k < righe.length; k++) {
-      const s = intento[k];
-      if (s && veri.has(s) && !attesi.includes(s) && attesi.length < TETTO) attesi.push(s);
-    }
-    assert.deepEqual(r.valide.map((v) => v.senior), attesi, `③ sveglie sbagliate in: ${JSON.stringify(testo)}\n  attesi ${attesi} · svegliati ${r.valide.map((v) => v.senior)}`);
-    sveglie += attesi.length;
-    // ① ogni riga che deve avere il suo avviso lo ha (per riga)
     const lette = new Set();
-    { const visti = []; for (let k = 0; k < righe.length; k++) { const s = intento[k]; if (s && veri.has(s) && !visti.includes(s) && visti.length < TETTO) { visti.push(s); lette.add(k); } } }
     for (let k = 0; k < righe.length; k++) {
-      const l = righe[k];
-      const vero = (x) => x && veri.has(x);
-      let deve = false;
-      if (lette.has(k)) deve = nominati(l).filter(vero).some((x) => x !== intento[k]);
-      else {
-        const st = storta.get(k);
-        // una riga «CHIEDO A» storta: vuota, col nome senza @ in testa, o con un collega nominato, ha il suo avviso;
-        // con una testa storta che dice «CHIEDO A», sempre
-        const stortaDaAvvisare = st && (st.giusta ? (st.corpo === "" || vero(/^([a-z0-9-]+)/.exec(st.corpo)?.[1]) || nominati(l).some(vero)) : (/CHIEDO A/.test(st.testa) || nominati(l).some(vero)));
-        deve = vero(inTesta(l)) || forme(l).some(vero) || Boolean(stortaDaAvvisare) || (intento[k] !== undefined && veri.has(intento[k]));
-      }
-      if (!deve) continue;
-      avvisiAttesi++;
-      assert.ok(r.scartate.some((x) => x.riga === l.trim()), `① la riga ${JSON.stringify(l)} non ha il suo avviso in: ${JSON.stringify(testo)}\n  scarti: ${JSON.stringify(r.scartate.map((x) => x.riga))}`);
+      const s = intento[k]?.s;
+      if (!s) continue;
+      if (veri.has(s) && !attesi.includes(s) && attesi.length < TETTO) { attesi.push(s); lette.add(k); if (intento[k].altro && veri.has(intento[k].altro) && intento[k].altro !== s) deve[k] = "secondo"; }
+      else deve[k] = "nonLette"; // un senior finto, se stesso, un doppione o oltre il tetto: avviso col motivo
+    }
+    assert.deepEqual(r.valide.map((v) => v.senior), attesi, `sveglie sbagliate in: ${JSON.stringify(testo)}\n  attesi ${attesi} · svegliati ${r.valide.map((v) => v.senior)}`);
+    conti.sveglie += attesi.length;
+    for (let k = 0; k < righe.length; k++) {
+      if (!deve[k]) continue;
+      conti[deve[k]]++;
+      assert.ok(r.scartate.some((x) => x.riga === righe[k].trim()), `la riga ${JSON.stringify(righe[k])} (${deve[k]}) non ha il suo avviso in: ${JSON.stringify(testo)}\n  scarti: ${JSON.stringify(r.scartate.map((x) => x.riga))}`);
     }
   }
-  // il verde deve aver guardato qualcosa: sveglie e avvisi attesi li conta il generatore, non il lettore
-  assert.ok(sveglie > 1500 && avvisiAttesi > 1500, `il fuzz ha guardato troppo poco: ${sveglie} sveglie, ${avvisiAttesi} avvisi`);
+  // il verde deve aver guardato qualcosa: ogni conto lo fa il generatore, e ogni famiglia di righe deve esserci
+  const minimi = { sveglie: 1500, nonLette: 300, secondo: 30, storte: 500, fuori: 500, sotto: 150 };
+  for (const [chi, min] of Object.entries(minimi)) assert.ok(conti[chi] > min, `il fuzz ha guardato troppo poco: ${chi} ${conti[chi]} (serve più di ${min}) · ${JSON.stringify(conti)}`);
 });
 
 // Le forme vere con l'elenco sotto la riga: non si sveglia nessuno, ogni riga con un collega ha il suo avviso.
@@ -646,6 +675,41 @@ await prova("quarto collaudo: l'elenco largo con le spiegazioni sotto le voci no
 });
 
 // ── il freno guarda solo i comandi che partono davvero (AR-1497) ──────────────
+await prova("ottavo collaudo: la @ scritta male non fa crollare il lettore, l'esempio nel blocco di codice non sveglia, il secondo collega non finisce nel lavoro del primo", () => {
+  // il modello riempito senza togliere le parentesi, lo spazio, le quadre, l'apice inverso: la richiesta giusta sopra si legge
+  for (const storta of ["@<scrittore> · <il margine> · <m.md>", "@ scrittore · il margine · m.md", "(@ scrittore · il margine)", "@`scrittore` · il margine", "@[scrittore] · il margine", "@ · il margine", "@"]) {
+    const t = `🤝 CHIEDO A: @lettore · copertina · c.png\n🤝 CHIEDO A: ${storta}\n🙋 SERVE DA NICOLA: niente`;
+    const r = leggi(t);
+    assert.deepEqual(r.valide.map((v) => v.senior), ["lettore"], `${storta}: ${JSON.stringify(r)}`);
+    assert.ok(r.scartate.some((x) => x.riga === `🤝 CHIEDO A: ${storta}`), `${storta}: la riga storta ha il suo avviso: ${JSON.stringify(r.scartate)}`);
+  }
+  assert.ok(/attaccata al nome/.test(leggi("🤝 CHIEDO A: @<scrittore> · il margine").scartate[0]?.motivo), "il motivo dice cosa correggere");
+  assert.deepEqual(leggi("🤝 CHIEDO A: (@lettore · il claim · a.md)").valide.map((v) => [v.senior, v.cosa]), [["lettore", "il claim"]], "la parentesi davanti al nome si toglie");
+  // sotto la riga, il collega con la @ storpiata è un avviso come gli altri
+  const sotto = leggi("🤝 CHIEDO A: @lettore · il claim · a.md\n- @<scrittore> · il margine");
+  assert.deepEqual(sotto.scartate.map((x) => x.riga), ["- @<scrittore> · il margine"], JSON.stringify(sotto));
+  // il blocco di codice: l'esempio non sveglia; la richiesta vera fuori si legge; la riga d'esempio è un avviso
+  const guida = leggi("Esempio di chiusura:\n```\n🤝 CHIEDO A: @scrittore · copertina · c.png\n```\n🤝 CHIEDO A: @lettore · correggi i refusi · g.md");
+  assert.deepEqual(guida.valide.map((v) => v.senior), ["lettore"], JSON.stringify(guida));
+  assert.ok(guida.scartate.some((x) => /blocco di codice/.test(x.motivo)), JSON.stringify(guida.scartate));
+  // il secondo collega unito da «e», o scritto senza @ dopo il punto e virgola: un avviso, e il suo lavoro resta suo
+  for (const [riga, consegna] of [
+    ["🤝 CHIEDO A: @lettore · copertina · c.png e @scrittore · margine · m.md", "c.png"],
+    ["🤝 CHIEDO A: @lettore · copertina · c.png poi @scrittore · margine", "c.png"],
+    ["🤝 CHIEDO A: @lettore · copertina · c.png; scrittore · margine · m.md", "c.png"],
+  ]) {
+    const r = leggi(riga);
+    assert.deepEqual(r.valide.map((v) => [v.senior, v.consegna]), [["lettore", consegna]], `${riga}: ${JSON.stringify(r.valide)}`);
+    assert.ok(r.scartate.some((x) => x.riga === riga && /scrittore/.test(x.motivo)), `${riga}: ${JSON.stringify(r.scartate)}`);
+  }
+  // fuori dalla chiusura: «@collega:» e il nome senza @ col punto del modello sono avvisi; il trattino lungo è un'etichetta
+  const fuori = leggi("🤝 CHIEDO A: @lettore · il claim · a.md\n\n**Dettagli tecnici**\n- per lo sconto serve anche @scrittore: controlla il margine\n- scrittore · ricontrolla il margine · m.md\n- libero — il volantino va in stampa lunedì");
+  assert.deepEqual(fuori.scartate.map((x) => x.riga), ["- per lo sconto serve anche @scrittore: controlla il margine", "- scrittore · ricontrolla il margine · m.md"], JSON.stringify(fuori));
+  // «nessuno» dentro il lavoro chiesto non è un «nessuno»
+  assert.equal(leggi("🤝 CHIEDO A: inventato — nessuno sconto oltre il 10%").scartate.length, 1, "la richiesta storta col nome che non è un senior ha il suo avviso");
+  for (const nessuno of ["nessuno", "(nessuno)", "per ora nessuno", "Nessuno, grazie", "non serve nessuno, ho già sentito", "niente"]) assert.deepEqual(leggi(`🤝 CHIEDO A: ${nessuno}`), { valide: [], scartate: [], tetto: 5 }, nessuno);
+});
+
 await prova("il freno ferma i lanci veri in ogni forma e lascia passare la parola citata", () => {
   const ferma = [
     "FOO=1 BAR=2 claude --print x", 'bash -c "claude -p ciao"', "sh -lc 'node cervello/colleghi.mjs capo qa x'", "echo $(claude -p ciao)",
@@ -669,6 +733,9 @@ await prova("il freno ferma i lanci veri in ogni forma e lascia passare la parol
     "bunx @anthropic-ai/claude-code -p x", "npm exec @anthropic-ai/claude-code -- -p x", String.raw`\claude -p x`, 'tmux send-keys "claude -p x" Enter',
     'screen -dmS lavoro "claude -p x"', 'flock -c "claude -p x" /tmp/l', "pnpm dlx @anthropic-ai/claude-code -p x", "sudo su -c 'claude -p x'",
     "tmux new -d claude -p x", "screen -S lavoro claude -p x", "tmux split-window claude -p x",
+    // ottavo collaudo: flock con l'attesa (come in giro.sh), i prefissi rari, find -exec
+    "flock -w 10 /tmp/l claude -p x", "flock --timeout 5 /tmp/l claude -p x", "doas claude -p x", "taskset -c 0 claude -p x",
+    "runuser -u nicola claude -p x", String.raw`find . -name x -exec claude -p {} \;`, 'tmux send-keys -t lavoro "claude -p x" Enter',
   ];
   const passa = [
     'grep -n "colleghi.mjs capo" cervello/*.mjs', "echo claude && mkdir -p x", "git log --author claude -p",
@@ -680,6 +747,11 @@ await prova("il freno ferma i lanci veri in ogni forma e lascia passare la parol
     "watch -n 5 'ls -la'", 'tmux new -d "htop"', "flock /tmp/l make", "npm exec prettier -- --check .", "screen -dm bash", 'su -c "ls" nicola',
     "echo watch 'claude -p x'", 'git commit -m "watch claude -p"', 'grep -n "claude -p" README.md', "tmux ls", 'echo "$(date)"', String.raw`\ls -la`,
     "cat <<'EOF' > n.md\nwatch 'claude -p x'\nEOF",
+    // ottavo collaudo: le parole fra virgolette dopo un ; non sono il comando di screen, flock o watch; il segno di fine col trattino
+    'screen -ls; grep -rn "claude -p" cervello/', 'flock -n /tmp/l.lock node cervello/giro.mjs && echo "claude -p finito"',
+    'flock /tmp/l -c "npm test"; echo "claude -p"', 'flock /tmp/mycity.lock git commit -m "claude --agent: rimosso il flag vecchio"',
+    'watch -n 5 pgrep -af "claude -p"', "cat > nota.md <<'FINE-NOTA'\nclaude -p x\nFINE-NOTA", String.raw`find . -name "*.md" -exec grep -l claude {} \;`,
+    "taskset -c 0 make", "doas ls", "git log --exec x",
   ];
   for (const c of ferma) assert.equal(C.lanciaUnCapo(c), true, `deve fermare: ${JSON.stringify(c)} → ${JSON.stringify(C.partiEseguite(c))}`);
   for (const c of passa) assert.equal(C.lanciaUnCapo(c), false, `deve passare: ${JSON.stringify(c)} → ${JSON.stringify(C.partiEseguite(c))}`);
@@ -752,13 +824,14 @@ await prova("il posto del capo: libero si prende, occupato da un capo vivo no, l
 });
 
 await prova("un processo finito e non raccolto (zombie) conta come finito: non tiene il posto per sempre", async () => {
-  // «sleep 0» finisce subito; il suo padre diventa «sleep 3», che non raccoglie i figli: per 3 secondi è uno zombie.
-  const p = spawn("sh", ["-c", "sleep 0 & echo $!; exec sleep 3"], { stdio: ["ignore", "pipe", "ignore"] });
+  // «sleep 0» finisce subito; il suo padre diventa «sleep 30», che non raccoglie i figli: resta uno zombie.
+  // Si aspetta lo stato vero, non un tempo fisso (ottavo collaudo: sotto carico 400 ms non bastavano sempre).
+  const p = spawn("sh", ["-c", "sleep 0 & echo $!; exec sleep 30"], { stdio: ["ignore", "pipe", "ignore"] });
   const chiuso = new Promise((ok) => p.on("close", ok));
   const pid = await new Promise((ok) => p.stdout.once("data", (d) => ok(Number(String(d).trim()))));
-  await new Promise((ok) => setTimeout(ok, 400));
-  let statoVero = "";
-  try { statoVero = /^State:\s*(\S)/m.exec(readFileSync(`/proc/${pid}/status`, "utf8"))?.[1] ?? ""; } catch { /* niente /proc */ }
+  const stato = () => { try { return /^State:\s*(\S)/m.exec(readFileSync(`/proc/${pid}/status`, "utf8"))?.[1] ?? ""; } catch { return ""; } };
+  for (let t = 0; t < 200 && existsSync("/proc/self") && stato() !== "Z"; t++) await new Promise((ok) => setTimeout(ok, 50));
+  const statoVero = stato();
   if (statoVero) assert.equal(statoVero, "Z", "la prova deve avere davanti uno zombie vero");
   assert.equal(C.processoVivo(pid), false, "uno zombie non è vivo");
   assert.equal(C.processoVivo(process.pid), true);
@@ -813,7 +886,7 @@ await prova("dal vero: il lanciatore fermato ferma anche il capo e libera il pos
   const lanciatore = spawn(process.execPath, [SCRIPT, "capo", "designer", "una locandina"], { env, stdio: "ignore" });
   const posto = join(tmp, "mycity-capo", "capo-al-lavoro.json");
   const leggiPosto = () => { try { return JSON.parse(readFileSync(posto, "utf8")); } catch { return null; } };
-  for (let t = 0; t < 100 && !(leggiPosto()?.figlio); t++) await new Promise((ok) => setTimeout(ok, 100));
+  for (let t = 0; t < 300 && !(leggiPosto()?.figlio); t++) await new Promise((ok) => setTimeout(ok, 100));
   const figlio = leggiPosto()?.figlio;
   try {
     assert.equal(figlio, Number(readFileSync(pidFinto, "utf8").trim()), "il posto ricorda la sessione del capo");
@@ -821,7 +894,8 @@ await prova("dal vero: il lanciatore fermato ferma anche il capo e libera il pos
     const chiuso = new Promise((ok) => lanciatore.on("close", ok));
     lanciatore.kill("SIGTERM");
     await chiuso;
-    await new Promise((ok) => setTimeout(ok, 300));
+    // si aspetta l'evento, non un tempo fisso: sotto carico il capo fermato può metterci più di 300 ms
+    for (let t = 0; t < 100 && (leggiPosto() !== null || C.processoVivo(figlio)); t++) await new Promise((ok) => setTimeout(ok, 100));
     assert.equal(leggiPosto(), null, "il lanciatore fermato libera il posto");
     assert.equal(C.processoVivo(figlio), false, "il capo lanciato è stato fermato con lui (finito, anche se nessuno l'ha raccolto)");
   } finally { try { process.kill(figlio, "SIGKILL"); } catch { /* già fermo */ } try { lanciatore.kill("SIGKILL"); } catch { /* già fermo */ } }
@@ -842,16 +916,25 @@ await prova("due capi che vedono lo stesso posto lasciato: ne parte uno solo, e 
   assert.equal(JSON.parse(readFileSync(join(dir, daParte[0]), "utf8")).senior, "morto");
 });
 
+// La gara dei sei capi: nessuno esce prima che tutti e sei abbiano risposto, così il vincitore tiene il posto per
+// tutta la gara (ottavo collaudo: con 1,5 secondi fissi, sotto carico un capo partito tardi trovava il posto lasciato).
+const gara = (codice) => new Promise((fatto) => {
+  const esiti = [];
+  const processi = Array.from({ length: 6 }, () => spawn(process.execPath, ["--input-type=module", "-e", codice], { env: ENV, stdio: ["pipe", "pipe", "ignore"] }));
+  const risposto = (out) => { esiti.push(out.trim()); if (esiti.length === processi.length) for (const q of processi) q.stdin.end(); };
+  let chiusi = 0;
+  for (const p of processi) {
+    let out = "";
+    let detto = false;
+    p.stdout.on("data", (d) => { out += d; if (!detto && out.includes("\n")) { detto = true; risposto(out); } });
+    p.on("close", () => { if (!detto) { detto = true; risposto(out); } if (++chiusi === processi.length) fatto(esiti); });
+  }
+});
+
 await prova("dal vero: sei capi che partono nello stesso istante, ne prende il posto uno solo", async () => {
   const file = join(sabbiera, "posto-gara.json");
-  const codice = `const C = await import(${JSON.stringify(SCRIPT)}); const r = C.prendiIlPostoDelCapo(${JSON.stringify(file)}, "s" + process.pid); console.log(r.preso ? "PRESO" : "NO"); await new Promise((ok) => setTimeout(ok, 1500));`;
-  const corse = Array.from({ length: 6 }, () => new Promise((ok) => {
-    const p = spawn(process.execPath, ["--input-type=module", "-e", codice], { env: ENV });
-    let out = "";
-    p.stdout.on("data", (d) => { out += d; });
-    p.on("close", () => ok(out.trim()));
-  }));
-  const esiti = await Promise.all(corse);
+  const codice = `const C = await import(${JSON.stringify(SCRIPT)}); const r = C.prendiIlPostoDelCapo(${JSON.stringify(file)}, "s" + process.pid); console.log(r.preso ? "PRESO" : "NO"); process.stdin.resume(); process.stdin.on("end", () => process.exit(0));`;
+  const esiti = await gara(codice);
   assert.equal(esiti.filter((e) => e === "PRESO").length, 1, JSON.stringify(esiti));
 });
 
@@ -860,14 +943,8 @@ await prova("dal vero: sei capi che trovano un posto lasciato da un capo morto, 
   for (let giro = 0; giro < 5; giro++) {
     const file = join(sabbiera, `posto-lasciato-${giro}.json`);
     writeFileSync(file, JSON.stringify({ pid: Number(morto), senior: "morto", da: "ieri" }));
-    const codice = `const C = await import(${JSON.stringify(SCRIPT)}); const r = C.prendiIlPostoDelCapo(${JSON.stringify(file)}, "s" + process.pid); console.log(r.preso ? "PRESO" : "NO"); await new Promise((ok) => setTimeout(ok, 1500));`;
-    const corse = Array.from({ length: 6 }, () => new Promise((ok) => {
-      const p = spawn(process.execPath, ["--input-type=module", "-e", codice], { env: ENV });
-      let out = "";
-      p.stdout.on("data", (d) => { out += d; });
-      p.on("close", () => ok(out.trim()));
-    }));
-    const esiti = await Promise.all(corse);
+    const codice = `const C = await import(${JSON.stringify(SCRIPT)}); const r = C.prendiIlPostoDelCapo(${JSON.stringify(file)}, "s" + process.pid); console.log(r.preso ? "PRESO" : "NO"); process.stdin.resume(); process.stdin.on("end", () => process.exit(0));`;
+    const esiti = await gara(codice);
     assert.equal(esiti.filter((e) => e === "PRESO").length, 1, `giro ${giro}: ${JSON.stringify(esiti)}`);
   }
 });
