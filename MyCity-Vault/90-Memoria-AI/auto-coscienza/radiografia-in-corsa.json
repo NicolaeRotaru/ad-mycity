@@ -1,23 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 20:44",
+  "aggiornato": "2026-12-11 22:05",
   "scansioni": [
-    {
-      "quando": "2026-11-21 15:35",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        "cervello/allocazione-check.mjs": "53af95e6fef4",
-        "cervello/cancello-stop.mjs": "69bf6fd80ca5",
-        "cervello/coerenza-fatti.mjs": "253a6ef2f4da"
-      }
-    },
     {
       "quando": "2026-11-23 01:27",
       "casa": "marketplace",
@@ -7854,6 +7838,27 @@
       "file": {
         "cervello/allocazione-check.mjs": "58f647d59a66",
         "cervello/censimento-macchina.mjs": "f6e1c4a169df"
+      }
+    },
+    {
+      "quando": "2026-12-11 22:05",
+      "casa": "pannello",
+      "dimensione": "robustezza-errori",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "pannello/src/app/page.tsx": "1267f0552854",
+        "pannello/src/components/MacchinaHomeCard.tsx": "b1ce201155b8",
+        "pannello/src/components/ufficio/CasellaLavoriTrovati.tsx": "89754aac0808",
+        "pannello/src/lib/azioni-attesa.ts": "5177aa1b3ec8",
+        "pannello/src/lib/cantiere-snello.ts": "de04b369e66d",
+        "pannello/src/lib/fiducia-contrappeso.ts": "ae06fd73cb10",
+        "pannello/src/lib/testi-elenco.ts": "fa8a2d12ccbf",
+        "pannello/src/lib/ufficio/caccia.ts": "775aa45a7cb1"
       }
     }
   ]
