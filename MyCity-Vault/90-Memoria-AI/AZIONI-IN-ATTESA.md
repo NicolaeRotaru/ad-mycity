@@ -155,6 +155,17 @@ Se va bene: lunedì 28/12 il primo cruscotto, e sapremo se Google conosce la pag
 Dettagli: passi completi in `consegne/seo/2026-12-11-seo-chi-fa-cosa-e-quando.md` §«I passi di Search Console». Proprietà di tipo Dominio (copre www e senza www). Nessuna chiave API: quella resta una decisione separata. Origine: piano del 9/12 punto 4.8, `consegne/seo/2026-12-09-prima-pagina-google-dieci-senior.md`.
 
 Nota dell'AD, 2026-12-11 12:05. Dopo la correzione di Nicola delle 11:55 (la SEO è il motore di ricerca in generale, non Maps), questa card resta la prima mossa e vale per Google e per Bing insieme. Il senior seo aggiunge un passo: dopo l'importazione su Bing Webmaster, apri il riquadro «AI Performance». Dice quando Copilot e le risposte AI di Bing citano le nostre pagine. Piano: `consegne/seo/2026-12-11-seo-motori-di-ricerca-non-maps.md`, punto 2.d.
+### 🔴 #346 — Fai firmare agli agenti un impegno di riservatezza prima della fila delle attività · ⏳ accodata 2026-12-11 11:25 · @dpo
+
+Ogni agente ha sul telefono la fila dei posti da visitare: 671 attività, di cui 89 col numero di telefono. Molte sono ditte di una persona sola, quindi quel numero è un dato personale del titolare. Oggi l'agente entra spuntando solo condizioni e privacy: nessun foglio gli dice cosa può fare con quei numeri. Il testo dell'impegno è pronto, si legge in un minuto. Prima servono 4 tue risposte, una parola ciascuna: lavorano da soli sotto le tue istruzioni? vuoi una penale? la firma chiude tutte le 6 pagine dell'agente o solo la fila? il telefono si vede solo dopo «Ci vado io»?
+- «ok 346» con le 4 risposte: il reparto tecnico costruisce la seconda spunta e la porta chiusa su un ramo di prova del sito. Niente va online.
+- La modifica al database (la categoria nuova nel registro dei consensi) la applichi tu, prima del codice. Al contrario la fila si chiude per tutti.
+- Prima dell'uso vero, il testo va riletto da un avvocato o da un DPO abilitato: l'hanno scritto due senior, non un professionista.
+
+Cosa cambia: i 4 agenti attivi, al primo accesso dopo la modifica, firmano prima di rivedere le 671 attività. Ogni firma resta a verbale con giorno, ora e versione del testo: è la prova da mostrare al Garante.
+Se va bene: con le tue 4 risposte preparo la richiesta di unione del sito con le sue prove; tu applichi la modifica al database e unisci.
+
+Dettagli: `consegne/dpo/2026-12-11-impegno-riservatezza-agenti.md` (testo dell'impegno in sezione 2, specifica e prove in sezione 3, domande in sezione 5). Codice letto: `app/invito-agente/InvitoAgente.tsx` 121-122, `app/api/invito-agente/attiva/route.ts`, `lib/agenti/rotta.ts` (`conAgente`, 6 rotte), `lib/agenti/clienti.ts` 64 e 79 (il telefono arriva a ogni agente anche sulle attività prese da altri). Vincolo `consent_log_categoria_check` in `migrations/127_minori_22_agosto.sql` 695-699: serve una migrazione per `riservatezza_agenti` (rossa). Numeri: database letto 2026-12-11 11:11 (Piacenza). Lavoro trovato t-103b31. Collegati, non doppi: t-acb868 (informativa: chi riceve la fila e da dove viene) e t-fbf8f2 (registro dei trattamenti).
 
 ---
 
