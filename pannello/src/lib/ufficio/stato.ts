@@ -61,6 +61,9 @@ export type Coda = {
   annullati_7g: number | null;
 };
 
+/** Un filo della pianta: a chi ha chiesto lavoro, quante volte e l'ultima volta (ISO). */
+export type Filo = { a: string; volte: number; ultima: string };
+
 export type Ufficio = {
   ora: string;
   senior: SchedaSenior[];
@@ -68,6 +71,13 @@ export type Ufficio = {
   /** Chi scrive nel registro della squadra: righe per autore, e l'ultima riga. */
   registro: { righe: number; perChi: Record<string, number>; ultima: string | null };
   eventi: Evento[];
+  /**
+   * Chi ha chiesto lavoro a chi negli ultimi GIORNI_FILI giorni (Nicola, 11/12/2026): la chiave è chi chiede, i fili
+   * sono i colleghi, dal più recente. Contano gli affidi (AFFIDA-A, scritti da soli a ogni chiamata dell'AD), i
+   * passaggi (PASSO-A) e le richieste d'aiuto o di revisione a un collega (SERVE, RIVEDI). Nicola non è un filo:
+   * le richieste a lui stanno nella coda delle firme.
+   */
+  fili: Record<string, Filo[]>;
   fonti: { sala: boolean; lavori: boolean; quaderni: boolean };
 };
 
@@ -77,6 +87,8 @@ const GIORNO = 24 * ORA;
 export const SOGLIE = { lavora: 6 * ORA, aspetta: 3 * GIORNO, consegnato: GIORNO, errore: GIORNO, sveglio: 7 * GIORNO };
 /** Quante mosse rivede la riproduzione: 21, un numero della serie di Fibonacci (8-13-21-34). */
 export const MOSSE_DA_RIVEDERE = 21;
+/** I fili guardano un mese: chi ha chiesto lavoro a chi negli ultimi 30 giorni, non da sempre. */
+export const GIORNI_FILI = 30;
 
 /**
  * Il worker (il programma sul server che prende i lavori dalla coda) è vivo se ha battuto negli ultimi
@@ -185,6 +197,7 @@ export function calcolaUfficio(input: {
   let n = 0;
   const perChi: Record<string, number> = {};
   let ultimaSala: { t: number; iso: string } | null = null;
+  const fili = new Map<string, Map<string, { volte: number; t: number; iso: string }>>();
   const aggiungi = (chi: string, s: Omit<Segnale, "n">) => {
     if (chi === "nicola") return;
     if (!segnali.has(chi)) segnali.set(chi, []);
@@ -198,21 +211,37 @@ export function calcolaUfficio(input: {
     const chi = normalizzaChi(r.reparto, rosterSet);
     let tipo: TipoEvento = "nota";
     let verso: string | null = null;
+    let versoFilo: string | null = null;
     let testo = r.msg;
     if (r.tipo.startsWith("FACCIO")) tipo = "inizia";
     else if (r.tipo.startsWith("FATTO")) tipo = "consegna";
-    else if (r.tipo.startsWith("PASSO")) {
+    else if (r.tipo.startsWith("PASSO") || r.tipo.startsWith("AFFIDA")) {
+      // AFFIDA-A (dall'11/12/2026) si legge come un passaggio: chi chiama un collega gli passa un lavoro.
       const [primo, ...resto] = r.msg.split("·");
       verso = normalizzaChi(primo, rosterSet);
       // «PASSO-A @collega» che non è nella squadra: resta un passaggio all'AD, non un omino inventato.
       tipo = verso === "nicola" ? "chiede" : "passa";
       testo = resto.join("·").trim() || r.msg;
+      // Per i fili vale solo un AD scritto davvero: un nome fuori squadra non diventa un filo verso l'AD.
+      if (verso === "AD" && !/^\s*@?ad\s*$/i.test(primo)) versoFilo = null;
+      else versoFilo = verso;
     } else if (r.tipo.startsWith("SERVE") || r.tipo.startsWith("RIVEDI")) {
       // Aiuto o revisione: in fila da Nicola solo se è a lui che lo si chiede; a un collega si va alla scrivania.
       verso = destinatario(r.msg, rosterSet);
       tipo = verso ? "chiede" : "nota";
+      versoFilo = verso;
     }
     const fonte = r.fonte ?? "sala";
+    if (versoFilo && versoFilo !== "nicola" && versoFilo !== chi && t >= adesso - GIORNI_FILI * GIORNO && t <= adesso + 10 * 60_000) {
+      const miei = fili.get(chi) ?? new Map<string, { volte: number; t: number; iso: string }>();
+      const f = miei.get(versoFilo);
+      if (!f) miei.set(versoFilo, { volte: 1, t, iso });
+      else {
+        f.volte++;
+        if (t > f.t) Object.assign(f, { t, iso });
+      }
+      fili.set(chi, miei);
+    }
     aggiungi(chi, { t, quando: iso, cosa: testo, fonte, tipo, verso });
     perChi[chi] = (perChi[chi] ?? 0) + 1;
     if (!ultimaSala || t > ultimaSala.t) ultimaSala = { t, iso };
@@ -306,8 +335,37 @@ export function calcolaUfficio(input: {
     coda,
     registro: { righe: (input.sala ?? []).length, perChi, ultima: ultimaSala?.iso ?? null },
     eventi: mosse,
+    fili: Object.fromEntries(
+      [...fili].map(([chi, miei]) => [
+        chi,
+        [...miei]
+          .sort(([, x], [, y]) => y.t - x.t || y.volte - x.volte)
+          .map(([a, f]) => ({ a, volte: f.volte, ultima: f.iso })),
+      ]),
+    ),
     fonti: { sala: input.sala != null, lavori: input.lavori != null, quaderni: input.quaderni != null },
   };
+}
+
+/** Quanti fili disegna la pianta: oltre, il quadro diventa un groviglio. L'elenco intero sta nella scheda. */
+export const FILI_IN_PIANTA = 8;
+
+/**
+ * I fili di un senior, nei due versi: a chi ha chiesto lavoro (`chiesti`, sono i fili della pianta) e chi l'ha chiesto
+ * a lui (`daChi`, dove `a` è chi chiedeva). Dal più recente. Senza dati (porta vecchia, registro illeggibile) torna
+ * null: la scheda tace invece di dire «nessuno», che sarebbe un dato inventato.
+ */
+export function filiDi(fili: Record<string, Filo[]> | null | undefined, nome: string): { chiesti: Filo[]; daChi: Filo[] } | null {
+  if (!fili) return null;
+  const daChi = Object.entries(fili)
+    .flatMap(([da, lista]) => (da === nome ? [] : lista.filter((f) => f.a === nome).map((f) => ({ a: da, volte: f.volte, ultima: f.ultima }))))
+    .sort((x, y) => Date.parse(y.ultima) - Date.parse(x.ultima) || y.volte - x.volte);
+  return { chiesti: (fili[nome] ?? []).filter((f) => f.a !== nome), daChi };
+}
+
+/** I colleghi che la pianta collega a chi è scelto: i più recenti, al massimo FILI_IN_PIANTA. */
+export function colleghiInPianta(f: { chiesti: Filo[] } | null | undefined): string[] {
+  return (f?.chiesti ?? []).slice(0, FILI_IN_PIANTA).map((x) => x.a);
 }
 
 // ── COSA DICE L'UFFICIO ─────────────────────────────────────────────────────────────────────────────

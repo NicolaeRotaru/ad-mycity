@@ -12,7 +12,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { battitoWorker, calcolaUfficio, leggiSala, normalizzaChi, osservazioni, statoWorker, MOSSE_DA_RIVEDERE } from "./ufficio/stato.ts";
+import { battitoWorker, calcolaUfficio, colleghiInPianta, filiDi, leggiSala, normalizzaChi, osservazioni, statoWorker, FILI_IN_PIANTA, GIORNI_FILI, MOSSE_DA_RIVEDERE } from "./ufficio/stato.ts";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 // Nel test le date del vault si leggono in UTC: basta che siano coerenti fra loro.
@@ -277,4 +277,86 @@ test("il worker si dice acceso solo se batte la corsia che prende i lavori, e «
   // Le impostazioni non rispondono (anche se la coda si leggesse): non so, non «spento».
   assert.deepEqual(await battitoWorker(async () => ({ letto: false, valore: null }), adesso), { ultimo: null, vivo: null });
   assert.deepEqual(await battitoWorker(async () => { throw new Error("rete"); }, adesso), { ultimo: null, vivo: null });
+});
+
+// ── I FILI: chi ha chiesto lavoro a chi (Nicola, 11/12/2026) ──────────────────────────────────────────────
+// La forma delle righe è quella che scrivono davvero timbra.mjs e la guardia di prima della mossa.
+
+test("i fili vengono dal lavoro chiesto davvero: affidi, passaggi e richieste a un collega, dal più recente", () => {
+  const cartellino = leggiSala(
+    [
+      "- 2026-11-10 09:00 · @AD · AFFIDA-A · @tech · Collaudo dei fili",
+      "- 2026-11-15 21:30 · @AD · AFFIDA-A · @tech · Ricollaudo",
+      "- 2026-11-14 10:00 · @AD · AFFIDA-A · @dpo · Registro dei trattamenti",
+      "- 2026-11-12 08:00 · @vendite · PASSO-A · @analista · i numeri del pitch",
+    ].join("\n"),
+    "cartellino",
+  );
+  const sala = leggiSala(
+    "<!-- La squadra scrive qui sotto -->\n- 2026-11-13 11:00 · @operations · SERVE · @dpo — posso tenere i numeri di telefono?\n",
+  );
+  const u = calcolaUfficio({ roster, sala: [...sala, ...cartellino], lavori: [], quaderni: [], aIso, adesso });
+  assert.deepEqual(u.fili.AD, [
+    { a: "tech", volte: 2, ultima: aIso("2026-11-15 21:30") },
+    { a: "dpo", volte: 1, ultima: aIso("2026-11-14 10:00") },
+  ]);
+  assert.deepEqual(u.fili.vendite, [{ a: "analista", volte: 1, ultima: aIso("2026-11-12 08:00") }]);
+  assert.deepEqual(u.fili.operations, [{ a: "dpo", volte: 1, ultima: aIso("2026-11-13 11:00") }]);
+  assert.deepEqual(Object.keys(u.fili).sort(), ["AD", "operations", "vendite"], "nessun filo inventato per chi non ha chiesto niente");
+});
+
+test("non sono fili: le domande a Nicola, sé stessi, un nome fuori squadra, le note e il lavoro di più di un mese fa", () => {
+  const vecchio = new Date(adesso - (GIORNI_FILI + 1) * 86_400_000).toISOString().slice(0, 16).replace("T", " ");
+  const cartellino = leggiSala(
+    [
+      "- 2026-11-15 10:00 · @tech · PASSO-A · Nicola · serve la firma",
+      "- 2026-11-15 10:01 · @tech · PASSO-A · @tech · a me stesso",
+      "- 2026-11-15 10:02 · @tech · PASSO-A · @inventato · un collega che non c'è",
+      "- 2026-11-15 10:03 · @tech · SERVE · aiuto, ma senza dire a chi",
+      "- 2026-11-15 10:04 · @tech · FATTO · consegnato",
+      `- ${vecchio} · @AD · AFFIDA-A · @dpo · troppo tempo fa`,
+    ].join("\n"),
+    "cartellino",
+  );
+  const u = calcolaUfficio({ roster, sala: cartellino, lavori: [], quaderni: [], aIso, adesso });
+  assert.deepEqual(u.fili, {});
+});
+
+test("un passaggio scritto all'AD è un filo verso l'AD", () => {
+  const cartellino = leggiSala("- 2026-11-15 10:00 · @tech · PASSO-A · @AD · decidi tu la priorità", "cartellino");
+  const u = calcolaUfficio({ roster, sala: cartellino, lavori: [], quaderni: [], aIso, adesso });
+  assert.deepEqual(u.fili.tech, [{ a: "AD", volte: 1, ultima: aIso("2026-11-15 10:00") }]);
+});
+
+test("un affido dell'AD si vede anche nelle ultime mosse, come un lavoro passato a quel senior", () => {
+  const cartellino = leggiSala("- 2026-11-16 11:30 · @AD · AFFIDA-A · @dpo · Registro dei trattamenti", "cartellino");
+  const u = calcolaUfficio({ roster, sala: cartellino, lavori: [], quaderni: [], aIso, adesso });
+  const e = u.eventi.at(-1)!;
+  assert.deepEqual([e.chi, e.tipo, e.verso, e.testo], ["AD", "passa", "dpo", "Registro dei trattamenti"]);
+  assert.equal(stato("AD", u)?.verso, "dpo");
+});
+
+test("la scheda legge i fili nei due versi, e tace se il dato non arriva", () => {
+  const fili = {
+    AD: [
+      { a: "dpo", volte: 3, ultima: "2026-11-15T10:00:00Z" },
+      { a: "tech", volte: 1, ultima: "2026-11-14T10:00:00Z" },
+    ],
+    vendite: [{ a: "dpo", volte: 1, ultima: "2026-11-16T09:00:00Z" }],
+  };
+  assert.deepEqual(filiDi(fili, "dpo"), {
+    chiesti: [],
+    daChi: [
+      { a: "vendite", volte: 1, ultima: "2026-11-16T09:00:00Z" },
+      { a: "AD", volte: 3, ultima: "2026-11-15T10:00:00Z" },
+    ],
+  });
+  assert.deepEqual(filiDi(fili, "AD")?.chiesti.map((f) => f.a), ["dpo", "tech"]);
+  assert.equal(filiDi(undefined, "dpo"), null, "senza dati la scheda non dice «nessuno»");
+});
+
+test("la pianta disegna al massimo FILI_IN_PIANTA fili, i più recenti", () => {
+  const chiesti = Array.from({ length: FILI_IN_PIANTA + 3 }, (_, i) => ({ a: `s${i}`, volte: 1, ultima: "2026-11-15T10:00:00Z" }));
+  assert.deepEqual(colleghiInPianta({ chiesti }), chiesti.slice(0, FILI_IN_PIANTA).map((f) => f.a));
+  assert.deepEqual(colleghiInPianta(null), []);
 });

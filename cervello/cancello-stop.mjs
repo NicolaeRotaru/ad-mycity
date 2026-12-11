@@ -450,7 +450,11 @@ export const CARTELLE_DI_NICOLA = ["MyCity-Vault/90-Memoria-AI/", "consegne/"];
 // memoria (peso-contesto.mjs --ruota, AR-425/AR-808) sposta i mesi vecchi di STATO, RITMO, SALA e
 // RADIOGRAFIA, riga per riga e senza riscriverli. Il primo giro della rotazione ha fatto leggere al
 // guardiano 601 punti difficili «nuovi» che erano testo di luglio già letto e già risposto.
-export const STORIA_ESENTE = /(Briefing\/|DECISIONI\.md|SALA-OPERATIVA\.md|[Aa]rchivio|quaderni\/|90-Memoria-AI\/Storico\/)/;
+// `CARTELLINO.md` è entrato l'11/12/2026: è il registro delle timbrature, una riga per mossa e mai riscritta, come
+// la SALA. Da quel giorno ci scrive da sola anche la guardia di prima della mossa, una riga ogni volta che l'AD chiama
+// un senior: senza l'esenzione, la descrizione corta di una chiamata («Ripara AR-1275») poteva diventare un punto difficile
+// «scritto per Nicola» e fermare il turno di chi aveva solo chiamato un collega.
+export const STORIA_ESENTE = /(Briefing\/|DECISIONI\.md|SALA-OPERATIVA\.md|CARTELLINO\.md|[Aa]rchivio|quaderni\/|90-Memoria-AI\/Storico\/)/;
 
 /**
  * 🖋️ AR-561 — LA FIRMA DI UN PUNTO DIFFICILE: cosa lo rende «lo stesso punto» in due versioni del file.

@@ -38,6 +38,12 @@
 // «lavoro del senior» tutto ciò che c'era prima, cioè la stessa malattia del perimetro largo che il
 // 4/8 mi ha fatto contestare sette file scritti tre giorni prima.
 //
+// E UNA SECONDA MOSSA CHE NON CHIEDE NIENTE (Nicola, 11/12/2026: «vorrei che quelle linee collegano i senior che
+// quel senior ha chiesto di lavorare»): quando l'AD chiama un senior della squadra, qui si scrive una riga nel
+// cartellino, «@AD · AFFIDA-A · @senior · cosa». È la sola traccia di chi ha chiesto lavoro a chi: senza, la pianta
+// dell'Ufficio non aveva niente da disegnare (nel registro della squadra, un passaggio fra senior in quattro mesi).
+// Se la scrittura non riesce il senior parte lo stesso: il cartellino è una traccia, non un freno.
+//
 // COSA NON FA. Non legge il contenuto di ciò che sto per scrivere (l'evento porta gli argomenti dello
 // strumento, non l'effetto): non sa se quella scrittura introduca una malattia — quello resta al
 // sorvegliante, dopo, dove è misurabile. Non giudica se la mossa sia giusta. Quattro forme meccaniche,
@@ -53,7 +59,8 @@
 //
 // Uscita: 0 sempre in forma hook (la decisione viaggia nel JSON, non nel codice d'uscita)
 //
-// 🟢 Sola lettura sul repo. L'unica scrittura è l'ancora del senior, fuori da git (`_tmp_*`).
+// 🟢 Sola lettura sul repo, con due scritture: l'ancora del senior, fuori da git (`_tmp_*`), e la riga dell'affido
+// nel cartellino (MyCity-Vault/90-Memoria-AI/CARTELLINO.md), dal freno della memoria come ogni timbratura.
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -230,6 +237,25 @@ export function apriSenior(precedente = null, { commit = null, scatto = 0, quand
   return { commit, scatto, quando, aperti: 1 };
 }
 
+/**
+ * L'AFFIDO: chi ha chiesto a quale senior di lavorare, letto dall'evento che sta per far partire il senior.
+ *
+ * Torna i campi della timbratura, oppure null quando chi parte non è un senior della squadra (Explore, Plan,
+ * general-purpose, fork: aiutanti di sessione, non dipendenti con una scrivania nell'Ufficio).
+ * Chi chiede è l'AD, a meno che l'evento dica che a chiamare è un senior della squadra (`agent_type`).
+ * Il testo è la descrizione corta della chiamata, mai il compito intero: il compito può essere lungo e
+ * portare dati, il cartellino si legge sul Pannello.
+ */
+export function affidoDa(ev, nomi) {
+  const ti = ev?.tool_input || {};
+  const a = String(ti.subagent_type || "").trim();
+  if (!a || a === "AD" || !nomi?.has(a)) return null;
+  const chiama = String(ev?.agent_type || "").trim();
+  const da = chiama && chiama !== a && nomi.has(chiama) ? chiama : "AD";
+  const cosa = String(ti.description || "").trim() || `un lavoro per ${a}`;
+  return { senior: da, tipo: "AFFIDA-A", verso: a, cosa };
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // LO STRATO I/O
 // ─────────────────────────────────────────────────────────────────────────────
@@ -247,6 +273,17 @@ function headOra() {
     return execFileSync("git", ["rev-parse", "HEAD"], { cwd: REPO, encoding: "utf8" }).trim();
   } catch {
     return null;
+  }
+}
+
+async function scriviAffido(ev) {
+  try {
+    // Caricato qui e non in testa: la guardia gira prima di ogni comando, e il cartellino serve solo qui.
+    const { squadra, timbra } = await import("./timbra.mjs");
+    const campi = affidoDa(ev, squadra());
+    if (campi) timbra(campi);
+  } catch {
+    // Una riga che non si scrive non ferma il senior: il cartellino è una traccia, non un freno.
   }
 }
 
@@ -291,7 +328,11 @@ async function main() {
   // significherebbe dichiarare questa guardia morta a metà, che è il difetto opposto.
   const mastro = annota({ guardia: "pre-scrittura", evento: "PreToolUse", strumento, bersaglio: comandoDi(ev?.tool_input) });
 
+  // Parte un senior: scrivo chi gliel'ha chiesto. Sotto i due nomi dello strumento, il vecchio e quello di oggi.
+  if (strumento === "Task" || strumento === "Agent") await scriviAffido(ev);
+
   // Parte un senior: pianto l'ancora del suo lavoro e non chiedo niente.
+  // Guarda ancora solo il vecchio nome: è AR-1275, aperto, e si ripara a parte insieme al cancello dei senior.
   if (strumento === "Task") {
     const b = leggiJson(BATTITO);
     const nuova = apriSenior(leggiJson(ANCORA_SENIOR), {

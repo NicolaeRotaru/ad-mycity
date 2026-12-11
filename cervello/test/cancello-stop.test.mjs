@@ -507,8 +507,13 @@ test("la storia non si riscrive: briefing, decisioni e sala operativa sono esent
     { file: "MyCity-Vault/90-Memoria-AI/Briefing/2026-07-01.md", contenuto: lungoDifficile, contenutoPrima: null },
     { file: "MyCity-Vault/90-Memoria-AI/DECISIONI.md", contenuto: lungoDifficile, contenutoPrima: null },
     { file: "MyCity-Vault/90-Memoria-AI/SALA-OPERATIVA.md", contenuto: lungoDifficile, contenutoPrima: null },
+    // Dall'11/12/2026: il cartellino, dove la guardia scrive da sola una riga a ogni chiamata di un senior.
+    { file: "MyCity-Vault/90-Memoria-AI/CARTELLINO.md", contenuto: lungoDifficile, contenutoPrima: null },
   ];
   assert.deepEqual(testiIlleggibili(testi, NOTE), [], "riscrivere il passato non e' spiegarsi meglio");
+  // L'esenzione non si allarga: lo stesso testo in un file vivo della stessa cartella si misura ancora.
+  const vivo = [{ file: "MyCity-Vault/90-Memoria-AI/LAVORO-APERTO.md", contenuto: lungoDifficile, contenutoPrima: null }];
+  assert.equal(testiIlleggibili(vivo, NOTE).length, 1);
 });
 
 test("il codice non viene misurato come prosa: solo dove legge Nicola", () => {

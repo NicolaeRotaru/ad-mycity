@@ -3,16 +3,18 @@
 /**
  * LA SCHEDA DEL SENIOR — la colonna accanto alla pianta quando scegli qualcuno (anteprima del 9/12/2026).
  *
- * Avatar, stato, stanza, descrizione, la striscia dei 30 giorni, l'ultima mossa, «Cosa sa fare»,
- * «Se non è lavoro suo, lo passa a» (la rubrica del mansionario, per intero: l'11/12/2026 Nicola ha tolto i fili
- * animati dalla pianta, che sembravano lavoro in corso) e «Dai un compito a», che riceve dal guscio la casella vera
- * della coda (/api/ufficio/compito): qui c'è solo il disegno, la logica dell'invio resta una sola.
+ * Avatar, stato, stanza, descrizione, la striscia dei 30 giorni, l'ultima mossa, «Ha chiesto lavoro a» e «Gli hanno
+ * chiesto lavoro» (i fili veri della pianta, dal cartellino: l'11/12/2026 Nicola ha voluto i fili sul lavoro chiesto
+ * davvero, non sulla rubrica), «Cosa sa fare», «Se non è lavoro suo, lo passa a» (la rubrica del mansionario, per
+ * intero) e «Dai un compito a», che riceve dal guscio la casella vera della coda (/api/ufficio/compito): qui c'è solo
+ * il disegno, la logica dell'invio resta una sola.
  * Niente numeri inventati: se la striscia dei 30 giorni non arriva dai dati, lo dice.
  */
 import { useEffect, useRef, type ReactNode } from "react";
 import { COL, NOME_ST } from "./disegno/base";
 import { disegnaInPiedi } from "./disegno/persone";
 import type { Lettera, ProfiloCorto } from "@/lib/ufficio/dal-vivo";
+import type { Filo } from "@/lib/ufficio/stato";
 
 const MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
 export function giornoBreve(g: string): string {
@@ -57,6 +59,8 @@ type Props = {
   /** Il lavoro che sta facendo davvero adesso (camminata o posto speciale), se c'è. */
   dove: string | null;
   onCollega: (nome: string) => void;
+  /** A chi ha chiesto lavoro e chi l'ha chiesto a lui negli ultimi 30 giorni (stato.ts, `filiDi`). null = dato che non arriva. */
+  fili?: { chiesti: Filo[]; daChi: Filo[] } | null;
   onChiudi: () => void;
   compito: ReactNode;
   /** Il posto per la scrivania del senior e i lavori che ha trovato da solo (#1267). */
@@ -66,7 +70,36 @@ type Props = {
 
 const CELLA = ["rgba(255,236,214,0.06)", "rgba(233,160,132,0.45)", "rgba(233,160,132,0.7)", "#e9a084"];
 
-export default function Scheda({ nome, profilo, lettera, serie, giorni, dove, onCollega, onChiudi, compito, scrivania, elenco }: Props) {
+/** «3 volte · l'ultima 11 dic · 21:30» */
+function volteEQuando(f: Filo): string {
+  return `${f.volte === 1 ? "una volta" : `${f.volte} volte`} · l'ultima ${quando(f.ultima)}`;
+}
+
+/** Un elenco di fili: ogni collega apre la sua scheda. */
+function ElencoFili({ titolo, lista, onCollega }: { titolo: string; lista: Filo[]; onCollega: (nome: string) => void }) {
+  return (
+    <div className="flex flex-col gap-[8px]">
+      <h3 className="m-0 text-[13px] font-bold">{titolo}</h3>
+      <div className="flex flex-col gap-[5px]">
+        {lista.map((f) => (
+          <button
+            key={f.a}
+            type="button"
+            onClick={() => onCollega(f.a)}
+            title={`Apri la scheda di ${f.a}`}
+            className="uf-g flex min-h-[32px] w-full items-baseline justify-between gap-[10px] rounded-[8px] border bg-transparent px-[10px] py-[6px] text-left text-[12px] leading-[1.35] text-[#f3ebe0]"
+            style={{ borderColor: "rgba(233,160,132,0.4)" }}
+          >
+            <strong className="[overflow-wrap:anywhere]">{f.a}</strong>
+            <span className="flex-none text-[#b5a998]">{volteEQuando(f)}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function Scheda({ nome, profilo, lettera, serie, giorni, dove, onCollega, fili, onChiudi, compito, scrivania, elenco }: Props) {
   const P = profilo;
   const H = serie.slice(-30);
   const G = giorni.slice(-30);
@@ -120,6 +153,13 @@ export default function Scheda({ nome, profilo, lettera, serie, giorni, dove, on
           </div>
         </div>
       </div>
+
+      {/* I fili della pianta, scritti (Nicola, 11/12/2026): a chi ha chiesto lavoro davvero, non la rubrica qui sotto. */}
+      {fili && fili.chiesti.length > 0 && <ElencoFili titolo="Ha chiesto lavoro a · ultimi 30 giorni" lista={fili.chiesti} onCollega={onCollega} />}
+      {fili && fili.chiesti.length === 0 && (
+        <p className="m-0 text-[13px] leading-[1.5] text-[#b5a998]">Negli ultimi 30 giorni non ha chiesto lavoro a nessun collega: per questo sulla pianta non ha fili.</p>
+      )}
+      {fili && fili.daChi.length > 0 && <ElencoFili titolo="Gli hanno chiesto lavoro · ultimi 30 giorni" lista={fili.daChi} onCollega={onCollega} />}
 
       {!!P?.sa.length && (
         <div className="flex flex-col gap-[8px]">
