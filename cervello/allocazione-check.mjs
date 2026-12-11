@@ -176,7 +176,7 @@ const DESTINAZIONE = [
   ["consegne/platform-infra/", "business"],
   ["consegne/pr-stampa/", "business"],
   ["consegne/qualita-schede/", "business"],
-  // 2026-12-11 20:14 — la caccia del capo del personale: 61 senior mai usati hanno scritto ognuno il suo
+  // 2026-12-11 20:14 — la caccia del capo del personale: ogni senior mai usato ha scritto il suo
   // primo lavoro trovato, nella sua cartella. Più il conto del milione (controllo-gestione) e la prova
   // dello scadenzario sul Caffè di Piacenza. Sono lavori per i negozi, i soldi, la legge e le consegne:
   // business, con la stessa regola delle righe qui sopra (il sito e i negozi sono business, il server
