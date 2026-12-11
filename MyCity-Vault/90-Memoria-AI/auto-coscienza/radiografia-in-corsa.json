@@ -1,49 +1,7 @@
 {
   "_cosa_e": "Le scansioni di radiografia fatte DENTRO un lotto di riparazione, sul perimetro che il lotto ha toccato. Ogni voce porta l'impronta dei file com'erano quando sono stati riguardati: se il file cambia dopo, la copertura scade da sola. È scritto da cervello/radiografia-in-corsa.mjs, che lo legge ed è cablato nel cancello del lotto. Le voci più vecchie escono da sole oltre il tetto di 400 scansioni: non sono difese.",
-  "aggiornato": "2026-12-11 10:53",
+  "aggiornato": "2026-12-11 17:01",
   "scansioni": [
-    {
-      "quando": "2026-11-13 07:09",
-      "casa": "macchina",
-      "dimensione": "rischio-sicurezza-se",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "terza regista onda 2",
-      "trovati": 0,
-      "schede": [],
-      "nota": "Riguardato il diff di 7d9500f su riparazione-sessioni.mjs (scriviNatiSito, areaDelNato) con le lenti guardrail-semaforo e cadenza-esecuzione: scrive il registro solo dentro applica --scrivi, già sotto cancello; nessuna cadenza nuova. Due appunti minori, non schede: l'area di ripiego è la prima dell'elenco se manca qa-flussi; un nato con gravità fuori elenco alza findings ma nessun contatore per gravità. Collaudo indipendente del commit: wf_135d9675-e15, esito non ancora letto.",
-      "file": {
-        "cervello/riparazione-sessioni.mjs": "f1b5204786bd"
-      }
-    },
-    {
-      "quando": "2026-11-14 10:40",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "240ba3a809a7"
-      }
-    },
-    {
-      "quando": "2026-11-14 17:16",
-      "casa": "macchina",
-      "dimensione": "cadenza-esecuzione",
-      "repo": "ad",
-      "modo": "ad",
-      "chi": "AD",
-      "trovati": 0,
-      "schede": [],
-      "nota": "",
-      "file": {
-        ".claude/skills/riparazione/SKILL.md": "2894310f1226"
-      }
-    },
     {
       "quando": "2026-11-15 04:01",
       "casa": "macchina",
@@ -7531,6 +7489,66 @@
         "pannello/src/lib/ufficio/leggi-compiti.ts": "d49bf1c696ec",
         "pannello/src/lib/ufficio/meteo.ts": "797a5a5d7a8e",
         "pannello/src/lib/ufficio/risposta.ts": "43d0a0bef4db"
+      }
+    },
+    {
+      "quando": "2026-12-11 17:01",
+      "casa": "macchina",
+      "dimensione": "cadenza-esecuzione",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/skills/regia-ai/SKILL.md": "14d513181766",
+        ".claude/skills/video-virali/SKILL.md": "f56327c005e3"
+      }
+    },
+    {
+      "quando": "2026-12-11 17:01",
+      "casa": "macchina",
+      "dimensione": "coerenza-agenti",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        ".claude/agents/ai-act.md": "1e8a47b8d999",
+        ".claude/agents/ai-designer.md": "549a75f78db8",
+        ".claude/agents/ai-video.md": "17b5b54d80fa",
+        ".claude/agents/brand-identity.md": "e1e80439f35d",
+        ".claude/agents/claim-pubblicitari.md": "dc922cef8f04",
+        ".claude/agents/content-social.md": "82221ee889c5",
+        ".claude/agents/copywriter-campagne.md": "60b82f5fb84f",
+        ".claude/agents/correttore-bozze.md": "3129b6c1bfb4",
+        ".claude/agents/direttore-creativo.md": "925045369772",
+        ".claude/agents/diritti-e-liberatorie.md": "56112a5875f6",
+        ".claude/agents/montatore-video.md": "7545628079f1",
+        ".claude/agents/motion-designer.md": "4c27f0441059",
+        ".claude/agents/qa-designer.md": "338d3fc48c23",
+        ".claude/agents/regista-virale.md": "0c6ec2709c88",
+        ".claude/agents/storyteller-botteghe.md": "96f749b84fa6",
+        ".claude/agents/tecnico-video-ai.md": "227da2dcd785"
+      }
+    },
+    {
+      "quando": "2026-12-11 17:01",
+      "casa": "macchina",
+      "dimensione": "rischio-sicurezza-se",
+      "repo": "ad",
+      "modo": "ad",
+      "chi": "AD",
+      "trovati": 0,
+      "schede": [],
+      "nota": "",
+      "file": {
+        "cervello/battito-giorni.mjs": "3af09a9f5513",
+        "cervello/censimento-macchina.mjs": "f6e1c4a169df",
+        "cervello/chiusura-loop.mjs": "867a57e884d9"
       }
     }
   ]
