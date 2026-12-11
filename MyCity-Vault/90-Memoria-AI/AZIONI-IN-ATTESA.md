@@ -31,6 +31,20 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
+### 🔴 #340 — Annulla i 3 ordini vecchi mai accettati con il giro a mano · ⏳ accodata 2026-12-11 12:15 · @operations
+
+Il lavoro che annulla gli ordini mai accettati non gira dal 15 giugno. Così 3 ordini di Pane Quotidiano sono fermi da 10 a 25 giorni. Si fa girare a mano solo quel lavoro, una volta: gli altri dieci restano spenti.
+- È rosso, non giallo: scrive sul database vero e manda 2 email vere, una al cliente e una al negozio. Le email non si richiamano.
+- Tutti e 6 gli ordini del database sono dello stesso cliente: forse sono prove. Se sono prove e non vuoi email, il giro non va fatto così.
+- Prima di premere: la chiave di servizio del database su Vercel, il tuo via alle email, e la scelta sull'altro lavoro aperto («annullare i 5 ordini fermi di Pane Quotidiano»). Consiglio: il giro chiude i 3 nuovi, l'altro lavoro resta solo per i 2 pronti.
+
+Cosa cambia: 3 ordini di Pane Quotidiano da pagare alla consegna, 46,70 euro in tutto, diventano annullati e la merce torna a scaffale. Il cliente e il negozio ricevono una email. I 2 ordini pronti restano come sono.
+Se va bene: il lavoro segna di aver girato oggi, restano 2 ordini aperti su 5, e si decide dei 2 pronti e di quando accendere gli altri dieci lavori.
+
+Dettagli: piano completo, comando e controlli dopo in `consegne/operations/2026-12-11-scadenza-ordini-vecchi-giro-a-mano.md`. Comando: `curl -i -X POST -H "Authorization: Bearer $CRON_SECRET" "https://<dominio in uso>/api/cron/expire-stale-orders?a_mano=1"`. Attesa: `canceled 3, failed 0, daChiudereAMano 0`. Ordini `c04fc6cc…`, `210f7d33…`, `0c967187…`; negozio `c0b240c0…`. Lavoro trovato `t-c1e084`, si tocca con `t-85f9a0`. Fonte dei numeri: SELECT dell'AD sul database del marketplace, 11/12/2026 12:12-12:13.
+
+---
+
 ### 🟡 #338 — Accendi la sveglia dei senior: prima in prova, poi davvero · ⏳ accodata 2026-12-10 19:40 · @builder-automazioni
 
 I 5 senior di prova si accendono da soli quando c'è un loro lavoro da fare adesso: un ordine fermo, un lavoro trovato, una promessa scaduta. Oggi è tutto costruito e spento. Si accende in due tempi.
