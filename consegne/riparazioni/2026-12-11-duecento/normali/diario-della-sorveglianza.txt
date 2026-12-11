@@ -1,0 +1,11 @@
+2026-12-11 10:30 · R01 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 10:30 · R02 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 10:30 · R03 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 10:30 · R04 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 10:30 · R05 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 10:30 · R06 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 10:30 · R07 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
+2026-12-11 10:30 · R08 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 10:30 · R09 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 10:30 · R10 · ramo non ancora spinto · guardia – · referto – · unione – · nessuna
+2026-12-11 10:30 · onda 1 · prova-unione ⏳
