@@ -231,3 +231,4 @@
 2026-12-11 17:49 · R12 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
 2026-12-11 17:49 · R13 · in lavoro · guardia ✅ · referto – · unione (sotto) · nessuna
 2026-12-11 17:49 · onda 2 · prova-unione ✅
+2026-12-11 18:16 · R11 · finita · guardia ✅ · referto 16 voci di 16 · unione ✅ · dato a K05 (session_015BmpnVX78DHZhq15NxELj3), 4 prove comuni in più assegnate a R11

@@ -246,6 +246,17 @@
    "verdetto": "989eaed6010c43f29049dc57f3f5a6c9b633b1d0",
    "costo_usd": 2.73,
    "finita": true
+  },
+  "K05": {
+   "id": "session_015BmpnVX78DHZhq15NxELj3",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-k05",
+   "partenza": "8db30aa27300a78167ab82a341494c36735db9ee",
+   "riparatori": [
+    "R11"
+   ],
+   "titolo": "K05",
+   "aperto": "2026-12-11 18:16",
+   "nota": "R12 e R13 si aggiungono con send_message appena finiscono"
   }
  },
  "regista_prima": "session_015BmpnWcFiA5P1NKPp9d4Ft",
