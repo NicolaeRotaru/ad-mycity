@@ -11,5 +11,16 @@
    "nota": "aperta senza ultracode: il prompt /effort ultracode non è più accettato da create_session; autorizzata dalla regia, collaudo in sessione separata"
   }
  },
- "collaudatori": {}
+ "collaudatori": {
+  "K11": {
+   "id": "session_015BmpnYQjUkyQXAyLQX9PSc",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-k11",
+   "partenza": "8990cb9dca43bed9017494788250b6cfc772b669",
+   "riparatori": [
+    "G01"
+   ],
+   "titolo": "K11",
+   "aperta": "2026-12-12 00:51"
+  }
+ }
 }
