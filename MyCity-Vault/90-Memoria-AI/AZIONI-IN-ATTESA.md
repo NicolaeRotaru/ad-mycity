@@ -31,7 +31,7 @@ Le card più nuove stanno in alto. Ogni card porta la data di nascita accanto al
 
 <!-- fasce-nuove-della-cassa -->
 
-### 🔴 #340 — Decidi con l'avvocato come avvisare le 671 attività da visitare entro il 1° gennaio · ⏳ accodata 2026-12-11 17:20 · @dpo
+### 🔴 #360 — Decidi con l'avvocato come avvisare le 671 attività da visitare entro il 1° gennaio · ⏳ accodata 2026-12-11 17:20 · @dpo
 
 Dal 1/12 il sito tiene 671 attività di Piacenza prese da OpenStreetMap: nome, indirizzo, sito e, per 89 su 671, il telefono. Per una ditta individuale il nome è quello del titolare, quindi è un dato personale. La legge chiede di avvisarle al primo contatto, e comunque entro un mese: circa il 1/1/2027. Con 5 agenti non si visitano tutte in tempo. Il parere della squadra: lettera per posta con la sola informativa, oppure togliere il nome della persona finché non c'è la visita. Fino ad allora niente email, SMS, WhatsApp o telefonate a freddo, nemmeno per prenotare la visita.
 
@@ -42,29 +42,29 @@ Dettagli: registro dei trattamenti, scheda 7, in `consegne/legale/2026-12-11-reg
 
 ---
 
-### 🔴 #341 — Aggiungi n8n e Sliplane tra i fornitori scritti nell'informativa privacy · ⏳ accodata 2026-12-11 17:20 · @dpo
+### 🔴 #361 — Aggiungi n8n e Sliplane tra i fornitori scritti nell'informativa privacy · ⏳ accodata 2026-12-11 17:20 · @dpo
 
 Il servizio di automazioni n8n, ospitato da Sliplane, riceve i dati delle attività clienti dei servizi per la loro pagella. La pagina privacy del sito elenca i fornitori, ma n8n e Sliplane non ci sono: 0 volte su 511 righe.
 
 Cosa cambia: chi legge l'informativa sa che i dati delle attività passano anche da n8n, e in quale paese.
-Se va bene: dopo la card #342 si sa il paese del server; il legale scrive la riga e il reparto tecnico la mette in un ramo del sito, che pubblichi tu.
+Se va bene: dopo la card #362 si sa il paese del server; il legale scrive la riga e il reparto tecnico la mette in un ramo del sito, che pubblichi tu.
 
 Dettagli: `app/privacy/page.tsx` righe 306-345 (fornitori); `lib/agenzia/abbonamento-attivo-n8n.ts:18-36`. Registro, scheda 8, in `consegne/legale/2026-12-11-registro-trattamenti.md`.
 
 ---
 
-### 🟡 #342 — Leggi la regione del server n8n e accetta il contratto privacy di Sliplane · ⏳ accodata 2026-12-11 17:20 · @dpo
+### 🟡 #362 — Leggi la regione del server n8n e accetta il contratto privacy di Sliplane · ⏳ accodata 2026-12-11 17:20 · @dpo
 
 Sliplane può tenere il server in Germania, in Finlandia, negli Stati Uniti o a Singapore: lo sceglie chi lo crea. Il nostro non è scritto da nessuna parte. Il contratto privacy di Sliplane (DPA, cioè l'impegno del fornitore a proteggere i dati) non parte da solo: si accetta con un clic nel loro pannello. Lo puoi fare solo tu.
 
 Cosa cambia: sappiamo se i dati delle attività restano in Europa, e il fornitore è vincolato per contratto.
-Se va bene: mi scrivi la regione; il dpo aggiorna il registro e passa la riga al legale per la card #341.
+Se va bene: mi scrivi la regione; il dpo aggiorna il registro e passa la riga al legale per la card #361.
 
 Dettagli: parere di @builder-automazioni dell'11/12 17:20, da ricerca web in sintesi (sliplane.io bloccato dalla rete della sessione): Sliplane GmbH, Berlino; regioni UE su Hetzner, backup a Francoforte. Da confermare sulla pagina vera.
 
 ---
 
-### 🟡 #343 — Raccogli i contratti privacy degli altri 10 fornitori del sito · ⏳ accodata 2026-12-11 17:20 · @dpo
+### 🟡 #363 — Raccogli i contratti privacy degli altri 10 fornitori del sito · ⏳ accodata 2026-12-11 17:20 · @dpo
 
 Il sito passa dati a 10 fornitori: Supabase, Stripe, Resend, Cloudflare, Anthropic, Vercel, Upstash, PostHog, Sentry e Google. Per nessuno sappiamo se il contratto privacy è accettato. In un controllo del Garante è il secondo documento che chiedono, dopo il registro.
 
@@ -75,7 +75,7 @@ Dettagli: registro, parte C buco 4, in `consegne/legale/2026-12-11-registro-trat
 
 ---
 
-### 🟡 #344 — Fai scrivere il contratto per i dati che trattiamo per conto dei negozi · ⏳ accodata 2026-12-11 17:20 · @dpo
+### 🟡 #364 — Fai scrivere il contratto per i dati che trattiamo per conto dei negozi · ⏳ accodata 2026-12-11 17:20 · @dpo
 
 Su due cose MyCity lavora per conto dei negozi: le note del negozio sui suoi clienti, e i siti e le schede delle attività clienti dei servizi. La legge chiede un contratto scritto fra i due (art. 28 del GDPR). Oggi non c'è.
 
