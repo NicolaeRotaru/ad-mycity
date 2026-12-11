@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { COME_LAVORA_AD, MARCA, MAX_TESTO, NOTA_TAGLIO, PAUSA_TOCCHI_MS, TETTO_RISPOSTA, compitoDaFinire, ideePronte, leggiCompito, preparaCompito, quandoRoma, testoPerSessione, toccoInPausa } from "./ufficio/compito.ts";
+import { COME_LAVORA_AD, MARCA, MAX_TESTO, NOTA_TAGLIO, PAUSA_TOCCHI_MS, TETTO_RISPOSTA, TIMBRO, compitoDaFinire, ideePronte, leggiCompito, preparaCompito, quandoRoma, testoPerSessione, toccoInPausa } from "./ufficio/compito.ts";
 
 const SQUADRA = {
   stanze: [
@@ -32,8 +32,9 @@ test("un compito per un senior: lavoro col suo nome, affidato a lui, col cartell
   assert.equal(r.squadra, false);
   assert.ok(r.richiesta.startsWith(`${MARCA} Compito di Nicola per «grant-writer» (stanza Bandi) · dato dall'ufficio del Pannello il 07/12/2026 alle 23:31.`));
   assert.match(r.richiesta, /subagent_type: "grant-writer"/);
-  assert.match(r.richiesta, /node cervello\/timbra\.mjs grant-writer FACCIO/);
-  assert.match(r.richiesta, /node cervello\/timbra\.mjs grant-writer FATTO/);
+  // Il cartellino lo timbra il Pannello dalla riga «Chi ci ha lavorato»: la routine non conserva file (11/12/2026).
+  assert.ok(r.richiesta.includes(TIMBRO));
+  assert.doesNotMatch(r.richiesta, /node cervello\/timbra\.mjs grant-writer/);
   assert.match(r.richiesta, /AZIONI-IN-ATTESA, senza eseguirlo/);
   assert.ok(r.richiesta.endsWith("\nIl compito:\nLeggi il bando Hub urbano e dimmi se ci serve."));
 });

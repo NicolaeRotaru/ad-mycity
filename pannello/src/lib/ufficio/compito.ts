@@ -3,7 +3,8 @@
  *
  * Dal profilo di un senior, o da una stanza, Nicola scrive un compito: diventa un lavoro nella coda vera,
  * la stessa che il worker prende e fa eseguire all'AD. Il testo del lavoro dice all'AD di affidarlo a
- * quel senior, che lo esegue davvero e timbra il cartellino. `esperto` è il nome del senior: così,
+ * quel senior, che lo esegue davvero. Il cartellino lo timbra il Pannello quando arriva la risposta, dalla riga
+ * «Chi ci ha lavorato» (timbra-compito.ts): la routine che esegue non conserva file. `esperto` è il nome del senior: così,
  * quando il lavoro parte e finisce, nell'ufficio si muove l'omino giusto (vedi stato.ts).
  *
  * Funzione pura: costruisce e rilegge il testo, non scrive niente. La prova è lib/ufficio-compito.test.mts.
@@ -101,6 +102,15 @@ export const COME_LAVORA_AD =
   `Un messaggio corto in una chat già avviata («procedi», «inserisci quelli che hai detto») è il seguito del lavoro di prima: ` +
   `va a chi se ne stava occupando. Lo fai da solo solo se non c'è un lavoro da fare: un grazie, un ok, una domanda su cosa è già stato fatto. ` +
   `In fondo alla risposta metti una riga «Chi ci ha lavorato: …» col nome di ogni senior, oppure «Chi ci ha lavorato: solo l'AD».`;
+/**
+ * Il cartellino dei compiti dell'Ufficio (11/12/2026). Prima il testo chiedeva di lanciare cervello/timbra.mjs, ma la
+ * routine che esegue non conserva file: ogni risposta tornava con l'avviso «Cartellino non timbrato e nessun file
+ * salvato». Adesso timbra il Pannello, dalla riga «Chi ci ha lavorato», e la risposta la salva lui nella coda.
+ */
+export const TIMBRO =
+  `Il cartellino lo timbra il Pannello quando arriva la risposta: legge la riga «Chi ci ha lavorato», quindi scrivici il nome esatto ` +
+  `di ogni senior che ha lavorato, colleghi sentiti compresi. Non lanciare cervello/timbra.mjs. La risposta la salva il Pannello: ` +
+  `negli avvisi non scrivere che il cartellino o i file di questa sessione non restano.`;
 const UUID_CHAT = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SEPARA = "\n\nIl compito:\n";
 
@@ -163,7 +173,7 @@ function preparaCompitoSenzaChat(
       `${testa(`la squadra «${st.titolo}»`)}\n\n` +
       `Come lo esegui: è un compito per la squadra ${st.titolo} (${membri.join(", ")}). Dividilo fra i membri che servono davvero, ` +
       `non per forza tutti, e affidalo a ognuno con lo strumento Task (subagent_type col suo nome), anche in parallelo. ` +
-      `Ogni senior timbra il cartellino: node cervello/timbra.mjs <nome> FACCIO "…" all'inizio e node cervello/timbra.mjs <nome> FATTO "…" alla fine. ` +
+      `${TIMBRO} ` +
       `Tu tieni le fila e metti insieme i risultati. ${REGOLE}\n\nIl compito:\n${testo}`;
     return { ok: true, richiesta, esperto: "", chi: st.titolo, squadra: true };
   }
@@ -178,8 +188,7 @@ function preparaCompitoSenzaChat(
   const richiesta =
     `${testa(`«${senior}» (stanza ${st.titolo})`)}\n\n` +
     `Come lo esegui: affidalo a «${senior}» con lo strumento Task (subagent_type: "${senior}"). È lui che lo fa, davvero: non lo descrive soltanto. ` +
-    `Timbra per lui il cartellino: node cervello/timbra.mjs ${senior} FACCIO "<il compito in poche parole>" all'inizio, ` +
-    `e node cervello/timbra.mjs ${senior} FATTO "<cosa ha consegnato>" alla fine. ${CONSULTO} ${REGOLE}\n\nIl compito:\n${testo}`;
+    `${TIMBRO} ${CONSULTO} ${REGOLE}\n\nIl compito:\n${testo}`;
   return { ok: true, richiesta, esperto: senior, chi: senior, squadra: false };
 }
 

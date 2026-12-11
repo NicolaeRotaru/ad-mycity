@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { senzaLogin } from "@/lib/accesso-rotta";
 import { readVaultFile } from "@/lib/vault";
-import { contaLavoriCon, leggiImpostazione, leggiLavoriFinitiDal, leggiLavoriOppureNull } from "@/lib/store";
+import { contaLavoriCon, getImpostazione, leggiImpostazione, leggiLavoriFinitiDal, leggiLavoriOppureNull } from "@/lib/store";
 import { vaultToIso } from "@/lib/format";
 import squadra from "@/lib/ufficio/squadra.json";
 import { scegliVia } from "@/lib/ufficio/via-ad";
 import { CACHE_UFFICIO, giaVisto, impronta } from "@/lib/ufficio/etag";
 import { battitoWorker, calcolaUfficio, leggiSala, type LavoroLeggero, type Quaderno } from "@/lib/ufficio/stato";
 import { calcolaBattito, lavoriPerBattito } from "@/lib/ufficio/battito";
+import { CHIAVE_CARTELLINO_COMPITI, righeCartellinoCompiti } from "@/lib/ufficio/timbra-compito";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -34,7 +35,7 @@ export async function GET(req: NextRequest) {
   const roster = squadra.stanze.flatMap((s) => s.membri.map((m) => m.nome));
 
   const sette = new Date(Date.now() - 7 * 86_400_000).toISOString();
-  const [salaRaw, cartellinoRaw, lavori, cl, inAttesa, fatti7, annullati7, worker, lavori60] = await Promise.all([
+  const [salaRaw, cartellinoRaw, lavori, cl, inAttesa, fatti7, annullati7, worker, lavori60, cartellinoCompiti] = await Promise.all([
     readVaultFile("90-Memoria-AI/SALA-OPERATIVA.md").catch(() => null),
     // Il cartellino (cervello/timbra.mjs): le timbrature dei senior. Se non c'è ancora, la Sala basta.
     readVaultFile("90-Memoria-AI/CARTELLINO.md").catch(() => null),
@@ -55,6 +56,8 @@ export async function GET(req: NextRequest) {
     battitoWorker(leggiImpostazione, Date.now()),
     // Per il battito servono i lavori dei 60 giorni, non le 34 righe qui sopra (collaudo del 9/12).
     lavoriDelBattito(Date.now()),
+    // Le timbrature che il Pannello scrive per i compiti dell'Ufficio (lib/ufficio/timbra-compito.ts).
+    getImpostazione(CHIAVE_CARTELLINO_COMPITI).catch(() => null),
   ]);
 
   let quaderni: Quaderno[] | null = null;
@@ -69,7 +72,10 @@ export async function GET(req: NextRequest) {
     }
   }
 
-  const salaRighe = salaRaw == null && cartellinoRaw == null ? null : [...leggiSala(salaRaw), ...leggiSala(cartellinoRaw, "cartellino")];
+  const salaRighe =
+    salaRaw == null && cartellinoRaw == null
+      ? null
+      : [...leggiSala(salaRaw), ...leggiSala(cartellinoRaw, "cartellino"), ...righeCartellinoCompiti(cartellinoCompiti)];
   const adesso = Date.now();
   const ufficio = calcolaUfficio({
     roster,

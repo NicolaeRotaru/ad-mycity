@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { difesaEsitoCompito } from "@/lib/serratura";
-import { cambiaCompitoUfficioSeStato, getLavoroById } from "@/lib/store";
+import { cambiaCompitoUfficioSeStato, getImpostazione, getLavoroById, setImpostazione } from "@/lib/store";
 import { leggiEsito } from "@/lib/ufficio/via-ad";
 import { rispostaEsito } from "@/lib/ufficio/ferma";
+import { CHIAVE_CARTELLINO_COMPITI, timbratureCompito, unisciTimbrature } from "@/lib/ufficio/timbra-compito";
+import squadra from "@/lib/ufficio/squadra.json";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -33,6 +35,27 @@ export async function POST(req: NextRequest) {
   if (!esito.ok) return NextResponse.json({ ok: false, error: esito.errore }, { status: 400 });
 
   const riga = await cambiaCompitoUfficioSeStato(esito.id, ["in_attesa", "in_corso"], { stato: esito.stato, risultato: esito.risultato });
+  // Il cartellino lo timbra il Pannello: la routine che ha fatto il lavoro non conserva file né timbrature
+  // (lib/ufficio/timbra-compito.ts). Si legge la risposta intera, prima del taglio, perché la riga «Chi ci ha
+  // lavorato» sta in fondo. Solo sulla riga cambiata adesso: una risposta scartata o ripetuta non timbra.
+  if (riga && riga !== "non_collegata" && esito.stato === "fatto") {
+    const grezzo = (corpo as { risultato?: unknown }).risultato;
+    await timbraCartellino(esito.id, riga.esperto ?? null, typeof grezzo === "string" ? grezzo : esito.risultato);
+  }
   const fuori = await rispostaEsito(riga, esito.stato, () => getLavoroById(esito.id));
   return NextResponse.json(fuori.corpo, { status: fuori.status });
+}
+
+const ROSTER = squadra.stanze.flatMap((s) => s.membri.map((m) => m.nome));
+
+/** Scrive le timbrature nella memoria. Se la memoria non risponde il compito resta fatto lo stesso: si perde solo la timbratura. */
+async function timbraCartellino(id: string, esperto: string | null, risultato: string): Promise<void> {
+  try {
+    const nuove = timbratureCompito({ id, esperto, risultato, quando: new Date(), roster: ROSTER });
+    if (!nuove.length) return;
+    const vecchio = await getImpostazione(CHIAVE_CARTELLINO_COMPITI);
+    await setImpostazione(CHIAVE_CARTELLINO_COMPITI, unisciTimbrature(vecchio, nuove));
+  } catch {
+    // La risposta di Nicola conta più della timbratura: niente errore verso n8n, che altrimenti ritenterebbe.
+  }
 }
