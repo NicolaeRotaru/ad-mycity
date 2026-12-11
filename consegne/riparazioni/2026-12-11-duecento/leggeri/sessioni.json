@@ -118,6 +118,17 @@
    ],
    "titolo": "K09",
    "aperta": "2026-12-12 00:40"
+  },
+  "K10": {
+   "id": "session_015BmpnVUwPpzoWCqwNFaddk",
+   "ramo": "claude/gallant-babbage-b7k53y-duecento-k10",
+   "partenza": "8972e0d5e85cb45f482af4b9a483f7ab3c21c2c5",
+   "riparatori": [
+    "R06"
+   ],
+   "titolo": "K10",
+   "aperta": "2026-12-12 00:49",
+   "nota": "un primo K10 (session_015BmpnXPrczpY975bR1BDBE) non è partito: sha abbreviato, archiviato"
   }
  }
 }

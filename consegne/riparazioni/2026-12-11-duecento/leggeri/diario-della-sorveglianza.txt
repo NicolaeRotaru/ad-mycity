@@ -32,3 +32,5 @@
 2026-12-12 00:40 · K09 · aperto (session_015BmpnZSip9Juj72RkCieFi) per R07, R08 · R03 ancora col referto vecchio (testa 8dba2b70 non è la punta 7681624a)
 2026-12-12 00:45 · R03 · FINITA punta 30746a30 (codice 7681624a) · guardia ✅ · referto ✅ 16 voci: 15 riparati, 1 parziale serve_file_altrui (R03-003) · 3 domande per Nicola (006, 011, 015) · verify verde · 10,30 $ · aggiunto a K09
 2026-12-12 00:47 · K08 · FINITO verdetto 2d16a081, valida-collaudo ✅ · R02 2 reggono/5 parziali/1 rompe_altro (003) · R10 6/1 · R11 9 reggono/2 parziali/1 non_regge (004: prova comune che non torna rossa, come R05-004, firma Nicola) · giro di correzione: D02 (003, 004) e D11 (013) riaperte
+2026-12-12 00:49 · R06 · FINITA punta 7556cd3b (codice 5079a9c2) · guardia ✅ · referto ✅ 10 voci: 7 riparati, 1 parziale (R06-007 sole prove), 1 serve_file_altrui (R06-008, revert), 1 scelta di Nicola (R06-002: cosa vuol dire «online», revert) · verify verde 19228 prove · 21,06 $
+2026-12-12 00:49 · K10 · aperto (session_015BmpnVUwPpzoWCqwNFaddk) per R06; il primo tentativo con lo sha abbreviato non è partito ed è archiviato
